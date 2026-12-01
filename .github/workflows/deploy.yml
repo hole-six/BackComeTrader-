@@ -1,0 +1,133 @@
+# CI/CD: build the static site and deploy it to the VPS on every push to main (or manually).
+# Required repository secret:  VPS_SSH_KEY  = private key of the restricted "deploy" user (ed25519)
+# Optional repository variables: VPS_HOST (default 14.225.255.110), SITE_URL (default https://trade.wavestore.id.vn)
+name: Build & Deploy
+
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - 'docs/**'
+      - '**/*.md'
+      - 'devtools/**'
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+env:
+  VPS_HOST: ${{ vars.VPS_HOST || '14.225.255.110' }}
+  VPS_USER: deploy
+  SITE_URL: ${{ vars.SITE_URL || 'https://trade.wavestore.id.vn' }}
+  ROOT: /var/www/backcomtrader
+  # pinned host key of the VPS (ssh-keyscan -t ed25519 14.225.255.110)
+  KNOWN_HOST: '14.225.255.110 ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIMKrMysNP6dko77WhB+wZ15sg09CbH35tfrJxopgLHWl'
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Routes
+        run: node scripts/make-routes.mjs
+
+      - name: Build site
+        run: node build.mjs
+
+      - name: GEO post-build (Markdown twins, llms.txt, sitemaps, robots)
+        run: node src/lib/geo.mjs dist --sitemaps --robots
+
+      - name: AI comparison hub
+        run: |
+          node scripts/geo/generate.mjs > /dev/null
+          node scripts/geo/validate.mjs
+          node scripts/geo/mount.mjs
+
+      - name: SEO checks
+        run: node scripts/seo/check.mjs --dist dist --quiet
+
+      - name: Root redirect
+        run: |
+          [ -f dist/index.html ] || printf '%s' '<!doctype html><meta charset=utf-8><meta http-equiv=refresh content="0;url=/vi"><link rel=canonical href="/vi"><a href="/vi">BackComTrader</a>' > dist/index.html
+
+      - name: Pack
+        run: tar -C dist -czf site.tgz . && ls -lh site.tgz
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: site
+          path: site.tgz
+          retention-days: 7
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment:
+      name: production
+      url: ${{ vars.SITE_URL || 'https://trade.wavestore.id.vn' }}
+    steps:
+      - name: Check deploy secret
+        id: chk
+        run: |
+          if [ -z "${{ secrets.VPS_SSH_KEY }}" ]; then
+            echo "::notice::VPS_SSH_KEY secret is not set yet — build OK, deploy skipped."
+            echo "ok=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "ok=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/download-artifact@v4
+        if: steps.chk.outputs.ok == 'true'
+        with:
+          name: site
+
+      - name: SSH setup
+        if: steps.chk.outputs.ok == 'true'
+        run: |
+          mkdir -p ~/.ssh && chmod 700 ~/.ssh
+          printf '%s\n' "${{ secrets.VPS_SSH_KEY }}" > ~/.ssh/deploy_key && chmod 600 ~/.ssh/deploy_key
+          printf '%s\n' "$KNOWN_HOST" > ~/.ssh/known_hosts
+
+      - name: Upload release
+        if: steps.chk.outputs.ok == 'true'
+        run: |
+          REL="$(date -u +%Y%m%d-%H%M%S)-${GITHUB_SHA::7}"
+          echo "REL=$REL" >> "$GITHUB_ENV"
+          SSH="ssh -i ~/.ssh/deploy_key -o BatchMode=yes $VPS_USER@$VPS_HOST"
+          $SSH "mkdir -p $ROOT/releases/$REL"
+          $SSH "tar -xzf - -C $ROOT/releases/$REL" < site.tgz
+          $SSH "chmod -R u+rwX,g+rX,o+rX $ROOT/releases/$REL"
+
+      - name: Switch & reload
+        if: steps.chk.outputs.ok == 'true'
+        run: |
+          SSH="ssh -i ~/.ssh/deploy_key -o BatchMode=yes $VPS_USER@$VPS_HOST"
+          $SSH "ln -sfn $ROOT/releases/$REL $ROOT/current.tmp && mv -Tf $ROOT/current.tmp $ROOT/current && sudo -n /usr/sbin/nginx -t && sudo -n /usr/bin/systemctl reload nginx"
+          $SSH "cd $ROOT/releases && ls -1t | tail -n +6 | xargs -r rm -rf"
+
+      - name: Smoke test
+        if: steps.chk.outputs.ok == 'true'
+        run: |
+          for p in /vi /en /vi/broker /vi/tools/chart /vi/library /ai/; do
+            code=$(curl -s -o /dev/null -w '%{http_code}' "$SITE_URL$p")
+            echo "$p -> $code"; [ "$code" = "200" ] || FAIL=1
+          done
+          [ -z "$FAIL" ] || { echo "Smoke test failed — rolling back"; exit 1; }
+
+      - name: Roll back on failure
+        if: failure() && steps.chk.outputs.ok == 'true'
+        run: |
+          SSH="ssh -i ~/.ssh/deploy_key -o BatchMode=yes $VPS_USER@$VPS_HOST"
+          PREV=$($SSH "ls -1t $ROOT/releases | grep -v '^$REL$' | head -1")
+          [ -n "$PREV" ] && $SSH "ln -sfn $ROOT/releases/$PREV $ROOT/current && sudo -n /usr/bin/systemctl reload nginx" && echo "rolled back to $PREV"

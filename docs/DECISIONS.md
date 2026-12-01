@@ -51,6 +51,30 @@
   become the default, followed by a design-perfection pass (alignment, spacing rhythm, contrast, motion, empty
   states, mobile ergonomics) that must not break the parity of layout or behaviour.
 
+- **Telegram (owner, 2026-12-01):** the brand's Telegram is **https://t.me/backcomtradervn**. Every support, contact and
+  community link that pointed to t.me/TM_Backcom, t.me/BackcomTradingClub or t.me/BackcomGlobal now points there.
+  Unchanged: the functional bot (t.me/BackcomOfficialBot), folder/invite links, and factual data in src/data/geo
+  (facts about Backcom.io). Never reintroduce the old handles.
+- **Production:** https://trade.wavestore.id.vn on VPS 14.225.255.110 (nginx static, Let's Encrypt). Deploy with
+  `bash deploy/deploy.sh`.
+
+- **Backend v1 (owner, 2026-12-01): Gmail sign-in and email notifications are set up now; the owner supplies the
+  credentials later.**
+  - **Runtime:** `server/` is a small Node 24 API (node:http, node:sqlite, node:crypto; the only dependency is nodemailer).
+    It runs on the VPS as the systemd service `backcomtrader-api` on 127.0.0.1:4700. Nginx proxies same-origin `/api/` to
+    it, replacing the 501 stub.
+  - **Auth (same flow shape as app.backcom.io):**
+    - Google OAuth 2.0 authorization code + PKCE: `/api/auth/google` → Google → `/api/auth/google/callback`.
+    - Email/password register, login, verify and forgot/reset.
+    - Session in an HttpOnly, Secure, SameSite=Lax signed cookie.
+    - Endpoints: `/api/auth/me` and `/api/auth/logout`.
+    - The /app front-end must call these. Contract: `src/api/auth.md`.
+  - **Email:** Gmail SMTP (smtp.gmail.com:465) with a Google **App Password** for transactional mail: verify, welcome,
+    login alert, password reset, rebate credited and withdrawal status. Templates are branded gold BackComTrader.
+  - **Secrets:** they live only in `/etc/backcomtrader/api.env` on the server (GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET,
+    SMTP_USER, SMTP_APP_PASSWORD, SESSION_SECRET, …). Never in git. `.env.example` documents them, and
+    `node server/setup.mjs` writes the file interactively, so the owner pastes the app password there themselves.
+
 ## Deferred
 - **Domain and deployment:** the user will buy the domain and set up hosting later. Do not deploy yet.
 - **Subdomain for the AI comparison hub:** the name is still open (candidates: compare., ai., hoi.). Content is built
