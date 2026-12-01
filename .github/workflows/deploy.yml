@@ -102,15 +102,22 @@ jobs:
         if: steps.chk.outputs.ok == 'true'
         run: |
           mkdir -p ~/.ssh && chmod 700 ~/.ssh
-          printf '%s\n' "${{ secrets.VPS_SSH_KEY }}" > ~/.ssh/deploy_key && chmod 600 ~/.ssh/deploy_key
+          # normalise the pasted key: strip Windows CR and blank lines, ensure trailing newline
+          printf '%s\n' "$VPS_SSH_KEY" | tr -d '\r' | sed -e '/^[[:space:]]*$/d' > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
           printf '%s\n' "$KNOWN_HOST" > ~/.ssh/known_hosts
+          echo "key fingerprint (expected SHA256:Hu7d7OJ3...ZWI):"
+          ssh-keygen -lf ~/.ssh/deploy_key || { echo "::error::VPS_SSH_KEY is not a valid private key - paste the whole file including the BEGIN/END lines"; exit 1; }
+          ssh -i ~/.ssh/deploy_key -o BatchMode=yes -o IdentitiesOnly=yes -o ConnectTimeout=20 "$VPS_USER@$VPS_HOST" 'echo "ssh-ok as $(whoami)"'
+        env:
+          VPS_SSH_KEY: ${{ secrets.VPS_SSH_KEY }}
 
       - name: Upload release
         if: steps.chk.outputs.ok == 'true'
         run: |
           REL="$(date -u +%Y%m%d-%H%M%S)-${GITHUB_SHA::7}"
           echo "REL=$REL" >> "$GITHUB_ENV"
-          SSH="ssh -i ~/.ssh/deploy_key -o BatchMode=yes $VPS_USER@$VPS_HOST"
+          SSH="ssh -i ~/.ssh/deploy_key -o BatchMode=yes -o IdentitiesOnly=yes $VPS_USER@$VPS_HOST"
           $SSH "mkdir -p $ROOT/releases/$REL"
           $SSH "tar -xzf - -C $ROOT/releases/$REL" < site.tgz
           $SSH "chmod -R u+rwX,g+rX,o+rX $ROOT/releases/$REL"
@@ -118,7 +125,7 @@ jobs:
       - name: Switch & reload
         if: steps.chk.outputs.ok == 'true'
         run: |
-          SSH="ssh -i ~/.ssh/deploy_key -o BatchMode=yes $VPS_USER@$VPS_HOST"
+          SSH="ssh -i ~/.ssh/deploy_key -o BatchMode=yes -o IdentitiesOnly=yes $VPS_USER@$VPS_HOST"
           $SSH "ln -sfn $ROOT/releases/$REL $ROOT/current.tmp && mv -Tf $ROOT/current.tmp $ROOT/current && sudo -n /usr/sbin/nginx -t && sudo -n /usr/bin/systemctl reload nginx"
           $SSH "cd $ROOT/releases && ls -1t | tail -n +6 | xargs -r rm -rf"
 
@@ -134,6 +141,6 @@ jobs:
       - name: Roll back on failure
         if: failure() && steps.chk.outputs.ok == 'true'
         run: |
-          SSH="ssh -i ~/.ssh/deploy_key -o BatchMode=yes $VPS_USER@$VPS_HOST"
+          SSH="ssh -i ~/.ssh/deploy_key -o BatchMode=yes -o IdentitiesOnly=yes $VPS_USER@$VPS_HOST"
           PREV=$($SSH "ls -1t $ROOT/releases | grep -v '^$REL$' | head -1")
           [ -n "$PREV" ] && $SSH "ln -sfn $ROOT/releases/$PREV $ROOT/current && sudo -n /usr/bin/systemctl reload nginx" && echo "rolled back to $PREV"
