@@ -1,0 +1,212 @@
+{
+ "slug": "ic-markets-trading-fees",
+ "lang": "en",
+ "url": "/en/ic-markets-trading-fees",
+ "title": "IC Markets Trading Fees: Spread, Commission And Overnight Fees Explained",
+ "seoTitle": "IC Markets Trading Fees 2026: A Simple Spread And Swap Guide",
+ "description": "IC Markets trading fees explained: spread and commission across 5 account types, what 1 lot of EUR/USD costs, swap timing in UTC and how to cut the cost.",
+ "excerpt": "IC Markets advertises spreads from 0.0 pips, but what you actually pay depends on the account, the platform…",
+ "category": "reviews",
+ "categoryName": "Reviews",
+ "categories": [
+  "reviews",
+  "forex",
+  "ic-markets"
+ ],
+ "tags": [
+  "Forex",
+  "IC Markets"
+ ],
+ "author": "mrdat",
+ "reviewer": "",
+ "published": "2026-09-04",
+ "updated": "2026-09-04",
+ "publishedAt": "2026-09-04T05:14:08+00:00",
+ "updatedAt": "2026-09-04T05:37:59+00:00",
+ "readingMinutes": 12,
+ "cover": "/assets/img/posts/uploads/2026/09/ic-markets-trading-fees-768x432.webp",
+ "coverAlt": "IC Markets Trading Fees: Spread, Commission and Overnight Fees Explained",
+ "coverCard": "/assets/img/posts/uploads/2026/09/ic-markets-trading-fees-300x169.webp",
+ "summaryLabel": "Summary",
+ "summary": "IC Markets advertises spreads from 0.0 pips, but what you actually pay depends on the account, the platform and how long you hold. This guide separates spread, commission and swap, converts commission into pips, works through the real cost of one lot of EUR/USD, and pins down exactly when the overnight fee is charged in UTC.",
+ "toc": [
+  {
+   "id": "ic_markets_trading_fees_by_account_type",
+   "text": "IC Markets Trading Fees by Account Type",
+   "level": 2
+  },
+  {
+   "id": "spread_from_is_not_the_average_spread",
+   "text": "“Spread From” Is Not the Average Spread",
+   "level": 3
+  },
+  {
+   "id": "ic_markets_spread_majors_gold_and_indices",
+   "text": "IC Markets Spread: Majors, Gold and Indices",
+   "level": 2
+  },
+  {
+   "id": "spread_on_eurusd_gbpusd_and_usdjpy",
+   "text": "Spread on EUR/USD, GBP/USD and USD/JPY",
+   "level": 3
+  },
+  {
+   "id": "gold_and_index_spreads_at_ic_markets",
+   "text": "Gold and Index Spreads at IC Markets",
+   "level": 3
+  },
+  {
+   "id": "when_does_the_ic_markets_spread_widen",
+   "text": "When Does the IC Markets Spread Widen?",
+   "level": 3
+  },
+  {
+   "id": "ic_markets_commission_who_pays_and_how_much_per_lot",
+   "text": "IC Markets Commission: Who Pays and How Much per Lot",
+   "level": 2
+  },
+  {
+   "id": "commission_by_platform",
+   "text": "Commission by Platform",
+   "level": 3
+  },
+  {
+   "id": "why_ctrader_commission_is_quoted_differently",
+   "text": "Why cTrader Commission Is Quoted Differently",
+   "level": 3
+  },
+  {
+   "id": "commission_in_pips_is_raw_really_cheaper_than_standard",
+   "text": "Commission in Pips: Is Raw Really Cheaper Than Standard?",
+   "level": 3
+  },
+  {
+   "id": "what_does_1_lot_of_eurusd_cost",
+   "text": "What Does 1 Lot of EUR/USD Cost?",
+   "level": 3
+  },
+  {
+   "id": "ic_markets_overnight_fees_timing_utc_and_triple_swap",
+   "text": "IC Markets Overnight Fees: Timing, UTC and Triple Swap",
+   "level": 2
+  },
+  {
+   "id": "what_swap_is_and_how_it_is_calculated",
+   "text": "What Swap Is and How It Is Calculated",
+   "level": 3
+  },
+  {
+   "id": "what_time_is_swap_charged",
+   "text": "What Time Is Swap Charged?",
+   "level": 3
+  },
+  {
+   "id": "wednesday_triple_swap",
+   "text": "Wednesday Triple Swap",
+   "level": 3
+  },
+  {
+   "id": "how_to_check_swap_on_mt4mt5_and_ctrader",
+   "text": "How to Check Swap on MT4/MT5 and cTrader",
+   "level": 3
+  },
+  {
+   "id": "the_islamic_swap-free_account",
+   "text": "The Islamic Swap-Free Account",
+   "level": 3
+  },
+  {
+   "id": "other_ic_markets_fees_to_know_before_you_deposit",
+   "text": "Other IC Markets Fees to Know Before You Deposit",
+   "level": 2
+  },
+  {
+   "id": "how_to_reduce_ic_markets_trading_fees",
+   "text": "How to Reduce IC Markets Trading Fees",
+   "level": 2
+  },
+  {
+   "id": "match_the_account_to_your_trading_style",
+   "text": "Match the Account to Your Trading Style",
+   "level": 3
+  },
+  {
+   "id": "control_the_overnight_fee",
+   "text": "Control the Overnight Fee",
+   "level": 3
+  },
+  {
+   "id": "claim_fees_back_through_an_ib_rebate",
+   "text": "Claim Fees Back Through an IB Rebate",
+   "level": 3
+  },
+  {
+   "id": "conclusion",
+   "text": "Conclusion",
+   "level": 2
+  },
+  {
+   "id": "frequently_asked_questions",
+   "text": "Frequently Asked Questions",
+   "level": 2
+  },
+  {
+   "id": "are_ic_markets_trading_fees_high_compared_to_other_brokers",
+   "text": "Are IC Markets Trading Fees High Compared to Other Brokers?",
+   "level": 3
+  },
+  {
+   "id": "which_ic_markets_account_has_the_lowest_total_cost",
+   "text": "Which IC Markets Account Has the Lowest Total Cost?",
+   "level": 3
+  },
+  {
+   "id": "what_time_are_ic_markets_overnight_fees_charged",
+   "text": "What Time Are IC Markets Overnight Fees Charged?",
+   "level": 3
+  },
+  {
+   "id": "raw_or_standard_for_a_small_account",
+   "text": "Raw or Standard for a Small Account?",
+   "level": 3
+  },
+  {
+   "id": "can_i_get_ic_markets_trading_fees_refunded",
+   "text": "Can I Get IC Markets Trading Fees Refunded?",
+   "level": 3
+  }
+ ],
+ "html": "<p>IC Markets is known as one of the tightest-spread Forex brokers, but what you actually pay depends on the account type, the platform and how long you hold. So when you assess <strong>IC Markets trading fees</strong>, the &#8220;spread from 0.0 pips&#8221; headline is not the number to judge it by.</p>\n<p>This guide breaks IC Markets trading fees into three layers — spread, commission and the overnight fee — and compares every account type to show what a single lot really costs.</p>\n<p><strong>BackComTrader</strong> converts commission into pips, works through the cost of 1 lot of EUR/USD, and pins down exactly when swap is charged in UTC.</p>\n<h2 id=\"ic_markets_trading_fees_by_account_type\">IC Markets Trading Fees By Account Type</h2>\n<p>IC Markets trading fees come from three places: <strong>spread</strong> is the Bid–Ask gap, <strong>commission</strong> is a fixed charge on Raw accounts, and <strong>swap</strong> is the overnight fee when you hold past rollover. Standard charges no commission but quotes a wider spread; Raw Spread starts at 0.0 pips and charges by volume instead.</p>\n<figure><div data-block=\"table\"><table><thead><tr><th>Account</th><th>Spread from</th><th>Commission/lot/side</th><th>Round turn</th><th>Min deposit</th><th>Platform</th></tr></thead><tbody><tr><td>Standard</td><td>0.8 pips</td><td>$0</td><td>$0</td><td>$0</td><td>MT4/MT5</td></tr><tr><td>Raw Spread</td><td>0.0 pips</td><td>$3.5</td><td>$7</td><td>$0</td><td>MT4/MT5</td></tr><tr><td>Raw Spread cTrader</td><td>0.0 pips</td><td>$3 per 100,000 USD</td><td>about $6 per 100,000 USD</td><td>$0</td><td>cTrader/TradingView</td></tr><tr><td>Raw Pro</td><td>0.0 pips</td><td>$1.5</td><td>$3</td><td>$5,000</td><td>MT4/MT5</td></tr><tr><td>Raw Pro+</td><td>0.0 pips</td><td>$1</td><td>$2</td><td>$100,000</td><td>MT4/MT5</td></tr></tbody></table>\n</div>\n</figure>\n<p>Raw Pro and Raw Pro+ carry noticeably lower commission but demand far more capital, so they are not realistic options for most retail traders.</p>\n<h3 id=\"spread_from_is_not_the_average_spread\">&#8220;Spread From&#8221; Is Not The Average Spread</h3>\n<p>A quoted 0.0 pips is the <em>lowest</em> level that can appear in good liquidity — not a fixed rate. The US Securities and Exchange Commission defines the <a href=\"https://www.investor.gov/introduction-investing/investing-basics/glossary/bid-ask-spread\" target=\"_blank\" rel=\"noopener\">bid-ask spread</a> as the gap between the best buying and selling price, and that gap moves with the order book. Real spreads move continuously with liquidity, the trading session, the instrument and news flow.</p>\n<p class=\"backcom-note-block\"><strong>Compare average spread + commission, not the advertised minimum.</strong></p>\n<p>If the mechanics are new to you, start with <a href=\"/en/what-is-forex-spread\">what forex spread is</a>.</p>\n<h2 id=\"ic_markets_spread_majors_gold_and_indices\">IC Markets Spread: Majors, Gold And Indices</h2>\n<p>Spread is charged the instant you open a position. On Standard most of the cost is already baked into the spread; Raw Spread quotes rawer pricing and bills commission separately. That is why IC Markets trading fees have to be judged on total cost rather than spread alone.</p>\n<h3 id=\"spread_on_eurusd_gbpusd_and_usdjpy\">Spread On EUR/USD, GBP/USD And USD/JPY</h3>\n<p>Per IC Markets&#8217; published data, EUR/USD on a Raw account averages around 0.1 pips, with the floor reaching 0.0 pips. Market surveys through 2026 still place IC Markets among the tighter Raw brokers on the majors.</p>\n<figure><div data-block=\"table\"><table><thead><tr><th>Pair</th><th>Raw Spread (reference)</th><th>Standard (reference)</th></tr></thead><tbody><tr><td>EUR/USD</td><td>about 0.0–0.1 pips</td><td>from about 0.8 pips</td></tr><tr><td>GBP/USD</td><td>varies with the market</td><td>higher than Raw</td></tr><tr><td>USD/JPY</td><td>varies with the market</td><td>higher than Raw</td></tr></tbody></table>\n</div>\n</figure>\n<p><em>Spread is live data. The table illustrates the pricing structure — it is not a fixed rate.</em></p>\n<h3 id=\"gold_and_index_spreads_at_ic_markets\">Gold And Index Spreads At IC Markets</h3>\n<p>XAU/USD is heavily traded, so its spread deserves checking on its own. Unlike EUR/USD, gold spreads swing hard with liquidity and widen sharply around major US data releases.</p>\n<figure><div data-block=\"table\"><table><thead><tr><th>Instrument</th><th>Spread behaviour</th><th>Check before you trade</th></tr></thead><tbody><tr><td>XAU/USD</td><td>Floating, widens on US data</td><td>Live spread in Market Watch and Contract Size</td></tr><tr><td>US30</td><td>Tracks US exchange hours; wider outside them</td><td>Tick Size and Tick Value in Specification</td></tr><tr><td>NAS100</td><td>High volatility, usually wider than FX</td><td>Index trading hours and the live spread</td></tr></tbody></table>\n</div>\n</figure>\n<p>Check the live spread before entering rather than assuming the level you saw in calm conditions still applies.</p>\n<h3 id=\"when_does_the_ic_markets_spread_widen\">When Does The IC Markets Spread Widen?</h3>\n<ol start=\"1\"><li><strong>Thin liquidity:</strong> the early Asian session and session handovers push Bid and Ask further apart.</li><li><strong>Major news:</strong> NFP, CPI, FOMC rate decisions or unscheduled Fed remarks can blow the spread out within seconds.</li><li><strong>Rollover:</strong> the daily changeover usually runs thinner than normal, so spreads widen.</li></ol>\n<p>Cross-reference <a href=\"/en/forex-trading-hours-utc\">Forex trading hours in UTC</a> to avoid the windows where cost works against you. Tight spreads do not mean IC Markets trading fees are low at every moment of the day.</p>\n<p>A practical test costs nothing: open the account type you intend to fund, enable the Spread column in Market Watch, and log the reading at four points — the Asian open, the London session, the London–New York overlap, and the seconds around a scheduled release. The average of those four is your realistic cost. Comparing that against the advertised floor tells you more than any review.</p>\n<h2 id=\"ic_markets_commission_who_pays_and_how_much_per_lot\">IC Markets Commission: Who Pays And How Much Per Lot</h2>\n<p>Commission applies mainly to the Raw family. It is also where new traders most often trip up — specifically on the difference between <strong>per side</strong> and <strong>round turn</strong>.</p>\n<figure><img width=\"1920\" height=\"1080\" src=\"/assets/img/posts/media/2026/11/ic-markets-raw-vs-standard-cost-per-lot.webp\" alt=\"IC Markets Raw Spread Vs Standard Cost Per Lot On EUR/USD\" loading=\"lazy\" decoding=\"async\"><figcaption>IC Markets Commission: Who Pays and How Much per Lot</figcaption></figure>\n<h3 id=\"commission_by_platform\">Commission By Platform</h3>\n<figure><div data-block=\"table\"><table><thead><tr><th>Account</th><th>To open</th><th>To close</th><th>Round turn</th></tr></thead><tbody><tr><td>Raw Spread MT4/MT5</td><td>$3.5/lot</td><td>$3.5/lot</td><td>$7/lot</td></tr><tr><td>Raw cTrader</td><td>about $3 per 100k</td><td>about $3 per 100k</td><td>about $6 per 100k</td></tr><tr><td>Raw Pro</td><td>$1.5/lot</td><td>$1.5/lot</td><td>$3/lot</td></tr><tr><td>Raw Pro+</td><td>$1/lot</td><td>$1/lot</td><td>$2/lot</td></tr><tr><td>Standard</td><td>$0</td><td>$0</td><td>$0</td></tr></tbody></table>\n</div>\n</figure>\n<p>The key point: <strong>$3.5 is not the total for the trade</strong>. On 1 lot of EUR/USD via Raw Spread MT5 you pay $3.5 to open and $3.5 to close — $7 round turn. Trade 0.1 lot and it scales down to roughly $0.35 per side, $0.70 round turn.</p>\n<h3 id=\"why_ctrader_commission_is_quoted_differently\">Why cTrader Commission Is Quoted Differently</h3>\n<p>One detail causes more confusion than any other line in the IC Markets trading fees table: MetaTrader accounts quote commission <strong>per lot</strong>, while cTrader quotes it <strong>per 100,000 USD of notional traded</strong>. On a standard EUR/USD lot those happen to be the same size, because 1 lot is 100,000 units of the base currency.</p>\n<p>They stop matching the moment the base currency is not USD. Trade 1 lot of GBP/USD and the notional is 100,000 GBP, worth more than 100,000 USD — so the cTrader charge scales with the converted value rather than the lot count. Model your own pairs rather than assuming the two schedules are interchangeable.</p>\n<h3 id=\"commission_in_pips_is_raw_really_cheaper_than_standard\">Commission In Pips: Is Raw Really Cheaper Than Standard?</h3>\n<p>Convert commission into pips to compare fairly. On EUR/USD, 1 pip on a standard lot is about $10, and Raw Spread MT5 charges $7 round turn:</p>\n<p class=\"backcom-note-block\"><strong>$7 ÷ $10 per pip = 0.7 pips → 0.1 pip spread + 0.7 pip commission ≈ 0.8 pips all-in</strong></p>\n<p>Standard charges no commission but starts around 0.8 pips and can run higher. In other words the two land in a similar place under normal conditions — the difference shows up in how predictable each one is.</p>\n<p>That predictability is the real argument for Raw. Commission is a fixed, known number per lot, so only the spread portion moves. On Standard the entire cost floats, which means the gap between your modelled cost and your actual cost widens exactly when the market gets difficult. For a strategy running hundreds of trades a month, a cost you can forecast is worth more than one that is occasionally lower.</p>\n<h3 id=\"what_does_1_lot_of_eurusd_cost\">What Does 1 Lot Of EUR/USD Cost?</h3>\n<figure><div data-block=\"table\"><table><thead><tr><th>Account</th><th>Spread shown</th><th>Spread cost</th><th>Commission</th><th>Estimated total</th></tr></thead><tbody><tr><td>Standard</td><td>0.8 pips</td><td>~$8</td><td>$0</td><td>~$8</td></tr><tr><td>Raw MT5</td><td>0.1 pips</td><td>~$1</td><td>$7</td><td>~$8</td></tr><tr><td>Raw cTrader</td><td>0.1 pips</td><td>~$1</td><td>~$6</td><td>~$7</td></tr><tr><td>Raw Pro</td><td>0.1 pips</td><td>~$1</td><td>$3</td><td>~$4</td></tr><tr><td>Raw Pro+</td><td>0.1 pips</td><td>~$1</td><td>$2</td><td>~$3</td></tr></tbody></table>\n</div>\n</figure>\n<p><em>Illustration of the cost structure, not a fixed quote — spread moves with the market.</em></p>\n<p>Raw Spread suits scalpers, EAs and high-volume traders thanks to the low entry spread and a commission structure that is easy to model. Standard suits anyone who prefers one number to track. To place these figures against the wider market, see <a href=\"/en/top-low-spread-forex-brokers-optimize-trading-costs\">the top low-spread Forex brokers</a>.</p>\n<h2 id=\"ic_markets_overnight_fees_timing_utc_and_triple_swap\">IC Markets Overnight Fees: Timing, UTC And Triple Swap</h2>\n<p>The overnight fee is the most overlooked part of IC Markets trading fees, especially for anyone holding positions across several days. A strategy with low spread and low commission can still bleed capital if swap accrues night after night.</p>\n<figure><img width=\"1920\" height=\"1080\" src=\"/assets/img/posts/media/2026/11/ic-markets-swap-rollover-time-triple-swap.webp\" alt=\"IC Markets Swap Rollover Time In UTC And Triple Swap Days\" loading=\"lazy\" decoding=\"async\"><figcaption>IC Markets Overnight Fees: Timing, UTC and Triple Swap</figcaption></figure>\n<h3 id=\"what_swap_is_and_how_it_is_calculated\">What Swap Is And How It Is Calculated</h3>\n<p>Swap is the interest credited or charged when a position rolls into the next trading day. In Forex it reflects the interest-rate differential between the two currencies plus the broker&#8217;s financing terms, so Swap Long and Swap Short differ — and one side can be positive.</p>\n<p>IC Markets displays swap in points on MetaTrader; the platform then converts it into your account&#8217;s base currency.</p>\n<p class=\"backcom-note-block\"><strong>Swap payable ≈ Swap points × value per point × number of lots × nights held</strong></p>\n<p>Do not lift a single swap figure and treat it as permanent — IC Markets publishes its <a href=\"https://www.icmarkets.com/global/en/trading-pricing/swap-rates\" target=\"_blank\" rel=\"noopener\">swap rates</a> and adjusts them with market funding conditions.</p>\n<h3 id=\"what_time_is_swap_charged\">What Time Is Swap Charged?</h3>\n<p>Rollover is synchronised to the close of the New York trading day, which in UTC terms means:</p>\n<ul><li><strong>US summer time:</strong> around <strong>21:00 UTC</strong>.</li><li><strong>US winter time:</strong> around <strong>22:00 UTC</strong>.</li></ul>\n<p>The rule to remember is that swap depends on whether the position exists <em>at</em> rollover, not on holding it for a full 24 hours. A trade opened five minutes before rollover and closed shortly after can still be charged an overnight fee.</p>\n<h3 id=\"wednesday_triple_swap\">Wednesday Triple Swap</h3>\n<p>Per IC Markets&#8217; published swap policy, FX, metals, bonds and commodity CFDs apply <strong>triple swap on Wednesday</strong> server time, covering the weekend rollover in advance.</p>\n<p class=\"backcom-note-block\"><strong>Energies, Indices and Cryptocurrency run their triple swap on Friday instead — do not assume every product follows the FX calendar.</strong></p>\n<h3 id=\"how_to_check_swap_on_mt4mt5_and_ctrader\">How To Check Swap On MT4/MT5 And cTrader</h3>\n<p>On MT4/MT5: Market Watch → select the instrument → right-click → Specification → read Swap Long and Swap Short. On cTrader, open the Symbol information panel to see the financing cost and contract details. This is the only reliable way to know the current figure before you commit. If the two MetaTrader versions are new to you, see <a href=\"/en/mt4-vs-mt5-differences\">the differences between MT4 and MT5</a>.</p>\n<h3 id=\"the_islamic_swap-free_account\">The Islamic Swap-Free Account</h3>\n<p>IC Markets offers an <a href=\"https://www.icmarkets.com/global/en/trading-accounts/islamic-account\" target=\"_blank\" rel=\"noopener\">Islamic swap-free account</a> for eligible clients. But &#8220;swap-free&#8221; should not be read as holding any position indefinitely at no cost — certain instruments or holding periods can attract their own financing charge under the Islamic account terms. Check the conditions directly before relying on it.</p>\n<h2 id=\"other_ic_markets_fees_to_know_before_you_deposit\">Other IC Markets Fees To Know Before You Deposit</h2>\n<p>IC Markets operates through entities licensed by <a href=\"https://asic.gov.au/about-asic/news-centre/news-items/read-this-before-trading-cfds\" target=\"_blank\" rel=\"noopener\">ASIC</a> in Australia — a regulator that recommends reading the fee schedule and product terms carefully before trading CFDs. On non-trading costs, IC Markets does not charge deposit or withdrawal fees on many common payment methods.</p>\n<p>Intermediary banks or payment providers can still charge their own fee, particularly on international transfers. The inactivity fee is currently recorded at <strong>$0</strong>, so a dormant account does not accrue a recurring charge.</p>\n<p>One cost that is easy to overlook: if your funding currency differs from your account base currency, the conversion margin is applied by the bank or payment provider rather than by IC Markets. On a large deposit that can outweigh several months of spread. Comparing brokers? Put these numbers next to <a href=\"/en/hfm-trading-fees\">HFM trading fees</a> and <a href=\"/en/vantage-trading-fees\">Vantage trading fees</a>.</p>\n<h2 id=\"how_to_reduce_ic_markets_trading_fees\">How To Reduce IC Markets Trading Fees</h2>\n<p>You do not need to change strategy to cut cost. Three levers matter most: the account you choose, how you handle rollover, and claiming part of the fee back through an IB rebate.</p>\n<h3 id=\"match_the_account_to_your_trading_style\">Match The Account To Your Trading Style</h3>\n<ul><li><strong>Scalpers, EAs and high order counts:</strong> Raw Spread, for the low entry spread. Within that family, cTrader charges about $3 per 100,000 USD per side.</li><li><strong>Beginners or small lot sizes:</strong> Standard, because there is no separate commission to model.</li><li><strong>From $5,000:</strong> Raw Pro drops commission to $1.5 per lot per side if the account is available to you.</li><li><strong>Raw Pro+</strong> goes to $1 per lot per side but demands very large capital, so it is a professional-tier option.</li></ul>\n<p>Work out your position size first using <a href=\"/en/forex-money-management-1-percent-rule-lot-size\">money management and lot sizing</a>, so you know the cost per trade before you place it.</p>\n<h3 id=\"control_the_overnight_fee\">Control The Overnight Fee</h3>\n<p>If your strategy does not require carrying positions overnight, close before rollover — around 21:00 UTC in summer and 22:00 UTC in winter. Watch Wednesday especially for FX and metals, where the charge is tripled. Swing traders should build expected swap into the risk/reward plan rather than discovering it after the fact.</p>\n<h3 id=\"claim_fees_back_through_an_ib_rebate\">Claim Fees Back Through An IB Rebate</h3>\n<p>The broker pays an introducing-broker commission based on your trading activity, and part of it can be <a href=\"/en/ic-markets-rebates-per-lot\">returned to you as cashback</a>. That lowers your effective cost without changing spread, platform or strategy.</p>\n<p>You can register through <a href=\"/en/broker/icmarkets\">IC Markets Rebates</a> to receive a rebate on eligible trades. The rate depends on the account, the instrument and the programme terms at the time — Standard and Raw can carry different rates. See <a href=\"/en/what-is-forex-rebate-how-to-calculate-cashback-per-lot\">how a Forex rebate is calculated per lot</a>, or compare across brokers in the <a href=\"/en/so-sanh-hoan-phi-cac-san\">rebate comparison table</a>.</p>\n<p class=\"backcom-note-block\"><strong>Note:</strong> A rebate only reduces part of your trading cost. It does not reduce market risk and does not guarantee a profit.</p>\n<h2 id=\"conclusion\">Conclusion</h2>\n<p><strong>IC Markets trading fees</strong> are not just the spread. Real cost is spread + commission + swap, added together.</p>\n<ul><li><strong>Standard</strong> is simple because there is no commission to track.</li><li><strong>Raw Spread</strong> suits traders who want tight pricing and per-lot cost control.</li><li><strong>Raw Pro and Raw Pro+</strong> offer better commission but require serious capital.</li></ul>\n<p>For anyone holding positions across days, the overnight fee is the line to watch most closely — the rollover window around 21:00–22:00 UTC and triple swap on Wednesday for Forex, metals and several CFD groups.</p>\n<p>Choosing the right account and using a rebate are the two most direct ways to cut cost without touching your strategy. Current cashback rates are on the <a href=\"/en/broker/icmarkets\">IC Markets Rebates</a> page so you can recalculate your real cost per lot.</p>\n<h2 id=\"frequently_asked_questions\">Frequently Asked Questions</h2>\n<h3 id=\"are_ic_markets_trading_fees_high_compared_to_other_brokers\">Are IC Markets Trading Fees High Compared To Other Brokers?</h3>\n<p>No. IC Markets trading fees sit in the competitive group among Raw/ECN brokers, particularly on the majors. Raw Spread MetaTrader quotes from 0.0 pips with $3.5 per lot per side. Real cost still depends on the spread at the moment of execution and on the instrument you trade.</p>\n<h3 id=\"which_ic_markets_account_has_the_lowest_total_cost\">Which IC Markets Account Has The Lowest Total Cost?</h3>\n<p>For a typical retail trader, Raw Spread cTrader has the edge — from 0.0 pips with about $3 per 100,000 USD per side. Raw Pro and Raw Pro+ charge less commission but require far more capital. Standard has no commission but a wider spread.</p>\n<h3 id=\"what_time_are_ic_markets_overnight_fees_charged\">What Time Are IC Markets Overnight Fees Charged?</h3>\n<p>Around rollover — roughly 21:00 UTC in US summer time and 22:00 UTC in winter, following the New York close. FX, metals, bonds and commodities are charged triple swap at the Wednesday rollover. Check Swap Long and Swap Short in Specification before holding.</p>\n<h3 id=\"raw_or_standard_for_a_small_account\">Raw Or Standard For A Small Account?</h3>\n<p>At small lot sizes the all-in difference is minor — roughly $8 versus $8 per lot of EUR/USD under normal conditions. Standard is easier to track because there is one number, which matters more when you are still building a routine. Move to Raw once your monthly volume is large enough that predictable per-lot cost outweighs the simplicity.</p>\n<h3 id=\"can_i_get_ic_markets_trading_fees_refunded\">Can I Get IC Markets Trading Fees Refunded?</h3>\n<p>Partly. An IB rebate returns a share of the commission your volume generates. BackComTrader runs a programme by account and eligible instrument, cutting the cost per lot without requiring any change to how you trade.</p>\n<aside data-block=\"top-brokers\" aria-label=\"Top Trusted Forex Brokers 2026\"><p data-role=\"badge\">★ Recommended</p>\n<p data-role=\"title\">Top Trusted Forex Brokers 2026</p>\n<ul><li><a href=\"https://go.backcom.io/exness\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/01/exness.webp\" alt=\"Exness\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Exness</strong><span data-role=\"rating\">4.9</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://go.backcom.io/xm\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/12/xm.webp\" alt=\"XM\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>XM</strong><span data-role=\"rating\">4.8</span><span data-role=\"label\">90% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://go.backcom.io/hfm\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/05/hfm.webp\" alt=\"HFM\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>HFM</strong><span data-role=\"rating\">4.7</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://go.backcom.io/vantage\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/03/idQAXq_VIl_logos.webp\" alt=\"Vantage\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Vantage</strong><span data-role=\"rating\">4.6</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://ic.com/?camp=95095\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/08/ICMarkets.webp\" alt=\"IC Markets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>IC Markets</strong><span data-role=\"rating\">4.6</span><span data-role=\"label\">$4 / lot Rebate</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://vtm.pro/la5-com/vi/0kpZyuRX\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/04/vtmarkets.webp\" alt=\"VTMarkets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>VTMarkets</strong><span data-role=\"rating\">4.5</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://go.backcom.io/ecmarkets\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/04/ec-markets.webp\" alt=\"ECMarkets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>ECMarkets</strong><span data-role=\"rating\">4.4</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://ultgo.com/la-com/ENGLISH/BX0KiiF3\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/12/ultima.webp\" alt=\"Ultima\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Ultima</strong><span data-role=\"rating\">4.4</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li></ul>\n</aside>",
+ "faq": [],
+ "related": [
+  "access-broker-sites-with-1-1-1-1-app",
+  "the5ers-review",
+  "prop-firm-risk-management"
+ ],
+ "alternates": {
+  "vi": "/vi/phi-giao-dich-ic-markets",
+  "en": "/en/ic-markets-trading-fees"
+ },
+ "blocks": [
+  "table",
+  "top-brokers"
+ ],
+ "source": "https://backcom.io/en/ic-markets-trading-fees",
+ "listReadingMinutes": 13,
+ "images": [
+  "/assets/img/posts/media/2026/11/ic-markets-raw-vs-standard-cost-per-lot.webp",
+  "/assets/img/posts/media/2026/11/ic-markets-swap-rollover-time-triple-swap.webp",
+  "/assets/img/posts/uploads/2026/01/exness.webp",
+  "/assets/img/posts/uploads/2025/12/xm.webp",
+  "/assets/img/posts/uploads/2025/05/hfm.webp",
+  "/assets/img/posts/uploads/2026/03/idQAXq_VIl_logos.webp",
+  "/assets/img/posts/uploads/2026/08/ICMarkets.webp",
+  "/assets/img/posts/uploads/2026/04/vtmarkets.webp",
+  "/assets/img/posts/uploads/2026/04/ec-markets.webp",
+  "/assets/img/posts/uploads/2025/12/ultima.webp"
+ ],
+ "rating": {
+  "score": 0,
+  "count": 0
+ }
+}

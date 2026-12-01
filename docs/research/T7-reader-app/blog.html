@@ -1,0 +1,232 @@
+<!DOCTYPE html><html lang="vi" class="ui-v2" data-theme="dark"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark light">
+<script>try{if(new URLSearchParams(location.search).get("uiv2")!=="0")document.documentElement.classList.add("ui-v2")}catch(_){document.documentElement.classList.add("ui-v2")}</script>
+<title>Turtle Trading — Blog</title>
+<meta name="description" content="Viết về giao dịch, xác suất, rủi ro đuôi và triết học thị trường.">
+<link rel="canonical" href="https://blog.turtletrading.vn/">
+<link rel="icon" type="image/svg+xml" href="/static/turtle.svg">
+<link rel="apple-touch-icon" href="/static/icon-180.png">
+<!-- Pull-to-refresh: vuốt xuống khi ở đỉnh trang → reload tab -->
+<script src="/static/tt-ptr.js?v=2026-07-28" defer=""></script>
+
+<link rel="alternate" type="application/rss+xml" title="Turtle Trading Blog" href="/feed.xml">
+<link rel="alternate" hreflang="vi" href="https://blog.turtletrading.vn/"><link rel="alternate" hreflang="x-default" href="https://blog.turtletrading.vn/"><link rel="alternate" hreflang="en" href="https://blog.turtletrading.vn/en/">
+<script async="" defer="" src="https://analytics.turtletrading.vn/script.js" data-website-id="f7a0a164-1b10-4d79-80cc-06923e8f9e2c"></script>
+<script defer="" src="https://data.signals.turtletrading.vn/tt-telemetry.js"></script>
+
+<!-- ttDiag responder (hub bug-report) — FIRST so window.onerror is armed early -->
+<script>/*ttDiag*/(function(){var E=[];function p(s){try{E.push(String(s).slice(0,400));if(E.length>6)E.shift()}catch(_){}}addEventListener("error",function(e){var f=(e.filename||"").split("/").pop();p((e.message||"err")+" @"+f+":"+(e.lineno||0)+":"+(e.colno||0)+(e.error&&e.error.stack?" | "+String(e.error.stack).split("\n").slice(0,3).join(" | "):""))},true);addEventListener("unhandledrejection",function(e){var r=e.reason;p("reject: "+String((r&&(r.stack||r.message))||r||"").slice(0,300))});addEventListener("message",function(e){if(!e||!e.data||e.data.__ttDiag!==1)return;var r={__ttDiagResult:1};try{r.cv=0;r.bh=document.body?document.body.clientHeight:0;r.rs=document.readyState;r.url=location.href.slice(0,180);var ls=[];for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);try{ls.push(k+":"+(localStorage.getItem(k)||"").length)}catch(_){}}r.ls=ls.join(",").slice(0,320);r.err=E.slice(-3)}catch(x){r.dErr=String(x).slice(0,140)}try{(e.source||parent).postMessage(r,"*")}catch(_){}})})();</script>
+<script>/* __ttBoot first-paint beacon → hub reveals iframe at true first-paint (paired hub BOOT_BEACON.blog). */
+(function(){try{if(window.top===window.self)return;function go(){requestAnimationFrame(function(){requestAnimationFrame(function(){try{parent.postMessage({__ttBoot:1,tab:"blog"},"*");}catch(e){}});});}
+if(document.readyState!=="loading")go();else addEventListener("DOMContentLoaded",go);}catch(e){}})();</script>
+
+<!-- Theme sync with Turtle Hub (?hubtheme + postMessage + localStorage). Inline = no FOUC. -->
+<script>(function(){
+  function ap(v,save){var t=(v==="light"?"light":"dark");document.documentElement.dataset.theme=t;if(save){try{localStorage.tt_theme=v}catch(_){}}}
+  var sp=new URLSearchParams(location.search),q=sp.get("hubtheme"),legacy=sp.get("uiv2")==="0";var ls;try{ls=localStorage.tt_theme}catch(_){}
+  ap(q||ls||"dark", !!q);
+  window.__ttU=function(u){try{var x=new URL(u,location.href);if(x.hostname===location.hostname){x.searchParams.set("hubtheme",document.documentElement.dataset.theme);if(legacy)x.searchParams.set("uiv2","0");else x.searchParams.delete("uiv2");return x.pathname+x.search+x.hash}}catch(_){}return u};
+  addEventListener("message",function(e){var d=e.data;if(d&&d.type==="hubtheme")ap(d.v,1)});
+  addEventListener("pageshow",function(){var v;try{v=localStorage.tt_theme}catch(_){}if(v)ap(v,1)});
+  addEventListener("DOMContentLoaded",function(){
+    var th=document.documentElement.dataset.theme;
+    document.querySelectorAll('a[href]').forEach(function(a){
+      try{var u=new URL(a.getAttribute("href"),location.href);
+        if(u.hostname===location.hostname){u.searchParams.set("hubtheme",th);if(legacy)u.searchParams.set("uiv2","0");else u.searchParams.delete("uiv2");a.setAttribute("href",u.pathname+u.search+u.hash);}
+      }catch(_){}});
+  });
+})();</script>
+
+<!-- Hub bridges: top-redirect / cross-link / page-reporter (no-op when standalone) -->
+<script>
+/* Top-level visit on DESKTOP → bounce into the hub shell. Use the hub's PRETTY path
+   (/blog/<post-path>) not ?go=blog&u=<encoded>: a Telegram/in-app webview can drop or
+   mangle the encoded &u= query → hub falls back to the blog homepage. The path survives.
+   MOBILE is excluded: a cross-origin iframe gets NO independent scroll-view on its first
+   load in mobile webviews (Telegram/WKWebView) → a tall article can't be scrolled (only
+   after an intra-iframe reflow/nav). So on mobile the blog stays standalone (native scroll);
+   the hub mirrors this — it redirects /blog* → here for mobile UA (else app/blog↔blog loops). */
+(function(){try{var M=/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent),L=/^(localhost|127\.|10\.|192\.168\.)/.test(location.hostname);if(window.top===window.self&&!M&&!L){void("https://app.turtletrading.vn/blog"+location.pathname+location.search+location.hash);}}catch(e){}})();
+(function(){if(window.parent===window)return;var HUB="https://app.turtletrading.vn";var KEYS={chart:1,signals:1,phantichcoban:1,news:1,replay:1,quant:1,wiki:1,blog:1};
+document.addEventListener("click",function(e){var a=e.target&&e.target.closest&&e.target.closest("a[href]");if(!a)return;var u;try{u=new URL(a.getAttribute("href"),location.href)}catch(_){return}
+if(u.hostname===location.hostname)return;var m=u.hostname.match(/^([a-z0-9-]+)\.turtletrading\.vn$/i);if(!m){e.preventDefault();try{window.parent.postMessage({__ttOpen:true,url:a.href},HUB)}catch(_){}return;}var k=m[1].toLowerCase();
+if(!KEYS[k]){e.preventDefault();try{window.parent.postMessage({__ttOpen:true,url:a.href},HUB)}catch(_){}return;}
+e.preventDefault();try{window.parent.postMessage({__ttGo:true,key:k,url:a.href},HUB)}catch(_){}} ,true);})();
+(function(){if(window.parent===window)return;function rep(){try{window.parent.postMessage({__ttUrl:true,key:"blog",url:location.href},"https://app.turtletrading.vn")}catch(_){}}
+rep();["pushState","replaceState"].forEach(function(n){var o=history[n];if(!o)return;history[n]=function(){var r=o.apply(this,arguments);rep();return r}});addEventListener("popstate",rep);})();
+</script>
+
+<style>
+/* palette khớp y hệt vỏ hub (app.turtletrading.vn) — đen/trắng đồng bộ */
+:root{
+  --bg:#0e1116; --panel:#161b22; --card:#161b22; --panel2:#1c2230; --bd:#283041; --tx:#e6e6e6; --mut:#8b95a5;
+  --accent:#26a69a; --link:#6cb6ff; --sel:rgba(38,166,154,.22); --shadow:0 1px 3px rgba(0,0,0,.4);
+  color-scheme:dark;
+}
+html[data-theme="light"]{
+  --bg:#f6f8fa; --panel:#ffffff; --card:#ffffff; --panel2:#eef1f5; --bd:#d6dce4; --tx:#1a2129; --mut:#5b6675;
+  --accent:#0d9488; --link:#0969da; --sel:rgba(13,148,136,.16); --shadow:0 1px 4px rgba(0,0,0,.08);
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--tx);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,system-ui,sans-serif;
+  font-size:17px;line-height:1.7;-webkit-text-size-adjust:100%;transition:background .15s,color .15s}
+::selection{background:var(--sel)}
+img{max-width:100%}
+a{color:var(--link);text-decoration:none}
+a:hover{text-decoration:underline}
+
+/* header */
+header.site{border-bottom:1px solid var(--bd);background:var(--bg);position:sticky;top:0;z-index:20}
+.hwrap{max-width:1120px;margin:0 auto;padding:18px 22px 0}
+.brand{font-size:34px;font-weight:800;letter-spacing:-.02em;color:var(--tx);display:inline-flex;align-items:center;gap:10px}
+.brand:hover{text-decoration:none}
+.brand .turtle{width:40px;height:40px;display:block}
+header.site nav{display:flex;gap:26px;padding:14px 0 12px;flex-wrap:wrap}
+header.site nav a{color:var(--accent);font-weight:600;font-size:14px;letter-spacing:.06em;text-transform:uppercase}
+/* language pill sits on the brand row, hard right. flex row rather than absolute
+   positioning so it can never ride over the brand when the title wraps on narrow
+   screens; flex:none keeps it from being squeezed by the 34px brand text. */
+.htop{display:flex;align-items:center;justify-content:space-between;gap:14px}
+a.langsw{flex:none;border:1px solid var(--bd);border-radius:999px;padding:6px 13px;min-height:34px;
+  display:inline-flex;align-items:center;gap:6px;color:var(--mut);font-weight:600;font-size:13px;
+  letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;touch-action:manipulation}
+a.langsw:hover{border-color:var(--accent);color:var(--accent);text-decoration:none}
+/* Narrow screens: the brand is the only elastic thing in the row, so let it shrink
+   (min-width:0 — a flex item won't go below its content width without it) and give the
+   pill flex:none. Without this the row overflows and the pill rides off the edge. */
+@media (max-width:600px){
+  header.site nav{gap:16px}
+  .hwrap{padding:18px 16px 0}
+  .htop{gap:10px}
+  .brand{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  a.langsw{min-height:40px;padding:8px 12px;font-size:12px}
+}
+/* At 320px the 28px brand runs right up under the pill, so step it down twice. */
+@media (max-width:400px){.brand{font-size:24px}.brand .turtle{width:32px;height:32px}}
+@media (max-width:360px){.brand{font-size:21px}.brand .turtle{width:28px;height:28px}}
+
+/* layout */
+.container{max-width:1120px;margin:0 auto;padding:26px 22px 70px;display:grid;grid-template-columns:1fr 300px;gap:46px}
+main{min-width:0}
+.sidebar{min-width:0}
+@media (max-width:860px){.container{grid-template-columns:1fr;gap:30px}.sidebar{order:2}}
+
+/* featured/pinned hero */
+.featured{margin-bottom:34px;border-bottom:1px solid var(--bd);padding-bottom:30px}
+.featured .thumb{display:block;border-radius:12px;overflow:hidden;aspect-ratio:16/7;background:var(--panel);margin-bottom:16px}
+.featured .thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.featured .tag{color:var(--accent);font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.featured h2{font-size:30px;line-height:1.25;margin:8px 0 10px}
+.featured h2 a{color:var(--tx)}
+.featured .excerpt{color:var(--mut);margin:0 0 6px;font-size:16px}
+.featured .date{color:var(--mut);font-size:13px}
+
+/* post cards (index) */
+.pinned-sec{margin-bottom:18px}
+.sec-h{font-size:14px;font-weight:700;color:var(--accent);letter-spacing:.04em;text-transform:uppercase;padding:6px 0;border-bottom:2px solid var(--bd);margin-bottom:4px}
+.cards{display:flex;flex-direction:column}
+.card{display:grid;grid-template-columns:200px 1fr;gap:20px;padding:22px 0;border-bottom:1px solid var(--bd)}
+.card .thumb{display:block;border-radius:10px;overflow:hidden;aspect-ratio:16/10;background:var(--panel)}
+.card .thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.card .date{color:var(--mut);font-size:12px;text-transform:uppercase;letter-spacing:.03em}
+.card h3{margin:5px 0 6px;font-size:20px;line-height:1.3}
+.card h3 a{color:var(--tx)}
+.card .excerpt{color:var(--mut);margin:0;font-size:15px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.card.nothumb{grid-template-columns:1fr}
+@media (max-width:560px){.card{grid-template-columns:1fr;gap:10px}.card .thumb{aspect-ratio:16/8}}
+
+/* article */
+article.post .hero{border-radius:12px;overflow:hidden;margin-bottom:22px;background:var(--panel)}
+article.post .hero img{width:100%;display:block;max-height:440px;object-fit:cover}
+article.post h1{font-size:32px;line-height:1.22;margin:0 0 8px}
+article.post .meta{color:var(--mut);font-size:14px;margin-bottom:26px}
+article.post .body{font-size:18px;text-align:justify;text-justify:inter-word;-webkit-hyphens:none;hyphens:none}
+article.post .body p{margin:0 0 1.25em}
+article.post .body img{border-radius:8px;margin:1.2em auto;display:block}
+article.post .body center,article.post .body [style*="text-align:center"],article.post .body [align="center"]{text-align:center}
+article.post .body center img,article.post .body [align="center"] img{margin-left:auto;margin-right:auto}
+article.post .body h2{font-size:23px;margin:1.8em 0 .5em;line-height:1.3}
+article.post .body h3{font-size:20px;margin:1.5em 0 .4em}
+article.post .body blockquote{margin:1.4em 0;padding:.4em 1.1em;border-left:3px solid var(--accent);color:var(--mut)}
+article.post .body ul,article.post .body ol{padding-left:1.4em}
+article.post .body hr{border:0;border-top:1px solid var(--bd);margin:2em 0}
+.post-foot{margin-top:46px;padding-top:20px;border-top:1px solid var(--bd);font-size:15px}
+.related{margin-top:44px;padding-top:6px;border-top:1px solid var(--bd)}
+.related h2{font-size:19px;margin:14px 0 0}
+.related .card{padding:18px 0}
+
+/* sidebar widgets */
+.widget{margin-bottom:30px}
+.widget h4{font-size:15px;margin:0 0 14px;padding-bottom:8px;border-bottom:2px solid var(--bd);font-weight:700}
+.search{display:flex;border:1px solid var(--bd);border-radius:8px;overflow:hidden;background:var(--panel)}
+.search input{flex:1;border:0;background:transparent;color:var(--tx);padding:9px 12px;font-size:14px;outline:none}
+.search button{border:0;background:transparent;color:var(--mut);padding:0 12px;cursor:pointer}
+.pop{display:flex;gap:12px;padding:9px 0;border-bottom:1px solid var(--bd)}
+.pop:last-child{border-bottom:0}
+.pop .pthumb{width:64px;height:48px;border-radius:6px;overflow:hidden;flex:none;background:var(--panel)}
+.pop .pthumb img{width:100%;height:100%;object-fit:cover;display:block}
+.pop a{color:var(--tx);font-size:13.5px;font-weight:600;line-height:1.35;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.labels{display:flex;flex-wrap:wrap;gap:8px}
+.labels a{background:var(--panel);border:1px solid var(--bd);color:var(--mut);padding:5px 11px;border-radius:14px;font-size:13px}
+.labels a:hover{color:var(--accent);text-decoration:none;border-color:var(--accent)}
+.archive details{border-bottom:1px solid var(--bd)}
+.archive summary{cursor:pointer;padding:8px 0;font-size:14px;font-weight:600;list-style:none}
+.archive summary::-webkit-details-marker{display:none}
+.archive summary::before{content:"▸";color:var(--mut);margin-right:7px;font-size:11px}
+.archive details[open] summary::before{content:"▾"}
+.archive summary a{color:var(--tx)}
+.arch-months{display:flex;flex-direction:column;padding:0 0 8px 18px}
+.arch-m{color:var(--mut);font-size:13.5px;padding:3px 0}
+.arch-m:hover{color:var(--accent);text-decoration:none}
+
+footer.site{border-top:1px solid var(--bd);color:var(--mut);font-size:14px;padding:24px 0 40px;text-align:center}
+footer.site .disclaimer{max-width:620px;margin:0 auto 12px;font-size:13px;line-height:1.6;opacity:.85}
+.pagenav{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:34px 0 6px}
+.pagenav a{padding:7px 12px;border:1px solid var(--bd);border-radius:8px;color:var(--tx);font-size:14px;min-width:38px;text-align:center}
+.pagenav a:hover{border-color:var(--accent);text-decoration:none}
+.pagenav a.cur{background:var(--accent);color:#08110f;border-color:var(--accent);font-weight:600}
+.pagenav .dots{padding:7px 2px;color:var(--mut)}
+@media (max-width:600px){body{font-size:16px}.brand{font-size:28px}article.post h1{font-size:26px}article.post .body{font-size:17px}}
+</style>
+<link rel="stylesheet" href="/static/ui-v2.css?v=2026-08-25-blog-nav">
+<script src="/static/ui-v2.js?v=2026-08-25-blog-nav" defer=""></script>
+</head>
+<body class="blog-app">
+<header class="site"><div class="hwrap">
+  <div class="htop">
+    <a class="brand" href="/?hubtheme=dark"><img class="turtle" src="/static/turtle.svg" alt=""><span>Turtle Trading</span></a>
+    <a class="langsw" href="/en/?hubtheme=dark" hreflang="en" rel="alternate" title="English"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"></path></svg>EN</a>
+  </div>
+  <nav><a href="/?hubtheme=dark" aria-current="page"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7"></path><path d="M5 9v11h14V9M9 20v-7h6v7"></path></svg>Trang chủ</a><a href="https://wiki.turtletrading.vn/"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5V5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2Z"></path><path d="M8 7h6M8 11h7"></path></svg>My Wiki</a><a href="https://tiki.vn/giao-dich-su-bat-dinh-phuong-phap-dau-tu-thuc-chien-trong-moi-truong-day-ngau-nhien-cua-thi-truong-tai-chinh-p277514056.html"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4.5A3.5 3.5 0 0 1 7.5 1H11v18H7.5A3.5 3.5 0 0 0 4 22zM20 4.5A3.5 3.5 0 0 0 16.5 1H13v18h3.5A3.5 3.5 0 0 1 20 22z"></path></svg>Book</a><a href="/contact?hubtheme=dark"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="m3 7 9 6 9-6"></path></svg>Contact</a></nav>
+</div></header>
+<div class="container">
+  <main><div class="featured"><a class="thumb" href="/2024/10/cac-cong-cu-va-uong-link-ho-tro-nha?hubtheme=dark"><img src="/static/uploads/58cc24ba46078402.png" alt=""></a><h2><a href="/2024/10/cac-cong-cu-va-uong-link-ho-tro-nha?hubtheme=dark">CÔNG CỤ MIỄN PHÍ HỖ TRỢ TRADER</a></h2><p class="excerpt">Cảnh báo: Tôi không hỗ trợ riêng, không dạy học, không tư vấn đầu tư, không cho thuê hay bán bất kỳ dịch vụ nào, mọi hình thức thu phí, tư vấn riêng nhân danh tôi đều là lừa đảo, c…</p><div class="date">1 Th10 2024</div></div><div class="cards"><div class="card"><a class="thumb" href="/2026/10/dao-duc-kinh-ky-2-lieu-dao-co-kha-dao?hubtheme=dark"><img loading="lazy" src="/static/uploads/88074df521545fe2.png" alt=""></a><div><div class="date">28 Th10 2026</div><h3><a href="/2026/10/dao-duc-kinh-ky-2-lieu-dao-co-kha-dao?hubtheme=dark">ĐẠO ĐỨC KINH KỲ 2: LIỆU ĐẠO CÓ KHẢ ĐẠO?</a></h3><p class="excerpt">Hêlô ae, như ae đều biết thì dạo này tôi đang tập trung tu tiên. Sau một thời gian nghiên cứu triết học, Phật Đạo các kiểu, tôi cảm thấy công phu đã có chút tiến bộ. Cứ đà này chắc…</p></div></div><div class="card"><a class="thumb" href="/2026/10/tat-tat-ve-ly-thuyet-tro-choi?hubtheme=dark"><img loading="lazy" src="/static/uploads/818105fc12de54e2.png" alt=""></a><div><div class="date">21 Th10 2026</div><h3><a href="/2026/10/tat-tat-ve-ly-thuyet-tro-choi?hubtheme=dark">TẤT TẬT VỀ LÝ THUYẾT TRÒ CHƠI</a></h3><p class="excerpt">Hêlô ae, nay tôi lại xin thông não ae về lý thuyết trò chơi. Một lĩnh vực mà tôi phải gọi là chuyên cmn gia.</p></div></div><div class="card"><a class="thumb" href="/2026/11/dao-duc-kinh-ky-1-tap-lam-vua-con?hubtheme=dark"><img loading="lazy" src="/static/uploads/e87dcef69297a92f.png" alt=""></a><div><div class="date">14 Th11 2026</div><h3><a href="/2026/11/dao-duc-kinh-ky-1-tap-lam-vua-con?hubtheme=dark">ĐẠO ĐỨC KINH KỲ 1: TẬP LÀM VUA... CON</a></h3><p class="excerpt">Hêlô ae. Nay tôi xin đổi chủ đề phông bạt tí, chứ suốt ngày nói mấy chuyện phàm tục, ăn uống ỉa đái thì cái mồm này bao giờ mới mọc được hoa sen. Hehe.</p></div></div><div class="card"><a class="thumb" href="/2026/11/dostoevsky-va-chiec-guong-cua-mot-thang-ngu?hubtheme=dark"><img loading="lazy" src="/static/uploads/fd2f540898333e4c.png" alt=""></a><div><div class="date">11 Th11 2026</div><h3><a href="/2026/11/dostoevsky-va-chiec-guong-cua-mot-thang-ngu?hubtheme=dark">DOSTOEVSKY VÀ CHIẾC GƯƠNG CỦA MỘT THẰNG NGU</a></h3><p class="excerpt">(bài hơi dark cân nhắc trước khi đọc)</p></div></div><div class="card"><a class="thumb" href="/2026/10/lam-sao-biet-minh-dung?hubtheme=dark"><img loading="lazy" src="/static/uploads/c643fb05e2525176.png" alt=""></a><div><div class="date">7 Th10 2026</div><h3><a href="/2026/10/lam-sao-biet-minh-dung?hubtheme=dark">LÀM SAO BIẾT MÌNH ĐÚNG?</a></h3><p class="excerpt">Hôlê ae, bài trước (sau khi cháy tài khoản) tôi đã dành cả buổi để đi tìm xem số tiền mình mất có thực sự tồn tại ko. Cuối cùng thì tiền vẫn ra đi, còn tôi có thêm một đống câu hỏi…</p></div></div><div class="card"><a class="thumb" href="/2026/10/rot-cuoc-cai-gi-dang-ton-tai?hubtheme=dark"><img loading="lazy" src="/static/uploads/deeb3b1ea8c90bb6.png" alt=""></a><div><div class="date">1 Th10 2026</div><h3><a href="/2026/10/rot-cuoc-cai-gi-dang-ton-tai?hubtheme=dark">RỐT CUỘC CÁI GÌ ĐANG TỒN TẠI?</a></h3><p class="excerpt">&lt;span style="white-space: pre-wrap;"Helo ae, nay tôi lại vừa cháy thêm con tài khoản nữa nên sẽ khủng bố ae bằng một bài triết siêu dài. À ko... tôi chỉ định gieo cho ae một hạt gi…</p></div></div><div class="card"><a class="thumb" href="/2026/10/pha-chap-cuoc-thi-lam-nguoi?hubtheme=dark"><img loading="lazy" src="/static/uploads/aa43c81af86fc8b9.png" alt=""></a><div><div class="date">31 Th10 2026</div><h3><a href="/2026/10/pha-chap-cuoc-thi-lam-nguoi?hubtheme=dark">PHÁ CHẤP - CUỘC THI LÀM NGƯỜI</a></h3><p class="excerpt">Con người chúng ta từ bé đến lớn cứ mải mê tham gia một cuộc thi rất kỳ lạ. Thi xem ai là người thành công, giỏi giang, đáng kính trọng và có một cuộc đời đáng sống nhất.</p></div></div><div class="card"><a class="thumb" href="/2026/09/phat-free-khoa-hoc-lam-giau-10-toi?hubtheme=dark"><img loading="lazy" src="/static/uploads/3c5987d182186c9a.png" alt=""></a><div><div class="date">25 Th9 2026</div><h3><a href="/2026/09/phat-free-khoa-hoc-lam-giau-10-toi?hubtheme=dark">PHÁT FREE KHÓA HỌC LÀM GIÀU 10 TỎI</a></h3><p class="excerpt">Hêlô ae. Mấy nay ae cãi nhau ỏm tỏi về khóa học làm giàu 300 củ. Ông thì chê đắt, đứa bảo lùa gà, bố lại bảo đắt hay rẻ phải xem giá trị nhận được. Xong có bà còn khoe học xong lấy…</p></div></div><div class="card"><a class="thumb" href="/2026/10/toan-hoc-cua-trader?hubtheme=dark"><img loading="lazy" src="/static/uploads/54490c63519d6d7a.png" alt=""></a><div><div class="date">24 Th10 2026</div><h3><a href="/2026/10/toan-hoc-cua-trader?hubtheme=dark">TOÁN HỌC CỦA TRADER</a></h3><p class="excerpt">Hê lô ae. Hôm trước có 1 thanh niên vào khịa tôi rằng đéo biết gì về toán mà cứ thích đi chê mấy ông làm toán. Nghe xong cũng hơi cay dái, vì dù sao tôi cũng từng là sinh viên Stan…</p></div></div><div class="card"><a class="thumb" href="/2026/09/tien-tu-do?hubtheme=dark"><img loading="lazy" src="/static/uploads/791172963059fe6a.jpeg" alt=""></a><div><div class="date">17 Th9 2026</div><h3><a href="/2026/09/tien-tu-do?hubtheme=dark">TIỀN TỰ DO</a></h3><p class="excerpt">Hellô ae. Tôi vừa mua cuốn "Freedom of Money" của anh trai ruột CZ về đọc. Mé, tưởng 1 ông làm crypto hơn chục năm, dựng sàn lớn nhất thế giới, ăn đủ bull bear, pháp lý các kiểu, l…</p></div></div><div class="card"><a class="thumb" href="/2026/10/huong-dan-tro-thanh-triet-gia?hubtheme=dark"><img loading="lazy" src="/static/uploads/2c389074f8be6c46.png" alt=""></a><div><div class="date">15 Th10 2026</div><h3><a href="/2026/10/huong-dan-tro-thanh-triet-gia?hubtheme=dark">HƯỚNG DẪN TRỞ THÀNH TRIẾT GIA</a></h3><p class="excerpt">Hôm nay tôi xin hướng dẫn ae cách trở thành triết gia. Giáo trình khá đơn giản, chỉ cần một tài khoản trade. Học phí thì ko cố định, tùy vào mức độ tự tin của học viên. Hehe.</p></div></div><div class="card"><a class="thumb" href="/2026/10/neu-tat-ca-deu-giac-ngo-xa-hoi-co-di-lui-khong?hubtheme=dark"><img loading="lazy" src="/static/uploads/bb89db6641b664b8.png" alt=""></a><div><div class="date">14 Th10 2026</div><h3><a href="/2026/10/neu-tat-ca-deu-giac-ngo-xa-hoi-co-di-lui-khong?hubtheme=dark">NẾU TẤT CẢ ĐỀU GIÁC NGỘ, XÃ HỘI CÓ ĐI LÙI KHÔNG?</a></h3><p class="excerpt">Thử tưởng tượng sáng mai cả loài người đồng loạt giác ngộ, bỏ hết việc rồi cạo đầu lên chùa. Hôm sau, các thầy cùng nhau ôm bình bát xuống làng khất thực. Thầy này chìa bát cho thầ…</p></div></div></div><nav class="pagenav"><a class="cur" href="/?hubtheme=dark">1</a><a class="" href="/page/2?hubtheme=dark">2</a><span class="dots">…</span><a class="" href="/page/10?hubtheme=dark">10</a><a href="/page/2?hubtheme=dark">Sau ›</a></nav></main>
+  <aside class="sidebar">
+<div class="widget"><div class="search">
+  <input id="q" type="search" placeholder="Tìm bài viết…" autocomplete="off" style="">
+  <button aria-label="search"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-4-4"></path></svg></button></div>
+  <div id="sres"></div></div>
+<div class="widget"><h4><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.6l6.2-.9z"></path></svg>Bài nổi bật</h4><div class="pop"><a class="pthumb" href="/2025/11/tat-tat-ve-dau-tu-tai-chinh?hubtheme=dark"><img loading="lazy" src="https://blogger.googleusercontent.com/img/a/AVvXsEhiIeaUXT0jHunO4-DJuXfH4op-0GqHHaUt7CCt_qwa1Iijp-NHUhERCoIsZqjV_nCt1L1LMCYlGiUcpV9qW7KQRx5yuZsZ1LZ47vHTVxINkXb32t4l5cfsm8NNB8GtyZ460i3rsYYLOlcwgaDgndK8jE7rrJESoBZeMemM0Kczfz3q4Av9ek2WfJFEuAat=rw" alt=""></a><a href="/2025/11/tat-tat-ve-dau-tu-tai-chinh?hubtheme=dark">TẤT TẬT VỀ ĐẦU TƯ TÀI CHÍNH!</a></div><div class="pop"><a class="pthumb" href="/2026/10/tat-tat-ve-ly-thuyet-tro-choi?hubtheme=dark"><img loading="lazy" src="/static/uploads/818105fc12de54e2.png" alt=""></a><a href="/2026/10/tat-tat-ve-ly-thuyet-tro-choi?hubtheme=dark">TẤT TẬT VỀ LÝ THUYẾT TRÒ CHƠI</a></div><div class="pop"><a class="pthumb" href="/2026/11/dao-duc-kinh-ky-1-tap-lam-vua-con?hubtheme=dark"><img loading="lazy" src="/static/uploads/e87dcef69297a92f.png" alt=""></a><a href="/2026/11/dao-duc-kinh-ky-1-tap-lam-vua-con?hubtheme=dark">ĐẠO ĐỨC KINH KỲ 1: TẬP LÀM VUA... CON</a></div><div class="pop"><a class="pthumb" href="/2026/11/dostoevsky-va-chiec-guong-cua-mot-thang-ngu?hubtheme=dark"><img loading="lazy" src="/static/uploads/fd2f540898333e4c.png" alt=""></a><a href="/2026/11/dostoevsky-va-chiec-guong-cua-mot-thang-ngu?hubtheme=dark">DOSTOEVSKY VÀ CHIẾC GƯƠNG CỦA MỘT THẰNG NGU</a></div><div class="pop"><a class="pthumb" href="/2026/10/lam-sao-biet-minh-dung?hubtheme=dark"><img loading="lazy" src="/static/uploads/c643fb05e2525176.png" alt=""></a><a href="/2026/10/lam-sao-biet-minh-dung?hubtheme=dark">LÀM SAO BIẾT MÌNH ĐÚNG?</a></div><div class="pop"><a class="pthumb" href="/2026/10/rot-cuoc-cai-gi-dang-ton-tai?hubtheme=dark"><img loading="lazy" src="/static/uploads/deeb3b1ea8c90bb6.png" alt=""></a><a href="/2026/10/rot-cuoc-cai-gi-dang-ton-tai?hubtheme=dark">RỐT CUỘC CÁI GÌ ĐANG TỒN TẠI?</a></div><div class="pop"><a class="pthumb" href="/2026/09/phat-free-khoa-hoc-lam-giau-10-toi?hubtheme=dark"><img loading="lazy" src="/static/uploads/3c5987d182186c9a.png" alt=""></a><a href="/2026/09/phat-free-khoa-hoc-lam-giau-10-toi?hubtheme=dark">PHÁT FREE KHÓA HỌC LÀM GIÀU 10 TỎI</a></div><div class="pop"><a class="pthumb" href="/2024/10/cac-cong-cu-va-uong-link-ho-tro-nha?hubtheme=dark"><img loading="lazy" src="/static/uploads/58cc24ba46078402.png" alt=""></a><a href="/2024/10/cac-cong-cu-va-uong-link-ho-tro-nha?hubtheme=dark">CÔNG CỤ MIỄN PHÍ HỖ TRỢ TRADER</a></div></div>
+<div class="widget"><h4><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 13 13 20l-9-9V4h7z"></path><circle cx="8.5" cy="8.5" r="1"></circle></svg>Chủ đề</h4><div class="labels"><a href="/tag/dau-tu-tai-chinh?hubtheme=dark">Đầu tư &amp; Tài chính <span style="opacity:.6">30</span></a><a href="/tag/xac-suat-ngau-nhien?hubtheme=dark">Xác suất &amp; Ngẫu nhiên <span style="opacity:.6">24</span></a><a href="/tag/phuong-phap-backtest?hubtheme=dark">Phương pháp &amp; Backtest <span style="opacity:.6">18</span></a><a href="/tag/vi-mo-vang?hubtheme=dark">Vĩ mô &amp; Vàng <span style="opacity:.6">16</span></a><a href="/tag/triet-hoc-dao?hubtheme=dark">Triết học &amp; Đạo <span style="opacity:.6">15</span></a><a href="/tag/ai-tri-thuc?hubtheme=dark">AI &amp; Tri thức <span style="opacity:.6">15</span></a><a href="/tag/tam-ly-ky-luat?hubtheme=dark">Tâm lý &amp; Kỷ luật <span style="opacity:.6">13</span></a><a href="/tag/chien-luoc-edge?hubtheme=dark">Chiến lược &amp; Edge <span style="opacity:.6">11</span></a><a href="/tag/crypto-blockchain?hubtheme=dark">Crypto &amp; Blockchain <span style="opacity:.6">7</span></a><a href="/tag/khac?hubtheme=dark">Khác <span style="opacity:.6">1</span></a></div></div>
+<div class="widget"><h4><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="5" rx="1"></rect><path d="M5 9v11h14V9M9 13h6"></path></svg>Lưu trữ</h4><div class="archive"><details class="arch-y" open=""><summary><a href="/archive/2026?hubtheme=dark">2026</a> <span style="opacity:.6">62</span></summary><div class="arch-months"><a href="/archive/2026/11?hubtheme=dark" class="arch-m">Th11 <span style="opacity:.6">2</span></a><a href="/archive/2026/10?hubtheme=dark" class="arch-m">Th10 <span style="opacity:.6">13</span></a><a href="/archive/2026/09?hubtheme=dark" class="arch-m">Th9 <span style="opacity:.6">7</span></a><a href="/archive/2026/08?hubtheme=dark" class="arch-m">Th8 <span style="opacity:.6">8</span></a><a href="/archive/2026/07?hubtheme=dark" class="arch-m">Th7 <span style="opacity:.6">3</span></a><a href="/archive/2026/06?hubtheme=dark" class="arch-m">Th6 <span style="opacity:.6">5</span></a><a href="/archive/2026/05?hubtheme=dark" class="arch-m">Th5 <span style="opacity:.6">3</span></a><a href="/archive/2026/04?hubtheme=dark" class="arch-m">Th4 <span style="opacity:.6">6</span></a><a href="/archive/2026/03?hubtheme=dark" class="arch-m">Th3 <span style="opacity:.6">4</span></a><a href="/archive/2026/02?hubtheme=dark" class="arch-m">Th2 <span style="opacity:.6">3</span></a><a href="/archive/2026/01?hubtheme=dark" class="arch-m">Th1 <span style="opacity:.6">8</span></a></div></details><details class="arch-y"><summary><a href="/archive/2025?hubtheme=dark">2025</a> <span style="opacity:.6">44</span></summary><div class="arch-months"><a href="/archive/2025/12?hubtheme=dark" class="arch-m">Th12 <span style="opacity:.6">7</span></a><a href="/archive/2025/11?hubtheme=dark" class="arch-m">Th11 <span style="opacity:.6">11</span></a><a href="/archive/2025/10?hubtheme=dark" class="arch-m">Th10 <span style="opacity:.6">7</span></a><a href="/archive/2025/09?hubtheme=dark" class="arch-m">Th9 <span style="opacity:.6">2</span></a><a href="/archive/2025/08?hubtheme=dark" class="arch-m">Th8 <span style="opacity:.6">6</span></a><a href="/archive/2025/07?hubtheme=dark" class="arch-m">Th7 <span style="opacity:.6">2</span></a><a href="/archive/2025/05?hubtheme=dark" class="arch-m">Th5 <span style="opacity:.6">1</span></a><a href="/archive/2025/04?hubtheme=dark" class="arch-m">Th4 <span style="opacity:.6">2</span></a><a href="/archive/2025/03?hubtheme=dark" class="arch-m">Th3 <span style="opacity:.6">1</span></a><a href="/archive/2025/01?hubtheme=dark" class="arch-m">Th1 <span style="opacity:.6">5</span></a></div></details><details class="arch-y"><summary><a href="/archive/2024?hubtheme=dark">2024</a> <span style="opacity:.6">12</span></summary><div class="arch-months"><a href="/archive/2024/12?hubtheme=dark" class="arch-m">Th12 <span style="opacity:.6">5</span></a><a href="/archive/2024/11?hubtheme=dark" class="arch-m">Th11 <span style="opacity:.6">4</span></a><a href="/archive/2024/10?hubtheme=dark" class="arch-m">Th10 <span style="opacity:.6">3</span></a></div></details></div></div>
+<script>(function(){var P=[["ĐẠO ĐỨC KINH KỲ 2: LIỆU ĐẠO CÓ KHẢ ĐẠO?", "/2026/10/dao-duc-kinh-ky-2-lieu-dao-co-kha-dao"], ["TẤT TẬT VỀ LÝ THUYẾT TRÒ CHƠI", "/2026/10/tat-tat-ve-ly-thuyet-tro-choi"], ["ĐẠO ĐỨC KINH KỲ 1: TẬP LÀM VUA... CON", "/2026/11/dao-duc-kinh-ky-1-tap-lam-vua-con"], ["DOSTOEVSKY VÀ CHIẾC GƯƠNG CỦA MỘT THẰNG NGU", "/2026/11/dostoevsky-va-chiec-guong-cua-mot-thang-ngu"], ["LÀM SAO BIẾT MÌNH ĐÚNG?", "/2026/10/lam-sao-biet-minh-dung"], ["RỐT CUỘC CÁI GÌ ĐANG TỒN TẠI?", "/2026/10/rot-cuoc-cai-gi-dang-ton-tai"], ["PHÁ CHẤP - CUỘC THI LÀM NGƯỜI", "/2026/10/pha-chap-cuoc-thi-lam-nguoi"], ["PHÁT FREE KHÓA HỌC LÀM GIÀU 10 TỎI", "/2026/09/phat-free-khoa-hoc-lam-giau-10-toi"], ["TOÁN HỌC CỦA TRADER", "/2026/10/toan-hoc-cua-trader"], ["TIỀN TỰ DO", "/2026/09/tien-tu-do"], ["HƯỚNG DẪN TRỞ THÀNH TRIẾT GIA", "/2026/10/huong-dan-tro-thanh-triet-gia"], ["NẾU TẤT CẢ ĐỀU GIÁC NGỘ, XÃ HỘI CÓ ĐI LÙI KHÔNG?", "/2026/10/neu-tat-ca-deu-giac-ngo-xa-hoi-co-di-lui-khong"], ["KHI TOÁN ĐÚNG MÀ VẪN SAI", "/2026/10/khi-toan-dung-ma-van-sai"], ["TRADER GIẢI THÍCH NOBEL HÓA HỌC 2026", "/2026/10/trader-giai-thich-nobel-hoa-hoc-2026"], ["LUẬN VỀ TRUNG LUẬN, CUỘC TRUY TÌM BẢN CHẤT THẾ GIỚI", "/2026/10/luan-ve-trung-luan"], ["MÁY LÀM MÀ MÌNH KHÔNG BIẾT NÓ LÀM GÌ?", "/2026/10/may-lam-ma-minh-khong-biet"], ["TA LÀ AI?", "/2026/10/ta-la-ai"], ["TRUSTLESS Ở CHỖ NÀO?", "/2026/09/trustless-o-cho-nao"], ["NHÀ ĐẦU TƯ CÔNG NGHỆ!", "/2026/09/nha-dau-tu-cong-nghe"], ["AI SẼ HỦY DIỆT LOÀI NGƯỜI NHƯ THẾ NÀO?", "/2026/09/ai-se-huy-diet-loai-nguoi-như-the-nao"], ["TẠI SAO LẠI CÓ THIÊN NGA ĐEN?", "/2026/09/tai-sao-lai-co-thien-nga-den"], ["LỖI PHI CÔNG", "/2026/09/loi-phi-cong"], ["CHẶT CỦI, GÁNH NƯỚC, NẤU CƠM", "/2026/08/chat-cui-ganh-nuoc-nau-com"], ["TẠI SAO BITCOIN CÓ THỂ TĂNG DÀI HẠN?", "/2026/08/tai-sao-bitcoin-co-the-tang-dai-han"], ["KỲ VỌNG LÀ ẢO GIÁC?", "/2026/08/ky-vong-la-ao-giac"], ["THẾ ĐỨNG", "/2026/08/the-dung"], ["“CÁI TÔI” NẰM Ở ĐÂU?", "/2026/08/cai-toi-nam-o-dau"], ["LÀM GÌ KHI KHÔNG THỂ BIẾT CHẮC?", "/2026/08/lam-gi-khi-khong-the-biet-chac"], ["NGẪU NHIÊN LÀ GÌ?", "/2026/08/ngau-nhien-la-gi"], ["XÁC SUẤT LÀ GÌ?", "/2026/08/xac-suat-la-gi"], ["TỪ VÔ NGÃ ĐẾN ĐẠI NGÃ DUY TÂM", "/2026/07/tu-vo-nga-den-dai-nga-duy-tam"], ["ĐỪNG CHƠI CÒ QUAY NGA MỘT MÌNH!", "/2026/07/dung-choi-co-quay-nga-mot-minh"], ["THỊ TRƯỜNG CÓ BỊ THAO TÚNG KHÔNG?", "/2026/07/thi-truong-co-bi-thao-tung-khong"], ["HUẤN LUYỆN ĐỂ AI AGENT TRADE HỘ?", "/2026/06/huan-luyen-de-ai-agent-trade-ho"], ["NGÓN TAY CHỈ TRĂNG", "/2026/06/ngon-tay-chi-trang"], ["HÃY GIẾT CON CHÓ", "/2026/06/hay-giet-con-cho"], ["TRỰC GIÁC TRONG TRADING", "/2026/06/truc-giac-trong-trading"], ["HÒN ĐÁ THỬ VÀNG", "/2026/06/hon-thu-vang"], ["LIỆU CÓ THỂ THẮNG TRONG TRADING?", "/2026/01/trading-co-phai-co-bac"], ["GIÁC NGỘ LÀ GÌ?", "/2026/05/giac-ngo-la-gi"], ["VÒNG LẶP PHẢN THÂN MỚI CỦA THỜI ĐẠI", "/2026/05/vong-lap-phan-than-moi-cua-thoi-dai"], ["AI CÓ THỰC SỰ \"BIẾT\"?", "/2026/05/ai-co-thuc-su-biet"], ["TẠI SAO QUANT GIỎI MẤY THÌ CŨNG PHẢI THẮP NHANG?", "/2026/04/tai-sao-quant-gioi-may-thi-cung-phai-thap-nhang"], ["ĐẠO PHẬT VÀ MŨI TÊN ĐỘC", "/2026/04/dao-phat-va-mui-ten-doc"], ["EDGE CỦA VÔ NGÃ", "/2026/04/edge-cua-vo-nga-trong-thuc-chien"], ["AI CÓ GIẾT THỊ TRƯỜNG KHÔNG?", "/2026/04/ai-co-giet-thi-truong-khong"], ["TRẦN KỸ NĂNG AI VÀ SKIN IN THE GAME", "/2026/04/tran-ky-nang-ai-va-skin-in-game"], ["KIẾN THỨC CHẲNG THUỘC VỀ AI CẢ!", "/2026/04/kien-thuc-chang-thuoc-ve-ai-ca"], ["ĐẠO ĐỨC KINH DƯỚI GÓC NHÌN KIẾN TRÚC HỆ THỐNG", "/2026/03/dao-duc-kinh-duoi-goc-nhin-kien-truc-he-thong"], ["NGOẠI LỆ GÃY CHÂN, VẤN ĐỀ CỦA MỌI MÔ HÌNH MÁY TÍNH", "/2026/03/ngoai-le-gay-chan-van-de-cua-moi-mo-hinh-may-tinh"], ["TRÍ TUỆ NHÂN TẠO, BLOCKCHAIN VÀ ĐÍCH ĐẾN CỦA TRUSTLESS.", "/2026/03/tri-tue-nhan-tao-blockchain-va-dich-den-cua-trustless"], ["CÓ BAO NHIÊU TIỀN THÌ TỰ DO TÀI CHÍNH?", "/2026/03/co-bao-nhieu-tien-thi-tu-do-tai-chinh"], ["CẤU TRÚC THỰC SỰ CỦA GIÀU CÓ", "/2026/02/cau-truc-thuc-su-cua-giau-co"], ["TRADING VÀ CÂU CHUYỆN BẮT CUA", "/2026/02/trading-va-cau-chuyen-bat-cua"], ["GIAO DỊCH THỰC SỰ LÀ LÀM CÁI QUÁI GÌ?", "/2026/02/giao-dich-thuc-su-la-lam-cai-quai-gi"], ["VÀNG VÀ CÂU CHUYỆN ĐẤM NHAU CỦA CÁC ANH LỚN", "/2026/01/vang-va-cau-chuyen-dam-nhau-cua-cac-anh-lon"], ["ĐẦU TƯ THỰC SỰ LÀ LÀM CÁI QUÁI GÌ?", "/2026/01/dau-tu-thuc-su-la-lam-cai-quai-gi"], ["TRUSTLESS VÀ NIỀM TIN TRONG KỶ NGUYÊN PHÂN CỰC", "/2026/01/trustless-va-niem-tin-trong-ky-nguyen-phan-cuc"], ["ẢO GIÁC TỐI ƯU", "/2026/01/ao-giac-toi-uu"], ["BÍ QUYẾT ĐỂ TRỞ THÀNH HUYỀN THOẠI TRADER!", "/2026/01/bi-quyet-de-tro-thanh-huyen-thoai-trader"], ["GIẢI MÃ TÂM LÝ GIAO DỊCH", "/2026/01/giai-ma-tam-ly-giao-dich"], ["TƯ DUY KIẾN TRÚC SƯ VÀ TƯ DUY THỢ XÂY", "/2026/01/tu-duy-kien-truc-su-va-tu-duy-tho-xay"], ["VÒNG TRÒN PHẢN THÂN CỦA NGẪU NHIÊN", "/2025/12/vong-tron-phan-than-cua-ngau-nhien"], ["ÔNG GIÀ NÔ EN VÀ KỶ NGUYÊN TIỀN RẺ", "/2025/12/ong-gia-no-en-va-ky-nguyen-tien-re"], ["CHIẾN LƯỢC THỰC SỰ ĐỂ CHIẾN THẮNG TRONG CUỘC SỐNG", "/2025/12/chien-luoc-thuc-su-de-chien-thang-trong-cuoc-song"], ["TRUSTLESS", "/2025/12/trustless"], ["PHÂN PHỐI XÁC SUẤT, EXTREMISTAN VÀ TREND-FOLLOWING", "/2025/12/phan-phoi-xac-suat-extremistan-va-trend-following"], ["CÁI BẪY CỦA SỰ TRUNG BÌNH", "/2025/12/cai-bay-cua-su-trung-binh"], ["HIỂU ĐẠO LÀ HIỂU TRADE!", "/2025/12/hieu-dao-la-hieu-trade"], ["GIẢI MÃ NGHỊCH LÝ CON TÀU THESEUS & CÁI “TÔI”", "/2025/11/giai-ma-nghich-ly-con-tau-theseus-cai-toi"], ["HÃY ĐƯA BITCOIN VÀO VIỆN BẢO TÀNG ĐỒ ĐÁ!", "/2025/11/hay-dua-bitcoin-vao-vien-bao-tang-do-da"], ["GIẢI ẢO PHẬT GIÁO!", "/2025/11/giai-ao-phat-giao"], ["HIỂU SAI VỀ VÔ NGÃ!", "/2025/11/hieu-sai-ve-vo-nga"], ["TẤT TẬT VỀ ĐẦU TƯ TÀI CHÍNH!", "/2025/11/tat-tat-ve-dau-tu-tai-chinh"], ["TRIẾT HỌC LÀM QUÁI GÌ?", "/2025/11/triet-hoc-lam-quai-gi"], ["Giải quyết nan đề quy nạp, độ chắc chắn của backtest", "/2025/11/giai-quyet-nan-de-quy-nap-do-chac-chan-cua-backtest"], ["THỰC TẠI LÀ GÌ?", "/2025/11/thuc-tai-la-gi"], ["Ảo giác Nhị Nguyên", "/2025/11/ao-giac-nhi-nguyen"], ["QUY NẠP NGÂY THƠ, CĂN BỆNH KINH NIÊN CỦA GIỚI ĐẦU TƯ!", "/2025/11/quy-nap-ngay-tho-can-benh-kinh-nien-cua-gioi-dau-tu"], ["TRADING CÓ PHẢI CỜ BẠC?", "/2025/11/trading-co-phai-co-bac"], ["TIỀN BIẾN ĐI ĐÂU KHI THỊ TRƯỜNG SỤP?", "/2025/10/tien-bien-di-dau-khi-thi-truong-sup"], ["Vì sao trading không thể dạy?", "/2025/10/vi-sao-trading-khong-day"], ["Niềm tin vào vàng thực sự là niềm tin vào cái gì?", "/2025/10/niem-tin-vao-vang-thuc-su-la-niem-tin-vao-cai-gi"], ["Trò bẩn giao dịch nội gián", "/2025/10/tro-ban-giao-dich-noi-gian"], ["CHÚNG TA CÓ THỂ SẮP CÓ THE BIG SHORT TIẾP THEO", "/2025/10/chung-ta-co-sap-co-o-big-short-tiep-theo"], ["Định danh cầu nối, hướng đi phù hợp để quản lý Crypto", "/2025/10/mong-la-sap-toi-nha-nuoc-se-trien-khai"], ["Thiên nga xám tiếp theo của thị trường tài chính", "/2025/10/thien-nga-xam-tiep-theo-cua-thi-truong-tai-chinh"], ["KHÔNG PHẢI CỨ FED HẠ LÃI SUẤT LÀ BƠM TIỀN!", "/2025/09/khong-phai-cu-fed-ha-lai-suat-la-bom-tien"], ["ĐỪNG NHẦM LẪN GIỮA KẾT QUẢ TỐT VÀ PHƯƠNG PHÁP ĐÚNG!", "/2025/09/su-nham-lan-ket-qua-giua-ket-qua-tot-va"], ["CON ĐƯỜNG TRUNG ĐẠO TRONG GIAO DỊCH!", "/2025/08/con-duong-trung-dao-trong-giao-dich"], ["Nan đề quy nạp trong backtest chiến lược giao dịch", "/2025/08/nan-de-quy-nap-trong-backtest-chien-luoc-giao-dich"], ["Tại sao dự đoán giá thị trường lại khó?", "/2025/08/tai-sao-du-doan-gia-thi-truong-lai-kho"], ["CÁCH CHỌN ĐÚNG COIN/TOKEN ĐỂ ĐẦU TƯ!", "/2025/08/cach-chon-dung-cointoken-de-dau-tu"], ["ĐẦU TƯ VÀO CRYPTO LÀ ĐẦU TƯ VÀO CÁI GÌ?", "/2025/08/dau-tu-vao-crypto-la-dau-tu-vao-cai-gi"], ["Công thức toán học đã thay đổi cuộc đời mình.", "/2025/08/cong-thuc-toan-hoc-thay-doi-cuoc-doi-minh"], ["Trade và đầu tư: Hai kiểu niềm tin đối nghịch", "/2025/07/trade-va-dau-tu-hai-kieu-niem-tin-doi-nghich"], ["Bản chất thật sự của thị trường!", "/2025/07/ban-chat-that-su-cua-thi-truong"], ["Chén thánh và rủi ro đuôi trong giao dịch!", "/2025/05/chen-thanh-va-rui-ro-duoi-trong-giao-dich"], ["Đừng dán mác Thiên Nga Đen cho mọi thứ!", "/2025/04/dung-dan-mac-thien-nga-den-cho-moi-thu"], ["Tài chính hành vi, lý thuyết triển vọng", "/2025/04/tai-chinh-hanh-vi-ly-thuyet-trien-vong"], ["Ngẫu Nhiên, Hiệu Quả và Cơ Hội Từ Xu Hướng", "/2025/03/ngau-nhien-hieu-qua-va-co-hoi-tu-xu-huong"], ["Định lý Bất Toàn trong Giao dịch phần 2: Tầm quan trọng của trực giác", "/2025/01/dinh-ly-bat-toan-trong-giao-dich-phan-2-tam-quan-trong-cua-truc-giac"], ["Đòn bẩy Forex: Lợi thế lớn mà nhiều người không biết tận dụng", "/2025/01/don-bay-forex-loi-lon-ma-nhieu-nguoi"], ["Drawdown - rào cản lớn nhất ngăn trader đến lợi nhuân!", "/2025/01/vuot-qua-drawdown-rao-can-lon-nhat-ngan"], ["Tại sao giá di chuyển?", "/2025/01/tai-sao-gia-di-chuyen"], ["Hãy từ bỏ giao dịch khi còn cơ hội!", "/2025/01/hay-tu-bo-giao-dich-khi-con-co-hoi"], ["Thị trường tài chính có phải là một trò chơi có tổng bằng 0?", "/2024/12/thi-truong-tai-chinh-co-phai-la-mot-tro-choi-co-tong-bang-0"], ["Tại Sao Nên Giao Dịch Trên Khung Thời Gian Lớn Hơn", "/2024/12/tai-sao-nen-giao-dich-tren-khung-thoi-gian-lon-hon"], ["\"Dòng tiền thông minh\" và sức mạnh của sự đơn giản.", "/2024/12/dong-tien-thong-minh-va-suc-manh-cua-su-don-gian"], ["Công cụ cho Price Action trader: Loại bỏ nến chưa đóng trên biểu đồ", "/2024/12/cong-cu-cho-price-action-trader-loai-bo-nen-chua-dong-tren-bieu-do"], ["Chu kỳ 4 năm, bitcoin sẽ đi về đâu?", "/2024/12/chu-ky-4-nam-bitcoin-se-di-ve-dau"], ["Trader và bài học từ sự ngây thơ", "/2024/11/trader-va-bai-hoc-tu-su-ngay-tho"], ["Lợi thế (Edge) và Giá trị Kỳ vọng (Expected Value) trong Giao Dịch Tài Chính", "/2024/11/loi-edge-va-gia-tri-ky-vong-expected"], ["Định lý bất toàn và mối liên hệ với giao dịch", "/2024/11/dinh-ly-bat-toan-va-moi-lien-he-voi-giao-dich"], ["Ảo Tưởng Kiểm Soát, Vai Trò Của May Mắn Trong Trading", "/2024/11/ao-tuong-kiem-soat-vai-tro-cua-may-man-trong-trading"], ["Các trường phái giao dịch và đầu tư", "/2024/10/lua-chon-truong-phai-giao-dich"], ["CÔNG CỤ MIỄN PHÍ HỖ TRỢ TRADER", "/2024/10/cac-cong-cu-va-uong-link-ho-tro-nha"], ["Đánh giá các mô hình quỹ cấp vốn hiện tại", "/2024/10/danh-gia-cac-mo-hinh-quy-cap-von-hien-tai_31"]];var q=document.getElementById("q"),r=document.getElementById("sres");
+function f(){var v=q.value.trim().toLowerCase();if(!v){r.innerHTML="";return;}
+var h=P.filter(function(x){return x[0].toLowerCase().indexOf(v)>=0}).slice(0,8)
+.map(function(x){return '<div class="pop"><a href="'+x[1]+'">'+x[0]+'</a></div>'}).join("");
+r.innerHTML=h||"<p style=\"color:var(--mut);font-size:13px;padding:8px 0\">Không thấy bài nào.</p>";}
+q.addEventListener("input",f);})();</script>
+</aside>
+</div>
+<footer class="site"><div class="wrap">
+  <p class="disclaimer">Mọi công cụ/thông tin cung cấp bởi blog này được dùng cho mục đích nghiên cứu, tham khảo cá nhân, KHÔNG phải khuyến nghị đầu tư.</p>
+  <p style="margin:0">Turtle Trading</p>
+</div></footer>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon="{&quot;version&quot;:&quot;2024.11.0&quot;,&quot;token&quot;:&quot;2d44fc1e90814bdca290fe35ca294f62&quot;,&quot;r&quot;:1,&quot;spa&quot;:2}" crossorigin="anonymous"></script>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a62edcc45ea12f82',t:'MTc5NjA5NDI0NA=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a62edcc45ea12f82',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><iframe height="1" width="1" style="position: absolute; top: 0px; left: 0px; border-width: medium; border-style: none; border-color: currentcolor; border-image: initial; visibility: hidden;"></iframe>
+
+</body></html>

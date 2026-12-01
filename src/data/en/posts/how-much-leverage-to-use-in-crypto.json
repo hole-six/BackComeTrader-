@@ -1,0 +1,140 @@
+{
+ "slug": "how-much-leverage-to-use-in-crypto",
+ "lang": "en",
+ "url": "/en/how-much-leverage-to-use-in-crypto",
+ "title": "How Much Leverage To Use In Crypto Futures: A Risk-Based Framework",
+ "seoTitle": "How Much Leverage To Use In Crypto Futures? A Framework",
+ "description": "How much leverage to use in crypto futures: size from risk and stop distance, test liquidation gaps against a year of BTC data, with a worked example.",
+ "excerpt": "Leverage decides your distance to liquidation, not your risk. Build position size from a 1% risk and a…",
+ "category": "knowledge",
+ "categoryName": "Trading Basics",
+ "categories": [
+  "knowledge",
+  "crypto"
+ ],
+ "tags": [
+  "Crypto"
+ ],
+ "author": "backcom",
+ "reviewer": "jack",
+ "published": "2026-11-26",
+ "updated": "2026-11-25",
+ "publishedAt": "2026-11-26T00:00:00+00:00",
+ "updatedAt": "2026-11-25T17:29:05+00:00",
+ "readingMinutes": 11,
+ "cover": "/assets/img/posts/media/2026/11/how-much-leverage-to-use-in-crypto-thumbnail-2.webp",
+ "coverAlt": "How much leverage to use in crypto futures: a glass dial with a red warning zone on a dark stone pedestal",
+ "coverCard": "/assets/img/posts/media/2026/11/how-much-leverage-to-use-in-crypto-thumbnail-2-card.webp",
+ "summaryLabel": "Summary",
+ "summary": "Use as little leverage as the trade needs, and choose it last: fix your risk, such as 1% of the account, place the stop where the idea is proven wrong, size the position from risk divided by stop distance, then pick the lowest leverage that funds the margin. Leverage sets how close liquidation sits, not how much you can lose.",
+ "toc": [
+  {
+   "id": "1_how_much_leverage_to_use_in_crypto_futures_what_is_the_short_answer",
+   "text": "1. How Much Leverage To Use In Crypto Futures: What Is The Short Answer?",
+   "level": 2
+  },
+  {
+   "id": "2_how_are_leverage_and_liquidation_distance_linked",
+   "text": "2. How Are Leverage And Liquidation Distance Linked?",
+   "level": 2
+  },
+  {
+   "id": "3_what_did_bitcoin_actually_do_to_each_leverage_level_over_a_year",
+   "text": "3. What Did Bitcoin Actually Do To Each Leverage Level Over A Year?",
+   "level": 2
+  },
+  {
+   "id": "4_how_do_you_calculate_leverage_from_risk_per_trade",
+   "text": "4. How Do You Calculate Leverage From Risk Per Trade?",
+   "level": 2
+  },
+  {
+   "id": "5_which_rules_keep_leverage_from_becoming_the_risk",
+   "text": "5. Which Rules Keep Leverage From Becoming The Risk?",
+   "level": 2
+  },
+  {
+   "id": "6_what_is_a_reasonable_leverage_for_beginners_in_crypto",
+   "text": "6. What Is A Reasonable Leverage For Beginners In Crypto?",
+   "level": 2
+  },
+  {
+   "id": "frequently_asked_questions_faq_about_crypto_leverage",
+   "text": "Frequently Asked Questions (FAQ) About Crypto Leverage",
+   "level": 2
+  },
+  {
+   "id": "what_is_the_best_leverage_for_crypto_futures",
+   "text": "What Is The Best Leverage For Crypto Futures?",
+   "level": 3
+  },
+  {
+   "id": "what_is_safe_leverage_in_crypto_and_is_10x_safe",
+   "text": "What Is Safe Leverage In Crypto, And Is 10x Safe?",
+   "level": 3
+  },
+  {
+   "id": "does_higher_leverage_mean_higher_profit",
+   "text": "Does Higher Leverage Mean Higher Profit?",
+   "level": 3
+  },
+  {
+   "id": "how_do_i_know_my_liquidation_price_before_i_trade",
+   "text": "How Do I Know My Liquidation Price Before I Trade?",
+   "level": 3
+  },
+  {
+   "id": "conclusion_let_your_stop_choose_the_leverage",
+   "text": "Conclusion: Let Your Stop Choose The Leverage",
+   "level": 2
+  }
+ ],
+ "html": "<p>Most traders pick leverage first and ask questions later: 10x because a friend uses it, 50x because the exchange offers it. That order is backwards. The question of <strong>how much leverage to use in crypto futures</strong> has no single correct number, because leverage does not decide how much you can lose. Your <strong>position size and your stop-loss distance</strong> do. Leverage only decides how close your liquidation price sits to your entry. In this article, BackComTrader builds a risk-based framework, tests it against a year of real BTC daily candles and shows a worked example with clearly hypothetical numbers.</p>\n<h2 id=\"1_how_much_leverage_to_use_in_crypto_futures_what_is_the_short_answer\">1. How Much Leverage To Use In Crypto Futures: What Is The Short Answer?</h2>\n<figure><img src=\"/assets/img/posts/media/2026/11/how-much-leverage-short-answer-four-steps.webp\" alt=\"How much leverage to use in crypto futures in four steps: fix risk, place stop, calculate size, choose leverage last\" width=\"1920\" height=\"1080\" loading=\"lazy\" decoding=\"async\"><figcaption>How Much Leverage To Use In Crypto Futures: What Is The Short Answer?</figcaption></figure>\n<p><strong>The honest answer is \"as little as your trade needs\", and the amount follows from your stop, not the other way round.</strong> Kraken's educational guide on <a href=\"https://www.kraken.com/learn/futures-trading-position-sizing-leverage\">position sizing with leverage</a> states it plainly: leverage does not change how much you should risk per trade, it changes how small your position needs to be to keep that risk constant. The same guide describes 0.5% to 2% of the account per trade as a common approach.</p>\n<p>That gives a sizing order worth memorising:</p>\n<ul><li><strong>Fix the risk:</strong> decide the share of your account you accept losing if the trade fails, for example 1%.</li><li><strong>Place the stop:</strong> put it where your trade idea is proven wrong, based on the chart rather than on a leverage number.</li><li><strong>Calculate the size:</strong> position size follows from risk divided by stop distance.</li><li><strong>Choose leverage last:</strong> pick the lowest setting that funds the margin and keeps liquidation far behind your stop.</li></ul>\n<p>No source can name a universal safe number, because none knows your stop distance, your coin or your account size. If you want the basics first, our explainer on <a href=\"/en/what-is-leverage-in-crypto-trading\">what leverage is in crypto trading</a> covers the mechanics.</p>\n<h2 id=\"2_how_are_leverage_and_liquidation_distance_linked\">2. How Are Leverage And Liquidation Distance Linked?</h2>\n<figure><img src=\"/assets/img/posts/media/2026/11/leverage-and-liquidation-distance-link.webp\" alt=\"Leverage and liquidation distance: switches from 3x to 100x show the gap to liquidation shrinking as leverage rises\" width=\"1920\" height=\"1080\" loading=\"lazy\" decoding=\"async\"><figcaption>How Are Leverage And Liquidation Distance Linked?</figcaption></figure>\n<p><strong>Liquidation distance is the percentage move against your position that wipes out your margin, and it shrinks as leverage rises.</strong> The link between <strong>leverage and liquidation distance</strong> is close to mechanical, which is why a \"safe leverage in crypto\" cannot be named without knowing where your stop sits. On an isolated position, a rough shortcut is:</p>\n<p><strong>Liquidation distance ≈ 1 ÷ Leverage − Maintenance Margin Rate</strong></p>\n<p>Exchanges use tiered maintenance rates that depend on position size, and they add fees, so real figures differ. Binance's <a href=\"https://www.binance.com/en/support/faq/b3c689c1f50a44cabb3a84e663b81d93\">liquidation formula FAQ</a> explains that maintenance margin equals position notional times the tier's rate, minus a tier-specific amount. For this article we assume a flat 0.4% rate so the numbers are easy to follow. It is an illustration, not a quote from any exchange.</p>\n<div data-block=\"table\"><table><thead><tr><th>Leverage</th><th>Approx. liquidation distance</th><th>Long entered at 60,000 USDT liquidates near</th></tr></thead><tbody><tr><td>3x</td><td>32.9%</td><td>40,240</td></tr><tr><td>5x</td><td>19.6%</td><td>48,240</td></tr><tr><td>10x</td><td>9.6%</td><td>54,240</td></tr><tr><td>20x</td><td>4.6%</td><td>57,240</td></tr><tr><td>50x</td><td>1.6%</td><td>59,040</td></tr><tr><td>100x</td><td>0.6%</td><td>59,640</td></tr></tbody></table>\n</div>\n<p><strong>Hypothetical entry price and a flat 0.4% maintenance rate; fees and tiers are ignored, so check the liquidation price your own exchange shows before opening a trade.</strong></p>\n<p>Two details change the picture in practice. First, Binance's <a href=\"https://www.binance.com/en/support/faq/360033525271\">liquidation protocol page</a> says liquidation happens when the <strong>mark price</strong> reaches the liquidation price, not the last traded price. Second, the same page warns that in a volatile market a position can be closed at a price different from the calculated one, so the number on your screen is a guide rather than a guarantee. For a step-by-step version of the calculation, see our guide on <a href=\"/en/how-to-calculate-liquidation-price\">how to calculate liquidation price</a>.</p>\n<h2 id=\"3_what_did_bitcoin_actually_do_to_each_leverage_level_over_a_year\">3. What Did Bitcoin Actually Do To Each Leverage Level Over A Year?</h2>\n<p><strong>A year of daily candles shows that the highest leverage settings sit inside normal daily movement.</strong> We took Binance BTCUSDT daily candles from 25 November 2025 to 24 November 2026 (365 days, UTC) and counted the days on which price moved at least a given distance from the day's open, down for a long or up for a short.</p>\n<div data-block=\"table\"><table><thead><tr><th>Leverage (approx. distance)</th><th>Days price fell that far from the open (long)</th><th>Days price rose that far from the open (short)</th></tr></thead><tbody><tr><td>100x (0.6%)</td><td>263 of 365 (72%)</td><td>264 of 365 (72%)</td></tr><tr><td>50x (1.6%)</td><td>149 (41%)</td><td>123 (34%)</td></tr><tr><td>20x (4.6%)</td><td>21 (6%)</td><td>23 (6%)</td></tr><tr><td>10x (9.6%)</td><td>2 (0.5%)</td><td>1 (0.3%)</td></tr><tr><td>5x (19.6%)</td><td>0</td><td>0</td></tr></tbody></table>\n</div>\n<p><strong>Source: Binance BTCUSDT daily candles, retrieved 25 November 2026; distances from the table above. This is past data, not a forecast or a recommendation.</strong></p>\n<p>Three readings stand out:</p>\n<ul><li><strong>At 100x, a normal day is enough:</strong> the day's price touched 0.6% against the open on roughly 7 days out of 10.</li><li><strong>The average daily range was 3.37%</strong> (high minus low, as a share of the open), more than double the 50x distance. On 71 of the 365 days the range exceeded the 20x distance of 4.6%.</li><li><strong>The worst day tested an entire leverage tier:</strong> on 5 February 2026 BTC fell 14.79% from the open to the day's low, beyond the 10x distance, while the widest high-to-low range of the year, 18.68%, came the next day.</li></ul>\n<p><strong>The pattern is clear: the move needed to liquidate a 20x position happens roughly one day in sixteen, a 10x position about one day in 180.</strong> Those frequencies come from a single year that included a sharp February sell-off, so a calmer or wilder year would shift them. Treat the table as a way to compare leverage levels against each other, not as a safe-leverage threshold.</p>\n<p>Read the limits honestly. A trader does not enter at the daily open, candles hide the order of moves inside the day, and exchanges trigger liquidation on mark price. The table measures how often the market travels these distances, not how often a specific trader would have been liquidated. When that kind of move cascades through leveraged positions, you get the effect described in our article on <a href=\"/en/what-is-a-liquidation-cascade-crypto\">liquidation cascades</a>.</p>\n<h2 id=\"4_how_do_you_calculate_leverage_from_risk_per_trade\">4. How Do You Calculate Leverage From Risk Per Trade?</h2>\n<figure><img src=\"/assets/img/posts/media/2026/11/calculate-leverage-from-risk-per-trade.webp\" alt=\"Calculate leverage from risk per trade: 1% risk, stop distance, position size, then margin\" width=\"1920\" height=\"1080\" loading=\"lazy\" decoding=\"async\"><figcaption>How Do You Calculate Leverage From Risk Per Trade?</figcaption></figure>\n<p><strong>Start from the loss you accept, then derive the position, then check what leverage that implies.</strong> Kraken's guide gives the sizing formula as account value times risk percentage, divided by the gap between entry and stop-loss price. Here is a hypothetical long, with every number invented for illustration:</p>\n<ul><li><strong>Account:</strong> 2,000 USDT.</li><li><strong>Risk per trade:</strong> 1%, so <strong>20 USDT</strong>.</li><li><strong>Entry:</strong> 60,000 USDT. <strong>Stop:</strong> 58,200 USDT, a distance of 1,800 USDT or 3%.</li></ul>\n<p><strong>Position size = (2,000 × 1%) ÷ (60,000 − 58,200) = 20 ÷ 1,800 = 0.01111 BTC</strong></p>\n<p>That is a notional value of about <strong>666.67 USDT</strong>. If the stop fills, the loss is 0.01111 × 1,800 ≈ 20 USDT, 1% of the account. Now the leverage setting only decides how much margin you lock:</p>\n<div data-block=\"table\"><table><thead><tr><th>Leverage setting</th><th>Margin locked</th><th>Approx. liquidation</th><th>Gap between stop and liquidation</th></tr></thead><tbody><tr><td>3x</td><td>222.22 USDT</td><td>40,240</td><td>17,960 USDT</td></tr><tr><td>10x</td><td>66.67 USDT</td><td>54,240</td><td>3,960 USDT</td></tr><tr><td>20x</td><td>33.33 USDT</td><td>57,240</td><td>960 USDT</td></tr><tr><td>30x</td><td>22.22 USDT</td><td>58,240</td><td>liquidation is 40 USDT above the stop, so it triggers first</td></tr></tbody></table>\n</div>\n<p>Two lessons follow. <strong>First, the risk is identical in every row where the stop can fill:</strong> about 20 USDT. What changes is the buffer. At 30x the liquidation price sits above the stop, so the position is liquidated first and your stop never fills; the planned exit is replaced by the exchange's closing rules. <strong>Second, the effective leverage of this position is only 0.33x</strong> (666.67 ÷ 2,000). A disciplined trade sized from a 3% stop uses a fraction of the account, whatever the exchange slider says.</p>\n<p>A practical rule of thumb used in this article, not an industry standard, is to choose a leverage whose liquidation distance is at least <strong>twice your stop distance</strong>. With a 3% stop, that points to a liquidation distance of 6% or more, which is roughly 15x or lower, so 10x is a sensible ceiling here. For the arithmetic of margin and size, our <a href=\"/en/crypto-futures-leverage-calculator-guide\">futures leverage calculator guide</a> and the <a href=\"/en/tools/position-size-calculator\">position size calculator</a> do the same sums.</p>\n<h2 id=\"5_which_rules_keep_leverage_from_becoming_the_risk\">5. Which Rules Keep Leverage From Becoming The Risk?</h2>\n<figure><img src=\"/assets/img/posts/media/2026/11/rules-that-keep-leverage-in-check.webp\" alt=\"Rules that keep crypto leverage in check: cap risk, lock max leverage, count losses, log every trade\" width=\"1920\" height=\"1080\" loading=\"lazy\" decoding=\"async\"><figcaption>Which Rules Keep Leverage From Becoming The Risk?</figcaption></figure>\n<p><strong>Treat leverage as a setting that must pass a checklist before every trade, not as a tool for making the position bigger.</strong> These habits come up repeatedly in exchange education material and in the mechanics described above:</p>\n<ol><li><strong>Keep the stop well before liquidation.</strong> If the gap is thin, lower the leverage. A stop placed beyond the liquidation price is useless, because the exchange closes the position first.</li><li><strong>Reduce leverage when the stop widens.</strong> A volatile coin needs a wider stop, so the same 1% risk means a smaller position and a bigger buffer. Our guide to <a href=\"/en/crypto-stop-loss-explained\">crypto stop losses</a> covers placement.</li><li><strong>Prefer isolated margin while learning.</strong> It limits the loss to the margin of one position. The differences are in <a href=\"/en/cross-margin-vs-isolated-margin\">cross margin vs isolated margin</a>.</li><li><strong>Do not add margin to rescue a losing trade.</strong> That raises the amount at risk after the idea has already failed. Warning signs are listed in our piece on <a href=\"/en/crypto-margin-call-explained\">crypto margin calls</a>.</li><li><strong>Understand the margin terms.</strong> Initial and maintenance margin decide where liquidation sits; see <a href=\"/en/initial-margin-vs-maintenance-margin-crypto\">initial vs maintenance margin</a>.</li><li><strong>Build in fees and slippage.</strong> Trading fees, funding payments and fast markets all move your real liquidation price closer than the screen suggests.</li><li><strong>Keep a fixed maximum.</strong> Many traders set a personal ceiling, such as 5x or 10x, and never override it during a winning streak.</li></ol>\n<h2 id=\"6_what_is_a_reasonable_leverage_for_beginners_in_crypto\">6. What Is A Reasonable Leverage For Beginners In Crypto?</h2>\n<p><strong>Start with the lowest leverage that lets you place the trade, and judge it by results across many trades rather than by one position.</strong> The data above explains why a low single-digit setting suits <strong>leverage for beginners in crypto</strong>: at 5x, none of the 365 daily candles reached the approximate liquidation distance from the open, while at 20x about 6% of days did. That does not make 5x safe. Losses at 5x still follow your position size, and a coin that is more volatile than Bitcoin can move much further.</p>\n<p>A reasonable first step is practising on a small position, with a stop and the leverage chosen from your 1% sizing, then reviewing every trade in a journal. Increase leverage only if your stops are respected, not because the account has grown.</p>\n<p>Three checks help before you move up a level:</p>\n<ul><li><strong>Review the last 20 trades:</strong> count how many were closed by your own stop and how many by liquidation or by panic. Liquidations should be zero.</li><li><strong>Compare actual loss with planned loss:</strong> if trades regularly lose more than the 1% you set, the problem is execution, not the leverage slider.</li><li><strong>Test a volatile day:</strong> imagine your position on 5 February 2026, when BTC fell 14.79% from the open. If that day ends the trade at your chosen leverage, the setting is too high for the stop you use.</li></ul>\n<h2 id=\"frequently_asked_questions_faq_about_crypto_leverage\">Frequently Asked Questions (FAQ) About Crypto Leverage</h2>\n<div data-block=\"faq\"><details open><summary><h3 id=\"what_is_the_best_leverage_for_crypto_futures\">What Is The Best Leverage For Crypto Futures?</h3>\n</summary><div data-role=\"answer\"><p>There is no best number for everyone. The right setting depends on your stop distance, the coin's volatility and how much of the account you risk per trade. A low setting such as 2x to 5x leaves a wide buffer, but that is a choice, not a rule. Size the position from your stop first, then pick the lowest leverage that gives a wide gap between stop and liquidation.</p>\n</div>\n</details>\n<details><summary><h3 id=\"what_is_safe_leverage_in_crypto_and_is_10x_safe\">What Is Safe Leverage In Crypto, And Is 10x Safe?</h3>\n</summary><div data-role=\"answer\"><p>It depends on what you do with it. At 10x the approximate liquidation distance in our example is about 9.6%. In the last 365 daily BTC candles, 2 days moved that far down from the open, so it can happen even on a large coin. A smaller position with a stop at 3% keeps the loss at your chosen risk, while a full-size position with no stop does not.</p>\n</div>\n</details>\n<details><summary><h3 id=\"does_higher_leverage_mean_higher_profit\">Does Higher Leverage Mean Higher Profit?</h3>\n</summary><div data-role=\"answer\"><p>No. Leverage only reduces the margin needed for a given position, so it magnifies gains and losses of that position equally. Higher leverage also brings liquidation closer, which makes it more likely that a normal swing ends the trade before the idea can play out. Profit depends on your size, entry, exit and costs.</p>\n</div>\n</details>\n<details><summary><h3 id=\"how_do_i_know_my_liquidation_price_before_i_trade\">How Do I Know My Liquidation Price Before I Trade?</h3>\n</summary><div data-role=\"answer\"><p>Open the order ticket on your exchange and read the estimated liquidation price after you enter size and leverage. Compare it with your stop. The estimate uses the exchange's own maintenance margin tiers and can shift with fees, funding and other open positions, so check it again after the order is filled.</p>\n</div>\n</details>\n</div>\n<h2 id=\"conclusion_let_your_stop_choose_the_leverage\">Conclusion: Let Your Stop Choose The Leverage</h2>\n<p>The best answer to <strong>how much leverage to use in crypto futures</strong> is a process: fix the risk at a small share of the account, place the stop where the idea fails, calculate the size and only then choose the leverage that keeps liquidation far behind the stop. The BTC data shows why: very high settings sit inside normal daily movement, while low settings leave room for ordinary volatility. No leverage level removes the risk of losing money.</p>\n<blockquote><p><strong>Disclaimer:</strong> This content is compiled by BackComTrader for information only and is not investment advice. Futures trading carries a high risk of loss, including loss of your entire margin. Numbers in the worked example are hypothetical and past BTC data is not a forecast.</p>\n</blockquote>\n<aside data-block=\"top-brokers\" aria-label=\"Top Trusted Forex Brokers 2026\"><p data-role=\"badge\">★ Recommended</p>\n<p data-role=\"title\">Top Trusted Forex Brokers 2026</p>\n<ul><li><a href=\"https://go.backcom.io/exness\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/01/exness.webp\" alt=\"Exness\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Exness</strong><span data-role=\"rating\">4.9</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://go.backcom.io/xm\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/12/xm.webp\" alt=\"XM\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>XM</strong><span data-role=\"rating\">4.8</span><span data-role=\"label\">90% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://go.backcom.io/hfm\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/05/hfm.webp\" alt=\"HFM\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>HFM</strong><span data-role=\"rating\">4.7</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://go.backcom.io/vantage\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/03/idQAXq_VIl_logos.webp\" alt=\"Vantage\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Vantage</strong><span data-role=\"rating\">4.6</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://ic.com/?camp=95095\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/08/ICMarkets.webp\" alt=\"IC Markets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>IC Markets</strong><span data-role=\"rating\">4.6</span><span data-role=\"label\">$4 / lot Rebate</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://vtm.pro/la5-com/vi/0kpZyuRX\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/04/vtmarkets.webp\" alt=\"VTMarkets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>VTMarkets</strong><span data-role=\"rating\">4.5</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://go.backcom.io/ecmarkets\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/04/ec-markets.webp\" alt=\"ECMarkets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>ECMarkets</strong><span data-role=\"rating\">4.4</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://ultgo.com/la-com/ENGLISH/BX0KiiF3\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/12/ultima.webp\" alt=\"Ultima\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Ultima</strong><span data-role=\"rating\">4.4</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li></ul>\n</aside>",
+ "faq": [
+  {
+   "q": "What Is The Best Leverage For Crypto Futures?",
+   "a": "There is no best number for everyone. The right setting depends on your stop distance, the coin's volatility and how much of the account you risk per trade. A low setting such as 2x to 5x leaves a wide buffer, but that is a choice, not a rule. Size the position from your stop first, then pick the lowest leverage that gives a wide gap between stop and liquidation."
+  },
+  {
+   "q": "What Is Safe Leverage In Crypto, And Is 10x Safe?",
+   "a": "It depends on what you do with it. At 10x the approximate liquidation distance in our example is about 9.6%. In the last 365 daily BTC candles, 2 days moved that far down from the open, so it can happen even on a large coin. A smaller position with a stop at 3% keeps the loss at your chosen risk, while a full-size position with no stop does not."
+  },
+  {
+   "q": "Does Higher Leverage Mean Higher Profit?",
+   "a": "No. Leverage only reduces the margin needed for a given position, so it magnifies gains and losses of that position equally. Higher leverage also brings liquidation closer, which makes it more likely that a normal swing ends the trade before the idea can play out. Profit depends on your size, entry, exit and costs."
+  },
+  {
+   "q": "How Do I Know My Liquidation Price Before I Trade?",
+   "a": "Open the order ticket on your exchange and read the estimated liquidation price after you enter size and leverage. Compare it with your stop. The estimate uses the exchange's own maintenance margin tiers and can shift with fees, funding and other open positions, so check it again after the order is filled."
+  }
+ ],
+ "related": [
+  "crypto-deposit-memo-tag-explained",
+  "oco-order-crypto-explained",
+  "average-entry-price-crypto-futures-formula"
+ ],
+ "alternates": {
+  "en": "/en/how-much-leverage-to-use-in-crypto"
+ },
+ "blocks": [
+  "faq",
+  "table",
+  "top-brokers"
+ ],
+ "source": "https://backcom.io/en/how-much-leverage-to-use-in-crypto",
+ "listReadingMinutes": 12,
+ "images": [
+  "/assets/img/posts/media/2026/11/how-much-leverage-short-answer-four-steps.webp",
+  "/assets/img/posts/media/2026/11/leverage-and-liquidation-distance-link.webp",
+  "/assets/img/posts/media/2026/11/calculate-leverage-from-risk-per-trade.webp",
+  "/assets/img/posts/media/2026/11/rules-that-keep-leverage-in-check.webp",
+  "/assets/img/posts/uploads/2026/01/exness.webp",
+  "/assets/img/posts/uploads/2025/12/xm.webp",
+  "/assets/img/posts/uploads/2025/05/hfm.webp",
+  "/assets/img/posts/uploads/2026/03/idQAXq_VIl_logos.webp",
+  "/assets/img/posts/uploads/2026/08/ICMarkets.webp",
+  "/assets/img/posts/uploads/2026/04/vtmarkets.webp",
+  "/assets/img/posts/uploads/2026/04/ec-markets.webp",
+  "/assets/img/posts/uploads/2025/12/ultima.webp"
+ ]
+}

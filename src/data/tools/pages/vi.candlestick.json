@@ -1,0 +1,210 @@
+{
+ "title": "Mô Hình Nến Nhật: 44 Mẫu Nến + 9 Mô Hình Giá | BackComTrader",
+ "description": "Tra cứu 44 mô hình nến Nhật và 9 mô hình giá dạng flashcard: nến búa, pinbar, nhấn chìm, mẹ bồng con… mỗi mẫu có biểu đồ ví dụ, điểm vào lệnh và cắt lỗ.",
+ "crumbs": [
+  {
+   "label": "Trang Chủ",
+   "href": "/vi"
+  },
+  {
+   "label": "Công Cụ",
+   "href": "/vi/tools"
+  },
+  {
+   "label": "Mô Hình Nến Nhật — Cách Đọc 44 Mẫu Nến + 9 Mô Hình Giá (Flashcard)",
+   "href": null
+  }
+ ],
+ "crumbAria": "Công Cụ",
+ "h1": "Mô Hình Nến Nhật — Cách Đọc 44 Mẫu Nến + 9 Mô Hình Giá (Flashcard)",
+ "badge": "",
+ "lead": "Cách đọc 44 mô hình nến Nhật và 9 mô hình giá bằng flashcard: nến búa, pinbar, nhấn chìm, mẹ bồng con (Harami)… kèm biểu đồ ví dụ, điểm vào lệnh và cắt lỗ.",
+ "howto": {
+  "label": "Cách Dùng",
+  "href": "#huong-dan-su-dung"
+ },
+ "toolAttr": "candlestick-patterns",
+ "guide": {
+  "id": "huong-dan-su-dung",
+  "h2": "Hướng Dẫn Sử Dụng Bộ Thẻ Mô Hình Nến",
+  "intro": [
+   "<p>Bộ thẻ gom 44 mẫu nến Nhật và 9 mô hình giá vào một lưới flashcard: chọn nhóm, gõ tên để tìm, rồi bấm thẻ để xem biểu đồ ví dụ đã vẽ sẵn điểm vào lệnh, cắt lỗ và chốt lời. Mỗi lần ôn một nhóm, khoảng 10–15 phút, sẽ dễ nhớ hơn lướt cả 53 thẻ.</p>"
+  ],
+  "steps": [
+   {
+    "num": "01",
+    "h3": "Chọn Nhóm Mẫu Nến Cần Học",
+    "html": "<p>Bấm một trong sáu nút phía trên lưới thẻ: <strong>Tất cả</strong>, <strong>Đảo chiều tăng</strong>, <strong>Đảo chiều giảm</strong>, <strong>Tiếp diễn</strong>, <strong>Do dự</strong> hoặc <strong>Mô hình giá</strong>. Con số cạnh mỗi nút là số thẻ của nhóm đó: 16 đảo chiều tăng, 16 đảo chiều giảm, 6 tiếp diễn, 6 do dự và 9 mô hình giá.</p>",
+    "img": "/anh/cong-cu/mo-hinh-nen-nhat-buoc-1-loc-nhom-dao-chieu-tang-1280.webp",
+    "alt": "Bộ thẻ mô hình nến với nút Đảo chiều tăng 16 đang chọn; dãy sáu nút lọc nhóm khoanh viền số 1, bên dưới là thẻ Nến Búa, Búa Ngược, Nhấn Chìm Tăng",
+    "w": "1280",
+    "h": "800"
+   },
+   {
+    "num": "02",
+    "h3": "Tìm Theo Tên Việt, Anh Hoặc Dân Gian",
+    "html": "<p>Gõ vào ô <strong>Tìm mô hình…</strong>: có dấu hay không dấu đều được, tên Việt hay tên Anh đều ra (\"bua\", \"engulfing\"). Ô này hiểu cả tên gọi dân gian như \"mẹ bồng con\" (Harami), \"pinbar\", \"nến rút chân\" hay \"đỉnh đôi\". Nhóm đang chọn vẫn áp cùng từ khoá, nên không thấy thẻ nào thì bấm lại <strong>Tất cả</strong>.</p>",
+    "img": "/anh/cong-cu/mo-hinh-nen-nhat-buoc-2-tim-ten-goi-khac-pinbar-1280.webp",
+    "alt": "Ô Tìm mô hình đã gõ chữ pinbar, khoanh viền số 2; lưới thẻ chỉ còn hai thẻ Pin Bar Tăng và Pin Bar Giảm",
+    "w": "1280",
+    "h": "800"
+   },
+   {
+    "num": "03",
+    "h3": "Đọc Nhanh Mặt Trước Của Thẻ",
+    "html": "<p>Mỗi thẻ có nhãn nhóm ở góc trên, hình mẫu nến (mô hình giá vẽ thành đường giá, viền cổ là nét đứt màu vàng), tên tiếng Việt và tên tiếng Anh bên dưới. Ba vạch phía dưới là độ tin cậy từ 1 đến 3: đánh giá tương đối theo mức được kiểm chứng của mẫu, không phải tỉ lệ thắng.</p>",
+    "img": "/anh/cong-cu/mo-hinh-nen-nhat-buoc-3-mat-truoc-the-bua-nguoc-1280.webp",
+    "alt": "Thẻ Búa Ngược khoanh viền số 3: nhãn Đảo chiều tăng, hình cây nến, tên Việt và tên Anh, hai trên ba vạch độ tin cậy",
+    "w": "1280",
+    "h": "800"
+   },
+   {
+    "num": "04",
+    "h3": "Bấm Thẻ Để Xem Biểu Đồ Ví Dụ",
+    "html": "<p>Bấm vào thẻ (dòng <strong>Xem biểu đồ &amp; hướng dẫn</strong>) để mở hộp chi tiết. Với mẫu nến, biểu đồ có nhịp xu hướng dẫn vào, các nến của mẫu được khoanh nét đứt và các nến diễn biến sau đó; mô hình giá được vẽ trọn kèm đường xu hướng hoặc <strong>Viền cổ</strong>. Mẫu có hướng rõ được vẽ sẵn ba đường <strong>Vào lệnh</strong>, <strong>Cắt lỗ</strong> và <strong>Chốt lời</strong>.</p>",
+    "img": "/anh/cong-cu/mo-hinh-nen-nhat-buoc-4-bieu-do-vi-du-harami-tang-1280.webp",
+    "alt": "Hộp chi tiết Harami Tăng có dòng Tên gọi khác: Mẹ bồng con; biểu đồ ví dụ khoanh viền số 4 với ba đường Chốt lời, Vào lệnh, Cắt lỗ",
+    "w": "1280",
+    "h": "800"
+   },
+   {
+    "num": "05",
+    "h3": "Đọc Nhận Dạng Và Bốn Bước Vào Lệnh",
+    "html": "<p>Dưới biểu đồ là <strong>Ví dụ</strong>, <strong>Nhận dạng</strong>, <strong>Ý nghĩa</strong>, bốn bước <strong>Hướng dẫn vào lệnh</strong> và ô <strong>Lưu ý</strong> nói mẫu hay báo sai ở đâu; mẫu có tên dân gian thì hiện thêm dòng <strong>Tên gọi khác</strong> dưới tên. Đóng hộp bằng nút ×, phím Esc hoặc bấm ra ngoài.</p>",
+    "img": "/anh/cong-cu/mo-hinh-nen-nhat-buoc-5-huong-dan-vao-lenh-harami-tang-1280.webp",
+    "alt": "Phần dưới hộp chi tiết Harami Tăng khoanh viền số 5: Ví dụ, Nhận dạng, Ý nghĩa, bốn bước Hướng dẫn vào lệnh và ô Lưu ý",
+    "w": "1280",
+    "h": "800"
+   }
+  ],
+  "tipsLabel": "Mẹo Dùng Hiệu Quả",
+  "tips": "<li>Mẫu nến là tín hiệu tham khảo, không phải lệnh mua bán: mẫu đảo chiều cần xu hướng trước đó và một vùng <a href=\"/vi/ho-tro-va-khang-cu-cach-xac-dinh\">hỗ trợ, kháng cự</a> rõ ràng, và nên chờ nến xác nhận đóng cửa rồi mới tính.</li><li>Lấy khoảng cách từ điểm vào tới đường <strong>Cắt lỗ</strong> trên thẻ, nhập vào <a href=\"/vi/tools/position-size-calculator\">công cụ tính khối lượng vào lệnh</a> để ra số lot theo % rủi ro thay vì đoán.</li><li>Mỗi thẻ có link riêng: thêm #nen- và mã mẫu vào cuối địa chỉ trang, ví dụ <a href=\"/vi/tools/candlestick-patterns#nen-harami-tang\">link này</a> mở thẳng thẻ Harami Tăng, tiện gửi cho bạn cùng học.</li>"
+ },
+ "tocTitle": "Mục Lục",
+ "article": "<h2 id=\"mo-hinh-nen-nhat-la-gi\">Mô Hình Nến Nhật Là Gì?</h2>\n<p>Mỗi cây nến trên biểu đồ gói bốn con số của một khung thời gian — giá <b>mở cửa</b>, <b>đóng cửa</b>, <b>cao nhất</b> và <b>thấp nhất</b> — thành một hình dễ đọc: <b>thân nến</b> là khoảng từ mở tới đóng, <b>bóng nến</b> (râu) là phần giá đã chạm tới rồi quay lại. Nến xanh đóng cửa cao hơn mở cửa, nến đỏ thì ngược lại. Mô hình nến là một hoặc vài cây nến đứng cạnh nhau tạo thành hình có ý nghĩa lặp lại — nó kể lại <b>cuộc giằng co giữa bên mua và bên bán</b> trong khung thời gian đó.</p>\n<p>Cách đọc này ra đời ở Nhật từ thế kỷ 18 trong giao dịch gạo và được Steve Nison đưa sang phương Tây năm 1991. Ngày nay nó là ngôn ngữ chung của gần như mọi nền tảng biểu đồ, từ MetaTrader tới TradingView.</p>\n<p>Vì mỗi cây nến giữ đủ bốn mức giá, <b>biểu đồ hình nến</b> (còn gọi là biểu đồ nến Nhật, candlestick chart) cho thấy nhiều hơn biểu đồ đường chỉ nối các giá đóng cửa: nhìn vào là biết phiên đó giá đã đi xa tới đâu, bị đẩy ngược lại ở đâu và phe nào thắng lúc đóng cửa.</p>\n\n<h2 id=\"cach-doc-mo-hinh-nen-nhat-trong-4-buoc\">Cách Đọc Mô Hình Nến Nhật Trong 4 Bước</h2>\n<p>Đọc một mô hình nến là trả lời lần lượt bốn câu hỏi, đúng theo thứ tự dưới đây. Bỏ qua bước nào thì mẫu trông đẹp mấy cũng dễ đọc sai.</p>\n<ol>\n<li><b>Thân nến cho biết phe nào thắng phiên.</b> Thân dài nghĩa là một phe áp đảo từ lúc mở tới lúc đóng cửa; thân rất nhỏ (Doji, Con Xoay) nghĩa là hai phe gần như hoà.</li>\n<li><b>Bóng nến cho biết giá bị từ chối ở đâu.</b> Bóng dưới dài là giá bị đẩy xuống sâu rồi được mua ngược lên — trader Việt hay gọi là nến \"rút chân\"; bóng trên dài là giá bị bán ngược xuống từ vùng cao.</li>\n<li><b>Vị trí quyết định ý nghĩa.</b> Cùng một hình, nằm ở cuối một nhịp giảm và sát vùng hỗ trợ thì đáng chú ý; nằm giữa vùng đi ngang thì gần như vô nghĩa.</li>\n<li><b>Nến kế tiếp xác nhận hoặc phủ nhận.</b> Mẫu tăng chỉ được tính khi nến sau đóng cửa cao hơn đỉnh của mẫu; mẫu giảm chỉ được tính khi nến sau đóng cửa thấp hơn đáy của mẫu.</li>\n</ol>\n<p>Ví dụ với <b>Nến Búa</b> (Hammer): thân nhỏ nằm ở phần trên cho thấy cuối phiên phe mua đã giành lại thế cân bằng; bóng dưới dài ít nhất gấp đôi thân cho thấy phe bán đẩy giá xuống sâu nhưng bị kéo ngược lên; cây nến xuất hiện sau nhịp giảm, ngay trên vùng hỗ trợ; và nến sau đóng cửa trên đỉnh Nến Búa. Đủ bốn điều đó mới coi là tín hiệu tăng đáng cân nhắc — thiếu nến xác nhận thì nó vẫn chỉ là một cây nến có râu dài. Pin Bar Tăng đọc theo đúng bốn bước này; hai mẫu khác nhau ở đâu thì xem mục câu hỏi thường gặp bên dưới.</p>\n<figure class=\"bct-figure\"><img src=\"/anh/cong-cu/mo-hinh-nen-nhat-nen-bua-bieu-do-va-nhan-dang-1280.webp\" width=\"1280\" height=\"998\" alt=\"Hộp chi tiết Nến Búa trong bộ thẻ: tên gọi khác Nến rút chân, biểu đồ ví dụ có đường Vào lệnh, Cắt lỗ, Chốt lời và phần Nhận dạng, Ý nghĩa\"><figcaption>Thẻ Nến Búa trong bộ thẻ: thân nhỏ nằm trên, bóng dưới dài, xuất hiện cuối nhịp giảm; đường Vào lệnh đặt trên đỉnh cây nến, Cắt lỗ ngay dưới đầu râu.</figcaption></figure>\n\n<h2 id=\"bo-the-nay-gom-nhung-gi\">Bộ Thẻ Này Gồm Những Gì?</h2>\n<p>53 thẻ chia thành năm nhóm, lọc bằng nút phía trên công cụ:</p>\n<ul>\n<li><b>Đảo chiều tăng (16 mẫu)</b> — xuất hiện ở đáy xu hướng giảm, ví dụ Nến Búa, Nhấn Chìm Tăng, Sao Mai, Ba Chàng Lính Trắng.</li>\n<li><b>Đảo chiều giảm (16 mẫu)</b> — xuất hiện ở đỉnh xu hướng tăng, ví dụ Sao Băng, Nhấn Chìm Giảm, Sao Hôm, Ba Con Quạ Đen.</li>\n<li><b>Tiếp diễn (6 mẫu)</b> — xu hướng tạm nghỉ rồi đi tiếp, ví dụ Tam Pháp Tăng/Giảm, Khoảng Trống Tăng/Giảm, Mat Hold.</li>\n<li><b>Do dự (6 mẫu)</b> — thị trường chưa quyết, tiêu biểu là các biến thể Doji và Con Xoay.</li>\n<li><b>Mô hình giá (9 mẫu)</b> — hình thành từ nhiều nến trong nhiều ngày: Vai Đầu Vai, Hai Đỉnh, Hai Đáy, Tam Giác, Cờ, Cờ Đuôi Nheo…</li>\n</ul>\n<p>Mỗi thẻ có thanh <b>độ tin cậy 1–3 vạch</b>. Đó là đánh giá tương đối dựa trên mức độ được kiểm chứng và tần suất cho tín hiệu sai của mẫu hình trong thực tế, không phải xác suất thắng.</p>\n\n<h2 id=\"ten-goi-khac-cua-cac-mau-nen-pho-bien\">Tên Gọi Khác Của Các Mẫu Nến Phổ Biến</h2>\n<p>Trader Việt gọi nhiều mẫu nến bằng tên dân gian, tên tiếng Anh hoặc một cách viết khác, nên cùng một mẫu có thể gặp ba bốn cách gọi trong các nhóm trao đổi. Bảng dưới đối chiếu tên trên thẻ với những tên hay gặp nhất, và chỉ ghi tên mà các trang kiến thức đầu tư lớn dùng cho đúng mẫu đó. Các tên ở cột cuối gõ vào ô tìm kiếm của bộ thẻ đều ra đúng thẻ, và khi mở thẻ, dòng \"Tên gọi khác\" nằm ngay dưới tên mẫu.</p>\n<figure class=\"bct-figure\"><img src=\"/anh/cong-cu/mo-hinh-nen-nhat-tim-me-bong-con-ra-harami-1280.webp\" width=\"1280\" height=\"709\" alt=\"Ô tìm của bộ thẻ mô hình nến đã gõ mẹ bồng con, lưới hiện đúng hai thẻ Harami Tăng và Harami Giảm\"><figcaption>Gõ tên dân gian \"mẹ bồng con\" vào ô tìm, bộ thẻ trả về đúng hai mẫu Harami Tăng và Harami Giảm.</figcaption></figure>\n<div class=\"bct-tw\"><table class=\"bct-t2\">\n<thead>\n<tr><th>Tên trên thẻ</th><th>Tên tiếng Anh</th><th>Tên gọi khác hay gặp</th></tr>\n</thead>\n<tbody>\n<tr><td>Harami Tăng / Harami Giảm</td><td>Bullish / Bearish Harami</td><td>Mẹ bồng con (chữ \"harami\" trong tiếng Nhật nghĩa là mang thai: nến lớn \"ôm\" nến nhỏ)</td></tr>\n<tr><td>Nến Búa</td><td>Hammer</td><td>Nến rút chân</td></tr>\n<tr><td>Pin Bar Tăng / Pin Bar Giảm</td><td>Bullish / Bearish Pin Bar</td><td>Pinbar tăng / pinbar giảm, Pinocchio bar</td></tr>\n<tr><td>Nhấn Chìm Tăng / Nhấn Chìm Giảm</td><td>Bullish / Bearish Engulfing</td><td>Nến bao trùm tăng / nến bao trùm giảm</td></tr>\n<tr><td>Xuyên Thấu</td><td>Piercing Line</td><td>Nến xuyên, piercing pattern</td></tr>\n<tr><td>Con Xoay</td><td>Spinning Top</td><td>Nến con quay</td></tr>\n<tr><td>Khoảng Trống Tăng / Khoảng Trống Giảm</td><td>Rising / Falling Window</td><td>Gap tăng / gap giảm, cửa sổ tăng giá / cửa sổ giảm giá — xem thêm <a href=\"/vi/gap-gia-la-gi-gap-dau-tuan\">gap giá là gì</a></td></tr>\n<tr><td>Hai Đỉnh / Hai Đáy</td><td>Double Top / Double Bottom</td><td>Đỉnh đôi / đáy đôi, mô hình chữ M / mô hình chữ W, 2 đỉnh / 2 đáy</td></tr>\n</tbody>\n</table></div>\n<p>Vài cụm hay gặp nhưng không phải tên riêng: \"chữ T\" và \"chữ T ngược\" chỉ là cách tả hình của Doji Chuồn Chuồn và Doji Bia Mộ, còn \"nuốt chửng\" là cách tả nến sau của mẫu Nhấn Chìm. Muốn mở hai thẻ Doji đó, hãy gõ \"chuồn chuồn\" hoặc \"bia mộ\".</p>\n\n<h2 id=\"vi-sao-cung-mot-mau-nen-luc-dung-luc-sai\">Vì Sao Cùng Một Mẫu Nến Lúc Đúng Lúc Sai?</h2>\n<p>Mẫu nến không có giá trị tự thân — nó chỉ có nghĩa trong <b>bối cảnh</b>. Một Nến Búa ở đáy xu hướng giảm, ngay trên vùng hỗ trợ, sau nhiều phiên bán tháo là tín hiệu đáng xem; cùng cây nến đó xuất hiện giữa vùng đi ngang thì gần như vô nghĩa. Bốn thứ quyết định độ tin cậy:</p>\n<ul>\n<li><b>Xu hướng trước đó</b> — mẫu đảo chiều cần có xu hướng để đảo; không có xu hướng thì không có gì để đảo.</li>\n<li><b>Vị trí</b> — mẫu nằm ở <a href=\"/vi/ho-tro-va-khang-cu-cach-xac-dinh\">vùng hỗ trợ/kháng cự</a>, <a href=\"/vi/cach-ve-trendline-duong-xu-huong\">đường xu hướng</a> hay <a href=\"/vi/fibonacci-la-gi-cach-ve-fibonacci\">mức Fibonacci</a> mạnh hơn mẫu nằm giữa khoảng trống.</li>\n<li><b>Khung thời gian</b> — mẫu trên biểu đồ ngày (D1) và 4 giờ (H4) đáng tin hơn nhiều so với trên 1 phút, nơi nhiễu lấn át tín hiệu.</li>\n<li><b>Nến xác nhận</b> — hầu hết mẫu chỉ nên vào lệnh sau khi cây nến kế tiếp đóng cửa theo đúng hướng dự đoán. Vào sớm một nến để \"bắt đáy\" là cách mất tiền phổ biến nhất.</li>\n</ul>\n<p class=\"bct-tip\">Phần \"Hướng dẫn vào lệnh\" trong từng thẻ luôn ghi rõ điểm vào, cắt lỗ và chốt lời trên chính biểu đồ ví dụ — hãy để ý cắt lỗ luôn nằm <b>ngoài</b> mẫu hình (dưới bóng nến với mẫu tăng, trên bóng nến với mẫu giảm), vì nếu giá xuyên qua đó thì mẫu đã sai.</p>\n\n<h2 id=\"cach-giao-dich-mot-mau-nen-cho-dung\">Cách Giao Dịch Một Mẫu Nến Cho Đúng</h2>\n<ul>\n<li><b>Vào lệnh</b> khi nến xác nhận đóng cửa, không phải khi mẫu vừa hình thành.</li>\n<li><b>Cắt lỗ</b> đặt ngoài cực trị của mẫu, cộng thêm vài pip đệm cho spread — xem thêm <a href=\"/vi/stop-loss-la-gi-cach-dat-cat-lo\">cách đặt cắt lỗ</a> theo cấu trúc giá.</li>\n<li><b>Chốt lời</b> ở vùng kháng cự/hỗ trợ gần nhất hoặc theo tỷ lệ lời/lỗ tối thiểu 1:1,5 — mẫu nến tốt nhất cũng không đáng đánh nếu mục tiêu quá gần.</li>\n<li><b>Khối lượng vào lệnh</b> tính từ khoảng cách cắt lỗ và % rủi ro cố định trên tài khoản — dùng <a href=\"/vi/tools/position-size-calculator\">công cụ tính khối lượng vào lệnh</a>, đừng đoán.</li>\n<li><b>Tránh vào lệnh ngay trước tin lớn</b> — một tin NFP hay CPI có thể xoá sạch mọi mẫu nến; xem <a href=\"/vi/tools/economic-calendar\">lịch kinh tế</a> trước.</li>\n</ul>\n\n<h2 id=\"bon-sai-lam-thuong-gap\">Bốn Sai Lầm Thường Gặp</h2>\n<ul>\n<li>Đếm mẫu nến ở mọi nơi trên biểu đồ mà không hỏi \"xu hướng trước đó là gì?\".</li>\n<li>Vào lệnh ngay khi mẫu xuất hiện, không chờ xác nhận.</li>\n<li>Đặt cắt lỗ theo số tiền thay vì theo cấu trúc mẫu hình — rồi bị quét ngay trước khi giá đi đúng.</li>\n<li>Học thuộc 50 mẫu nhưng chưa từng thống kê trên thị trường mình giao dịch. Chọn 5–7 mẫu, ghi lại 50 lần chúng xuất hiện (một <a href=\"/vi/nhat-ky-giao-dich-trading-journal\">nhật ký giao dịch</a> là đủ), và chỉ giữ những mẫu thực sự có lợi thế với bạn.</li>\n</ul>\n\n<h2 id=\"mo-hinh-nen-khac-gi-mo-hinh-gia\">Mô Hình Nến Khác Gì Mô Hình Giá?</h2>\n<p>Mô hình nến (Búa, Nhấn Chìm, Doji…) hình thành trong 1–3 cây nến và cho tín hiệu <b>ngắn hạn</b>, thường chỉ vài nến kế tiếp. Mô hình giá (Vai Đầu Vai, Hai Đáy, Tam Giác…) hình thành qua hàng chục nến và cho mục tiêu giá <b>đo được</b> — ví dụ chiều cao của mô hình Vai Đầu Vai chiếu xuống từ viền cổ. Người giao dịch thường dùng mô hình giá để chọn hướng và vùng, rồi dùng mẫu nến để canh điểm vào chính xác.</p>\n<figure class=\"bct-figure\"><img src=\"/anh/cong-cu/mo-hinh-nen-nhat-vai-dau-vai-vien-co-va-muc-tieu-1280.webp\" width=\"1280\" height=\"725\" alt=\"Hộp chi tiết Vai Đầu Vai với đường Viền cổ màu vàng, đường Vào lệnh ngay dưới viền cổ, Cắt lỗ phía trên và Chốt lời phía dưới\"><figcaption>Thẻ Vai Đầu Vai vẽ trọn mô hình qua hơn 20 nến, kèm đường Viền cổ, điểm Vào lệnh ngay dưới viền cổ, Cắt lỗ phía trên và Chốt lời phía dưới.</figcaption></figure>\n\n<h2 id=\"hoc-bang-flashcard-the-nao-cho-nho\">Học Bằng Flashcard Thế Nào Cho Nhớ?</h2>\n<p>Đừng cố nhớ hết 53 thẻ một lúc. Mỗi ngày lọc một nhóm, lật từng thẻ, tự mô tả mẫu hình bằng lời trước khi đọc phần nhận dạng, rồi mở biểu đồ thật và tìm ba ví dụ của mẫu đó trong tháng vừa qua. Sau một tuần bạn sẽ nhận ra mẫu trên biểu đồ mà không cần nghĩ — đó mới là lúc bộ thẻ này hết nhiệm vụ.</p>",
+ "faq": {
+  "id": "cau-hoi-thuong-gap",
+  "h2": "Câu Hỏi Thường Gặp",
+  "items": [
+   {
+    "q": "Mẫu Nến Nào Đáng Tin Cậy Nhất?",
+    "a": "Các mẫu nhiều nến ở đúng bối cảnh: Nhấn Chìm, Sao Mai/Sao Hôm và Ba Chàng Lính Trắng/Ba Con Quạ Đen được kiểm chứng tốt nhất. Mẫu một nến như Doji chỉ là dấu hiệu do dự, không phải tín hiệu vào lệnh."
+   },
+   {
+    "q": "Mô Hình Nến Có Dùng Được Cho Crypto Và Chứng Khoán Không?",
+    "a": "Có. Nến mô tả hành vi mua bán nên áp dụng cho mọi thị trường có khối lượng; với crypto giao dịch 24/7 thì nến ngày đóng lúc 00:00 UTC, khác với forex đóng theo giờ New York."
+   },
+   {
+    "q": "Nên Dùng Khung Thời Gian Nào?",
+    "a": "Bắt đầu với H4 và D1. Khung càng nhỏ, tỷ lệ tín hiệu sai càng cao vì nhiễu; nhiều người giao dịch trong ngày vẫn chọn hướng trên H4 rồi mới xuống H1/M15 để tìm điểm vào."
+   },
+   {
+    "q": "Có Cần Thêm Chỉ Báo Không?",
+    "a": "Không bắt buộc, nhưng khối lượng, đường xu hướng và vùng hỗ trợ/kháng cự giúp lọc bớt mẫu giả rất nhiều. RSI phân kỳ đi kèm mẫu đảo chiều cũng là kết hợp phổ biến."
+   },
+   {
+    "q": "Bộ Thẻ Có Cập Nhật Không?",
+    "a": "Có. Khi thêm mẫu mới, số lượng trên nút lọc và trong bài sẽ tự cập nhật theo dữ liệu của công cụ."
+   },
+   {
+    "q": "Nến Mẹ Bồng Con Là Gì?",
+    "a": "Là tên dân gian của mô hình Harami: một cây nến thân dài (\"mẹ\") rồi tới một cây nến nhỏ có thân nằm gọn trong thân cây trước (\"con\"). Harami chỉ xét phần thân, râu nến con được phép thò ra ngoài; nếu cả râu cũng nằm trong biên độ cao – thấp của nến mẹ thì đó còn là Inside Bar (nến \"nằm trong nến\"). Harami Tăng xuất hiện sau nhịp giảm, Harami Giảm sau nhịp tăng; cả hai chỉ cho thấy đà của xu hướng cũ đang chững lại, nên là tín hiệu cảnh báo chứ chưa phải xác nhận. Bộ thẻ chấm hai mẫu này 2/3 vạch độ tin cậy và khuyên chờ nến kế tiếp đóng cửa đúng hướng rồi mới tính chuyện vào lệnh."
+   },
+   {
+    "q": "Pin Bar Và Nến Búa Khác Nhau Thế Nào?",
+    "a": "Hai mẫu rất giống nhau nên nhiều người dùng lẫn tên, khác biệt nằm ở tiêu chí. Nến Búa là tên trong hệ nến Nhật: thân nhỏ ở phần trên, bóng dưới dài ít nhất gấp đôi thân, và phải nằm ở cuối nhịp giảm. Pin Bar là cách gọi của trường phái price action: bóng chiếm ít nhất 2/3 chiều dài cả cây nến và râu phải thò hẳn ra khỏi vùng giá của các nến xung quanh. Một Nến Búa có râu đủ dài và thò hẳn ra khỏi các nến xung quanh cũng là Pin Bar Tăng, còn Sao Băng ở đỉnh thì tương ứng với Pin Bar Giảm; cách giao dịch giống nhau: chờ nến xác nhận và đặt cắt lỗ ngoài đầu râu."
+   }
+  ]
+ },
+ "app": {
+  "eyebrow": "BackComTrader App",
+  "title": "Theo Dõi Hoàn Phí Mỗi Ngày",
+  "text": "Mọi khoản hoàn phí hiện rõ theo từng sàn, từng ngày. Quản lý ví và rút hoàn phí ở cùng một nơi.",
+  "cta": "Mở BackComTrader App",
+  "href": "https://app.backcom.io/vi/register"
+ },
+ "more": {
+  "title": "Công Cụ Khác",
+  "items": [
+   {
+    "href": "/vi/tools/gio-giao-dich-forex",
+    "label": "Giờ Giao Dịch Forex",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z\"></path><path d=\"M12 7v5l3 2\"></path></svg>"
+   },
+   {
+    "href": "/vi/tools/position-size-calculator",
+    "label": "Tính Khối Lượng Vào Lệnh",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M6 3h12v18H6z\"></path><path d=\"M9 7h6\"></path><path d=\"M9 11h.01\"></path><path d=\"M12 11h.01\"></path><path d=\"M15 11h.01\"></path><path d=\"M9 14.5h.01\"></path><path d=\"M12 14.5h.01\"></path><path d=\"M15 14.5h.01\"></path><path d=\"M9 18h6\"></path></svg>"
+   },
+   {
+    "href": "/vi/tools/economic-calendar",
+    "label": "Lịch Kinh Tế",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 5h16v15H4z\"></path><path d=\"M8 3v4\"></path><path d=\"M16 3v4\"></path><path d=\"M4 10h16\"></path><path d=\"M8 14h3\"></path><path d=\"M8 17h6\"></path></svg>"
+   },
+   {
+    "href": "/vi/tools/chi-so-so-hai-tham-lam",
+    "label": "Chỉ Số Sợ Hãi Và Tham Lam",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 17a8 8 0 1 1 16 0\"></path><path d=\"M12 17l4-5\"></path><path d=\"M4 17h2\"></path><path d=\"M18 17h2\"></path></svg>"
+   },
+   {
+    "href": "/vi/so-sanh-hoan-phi-cac-san",
+    "label": "So Sánh Hoàn Phí Các Sàn",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 20h18\"></path><path d=\"M6 17v-6\"></path><path d=\"M11 17V6\"></path><path d=\"M16 17v-9\"></path><path d=\"M20 17v-3\"></path></svg>"
+   },
+   {
+    "href": "/vi/tools/kiem-tra-tai-khoan",
+    "label": "Kiểm Tra Tài Khoản",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 3 5 6v5c0 4.5 3 8.4 7 10 4-1.6 7-5.5 7-10V6l-7-3z\"></path><path d=\"m9 12 2 2 4-4\"></path></svg>"
+   }
+  ],
+  "all": {
+   "label": "Xem Tất Cả Công Cụ",
+   "href": "/vi/tools"
+  }
+ },
+ "toc": {
+  "label": "Mục Lục",
+  "items": [
+   {
+    "href": "#huong-dan-su-dung",
+    "label": "Hướng Dẫn Sử Dụng Bộ Thẻ Mô Hình Nến"
+   },
+   {
+    "href": "#mo-hinh-nen-nhat-la-gi",
+    "label": "Mô Hình Nến Nhật Là Gì?"
+   },
+   {
+    "href": "#cach-doc-mo-hinh-nen-nhat-trong-4-buoc",
+    "label": "Cách Đọc Mô Hình Nến Nhật Trong 4 Bước"
+   },
+   {
+    "href": "#bo-the-nay-gom-nhung-gi",
+    "label": "Bộ Thẻ Này Gồm Những Gì?"
+   },
+   {
+    "href": "#ten-goi-khac-cua-cac-mau-nen-pho-bien",
+    "label": "Tên Gọi Khác Của Các Mẫu Nến Phổ Biến"
+   },
+   {
+    "href": "#vi-sao-cung-mot-mau-nen-luc-dung-luc-sai",
+    "label": "Vì Sao Cùng Một Mẫu Nến Lúc Đúng Lúc Sai?"
+   },
+   {
+    "href": "#cach-giao-dich-mot-mau-nen-cho-dung",
+    "label": "Cách Giao Dịch Một Mẫu Nến Cho Đúng"
+   },
+   {
+    "href": "#bon-sai-lam-thuong-gap",
+    "label": "Bốn Sai Lầm Thường Gặp"
+   },
+   {
+    "href": "#mo-hinh-nen-khac-gi-mo-hinh-gia",
+    "label": "Mô Hình Nến Khác Gì Mô Hình Giá?"
+   },
+   {
+    "href": "#hoc-bang-flashcard-the-nao-cho-nho",
+    "label": "Học Bằng Flashcard Thế Nào Cho Nhớ?"
+   }
+  ]
+ }
+}

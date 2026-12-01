@@ -1,0 +1,205 @@
+{
+ "slug": "support-and-resistance-identify-zones",
+ "lang": "en",
+ "url": "/en/support-and-resistance-identify-zones",
+ "title": "What Is Support And Resistance? 5 Ways To Identify Key Price Zones",
+ "seoTitle": "Support And Resistance: 5 Ways To Identify The Right Zones",
+ "description": "Support and resistance are price zones, not single lines. Identify them with 5 signs, spot a false breakout and place a Stop Loss with an XAUUSD example.",
+ "excerpt": "This guide explains why support and resistance should be drawn as zones, the five signs for finding them…",
+ "category": "technical-analysis",
+ "categoryName": "Technical Analysis",
+ "categories": [
+  "technical-analysis",
+  "forex"
+ ],
+ "tags": [
+  "Forex"
+ ],
+ "author": "bermouth",
+ "reviewer": "",
+ "published": "2026-11-20",
+ "updated": "2026-11-20",
+ "publishedAt": "2026-11-20T00:00:00+00:00",
+ "updatedAt": "2026-11-20T05:58:27+00:00",
+ "readingMinutes": 12,
+ "cover": "/assets/img/posts/media/2026/11/support-and-resistance-identify-zones-thumbnail.webp",
+ "coverAlt": "What is support and resistance: 5 ways to identify key price zones",
+ "coverCard": "/assets/img/posts/media/2026/11/support-and-resistance-identify-zones-thumbnail-card.webp",
+ "summaryLabel": "Summary",
+ "summary": "Support and resistance are price zones where buyers and sellers have met with enough force to pause a move, so they are better drawn as bands than as thin lines. Find them through previous highs and lows, round numbers, range edges, higher timeframes and candle signals, and include the spread in pending orders and stops.",
+ "toc": [
+  {
+   "id": "what_is_support_and_resistance_why_it_is_a_price_zone_not_a_single_line",
+   "text": "What Is Support And Resistance? Why It Is A Price Zone, Not A Single Line",
+   "level": 2
+  },
+  {
+   "id": "how_to_draw_support_and_resistance_zones_candle_bodies_or_wicks",
+   "text": "How To Draw Support And Resistance Zones: Candle Bodies Or Wicks?",
+   "level": 3
+  },
+  {
+   "id": "5_ways_to_identify_support_and_resistance_highs_round_numbers_ranges_timeframes_candles",
+   "text": "5 Ways To Identify Support And Resistance: Highs, Round Numbers, Ranges, Timeframes, Candles",
+   "level": 2
+  },
+  {
+   "id": "previous_highs_and_lows_swing_highs_and_swing_lows",
+   "text": "Previous Highs And Lows (Swing Highs And Swing Lows)",
+   "level": 3
+  },
+  {
+   "id": "round_numbers_where_pending_orders_and_stops_cluster",
+   "text": "Round Numbers: Where Pending Orders And Stops Cluster",
+   "level": 3
+  },
+  {
+   "id": "trading_ranges",
+   "text": "Trading Ranges",
+   "level": 3
+  },
+  {
+   "id": "higher_timeframes_weekly_and_daily_first_hourly_later",
+   "text": "Higher Timeframes: Weekly And Daily First, Hourly Later",
+   "level": 3
+  },
+  {
+   "id": "candle_reactions_long_wicks_and_hammers_at_the_edge_of_a_zone",
+   "text": "Candle Reactions: Long Wicks And Hammers At The Edge Of A Zone",
+   "level": 3
+  },
+  {
+   "id": "when_support_becomes_resistance_real_vs_false_breakouts_and_confirmation",
+   "text": "When Support Becomes Resistance: Real Vs False Breakouts And Confirmation",
+   "level": 2
+  },
+  {
+   "id": "signs_that_separate_a_real_breakout_from_a_false_breakout",
+   "text": "Signs That Separate A Real Breakout From A False Breakout",
+   "level": 3
+  },
+  {
+   "id": "stop_loss_and_pending_orders_at_support_and_resistance_an_xauusd_example",
+   "text": "Stop Loss And Pending Orders At Support And Resistance: An XAUUSD Example",
+   "level": 2
+  },
+  {
+   "id": "support_and_resistance_in_forex_charts_are_drawn_from_the_bid",
+   "text": "Support And Resistance In Forex: Charts Are Drawn From The Bid",
+   "level": 3
+  },
+  {
+   "id": "setting_a_stop_loss_beyond_the_zone_with_a_buffer",
+   "text": "Setting A Stop Loss Beyond The Zone With A Buffer",
+   "level": 3
+  },
+  {
+   "id": "xauusd_example_a_buy_limit_at_support_and_a_sell_limit_at_resistance",
+   "text": "XAUUSD Example: A Buy Limit At Support And A Sell Limit At Resistance",
+   "level": 3
+  },
+  {
+   "id": "combining_support_and_resistance_with_candlestick_patterns_and_rsi",
+   "text": "Combining Support And Resistance With Candlestick Patterns And RSI",
+   "level": 2
+  },
+  {
+   "id": "candlestick_patterns_zone_first_confirmation_candle_second",
+   "text": "Candlestick Patterns: Zone First, Confirmation Candle Second",
+   "level": 3
+  },
+  {
+   "id": "rsi_a_context_filter_not_a_signal",
+   "text": "RSI: A Context Filter, Not A Signal",
+   "level": 3
+  },
+  {
+   "id": "frequently_asked_questions_faq_about_support_and_resistance",
+   "text": "Frequently Asked Questions (FAQ) About Support And Resistance",
+   "level": 2
+  },
+  {
+   "id": "are_support_and_resistance_levels_accurate",
+   "text": "Are Support And Resistance Levels Accurate?",
+   "level": 3
+  },
+  {
+   "id": "is_a_zone_stronger_if_price_has_touched_it_many_times",
+   "text": "Is A Zone Stronger If Price Has Touched It Many Times?",
+   "level": 3
+  },
+  {
+   "id": "how_is_support_and_resistance_in_forex_different_from_stocks",
+   "text": "How Is Support And Resistance In Forex Different From Stocks?",
+   "level": 3
+  },
+  {
+   "id": "should_you_enter_as_soon_as_price_touches_support",
+   "text": "Should You Enter As Soon As Price Touches Support?",
+   "level": 3
+  },
+  {
+   "id": "is_there_an_indicator_that_draws_support_and_resistance_automatically",
+   "text": "Is There An Indicator That Draws Support And Resistance Automatically?",
+   "level": 3
+  },
+  {
+   "id": "conclusion",
+   "text": "Conclusion",
+   "level": 2
+  }
+ ],
+ "html": "<p>Many traders draw a support line at 4,200 on the gold chart, then get stopped out when a single wick pokes through before price turns higher.</p>\n<p><strong>Support and resistance</strong> are better treated as zones than as thin lines. With <strong>support and resistance in forex</strong>, you also have to account for the spread, because MT4/MT5 charts are usually drawn from the Bid while buy orders fill at the Ask. In this article, BackComTrader shows how to <strong>identify support and resistance</strong> with five signs, how to spot a <strong>false breakout</strong>, and how to work out pending orders, Stop Loss and lot size with a hypothetical XAUUSD example.</p>\n<h2 id=\"what_is_support_and_resistance_why_it_is_a_price_zone_not_a_single_line\">What Is Support And Resistance? Why It Is A Price Zone, Not A Single Line</h2>\n<figure><img src=\"/assets/img/posts/media/2026/11/gold-support-zone-4000-held.webp\" alt=\"Support and resistance zone on gold futures: lows reached 3,955–4,010 in 12 sessions between Jun 24 and Jul 29, 2026, then price rose to 4,305.2\" width=\"1920\" height=\"1080\" loading=\"lazy\" decoding=\"async\"><figcaption>Gold Support Zone Near 4,000 That Held, D1</figcaption></figure>\n<p><strong>Support and resistance</strong> are price areas where buyers and sellers have previously met with enough force to pause a move.</p>\n<p>According to StockCharts ChartSchool, price can dip below support briefly. John J. Murphy describes support as a level or an area below the market. Source: <a href=\"https://chartschool.stockcharts.com/table-of-contents/chart-analysis/support-and-resistance\">ChartSchool's definition of support and resistance</a>.</p>\n<p>A study by Carol Osler in the New York Fed's <em>Economic Policy Review</em> compared levels published by six firms with randomly chosen levels for three exchange rates between 1996 and 1998. Price bounced off the published levels <strong>4–6 percentage points</strong> more often, but the firms agreed on only about <strong>30%</strong> of the levels they could have agreed on. Source: <a href=\"https://www.newyorkfed.org/medialibrary/media/research/epr/00v06n2/0007osle.pdf\">New York Fed study Support for Resistance (PDF)</a>.</p>\n<p>Treat these zones as places to watch price react and set risk limits, not as guaranteed turning points.</p>\n<h3 id=\"how_to_draw_support_and_resistance_zones_candle_bodies_or_wicks\">How To Draw Support And Resistance Zones: Candle Bodies Or Wicks?</h3>\n<p>You can draw a zone in three steps:</p>\n<ul><li><strong>Mark previous highs and lows:</strong> find two or three clear turning points on H4 or D1.</li><li><strong>Span the body to the wick:</strong> for support, the upper edge sits near the closes of the low candles and the lower edge at the lowest wick.</li><li><strong>Adjust to the range:</strong> a narrow sideways range usually allows a tighter zone, while a wide range needs a broader band.</li></ul>\n<p>On the gold futures (GC) daily chart, lows dipped into a <strong>3,955–4,010 zone</strong> around 4,000 in 12 sessions between Jun 24 and Jul 29, 2026. The lowest wick was 3,955.4, yet only one close (3,992.1 on Jul 16) finished under 4,000. After the last test, price closed at 4,305.2 on Aug 5, 6.66% above the Jul 29 close.</p>\n<h2 id=\"5_ways_to_identify_support_and_resistance_highs_round_numbers_ranges_timeframes_candles\">5 Ways To Identify Support And Resistance: Highs, Round Numbers, Ranges, Timeframes, Candles</h2>\n<figure><img src=\"/assets/img/posts/media/2026/11/how-to-identify-support-and-resistance-5-signs.webp\" alt=\"How to identify support and resistance with 5 signs: previous highs and lows, round numbers, trading ranges, higher timeframes and candle reactions\" width=\"1920\" height=\"1080\" loading=\"lazy\" decoding=\"async\"><figcaption>5 Ways To Identify Support And Resistance: Highs, Round Numbers, Ranges, Timeframes, Candles</figcaption></figure>\n<p>The five ways to <strong>identify support and resistance</strong> are:</p>\n<ul><li>Previous highs and lows where price has turned before.</li><li>Round numbers such as 4,200 or 4,250 on gold.</li><li>The upper and lower edges of a trading range.</li><li>Zones that show up on several higher timeframes.</li><li>Long wicks or Hammer candles at the edge of a zone.</li></ul>\n<h3 id=\"previous_highs_and_lows_swing_highs_and_swing_lows\">Previous Highs And Lows (Swing Highs And Swing Lows)</h3>\n<p>A previous reaction low, or <strong>swing low</strong>, helps you find support. A previous reaction high, or <strong>swing high</strong>, helps you find resistance. ChartSchool illustrates three lows around 31–33 USD on a Halliburton chart. The lows do not line up exactly, so draw a zone that covers them rather than pick one price.</p>\n<h3 id=\"round_numbers_where_pending_orders_and_stops_cluster\">Round Numbers: Where Pending Orders And Stops Cluster</h3>\n<p>Round numbers matter because many orders gather around them. In Osler's 2000 sample, more than <strong>70%</strong> of the published levels ended in 0 and <strong>96%</strong> ended in 0 or 5. Osler's later order-book research found take-profit orders clustering at round numbers and stop-loss orders just beyond them.</p>\n<h3 id=\"trading_ranges\">Trading Ranges</h3>\n<p>When price swings repeatedly between the two edges of a narrow range, supply and demand are temporarily balanced. ChartSchool treats a move out of the range as a sign that this balance may be changing. Mark both edges and watch whether candles can hold outside the range. Trading the edges of a range is covered in our <a href=\"/en/what-is-scalping-strategies\">scalping</a> guide.</p>\n<h3 id=\"higher_timeframes_weekly_and_daily_first_hourly_later\">Higher Timeframes: Weekly And Daily First, Hourly Later</h3>\n<p>A zone that is clear on W1 or D1 usually deserves more attention than a mark visible only on M15. You can draw zones on W1, D1 and H4, then use H1 or M15 to watch the reaction. Moving averages or trendlines can add <strong>dynamic resistance</strong>, but do not replace your price zones.</p>\n<h3 id=\"candle_reactions_long_wicks_and_hammers_at_the_edge_of_a_zone\">Candle Reactions: Long Wicks And Hammers At The Edge Of A Zone</h3>\n<p>A long lower wick that pushes into support and then closes back above it shows that lower prices were rejected within that candle. ChartSchool points to long lower wicks and a <strong>Hammer</strong> in one of its support zone examples.</p>\n<h2 id=\"when_support_becomes_resistance_real_vs_false_breakouts_and_confirmation\">When Support Becomes Resistance: Real Vs False Breakouts And Confirmation</h2>\n<figure><img src=\"/assets/img/posts/media/2026/11/gold-support-break-retest.webp\" alt=\"False breakout and real breakout at the gold support zone near 4,000: a close at 3,898.9 on Oct 30, 2026 reversed on Nov 4, then a close at 3,885.3 on Nov 12 broke the zone\" width=\"1920\" height=\"1080\" loading=\"lazy\" decoding=\"async\"><figcaption>False Break, Then A Real Break At Gold Support, D1</figcaption></figure>\n<p>After price breaks down, <strong>support becomes resistance</strong> if price returns to the old zone and sellers push it lower again. That return to test the zone is called a retest, but ChartSchool notes that a retest <strong>does not always happen</strong>.</p>\n<p><strong>A false breakout</strong> is when price moves beyond the edge of a zone for a short time and then comes back inside. Watch the <strong>candle close</strong>, how long price stays outside and the reaction to any retest.</p>\n<h3 id=\"signs_that_separate_a_real_breakout_from_a_false_breakout\">Signs That Separate A Real Breakout From A False Breakout</h3>\n<div data-block=\"table\"><table><thead><tr><th>Sign</th><th>Points To A Real Breakout</th><th>Points To A False Breakout</th></tr></thead><tbody><tr><td>H4 or D1 candle close</td><td>Closes clearly outside the zone</td><td>Wick pokes through, body closes inside</td></tr><tr><td>Time outside the zone</td><td>Holds for several more candles</td><td>Returns on the very next candle</td></tr><tr><td>First return to the zone</td><td>Rejected at the edge of the old zone</td><td>Closes back inside the zone</td></tr><tr><td>Timing</td><td>Not close to a major news release</td><td>Near a news release, with wide spreads</td></tr></tbody></table>\n</div>\n<p>Two more things to check:</p>\n<ul><li><strong>Time and depth of the break:</strong> Howard Friend, writing in <em>Technically Speaking</em>, suggests these two filters, but thresholds must match the volatility of your timeframe.</li><li><strong>Tick volume:</strong> on MT5 for forex, Volumes counts price changes in a candle, not the full traded volume.</li></ul>\n<p>The same gold zone later showed both outcomes. GC closed at 3,898.9 on Oct 30, 2026, below the zone, then closed back above at 4,073.0 on Nov 4: a <strong>false breakout</strong>. A close at 3,885.3 on Nov 12 broke it again, the next highs stayed below 3,955 and price fell to 3,741.9 by Nov 18 (−3.69%).</p>\n<p><strong>Data: GC=F daily candles, Yahoo Finance, retrieved Nov 20, 2026; past prices, not a recommendation.</strong></p>\n<h2 id=\"stop_loss_and_pending_orders_at_support_and_resistance_an_xauusd_example\">Stop Loss And Pending Orders At Support And Resistance: An XAUUSD Example</h2>\n<figure><img src=\"/assets/img/posts/media/2026/11/stop-loss-pending-orders-support-resistance-xauusd.webp\" alt=\"Support and resistance in forex with a hypothetical XAUUSD example: Buy Limit 4,200.30, Stop Loss 4,192.00, Take Profit 4,218.00 and 0.12 lot\" width=\"1920\" height=\"1080\" loading=\"lazy\" decoding=\"async\"><figcaption>Stop Loss And Pending Orders At Support And Resistance: An XAUUSD Example</figcaption></figure>\n<p>With a <strong>support and resistance zone</strong>, work through this sequence:</p>\n<p><strong>Draw the zone on H4 and D1 → Choose a bounce or breakout scenario → Place the pending order at the edge of the zone, allowing for spread → Set the Stop Loss beyond the zone plus a buffer → Size the lot from the amount at risk</strong></p>\n<h3 id=\"support_and_resistance_in_forex_charts_are_drawn_from_the_bid\">Support And Resistance In Forex: Charts Are Drawn From The Bid</h3>\n<p>MetaTrader 5 states that candles for OTC instruments are built from the <strong>Bid</strong>, while the Ask can be shown as a separate line. A Buy Limit fills at the Ask and a Sell Limit fills at the Bid, as explained in our guide to <a href=\"/en/forex-order-types-mt5-guide\">forex order types</a>.</p>\n<div data-block=\"table\"><table><thead><tr><th>Pending Order</th><th>Scenario At The Zone</th><th>Where To Place It</th><th>Price That Triggers It</th></tr></thead><tbody><tr><td>Buy Limit</td><td>Price returns to support</td><td>Top of support + spread</td><td>Ask</td></tr><tr><td>Sell Limit</td><td>Price rises to resistance</td><td>Bottom of resistance</td><td>Bid</td></tr><tr><td>Buy Stop</td><td>Price breaks above resistance</td><td>Above the top of resistance</td><td>Ask</td></tr><tr><td>Sell Stop</td><td>Price breaks below support</td><td>Below the bottom of support</td><td>Bid</td></tr></tbody></table>\n</div>\n<p>A Buy Limit has to include the spread so that it fills when the Bid line touches the top of support:</p>\n<blockquote><p><strong>Buy Limit price = Top of support zone + Spread</strong></p>\n</blockquote>\n<p>Source: <a href=\"https://www.metatrader5.com/en/terminal/help/trading/general_concept\">MetaTrader 5 rules on Bid and Ask for pending orders and Stop Loss</a>.</p>\n<h3 id=\"setting_a_stop_loss_beyond_the_zone_with_a_buffer\">Setting A Stop Loss Beyond The Zone With A Buffer</h3>\n<p>The Stop Loss needs to sit outside the whole zone, because price can pierce a single line and come back. Treat each direction differently:</p>\n<ul><li><strong>A Buy at support:</strong> the Stop Loss sits below the bottom of the zone, minus a buffer. It triggers on the Bid, and the spread is already included in the Ask entry price.</li><li><strong>A Sell at resistance:</strong> the Stop Loss triggers on the Ask, so the level must add the spread on top of the zone high and the buffer.</li></ul>\n<p>For a Sell, the stop level is:</p>\n<blockquote><p><strong>Sell Stop Loss = Top of resistance zone + Buffer + Spread</strong></p>\n</blockquote>\n<p>With a zone of 4,220–4,226, a 2.00 USD buffer and a 0.30 USD spread, the Stop Loss is 4,228.30.</p>\n<p><strong>Note:</strong> the <a href=\"/en/what-is-forex-spread\">forex spread</a> can widen during news or at the start of a session. A Stop Loss can also fill away from its level when the market gaps.</p>\n<h3 id=\"xauusd_example_a_buy_limit_at_support_and_a_sell_limit_at_resistance\">XAUUSD Example: A Buy Limit At Support And A Sell Limit At Resistance</h3>\n<p>The main assumptions are:</p>\n<ul><li><strong>Account:</strong> 10,000 USD with a risk limit of 1% per trade, or 100 USD.</li><li><strong>Zones, contract and quotes:</strong> hypothetical support at 4,194–4,200 and resistance at 4,220–4,226, one lot of XAUUSD is 100 oz, the spread is a fixed 0.30 USD, the current Bid is 4,212.00 and the Ask is 4,212.30.</li></ul>\n<p>Volume comes after you know the stop distance (see the <a href=\"/en/forex-money-management-1-percent-rule-lot-size\">1% money management rule</a>):</p>\n<blockquote><p><strong>Lots = Amount at risk ÷ (Stop distance × 100)</strong></p>\n</blockquote>\n<div data-block=\"table\"><table><thead><tr><th>Item</th><th>Buy At Support</th><th>Sell At Resistance</th></tr></thead><tbody><tr><td>Pending order</td><td>Buy Limit 4,200.30</td><td>Sell Limit 4,220.00</td></tr><tr><td>Stop Loss</td><td>4,192.00 (triggered by Bid)</td><td>4,228.30 (triggered by Ask)</td></tr><tr><td>Stop distance</td><td>8.30 USD/oz</td><td>8.30 USD/oz</td></tr><tr><td>Volume</td><td>100 ÷ 830 = 0.1205 → 0.12 lot</td><td>0.12 lot</td></tr><tr><td>Loss at Stop Loss</td><td>99.60 USD</td><td>99.60 USD</td></tr><tr><td>Take Profit</td><td>4,218.00 (triggered by Bid)</td><td>4,202.30 (triggered by Ask)</td></tr><tr><td>Profit at Take Profit</td><td>212.40 USD</td><td>212.40 USD</td></tr><tr><td>Risk-reward ratio</td><td>≈ 1:2.13</td><td>≈ 1:2.13</td></tr></tbody></table>\n</div>\n<p>Rounding <strong>down</strong> to 0.12 lot brings the planned loss to 99.60 USD, or 0.996% of the account. Of that, 3.60 USD is the hypothetical spread cost.</p>\n<p>Two variations show the effect of slippage and buffer size:</p>\n<ul><li><strong>The Stop Loss slips another 1.50 USD:</strong> the actual loss becomes (8.30 + 1.50) × 100 × 0.12 = <strong>117.60 USD</strong>, about 1.18% of the account.</li><li><strong>The buffer widens to 4.00 USD:</strong> in the Buy scenario the Stop Loss moves to 4,190.00. The stop distance becomes 10.30 USD, the volume rounds down to <strong>0.09 lot</strong> and the planned loss is <strong>92.70 USD</strong>.</li></ul>\n<p>With two-decimal quotes, 8.30 USD/oz equals <strong>830 points</strong>. Under the common <a href=\"/en/how-to-calculate-gold-pips-xauusd\">gold pip</a> convention where 1 pip = 0.1 USD, that is <strong>83 pips</strong>, and each pip on 0.12 lot is worth 1.20 USD. All figures are hypothetical.</p>\n<h2 id=\"combining_support_and_resistance_with_candlestick_patterns_and_rsi\">Combining Support And Resistance With Candlestick Patterns And RSI</h2>\n<p>Candlestick patterns and RSI help you read the reaction <strong>at the price zone</strong>.</p>\n<h3 id=\"candlestick_patterns_zone_first_confirmation_candle_second\">Candlestick Patterns: Zone First, Confirmation Candle Second</h3>\n<p>A Doji or a Spinning Top shows indecision but does not prove that buyers have returned. A <strong>Hammer</strong> carries more weight after a decline and needs the next candle to confirm it. A <strong>Pin Bar</strong> needs a tail that stands out from the surrounding candles, and a <strong>Bullish Engulfing</strong> pattern needs to appear in the context of support. Look up each pattern in our <a href=\"/en/tools/candlestick-patterns\">candlestick patterns tool</a>.</p>\n<h3 id=\"rsi_a_context_filter_not_a_signal\">RSI: A Context Filter, Not A Signal</h3>\n<p>The common RSI setting is <strong>14 periods</strong>, with 70 as the overbought reference and 30 as oversold. ChartSchool notes that these levels are most useful when price is moving sideways. In a strong downtrend, RSI can sit in oversold territory while support still breaks. Source: <a href=\"https://chartschool.stockcharts.com/table-of-contents/technical-indicators-and-overlays/technical-indicators/relative-strength-index-rsi\">ChartSchool guide to RSI</a>.</p>\n<h2 id=\"frequently_asked_questions_faq_about_support_and_resistance\">Frequently Asked Questions (FAQ) About Support And Resistance</h2>\n<div data-block=\"faq\"><details open><summary><h3 id=\"are_support_and_resistance_levels_accurate\">Are Support And Resistance Levels Accurate?</h3>\n</summary><div data-role=\"answer\"><p>Not perfectly. Osler's exchange-rate study found that published levels had a bounce advantage of about 4–6 percentage points over random levels. The predictive power of many levels lasted at least <strong>five business days</strong>, although results varied with the level of market volatility.</p>\n</div>\n</details>\n<details><summary><h3 id=\"is_a_zone_stronger_if_price_has_touched_it_many_times\">Is A Zone Stronger If Price Has Touched It Many Times?</h3>\n</summary><div data-role=\"answer\"><p>Levels touched many times tend to get more attention, but Osler found that the firms did not correctly judge the relative strength of the levels they published. It is better to observe how price reacts than to increase your lot size because of the number of touches.</p>\n</div>\n</details>\n<details><summary><h3 id=\"how_is_support_and_resistance_in_forex_different_from_stocks\">How Is Support And Resistance In Forex Different From Stocks?</h3>\n</summary><div data-role=\"answer\"><p>The way you find highs, lows and zones is similar, but the trading data differs. For OTC forex on MT4/MT5, charts usually follow the Bid, so buy orders and Sell Stop Losses have to account for the Ask and the spread. The Volumes indicator on MT5 usually shows <strong>tick volume</strong>, not total traded volume.</p>\n</div>\n</details>\n<details><summary><h3 id=\"should_you_enter_as_soon_as_price_touches_support\">Should You Enter As Soon As Price Touches Support?</h3>\n</summary><div data-role=\"answer\"><p>One touch is not enough to define the scenario. Price can turn, push deeper into the zone or break down, especially when a downtrend is strong. Watch where the candle closes and whether a Hammer is confirmed by the next candle before deciding.</p>\n</div>\n</details>\n<details><summary><h3 id=\"is_there_an_indicator_that_draws_support_and_resistance_automatically\">Is There An Indicator That Draws Support And Resistance Automatically?</h3>\n</summary><div data-role=\"answer\"><p>Some tools draw price zones automatically, but their results can differ, much like the firms in Osler's study that agreed on only about 30% of the levels they could have shared. Check any automatic zone yourself by applying the manual ways to <strong>identify support and resistance</strong> on D1 and H4.</p>\n</div>\n</details>\n</div>\n<h2 id=\"conclusion\">Conclusion</h2>\n<p>For <strong>support and resistance in forex</strong>, draw <strong>support and resistance zones</strong> on D1 and H4 using the five ways to <strong>identify support and resistance</strong> covered above. Then watch the candle close to separate a real breakout from a <strong>false breakout</strong>, add the spread to a Buy Limit and to a Sell Stop Loss, and size the lot from the amount you can afford to lose.</p>\n<p>You can also check <a href=\"/en/broker\">forex rebates per lot at each broker</a>. BackComTrader is an independent introducing broker (IB/affiliate) of these brokers; rebates are paid from the commission the broker pays BackComTrader — see the <a href=\"/en/risk-disclaimer\">risk disclaimer</a>.</p>\n<blockquote><p><strong>Disclaimer:</strong> This content is compiled for information only and is not investment advice or a trading recommendation. The XAUUSD order example is hypothetical, and the gold futures charts use past prices. Leveraged forex and CFD trading can cost you all of your capital.</p>\n</blockquote>\n<aside data-block=\"top-brokers\" aria-label=\"Top Trusted Forex Brokers 2026\"><p data-role=\"badge\">★ Recommended</p>\n<p data-role=\"title\">Top Trusted Forex Brokers 2026</p>\n<ul><li><a href=\"https://go.backcom.io/exness\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/01/exness.webp\" alt=\"Exness\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Exness</strong><span data-role=\"rating\">4.9</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://go.backcom.io/xm\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/12/xm.webp\" alt=\"XM\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>XM</strong><span data-role=\"rating\">4.8</span><span data-role=\"label\">90% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://go.backcom.io/hfm\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/05/hfm.webp\" alt=\"HFM\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>HFM</strong><span data-role=\"rating\">4.7</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://go.backcom.io/vantage\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/03/idQAXq_VIl_logos.webp\" alt=\"Vantage\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Vantage</strong><span data-role=\"rating\">4.6</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://ic.com/?camp=95095\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/08/ICMarkets.webp\" alt=\"IC Markets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>IC Markets</strong><span data-role=\"rating\">4.6</span><span data-role=\"label\">$4 / lot Rebate</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://vtm.pro/la5-com/vi/0kpZyuRX\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/04/vtmarkets.webp\" alt=\"VTMarkets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>VTMarkets</strong><span data-role=\"rating\">4.5</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://go.backcom.io/ecmarkets\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/04/ec-markets.webp\" alt=\"ECMarkets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>ECMarkets</strong><span data-role=\"rating\">4.4</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://ultgo.com/la-com/ENGLISH/BX0KiiF3\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/12/ultima.webp\" alt=\"Ultima\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Ultima</strong><span data-role=\"rating\">4.4</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li></ul>\n</aside>",
+ "faq": [
+  {
+   "q": "Are Support And Resistance Levels Accurate?",
+   "a": "Not perfectly. Osler's exchange-rate study found that published levels had a bounce advantage of about 4–6 percentage points over random levels. The predictive power of many levels lasted at least five business days, although results varied with the level of market volatility."
+  },
+  {
+   "q": "Is A Zone Stronger If Price Has Touched It Many Times?",
+   "a": "Levels touched many times tend to get more attention, but Osler found that the firms did not correctly judge the relative strength of the levels they published. It is better to observe how price reacts than to increase your lot size because of the number of touches."
+  },
+  {
+   "q": "How Is Support And Resistance In Forex Different From Stocks?",
+   "a": "The way you find highs, lows and zones is similar, but the trading data differs. For OTC forex on MT4/MT5, charts usually follow the Bid, so buy orders and Sell Stop Losses have to account for the Ask and the spread. The Volumes indicator on MT5 usually shows tick volume, not total traded volume."
+  },
+  {
+   "q": "Should You Enter As Soon As Price Touches Support?",
+   "a": "One touch is not enough to define the scenario. Price can turn, push deeper into the zone or break down, especially when a downtrend is strong. Watch where the candle closes and whether a Hammer is confirmed by the next candle before deciding."
+  },
+  {
+   "q": "Is There An Indicator That Draws Support And Resistance Automatically?",
+   "a": "Some tools draw price zones automatically, but their results can differ, much like the firms in Osler's study that agreed on only about 30% of the levels they could have shared. Check any automatic zone yourself by applying the manual ways to identify support and resistance on D1 and H4."
+  }
+ ],
+ "related": [
+  "rsi-indicator-how-to-use-rsi",
+  "price-gap-forex-weekend-gap",
+  "ichimoku-cloud-explained-how-to-read"
+ ],
+ "alternates": {
+  "vi": "/vi/ho-tro-va-khang-cu-cach-xac-dinh",
+  "en": "/en/support-and-resistance-identify-zones"
+ },
+ "blocks": [
+  "faq",
+  "table",
+  "top-brokers"
+ ],
+ "source": "https://backcom.io/en/support-and-resistance-identify-zones",
+ "listReadingMinutes": 13,
+ "images": [
+  "/assets/img/posts/media/2026/11/gold-support-zone-4000-held.webp",
+  "/assets/img/posts/media/2026/11/how-to-identify-support-and-resistance-5-signs.webp",
+  "/assets/img/posts/media/2026/11/gold-support-break-retest.webp",
+  "/assets/img/posts/media/2026/11/stop-loss-pending-orders-support-resistance-xauusd.webp",
+  "/assets/img/posts/uploads/2026/01/exness.webp",
+  "/assets/img/posts/uploads/2025/12/xm.webp",
+  "/assets/img/posts/uploads/2025/05/hfm.webp",
+  "/assets/img/posts/uploads/2026/03/idQAXq_VIl_logos.webp",
+  "/assets/img/posts/uploads/2026/08/ICMarkets.webp",
+  "/assets/img/posts/uploads/2026/04/vtmarkets.webp",
+  "/assets/img/posts/uploads/2026/04/ec-markets.webp",
+  "/assets/img/posts/uploads/2025/12/ultima.webp"
+ ]
+}

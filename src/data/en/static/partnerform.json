@@ -1,0 +1,60 @@
+{
+ "copy": {
+  "locale": "en",
+  "legend": "You Are",
+  "types": [
+   {
+    "key": "kol",
+    "label": "KOL / Creator"
+   },
+   {
+    "key": "community",
+    "label": "Community Owner"
+   },
+   {
+    "key": "ib",
+    "label": "IB / Sub-IB"
+   },
+   {
+    "key": "edu",
+    "label": "Educator"
+   },
+   {
+    "key": "other",
+    "label": "Other"
+   }
+  ],
+  "name": "Full Name",
+  "namePh": "Alex Morgan",
+  "email": "Email",
+  "emailPh": "you@email.com",
+  "phone": "Phone Number",
+  "phonePh": "+1 555 123 4567",
+  "telegram": "Telegram (If Any)",
+  "telegramPh": "@username",
+  "submit": "Send Application",
+  "sending": "Sending…",
+  "note": [
+   "See how we handle your data in our ",
+   {
+    "href": "/en/privacy-policy",
+    "text": "Privacy Policy"
+   },
+   "."
+  ],
+  "okTitle": "Application Received",
+  "okText": "The BackComTrader partner team will contact you on Telegram or by email.",
+  "okMore": [
+   "Want a faster reply? Message ",
+   {
+    "href": "/en/go/telegram",
+    "text": "@TM_Backcom on Telegram"
+   },
+   "."
+  ],
+  "errInvalid": "Please check your name, email and phone number.",
+  "errTooMany": "You sent several requests just now. Try again in a few minutes or message @TM_Backcom on Telegram.",
+  "errFailed": "We could not send it. Please try again or message @TM_Backcom on Telegram.",
+  "exchangePrefix": "Partner"
+ }
+}

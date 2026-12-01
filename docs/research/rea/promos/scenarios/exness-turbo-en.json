@@ -1,0 +1,214 @@
+{
+ "browser": {
+  "mode": "launch",
+  "executable_path": "C:/Users/AnhDuong/AppData/Local/ms-playwright/chromium_headless_shell-1228/chrome-headless-shell-win64/chrome-headless-shell.exe",
+  "headless": true
+ },
+ "start_url": {
+  "url": "https://backcom.io/en/exness-turbo"
+ },
+ "command_timeout_ms": 60000,
+ "environment": {
+  "viewport": {
+   "width": 1440,
+   "height": 900,
+   "device_scale_factor": 1
+  },
+  "locale": "en-US",
+  "timezone": "Asia/Ho_Chi_Minh",
+  "color_scheme": "dark",
+  "reduced_motion": "no-preference",
+  "service_workers": "block"
+ },
+ "actions": [
+  {
+   "step_id": "settle",
+   "action": "wait_for_timeout",
+   "duration_ms": 2500
+  },
+  {
+   "step_id": "disclaimerOk",
+   "timeout_ms": 8000,
+   "action": "click",
+   "locator": {
+    "kind": "css",
+    "selector": "#bcdc-ok"
+   }
+  },
+  {
+   "step_id": "disclaimerGone",
+   "timeout_ms": 8000,
+   "action": "wait_for",
+   "locator": {
+    "kind": "css",
+    "selector": "#bcdc"
+   },
+   "state": "hidden"
+  },
+  {
+   "step_id": "lots1",
+   "timeout_ms": 8000,
+   "action": "fill",
+   "locator": {
+    "kind": "css",
+    "selector": "#tb-lots"
+   },
+   "value": {
+    "source": "literal",
+    "value": "1"
+   }
+  },
+  {
+   "step_id": "acctRaw",
+   "timeout_ms": 8000,
+   "action": "click",
+   "locator": {
+    "kind": "css",
+    "selector": "button[aria-pressed]:has(span.bg-info)"
+   }
+  },
+  {
+   "step_id": "tier5",
+   "timeout_ms": 8000,
+   "action": "click",
+   "locator": {
+    "kind": "css",
+    "selector": "fieldset:nth-of-type(2) button[aria-pressed] >> nth=4"
+   }
+  },
+  {
+   "step_id": "lots300",
+   "timeout_ms": 8000,
+   "action": "fill",
+   "locator": {
+    "kind": "css",
+    "selector": "#tb-lots"
+   },
+   "value": {
+    "source": "literal",
+    "value": "300"
+   }
+  },
+  {
+   "step_id": "lots37",
+   "timeout_ms": 8000,
+   "action": "fill",
+   "locator": {
+    "kind": "css",
+    "selector": "#tb-lots"
+   },
+   "value": {
+    "source": "literal",
+    "value": "37"
+   }
+  },
+  {
+   "step_id": "acctStd",
+   "timeout_ms": 8000,
+   "action": "click",
+   "locator": {
+    "kind": "css",
+    "selector": "button[aria-pressed]:has(span.bg-accent)"
+   }
+  },
+  {
+   "step_id": "tier4",
+   "timeout_ms": 8000,
+   "action": "click",
+   "locator": {
+    "kind": "css",
+    "selector": "fieldset:nth-of-type(2) button[aria-pressed] >> nth=3"
+   }
+  },
+  {
+   "step_id": "gear5",
+   "timeout_ms": 8000,
+   "action": "click",
+   "locator": {
+    "kind": "css",
+    "selector": "[role=group] > button:nth-child(5)"
+   }
+  },
+  {
+   "step_id": "gaugeAnim",
+   "action": "wait_for_timeout",
+   "duration_ms": 1000
+  },
+  {
+   "step_id": "tabKeyEnd",
+   "timeout_ms": 8000,
+   "action": "press",
+   "locator": {
+    "kind": "css",
+    "selector": "[role=tab][id$=tab-fresh]"
+   },
+   "key": "End"
+  },
+  {
+   "step_id": "videoOpen",
+   "timeout_ms": 8000,
+   "action": "click",
+   "locator": {
+    "kind": "css",
+    "selector": "[role=tabpanel]:not([hidden]) button:has(svg) >> text=/Video|video/ >> nth=0"
+   }
+  },
+  {
+   "step_id": "videoVisible",
+   "timeout_ms": 5000,
+   "action": "wait_for",
+   "locator": {
+    "kind": "css",
+    "selector": "dialog[open] iframe"
+   },
+   "state": "attached"
+  },
+  {
+   "step_id": "videoEsc",
+   "timeout_ms": 5000,
+   "action": "press",
+   "locator": {
+    "kind": "css",
+    "selector": "dialog[open]"
+   },
+   "key": "Escape"
+  },
+  {
+   "step_id": "videoClosed",
+   "timeout_ms": 5000,
+   "action": "wait_for",
+   "locator": {
+    "kind": "css",
+    "selector": "dialog[open]"
+   },
+   "state": "detached"
+  },
+  {
+   "step_id": "final",
+   "action": "wait_for_timeout",
+   "duration_ms": 400
+  }
+ ],
+ "capture": {
+  "after_each_step": [
+   "url",
+   "accessibility"
+  ],
+  "at_end": [
+   "url",
+   "dom",
+   "storage",
+   "history"
+  ],
+  "events": [
+   "network",
+   "console",
+   "page-errors"
+  ],
+  "network": {
+   "request_body": false,
+   "response_body": false,
+   "header_values": false
+  }
+ }
+}

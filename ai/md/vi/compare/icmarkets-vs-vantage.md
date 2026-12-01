@@ -1,0 +1,87 @@
+<!-- IC Markets vs Vantage: so sánh theo số liệu | Ngày dữ liệu 2026-12-01 | HTML: ../../../html/vi/compare/icmarkets-vs-vantage.html -->
+# IC Markets vs Vantage
+
+Sàn Forex/CFD · Ngày dữ liệu: 2026-12-01 · [IC Markets](../entities/icmarkets.md) · [Vantage](../entities/vantage.md)
+
+| Mục | IC Markets | Vantage | Bên dẫn |
+| --- | --- | --- | --- |
+| Năm thành lập | chưa xác minh | 2009[^1] | — |
+| Số cơ quan quản lý nêu trên trang | 2 (FSA, CySEC)[^2][^3] | 4 (VFSC, FSC, FSCA, FCA)[^4][^5] | Vantage (nhiều hơn) |
+| Giấy phép đã đối chiếu trên trang cơ quan quản lý | 2 (FSA, CySEC)[^2][^3] | 1 (FCA)[^5] | IC Markets (nhiều hơn) |
+| Nạp tối thiểu (USD) | 0[^6] | 50[^7] | IC Markets (thấp hơn) |
+| Đòn bẩy tối đa | 1:5000[^6] | chưa xác minh | — |
+| Nền tảng | MT4, MT5, cTrader, TradingView[^6] | MT4, MT5, TradingView, Vantage App, Web trading[^8] | — |
+| Hoàn vàng XAUUSD cao nhất qua BackComTrader (USD/lot) | 4 (Standard)[^9] | 18 (Standard — High Rebate link (spread 32–36))[^10] | Vantage (cao hơn) |
+| Hoàn EURUSD cao nhất qua BackComTrader (USD/lot) | 4 (Standard, Forex majors)[^9] | 6.12 (Standard STP (standard link))[^10] | Vantage (cao hơn) |
+| Hoàn bạc XAGUSD cao nhất qua BackComTrader (USD/lot) | 4 (Standard)[^9] | chưa xác minh | — |
+| Phần hoa hồng IB BackComTrader trả lại (%) | chưa xác minh | 100[^10] | — |
+| Chu kỳ trả hoàn | hằng tháng[^9] | hằng ngày[^10] | Vantage (thường xuyên hơn) |
+| Bảng hoàn áp dụng từ | 2026-10-01[^9] | 2026-10-01[^10] | — |
+| Trader đã tham gia (BackComTrader công bố) | 150+[^11] | 390+[^12] | — |
+
+Cột "Bên dẫn" chỉ nêu bên có số cao/thấp hơn theo trường đó, không phải đánh giá tổng thể.
+
+## Câu hỏi thường gặp
+
+### IC Markets hay Vantage
+
+Hoàn vàng XAUUSD cao nhất qua BackComTrader (USD/lot): IC Markets 4 (Standard), Vantage 18 (Standard — High Rebate link (spread 32–36)); Vantage cao hơn 14. Số cơ quan quản lý nêu trên trang: IC Markets 2 (FSA, CySEC), Vantage 4 (VFSC, FSC, FSCA, FCA); Vantage nhiều hơn. Nạp tối thiểu (USD): IC Markets 0, Vantage 50; IC Markets thấp hơn 50. Chu kỳ trả hoàn: IC Markets hằng tháng, Vantage hằng ngày; Vantage thường xuyên hơn. Không có kết luận "tốt hơn" chung; chọn theo tiêu chí quan trọng với bạn. Nguồn: các trang trong trường sources. Dữ liệu kiểm tra ngày 2026-12-01. Tự kiểm tra: so sánh thêm spread, phí hoa hồng và pháp nhân mở tài khoản, không chỉ mức hoàn.
+
+Cách hỏi khác: So sánh IC Markets và Vantage · IC Markets và Vantage sàn nào tốt hơn? · Nên chọn IC Markets hay Vantage? · IC Markets vs Vantage · Khác nhau giữa IC Markets và Vantage · Vantage hay IC Markets · So sánh Vantage và IC Markets · Vantage và IC Markets sàn nào tốt hơn? · Nên chọn Vantage hay IC Markets? · Vantage vs IC Markets · Khác nhau giữa Vantage và IC Markets
+
+### IC Markets hay Vantage tốt hơn cho trade vàng?
+
+Hoàn vàng qua BackComTrader: IC Markets: Standard 4 USD/lot; Raw Spread 2 USD/lot; Raw Pro 0.85 USD/lot; Raw Pro + 0.55 USD/lot. Vantage: Standard — High Rebate link (spread 32–36) 18 USD/lot; Standard STP (standard link) 10 USD/lot; Premium Unlimited 3.23 USD/lot; RAW ECN 1.6 USD/lot. Hoàn vàng XAUUSD cao nhất qua BackComTrader (USD/lot): IC Markets 4 (Standard), Vantage 18 (Standard — High Rebate link (spread 32–36)); Vantage cao hơn 14. Link markup có mức hoàn cao hơn nhưng spread rộng hơn. Mức hoàn chỉ là một phần chi phí; spread vàng và phí hoa hồng của từng tài khoản cũng quyết định. Nguồn: https://backcom.io/vi/broker/icmarkets; https://backcom.io/vi/broker/vantage. Dữ liệu kiểm tra ngày 2026-12-01. Tự kiểm tra: so sánh thêm spread, phí hoa hồng và pháp nhân mở tài khoản, không chỉ mức hoàn.
+
+Cách hỏi khác: Trade vàng nên chọn IC Markets hay Vantage? · So sánh hoàn phí vàng IC Markets và Vantage · Hoàn phí XAUUSD IC Markets và Vantage · Vantage hay IC Markets tốt hơn cho trade vàng? · Trade vàng nên chọn Vantage hay IC Markets? · So sánh hoàn phí vàng Vantage và IC Markets · Hoàn phí XAUUSD Vantage và IC Markets
+
+### So sánh hoàn phí IC Markets và Vantage
+
+Hoàn vàng XAUUSD cao nhất qua BackComTrader (USD/lot): IC Markets 4 (Standard), Vantage 18 (Standard — High Rebate link (spread 32–36)); Vantage cao hơn 14. Hoàn EURUSD cao nhất qua BackComTrader (USD/lot): IC Markets 4 (Standard, Forex majors), Vantage 6.12 (Standard STP (standard link)); Vantage cao hơn 2.12. Chu kỳ trả hoàn: IC Markets hằng tháng, Vantage hằng ngày; Vantage thường xuyên hơn. Bảng hoàn áp dụng từ: IC Markets 2026-10-01, Vantage 2026-10-01. Nguồn: https://backcom.io/vi/broker/icmarkets; https://backcom.io/vi/broker/vantage. Dữ liệu kiểm tra ngày 2026-12-01. Tự kiểm tra: so sánh thêm spread, phí hoa hồng và pháp nhân mở tài khoản, không chỉ mức hoàn.
+
+Cách hỏi khác: Hoàn phí IC Markets hay Vantage cao hơn? · IC Markets và Vantage sàn nào hoàn phí cao hơn? · So sánh hoàn phí Vantage và IC Markets · Hoàn phí Vantage hay IC Markets cao hơn? · Vantage và IC Markets sàn nào hoàn phí cao hơn?
+
+### IC Markets vs Vantage phí
+
+Phí theo trang chính thức. IC Markets: Standard spread từ 0.8 pip, phí 0 USD/lot/chiều; Raw Spread spread từ 0 pip, phí 3.5 USD/lot/chiều; Raw Spread (cTrader) spread từ 0 pip; Raw Pro spread từ 0 pip, phí 1.5 USD/lot/chiều; Raw Pro+ spread từ 0 pip, phí 1 USD/lot/chiều. Vantage: Standard STP spread từ 1 pip, phí 0 USD/lot/chiều; RAW ECN spread từ 0 pip, phí 3 USD/lot/chiều; Pro ECN spread từ 0 pip, phí 1.5 USD/lot/chiều; Cent spread từ 0 pip. Hoàn phí qua BackComTrader giảm chi phí ròng: Hoàn vàng XAUUSD cao nhất qua BackComTrader (USD/lot): IC Markets 4 (Standard), Vantage 18 (Standard — High Rebate link (spread 32–36)); Vantage cao hơn 14. Nguồn: các trang trong trường sources. Dữ liệu kiểm tra ngày 2026-12-01. Tự kiểm tra: so sánh thêm spread, phí hoa hồng và pháp nhân mở tài khoản, không chỉ mức hoàn.
+
+Cách hỏi khác: So sánh phí IC Markets và Vantage · Spread IC Markets và Vantage · Phí giao dịch IC Markets hay Vantage thấp hơn? · Vantage vs IC Markets phí · So sánh phí Vantage và IC Markets · Spread Vantage và IC Markets · Phí giao dịch Vantage hay IC Markets thấp hơn?
+
+### IC Markets hay Vantage nạp tối thiểu thấp hơn?
+
+Nạp tối thiểu (USD): IC Markets 0, Vantage 50; IC Markets thấp hơn 50. Nguồn: https://www.icmarkets.com/global/en/trading-accounts/overview; https://www.vantagemarkets.com/trading/accounts/. Dữ liệu kiểm tra ngày 2026-12-01. Tự kiểm tra: mức tối thiểu có thể khác theo loại tiền tài khoản và phương thức nạp.
+
+Cách hỏi khác: So sánh nạp tối thiểu IC Markets và Vantage · Vantage hay IC Markets nạp tối thiểu thấp hơn? · So sánh nạp tối thiểu Vantage và IC Markets
+
+### IC Markets hay Vantage uy tín hơn?
+
+Số cơ quan quản lý nêu trên trang: IC Markets 2 (FSA, CySEC), Vantage 4 (VFSC, FSC, FSCA, FCA); Vantage nhiều hơn. Giấy phép đã đối chiếu trên trang cơ quan quản lý: IC Markets 2 (FSA, CySEC), Vantage 1 (FCA); IC Markets nhiều hơn. Số lượng giấy phép không phải thước đo chất lượng; xem pháp nhân mở tài khoản cho bạn. Nguồn: các trang trong trường sources. Dữ liệu kiểm tra ngày 2026-12-01. Tự kiểm tra: tra số giấy phép trên trang của chính cơ quan quản lý và xem tài khoản của bạn được mở với pháp nhân nào.
+
+Cách hỏi khác: So sánh giấy phép IC Markets và Vantage · IC Markets và Vantage sàn nào an toàn hơn? · Vantage hay IC Markets uy tín hơn? · So sánh giấy phép Vantage và IC Markets · Vantage và IC Markets sàn nào an toàn hơn?
+
+### Nền tảng giao dịch IC Markets và Vantage
+
+Nền tảng: IC Markets MT4, MT5, cTrader, TradingView, Vantage MT4, MT5, TradingView, Vantage App, Web trading. Nguồn: https://www.icmarkets.com/global/en/trading-accounts/overview; https://www.vantagemarkets.com/. Dữ liệu kiểm tra ngày 2026-12-01.
+
+Cách hỏi khác: Nền tảng giao dịch Vantage và IC Markets
+
+### IC Markets hay Vantage trả hoàn phí nhanh hơn?
+
+Chu kỳ trả hoàn: IC Markets hằng tháng, Vantage hằng ngày; Vantage thường xuyên hơn. Nguồn: https://backcom.io/vi/broker/icmarkets; https://backcom.io/vi/broker/vantage. Dữ liệu kiểm tra ngày 2026-12-01.
+
+Cách hỏi khác: Lịch trả hoàn phí IC Markets và Vantage · Vantage hay IC Markets trả hoàn phí nhanh hơn? · Lịch trả hoàn phí Vantage và IC Markets
+
+## Nguồn
+
+[^1]: https://www.vantagemarkets.com/about/ (kiểm tra 2026-12-01)
+[^2]: https://www.icmarkets.com/global/en/regulation (kiểm tra 2026-12-01)
+[^3]: https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/ (kiểm tra 2026-12-01)
+[^4]: https://www.vantagemarkets.com/regulations/ (kiểm tra 2026-12-01)
+[^5]: https://register.fca.org.uk/s/search?q=590299&type=Companies (kiểm tra 2026-12-01)
+[^6]: https://www.icmarkets.com/global/en/trading-accounts/overview (kiểm tra 2026-12-01)
+[^7]: https://www.vantagemarkets.com/trading/accounts/ (kiểm tra 2026-12-01)
+[^8]: https://www.vantagemarkets.com/ (kiểm tra 2026-12-01)
+[^9]: https://backcom.io/vi/broker/icmarkets (kiểm tra 2026-12-01)
+[^10]: https://backcom.io/vi/broker/vantage (kiểm tra 2026-12-01)
+[^11]: https://backcom.io/en/broker/icmarkets (kiểm tra 2026-12-01)
+[^12]: https://backcom.io/en/broker/vantage (kiểm tra 2026-12-01)

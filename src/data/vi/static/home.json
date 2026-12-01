@@ -1,0 +1,2041 @@
+{
+ "hero": {
+  "avatars": [
+   "/brand/avatars/bull-trader.webp",
+   "/brand/avatars/whale-trader.webp",
+   "/brand/avatars/fox-scalper.webp",
+   "/brand/avatars/cat-daytrader.webp"
+  ],
+  "badgeCount": "10K+",
+  "badgeText": "trader tin dùng BackComTrader",
+  "h1a": "Backcom Forex",
+  "h1b": "Hoàn Phí Tự Động Cho Trader Việt",
+  "h1html": " <span class=\"bc-grad-text\">Backcom Forex</span> <span class=\"hm-h1__b\">Hoàn Phí Tự Động Cho Trader Việt</span>",
+  "sub": "Hoàn tới 100% hoa hồng IB khi giao dịch Forex qua mã đối tác BackComTrader — tự động, minh bạch, trọn đời.",
+  "ctas": [
+   {
+    "text": "Khám Phá Các Sàn Hỗ Trợ",
+    "href": "#san"
+   },
+   {
+    "text": "Đăng Ký Tư Vấn",
+    "href": "/vi/dang-ky-hoan-phi"
+   }
+  ],
+  "stats": [
+   {
+    "label": "Sàn Hỗ Trợ",
+    "value": "10+"
+   },
+   {
+    "label": "Đã Hoàn Lại",
+    "value": "$8.2M+"
+   },
+   {
+    "label": "Khách Hàng Hài Lòng",
+    "value": "98.6%"
+   }
+  ],
+  "calcTitle": "Bạn Được Hoàn Bao Nhiêu?",
+  "sticky": "Chọn Sàn & Nhận Hoàn Phí"
+ },
+ "what": {
+  "h2": "Backcom Là Gì?",
+  "p": [
+   "Backcom (Back Commission) là chương trình hoàn phí giao dịch Forex. Trong đó, trader sẽ được hoàn trả lại một phần phí giao dịch thông qua Đối tác Giới Thiệu (IB) của sàn.",
+   "BackComTrader là dịch vụ hoàn phí giao dịch hàng đầu thị trường, là đối tác của nhiều sàn lớn, uy tín. Đăng ký nhận Backcom với chúng tôi, các bạn sẽ được hoàn phí ở mức cao nhất và không giới hạn thời gian."
+  ],
+  "ctas": [
+   {
+    "text": "Khám Phá Các Sàn Hỗ Trợ",
+    "href": "#san"
+   },
+   {
+    "text": "Đăng Ký Tư Vấn",
+    "href": "/vi/dang-ky-hoan-phi"
+   }
+  ],
+  "readLabel": "Đọc thêm:",
+  "read": {
+   "text": "Backcom Là Gì Và Cách Hoàn Phí Hoạt Động",
+   "href": "/vi/backcom-la-gi-hoan-phi-giao-dich"
+  },
+  "note": "Miễn phí đăng ký · Hoàn trọn đời · 10+ sàn đối tác",
+  "cycleSvg": "<svg aria-hidden=\"true\" viewBox=\"0 0 400 400\"><defs><linearGradient id=\"bc-cycle-grad\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0%\" stop-color=\"#FFC72C\" style=\"stop-color:var(--gold-500)\"></stop><stop offset=\"100%\" stop-color=\"#FFDF85\" style=\"stop-color:var(--gold-200)\"></stop></linearGradient></defs><g><path d=\"M 61.92 223.11 A 140 140 0 0 1 101.01 101.01\" fill=\"none\" stroke-width=\"10\" stroke-linecap=\"round\" stroke=\"url(#bc-cycle-grad)\" class=\"bc-cycle-halo\"></path><path d=\"M 61.92 223.11 A 140 140 0 0 1 101.01 101.01\" fill=\"none\" stroke-width=\"2\" stroke-linecap=\"round\" stroke=\"url(#bc-cycle-grad)\" class=\"bc-cycle-ring\"></path><path d=\"M 61.92 223.11 A 140 140 0 0 1 101.01 101.01\" fill=\"none\" stroke-width=\"3.5\" stroke-linecap=\"round\" pathLength=\"100\" class=\"bc-cycle-run\" style=\"animation-delay:0.5s\"></path><path d=\"M -7 -6 L 7 0 L -7 6 Z\" transform=\"translate(96.62 105.60) rotate(312.4)\" fill=\"url(#bc-cycle-grad)\"></path></g><g><path d=\"M 298.99 101.01 A 140 140 0 0 1 338.08 223.11\" fill=\"none\" stroke-width=\"10\" stroke-linecap=\"round\" stroke=\"url(#bc-cycle-grad)\" class=\"bc-cycle-halo\"></path><path d=\"M 298.99 101.01 A 140 140 0 0 1 338.08 223.11\" fill=\"none\" stroke-width=\"2\" stroke-linecap=\"round\" stroke=\"url(#bc-cycle-grad)\" class=\"bc-cycle-ring\"></path><path d=\"M 298.99 101.01 A 140 140 0 0 1 338.08 223.11\" fill=\"none\" stroke-width=\"3.5\" stroke-linecap=\"round\" pathLength=\"100\" class=\"bc-cycle-run\" style=\"animation-delay:1.7s\"></path><path d=\"M -7 -6 L 7 0 L -7 6 Z\" transform=\"translate(338.99 216.82) rotate(456.9)\" fill=\"url(#bc-cycle-grad)\"></path></g><g><path d=\"M 276.76 317.08 A 140 140 0 0 1 123.24 317.08\" fill=\"none\" stroke-width=\"10\" stroke-linecap=\"round\" stroke=\"url(#bc-cycle-grad)\" class=\"bc-cycle-halo\"></path><path d=\"M 276.76 317.08 A 140 140 0 0 1 123.24 317.08\" fill=\"none\" stroke-width=\"2\" stroke-linecap=\"round\" stroke=\"url(#bc-cycle-grad)\" class=\"bc-cycle-ring\"></path><path d=\"M 276.76 317.08 A 140 140 0 0 1 123.24 317.08\" fill=\"none\" stroke-width=\"3.5\" stroke-linecap=\"round\" pathLength=\"100\" class=\"bc-cycle-run\" style=\"animation-delay:2.9s\"></path><path d=\"M -7 -6 L 7 0 L -7 6 Z\" transform=\"translate(128.63 320.44) rotate(570.65)\" fill=\"url(#bc-cycle-grad)\"></path></g></svg>",
+  "amount": "+$398",
+  "caption": "/tháng · ví dụ 50 lot Exness",
+  "chips": [
+   {
+    "text": "Giao dịch, trả phí",
+    "style": "left:16.666147012485254%;top:39.32974953401963%;transform:translate(-12%, -50%)"
+   },
+   {
+    "text": "Sàn trả hoa hồng IB",
+    "style": "left:83.33385298751475%;top:39.32974953401963%;transform:translate(-88%, -50%)"
+   },
+   {
+    "text": "Hoàn lại tới 100%",
+    "style": "left:50.000000000000014%;top:85%;transform:translate(-50%, -50%)"
+   }
+  ],
+  "cards": [
+   {
+    "style": "left:49.99999999999999%;top:15%",
+    "title": "Sàn Giao Dịch",
+    "desc": "Giao dịch phát sinh phí (spread/commission)",
+    "svg": "<svg viewBox=\"4 4 25.5 25.5\" aria-hidden=\"true\"><defs><linearGradient id=\"bc-broker3d-face\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0%\" stop-color=\"#FFDF85\" style=\"stop-color:var(--gold-200)\"></stop><stop offset=\"45%\" stop-color=\"#FFC72C\" style=\"stop-color:var(--gold-500)\"></stop><stop offset=\"100%\" stop-color=\"#C99400\" style=\"stop-color:var(--gold-700)\"></stop></linearGradient></defs><g transform=\"translate(1.56 1.56)\" fill=\"hsl(40 100% 16%)\" stroke-linejoin=\"round\"><polygon points=\"16,4.6 27,10.6 5,10.6\"></polygon><rect x=\"5.6\" y=\"11.4\" width=\"20.8\" height=\"2.0\" rx=\"0.6\"></rect><rect x=\"7.2\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"11.75\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"16.3\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"20.85\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"5.6\" y=\"23.6\" width=\"20.8\" height=\"1.9\" rx=\"0.6\"></rect><rect x=\"4.4\" y=\"26.2\" width=\"23.2\" height=\"1.9\" rx=\"0.6\"></rect></g><g transform=\"translate(1.43 1.43)\" fill=\"hsl(40 100% 17%)\" stroke-linejoin=\"round\"><polygon points=\"16,4.6 27,10.6 5,10.6\"></polygon><rect x=\"5.6\" y=\"11.4\" width=\"20.8\" height=\"2.0\" rx=\"0.6\"></rect><rect x=\"7.2\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"11.75\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"16.3\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"20.85\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"5.6\" y=\"23.6\" width=\"20.8\" height=\"1.9\" rx=\"0.6\"></rect><rect x=\"4.4\" y=\"26.2\" width=\"23.2\" height=\"1.9\" rx=\"0.6\"></rect></g><g transform=\"translate(1.30 1.30)\" fill=\"hsl(40 100% 18%)\" stroke-linejoin=\"round\"><polygon points=\"16,4.6 27,10.6 5,10.6\"></polygon><rect x=\"5.6\" y=\"11.4\" width=\"20.8\" height=\"2.0\" rx=\"0.6\"></rect><rect x=\"7.2\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"11.75\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"16.3\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"20.85\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"5.6\" y=\"23.6\" width=\"20.8\" height=\"1.9\" rx=\"0.6\"></rect><rect x=\"4.4\" y=\"26.2\" width=\"23.2\" height=\"1.9\" rx=\"0.6\"></rect></g><g transform=\"translate(1.17 1.17)\" fill=\"hsl(40 100% 20%)\" stroke-linejoin=\"round\"><polygon points=\"16,4.6 27,10.6 5,10.6\"></polygon><rect x=\"5.6\" y=\"11.4\" width=\"20.8\" height=\"2.0\" rx=\"0.6\"></rect><rect x=\"7.2\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"11.75\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"16.3\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"20.85\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"5.6\" y=\"23.6\" width=\"20.8\" height=\"1.9\" rx=\"0.6\"></rect><rect x=\"4.4\" y=\"26.2\" width=\"23.2\" height=\"1.9\" rx=\"0.6\"></rect></g><g transform=\"translate(1.04 1.04)\" fill=\"hsl(40 100% 21%)\" stroke-linejoin=\"round\"><polygon points=\"16,4.6 27,10.6 5,10.6\"></polygon><rect x=\"5.6\" y=\"11.4\" width=\"20.8\" height=\"2.0\" rx=\"0.6\"></rect><rect x=\"7.2\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"11.75\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"16.3\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"20.85\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"5.6\" y=\"23.6\" width=\"20.8\" height=\"1.9\" rx=\"0.6\"></rect><rect x=\"4.4\" y=\"26.2\" width=\"23.2\" height=\"1.9\" rx=\"0.6\"></rect></g><g transform=\"translate(0.91 0.91)\" fill=\"hsl(40 100% 22%)\" stroke-linejoin=\"round\"><polygon points=\"16,4.6 27,10.6 5,10.6\"></polygon><rect x=\"5.6\" y=\"11.4\" width=\"20.8\" height=\"2.0\" rx=\"0.6\"></rect><rect x=\"7.2\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"11.75\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"16.3\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"20.85\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"5.6\" y=\"23.6\" width=\"20.8\" height=\"1.9\" rx=\"0.6\"></rect><rect x=\"4.4\" y=\"26.2\" width=\"23.2\" height=\"1.9\" rx=\"0.6\"></rect></g><g transform=\"translate(0.78 0.78)\" fill=\"hsl(40 100% 23%)\" stroke-linejoin=\"round\"><polygon points=\"16,4.6 27,10.6 5,10.6\"></polygon><rect x=\"5.6\" y=\"11.4\" width=\"20.8\" height=\"2.0\" rx=\"0.6\"></rect><rect x=\"7.2\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"11.75\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"16.3\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"20.85\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"5.6\" y=\"23.6\" width=\"20.8\" height=\"1.9\" rx=\"0.6\"></rect><rect x=\"4.4\" y=\"26.2\" width=\"23.2\" height=\"1.9\" rx=\"0.6\"></rect></g><g transform=\"translate(0.65 0.65)\" fill=\"hsl(40 100% 24%)\" stroke-linejoin=\"round\"><polygon points=\"16,4.6 27,10.6 5,10.6\"></polygon><rect x=\"5.6\" y=\"11.4\" width=\"20.8\" height=\"2.0\" rx=\"0.6\"></rect><rect x=\"7.2\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"11.75\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"16.3\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"20.85\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"5.6\" y=\"23.6\" width=\"20.8\" height=\"1.9\" rx=\"0.6\"></rect><rect x=\"4.4\" y=\"26.2\" width=\"23.2\" height=\"1.9\" rx=\"0.6\"></rect></g><g transform=\"translate(0.52 0.52)\" fill=\"hsl(40 100% 25%)\" stroke-linejoin=\"round\"><polygon points=\"16,4.6 27,10.6 5,10.6\"></polygon><rect x=\"5.6\" y=\"11.4\" width=\"20.8\" height=\"2.0\" rx=\"0.6\"></rect><rect x=\"7.2\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"11.75\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"16.3\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"20.85\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"5.6\" y=\"23.6\" width=\"20.8\" height=\"1.9\" rx=\"0.6\"></rect><rect x=\"4.4\" y=\"26.2\" width=\"23.2\" height=\"1.9\" rx=\"0.6\"></rect></g><g transform=\"translate(0.39 0.39)\" fill=\"hsl(40 100% 27%)\" stroke-linejoin=\"round\"><polygon points=\"16,4.6 27,10.6 5,10.6\"></polygon><rect x=\"5.6\" y=\"11.4\" width=\"20.8\" height=\"2.0\" rx=\"0.6\"></rect><rect x=\"7.2\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"11.75\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"16.3\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"20.85\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"5.6\" y=\"23.6\" width=\"20.8\" height=\"1.9\" rx=\"0.6\"></rect><rect x=\"4.4\" y=\"26.2\" width=\"23.2\" height=\"1.9\" rx=\"0.6\"></rect></g><g transform=\"translate(0.26 0.26)\" fill=\"hsl(40 100% 28%)\" stroke-linejoin=\"round\"><polygon points=\"16,4.6 27,10.6 5,10.6\"></polygon><rect x=\"5.6\" y=\"11.4\" width=\"20.8\" height=\"2.0\" rx=\"0.6\"></rect><rect x=\"7.2\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"11.75\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"16.3\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"20.85\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"5.6\" y=\"23.6\" width=\"20.8\" height=\"1.9\" rx=\"0.6\"></rect><rect x=\"4.4\" y=\"26.2\" width=\"23.2\" height=\"1.9\" rx=\"0.6\"></rect></g><g transform=\"translate(0.13 0.13)\" fill=\"hsl(40 100% 29%)\" stroke-linejoin=\"round\"><polygon points=\"16,4.6 27,10.6 5,10.6\"></polygon><rect x=\"5.6\" y=\"11.4\" width=\"20.8\" height=\"2.0\" rx=\"0.6\"></rect><rect x=\"7.2\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"11.75\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"16.3\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"20.85\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"5.6\" y=\"23.6\" width=\"20.8\" height=\"1.9\" rx=\"0.6\"></rect><rect x=\"4.4\" y=\"26.2\" width=\"23.2\" height=\"1.9\" rx=\"0.6\"></rect></g><g fill=\"url(#bc-broker3d-face)\" stroke=\"rgb(255 255 255 / 0.45)\" stroke-width=\"0.12\" stroke-linejoin=\"round\"><polygon points=\"16,4.6 27,10.6 5,10.6\"></polygon><rect x=\"5.6\" y=\"11.4\" width=\"20.8\" height=\"2.0\" rx=\"0.6\"></rect><rect x=\"7.2\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"11.75\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"16.3\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"20.85\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"5.6\" y=\"23.6\" width=\"20.8\" height=\"1.9\" rx=\"0.6\"></rect><rect x=\"4.4\" y=\"26.2\" width=\"23.2\" height=\"1.9\" rx=\"0.6\"></rect></g></svg>",
+    "avatar": null,
+    "wide": true
+   },
+   {
+    "style": "left:80.31088913245536%;top:67.5%",
+    "title": "BackComTrader",
+    "desc": "IB chính thức — sàn trả hoa hồng",
+    "svg": "<svg viewBox=\"2 2 60 60\" aria-hidden=\"true\"><defs><linearGradient id=\"bct-mark-face\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0%\" stop-color=\"#FFDF85\" style=\"stop-color:var(--gold-200)\"></stop><stop offset=\"45%\" stop-color=\"#FFC72C\" style=\"stop-color:var(--gold-500)\"></stop><stop offset=\"100%\" stop-color=\"#C99400\" style=\"stop-color:var(--gold-700)\"></stop></linearGradient></defs><g transform=\"translate(1.6 1.8)\" opacity=\".9\"><g fill=\"none\" stroke=\"#5C4508\" stroke-width=\"9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M17.5 10.5V54\"/><path stroke-linecap=\"butt\" d=\"M20.34 44.79A14 14 0 1 0 37.38 26.54\"/></g><path fill=\"#5C4508\" stroke=\"#5C4508\" stroke-width=\"2\" stroke-linejoin=\"round\" d=\"M39.07 17.69L27.46 24.07L34.71 35.15Z\"/></g><g fill=\"none\" stroke=\"url(#bct-mark-face)\" stroke-width=\"9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M17.5 10.5V54\"/><path stroke-linecap=\"butt\" d=\"M20.34 44.79A14 14 0 1 0 37.38 26.54\"/></g><path fill=\"url(#bct-mark-face)\" stroke=\"url(#bct-mark-face)\" stroke-width=\"2\" stroke-linejoin=\"round\" d=\"M39.07 17.69L27.46 24.07L34.71 35.15Z\"/></svg>",
+    "avatar": null,
+    "wide": false
+   },
+   {
+    "style": "left:19.689110867544645%;top:67.5%",
+    "title": "Bạn",
+    "desc": "Đăng ký sàn qua mã BackComTrader",
+    "svg": "",
+    "avatar": "/brand/avatars/bull-trader.webp",
+    "wide": false
+   }
+  ]
+ },
+ "exHead": {
+  "allText": "Tất Cả Sàn",
+  "allHref": "/vi/broker"
+ },
+ "cmpHead": {
+  "h2": "Có Và Không Có Hoàn Phí",
+  "sub": "Cùng một khối lượng giao dịch, trader nhận hoàn phí trả ít chi phí hơn cho mỗi lệnh."
+ },
+ "steps": {
+  "h2": "3 Bước Nhận Hoàn Phí",
+  "items": [
+   {
+    "n": "01",
+    "title": "Đăng Ký Tài Khoản",
+    "desc": "Đăng ký tài khoản sàn qua mã giới thiệu của BackComTrader, hoặc chuyển đối tác để kích hoạt hoàn phí.",
+    "svg": "<svg viewBox=\"0 0 24 24\" width=\"28\" height=\"28\"><path d=\"M10 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7ZM3.5 20a6.5 6.5 0 0 1 11-4.7\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path><circle cx=\"18\" cy=\"17\" r=\"3.6\" fill=\"color-mix(in srgb, var(--color-accent) 22%, transparent)\" stroke=\"var(--color-accent)\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></circle><path d=\"M18 15.4v3.2M16.4 17h3.2\" fill=\"none\" stroke=\"var(--color-accent)\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>"
+   },
+   {
+    "n": "02",
+    "title": "Liên Kết UID",
+    "desc": "Liên kết UID sàn với BackComTrader App — hệ thống tự động tính &amp; thanh toán hoàn phí định kỳ cho bạn. Xem hướng dẫn",
+    "svg": "<svg viewBox=\"0 0 24 24\" width=\"28\" height=\"28\"><path d=\"M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1.2 1.2\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path><path d=\"M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1.2-1.2\" fill=\"none\" stroke=\"var(--color-accent)\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>"
+   },
+   {
+    "n": "03",
+    "title": "Giao Dịch & Nhận Hoàn Phí",
+    "desc": "Giao dịch như bình thường và nhận hoàn phí trọn đời. Mọi giao dịch đều được hoàn, dù chỉ 0.01$.",
+    "svg": "<svg viewBox=\"0 0 24 24\" width=\"28\" height=\"28\"><path d=\"M4 7.5A2.5 2.5 0 0 1 6.5 5H17v3M4 7.5V17a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7a2 2 0 0 0-2-2H6.5A2.5 2.5 0 0 1 4 7.5Z\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path><circle cx=\"16\" cy=\"13.5\" r=\"2.4\" fill=\"color-mix(in srgb, var(--color-accent) 22%, transparent)\" stroke=\"var(--color-accent)\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></circle></svg>"
+   }
+  ],
+  "foot": [
+   "Đăng ký 1 lần, nhận hoàn phí trọn đời",
+   "bắt đầu chỉ trong vài phút."
+  ]
+ },
+ "app": {
+  "h2": "Trải Nghiệm Hoàn Phí Minh Bạch",
+  "sub": "Mọi khoản hoàn phí đều hiện rõ trên BackComTrader App — xem lại theo từng sàn, từng ngày, bất cứ lúc nào.",
+  "eyebrow": "Nền tảng: Web · Android · iOS",
+  "title": "BackComTrader App",
+  "desc": "Theo dõi hoàn phí real-time, xem phí và volume theo ngày, quản lý ví và rút hoàn phí ở cùng một nơi.",
+  "platforms": [
+   {
+    "name": "Web",
+    "status": "Dùng Ngay",
+    "on": true,
+    "img": null,
+    "svg": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"9\"></circle><path d=\"M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18\"></path></svg>"
+   },
+   {
+    "name": "Android",
+    "status": "Sắp Ra Mắt",
+    "on": false,
+    "img": "/brand/google-play-logo.png",
+    "svg": ""
+   },
+   {
+    "name": "iOS",
+    "status": "Sắp Ra Mắt",
+    "on": false,
+    "img": "/brand/apple-logo.png",
+    "svg": ""
+   }
+  ],
+  "platformsLabel": "Nền tảng",
+  "cta": {
+   "text": "Mở BackComTrader App",
+   "href": "https://app.backcom.io/"
+  },
+  "img": "/brand/app-mockup-v2.webp",
+  "alt": "Giao Diện BackComTrader App Trên Điện Thoại: Số Dư, Hoàn Phí Về Ví Và Rút Tiền",
+  "chips": [
+   {
+    "text": "Tới 100% Hoa Hồng IB",
+    "svg": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" aria-hidden=\"true\"><g><circle cx=\"12\" cy=\"12\" r=\"9\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></circle><path d=\"M9 15l6-6\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path><circle cx=\"9.2\" cy=\"9.2\" r=\"1.3\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></circle><circle cx=\"14.8\" cy=\"14.8\" r=\"1.3\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></circle></g></svg>"
+   },
+   {
+    "text": "Mức Hoàn Cao Nhất",
+    "svg": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" aria-hidden=\"true\"><path d=\"M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4Zm0 2H4v1a3 3 0 0 0 3 3m10-4h3v1a3 3 0 0 1-3 3\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>"
+   },
+   {
+    "text": "Lệnh Nào Cũng Được Hoàn",
+    "svg": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" aria-hidden=\"true\"><g><path d=\"M4 6h9M4 12h9M4 18h9\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path><path d=\"m16 6 1.5 1.5L20.5 4.5M16 12l1.5 1.5 3-3M16 18l1.5 1.5 3-3\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></g></svg>"
+   },
+   {
+    "text": "Theo Dõi Minh Bạch",
+    "svg": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" aria-hidden=\"true\"><g><path d=\"M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path><circle cx=\"12\" cy=\"12\" r=\"3\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></circle></g></svg>"
+   }
+  ]
+ },
+ "why": {
+  "h2": "Vì Sao Chọn BackComTrader",
+  "sub": "Mọi thứ bạn cần để hoàn phí tối đa — minh bạch, linh hoạt và trọn đời.",
+  "stats": [
+   {
+    "value": "10+",
+    "sr": "10+",
+    "svg": "",
+    "title": "Hỗ Trợ 10+ Sàn Forex",
+    "desc": "Đối tác chính thức của các sàn Forex hàng đầu — hoàn phí ở mọi sàn bạn dùng."
+   },
+   {
+    "value": "",
+    "sr": "∞",
+    "svg": "<svg aria-hidden=\"true\" viewBox=\"24 4 88 48\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"10\" stroke-linecap=\"round\"><path d=\"M30 28c0-11 8-18 17-18 16 0 23 36 41 36 9 0 17-7 17-18s-8-18-17-18c-18 0-25 36-41 36-9 0-17-7-17-18Z\"></path></svg>",
+    "title": "Backcom Trọn Đời",
+    "desc": "Hoàn phí trọn đời, không yêu cầu khối lượng tối thiểu — cứ giao dịch là được hoàn."
+   },
+   {
+    "value": "24/7",
+    "sr": "",
+    "svg": "",
+    "title": "Hỗ Trợ 24/7",
+    "desc": "Đội ngũ hỗ trợ mọi lúc, giải đáp nhanh chóng và tận tình."
+   },
+   {
+    "value": "",
+    "sr": "",
+    "svg": "<svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z\"></path><circle cx=\"12\" cy=\"12\" r=\"3\"></circle></svg>",
+    "title": "Dữ Liệu Minh Bạch",
+    "desc": "Toàn bộ dữ liệu hoàn phí đều được công khai — tra cứu mức hoàn và lịch sử bất cứ lúc nào."
+   }
+  ]
+ },
+ "eco": {
+  "h2a": "Mọi Thứ Trader Cần,",
+  "h2b": "Trong Một Hệ Sinh Thái",
+  "p": "Hoàn phí, công cụ, bot giao dịch, copy trade, cộng đồng và kiến thức — tất cả nối về một tài khoản BackComTrader.",
+  "cta": {
+   "text": "Bắt Đầu Với BackComTrader",
+   "href": "#san"
+  },
+  "live": "10 sàn Forex đang hỗ trợ",
+  "stars": [
+   "left:70%;top:8%",
+   "left:78%;top:13%",
+   "left:16%;top:21%",
+   "left:5%;top:46%",
+   "left:96%;top:49%",
+   "left:11%;top:74%",
+   "left:93%;top:78%",
+   "left:36%;top:92%"
+  ],
+  "hubSvg": "<svg viewBox=\"2 2 60 60\" aria-hidden=\"true\"><defs><linearGradient id=\"bct-mark-face-eco\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0%\" stop-color=\"#FFDF85\" style=\"stop-color:var(--gold-200)\"></stop><stop offset=\"45%\" stop-color=\"#FFC72C\" style=\"stop-color:var(--gold-500)\"></stop><stop offset=\"100%\" stop-color=\"#C99400\" style=\"stop-color:var(--gold-700)\"></stop></linearGradient></defs><g transform=\"translate(1.6 1.8)\" opacity=\".9\"><g fill=\"none\" stroke=\"#5C4508\" stroke-width=\"9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M17.5 10.5V54\"/><path stroke-linecap=\"butt\" d=\"M20.34 44.79A14 14 0 1 0 37.38 26.54\"/></g><path fill=\"#5C4508\" stroke=\"#5C4508\" stroke-width=\"2\" stroke-linejoin=\"round\" d=\"M39.07 17.69L27.46 24.07L34.71 35.15Z\"/></g><g fill=\"none\" stroke=\"url(#bct-mark-face-eco)\" stroke-width=\"9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M17.5 10.5V54\"/><path stroke-linecap=\"butt\" d=\"M20.34 44.79A14 14 0 1 0 37.38 26.54\"/></g><path fill=\"url(#bct-mark-face-eco)\" stroke=\"url(#bct-mark-face-eco)\" stroke-width=\"2\" stroke-linejoin=\"round\" d=\"M39.07 17.69L27.46 24.07L34.71 35.15Z\"/></svg>",
+  "spokes": [
+   "--a:-90deg;--d:0s",
+   "--a:-30deg;--d:0.55s",
+   "--a:30deg;--d:1.1s",
+   "--a:90deg;--d:1.6500000000000001s",
+   "--a:150deg;--d:2.2s",
+   "--a:210deg;--d:2.75s"
+  ],
+  "nodes": [
+   {
+    "style": "--x:0.0000;--y:-1.0000;--i:0",
+    "img": "/brand/eco-rebates.webp",
+    "name": "Hoàn Phí"
+   },
+   {
+    "style": "--x:0.8660;--y:-0.5000;--i:1",
+    "img": "/brand/eco-tools.webp",
+    "name": "Công Cụ"
+   },
+   {
+    "style": "--x:0.8660;--y:0.5000;--i:2",
+    "img": "/brand/eco-ea.webp",
+    "name": "EA Bot"
+   },
+   {
+    "style": "--x:0.0000;--y:1.0000;--i:3",
+    "img": "/brand/eco-copy.webp",
+    "name": "Copy Trade"
+   },
+   {
+    "style": "--x:-0.8660;--y:0.5000;--i:4",
+    "img": "/brand/eco-club.webp",
+    "name": "Private Club"
+   },
+   {
+    "style": "--x:-0.8660;--y:-0.5000;--i:5",
+    "img": "/brand/eco-academy.webp",
+    "name": "Academy"
+   }
+  ]
+ },
+ "tw": {
+  "h2": "Trader Nói Gì",
+  "sub": "Hàng ngàn trader chia sẻ trải nghiệm trên Facebook, Instagram, X, TikTok…",
+  "joinAvatars": [
+   "https://backcom.io/wp-content/uploads/2025/08/ryan-nguyen-e1756198483823-150x150.jpg",
+   "https://backcom.io/wp-content/uploads/2025/09/huyen-chau-150x150.jpg",
+   "https://backcom.io/wp-content/uploads/bc-social/people/linhtran.jpg",
+   "https://backcom.io/wp-content/uploads/bc-social/people/phamvy.jpg"
+  ],
+  "joinCount": "10K+",
+  "joinLabel": "Trader Đã Tham Gia",
+  "cols": [
+   [
+    {
+     "quote": "Trade futures ngày nên volume cao, phí kinh khủng. Từ ngày dùng Backcom được hoàn 50% phí, tuần nào cũng tiết kiệm vài trăm $. Recommend 100%!",
+     "name": "Anh Việt",
+     "role": "Trader Exness",
+     "avatar": "https://backcom.io/wp-content/uploads/2025/08/ryan-nguyen-e1756198483823-150x150.jpg"
+    },
+    {
+     "quote": "Mới tập trade nên sợ mấy cái rối lắm, mà app dễ xài bất ngờ. Nhắn support cái rep liền, dễ thương 🥰",
+     "name": "Phạm Vy",
+     "role": "Newbie",
+     "avatar": "https://backcom.io/wp-content/uploads/bc-social/people/phamvy.jpg"
+    },
+    {
+     "quote": "Mỗi lần nhận hoàn phí vui như nhặt được tiền rơi á 😂 giờ mới biết mình tốn phí cũng dữ ghê.",
+     "name": "Ngọc Huyền",
+     "role": "Trader XM",
+     "avatar": "https://backcom.io/wp-content/uploads/bc-social/people/ngochuyen.jpg"
+    }
+   ],
+   [
+    {
+     "quote": "May mắn biết Backcom từ lúc mới vào thị trường. Nhờ hoàn phí mà tháng nào cũng dư tiền cà phê, hehe!",
+     "name": "Mr Huyền",
+     "role": "Newbie Trader",
+     "avatar": "https://backcom.io/wp-content/uploads/2025/09/huyen-chau-150x150.jpg"
+    },
+    {
+     "quote": "Been using for 6 months, never had a single delay. Dashboard is clean, you see exactly what you earn. 👍",
+     "name": "David L.",
+     "role": "Global User",
+     "avatar": "https://backcom.io/wp-content/uploads/bc-social/people/davidl.jpg"
+    }
+   ],
+   [
+    {
+     "quote": "Mình trade lot nhỏ thôi mà vẫn được backcom đều đều, cảm giác như được giảm giá phí vậy đó 😄",
+     "name": "Linh Trần",
+     "role": "Forex Trader",
+     "avatar": "https://backcom.io/wp-content/uploads/bc-social/people/linhtran.jpg"
+    },
+    {
+     "quote": "From Indonesia 🇮🇩 best cashback I have tried so far, payout always on time. Told all my trading buddies!",
+     "name": "Sari",
+     "role": "Global User",
+     "avatar": "https://backcom.io/wp-content/uploads/bc-social/people/sari.jpg"
+    }
+   ]
+  ],
+  "note": "",
+  "reviewsLabel": "Đánh Giá Độc Lập",
+  "reviews": [
+   {
+    "href": "https://www.myfxbook.com/reviews/rebate-programs/backcom/3372268,1",
+    "name": "Myfxbook",
+    "label": "Đánh Giá Chương Trình Hoàn Phí",
+    "sr": "(mở tab mới)"
+   },
+   {
+    "href": "https://www.trustpilot.com/review/backcom.io",
+    "name": "Trustpilot",
+    "label": "Viết Đánh Giá Về BackComTrader",
+    "sr": "(mở tab mới)"
+   }
+  ]
+ },
+ "blog": {
+  "h2": "Kiến Thức & Hướng Dẫn",
+  "sub": "Cập nhật mẹo giao dịch, hướng dẫn nhận hoàn phí và tin tức thị trường mới nhất.",
+  "links": [
+   {
+    "text": "Bắt Đầu Nhận Hoàn Phí",
+    "href": "/vi/blog/huong-dan"
+   },
+   {
+    "text": "Tất Cả Bài Viết",
+    "href": "/vi/blog"
+   }
+  ],
+  "posts": [
+   {
+    "href": "/vi/sideway-la-gi-thi-truong-di-ngang-forex",
+    "img": "https://backcom.io/media/2026/11/sideway-la-gi-thumbnail.webp",
+    "cat": "Kiến Thức Cơ Bản",
+    "date": "29/11/2026",
+    "title": "Sideway Là Gì? Cách Nhận Biết Thị Trường Đi Ngang Và 3 Cách Giao Dịch Trong Forex",
+    "desc": "Thị trường sideway là giai đoạn giá dao động giữa một trần và một sàn mà không tạo xu hướng mới. Bài giải thích cách nhận biết và ba cách giao dịch, tính trên vùng đi ngang 39 nến của EUR/USD."
+   },
+   {
+    "href": "/vi/cach-tinh-lot-xm-theo-loai-tai-khoan",
+    "img": "https://backcom.io/media/2026/11/cach-tinh-lot-xm-thumbnail.webp",
+    "cat": "Kiến Thức Cơ Bản",
+    "date": "28/11/2026",
+    "title": "Cách Tính Lot XM Theo Loại Tài Khoản: Micro, Standard, Ultra Low Và Ví Dụ Vàng",
+    "desc": "Một bảng quy đổi lot theo từng loại tài khoản XM, kèm công thức giá trị pip, ký quỹ, lãi lỗ vàng 100 ounce và cách chọn khối lượng theo số tiền chấp nhận mất."
+   },
+   {
+    "href": "/vi/san-forex-cho-scalping-tieu-chi-chon",
+    "img": "https://backcom.io/media/2026/11/san-forex-scalping-bia.webp",
+    "cat": "Kiến Thức Cơ Bản",
+    "date": "28/11/2026",
+    "title": "Sàn Forex Cho Scalping: 6 Tiêu Chí Chọn Spread, Tốc Độ Khớp Lệnh Và Quy Định Lệnh Ngắn",
+    "desc": "Scalper trả chi phí cho từng lệnh ngắn, nên chọn sàn theo tổng chi phí mỗi vòng lệnh, chất lượng khớp lệnh và điều khoản lệnh ngắn thay vì nhìn một con số spread quảng cáo."
+   },
+   {
+    "href": "/vi/doanh-so-ban-le-my-retail-sales-la-gi",
+    "img": "https://backcom.io/media/2026/11/ban-le-my-retail-sales-la-gi-thumbnail-2.webp",
+    "cat": "Kiến Thức Cơ Bản",
+    "date": "27/11/2026",
+    "title": "Doanh Số Bán Lẻ Mỹ Là Gì? Cách Trade Tin Retail Sales Với USD Và Vàng",
+    "desc": "Retail sales đo chi tiêu bán lẻ của người Mỹ mỗi tháng. Bài giải thích cách đọc báo cáo, giờ công bố theo giờ Việt Nam, tác động tới USD và vàng, kèm quy trình trade tin."
+   },
+   {
+    "href": "/vi/overfitting-ea-la-gi-backtest-dep",
+    "img": "https://backcom.io/media/2026/11/overfitting-ea-la-gi-thumbnail.webp",
+    "cat": "Kiến Thức Cơ Bản",
+    "date": "27/11/2026",
+    "title": "Overfitting EA Là Gì? Cách Phát Hiện EA Backtest Đẹp Nhưng Chạy Thật Thua",
+    "desc": "Overfitting EA là khi robot được tối ưu quá khớp vào dữ liệu quá khứ. Bài giải thích cơ chế, dấu hiệu và cách phát hiện bằng forward test, độ ổn định tham số trên MT5."
+   },
+   {
+    "href": "/vi/risk-of-ruin-la-gi-xac-suat-chay-tai-khoan",
+    "img": "https://backcom.io/media/2026/11/risk-of-ruin-la-gi-thumbnail.webp",
+    "cat": "Kiến Thức Cơ Bản",
+    "date": "27/11/2026",
+    "title": "Risk Of Ruin Là Gì? Công Thức Xác Suất Cháy Tài Khoản Và Bảng Tra Theo % Rủi Ro",
+    "desc": "Risk of ruin là xác suất tài khoản chạm mức mất vốn đã định. Bài giải thích công thức, kèm bảng tra tính sẵn theo tỷ lệ thắng, tỷ lệ R:R và mức rủi ro mỗi lệnh."
+   },
+   {
+    "href": "/vi/mat-email-dang-ky-san-forex-lay-lai-tai-khoan",
+    "img": "https://backcom.io/media/2026/11/mat-email-dang-ky-san-forex-thumbnail.webp",
+    "cat": "Kiến Thức Cơ Bản",
+    "date": "26/11/2026",
+    "title": "Mất Email Đăng Ký Sàn Forex: 6 Bước Lấy Lại Tài Khoản Qua Hỗ Trợ Chính Chủ",
+    "desc": "Email đăng ký sàn forex không còn truy cập được vẫn có đường lấy lại tài khoản: cứu hộp thư trước, chuẩn bị bằng chứng, nhờ hỗ trợ chính chủ đổi email và tránh người tự xưng nhận lấy lại tài khoản."
+   },
+   {
+    "href": "/vi/web-san-forex-chay-cham-app-lag-mt5-treo",
+    "img": "https://backcom.io/media/2026/11/web-san-forex-chay-cham-thumbnail.webp",
+    "cat": "Kiến Thức Cơ Bản",
+    "date": "26/11/2026",
+    "title": "Web Sàn Forex Chạy Chậm, App Lag Và MT5 Treo Khi Giao Dịch: Lỗi Mạng, Thiết Bị Hay Phía Sàn",
+    "desc": "Ba phép thử nhanh để tách lỗi mạng, thiết bị và phía sàn khi web hoặc app sàn forex chậm, kèm cách xử lý khi treo đúng lúc bấm lệnh mà không vào trùng lệnh."
+   },
+   {
+    "href": "/vi/forex-co-phai-co-bac-khong",
+    "img": "https://backcom.io/media/2026/11/forex-co-phai-co-bac-khong-thumbnail.webp",
+    "cat": "Kiến Thức Cơ Bản",
+    "date": "26/11/2026",
+    "title": "Forex Có Phải Cờ Bạc Không? 5 Điểm Khác Biệt Và Rủi Ro Thật",
+    "desc": "Forex có giá thật và trader tự đặt rủi ro mỗi lệnh, nhưng chi phí, đòn bẩy và hành vi khiến nhiều người trade như đánh bạc. Bài đặt hai lớp cạnh nhau, dẫn số liệu ASIC, ESMA, BIS."
+   }
+  ]
+ },
+ "faq": {
+  "h2": "Câu Hỏi Thường Gặp",
+  "sub": "Tìm câu trả lời bạn cần ngay tại đây.",
+  "contacts": [
+   {
+    "href": "https://t.me/TM_Backcom",
+    "title": "Telegram",
+    "desc": "Hỗ trợ 24/7 — trả lời trong vài phút",
+    "svg": "<svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M21 4 3 11l6 2 2 6 3-4 5 4 2-15ZM9 13l9-7\"></path></svg>"
+   },
+   {
+    "href": "https://zalo.me/0358360365",
+    "title": "Zalo · 0358.360.365",
+    "desc": "Nhắn trực tiếp đội ngũ BackComTrader",
+    "svg": "<svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 5h16v11H8l-4 4V5Z\"></path></svg>"
+   },
+   {
+    "href": "mailto:support%40backcom.io",
+    "title": "support@backcom.io",
+    "desc": "Gửi email cho đội ngũ hỗ trợ",
+    "svg": "<svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 6h18v12H3zm0 0 9 7 9-7\"></path></svg>"
+   }
+  ],
+  "items": [
+   {
+    "q": "BackComTrader Có Uy Tín Không?",
+    "a": "<p>BackComTrader là một trong những dịch vụ hoàn phí Forex uy tín hàng đầu thị trường, đồng hành cùng hàng chục nghìn trader với mức hoàn cao nhất có thể — tự động, minh bạch và đáng tin cậy. Hãy xem đánh giá thực tế từ khách hàng để thấy rõ chất lượng dịch vụ.</p>"
+   },
+   {
+    "q": "Mức Hoàn Phí Tại BackComTrader Bao Nhiêu?",
+    "a": "<p>Với Forex, BackComTrader hoàn tới 100% hoa hồng IB mà sàn trả cho mỗi lot, tùy sàn và loại tài khoản. Mức cụ thể của từng sàn có trong danh sách sàn và máy tính hoàn phí trên trang này.</p>"
+   },
+   {
+    "q": "Tại Sao Nên Nhận Hoàn Phí Tại BackComTrader?",
+    "a": "<p>Mỗi lot bạn giao dịch, sàn trả một khoản hoa hồng cho đối tác giới thiệu (IB). Nhận hoàn phí qua BackComTrader, khoản đó được hoàn lại cho bạn — chi phí giao dịch thực tế giảm xuống mà điều kiện giao dịch không đổi. Tiền hoàn cộng tự động, rút bất kỳ lúc nào. Hỗ trợ Exness, XM, Vantage, HFM… minh bạch, vĩnh viễn, không phí ẩn.</p>"
+   },
+   {
+    "q": "Hoàn Phí (Backcom) Là Gì?",
+    "a": "<p>Hoàn phí (backcom, cashback/rebate) là khoản tiền được hoàn lại cho bạn dựa trên khối lượng giao dịch. Mỗi lệnh trên sàn Forex đều phát sinh phí; sàn trả một phần hoa hồng cho đối tác giới thiệu (IB), và BackComTrader hoàn phần lớn khoản đó về cho bạn — tự động, minh bạch và trọn đời.</p>"
+   },
+   {
+    "q": "Nhận Hoàn Phí Có Ảnh Hưởng Đến Spread Hay Điều Kiện Giao Dịch Không?",
+    "a": "<p>Không. Hoàn phí là phần hoa hồng IB được hoàn lại — spread, đòn bẩy, tốc độ khớp lệnh và mọi điều kiện giao dịch trên sàn hoàn toàn không thay đổi. Bạn chỉ được thêm, không mất gì.</p>"
+   },
+   {
+    "q": "Hoàn Phí Được Trả Vào Đâu Và Khi Nào?",
+    "a": "<p>Tiền hoàn được cộng tự động vào ví BackComTrader theo định kỳ (nhiều sàn trả hàng ngày). Bạn có thể theo dõi minh bạch và rút bất kỳ lúc nào.</p>"
+   },
+   {
+    "q": "Làm Sao Theo Dõi Số Tiền Hoàn Phí Của Tôi?",
+    "a": "<p>BackComTrader App và dashboard thống kê hoàn phí minh bạch theo từng sàn, từng giao dịch — bạn luôn biết chính xác mình nhận được bao nhiêu và khi nào.</p>"
+   },
+   {
+    "q": "Làm Thế Nào Để Nhận Được Hoàn Phí?",
+    "a": "<p>Có 2 cách chính: (1) Chưa có tài khoản sàn — mở tài khoản mới qua link giới thiệu của BackComTrader hoặc nhập mã giới thiệu khi đăng ký. (2) Đã có tài khoản — chuyển REF/đối tác (IB) sang BackComTrader (tùy sàn, một số cần liên hệ support). Xem hướng dẫn chi tiết từng sàn tại \"Danh Sách Sàn Giao Dịch\" trên trang chủ.</p>"
+   },
+   {
+    "q": "Tôi Nhận Hoàn Phí Trong Bao Lâu?",
+    "a": "<p>Đăng ký &amp; kích hoạt một lần là nhận hoàn phí vĩnh viễn (trọn đời) cho mọi giao dịch trên tài khoản liên kết, miễn là tài khoản còn hoạt động. Hoàn phí chỉ dừng nếu sàn hủy chương trình IB (rất hiếm). Một lần đăng ký — nhận mãi mãi.</p>"
+   },
+   {
+    "q": "Tôi Có Mất Thêm Phí Gì Khi Đăng Ký Không?",
+    "a": "<p>Hoàn toàn miễn phí — không phí ẩn, không điều kiện ràng buộc nào ảnh hưởng đến tài khoản, giao dịch hay tiền của bạn.</p>"
+   },
+   {
+    "q": "BackComTrader Hỗ Trợ Những Sàn Nào?",
+    "a": "<p>BackComTrader hỗ trợ 10 sàn Forex: Exness, XM, Vantage, HFM, ECMarkets, IC Markets, VTMarkets, Ultima, Tickmill, TMGM — hoàn phí tự động ở mọi sàn trong danh sách.</p>"
+   },
+   {
+    "q": "Tôi Đã Có Tài Khoản Sàn Thì Nhận Hoàn Phí Được Không?",
+    "a": "<p>Được. Bạn chỉ cần chuyển đối tác/IB sang BackComTrader, hoặc mở thêm tài khoản mới dưới BackComTrader. Chúng tôi hỗ trợ hướng dẫn chi tiết cho từng sàn.</p>"
+   },
+   {
+    "q": "Có Cần Vốn Lớn Hay Khối Lượng Tối Thiểu Để Nhận Hoàn Phí Không?",
+    "a": "<p>Không. BackComTrader không yêu cầu khối lượng giao dịch tối thiểu — bạn nhận hoàn phí ngay từ lệnh đầu tiên, dù giao dịch ít hay nhiều.</p>"
+   },
+   {
+    "q": "Hoàn Phí Forex Được Tính Thế Nào?",
+    "a": "<p>Hoàn phí Forex tính theo số lot bạn giao dịch: với mỗi lot, sàn trả hoa hồng cho IB, và BackComTrader hoàn tới 100% hoa hồng IB đó về cho bạn (tùy sàn và loại tài khoản). Tự động, minh bạch và trọn đời.</p>"
+   }
+  ],
+  "more": "Xem thêm 8 câu hỏi"
+ },
+ "partner": {
+  "h2a": "Hợp Tác Cùng",
+  "h2b": "BackComTrader",
+  "p": "Hợp tác cùng chúng tôi để mang giá trị thực sự đến cộng đồng trader — và cùng nhau phát triển.",
+  "ctas": [
+   {
+    "text": "Liên Hệ Ngay",
+    "href": "/vi/contact-us"
+   },
+   {
+    "text": "Chương Trình Đối Tác",
+    "href": "/vi/partner"
+   }
+  ],
+  "note": "Hợp tác IB, KOL, cộng đồng trader và sàn giao dịch.",
+  "achvLabel": "Thành tựu đối tác",
+  "achv": [
+   {
+    "img": "/brand/users-3d.webp",
+    "b": "10K+ trader",
+    "s": "tin dùng BackComTrader",
+    "year": ""
+   },
+   {
+    "img": "/brand/handshake-3d.webp",
+    "b": "Đối tác chính thức",
+    "s": "của các sàn forex lớn",
+    "year": ""
+   },
+   {
+    "img": "/brand/trophy-3d.webp",
+    "b": "Top Partner Exness",
+    "s": "liên tục từ 2024",
+    "year": "2024"
+   }
+  ],
+  "foot": [
+   "Thành tựu đối tác",
+   "10+ sàn đối tác"
+  ],
+  "logos": [
+   {
+    "src": "/brokers/wide/exness.svg",
+    "h": 12
+   },
+   {
+    "src": "/brokers/wide/xm.svg",
+    "h": 12
+   },
+   {
+    "src": "/brokers/wide/vantage.png",
+    "h": 15
+   },
+   {
+    "src": "/brokers/wide/hfm.png",
+    "h": 19
+   },
+   {
+    "src": "/brokers/wide/ecmarkets.png",
+    "h": 18
+   },
+   {
+    "src": "/brokers/wide/icmarkets.png",
+    "h": 12
+   },
+   {
+    "src": "/brokers/wide/vtmarkets.png",
+    "h": 14
+   },
+   {
+    "src": "/brokers/wide/ultima.png",
+    "h": 15
+   },
+   {
+    "src": "/brokers/wide/tickmill.png",
+    "h": 11
+   },
+   {
+    "src": "/brokers/wide/tmgm.png",
+    "h": 11
+   }
+  ],
+  "quick": [
+   {
+    "text": "Xem Tất Cả Khuyến Mãi",
+    "href": "/vi/bonus"
+   }
+  ],
+  "quickLabel": "Liên Kết Nhanh"
+ },
+ "tools": {
+  "h2": "Công Cụ Giao Dịch",
+  "more": {
+   "text": "Xem Thêm",
+   "href": "/vi/tools"
+  },
+  "items": [
+   {
+    "text": "Giờ Giao Dịch Forex Hôm Nay: 4 Phiên Trực Tiếp",
+    "href": "/vi/tools/gio-giao-dich-forex"
+   },
+   {
+    "text": "Tính Khối Lượng Vào Lệnh — Quy Tắc 1%",
+    "href": "/vi/tools/position-size-calculator"
+   },
+   {
+    "text": "Lịch Kinh Tế Forex Hôm Nay — Giờ Việt Nam",
+    "href": "/vi/tools/economic-calendar"
+   },
+   {
+    "text": "Mô Hình Nến Nhật — Cách Đọc 44 Mẫu Nến + 9 Mô Hình Giá (Flashcard)",
+    "href": "/vi/tools/candlestick-patterns"
+   },
+   {
+    "text": "Chỉ Số Sợ Hãi Và Tham Lam Crypto Hôm Nay",
+    "href": "/vi/tools/chi-so-so-hai-tham-lam"
+   },
+   {
+    "text": "So Sánh Hoàn Phí Các Sàn Forex 2026 — Mức Hoàn Mỗi Lot",
+    "href": "/vi/so-sanh-hoan-phi-cac-san"
+   },
+   {
+    "text": "Kiểm Tra Tài Khoản Đã Về BackComTrader Chưa",
+    "href": "/vi/tools/kiem-tra-tai-khoan"
+   }
+  ]
+ },
+ "calc": {
+  "eyebrow": "Máy Tính Hoàn Phí",
+  "title": "Bạn đang mất bao nhiêu mỗi tháng?",
+  "sub": "Chọn sàn của bạn và nhập khối lượng giao dịch để xem số tiền lẽ ra được hoàn.",
+  "feeForex": 7,
+  "feeCrypto": 0.0005,
+  "labelForex": "Số lot giao dịch / tháng",
+  "labelCrypto": "Khối lượng giao dịch / tháng",
+  "suffixForex": "lot",
+  "barForex": "Backcom bạn nhận",
+  "tileForex": "Backcom / tháng",
+  "lossMonth": "Mỗi tháng bạn đang bỏ lỡ",
+  "lossYear": "Mỗi năm bạn đang bỏ lỡ",
+  "brokers": [
+   {
+    "name": "Exness",
+    "market": "forex",
+    "rebate": 100,
+    "perLot": 7.96,
+    "url": "https://go.backcom.io/exness?utm_source=web-vi&utm_medium=home_calc&utm_campaign=broker-exness",
+    "logo": "https://backcom.io/wp-content/uploads/2026/01/exness.jpeg"
+   },
+   {
+    "name": "XM",
+    "market": "forex",
+    "rebate": 100,
+    "perLot": 18,
+    "url": "https://go.backcom.io/xm?utm_source=web-vi&utm_medium=home_calc&utm_campaign=broker-xm",
+    "logo": "https://backcom.io/wp-content/uploads/2025/12/xm.png"
+   },
+   {
+    "name": "Vantage",
+    "market": "forex",
+    "rebate": 100,
+    "perLot": 18,
+    "url": "https://go.backcom.io/vantage?utm_source=web-vi&utm_medium=home_calc&utm_campaign=broker-vantage",
+    "logo": "https://backcom.io/wp-content/uploads/2026/03/idQAXq_VIl_logos.jpeg"
+   },
+   {
+    "name": "HFM",
+    "market": "forex",
+    "rebate": 100,
+    "perLot": 18,
+    "url": "https://go.backcom.io/hfmmarkup?utm_source=web-vi&utm_medium=home_calc&utm_campaign=broker-hfm",
+    "logo": "https://backcom.io/wp-content/uploads/2025/05/hfm.jpg"
+   },
+   {
+    "name": "ECMarkets",
+    "market": "forex",
+    "rebate": 100,
+    "perLot": 38,
+    "url": "https://go.backcom.io/ecmarkets?utm_source=web-vi&utm_medium=home_calc&utm_campaign=broker-ecmarkets",
+    "logo": "https://backcom.io/wp-content/uploads/2026/04/ec-markets.jpeg"
+   },
+   {
+    "name": "IC Markets",
+    "market": "forex",
+    "rebate": 100,
+    "perLot": 4,
+    "url": "https://go.backcom.io/icmarkets?utm_source=web-vi&utm_medium=home_calc&utm_campaign=broker-icmarkets",
+    "logo": "https://backcom.io/wp-content/uploads/2026/08/ICMarkets.png"
+   },
+   {
+    "name": "VTMarkets",
+    "market": "forex",
+    "rebate": 100,
+    "perLot": 12.8,
+    "url": "https://go.backcom.io/vtmarkets?utm_source=web-vi&utm_medium=home_calc&utm_campaign=broker-vtmarkets",
+    "logo": "https://backcom.io/wp-content/uploads/2026/04/vtmarkets.png"
+   },
+   {
+    "name": "Ultima",
+    "market": "forex",
+    "rebate": 100,
+    "perLot": 22.4,
+    "url": "https://go.backcom.io/ultima?utm_source=web-vi&utm_medium=home_calc&utm_campaign=broker-ultima",
+    "logo": "https://backcom.io/wp-content/uploads/2025/12/ultima.jpeg"
+   },
+   {
+    "name": "Tickmill",
+    "market": "forex",
+    "rebate": 100,
+    "perLot": 16,
+    "url": "https://go.backcom.io/tickmill?utm_source=web-vi&utm_medium=home_calc&utm_campaign=broker-tickmill",
+    "logo": "https://backcom.io/media/2026/11/tickmill-logo.webp"
+   },
+   {
+    "name": "TMGM",
+    "market": "forex",
+    "rebate": 100,
+    "perLot": 18.4,
+    "url": "https://go.backcom.io/tmgm-standard?utm_source=web-vi&utm_medium=home_calc&utm_campaign=broker-tmgm",
+    "logo": "https://backcom.io/media/2026/11/tmgm-logo.webp"
+   }
+  ]
+ },
+ "calcUi": {
+  "copy": "Sao Chép",
+  "copied": "Đã Chép",
+  "more": "Xem Thêm",
+  "allExchanges": "Tất Cả Sàn",
+  "consult": "Đăng Ký Tư Vấn",
+  "calcBroker": "Chọn Sàn",
+  "calcMonth": "Mỗi Tháng",
+  "calcYear": "Mỗi Năm",
+  "calcCta": "Nhận Hoàn Phí Ngay",
+  "perLot": "/lot",
+  "faqCta": "Vẫn Còn Câu Hỏi?",
+  "stats": "Con Số Thật",
+  "readMore": "Đọc Bài",
+  "allPosts": "Tất Cả Bài Viết",
+  "allBonus": "Tất Cả Sự Kiện",
+  "quick": "Liên Kết Nhanh",
+  "heroSub": "Hoàn tới 100% hoa hồng IB khi giao dịch Forex qua mã đối tác BackComTrader — tự động, minh bạch, trọn đời."
+ },
+ "ex": {
+  "title": "Chọn Sàn Của Bạn",
+  "sub": "Đăng ký sàn Forex qua mã đối tác BackComTrader để được hoàn tới 100% hoa hồng IB, tự động mỗi kỳ.",
+  "tabs": [
+   {
+    "key": "forex",
+    "label": "Forex"
+   },
+   {
+    "key": "crypto",
+    "label": "Crypto"
+   }
+  ],
+  "note": {
+   "html": "<b>Lưu ý:</b> BackComTrader là đơn vị trung gian hoàn phí (cashback) độc lập, không kêu gọi đầu tư và không cam kết lợi nhuận. Là nền tảng toàn cầu, bạn có trách nhiệm tuân thủ pháp luật tại quốc gia nơi mình cư trú. Giao dịch Forex tiềm ẩn rủi ro cao.",
+   "more": "/vi/risk-disclaimer",
+   "moreText": "Xem chi tiết"
+  },
+  "groups": [
+   {
+    "market": "crypto",
+    "cards": [],
+    "notice": {
+     "title": "Sàn Crypto Không Có Sẵn Ở Bản Tiếng Việt",
+     "html": "<p>BackComTrader hiện không cung cấp nội dung giới thiệu sàn crypto bằng tiếng Việt.</p>",
+     "links": []
+    },
+    "all": null
+   },
+   {
+    "market": "forex",
+    "cards": [
+     {
+      "name": "Exness",
+      "href": "/vi/broker/exness",
+      "logo": {
+       "src": "https://backcom.io/wp-content/uploads/2026/01/exness-300x300.jpeg",
+       "webp": null,
+       "alt": "Exness"
+      },
+      "rating": "4.8",
+      "joined": "1,250 + Đã Tham Gia",
+      "hot": true,
+      "priority": true,
+      "code": {
+       "code": "backcomio",
+       "url": "https://one.toexness.com/a/backcomio",
+       "label": "Mã Giới Thiệu:"
+      },
+      "code2": null,
+      "rows": [
+       {
+        "label": "Thanh toán:",
+        "val": "Hàng ngày",
+        "hi": false
+       },
+       {
+        "label": "Cơ chế:",
+        "val": "Lên tới $34/lot",
+        "hi": true
+       }
+      ],
+      "cashback": {
+       "label": "Backcom:",
+       "val": "100%"
+      },
+      "facts": {
+       "platforms": [
+        "MT4",
+        "MT5",
+        "Web",
+        "iOS",
+        "Android"
+       ],
+       "type": "Multi-Asset",
+       "payout": "Hàng ngày",
+       "method": "Tài khoản giao dịch",
+       "minimum": "Không yêu cầu",
+       "currency": "USD/USC",
+       "time": "Buổi trưa hằng ngày (giờ Việt Nam)"
+      },
+      "cta": [
+       {
+        "text": "+ Đăng Ký",
+        "href": "https://go.backcom.io/exness?utm_source=web-vi&utm_medium=home_picker&utm_campaign=broker-exness",
+        "primary": true
+       },
+       {
+        "text": "Hướng Dẫn",
+        "href": "/vi/broker/exness",
+        "primary": false
+       }
+      ],
+      "videos": {
+       "fresh": {
+        "id": "YRZq7vX2gkc",
+        "title": "Hướng Dẫn Đăng Ký Tài Khoản Exness Để Nhận Backcom 100%"
+       },
+       "have": {
+        "id": "btm2jAxmcB0",
+        "title": "Hướng Dẫn Chuyển Đối Tác (IB) Exness Để Nhận Backcom 100%"
+       }
+      },
+      "guide": {
+       "fresh": [
+        {
+         "kind": "ol",
+         "items": [
+          "Đăng ký tài khoản Exness qua link giới thiệu của BackComTrader (Mã giới thiệu: <strong>backcomio</strong>).",
+          "KYC (xác minh tài khoản) bằng 1 trong 3 loại giấy tờ: CCCD, Bằng lái xe, Hộ chiếu (Passport).",
+          "Nạp tiền và giao dịch như bình thường — hoàn phí Exness tự động cộng thẳng vào tài khoản giao dịch."
+         ]
+        }
+       ],
+       "have": [
+        {
+         "kind": "p",
+         "html": "Cách 1 — Khuyên dùng: tạo tài khoản mới bằng email khác"
+        },
+        {
+         "kind": "ol",
+         "items": [
+          "Đăng ký tài khoản Exness mới qua link giới thiệu của BackComTrader (Mã: <strong>backcomio</strong>) bằng một địa chỉ email mới.",
+          "KYC bằng CCCD / Bằng lái xe / Hộ chiếu. Exness cho dùng cùng số điện thoại và giấy tờ xác minh cho nhiều tài khoản Exness (mỗi tài khoản một email riêng) — nên chỉ cần email mới là nhận được hoàn phí.",
+          "Nạp tiền và giao dịch như bình thường."
+         ]
+        },
+        {
+         "kind": "p",
+         "html": "Cách 2 — Chuyển đối tác (đổi IB) nếu không muốn tạo tài khoản mới"
+        },
+        {
+         "kind": "ol",
+         "items": [
+          "Đăng nhập tài khoản Exness, vào mục <strong>Hồ sơ</strong> rồi chọn <strong>Chat trực tuyến</strong>.",
+          "Gửi câu lệnh <strong>“Đổi đối tác”</strong> để yêu cầu thay đổi mã đối tác.",
+          "Nhấn liên kết BOT gửi để mở bảng thay đổi đối tác; đăng nhập Exness rồi quay lại nhấn liên kết một lần nữa.",
+          "Chọn lý do <strong>“Tín hiệu giao dịch”</strong>, dán link đối tác: https://one.toexness.com/a/backcomio.",
+          "Nhấn <strong>Gửi</strong> và chờ Exness xem xét — thường 24–48 giờ có email kết quả. Exness có quyền chấp nhận hoặc từ chối yêu cầu đổi đối tác.",
+          "Sau khi Exness duyệt, tạo tài khoản MT4/MT5 mới và giao dịch trên đó để nhận Backcom."
+         ]
+        }
+       ],
+       "note": "<strong>Lưu ý:</strong> Nếu đăng ký bằng trình duyệt, hãy mở <strong>tab ẩn danh (Incognito)</strong> để tránh rớt link giới thiệu. Tốt nhất nên <strong>ưu tiên nhập mã giới thiệu “backcomio”</strong> khi đăng ký.",
+       "haveCodes": [
+        "backcomio"
+       ],
+       "openNew": null
+      },
+      "links": []
+     },
+     {
+      "name": "XM",
+      "href": "/vi/broker/xm",
+      "logo": {
+       "src": "https://backcom.io/wp-content/uploads/2025/12/xm-300x300.png",
+       "webp": null,
+       "alt": "XM"
+      },
+      "rating": "4.6",
+      "joined": "900 + Đã Tham Gia",
+      "hot": true,
+      "priority": true,
+      "code": {
+       "code": "BCGLOBAL",
+       "url": "https://go.backcom.io/xm",
+       "label": "Mã Giới Thiệu:"
+      },
+      "code2": null,
+      "rows": [
+       {
+        "label": "Thanh toán:",
+        "val": "Hàng ngày",
+        "hi": false
+       },
+       {
+        "label": "Cơ chế:",
+        "val": "Lên tới $81/lot",
+        "hi": true
+       }
+      ],
+      "cashback": {
+       "label": "Backcom:",
+       "val": "90%"
+      },
+      "facts": {
+       "platforms": [
+        "MT4",
+        "MT5",
+        "Web",
+        "iOS",
+        "Android"
+       ],
+       "type": "Market Maker",
+       "payout": "Hàng ngày",
+       "method": "Ví My Wallet",
+       "minimum": "Không yêu cầu",
+       "currency": "USD",
+       "time": "8h – 9h sáng hằng ngày (giờ Việt Nam)"
+      },
+      "cta": [
+       {
+        "text": "+ Đăng Ký",
+        "href": "https://go.backcom.io/xm?utm_source=web-vi&utm_medium=home_picker&utm_campaign=broker-xm",
+        "primary": true
+       },
+       {
+        "text": "Hướng Dẫn",
+        "href": "/vi/broker/xm",
+        "primary": false
+       }
+      ],
+      "videos": {
+       "fresh": {
+        "id": "2lIVW3ZmeAA",
+        "title": "Hướng Dẫn Đăng Ký Tài Khoản XM Để Nhận Backcom 90%"
+       },
+       "have": {
+        "id": "m54aacypP4Q",
+        "title": "Hướng Dẫn Chuyển Đối Tác XM (Tạo Tài Khoản MT4/MT5) Để Nhận Backcom"
+       }
+      },
+      "guide": {
+       "fresh": [
+        {
+         "kind": "ol",
+         "items": [
+          "Đăng ký tài khoản XM qua link giới thiệu của BackComTrader (mã giới thiệu: <strong>BCGLOBAL</strong>).",
+          "<strong>KYC (xác minh tài khoản)</strong> bằng 1 trong 3 loại giấy tờ: CCCD, Bằng Lái Xe hoặc Hộ Chiếu (Passport).",
+          "Nạp tiền vào tài khoản và giao dịch như bình thường."
+         ]
+        }
+       ],
+       "have": [
+        {
+         "kind": "ol",
+         "items": [
+          "Đăng ký tài khoản giao dịch XM mới trong phần <strong>Tổng Quan Về Tài Khoản</strong>.",
+          "Chọn nền tảng giao dịch và loại tài khoản giao dịch.",
+          "Thiết lập tài khoản và nhập mã giới thiệu <strong>BCGLOBAL</strong> để nhận hoàn phí mức tối đa XM cho phép (<strong>90%</strong> hoa hồng IB).",
+          "Tạo mật khẩu cho ID tài khoản giao dịch mới.",
+          "Hoàn tất và xác nhận chương trình Backcom XM."
+         ]
+        }
+       ],
+       "note": "<strong>Lưu ý:</strong> Nếu đăng ký bằng trình duyệt, hãy mở <strong>tab ẩn danh (Incognito)</strong> để tránh rớt link giới thiệu. Tốt nhất nên <strong>ưu tiên nhập mã giới thiệu “BCGLOBAL”</strong> khi đăng ký.",
+       "haveCodes": [
+        "BCGLOBAL"
+       ],
+       "openNew": null
+      },
+      "links": []
+     },
+     {
+      "name": "Vantage",
+      "href": "/vi/broker/vantage",
+      "logo": {
+       "src": "https://backcom.io/wp-content/uploads/2026/03/idQAXq_VIl_logos.webp",
+       "webp": null,
+       "alt": "Vantage"
+      },
+      "rating": "4.5",
+      "joined": "390 + Đã Tham Gia",
+      "hot": true,
+      "priority": true,
+      "code": {
+       "code": "standard",
+       "url": "https://www.vantagemarkets.com/vi/?affid=MzIzNjkzNjE=&invitecode=standard",
+       "label": "Mã Giới Thiệu:"
+      },
+      "code2": null,
+      "rows": [
+       {
+        "label": "Thanh toán:",
+        "val": "Hàng ngày",
+        "hi": false
+       },
+       {
+        "label": "Cơ chế:",
+        "val": "Lên tới $18/lot",
+        "hi": true
+       }
+      ],
+      "cashback": {
+       "label": "Backcom:",
+       "val": "100%"
+      },
+      "facts": {
+       "platforms": [
+        "MT4",
+        "MT5",
+        "Web",
+        "iOS",
+        "Android"
+       ],
+       "type": "ECN",
+       "payout": "Hàng ngày",
+       "method": "Tài khoản giao dịch",
+       "minimum": "Không yêu cầu",
+       "currency": "USD",
+       "time": "9h – 11h sáng hằng ngày (giờ Việt Nam)"
+      },
+      "cta": [
+       {
+        "text": "+ Đăng Ký",
+        "href": "https://go.backcom.io/vantage?utm_source=web-vi&utm_medium=home_picker&utm_campaign=broker-vantage",
+        "primary": true
+       },
+       {
+        "text": "Hướng Dẫn",
+        "href": "/vi/broker/vantage",
+        "primary": false
+       }
+      ],
+      "videos": {
+       "fresh": {
+        "id": "I9ys5knZ4IE",
+        "title": "Hướng Dẫn Đăng Ký Tài Khoản Vantage Để Nhận Backcom 100%"
+       },
+       "have": {
+        "id": "0X9pu3-MVDs",
+        "title": "Hướng Dẫn Chuyển Đối Tác (IB) Vantage Để Nhận Backcom 100%"
+       }
+      },
+      "guide": {
+       "fresh": [
+        {
+         "kind": "ol",
+         "items": [
+          "Đăng ký tài khoản Vantage qua link giới thiệu của BackComTrader — chọn link <strong>Standard</strong> hoặc <strong>Backcom Cao</strong> ở mục <strong>Chọn Link Backcom Vantage</strong>; mỗi link có mã giới thiệu riêng.",
+          "<strong>KYC (xác minh tài khoản)</strong> bằng 1 trong 3 loại giấy tờ: CCCD, Bằng Lái Xe hoặc Hộ Chiếu (Passport).",
+          "Nạp tiền vào tài khoản và giao dịch như bình thường."
+         ]
+        },
+        {
+         "kind": "note",
+         "html": "<strong>Lưu ý quan trọng:</strong> tài khoản <strong>Cent</strong> trên Vantage KHÔNG hỗ trợ nhận hoàn phí. Nếu đang dùng tài khoản Cent, hãy tạo thêm tài khoản <strong>Standard</strong> hoặc <strong>RAW ECN</strong> để nhận Backcom, rồi gửi ID tài khoản nhận tiền cho đội ngũ hỗ trợ để hoàn phí về đúng tài khoản."
+        }
+       ],
+       "have": [
+        {
+         "kind": "ol",
+         "items": [
+          "Dùng <strong>đúng email đã đăng ký tài khoản Vantage</strong> để gửi mail chuyển đối tác (bấm nút để copy từng nội dung):<span class=\"bc-cf\"><span class=\"bc-cf-row\"><span class=\"bc-cf-lbl\">Gửi tới</span><span class=\"bc-cf-val\">vietnam.support@vantagemarkets.com</span><button type=\"button\" class=\"bc-cf-copy\" data-copy=\"vietnam.support@vantagemarkets.com\" data-done=\"Đã chép\" aria-label=\"Sao chép: Gửi tới\"><svg class=\"bc-cf-ic\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" aria-hidden=\"true\"><rect x=\"9\" y=\"9\" width=\"11\" height=\"11\" rx=\"2\"/><path d=\"M5 15V5a2 2 0 0 1 2-2h10\"/></svg><svg class=\"bc-cf-ok\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" aria-hidden=\"true\"><path d=\"M20 6L9 17l-5-5\"/></svg></button></span><span class=\"bc-cf-row\"><span class=\"bc-cf-lbl\">Chủ đề</span><span class=\"bc-cf-val\">Change Account Owner</span><button type=\"button\" class=\"bc-cf-copy\" data-copy=\"Change Account Owner\" data-done=\"Đã chép\" aria-label=\"Sao chép: Chủ đề\"><svg class=\"bc-cf-ic\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" aria-hidden=\"true\"><rect x=\"9\" y=\"9\" width=\"11\" height=\"11\" rx=\"2\"/><path d=\"M5 15V5a2 2 0 0 1 2-2h10\"/></svg><svg class=\"bc-cf-ok\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" aria-hidden=\"true\"><path d=\"M20 6L9 17l-5-5\"/></svg></button></span><span class=\"bc-cf-row\"><span class=\"bc-cf-lbl\">Nội dung</span><span class=\"bc-cf-val\">Hi team, Please move my account under IB 32369361</span><button type=\"button\" class=\"bc-cf-copy\" data-copy=\"Hi team, Please move my account under IB 32369361\" data-done=\"Đã chép\" aria-label=\"Sao chép: Nội dung\"><svg class=\"bc-cf-ic\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" aria-hidden=\"true\"><rect x=\"9\" y=\"9\" width=\"11\" height=\"11\" rx=\"2\"/><path d=\"M5 15V5a2 2 0 0 1 2-2h10\"/></svg><svg class=\"bc-cf-ok\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" aria-hidden=\"true\"><path d=\"M20 6L9 17l-5-5\"/></svg></button></span></span>",
+          "Sau khi gửi email, <strong>gửi lại địa chỉ email của bạn cho đội ngũ hỗ trợ BackComTrader</strong> (Telegram / Zalo: 0358.360.365) để chúng tôi làm việc với sàn và xét duyệt trong thời gian sớm nhất."
+         ]
+        },
+        {
+         "kind": "note",
+         "html": "<strong>Lưu ý quan trọng:</strong> tài khoản <strong>Cent</strong> trên Vantage KHÔNG hỗ trợ nhận hoàn phí. Nếu đang dùng tài khoản Cent, hãy tạo thêm tài khoản <strong>Standard</strong> hoặc <strong>RAW ECN</strong> để nhận Backcom, rồi gửi ID tài khoản nhận tiền cho đội ngũ hỗ trợ để hoàn phí về đúng tài khoản."
+        }
+       ],
+       "note": "<strong>Lưu ý:</strong> Nếu đăng ký bằng trình duyệt, hãy mở <strong>tab ẩn danh (Incognito)</strong> để tránh rớt link giới thiệu. Tốt nhất nên <strong>nhập đúng mã giới thiệu của loại link bạn đã chọn</strong> ở mục Chọn Link Backcom Vantage khi đăng ký.",
+       "haveCodes": [],
+       "openNew": null
+      },
+      "links": [
+       {
+        "key": "standard",
+        "label": "Standard",
+        "spread": "Normal",
+        "url": "https://go.backcom.io/vantage?utm_source=web-vi&utm_medium=home_popup&utm_campaign=broker-vantage",
+        "code": "standard",
+        "perLot": "$10/lot",
+        "best": false,
+        "ib": "32369361"
+       },
+       {
+        "key": "high_rebate",
+        "label": "Backcom Cao",
+        "spread": "32-36",
+        "url": "https://go.backcom.io/vantage-cao?utm_source=web-vi&utm_medium=home_popup&utm_campaign=broker-vantage",
+        "code": "supervip",
+        "perLot": "$18/lot",
+        "best": true,
+        "ib": "32366813"
+       }
+      ]
+     },
+     {
+      "name": "HFM",
+      "href": "/vi/broker/hfm",
+      "logo": {
+       "src": "https://backcom.io/wp-content/uploads/2025/05/hfm-300x300.jpg",
+       "webp": null,
+       "alt": "HFM"
+      },
+      "rating": "4.5",
+      "joined": "580 + Đã Tham Gia",
+      "hot": false,
+      "priority": true,
+      "code": {
+       "code": "p9o7f2ai25",
+       "url": "https://register.hfreg-vn.com/sv/vn/new-live-account/?refid=30513100&acid=p9o7f2ai25",
+       "label": "Mã Giới Thiệu:"
+      },
+      "code2": {
+       "code": "30513100",
+       "label": "Mã Đối Tác (IB ID)"
+      },
+      "rows": [
+       {
+        "label": "Thanh toán:",
+        "val": "Hàng ngày",
+        "hi": false
+       },
+       {
+        "label": "Cơ chế:",
+        "val": "Lên tới $18/lot",
+        "hi": true
+       }
+      ],
+      "cashback": {
+       "label": "Backcom:",
+       "val": "100%"
+      },
+      "facts": {
+       "platforms": [
+        "MT4",
+        "MT5",
+        "Web",
+        "iOS",
+        "Android"
+       ],
+       "type": "Hybrid",
+       "payout": "Hàng ngày",
+       "method": "Tài khoản giao dịch",
+       "minimum": "Không yêu cầu",
+       "currency": "USD",
+       "time": "Sáng"
+      },
+      "cta": [
+       {
+        "text": "+ Đăng Ký",
+        "href": "https://go.backcom.io/hfmmarkup?utm_source=web-vi&utm_medium=home_picker&utm_campaign=broker-hfm",
+        "primary": true
+       },
+       {
+        "text": "Hướng Dẫn",
+        "href": "/vi/broker/hfm",
+        "primary": false
+       }
+      ],
+      "videos": {
+       "fresh": {
+        "id": "p-jX-TbRo34",
+        "title": "Hướng Dẫn Đăng Ký Backcom HFM Lên Tới $18/Lot Vàng"
+       },
+       "have": {
+        "id": "Rcs6SMcRYMk",
+        "title": "Hướng Dẫn Thêm/Chuyển Đối Tác (IB) HFM Để Nhận Backcom 100%"
+       }
+      },
+      "guide": {
+       "fresh": [
+        {
+         "kind": "ol",
+         "items": [
+          "Đăng ký tài khoản HFM qua link giới thiệu của BackComTrader. HFM có <strong>2 loại link</strong> với spread khác nhau: <strong>No Markup</strong> (spread thường — Backcom <strong>$12/lot</strong>) và <strong>Markup 1</strong> (spread SP43 — Backcom <strong>$18/lot</strong>) — chọn loại phù hợp với chiến lược giao dịch của bạn.",
+          "<strong>KYC (xác minh tài khoản)</strong> bằng 1 trong 3 loại giấy tờ: CCCD, Bằng Lái Xe hoặc Hộ Chiếu (Passport).",
+          "Nạp tiền vào tài khoản và giao dịch như bình thường."
+         ]
+        }
+       ],
+       "have": [
+        {
+         "kind": "ol",
+         "items": [
+          "Mở app HFM, vào mục <strong>Set Partner &amp; Campaign ID</strong>.",
+          "Nhập mã đối tác (Partner ID) <strong>30513100</strong>. Muốn nhận mức của link Markup 1 thì nhập thêm Campaign ID <strong>p9o7f2ai25</strong>; để trống là link No Markup. Bấm xác nhận.",
+          "Mở <strong>tài khoản giao dịch mới</strong> trong ví đó — chỉ tài khoản mở sau khi đổi đối tác mới nhận hoàn phí. Cần kiểm tra, nhắn hỗ trợ BackComTrader qua Telegram hoặc Zalo 0358.360.365."
+         ]
+        }
+       ],
+       "note": "<strong>Lưu ý:</strong> Nếu đăng ký bằng trình duyệt, hãy mở <strong>tab ẩn danh (Incognito)</strong> để tránh rớt link giới thiệu. Tốt nhất nên <strong>nhập đúng mã giới thiệu của loại link bạn đã chọn</strong> ở mục Chọn Link Backcom HFM khi đăng ký.",
+       "haveCodes": [
+        "30513100",
+        "p9o7f2ai25"
+       ],
+       "openNew": null
+      },
+      "links": [
+       {
+        "key": "no_markup",
+        "label": "No Markup",
+        "spread": "Normal",
+        "url": "https://go.backcom.io/hfm?utm_source=web-vi&utm_medium=home_popup&utm_campaign=broker-hfm",
+        "code": "30513100",
+        "perLot": "$12/lot",
+        "best": false,
+        "ib": null
+       },
+       {
+        "key": "markup_1",
+        "label": "Markup 1",
+        "spread": "SP43",
+        "url": "https://go.backcom.io/hfmmarkup?utm_source=web-vi&utm_medium=home_popup&utm_campaign=broker-hfm",
+        "code": "p9o7f2ai25",
+        "perLot": "$18/lot",
+        "best": true,
+        "ib": null
+       }
+      ]
+     },
+     {
+      "name": "ECMarkets",
+      "href": "/vi/broker/ecmarkets",
+      "logo": {
+       "src": "https://backcom.io/wp-content/uploads/2026/04/ec-markets-300x300.jpeg",
+       "webp": null,
+       "alt": "ECMarkets"
+      },
+      "rating": "4.4",
+      "joined": "190 + Đã Tham Gia",
+      "hot": false,
+      "priority": false,
+      "code": {
+       "code": "U4J3H",
+       "url": "https://go.backcom.io/ecmarkets",
+       "label": "Mã Giới Thiệu:"
+      },
+      "code2": null,
+      "rows": [
+       {
+        "label": "Thanh toán:",
+        "val": "Tức thì",
+        "hi": false
+       },
+       {
+        "label": "Cơ chế:",
+        "val": "Lên tới $38/lot",
+        "hi": true
+       }
+      ],
+      "cashback": {
+       "label": "Backcom:",
+       "val": "100%"
+      },
+      "facts": {
+       "platforms": [
+        "MT4",
+        "MT5"
+       ],
+       "type": "ECN",
+       "payout": "Tức thì",
+       "method": "Ví IB trong cổng EC Markets",
+       "minimum": "Không yêu cầu",
+       "currency": null,
+       "time": "Vài phút sau khi lệnh đóng"
+      },
+      "cta": [
+       {
+        "text": "+ Đăng Ký",
+        "href": "https://go.backcom.io/ecmarkets?utm_source=web-vi&utm_medium=home_picker&utm_campaign=broker-ecmarkets",
+        "primary": true
+       },
+       {
+        "text": "Hướng Dẫn",
+        "href": "/vi/broker/ecmarkets",
+        "primary": false
+       }
+      ],
+      "videos": {
+       "fresh": {
+        "id": "FxKSqoMByMs",
+        "title": "Hướng Dẫn Đăng Ký Tài Khoản EC Markets Để Nhận Backcom 100%"
+       }
+      },
+      "guide": {
+       "fresh": [
+        {
+         "kind": "ol",
+         "items": [
+          "Đăng ký tài khoản ECMarkets qua link giới thiệu của BackComTrader. ECMarkets có <strong>3 loại link</strong> với spread khác nhau: <strong>No Markup</strong> (Backcom <strong>$18/lot</strong>), <strong>Markup 1</strong> (+1 pip — <strong>$28/lot</strong>) và <strong>Markup 2</strong> (+2 pip — <strong>$38/lot</strong>) — chọn loại phù hợp với chiến lược của bạn.",
+          "<strong>KYC (xác minh tài khoản)</strong> bằng 1 trong 3 loại giấy tờ: CCCD, Bằng Lái Xe hoặc Hộ Chiếu (Passport).",
+          "Nạp tiền vào tài khoản và giao dịch như bình thường.",
+          "Liên hệ đội ngũ hỗ trợ BackComTrader (Telegram / Zalo: 0358.360.365) để được setup Backcom tự động."
+         ]
+        }
+       ],
+       "have": [],
+       "note": "<strong>Lưu ý:</strong> Nếu đăng ký bằng trình duyệt, hãy mở <strong>tab ẩn danh (Incognito)</strong> để tránh rớt link giới thiệu. Tốt nhất nên <strong>nhập đúng mã giới thiệu của loại link bạn đã chọn</strong> ở mục Chọn Link Backcom ECMarkets khi đăng ký.",
+       "haveCodes": [],
+       "openNew": "EC Markets cho phép một người KYC nhiều tài khoản, nên bạn không cần chuyển đối tác. Hãy mở tài khoản mới qua link BackComTrader và KYC như bình thường để bắt đầu nhận hoàn phí."
+      },
+      "links": [
+       {
+        "key": "no_markup",
+        "label": "No Markup",
+        "spread": "Normal",
+        "url": "https://go.backcom.io/ecmarkets-no-markup?utm_source=web-vi&utm_medium=home_popup&utm_campaign=broker-ecmarkets",
+        "code": "U4J3H",
+        "perLot": "$18/lot",
+        "best": false,
+        "ib": null
+       },
+       {
+        "key": "markup_1",
+        "label": "Markup 1",
+        "spread": "+1 pip",
+        "url": "https://go.backcom.io/ecmarkets-markup-1?utm_source=web-vi&utm_medium=home_popup&utm_campaign=broker-ecmarkets",
+        "code": "8JKS7",
+        "perLot": "$28/lot",
+        "best": false,
+        "ib": null
+       },
+       {
+        "key": "markup_2",
+        "label": "Markup 2",
+        "spread": "+2 pip",
+        "url": "https://go.backcom.io/ecmarkets?utm_source=web-vi&utm_medium=home_popup&utm_campaign=broker-ecmarkets",
+        "code": "8M5BL",
+        "perLot": "$38/lot",
+        "best": true,
+        "ib": null
+       }
+      ]
+     },
+     {
+      "name": "IC Markets",
+      "href": "/vi/broker/icmarkets",
+      "logo": {
+       "src": "https://backcom.io/wp-content/uploads/2026/08/ICMarkets-300x300.png",
+       "webp": null,
+       "alt": "IC Markets"
+      },
+      "rating": "4.6",
+      "joined": "150 + Đã Tham Gia",
+      "hot": false,
+      "priority": false,
+      "code": {
+       "code": "95095",
+       "url": "https://ic.com/?camp=95095",
+       "label": "Mã Giới Thiệu:"
+      },
+      "code2": null,
+      "rows": [
+       {
+        "label": "Thanh toán:",
+        "val": "Hàng tháng",
+        "hi": false
+       },
+       {
+        "label": "Cơ chế:",
+        "val": "Lên tới $4/lot",
+        "hi": true
+       }
+      ],
+      "cashback": {
+       "label": "Backcom:",
+       "val": "$4 / lot"
+      },
+      "facts": {
+       "platforms": [
+        "MT4",
+        "MT5",
+        "Web",
+        "iOS",
+        "Android"
+       ],
+       "type": "ECN",
+       "payout": "Hàng tháng",
+       "method": "Ví BackComTrader",
+       "minimum": null,
+       "currency": null,
+       "time": null
+      },
+      "cta": [
+       {
+        "text": "+ Đăng Ký",
+        "href": "https://go.backcom.io/icmarkets?utm_source=web-vi&utm_medium=home_picker&utm_campaign=broker-icmarkets",
+        "primary": true
+       },
+       {
+        "text": "Hướng Dẫn",
+        "href": "/vi/broker/icmarkets",
+        "primary": false
+       }
+      ],
+      "videos": {
+       "fresh": {
+        "id": "jlDTvZSiUUs",
+        "title": "Hướng Dẫn Đăng Ký Tài Khoản IC Markets Để Nhận 100% Hoa Hồng IB"
+       }
+      },
+      "guide": {
+       "fresh": [
+        {
+         "kind": "ol",
+         "items": [
+          "Đăng ký tài khoản IC Markets qua link giới thiệu của BackComTrader (mã đối tác: <strong>95095</strong>).",
+          "<strong>KYC (xác minh tài khoản)</strong> bằng 1 trong 3 loại giấy tờ: CCCD, Bằng lái xe hoặc Hộ chiếu (Passport).",
+          "Nạp tiền và giao dịch như bình thường — không cần thao tác gì thêm để được tính hoàn phí.",
+          "Hoàn phí được BackComTrader cộng vào ví BackComTrader <strong>hằng tháng, vào đầu tháng</strong>."
+         ]
+        }
+       ],
+       "have": [
+        {
+         "kind": "ol",
+         "items": [
+          "Dùng <strong>đúng email đã đăng ký tài khoản IC Markets</strong> để gửi mail yêu cầu chuyển IB (bấm nút để copy):<span class=\"bc-cf\"><span class=\"bc-cf-row\"><span class=\"bc-cf-lbl\">Gửi tới</span><span class=\"bc-cf-val\">partners.apac@ic.com</span><button type=\"button\" class=\"bc-cf-copy\" data-copy=\"partners.apac@ic.com\" data-done=\"Đã chép\" aria-label=\"Sao chép: Gửi tới\"><svg class=\"bc-cf-ic\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" aria-hidden=\"true\"><rect x=\"9\" y=\"9\" width=\"11\" height=\"11\" rx=\"2\"/><path d=\"M5 15V5a2 2 0 0 1 2-2h10\"/></svg><svg class=\"bc-cf-ok\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" aria-hidden=\"true\"><path d=\"M20 6L9 17l-5-5\"/></svg></button></span><span class=\"bc-cf-row\"><span class=\"bc-cf-lbl\">Chủ đề</span><span class=\"bc-cf-val\">Yêu cầu liên kết IB 95095</span><button type=\"button\" class=\"bc-cf-copy\" data-copy=\"Yêu cầu liên kết IB 95095\" data-done=\"Đã chép\" aria-label=\"Sao chép: Chủ đề\"><svg class=\"bc-cf-ic\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" aria-hidden=\"true\"><rect x=\"9\" y=\"9\" width=\"11\" height=\"11\" rx=\"2\"/><path d=\"M5 15V5a2 2 0 0 1 2-2h10\"/></svg><svg class=\"bc-cf-ok\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" aria-hidden=\"true\"><path d=\"M20 6L9 17l-5-5\"/></svg></button></span><span class=\"bc-cf-row\"><span class=\"bc-cf-lbl\">Nội dung</span><span class=\"bc-cf-val\">Tôi muốn liên kết hồ sơ tài khoản của mình với IB 95095 và hủy liên kết với IB hiện tại (nếu có). I would like to link my account profile to IB 95095 and unlink it from my current IB (if any).</span><button type=\"button\" class=\"bc-cf-copy\" data-copy=\"Tôi muốn liên kết hồ sơ tài khoản của mình với IB 95095 và hủy liên kết với IB hiện tại (nếu có). I would like to link my account profile to IB 95095 and unlink it from my current IB (if any).\" data-done=\"Đã chép\" aria-label=\"Sao chép: Nội dung\"><svg class=\"bc-cf-ic\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" aria-hidden=\"true\"><rect x=\"9\" y=\"9\" width=\"11\" height=\"11\" rx=\"2\"/><path d=\"M5 15V5a2 2 0 0 1 2-2h10\"/></svg><svg class=\"bc-cf-ok\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" aria-hidden=\"true\"><path d=\"M20 6L9 17l-5-5\"/></svg></button></span></span>",
+          "Sau khi gửi email, <strong>gửi lại địa chỉ email của bạn cho đội ngũ hỗ trợ BackComTrader</strong> (<a href=\"https://backcom.io/vi/contact-us\">liên hệ tại đây</a>) để chúng tôi làm việc với sàn và xét duyệt sớm nhất.",
+          "Sau khi IC Markets xác nhận liên kết IB <strong>95095</strong>, mọi lệnh đóng từ thời điểm đó sẽ được tính hoàn phí."
+         ]
+        }
+       ],
+       "note": "<strong>Lưu ý:</strong> Nếu đăng ký bằng trình duyệt, hãy mở <strong>tab ẩn danh (Incognito)</strong> để tránh rớt link giới thiệu. Tốt nhất nên <strong>ưu tiên nhập mã giới thiệu “95095”</strong> khi đăng ký.",
+       "haveCodes": [],
+       "openNew": null
+      },
+      "links": []
+     },
+     {
+      "name": "VTMarkets",
+      "href": "/vi/broker/vtmarkets",
+      "logo": {
+       "src": "https://backcom.io/wp-content/uploads/2026/04/vtmarkets.png",
+       "webp": null,
+       "alt": "VTMarkets"
+      },
+      "rating": "4.5",
+      "joined": "290 + Đã Tham Gia",
+      "hot": false,
+      "priority": false,
+      "code": {
+       "code": "0kpZyuRX",
+       "url": "https://vtm.pro/la5-com/vi/0kpZyuRX",
+       "label": "Mã Giới Thiệu:"
+      },
+      "code2": null,
+      "rows": [
+       {
+        "label": "Thanh toán:",
+        "val": "Hàng ngày",
+        "hi": false
+       },
+       {
+        "label": "Cơ chế:",
+        "val": "Lên tới $64/lot",
+        "hi": true
+       }
+      ],
+      "cashback": {
+       "label": "Backcom:",
+       "val": "100%"
+      },
+      "facts": {
+       "platforms": [
+        "MT4",
+        "MT5"
+       ],
+       "type": "ECN",
+       "payout": "Hàng ngày",
+       "method": null,
+       "minimum": null,
+       "currency": null,
+       "time": null
+      },
+      "cta": [
+       {
+        "text": "+ Đăng Ký",
+        "href": "https://go.backcom.io/vtmarkets?utm_source=web-vi&utm_medium=home_picker&utm_campaign=broker-vtmarkets",
+        "primary": true
+       },
+       {
+        "text": "Hướng Dẫn",
+        "href": "/vi/broker/vtmarkets",
+        "primary": false
+       }
+      ],
+      "videos": {
+       "fresh": {
+        "id": "Xc1OGZOL2gY",
+        "title": "Hướng Dẫn Đăng Ký Tài Khoản VT Markets Để Nhận Backcom 100%"
+       },
+       "have": {
+        "id": "K3M4zRq3Yxs",
+        "title": "Hướng Dẫn Chuyển IB VT Markets Để Nhận Backcom 100%"
+       }
+      },
+      "guide": {
+       "fresh": [
+        {
+         "kind": "ol",
+         "items": [
+          "Đăng ký tài khoản VTMarkets qua link giới thiệu của BackComTrader — chọn link <strong>STP</strong>, <strong>MVP</strong> hoặc <strong>EXP</strong> ở mục <strong>Chọn Link Backcom VTMarkets</strong>; mỗi link có mã giới thiệu riêng.",
+          "<strong>KYC (xác minh tài khoản)</strong> bằng 1 trong 3 loại giấy tờ: CCCD, Bằng Lái Xe hoặc Hộ Chiếu (Passport).",
+          "Nạp tiền vào tài khoản và giao dịch như bình thường.",
+          "Liên hệ đội ngũ hỗ trợ BackComTrader (Telegram / Zalo: 0358.360.365) để được setup Backcom tự động."
+         ]
+        }
+       ],
+       "have": [
+        {
+         "kind": "p",
+         "html": "Nếu bạn <strong>đã có tài khoản VT Markets</strong> (đang gắn IB khác hoặc chưa gắn Backcom), bạn có thể <strong>chuyển IB về Backcom</strong> ngay trên nền tảng để bắt đầu nhận hoàn phí — không cần mở tài khoản mới."
+        },
+        {
+         "kind": "ol",
+         "items": [
+          "<strong>Vào mục Hồ sơ</strong> — Đăng nhập nền tảng VT Markets, menu bên trái chọn <strong>Hồ sơ → Chuyển đổi IB/CPA/Quản lý tài khoản</strong>.",
+          "<strong>Mở tab “Chuyển đổi IB/CPA/Quản lý tài khoản”</strong> — Chọn đúng tab này (không phải tab Xác minh hay Quản lý bảo mật).",
+          "<strong>Điền thông tin &amp; Nộp</strong> — Nhập chính xác các trường dưới đây (bấm để copy), tích 2 ô xác nhận rồi bấm <strong>Nộp</strong>:<span class=\"bc-cf\"><span class=\"bc-cf-row\"><span class=\"bc-cf-lbl\">Loại hình hợp tác</span><span class=\"bc-cf-val\">IB</span><button type=\"button\" class=\"bc-cf-copy\" data-copy=\"IB\" data-done=\"Đã chép\" aria-label=\"Sao chép: Loại hình hợp tác\"><svg class=\"bc-cf-ic\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" aria-hidden=\"true\"><rect x=\"9\" y=\"9\" width=\"11\" height=\"11\" rx=\"2\"/><path d=\"M5 15V5a2 2 0 0 1 2-2h10\"/></svg><svg class=\"bc-cf-ok\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" aria-hidden=\"true\"><path d=\"M20 6L9 17l-5-5\"/></svg></button></span><span class=\"bc-cf-sub\">Số IB Mới (Tài Khoản Hoàn Tiền) — chọn số IB theo loại link bạn muốn nhận hoàn phí:</span><span class=\"bc-cf-row\"><span class=\"bc-cf-lbl\">STP · Hoàn $8.8/lot</span><span class=\"bc-cf-val\">26627834</span><button type=\"button\" class=\"bc-cf-copy\" data-copy=\"26627834\" data-done=\"Đã chép\" aria-label=\"Sao chép: STP · Hoàn $8.8/lot\"><svg class=\"bc-cf-ic\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" aria-hidden=\"true\"><rect x=\"9\" y=\"9\" width=\"11\" height=\"11\" rx=\"2\"/><path d=\"M5 15V5a2 2 0 0 1 2-2h10\"/></svg><svg class=\"bc-cf-ok\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" aria-hidden=\"true\"><path d=\"M20 6L9 17l-5-5\"/></svg></button></span><span class=\"bc-cf-row\"><span class=\"bc-cf-lbl\">MVP · Hoàn $10.8/lot</span><span class=\"bc-cf-val\">26627843</span><button type=\"button\" class=\"bc-cf-copy\" data-copy=\"26627843\" data-done=\"Đã chép\" aria-label=\"Sao chép: MVP · Hoàn $10.8/lot\"><svg class=\"bc-cf-ic\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" aria-hidden=\"true\"><rect x=\"9\" y=\"9\" width=\"11\" height=\"11\" rx=\"2\"/><path d=\"M5 15V5a2 2 0 0 1 2-2h10\"/></svg><svg class=\"bc-cf-ok\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" aria-hidden=\"true\"><path d=\"M20 6L9 17l-5-5\"/></svg></button></span><span class=\"bc-cf-row\"><span class=\"bc-cf-lbl\">EXP · Hoàn $12.8/lot</span><span class=\"bc-cf-val\">26627844</span><button type=\"button\" class=\"bc-cf-copy\" data-copy=\"26627844\" data-done=\"Đã chép\" aria-label=\"Sao chép: EXP · Hoàn $12.8/lot\"><svg class=\"bc-cf-ic\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" aria-hidden=\"true\"><rect x=\"9\" y=\"9\" width=\"11\" height=\"11\" rx=\"2\"/><path d=\"M5 15V5a2 2 0 0 1 2-2h10\"/></svg><svg class=\"bc-cf-ok\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" aria-hidden=\"true\"><path d=\"M20 6L9 17l-5-5\"/></svg></button></span><span class=\"bc-cf-sub\">Loại link càng cao (STP → MVP → EXP) hoàn phí trên mỗi lot càng cao, đổi lại yêu cầu spread cao hơn — xem <strong>bảng cơ chế</strong> phía trên. Chỉ nhập <strong>một</strong> số IB tương ứng loại link bạn chọn.</span><span class=\"bc-cf-row\"><span class=\"bc-cf-lbl\">Lý do chuyển khoản</span><span class=\"bc-cf-val\">Sẵn Sàng Hỗ Trợ Giao Dịch</span><button type=\"button\" class=\"bc-cf-copy\" data-copy=\"Sẵn Sàng Hỗ Trợ Giao Dịch\" data-done=\"Đã chép\" aria-label=\"Sao chép: Lý do chuyển khoản\"><svg class=\"bc-cf-ic\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" aria-hidden=\"true\"><rect x=\"9\" y=\"9\" width=\"11\" height=\"11\" rx=\"2\"/><path d=\"M5 15V5a2 2 0 0 1 2-2h10\"/></svg><svg class=\"bc-cf-ok\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" aria-hidden=\"true\"><path d=\"M20 6L9 17l-5-5\"/></svg></button></span></span><p>Tích chọn: <em>“Tôi xác nhận rằng tôi đã đóng tất cả các vị thế mở”</em> và <em>“Tôi đồng ý chuyển tất cả tài khoản giao dịch của mình cho IB/Quản lý Tài khoản mới”</em>.</p>"
+         ]
+        },
+        {
+         "kind": "note",
+         "html": "<strong>Lưu ý quan trọng:</strong><ol><li>Trước khi nộp, hãy <strong>đóng toàn bộ vị thế đang mở</strong> trên tài khoản.</li><li>Mỗi lần chỉ nộp được <strong>một đơn yêu cầu</strong>; sau khi đơn hoàn tất hoặc bị từ chối, cần chờ <strong>72 giờ</strong> mới nộp lại được.</li><li>Mỗi tài khoản khách chỉ liên kết với <strong>một link đối tác duy nhất</strong> — số IB/CPA dùng để thay đổi hoặc liên kết.</li></ol>"
+        },
+        {
+         "kind": "p",
+         "html": "Tham khảo hướng dẫn chính thức của VT Markets: <a href=\"https://get.vtmarkets.help/hc/en-us/articles/56549101620761\" target=\"_blank\" rel=\"noopener noreferrer\">Cách yêu cầu chuyển IB/CPA/Account Manager</a>."
+        }
+       ],
+       "note": "<strong>Lưu ý:</strong> Nếu đăng ký bằng trình duyệt, hãy mở <strong>tab ẩn danh (Incognito)</strong> để tránh rớt link giới thiệu. Tốt nhất nên <strong>nhập đúng mã giới thiệu của loại link bạn đã chọn</strong> ở mục Chọn Link Backcom VTMarkets khi đăng ký.",
+       "haveCodes": [],
+       "openNew": null
+      },
+      "links": [
+       {
+        "key": "stp",
+        "label": "STP",
+        "spread": "22+",
+        "url": "https://go.backcom.io/vtmarkets-stp?utm_source=web-vi&utm_medium=home_popup&utm_campaign=broker-vtmarkets",
+        "code": "5rOZp2V6",
+        "perLot": "$8.8/lot",
+        "best": false,
+        "ib": null
+       },
+       {
+        "key": "mvp",
+        "label": "MVP",
+        "spread": "27+",
+        "url": "https://go.backcom.io/vtmarkets-mvp?utm_source=web-vi&utm_medium=home_popup&utm_campaign=broker-vtmarkets",
+        "code": "a3FO5Sqx",
+        "perLot": "$10.8/lot",
+        "best": false,
+        "ib": null
+       },
+       {
+        "key": "exp",
+        "label": "EXP",
+        "spread": "32+",
+        "url": "https://go.backcom.io/vtmarkets?utm_source=web-vi&utm_medium=home_popup&utm_campaign=broker-vtmarkets",
+        "code": "0kpZyuRX",
+        "perLot": "$12.8/lot",
+        "best": true,
+        "ib": null
+       }
+      ]
+     },
+     {
+      "name": "Ultima",
+      "href": "/vi/broker/ultima",
+      "logo": {
+       "src": "https://backcom.io/wp-content/uploads/2025/12/ultima-300x300.jpeg",
+       "webp": null,
+       "alt": "Ultima"
+      },
+      "rating": "4.4",
+      "joined": "100 + Đã Tham Gia",
+      "hot": false,
+      "priority": false,
+      "code": {
+       "code": "BX0KiiF3",
+       "url": "https://ultgo.com/la-com/ENGLISH/BX0KiiF3",
+       "label": "Mã Giới Thiệu:"
+      },
+      "code2": null,
+      "rows": [
+       {
+        "label": "Thanh toán:",
+        "val": "Hàng ngày",
+        "hi": false
+       },
+       {
+        "label": "Cơ chế:",
+        "val": "Lên tới $22.4/lot",
+        "hi": true
+       }
+      ],
+      "cashback": {
+       "label": "Backcom:",
+       "val": "100%"
+      },
+      "facts": {
+       "platforms": [
+        "MT4",
+        "MT5"
+       ],
+       "type": "ECN",
+       "payout": "Hàng ngày",
+       "method": null,
+       "minimum": null,
+       "currency": null,
+       "time": null
+      },
+      "cta": [
+       {
+        "text": "+ Đăng Ký",
+        "href": "https://go.backcom.io/ultima?utm_source=web-vi&utm_medium=home_picker&utm_campaign=broker-ultima",
+        "primary": true
+       },
+       {
+        "text": "Hướng Dẫn",
+        "href": "/vi/broker/ultima",
+        "primary": false
+       }
+      ],
+      "videos": {
+       "fresh": {
+        "id": "a6LrOTVLePY",
+        "title": "Hướng Dẫn Đăng Ký Tài Khoản Ultima Markets Để Nhận Backcom 100%"
+       }
+      },
+      "guide": {
+       "fresh": [
+        {
+         "kind": "ol",
+         "items": [
+          "Đăng ký tài khoản Ultima qua link giới thiệu của BackComTrader. Ultima có <strong>3 loại link</strong> với spread khác nhau: <strong>No Markup</strong> (Backcom <strong>$6.4/lot</strong>), <strong>Markup 1</strong> (+1 pip — <strong>$14.4/lot</strong>) và <strong>Markup 2</strong> (+2 pip — <strong>$22.4/lot</strong>) — chọn loại phù hợp với chiến lược của bạn.",
+          "<strong>KYC (xác minh tài khoản)</strong> bằng 1 trong 3 loại giấy tờ: CCCD, Bằng Lái Xe hoặc Hộ Chiếu (Passport).",
+          "Nạp tiền vào tài khoản và giao dịch như bình thường.",
+          "Liên hệ đội ngũ hỗ trợ BackComTrader (Telegram / Zalo: 0358.360.365) để được setup Backcom tự động."
+         ]
+        }
+       ],
+       "have": [
+        {
+         "kind": "ol",
+         "items": [
+          "Dùng <strong>đúng email đã đăng ký tài khoản Ultima</strong> để gửi mail yêu cầu chuyển IB về Backcom (bấm nút để copy từng nội dung):<span class=\"bc-cf\"><span class=\"bc-cf-row\"><span class=\"bc-cf-lbl\">Gửi tới</span><span class=\"bc-cf-val\">vietnam.cs@ultimamarkets.com</span><button type=\"button\" class=\"bc-cf-copy\" data-copy=\"vietnam.cs@ultimamarkets.com\" data-done=\"Đã chép\" aria-label=\"Sao chép: Gửi tới\"><svg class=\"bc-cf-ic\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" aria-hidden=\"true\"><rect x=\"9\" y=\"9\" width=\"11\" height=\"11\" rx=\"2\"/><path d=\"M5 15V5a2 2 0 0 1 2-2h10\"/></svg><svg class=\"bc-cf-ok\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" aria-hidden=\"true\"><path d=\"M20 6L9 17l-5-5\"/></svg></button></span><span class=\"bc-cf-row\"><span class=\"bc-cf-lbl\">Tiêu đề</span><span class=\"bc-cf-val\">Please transfer me under IB 22592494</span><button type=\"button\" class=\"bc-cf-copy\" data-copy=\"Please transfer me under IB 22592494\" data-done=\"Đã chép\" aria-label=\"Sao chép: Tiêu đề\"><svg class=\"bc-cf-ic\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" aria-hidden=\"true\"><rect x=\"9\" y=\"9\" width=\"11\" height=\"11\" rx=\"2\"/><path d=\"M5 15V5a2 2 0 0 1 2-2h10\"/></svg><svg class=\"bc-cf-ok\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" aria-hidden=\"true\"><path d=\"M20 6L9 17l-5-5\"/></svg></button></span><span class=\"bc-cf-row\"><span class=\"bc-cf-lbl\">Nội dung</span><span class=\"bc-cf-val\">Please transfer me under IB 22592494</span><button type=\"button\" class=\"bc-cf-copy\" data-copy=\"Please transfer me under IB 22592494\" data-done=\"Đã chép\" aria-label=\"Sao chép: Nội dung\"><svg class=\"bc-cf-ic\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" aria-hidden=\"true\"><rect x=\"9\" y=\"9\" width=\"11\" height=\"11\" rx=\"2\"/><path d=\"M5 15V5a2 2 0 0 1 2-2h10\"/></svg><svg class=\"bc-cf-ok\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" aria-hidden=\"true\"><path d=\"M20 6L9 17l-5-5\"/></svg></button></span></span>",
+          "Sau khi gửi email, <strong>gửi lại địa chỉ email của bạn cho đội ngũ hỗ trợ BackComTrader</strong> (Telegram / Zalo: <strong>0358.360.365</strong>) để chúng tôi làm việc với sàn và xét duyệt chuyển IB trong thời gian sớm nhất."
+         ]
+        }
+       ],
+       "note": "<strong>Lưu ý:</strong> Nếu đăng ký bằng trình duyệt, hãy mở <strong>tab ẩn danh (Incognito)</strong> để tránh rớt link giới thiệu. Tốt nhất nên <strong>nhập đúng mã giới thiệu của loại link bạn đã chọn</strong> ở mục Chọn Link Backcom Ultima khi đăng ký.",
+       "haveCodes": [],
+       "openNew": null
+      },
+      "links": [
+       {
+        "key": "no_markup",
+        "label": "No Markup",
+        "spread": "Normal",
+        "url": "https://go.backcom.io/ultima-no-markup?utm_source=web-vi&utm_medium=home_popup&utm_campaign=broker-ultima",
+        "code": "yQAiI3Gi",
+        "perLot": "$6.4/lot",
+        "best": false,
+        "ib": null
+       },
+       {
+        "key": "markup_1",
+        "label": "Markup 1",
+        "spread": "+1 pip",
+        "url": "https://go.backcom.io/ultima1pips?utm_source=web-vi&utm_medium=home_popup&utm_campaign=broker-ultima",
+        "code": "P8K42x9R",
+        "perLot": "$14.4/lot",
+        "best": false,
+        "ib": null
+       },
+       {
+        "key": "markup_2",
+        "label": "Markup 2",
+        "spread": "+2 pip",
+        "url": "https://go.backcom.io/ultima2pips?utm_source=web-vi&utm_medium=home_popup&utm_campaign=broker-ultima",
+        "code": "BX0KiiF3",
+        "perLot": "$22.4/lot",
+        "best": true,
+        "ib": null
+       }
+      ]
+     },
+     {
+      "name": "Tickmill",
+      "href": "/vi/broker/tickmill",
+      "logo": {
+       "src": "https://backcom.io/media/2026/11/tickmill-logo.webp",
+       "webp": null,
+       "alt": "Tickmill"
+      },
+      "rating": "4.5",
+      "joined": "",
+      "hot": false,
+      "priority": false,
+      "code": {
+       "code": "IB91051307_MT",
+       "url": "https://my.tickmill.com/?utm_campaign=ib_link&utm_content=IB91051307_MT&utm_medium=Open+Account&utm_source=link&lp=https%3A%2F%2Fmy.tickmill.com%2Fvi%2Fsign-up%2F",
+       "label": "Mã Giới Thiệu:"
+      },
+      "code2": null,
+      "rows": [
+       {
+        "label": "Thanh toán:",
+        "val": "Thứ Hai hàng tuần",
+        "hi": false
+       },
+       {
+        "label": "Cơ chế:",
+        "val": "Lên tới $16/lot",
+        "hi": true
+       }
+      ],
+      "cashback": {
+       "label": "Backcom:",
+       "val": "—"
+      },
+      "facts": {
+       "platforms": [
+        "MT4",
+        "MT5",
+        "Web",
+        "iOS",
+        "Android"
+       ],
+       "type": "Hybrid",
+       "payout": "Thứ Hai hàng tuần",
+       "method": "Tài khoản giao dịch Tickmill",
+       "minimum": null,
+       "currency": null,
+       "time": null
+      },
+      "cta": [
+       {
+        "text": "+ Đăng Ký",
+        "href": "https://go.backcom.io/tickmill?utm_source=web-vi&utm_medium=home_picker&utm_campaign=broker-tickmill",
+        "primary": true
+       },
+       {
+        "text": "Hướng Dẫn",
+        "href": "/vi/broker/tickmill",
+        "primary": false
+       }
+      ],
+      "guide": {
+       "fresh": [
+        {
+         "kind": "ol",
+         "items": [
+          "Đăng ký tài khoản Tickmill qua link giới thiệu của BackComTrader (mã IB <strong>IB91051307_MT</strong>).",
+          "<strong>KYC (xác minh tài khoản)</strong> trong Client Area của Tickmill.",
+          "Mở tài khoản giao dịch <strong>Classic</strong> (vàng <strong>16 USD/lot</strong>) hoặc <strong>Raw</strong> (forex và vàng <strong>2 USD/lot</strong>), nạp từ 100 USD hoặc 2.000.000 VND qua ngân hàng Việt Nam, rồi giao dịch như bình thường.",
+          "Liên hệ đội ngũ hỗ trợ BackComTrader (Telegram / Zalo: 0358.360.365) kèm số tài khoản để BackComTrader kiểm. Hoàn phí trả thứ Hai hằng tuần vào tài khoản giao dịch Tickmill."
+         ]
+        }
+       ],
+       "have": [],
+       "note": "<strong>Lưu ý:</strong> Nếu đăng ký bằng trình duyệt, hãy mở <strong>tab ẩn danh (Incognito)</strong> để tránh rớt link giới thiệu. Khi mở tài khoản giao dịch, nếu thấy ô mã IB thì kiểm đúng <strong>IB91051307_MT</strong>; ô trống thì nhập tay.",
+       "haveCodes": [],
+       "openNew": "Tickmill gần như không chuyển tài khoản đang thuộc đối tác khác. Nếu đã có tài khoản Tickmill, bạn mở thêm một tài khoản giao dịch trong Client Area và nhập mã IB IB91051307_MT để bắt đầu nhận hoàn phí, không cần KYC lại."
+      },
+      "links": [
+       {
+        "key": "main",
+        "label": "Link BackComTrader",
+        "spread": "Classic từ 1.6 pip · Raw từ 0.0 pip",
+        "url": "https://go.backcom.io/tickmill?utm_source=web-vi&utm_medium=home_popup&utm_campaign=broker-tickmill",
+        "code": "IB91051307_MT",
+        "perLot": "$16/lot",
+        "best": false,
+        "ib": null
+       }
+      ]
+     },
+     {
+      "name": "TMGM",
+      "href": "/vi/broker/tmgm",
+      "logo": {
+       "src": "https://backcom.io/media/2026/11/tmgm-logo.webp",
+       "webp": null,
+       "alt": "TMGM"
+      },
+      "rating": "4.4",
+      "joined": "",
+      "hot": false,
+      "priority": false,
+      "code": {
+       "code": "IB1750391361F",
+       "url": "https://portal.tmgm.com/register?r_code=IB1750391361F",
+       "label": "Mã Giới Thiệu:"
+      },
+      "code2": null,
+      "rows": [
+       {
+        "label": "Thanh toán:",
+        "val": "Hàng ngày",
+        "hi": false
+       },
+       {
+        "label": "Cơ chế:",
+        "val": "Lên tới $18.4/lot",
+        "hi": true
+       }
+      ],
+      "cashback": {
+       "label": "Backcom:",
+       "val": "—"
+      },
+      "facts": {
+       "platforms": [
+        "MT4",
+        "MT5",
+        "Web",
+        "iOS",
+        "Android"
+       ],
+       "type": null,
+       "payout": "Hàng ngày",
+       "method": "Tài khoản giao dịch TMGM",
+       "minimum": "Không yêu cầu",
+       "currency": null,
+       "time": null
+      },
+      "cta": [
+       {
+        "text": "+ Đăng Ký",
+        "href": "https://go.backcom.io/tmgm-standard?utm_source=web-vi&utm_medium=home_picker&utm_campaign=broker-tmgm",
+        "primary": true
+       },
+       {
+        "text": "Hướng Dẫn",
+        "href": "/vi/broker/tmgm",
+        "primary": false
+       }
+      ],
+      "guide": {
+       "fresh": [
+        {
+         "kind": "ol",
+         "items": [
+          "Chọn link giới thiệu của BackComTrader theo loại tài khoản: <strong>Standard</strong> (mã <strong>IB1750391361F</strong>, spread rộng hơn, hoàn nhiều hơn), <strong>Classic</strong> (IB1750391361G), <strong>Edge</strong> (IB1750391361K) hoặc <strong>Pro</strong> (IB1750391361I).",
+          "Đăng ký hồ sơ TMGM trên portal.tmgm.com và <strong>KYC (xác minh tài khoản)</strong> trong Client Portal.",
+          "Mở tài khoản MT4 hoặc MT5 đúng loại của link, nạp tiền (Classic, Edge từ 100 USD) và giao dịch như bình thường.",
+          "Liên hệ đội ngũ hỗ trợ BackComTrader (Telegram / Zalo: 0358.360.365) kèm số tài khoản để BackComTrader kiểm. TMGM tự chuyển hoàn phí vào tài khoản giao dịch <strong>hằng ngày</strong>."
+         ]
+        }
+       ],
+       "have": [],
+       "note": "<strong>Lưu ý:</strong> Mỗi loại tài khoản có <strong>link và mã IB riêng</strong> (Standard IB1750391361F, Classic IB1750391361G, Edge IB1750391361K, Pro IB1750391361I), hãy chọn đúng link trước khi đăng ký. Nếu đăng ký bằng trình duyệt, mở <strong>tab ẩn danh (Incognito)</strong> để tránh rớt link giới thiệu; thấy ô mã đối tác thì kiểm đúng mã của loại tài khoản đó.",
+       "haveCodes": [],
+       "openNew": "Tài khoản TMGM đang có không nhận hoàn phí qua BackComTrader. Nếu đã có tài khoản TMGM, bạn mở hồ sơ mới bằng một email khác qua link BackComTrader và KYC như bình thường để bắt đầu nhận hoàn phí."
+      },
+      "links": [
+       {
+        "key": "standard",
+        "label": "Standard",
+        "spread": "Spread rộng hơn Classic, hoàn cao hơn",
+        "url": "https://go.backcom.io/tmgm-standard?utm_source=web-vi&utm_medium=home_popup&utm_campaign=broker-tmgm",
+        "code": "IB1750391361F",
+        "perLot": "$18.4/lot",
+        "best": true,
+        "ib": null
+       },
+       {
+        "key": "classic",
+        "label": "Classic",
+        "spread": "Spread từ 1,0 pip, không commission",
+        "url": "https://go.backcom.io/tmgm-classic?utm_source=web-vi&utm_medium=home_popup&utm_campaign=broker-tmgm",
+        "code": "IB1750391361G",
+        "perLot": "$3.2/lot",
+        "best": false,
+        "ib": null
+       },
+       {
+        "key": "edge",
+        "label": "Edge",
+        "spread": "Spread từ 0,0 pip + commission",
+        "url": "https://go.backcom.io/tmgm-edge?utm_source=web-vi&utm_medium=home_popup&utm_campaign=broker-tmgm",
+        "code": "IB1750391361K",
+        "perLot": "$1.6/lot",
+        "best": false,
+        "ib": null
+       },
+       {
+        "key": "pro",
+        "label": "Pro",
+        "spread": "Qua mã IB riêng, spread vàng rộng hơn Classic",
+        "url": "https://go.backcom.io/tmgm-pro?utm_source=web-vi&utm_medium=home_popup&utm_campaign=broker-tmgm",
+        "code": "IB1750391361I",
+        "perLot": "$8/lot",
+        "best": false,
+        "ib": null
+       }
+      ]
+     }
+    ],
+    "notice": null,
+    "all": null
+   }
+  ]
+ },
+ "ui": {
+  "copy": "Sao Chép",
+  "copied": "Đã Chép",
+  "more": "Xem Thêm",
+  "allExchanges": "Tất Cả Sàn",
+  "consult": "Đăng Ký Tư Vấn",
+  "calcBroker": "Chọn Sàn",
+  "calcMonth": "Mỗi Tháng",
+  "calcYear": "Mỗi Năm",
+  "calcCta": "Nhận Hoàn Phí Ngay",
+  "perLot": "/lot",
+  "faqCta": "Vẫn Còn Câu Hỏi?",
+  "stats": "Con Số Thật",
+  "readMore": "Đọc Bài",
+  "allPosts": "Tất Cả Bài Viết",
+  "allBonus": "Tất Cả Sự Kiện",
+  "quick": "Liên Kết Nhanh",
+  "heroSub": "Hoàn tới 100% hoa hồng IB khi giao dịch Forex qua mã đối tác BackComTrader — tự động, minh bạch, trọn đời."
+ },
+ "exAllHref": null,
+ "cmp": {
+  "title": "Có Và Không Có Hoàn Phí",
+  "cards": [
+   {
+    "kind": "bad",
+    "eyebrow": "Không Hoàn Phí",
+    "title": "Đăng ký qua KOL hoặc trực tiếp",
+    "items": [
+     "Thành hoa hồng của KOL",
+     "Sàn giữ lại toàn bộ",
+     "Không có cách nhận lại",
+     "Không theo dõi được dòng tiền"
+    ],
+    "foot": {
+     "label": "Bạn nhận lại",
+     "val": "0₫"
+    },
+    "btn": {
+     "text": "Xem bạn mất bao nhiêu",
+     "href": "#bc-calc"
+    }
+   },
+   {
+    "kind": "good",
+    "eyebrow": "Hoàn Phí",
+    "title": "Đăng ký qua BackComTrader",
+    "items": [
+     "Đối tác chính thức, hoa hồng cao hơn",
+     "Phần lớn hoa hồng hoàn lại cho bạn",
+     "Tự động, liên tục, trọn đời",
+     "Theo dõi realtime trên dashboard"
+    ],
+    "foot": {
+     "label": "Bạn nhận lại",
+     "val": "Hoàn tới 100% hoa hồng IB"
+    },
+    "btn": {
+     "text": "Nhận Hoàn Phí Ngay",
+     "href": "#"
+    }
+   }
+  ],
+  "sub": "Cùng một khối lượng giao dịch, trader nhận hoàn phí trả ít chi phí hơn cho mỗi lệnh."
+ },
+ "cmpCtaHref": "#san"
+}

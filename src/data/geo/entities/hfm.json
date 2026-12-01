@@ -1,0 +1,447 @@
+{
+  "slug": "hfm",
+  "name": "HFM",
+  "type": "broker",
+  "aliases": [
+    "HF Markets",
+    "HotForex",
+    "HF Markets (SV) Ltd"
+  ],
+  "website": "https://www.hfm.com",
+  "summary": {
+    "vi": "HFM (HF Markets) là nhóm môi giới forex và CFD thành lập năm 2010; website quốc tế do HF Markets (SV) Ltd (St. Vincent & the Grenadines) vận hành, các công ty trong nhóm có giấy phép CySEC, FCA, FSCA, FSA Seychelles và CMA Kenya. Backcom.io hoàn 100% hoa hồng IB, trả hằng ngày.",
+    "en": "HFM (HF Markets) is a forex and CFD group founded in 2010; the international site is operated by HF Markets (SV) Ltd (St. Vincent & the Grenadines), and group companies hold CySEC, FCA, FSCA, Seychelles FSA and Kenya CMA licences. Backcom.io passes on 100% of the IB commission, paid daily."
+  },
+  "fields": {
+    "founded": {
+      "value": 2010,
+      "source": "https://www.hfm.com/int/en/about",
+      "checked": "2026-12-01",
+      "note": "Timeline: \"2010 – HFM Group founded\""
+    },
+    "regulators": {
+      "value": [
+        {
+          "name": "SVG registration (no licence)",
+          "country": "St. Vincent & the Grenadines",
+          "entity": "HF Markets (SV) Ltd",
+          "license": "22747 IBC 2015",
+          "note": "Registration number as an International Business Company; operates the international site",
+          "register_check": {
+            "register": null,
+            "result": "not checked on the regulator register"
+          }
+        },
+        {
+          "name": "CySEC",
+          "country": "Cyprus",
+          "entity": "HF Markets (Europe) Ltd",
+          "license": "183/12",
+          "register_check": {
+            "register": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/",
+            "result": "licence 183/12 found on the CySEC Cypriot investment firms list (licence date 20/11/2012)"
+          }
+        },
+        {
+          "name": "FCA",
+          "country": "United Kingdom",
+          "entity": "HF Markets (UK) Ltd",
+          "license": "801701",
+          "register_check": {
+            "register": "https://register.fca.org.uk/s/search?q=801701&type=Companies",
+            "result": "reference 801701 returns \"HF Markets (UK) Limited\" on the FCA register search; authorisation status not read"
+          }
+        },
+        {
+          "name": "FSCA",
+          "country": "South Africa",
+          "entity": "HF Markets SA (PTY) Ltd",
+          "license": "46632",
+          "register_check": {
+            "register": null,
+            "result": "not checked on the regulator register"
+          }
+        },
+        {
+          "name": "FSA",
+          "country": "Seychelles",
+          "entity": "HF Markets (Seychelles) Ltd",
+          "license": "SD015",
+          "register_check": {
+            "register": "https://fsaseychelles.sc/regulated-entities/capital-markets",
+            "result": "HF Markets (Seychelles) Ltd listed under Securities Dealer; the list does not display licence numbers"
+          }
+        },
+        {
+          "name": "CMA",
+          "country": "Kenya",
+          "entity": "HFM Investments Ltd",
+          "license": "155",
+          "register_check": {
+            "register": null,
+            "result": "not checked on the regulator register"
+          }
+        }
+      ],
+      "source": "https://www.hfm.com/int/en/about/regulatory-environment",
+      "checked": "2026-12-01"
+    },
+    "min_deposit_usd": {
+      "value": 0,
+      "source": "https://www.hfm.com/int/en/trading-accounts",
+      "checked": "2026-12-01",
+      "note": "Cent, Zero and Premium: $0; Pro: $100; InfinityX: $500"
+    },
+    "max_leverage": {
+      "value": "Unlimited",
+      "source": "https://www.hfm.com/int/en/trading-accounts",
+      "checked": "2026-12-01",
+      "note": "InfinityX account: Unlimited; Cent, Zero, Pro, Premium: 1:2000. \"Leverage may be adjusted.\""
+    },
+    "platforms": {
+      "value": [
+        "MT4",
+        "MT5",
+        "HFM WebTrader",
+        "Mobile Trading",
+        "HFM Platform"
+      ],
+      "source": "https://www.hfm.com/int/en/trading-accounts",
+      "checked": "2026-12-01"
+    },
+    "account_types": {
+      "value": [
+        {
+          "name": "InfinityX",
+          "min_deposit_usd": 500,
+          "spread_from_pips": 0.3,
+          "max_leverage": "Unlimited",
+          "currencies": "USD, EUR, NGN, JPY, THB, IDR, GHS"
+        },
+        {
+          "name": "Cent",
+          "min_deposit_usd": 0,
+          "spread_from_pips": 1.4,
+          "max_leverage": "1:2000",
+          "currencies": "USC"
+        },
+        {
+          "name": "Zero",
+          "min_deposit_usd": 0,
+          "spread_from_pips": 0,
+          "max_leverage": "1:2000",
+          "currencies": "USD, EUR",
+          "note": "From 0 on forex; commission for forex pairs applies"
+        },
+        {
+          "name": "Pro",
+          "min_deposit_usd": 100,
+          "spread_from_pips": 0.6,
+          "max_leverage": "1:2000",
+          "currencies": "USD, EUR"
+        },
+        {
+          "name": "Premium",
+          "min_deposit_usd": 0,
+          "spread_from_pips": 1.4,
+          "max_leverage": "1:2000",
+          "currencies": "USD, EUR"
+        }
+      ],
+      "source": "https://www.hfm.com/int/en/trading-accounts",
+      "checked": "2026-12-01",
+      "note": "Zero commission amount is not printed in the table text"
+    },
+    "deposit_methods": {
+      "value": [
+        {
+          "method": "Bank transfer",
+          "min_usd": 100,
+          "time": "2 to 7 business days",
+          "fee": "No fees for deposits over $100"
+        },
+        {
+          "method": "Credit/debit cards",
+          "min_usd": 5,
+          "max_usd": 10000,
+          "time": "Up to 10 minutes",
+          "fee": "No fees"
+        },
+        {
+          "method": "Alternative methods",
+          "min_usd": 10,
+          "max_usd": 10000,
+          "time": "Instant to 10 minutes",
+          "fee": "No fees",
+          "note": "Two alternative methods listed with minimums $30 and $10; names shown only as logos"
+        }
+      ],
+      "source": "https://www.hfm.com/int/en/funding/deposit-options",
+      "checked": "2026-12-01"
+    },
+    "vietnam_access": {
+      "value": "hfm.com offers a Vietnamese-language version (https://www.hfm.com/int/vn/).",
+      "source": "https://www.hfm.com/int/en/",
+      "checked": "2026-12-01"
+    },
+    "backcom_referral_code": {
+      "value": "p9o7f2ai25",
+      "source": "https://backcom.io/vi/broker/hfm",
+      "checked": "2026-12-01",
+      "note": "Code shown for the Markup 1 link; one other link is offered"
+    },
+    "backcom_ib_share_pct": {
+      "value": 100,
+      "source": "https://backcom.io/vi/broker/hfm",
+      "checked": "2026-12-01"
+    },
+    "backcom_rebate": {
+      "value": [
+        {
+          "account": "Markup 1 link (SP43 spread)",
+          "product": "XAUUSD",
+          "rebate": 18,
+          "unit": "USD/lot",
+          "basis": "fixed"
+        },
+        {
+          "account": "Premium",
+          "product": "XAUUSD",
+          "rebate": 12,
+          "unit": "USD/lot",
+          "basis": "fixed"
+        },
+        {
+          "account": "Zero",
+          "product": "XAUUSD",
+          "rebate": 5.6,
+          "unit": "USD/lot",
+          "basis": "fixed"
+        },
+        {
+          "account": "Pro",
+          "product": "XAUUSD",
+          "rebate": 5.6,
+          "unit": "USD/lot",
+          "basis": "fixed"
+        },
+        {
+          "account": "Premium",
+          "product": "XAGUSD",
+          "rebate": 9.6,
+          "unit": "USD/lot",
+          "basis": "fixed"
+        },
+        {
+          "account": "Zero",
+          "product": "XAGUSD",
+          "rebate": 5.6,
+          "unit": "USD/lot",
+          "basis": "fixed"
+        },
+        {
+          "account": "Pro",
+          "product": "XAGUSD",
+          "rebate": 5.6,
+          "unit": "USD/lot",
+          "basis": "fixed"
+        },
+        {
+          "account": "Premium",
+          "product": "EURUSD",
+          "rebate": 7.2,
+          "unit": "USD/lot",
+          "basis": "fixed"
+        },
+        {
+          "account": "Zero",
+          "product": "EURUSD",
+          "rebate": 3.2,
+          "unit": "USD/lot",
+          "basis": "fixed"
+        },
+        {
+          "account": "Pro",
+          "product": "EURUSD",
+          "rebate": 3.2,
+          "unit": "USD/lot",
+          "basis": "fixed"
+        },
+        {
+          "account": "Premium",
+          "product": "GBPUSD",
+          "rebate": 7.2,
+          "unit": "USD/lot",
+          "basis": "fixed"
+        },
+        {
+          "account": "Zero",
+          "product": "GBPUSD",
+          "rebate": 3.2,
+          "unit": "USD/lot",
+          "basis": "fixed"
+        },
+        {
+          "account": "Pro",
+          "product": "GBPUSD",
+          "rebate": 3.2,
+          "unit": "USD/lot",
+          "basis": "fixed"
+        },
+        {
+          "account": "Premium",
+          "product": "USDJPY",
+          "rebate": 7.2,
+          "unit": "USD/lot",
+          "basis": "fixed"
+        },
+        {
+          "account": "Zero",
+          "product": "USDJPY",
+          "rebate": 3.2,
+          "unit": "USD/lot",
+          "basis": "fixed"
+        },
+        {
+          "account": "Pro",
+          "product": "USDJPY",
+          "rebate": 3.2,
+          "unit": "USD/lot",
+          "basis": "fixed"
+        },
+        {
+          "account": "Premium",
+          "product": "AUDUSD",
+          "rebate": 7.2,
+          "unit": "USD/lot",
+          "basis": "fixed"
+        },
+        {
+          "account": "Zero",
+          "product": "AUDUSD",
+          "rebate": 3.2,
+          "unit": "USD/lot",
+          "basis": "fixed"
+        },
+        {
+          "account": "Pro",
+          "product": "AUDUSD",
+          "rebate": 3.2,
+          "unit": "USD/lot",
+          "basis": "fixed"
+        },
+        {
+          "account": "Premium",
+          "product": "USDCAD",
+          "rebate": 7.2,
+          "unit": "USD/lot",
+          "basis": "fixed"
+        },
+        {
+          "account": "Zero",
+          "product": "USDCAD",
+          "rebate": 3.2,
+          "unit": "USD/lot",
+          "basis": "fixed"
+        },
+        {
+          "account": "Pro",
+          "product": "USDCAD",
+          "rebate": 3.2,
+          "unit": "USD/lot",
+          "basis": "fixed"
+        },
+        {
+          "account": "Premium",
+          "product": "BTCUSD",
+          "rebate": 16,
+          "unit": "USD/lot",
+          "basis": "fixed"
+        },
+        {
+          "account": "Zero",
+          "product": "BTCUSD",
+          "rebate": 6.4,
+          "unit": "USD/lot",
+          "basis": "fixed"
+        },
+        {
+          "account": "Pro",
+          "product": "BTCUSD",
+          "rebate": 6.4,
+          "unit": "USD/lot",
+          "basis": "fixed"
+        }
+      ],
+      "source": "https://backcom.io/vi/broker/hfm",
+      "checked": "2026-12-01",
+      "note": "VI and EN tables identical. \"–\" cells (no rate) omitted."
+    },
+    "backcom_rebate_basis": {
+      "value": "Fixed USD per lot by symbol and account type/link; 100% of the IB commission",
+      "source": "https://backcom.io/en/broker/hfm",
+      "checked": "2026-12-01"
+    },
+    "backcom_rates_effective": {
+      "value": "2026-10-01",
+      "source": "https://backcom.io/vi/broker/hfm",
+      "checked": "2026-12-01"
+    },
+    "rebate_payout": {
+      "value": "daily",
+      "source": "https://backcom.io/vi/broker/hfm",
+      "checked": "2026-12-01"
+    },
+    "rebate_payout_time": {
+      "value": "morning",
+      "source": "https://backcom.io/en/broker/hfm",
+      "checked": "2026-12-01"
+    },
+    "rebate_payout_method": {
+      "value": "trading account",
+      "source": "https://backcom.io/en/broker/hfm",
+      "checked": "2026-12-01"
+    },
+    "rebate_min_payout_usd": {
+      "value": 0,
+      "source": "https://backcom.io/en/broker/hfm",
+      "checked": "2026-12-01"
+    },
+    "rebate_payment_currency": {
+      "value": "USD",
+      "source": "https://backcom.io/en/broker/hfm",
+      "checked": "2026-12-01"
+    },
+    "rebate_exclusions": {
+      "value": [
+        "Trades placed before the account was linked to Backcom.io",
+        "Trades that HFM excludes from partner commission under its own terms",
+        "Account types or instruments without a rate in the Backcom.io rebate table"
+      ],
+      "source": "https://backcom.io/en/broker/hfm",
+      "checked": "2026-12-01"
+    },
+    "backcom_traders_joined": {
+      "value": "580+",
+      "source": "https://backcom.io/en/broker/hfm",
+      "checked": "2026-12-01"
+    }
+  },
+  "unknown": [
+    "headquarters",
+    "withdrawal_methods",
+    "account_types.commission (Zero)"
+  ],
+  "sources": [
+    "https://backcom.io/en/broker/hfm",
+    "https://www.hfm.com/int/en/about",
+    "https://www.hfm.com/int/en/about/regulatory-environment",
+    "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/",
+    "https://register.fca.org.uk/s/search?q=801701&type=Companies",
+    "https://fsaseychelles.sc/regulated-entities/capital-markets",
+    "https://www.hfm.com/int/en/trading-accounts",
+    "https://www.hfm.com/int/en/funding/deposit-options",
+    "https://www.hfm.com/int/en/",
+    "https://backcom.io/vi/broker/hfm"
+  ]
+}

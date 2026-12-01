@@ -1,0 +1,176 @@
+[
+ {
+  "component": "CompareTable(default)",
+  "chunk": [
+   "/_next/static/chunks/3oydny16h041t.js",
+   "/_next/static/chunks/34ns1_wdcmu68.js",
+   "/_next/static/chunks/3zpv-smfm7y5p.js",
+   "/_next/static/chunks/3uav081ov7jhd.js",
+   "/_next/static/chunks/0mq4pou7nkrw4.js",
+   "/_next/static/chunks/1kz88hnlrw7z_.js"
+  ],
+  "props": {
+   "lang": "vi",
+   "className": "w-full min-w-[640px] border-separate border-spacing-0 text-[14px]",
+   "caption": "Hoàn phí tối đa mỗi lot của 8 sàn forex, sắp theo mức hoàn giảm dần.",
+   "columns": [
+    {
+     "key": "name",
+     "label": "Sàn giao dịch",
+     "hint": "Sắp theo Sàn giao dịch",
+     "className": "sticky top-0 z-[2] whitespace-nowrap border-b border-hairline bg-surface-1 px-4 py-[13px] text-left text-[12.5px] font-extrabold uppercase tracking-[0.02em] text-ink-3 left-0 z-[3]",
+     "numeric": false,
+     "decorative": false
+    },
+    {
+     "key": "type",
+     "label": "Loại",
+     "hint": "Sắp theo Loại",
+     "className": "sticky top-0 z-[2] whitespace-nowrap border-b border-hairline bg-surface-1 px-4 py-[13px] text-left text-[12.5px] font-extrabold uppercase tracking-[0.02em] text-ink-3",
+     "numeric": false,
+     "decorative": false
+    },
+    {
+     "key": "score",
+     "label": "Đánh giá",
+     "hint": "Sắp theo Đánh giá",
+     "className": "sticky top-0 z-[2] whitespace-nowrap border-b border-hairline bg-surface-1 px-4 py-[13px] text-left text-[12.5px] font-extrabold uppercase tracking-[0.02em] text-ink-3 !text-right",
+     "numeric": true,
+     "decorative": false
+    },
+    {
+     "key": "max",
+     "label": "Hoàn tối đa",
+     "hint": "Sắp theo Hoàn tối đa",
+     "className": "sticky top-0 z-[2] whitespace-nowrap border-b border-hairline bg-surface-1 px-4 py-[13px] text-left text-[12.5px] font-extrabold uppercase tracking-[0.02em] text-ink-3 !text-right !text-up",
+     "numeric": true,
+     "decorative": false
+    },
+    {
+     "key": "freq",
+     "label": "Tần suất",
+     "hint": "Sắp theo Tần suất",
+     "className": "sticky top-0 z-[2] whitespace-nowrap border-b border-hairline bg-surface-1 px-4 py-[13px] text-left text-[12.5px] font-extrabold uppercase tracking-[0.02em] text-ink-3 hidden min-[620px]:table-cell",
+     "numeric": false,
+     "decorative": false
+    },
+    {
+     "key": null,
+     "label": "Nền tảng",
+     "hint": "$undefined",
+     "className": "sticky top-0 z-[2] whitespace-nowrap border-b border-hairline bg-surface-1 px-4 py-[13px] text-left text-[12.5px] font-extrabold uppercase tracking-[0.02em] text-ink-3 hidden min-[620px]:table-cell",
+     "numeric": false,
+     "decorative": false
+    },
+    {
+     "key": null,
+     "label": "",
+     "hint": "$undefined",
+     "className": "sticky top-0 z-[2] whitespace-nowrap border-b border-hairline bg-surface-1 px-4 py-[13px] text-left text-[12.5px] font-extrabold uppercase tracking-[0.02em] text-ink-3",
+     "numeric": false,
+     "decorative": true
+    }
+   ],
+   "rows": [
+    {
+     "id": "https://backcom.io/vi/broker/ecmarkets",
+     "name": "ECMarkets",
+     "type": "ECN",
+     "score": 4.4,
+     "maxnum": 38,
+     "freq": "Hằng ngày",
+     "node": {
+      "text": "ECMarketsECN",
+      "hrefs": [
+       "https://backcom.io/vi/broker/ecmarkets"
+      ]
+     }
+    },
+    {
+     "id": "https://backcom.io/vi/broker/ultima",
+     "name": "Ultima",
+     "type": "ECN",
+     "score": 4.4,
+     "maxnum": 22.4,
+     "freq": "Hằng ngày",
+     "node": {
+      "text": "",
+      "hrefs": []
+     }
+    },
+    {
+     "id": "https://backcom.io/vi/broker/xm",
+     "name": "XM",
+     "type": "Market Maker",
+     "score": 4.3,
+     "maxnum": 18,
+     "freq": "Hằng ngày",
+     "node": {
+      "text": "",
+      "hrefs": []
+     }
+    },
+    {
+     "id": "https://backcom.io/vi/broker/vantage",
+     "name": "Vantage",
+     "type": "ECN",
+     "score": 4,
+     "maxnum": 18,
+     "freq": "Hằng ngày",
+     "node": {
+      "text": "",
+      "hrefs": []
+     }
+    },
+    {
+     "id": "https://backcom.io/vi/broker/hfm",
+     "name": "HFM",
+     "type": "Hybrid",
+     "score": 4.3,
+     "maxnum": 18,
+     "freq": "Hằng ngày",
+     "node": {
+      "text": "",
+      "hrefs": []
+     }
+    },
+    {
+     "id": "https://backcom.io/vi/broker/exness",
+     "name": "Exness",
+     "type": "ECN",
+     "score": 4.8,
+     "maxnum": 14.4,
+     "freq": "Hằng ngày",
+     "node": {
+      "text": "",
+      "hrefs": []
+     }
+    },
+    {
+     "id": "https://backcom.io/vi/broker/vtmarkets",
+     "name": "VTMarkets",
+     "type": "ECN",
+     "score": 4.5,
+     "maxnum": 12.8,
+     "freq": "Hằng ngày",
+     "node": {
+      "text": "",
+      "hrefs": []
+     }
+    },
+    {
+     "id": "https://backcom.io/vi/broker/icmarkets",
+     "name": "IC Markets",
+     "type": "ECN",
+     "score": 4.6,
+     "maxnum": 4,
+     "freq": "Đầu tháng",
+     "node": {
+      "text": "",
+      "hrefs": []
+     }
+    }
+   ]
+  }
+ }
+]

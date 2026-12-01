@@ -1,0 +1,161 @@
+{
+ "slug": "pyramiding-in-forex-vs-averaging-down",
+ "lang": "en",
+ "url": "/en/pyramiding-in-forex-vs-averaging-down",
+ "title": "Pyramiding In Forex Vs Averaging Down: Adding To Positions And The Risk Of A Blown Account",
+ "seoTitle": "Pyramiding In Forex: Add To Winners Or Losers?",
+ "description": "Pyramiding in forex vs averaging down: how adding orders changes average entry, margin and costs, why martingale blows accounts, and what prop firms allow.",
+ "excerpt": "Pyramiding, averaging down and martingale explained with a hypothetical XAUUSD example: average entry price, margin, cost scaling by…",
+ "category": "strategies",
+ "categoryName": "Trading Strategies",
+ "categories": [
+  "strategies",
+  "forex"
+ ],
+ "tags": [
+  "Forex"
+ ],
+ "author": "jack",
+ "reviewer": "",
+ "published": "2026-11-01",
+ "updated": "2026-11-01",
+ "publishedAt": "2026-11-01T00:00:00+00:00",
+ "updatedAt": "2026-11-01T08:43:27+00:00",
+ "readingMinutes": 12,
+ "cover": "/assets/img/posts/media/2026/11/pyramiding-in-forex-vs-averaging-down.webp",
+ "coverAlt": "Pyramiding in forex: a black metal lever with glass weights added one by one",
+ "coverCard": "/assets/img/posts/media/2026/11/pyramiding-in-forex-vs-averaging-down-card.webp",
+ "summaryLabel": "Summary",
+ "summary": "Pyramiding adds to a position in the same direction while the first order is in profit, whereas averaging down adds while price moves against the view, raising risk before anything is confirmed. Either way, more lots mean more profit, loss, margin and cost, so work out average entry, margin and the shared stop before adding.",
+ "toc": [
+  {
+   "id": "what_is_pyramiding_in_forex_adding_orders_in_the_same_direction",
+   "text": "What Is Pyramiding In Forex: Adding Orders In The Same Direction",
+   "level": 2
+  },
+  {
+   "id": "pyramiding_versus_averaging_down_adding_to_a_losing_position",
+   "text": "Pyramiding Versus Averaging Down: Adding To A Losing Position",
+   "level": 2
+  },
+  {
+   "id": "the_martingale_strategy_is_averaging_down_with_a_doubling_rule",
+   "text": "The Martingale Strategy Is Averaging Down With A Doubling Rule",
+   "level": 3
+  },
+  {
+   "id": "average_entry_price_margin_and_maximum_loss_an_xauusd_example",
+   "text": "Average Entry Price, Margin And Maximum Loss: An XAUUSD Example",
+   "level": 2
+  },
+  {
+   "id": "margin_grows_with_total_lots",
+   "text": "Margin Grows With Total Lots",
+   "level": 3
+  },
+  {
+   "id": "pyramiding_has_limits_too",
+   "text": "Pyramiding Has Limits Too",
+   "level": 3
+  },
+  {
+   "id": "the_real_cost_of_adding_orders_spread_commission_and_swap_by_total_lots",
+   "text": "The Real Cost Of Adding Orders: Spread, Commission And Swap By Total Lots",
+   "level": 2
+  },
+  {
+   "id": "rebates_per_lot_cannot_offset_a_losing_add-on",
+   "text": "Rebates Per Lot Cannot Offset A Losing Add-On",
+   "level": 3
+  },
+  {
+   "id": "do_prop_firms_allow_martingale_and_adding_to_positions",
+   "text": "Do Prop Firms Allow Martingale And Adding To Positions?",
+   "level": 2
+  },
+  {
+   "id": "safety_rules_if_you_still_want_to_add_to_a_position",
+   "text": "Safety Rules If You Still Want To Add To A Position",
+   "level": 2
+  },
+  {
+   "id": "frequently_asked_questions_faq_about_adding_to_positions",
+   "text": "Frequently Asked Questions (FAQ) About Adding To Positions",
+   "level": 2
+  },
+  {
+   "id": "what_is_pyramiding_in_forex",
+   "text": "What Is Pyramiding In Forex?",
+   "level": 3
+  },
+  {
+   "id": "what_is_the_difference_between_pyramiding_and_averaging_down",
+   "text": "What Is The Difference Between Pyramiding And Averaging Down?",
+   "level": 3
+  },
+  {
+   "id": "is_the_martingale_strategy_a_form_of_adding_orders",
+   "text": "Is The Martingale Strategy A Form Of Adding Orders?",
+   "level": 3
+  },
+  {
+   "id": "do_prop_firms_allow_adding_to_positions",
+   "text": "Do Prop Firms Allow Adding To Positions?",
+   "level": 3
+  },
+  {
+   "id": "conclusion_adding_orders_multiplies_risk_at_the_same_time_as_volume",
+   "text": "Conclusion: Adding Orders Multiplies Risk At The Same Time As Volume",
+   "level": 2
+  }
+ ],
+ "html": "<p>Many traders hear about <strong>pyramiding in forex</strong> as a way to ride a trend, or about adding to a trade as a way to recover a loss. Few stop to ask what an extra order does to the risk of the whole account. The same action, opening one more position in the same direction, can protect profit when it is done into strength, and it can wipe out an account when it is done into weakness.</p>\n<p>The mechanics are simple multiplication: more lots mean more profit, more loss, more margin and more cost at the same time. In this article, BackComTrader explains <strong>pyramiding versus averaging down</strong>, shows how the <strong>martingale strategy</strong> differs from both, works through an XAUUSD example with the average entry price and margin, and looks at how prop firms treat extra orders.</p>\n<p>The aim is not to promote or ban a technique. It is to let you see the numbers before the second order goes in.</p>\n<h2 id=\"what_is_pyramiding_in_forex_adding_orders_in_the_same_direction\">What Is Pyramiding In Forex: Adding Orders In The Same Direction</h2>\n<p><strong>Pyramiding in forex</strong> means adding positions in the same direction while the earlier position is in profit and price keeps moving as expected. It belongs to a wider habit of adding to a position, also called scaling in, where total size grows and the average entry price of the group changes with every order added.</p>\n<p>Adding to a position is not an indicator or a signal. It is a way of <strong>managing position size</strong>. With the same view that price will rise, a trader can buy 0.3 lot at once or split the trade into three 0.1 lot orders at three prices. The two choices differ in average entry and in the moment when risk is highest.</p>\n<p>A few terms appear together:</p>\n<ul><li><strong>Pyramiding:</strong> adding orders while the position is in profit.</li><li><strong>Averaging down:</strong> adding orders while price moves against the view, to pull the average entry closer to the market.</li><li><strong>Break-even price:</strong> the price at which the whole group of orders returns to zero after volumes are combined.</li></ul>\n<p>So the useful question is not whether adding is good or bad. It is when to add, how much to add, and whether the group shares one stop.</p>\n<h2 id=\"pyramiding_versus_averaging_down_adding_to_a_losing_position\">Pyramiding Versus Averaging Down: Adding To A Losing Position</h2>\n<figure><img src=\"/assets/img/posts/media/2026/11/pyramiding-versus-averaging-down.webp\" alt=\"Pyramiding in forex versus averaging down: in profit with shrinking size versus in loss with growing size and risk\" width=\"1920\" height=\"1080\" loading=\"lazy\" decoding=\"async\"><figcaption>Pyramiding Versus Averaging Down: Adding To A Losing Position</figcaption></figure>\n<p><strong>Pyramiding</strong> adds an order after the first one is in profit and price keeps moving as expected. The market has confirmed the idea first, so each new order is usually the same size or smaller, and the shared stop loss moves up to protect profit.</p>\n<p><strong>Adding to a losing position</strong>, also called averaging down, adds an order while the first one is at a loss, hoping price will return and pull the break-even price lower. Nothing has been confirmed, yet risk has increased, which makes it the more dangerous form.</p>\n<p>The two differ in four ways:</p>\n<ol><li><strong>Timing:</strong> pyramiding adds in profit, averaging down adds in loss.</li><li><strong>Size:</strong> pyramiding usually shrinks the order size, averaging down keeps or grows it.</li><li><strong>Shared stop:</strong> pyramiding moves the stop to lock profit, averaging down often has no clear stop.</li><li><strong>Worst case:</strong> pyramiding gives back open profit, averaging down can lose the account.</li></ol>\n<h3 id=\"the_martingale_strategy_is_averaging_down_with_a_doubling_rule\">The Martingale Strategy Is Averaging Down With A Doubling Rule</h3>\n<p><strong>Martingale</strong> is a family of methods that raises the stake after every loss so that one win recovers all earlier losses. According to the <a href=\"https://en.wikipedia.org/wiki/Martingale_%28betting_system%29\">Wikipedia article on the martingale betting system</a>, it fails when the player meets a limit on funds or on bet size, because a long enough losing streak exhausts the bankroll before a win arrives.</p>\n<p>In forex the <strong>martingale strategy</strong> is often coded into an expert advisor that doubles the lot after each losing trade. It is still averaging down with a fixed formula, so it inherits every weakness of averaging down. The robot side is covered in the guide to <a href=\"/en/what-is-a-forex-expert-advisor\">what a forex expert advisor is</a>. This article stays with manual orders.</p>\n<h2 id=\"average_entry_price_margin_and_maximum_loss_an_xauusd_example\">Average Entry Price, Margin And Maximum Loss: An XAUUSD Example</h2>\n<figure><img src=\"/assets/img/posts/media/2026/11/average-entry-price-margin-and-maximum-loss.webp\" alt=\"Average entry price when averaging down on XAUUSD: 4 orders, 1.5 lots, average 1,977.33 (hypothetical example)\" width=\"1920\" height=\"1080\" loading=\"lazy\" decoding=\"async\"><figcaption>Average Entry Price, Margin And Maximum Loss: An XAUUSD Example</figcaption></figure>\n<p>The <strong>average entry price</strong> is the break-even price of several same-direction orders, calculated as a volume-weighted average. The formula to remember:</p>\n<blockquote><p><strong>Average entry price = Sum (Lot × Entry price) ÷ Total lots</strong></p>\n</blockquote>\n<p>The example below uses <strong>hypothetical</strong> numbers for illustration, not a gold price forecast. Assume 1 lot of XAUUSD equals 100 ounces (traders should check the contract specification of their own broker), so a 1 USD move is worth 100 USD per lot. The account is 5,000 USD with 1:100 leverage, and the trader buys gold and averages down three times, 10 USD lower each time.</p>\n<div data-block=\"table\"><table><thead><tr><th>Order</th><th>Entry price</th><th>Lots</th><th>Floating loss at 1,960</th></tr></thead><tbody><tr><td>Order 1</td><td>2,000</td><td>0.1</td><td>400 USD</td></tr><tr><td>Order 2</td><td>1,990</td><td>0.2</td><td>600 USD</td></tr><tr><td>Order 3</td><td>1,980</td><td>0.4</td><td>800 USD</td></tr><tr><td>Order 4</td><td>1,970</td><td>0.8</td><td>800 USD</td></tr><tr><td><strong>Total</strong></td><td><strong>Average 1,977.33</strong></td><td><strong>1.5</strong></td><td><strong>2,600 USD</strong></td></tr></tbody></table>\n</div>\n<p><strong>Illustrative hypothetical figures. Do not use this table to predict prices or as a basis for trading.</strong></p>\n<p>Three points stand out from the table:</p>\n<ul><li>Price only needs to recover to <strong>1,977.33</strong> for the group to break even, which means a rebound of about 17.33 USD from the assumed low of 1,960.</li><li>The first order alone would lose 400 USD, but the four-order group loses <strong>2,600 USD</strong>, 6.5 times as much, over the same price move.</li><li>Doubling the size at each step makes the last order more than half of all lots, so another 10 USD against the trader costs 800 USD on that order and <strong>1,500 USD</strong> on the whole group.</li></ul>\n<h3 id=\"margin_grows_with_total_lots\">Margin Grows With Total Lots</h3>\n<p>Margin is calculated on the whole open position. In the assumed case the contract value is about 296,600 USD, based on each order's opening price, and at 1:100 leverage the required margin is about <strong>2,966 USD</strong>. When price reaches 1,960, equity is roughly 5,000 − 2,600 = 2,400 USD, which is below the margin being held.</p>\n<p>When equity falls below the required margin, a broker may issue a margin call. It may also close positions, as described in the <a href=\"https://en.wikipedia.org/wiki/Margin_%28finance%29\">Wikipedia article on margin</a>. The margin level at which warnings and stop-outs happen differs by broker and account type, so traders should read the exact terms before adding. The calculation is explained in the guide to <a href=\"/en/how-to-calculate-margin-forex-xauusd\">how to calculate margin for forex and XAUUSD</a>, and the effect of <a href=\"/en/what-is-leverage-in-forex\">leverage in forex</a> has its own article.</p>\n<h3 id=\"pyramiding_has_limits_too\">Pyramiding Has Limits Too</h3>\n<p>Suppose a trader buys 0.1 lot at 2,000, adds 0.1 lot at 2,010 and another 0.1 lot at 2,020. At 2,020 the open profit is 200 + 100 + 0 = <strong>300 USD</strong>. If price falls back to 2,000, the first order is flat, the second loses 100 USD and the third loses 200 USD, a total loss of 300 USD. Open profit of 300 USD has turned into a loss of 300 USD.</p>\n<p>Pyramiding therefore only makes sense when the shared stop loss moves above the average entry of the group. Otherwise the order added near the top is where the largest loss sits. The basics of stop placement are in the article on <a href=\"/en/forex-money-management-1-percent-rule-lot-size\">forex money management and the 1% rule</a>.</p>\n<h2 id=\"the_real_cost_of_adding_orders_spread_commission_and_swap_by_total_lots\">The Real Cost Of Adding Orders: Spread, Commission And Swap By Total Lots</h2>\n<figure><img src=\"/assets/img/posts/media/2026/11/the-real-cost-of-adding-orders.webp\" alt=\"Cost of adding orders by total lots: 3.7 USD for one 0.1-lot order versus 55.5 USD for four orders of 1.5 lots (hypothetical figures)\" width=\"1920\" height=\"1080\" loading=\"lazy\" decoding=\"async\"><figcaption>The Real Cost Of Adding Orders: Spread, Commission And Swap By Total Lots</figcaption></figure>\n<p>Every trading fee is charged per lot, so <strong>adding orders raises costs in proportion to total lots</strong>. Three items need to be added up: spread, commission and swap for positions held overnight.</p>\n<p>With an assumed gold spread of 0.30 USD per ounce (30 USD per lot) and a round-turn commission of 7 USD per lot, the two plans cost:</p>\n<div data-block=\"table\"><table><thead><tr><th>Plan</th><th>Total lots</th><th>Spread</th><th>Commission</th><th>Total cost</th></tr></thead><tbody><tr><td>One order</td><td>0.1</td><td>3 USD</td><td>0.7 USD</td><td>3.7 USD</td></tr><tr><td>Four orders</td><td>1.5</td><td>45 USD</td><td>10.5 USD</td><td>55.5 USD</td></tr></tbody></table>\n</div>\n<p><strong>Illustrative hypothetical figures. Real spread, commission and swap vary by broker, account type and time, and should be measured again before trading.</strong></p>\n<p>Swap also scales with lots for every night a position is held, and averaging down tends to extend the holding time because the trader is waiting for a rebound. The components of spread are explained in the article on <a href=\"/en/what-is-forex-spread\">what a forex spread is</a>.</p>\n<h3 id=\"rebates_per_lot_cannot_offset_a_losing_add-on\">Rebates Per Lot Cannot Offset A Losing Add-On</h3>\n<p>A rebate is calculated on executed lots, so larger total lots do produce a larger rebate. Compare two numbers, though: at an assumed rebate of 3 USD per lot, 1.5 lots return 4.5 USD, while the floating loss in the example above is 2,600 USD. A rebate lowers the real cost of each trade, but it is not a reason to add size, and traders should not open extra orders just to collect more rebate.</p>\n<p>The formula is in the guide to <a href=\"/en/what-is-forex-rebate-how-to-calculate-cashback-per-lot\">what forex rebates are and how to calculate cashback per lot</a>.</p>\n<h2 id=\"do_prop_firms_allow_martingale_and_adding_to_positions\">Do Prop Firms Allow Martingale And Adding To Positions?</h2>\n<figure><img src=\"/assets/img/posts/media/2026/11/do-prop-firms-allow-martingale-and-adding-to-positions.webp\" alt=\"Do prop firms allow martingale and adding to positions: daily loss, lot limits and EA martingale rules vary by firm\" width=\"1920\" height=\"1080\" loading=\"lazy\" decoding=\"async\"><figcaption>Do Prop Firms Allow Martingale And Adding To Positions?</figcaption></figure>\n<p><strong>Whether a prop firm allows martingale or added orders</strong> depends on the rules of each firm and each program, so there is no single answer. Many firms do not ban opening several same-direction orders, yet they apply limits that make averaging down hard to survive.</p>\n<p>Traders should check these terms in the firm's official documents before adding:</p>\n<ul><li><strong>Daily loss:</strong> the maximum loss in one day. According to <a href=\"https://ftmo.oanda.com/blog/watch-out-for-open-losses/\">FTMO's article on open losses</a>, open trades can count toward this limit, so traders need to read how their chosen firm calculates it.</li><li><strong>Maximum drawdown:</strong> the largest fall allowed from the starting balance or equity.</li><li><strong>Lot or order limits:</strong> some programs cap volume open at one time.</li><li><strong>EA and martingale rules:</strong> some firms may restrict lot-multiplying, grid or no-stop-loss strategies.</li><li><strong>Consistency rule:</strong> a rule that asks for evenly spread profits and rarely suits piling volume into a few large trades.</li></ul>\n<p>If a firm counts floating losses toward the daily limit, a run of averaging down can hit the limit before price has time to recover. EA rules at several firms are summarised in the guide to <a href=\"/en/prop-firm-ea-trading-rules\">prop firm EA trading rules</a>, and there is a separate guide to the <a href=\"/en/prop-firm-consistency-rule-guide\">consistency rule in prop trading</a>.</p>\n<p><strong>Prop firm rules can change, so check the official FAQ of the firm before buying a challenge.</strong></p>\n<h2 id=\"safety_rules_if_you_still_want_to_add_to_a_position\">Safety Rules If You Still Want To Add To A Position</h2>\n<p>Traders can still use added orders as long as the risk of the whole group is calculated before the first order is opened. Four rules help:</p>\n<ol><li><strong>Size the risk for the group:</strong> the total loss at the shared stop should not exceed the planned risk for one trade, commonly 1% of the account.</li><li><strong>Reduce size step by step:</strong> each added order is smaller than the last, never doubled.</li><li><strong>Add only in profit:</strong> prefer pyramiding after the stop has moved above the average entry.</li><li><strong>Cap orders and total lots:</strong> decide both limits in advance, not during the trade.</li></ol>\n<p>Traders should avoid averaging down with no shared stop, with margin level already low, or just before major news. In those moments price can run a long way in one direction, and each extra order only makes the position heavier.</p>\n<h2 id=\"frequently_asked_questions_faq_about_adding_to_positions\">Frequently Asked Questions (FAQ) About Adding To Positions</h2>\n<div data-block=\"faq\"><details open><summary><h3 id=\"what_is_pyramiding_in_forex\">What Is Pyramiding In Forex?</h3>\n</summary><div data-role=\"answer\"><p><strong>Pyramiding in forex</strong> is adding orders in the same direction while an earlier position is already in profit. The wider habit of adding to a position also includes averaging down, which adds in loss. Either way, total lots rise and the average entry changes, so traders should calculate the risk of the whole group before adding, not just the latest order.</p>\n</div>\n</details>\n<details><summary><h3 id=\"what_is_the_difference_between_pyramiding_and_averaging_down\">What Is The Difference Between Pyramiding And Averaging Down?</h3>\n</summary><div data-role=\"answer\"><p>They differ in timing and in the direction of risk. <strong>Pyramiding</strong> adds after price confirms the idea and lets the trader move the stop to lock profit. <strong>Averaging down</strong> adds while price is moving against the trade, so the position grows exactly when the view may be wrong. It therefore needs far tighter limits.</p>\n</div>\n</details>\n<details><summary><h3 id=\"is_the_martingale_strategy_a_form_of_adding_orders\">Is The Martingale Strategy A Form Of Adding Orders?</h3>\n</summary><div data-role=\"answer\"><p>Yes, martingale is averaging down with a rule that doubles the lot after each loss. The <strong>martingale strategy</strong> only works if capital and broker limits allow a losing streak to continue indefinitely, which does not happen in practice. Some prop firms also restrict it, so read their rules first.</p>\n</div>\n</details>\n<details><summary><h3 id=\"do_prop_firms_allow_adding_to_positions\">Do Prop Firms Allow Adding To Positions?</h3>\n</summary><div data-role=\"answer\"><p>It depends on the firm and the program. Many allow several same-direction orders but limit daily loss and drawdown, and some restrict martingale or grid methods. Traders should read the official FAQ at the time of purchase because rules can change. At firms that count floating loss toward the daily limit, such as FTMO, averaging down can break the rules before price recovers.</p>\n</div>\n</details>\n</div>\n<h2 id=\"conclusion_adding_orders_multiplies_risk_at_the_same_time_as_volume\">Conclusion: Adding Orders Multiplies Risk At The Same Time As Volume</h2>\n<p><strong>Pyramiding in forex</strong> and averaging down share one effect: extra same-direction orders raise total lots, which raises profit, loss, margin and cost together. Traders need to look at three things at once: the average entry price, the margin left and the shared stop of the whole group.</p>\n<p>Pyramiding can be a reasonable tool when the stop moves up with it. Averaging down and martingale belong in a plan only when maximum risk has already been calculated in numbers. A per-lot rebate does not cover a losing add-on, so it should not be a reason to increase size.</p>\n<p>To build the foundation first, start with the guide to <a href=\"/en/forex-money-management-1-percent-rule-lot-size\">forex money management and lot size</a>, then compare broker conditions on the <a href=\"/en/so-sanh-hoan-phi-cac-san\">rebate comparison page</a>. BackComTrader is an independent introducing broker (IB/affiliate) of the brokers it lists; rebates are paid from the commission the broker pays BackComTrader, as explained in the <a href=\"/en/risk-disclaimer\">risk disclaimer</a>.</p>\n<blockquote><p><strong>Disclaimer:</strong> This content is compiled by BackComTrader for information only and is not investment advice, a trading recommendation or legal advice. Trading leveraged CFDs carries a high risk of losing all of your capital. The numerical examples are hypothetical illustrations, and traders must assess their own risk tolerance.</p>\n</blockquote>\n<aside data-block=\"top-brokers\" aria-label=\"Top Trusted Forex Brokers 2026\"><p data-role=\"badge\">★ Recommended</p>\n<p data-role=\"title\">Top Trusted Forex Brokers 2026</p>\n<ul><li><a href=\"https://go.backcom.io/exness\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/01/exness.webp\" alt=\"Exness\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Exness</strong><span data-role=\"rating\">4.9</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://go.backcom.io/xm\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/12/xm.webp\" alt=\"XM\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>XM</strong><span data-role=\"rating\">4.8</span><span data-role=\"label\">90% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://go.backcom.io/hfm\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/05/hfm.webp\" alt=\"HFM\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>HFM</strong><span data-role=\"rating\">4.7</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://go.backcom.io/vantage\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/03/idQAXq_VIl_logos.webp\" alt=\"Vantage\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Vantage</strong><span data-role=\"rating\">4.6</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://ic.com/?camp=95095\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/08/ICMarkets.webp\" alt=\"IC Markets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>IC Markets</strong><span data-role=\"rating\">4.6</span><span data-role=\"label\">$4 / lot Rebate</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://vtm.pro/la5-com/vi/0kpZyuRX\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/04/vtmarkets.webp\" alt=\"VTMarkets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>VTMarkets</strong><span data-role=\"rating\">4.5</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://go.backcom.io/ecmarkets\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/04/ec-markets.webp\" alt=\"ECMarkets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>ECMarkets</strong><span data-role=\"rating\">4.4</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://ultgo.com/la-com/ENGLISH/BX0KiiF3\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/12/ultima.webp\" alt=\"Ultima\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Ultima</strong><span data-role=\"rating\">4.4</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li></ul>\n</aside>",
+ "faq": [
+  {
+   "q": "What Is Pyramiding In Forex?",
+   "a": "Pyramiding in forex is adding orders in the same direction while an earlier position is already in profit. The wider habit of adding to a position also includes averaging down, which adds in loss. Either way, total lots rise and the average entry changes, so traders should calculate the risk of the whole group before adding, not just the latest order."
+  },
+  {
+   "q": "What Is The Difference Between Pyramiding And Averaging Down?",
+   "a": "They differ in timing and in the direction of risk. Pyramiding adds after price confirms the idea and lets the trader move the stop to lock profit. Averaging down adds while price is moving against the trade, so the position grows exactly when the view may be wrong. It therefore needs far tighter limits."
+  },
+  {
+   "q": "Is The Martingale Strategy A Form Of Adding Orders?",
+   "a": "Yes, martingale is averaging down with a rule that doubles the lot after each loss. The martingale strategy only works if capital and broker limits allow a losing streak to continue indefinitely, which does not happen in practice. Some prop firms also restrict it, so read their rules first."
+  },
+  {
+   "q": "Do Prop Firms Allow Adding To Positions?",
+   "a": "It depends on the firm and the program. Many allow several same-direction orders but limit daily loss and drawdown, and some restrict martingale or grid methods. Traders should read the official FAQ at the time of purchase because rules can change. At firms that count floating loss toward the daily limit, such as FTMO, averaging down can break the rules before price recovers."
+  }
+ ],
+ "related": [
+  "swing-trading-forex-holding-costs",
+  "hedging-in-forex-locked-trade-cost",
+  "what-is-scalping-strategies"
+ ],
+ "alternates": {
+  "vi": "/vi/nhoi-lenh-la-gi-duong-am",
+  "en": "/en/pyramiding-in-forex-vs-averaging-down"
+ },
+ "blocks": [
+  "faq",
+  "table",
+  "top-brokers"
+ ],
+ "source": "https://backcom.io/en/pyramiding-in-forex-vs-averaging-down",
+ "listReadingMinutes": 12,
+ "images": [
+  "/assets/img/posts/media/2026/11/pyramiding-versus-averaging-down.webp",
+  "/assets/img/posts/media/2026/11/average-entry-price-margin-and-maximum-loss.webp",
+  "/assets/img/posts/media/2026/11/the-real-cost-of-adding-orders.webp",
+  "/assets/img/posts/media/2026/11/do-prop-firms-allow-martingale-and-adding-to-positions.webp",
+  "/assets/img/posts/uploads/2026/01/exness.webp",
+  "/assets/img/posts/uploads/2025/12/xm.webp",
+  "/assets/img/posts/uploads/2025/05/hfm.webp",
+  "/assets/img/posts/uploads/2026/03/idQAXq_VIl_logos.webp",
+  "/assets/img/posts/uploads/2026/08/ICMarkets.webp",
+  "/assets/img/posts/uploads/2026/04/vtmarkets.webp",
+  "/assets/img/posts/uploads/2026/04/ec-markets.webp",
+  "/assets/img/posts/uploads/2025/12/ultima.webp"
+ ]
+}

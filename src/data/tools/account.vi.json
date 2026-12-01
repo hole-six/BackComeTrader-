@@ -1,0 +1,183 @@
+{
+ "seo": {
+  "title": "Kiểm Tra Tài Khoản Exness, XM, Vantage, HFM Đã Về BackComTrader",
+  "description": "Nhập email, UID hoặc số tài khoản để kiểm tra miễn phí tài khoản Exness, XM, Vantage, HFM và sàn crypto đã nằm dưới mã đối tác BackComTrader chưa.",
+  "h1": "Kiểm Tra Tài Khoản Đã Về BackComTrader Chưa",
+  "lead": "Nhập email, UID hoặc số tài khoản sàn để biết ngay tài khoản của bạn đã nằm dưới mã đối tác BackComTrader chưa — trước khi giao dịch hay nhắn hỗ trợ.",
+  "badge": "Miễn phí · Không cần tài khoản",
+  "menuLabel": "Kiểm Tra Tài Khoản",
+  "menuDesc": "Tài khoản sàn đã về BackComTrader chưa?"
+ },
+ "form": {
+  "forex": "Forex",
+  "crypto": "Crypto",
+  "pickBroker": "Chọn sàn bạn đã đăng ký",
+  "legendAuto": "Kiểm tự động, có kết quả ngay",
+  "legendManual": "Sàn chưa có kết nối — hỗ trợ kiểm tay",
+  "tagAuto": "Tự động",
+  "tagManual": "Kiểm tay",
+  "viCryptoNote": "Bản tiếng Việt chỉ kiểm tra tài khoản, không kèm link hay mã đăng ký sàn crypto.",
+  "labelEmail": "Email tài khoản {broker}",
+  "labelXm": "Số tài khoản MT4/MT5 XM",
+  "labelHfm": "Wallet ID hoặc số tài khoản HFM",
+  "labelUid": "UID {broker}",
+  "labelManual": "Email hoặc số tài khoản {broker}",
+  "hintExness": "Dùng đúng email đăng nhập khu vực cá nhân Exness.",
+  "hintVantage": "Dùng đúng email đăng nhập khu vực cá nhân Vantage.",
+  "hintXm": "XM không cho tra bằng email — dùng số tài khoản giao dịch.",
+  "hintHfm": "Wallet ID nằm ở mục Ví trong khu vực cá nhân HFM.",
+  "hintUid": "Mở app {broker}, bấm ảnh đại diện — UID là dãy số dưới tên hiển thị. Dùng UID tài khoản chính, không dùng tài khoản phụ.",
+  "hintManual": "{broker} chưa có kết nối tự động — gửi thông tin, đội hỗ trợ kiểm tay giúp bạn.",
+  "phEmail": "email@vidu.com",
+  "phAccount": "Ví dụ: 310452852",
+  "phUid": "Ví dụ: 48291037",
+  "where": "Tìm ở đâu?",
+  "captcha": "Xác minh bạn là người thật",
+  "submit": "Kiểm Tra Ngay",
+  "submitManual": "Nhắn Hỗ Trợ Kiểm",
+  "checking": "Đang kiểm…",
+  "privacy": "Không bao giờ hỏi mật khẩu · không hiện họ tên hay số dư",
+  "remaining": "Còn {n}/{max} lượt trong 24 giờ"
+ },
+ "errors": {
+  "invalidEmail": "Email chưa đúng định dạng, ví dụ ten@gmail.com.",
+  "invalidAccount": "Số tài khoản chỉ gồm chữ số (5–12 số).",
+  "invalidWallet": "Wallet ID hoặc số tài khoản chỉ gồm chữ số (4–12 số).",
+  "invalidUid": "UID chỉ gồm chữ số (4–20 số).",
+  "captcha": "Chưa xác minh được bạn là người thật. Bấm Kiểm Tra Ngay lần nữa.",
+  "network": "Chưa kết nối được, vui lòng thử lại sau ít giây.",
+  "generic": "Có lỗi khi kiểm tra, vui lòng thử lại."
+ },
+ "result": {
+  "eyebrow": {
+   "da-ve": "Đã khớp",
+   "chua-ve": "Chưa khớp",
+   "dong-bo": "Đang kiểm",
+   "chua-kiem": "Chưa có kết luận",
+   "het-luot": "Tạm dừng"
+  },
+  "title": {
+   "da-ve": "Đã Về BackComTrader",
+   "chua-ve": "Chưa Về BackComTrader",
+   "dong-bo": "Đang Đồng Bộ Với {broker}",
+   "chua-kiem": "Chưa Kiểm Tự Động Được",
+   "het-luot": "Đã Hết Lượt Kiểm"
+  },
+  "text": {
+   "da-ve": "Tài khoản {broker} này đang nằm dưới mã đối tác BackComTrader nên đủ điều kiện nhận hoàn phí. Mở BackComTrader App để theo dõi hoàn phí theo ngày và rút về ví.",
+   "chua-ve": "Tài khoản này chưa nằm dưới mã đối tác BackComTrader nên chưa được hoàn phí.",
+   "dong-bo": "Email chưa có trong danh sách khách mới nhất, trang đang hỏi lại {broker} — thường mất 1 đến 5 phút. Cứ để trang mở, kết quả tự hiện.",
+   "chua-kiem": "{broker} chưa có kết nối tự động, hoặc sàn đang không phản hồi. Trang không kết luận “chưa về” khi chưa có dữ liệu — nhắn hỗ trợ, đội ngũ kiểm tay giúp bạn.",
+   "het-luot": "Mỗi thiết bị kiểm được {max} lần trong 24 giờ, để không ai dò được thông tin tài khoản của người khác. Thử lại sau {wait}, hoặc nhắn hỗ trợ."
+  },
+  "textLeftIb": "Tài khoản này từng nằm dưới BackComTrader nhưng đã chuyển sang đối tác khác, nên hiện chưa được hoàn phí.",
+  "textBusy": "Trang đang nhận nhiều lượt kiểm {broker} cùng lúc. Thử lại sau vài phút, hoặc nhắn hỗ trợ.",
+  "labelBroker": "Sàn",
+  "labelEmail": "Email",
+  "labelAccount": "Số tài khoản",
+  "labelWallet": "Wallet ID",
+  "labelUid": "UID",
+  "labelInfo": "Thông tin",
+  "labelSource": "Nguồn",
+  "labelCheckedAt": "Lúc kiểm",
+  "sourceLive": "Dữ liệu trực tiếp từ {broker}",
+  "sourceManual": "Đội hỗ trợ kiểm tay",
+  "sourceChecking": "Đang hỏi {broker}",
+  "guideTitle": "Cách Đưa Tài Khoản Về BackComTrader",
+  "waysExness": [
+   {
+    "title": "Mở tài khoản mới",
+    "text": "đăng ký Exness bằng email khác qua link BackComTrader, giấy tờ cũ vẫn dùng được."
+   },
+   {
+    "title": "Đổi đối tác",
+    "text": "nhắn “Đổi đối tác” trong Live Chat của Exness, dán link đối tác BackComTrader, chờ 24–48 giờ."
+   }
+  ],
+  "waysForex": [
+   {
+    "title": "Đổi đối tác",
+    "text": "làm theo hướng dẫn đổi đối tác của {broker} ở trang sàn trên BackComTrader."
+   },
+   {
+    "title": "Hỏi hỗ trợ",
+    "text": "nếu {broker} không cho đổi, nhắn hỗ trợ trước khi mở tài khoản mới."
+   }
+  ],
+  "waysCrypto": [
+   {
+    "title": "Hỏi hỗ trợ trước",
+    "text": "đội ngũ kiểm tài khoản {broker} và chỉ cách phù hợp với bạn."
+   }
+  ],
+  "delayTip": "Vừa đăng ký trong vài giờ qua? Dữ liệu sàn có thể về chậm, thử lại sau 30 phút.",
+  "syncProgress": "Đã chờ {s} giây · tự hỏi lại mỗi 10 giây · tối đa 6 phút",
+  "cta": {
+   "trackApp": "Theo Dõi Trên BackComTrader App",
+   "login": "Đăng Nhập",
+   "register": "Đăng Ký {broker} Qua BackComTrader",
+   "guide": "Xem Hướng Dẫn Đổi Đối Tác",
+   "support": "Nhắn Hỗ Trợ",
+   "stop": "Dừng Kiểm Tra",
+   "another": "Kiểm Tài Khoản Khác",
+   "openApp": "Mở BackComTrader App"
+  }
+ },
+ "howTo": {
+  "h2": "Tìm Email, UID Hoặc Số Tài Khoản Ở Đâu",
+  "items": [
+   {
+    "broker": "Exness",
+    "what": "Email",
+    "where": "Đúng email bạn dùng để đăng nhập khu vực cá nhân Exness."
+   },
+   {
+    "broker": "XM",
+    "what": "Số tài khoản MT4/MT5",
+    "where": "Có trong email chào mừng của XM và ở đầu trang Tổng Quan Tài Khoản."
+   },
+   {
+    "broker": "Vantage",
+    "what": "Email",
+    "where": "Đúng email bạn dùng để đăng nhập khu vực cá nhân Vantage."
+   },
+   {
+    "broker": "HFM",
+    "what": "Wallet ID hoặc số tài khoản",
+    "where": "Wallet ID ở mục Ví trong khu vực cá nhân; số tài khoản ở danh sách tài khoản giao dịch."
+   },
+   {
+    "broker": "Sàn crypto",
+    "what": "UID",
+    "where": "Mở app sàn, bấm ảnh đại diện góc trên — UID là dãy số dưới tên hiển thị."
+   }
+  ]
+ },
+ "faq": {
+  "h2": "Câu Hỏi Thường Gặp",
+  "items": [
+   {
+    "q": "Kiểm tra có mất phí hay cần tạo tài khoản không?",
+    "a": "Không. Trang miễn phí và không cần đăng nhập. Mỗi thiết bị kiểm được 5 lần trong 24 giờ."
+   },
+   {
+    "q": "Vì sao kết quả là Chưa Về dù tôi đăng ký qua link BackComTrader?",
+    "a": "Thường do tài khoản mở trước khi dùng link, đăng ký bằng email khác, hoặc sàn chưa cập nhật — Exness và Vantage có thể chậm vài giờ. Thử lại sau, hoặc làm theo cách đưa tài khoản về ở phần kết quả."
+   },
+   {
+    "q": "Trang có lấy thông tin gì của tôi không?",
+    "a": "Trang chỉ dùng email, UID hoặc số tài khoản để hỏi sàn rồi trả kết quả khớp hay chưa. Không hỏi mật khẩu, không hiện họ tên hay số dư."
+   },
+   {
+    "q": "Tài khoản đã về BackComTrader thì nhận hoàn phí ở đâu?",
+    "a": "Tạo tài khoản BackComTrader App, gắn tài khoản sàn để xem hoàn phí theo ngày và rút về ví."
+   }
+  ]
+ },
+ "appCta": {
+  "h2": "Theo Dõi Hoàn Phí Mỗi Ngày Trên BackComTrader App",
+  "text": "Tài khoản đã về BackComTrader? Gắn vào App để xem hoàn phí theo sàn, theo ngày và rút về ví. Hoàn toàn miễn phí, không phí ẩn.",
+  "register": "Tạo Tài Khoản BackComTrader App",
+  "login": "Đăng Nhập"
+ }
+}

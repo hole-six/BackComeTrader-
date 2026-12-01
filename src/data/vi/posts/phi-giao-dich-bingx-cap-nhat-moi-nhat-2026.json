@@ -1,0 +1,126 @@
+{
+ "slug": "phi-giao-dich-bingx-cap-nhat-moi-nhat-2026",
+ "lang": "vi",
+ "url": "/vi/phi-giao-dich-bingx-cap-nhat-moi-nhat-2026",
+ "title": "Phí Giao Dịch BingX Mới Nhất: Những Gì Bạn Cần Biết Trước Khi Giao Dịch Tại BingX",
+ "seoTitle": "Phí Giao Dịch BingX 2026: Spot, Futures Và Các Cấp VIP",
+ "description": "Biểu phí giao dịch BingX cập nhật tháng 11/2026: maker/taker Spot và Futures theo cấp VIP, phí hợp đồng Standard, công thức tính phí kèm ví dụ và mẹo giảm phí.",
+ "excerpt": "Phí giao dịch BingX là các khoản phí mà sàn giao dịch BingX thu từ người dùng khi…",
+ "category": "danh-gia-san",
+ "categoryName": "Đánh Giá Sàn",
+ "categories": [
+  "danh-gia-san"
+ ],
+ "tags": [
+  "Crypto"
+ ],
+ "author": "bermouth",
+ "reviewer": "",
+ "published": "2025-12-24",
+ "updated": "2025-12-25",
+ "publishedAt": "2025-12-24T15:46:03+00:00",
+ "updatedAt": "2025-12-25T11:10:12+00:00",
+ "readingMinutes": 5,
+ "cover": "/assets/img/posts/media/2026/11/phi-giao-dich-bingx-cap-nhat-moi-nhat-2026-thumbnail.webp",
+ "coverAlt": "Phí giao dịch BingX 2026: lưới bình đong thủy tinh, một ống đong chứa chất lỏng xanh chanh phát sáng, ẩn dụ đong mức phí theo cấp tài khoản",
+ "coverCard": "/assets/img/posts/media/2026/11/phi-giao-dich-bingx-cap-nhat-moi-nhat-2026-thumbnail-card.webp",
+ "summaryLabel": "Tóm tắt",
+ "summary": "Phí giao dịch BingX là các khoản phí mà sàn giao dịch BingX thu từ người dùng khi thực hiện các hoạt động mua hoặc bán, giao dịch tiền điện tử trên nền tảng (như spot hoặc derivatives). Cơ cấu phí được thiết kế minh bạch, cạnh tranh, theo mô hình maker/taker và có thể giảm dựa trên cấp độ người dùng, nhằm hỗ trợ chi phí vận hành và khuyến khích thanh khoản. Nạp tiền thường miễn phí, trong khi rút tiền có phí mạng riêng.",
+ "toc": [
+  {
+   "id": "phi_giao_dich_bingx_la_gi",
+   "text": "Phí giao dịch BingX là gì?",
+   "level": 2
+  },
+  {
+   "id": "lenh_maker_va_taker_la_gi",
+   "text": "Lệnh maker và taker là gì?",
+   "level": 2
+  },
+  {
+   "id": "bieu_phi_giao_dich_bingx_spot",
+   "text": "Biểu phí giao dịch BingX Spot",
+   "level": 2
+  },
+  {
+   "id": "bieu_phi_giao_dich_bingx_futures",
+   "text": "Biểu phí giao dịch BingX Futures",
+   "level": 2
+  },
+  {
+   "id": "cach_tinh_phi_giao_dich_bingx",
+   "text": "Cách Tính Phí Giao Dịch BingX",
+   "level": 2
+  },
+  {
+   "id": "cau_hoi_thuong_gap_ve_phi_giao_dich_bingx",
+   "text": "Câu Hỏi Thường Gặp Về Phí Giao Dịch BingX",
+   "level": 2
+  },
+  {
+   "id": "nap_tien_vao_bingx_co_mat_phi_khong",
+   "text": "Nạp Tiền Vào BingX Có Mất Phí Không?",
+   "level": 3
+  },
+  {
+   "id": "futures_vinh_vien_va_futures_tieu_chuan_khac_nhau_the_nao_ve_phi",
+   "text": "Futures Vĩnh Viễn Và Futures Tiêu Chuẩn Khác Nhau Thế Nào Về Phí?",
+   "level": 3
+  },
+  {
+   "id": "lam_sao_biet_minh_dang_o_cap_vip_nao",
+   "text": "Làm Sao Biết Mình Đang Ở Cấp VIP Nào?",
+   "level": 3
+  },
+  {
+   "id": "tong_ket",
+   "text": "Tổng kết",
+   "level": 2
+  }
+ ],
+ "html": "<p style=\"line-height:2\">Trong thị trường tiền điện tử đầy biến động, hiểu rõ phí giao dịch giúp bạn tính đúng chi phí của mỗi lệnh trước khi vào lệnh. BingX là sàn giao dịch tiền mã hóa có Spot, Futures vĩnh viễn (Perpetual) và Futures tiêu chuẩn (Standard), tính phí theo mô hình maker/taker và giảm dần theo cấp VIP.</p>\n<p style=\"padding-top:20px;line-height:2\">Bài viết này từ <strong>BackComTrader</strong> tổng hợp phí giao dịch BingX (cập nhật tháng 11/2026): biểu phí Spot, Futures, công thức tính phí kèm ví dụ và những câu hỏi thường gặp trước khi bắt đầu giao dịch trên sàn này.</p>\n<h2 id=\"phi_giao_dich_bingx_la_gi\">Phí Giao Dịch BingX Là Gì?</h2>\n<p style=\"line-height:2\"><strong>Phí giao dịch BingX</strong> là các khoản phí mà sàn giao dịch BingX thu từ người dùng khi thực hiện các hoạt động mua hoặc bán, giao dịch tiền điện tử trên nền tảng (như spot hoặc derivatives). Cơ cấu phí theo mô hình maker/taker và giảm dần theo cấp VIP của người dùng. Nạp tiền mã hóa vào BingX không mất phí, còn rút tiền chịu phí theo từng mạng blockchain (hiện ở cửa sổ rút trước khi xác nhận).</p>\n<h2 id=\"lenh_maker_va_taker_la_gi\">Lệnh Maker Và Taker Là Gì?</h2>\n<p style=\"line-height:2\"><strong>Lệnh Maker</strong> và <strong>lệnh Taker</strong> là hai loại lệnh giao dịch cơ bản trên các sàn tiền điện tử (như BingX, OKX, Bybit&#8230;), được phân biệt dựa trên cách chúng ảnh hưởng đến sổ lệnh (order book).</p>\n<ul><li style=\"line-height:2\"><strong>Maker (Người tạo thanh khoản)</strong>: Là lệnh <strong>đặt limit</strong> (lệnh giới hạn) mà giá bạn đặt <strong>không khớp ngay lập tức</strong> với các lệnh đang có trên sàn. <ul><li>Lệnh này được đưa vào sổ lệnh và chờ người khác khớp.</li><li>Maker <strong>tăng thanh khoản</strong> cho sàn nên thường được hưởng <strong>phí giao dịch thấp hơn</strong>.</li></ul>\n</li><li style=\"line-height:2\"><strong>Taker (Người lấy thanh khoản)</strong>: Là lệnh khớp <strong>ngay lập tức</strong> với các lệnh limit đang có trên sổ lệnh, ví dụ: <ul><li>Đặt lệnh market (lệnh thị trường).</li><li>Đặt lệnh limit nhưng giá chạm ngay vào lệnh đối ứng. → Taker <strong>giảm thanh khoản</strong> tạm thời nên thường phải trả <strong>phí giao dịch cao hơn</strong> Maker.</li></ul>\n</li></ul>\n<h2 id=\"bieu_phi_giao_dich_bingx_spot\">Biểu Phí Giao Dịch BingX Spot</h2>\n<p style=\"line-height:2\"><strong>Phí giao dịch BingX Spot</strong> là khoản phí áp dụng khi mua bán tiền điện tử giao ngay, được tính theo mô hình maker/taker nhằm khuyến khích thanh khoản.</p>\n<p style=\"padding-top:20px;line-height:2\">Mức Non-VIP là <strong>0,1% cho cả maker và taker</strong> (cập nhật tháng 11/2026 theo trang hướng dẫn phí của BingX); các cấp VIP giảm dần như bảng sau:</p>\n<figure style=\"padding-top:10px;line-height:1.5\"><div data-block=\"table\"><table><thead><tr><th>Cấp độ</th><th>Taker</th><th>Maker</th></tr></thead><tbody><tr><td>Non-VIP</td><td>0.100%</td><td>0.100%</td></tr><tr><td>VIP 1</td><td>0.060%</td><td>0.035%</td></tr><tr><td>VIP 2</td><td>0.050%</td><td>0.020%</td></tr><tr><td>VIP 3</td><td>0.045%</td><td>0.015%</td></tr><tr><td>VIP 4</td><td>0.0375%</td><td>0.0125%</td></tr><tr><td>VIP 5</td><td>0.0325%</td><td>0.010%</td></tr><tr><td>VIP Tối cao</td><td>0.020%</td><td>0.005%</td></tr></tbody></table>\n</div>\n</figure>\n<p style=\"padding-top:20px;line-height:2\">Người dùng VIP được hưởng mức phí thấp và nhiều đặc quyền hơn.<a href=\"https://bingx.com/vi-vn/vip/introduction\" target=\"_blank\" rel=\"noopener\"><strong>Tìm hiểu về lợi ích BingX VIP</strong></a></p>\n<h2 id=\"bieu_phi_giao_dich_bingx_futures\">Biểu Phí Giao Dịch BingX Futures</h2>\n<p style=\"line-height:2\"><strong>Phí giao dịch BingX Futures</strong> là khoản phí áp dụng khi mở/đóng vị thế hợp đồng tương lai, được tính theo mô hình maker/taker và giảm dần theo cấp VIP dựa trên khối lượng giao dịch hoặc tài sản nắm giữ.</p>\n<p style=\"padding-top:20px;line-height:2\">BingX có hai loại hợp đồng futures: Hợp đồng vĩnh viễn (Perpetual) không có ngày hết hạn, và Hợp đồng tiêu chuẩn (Standard Futures) – dòng sản phẩm đơn giản hóa BingX dành cho người mới, tính phí theo cách riêng.</p>\n<p style=\"font-size:18px;line-height:2\"><strong>Biểu phí đối với hợp đồng vĩnh viễn (Perpetual)</strong></p>\n<p style=\"line-height:2\">Mức Non-VIP của hợp đồng vĩnh viễn là <strong>0,02% maker và 0,05% taker</strong> (cập nhật tháng 11/2026); các cấp VIP giảm dần như bảng sau:</p>\n<figure style=\"padding-top:10px;line-height:1.5\"><div data-block=\"table\"><table><thead><tr><th>Cấp độ</th><th>Taker</th><th>Maker</th></tr></thead><tbody><tr><td>Non-VIP</td><td>0.050%</td><td>0.020%</td></tr><tr><td>VIP 1</td><td>0.040%</td><td>0.014%</td></tr><tr><td>VIP 2</td><td>0.0375%</td><td>0.012%</td></tr><tr><td>VIP 3</td><td>0.035%</td><td>0.010%</td></tr><tr><td>VIP 4</td><td>0.0315%</td><td>0.008%</td></tr><tr><td>VIP 5</td><td>0.030%</td><td>0.006%</td></tr><tr><td>VIP Tối cao</td><td>0.028%</td><td>0.000%</td></tr></tbody></table>\n</div>\n</figure>\n<p style=\"padding-top:20px;font-size:18px;line-height:2\"><strong>Biểu phí đối với hợp đồng tiêu chuẩn (Standard)</strong></p>\n<p style=\"line-height:2\">Futures tiêu chuẩn thu một mức phí <strong>0,045%</strong>, và phí này <strong>chỉ thu khi đóng vị thế</strong> (mở vị thế không mất phí giao dịch):</p>\n<figure style=\"padding-top:10px;line-height:1.5\"><div data-block=\"table\"><table><thead><tr><th>Cấp độ</th><th>Lệ phí</th></tr></thead><tbody><tr><td>Non-VIP</td><td>0.0450%</td></tr><tr><td>VIP 1</td><td>0.0450%</td></tr><tr><td>VIP 2</td><td>0.0450%</td></tr><tr><td>VIP 3</td><td>0.0450%</td></tr><tr><td>VIP 4</td><td>0.0450%</td></tr><tr><td>VIP 5</td><td>0.0450%</td></tr><tr><td>VIP Tối cao</td><td>0.0450%</td></tr></tbody></table>\n</div>\n</figure>\n<p style=\"padding-top:20px;line-height:2\">Người dùng VIP được hưởng mức phí thấp và nhiều đặc quyền hơn. <a href=\"https://bingx.com/vi-vn/vip/introduction\" target=\"_blank\" rel=\"noopener\"><strong>Tìm hiểu về lợi ích BingX VIP</strong></a></p>\n<h2 id=\"cach_tinh_phi_giao_dich_bingx\">Cách Tính Phí Giao Dịch BingX</h2>\n<p style=\"font-size:18px;line-height:2\"><strong>Đối với BingX Spot</strong></p>\n<p style=\"line-height:2\"><strong>Công thức tính</strong></p>\n<p style=\"padding-top:10px;padding-left:10px;line-height:1.5\">Phí giao dịch BingX Spot = Giá trị lệnh x Tỷ lệ phí</p>\n<p style=\"padding-top:10px;line-height:2\"><strong>Ví dụ người dùng thường:</strong> Ông A đặt mua Bitcoin với số tiền 10.000 USDT bằng Lệnh market (Taker) trên BingX Spot</p>\n<p style=\"padding-top:10px;padding-left:10px;line-height:1.5\">Phí giao dịch của A = 10.000 x 0.1% = 10 USDT</p>\n<p style=\"padding-top:20px;font-size:18px;line-height:2\"><strong>Đối với BingX Futures</strong></p>\n<p style=\"line-height:2\"><strong>Công thức tính</strong></p>\n<p style=\"padding-top:10px;padding-left:10px;line-height:1.5\">Phí giao dịch BingX Futures = Giá trị lệnh x Tỷ lệ phí</p>\n<p style=\"padding-top:10px;padding-left:10px;line-height:1.5\">Giá trị lệnh = Số tiền ký quỹ x Đòn bẩy</p>\n<p style=\"padding-top:10px;line-height:2\"><strong>Ví dụ người dùng thường:</strong> Ông B thực hiện Lệnh market (Taker) để mở một vị thế Long BTCUSDT Vĩnh Viễn với số tiền ký quỹ là 10.000 USDT và đòn bẩy 10x</p>\n<p style=\"padding-top:10px;padding-left:10px;line-height:1.5\">Giá trị lệnh của B = 10.000 x 10 = 100.000 USDT</p>\n<p style=\"padding-top:10px;padding-left:10px;line-height:1.5\">Phí giao dịch của B = 100.000 x 0.05% = 50 USDT (phí mở vị thế; khi đóng, phí tính thêm một lần theo giá trị vị thế lúc đóng)</p>\n<h2 id=\"cau_hoi_thuong_gap_ve_phi_giao_dich_bingx\">Câu Hỏi Thường Gặp Về Phí Giao Dịch BingX</h2>\n<div data-block=\"faq\"><details open><summary><h3 id=\"nap_tien_vao_bingx_co_mat_phi_khong\">Nạp Tiền Vào BingX Có Mất Phí Không?</h3>\n</summary><div data-role=\"answer\"><p style=\"line-height:2\">Không. BingX không thu phí nạp tiền mã hóa. Khi rút, bạn trả phí rút theo mạng blockchain đã chọn; số phí và mức rút tối thiểu hiện ngay trong cửa sổ rút.</p>\n</div>\n</details>\n<details><summary><h3 id=\"futures_vinh_vien_va_futures_tieu_chuan_khac_nhau_the_nao_ve_phi\">Futures Vĩnh Viễn Và Futures Tiêu Chuẩn Khác Nhau Thế Nào Về Phí?</h3>\n</summary><div data-role=\"answer\"><p style=\"line-height:2\">Futures vĩnh viễn thu phí maker/taker ở <strong>cả lúc mở và lúc đóng</strong> vị thế. Futures tiêu chuẩn thu một mức 0,045% <strong>chỉ khi đóng</strong> vị thế. Với vị thế mở rồi đóng bằng lệnh market ở cấp Non-VIP, tổng phí Futures vĩnh viễn là 0,05% × 2 = 0,1% giá trị vị thế, còn Futures tiêu chuẩn là 0,045%.</p>\n</div>\n</details>\n<details><summary><h3 id=\"lam_sao_biet_minh_dang_o_cap_vip_nao\">Làm Sao Biết Mình Đang Ở Cấp VIP Nào?</h3>\n</summary><div data-role=\"answer\"><p style=\"line-height:2\">Đăng nhập BingX và mở trang VIP trong mục tài khoản: trang này hiện cấp hiện tại, khối lượng 30 ngày và điều kiện lên cấp kế tiếp. Ở khung đặt lệnh, mức phí maker/taker đang áp cho bạn cũng được hiển thị.</p>\n</div>\n</details>\n</div>\n<h2 id=\"tong_ket\">Tổng Kết</h2>\n<p style=\"line-height:2\">BingX tính phí theo mô hình maker/taker, mức Non-VIP là 0,1% cho Spot và 0,02% / 0,05% cho Futures vĩnh viễn, giảm dần theo cấp VIP. Dù bạn là nhà đầu tư mới hay trader chuyên nghiệp, nắm rõ mức phí maker/taker và cách tính phí giúp bạn ước lượng đúng chi phí mỗi lệnh và quản lý vốn chặt hơn. </p>\n<p style=\"padding-top:20px;line-height:2\">Trước khi bắt đầu giao dịch trên BingX, hãy kiểm tra thông tin phí mới nhất trực tiếp trên <a href=\"https://bingx.com/vi-vn/support/costs\" target=\"_blank\" rel=\"noopener\"><strong>trang chính thức của sàn</strong></a> để đảm bảo tính chính xác, vì chính sách có thể thay đổi theo thời gian.</p>\n<p style=\"padding-top:20px;line-height:2\">Nếu bạn so sánh thêm sàn khác, xem bài <a href=\"/vi/phi-giao-dich-kucoin-cap-nhat-moi-nhat-2026\">phí giao dịch KuCoin</a> và <a href=\"/vi/phi-giao-dich-mexc-cap-nhat-moi-nhat-2026\">phí giao dịch MEXC</a>. BackComTrader chúc bạn giao dịch an toàn và kiểm soát tốt chi phí.</p>\n<aside data-block=\"top-brokers\" aria-label=\"Top sàn Forex uy tín 2026\"><p data-role=\"badge\">★ Đề xuất</p>\n<p data-role=\"title\">Top sàn Forex uy tín 2026</p>\n<ul><li><a href=\"https://go.backcom.io/exness\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/01/exness.webp\" alt=\"Exness\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Exness</strong><span data-role=\"rating\">4.9</span><span data-role=\"label\">100% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://go.backcom.io/xm\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/12/xm.webp\" alt=\"XM\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>XM</strong><span data-role=\"rating\">4.8</span><span data-role=\"label\">90% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://go.backcom.io/hfm\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/05/hfm.webp\" alt=\"HFM\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>HFM</strong><span data-role=\"rating\">4.7</span><span data-role=\"label\">100% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://go.backcom.io/vantage\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/03/idQAXq_VIl_logos.webp\" alt=\"Vantage\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Vantage</strong><span data-role=\"rating\">4.6</span><span data-role=\"label\">100% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://ic.com/?camp=95095\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/08/ICMarkets.webp\" alt=\"IC Markets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>IC Markets</strong><span data-role=\"rating\">4.6</span><span data-role=\"label\">Hoàn phí $4 / lot</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://vtm.pro/la5-com/vi/0kpZyuRX\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/04/vtmarkets.webp\" alt=\"VTMarkets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>VTMarkets</strong><span data-role=\"rating\">4.5</span><span data-role=\"label\">100% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://go.backcom.io/ecmarkets\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/04/ec-markets.webp\" alt=\"ECMarkets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>ECMarkets</strong><span data-role=\"rating\">4.4</span><span data-role=\"label\">100% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://ultgo.com/la-com/ENGLISH/BX0KiiF3\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/12/ultima.webp\" alt=\"Ultima\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Ultima</strong><span data-role=\"rating\">4.4</span><span data-role=\"label\">100% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li></ul>\n</aside>",
+ "faq": [
+  {
+   "q": "Nạp Tiền Vào BingX Có Mất Phí Không?",
+   "a": "Không. BingX không thu phí nạp tiền mã hóa. Khi rút, bạn trả phí rút theo mạng blockchain đã chọn; số phí và mức rút tối thiểu hiện ngay trong cửa sổ rút."
+  },
+  {
+   "q": "Futures Vĩnh Viễn Và Futures Tiêu Chuẩn Khác Nhau Thế Nào Về Phí?",
+   "a": "Futures vĩnh viễn thu phí maker/taker ở cả lúc mở và lúc đóng vị thế. Futures tiêu chuẩn thu một mức 0,045% chỉ khi đóng vị thế. Với vị thế mở rồi đóng bằng lệnh market ở cấp Non-VIP, tổng phí Futures vĩnh viễn là 0,05% × 2 = 0,1% giá trị vị thế, còn Futures tiêu chuẩn là 0,045%."
+  },
+  {
+   "q": "Làm Sao Biết Mình Đang Ở Cấp VIP Nào?",
+   "a": "Đăng nhập BingX và mở trang VIP trong mục tài khoản: trang này hiện cấp hiện tại, khối lượng 30 ngày và điều kiện lên cấp kế tiếp. Ở khung đặt lệnh, mức phí maker/taker đang áp cho bạn cũng được hiển thị."
+  }
+ ],
+ "related": [
+  "vao-cac-san-bang-1-1-1-1",
+  "cai-mt5-tren-vps",
+  "vps-forex-la-gi-cach-dung-vps-mt5"
+ ],
+ "alternates": {
+  "vi": "/vi/phi-giao-dich-bingx-cap-nhat-moi-nhat-2026",
+  "en": "/en/bingx-trading-fees-compared"
+ },
+ "blocks": [
+  "faq",
+  "table",
+  "top-brokers"
+ ],
+ "source": "https://backcom.io/vi/phi-giao-dich-bingx-cap-nhat-moi-nhat-2026",
+ "listReadingMinutes": 6,
+ "images": [
+  "/assets/img/posts/uploads/2026/01/exness.webp",
+  "/assets/img/posts/uploads/2025/12/xm.webp",
+  "/assets/img/posts/uploads/2025/05/hfm.webp",
+  "/assets/img/posts/uploads/2026/03/idQAXq_VIl_logos.webp",
+  "/assets/img/posts/uploads/2026/08/ICMarkets.webp",
+  "/assets/img/posts/uploads/2026/04/vtmarkets.webp",
+  "/assets/img/posts/uploads/2026/04/ec-markets.webp",
+  "/assets/img/posts/uploads/2025/12/ultima.webp"
+ ],
+ "rating": {
+  "score": 5,
+  "count": 2
+ }
+}

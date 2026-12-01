@@ -1,0 +1,276 @@
+{
+ "slug": "chuyen-ib-doi-tac-vantage-nhan-hoan-phi-giao-dich",
+ "lang": "vi",
+ "url": "/vi/chuyen-ib-doi-tac-vantage-nhan-hoan-phi-giao-dich",
+ "title": "Hướng Dẫn Chuyển IB/Đối Tác Vantage Để Nhận Hoàn Phí Giao Dịch",
+ "seoTitle": "Chuyển IB/Đối Tác Vantage Để Nhận Hoàn Phí Giao Dịch",
+ "description": "Cách gửi yêu cầu chuyển IB/đối tác Vantage khi tài khoản chưa liên kết hoàn phí: điều kiện, mẫu email và thời gian được xử lý.",
+ "excerpt": "Nếu đã có tài khoản Vantage nhưng tài khoản chưa liên kết với đối tác có chính sách…",
+ "category": "hoan-phi",
+ "categoryName": "Hoàn Phí & Ưu Đãi",
+ "categories": [
+  "hoan-phi",
+  "forex",
+  "vantage"
+ ],
+ "tags": [
+  "Forex",
+  "Vantage"
+ ],
+ "author": "mrdat",
+ "reviewer": "",
+ "published": "2026-08-11",
+ "updated": "2026-08-20",
+ "publishedAt": "2026-08-11T08:09:32+00:00",
+ "updatedAt": "2026-08-20T06:21:11+00:00",
+ "readingMinutes": 16,
+ "cover": "/assets/img/posts/uploads/2026/08/anh-2-1-768x432.webp",
+ "coverAlt": "Hướng Dẫn Chuyển IB/Đối Tác Vantage Để Nhận Hoàn Phí Giao Dịch",
+ "coverCard": "/assets/img/posts/uploads/2026/08/anh-2-1-300x169.webp",
+ "summaryLabel": "Tóm tắt",
+ "summary": "Nếu đã có tài khoản Vantage nhưng tài khoản chưa liên kết với đối tác có chính sách hoàn phí, trader có thể gửi yêu cầu chuyển IB Vantage để được xem xét cập nhật sang đối tác phù hợp.",
+ "toc": [
+  {
+   "id": "chuyen_ibdoi_tac_vantage_la_gi",
+   "text": "Chuyển IB/đối tác Vantage là gì?",
+   "level": 2
+  },
+  {
+   "id": "ib_vantage_co_vai_tro_gi_voi_tai_khoan_giao_dich",
+   "text": "IB Vantage có vai trò gì với tài khoản giao dịch?",
+   "level": 3
+  },
+  {
+   "id": "chuyen_ib_co_lam_thay_doi_tai_khoan_vantage_hien_tai_khong",
+   "text": "Chuyển IB có làm thay đổi tài khoản Vantage hiện tại không?",
+   "level": 3
+  },
+  {
+   "id": "khi_nao_nen_chuyen_ib_vantage",
+   "text": "Khi nào nên chuyển IB Vantage?",
+   "level": 2
+  },
+  {
+   "id": "tai_khoan_dang_thuoc_ib_khong_co_chinh_sach_hoan_phi",
+   "text": "Tài khoản đang thuộc IB không có chính sách hoàn phí",
+   "level": 3
+  },
+  {
+   "id": "muon_nhan_hoan_phi_giao_dich_vantage_qua_backcomio",
+   "text": "Muốn nhận hoàn phí giao dịch Vantage qua BackComTrader",
+   "level": 3
+  },
+  {
+   "id": "dieu_kien_chuyen_ib_vantage_can_biet",
+   "text": "Điều kiện chuyển IB Vantage cần biết",
+   "level": 2
+  },
+  {
+   "id": "nhung_thong_tin_can_chuan_bi_truoc_khi_gui_yeu_cau",
+   "text": "Những thông tin cần chuẩn bị trước khi gửi yêu cầu",
+   "level": 3
+  },
+  {
+   "id": "truong_hop_vantage_co_the_can_xem_xet_rieng",
+   "text": "Trường hợp Vantage có thể cần xem xét riêng",
+   "level": 3
+  },
+  {
+   "id": "huong_dan_cach_chuyen_ib_vantage_sang_backcomio",
+   "text": "Hướng dẫn cách chuyển IB Vantage sang BackComTrader",
+   "level": 2
+  },
+  {
+   "id": "buoc_1_xac_dinh_thong_tin_tai_khoan_vantage",
+   "text": "Bước 1: Xác định thông tin tài khoản Vantage",
+   "level": 3
+  },
+  {
+   "id": "buoc_2_gui_yeu_cau_chuyen_doi_tac_cho_vantage",
+   "text": "Bước 2: Gửi yêu cầu chuyển đối tác cho Vantage",
+   "level": 3
+  },
+  {
+   "id": "buoc_3_cung_cap_thong_tin_cho_backcomio_de_kiem_tra",
+   "text": "Bước 3: Cung cấp thông tin cho BackComTrader để kiểm tra",
+   "level": 3
+  },
+  {
+   "id": "buoc_4_xac_nhan_tai_khoan_da_lien_ket_dung_doi_tac",
+   "text": "Bước 4: Xác nhận tài khoản đã liên kết đúng đối tác",
+   "level": 3
+  },
+  {
+   "id": "cach_kiem_tra_va_bat_dau_nhan_hoan_phi_vantage",
+   "text": "Cách kiểm tra và bắt đầu nhận hoàn phí Vantage",
+   "level": 2
+  },
+  {
+   "id": "tra_cuu_hoan_phi_vantage",
+   "text": "Tra cứu hoàn phí Vantage",
+   "level": 3
+  },
+  {
+   "id": "kiem_tra_tai_khoan_da_thuoc_dung_ib_hay_chua",
+   "text": "Kiểm tra tài khoản đã thuộc đúng IB hay chưa",
+   "level": 3
+  },
+  {
+   "id": "khi_nao_giao_dich_bat_dau_duoc_ghi_nhan_hoan_phi",
+   "text": "Khi nào giao dịch bắt đầu được ghi nhận hoàn phí?",
+   "level": 3
+  },
+  {
+   "id": "khong_chuyen_duoc_ib_vantage_phai_lam_sao",
+   "text": "Không chuyển được IB Vantage phải làm sao?",
+   "level": 2
+  },
+  {
+   "id": "kiem_tra_lai_email_va_thong_tin_gui_cho_vantage",
+   "text": "Kiểm tra lại email và thông tin gửi cho Vantage",
+   "level": 3
+  },
+  {
+   "id": "lien_he_vantage_hoac_backcomio_de_kiem_tra_nguyen_nhan",
+   "text": "Liên hệ Vantage hoặc BackComTrader để kiểm tra nguyên nhân",
+   "level": 3
+  },
+  {
+   "id": "co_nen_mo_them_tai_khoan_vantage_moi_khong",
+   "text": "Có nên mở thêm tài khoản Vantage mới không?",
+   "level": 3
+  },
+  {
+   "id": "nhung_luu_y_khi_chuyen_doi_tac_vantage_nhan_hoan_phi",
+   "text": "Những lưu ý khi chuyển đối tác Vantage nhận hoàn phí",
+   "level": 2
+  },
+  {
+   "id": "chi_giao_dich_sau_khi_xac_nhan_lien_ket_thanh_cong",
+   "text": "Chỉ giao dịch sau khi xác nhận liên kết thành công",
+   "level": 3
+  },
+  {
+   "id": "muc_hoan_phi_phu_thuoc_tai_khoan_va_san_pham_giao_dich",
+   "text": "Mức hoàn phí phụ thuộc tài khoản và sản phẩm giao dịch",
+   "level": 3
+  },
+  {
+   "id": "chuyen_ib_khong_dong_nghia_chuyen_tien_hoac_chuyen_tai_khoan_sang_backcomio",
+   "text": "Chuyển IB không đồng nghĩa chuyển tiền hoặc chuyển tài khoản sang BackComTrader",
+   "level": 3
+  },
+  {
+   "id": "tong_ket",
+   "text": "Tổng kết",
+   "level": 2
+  },
+  {
+   "id": "cau_hoi_thuong_gap_faq",
+   "text": "Câu hỏi thường gặp (FAQ)",
+   "level": 2
+  },
+  {
+   "id": "chuyen_ib_vantage_co_mat_phi_khong",
+   "text": "Chuyển IB Vantage có mất phí không?",
+   "level": 3
+  },
+  {
+   "id": "chuyen_ib_vantage_co_anh_huong_den_tai_khoan_giao_dich_khong",
+   "text": "Chuyển IB Vantage có ảnh hưởng đến tài khoản giao dịch không?",
+   "level": 3
+  },
+  {
+   "id": "bao_lau_thi_chuyen_ib_vantage_thanh_cong",
+   "text": "Bao lâu thì chuyển IB Vantage thành công?",
+   "level": 3
+  },
+  {
+   "id": "giao_dich_truoc_khi_chuyen_ib_co_duoc_hoan_phi_khong",
+   "text": "Giao dịch trước khi chuyển IB có được hoàn phí không?",
+   "level": 3
+  },
+  {
+   "id": "khong_chuyen_duoc_ib_vantage_thi_phai_lam_sao",
+   "text": "Không chuyển được IB Vantage thì phải làm sao?",
+   "level": 3
+  },
+  {
+   "id": "co_the_mo_tai_khoan_vantage_moi_de_nhan_hoan_phi_khong",
+   "text": "Có thể mở tài khoản Vantage mới để nhận hoàn phí không?",
+   "level": 3
+  },
+  {
+   "id": "chuyen_sang_backcomio_co_phai_chuyen_tien_khoi_vantage_khong",
+   "text": "Chuyển sang BackComTrader có phải chuyển tiền khỏi Vantage không?",
+   "level": 3
+  }
+ ],
+ "html": "<p>Nếu đã có tài khoản Vantage nhưng tài khoản chưa liên kết với đối tác có chính sách hoàn phí, trader có thể gửi yêu cầu <strong>chuyển IB Vantage</strong> để được xem xét cập nhật sang đối tác phù hợp.</p>\n<p>Dưới đây là <a href=\"/vi/broker/vantage\">cách chuyển IB/đối tác Vantage</a> và những điều trader cần biết trước khi thực hiện.</p>\n<h2 id=\"chuyen_ibdoi_tac_vantage_la_gi\">Chuyển IB/Đối Tác Vantage Là Gì?</h2>\n<p><strong>Chuyển IB Vantage</strong> là việc yêu cầu Vantage thay đổi đối tác giới thiệu đang liên kết với tài khoản sang một IB khác. Việc này thường được thực hiện khi trader muốn chuyển sang đối tác có chính sách hỗ trợ hoặc <strong>hoàn phí giao dịch</strong> tốt hơn.</p>\n<p>Sau khi chuyển IB thành công, trader vẫn giao dịch và quản lý tài khoản trực tiếp tại Vantage; chỉ thông tin đối tác liên kết với tài khoản được thay đổi.</p>\n<h3 id=\"ib_vantage_co_vai_tro_gi_voi_tai_khoan_giao_dich\">IB Vantage Có Vai Trò Gì Với Tài Khoản Giao Dịch?</h3>\n<p>IB là đối tác giới thiệu khách hàng đến <a href=\"https://www.vantagemarkets.com/vi/open-live-account/?affid=MjMxNDk3Mjk=&amp;invitecode=bcglobal\" target=\"_blank\" rel=\"noopener\">Vantage</a> và có thể nhận hoa hồng dựa trên hoạt động giao dịch của khách hàng.</p>\n<p>Với mô hình hoàn phí, quy trình có thể hiểu đơn giản:</p>\n<p class=\"backcom-note-block\"><strong>Trader giao dịch → Vantage ghi nhận hoa hồng → IB nhận hoa hồng → chia lại một phần cho trader dưới dạng hoàn phí.</strong></p>\n<p>IB không trực tiếp giữ tiền hay kiểm soát lệnh giao dịch của trader.</p>\n<h3 id=\"chuyen_ib_co_lam_thay_doi_tai_khoan_vantage_hien_tai_khong\">Chuyển IB Có Làm Thay Đổi Tài Khoản Vantage Hiện Tại Không?</h3>\n<p>Thông thường, chuyển IB chỉ thay đổi <strong>đối tác liên kết với tài khoản</strong>, không làm thay đổi cách trader sử dụng Vantage.</p>\n<p>Trader vẫn có thể:</p>\n<ul><li>Đăng nhập tài khoản Vantage như bình thường.</li><li>Giao dịch trên MT4/MT5.</li><li>Nạp và rút tiền trực tiếp tại Vantage.</li><li>Tự quản lý toàn bộ lệnh giao dịch.</li></ul>\n<p>Điểm thay đổi chính là tài khoản được liên kết với IB mới để có thể hưởng các quyền lợi như <strong>hoàn phí giao dịch</strong> nếu đáp ứng điều kiện áp dụng.</p>\n<h2 id=\"khi_nao_nen_chuyen_ib_vantage\">Khi Nào Nên Chuyển IB Vantage?</h2>\n<p>Trader nên cân nhắc <strong>chuyển IB Vantage</strong> khi đối tác hiện tại không còn phù hợp hoặc không cung cấp quyền lợi hoàn phí mong muốn. Việc chuyển IB có thể giúp tối ưu chi phí giao dịch nếu tài khoản đáp ứng điều kiện của Vantage.</p>\n<figure><img width=\"1024\" height=\"576\" src=\"/assets/img/posts/uploads/2026/08/anh-1-1024x576.webp\" alt=\"Khi nào nên chuyển IB Vantage?\" loading=\"lazy\" decoding=\"async\"><figcaption>Khi nào nên chuyển IB Vantage?</figcaption></figure>\n<h3 id=\"tai_khoan_dang_thuoc_ib_khong_co_chinh_sach_hoan_phi\">Tài Khoản Đang Thuộc IB Không Có Chính Sách Hoàn Phí</h3>\n<p>Nếu tài khoản Vantage hiện tại đang liên kết với một IB nhưng không có chương trình hoàn phí, trader sẽ không nhận lại một phần chi phí giao dịch phát sinh.</p>\n<p>Trường hợp này thường phù hợp để xem xét chuyển IB, đặc biệt với trader:</p>\n<ul><li>Giao dịch thường xuyên.</li><li>Có khối lượng lot lớn.</li><li>Muốn giảm chi phí giao dịch dài hạn.</li><li>Muốn nhận thêm quyền lợi từ đối tác.</li></ul>\n<h3 id=\"muon_nhan_hoan_phi_giao_dich_vantage_qua_backcomio\">Muốn Nhận Hoàn Phí Giao Dịch Vantage Qua BackComTrader</h3>\n<p>Trader đã có tài khoản Vantage nhưng chưa liên kết với BackComTrader có thể gửi yêu cầu chuyển đối tác để được xem xét.</p>\n<p>Sau khi tài khoản được liên kết thành công và đáp ứng điều kiện, các giao dịch hợp lệ có thể được ghi nhận để tính <strong>hoàn phí Vantage</strong> theo chính sách hiện hành của BackComTrader.</p>\n<h2 id=\"dieu_kien_chuyen_ib_vantage_can_biet\">Điều Kiện Chuyển IB Vantage Cần Biết</h2>\n<p>Việc <strong>chuyển IB Vantage</strong> cần được Vantage kiểm tra và phê duyệt theo tình trạng tài khoản. Vì vậy, trader nên chuẩn bị đầy đủ thông tin và không nên mặc định rằng mọi yêu cầu đều được chấp thuận.</p>\n<h3 id=\"nhung_thong_tin_can_chuan_bi_truoc_khi_gui_yeu_cau\">Những Thông Tin Cần Chuẩn Bị Trước Khi Gửi Yêu Cầu</h3>\n<p>Để Vantage dễ kiểm tra, trader nên chuẩn bị:</p>\n<ul><li>Email đăng ký tài khoản Vantage.</li><li>Họ tên chủ tài khoản.</li><li>Số tài khoản hoặc ID giao dịch.</li><li>Thông tin IB/đối tác muốn chuyển sang.</li><li>Partner code nếu được yêu cầu.</li><li>Nội dung yêu cầu chuyển IB rõ ràng.</li></ul>\n<p>Nên sử dụng đúng email đã đăng ký với Vantage để hạn chế sai sót trong quá trình xác minh.</p>\n<h3 id=\"truong_hop_vantage_co_the_can_xem_xet_rieng\">Trường Hợp Vantage Có Thể Cần Xem Xét Riêng</h3>\n<p>Một số tài khoản có thể cần được kiểm tra thêm trước khi chuyển IB, chẳng hạn:</p>\n<figure><img width=\"1024\" height=\"576\" src=\"/assets/img/posts/uploads/2026/08/anh-4-1024x576.webp\" alt=\"Một số trường hợp xem xét riêng\" loading=\"lazy\" decoding=\"async\"><figcaption>Một số trường hợp xem xét riêng</figcaption></figure>\n<p>Trong các trường hợp này, trader nên làm theo hướng dẫn của Vantage và bổ sung thông tin nếu được yêu cầu.</p>\n<h2 id=\"huong_dan_cach_chuyen_ib_vantage_sang_backcomio\">Hướng Dẫn Cách Chuyển IB Vantage Sang BackComTrader</h2>\n<p>Trader đã có tài khoản Vantage có thể gửi yêu cầu chuyển đối tác sang BackComTrader để được xem xét nhận <strong>hoàn phí giao dịch</strong>. Vantage cho biết trường hợp tài khoản liên kết sai partner code có thể được kiểm tra và chuyển lại nếu đủ điều kiện.</p>\n<p>Quy trình thực hiện gồm 4 bước:</p>\n<h3 id=\"buoc_1_xac_dinh_thong_tin_tai_khoan_vantage\">Bước 1: Xác Định Thông Tin Tài Khoản Vantage</h3>\n<p>Trước khi gửi yêu cầu, trader nên chuẩn bị:</p>\n<ul><li>Email đăng ký Vantage.</li><li>Họ tên chủ tài khoản.</li><li>Số tài khoản hoặc ID giao dịch.</li><li>Partner code/IB muốn chuyển sang.</li><li>Thông tin cần thiết do BackComTrader cung cấp.</li></ul>\n<p>Thông tin càng đầy đủ và chính xác thì quá trình kiểm tra càng thuận tiện.</p>\n<h3 id=\"buoc_2_gui_yeu_cau_chuyen_doi_tac_cho_vantage\">Bước 2: Gửi Yêu Cầu Chuyển Đối Tác Cho Vantage</h3>\n<p>Sử dụng email đã đăng ký tài khoản để liên hệ Vantage và yêu cầu kiểm tra việc <strong>chuyển IB Vantage</strong> sang đối tác mới.</p>\n<p>Trong yêu cầu nên nêu rõ:</p>\n<ol start=\"1\"><li>Thông tin tài khoản.</li><li>Mong muốn thay đổi IB/partner.</li><li>Partner code chính xác muốn chuyển sang.</li><li>Lý do chuyển nếu được yêu cầu.</li></ol>\n<p>Vantage hiện hướng dẫn khách hàng có vấn đề về partner code liên hệ Account Manager hoặc bộ phận hỗ trợ tại <strong>support@vantagemarkets.com</strong> để được xem xét.</p>\n<h3 id=\"buoc_3_cung_cap_thong_tin_cho_backcomio_de_kiem_tra\">Bước 3: Cung Cấp Thông Tin Cho <a href=\"/vi\">BackComTrader</a> Để Kiểm Tra</h3>\n<p>Sau khi gửi yêu cầu cho Vantage, trader cung cấp email hoặc thông tin tài khoản cho BackComTrader để hỗ trợ kiểm tra trạng thái liên kết.</p>\n<p>Nếu Vantage yêu cầu bổ sung thông tin, trader cần hoàn tất xác minh trước khi chuyển sang bước tiếp theo.</p>\n<h3 id=\"buoc_4_xac_nhan_tai_khoan_da_lien_ket_dung_doi_tac\">Bước 4: Xác Nhận Tài Khoản Đã Liên Kết Đúng Đối Tác</h3>\n<p>Chỉ nên xem quá trình chuyển IB hoàn tất khi tài khoản đã được xác nhận liên kết đúng với BackComTrader.</p>\n<p>Sau khi chuyển thành công:</p>\n<ul><li>Kiểm tra lại trạng thái tài khoản.</li><li>Xác nhận với BackComTrader.</li><li>Bắt đầu giao dịch.</li><li>Theo dõi khối lượng được ghi nhận.</li><li>Kiểm tra tiền hoàn phí phát sinh.</li></ul>\n<p><strong>Lưu ý:</strong> Gửi yêu cầu không đồng nghĩa với việc tài khoản chắc chắn được chuyển IB. Vantage sẽ xem xét từng trường hợp và chỉ cập nhật partner code khi tài khoản đáp ứng điều kiện.</p>\n<p>Nếu cần thực hiện chi tiết các bước chuyển IB/đối tác Vantage để nhận <strong>hoàn tới 100% hoa hồng IB</strong> hằng ngày, các bạn có thể tham khảo video hướng dẫn dưới đây:</p>\n<figure data-block=\"video\"><iframe title=\"Backcom Vantage | Cách Chuyển Đối Tác (IB) Tại Vantage Để Nhận Backcom 100% Hằng Ngày | Backcom.io\" width=\"800\" height=\"450\" src=\"https://www.youtube-nocookie.com/embed/0X9pu3-MVDs?feature=oembed\" allow=\"accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share\" referrerpolicy=\"strict-origin-when-cross-origin\" allowfullscreen loading=\"lazy\"></iframe></figure>\n<h2 id=\"cach_kiem_tra_va_bat_dau_nhan_hoan_phi_vantage\">Cách Kiểm Tra Và Bắt Đầu Nhận Hoàn Phí Vantage</h2>\n<p>Sau khi gửi yêu cầu <strong>chuyển IB Vantage</strong>, trader nên kiểm tra lại trạng thái liên kết trước khi bắt đầu giao dịch để tránh bỏ sót các lệnh không được ghi nhận hoàn phí.</p>\n<p>Các bạn có thể sử dụng công cụ <strong>Vantage Checker</strong> để kiểm tra liên kết tài khoản với IB của BackComTrader trước khi giao dịch:</p>\n<div data-block=\"checker\" data-broker=\"vantage\"><span id=\"tra_cuu_hoan_phi_vantage\"></span><p><a href=\"/vi/tools/kiem-tra-tai-khoan?broker=vantage\" data-role=\"button\">Mở công cụ kiểm tra tài khoản</a></p>\n</div>\n<h3 id=\"kiem_tra_tai_khoan_da_thuoc_dung_ib_hay_chua\">Kiểm Tra Tài Khoản Đã Thuộc Đúng IB Hay Chưa</h3>\n<p>Trader có thể cung cấp email hoặc thông tin tài khoản Vantage cho BackComTrader để được hỗ trợ kiểm tra.</p>\n<p>Quy trình nên thực hiện theo thứ tự:</p>\n<ol start=\"1\"><li>Vantage xác nhận yêu cầu chuyển IB.</li><li>BackComTrader kiểm tra trạng thái liên kết.</li><li>Trader xác nhận tài khoản đã thuộc đúng đối tác.</li><li>Bắt đầu giao dịch để nhận hoàn phí.</li></ol>\n<p>Không nên mặc định rằng tài khoản đã chuyển thành công chỉ vì đã gửi yêu cầu.</p>\n<h3 id=\"khi_nao_giao_dich_bat_dau_duoc_ghi_nhan_hoan_phi\">Khi Nào Giao Dịch Bắt Đầu Được Ghi Nhận Hoàn Phí?</h3>\n<p>Các giao dịch chỉ nên được tính hoàn phí sau khi tài khoản đã <strong>liên kết thành công với IB của BackComTrader</strong> và đáp ứng điều kiện áp dụng.</p>\n<p>Mức hoàn phí thực tế có thể phụ thuộc vào:</p>\n<ul><li>Loại tài khoản Vantage.</li><li>Sản phẩm giao dịch.</li><li>Khối lượng lot.</li><li>Chính sách hoàn phí tại thời điểm giao dịch.</li></ul>\n<p>Vì vậy, trader nên xác nhận liên kết hoàn tất trước khi giao dịch và theo dõi lịch sử hoàn phí trên hệ thống BackComTrader.</p>\n<h2 id=\"khong_chuyen_duoc_ib_vantage_phai_lam_sao\">Không Chuyển Được IB Vantage Phải Làm Sao?</h2>\n<p>Nếu yêu cầu <strong>chuyển IB Vantage</strong> chưa được chấp thuận, trader nên kiểm tra lại thông tin và liên hệ đúng bộ phận hỗ trợ thay vì gửi nhiều yêu cầu giống nhau.</p>\n<h3 id=\"kiem_tra_lai_email_va_thong_tin_gui_cho_vantage\">Kiểm Tra Lại Email Và Thông Tin Gửi Cho Vantage</h3>\n<p>Trước tiên, hãy rà soát:</p>\n<ul><li>Email có đúng email đăng ký Vantage không.</li><li>Họ tên và số tài khoản đã chính xác chưa.</li><li>Partner code/IB muốn chuyển sang có đúng không.</li><li>Nội dung yêu cầu đã nêu rõ mong muốn chuyển đối tác chưa.</li><li>Vantage có yêu cầu bổ sung thông tin hoặc xác minh nào không.</li></ul>\n<p>Chỉ cần sai một thông tin cũng có thể khiến quá trình kiểm tra bị chậm hoặc không được xử lý.</p>\n<h3 id=\"lien_he_vantage_hoac_backcomio_de_kiem_tra_nguyen_nhan\">Liên Hệ Vantage Hoặc BackComTrader Để Kiểm Tra Nguyên Nhân</h3>\n<p>Nếu thông tin đã chính xác nhưng vẫn chưa chuyển được IB, trader nên:</p>\n<ol start=\"1\"><li>Liên hệ Vantage để hỏi trạng thái yêu cầu và điều kiện áp dụng cho tài khoản.</li><li>Liên hệ BackComTrader để kiểm tra partner code và tình trạng liên kết.</li><li>Bổ sung thông tin nếu Vantage yêu cầu.</li><li>Chờ xác nhận chính thức trước khi giao dịch để nhận hoàn phí.</li></ol>\n<p>Việc chuyển IB phụ thuộc vào quá trình xét duyệt của Vantage nên không phải mọi trường hợp đều được chấp thuận ngay.</p>\n<h3 id=\"co_nen_mo_them_tai_khoan_vantage_moi_khong\">Có Nên Mở Thêm Tài Khoản Vantage Mới Không?</h3>\n<p>Nếu tài khoản hiện tại không đủ điều kiện chuyển IB, trader có thể cân nhắc mở tài khoản mới qua đúng liên kết đối tác của BackComTrader để nhận <strong>hoàn tới 100% hoa hồng IB</strong> hằng ngày:</p>\n<aside data-block=\"broker-cta\" data-broker=\"Vantage\" data-code=\"bcglobal\" data-copy-url=\"https://go.backcom.io/vantage\" data-source=\"elementor\"><img width=\"268\" height=\"268\" src=\"/assets/img/posts/uploads/2026/01/vantage.webp\" alt=\"Logo sàn giao dịch Vantage\" loading=\"lazy\" decoding=\"async\"><p>Đăng ký tài khoản Vantage để nhận hoàn tới 100% hoa hồng IB mỗi ngày!</p>\n<p data-role=\"code\">Mã: <code>bcglobal</code></p>\n<div data-role=\"timer\" data-elementor-id=\"e217602\" data-evergreen-interval=\"147540\"></div>\n<a href=\"https://go.backcom.io/vantage\" target=\"_blank\" rel=\"sponsored nofollow noopener\" data-role=\"button\">Đăng Ký Tài Khoản Vantage</a></aside>\n<p>Tuy nhiên, trước khi mở mới nên kiểm tra:</p>\n<ul><li>Chính sách tài khoản của Vantage.</li><li>Điều kiện áp dụng tại khu vực của trader.</li><li>Cách đăng ký đúng partner code.</li><li>Khả năng nhận hoàn phí của tài khoản mới.</li></ul>\n<p>Tốt nhất nên xác nhận với Vantage và BackComTrader trước để tránh tạo tài khoản không cần thiết hoặc liên kết sai đối tác lần nữa.</p>\n<h2 id=\"nhung_luu_y_khi_chuyen_doi_tac_vantage_nhan_hoan_phi\">Những Lưu Ý Khi Chuyển Đối Tác Vantage Nhận Hoàn Phí</h2>\n<figure><img width=\"1024\" height=\"576\" src=\"/assets/img/posts/uploads/2026/08/anh-3-1024x576.webp\" alt=\"Những lưu ý khi chuyển đối tác Vantage\" loading=\"lazy\" decoding=\"async\"><figcaption>Những lưu ý khi chuyển đối tác Vantage</figcaption></figure>\n<p>Để quá trình <strong>chuyển IB Vantage</strong> diễn ra thuận lợi và không ảnh hưởng đến việc ghi nhận hoàn phí, trader nên lưu ý một số điểm sau.</p>\n<h3 id=\"chi_giao_dich_sau_khi_xac_nhan_lien_ket_thanh_cong\">Chỉ Giao Dịch Sau Khi Xác Nhận Liên Kết Thành Công</h3>\n<p>Gửi yêu cầu chuyển IB không đồng nghĩa tài khoản đã được cập nhật ngay.</p>\n<p>Trader nên thực hiện theo thứ tự:</p>\n<ol start=\"1\"><li>Gửi yêu cầu chuyển đối tác.</li><li>Chờ Vantage xác nhận.</li><li>Kiểm tra lại với BackComTrader.</li><li>Chỉ bắt đầu giao dịch khi liên kết đã hoàn tất.</li></ol>\n<p>Điều này giúp tránh trường hợp giao dịch phát sinh trước khi tài khoản được ghi nhận dưới IB mới.</p>\n<h3 id=\"muc_hoan_phi_phu_thuoc_tai_khoan_va_san_pham_giao_dich\">Mức Hoàn Phí Phụ Thuộc Tài Khoản Và Sản Phẩm Giao Dịch</h3>\n<p>Mức <strong>hoàn phí Vantage</strong> không cố định cho mọi tài khoản hoặc sản phẩm.</p>\n<p>Số tiền hoàn thực tế có thể phụ thuộc vào:</p>\n<ul><li>Loại tài khoản.</li><li>Sản phẩm giao dịch.</li><li>Khối lượng lot.</li><li>Cơ chế hoa hồng đối tác.</li><li>Chính sách hoàn phí tại từng thời điểm.</li></ul>\n<p>Trader nên kiểm tra mức hoàn hiện hành trước khi giao dịch để có kỳ vọng chính xác.</p>\n<h3 id=\"chuyen_ib_khong_dong_nghia_chuyen_tien_hoac_chuyen_tai_khoan_sang_backcomio\">Chuyển IB Không Đồng Nghĩa Chuyển Tiền Hoặc Chuyển Tài Khoản Sang BackComTrader</h3>\n<p>Chuyển IB chỉ thay đổi đối tác liên kết với tài khoản Vantage.</p>\n<p>Trader vẫn:</p>\n<ul><li>Giữ tiền tại Vantage.</li><li>Nạp/rút tiền trực tiếp trên Vantage.</li><li>Giao dịch trên nền tảng Vantage.</li><li>Tự quản lý lệnh và tài khoản.</li></ul>\n<p>BackComTrader đóng vai trò đối tác hoàn phí, không trực tiếp giữ tiền hoặc quản lý tài khoản giao dịch của trader.</p>\n<h2 id=\"tong_ket\">Tổng Kết</h2>\n<p><strong>Chuyển IB Vantage</strong> phù hợp với trader đã có tài khoản nhưng muốn liên kết sang đối tác có chính sách <strong>hoàn phí giao dịch</strong> như BackComTrader.</p>\n<p>Quy trình cơ bản gồm:</p>\n<p class=\"backcom-note-block\"><strong>Kiểm tra tài khoản → gửi yêu cầu chuyển IB → chờ Vantage xét duyệt → xác nhận liên kết → giao dịch → nhận hoàn phí.</strong></p>\n<p>Trader nên chỉ bắt đầu tính khối lượng hoàn phí sau khi tài khoản được xác nhận đã liên kết thành công với IB mới. Nếu không chuyển được, hãy liên hệ Vantage hoặc BackComTrader để kiểm tra nguyên nhân và phương án phù hợp.</p>\n<p>Nếu bạn đang giao dịch trên Vantage mà chưa được hoàn phí thì có thể tham khảo chương trình hoàn phí Vantage của chúng tôi tại đây: <a href=\"/vi/broker/vantage\">https://backcom.io/broker/vantage</a></p>\n<h2 id=\"cau_hoi_thuong_gap_faq\">Câu Hỏi Thường Gặp (FAQ)</h2>\n<div data-block=\"faq\"><details open><summary><h3 id=\"chuyen_ib_vantage_co_mat_phi_khong\">Chuyển IB Vantage Có Mất Phí Không?</h3>\n</summary><div data-role=\"answer\"><p>Thông thường, việc chuyển IB là thay đổi đối tác liên kết với tài khoản. Trader nên kiểm tra trực tiếp với Vantage nếu tài khoản thuộc trường hợp đặc biệt.</p>\n</div>\n</details>\n<details><summary><h3 id=\"chuyen_ib_vantage_co_anh_huong_den_tai_khoan_giao_dich_khong\">Chuyển IB Vantage Có Ảnh Hưởng Đến Tài Khoản Giao Dịch Không?</h3>\n</summary><div data-role=\"answer\"><p>Thông thường không. Trader vẫn quản lý tài khoản, nạp/rút tiền và giao dịch trực tiếp tại Vantage. Thay đổi chủ yếu nằm ở IB/đối tác được liên kết với tài khoản.</p>\n</div>\n</details>\n<details><summary><h3 id=\"bao_lau_thi_chuyen_ib_vantage_thanh_cong\">Bao Lâu Thì Chuyển IB Vantage Thành Công?</h3>\n</summary><div data-role=\"answer\"><p>Thời gian xử lý phụ thuộc vào quá trình kiểm tra và phê duyệt của Vantage. Trader nên chờ xác nhận chính thức trước khi bắt đầu giao dịch để nhận hoàn phí.</p>\n</div>\n</details>\n<details><summary><h3 id=\"giao_dich_truoc_khi_chuyen_ib_co_duoc_hoan_phi_khong\">Giao Dịch Trước Khi Chuyển IB Có Được Hoàn Phí Không?</h3>\n</summary><div data-role=\"answer\"><p>Không nên mặc định các giao dịch phát sinh trước khi liên kết IB thành công sẽ được tính hoàn phí. Tốt nhất nên xác nhận trạng thái tài khoản trước khi giao dịch.</p>\n</div>\n</details>\n<details><summary><h3 id=\"khong_chuyen_duoc_ib_vantage_thi_phai_lam_sao\">Không Chuyển Được IB Vantage Thì Phải Làm Sao?</h3>\n</summary><div data-role=\"answer\"><p>Trader nên kiểm tra lại email, số tài khoản, partner code và các thông tin đã cung cấp. Nếu vẫn không xử lý được, hãy liên hệ Vantage và BackComTrader để kiểm tra nguyên nhân.</p>\n</div>\n</details>\n<details><summary><h3 id=\"co_the_mo_tai_khoan_vantage_moi_de_nhan_hoan_phi_khong\">Có Thể Mở Tài Khoản Vantage Mới Để Nhận Hoàn Phí Không?</h3>\n</summary><div data-role=\"answer\"><p>Có thể cân nhắc nếu tài khoản hiện tại không đủ điều kiện chuyển IB. Tuy nhiên, nên kiểm tra chính sách của Vantage và đăng ký đúng liên kết đối tác ngay từ đầu.</p>\n</div>\n</details>\n<details><summary><h3 id=\"chuyen_sang_backcomio_co_phai_chuyen_tien_khoi_vantage_khong\">Chuyển Sang BackComTrader Có Phải Chuyển Tiền Khỏi Vantage Không?</h3>\n</summary><div data-role=\"answer\"><p>Không. Tiền và tài khoản giao dịch vẫn được quản lý tại Vantage. BackComTrader chỉ đóng vai trò đối tác IB và cung cấp cơ chế hoàn phí cho các giao dịch đủ điều kiện.</p>\n</div>\n</details>\n</div>\n<aside data-block=\"top-brokers\" aria-label=\"Top sàn Forex uy tín 2026\"><p data-role=\"badge\">★ Đề xuất</p>\n<p data-role=\"title\">Top sàn Forex uy tín 2026</p>\n<ul><li><a href=\"https://go.backcom.io/exness\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/01/exness.webp\" alt=\"Exness\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Exness</strong><span data-role=\"rating\">4.9</span><span data-role=\"label\">100% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://go.backcom.io/xm\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/12/xm.webp\" alt=\"XM\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>XM</strong><span data-role=\"rating\">4.8</span><span data-role=\"label\">90% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://go.backcom.io/hfm\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/05/hfm.webp\" alt=\"HFM\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>HFM</strong><span data-role=\"rating\">4.7</span><span data-role=\"label\">100% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://go.backcom.io/vantage\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/03/idQAXq_VIl_logos.webp\" alt=\"Vantage\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Vantage</strong><span data-role=\"rating\">4.6</span><span data-role=\"label\">100% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://ic.com/?camp=95095\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/08/ICMarkets.webp\" alt=\"IC Markets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>IC Markets</strong><span data-role=\"rating\">4.6</span><span data-role=\"label\">Hoàn phí $4 / lot</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://vtm.pro/la5-com/vi/0kpZyuRX\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/04/vtmarkets.webp\" alt=\"VTMarkets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>VTMarkets</strong><span data-role=\"rating\">4.5</span><span data-role=\"label\">100% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://go.backcom.io/ecmarkets\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/04/ec-markets.webp\" alt=\"ECMarkets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>ECMarkets</strong><span data-role=\"rating\">4.4</span><span data-role=\"label\">100% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://ultgo.com/la-com/ENGLISH/BX0KiiF3\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/12/ultima.webp\" alt=\"Ultima\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Ultima</strong><span data-role=\"rating\">4.4</span><span data-role=\"label\">100% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li></ul>\n</aside>",
+ "faq": [
+  {
+   "q": "Chuyển IB Vantage có mất phí không?",
+   "a": "Thông thường, việc chuyển IB là thay đổi đối tác liên kết với tài khoản. Trader nên kiểm tra trực tiếp với Vantage nếu tài khoản thuộc trường hợp đặc biệt."
+  },
+  {
+   "q": "Chuyển IB Vantage có ảnh hưởng đến tài khoản giao dịch không?",
+   "a": "Thông thường không. Trader vẫn quản lý tài khoản, nạp/rút tiền và giao dịch trực tiếp tại Vantage. Thay đổi chủ yếu nằm ở IB/đối tác được liên kết với tài khoản."
+  },
+  {
+   "q": "Bao lâu thì chuyển IB Vantage thành công?",
+   "a": "Thời gian xử lý phụ thuộc vào quá trình kiểm tra và phê duyệt của Vantage. Trader nên chờ xác nhận chính thức trước khi bắt đầu giao dịch để nhận hoàn phí."
+  },
+  {
+   "q": "Giao dịch trước khi chuyển IB có được hoàn phí không?",
+   "a": "Không nên mặc định các giao dịch phát sinh trước khi liên kết IB thành công sẽ được tính hoàn phí. Tốt nhất nên xác nhận trạng thái tài khoản trước khi giao dịch."
+  },
+  {
+   "q": "Không chuyển được IB Vantage thì phải làm sao?",
+   "a": "Trader nên kiểm tra lại email, số tài khoản, partner code và các thông tin đã cung cấp. Nếu vẫn không xử lý được, hãy liên hệ Vantage và BackComTrader để kiểm tra nguyên nhân."
+  },
+  {
+   "q": "Có thể mở tài khoản Vantage mới để nhận hoàn phí không?",
+   "a": "Có thể cân nhắc nếu tài khoản hiện tại không đủ điều kiện chuyển IB. Tuy nhiên, nên kiểm tra chính sách của Vantage và đăng ký đúng liên kết đối tác ngay từ đầu."
+  },
+  {
+   "q": "Chuyển sang BackComTrader có phải chuyển tiền khỏi Vantage không?",
+   "a": "Không. Tiền và tài khoản giao dịch vẫn được quản lý tại Vantage. BackComTrader chỉ đóng vai trò đối tác IB và cung cấp cơ chế hoàn phí cho các giao dịch đủ điều kiện."
+  }
+ ],
+ "related": [
+  "vao-cac-san-bang-1-1-1-1",
+  "the5ers-review",
+  "quan-ly-rui-ro-trade-quy"
+ ],
+ "alternates": {
+  "vi": "/vi/chuyen-ib-doi-tac-vantage-nhan-hoan-phi-giao-dich",
+  "en": "/en/how-to-transfer-vantage-ib-partner-for-rebates"
+ },
+ "blocks": [
+  "broker-cta",
+  "checker",
+  "faq",
+  "top-brokers",
+  "video"
+ ],
+ "source": "https://backcom.io/vi/chuyen-ib-doi-tac-vantage-nhan-hoan-phi-giao-dich",
+ "listReadingMinutes": 13,
+ "images": [
+  "/assets/img/posts/uploads/2026/08/anh-1-1024x576.webp",
+  "/assets/img/posts/uploads/2026/08/anh-4-1024x576.webp",
+  "/assets/img/posts/uploads/2026/01/vantage.webp",
+  "/assets/img/posts/uploads/2026/08/anh-3-1024x576.webp",
+  "/assets/img/posts/uploads/2026/01/exness.webp",
+  "/assets/img/posts/uploads/2025/12/xm.webp",
+  "/assets/img/posts/uploads/2025/05/hfm.webp",
+  "/assets/img/posts/uploads/2026/03/idQAXq_VIl_logos.webp",
+  "/assets/img/posts/uploads/2026/08/ICMarkets.webp",
+  "/assets/img/posts/uploads/2026/04/vtmarkets.webp",
+  "/assets/img/posts/uploads/2026/04/ec-markets.webp",
+  "/assets/img/posts/uploads/2025/12/ultima.webp"
+ ],
+ "rating": {
+  "score": 0,
+  "count": 0
+ }
+}

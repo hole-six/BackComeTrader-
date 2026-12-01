@@ -1,0 +1,232 @@
+<!DOCTYPE html><html lang="vi" class="ui-v2" data-theme="dark"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark light">
+<script>try{if(new URLSearchParams(location.search).get("uiv2")!=="0")document.documentElement.classList.add("ui-v2")}catch(_){document.documentElement.classList.add("ui-v2")}</script>
+<title>Tâm lý &amp; Kỷ luật · Turtle Trading</title>
+<meta name="description" content="Viết về giao dịch, xác suất, rủi ro đuôi và triết học thị trường.">
+<link rel="canonical" href="https://blog.turtletrading.vn/">
+<link rel="icon" type="image/svg+xml" href="/static/turtle.svg">
+<link rel="apple-touch-icon" href="/static/icon-180.png">
+<!-- Pull-to-refresh: vuốt xuống khi ở đỉnh trang → reload tab -->
+<script src="/static/tt-ptr.js?v=2026-07-28" defer=""></script>
+
+<link rel="alternate" type="application/rss+xml" title="Turtle Trading Blog" href="/feed.xml">
+
+<script async="" defer="" src="https://analytics.turtletrading.vn/script.js" data-website-id="f7a0a164-1b10-4d79-80cc-06923e8f9e2c"></script>
+<script defer="" src="https://data.signals.turtletrading.vn/tt-telemetry.js"></script>
+
+<!-- ttDiag responder (hub bug-report) — FIRST so window.onerror is armed early -->
+<script>/*ttDiag*/(function(){var E=[];function p(s){try{E.push(String(s).slice(0,400));if(E.length>6)E.shift()}catch(_){}}addEventListener("error",function(e){var f=(e.filename||"").split("/").pop();p((e.message||"err")+" @"+f+":"+(e.lineno||0)+":"+(e.colno||0)+(e.error&&e.error.stack?" | "+String(e.error.stack).split("\n").slice(0,3).join(" | "):""))},true);addEventListener("unhandledrejection",function(e){var r=e.reason;p("reject: "+String((r&&(r.stack||r.message))||r||"").slice(0,300))});addEventListener("message",function(e){if(!e||!e.data||e.data.__ttDiag!==1)return;var r={__ttDiagResult:1};try{r.cv=0;r.bh=document.body?document.body.clientHeight:0;r.rs=document.readyState;r.url=location.href.slice(0,180);var ls=[];for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);try{ls.push(k+":"+(localStorage.getItem(k)||"").length)}catch(_){}}r.ls=ls.join(",").slice(0,320);r.err=E.slice(-3)}catch(x){r.dErr=String(x).slice(0,140)}try{(e.source||parent).postMessage(r,"*")}catch(_){}})})();</script>
+<script>/* __ttBoot first-paint beacon → hub reveals iframe at true first-paint (paired hub BOOT_BEACON.blog). */
+(function(){try{if(window.top===window.self)return;function go(){requestAnimationFrame(function(){requestAnimationFrame(function(){try{parent.postMessage({__ttBoot:1,tab:"blog"},"*");}catch(e){}});});}
+if(document.readyState!=="loading")go();else addEventListener("DOMContentLoaded",go);}catch(e){}})();</script>
+
+<!-- Theme sync with Turtle Hub (?hubtheme + postMessage + localStorage). Inline = no FOUC. -->
+<script>(function(){
+  function ap(v,save){var t=(v==="light"?"light":"dark");document.documentElement.dataset.theme=t;if(save){try{localStorage.tt_theme=v}catch(_){}}}
+  var sp=new URLSearchParams(location.search),q=sp.get("hubtheme"),legacy=sp.get("uiv2")==="0";var ls;try{ls=localStorage.tt_theme}catch(_){}
+  ap(q||ls||"dark", !!q);
+  window.__ttU=function(u){try{var x=new URL(u,location.href);if(x.hostname===location.hostname){x.searchParams.set("hubtheme",document.documentElement.dataset.theme);if(legacy)x.searchParams.set("uiv2","0");else x.searchParams.delete("uiv2");return x.pathname+x.search+x.hash}}catch(_){}return u};
+  addEventListener("message",function(e){var d=e.data;if(d&&d.type==="hubtheme")ap(d.v,1)});
+  addEventListener("pageshow",function(){var v;try{v=localStorage.tt_theme}catch(_){}if(v)ap(v,1)});
+  addEventListener("DOMContentLoaded",function(){
+    var th=document.documentElement.dataset.theme;
+    document.querySelectorAll('a[href]').forEach(function(a){
+      try{var u=new URL(a.getAttribute("href"),location.href);
+        if(u.hostname===location.hostname){u.searchParams.set("hubtheme",th);if(legacy)u.searchParams.set("uiv2","0");else u.searchParams.delete("uiv2");a.setAttribute("href",u.pathname+u.search+u.hash);}
+      }catch(_){}});
+  });
+})();</script>
+
+<!-- Hub bridges: top-redirect / cross-link / page-reporter (no-op when standalone) -->
+<script>
+/* Top-level visit on DESKTOP → bounce into the hub shell. Use the hub's PRETTY path
+   (/blog/<post-path>) not ?go=blog&u=<encoded>: a Telegram/in-app webview can drop or
+   mangle the encoded &u= query → hub falls back to the blog homepage. The path survives.
+   MOBILE is excluded: a cross-origin iframe gets NO independent scroll-view on its first
+   load in mobile webviews (Telegram/WKWebView) → a tall article can't be scrolled (only
+   after an intra-iframe reflow/nav). So on mobile the blog stays standalone (native scroll);
+   the hub mirrors this — it redirects /blog* → here for mobile UA (else app/blog↔blog loops). */
+(function(){try{var M=/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent),L=/^(localhost|127\.|10\.|192\.168\.)/.test(location.hostname);if(window.top===window.self&&!M&&!L){void("https://app.turtletrading.vn/blog"+location.pathname+location.search+location.hash);}}catch(e){}})();
+(function(){if(window.parent===window)return;var HUB="https://app.turtletrading.vn";var KEYS={chart:1,signals:1,phantichcoban:1,news:1,replay:1,quant:1,wiki:1,blog:1};
+document.addEventListener("click",function(e){var a=e.target&&e.target.closest&&e.target.closest("a[href]");if(!a)return;var u;try{u=new URL(a.getAttribute("href"),location.href)}catch(_){return}
+if(u.hostname===location.hostname)return;var m=u.hostname.match(/^([a-z0-9-]+)\.turtletrading\.vn$/i);if(!m){e.preventDefault();try{window.parent.postMessage({__ttOpen:true,url:a.href},HUB)}catch(_){}return;}var k=m[1].toLowerCase();
+if(!KEYS[k]){e.preventDefault();try{window.parent.postMessage({__ttOpen:true,url:a.href},HUB)}catch(_){}return;}
+e.preventDefault();try{window.parent.postMessage({__ttGo:true,key:k,url:a.href},HUB)}catch(_){}} ,true);})();
+(function(){if(window.parent===window)return;function rep(){try{window.parent.postMessage({__ttUrl:true,key:"blog",url:location.href},"https://app.turtletrading.vn")}catch(_){}}
+rep();["pushState","replaceState"].forEach(function(n){var o=history[n];if(!o)return;history[n]=function(){var r=o.apply(this,arguments);rep();return r}});addEventListener("popstate",rep);})();
+</script>
+
+<style>
+/* palette khớp y hệt vỏ hub (app.turtletrading.vn) — đen/trắng đồng bộ */
+:root{
+  --bg:#0e1116; --panel:#161b22; --card:#161b22; --panel2:#1c2230; --bd:#283041; --tx:#e6e6e6; --mut:#8b95a5;
+  --accent:#26a69a; --link:#6cb6ff; --sel:rgba(38,166,154,.22); --shadow:0 1px 3px rgba(0,0,0,.4);
+  color-scheme:dark;
+}
+html[data-theme="light"]{
+  --bg:#f6f8fa; --panel:#ffffff; --card:#ffffff; --panel2:#eef1f5; --bd:#d6dce4; --tx:#1a2129; --mut:#5b6675;
+  --accent:#0d9488; --link:#0969da; --sel:rgba(13,148,136,.16); --shadow:0 1px 4px rgba(0,0,0,.08);
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--tx);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,system-ui,sans-serif;
+  font-size:17px;line-height:1.7;-webkit-text-size-adjust:100%;transition:background .15s,color .15s}
+::selection{background:var(--sel)}
+img{max-width:100%}
+a{color:var(--link);text-decoration:none}
+a:hover{text-decoration:underline}
+
+/* header */
+header.site{border-bottom:1px solid var(--bd);background:var(--bg);position:sticky;top:0;z-index:20}
+.hwrap{max-width:1120px;margin:0 auto;padding:18px 22px 0}
+.brand{font-size:34px;font-weight:800;letter-spacing:-.02em;color:var(--tx);display:inline-flex;align-items:center;gap:10px}
+.brand:hover{text-decoration:none}
+.brand .turtle{width:40px;height:40px;display:block}
+header.site nav{display:flex;gap:26px;padding:14px 0 12px;flex-wrap:wrap}
+header.site nav a{color:var(--accent);font-weight:600;font-size:14px;letter-spacing:.06em;text-transform:uppercase}
+/* language pill sits on the brand row, hard right. flex row rather than absolute
+   positioning so it can never ride over the brand when the title wraps on narrow
+   screens; flex:none keeps it from being squeezed by the 34px brand text. */
+.htop{display:flex;align-items:center;justify-content:space-between;gap:14px}
+a.langsw{flex:none;border:1px solid var(--bd);border-radius:999px;padding:6px 13px;min-height:34px;
+  display:inline-flex;align-items:center;gap:6px;color:var(--mut);font-weight:600;font-size:13px;
+  letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;touch-action:manipulation}
+a.langsw:hover{border-color:var(--accent);color:var(--accent);text-decoration:none}
+/* Narrow screens: the brand is the only elastic thing in the row, so let it shrink
+   (min-width:0 — a flex item won't go below its content width without it) and give the
+   pill flex:none. Without this the row overflows and the pill rides off the edge. */
+@media (max-width:600px){
+  header.site nav{gap:16px}
+  .hwrap{padding:18px 16px 0}
+  .htop{gap:10px}
+  .brand{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  a.langsw{min-height:40px;padding:8px 12px;font-size:12px}
+}
+/* At 320px the 28px brand runs right up under the pill, so step it down twice. */
+@media (max-width:400px){.brand{font-size:24px}.brand .turtle{width:32px;height:32px}}
+@media (max-width:360px){.brand{font-size:21px}.brand .turtle{width:28px;height:28px}}
+
+/* layout */
+.container{max-width:1120px;margin:0 auto;padding:26px 22px 70px;display:grid;grid-template-columns:1fr 300px;gap:46px}
+main{min-width:0}
+.sidebar{min-width:0}
+@media (max-width:860px){.container{grid-template-columns:1fr;gap:30px}.sidebar{order:2}}
+
+/* featured/pinned hero */
+.featured{margin-bottom:34px;border-bottom:1px solid var(--bd);padding-bottom:30px}
+.featured .thumb{display:block;border-radius:12px;overflow:hidden;aspect-ratio:16/7;background:var(--panel);margin-bottom:16px}
+.featured .thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.featured .tag{color:var(--accent);font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.featured h2{font-size:30px;line-height:1.25;margin:8px 0 10px}
+.featured h2 a{color:var(--tx)}
+.featured .excerpt{color:var(--mut);margin:0 0 6px;font-size:16px}
+.featured .date{color:var(--mut);font-size:13px}
+
+/* post cards (index) */
+.pinned-sec{margin-bottom:18px}
+.sec-h{font-size:14px;font-weight:700;color:var(--accent);letter-spacing:.04em;text-transform:uppercase;padding:6px 0;border-bottom:2px solid var(--bd);margin-bottom:4px}
+.cards{display:flex;flex-direction:column}
+.card{display:grid;grid-template-columns:200px 1fr;gap:20px;padding:22px 0;border-bottom:1px solid var(--bd)}
+.card .thumb{display:block;border-radius:10px;overflow:hidden;aspect-ratio:16/10;background:var(--panel)}
+.card .thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.card .date{color:var(--mut);font-size:12px;text-transform:uppercase;letter-spacing:.03em}
+.card h3{margin:5px 0 6px;font-size:20px;line-height:1.3}
+.card h3 a{color:var(--tx)}
+.card .excerpt{color:var(--mut);margin:0;font-size:15px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.card.nothumb{grid-template-columns:1fr}
+@media (max-width:560px){.card{grid-template-columns:1fr;gap:10px}.card .thumb{aspect-ratio:16/8}}
+
+/* article */
+article.post .hero{border-radius:12px;overflow:hidden;margin-bottom:22px;background:var(--panel)}
+article.post .hero img{width:100%;display:block;max-height:440px;object-fit:cover}
+article.post h1{font-size:32px;line-height:1.22;margin:0 0 8px}
+article.post .meta{color:var(--mut);font-size:14px;margin-bottom:26px}
+article.post .body{font-size:18px;text-align:justify;text-justify:inter-word;-webkit-hyphens:none;hyphens:none}
+article.post .body p{margin:0 0 1.25em}
+article.post .body img{border-radius:8px;margin:1.2em auto;display:block}
+article.post .body center,article.post .body [style*="text-align:center"],article.post .body [align="center"]{text-align:center}
+article.post .body center img,article.post .body [align="center"] img{margin-left:auto;margin-right:auto}
+article.post .body h2{font-size:23px;margin:1.8em 0 .5em;line-height:1.3}
+article.post .body h3{font-size:20px;margin:1.5em 0 .4em}
+article.post .body blockquote{margin:1.4em 0;padding:.4em 1.1em;border-left:3px solid var(--accent);color:var(--mut)}
+article.post .body ul,article.post .body ol{padding-left:1.4em}
+article.post .body hr{border:0;border-top:1px solid var(--bd);margin:2em 0}
+.post-foot{margin-top:46px;padding-top:20px;border-top:1px solid var(--bd);font-size:15px}
+.related{margin-top:44px;padding-top:6px;border-top:1px solid var(--bd)}
+.related h2{font-size:19px;margin:14px 0 0}
+.related .card{padding:18px 0}
+
+/* sidebar widgets */
+.widget{margin-bottom:30px}
+.widget h4{font-size:15px;margin:0 0 14px;padding-bottom:8px;border-bottom:2px solid var(--bd);font-weight:700}
+.search{display:flex;border:1px solid var(--bd);border-radius:8px;overflow:hidden;background:var(--panel)}
+.search input{flex:1;border:0;background:transparent;color:var(--tx);padding:9px 12px;font-size:14px;outline:none}
+.search button{border:0;background:transparent;color:var(--mut);padding:0 12px;cursor:pointer}
+.pop{display:flex;gap:12px;padding:9px 0;border-bottom:1px solid var(--bd)}
+.pop:last-child{border-bottom:0}
+.pop .pthumb{width:64px;height:48px;border-radius:6px;overflow:hidden;flex:none;background:var(--panel)}
+.pop .pthumb img{width:100%;height:100%;object-fit:cover;display:block}
+.pop a{color:var(--tx);font-size:13.5px;font-weight:600;line-height:1.35;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.labels{display:flex;flex-wrap:wrap;gap:8px}
+.labels a{background:var(--panel);border:1px solid var(--bd);color:var(--mut);padding:5px 11px;border-radius:14px;font-size:13px}
+.labels a:hover{color:var(--accent);text-decoration:none;border-color:var(--accent)}
+.archive details{border-bottom:1px solid var(--bd)}
+.archive summary{cursor:pointer;padding:8px 0;font-size:14px;font-weight:600;list-style:none}
+.archive summary::-webkit-details-marker{display:none}
+.archive summary::before{content:"▸";color:var(--mut);margin-right:7px;font-size:11px}
+.archive details[open] summary::before{content:"▾"}
+.archive summary a{color:var(--tx)}
+.arch-months{display:flex;flex-direction:column;padding:0 0 8px 18px}
+.arch-m{color:var(--mut);font-size:13.5px;padding:3px 0}
+.arch-m:hover{color:var(--accent);text-decoration:none}
+
+footer.site{border-top:1px solid var(--bd);color:var(--mut);font-size:14px;padding:24px 0 40px;text-align:center}
+footer.site .disclaimer{max-width:620px;margin:0 auto 12px;font-size:13px;line-height:1.6;opacity:.85}
+.pagenav{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:34px 0 6px}
+.pagenav a{padding:7px 12px;border:1px solid var(--bd);border-radius:8px;color:var(--tx);font-size:14px;min-width:38px;text-align:center}
+.pagenav a:hover{border-color:var(--accent);text-decoration:none}
+.pagenav a.cur{background:var(--accent);color:#08110f;border-color:var(--accent);font-weight:600}
+.pagenav .dots{padding:7px 2px;color:var(--mut)}
+@media (max-width:600px){body{font-size:16px}.brand{font-size:28px}article.post h1{font-size:26px}article.post .body{font-size:17px}}
+</style>
+<link rel="stylesheet" href="/static/ui-v2.css?v=2026-08-25-blog-nav">
+<script src="/static/ui-v2.js?v=2026-08-25-blog-nav" defer=""></script>
+</head>
+<body class="blog-app">
+<header class="site"><div class="hwrap">
+  <div class="htop">
+    <a class="brand" href="/?hubtheme=dark"><img class="turtle" src="/static/turtle.svg" alt=""><span>Turtle Trading</span></a>
+    <a class="langsw" href="/en/?hubtheme=dark" hreflang="en" rel="alternate" title="English"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"></path></svg>EN</a>
+  </div>
+  <nav><a href="/?hubtheme=dark"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7"></path><path d="M5 9v11h14V9M9 20v-7h6v7"></path></svg>Trang chủ</a><a href="https://wiki.turtletrading.vn/"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5V5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2Z"></path><path d="M8 7h6M8 11h7"></path></svg>My Wiki</a><a href="https://tiki.vn/giao-dich-su-bat-dinh-phuong-phap-dau-tu-thuc-chien-trong-moi-truong-day-ngau-nhien-cua-thi-truong-tai-chinh-p277514056.html"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4.5A3.5 3.5 0 0 1 7.5 1H11v18H7.5A3.5 3.5 0 0 0 4 22zM20 4.5A3.5 3.5 0 0 0 16.5 1H13v18h3.5A3.5 3.5 0 0 1 20 22z"></path></svg>Book</a><a href="/contact?hubtheme=dark"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="m3 7 9 6 9-6"></path></svg>Contact</a></nav>
+</div></header>
+<div class="container">
+  <main><h2 style="font-size:16px;color:var(--mut);margin:0 0 4px">Chủ đề: Tâm lý &amp; Kỷ luật</h2><div class="cards"><div class="card"><a class="thumb" href="/2026/02/trading-va-cau-chuyen-bat-cua?hubtheme=dark"><img loading="lazy" src="https://blogger.googleusercontent.com/img/a/AVvXsEjaDftU5qyanO5vx2DbM4-oh2IIgvY4Zwp5_5d4ShmHHXFq8EvNvx58_RiCkxk1Cwu70gY46pAaOiK0_muDh0mbx7-MY-oWo_pr8dRwMZOc0on2SqF_HZWuNvLNnsk3Ct67BynaEOKK706fwnwpGKUnFG-Zry9b3qA7UnapUNUq6iI8g1G_3XH22Vd7gkLP=rw" alt=""></a><div><div class="date">11 Th2 2026</div><h3><a href="/2026/02/trading-va-cau-chuyen-bat-cua?hubtheme=dark">TRADING VÀ CÂU CHUYỆN BẮT CUA</a></h3><p class="excerpt">Hôm nay tôi xin phép viết về một căn bệnh mà tôi thấy đa phần ae trader mới đều dính rất nặng, đó là bệnh nghiện đặt mục tiêu.</p></div></div><div class="card"><a class="thumb" href="/2026/01/trustless-va-niem-tin-trong-ky-nguyen-phan-cuc?hubtheme=dark"><img loading="lazy" src="https://blogger.googleusercontent.com/img/a/AVvXsEifYFXrJNuxun55zRrpFvwrcltnwXz-ttybwYFJYVdpgxk6xn_EJIXqp2ruJ8f1ELj77xuTY_LGR2w0rV0-M247OcfKbvz8pXSD228xqE2wJrMCKmt8JGPjkZU3LSvTYLK7CPgYMkZwqQavK2KtfSMNNdvuzhdzHbGcxQueUrW1bgtOmfYoJWCfROHYU-tB=rw" alt=""></a><div><div class="date">20 Th1 2026</div><h3><a href="/2026/01/trustless-va-niem-tin-trong-ky-nguyen-phan-cuc?hubtheme=dark">TRUSTLESS VÀ NIỀM TIN TRONG KỶ NGUYÊN PHÂN CỰC</a></h3><p class="excerpt">Hôm trước tôi có viết một bài xoay quanh câu chuyện “niềm tin cá nhân trong từ thiện” (vụ Nuôi Em),</p></div></div><div class="card"><a class="thumb" href="/2026/01/bi-quyet-de-tro-thanh-huyen-thoai-trader?hubtheme=dark"><img loading="lazy" src="https://blogger.googleusercontent.com/img/a/AVvXsEhxJ0HKOqBUi5Wnfb9O-JCIdx2gtsm0XOKdToH3tACrt7t_KlOhl_86va09y66jywQ8TCwoyJBuf5eZQladx79U-on67wRc6imnVoVOOZLyyKygDXaW7h6di2ogUk8Y0ZA13RVWRdlpdq6C9HwAGnUplb2xQ7nPq4hcm3OIjaOYMCg3wqryfcLQCf6loW4X=rw" alt=""></a><div><div class="date">11 Th1 2026</div><h3><a href="/2026/01/bi-quyet-de-tro-thanh-huyen-thoai-trader?hubtheme=dark">BÍ QUYẾT ĐỂ TRỞ THÀNH HUYỀN THOẠI TRADER!</a></h3><p class="excerpt">Hê lô ae, Nay có một ae inbox hỏi tôi mấy câu: “Anh từng sụt vốn/cháy tài khoản nặng nhất khi nào?” “Làm sao anh vượt qua được thời điểm đó?”</p></div></div><div class="card"><a class="thumb" href="/2026/01/giai-ma-tam-ly-giao-dich?hubtheme=dark"><img loading="lazy" src="https://blogger.googleusercontent.com/img/a/AVvXsEgPjzr3QUZgLSuxjvenPRejDJyxvJ_uhZVEC-e4CItXMTuiCoX_no1ODdG29u3kyvTveMAGK6v46mR3wWtI9IfT1GpmmXn1hAPe5kv9srKtje08MslFgKXx6jNZ9RTq-LjrBqDqhOajepabSZ4LMbGlVLgLL8HqCV5I2dTPIE7DzAJtuVlk0Z8QEMLY5PaZ=rw" alt=""></a><div><div class="date">7 Th1 2026</div><h3><a href="/2026/01/giai-ma-tam-ly-giao-dich?hubtheme=dark">GIẢI MÃ TÂM LÝ GIAO DỊCH</a></h3><p class="excerpt">Hê lô ae, gần đây có một ae hỏi tôi: “Sao em thấy anh trade lúc nào cũng bình tĩnh, không thấy cảm xúc, fomo, phá kỷ luật hay cuống lên bao giờ?”</p></div></div><div class="card"><a class="thumb" href="/2025/12/trustless?hubtheme=dark"><img loading="lazy" src="https://blogger.googleusercontent.com/img/a/AVvXsEh-jnQFHuwAd4x1v3l51kRzobeN1om_y5gooqMi1uw9dZnYJpjlTxYyOOf0w--b4UBlIiMle07PGVa4PaaQF3V2a7hX-QHSGe8WgWhFU8DGCmjP-j5uX3fNcSXOfNgcxNQPupHvkDCGi7SAoqkBSJ9p_xAtDcudCazLkEJZgGy2DPWLddC7q395VpFmEGGI=rw" alt=""></a><div><div class="date">15 Th12 2025</div><h3><a href="/2025/12/trustless?hubtheme=dark">TRUSTLESS</a></h3><p class="excerpt">Mấy hôm nay tôi (và chắc nhiều ae) đang hóng vụ Nuôi Em.</p></div></div><div class="card"><a class="thumb" href="/2025/11/quy-nap-ngay-tho-can-benh-kinh-nien-cua-gioi-dau-tu?hubtheme=dark"><img loading="lazy" src="https://blogger.googleusercontent.com/img/a/AVvXsEj7x3meaqSTWZqwNGJyH29maLgGHLPHysorXwHNxQpJuzITgKhB_7CcZ3w6Sw_yVTC0_jeOtVk9RJv9N8zXRF4CBTZOG8cYqSdcqCcIRqy6ZsUtSZcYEbzGDY4ZzqRqft7dHU4RVJ8bOpRt2o8_acT32rb3rijD8d6H7afrLNy9OTmpp1N4uJJIyed2V4gw=rw" alt=""></a><div><div class="date">6 Th11 2025</div><h3><a href="/2025/11/quy-nap-ngay-tho-can-benh-kinh-nien-cua-gioi-dau-tu?hubtheme=dark">QUY NẠP NGÂY THƠ, CĂN BỆNH KINH NIÊN CỦA GIỚI ĐẦU TƯ!</a></h3><p class="excerpt">Nay thông não chút cho ae về “quy nạp ngây thơ”, một căn bệnh phổ biến trong giới đầu tư:</p></div></div><div class="card"><a class="thumb" href="/2025/09/su-nham-lan-ket-qua-giua-ket-qua-tot-va?hubtheme=dark"><img loading="lazy" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEin3W2SmemMv017pUk9HN9XG6synb9ZgYLaeSETUFJ-eiY9qtCdKLtwWhaOuiggDwGXEoQl0BwuKSOqsLEqcT0j7NFXFJFL4gLCrahRhBRfOAYKWGXEg4UswboewyPIh3AWXf1G9WkjQVsUNk-48Q4JJJhyJaYn7IQKaJLDomceHp1cqY4jhadlPTlcoao5/s320-rw/Example-of-Monte-Carlo-simulations-using-the-three-factor-synthetic-spot-model.png" alt=""></a><div><div class="date">18 Th9 2025</div><h3><a href="/2025/09/su-nham-lan-ket-qua-giua-ket-qua-tot-va?hubtheme=dark">ĐỪNG NHẦM LẪN GIỮA KẾT QUẢ TỐT VÀ PHƯƠNG PHÁP ĐÚNG!</a></h3><p class="excerpt">Nhiều người trong chúng ta đang sống trong một thế giới đầy ảo tưởng:</p></div></div><div class="card"><a class="thumb" href="/2025/08/con-duong-trung-dao-trong-giao-dich?hubtheme=dark"><img loading="lazy" src="https://blogger.googleusercontent.com/img/a/AVvXsEiQ9qjWy0cCChcqa0avm0xOCxRs50wl9cXjrKzC4aOehBW3XvhNb1EWGQRG_Wa-3ibXKKii_b8JKAgWg-CpMph4EEHeevDPClevFovQ4a01L1IKGsRpRDR2JJjJXt3gMrpwzpmLDdvvXw29c4lFFnX9x0r3Yo52Ltts4vNCNVa_MAbwDoaWFoxMsW38T02u=rw" alt=""></a><div><div class="date">31 Th8 2025</div><h3><a href="/2025/08/con-duong-trung-dao-trong-giao-dich?hubtheme=dark">CON ĐƯỜNG TRUNG ĐẠO TRONG GIAO DỊCH!</a></h3><p class="excerpt">Trong hàng ngàn năm, các triết thuyết lớn của nhân loại đều cố gắng trả lời một câu hỏi nền tảng:</p></div></div><div class="card"><a class="thumb" href="/2025/01/vuot-qua-drawdown-rao-can-lon-nhat-ngan?hubtheme=dark"><img loading="lazy" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjnSlNXa0IzOGaNlhKbvQYVC3ndncEn72UIouOzbF1K6JqOcGekDInqlSOPQWhyphenhyphenC-4MTilAp4iuCoZ4aUqsJtTqTWqvUaLibRCe6nkCR9w44GuYn3XXvluLHm22uVnSf8wAv4PYxseKsK5VBfUx82OiTN3WcbgwTCA-I_LaTUq4as0lMbl6DDIJK2Ish7vp/s320-rw/H%C3%ACnh%2033%20Drawdown%20v%C3%A0%20Maximum%20Drawdown.jpg" alt=""></a><div><div class="date">12 Th1 2025</div><h3><a href="/2025/01/vuot-qua-drawdown-rao-can-lon-nhat-ngan?hubtheme=dark">Drawdown - rào cản lớn nhất ngăn trader đến lợi nhuân!</a></h3><p class="excerpt">Lợi Thế và Giá Trị Kỳ Vọng lần trước, chúng ta đã biết cách để kiếm tiền dài hạn trong giao dịch là sử dụng một chiến lược có kỳ vọng dương. Tuy nhiên, khi chúng ta thực thi chiến…</p></div></div><div class="card"><a class="thumb" href="/2025/01/hay-tu-bo-giao-dich-khi-con-co-hoi?hubtheme=dark"><img loading="lazy" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEilQ9eqTfg-ltn6ZXFWFB1XinsSau43C5SkZIp7QAY08N0ckPTxG9x9LInAN2Wt35p2rQZ2REdWDdFMbQWwR4HRjEHaUaKVsaEU37rVmAW_N1U04CmH3bCroHtLSXzk0yIaIg9swhzwsHD70sFcGopQ3Ke1kLCmOglcqOPxPb3cu2F-jqj8um9WY1LpPZP-/s320-rw/1.jpg" alt=""></a><div><div class="date">1 Th1 2025</div><h3><a href="/2025/01/hay-tu-bo-giao-dich-khi-con-co-hoi?hubtheme=dark">Hãy từ bỏ giao dịch khi còn cơ hội!</a></h3><p class="excerpt">Trước hết, thị trường tài chính không phải là nơi dành cho những người thiếu kiến thức và nguồn lực. Đây là đấu trường của những bộ óc thông minh nhất thế giới, được trang bị công…</p></div></div><div class="card"><a class="thumb" href="/2024/12/cong-cu-cho-price-action-trader-loai-bo-nen-chua-dong-tren-bieu-do?hubtheme=dark"><img loading="lazy" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgQNI7QCwXfcjYZX1h56xLjLNg11feppaieZIw7DgReEkp6_4X6Ce-j3hzDCenEA7FR5Nu3OGy0Kv3J1SKHBMxi2ViGjHeywqPStolJUqCSSHAAWC8BPqbmtuL6dQZexDHkP_xdFILozDtRGsv1g35hc3yNwXDkF4o_gmXwte7kcZ4fBRmPdf87JmUDusQU/s320-rw/Capture3.PNG" alt=""></a><div><div class="date">1 Th12 2024</div><h3><a href="/2024/12/cong-cu-cho-price-action-trader-loai-bo-nen-chua-dong-tren-bieu-do?hubtheme=dark">Công cụ cho Price Action trader: Loại bỏ nến chưa đóng trên biểu đồ</a></h3><p class="excerpt">Trong giao dịch tài chính, đặc biệt là đối với các nhà giao dịch theo hành động giá (price action), việc theo dõi biểu đồ liên tục quá mức có thể gây ra áp lực tâm lý, dẫn đến nhữn…</p></div></div><div class="card"><a class="thumb" href="/2024/11/trader-va-bai-hoc-tu-su-ngay-tho?hubtheme=dark"><img loading="lazy" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjGn0FwKOrkSCptdKI2wpYVi6JkRGMa39utACOpRey8UAD4RtRkLaqIaNPG6Yrsi6Cz7gr0eujilnb-Mf2iB2LXtlYsSw3OXpeiDV3lksx_QgBQvHytQSSGcNgAFH_ix9E-8Jh5oCOBXCfnrL7YXvOfCXCPSl7NpexScnt-Oqbk9KfYL8Aq55Zi_zlC5tA8/s320-rw/17-1.jpg" alt=""></a><div><div class="date">1 Th11 2024</div><h3><a href="/2024/11/trader-va-bai-hoc-tu-su-ngay-tho?hubtheme=dark">Trader và bài học từ sự ngây thơ</a></h3><p class="excerpt">[Sự ngây thơ chính là một lợi thế vô hình rất mạnh của những trader mới mà chính bản thân họ cũng không nhận ra. Khi mới bước chân vào thị trường, hầu hết trader đều mang theo sự h…</p></div></div><div class="card"><a class="thumb" href="/2024/10/lua-chon-truong-phai-giao-dich?hubtheme=dark"><img loading="lazy" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgUC1QtbABDRR6IcKP2MC0bRkuIEJM5vLumhtPoNG-xCXzUcRQ4SXOOdBn_zmsG8m3RYVfi9O9z3WGaaRKSn2eF3593_uMtzzIEg1QE8J1wC1B9HdXBNKmeSPmO9pDiNgmc1B-c6nSQdlpTt4susgQEjheUsbHSHlMFwYchqeiOE0W70H2kC17VIXBf2qkd/s320-rw/1554138583660.jpg" alt=""></a><div><div class="date">1 Th10 2024</div><h3><a href="/2024/10/lua-chon-truong-phai-giao-dich?hubtheme=dark">Các trường phái giao dịch và đầu tư</a></h3><p class="excerpt">Khi tham gia vào hoạt động đầu tư tài chính, bạn có thể trở thành một nhà giao dịch tùy ý, nhà giao dịch tự động hay một nhà đầu tư giá trị. Phương pháp nào cũng có thể giúp bạn ki…</p></div></div></div></main>
+  <aside class="sidebar">
+<div class="widget"><div class="search">
+  <input id="q" type="search" placeholder="Tìm bài viết…" autocomplete="off" style="">
+  <button aria-label="search"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-4-4"></path></svg></button></div>
+  <div id="sres"></div></div>
+<div class="widget"><h4><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.6l6.2-.9z"></path></svg>Bài nổi bật</h4><div class="pop"><a class="pthumb" href="/2026/02/trading-va-cau-chuyen-bat-cua?hubtheme=dark"><img loading="lazy" src="https://blogger.googleusercontent.com/img/a/AVvXsEjaDftU5qyanO5vx2DbM4-oh2IIgvY4Zwp5_5d4ShmHHXFq8EvNvx58_RiCkxk1Cwu70gY46pAaOiK0_muDh0mbx7-MY-oWo_pr8dRwMZOc0on2SqF_HZWuNvLNnsk3Ct67BynaEOKK706fwnwpGKUnFG-Zry9b3qA7UnapUNUq6iI8g1G_3XH22Vd7gkLP=rw" alt=""></a><a href="/2026/02/trading-va-cau-chuyen-bat-cua?hubtheme=dark">TRADING VÀ CÂU CHUYỆN BẮT CUA</a></div><div class="pop"><a class="pthumb" href="/2026/01/trustless-va-niem-tin-trong-ky-nguyen-phan-cuc?hubtheme=dark"><img loading="lazy" src="https://blogger.googleusercontent.com/img/a/AVvXsEifYFXrJNuxun55zRrpFvwrcltnwXz-ttybwYFJYVdpgxk6xn_EJIXqp2ruJ8f1ELj77xuTY_LGR2w0rV0-M247OcfKbvz8pXSD228xqE2wJrMCKmt8JGPjkZU3LSvTYLK7CPgYMkZwqQavK2KtfSMNNdvuzhdzHbGcxQueUrW1bgtOmfYoJWCfROHYU-tB=rw" alt=""></a><a href="/2026/01/trustless-va-niem-tin-trong-ky-nguyen-phan-cuc?hubtheme=dark">TRUSTLESS VÀ NIỀM TIN TRONG KỶ NGUYÊN PHÂN CỰC</a></div><div class="pop"><a class="pthumb" href="/2026/01/bi-quyet-de-tro-thanh-huyen-thoai-trader?hubtheme=dark"><img loading="lazy" src="https://blogger.googleusercontent.com/img/a/AVvXsEhxJ0HKOqBUi5Wnfb9O-JCIdx2gtsm0XOKdToH3tACrt7t_KlOhl_86va09y66jywQ8TCwoyJBuf5eZQladx79U-on67wRc6imnVoVOOZLyyKygDXaW7h6di2ogUk8Y0ZA13RVWRdlpdq6C9HwAGnUplb2xQ7nPq4hcm3OIjaOYMCg3wqryfcLQCf6loW4X=rw" alt=""></a><a href="/2026/01/bi-quyet-de-tro-thanh-huyen-thoai-trader?hubtheme=dark">BÍ QUYẾT ĐỂ TRỞ THÀNH HUYỀN THOẠI TRADER!</a></div><div class="pop"><a class="pthumb" href="/2026/01/giai-ma-tam-ly-giao-dich?hubtheme=dark"><img loading="lazy" src="https://blogger.googleusercontent.com/img/a/AVvXsEgPjzr3QUZgLSuxjvenPRejDJyxvJ_uhZVEC-e4CItXMTuiCoX_no1ODdG29u3kyvTveMAGK6v46mR3wWtI9IfT1GpmmXn1hAPe5kv9srKtje08MslFgKXx6jNZ9RTq-LjrBqDqhOajepabSZ4LMbGlVLgLL8HqCV5I2dTPIE7DzAJtuVlk0Z8QEMLY5PaZ=rw" alt=""></a><a href="/2026/01/giai-ma-tam-ly-giao-dich?hubtheme=dark">GIẢI MÃ TÂM LÝ GIAO DỊCH</a></div><div class="pop"><a class="pthumb" href="/2025/12/trustless?hubtheme=dark"><img loading="lazy" src="https://blogger.googleusercontent.com/img/a/AVvXsEh-jnQFHuwAd4x1v3l51kRzobeN1om_y5gooqMi1uw9dZnYJpjlTxYyOOf0w--b4UBlIiMle07PGVa4PaaQF3V2a7hX-QHSGe8WgWhFU8DGCmjP-j5uX3fNcSXOfNgcxNQPupHvkDCGi7SAoqkBSJ9p_xAtDcudCazLkEJZgGy2DPWLddC7q395VpFmEGGI=rw" alt=""></a><a href="/2025/12/trustless?hubtheme=dark">TRUSTLESS</a></div><div class="pop"><a class="pthumb" href="/2025/11/quy-nap-ngay-tho-can-benh-kinh-nien-cua-gioi-dau-tu?hubtheme=dark"><img loading="lazy" src="https://blogger.googleusercontent.com/img/a/AVvXsEj7x3meaqSTWZqwNGJyH29maLgGHLPHysorXwHNxQpJuzITgKhB_7CcZ3w6Sw_yVTC0_jeOtVk9RJv9N8zXRF4CBTZOG8cYqSdcqCcIRqy6ZsUtSZcYEbzGDY4ZzqRqft7dHU4RVJ8bOpRt2o8_acT32rb3rijD8d6H7afrLNy9OTmpp1N4uJJIyed2V4gw=rw" alt=""></a><a href="/2025/11/quy-nap-ngay-tho-can-benh-kinh-nien-cua-gioi-dau-tu?hubtheme=dark">QUY NẠP NGÂY THƠ, CĂN BỆNH KINH NIÊN CỦA GIỚI ĐẦU TƯ!</a></div></div>
+<div class="widget"><h4><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 13 13 20l-9-9V4h7z"></path><circle cx="8.5" cy="8.5" r="1"></circle></svg>Chủ đề</h4><div class="labels"><a href="/tag/tam-ly-ky-luat?hubtheme=dark">Tâm lý &amp; Kỷ luật <span style="opacity:.6">13</span></a><a href="/tag/dau-tu-tai-chinh?hubtheme=dark">Đầu tư &amp; Tài chính <span style="opacity:.6">3</span></a><a href="/tag/xac-suat-ngau-nhien?hubtheme=dark">Xác suất &amp; Ngẫu nhiên <span style="opacity:.6">2</span></a><a href="/tag/triet-hoc-dao?hubtheme=dark">Triết học &amp; Đạo <span style="opacity:.6">2</span></a><a href="/tag/chien-luoc-edge?hubtheme=dark">Chiến lược &amp; Edge <span style="opacity:.6">2</span></a><a href="/tag/vi-mo-vang?hubtheme=dark">Vĩ mô &amp; Vàng <span style="opacity:.6">1</span></a><a href="/tag/phuong-phap-backtest?hubtheme=dark">Phương pháp &amp; Backtest <span style="opacity:.6">1</span></a></div></div>
+<div class="widget"><h4><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="5" rx="1"></rect><path d="M5 9v11h14V9M9 13h6"></path></svg>Lưu trữ</h4><div class="archive"><details class="arch-y" open=""><summary><a href="/archive/2026?hubtheme=dark">2026</a> <span style="opacity:.6">4</span></summary><div class="arch-months"><a href="/archive/2026/02?hubtheme=dark" class="arch-m">Th2 <span style="opacity:.6">1</span></a><a href="/archive/2026/01?hubtheme=dark" class="arch-m">Th1 <span style="opacity:.6">3</span></a></div></details><details class="arch-y"><summary><a href="/archive/2025?hubtheme=dark">2025</a> <span style="opacity:.6">6</span></summary><div class="arch-months"><a href="/archive/2025/12?hubtheme=dark" class="arch-m">Th12 <span style="opacity:.6">1</span></a><a href="/archive/2025/11?hubtheme=dark" class="arch-m">Th11 <span style="opacity:.6">1</span></a><a href="/archive/2025/09?hubtheme=dark" class="arch-m">Th9 <span style="opacity:.6">1</span></a><a href="/archive/2025/08?hubtheme=dark" class="arch-m">Th8 <span style="opacity:.6">1</span></a><a href="/archive/2025/01?hubtheme=dark" class="arch-m">Th1 <span style="opacity:.6">2</span></a></div></details><details class="arch-y"><summary><a href="/archive/2024?hubtheme=dark">2024</a> <span style="opacity:.6">3</span></summary><div class="arch-months"><a href="/archive/2024/12?hubtheme=dark" class="arch-m">Th12 <span style="opacity:.6">1</span></a><a href="/archive/2024/11?hubtheme=dark" class="arch-m">Th11 <span style="opacity:.6">1</span></a><a href="/archive/2024/10?hubtheme=dark" class="arch-m">Th10 <span style="opacity:.6">1</span></a></div></details></div></div>
+<script>(function(){var P=[["TRADING VÀ CÂU CHUYỆN BẮT CUA", "/2026/02/trading-va-cau-chuyen-bat-cua"], ["TRUSTLESS VÀ NIỀM TIN TRONG KỶ NGUYÊN PHÂN CỰC", "/2026/01/trustless-va-niem-tin-trong-ky-nguyen-phan-cuc"], ["BÍ QUYẾT ĐỂ TRỞ THÀNH HUYỀN THOẠI TRADER!", "/2026/01/bi-quyet-de-tro-thanh-huyen-thoai-trader"], ["GIẢI MÃ TÂM LÝ GIAO DỊCH", "/2026/01/giai-ma-tam-ly-giao-dich"], ["TRUSTLESS", "/2025/12/trustless"], ["QUY NẠP NGÂY THƠ, CĂN BỆNH KINH NIÊN CỦA GIỚI ĐẦU TƯ!", "/2025/11/quy-nap-ngay-tho-can-benh-kinh-nien-cua-gioi-dau-tu"], ["ĐỪNG NHẦM LẪN GIỮA KẾT QUẢ TỐT VÀ PHƯƠNG PHÁP ĐÚNG!", "/2025/09/su-nham-lan-ket-qua-giua-ket-qua-tot-va"], ["CON ĐƯỜNG TRUNG ĐẠO TRONG GIAO DỊCH!", "/2025/08/con-duong-trung-dao-trong-giao-dich"], ["Drawdown - rào cản lớn nhất ngăn trader đến lợi nhuân!", "/2025/01/vuot-qua-drawdown-rao-can-lon-nhat-ngan"], ["Hãy từ bỏ giao dịch khi còn cơ hội!", "/2025/01/hay-tu-bo-giao-dich-khi-con-co-hoi"], ["Công cụ cho Price Action trader: Loại bỏ nến chưa đóng trên biểu đồ", "/2024/12/cong-cu-cho-price-action-trader-loai-bo-nen-chua-dong-tren-bieu-do"], ["Trader và bài học từ sự ngây thơ", "/2024/11/trader-va-bai-hoc-tu-su-ngay-tho"], ["Các trường phái giao dịch và đầu tư", "/2024/10/lua-chon-truong-phai-giao-dich"]];var q=document.getElementById("q"),r=document.getElementById("sres");
+function f(){var v=q.value.trim().toLowerCase();if(!v){r.innerHTML="";return;}
+var h=P.filter(function(x){return x[0].toLowerCase().indexOf(v)>=0}).slice(0,8)
+.map(function(x){return '<div class="pop"><a href="'+x[1]+'">'+x[0]+'</a></div>'}).join("");
+r.innerHTML=h||"<p style=\"color:var(--mut);font-size:13px;padding:8px 0\">Không thấy bài nào.</p>";}
+q.addEventListener("input",f);})();</script>
+</aside>
+</div>
+<footer class="site"><div class="wrap">
+  <p class="disclaimer">Mọi công cụ/thông tin cung cấp bởi blog này được dùng cho mục đích nghiên cứu, tham khảo cá nhân, KHÔNG phải khuyến nghị đầu tư.</p>
+  <p style="margin:0">Turtle Trading</p>
+</div></footer>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon="{&quot;version&quot;:&quot;2024.11.0&quot;,&quot;token&quot;:&quot;2d44fc1e90814bdca290fe35ca294f62&quot;,&quot;r&quot;:1,&quot;spa&quot;:2}" crossorigin="anonymous"></script>
+
+
+</body></html>

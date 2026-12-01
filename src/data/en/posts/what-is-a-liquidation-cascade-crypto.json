@@ -1,0 +1,178 @@
+{
+ "slug": "what-is-a-liquidation-cascade-crypto",
+ "lang": "en",
+ "url": "/en/what-is-a-liquidation-cascade-crypto",
+ "title": "What Is A Liquidation Cascade In Crypto And Why Prices Drop So Fast",
+ "seoTitle": "What Is A Liquidation Cascade In Crypto? 5 Steps Explained",
+ "description": "What is a liquidation cascade? See how forced liquidations chain together, why Bitcoin drops fast, how to read a heatmap and protect your trades.",
+ "excerpt": "A liquidation cascade is a chain of forced closures that moves price and triggers more closures. This guide…",
+ "category": "knowledge",
+ "categoryName": "Trading Basics",
+ "categories": [
+  "knowledge",
+  "crypto"
+ ],
+ "tags": [
+  "Crypto"
+ ],
+ "author": "backcom",
+ "reviewer": "jack",
+ "published": "2026-11-18",
+ "updated": "2026-11-17",
+ "publishedAt": "2026-11-18T00:00:00+00:00",
+ "updatedAt": "2026-11-17T20:13:00+00:00",
+ "readingMinutes": 12,
+ "cover": "/assets/img/posts/media/2026/11/what-is-liquidation-cascade-thumbnail.webp",
+ "coverAlt": "What is a liquidation cascade in crypto: glass candles tumbling down black stone steps",
+ "coverCard": "/assets/img/posts/media/2026/11/what-is-liquidation-cascade-thumbnail-card.webp",
+ "summaryLabel": "Summary",
+ "summary": "A liquidation cascade is a chain reaction in leveraged crypto markets: a price move forces some positions closed, those forced market orders push price further, and that brings the next liquidation prices into range. It needs crowded leverage, a trigger and thin order books, which is why prices can fall so fast.",
+ "toc": [
+  {
+   "id": "1_what_is_a_liquidation_cascade_in_crypto",
+   "text": "1. What Is A Liquidation Cascade In Crypto?",
+   "level": 2
+  },
+  {
+   "id": "2_how_does_a_crypto_liquidation_cascade_happen_step_by_step",
+   "text": "2. How Does A Crypto Liquidation Cascade Happen Step By Step?",
+   "level": 2
+  },
+  {
+   "id": "a_simple_worked_example",
+   "text": "A Simple Worked Example",
+   "level": 3
+  },
+  {
+   "id": "3_why_prices_drop_so_fast_liquidity_market_orders_and_funding",
+   "text": "3. Why Prices Drop So Fast: Liquidity, Market Orders And Funding",
+   "level": 2
+  },
+  {
+   "id": "forced_orders_do_not_wait_for_a_good_price",
+   "text": "Forced Orders Do Not Wait For A Good Price",
+   "level": 3
+  },
+  {
+   "id": "liquidity_retreats_when_it_is_needed_most",
+   "text": "Liquidity Retreats When It Is Needed Most",
+   "level": 3
+  },
+  {
+   "id": "crowded_trades_leave_a_visible_footprint",
+   "text": "Crowded Trades Leave A Visible Footprint",
+   "level": 3
+  },
+  {
+   "id": "4_long_squeeze_crypto_moves_why_both_longs_and_shorts_get_hit",
+   "text": "4. Long Squeeze Crypto Moves: Why Both Longs And Shorts Get Hit",
+   "level": 2
+  },
+  {
+   "id": "what_happens_when_liquidations_cannot_cover_the_loss",
+   "text": "What Happens When Liquidations Cannot Cover The Loss",
+   "level": 3
+  },
+  {
+   "id": "5_forced_liquidations_bitcoin_traders_faced_in_the_october_2025_crash",
+   "text": "5. Forced Liquidations Bitcoin Traders Faced In The October 2025 Crash",
+   "level": 2
+  },
+  {
+   "id": "6_how_to_read_a_liquidation_heatmap_without_misusing_it",
+   "text": "6. How To Read A Liquidation Heatmap Without Misusing It",
+   "level": 2
+  },
+  {
+   "id": "7_how_to_protect_yourself_from_liquidation_cascades",
+   "text": "7. How To Protect Yourself From Liquidation Cascades",
+   "level": 2
+  },
+  {
+   "id": "frequently_asked_questions_faq_about_liquidation_cascades_in_crypto",
+   "text": "Frequently Asked Questions (FAQ) About Liquidation Cascades In Crypto",
+   "level": 2
+  },
+  {
+   "id": "what_is_a_liquidation_cascade_in_simple_terms",
+   "text": "What Is A Liquidation Cascade In Simple Terms?",
+   "level": 3
+  },
+  {
+   "id": "can_you_predict_a_crypto_liquidation_cascade",
+   "text": "Can You Predict A Crypto Liquidation Cascade?",
+   "level": 3
+  },
+  {
+   "id": "do_liquidation_cascades_only_hurt_long_traders",
+   "text": "Do Liquidation Cascades Only Hurt Long Traders?",
+   "level": 3
+  },
+  {
+   "id": "can_a_liquidation_cascade_happen_in_spot_trading",
+   "text": "Can A Liquidation Cascade Happen In Spot Trading?",
+   "level": 3
+  },
+  {
+   "id": "why_does_price_often_rebound_after_a_cascade",
+   "text": "Why Does Price Often Rebound After A Cascade?",
+   "level": 3
+  },
+  {
+   "id": "conclusion_respect_the_chain_reaction_not_just_the_price",
+   "text": "Conclusion: Respect The Chain Reaction, Not Just The Price",
+   "level": 2
+  }
+ ],
+ "html": "<p><strong>What is a liquidation cascade?</strong> It is a chain reaction in leveraged markets: a price move forces some traders out of their positions, those forced exits push the price further, and that pushes the next group of traders over their own liquidation line. In this article, BackComTrader explains how the chain works step by step, why <strong>long squeeze crypto</strong> moves are so violent, what <strong>forced liquidations Bitcoin</strong> traders faced in the largest recorded event, how to read a <strong>liquidation heatmap</strong>, and how to size your own risk so a cascade does not decide your trade for you.</p>\n<h2 id=\"1_what_is_a_liquidation_cascade_in_crypto\">1. What Is A Liquidation Cascade In Crypto?</h2>\n<figure><img src=\"/assets/img/posts/media/2026/11/what-is-a-liquidation-cascade-in-crypto.webp\" alt=\"What is a liquidation cascade in crypto: a row of glass dominoes tipping in a chain reaction of forced closes\" width=\"1920\" height=\"1080\" loading=\"lazy\" decoding=\"async\"><figcaption>What Is A Liquidation Cascade In Crypto?</figcaption></figure>\n<p><strong>A liquidation cascade is a self-reinforcing sequence of forced position closures in which each wave of liquidations moves the price enough to trigger the next wave.</strong> It needs three ingredients: leveraged positions, a price move large enough to hit some of them, and a market too thin to absorb the forced orders without moving.</p>\n<p>Most crypto derivatives are perpetual futures. If you are new to the market, start with our <a href=\"/en/what-is-crypto-beginner-guide\">beginner guide to how crypto works</a>, then read our guide to <a href=\"/en/what-is-perpetual-futures-crypto\">what perpetual futures are in crypto</a>. With leverage, a small price move wipes out a large share of your margin. When the loss reaches the exchange's maintenance level, the platform closes the position automatically. That is a liquidation, and it is not a choice: the exchange sends a market order on your behalf, whatever the price on the book.</p>\n<p>The word \"cascade\" matters because those closing orders are themselves trades. A long position is closed by selling, so a wave of liquidated longs is a wave of market sell orders. Selling pushes the price down, and a lower price brings the next set of liquidation prices into range. The loop continues until the leveraged positions near the price are gone or buyers finally step in.</p>\n<p>Key terms you will meet in this article:</p>\n<ul><li><strong>Liquidation price:</strong> the price at which your margin no longer covers the loss and the exchange closes the position.</li><li><strong>Maintenance margin:</strong> the minimum equity the exchange requires to keep a position open.</li><li><strong>Market order:</strong> an order that executes immediately at the best available prices, even if they are poor.</li><li><strong>Order book depth:</strong> how much size is waiting at prices near the market.</li></ul>\n<p>Our article on <a href=\"/en/crypto-margin-call-explained\">how margin calls work in crypto</a> covers the warning signs that come before a liquidation.</p>\n<h2 id=\"2_how_does_a_crypto_liquidation_cascade_happen_step_by_step\">2. How Does A Crypto Liquidation Cascade Happen Step By Step?</h2>\n<figure><img src=\"/assets/img/posts/media/2026/11/how-a-crypto-liquidation-cascade-happens-step-by-step.webp\" alt=\"Five-step crypto liquidation cascade loop: price dips, margin hit, forced sell, price falls, next wave\" width=\"1920\" height=\"1080\" loading=\"lazy\" decoding=\"async\"><figcaption>How Does A Crypto Liquidation Cascade Happen Step By Step?</figcaption></figure>\n<p><strong>A crypto liquidation cascade usually runs through the same five stages: crowded positions, a trigger, the first forced sales, thinner liquidity, and a final burst.</strong> The sequence below is simplified, but it is the same loop that analysts describe after every large crash.</p>\n<ol><li><strong>Crowded positioning.</strong> Many traders hold the same direction with high leverage. Open interest, the total value of open contracts, climbs. Our guide to <a href=\"/en/what-is-open-interest-crypto-futures\">open interest in crypto futures</a> shows how to read that build-up.</li><li><strong>A trigger.</strong> It can be a data release, a headline, a large market sell order, or no clear reason at all. The trigger only needs to push the price into the first cluster of liquidation levels.</li><li><strong>The first forced sales.</strong> The most heavily leveraged accounts are closed first, because their liquidation prices sit closest to the market.</li><li><strong>Liquidity thins out.</strong> Market makers widen their quotes or pull orders when prices move fast. Each forced sale now moves the price more than the one before. This is the same effect described in our explainer on <a href=\"/en/what-is-slippage-in-crypto\">slippage in crypto</a>.</li><li><strong>The burst and the exhaustion.</strong> Liquidations accelerate, then run out of fuel once the nearest positions are cleared. Price often rebounds sharply because the selling was forced, not chosen.</li></ol>\n<h3 id=\"a_simple_worked_example\">A Simple Worked Example</h3>\n<p>The numbers below are illustrative and ignore fees and exchange-specific formulas. Assume Bitcoin trades at 100,000 USD.</p>\n<ul><li><strong>Group A</strong> holds 20x long positions. A fall of roughly 4% to 5% brings them to liquidation, around 95,500 USD.</li><li><strong>Group B</strong> holds 10x long positions. A fall of roughly 9% brings them to liquidation, around 91,000 USD.</li><li><strong>Group C</strong> holds 5x long positions. They survive until roughly 80,000 USD.</li></ul>\n<p>If a large sell order pushes the price to 95,500 USD, Group A is liquidated. Suppose their forced selling adds enough pressure to take the price to 91,000 USD. Now Group B is liquidated, and its forced selling reaches further down. Nobody in Group B changed their view of the market. The earlier wave simply moved the price to their liquidation line.</p>\n<p><strong>Higher leverage means a closer liquidation price, so the most leveraged traders are the fuel for the first stage of every cascade.</strong> To work out where your own line sits, follow our <a href=\"/en/how-to-calculate-liquidation-price\">guide to calculating your liquidation price with BTC examples</a>.</p>\n<h2 id=\"3_why_prices_drop_so_fast_liquidity_market_orders_and_funding\">3. Why Prices Drop So Fast: Liquidity, Market Orders And Funding</h2>\n<p><strong>Prices drop fast in a cascade because forced closures are market orders that arrive when the order book is at its thinnest.</strong> Three things combine to make the move sharper than ordinary selling.</p>\n<h3 id=\"forced_orders_do_not_wait_for_a_good_price\">Forced Orders Do Not Wait For A Good Price</h3>\n<p>A normal seller can place a limit order and wait. A liquidation engine cannot: it must close the position now. If the next bid is 0.5% lower, the order fills there, and the next order fills lower still. See our overview of <a href=\"/en/crypto-order-types-explained\">crypto order types</a> for the difference between limit and market execution.</p>\n<h3 id=\"liquidity_retreats_when_it_is_needed_most\">Liquidity Retreats When It Is Needed Most</h3>\n<p>Market makers manage their own risk. When volatility jumps, many reduce size or step back, so depth near the price falls. Less depth means each sale moves the price further. That is why a cascade can look disproportionate to the news that started it.</p>\n<h3 id=\"crowded_trades_leave_a_visible_footprint\">Crowded Trades Leave A Visible Footprint</h3>\n<p>When most traders lean the same way, funding rates on perpetual futures tend to rise because the crowded side pays the other side. Elevated funding is not a prediction, but it is a sign that many people hold the same leveraged bet. Our guide to <a href=\"/en/what-is-funding-rate-guide\">the funding rate and how to calculate it</a> explains the payment mechanism.</p>\n<h2 id=\"4_long_squeeze_crypto_moves_why_both_longs_and_shorts_get_hit\">4. Long Squeeze Crypto Moves: Why Both Longs And Shorts Get Hit</h2>\n<p><strong>A long squeeze is a cascade in which leveraged long positions are forced to sell into a falling price.</strong> The mirror image is a short squeeze, where leveraged shorts are forced to buy into a rising price. The mechanics are identical; only the direction changes.</p>\n<p>In a long squeeze, forced sells push the price down, which liquidates more longs. In a short squeeze, forced buys push the price up, which liquidates more shorts. In both cases, forced liquidations drive the move instead of reacting to it, and Bitcoin traders on either side can be caught.</p>\n<p>Three points help you tell a squeeze from a normal trend:</p>\n<ul><li><strong>Speed:</strong> the move happens in minutes, often with a long wick on the chart.</li><li><strong>Volume and liquidations spike together:</strong> exchange data shows a burst of closed positions during the move.</li><li><strong>Partial retracement:</strong> after the forced selling ends, the price often recovers part of the drop, because the sellers were not making a considered decision.</li></ul>\n<p>A rebound does not mean a cascade was harmless. If you were liquidated on the way down, your position is closed at the worst moment and you do not take part in the recovery.</p>\n<h3 id=\"what_happens_when_liquidations_cannot_cover_the_loss\">What Happens When Liquidations Cannot Cover The Loss</h3>\n<p>Sometimes the price gaps through a liquidation level so quickly that the position closes at a price worse than the bankruptcy price. The shortfall has to be covered by someone. Most platforms use an insurance fund first, which our article on the <a href=\"/en/insurance-fund-in-crypto-futures-explained\">insurance fund in crypto futures</a> describes. If the fund is not enough, some platforms use auto-deleveraging, closing profitable positions on the opposite side. Rules differ by platform, so read the contract specifications of the venue you use.</p>\n<h2 id=\"5_forced_liquidations_bitcoin_traders_faced_in_the_october_2025_crash\">5. Forced Liquidations Bitcoin Traders Faced In The October 2025 Crash</h2>\n<figure><img src=\"/assets/img/posts/media/2026/11/forced-liquidations-bitcoin-october-2025-crash.webp\" alt=\"Forced liquidations in Bitcoin: a tower of stacked leverage standing next to a glass tower collapsing\" width=\"1920\" height=\"1080\" loading=\"lazy\" decoding=\"async\"><figcaption>Forced Liquidations Bitcoin Traders Faced In The October 2025 Crash</figcaption></figure>\n<p><strong>The largest liquidation event on record at the time of writing took place on 10 October 2025, when CoinGlass reported about 19.13 billion USD of liquidations over 24 hours.</strong> According to a <a href=\"https://decrypt.co/343941/bitcoin-ethereum-dogecoin-down-record-19-billion-crypto-liquidations\">Decrypt report on the record liquidations</a>, the figure covered about 1.6 million traders, and Bitcoin fell from above 121,000 USD in the morning to below 106,000 USD in the afternoon, according to CoinGecko. CoinGlass itself warned that the real total was probably higher because some exchanges report only a sample of liquidation orders.</p>\n<p>An <a href=\"https://www.fticonsulting.com/insights/articles/crypto-crash-october-2025-leverage-met-liquidity\">FTI Consulting analysis of the October 2025 crash</a> describes the ingredients that match the loop in section 2:</p>\n<ul><li>open interest and funding rates were already elevated, with funding rising from about 10% to almost 30% annualized in the days before;</li><li>top-of-book depth for BTC fell by more than 90% on key venues that day, so forced orders moved prices far;</li><li>auto-deleveraging closed some profitable hedged positions, leaving those portfolios exposed.</li></ul>\n<p>Two months later, the same analysis notes, Bitcoin was about 30% below its early-October high and open interest was more than 40% below its peak. Figures from liquidation trackers are not audited, so treat them as estimates. The lesson is structural rather than about any single date: leverage, thin depth and automatic closures can turn a large move into a very large one.</p>\n<h2 id=\"6_how_to_read_a_liquidation_heatmap_without_misusing_it\">6. How To Read A Liquidation Heatmap Without Misusing It</h2>\n<figure><img src=\"/assets/img/posts/media/2026/11/how-to-read-a-liquidation-heatmap-without-misusing-it.webp\" alt=\"How to read a liquidation heatmap: a magnifying glass and a warning sign, an estimate and not a signal\" width=\"1920\" height=\"1080\" loading=\"lazy\" decoding=\"async\"><figcaption>How To Read A Liquidation Heatmap Without Misusing It</figcaption></figure>\n<p><strong>A liquidation heatmap is a chart that estimates where clusters of leveraged positions would be liquidated, drawn as bright bands at price levels above and below the market.</strong> Data providers build them by combining open interest with assumed leverage levels and entry prices. Because exchanges do not publish individual positions, every heatmap is a model, not a record.</p>\n<p>Use it as a map of where fuel might be, not as a signal:</p>\n<ul><li><strong>Bright bands near the price</strong> suggest a nearby cluster. Prices are sometimes drawn toward them, because forced orders there can move the market.</li><li><strong>Large unbalanced bands on one side</strong> show where a squeeze could be larger.</li><li><strong>Different providers disagree.</strong> Their assumptions about leverage differ, so compare more than one source before relying on any level.</li></ul>\n<p>Three common mistakes:</p>\n<ol><li><strong>Treating a band as a guaranteed target.</strong> Price may never visit it.</li><li><strong>Trading against the move because it \"must\" reverse.</strong> Forced selling can run well past a level.</li><li><strong>Ignoring your own level.</strong> Your liquidation price is the only band that you can control.</li></ol>\n<h2 id=\"7_how_to_protect_yourself_from_liquidation_cascades\">7. How To Protect Yourself From Liquidation Cascades</h2>\n<p><strong>You cannot predict a cascade, but you can make sure your position survives one.</strong> The steps below reduce the chance that a fast move forces you out.</p>\n<ol><li><strong>Use lower leverage.</strong> A lower multiple puts your liquidation price further from the market. Our guide to <a href=\"/en/what-is-leverage-in-crypto-trading\">leverage in crypto trading</a> shows the risk at each level.</li><li><strong>Know your margin mode.</strong> Isolated margin limits the loss to the margin assigned to one position, while cross margin shares your balance across positions. Compare them in <a href=\"/en/cross-margin-vs-isolated-margin\">cross margin versus isolated margin</a>.</li><li><strong>Place a stop-loss before your liquidation price.</strong> A stop you control closes the trade on your terms, which usually costs less than a forced closure. See <a href=\"/en/crypto-stop-loss-explained\">how to use a crypto stop-loss</a> for placement.</li><li><strong>Size positions from the loss you accept.</strong> Our <a href=\"/en/crypto-position-size-calculator-guide\">crypto position size calculator guide</a> walks through the maths.</li><li><strong>Keep spare margin.</strong> Extra margin moves your liquidation price away, though it also puts more of your balance at risk.</li><li><strong>Avoid crowded, high-funding trades with high leverage.</strong> When funding is elevated, many traders hold the same bet.</li></ol>\n<p><strong>Estimated risk per trade = position size × distance from entry to stop-loss.</strong> Keep that figure at a small share of your account, and do not move the stop further away just to avoid being stopped out.</p>\n<h2 id=\"frequently_asked_questions_faq_about_liquidation_cascades_in_crypto\">Frequently Asked Questions (FAQ) About Liquidation Cascades In Crypto</h2>\n<div data-block=\"faq\"><details open><summary><h3 id=\"what_is_a_liquidation_cascade_in_simple_terms\">What Is A Liquidation Cascade In Simple Terms?</h3>\n</summary><div data-role=\"answer\"><p>It is a chain reaction. Forced closures of leveraged positions push the price, the price move triggers more forced closures, and the cycle repeats until the nearby leveraged positions are gone. It needs leverage and thin liquidity to work.</p>\n</div>\n</details>\n<details><summary><h3 id=\"can_you_predict_a_crypto_liquidation_cascade\">Can You Predict A Crypto Liquidation Cascade?</h3>\n</summary><div data-role=\"answer\"><p>Not reliably. Open interest, funding rates and heatmaps show where leverage is crowded, but they do not say when or whether a trigger will arrive. Treat them as risk context, and focus on a position size that survives a sudden move.</p>\n</div>\n</details>\n<details><summary><h3 id=\"do_liquidation_cascades_only_hurt_long_traders\">Do Liquidation Cascades Only Hurt Long Traders?</h3>\n</summary><div data-role=\"answer\"><p>No. A long squeeze hits longs when the price falls, and a short squeeze hits shorts when the price rises. The mechanism is the same in both directions.</p>\n</div>\n</details>\n<details><summary><h3 id=\"can_a_liquidation_cascade_happen_in_spot_trading\">Can A Liquidation Cascade Happen In Spot Trading?</h3>\n</summary><div data-role=\"answer\"><p>Not in the same way. Spot holders are not forced to sell by a margin engine. Cascades come from leveraged derivatives and margin trading, although they can move spot prices too.</p>\n</div>\n</details>\n<details><summary><h3 id=\"why_does_price_often_rebound_after_a_cascade\">Why Does Price Often Rebound After A Cascade?</h3>\n</summary><div data-role=\"answer\"><p>The selling was forced rather than chosen. Once the nearby leveraged positions are cleared, that pressure disappears and buyers can return. A rebound is common but not guaranteed, and it does not help a trader who has already been liquidated.</p>\n</div>\n</details>\n</div>\n<h2 id=\"conclusion_respect_the_chain_reaction_not_just_the_price\">Conclusion: Respect The Chain Reaction, Not Just The Price</h2>\n<p>A liquidation cascade is what happens when leverage, forced market orders and thin liquidity meet. The price falls because positions are closed for the traders, not because every trader decided to sell. You cannot time it, but you can keep leverage modest, understand your liquidation price, and use stops that you set yourself. To go deeper, read our guide to <a href=\"/en/insurance-fund-in-crypto-futures-explained\">the insurance fund</a> and <a href=\"/en/how-to-calculate-liquidation-price\">how to calculate your liquidation price</a>.</p>\n<blockquote><p><strong>Disclaimer:</strong> This content is compiled by BackComTrader for information only and is not investment advice. Leveraged crypto trading carries a high risk of loss, including the loss of your whole margin. Figures from third-party trackers are estimates. Rules on crypto and derivatives differ by country, so check the rules where you live before you trade.</p>\n</blockquote>\n<aside data-block=\"top-brokers\" aria-label=\"Top Trusted Forex Brokers 2026\"><p data-role=\"badge\">★ Recommended</p>\n<p data-role=\"title\">Top Trusted Forex Brokers 2026</p>\n<ul><li><a href=\"https://go.backcom.io/exness\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/01/exness.webp\" alt=\"Exness\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Exness</strong><span data-role=\"rating\">4.9</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://go.backcom.io/xm\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/12/xm.webp\" alt=\"XM\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>XM</strong><span data-role=\"rating\">4.8</span><span data-role=\"label\">90% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://go.backcom.io/hfm\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/05/hfm.webp\" alt=\"HFM\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>HFM</strong><span data-role=\"rating\">4.7</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://go.backcom.io/vantage\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/03/idQAXq_VIl_logos.webp\" alt=\"Vantage\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Vantage</strong><span data-role=\"rating\">4.6</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://ic.com/?camp=95095\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/08/ICMarkets.webp\" alt=\"IC Markets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>IC Markets</strong><span data-role=\"rating\">4.6</span><span data-role=\"label\">$4 / lot Rebate</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://vtm.pro/la5-com/vi/0kpZyuRX\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/04/vtmarkets.webp\" alt=\"VTMarkets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>VTMarkets</strong><span data-role=\"rating\">4.5</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://go.backcom.io/ecmarkets\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/04/ec-markets.webp\" alt=\"ECMarkets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>ECMarkets</strong><span data-role=\"rating\">4.4</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://ultgo.com/la-com/ENGLISH/BX0KiiF3\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/12/ultima.webp\" alt=\"Ultima\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Ultima</strong><span data-role=\"rating\">4.4</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li></ul>\n</aside>",
+ "faq": [
+  {
+   "q": "What Is A Liquidation Cascade In Simple Terms?",
+   "a": "It is a chain reaction. Forced closures of leveraged positions push the price, the price move triggers more forced closures, and the cycle repeats until the nearby leveraged positions are gone. It needs leverage and thin liquidity to work."
+  },
+  {
+   "q": "Can You Predict A Crypto Liquidation Cascade?",
+   "a": "Not reliably. Open interest, funding rates and heatmaps show where leverage is crowded, but they do not say when or whether a trigger will arrive. Treat them as risk context, and focus on a position size that survives a sudden move."
+  },
+  {
+   "q": "Do Liquidation Cascades Only Hurt Long Traders?",
+   "a": "No. A long squeeze hits longs when the price falls, and a short squeeze hits shorts when the price rises. The mechanism is the same in both directions."
+  },
+  {
+   "q": "Can A Liquidation Cascade Happen In Spot Trading?",
+   "a": "Not in the same way. Spot holders are not forced to sell by a margin engine. Cascades come from leveraged derivatives and margin trading, although they can move spot prices too."
+  },
+  {
+   "q": "Why Does Price Often Rebound After A Cascade?",
+   "a": "The selling was forced rather than chosen. Once the nearby leveraged positions are cleared, that pressure disappears and buyers can return. A rebound is common but not guaranteed, and it does not help a trader who has already been liquidated."
+  }
+ ],
+ "related": [
+  "average-entry-price-crypto-futures-formula",
+  "okx-funding-rate-schedule-formula",
+  "sideways-market-forex-spot-range-trade"
+ ],
+ "alternates": {
+  "en": "/en/what-is-a-liquidation-cascade-crypto"
+ },
+ "blocks": [
+  "faq",
+  "top-brokers"
+ ],
+ "source": "https://backcom.io/en/what-is-a-liquidation-cascade-crypto",
+ "listReadingMinutes": 13,
+ "images": [
+  "/assets/img/posts/media/2026/11/what-is-a-liquidation-cascade-in-crypto.webp",
+  "/assets/img/posts/media/2026/11/how-a-crypto-liquidation-cascade-happens-step-by-step.webp",
+  "/assets/img/posts/media/2026/11/forced-liquidations-bitcoin-october-2025-crash.webp",
+  "/assets/img/posts/media/2026/11/how-to-read-a-liquidation-heatmap-without-misusing-it.webp",
+  "/assets/img/posts/uploads/2026/01/exness.webp",
+  "/assets/img/posts/uploads/2025/12/xm.webp",
+  "/assets/img/posts/uploads/2025/05/hfm.webp",
+  "/assets/img/posts/uploads/2026/03/idQAXq_VIl_logos.webp",
+  "/assets/img/posts/uploads/2026/08/ICMarkets.webp",
+  "/assets/img/posts/uploads/2026/04/vtmarkets.webp",
+  "/assets/img/posts/uploads/2026/04/ec-markets.webp",
+  "/assets/img/posts/uploads/2025/12/ultima.webp"
+ ]
+}

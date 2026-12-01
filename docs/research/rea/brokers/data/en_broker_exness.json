@@ -1,0 +1,266 @@
+[
+ {
+  "component": "CountUp",
+  "chunk": [
+   "/_next/static/chunks/3oydny16h041t.js",
+   "/_next/static/chunks/34ns1_wdcmu68.js",
+   "/_next/static/chunks/3zpv-smfm7y5p.js",
+   "/_next/static/chunks/3uav081ov7jhd.js",
+   "/_next/static/chunks/0mq4pou7nkrw4.js",
+   "/_next/static/chunks/0lndga4314193.js",
+   "/_next/static/chunks/42ujrnudpb9f-.js"
+  ],
+  "props": {
+   "value": "$7.96"
+  }
+ },
+ {
+  "component": "BrokerPageClient",
+  "chunk": [
+   "/_next/static/chunks/3oydny16h041t.js",
+   "/_next/static/chunks/34ns1_wdcmu68.js",
+   "/_next/static/chunks/3zpv-smfm7y5p.js",
+   "/_next/static/chunks/3uav081ov7jhd.js",
+   "/_next/static/chunks/0mq4pou7nkrw4.js",
+   "/_next/static/chunks/0lndga4314193.js",
+   "/_next/static/chunks/42ujrnudpb9f-.js"
+  ],
+  "props": {
+   "locale": "en"
+  }
+ },
+ {
+  "component": "RebateCalc",
+  "chunk": [
+   "/_next/static/chunks/3oydny16h041t.js",
+   "/_next/static/chunks/34ns1_wdcmu68.js",
+   "/_next/static/chunks/3zpv-smfm7y5p.js",
+   "/_next/static/chunks/3uav081ov7jhd.js",
+   "/_next/static/chunks/0mq4pou7nkrw4.js",
+   "/_next/static/chunks/0lndga4314193.js",
+   "/_next/static/chunks/42ujrnudpb9f-.js"
+  ],
+  "props": {
+   "kind": "forex",
+   "tiers": [
+    {
+     "key": "standard",
+     "label": "Standard",
+     "hue": "#8dff08",
+     "icon": "[svg]",
+     "art": [
+      "https://backcom.io/wp-content/uploads/2026/06/at-standard.png"
+     ]
+    },
+    {
+     "key": "pro",
+     "label": "Pro",
+     "hue": "#4f9dff",
+     "icon": "[svg]",
+     "art": [
+      "https://backcom.io/wp-content/uploads/2026/07/pro.png"
+     ]
+    },
+    {
+     "key": "raw",
+     "label": "Raw Spread & Zero",
+     "hue": "#2dd4bf",
+     "icon": "[svg]",
+     "art": [
+      "https://backcom.io/wp-content/uploads/2026/06/at-raw.png",
+      "https://backcom.io/wp-content/uploads/2026/06/at-zero.png"
+     ]
+    },
+    {
+     "key": "standard_cent",
+     "label": "Standard Cent",
+     "hue": "#f5c542",
+     "icon": "[svg]",
+     "art": [
+      "https://backcom.io/wp-content/uploads/2026/06/at-cent.png"
+     ]
+    }
+   ],
+   "rows": [
+    {
+     "symbol": "XAUUSD",
+     "label": "Gold (XAU/USD)",
+     "cells": {
+      "standard": 7.96,
+      "pro": 3.47,
+      "raw": 3,
+      "standard_cent": 0.0796
+     }
+    },
+    {
+     "symbol": "XAGUSD",
+     "label": "Silver (XAG/USD)",
+     "cells": {
+      "standard": 34,
+      "pro": 15,
+      "raw": 18.5,
+      "standard_cent": 0.34
+     }
+    },
+    {
+     "symbol": "USOIL",
+     "label": "WTI crude (USOIL)",
+     "cells": {
+      "standard": 5.6,
+      "pro": 2.5,
+      "raw": 2.37,
+      "standard_cent": 0.055999999999999994
+     }
+    },
+    {
+     "symbol": "UKOIL",
+     "label": "Brent crude (UKOIL)",
+     "cells": {
+      "standard": 6.8,
+      "pro": 3,
+      "raw": 12.51,
+      "standard_cent": 0.068
+     }
+    },
+    {
+     "symbol": "BTCUSD",
+     "label": "Bitcoin (BTC/USD)",
+     "cells": {
+      "standard": 2.55,
+      "pro": 1.12,
+      "raw": 1.75,
+      "standard_cent": 0.0255
+     }
+    },
+    {
+     "symbol": "ETHUSD",
+     "label": "Ethereum (ETH/USD)",
+     "cells": {
+      "standard": 0.4,
+      "pro": 0.17,
+      "raw": 0.12,
+      "standard_cent": 0.004
+     }
+    },
+    {
+     "symbol": "EURUSD",
+     "label": "EUR/USD",
+     "cells": {
+      "standard": 3.2,
+      "pro": 1.49,
+      "raw": 0.87,
+      "standard_cent": 0.032
+     }
+    },
+    {
+     "symbol": "GBPUSD",
+     "label": "GBP/USD",
+     "cells": {
+      "standard": 3.99,
+      "pro": 1.75,
+      "raw": 1.12,
+      "standard_cent": 0.039900000000000005
+     }
+    },
+    {
+     "symbol": "AUDUSD",
+     "label": "AUD/USD",
+     "cells": {
+      "standard": 3.6,
+      "pro": 1.49,
+      "raw": 1.12,
+      "standard_cent": 0.036000000000000004
+     }
+    },
+    {
+     "symbol": "USDJPY",
+     "label": "USD/JPY",
+     "cells": {
+      "standard": 2.64,
+      "pro": 1.09,
+      "raw": 0.75,
+      "standard_cent": 0.0264
+     }
+    },
+    {
+     "symbol": "USDCAD",
+     "label": "USD/CAD",
+     "cells": {
+      "standard": 4.48,
+      "pro": 1.92,
+      "raw": 1.25,
+      "standard_cent": 0.044800000000000006
+     }
+    },
+    {
+     "symbol": "USDCHF",
+     "label": "USD/CHF",
+     "cells": {
+      "standard": 6.17,
+      "pro": 2.67,
+      "raw": 2,
+      "standard_cent": 0.0617
+     }
+    },
+    {
+     "symbol": "NZDUSD",
+     "label": "NZD/USD",
+     "cells": {
+      "standard": 5.6,
+      "pro": 2.49,
+      "raw": 1.75,
+      "standard_cent": 0.055999999999999994
+     }
+    }
+   ],
+   "tier": "standard",
+   "symbol": "XAUUSD",
+   "s": {
+    "tier": "Account type",
+    "symbol": "Symbol",
+    "lots": "Lots per month",
+    "quick": "Quick pick",
+    "result": "You get back",
+    "month": "/ month",
+    "year": "a year",
+    "perLot": "/lot",
+    "cmp": "By account type",
+    "none": "This symbol isn’t offered on the selected account type — pick another one.",
+    "note": "Estimate based on the table above; actual rebates follow your closed volume.",
+    "risk": "A rebate lowers the cost of each trade; it does not turn a losing strategy into a winning one."
+   },
+   "cta": {
+    "href": "https://go.backcom.io/exness?utm_source=web-en&utm_medium=broker_hero&utm_campaign=broker-exness",
+    "label": "Get Rebate Now",
+    "target": "_blank",
+    "rel": "nofollow noopener sponsored"
+   }
+  }
+ },
+ {
+  "component": "BlogRating",
+  "chunk": [
+   "/_next/static/chunks/3oydny16h041t.js",
+   "/_next/static/chunks/34ns1_wdcmu68.js",
+   "/_next/static/chunks/3zpv-smfm7y5p.js",
+   "/_next/static/chunks/3uav081ov7jhd.js",
+   "/_next/static/chunks/0mq4pou7nkrw4.js",
+   "/_next/static/chunks/0lndga4314193.js",
+   "/_next/static/chunks/42ujrnudpb9f-.js"
+  ],
+  "props": {
+   "id": "/vi/broker/exness",
+   "score": 0,
+   "count": 0,
+   "locale": "en",
+   "size": 22,
+   "initial": {
+    "count": 4,
+    "sum": 20
+   },
+   "ariaLabel": "Rate Exness",
+   "stack": true,
+   "tx": "$undefined"
+  }
+ }
+]

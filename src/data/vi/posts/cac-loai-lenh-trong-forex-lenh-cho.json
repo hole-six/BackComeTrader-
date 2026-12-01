@@ -1,0 +1,194 @@
+{
+ "slug": "cac-loai-lenh-trong-forex-lenh-cho",
+ "lang": "vi",
+ "url": "/vi/cac-loai-lenh-trong-forex-lenh-cho",
+ "title": "Các Loại Lệnh Trong Forex: Lệnh Thị Trường, Lệnh Chờ, Stop Loss Và Take Profit",
+ "seoTitle": "Các Loại Lệnh Trong Forex: 8 Lệnh Và Cách Đặt Trên MT5",
+ "description": "Các loại lệnh trong forex: lệnh thị trường, lệnh chờ trong forex, buy limit và sell limit, buy stop và sell stop, stop loss và take profit trên MT4/MT5.",
+ "excerpt": "Bài giải thích 8 lệnh trên MT5 theo vị trí đặt, giá Bid hay Ask dùng để kích…",
+ "category": "kien-thuc",
+ "categoryName": "Kiến Thức Cơ Bản",
+ "categories": [
+  "kien-thuc",
+  "forex"
+ ],
+ "tags": [
+  "Forex"
+ ],
+ "author": "bermouth",
+ "reviewer": "",
+ "published": "2026-10-19",
+ "updated": "2026-10-19",
+ "publishedAt": "2026-10-19T00:00:00+00:00",
+ "updatedAt": "2026-10-19T09:32:22+00:00",
+ "readingMinutes": 13,
+ "cover": "/assets/img/posts/uploads/2026/10/cac-loai-lenh-trong-forex-thumbnail.webp",
+ "coverAlt": "Các loại lệnh trong forex: lệnh thị trường, lệnh chờ, stop loss và take profit",
+ "coverCard": "/assets/img/posts/uploads/2026/10/cac-loai-lenh-trong-forex-thumbnail-768x432.webp",
+ "summaryLabel": "Tóm tắt",
+ "summary": "Bài giải thích 8 lệnh trên MT5 theo vị trí đặt, giá Bid hay Ask dùng để kích hoạt và nguy cơ trượt giá hay lỡ lệnh của từng loại, kèm ví dụ số trên vàng XAUUSD giả định. Phần cuối hướng dẫn đặt lệnh chờ, chọn thời hạn GTC và tránh lỗi Invalid stops do Stops level.",
+ "toc": [
+  {
+   "id": "cac_loai_lenh_trong_forex_gom_nhung_gi_lenh_thi_truong_va_lenh_cho",
+   "text": "Các Loại Lệnh Trong Forex Gồm Những Gì: Lệnh Thị Trường Và Lệnh Chờ",
+   "level": 2
+  },
+  {
+   "id": "lenh_thi_truong_buy_sell_va_che_do_khop_lenh",
+   "text": "Lệnh Thị Trường: Buy, Sell Và Chế Độ Khớp Lệnh",
+   "level": 3
+  },
+  {
+   "id": "lenh_cho_trong_forex_la_gi",
+   "text": "Lệnh Chờ Trong Forex Là Gì?",
+   "level": 3
+  },
+  {
+   "id": "buy_limit_va_sell_limit_vao_lenh_khi_gia_hoi_ve_vung_da_chon",
+   "text": "Buy Limit Và Sell Limit: Vào Lệnh Khi Giá Hồi Về Vùng Đã Chọn",
+   "level": 2
+  },
+  {
+   "id": "vi_sao_chart_cham_ho_tro_ma_buy_limit_chua_khop",
+   "text": "Vì Sao Chart Chạm Hỗ Trợ Mà Buy Limit Chưa Khớp?",
+   "level": 3
+  },
+  {
+   "id": "buy_stop_va_sell_stop_vao_lenh_theo_pha_vo",
+   "text": "Buy Stop Và Sell Stop: Vào Lệnh Theo Phá Vỡ",
+   "level": 2
+  },
+  {
+   "id": "buy_stop_limit_va_sell_stop_limit_chi_co_tren_mt5",
+   "text": "Buy Stop Limit Và Sell Stop Limit Chỉ Có Trên MT5",
+   "level": 3
+  },
+  {
+   "id": "lenh_limit_va_lenh_stop_khac_nhau_o_khop_lenh_va_truot_gia",
+   "text": "Lệnh Limit Và Lệnh Stop Khác Nhau Ở Khớp Lệnh Và Trượt Giá",
+   "level": 3
+  },
+  {
+   "id": "stop_loss_va_take_profit_gia_kich_hoat_theo_bid_ask",
+   "text": "Stop Loss Và Take Profit: Giá Kích Hoạt Theo Bid, Ask",
+   "level": 2
+  },
+  {
+   "id": "dat_stop_loss_truoc_roi_moi_tinh_lot",
+   "text": "Đặt Stop Loss Trước Rồi Mới Tính Lot",
+   "level": 3
+  },
+  {
+   "id": "cach_dat_lenh_cho_tren_mt4_mt5_va_loi_thuong_gap",
+   "text": "Cách Đặt Lệnh Chờ Trên MT4, MT5 Và Lỗi Thường Gặp",
+   "level": 2
+  },
+  {
+   "id": "cac_buoc_dat_lenh_cho_tren_mt5",
+   "text": "Các Bước Đặt Lệnh Chờ Trên MT5",
+   "level": 3
+  },
+  {
+   "id": "thoi_han_lenh_cho_gtc_today_va_specified",
+   "text": "Thời Hạn Lệnh Chờ: GTC, Today Và Specified",
+   "level": 3
+  },
+  {
+   "id": "loi_invalid_stops_stops_level_va_freeze_level",
+   "text": "Lỗi Invalid Stops, Stops Level Và Freeze Level",
+   "level": 3
+  },
+  {
+   "id": "cau_hoi_thuong_gap_ve_cac_loai_lenh_trong_forex",
+   "text": "Câu Hỏi Thường Gặp Về Các Loại Lệnh Trong Forex",
+   "level": 2
+  },
+  {
+   "id": "buy_limit_khac_gi_buy_stop",
+   "text": "Buy Limit Khác Gì Buy Stop?",
+   "level": 3
+  },
+  {
+   "id": "nen_dung_lenh_thi_truong_hay_lenh_cho",
+   "text": "Nên Dùng Lệnh Thị Trường Hay Lệnh Chờ?",
+   "level": 3
+  },
+  {
+   "id": "tat_mt4_mt5_thi_lenh_cho_stop_loss_va_take_profit_con_chay_khong",
+   "text": "Tắt MT4, MT5 Thì Lệnh Chờ, Stop Loss Và Take Profit Còn Chạy Không?",
+   "level": 3
+  },
+  {
+   "id": "lenh_cho_trong_forex_co_bi_giu_ky_quy_khong",
+   "text": "Lệnh Chờ Trong Forex Có Bị Giữ Ký Quỹ Không?",
+   "level": 3
+  },
+  {
+   "id": "stop_loss_co_chac_chan_dong_dung_gia_da_dat_khong",
+   "text": "Stop Loss Có Chắc Chắn Đóng Đúng Giá Đã Đặt Không?",
+   "level": 3
+  },
+  {
+   "id": "ket_luan",
+   "text": "Kết Luận",
+   "level": 2
+  }
+ ],
+ "html": "<p>Cùng nhìn mức hỗ trợ trên biểu đồ vàng, một trader đặt Buy Limit tại đó nhưng lỡ lệnh, còn trader khác bị cắt lỗ lệnh Sell trước khi đường giá chạm Stop Loss. Hai tình huống này bắt nguồn từ cách <strong>các loại lệnh trong forex</strong> sử dụng giá Bid và Ask.</p>\n<p>MT5 có tám lệnh mở vị thế: hai lệnh thị trường và sáu <strong>lệnh chờ trong forex</strong>, còn MT4 chỉ có bốn lệnh chờ. <strong>Stop loss và take profit</strong> gắn với vị thế nên không tính vào tám lệnh. Trong bài viết này, BackComTrader sẽ giải thích vị trí đặt <strong>buy limit và sell limit</strong>, <strong>buy stop và sell stop</strong>, giá kích hoạt và lỗi thường gặp trên MT4, MT5.</p>\n<h2 id=\"cac_loai_lenh_trong_forex_gom_nhung_gi_lenh_thi_truong_va_lenh_cho\">Các Loại Lệnh Trong Forex Gồm Những Gì: Lệnh Thị Trường Và Lệnh Chờ</h2>\n<figure><img width=\"1024\" height=\"576\" src=\"/assets/img/posts/uploads/2026/10/vi-tri-4-lenh-cho-so-voi-gia-1024x576.webp\" alt=\"Các loại lệnh trong forex: Buy Stop và Sell Limit đặt trên giá, Buy Limit và Sell Stop đặt dưới giá, lệnh mua xét Ask còn lệnh bán xét Bid\" loading=\"lazy\" decoding=\"async\"><figcaption>Các Loại Lệnh Trong Forex Gồm Những Gì: Lệnh Thị Trường Và Lệnh Chờ</figcaption></figure>\n<p><strong>Các loại lệnh trong forex</strong> gồm lệnh thị trường yêu cầu mua hoặc bán theo giá hiện tại, và lệnh chờ chỉ kích hoạt khi giá đạt điều kiện đặt trước. Stop Loss và Take Profit là hai lệnh đặc biệt để đóng vị thế.</p>\n<ul><li><strong>Lệnh thị trường (2):</strong> Buy mua theo Ask, Sell bán theo Bid.</li><li><strong>Lệnh chờ (6 trên MT5, 4 trên MT4):</strong> Cả hai có Buy Limit, Sell Limit, Buy Stop và Sell Stop. MT5 thêm Buy Stop Limit và Sell Stop Limit.</li><li><strong>Lệnh gắn với vị thế:</strong> Stop Loss (SL) và Take Profit (TP) không tính vào tám lệnh.</li></ul>\n<p>Hiểu các loại lệnh trong forex bắt đầu từ việc phân biệt lệnh vào ngay với lệnh chờ giá.</p>\n<p>Các ví dụ dùng giá <strong>giả định</strong> XAUUSD Bid 4.200,00 / Ask 4.200,30, spread 0,30 USD, 1 lot vàng bằng 100 oz và 1 point bằng 0,01 USD. Với EURUSD, ví dụ dùng giá giả định Bid 1,12500 / Ask 1,12510.</p>\n<h3 id=\"lenh_thi_truong_buy_sell_va_che_do_khop_lenh\">Lệnh Thị Trường: Buy, Sell Và Chế Độ Khớp Lệnh</h3>\n<p>Instant Execution có thể trả requote nếu giá vượt mức Deviation cho phép. Request Execution yêu cầu trader xác nhận báo giá trước khi khớp, còn Market Execution để sàn quyết định giá khớp. Trong ngữ cảnh cổ phiếu Mỹ, <a href=\"https://www.investor.gov/introduction-investing/investing-basics/how-stock-markets-work/types-orders\" target=\"_blank\" rel=\"noopener noreferrer\">giải thích các loại lệnh của Investor.gov</a> cũng phân biệt khả năng khớp với việc khớp đúng giá mong muốn.</p>\n<h3 id=\"lenh_cho_trong_forex_la_gi\">Lệnh Chờ Trong Forex Là Gì?</h3>\n<p>Lệnh chờ được máy chủ sàn lưu và có thể kích hoạt khi trader tắt MT4/MT5. Trader có thể xem thêm <a href=\"/vi/su-khac-nhau-giua-mt4-va-mt5\">sự khác nhau giữa MT4 và MT5</a>. Tham khảo trực tiếp: <a href=\"https://www.metatrader5.com/en/terminal/help/trading/general_concept#pending_order\" target=\"_blank\" rel=\"noopener noreferrer\">định nghĩa lệnh chờ trong trợ giúp MetaTrader 5</a>.</p>\n<figure><div data-block=\"table\"><table><thead><tr><th data-align=\"left\">Lệnh</th><th data-align=\"left\">Vị trí so với giá hiện tại</th><th data-align=\"left\">Kích hoạt khi</th><th data-align=\"center\">Ví dụ Price</th><th data-align=\"left\">Mục đích</th></tr></thead><tbody><tr><td data-align=\"left\">Buy Limit</td><td data-align=\"left\">Dưới Ask</td><td data-align=\"left\">Ask ≤ Price</td><td data-align=\"center\">4.180,00</td><td data-align=\"left\">Chờ giá giảm về rồi mua</td></tr><tr><td data-align=\"left\">Sell Limit</td><td data-align=\"left\">Trên Bid</td><td data-align=\"left\">Bid ≥ Price</td><td data-align=\"center\">4.230,00</td><td data-align=\"left\">Chờ giá tăng lên rồi bán</td></tr><tr><td data-align=\"left\">Buy Stop</td><td data-align=\"left\">Trên Ask</td><td data-align=\"left\">Ask ≥ Price</td><td data-align=\"center\">4.225,00</td><td data-align=\"left\">Mua khi giá phá lên</td></tr><tr><td data-align=\"left\">Sell Stop</td><td data-align=\"left\">Dưới Bid</td><td data-align=\"left\">Bid ≤ Price</td><td data-align=\"center\">4.170,00</td><td data-align=\"left\">Bán khi giá phá xuống</td></tr><tr><td data-align=\"left\">Buy Stop Limit (MT5)</td><td data-align=\"left\">Stop trên Ask, Limit dưới Stop</td><td data-align=\"left\">Ask chạm Stop thì đặt Buy Limit</td><td data-align=\"center\">4.225,00 → 4.215,00</td><td data-align=\"left\">Chờ phá vỡ rồi hồi về</td></tr><tr><td data-align=\"left\">Sell Stop Limit (MT5)</td><td data-align=\"left\">Stop dưới Bid, Limit trên Stop</td><td data-align=\"left\">Bid chạm Stop thì đặt Sell Limit</td><td data-align=\"center\">4.170,00 → 4.180,00</td><td data-align=\"left\">Chờ phá vỡ rồi hồi về</td></tr></tbody></table>\n</div>\n</figure>\n<p><strong>Trong ví dụ forex bán lẻ này, lệnh chờ mua xét Ask còn lệnh chờ bán xét Bid khi kích hoạt.</strong></p>\n<h2 id=\"buy_limit_va_sell_limit_vao_lenh_khi_gia_hoi_ve_vung_da_chon\">Buy Limit Và Sell Limit: Vào Lệnh Khi Giá Hồi Về Vùng Đã Chọn</h2>\n<p><strong>Buy limit và sell limit</strong> là lệnh giới hạn đặt ở mức giá tốt hơn giá hiện tại:</p>\n<ul><li><strong>Buy Limit (lệnh mua giới hạn):</strong> Đặt dưới Ask và kích hoạt khi Ask giảm tới hoặc thấp hơn Price. Ví dụ giả định, lệnh 4.180,00 chờ giá giảm từ Ask 4.200,30 về hỗ trợ.</li><li><strong>Sell Limit (lệnh bán giới hạn):</strong> Đặt trên Bid và kích hoạt khi Bid tăng tới hoặc cao hơn Price. Lệnh giả định 4.230,00 chờ giá tăng về kháng cự.</li></ul>\n<p>Theo MetaTrader 5, lệnh limit khớp ở giá bằng hoặc tốt hơn mức đặt, nên không trượt giá âm khi khớp. Trader dùng buy limit và sell limit khi vùng giá vào quan trọng hơn khả năng chắc chắn có vị thế.</p>\n<h3 id=\"vi_sao_chart_cham_ho_tro_ma_buy_limit_chua_khop\">Vì Sao Chart Chạm Hỗ Trợ Mà Buy Limit Chưa Khớp?</h3>\n<p>Biểu đồ MT4/MT5 thông thường hiển thị Bid, còn Buy Limit xét Ask. Điểm này được giải thích thêm trong bài <a href=\"/vi/bid-ask-la-gi\">giá Bid và Ask</a>. Giả sử hỗ trợ trên chart là Bid 4.180,00 và spread giữ ở 0,30 USD. Buy Limit đặt tại 4.180,00 chỉ kích hoạt khi Ask xuống mức đó, tức Bid phải giảm tới 4.179,70.</p>\n<p>Để lệnh kích hoạt lúc Bid chạm 4.180,00, trader đặt Buy Limit <strong>cao hơn</strong> hỗ trợ, tại 4.180,30:</p>\n<p><strong>Giá đặt Buy Limit để khớp khi chart chạm hỗ trợ = Mức hỗ trợ trên chart + Spread</strong></p>\n<p>Khi <a href=\"/vi/spread-la-gi-trong-forex\">spread giãn lúc ra tin</a>, khoảng lệch có thể lớn hơn 0,30 USD.</p>\n<h2 id=\"buy_stop_va_sell_stop_vao_lenh_theo_pha_vo\">Buy Stop Và Sell Stop: Vào Lệnh Theo Phá Vỡ</h2>\n<figure><img width=\"1024\" height=\"576\" src=\"/assets/img/posts/uploads/2026/10/lenh-limit-va-lenh-stop-khac-nhau-1024x576.webp\" alt=\"Các loại lệnh trong forex: lệnh limit khớp bằng hoặc tốt hơn giá đặt nhưng có thể không khớp, lệnh stop bảo đảm khớp nhưng có thể trượt giá\" loading=\"lazy\" decoding=\"async\"><figcaption>Buy Stop Và Sell Stop: Vào Lệnh Theo Phá Vỡ</figcaption></figure>\n<p><strong>Buy stop và sell stop</strong> là lệnh chờ dừng, đặt ở mức kém thuận lợi hơn giá hiện tại:</p>\n<ul><li><strong>Buy Stop (lệnh mua dừng):</strong> Đặt trên Ask. Lệnh giả định 4.225,00 kích hoạt khi Ask tới mức này, lúc Bid trên chart có thể mới ở 4.224,70.</li><li><strong>Sell Stop (lệnh bán dừng):</strong> Đặt dưới Bid. Lệnh giả định 4.170,00 kích hoạt khi Bid giảm tới 4.170,00.</li></ul>\n<p>Giá giật hai chiều và spread giãn có thể kích hoạt lệnh rồi tạo giá khớp bất lợi. Khi <a href=\"/vi/huong-dan-trade-tin-cpi\">trade tin CPI</a>, trader cần kiểm tra những lệnh chờ đã đặt.</p>\n<h3 id=\"buy_stop_limit_va_sell_stop_limit_chi_co_tren_mt5\">Buy Stop Limit Và Sell Stop Limit Chỉ Có Trên MT5</h3>\n<p>Khi giá chạm mức stop trong ô Price, MT5 đặt lệnh limit tại mức ghi trong ô Stop Limit. Lệnh mới chỉ khớp nếu giá quay lại mức limit như các ví dụ trong bảng trên.</p>\n<h3 id=\"lenh_limit_va_lenh_stop_khac_nhau_o_khop_lenh_va_truot_gia\">Lệnh Limit Và Lệnh Stop Khác Nhau Ở Khớp Lệnh Và Trượt Giá</h3>\n<figure><div data-block=\"table\"><table><thead><tr><th data-align=\"left\">Nhóm lệnh</th><th data-align=\"left\">Giá khớp</th><th data-align=\"left\">Khả năng khớp</th><th data-align=\"left\">Rủi ro chính</th></tr></thead><tbody><tr><td data-align=\"left\">Buy Limit, Sell Limit</td><td data-align=\"left\">Bằng giá đặt hoặc tốt hơn</td><td data-align=\"left\">Không chắc</td><td data-align=\"left\">Giá không quay lại</td></tr><tr><td data-align=\"left\">Buy Stop, Sell Stop, Stop Loss</td><td data-align=\"left\">Có thể tệ hơn giá đặt</td><td data-align=\"left\">Ưu tiên khớp</td><td data-align=\"left\">Trượt giá khi biến động, gap</td></tr><tr><td data-align=\"left\">Buy Stop Limit, Sell Stop Limit</td><td data-align=\"left\">Không tệ hơn giá Limit</td><td data-align=\"left\">Không chắc</td><td data-align=\"left\">Giá chạy nhanh, không hồi</td></tr></tbody></table>\n</div>\n</figure>\n<blockquote><p>Lệnh limit giữ mức giá nhưng có thể lỡ lệnh. Lệnh stop, kể cả Stop Loss, ưu tiên việc khớp nhưng có thể trượt giá. Stop Limit giới hạn giá bằng cách chấp nhận khả năng không khớp.</p>\n</blockquote>\n<p>Ví dụ <strong>giả định</strong>, Sell Stop 4.170,00 với khối lượng 0,02 lot khớp tại 4.168,50 khi giá giật mạnh. Trượt 1,50 USD × 0,02 lot × 100 oz/lot tạo chênh lệch <strong>3 USD</strong>. MetaQuotes mô tả lệnh stop được <strong>bảo đảm khớp, không bảo đảm giá</strong>. Tham khảo trực tiếp: <a href=\"https://www.metatrader5.com/en/terminal/help/trading/performing_deals#pending_stop\" target=\"_blank\" rel=\"noopener noreferrer\">cách MetaTrader 5 khớp lệnh stop và lệnh limit</a>.</p>\n<p>Take Profit có thể khớp khác mức đặt, kể cả theo hướng có lợi, tùy sàn. BackComTrader không xếp lệnh nào “tốt hơn” vì mỗi loại phục vụ một kịch bản vào lệnh và mức trượt giá chấp nhận khác nhau.</p>\n<h2 id=\"stop_loss_va_take_profit_gia_kich_hoat_theo_bid_ask\">Stop Loss Và Take Profit: Giá Kích Hoạt Theo Bid, Ask</h2>\n<figure><img width=\"1024\" height=\"576\" src=\"/assets/img/posts/uploads/2026/10/stop-loss-take-profit-bid-ask-1024x576.webp\" alt=\"Các loại lệnh trong forex với stop loss và take profit: vị thế Buy xét Bid, vị thế Sell xét Ask, ví dụ giả định SL Sell 4.230,00 chạm khi Bid 4.229,70\" loading=\"lazy\" decoding=\"async\"><figcaption>Stop Loss Và Take Profit: Giá Kích Hoạt Theo Bid, Ask</figcaption></figure>\n<p><strong>Stop loss và take profit</strong> gắn với vị thế hoặc lệnh chờ. Stop Loss (SL) đóng vị thế khi giá đi ngược tới mức cắt lỗ, còn Take Profit (TP) đóng vị thế khi đạt mức chốt lời:</p>\n<ul><li><strong>Đóng toàn bộ vị thế:</strong> SL hoặc TP kích hoạt sẽ đóng hết vị thế liên quan.</li><li><strong>Đi cùng lệnh chờ:</strong> Vị thế mở từ lệnh chờ nhận các mức SL/TP đã ghi.</li><li><strong>Chờ vị thế hình thành:</strong> SL/TP của lệnh chờ chưa khớp không tự kích hoạt.</li></ul>\n<figure><div data-block=\"table\"><table><thead><tr><th data-align=\"left\">Vị thế</th><th data-align=\"left\">Stop Loss đặt</th><th data-align=\"left\">Take Profit đặt</th><th data-align=\"left\">Giá dùng để xét</th></tr></thead><tbody><tr><td data-align=\"left\">Buy</td><td data-align=\"left\">Dưới Bid</td><td data-align=\"left\">Trên Bid</td><td data-align=\"left\">Bid, trùng đường chart</td></tr><tr><td data-align=\"left\">Sell</td><td data-align=\"left\">Trên Ask</td><td data-align=\"left\">Dưới Ask</td><td data-align=\"left\">Ask, cao hơn chart một khoảng spread</td></tr></tbody></table>\n</div>\n</figure>\n<p>Với vị thế Sell vàng <strong>giả định</strong>, SL 4.230,00 kích hoạt khi Ask chạm mức này. Nếu spread vẫn là 0,30 USD, Bid trên chart mới ở <strong>4.229,70</strong>. Ngược lại, TP Sell 4.170,00 chỉ kích hoạt khi Bid xuống <strong>4.169,70</strong>, vì lúc đó Ask mới chạm 4.170,00. SL Buy giả định 4.170,30 kích hoạt khi Bid về mức đó.</p>\n<p>MT4 xác nhận biểu đồ lịch sử vẽ theo Bid trong <a href=\"https://www.metatrader4.com/en/trading-platform/help/positions/orders\" target=\"_blank\" rel=\"noopener noreferrer\">trang Order Types của MetaTrader 4</a>. Để thấy Ask, trên MT4 mở Properties, tab Common và bật Show Ask line. Trên MT5, mở Properties, tab Show và bật Show Ask price line.</p>\n<h3 id=\"dat_stop_loss_truoc_roi_moi_tinh_lot\">Đặt Stop Loss Trước Rồi Mới Tính Lot</h3>\n<p>Giả sử vốn <strong>2.000 USD</strong> và mức rủi ro <strong>1%</strong>, số tiền rủi ro mỗi lệnh là <strong>20 USD</strong>.</p>\n<blockquote><p data-align=\"center\"><strong>Lot = Số tiền rủi ro ÷ Lỗ của 1 lot khi chạm Stop Loss</strong></p>\n</blockquote>\n<figure><div data-block=\"table\"><table><thead><tr><th data-align=\"left\">Hạng mục</th><th data-align=\"center\">XAUUSD</th><th data-align=\"center\">EURUSD</th></tr></thead><tbody><tr><td data-align=\"left\">Lệnh vào</td><td data-align=\"center\">Buy Limit 4.180,30</td><td data-align=\"center\">Buy Stop 1,12800</td></tr><tr><td data-align=\"left\">Stop Loss (khoảng cách)</td><td data-align=\"center\">4.170,30 (10 USD)</td><td data-align=\"center\">1,12550 (25 pip)</td></tr><tr><td data-align=\"left\">Take Profit (khoảng cách)</td><td data-align=\"center\">4.200,30 (20 USD)</td><td data-align=\"center\">1,13300 (50 pip)</td></tr><tr><td data-align=\"left\">Lỗ của 1 lot tại SL</td><td data-align=\"center\">1.000 USD</td><td data-align=\"center\">250 USD</td></tr><tr><td data-align=\"left\">Lot theo rủi ro 20 USD</td><td data-align=\"center\">0,02</td><td data-align=\"center\">0,08</td></tr><tr><td data-align=\"left\">Lỗ tại SL / lãi tại TP</td><td data-align=\"center\">20 / 40 USD</td><td data-align=\"center\">20 / 40 USD</td></tr></tbody></table>\n</div>\n</figure>\n<p>EURUSD tính 10 USD/pip/lot, và cả hai ví dụ đều có tỷ lệ R:R <strong>1:2</strong>. Nếu SL lệnh vàng 0,02 lot trượt thêm 1,50 USD, khoản lỗ có thể thành <strong>23 USD</strong> thay vì 20 USD.</p>\n<p>Trader có thể nhập số dư, tỷ lệ rủi ro và khoảng SL vào <a href=\"/vi/tools/position-size-calculator\">công cụ tính lot theo quy tắc 1%</a>, với kết quả chưa gồm spread, phí qua đêm và trượt giá.</p>\n<h2 id=\"cach_dat_lenh_cho_tren_mt4_mt5_va_loi_thuong_gap\">Cách Đặt Lệnh Chờ Trên MT4, MT5 Và Lỗi Thường Gặp</h2>\n<figure><img width=\"1024\" height=\"576\" src=\"/assets/img/posts/uploads/2026/10/loi-invalid-stops-stops-level-1024x576.webp\" alt=\"Các loại lệnh trong forex và lỗi Invalid Stops: vùng stops level quanh giá hiện tại không đặt được lệnh chờ, ví dụ giả định 50 point bằng 0,50 USD\" loading=\"lazy\" decoding=\"async\"><figcaption>Cách Đặt Lệnh Chờ Trên MT4, MT5 Và Lỗi Thường Gặp</figcaption></figure>\n<h3 id=\"cac_buoc_dat_lenh_cho_tren_mt5\">Các Bước Đặt Lệnh Chờ Trên MT5</h3>\n<ol><li><strong>Mở cửa sổ lệnh:</strong> Chuột phải mã trong Market Watch rồi chọn New order, hoặc nhấn F9.</li><li><strong>Chọn loại lệnh:</strong> Chọn Pending order và loại cần đặt trong ô Type hoặc thanh bên, tùy phiên bản MT5.</li><li><strong>Nhập khối lượng và giá:</strong> Điền Volume theo lot, Price là mức kích hoạt, và ô Stop Limit nếu dùng Stop Limit.</li><li><strong>Đặt SL và TP:</strong> Điền mức cắt lỗ, chốt lời. Giá trị 0 nghĩa là chưa đặt lệnh tương ứng.</li><li><strong>Chọn thời hạn:</strong> Kiểm tra Expiration và Fill Policy. Ô mờ nghĩa là máy chủ sàn không cho đổi.</li><li><strong>Bấm Place:</strong> Nếu nút mờ, kiểm tra giá đặt đúng phía và đủ xa giá hiện tại hay chưa.</li></ol>\n<p>Trader cũng có thể chuột phải mức giá trên chart rồi chọn Trading. Trong tab Trade, mục Modify or delete cho phép sửa hoặc xóa lệnh chờ, trừ Volume, Fill Policy và comment. MT4 dùng F9, chọn Pending Order, một trong bốn lệnh, rồi nhập at price và Expiry. Ứng dụng MT5 trên điện thoại có Price, Stop Limit, SL, TP và Expiration.</p>\n<h3 id=\"thoi_han_lenh_cho_gtc_today_va_specified\">Thời Hạn Lệnh Chờ: GTC, Today Và Specified</h3>\n<ul><li><strong>GTC (Good Till Canceled):</strong> Chờ đến khi trader tự xóa.</li><li><strong>Today:</strong> Chỉ có hiệu lực trong ngày giao dịch hiện tại.</li><li><strong>Specified:</strong> Hết hiệu lực tại thời điểm đã chọn.</li><li><strong>Specified day:</strong> Hết hạn lúc 00:00 ngày chọn hoặc thời điểm giao dịch gần nhất nếu thị trường đóng cửa.</li><li><strong>MT4:</strong> Dùng ô Expiry, với thời điểm hết hạn cách lúc đặt ít nhất 10 phút.</li></ul>\n<p>Lệnh hết hạn ghi <strong>Expired</strong>, còn lệnh xóa tay ghi <strong>Canceled</strong> trong History.</p>\n<h3 id=\"loi_invalid_stops_stops_level_va_freeze_level\">Lỗi Invalid Stops, Stops Level Và Freeze Level</h3>\n<p><strong>Stops level</strong> là khoảng cách tối thiểu tính bằng point từ giá hiện tại tới SL, TP hoặc lệnh chờ. Đặt quá gần có thể bị máy chủ từ chối với lỗi <em>Invalid stops</em>. Khoảng cách được tính như sau:</p>\n<blockquote><p data-align=\"center\"><strong>Khoảng cách tối thiểu = Stops level (point) × Kích thước 1 point</strong></p>\n</blockquote>\n<p>Giả sử Stops level vàng là <strong>50 point = 0,50 USD</strong>, với Bid 4.200,00 và Ask 4.200,30. Các mức hợp lệ gần nhất theo ví dụ là:</p>\n<ul><li><strong>Buy Limit:</strong> Từ 4.199,80 trở xuống, tính từ Ask.</li><li><strong>Buy Stop:</strong> Từ 4.200,80 trở lên, tính từ Ask.</li><li><strong>Sell Limit:</strong> Từ 4.200,50 trở lên, tính từ Bid.</li><li><strong>Sell Stop:</strong> Từ 4.199,50 trở xuống, tính từ Bid.</li><li><strong>SL/TP của vị thế:</strong> Buy cần SL ≤ 4.199,50 và TP ≥ 4.200,50. Sell cần SL ≥ 4.200,80 và TP ≤ 4.199,80.</li></ul>\n<p>Trader xem Stops level bằng cách chuột phải mã trong Market Watch rồi mở Specification. Stops level hiển thị 0 vẫn có thể chịu giới hạn động từ máy chủ.</p>\n<p><strong>Freeze level</strong> có thể cản việc sửa hoặc xóa lệnh gần giá thị trường. Ví dụ giả định 20 point = 0,20 USD, Buy Limit 4.180,00 có thể không sửa được khi Ask về 4.180,15. Khi thấy <em>Invalid price</em>, <em>Invalid stops</em> hoặc nút Place mờ, trader cần kiểm tra vị trí giá, khoảng cách và điều kiện sửa lệnh.</p>\n<h2 id=\"cau_hoi_thuong_gap_ve_cac_loai_lenh_trong_forex\">Câu Hỏi Thường Gặp Về Các Loại Lệnh Trong Forex</h2>\n<div data-block=\"faq\"><details open><summary><h3 id=\"buy_limit_khac_gi_buy_stop\">Buy Limit Khác Gì Buy Stop?</h3>\n</summary><div data-role=\"answer\"><p>Buy Limit đặt dưới Ask, như mức giả định 4.180,00 khi Ask đang 4.200,30, còn Buy Stop đặt trên Ask, như mức 4.225,00. Trong cặp <strong>buy limit và sell limit</strong>, Sell Limit nằm trên giá. Trong cặp <strong>buy stop và sell stop</strong>, Sell Stop nằm dưới giá.</p>\n</div>\n</details>\n<details><summary><h3 id=\"nen_dung_lenh_thi_truong_hay_lenh_cho\">Nên Dùng Lệnh Thị Trường Hay Lệnh Chờ?</h3>\n</summary><div data-role=\"answer\"><p>Lệnh thị trường phù hợp khi trader cần vào ngay và chấp nhận giá khớp có thể thay đổi hoặc nhận requote. Lệnh chờ phù hợp khi đã chọn mức giá và không theo dõi chart liên tục. Với các loại lệnh trong forex, trader nên xác định SL trước khi gửi lệnh.</p>\n</div>\n</details>\n<details><summary><h3 id=\"tat_mt4_mt5_thi_lenh_cho_stop_loss_va_take_profit_con_chay_khong\">Tắt MT4, MT5 Thì Lệnh Chờ, Stop Loss Và Take Profit Còn Chạy Không?</h3>\n</summary><div data-role=\"answer\"><p>Có, vì lệnh chờ, SL và TP được xử lý trên máy chủ sàn nên vẫn có thể kích hoạt khi máy tính tắt. Trailing Stop cần nền tảng hoạt động để tiếp tục dời SL, còn mức SL đã đặt vẫn tồn tại. Nếu cần cơ chế này chạy liên tục, trader có thể tìm hiểu <a href=\"/vi/vps-forex-la-gi-cach-dung-vps-mt5\">VPS forex</a>. Cách cài và chọn khoảng cách cho lệnh này có trong bài <a href=\"/vi/trailing-stop-la-gi-cach-cai-mt5\">trailing stop là gì</a>.</p>\n</div>\n</details>\n<details><summary><h3 id=\"lenh_cho_trong_forex_co_bi_giu_ky_quy_khong\">Lệnh Chờ Trong Forex Có Bị Giữ Ký Quỹ Không?</h3>\n</summary><div data-role=\"answer\"><p>Tùy sàn và loại lệnh, MT5 cho phép tính ký quỹ riêng cho lệnh chờ nếu tỷ lệ sàn đặt khác 0. Khi kích hoạt mà ký quỹ trống không đủ, lệnh có thể bị hủy với trạng thái <strong>Rejected</strong> trong History, nên trader cần kiểm tra Specification và <a href=\"/vi/cach-tinh-margin-margin-la-gi\">cách tính margin</a>.</p>\n</div>\n</details>\n<details><summary><h3 id=\"stop_loss_co_chac_chan_dong_dung_gia_da_dat_khong\">Stop Loss Có Chắc Chắn Đóng Đúng Giá Đã Đặt Không?</h3>\n</summary><div data-role=\"answer\"><p>Không, vì SL có thể khớp ở giá tệ hơn khi ra tin, thanh khoản mỏng hoặc <a href=\"/vi/gap-gia-la-gi-gap-dau-tuan\">gap cuối tuần</a>. Nếu thao tác đóng chưa thực hiện được, MT5 có thể thử kích hoạt lại ở tick tiếp theo đủ điều kiện. Trader nên tính khả năng lỗ vượt dự kiến khi chọn khối lượng, đặc biệt trước thời điểm thị trường biến động mạnh.</p>\n</div>\n</details>\n</div>\n<h2 id=\"ket_luan\">Kết Luận</h2>\n<p>Hiểu các loại lệnh trong forex đòi hỏi trader nhìn đồng thời ba yếu tố: lệnh nằm trên hay dưới giá hiện tại, xét Bid hay Ask, và ưu tiên mức giá hay khả năng khớp. Trước khi gửi lệnh, trader nên:</p>\n<ul><li>Bật đường Ask để theo dõi lệnh mua và vị thế Sell.</li><li>Kiểm tra Stops level trong Specification khi đặt lệnh chờ trong forex.</li><li>Gắn stop loss và take profit theo mức rủi ro đã tính.</li><li>Xóa lệnh chờ không còn phù hợp trước tin lớn.</li></ul>\n<p>Bài <a href=\"/vi/quan-ly-von-forex-va-cach-tinh-lot\">quản lý vốn forex</a> giúp trader nối khoảng SL với khối lượng giao dịch.</p>\n<blockquote><p><strong>Disclaimer:</strong> Nội dung được BackComTrader tổng hợp để tham khảo, không phải lời khuyên đầu tư hay khuyến nghị giao dịch. Forex và CFD có đòn bẩy có thể khiến trader mất toàn bộ vốn. Giá vàng, EURUSD, Stops level và freeze level trong bài đều là số giả định.</p>\n</blockquote>\n<aside data-block=\"top-brokers\" aria-label=\"Top sàn Forex uy tín 2026\"><p data-role=\"badge\">★ Đề xuất</p>\n<p data-role=\"title\">Top sàn Forex uy tín 2026</p>\n<ul><li><a href=\"https://go.backcom.io/exness\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/01/exness.webp\" alt=\"Exness\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Exness</strong><span data-role=\"rating\">4.9</span><span data-role=\"label\">100% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://go.backcom.io/xm\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/12/xm.webp\" alt=\"XM\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>XM</strong><span data-role=\"rating\">4.8</span><span data-role=\"label\">90% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://go.backcom.io/hfm\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/05/hfm.webp\" alt=\"HFM\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>HFM</strong><span data-role=\"rating\">4.7</span><span data-role=\"label\">100% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://go.backcom.io/vantage\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/03/idQAXq_VIl_logos.webp\" alt=\"Vantage\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Vantage</strong><span data-role=\"rating\">4.6</span><span data-role=\"label\">100% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://ic.com/?camp=95095\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/08/ICMarkets.webp\" alt=\"IC Markets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>IC Markets</strong><span data-role=\"rating\">4.6</span><span data-role=\"label\">Hoàn phí $4 / lot</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://vtm.pro/la5-com/vi/0kpZyuRX\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/04/vtmarkets.webp\" alt=\"VTMarkets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>VTMarkets</strong><span data-role=\"rating\">4.5</span><span data-role=\"label\">100% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://go.backcom.io/ecmarkets\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/04/ec-markets.webp\" alt=\"ECMarkets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>ECMarkets</strong><span data-role=\"rating\">4.4</span><span data-role=\"label\">100% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://ultgo.com/la-com/ENGLISH/BX0KiiF3\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/12/ultima.webp\" alt=\"Ultima\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Ultima</strong><span data-role=\"rating\">4.4</span><span data-role=\"label\">100% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li></ul>\n</aside>",
+ "faq": [
+  {
+   "q": "Buy Limit Khác Gì Buy Stop?",
+   "a": "Buy Limit đặt dưới Ask, như mức giả định 4.180,00 khi Ask đang 4.200,30, còn Buy Stop đặt trên Ask, như mức 4.225,00. Trong cặp buy limit và sell limit, Sell Limit nằm trên giá. Trong cặp buy stop và sell stop, Sell Stop nằm dưới giá."
+  },
+  {
+   "q": "Nên Dùng Lệnh Thị Trường Hay Lệnh Chờ?",
+   "a": "Lệnh thị trường phù hợp khi trader cần vào ngay và chấp nhận giá khớp có thể thay đổi hoặc nhận requote. Lệnh chờ phù hợp khi đã chọn mức giá và không theo dõi chart liên tục. Với các loại lệnh trong forex, trader nên xác định SL trước khi gửi lệnh."
+  },
+  {
+   "q": "Tắt MT4, MT5 Thì Lệnh Chờ, Stop Loss Và Take Profit Còn Chạy Không?",
+   "a": "Có, vì lệnh chờ, SL và TP được xử lý trên máy chủ sàn nên vẫn có thể kích hoạt khi máy tính tắt. Trailing Stop cần nền tảng hoạt động để tiếp tục dời SL, còn mức SL đã đặt vẫn tồn tại. Nếu cần cơ chế này chạy liên tục, trader có thể tìm hiểu VPS forex. Cách cài và chọn khoảng cách cho lệnh này có trong bài trailing stop là gì."
+  },
+  {
+   "q": "Lệnh Chờ Trong Forex Có Bị Giữ Ký Quỹ Không?",
+   "a": "Tùy sàn và loại lệnh, MT5 cho phép tính ký quỹ riêng cho lệnh chờ nếu tỷ lệ sàn đặt khác 0. Khi kích hoạt mà ký quỹ trống không đủ, lệnh có thể bị hủy với trạng thái Rejected trong History, nên trader cần kiểm tra Specification và cách tính margin."
+  },
+  {
+   "q": "Stop Loss Có Chắc Chắn Đóng Đúng Giá Đã Đặt Không?",
+   "a": "Không, vì SL có thể khớp ở giá tệ hơn khi ra tin, thanh khoản mỏng hoặc gap cuối tuần. Nếu thao tác đóng chưa thực hiện được, MT5 có thể thử kích hoạt lại ở tick tiếp theo đủ điều kiện. Trader nên tính khả năng lỗ vượt dự kiến khi chọn khối lượng, đặc biệt trước thời điểm thị trường biến động mạnh."
+  }
+ ],
+ "related": [
+  "sideway-la-gi-thi-truong-di-ngang-forex",
+  "cach-tinh-lot-xm-theo-loai-tai-khoan",
+  "san-forex-cho-scalping-tieu-chi-chon"
+ ],
+ "alternates": {
+  "vi": "/vi/cac-loai-lenh-trong-forex-lenh-cho",
+  "en": "/en/forex-order-types-mt5-guide"
+ },
+ "blocks": [
+  "faq",
+  "table",
+  "top-brokers"
+ ],
+ "source": "https://backcom.io/vi/cac-loai-lenh-trong-forex-lenh-cho",
+ "listReadingMinutes": 13,
+ "images": [
+  "/assets/img/posts/uploads/2026/10/vi-tri-4-lenh-cho-so-voi-gia-1024x576.webp",
+  "/assets/img/posts/uploads/2026/10/lenh-limit-va-lenh-stop-khac-nhau-1024x576.webp",
+  "/assets/img/posts/uploads/2026/10/stop-loss-take-profit-bid-ask-1024x576.webp",
+  "/assets/img/posts/uploads/2026/10/loi-invalid-stops-stops-level-1024x576.webp",
+  "/assets/img/posts/uploads/2026/01/exness.webp",
+  "/assets/img/posts/uploads/2025/12/xm.webp",
+  "/assets/img/posts/uploads/2025/05/hfm.webp",
+  "/assets/img/posts/uploads/2026/03/idQAXq_VIl_logos.webp",
+  "/assets/img/posts/uploads/2026/08/ICMarkets.webp",
+  "/assets/img/posts/uploads/2026/04/vtmarkets.webp",
+  "/assets/img/posts/uploads/2026/04/ec-markets.webp",
+  "/assets/img/posts/uploads/2025/12/ultima.webp"
+ ],
+ "rating": {
+  "score": 0,
+  "count": 0
+ }
+}

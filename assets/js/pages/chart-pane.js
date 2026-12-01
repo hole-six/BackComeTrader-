@@ -1,0 +1,648 @@
+/* BackComTrader chart — one chart pane (a cell of the multi-chart layout).
+ * Owns a lightweight-charts instance, the main series (10 chart types incl. Renko / P&F / Kagi / Line Break),
+ * indicators (series + one overlay primitive for fills, zones, regime shading, volume profile and P&F glyphs),
+ * the drawing layer, legend/HUD, bar-close countdown, lazy history and live updates.
+ * Created by chart.js: window.BCChartPane.create(ctx, index). ctx is the app context (state, theme, dialogs, sync hooks).
+ */
+(function () {
+  'use strict';
+  const NON_TIME = { renko: 1, pnf: 1, kagi: 1, linebreak: 1 };
+
+  function create(ctx, i) {
+    const { LWC, DATA, IND, CORE, T, LANG } = ctx;
+    const cell = () => ctx.S.cells[i];
+    const esc = ctx.esc, ic = ctx.ic;
+    const el = document.createElement('div');
+    el.className = 'ch-cell'; el.dataset.i = i;
+    el.innerHTML = `<div class="ch-chart"${i === 0 ? ' id="ch-chart"' : ''}></div><div class="ch-legend"></div><div class="ch-pane-legends"></div>
+      <div class="ch-countdown" hidden></div><div class="ch-state"${i === 0 ? ' id="ch-state"' : ''} hidden></div>
+      <button type="button" class="ch-golive" hidden title="${esc(T.realtime)} (Home)">${ic('chev')}</button>`;
+    const chartEl = el.querySelector('.ch-chart'), legendEl = el.querySelector('.ch-legend'), paneLegEl = el.querySelector('.ch-pane-legends');
+    const cdEl = el.querySelector('.ch-countdown'), stateEl = el.querySelector('.ch-state'), goEl = el.querySelector('.ch-golive');
+
+    let TH = ctx.theme(cell().s);
+    let SYM = DATA.resolve(cell().sym) || DATA.resolve('XAUUSD'), DP = 2;
+    let bars = [], disp = [], calcB = [], mainSeries = null, markersApi = null, wm = null, hasMore = true, loadingMore = false, token = 0, unLive = null, lastShown = null, daily = null, crossY = null;
+    let mainKind = '', lastIndAt = 0, indTimer = 0, destroyed = false, viewReady = false, viewT = 0;
+    const ind = new Map();
+    const fmt = (p) => (p == null || isNaN(p) ? '—' : Number(p).toFixed(DP));
+    const tf = () => cell().tf;
+    const tfSec = () => DATA.tfSecOf(tf()) || CORE.tfSecs(tf());
+    const isNonTime = () => !!NON_TIME[cell().type];
+    const rgba = ctx.rgba;
+    const PX = window.BCPine;
+    // market-session family of the symbol: fx (forex / metals / energy / indices: Sun 17:00 → Fri 17:00 New York), usstock, daily, crypto
+    const sessionKind = () => (SYM.provider === 'ratio' ? 'ratio' : SYM.kind === 'daily' ? 'daily' : ['forex', 'commodity', 'index'].includes(SYM.cat) ? 'fx' : SYM.cat === 'stock' ? 'usstock' : 'crypto');
+    const sessionLive = (now) => (PX ? PX.sessionLive(sessionKind(), now, CORE) : true);
+
+    // ---------- chart ----------
+    function options() {
+      const s = cell().s;
+      return {
+        autoSize: true,
+        layout: {
+          background: { type: LWC.ColorType.Solid, color: TH.bg }, textColor: TH.text, fontFamily: TH.font, fontSize: 11, attributionLogo: i === 0,
+          panes: { separatorColor: TH.hair, separatorHoverColor: rgba(TH.accent, 0.25), enableResize: true },
+        },
+        grid: { vertLines: { color: TH.grid, visible: s.gridV !== false }, horzLines: { color: TH.grid, visible: s.gridH !== false } },
+        crosshair: {
+          mode: { normal: LWC.CrosshairMode.Normal, magnet: LWC.CrosshairMode.Magnet, ohlc: LWC.CrosshairMode.MagnetOHLC }[s.crosshair] || 0,
+          vertLine: { color: rgba(TH.axis, 0.7), labelBackgroundColor: TH.surface, style: LWC.LineStyle.Dashed },
+          horzLine: { color: rgba(TH.axis, 0.7), labelBackgroundColor: TH.surface, style: LWC.LineStyle.Dashed },
+        },
+        rightPriceScale: { borderColor: TH.hair, borderVisible: true, scaleMargins: { top: 0.08, bottom: 0.08 }, mode: { normal: 0, log: 1, pct: 2, idx: 3 }[s.scale] || 0, invertScale: !!s.invert },
+        timeScale: {
+          borderColor: TH.hair, timeVisible: true, secondsVisible: false, rightOffset: 10, barSpacing: 8, minBarSpacing: 0.3, shiftVisibleRangeOnNewBar: s.follow !== false,
+          tickMarkFormatter: (time, type) => { switch (type) { case 0: return ctx.fmtTime(time, 'year'); case 1: return ctx.fmtTime(time, 'month'); case 2: return ctx.fmtTime(time, 'daymonth'); default: return ctx.fmtTime(time, 'time'); } },
+        },
+        localization: { locale: LANG === 'vi' ? 'vi-VN' : 'en-US', timeFormatter: (t) => (tfSec() >= 86400 ? ctx.fmtTime(t, 'date') : ctx.fmtTime(t)), priceFormatter: (p) => fmt(p) },
+        kineticScroll: { touch: true, mouse: false },
+        handleScale: { axisPressedMouseMove: true, mouseWheel: true, pinch: true },
+      };
+    }
+    const chart = LWC.createChart(chartEl, options());
+
+    // ---------- overlay primitive: indicator fills/zones/segments/profile, regime shading, P&F glyphs ----------
+    const overlay = {
+      _req: null,
+      attached(p) { this._req = p.requestUpdate; },
+      detached() { this._req = null; },
+      updateAllViews() {},
+      paneViews() { return [overlayView]; },
+      update() { if (this._req) this._req(); },
+    };
+    const overlayView = {
+      zOrder: () => 'normal',
+      renderer: () => ({
+        drawBackground(target) { target.useMediaCoordinateSpace(({ context: c, mediaSize }) => drawBg(c, mediaSize)); },
+        draw(target) { target.useMediaCoordinateSpace(({ context: c, mediaSize }) => drawFg(c, mediaSize)); },
+      }),
+    };
+    const tok = (c, a) => { const v = c === 'up' ? TH.up : c === 'down' ? TH.down : c === 'side' ? TH.warn : c === 'muted' ? TH.axis : TH.css(c); return a == null ? v : rgba(v, a); };
+    function visRange() { const r = chart.timeScale().getVisibleLogicalRange(); if (!r) return null; return { a: Math.max(0, Math.floor(r.from) - 1), b: Math.min(calcB.length - 1, Math.ceil(r.to) + 1) }; }
+    const X = (l) => chart.timeScale().logicalToCoordinate(l);
+    const Y = (p) => (mainSeries ? mainSeries.priceToCoordinate(p) : null);
+    function drawBg(c, size) {
+      const r = visRange(); if (!r || !mainSeries) return;
+      const sp = (X(1) || 0) - (X(0) || 0);
+      if (PX && sessionKind() === 'fx' && !isNonTime() && tfSec() < 86400 && cell().s.sessions !== false) { // closed forex session (weekend) shading
+        let runX = null; const half = sp / 2; c.fillStyle = rgba(TH.axis, TH.dark ? 0.07 : 0.08);
+        for (let k = r.a; k <= r.b + 1; k++) {
+          const b = k <= r.b ? calcB[k] : null; const closed = !!b && !PX.fxOpen(b.time + Math.min(tfSec(), 3600) / 2);
+          if (closed && runX == null) { const x = X(k); if (x != null) runX = x - half; }
+          else if (!closed && runX != null) { const x = X(k); const xe = x == null ? size.width : x - half; c.fillRect(runX, 0, Math.max(1, xe - runX), size.height); runX = null; }
+        }
+        if (runX != null) c.fillRect(runX, 0, size.width - runX, size.height);
+      }
+      for (const rt of ind.values()) {
+        if (!rt.vis || rt.inst.visible === false || rt.own || !rt.out || !rt.out.bg) continue;
+        const bg = rt.out.bg; const op = ((rt.inst.opac && rt.inst.opac.bg) != null ? rt.inst.opac.bg : 12) / 100;
+        // run-length merge: one rect per run of equal state (5000 bars zoomed out = a handful of rects)
+        let runT = null, runX = 0;
+        const side = rt.def.plots[0] && rt.def.plots[0].c !== 'up' ? rt.def.plots[0].c : 'side';
+        const flush = (xEnd) => { if (runT) { c.fillStyle = tok(runT === 'side' ? side : runT, op); c.fillRect(runX, 0, Math.max(0.6, xEnd - runX), size.height); } };
+        for (let k = r.a; k <= r.b + 1; k++) {
+          const t = k <= r.b ? bg[k] || null : null; if (t === runT) continue;
+          const x = X(k); const xe = x == null ? null : x - sp / 2; if (xe == null) continue;
+          flush(xe); runT = t; runX = xe;
+        }
+      }
+    }
+    function drawFg(c, size) {
+      const r = visRange(); if (!r || !mainSeries) return;
+      for (const rt of ind.values()) {
+        if (!rt.vis || rt.inst.visible === false || rt.own || !rt.out) continue;
+        const o = rt.out;
+        for (const f of rt.def.fills || []) {
+          const A = o[f[0]], B = o[f[1]]; if (!A || !B) continue;
+          const a = typeof f[3] === 'string' ? (rt.inst.params[f[3]] || 0) / 100 : f[3];
+          let seg = []; const flush = () => { if (seg.length > 1) { c.beginPath(); seg.forEach((q, k) => (k ? c.lineTo(q[0], q[1]) : c.moveTo(q[0], q[1]))); for (let k = seg.length - 1; k >= 0; k--) c.lineTo(seg[k][0], seg[k][2]); c.closePath(); c.fillStyle = seg.col; c.fill(); } seg = []; };
+          for (let k = r.a; k <= r.b; k++) {
+            if (A[k] == null || B[k] == null) { flush(); continue; }
+            const col = f[2] === 'cloud' ? tok(A[k] >= B[k] ? 'up' : 'down', a) : tok(f[2], a);
+            if (seg.length && seg.col !== col) { const last = seg[seg.length - 1]; flush(); seg.push(last); }
+            seg.col = col; const x = X(k), y1 = Y(A[k]), y2 = Y(B[k]); if (x == null || y1 == null || y2 == null) continue; seg.push([x, y1, y2]);
+          }
+          flush();
+        }
+        for (const z of o.boxes || []) {
+          const x1 = X(z.i1), x2 = X(z.i2 + 0.5); const y1 = Y(z.p1), y2 = Y(z.p2); if (x1 == null || x2 == null || y1 == null || y2 == null) continue;
+          if (z.i2 < r.a - 2 || z.i1 > r.b + 2) continue;
+          c.fillStyle = tok(z.color, z.alpha || 0.1); c.fillRect(Math.min(x1, x2), Math.min(y1, y2), Math.abs(x2 - x1), Math.abs(y2 - y1));
+          if (z.kind === 'htf') { c.strokeStyle = tok(z.color, 0.55); c.lineWidth = 1; c.strokeRect(Math.min(x1, x2), Math.min(y1, y2), Math.abs(x2 - x1), Math.abs(y2 - y1)); if (z.body) { const b1 = Y(z.body[0]), b2 = Y(z.body[1]); c.fillStyle = tok(z.color, 0.16); c.fillRect(Math.min(x1, x2), Math.min(b1, b2), Math.abs(x2 - x1), Math.max(1, Math.abs(b2 - b1))); } }
+          if (z.text) { c.font = `600 10px ${TH.font}`; c.fillStyle = tok(z.color, 0.9); c.textBaseline = 'top'; c.fillText(z.text, Math.min(x1, x2) + 3, Math.min(y1, y2) + 2); }
+        }
+        for (const s of o.segs || []) {
+          const x1 = X(s.i1), x2 = X(s.i2), y = Y(s.p1), y2 = Y(s.p2); if (x1 == null || x2 == null || y == null) continue;
+          c.strokeStyle = tok(s.color); c.lineWidth = 1; c.setLineDash(s.dash ? [4, 3] : []); c.beginPath(); c.moveTo(x1, y); c.lineTo(x2, y2); c.stroke(); c.setLineDash([]);
+          if (s.text) { c.font = `600 10px ${TH.font}`; c.fillStyle = tok(s.color); c.textAlign = 'center'; c.textBaseline = 'bottom'; c.fillText(s.text, (x1 + x2) / 2, y - 2); c.textAlign = 'left'; }
+        }
+        if (o.profile) {
+          const P = o.profile; const max = Math.max(...P.rows.map((q) => q.vol)) || 1; const span = size.width * 0.22; const right = size.width - 2;
+          for (const q of P.rows) {
+            const y1 = Y(q.hi), y2 = Y(q.lo); if (y1 == null || y2 == null) continue; const len = span * q.vol / max; const inVa = q.lo >= P.val - 1e-12 && q.hi <= P.vah + 1e-12;
+            const h = Math.max(1, Math.abs(y2 - y1) - 1); const top = Math.min(y1, y2) + 0.5; const bl = len * (q.buy / (q.vol || 1));
+            c.fillStyle = rgba(TH.up, inVa ? 0.42 : 0.2); c.fillRect(right - len, top, bl, h); c.fillStyle = rgba(TH.down, inVa ? 0.42 : 0.2); c.fillRect(right - len + bl, top, len - bl, h);
+          }
+          const yp = Y(P.poc); if (yp != null) { c.strokeStyle = TH.mark; c.lineWidth = 1.5; c.beginPath(); c.moveTo(right - span, yp); c.lineTo(right, yp); c.stroke(); }
+        }
+      }
+      if (cell().type === 'pnf' && disp.length) drawPnf(c, r);
+    }
+    function drawPnf(c, r) {
+      const sp = Math.abs((X(1) || 0) - (X(0) || 0));
+      for (let k = Math.max(0, r.a); k <= Math.min(disp.length - 1, r.b); k++) {
+        const b = disp[k]; const x = X(k); if (x == null) continue; const n = Math.round((b.high - b.low) / b.box);
+        const yb = Math.abs((Y(b.low) || 0) - (Y(b.low + b.box) || 0)); const s = Math.max(2, Math.min(sp * 0.42, yb * 0.42));
+        c.lineWidth = Math.max(1, Math.min(2, s / 4)); c.strokeStyle = b.dir > 0 ? TH.up : TH.down;
+        for (let q = 0; q < n; q++) {
+          const y = Y(b.low + (q + 0.5) * b.box); if (y == null) continue;
+          c.beginPath();
+          if (b.dir > 0) { c.moveTo(x - s, y - s); c.lineTo(x + s, y + s); c.moveTo(x + s, y - s); c.lineTo(x - s, y + s); } else c.arc(x, y, s, 0, Math.PI * 2);
+          c.stroke();
+        }
+      }
+    }
+
+    // ---------- main series ----------
+    function precision() {
+      if (SYM.dp != null) return SYM.dp;
+      const last = bars.length ? bars[bars.length - 1].close : 1;
+      return CORE.pricePrecision(last, SYM.cat === 'forex' ? 'forex' : SYM.cat === 'ratio' ? 'crypto' : 'crypto', false);
+    }
+    function transform() {
+      const s = cell().s; const t = cell().type;
+      const src = s.closedOnly && !NON_TIME[t] && bars.length > 1 ? bars.slice(0, -1) : bars;
+      if (t === 'ha') { disp = IND.heikinAshi(src); calcB = bars; return; }
+      if (!NON_TIME[t]) { disp = src; calcB = bars; return; }
+      const box = CORE.boxSize(bars, s.boxMode || 'atr', s.boxValue);
+      if (t === 'renko') disp = CORE.renko(bars, box);
+      else if (t === 'linebreak') disp = CORE.lineBreak(bars, s.lbLines || 3);
+      else if (t === 'pnf') disp = CORE.pnf(bars, box, s.pnfRev || 3);
+      else if (t === 'kagi') disp = CORE.kagi(bars, box).map((k) => ({ time: k.time, open: k.value, high: k.value, low: k.value, close: k.value, value: k.value, yang: k.yang, volume: 0 }));
+      calcB = disp;
+    }
+    function mainData() {
+      const t = cell().type;
+      if (t === 'line' || t === 'area' || t === 'baseline') return disp.map((b) => ({ time: b.time, value: b.close }));
+      if (t === 'kagi') return disp.map((b) => ({ time: b.time, value: b.value, color: b.yang ? TH.up : TH.down }));
+      if (t === 'pnf') return disp.map((b) => ({ time: b.time, open: b.open, high: b.high, low: b.low, close: b.close }));
+      if (t === 'hollow') return disp.map((b, k) => { const pc = k ? disp[k - 1].close : null; const up = pc == null || b.close >= pc; const col = up ? TH.up : TH.down; return { time: b.time, open: b.open, high: b.high, low: b.low, close: b.close, color: b.close >= b.open ? 'rgba(0,0,0,0)' : col, borderColor: col, wickColor: col }; });
+      return disp.map((b) => ({ time: b.time, open: b.open, high: b.high, low: b.low, close: b.close }));
+    }
+    function mainSpec() {
+      const s = cell().s; const up = TH.up, dn = TH.down;
+      const pf = { priceFormat: { type: 'price', precision: DP, minMove: 1 / 10 ** DP }, priceLineVisible: s.lastLine !== false, priceLineColor: TH.axis, priceLineStyle: LWC.LineStyle.Dotted, lastValueVisible: true };
+      const cs = { upColor: up, downColor: dn, borderVisible: !!s.border, borderUpColor: s.borderUp || up, borderDownColor: s.borderDown || dn, wickVisible: s.wick !== false, wickUpColor: s.wickUp || up, wickDownColor: s.wickDown || dn };
+      switch (cell().type) {
+        case 'bars': return [LWC.BarSeries, Object.assign(pf, { upColor: up, downColor: dn, thinBars: false })];
+        case 'line': return [LWC.LineSeries, Object.assign(pf, { color: TH.accent, lineWidth: 2 })];
+        case 'kagi': return [LWC.LineSeries, Object.assign(pf, { color: up, lineWidth: 2, lineType: LWC.LineType.WithSteps, crosshairMarkerVisible: false })];
+        case 'area': return [LWC.AreaSeries, Object.assign(pf, { lineColor: TH.accent, topColor: rgba(TH.accent, 0.32), bottomColor: rgba(TH.accent, 0), lineWidth: 2 })];
+        case 'baseline': { const base = disp.length ? disp[Math.max(0, disp.length - 200)].close : 0; return [LWC.BaselineSeries, Object.assign(pf, { baseValue: { type: 'price', price: base }, topLineColor: up, topFillColor1: rgba(up, 0.28), topFillColor2: rgba(up, 0.04), bottomLineColor: dn, bottomFillColor1: rgba(dn, 0.04), bottomFillColor2: rgba(dn, 0.28) })]; }
+        case 'pnf': { const z = 'rgba(0,0,0,0)'; return [LWC.CandlestickSeries, Object.assign(pf, { upColor: z, downColor: z, borderVisible: false, wickVisible: false })]; }
+        case 'hollow': return [LWC.CandlestickSeries, Object.assign(pf, cs, { borderVisible: true })];
+        default: return [LWC.CandlestickSeries, Object.assign(pf, cs, NON_TIME[cell().type] ? { borderVisible: true, wickVisible: false } : {})];
+      }
+    }
+    function buildMain() {
+      transform();
+      const old = mainSeries; const [Type, opts] = mainSpec();
+      if (old) { try { old.detachPrimitive(overlay); } catch (e) { /* noop */ } }
+      mainSeries = chart.addSeries(Type, opts, 0);
+      if (old) chart.removeSeries(old);
+      mainKind = cell().type;
+      mainSeries.setData(mainData());
+      mainSeries.attachPrimitive(overlay);
+      markersApi = LWC.createSeriesMarkers(mainSeries, []);
+      applyWatermark();
+    }
+    function applyWatermark() {
+      const s = cell().s;
+      if (wm) { try { wm.detach(); } catch (e) { /* noop */ } wm = null; }
+      if (!s.watermark) return;
+      try { wm = LWC.createTextWatermark(chart.panes()[0], { horzAlign: 'center', vertAlign: 'center', lines: [{ text: SYM.short || SYM.id, color: rgba(TH.ink, (s.wmOpacity || 13) / 100), fontSize: 72, fontStyle: 'bold' }, { text: CORE.tfLabel(tf()), color: rgba(TH.ink, (s.wmOpacity || 13) / 100), fontSize: 22 }] }); } catch (e) { /* older engine */ }
+    }
+
+    // ---------- indicators ----------
+    const histTok = { up: () => TH.up, down: () => TH.down, upFade: () => rgba(TH.up, 0.45), downFade: () => rgba(TH.down, 0.45), upVol: () => (cell().s.volUp ? cell().s.volUp : rgba(TH.up, TH.dark ? 0.38 : 0.45)), downVol: () => (cell().s.volDown ? cell().s.volDown : rgba(TH.down, TH.dark ? 0.38 : 0.45)) };
+    const colorOf = (t) => (histTok[t] ? histTok[t]() : tok(t));
+    function plotColor(inst, p) { const c = (inst.colors && inst.colors[p.k]) || tok(p.c); const op = inst.opac && inst.opac[p.k]; return op != null && op < 100 ? rgba(c, op / 100) : c; }
+    function isOwn(inst, def) { return inst.id === 'VOL' ? inst.params.place === 'pane' : def.pane === 'own'; }
+    function removeAllIndicators() {
+      for (const rt of ind.values()) for (const s of Object.values(rt.series)) { try { chart.removeSeries(s); } catch (e) { /* gone */ } }
+      ind.clear();
+      for (let k = chart.panes().length - 1; k > 0; k--) { try { chart.removePane(k); } catch (e) { /* noop */ } }
+    }
+    function safeCalc(def, b, p) { try { return def.calc(b, p, { tfSec: tfSec() }) || {}; } catch (e) { console.warn('indicator', def.id, e); return {}; } }
+    function rebuildIndicators() {
+      if (layers) layers.detach();
+      for (const rt of ind.values()) if (rt.divX) { rt.divX.detach(); rt.divX = null; }
+      removeAllIndicators();
+      let paneN = 1;
+      for (const inst of cell().inds) {
+        const def = IND.BY_ID[inst.id]; if (!def) continue;
+        inst.params = Object.assign(IND.defaults(inst.id), inst.params);
+        const own = isOwn(inst, def);
+        const vis = !cell().indsHidden && CORE.tfVisible(inst.tfVis, tf()) && !(inst.id === 'VOL' && (cell().type === 'kagi' || cell().type === 'pnf'));
+        const rt = { inst, def, series: {}, lines: [], pane: 0, own, vis, out: null };
+        ind.set(inst.uid, rt);
+        if (!vis) continue;
+        rt.out = safeCalc(def, calcB, inst.params);
+        const plots = def.plots.filter((p) => (!p.when || p.when(inst.params)) && p.t !== 'bg');
+        if (own && !plots.length) continue;
+        rt.pane = own ? paneN++ : 0;
+        const first = plots.map((p) => rt.out[p.k]).find((a) => a && a.length);
+        const prec = def.range ? 2 : own ? IND.panePrecision(first || []) : DP; rt.prec = prec;
+        for (const p of plots) {
+          const common = { lastValueVisible: own || !!inst.lastLabel, priceLineVisible: false, visible: inst.visible !== false, title: '', crosshairMarkerVisible: p.t !== 'hist' && p.t !== 'candles',
+            priceFormat: inst.id === 'VOL' && p.k === 'vol' ? { type: 'volume' } : { type: 'price', precision: prec, minMove: 1 / 10 ** prec } };
+          const scaleOpt = !own && inst.id === 'VOL' ? { priceScaleId: 'vol-' + inst.uid } : p.scale ? { priceScaleId: p.scale + '-' + inst.uid } : {};
+          const rangeOpt = def.range ? { autoscaleInfoProvider: () => ({ priceRange: { minValue: def.range[0], maxValue: def.range[1] } }) } : {};
+          let s;
+          if (p.t === 'hist') s = chart.addSeries(LWC.HistogramSeries, Object.assign(common, { color: plotColor(inst, p) }, scaleOpt), rt.pane);
+          else if (p.t === 'candles') { const u = rgba(TH.up, 0.55), d = rgba(TH.down, 0.55); s = chart.addSeries(LWC.CandlestickSeries, Object.assign(common, { upColor: u, downColor: d, borderUpColor: TH.up, borderDownColor: TH.down, wickUpColor: u, wickDownColor: d }), rt.pane); }
+          else s = chart.addSeries(LWC.LineSeries, Object.assign(common, { color: plotColor(inst, p), lineWidth: (inst.widths && inst.widths[p.k]) || p.w || 2, lineStyle: (inst.styles && inst.styles[p.k]) || 0,
+            lineType: p.t === 'step' ? LWC.LineType.WithSteps : LWC.LineType.Simple, lineVisible: p.t !== 'dots', pointMarkersVisible: p.t === 'dots', pointMarkersRadius: 1.6 }, scaleOpt, rangeOpt), rt.pane);
+          if (scaleOpt.priceScaleId && scaleOpt.priceScaleId.startsWith('vol-')) s.priceScale().applyOptions({ scaleMargins: { top: 0.82, bottom: 0 } });
+          rt.series[p.k] = s;
+        }
+        if (def.levels && own) { const firstS = Object.values(rt.series)[0]; if (firstS) for (const lv of def.levels(inst.params)) rt.lines.push(firstS.createPriceLine({ price: lv, color: rgba(TH.axis, 0.6), lineWidth: 1, lineStyle: LWC.LineStyle.Dashed, axisLabelVisible: false, title: '' })); }
+        setSeriesData(rt);
+        attachDiv(rt);
+      }
+      if (layers) layers.attach();
+      relayout();
+      applyMarkers(); overlay.update(); renderLegend();
+      requestAnimationFrame(() => requestAnimationFrame(layoutPaneLegends)); setTimeout(layoutPaneLegends, 300);
+    }
+    function attachDiv(rt) {
+      if (rt.divX) { rt.divX.detach(); rt.divX = null; }
+      if (!layers || !rt.own || !rt.vis || !rt.out || !rt.out.div || rt.inst.visible === false) return;
+      const pk = rt.def.plots.find((p) => rt.series[p.k] && ['rsi', 'macd', 'k', 'obv', 'mfi'].includes(p.k)); if (!pk) return;
+      rt.divX = layers.divAttach(rt.series[pk.k], rt.out.div, calcB);
+    }
+    // stretch factors (price pane larger) and empty-pane cleanup after layers add or remove sub-panes
+    function relayout() {
+      let panes = chart.panes();
+      for (let k = panes.length - 1; k > 0; k--) { try { if (panes[k].getSeries && !panes[k].getSeries().length) chart.removePane(k); } catch (e) { /* noop */ } }
+      panes = chart.panes();
+      panes.forEach((p, k) => { try { p.setStretchFactor(k === 0 ? (panes.length > 2 ? 2.4 : 3) : 1); } catch (e) { /* noop */ } });
+      requestAnimationFrame(layoutPaneLegends);
+    }
+    function pointsFor(rt, p) {
+      const arr = rt.out[p.k] || []; const colors = rt.out[p.k + 'Color']; const data = [];
+      for (let k = 0; k < calcB.length; k++) {
+        const v = arr[k]; const time = calcB[k].time;
+        if (p.t === 'candles') { if (v) data.push({ time, open: v.open, high: v.high, low: v.low, close: v.close }); else if (data.length) data.push({ time }); continue; }
+        if (v == null || isNaN(v)) { if (data.length && p.t !== 'sparse') data.push({ time }); continue; }
+        const o = { time, value: v };
+        if (colors && colors[k]) o.color = colorOf(colors[k]);
+        data.push(o);
+      }
+      return data;
+    }
+    function setSeriesData(rt) { for (const p of rt.def.plots) { const s = rt.series[p.k]; if (s) s.setData(pointsFor(rt, p)); } }
+    function applyMarkers() {
+      if (!markersApi) return;
+      const out = [];
+      for (const rt of ind.values()) {
+        if (!rt.vis || rt.inst.visible === false || !rt.out || !rt.out.markers) continue;
+        for (const m of rt.out.markers) {
+          const b = calcB[m.i]; if (!b) continue;
+          out.push({ time: b.time, position: m.pos === 'above' ? 'aboveBar' : m.pos === 'below' ? 'belowBar' : 'inBar', shape: m.shape === 'up' ? 'arrowUp' : m.shape === 'down' ? 'arrowDown' : 'circle', color: tok(m.color), text: m.text || '', size: m.shape === 'none' ? 0 : 1 });
+        }
+      }
+      out.sort((a, b) => a.time - b.time);
+      try { markersApi.setMarkers(out); } catch (e) { /* noop */ }
+    }
+    function recomputeIndicators(full) {
+      for (const rt of ind.values()) {
+        if (!rt.vis) continue;
+        rt.out = safeCalc(rt.def, calcB, rt.inst.params);
+        for (const p of rt.def.plots) {
+          const s = rt.series[p.k]; if (!s) continue;
+          if (full || p.t === 'sparse' || rt.def.id === 'LINREG' || rt.def.id === 'ICHIMOKU' || rt.def.id === 'ALLIGATOR') { s.setData(pointsFor(rt, p)); continue; }
+          const n = calcB.length; const arr = rt.out[p.k] || []; const cols = rt.out[p.k + 'Color'];
+          for (let k = Math.max(0, n - 2); k < n; k++) {
+            const v = arr[k], time = calcB[k].time;
+            try {
+              if (p.t === 'candles') { if (v) s.update({ time, open: v.open, high: v.high, low: v.low, close: v.close }); }
+              else if (v != null && !isNaN(v)) { const o = { time, value: v }; if (cols && cols[k]) o.color = colorOf(cols[k]); s.update(o); }
+            } catch (e) { s.setData(pointsFor(rt, p)); break; }
+          }
+        }
+      }
+      if (full) for (const rt of ind.values()) if (rt.vis && rt.own && ((rt.out && rt.out.div) || rt.divX)) attachDiv(rt);
+      applyMarkers(); overlay.update();
+    }
+    function addIndicator(id, params) {
+      const def = IND.BY_ID[id]; if (!def) return null;
+      const inst = { uid: Math.random().toString(36).slice(2, 9), id, params: Object.assign(IND.defaults(id), (ctx.S.indDefaults || {})[id] || {}, params || {}), visible: true, colors: {}, widths: {}, styles: {}, opac: {} };
+      cell().inds.push(inst); ctx.save(); rebuildIndicators();
+      return inst;
+    }
+    function removeIndicator(uid) { cell().inds = cell().inds.filter((x) => x.uid !== uid); ctx.save(); rebuildIndicators(); }
+    function toggleIndicator(uid) {
+      const inst = cell().inds.find((x) => x.uid === uid); if (!inst) return;
+      inst.visible = inst.visible === false; ctx.save();
+      const rt = ind.get(uid); if (rt) Object.values(rt.series).forEach((s) => s.applyOptions({ visible: inst.visible }));
+      applyMarkers(); overlay.update(); renderLegend();
+    }
+    function indTitle(inst) {
+      const def = IND.BY_ID[inst.id]; if (!def) return inst.id;
+      const NT = { ob: 1, mid: 1, os: 1, fill: 1, maxBoxes: 1, look: 1, th: 1, rows: 1, va: 1, divLook: 1 };
+      const vals = def.inputs.filter((x) => (x.t === 'int' || x.t === 'float') && !NT[x.k] && !(x.k === 'nbars' && inst.params.anchor !== 'nbars')).map((x) => inst.params[x.k]);
+      const s = def.inputs.find((x) => x.k === 'source'); if (s && inst.params.source !== s.d) vals.push(inst.params.source);
+      if (def.inputs.find((x) => x.k === 'anchor')) vals.unshift(inst.params.anchor);
+      if (inst.id === 'VOL') return def.short;
+      return def.short + (vals.length ? `(${vals.join(',')})` : '');
+    }
+
+    // ---------- legend / HUD ----------
+    function feed() { return DATA.feedOf(SYM); }
+    function indRowHtml(inst) {
+      const rt = ind.get(inst.uid); if (!rt) return '';
+      const off = inst.visible === false || !rt.vis;
+      const vals = rt.vis ? rt.def.plots.filter((p) => rt.series[p.k]).map((p) => `<span class="ch-lv" data-v="${inst.uid}:${p.k}" style="color:${p.t === 'hist' || p.t === 'candles' ? 'inherit' : plotColor(inst, p)}"></span>`).join('') : '';
+      return `<div class="ch-lrow${off ? ' is-off' : ''}" data-uid="${inst.uid}"><span class="ch-lname">${esc(indTitle(inst))}</span>${vals}
+        <span class="ch-lact"><button type="button" class="leg-eye" data-la="eye" title="${esc(inst.visible === false ? T.show : T.hide)}">${ic('eye')}</button><button type="button" class="leg-gear" data-la="set" title="${esc(T.settings)}">${ic('gear')}</button><button type="button" class="leg-close" data-la="rm" title="${esc(T.remove)}">${ic('x')}</button></span></div>`;
+    }
+    function renderLegend() {
+      const f = feed(); const s = cell().s; const many = ctx.tplCount() > 1;
+      const srcLbl = SYM.provider === 'ratio' ? T.ratio : f.fallback ? f.label + ' — ' + T.proxy : DATA.providers[f.provider].label;
+      legendEl.innerHTML = `<div class="ch-lhead"><span class="ch-pdot"></span><button type="button" class="ch-lsym" data-la="sym">${esc(SYM.short && SYM.provider === 'ratio' ? SYM.short : SYM.id)}</button><span class="ch-ldot">·</span><span class="ch-ltf">${esc(CORE.tfLabel(tf()))}</span><span class="ch-ldot">·</span><span class="ch-lsrc${f.fallback ? ' is-proxy' : ''}" title="${esc((f.note || {})[LANG] || '')}">${esc(srcLbl)}</span>
+        ${isNonTime() ? `<span class="ch-ltype">${esc(T['t_' + cell().type] || cell().type)}</span>` : ''}
+        <span class="ch-lhead-act">${many ? `<button type="button" data-la="max" title="${esc(T.maximize)}">${ic(ctx.S.maxed === i ? 'compress' : 'expand')}</button>` : ''}<button type="button" class="p2-gear" data-la="gear" title="${esc(T.chartSettings)}">${ic('gear')}</button></span></div>
+        <div class="ch-ohlc"></div>
+        ${s.legend === false ? '' : cell().inds.filter((x) => ind.get(x.uid) && ind.get(x.uid).pane === 0).map(indRowHtml).join('')}${layers ? layers.legendHtml() : ''}`;
+      paneLegEl.innerHTML = (s.legend === false ? '' : cell().inds.filter((x) => ind.get(x.uid) && ind.get(x.uid).pane > 0).map((x) => `<div class="ch-plg" data-pane="${ind.get(x.uid).pane}">${indRowHtml(x)}</div>`).join('')) + (layers ? layers.paneLegendHtml() : '');
+      updateLegend(lastShown);
+      layoutPaneLegends();
+    }
+    function updateLegend(idx) {
+      const o = legendEl.querySelector('.ch-ohlc');
+      if (!disp.length) { if (o) o.textContent = ''; return; }
+      const hovering = idx != null && idx >= 0 && idx < disp.length;
+      if (o) {
+        if (!hovering && !ctx.S.hudAlways) o.innerHTML = '';
+        else {
+          const k = hovering ? idx : disp.length - 1; const b = disp[k]; const cls = b.close >= b.open ? 'up' : 'dn';
+          let pct = null;
+          if (!isNonTime()) { if (tfSec() >= 86400) { const p = disp[k - 1]; pct = p && p.close ? (b.close - p.close) / p.close * 100 : null; } else pct = CORE.dayPct(daily, b.time, b.close); }
+          if (pct == null) { const p = disp[k - 1]; pct = p && p.close ? (b.close - p.close) / p.close * 100 : 0; }
+          const v = calcB[k] && calcB[k].volume != null ? calcB[k].volume : b.volume;
+          o.innerHTML = `<span>O<b class="${cls}">${fmt(b.open)}</b></span><span>H<b class="${cls}">${fmt(b.high)}</b></span><span>L<b class="${cls}">${fmt(b.low)}</b></span><span>C<b class="${cls}">${fmt(b.close)}</b></span>${v ? `<span>V<b>${CORE.fmtVol(v)}</b></span>` : ''}<span><b class="${pct >= 0 ? 'up' : 'dn'}">${pct >= 0 ? '+' : ''}${pct.toFixed(2)}%</b></span>`;
+        }
+      }
+      const k = hovering ? idx : calcB.length - 1;
+      for (const sp of el.querySelectorAll('[data-v]')) {
+        const [uid, key] = sp.dataset.v.split(':'); const rt = ind.get(uid); if (!rt || !rt.out) continue;
+        const v = (rt.out[key] || [])[k]; const p = rt.def.plots.find((x) => x.k === key);
+        if (p && p.t === 'candles') { sp.textContent = v ? fmt(v.close) : '—'; continue; }
+        sp.textContent = v == null || isNaN(v) ? '—' : rt.inst.id === 'VOL' && key === 'vol' ? CORE.fmtVol(v) : rt.def.range ? v.toFixed(2) : rt.own ? Number(v).toFixed(rt.prec != null ? rt.prec : 2) : fmt(v);
+        if (p && p.t === 'hist' && rt.out[key + 'Color']) sp.style.color = colorOf(rt.out[key + 'Color'][k]);
+      }
+    }
+    function layoutPaneLegends() {
+      const panes = chart.panes(); const base = chartEl.getBoundingClientRect();
+      for (const node of paneLegEl.querySelectorAll('.ch-plg')) {
+        const p = panes[+node.dataset.pane]; if (!p) continue;
+        let top = 0; const h = p.getHTMLElement && p.getHTMLElement();
+        if (h) top = h.getBoundingClientRect().top - base.top; else for (let k = 0; k < +node.dataset.pane; k++) top += panes[k].getHeight() + 1;
+        node.style.top = top + 4 + 'px';
+      }
+    }
+    function onLegendClick(e) {
+      const ly = e.target.closest('[data-ly]');
+      if (ly && layers) { ctx.onActivate(api); const lid = ly.closest('[data-lid]').dataset.lid; const a = ly.dataset.ly; if (a === 'eye') layers.toggleLayer(lid); else if (a === 'rm') { ctx.pushUndo(T.uRemoveInd); layers.removeLayer(lid); } else if (a === 'set') ctx.openLayerSettings(api, lid); else if (a === 'edit') ctx.openCodeEditor(api, lid); return; }
+      const ovr = e.target.closest('[data-ov-rm]'); if (ovr && layers) { layers.setOv(ovr.dataset.ovRm, false); return; }
+      const b = e.target.closest('[data-la]'); if (!b) return;
+      ctx.onActivate(api);
+      const la = b.dataset.la;
+      if (la === 'sym') return ctx.openSearch();
+      if (la === 'gear') return ctx.openSettings(api);
+      if (la === 'max') return ctx.toggleMax(i);
+      const uid = b.closest('[data-uid]').dataset.uid;
+      if (la === 'eye') toggleIndicator(uid); else if (la === 'rm') { ctx.pushUndo(T.uRemoveInd); removeIndicator(uid); } else if (la === 'set') ctx.openIndSettings(api, uid);
+    }
+    legendEl.addEventListener('click', onLegendClick); paneLegEl.addEventListener('click', onLegendClick);
+    el.addEventListener('pointerdown', () => ctx.onActivate(api), true);
+    goEl.addEventListener('click', () => chart.timeScale().scrollToRealTime());
+
+    function findIndex(t, arr = disp) { let lo = 0, hi = arr.length - 1; while (lo <= hi) { const m = (lo + hi) >> 1; if (arr[m].time === t) return m; if (arr[m].time < t) lo = m + 1; else hi = m - 1; } return Math.max(0, hi); }
+    chart.subscribeCrosshairMove((param) => {
+      if (destroyed) return;
+      if (!param || param.time == null || !param.point) { lastShown = null; crossY = null; updateLegend(null); } else { lastShown = findIndex(param.time); crossY = param.point.y; updateLegend(lastShown); }
+      ctx.onCrosshair(api, param);
+      if (layers) layers.macroTip(param);
+    });
+    chart.timeScale().subscribeVisibleLogicalRangeChange((r) => {
+      if (destroyed || !r || !disp.length) return;
+      goEl.hidden = r.to > disp.length - 2;
+      if (r.from < 40 && hasMore && !loadingMore) loadMore();
+      ctx.onRange(api);
+      if (viewReady) { clearTimeout(viewT); viewT = setTimeout(saveView, 400); }
+    });
+
+    // ---------- data ----------
+    function setState(kind, msg) {
+      if (!kind) { stateEl.hidden = true; return; }
+      stateEl.hidden = false; stateEl.className = 'ch-state is-' + kind;
+      stateEl.innerHTML = kind === 'loading' ? `<span class="ch-spin"></span>${esc(T.loading)}` : `${esc(msg || T.loadFail)} <button type="button" class="ch-btn ch-btn-accent" data-retry>${esc(T.retry)}</button>`;
+      const r = stateEl.querySelector('[data-retry]'); if (r) r.onclick = () => load();
+    }
+    function allowed(t) { return DATA.supports(SYM, t) && CORE.tfAllowed(t, SYM.kind); }
+    function effectiveTf(want) { if (allowed(want)) return want; if (allowed('1h')) return '1h'; return '1d'; }
+    async function load(opts = {}) {
+      const my = ++token; stopLive();
+      SYM = DATA.resolve(cell().sym) || DATA.resolve('XAUUSD'); cell().sym = SYM.id;
+      const want = cell().wantTf || cell().tf;
+      const eff = effectiveTf(want);
+      if (eff !== cell().tf) { cell().tf = eff; if (want !== eff) ctx.toast(T.tfFallback.replace('{tf}', CORE.tfLabel(want))); }
+      DP = SYM.dp != null ? SYM.dp : 2;
+      ctx.onSymbol(api);
+      setState('loading'); hasMore = SYM.provider !== 'ecb'; lastShown = null; daily = null; viewReady = false;
+      if (layers) { layers.detach(); layers.load(); }
+      drawings.load(ctx.loadDraw(SYM.id)); drawings.setHidden(!!cell().drawsHidden);
+      try {
+        const limit = opts.limit || (tfSec() < 3600 ? 1500 : 1000);
+        const data = await DATA.getBars(SYM.id, tf(), { limit });
+        if (my !== token || destroyed) return;
+        bars = data;
+        if (!bars.length) throw new Error('empty');
+        DP = precision();
+        chart.applyOptions(options());
+        buildMain(); rebuildIndicators();
+        const n = disp.length;
+        if (!restoreView()) chart.timeScale().setVisibleLogicalRange({ from: Math.max(0, n - (ctx.isMobile() ? 70 : 160)), to: n + 8 });
+        setTimeout(() => { if (my === token) viewReady = true; }, 600);
+        setState(null); renderLegend(); drawings.redraw();
+        startLive(); ctx.onLoaded(api);
+        if (layers) layers.runAll();
+        if (tfSec() < 86400 && SYM.provider !== 'ratio' && DATA.supports(SYM, '1d')) DATA.getBars(SYM.id, '1d', { limit: 400 }).then((d) => { if (my === token) daily = d; }).catch(() => {});
+      } catch (e) {
+        if (my !== token || destroyed) return;
+        console.warn('chart load', SYM.id, tf(), e && e.message); bars = []; disp = []; calcB = []; if (mainSeries) mainSeries.setData([]);
+        setState('error');
+      }
+    }
+    function startLive() {
+      stopLive();
+      if (!bars.length || ctx.hidden()) return;
+      const f = feed();
+      if (f.provider === 'ecb' || SYM.provider === 'ratio') return;
+      unLive = DATA.subscribeBars(SYM.id, tf(), onLive);
+    }
+    function stopLive() { if (unLive) { unLive(); unLive = null; } }
+    let liveQ = [], liveRaf = 0;
+    function onLive(bar) { liveQ.push(bar); if (!liveRaf) liveRaf = requestAnimationFrame(flushLive); }
+    function flushLive() {
+      liveRaf = 0; if (destroyed || !bars.length || !mainSeries) { liveQ = []; return; }
+      let appended = false;
+      for (const bar of liveQ) {
+        const last = bars[bars.length - 1];
+        if (bar.time > last.time) { bars.push(bar); appended = true; } else if (bar.time === last.time) bars[bars.length - 1] = bar;
+      }
+      liveQ = [];
+      const last = bars[bars.length - 1];
+      ctx.onTick(SYM.id, last.close);
+      const nonTime = isNonTime();
+      const prevLen = disp.length;
+      transform();
+      const data = mainData(); const n = data.length;
+      if (nonTime || cell().s.closedOnly || disp.length < prevLen) mainSeries.setData(data);
+      else { try { if ((appended || n > prevLen) && n > 1) mainSeries.update(data[n - 2]); mainSeries.update(data[n - 1]); } catch (e) { mainSeries.setData(data); } }
+      const now = performance.now();
+      if (appended || nonTime) { clearTimeout(indTimer); recomputeIndicators(true); lastIndAt = now; }
+      else if (now - lastIndAt > 250) { recomputeIndicators(false); lastIndAt = now; }
+      else if (!indTimer) indTimer = setTimeout(() => { indTimer = 0; if (!destroyed) { recomputeIndicators(false); lastIndAt = performance.now(); } }, 260);
+      if (lastShown == null) updateLegend(null);
+      if (layers) layers.onTick();
+    }
+    async function loadMore() {
+      if (!bars.length) return;
+      loadingMore = true; const my = token;
+      try {
+        const older = (await DATA.getBars(SYM.id, tf(), { endSec: bars[0].time, limit: 1000 })).filter((b) => b.time < bars[0].time);
+        if (my !== token || destroyed) return;
+        if (!older.length) { hasMore = false; return; }
+        const ts = chart.timeScale(); const r = ts.getVisibleLogicalRange(); const before = disp.length;
+        bars = older.concat(bars);
+        transform(); mainSeries.setData(mainData());
+        for (const rt of ind.values()) if (rt.vis) { rt.out = safeCalc(rt.def, calcB, rt.inst.params); setSeriesData(rt); }
+        applyMarkers(); overlay.update();
+        const added = disp.length - before;
+        if (r) ts.setVisibleLogicalRange({ from: r.from + added, to: r.to + added });
+        drawings.redraw();
+      } catch (e) { hasMore = false; } finally { loadingMore = false; }
+    }
+
+    // ---------- drawings ----------
+    const drawings = window.BCDrawings.create({
+      chart, container: chartEl, series: () => mainSeries, bars: () => calcB, tfSec, fmt, fmtTime: (t) => ctx.fmtTime(t), theme: () => TH, t: (k) => T[k] || k,
+      promptText: (init) => ctx.promptText(T.textPrompt, init),
+      onChange: (list) => ctx.onDrawChange(api, list),
+      onTool: (t) => ctx.onTool(t, api),
+      onEdit: (d) => ctx.openDrawEdit(api, d),
+      onContext: (d, x, y) => ctx.openDrawCtx(api, d, x, y),
+      onPaneContext: (info) => ctx.openPaneCtx && ctx.openPaneCtx(api, info),
+      toast: ctx.toast,
+      defaults: (type) => ctx.drawDefaults(type), remember: (type, st) => ctx.rememberDraw(type, st),
+      alerts: () => ctx.alertsFor(SYM.id), alertsHidden: () => ctx.alertsHidden(), alertsLocked: () => ctx.alertsLocked(),
+      onAlertMove: (id, price) => ctx.moveAlert(id, price), onAlertEdit: (id) => ctx.editAlert(id), onAlertCreate: (price) => ctx.createAlert(SYM.id, price),
+    });
+    drawings.setMagnet(!!ctx.S.magnet);
+
+    // ---------- overlay layers (strategy slot, custom code, CVD, macro band, divergence) ----------
+    const layers = window.BCLayers ? window.BCLayers.create({
+      chart, LWC, ctx, T, chartEl, cellEl: el, cell, disp: () => disp, bars: () => bars, tfSec, tf, isNonTime, series: () => mainSeries, sym: () => SYM, theme: () => TH,
+      legend: () => { if (!destroyed) renderLegend(); }, relayout: () => { if (!destroyed) relayout(); }, rebuild: () => { if (!destroyed && bars.length) rebuildIndicators(); },
+    }) : null;
+
+    // ---------- per-pane zoom / scroll memory (bars from the right edge + visible span, per symbol · TF · type) ----------
+    const viewKey = () => SYM.id + '|' + tf() + '|' + cell().type;
+    function saveView() {
+      const r = chart.timeScale().getVisibleLogicalRange(); if (!r || !disp.length) return;
+      cell().view = { k: viewKey(), span: Math.round((r.to - r.from) * 100) / 100, off: Math.round((disp.length - 1 - r.to) * 100) / 100 }; ctx.save();
+    }
+    function restoreView() {
+      const v = cell().view; if (!v || v.k !== viewKey() || !(v.span > 2)) return false;
+      const n = disp.length; const to = n - 1 - v.off; chart.timeScale().setVisibleLogicalRange({ from: to - v.span, to }); return true;
+    }
+
+    // ---------- countdown ----------
+    let paneSig = '';
+    function tick(nowSec) {
+      const s = cell().s;
+      const sig = chart.panes().map((q) => q.getHeight()).join(','); if (sig !== paneSig) { paneSig = sig; layoutPaneLegends(); }
+      if (s.countdown === false || !disp.length || !mainSeries || isNonTime() || feed().provider === 'ecb' || SYM.provider === 'ratio' || !sessionLive(nowSec)) { cdEl.hidden = true; return; }
+      const last = disp[disp.length - 1];
+      const left = PX && sessionKind() === 'fx' && tfSec() >= 86400 ? PX.fxCountdown(tfSec(), nowSec) : CORE.countdownRemaining(tf(), nowSec);
+      const y = mainSeries.priceToCoordinate(last.close);
+      const paneH = chart.panes()[0] ? chart.panes()[0].getHeight() : 0;
+      if (y == null || y < 0 || y > paneH - 10 || (crossY != null && Math.abs(crossY - (y + 18)) < 14)) { cdEl.hidden = true; return; }
+      cdEl.textContent = CORE.fmtCountdown(left);
+      cdEl.hidden = false;
+      const axisW = chart.priceScale('right').width();
+      cdEl.style.top = (y + 11) + 'px'; cdEl.style.left = chart.timeScale().width() + 'px'; cdEl.style.width = axisW + 'px';
+      cdEl.style.fontSize = Math.max(9, Math.min(13, Math.round(axisW / 6))) + 'px';
+      cdEl.classList.toggle('dn', last.close < last.open);
+    }
+
+    // ---------- crosshair / range sync ----------
+    function setCrosshair(time, price, srcSym) {
+      if (!mainSeries || !disp.length) return;
+      const k = findIndex(time); const b = disp[k]; if (!b) return;
+      const p = srcSym === SYM.id && price != null ? price : b.close;
+      try { chart.setCrosshairPosition(p, b.time, mainSeries); } catch (e) { /* noop */ }
+    }
+    function clearCrosshair() { try { chart.clearCrosshairPosition(); } catch (e) { /* noop */ } }
+    function getRange() { try { return chart.timeScale().getVisibleRange(); } catch (e) { return null; } }
+    function setRange(r) { if (!r || !disp.length) return; try { chart.timeScale().setVisibleRange(r); } catch (e) { /* noop */ } }
+
+    // ---------- snapshot ----------
+    // bare: chart + drawings only (the app adds the shared header strip)
+    function snapshotBare() {
+      const shot = chart.takeScreenshot(true);
+      const ratio = shot.width / chartEl.clientWidth;
+      const c = document.createElement('canvas'); c.width = shot.width; c.height = shot.height;
+      const x = c.getContext('2d'); x.fillStyle = TH.bg; x.fillRect(0, 0, c.width, c.height); x.drawImage(shot, 0, 0);
+      const dc = drawings.canvas; const sz = drawings.size();
+      if (sz.w && sz.h) x.drawImage(dc, 0, 0, dc.width, dc.height, 0, 0, sz.w * ratio, sz.h * ratio);
+      return c;
+    }
+    async function snapshotCanvas() {
+      const shot = chart.takeScreenshot(true);
+      const ratio = shot.width / chartEl.clientWidth; const hh = Math.round(40 * ratio);
+      const c = document.createElement('canvas'); c.width = shot.width; c.height = shot.height + hh;
+      const x = c.getContext('2d');
+      x.fillStyle = TH.bg; x.fillRect(0, 0, c.width, c.height); x.drawImage(shot, 0, hh);
+      const dc = drawings.canvas; const sz = drawings.size();
+      if (sz.w && sz.h) x.drawImage(dc, 0, 0, dc.width, dc.height, 0, hh, sz.w * ratio, sz.h * ratio);
+      x.font = `600 ${15 * ratio}px ${TH.font}`; x.textBaseline = 'middle'; x.fillStyle = TH.ink;
+      const last = bars[bars.length - 1];
+      x.fillText(`${SYM.short && SYM.provider === 'ratio' ? SYM.short : SYM.id} · ${CORE.tfLabel(tf())} · ${SYM.provider === 'ratio' ? T.ratio : DATA.providers[feed().provider].label}${last ? '   ' + fmt(last.close) : ''}`, 14 * ratio, hh / 2);
+      x.textAlign = 'right'; x.fillStyle = TH.accent; x.font = `700 ${15 * ratio}px ${TH.font}`; x.fillText(ctx.brand, c.width - 14 * ratio, hh / 2);
+      return c;
+    }
+
+    function applyTheme() { TH = ctx.theme(cell().s); chart.applyOptions(options()); if (bars.length) { buildMain(); rebuildIndicators(); } drawings.redraw(); drawings.refreshToolbar(); }
+    function applySettings() { applyTheme(); renderLegend(); }
+    function destroy() { destroyed = true; token++; stopLive(); clearTimeout(indTimer); clearTimeout(viewT); if (layers) layers.destroy(); drawings.destroy(); try { chart.remove(); } catch (e) { /* noop */ } el.remove(); }
+
+    const api = {
+      i, el, chart, drawings, chartEl,
+      get bars() { return bars; }, get disp() { return disp; }, get calcBars() { return calcB; }, get series() { return mainSeries; }, get sym() { return SYM; }, get cell() { return cell(); }, get dp() { return DP; }, get ind() { return ind; },
+      fmt, load, buildMain: () => { if (!bars.length) return; const before = disp.length; buildMain(); rebuildIndicators(); if (disp.length !== before) { const n = disp.length; chart.timeScale().setVisibleLogicalRange({ from: Math.max(0, n - (ctx.isMobile() ? 70 : 160)), to: n + 8 }); } if (layers) layers.runAll(); },
+      layers, snapshotBare, sessionKind, sessionLive, saveView, restoreView, relayout, rebuildIndicators, addIndicator, removeIndicator, toggleIndicator, indTitle, applyTheme, applySettings, renderLegend, layoutPaneLegends,
+      tick, setCrosshair, clearCrosshair, getRange, setRange, startLive, stopLive, snapshotCanvas, destroy, allowed, tfSec, overlay,
+      setActive(on) { el.classList.toggle('is-active', !!on); },
+      lastPrice() { return bars.length ? bars[bars.length - 1].close : null; },
+      setDrawHidden(v) { cell().drawsHidden = !!v; drawings.setHidden(!!v); },
+    };
+    return api;
+  }
+
+  window.BCChartPane = { create, NON_TIME };
+})();

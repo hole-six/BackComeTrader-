@@ -1,0 +1,152 @@
+{
+ "browser": {
+  "mode": "launch",
+  "executable_path": "C:/Users/AnhDuong/AppData/Local/ms-playwright/chromium_headless_shell-1228/chrome-headless-shell-win64/chrome-headless-shell.exe",
+  "headless": true
+ },
+ "start_url": {
+  "url": "https://backcom.io/vi/xm-lucky-draw"
+ },
+ "command_timeout_ms": 60000,
+ "environment": {
+  "viewport": {
+   "width": 1440,
+   "height": 900,
+   "device_scale_factor": 1
+  },
+  "locale": "vi-VN",
+  "timezone": "Asia/Ho_Chi_Minh",
+  "color_scheme": "dark",
+  "reduced_motion": "no-preference",
+  "service_workers": "block"
+ },
+ "actions": [
+  {
+   "step_id": "settle",
+   "action": "wait_for_timeout",
+   "duration_ms": 2500
+  },
+  {
+   "step_id": "disclaimerOk",
+   "timeout_ms": 8000,
+   "action": "click",
+   "locator": {
+    "kind": "css",
+    "selector": "#bcdc-ok"
+   }
+  },
+  {
+   "step_id": "disclaimerGone",
+   "timeout_ms": 8000,
+   "action": "wait_for",
+   "locator": {
+    "kind": "css",
+    "selector": "#bcdc"
+   },
+   "state": "hidden"
+  },
+  {
+   "step_id": "tabHave",
+   "timeout_ms": 8000,
+   "action": "click",
+   "locator": {
+    "kind": "css",
+    "selector": "label[for=ldjoin2]"
+   }
+  },
+  {
+   "step_id": "tabFresh",
+   "timeout_ms": 8000,
+   "action": "click",
+   "locator": {
+    "kind": "css",
+    "selector": "label[for=ldjoin1]"
+   }
+  },
+  {
+   "step_id": "copyCode",
+   "timeout_ms": 8000,
+   "action": "click",
+   "locator": {
+    "kind": "css",
+    "selector": ".ld-copy"
+   }
+  },
+  {
+   "step_id": "video",
+   "timeout_ms": 8000,
+   "action": "click",
+   "locator": {
+    "kind": "css",
+    "selector": ".ld-vid >> nth=0"
+   }
+  },
+  {
+   "step_id": "videoOpen",
+   "timeout_ms": 4000,
+   "action": "wait_for",
+   "locator": {
+    "kind": "css",
+    "selector": "#ld-vbox"
+   },
+   "state": "visible"
+  },
+  {
+   "step_id": "esc",
+   "timeout_ms": 4000,
+   "action": "press",
+   "locator": {
+    "kind": "css",
+    "selector": "body"
+   },
+   "key": "Escape"
+  },
+  {
+   "step_id": "videoClosed",
+   "timeout_ms": 4000,
+   "action": "wait_for",
+   "locator": {
+    "kind": "css",
+    "selector": "#ld-vbox"
+   },
+   "state": "hidden"
+  },
+  {
+   "step_id": "final",
+   "action": "wait_for_timeout",
+   "duration_ms": 400
+  }
+ ],
+ "capture": {
+  "after_each_step": [
+   "url",
+   "accessibility"
+  ],
+  "at_end": [
+   "url",
+   "dom",
+   "storage",
+   "history"
+  ],
+  "events": [
+   "network",
+   "console",
+   "page-errors"
+  ],
+  "network": {
+   "request_body": false,
+   "response_body": true,
+   "header_values": true
+  },
+  "limits": {
+   "max_network_body_bytes": 2097152,
+   "max_network_body_allocation_bytes": 33554432,
+   "max_events": 10000,
+   "max_event_allocation_bytes": 4194304,
+   "max_total_event_allocation_bytes": 16777216,
+   "max_network_transactions": 1024,
+   "max_network_header_allocation_bytes": 1048576,
+   "max_network_metadata_allocation_bytes": 1048576
+  }
+ }
+}

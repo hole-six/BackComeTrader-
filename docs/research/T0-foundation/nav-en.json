@@ -1,0 +1,609 @@
+{
+ "logoAlt": "Backcom.io – Leading Crypto & Forex Trading Rebate Platform",
+ "themeLabel": "Switch light/dark theme",
+ "langLabel": "Language: English",
+ "login": {
+  "label": "Log In",
+  "href": "https://app.backcom.io"
+ },
+ "menuLabel": "Menu",
+ "bar": [
+  {
+   "type": "link",
+   "label": "Home",
+   "href": "/en"
+  },
+  {
+   "type": "mega",
+   "label": "Rebates",
+   "width": "min(720px,calc(100vw-48px))",
+   "cols": 1,
+   "items": [
+    {
+     "kind": "mi",
+     "href": "/en/exchange",
+     "rel": null,
+     "target": null,
+     "icon": "<svg viewBox=\"0 0 24 24\" width=\"22\" height=\"22\"><circle cx=\"12\" cy=\"12\" r=\"8.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></circle><path d=\"M10 8h3a2 2 0 0 1 0 4h-3m0 0h3.5a2 2 0 0 1 0 4H10m0-8v8m1-9.5V8m0 8v1.5\" fill=\"none\" stroke=\"var(--color-accent)\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+     "title": "Crypto",
+     "badge": null,
+     "desc": "All Crypto rebate exchanges",
+     "span2": false,
+     "sub": "crypto"
+    },
+    {
+     "kind": "mi",
+     "href": "/en/broker",
+     "rel": null,
+     "target": null,
+     "icon": "<svg viewBox=\"0 0 24 24\" width=\"22\" height=\"22\"><path d=\"M4 4v16h16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path><path d=\"M7 15l3.5-4 3 2.5L19 7.5\" fill=\"none\" stroke=\"var(--color-accent)\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path><circle cx=\"19\" cy=\"7.5\" r=\"1.6\" fill=\"color-mix(in srgb, var(--color-accent) 22%, transparent)\" stroke=\"var(--color-accent)\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></circle></svg>",
+     "title": "Forex",
+     "badge": null,
+     "desc": "All Forex rebate brokers",
+     "span2": false,
+     "sub": "forex"
+    },
+    {
+     "kind": "mi",
+     "href": "/en/vip",
+     "rel": null,
+     "target": null,
+     "icon": "<svg viewBox=\"0 0 24 24\" width=\"22\" height=\"22\"><path d=\"M6 4h12l3 5-9 11L3 9l3-5Z\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path><path d=\"M3 9h18l-3-5H6L3 9Z\" fill=\"color-mix(in srgb, var(--color-accent) 22%, transparent)\" stroke=\"var(--color-accent)\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+     "title": "VIP Program",
+     "badge": null,
+     "desc": "Perks for Whales / VIPs",
+     "span2": false,
+     "sub": null
+    },
+    {
+     "kind": "mi",
+     "href": "/en/bonus",
+     "rel": null,
+     "target": null,
+     "icon": "<svg viewBox=\"0 0 24 24\" width=\"22\" height=\"22\"><path d=\"M5 12v8h14v-8M12 12v8\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path><path d=\"M4 8.5h16V12H4z\" fill=\"color-mix(in srgb, var(--color-accent) 22%, transparent)\" stroke=\"var(--color-accent)\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path><path d=\"M12 8.5S10.5 4 8 5s.5 3.5 4 3.5Zm0 0S13.5 4 16 5s-.5 3.5-4 3.5Z\" fill=\"none\" stroke=\"var(--color-accent)\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+     "title": "Promotions",
+     "badge": null,
+     "desc": "Deals & bonuses from partner brokers",
+     "span2": false,
+     "sub": null
+    }
+   ],
+   "subs": [
+    {
+     "key": "forex",
+     "heading": "Forex",
+     "links": [
+      {
+       "label": "Exness",
+       "href": "/en/broker/exness",
+       "img": "/brokers/sq/exness.webp"
+      },
+      {
+       "label": "XM",
+       "href": "/en/broker/xm",
+       "img": "/brokers/sq/xm.webp"
+      },
+      {
+       "label": "Vantage",
+       "href": "/en/broker/vantage",
+       "img": "/brokers/sq/vantage.webp"
+      },
+      {
+       "label": "HFM",
+       "href": "/en/broker/hfm",
+       "img": "/brokers/sq/hfm.webp"
+      },
+      {
+       "label": "EC Markets",
+       "href": "/en/broker/ecmarkets",
+       "img": "/brokers/sq/ecmarkets.webp"
+      },
+      {
+       "label": "IC Markets",
+       "href": "/en/broker/icmarkets",
+       "img": "/brokers/sq/icmarkets.webp"
+      },
+      {
+       "label": "VT Markets",
+       "href": "/en/broker/vtmarkets",
+       "img": "/brokers/sq/vtmarkets.webp"
+      },
+      {
+       "label": "Ultima Markets",
+       "href": "/en/broker/ultima",
+       "img": "/brokers/sq/ultima.webp"
+      },
+      {
+       "label": "Tickmill",
+       "href": "/en/broker/tickmill",
+       "img": "/brokers/sq/tickmill.webp"
+      },
+      {
+       "label": "TMGM",
+       "href": "/en/broker/tmgm",
+       "img": "/brokers/sq/tmgm.webp"
+      }
+     ],
+     "all": {
+      "label": "All Forex rebate brokers",
+      "href": "/en/broker"
+     },
+     "notice": null
+    },
+    {
+     "key": "crypto",
+     "heading": "Crypto",
+     "links": [
+      {
+       "label": "OKX",
+       "href": "/en/exchange/okx",
+       "img": "/brokers/sq/okx.webp"
+      },
+      {
+       "label": "Bybit",
+       "href": "/en/exchange/bybit",
+       "img": "/brokers/sq/bybit.webp"
+      },
+      {
+       "label": "Binance",
+       "href": "/en/exchange/binance",
+       "img": "/brokers/sq/binance.webp"
+      },
+      {
+       "label": "BingX",
+       "href": "/en/exchange/bingx",
+       "img": "/brokers/sq/bingx.webp"
+      },
+      {
+       "label": "Bitget",
+       "href": "/en/exchange/bitget",
+       "img": "/brokers/sq/bitget.webp"
+      },
+      {
+       "label": "KuCoin",
+       "href": "/en/exchange/kucoin",
+       "img": "/brokers/sq/kucoin.webp"
+      },
+      {
+       "label": "Gate.io",
+       "href": "/en/exchange/gate-io",
+       "img": "/brokers/sq/gate-io.webp"
+      },
+      {
+       "label": "MEXC",
+       "href": "/en/exchange/mexc",
+       "img": "/brokers/sq/mexc.webp"
+      },
+      {
+       "label": "Bitunix",
+       "href": "/en/exchange/bitunix",
+       "img": "/brokers/sq/bitunix.webp"
+      }
+     ],
+     "all": {
+      "label": "All Crypto rebate exchanges",
+      "href": "/en/exchange"
+     },
+     "notice": null
+    }
+   ]
+  },
+  {
+   "type": "mega",
+   "label": "Products",
+   "width": "min(720px,calc(100vw-48px))",
+   "cols": 2,
+   "items": [
+    {
+     "kind": "mg",
+     "icon": "<svg viewBox=\"0 0 24 24\" width=\"22\" height=\"22\"><path d=\"M16.5 16.5 21 21\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path><circle cx=\"10.5\" cy=\"10.5\" r=\"7\" fill=\"color-mix(in srgb, var(--color-accent) 22%, transparent)\" stroke=\"var(--color-accent)\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></circle><path d=\"m8 10.5 2 2 3.5-3.5\" fill=\"none\" stroke=\"var(--color-accent)\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+     "title": "Check Backcom",
+     "desc": "Check Exness, XM, Vantage rebates",
+     "chips": [
+      {
+       "label": "Exness",
+       "href": "/en/tools/account-checker?san=exness",
+       "rel": null
+      },
+      {
+       "label": "XM",
+       "href": "/en/tools/account-checker?san=xm",
+       "rel": null
+      },
+      {
+       "label": "Vantage",
+       "href": "/en/tools/account-checker?san=vantage",
+       "rel": null
+      },
+      {
+       "label": "HFM",
+       "href": "/en/tools/account-checker?san=hfm",
+       "rel": null
+      }
+     ],
+     "span2": true
+    },
+    {
+     "kind": "mg",
+     "icon": "<svg viewBox=\"6 6 20 20\" width=\"20\" height=\"20\"><g fill=\"#8DFF08\"><path d=\"M16,6c.16,0,.31,0,.46.01h.05l.66.06,7.92.69c.52.05.91.48.91,1v3.01c0,.59-.5,1.05-1.09,1l-8.23-.72h-.12c-.11-.03-.23-.04-.34-.04l-.22-.02h0c-2.77.02-5,2.25-5,5.01,0,.45.06.92.19,1.39.45,1.68,1.77,3,3.45,3.44.46.12.92.18,1.36.18v.02l.5-.05,8.41-.73c.58-.05,1.09.41,1.09,1v3.01c0,.52-.4.95-.91,1l-8.26.72c-.28.02-.55.03-.83.03-3.39,0-6.39-1.68-8.19-4.26-1.14-1.63-1.81-3.61-1.81-5.74,0-.56.04-1.11.14-1.69.24-1.48.82-2.85,1.67-4.04,1.49-2.14,3.83-3.69,6.5-4.13.57-.09,1.13-.14,1.69-.14Z\"></path><path d=\"M23.5,13.5c1.38,0,2.5,1.12,2.5,2.5s-1.12,2.5-2.5,2.5c-.46,0-.89-.12-1.25-.34.75-.43,1.25-1.24,1.25-2.16s-.5-1.73-1.25-2.16c.36-.22.79-.34,1.25-.34Z\" fill-opacity=\".25\"></path><path d=\"M16,13.5c.46,0,.89.12,1.25.34.75.43,1.25,1.24,1.25,2.16s-.5,1.73-1.25,2.16c-.36.22-.79.34-1.25.34-1.38,0-2.5-1.12-2.5-2.5s1.12-2.5,2.5-2.5Z\"></path><path d=\"M18.5,13.5c.46,0,.89.12,1.25.34.75.43,1.25,1.24,1.25,2.16s-.5,1.73-1.25,2.16c-.36.22-.79.34-1.25.34s-.89-.12-1.25-.34c.75-.43,1.25-1.24,1.25-2.16s-.5-1.73-1.25-2.16c.36-.22.79-.34,1.25-.34Z\" fill-opacity=\".75\"></path><path d=\"M21,13.5c.46,0,.89.12,1.25.34.75.43,1.25,1.24,1.25,2.16s-.5,1.73-1.25,2.16c-.36.22-.79.34-1.25.34s-.89-.12-1.25-.34c.75-.43,1.25-1.24,1.25-2.16s-.5-1.73-1.25-2.16c.36-.22.79-.34,1.25-.34Z\" fill-opacity=\".5\"></path></g></svg>",
+     "title": "Backcom App & Bot",
+     "desc": "Track rebates in real time, automated Telegram bot",
+     "chips": [
+      {
+       "label": "App",
+       "href": "https://app.backcom.io/",
+       "rel": "noopener noreferrer"
+      },
+      {
+       "label": "Bot",
+       "href": "https://t.me/BackcomOfficialBOt",
+       "rel": "noopener noreferrer"
+      }
+     ],
+     "span2": true
+    },
+    {
+     "kind": "mi",
+     "href": "/en/copy-trading",
+     "rel": null,
+     "target": null,
+     "icon": "<svg viewBox=\"0 0 24 24\" width=\"22\" height=\"22\"><path d=\"M5 15V5h10\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path><path d=\"M9 9h10v10H9z\" fill=\"color-mix(in srgb, var(--color-accent) 22%, transparent)\" stroke=\"var(--color-accent)\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+     "title": "Copy Trading",
+     "badge": "Soon",
+     "desc": "Copy trades and still earn backcom",
+     "span2": false,
+     "sub": null
+    },
+    {
+     "kind": "mi",
+     "href": "/en/lamboea",
+     "rel": null,
+     "target": null,
+     "icon": "<svg viewBox=\"0 0 690.9 762\" width=\"20\" height=\"22\"><defs><linearGradient id=\"bc-ni-lambo\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0.18\" stop-color=\"#8DFF08\"></stop><stop offset=\"0.85\" stop-color=\"#08FFB5\"></stop></linearGradient></defs><g fill=\"url(#bc-ni-lambo)\"><path d=\"M178.9 0L396.9 0L690.9 313Q593.9 411.5 508.9 480L477.9 448L517.9 352Z\"></path><path d=\"M84 257L269.9 257L484.9 486Q440.4 533 313.9 632L293.9 607L330.9 517Z\"></path><path d=\"M0 476L132.9 476L283.9 633Q222.4 688.5 118.9 762L163.9 651Z\"></path></g></svg>",
+     "title": "LamboEA",
+     "badge": "New",
+     "desc": "MT5 app for Windows: rebates, trading, bots, risk brakes",
+     "span2": false,
+     "sub": null
+    }
+   ]
+  },
+  {
+   "type": "mega",
+   "label": "Tools",
+   "width": "min(720px,calc(100vw-48px))",
+   "cols": 2,
+   "items": [
+    {
+     "kind": "mi",
+     "href": "/en/tools/account-checker",
+     "rel": null,
+     "target": null,
+     "icon": "<svg viewBox=\"0 0 24 24\" width=\"22\" height=\"22\"><path d=\"M12 3 5 6v5c0 4.5 3 8.4 7 10 4-1.6 7-5.5 7-10V6l-7-3Z\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path><path d=\"m8.8 12 2.2 2.2 4.2-4.4\" fill=\"none\" stroke=\"var(--color-accent)\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+     "title": "Account Checker",
+     "badge": null,
+     "desc": "Is your account under Backcom.io?",
+     "span2": true,
+     "sub": null
+    },
+    {
+     "kind": "mi",
+     "href": "/en/tools/forex-market-hours",
+     "rel": null,
+     "target": null,
+     "icon": "<svg viewBox=\"0 0 24 24\" width=\"22\" height=\"22\"><circle cx=\"12\" cy=\"12\" r=\"8.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></circle><path d=\"M12 7v5l3.5 2\" fill=\"none\" stroke=\"var(--color-accent)\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path><circle cx=\"12\" cy=\"12\" r=\"1.3\" fill=\"color-mix(in srgb, var(--color-accent) 22%, transparent)\" stroke=\"var(--color-accent)\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></circle></svg>",
+     "title": "Forex Market Hours",
+     "badge": null,
+     "desc": null,
+     "span2": false,
+     "sub": null
+    },
+    {
+     "kind": "mi",
+     "href": "/en/tools/position-size-calculator",
+     "rel": null,
+     "target": null,
+     "icon": "<svg viewBox=\"0 0 24 24\" width=\"22\" height=\"22\"><path d=\"M6.5 3h11A1.5 1.5 0 0 1 19 4.5v15a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 5 19.5v-15A1.5 1.5 0 0 1 6.5 3ZM8.5 13h.01M12 13h.01M15.5 13h.01M8.5 17h.01M12 17h.01M15.5 17h.01\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path><path d=\"M8 6h8v3.5H8z\" fill=\"color-mix(in srgb, var(--color-accent) 22%, transparent)\" stroke=\"var(--color-accent)\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+     "title": "Position Size Calculator",
+     "badge": null,
+     "desc": null,
+     "span2": false,
+     "sub": null
+    },
+    {
+     "kind": "mi",
+     "href": "/en/tools/economic-calendar",
+     "rel": null,
+     "target": null,
+     "icon": "<svg viewBox=\"0 0 24 24\" width=\"22\" height=\"22\"><path d=\"M5 5h14a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1ZM8 3v4m8-4v4\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path><path d=\"M4 6a1 1 0 0 1 1-1h14a1 1 0 0 1 1 1v4H4z\" fill=\"color-mix(in srgb, var(--color-accent) 22%, transparent)\" stroke=\"var(--color-accent)\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path><circle cx=\"15.5\" cy=\"15\" r=\"1.5\" fill=\"color-mix(in srgb, var(--color-accent) 22%, transparent)\" stroke=\"var(--color-accent)\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></circle></svg>",
+     "title": "Economic Calendar",
+     "badge": null,
+     "desc": null,
+     "span2": false,
+     "sub": null
+    },
+    {
+     "kind": "mi",
+     "href": "/en/tools/candlestick-patterns",
+     "rel": null,
+     "target": null,
+     "icon": "<svg viewBox=\"0 0 24 24\" width=\"22\" height=\"22\"><path d=\"M7 4v3m0 10v3M5 7h4v10H5z\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path><path d=\"M17 3v4m0 9v4\" fill=\"none\" stroke=\"var(--color-accent)\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path><path d=\"M15 7h4v9h-4z\" fill=\"color-mix(in srgb, var(--color-accent) 22%, transparent)\" stroke=\"var(--color-accent)\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+     "title": "Candlestick Patterns",
+     "badge": null,
+     "desc": null,
+     "span2": false,
+     "sub": null
+    },
+    {
+     "kind": "mi",
+     "href": "/en/tools/fear-greed-index",
+     "rel": null,
+     "target": null,
+     "icon": "<svg viewBox=\"0 0 24 24\" width=\"22\" height=\"22\"><path d=\"M4 16a8 8 0 0 1 16 0\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path><path d=\"M12 16l4.5-5.5\" fill=\"none\" stroke=\"var(--color-accent)\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path><circle cx=\"12\" cy=\"16\" r=\"1.6\" fill=\"color-mix(in srgb, var(--color-accent) 22%, transparent)\" stroke=\"var(--color-accent)\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></circle></svg>",
+     "title": "Fear & Greed Index",
+     "badge": null,
+     "desc": null,
+     "span2": false,
+     "sub": null
+    },
+    {
+     "kind": "mi",
+     "href": "/en/so-sanh-hoan-phi-cac-san",
+     "rel": null,
+     "target": null,
+     "icon": "<svg viewBox=\"0 0 24 24\" width=\"22\" height=\"22\"><path d=\"M5 20v-8m7 8V8M3 20h18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path><path d=\"M17 20V4.5\" fill=\"none\" stroke=\"var(--color-accent)\" stroke-width=\"3.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+     "title": "Compare Broker Rebates",
+     "badge": null,
+     "desc": null,
+     "span2": false,
+     "sub": null
+    }
+   ]
+  },
+  {
+   "type": "link",
+   "label": "Blog",
+   "href": "/en/blog"
+  },
+  {
+   "type": "mega",
+   "label": "Contact",
+   "width": "min(720px,calc(100vw-48px))",
+   "cols": 2,
+   "items": [
+    {
+     "kind": "mi",
+     "href": "/en/contact-us",
+     "rel": null,
+     "target": null,
+     "icon": "<svg viewBox=\"0 0 24 24\" width=\"22\" height=\"22\"><path d=\"M4 6h16v12H4z\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path><path d=\"m4 6 8 7 8-7\" fill=\"color-mix(in srgb, var(--color-accent) 22%, transparent)\" stroke=\"var(--color-accent)\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+     "title": "Contact",
+     "badge": null,
+     "desc": "Backcom.io support channels",
+     "span2": false,
+     "sub": null
+    },
+    {
+     "kind": "mi",
+     "href": "/en/partner",
+     "rel": null,
+     "target": null,
+     "icon": "<svg viewBox=\"0 0 24 24\" width=\"22\" height=\"22\"><path d=\"M8.5 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM3 20a5.5 5.5 0 0 1 11 0\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path><circle cx=\"16\" cy=\"8\" r=\"3\" fill=\"color-mix(in srgb, var(--color-accent) 22%, transparent)\" stroke=\"var(--color-accent)\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></circle><path d=\"M13.5 14.6A5.5 5.5 0 0 1 21 20\" fill=\"none\" stroke=\"var(--color-accent)\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+     "title": "Become a Partner",
+     "badge": null,
+     "desc": "Partner with Backcom.io",
+     "span2": false,
+     "sub": null
+    }
+   ]
+  }
+ ],
+ "drawer": [
+  {
+   "type": "link",
+   "label": "Home",
+   "href": "/en"
+  },
+  {
+   "type": "sec",
+   "label": "Rebates",
+   "items": [
+    {
+     "kind": "link",
+     "href": "/en/exchange",
+     "rel": null,
+     "title": "Crypto",
+     "badge": null,
+     "desc": "All Crypto rebate exchanges"
+    },
+    {
+     "kind": "link",
+     "href": "/en/broker",
+     "rel": null,
+     "title": "Forex",
+     "badge": null,
+     "desc": "All Forex rebate brokers"
+    },
+    {
+     "kind": "link",
+     "href": "/en/vip",
+     "rel": null,
+     "title": "VIP Program",
+     "badge": null,
+     "desc": "Perks for Whales / VIPs"
+    },
+    {
+     "kind": "link",
+     "href": "/en/bonus",
+     "rel": null,
+     "title": "Promotions",
+     "badge": null,
+     "desc": "Deals & bonuses from partner brokers"
+    }
+   ]
+  },
+  {
+   "type": "sec",
+   "label": "Products",
+   "items": [
+    {
+     "kind": "group",
+     "title": "Check Backcom",
+     "desc": "Check Exness, XM, Vantage rebates",
+     "chips": [
+      {
+       "label": "Exness",
+       "href": "/en/tools/account-checker?san=exness",
+       "rel": null
+      },
+      {
+       "label": "XM",
+       "href": "/en/tools/account-checker?san=xm",
+       "rel": null
+      },
+      {
+       "label": "Vantage",
+       "href": "/en/tools/account-checker?san=vantage",
+       "rel": null
+      },
+      {
+       "label": "HFM",
+       "href": "/en/tools/account-checker?san=hfm",
+       "rel": null
+      }
+     ]
+    },
+    {
+     "kind": "group",
+     "title": "Backcom App & Bot",
+     "desc": "Track rebates in real time, automated Telegram bot",
+     "chips": [
+      {
+       "label": "App",
+       "href": "https://app.backcom.io/",
+       "rel": "noopener noreferrer"
+      },
+      {
+       "label": "Bot",
+       "href": "https://t.me/BackcomOfficialBOt",
+       "rel": "noopener noreferrer"
+      }
+     ]
+    },
+    {
+     "kind": "link",
+     "href": "/en/copy-trading",
+     "rel": null,
+     "title": "Copy Trading",
+     "badge": "Soon",
+     "desc": "Copy trades and still earn backcom"
+    },
+    {
+     "kind": "link",
+     "href": "/en/lamboea",
+     "rel": null,
+     "title": "LamboEA",
+     "badge": "New",
+     "desc": "MT5 app for Windows: rebates, trading, bots, risk brakes"
+    }
+   ]
+  },
+  {
+   "type": "sec",
+   "label": "Tools",
+   "items": [
+    {
+     "kind": "link",
+     "href": "/en/tools",
+     "rel": null,
+     "title": "Trading Tools",
+     "badge": null,
+     "desc": null
+    },
+    {
+     "kind": "link",
+     "href": "/en/tools/account-checker",
+     "rel": null,
+     "title": "Account Checker",
+     "badge": null,
+     "desc": "Is your account under Backcom.io?"
+    },
+    {
+     "kind": "link",
+     "href": "/en/tools/forex-market-hours",
+     "rel": null,
+     "title": "Forex Market Hours",
+     "badge": null,
+     "desc": null
+    },
+    {
+     "kind": "link",
+     "href": "/en/tools/position-size-calculator",
+     "rel": null,
+     "title": "Position Size Calculator",
+     "badge": null,
+     "desc": null
+    },
+    {
+     "kind": "link",
+     "href": "/en/tools/economic-calendar",
+     "rel": null,
+     "title": "Economic Calendar",
+     "badge": null,
+     "desc": null
+    },
+    {
+     "kind": "link",
+     "href": "/en/tools/candlestick-patterns",
+     "rel": null,
+     "title": "Candlestick Patterns",
+     "badge": null,
+     "desc": null
+    },
+    {
+     "kind": "link",
+     "href": "/en/tools/fear-greed-index",
+     "rel": null,
+     "title": "Fear & Greed Index",
+     "badge": null,
+     "desc": null
+    },
+    {
+     "kind": "link",
+     "href": "/en/so-sanh-hoan-phi-cac-san",
+     "rel": null,
+     "title": "Compare Broker Rebates",
+     "badge": null,
+     "desc": null
+    }
+   ]
+  },
+  {
+   "type": "link",
+   "label": "Blog",
+   "href": "/en/blog"
+  },
+  {
+   "type": "sec",
+   "label": "Contact",
+   "items": [
+    {
+     "kind": "link",
+     "href": "/en/contact-us",
+     "rel": null,
+     "title": "Contact",
+     "badge": null,
+     "desc": "Backcom.io support channels"
+    },
+    {
+     "kind": "link",
+     "href": "/en/partner",
+     "rel": null,
+     "title": "Become a Partner",
+     "badge": null,
+     "desc": "Partner with Backcom.io"
+    }
+   ]
+  }
+ ]
+}

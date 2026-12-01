@@ -1,0 +1,2677 @@
+{
+ "generated": "2026-12-01",
+ "area": "turtle-apps",
+ "fixtures": {
+  "hourly80": {
+   "note": "close=round4(100+10*sin(i/5)+0.3i); open=prev close (first 100); high=round4(max(o,c)+1+(i%3)*0.5); low=round4(min(o,c)-1-(i%2)*0.5); volume=1000+(37i)%500; time=1699999200+3600i",
+   "bars": [
+    {
+     "time": 1699999200,
+     "open": 100,
+     "high": 101,
+     "low": 99,
+     "close": 100,
+     "volume": 1000
+    },
+    {
+     "time": 1700002800,
+     "open": 100,
+     "high": 103.7867,
+     "low": 98.5,
+     "close": 102.2867,
+     "volume": 1037
+    },
+    {
+     "time": 1700006400,
+     "open": 102.2867,
+     "high": 106.4942,
+     "low": 101.2867,
+     "close": 104.4942,
+     "volume": 1074
+    },
+    {
+     "time": 1700010000,
+     "open": 104.4942,
+     "high": 107.5464,
+     "low": 102.9942,
+     "close": 106.5464,
+     "volume": 1111
+    },
+    {
+     "time": 1700013600,
+     "open": 106.5464,
+     "high": 109.8736,
+     "low": 105.5464,
+     "close": 108.3736,
+     "volume": 1148
+    },
+    {
+     "time": 1700017200,
+     "open": 108.3736,
+     "high": 111.9147,
+     "low": 106.8736,
+     "close": 109.9147,
+     "volume": 1185
+    },
+    {
+     "time": 1700020800,
+     "open": 109.9147,
+     "high": 112.1204,
+     "low": 108.9147,
+     "close": 111.1204,
+     "volume": 1222
+    },
+    {
+     "time": 1700024400,
+     "open": 111.1204,
+     "high": 113.4545,
+     "low": 109.6204,
+     "close": 111.9545,
+     "volume": 1259
+    },
+    {
+     "time": 1700028000,
+     "open": 111.9545,
+     "high": 114.3957,
+     "low": 110.9545,
+     "close": 112.3957,
+     "volume": 1296
+    },
+    {
+     "time": 1700031600,
+     "open": 112.3957,
+     "high": 113.4385,
+     "low": 110.8957,
+     "close": 112.4385,
+     "volume": 1333
+    },
+    {
+     "time": 1700035200,
+     "open": 112.4385,
+     "high": 113.9385,
+     "low": 111.093,
+     "close": 112.093,
+     "volume": 1370
+    },
+    {
+     "time": 1700038800,
+     "open": 112.093,
+     "high": 114.093,
+     "low": 109.885,
+     "close": 111.385,
+     "volume": 1407
+    },
+    {
+     "time": 1700042400,
+     "open": 111.385,
+     "high": 112.385,
+     "low": 109.3546,
+     "close": 110.3546,
+     "volume": 1444
+    },
+    {
+     "time": 1700046000,
+     "open": 110.3546,
+     "high": 111.8546,
+     "low": 107.555,
+     "close": 109.055,
+     "volume": 1481
+    },
+    {
+     "time": 1700049600,
+     "open": 109.055,
+     "high": 111.055,
+     "low": 106.5499,
+     "close": 107.5499,
+     "volume": 1018
+    },
+    {
+     "time": 1700053200,
+     "open": 107.5499,
+     "high": 108.5499,
+     "low": 104.4112,
+     "close": 105.9112,
+     "volume": 1055
+    },
+    {
+     "time": 1700056800,
+     "open": 105.9112,
+     "high": 107.4112,
+     "low": 103.2163,
+     "close": 104.2163,
+     "volume": 1092
+    },
+    {
+     "time": 1700060400,
+     "open": 104.2163,
+     "high": 106.2163,
+     "low": 101.0446,
+     "close": 102.5446,
+     "volume": 1129
+    },
+    {
+     "time": 1700064000,
+     "open": 102.5446,
+     "high": 103.5446,
+     "low": 99.9748,
+     "close": 100.9748,
+     "volume": 1166
+    },
+    {
+     "time": 1700067600,
+     "open": 100.9748,
+     "high": 102.4748,
+     "low": 98.0814,
+     "close": 99.5814,
+     "volume": 1203
+    },
+    {
+     "time": 1700071200,
+     "open": 99.5814,
+     "high": 101.5814,
+     "low": 97.432,
+     "close": 98.432,
+     "volume": 1240
+    },
+    {
+     "time": 1700074800,
+     "open": 98.432,
+     "high": 99.432,
+     "low": 96.0842,
+     "close": 97.5842,
+     "volume": 1277
+    },
+    {
+     "time": 1700078400,
+     "open": 97.5842,
+     "high": 99.0842,
+     "low": 96.084,
+     "close": 97.084,
+     "volume": 1314
+    },
+    {
+     "time": 1700082000,
+     "open": 97.084,
+     "high": 99.084,
+     "low": 95.4631,
+     "close": 96.9631,
+     "volume": 1351
+    },
+    {
+     "time": 1700085600,
+     "open": 96.9631,
+     "high": 98.2384,
+     "low": 95.9631,
+     "close": 97.2384,
+     "volume": 1388
+    },
+    {
+     "time": 1700089200,
+     "open": 97.2384,
+     "high": 99.4108,
+     "low": 95.7384,
+     "close": 97.9108,
+     "volume": 1425
+    },
+    {
+     "time": 1700092800,
+     "open": 97.9108,
+     "high": 100.9655,
+     "low": 96.9108,
+     "close": 98.9655,
+     "volume": 1462
+    },
+    {
+     "time": 1700096400,
+     "open": 98.9655,
+     "high": 101.3724,
+     "low": 97.4655,
+     "close": 100.3724,
+     "volume": 1499
+    },
+    {
+     "time": 1700100000,
+     "open": 100.3724,
+     "high": 103.5873,
+     "low": 99.3724,
+     "close": 102.0873,
+     "volume": 1036
+    },
+    {
+     "time": 1700103600,
+     "open": 102.0873,
+     "high": 106.054,
+     "low": 100.5873,
+     "close": 104.054,
+     "volume": 1073
+    },
+    {
+     "time": 1700107200,
+     "open": 104.054,
+     "high": 107.2058,
+     "low": 103.054,
+     "close": 106.2058,
+     "volume": 1110
+    },
+    {
+     "time": 1700110800,
+     "open": 106.2058,
+     "high": 109.9691,
+     "low": 104.7058,
+     "close": 108.4691,
+     "volume": 1147
+    },
+    {
+     "time": 1700114400,
+     "open": 108.4691,
+     "high": 112.7655,
+     "low": 107.4691,
+     "close": 110.7655,
+     "volume": 1184
+    },
+    {
+     "time": 1700118000,
+     "open": 110.7655,
+     "high": 114.0154,
+     "low": 109.2655,
+     "close": 113.0154,
+     "volume": 1221
+    },
+    {
+     "time": 1700121600,
+     "open": 113.0154,
+     "high": 116.6411,
+     "low": 112.0154,
+     "close": 115.1411,
+     "volume": 1258
+    },
+    {
+     "time": 1700125200,
+     "open": 115.1411,
+     "high": 119.0699,
+     "low": 113.6411,
+     "close": 117.0699,
+     "volume": 1295
+    },
+    {
+     "time": 1700128800,
+     "open": 117.0699,
+     "high": 119.7367,
+     "low": 116.0699,
+     "close": 118.7367,
+     "volume": 1332
+    },
+    {
+     "time": 1700132400,
+     "open": 118.7367,
+     "high": 121.5871,
+     "low": 117.2367,
+     "close": 120.0871,
+     "volume": 1369
+    },
+    {
+     "time": 1700136000,
+     "open": 120.0871,
+     "high": 123.0792,
+     "low": 119.0871,
+     "close": 121.0792,
+     "volume": 1406
+    },
+    {
+     "time": 1700139600,
+     "open": 121.0792,
+     "high": 122.6854,
+     "low": 119.5792,
+     "close": 121.6854,
+     "volume": 1443
+    },
+    {
+     "time": 1700143200,
+     "open": 121.6854,
+     "high": 123.3936,
+     "low": 120.6854,
+     "close": 121.8936,
+     "volume": 1480
+    },
+    {
+     "time": 1700146800,
+     "open": 121.8936,
+     "high": 123.8936,
+     "low": 120.2073,
+     "close": 121.7073,
+     "volume": 1017
+    },
+    {
+     "time": 1700150400,
+     "open": 121.7073,
+     "high": 122.7073,
+     "low": 120.146,
+     "close": 121.146,
+     "volume": 1054
+    },
+    {
+     "time": 1700154000,
+     "open": 121.146,
+     "high": 122.646,
+     "low": 118.744,
+     "close": 120.244,
+     "volume": 1091
+    },
+    {
+     "time": 1700157600,
+     "open": 120.244,
+     "high": 122.244,
+     "low": 118.0492,
+     "close": 119.0492,
+     "volume": 1128
+    },
+    {
+     "time": 1700161200,
+     "open": 119.0492,
+     "high": 120.0492,
+     "low": 116.1212,
+     "close": 117.6212,
+     "volume": 1165
+    },
+    {
+     "time": 1700164800,
+     "open": 117.6212,
+     "high": 119.1212,
+     "low": 115.0289,
+     "close": 116.0289,
+     "volume": 1202
+    },
+    {
+     "time": 1700168400,
+     "open": 116.0289,
+     "high": 118.0289,
+     "low": 112.8478,
+     "close": 114.3478,
+     "volume": 1239
+    },
+    {
+     "time": 1700172000,
+     "open": 114.3478,
+     "high": 115.3478,
+     "low": 111.6567,
+     "close": 112.6567,
+     "volume": 1276
+    },
+    {
+     "time": 1700175600,
+     "open": 112.6567,
+     "high": 114.1567,
+     "low": 109.5352,
+     "close": 111.0352,
+     "volume": 1313
+    },
+    {
+     "time": 1700179200,
+     "open": 111.0352,
+     "high": 113.0352,
+     "low": 108.5598,
+     "close": 109.5598,
+     "volume": 1350
+    },
+    {
+     "time": 1700182800,
+     "open": 109.5598,
+     "high": 110.5598,
+     "low": 106.8013,
+     "close": 108.3013,
+     "volume": 1387
+    },
+    {
+     "time": 1700186400,
+     "open": 108.3013,
+     "high": 109.8013,
+     "low": 106.3217,
+     "close": 107.3217,
+     "volume": 1424
+    },
+    {
+     "time": 1700190000,
+     "open": 107.3217,
+     "high": 109.3217,
+     "low": 105.1722,
+     "close": 106.6722,
+     "volume": 1461
+    },
+    {
+     "time": 1700193600,
+     "open": 106.6722,
+     "high": 107.6722,
+     "low": 105.3906,
+     "close": 106.3906,
+     "volume": 1498
+    },
+    {
+     "time": 1700197200,
+     "open": 106.3906,
+     "high": 108.0001,
+     "low": 104.8906,
+     "close": 106.5001,
+     "volume": 1035
+    },
+    {
+     "time": 1700200800,
+     "open": 106.5001,
+     "high": 109.0082,
+     "low": 105.5001,
+     "close": 107.0082,
+     "volume": 1072
+    },
+    {
+     "time": 1700204400,
+     "open": 107.0082,
+     "high": 108.9067,
+     "low": 105.5082,
+     "close": 107.9067,
+     "volume": 1109
+    },
+    {
+     "time": 1700208000,
+     "open": 107.9067,
+     "high": 110.6717,
+     "low": 106.9067,
+     "close": 109.1717,
+     "volume": 1146
+    },
+    {
+     "time": 1700211600,
+     "open": 109.1717,
+     "high": 112.7647,
+     "low": 107.6717,
+     "close": 110.7647,
+     "volume": 1183
+    },
+    {
+     "time": 1700215200,
+     "open": 110.7647,
+     "high": 113.6343,
+     "low": 109.7647,
+     "close": 112.6343,
+     "volume": 1220
+    },
+    {
+     "time": 1700218800,
+     "open": 112.6343,
+     "high": 116.2177,
+     "low": 111.1343,
+     "close": 114.7177,
+     "volume": 1257
+    },
+    {
+     "time": 1700222400,
+     "open": 114.7177,
+     "high": 118.944,
+     "low": 113.7177,
+     "close": 116.944,
+     "volume": 1294
+    },
+    {
+     "time": 1700226000,
+     "open": 116.944,
+     "high": 120.2362,
+     "low": 115.444,
+     "close": 119.2362,
+     "volume": 1331
+    },
+    {
+     "time": 1700229600,
+     "open": 119.2362,
+     "high": 123.0151,
+     "low": 118.2362,
+     "close": 121.5151,
+     "volume": 1368
+    },
+    {
+     "time": 1700233200,
+     "open": 121.5151,
+     "high": 125.7017,
+     "low": 120.0151,
+     "close": 123.7017,
+     "volume": 1405
+    },
+    {
+     "time": 1700236800,
+     "open": 123.7017,
+     "high": 126.7207,
+     "low": 122.7017,
+     "close": 125.7207,
+     "volume": 1442
+    },
+    {
+     "time": 1700240400,
+     "open": 125.7207,
+     "high": 129.0038,
+     "low": 124.2207,
+     "close": 127.5038,
+     "volume": 1479
+    },
+    {
+     "time": 1700244000,
+     "open": 127.5038,
+     "high": 130.9916,
+     "low": 126.5038,
+     "close": 128.9916,
+     "volume": 1016
+    },
+    {
+     "time": 1700247600,
+     "open": 128.9916,
+     "high": 131.137,
+     "low": 127.4916,
+     "close": 130.137,
+     "volume": 1053
+    },
+    {
+     "time": 1700251200,
+     "open": 130.137,
+     "high": 132.4061,
+     "low": 129.137,
+     "close": 130.9061,
+     "volume": 1090
+    },
+    {
+     "time": 1700254800,
+     "open": 130.9061,
+     "high": 133.2803,
+     "low": 129.4061,
+     "close": 131.2803,
+     "volume": 1127
+    },
+    {
+     "time": 1700258400,
+     "open": 131.2803,
+     "high": 132.2803,
+     "low": 130.2566,
+     "close": 131.2566,
+     "volume": 1164
+    },
+    {
+     "time": 1700262000,
+     "open": 131.2566,
+     "high": 132.7566,
+     "low": 129.3479,
+     "close": 130.8479,
+     "volume": 1201
+    },
+    {
+     "time": 1700265600,
+     "open": 130.8479,
+     "high": 132.8479,
+     "low": 129.0825,
+     "close": 130.0825,
+     "volume": 1238
+    },
+    {
+     "time": 1700269200,
+     "open": 130.0825,
+     "high": 131.0825,
+     "low": 127.5029,
+     "close": 129.0029,
+     "volume": 1275
+    },
+    {
+     "time": 1700272800,
+     "open": 129.0029,
+     "high": 130.5029,
+     "low": 126.664,
+     "close": 127.664,
+     "volume": 1312
+    },
+    {
+     "time": 1700276400,
+     "open": 127.664,
+     "high": 129.664,
+     "low": 124.6312,
+     "close": 126.1312,
+     "volume": 1349
+    },
+    {
+     "time": 1700280000,
+     "open": 126.1312,
+     "high": 127.1312,
+     "low": 123.4775,
+     "close": 124.4775,
+     "volume": 1386
+    },
+    {
+     "time": 1700283600,
+     "open": 124.4775,
+     "high": 125.9775,
+     "low": 121.2809,
+     "close": 122.7809,
+     "volume": 1423
+    }
+   ]
+  }
+ },
+ "vectors": [
+  {
+   "feature": "tf.minutes",
+   "inputs": {
+    "tf": "1m"
+   },
+   "expected": {
+    "minutes": 1,
+    "seconds": 60
+   },
+   "ledger": "C-TF-2"
+  },
+  {
+   "feature": "tf.minutes",
+   "inputs": {
+    "tf": "3m"
+   },
+   "expected": {
+    "minutes": 3,
+    "seconds": 180
+   },
+   "ledger": "C-TF-2"
+  },
+  {
+   "feature": "tf.minutes",
+   "inputs": {
+    "tf": "45m"
+   },
+   "expected": {
+    "minutes": 45,
+    "seconds": 2700
+   },
+   "ledger": "C-TF-2"
+  },
+  {
+   "feature": "tf.minutes",
+   "inputs": {
+    "tf": "2h"
+   },
+   "expected": {
+    "minutes": 120,
+    "seconds": 7200
+   },
+   "ledger": "C-TF-2"
+  },
+  {
+   "feature": "tf.minutes",
+   "inputs": {
+    "tf": "1d"
+   },
+   "expected": {
+    "minutes": 1440,
+    "seconds": 86400
+   },
+   "ledger": "C-TF-2"
+  },
+  {
+   "feature": "tf.minutes",
+   "inputs": {
+    "tf": "1w"
+   },
+   "expected": {
+    "minutes": 10080,
+    "seconds": 604800
+   },
+   "ledger": "C-TF-2"
+  },
+  {
+   "feature": "tf.minutes",
+   "inputs": {
+    "tf": "1M"
+   },
+   "expected": {
+    "minutes": 43200,
+    "seconds": 2592000
+   },
+   "ledger": "C-TF-2"
+  },
+  {
+   "feature": "tf.calcBase",
+   "inputs": {
+    "tf": "7h"
+   },
+   "expected": {
+    "base": "1h",
+    "mult": 7
+   },
+   "ledger": "C-TF-3"
+  },
+  {
+   "feature": "tf.calcBase",
+   "inputs": {
+    "tf": "90m"
+   },
+   "expected": {
+    "base": "15m",
+    "mult": 6
+   },
+   "ledger": "C-TF-3"
+  },
+  {
+   "feature": "tf.calcBase",
+   "inputs": {
+    "tf": "5h"
+   },
+   "expected": {
+    "base": "1h",
+    "mult": 5
+   },
+   "ledger": "C-TF-3"
+  },
+  {
+   "feature": "tf.calcBase",
+   "inputs": {
+    "tf": "2d"
+   },
+   "expected": {
+    "base": "1d",
+    "mult": 2
+   },
+   "ledger": "C-TF-3"
+  },
+  {
+   "feature": "tf.calcBase",
+   "inputs": {
+    "tf": "45m"
+   },
+   "expected": {
+    "base": "15m",
+    "mult": 3
+   },
+   "ledger": "C-TF-3"
+  },
+  {
+   "feature": "tf.calcBase",
+   "inputs": {
+    "tf": "10m"
+   },
+   "expected": {
+    "base": "5m",
+    "mult": 2
+   },
+   "ledger": "C-TF-3"
+  },
+  {
+   "feature": "tf.calcBase",
+   "inputs": {
+    "tf": "1w"
+   },
+   "expected": {
+    "base": "1d",
+    "mult": 7
+   },
+   "ledger": "C-TF-3"
+  },
+  {
+   "feature": "tf.baseMap",
+   "inputs": {
+    "tf": "30m"
+   },
+   "expected": {
+    "base": "15m",
+    "mult": 2
+   },
+   "ledger": "C-TF-3"
+  },
+  {
+   "feature": "tf.baseMap",
+   "inputs": {
+    "tf": "12h"
+   },
+   "expected": {
+    "base": "1h",
+    "mult": 12
+   },
+   "ledger": "C-TF-3"
+  },
+  {
+   "feature": "tf.baseMap",
+   "inputs": {
+    "tf": "3m"
+   },
+   "expected": {
+    "base": "1m",
+    "mult": 3
+   },
+   "ledger": "C-TF-3"
+  },
+  {
+   "feature": "tf.gate",
+   "inputs": {
+    "tf": "15m",
+    "kind": "stock"
+   },
+   "expected": {
+    "allowed": false
+   },
+   "ledger": "C-TF-5"
+  },
+  {
+   "feature": "tf.gate",
+   "inputs": {
+    "tf": "1h",
+    "kind": "stock"
+   },
+   "expected": {
+    "allowed": true
+   },
+   "ledger": "C-TF-5"
+  },
+  {
+   "feature": "tf.gate",
+   "inputs": {
+    "tf": "5m",
+    "kind": "derivative"
+   },
+   "expected": {
+    "allowed": false
+   },
+   "ledger": "C-TF-5"
+  },
+  {
+   "feature": "tf.gate",
+   "inputs": {
+    "tf": "15m",
+    "kind": "derivative"
+   },
+   "expected": {
+    "allowed": true
+   },
+   "ledger": "C-TF-5"
+  },
+  {
+   "feature": "tf.gate",
+   "inputs": {
+    "tf": "4h",
+    "kind": "macro"
+   },
+   "expected": {
+    "allowed": false
+   },
+   "ledger": "C-TF-5"
+  },
+  {
+   "feature": "tf.gate",
+   "inputs": {
+    "tf": "1d",
+    "kind": "macro"
+   },
+   "expected": {
+    "allowed": true
+   },
+   "ledger": "C-TF-5"
+  },
+  {
+   "feature": "tf.gate",
+   "inputs": {
+    "tf": "1m",
+    "kind": "crypto"
+   },
+   "expected": {
+    "allowed": true
+   },
+   "ledger": "C-TF-5"
+  },
+  {
+   "feature": "tf.gate",
+   "inputs": {
+    "tf": "30m",
+    "kind": "usstock"
+   },
+   "expected": {
+    "allowed": false
+   },
+   "ledger": "C-TF-5"
+  },
+  {
+   "feature": "indicator.tfVisibility",
+   "inputs": {
+    "tfVis": {
+     "MINUTES": {
+      "on": true,
+      "min": 5,
+      "max": 30
+     },
+     "HOURS": {
+      "on": false,
+      "min": 1,
+      "max": 24
+     }
+    },
+    "tf": "1m"
+   },
+   "expected": {
+    "visible": false
+   },
+   "ledger": "C-IND-6"
+  },
+  {
+   "feature": "indicator.tfVisibility",
+   "inputs": {
+    "tfVis": {
+     "MINUTES": {
+      "on": true,
+      "min": 5,
+      "max": 30
+     },
+     "HOURS": {
+      "on": false,
+      "min": 1,
+      "max": 24
+     }
+    },
+    "tf": "15m"
+   },
+   "expected": {
+    "visible": true
+   },
+   "ledger": "C-IND-6"
+  },
+  {
+   "feature": "indicator.tfVisibility",
+   "inputs": {
+    "tfVis": {
+     "MINUTES": {
+      "on": true,
+      "min": 5,
+      "max": 30
+     },
+     "HOURS": {
+      "on": false,
+      "min": 1,
+      "max": 24
+     }
+    },
+    "tf": "4h"
+   },
+   "expected": {
+    "visible": false
+   },
+   "ledger": "C-IND-6"
+  },
+  {
+   "feature": "indicator.tfVisibility",
+   "inputs": {
+    "tfVis": {
+     "MINUTES": {
+      "on": true,
+      "min": 5,
+      "max": 30
+     },
+     "HOURS": {
+      "on": false,
+      "min": 1,
+      "max": 24
+     }
+    },
+    "tf": "1d"
+   },
+   "expected": {
+    "visible": true
+   },
+   "ledger": "C-IND-6"
+  },
+  {
+   "feature": "indicator.tfVisibility",
+   "inputs": {
+    "tfVis": null,
+    "tf": "1h"
+   },
+   "expected": {
+    "visible": true
+   },
+   "ledger": "C-IND-6"
+  },
+  {
+   "feature": "format.pricePrecision",
+   "inputs": {
+    "value": 60511.5,
+    "src": "crypto",
+    "cross": false
+   },
+   "expected": {
+    "decimals": 2,
+    "hud": "60,511.5"
+   },
+   "ledger": "C-FMT-1"
+  },
+  {
+   "feature": "format.pricePrecision",
+   "inputs": {
+    "value": 1.16542,
+    "src": "forex",
+    "cross": false
+   },
+   "expected": {
+    "decimals": 5,
+    "hud": "1.16542"
+   },
+   "ledger": "C-FMT-1"
+  },
+  {
+   "feature": "format.pricePrecision",
+   "inputs": {
+    "value": 157.123,
+    "src": "forex",
+    "cross": false
+   },
+   "expected": {
+    "decimals": 3,
+    "hud": "157.123"
+   },
+   "ledger": "C-FMT-1"
+  },
+  {
+   "feature": "format.pricePrecision",
+   "inputs": {
+    "value": 3631.95,
+    "src": "forex",
+    "cross": false
+   },
+   "expected": {
+    "decimals": 2,
+    "hud": "3,631.95"
+   },
+   "ledger": "C-FMT-1"
+  },
+  {
+   "feature": "format.pricePrecision",
+   "inputs": {
+    "value": 0.00001234,
+    "src": "crypto",
+    "cross": false
+   },
+   "expected": {
+    "decimals": 8,
+    "hud": "0.00001234"
+   },
+   "ledger": "C-FMT-1"
+  },
+  {
+   "feature": "format.pricePrecision",
+   "inputs": {
+    "value": 0.0345,
+    "src": "binance-spot",
+    "cross": true
+   },
+   "expected": {
+    "decimals": 5,
+    "hud": "0.0345"
+   },
+   "ledger": "C-FMT-1"
+  },
+  {
+   "feature": "format.pricePrecision",
+   "inputs": {
+    "value": 0.9998,
+    "src": "binance-spot",
+    "cross": true
+   },
+   "expected": {
+    "decimals": 5,
+    "hud": "0.9998"
+   },
+   "ledger": "C-FMT-1"
+  },
+  {
+   "feature": "format.pricePrecision",
+   "inputs": {
+    "value": 12.5,
+    "src": "crypto",
+    "cross": false
+   },
+   "expected": {
+    "decimals": 3,
+    "hud": "12.5"
+   },
+   "ledger": "C-FMT-1"
+  },
+  {
+   "feature": "format.volume",
+   "inputs": {
+    "value": 999
+   },
+   "expected": {
+    "text": "999"
+   },
+   "ledger": "C-FMT-2"
+  },
+  {
+   "feature": "format.volume",
+   "inputs": {
+    "value": 18620
+   },
+   "expected": {
+    "text": "18.62K"
+   },
+   "ledger": "C-FMT-2"
+  },
+  {
+   "feature": "format.volume",
+   "inputs": {
+    "value": 2500000
+   },
+   "expected": {
+    "text": "2.50M"
+   },
+   "ledger": "C-FMT-2"
+  },
+  {
+   "feature": "format.volume",
+   "inputs": {
+    "value": 3200000000
+   },
+   "expected": {
+    "text": "3.20B"
+   },
+   "ledger": "C-FMT-2"
+  },
+  {
+   "feature": "format.volume",
+   "inputs": {
+    "value": null
+   },
+   "expected": {
+    "text": "—"
+   },
+   "ledger": "C-FMT-2"
+  },
+  {
+   "feature": "format.duration",
+   "inputs": {
+    "seconds": 45
+   },
+   "expected": {
+    "text": "45s"
+   },
+   "ledger": "C-DRAW-7"
+  },
+  {
+   "feature": "format.duration",
+   "inputs": {
+    "seconds": 600
+   },
+   "expected": {
+    "text": "10m"
+   },
+   "ledger": "C-DRAW-7"
+  },
+  {
+   "feature": "format.duration",
+   "inputs": {
+    "seconds": 3725
+   },
+   "expected": {
+    "text": "1h 2m"
+   },
+   "ledger": "C-DRAW-7"
+  },
+  {
+   "feature": "format.duration",
+   "inputs": {
+    "seconds": 90061
+   },
+   "expected": {
+    "text": "1d 1h"
+   },
+   "ledger": "C-DRAW-7"
+  },
+  {
+   "feature": "format.duration",
+   "inputs": {
+    "seconds": 0
+   },
+   "expected": {
+    "text": "0s"
+   },
+   "ledger": "C-DRAW-7"
+  },
+  {
+   "feature": "format.countdown",
+   "inputs": {
+    "seconds": 5
+   },
+   "expected": {
+    "text": "0:05"
+   },
+   "ledger": "C-UI-6"
+  },
+  {
+   "feature": "format.countdown",
+   "inputs": {
+    "seconds": 59
+   },
+   "expected": {
+    "text": "0:59"
+   },
+   "ledger": "C-UI-6"
+  },
+  {
+   "feature": "format.countdown",
+   "inputs": {
+    "seconds": 61
+   },
+   "expected": {
+    "text": "1:01"
+   },
+   "ledger": "C-UI-6"
+  },
+  {
+   "feature": "format.countdown",
+   "inputs": {
+    "seconds": 3599
+   },
+   "expected": {
+    "text": "59:59"
+   },
+   "ledger": "C-UI-6"
+  },
+  {
+   "feature": "format.countdown",
+   "inputs": {
+    "seconds": 3600
+   },
+   "expected": {
+    "text": "1h 0m"
+   },
+   "ledger": "C-UI-6"
+  },
+  {
+   "feature": "format.countdown",
+   "inputs": {
+    "seconds": 7322
+   },
+   "expected": {
+    "text": "2h 2m"
+   },
+   "ledger": "C-UI-6"
+  },
+  {
+   "feature": "format.countdown",
+   "inputs": {
+    "seconds": 90000
+   },
+   "expected": {
+    "text": "1d 1h"
+   },
+   "ledger": "C-UI-6"
+  },
+  {
+   "feature": "countdown.remaining",
+   "inputs": {
+    "tf": "1m",
+    "nowSec": 1796097330
+   },
+   "expected": {
+    "seconds": 30,
+    "text": "0:30"
+   },
+   "ledger": "C-UI-6"
+  },
+  {
+   "feature": "countdown.remaining",
+   "inputs": {
+    "tf": "5m",
+    "nowSec": 1796097330
+   },
+   "expected": {
+    "seconds": 270,
+    "text": "4:30"
+   },
+   "ledger": "C-UI-6"
+  },
+  {
+   "feature": "countdown.remaining",
+   "inputs": {
+    "tf": "1h",
+    "nowSec": 1796097330
+   },
+   "expected": {
+    "seconds": 270,
+    "text": "4:30"
+   },
+   "ledger": "C-UI-6"
+  },
+  {
+   "feature": "countdown.remaining",
+   "inputs": {
+    "tf": "4h",
+    "nowSec": 1796097330
+   },
+   "expected": {
+    "seconds": 270,
+    "text": "4:30"
+   },
+   "ledger": "C-UI-6"
+  },
+  {
+   "feature": "countdown.remaining",
+   "inputs": {
+    "tf": "1d",
+    "nowSec": 1796097330
+   },
+   "expected": {
+    "seconds": 72270,
+    "text": "20h 4m"
+   },
+   "ledger": "C-UI-6"
+  },
+  {
+   "feature": "countdown.remaining",
+   "inputs": {
+    "tf": "1w",
+    "nowSec": 1796097330
+   },
+   "expected": {
+    "seconds": 504270,
+    "text": "5d 20h"
+   },
+   "ledger": "C-UI-6"
+  },
+  {
+   "feature": "countdown.remaining",
+   "inputs": {
+    "tf": "1M",
+    "nowSec": 1796097330
+   },
+   "expected": {
+    "seconds": 2664270,
+    "text": "30d 20h"
+   },
+   "ledger": "C-UI-6"
+  },
+  {
+   "feature": "data.aggregate",
+   "inputs": {
+    "tf": "5m",
+    "bars": [
+     {
+      "time": 1796097000,
+      "open": 100,
+      "high": 101,
+      "low": 99,
+      "close": 100,
+      "volume": 1000
+     },
+     {
+      "time": 1796097060,
+      "open": 100,
+      "high": 103.7867,
+      "low": 98.5,
+      "close": 102.2867,
+      "volume": 1037
+     },
+     {
+      "time": 1796097120,
+      "open": 102.2867,
+      "high": 106.4942,
+      "low": 101.2867,
+      "close": 104.4942,
+      "volume": 1074
+     },
+     {
+      "time": 1796097180,
+      "open": 104.4942,
+      "high": 107.5464,
+      "low": 102.9942,
+      "close": 106.5464,
+      "volume": 1111
+     },
+     {
+      "time": 1796097240,
+      "open": 106.5464,
+      "high": 109.8736,
+      "low": 105.5464,
+      "close": 108.3736,
+      "volume": 1148
+     },
+     {
+      "time": 1796097300,
+      "open": 108.3736,
+      "high": 111.9147,
+      "low": 106.8736,
+      "close": 109.9147,
+      "volume": 1185
+     },
+     {
+      "time": 1796097360,
+      "open": 109.9147,
+      "high": 112.1204,
+      "low": 108.9147,
+      "close": 111.1204,
+      "volume": 1222
+     },
+     {
+      "time": 1796097420,
+      "open": 111.1204,
+      "high": 113.4545,
+      "low": 109.6204,
+      "close": 111.9545,
+      "volume": 1259
+     },
+     {
+      "time": 1796097480,
+      "open": 111.9545,
+      "high": 114.3957,
+      "low": 110.9545,
+      "close": 112.3957,
+      "volume": 1296
+     },
+     {
+      "time": 1796097540,
+      "open": 112.3957,
+      "high": 113.4385,
+      "low": 110.8957,
+      "close": 112.4385,
+      "volume": 1333
+     },
+     {
+      "time": 1796097600,
+      "open": 112.4385,
+      "high": 113.9385,
+      "low": 111.093,
+      "close": 112.093,
+      "volume": 1370
+     },
+     {
+      "time": 1796097660,
+      "open": 112.093,
+      "high": 114.093,
+      "low": 109.885,
+      "close": 111.385,
+      "volume": 1407
+     }
+    ]
+   },
+   "expected": {
+    "bars": [
+     {
+      "time": 1796097000,
+      "open": 100,
+      "high": 109.8736,
+      "low": 98.5,
+      "close": 108.3736,
+      "volume": 5370
+     },
+     {
+      "time": 1796097300,
+      "open": 108.3736,
+      "high": 114.3957,
+      "low": 106.8736,
+      "close": 112.4385,
+      "volume": 6295
+     },
+     {
+      "time": 1796097600,
+      "open": 112.4385,
+      "high": 114.093,
+      "low": 109.885,
+      "close": 111.385,
+      "volume": 2777
+     }
+    ]
+   },
+   "ledger": "C-DATA-4"
+  },
+  {
+   "feature": "data.aggregate",
+   "inputs": {
+    "tf": "1w",
+    "weekAnchorSec": 345600,
+    "bars": [
+     {
+      "time": 1795996800,
+      "open": 100,
+      "high": 101,
+      "low": 99,
+      "close": 100,
+      "volume": 1000
+     },
+     {
+      "time": 1796083200,
+      "open": 100,
+      "high": 103.7867,
+      "low": 98.5,
+      "close": 102.2867,
+      "volume": 1037
+     },
+     {
+      "time": 1796169600,
+      "open": 102.2867,
+      "high": 106.4942,
+      "low": 101.2867,
+      "close": 104.4942,
+      "volume": 1074
+     },
+     {
+      "time": 1796256000,
+      "open": 104.4942,
+      "high": 107.5464,
+      "low": 102.9942,
+      "close": 106.5464,
+      "volume": 1111
+     },
+     {
+      "time": 1796342400,
+      "open": 106.5464,
+      "high": 109.8736,
+      "low": 105.5464,
+      "close": 108.3736,
+      "volume": 1148
+     },
+     {
+      "time": 1796428800,
+      "open": 108.3736,
+      "high": 111.9147,
+      "low": 106.8736,
+      "close": 109.9147,
+      "volume": 1185
+     },
+     {
+      "time": 1796515200,
+      "open": 109.9147,
+      "high": 112.1204,
+      "low": 108.9147,
+      "close": 111.1204,
+      "volume": 1222
+     },
+     {
+      "time": 1796601600,
+      "open": 111.1204,
+      "high": 113.4545,
+      "low": 109.6204,
+      "close": 111.9545,
+      "volume": 1259
+     },
+     {
+      "time": 1796688000,
+      "open": 111.9545,
+      "high": 114.3957,
+      "low": 110.9545,
+      "close": 112.3957,
+      "volume": 1296
+     },
+     {
+      "time": 1796774400,
+      "open": 112.3957,
+      "high": 113.4385,
+      "low": 110.8957,
+      "close": 112.4385,
+      "volume": 1333
+     }
+    ]
+   },
+   "expected": {
+    "bars": [
+     {
+      "time": 1795996800,
+      "open": 100,
+      "high": 112.1204,
+      "low": 98.5,
+      "close": 111.1204,
+      "volume": 7777
+     },
+     {
+      "time": 1796601600,
+      "open": 111.1204,
+      "high": 114.3957,
+      "low": 109.6204,
+      "close": 112.4385,
+      "volume": 3888
+     }
+    ]
+   },
+   "ledger": "C-DATA-4"
+  },
+  {
+   "feature": "data.aggregate",
+   "inputs": {
+    "tf": "1M",
+    "bars": [
+     {
+      "time": 1795996800,
+      "open": 100,
+      "high": 101,
+      "low": 99,
+      "close": 100,
+      "volume": 1000
+     },
+     {
+      "time": 1796083200,
+      "open": 100,
+      "high": 103.7867,
+      "low": 98.5,
+      "close": 102.2867,
+      "volume": 1037
+     },
+     {
+      "time": 1796169600,
+      "open": 102.2867,
+      "high": 106.4942,
+      "low": 101.2867,
+      "close": 104.4942,
+      "volume": 1074
+     },
+     {
+      "time": 1796256000,
+      "open": 104.4942,
+      "high": 107.5464,
+      "low": 102.9942,
+      "close": 106.5464,
+      "volume": 1111
+     },
+     {
+      "time": 1796342400,
+      "open": 106.5464,
+      "high": 109.8736,
+      "low": 105.5464,
+      "close": 108.3736,
+      "volume": 1148
+     },
+     {
+      "time": 1796428800,
+      "open": 108.3736,
+      "high": 111.9147,
+      "low": 106.8736,
+      "close": 109.9147,
+      "volume": 1185
+     },
+     {
+      "time": 1796515200,
+      "open": 109.9147,
+      "high": 112.1204,
+      "low": 108.9147,
+      "close": 111.1204,
+      "volume": 1222
+     },
+     {
+      "time": 1796601600,
+      "open": 111.1204,
+      "high": 113.4545,
+      "low": 109.6204,
+      "close": 111.9545,
+      "volume": 1259
+     },
+     {
+      "time": 1796688000,
+      "open": 111.9545,
+      "high": 114.3957,
+      "low": 110.9545,
+      "close": 112.3957,
+      "volume": 1296
+     },
+     {
+      "time": 1796774400,
+      "open": 112.3957,
+      "high": 113.4385,
+      "low": 110.8957,
+      "close": 112.4385,
+      "volume": 1333
+     }
+    ]
+   },
+   "expected": {
+    "bars": [
+     {
+      "time": 1793491200,
+      "open": 100,
+      "high": 101,
+      "low": 99,
+      "close": 100,
+      "volume": 1000
+     },
+     {
+      "time": 1796083200,
+      "open": 100,
+      "high": 114.3957,
+      "low": 98.5,
+      "close": 112.4385,
+      "volume": 10665
+     }
+    ]
+   },
+   "ledger": "C-DATA-4"
+  },
+  {
+   "feature": "indicator.sma",
+   "inputs": {
+    "fixture": "hourly80",
+    "params": {
+     "period": 20,
+     "source": "close"
+    }
+   },
+   "expected": {
+    "firstNonNullIndex": 19,
+    "last3": [
+     123.9105,
+     124.67579,
+     125.2766
+    ]
+   },
+   "ledger": "C-IND-sma"
+  },
+  {
+   "feature": "indicator.ema",
+   "inputs": {
+    "fixture": "hourly80",
+    "params": {
+     "period": 9,
+     "source": "close"
+    }
+   },
+   "expected": {
+    "firstNonNullIndex": 8,
+    "last3": [
+     127.934367,
+     127.242994,
+     126.350575
+    ]
+   },
+   "ledger": "C-IND-ema"
+  },
+  {
+   "feature": "indicator.wma",
+   "inputs": {
+    "fixture": "hourly80",
+    "params": {
+     "period": 20
+    }
+   },
+   "expected": {
+    "firstNonNullIndex": 19,
+    "last3": [
+     127.327242,
+     127.381242,
+     127.200776
+    ]
+   },
+   "ledger": "C-IND-wma"
+  },
+  {
+   "feature": "indicator.hma",
+   "inputs": {
+    "fixture": "hourly80",
+    "params": {
+     "period": 20
+    }
+   },
+   "expected": {
+    "firstNonNullIndex": 22,
+    "last3": [
+     132.32669,
+     130.742951,
+     128.858496
+    ]
+   },
+   "ledger": "C-IND-hma"
+  },
+  {
+   "feature": "indicator.rma",
+   "inputs": {
+    "fixture": "hourly80",
+    "params": {
+     "period": 14
+    }
+   },
+   "expected": {
+    "firstNonNullIndex": 13,
+    "last3": [
+     122.689469,
+     122.817185,
+     122.814594
+    ]
+   },
+   "ledger": "C-IND-rma"
+  },
+  {
+   "feature": "indicator.rsi",
+   "inputs": {
+    "fixture": "hourly80",
+    "params": {
+     "period": 14,
+     "emaLen": 9,
+     "wmaLen": 45
+    }
+   },
+   "expected": {
+    "firstNonNullIndex": 14,
+    "rsiLast3": [
+     61.118198,
+     55.334189,
+     50.096133
+    ],
+    "emaOnRsiLast": 65.511928,
+    "wmaOnRsiLast": 65.127783
+   },
+   "ledger": "C-IND-rsi"
+  },
+  {
+   "feature": "indicator.macd",
+   "inputs": {
+    "fixture": "hourly80",
+    "params": {
+     "fast": 12,
+     "slow": 26,
+     "signal": 9
+    }
+   },
+   "expected": {
+    "firstNonNullIndex": 25,
+    "macdLast": 3.057188,
+    "signalLast": 3.980452,
+    "histLast": -0.923265,
+    "firstSignalIndex": 33
+   },
+   "ledger": "C-IND-macd"
+  },
+  {
+   "feature": "indicator.bb",
+   "inputs": {
+    "fixture": "hourly80",
+    "params": {
+     "period": 20,
+     "stddev": 2
+    }
+   },
+   "expected": {
+    "firstNonNullIndex": 19,
+    "middleLast": 125.2766,
+    "upperLast": 136.423464,
+    "lowerLast": 114.129736
+   },
+   "ledger": "C-IND-bb"
+  },
+  {
+   "feature": "indicator.atr",
+   "inputs": {
+    "fixture": "hourly80",
+    "params": {
+     "period": 14
+    }
+   },
+   "expected": {
+    "firstNonNullIndex": 13,
+    "last3": [
+     3.999858,
+     3.975132,
+     4.026666
+    ]
+   },
+   "ledger": "C-IND-atr"
+  },
+  {
+   "feature": "indicator.stoch",
+   "inputs": {
+    "fixture": "hourly80",
+    "params": {
+     "period": 14,
+     "smoothK": 3,
+     "smoothD": 3
+    }
+   },
+   "expected": {
+    "firstNonNullIndex": 13,
+    "kLast": 32.87319,
+    "dLast": 50.264034
+   },
+   "ledger": "C-IND-stoch"
+  },
+  {
+   "feature": "indicator.cci",
+   "inputs": {
+    "fixture": "hourly80",
+    "params": {
+     "period": 20
+    }
+   },
+   "expected": {
+    "firstNonNullIndex": 19,
+    "last3": [
+     31.738358,
+     6.225258,
+     -25.066737
+    ]
+   },
+   "ledger": "C-IND-cci"
+  },
+  {
+   "feature": "indicator.willr",
+   "inputs": {
+    "fixture": "hourly80",
+    "params": {
+     "period": 14
+    }
+   },
+   "expected": {
+    "firstNonNullIndex": 13,
+    "last3": [
+     -47.520955,
+     -66.3601,
+     -87.499375
+    ]
+   },
+   "ledger": "C-IND-willr"
+  },
+  {
+   "feature": "indicator.mfi",
+   "inputs": {
+    "fixture": "hourly80",
+    "params": {
+     "period": 14
+    }
+   },
+   "expected": {
+    "firstNonNullIndex": 14,
+    "last3": [
+     56.437012,
+     48.881606,
+     41.14019
+    ]
+   },
+   "ledger": "C-IND-mfi"
+  },
+  {
+   "feature": "indicator.obv",
+   "inputs": {
+    "fixture": "hourly80",
+    "params": {}
+   },
+   "expected": {
+    "firstNonNullIndex": 0,
+    "last3": [
+     10729,
+     9343,
+     7920
+    ]
+   },
+   "ledger": "C-IND-obv"
+  },
+  {
+   "feature": "indicator.vwap",
+   "inputs": {
+    "fixture": "hourly80",
+    "params": {
+     "anchor": "session"
+    }
+   },
+   "expected": {
+    "firstNonNullIndex": 0,
+    "last3": [
+     128.693494,
+     127.919201,
+     127.104088
+    ],
+    "resetRule": "new UTC day: floor(time/86400) changes"
+   },
+   "ledger": "C-IND-vwap"
+  },
+  {
+   "feature": "indicator.donchian",
+   "inputs": {
+    "fixture": "hourly80",
+    "params": {
+     "period": 20
+    }
+   },
+   "expected": {
+    "firstNonNullIndex": 19,
+    "upperLast": 133.2803,
+    "lowerLast": 109.7647,
+    "middleLast": 121.5225
+   },
+   "ledger": "C-IND-donchian"
+  },
+  {
+   "feature": "indicator.supertrend",
+   "inputs": {
+    "fixture": "hourly80",
+    "params": {
+     "period": 10,
+     "mult": 3
+    }
+   },
+   "expected": {
+    "firstNonNullIndex": 9,
+    "lineLast": 119.365008,
+    "dirLast": 1
+   },
+   "ledger": "C-IND-supertrend"
+  },
+  {
+   "feature": "indicator.psar",
+   "inputs": {
+    "fixture": "hourly80",
+    "params": {
+     "step": 0.02,
+     "max": 0.2
+    }
+   },
+   "expected": {
+    "firstNonNullIndex": 1,
+    "sarLast": 131.693846,
+    "dirLast": -1
+   },
+   "ledger": "C-IND-psar"
+  },
+  {
+   "feature": "indicator.roc",
+   "inputs": {
+    "fixture": "hourly80",
+    "params": {
+     "period": 9
+    }
+   },
+   "expected": {
+    "firstNonNullIndex": 9,
+    "last": -6.206892
+   },
+   "ledger": "C-IND-roc"
+  },
+  {
+   "feature": "indicator.momentum",
+   "inputs": {
+    "fixture": "hourly80",
+    "params": {
+     "period": 10
+    }
+   },
+   "expected": {
+    "firstNonNullIndex": 10,
+    "last": -7.3561
+   },
+   "ledger": "C-IND-momentum"
+  },
+  {
+   "feature": "indicator.ao",
+   "inputs": {
+    "fixture": "hourly80",
+    "params": {
+     "fast": 5,
+     "slow": 34
+    }
+   },
+   "expected": {
+    "firstNonNullIndex": 33,
+    "last": 7.942409
+   },
+   "ledger": "C-IND-ao"
+  },
+  {
+   "feature": "indicator.keltner",
+   "inputs": {
+    "fixture": "hourly80",
+    "params": {
+     "period": 20,
+     "atrPeriod": 10,
+     "mult": 2
+    }
+   },
+   "expected": {
+    "firstNonNullIndex": 19,
+    "middleLast": 124.413518,
+    "upperLast": 132.457821,
+    "lowerLast": 116.369215
+   },
+   "ledger": "C-IND-keltner"
+  },
+  {
+   "feature": "chart.heikinAshi",
+   "inputs": {
+    "fixture": "hourly80",
+    "first": 3
+   },
+   "expected": {
+    "bars": [
+     {
+      "time": 1699999200,
+      "open": 100,
+      "high": 101,
+      "low": 99,
+      "close": 100
+     },
+     {
+      "time": 1700002800,
+      "open": 100,
+      "high": 103.7867,
+      "low": 98.5,
+      "close": 101.14335
+     },
+     {
+      "time": 1700006400,
+      "open": 100.571675,
+      "high": 106.4942,
+      "low": 100.571675,
+      "close": 103.64045
+     }
+    ]
+   },
+   "ledger": "C-CHART-3"
+  },
+  {
+   "feature": "watchlist.pctChange",
+   "inputs": {
+    "price": 3633.21,
+    "baseline": 3600
+   },
+   "expected": {
+    "pct": 0.92,
+    "text": "+0.92%",
+    "cls": "up"
+   },
+   "ledger": "C-WL-5"
+  },
+  {
+   "feature": "watchlist.pctChange",
+   "inputs": {
+    "price": 59000,
+    "baseline": 60000
+   },
+   "expected": {
+    "pct": -1.67,
+    "text": "-1.67%",
+    "cls": "down"
+   },
+   "ledger": "C-WL-5"
+  },
+  {
+   "feature": "tf.favorites.toggle",
+   "inputs": {
+    "favs": [
+     "1h"
+    ],
+    "toggle": "1h"
+   },
+   "expected": {
+    "favs": [
+     "1h"
+    ],
+    "note": "last favourite cannot be removed"
+   },
+   "ledger": "C-TF-6"
+  },
+  {
+   "feature": "tf.custom.add",
+   "inputs": {
+    "input": "7h"
+   },
+   "expected": {
+    "accepted": true,
+    "addedToFavorites": true
+   },
+   "ledger": "C-TF-7"
+  },
+  {
+   "feature": "tf.custom.add",
+   "inputs": {
+    "input": "7x"
+   },
+   "expected": {
+    "accepted": false
+   },
+   "ledger": "C-TF-7"
+  },
+  {
+   "feature": "tf.custom.add",
+   "inputs": {
+    "input": "4h"
+   },
+   "expected": {
+    "accepted": true,
+    "note": "already a built-in TF: not added to customTfs, only pinned"
+   },
+   "ledger": "C-TF-7"
+  },
+  {
+   "feature": "drawing.fibLevels",
+   "inputs": {},
+   "expected": {
+    "levels": [
+     0,
+     0.236,
+     0.382,
+     0.5,
+     0.618,
+     0.786,
+     1,
+     1.272,
+     1.618
+    ]
+   },
+   "ledger": "C-DRAW-4"
+  },
+  {
+   "feature": "drawing.fibExtLevels",
+   "inputs": {},
+   "expected": {
+    "levels": [
+     0,
+     0.382,
+     0.618,
+     1,
+     1.272,
+     1.618,
+     2,
+     2.618
+    ]
+   },
+   "ledger": "C-DRAW-4"
+  },
+  {
+   "feature": "drawing.harmonicLegValid",
+   "inputs": {
+    "ratio": 0.63,
+    "tolerance": 0.03
+   },
+   "expected": {
+    "valid": true
+   },
+   "ledger": "C-DRAW-5"
+  },
+  {
+   "feature": "drawing.harmonicLegValid",
+   "inputs": {
+    "ratio": 0.55
+   },
+   "expected": {
+    "valid": false
+   },
+   "ledger": "C-DRAW-5"
+  },
+  {
+   "feature": "measure.tool",
+   "inputs": {
+    "from": {
+     "price": 100,
+     "time": 0
+    },
+    "to": {
+     "price": 112.5,
+     "time": 3725
+    }
+   },
+   "expected": {
+    "dPrice": 12.5,
+    "pct": 12.5,
+    "decimals": 2,
+    "duration": "1h 2m"
+   },
+   "ledger": "C-DRAW-7"
+  },
+  {
+   "feature": "url.deepLink",
+   "inputs": {
+    "query": "?sym=eth&tf=4h"
+   },
+   "expected": {
+    "activeCell": {
+     "sym": "ETH",
+     "tf": "4h"
+    },
+    "urlAfterBoot": "sym and tf removed via history.replaceState"
+   },
+   "ledger": "C-URL-1"
+  },
+  {
+   "feature": "url.deepLink",
+   "inputs": {
+    "query": "?sym=BTC/ETH"
+   },
+   "expected": {
+    "activeCell": {
+     "sym": "R:BTC,ETH"
+    },
+    "display": "BTC/ETH"
+   },
+   "ledger": "C-URL-1"
+  },
+  {
+   "feature": "url.watchlistShare",
+   "inputs": {
+    "query": "?wl=BTC,eth,%22SOL%22",
+    "activeList": [
+     "BTC"
+    ]
+   },
+   "expected": {
+    "activeList": [
+     "BTC",
+     "ETH",
+     "SOL"
+    ]
+   },
+   "ledger": "C-URL-3"
+  },
+  {
+   "feature": "url.watchlistShare",
+   "inputs": {
+    "query": "?wl=VIC,HPG&wlname=Phan%20tich",
+    "lists": [
+     {
+      "name": "Watchlist 1",
+      "syms": [
+       "BTC"
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "lists": [
+     {
+      "name": "Watchlist 1",
+      "syms": [
+       "BTC"
+      ]
+     },
+     {
+      "name": "Phan tich",
+      "syms": [
+       "VIC",
+       "HPG"
+      ]
+     }
+    ],
+    "activeIndex": 1
+   },
+   "ledger": "C-URL-3"
+  },
+  {
+   "feature": "symbol.normalize",
+   "inputs": {
+    "input": "btc.d"
+   },
+   "expected": {
+    "sym": "bn:btcdomusdt",
+    "display": "BTC.D"
+   },
+   "ledger": "C-SYM-4"
+  },
+  {
+   "feature": "symbol.normalize",
+   "inputs": {
+    "input": "ES1!"
+   },
+   "expected": {
+    "sym": "fut:ES"
+   },
+   "ledger": "C-SYM-4"
+  },
+  {
+   "feature": "symbol.normalize",
+   "inputs": {
+    "input": "XYZ:XYZ:GOLD"
+   },
+   "expected": {
+    "sym": "xyz:GOLD"
+   },
+   "ledger": "C-SYM-4"
+  },
+  {
+   "feature": "symbol.classify",
+   "inputs": {
+    "sym": "r:BTC,ETH"
+   },
+   "expected": {
+    "source": "ratio"
+   },
+   "ledger": "C-SYM-3"
+  },
+  {
+   "feature": "symbol.classify",
+   "inputs": {
+    "sym": "xyz:GOLD"
+   },
+   "expected": {
+    "source": "hip3"
+   },
+   "ledger": "C-SYM-3"
+  },
+  {
+   "feature": "symbol.classify",
+   "inputs": {
+    "sym": "bs:PEPEUSDT"
+   },
+   "expected": {
+    "source": "binance-spot"
+   },
+   "ledger": "C-SYM-3"
+  },
+  {
+   "feature": "symbol.classify",
+   "inputs": {
+    "sym": "bn:BTCUSDT"
+   },
+   "expected": {
+    "source": "binance"
+   },
+   "ledger": "C-SYM-3"
+  },
+  {
+   "feature": "symbol.classify",
+   "inputs": {
+    "sym": "fx:EURUSD"
+   },
+   "expected": {
+    "source": "forex"
+   },
+   "ledger": "C-SYM-3"
+  },
+  {
+   "feature": "symbol.classify",
+   "inputs": {
+    "sym": "us:AAPL"
+   },
+   "expected": {
+    "source": "usstock"
+   },
+   "ledger": "C-SYM-3"
+  },
+  {
+   "feature": "symbol.classify",
+   "inputs": {
+    "sym": "m:CPI"
+   },
+   "expected": {
+    "source": "macro"
+   },
+   "ledger": "C-SYM-3"
+  },
+  {
+   "feature": "symbol.classify",
+   "inputs": {
+    "sym": "fut:ES"
+   },
+   "expected": {
+    "source": "fut"
+   },
+   "ledger": "C-SYM-3"
+  },
+  {
+   "feature": "symbol.classify",
+   "inputs": {
+    "sym": "VN30F1M"
+   },
+   "expected": {
+    "source": "derivative"
+   },
+   "ledger": "C-SYM-3"
+  },
+  {
+   "feature": "symbol.classify",
+   "inputs": {
+    "sym": "VNINDEX"
+   },
+   "expected": {
+    "source": "index"
+   },
+   "ledger": "C-SYM-3"
+  },
+  {
+   "feature": "search.filter",
+   "inputs": {
+    "query": "eth",
+    "category": "all",
+    "source": "all",
+    "universe": [
+     {
+      "sym": "ETH",
+      "name": "Ethereum",
+      "cat": "crypto",
+      "src": "hl"
+     },
+     {
+      "sym": "ETC",
+      "name": "Ethereum Classic",
+      "cat": "crypto",
+      "src": "hl"
+     },
+     {
+      "sym": "EURUSD",
+      "name": "Euro / US Dollar",
+      "cat": "forex",
+      "src": "oanda"
+     },
+     {
+      "sym": "BNETHUSDT",
+      "name": "Ethereum",
+      "cat": "crypto",
+      "src": "binance"
+     }
+    ]
+   },
+   "expected": {
+    "syms": [
+     "ETH",
+     "ETC",
+     "BNETHUSDT"
+    ],
+    "note": "substring on sym, name or exchange; order = universe order; 60 rows per lazy page"
+   },
+   "ledger": "C-SYM-6"
+  },
+  {
+   "feature": "search.filter",
+   "inputs": {
+    "query": "zzqqxx"
+   },
+   "expected": {
+    "rows": [],
+    "message": "Không tìm thấy"
+   },
+   "ledger": "C-SYM-6"
+  },
+  {
+   "feature": "blog.titleSearch",
+   "inputs": {
+    "query": "TOÁN",
+    "titles": [
+     "Toán học vui",
+     "Học toán",
+     "Lịch sử",
+     "Toan khong dau"
+    ]
+   },
+   "expected": {
+    "results": [
+     "Toán học vui",
+     "Học toán"
+    ],
+    "max": 8,
+    "note": "case-insensitive substring via toLowerCase; NO diacritic folding"
+   },
+   "ledger": "R-HUB-4"
+  },
+  {
+   "feature": "blog.titleSearch",
+   "inputs": {
+    "query": "toan hoc",
+    "titles": [
+     "Toán học vui"
+    ]
+   },
+   "expected": {
+    "results": [],
+    "message": "Không thấy bài nào."
+   },
+   "ledger": "R-HUB-4"
+  },
+  {
+   "feature": "blog.titleSearch",
+   "inputs": {
+    "query": "   ",
+    "titles": [
+     "A"
+    ]
+   },
+   "expected": {
+    "results": [],
+    "html": ""
+   },
+   "ledger": "R-HUB-4"
+  },
+  {
+   "feature": "theme.param",
+   "inputs": {
+    "query": "?hubtheme=light",
+    "stored": "dark"
+   },
+   "expected": {
+    "theme": "light",
+    "storedAfter": "light"
+   },
+   "ledger": "R-THEME-1"
+  },
+  {
+   "feature": "theme.param",
+   "inputs": {
+    "query": "",
+    "stored": "light"
+   },
+   "expected": {
+    "theme": "light",
+    "storedAfter": "light"
+   },
+   "ledger": "R-THEME-1"
+  },
+  {
+   "feature": "theme.param",
+   "inputs": {
+    "query": "",
+    "stored": null
+   },
+   "expected": {
+    "theme": "dark",
+    "storedAfter": null
+   },
+   "ledger": "R-THEME-1"
+  },
+  {
+   "feature": "theme.linkCarry",
+   "inputs": {
+    "theme": "dark",
+    "href": "/page/2"
+   },
+   "expected": {
+    "href": "/page/2?hubtheme=dark"
+   },
+   "ledger": "R-THEME-2"
+  },
+  {
+   "feature": "blog.pagination",
+   "inputs": {
+    "page": 1,
+    "totalPages": 10
+   },
+   "expected": {
+    "links": [
+     "2",
+     "10",
+     "Sau ›"
+    ],
+    "prev": false
+   },
+   "ledger": "R-HUB-3"
+  }
+ ]
+}

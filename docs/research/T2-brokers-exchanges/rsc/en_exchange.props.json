@@ -1,0 +1,557 @@
+[
+ {
+  "component": "OutletBoundary",
+  "props": {}
+ },
+ {
+  "component": "ViewportBoundary",
+  "props": {}
+ },
+ {
+  "component": "MetadataBoundary",
+  "props": {}
+ },
+ {
+  "component": "SpotlightRoot",
+  "props": {}
+ },
+ {
+  "component": "ThemeToggle",
+  "props": {
+   "label": "Switch light/dark theme"
+  }
+ },
+ {
+  "component": "MenuBehaviour",
+  "props": {}
+ },
+ {
+  "component": "CountUp",
+  "props": {
+   "value": "6,300+",
+   "locale": "en"
+  }
+ },
+ {
+  "component": "CxTable",
+  "props": {
+   "rows": [
+    {
+     "slug": "okx",
+     "name": "OKX",
+     "logo": "https://backcom.io/wp-content/uploads/2025/06/okx-logo-300x300.png",
+     "total": 50,
+     "upTo": false,
+     "ex": {
+      "pct": 20,
+      "cadence": "hourly",
+      "day": null
+     },
+     "bc": {
+      "pct": 30,
+      "cadence": "weekly",
+      "day": 1
+     },
+     "score": 4.8,
+     "cats": [
+      {
+       "key": "information",
+       "value": 5
+      },
+      {
+       "key": "regulation",
+       "value": 4.5
+      },
+      {
+       "key": "users",
+       "value": 4.9
+      }
+     ],
+     "since": 2017,
+     "hq": "Seychelles",
+     "joined": 1210,
+     "go": {
+      "url": "https://go.backcom.io/okx?utm_source=web-en&utm_medium=hub_table&utm_campaign=broker-okx",
+      "ext": true,
+      "code": "VIPBACKCOM"
+     },
+     "guide": "/en/okx#how-to",
+     "existing": true,
+     "updatedAt": "2026-10-23T07:27:57.000Z"
+    },
+    {
+     "slug": "bybit",
+     "name": "Bybit",
+     "logo": "https://backcom.io/wp-content/uploads/2025/07/bybit-logo-white-1-300x300.png",
+     "total": 50,
+     "upTo": false,
+     "ex": null,
+     "bc": {
+      "pct": 50,
+      "cadence": "weekly",
+      "day": 1
+     },
+     "score": 4.8,
+     "cats": [
+      {
+       "key": "information",
+       "value": 5
+      },
+      {
+       "key": "regulation",
+       "value": 4.5
+      },
+      {
+       "key": "users",
+       "value": 4.9
+      }
+     ],
+     "since": 2018,
+     "hq": "Dubai, UAE",
+     "joined": 1000,
+     "go": {
+      "url": "https://go.backcom.io/bybit?utm_source=web-en&utm_medium=hub_table&utm_campaign=broker-bybit",
+      "ext": true,
+      "code": "VIPBACKCOM"
+     },
+     "guide": "/en/bybit#how-to",
+     "existing": true,
+     "updatedAt": "2026-10-23T12:59:14.000Z"
+    },
+    {
+     "slug": "binance",
+     "name": "Binance",
+     "logo": "https://backcom.io/wp-content/uploads/2025/06/binance-square-300x300.png",
+     "total": 30,
+     "upTo": true,
+     "ex": null,
+     "bc": {
+      "pct": 30,
+      "cadence": "weekly",
+      "day": 1
+     },
+     "score": 4.8,
+     "cats": [
+      {
+       "key": "information",
+       "value": 5
+      },
+      {
+       "key": "regulation",
+       "value": 4.5
+      },
+      {
+       "key": "users",
+       "value": 5
+      }
+     ],
+     "since": 2017,
+     "hq": "Cayman Islands",
+     "joined": 1480,
+     "go": {
+      "url": "https://go.backcom.io/binance?utm_source=web-en&utm_medium=hub_table&utm_campaign=broker-binance",
+      "ext": true,
+      "code": "BCVIP"
+     },
+     "guide": "/en/binance#how-to",
+     "existing": true,
+     "updatedAt": "2026-11-16T14:44:38.000Z"
+    },
+    {
+     "slug": "gate-io",
+     "name": "Gate.io",
+     "logo": "https://backcom.io/wp-content/uploads/2025/12/gateio-300x300.png",
+     "total": 60,
+     "upTo": false,
+     "ex": {
+      "pct": 20,
+      "cadence": "daily",
+      "day": null
+     },
+     "bc": {
+      "pct": 40,
+      "cadence": "weekly",
+      "day": 1
+     },
+     "score": 4.6,
+     "cats": [
+      {
+       "key": "information",
+       "value": 4.5
+      },
+      {
+       "key": "regulation",
+       "value": 4.5
+      },
+      {
+       "key": "users",
+       "value": 4.7
+      }
+     ],
+     "since": 2013,
+     "hq": "Cayman Islands",
+     "joined": 430,
+     "go": {
+      "url": "https://go.backcom.io/gate?utm_source=web-en&utm_medium=hub_table&utm_campaign=broker-gate-io",
+      "ext": true,
+      "code": "BCGLOBAL"
+     },
+     "guide": "/en/gate#how-to",
+     "existing": true,
+     "updatedAt": "2026-11-21T08:11:44.000Z"
+    },
+    {
+     "slug": "kucoin",
+     "name": "Kucoin",
+     "logo": "https://backcom.io/wp-content/uploads/2025/09/kucoin-square-300x300.png",
+     "total": 60,
+     "upTo": false,
+     "ex": {
+      "pct": 60,
+      "cadence": "daily",
+      "day": null
+     },
+     "bc": null,
+     "score": 4.6,
+     "cats": [
+      {
+       "key": "information",
+       "value": 4.5
+      },
+      {
+       "key": "regulation",
+       "value": 4.5
+      },
+      {
+       "key": "users",
+       "value": 4.7
+      }
+     ],
+     "since": 2017,
+     "hq": "Seychelles",
+     "joined": 370,
+     "go": {
+      "url": "https://go.backcom.io/kucoin?utm_source=web-en&utm_medium=hub_table&utm_campaign=broker-kucoin",
+      "ext": true,
+      "code": "VIPBACKCOM"
+     },
+     "guide": "/en/exchange/kucoin#how-to",
+     "existing": true,
+     "updatedAt": "2026-10-23T12:59:14.000Z"
+    },
+    {
+     "slug": "bitget",
+     "name": "Bitget",
+     "logo": "https://backcom.io/wp-content/uploads/2025/09/bitget-300x300.png",
+     "total": 50,
+     "upTo": false,
+     "ex": {
+      "pct": 20,
+      "cadence": "daily",
+      "day": null
+     },
+     "bc": {
+      "pct": 30,
+      "cadence": "weekly",
+      "day": 1
+     },
+     "score": 4.6,
+     "cats": [
+      {
+       "key": "information",
+       "value": 4.5
+      },
+      {
+       "key": "regulation",
+       "value": 4.5
+      },
+      {
+       "key": "users",
+       "value": 4.8
+      }
+     ],
+     "since": 2018,
+     "hq": "Seychelles",
+     "joined": 740,
+     "go": {
+      "url": "https://go.backcom.io/bitget?utm_source=web-en&utm_medium=hub_table&utm_campaign=broker-bitget",
+      "ext": true,
+      "code": "backcom50"
+     },
+     "guide": "/en/bitget#how-to",
+     "existing": true,
+     "updatedAt": "2026-11-21T08:11:44.000Z"
+    },
+    {
+     "slug": "bingx",
+     "name": "BingX",
+     "logo": "https://backcom.io/wp-content/uploads/2025/09/bingx-300x300.png",
+     "total": 50,
+     "upTo": false,
+     "ex": {
+      "pct": 50,
+      "cadence": "daily",
+      "day": null
+     },
+     "bc": null,
+     "score": 4.6,
+     "cats": [
+      {
+       "key": "information",
+       "value": 4.5
+      },
+      {
+       "key": "regulation",
+       "value": 4.5
+      },
+      {
+       "key": "users",
+       "value": 4.7
+      }
+     ],
+     "since": 2018,
+     "hq": "Singapore",
+     "joined": 490,
+     "go": {
+      "url": "https://go.backcom.io/bingx?utm_source=web-en&utm_medium=hub_table&utm_campaign=broker-bingx",
+      "ext": true,
+      "code": "DEQWVR0B"
+     },
+     "guide": "/en/bingx#how-to",
+     "existing": true,
+     "updatedAt": "2026-10-23T12:59:14.000Z"
+    },
+    {
+     "slug": "mexc",
+     "name": "MEXC",
+     "logo": "https://backcom.io/wp-content/uploads/2025/09/mexc-square-300x300.png",
+     "total": 50,
+     "upTo": false,
+     "ex": {
+      "pct": 20,
+      "cadence": "daily",
+      "day": null
+     },
+     "bc": {
+      "pct": 30,
+      "cadence": "weekly",
+      "day": 1
+     },
+     "score": 4.4,
+     "cats": [
+      {
+       "key": "information",
+       "value": 4.5
+      },
+      {
+       "key": "regulation",
+       "value": 4
+      },
+      {
+       "key": "users",
+       "value": 4.7
+      }
+     ],
+     "since": 2018,
+     "hq": "Seychelles",
+     "joined": 580,
+     "go": {
+      "url": "https://go.backcom.io/mexc?utm_source=web-en&utm_medium=hub_table&utm_campaign=broker-mexc",
+      "ext": true,
+      "code": "mexc-backcomio"
+     },
+     "guide": "/en/mexc#how-to",
+     "existing": true,
+     "updatedAt": "2026-11-21T08:11:44.000Z"
+    },
+    {
+     "slug": "bitunix",
+     "name": "Bitunix",
+     "logo": "https://backcom.io/wp-content/uploads/2026/09/bitunix-icon.png",
+     "total": 60,
+     "upTo": false,
+     "ex": {
+      "pct": 60,
+      "cadence": "instant",
+      "day": null
+     },
+     "bc": null,
+     "score": null,
+     "cats": [],
+     "since": 2021,
+     "hq": null,
+     "joined": null,
+     "go": {
+      "url": "https://go.backcom.io/bitunix?utm_source=web-en&utm_medium=hub_table&utm_campaign=broker-bitunix",
+      "ext": true,
+      "code": "vipbackcom"
+     },
+     "guide": "/en/exchange/bitunix#how-to",
+     "existing": true,
+     "updatedAt": "2026-11-21T08:11:44.000Z"
+    }
+   ],
+   "t": {
+    "label": "Crypto exchange rebate comparison table",
+    "q": "Search exchanges",
+    "qPh": "Search (e.g. OKX)",
+    "sortBy": "Sort",
+    "sorts": {
+     "score": "Backcom.io Score",
+     "total": "Highest rebate",
+     "fast": "Fastest payout",
+     "az": "A–Z"
+    },
+    "filterBy": "Show",
+    "filters": {
+     "auto": "Exchange pays automatically",
+     "two": "Two payouts",
+     "bc": "Paid by Backcom.io"
+    },
+    "count": "{n} of {total} exchanges",
+    "cols": {
+     "sel": "Cmp",
+     "name": "Exchange",
+     "total": "Total rebate",
+     "split": "Who pays & when",
+     "score": "Score",
+     "joined": "Traders",
+     "code": "Code"
+    },
+    "since": "Since {y}",
+    "scoreLabel": "Backcom.io Score",
+    "copy": "Copy code {code}",
+    "copied": "Copied",
+    "ofFees": "of your fees",
+    "upTo": "up to ",
+    "exTxt": "{p}% from {name} · {cad}",
+    "bcTxt": "{p}% from Backcom.io · {cad}",
+    "cta": "Get {pre}{p}% Back",
+    "detail": "Details",
+    "guide": "Sign-up Guide",
+    "none": "—",
+    "noScore": "Not rated yet",
+    "empty": "No exchange matches these filters.",
+    "reset": "Clear Filters",
+    "sortLine": "Sorted by: {sort}",
+    "foot": "Total = share of the trading fees you pay · Grey = paid by the exchange, lime = paid by Backcom.io · Score = average of 3 component scores, the same number as each exchange page.",
+    "sel": "Select {name} to compare",
+    "full": "3 exchanges selected",
+    "picked": "Selected",
+    "compare": "Compare ({n})",
+    "hide": "Hide Comparison",
+    "clear": "Clear",
+    "cmpTitle": "Quick Comparison",
+    "exPays": "Exchange pays",
+    "bcPays": "Backcom.io pays"
+   },
+   "cad": {
+    "instant": "Instant",
+    "hourly": "Hourly",
+    "daily": "Daily",
+    "weekly": "Weekly",
+    "monthly": "Monthly"
+   },
+   "every": "every {day}",
+   "days": [
+    "",
+    "Monday",
+    "Tuesday",
+    "Wednesday",
+    "Thursday",
+    "Friday",
+    "Saturday",
+    "Sunday"
+   ],
+   "base": "/en/exchange"
+  }
+ },
+ {
+  "component": "RevealRoot",
+  "props": {}
+ },
+ {
+  "component": "PickCompare",
+  "props": {
+   "slugs": [
+    "gate-io",
+    "kucoin",
+    "bitunix"
+   ],
+   "label": "Compare The 3"
+  }
+ },
+ {
+  "component": "TrackClicks",
+  "props": {}
+ },
+ {
+  "component": "SupportToggle",
+  "props": {
+   "label": "Contact support",
+   "closeLabel": "Close"
+  }
+ },
+ {
+  "component": "BackToTop",
+  "props": {
+   "label": "Back to top"
+  }
+ },
+ {
+  "component": "ThemeToggle",
+  "props": {
+   "label": "Switch light/dark theme",
+   "className": "absolute top-3 right-3 border border-edge sm:hidden"
+  }
+ },
+ {
+  "component": "IconMark",
+  "props": {}
+ },
+ {
+  "component": "CxCalc",
+  "props": {
+   "rows": "$79:props:children:0:props:children:props:rows",
+   "t": {
+    "h2": "Crypto Rebate Calculator",
+    "vol": "Your monthly trading volume",
+    "rate": "What do you mostly trade?",
+    "rates": {
+     "taker": "Futures · taker",
+     "maker": "Futures · maker",
+     "spot": "Spot"
+    },
+    "perMonth": "/mo",
+    "youPay": "Fees you pay",
+    "youGet": "You get back, best rate",
+    "bestOn": "{p}% of fees on {names}",
+    "perYear": "Over a year",
+    "legendEx": "Paid by the exchange",
+    "legendBc": "Paid by Backcom.io",
+    "legendRest": "Fees you still pay",
+    "share": "{p}% of fees",
+    "exAmt": "{v} from {name}, {cad}",
+    "bcAmt": "{v} from Backcom.io, {cad}",
+    "axis": "{p}% of your fees",
+    "upTo": "≤ ",
+    "and": " & ",
+    "note": "Rebate = volume × fee rate × rebate share. The fee rates are typical ones (futures 0.02–0.05%, spot 0.1%) applied to every exchange so the shares compare like for like; your real fee depends on the exchange and your VIP tier. Leverage magnifies losses — a rebate lowers your cost, it does not make a losing strategy profitable."
+   },
+   "cad": "$79:props:children:0:props:children:props:cad",
+   "every": "every {day}",
+   "days": "$79:props:children:0:props:children:props:days"
+  }
+ },
+ {
+  "component": "PickCompare",
+  "props": {
+   "slugs": [
+    "okx",
+    "bybit",
+    "binance"
+   ],
+   "label": "Compare The 3"
+  }
+ }
+]

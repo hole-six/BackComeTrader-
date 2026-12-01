@@ -1,0 +1,220 @@
+{
+ "date": "2026-12-01T11:10:52.377Z",
+ "pass": 28,
+ "fail": 0,
+ "results": [
+  {
+   "name": "boot: deep link ?sym=XAUUSD&tf=1m applied (C-URL-1)",
+   "pass": true,
+   "info": {
+    "sym": "XAUUSD",
+    "tf": "1m",
+    "type": "candles",
+    "bars": 1501,
+    "draws": 0
+   }
+  },
+  {
+   "name": "boot: one-shot sym/tf removed from the URL via replaceState",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "boot: lightweight-charts 5.2.0 engine + attribution logo",
+   "pass": true
+  },
+  {
+   "name": "boot: favourite TF pills 5m 15m 1h 4h 1D 1W and \"1m ▾\" shown for a non-favourite TF (C-TF-1)",
+   "pass": true
+  },
+  {
+   "name": "vectors (in page, shipped code): 118 pass",
+   "pass": true,
+   "info": []
+  },
+  {
+   "name": "AUTH vectors (in page, shipped code): 52 pass, 81 out of client scope",
+   "pass": true,
+   "info": []
+  },
+  {
+   "name": "persistence: state saved under one namespaced key bc_chart_v1 (C-PERS-1)",
+   "pass": true
+  },
+  {
+   "name": "Indicator tab → \"Custom indicator / Pine\" opens the editor: Code / From Pine / Guide, 5 templates, slot note (AUTH-66/67/68)",
+   "pass": true,
+   "info": {
+    "tabs": 3,
+    "code": "// EMA + ATR band on the price pane\nfunction onInit(ctx) {\n  ctx.params.len = 50;\n  ctx.params.mult = 2;\n  ctx.fill_band(\"Upper\", \"Lower\", \"blue\");\n}\nfunction onBar(bar, ctx) {\n  const e = ctx.ta.ema(ctx.params.len);\n  const a = ctx.ta.atr(14);\n  ctx.plot(\"EMA\", e, \"gold\", 0, 0, 2);\n  ctx.plot(\"Upper\", e + ctx.params.mult * a, \"blue\");\n  ctx.plot(\"Lower\", e - ctx.params.mult * a, \"blue\");\n}\n",
+    "tpls": 5,
+    "note": "Thêm chỉ báo mới vào BTCUSDT 1h (đang có 0/8)."
+   }
+  },
+  {
+   "name": "inserting a template over edited code offers ↶ Undo, which restores it (AUTH-68)",
+   "pass": true,
+   "info": {
+    "code": "// RSI with 70 / 30 levels in its own pane\nfunction onInit(ctx) { ctx.params.len = 14; }\nfunction onBar(bar, ctx) {\n  ctx.plot(\"RSI\", ctx.ta.rsi(ctx.params.len), \"purple\", 1, 0, 2);\n  ctx.plot(\"70\", 70, \"gray\", 1, 2);\n  ctx.plot(\"30\", 30, \"gray\", 1, 2);\n}\n",
+    "undo": true
+   }
+  },
+  {
+   "name": "runtime error shown inline with the user line number (AUTH-73)",
+   "pass": true,
+   "info": "Lỗi: nope is not defined (dòng 3)"
+  },
+  {
+   "name": "a run that draws nothing is reported, nothing is added (AUTH-70)",
+   "pass": true
+  },
+  {
+   "name": "Ctrl+Enter runs; a pasted AI answer is fence-stripped; the layer is added with its own pane and a summary (AUTH-70/80/83)",
+   "pass": true,
+   "info": {
+    "st": "✓ Vẽ 3 đường: RSI [khung 1] = 71.905 · 70 [khung 1] = 70 · 30 [khung 1] = 30 — đã thêm vào BTCUSDT 1h.",
+    "code": "// RSI with 70 / 30 levels in its own pane\nfunction onInit(ctx) { ctx.params.len = 14; }\nfunction onBar(bar, ctx) {\n  ctx.plot(\"RSI\", ctx.ta.rsi(ctx.params.len), \"purple\", 1, 0, 2);\n  ctx.plot(\"70\", 70, \"gray\", 1, 2);\n  ctx.plot(\"30\", 30, \"gray\", 1, 2);\n}\n",
+    "n": 1,
+    "panes": 2,
+    "rm": true
+   }
+  },
+  {
+   "name": "legend row for the code layer: name + live values (AUTH-55/83)",
+   "pass": true,
+   "info": {
+    "name": "RSI test",
+    "v": "RSI 71.905"
+   }
+  },
+  {
+   "name": "sandbox: user code runs in a worker with no fetch / XHR / WebSocket / storage / DOM (AUTH-72)",
+   "pass": true,
+   "info": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "name": "runaway loop: the run is stopped after 8 s and the next job runs on a fresh worker (AUTH-72)",
+   "pass": true,
+   "info": {
+    "msg": "Code chạy quá 8 giây nên đã bị dừng — gần như chắc chắn có vòng lặp không có điểm dừng, hoặc tính quá nặng trên mỗi nến.",
+    "ms": 8032,
+    "after": 3
+   }
+  },
+  {
+   "name": "custom code persists: cell.codes keeps the hash, the source lives in bc_chart_code_v1 + recent list (AUTH-69/87)",
+   "pass": true,
+   "info": {
+    "codes": [
+     {
+      "ch": "1ktvw7h-74",
+      "label": "RSI test",
+      "hidden": false,
+      "pov": null,
+      "style": null,
+      "tfVis": null
+     }
+    ],
+    "recent": 1,
+    "store": 1
+   }
+  },
+  {
+   "name": "⚙ settings: parsed ctx.params become inputs; a change re-runs the code with the override (AUTH-56/63)",
+   "pass": true
+  },
+  {
+   "name": "#code= link: the indicator is added to the opened chart and the hash is cleared (AUTH-60 counterpart)",
+   "pass": true
+  },
+  {
+   "name": "removing every code layer drops cell.codes and its panes",
+   "pass": true
+  },
+  {
+   "name": "Strategy tab: 3 BackComTrader built-ins (EMA cross, RSI reversal, Donchian breakout), labelled as ours (AUTH-47)",
+   "pass": true,
+   "info": {
+    "items": "macross,rsirev,breakout",
+    "note": true
+   }
+  },
+  {
+   "name": "slot strategy runs in the browser: trades, SL/TP step lines, declared EMAs, status badge \"🟢 LONG +x.xx%\" / \"⚪ no pos\" (AUTH-48/51/53/55)",
+   "pass": true,
+   "info": {
+    "def": {
+     "builtin": "macross",
+     "label": "",
+     "hidden": false,
+     "style": null,
+     "tfVis": null,
+     "signalMode": "last",
+     "signalLimit": 5,
+     "params": null
+    },
+    "n": 16,
+    "pos": {
+     "openTime": 1796101200,
+     "entry": 60451.33,
+     "side": 1
+    },
+    "v": "🟢 LONG +1.60%",
+    "own": true,
+    "want": "🟢 LONG +1.60%",
+    "sl": 429,
+    "decl": [
+     "EMA 20",
+     "EMA 50"
+    ]
+   }
+  },
+  {
+   "name": "signal view \"last N\" trims trades and stop lines to the last 5 entries (AUTH-54)",
+   "pass": true,
+   "info": {
+    "all": 16,
+    "last": 5
+   }
+  },
+  {
+   "name": "strategy settings: own inputs, signal view, per-TF visibility (outside the range: not computed, legend \"— (hidden)\") (AUTH-56/58)",
+   "pass": true,
+   "info": {
+    "mode": "all",
+    "fast": 10,
+    "tf": "tf",
+    "v": "— (ẩn ở khung này)",
+    "T": "— (ẩn ở khung này)"
+   }
+  },
+  {
+   "name": "one strategy slot per chart: adding another replaces it, RSI pane added (AUTH-47)",
+   "pass": true
+  },
+  {
+   "name": "non-time chart: the strategy is kept but draws nothing; adding one is refused (AUTH-47)",
+   "pass": true
+  },
+  {
+   "name": "the strategy slot persists in the cell state (AUTH-59)",
+   "pass": true
+  },
+  {
+   "name": "never calls the Turtle backend",
+   "pass": true,
+   "info": []
+  },
+  {
+   "name": "no page errors / console errors across the run",
+   "pass": true,
+   "info": []
+  }
+ ]
+}

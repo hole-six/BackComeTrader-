@@ -1,0 +1,223 @@
+{
+ "title": "Công Cụ Tính Lot Vàng Và Forex Theo % Rủi Ro | BackComTrader",
+ "description": "Công cụ tính lot miễn phí cho vàng XAUUSD và các cặp Forex: nhập số dư, % rủi ro và cắt lỗ để tính ngay khối lượng lot, giá trị pip và mức lỗ tối đa.",
+ "crumbs": [
+  {
+   "label": "Trang Chủ",
+   "href": "/vi"
+  },
+  {
+   "label": "Công Cụ",
+   "href": "/vi/tools"
+  },
+  {
+   "label": "Tính Khối Lượng Vào Lệnh — Quy Tắc 1%",
+   "href": null
+  }
+ ],
+ "crumbAria": "Công Cụ",
+ "h1": "Tính Khối Lượng Vào Lệnh — Quy Tắc 1%",
+ "badge": "",
+ "lead": "Nhập số dư, % rủi ro và điểm cắt lỗ để ra ngay số lot cho EURUSD, USDJPY, vàng XAUUSD và các cặp chính, kèm giá trị pip và mức lỗ khi chạm SL. Miễn phí.",
+ "howto": {
+  "label": "Cách Dùng",
+  "href": "#huong-dan-su-dung"
+ },
+ "toolAttr": "position-size-calculator",
+ "guide": {
+  "id": "huong-dan-su-dung",
+  "h2": "Hướng Dẫn Sử Dụng Công Cụ Tính Lot",
+  "intro": [
+   "<p>Công cụ tính khối lượng vào lệnh (số lot) sao cho nếu giá chạm cắt lỗ, bạn chỉ mất đúng phần trăm tài khoản đã chọn. Điền các ô bên trái, kết quả bên phải tự cập nhật theo từng số bạn gõ — không cần bấm nút tính, cả lượt dùng chưa tới một phút.</p>"
+  ],
+  "steps": [
+   {
+    "num": "01",
+    "h3": "Nhập Số Dư Tài Khoản",
+    "html": "<p>Gõ số dư hiện tại (USD) vào ô <strong>Số dư tài khoản</strong> — viết 10000, 10,000 hay 10.000 đều được. Dùng số dư lúc vào lệnh chứ không phải vốn ban đầu, để khối lượng tự nhỏ lại khi tài khoản đang sụt.</p>",
+    "img": "/anh/cong-cu/cong-cu-tinh-lot-nhap-so-du-tai-khoan-1280.webp",
+    "alt": "Khối nhập liệu của công cụ tính lot, ô Số dư tài khoản ghi $10,000 được viền xanh đánh số 1",
+    "w": "1280",
+    "h": "800"
+   },
+   {
+    "num": "02",
+    "h3": "Chọn Mức Rủi Ro Mỗi Lệnh",
+    "html": "<p>Ở dòng <strong>Rủi ro mỗi lệnh</strong>, bấm một trong bốn nút <strong>0.5%</strong>, <strong>1%</strong>, <strong>2%</strong>, <strong>3%</strong> hoặc gõ mức khác vào ô có dấu % (gõ 0,5 hay 0.5 đều là nửa phần trăm). Chọn trên 2%, công cụ sẽ hiện cảnh báo rủi ro cao.</p>",
+    "img": "/anh/cong-cu/cong-cu-tinh-lot-chon-muc-rui-ro-1-phan-tram-1280.webp",
+    "alt": "Dòng Rủi ro mỗi lệnh với bốn nút 0.5%, 1%, 2%, 3% và ô nhập %, nút 1% đang được chọn, viền xanh số 2",
+    "w": "1280",
+    "h": "800"
+   },
+   {
+    "num": "03",
+    "h3": "Chọn Sản Phẩm Giao Dịch",
+    "html": "<p>Mở ô <strong>Sản phẩm</strong> và chọn một trong 8 mã: EURUSD, GBPUSD, AUDUSD, NZDUSD, USDJPY, USDCHF, USDCAD hoặc XAUUSD (vàng, mặc định). Với USDJPY, USDCHF và USDCAD sẽ hiện thêm ô <strong>Giá hiện tại</strong>: nhập giá đang chạy trên MT4/MT5, vì <a href=\"/vi/pip-la-gi-cach-tinh-gia-tri-pip\">giá trị pip</a> của ba cặp này đổi theo tỷ giá.</p>",
+    "img": "/anh/cong-cu/cong-cu-tinh-lot-chon-usdjpy-nhap-gia-hien-tai-1280.webp",
+    "alt": "Ô Sản phẩm chọn USDJPY và ô Giá hiện tại (USDJPY) ghi 150.00 vừa hiện ra, cả hai được viền xanh số 3",
+    "w": "1280",
+    "h": "800"
+   },
+   {
+    "num": "04",
+    "h3": "Nhập Khoảng Cắt Lỗ",
+    "html": "<p>Ở mục <strong>Cắt lỗ</strong>, chọn <strong>Theo pip</strong> rồi gõ số pip, hoặc chọn <strong>Theo giá</strong> rồi điền giá <strong>Vào</strong> và giá <strong>Cắt</strong> để công cụ tự đo khoảng cách. Với vàng, 1 pip = 0.1 USD giá: cắt lỗ cách giá vào 5 USD là 50 pip.</p>",
+    "img": "/anh/cong-cu/cong-cu-tinh-lot-cat-lo-vang-theo-gia-1280.webp",
+    "alt": "Mục Cắt lỗ chọn Theo giá với vàng XAUUSD: giá Vào 4000.00, giá Cắt 3995.00, cách nhau 5 USD, viền xanh số 4",
+    "w": "1280",
+    "h": "800"
+   },
+   {
+    "num": "05",
+    "h3": "Đọc Kết Quả Và Đặt Lệnh",
+    "html": "<p>Số lớn dưới <strong>Khối lượng vào lệnh</strong> là số lot gõ vào sàn, đã làm tròn xuống 0.01 để không vượt mức rủi ro. Với mặc định ($10,000, rủi ro 1%, XAUUSD, cắt lỗ 50 pip), kết quả là 0.20 lot: <strong>Số tiền rủi ro</strong> $100.00, <strong>Giá trị 1 pip</strong> của cả lệnh $2.00, <strong>Lỗ nếu chạm SL</strong> $100.00.</p>",
+    "img": "/anh/cong-cu/cong-cu-tinh-lot-ket-qua-mac-dinh-0-20-lot-1280.webp",
+    "alt": "Thẻ kết quả với số mặc định: 0.20 lot (20.00 oz), Số tiền rủi ro $100.00, Giá trị 1 pip $2.00, Lỗ nếu chạm SL $100.00",
+    "w": "1280",
+    "h": "800"
+   },
+   {
+    "num": "06",
+    "h3": "Xử Lý Khi Có Cảnh Báo",
+    "html": "<p>Ô cảnh báo dưới kết quả hiện khi thiếu số liệu, khi rủi ro trên 2%, hoặc khi khối lượng dưới 0.01 lot — mức tối thiểu ở hầu hết sàn. Dưới 0.01 lot thì bỏ qua lệnh đó hoặc nạp thêm; chỉ thu hẹp cắt lỗ khi cấu trúc giá thật sự cho phép.</p>",
+    "img": "/anh/cong-cu/cong-cu-tinh-lot-canh-bao-duoi-0-01-lot-1280.webp",
+    "alt": "Thẻ kết quả khi số dư $200, rủi ro 1%, vàng cắt lỗ 50 pip: hiện 0.00 lot và ô cảnh báo khối lượng nhỏ hơn 0.01 lot, viền xanh số 6",
+    "w": "1280",
+    "h": "800"
+   }
+  ],
+  "tipsLabel": "Mẹo Dùng Hiệu Quả",
+  "tips": "<li>Kết quả chưa tính spread, phí qua đêm (swap) và trượt giá. Muốn chặt chẽ, cộng spread trung bình của sàn vào số pip cắt lỗ trước khi nhập: cắt lỗ 20 pip, spread 1,5 pip thì nhập 21,5.</li><li>Mở cùng lúc EURUSD, GBPUSD và AUDUSD cùng chiều là đặt cược vào cùng một kịch bản USD: chia mức rủi ro cho cả nhóm thay vì tính 1% cho từng lệnh. Xem thêm <a href=\"/vi/quan-ly-von-forex-va-cach-tinh-lot\">quản lý vốn và cách tính lot</a>.</li><li>Số đã nhập được giữ khi bạn đổi qua lại <strong>Theo pip</strong> và <strong>Theo giá</strong> hay giữa các sản phẩm, và ô <strong>Giá hiện tại</strong> nhớ riêng từng cặp — nhớ sửa lại giá đó khi thị trường đã chạy xa.</li><li>Khối lượng cũng quyết định tiền hoàn phí, vì hoàn phí tính theo lot đã đóng, cả lệnh thắng lẫn lệnh thua. Xem <a href=\"/vi/so-sanh-hoan-phi-cac-san\">bảng so sánh hoàn phí các sàn</a> để biết mỗi lot được hoàn tối đa bao nhiêu.</li>"
+ },
+ "tocTitle": "Mục Lục",
+ "article": "<div>\n\n<h2 id=\"quy-tac-1-la-gi\">Quy Tắc 1% Là Gì?</h2>\n\n<p>Quy tắc 1% quy định: <b>mỗi lệnh chỉ được phép làm bạn mất tối đa 1% số dư tài khoản</b> nếu giá chạm điểm cắt lỗ. Tài khoản $10.000 thì một lệnh thua không được vượt quá $100 — bất kể bạn vào EURUSD hay vàng, bất kể cắt lỗ 15 pip hay 150 pip.</p>\n\n<p>Điểm quan trọng và hay bị hiểu nhầm: quy tắc này <b>không nói bạn phải vào bao nhiêu lot</b>. Số lot là <em>kết quả</em> tính ra từ ba thứ — số dư, phần trăm rủi ro, và khoảng cách cắt lỗ. Cắt lỗ càng xa thì lot càng nhỏ, và ngược lại. Đó chính là cơ chế giữ cho mức lỗ của mọi lệnh bằng nhau dù setup khác nhau.</p>\n\n<div>\n<p><b>Vào lot cố định là sai lầm phổ biến nhất.</b> Nếu lệnh nào bạn cũng vào 0.5 lot, thì lệnh cắt lỗ 20 pip mất $100 còn lệnh cắt lỗ 100 pip mất $500. Cùng một tài khoản, cùng một \"chiến lược\", nhưng rủi ro chênh nhau 5 lần.</p>\n</div>\n\n<h2 id=\"cong-thuc-tinh-khoi-luong-vao-lenh\">Công Thức Tính Khối Lượng Vào Lệnh</h2>\n\n<p>Toàn bộ phép tính gói trong ba bước:</p>\n\n<div>\n1. Số tiền rủi ro = Số dư × % rủi ro<br>\n2. Lỗ của 1 lot chuẩn = Số pip cắt lỗ × Giá trị 1 pip<br>\n3. Khối lượng = Số tiền rủi ro ÷ Lỗ của 1 lot chuẩn\n</div>\n\n<p>Bước 1 và 3 là phép nhân chia đơn giản. Toàn bộ khó khăn nằm ở bước 2 — <b>giá trị 1 pip</b>, và đây cũng là chỗ đa số người tính sai.</p>\n\n<h2 id=\"gia-tri-1-pip-cua-tung-san-pham\">Giá Trị 1 Pip Của Từng Sản Phẩm</h2>\n\n<p>Giá trị 1 pip cho <b>1 lot chuẩn</b> phụ thuộc vào việc USD nằm ở vế nào của cặp:</p>\n\n<div>\n<div class=\"bct-tw\"><table class=\"bct-t2\">\n<thead>\n<tr><th>Sản phẩm</th><th>1 pip</th><th>Giá trị 1 pip / lot</th><th>Có cố định?</th></tr>\n</thead>\n<tbody>\n<tr><td>EURUSD, GBPUSD, AUDUSD, NZDUSD</td><td>0.0001</td><td><b>$10.00</b></td><td>Cố định</td></tr>\n<tr><td>USDJPY</td><td>0.01</td><td><b>$6.67</b> (khi giá 150.00)</td><td>Đổi theo giá</td></tr>\n<tr><td>USDCHF</td><td>0.0001</td><td><b>$11.36</b> (khi giá 0.8800)</td><td>Đổi theo giá</td></tr>\n<tr><td>USDCAD</td><td>0.0001</td><td><b>$7.25</b> (khi giá 1.3800)</td><td>Đổi theo giá</td></tr>\n<tr><td>XAUUSD (vàng)</td><td>0.1</td><td><b>$10.00</b></td><td>Cố định</td></tr>\n</tbody>\n</table></div>\n</div>\n\n<p><b>Vì sao có cặp cố định, có cặp không?</b> Lợi nhuận của một lệnh luôn phát sinh bằng <em>đồng tiền đứng sau</em> của cặp. Với EURUSD, đồng đứng sau đã là USD nên không cần quy đổi: 0.0001 × 100.000 = đúng $10. Với USDJPY, lãi lỗ phát sinh bằng yên (0.01 × 100.000 = 1.000 JPY), phải chia cho tỷ giá USDJPY mới ra USD — mà tỷ giá thì thay đổi liên tục.</p>\n\n<p>Đó là lý do công cụ phía trên chỉ hỏi <b>Giá hiện tại</b> khi bạn chọn USDJPY, USDCHF hoặc USDCAD. Bốn cặp còn lại và vàng không cần, vì kết quả không phụ thuộc giá.</p>\n\n<h3>Riêng Vàng</h3>\n\n<p>Vàng là chỗ gây nhầm nhiều nhất vì mỗi người gọi \"pip\" một kiểu. Cách chắc chắn không sai là <b>bỏ pip đi và tính theo khoảng cách giá</b>:</p>\n\n<div>\n1 lot vàng = 100 oz<br>\nGiá đi 1 USD  →  lãi/lỗ = 100 × 1 = $100<br>\nGiá đi 0.1 USD (1 pip) →  lãi/lỗ = $10\n</div>\n\n<p>Nên nếu bạn cắt lỗ ở khoảng cách $5.00 với 0.2 lot, mức lỗ là 0.2 × 100 oz × $5.00 = <b>$100</b>. Công cụ phía trên cho phép nhập trực tiếp giá vào và giá cắt để bạn khỏi phải quy đổi ra pip.</p>\n\n<h2 id=\"ba-vi-du-tinh-tay\">Ba Ví Dụ Tính Tay</h2>\n\n<div>\n<h3>Ví Dụ 1 — EURUSD, Tài Khoản $5.000</h3>\n<p>Rủi ro 1%, cắt lỗ 25 pip.</p>\n<p>Số tiền rủi ro = 5.000 × 1% = <b>$50</b><br>\nLỗ của 1 lot = 25 × $10 = <b>$250</b><br>\nKhối lượng = 50 ÷ 250 = <b>0.20 lot</b></p>\n<figure class=\"bct-figure\"><img src=\"/anh/cong-cu/cong-cu-tinh-lot-vi-du-eurusd-5000-usd-25-pip-1280.webp\" width=\"1280\" height=\"646\" alt=\"Công cụ tính lot nhập EURUSD, số dư $5,000, rủi ro 1%, cắt lỗ 25 pip, kết quả 0.20 lot, giá trị 1 pip $2.00, lỗ nếu chạm SL $50.00\"><figcaption>Gõ đúng số của Ví dụ 1 vào công cụ: EURUSD, $5,000, rủi ro 1%, cắt lỗ 25 pip ra 0.20 lot, chạm cắt lỗ thì lỗ đúng $50.00.</figcaption></figure>\n</div>\n\n<div>\n<h3>Ví Dụ 2 — Vàng XAUUSD, Tài Khoản $10.000</h3>\n<p>Rủi ro 1%, cắt lỗ cách giá vào $6.00 (tức 60 pip).</p>\n<p>Số tiền rủi ro = 10.000 × 1% = <b>$100</b><br>\nLỗ của 1 lot = 60 × $10 = <b>$600</b><br>\nKhối lượng = 100 ÷ 600 = 0.1667 → làm tròn xuống <b>0.16 lot</b></p>\n<p>Lưu ý cách làm tròn: 0.1667 phải xuống 0.16 chứ không lên 0.17. Vào 0.17 lot thì mức lỗ thành $102 — đã vượt ngưỡng 1% bạn tự đặt ra.</p>\n</div>\n\n<div>\n<h3>Ví Dụ 3 — USDJPY Tại Giá 149.50, Tài Khoản $3.000</h3>\n<p>Rủi ro 1%, cắt lỗ 30 pip.</p>\n<p>Số tiền rủi ro = 3.000 × 1% = <b>$30</b><br>\nGiá trị 1 pip = 0.01 × 100.000 ÷ 149.50 = <b>$6.69</b><br>\nLỗ của 1 lot = 30 × 6.69 = <b>$200.70</b><br>\nKhối lượng = 30 ÷ 200.70 = 0.1495 → <b>0.14 lot</b></p>\n<figure class=\"bct-figure\"><img src=\"/anh/cong-cu/cong-cu-tinh-lot-vi-du-usdjpy-149-50-30-pip-1280.webp\" width=\"1280\" height=\"765\" alt=\"Công cụ tính lot nhập USDJPY với giá hiện tại 149.50, số dư $3,000, rủi ro 1%, cắt lỗ 30 pip, kết quả 0.14 lot (14,000 USD)\"><figcaption>Ví dụ 3 trên công cụ: chọn USDJPY, điền giá hiện tại 149.50 và cắt lỗ 30 pip, kết quả 0.14 lot đúng như phép tính tay.</figcaption></figure>\n</div>\n\n<h2 id=\"dung-cong-cu-nhu-may-tinh-gia-tri-pip-va-rui-ro\">Dùng Công Cụ Như Máy Tính Giá Trị Pip Và Rủi Ro</h2>\n\n<p>Bốn dòng dưới kết quả trả lời đúng những câu trader hay tự tính tay trước khi vào lệnh. <b>Số tiền rủi ro</b> là số dư nhân với phần trăm rủi ro. <b>Giá trị 1 pip</b> là giá trị của một pip <em>ở đúng khối lượng vừa tính</em>, không phải của 1 lot chuẩn — tức mỗi pip giá chạy, lệnh này lãi hoặc lỗ bao nhiêu tiền. <b>Khoảng cắt lỗ</b> nhắc lại khoảng cách bạn đã nhập, còn <b>Lỗ nếu chạm SL</b> bằng giá trị 1 pip nhân với số pip tới điểm cắt lỗ, tính trên số lot đã làm tròn.</p>\n\n<p>Lấy lại Ví dụ 1 ở trên: EURUSD, tài khoản $5.000, rủi ro 1%, cắt lỗ 25 pip. Công cụ trả về <b>0.20 lot</b>, giá trị 1 pip <b>$2.00</b> và lỗ nếu chạm SL <b>$50.00</b> — đúng bằng số tiền rủi ro, vì 0.20 không cần làm tròn. Ở Ví dụ 2 (vàng, cắt lỗ 60 pip), khối lượng là 0.16 lot, giá trị 1 pip $1.60 và lỗ nếu chạm SL <b>$96.00</b>, thấp hơn $100 rủi ro đúng 4 USD. Phần chênh đó chính là phép làm tròn xuống: số lot bạn vào luôn rủi ro bằng hoặc thấp hơn mức đã đặt, không bao giờ cao hơn.</p>\n\n<figure class=\"bct-figure\"><img src=\"/anh/cong-cu/cong-cu-tinh-lot-vi-du-vang-60-pip-0-16-lot-1280.webp\" width=\"1280\" height=\"646\" alt=\"Công cụ tính lot nhập XAUUSD, số dư $10,000, rủi ro 1%, cắt lỗ 60 pip, kết quả 0.16 lot, giá trị 1 pip $1.60, lỗ nếu chạm SL $96.00\"><figcaption>Ví dụ 2 trên công cụ: vàng cắt lỗ 60 pip ra 0.16 lot, giá trị 1 pip $1.60, lỗ nếu chạm SL $96.00, thấp hơn mức rủi ro $100.</figcaption></figure>\n\n<p>Bạn cũng có thể dùng công cụ để soát lại một lệnh đang mở. Nhập đúng điểm cắt lỗ bạn đang đặt rồi so số lot gợi ý với số lot trên MT4/MT5. Nếu lệnh của bạn lớn hơn, rủi ro thật của lệnh đó cũng lớn hơn mức phần trăm bạn định, đúng theo tỷ lệ ấy.</p>\n\n<h2 id=\"bang-tra-nhanh-so-lot-o-muc-rui-ro-1\">Bảng Tra Nhanh Số Lot Ở Mức Rủi Ro 1%</h2>\n\n<p>EURUSD, GBPUSD, AUDUSD, NZDUSD và vàng XAUUSD có cùng giá trị pip — $10 cho mỗi lot chuẩn — nên một bảng dùng chung cho cả năm sản phẩm. Đây là số lot công cụ trả về ở mức <b>rủi ro 1%</b>, đã làm tròn xuống 0.01:</p>\n\n<div>\n<div class=\"bct-tw\"><table class=\"bct-t2\">\n<thead>\n<tr><th>Số dư</th><th>Cắt lỗ 10 pip</th><th>Cắt lỗ 20 pip</th><th>Cắt lỗ 30 pip</th><th>Cắt lỗ 50 pip</th></tr>\n</thead>\n<tbody>\n<tr><td>$500</td><td>0.05</td><td>0.02</td><td>0.01</td><td>0.01</td></tr>\n<tr><td>$1.000</td><td>0.10</td><td>0.05</td><td>0.03</td><td>0.02</td></tr>\n<tr><td>$5.000</td><td>0.50</td><td>0.25</td><td>0.16</td><td>0.10</td></tr>\n<tr><td>$10.000</td><td>1.00</td><td>0.50</td><td>0.33</td><td>0.20</td></tr>\n<tr><td>$25.000</td><td>2.50</td><td>1.25</td><td>0.83</td><td>0.50</td></tr>\n</tbody>\n</table></div>\n</div>\n\n<p>Có hai điều đáng để ý. Cắt lỗ xa gấp đôi thì số lot còn một nửa — đó chính là ý nghĩa của việc tính lot theo rủi ro thay vì vào lot cố định. Và tài khoản nhỏ chạm mức sàn 0.01 lot rất nhanh: với $500, cắt lỗ 30 pip hay 50 pip đều ra 0.01 lot, nghĩa là lệnh 30 pip thực ra rủi ro dưới 1%. Với số dư, mức rủi ro hay sản phẩm khác, công cụ phía trên tính lại ngay khi bạn gõ.</p>\n\n<h3>Lot Chuẩn, Lot Mini Và Lot Micro</h3>\n\n<p>Công cụ trả kết quả theo lot chuẩn với hai chữ số thập phân — đúng định dạng ô khối lượng của MT4 và MT5. <b>1.00 lot</b> là 100.000 đơn vị đồng tiền cơ sở (lot chuẩn), <b>0.10 lot</b> là 10.000 đơn vị (lot mini) và <b>0.01 lot</b> là 1.000 đơn vị (lot micro, khối lượng nhỏ nhất ở hầu hết sàn). Dòng chữ nhỏ dưới kết quả quy sẵn ra đơn vị: 0.20 lot EURUSD hiện 20,000 EUR, còn 0.20 lot vàng hiện 20.00 oz.</p>\n\n<h2 id=\"kiem-tra-truoc-khi-vao-lenh\">Kiểm Tra Trước Khi Vào Lệnh</h2>\n\n<p>Công cụ chỉ làm một việc: tính số lot vừa với mức rủi ro. Bốn bước kiểm quanh nó giữ cho con số đó đúng với thực tế:</p>\n\n<ol>\n<li><b>Đặt cắt lỗ trước.</b> Đặt ở chỗ ý tưởng giao dịch bị phủ định — ngoài đỉnh, đáy gần nhất hoặc cách giá một bội số ATR — rồi mới tính lot.</li>\n<li><b>Tính cả spread.</b> Lệnh mua đóng ở giá bid, nên spread càng rộng thì điểm cắt lỗ càng bị kéo lại gần. Giờ mở phiên và giờ ra tin là lúc spread hay giãn nhất.</li>\n<li><b>Xem ký quỹ.</b> Công cụ tính theo rủi ro, không tính ký quỹ. Hãy chắc tài khoản đủ ký quỹ để giữ lệnh ở mức đòn bẩy bạn dùng, nhất là với vàng.</li>\n<li><b>Mở lịch kinh tế.</b> Cắt lỗ đặt cho điều kiện bình thường có thể bị giá nhảy qua khi ra tin mạnh như NFP, CPI hay <a href=\"/vi/fomc-la-gi-lich-hop-fomc-2026\">quyết định lãi suất FOMC</a>, khiến lệnh khớp xa hơn điểm cắt lỗ. <a href=\"/vi/tools/economic-calendar\">Lịch kinh tế</a> cho biết hôm nay có tin gì.</li>\n</ol>\n\n<h2 id=\"vi-sao-la-1-chu-khong-phai-5\">Vì Sao Là 1% Chứ Không Phải 5%?</h2>\n\n<p>Vì chuỗi lệnh thua là chuyện chắc chắn xảy ra, không phải rủi ro hiếm gặp. Một hệ thống thắng 50% vẫn sẽ có lúc thua 8–10 lệnh liên tiếp nếu bạn giao dịch đủ lâu. Bảng dưới cho thấy tài khoản còn lại bao nhiêu sau chuỗi thua:</p>\n\n<div>\n<div class=\"bct-tw\"><table class=\"bct-t2\">\n<thead>\n<tr><th>Rủi ro mỗi lệnh</th><th>Sau 10 lệnh thua</th><th>Sau 20 lệnh thua</th></tr>\n</thead>\n<tbody>\n<tr><td><b>1%</b></td><td>−9,6%</td><td>−18,2%</td></tr>\n<tr><td>2%</td><td>−18,3%</td><td>−33,2%</td></tr>\n<tr><td>5%</td><td>−40,1%</td><td>−64,2%</td></tr>\n<tr><td>10%</td><td>−65,1%</td><td>−87,8%</td></tr>\n</tbody>\n</table></div>\n</div>\n\n<p>Con số quan trọng hơn nằm ở chiều ngược lại — <b>để gỡ lại một khoản lỗ, bạn cần mức lãi lớn hơn khoản lỗ đó</b>, và độ chênh tăng rất nhanh:</p>\n\n<div>\n<div class=\"bct-tw\"><table class=\"bct-t2\">\n<thead>\n<tr><th>Đã mất</th><th>Cần lãi bao nhiêu để về vốn</th></tr>\n</thead>\n<tbody>\n<tr><td>10%</td><td>11,1%</td></tr>\n<tr><td>20%</td><td>25,0%</td></tr>\n<tr><td>30%</td><td>42,9%</td></tr>\n<tr><td>50%</td><td><b>100%</b></td></tr>\n<tr><td>70%</td><td><b>233%</b></td></tr>\n</tbody>\n</table></div>\n</div>\n\n<p>Ở mức 1%, kịch bản xấu nhất trong bảng đầu là −18,2% — cần lãi 22,2% để về vốn, hoàn toàn khả thi. Ở mức 10%, sau 20 lệnh thua bạn mất 87,8% và cần lãi <b>720%</b> chỉ để hoà. Đó là lý do người ta chọn 1%: không phải vì nó cho lãi nhanh, mà vì nó giữ bạn ở lại đủ lâu để chiến lược có cơ hội thể hiện.</p>\n\n<h2 id=\"bon-sai-lam-thuong-gap\">Bốn Sai Lầm Thường Gặp</h2>\n\n<ol>\n<li><b>Đặt lot trước, đặt cắt lỗ sau.</b> Đúng quy trình là ngược lại: xác định điểm cắt lỗ theo cấu trúc thị trường trước, rồi mới tính lot cho vừa mức rủi ro.</li>\n<li><b>Tính rủi ro trên số dư ban đầu.</b> Phải tính trên số dư <em>hiện tại</em>. Khi tài khoản giảm thì khối lượng cũng giảm theo — cơ chế này tự động phanh lại chuỗi thua.</li>\n<li><b>Quên spread và phí qua đêm.</b> Cắt lỗ 20 pip nhưng spread 2 pip thì mức lỗ thực tế là 22 pip, tức 110% ngưỡng bạn đặt. Với lệnh giữ nhiều ngày, phí qua đêm còn cộng thêm nữa.</li>\n<li><b>Mở nhiều lệnh tương quan cùng lúc.</b> EURUSD, GBPUSD và AUDUSD đều là lệnh bán USD. Mỗi lệnh 1% nhưng vào cùng lúc thì thực chất bạn đang rủi ro gần 3% cho cùng một kịch bản USD mạnh lên.</li>\n</ol>\n\n<h2 id=\"hoan-phi-anh-huong-the-nao-toi-bai-toan-nay\">Hoàn Phí Ảnh Hưởng Thế Nào Tới Bài Toán Này?</h2>\n\n<p>Khối lượng bạn vào quyết định luôn số tiền hoàn phí nhận được, vì hoàn phí tính theo lot. Hai trader cùng chiến lược, cùng mức rủi ro 1%, nhưng người có hoàn phí sẽ giữ lại được một phần chi phí giao dịch mà người kia mất hẳn.</p>\n\n<p>Đây không phải khoản nhỏ với người giao dịch thường xuyên: hoàn phí không phụ thuộc lệnh thắng hay thua, nó cộng vào đều đặn theo khối lượng. <a href=\"/vi/broker\">Xem mức hoàn phí của từng sàn</a> để ước lượng phần bạn đang bỏ lỡ.</p>\n\n<p>Muốn ra con số cụ thể, lấy tổng số lot bạn giao dịch trong một tháng nhân với mức hoàn mỗi lot của đúng sản phẩm bạn hay vào lệnh; trang của từng sàn có sẵn bảng mức hoàn theo sản phẩm và loại tài khoản. Dù vậy, hoàn phí không làm thay đổi nguyên tắc tính lot: nó chỉ giảm chi phí cho những lệnh bạn vốn sẽ vào, và không bao giờ là lý do để vào lot lớn hơn mức rủi ro cho phép.</p>\n\n</div>",
+ "faq": {
+  "id": "cau-hoi-thuong-gap",
+  "h2": "Câu Hỏi Thường Gặp",
+  "items": [
+   {
+    "q": "Quy Tắc 1% Có Phù Hợp Với Tài Khoản Nhỏ Không?",
+    "a": "Có, nhưng cần lưu ý mức lot tối thiểu. Tài khoản $200 với rủi ro 1% chỉ được lỗ $2 mỗi lệnh — với EURUSD cắt lỗ 20 pip thì cần 0.01 lot ($2 lỗ), vừa đúng mức tối thiểu của hầu hết sàn. Dưới ngưỡng đó bạn buộc phải hoặc thu hẹp cắt lỗ, hoặc chấp nhận rủi ro cao hơn 1%, hoặc nạp thêm. Công cụ phía trên sẽ cảnh báo khi rơi vào tình huống này."
+   },
+   {
+    "q": "Tôi Nên Dùng 1% Hay 2%?",
+    "a": "1% là mặc định an toàn cho hầu hết mọi người. 2% chỉ hợp lý khi bạn đã có thống kê thật của chính mình qua vài trăm lệnh và biết rõ chuỗi thua dài nhất từng gặp. Trên 2% thì phần lớn trường hợp là đang đánh cược chứ không còn là quản trị vốn."
+   },
+   {
+    "q": "Cắt Lỗ Nên Đặt Bao Xa?",
+    "a": "Theo cấu trúc thị trường — dưới đáy gần nhất, trên đỉnh gần nhất, hoặc ngoài vùng dao động thường thấy của khung thời gian bạn dùng — chứ không theo con số tròn cho dễ tính. Đặt cắt lỗ quá gần chỉ để vào lot to là cách nhanh nhất để bị quét liên tục."
+   },
+   {
+    "q": "Công Cụ Này Có Tính Spread Không?",
+    "a": "Không. Kết quả là khối lượng lý thuyết dựa trên khoảng cắt lỗ bạn nhập. Muốn chặt chẽ, hãy cộng spread trung bình của sàn vào khoảng cắt lỗ trước khi nhập — ví dụ cắt lỗ 20 pip với spread 1,5 pip thì nhập 21,5."
+   },
+   {
+    "q": "Tài Khoản Của Tôi Không Phải USD Thì Sao?",
+    "a": "Công cụ tính theo tài khoản USD. Nếu tài khoản bằng đồng khác, hãy quy số dư sang USD trước khi nhập; số lot trả về vẫn đúng vì lot không phụ thuộc đồng tiền tài khoản."
+   },
+   {
+    "q": "Tính Lot Cho Cặp Chéo Như EURJPY, GBPJPY Thế Nào?",
+    "a": "Danh sách chưa có cặp chéo, nhưng các cặp có đuôi JPY tính được bằng một bước thay thế. Chọn USDJPY, nhập giá USDJPY hiện tại (không phải giá EURJPY) vào ô Giá hiện tại, rồi nhập cắt lỗ theo pip. Một pip của mọi cặp đuôi JPY đều bằng 1.000 JPY cho mỗi lot chuẩn, quy ra USD theo tỷ giá USDJPY, nên số lot trả về vẫn đúng; chỉ dòng đơn vị bên dưới ghi sai tên đồng tiền. Cách này cũng dùng được cho các cặp đuôi CHF (chọn USDCHF) và đuôi CAD (chọn USDCAD)."
+   },
+   {
+    "q": "Vì Sao Lỗ Nếu Chạm SL Thấp Hơn Số Tiền Rủi Ro?",
+    "a": "Vì số lot được làm tròn xuống hai chữ số thập phân. Ở Ví dụ 2, kết quả chính xác là 0.1667 lot; công cụ hiện 0.16, nên nếu chạm cắt lỗ bạn mất $96.00 thay vì $100 đã định. Làm tròn lên 0.17 thì mất $102 — vượt ngưỡng bạn tự đặt. Phần chênh này lớn nhất ở tài khoản nhỏ, nơi 0.01 lot chiếm tỷ trọng lớn trong cả lệnh."
+   }
+  ]
+ },
+ "app": {
+  "eyebrow": "BackComTrader App",
+  "title": "Theo Dõi Hoàn Phí Mỗi Ngày",
+  "text": "Mọi khoản hoàn phí hiện rõ theo từng sàn, từng ngày. Quản lý ví và rút hoàn phí ở cùng một nơi.",
+  "cta": "Mở BackComTrader App",
+  "href": "https://app.backcom.io/vi/register"
+ },
+ "more": {
+  "title": "Công Cụ Khác",
+  "items": [
+   {
+    "href": "/vi/tools/gio-giao-dich-forex",
+    "label": "Giờ Giao Dịch Forex",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z\"></path><path d=\"M12 7v5l3 2\"></path></svg>"
+   },
+   {
+    "href": "/vi/tools/economic-calendar",
+    "label": "Lịch Kinh Tế",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 5h16v15H4z\"></path><path d=\"M8 3v4\"></path><path d=\"M16 3v4\"></path><path d=\"M4 10h16\"></path><path d=\"M8 14h3\"></path><path d=\"M8 17h6\"></path></svg>"
+   },
+   {
+    "href": "/vi/tools/candlestick-patterns",
+    "label": "Mô Hình Nến Nhật",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M8 3v3\"></path><path d=\"M8 15v6\"></path><path d=\"M16 4v5\"></path><path d=\"M16 17v3\"></path><path d=\"M5 6h6v9H5z\"></path><path d=\"M13 9h6v8h-6z\"></path></svg>"
+   },
+   {
+    "href": "/vi/tools/chi-so-so-hai-tham-lam",
+    "label": "Chỉ Số Sợ Hãi Và Tham Lam",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 17a8 8 0 1 1 16 0\"></path><path d=\"M12 17l4-5\"></path><path d=\"M4 17h2\"></path><path d=\"M18 17h2\"></path></svg>"
+   },
+   {
+    "href": "/vi/so-sanh-hoan-phi-cac-san",
+    "label": "So Sánh Hoàn Phí Các Sàn",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 20h18\"></path><path d=\"M6 17v-6\"></path><path d=\"M11 17V6\"></path><path d=\"M16 17v-9\"></path><path d=\"M20 17v-3\"></path></svg>"
+   },
+   {
+    "href": "/vi/tools/kiem-tra-tai-khoan",
+    "label": "Kiểm Tra Tài Khoản",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 3 5 6v5c0 4.5 3 8.4 7 10 4-1.6 7-5.5 7-10V6l-7-3z\"></path><path d=\"m9 12 2 2 4-4\"></path></svg>"
+   }
+  ],
+  "all": {
+   "label": "Xem Tất Cả Công Cụ",
+   "href": "/vi/tools"
+  }
+ },
+ "toc": {
+  "label": "Mục Lục",
+  "items": [
+   {
+    "href": "#huong-dan-su-dung",
+    "label": "Hướng Dẫn Sử Dụng Công Cụ Tính Lot"
+   },
+   {
+    "href": "#quy-tac-1-la-gi",
+    "label": "Quy Tắc 1% Là Gì?"
+   },
+   {
+    "href": "#cong-thuc-tinh-khoi-luong-vao-lenh",
+    "label": "Công Thức Tính Khối Lượng Vào Lệnh"
+   },
+   {
+    "href": "#gia-tri-1-pip-cua-tung-san-pham",
+    "label": "Giá Trị 1 Pip Của Từng Sản Phẩm"
+   },
+   {
+    "href": "#ba-vi-du-tinh-tay",
+    "label": "Ba Ví Dụ Tính Tay"
+   },
+   {
+    "href": "#dung-cong-cu-nhu-may-tinh-gia-tri-pip-va-rui-ro",
+    "label": "Dùng Công Cụ Như Máy Tính Giá Trị Pip Và Rủi Ro"
+   },
+   {
+    "href": "#bang-tra-nhanh-so-lot-o-muc-rui-ro-1",
+    "label": "Bảng Tra Nhanh Số Lot Ở Mức Rủi Ro 1%"
+   },
+   {
+    "href": "#kiem-tra-truoc-khi-vao-lenh",
+    "label": "Kiểm Tra Trước Khi Vào Lệnh"
+   },
+   {
+    "href": "#vi-sao-la-1-chu-khong-phai-5",
+    "label": "Vì Sao Là 1% Chứ Không Phải 5%?"
+   },
+   {
+    "href": "#bon-sai-lam-thuong-gap",
+    "label": "Bốn Sai Lầm Thường Gặp"
+   },
+   {
+    "href": "#hoan-phi-anh-huong-the-nao-toi-bai-toan-nay",
+    "label": "Hoàn Phí Ảnh Hưởng Thế Nào Tới Bài Toán Này?"
+   }
+  ]
+ }
+}

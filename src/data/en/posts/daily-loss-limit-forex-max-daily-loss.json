@@ -1,0 +1,160 @@
+{
+ "slug": "daily-loss-limit-forex-max-daily-loss",
+ "lang": "en",
+ "url": "/en/daily-loss-limit-forex-max-daily-loss",
+ "title": "Daily Loss Limit Forex: How To Set A Max Daily Loss Before You Blow Your Account",
+ "seoTitle": "Daily Loss Limit Forex: How To Set 2–3% A Day",
+ "description": "Daily loss limit forex rule: cap your max daily loss at 2–3% of equity. See a $1,000 example, how open trades count and a weekly cap.",
+ "excerpt": "How to set a daily and weekly loss cap in forex, with a $1,000 worked example, a stop…",
+ "category": "knowledge",
+ "categoryName": "Trading Basics",
+ "categories": [
+  "knowledge",
+  "forex"
+ ],
+ "tags": [
+  "Forex"
+ ],
+ "author": "backcom",
+ "reviewer": "jack",
+ "published": "2026-11-16",
+ "updated": "2026-11-16",
+ "publishedAt": "2026-11-16T00:00:00+00:00",
+ "updatedAt": "2026-11-16T06:22:02+00:00",
+ "readingMinutes": 12,
+ "cover": "/assets/img/posts/media/2026/11/daily-loss-limit-forex-thumbnail.webp",
+ "coverAlt": "Daily loss limit forex: glass circuit breaker switched off on a black pedestal, a rule that stops trading once the daily cap is hit",
+ "coverCard": "/assets/img/posts/media/2026/11/daily-loss-limit-forex-thumbnail-card.webp",
+ "summaryLabel": "Summary",
+ "summary": "A daily loss limit is the most you accept losing in one trading day, and a practical cap is 2 to 3 times your risk per trade, so a trader risking 1% stops at about 2–3%. Once the day's losses reach it, close the platform until the next session; unlike a stop loss, the rule protects the trader rather than one position.",
+ "toc": [
+  {
+   "id": "1_daily_loss_limit_forex_what_it_is_and_how_it_differs_from_a_stop_loss",
+   "text": "1. Daily Loss Limit Forex: What It Is And How It Differs From A Stop Loss",
+   "level": 2
+  },
+  {
+   "id": "2_how_much_should_your_max_daily_loss_be",
+   "text": "2. How Much Should Your Max Daily Loss Be?",
+   "level": 2
+  },
+  {
+   "id": "3_how_to_calculate_a_daily_loss_limit_on_a_1000_account",
+   "text": "3. How To Calculate A Daily Loss Limit On A $1,000 Account",
+   "level": 2
+  },
+  {
+   "id": "4_balance_or_equity_do_open_trades_count",
+   "text": "4. Balance Or Equity? Do Open Trades Count?",
+   "level": 2
+  },
+  {
+   "id": "5_how_big_should_the_weekly_max_loss_rule_be_and_when_do_you_stop_trading_at_a_2_loss",
+   "text": "5. How Big Should The Weekly Max Loss Rule Be, And When Do You Stop Trading At A 2% Loss?",
+   "level": 2
+  },
+  {
+   "id": "6_what_to_do_when_you_hit_the_limit_a_5-step_routine",
+   "text": "6. What To Do When You Hit The Limit: A 5-Step Routine",
+   "level": 2
+  },
+  {
+   "id": "7_why_traders_break_the_limit_and_how_to_block_it_in_advance",
+   "text": "7. Why Traders Break The Limit And How To Block It In Advance",
+   "level": 2
+  },
+  {
+   "id": "8_how_a_prop_firm_daily_loss_limit_differs_from_your_own",
+   "text": "8. How A Prop Firm Daily Loss Limit Differs From Your Own",
+   "level": 2
+  },
+  {
+   "id": "frequently_asked_questions_faq_about_the_daily_loss_limit_in_forex",
+   "text": "Frequently Asked Questions (FAQ) About The Daily Loss Limit In Forex",
+   "level": 2
+  },
+  {
+   "id": "what_percentage_should_a_daily_loss_limit_be",
+   "text": "What Percentage Should A Daily Loss Limit Be?",
+   "level": 3
+  },
+  {
+   "id": "is_the_daily_loss_limit_based_on_balance_or_equity",
+   "text": "Is The Daily Loss Limit Based On Balance Or Equity?",
+   "level": 3
+  },
+  {
+   "id": "what_if_a_trade_could_still_recover_when_i_hit_the_limit",
+   "text": "What If A Trade Could Still Recover When I Hit The Limit?",
+   "level": 3
+  },
+  {
+   "id": "do_i_need_a_weekly_loss_limit_too",
+   "text": "Do I Need A Weekly Loss Limit Too?",
+   "level": 3
+  },
+  {
+   "id": "does_a_prop_firms_daily_limit_replace_my_own",
+   "text": "Does A Prop Firm's Daily Limit Replace My Own?",
+   "level": 3
+  },
+  {
+   "id": "conclusion_set_your_daily_loss_limit_before_the_first_trade",
+   "text": "Conclusion: Set Your Daily Loss Limit Before The First Trade",
+   "level": 2
+  }
+ ],
+ "html": "<p>Most traders do not blow an account with one bad trade. They blow it with one bad day that gets stretched by a string of revenge trades. A <strong>daily loss limit forex</strong> rule sets the maximum amount you accept losing in one day. Once the day's losses reach that figure, you close the platform and open no new trades until the next session.</p>\n<p>A daily limit is different from a stop loss. A stop loss protects one position, while the daily limit protects the person sitting in front of the screen.</p>\n<p>In this article, BackComTrader explains how to choose the max daily loss, work out the dollar amount on a $1,000 account, handle open trades and add a weekly cap so the rule is actually usable.</p>\n<h2 id=\"1_daily_loss_limit_forex_what_it_is_and_how_it_differs_from_a_stop_loss\">1. Daily Loss Limit Forex: What It Is And How It Differs From A Stop Loss</h2>\n<p>A <strong>daily loss limit</strong> is the largest loss, set as a percentage of equity or a fixed amount, that a trader allows in a single trading day. When the day's combined losses hit that level, trading stops until the next day, even if the market still looks full of opportunities.</p>\n<p>The rule blocks a <strong>losing streak</strong>, not a single losing trade. One loss is a normal cost of any method. Five losses in a row within one session usually mean the trader has left the plan.</p>\n<p>It sits alongside tools you probably already know:</p>\n<ul><li><strong>Stop loss:</strong> caps the loss on one trade, placed at the point where the trade idea is invalidated.</li><li><strong>The 1% rule:</strong> caps the amount risked per trade when you size the lot.</li><li><strong>Maximum drawdown:</strong> caps the decline of the whole account over weeks or months.</li><li><strong>Daily loss limit:</strong> caps the combined loss across one day.</li></ul>\n<p>The first three are covered in <a href=\"/en/forex-money-management-1-percent-rule-lot-size\">forex money management and the 1% rule</a>, <a href=\"/en/how-to-set-stop-loss-invalidation-atr\">how to set a stop loss</a> and <a href=\"/en/what-is-drawdown-in-trading-formula-recovery\">what drawdown is</a>. The daily limit is the missing layer between per-trade rules and total drawdown.</p>\n<h2 id=\"2_how_much_should_your_max_daily_loss_be\">2. How Much Should Your Max Daily Loss Be?</h2>\n<figure><img src=\"/assets/img/posts/media/2026/11/max-daily-loss-2-3-times-risk-per-trade.webp\" alt=\"Max daily loss set at 2-3 times risk per trade: a stack of glass trade cards topped by a 3x flag, with a cracked Stop card above the cap\" width=\"1920\" height=\"1080\" loading=\"lazy\" decoding=\"async\"><figcaption>How Much Should Your Max Daily Loss Be?</figcaption></figure>\n<p>There is no single <strong>max daily loss</strong> that fits everyone. A practical method is to set the daily cap at <strong>2 to 3 times</strong> your risk per trade. A trader risking 1% per trade would cap the day at about 2–3%, which allows two or three full losses.</p>\n<p>The reason for keeping the multiple small is the recovery maths. The deeper the loss, the larger the gain needed to get back to even, and the curve rises faster than most people expect.</p>\n<blockquote><p><strong>Gain needed to break even = Loss ÷ (1 − Loss)</strong></p>\n</blockquote>\n<div data-block=\"table\"><table><thead><tr><th>Loss versus capital</th><th>Gain needed to recover</th></tr></thead><tbody><tr><td>2%</td><td>2.04%</td></tr><tr><td>3%</td><td>3.09%</td></tr><tr><td>5%</td><td>5.26%</td></tr><tr><td>10%</td><td>11.11%</td></tr><tr><td>20%</td><td>25.00%</td></tr><tr><td>50%</td><td>100.00%</td></tr></tbody></table>\n</div>\n<p><strong>This is pure arithmetic and does not depend on any broker or strategy.</strong></p>\n<p>A 3% loss needs only about 3.09% to recover, while a 20% loss already needs 25%. A daily cap around 2–3% keeps the trader in the zone where one normal good day can repair the damage.</p>\n<p>There are three ways to pick the exact figure:</p>\n<ol><li><strong>A multiple of per-trade risk:</strong> risk 0.5% and cap the day at 1.5%, or risk 1% and cap it at 3%.</li><li><strong>A number of consecutive losses you can accept:</strong> if you want to stop after three losses, the cap is three times your risk per trade.</li><li><strong>Your own journal:</strong> look at the worst losing day of the last three months and set the cap below it.</li></ol>\n<p>The third method needs real data, so traders without a journal should start with the first one. BackComTrader does not give one fixed number for every account, because the right level depends on capital and strategy.</p>\n<h2 id=\"3_how_to_calculate_a_daily_loss_limit_on_a_1000_account\">3. How To Calculate A Daily Loss Limit On A $1,000 Account</h2>\n<figure><img src=\"/assets/img/posts/media/2026/11/daily-loss-limit-1000-account-example.webp\" alt=\"Daily loss limit forex example on a $1,000 account: 3% daily cap equals $30, with 1% risk per trade equal to $10\" width=\"1920\" height=\"1080\" loading=\"lazy\" decoding=\"async\"><figcaption>How To Calculate A Daily Loss Limit On A $1,000 Account</figcaption></figure>\n<p>An example makes the rule concrete. Assume a trader starts the day with $1,000, risks 1% per trade and caps the day at 3%.</p>\n<blockquote><p><strong>Daily loss limit ($) = Starting-day capital × Daily limit percentage</strong></p>\n</blockquote>\n<p>On those numbers the daily limit is 1,000 × 3% = <strong>$30</strong>, and the risk per trade is 1,000 × 1% = <strong>$10</strong>. The trader may take up to three full losses and then stop.</p>\n<div data-block=\"table\"><table><thead><tr><th>Risk per trade</th><th>Risk in dollars</th><th>2% daily cap ($20)</th><th>3% daily cap ($30)</th></tr></thead><tbody><tr><td>0.5%</td><td>$5</td><td>4 losing trades</td><td>6 losing trades</td></tr><tr><td>1%</td><td>$10</td><td>2 losing trades</td><td>3 losing trades</td></tr><tr><td>2%</td><td>$20</td><td>1 losing trade</td><td>1 losing trade ($10 left over)</td></tr></tbody></table>\n</div>\n<p><strong>Figures are based on $1,000 of capital at the start of the day and only illustrate the arithmetic.</strong></p>\n<p>The last row is a warning. Risking 2% per trade under a 3% daily cap leaves room for only one loss, because a second loss takes the day to 4% and breaks the cap.</p>\n<p>Once you have the dollar figure, write it at the top of your session next to the starting capital. To size a lot for $10 of risk, you can use the <a href=\"/en/tools/position-size-calculator\">position size calculator</a>.</p>\n<p>Try a sample day: lose $10, win $15, then lose three trades of $10 each. The day stands at −$25, only $5 from the cap. That is the moment to ask whether the next trade is part of the plan or just an attempt to get even.</p>\n<h2 id=\"4_balance_or_equity_do_open_trades_count\">4. Balance Or Equity? Do Open Trades Count?</h2>\n<figure><img src=\"/assets/img/posts/media/2026/11/balance-vs-equity-daily-loss-limit.webp\" alt=\"Balance versus equity for a daily loss limit: balance counts closed trades only, equity also counts open trades\" width=\"1920\" height=\"1080\" loading=\"lazy\" decoding=\"async\"><figcaption>Balance Or Equity? Do Open Trades Count?</figcaption></figure>\n<p>This question decides whether the rule really stops the losses. <strong>Balance</strong> only reflects closed trades, while <strong>equity</strong> includes the floating profit and loss of open positions. An open trade that is down $40 is still a $40 loss, even though the balance has not changed.</p>\n<p>FTMO Academy also states that the firm's daily limit is based on equity, not only on closed results, so floating P/L, commissions and swaps all count. Read it directly: <a href=\"https://academy.ftmo.com/lesson/maximum-daily-loss/\">FTMO Academy on Maximum Daily Loss</a>.</p>\n<p>So measure the daily limit with equity against a start-of-day reference. It takes three steps:</p>\n<ol><li><strong>Record starting equity:</strong> take a screenshot or write the number in your journal before the first trade.</li><li><strong>Work out the stop level:</strong> subtract the dollar limit, for example 1,000 − 30 = $970.</li><li><strong>Set an alert:</strong> use a platform alert, a phone timer or a note beside the screen, and close all trades when equity hits $970.</li></ol>\n<p>Choose one fixed reset time for your trading day, such as 00:00 broker server time, and use the same one every day so you never \"reset\" the rule after a bad day.</p>\n<p>If trades are open when the cap is hit, the safest approach is to close everything. If you keep one, it must carry a stop loss placed beforehand and the total risk must stay inside the cap. Never move a stop further away and never open another trade to win it back, because both turn a hard rule into a soft one.</p>\n<p>Traders using high leverage should also read <a href=\"/en/margin-call-vs-stop-out-forex\">margin call versus stop out</a> to see where the broker's limit sits compared with your own.</p>\n<h2 id=\"5_how_big_should_the_weekly_max_loss_rule_be_and_when_do_you_stop_trading_at_a_2_loss\">5. How Big Should The Weekly Max Loss Rule Be, And When Do You Stop Trading At A 2% Loss?</h2>\n<p>A <strong>weekly max loss rule</strong> is usually set at two to three times the daily cap, which means 6–9% when the daily cap is 3%, and a 2% level works as an early warning to cut lot size before stopping completely. A daily limit is not enough if you lose a little every day, because three days ending near a 3% cap already add up to almost 9% in one week.</p>\n<p>Pair it with an early warning. You can set a soft level to <strong>stop trading at a 2% loss</strong> and a hard level at 3%:</p>\n<ul><li><strong>Soft level at 2%:</strong> cut lot size, tighten entry conditions, take a break of 30–60 minutes.</li><li><strong>Hard level at 3%:</strong> close the platform until the next day.</li><li><strong>Weekly cap of 6%:</strong> when it is reached, rest until next week and review the journal.</li></ul>\n<p>Some traders also add a limit on <strong>consecutive losses</strong>, for example stopping after three losing trades even if the total has not reached 3%. If emotion has already kicked in before the cap, <a href=\"/en/revenge-trading-signs-how-to-stop\">revenge trading signs and how to stop</a> helps you spot the early warnings.</p>\n<h2 id=\"6_what_to_do_when_you_hit_the_limit_a_5-step_routine\">6. What To Do When You Hit The Limit: A 5-Step Routine</h2>\n<figure><img src=\"/assets/img/posts/media/2026/11/daily-loss-limit-5-step-routine.webp\" alt=\"5-step routine after hitting the daily loss limit: close trades, leave the screen, write the journal, classify the day, return next session\" width=\"1920\" height=\"1080\" loading=\"lazy\" decoding=\"async\"><figcaption>What To Do When You Hit The Limit: A 5-Step Routine</figcaption></figure>\n<p>A rule without a routine still gets broken. The moment the cap is hit is when the urge to win it back is strongest, so write the steps in advance and follow them in order.</p>\n<p><strong>Limit hit → Close trades → Leave the screen → Write the journal → Review next day</strong></p>\n<ol><li><strong>Close all trades:</strong> or follow the plan you wrote earlier, without weighing it again on the spot.</li><li><strong>Leave the screen:</strong> shut the platform and walk away for at least 30 minutes.</li><li><strong>Write the journal at once:</strong> record the trades, the reason for entry, how you felt and which trade broke the plan.</li><li><strong>Classify the losing day:</strong> was it the method (the market did not suit the setup) or behavior (entries outside the plan)?</li><li><strong>Return only next session:</strong> no demo trades to \"fix the feeling\" and no small trades to scratch the itch.</li></ol>\n<p>A losing day caused by the method is a normal cost. A day caused by behavior needs a new rule, such as a lower maximum number of trades per day. Traders with several accounts should measure the limit on the <strong>combined capital of all accounts</strong>, because switching accounts after hitting the cap is just a way around the rule.</p>\n<h2 id=\"7_why_traders_break_the_limit_and_how_to_block_it_in_advance\">7. Why Traders Break The Limit And How To Block It In Advance</h2>\n<p>Most breaches come from the same few causes, and knowing them helps you design a rule that is harder to break.</p>\n<p><strong>Reason 1: The rule lives in your head, not on paper.</strong> An unwritten rule gets reinterpreted while you are losing, so write today's dollar cap at the top of your journal or stick it beside the screen.</p>\n<p><strong>Reason 2: The cap is too tight for the risk per trade.</strong> As the table in section 3 shows, a 3% cap with 2% risk per trade holds only one loss, so it is easily broken. Reduce the lot size instead of dropping the rule.</p>\n<p><strong>Reason 3: \"Just one more trade.\"</strong> This is the opening line of most long losing streaks, so the rule should say it plainly: when the cap is hit, there is no last trade.</p>\n<p><strong>Reason 4: Trading costs are ignored.</strong> Spread and commission add up inside the day's loss, so a trader who places many short trades reaches the cap faster than expected.</p>\n<p>Some brokers run rebate programs that reduce the cost per lot, but a rebate is not a reason to place more trades and is not counted to offset the daily cap. You can compare conditions on the <a href=\"/en/broker\">forex broker comparison page</a>. BackComTrader is an independent introducing broker (IB/affiliate) of the brokers listed there, and rebates are paid from the commission the broker pays it. See the <a href=\"/en/risk-disclaimer\">risk disclaimer</a>.</p>\n<h2 id=\"8_how_a_prop_firm_daily_loss_limit_differs_from_your_own\">8. How A Prop Firm Daily Loss Limit Differs From Your Own</h2>\n<p>Prop firms apply this rule as a mandatory condition. The firm's limit is set and enforced by the firm, while a personal limit is set and enforced by the trader.</p>\n<p>According to FTMO's Trading Objectives page, checked on 16 November 2026, the <strong>Maximum Daily Loss</strong> is 3% of the Initial Simulated Capital for the 1-Step program and 5% for the 2-Step program. The limit is recalculated at 00:00 CE(S)T (23:00 UTC in winter, 22:00 UTC in summer) as the balance at that time minus the maximum amount, and equity must not fall below that level.</p>\n<p>Read it directly: <a href=\"https://ftmo.com/en/trading-objectives/\">FTMO Trading Objectives</a>.</p>\n<div data-block=\"table\"><table><thead><tr><th>FTMO program</th><th>Maximum Daily Loss</th><th>Recalculated</th></tr></thead><tbody><tr><td>1-Step</td><td>3% of initial simulated capital</td><td>00:00 CE(S)T</td></tr><tr><td>2-Step</td><td>5% of initial simulated capital</td><td>00:00 CE(S)T</td></tr></tbody></table>\n</div>\n<p><strong>Rules checked on 16 November 2026. A firm can change its rules, so confirm them before buying a challenge.</strong></p>\n<p>The practical lesson for prop traders is to set a personal limit <strong>below</strong> the firm's limit to leave a buffer. With a 5% firm cap, a personal cap of 2–3% means a bad day is stopped by your own rule before it reaches the firm's line. See also <a href=\"/en/prop-firm-risk-management\">prop firm risk management</a>.</p>\n<h2 id=\"frequently_asked_questions_faq_about_the_daily_loss_limit_in_forex\">Frequently Asked Questions (FAQ) About The Daily Loss Limit In Forex</h2>\n<div data-block=\"faq\"><details open><summary><h3 id=\"what_percentage_should_a_daily_loss_limit_be\">What Percentage Should A Daily Loss Limit Be?</h3>\n</summary><div data-role=\"answer\"><p>There is no single right level, but many traders choose <strong>2–3% of capital</strong>, equal to two or three times the risk per trade. New traders should start lower and adjust after three months of journal data.</p>\n</div>\n</details>\n<details><summary><h3 id=\"is_the_daily_loss_limit_based_on_balance_or_equity\">Is The Daily Loss Limit Based On Balance Or Equity?</h3>\n</summary><div data-role=\"answer\"><p>Use <strong>equity</strong>, because equity includes floating profit and loss. If you only watch the balance, you can hold a deeply negative trade while the rule stays untriggered.</p>\n</div>\n</details>\n<details><summary><h3 id=\"what_if_a_trade_could_still_recover_when_i_hit_the_limit\">What If A Trade Could Still Recover When I Hit The Limit?</h3>\n</summary><div data-role=\"answer\"><p>Decide the answer before you start losing. The safest option is to close everything when the cap is reached. If you keep a trade, it must carry a stop loss placed beforehand that is never moved further away.</p>\n</div>\n</details>\n<details><summary><h3 id=\"do_i_need_a_weekly_loss_limit_too\">Do I Need A Weekly Loss Limit Too?</h3>\n</summary><div data-role=\"answer\"><p>Yes, especially if you tend to lose a little on many days in a row. A weekly cap is usually two to three times the daily cap, for example 6–9% when the daily cap is 3%. When it is hit, rest until next week and review your journal.</p>\n</div>\n</details>\n<details><summary><h3 id=\"does_a_prop_firms_daily_limit_replace_my_own\">Does A Prop Firm's Daily Limit Replace My Own?</h3>\n</summary><div data-role=\"answer\"><p>No. The firm's limit is a condition for keeping the account, while your own limit is a protective layer inside it. Set the personal cap below the firm's cap to keep a buffer.</p>\n</div>\n</details>\n</div>\n<h2 id=\"conclusion_set_your_daily_loss_limit_before_the_first_trade\">Conclusion: Set Your Daily Loss Limit Before The First Trade</h2>\n<p>A <strong>daily loss limit forex</strong> rule works when you look at three things together: the risk per trade, a daily cap measured in equity and a stop routine written in advance. Remove any one of them and the rule gets reinterpreted exactly when you are losing.</p>\n<p>The next steps are to choose your risk per trade, multiply it by two or three to get the daily cap, convert it to a dollar figure and write it down before the session. Then add a weekly cap and an early 2% warning. If you need the lot-size groundwork first, start with <a href=\"/en/forex-money-management-1-percent-rule-lot-size\">forex money management and the 1% rule</a>.</p>\n<blockquote><p><strong>Disclaimer:</strong> This content is compiled by BackComTrader for information only and is not investment advice, a trading recommendation or financial advice. Forex and CFD trading carries a high level of risk and you can lose all your capital. The numerical examples are only illustrations of the arithmetic.</p>\n</blockquote>\n<aside data-block=\"top-brokers\" aria-label=\"Top Trusted Forex Brokers 2026\"><p data-role=\"badge\">★ Recommended</p>\n<p data-role=\"title\">Top Trusted Forex Brokers 2026</p>\n<ul><li><a href=\"https://go.backcom.io/exness\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/01/exness.webp\" alt=\"Exness\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Exness</strong><span data-role=\"rating\">4.9</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://go.backcom.io/xm\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/12/xm.webp\" alt=\"XM\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>XM</strong><span data-role=\"rating\">4.8</span><span data-role=\"label\">90% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://go.backcom.io/hfm\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/05/hfm.webp\" alt=\"HFM\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>HFM</strong><span data-role=\"rating\">4.7</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://go.backcom.io/vantage\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/03/idQAXq_VIl_logos.webp\" alt=\"Vantage\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Vantage</strong><span data-role=\"rating\">4.6</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://ic.com/?camp=95095\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/08/ICMarkets.webp\" alt=\"IC Markets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>IC Markets</strong><span data-role=\"rating\">4.6</span><span data-role=\"label\">$4 / lot Rebate</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://vtm.pro/la5-com/vi/0kpZyuRX\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/04/vtmarkets.webp\" alt=\"VTMarkets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>VTMarkets</strong><span data-role=\"rating\">4.5</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://go.backcom.io/ecmarkets\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/04/ec-markets.webp\" alt=\"ECMarkets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>ECMarkets</strong><span data-role=\"rating\">4.4</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://ultgo.com/la-com/ENGLISH/BX0KiiF3\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/12/ultima.webp\" alt=\"Ultima\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Ultima</strong><span data-role=\"rating\">4.4</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li></ul>\n</aside>",
+ "faq": [
+  {
+   "q": "What Percentage Should A Daily Loss Limit Be?",
+   "a": "There is no single right level, but many traders choose 2–3% of capital, equal to two or three times the risk per trade. New traders should start lower and adjust after three months of journal data."
+  },
+  {
+   "q": "Is The Daily Loss Limit Based On Balance Or Equity?",
+   "a": "Use equity, because equity includes floating profit and loss. If you only watch the balance, you can hold a deeply negative trade while the rule stays untriggered."
+  },
+  {
+   "q": "What If A Trade Could Still Recover When I Hit The Limit?",
+   "a": "Decide the answer before you start losing. The safest option is to close everything when the cap is reached. If you keep a trade, it must carry a stop loss placed beforehand that is never moved further away."
+  },
+  {
+   "q": "Do I Need A Weekly Loss Limit Too?",
+   "a": "Yes, especially if you tend to lose a little on many days in a row. A weekly cap is usually two to three times the daily cap, for example 6–9% when the daily cap is 3%. When it is hit, rest until next week and review your journal."
+  },
+  {
+   "q": "Does A Prop Firm's Daily Limit Replace My Own?",
+   "a": "No. The firm's limit is a condition for keeping the account, while your own limit is a protective layer inside it. Set the personal cap below the firm's cap to keep a buffer."
+  }
+ ],
+ "related": [
+  "average-entry-price-crypto-futures-formula",
+  "okx-funding-rate-schedule-formula",
+  "sideways-market-forex-spot-range-trade"
+ ],
+ "alternates": {
+  "vi": "/vi/gioi-han-lo-moi-ngay-forex-daily-loss-limit",
+  "en": "/en/daily-loss-limit-forex-max-daily-loss"
+ },
+ "blocks": [
+  "faq",
+  "table",
+  "top-brokers"
+ ],
+ "source": "https://backcom.io/en/daily-loss-limit-forex-max-daily-loss",
+ "listReadingMinutes": 12,
+ "images": [
+  "/assets/img/posts/media/2026/11/max-daily-loss-2-3-times-risk-per-trade.webp",
+  "/assets/img/posts/media/2026/11/daily-loss-limit-1000-account-example.webp",
+  "/assets/img/posts/media/2026/11/balance-vs-equity-daily-loss-limit.webp",
+  "/assets/img/posts/media/2026/11/daily-loss-limit-5-step-routine.webp",
+  "/assets/img/posts/uploads/2026/01/exness.webp",
+  "/assets/img/posts/uploads/2025/12/xm.webp",
+  "/assets/img/posts/uploads/2025/05/hfm.webp",
+  "/assets/img/posts/uploads/2026/03/idQAXq_VIl_logos.webp",
+  "/assets/img/posts/uploads/2026/08/ICMarkets.webp",
+  "/assets/img/posts/uploads/2026/04/vtmarkets.webp",
+  "/assets/img/posts/uploads/2026/04/ec-markets.webp",
+  "/assets/img/posts/uploads/2025/12/ultima.webp"
+ ]
+}

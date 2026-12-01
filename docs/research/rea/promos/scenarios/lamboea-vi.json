@@ -1,0 +1,153 @@
+{
+ "browser": {
+  "mode": "launch",
+  "executable_path": "C:/Users/AnhDuong/AppData/Local/ms-playwright/chromium_headless_shell-1228/chrome-headless-shell-win64/chrome-headless-shell.exe",
+  "headless": true
+ },
+ "start_url": {
+  "url": "https://backcom.io/vi/lamboea"
+ },
+ "command_timeout_ms": 60000,
+ "environment": {
+  "viewport": {
+   "width": 1440,
+   "height": 900,
+   "device_scale_factor": 1
+  },
+  "locale": "vi-VN",
+  "timezone": "Asia/Ho_Chi_Minh",
+  "color_scheme": "dark",
+  "reduced_motion": "no-preference",
+  "service_workers": "block"
+ },
+ "actions": [
+  {
+   "step_id": "settle",
+   "action": "wait_for_timeout",
+   "duration_ms": 2500
+  },
+  {
+   "step_id": "disclaimerOk",
+   "timeout_ms": 8000,
+   "action": "click",
+   "locator": {
+    "kind": "css",
+    "selector": "#bcdc-ok"
+   }
+  },
+  {
+   "step_id": "disclaimerGone",
+   "timeout_ms": 8000,
+   "action": "wait_for",
+   "locator": {
+    "kind": "css",
+    "selector": "#bcdc"
+   },
+   "state": "hidden"
+  },
+  {
+   "step_id": "tabTracker",
+   "timeout_ms": 8000,
+   "action": "click",
+   "locator": {
+    "kind": "css",
+    "selector": "[role=tab][id$=tab-tracker]"
+   }
+  },
+  {
+   "step_id": "arrowRight",
+   "timeout_ms": 8000,
+   "action": "press",
+   "locator": {
+    "kind": "css",
+    "selector": "[role=tab][id$=tab-tracker]"
+   },
+   "key": "ArrowRight"
+  },
+  {
+   "step_id": "arrowRightWrap",
+   "timeout_ms": 8000,
+   "action": "press",
+   "locator": {
+    "kind": "css",
+    "selector": "[role=tab][id$=tab-accounts], [role=tab][aria-selected=true][id*=tab-]:not([id*=step])"
+   },
+   "key": "ArrowRight"
+  },
+  {
+   "step_id": "agentStep3",
+   "timeout_ms": 8000,
+   "action": "click",
+   "locator": {
+    "kind": "css",
+    "selector": "[role=tab][id$=step-2]"
+   }
+  },
+  {
+   "step_id": "agentArrowDown",
+   "timeout_ms": 8000,
+   "action": "press",
+   "locator": {
+    "kind": "css",
+    "selector": "[role=tab][id$=step-2]"
+   },
+   "key": "ArrowDown"
+  },
+  {
+   "step_id": "agentEnd",
+   "timeout_ms": 8000,
+   "action": "press",
+   "locator": {
+    "kind": "css",
+    "selector": "[role=tab][id$=step-3]"
+   },
+   "key": "End"
+  },
+  {
+   "step_id": "agentWrap",
+   "timeout_ms": 8000,
+   "action": "press",
+   "locator": {
+    "kind": "css",
+    "selector": "[role=tab][id$=step-4]"
+   },
+   "key": "ArrowRight"
+  },
+  {
+   "step_id": "faq2",
+   "timeout_ms": 8000,
+   "action": "click",
+   "locator": {
+    "kind": "css",
+    "selector": "main details:nth-of-type(2) > summary"
+   }
+  },
+  {
+   "step_id": "final",
+   "action": "wait_for_timeout",
+   "duration_ms": 400
+  }
+ ],
+ "capture": {
+  "after_each_step": [
+   "url",
+   "accessibility"
+  ],
+  "at_end": [
+   "url",
+   "dom",
+   "storage",
+   "history"
+  ],
+  "events": [
+   "network",
+   "console",
+   "page-errors"
+  ],
+  "network": {
+   "request_body": false,
+   "response_body": false,
+   "header_values": false
+  }
+ }
+}

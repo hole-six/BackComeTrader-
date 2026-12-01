@@ -1,0 +1,205 @@
+{
+ "slug": "what-is-prop-trading-prop-firm-guide",
+ "lang": "en",
+ "url": "/en/what-is-prop-trading-prop-firm-guide",
+ "title": "What Is Prop Trading? A Beginner's Guide To Prop Firms, Challenges And Payouts",
+ "seoTitle": "What Is Prop Trading? Prop Firms, Challenges, Payouts",
+ "description": "What is prop trading? Learn how prop firms work, how a challenge and funded account run, how profit split and payouts work, plus the costs and risks.",
+ "excerpt": "A beginner's guide to prop trading: how retail prop firms earn money, what a challenge's targets and loss…",
+ "category": "prop-trading",
+ "categoryName": "Prop Trading",
+ "categories": [
+  "prop-trading",
+  "forex"
+ ],
+ "tags": [
+  "Forex"
+ ],
+ "author": "jack",
+ "reviewer": "",
+ "published": "2026-11-02",
+ "updated": "2026-11-13",
+ "publishedAt": "2026-11-02T00:00:00+00:00",
+ "updatedAt": "2026-11-13T02:31:04+00:00",
+ "readingMinutes": 12,
+ "cover": "/assets/img/posts/media/2026/11/what-is-prop-trading-prop-firm-guide.webp",
+ "coverAlt": "What is prop trading: a glass challenge gate with a golden key and a red loss-limit bar on a glowing lime stage",
+ "coverCard": "/assets/img/posts/media/2026/11/what-is-prop-trading-prop-firm-guide-card.webp",
+ "summaryLabel": "Summary",
+ "summary": "Prop trading means trading a firm's capital instead of your own for a share of the profit, and today it mostly means retail prop firms that sell a paid evaluation. A challenge sets a profit target and loss limits before a funded account with a profit split, but the fee is the firm's main product and a payout is never automatic.",
+ "toc": [
+  {
+   "id": "what_is_prop_trading_a_plain-english_definition",
+   "text": "What Is Prop Trading? A Plain-English Definition",
+   "level": 2
+  },
+  {
+   "id": "traditional_prop_desks_versus_retail_prop_firms",
+   "text": "Traditional Prop Desks Versus Retail Prop Firms",
+   "level": 3
+  },
+  {
+   "id": "why_so_many_traders_look_at_it",
+   "text": "Why So Many Traders Look At It",
+   "level": 3
+  },
+  {
+   "id": "how_do_prop_firms_work_where_the_money_actually_comes_from",
+   "text": "How Do Prop Firms Work? Where The Money Actually Comes From",
+   "level": 2
+  },
+  {
+   "id": "is_the_money_real_or_simulated",
+   "text": "Is The Money Real Or Simulated?",
+   "level": 3
+  },
+  {
+   "id": "what_this_means_for_your_odds",
+   "text": "What This Means For Your Odds",
+   "level": 3
+  },
+  {
+   "id": "prop_firm_challenge_explained_targets_loss_limits_and_trading_days",
+   "text": "Prop Firm Challenge Explained: Targets, Loss Limits And Trading Days",
+   "level": 2
+  },
+  {
+   "id": "a_real_example_the_ftmo_two-step_objectives",
+   "text": "A Real Example: The FTMO Two-Step Objectives",
+   "level": 3
+  },
+  {
+   "id": "how_the_loss_limits_really_bite",
+   "text": "How The Loss Limits Really Bite",
+   "level": 3
+  },
+  {
+   "id": "rules_beyond_the_headline_numbers",
+   "text": "Rules Beyond The Headline Numbers",
+   "level": 3
+  },
+  {
+   "id": "what_is_a_funded_trader_account_and_how_does_profit_split_work",
+   "text": "What Is A Funded Trader Account, And How Does Profit Split Work?",
+   "level": 2
+  },
+  {
+   "id": "how_does_a_prop_firm_profit_split_work",
+   "text": "How Does A Prop Firm Profit Split Work?",
+   "level": 3
+  },
+  {
+   "id": "a_payout_is_not_automatic",
+   "text": "A Payout Is Not Automatic",
+   "level": 3
+  },
+  {
+   "id": "is_prop_trading_worth_it_costs_risks_and_who_it_suits",
+   "text": "Is Prop Trading Worth It? Costs, Risks And Who It Suits",
+   "level": 2
+  },
+  {
+   "id": "the_real_cost",
+   "text": "The Real Cost",
+   "level": 3
+  },
+  {
+   "id": "who_it_suits_and_who_should_wait",
+   "text": "Who It Suits, And Who Should Wait",
+   "level": 3
+  },
+  {
+   "id": "check_the_firm_before_you_pay",
+   "text": "Check The Firm Before You Pay",
+   "level": 3
+  },
+  {
+   "id": "frequently_asked_questions_faq_about_prop_trading",
+   "text": "Frequently Asked Questions (FAQ) About Prop Trading",
+   "level": 2
+  },
+  {
+   "id": "what_is_prop_trading_in_simple_terms",
+   "text": "What Is Prop Trading In Simple Terms?",
+   "level": 3
+  },
+  {
+   "id": "do_prop_firms_use_real_money",
+   "text": "Do Prop Firms Use Real Money?",
+   "level": 3
+  },
+  {
+   "id": "how_much_does_a_prop_firm_challenge_cost",
+   "text": "How Much Does A Prop Firm Challenge Cost?",
+   "level": 3
+  },
+  {
+   "id": "what_is_the_prop_firm_profit_split",
+   "text": "What Is The Prop Firm Profit Split?",
+   "level": 3
+  },
+  {
+   "id": "is_prop_trading_a_good_way_to_get_started",
+   "text": "Is Prop Trading A Good Way To Get Started?",
+   "level": 3
+  },
+  {
+   "id": "conclusion_treat_prop_trading_as_a_test_not_a_shortcut",
+   "text": "Conclusion: Treat Prop Trading As A Test, Not A Shortcut",
+   "level": 2
+  }
+ ],
+ "html": "<p><strong>What is prop trading?</strong> The short answer is that it means trading with a firm's capital instead of your own, in exchange for a share of the profit. The longer answer is messier, because the word \"prop\" now covers two very different businesses. One is the traditional trading desk. The other is the retail prop firm that sells you a paid test. Most beginners searching today mean the second kind, and the gap between the two is where most confusion, and most lost fees, come from.</p>\n<p>In this article, BackComTrader explains the questions beginners ask most often:</p>\n<ul><li><strong>What prop trading is</strong>, and how a retail prop firm differs from a traditional proprietary desk.</li><li><strong>How prop firms work</strong>, including where the money really comes from.</li><li><strong>How a prop firm challenge works</strong>, with the typical targets and loss limits.</li><li><strong>What a funded trader account is</strong>, how the profit split works and why a payout is never automatic.</li></ul>\n<h2 id=\"what_is_prop_trading_a_plain-english_definition\">What Is Prop Trading? A Plain-English Definition</h2>\n<p><strong>Prop trading</strong> is short for proprietary trading: a firm trades financial markets using its own money rather than client money, and keeps the result. Investment firms and hedge funds have run proprietary desks for decades, hiring traders as employees, giving them a risk budget and paying salary plus bonus.</p>\n<h3 id=\"traditional_prop_desks_versus_retail_prop_firms\">Traditional Prop Desks Versus Retail Prop Firms</h3>\n<p>A <strong>retail prop firm</strong> is a newer model aimed at individuals. You pay a fee, trade a test account under strict rules and, if you meet the conditions, the firm offers you a funded account with a profit share. The model is usually described in much the same way: a <strong>paid evaluation</strong>, a <strong>profit target</strong>, <strong>loss limits</strong> and a <strong>split of any profit</strong>.</p>\n<div data-block=\"table\"><table><thead><tr><th>Item</th><th>Traditional prop desk</th><th>Retail prop firm</th></tr></thead><tbody><tr><td>Who you are</td><td>Employee or contractor</td><td>Customer who buys an evaluation</td></tr><tr><td>Who pays first</td><td>The firm</td><td>You, through an evaluation fee</td></tr><tr><td>Capital at risk for you</td><td>None</td><td>The fee only</td></tr><tr><td>Typical entry route</td><td>Hiring and interviews</td><td>Online challenge</td></tr><tr><td>Typical reward</td><td>Salary plus bonus</td><td>Share of profit, if conditions are met</td></tr></tbody></table>\n</div>\n<p><em>This comparison is a general summary of how the two models are described publicly, not a statement about any single firm. Terms differ from firm to firm and can change, so check them before you pay.</em></p>\n<h3 id=\"why_so_many_traders_look_at_it\">Why So Many Traders Look At It</h3>\n<p>The attraction is easy to see. You can trade <strong>a larger account</strong> than you could fund yourself, and the most you can lose directly is <strong>the evaluation fee</strong>. That is a real advantage over blowing up a personal account. The catch is that the fee is also the firm's main product, as the next section shows.</p>\n<h2 id=\"how_do_prop_firms_work_where_the_money_actually_comes_from\">How Do Prop Firms Work? Where The Money Actually Comes From</h2>\n<figure><img src=\"/assets/img/posts/media/2026/11/how-do-prop-firms-work.webp\" alt=\"What is prop trading and how prop firms work: challenge fees flow from traders into the prop firm, and a profit split flows out to a funded trader\" width=\"1920\" height=\"1080\" loading=\"lazy\" decoding=\"async\"><figcaption>How Do Prop Firms Work? Where The Money Actually Comes From</figcaption></figure>\n<p><strong>Prop firms work by selling evaluations and sharing profit with the few traders who pass.</strong> According to a <a href=\"https://www.spotware.com/news/do-prop-firms-use-real-money/\">Spotware article on whether prop firms use real money</a> (13 October 2025), evaluation fees are the primary income stream for many firms, covering platform costs, payouts and staff. Spotware sells trading platform technology, so treat its view as an industry vendor's view.</p>\n<h3 id=\"is_the_money_real_or_simulated\">Is The Money Real Or Simulated?</h3>\n<p>This is the question that surprises beginners most. The same Spotware article describes three models:</p>\n<ul><li><strong>Simulated with payouts from revenue:</strong> you trade a demo-style account, and any payout comes from the firm's own revenue rather than from live market trades.</li><li><strong>Hybrid or trade mirroring:</strong> the firm copies selected trades from consistent traders into a live account, usually in small amounts with position and loss caps.</li><li><strong>Direct real-money accounts:</strong> reserved for a small group of disciplined traders, and described as uncommon.</li></ul>\n<p>The practical lesson: <strong>a \"funded\" account may still be a simulated account</strong>, and your profits may still be paid in real money. Neither fact is wrong, but you should know which model your firm uses. Read the terms for words such as \"simulated\", \"demo\" or \"virtual\", and ask support in writing if the wording is unclear.</p>\n<h3 id=\"what_this_means_for_your_odds\">What This Means For Your Odds</h3>\n<p>The same article repeats an industry claim that more than 80% of traders never get past the evaluation. It is a self-reported figure that is not independently verified, so do not treat it as a precise statistic. It does point in a sensible direction: the model only works for the firm when <strong>most challenges fail</strong>, so go in expecting to need several attempts, not one.</p>\n<h2 id=\"prop_firm_challenge_explained_targets_loss_limits_and_trading_days\">Prop Firm Challenge Explained: Targets, Loss Limits And Trading Days</h2>\n<figure><img src=\"/assets/img/posts/media/2026/11/prop-firm-challenge-explained.webp\" alt=\"Prop firm challenge explained: illustrative gauge with a 10% profit target, 5% daily loss limit, 10% max loss limit and 4 minimum trading days\" width=\"1920\" height=\"1080\" loading=\"lazy\" decoding=\"async\"><figcaption>Prop Firm Challenge Explained: Targets, Loss Limits And Trading Days</figcaption></figure>\n<p><strong>A prop firm challenge is a paid evaluation in which you must reach a profit target without breaking loss limits.</strong> The three numbers that matter are the <strong>profit target</strong>, the <strong>maximum daily loss</strong> and the <strong>maximum overall loss</strong>. Many firms add a minimum number of trading days.</p>\n<h3 id=\"a_real_example_the_ftmo_two-step_objectives\">A Real Example: The FTMO Two-Step Objectives</h3>\n<p>The clearest way to understand the rules is to read one set of them. As at 2 November 2026, the <a href=\"https://ftmo.com/en/trading-objectives/\">FTMO trading objectives page</a> lists the following for its two-step programme, using a USD 100,000 account as the example:</p>\n<div data-block=\"table\"><table><thead><tr><th>Objective</th><th>Challenge phase</th><th>Verification phase</th></tr></thead><tbody><tr><td>Profit target</td><td>10% (USD 10,000)</td><td>5% (USD 5,000)</td></tr><tr><td>Maximum daily loss</td><td>5% (USD 5,000)</td><td>5% (USD 5,000)</td></tr><tr><td>Maximum overall loss</td><td>10% (USD 10,000)</td><td>10% (USD 10,000)</td></tr><tr><td>Minimum trading days</td><td>4</td><td>4</td></tr></tbody></table>\n</div>\n<p><strong>Reference figures as at 2 November 2026 from the firm's own page. Rules, account sizes and prices can change, so check the current page before you buy.</strong> The same page explains that the daily loss limit is recalculated at 00:00 CE(S)T, based on the balance recorded at that time, while the overall loss limit is static: on USD 100,000 it sits at USD 90,000.</p>\n<h3 id=\"how_the_loss_limits_really_bite\">How The Loss Limits Really Bite</h3>\n<p>Percentages sound generous until you apply them. A 5% daily limit on USD 100,000 is USD 5,000, but that includes <strong>open, floating losses</strong> on the day, so a trade you are \"sure will come back\" can still end your attempt. Two habits help:</p>\n<ul><li><strong>Set your own stop well inside the limit.</strong> If the daily cap is 5%, plan around 1% to 2% so one bad day does not end the test.</li><li><strong>Risk a small, fixed amount per trade.</strong> Our guide to <a href=\"/en/forex-money-management-1-percent-rule-lot-size\">forex money management and the 1% rule</a> shows how to turn a risk amount into a lot size.</li></ul>\n<p>If you want a structured plan for each phase, see our guide on <a href=\"/en/how-to-pass-a-prop-firm-challenge\">how to pass a prop firm challenge</a>. For the drawdown side in more depth, read <a href=\"/en/prop-firm-risk-management\">prop firm risk management</a>.</p>\n<h3 id=\"rules_beyond_the_headline_numbers\">Rules Beyond The Headline Numbers</h3>\n<p>The headline targets are not the only way to fail. Firms commonly restrict <strong>trading around news</strong>, limit <strong>automated strategies</strong> and enforce <strong>consistency rules</strong>, such as capping how much of your total profit can come from one day. Each firm words these differently. Before you rely on a strategy, compare the details in our posts on <a href=\"/en/prop-firm-news-trading-rules\">prop firm news trading rules</a>, <a href=\"/en/prop-firm-ea-trading-rules\">EA trading rules</a> and the <a href=\"/en/prop-firm-consistency-rule-guide\">consistency rule</a>. You can also browse the full <a href=\"/en/blog/prop-trading\">prop trading section</a>, including the <a href=\"/en/maven-trading-review-challenge-fees\">Maven Trading review</a> and the <a href=\"/en/e8-markets-review-rules-payouts\">E8 Markets review</a>.</p>\n<h2 id=\"what_is_a_funded_trader_account_and_how_does_profit_split_work\">What Is A Funded Trader Account, And How Does Profit Split Work?</h2>\n<figure><img src=\"/assets/img/posts/media/2026/11/what-is-a-funded-trader-account-and-how-does-profit-split.webp\" alt=\"Funded trader account profit split, hypothetical example: USD 2,000 eligible profit times 80% split equals USD 1,600 your share\" width=\"1920\" height=\"1080\" loading=\"lazy\" decoding=\"async\"><figcaption>What Is A Funded Trader Account, And How Does Profit Split Work?</figcaption></figure>\n<p><strong>A funded trader account is the account a firm gives you after you pass the evaluation.</strong> On it you trade under the firm's ongoing loss rules, and you can request a payout of the <strong>eligible profit</strong> under the terms. It is the stage the whole model is built around, and it is also where beginners most often misread what they have been promised.</p>\n<h3 id=\"how_does_a_prop_firm_profit_split_work\">How Does A Prop Firm Profit Split Work?</h3>\n<p><strong>The prop firm profit split is the percentage of eligible profit that goes to you, with the rest kept by the firm.</strong> Splits vary by firm and often by account stage, and advertised figures are frequently \"up to\" numbers rather than what every account starts at. Check the split for your exact account on the firm's own page before you pay.</p>\n<p>Here is a hypothetical calculation to show the mechanics. Suppose an account earns USD 2,000 of eligible profit and the split is 80%:</p>\n<p><strong>Your share = Eligible profit × Split percentage = USD 2,000 × 80% = USD 1,600</strong></p>\n<p>That is a worked example only. It does not mean any firm pays 80%, and the actual amount you receive can be lower after fees, minimum withdrawal rules and payment costs.</p>\n<h3 id=\"a_payout_is_not_automatic\">A Payout Is Not Automatic</h3>\n<p><strong>Passing the challenge and getting paid are two separate steps.</strong> Before the first payout, expect to confirm <strong>identity (KYC)</strong>, meet any <strong>minimum trading days</strong> or waiting periods, and comply with the firm's trading rules. A <strong>breach can void profit</strong>. Questions worth asking support before you buy:</p>\n<ul><li>How long after funding can you request the first payout?</li><li>What is the minimum withdrawal, and how often can you withdraw?</li><li>Which payment methods work for your country?</li><li>Which fees apply from the firm, the processor or your bank?</li></ul>\n<p>For a worked look at one firm's terms, see our <a href=\"/en/the5ers-review\">The5ers review</a> and <a href=\"/en/fundednext-review\">FundedNext review</a>.</p>\n<h2 id=\"is_prop_trading_worth_it_costs_risks_and_who_it_suits\">Is Prop Trading Worth It? Costs, Risks And Who It Suits</h2>\n<figure><img src=\"/assets/img/posts/media/2026/11/is-prop-trading-worth-it.webp\" alt=\"Is prop trading worth it: a balance scale weighing fees and retries against profit split, with a cracked risk shield in front\" width=\"1920\" height=\"1080\" loading=\"lazy\" decoding=\"async\"><figcaption>Is Prop Trading Worth It? Costs, Risks And Who It Suits</figcaption></figure>\n<p><strong>Prop trading can be worth it for a trader who already has a tested, rules-based approach and treats the fee as a business cost.</strong> For everyone else it is closer to a paid exam with a low pass rate.</p>\n<h3 id=\"the_real_cost\">The Real Cost</h3>\n<p><strong>Count more than the sticker price.</strong> Your total cost is the evaluation fee, plus any fee due at the funded stage, plus the cost of retries, plus withdrawal costs. A cheap entry that you need to buy three times <strong>is not cheap</strong>. Fees are often cited in the range of USD 100 to USD 1,000 or more depending on account size, but that comes from secondary sources and varies widely, so treat it only as a rough scale.</p>\n<h3 id=\"who_it_suits_and_who_should_wait\">Who It Suits, And Who Should Wait</h3>\n<ul><li><strong>It can suit</strong> a trader with <strong>a written plan</strong>, <strong>a journal</strong> of at least a few months and a habit of <strong>cutting losses early</strong>.</li><li><strong>It can suit</strong> a trader who can size positions from a small risk percentage and accepts that some attempts will fail.</li><li><strong>Wait</strong> if you still change your method every week, add to losing trades or have never kept a record of your results.</li><li><strong>Wait</strong> if the fee would come from money you cannot afford to lose.</li></ul>\n<p><strong>Practise first on a demo or small live account.</strong> The <a href=\"/en/tools/position-size-calculator\">position size calculator</a> lets you test how much a stop loss costs at different lot sizes before it counts.</p>\n<h3 id=\"check_the_firm_before_you_pay\">Check The Firm Before You Pay</h3>\n<p>The industry has no single global rulebook, and regulation varies by jurisdiction and business model. Spotware's article names examples such as the CFTC and NFA in the United States and MiFID in the EU. <strong>Protection for a prop firm customer is not the same as a regulated brokerage account.</strong> Our list of <a href=\"/en/reputable-prop-firms\">reputable prop firms</a> explains the checks we apply. Save the terms on the day you buy, read recent reviews at every rating level and keep your own trade records.</p>\n<h2 id=\"frequently_asked_questions_faq_about_prop_trading\">Frequently Asked Questions (FAQ) About Prop Trading</h2>\n<div data-block=\"faq\"><details open><summary><h3 id=\"what_is_prop_trading_in_simple_terms\">What Is Prop Trading In Simple Terms?</h3>\n</summary><div data-role=\"answer\"><p>Prop trading means trading with a firm's capital and sharing the profit, rather than using your own money. In the retail version, you first pay for an evaluation. If you pass, you get a funded account and a profit split under the firm's terms. The risk you carry directly is <strong>the evaluation fee</strong>, but passing and being paid are <strong>not guaranteed</strong>.</p>\n</div>\n</details>\n<details><summary><h3 id=\"do_prop_firms_use_real_money\">Do Prop Firms Use Real Money?</h3>\n</summary><div data-role=\"answer\"><p>It depends on the firm. According to Spotware (13 October 2025), many retail firms run evaluations on simulated accounts and may keep funded accounts simulated too, paying profit from their revenue. Some mirror selected trades to live accounts, and a few give direct real-money access. Read the terms for the word <strong>\"simulated\"</strong> and ask support if you are unsure.</p>\n</div>\n</details>\n<details><summary><h3 id=\"how_much_does_a_prop_firm_challenge_cost\">How Much Does A Prop Firm Challenge Cost?</h3>\n</summary><div data-role=\"answer\"><p>Fees depend on the firm and the account size. Secondary sources often cite USD 100 to USD 1,000 or more, and the price varies widely from firm to firm. Add any <strong>fee due at the funded stage</strong> and the <strong>cost of possible retries</strong>. Check the exact price and refund conditions on the firm's checkout page, and save them.</p>\n</div>\n</details>\n<details><summary><h3 id=\"what_is_the_prop_firm_profit_split\">What Is The Prop Firm Profit Split?</h3>\n</summary><div data-role=\"answer\"><p>It is the share of eligible profit paid to you after you reach the funded stage. Firms set their own percentages, and some advertise \"up to\" figures that not every account receives. The final payment can also fall after fees and minimum withdrawal rules. <strong>Confirm your split for the exact account in writing</strong> before you pay.</p>\n</div>\n</details>\n<details><summary><h3 id=\"is_prop_trading_a_good_way_to_get_started\">Is Prop Trading A Good Way To Get Started?</h3>\n</summary><div data-role=\"answer\"><p>For most beginners, it is not the first step. A funded account <strong>does not teach you a strategy</strong>, and the loss limits are strict. Learn position sizing, keep a journal and test a plan on a demo account first. Once you have steady results, a challenge becomes a reasonable, low-capital way to test them.</p>\n</div>\n</details>\n</div>\n<h2 id=\"conclusion_treat_prop_trading_as_a_test_not_a_shortcut\">Conclusion: Treat Prop Trading As A Test, Not A Shortcut</h2>\n<p><strong>Prop trading</strong> gives you access to a larger account for the price of a fee, but it is <strong>a paid evaluation with strict rules</strong>, not free capital. Understand how the firm earns its money, read the loss limits as numbers in dollars, and treat a payout as <strong>something you earn under the terms</strong>, not something promised at purchase. If you decide to try, start small, keep risk per trade low and keep records of everything you agree to.</p>\n<blockquote><p><strong>Disclaimer:</strong> This content is compiled by BackComTrader for information only and is not investment advice. Prop firm terms, fees and rules change often, and nothing here promises that you will pass a challenge or receive a payout. Trading involves risk of loss.</p>\n</blockquote>\n<aside data-block=\"top-brokers\" aria-label=\"Top Trusted Forex Brokers 2026\"><p data-role=\"badge\">★ Recommended</p>\n<p data-role=\"title\">Top Trusted Forex Brokers 2026</p>\n<ul><li><a href=\"https://go.backcom.io/exness\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/01/exness.webp\" alt=\"Exness\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Exness</strong><span data-role=\"rating\">4.9</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://go.backcom.io/xm\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/12/xm.webp\" alt=\"XM\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>XM</strong><span data-role=\"rating\">4.8</span><span data-role=\"label\">90% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://go.backcom.io/hfm\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/05/hfm.webp\" alt=\"HFM\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>HFM</strong><span data-role=\"rating\">4.7</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://go.backcom.io/vantage\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/03/idQAXq_VIl_logos.webp\" alt=\"Vantage\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Vantage</strong><span data-role=\"rating\">4.6</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://ic.com/?camp=95095\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/08/ICMarkets.webp\" alt=\"IC Markets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>IC Markets</strong><span data-role=\"rating\">4.6</span><span data-role=\"label\">$4 / lot Rebate</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://vtm.pro/la5-com/vi/0kpZyuRX\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/04/vtmarkets.webp\" alt=\"VTMarkets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>VTMarkets</strong><span data-role=\"rating\">4.5</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://go.backcom.io/ecmarkets\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/04/ec-markets.webp\" alt=\"ECMarkets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>ECMarkets</strong><span data-role=\"rating\">4.4</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://ultgo.com/la-com/ENGLISH/BX0KiiF3\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/12/ultima.webp\" alt=\"Ultima\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Ultima</strong><span data-role=\"rating\">4.4</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li></ul>\n</aside>",
+ "faq": [
+  {
+   "q": "What Is Prop Trading In Simple Terms?",
+   "a": "Prop trading means trading with a firm's capital and sharing the profit, rather than using your own money. In the retail version, you first pay for an evaluation. If you pass, you get a funded account and a profit split under the firm's terms. The risk you carry directly is the evaluation fee, but passing and being paid are not guaranteed."
+  },
+  {
+   "q": "Do Prop Firms Use Real Money?",
+   "a": "It depends on the firm. According to Spotware (13 October 2025), many retail firms run evaluations on simulated accounts and may keep funded accounts simulated too, paying profit from their revenue. Some mirror selected trades to live accounts, and a few give direct real-money access. Read the terms for the word \"simulated\" and ask support if you are unsure."
+  },
+  {
+   "q": "How Much Does A Prop Firm Challenge Cost?",
+   "a": "Fees depend on the firm and the account size. Secondary sources often cite USD 100 to USD 1,000 or more, and the price varies widely from firm to firm. Add any fee due at the funded stage and the cost of possible retries. Check the exact price and refund conditions on the firm's checkout page, and save them."
+  },
+  {
+   "q": "What Is The Prop Firm Profit Split?",
+   "a": "It is the share of eligible profit paid to you after you reach the funded stage. Firms set their own percentages, and some advertise \"up to\" figures that not every account receives. The final payment can also fall after fees and minimum withdrawal rules. Confirm your split for the exact account in writing before you pay."
+  },
+  {
+   "q": "Is Prop Trading A Good Way To Get Started?",
+   "a": "For most beginners, it is not the first step. A funded account does not teach you a strategy, and the loss limits are strict. Learn position sizing, keep a journal and test a plan on a demo account first. Once you have steady results, a challenge becomes a reasonable, low-capital way to test them."
+  }
+ ],
+ "related": [
+  "ftmo-vs-the5ers-comparison",
+  "ftmo-review-rules-fees-payouts",
+  "prop-firm-challenge-mistakes"
+ ],
+ "alternates": {
+  "vi": "/vi/trade-quy-la-gi-prop-trading",
+  "en": "/en/what-is-prop-trading-prop-firm-guide"
+ },
+ "blocks": [
+  "faq",
+  "table",
+  "top-brokers"
+ ],
+ "source": "https://backcom.io/en/what-is-prop-trading-prop-firm-guide",
+ "listReadingMinutes": 12,
+ "images": [
+  "/assets/img/posts/media/2026/11/how-do-prop-firms-work.webp",
+  "/assets/img/posts/media/2026/11/prop-firm-challenge-explained.webp",
+  "/assets/img/posts/media/2026/11/what-is-a-funded-trader-account-and-how-does-profit-split.webp",
+  "/assets/img/posts/media/2026/11/is-prop-trading-worth-it.webp",
+  "/assets/img/posts/uploads/2026/01/exness.webp",
+  "/assets/img/posts/uploads/2025/12/xm.webp",
+  "/assets/img/posts/uploads/2025/05/hfm.webp",
+  "/assets/img/posts/uploads/2026/03/idQAXq_VIl_logos.webp",
+  "/assets/img/posts/uploads/2026/08/ICMarkets.webp",
+  "/assets/img/posts/uploads/2026/04/vtmarkets.webp",
+  "/assets/img/posts/uploads/2026/04/ec-markets.webp",
+  "/assets/img/posts/uploads/2025/12/ultima.webp"
+ ]
+}

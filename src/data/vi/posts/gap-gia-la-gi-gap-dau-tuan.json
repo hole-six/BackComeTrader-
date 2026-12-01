@@ -1,0 +1,195 @@
+{
+ "slug": "gap-gia-la-gi-gap-dau-tuan",
+ "lang": "vi",
+ "url": "/vi/gap-gia-la-gi-gap-dau-tuan",
+ "title": "Gap Giá Là Gì? Gap Đầu Tuần Forex, Vàng Và Cách Bảo Vệ Lệnh",
+ "seoTitle": "Gap Giá Là Gì? Gap Trong Forex, Vàng Và 4 Loại Gap",
+ "description": "Gap giá là gì, vì sao gap trong forex và vàng hay có khoảng trống giá sáng thứ Hai? Các loại gap, lấp gap có chắc không và stop loss khớp lệch ra sao.",
+ "excerpt": "Bài phân biệt nghĩa chặt của gap theo ChartSchool với cách gọi trong forex, quy đổi giờ mở…",
+ "category": "phan-tich-ky-thuat",
+ "categoryName": "Phân Tích Kỹ Thuật",
+ "categories": [
+  "phan-tich-ky-thuat",
+  "forex"
+ ],
+ "tags": [
+  "Forex"
+ ],
+ "author": "bermouth",
+ "reviewer": "",
+ "published": "2026-10-23",
+ "updated": "2026-10-22",
+ "publishedAt": "2026-10-23T00:00:00+00:00",
+ "updatedAt": "2026-10-22T14:51:09+00:00",
+ "readingMinutes": 14,
+ "cover": "/assets/img/posts/uploads/2026/10/gap-gia-la-gi-thumbnail.webp",
+ "coverAlt": "Gap giá là gì: gap đầu tuần forex, vàng và cách bảo vệ lệnh",
+ "coverCard": "/assets/img/posts/uploads/2026/10/gap-gia-la-gi-thumbnail-768x432.webp",
+ "summaryLabel": "Tóm tắt",
+ "summary": "Bài phân biệt nghĩa chặt của gap theo ChartSchool với cách gọi trong forex, quy đổi giờ mở cửa thứ Hai sang giờ Việt Nam trước và sau mốc Mỹ đổi giờ 01/11/2026, và giải thích vì sao lấp gap không phải quy luật. Ví dụ XAUUSD giả định cho thấy Stop Loss 4.195,00 có thể khớp ở 4.185,00, làm khoản lỗ gấp đôi kế hoạch.",
+ "toc": [
+  {
+   "id": "gap_gia_la_gi_gap_tang_gap_giam_va_khoang_trong_gia_tren_bieu_do_mt5",
+   "text": "Gap Giá Là Gì: Gap Tăng, Gap Giảm Và Khoảng Trống Giá Trên Biểu Đồ MT5",
+   "level": 2
+  },
+  {
+   "id": "hai_cach_hieu_gap_nghia_chat_cua_chartschool_va_cach_goi_trong_forex",
+   "text": "Hai Cách Hiểu Gap: Nghĩa Chặt Của ChartSchool Và Cách Gọi Trong Forex",
+   "level": 3
+  },
+  {
+   "id": "cach_nhan_ra_gap_tren_bieu_do_mt5_gia_bid_va_duong_phan_cach_tuan",
+   "text": "Cách Nhận Ra Gap Trên Biểu Đồ MT5: Giá Bid Và Đường Phân Cách Tuần",
+   "level": 3
+  },
+  {
+   "id": "gap_dau_tuan_forex_va_vang_vi_sao_gap_trong_forex_hay_xuat_hien_sang_thu_hai",
+   "text": "Gap Đầu Tuần Forex Và Vàng: Vì Sao Gap Trong Forex Hay Xuất Hiện Sáng Thứ Hai",
+   "level": 2
+  },
+  {
+   "id": "gio_mo_cua_thu_hai_theo_gio_viet_nam_0400_hay_0500",
+   "text": "Giờ Mở Cửa Thứ Hai Theo Giờ Việt Nam: 04:00 Hay 05:00?",
+   "level": 3
+  },
+  {
+   "id": "gap_tren_bieu_do_xauusd_vang_mo_muon_hon_va_co_gio_nghi_moi_ngay",
+   "text": "Gap Trên Biểu Đồ XAUUSD: Vàng Mở Muộn Hơn Và Có Giờ Nghỉ Mỗi Ngày",
+   "level": 3
+  },
+  {
+   "id": "cac_loai_gap_va_chuyen_gap_nao_cung_lap_phan_biet_nhan_dinh_voi_du_kien",
+   "text": "Các Loại Gap Và Chuyện Gap Nào Cũng Lấp: Phân Biệt Nhận Định Với Dữ Kiện",
+   "level": 2
+  },
+  {
+   "id": "4_loai_gap_theo_chartschool_va_gioi_han_khi_ap_vao_forex",
+   "text": "4 Loại Gap Theo ChartSchool Và Giới Hạn Khi Áp Vào Forex",
+   "level": 3
+  },
+  {
+   "id": "lap_gap_la_gi_gap_nao_cung_lap_la_quan_niem_khong_phai_quy_luat",
+   "text": "Lấp Gap Là Gì? Gap Nào Cũng Lấp Là Quan Niệm, Không Phải Quy Luật",
+   "level": 3
+  },
+  {
+   "id": "gap_anh_huong_lenh_the_nao_stop_loss_lenh_cho_khop_lech_va_margin",
+   "text": "Gap Ảnh Hưởng Lệnh Thế Nào: Stop Loss, Lệnh Chờ Khớp Lệch Và Margin",
+   "level": 2
+  },
+  {
+   "id": "gap_gia_khop_stop_loss_o_gia_mo_cua_khong_o_muc_dat",
+   "text": "Gap Giá Khớp Stop Loss Ở Giá Mở Cửa, Không Ở Mức Đặt",
+   "level": 3
+  },
+  {
+   "id": "vi_du_xauusd_stop_loss_419500_khop_o_418500",
+   "text": "Ví Dụ XAUUSD: Stop Loss 4.195,00 Khớp Ở 4.185,00",
+   "level": 3
+  },
+  {
+   "id": "lenh_cho_khi_gia_gap_qua_lenh_stop_khop_te_hon_lenh_limit_tuy_san",
+   "text": "Lệnh Chờ Khi Giá Gap Qua: Lệnh Stop Khớp Tệ Hơn, Lệnh Limit Tùy Sàn",
+   "level": 3
+  },
+  {
+   "id": "margin_va_stop_out_gap_co_the_lam_tai_khoan_am",
+   "text": "Margin Và Stop Out: Gap Có Thể Làm Tài Khoản Âm",
+   "level": 3
+  },
+  {
+   "id": "cach_han_che_rui_ro_gap_giam_khoi_luong_cuoi_tuan_theo_doi_lich_tin_doc_rule_quy",
+   "text": "Cách Hạn Chế Rủi Ro Gap: Giảm Khối Lượng Cuối Tuần, Theo Dõi Lịch Tin, Đọc Rule Quỹ",
+   "level": 2
+  },
+  {
+   "id": "doc_rule_quy_truoc_khi_giu_lenh_qua_cuoi_tuan",
+   "text": "Đọc Rule Quỹ Trước Khi Giữ Lệnh Qua Cuối Tuần",
+   "level": 3
+  },
+  {
+   "id": "cau_hoi_thuong_gap_ve_gap_gia",
+   "text": "Câu Hỏi Thường Gặp Về Gap Giá",
+   "level": 2
+  },
+  {
+   "id": "vi_sao_hai_san_co_gap_thu_hai_khac_nhau",
+   "text": "Vì Sao Hai Sàn Có Gap Thứ Hai Khác Nhau?",
+   "level": 3
+  },
+  {
+   "id": "lap_gap_trong_forex_thuong_mat_bao_lau",
+   "text": "Lấp Gap Trong Forex Thường Mất Bao Lâu?",
+   "level": 3
+  },
+  {
+   "id": "co_loai_lenh_nao_tranh_duoc_khop_lech_khi_gap_khong",
+   "text": "Có Loại Lệnh Nào Tránh Được Khớp Lệch Khi Gap Không?",
+   "level": 3
+  },
+  {
+   "id": "gap_gia_khac_fvg_khoang_trong_gia_tri_hop_ly_the_nao",
+   "text": "Gap Giá Khác FVG (Khoảng Trống Giá Trị Hợp Lý) Thế Nào?",
+   "level": 3
+  },
+  {
+   "id": "ket_luan",
+   "text": "Kết Luận",
+   "level": 2
+  }
+ ],
+ "html": "<p>Sáng thứ Hai, trader mở MT5 và thấy lệnh vàng đóng thấp hơn Stop Loss vài USD. Hiểu <strong>gap giá là gì</strong> giúp nhận ra vì sao <strong>gap trong forex</strong> và vàng hay xuất hiện đầu tuần, cũng như cách <strong>khoảng trống giá</strong> ảnh hưởng đến giá khớp.</p>\n<p>Trong bài viết này, BackComTrader sẽ quy đổi giờ mở cửa, giải thích <strong>các loại gap</strong> và chuyện <strong>lấp gap</strong>, rồi tính rủi ro bằng ví dụ XAUUSD giả định.</p>\n<h2 id=\"gap_gia_la_gi_gap_tang_gap_giam_va_khoang_trong_gia_tren_bieu_do_mt5\">Gap Giá Là Gì: Gap Tăng, Gap Giảm Và Khoảng Trống Giá Trên Biểu Đồ MT5</h2>\n<figure><img width=\"1024\" height=\"576\" src=\"/assets/img/posts/uploads/2026/10/gap-gia-la-gi-gap-tang-gap-giam-1024x576.webp\" alt=\"Gap giá là gì: gap tăng khi giá mở thứ Hai cao hơn giá đóng thứ Sáu, gap giảm khi giá mở thấp hơn, để lại khoảng trống giá\" loading=\"lazy\" decoding=\"async\"><figcaption>Gap Giá Là Gì: Gap Tăng, Gap Giảm Và Khoảng Trống Giá Trên Biểu Đồ MT5</figcaption></figure>\n<p><strong>Gap giá là gì?</strong> Gap giá, hay <em>price gap</em>, là vùng giá không có giao dịch trên biểu đồ, thường nằm giữa giá đóng cửa phiên trước và giá mở cửa phiên sau. Giá mở cao hơn tạo gap tăng (<em>gap up</em>), còn mở thấp hơn tạo gap giảm (<em>gap down</em>), đều là <strong>khoảng trống giá</strong>.</p>\n<h3 id=\"hai_cach_hieu_gap_nghia_chat_cua_chartschool_va_cach_goi_trong_forex\">Hai Cách Hiểu Gap: Nghĩa Chặt Của ChartSchool Và Cách Gọi Trong Forex</h3>\n<ul><li><strong>Nghĩa chặt của ChartSchool:</strong> Gap tăng đòi hỏi đáy nến sau cao hơn đỉnh nến trước. Gap giảm đòi hỏi đỉnh nến sau thấp hơn đáy nến trước.</li><li><strong>Cách gọi trong forex:</strong> Giá mở phiên mới lệch giá đóng phiên trước và không có giao dịch ở giữa, dù nến mới có thể sớm quay lại vùng cũ.</li></ul>\n<p>Tham khảo trực tiếp: <a href=\"https://chartschool.stockcharts.com/table-of-contents/chart-analysis/gaps-and-gap-analysis\" target=\"_blank\" rel=\"noopener noreferrer\">bài Gaps and Gap Analysis của StockCharts ChartSchool</a>.</p>\n<h3 id=\"cach_nhan_ra_gap_tren_bieu_do_mt5_gia_bid_va_duong_phan_cach_tuan\">Cách Nhận Ra Gap Trên Biểu Đồ MT5: Giá Bid Và Đường Phân Cách Tuần</h3>\n<p>Theo phần <em>Chart Settings</em> của MT5, nến forex thường vẽ theo <strong>Bid</strong>, nên khoảng trống nhìn thấy là gap của Bid. Trader có thể kiểm tra theo ba cách:</p>\n<ul><li><strong>Bật đường phân cách kỳ:</strong> Trên H4, đường này giúp xác định chỗ kết thúc tuần cũ và bắt đầu tuần mới.</li><li><strong>So hai nến sát ranh giới:</strong> Đối chiếu giá đóng nến cuối thứ Sáu với giá mở nến đầu tuần.</li><li><strong>Bật đường giá Ask:</strong> Stop Loss lệnh Sell xét theo Ask, vốn có thể tăng mạnh khi spread giãn.</li></ul>\n<p>Giờ máy chủ của nhiều sàn là GMT+2 hoặc GMT+3 để nến D1 gần với giờ đóng cửa New York, nên trader cần xem giờ máy chủ khi chọn hai nến cần so sánh.</p>\n<h2 id=\"gap_dau_tuan_forex_va_vang_vi_sao_gap_trong_forex_hay_xuat_hien_sang_thu_hai\">Gap Đầu Tuần Forex Và Vàng: Vì Sao Gap Trong Forex Hay Xuất Hiện Sáng Thứ Hai</h2>\n<figure><img width=\"1024\" height=\"576\" src=\"/assets/img/posts/uploads/2026/10/gio-mo-cua-thu-hai-gap-dau-tuan-1024x576.webp\" alt=\"Gap trong forex đầu tuần: forex mở 04:00 rồi 05:00 từ 02/11/2026, vàng XAUUSD mở khoảng 05:00 rồi khoảng 06:00 giờ Việt Nam\" loading=\"lazy\" decoding=\"async\"><figcaption>Gap Đầu Tuần Forex Và Vàng: Vì Sao Gap Trong Forex Hay Xuất Hiện Sáng Thứ Hai</figcaption></figure>\n<p>Forex thường đóng lúc 17:00 thứ Sáu và mở lúc 17:00 Chủ nhật theo giờ New York, khiến gap đầu tuần chịu tác động của ba yếu tố:</p>\n<ul><li><strong>Tin cuối tuần:</strong> Kỳ vọng mua bán thay đổi khi sản phẩm đóng cửa và chỉ phản ánh vào giá lúc mở lại.</li><li><strong>Thanh khoản mỏng:</strong> Ít báo giá khả dụng khiến mức giá đầu tiên có thể xa giá đóng thứ Sáu.</li><li><strong>Spread giãn:</strong> Khoảng cách Bid–Ask lớn hơn có thể khiến Stop Loss hoặc Take Profit bị kích hoạt.</li></ul>\n<h3 id=\"gio_mo_cua_thu_hai_theo_gio_viet_nam_0400_hay_0500\">Giờ Mở Cửa Thứ Hai Theo Giờ Việt Nam: 04:00 Hay 05:00?</h3>\n<p>Mốc tham chiếu thường dùng cho forex là 17:00 giờ New York, còn Việt Nam giữ UTC+7 quanh năm, nên giờ quy đổi thay đổi khi Mỹ chuyển giữa giờ mùa hè và giờ chuẩn. Theo <a href=\"https://www.nist.gov/pml/time-and-frequency-division/popular-links/daylight-saving-time-dst\" target=\"_blank\" rel=\"noopener noreferrer\">lịch giờ mùa hè 2026 của NIST</a>, giờ mùa hè Mỹ kéo dài từ 02:00 ngày 08/03 đến 02:00 ngày 01/11 theo giờ địa phương.</p>\n<figure><div data-block=\"table\"><table><thead><tr><th data-align=\"left\">Mốc Theo Giờ Việt Nam</th><th data-align=\"center\">Tới Hết Tuần Mở 26/10/2026</th><th data-align=\"center\">Từ Tuần Mở 02/11/2026</th></tr></thead><tbody><tr><td data-align=\"left\">Forex mở tuần, sáng thứ Hai</td><td data-align=\"center\">04:00</td><td data-align=\"center\">05:00</td></tr><tr><td data-align=\"left\">Forex đóng tuần, sáng thứ Bảy</td><td data-align=\"center\">04:00</td><td data-align=\"center\">05:00</td></tr><tr><td data-align=\"left\">Vàng XAUUSD mở tuần, thường gặp và tùy sàn</td><td data-align=\"center\">Khoảng 05:00</td><td data-align=\"center\">Khoảng 06:00</td></tr><tr><td data-align=\"left\">Vàng nghỉ hằng ngày, thường gặp và tùy sàn</td><td data-align=\"center\">Khoảng 04:00–05:00</td><td data-align=\"center\">Khoảng 05:00–06:00</td></tr></tbody></table>\n</div>\n</figure>\n<p>Forex lần đầu mở tuần lúc <strong>05:00 sáng giờ Việt Nam vào thứ Hai 02/11/2026</strong>, sau khi Mỹ trở lại giờ chuẩn.</p>\n<p><strong>Lưu ý:</strong> MT5 hiển thị giờ máy chủ, còn giờ mở thực tế có thể lệch vài phút tùy sàn. Trader cần xem phiên giao dịch trong <em>Specification</em> của đúng mã.</p>\n<p>Lịch các phiên trong ngày có tại bài <a href=\"/vi/gio-giao-dich-forex-theo-gio-viet-nam\">giờ giao dịch forex theo giờ Việt Nam</a>.</p>\n<h3 id=\"gap_tren_bieu_do_xauusd_vang_mo_muon_hon_va_co_gio_nghi_moi_ngay\">Gap Trên Biểu Đồ XAUUSD: Vàng Mở Muộn Hơn Và Có Giờ Nghỉ Mỗi Ngày</h3>\n<p>Tại nhiều sàn, XAUUSD mở tuần muộn hơn forex khoảng <strong>một giờ</strong> và nghỉ giao dịch chừng một giờ mỗi ngày. Các mốc này thường lùi khoảng một giờ sau khi Mỹ đổi giờ. Cụm “gap giá vàng” trên báo Việt Nam thường chỉ chênh lệch giá vàng trong nước và thế giới, khác gap trên biểu đồ XAUUSD.</p>\n<h2 id=\"cac_loai_gap_va_chuyen_gap_nao_cung_lap_phan_biet_nhan_dinh_voi_du_kien\">Các Loại Gap Và Chuyện Gap Nào Cũng Lấp: Phân Biệt Nhận Định Với Dữ Kiện</h2>\n<figure><img width=\"1024\" height=\"576\" src=\"/assets/img/posts/uploads/2026/10/cac-loai-gap-lap-gap-1024x576.webp\" alt=\"Các loại gap: gap thông thường, gap phá vỡ, gap tiếp diễn và gap kiệt sức, cùng nhận định gap nào cũng lấp không phải quy luật\" loading=\"lazy\" decoding=\"async\"><figcaption>Các Loại Gap Và Chuyện Gap Nào Cũng Lấp: Phân Biệt Nhận Định Với Dữ Kiện</figcaption></figure>\n<p><strong>Các loại gap</strong> giúp trader mô tả vị trí của khoảng trống trong xu hướng, nhưng tên gọi chỉ là khung đọc biểu đồ. Câu “gap nào cũng lấp” là một quan niệm cần được kiểm tra riêng bằng dữ liệu.</p>\n<h3 id=\"4_loai_gap_theo_chartschool_va_gioi_han_khi_ap_vao_forex\">4 Loại Gap Theo ChartSchool Và Giới Hạn Khi Áp Vào Forex</h3>\n<p>ChartSchool chia gap thành bốn nhóm theo bối cảnh xuất hiện trên biểu đồ:</p>\n<figure><div data-block=\"table\"><table><thead><tr><th data-align=\"left\">Loại Gap</th><th data-align=\"left\">Thường Xuất Hiện Ở Đâu</th><th data-align=\"left\">Đặc Điểm Theo ChartSchool</th><th data-align=\"left\">Chuyện Lấp Gap</th></tr></thead><tbody><tr><td data-align=\"left\">Gap thông thường (<em>common gap</em>)</td><td data-align=\"left\">Trong vùng đi ngang</td><td data-align=\"left\">Thường ít ý nghĩa</td><td data-align=\"left\">Thường lấp khá nhanh</td></tr><tr><td data-align=\"left\">Gap phá vỡ (<em>breakaway gap</em>)</td><td data-align=\"left\">Mép vùng đi ngang</td><td data-align=\"left\">Đi cùng cú thoát vùng</td><td data-align=\"left\">Có thể rất lâu mới lấp</td></tr><tr><td data-align=\"left\">Gap tiếp diễn (<em>runaway gap</em>)</td><td data-align=\"left\">Giữa một xu hướng</td><td data-align=\"left\">Gợi ý xu hướng còn tiếp diễn</td><td data-align=\"left\">Chờ lấp có thể gây lỗ</td></tr><tr><td data-align=\"left\">Gap kiệt sức (<em>exhaustion gap</em>)</td><td data-align=\"left\">Gần cuối xu hướng</td><td data-align=\"left\">Dễ nhầm với gap tiếp diễn</td><td data-align=\"left\">Có thể lấp khi giá đảo chiều</td></tr></tbody></table>\n</div>\n</figure>\n<p>Khi dùng cho forex và vàng, trader cần nhớ ba giới hạn:</p>\n<ul><li><strong>Bối cảnh khác nhau:</strong> Cổ phiếu đóng cửa mỗi ngày và có khối lượng khớp tập trung, nên gap xuất hiện ở những vị trí khác.</li><li><strong>Volume khác nhau:</strong> MT5 thường hiển thị tick volume cho forex, tức số lần giá thay đổi, không phải khối lượng cổ phiếu khớp thật.</li><li><strong>Tên gọi nhìn lại:</strong> Gap tiếp diễn và gap kiệt sức thường chỉ phân biệt rõ sau khi giá chạy tiếp hoặc đảo chiều.</li></ul>\n<h3 id=\"lap_gap_la_gi_gap_nao_cung_lap_la_quan_niem_khong_phai_quy_luat\">Lấp Gap Là Gì? Gap Nào Cũng Lấp Là Quan Niệm, Không Phải Quy Luật</h3>\n<p><strong>Lấp gap</strong> hay <em>closing the gap</em> là khi giá quay lại vùng trước khoảng trống. ChartSchool lưu ý nhận định “mọi gap đều lấp” <strong>có thể không đúng</strong>, nhất là gap phá vỡ và gap tiếp diễn. Một <a href=\"https://www.mql5.com/en/articles/23609\" target=\"_blank\" rel=\"noopener noreferrer\">nghiên cứu weekend gap trên cộng đồng MQL5</a> đăng ngày 13/08/2026 phân tích <strong>211 gap cuối tuần</strong> của EURUSD, GBPUSD và USDJPY từ 12/2024 đến 07/2026. Trong mẫu đó, <strong>78,67%</strong> chạm giá đóng thứ Sáu trong 168 giờ, tức khoảng một phần năm chưa lấp gap sau một tuần. Mẫu chỉ gồm ba cặp tiền, không có vàng, dữ liệu lấy từ terminal của một sàn trong khoảng 19 tháng.</p>\n<p>Vì vậy, bài không đưa ra tỷ lệ lấp gap chung cho forex hoặc vàng, và kỳ vọng giá quay lại vẫn phải đi kèm giới hạn rủi ro.</p>\n<h2 id=\"gap_anh_huong_lenh_the_nao_stop_loss_lenh_cho_khop_lech_va_margin\">Gap Ảnh Hưởng Lệnh Thế Nào: Stop Loss, Lệnh Chờ Khớp Lệch Và Margin</h2>\n<figure><img width=\"1024\" height=\"576\" src=\"/assets/img/posts/uploads/2026/10/gap-gia-khop-stop-loss-xauusd-1024x576.webp\" alt=\"Gap giá làm Stop Loss 4.195,00 khớp ở 4.185,00: lệnh Buy 0,10 lot XAUUSD lỗ 200 USD thay vì 100 USD dự tính\" loading=\"lazy\" decoding=\"async\"><figcaption>Gap Ảnh Hưởng Lệnh Thế Nào: Stop Loss, Lệnh Chờ Khớp Lệch Và Margin</figcaption></figure>\n<p>Gap quyết định giá khớp thực tế khi một lệnh được kích hoạt lúc thị trường mở lại sau khoảng nghỉ.</p>\n<blockquote><p><strong>Stop Loss là điều kiện kích hoạt, không phải giá đóng lệnh được bảo đảm: khi giá mở nhảy qua mức đặt, lệnh có thể khớp ở giá khả dụng đầu tiên sau gap.</strong></p>\n</blockquote>\n<h3 id=\"gap_gia_khop_stop_loss_o_gia_mo_cua_khong_o_muc_dat\">Gap Giá Khớp Stop Loss Ở Giá Mở Cửa, Không Ở Mức Đặt</h3>\n<p>Theo MetaQuotes, lệnh stop được kích hoạt sẽ gửi yêu cầu khớp tương ứng với lệnh thị trường, nên giá khớp có thể <strong>bất lợi hơn</strong> mức đặt. Stop Loss lệnh Buy xét theo <strong>Bid</strong>, còn lệnh Sell xét theo <strong>Ask</strong>, nên spread giãn có thể kích hoạt lệnh Sell trước khi nến Bid chạm mức đặt.</p>\n<p>Tham khảo trực tiếp: <a href=\"https://www.metatrader5.com/en/terminal/help/trading/performing_deals#pending_stop\" target=\"_blank\" rel=\"noopener noreferrer\">trợ giúp MetaTrader 5 về cách khớp lệnh stop và lệnh limit</a>.</p>\n<h3 id=\"vi_du_xauusd_stop_loss_419500_khop_o_418500\">Ví Dụ XAUUSD: Stop Loss 4.195,00 Khớp Ở 4.185,00</h3>\n<p>Giả sử trader Buy <strong>0,10 lot XAUUSD</strong> ở 4.205,00 và đặt Stop Loss tại 4.195,00. Vàng đóng thứ Sáu ở 4.200,00 rồi mở thứ Hai với Bid 4.185,00. Trong ví dụ giả định, 1 lot bằng 100 oz, nên 0,10 lot bằng 10 oz và mỗi 1 USD/oz làm lãi lỗ thay đổi 10 USD. Trader có thể đối chiếu <a href=\"/vi/cach-tinh-pip-vang-xauusd-theo-lot\">cách tính pip vàng</a> với quy cách hợp đồng đang giao dịch.</p>\n<p>Phép tính dưới đây bỏ qua spread, commission và swap để tách tác động của gap:</p>\n<blockquote><p data-align=\"center\"><strong>Lỗ vượt dự tính do gap = (Mức Stop Loss − Giá khớp) × 100 × Số lot</strong></p>\n</blockquote>\n<p>Với lệnh Sell, thứ tự hai mức giá trong ngoặc được đảo lại. Ở ví dụ Buy, (4.195,00 − 4.185,00) × 100 × 0,10 = <strong>100 USD</strong> lỗ vượt dự tính, ngoài khoản lỗ đã tính từ giá vào đến Stop Loss.</p>\n<figure><div data-block=\"table\"><table><thead><tr><th data-align=\"left\">Hạng Mục</th><th data-align=\"center\">Theo Kế Hoạch</th><th data-align=\"center\">Thực Tế Khi Mở Ở 4.185,00</th></tr></thead><tbody><tr><td data-align=\"left\">Giá vào lệnh Buy</td><td data-align=\"center\">4.205,00</td><td data-align=\"center\">4.205,00</td></tr><tr><td data-align=\"left\">Giá đóng lệnh</td><td data-align=\"center\">4.195,00</td><td data-align=\"center\">4.185,00</td></tr><tr><td data-align=\"left\">Khoảng lỗ</td><td data-align=\"center\">10,00 USD/oz</td><td data-align=\"center\">20,00 USD/oz</td></tr><tr><td data-align=\"left\">Lỗ với 0,10 lot, tương ứng 10 oz</td><td data-align=\"center\">100 USD</td><td data-align=\"center\">200 USD</td></tr><tr><td data-align=\"left\">Tỷ lệ trên tài khoản 10.000 USD</td><td data-align=\"center\">1%</td><td data-align=\"center\">2%</td></tr></tbody></table>\n</div>\n</figure>\n<p>Khoản lỗ thực tế <strong>gấp đôi kế hoạch</strong> chỉ sau một lần mở cửa, và giá khớp còn có thể bất lợi hơn 4.185,00 nếu thanh khoản mỏng. Mọi giá trong ví dụ là giả định minh họa, không phải khuyến nghị giao dịch.</p>\n<h3 id=\"lenh_cho_khi_gia_gap_qua_lenh_stop_khop_te_hon_lenh_limit_tuy_san\">Lệnh Chờ Khi Giá Gap Qua: Lệnh Stop Khớp Tệ Hơn, Lệnh Limit Tùy Sàn</h3>\n<p>Stop Loss không phải lệnh duy nhất chịu ảnh hưởng, vì mỗi loại lệnh có cách xử lý riêng khi giá mở vượt mức đã đặt:</p>\n<figure><div data-block=\"table\"><table><thead><tr><th data-align=\"left\">Lệnh Khi Giá Mở Nhảy Qua Mức Đặt</th><th data-align=\"left\">Thường Khớp Ở Đâu</th><th data-align=\"left\">Ghi Chú</th></tr></thead><tbody><tr><td data-align=\"left\">Stop Loss</td><td data-align=\"left\">Giá khả dụng sau gap</td><td data-align=\"left\">Có thể xa mức đặt</td></tr><tr><td data-align=\"left\">Buy Stop, Sell Stop</td><td data-align=\"left\">Giá khả dụng, có thể tệ hơn</td><td data-align=\"left\">Giá khớp không được bảo đảm</td></tr><tr><td data-align=\"left\">Buy Limit, Sell Limit</td><td data-align=\"left\">Bằng hoặc tốt hơn mức đặt</td><td data-align=\"left\">Việc khớp phụ thuộc điều kiện thực hiện</td></tr><tr><td data-align=\"left\">Take Profit</td><td data-align=\"left\">Có thể tốt hơn mức đặt</td><td data-align=\"left\">Tùy chính sách khớp</td></tr><tr><td data-align=\"left\">Stop Out</td><td data-align=\"left\">Giá khả dụng sau gap</td><td data-align=\"left\">Có thể làm số dư âm</td></tr></tbody></table>\n</div>\n</figure>\n<p>Trong cùng kịch bản, <strong>Sell Stop 4.190,00</strong> có thể khớp quanh <strong>4.185,00</strong>. Chênh lệch 5 USD/oz khiến lệnh 0,10 lot bất lợi hơn <strong>50 USD</strong> so với mức dự tính. Trader có thể xem <a href=\"/vi/cac-loai-lenh-trong-forex-lenh-cho\">các loại lệnh trong forex</a> trước khi đặt lệnh chờ.</p>\n<h3 id=\"margin_va_stop_out_gap_co_the_lam_tai_khoan_am\">Margin Và Stop Out: Gap Có Thể Làm Tài Khoản Âm</h3>\n<p>Xét ví dụ <strong>giả định, cố ý phóng đại</strong>: tài khoản có 1.000 USD, Buy 1 lot XAUUSD ở <strong>4.200,00</strong>, đòn bẩy 1:500 và stop out 50%. Giả sử ký quỹ giữ nguyên trong phép tính, ký quỹ là 4.200 × 100 ÷ 500 = <strong>840 USD</strong>, khiến margin level ban đầu khoảng <strong>119%</strong>. Xem thêm <a href=\"/vi/cach-tinh-margin-margin-la-gi\">cách tính margin và mức stop out</a>.</p>\n<p>Khoảng giá tới ngưỡng stop out được tính như sau:</p>\n<blockquote><p data-align=\"center\"><strong>Khoảng giá tới stop out = (Vốn − Mức stop out × Ký quỹ) ÷ (Số lot × 100)</strong></p>\n</blockquote>\n<p>Kết quả (1.000 − 50% × 840) ÷ 100 = <strong>5,80 USD/oz</strong>, tương ứng giá khoảng <strong>4.194,20</strong> nếu thị trường đi qua từng mức. Nếu giá đầu tiên thứ Hai là <strong>4.185,00</strong>, khoản lỗ là (4.200,00 − 4.185,00) × 100 = <strong>1.500 USD</strong>. Tài khoản còn <strong>âm 500 USD</strong> trước khi xét chính sách bảo vệ số dư âm.</p>\n<p><strong>Cảnh báo:</strong> Vị thế 1 lot trên tài khoản 1.000 USD là ví dụ cực đoan, không phải khuyến nghị giao dịch.</p>\n<h2 id=\"cach_han_che_rui_ro_gap_giam_khoi_luong_cuoi_tuan_theo_doi_lich_tin_doc_rule_quy\">Cách Hạn Chế Rủi Ro Gap: Giảm Khối Lượng Cuối Tuần, Theo Dõi Lịch Tin, Đọc Rule Quỹ</h2>\n<p>Trader không thể biết trước báo giá đầu tiên của sáng thứ Hai, nhưng có thể tính trước khoản lỗ nếu giá mở vượt Stop Loss bằng năm việc sau:</p>\n<ol><li><strong>Xem giờ đúng mã:</strong> Mở <em>Specification</em> để kiểm tra phiên giao dịch rồi quy đổi giờ máy chủ sang giờ Việt Nam.</li><li><strong>Rà vị thế và lệnh chờ:</strong> Khi sản phẩm đóng cửa, trader không thể sửa lệnh, còn lệnh chờ vẫn có thể kích hoạt lúc mở lại.</li><li><strong>Tính lot theo kịch bản gap:</strong> Với giá Buy 4.205,00 và mở 4.185,00, giới hạn lỗ 100 USD đòi hỏi 100 ÷ (20 × 100) = <strong>0,05 lot</strong> thay vì 0,10 lot.</li><li><strong>Kiểm tra tin đã lên lịch:</strong> <a href=\"/vi/tools/economic-calendar\">Lịch kinh tế</a> ghi giờ Nonfarm, nhưng không bao gồm sự kiện bất ngờ cuối tuần.</li><li><strong>Chừa khoảng ký quỹ:</strong> Margin level sát stop out khiến một bước nhảy nhỏ có thể buộc đóng lệnh.</li></ol>\n<h3 id=\"doc_rule_quy_truoc_khi_giu_lenh_qua_cuoi_tuan\">Đọc Rule Quỹ Trước Khi Giữ Lệnh Qua Cuối Tuần</h3>\n<p>FAQ của FTMO bản US (FTMO x OANDA) hạn chế giữ vị thế qua khoảng nghỉ thị trường dài hơn hai giờ với tài khoản thuộc diện áp dụng, trừ tài khoản Swing và giai đoạn Challenge, Verification. Trang hành vi bị cấm của quỹ còn nêu “gap trading”, gồm việc mở lệnh trong vòng hai giờ trước khi thị trường liên quan đóng cửa từ hai giờ trở lên. Gap đầu tuần cũng có thể đẩy tài khoản vượt <em>daily loss</em> lúc mở cửa. Xem thêm <a href=\"/vi/quan-ly-rui-ro-trade-quy\">quản lý rủi ro khi trade quỹ</a>.</p>\n<h2 id=\"cau_hoi_thuong_gap_ve_gap_gia\">Câu Hỏi Thường Gặp Về Gap Giá</h2>\n<div data-block=\"faq\"><details open><summary><h3 id=\"vi_sao_hai_san_co_gap_thu_hai_khac_nhau\">Vì Sao Hai Sàn Có Gap Thứ Hai Khác Nhau?</h3>\n</summary><div data-role=\"answer\"><p>Do nguồn giá và giờ mở cửa khác nhau giữa các sàn, gap cùng cuối tuần có thể khác kích thước. Giờ máy chủ cũng cắt nến D1 ở mốc khác. Trader nên đo trên đúng mã và tài khoản mình dùng.</p>\n</div>\n</details>\n<details><summary><h3 id=\"lap_gap_trong_forex_thuong_mat_bao_lau\">Lấp Gap Trong Forex Thường Mất Bao Lâu?</h3>\n</summary><div data-role=\"answer\"><p>Không có thời hạn chung. Trong mẫu 211 gap cuối tuần đã nêu, chỉ xét những gap đã lấp, khoảng 55% lấp trong giờ đầu, 67% trong bốn giờ và <strong>khoảng 90% trong 24 giờ</strong>. Các tỷ lệ này thuộc mẫu ba cặp tiền đó, không bao gồm vàng, nên trader không nên dùng chúng làm thời hạn chờ giá.</p>\n</div>\n</details>\n<details><summary><h3 id=\"co_loai_lenh_nao_tranh_duoc_khop_lech_khi_gap_khong\">Có Loại Lệnh Nào Tránh Được Khớp Lệch Khi Gap Không?</h3>\n</summary><div data-role=\"answer\"><p>Stop Loss thường không bảo đảm giá đóng. Stop Limit giới hạn giá khi vào lệnh nhưng có thể không khớp nếu giá vượt mức limit. Một số sản phẩm CFD có dừng lỗ bảo đảm, thường kèm điều kiện và phí riêng. Muốn tránh hẳn rủi ro gap cuối tuần, trader cần đóng vị thế trước khoảng nghỉ.</p>\n</div>\n</details>\n<details><summary><h3 id=\"gap_gia_khac_fvg_khoang_trong_gia_tri_hop_ly_the_nao\">Gap Giá Khác FVG (Khoảng Trống Giá Trị Hợp Lý) Thế Nào?</h3>\n</summary><div data-role=\"answer\"><p>FVG thường chỉ vùng giữa râu nến thứ nhất và thứ ba trong chuỗi ba nến có nến giữa di chuyển mạnh. Giá vẫn có thể đã giao dịch qua vùng đó. Gap giá trong bài là đoạn không có giao dịch giữa hai phiên.</p>\n</div>\n</details>\n</div>\n<h2 id=\"ket_luan\">Kết Luận</h2>\n<p>Hiểu <strong>gap giá là gì</strong> giúp trader tính khoản lỗ khi giá mở vượt Stop Loss, vì vậy trước cuối tuần nên:</p>\n<ul><li>Kiểm tra <em>Specification</em> sau mỗi lần Mỹ đổi giờ, như mốc <strong>02/11/2026</strong>.</li><li>Tính khoản lỗ theo giá mở bất lợi.</li><li>Không xem <strong>lấp gap</strong> là quy luật.</li><li>Đọc rule quỹ và chính sách số dư âm.</li></ul>\n<p>Trader có thể so sánh spread, commission và <a href=\"/vi/broker\">mức hoàn phí forex theo lot của từng sàn</a>, nhưng khoản hoàn không bù lỗ do gap. BackComTrader là đối tác giới thiệu (IB) của các sàn, và phần hoàn phí được trích từ hoa hồng sàn trả cho BackComTrader. Xem <a href=\"/vi/risk-disclaimer\">điều khoản và cảnh báo rủi ro</a>.</p>\n<blockquote><p><strong>Disclaimer:</strong> Nội dung được BackComTrader tổng hợp để tham khảo, không phải lời khuyên đầu tư hay khuyến nghị giao dịch. Giá XAUUSD, đòn bẩy và mức stop out trong ví dụ là giả định. Giờ mở cửa và điều kiện khớp lệnh phụ thuộc sản phẩm, sàn và thời điểm. Giao dịch forex, CFD có đòn bẩy có thể khiến trader mất toàn bộ vốn, thậm chí nhiều hơn nếu không được bảo vệ số dư âm.</p>\n</blockquote>\n<aside data-block=\"top-brokers\" aria-label=\"Top sàn Forex uy tín 2026\"><p data-role=\"badge\">★ Đề xuất</p>\n<p data-role=\"title\">Top sàn Forex uy tín 2026</p>\n<ul><li><a href=\"https://go.backcom.io/exness\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/01/exness.webp\" alt=\"Exness\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Exness</strong><span data-role=\"rating\">4.9</span><span data-role=\"label\">100% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://go.backcom.io/xm\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/12/xm.webp\" alt=\"XM\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>XM</strong><span data-role=\"rating\">4.8</span><span data-role=\"label\">90% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://go.backcom.io/hfm\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/05/hfm.webp\" alt=\"HFM\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>HFM</strong><span data-role=\"rating\">4.7</span><span data-role=\"label\">100% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://go.backcom.io/vantage\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/03/idQAXq_VIl_logos.webp\" alt=\"Vantage\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Vantage</strong><span data-role=\"rating\">4.6</span><span data-role=\"label\">100% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://ic.com/?camp=95095\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/08/ICMarkets.webp\" alt=\"IC Markets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>IC Markets</strong><span data-role=\"rating\">4.6</span><span data-role=\"label\">Hoàn phí $4 / lot</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://vtm.pro/la5-com/vi/0kpZyuRX\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/04/vtmarkets.webp\" alt=\"VTMarkets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>VTMarkets</strong><span data-role=\"rating\">4.5</span><span data-role=\"label\">100% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://go.backcom.io/ecmarkets\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/04/ec-markets.webp\" alt=\"ECMarkets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>ECMarkets</strong><span data-role=\"rating\">4.4</span><span data-role=\"label\">100% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://ultgo.com/la-com/ENGLISH/BX0KiiF3\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/12/ultima.webp\" alt=\"Ultima\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Ultima</strong><span data-role=\"rating\">4.4</span><span data-role=\"label\">100% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li></ul>\n</aside>",
+ "faq": [
+  {
+   "q": "Vì Sao Hai Sàn Có Gap Thứ Hai Khác Nhau?",
+   "a": "Do nguồn giá và giờ mở cửa khác nhau giữa các sàn, gap cùng cuối tuần có thể khác kích thước. Giờ máy chủ cũng cắt nến D1 ở mốc khác. Trader nên đo trên đúng mã và tài khoản mình dùng."
+  },
+  {
+   "q": "Lấp Gap Trong Forex Thường Mất Bao Lâu?",
+   "a": "Không có thời hạn chung. Trong mẫu 211 gap cuối tuần đã nêu, chỉ xét những gap đã lấp, khoảng 55% lấp trong giờ đầu, 67% trong bốn giờ và khoảng 90% trong 24 giờ. Các tỷ lệ này thuộc mẫu ba cặp tiền đó, không bao gồm vàng, nên trader không nên dùng chúng làm thời hạn chờ giá."
+  },
+  {
+   "q": "Có Loại Lệnh Nào Tránh Được Khớp Lệch Khi Gap Không?",
+   "a": "Stop Loss thường không bảo đảm giá đóng. Stop Limit giới hạn giá khi vào lệnh nhưng có thể không khớp nếu giá vượt mức limit. Một số sản phẩm CFD có dừng lỗ bảo đảm, thường kèm điều kiện và phí riêng. Muốn tránh hẳn rủi ro gap cuối tuần, trader cần đóng vị thế trước khoảng nghỉ."
+  },
+  {
+   "q": "Gap Giá Khác FVG (Khoảng Trống Giá Trị Hợp Lý) Thế Nào?",
+   "a": "FVG thường chỉ vùng giữa râu nến thứ nhất và thứ ba trong chuỗi ba nến có nến giữa di chuyển mạnh. Giá vẫn có thể đã giao dịch qua vùng đó. Gap giá trong bài là đoạn không có giao dịch giữa hai phiên."
+  }
+ ],
+ "related": [
+  "open-interest-la-gi-cach-doc-futures-crypto",
+  "ichimoku-la-gi-cach-doc-ichimoku",
+  "cach-ve-trendline-duong-xu-huong"
+ ],
+ "alternates": {
+  "vi": "/vi/gap-gia-la-gi-gap-dau-tuan",
+  "en": "/en/price-gap-forex-weekend-gap"
+ },
+ "blocks": [
+  "faq",
+  "table",
+  "top-brokers"
+ ],
+ "source": "https://backcom.io/vi/gap-gia-la-gi-gap-dau-tuan",
+ "listReadingMinutes": 14,
+ "images": [
+  "/assets/img/posts/uploads/2026/10/gap-gia-la-gi-gap-tang-gap-giam-1024x576.webp",
+  "/assets/img/posts/uploads/2026/10/gio-mo-cua-thu-hai-gap-dau-tuan-1024x576.webp",
+  "/assets/img/posts/uploads/2026/10/cac-loai-gap-lap-gap-1024x576.webp",
+  "/assets/img/posts/uploads/2026/10/gap-gia-khop-stop-loss-xauusd-1024x576.webp",
+  "/assets/img/posts/uploads/2026/01/exness.webp",
+  "/assets/img/posts/uploads/2025/12/xm.webp",
+  "/assets/img/posts/uploads/2025/05/hfm.webp",
+  "/assets/img/posts/uploads/2026/03/idQAXq_VIl_logos.webp",
+  "/assets/img/posts/uploads/2026/08/ICMarkets.webp",
+  "/assets/img/posts/uploads/2026/04/vtmarkets.webp",
+  "/assets/img/posts/uploads/2026/04/ec-markets.webp",
+  "/assets/img/posts/uploads/2025/12/ultima.webp"
+ ],
+ "rating": {
+  "score": 0,
+  "count": 0
+ }
+}

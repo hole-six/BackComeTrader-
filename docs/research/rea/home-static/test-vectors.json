@@ -1,0 +1,1681 @@
+{
+ "generated": "2026-12-01",
+ "area": "home-static",
+ "note": "observed=true: read back from backcom.io by devtools/rea-home-static-drive.cjs flows (docs/research/rea/home-static/flows/*.steps.json). observed=false: computed with exact ports of the minified source (devtools/rea-home-static-ledger.cjs).",
+ "vectors": [
+  {
+   "id": "TV-CALC-VI-01",
+   "feature": "home.rebateCalc.forex",
+   "locale": "vi",
+   "observed": true,
+   "inputs": {
+    "broker": "Exness",
+    "lots": 50
+   },
+   "expected": {
+    "monthText": "$398",
+    "yearText": "$4.776",
+    "rawMonth": 398,
+    "badge": "$7.96/lot",
+    "label": "Số lot giao dịch / tháng → 50 lot",
+    "estimate": "Ước tính theo mức hoàn $7.96/lot. Số thực tế tùy cặp tiền và loại tài khoản.",
+    "ctaText": "Nhận ~$398/tháng với Exness",
+    "ctaHref": "https://go.backcom.io/exness?utm_source=web-vi&utm_medium=home_calc&utm_campaign=broker-exness",
+    "dataTrackLots": "50",
+    "rangeFill": "9.819639278557114%",
+    "payDuration": "0.77s",
+    "lineTier": 90
+   }
+  },
+  {
+   "id": "TV-CALC-VI-02",
+   "feature": "home.rebateCalc.forex",
+   "locale": "vi",
+   "observed": true,
+   "inputs": {
+    "broker": "Exness",
+    "lots": 1
+   },
+   "expected": {
+    "monthText": "$8",
+    "yearText": "$96",
+    "rawMonth": 7.96,
+    "badge": "$7.96/lot",
+    "label": "Số lot giao dịch / tháng → 1 lot",
+    "estimate": "Ước tính theo mức hoàn $7.96/lot. Số thực tế tùy cặp tiền và loại tài khoản.",
+    "ctaText": "Nhận ~$8/tháng với Exness",
+    "ctaHref": "https://go.backcom.io/exness?utm_source=web-vi&utm_medium=home_calc&utm_campaign=broker-exness",
+    "dataTrackLots": "1",
+    "rangeFill": "0%",
+    "payDuration": "1.30s",
+    "lineTier": 90
+   }
+  },
+  {
+   "id": "TV-CALC-VI-03",
+   "feature": "home.rebateCalc.forex",
+   "locale": "vi",
+   "observed": true,
+   "inputs": {
+    "broker": "Exness",
+    "lots": 2
+   },
+   "expected": {
+    "monthText": "$16",
+    "yearText": "$191",
+    "rawMonth": 15.92,
+    "badge": "$7.96/lot",
+    "label": "Số lot giao dịch / tháng → 2 lot",
+    "estimate": "Ước tính theo mức hoàn $7.96/lot. Số thực tế tùy cặp tiền và loại tài khoản.",
+    "ctaText": "Nhận ~$16/tháng với Exness",
+    "ctaHref": "https://go.backcom.io/exness?utm_source=web-vi&utm_medium=home_calc&utm_campaign=broker-exness",
+    "dataTrackLots": "2",
+    "rangeFill": "0.2004008016032064%",
+    "payDuration": "1.21s",
+    "lineTier": 90
+   }
+  },
+  {
+   "id": "TV-CALC-VI-04",
+   "feature": "home.rebateCalc.forex",
+   "locale": "vi",
+   "observed": true,
+   "inputs": {
+    "broker": "Exness",
+    "lots": 500
+   },
+   "expected": {
+    "monthText": "$3.980",
+    "yearText": "$47.760",
+    "rawMonth": 3980,
+    "badge": "$7.96/lot",
+    "label": "Số lot giao dịch / tháng → 500 lot",
+    "estimate": "Ước tính theo mức hoàn $7.96/lot. Số thực tế tùy cặp tiền và loại tài khoản.",
+    "ctaText": "Nhận ~$3.980/tháng với Exness",
+    "ctaHref": "https://go.backcom.io/exness?utm_source=web-vi&utm_medium=home_calc&utm_campaign=broker-exness",
+    "dataTrackLots": "500",
+    "rangeFill": "100%",
+    "payDuration": "0.50s",
+    "lineTier": 230
+   }
+  },
+  {
+   "id": "TV-CALC-VI-05",
+   "feature": "home.rebateCalc.forex",
+   "locale": "vi",
+   "observed": true,
+   "inputs": {
+    "broker": "Exness",
+    "lots": 450
+   },
+   "expected": {
+    "monthText": "$3.582",
+    "yearText": "$42.984",
+    "rawMonth": 3582,
+    "badge": "$7.96/lot",
+    "label": "Số lot giao dịch / tháng → 450 lot",
+    "estimate": "Ước tính theo mức hoàn $7.96/lot. Số thực tế tùy cặp tiền và loại tài khoản.",
+    "ctaText": "Nhận ~$3.582/tháng với Exness",
+    "ctaHref": "https://go.backcom.io/exness?utm_source=web-vi&utm_medium=home_calc&utm_campaign=broker-exness",
+    "dataTrackLots": "450",
+    "rangeFill": "89.97995991983969%",
+    "payDuration": "0.50s",
+    "lineTier": 230
+   }
+  },
+  {
+   "id": "TV-CALC-VI-06",
+   "feature": "home.rebateCalc.forex",
+   "locale": "vi",
+   "observed": true,
+   "inputs": {
+    "broker": "XM",
+    "lots": 450
+   },
+   "expected": {
+    "monthText": "$8.100",
+    "yearText": "$97.200",
+    "rawMonth": 8100,
+    "badge": "$18/lot",
+    "label": "Số lot giao dịch / tháng → 450 lot",
+    "estimate": "Ước tính theo mức hoàn $18/lot. Số thực tế tùy cặp tiền và loại tài khoản.",
+    "ctaText": "Nhận ~$8.100/tháng với XM",
+    "ctaHref": "https://go.backcom.io/xm?utm_source=web-vi&utm_medium=home_calc&utm_campaign=broker-xm",
+    "dataTrackLots": "450",
+    "rangeFill": "89.97995991983969%",
+    "payDuration": "0.50s",
+    "lineTier": 230
+   }
+  },
+  {
+   "id": "TV-CALC-VI-07",
+   "feature": "home.rebateCalc.forex",
+   "locale": "vi",
+   "observed": true,
+   "inputs": {
+    "broker": "IC Markets",
+    "lots": 450
+   },
+   "expected": {
+    "monthText": "$1.800",
+    "yearText": "$21.600",
+    "rawMonth": 1800,
+    "badge": "$4/lot",
+    "label": "Số lot giao dịch / tháng → 450 lot",
+    "estimate": "Ước tính theo mức hoàn $4/lot. Số thực tế tùy cặp tiền và loại tài khoản.",
+    "ctaText": "Nhận ~$1.800/tháng với IC Markets",
+    "ctaHref": "https://go.backcom.io/icmarkets?utm_source=web-vi&utm_medium=home_calc&utm_campaign=broker-icmarkets",
+    "dataTrackLots": "450",
+    "rangeFill": "89.97995991983969%",
+    "payDuration": "0.56s",
+    "lineTier": 230
+   }
+  },
+  {
+   "id": "TV-CALC-VI-08",
+   "feature": "home.rebateCalc.forex",
+   "locale": "vi",
+   "observed": false,
+   "inputs": {
+    "broker": "VTMarkets",
+    "lots": 123
+   },
+   "expected": {
+    "monthText": "$1.574",
+    "yearText": "$18.893",
+    "rawMonth": 1574.4,
+    "badge": "$12.8/lot",
+    "label": "Số lot giao dịch / tháng → 123 lot",
+    "estimate": "Ước tính theo mức hoàn $12.8/lot. Số thực tế tùy cặp tiền và loại tài khoản.",
+    "ctaText": "Nhận ~$1.574/tháng với VTMarkets",
+    "ctaHref": "https://go.backcom.io/vtmarkets?utm_source=web-vi&utm_medium=home_calc&utm_campaign=broker-vtmarkets",
+    "dataTrackLots": "123",
+    "rangeFill": "24.448897795591183%",
+    "payDuration": "0.58s",
+    "lineTier": 130
+   }
+  },
+  {
+   "id": "TV-CALC-VI-09",
+   "feature": "home.rebateCalc.forex",
+   "locale": "vi",
+   "observed": false,
+   "inputs": {
+    "broker": "Ultima",
+    "lots": 37
+   },
+   "expected": {
+    "monthText": "$829",
+    "yearText": "$9.946",
+    "rawMonth": 828.8,
+    "badge": "$22.4/lot",
+    "label": "Số lot giao dịch / tháng → 37 lot",
+    "estimate": "Ước tính theo mức hoàn $22.4/lot. Số thực tế tùy cặp tiền và loại tài khoản.",
+    "ctaText": "Nhận ~$829/tháng với Ultima",
+    "ctaHref": "https://go.backcom.io/ultima?utm_source=web-vi&utm_medium=home_calc&utm_campaign=broker-ultima",
+    "dataTrackLots": "37",
+    "rangeFill": "7.214428857715431%",
+    "payDuration": "0.67s",
+    "lineTier": 90
+   }
+  },
+  {
+   "id": "TV-CALC-EN-10",
+   "feature": "home.rebateCalc.forex",
+   "locale": "en",
+   "observed": false,
+   "inputs": {
+    "broker": "TMGM",
+    "lots": 250
+   },
+   "expected": {
+    "monthText": "$4,600",
+    "yearText": "$55,200",
+    "rawMonth": 4600,
+    "badge": "$18.4/lot",
+    "label": "Lots traded / month → 250 lots",
+    "estimate": "Estimate at $18.4/lot. Actual amount depends on symbol and account type.",
+    "ctaText": "Get ~$4,600/month with TMGM",
+    "ctaHref": "https://go.backcom.io/tmgm-standard?utm_source=web-en&utm_medium=home_calc&utm_campaign=broker-tmgm",
+    "dataTrackLots": "250",
+    "rangeFill": "49.899799599198396%",
+    "payDuration": "0.50s",
+    "lineTier": 175
+   }
+  },
+  {
+   "id": "TV-CALC-EN-01",
+   "feature": "home.rebateCalc.crypto",
+   "locale": "en",
+   "observed": true,
+   "inputs": {
+    "broker": "OKX",
+    "sliderM": 61
+   },
+   "expected": {
+    "volume": 1000000,
+    "volumeText": "$1M",
+    "ariaValuetext": "$1M",
+    "monthText": "$250",
+    "yearText": "$3,000",
+    "rawMonth": 250,
+    "badge": "50% of fees",
+    "estimate": "Estimate: 0.05% trading fee × 50% rebate. Actual fees vary by exchange and order type.",
+    "ctaText": "Get ~$250/month with OKX",
+    "ctaHref": "https://go.backcom.io/okx?utm_source=web-en&utm_medium=home_calc&utm_campaign=broker-okx",
+    "dataTrackLots": "vol:1000000",
+    "rangeFill": "61%",
+    "payDuration": "0.83s",
+    "lineTier": 230
+   }
+  },
+  {
+   "id": "TV-CALC-EN-02",
+   "feature": "home.rebateCalc.crypto",
+   "locale": "en",
+   "observed": true,
+   "inputs": {
+    "broker": "OKX",
+    "sliderM": 0
+   },
+   "expected": {
+    "volume": 10000,
+    "volumeText": "$10K",
+    "ariaValuetext": "$10K",
+    "monthText": "$3",
+    "yearText": "$30",
+    "rawMonth": 2.5,
+    "badge": "50% of fees",
+    "estimate": "Estimate: 0.05% trading fee × 50% rebate. Actual fees vary by exchange and order type.",
+    "ctaText": "Get ~$3/month with OKX",
+    "ctaHref": "https://go.backcom.io/okx?utm_source=web-en&utm_medium=home_calc&utm_campaign=broker-okx",
+    "dataTrackLots": "vol:10000",
+    "rangeFill": "0%",
+    "payDuration": "1.43s",
+    "lineTier": 90
+   }
+  },
+  {
+   "id": "TV-CALC-EN-03",
+   "feature": "home.rebateCalc.crypto",
+   "locale": "en",
+   "observed": true,
+   "inputs": {
+    "broker": "OKX",
+    "sliderM": 1
+   },
+   "expected": {
+    "volume": 11000,
+    "volumeText": "$11K",
+    "ariaValuetext": "$11K",
+    "monthText": "$3",
+    "yearText": "$33",
+    "rawMonth": 2.75,
+    "badge": "50% of fees",
+    "estimate": "Estimate: 0.05% trading fee × 50% rebate. Actual fees vary by exchange and order type.",
+    "ctaText": "Get ~$3/month with OKX",
+    "ctaHref": "https://go.backcom.io/okx?utm_source=web-en&utm_medium=home_calc&utm_campaign=broker-okx",
+    "dataTrackLots": "vol:11000",
+    "rangeFill": "1%",
+    "payDuration": "1.42s",
+    "lineTier": 90
+   }
+  },
+  {
+   "id": "TV-CALC-EN-04",
+   "feature": "home.rebateCalc.crypto",
+   "locale": "en",
+   "observed": true,
+   "inputs": {
+    "broker": "OKX",
+    "sliderM": 51
+   },
+   "expected": {
+    "volume": 480000,
+    "volumeText": "$480K",
+    "ariaValuetext": "$480K",
+    "monthText": "$120",
+    "yearText": "$1,440",
+    "rawMonth": 120,
+    "badge": "50% of fees",
+    "estimate": "Estimate: 0.05% trading fee × 50% rebate. Actual fees vary by exchange and order type.",
+    "ctaText": "Get ~$120/month with OKX",
+    "ctaHref": "https://go.backcom.io/okx?utm_source=web-en&utm_medium=home_calc&utm_campaign=broker-okx",
+    "dataTrackLots": "vol:480000",
+    "rangeFill": "51%",
+    "payDuration": "0.93s",
+    "lineTier": 175
+   }
+  },
+  {
+   "id": "TV-CALC-EN-05",
+   "feature": "home.rebateCalc.crypto",
+   "locale": "en",
+   "observed": true,
+   "inputs": {
+    "broker": "OKX",
+    "sliderM": 100
+   },
+   "expected": {
+    "volume": 20000000,
+    "volumeText": "$20M",
+    "ariaValuetext": "$20M",
+    "monthText": "$5,000",
+    "yearText": "$60,000",
+    "rawMonth": 5000,
+    "badge": "50% of fees",
+    "estimate": "Estimate: 0.05% trading fee × 50% rebate. Actual fees vary by exchange and order type.",
+    "ctaText": "Get ~$5,000/month with OKX",
+    "ctaHref": "https://go.backcom.io/okx?utm_source=web-en&utm_medium=home_calc&utm_campaign=broker-okx",
+    "dataTrackLots": "vol:20000000",
+    "rangeFill": "100%",
+    "payDuration": "0.50s",
+    "lineTier": 230
+   }
+  },
+  {
+   "id": "TV-CALC-EN-06",
+   "feature": "home.rebateCalc.crypto",
+   "locale": "en",
+   "observed": true,
+   "inputs": {
+    "broker": "Binance",
+    "sliderM": 100
+   },
+   "expected": {
+    "volume": 20000000,
+    "volumeText": "$20M",
+    "ariaValuetext": "$20M",
+    "monthText": "$3,000",
+    "yearText": "$36,000",
+    "rawMonth": 3000,
+    "badge": "30% of fees",
+    "estimate": "Estimate: 0.05% trading fee × 30% rebate. Actual fees vary by exchange and order type.",
+    "ctaText": "Get ~$3,000/month with Binance",
+    "ctaHref": "https://go.backcom.io/binance?utm_source=web-en&utm_medium=home_calc&utm_campaign=broker-binance",
+    "dataTrackLots": "vol:20000000",
+    "rangeFill": "100%",
+    "payDuration": "0.50s",
+    "lineTier": 230
+   }
+  },
+  {
+   "id": "TV-CALC-EN-07",
+   "feature": "home.rebateCalc.crypto",
+   "locale": "en",
+   "observed": true,
+   "inputs": {
+    "broker": "Gate.io",
+    "sliderM": 100
+   },
+   "expected": {
+    "volume": 20000000,
+    "volumeText": "$20M",
+    "ariaValuetext": "$20M",
+    "monthText": "$6,000",
+    "yearText": "$72,000",
+    "rawMonth": 6000,
+    "badge": "60% of fees",
+    "estimate": "Estimate: 0.05% trading fee × 60% rebate. Actual fees vary by exchange and order type.",
+    "ctaText": "Get ~$6,000/month with Gate.io",
+    "ctaHref": "https://go.backcom.io/gate?utm_source=web-en&utm_medium=home_calc&utm_campaign=broker-gate-io",
+    "dataTrackLots": "vol:20000000",
+    "rangeFill": "100%",
+    "payDuration": "0.50s",
+    "lineTier": 230
+   }
+  },
+  {
+   "id": "TV-CALC-EN-08",
+   "feature": "home.rebateCalc.crypto",
+   "locale": "en",
+   "observed": true,
+   "inputs": {
+    "broker": "Gate.io",
+    "sliderM": 0
+   },
+   "expected": {
+    "volume": 10000,
+    "volumeText": "$10K",
+    "ariaValuetext": "$10K",
+    "monthText": "$3",
+    "yearText": "$36",
+    "rawMonth": 3,
+    "badge": "60% of fees",
+    "estimate": "Estimate: 0.05% trading fee × 60% rebate. Actual fees vary by exchange and order type.",
+    "ctaText": "Get ~$3/month with Gate.io",
+    "ctaHref": "https://go.backcom.io/gate?utm_source=web-en&utm_medium=home_calc&utm_campaign=broker-gate-io",
+    "dataTrackLots": "vol:10000",
+    "rangeFill": "0%",
+    "payDuration": "1.41s",
+    "lineTier": 90
+   }
+  },
+  {
+   "id": "TV-CALC-EN-09",
+   "feature": "home.rebateCalc.crypto",
+   "locale": "en",
+   "observed": false,
+   "inputs": {
+    "broker": "Bitunix",
+    "sliderM": 75
+   },
+   "expected": {
+    "volume": 3000000,
+    "volumeText": "$3M",
+    "ariaValuetext": "$3M",
+    "monthText": "$900",
+    "yearText": "$10,800",
+    "rawMonth": 900,
+    "badge": "60% of fees",
+    "estimate": "Estimate: 0.05% trading fee × 60% rebate. Actual fees vary by exchange and order type.",
+    "ctaText": "Get ~$900/month with Bitunix",
+    "ctaHref": "https://go.backcom.io/bitunix?utm_source=web-en&utm_medium=home_calc&utm_campaign=broker-bitunix",
+    "dataTrackLots": "vol:3000000",
+    "rangeFill": "75%",
+    "payDuration": "0.65s",
+    "lineTier": 230
+   }
+  },
+  {
+   "id": "TV-CALC-DEFAULTS",
+   "feature": "home.rebateCalc.defaults",
+   "observed": true,
+   "inputs": {},
+   "expected": {
+    "vi": {
+     "mode": "forex",
+     "brokerIndex": 0,
+     "broker": "Exness",
+     "lots": 50,
+     "sliderMin": 1,
+     "sliderMax": 500,
+     "step": 1,
+     "chips": [
+      "Exness",
+      "XM",
+      "Vantage",
+      "HFM",
+      "ECMarkets",
+      "IC Markets",
+      "VTMarkets",
+      "Ultima",
+      "Tickmill",
+      "TMGM"
+     ]
+    },
+    "en": {
+     "mode": "crypto",
+     "brokerIndex": 0,
+     "broker": "OKX",
+     "sliderM": 61,
+     "sliderMin": 0,
+     "sliderMax": 100,
+     "step": 1,
+     "volume": 1000000,
+     "chips": [
+      "OKX",
+      "Bybit",
+      "BingX",
+      "Binance",
+      "Bitget",
+      "MEXC",
+      "Gate.io",
+      "Kucoin",
+      "Bitunix"
+     ]
+    },
+    "keyboard": {
+     "Home": "min",
+     "End": "max",
+     "ArrowRight": "+1 step",
+     "PageUp": "+10% of range (EN 1 -> 51 after five presses, observed)",
+     "PageDown": "-10% of range (VI 500 -> 450, observed)"
+    }
+   }
+  },
+  {
+   "id": "TV-CALC-VOLUME-TABLE",
+   "feature": "home.rebateCalc.cryptoVolume",
+   "observed": false,
+   "inputs": {
+    "M": [
+     0,
+     1,
+     10,
+     25,
+     50,
+     51,
+     61,
+     75,
+     90,
+     99,
+     100
+    ]
+   },
+   "expected": {
+    "0": {
+     "volume": 10000,
+     "text": "$10K"
+    },
+    "1": {
+     "volume": 11000,
+     "text": "$11K"
+    },
+    "10": {
+     "volume": 21000,
+     "text": "$21K"
+    },
+    "25": {
+     "volume": 67000,
+     "text": "$67K"
+    },
+    "50": {
+     "volume": 450000,
+     "text": "$450K"
+    },
+    "51": {
+     "volume": 480000,
+     "text": "$480K"
+    },
+    "61": {
+     "volume": 1000000,
+     "text": "$1M"
+    },
+    "75": {
+     "volume": 3000000,
+     "text": "$3M"
+    },
+    "90": {
+     "volume": 9400000,
+     "text": "$9.4M"
+    },
+    "99": {
+     "volume": 19000000,
+     "text": "$19M"
+    },
+    "100": {
+     "volume": 20000000,
+     "text": "$20M"
+    }
+   }
+  },
+  {
+   "id": "TV-CMP-VI-0",
+   "feature": "home.compareRows",
+   "locale": "vi",
+   "observed": true,
+   "inputs": {
+    "tierIndex": 0,
+    "lots": 10
+   },
+   "expected": {
+    "caption": "Trader cá nhân · 10 lot/tháng",
+    "backcomMonth": "$80/tháng",
+    "backcomYear": "≈ $955 mỗi năm",
+    "kolMonth": "$0",
+    "kolMiss": "Bỏ lỡ ≈ $80 mỗi tháng",
+    "estimate": "Ước tính · Exness $7.96/lot",
+    "ariaChecked": [
+     "true",
+     "false",
+     "false"
+    ]
+   }
+  },
+  {
+   "id": "TV-CMP-VI-1",
+   "feature": "home.compareRows",
+   "locale": "vi",
+   "observed": false,
+   "inputs": {
+    "tierIndex": 1,
+    "lots": 50
+   },
+   "expected": {
+    "caption": "Trader tích cực · 50 lot/tháng",
+    "backcomMonth": "$398/tháng",
+    "backcomYear": "≈ $4.776 mỗi năm",
+    "kolMonth": "$0",
+    "kolMiss": "Bỏ lỡ ≈ $398 mỗi tháng",
+    "estimate": "Ước tính · Exness $7.96/lot",
+    "ariaChecked": [
+     "false",
+     "true",
+     "false"
+    ]
+   }
+  },
+  {
+   "id": "TV-CMP-VI-2",
+   "feature": "home.compareRows",
+   "locale": "vi",
+   "observed": true,
+   "inputs": {
+    "tierIndex": 2,
+    "lots": 200
+   },
+   "expected": {
+    "caption": "Trader chuyên nghiệp · 200 lot/tháng",
+    "backcomMonth": "$1.592/tháng",
+    "backcomYear": "≈ $19.104 mỗi năm",
+    "kolMonth": "$0",
+    "kolMiss": "Bỏ lỡ ≈ $1.592 mỗi tháng",
+    "estimate": "Ước tính · Exness $7.96/lot",
+    "ariaChecked": [
+     "false",
+     "false",
+     "true"
+    ]
+   }
+  },
+  {
+   "id": "TV-CMP-EN-0",
+   "feature": "home.compareRows",
+   "locale": "en",
+   "observed": true,
+   "inputs": {
+    "tierIndex": 0,
+    "lots": 10
+   },
+   "expected": {
+    "caption": "Casual trader · 10 lot/mo",
+    "backcomMonth": "$80/mo",
+    "backcomYear": "≈ $955 per year",
+    "kolMonth": "$0",
+    "kolMiss": "Missing out on ≈ $80 a month",
+    "estimate": "Estimate · Exness $7.96/lot",
+    "ariaChecked": [
+     "true",
+     "false",
+     "false"
+    ]
+   }
+  },
+  {
+   "id": "TV-CMP-EN-1",
+   "feature": "home.compareRows",
+   "locale": "en",
+   "observed": true,
+   "inputs": {
+    "tierIndex": 1,
+    "lots": 50
+   },
+   "expected": {
+    "caption": "Active trader · 50 lot/mo",
+    "backcomMonth": "$398/mo",
+    "backcomYear": "≈ $4,776 per year",
+    "kolMonth": "$0",
+    "kolMiss": "Missing out on ≈ $398 a month",
+    "estimate": "Estimate · Exness $7.96/lot",
+    "ariaChecked": [
+     "false",
+     "true",
+     "false"
+    ]
+   }
+  },
+  {
+   "id": "TV-CMP-EN-2",
+   "feature": "home.compareRows",
+   "locale": "en",
+   "observed": true,
+   "inputs": {
+    "tierIndex": 2,
+    "lots": 200
+   },
+   "expected": {
+    "caption": "Pro trader · 200 lot/mo",
+    "backcomMonth": "$1,592/mo",
+    "backcomYear": "≈ $19,104 per year",
+    "kolMonth": "$0",
+    "kolMiss": "Missing out on ≈ $1,592 a month",
+    "estimate": "Estimate · Exness $7.96/lot",
+    "ariaChecked": [
+     "false",
+     "false",
+     "true"
+    ]
+   }
+  },
+  {
+   "id": "TV-CMP-KEYS",
+   "feature": "home.compareRows.keyboard",
+   "observed": true,
+   "inputs": {
+    "start": 2,
+    "key": "ArrowRight"
+   },
+   "expected": {
+    "index": 0,
+    "note": "ArrowRight/ArrowDown +1, ArrowLeft/ArrowUp -1, modulo 3; focus moves; roving tabindex 0/-1"
+   }
+  },
+  {
+   "id": "TV-CF-01",
+   "feature": "consultForm.validate",
+   "observed": true,
+   "inputs": {
+    "name": "",
+    "email": "",
+    "phone": "",
+    "telegram": "",
+    "exchange": ""
+   },
+   "expected": {
+    "errors": {
+     "name": "required",
+     "email": "required",
+     "phone": "required"
+    },
+    "messagesVi": {
+     "name": "Vui lòng điền ô này.",
+     "email": "Vui lòng điền ô này.",
+     "phone": "Vui lòng điền ô này."
+    },
+    "messagesEn": {
+     "name": "Please fill in this field.",
+     "email": "Please fill in this field.",
+     "phone": "Please fill in this field."
+    },
+    "submits": false,
+    "focus": "name"
+   }
+  },
+  {
+   "id": "TV-CF-02",
+   "feature": "consultForm.validate",
+   "observed": true,
+   "inputs": {
+    "name": "visit www.example.com",
+    "email": "abc@def",
+    "phone": "12345",
+    "telegram": "https://t.me/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "exchange": ""
+   },
+   "expected": {
+    "errors": {
+     "name": "name",
+     "email": "email",
+     "phone": "phone",
+     "telegram": "telegram"
+    },
+    "messagesVi": {
+     "name": "Tên dài 1–80 ký tự, không chứa đường link.",
+     "email": "Email chưa đúng định dạng.",
+     "phone": "Số điện thoại cần 6–15 chữ số.",
+     "telegram": "Telegram chưa đúng (tối đa 64 ký tự, không chứa đường link)."
+    },
+    "messagesEn": {
+     "name": "Use 1–80 characters, without links.",
+     "email": "Please enter a valid email address.",
+     "phone": "Phone numbers need 6–15 digits.",
+     "telegram": "Please enter a valid Telegram username (up to 64 characters, no links)."
+    },
+    "submits": false,
+    "focus": "name"
+   }
+  },
+  {
+   "id": "TV-CF-03",
+   "feature": "consultForm.validate",
+   "observed": true,
+   "inputs": {
+    "name": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+    "email": "x@y.co",
+    "phone": "09a1234567",
+    "telegram": "https://t.me/someuser",
+    "exchange": ""
+   },
+   "expected": {
+    "errors": {
+     "name": "name",
+     "phone": "phone"
+    },
+    "messagesVi": {
+     "name": "Tên dài 1–80 ký tự, không chứa đường link.",
+     "phone": "Số điện thoại cần 6–15 chữ số."
+    },
+    "messagesEn": {
+     "name": "Use 1–80 characters, without links.",
+     "phone": "Phone numbers need 6–15 digits."
+    },
+    "submits": false,
+    "focus": "name"
+   }
+  },
+  {
+   "id": "TV-CF-04",
+   "feature": "consultForm.validate",
+   "observed": false,
+   "inputs": {
+    "name": "see <b>",
+    "email": "x@y.co",
+    "phone": "+84 1234 5678 901234",
+    "telegram": "",
+    "exchange": ""
+   },
+   "expected": {
+    "errors": {
+     "name": "name",
+     "phone": "phone"
+    },
+    "messagesVi": {
+     "name": "Tên dài 1–80 ký tự, không chứa đường link.",
+     "phone": "Số điện thoại cần 6–15 chữ số."
+    },
+    "messagesEn": {
+     "name": "Use 1–80 characters, without links.",
+     "phone": "Phone numbers need 6–15 digits."
+    },
+    "submits": false,
+    "focus": "name"
+   }
+  },
+  {
+   "id": "TV-CF-05",
+   "feature": "consultForm.validate",
+   "observed": true,
+   "inputs": {
+    "name": "Nguyen Van A",
+    "email": "x@y.co",
+    "phone": "+84 1234 5678 90123",
+    "telegram": "https://t.me/someuser",
+    "exchange": ""
+   },
+   "expected": {
+    "errors": {},
+    "messagesVi": {},
+    "messagesEn": {},
+    "submits": true,
+    "focus": null
+   }
+  },
+  {
+   "id": "TV-CF-06",
+   "feature": "consultForm.validate",
+   "observed": false,
+   "inputs": {
+    "name": "Ann",
+    "email": "a@b.c",
+    "phone": "123456",
+    "telegram": "@user",
+    "exchange": "XM"
+   },
+   "expected": {
+    "errors": {
+     "email": "email"
+    },
+    "messagesVi": {
+     "email": "Email chưa đúng định dạng."
+    },
+    "messagesEn": {
+     "email": "Please enter a valid email address."
+    },
+    "submits": false,
+    "focus": "email"
+   }
+  },
+  {
+   "id": "TV-CF-07",
+   "feature": "consultForm.validate",
+   "observed": false,
+   "inputs": {
+    "name": "Ann",
+    "email": "a@b.cd",
+    "phone": "(012) 345-678",
+    "telegram": "telegram.me/abc",
+    "exchange": ""
+   },
+   "expected": {
+    "errors": {},
+    "messagesVi": {},
+    "messagesEn": {},
+    "submits": true,
+    "focus": null
+   }
+  },
+  {
+   "id": "TV-CF-08",
+   "feature": "consultForm.validate",
+   "observed": false,
+   "inputs": {
+    "name": "Ann",
+    "email": "a@b.cd",
+    "phone": "111111111111111111111111111111111",
+    "telegram": "",
+    "exchange": ""
+   },
+   "expected": {
+    "errors": {
+     "phone": "phone"
+    },
+    "messagesVi": {
+     "phone": "Số điện thoại cần 6–15 chữ số."
+    },
+    "messagesEn": {
+     "phone": "Phone numbers need 6–15 digits."
+    },
+    "submits": false,
+    "focus": "phone"
+   }
+  },
+  {
+   "id": "TV-CF-PAYLOAD",
+   "feature": "consultForm.payload",
+   "observed": true,
+   "inputs": {
+    "form": {
+     "name": " Ann ",
+     "email": " a@b.cd ",
+     "phone": " 0123456 ",
+     "telegram": " @ann ",
+     "exchange": "XM"
+    },
+    "honeypot": "",
+    "locale": "vi",
+    "source": "page|popup",
+    "page": "location.pathname"
+   },
+   "expected": {
+    "method": "POST",
+    "url": "/api/consult",
+    "headers": {
+     "Content-Type": "application/json"
+    },
+    "credentials": "same-origin",
+    "body": {
+     "name": "Ann",
+     "email": "a@b.cd",
+     "phone": "0123456",
+     "telegram": "@ann",
+     "exchange": "XM",
+     "website": "",
+     "locale": "vi",
+     "source": "page",
+     "page": "/vi/dang-ky-hoan-phi",
+     "fillMs": "Math.round(performance.now()-mountTime)"
+    },
+    "note": "telegram is sent trimmed but NOT stripped of t.me/ (stripping only used for validation)"
+   }
+  },
+  {
+   "id": "TV-CF-RESPONSE",
+   "feature": "consultForm.responseHandling",
+   "observed": true,
+   "inputs": [
+    201,
+    200,
+    429,
+    422,
+    400,
+    500,
+    "network-error"
+   ],
+   "expected": {
+    "200": "location.assign(thanksPath)",
+    "201": "location.assign(thanksPath)",
+    "400": "alert errors.failed",
+    "422": "map body.errors keys name/email/phone/telegram/exchange -> field errors (message = errors[fieldKey] copy); key fillMs -> alert errors.tooFast; focus first errored field; if no mappable keys -> alert errors.failed",
+    "429": "alert errors.tooMany",
+    "500": "alert errors.failed",
+    "network-error": "alert errors.failed"
+   }
+  },
+  {
+   "id": "TV-SIGNUP-RE",
+   "feature": "consultModal.signupPathRegex",
+   "observed": false,
+   "inputs": [
+    "/vi/dang-ky-hoan-phi",
+    "/en/rebate-signup/",
+    "/en/dang-ky-hoan-phi",
+    "/vi/rebate-signup",
+    "/fr/rebate-signup",
+    "/ko/dang-ky-hoan-phi",
+    "/vi/dang-ky-hoan-phi-giao-dich-thanh-cong",
+    "/fr/dang-ky-hoan-phi",
+    "/vi/contact-us"
+   ],
+   "expected": {
+    "/vi/dang-ky-hoan-phi": true,
+    "/en/rebate-signup/": true,
+    "/en/dang-ky-hoan-phi": true,
+    "/vi/rebate-signup": true,
+    "/fr/rebate-signup": true,
+    "/ko/dang-ky-hoan-phi": true,
+    "/vi/dang-ky-hoan-phi-giao-dich-thanh-cong": false,
+    "/fr/dang-ky-hoan-phi": false,
+    "/vi/contact-us": false
+   }
+  },
+  {
+   "id": "TV-THANKS-PATH",
+   "feature": "consultForm.thanksPath",
+   "observed": true,
+   "inputs": [
+    "vi",
+    "en"
+   ],
+   "expected": {
+    "vi": "/vi/dang-ky-hoan-phi-giao-dich-thanh-cong",
+    "en": "/en/rebate-signup-success"
+   }
+  },
+  {
+   "id": "TV-PARTNER-PAYLOAD",
+   "feature": "partnerForm.payload",
+   "observed": false,
+   "inputs": {
+    "partnerType": "ib",
+    "locale": "vi"
+   },
+   "expected": {
+    "exchange": "Đối tác · IB / Sub-IB",
+    "exchangeEn": "Partner · IB / Sub-IB",
+    "source": "page",
+    "minDelayMs": 2100,
+    "endpoint": "POST /api/consult",
+    "states": {
+     "ok": "res.ok",
+     "invalid": "400 or 422",
+     "tooMany": 429,
+     "failed": "other/network"
+    }
+   }
+  },
+  {
+   "id": "TV-PARTNER-NATIVE",
+   "feature": "partnerForm.nativeValidation",
+   "observed": true,
+   "inputs": {
+    "submitEmpty": true,
+    "phone": "abc"
+   },
+   "expected": {
+    "formValid": false,
+    "phoneValid": false,
+    "phonePattern": "[+0-9 .\\(\\)\\-]{6,32}",
+    "requiredRadio": "first partnerType radio has required",
+    "maxLength": {
+     "name": 80,
+     "email": 191,
+     "phone": 32,
+     "telegram": 64
+    }
+   }
+  },
+  {
+   "id": "TV-DISC-TTL",
+   "feature": "chrome.disclaimerModal",
+   "observed": true,
+   "inputs": [
+    {
+     "bc_disc_v1": null
+    },
+    {
+     "bc_disc_v1": "1793505601000"
+    },
+    {
+     "bc_disc_v1": "1793505599999"
+    }
+   ],
+   "expected": [
+    {
+     "shown": true
+    },
+    {
+     "shown": false
+    },
+    {
+     "shown": true
+    }
+   ],
+   "storage": {
+    "key": "bc_disc_v1",
+    "value": "String(Date.now()) on OK/Escape",
+    "ttlMs": 2592000000
+   }
+  },
+  {
+   "id": "TV-RISKBAR",
+   "feature": "chrome.riskBar",
+   "observed": true,
+   "inputs": [
+    {
+     "bc_riskbar_v1": null,
+     "viewport": 1440
+    },
+    {
+     "bc_riskbar_v1": "1"
+    }
+   ],
+   "expected": [
+    {
+     "shown": true,
+     "htmlPaddingBottom": "78px",
+     "cssVar": "--bc-rb-h: 78px"
+    },
+    {
+     "shown": false,
+     "htmlPaddingBottom": ""
+    }
+   ],
+   "afterClose": {
+    "storage": {
+     "bc_riskbar_v1": "1"
+    },
+    "cssVar": "0px",
+    "hiddenAfterMs": 320
+   }
+  },
+  {
+   "id": "TV-TURBO",
+   "feature": "chrome.turboBar",
+   "observed": true,
+   "inputs": [
+    {
+     "bc_turbo_bar_until": null,
+     "now": "2026-12-01"
+    },
+    {
+     "bc_turbo_bar_until": "1796097601000"
+    },
+    {
+     "bc_turbo_bar_until": null,
+     "now": "2027-04-29T00:00:00Z"
+    }
+   ],
+   "expected": [
+    {
+     "htmlLdtbOff": false
+    },
+    {
+     "htmlLdtbOff": true
+    },
+    {
+     "htmlLdtbOff": true
+    }
+   ],
+   "onClose": {
+    "storage": "bc_turbo_bar_until = String(Date.now()+7*864e5)",
+    "htmlClass": "ldtb-off"
+   },
+   "countdownFormat": {
+    "0": "00:00:00",
+    "3599": "00:59:59",
+    "90061": "101:01:01"
+   }
+  },
+  {
+   "id": "TV-THEME",
+   "feature": "chrome.theme",
+   "observed": true,
+   "inputs": [
+    {
+     "bc-theme": null
+    },
+    {
+     "bc-theme": "light"
+    },
+    {
+     "bc-theme": "dark"
+    },
+    {
+     "bc-theme": "garbage"
+    }
+   ],
+   "expected": [
+    {
+     "dataTheme": "dark",
+     "metaThemeColor": "#08090b"
+    },
+    {
+     "dataTheme": "light",
+     "metaThemeColor": "#eff1ea"
+    },
+    {
+     "dataTheme": "dark",
+     "metaThemeColor": "#08090b"
+    },
+    {
+     "dataTheme": "dark",
+     "metaThemeColor": "#08090b"
+    }
+   ],
+   "toggle": {
+    "from": "dark",
+    "to": "light",
+    "stores": {
+     "bc-theme": "light"
+    }
+   }
+  },
+  {
+   "id": "TV-CONSENT-VALID",
+   "feature": "chrome.cookieConsent.storedValidity",
+   "observed": false,
+   "inputs": [
+    {
+     "rev": 2,
+     "ts": 1796097599000,
+     "analytics": true,
+     "marketing": false
+    },
+    {
+     "rev": 2,
+     "ts": 1764561599999,
+     "analytics": true,
+     "marketing": true
+    },
+    {
+     "rev": 2,
+     "ts": 1796097660001,
+     "analytics": true,
+     "marketing": true
+    },
+    {
+     "rev": 1,
+     "ts": 1796097600000,
+     "analytics": true,
+     "marketing": true
+    },
+    null
+   ],
+   "expected": [
+    {
+     "valid": true,
+     "barShown": false
+    },
+    {
+     "valid": false,
+     "barShown": true
+    },
+    {
+     "valid": false,
+     "barShown": true
+    },
+    {
+     "valid": false,
+     "barShown": true
+    },
+    {
+     "valid": false,
+     "barShown": true
+    }
+   ],
+   "now": 1796097600000
+  },
+  {
+   "id": "TV-CONSENT-FLOW",
+   "feature": "chrome.cookieConsent.flow",
+   "observed": true,
+   "inputs": [
+    "load (no consent) -> close disclaimer",
+    "Customize",
+    "toggle marketing",
+    "Escape",
+    "Customize",
+    "Save",
+    "goto #cai-dat-cookie",
+    "Reject all",
+    "footer [data-cookie-settings]",
+    "Accept all",
+    "goto ?cookie-preview"
+   ],
+   "expected": [
+    "bar shown only after #bcdc hidden",
+    "panel open; switches analytics:true marketing:false; html overflow hidden",
+    "marketing:true",
+    "panel closed; draft discarded",
+    "switches reset to stored/default analytics:true marketing:false",
+    "localStorage bc_consent_v1={\"rev\":2,\"ts\":<now>,\"analytics\":true,\"marketing\":false}; bar hidden",
+    "panel opens from hash",
+    "stored analytics:false marketing:false; _ga* cookies deleted",
+    "panel opens with switches false/false",
+    "stored analytics:true marketing:true",
+    "bar shown with tag \"Xem trước\"/\"Preview\"; choices not saved"
+   ]
+  },
+  {
+   "id": "TV-COUNTUP",
+   "feature": "countUp.parse",
+   "observed": true,
+   "inputs": [
+    "10+",
+    "+$398",
+    "$200K+",
+    "98.6%",
+    "19+",
+    "1,250+"
+   ],
+   "expected": {
+    "10+": {
+     "prefix": "",
+     "number": 10,
+     "suffix": "+",
+     "decimals": 0,
+     "atHalfTime": "9+",
+     "final": "10+"
+    },
+    "+$398": {
+     "prefix": "+$",
+     "number": 398,
+     "suffix": "",
+     "decimals": 0,
+     "atHalfTime": "+$348",
+     "final": "+$398"
+    },
+    "$200K+": {
+     "prefix": "$",
+     "number": 200,
+     "suffix": "K+",
+     "decimals": 0,
+     "atHalfTime": "$175K+",
+     "final": "$200K+"
+    },
+    "98.6%": {
+     "prefix": "",
+     "number": 98.6,
+     "suffix": "%",
+     "decimals": 1,
+     "atHalfTime": "86.3%",
+     "final": "98.6%"
+    },
+    "19+": {
+     "prefix": "",
+     "number": 19,
+     "suffix": "+",
+     "decimals": 0,
+     "atHalfTime": "17+",
+     "final": "19+"
+    },
+    "1,250+": {
+     "prefix": "",
+     "number": 1250,
+     "suffix": "+",
+     "decimals": 0,
+     "atHalfTime": "1,094+",
+     "final": "1,250+"
+    }
+   },
+   "timing": {
+    "durationMs": 1400,
+    "easing": "1-(1-a)^3",
+    "startWhen": "intersectionRatio>=0.4",
+    "skipIfVisibleOnFirstObserveAfterMs": 1200
+   }
+  },
+  {
+   "id": "TV-TRACK-INFER",
+   "feature": "trackClicks.infer",
+   "observed": false,
+   "inputs": [
+    "https://go.backcom.io/xm?utm_source=web-vi",
+    "https://one.toexness.com/a/backcomio/",
+    "https://app.backcom.io/vi/register",
+    "/en/tools/account-checker",
+    "/vi/dang-ky-hoan-phi",
+    "/vi/contact-us",
+    "https://t.me/TM_Backcom"
+   ],
+   "expected": {
+    "https://go.backcom.io/xm?utm_source=web-vi": {
+     "name": "broker_signup",
+     "params": {
+      "broker": "xm",
+      "link_url": "https://go.backcom.io/xm?utm_source=web-vi"
+     }
+    },
+    "https://one.toexness.com/a/backcomio/": {
+     "name": "broker_signup",
+     "params": {
+      "broker": "exness",
+      "link_url": "https://one.toexness.com/a/backcomio/"
+     }
+    },
+    "https://app.backcom.io/vi/register": {
+     "name": "app_open",
+     "params": {
+      "link_url": "https://app.backcom.io/vi/register"
+     }
+    },
+    "/en/tools/account-checker": {
+     "name": "checker_open",
+     "params": {
+      "checker": "account-checker"
+     }
+    },
+    "/vi/dang-ky-hoan-phi": {
+     "name": "consult_open",
+     "params": {
+      "link_url": "/vi/dang-ky-hoan-phi"
+     }
+    },
+    "/vi/contact-us": null,
+    "https://t.me/TM_Backcom": null
+   }
+  },
+  {
+   "id": "TV-UTM",
+   "feature": "trackClicks.utmRewrite",
+   "observed": false,
+   "inputs": {
+    "landingQuery": "?utm_source=fb&utm_campaign=exness-1111",
+    "clickedHref": "https://go.backcom.io/exness"
+   },
+   "expected": {
+    "sessionStorageKey": "bc_ad_src",
+    "stored": {
+     "luc": "<Date.now()>",
+     "utm_source": "fb",
+     "utm_campaign": "exness-1111"
+    },
+    "rewrittenHref": "https://one.toexness.com/a/backcomio/?campaign=44806",
+    "appLink": {
+     "href": "https://app.backcom.io/vi/register",
+     "rewritten": "https://app.backcom.io/vi/register?utm_source=fb&utm_campaign=exness-1111"
+    }
+   }
+  },
+  {
+   "id": "TV-CAROUSEL",
+   "feature": "forex.elementorCarousel",
+   "observed": true,
+   "inputs": {
+    "settings": {
+     "offset_sides": "right",
+     "image_spacing_custom": {
+      "unit": "px",
+      "size": 30
+     },
+     "slides_to_show": "3",
+     "offset_width_mobile": {
+      "unit": "px",
+      "size": 50
+     },
+     "image_spacing_custom_mobile": {
+      "unit": "px",
+      "size": 20
+     },
+     "slides_to_show_tablet": "2",
+     "slides_to_show_mobile": "1",
+     "autoplay": "yes",
+     "autoplay_speed": 5000,
+     "pause_on_hover": "yes",
+     "pause_on_interaction": "yes",
+     "offset_width": {
+      "unit": "px",
+      "size": 80
+     },
+     "offset_width_tablet": {
+      "unit": "px",
+      "size": ""
+     },
+     "image_spacing_custom_tablet": {
+      "unit": "px",
+      "size": ""
+     }
+    }
+   },
+   "expected": {
+    "desktop1140": {
+     "slides": 3,
+     "gap": 30,
+     "offset": 80,
+     "width": 333.3333333333333
+    },
+    "tablet900": {
+     "slides": 2,
+     "gap": 30,
+     "offset": 80,
+     "width": 395
+    },
+    "mobile370": {
+     "slides": 1,
+     "gap": 20,
+     "offset": 50,
+     "width": 320
+    },
+    "autoplayMs": 5000,
+    "wrap": "next at end -> scrollTo 0; prev at start -> scrollTo scrollWidth",
+    "observedDesktopSlideWidth": "333.333px",
+    "observedMobileSlideWidth": "320px",
+    "observedMaxScrollLeft": 1373
+   }
+  },
+  {
+   "id": "TV-LOCALE-MAP",
+   "feature": "chrome.localeSwitcher.targets",
+   "observed": true,
+   "inputs": [
+    "/vi",
+    "/vi/about-us",
+    "/vi/chuong-trinh-gioi-thieu",
+    "/vi/dang-ky-hoan-phi",
+    "/vi/dang-ky-hoan-phi-giao-dich-thanh-cong",
+    "/vi/chinh-sach-cookie",
+    "/vi/cong-dong",
+    "/vi/forex",
+    "/vi/vip"
+   ],
+   "expected": {
+    "/vi": "/en",
+    "/vi/about-us": "/en/about-us",
+    "/vi/chuong-trinh-gioi-thieu": "/en/refer-a-friend",
+    "/vi/dang-ky-hoan-phi": "/en/rebate-signup",
+    "/vi/dang-ky-hoan-phi-giao-dich-thanh-cong": "/en/rebate-signup-success",
+    "/vi/chinh-sach-cookie": "/en/cookie-policy",
+    "/vi/cong-dong": "/en/community",
+    "/vi/forex": null,
+    "/vi/vip": "/en/vip"
+   },
+   "order": [
+    "en",
+    "vi",
+    "ko",
+    "fr",
+    "id",
+    "th",
+    "ja",
+    "ms",
+    "ar",
+    "pt",
+    "uz",
+    "hi",
+    "ur",
+    "bn",
+    "am"
+   ]
+  },
+  {
+   "id": "TV-STICKY",
+   "feature": "home.stickyMobileCta",
+   "observed": true,
+   "inputs": [
+    {
+     "viewport": 390,
+     "heroVisible": true
+    },
+    {
+     "viewport": 390,
+     "heroVisible": false,
+     "sanVisible": false
+    },
+    {
+     "viewport": 390,
+     "heroVisible": false,
+     "sanVisible": true
+    },
+    {
+     "viewport": 1440
+    }
+   ],
+   "expected": [
+    {
+     "visible": false
+    },
+    {
+     "visible": true
+    },
+    {
+     "visible": false
+    },
+    {
+     "rendered": "hidden (lg:hidden)"
+    }
+   ],
+   "href": "#san",
+   "label": {
+    "vi": "Chọn Sàn & Nhận Hoàn Phí",
+    "en": "(hero CTA label)"
+   }
+  },
+  {
+   "id": "TV-BTT",
+   "feature": "chrome.backToTop",
+   "observed": true,
+   "inputs": [
+    {
+     "scrollY": 500
+    },
+    {
+     "scrollY": 501
+    }
+   ],
+   "expected": [
+    {
+     "ariaHidden": "true",
+     "tabIndex": -1
+    },
+    {
+     "ariaHidden": "false"
+    }
+   ],
+   "click": "scrollTo({top:0, behavior: reduced ? \"auto\" : \"smooth\"})"
+  },
+  {
+   "id": "TV-COPY",
+   "feature": "copyCode",
+   "observed": true,
+   "inputs": {
+    "code": "backcomio"
+   },
+   "expected": {
+    "during": {
+     "vi": "Đã Sao Chép",
+     "en": "Copied"
+    },
+    "resetAfterMs": 1600,
+    "idle": {
+     "vi": "Sao Chép",
+     "en": "Copy"
+    },
+    "brandAssetsResetAfterMs": 2000,
+    "brandAssetsDone": {
+     "vi": "Đã Chép"
+    }
+   }
+  }
+ ]
+}

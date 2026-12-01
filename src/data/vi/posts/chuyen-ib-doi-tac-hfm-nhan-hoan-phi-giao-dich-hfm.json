@@ -1,0 +1,202 @@
+{
+ "slug": "chuyen-ib-doi-tac-hfm-nhan-hoan-phi-giao-dich-hfm",
+ "lang": "vi",
+ "url": "/vi/chuyen-ib-doi-tac-hfm-nhan-hoan-phi-giao-dich-hfm",
+ "title": "Cách Chuyển IB/Đối Tác HFM Để Nhận Hoàn Phí Giao Dịch HFM",
+ "seoTitle": "Cách Chuyển IB/Đối Tác HFM Để Nhận Hoàn Phí Giao Dịch HFM",
+ "description": "Quy trình chuyển IB/đối tác HFM sang BackComTrader để nhận hoàn phí: điều kiện, các bước gửi yêu cầu và thời gian được ghi nhận.",
+ "excerpt": "Nếu tài khoản HFM của bạn đang liên kết với một IB khác nhưng muốn chuyển sang đối…",
+ "category": "hoan-phi",
+ "categoryName": "Hoàn Phí & Ưu Đãi",
+ "categories": [
+  "hoan-phi",
+  "forex",
+  "hfm"
+ ],
+ "tags": [
+  "Forex",
+  "HFM"
+ ],
+ "author": "bermouth",
+ "reviewer": "",
+ "published": "2026-08-09",
+ "updated": "2026-08-09",
+ "publishedAt": "2026-08-09T05:16:48+00:00",
+ "updatedAt": "2026-08-09T05:16:48+00:00",
+ "readingMinutes": 10,
+ "cover": "/assets/img/posts/uploads/2026/08/Anh_Thumbnail-768x432.webp",
+ "coverAlt": "Cách Chuyển IB/Đối Tác HFM Để Nhận Hoàn Phí Giao Dịch HFM",
+ "coverCard": "/assets/img/posts/uploads/2026/08/Anh_Thumbnail-300x169.webp",
+ "summaryLabel": "Tóm tắt",
+ "summary": "Nếu tài khoản HFM của bạn đang liên kết với một IB khác nhưng muốn chuyển sang đối tác mới để nhận hoàn phí giao dịch HFM, bạn cần thực hiện đúng quy trình chuyển IB HFM và sử dụng đúng tài khoản giao dịch sau khi chuyển.",
+ "toc": [
+  {
+   "id": "chuyen_ib_hfm_la_gi",
+   "text": "Chuyển IB HFM là gì?",
+   "level": 2
+  },
+  {
+   "id": "ibdoi_tac_hfm_co_vai_tro_nhu_the_nao",
+   "text": "IB/đối tác HFM có vai trò như thế nào?",
+   "level": 3
+  },
+  {
+   "id": "chuyen_ib_hfm_co_anh_huong_den_tai_khoan_giao_dich_khong",
+   "text": "Chuyển IB HFM có ảnh hưởng đến tài khoản giao dịch không?",
+   "level": 3
+  },
+  {
+   "id": "khi_nao_nen_chuyen_doi_tac_hfm",
+   "text": "Khi nào nên chuyển đối tác HFM?",
+   "level": 2
+  },
+  {
+   "id": "muon_nhan_hoan_phi_giao_dich_tu_doi_tac_moi",
+   "text": "Muốn nhận hoàn phí giao dịch từ đối tác mới",
+   "level": 3
+  },
+  {
+   "id": "tai_khoan_dang_lien_ket_voi_ib_khac",
+   "text": "Tài khoản đang liên kết với IB khác",
+   "level": 3
+  },
+  {
+   "id": "dieu_kien_chuyen_ib_hfm_can_biet",
+   "text": "Điều kiện chuyển IB HFM cần biết",
+   "level": 2
+  },
+  {
+   "id": "tai_khoan_hfm_nao_co_the_chuyen_doi_tac",
+   "text": "Tài khoản HFM nào có thể chuyển đối tác?",
+   "level": 3
+  },
+  {
+   "id": "co_can_mo_tai_khoan_giao_dich_hfm_moi_khong",
+   "text": "Có cần mở tài khoản giao dịch HFM mới không?",
+   "level": 3
+  },
+  {
+   "id": "huong_dan_cach_chuyen_ib_hfm_de_nhan_hoan_phi",
+   "text": "Hướng dẫn cách chuyển IB HFM để nhận hoàn phí",
+   "level": 2
+  },
+  {
+   "id": "buoc_1_dang_ky_va_lay_thong_tin_doi_tac_tai_backcomio",
+   "text": "Bước 1: Đăng ký và lấy thông tin đối tác tại BackComTrader",
+   "level": 3
+  },
+  {
+   "id": "buoc_2_thuc_hien_chuyen_hoac_them_doi_tac_tren_hfm",
+   "text": "Bước 2: Thực hiện chuyển hoặc thêm đối tác trên HFM",
+   "level": 3
+  },
+  {
+   "id": "buoc_3_tao_tai_khoan_giao_dich_thuoc_doi_tac_moi",
+   "text": "Bước 3: Tạo tài khoản giao dịch thuộc đối tác mới",
+   "level": 3
+  },
+  {
+   "id": "khi_nao_giao_dich_bat_dau_duoc_tinh_hoan_phi",
+   "text": "Khi nào giao dịch bắt đầu được tính hoàn phí?",
+   "level": 3
+  },
+  {
+   "id": "khong_chuyen_duoc_ib_hfm_phai_lam_sao",
+   "text": "Không chuyển được IB HFM phải làm sao?",
+   "level": 2
+  },
+  {
+   "id": "nhung_nguyen_nhan_thuong_gap",
+   "text": "Những nguyên nhân thường gặp",
+   "level": 3
+  },
+  {
+   "id": "cach_xu_ly_khi_tai_khoan_van_thuoc_ib_cu",
+   "text": "Cách xử lý khi tài khoản vẫn thuộc IB cũ",
+   "level": 3
+  },
+  {
+   "id": "tong_ket",
+   "text": "Tổng kết",
+   "level": 2
+  },
+  {
+   "id": "cau_hoi_thuong_gap_ve_chuyen_ib_hfm_faq",
+   "text": "Câu hỏi thường gặp về chuyển IB HFM (FAQ)",
+   "level": 2
+  },
+  {
+   "id": "co_the_chuyen_ib_hfm_nhieu_lan_khong",
+   "text": "Có thể chuyển IB HFM nhiều lần không?",
+   "level": 3
+  },
+  {
+   "id": "chuyen_ib_hfm_co_mat_phi_khong",
+   "text": "Chuyển IB HFM có mất phí không?",
+   "level": 3
+  },
+  {
+   "id": "chuyen_doi_tac_hfm_mat_bao_lau",
+   "text": "Chuyển đối tác HFM mất bao lâu?",
+   "level": 3
+  },
+  {
+   "id": "da_co_tai_khoan_hfm_co_nhan_hoan_phi_duoc_khong",
+   "text": "Đã có tài khoản HFM có nhận hoàn phí được không?",
+   "level": 3
+  }
+ ],
+ "html": "<p>Về cơ bản, quá trình làm hoàn phí giao dịch HFM sẽ gồm 3 bước chính:</p>\n<ol><li><strong>Chuyển hoặc thêm đối tác HFM</strong> theo thông tin của BackComTrader.</li><li><strong>Tạo tài khoản giao dịch mới</strong> thuộc đúng đối tác sau khi chuyển.</li><li><strong>Kiểm tra liên kết và giao dịch</strong> để hệ thống bắt đầu ghi nhận hoàn phí.</li></ol>\n<p>Bài viết này được thực hiện bởi <strong>BackComTrader</strong>, hướng dẫn chi tiết <strong>cách chuyển IB HFM</strong>, cách kiểm tra liên kết và những lưu ý cần biết để tránh giao dịch nhầm tài khoản không được tính hoàn phí.</p>\n<p>Trước tiên, cần hiểu rõ <strong>chuyển IB HFM là gì</strong> và việc thay đổi đối tác có ảnh hưởng như thế nào đến tài khoản giao dịch.</p>\n<h2 id=\"chuyen_ib_hfm_la_gi\">Chuyển IB HFM Là Gì?</h2>\n<p><strong>Chuyển IB HFM</strong> là việc thay đổi đối tác/Introducing Broker đang được gắn với tài khoản HFM sang một đối tác khác. IB đóng vai trò giới thiệu khách hàng đến HFM và có thể nhận hoa hồng dựa trên hoạt động giao dịch của khách hàng được giới thiệu.</p>\n<p>Trong trường hợp muốn nhận hoàn phí qua <strong>BackComTrader</strong>, trader cần đảm bảo tài khoản giao dịch được liên kết đúng với đối tác của BackComTrader. Khi đó, một phần hoa hồng đối tác nhận được từ HFM có thể được chia lại cho trader theo chính sách hoàn phí đang áp dụng.</p>\n<h3 id=\"ibdoi_tac_hfm_co_vai_tro_nhu_the_nao\">IB/Đối Tác HFM Có Vai Trò Như Thế Nào?</h3>\n<p>IB (Introducing Broker) là bên trung gian <a href=\"https://register.hfreg-vn.com/sv/vn/new-live-account/?refid=30513100\" target=\"_blank\" rel=\"noopener\">giới thiệu trader</a> đến HFM. Theo HFM, đối tác có mã giới thiệu riêng (<strong>Ref-ID</strong>) để hệ thống xác định khách hàng và ghi nhận hoa hồng phát sinh từ hoạt động giao dịch.</p>\n<figure><img width=\"1024\" height=\"576\" src=\"/assets/img/posts/uploads/2026/08/Quy-Trinh-Hoan-Phi-Giao-Dich-HFM-1024x576.webp\" alt=\"Quy trình hoàn phí giao dịch HFM tại BackComTrader sẽ diễn ra như thế này.\" loading=\"lazy\" decoding=\"async\"><figcaption>Quy Trình Hoàn Phí Giao Dịch Tại HFM Mà Trader Cần Biết</figcaption></figure>\n<p>Vì vậy, việc tài khoản được liên kết <strong>đúng IB</strong> là yếu tố quan trọng để giao dịch được ghi nhận vào hệ thống hoàn phí.</p>\n<h3 id=\"chuyen_ib_hfm_co_anh_huong_den_tai_khoan_giao_dich_khong\">Chuyển IB HFM Có Ảnh Hưởng Đến Tài Khoản Giao Dịch Không?</h3>\n<p>Về bản chất, <strong>đổi IB HFM là thay đổi mối quan hệ đối tác giới thiệu</strong>, không phải thay đổi cách trader đặt lệnh trên nền tảng HFM.</p>\n<p>Trader vẫn giao dịch trực tiếp tại HFM như bình thường. Tuy nhiên, cần đặc biệt lưu ý:</p>\n<ul><li><strong>Tài khoản giao dịch cũ</strong> <em>(Như MT5/MT4)</em> có thể vẫn thuộc IB trước đó.</li><li>Sau khi <strong>chuyển đối tác HFM</strong>, trader có thể cần tạo tài khoản giao dịch mới thuộc đúng IB mới.</li><li>Chỉ nên bắt đầu giao dịch nhận hoàn phí sau khi đã kiểm tra tài khoản được liên kết chính xác.</li></ul>\n<p>Do đó, trước khi thực hiện <strong>cách chuyển IB HFM</strong>, trader nên xác định rõ tài khoản hiện tại đang thuộc đối tác nào và trường hợp của mình có cần tạo thêm tài khoản giao dịch mới hay không.</p>\n<h2 id=\"khi_nao_nen_chuyen_doi_tac_hfm\">Khi Nào Nên Chuyển Đối Tác HFM?</h2>\n<p>Trader nên <strong>chuyển đối tác HFM</strong> khi tài khoản hiện tại chưa được liên kết với IB có chính sách hoàn phí phù hợp hoặc đang thuộc một đối tác khác.</p>\n<p>Hai trường hợp phổ biến nhất gồm:</p>\n<h3 id=\"muon_nhan_hoan_phi_giao_dich_tu_doi_tac_moi\">Muốn Nhận Hoàn Phí Giao Dịch Từ Đối Tác Mới</h3>\n<p>Nếu đang giao dịch tại HFM nhưng chưa nhận được hoàn phí, trader có thể cân nhắc <strong>chuyển IB HFM</strong> sang đối tác có <a href=\"/vi/broker/hfm\">chương trình rebate HFM</a>.</p>\n<p><strong>Khi liên kết đúng với BackComTrader:</strong></p>\n<ul><li>Giao dịch đủ điều kiện tại HFM được hệ thống ghi nhận.</li><li>Hoa hồng đối tác phát sinh từ giao dịch được đối soát.</li><li>Một phần hoa hồng được hoàn lại cho trader theo chính sách áp dụng.</li></ul>\n<p>Việc chuyển IB phù hợp với trader muốn tối ưu một phần chi phí giao dịch mà không thay đổi cách đặt lệnh thông thường tại HFM.</p>\n<h3 id=\"tai_khoan_dang_lien_ket_voi_ib_khac\">Tài Khoản Đang Liên Kết Với IB Khác</h3>\n<p>Nếu tài khoản HFM đã thuộc một IB khác, giao dịch trên tài khoản đó thường sẽ được ghi nhận cho đối tác hiện tại.</p>\n<p>Không nên tiếp tục giao dịch với mục đích nhận rebate khi chưa xác nhận tài khoản đã được gắn đúng IB mới.</p>\n<p>Nhiều IB sẽ gây dựng chiêu trò lừa gạt như <strong>họ hứa hẹn sẽ hoàn 100% hoa hồng IB mà mình nhận được</strong>, nhưng tới khi hoàn thì <strong>chỉ có khoảng 40-50% </strong>khoản đó</p>\n<p class=\"backcom-note-block\">Chính vì vậy, việc bạn lựa chọn một <strong>IB/Đối tác khác uy tín như BackComTrader</strong> để làm Hoàn phí giao dịch HFM là việc tối quan trọng!</p>\n<h2 id=\"dieu_kien_chuyen_ib_hfm_can_biet\">Điều Kiện Chuyển IB HFM Cần Biết</h2>\n<p>Để <strong>chuyển IB HFM</strong> và nhận <strong>hoàn phí giao dịch HFM</strong>, trader cần đảm bảo tài khoản được HFM ghi nhận đúng dưới đối tác mới. Khả năng chuyển hoặc thêm đối tác có thể khác nhau tùy tình trạng tài khoản và chính sách HFM tại thời điểm thực hiện.</p>\n<h3 id=\"tai_khoan_hfm_nao_co_the_chuyen_doi_tac\">Tài Khoản HFM Nào Có Thể Chuyển Đối Tác?</h3>\n<p>Không nên hiểu rằng mọi tài khoản HFM hiện có đều có thể <strong>đổi IB HFM</strong> trực tiếp.</p>\n<figure><img width=\"1024\" height=\"576\" src=\"/assets/img/posts/uploads/2026/08/Tai-khoan-HFM-nao-co-the-chuyen-doi-tac-1024x576.webp\" alt=\"Loại tài khoản HFM nào có thể chuyển qua đối tác khác hoặc thêm đối tác mới\" loading=\"lazy\" decoding=\"async\"><figcaption>Tài khoản HFM nào có thể chuyển đối tác?</figcaption></figure>\n<p>Điểm quan trọng là phải <strong>xác nhận liên kết trước khi giao dịch</strong>, vì chỉ các tài khoản được ghi nhận đúng dưới đối tác mới mới có thể được đối soát cho chương trình hoàn phí.</p>\n<h3 id=\"co_can_mo_tai_khoan_giao_dich_hfm_moi_khong\">Có Cần Mở Tài Khoản Giao Dịch HFM Mới Không?</h3>\n<p><strong>Có thể cần</strong>, nhưng không phải trường hợp nào cũng phải tạo lại toàn bộ tài khoản HFM.</p>\n<p>HFM phân biệt:</p>\n<ul><li><strong>myHF:</strong> khu vực quản lý chính dùng để nạp/rút, chuyển tiền và tạo tài khoản giao dịch.</li><li><strong>Tài khoản giao dịch:</strong> tài khoản Live được tạo bên trong myHF để thực hiện giao dịch.</li></ul>\n<p>Vì vậy, khi <strong>chuyển đối tác HFM</strong>, trader có thể vẫn giữ nguyên tài khoản myHF nhưng cần <strong>tạo thêm tài khoản giao dịch mới</strong> thuộc đúng IB mới.</p>\n<h2 id=\"huong_dan_cach_chuyen_ib_hfm_de_nhan_hoan_phi\">Hướng Dẫn Cách Chuyển IB HFM Để Nhận Hoàn Phí</h2>\n<p>Nếu đã có tài khoản HFM, trader có thể <strong>chuyển IB HFM</strong> sang BackComTrader ngay trên ứng dụng HFM. Sau khi liên kết thành công, cần tạo tài khoản giao dịch mới thuộc đúng đối tác để bắt đầu được ghi nhận <strong>hoàn phí giao dịch HFM</strong>.</p>\n<h3 id=\"buoc_1_dang_ky_va_lay_thong_tin_doi_tac_tai_backcomio\">Bước 1: Đăng Ký Và Lấy Thông Tin Đối Tác Tại BackComTrader</h3>\n<p>Trước khi thực hiện, trader cần xác định đúng thông tin đối tác BackComTrader dùng để liên kết với HFM.</p>\n<p><strong>Mã đối tác HFM của BackComTrader: <code>30513100</code></strong></p>\n<p>Trader nên lưu lại mã này để nhập chính xác trong HFM App. Việc sử dụng đúng mã đối tác là điều kiện để HFM ghi nhận tài khoản về IB của BackComTrader.</p>\n<h3 id=\"buoc_2_thuc_hien_chuyen_hoac_them_doi_tac_tren_hfm\">Bước 2: Thực Hiện Chuyển Hoặc Thêm Đối Tác Trên HFM</h3>\n<figure><img width=\"1920\" height=\"1080\" src=\"/assets/img/posts/media/2026/11/huong-dan-chuyen-doi-tac-hfm-ib.webp\" alt=\"Hướng dẫn chuyển đối tác HFM của BackComTrader chỉ với 3 bước nhanh gọn để nhận lại hoàn phí giao dịch HFM\" loading=\"lazy\" decoding=\"async\"><figcaption>Thực hiện chuyển hoặc thêm đối tác trên HFM chỉ với 3 bước</figcaption></figure>\n<p>Trên ứng dụng <strong>HFM App</strong>, thực hiện theo các bước:</p>\n<ol><li>Đăng nhập tài khoản HFM.</li><li>Truy cập mục <strong>Set Partner &amp; Campaign ID</strong>.</li><li>Nhập mã đối tác <strong>30513100</strong>.</li><li>Kiểm tra lại thông tin và nhấn <strong>xác nhận</strong>.</li></ol>\n<p>Sau khi HFM xử lý thành công, tài khoản quản lý của trader sẽ được ghi nhận với đối tác mới theo điều kiện áp dụng của HFM.</p>\n<blockquote><p class=\"backcom-note-block\"><strong>Lưu ý:</strong> Không nên bắt đầu giao dịch để nhận hoàn phí ngay sau khi nhập mã. Hãy kiểm tra việc liên kết đã hoàn tất trước.</p>\n</blockquote>\n<h3 id=\"buoc_3_tao_tai_khoan_giao_dich_thuoc_doi_tac_moi\">Bước 3: Tạo Tài Khoản Giao Dịch Thuộc Đối Tác Mới</h3>\n<p>Sau khi <strong>chuyển đối tác HFM</strong> thành công:</p>\n<ol><li><a href=\"/vi/contact-us\">Liên hệ BackComTrader</a> để kiểm tra tài khoản đã được ghi nhận đúng IB.</li><li>Khi được xác nhận liên kết thành công, đăng nhập HFM.</li><li><strong>Tạo một tài khoản giao dịch mới</strong> <em>(như MT5/MT4)</em></li><li>Nạp tiền và giao dịch trên tài khoản mới này.</li></ol>\n<p>Có thể tóm tắt toàn bộ <strong>cách chuyển IB HFM</strong> như sau:</p>\n<p class=\"backcom-note-block\"><strong>HFM App → Set Partner &amp; Campaign ID → Nhập 30513100 → Xác nhận → Kiểm tra liên kết → Tạo tài khoản giao dịch mới → Giao dịch và nhận hoàn phí</strong></p>\n<p>Video hướng dẫn chi tiết các bước thực hiện chuyển/thêm đối tác bạn có thể xem video dưới đây</p>\n<figure data-block=\"video\"><iframe title=\"Backcom HFM | Hướng Dẫn Thêm/Chuyển Đối Tác (IB) Tại HFM Để Nhận Hoàn Tới 100% Hoa Hồng IB Hằng Ngày | Backcom.io\" width=\"800\" height=\"450\" src=\"https://www.youtube-nocookie.com/embed/Rcs6SMcRYMk?feature=oembed\" allow=\"accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share\" referrerpolicy=\"strict-origin-when-cross-origin\" allowfullscreen loading=\"lazy\"></iframe></figure>\n<h3 id=\"khi_nao_giao_dich_bat_dau_duoc_tinh_hoan_phi\">Khi Nào Giao Dịch Bắt Đầu Được Tính Hoàn Phí?</h3>\n<p>Giao dịch bắt đầu được ghi nhận hoàn phí khi:</p>\n<ul><li>Tài khoản HFM đã liên kết đúng với đối tác BackComTrader.</li><li>Trader sử dụng <strong>tài khoản giao dịch mới</strong> được tạo sau khi chuyển IB thành công.</li><li>Giao dịch thuộc sản phẩm và loại tài khoản được áp dụng chương trình hoàn phí.</li></ul>\n<p><strong>Hoàn phí HFM tại BackComTrader sẽ được đối soát và thanh toán hằng ngày</strong>, mức hoàn phụ thuộc vào sản phẩm và loại tài khoản giao dịch. (<a href=\"/vi/broker/hfm\"><em>Chi tiết tại đây</em></a>)</p>\n<blockquote><p class=\"backcom-note-block\">Nếu giao dịch trước khi liên kết được xác nhận hoặc tiếp tục dùng nhầm tài khoản thuộc IB cũ, các lệnh đó có thể không được tính vào <strong>chương trình hoàn phí giao dịch HFM.</strong></p>\n</blockquote>\n<h2 id=\"khong_chuyen_duoc_ib_hfm_phai_lam_sao\">Không Chuyển Được IB HFM Phải Làm Sao?</h2>\n<p>Trong một số trường hợp, yêu cầu <strong>đổi IB HFM</strong> có thể không được xử lý ngay hoặc tài khoản vẫn hiển thị đối tác cũ. Khi gặp tình trạng này, trader không nên thao tác liên tục mà cần xác định đúng nguyên nhân trước.</p>\n<h3 id=\"nhung_nguyen_nhan_thuong_gap\">Những Nguyên Nhân Thường Gặp</h3>\n<p>Một số trường hợp có thể khiến việc chuyển đối tác chưa thành công</p>\n<figure><img width=\"1024\" height=\"576\" src=\"/assets/img/posts/uploads/2026/08/Nhung-nguyen-nhan-thuong-gap-1024x576.webp\" alt=\"Có một số nguyên nhân khiến việc chuyển IB/Đối tác HFM trở nên không khả thi\" loading=\"lazy\" decoding=\"async\"><figcaption>Những nguyên nhân thường gặp khiến bạn không thể chuyển được IB HFM</figcaption></figure>\n<p>Vì vậy, nếu không thể <strong>chuyển IB HFM</strong>, trader nên hạn chế thử lại nhiều lần khi chưa biết nguyên nhân cụ thể.</p>\n<h3 id=\"cach_xu_ly_khi_tai_khoan_van_thuoc_ib_cu\">Cách Xử Lý Khi Tài Khoản Vẫn Thuộc IB Cũ</h3>\n<p>Nếu trạng thái đối tác chưa thay đổi, có thể xử lý theo thứ tự:</p>\n<ol><li><strong>Kiểm tra thời điểm chuyển IB gần nhất</strong> để chắc chắn không nằm trong thời gian giới hạn.</li><li><strong>Liên hệ bộ phận hỗ trợ HFM</strong> và yêu cầu kiểm tra trạng thái affiliation/Partner ID của tài khoản.</li><li>Cung cấp thông tin tài khoản cần thiết để HFM xác định lý do yêu cầu chưa được xử lý.</li><li>Sau khi HFM xác nhận thay đổi thành công, mới tiếp tục các bước để tham gia chương trình <strong>hoàn phí giao dịch HFM</strong>.</li></ol>\n<p>HFM hiện cung cấp Live Support và các kênh hỗ trợ riêng cho vấn đề tài khoản, đối tác và Introducing Broker.</p>\n<p>Nếu HFM xác nhận tài khoản <strong>không đủ điều kiện chuyển đối tác</strong>, trader nên liên hệ BackComTrader để được hướng dẫn phương án phù hợp với tình trạng tài khoản thay vì tự tạo nhiều tài khoản hoặc gửi yêu cầu chuyển lặp lại.</p>\n<h2 id=\"tong_ket\">Tổng Kết</h2>\n<p>Để nhận <strong>hoàn phí giao dịch HFM</strong> qua BackComTrader, trader cần đảm bảo tài khoản được liên kết đúng với IB của BackComTrader và sử dụng đúng tài khoản giao dịch sau khi chuyển đối tác.</p>\n<p>Nếu gặp lỗi khi <strong>chuyển đối tác HFM</strong> hoặc tài khoản vẫn thuộc IB cũ, trader nên kiểm tra lại trạng thái với HFM hoặc liên hệ BackComTrader để được hỗ trợ trước khi tiếp tục giao dịch.</p>\n<p>Thực hiện đúng ngay từ đầu sẽ giúp các giao dịch đủ điều kiện được ghi nhận chính xác và hạn chế bỏ sót khoản hoàn phí.</p>\n<h2 id=\"cau_hoi_thuong_gap_ve_chuyen_ib_hfm_faq\">Câu Hỏi Thường Gặp Về Chuyển IB HFM (FAQ)</h2>\n<div data-block=\"faq\"><details open><summary><h3 id=\"co_the_chuyen_ib_hfm_nhieu_lan_khong\">Có Thể Chuyển IB HFM Nhiều Lần Không?</h3>\n</summary><div data-role=\"answer\"><p>Có thể, nhưng việc <strong>chuyển IB HFM</strong> còn phụ thuộc vào điều kiện và giới hạn do HFM áp dụng tại từng thời điểm. Nếu vừa thay đổi đối tác gần đây, trader có thể phải chờ trước khi thực hiện yêu cầu mới.</p>\n</div>\n</details>\n<details><summary><h3 id=\"chuyen_ib_hfm_co_mat_phi_khong\">Chuyển IB HFM Có Mất Phí Không?</h3>\n</summary><div data-role=\"answer\"><p>Thông thường, việc <strong>đổi IB HFM</strong> không phải là một giao dịch nạp/rút tiền nên trader không phải trả phí chuyển đối tác. Tuy nhiên, nên kiểm tra chính sách hiện hành của HFM nếu tài khoản thuộc trường hợp đặc biệt.</p>\n</div>\n</details>\n<details><summary><h3 id=\"chuyen_doi_tac_hfm_mat_bao_lau\">Chuyển Đối Tác HFM Mất Bao Lâu?</h3>\n</summary><div data-role=\"answer\"><p>Thời gian xử lý có thể khác nhau tùy trạng thái tài khoản và quá trình xác nhận của HFM. Sau khi gửi yêu cầu, trader nên kiểm tra trạng thái liên kết trước khi bắt đầu giao dịch để nhận hoàn phí.</p>\n</div>\n</details>\n<details><summary><h3 id=\"da_co_tai_khoan_hfm_co_nhan_hoan_phi_duoc_khong\">Đã Có Tài Khoản HFM Có Nhận Hoàn Phí Được Không?</h3>\n</summary><div data-role=\"answer\"><p><strong>Có.</strong> Người đã có tài khoản HFM vẫn có thể tham gia chương trình <strong>hoàn phí giao dịch HFM</strong> nếu đáp ứng điều kiện chuyển/thêm đối tác và tài khoản được liên kết đúng với BackComTrader.</p>\n<p>Sau khi liên kết thành công, trader cần sử dụng đúng tài khoản giao dịch được ghi nhận dưới IB mới để các lệnh đủ điều kiện được tính hoàn phí.</p>\n</div>\n</details>\n</div>\n<aside data-block=\"top-brokers\" aria-label=\"Top sàn Forex uy tín 2026\"><p data-role=\"badge\">★ Đề xuất</p>\n<p data-role=\"title\">Top sàn Forex uy tín 2026</p>\n<ul><li><a href=\"https://go.backcom.io/exness\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/01/exness.webp\" alt=\"Exness\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Exness</strong><span data-role=\"rating\">4.9</span><span data-role=\"label\">100% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://go.backcom.io/xm\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/12/xm.webp\" alt=\"XM\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>XM</strong><span data-role=\"rating\">4.8</span><span data-role=\"label\">90% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://go.backcom.io/hfm\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/05/hfm.webp\" alt=\"HFM\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>HFM</strong><span data-role=\"rating\">4.7</span><span data-role=\"label\">100% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://go.backcom.io/vantage\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/03/idQAXq_VIl_logos.webp\" alt=\"Vantage\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Vantage</strong><span data-role=\"rating\">4.6</span><span data-role=\"label\">100% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://ic.com/?camp=95095\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/08/ICMarkets.webp\" alt=\"IC Markets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>IC Markets</strong><span data-role=\"rating\">4.6</span><span data-role=\"label\">Hoàn phí $4 / lot</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://vtm.pro/la5-com/vi/0kpZyuRX\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/04/vtmarkets.webp\" alt=\"VTMarkets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>VTMarkets</strong><span data-role=\"rating\">4.5</span><span data-role=\"label\">100% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://go.backcom.io/ecmarkets\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/04/ec-markets.webp\" alt=\"ECMarkets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>ECMarkets</strong><span data-role=\"rating\">4.4</span><span data-role=\"label\">100% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://ultgo.com/la-com/ENGLISH/BX0KiiF3\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/12/ultima.webp\" alt=\"Ultima\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Ultima</strong><span data-role=\"rating\">4.4</span><span data-role=\"label\">100% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li></ul>\n</aside>",
+ "faq": [
+  {
+   "q": "Có thể chuyển IB HFM nhiều lần không?",
+   "a": "Có thể, nhưng việc chuyển IB HFM còn phụ thuộc vào điều kiện và giới hạn do HFM áp dụng tại từng thời điểm. Nếu vừa thay đổi đối tác gần đây, trader có thể phải chờ trước khi thực hiện yêu cầu mới."
+  },
+  {
+   "q": "Chuyển IB HFM có mất phí không?",
+   "a": "Thông thường, việc đổi IB HFM không phải là một giao dịch nạp/rút tiền nên trader không phải trả phí chuyển đối tác. Tuy nhiên, nên kiểm tra chính sách hiện hành của HFM nếu tài khoản thuộc trường hợp đặc biệt."
+  },
+  {
+   "q": "Chuyển đối tác HFM mất bao lâu?",
+   "a": "Thời gian xử lý có thể khác nhau tùy trạng thái tài khoản và quá trình xác nhận của HFM. Sau khi gửi yêu cầu, trader nên kiểm tra trạng thái liên kết trước khi bắt đầu giao dịch để nhận hoàn phí."
+  },
+  {
+   "q": "Đã có tài khoản HFM có nhận hoàn phí được không?",
+   "a": "Có. Người đã có tài khoản HFM vẫn có thể tham gia chương trình hoàn phí giao dịch HFM nếu đáp ứng điều kiện chuyển/thêm đối tác và tài khoản được liên kết đúng với BackComTrader. Sau khi liên kết thành công, trader cần sử dụng đúng tài khoản giao dịch được ghi nhận dưới IB mới để các lệnh đủ điều kiện được tính hoàn phí."
+  }
+ ],
+ "related": [
+  "vao-cac-san-bang-1-1-1-1",
+  "the5ers-review",
+  "quan-ly-rui-ro-trade-quy"
+ ],
+ "alternates": {
+  "vi": "/vi/chuyen-ib-doi-tac-hfm-nhan-hoan-phi-giao-dich-hfm",
+  "en": "/en/how-to-transfer-hfm-ib-partner-for-rebates"
+ },
+ "blocks": [
+  "faq",
+  "top-brokers",
+  "video"
+ ],
+ "source": "https://backcom.io/vi/chuyen-ib-doi-tac-hfm-nhan-hoan-phi-giao-dich-hfm",
+ "listReadingMinutes": 11,
+ "images": [
+  "/assets/img/posts/uploads/2026/08/Quy-Trinh-Hoan-Phi-Giao-Dich-HFM-1024x576.webp",
+  "/assets/img/posts/uploads/2026/08/Tai-khoan-HFM-nao-co-the-chuyen-doi-tac-1024x576.webp",
+  "/assets/img/posts/media/2026/11/huong-dan-chuyen-doi-tac-hfm-ib.webp",
+  "/assets/img/posts/uploads/2026/08/Nhung-nguyen-nhan-thuong-gap-1024x576.webp",
+  "/assets/img/posts/uploads/2026/01/exness.webp",
+  "/assets/img/posts/uploads/2025/12/xm.webp",
+  "/assets/img/posts/uploads/2025/05/hfm.webp",
+  "/assets/img/posts/uploads/2026/03/idQAXq_VIl_logos.webp",
+  "/assets/img/posts/uploads/2026/08/ICMarkets.webp",
+  "/assets/img/posts/uploads/2026/04/vtmarkets.webp",
+  "/assets/img/posts/uploads/2026/04/ec-markets.webp",
+  "/assets/img/posts/uploads/2025/12/ultima.webp"
+ ],
+ "rating": {
+  "score": 0,
+  "count": 0
+ }
+}

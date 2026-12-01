@@ -1,0 +1,1600 @@
+[
+ {
+  "component": "CountUp",
+  "chunk": [
+   "/_next/static/chunks/3oydny16h041t.js",
+   "/_next/static/chunks/34ns1_wdcmu68.js",
+   "/_next/static/chunks/3zpv-smfm7y5p.js",
+   "/_next/static/chunks/3uav081ov7jhd.js",
+   "/_next/static/chunks/0mq4pou7nkrw4.js",
+   "/_next/static/chunks/0lndga4314193.js",
+   "/_next/static/chunks/42ujrnudpb9f-.js"
+  ],
+  "props": {
+   "value": "3,850+",
+   "locale": "en"
+  }
+ },
+ {
+  "component": "FxTable",
+  "chunk": [
+   "/_next/static/chunks/3oydny16h041t.js",
+   "/_next/static/chunks/34ns1_wdcmu68.js",
+   "/_next/static/chunks/3zpv-smfm7y5p.js",
+   "/_next/static/chunks/3uav081ov7jhd.js",
+   "/_next/static/chunks/0mq4pou7nkrw4.js",
+   "/_next/static/chunks/0lndga4314193.js",
+   "/_next/static/chunks/42ujrnudpb9f-.js"
+  ],
+  "props": {
+   "rows": [
+    {
+     "slug": "exness",
+     "name": "Exness",
+     "logo": "https://backcom.io/wp-content/uploads/2026/01/exness-300x300.jpeg",
+     "type": "Multi-Asset",
+     "gold": {
+      "amount": 7.96,
+      "est": false,
+      "tier": "Standard · 40% of spread",
+      "label": "Standard",
+      "tierKey": "standard"
+     },
+     "goldN": {
+      "amount": 7.96,
+      "est": false,
+      "tier": "Standard · 40% of spread",
+      "label": "Standard",
+      "tierKey": "standard"
+     },
+     "max": {
+      "amount": 34,
+      "est": false,
+      "label": "Silver (XAG/USD)"
+     },
+     "maxN": {
+      "amount": 34,
+      "est": false,
+      "label": "Silver (XAG/USD)"
+     },
+     "go": {
+      "url": "https://go.backcom.io/exness?utm_source=web-en&utm_medium=hub_table&utm_campaign=broker-exness",
+      "ext": true,
+      "code": "backcomio"
+     },
+     "goN": {
+      "url": "https://go.backcom.io/exness?utm_source=web-en&utm_medium=hub_table&utm_campaign=broker-exness",
+      "ext": true,
+      "code": "backcomio"
+     },
+     "hasMarkup": false,
+     "ib": "100%",
+     "pay": "Daily",
+     "payT": "Early morning UTC",
+     "cadence": "daily",
+     "daily": true,
+     "lic": [
+      "FCA",
+      "CySEC",
+      "FSA",
+      "FSC"
+     ],
+     "top": true,
+     "dep": 10,
+     "score": 4.8,
+     "cats": [
+      {
+       "key": "management",
+       "value": 4.7
+      },
+      {
+       "key": "spread",
+       "value": 5
+      },
+      {
+       "key": "platform",
+       "value": 4.7
+      },
+      {
+       "key": "withdrawal",
+       "value": 4.8
+      }
+     ],
+     "partner": true,
+     "joined": 1250,
+     "updatedAt": "2026-11-16T14:44:38.000Z"
+    },
+    {
+     "slug": "xm",
+     "name": "XM",
+     "logo": "https://backcom.io/wp-content/uploads/2025/12/xm-300x300.png",
+     "type": "Market Maker",
+     "gold": {
+      "amount": 18,
+      "est": false,
+      "tier": "Standard / Standard Micro",
+      "label": "Standard / Standard Micro",
+      "tierKey": "standard"
+     },
+     "goldN": {
+      "amount": 18,
+      "est": false,
+      "tier": "Standard / Standard Micro",
+      "label": "Standard / Standard Micro",
+      "tierKey": "standard"
+     },
+     "max": {
+      "amount": 81,
+      "est": false,
+      "label": "Silver (XAG/USD)"
+     },
+     "maxN": {
+      "amount": 81,
+      "est": false,
+      "label": "Silver (XAG/USD)"
+     },
+     "go": {
+      "url": "https://go.backcom.io/xm?utm_source=web-en&utm_medium=hub_table&utm_campaign=broker-xm",
+      "ext": true,
+      "code": "BCGLOBAL"
+     },
+     "goN": {
+      "url": "https://go.backcom.io/xm?utm_source=web-en&utm_medium=hub_table&utm_campaign=broker-xm",
+      "ext": true,
+      "code": "BCGLOBAL"
+     },
+     "hasMarkup": false,
+     "ib": "90%",
+     "pay": "Daily",
+     "payT": "01:00–02:00 UTC",
+     "cadence": "daily",
+     "daily": true,
+     "lic": [
+      "FSC",
+      "CySEC"
+     ],
+     "top": false,
+     "dep": 5,
+     "score": 4.6,
+     "cats": [
+      {
+       "key": "management",
+       "value": 4.7
+      },
+      {
+       "key": "spread",
+       "value": 4.3
+      },
+      {
+       "key": "platform",
+       "value": 4.6
+      },
+      {
+       "key": "withdrawal",
+       "value": 4.7
+      }
+     ],
+     "partner": true,
+     "joined": 900,
+     "updatedAt": "2026-11-16T17:03:40.000Z"
+    },
+    {
+     "slug": "hfm",
+     "name": "HFM",
+     "logo": "https://backcom.io/wp-content/uploads/2025/05/hfm-300x300.jpg",
+     "type": "Hybrid",
+     "gold": {
+      "amount": 18,
+      "est": false,
+      "tier": "Markup 1 link (SP43 spread)",
+      "label": "Markup 1 link (SP43 spread)",
+      "tierKey": "markup_1"
+     },
+     "goldN": {
+      "amount": 12,
+      "est": false,
+      "tier": "Premium",
+      "label": "Premium",
+      "tierKey": "premium"
+     },
+     "max": {
+      "amount": 18,
+      "est": false,
+      "label": "Gold (XAU/USD)"
+     },
+     "maxN": {
+      "amount": 16,
+      "est": false,
+      "label": "Bitcoin (BTC/USD)"
+     },
+     "go": {
+      "url": "https://go.backcom.io/hfmmarkup?utm_source=web-en&utm_medium=hub_table&utm_campaign=broker-hfm",
+      "ext": true,
+      "code": "p9o7f2ai25"
+     },
+     "goN": {
+      "url": "https://go.backcom.io/hfm?utm_source=web-en&utm_medium=hub_table&utm_campaign=broker-hfm",
+      "ext": true,
+      "code": "30513100"
+     },
+     "hasMarkup": true,
+     "ib": "100%",
+     "pay": "Daily",
+     "payT": "Morning",
+     "cadence": "daily",
+     "daily": true,
+     "lic": [
+      "FCA",
+      "CySEC",
+      "FSCA"
+     ],
+     "top": true,
+     "dep": 0,
+     "score": 4.5,
+     "cats": [
+      {
+       "key": "management",
+       "value": 4.5
+      },
+      {
+       "key": "spread",
+       "value": 4.3
+      },
+      {
+       "key": "platform",
+       "value": 4.6
+      },
+      {
+       "key": "withdrawal",
+       "value": 4.7
+      }
+     ],
+     "partner": true,
+     "joined": 580,
+     "updatedAt": "2026-11-19T02:42:33.000Z"
+    },
+    {
+     "slug": "vantage",
+     "name": "Vantage",
+     "logo": "https://backcom.io/wp-content/uploads/2026/03/idQAXq_VIl_logos.webp",
+     "type": "ECN",
+     "gold": {
+      "amount": 18,
+      "est": true,
+      "tier": "Standard — High Rebate link · Spread 32–36",
+      "label": "Standard — High Rebate link",
+      "tierKey": "supervip"
+     },
+     "goldN": {
+      "amount": 10,
+      "est": true,
+      "tier": "Standard STP (standard link) · Normal spread",
+      "label": "Standard STP (standard link)",
+      "tierKey": "standard"
+     },
+     "max": {
+      "amount": 18,
+      "est": true,
+      "label": "Gold (XAU/USD)"
+     },
+     "maxN": {
+      "amount": 10,
+      "est": true,
+      "label": "Gold (XAU/USD)"
+     },
+     "go": {
+      "url": "https://go.backcom.io/vantage-cao?utm_source=web-en&utm_medium=hub_table&utm_campaign=broker-vantage",
+      "ext": true,
+      "code": "supervip"
+     },
+     "goN": {
+      "url": "https://go.backcom.io/vantage?utm_source=web-en&utm_medium=hub_table&utm_campaign=broker-vantage",
+      "ext": true,
+      "code": "standard"
+     },
+     "hasMarkup": true,
+     "ib": "100%",
+     "pay": "Daily",
+     "payT": "02:00–04:00 UTC",
+     "cadence": "daily",
+     "daily": true,
+     "lic": [
+      "FCA",
+      "ASIC",
+      "VFSC",
+      "FSCA"
+     ],
+     "top": true,
+     "dep": 50,
+     "score": 4.5,
+     "cats": [
+      {
+       "key": "management",
+       "value": 4.3
+      },
+      {
+       "key": "spread",
+       "value": 4.6
+      },
+      {
+       "key": "platform",
+       "value": 4.7
+      },
+      {
+       "key": "withdrawal",
+       "value": 4.6
+      }
+     ],
+     "partner": true,
+     "joined": 390,
+     "updatedAt": "2026-11-16T13:36:59.000Z"
+    },
+    {
+     "slug": "icmarkets",
+     "name": "IC Markets",
+     "logo": "https://backcom.io/wp-content/uploads/2026/08/ICMarkets-300x300.png",
+     "type": "ECN",
+     "gold": {
+      "amount": 4,
+      "est": false,
+      "tier": "Standard",
+      "label": "Standard",
+      "tierKey": "standard"
+     },
+     "goldN": {
+      "amount": 4,
+      "est": false,
+      "tier": "Standard",
+      "label": "Standard",
+      "tierKey": "standard"
+     },
+     "max": {
+      "amount": 4,
+      "est": false,
+      "label": "Forex majors"
+     },
+     "maxN": {
+      "amount": 4,
+      "est": false,
+      "label": "Forex majors"
+     },
+     "go": {
+      "url": "https://go.backcom.io/icmarkets?utm_source=web-en&utm_medium=hub_table&utm_campaign=broker-icmarkets",
+      "ext": true,
+      "code": "95095"
+     },
+     "goN": {
+      "url": "https://go.backcom.io/icmarkets?utm_source=web-en&utm_medium=hub_table&utm_campaign=broker-icmarkets",
+      "ext": true,
+      "code": "95095"
+     },
+     "hasMarkup": false,
+     "ib": "$4/lot",
+     "pay": "Monthly",
+     "payT": null,
+     "cadence": "monthly",
+     "daily": false,
+     "lic": [
+      "ASIC",
+      "FSA",
+      "CySEC"
+     ],
+     "top": true,
+     "dep": null,
+     "score": 4.6,
+     "cats": [
+      {
+       "key": "management",
+       "value": 4.5
+      },
+      {
+       "key": "spread",
+       "value": 4.8
+      },
+      {
+       "key": "platform",
+       "value": 4.7
+      },
+      {
+       "key": "withdrawal",
+       "value": 4.2
+      }
+     ],
+     "partner": false,
+     "joined": 150,
+     "updatedAt": "2026-11-19T02:42:33.000Z"
+    },
+    {
+     "slug": "tickmill",
+     "name": "Tickmill",
+     "logo": "https://backcom.io/media/2026/11/tickmill-logo.webp",
+     "type": "Hybrid",
+     "gold": {
+      "amount": 16,
+      "est": false,
+      "tier": "Classic · From 1.6 pips",
+      "label": "Classic",
+      "tierKey": "classic"
+     },
+     "goldN": {
+      "amount": 16,
+      "est": false,
+      "tier": "Classic · From 1.6 pips",
+      "label": "Classic",
+      "tierKey": "classic"
+     },
+     "max": {
+      "amount": 16,
+      "est": false,
+      "label": "Gold (XAU/USD)"
+     },
+     "maxN": {
+      "amount": 16,
+      "est": false,
+      "label": "Gold (XAU/USD)"
+     },
+     "go": {
+      "url": "https://go.backcom.io/tickmill?utm_source=web-en&utm_medium=hub_table&utm_campaign=broker-tickmill",
+      "ext": true,
+      "code": "IB91051307_MT"
+     },
+     "goN": {
+      "url": "https://go.backcom.io/tickmill?utm_source=web-en&utm_medium=hub_table&utm_campaign=broker-tickmill",
+      "ext": true,
+      "code": "IB91051307_MT"
+     },
+     "hasMarkup": false,
+     "ib": null,
+     "pay": "Every Monday",
+     "payT": null,
+     "cadence": "weekly",
+     "daily": false,
+     "lic": [
+      "FCA",
+      "FSA",
+      "CySEC",
+      "FSCA"
+     ],
+     "top": true,
+     "dep": 100,
+     "score": 4.5,
+     "cats": [],
+     "partner": false,
+     "joined": 0,
+     "updatedAt": "2026-11-24T09:05:54.000Z"
+    },
+    {
+     "slug": "vtmarkets",
+     "name": "VTMarkets",
+     "logo": "https://backcom.io/wp-content/uploads/2026/04/vtmarkets.png",
+     "type": "ECN",
+     "gold": {
+      "amount": 12.8,
+      "est": false,
+      "tier": "EXP link",
+      "label": "EXP link",
+      "tierKey": "exp"
+     },
+     "goldN": "unknown",
+     "max": {
+      "amount": 64,
+      "est": false,
+      "label": "Silver (XAG/USD)"
+     },
+     "maxN": "unknown",
+     "go": {
+      "url": "https://go.backcom.io/vtmarkets?utm_source=web-en&utm_medium=hub_table&utm_campaign=broker-vtmarkets",
+      "ext": true,
+      "code": "0kpZyuRX"
+     },
+     "goN": {
+      "url": "#chon-link",
+      "ext": false,
+      "code": "0kpZyuRX"
+     },
+     "hasMarkup": false,
+     "ib": "100%",
+     "pay": "Daily",
+     "payT": null,
+     "cadence": "daily",
+     "daily": true,
+     "lic": [],
+     "top": false,
+     "dep": null,
+     "score": 4.5,
+     "cats": [
+      {
+       "key": "management",
+       "value": 4
+      },
+      {
+       "key": "spread",
+       "value": 5
+      },
+      {
+       "key": "platform",
+       "value": 4
+      },
+      {
+       "key": "withdrawal",
+       "value": 5
+      }
+     ],
+     "partner": false,
+     "joined": 290,
+     "updatedAt": "2026-10-24T09:05:46.000Z"
+    },
+    {
+     "slug": "ecmarkets",
+     "name": "ECMarkets",
+     "logo": "https://backcom.io/wp-content/uploads/2026/04/ec-markets-300x300.jpeg",
+     "type": "ECN",
+     "gold": {
+      "amount": 38,
+      "est": false,
+      "tier": "STD-PXX · +2 pips",
+      "label": "STD-PXX",
+      "tierKey": "std_pxx"
+     },
+     "goldN": {
+      "amount": 18,
+      "est": false,
+      "tier": "STD · Standard spread",
+      "label": "STD",
+      "tierKey": "std"
+     },
+     "max": {
+      "amount": 38,
+      "est": false,
+      "label": "Silver (XAG/USD)"
+     },
+     "maxN": {
+      "amount": 18,
+      "est": false,
+      "label": "Gold (XAU/USD)"
+     },
+     "go": {
+      "url": "https://go.backcom.io/ecmarkets?utm_source=web-en&utm_medium=hub_table&utm_campaign=broker-ecmarkets",
+      "ext": true,
+      "code": "8M5BL"
+     },
+     "goN": {
+      "url": "https://go.backcom.io/ecmarkets-no-markup?utm_source=web-en&utm_medium=hub_table&utm_campaign=broker-ecmarkets",
+      "ext": true,
+      "code": "U4J3H"
+     },
+     "hasMarkup": true,
+     "ib": "100%",
+     "pay": "Within minutes of order close",
+     "payT": null,
+     "cadence": "instant",
+     "daily": false,
+     "lic": [
+      "FCA",
+      "ASIC",
+      "FSA",
+      "FSCA"
+     ],
+     "top": true,
+     "dep": null,
+     "score": 4.4,
+     "cats": [
+      {
+       "key": "management",
+       "value": 4.3
+      },
+      {
+       "key": "spread",
+       "value": 4.5
+      },
+      {
+       "key": "platform",
+       "value": 4.4
+      },
+      {
+       "key": "withdrawal",
+       "value": 4.4
+      }
+     ],
+     "partner": false,
+     "joined": 190,
+     "updatedAt": "2026-11-19T02:42:33.000Z"
+    },
+    {
+     "slug": "ultima",
+     "name": "Ultima",
+     "logo": "https://backcom.io/wp-content/uploads/2025/12/ultima-300x300.jpeg",
+     "type": "ECN",
+     "gold": {
+      "amount": 22.4,
+      "est": false,
+      "tier": "Markup 2 link · Spread +2 pips",
+      "label": "Markup 2 link",
+      "tierKey": "markup_2"
+     },
+     "goldN": {
+      "amount": 6.4,
+      "est": false,
+      "tier": "No Markup link · Normal spread",
+      "label": "No Markup link",
+      "tierKey": "no_markup"
+     },
+     "max": {
+      "amount": 22.4,
+      "est": false,
+      "label": "Forex (all pairs)"
+     },
+     "maxN": {
+      "amount": 6.4,
+      "est": false,
+      "label": "Gold (XAU/USD)"
+     },
+     "go": {
+      "url": "https://go.backcom.io/ultima2pips?utm_source=web-en&utm_medium=hub_table&utm_campaign=broker-ultima",
+      "ext": true,
+      "code": "BX0KiiF3"
+     },
+     "goN": {
+      "url": "https://go.backcom.io/ultima-no-markup?utm_source=web-en&utm_medium=hub_table&utm_campaign=broker-ultima",
+      "ext": true,
+      "code": "yQAiI3Gi"
+     },
+     "hasMarkup": true,
+     "ib": "100%",
+     "pay": "Daily",
+     "payT": null,
+     "cadence": "daily",
+     "daily": true,
+     "lic": [],
+     "top": false,
+     "dep": null,
+     "score": 4.4,
+     "cats": [
+      {
+       "key": "management",
+       "value": 4.3
+      },
+      {
+       "key": "spread",
+       "value": 4.5
+      },
+      {
+       "key": "platform",
+       "value": 4.4
+      },
+      {
+       "key": "withdrawal",
+       "value": 4.4
+      }
+     ],
+     "partner": false,
+     "joined": 100,
+     "updatedAt": "2026-10-24T09:05:46.000Z"
+    },
+    {
+     "slug": "tmgm",
+     "name": "TMGM",
+     "logo": "https://backcom.io/media/2026/11/tmgm-logo.webp",
+     "type": null,
+     "gold": {
+      "amount": 18.4,
+      "est": false,
+      "tier": "Standard · Wider spreads than Classic, higher rebate",
+      "label": "Standard",
+      "tierKey": "standard"
+     },
+     "goldN": {
+      "amount": 8,
+      "est": false,
+      "tier": "Pro · Via its own IB code, wider gold spread than Classic",
+      "label": "Pro",
+      "tierKey": "pro"
+     },
+     "max": {
+      "amount": 18.4,
+      "est": false,
+      "label": "Silver (XAG/USD)"
+     },
+     "maxN": {
+      "amount": 8,
+      "est": false,
+      "label": "Gold (XAU/USD)"
+     },
+     "go": {
+      "url": "https://go.backcom.io/tmgm-standard?utm_source=web-en&utm_medium=hub_table&utm_campaign=broker-tmgm",
+      "ext": true,
+      "code": "IB1750391361F"
+     },
+     "goN": {
+      "url": "https://go.backcom.io/tmgm-pro?utm_source=web-en&utm_medium=hub_table&utm_campaign=broker-tmgm",
+      "ext": true,
+      "code": "IB1750391361I"
+     },
+     "hasMarkup": true,
+     "ib": null,
+     "pay": "Daily",
+     "payT": "Same day",
+     "cadence": "daily",
+     "daily": true,
+     "lic": [
+      "ASIC",
+      "VFSC",
+      "FSA",
+      "FSC"
+     ],
+     "top": true,
+     "dep": 100,
+     "score": 4.4,
+     "cats": [
+      {
+       "key": "management",
+       "value": 4.3
+      },
+      {
+       "key": "spread",
+       "value": 4.3
+      },
+      {
+       "key": "platform",
+       "value": 4.6
+      },
+      {
+       "key": "withdrawal",
+       "value": 4.6
+      }
+     ],
+     "partner": false,
+     "joined": 0,
+     "updatedAt": "2026-11-27T14:10:24.000Z"
+    }
+   ],
+   "locale": "en",
+   "t": {
+    "label": "Forex broker rebate comparison table",
+    "q": "Search brokers",
+    "qPh": "Search (e.g. XM)",
+    "sortBy": "Sort",
+    "sorts": {
+     "partner": "Priority partners",
+     "score": "Backcom.io Score",
+     "gold": "Highest gold rebate",
+     "dep": "Lowest deposit",
+     "az": "A–Z"
+    },
+    "others": "Other brokers",
+    "filterBy": "Show",
+    "filters": {
+     "daily": "Pays daily",
+     "dep": "Deposit ≤ $10",
+     "top": "FCA / ASIC licensed"
+    },
+    "normal": "Standard-spread links only",
+    "count": "{n} of {total} brokers",
+    "cols": {
+     "sel": "Cmp",
+     "name": "Broker",
+     "nameCode": "Broker · Code",
+     "gold": "Gold rebate (XAUUSD)",
+     "max": "Highest, any symbol",
+     "ib": "IB share",
+     "pay": "Payout",
+     "lic": "Licences",
+     "dep": "Min deposit",
+     "score": "Score"
+    },
+    "code": "Code",
+    "copy": "Copy code {code}",
+    "copied": "Copied",
+    "scoreLabel": "Backcom.io Score",
+    "cta": "Get Rebates",
+    "detail": "Details",
+    "existing": "Have an account?",
+    "noLic": "No data yet",
+    "unknown": "Not confirmed",
+    "unknownTier": "Standard-spread link not confirmed",
+    "none": "—",
+    "empty": "No broker matches these filters.",
+    "reset": "Clear Filters",
+    "sortLine": "Sorted by: {sort}",
+    "partnerLine": "Sorted by: priority partners first, then Backcom.io Score",
+    "withMarkup": "markup links included",
+    "onlyNormal": "standard-spread links only",
+    "foot": "≈ cells are estimates based on spread · Cent accounts = the base account rate ÷ 100 · Score = average of 4 component scores, the same number as each broker page.",
+    "sel": "Select {name} to compare",
+    "full": "3 brokers selected",
+    "picked": "Selected",
+    "compare": "Compare ({n})",
+    "hide": "Hide Comparison",
+    "clear": "Clear",
+    "cmpTitle": "Quick Comparison",
+    "perLot": "/lot"
+   }
+  }
+ },
+ {
+  "component": "PickCompare",
+  "chunk": [
+   "/_next/static/chunks/3oydny16h041t.js",
+   "/_next/static/chunks/34ns1_wdcmu68.js",
+   "/_next/static/chunks/3zpv-smfm7y5p.js",
+   "/_next/static/chunks/3uav081ov7jhd.js",
+   "/_next/static/chunks/0mq4pou7nkrw4.js",
+   "/_next/static/chunks/0lndga4314193.js",
+   "/_next/static/chunks/42ujrnudpb9f-.js"
+  ],
+  "props": {
+   "slugs": [
+    "exness",
+    "vantage",
+    "tickmill",
+    "ecmarkets",
+    "tmgm"
+   ],
+   "label": "Compare 5 Brokers"
+  }
+ },
+ {
+  "component": "FxCalc",
+  "chunk": [
+   "/_next/static/chunks/3oydny16h041t.js",
+   "/_next/static/chunks/34ns1_wdcmu68.js",
+   "/_next/static/chunks/3zpv-smfm7y5p.js",
+   "/_next/static/chunks/3uav081ov7jhd.js",
+   "/_next/static/chunks/0mq4pou7nkrw4.js",
+   "/_next/static/chunks/0lndga4314193.js",
+   "/_next/static/chunks/42ujrnudpb9f-.js"
+  ],
+  "props": {
+   "rows": [
+    {
+     "slug": "exness",
+     "name": "Exness",
+     "logo": "https://backcom.io/wp-content/uploads/2026/01/exness-300x300.jpeg",
+     "type": "Multi-Asset",
+     "gold": {
+      "amount": 7.96,
+      "est": false,
+      "tier": "Standard · 40% of spread",
+      "label": "Standard",
+      "tierKey": "standard"
+     },
+     "goldN": {
+      "amount": 7.96,
+      "est": false,
+      "tier": "Standard · 40% of spread",
+      "label": "Standard",
+      "tierKey": "standard"
+     },
+     "max": {
+      "amount": 34,
+      "est": false,
+      "label": "Silver (XAG/USD)"
+     },
+     "maxN": {
+      "amount": 34,
+      "est": false,
+      "label": "Silver (XAG/USD)"
+     },
+     "go": {
+      "url": "https://go.backcom.io/exness?utm_source=web-en&utm_medium=hub_table&utm_campaign=broker-exness",
+      "ext": true,
+      "code": "backcomio"
+     },
+     "goN": {
+      "url": "https://go.backcom.io/exness?utm_source=web-en&utm_medium=hub_table&utm_campaign=broker-exness",
+      "ext": true,
+      "code": "backcomio"
+     },
+     "hasMarkup": false,
+     "ib": "100%",
+     "pay": "Daily",
+     "payT": "Early morning UTC",
+     "cadence": "daily",
+     "daily": true,
+     "lic": [
+      "FCA",
+      "CySEC",
+      "FSA",
+      "FSC"
+     ],
+     "top": true,
+     "dep": 10,
+     "score": 4.8,
+     "cats": [
+      {
+       "key": "management",
+       "value": 4.7
+      },
+      {
+       "key": "spread",
+       "value": 5
+      },
+      {
+       "key": "platform",
+       "value": 4.7
+      },
+      {
+       "key": "withdrawal",
+       "value": 4.8
+      }
+     ],
+     "partner": true,
+     "joined": 1250,
+     "updatedAt": "2026-11-16T14:44:38.000Z"
+    },
+    {
+     "slug": "xm",
+     "name": "XM",
+     "logo": "https://backcom.io/wp-content/uploads/2025/12/xm-300x300.png",
+     "type": "Market Maker",
+     "gold": {
+      "amount": 18,
+      "est": false,
+      "tier": "Standard / Standard Micro",
+      "label": "Standard / Standard Micro",
+      "tierKey": "standard"
+     },
+     "goldN": {
+      "amount": 18,
+      "est": false,
+      "tier": "Standard / Standard Micro",
+      "label": "Standard / Standard Micro",
+      "tierKey": "standard"
+     },
+     "max": {
+      "amount": 81,
+      "est": false,
+      "label": "Silver (XAG/USD)"
+     },
+     "maxN": {
+      "amount": 81,
+      "est": false,
+      "label": "Silver (XAG/USD)"
+     },
+     "go": {
+      "url": "https://go.backcom.io/xm?utm_source=web-en&utm_medium=hub_table&utm_campaign=broker-xm",
+      "ext": true,
+      "code": "BCGLOBAL"
+     },
+     "goN": {
+      "url": "https://go.backcom.io/xm?utm_source=web-en&utm_medium=hub_table&utm_campaign=broker-xm",
+      "ext": true,
+      "code": "BCGLOBAL"
+     },
+     "hasMarkup": false,
+     "ib": "90%",
+     "pay": "Daily",
+     "payT": "01:00–02:00 UTC",
+     "cadence": "daily",
+     "daily": true,
+     "lic": [
+      "FSC",
+      "CySEC"
+     ],
+     "top": false,
+     "dep": 5,
+     "score": 4.6,
+     "cats": [
+      {
+       "key": "management",
+       "value": 4.7
+      },
+      {
+       "key": "spread",
+       "value": 4.3
+      },
+      {
+       "key": "platform",
+       "value": 4.6
+      },
+      {
+       "key": "withdrawal",
+       "value": 4.7
+      }
+     ],
+     "partner": true,
+     "joined": 900,
+     "updatedAt": "2026-11-16T17:03:40.000Z"
+    },
+    {
+     "slug": "hfm",
+     "name": "HFM",
+     "logo": "https://backcom.io/wp-content/uploads/2025/05/hfm-300x300.jpg",
+     "type": "Hybrid",
+     "gold": {
+      "amount": 18,
+      "est": false,
+      "tier": "Markup 1 link (SP43 spread)",
+      "label": "Markup 1 link (SP43 spread)",
+      "tierKey": "markup_1"
+     },
+     "goldN": {
+      "amount": 12,
+      "est": false,
+      "tier": "Premium",
+      "label": "Premium",
+      "tierKey": "premium"
+     },
+     "max": {
+      "amount": 18,
+      "est": false,
+      "label": "Gold (XAU/USD)"
+     },
+     "maxN": {
+      "amount": 16,
+      "est": false,
+      "label": "Bitcoin (BTC/USD)"
+     },
+     "go": {
+      "url": "https://go.backcom.io/hfmmarkup?utm_source=web-en&utm_medium=hub_table&utm_campaign=broker-hfm",
+      "ext": true,
+      "code": "p9o7f2ai25"
+     },
+     "goN": {
+      "url": "https://go.backcom.io/hfm?utm_source=web-en&utm_medium=hub_table&utm_campaign=broker-hfm",
+      "ext": true,
+      "code": "30513100"
+     },
+     "hasMarkup": true,
+     "ib": "100%",
+     "pay": "Daily",
+     "payT": "Morning",
+     "cadence": "daily",
+     "daily": true,
+     "lic": [
+      "FCA",
+      "CySEC",
+      "FSCA"
+     ],
+     "top": true,
+     "dep": 0,
+     "score": 4.5,
+     "cats": [
+      {
+       "key": "management",
+       "value": 4.5
+      },
+      {
+       "key": "spread",
+       "value": 4.3
+      },
+      {
+       "key": "platform",
+       "value": 4.6
+      },
+      {
+       "key": "withdrawal",
+       "value": 4.7
+      }
+     ],
+     "partner": true,
+     "joined": 580,
+     "updatedAt": "2026-11-19T02:42:33.000Z"
+    },
+    {
+     "slug": "vantage",
+     "name": "Vantage",
+     "logo": "https://backcom.io/wp-content/uploads/2026/03/idQAXq_VIl_logos.webp",
+     "type": "ECN",
+     "gold": {
+      "amount": 18,
+      "est": true,
+      "tier": "Standard — High Rebate link · Spread 32–36",
+      "label": "Standard — High Rebate link",
+      "tierKey": "supervip"
+     },
+     "goldN": {
+      "amount": 10,
+      "est": true,
+      "tier": "Standard STP (standard link) · Normal spread",
+      "label": "Standard STP (standard link)",
+      "tierKey": "standard"
+     },
+     "max": {
+      "amount": 18,
+      "est": true,
+      "label": "Gold (XAU/USD)"
+     },
+     "maxN": {
+      "amount": 10,
+      "est": true,
+      "label": "Gold (XAU/USD)"
+     },
+     "go": {
+      "url": "https://go.backcom.io/vantage-cao?utm_source=web-en&utm_medium=hub_table&utm_campaign=broker-vantage",
+      "ext": true,
+      "code": "supervip"
+     },
+     "goN": {
+      "url": "https://go.backcom.io/vantage?utm_source=web-en&utm_medium=hub_table&utm_campaign=broker-vantage",
+      "ext": true,
+      "code": "standard"
+     },
+     "hasMarkup": true,
+     "ib": "100%",
+     "pay": "Daily",
+     "payT": "02:00–04:00 UTC",
+     "cadence": "daily",
+     "daily": true,
+     "lic": [
+      "FCA",
+      "ASIC",
+      "VFSC",
+      "FSCA"
+     ],
+     "top": true,
+     "dep": 50,
+     "score": 4.5,
+     "cats": [
+      {
+       "key": "management",
+       "value": 4.3
+      },
+      {
+       "key": "spread",
+       "value": 4.6
+      },
+      {
+       "key": "platform",
+       "value": 4.7
+      },
+      {
+       "key": "withdrawal",
+       "value": 4.6
+      }
+     ],
+     "partner": true,
+     "joined": 390,
+     "updatedAt": "2026-11-16T13:36:59.000Z"
+    },
+    {
+     "slug": "icmarkets",
+     "name": "IC Markets",
+     "logo": "https://backcom.io/wp-content/uploads/2026/08/ICMarkets-300x300.png",
+     "type": "ECN",
+     "gold": {
+      "amount": 4,
+      "est": false,
+      "tier": "Standard",
+      "label": "Standard",
+      "tierKey": "standard"
+     },
+     "goldN": {
+      "amount": 4,
+      "est": false,
+      "tier": "Standard",
+      "label": "Standard",
+      "tierKey": "standard"
+     },
+     "max": {
+      "amount": 4,
+      "est": false,
+      "label": "Forex majors"
+     },
+     "maxN": {
+      "amount": 4,
+      "est": false,
+      "label": "Forex majors"
+     },
+     "go": {
+      "url": "https://go.backcom.io/icmarkets?utm_source=web-en&utm_medium=hub_table&utm_campaign=broker-icmarkets",
+      "ext": true,
+      "code": "95095"
+     },
+     "goN": {
+      "url": "https://go.backcom.io/icmarkets?utm_source=web-en&utm_medium=hub_table&utm_campaign=broker-icmarkets",
+      "ext": true,
+      "code": "95095"
+     },
+     "hasMarkup": false,
+     "ib": "$4/lot",
+     "pay": "Monthly",
+     "payT": null,
+     "cadence": "monthly",
+     "daily": false,
+     "lic": [
+      "ASIC",
+      "FSA",
+      "CySEC"
+     ],
+     "top": true,
+     "dep": null,
+     "score": 4.6,
+     "cats": [
+      {
+       "key": "management",
+       "value": 4.5
+      },
+      {
+       "key": "spread",
+       "value": 4.8
+      },
+      {
+       "key": "platform",
+       "value": 4.7
+      },
+      {
+       "key": "withdrawal",
+       "value": 4.2
+      }
+     ],
+     "partner": false,
+     "joined": 150,
+     "updatedAt": "2026-11-19T02:42:33.000Z"
+    },
+    {
+     "slug": "tickmill",
+     "name": "Tickmill",
+     "logo": "https://backcom.io/media/2026/11/tickmill-logo.webp",
+     "type": "Hybrid",
+     "gold": {
+      "amount": 16,
+      "est": false,
+      "tier": "Classic · From 1.6 pips",
+      "label": "Classic",
+      "tierKey": "classic"
+     },
+     "goldN": {
+      "amount": 16,
+      "est": false,
+      "tier": "Classic · From 1.6 pips",
+      "label": "Classic",
+      "tierKey": "classic"
+     },
+     "max": {
+      "amount": 16,
+      "est": false,
+      "label": "Gold (XAU/USD)"
+     },
+     "maxN": {
+      "amount": 16,
+      "est": false,
+      "label": "Gold (XAU/USD)"
+     },
+     "go": {
+      "url": "https://go.backcom.io/tickmill?utm_source=web-en&utm_medium=hub_table&utm_campaign=broker-tickmill",
+      "ext": true,
+      "code": "IB91051307_MT"
+     },
+     "goN": {
+      "url": "https://go.backcom.io/tickmill?utm_source=web-en&utm_medium=hub_table&utm_campaign=broker-tickmill",
+      "ext": true,
+      "code": "IB91051307_MT"
+     },
+     "hasMarkup": false,
+     "ib": null,
+     "pay": "Every Monday",
+     "payT": null,
+     "cadence": "weekly",
+     "daily": false,
+     "lic": [
+      "FCA",
+      "FSA",
+      "CySEC",
+      "FSCA"
+     ],
+     "top": true,
+     "dep": 100,
+     "score": 4.5,
+     "cats": [],
+     "partner": false,
+     "joined": 0,
+     "updatedAt": "2026-11-24T09:05:54.000Z"
+    },
+    {
+     "slug": "vtmarkets",
+     "name": "VTMarkets",
+     "logo": "https://backcom.io/wp-content/uploads/2026/04/vtmarkets.png",
+     "type": "ECN",
+     "gold": {
+      "amount": 12.8,
+      "est": false,
+      "tier": "EXP link",
+      "label": "EXP link",
+      "tierKey": "exp"
+     },
+     "goldN": "unknown",
+     "max": {
+      "amount": 64,
+      "est": false,
+      "label": "Silver (XAG/USD)"
+     },
+     "maxN": "unknown",
+     "go": {
+      "url": "https://go.backcom.io/vtmarkets?utm_source=web-en&utm_medium=hub_table&utm_campaign=broker-vtmarkets",
+      "ext": true,
+      "code": "0kpZyuRX"
+     },
+     "goN": {
+      "url": "#chon-link",
+      "ext": false,
+      "code": "0kpZyuRX"
+     },
+     "hasMarkup": false,
+     "ib": "100%",
+     "pay": "Daily",
+     "payT": null,
+     "cadence": "daily",
+     "daily": true,
+     "lic": [],
+     "top": false,
+     "dep": null,
+     "score": 4.5,
+     "cats": [
+      {
+       "key": "management",
+       "value": 4
+      },
+      {
+       "key": "spread",
+       "value": 5
+      },
+      {
+       "key": "platform",
+       "value": 4
+      },
+      {
+       "key": "withdrawal",
+       "value": 5
+      }
+     ],
+     "partner": false,
+     "joined": 290,
+     "updatedAt": "2026-10-24T09:05:46.000Z"
+    },
+    {
+     "slug": "ecmarkets",
+     "name": "ECMarkets",
+     "logo": "https://backcom.io/wp-content/uploads/2026/04/ec-markets-300x300.jpeg",
+     "type": "ECN",
+     "gold": {
+      "amount": 38,
+      "est": false,
+      "tier": "STD-PXX · +2 pips",
+      "label": "STD-PXX",
+      "tierKey": "std_pxx"
+     },
+     "goldN": {
+      "amount": 18,
+      "est": false,
+      "tier": "STD · Standard spread",
+      "label": "STD",
+      "tierKey": "std"
+     },
+     "max": {
+      "amount": 38,
+      "est": false,
+      "label": "Silver (XAG/USD)"
+     },
+     "maxN": {
+      "amount": 18,
+      "est": false,
+      "label": "Gold (XAU/USD)"
+     },
+     "go": {
+      "url": "https://go.backcom.io/ecmarkets?utm_source=web-en&utm_medium=hub_table&utm_campaign=broker-ecmarkets",
+      "ext": true,
+      "code": "8M5BL"
+     },
+     "goN": {
+      "url": "https://go.backcom.io/ecmarkets-no-markup?utm_source=web-en&utm_medium=hub_table&utm_campaign=broker-ecmarkets",
+      "ext": true,
+      "code": "U4J3H"
+     },
+     "hasMarkup": true,
+     "ib": "100%",
+     "pay": "Within minutes of order close",
+     "payT": null,
+     "cadence": "instant",
+     "daily": false,
+     "lic": [
+      "FCA",
+      "ASIC",
+      "FSA",
+      "FSCA"
+     ],
+     "top": true,
+     "dep": null,
+     "score": 4.4,
+     "cats": [
+      {
+       "key": "management",
+       "value": 4.3
+      },
+      {
+       "key": "spread",
+       "value": 4.5
+      },
+      {
+       "key": "platform",
+       "value": 4.4
+      },
+      {
+       "key": "withdrawal",
+       "value": 4.4
+      }
+     ],
+     "partner": false,
+     "joined": 190,
+     "updatedAt": "2026-11-19T02:42:33.000Z"
+    },
+    {
+     "slug": "ultima",
+     "name": "Ultima",
+     "logo": "https://backcom.io/wp-content/uploads/2025/12/ultima-300x300.jpeg",
+     "type": "ECN",
+     "gold": {
+      "amount": 22.4,
+      "est": false,
+      "tier": "Markup 2 link · Spread +2 pips",
+      "label": "Markup 2 link",
+      "tierKey": "markup_2"
+     },
+     "goldN": {
+      "amount": 6.4,
+      "est": false,
+      "tier": "No Markup link · Normal spread",
+      "label": "No Markup link",
+      "tierKey": "no_markup"
+     },
+     "max": {
+      "amount": 22.4,
+      "est": false,
+      "label": "Forex (all pairs)"
+     },
+     "maxN": {
+      "amount": 6.4,
+      "est": false,
+      "label": "Gold (XAU/USD)"
+     },
+     "go": {
+      "url": "https://go.backcom.io/ultima2pips?utm_source=web-en&utm_medium=hub_table&utm_campaign=broker-ultima",
+      "ext": true,
+      "code": "BX0KiiF3"
+     },
+     "goN": {
+      "url": "https://go.backcom.io/ultima-no-markup?utm_source=web-en&utm_medium=hub_table&utm_campaign=broker-ultima",
+      "ext": true,
+      "code": "yQAiI3Gi"
+     },
+     "hasMarkup": true,
+     "ib": "100%",
+     "pay": "Daily",
+     "payT": null,
+     "cadence": "daily",
+     "daily": true,
+     "lic": [],
+     "top": false,
+     "dep": null,
+     "score": 4.4,
+     "cats": [
+      {
+       "key": "management",
+       "value": 4.3
+      },
+      {
+       "key": "spread",
+       "value": 4.5
+      },
+      {
+       "key": "platform",
+       "value": 4.4
+      },
+      {
+       "key": "withdrawal",
+       "value": 4.4
+      }
+     ],
+     "partner": false,
+     "joined": 100,
+     "updatedAt": "2026-10-24T09:05:46.000Z"
+    },
+    {
+     "slug": "tmgm",
+     "name": "TMGM",
+     "logo": "https://backcom.io/media/2026/11/tmgm-logo.webp",
+     "type": null,
+     "gold": {
+      "amount": 18.4,
+      "est": false,
+      "tier": "Standard · Wider spreads than Classic, higher rebate",
+      "label": "Standard",
+      "tierKey": "standard"
+     },
+     "goldN": {
+      "amount": 8,
+      "est": false,
+      "tier": "Pro · Via its own IB code, wider gold spread than Classic",
+      "label": "Pro",
+      "tierKey": "pro"
+     },
+     "max": {
+      "amount": 18.4,
+      "est": false,
+      "label": "Silver (XAG/USD)"
+     },
+     "maxN": {
+      "amount": 8,
+      "est": false,
+      "label": "Gold (XAU/USD)"
+     },
+     "go": {
+      "url": "https://go.backcom.io/tmgm-standard?utm_source=web-en&utm_medium=hub_table&utm_campaign=broker-tmgm",
+      "ext": true,
+      "code": "IB1750391361F"
+     },
+     "goN": {
+      "url": "https://go.backcom.io/tmgm-pro?utm_source=web-en&utm_medium=hub_table&utm_campaign=broker-tmgm",
+      "ext": true,
+      "code": "IB1750391361I"
+     },
+     "hasMarkup": true,
+     "ib": null,
+     "pay": "Daily",
+     "payT": "Same day",
+     "cadence": "daily",
+     "daily": true,
+     "lic": [
+      "ASIC",
+      "VFSC",
+      "FSA",
+      "FSC"
+     ],
+     "top": true,
+     "dep": 100,
+     "score": 4.4,
+     "cats": [
+      {
+       "key": "management",
+       "value": 4.3
+      },
+      {
+       "key": "spread",
+       "value": 4.3
+      },
+      {
+       "key": "platform",
+       "value": 4.6
+      },
+      {
+       "key": "withdrawal",
+       "value": 4.6
+      }
+     ],
+     "partner": false,
+     "joined": 0,
+     "updatedAt": "2026-11-27T14:10:24.000Z"
+    }
+   ],
+   "t": {
+    "h2": "See How Much You Get Back",
+    "lots": "Gold lots per month",
+    "lot": "lots",
+    "modeOn": "Standard-spread links only",
+    "modeOff": "Markup links included · switch on \"Standard-spread links only\" in the table to compare like for like",
+    "perMonth": "/month",
+    "unknown": "Not confirmed",
+    "note": "Rebate per month = lots × the broker’s gold rebate. A rebate lowers the cost of each trade; it does not turn a losing strategy into a winning one."
+   }
+  }
+ },
+ {
+  "component": "PickCompare",
+  "chunk": [
+   "/_next/static/chunks/3oydny16h041t.js",
+   "/_next/static/chunks/34ns1_wdcmu68.js",
+   "/_next/static/chunks/3zpv-smfm7y5p.js",
+   "/_next/static/chunks/3uav081ov7jhd.js",
+   "/_next/static/chunks/0mq4pou7nkrw4.js",
+   "/_next/static/chunks/0lndga4314193.js",
+   "/_next/static/chunks/42ujrnudpb9f-.js"
+  ],
+  "props": {
+   "slugs": [
+    "xm",
+    "ecmarkets"
+   ],
+   "label": "Compare 2 Brokers"
+  }
+ }
+]

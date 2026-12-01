@@ -1,0 +1,149 @@
+{
+ "slug": "okx-fee-rebate-explained",
+ "lang": "en",
+ "url": "/en/okx-fee-rebate-explained",
+ "title": "OKX Fee Rebate: How The Rebate Works On Spot And Futures Trades",
+ "seoTitle": "OKX Fee Rebate 2026: How 50% Cashback Works",
+ "description": "OKX fee rebate explained: how a 50% partner rebate works on spot and futures fees, who pays each part, and a worked example on $1,000,000 of volume.",
+ "excerpt": "Who pays each part of an OKX rebate, how it differs from a VIP fee discount, what must…",
+ "category": "reviews",
+ "categoryName": "Reviews",
+ "categories": [
+  "reviews",
+  "crypto"
+ ],
+ "tags": [
+  "Crypto"
+ ],
+ "author": "backcom",
+ "reviewer": "jack",
+ "published": "2026-11-10",
+ "updated": "2026-11-16",
+ "publishedAt": "2026-11-10T00:00:00+00:00",
+ "updatedAt": "2026-11-16T03:32:37+00:00",
+ "readingMinutes": 10,
+ "cover": "/assets/img/posts/media/2026/11/okx-fee-rebate-cover-2.webp",
+ "coverAlt": "OKX fee rebate explained: a glass magnet pulling a gold coin back on a glossy black stage",
+ "coverCard": "/assets/img/posts/media/2026/11/okx-fee-rebate-cover-2-card.webp",
+ "summaryLabel": "Summary",
+ "summary": "An OKX fee rebate returns a share of fees already paid when the account is registered through a partner link, unlike a VIP discount, which lowers the fee at execution. The rebate page lists 50% of fees on spot and futures, 20% paid by OKX and 30% by the partner, so a month with no filled orders returns nothing.",
+ "toc": [
+  {
+   "id": "okx_fee_rebate_at_a_glance",
+   "text": "OKX Fee Rebate At A Glance",
+   "level": 2
+  },
+  {
+   "id": "how_the_okx_rebate_program_works",
+   "text": "How The OKX Rebate Program Works",
+   "level": 2
+  },
+  {
+   "id": "okx_vip_fee_discount_vs_partner_cashback_what_is_different",
+   "text": "OKX VIP Fee Discount Vs Partner Cashback: What Is Different",
+   "level": 2
+  },
+  {
+   "id": "okx_rebate_payout_who_pays_and_when",
+   "text": "OKX Rebate Payout: Who Pays And When",
+   "level": 2
+  },
+  {
+   "id": "worked_example_what_an_okx_cashback_returns_on_real_volume",
+   "text": "Worked Example: What An OKX Cashback Returns On Real Volume",
+   "level": 2
+  },
+  {
+   "id": "what_an_okx_rebate_does_not_cover",
+   "text": "What An OKX Rebate Does Not Cover",
+   "level": 2
+  },
+  {
+   "id": "conditions_that_decide_whether_you_get_paid",
+   "text": "Conditions That Decide Whether You Get Paid",
+   "level": 2
+  },
+  {
+   "id": "okx_rebates_on_this_site_terms_as_at_10_november_2026",
+   "text": "OKX Rebates On This Site: Terms As At 10 November 2026",
+   "level": 2
+  },
+  {
+   "id": "frequently_asked_questions_faq_about_okx_fee_rebates",
+   "text": "Frequently Asked Questions (FAQ) About OKX Fee Rebates",
+   "level": 2
+  },
+  {
+   "id": "how_does_the_okx_fee_rebate_work",
+   "text": "How Does The OKX Fee Rebate Work?",
+   "level": 3
+  },
+  {
+   "id": "is_an_okx_referral_fee_discount_the_same_as_a_vip_discount",
+   "text": "Is An OKX Referral Fee Discount The Same As A VIP Discount?",
+   "level": 3
+  },
+  {
+   "id": "can_i_get_an_okx_rebate_on_my_existing_account",
+   "text": "Can I Get An OKX Rebate On My Existing Account?",
+   "level": 3
+  },
+  {
+   "id": "how_often_is_the_okx_rebate_paid",
+   "text": "How Often Is The OKX Rebate Paid?",
+   "level": 3
+  },
+  {
+   "id": "conclusion_what_an_okx_fee_rebate_is_really_worth",
+   "text": "Conclusion: What An OKX Fee Rebate Is Really Worth",
+   "level": 2
+  }
+ ],
+ "html": "<p>An <strong>OKX fee rebate</strong> is a share of the trading fees you pay that comes back to you when your account is registered through a partner link. It is not the same as the lower fee OKX gives you for a higher VIP tier, and confusing the two is the most common mistake. In this article, BackComTrader explains who pays each part of the rebate, shows the arithmetic on realistic volume and lists the conditions that decide whether anything is paid. Fee rates come from our <a href=\"/en/okx-trading-fees-explained\">OKX trading fees review</a> (as at 8 November 2026) and rebate terms from the program page as at 10 November 2026. Both can change.</p>\n<h2 id=\"okx_fee_rebate_at_a_glance\">OKX Fee Rebate At A Glance</h2>\n<p><strong>An OKX rebate lowers your net cost after a fee is charged, while a VIP discount lowers the fee at the moment of the trade.</strong> Both reduce what trading costs, but they work in different places:</p>\n<ul><li><strong>VIP fee discount:</strong> applied by OKX at execution, based on your assets or 30-day volume.</li><li><strong>Partner rebate:</strong> a share of the fee you already paid, returned later by OKX and by the partner.</li><li><strong>Neither one changes</strong> your profit or loss on the trade, funding payments or slippage.</li></ul>\n<p>The OKX rebate page on this site lists <strong>50% of fees on spot and futures</strong>. Of that, 20% is paid by OKX and 30% is paid by the partner, with no minimum volume. The page was updated on 23 October 2026 and read again on 10 November 2026. The sections below show what those numbers mean in dollars.</p>\n<h2 id=\"how_the_okx_rebate_program_works\">How The OKX Rebate Program Works</h2>\n<figure><img src=\"/assets/img/posts/media/2026/11/okx-affiliate-faq-rebate-rate-payout-time.webp\" alt=\"OKX fee rebate rules in the Affiliate FAQ: commissions distributed within 1-2 hours and invitee rebate rate from 0% to 20%\" width=\"950\" height=\"872\" loading=\"lazy\" decoding=\"async\"><figcaption>OKX interface — Affiliate FAQ, Rebate Issue section</figcaption></figure>\n<p><strong>The OKX rebate program is funded by the commission OKX pays its affiliates, and it is calculated on the fees your own trades generate.</strong> OKX's <a href=\"https://www.okx.com/help/affiliate-faq\">affiliate FAQ</a>, updated on 15 September 2026, says commissions are normally distributed within 1 to 2 hours after a trade. It adds that delays of several hours can happen in extreme market conditions.</p>\n<p>The same FAQ explains that an affiliate can distribute part of its commission rate to invited users, with invitee rebate rates ranging from 0% to 20%. That is why rebate percentages differ so much between programs. Three consequences follow:</p>\n<ul><li><strong>No fees, no rebate.</strong> The rebate is a share of fees, so a month without filled orders returns nothing.</li><li><strong>The rate is set by the program terms,</strong> not by a universal OKX rule. Read the terms of the exact program you join.</li><li><strong>OKX can adjust its side over time.</strong> The rebate page says rates may be adjusted by the exchange.</li></ul>\n<p>Invited users can see their own rebate records in the OKX app under Campaign center, then My rewards. For detailed breakdowns, OKX tells invitees to contact the affiliate.</p>\n<h2 id=\"okx_vip_fee_discount_vs_partner_cashback_what_is_different\">OKX VIP Fee Discount Vs Partner Cashback: What Is Different</h2>\n<figure><img src=\"/assets/img/posts/media/2026/11/okx-vip-fee-levels-spot-table.webp\" alt=\"OKX VIP fee discount table for spot: regular user 0.08% maker and 0.10% taker, lower rates from VIP 1 by assets or 30-day volume\" width=\"1232\" height=\"887\" loading=\"lazy\" decoding=\"async\"><figcaption>OKX interface — Trading fee page, VIP levels on the Spot tab</figcaption></figure>\n<p><strong>An OKX VIP fee discount cuts the rate you are charged, while OKX cashback from a partner returns a share of the fee afterwards.</strong> The table compares them using the base rates from our fee review.</p>\n<div data-block=\"table\"><table><thead><tr><th>Item</th><th>VIP Fee Discount</th><th>Partner Rebate</th></tr></thead><tbody><tr><td>When it applies</td><td>At execution, as a lower rate</td><td>After the fee, as a payout</td></tr><tr><td>Spot base rate</td><td>0.080% maker, 0.100% taker</td><td>Share of whatever fee was charged</td></tr><tr><td>Requires</td><td>Assets or 30-day volume above a tier threshold</td><td>Registration through the partner link and a linked UID</td></tr><tr><td>Main risk</td><td>Holding more assets to qualify</td><td>A broken link or missed condition means no payout</td></tr><tr><td>Futures</td><td>Perpetual 0.020% maker, 0.050% taker at base</td><td>Same share applied to the futures fee</td></tr></tbody></table>\n</div>\n<p><strong>Reference rates from the <a href=\"https://www.okx.com/en-us/help/updates-to-global-fee-framework\">OKX global fee framework</a>, effective 25 November 2025 and checked 8 November 2026. OKX can change them, so check \"My trading fees\" in your own account before you trade.</strong></p>\n<p>Ask OKX support whether the rebate is calculated on the fee after a VIP discount or before it, and do not assume both benefits stack at a higher tier until you have that answer.</p>\n<h2 id=\"okx_rebate_payout_who_pays_and_when\">OKX Rebate Payout: Who Pays And When</h2>\n<p><strong>The OKX rebate payout has two parts that arrive at different times and from different payers.</strong> According to the program page, the split works like this:</p>\n<ol><li><strong>20% comes from OKX.</strong> It is processed automatically about 1 to 2 hours after you close an order and lands in your OKX Funding account.</li><li><strong>30% comes from the partner.</strong> It is paid every Monday into your rebate wallet in the app.</li></ol>\n<p>The page states that the rebate applies to every order, winning or losing. It does not change your fee tier, spreads or execution, and no withdrawal permission is needed. The two parts are the reason a single trade can show a small credit on OKX within hours and a larger one in the app days later.</p>\n<p>Compare the first payouts with your own fee records, because a mismatch is easier to fix in week one than in month three. If the 20% part never arrives on OKX, the UID link is the first thing to check. For more on how programs differ across exchanges, see our guide to <a href=\"/en/crypto-exchange-rebate-comparison\">crypto exchange rebate comparison</a>.</p>\n<h2 id=\"worked_example_what_an_okx_cashback_returns_on_real_volume\">Worked Example: What An OKX Cashback Returns On Real Volume</h2>\n<figure><img src=\"/assets/img/posts/media/2026/11/okx-cashback-worked-example-500-fees.webp\" alt=\"OKX cashback worked example: $500 in fees times a 50% rebate returns $250, leaving a net fee of $250\" width=\"1920\" height=\"1080\" loading=\"lazy\" decoding=\"async\"><figcaption>Worked Example: What An OKX Cashback Returns On Real Volume</figcaption></figure>\n<p><strong>The rebate is a fixed share of the fee, so the arithmetic is simple: fee paid, multiplied by 50%, equals the amount returned.</strong> The examples use the base rates above and the 50% terms on this site's rebate page. They are illustrations, not forecasts.</p>\n<div data-block=\"table\"><table><thead><tr><th>Scenario</th><th>Monthly Volume</th><th>Fee Rate</th><th>Fees Paid</th><th>Rebate At 50%</th><th>Net Fee</th></tr></thead><tbody><tr><td>Spot, taker</td><td>$200,000</td><td>0.100%</td><td>$200</td><td>$100</td><td>$100</td></tr><tr><td>Spot, maker</td><td>$200,000</td><td>0.080%</td><td>$160</td><td>$80</td><td>$80</td></tr><tr><td>Futures, maker</td><td>$1,000,000</td><td>0.020%</td><td>$200</td><td>$100</td><td>$100</td></tr><tr><td>Futures, taker</td><td>$1,000,000</td><td>0.050%</td><td>$500</td><td>$250</td><td>$250</td></tr></tbody></table>\n</div>\n<p><strong>The figures are calculated from the base rates checked on 8 November 2026 and the rebate terms read on 10 November 2026. Spread, slippage and funding are excluded.</strong></p>\n<p>The futures taker row matches the example on the rebate page: $500 of monthly fees returns $250, of which $100 comes from OKX and $150 from the partner, or $3,000 over twelve months at that volume. In the spot taker row, $40 comes from OKX and $60 from the partner.</p>\n<p>Note what the table does not show. A rebate does not change the cost of a losing trade, and it never replaces a stop-loss. A trader who loses $2,000 in a month and receives a $250 rebate still lost $1,750. Our explainer on <a href=\"/en/maker-vs-taker-fees-crypto\">maker vs taker fees in crypto</a> shows why the order type moves the starting fee more than the rebate does.</p>\n<h2 id=\"what_an_okx_rebate_does_not_cover\">What An OKX Rebate Does Not Cover</h2>\n<p><strong>An OKX rebate covers trading fees only, so several costs stay outside it.</strong> Do not expect the following to be returned:</p>\n<ul><li><strong>Funding payments.</strong> Funding is exchanged between longs and shorts at settlement, and OKX does not keep it.</li><li><strong>Slippage and spread.</strong> These come from market conditions, and <a href=\"/en/what-is-slippage-in-crypto\">slippage in crypto</a> can easily cost more than the fee itself.</li><li><strong>Deposit and withdrawal costs,</strong> including network fees.</li><li><strong>Fees paid before the UID was linked.</strong> The page states these are not returned retroactively.</li><li><strong>Products outside spot and futures.</strong> Other products follow the terms OKX and the partner publish at the time.</li></ul>\n<p>Confirm any edge case in the written terms rather than assuming it is covered. If a cost is not a trading fee, the safe assumption is that a fee rebate does not touch it, and your own records should show the same.</p>\n<h2 id=\"conditions_that_decide_whether_you_get_paid\">Conditions That Decide Whether You Get Paid</h2>\n<p><strong>An OKX rebate is only paid when the account is linked correctly, so the setup matters more than the percentage.</strong> The rebate page lists these steps for a new account:</p>\n<ol><li><strong>Register through the partner link before your first trade.</strong> Most exchanges cannot attach a rebate to trades that already happened.</li><li><strong>Link your account UID in the rebate app,</strong> so trades are tracked and rebates are credited. OKX shows your UID in the account profile, and the app asks for exactly that number.</li><li><strong>Link every sub-account separately.</strong> A new sub-account does not inherit the rebate.</li><li><strong>Check accruals every week or two,</strong> so a broken link is caught early.</li></ol>\n<p>Existing accounts are the hard case. The page describes a reconnect route, with approval usually around 15:00 UTC, and a separate invite-code route, with approval usually the same day. It does not explain how the two fit together. If OKX declines the request, ask OKX support before you change anything. A rebate is not a reason to move an account.</p>\n<p>Rules also differ by country of residence. Check that OKX accepts your KYC country before you register, and read our <a href=\"/en/is-okx-legit-review\">OKX safety and fees review</a> for the wider picture.</p>\n<h2 id=\"okx_rebates_on_this_site_terms_as_at_10_november_2026\">OKX Rebates On This Site: Terms As At 10 November 2026</h2>\n<p><strong>The OKX Rebates program on this site returns 50% of trading fees on spot and futures, with no minimum volume and no time limit.</strong> It covers perpetual and dated futures. The page splits the payment into 20% from OKX, paid hourly, and 30% from the partner, paid every Monday. Read the current terms, the calculator and the setup steps on the <a href=\"/en/exchange/okx\">OKX rebate page</a>.</p>\n<p>BackComTrader is an independent introducing broker (IB/affiliate) of OKX; rebates are paid from the commission the exchange pays BackComTrader. See the <a href=\"/en/risk-disclaimer\">risk disclaimer</a> for details. A rebate is not a reason to open an account, deposit funds or trade more than you planned.</p>\n<h2 id=\"frequently_asked_questions_faq_about_okx_fee_rebates\">Frequently Asked Questions (FAQ) About OKX Fee Rebates</h2>\n<div data-block=\"faq\"><details open><summary><h3 id=\"how_does_the_okx_fee_rebate_work\">How Does The OKX Fee Rebate Work?</h3>\n</summary><div data-role=\"answer\"><p>You register through a partner link and link your UID. Each time you pay a trading fee, a share of it returns as a rebate. On this site's rebate page that share is 50% on spot and futures, as at 10 November 2026. It does not cover funding payments or trading losses.</p>\n</div>\n</details>\n<details><summary><h3 id=\"is_an_okx_referral_fee_discount_the_same_as_a_vip_discount\">Is An OKX Referral Fee Discount The Same As A VIP Discount?</h3>\n</summary><div data-role=\"answer\"><p>No. A VIP discount lowers the fee at execution, based on assets or 30-day volume. A partner rebate, sometimes called a referral fee discount, returns part of the fee after you pay it. They have different conditions, so ask support whether they stack.</p>\n</div>\n</details>\n<details><summary><h3 id=\"can_i_get_an_okx_rebate_on_my_existing_account\">Can I Get An OKX Rebate On My Existing Account?</h3>\n</summary><div data-role=\"answer\"><p>Possibly, but not automatically. The rebate page describes a reconnect route and an invite-code route for existing accounts, and neither is guaranteed. Ask OKX support to check your case before you change anything.</p>\n</div>\n</details>\n<details><summary><h3 id=\"how_often_is_the_okx_rebate_paid\">How Often Is The OKX Rebate Paid?</h3>\n</summary><div data-role=\"answer\"><p>According to the terms on the rebate page, 20% is paid by OKX about 1 to 2 hours after an order closes and 30% is paid by the partner every Monday. OKX notes that delays of several hours can occur in extreme markets.</p>\n</div>\n</details>\n</div>\n<h2 id=\"conclusion_what_an_okx_fee_rebate_is_really_worth\">Conclusion: What An OKX Fee Rebate Is Really Worth</h2>\n<p><strong>An OKX fee rebate is worth a share of the fees you were going to pay anyway, nothing more.</strong> At the base rates, $1,000,000 of monthly futures taker volume costs about $500 in fees and a 50% rebate returns about $250. The value depends on your volume, order type and tier, and it is paid only when the registration and UID link are correct. Compare the net cost, read the conditions, and treat the rebate as a reduction of cost, not a source of profit.</p>\n<blockquote><p><strong>Disclaimer:</strong> This content is compiled by BackComTrader for information only and is not investment advice. Crypto assets and leveraged futures are volatile and you can lose your capital. Fees, VIP levels and rebate terms can change, and rules differ by country of residence. Check the current terms and your local regulations before you register or trade.</p>\n</blockquote>\n<aside data-block=\"top-brokers\" aria-label=\"Top Trusted Forex Brokers 2026\"><p data-role=\"badge\">★ Recommended</p>\n<p data-role=\"title\">Top Trusted Forex Brokers 2026</p>\n<ul><li><a href=\"https://go.backcom.io/exness\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/01/exness.webp\" alt=\"Exness\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Exness</strong><span data-role=\"rating\">4.9</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://go.backcom.io/xm\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/12/xm.webp\" alt=\"XM\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>XM</strong><span data-role=\"rating\">4.8</span><span data-role=\"label\">90% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://go.backcom.io/hfm\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/05/hfm.webp\" alt=\"HFM\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>HFM</strong><span data-role=\"rating\">4.7</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://go.backcom.io/vantage\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/03/idQAXq_VIl_logos.webp\" alt=\"Vantage\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Vantage</strong><span data-role=\"rating\">4.6</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://ic.com/?camp=95095\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/08/ICMarkets.webp\" alt=\"IC Markets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>IC Markets</strong><span data-role=\"rating\">4.6</span><span data-role=\"label\">$4 / lot Rebate</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://vtm.pro/la5-com/vi/0kpZyuRX\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/04/vtmarkets.webp\" alt=\"VTMarkets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>VTMarkets</strong><span data-role=\"rating\">4.5</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://go.backcom.io/ecmarkets\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/04/ec-markets.webp\" alt=\"ECMarkets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>ECMarkets</strong><span data-role=\"rating\">4.4</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://ultgo.com/la-com/ENGLISH/BX0KiiF3\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/12/ultima.webp\" alt=\"Ultima\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Ultima</strong><span data-role=\"rating\">4.4</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li></ul>\n</aside>",
+ "faq": [
+  {
+   "q": "How Does The OKX Fee Rebate Work?",
+   "a": "You register through a partner link and link your UID. Each time you pay a trading fee, a share of it returns as a rebate. On this site's rebate page that share is 50% on spot and futures, as at 10 November 2026. It does not cover funding payments or trading losses."
+  },
+  {
+   "q": "Is An OKX Referral Fee Discount The Same As A VIP Discount?",
+   "a": "No. A VIP discount lowers the fee at execution, based on assets or 30-day volume. A partner rebate, sometimes called a referral fee discount, returns part of the fee after you pay it. They have different conditions, so ask support whether they stack."
+  },
+  {
+   "q": "Can I Get An OKX Rebate On My Existing Account?",
+   "a": "Possibly, but not automatically. The rebate page describes a reconnect route and an invite-code route for existing accounts, and neither is guaranteed. Ask OKX support to check your case before you change anything."
+  },
+  {
+   "q": "How Often Is The OKX Rebate Paid?",
+   "a": "According to the terms on the rebate page, 20% is paid by OKX about 1 to 2 hours after an order closes and 30% is paid by the partner every Monday. OKX notes that delays of several hours can occur in extreme markets."
+  }
+ ],
+ "related": [
+  "binance-vs-okx-futures-fees",
+  "how-to-check-forex-broker-license-steps",
+  "trusted-gold-trading-broker-criteria"
+ ],
+ "alternates": {
+  "en": "/en/okx-fee-rebate-explained"
+ },
+ "blocks": [
+  "faq",
+  "table",
+  "top-brokers"
+ ],
+ "source": "https://backcom.io/en/okx-fee-rebate-explained",
+ "listReadingMinutes": 10,
+ "images": [
+  "/assets/img/posts/media/2026/11/okx-affiliate-faq-rebate-rate-payout-time.webp",
+  "/assets/img/posts/media/2026/11/okx-vip-fee-levels-spot-table.webp",
+  "/assets/img/posts/media/2026/11/okx-cashback-worked-example-500-fees.webp",
+  "/assets/img/posts/uploads/2026/01/exness.webp",
+  "/assets/img/posts/uploads/2025/12/xm.webp",
+  "/assets/img/posts/uploads/2025/05/hfm.webp",
+  "/assets/img/posts/uploads/2026/03/idQAXq_VIl_logos.webp",
+  "/assets/img/posts/uploads/2026/08/ICMarkets.webp",
+  "/assets/img/posts/uploads/2026/04/vtmarkets.webp",
+  "/assets/img/posts/uploads/2026/04/ec-markets.webp",
+  "/assets/img/posts/uploads/2025/12/ultima.webp"
+ ]
+}

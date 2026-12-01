@@ -1,0 +1,187 @@
+{
+ "seo": {
+  "title": "Rebate Account Checker — Exness, XM, Vantage, HFM & Crypto",
+  "description": "Enter your email, UID or account number to check for free whether your Exness, XM, Vantage, HFM or crypto exchange account is under the BackComTrader partner code.",
+  "h1": "Check If Your Account Is Under BackComTrader",
+  "lead": "Enter your email, UID or account number to see right away whether your account sits under the BackComTrader partner code — before you trade or contact support.",
+  "badge": "Free · No sign-up needed",
+  "menuLabel": "Account Checker",
+  "menuDesc": "Is your account under BackComTrader?"
+ },
+ "form": {
+  "forex": "Forex",
+  "crypto": "Crypto",
+  "pickBroker": "Choose the broker you signed up with",
+  "legendAuto": "Checked automatically, instant result",
+  "legendManual": "No live connection yet — checked by our support team",
+  "tagAuto": "Instant",
+  "tagManual": "Manual",
+  "viCryptoNote": "",
+  "labelEmail": "{broker} account email",
+  "labelXm": "XM MT4/MT5 account number",
+  "labelHfm": "HFM Wallet ID or account number",
+  "labelUid": "{broker} UID",
+  "labelManual": "{broker} email or account number",
+  "hintExness": "Use the exact email you log in to the Exness Personal Area with.",
+  "hintVantage": "Use the exact email you log in to the Vantage client portal with.",
+  "hintXm": "XM does not allow lookups by email — use your trading account number.",
+  "hintHfm": "Your Wallet ID is under Wallet in the HFM client area.",
+  "hintUid": "Open the {broker} app and tap your avatar — the UID is the number under your nickname. Use your main account UID, not a sub-account.",
+  "hintManual": "{broker} has no live connection yet — send your details and our support team will check for you.",
+  "phEmail": "name@example.com",
+  "phAccount": "e.g. 310452852",
+  "phUid": "e.g. 48291037",
+  "where": "Where do I find it?",
+  "captcha": "Verify you are human",
+  "submit": "Check Now",
+  "submitManual": "Ask Support To Check",
+  "checking": "Checking…",
+  "privacy": "We never ask for passwords · no names or balances shown",
+  "remaining": "{n}/{max} checks left in 24 hours"
+ },
+ "errors": {
+  "invalidEmail": "That email does not look right, e.g. name@gmail.com.",
+  "invalidAccount": "Account numbers contain digits only (5–12 digits).",
+  "invalidWallet": "Wallet IDs and account numbers contain digits only (4–12 digits).",
+  "invalidUid": "UIDs contain digits only (4–20 digits).",
+  "captcha": "We could not verify you are human. Tap Check Now again.",
+  "network": "Could not connect. Please try again in a few seconds.",
+  "generic": "Something went wrong while checking. Please try again."
+ },
+ "result": {
+  "eyebrow": {
+   "da-ve": "Matched",
+   "chua-ve": "Not matched",
+   "dong-bo": "Checking",
+   "chua-kiem": "No result yet",
+   "het-luot": "Paused"
+  },
+  "title": {
+   "da-ve": "Under BackComTrader",
+   "chua-ve": "Not Under BackComTrader Yet",
+   "dong-bo": "Syncing With {broker}",
+   "chua-kiem": "Could Not Check Automatically",
+   "het-luot": "No Checks Left"
+  },
+  "text": {
+   "da-ve": "This {broker} account sits under the BackComTrader partner code, so it qualifies for rebates. Open BackComTrader App to track your rebates by day and withdraw to your wallet.",
+   "chua-ve": "This account is not under the BackComTrader partner code yet, so it does not earn rebates.",
+   "dong-bo": "This email is not in the latest client list yet, so we are asking {broker} again — this usually takes 1 to 5 minutes. Keep this page open; the result appears by itself.",
+   "chua-kiem": "{broker} has no live connection yet, or it is not responding right now. We never say “not under BackComTrader” without data — contact support and our team will check for you.",
+   "het-luot": "Each device can run {max} checks every 24 hours, so nobody can look up other people’s accounts. Try again in {wait}, or contact support."
+  },
+  "textLeftIb": "This account used to be under BackComTrader but has moved to another partner, so it does not earn rebates right now.",
+  "textBusy": "We are handling many {broker} checks right now. Please try again in a few minutes, or contact support.",
+  "labelBroker": "Broker",
+  "labelEmail": "Email",
+  "labelAccount": "Account number",
+  "labelWallet": "Wallet ID",
+  "labelUid": "UID",
+  "labelInfo": "Details",
+  "labelSource": "Source",
+  "labelCheckedAt": "Checked at",
+  "sourceLive": "Live data from {broker}",
+  "sourceManual": "Checked by our support team",
+  "sourceChecking": "Asking {broker}",
+  "guideTitle": "How To Move Your Account To BackComTrader",
+  "waysExness": [
+   {
+    "title": "Open a new account",
+    "text": "sign up for Exness with a different email through the BackComTrader link; your existing ID documents still work."
+   },
+   {
+    "title": "Change partner",
+    "text": "send “Change partner” in Exness Live Chat, paste the BackComTrader partner link and wait 24–48 hours."
+   }
+  ],
+  "waysForex": [
+   {
+    "title": "Change partner",
+    "text": "follow the {broker} partner-change guide on its BackComTrader page."
+   },
+   {
+    "title": "Ask support",
+    "text": "if {broker} does not allow a change, contact support before opening a new account."
+   }
+  ],
+  "waysCrypto": [
+   {
+    "title": "Open a new account",
+    "text": "sign up for {broker} with a different email through the BackComTrader link."
+   },
+   {
+    "title": "Ask support",
+    "text": "if {broker} only allows one verified account, contact support before you do anything."
+   }
+  ],
+  "delayTip": "Signed up in the last few hours? Broker data can lag — try again in 30 minutes.",
+  "syncProgress": "Waited {s} seconds · re-checking every 10 seconds · up to 6 minutes",
+  "cta": {
+   "trackApp": "Track Rebates In BackComTrader App",
+   "login": "Log In",
+   "register": "Sign Up For {broker} With BackComTrader",
+   "guide": "See The Partner-Change Guide",
+   "support": "Contact Support",
+   "stop": "Stop Checking",
+   "another": "Check Another Account",
+   "openApp": "Open BackComTrader App"
+  }
+ },
+ "howTo": {
+  "h2": "Where To Find Your Email, UID Or Account Number",
+  "items": [
+   {
+    "broker": "Exness",
+    "what": "Email",
+    "where": "The exact email you use to log in to the Exness Personal Area."
+   },
+   {
+    "broker": "XM",
+    "what": "MT4/MT5 account number",
+    "where": "In the XM welcome email and at the top of your Account Overview page."
+   },
+   {
+    "broker": "Vantage",
+    "what": "Email",
+    "where": "The exact email you use to log in to the Vantage client portal."
+   },
+   {
+    "broker": "HFM",
+    "what": "Wallet ID or account number",
+    "where": "Wallet ID is under Wallet in the client area; account numbers are in your trading accounts list."
+   },
+   {
+    "broker": "Crypto exchanges",
+    "what": "UID",
+    "where": "Open the exchange app and tap your avatar at the top — the UID is the number under your nickname."
+   }
+  ]
+ },
+ "faq": {
+  "h2": "Frequently Asked Questions",
+  "items": [
+   {
+    "q": "Does checking cost anything or need an account?",
+    "a": "No. The page is free and needs no login. Each device can run 5 checks every 24 hours."
+   },
+   {
+    "q": "Why does it say Not Under BackComTrader when I signed up through the BackComTrader link?",
+    "a": "Usually the account was opened before using the link, was registered with another email, or the broker has not updated yet — Exness and Vantage can lag a few hours. Try again later, or follow the steps in the result to move your account."
+   },
+   {
+    "q": "What information does the page collect?",
+    "a": "The page only uses your email, UID or account number to ask the broker and show whether it matches. It never asks for passwords and never shows names or balances."
+   },
+   {
+    "q": "My account is under BackComTrader — where do I get my rebates?",
+    "a": "Create a BackComTrader App account and link your broker account to see rebates by day and withdraw to your wallet."
+   }
+  ]
+ },
+ "appCta": {
+  "h2": "Track Your Rebates Every Day In BackComTrader App",
+  "text": "Account already under BackComTrader? Link it in the App to see rebates by broker and by day, and withdraw to your wallet. Completely free, no hidden fees.",
+  "register": "Create A BackComTrader App Account",
+  "login": "Log In"
+ }
+}

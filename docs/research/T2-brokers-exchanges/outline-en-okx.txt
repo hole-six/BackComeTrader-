@@ -1,0 +1,190 @@
+main#main
+    div.bc-page-band.-z-10.-translate-x-1/2
+      div.bc-hero-band
+      div.bc-hero-dots
+    div#bk2-top.bk2
+      nav
+        a href=/en | Home
+        a href=/en/exchange | Crypto Exchanges
+        div.bk2-hero.bc-spot
+              img src=https://backcom.io/wp-content/uploads/2025/06/okx-logo.png
+              h1 | OKX Rebates
+                a href=#overview
+        aside#bk2-cta.bk4-offer
+                lineargradient#bk-gem-g
+            ul
+            button.bk2-copy
+          a.bk2-cta href=https://go.backcom.io/okx?utm_source=web-en&utm_medium=broker_hero&utm_campaign=broker-okx
+          a href=#existing-account | Already Trading On OKX?
+            a href=#existing-account | Already trade on OKX? See how to claim rebates on an existing account.
+            ul
+          ul.bk4-strip
+      nav.bk2-nav.sticky.-mx-4
+        ul
+            a.bk2-navlink href=#how-to | How To Join
+            a.bk2-navlink href=#existing-account | Existing Account
+            a.bk2-navlink href=#calculator | Calculator
+            a.bk2-navlink href=#payout | How It’s Paid
+            a.bk2-navlink href=#overview | Safety
+            a.bk2-navlink href=#faq | FAQ
+        div#bk2-body
+          section#how-to.bk2-sec.bk2-guide
+            h2.bk2-h2 | How To Get OKX Rebates
+                    button.bk2-copy.!h-10.!w-auto
+                    a.bk2-cta href=https://go.backcom.io/okx?utm_source=web-en&utm_medium=broker_hero&utm_campaign=broker-okx
+          section#existing-account.bk2-sec
+            h2.bk2-h2 | Already Trading On OKX?
+                  span.bc-cf
+                    span.bc-cf-row
+                      span.bc-cf-lbl | Reconnect Users link
+                      span.bc-cf-val
+                        a href=https://okx.com/ul/f1IP61?channelId=25832986&rebindCode=S1XU7W3K | okx.com/ul/f1IP61?channelId=25832986&rebindCode=S1XU7W3K
+                      button.bc-cf-copy
+                        svg.bc-cf-ic
+                        svg.bc-cf-ok
+              button.bk2-copy.!h-10.!w-auto
+              a.bk2-cta href=https://go.backcom.io/okx?utm_source=web-en&utm_medium=broker_hero&utm_campaign=broker-okx
+          section#notes.bk2-sec
+            h2.bk2-h2 | Notes For Joining The OKX Rebate Program
+                h3
+                ul.divide-y.divide-hairline
+                h3
+                ul.divide-y.divide-hairline
+          section#calculator.bk2-sec
+            h2.bk2-h2 | OKX Rebate Calculator
+                  input#_R_38ld5fiv5t6ivb_-vol.bk4-num
+                    button.bk4-chip-btn | $100K
+                    button.bk4-chip-btn | $1M
+                    button.bk4-chip-btn | $10M
+                    input#_R_38ld5fiv5t6ivb_-rate.bk4-num
+                    button.bk4-chip-btn | 0.02%
+                    button.bk4-chip-btn | 0.05%
+                    button.bk4-chip-btn | 0.10%
+                  ul.divide-y.divide-hairline
+          section#payout.bk2-sec
+            h2.bk2-h2 | How The OKX Rebate Is Paid
+            ul
+          section#how-it-works.bk2-sec
+            h2.bk2-h2 | How OKX Rebates Work
+            ul.divide-y.divide-hairline
+                  h3 | Real Fees Back
+                  h3 | Every Order Counts
+                  h3 | No Time Limit
+          section#overview.bk2-sec
+            h2.bk2-h2 | Is OKX Safe?
+                ul
+                h3.bk2-h3 | Specifications
+                      a href=https://www.okx.com | www.okx.com
+              h3.bk2-h3 | Pros & Cons
+                  h3
+                  ul.divide-y.divide-hairline
+                  h3
+                  ul.divide-y.divide-hairline
+              a href=/en/exchange/bybit | Bybit
+              a href=/en/exchange/bingx | BingX
+              a href=/en/exchange/binance | Binance
+          section#guide.bk2-sec
+              input#bk2-more.bk2-more-t
+                  h2#okx-fees-why-they-matter-more-than-most-traders-think | OKX Fees: Why They Matter More Than Most Traders Think
+                  h2#how-the-50-okx-rebate-works | How The 50% OKX Rebate Works
+                  ul
+                  h2#what-makes-okx-worth-trading-on | What Makes OKX Worth Trading On
+                  h2#getting-the-most-out-of-your-rebate | Getting The Most Out Of Your Rebate
+                  ul
+                    a href=https://backcom.io/en/exchange/bybit | Bybit
+                    a href=https://backcom.io/en/exchange/binance | Binance
+                    a href=https://backcom.io/en/exchange/bingx | BingX
+          section#others.bk2-sec
+            h2.bk2-h2 | Compare OKX With Other Exchanges
+              table.bk2-table.bk4-cmp
+                          img src=https://backcom.io/wp-content/uploads/2025/06/okx-logo-300x300.png
+                      a href=/en/exchange/bybit
+                          img src=https://backcom.io/wp-content/uploads/2025/07/bybit-logo-white-1-300x300.png
+                      a href=/en/exchange/bingx
+                          img src=https://backcom.io/wp-content/uploads/2025/09/bingx-300x300.png
+                      a href=/en/exchange/binance
+                          img src=https://backcom.io/wp-content/uploads/2025/06/binance-square-300x300.png
+                      a href=/en/exchange/bitget
+                          img src=https://backcom.io/wp-content/uploads/2025/09/bitget-300x300.png
+                      a href=/en/exchange/mexc
+                          img src=https://backcom.io/wp-content/uploads/2025/09/mexc-square-300x300.png
+                      a href=/en/exchange/gate-io
+                          img src=https://backcom.io/wp-content/uploads/2025/12/gateio-300x300.png
+                      a href=/en/exchange/kucoin
+                          img src=https://backcom.io/wp-content/uploads/2025/09/kucoin-square-300x300.png
+                      a href=/en/exchange/bitunix
+                          img src=https://backcom.io/wp-content/uploads/2026/09/bitunix-icon.png
+              a href=/en/exchange
+          section#faq.bk2-sec
+            h2.bk2-h2 | OKX Rebate FAQ
+              details.bk2-faq.group
+                summary
+              details.bk2-faq.group
+                summary
+              details.bk2-faq.group
+                summary
+              details.bk2-faq.group
+                summary
+              details.bk2-faq.group
+                summary
+              details.bk2-faq.group
+                summary
+          section#reviews.bk2-sec
+            h2.bk2-h2 | User Reviews
+                            button
+                            button
+                            button
+                            button
+                            button
+                      input#rv2_management5
+                      input#rv2_management4
+                      input#rv2_management3
+                      input#rv2_management2
+                      input#rv2_management1
+                      input#rv2_spread5
+                      input#rv2_spread4
+                      input#rv2_spread3
+                      input#rv2_spread2
+                      input#rv2_spread1
+                      input#rv2_platform5
+                      input#rv2_platform4
+                      input#rv2_platform3
+                      input#rv2_platform2
+                      input#rv2_platform1
+                      input#rv2_withdrawal5
+                      input#rv2_withdrawal4
+                      input#rv2_withdrawal3
+                      input#rv2_withdrawal2
+                      input#rv2_withdrawal1
+                input.bk2-rvin
+                    input
+                  button | Submit review
+          section#about.bk2-sec
+            h2.bk2-h2 | About This Review
+                  img src=/brand/kit/backcomio-icon-lime.svg
+                    h3 | Data source
+                    h3 | Disclosure
+        aside
+                  img src=https://backcom.io/wp-content/uploads/2025/06/okx-logo.png
+              a.bk2-cta href=https://go.backcom.io/okx?utm_source=web-en&utm_medium=broker_hero&utm_campaign=broker-okx
+            nav.bk2-toc
+                  a.bk2-toclink href=#how-to | How To Join
+                  a.bk2-toclink href=#existing-account | Existing Account
+                  a.bk2-toclink href=#notes | Notes
+                  a.bk2-toclink href=#calculator | Calculator
+                  a.bk2-toclink href=#payout | How It’s Paid
+                  a.bk2-toclink href=#how-it-works | How It Works
+                  a.bk2-toclink href=#overview | Safety
+                  a.bk2-toclink href=#guide | In-Depth Guide
+                        a.bk2-toclink.bk2-toclink--sub href=#okx-fees-why-they-matter-more-than-most-traders-think | OKX Fees: Why They Matter More Than Most Traders Think
+                        a.bk2-toclink.bk2-toclink--sub href=#how-the-50-okx-rebate-works | How The 50% OKX Rebate Works
+                        a.bk2-toclink.bk2-toclink--sub href=#what-makes-okx-worth-trading-on | What Makes OKX Worth Trading On
+                        a.bk2-toclink.bk2-toclink--sub href=#getting-the-most-out-of-your-rebate | Getting The Most Out Of Your Rebate
+                  a.bk2-toclink href=#others | Compare Exchanges
+                  a.bk2-toclink href=#faq | FAQ
+                  a.bk2-toclink href=#reviews | Reviews
+                  a.bk2-toclink href=#about | About This Review
+              a href=#bk2-top
+      div#bk2-mbar.bk2-mbar.fixed
+            img src=https://backcom.io/wp-content/uploads/2025/06/okx-logo.png
+          a href=https://go.backcom.io/okx?utm_source=web-en&utm_medium=broker_hero&utm_campaign=broker-okx | Get Rebate Now

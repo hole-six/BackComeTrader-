@@ -1,0 +1,531 @@
+[
+ {
+  "component": "OutletBoundary",
+  "props": {}
+ },
+ {
+  "component": "ViewportBoundary",
+  "props": {}
+ },
+ {
+  "component": "MetadataBoundary",
+  "props": {}
+ },
+ {
+  "component": "SpotlightRoot",
+  "props": {}
+ },
+ {
+  "component": "ThemeToggle",
+  "props": {
+   "label": "Đổi chế độ sáng/tối"
+  }
+ },
+ {
+  "component": "MenuBehaviour",
+  "props": {}
+ },
+ {
+  "component": "BrokerPageClient",
+  "props": {
+   "locale": "vi"
+  }
+ },
+ {
+  "component": "RevealRoot",
+  "props": {}
+ },
+ {
+  "component": "RebateCalc",
+  "props": {
+   "kind": "forex",
+   "tiers": [
+    {
+     "key": "std_pxx",
+     "label": "STD-PXX",
+     "hue": "#9aa3ad",
+     "icon": [
+      "$",
+      "svg",
+      null,
+      {
+       "viewBox": "0 0 24 24",
+       "width": 20,
+       "height": 20,
+       "fill": "none",
+       "stroke": "currentColor",
+       "strokeWidth": 1.8,
+       "strokeLinecap": "round",
+       "strokeLinejoin": "round",
+       "aria-hidden": true,
+       "children": [
+        [
+         "$",
+         "rect",
+         null,
+         {
+          "x": "3.5",
+          "y": "5.5",
+          "width": "17",
+          "height": "13",
+          "rx": "2.5"
+         }
+        ],
+        [
+         "$",
+         "path",
+         null,
+         {
+          "d": "M3.5 10h17M7 15h4"
+         }
+        ]
+       ]
+      }
+     ],
+     "art": "$undefined"
+    },
+    {
+     "key": "std_px",
+     "label": "STD-PX",
+     "hue": "#9aa3ad",
+     "icon": [
+      "$",
+      "svg",
+      null,
+      {
+       "viewBox": "0 0 24 24",
+       "width": 20,
+       "height": 20,
+       "fill": "none",
+       "stroke": "currentColor",
+       "strokeWidth": 1.8,
+       "strokeLinecap": "round",
+       "strokeLinejoin": "round",
+       "aria-hidden": true,
+       "children": [
+        [
+         "$",
+         "rect",
+         null,
+         {
+          "x": "3.5",
+          "y": "5.5",
+          "width": "17",
+          "height": "13",
+          "rx": "2.5"
+         }
+        ],
+        [
+         "$",
+         "path",
+         null,
+         {
+          "d": "M3.5 10h17M7 15h4"
+         }
+        ]
+       ]
+      }
+     ],
+     "art": "$undefined"
+    },
+    {
+     "key": "std",
+     "label": "STD",
+     "hue": "#9aa3ad",
+     "icon": [
+      "$",
+      "svg",
+      null,
+      {
+       "viewBox": "0 0 24 24",
+       "width": 20,
+       "height": 20,
+       "fill": "none",
+       "stroke": "currentColor",
+       "strokeWidth": 1.8,
+       "strokeLinecap": "round",
+       "strokeLinejoin": "round",
+       "aria-hidden": true,
+       "children": [
+        [
+         "$",
+         "rect",
+         null,
+         {
+          "x": "3.5",
+          "y": "5.5",
+          "width": "17",
+          "height": "13",
+          "rx": "2.5"
+         }
+        ],
+        [
+         "$",
+         "path",
+         null,
+         {
+          "d": "M3.5 10h17M7 15h4"
+         }
+        ]
+       ]
+      }
+     ],
+     "art": "$undefined"
+    },
+    {
+     "key": "ecn_uv",
+     "label": "ECN-UV",
+     "hue": "#2dd4bf",
+     "icon": [
+      "$",
+      "svg",
+      null,
+      {
+       "viewBox": "0 0 24 24",
+       "width": 20,
+       "height": 20,
+       "fill": "none",
+       "stroke": "currentColor",
+       "strokeWidth": 1.8,
+       "strokeLinecap": "round",
+       "strokeLinejoin": "round",
+       "aria-hidden": true,
+       "children": [
+        [
+         "$",
+         "circle",
+         null,
+         {
+          "cx": "6",
+          "cy": "6.5",
+          "r": "2.2"
+         }
+        ],
+        [
+         "$",
+         "circle",
+         null,
+         {
+          "cx": "18",
+          "cy": "6.5",
+          "r": "2.2"
+         }
+        ],
+        [
+         "$",
+         "circle",
+         null,
+         {
+          "cx": "12",
+          "cy": "17.5",
+          "r": "2.2"
+         }
+        ],
+        [
+         "$",
+         "path",
+         null,
+         {
+          "d": "M8.2 6.5h7.6M7.1 8.4l3.8 7.2M16.9 8.4l-3.8 7.2"
+         }
+        ]
+       ]
+      }
+     ],
+     "art": "$undefined"
+    },
+    {
+     "key": "c_std_pxx",
+     "label": "Cent STD-PXX",
+     "hue": "#f5c542",
+     "icon": [
+      "$",
+      "svg",
+      null,
+      {
+       "viewBox": "0 0 24 24",
+       "width": 20,
+       "height": 20,
+       "fill": "none",
+       "stroke": "currentColor",
+       "strokeWidth": 1.8,
+       "strokeLinecap": "round",
+       "strokeLinejoin": "round",
+       "aria-hidden": true,
+       "children": [
+        [
+         "$",
+         "circle",
+         null,
+         {
+          "cx": "12",
+          "cy": "12",
+          "r": "8.5"
+         }
+        ],
+        [
+         "$",
+         "path",
+         null,
+         {
+          "d": "M14.6 9.4a3.1 3.1 0 1 0 0 5.2M12 7v1.6M12 15.4V17"
+         }
+        ]
+       ]
+      }
+     ],
+     "art": "$undefined"
+    },
+    {
+     "key": "c_std_px",
+     "label": "Cent STD-PX",
+     "hue": "#f5c542",
+     "icon": [
+      "$",
+      "svg",
+      null,
+      {
+       "viewBox": "0 0 24 24",
+       "width": 20,
+       "height": 20,
+       "fill": "none",
+       "stroke": "currentColor",
+       "strokeWidth": 1.8,
+       "strokeLinecap": "round",
+       "strokeLinejoin": "round",
+       "aria-hidden": true,
+       "children": [
+        [
+         "$",
+         "circle",
+         null,
+         {
+          "cx": "12",
+          "cy": "12",
+          "r": "8.5"
+         }
+        ],
+        [
+         "$",
+         "path",
+         null,
+         {
+          "d": "M14.6 9.4a3.1 3.1 0 1 0 0 5.2M12 7v1.6M12 15.4V17"
+         }
+        ]
+       ]
+      }
+     ],
+     "art": "$undefined"
+    },
+    {
+     "key": "c_std",
+     "label": "Cent STD",
+     "hue": "#f5c542",
+     "icon": [
+      "$",
+      "svg",
+      null,
+      {
+       "viewBox": "0 0 24 24",
+       "width": 20,
+       "height": 20,
+       "fill": "none",
+       "stroke": "currentColor",
+       "strokeWidth": 1.8,
+       "strokeLinecap": "round",
+       "strokeLinejoin": "round",
+       "aria-hidden": true,
+       "children": [
+        [
+         "$",
+         "circle",
+         null,
+         {
+          "cx": "12",
+          "cy": "12",
+          "r": "8.5"
+         }
+        ],
+        [
+         "$",
+         "path",
+         null,
+         {
+          "d": "M14.6 9.4a3.1 3.1 0 1 0 0 5.2M12 7v1.6M12 15.4V17"
+         }
+        ]
+       ]
+      }
+     ],
+     "art": "$undefined"
+    }
+   ],
+   "rows": [
+    {
+     "symbol": "XAUUSD",
+     "label": "Vàng (XAU/USD)",
+     "cells": {
+      "c_std": 0.18,
+      "c_std_px": 0.28,
+      "c_std_pxx": 0.38,
+      "ecn_uv": 2.5,
+      "std": 18,
+      "std_px": 28,
+      "std_pxx": 38
+     }
+    },
+    {
+     "symbol": "XAGUSD",
+     "label": "Bạc (XAG/USD)",
+     "cells": {
+      "c_std": 0.18,
+      "c_std_px": 0.28,
+      "c_std_pxx": 0.38,
+      "ecn_uv": 2.5,
+      "std": 18,
+      "std_px": 28,
+      "std_pxx": 38
+     }
+    },
+    {
+     "symbol": "FX_ALL",
+     "label": "Ngoại hối (mọi cặp)",
+     "cells": {
+      "c_std": 0.08,
+      "c_std_px": 0.18,
+      "c_std_pxx": 0.28,
+      "ecn_uv": 2.5,
+      "std": 8,
+      "std_px": 18,
+      "std_pxx": 28
+     }
+    },
+    {
+     "symbol": "INDICES",
+     "label": "Chỉ số",
+     "cells": {
+      "c_std": 0.08,
+      "c_std_px": 0.18,
+      "c_std_pxx": 0.28,
+      "ecn_uv": 2.5,
+      "std": 8,
+      "std_px": 18,
+      "std_pxx": 28
+     }
+    },
+    {
+     "symbol": "OIL",
+     "label": "Dầu",
+     "cells": {
+      "c_std": 0.08,
+      "c_std_px": 0.18,
+      "c_std_pxx": 0.28,
+      "ecn_uv": 2.5,
+      "std": 8,
+      "std_px": 18,
+      "std_pxx": 28
+     }
+    },
+    {
+     "symbol": "CRYPTO_ALL",
+     "label": "Tiền điện tử (mọi mã)",
+     "cells": {
+      "c_std": 0.08,
+      "c_std_px": 0.08,
+      "c_std_pxx": 0.08,
+      "ecn_uv": 2.5,
+      "std": 8,
+      "std_px": 8,
+      "std_pxx": 8
+     }
+    }
+   ],
+   "tier": "std_pxx",
+   "symbol": "XAUUSD",
+   "s": {
+    "tier": "Loại tài khoản",
+    "symbol": "Mã giao dịch",
+    "lots": "Số lot mỗi tháng",
+    "quick": "Chọn nhanh",
+    "result": "Bạn nhận lại",
+    "month": "/ tháng",
+    "year": "mỗi năm",
+    "perLot": "/lot",
+    "cmp": "So sánh theo loại tài khoản",
+    "none": "Mã này không có ở loại tài khoản đã chọn — hãy đổi loại tài khoản khác.",
+    "note": "Ước tính theo bảng hoàn phí ở trên; số thực tế tính theo khối lượng đã đóng.",
+    "risk": "Hoàn phí làm giảm chi phí mỗi lệnh; nó không biến một chiến lược lỗ thành có lãi."
+   },
+   "cta": {
+    "href": "https://go.backcom.io/ecmarkets?utm_source=web-vi&utm_medium=broker_popup&utm_campaign=broker-ecmarkets",
+    "label": "Nhận Hoàn Phí Ngay",
+    "target": "_blank",
+    "rel": "nofollow noopener sponsored"
+   }
+  }
+ },
+ {
+  "component": "TrackClicks",
+  "props": {}
+ },
+ {
+  "component": "SupportToggle",
+  "props": {
+   "label": "Liên hệ hỗ trợ",
+   "closeLabel": "Đóng"
+  }
+ },
+ {
+  "component": "BackToTop",
+  "props": {
+   "label": "Lên đầu trang"
+  }
+ },
+ {
+  "component": "ThemeToggle",
+  "props": {
+   "label": "Đổi chế độ sáng/tối",
+   "className": "absolute top-3 right-3 border border-edge sm:hidden"
+  }
+ },
+ {
+  "component": "IconMark",
+  "props": {}
+ },
+ {
+  "component": "CountUp",
+  "props": {
+   "value": "$$38"
+  }
+ },
+ {
+  "component": "BlogRating",
+  "props": {
+   "id": "/vi/broker/ecmarkets",
+   "score": 0,
+   "count": 0,
+   "locale": "vi",
+   "size": 22,
+   "initial": {
+    "count": 0,
+    "sum": 0
+   },
+   "ariaLabel": "Chấm điểm ECMarkets",
+   "stack": true,
+   "tx": "$undefined"
+  }
+ },
+ {
+  "component": "CountUp",
+  "props": {
+   "value": "+$380"
+  }
+ },
+ {
+  "component": "CountUp",
+  "props": {
+   "value": "+$380"
+  }
+ }
+]

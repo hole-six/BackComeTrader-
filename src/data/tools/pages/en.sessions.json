@@ -1,0 +1,206 @@
+{
+ "title": "Forex Market Hours Live: Is Forex Open Now? | BackComTrader",
+ "description": "Check live forex market hours in your time zone: Sydney, Tokyo, London and New York session clocks, countdowns, overlaps, gold hours and 11 hubs.",
+ "crumbs": [
+  {
+   "label": "Home",
+   "href": "/en"
+  },
+  {
+   "label": "Tools",
+   "href": "/en/tools"
+  },
+  {
+   "label": "Forex Market Hours: Live Session Clock",
+   "href": null
+  }
+ ],
+ "crumbAria": "Tools",
+ "h1": "Forex Market Hours: Live Session Clock",
+ "badge": "",
+ "lead": "Is the forex market open right now? Live clock for the Sydney, Tokyo, London and New York sessions in your time zone, with countdowns, overlaps and gold hours.",
+ "howto": {
+  "label": "How To Use",
+  "href": "#how-to-use"
+ },
+ "toolAttr": "forex-sessions",
+ "guide": {
+  "id": "how-to-use",
+  "h2": "How To Use The Forex Market Hours Clock",
+  "intro": [
+   "<p>The clock above shows which forex sessions are open right now, how long until the next one opens or closes, and when today's overlaps fall in your own time zone. A full read takes under a minute.</p>"
+  ],
+  "steps": [
+   {
+    "num": "01",
+    "h3": "Pick Your Time Zone",
+    "html": "<p>The tool starts in the time zone of your device. To convert for another city, open the <strong>Timezone</strong> menu and pick a zone such as <strong>UTC</strong>, <strong>Europe/London</strong> or <strong>America/New York</strong>; switch off <strong>24-hour</strong> if you prefer 2:30 PM to 14:30.</p>",
+    "img": "/anh/cong-cu/forex-market-hours-pick-time-zone-1280.webp",
+    "alt": "Timezone menu set to America/New York with the 24-hour switch on, outlined in lime at the top right of the forex session clock",
+    "w": "1280",
+    "h": "800"
+   },
+   {
+    "num": "02",
+    "h3": "Read The 24-Hour Session Timeline",
+    "html": "<p>Each coloured row is one session (Sydney, Tokyo, London, New York) drawn on a 0–23 hour ruler in the time zone you picked, with its open and close times labelled on wider screens. The bright line with a time tag is now; a closed session is dimmed, and one that crosses midnight is split into two pieces.</p>",
+    "img": "/anh/cong-cu/forex-market-hours-24-hour-session-timeline-1280.webp",
+    "alt": "24-hour timeline at 14:30 London time: London and New York bright, Sydney and Tokyo dimmed, and Sydney split into two pieces at midnight",
+    "w": "1280",
+    "h": "800"
+   },
+   {
+    "num": "03",
+    "h3": "Check Which Markets Are Open Now",
+    "html": "<p>The four session cards read <strong>Market is open</strong> or <strong>Market is closed</strong>, show the local time in that centre with its GMT offset, and count down to the next change with <strong>Closes in</strong> or <strong>Opens in</strong>. That is the quickest answer to whether the forex market is open today.</p>",
+    "img": "/anh/cong-cu/forex-market-hours-session-cards-open-closed-1280.webp",
+    "alt": "Four session cards at 14:30 London time: London and New York read Market is open with Closes in, Sydney and Tokyo read Market is closed",
+    "w": "1280",
+    "h": "800"
+   },
+   {
+    "num": "04",
+    "h3": "Find The Busiest Overlap",
+    "html": "<p>The <strong>Activity through the day</strong> strip splits the day into 96 fifteen-minute bars: taller bars mean higher median EURUSD tick volume, and the yellow bar is now. Hover over a bar to see its share of the daily peak and how many sessions are open; the London–New York overlap (12:00–16:00 UTC in the northern summer, 13:00–17:00 UTC in winter) is usually the tallest stretch.</p>",
+    "img": "/anh/cong-cu/forex-market-hours-activity-strip-overlap-1280.webp",
+    "alt": "Activity through the day strip at 14:30 London time, with the yellow bar for now inside the tall London–New York overlap stretch",
+    "w": "1280",
+    "h": "800"
+   },
+   {
+    "num": "05",
+    "h3": "Scan The Market Details Table",
+    "html": "<p><strong>Market Details</strong> lists 11 financial centres, adding Hong Kong, Shanghai, Shenzhen, Mumbai, Frankfurt, Zurich and Toronto to the four main sessions. Each row shows the current time there, its local working hours, its condition and a <strong>Remaining</strong> countdown with a progress bar.</p>",
+    "img": "/anh/cong-cu/forex-market-hours-market-details-table-1280.webp",
+    "alt": "Market Details table listing 11 centres from Sydney to Toronto with current time, session hours, condition and a Remaining countdown",
+    "w": "1280",
+    "h": "800"
+   },
+   {
+    "num": "06",
+    "h3": "Check Weekends And Daylight Saving",
+    "html": "<p>From 17:00 Friday to 17:00 Sunday New York time (21:00 UTC in the US summer, 22:00 UTC in the US winter), all four cards read <strong>Market is closed</strong>, a weekend notice with the reopening time appears under the table, and the Sydney card counts down to the weekly open. Daylight saving in Europe, the US and Australia is applied from the actual date, so there is no hour to add or subtract yourself.</p>",
+    "img": "/anh/cong-cu/forex-market-hours-weekend-closed-notice-1280.webp",
+    "alt": "Saturday view: all 11 centres read Market is closed, and the weekend notice saying the market reopens at 22:00 on Sunday is outlined in lime",
+    "w": "1280",
+    "h": "800"
+   }
+  ],
+  "tipsLabel": "Tips",
+  "tips": "<li>The clock follows the interbank week most MT4/MT5 brokers use: it opens at 17:00 New York time on Sunday (21:00 UTC in the US summer, 22:00 UTC in the US winter) and closes at 17:00 New York time on Friday. So on Monday morning the Sydney card reads <strong>Market is open</strong> only from that moment, even though Sydney's desks start up to two hours earlier while Australia is on daylight time. Gold reopens about an hour later; check your broker's contract specifications for exact minutes.</li><li>Bank holidays are not removed: on Christmas Day or Thanksgiving a session can still show <strong>Market is open</strong> while liquidity is very thin.</li><li>Before trading an overlap, check the <a href=\"/en/tools/economic-calendar\">Economic Calendar</a> for US release times. For a fixed table to keep, see <a href=\"/en/forex-trading-hours-utc\">Forex Trading Hours In UTC</a>.</li>"
+ },
+ "tocTitle": "",
+ "article": "<nav class=\"bct-toc\" aria-label=\"Contents\">\n        <span class=\"bct-toc-t\">In this guide</span>\n        <ol>\n          <li><a href=\"#sessions\">What Are Forex Trading Sessions?</a></li>\n          <li><a href=\"#open-now\">Is The Forex Market Open Right Now?</a></li>\n          <li><a href=\"#utc-hours\">Session Hours In UTC</a></li>\n          <li><a href=\"#local-time\">The London–New York Overlap In Your City</a></li>\n          <li><a href=\"#best-hours\">Which Hours Are Best To Trade?</a></li>\n          <li><a href=\"#dst\">Summer And Winter Hours</a></li>\n          <li><a href=\"#thin-hours\">When Is The Market Thinnest?</a></li>\n          <li><a href=\"#pairs\">Which Pairs Suit Which Session?</a></li>\n          <li><a href=\"#gold-hours\">Gold (XAU/USD) Trading Hours</a></li>\n          <li><a href=\"#killzones\">What Are Killzones?</a></li>\n          <li><a href=\"#weekend-gaps\">Weekend Gaps</a></li>\n          <li><a href=\"#holidays\">Bank Holidays</a></li>\n          <li><a href=\"#costs\">How Hours Affect Your Costs</a></li>\n          <li><a href=\"#faq\">Frequently Asked Questions</a></li>\n        </ol>\n      </nav>\n\n      <h2 id=\"sessions\">What Are Forex Trading Sessions?</h2>\n      <p>The foreign exchange market has no central exchange and no opening bell. It runs around the clock from Sunday evening to Friday evening because trading passes from one financial centre to the next as the day moves west: <b>Sydney</b> opens first, then <b>Tokyo</b>, then <b>London</b>, and finally <b>New York</b>. A \"session\" is simply the working day of the dealing desks in that centre.</p>\n      <p>You can place an order at any hour, but who is on the other side of it changes completely through the day. According to the Bank for International Settlements (BIS) triennial survey, <b>London alone handles roughly a third of global FX turnover</b>, with New York second. That is why the hours when those two centres are both at work matter more than any other part of the day.</p>\n\n      <h2 id=\"open-now\">Is The Forex Market Open Right Now?</h2>\n      <p>On any weekday, yes. The forex market trades around the clock from <b>Sunday evening UTC until Friday at 17:00 New York time</b>, and only closes for the weekend. To check this very moment, look at the four session cards at the top of the page: a card marked <b>Market is open</b> is trading now, and its <b>Closes in</b> or <b>Opens in</b> line counts down to the next change. When all four cards read <b>Market is closed</b> and a weekend notice appears under the table, the market is shut until 17:00 New York time on Sunday, which is Monday morning in Asia.</p>\n      <p>Most brokers run their trading week from about 17:00 New York time on Sunday to 17:00 New York time on Friday, so the weekly open and close land at the same local clock time — one on Sunday or Monday, the other on Friday or Saturday. Here is that window in popular trading time zones:</p>\n      <div class=\"bct-tw\">\n        <table class=\"bct-t2\">\n          <thead><tr><th>City</th><th>Trading week — Europe/US summer time</th><th>Trading week — Europe/US winter time</th></tr></thead>\n          <tbody>\n            <tr><td>UTC</td><td>Sun 21:00 – Fri 21:00</td><td>Sun 22:00 – Fri 22:00</td></tr>\n            <tr><td>New York</td><td>Sun 17:00 – Fri 17:00</td><td>Sun 17:00 – Fri 17:00</td></tr>\n            <tr><td>London</td><td>Sun 22:00 – Fri 22:00</td><td>Sun 22:00 – Fri 22:00</td></tr>\n            <tr><td>Frankfurt (Germany)</td><td>Sun 23:00 – Fri 23:00</td><td>Sun 23:00 – Fri 23:00</td></tr>\n            <tr><td>Lagos (Nigeria)</td><td>Sun 22:00 – Fri 22:00</td><td>Sun 23:00 – Fri 23:00</td></tr>\n            <tr><td>Johannesburg (South Africa)</td><td>Sun 23:00 – Fri 23:00</td><td>Mon 00:00 – Sat 00:00</td></tr>\n            <tr><td>Dubai (UAE)</td><td>Mon 01:00 – Sat 01:00</td><td>Mon 02:00 – Sat 02:00</td></tr>\n            <tr><td>Mumbai (India)</td><td>Mon 02:30 – Sat 02:30</td><td>Mon 03:30 – Sat 03:30</td></tr>\n            <tr><td>Kuala Lumpur / Singapore</td><td>Mon 05:00 – Sat 05:00</td><td>Mon 06:00 – Sat 06:00</td></tr>\n            <tr><td>Tokyo</td><td>Mon 06:00 – Sat 06:00</td><td>Mon 07:00 – Sat 07:00</td></tr>\n            <tr><td>Sydney</td><td>Mon 07:00 – Sat 07:00</td><td>Mon 09:00 – Sat 09:00</td></tr>\n          </tbody>\n        </table>\n      </div>\n      <p>The clock above uses exactly this window: no session counts as open before 17:00 New York time on Sunday or after 17:00 New York time on Friday. Sydney's desks start at 07:00 on Monday Sydney time, which from October to early April, while Sydney is on daylight time, is Sunday 20:00 UTC — one to two hours before the interbank week opens and brokers stream prices. On those Monday mornings the clock therefore shows Sydney opening together with the week, at 08:00 or 09:00 Sydney time. In the clock-change weeks the table shifts too: the London and Frankfurt rows run an hour earlier from mid to late March and in the last week of October, and Sydney shows 08:00 from early October to early November and from mid-March to early April. Exact cut-offs also vary by a few minutes from broker to broker, so check your platform's contract specifications before placing a Monday-morning order.</p>\n      <figure class=\"bct-figure\"><img src=\"/anh/cong-cu/forex-market-hours-sunday-weekly-open-countdown-1280.webp\" width=\"1280\" height=\"685\" alt=\"Forex session clock at 21:30 UTC on a Sunday: the Sydney card, outlined in lime, reads Market is closed and Opens in 00:30:00 while it is 08:30 in Sydney\"><figcaption>At 21:30 UTC on Sunday 15 November 2026 it is already 08:30 on Monday in Sydney, but the card still reads Market is closed and counts down to the 22:00 UTC weekly open.</figcaption></figure>\n\n      <h2 id=\"utc-hours\">Session Hours In UTC</h2>\n      <p>Every session opens at the same local hour all year. What moves is the gap between that centre and UTC, because Europe, the US and Australia observe daylight saving on different dates. The two states you will see for most of the year:</p>\n      <div class=\"bct-tw\">\n        <table class=\"bct-t2\">\n          <thead><tr><th>Session</th><th>UTC — Europe/US summer time</th><th>UTC — Europe/US winter time</th></tr></thead>\n          <tbody>\n            <tr><td>Sydney</td><td>21:00 – 06:00</td><td>20:00 – 05:00</td></tr>\n            <tr><td>Tokyo</td><td>00:00 – 09:00</td><td>00:00 – 09:00</td></tr>\n            <tr><td>London</td><td>07:00 – 16:00</td><td>08:00 – 17:00</td></tr>\n            <tr><td>New York</td><td>12:00 – 21:00</td><td>13:00 – 22:00</td></tr>\n          </tbody>\n        </table>\n      </div>\n      <p>The overlaps that matter, also in UTC: <b>London – New York</b> runs <b>12:00 – 16:00</b> in summer and <b>13:00 – 17:00</b> in winter; <b>Tokyo – London</b> is a short <b>07:00 – 09:00</b> (08:00 – 09:00 in winter); <b>Sydney – Tokyo</b> covers <b>00:00 – 06:00</b> (00:00 – 05:00 in winter).</p>\n      <p class=\"bct-tip\">⚠️ This table is a <b>simplification</b>. Australia switches in the opposite direction to Europe, and the switch dates in Europe, the US and Australia are weeks apart — in those weeks the real schedule matches neither column (around mid-March the London – New York overlap stretches to five hours). On Mondays the Sydney row also starts at the weekly open, Sunday 21:00 or 22:00 UTC, so the 20:00 UTC in the winter column does not apply to the first session of the week. <b>The timeline at the top of this page is the accurate one</b>: it computes from the actual date, in whichever time zone you pick.</p>\n      <p>For a fixed reference to keep — each session in detail, US data release times in UTC and the 2026 clock-change dates — see <a href=\"/en/forex-trading-hours-utc\">Forex trading hours in UTC</a>. This page is the live clock; that guide is the table to save.</p>\n\n      <h2 id=\"local-time\">The London–New York Overlap In Your City</h2>\n      <p>The single most useful window of the day, converted to local time in major trading cities. Pick your city, or set your own time zone in the tool above for every session, not just this one:</p>\n      <div class=\"bct-tw\">\n        <table class=\"bct-t2\">\n          <thead><tr><th>City</th><th>Local time — Europe/US summer</th><th>Local time — Europe/US winter</th></tr></thead>\n          <tbody>\n            <tr><td>London</td><td>13:00 – 17:00</td><td>13:00 – 17:00</td></tr>\n            <tr><td>Frankfurt</td><td>14:00 – 18:00</td><td>14:00 – 18:00</td></tr>\n            <tr><td>Johannesburg</td><td>14:00 – 18:00</td><td>15:00 – 19:00</td></tr>\n            <tr><td>Dubai</td><td>16:00 – 20:00</td><td>17:00 – 21:00</td></tr>\n            <tr><td>Mumbai</td><td>17:30 – 21:30</td><td>18:30 – 22:30</td></tr>\n            <tr><td>Singapore</td><td>20:00 – 00:00</td><td>21:00 – 01:00</td></tr>\n            <tr><td>Hong Kong</td><td>20:00 – 00:00</td><td>21:00 – 01:00</td></tr>\n            <tr><td>Tokyo</td><td>21:00 – 01:00</td><td>22:00 – 02:00</td></tr>\n            <tr><td>Sydney</td><td>22:00 – 02:00</td><td>00:00 – 04:00</td></tr>\n            <tr><td>New York</td><td>08:00 – 12:00</td><td>08:00 – 12:00</td></tr>\n            <tr><td>São Paulo</td><td>09:00 – 13:00</td><td>10:00 – 14:00</td></tr>\n          </tbody>\n        </table>\n      </div>\n      <p>Read it as a rough guide to where the window lands in your day: an afternoon block for Europe and Africa, the morning for the Americas, and the evening or late night for Asia and Australia. Cities that observe their own daylight saving — Sydney, São Paulo — move by an hour on their own dates, so the timeline above is the reliable source in transition weeks.</p>\n      <p>Need a whole London or New York session rather than just the overlap? Here are both in local time for a few more trading hubs. In Germany, for example, the New York session runs <b>14:00 – 23:00</b> for most of the year:</p>\n      <div class=\"bct-tw\">\n        <table class=\"bct-t2\">\n          <thead><tr><th>City</th><th>London — summer</th><th>London — winter</th><th>New York — summer</th><th>New York — winter</th></tr></thead>\n          <tbody>\n            <tr><td>Frankfurt (Germany)</td><td>09:00 – 18:00</td><td>09:00 – 18:00</td><td>14:00 – 23:00</td><td>14:00 – 23:00</td></tr>\n            <tr><td>Lagos (Nigeria)</td><td>08:00 – 17:00</td><td>09:00 – 18:00</td><td>13:00 – 22:00</td><td>14:00 – 23:00</td></tr>\n            <tr><td>Johannesburg (South Africa)</td><td>09:00 – 18:00</td><td>10:00 – 19:00</td><td>14:00 – 23:00</td><td>15:00 – 00:00</td></tr>\n            <tr><td>Dubai (UAE)</td><td>11:00 – 20:00</td><td>12:00 – 21:00</td><td>16:00 – 01:00</td><td>17:00 – 02:00</td></tr>\n            <tr><td>Mumbai (India)</td><td>12:30 – 21:30</td><td>13:30 – 22:30</td><td>17:30 – 02:30</td><td>18:30 – 03:30</td></tr>\n            <tr><td>Kuala Lumpur / Singapore</td><td>15:00 – 00:00</td><td>16:00 – 01:00</td><td>20:00 – 05:00</td><td>21:00 – 06:00</td></tr>\n          </tbody>\n        </table>\n      </div>\n      <p>\"Summer\" and \"winter\" mean Europe/US summer and winter time. In the weeks when the US and Europe are out of step (mid to late March, and the last week of October), the New York session starts an hour earlier on European clocks — 13:00 – 22:00 in Germany. Cities without daylight saving follow the US dates for the New York session (summer column from mid-March to early November) and the UK dates for London (late March to late October).</p>\n\n      <h2 id=\"best-hours\">Which Hours Are Best To Trade?</h2>\n      <p>Not every hour is equal. When <b>two sessions overlap</b>, far more participants are active, order books deepen and spreads usually tighten — so each trade costs you less to execute. That is why the activity bar at the top of the page is worth a glance before you enter.</p>\n      <figure class=\"bct-figure\"><img src=\"/anh/cong-cu/forex-market-hours-london-new-york-overlap-utc-1280.webp\" width=\"1280\" height=\"916\" alt=\"Session timeline in UTC at 13:30 on a July Tuesday: London 07:00 – 16:00 and New York 12:00 – 21:00 both open, with the tallest activity bars where they overlap\"><figcaption>13:30 UTC on Tuesday 14 July 2026: London and New York are both open, and the activity strip peaks across their 12:00 – 16:00 UTC overlap.</figcaption></figure>\n      <ul>\n        <li><b>London – New York</b> (12:00 – 16:00 UTC in summer, 13:00 – 17:00 in winter) is the busiest window of the day and carries the bulk of daily volume. US economic releases at 12:30 or 13:30 UTC land inside it.</li>\n        <li><b>Tokyo – London</b> (07:00 – 09:00 UTC) is the Asia-to-Europe handover: volatility picks up and the Asian range is often broken here.</li>\n        <li><b>Sydney – Tokyo</b> (00:00 – 06:00 UTC) is the Asian session: usually calmer, with narrower ranges — better suited to range trading than trend following.</li>\n      </ul>\n      <p>One thing worth saying plainly: <b>the \"best\" hour is the one that fits how you trade</b>, not the most volatile one. Scalpers need depth and tight spreads, so they pick the overlaps; range traders prefer the quieter Asian session; and if you hold positions for days, your entry hour barely matters.</p>\n      <p>Most top-tier US data, including <a href=\"/en/what-is-nonfarm-payrolls-how-to-read-nfp\">Non-Farm Payrolls</a> and CPI, is released at 08:30 New York time — 12:30 UTC in the US summer and 13:30 UTC in winter — right inside the London – New York overlap. Check each week's release times in the <a href=\"/en/tools/economic-calendar\">Economic Calendar</a>, and if you scalp, read <a href=\"/en/what-is-scalping-strategies\">what scalping is</a> before you settle on a window.</p>\n\n      <h2 id=\"dst\">Summer And Winter Hours — Why The Schedule Shifts</h2>\n      <p>Financial centres open at 8am their own time all year. What changes is <b>the distance between their clock and yours</b>. The UK and EU move to summer time on the last Sunday in March and back on the last Sunday in October; the US starts on the second Sunday in March and ends on the first Sunday in November; and <b>Australia runs the other way</b>, because its summer is the northern hemisphere's winter. Japan, China, India, Singapore and the Gulf do not observe daylight saving at all.</p>\n      <p>In practice this means the London and New York sessions arrive <b>an hour later in UTC</b> from late October to mid-March, and an hour earlier the rest of the year. Sydney does the opposite. Tokyo is the only major session that never moves. The tool above handles all of it — there is no mental arithmetic to do.</p>\n\n      <h2 id=\"thin-hours\">When Is The Market Thinnest?</h2>\n      <p>The forex market runs continuously, but there is a stretch of every day when little more than Sydney — the smallest of the four centres — is open: roughly <b>21:00 – 00:00 UTC</b> in the northern summer and <b>22:00 – 00:00 UTC</b> in winter, after New York closes and before Tokyo comes in.</p>\n      <figure class=\"bct-figure\"><img src=\"/anh/cong-cu/forex-market-hours-thin-hours-sydney-only-1280.webp\" width=\"1280\" height=\"685\" alt=\"Forex session clock at 22:30 UTC on a November Tuesday: only the Sydney card reads Market is open, and the activity bar for now sits near the low of the day\"><figcaption>22:30 UTC on Tuesday 10 November 2026: New York closed at 22:00, Tokyo opens at midnight, and Sydney is the only session trading.</figcaption></figure>\n      <p>Liquidity is thin there, spreads widen, and price can jump on a single large order. If you leave pending orders or tight stops sitting close to price, this is when they are most likely to be taken out. Many professionals simply do not open new positions in that window. Daily broker rollover, when swap is charged, also falls at the New York close.</p>\n\n      <h2 id=\"pairs\">Which Pairs Suit Which Session?</h2>\n      <p>A pair is usually most active while the financial centre behind its currency is open. A quick way to pair them up:</p>\n      <div class=\"bct-tw\">\n        <table class=\"bct-t2\">\n          <thead><tr><th>Session</th><th>Most active</th><th>Character</th></tr></thead>\n          <tbody>\n            <tr><td>Sydney / Tokyo</td><td>AUD/USD, NZD/USD, USD/JPY, AUD/JPY</td><td>Narrow ranges, often sideways</td></tr>\n            <tr><td>London</td><td>EUR/USD, GBP/USD, EUR/GBP, XAU/USD</td><td>High volatility, sets the daily trend</td></tr>\n            <tr><td>New York</td><td>USD/CAD, USD/JPY, EUR/USD, XAU/USD</td><td>Reacts to US economic data</td></tr>\n          </tbody>\n        </table>\n      </div>\n      <p>Gold (XAU/USD) is a special case: it barely moves through the Asian session, opens up once London is in, and is strongest across the London – New York overlap.</p>\n\n      <h2 id=\"gold-hours\">When Does Gold (XAU/USD) Open And Close?</h2>\n      <p>Spot gold does not follow the currency week exactly. At most brokers XAU/USD mirrors the CME gold futures schedule: it reopens at about <b>18:00 New York time on Sunday</b>, an hour after currency pairs, pauses for roughly an hour every trading day from <b>17:00 to 18:00 New York time</b>, and closes for the weekend at 17:00 New York time on Friday. In UTC:</p>\n      <div class=\"bct-tw\">\n        <table class=\"bct-t2\">\n          <thead><tr><th>Gold (XAU/USD)</th><th>US summer time (mid-March – early November)</th><th>US winter time (early November – mid-March)</th></tr></thead>\n          <tbody>\n            <tr><td>Weekly open</td><td>Sunday 22:00 UTC</td><td>Sunday 23:00 UTC</td></tr>\n            <tr><td>Daily break</td><td>21:00 – 22:00 UTC</td><td>22:00 – 23:00 UTC</td></tr>\n            <tr><td>Weekly close</td><td>Friday 21:00 UTC</td><td>Friday 22:00 UTC</td></tr>\n          </tbody>\n        </table>\n      </div>\n      <p>In local time, gold reopens at 06:00 on Monday in Malaysia and Singapore during the US summer and at 07:00 during the US winter, with the daily pause at 05:00 – 06:00 or 06:00 – 07:00. In Germany it reopens at midnight between Sunday and Monday for most of the year, and in India at 03:30 or 04:30 on Monday. Exact minutes differ by broker, so confirm them in your platform's contract specifications.</p>\n      <p>Gold is quietest in the Asian session and most active from the London open through the London – New York overlap, especially around US data at 08:30 New York time. To work out how much margin a gold position needs before you size it, see <a href=\"/en/how-to-calculate-margin-forex-xauusd\">how to calculate margin on forex and XAU/USD</a>.</p>\n\n      <h2 id=\"killzones\">What Are Killzones, And When Do They Fall?</h2>\n      <p><b>Killzone</b> is a term from the ICT school for the narrow windows at the start of the London and New York sessions — when institutional order flow is heaviest and price often reverses or runs stops. They are defined <b>in New York time</b>, so in UTC they shift with US daylight saving:</p>\n      <ul>\n        <li><b>London Killzone</b> — 02:00 – 05:00 New York time, i.e. <b>06:00 – 09:00 UTC</b> in the US summer and 07:00 – 10:00 UTC in winter.</li>\n        <li><b>New York Killzone</b> — 07:00 – 10:00 New York time, i.e. <b>11:00 – 14:00 UTC</b> in the US summer and 12:00 – 15:00 UTC in winter.</li>\n      </ul>\n      <p>These are <b>one school's convention</b>, not hours published by any exchange. Their value is that they force you to trade inside a liquid window instead of entering at random all day — the label itself does not make a trade win.</p>\n\n      <h2 id=\"weekend-gaps\">Weekend Gaps: Why Price Jumps At The Sunday Open</h2>\n      <p>The market closes when New York finishes on Friday at 17:00 New York time — 21:00 UTC in summer, 22:00 UTC in winter — and reopens at the same hour on Sunday, 17:00 New York time, as Monday morning begins in Sydney. Exact cut-off times vary slightly by broker. Across those two days news still happens: elections, central bank remarks, geopolitical events. Price cannot react gradually, so it <b>jumps in one step</b> at the reopen — that is a gap.</p>\n      <p>This matters directly for risk management: <b>a stop-loss does not protect you across a gap</b>, because it fills at the reopening price, not the price you set. If you hold over the weekend, size down accordingly — or close before the market rests.</p>\n      <p>To size down without guessing, the <a href=\"/en/tools/position-size-calculator\">Position Size Calculator</a> works out the lot size for the amount you are willing to risk.</p>\n\n      <h2 id=\"holidays\">Bank Holidays Thin The Market Out</h2>\n      <p>The session hours on this page describe a normal week. When a financial centre is on holiday, that session is close to empty: volume drops, spreads widen, and volatility disappears even though quotes keep streaming. The ones that matter most: <b>Christmas and New Year's Day</b> (nearly everywhere), <b>Good Friday and Easter Monday</b> (UK and Europe), <b>Thanksgiving</b> (US, fourth Thursday of November), <b>US Independence Day</b>, the <b>UK bank holidays</b> in May and August, <b>Golden Week</b> (Japan, early May) and <b>Lunar New Year</b> (China, Hong Kong, Singapore). A US or UK holiday alone is enough to flatten the London – New York overlap for the day.</p>\n\n      <h2 id=\"costs\">How Do Trading Hours Affect Your Costs?</h2>\n      <p>Spreads widen when the market is thin — early in the Asian session, or right after New York closes. Entering then means paying more for the same trade. Picking a liquid window lowers your cost without changing your strategy.</p>\n      <p>There is one more cost most traders overlook: the spread and commission you have already paid your broker. Whatever hour you trade, part of that <b>comes back to you as a rebate through BackComTrader</b> — and for an active trader, the yearly total dwarfs the spread difference between one window and another.</p>\n      <p>To see what the spread costs you on a single trade, read <a href=\"/en/what-is-forex-spread\">what a forex spread is</a>; to compare rebate rates broker by broker, use the <a href=\"/en/so-sanh-hoan-phi-cac-san\">rebate comparison table</a>.</p>\n\n      <h2 id=\"faq\">Frequently Asked Questions</h2>\n      <div class=\"bct-faq\">\n        <details class=\"bct-qa\"><summary>When Does The Forex Market Open And Close?</summary><div>The forex week opens at 17:00 New York time on Sunday and closes at 17:00 New York time on Friday: 21:00 UTC on both days in the US summer (mid-March to early November) and 22:00 UTC in the US winter. Sydney's Monday morning session starts with that weekly open, and brokers set their own exact cut-off times.</div></details><details class=\"bct-qa\"><summary>What Is The Best Time To Trade Forex?</summary><div>The London and New York overlap, 12:00 to 16:00 UTC in the northern summer and 13:00 to 17:00 UTC in winter, has the deepest liquidity and tightest spreads of the day. That is the afternoon in Europe, the morning in the Americas, and the evening in Asia. Use the tool at the top of this page to see it in your own time zone.</div></details><details class=\"bct-qa\"><summary>Why Do Session Hours Change Twice A Year?</summary><div>Because the UK, EU, US and Australia observe daylight saving on different dates, while Japan, China, India, Singapore and the Gulf do not. The centres still open at 8am their time; only the distance to UTC and to your clock changes. The tool handles the conversion automatically.</div></details><details class=\"bct-qa\"><summary>Which Hours Should I Avoid?</summary><div>Roughly 21:00 to 00:00 UTC, after New York closes and before Tokyo opens, is the thinnest part of the day: spreads widen, price jumps easily and tight stops get taken out. Major holidays in the US, UK, Japan and China have the same effect.</div></details><details class=\"bct-qa\"><summary>Is The Asian Session Worth Trading?</summary><div>Yes, but it suits a different style. The Asian session has narrow ranges and often moves sideways, which fits range trading better than trend following. JPY, AUD and NZD pairs are the most active there.</div></details><details class=\"bct-qa\"><summary>Does This Tool Follow My Own Time Zone?</summary><div>Yes. It defaults to the time zone of your device, and you can switch to another one at any time. All the maths runs in your browser, daylight saving included, so what you see is the real time at the moment you open the page.</div></details><details class=\"bct-qa\"><summary>Do Session Hours Apply To Gold And Crypto?</summary><div>Gold does: XAU/USD is near-flat through the Asian session and moves once London opens. Crypto trades 24/7 so it never closes, but its volume still thickens noticeably across the London and New York sessions.</div></details><details class=\"bct-qa\"><summary>Is The Forex Market Open Today?</summary><div>From Monday to Friday, yes: the market trades around the clock from 17:00 New York time on Sunday until 17:00 New York time on Friday, which is 21:00 UTC in the US summer and 22:00 UTC in the US winter. It is closed on Saturday and for most of Sunday. To check right now, look at the four session cards at the top of this page: a card marked Market is open is trading, and its countdown shows when it closes.</div></details><details class=\"bct-qa\"><summary>What Are Gold (XAU/USD) Trading Hours?</summary><div>At most brokers spot gold trades from about 18:00 New York time on Sunday to 17:00 New York time on Friday, with a daily break of roughly an hour from 17:00 to 18:00 New York time, mirroring CME gold futures. In UTC the weekly open is Sunday 22:00 in the US summer and 23:00 in the US winter. Exact minutes vary by broker, so check your platform's contract specifications.</div></details>      </div>",
+ "articleNested": true,
+ "app": {
+  "eyebrow": "BackComTrader App",
+  "title": "Track Your Rebates Every Day",
+  "text": "Every rebate is visible by broker and by day. Manage your wallet and withdrawals in one place.",
+  "cta": "Open BackComTrader App",
+  "href": "https://app.backcom.io/register"
+ },
+ "more": {
+  "title": "More Tools",
+  "items": [
+   {
+    "href": "/en/tools/position-size-calculator",
+    "label": "Position Size Calculator",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M6 3h12v18H6z\"></path><path d=\"M9 7h6\"></path><path d=\"M9 11h.01\"></path><path d=\"M12 11h.01\"></path><path d=\"M15 11h.01\"></path><path d=\"M9 14.5h.01\"></path><path d=\"M12 14.5h.01\"></path><path d=\"M15 14.5h.01\"></path><path d=\"M9 18h6\"></path></svg>"
+   },
+   {
+    "href": "/en/tools/economic-calendar",
+    "label": "Economic Calendar",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 5h16v15H4z\"></path><path d=\"M8 3v4\"></path><path d=\"M16 3v4\"></path><path d=\"M4 10h16\"></path><path d=\"M8 14h3\"></path><path d=\"M8 17h6\"></path></svg>"
+   },
+   {
+    "href": "/en/tools/candlestick-patterns",
+    "label": "Candlestick Patterns",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M8 3v3\"></path><path d=\"M8 15v6\"></path><path d=\"M16 4v5\"></path><path d=\"M16 17v3\"></path><path d=\"M5 6h6v9H5z\"></path><path d=\"M13 9h6v8h-6z\"></path></svg>"
+   },
+   {
+    "href": "/en/tools/fear-greed-index",
+    "label": "Fear & Greed Index",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 17a8 8 0 1 1 16 0\"></path><path d=\"M12 17l4-5\"></path><path d=\"M4 17h2\"></path><path d=\"M18 17h2\"></path></svg>"
+   },
+   {
+    "href": "/en/so-sanh-hoan-phi-cac-san",
+    "label": "Compare Broker Rebates",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 20h18\"></path><path d=\"M6 17v-6\"></path><path d=\"M11 17V6\"></path><path d=\"M16 17v-9\"></path><path d=\"M20 17v-3\"></path></svg>"
+   },
+   {
+    "href": "/en/tools/account-checker",
+    "label": "Account Checker",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 3 5 6v5c0 4.5 3 8.4 7 10 4-1.6 7-5.5 7-10V6l-7-3z\"></path><path d=\"m9 12 2 2 4-4\"></path></svg>"
+   }
+  ],
+  "all": {
+   "label": "View All Tools",
+   "href": "/en/tools"
+  }
+ },
+ "toc": {
+  "label": "Table Of Contents",
+  "items": [
+   {
+    "href": "#how-to-use",
+    "label": "How To Use The Forex Market Hours Clock"
+   },
+   {
+    "href": "#sessions",
+    "label": "What Are Forex Trading Sessions?"
+   },
+   {
+    "href": "#open-now",
+    "label": "Is The Forex Market Open Right Now?"
+   },
+   {
+    "href": "#utc-hours",
+    "label": "Session Hours In UTC"
+   },
+   {
+    "href": "#local-time",
+    "label": "The London–New York Overlap In Your City"
+   },
+   {
+    "href": "#best-hours",
+    "label": "Which Hours Are Best To Trade?"
+   },
+   {
+    "href": "#dst",
+    "label": "Summer And Winter Hours — Why The Schedule Shifts"
+   },
+   {
+    "href": "#thin-hours",
+    "label": "When Is The Market Thinnest?"
+   },
+   {
+    "href": "#pairs",
+    "label": "Which Pairs Suit Which Session?"
+   },
+   {
+    "href": "#gold-hours",
+    "label": "When Does Gold (XAU/USD) Open And Close?"
+   },
+   {
+    "href": "#killzones",
+    "label": "What Are Killzones, And When Do They Fall?"
+   },
+   {
+    "href": "#weekend-gaps",
+    "label": "Weekend Gaps: Why Price Jumps At The Sunday Open"
+   },
+   {
+    "href": "#holidays",
+    "label": "Bank Holidays Thin The Market Out"
+   },
+   {
+    "href": "#costs",
+    "label": "How Do Trading Hours Affect Your Costs?"
+   },
+   {
+    "href": "#faq",
+    "label": "Frequently Asked Questions"
+   }
+  ]
+ }
+}

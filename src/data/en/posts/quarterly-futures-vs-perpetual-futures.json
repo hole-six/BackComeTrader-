@@ -1,0 +1,164 @@
+{
+ "slug": "quarterly-futures-vs-perpetual-futures",
+ "lang": "en",
+ "url": "/en/quarterly-futures-vs-perpetual-futures",
+ "title": "Quarterly Futures Vs Perpetual Futures: Expiry, Funding And Cost Differences",
+ "seoTitle": "Quarterly Futures Vs Perpetual: Which Costs Less?",
+ "description": "Quarterly futures vs perpetual explained: expiry, settlement, funding vs basis, rollover and a worked cost example to help you pick the right contract.",
+ "excerpt": "Quarterly contracts expire and converge to spot; perpetuals never expire and use funding. This guide compares settlement, rollover,…",
+ "category": "knowledge",
+ "categoryName": "Trading Basics",
+ "categories": [
+  "knowledge",
+  "crypto"
+ ],
+ "tags": [
+  "Crypto"
+ ],
+ "author": "backcom",
+ "reviewer": "jack",
+ "published": "2026-11-28",
+ "updated": "2026-11-27",
+ "publishedAt": "2026-11-28T00:00:00+00:00",
+ "updatedAt": "2026-11-27T18:12:19+00:00",
+ "readingMinutes": 11,
+ "cover": "/assets/img/posts/media/2026/11/quarterly-futures-vs-perpetual-futures-thumbnail.webp",
+ "coverAlt": "Quarterly futures vs perpetual futures: glass infinity loop with a clock face on a black pedestal",
+ "coverCard": "/assets/img/posts/media/2026/11/quarterly-futures-vs-perpetual-futures-thumbnail-card.webp",
+ "summaryLabel": "Summary",
+ "summary": "Quarterly futures expire on a fixed date and settle in cash, while perpetual futures never expire and use funding payments to stay near spot. The cheaper contract depends on how long you hold, the funding rate and the basis at entry.",
+ "toc": [
+  {
+   "id": "1_what_is_the_difference_between_quarterly_and_perpetual_futures",
+   "text": "1. What Is The Difference Between Quarterly And Perpetual Futures?",
+   "level": 2
+  },
+  {
+   "id": "are_delivery_futures_crypto_contracts_the_same_thing",
+   "text": "Are Delivery Futures Crypto Contracts The Same Thing?",
+   "level": 3
+  },
+  {
+   "id": "2_how_does_futures_expiry_settlement_work_on_quarterly_contracts",
+   "text": "2. How Does Futures Expiry Settlement Work On Quarterly Contracts?",
+   "level": 2
+  },
+  {
+   "id": "3_why_do_perpetual_futures_need_funding_and_quarterly_futures_do_not",
+   "text": "3. Why Do Perpetual Futures Need Funding And Quarterly Futures Do Not?",
+   "level": 2
+  },
+  {
+   "id": "4_what_is_quarterly_futures_basis_and_how_does_it_change_your_cost",
+   "text": "4. What Is Quarterly Futures Basis And How Does It Change Your Cost?",
+   "level": 2
+  },
+  {
+   "id": "5_how_do_the_holding_costs_compare_in_a_worked_example",
+   "text": "5. How Do The Holding Costs Compare In A Worked Example?",
+   "level": 2
+  },
+  {
+   "id": "6_what_does_rollover_cost_when_you_hold_a_quarterly_contract",
+   "text": "6. What Does Rollover Cost When You Hold A Quarterly Contract?",
+   "level": 2
+  },
+  {
+   "id": "7_what_are_the_risks_specific_to_each_contract_type",
+   "text": "7. What Are The Risks Specific To Each Contract Type?",
+   "level": 2
+  },
+  {
+   "id": "8_perpetual_vs_delivery_futures_which_contract_fits_which_holding_period",
+   "text": "8. Perpetual Vs Delivery Futures: Which Contract Fits Which Holding Period?",
+   "level": 2
+  },
+  {
+   "id": "frequently_asked_questions_faq_about_quarterly_futures_vs_perpetual",
+   "text": "Frequently Asked Questions (FAQ) About Quarterly Futures Vs Perpetual",
+   "level": 2
+  },
+  {
+   "id": "do_quarterly_futures_have_funding_fees",
+   "text": "Do Quarterly Futures Have Funding Fees?",
+   "level": 3
+  },
+  {
+   "id": "what_happens_to_my_position_on_expiry_day",
+   "text": "What Happens To My Position On Expiry Day?",
+   "level": 3
+  },
+  {
+   "id": "are_quarterly_futures_cheaper_than_perpetuals",
+   "text": "Are Quarterly Futures Cheaper Than Perpetuals?",
+   "level": 3
+  },
+  {
+   "id": "can_a_quarterly_contract_trade_below_spot",
+   "text": "Can A Quarterly Contract Trade Below Spot?",
+   "level": 3
+  },
+  {
+   "id": "which_contract_is_better_for_beginners",
+   "text": "Which Contract Is Better For Beginners?",
+   "level": 3
+  },
+  {
+   "id": "conclusion_pick_the_contract_by_holding_period_and_cost",
+   "text": "Conclusion: Pick The Contract By Holding Period And Cost",
+   "level": 2
+  }
+ ],
+ "html": "<p>Quarterly futures vs perpetual futures is one of the first choices a crypto derivatives trader faces, and it is easy to get wrong. Both contracts let you trade price with leverage, but they handle time in opposite ways. <strong>A quarterly futures contract expires on a fixed date and settles in cash, while a perpetual futures contract never expires and relies on funding payments to stay close to spot.</strong> In this article, BackComTrader compares expiry, settlement, funding, basis and rollover, then works through a hypothetical cost example so you can see which contract fits a given holding period.</p>\n<h2 id=\"1_what_is_the_difference_between_quarterly_and_perpetual_futures\">1. What Is The Difference Between Quarterly And Perpetual Futures?</h2>\n<p><strong>The core difference is the expiry date.</strong> A quarterly contract, also called a delivery or fixed-term contract, ends on a set day. A perpetual contract has no end date, so you can hold it for as long as your margin allows. Our guide to <a href=\"/en/what-is-perpetual-futures-crypto\">perpetual futures</a> covers that second type in detail.</p>\n<p>According to Kraken's <a href=\"https://www.kraken.com/learn/futures-trading-fixed-term-contracts\">fixed-term futures guide</a>, the most common expiry cycle is March, June, September and December, which is why these contracts are called quarterly. Everything else on the comparison table follows from that one feature:</p>\n<div data-block=\"table\"><table><thead><tr><th>Feature</th><th>Quarterly futures</th><th>Perpetual futures</th></tr></thead><tbody><tr><td>Expiry</td><td>Fixed date each quarter</td><td>None</td></tr><tr><td>Price anchor to spot</td><td>Converges as expiry nears</td><td>Funding payments</td></tr><tr><td>Periodic funding</td><td>No</td><td>Yes, at fixed intervals (often 8 hours, varies by contract)</td></tr><tr><td>Holding cost</td><td>Basis paid at entry and at each roll</td><td>Funding paid or received</td></tr><tr><td>Rollover needed</td><td>Yes, to keep exposure</td><td>No</td></tr><tr><td>Settlement</td><td>Cash at the settlement price</td><td>Not applicable while open</td></tr></tbody></table>\n</div>\n<p><strong>Reference only, based on exchange documentation read on 27 November 2026. Details differ by exchange and contract, so check the current contract page before trading.</strong></p>\n<h3 id=\"are_delivery_futures_crypto_contracts_the_same_thing\">Are Delivery Futures Crypto Contracts The Same Thing?</h3>\n<p>Yes. <strong>Delivery futures crypto contracts are simply another name for quarterly or fixed-term contracts</strong>, because they close out on a delivery date.</p>\n<p>If you are still choosing between derivatives and the underlying coin, read <a href=\"/en/spot-vs-futures-trading-crypto\">spot versus futures trading in crypto</a> first.</p>\n<h2 id=\"2_how_does_futures_expiry_settlement_work_on_quarterly_contracts\">2. How Does Futures Expiry Settlement Work On Quarterly Contracts?</h2>\n<figure><img src=\"/assets/img/posts/media/2026/11/futures-expiry-settlement-quarterly-contracts.webp\" alt=\"Futures and spot ribbons converging at the expiry gate to show futures expiry settlement on quarterly contracts\" width=\"1920\" height=\"1080\" loading=\"lazy\" decoding=\"async\"><figcaption>How Does Futures Expiry Settlement Work On Quarterly Contracts?</figcaption></figure>\n<p><strong>Settlement is the process that closes every open quarterly position at a reference price on expiry day.</strong> Kraken states that its fixed-term contracts settle in cash: the difference between your entry price and the settlement price is credited to or debited from your account, and no coin is delivered. The settlement price usually comes from an index or reference rate at a point on expiry day, not from the last traded price.</p>\n<p>Binance documents the rules for its quarterly contracts in a <a href=\"https://www.binance.com/en/support/faq/a3401595e1734084959c61491bc0dbe3\">delivery and settlement FAQ</a>. As of the page update on 2 January 2026, the main points are:</p>\n<ul><li><strong>Expiry time:</strong> the last Friday of each calendar quarter at 08:00 UTC.</li><li><strong>Settlement price:</strong> the average of the per-second price index over the final 30 minutes, from 07:30 to 08:00 UTC.</li><li><strong>Settlement fee:</strong> charged at the same rate as the taker fee.</li><li><strong>Last minutes:</strong> from 10 minutes before delivery, you can only reduce or close positions, not open new ones.</li><li><strong>Naming:</strong> contracts carry a month and year code, such as BTCUSD 0925.</li></ul>\n<p>Binance also says it may delay settlement in extreme cases of market manipulation. The page itself carries a warning that its content can be out of date, so treat these details as an example of how settlement works rather than a permanent rule.</p>\n<p>An averaged settlement price matters because it smooths out a single sharp print. It also means the final price you receive is not necessarily the price you could have sold at on the last tick.</p>\n<h2 id=\"3_why_do_perpetual_futures_need_funding_and_quarterly_futures_do_not\">3. Why Do Perpetual Futures Need Funding And Quarterly Futures Do Not?</h2>\n<p><strong>Funding is the mechanism that replaces expiry for perpetual contracts.</strong> Without an end date, nothing forces a perpetual price toward spot. So exchanges move a periodic payment between longs and shorts. When the perpetual trades above spot, longs usually pay shorts, and the reverse when it trades below. Our <a href=\"/en/what-is-funding-rate-guide\">funding rate guide</a> explains how the rate is built.</p>\n<p>A quarterly contract does not need that payment. Kraken notes that fixed-term futures converge to spot as expiry approaches through arbitrage, rather than through funding. At expiry the contract is settled against the index, so the gap must close. Binance's <a href=\"https://www.binance.com/en/blog/futures/421499824684900807\">educational blog</a> adds that quarterly contracts do not carry a funding fee, which can suit longer-term traders because funding can change from one period to the next.</p>\n<p>The cost does not disappear, though. It moves from a stream of small payments into the <strong>basis</strong>, which is the next section.</p>\n<h2 id=\"4_what_is_quarterly_futures_basis_and_how_does_it_change_your_cost\">4. What Is Quarterly Futures Basis And How Does It Change Your Cost?</h2>\n<figure><img src=\"/assets/img/posts/media/2026/11/quarterly-futures-basis-cost-expiry-convergence.webp\" alt=\"Quarterly futures basis, the gap between futures and spot, narrowing to zero at expiry\" width=\"1920\" height=\"1080\" loading=\"lazy\" decoding=\"async\"><figcaption>What Is Quarterly Futures Basis And How Does It Change Your Cost?</figcaption></figure>\n<p><strong>Basis is the price gap between a futures contract and the spot market.</strong> Binance's blog describes it as the difference between the futures price and the underlying spot price, and says it is typically positive and larger the further away the expiry date is. A positive basis, where futures trade above spot, is often called contango. A negative basis is called backwardation.</p>\n<p>For a quarterly long position, basis works like a built-in cost. If you buy at a premium and spot does not move, the premium shrinks to zero by expiry, so you lose the amount you paid above spot. For a short position the same shrinking gap works in your favour. For the strategy that exploits this gap, see our article on <a href=\"/en/what-is-basis-trading-in-crypto\">what basis trading is in crypto</a>.</p>\n<p>Basis is usually quoted in annualised terms so you can compare it with a funding rate:</p>\n<blockquote><p><strong>Annualised basis = (Futures price − Spot price) ÷ Spot price × 365 ÷ Days to expiry</strong></p>\n</blockquote>\n<p>The number is a snapshot. It changes with demand for leverage, interest rates and market mood, and it can turn negative during sharp sell-offs.</p>\n<h2 id=\"5_how_do_the_holding_costs_compare_in_a_worked_example\">5. How Do The Holding Costs Compare In A Worked Example?</h2>\n<figure><img src=\"/assets/img/posts/media/2026/11/quarterly-vs-perpetual-futures-holding-cost-example.webp\" alt=\"Hypothetical holding cost of quarterly futures vs perpetual: 1,200 USD against 1,620 USD\" width=\"1920\" height=\"1080\" loading=\"lazy\" decoding=\"async\"><figcaption>How Do The Holding Costs Compare In A Worked Example?</figcaption></figure>\n<p>The example below uses <strong>hypothetical numbers</strong> to show the structure of the calculation. It is not a forecast and not a recommendation. Assume Bitcoin spot is USD 60,000, the quarterly contract trades at USD 61,200 with 90 days to expiry, and the perpetual funding rate is a steady 0.01% every 8 hours.</p>\n<div data-block=\"table\"><table><thead><tr><th>Item</th><th>Quarterly long</th><th>Perpetual long</th></tr></thead><tbody><tr><td>Entry price</td><td>USD 61,200</td><td>USD 60,000</td></tr><tr><td>Position size</td><td>1 BTC</td><td>1 BTC</td></tr><tr><td>Premium over spot at entry</td><td>USD 1,200 (2.0%)</td><td>None</td></tr><tr><td>Funding over 90 days (0.03% a day)</td><td>None</td><td>About USD 1,620</td></tr><tr><td>Cost if spot stays flat for 90 days</td><td>About USD 1,200</td><td>About USD 1,620</td></tr></tbody></table>\n</div>\n<p><strong>Hypothetical example for illustration. Assumes spot is unchanged, funding stays constant and ignores trading fees. Real funding and basis change constantly.</strong></p>\n<p>The annualised basis here is 2.0% × 365 ÷ 90, which is about 8.1%. The funding rate of 0.03% a day equals about 11% a year. On these numbers, holding the quarterly contract for the full 90 days costs less than holding the perpetual. That result flips easily:</p>\n<ul><li>If funding falls toward zero or turns negative, the perpetual becomes the cheaper long, and longs may even get paid.</li><li>If the basis at entry is much wider, the quarterly premium can exceed the funding you would have paid.</li><li>If you hold for only 10 days, you keep just the part of the quarterly premium that has narrowed by then, roughly USD 133 if it shrinks evenly, against about USD 180 of funding on the perpetual. Both contracts also pay trading fees to open and close, so on short holds the fee and spread often matter more than the carry gap.</li></ul>\n<p>Price direction is a separate matter. In this example the cost is measured against spot, so a rise or fall in the coin's price changes profit and loss for both contracts alike. Use our guide to <a href=\"/en/calculate-crypto-futures-trading-fees\">calculating crypto futures trading fees</a> to add the fees for your own exchange.</p>\n<h2 id=\"6_what_does_rollover_cost_when_you_hold_a_quarterly_contract\">6. What Does Rollover Cost When You Hold A Quarterly Contract?</h2>\n<figure><img src=\"/assets/img/posts/media/2026/11/quarterly-futures-rollover-cost-close-open-contract.webp\" alt=\"Quarterly futures rollover: closing the old contract and opening the new contract\" width=\"1920\" height=\"1080\" loading=\"lazy\" decoding=\"async\"><figcaption>What Does Rollover Cost When You Hold A Quarterly Contract?</figcaption></figure>\n<p><strong>Rollover means closing a contract near expiry and opening the next one to keep the same exposure.</strong> Binance's blog gives the example of selling 10 September contracts and buying 10 December contracts at the same time. Kraken adds that rollover is usually done days to weeks before expiry, and that rolling too late can mean poor fills when liquidity thins out.</p>\n<p>Each roll has three costs:</p>\n<ol><li><strong>Trading fees on two orders.</strong> At an assumed taker fee of 0.04% per order, a roll of USD 60,000 notional costs about USD 48 in fees. Our explanation of <a href=\"/en/maker-vs-taker-fees-crypto\">maker versus taker fees</a> shows how order type changes that figure.</li><li><strong>Spread and slippage.</strong> Two orders must fill, and spreads widen in the last days of a contract.</li><li><strong>The new basis.</strong> Kraken notes that in contango the roll costs money, and in backwardation it can return a small credit.</li></ol>\n<p>A perpetual avoids rollover but never stops charging or paying funding. For a trade held for a year, a quarterly position needs about four rolls, while a perpetual needs none.</p>\n<h2 id=\"7_what_are_the_risks_specific_to_each_contract_type\">7. What Are The Risks Specific To Each Contract Type?</h2>\n<p><strong>Each contract type hides a different kind of risk, and neither is safer by default.</strong> The main ones are:</p>\n<ul><li><strong>Funding shock (perpetual):</strong> a crowded market can push funding up sharply, and you pay it every interval you hold.</li><li><strong>Expiry and settlement (quarterly):</strong> an open position is closed automatically at the settlement price. You can miss a move you meant to hold through.</li><li><strong>Basis risk (quarterly):</strong> the premium you pay at entry may be wasted if basis narrows faster than expected.</li><li><strong>Liquidity (quarterly):</strong> volume often concentrates in the nearest contract, so farther dates can have wider spreads.</li><li><strong>Margin type:</strong> some quarterly contracts are coin-margined. Binance's blog notes that COIN-M contracts are margined and settled in the coin itself, so your collateral moves with the price.</li></ul>\n<p>Both types can be liquidated. Leverage, margin mode and maintenance margin work the same way on either, so see <a href=\"/en/how-to-calculate-liquidation-price\">how to calculate liquidation price</a> and <a href=\"/en/what-is-leverage-in-crypto-trading\">what leverage is in crypto trading</a> before sizing a position. You can also judge how crowded the market is by reading <a href=\"/en/what-is-open-interest-crypto-futures\">open interest</a>.</p>\n<h2 id=\"8_perpetual_vs_delivery_futures_which_contract_fits_which_holding_period\">8. Perpetual Vs Delivery Futures: Which Contract Fits Which Holding Period?</h2>\n<p><strong>The right choice depends on how long you plan to hold and what you want the contract to do.</strong> Use these questions as a checklist:</p>\n<ol><li><strong>How long will you hold?</strong> For days, funding is small, and the perpetual avoids rollover and keeps the choice of exit open. For months, compare the annualised basis with the funding rate.</li><li><strong>Do you want to avoid funding payments?</strong> A quarterly contract has none, which makes costs easier to fix in advance.</li><li><strong>Are you hedging a known date?</strong> A contract expiring after that date can match it more cleanly.</li><li><strong>Are you willing to roll?</strong> Rolling adds fees and slippage several times a year.</li><li><strong>What does the current basis say?</strong> A wide premium means a quarterly long starts at a cost; a negative basis reverses that.</li><li><strong>Does your platform offer both?</strong> Product lists, margin type and fee tiers vary. Read the contract specification and fee page first.</li></ol>\n<p>None of these answers tells you which direction price will move. They only tell you which contract costs less for the trade you have already decided to make.</p>\n<h2 id=\"frequently_asked_questions_faq_about_quarterly_futures_vs_perpetual\">Frequently Asked Questions (FAQ) About Quarterly Futures Vs Perpetual</h2>\n<div data-block=\"faq\"><details open><summary><h3 id=\"do_quarterly_futures_have_funding_fees\">Do Quarterly Futures Have Funding Fees?</h3>\n</summary><div data-role=\"answer\"><p>No. <strong>Quarterly futures converge to spot at expiry instead of using funding payments.</strong> Kraken and Binance both describe fixed-term contracts as having no funding rate. You still pay trading fees, a settlement fee on some platforms, and the basis you accept at entry.</p>\n</div>\n</details>\n<details><summary><h3 id=\"what_happens_to_my_position_on_expiry_day\">What Happens To My Position On Expiry Day?</h3>\n</summary><div data-role=\"answer\"><p>If you do nothing, the exchange settles it. On Binance, open positions are closed at the settlement price on the last Friday of the quarter at 08:00 UTC, and the profit or loss is credited or debited in the margin asset. You can close early or roll to the next contract before then.</p>\n</div>\n</details>\n<details><summary><h3 id=\"are_quarterly_futures_cheaper_than_perpetuals\">Are Quarterly Futures Cheaper Than Perpetuals?</h3>\n</summary><div data-role=\"answer\"><p>It depends. <strong>The quarterly contract is cheaper when the basis is small compared with the funding you would pay over the same period.</strong> If funding is low or negative, the perpetual can cost less. Compare the annualised basis with the funding rate at the time you trade.</p>\n</div>\n</details>\n<details><summary><h3 id=\"can_a_quarterly_contract_trade_below_spot\">Can A Quarterly Contract Trade Below Spot?</h3>\n</summary><div data-role=\"answer\"><p>Yes. When the market is stressed, futures can trade below spot, which is called backwardation. The gap still closes by expiry, so a long may gain from that convergence and a short may lose from it.</p>\n</div>\n</details>\n<details><summary><h3 id=\"which_contract_is_better_for_beginners\">Which Contract Is Better For Beginners?</h3>\n</summary><div data-role=\"answer\"><p>Neither is easier by nature. Perpetuals are simpler to hold because there is no expiry, but funding can add up. Quarterly contracts have a fixed end date and no funding, but they need rollover. Start with a small size and learn the rules of one contract before moving to the other.</p>\n</div>\n</details>\n</div>\n<h2 id=\"conclusion_pick_the_contract_by_holding_period_and_cost\">Conclusion: Pick The Contract By Holding Period And Cost</h2>\n<p><strong>Quarterly futures vs perpetual futures comes down to how each contract handles time.</strong> Quarterly contracts expire, settle in cash and charge their cost through basis and rollover. Perpetuals never expire and charge theirs through funding. The worked example shows the comparison can flip with a small change in funding, basis or holding time, so always calculate both before you trade. To go further, read our guides on <a href=\"/en/what-is-funding-rate-guide\">funding rates</a> and <a href=\"/en/what-is-basis-trading-in-crypto\">basis trading</a>.</p>\n<blockquote><p><strong>Disclaimer:</strong> This content is compiled by BackComTrader for information only and is not investment advice. Crypto derivatives carry a high risk of loss, including the loss of your entire investment. The numbers in the worked example are hypothetical, and exchange rules and fees change over time. Rules on crypto derivatives differ by country of residence.</p>\n</blockquote>\n<aside data-block=\"top-brokers\" aria-label=\"Top Trusted Forex Brokers 2026\"><p data-role=\"badge\">★ Recommended</p>\n<p data-role=\"title\">Top Trusted Forex Brokers 2026</p>\n<ul><li><a href=\"https://go.backcom.io/exness\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/01/exness.webp\" alt=\"Exness\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Exness</strong><span data-role=\"rating\">4.9</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://go.backcom.io/xm\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/12/xm.webp\" alt=\"XM\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>XM</strong><span data-role=\"rating\">4.8</span><span data-role=\"label\">90% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://go.backcom.io/hfm\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/05/hfm.webp\" alt=\"HFM\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>HFM</strong><span data-role=\"rating\">4.7</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://go.backcom.io/vantage\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/03/idQAXq_VIl_logos.webp\" alt=\"Vantage\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Vantage</strong><span data-role=\"rating\">4.6</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://ic.com/?camp=95095\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/08/ICMarkets.webp\" alt=\"IC Markets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>IC Markets</strong><span data-role=\"rating\">4.6</span><span data-role=\"label\">$4 / lot Rebate</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://vtm.pro/la5-com/vi/0kpZyuRX\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/04/vtmarkets.webp\" alt=\"VTMarkets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>VTMarkets</strong><span data-role=\"rating\">4.5</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://go.backcom.io/ecmarkets\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/04/ec-markets.webp\" alt=\"ECMarkets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>ECMarkets</strong><span data-role=\"rating\">4.4</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://ultgo.com/la-com/ENGLISH/BX0KiiF3\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/12/ultima.webp\" alt=\"Ultima\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Ultima</strong><span data-role=\"rating\">4.4</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li></ul>\n</aside>",
+ "faq": [
+  {
+   "q": "Do Quarterly Futures Have Funding Fees?",
+   "a": "No. Quarterly futures converge to spot at expiry instead of using funding payments. Kraken and Binance both describe fixed-term contracts as having no funding rate. You still pay trading fees, a settlement fee on some platforms, and the basis you accept at entry."
+  },
+  {
+   "q": "What Happens To My Position On Expiry Day?",
+   "a": "If you do nothing, the exchange settles it. On Binance, open positions are closed at the settlement price on the last Friday of the quarter at 08:00 UTC, and the profit or loss is credited or debited in the margin asset. You can close early or roll to the next contract before then."
+  },
+  {
+   "q": "Are Quarterly Futures Cheaper Than Perpetuals?",
+   "a": "It depends. The quarterly contract is cheaper when the basis is small compared with the funding you would pay over the same period. If funding is low or negative, the perpetual can cost less. Compare the annualised basis with the funding rate at the time you trade."
+  },
+  {
+   "q": "Can A Quarterly Contract Trade Below Spot?",
+   "a": "Yes. When the market is stressed, futures can trade below spot, which is called backwardation. The gap still closes by expiry, so a long may gain from that convergence and a short may lose from it."
+  },
+  {
+   "q": "Which Contract Is Better For Beginners?",
+   "a": "Neither is easier by nature. Perpetuals are simpler to hold because there is no expiry, but funding can add up. Quarterly contracts have a fixed end date and no funding, but they need rollover. Start with a small size and learn the rules of one contract before moving to the other."
+  }
+ ],
+ "related": [
+  "average-entry-price-crypto-futures-formula",
+  "okx-funding-rate-schedule-formula",
+  "sideways-market-forex-spot-range-trade"
+ ],
+ "alternates": {
+  "en": "/en/quarterly-futures-vs-perpetual-futures"
+ },
+ "blocks": [
+  "faq",
+  "table",
+  "top-brokers"
+ ],
+ "source": "https://backcom.io/en/quarterly-futures-vs-perpetual-futures",
+ "listReadingMinutes": 12,
+ "images": [
+  "/assets/img/posts/media/2026/11/futures-expiry-settlement-quarterly-contracts.webp",
+  "/assets/img/posts/media/2026/11/quarterly-futures-basis-cost-expiry-convergence.webp",
+  "/assets/img/posts/media/2026/11/quarterly-vs-perpetual-futures-holding-cost-example.webp",
+  "/assets/img/posts/media/2026/11/quarterly-futures-rollover-cost-close-open-contract.webp",
+  "/assets/img/posts/uploads/2026/01/exness.webp",
+  "/assets/img/posts/uploads/2025/12/xm.webp",
+  "/assets/img/posts/uploads/2025/05/hfm.webp",
+  "/assets/img/posts/uploads/2026/03/idQAXq_VIl_logos.webp",
+  "/assets/img/posts/uploads/2026/08/ICMarkets.webp",
+  "/assets/img/posts/uploads/2026/04/vtmarkets.webp",
+  "/assets/img/posts/uploads/2026/04/ec-markets.webp",
+  "/assets/img/posts/uploads/2025/12/ultima.webp"
+ ]
+}

@@ -1,0 +1,118 @@
+{
+ "browser": {
+  "mode": "launch",
+  "executable_path": "C:/Users/AnhDuong/AppData/Local/ms-playwright/chromium-1228/chrome-win64/chrome.exe"
+ },
+ "start_url": {
+  "url": "https://backcom.io/en/exchange"
+ },
+ "environment": {
+  "viewport": {
+   "width": 1280,
+   "height": 900,
+   "device_scale_factor": 1
+  },
+  "locale": "en-US",
+  "timezone": "Asia/Ho_Chi_Minh",
+  "color_scheme": "dark",
+  "reduced_motion": "reduce",
+  "service_workers": "block"
+ },
+ "storage": {
+  "cookies": [],
+  "local_storage": [
+   {
+    "origin": "https://backcom.io",
+    "entries": [
+     {
+      "name": "bc_disc_v1",
+      "value": {
+       "source": "literal",
+       "value": "1796097888131"
+      }
+     },
+     {
+      "name": "bc_riskbar_v1",
+      "value": {
+       "source": "literal",
+       "value": "1"
+      }
+     },
+     {
+      "name": "bc_turbo_bar_until",
+      "value": {
+       "source": "literal",
+       "value": "1798689888131"
+      }
+     }
+    ]
+   }
+  ],
+  "session_storage": []
+ },
+ "actions": [
+  {
+   "step_id": "wait-hub",
+   "action": "wait_for",
+   "locator": {
+    "kind": "css",
+    "selector": ".bkh-bar"
+   },
+   "state": "visible",
+   "timeout_ms": 90000
+  },
+  {
+   "step_id": "sort-fast",
+   "action": "click",
+   "locator": {
+    "kind": "css",
+    "selector": ".bkh-bar .bkh-chips:nth-of-type(1) button:nth-of-type(3)"
+   },
+   "timeout_ms": 20000
+  },
+  {
+   "step_id": "filter-two",
+   "action": "click",
+   "locator": {
+    "kind": "css",
+    "selector": ".bkh-bar .bkh-chips:nth-of-type(2) button:nth-of-type(2)"
+   },
+   "timeout_ms": 20000
+  },
+  {
+   "step_id": "rate-maker",
+   "action": "click",
+   "locator": {
+    "kind": "css",
+    "selector": "div.rounded-3xl:has(#cx-vol) .bk4-chip-btn:nth-of-type(2)"
+   },
+   "timeout_ms": 20000
+  },
+  {
+   "step_id": "p6",
+   "action": "wait_for_timeout",
+   "duration_ms": 500
+  }
+ ],
+ "capture": {
+  "after_each_step": [
+   "accessibility"
+  ],
+  "at_end": [
+   "url",
+   "storage",
+   "history"
+  ],
+  "events": [
+   "console",
+   "page-errors",
+   "network"
+  ],
+  "network": {
+   "request_body": true,
+   "response_body": false,
+   "header_values": false
+  }
+ },
+ "command_timeout_ms": 180000
+}

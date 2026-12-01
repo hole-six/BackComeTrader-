@@ -1,0 +1,107 @@
+{
+ "locale": "vi",
+ "copy": {
+  "team": "Đội Ngũ BackComTrader",
+  "tag": "Tư vấn 1-1 miễn phí",
+  "title": "Đăng Ký Tư Vấn Hoàn Phí",
+  "intro": "Để lại liên hệ, chúng tôi hướng dẫn bạn kích hoạt hoàn phí cho tài khoản đang dùng.",
+  "close": "Đóng",
+  "chatTitle": "Muốn nói chuyện ngay? Nhắn trực tiếp:",
+  "channels": [
+   {
+    "name": "Zalo",
+    "href": "/vi/go/zalo",
+    "icon": "/brand/support/zalo.svg",
+    "newTab": true
+   },
+   {
+    "name": "Telegram",
+    "href": "/vi/go/telegram",
+    "icon": "/brand/support/telegram.svg",
+    "newTab": true
+   },
+   {
+    "name": "WhatsApp",
+    "href": "/vi/go/whatsapp",
+    "icon": "/brand/support/whatsapp.svg",
+    "newTab": true
+   }
+  ],
+  "trust": [
+   {
+    "val": "10K+",
+    "label": "Trader Đã Tham Gia"
+   },
+   {
+    "val": "$8.2M+",
+    "label": "Đã Hoàn Lại"
+   }
+  ],
+  "form": {
+   "labels": {
+    "name": "Tên Của Bạn",
+    "email": "Email",
+    "phone": "Số Điện Thoại",
+    "telegram": "Telegram (Nếu Có)",
+    "exchange": "Sàn Bạn Đang Dùng"
+   },
+   "placeholders": {
+    "name": "Nguyễn Văn A",
+    "email": "ban@email.com",
+    "phone": "09xx xxx xxx",
+    "telegram": "@username",
+    "exchange": "Chọn sàn"
+   },
+   "exchangeGroups": [
+    {
+     "label": "Sàn Forex",
+     "options": [
+      "Exness",
+      "XM",
+      "Vantage",
+      "HFM",
+      "IC Markets",
+      "EC Markets",
+      "VT Markets",
+      "Ultima Markets",
+      "Tickmill",
+      "TMGM"
+     ]
+    },
+    {
+     "label": "Sàn Crypto",
+     "options": [
+      "Binance",
+      "Bybit",
+      "OKX",
+      "BingX",
+      "Bitget",
+      "MEXC",
+      "KuCoin",
+      "Bitunix"
+     ]
+    }
+   ],
+   "otherExchange": "Sàn Khác",
+   "submit": "Đăng Ký Nhận Hoàn Phí",
+   "sending": "Đang Gửi…",
+   "errors": {
+    "required": "Vui lòng điền ô này.",
+    "name": "Tên dài 1–80 ký tự, không chứa đường link.",
+    "email": "Email chưa đúng định dạng.",
+    "phone": "Số điện thoại cần 6–15 chữ số.",
+    "telegram": "Telegram chưa đúng (tối đa 64 ký tự, không chứa đường link).",
+    "exchange": "Vui lòng chọn sàn trong danh sách.",
+    "tooFast": "Bạn gửi hơi nhanh. Vui lòng bấm gửi lại.",
+    "tooMany": "Bạn đã gửi nhiều lần. Vui lòng thử lại sau ít phút hoặc nhắn trực tiếp cho chúng tôi.",
+    "failed": "Chưa gửi được. Vui lòng thử lại hoặc nhắn trực tiếp cho chúng tôi."
+   },
+   "note": {
+    "text": "Thông tin chỉ dùng để tư vấn hoàn phí cho bạn.",
+    "link": "Chính Sách Bảo Mật",
+    "href": "/vi/privacy-policy"
+   }
+  }
+ },
+ "source": "page"
+}

@@ -1,0 +1,185 @@
+{
+ "slug": "what-is-slippage-in-crypto",
+ "lang": "en",
+ "url": "/en/what-is-slippage-in-crypto",
+ "title": "What Is Slippage In Crypto Trading And How To Reduce It",
+ "seoTitle": "What Is Slippage In Crypto? Causes And How To Reduce It",
+ "description": "What is slippage in crypto? Learn the causes, how slippage tolerance works, a worked market order example and 7 ways to avoid slippage when you trade.",
+ "excerpt": "A plain-English guide to slippage in crypto trading: why your fill differs from the quote, how tolerance works…",
+ "category": "knowledge",
+ "categoryName": "Trading Basics",
+ "categories": [
+  "knowledge",
+  "crypto"
+ ],
+ "tags": [
+  "Crypto"
+ ],
+ "author": "jack",
+ "reviewer": "",
+ "published": "2026-11-04",
+ "updated": "2026-11-03",
+ "publishedAt": "2026-11-04T00:00:00+00:00",
+ "updatedAt": "2026-11-03T20:13:58+00:00",
+ "readingMinutes": 10,
+ "cover": "/assets/img/posts/media/2026/11/what-is-slippage-in-crypto-thumbnail.webp",
+ "coverAlt": "What is slippage in crypto trading? Glowing lime-green glass staircase with a metal arrow sliding down on a black pedestal, cover for a guide to causes and how to reduce slippage",
+ "coverCard": "/assets/img/posts/media/2026/11/what-is-slippage-in-crypto-thumbnail-card.webp",
+ "summaryLabel": "Summary",
+ "summary": "Slippage is the gap between the price expected when a crypto trade is placed and the price at which it actually fills, and it can be negative or positive. It is not a fee but comes on top of fees, caused mainly by thin order books, fast price moves, wide spreads, orders that are large compared with a DEX pool, and network delay.",
+ "toc": [
+  {
+   "id": "what_is_slippage_in_crypto_a_plain_definition",
+   "text": "What Is Slippage In Crypto? A Plain Definition",
+   "level": 2
+  },
+  {
+   "id": "slippage_is_not_a_trading_fee",
+   "text": "Slippage Is Not A Trading Fee",
+   "level": 3
+  },
+  {
+   "id": "what_causes_slippage_in_crypto_trading",
+   "text": "What Causes Slippage In Crypto Trading?",
+   "level": 2
+  },
+  {
+   "id": "why_volatility_and_low_liquidity_matter_most",
+   "text": "Why Volatility And Low Liquidity Matter Most",
+   "level": 3
+  },
+  {
+   "id": "slippage_market_order_a_worked_example",
+   "text": "Slippage Market Order: A Worked Example",
+   "level": 2
+  },
+  {
+   "id": "slippage_versus_price_impact_crypto_traders_should_separate",
+   "text": "Slippage Versus Price Impact Crypto Traders Should Separate",
+   "level": 3
+  },
+  {
+   "id": "crypto_slippage_tolerance_on_decentralised_exchanges",
+   "text": "Crypto Slippage Tolerance On Decentralised Exchanges",
+   "level": 2
+  },
+  {
+   "id": "a_tolerance_example_with_numbers",
+   "text": "A Tolerance Example With Numbers",
+   "level": 3
+  },
+  {
+   "id": "why_a_very_high_tolerance_is_risky",
+   "text": "Why A Very High Tolerance Is Risky",
+   "level": 3
+  },
+  {
+   "id": "how_to_avoid_slippage_in_crypto_trading",
+   "text": "How To Avoid Slippage In Crypto Trading",
+   "level": 2
+  },
+  {
+   "id": "limit_orders_have_a_trade-off",
+   "text": "Limit Orders Have A Trade-Off",
+   "level": 3
+  },
+  {
+   "id": "slippage_on_stop_orders_and_liquidations",
+   "text": "Slippage On Stop Orders And Liquidations",
+   "level": 2
+  },
+  {
+   "id": "how_to_measure_your_own_slippage",
+   "text": "How To Measure Your Own Slippage",
+   "level": 2
+  },
+  {
+   "id": "frequently_asked_questions_faq_about_slippage_in_crypto",
+   "text": "Frequently Asked Questions (FAQ) About Slippage In Crypto",
+   "level": 2
+  },
+  {
+   "id": "what_is_a_good_slippage_percentage_in_crypto",
+   "text": "What Is A Good Slippage Percentage In Crypto?",
+   "level": 3
+  },
+  {
+   "id": "why_did_my_swap_fail_with_a_slippage_error",
+   "text": "Why Did My Swap Fail With A Slippage Error?",
+   "level": 3
+  },
+  {
+   "id": "can_slippage_be_positive",
+   "text": "Can Slippage Be Positive?",
+   "level": 3
+  },
+  {
+   "id": "do_limit_orders_avoid_slippage",
+   "text": "Do Limit Orders Avoid Slippage?",
+   "level": 3
+  },
+  {
+   "id": "is_slippage_worse_in_futures_than_in_spot_trading",
+   "text": "Is Slippage Worse In Futures Than In Spot Trading?",
+   "level": 3
+  },
+  {
+   "id": "conclusion_control_what_you_can",
+   "text": "Conclusion: Control What You Can",
+   "level": 2
+  }
+ ],
+ "html": "<p><strong>What is slippage in crypto?</strong> Slippage is the gap between the price you expect when you place a trade and the price at which it actually executes. In this article, BackComTrader explains <strong>what is slippage in crypto</strong>, what causes it, how <strong>crypto slippage tolerance</strong> works on decentralised exchanges, why a <strong>slippage market order</strong> is exposed to it, how <strong>price impact in crypto</strong> differs from slippage, and <strong>how to avoid slippage</strong> or at least keep it small.</p>\n<h2 id=\"what_is_slippage_in_crypto_a_plain_definition\">What Is Slippage In Crypto? A Plain Definition</h2>\n<p><strong>Slippage is the difference between the expected price of a trade and its executed price, and it can work against you or in your favour.</strong> <a href=\"https://www.binance.com/en/academy/glossary/slippage\">Binance Academy</a> describes it the same way: the price you expect when placing a trade versus the actual price at which it fills. The glossary page was checked on 3 November 2026.</p>\n<p>Two directions exist:</p>\n<ul><li><strong>Negative slippage:</strong> you pay more than expected when buying, or receive less than expected when selling.</li><li><strong>Positive slippage:</strong> you get a better price than expected.</li></ul>\n<p>Most traders only notice the negative kind, because it feels like a hidden cost. It is not a fee charged by anyone. It is the market moving, or running out of depth, between the moment you decide and the moment you are filled.</p>\n<h3 id=\"slippage_is_not_a_trading_fee\">Slippage Is Not A Trading Fee</h3>\n<p><strong>A fee is a published charge, while slippage is a price effect you can only measure after the fill.</strong> A venue's fee schedule is fixed and visible in advance. For an example of how those published charges are laid out, see our guide to <a href=\"/en/gate-trading-fees\">Gate trading fees</a>. Slippage comes on top of fees, so a trade can look cheap on paper and still cost more than planned.</p>\n<h2 id=\"what_causes_slippage_in_crypto_trading\">What Causes Slippage In Crypto Trading?</h2>\n<figure><img src=\"/assets/img/posts/media/2026/11/what-causes-slippage-in-crypto-trading.webp\" alt=\"What is slippage in crypto? Its causes are thin liquidity, fast price moves, wide spreads and network delay around a glass order book\" width=\"1920\" height=\"1080\" loading=\"lazy\" decoding=\"async\"><figcaption>What Causes Slippage In Crypto Trading?</figcaption></figure>\n<p><strong>Slippage appears when there is not enough liquidity at your price, or when the price moves before your order is processed.</strong> The same two causes show up on centralised order books and on decentralised pools. They are easiest to separate like this:</p>\n<ul><li><strong>Thin order book depth:</strong> a large order uses up the best offers and fills at the next, worse levels.</li><li><strong>Fast price moves:</strong> in volatile moments, the quote you saw is gone before the order reaches the market.</li><li><strong>Wide bid-ask spreads:</strong> less active pairs often have a wider gap between the best buy and sell, so even a small market order starts from a worse price. The concept is the same as in forex; our article on the <a href=\"/en/what-is-forex-spread\">forex spread</a> explains the gap in detail.</li><li><strong>Order size versus pool size:</strong> on an automated market maker (AMM), a trade that is large compared with the pool moves the price by itself.</li><li><strong>Network delay:</strong> on-chain swaps wait to be included in a block, and the price can change while the transaction is pending.</li></ul>\n<h3 id=\"why_volatility_and_low_liquidity_matter_most\">Why Volatility And Low Liquidity Matter Most</h3>\n<p><strong>Volatility makes prices move faster, and low liquidity makes each trade move the price more.</strong> Together they produce the largest slippage. Major pairs such as BTC against a dollar stablecoin usually have deep books in calm periods. Small tokens, new listings and news-driven spikes usually do not.</p>\n<h2 id=\"slippage_market_order_a_worked_example\">Slippage Market Order: A Worked Example</h2>\n<figure><img src=\"/assets/img/posts/media/2026/11/slippage-market-order-worked-example.webp\" alt=\"Slippage market order worked example: buying 5 BTC across order book levels at 60,000, 60,050 and 60,150 gives an average fill of 60,050 versus an expected 60,000\" width=\"1920\" height=\"1080\" loading=\"lazy\" decoding=\"async\"><figcaption>Slippage Market Order: A Worked Example</figcaption></figure>\n<p><strong>A market order takes the best available prices until it is filled, so the final average price depends on how much depth the book has.</strong> Here is a simplified order book for a buyer, with sell offers listed from the lowest price upward:</p>\n<div data-block=\"table\"><table><thead><tr><th>Sell offer size</th><th>Price (USD)</th></tr></thead><tbody><tr><td>2 BTC</td><td>60,000</td></tr><tr><td>2 BTC</td><td>60,050</td></tr><tr><td>1 BTC</td><td>60,150</td></tr></tbody></table>\n</div>\n<p>You see 60,000 as the top price and send a market order to buy 5 BTC. The order fills across all three levels:</p>\n<p><strong>Average price = (2 × 60,000 + 2 × 60,050 + 1 × 60,150) ÷ 5 = 300,250 ÷ 5 = 60,050</strong></p>\n<p>You expected 60,000 and paid an average of 60,050. That is 50 USD per BTC, or about <strong>0.083% slippage</strong>. On a 10,000 USD order the same percentage is roughly 8.33 USD. The figure is small here because the example is calm and the book is deep. The same order in a thin market could cost many times more.</p>\n<h3 id=\"slippage_versus_price_impact_crypto_traders_should_separate\">Slippage Versus Price Impact Crypto Traders Should Separate</h3>\n<p><strong>Price impact is the move your own trade causes, while slippage is the total difference between expected and executed price.</strong> The Uniswap developer documentation (checked on 3 November 2026) describes <a href=\"https://developers.uniswap.org/docs/get-started/concepts/traders/swaps\">price impact</a> as the price shift during swap execution in an AMM. It adds that less liquidity at a given price means a higher impact for the same swap size.</p>\n<p>In the example above, the 50 USD gap is mostly price impact, because your order consumed several levels. Slippage can also include market movement that has nothing to do with you. So the two overlap, but they are not identical.</p>\n<h2 id=\"crypto_slippage_tolerance_on_decentralised_exchanges\">Crypto Slippage Tolerance On Decentralised Exchanges</h2>\n<figure><img src=\"/assets/img/posts/media/2026/11/crypto-slippage-tolerance-decentralised-exchanges.webp\" alt=\"Crypto slippage tolerance on decentralised exchanges: a 1% tolerance on 1,000 expected tokens sets a 990 token minimum, so 992 tokens completes and 985 tokens reverts\" width=\"1920\" height=\"1080\" loading=\"lazy\" decoding=\"async\"><figcaption>Crypto Slippage Tolerance On Decentralised Exchanges</figcaption></figure>\n<p><strong>Slippage tolerance is a limit you set on a swap: the largest price change you accept before the transaction is cancelled.</strong> According to the Uniswap documentation, a tolerance such as 1% sets how far the execution price can move before the swap fails. Many interfaces show it as a percentage with an editable default.</p>\n<p>The mechanism is simple. The interface turns your tolerance into a minimum amount you must receive. If the swap would return less, it reverts. Uniswap's documentation names this value \"amountOutMinimum\" for exact-input swaps and lists other reasons a swap can revert, including an expired deadline.</p>\n<div data-block=\"table\"><table><thead><tr><th>Setting</th><th>What it means</th><th>Main risk</th></tr></thead><tbody><tr><td>Very low (for example 0.1%)</td><td>Almost no price change is tolerated</td><td>The swap fails often and you can still pay network fees</td></tr><tr><td>Moderate (for example 0.5% to 1%)</td><td>A normal buffer for liquid pairs</td><td>Small extra cost in fast markets</td></tr><tr><td>Very high (for example 5% or more)</td><td>The swap goes through at almost any price</td><td>You may accept a much worse price</td></tr></tbody></table>\n</div>\n<h3 id=\"a_tolerance_example_with_numbers\">A Tolerance Example With Numbers</h3>\n<p><strong>Imagine you expect to receive 1,000 tokens and set a 1% tolerance.</strong> The minimum you accept is 990 tokens. If the price moves while the transaction is pending and the swap would return only 985 tokens, it reverts and you receive nothing, though the network fee for the attempt is normally still spent. If it would return 992 tokens, it completes.</p>\n<h3 id=\"why_a_very_high_tolerance_is_risky\">Why A Very High Tolerance Is Risky</h3>\n<p><strong>A high tolerance protects the swap from failing, but it also removes your protection against a bad fill.</strong> Binance Academy notes that setting tolerance too high can mean worse prices and more exposure to MEV front-running. In plain terms, someone watching pending transactions may profit from the room you left. Set the number only as high as the pair actually needs.</p>\n<h2 id=\"how_to_avoid_slippage_in_crypto_trading\">How To Avoid Slippage In Crypto Trading</h2>\n<figure><img src=\"/assets/img/posts/media/2026/11/how-to-avoid-slippage-in-crypto-trading.webp\" alt=\"How to avoid slippage in crypto trading: limit orders, split orders, check depth, avoid volatility, choose liquid pairs and set tolerance\" width=\"1920\" height=\"1080\" loading=\"lazy\" decoding=\"async\"><figcaption>How To Avoid Slippage In Crypto Trading</figcaption></figure>\n<p><strong>You cannot remove slippage entirely, but you can control how much of it you accept.</strong> These steps work on both order-book exchanges and DEXs:</p>\n<ol><li><strong>Use limit orders when the exact price matters.</strong> A limit order only executes at your price or better, although it may not fill at all. Our guide to <a href=\"/en/forex-order-types-mt5-guide\">forex order types on MT5</a> explains market, limit and stop orders in the same terms.</li><li><strong>Split large orders.</strong> Several smaller orders let the book refill and reduce price impact.</li><li><strong>Check depth before you click.</strong> Look at the order book or pool size and compare it with your trade.</li><li><strong>Avoid the most volatile minutes.</strong> Major news and sharp candles are when books thin out.</li><li><strong>Choose liquid pairs.</strong> The same dollar amount causes far less impact on a deep pair than on a small token.</li><li><strong>Set tolerance deliberately on DEXs.</strong> Not so low that swaps keep failing, not so high that a bad fill goes through.</li><li><strong>Consider an aggregator.</strong> Binance Academy lists DEX aggregators as a way to find better average rates across pools.</li></ol>\n<h3 id=\"limit_orders_have_a_trade-off\">Limit Orders Have A Trade-Off</h3>\n<p><strong>A limit order gives price control and gives up certainty of execution.</strong> If price runs away from your limit, you may miss the trade entirely. Decide which matters more for the trade in front of you: the exact price or getting filled.</p>\n<h2 id=\"slippage_on_stop_orders_and_liquidations\">Slippage On Stop Orders And Liquidations</h2>\n<p><strong>Stop-market and liquidation orders execute as market orders once triggered, so they are the most exposed to negative slippage.</strong> When a stop triggers in a fast fall, the fill can be far from the stop price. A leveraged position can also close at a worse price than the calculated liquidation level. For the mechanics of that level, read <a href=\"/en/how-to-calculate-liquidation-price\">how to calculate liquidation price</a>.</p>\n<p>Copy trading adds one more layer. If you copy another trader, your fills can differ from theirs because of timing and size, a point covered in our overview of <a href=\"/en/crypto-copy-trading-platforms-risks\">crypto copy trading platforms and their risks</a>.</p>\n<h2 id=\"how_to_measure_your_own_slippage\">How To Measure Your Own Slippage</h2>\n<p><strong>Measure slippage by comparing the price you saw with your average fill price, as a percentage.</strong> The formula is:</p>\n<blockquote><p><strong>Slippage % = (Executed price − Expected price) ÷ Expected price × 100</strong></p>\n</blockquote>\n<p>For a buy, a positive result is negative slippage (you paid more). For a sell, the sign flips. Keep a simple log of expected price, fill price, size and market conditions for several trades. After a few weeks you can see which pairs and times cost you the most, and adjust order type and size to fit.</p>\n<h2 id=\"frequently_asked_questions_faq_about_slippage_in_crypto\">Frequently Asked Questions (FAQ) About Slippage In Crypto</h2>\n<div data-block=\"faq\"><details open><summary><h3 id=\"what_is_a_good_slippage_percentage_in_crypto\">What Is A Good Slippage Percentage In Crypto?</h3>\n</summary><div data-role=\"answer\"><p>There is no single good number. For deep, liquid pairs, many traders aim for a fraction of one percent, while thin tokens can need more. Treat tolerance as a safety limit, not a target, and compare it with how much depth the pair really has.</p>\n</div>\n</details>\n<details><summary><h3 id=\"why_did_my_swap_fail_with_a_slippage_error\">Why Did My Swap Fail With A Slippage Error?</h3>\n</summary><div data-role=\"answer\"><p>The price moved beyond your tolerance while the transaction was pending, so the swap reverted to protect you. You normally still pay the network fee for the failed attempt. Retrying with a modest increase in tolerance, or a smaller trade, may help, but a higher tolerance also means accepting a worse price.</p>\n</div>\n</details>\n<details><summary><h3 id=\"can_slippage_be_positive\">Can Slippage Be Positive?</h3>\n</summary><div data-role=\"answer\"><p>Yes. If the market moves in your favour between your decision and the fill, you can get a better price than expected. Positive slippage is less talked about, but it is part of the same effect, and over many trades it can partly offset the negative kind.</p>\n</div>\n</details>\n<details><summary><h3 id=\"do_limit_orders_avoid_slippage\">Do Limit Orders Avoid Slippage?</h3>\n</summary><div data-role=\"answer\"><p>A limit order will not fill at a worse price than you set, so it avoids negative slippage on the fill itself. The cost is that it may not execute. In a fast market the price can pass through your limit and never come back.</p>\n</div>\n</details>\n<details><summary><h3 id=\"is_slippage_worse_in_futures_than_in_spot_trading\">Is Slippage Worse In Futures Than In Spot Trading?</h3>\n</summary><div data-role=\"answer\"><p>It can be, because leveraged positions are often closed by stop or liquidation orders in the middle of fast moves. A small price gap then becomes a larger loss on the position. Depth, order type and size matter in both markets, so check them before every trade.</p>\n</div>\n</details>\n</div>\n<h2 id=\"conclusion_control_what_you_can\">Conclusion: Control What You Can</h2>\n<p><strong>What is slippage in crypto? It is the difference between the price you expected and the price you got, driven by liquidity, volatility and the size of your order.</strong> You cannot remove it, but limit orders, smaller order sizes, liquid pairs and a sensible tolerance keep it from eating your plan. BackComTrader publishes this guide for education, so practise on small amounts before you trade size.</p>\n<blockquote><p><strong>Disclaimer:</strong> This content is compiled by BackComTrader for information only and is not investment advice. Crypto trading carries a high risk of loss, including the loss of your whole deposit. Rules and taxes differ by country, so check the requirements that apply to you before trading.</p>\n</blockquote>\n<aside data-block=\"top-brokers\" aria-label=\"Top Trusted Forex Brokers 2026\"><p data-role=\"badge\">★ Recommended</p>\n<p data-role=\"title\">Top Trusted Forex Brokers 2026</p>\n<ul><li><a href=\"https://go.backcom.io/exness\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/01/exness.webp\" alt=\"Exness\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Exness</strong><span data-role=\"rating\">4.9</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://go.backcom.io/xm\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/12/xm.webp\" alt=\"XM\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>XM</strong><span data-role=\"rating\">4.8</span><span data-role=\"label\">90% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://go.backcom.io/hfm\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/05/hfm.webp\" alt=\"HFM\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>HFM</strong><span data-role=\"rating\">4.7</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://go.backcom.io/vantage\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/03/idQAXq_VIl_logos.webp\" alt=\"Vantage\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Vantage</strong><span data-role=\"rating\">4.6</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://ic.com/?camp=95095\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/08/ICMarkets.webp\" alt=\"IC Markets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>IC Markets</strong><span data-role=\"rating\">4.6</span><span data-role=\"label\">$4 / lot Rebate</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://vtm.pro/la5-com/vi/0kpZyuRX\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/04/vtmarkets.webp\" alt=\"VTMarkets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>VTMarkets</strong><span data-role=\"rating\">4.5</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://go.backcom.io/ecmarkets\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/04/ec-markets.webp\" alt=\"ECMarkets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>ECMarkets</strong><span data-role=\"rating\">4.4</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://ultgo.com/la-com/ENGLISH/BX0KiiF3\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/12/ultima.webp\" alt=\"Ultima\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Ultima</strong><span data-role=\"rating\">4.4</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li></ul>\n</aside>",
+ "faq": [
+  {
+   "q": "What Is A Good Slippage Percentage In Crypto?",
+   "a": "There is no single good number. For deep, liquid pairs, many traders aim for a fraction of one percent, while thin tokens can need more. Treat tolerance as a safety limit, not a target, and compare it with how much depth the pair really has."
+  },
+  {
+   "q": "Why Did My Swap Fail With A Slippage Error?",
+   "a": "The price moved beyond your tolerance while the transaction was pending, so the swap reverted to protect you. You normally still pay the network fee for the failed attempt. Retrying with a modest increase in tolerance, or a smaller trade, may help, but a higher tolerance also means accepting a worse price."
+  },
+  {
+   "q": "Can Slippage Be Positive?",
+   "a": "Yes. If the market moves in your favour between your decision and the fill, you can get a better price than expected. Positive slippage is less talked about, but it is part of the same effect, and over many trades it can partly offset the negative kind."
+  },
+  {
+   "q": "Do Limit Orders Avoid Slippage?",
+   "a": "A limit order will not fill at a worse price than you set, so it avoids negative slippage on the fill itself. The cost is that it may not execute. In a fast market the price can pass through your limit and never come back."
+  },
+  {
+   "q": "Is Slippage Worse In Futures Than In Spot Trading?",
+   "a": "It can be, because leveraged positions are often closed by stop or liquidation orders in the middle of fast moves. A small price gap then becomes a larger loss on the position. Depth, order type and size matter in both markets, so check them before every trade."
+  }
+ ],
+ "related": [
+  "average-entry-price-crypto-futures-formula",
+  "okx-funding-rate-schedule-formula",
+  "sideways-market-forex-spot-range-trade"
+ ],
+ "alternates": {
+  "vi": "/vi/slippage-crypto-la-gi-cach-giam",
+  "en": "/en/what-is-slippage-in-crypto"
+ },
+ "blocks": [
+  "faq",
+  "table",
+  "top-brokers"
+ ],
+ "source": "https://backcom.io/en/what-is-slippage-in-crypto",
+ "listReadingMinutes": 10,
+ "images": [
+  "/assets/img/posts/media/2026/11/what-causes-slippage-in-crypto-trading.webp",
+  "/assets/img/posts/media/2026/11/slippage-market-order-worked-example.webp",
+  "/assets/img/posts/media/2026/11/crypto-slippage-tolerance-decentralised-exchanges.webp",
+  "/assets/img/posts/media/2026/11/how-to-avoid-slippage-in-crypto-trading.webp",
+  "/assets/img/posts/uploads/2026/01/exness.webp",
+  "/assets/img/posts/uploads/2025/12/xm.webp",
+  "/assets/img/posts/uploads/2025/05/hfm.webp",
+  "/assets/img/posts/uploads/2026/03/idQAXq_VIl_logos.webp",
+  "/assets/img/posts/uploads/2026/08/ICMarkets.webp",
+  "/assets/img/posts/uploads/2026/04/vtmarkets.webp",
+  "/assets/img/posts/uploads/2026/04/ec-markets.webp",
+  "/assets/img/posts/uploads/2025/12/ultima.webp"
+ ]
+}

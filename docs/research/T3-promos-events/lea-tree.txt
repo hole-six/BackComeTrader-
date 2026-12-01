@@ -1,0 +1,577 @@
+<main .relative isolate overflow-x-clip [id=main]>
+  <div .relative isolate mx-auto w-full max-w-[1280px] px-4 pb-20 sm:px-6 >
+    <div .bc-page-band pointer-events-none absolute top-[-6rem] left-1/2 -z-10 h-[34rem] w-screen -translate-x-1/2>
+      <div .bc-hero-band absolute inset-0>
+      <div .bc-hero-dots absolute inset-0>
+    <section .relative grid grid-cols-1 gap-10 pt-8 lg:grid-cols-[minmax(0,0.92fr)_minmax(0,1.08fr)] lg:items-center lg:gap-12 lg:pt-12>
+      <div .min-w-0>
+        <nav .flex flex-wrap items-center gap-2 text-caption text-ink-dim [aria-label=Đường dẫn]>
+          <a .transition-colors hover:text-ink [href=/vi]>
+            "Trang Chủ"
+          <span>
+            "/"
+          <span .text-ink-3>
+            "LamboEA"
+        <div .mt-5 flex flex-wrap items-center gap-3>
+          <span .inline-flex items-center rounded-full border border-edge-soft bg-brand-ink px-4 py-2.5>
+            <img .h-[18px] w-auto [src=/lamboea/logo/lamboea-lockup.svg alt=LamboEA width=6199 height=1050]>
+          <p .lb-lux-chip inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-micro font-bold tracking-[0.14em] uppercase>
+            <span .lb-lux-icon inline-flex>
+            <span .lb-lux-text>
+              "Đặc Quyền"
+        <h1 .mt-5 text-h1 text-ink [id=lb-h1]>
+          "Lambo"
+          <span .text-accent>
+            "EA"
+          "— Trợ Lý MT5 Của Trader Backcom.io"
+        <p .mt-4 max-w-[36em] text-body text-ink-3 lg:mt-5 lg:text-lead>
+          "Theo dõi hoàn phí, vào lệnh, chạy bot và đặt phanh rủi ro cho MT5, tất cả trong một app Windows."
+        <ul .flex flex-col gap-3 mt-6>
+          <li .flex items-start gap-3 text-small text-ink-2 sm:text-body>
+            <span .min-w-0>
+              "Hoàn phí tháng này và hoàn phí đang bỏ lỡ"
+          <li .flex items-start gap-3 text-small text-ink-2 sm:text-body>
+            <span .min-w-0>
+              "Lệnh đặt trong app vào thẳng MT5 của bạn"
+          <li .flex items-start gap-3 text-small text-ink-2 sm:text-body>
+            <span .min-w-0>
+              "Năm phanh rủi ro chạy ngay trong MT5"
+          <li .flex items-start gap-3 text-small text-ink-2 sm:text-body>
+            <span .min-w-0>
+              "Dùng được mọi tính năng trên tài khoản demo"
+        <div .mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap>
+          <a .bc-cta bc-press inline-flex items-center justify-center bg-cta font-semibold text-cta-ink min-h-13 gap-2.5 rounded-2xl px-6 text-body sm:whitespace-nowrap [href=https://download.backcom.io/lamboea/LamboEA-Setup.exe data-track=cta_click data-track-id=lamboea_download_hero]>
+            "Tải LamboEA Cho Windows"
+          <a .bc-press inline-flex min-h-13 items-center justify-center gap-2 rounded-2xl border border-edge px-6 text-body font-semibold text-ink transition-colors hover:border-accent-edge hover:text-accent sm:whitespace-nowrap [href=#bat-dau]>
+            "Xem Cách Bắt Đầu"
+        <p .mt-4 text-small text-ink-4 tabular-nums>
+          "Bản 1.0.0 · Windows 10/11 64-bit · cần MT5 và tài khoản Backcom.io · ~114 MB"
+        <p .mt-2 flex items-start gap-2 text-caption text-ink-dim>
+          <span .min-w-0>
+            "Windows báo “Windows đã bảo vệ PC của bạn”? Bộ cài chưa ký số, bấm Thông tin thêm → Vẫn chạy để cài tiếp."
+      <div .relative min-w-0>
+        <div .pointer-events-none absolute inset-x-0 -inset-y-10 -z-10 bg-[radial-gradient(55%_50%_at_30%_35%,var(--color-accent-wash),transparent_70%),radial-gradient(50%_50%_at_78%_72%,color-mix(in_oklab,var(--color-nav)_14%,transparent),transparent_70>
+        <figure .min-w-0 >
+          <div .rounded-[20px] border border-edge-soft bg-surface-1 p-1.5 shadow-[0_28px_70px_-32px_var(--color-shade-glow)] sm:p-2>
+            <img .block h-auto w-full rounded-[14px] [src=/lamboea/lamboea-home-vi-1440.webp alt=Trang Chủ LamboEA Với Hoàn Phí Tháng Này Và Thẻ Hoàn Phí Bạn Đang Bỏ Lỡ width=1440 height=900]>
+          <figcaption .mt-2.5 px-1 text-caption text-ink-dim>
+            "Ảnh minh hoạ, số liệu mẫu"
+    <section .mt-16 lg:mt-24>
+      <div .grid grid-cols-1 gap-6 lg:grid-cols-2 lg:items-end lg:gap-12>
+        <div .min-w-0>
+          <p .flex items-center gap-2.5 text-micro font-semibold tracking-wider text-nav uppercase>
+            <span .font-mono text-accent tabular-nums>
+              "01"
+            <span .h-px w-6 bg-edge>
+            "Hoàn Phí"
+          <h2 .mt-2 text-h2 text-ink [id=lb-missed]>
+            "Hoàn Phí Bạn Đang Bỏ Lỡ"
+          <p .mt-3 max-w-[42em] text-body text-ink-3>
+            "LamboEA thấy các tài khoản MT5 thật trên máy bạn chưa nhận hoàn phí và ước tính số tiền bạn đang bỏ lại. Con số hiện ngay trên Trang Chủ của app."
+        <ul .flex flex-col gap-3 min-w-0>
+          <li .flex items-start gap-3 text-small text-ink-2 sm:text-body>
+            <span .min-w-0>
+              "Tìm các tài khoản thật trên máy chưa thuộc Backcom.io"
+          <li .flex items-start gap-3 text-small text-ink-2 sm:text-body>
+            <span .min-w-0>
+              "Lấy số lot 30 ngày qua từ LamboEA Agent trong MT5"
+          <li .flex items-start gap-3 text-small text-ink-2 sm:text-body>
+            <span .min-w-0>
+              "Ước khoảng hoàn phí theo bảng hoàn phí Backcom.io"
+          <li .flex items-start gap-3 text-small text-ink-2 sm:text-body>
+            <span .min-w-0>
+              "Chỉ chỗ chuyển tài khoản về Backcom.io để bắt đầu nhận hoàn phí"
+      <figure .mt-8>
+        <div .rounded-[22px] border border-edge-soft bg-surface-1 p-1.5 shadow-[0_28px_70px_-32px_var(--color-shade-glow)] sm:p-2>
+          <div .relative w-full overflow-hidden [aspect-ratio:var(--ar)] sm:[aspect-ratio:var(--ar-sm)] rounded-[16px] bg-well [style=--ar:547.2 / 306.0;--w:263.158%;--l:-157.895%;--t:-107.353%;--ar-sm:1152.0 / 306.0;--w-sm:125.000%;--l-sm:-22.500%;--t-sm:-107.353%]>
+            <img .absolute top-(--t) left-(--l) h-auto w-(--w) max-w-none sm:top-(--t-sm) sm:left-(--l-sm) sm:w-(--w-sm) [src=/lamboea/lamboea-home-vi-1440.webp alt=Trang Chủ LamboEA Với Hoàn Phí Tháng Này Và Thẻ Hoàn Phí Bạn Đang Bỏ Lỡ width=1440 height=900]>
+        <figcaption .mt-2.5 px-1 text-caption text-ink-dim>
+          "Ảnh minh hoạ, số liệu mẫu"
+      <p .mt-4 flex items-start gap-3 rounded-xl border border-hairline bg-well px-4 py-3 text-small text-ink-3>
+        <span .min-w-0>
+          "Số app đưa ra là ước tính theo bảng hoàn phí Backcom.io trên số lot 30 ngày qua của từng tài khoản, không phải số tiền đã trả hay chắc chắn nhận được."
+    <section .mt-16 lg:mt-24>
+      <p .flex items-center gap-2.5 text-micro font-semibold tracking-wider text-nav uppercase>
+        <span .font-mono text-accent tabular-nums>
+          "02"
+        <span .h-px w-6 bg-edge>
+        "Trong App"
+      <h2 .mt-2 text-h2 text-ink [id=lb-features]>
+        "Vào Lệnh, Theo Dõi Và Đối Chiếu Trong Một App"
+      <p .mt-3 max-w-[42em] text-body text-ink-3>
+        "Ba màn dùng hằng ngày, chạy trên cả tài khoản demo lẫn tài khoản thật."
+      <div .mt-8>
+        <div .grid grid-cols-3 gap-2 sm:gap-3 [role=tablist aria-label=Màn hình trong app]>
+          <button .flex min-h-12 min-w-0 flex-col items-center justify-center gap-1.5 rounded-2xl border px-2 py-3 text-center transition-colors sm:flex-row sm:justify-start sm:gap-3 sm:px-4 sm:text-left motion-reduce:transition-none border-accent-edge bg-acc [id=_R_4jav5t6ivb_-tab-terminal role=tab type=button]>
+            <span .grid size-9 shrink-0 place-items-center rounded-xl ring-1 sm:size-10 bg-accent-soft text-accent ring-accent-edge>
+            <span .min-w-0 text-small font-semibold sm:text-body text-ink>
+              "Terminal"
+          <button .flex min-h-12 min-w-0 flex-col items-center justify-center gap-1.5 rounded-2xl border px-2 py-3 text-center transition-colors sm:flex-row sm:justify-start sm:gap-3 sm:px-4 sm:text-left motion-reduce:transition-none border-hairline bg-surfac [id=_R_4jav5t6ivb_-tab-tracker role=tab type=button]>
+            <span .grid size-9 shrink-0 place-items-center rounded-xl ring-1 sm:size-10 bg-surface-2 text-ink-3 ring-hairline>
+            <span .min-w-0 text-small font-semibold sm:text-body text-ink-3>
+              "Tracker"
+          <button .flex min-h-12 min-w-0 flex-col items-center justify-center gap-1.5 rounded-2xl border px-2 py-3 text-center transition-colors sm:flex-row sm:justify-start sm:gap-3 sm:px-4 sm:text-left motion-reduce:transition-none border-hairline bg-surfac [id=_R_4jav5t6ivb_-tab-accounts role=tab type=button]>
+            <span .grid size-9 shrink-0 place-items-center rounded-xl ring-1 sm:size-10 bg-surface-2 text-ink-3 ring-hairline>
+            <span .min-w-0 text-small font-semibold sm:text-body text-ink-3>
+              "Tài Khoản"
+        <div .mt-4 rounded-[22px] border border-hairline bg-surface-1 p-5 sm:p-7 [id=_R_4jav5t6ivb_-panel-terminal role=tabpanel]>
+          <div .grid grid-cols-1 items-center gap-7 lg:grid-cols-[minmax(0,0.72fr)_minmax(0,1.28fr)] lg:gap-10>
+            <div .min-w-0>
+              <h3 .text-h4 text-ink>
+                "Đặt Lệnh Trong LamboEA, Lệnh Vào Thẳng MT5 Của Bạn"
+              <p .mt-3 text-body text-ink-3>
+                "Biểu đồ nến, Danh Sách Theo Dõi lấy từ Market Watch của MT5 và phiếu lệnh nằm chung một màn. Lệnh đi qua LamboEA Agent vào chính MT5 của bạn."
+              <ul .flex flex-col gap-3 mt-5>
+                <li .flex items-start gap-3 text-small text-ink-2 sm:text-body>
+                  <span .min-w-0>
+                    "Lệnh Ngay, Limit, Stop với cỡ lot và SL/TP"
+                <li .flex items-start gap-3 text-small text-ink-2 sm:text-body>
+                  <span .min-w-0>
+                    "Bảng lệnh đang mở hiện SL/TP, có Đóng ½ và Đóng"
+                <li .flex items-start gap-3 text-small text-ink-2 sm:text-body>
+                  <span .min-w-0>
+                    "Chế độ To Hết Cỡ cho biểu đồ"
+            <figure .min-w-0>
+              <div .overflow-hidden rounded-2xl border border-edge-soft bg-well>
+                <img .block h-auto w-full [src=/lamboea/lamboea-terminal-vi-1440.webp alt=Màn Terminal Của LamboEA Với Biểu Đồ Nến, Danh Sách Theo Dõi Và Phiếu Lệnh width=1440 height=900]>
+              <figcaption .mt-2.5 px-1 text-caption text-ink-dim>
+                "Ảnh minh hoạ, số liệu mẫu"
+        <div .mt-4 rounded-[22px] border border-hairline bg-surface-1 p-5 sm:p-7 [id=_R_4jav5t6ivb_-panel-tracker role=tabpanel hidden=]>
+          <div .grid grid-cols-1 items-center gap-7 lg:grid-cols-[minmax(0,0.72fr)_minmax(0,1.28fr)] lg:gap-10>
+            <div .min-w-0>
+              <h3 .text-h4 text-ink>
+                "Theo Dõi Hiệu Suất Tài Khoản, Kể Cả Khi Không Chạy Bot"
+              <p .mt-3 text-body text-ink-3>
+                "Lịch sử và hiệu suất của tài khoản MT5, dành cho cả người chỉ giao dịch tay."
+              <ul .flex flex-col gap-3 mt-5>
+                <li .flex items-start gap-3 text-small text-ink-2 sm:text-body>
+                  <span .min-w-0>
+                    "Lãi/lỗ và % tăng trưởng không tính nạp/rút"
+                <li .flex items-start gap-3 text-small text-ink-2 sm:text-body>
+                  <span .min-w-0>
+                    "Mức sụt vốn của tài khoản"
+                <li .flex items-start gap-3 text-small text-ink-2 sm:text-body>
+                  <span .min-w-0>
+                    "Tách riêng lệnh tay và lệnh bot"
+                <li .flex items-start gap-3 text-small text-ink-2 sm:text-body>
+                  <span .min-w-0>
+                    "Mục Lãi/Lỗ Sau Hoàn Phí"
+            <figure .min-w-0>
+              <div .overflow-hidden rounded-2xl border border-edge-soft bg-well>
+                <img .block h-auto w-full [src=/lamboea/lamboea-tracker-vi-1440.webp alt=Màn Tracker Của LamboEA Với Lãi/Lỗ, Tăng Trưởng Và Sụt Vốn Của Tài Khoản MT5 width=1440 height=900]>
+              <figcaption .mt-2.5 px-1 text-caption text-ink-dim>
+                "Ảnh minh hoạ, số liệu mẫu"
+        <div .mt-4 rounded-[22px] border border-hairline bg-surface-1 p-5 sm:p-7 [id=_R_4jav5t6ivb_-panel-accounts role=tabpanel hidden=]>
+          <div .grid grid-cols-1 items-center gap-7 lg:grid-cols-[minmax(0,0.72fr)_minmax(0,1.28fr)] lg:gap-10>
+            <div .min-w-0>
+              <h3 .text-h4 text-ink>
+                "Biết Ngay Tài Khoản Nào Đã Thuộc Backcom.io"
+              <p .mt-3 text-body text-ink-3>
+                "Quét các tài khoản MT5 trên máy và đối chiếu từng tài khoản với Backcom.io."
+              <ul .flex flex-col gap-3 mt-5>
+                <li .flex items-start gap-3 text-small text-ink-2 sm:text-body>
+                  <span .min-w-0>
+                    "Trạng thái từng tài khoản: đã duyệt, chờ duyệt hay chưa thuộc Backcom.io"
+                <li .flex items-start gap-3 text-small text-ink-2 sm:text-body>
+                  <span .min-w-0>
+                    "Tài khoản thật thuộc Backcom.io mở được Bộ An Toàn và nhận hoàn phí"
+            <figure .min-w-0>
+              <div .overflow-hidden rounded-2xl border border-edge-soft bg-well>
+                <img .block h-auto w-full [src=/lamboea/lamboea-accounts-vi-1440.webp alt=Màn Tài Khoản Của LamboEA Đối Chiếu Các Tài Khoản MT5 Với Backcom.io width=1440 height=900]>
+              <figcaption .mt-2.5 px-1 text-caption text-ink-dim>
+                "Ảnh minh hoạ, số liệu mẫu"
+    <section .mt-16 lg:mt-24>
+      <p .flex items-center gap-2.5 text-micro font-semibold tracking-wider text-nav uppercase>
+        <span .font-mono text-accent tabular-nums>
+          "03"
+        <span .h-px w-6 bg-edge>
+        "Bộ An Toàn"
+      <h2 .mt-2 text-h2 text-ink [id=lb-guard]>
+        "Năm Chiếc Phanh Chạy Ngay Trong MT5"
+      <p .mt-3 max-w-[42em] text-body text-ink-3>
+        "Bộ An Toàn nằm trong Kệ Công Cụ của app, áp cho cả lệnh tay lẫn lệnh bot. Phanh chạy trong MT5, kể cả khi LamboEA đã tắt."
+      <div .mt-8 grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:gap-12>
+        <div .min-w-0>
+          <ol .divide-y divide-hairline overflow-hidden rounded-[22px] border border-hairline bg-surface-1>
+            <li .flex gap-4 p-5>
+              <span .grid size-10 shrink-0 place-items-center rounded-xl ring-1 bg-accent-faint text-accent ring-accent-edge>
+              <div .min-w-0>
+                <h3 .text-body font-semibold text-ink>
+                  "Phanh Lỗ Trong Ngày"
+                <p .mt-1 text-small text-ink-3>
+                  "Lỗ trong ngày vượt mức bạn đặt thì đóng hết lệnh và khoá tới hết ngày."
+            <li .flex gap-4 p-5>
+              <span .grid size-10 shrink-0 place-items-center rounded-xl ring-1 bg-accent-faint text-accent ring-accent-edge>
+              <div .min-w-0>
+                <h3 .text-body font-semibold text-ink>
+                  "Phanh Theo Đỉnh"
+                <p .mt-1 text-small text-ink-3>
+                  "Tài sản sụt quá mức tính từ đỉnh thì đóng hết lệnh và dừng tới khi bạn bấm Mở Lại. Tiền nạp/rút không bị tính vào mức sụt."
+            <li .flex gap-4 p-5>
+              <span .grid size-10 shrink-0 place-items-center rounded-xl ring-1 bg-accent-faint text-accent ring-accent-edge>
+              <div .min-w-0>
+                <h3 .text-body font-semibold text-ink>
+                  "Né Tin Mạnh"
+                <p .mt-1 text-small text-ink-3>
+                  "Lệnh mở trong khung giờ quanh tin mạnh của lịch kinh tế MT5 bị đóng ngay."
+            <li .flex gap-4 p-5>
+              <span .grid size-10 shrink-0 place-items-center rounded-xl ring-1 bg-accent-faint text-accent ring-accent-edge>
+              <div .min-w-0>
+                <h3 .text-body font-semibold text-ink>
+                  "Đóng Trước Cuối Tuần"
+                <p .mt-1 text-small text-ink-3>
+                  "Đóng lệnh trước giờ nghỉ thứ Sáu, tránh gap sáng thứ Hai."
+            <li .flex gap-4 p-5>
+              <span .grid size-10 shrink-0 place-items-center rounded-xl ring-1 bg-accent-faint text-accent ring-accent-edge>
+              <div .min-w-0>
+                <h3 .text-body font-semibold text-ink>
+                  "Giới Hạn Cỡ Lot"
+                <p .mt-1 text-small text-ink-3>
+                  "Lệnh lớn hơn mức bạn đặt bị đóng ngay, chống bấm nhầm."
+          <div .mt-4 flex gap-4 rounded-2xl border border-edge-soft bg-surface-2 p-5>
+            <span .grid size-10 shrink-0 place-items-center rounded-xl ring-1 bg-warn-soft text-mark ring-warn-edge>
+            <div .min-w-0>
+              <h3 .text-body font-semibold text-ink>
+                "Tạm Dừng Tất Cả"
+              <p .mt-1 text-small text-ink-3>
+                "Nút luôn nằm ở thanh bên của app, cần dừng gấp thì bấm ở đó."
+        <div .min-w-0 lg:sticky lg:top-28 lg:self-start>
+          <figure .min-w-0 >
+            <div .rounded-[20px] border border-edge-soft bg-surface-1 p-1.5 shadow-[0_28px_70px_-32px_var(--color-shade-glow)] sm:p-2>
+              <img .block h-auto w-full rounded-[14px] [src=/lamboea/lamboea-risk-guard-vi-1440.webp alt=Bộ An Toàn Trong Kệ Công Cụ Của LamboEA Với Năm Phanh Rủi Ro width=1440 height=900]>
+            <figcaption .mt-2.5 px-1 text-caption text-ink-dim>
+              "Ảnh minh hoạ, số liệu mẫu"
+          <p .mt-5 flex items-start gap-3 rounded-xl border border-warn-edge bg-warn-soft px-4 py-3.5 text-small text-ink-2>
+            <span .min-w-0>
+              "Bộ An Toàn giảm rủi ro chứ không loại bỏ được rủi ro. Khi thị trường có gap, giá có thể trượt qua mức phanh trước khi lệnh kịp đóng. Phanh chạy trong MT5 nên MT5 tắt thì phanh cũng dừng."
+    <section .mt-16 lg:mt-24>
+      <p .flex items-center gap-2.5 text-micro font-semibold tracking-wider text-nav uppercase>
+        <span .font-mono text-accent tabular-nums>
+          "04"
+        <span .h-px w-6 bg-edge>
+        "Thư Viện Bot"
+      <h2 .mt-2 text-h2 text-ink [id=lb-bots]>
+        "Bot Do Backcom.io Làm Và Tự Chạy Trước"
+      <p .mt-3 max-w-[42em] text-body text-ink-3>
+        "Bot do Backcom.io tự chạy trước. Trong app, mỗi thẻ ghi rõ số nào là tiền thật, số nào là mô phỏng."
+      <div .mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3>
+        <article .flex min-w-0 flex-col rounded-2xl border p-5 border-accent-edge bg-surface-1>
+          <div .flex items-start gap-3.5>
+            <span .grid size-12 shrink-0 place-items-center rounded-xl bg-brand-ink ring-1 ring-edge-soft>
+              <img .size-7 object-contain [src=/lamboea/logo/lamboea-mark.svg alt= width=827 height=762]>
+            <div .min-w-0 flex-1>
+              <h3 .text-body font-semibold text-ink>
+                "Lambo V10"
+              <p .mt-0.5 font-mono text-caption text-ink-4 tabular-nums>
+                "v1.1.0"
+            <span .inline-flex shrink-0 items-center gap-1.5 rounded-full border px-2.5 py-1 text-micro font-semibold whitespace-nowrap border-accent-edge bg-accent-soft text-accent>
+              <span .size-1.5 rounded-full bg-accent>
+              "Đang Mở"
+          <p .mt-4 flex-1 text-small text-ink-3>
+            "Vàng · lưới một chiều, tự bật/tắt theo chế độ thị trường"
+          <p .mt-4 border-t border-hairline pt-3 text-caption text-ink-4>
+            "chạy tiền thật từ 20/10/2026"
+          <a .group mt-4 inline-flex min-h-10 items-center gap-1.5 self-start text-small font-semibold text-nav underline-offset-4 hover:underline [href=/vi/lamboea/lambo-v10]>
+            "Xem Chi Tiết Bot"
+        <article .flex min-w-0 flex-col rounded-2xl border p-5 border-hairline bg-surface-1>
+          <div .flex items-start gap-3.5>
+            <span .grid size-12 shrink-0 place-items-center rounded-xl bg-brand-ink ring-1 ring-edge-soft>
+              <img .size-7 object-contain [src=/lamboea/logo/keltnerbreak-mark.svg alt= width=96 height=88]>
+            <div .min-w-0 flex-1>
+              <h3 .text-body font-semibold text-ink>
+                "Keltner Break"
+              <p .mt-0.5 font-mono text-caption text-ink-4 tabular-nums>
+                "v1.7.0"
+            <span .inline-flex shrink-0 items-center gap-1.5 rounded-full border px-2.5 py-1 text-micro font-semibold whitespace-nowrap border-nav-edge bg-nav-soft text-nav>
+              <span .size-1.5 rounded-full bg-nav>
+              "Chỉ Demo"
+          <p .mt-4 flex-1 text-small text-ink-3>
+            "Vàng M15 · phá kênh Keltner, dừng lỗ ở dải giữa, một lệnh mỗi lúc"
+          <a .group mt-4 inline-flex min-h-10 items-center gap-1.5 self-start text-small font-semibold text-nav underline-offset-4 hover:underline [href=/vi/lamboea/keltner-break]>
+            "Xem Chi Tiết Bot"
+        <article .flex min-w-0 flex-col rounded-2xl border p-5 border-hairline bg-surface-1>
+          <div .flex items-start gap-3.5>
+            <span .grid size-12 shrink-0 place-items-center rounded-xl bg-brand-ink ring-1 ring-edge-soft>
+              <img .size-7 object-contain [src=/lamboea/logo/lambocopy-mark.svg alt= width=92 height=88]>
+            <div .min-w-0 flex-1>
+              <h3 .text-body font-semibold text-ink>
+                "Lambo Copy"
+              <p .mt-0.5 font-mono text-caption text-ink-4 tabular-nums>
+                "v1.0.0"
+            <span .inline-flex shrink-0 items-center gap-1.5 rounded-full border px-2.5 py-1 text-micro font-semibold whitespace-nowrap border-nav-edge bg-nav-soft text-nav>
+              <span .size-1.5 rounded-full bg-nav>
+              "Chỉ Demo"
+          <p .mt-4 flex-1 text-small text-ink-3>
+            "Công cụ · copy cùng chiều một tài khoản bất kỳ có mật khẩu xem"
+          <a .group mt-4 inline-flex min-h-10 items-center gap-1.5 self-start text-small font-semibold text-nav underline-offset-4 hover:underline [href=/vi/lamboea/lambo-copy]>
+            "Xem Chi Tiết Bot"
+        <article .flex min-w-0 flex-col rounded-2xl border p-5 border-hairline bg-surface-1>
+          <div .flex items-start gap-3.5>
+            <span .grid size-12 shrink-0 place-items-center rounded-xl bg-brand-ink ring-1 ring-edge-soft>
+              <img .size-7 object-contain [src=/lamboea/logo/lambomirror-mark.svg alt= width=96 height=92]>
+            <div .min-w-0 flex-1>
+              <h3 .text-body font-semibold text-ink>
+                "Lambo Mirror"
+              <p .mt-0.5 font-mono text-caption text-ink-4 tabular-nums>
+                "v1.2.0"
+            <span .inline-flex shrink-0 items-center gap-1.5 rounded-full border px-2.5 py-1 text-micro font-semibold whitespace-nowrap border-nav-edge bg-nav-soft text-nav>
+              <span .size-1.5 rounded-full bg-nav>
+              "Chỉ Demo"
+          <p .mt-4 flex-1 text-small text-ink-3>
+            "Công cụ · copy ngược một tài khoản bất kỳ có mật khẩu xem"
+          <a .group mt-4 inline-flex min-h-10 items-center gap-1.5 self-start text-small font-semibold text-nav underline-offset-4 hover:underline [href=/vi/lamboea/lambo-mirror]>
+            "Xem Chi Tiết Bot"
+        <article .flex min-w-0 flex-col rounded-2xl border p-5 border-hairline bg-surface-1>
+          <div .flex items-start gap-3.5>
+            <span .grid size-12 shrink-0 place-items-center rounded-xl bg-brand-ink ring-1 ring-edge-soft>
+              <img .size-7 object-contain [src=/lamboea/logo/hascalp-mark.svg alt= width=97 height=64]>
+            <div .min-w-0 flex-1>
+              <h3 .text-body font-semibold text-ink>
+                "HA Scalp"
+              <p .mt-0.5 font-mono text-caption text-ink-4 tabular-nums>
+                "v1.1.0"
+            <span .inline-flex shrink-0 items-center gap-1.5 rounded-full border px-2.5 py-1 text-micro font-semibold whitespace-nowrap border-dashed border-edge-soft text-ink-4>
+              <span .size-1.5 rounded-full border border-ink-4>
+              "Sắp Lên Kệ"
+          <p .mt-4 flex-1 text-small text-ink-3>
+            "Vàng M15 · hồi nến Heikin Ashi, doji khối lượng lớn, dừng lỗ cấu trúc"
+          <a .group mt-4 inline-flex min-h-10 items-center gap-1.5 self-start text-small font-semibold text-nav underline-offset-4 hover:underline [href=/vi/lamboea/ha-scalp]>
+            "Xem Chi Tiết Bot"
+      <div .mt-4 grid grid-cols-1 gap-4 md:grid-cols-2>
+        <p .flex items-start gap-3 rounded-xl border border-hairline bg-well px-4 py-3.5 text-small text-ink-3>
+          <span .min-w-0>
+            "Trang này chỉ ghi tên, bản và trạng thái. Số của từng bot nằm trong Thư Viện Bot của app, mỗi số ghi rõ là tiền thật hay mô phỏng và đã chạy bao lâu."
+        <p .flex items-start gap-3 rounded-xl border border-warn-edge bg-warn-soft px-4 py-3.5 text-small text-ink-2>
+          <span .min-w-0>
+            "Bot có thể thua lỗ. Số trong quá khứ, kể cả số tiền thật, không nói trước kết quả sau này. Hãy chạy thử trên tài khoản demo trước."
+    <section .mt-16 scroll-mt-28 lg:mt-24 [id=bat-dau]>
+      <p .flex items-center gap-2.5 text-micro font-semibold tracking-wider text-nav uppercase>
+        <span .font-mono text-accent tabular-nums>
+          "05"
+        <span .h-px w-6 bg-edge>
+        "Bắt Đầu"
+      <h2 .mt-2 text-h2 text-ink [id=lb-steps]>
+        "Bắt Đầu Với LamboEA Trong Ba Bước"
+      <ol .mt-8 grid grid-cols-1 gap-4 md:grid-cols-3>
+        <li .relative flex min-w-0 flex-col gap-3 rounded-2xl border p-6 border-accent-edge bg-accent-faint>
+          <span .absolute top-1/2 -right-[22px] z-10 hidden size-7 -translate-y-1/2 place-items-center rounded-full border border-accent-edge bg-page text-accent md:grid>
+          <span .font-mono text-small font-semibold text-accent>
+            "01"
+          <h3 .text-title text-ink>
+            "Tải Và Đăng Nhập"
+          <p .text-small text-ink-3>
+            "Cài LamboEA rồi đăng nhập bằng email và mật khẩu Backcom.io, kèm mã 2FA nếu bạn đã bật. Chưa có tài khoản thì đăng ký trên app.backcom.io."
+          <a .bc-cta bc-press inline-flex items-center justify-center bg-cta font-semibold text-cta-ink min-h-11 gap-2 rounded-xl px-5 text-small mt-auto self-start [href=https://download.backcom.io/lamboea/LamboEA-Setup.exe data-track=cta_click data-track-id=lamboea_download_steps]>
+            "Tải LamboEA Cho Windows"
+        <li .relative flex min-w-0 flex-col gap-3 rounded-2xl border p-6 border-hairline bg-surface-1>
+          <span .absolute top-1/2 -right-[22px] z-10 hidden size-7 -translate-y-1/2 place-items-center rounded-full border border-accent-edge bg-page text-accent md:grid>
+          <span .font-mono text-small font-semibold text-accent>
+            "02"
+          <h3 .text-title text-ink>
+            "Gắn LamboEA Agent Vào MT5"
+          <p .text-small text-ink-3>
+            "App chép sẵn Agent vào MT5. Bạn mở một biểu đồ mới trong MT5 và kéo Agent vào; app hướng dẫn từng bước bằng hình và tự báo khi đã nhận."
+        <li .relative flex min-w-0 flex-col gap-3 rounded-2xl border p-6 border-hairline bg-surface-1>
+          <span .font-mono text-small font-semibold text-accent>
+            "03"
+          <h3 .text-title text-ink>
+            "Dùng Ngay Trên Demo, Nhận Hoàn Phí Trên Tài Khoản Thật"
+          <p .text-small text-ink-3>
+            "Terminal, Tracker, Bộ An Toàn và bot chạy được trên tài khoản demo ngay. Tài khoản thật đăng ký qua Backcom.io thì mở được Bộ An Toàn và nhận hoàn phí."
+      <div .mt-6 grid grid-cols-1 gap-6 rounded-[22px] border border-hairline bg-surface-1 p-5 [grid-template-areas:&#x27;head&#x27;_&#x27;shot&#x27;_&#x27;list&#x27;_&#x27;note&#x27;] sm:p-7 lg:grid-cols-[minmax(0,0.82fr)_minmax(0,1.18fr)] lg:grid-row>
+        <div .min-w-0 [grid-area:head]>
+          <h3 .text-h4 text-ink>
+            "Gắn LamboEA Agent Trong 5 Bước"
+          <p .mt-2 text-body text-ink-3>
+            "LamboEA Agent là một EA nhỏ app tự chép vào MT5. Bạn kéo nó vào một biểu đồ mới theo hộp hướng dẫn có sẵn trong app, không cần đưa mật khẩu giao dịch MT5 cho LamboEA."
+        <div .flex min-w-0 flex-col gap-2 [grid-area:list] [role=tablist aria-label=Gắn LamboEA Agent Trong 5 Bước]>
+          <button .flex min-h-12 items-center gap-3.5 rounded-xl border px-3.5 py-2.5 text-left transition-colors motion-reduce:transition-none border-accent-edge bg-accent-faint [id=_R_6vav5t6ivb_-step-0 role=tab type=button]>
+            <span .grid size-7 shrink-0 place-items-center rounded-full font-mono text-caption font-semibold tabular-nums bg-cta text-cta-ink>
+              "1"
+            <span .min-w-0 text-small font-semibold text-ink>
+              "Mở Một Biểu Đồ Mới Cho Agent"
+          <button .flex min-h-12 items-center gap-3.5 rounded-xl border px-3.5 py-2.5 text-left transition-colors motion-reduce:transition-none border-hairline bg-surface-1 hover:border-edge [id=_R_6vav5t6ivb_-step-1 role=tab type=button]>
+            <span .grid size-7 shrink-0 place-items-center rounded-full font-mono text-caption font-semibold tabular-nums text-ink-3 ring-1 ring-edge-soft>
+              "2"
+            <span .min-w-0 text-small font-semibold text-ink-3>
+              "Tìm LamboEA_Agent Trong Navigator"
+          <button .flex min-h-12 items-center gap-3.5 rounded-xl border px-3.5 py-2.5 text-left transition-colors motion-reduce:transition-none border-hairline bg-surface-1 hover:border-edge [id=_R_6vav5t6ivb_-step-2 role=tab type=button]>
+            <span .grid size-7 shrink-0 place-items-center rounded-full font-mono text-caption font-semibold tabular-nums text-ink-3 ring-1 ring-edge-soft>
+              "3"
+            <span .min-w-0 text-small font-semibold text-ink-3>
+              "Kéo Thả Vào Biểu Đồ Mới"
+          <button .flex min-h-12 items-center gap-3.5 rounded-xl border px-3.5 py-2.5 text-left transition-colors motion-reduce:transition-none border-hairline bg-surface-1 hover:border-edge [id=_R_6vav5t6ivb_-step-3 role=tab type=button]>
+            <span .grid size-7 shrink-0 place-items-center rounded-full font-mono text-caption font-semibold tabular-nums text-ink-3 ring-1 ring-edge-soft>
+              "4"
+            <span .min-w-0 text-small font-semibold text-ink-3>
+              "Giữ Nguyên Và Bấm OK"
+          <button .flex min-h-12 items-center gap-3.5 rounded-xl border px-3.5 py-2.5 text-left transition-colors motion-reduce:transition-none border-hairline bg-surface-1 hover:border-edge [id=_R_6vav5t6ivb_-step-4 role=tab type=button]>
+            <span .grid size-7 shrink-0 place-items-center rounded-full font-mono text-caption font-semibold tabular-nums text-ink-3 ring-1 ring-edge-soft>
+              "5"
+            <span .min-w-0 text-small font-semibold text-ink-3>
+              "Kiểm Tra Agent Đã Chạy"
+        <figure .min-w-0 [grid-area:shot] lg:self-center>
+          <div .grid items-center [grid-template-areas:&#x27;s&#x27;] [id=_R_6vav5t6ivb_-shot role=tabpanel]>
+            <img .block h-auto w-full rounded-[14px] transition-opacity duration-200 [grid-area:s] motion-reduce:transition-none opacity-100 [src=/lamboea/lamboea-agent-1-vi-1322.webp alt=Hướng Dẫn Gắn Agent, Bước 1: Mở Một Biểu Đồ Mới Cho Agent width=1322 height=1092]>
+            <img .block h-auto w-full rounded-[14px] transition-opacity duration-200 [grid-area:s] motion-reduce:transition-none opacity-0 [src=/lamboea/lamboea-agent-2-vi-1322.webp alt= width=1322 height=1092]>
+            <img .block h-auto w-full rounded-[14px] transition-opacity duration-200 [grid-area:s] motion-reduce:transition-none opacity-0 [src=/lamboea/lamboea-agent-3-vi-1322.webp alt= width=1322 height=1184]>
+            <img .block h-auto w-full rounded-[14px] transition-opacity duration-200 [grid-area:s] motion-reduce:transition-none opacity-0 [src=/lamboea/lamboea-agent-4-vi-1322.webp alt= width=1322 height=1092]>
+            <img .block h-auto w-full rounded-[14px] transition-opacity duration-200 [grid-area:s] motion-reduce:transition-none opacity-0 [src=/lamboea/lamboea-agent-5-vi-1322.webp alt= width=1322 height=1184]>
+        <p .text-caption text-ink-dim [grid-area:note]>
+          "Hình MT5 trong hộp hướng dẫn là bản vẽ lại cho dễ nhìn. Gắn xong, app tự báo khi đã nhận Agent."
+    <section .mt-16 lg:mt-24>
+      <p .flex items-center gap-2.5 text-micro font-semibold tracking-wider text-nav uppercase>
+        <span .font-mono text-accent tabular-nums>
+          "06"
+        <span .h-px w-6 bg-edge>
+        "Yêu Cầu"
+      <h2 .mt-2 text-h2 text-ink [id=lb-req]>
+        "Cần Gì Để Chạy LamboEA"
+      <div .mt-8 rounded-[22px] border border-hairline bg-surface-1 p-5 sm:p-7>
+        <h3 .text-title text-ink>
+          "Cần Có"
+        <ul .mt-5 grid grid-cols-1 gap-5 md:grid-cols-3 md:gap-6>
+          <li .flex min-w-0 gap-4>
+            <span .grid size-10 shrink-0 place-items-center rounded-xl ring-1 bg-surface-2 text-ink-3 ring-hairline>
+            <div .min-w-0>
+              <p .text-body font-semibold text-ink>
+                "Windows 10/11 64-Bit"
+              <p .mt-0.5 text-small text-ink-3>
+                "LamboEA là app cài trên máy tính Windows."
+          <li .flex min-w-0 gap-4>
+            <span .grid size-10 shrink-0 place-items-center rounded-xl ring-1 bg-surface-2 text-ink-3 ring-hairline>
+            <div .min-w-0>
+              <p .text-body font-semibold text-ink>
+                "MetaTrader 5 Bản Desktop"
+              <p .mt-0.5 text-small text-ink-3>
+                "Cài trên cùng máy tính, để app chép LamboEA Agent vào và quét các tài khoản MT5."
+          <li .flex min-w-0 gap-4>
+            <span .grid size-10 shrink-0 place-items-center rounded-xl ring-1 bg-surface-2 text-ink-3 ring-hairline>
+            <div .min-w-0>
+              <p .text-body font-semibold text-ink>
+                "Tài Khoản Backcom.io"
+              <p .mt-0.5 text-small text-ink-3>
+                "Đăng nhập bằng email và mật khẩu Backcom.io, kèm mã 2FA nếu bạn đã bật. Chưa có thì đăng ký trên app.backcom.io."
+        <div .mt-6 flex flex-col gap-1.5 border-t border-hairline pt-5 sm:flex-row sm:items-center sm:gap-3>
+          <h3 .flex shrink-0 items-center gap-2 text-small font-semibold text-ink-2>
+            "Không Hỗ Trợ"
+          <p .text-small text-ink-4>
+            "Không có bản cho macOS hay điện thoại, và LamboEA không dùng với MT4."
+      <div .mt-4 grid grid-cols-1 gap-4 md:grid-cols-2>
+        <div .flex min-w-0 gap-4 rounded-[22px] border border-hairline bg-surface-1 p-5 sm:p-7>
+          <span .grid size-10 shrink-0 place-items-center rounded-xl ring-1 bg-nav-soft text-nav ring-nav-edge>
+          <div .min-w-0>
+            <h3 .text-title text-ink>
+              "Tài Khoản Demo"
+            <p .mt-1.5 text-small text-ink-3>
+              "Dùng được mọi tính năng: Terminal, Tracker, Bộ An Toàn và bot. Hợp để làm quen trước khi dùng tiền thật."
+        <div .flex min-w-0 gap-4 rounded-[22px] border border-accent-edge bg-accent-faint p-5 sm:p-7>
+          <span .grid size-10 shrink-0 place-items-center rounded-xl ring-1 bg-accent-faint text-accent ring-accent-edge>
+          <div .min-w-0>
+            <h3 .text-title text-ink>
+              "Tài Khoản Thật"
+            <p .mt-1.5 text-small text-ink-3>
+              "Bộ An Toàn chỉ bật được khi tài khoản thuộc Backcom.io (đăng ký qua link Backcom.io). Tài khoản chưa thuộc thì app hiện nút “Chuyển TK Về Backcom.io”."
+    <section .mx-auto mt-16 max-w-[860px] lg:mt-24>
+      <p .flex items-center gap-2.5 text-micro font-semibold tracking-wider text-nav uppercase>
+        <span .font-mono text-accent tabular-nums>
+          "07"
+        <span .h-px w-6 bg-edge>
+        "Hỏi Đáp"
+      <h2 .mt-2 mb-4 text-h2 text-ink [id=lb-faq]>
+        "Câu Hỏi Thường Gặp"
+      <details .group border-b border-hairline [open=]>
+        <summary .flex cursor-pointer list-none items-start justify-between gap-4 py-5 text-body font-semibold text-ink [&amp;::-webkit-details-marker]:hidden>
+          <h3 .text-body font-semibold>
+            "LamboEA Có Mất Phí Không?"
+          <span .mt-0.5 grid size-6 shrink-0 place-items-center text-accent transition-transform group-open:rotate-45 motion-reduce:transition-none>
+        <p .pb-5 text-small text-ink-3>
+          "Không. LamboEA là đặc quyền khách Backcom.io: đăng nhập bằng tài khoản Backcom.io là dùng được, không phải trả phí cho app. Trên tài khoản thật, Bộ An Toàn cần tài khoản giao dịch đó thuộc Backcom.io."
+      <details .group border-b border-hairline>
+        <summary .flex cursor-pointer list-none items-start justify-between gap-4 py-5 text-body font-semibold text-ink [&amp;::-webkit-details-marker]:hidden>
+          <h3 .text-body font-semibold>
+            "LamboEA Có Chạy Trên Mac Hay Điện Thoại Không?"
+          <span .mt-0.5 grid size-6 shrink-0 place-items-center text-accent transition-transform group-open:rotate-45 motion-reduce:transition-none>
+        <p .pb-5 text-small text-ink-3>
+          "Không. LamboEA là app Windows 10/11 64-bit, chạy cùng MetaTrader 5 bản desktop. Không có bản cho macOS hay điện thoại, và không dùng được với MT4."
+      <details .group border-b border-hairline>
+        <summary .flex cursor-pointer list-none items-start justify-between gap-4 py-5 text-body font-semibold text-ink [&amp;::-webkit-details-marker]:hidden>
+          <h3 .text-body font-semibold>
+            "Vì Sao Windows Báo “Windows Đã Bảo Vệ PC Của Bạn”?"
+          <span .mt-0.5 grid size-6 shrink-0 place-items-center text-accent transition-transform group-open:rotate-45 motion-reduce:transition-none>
+        <p .pb-5 text-small text-ink-3>
+          "Bộ cài LamboEA chưa được ký số nên Windows SmartScreen hiện cảnh báo này khi bạn mở tệp cài. Bấm Thông tin thêm → Vẫn chạy để cài tiếp. Chỉ tải bộ cài từ download.backcom.io, đúng link trên trang này."
+      <details .group border-b border-hairline>
+        <summary .flex cursor-pointer list-none items-start justify-between gap-4 py-5 text-body font-semibold text-ink [&amp;::-webkit-details-marker]:hidden>
+          <h3 .text-body font-semibold>
+            "LamboEA Có Cần Mật Khẩu MT5 Của Tôi Không?"
+          <span .mt-0.5 grid size-6 shrink-0 place-items-center text-accent transition-transform group-open:rotate-45 motion-reduce:transition-none>
+        <p .pb-5 text-small text-ink-3>
+          "Không. LamboEA nối với MT5 qua LamboEA Agent, một EA nhỏ app tự chép vào MT5 để bạn kéo vào một biểu đồ mới. Bạn không phải đưa mật khẩu giao dịch MT5 cho app; đăng nhập LamboEA dùng tài khoản Backcom.io."
+      <details .group border-b border-hairline>
+        <summary .flex cursor-pointer list-none items-start justify-between gap-4 py-5 text-body font-semibold text-ink [&amp;::-webkit-details-marker]:hidden>
+          <h3 .text-body font-semibold>
+            "Tài Khoản Thật Chưa Thuộc Backcom.io Thì Dùng Được Gì?"
+          <span .mt-0.5 grid size-6 shrink-0 place-items-center text-accent transition-transform group-open:rotate-45 motion-reduce:transition-none>
+        <p .pb-5 text-small text-ink-3>
+          "Terminal, Tracker, màn Tài Khoản và thẻ Hoàn Phí Bạn Đang Bỏ Lỡ vẫn dùng được. Riêng Bộ An Toàn chỉ bật được khi tài khoản thuộc Backcom.io (đăng ký qua link Backcom.io); với tài khoản chưa thuộc, app hiện nút “Chuyển TK Về Backcom.io”. Trên tài khoản demo thì mọi tính năng đều dùng được."
+      <details .group border-b border-hairline>
+        <summary .flex cursor-pointer list-none items-start justify-between gap-4 py-5 text-body font-semibold text-ink [&amp;::-webkit-details-marker]:hidden>
+          <h3 .text-body font-semibold>
+            "Tắt LamboEA Thì Bot Và Bộ An Toàn Còn Chạy Không?"
+          <span .mt-0.5 grid size-6 shrink-0 place-items-center text-accent transition-transform group-open:rotate-45 motion-reduce:transition-none>
+        <p .pb-5 text-small text-ink-3>
+          "Còn. Bot và Bộ An Toàn chạy ngay trong MT5 nên vẫn chạy khi LamboEA đã tắt. MT5 tắt thì chúng dừng theo."
+      <details .group border-b border-hairline>
+        <summary .flex cursor-pointer list-none items-start justify-between gap-4 py-5 text-body font-semibold text-ink [&amp;::-webkit-details-marker]:hidden>
+          <h3 .text-body font-semibold>
+            "Cập Nhật LamboEA Bản Mới Thế Nào?"
+          <span .mt-0.5 grid size-6 shrink-0 place-items-center text-accent transition-transform group-open:rotate-45 motion-reduce:transition-none>
+        <p .pb-5 text-small text-ink-3>
+          "LamboEA tự tải bản mới. Tải xong, bạn chỉ cần bấm “Khởi Động Lại Để Cập Nhật”. Link tải trên trang này luôn là bản mới nhất."
+    <section .mt-16 lg:mt-24>
+      <p .flex items-center gap-2.5 text-micro font-semibold tracking-wider text-nav uppercase>
+        <span .font-mono text-accent tabular-nums>
+          "08"
+        <span .h-px w-6 bg-edge>
+        "Hỗ Trợ"
+      <h2 .mt-2 text-h2 text-ink [id=lb-support]>
+        "Cần Giúp Cài Đặt? Nhắn Ngay"
+      <p .mt-3 max-w-[42em] text-body text-ink-3>
+        "Hỗ trợ 1-1 bằng tiếng Việt, kể cả cài LamboEA và gắn Agent. Muốn hỏi cộng đồng thì vào nhóm Backcom Trading Club."
+      <ul .mt-8 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-2>
+        <li .min-w-0>
+          <a .group flex h-full min-h-16 items-center gap-4 rounded-2xl border border-hairline bg-surface-1 p-4 transition-colors hover:border-edge sm:p-5 motion-reduce:transition-none [href=https://t.me/jacklambo data-track=cta_click data-track-id=lamboea_support_telegram_1]>
+            <span .grid size-10 shrink-0 place-items-center rounded-xl ring-1 bg-accent-faint text-accent ring-accent-edge>
+            <span .min-w-0 flex-1>
+              <span .block text-body font-semibold text-ink>
+                "Telegram @jacklambo"
+              <span .mt-0.5 block text-caption text-ink-4>
+                "Hỗ trợ 1-1 bằng tiếng Việt, kể cả cài đặt."
+        <li .min-w-0>
+          <a .group flex h-full min-h-16 items-center gap-4 rounded-2xl border border-hairline bg-surface-1 p-4 transition-colors hover:border-edge sm:p-5 motion-reduce:transition-none [href=https://t.me/BackcomTradingClub data-track=cta_click data-track-id=lamboea_support_telegram_2]>
+            <span .grid size-10 shrink-0 place-items-center rounded-xl ring-1 bg-surface-2 text-ink-3 ring-hairline>
+            <span .min-w-0 flex-1>
+              <span .block text-body font-semibold text-ink>
+                "Backcom Trading Club"
+              <span .mt-0.5 block text-caption text-ink-4>
+                "Nhóm Telegram tiếng Việt: hỏi đáp, cài bot, hoàn phí."
+    <section .mt-16 lg:mt-24>
+      <div .flex flex-col gap-6 rounded-[22px] border border-accent-edge bg-accent-faint p-6 sm:p-10 lg:flex-row lg:items-center lg:justify-between>
+        <div .min-w-0>
+          <span .inline-flex items-center rounded-full border border-edge-soft bg-brand-ink px-4 py-2.5>
+            <img .h-[18px] w-auto [src=/lamboea/logo/lamboea-lockup.svg alt=LamboEA width=6199 height=1050]>
+          <h2 .mt-4 text-h3 text-ink [id=lb-band]>
+            "Hoàn Phí, Lệnh, Bot Và Phanh Rủi Ro Trong Một App"
+          <p .mt-2 max-w-[40em] text-body text-ink-3>
+            "LamboEA cho Windows, đặc quyền khách Backcom.io. Thử mọi thứ trên demo, nhận hoàn phí và mở Bộ An Toàn khi tài khoản thật thuộc Backcom.io."
+        <div .flex shrink-0 flex-col gap-2.5 lg:items-end>
+          <a .bc-cta bc-press inline-flex items-center justify-center bg-cta font-semibold text-cta-ink min-h-13 gap-2.5 rounded-2xl px-6 text-body  [href=https://download.backcom.io/lamboea/LamboEA-Setup.exe data-track=cta_click data-track-id=lamboea_download_band]>
+            "Tải LamboEA Cho Windows"
+          <p .text-caption text-ink-4 tabular-nums lg:text-right>
+            "Bản 1.0.0 · ~114 MB · app tự cập nhật bản mới"
+    <aside .mt-10 rounded-2xl border border-hairline bg-surface-1 px-5 py-4 sm:px-6>
+      <h2 .flex items-center gap-2 text-small font-semibold text-warn [id=lb-risk]>
+        "Cảnh Báo Rủi Ro"
+      <p .mt-1.5 text-caption text-ink-4>
+        "Giao dịch CFD và ngoại hối có rủi ro cao, bạn có thể mất toàn bộ vốn. Bot có thể thua lỗ, và kết quả trong quá khứ không nói trước kết quả sau này. LamboEA là công cụ tự động hoá giao dịch, không phải lời khuyên hay dịch vụ tư vấn đầu tư: bật bot, đặt phanh và vào lệnh là quyết định của bạn. Bộ An Toàn giảm rủi ro chứ không loại bỏ được rủi ro."

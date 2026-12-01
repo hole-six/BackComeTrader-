@@ -1,0 +1,163 @@
+{
+ "slug": "what-is-drawdown-in-trading-formula-recovery",
+ "lang": "en",
+ "url": "/en/what-is-drawdown-in-trading-formula-recovery",
+ "title": "What Is Drawdown In Trading? Formula, Maximum Drawdown And Recovery Guide",
+ "seoTitle": "What Is Drawdown In Trading? Formula And Recovery Guide",
+ "description": "What is drawdown in trading: how to calculate it, the maximum drawdown formula, why a 50% loss needs a 100% gain and how to keep a forex account in limits.",
+ "excerpt": "Explains drawdown by balance and equity, the formula on a $10,000 account, how to read maximum drawdown, a…",
+ "category": "risk-psychology",
+ "categoryName": "Risk & Psychology",
+ "categories": [
+  "risk-psychology",
+  "forex",
+  "crypto"
+ ],
+ "tags": [
+  "Forex",
+  "Crypto"
+ ],
+ "author": "jack",
+ "reviewer": "",
+ "published": "2026-11-04",
+ "updated": "2026-11-03",
+ "publishedAt": "2026-11-04T00:00:00+00:00",
+ "updatedAt": "2026-11-03T18:24:39+00:00",
+ "readingMinutes": 12,
+ "cover": "/assets/img/posts/media/2026/11/what-is-drawdown-in-trading-thumbnail.webp",
+ "coverAlt": "What is drawdown in trading explained: glass gauge showing equity sliding from peak to a lower level",
+ "coverCard": "/assets/img/posts/media/2026/11/what-is-drawdown-in-trading-thumbnail-card.webp",
+ "summaryLabel": "Summary",
+ "summary": "Drawdown is the fall in an account from its latest equity peak, so an account that grows from $10,000 to $12,500 and drops to $11,000 is in a 12% drawdown while still 10% up. Measure it by equity rather than balance to see risk sooner, and keep it small, since each extra point of loss needs a larger gain to recover.",
+ "toc": [
+  {
+   "id": "what_is_drawdown_in_trading_the_decline_from_peak_equity_to_trough",
+   "text": "What Is Drawdown In Trading? The Decline From Peak Equity To Trough",
+   "level": 2
+  },
+  {
+   "id": "drawdown_by_balance_and_by_equity",
+   "text": "Drawdown By Balance And By Equity",
+   "level": 3
+  },
+  {
+   "id": "how_to_calculate_drawdown_the_formula_and_a_10000_account_example",
+   "text": "How To Calculate Drawdown: The Formula And A $10,000 Account Example",
+   "level": 2
+  },
+  {
+   "id": "maximum_drawdown_formula_why_traders_look_at_the_worst_decline",
+   "text": "Maximum Drawdown Formula: Why Traders Look At The Worst Decline",
+   "level": 2
+  },
+  {
+   "id": "drawdown_duration_and_the_calmar_ratio",
+   "text": "Drawdown Duration And The Calmar Ratio",
+   "level": 3
+  },
+  {
+   "id": "drawdown_in_a_forex_account_how_losing_streaks_and_risk_per_trade_create_declines",
+   "text": "Drawdown In A Forex Account: How Losing Streaks And Risk Per Trade Create Declines",
+   "level": 2
+  },
+  {
+   "id": "three_things_that_make_drawdown_deeper_than_planned",
+   "text": "Three Things That Make Drawdown Deeper Than Planned",
+   "level": 3
+  },
+  {
+   "id": "recover_from_drawdown_why_a_50_loss_needs_a_100_gain",
+   "text": "Recover From Drawdown: Why A 50% Loss Needs A 100% Gain",
+   "level": 2
+  },
+  {
+   "id": "recovery_takes_time_not_just_percentage_points",
+   "text": "Recovery Takes Time, Not Just Percentage Points",
+   "level": 3
+  },
+  {
+   "id": "keeping_drawdown_within_limits_a_three-level_routine",
+   "text": "Keeping Drawdown Within Limits: A Three-Level Routine",
+   "level": 2
+  },
+  {
+   "id": "frequently_asked_questions_faq_about_drawdown",
+   "text": "Frequently Asked Questions (FAQ) About Drawdown",
+   "level": 2
+  },
+  {
+   "id": "what_drawdown_percentage_is_acceptable",
+   "text": "What Drawdown Percentage Is Acceptable?",
+   "level": 3
+  },
+  {
+   "id": "is_drawdown_the_same_as_a_loss",
+   "text": "Is Drawdown The Same As A Loss?",
+   "level": 3
+  },
+  {
+   "id": "does_a_low_maximum_drawdown_mean_a_good_strategy",
+   "text": "Does A Low Maximum Drawdown Mean A Good Strategy?",
+   "level": 3
+  },
+  {
+   "id": "does_drawdown_by_equity_or_by_balance_matter_more",
+   "text": "Does Drawdown By Equity Or By Balance Matter More?",
+   "level": 3
+  },
+  {
+   "id": "conclusion",
+   "text": "Conclusion",
+   "level": 2
+  }
+ ],
+ "html": "<p>An account that has just grown 25% and then slides back to its starting point is a familiar story for many traders, and the number that describes that fall has its own name. Without knowing <strong>what is drawdown in trading</strong>, it is easy to watch the profit and loss of single trades while ignoring the cumulative decline that decides whether the account can keep trading at all.</p>\n<p>Knowing <strong>how to calculate drawdown</strong> lets a trader measure how far the account sits below its equity peak, while the <strong>maximum drawdown formula</strong> shows how deep a strategy's worst fall has been. With a <strong>drawdown in a forex account</strong>, many traders only pay attention when the account is close to blowing up, yet the maths of how to <strong>recover from drawdown</strong> shows that every extra percentage point of loss costs more than the one before.</p>\n<p>In this article, BackComTrader walks through the definition, the formulas, worked examples on a $10,000 account and a three-level routine for keeping drawdown within limits.</p>\n<h2 id=\"what_is_drawdown_in_trading_the_decline_from_peak_equity_to_trough\">What Is Drawdown In Trading? The Decline From Peak Equity To Trough</h2>\n<figure><img src=\"/assets/img/posts/media/2026/11/what-is-drawdown-peak-trough-decline.webp\" alt=\"What is drawdown in trading: the decline from a peak pedestal to a trough pedestal, measured as drawdown\" width=\"1920\" height=\"1080\" loading=\"lazy\" decoding=\"async\"><figcaption>What Is Drawdown In Trading? The Decline From Peak Equity To Trough</figcaption></figure>\n<p><strong>What is drawdown in trading?</strong> Drawdown is the decline in an account measured from its most recent equity peak down to the point being examined, usually shown as a percentage or an amount of money. According to the <a href=\"https://en.wikipedia.org/wiki/Drawdown_%28economics%29\">Wikipedia entry on drawdown</a>, it measures the decline from a historical peak in some variable, typically the cumulative profit or open equity of a trading strategy.</p>\n<p>The key point is that drawdown is always measured against the peak, never against the deposit. An account that starts at $10,000, rises to $12,500 and then falls to $11,000 is in a <strong>12% drawdown</strong> even though it is still 10% up on the original capital.</p>\n<p>Traders usually meet three uses of the word:</p>\n<ul><li><strong>Current drawdown:</strong> the gap between the latest peak and the account value right now.</li><li><strong>Maximum drawdown:</strong> the largest peak-to-trough decline over the whole period under review.</li><li><strong>Absolute drawdown:</strong> the lowest point relative to the starting balance.</li></ul>\n<h3 id=\"drawdown_by_balance_and_by_equity\">Drawdown By Balance And By Equity</h3>\n<p>Balance changes only when a trade closes, while equity also includes the floating profit or loss of open positions. <strong>Drawdown by equity</strong> therefore reflects real risk sooner, and it is the measure many funded-trader programmes use when checking loss limits.</p>\n<p>Take a simple example: a balance of <strong>$10,000</strong> and a buy position that is currently down <strong>$600</strong>. Equity is <strong>$9,400</strong>, a <strong>6%</strong> equity drawdown, even though the balance has not moved and the trade history shows no losing trade. A trader who only watches balance will think the account is fine until the position is closed.</p>\n<h2 id=\"how_to_calculate_drawdown_the_formula_and_a_10000_account_example\">How To Calculate Drawdown: The Formula And A $10,000 Account Example</h2>\n<figure><img src=\"/assets/img/posts/media/2026/11/how-to-calculate-drawdown-formula-10000-example.webp\" alt=\"Drawdown formula (Peak minus Current) divided by Peak times 100, with a $12,500 to $9,500 example equal to 24%\" width=\"1920\" height=\"1080\" loading=\"lazy\" decoding=\"async\"><figcaption>How To Calculate Drawdown: The Formula And A $10,000 Account Example</figcaption></figure>\n<p><strong>How to calculate drawdown</strong> needs only two numbers: the latest equity peak and the current account value. The percentage formula is:</p>\n<blockquote><p><strong>Drawdown (%) = (Peak Equity − Current Equity) ÷ Peak Equity × 100</strong></p>\n</blockquote>\n<p>Suppose an account opens with $10,000 and moves through these levels:</p>\n<ol><li>The account climbs to a $12,500 peak after several profitable weeks.</li><li>A run of losing trades pulls equity down to $9,500.</li><li>Drawdown at the low is ($12,500 − $9,500) ÷ $12,500 × 100 = <strong>24%</strong>.</li><li>Against the starting balance the account is only $500 short, an <strong>absolute drawdown of 5%</strong>.</li></ol>\n<p>Both 24% and 5% are correct, but they answer different questions. The first shows how much of the gains the trader has given back, and the second shows whether the original capital is still intact.</p>\n<p>Traders should log drawdown in both money and percentage terms, because a percentage can hide the size of the cash loss once the account has grown.</p>\n<div data-block=\"table\"><table><thead><tr><th>Moment</th><th>Equity</th><th>Peak Equity</th><th>Drawdown (Money)</th><th>Drawdown (%)</th></tr></thead><tbody><tr><td><strong>First peak</strong></td><td>$12,500</td><td>$12,500</td><td>$0</td><td>0%</td></tr><tr><td><strong>After the losing run</strong></td><td>$9,500</td><td>$12,500</td><td>$3,000</td><td>24%</td></tr><tr><td><strong>Partial rebound</strong></td><td>$10,800</td><td>$12,500</td><td>$1,700</td><td>13.6%</td></tr><tr><td><strong>New peak</strong></td><td>$12,800</td><td>$12,800</td><td>$0</td><td>0%</td></tr></tbody></table>\n</div>\n<p><strong>Illustrative figures calculated for explanation only, not the results of any real trading account.</strong></p>\n<p>Notice that drawdown returns to 0% the moment the account sets a new peak, even after a 24% slide. A low current drawdown therefore says nothing about the falls already behind the account, which is why traders also need maximum drawdown.</p>\n<h2 id=\"maximum_drawdown_formula_why_traders_look_at_the_worst_decline\">Maximum Drawdown Formula: Why Traders Look At The Worst Decline</h2>\n<p><strong>Maximum drawdown</strong> (MDD) is the largest peak-to-trough decline within the period under review, and it is the most common risk measure for judging a strategy or a fund. Wikipedia describes it as the worst loss from a peak to a trough since the start.</p>\n<p>The maximum drawdown formula is a procedure rather than a single line. Take each peak, find the lowest trough after it, compute the drawdown for each pair and keep the largest. Consider this equity path:</p>\n<ol><li>Equity rises to $11,000, the first peak.</li><li>Equity falls to $9,900, a 10% drawdown.</li><li>Equity rises to a new peak of $12,000.</li><li>Equity falls to $9,600, a 20% drawdown.</li><li>Equity recovers to $10,800, leaving a current drawdown of 10%.</li></ol>\n<p>Maximum drawdown for this path is <strong>20%</strong>, not the <strong>10%</strong> seen at the end.</p>\n<h3 id=\"drawdown_duration_and_the_calmar_ratio\">Drawdown Duration And The Calmar Ratio</h3>\n<p>Depth is not the whole story. Wikipedia also describes drawdown duration, the time between two peaks, and notes that the longest stretch does not necessarily coincide with the maximum drawdown. A strategy that falls 15% but needs eight months to set a new peak can feel worse than one that falls 25% and recovers in six weeks.</p>\n<p>To combine return and risk in one figure, traders can use the <a href=\"https://en.wikipedia.org/wiki/Calmar_ratio\">Calmar ratio</a>, which divides the average annual return over the latest 36 months by the maximum drawdown of the same period. Per Wikipedia, Terry W. Young first published it in 1991 in the magazine Futures. A strategy averaging 30% a year with a 15% maximum drawdown has a <strong>Calmar ratio of 2.0</strong>.</p>\n<p>Calmar can only be compared across strategies that share the same start and end dates. Maximum drawdown also reflects only the fall that has already happened, so it should not be treated as a ceiling on risk.</p>\n<h2 id=\"drawdown_in_a_forex_account_how_losing_streaks_and_risk_per_trade_create_declines\">Drawdown In A Forex Account: How Losing Streaks And Risk Per Trade Create Declines</h2>\n<p><strong>Drawdown in a forex account</strong> usually comes from a losing streak combined with the amount risked per trade, and rarely from one bad loss. The formula for a streak is:</p>\n<blockquote><p><strong>Drawdown after n losing trades = 1 − (1 − r)^n</strong></p>\n</blockquote>\n<p>Here r is the percentage of equity risked per trade. Each loss cuts into the remaining balance rather than the starting balance, so drawdown grows more slowly than simple multiplication suggests.</p>\n<div data-block=\"table\"><table><thead><tr><th>Risk Per Trade</th><th>After 5 Losses</th><th>After 10 Losses</th><th>After 20 Losses</th></tr></thead><tbody><tr><td><strong>1%</strong></td><td>4.90%</td><td>9.56%</td><td>18.21%</td></tr><tr><td><strong>2%</strong></td><td>9.61%</td><td>18.29%</td><td>33.24%</td></tr><tr><td><strong>3%</strong></td><td>14.13%</td><td>26.26%</td><td>45.62%</td></tr><tr><td><strong>5%</strong></td><td>22.62%</td><td>40.13%</td><td>64.15%</td></tr></tbody></table>\n</div>\n<p><strong>Pure formula results, before spread, fees or slippage.</strong></p>\n<p>At 1% risk, ten consecutive losses cost the account only <strong>9.56%</strong>. At 5% risk the same streak costs <strong>40.13%</strong>, and the trader then faces the heavy recovery maths covered below. This is why <a href=\"/en/forex-money-management-1-percent-rule-lot-size\">money management and the 1% rule</a> are the first topics in any discussion of long-term survival, and a <a href=\"/en/tools/position-size-calculator\">position size calculator</a> turns a 1% risk into a concrete lot size.</p>\n<h3 id=\"three_things_that_make_drawdown_deeper_than_planned\">Three Things That Make Drawdown Deeper Than Planned</h3>\n<p>The table assumes each loss costs exactly one unit of risk. In practice at least three factors push the real number higher:</p>\n<ul><li><strong>Trades not closed as planned:</strong> moving or removing a stop loss makes a loss larger than the planned r. A structured approach to stops is covered in <a href=\"/en/how-to-set-stop-loss-invalidation-atr\">how to set a stop loss using invalidation and ATR</a>.</li><li><strong>Adding to losing positions:</strong> averaging down doubles exposure exactly when the account is weakest, as explained in <a href=\"/en/pyramiding-in-forex-vs-averaging-down\">pyramiding versus averaging down</a>.</li><li><strong>Several same-direction trades on correlated pairs:</strong> three buy trades on three pairs that all lean on the US dollar are effectively one trade with triple the risk.</li></ul>\n<p>High leverage makes every small move a large share of equity. Traders should also read about <a href=\"/en/what-is-leverage-in-forex\">leverage in forex</a> and <a href=\"/en/how-to-calculate-margin-forex-xauusd\">how to calculate margin</a> to see where the margin call level sits.</p>\n<h2 id=\"recover_from_drawdown_why_a_50_loss_needs_a_100_gain\">Recover From Drawdown: Why A 50% Loss Needs A 100% Gain</h2>\n<figure><img src=\"/assets/img/posts/media/2026/11/recover-from-drawdown-50-percent-loss-needs-100-gain.webp\" alt=\"Recovery from drawdown: a 50% loss needs a 100% gain, 20% needs 25%, 10% needs 11.11%\" width=\"1920\" height=\"1080\" loading=\"lazy\" decoding=\"async\"><figcaption>Recover From Drawdown: Why A 50% Loss Needs A 100% Gain</figcaption></figure>\n<p>To <strong>recover from drawdown</strong> means earning enough to bring the account back to its previous peak, and the required gain is always larger than the loss. The reason is that the gain is earned on the smaller balance left after the loss, not on the old peak.</p>\n<blockquote><p><strong>Gain needed to recover (%) = Drawdown ÷ (1 − Drawdown) × 100</strong></p>\n</blockquote>\n<p>A $10,000 account that loses 50% is left with <strong>$5,000</strong>. To get back to $10,000 the trader must earn $5,000 on a $5,000 balance, which is <strong>100%</strong>. The table shows how steeply the requirement climbs:</p>\n<div data-block=\"table\"><table><thead><tr><th>Drawdown</th><th>Balance Left From $10,000</th><th>Gain Needed To Reach The Peak</th></tr></thead><tbody><tr><td><strong>5%</strong></td><td>$9,500</td><td>5.26%</td></tr><tr><td><strong>10%</strong></td><td>$9,000</td><td>11.11%</td></tr><tr><td><strong>20%</strong></td><td>$8,000</td><td>25%</td></tr><tr><td><strong>30%</strong></td><td>$7,000</td><td>42.86%</td></tr><tr><td><strong>50%</strong></td><td>$5,000</td><td>100%</td></tr><tr><td><strong>75%</strong></td><td>$2,500</td><td>300%</td></tr><tr><td><strong>90%</strong></td><td>$1,000</td><td>900%</td></tr></tbody></table>\n</div>\n<p><strong>Mathematical illustration only, not a forecast of trading results.</strong></p>\n<p>Two lessons stand out. Up to a 10% drawdown the gain needed is only slightly above the loss, but beyond 30% the figure rises very fast. And trying to win it back quickly by raising lot size usually deepens the drawdown, because a weakened account is taking more risk.</p>\n<h3 id=\"recovery_takes_time_not_just_percentage_points\">Recovery Takes Time, Not Just Percentage Points</h3>\n<p>Suppose a trader sustains a 3% monthly gain. Making back a 20% drawdown needs a <strong>25%</strong> gain, around <strong>8 months</strong> if everything runs smoothly, an assumption that rarely holds. For a 50% drawdown the same pace takes nearly two years.</p>\n<p>Preventing a deep drawdown is therefore far cheaper than repairing one, and once the account is deep the first goal is to stop the slide before thinking about recovery.</p>\n<h2 id=\"keeping_drawdown_within_limits_a_three-level_routine\">Keeping Drawdown Within Limits: A Three-Level Routine</h2>\n<figure><img src=\"/assets/img/posts/media/2026/11/keeping-drawdown-within-limits-three-level-routine.webp\" alt=\"Three-level drawdown routine: warning at 5-7%, reduce size at 10%, stop at 15-20%\" width=\"1920\" height=\"1080\" loading=\"lazy\" decoding=\"async\"><figcaption>Keeping Drawdown Within Limits: A Three-Level Routine</figcaption></figure>\n<p>A drawdown limit should be set before trading, as a specific number and not as a feeling in the middle of a losing run. A three-level routine helps a trader follow a plan instead of reacting emotionally.</p>\n<p><strong>Level 1: Warning at 5% to 7%.</strong> When drawdown reaches this range, review the trading journal, confirm that the losses followed the plan and keep risk per trade unchanged. If the losses came from breaking the rules, stop and fix the process first.</p>\n<p><strong>Level 2: Reduce size at 10%.</strong> Here a trader should halve the risk per trade, for example from 1% to 0.5%, until the account sets a small new peak or logs at least 10 trades that follow the plan. This slows the slide and keeps capital available for recovery.</p>\n<p><strong>Level 3: Stop completely at 15% to 20%.</strong> This is the level to pause trading, return to backtesting or a demo account and come back only after the cause is understood. The exact number is the trader's own choice based on temperament and capital, as long as it is written down in advance.</p>\n<p>For the routine to work, a trader should prepare four things:</p>\n<ul><li><strong>Record end-of-day equity</strong> so that the peak and the current drawdown are known without guessing.</li><li><strong>Place a stop loss</strong> on every trade, using the <a href=\"/en/forex-order-types-mt5-guide\">order types in MT5</a> that the platform supports.</li><li><strong>Set a daily loss limit</strong> at half of the warning level so that a single session cannot use up the whole risk budget.</li><li><strong>Write down the action</strong> for each level, since decisions made during a loss often differ sharply from those made calmly.</li></ul>\n<p>On a funded-trader account the limit is no longer the trader's own choice, because the firm sets it. Many firms cap total loss at around 10% of the starting balance, alongside a daily loss limit, and some calculate it on a trailing basis. The article on <a href=\"/en/prop-firm-risk-management\">prop firm risk management</a> compares individual firms as at 24 September 2026 and explains the difference between static and trailing drawdown. A firm's published rules can be seen directly on <a href=\"https://ftmo.com/en/trading-objectives/\">FTMO's trading objectives page</a>, and they should be rechecked before buying a challenge because the parameters can change.</p>\n<h2 id=\"frequently_asked_questions_faq_about_drawdown\">Frequently Asked Questions (FAQ) About Drawdown</h2>\n<div data-block=\"faq\"><details open><summary><h3 id=\"what_drawdown_percentage_is_acceptable\">What Drawdown Percentage Is Acceptable?</h3>\n</summary><div data-role=\"answer\"><p>There is no single figure for every trader. Many individual traders set a ceiling around 10% to 20% of equity, because once the decline passes 20%, to <strong>recover from drawdown</strong> a gain of more than 25% is needed. Pick a level at which you can still follow your plan calmly, and write it down in advance.</p>\n</div>\n</details>\n<details><summary><h3 id=\"is_drawdown_the_same_as_a_loss\">Is Drawdown The Same As A Loss?</h3>\n</summary><div data-role=\"answer\"><p>No. A loss usually refers to a negative result against the starting balance or a single trade, while drawdown measures the decline from the latest equity peak. An account can be 10% up on its original capital and still be in a 12% drawdown from its peak, as in the example at the start.</p>\n</div>\n</details>\n<details><summary><h3 id=\"does_a_low_maximum_drawdown_mean_a_good_strategy\">Does A Low Maximum Drawdown Mean A Good Strategy?</h3>\n</summary><div data-role=\"answer\"><p>Not necessarily. A low <strong>maximum drawdown</strong> can come from a short data window or an easy market, and it only describes the fall that has already happened. Check the number of trades, drawdown duration, the Calmar ratio and results in difficult markets before drawing a conclusion.</p>\n</div>\n</details>\n<details><summary><h3 id=\"does_drawdown_by_equity_or_by_balance_matter_more\">Does Drawdown By Equity Or By Balance Matter More?</h3>\n</summary><div data-role=\"answer\"><p>For risk control, equity matters more because it includes the floating profit and loss of open positions. Many funded-trader programmes also check loss limits on equity, so you should read each programme's rules to see exactly which measure it uses.</p>\n</div>\n</details>\n</div>\n<h2 id=\"conclusion\">Conclusion</h2>\n<p><strong>Drawdown</strong> measures the decline from peak equity, and traders need to look at three angles together: depth through the percentage formula, length through the time taken to return to a peak, and difficulty through the gain needed to recover. The most striking figure in this article is that a 50% loss needs a 100% gain to get back to the old level.</p>\n<p>The practical steps are to calculate drawdown on equity at the end of each day, to risk little enough per trade that a long losing streak cannot wreck the account, and to write down the three action levels before the market pushes you into panic. To build a risk foundation, start with <a href=\"/en/forex-money-management-1-percent-rule-lot-size\">money management and the 1% rule</a>, then return to the losing-streak table above to choose a suitable risk level.</p>\n<blockquote><p><strong>Disclaimer:</strong> This content is compiled by BackComTrader for information and reference only and is not investment advice, a trading recommendation or financial advice. The numerical examples are self-calculated illustrations, forex trading carries a risk of losing capital and traders are responsible for their own decisions. See also the BackComTrader <a href=\"/en/risk-disclaimer\">risk disclaimer</a>.</p>\n</blockquote>\n<aside data-block=\"top-brokers\" aria-label=\"Top Trusted Forex Brokers 2026\"><p data-role=\"badge\">★ Recommended</p>\n<p data-role=\"title\">Top Trusted Forex Brokers 2026</p>\n<ul><li><a href=\"https://go.backcom.io/exness\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/01/exness.webp\" alt=\"Exness\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Exness</strong><span data-role=\"rating\">4.9</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://go.backcom.io/xm\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/12/xm.webp\" alt=\"XM\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>XM</strong><span data-role=\"rating\">4.8</span><span data-role=\"label\">90% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://go.backcom.io/hfm\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/05/hfm.webp\" alt=\"HFM\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>HFM</strong><span data-role=\"rating\">4.7</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://go.backcom.io/vantage\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/03/idQAXq_VIl_logos.webp\" alt=\"Vantage\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Vantage</strong><span data-role=\"rating\">4.6</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://ic.com/?camp=95095\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/08/ICMarkets.webp\" alt=\"IC Markets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>IC Markets</strong><span data-role=\"rating\">4.6</span><span data-role=\"label\">$4 / lot Rebate</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://vtm.pro/la5-com/vi/0kpZyuRX\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/04/vtmarkets.webp\" alt=\"VTMarkets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>VTMarkets</strong><span data-role=\"rating\">4.5</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://go.backcom.io/ecmarkets\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/04/ec-markets.webp\" alt=\"ECMarkets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>ECMarkets</strong><span data-role=\"rating\">4.4</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://ultgo.com/la-com/ENGLISH/BX0KiiF3\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/12/ultima.webp\" alt=\"Ultima\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Ultima</strong><span data-role=\"rating\">4.4</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li></ul>\n</aside>",
+ "faq": [
+  {
+   "q": "What Drawdown Percentage Is Acceptable?",
+   "a": "There is no single figure for every trader. Many individual traders set a ceiling around 10% to 20% of equity, because once the decline passes 20%, to recover from drawdown a gain of more than 25% is needed. Pick a level at which you can still follow your plan calmly, and write it down in advance."
+  },
+  {
+   "q": "Is Drawdown The Same As A Loss?",
+   "a": "No. A loss usually refers to a negative result against the starting balance or a single trade, while drawdown measures the decline from the latest equity peak. An account can be 10% up on its original capital and still be in a 12% drawdown from its peak, as in the example at the start."
+  },
+  {
+   "q": "Does A Low Maximum Drawdown Mean A Good Strategy?",
+   "a": "Not necessarily. A low maximum drawdown can come from a short data window or an easy market, and it only describes the fall that has already happened. Check the number of trades, drawdown duration, the Calmar ratio and results in difficult markets before drawing a conclusion."
+  },
+  {
+   "q": "Does Drawdown By Equity Or By Balance Matter More?",
+   "a": "For risk control, equity matters more because it includes the floating profit and loss of open positions. Many funded-trader programmes also check loss limits on equity, so you should read each programme's rules to see exactly which measure it uses."
+  }
+ ],
+ "related": [
+  "trading-journal-forex-template",
+  "how-to-set-stop-loss-invalidation-atr",
+  "what-is-a-trailing-stop-mt5"
+ ],
+ "alternates": {
+  "vi": "/vi/drawdown-la-gi-cach-tinh-drawdown",
+  "en": "/en/what-is-drawdown-in-trading-formula-recovery"
+ },
+ "blocks": [
+  "faq",
+  "table",
+  "top-brokers"
+ ],
+ "source": "https://backcom.io/en/what-is-drawdown-in-trading-formula-recovery",
+ "listReadingMinutes": 13,
+ "images": [
+  "/assets/img/posts/media/2026/11/what-is-drawdown-peak-trough-decline.webp",
+  "/assets/img/posts/media/2026/11/how-to-calculate-drawdown-formula-10000-example.webp",
+  "/assets/img/posts/media/2026/11/recover-from-drawdown-50-percent-loss-needs-100-gain.webp",
+  "/assets/img/posts/media/2026/11/keeping-drawdown-within-limits-three-level-routine.webp",
+  "/assets/img/posts/uploads/2026/01/exness.webp",
+  "/assets/img/posts/uploads/2025/12/xm.webp",
+  "/assets/img/posts/uploads/2025/05/hfm.webp",
+  "/assets/img/posts/uploads/2026/03/idQAXq_VIl_logos.webp",
+  "/assets/img/posts/uploads/2026/08/ICMarkets.webp",
+  "/assets/img/posts/uploads/2026/04/vtmarkets.webp",
+  "/assets/img/posts/uploads/2026/04/ec-markets.webp",
+  "/assets/img/posts/uploads/2025/12/ultima.webp"
+ ]
+}

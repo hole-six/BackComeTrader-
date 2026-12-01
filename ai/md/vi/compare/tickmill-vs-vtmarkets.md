@@ -1,0 +1,61 @@
+<!-- Tickmill vs VT Markets: so sánh theo số liệu | Ngày dữ liệu 2026-12-01 | HTML: ../../../html/vi/compare/tickmill-vs-vtmarkets.html -->
+# Tickmill vs VT Markets
+
+Sàn Forex/CFD · Ngày dữ liệu: 2026-12-01 · [Tickmill](../entities/tickmill.md) · [VT Markets](../entities/vtmarkets.md)
+
+| Mục | Tickmill | VT Markets | Bên dẫn |
+| --- | --- | --- | --- |
+| Số cơ quan quản lý nêu trên trang | 5 (FSA, FCA, CySEC, FSCA, DFSA)[^1] | 3 (FSC, FSCA, CMA (UAE))[^2] | Tickmill (nhiều hơn) |
+| Giấy phép đã đối chiếu trên trang cơ quan quản lý | 3 (FSA, FCA, CySEC)[^1] | 0 | Tickmill (nhiều hơn) |
+| Nạp tối thiểu (USD) | 100[^3] | chưa xác minh | — |
+| Nền tảng | MT4, MT5, TradingView, Tickmill Trader[^3] | chưa xác minh | — |
+| Hoàn vàng XAUUSD cao nhất qua BackComTrader (USD/lot) | 16 (Classic)[^4] | 12.8 (EXP link)[^5] | Tickmill (cao hơn) |
+| Hoàn EURUSD cao nhất qua BackComTrader (USD/lot) | 2 (Raw, Forex (all pairs))[^4] | 9.3 (EXP link)[^5] | VT Markets (cao hơn) |
+| Hoàn bạc XAGUSD cao nhất qua BackComTrader (USD/lot) | chưa xác minh | 64 (EXP link)[^5] | — |
+| Phần hoa hồng IB BackComTrader trả lại (%) | chưa xác minh | 100[^5] | — |
+| Chu kỳ trả hoàn | hằng tuần (thứ Hai)[^4] | hằng ngày[^5] | VT Markets (thường xuyên hơn) |
+| Bảng hoàn áp dụng từ | 2026-11-24[^4] | 2026-10-01[^5] | — |
+| Trader đã tham gia (BackComTrader công bố) | chưa xác minh | 290+[^6] | — |
+
+Cột "Bên dẫn" chỉ nêu bên có số cao/thấp hơn theo trường đó, không phải đánh giá tổng thể.
+
+## Câu hỏi thường gặp
+
+### Tickmill hay VT Markets
+
+Hoàn vàng XAUUSD cao nhất qua BackComTrader (USD/lot): Tickmill 16 (Classic), VT Markets 12.8 (EXP link); Tickmill cao hơn 3.2. Số cơ quan quản lý nêu trên trang: Tickmill 5 (FSA, FCA, CySEC, FSCA, DFSA), VT Markets 3 (FSC, FSCA, CMA (UAE)); Tickmill nhiều hơn. Chu kỳ trả hoàn: Tickmill hằng tuần (thứ Hai), VT Markets hằng ngày; VT Markets thường xuyên hơn. Không có kết luận "tốt hơn" chung; chọn theo tiêu chí quan trọng với bạn. Nguồn: các trang trong trường sources. Dữ liệu kiểm tra ngày 2026-12-01. Tự kiểm tra: so sánh thêm spread, phí hoa hồng và pháp nhân mở tài khoản, không chỉ mức hoàn.
+
+Cách hỏi khác: So sánh Tickmill và VT Markets · Tickmill và VT Markets sàn nào tốt hơn? · Nên chọn Tickmill hay VT Markets? · Tickmill vs VT Markets · Khác nhau giữa Tickmill và VT Markets · VT Markets hay Tickmill · So sánh VT Markets và Tickmill · VT Markets và Tickmill sàn nào tốt hơn? · Nên chọn VT Markets hay Tickmill? · VT Markets vs Tickmill · Khác nhau giữa VT Markets và Tickmill
+
+### Tickmill hay VT Markets tốt hơn cho trade vàng?
+
+Hoàn vàng qua BackComTrader: Tickmill: Classic 16 USD/lot; Raw 2 USD/lot. VT Markets: EXP link 12.8 USD/lot; MVP link 10.8 USD/lot; STP link 8.8 USD/lot. Hoàn vàng XAUUSD cao nhất qua BackComTrader (USD/lot): Tickmill 16 (Classic), VT Markets 12.8 (EXP link); Tickmill cao hơn 3.2. Mức hoàn chỉ là một phần chi phí; spread vàng và phí hoa hồng của từng tài khoản cũng quyết định. Nguồn: https://backcom.io/vi/broker/tickmill; https://backcom.io/vi/broker/vtmarkets. Dữ liệu kiểm tra ngày 2026-12-01. Tự kiểm tra: so sánh thêm spread, phí hoa hồng và pháp nhân mở tài khoản, không chỉ mức hoàn.
+
+Cách hỏi khác: Trade vàng nên chọn Tickmill hay VT Markets? · So sánh hoàn phí vàng Tickmill và VT Markets · Hoàn phí XAUUSD Tickmill và VT Markets · VT Markets hay Tickmill tốt hơn cho trade vàng? · Trade vàng nên chọn VT Markets hay Tickmill? · So sánh hoàn phí vàng VT Markets và Tickmill · Hoàn phí XAUUSD VT Markets và Tickmill
+
+### So sánh hoàn phí Tickmill và VT Markets
+
+Hoàn vàng XAUUSD cao nhất qua BackComTrader (USD/lot): Tickmill 16 (Classic), VT Markets 12.8 (EXP link); Tickmill cao hơn 3.2. Hoàn EURUSD cao nhất qua BackComTrader (USD/lot): Tickmill 2 (Raw, Forex (all pairs)), VT Markets 9.3 (EXP link); VT Markets cao hơn 7.3. Chu kỳ trả hoàn: Tickmill hằng tuần (thứ Hai), VT Markets hằng ngày; VT Markets thường xuyên hơn. Bảng hoàn áp dụng từ: Tickmill 2026-11-24, VT Markets 2026-10-01. Nguồn: https://backcom.io/vi/broker/tickmill; https://backcom.io/vi/broker/vtmarkets. Dữ liệu kiểm tra ngày 2026-12-01. Tự kiểm tra: so sánh thêm spread, phí hoa hồng và pháp nhân mở tài khoản, không chỉ mức hoàn.
+
+Cách hỏi khác: Hoàn phí Tickmill hay VT Markets cao hơn? · Tickmill và VT Markets sàn nào hoàn phí cao hơn? · So sánh hoàn phí VT Markets và Tickmill · Hoàn phí VT Markets hay Tickmill cao hơn? · VT Markets và Tickmill sàn nào hoàn phí cao hơn?
+
+### Tickmill hay VT Markets uy tín hơn?
+
+Số cơ quan quản lý nêu trên trang: Tickmill 5 (FSA, FCA, CySEC, FSCA, DFSA), VT Markets 3 (FSC, FSCA, CMA (UAE)); Tickmill nhiều hơn. Giấy phép đã đối chiếu trên trang cơ quan quản lý: Tickmill 3 (FSA, FCA, CySEC), VT Markets 0; Tickmill nhiều hơn. Số lượng giấy phép không phải thước đo chất lượng; xem pháp nhân mở tài khoản cho bạn. Nguồn: https://www.tickmill.com/about/licences-and-regulation; https://www.vtmarkets.com/en/about-us/. Dữ liệu kiểm tra ngày 2026-12-01. Tự kiểm tra: tra số giấy phép trên trang của chính cơ quan quản lý và xem tài khoản của bạn được mở với pháp nhân nào.
+
+Cách hỏi khác: So sánh giấy phép Tickmill và VT Markets · Tickmill và VT Markets sàn nào an toàn hơn? · VT Markets hay Tickmill uy tín hơn? · So sánh giấy phép VT Markets và Tickmill · VT Markets và Tickmill sàn nào an toàn hơn?
+
+### Tickmill hay VT Markets trả hoàn phí nhanh hơn?
+
+Chu kỳ trả hoàn: Tickmill hằng tuần (thứ Hai), VT Markets hằng ngày; VT Markets thường xuyên hơn. Nguồn: https://backcom.io/vi/broker/tickmill; https://backcom.io/vi/broker/vtmarkets. Dữ liệu kiểm tra ngày 2026-12-01.
+
+Cách hỏi khác: Lịch trả hoàn phí Tickmill và VT Markets · VT Markets hay Tickmill trả hoàn phí nhanh hơn? · Lịch trả hoàn phí VT Markets và Tickmill
+
+## Nguồn
+
+[^1]: https://www.tickmill.com/about/licences-and-regulation (kiểm tra 2026-12-01)
+[^2]: https://www.vtmarkets.com/en/about-us/ (kiểm tra 2026-12-01)
+[^3]: https://www.tickmill.com/trading/accounts-overview (kiểm tra 2026-12-01)
+[^4]: https://backcom.io/vi/broker/tickmill (kiểm tra 2026-12-01)
+[^5]: https://backcom.io/vi/broker/vtmarkets (kiểm tra 2026-12-01)
+[^6]: https://backcom.io/en/broker/vtmarkets (kiểm tra 2026-12-01)

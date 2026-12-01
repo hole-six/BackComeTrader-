@@ -1,0 +1,207 @@
+{
+ "slug": "hoan-phi-hfm-cach-tinh-chuan-xac-nhat",
+ "lang": "vi",
+ "url": "/vi/hoan-phi-hfm-cach-tinh-chuan-xac-nhat",
+ "title": "Hoàn Phí HFM: Mức Hoàn, Cách Tính Và Thời Gian Nhận Chuẩn Xác Nhất",
+ "seoTitle": "Hoàn Phí HFM: Mức Hoàn, Cách Tính, Thời Gian Nhận",
+ "description": "Hoàn phí HFM tính thế nào theo lot và loại tài khoản, mức thực nhận, thời gian trả tiền và cách đăng ký nhận qua BackComTrader.",
+ "excerpt": "Khi giao dịch thường xuyên tại HFM, chi phí từ spread hoặc commission có thể chiếm một phần…",
+ "category": "hoan-phi",
+ "categoryName": "Hoàn Phí & Ưu Đãi",
+ "categories": [
+  "hoan-phi",
+  "forex",
+  "hfm"
+ ],
+ "tags": [
+  "Forex",
+  "HFM"
+ ],
+ "author": "bermouth",
+ "reviewer": "",
+ "published": "2026-08-10",
+ "updated": "2026-08-10",
+ "publishedAt": "2026-08-10T07:13:53+00:00",
+ "updatedAt": "2026-08-10T07:13:56+00:00",
+ "readingMinutes": 12,
+ "cover": "/assets/img/posts/uploads/2026/08/Hoan-Phi-HFM-Muc-Hoan-Cach-Tinh-Va-Thoi-Gian-Nhan-Chuan-Xac-Nhat-768x432.webp",
+ "coverAlt": "Hoàn Phí HFM: Mức Hoàn, Cách Tính Và Thời Gian Nhận Chuẩn Xác Nhất",
+ "coverCard": "/assets/img/posts/uploads/2026/08/Hoan-Phi-HFM-Muc-Hoan-Cach-Tinh-Va-Thoi-Gian-Nhan-Chuan-Xac-Nhat-300x169.webp",
+ "summaryLabel": "Tóm tắt",
+ "summary": "Khi giao dịch thường xuyên tại HFM, chi phí từ spread hoặc commission có thể chiếm một phần đáng kể trong tổng chi phí giao dịch. Hoàn phí HFM giúp trader nhận lại một phần chi phí này dựa trên khối lượng giao dịch đủ điều kiện, từ đó tối ưu chi phí mà không làm thay đổi cách vào lệnh thông thường.",
+ "toc": [
+  {
+   "id": "hoan_phi_hfm_la_gi",
+   "text": "Hoàn phí HFM là gì?",
+   "level": 2
+  },
+  {
+   "id": "tien_hoan_phi_giao_dich_hfm_den_tu_dau",
+   "text": "Tiền hoàn phí giao dịch HFM đến từ đâu?",
+   "level": 3
+  },
+  {
+   "id": "rebate_hfm_co_phu_thuoc_vao_lai_hoac_lo_khong",
+   "text": "Rebate HFM có phụ thuộc vào lãi hoặc lỗ không?",
+   "level": 3
+  },
+  {
+   "id": "muc_hoan_phi_hfm_duoc_tinh_nhu_the_nao",
+   "text": "Mức hoàn phí HFM được tính như thế nào?",
+   "level": 2
+  },
+  {
+   "id": "nhung_yeu_to_anh_huong_den_muc_hoan_phi",
+   "text": "Những yếu tố ảnh hưởng đến mức hoàn phí",
+   "level": 3
+  },
+  {
+   "id": "muc_hoan_theo_loai_tai_khoan_va_san_pham_giao_dich",
+   "text": "Mức hoàn theo loại tài khoản và sản phẩm giao dịch",
+   "level": 3
+  },
+  {
+   "id": "cach_tinh_tien_hoan_phi_hfm_chi_tiet",
+   "text": "Cách tính tiền hoàn phí HFM chi tiết",
+   "level": 2
+  },
+  {
+   "id": "cong_thuc_tinh_hoan_phi_theo_lot",
+   "text": "Công thức tính hoàn phí theo lot",
+   "level": 3
+  },
+  {
+   "id": "vi_du_tinh_hoan_phi_hfm_thuc_te",
+   "text": "Ví dụ tính hoàn phí HFM thực tế",
+   "level": 3
+  },
+  {
+   "id": "khi_nao_nhan_duoc_hoan_phi_hfm",
+   "text": "Khi nào nhận được hoàn phí HFM?",
+   "level": 2
+  },
+  {
+   "id": "thoi_gian_ghi_nhan_giao_dich_va_doi_soat",
+   "text": "Thời gian ghi nhận giao dịch và đối soát",
+   "level": 3
+  },
+  {
+   "id": "hinh_thuc_nhan_tien_hoan_hfm",
+   "text": "Hình thức nhận tiền hoàn HFM",
+   "level": 3
+  },
+  {
+   "id": "nhan_hoan_phi_hfm_co_anh_huong_den_giao_dich_khong",
+   "text": "Nhận hoàn phí HFM có ảnh hưởng đến giao dịch không?",
+   "level": 2
+  },
+  {
+   "id": "spread_commission_va_dieu_kien_giao_dich_co_thay_doi_khong",
+   "text": "Spread, commission và điều kiện giao dịch có thay đổi không?",
+   "level": 3
+  },
+  {
+   "id": "hoan_tien_hfm_co_anh_huong_den_viec_rut_tien_khong",
+   "text": "Hoàn tiền HFM có ảnh hưởng đến việc rút tiền không?",
+   "level": 3
+  },
+  {
+   "id": "cach_nhan_hoan_phi_hfm_qua_backcomio",
+   "text": "Cách nhận hoàn phí HFM qua BackComTrader",
+   "level": 2
+  },
+  {
+   "id": "dang_ky_hoac_lien_ket_tai_khoan_hfm",
+   "text": "Đăng ký hoặc liên kết tài khoản HFM",
+   "level": 3
+  },
+  {
+   "id": "giao_dich_kiem_tra_va_nhan_tien_hoan",
+   "text": "Giao dịch, kiểm tra và nhận tiền hoàn",
+   "level": 3
+  },
+  {
+   "id": "tong_ket",
+   "text": "Tổng kết",
+   "level": 2
+  },
+  {
+   "id": "cau_hoi_thuong_gap_ve_hoan_phi_hfm_faq",
+   "text": "Câu hỏi thường gặp về hoàn phí HFM (FAQ)",
+   "level": 2
+  },
+  {
+   "id": "hoan_phi_hfm_duoc_bao_nhieu_tren_moi_lot",
+   "text": "Hoàn phí HFM được bao nhiêu trên mỗi lot?",
+   "level": 3
+  },
+  {
+   "id": "tai_khoan_hfm_cu_co_nhan_rebate_duoc_khong",
+   "text": "Tài khoản HFM cũ có nhận rebate được không?",
+   "level": 3
+  },
+  {
+   "id": "bao_lau_thi_tien_hoan_duoc_cap_nhat",
+   "text": "Bao lâu thì tiền hoàn được cập nhật?",
+   "level": 3
+  },
+  {
+   "id": "giao_dich_thua_lo_co_duoc_hoan_phi_hfm_khong",
+   "text": "Giao dịch thua lỗ có được hoàn phí HFM không?",
+   "level": 3
+  }
+ ],
+ "html": "<p>Trong bài viết này, <strong>BackComTrader</strong> sẽ giúp bạn làm rõ:</p>\n<ul><li><strong>Mức hoàn phí HFM</strong> được xác định như thế nào.</li><li>Cách tính <strong>hoàn phí giao dịch HFM</strong> theo khối lượng giao dịch.</li><li>Điều kiện để giao dịch được ghi nhận <strong>rebate HFM</strong>.</li><li>Thời gian đối soát và nhận <strong>hoàn tiền HFM</strong>.</li><li>Cách kiểm tra và nhận hoàn phí qua BackComTrader.</li></ul>\n<p>Trước tiên, cần hiểu rõ <strong>hoàn phí HFM là gì và nguồn tiền hoàn đến từ đâu</strong>.</p>\n<h2 id=\"hoan_phi_hfm_la_gi\">Hoàn Phí HFM Là Gì?</h2>\n<p><strong>Hoàn phí HFM</strong> là hình thức trader được nhận lại một phần chi phí giao dịch phát sinh khi giao dịch tại HFM. Khoản hoàn thường được tính dựa trên <strong>khối lượng giao dịch đủ điều kiện</strong>, loại tài khoản, sản phẩm và chính sách của đối tác.</p>\n<p>Nhờ đó, trader có thể giảm chi phí giao dịch thực tế, đặc biệt với những tài khoản có tần suất giao dịch hoặc khối lượng lớn.</p>\n<h3 id=\"tien_hoan_phi_giao_dich_hfm_den_tu_dau\">Tiền Hoàn Phí Giao Dịch HFM Đến Từ Đâu?</h3>\n<p>Tiền <strong>hoàn phí giao dịch HFM</strong> không phải là bonus cộng thêm trực tiếp từ số dư của trader. Khoản tiền này đến từ <strong>hoa hồng đối tác/IB</strong> mà HFM chi trả khi khách hàng phát sinh giao dịch hợp lệ.</p>\n<figure><img width=\"1024\" height=\"576\" src=\"/assets/img/posts/uploads/2026/08/quy-trinh-hoan-phi-hfm-1024x576.webp\" alt=\"Quy trình hoàn phí HFM có thể mô tả được diễn ra qua 4 giai đoạn\" loading=\"lazy\" decoding=\"async\"><figcaption>Quy Trình Hoàn Phí HFM Cơ Bản</figcaption></figure>\n<p>Vì vậy, mức hoàn thực tế có thể khác nhau tùy theo loại tài khoản, sản phẩm giao dịch và chính sách hoàn phí của từng đối tác.</p>\n<h3 id=\"rebate_hfm_co_phu_thuoc_vao_lai_hoac_lo_khong\">Rebate HFM Có Phụ Thuộc Vào Lãi Hoặc Lỗ Không?</h3>\n<p>Thông thường, <strong><a href=\"/vi/broker/hfm\">r</a><a href=\"https://register.hfreg-vn.com/sv/vn/new-live-account/?refid=30513100\" target=\"_blank\" rel=\"noopener\">ebate HFM</a> được tính dựa trên giao dịch đủ điều kiện chứ không dựa trên kết quả lời hay lỗ</strong>.</p>\n<p>Ví dụ:</p>\n<ul><li>Giao dịch có lợi nhuận: vẫn có thể được tính hoàn phí.</li></ul>\n<ul><li>Giao dịch thua lỗ: vẫn có thể được ghi nhận rebate.</li></ul>\n<ul><li>Giao dịch không đáp ứng điều kiện của HFM hoặc đối tác: có thể không được tính.</li></ul>\n<p>Do đó, hoàn phí không làm thay đổi kết quả giao dịch mà chủ yếu giúp trader <strong>giảm một phần chi phí phát sinh trong quá trình giao dịch</strong>.</p>\n<h2 id=\"muc_hoan_phi_hfm_duoc_tinh_nhu_the_nao\">Mức Hoàn Phí HFM Được Tính Như Thế Nào?</h2>\n<p><strong>Mức hoàn phí HFM</strong> không cố định cho mọi giao dịch mà phụ thuộc vào tài khoản, sản phẩm và cơ chế hoa hồng áp dụng. Thông thường, trader có khối lượng giao dịch càng lớn thì tổng số tiền hoàn nhận được càng cao.</p>\n<p>Có thể hiểu theo công thức tổng quát:</p>\n<p><strong>Tiền hoàn = Khối lượng giao dịch đủ điều kiện × Mức hoàn áp dụng</strong></p>\n<p>Ví dụ, nếu một sản phẩm được áp dụng mức hoàn theo USD/lot thì số tiền rebate sẽ tăng tương ứng với tổng số lot giao dịch hợp lệ.</p>\n<h3 id=\"nhung_yeu_to_anh_huong_den_muc_hoan_phi\">Những Yếu Tố Ảnh Hưởng Đến Mức Hoàn Phí</h3>\n<p>Mức <strong>hoàn phí HFM</strong> thực tế thường phụ thuộc vào một số yếu tố chính</p>\n<figure><img width=\"1024\" height=\"576\" src=\"/assets/img/posts/uploads/2026/08/nhung-yeu-to-anh-huong-den-hoan-phi-hfm-1024x576.webp\" alt=\"Những yếu tố ảnh hưởng đến mức hoàn phí hfm mà bạn cần biết\" loading=\"lazy\" decoding=\"async\"><figcaption>Những Yếu Tố Ảnh Hưởng Đến Mức Hoàn Phí</figcaption></figure>\n<p>Vì vậy, không nên chỉ nhìn vào một con số rebate chung mà cần đối chiếu đúng <strong>tài khoản và sản phẩm đang giao dịch</strong>.</p>\n<h3 id=\"muc_hoan_theo_loai_tai_khoan_va_san_pham_giao_dich\">Mức Hoàn Theo Loại Tài Khoản Và Sản Phẩm Giao Dịch</h3>\n<p>HFM cung cấp nhiều loại tài khoản và nhóm sản phẩm khác nhau, vì vậy mức <strong>rebate HFM</strong> có thể được tính riêng cho từng trường hợp.</p>\n<p>Thông thường:</p>\n<ul><li><strong>Forex:</strong> mức hoàn có thể thay đổi theo từng cặp tiền và loại tài khoản.</li></ul>\n<ul><li><strong>Vàng/XAUUSD:</strong> thường được trader quan tâm nhiều do khối lượng và chi phí giao dịch lớn.</li></ul>\n<ul><li><strong>Chỉ số, năng lượng và CFD khác:</strong> có thể áp dụng cơ chế hoàn riêng.</li></ul>\n<ul><li><strong>Tài khoản có commission:</strong> cách tính có thể khác với tài khoản chủ yếu thu phí qua spread.</li></ul>\n<p>Khi nhận hoàn phí qua BackComTrader, trader nên kiểm tra bảng mức hoàn đang áp dụng cho đúng <strong>loại tài khoản + sản phẩm</strong> để ước tính số tiền nhận được chính xác hơn.</p>\n<p>Ở phần tiếp theo, chúng ta sẽ đi vào <strong>cách tính tiền hoàn phí HFM theo lot</strong> và ví dụ cụ thể để dễ hình dung hơn.</p>\n<h2 id=\"cach_tinh_tien_hoan_phi_hfm_chi_tiet\">Cách Tính Tiền Hoàn Phí HFM Chi Tiết</h2>\n<p>Cách tính <strong>hoàn phí HFM</strong> khá đơn giản nếu mức rebate được quy đổi theo USD/lot. Trader chỉ cần xác định đúng <strong>khối lượng giao dịch hợp lệ</strong> và <strong>mức hoàn áp dụng</strong> cho sản phẩm đang giao dịch.</p>\n<h3 id=\"cong_thuc_tinh_hoan_phi_theo_lot\">Công Thức Tính Hoàn Phí Theo Lot</h3>\n<p>Công thức cơ bản:</p>\n<p class=\"backcom-note-block\"><strong>Tiền hoàn phí = Số lot giao dịch hợp lệ × Mức hoàn trên mỗi lot</strong></p>\n<p>Trong đó:</p>\n<ul><li><strong>Số lot giao dịch hợp lệ:</strong> tổng khối lượng các lệnh được HFM và đối tác ghi nhận.</li><li><strong>Mức hoàn/lot:</strong> số tiền trader được hoàn cho mỗi lot, tùy loại tài khoản và sản phẩm.</li><li><strong>Tổng tiền hoàn:</strong> số tiền rebate trader nhận được sau khi đối soát.</li></ul>\n<p>Ví dụ, nếu mức hoàn áp dụng là <strong>X USD/lot</strong> và trader giao dịch tổng cộng <strong>10 lot hợp lệ</strong>:</p>\n<p><strong>Tiền hoàn = X × 10 = X0 USD</strong></p>\n<p>Nếu trong ngày có nhiều lệnh, có thể cộng tổng khối lượng trước khi tính:</p>\n<p><strong>Tổng lot = Lot lệnh 1 + Lot lệnh 2 + Lot lệnh 3 + &#8230;</strong></p>\n<p>Sau đó áp dụng mức hoàn tương ứng để tính tổng <strong>hoàn tiền HFM</strong>.</p>\n<h3 id=\"vi_du_tinh_hoan_phi_hfm_thuc_te\">Ví Dụ Tính Hoàn Phí HFM Thực Tế</h3>\n<p>Giả sử sản phẩm XAUUSD trên HFM tại BackComTrader đang áp dụng mức hoàn <strong>12 USD/lot</strong> và trader có các giao dịch:</p>\n<ul><li>Lệnh 1: <strong>1 lot</strong></li><li>Lệnh 2: <strong>0,5 lot</strong></li><li>Lệnh 3: <strong>2 lot</strong></li><li>Lệnh 4: <strong>1,5 lot</strong></li></ul>\n<p>Tổng khối lượng:</p>\n<p><strong>1 + 0,5 + 2 + 1,5 = 5 lot</strong></p>\n<p>Số tiền hoàn:</p>\n<p><strong>5 lot × 12 USD = 60 USD</strong></p>\n<p>Như vậy, trader sẽ được ghi nhận <strong>25 USD hoàn phí</strong> nếu toàn bộ 5 lot đều đáp ứng điều kiện của chương trình.</p>\n<p>Với khối lượng giao dịch lớn hơn, cách tính vẫn tương tự. Ví dụ:</p>\n<ul><li><strong>10 lot × 12 USD = 120 USD</strong></li><li><strong>50 lot × 12 USD = 600 USD</strong></li><li><strong>100 lot × 12 USD = 1200 USD</strong></li></ul>\n<p>Lưu ý, các con số trên chỉ dùng để minh họa cách tính. <strong>Mức hoàn phí HFM thực tế có thể khác nhau</strong> tùy tài khoản, sản phẩm và chính sách rebate đang được áp dụng tại thời điểm giao dịch. (Chi tiết tham khảo <a href=\"/vi/broker/hfm\">tại đây</a>)</p>\n<p>Do đó, để tính chính xác, trader nên kiểm tra đúng <strong>mức hoàn/lot</strong> trước khi nhân với tổng khối lượng giao dịch hợp lệ.</p>\n<h2 id=\"khi_nao_nhan_duoc_hoan_phi_hfm\">Khi Nào Nhận Được Hoàn Phí HFM?</h2>\n<p>Thời gian nhận <strong>hoàn phí HFM</strong> phụ thuộc vào quá trình HFM ghi nhận giao dịch, đối soát hoa hồng với đối tác và lịch thanh toán của đơn vị hoàn phí. Vì vậy, tiền rebate thường <strong>không được cộng ngay sau khi đóng lệnh</strong>.</p>\n<h3 id=\"thoi_gian_ghi_nhan_giao_dich_va_doi_soat\">Thời Gian Ghi Nhận Giao Dịch Và Đối Soát</h3>\n<p>Sau khi giao dịch hoàn tất, hệ thống cần một khoảng thời gian để xác nhận khối lượng và hoa hồng phát sinh.</p>\n<figure><img width=\"1024\" height=\"576\" src=\"/assets/img/posts/uploads/2026/08/yeu-to-anh-huong-den-thoi-gian-nhan-hoan-phi-hfm-1024x576.webp\" alt=\"Yếu tố ảnh hưởng đến thời gian cập nhật hoàn phí hfm\" loading=\"lazy\" decoding=\"async\"><figcaption>Những yếu tố ảnh hưởng đến thời gian cập nhật hoàn phí HFM</figcaption></figure>\n<p>Do đó, trader nên đối chiếu lịch sử giao dịch với lịch sử <strong>hoàn phí HFM</strong> thay vì chỉ kiểm tra ngay sau khi đóng lệnh.</p>\n<h3 id=\"hinh_thuc_nhan_tien_hoan_hfm\">Hình Thức Nhận Tiền Hoàn HFM</h3>\n<p>Khi tiền hoàn được ghi nhận, trader có thể nhận rebate theo cơ chế của đối tác đang sử dụng.</p>\n<p>Nếu nhận hoàn phí qua <strong>BackComTrader</strong>, quy trình thường là:</p>\n<ul><li>Giao dịch HFM được hệ thống ghi nhận.</li><li>Tiền hoàn được cập nhật sau khi hoàn tất đối soát. (Theo ngày)</li><li>HFM cộng tiền hoàn hằng ngày vào tài khoản giao dịch của trader qua Auto Rebate</li><li>Trader có thể kiểm tra lịch sử hoàn phí trên hệ thống BackComTrader.</li></ul>\n<p>Thời gian nhận thực tế có thể thay đổi theo từng kỳ đối soát. Vì vậy, nếu tiền <strong>hoàn phí giao dịch HFM</strong> chưa xuất hiện ngay, trader nên kiểm tra trạng thái liên kết tài khoản và chờ hoàn tất quá trình đối soát trước khi xác định giao dịch bị thiếu rebate.</p>\n<h2 id=\"nhan_hoan_phi_hfm_co_anh_huong_den_giao_dich_khong\">Nhận Hoàn Phí HFM Có Ảnh Hưởng Đến Giao Dịch Không?</h2>\n<p>Việc nhận rebate <strong>không làm thay đổi cách trader phân tích, đặt lệnh hay quản lý giao dịch</strong>.</p>\n<p>Trader vẫn giao dịch trực tiếp trên nền tảng HFM như bình thườn</p>\n<h3 id=\"spread_commission_va_dieu_kien_giao_dich_co_thay_doi_khong\">Spread, Commission Và Điều Kiện Giao Dịch Có Thay Đổi Không?</h3>\n<p>Khi tài khoản được liên kết đúng với chương trình hoàn phí, trader vẫn giao dịch theo <strong>điều kiện của loại tài khoản HFM đang sử dụng</strong>. Riêng link Markup 1 của BackComTrader có spread rộng hơn spread thường, đổi lại mức hoàn mỗi lot cao hơn; link No Markup giữ spread thường của HFM.</p>\n<p>Thông thường, việc nhận rebate không đồng nghĩa với việc:</p>\n<ul><li>Đổi spread của tài khoản mở qua link No Markup.</li><li>Thay đổi commission của tài khoản.</li><li>Can thiệp vào giá vào hoặc giá đóng lệnh.</li><li>Thay đổi tốc độ hay cách thức trader đặt lệnh.</li></ul>\n<p>Khoản <strong>hoàn phí giao dịch HFM</strong> được xử lý riêng dựa trên hoa hồng đối tác và khối lượng giao dịch hợp lệ. Do đó, trader nên so sánh đúng loại tài khoản và điều kiện giao dịch thay vì chỉ nhìn vào mức rebate được quảng bá.</p>\n<h3 id=\"hoan_tien_hfm_co_anh_huong_den_viec_rut_tien_khong\">Hoàn Tiền HFM Có Ảnh Hưởng Đến Việc Rút Tiền Không?</h3>\n<p><strong>Hoàn tiền HFM</strong> và số dư trong tài khoản giao dịch là hai phần cần được phân biệt rõ. Với BackComTrader, HFM cộng tiền hoàn vào tài khoản giao dịch qua Auto Rebate sau khi hoàn tất đối soát.</p>\n<p>Do đó, việc nhận rebate về bản chất không làm thay đổi quy trình rút tiền từ tài khoản giao dịch HFM. Trader chỉ cần đối chiếu <strong>các khoản hoàn phí trong lịch sử tài khoản HFM</strong> với lịch sử giao dịch để dễ đối soát.</p>\n<h2 id=\"cach_nhan_hoan_phi_hfm_qua_backcomio\">Cách Nhận Hoàn Phí HFM Qua BackComTrader</h2>\n<p>Để nhận <strong>hoàn phí HFM qua BackComTrader</strong>, tài khoản HFM cần được ghi nhận dưới đúng mã đối tác của BackComTrader. Sau đó, trader chỉ cần giao dịch bình thường; hệ thống sẽ ghi nhận khối lượng đủ điều kiện và tính tiền hoàn tương ứng.</p>\n<h3 id=\"dang_ky_hoac_lien_ket_tai_khoan_hfm\">Đăng Ký Hoặc Liên Kết Tài Khoản HFM</h3>\n<p>Tùy trường hợp, trader có thể bắt đầu theo một trong hai cách</p>\n<p>Nếu trader chưa có tài khoản tại HFM, bạn có thể đăng ký bằng thông tin trong hộp dưới đây để được nhận hoàn phí HFM khi giao dịch</p>\n<aside data-block=\"broker-cta\" data-broker=\"HFM\" data-code=\"30513100\" data-copy-url=\"/vi/broker/hfm\"><img src=\"/assets/img/posts/uploads/2025/05/hfm.webp\" alt=\"HFM\" width=\"72\" height=\"72\" loading=\"lazy\" decoding=\"async\"><p>Đăng ký tài khoản <b>HFM</b> để hưởng <b>BONUS</b> dành cho người mới và nhận lại <b>100% hoa hồng IB</b> qua BackComTrader ngay hôm nay!</p>\n<p data-role=\"code\">Mã: <code>30513100</code></p>\n<div data-role=\"timer\" aria-label=\"Thời gian còn lại của ưu đãi hôm nay\"></div>\n<a href=\"/vi/broker/hfm\" target=\"_blank\" rel=\"nofollow noopener sponsored\" data-role=\"button\">Đăng Ký Tài Khoản HFM</a></aside>\n<p>Nếu trader đã có tài khoản tại HFM, bạn hãy làm theo 03 bước ở hướng dẫn sau đây</p>\n<ol><li>Vào ứng dụng HFM, sau đó vào tiếp mục &#8220;<strong>Set Partner &amp; Campaign ID</strong>&#8220;</li><li>Nhập mã đối tác: <strong>30513100 </strong>vào trong ô trống</li><li>Nhấn dấu ✅ để gửi và chờ xác nhận thành công từ HFM</li></ol>\n<p><strong>Lưu ý:</strong> Sau khi chuyển đối tác thành công, trader cần tạo tài khoản giao dịch mới <em>(MT5/MT4)</em> để thuộc đúng đối tác là BackComTrader và bắt đầu được tính hoàn phí.</p>\n<p>Bạn có thể xem hướng dẫn chi tiết về cách thêm/chuyển mã HFM tại video sau đây</p>\n<figure data-block=\"video\"><iframe title=\"Backcom HFM | Hướng Dẫn Thêm/Chuyển Đối Tác (IB) Tại HFM Để Nhận Backcom 100% Hằng Ngày | Backcom.io\" width=\"800\" height=\"450\" src=\"https://www.youtube-nocookie.com/embed/Rcs6SMcRYMk?feature=oembed\" allow=\"accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share\" referrerpolicy=\"strict-origin-when-cross-origin\" allowfullscreen loading=\"lazy\"></iframe></figure>\n<h3 id=\"giao_dich_kiem_tra_va_nhan_tien_hoan\">Giao Dịch, Kiểm Tra Và Nhận Tiền Hoàn</h3>\n<p>Sau khi liên kết thành công, trader <strong>không cần thay đổi cách giao dịch</strong>:</p>\n<ul><li>Giao dịch bình thường trên tài khoản HFM.</li><li>Hệ thống ghi nhận khối lượng đủ điều kiện.</li><li>BackComTrader tính mức hoàn theo từng sản phẩm và loại tài khoản.</li><li>Tiền <strong>rebate HFM</strong> được đối soát và cập nhật tự động.</li></ul>\n<p>Chương trình hoàn phí HFM tại BackComTrader có <strong>chu kỳ thanh toán hằng ngày</strong>: HFM cộng tiền hoàn vào tài khoản giao dịch qua Auto Rebate, với mức hoàn thay đổi theo symbol và loại tài khoản.</p>\n<p>Trader nên kiểm tra định kỳ <strong>lịch sử giao dịch và số tiền hoàn</strong> để đảm bảo khối lượng được ghi nhận chính xác. Nếu phát hiện thiếu giao dịch hoặc tiền hoàn chưa cập nhật sau kỳ đối soát, có thể <a href=\"/vi/contact-us\">liên hệ bộ phận hỗ trợ</a> BackComTrader để kiểm tra liên kết tài khoản.</p>\n<p>Như vậy, sau khi thiết lập đúng tài khoản, quá trình nhận <strong>hoàn phí giao dịch HFM</strong> gần như tự động: <strong>giao dịch → ghi nhận khối lượng → đối soát → nhận tiền hoàn</strong>.</p>\n<h2 id=\"tong_ket\">Tổng Kết</h2>\n<p><strong>Hoàn phí HFM</strong> là cách giúp trader nhận lại một phần chi phí giao dịch dựa trên khối lượng đủ điều kiện. Số tiền nhận được phụ thuộc vào <strong>loại tài khoản, sản phẩm giao dịch, số lot và mức rebate áp dụng</strong>.</p>\n<p>Nếu nhận <strong>hoàn phí giao dịch HFM qua BackComTrader</strong>, sau khi tài khoản được liên kết đúng, trader có thể giao dịch bình thường và hệ thống sẽ tự động ghi nhận, đối soát và cập nhật tiền hoàn theo chính sách hiện hành.</p>\n<p>Quan trọng nhất, hãy kiểm tra kỹ điều kiện và mức <strong>rebate HFM</strong> trước khi giao dịch để ước tính chính xác số tiền hoàn có thể nhận được.</p>\n<h2 id=\"cau_hoi_thuong_gap_ve_hoan_phi_hfm_faq\">Câu Hỏi Thường Gặp Về Hoàn Phí HFM (FAQ)</h2>\n<div data-block=\"faq\"><details open><summary><h3 id=\"hoan_phi_hfm_duoc_bao_nhieu_tren_moi_lot\">Hoàn Phí HFM Được Bao Nhiêu Trên Mỗi Lot?</h3>\n</summary><div data-role=\"answer\"><p>Mức <strong>hoàn phí HFM</strong> không cố định cho mọi giao dịch mà phụ thuộc vào <strong>loại tài khoản, sản phẩm và mức rebate đang áp dụng</strong>. Trader nên kiểm tra đúng mức hoàn của từng symbol trước khi tính tiền theo lot.</p>\n</div>\n</details>\n<details><summary><h3 id=\"tai_khoan_hfm_cu_co_nhan_rebate_duoc_khong\">Tài Khoản HFM Cũ Có Nhận Rebate Được Không?</h3>\n</summary><div data-role=\"answer\"><p>Có thể, nếu tài khoản đủ điều kiện <strong>liên kết hoặc chuyển sang đúng đối tác</strong>. Sau khi liên kết thành công, trader cần sử dụng tài khoản giao dịch thuộc đúng đối tác để các lệnh mới được ghi nhận <strong>rebate HFM</strong>.</p>\n</div>\n</details>\n<details><summary><h3 id=\"bao_lau_thi_tien_hoan_duoc_cap_nhat\">Bao Lâu Thì Tiền Hoàn Được Cập Nhật?</h3>\n</summary><div data-role=\"answer\"><p>Thời gian cập nhật phụ thuộc vào quá trình <strong>ghi nhận giao dịch và đối soát hoa hồng</strong>. Với chương trình HFM tại BackComTrader, HFM cộng tiền hoàn hằng ngày vào tài khoản giao dịch qua Auto Rebate, nên tiền có thể không xuất hiện ngay sau khi đóng lệnh.</p>\n</div>\n</details>\n<details><summary><h3 id=\"giao_dich_thua_lo_co_duoc_hoan_phi_hfm_khong\">Giao Dịch Thua Lỗ Có Được Hoàn Phí HFM Không?</h3>\n</summary><div data-role=\"answer\"><p>Thông thường <strong>có</strong>, miễn là giao dịch đáp ứng đầy đủ điều kiện ghi nhận. <strong>Hoàn phí giao dịch HFM</strong> được tính dựa trên khối lượng hợp lệ chứ không phụ thuộc trực tiếp vào việc lệnh đó có lời hay thua lỗ.</p>\n</div>\n</details>\n</div>\n<aside data-block=\"top-brokers\" aria-label=\"Top sàn Forex uy tín 2026\"><p data-role=\"badge\">★ Đề xuất</p>\n<p data-role=\"title\">Top sàn Forex uy tín 2026</p>\n<ul><li><a href=\"https://go.backcom.io/exness\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/01/exness.webp\" alt=\"Exness\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Exness</strong><span data-role=\"rating\">4.9</span><span data-role=\"label\">100% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://go.backcom.io/xm\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/12/xm.webp\" alt=\"XM\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>XM</strong><span data-role=\"rating\">4.8</span><span data-role=\"label\">90% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://go.backcom.io/hfm\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/05/hfm.webp\" alt=\"HFM\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>HFM</strong><span data-role=\"rating\">4.7</span><span data-role=\"label\">100% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://go.backcom.io/vantage\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/03/idQAXq_VIl_logos.webp\" alt=\"Vantage\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Vantage</strong><span data-role=\"rating\">4.6</span><span data-role=\"label\">100% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://ic.com/?camp=95095\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/08/ICMarkets.webp\" alt=\"IC Markets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>IC Markets</strong><span data-role=\"rating\">4.6</span><span data-role=\"label\">Hoàn phí $4 / lot</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://vtm.pro/la5-com/vi/0kpZyuRX\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/04/vtmarkets.webp\" alt=\"VTMarkets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>VTMarkets</strong><span data-role=\"rating\">4.5</span><span data-role=\"label\">100% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://go.backcom.io/ecmarkets\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/04/ec-markets.webp\" alt=\"ECMarkets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>ECMarkets</strong><span data-role=\"rating\">4.4</span><span data-role=\"label\">100% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://ultgo.com/la-com/ENGLISH/BX0KiiF3\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/12/ultima.webp\" alt=\"Ultima\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Ultima</strong><span data-role=\"rating\">4.4</span><span data-role=\"label\">100% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li></ul>\n</aside>",
+ "faq": [
+  {
+   "q": "Hoàn phí HFM được bao nhiêu trên mỗi lot?",
+   "a": "Mức hoàn phí HFM không cố định cho mọi giao dịch mà phụ thuộc vào loại tài khoản, sản phẩm và mức rebate đang áp dụng. Trader nên kiểm tra đúng mức hoàn của từng symbol trước khi tính tiền theo lot."
+  },
+  {
+   "q": "Tài khoản HFM cũ có nhận rebate được không?",
+   "a": "Có thể, nếu tài khoản đủ điều kiện liên kết hoặc chuyển sang đúng đối tác. Sau khi liên kết thành công, trader cần sử dụng tài khoản giao dịch thuộc đúng đối tác để các lệnh mới được ghi nhận rebate HFM."
+  },
+  {
+   "q": "Bao lâu thì tiền hoàn được cập nhật?",
+   "a": "Thời gian cập nhật phụ thuộc vào quá trình ghi nhận giao dịch và đối soát hoa hồng. Với chương trình HFM tại BackComTrader, HFM cộng tiền hoàn hằng ngày vào tài khoản giao dịch qua Auto Rebate, nên tiền có thể không xuất hiện ngay sau khi đóng lệnh."
+  },
+  {
+   "q": "Giao dịch thua lỗ có được hoàn phí HFM không?",
+   "a": "Thông thường có, miễn là giao dịch đáp ứng đầy đủ điều kiện ghi nhận. Hoàn phí giao dịch HFM được tính dựa trên khối lượng hợp lệ chứ không phụ thuộc trực tiếp vào việc lệnh đó có lời hay thua lỗ."
+  }
+ ],
+ "related": [
+  "vao-cac-san-bang-1-1-1-1",
+  "the5ers-review",
+  "quan-ly-rui-ro-trade-quy"
+ ],
+ "alternates": {
+  "vi": "/vi/hoan-phi-hfm-cach-tinh-chuan-xac-nhat",
+  "en": "/en/hfm-rebate-rates-calculation-payout-time"
+ },
+ "blocks": [
+  "broker-cta",
+  "faq",
+  "top-brokers",
+  "video"
+ ],
+ "source": "https://backcom.io/vi/hoan-phi-hfm-cach-tinh-chuan-xac-nhat",
+ "listReadingMinutes": 12,
+ "images": [
+  "/assets/img/posts/uploads/2026/08/quy-trinh-hoan-phi-hfm-1024x576.webp",
+  "/assets/img/posts/uploads/2026/08/nhung-yeu-to-anh-huong-den-hoan-phi-hfm-1024x576.webp",
+  "/assets/img/posts/uploads/2026/08/yeu-to-anh-huong-den-thoi-gian-nhan-hoan-phi-hfm-1024x576.webp",
+  "/assets/img/posts/uploads/2025/05/hfm.webp",
+  "/assets/img/posts/uploads/2026/01/exness.webp",
+  "/assets/img/posts/uploads/2025/12/xm.webp",
+  "/assets/img/posts/uploads/2026/03/idQAXq_VIl_logos.webp",
+  "/assets/img/posts/uploads/2026/08/ICMarkets.webp",
+  "/assets/img/posts/uploads/2026/04/vtmarkets.webp",
+  "/assets/img/posts/uploads/2026/04/ec-markets.webp",
+  "/assets/img/posts/uploads/2025/12/ultima.webp"
+ ],
+ "rating": {
+  "score": 4.7,
+  "count": 3
+ }
+}

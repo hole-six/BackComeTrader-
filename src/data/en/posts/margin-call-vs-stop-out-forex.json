@@ -1,0 +1,165 @@
+{
+ "slug": "margin-call-vs-stop-out-forex",
+ "lang": "en",
+ "url": "/en/margin-call-vs-stop-out-forex",
+ "title": "Margin Call Vs Stop Out: What They Mean And How To Avoid Both",
+ "seoTitle": "Margin Call Vs Stop Out: What Is The Difference?",
+ "description": "Margin call vs stop out explained: margin level formula, a worked pip example, how to read broker levels and 6 ways to avoid both.",
+ "excerpt": "How a margin call differs from a stop out on the margin level gauge, a worked example counting…",
+ "category": "risk-psychology",
+ "categoryName": "Risk & Psychology",
+ "categories": [
+  "risk-psychology",
+  "forex"
+ ],
+ "tags": [
+  "Forex"
+ ],
+ "author": "backcom",
+ "reviewer": "jack",
+ "published": "2026-11-09",
+ "updated": "2026-11-13",
+ "publishedAt": "2026-11-09T00:00:00+00:00",
+ "updatedAt": "2026-11-13T02:32:57+00:00",
+ "readingMinutes": 13,
+ "cover": "/assets/img/posts/media/2026/11/margin-call-vs-stop-out-thumbnail.webp",
+ "coverAlt": "Margin call vs stop out: glass margin level gauge with the needle entering the red danger zone",
+ "coverCard": "/assets/img/posts/media/2026/11/margin-call-vs-stop-out-thumbnail-card.webp",
+ "summaryLabel": "Summary",
+ "summary": "A margin call is a warning that the margin level has fallen below the broker's threshold, while stop out is the lower level at which the broker closes positions automatically, usually the biggest loser first. Each broker sets its own levels and the gap can be only a dozen pips, so act before any warning arrives.",
+ "toc": [
+  {
+   "id": "what_is_a_margin_call_the_warning_before_positions_are_closed",
+   "text": "What Is A Margin Call? The Warning Before Positions Are Closed",
+   "level": 2
+  },
+  {
+   "id": "what_is_stop_out_the_level_where_the_broker_closes_trades",
+   "text": "What Is Stop Out? The Level Where The Broker Closes Trades",
+   "level": 2
+  },
+  {
+   "id": "margin_level_forex_what_it_is_and_how_it_is_calculated",
+   "text": "Margin Level Forex: What It Is And How It Is Calculated",
+   "level": 2
+  },
+  {
+   "id": "what_margin_level_triggers_a_stop_out",
+   "text": "What Margin Level Triggers A Stop Out?",
+   "level": 2
+  },
+  {
+   "id": "margin_call_vs_stop_out_side-by-side_comparison",
+   "text": "Margin Call Vs Stop Out: Side-By-Side Comparison",
+   "level": 2
+  },
+  {
+   "id": "worked_example_pips_left_before_margin_call_and_stop_out",
+   "text": "Worked Example: Pips Left Before Margin Call And Stop Out",
+   "level": 2
+  },
+  {
+   "id": "margin_call_on_exness_and_xm_how_to_read_each_brokers_levels",
+   "text": "Margin Call On Exness And XM: How To Read Each Broker's Levels",
+   "level": 2
+  },
+  {
+   "id": "6_ways_to_avoid_margin_call_and_a_blown_account",
+   "text": "6 Ways To Avoid Margin Call And A Blown Account",
+   "level": 2
+  },
+  {
+   "id": "what_to_do_when_a_margin_call_arrives",
+   "text": "What To Do When A Margin Call Arrives",
+   "level": 2
+  },
+  {
+   "id": "frequently_asked_questions_faq_about_margin_call_and_stop_out",
+   "text": "Frequently Asked Questions (FAQ) About Margin Call And Stop Out",
+   "level": 2
+  },
+  {
+   "id": "is_a_margin_call_the_same_as_a_blown_account",
+   "text": "Is A Margin Call The Same As A Blown Account?",
+   "level": 3
+  },
+  {
+   "id": "what_stop_out_percentage_is_safe",
+   "text": "What Stop Out Percentage Is Safe?",
+   "level": 3
+  },
+  {
+   "id": "does_the_broker_warn_before_stop_out",
+   "text": "Does The Broker Warn Before Stop Out?",
+   "level": 3
+  },
+  {
+   "id": "does_high_leverage_make_a_margin_call_more_likely",
+   "text": "Does High Leverage Make A Margin Call More Likely?",
+   "level": 3
+  },
+  {
+   "id": "are_margin_call_and_stop_out_different_on_mt4_and_mt5",
+   "text": "Are Margin Call And Stop Out Different On MT4 And MT5?",
+   "level": 3
+  },
+  {
+   "id": "conclusion_know_both_levels_before_you_open_a_trade",
+   "text": "Conclusion: Know Both Levels Before You Open A Trade",
+   "level": 2
+  }
+ ],
+ "html": "<p>A trade is only slightly red, then a warning flashes on the terminal, and a few minutes later the positions are gone and the balance is close to zero. That sequence is what <strong>margin call vs stop out</strong> is really about: two alert levels sitting on the same gauge, the margin level.</p>\n<p>Many traders assume a margin call means the account is already blown, or that the broker will give hours of notice. In practice every broker sets its own levels, and the gap between the two can be only a dozen pips or so.</p>\n<p>In this article, BackComTrader will cover what traders look up most often:</p>\n<ul><li><strong>What is a margin call</strong>, and how it differs from stop out on the same margin level formula.</li><li><strong>What is the stop out level</strong>, and why no single number applies to every broker.</li><li>A worked example that counts the pips left before a warning or a forced close, by lot size.</li><li>How to read the levels on Exness and XM, plus 6 ways to <strong>avoid margin call</strong> trouble.</li></ul>\n<h2 id=\"what_is_a_margin_call_the_warning_before_positions_are_closed\">What Is A Margin Call? The Warning Before Positions Are Closed</h2>\n<figure><img src=\"/assets/img/posts/media/2026/11/what-is-a-margin-call-warning-before-positions-closed.webp\" alt=\"What is a margin call: a glowing warning bell, a signal while positions are still open\" width=\"1920\" height=\"1080\" loading=\"lazy\" decoding=\"async\"><figcaption>What Is A Margin Call? The Warning Before Positions Are Closed</figcaption></figure>\n<p><strong>A margin call</strong> is a warning from the broker that the account's margin level has fallen below a set threshold, which means the remaining equity is no longer a safe cushion for the open positions. No position is closed at this point, but the account has entered a danger zone.</p>\n<p>The key point is that a margin call is only a signal. Depending on the broker, it may appear as a terminal alert, an email or a message, and some brokers send nothing beyond a colour change on the account line. You should not wait for a notice before acting.</p>\n<p>According to the MQL5 account information reference, the margin call level is stored in the ACCOUNT_MARGIN_SO_CALL property and can be expressed in percent or in money. See the <a href=\"https://www.mql5.com/en/docs/constants/environment_state/accountinformation\">MQL5 AccountInfo documentation</a> for the exact wording.</p>\n<p>Keep three points in mind when you hear the term:</p>\n<ul><li>A margin call is a warning, not an order to close positions.</li><li>The threshold is set by the broker, not by MetaTrader.</li><li>After a margin call, if price keeps moving against you, the account reaches stop out.</li></ul>\n<p>If you are not sure how margin is built, read <a href=\"/en/how-to-calculate-margin-forex-xauusd\">how to calculate margin in forex</a> first, because every figure in this article starts from margin.</p>\n<h2 id=\"what_is_stop_out_the_level_where_the_broker_closes_trades\">What Is Stop Out? The Level Where The Broker Closes Trades</h2>\n<p><strong>Stop out</strong> is the margin level, lower than the margin call level, at which the broker automatically closes positions so that losses cannot exceed the margin held. Unlike a margin call, this is an action rather than a reminder.</p>\n<p>When the stop out level is hit, the system usually closes the most heavily losing position first, then rechecks the margin level. If it is still below the threshold, the next position is closed, until the margin level is back above the stop out level. This is how many MetaTrader platforms work, but the exact closing order still depends on each broker's setup.</p>\n<p>The stop out level is stored as ACCOUNT_MARGIN_SO_SO, and shares the percent-or-money mode with the margin call level, as the <a href=\"https://www.mql5.com/en/docs/constants/environment_state/accountinformation\">MQL5 documentation</a> explains.</p>\n<p><strong>Note:</strong> A stop out closes at the market price of that moment. When the market gaps or liquidity thins out around major news, the closing price can be worse than the calculated level. That is why you should never treat the stop out level as your own stop loss.</p>\n<h2 id=\"margin_level_forex_what_it_is_and_how_it_is_calculated\">Margin Level Forex: What It Is And How It Is Calculated</h2>\n<figure><img src=\"/assets/img/posts/media/2026/11/margin-level-forex-formula-equity-divided-by-margin.webp\" alt=\"Margin level forex formula: Equity divided by Margin, multiplied by 100\" width=\"1920\" height=\"1080\" loading=\"lazy\" decoding=\"async\"><figcaption>Margin Level Forex: What It Is And How It Is Calculated</figcaption></figure>\n<p><strong>Margin level in forex</strong> is the percentage ratio between equity and the margin currently held for open positions. Both the margin call and the stop out are compared against this number.</p>\n<blockquote><p><strong>Margin level (%) = Equity ÷ Margin used × 100</strong></p>\n</blockquote>\n<p>In the formula, equity is the balance plus floating profit or loss, and margin is the collateral held for open trades. MetaTrader calculates forex margin as lot volume times contract size divided by leverage, as shown in the <a href=\"https://www.metatrader5.com/en/terminal/help/trading_advanced/margin_forex\">MetaTrader 5 forex margin help page</a>.</p>\n<p>Three points help you read margin level correctly:</p>\n<ol><li><strong>Floating profit or loss changes equity every second.</strong> Margin level therefore moves with price and never stands still.</li><li><strong>Opening another trade raises margin.</strong> Margin level falls even before price moves against you.</li><li><strong>A high margin level is not automatically safe.</strong> An account at 800% can still drop fast if the lot size is too large for the balance.</li></ol>\n<p>Watch the Margin Level line on the Trade tab in MT5 instead of looking only at profit and loss. While price is running, that figure tells you how much cushion is left.</p>\n<h2 id=\"what_margin_level_triggers_a_stop_out\">What Margin Level Triggers A Stop Out?</h2>\n<p>There is no universal answer to <strong>what margin level triggers a stop out</strong>. The threshold depends on the broker, the account type and the legal entity you registered with, so 20%, 30%, 50% or 100% can each be right in one place and wrong in another.</p>\n<p>One clear reference point comes from European regulation. According to the <a href=\"https://www.esma.europa.eu/press-news/esma-news/esma-adopts-final-product-intervention-measures-cfds-and-binary-options\">ESMA announcement of 1 June 2018</a>, providers must close a retail client's CFDs once margin falls to 50% of the minimum required margin, and opening leverage is capped from 30:1 down to 2:1 depending on the product. This applies to retail clients within the European scope, not automatically to every entity of a broker.</p>\n<p>The table below shows three places where you can read your own thresholds:</p>\n<div data-block=\"table\"><table><thead><tr><th>Where to look</th><th>What it shows</th><th>What to watch</th></tr></thead><tbody><tr><td><strong>The broker's account specification page</strong></td><td>Margin call and stop out for each account type</td><td>Pick the right legal entity and account type</td></tr><tr><td><strong>The MT4/MT5 terminal of your own account</strong></td><td>The levels actually applied</td><td>The Trade tab shows margin level; ask support if the levels are not visible</td></tr><tr><td><strong>The client agreement</strong></td><td>The broker's right to close positions</td><td>Levels can be changed with notice</td></tr></tbody></table>\n</div>\n<p><strong>Reference for how to read the levels as at 9 November 2026. Brokers can change levels by account type, leverage or regulation, so check again before you trade.</strong></p>\n<p>Lines such as \"broker A stops out at 20%, broker B at 50%\" appear widely on third-party blogs but contradict each other, so rely only on the levels you read in the three places in the table above.</p>\n<h2 id=\"margin_call_vs_stop_out_side-by-side_comparison\">Margin Call Vs Stop Out: Side-By-Side Comparison</h2>\n<figure><img src=\"/assets/img/posts/media/2026/11/margin-call-vs-stop-out-margin-level-ladder.webp\" alt=\"Margin call vs stop out on the margin level scale: the margin call warning sits higher, the stop out that closes positions sits lower\" width=\"1920\" height=\"1080\" loading=\"lazy\" decoding=\"async\"><figcaption>Margin Call Vs Stop Out: Side-By-Side Comparison</figcaption></figure>\n<p>The two terms are often mixed up, so the table puts them next to each other on four criteria:</p>\n<div data-block=\"table\"><table><thead><tr><th>Criterion</th><th><strong>Margin call</strong></th><th><strong>Stop out</strong></th></tr></thead><tbody><tr><td>Nature</td><td>Warning</td><td>Automatic closing of positions</td></tr><tr><td>Margin level</td><td>Higher</td><td>Lower</td></tr><tr><td>What you can still do</td><td>Add funds, close some trades, cut lot size</td><td>Almost nothing, the system has already acted</td></tr><tr><td>Result</td><td>No position lost yet</td><td>Positions closed at market price, loss realised</td></tr></tbody></table>\n</div>\n<p>Some brokers do not send a separate margin call at all. The account goes straight to stop out, so silence from the broker should never be read as a sign of safety.</p>\n<h2 id=\"worked_example_pips_left_before_margin_call_and_stop_out\">Worked Example: Pips Left Before Margin Call And Stop Out</h2>\n<p>The example below uses <strong>assumed</strong> thresholds of 100% for margin call and 50% for stop out, only to show the method. They are not the levels of any broker. Suppose you have a 1,000 USD balance, 1:500 leverage, buy EUR/USD at 1.1000, hold margin fixed at its opening value, and ignore spread, swap and other positions.</p>\n<p>With <strong>1 lot</strong>, the margin needed is 100,000 EUR divided by 500, which is 200 EUR, about 220 USD. The starting margin level is 1,000 divided by 220, about <strong>455%</strong>. Each pip is worth 10 USD.</p>\n<ol><li><strong>Margin call (100%):</strong> equity must fall to 220 USD, a loss of 780 USD, which equals <strong>78 pips</strong>.</li><li><strong>Stop out (50%):</strong> equity falls to 110 USD, a loss of 890 USD, which equals <strong>89 pips</strong>.</li></ol>\n<p>Only <strong>11 pips</strong> separate the two levels. On a pair like EUR/USD, that distance can pass in minutes around news.</p>\n<p>The table shows how the same account changes with lot size:</p>\n<div data-block=\"table\"><table><thead><tr><th>Lot size</th><th>Approx. margin</th><th>Pips left to margin call</th><th>Pips left to stop out</th></tr></thead><tbody><tr><td><strong>1.0 lot</strong></td><td>220 USD</td><td>78 pips</td><td>89 pips</td></tr><tr><td><strong>0.5 lot</strong></td><td>110 USD</td><td>178 pips</td><td>189 pips</td></tr><tr><td><strong>0.2 lot</strong></td><td>44 USD</td><td>478 pips</td><td>489 pips</td></tr></tbody></table>\n</div>\n<p><strong>Illustration using assumed figures, not real trading data. Real thresholds, prices and costs differ by broker, so recalculate with your own account figures before you trade.</strong></p>\n<p>One point matters a great deal: high leverage does not bring a margin call sooner. What brings it sooner is a lot size that is too large for the balance. Leverage only makes it easier to open a larger lot. See <a href=\"/en/what-is-leverage-in-forex\">what is leverage in forex</a> for more.</p>\n<h2 id=\"margin_call_on_exness_and_xm_how_to_read_each_brokers_levels\">Margin Call On Exness And XM: How To Read Each Broker's Levels</h2>\n<p>When you search for a <strong>margin call on Exness or XM</strong>, you will find different level tables across articles. The reason is that each broker has several account types and several legal entities, while third-party posts often copy each other without dates.</p>\n<p>A safer approach is to check three things directly:</p>\n<ul><li>Open the specification page of the exact account type (Standard, Pro, Raw Spread or Zero) and find the margin call and stop out entries.</li><li>Match the legal entity you are registered with, because levels and leverage can differ by region.</li><li>Open a demo account of the same type and look at the levels shown in the terminal before using real money.</li></ul>\n<p>Two comparison articles already exist: <a href=\"/en/exness-account-types\">Exness account types</a> and <a href=\"/en/xm-account-types\">XM account types</a>. They describe the general conditions of each account, so confirm the margin call and stop out levels on the official page.</p>\n<p>For each broker, see also the <a href=\"/en/broker/exness\">Exness page</a> and the <a href=\"/en/broker/xm\">XM page</a>.</p>\n<h2 id=\"6_ways_to_avoid_margin_call_and_a_blown_account\">6 Ways To Avoid Margin Call And A Blown Account</h2>\n<figure><img src=\"/assets/img/posts/media/2026/11/6-ways-to-avoid-margin-call-and-blown-account.webp\" alt=\"6 ways to avoid margin call: size the lot, set stop loss, keep a buffer, avoid correlated pairs, mind big news, never double the lot\" width=\"1920\" height=\"1080\" loading=\"lazy\" decoding=\"async\"><figcaption>6 Ways To Avoid Margin Call And A Blown Account</figcaption></figure>\n<p>The best way to avoid margin call alerts is to fix the lot size, because most come from oversized lots, not from a wrong analysis. The six habits below focus on keeping a cushion.</p>\n<p><strong>1. Size the lot from risk, not from free margin</strong></p>\n<p>Many traders open a lot based on the margin still available, and that is the fastest way to push margin level down. Size the lot from the <strong>percentage of capital you accept to lose</strong>, then check margin. The <a href=\"/en/tools/position-size-calculator\">position size calculator</a> helps with this step.</p>\n<p><strong>2. Put a stop loss on every trade</strong></p>\n<p>A trade with a <strong>stop loss</strong> closes before the account reaches the warning zone. For placement, see <a href=\"/en/how-to-set-stop-loss-invalidation-atr\">how to set a stop loss</a>.</p>\n<p><strong>3. Keep a high margin level as a buffer</strong></p>\n<p>Some traders set a personal floor, for example never letting <strong>margin level</strong> fall below <strong>1,000%</strong> when several trades are open. That figure is a personal rule, not a broker rule.</p>\n<p><strong>4. Avoid stacking same-direction trades on correlated pairs</strong></p>\n<p>EUR/USD and GBP/USD often move together. Opening both in the same direction can double the risk without you noticing.</p>\n<p><strong>5. Be careful around major news and weekends</strong></p>\n<p>A <strong>gap</strong> closes positions at a worse level than the calculated one. Cut the lot size or stay out ahead of events such as NFP and rate decisions, and before the weekend close.</p>\n<p><strong>6. Never average down a losing trade with double the lot</strong></p>\n<p>Adding lots to a loser raises margin exactly when equity falls. It is the shortest road from a losing trade to a stop out. To see why this loop is dangerous, read <a href=\"/en/pyramiding-in-forex-vs-averaging-down\">pyramiding in forex vs averaging down</a>.</p>\n<p>The framework and formulas behind all six sit in <a href=\"/en/forex-money-management-1-percent-rule-lot-size\">forex money management and the 1% rule</a>.</p>\n<h2 id=\"what_to_do_when_a_margin_call_arrives\">What To Do When A Margin Call Arrives</h2>\n<p>When the alert appears, you usually have minutes, not hours. Follow this order:</p>\n<ol><li><strong>Stop opening new trades.</strong> Every new trade adds margin and pushes margin level down.</li><li><strong>Close the worst losing trades or reduce lot size.</strong> This lifts margin level faster than waiting for price to return.</li><li><strong>Add funds only with a plan.</strong> Topping up to keep a wrong trade alive does not fix the cause.</li><li><strong>Record the cause after the session.</strong> Log the lot size, leverage and entry reason in a journal so it does not repeat.</li></ol>\n<h2 id=\"frequently_asked_questions_faq_about_margin_call_and_stop_out\">Frequently Asked Questions (FAQ) About Margin Call And Stop Out</h2>\n<div data-block=\"faq\"><details open><summary><h3 id=\"is_a_margin_call_the_same_as_a_blown_account\">Is A Margin Call The Same As A Blown Account?</h3>\n</summary><div data-role=\"answer\"><p>No. A <strong>margin call</strong> is only a warning, and no position has been closed. The account loses positions only at stop out, or when you close them yourself. Still, if price keeps moving against you and the lot is large, the gap between the two levels can be a dozen pips or so. Treat a margin call as a signal to cut risk at once.</p>\n</div>\n</details>\n<details><summary><h3 id=\"what_stop_out_percentage_is_safe\">What Stop Out Percentage Is Safe?</h3>\n</summary><div data-role=\"answer\"><p>No stop out level is \"safe\" for every broker, because the threshold is set by the broker and differs by account type. What you control is your own margin level, not the broker's threshold. Read the level on the account specification, then keep your margin level far above it.</p>\n</div>\n</details>\n<details><summary><h3 id=\"does_the_broker_warn_before_stop_out\">Does The Broker Warn Before Stop Out?</h3>\n</summary><div data-role=\"answer\"><p>It depends on the broker. Some send a notice at the margin call level, some only show a terminal alert, and some send nothing. So do not wait for a message before reducing lots. The safer habit is to watch margin level yourself and set a stop loss from the start.</p>\n</div>\n</details>\n<details><summary><h3 id=\"does_high_leverage_make_a_margin_call_more_likely\">Does High Leverage Make A Margin Call More Likely?</h3>\n</summary><div data-role=\"answer\"><p>High leverage makes margin per lot smaller, so it does not pull a margin call closer directly. The risk is that cheap margin makes it easy to open a bigger lot. For the same loss in pips, a larger lot drains equity faster and reaches the threshold sooner.</p>\n</div>\n</details>\n<details><summary><h3 id=\"are_margin_call_and_stop_out_different_on_mt4_and_mt5\">Are Margin Call And Stop Out Different On MT4 And MT5?</h3>\n</summary><div data-role=\"answer\"><p>Both platforms rely on margin level and on two thresholds configured by the broker. The meaningful difference lies in how the broker sets the levels and whether it uses percent or money mode, not in MT4 versus MT5. Check the levels of the exact account you trade.</p>\n</div>\n</details>\n</div>\n<h2 id=\"conclusion_know_both_levels_before_you_open_a_trade\">Conclusion: Know Both Levels Before You Open A Trade</h2>\n<p><strong>Margin call vs stop out</strong> comes down to margin level: a margin call is the warning at the higher level, and a stop out is the forced close at the lower one. You need to look at three things together: the broker's thresholds, the lot size relative to the balance, and the cushion measured in pips.</p>\n<p>Before entering a trade, read the thresholds for your exact account type, calculate the pips left to both levels, and place the stop loss well before that zone. If the cushion is thin, reduce the lot until it is wide enough.</p>\n<p>If you are starting from zero, go back to <a href=\"/en/how-to-calculate-margin-forex-xauusd\">how to calculate margin</a> and <a href=\"/en/lot-size-in-forex-standard-micro-guide\">lot size in forex</a> before opening a live trade.</p>\n<blockquote><p><strong>Disclaimer:</strong> This content is compiled by BackComTrader for information only and is not investment advice, a trading recommendation or legal advice. Leveraged trading carries a risk of losing capital. See the <a href=\"/en/risk-disclaimer\">BackComTrader risk disclaimer</a>.</p>\n</blockquote>\n<aside data-block=\"top-brokers\" aria-label=\"Top Trusted Forex Brokers 2026\"><p data-role=\"badge\">★ Recommended</p>\n<p data-role=\"title\">Top Trusted Forex Brokers 2026</p>\n<ul><li><a href=\"https://go.backcom.io/exness\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/01/exness.webp\" alt=\"Exness\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Exness</strong><span data-role=\"rating\">4.9</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://go.backcom.io/xm\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/12/xm.webp\" alt=\"XM\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>XM</strong><span data-role=\"rating\">4.8</span><span data-role=\"label\">90% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://go.backcom.io/hfm\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/05/hfm.webp\" alt=\"HFM\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>HFM</strong><span data-role=\"rating\">4.7</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://go.backcom.io/vantage\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/03/idQAXq_VIl_logos.webp\" alt=\"Vantage\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Vantage</strong><span data-role=\"rating\">4.6</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://ic.com/?camp=95095\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/08/ICMarkets.webp\" alt=\"IC Markets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>IC Markets</strong><span data-role=\"rating\">4.6</span><span data-role=\"label\">$4 / lot Rebate</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://vtm.pro/la5-com/vi/0kpZyuRX\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/04/vtmarkets.webp\" alt=\"VTMarkets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>VTMarkets</strong><span data-role=\"rating\">4.5</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://go.backcom.io/ecmarkets\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/04/ec-markets.webp\" alt=\"ECMarkets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>ECMarkets</strong><span data-role=\"rating\">4.4</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://ultgo.com/la-com/ENGLISH/BX0KiiF3\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/12/ultima.webp\" alt=\"Ultima\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Ultima</strong><span data-role=\"rating\">4.4</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li></ul>\n</aside>",
+ "faq": [
+  {
+   "q": "Is A Margin Call The Same As A Blown Account?",
+   "a": "No. A margin call is only a warning, and no position has been closed. The account loses positions only at stop out, or when you close them yourself. Still, if price keeps moving against you and the lot is large, the gap between the two levels can be a dozen pips or so. Treat a margin call as a signal to cut risk at once."
+  },
+  {
+   "q": "What Stop Out Percentage Is Safe?",
+   "a": "No stop out level is \"safe\" for every broker, because the threshold is set by the broker and differs by account type. What you control is your own margin level, not the broker's threshold. Read the level on the account specification, then keep your margin level far above it."
+  },
+  {
+   "q": "Does The Broker Warn Before Stop Out?",
+   "a": "It depends on the broker. Some send a notice at the margin call level, some only show a terminal alert, and some send nothing. So do not wait for a message before reducing lots. The safer habit is to watch margin level yourself and set a stop loss from the start."
+  },
+  {
+   "q": "Does High Leverage Make A Margin Call More Likely?",
+   "a": "High leverage makes margin per lot smaller, so it does not pull a margin call closer directly. The risk is that cheap margin makes it easy to open a bigger lot. For the same loss in pips, a larger lot drains equity faster and reaches the threshold sooner."
+  },
+  {
+   "q": "Are Margin Call And Stop Out Different On MT4 And MT5?",
+   "a": "Both platforms rely on margin level and on two thresholds configured by the broker. The meaningful difference lies in how the broker sets the levels and whether it uses percent or money mode, not in MT4 versus MT5. Check the levels of the exact account you trade."
+  }
+ ],
+ "related": [
+  "trading-journal-forex-template",
+  "what-is-drawdown-in-trading-formula-recovery",
+  "how-to-set-stop-loss-invalidation-atr"
+ ],
+ "alternates": {
+  "vi": "/vi/margin-call-la-gi-khac-stop-out",
+  "en": "/en/margin-call-vs-stop-out-forex"
+ },
+ "blocks": [
+  "faq",
+  "table",
+  "top-brokers"
+ ],
+ "source": "https://backcom.io/en/margin-call-vs-stop-out-forex",
+ "listReadingMinutes": 13,
+ "images": [
+  "/assets/img/posts/media/2026/11/what-is-a-margin-call-warning-before-positions-closed.webp",
+  "/assets/img/posts/media/2026/11/margin-level-forex-formula-equity-divided-by-margin.webp",
+  "/assets/img/posts/media/2026/11/margin-call-vs-stop-out-margin-level-ladder.webp",
+  "/assets/img/posts/media/2026/11/6-ways-to-avoid-margin-call-and-blown-account.webp",
+  "/assets/img/posts/uploads/2026/01/exness.webp",
+  "/assets/img/posts/uploads/2025/12/xm.webp",
+  "/assets/img/posts/uploads/2025/05/hfm.webp",
+  "/assets/img/posts/uploads/2026/03/idQAXq_VIl_logos.webp",
+  "/assets/img/posts/uploads/2026/08/ICMarkets.webp",
+  "/assets/img/posts/uploads/2026/04/vtmarkets.webp",
+  "/assets/img/posts/uploads/2026/04/ec-markets.webp",
+  "/assets/img/posts/uploads/2025/12/ultima.webp"
+ ]
+}

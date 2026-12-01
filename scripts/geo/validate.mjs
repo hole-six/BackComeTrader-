@@ -1,0 +1,173 @@
+#!/usr/bin/env node
+// GEO hub validator (G3). Zero dependencies. Run after scripts/geo/generate.mjs.
+// Independently re-resolves every fact reference in ai/data/qa.jsonl against src/data/geo/entities/*.json and checks:
+//   1. every number in every answer traces to a resolved fact value (with a source URL and check date),
+//      a fact's check date, or a derivation that is recomputed here from fact values;
+//   2. no duplicate questions (per language) and no duplicate ids;
+//   3. record shape, sources = the facts' sources, data_date = latest check date, no "undefined"/"NaN" text;
+//   4. VI policy: no crypto-exchange facts in Vietnamese records (backcom.io policy, Decree 284/2026/NĐ-CP);
+//   5. every relative link in ai/html and ai/md resolves to a file, JSON-LD parses, each HTML page has canonical + hreflang;
+//   6. prints counts per language / type / kind and fails when the total is below 10,000.
+// Usage: node scripts/geo/validate.mjs   (exit code 1 on any failure)
+
+import { readFileSync, readdirSync, statSync, existsSync } from 'node:fs';
+import { dirname, join, posix } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
+const ENT_DIR = join(ROOT, 'src/data/geo/entities');
+const AI = join(ROOT, 'ai');
+const VI_CRYPTO = process.env.GEO_VI_CRYPTO === '1';
+const MIN_TOTAL = 10000;
+
+const E = Object.fromEntries(readdirSync(ENT_DIR).filter((f) => f.endsWith('.json')).map((f) => { const e = JSON.parse(readFileSync(join(ENT_DIR, f), 'utf8')); return [e.slug, e]; }));
+const errors = [];
+const err = (m) => { if (errors.length < 200) errors.push(m); else if (errors.length === 200) errors.push('... more errors truncated'); };
+
+function resolveRef(ref) {
+  const [slug, key, sub = ''] = ref.split('|');
+  const f = E[slug]?.fields?.[key];
+  if (!f) return null;
+  if (sub === '@note') return { value: f.note, source: f.source, checked: f.checked };
+  let v = f.value, src = f.source;
+  if (sub) for (const p of sub.split('.')) {
+    if (v == null) return null;
+    v = v[p];
+    if (v && typeof v === 'object' && !Array.isArray(v) && typeof v.source === 'string') src = v.source;
+  }
+  return { value: v, source: src, checked: f.checked };
+}
+const NUM_RE = /\d+(?:,\d{3})*(?:\.\d+)?/g;
+const toNum = (s) => Number(s.replace(/,/g, ''));
+function numbersIn(v, out = []) {
+  if (v == null) return out;
+  if (typeof v === 'number') { out.push(v); return out; }
+  if (typeof v === 'string') { for (const m of v.match(NUM_RE) || []) out.push(toNum(m)); return out; }
+  if (Array.isArray(v)) { v.forEach((x) => numbersIn(x, out)); return out; }
+  if (typeof v === 'object') { Object.values(v).forEach((x) => numbersIn(x, out)); return out; }
+  return out;
+}
+const decimals = (s) => (s.includes('.') ? s.split('.')[1].length : 0);
+const round = (x, dp) => { const m = 10 ** dp; return Math.round(x * m) / m; };
+
+// ---- Q&A -------------------------------------------------------------------------------------------
+const qaPath = join(AI, 'data/qa.jsonl');
+if (!existsSync(qaPath)) { console.error('ai/data/qa.jsonl missing: run node scripts/geo/generate.mjs first'); process.exit(1); }
+const QA = readFileSync(qaPath, 'utf8').trim().split('\n').map((l, i) => { try { return JSON.parse(l); } catch { err(`qa.jsonl line ${i + 1}: invalid JSON`); return null; } }).filter(Boolean);
+
+const ids = new Set(), qs = { vi: new Set(), en: new Set() };
+const normQ = (q) => q.normalize('NFC').toLowerCase().replace(/[?!.,:;"'“”()]/g, ' ').replace(/\s+/g, ' ').trim();
+let numbersChecked = 0, derivedChecked = 0, refsChecked = 0;
+const ruleOps = {
+  sub: (a, b) => a - b, add: (...x) => x.reduce((s, n) => s + n, 0), mul: (a, b) => a * b, net: (fee, pct) => (fee * (100 - pct)) / 100,
+};
+
+for (const q of QA) {
+  const where = q.id || '(no id)';
+  for (const k of ['id', 'lang', 'question', 'answer', 'entities', 'fields', 'sources', 'data_date', 'facts', 'type', 'kind', 'topic']) if (q[k] == null || q[k] === '') err(`${where}: missing ${k}`);
+  if (ids.has(q.id)) err(`${where}: duplicate id`); ids.add(q.id);
+  if (!['vi', 'en'].includes(q.lang)) { err(`${where}: bad lang`); continue; }
+  const nq = normQ(q.question);
+  if (qs[q.lang].has(nq)) err(`${where}: duplicate question "${q.question}"`); qs[q.lang].add(nq);
+  if (/undefined|NaN|\[object|\bnull\b/.test(q.answer + ' ' + q.question)) err(`${where}: placeholder text in question/answer`);
+  if (!Array.isArray(q.facts) || !q.facts.length) { err(`${where}: no facts`); continue; }
+
+  const allowed = [];
+  const srcs = new Set();
+  let maxChecked = '0000';
+  for (const ref of q.facts) {
+    refsChecked++;
+    const r = resolveRef(ref);
+    if (!r || r.value == null || r.value === '') { err(`${where}: fact ${ref} does not resolve`); continue; }
+    if (!/^https?:\/\/\S+$/.test(r.source || '')) err(`${where}: fact ${ref} has no source URL`);
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(r.checked || '')) err(`${where}: fact ${ref} has no check date`);
+    srcs.add(r.source);
+    if (r.checked > maxChecked) maxChecked = r.checked;
+    numbersIn(r.value, allowed);
+    numbersIn(r.checked, allowed);
+    if (q.lang === 'vi' && !VI_CRYPTO) {
+      const [slug, key] = ref.split('|');
+      if (E[slug]?.type === 'exchange' || key === 'supported_exchanges') err(`${where}: VI record uses crypto-exchange fact ${ref}`);
+    }
+  }
+  if (q.data_date !== maxChecked) err(`${where}: data_date ${q.data_date} != latest check ${maxChecked}`);
+  numbersIn(q.data_date, allowed);
+  const qs2 = new Set(q.sources);
+  if (qs2.size !== srcs.size || [...srcs].some((s) => !qs2.has(s))) err(`${where}: sources field does not match the facts' sources`);
+  if (!q.answer.includes(q.data_date)) err(`${where}: answer does not state the data date`);
+
+  // derivations, recomputed in order
+  const year = Number(q.data_date.slice(0, 4));
+  for (const d of q.derived || []) {
+    derivedChecked++;
+    if (d.op === 'count') {
+      const uniq = new Set(d.args);
+      if (uniq.size !== d.args.length || d.args.some((a) => !q.facts.includes(a) || resolveRef(a)?.value == null)) err(`${where}: count derivation references unknown or repeated facts`);
+      if (d.value !== d.args.length) err(`${where}: count ${d.value} != ${d.args.length}`);
+      allowed.push(d.value);
+      continue;
+    }
+    const nums = d.args.map((a) => {
+      if (typeof a === 'string') { if (!q.facts.includes(a)) err(`${where}: derivation arg ${a} not among facts`); return Number(resolveRef(a)?.value); }
+      if (!allowed.some((x) => x === a)) err(`${where}: derivation literal ${a} does not trace to a fact`);
+      return a;
+    });
+    let v;
+    if (d.op === 'years') v = year - nums[0];
+    else if (ruleOps[d.op]) v = ruleOps[d.op](...nums);
+    else { err(`${where}: unknown op ${d.op}`); continue; }
+    const dp = decimals(String(d.value));
+    if (!Number.isFinite(v) || Math.abs(round(v, Math.max(dp, 4)) - d.value) > 10 ** -Math.max(dp, 2) / 2 + 1e-9) err(`${where}: derivation ${d.op}(${nums}) = ${v}, recorded ${d.value}`);
+    allowed.push(d.value, Math.abs(d.value));
+  }
+
+  // every number in the answer (URLs removed) must trace
+  const text = q.answer.replace(/https?:\/\/\S+/g, ' ');
+  for (const m of text.match(NUM_RE) || []) {
+    numbersChecked++;
+    const t = toNum(m), dp = decimals(m.replace(/,/g, ''));
+    if (!allowed.some((a) => a === t || round(a, dp) === t)) err(`${where}: number ${m} in answer does not trace to a fact (question: ${q.question})`);
+  }
+}
+
+// ---- files: links, JSON-LD, canonical/hreflang -----------------------------------------------------
+function walk(dir) { return existsSync(dir) ? readdirSync(dir).flatMap((n) => { const p = join(dir, n); return statSync(p).isDirectory() ? walk(p) : [p]; }) : []; }
+const rel = (p) => p.slice(AI.length + 1).replace(/\\/g, '/');
+let htmlFiles = 0, mdFiles = 0, linksChecked = 0;
+for (const f of walk(join(AI, 'html')).filter((p) => p.endsWith('.html'))) {
+  htmlFiles++;
+  const s = readFileSync(f, 'utf8'), r = rel(f);
+  if (!/<link rel="canonical" href="https?:\/\//.test(s)) err(`${r}: no canonical`);
+  if (!/hreflang="x-default"/.test(s)) err(`${r}: no hreflang x-default`);
+  if (!/<main id="main">/.test(s)) err(`${r}: no <main id="main">`);
+  for (const m of s.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) { try { JSON.parse(m[1]); } catch { err(`${r}: JSON-LD does not parse`); } }
+  for (const m of s.matchAll(/(?:href|src)="([^"#]+)(?:#[^"]*)?"/g)) {
+    const h = m[1];
+    if (/^(https?:|mailto:|tel:)/.test(h)) continue;
+    linksChecked++;
+    if (!existsSync(join(AI, posix.normalize(posix.join(posix.dirname(r), h))))) err(`${r}: broken link ${h}`);
+  }
+}
+for (const f of walk(join(AI, 'md')).filter((p) => p.endsWith('.md')).concat([join(AI, 'index.md'), join(AI, 'llms.txt')])) {
+  mdFiles++;
+  const s = readFileSync(f, 'utf8'), r = rel(f);
+  for (const m of s.matchAll(/\]\(([^)\s#]+)(?:#[^)]*)?\)/g)) {
+    const h = m[1];
+    if (/^(https?:|mailto:)/.test(h)) continue;
+    linksChecked++;
+    if (!existsSync(join(AI, posix.normalize(posix.join(posix.dirname(r), h))))) err(`${r}: broken link ${h}`);
+  }
+}
+for (const f of ['data/entities.json', 'data/comparisons.json', 'llms.txt', 'llms-full.txt', 'index.md', 'html/sitemap.xml', 'html/robots.txt', 'html/assets/hub.css']) if (!existsSync(join(AI, f))) err(`missing ai/${f}`);
+const robots = existsSync(join(AI, 'html/robots.txt')) ? readFileSync(join(AI, 'html/robots.txt'), 'utf8') : '';
+for (const bot of ['GPTBot', 'ClaudeBot', 'PerplexityBot', 'Google-Extended', 'CCBot']) if (!new RegExp(`User-agent: ${bot}\\s+Allow: /`).test(robots)) err(`robots.txt does not allow ${bot}`);
+
+// ---- counts ----------------------------------------------------------------------------------------
+const counts = {};
+for (const q of QA) for (const k of [`total`, `lang:${q.lang}`, `lang:${q.lang}/type:${q.type}`, `lang:${q.lang}/kind:${q.kind}`]) counts[k] = (counts[k] || 0) + 1;
+const intents = new Set(QA.map((q) => `${q.lang}|${q.intent}`)).size;
+if (QA.length < MIN_TOTAL) err(`only ${QA.length} Q&A records (target ${MIN_TOTAL})`);
+
+console.log(JSON.stringify({ counts, intents, checks: { refs: refsChecked, numbers: numbersChecked, derivations: derivedChecked, html_files: htmlFiles, md_files: mdFiles, links: linksChecked } }, null, 1));
+if (errors.length) { console.error(`\nFAILED: ${errors.length} problem(s)`); for (const e of errors) console.error(' - ' + e); process.exit(1); }
+console.log('\nOK: all checks passed');

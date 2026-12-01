@@ -1,0 +1,213 @@
+{
+ "slug": "xm-trading-fees",
+ "lang": "en",
+ "url": "/en/xm-trading-fees",
+ "title": "XM Trading Fees 2026: Spreads, Commission, Overnight Fees & How To Cut Them",
+ "seoTitle": "XM Trading Fees 2026: The Complete Cost Breakdown",
+ "description": "XM trading fees 2026 explained: spreads by account type, commission, overnight swap, inactivity fees and how to work out your real cost per lot.",
+ "excerpt": "A full breakdown of XM trading fees for 2026 — spreads by account type, commission, overnight swap and…",
+ "category": "reviews",
+ "categoryName": "Reviews",
+ "categories": [
+  "reviews",
+  "forex",
+  "xm"
+ ],
+ "tags": [
+  "Forex",
+  "XM"
+ ],
+ "author": "mrdat",
+ "reviewer": "",
+ "published": "2026-09-05",
+ "updated": "2026-09-07",
+ "publishedAt": "2026-09-05T04:50:20+00:00",
+ "updatedAt": "2026-09-07T09:56:09+00:00",
+ "readingMinutes": 14,
+ "cover": "/assets/img/posts/uploads/2026/09/xm-trading-fees-768x432.webp",
+ "coverAlt": "XM Trading Fees 2026: Spreads, Commission, Overnight Fees & How To Cut Them",
+ "coverCard": "/assets/img/posts/uploads/2026/09/xm-trading-fees-300x169.webp",
+ "summaryLabel": "Summary",
+ "summary": "A full breakdown of XM trading fees for 2026 — spreads by account type, commission, overnight swap and the smaller charges — plus how to calculate your net cost per lot and three ways to reduce it.",
+ "toc": [
+  {
+   "id": "xm-trading-fees-by-account",
+   "text": "XM Trading Fees By Account Type",
+   "level": 2
+  },
+  {
+   "id": "xm_ultra_low_account_tighter_than_standard_still_no_commission",
+   "text": "XM Ultra Low Account: Tighter Than Standard, Still No Commission",
+   "level": 3
+  },
+  {
+   "id": "xm-spreads",
+   "text": "XM Spreads In Detail: Majors, Gold And Indices",
+   "level": 2
+  },
+  {
+   "id": "xm_spreads_on_eurusd_gbpusd_and_usdjpy",
+   "text": "XM Spreads On EURUSD, GBPUSD And USDJPY",
+   "level": 3
+  },
+  {
+   "id": "xauusd_and_index_spreads_on_xm",
+   "text": "XAUUSD And Index Spreads On XM",
+   "level": 3
+  },
+  {
+   "id": "when_do_xm_spreads_widen",
+   "text": "When Do XM Spreads Widen?",
+   "level": 3
+  },
+  {
+   "id": "xm-commission",
+   "text": "XM Commission: Does Zero Commission Mean Low Cost?",
+   "level": 2
+  },
+  {
+   "id": "what_does_one_eurusd_lot_actually_cost",
+   "text": "What Does One EURUSD Lot Actually Cost?",
+   "level": 3
+  },
+  {
+   "id": "xm-overnight-fees",
+   "text": "XM Overnight Fees: How Swap Works, When It Is Charged And Triple Swap",
+   "level": 2
+  },
+  {
+   "id": "what_are_xm_overnight_fees_and_how_are_they_calculated",
+   "text": "What Are XM Overnight Fees And How Are They Calculated?",
+   "level": 3
+  },
+  {
+   "id": "what_time_is_swap_charged",
+   "text": "What Time Is Swap Charged?",
+   "level": 3
+  },
+  {
+   "id": "triple_swap_not_every_instrument_on_the_same_day",
+   "text": "Triple Swap: Not Every Instrument On The Same Day",
+   "level": 3
+  },
+  {
+   "id": "how_to_look_up_xm_overnight_fees_on_mt4mt5",
+   "text": "How To Look Up XM Overnight Fees On MT4/MT5",
+   "level": 3
+  },
+  {
+   "id": "when_is_swap_waived_at_xm",
+   "text": "When Is Swap Waived At XM?",
+   "level": 3
+  },
+  {
+   "id": "other-fees",
+   "text": "Other XM Fees To Check Before You Deposit",
+   "level": 2
+  },
+  {
+   "id": "inactivity_fee",
+   "text": "Inactivity Fee",
+   "level": 3
+  },
+  {
+   "id": "deposit_and_withdrawal_fees",
+   "text": "Deposit And Withdrawal Fees",
+   "level": 3
+  },
+  {
+   "id": "currency_conversion_and_vps",
+   "text": "Currency Conversion And VPS",
+   "level": 3
+  },
+  {
+   "id": "reduce-xm-trading-fees",
+   "text": "How To Reduce XM Trading Fees",
+   "level": 2
+  },
+  {
+   "id": "switch_to_the_xm_ultra_low_account_if_you_are_on_standard",
+   "text": "Switch To The XM Ultra Low Account If You Are On Standard",
+   "level": 3
+  },
+  {
+   "id": "control_your_overnight_costs",
+   "text": "Control Your Overnight Costs",
+   "level": 3
+  },
+  {
+   "id": "collect_an_ib_rebate_-_but_calculate_it_per_symbol",
+   "text": "Collect An IB Rebate — But Calculate It Per Symbol",
+   "level": 3
+  },
+  {
+   "id": "faq",
+   "text": "Frequently Asked Questions About XM Trading Fees",
+   "level": 2
+  },
+  {
+   "id": "are_xm_trading_fees_high_compared_with_other_brokers",
+   "text": "Are XM Trading Fees High Compared With Other Brokers?",
+   "level": 3
+  },
+  {
+   "id": "does_the_xm_ultra_low_account_charge_commission",
+   "text": "Does The XM Ultra Low Account Charge Commission?",
+   "level": 3
+  },
+  {
+   "id": "what_time_are_xm_overnight_fees_charged",
+   "text": "What Time Are XM Overnight Fees Charged?",
+   "level": 3
+  },
+  {
+   "id": "does_xm_charge_an_inactivity_fee",
+   "text": "Does XM Charge An Inactivity Fee?",
+   "level": 3
+  },
+  {
+   "id": "can_xm_trading_fees_be_refunded",
+   "text": "Can XM Trading Fees Be Refunded?",
+   "level": 3
+  },
+  {
+   "id": "summary",
+   "text": "Summary",
+   "level": 2
+  }
+ ],
+ "html": "<p>XM advertises several accounts with <strong>no commission</strong>, but that does not mean trading there is almost free. Most <strong>XM trading fees</strong> actually sit inside the spread and in the cost of holding a position overnight.</p>\n<p>This <strong>BackComTrader</strong> guide breaks XM trading fees into three layers: <strong>XM spreads</strong> by account type, commission, and <strong>XM overnight fees</strong>. It also asks whether the <strong>XM Ultra Low account</strong> really is cheaper than Standard, and sets out the practical ways to reduce XM trading fees.</p>\n<blockquote><p><strong>A note on the numbers:</strong> spread is a floating figure. Every &#8220;from&#8221; level in this article is a reference point, not an average spread. Before you open a position, read the live spread on MT4/MT5 for the instrument you trade, at the hour you trade it.</p>\n</blockquote>\n<h2 id=\"xm-trading-fees-by-account\">XM Trading Fees By Account Type</h2>\n<p><strong>XM trading fees</strong> come down to three items: spread — the gap between the bid and the ask; commission — charged on some account types only; and swap — what you pay or receive for holding a position through rollover. On Micro, Standard and Ultra Low, the spread is normally the largest of the three.</p>\n<figure><div data-block=\"table\"><table><thead><tr><th>Account</th><th>EURUSD spread from*</th><th>Commission</th><th>Contract size</th><th>Min deposit</th><th>Best for</th></tr></thead><tbody><tr><td><strong>Micro</strong></td><td>About 1.6 pips</td><td>$0</td><td>1 lot = 1,000 units</td><td>$5</td><td>Beginners, small capital</td></tr><tr><td><strong>Standard</strong></td><td>About 1.6 pips</td><td>$0</td><td>1 lot = 100,000 units</td><td>$5</td><td>General traders</td></tr><tr><td><strong>Ultra Low</strong></td><td>About 0.8 pips</td><td>$0</td><td>100,000 units**</td><td>$5</td><td>Cost-focused traders</td></tr><tr><td><strong>Shares</strong></td><td>Per share</td><td>Yes</td><td>1 share</td><td>$10,000</td><td>Share trading</td></tr></tbody></table>\n</div>\n</figure>\n<p>* Spreads in this table are the reference levels BackComTrader publishes; the live spread changes by instrument and by the hour.<br>** Some configurations offer Micro Ultra Low.</p>\n<p>On deposits, Standard and Ultra Low both start at $5, while Shares requires $10,000. The XM Global account list currently covers Standard, Ultra Low and Shares only — there is no XM Zero.</p>\n<p>XM Global Limited is regulated by the FSC in Belize. Because this article deals with conditions offered through XM Global, <strong>XM Zero is left out of the comparison</strong>.</p>\n<p>For a breakdown of each type and which one suits your capital, see our guide to the <a href=\"/en/xm-account-types\">XM account types</a>.</p>\n<h3 id=\"xm_ultra_low_account_tighter_than_standard_still_no_commission\">XM Ultra Low Account: Tighter Than Standard, Still No Commission</h3>\n<p>What stands out about the <strong>XM Ultra Low account</strong> within the structure of <strong>XM trading fees</strong> is a reference spread from about 0.8 pips on EURUSD, against roughly 1.6 pips on Standard. Both have a $5 minimum deposit and neither charges commission on ordinary forex trades.</p>\n<p>Taking those exact spreads as an example:</p>\n<ul><li>Standard: 1.6 pips on EURUSD ≈ <strong>$16 per lot</strong>.</li><li>Ultra Low: 0.8 pips on EURUSD ≈ <strong>$8 per lot</strong>.</li><li>Difference: about <strong>$8 per standard lot</strong>.</li></ul>\n<p>So on spread alone, the <strong>XM Ultra Low account</strong> roughly halves the cost in this example.</p>\n<p>Count the full picture, though, and the IB rebate has to go in too. The rebate on Standard is usually higher than on Ultra Low, so the cheapest option is not always simply the account with the tighter spread.</p>\n<h2 id=\"xm-spreads\">XM Spreads In Detail: Majors, Gold And Indices</h2>\n<figure><img width=\"1024\" height=\"576\" src=\"/assets/img/posts/uploads/2026/09/xm-spreads-majors-gold-indices-1024x576.webp\" alt=\"XM spreads on major pairs, gold and indices — the largest component of XM trading fees\" loading=\"lazy\" decoding=\"async\"><figcaption>Spread is where nearly all XM trading fees sit on Standard and Ultra Low accounts.</figcaption></figure>\n<p><strong>XM spreads</strong> make up the largest share of <strong>XM trading fees</strong>, because most of XM&#8217;s popular accounts charge no separate commission. The spread is the gap between the bid and the ask, and you pay it the moment you open a position.</p>\n<p>In substance, the spread is a cost built straight into the buy and sell price of the instrument — see our explainer on <a href=\"/en/what-is-forex-spread\">what forex spread is</a>.</p>\n<h3 id=\"xm_spreads_on_eurusd_gbpusd_and_usdjpy\">XM Spreads On EURUSD, GBPUSD And USDJPY</h3>\n<p>For forex it helps to convert <strong>XM spreads</strong> into dollars rather than reading pips alone.</p>\n<p>Take EURUSD and 1 standard lot:</p>\n<figure><div data-block=\"table\"><table><thead><tr><th>Account</th><th>Reference spread</th><th>Value of 1 pip per lot</th><th>Estimated spread cost</th></tr></thead><tbody><tr><td>Standard</td><td>1.6 pips</td><td>~$10</td><td>~$16</td></tr><tr><td>Ultra Low</td><td>0.8 pips</td><td>~$10</td><td>~$8</td></tr></tbody></table>\n</div>\n</figure>\n<p>This is an example built on the &#8220;from&#8221; spread, <strong>not a fixed average spread</strong>.</p>\n<p>GBPUSD and USDJPY follow the same principle, but the pip value shifts with the exchange rate and the quote currency. So when comparing <strong>XM trading fees</strong>, convert the spread into money on the volume you actually trade.</p>\n<h3 id=\"xauusd_and_index_spreads_on_xm\">XAUUSD And Index Spreads On XM</h3>\n<p>Gold is one of the most traded instruments on the platform, and it is also where XM trading fees are hardest to predict, because the gold spread moves far more than EURUSD.</p>\n<p>Spreads can widen sharply when:</p>\n<ul><li>The US releases CPI, NFP or PCE.</li><li>The Fed announces a rate decision or holds an <a href=\"https://www.federalreserve.gov/monetarypolicy/fomc.htm\" target=\"_blank\" rel=\"noopener\">FOMC</a> press conference.</li><li>Liquidity thins out around the daily rollover.</li><li>Gold makes a sudden move.</li></ul>\n<p><strong>How to measure gold and index spreads yourself:</strong></p>\n<ol><li>Open a Standard account and an Ultra Low account side by side on the same machine.</li><li>Add XAUUSD, US30 and NASDAQ to Market Watch and switch on the Spread column.</li><li>Record the spread on both accounts at <strong>the same instant</strong>, during the London–New York overlap.</li><li>Repeat once in a quiet market and once around a news release to see the range.</li></ol>\n<p>Comparing two accounts at two different moments produces a misleading result, because gold and index spreads swing with the session far more than EURUSD does.</p>\n<h3 id=\"when_do_xm_spreads_widen\">When Do XM Spreads Widen?</h3>\n<p>Three moments deserve particular attention:</p>\n<ol><li><strong>When liquidity is thin:</strong> spreads can be wider at the start of the day and around session changeovers.</li><li><strong>On major news:</strong> NFP, CPI, FOMC or an unexpected event usually widens spreads quickly.</li><li><strong>Near rollover:</strong> liquidity can drop and spreads on some instruments rise temporarily.</li></ol>\n<p>Session windows and changeover times are set out in our guide to <a href=\"/en/forex-trading-hours-utc\">forex trading hours</a>.</p>\n<p>Scalpers, then, should not judge <strong>XM spreads</strong> from a single reading taken while the market is quiet.</p>\n<h2 id=\"xm-commission\">XM Commission: Does Zero Commission Mean Low Cost?</h2>\n<figure><img width=\"1024\" height=\"576\" src=\"/assets/img/posts/uploads/2026/09/xm-commission-1024x576.webp\" alt=\"XM commission: charging no commission does not mean trading costs are zero\" loading=\"lazy\" decoding=\"async\"><figcaption>The commission column reads $0, but the cost is still there inside the spread.</figcaption></figure>\n<p>On Standard, Micro and the <strong>XM Ultra Low account</strong>, almost all <strong>XM trading fees</strong> sit in a single place — the spread. XM does not break out a separate commission for ordinary forex trades.</p>\n<p>According to the <a href=\"/en/broker/xm\">XM Rebates page</a>, Micro, Standard and Ultra Low charge no commission, while Shares is the account type with its own commission structure.</p>\n<p>What matters is this:</p>\n<blockquote><p><strong>No commission does not mean XM trading fees are zero.</strong></p>\n</blockquote>\n<p>If EURUSD shows a 1.6 pip spread, a Standard trader still pays roughly $16 in XM trading fees on 1 standard lot, even though the commission column reads $0.</p>\n<h3 id=\"what_does_one_eurusd_lot_actually_cost\">What Does One EURUSD Lot Actually Cost?</h3>\n<figure><div data-block=\"table\"><table><thead><tr><th>Account</th><th>Assumed spread</th><th>Commission</th><th>Entry cost from spread</th></tr></thead><tbody><tr><td>Standard</td><td>1.6 pips</td><td>$0</td><td>~$16 per lot</td></tr><tr><td>Ultra Low</td><td>0.8 pips</td><td>$0</td><td>~$8 per lot</td></tr></tbody></table>\n</div>\n</figure>\n<p>On EURUSD, this example puts Ultra Low about $8 per lot ahead before any rebate.</p>\n<p>For XAUUSD, do not quote a fixed figure without measuring the live spread first:</p>\n<figure><div data-block=\"table\"><table><thead><tr><th>Account</th><th>Forex commission</th><th>How to turn the XAUUSD spread into money</th></tr></thead><tbody><tr><td>Standard</td><td>$0</td><td>Spread (in units of 0.01) × $1 per lot</td></tr><tr><td>Ultra Low</td><td>$0</td><td>Spread (in units of 0.01) × $1 per lot</td></tr></tbody></table>\n</div>\n</figure>\n<p>One XAUUSD lot is 100 troy ounces and the price is quoted to two decimals, so every 0.01 of price difference is worth about <strong>$1 per lot</strong>. Read a spread of 0.25 on MT5 and the spread cost is roughly <strong>$25 per lot</strong>. Put your own measured spread into that formula and you have the real number, without waiting for anyone to publish it.</p>\n<p>When you compare <strong>XM trading fees</strong> against brokers offering Raw or Zero accounts, add <strong>spread + commission</strong> rather than comparing spreads alone.</p>\n<p>Set it against <a href=\"/en/hfm-trading-fees\">HFM trading fees</a> and <a href=\"/en/vantage-trading-fees\">Vantage trading fees</a> to see the difference between XM&#8217;s spread-only model and a Raw account that charges commission separately.</p>\n<h2 id=\"xm-overnight-fees\">XM Overnight Fees: How Swap Works, When It Is Charged And Triple Swap</h2>\n<figure><img width=\"1024\" height=\"576\" src=\"/assets/img/posts/uploads/2026/09/xm-overnight-fees-triple-swap-1024x576.webp\" alt=\"XM overnight fees: how swap is calculated, when it is recorded and triple swap day\" loading=\"lazy\" decoding=\"async\"><figcaption>Swap only applies when a position is carried through the server&#8217;s rollover.</figcaption></figure>\n<p><strong>XM overnight fees</strong>, or swap, can apply whenever you hold a position through the broker&#8217;s rollover point.</p>\n<p>Unlike the spread, which you pay on entry, this part of your XM trading fees usually only becomes significant for swing traders or positions held across several days.</p>\n<h3 id=\"what_are_xm_overnight_fees_and_how_are_they_calculated\">What Are XM Overnight Fees And How Are They Calculated?</h3>\n<p>Swap depends on:</p>\n<ul><li>The instrument.</li><li>Whether the position is Buy or Sell.</li><li>Position size.</li><li>The symbol&#8217;s current swap value.</li><li>How many nights you hold it.</li></ul>\n<p>On MT4/MT5 you can read <strong>Swap Long</strong> and <strong>Swap Short</strong> directly in Specification — MetaQuotes documents how the platform calculates it in the <a href=\"https://www.metatrader5.com/en/terminal/help/trading/general_concept\" target=\"_blank\" rel=\"noopener\">MT5 help pages</a>.</p>\n<p>For example:</p>\n<blockquote><p>You hold 1 lot of XAUUSD Buy overnight: open Specification for that exact symbol, read the <strong>Swap Long</strong> value, then multiply by your lot size and the number of nights you plan to hold. That is your estimated swap before you enter.</p>\n</blockquote>\n<p>Do not take a fixed <strong>XM overnight fee</strong> figure from an older article — swap values change.</p>\n<h3 id=\"what_time_is_swap_charged\">What Time Is Swap Charged?</h3>\n<p>XM&#8217;s servers run on GMT+2 in winter and GMT+3 in summer, and swap is recorded at 00:00 server time.</p>\n<p>Converted to UTC:</p>\n<figure><div data-block=\"table\"><table><thead><tr><th>Server time</th><th>UTC</th></tr></thead><tbody><tr><td>00:00 GMT+2 (winter)</td><td><strong>22:00 UTC</strong>, previous day</td></tr><tr><td>00:00 GMT+3 (summer)</td><td><strong>21:00 UTC</strong>, previous day</td></tr></tbody></table>\n</div>\n</figure>\n<p>Which means a position opened at 20:55 UTC and closed just after 21:00 UTC during the GMT+3 period still crosses rollover.</p>\n<p>Short-term traders therefore need to watch that moment closely if they want to avoid <strong>XM overnight fees</strong>.</p>\n<blockquote><p><strong>How to be certain:</strong> open MT5 and look at the server clock in the corner of the Market Watch window, then compare it with your computer clock. The gap tells you whether the server is running GMT+2 or GMT+3 right now.</p>\n</blockquote>\n<h3 id=\"triple_swap_not_every_instrument_on_the_same_day\">Triple Swap: Not Every Instrument On The Same Day</h3>\n<p>Triple swap is usually grouped by instrument class as below, but always check Specification for the individual symbol:</p>\n<figure><div data-block=\"table\"><table><thead><tr><th>Instrument group</th><th>Day to check for triple swap</th></tr></thead><tbody><tr><td>Forex, metals</td><td>Wednesday</td></tr><tr><td>Indices, energies, crypto</td><td>Friday</td></tr></tbody></table>\n</div>\n</figure>\n<p>Because it is booked at rollover, you will normally see the charge land in the early hours of the following day in your own time zone.</p>\n<p>This is why it is a mistake to remember simply that &#8220;XM always charges triple swap on Wednesday&#8221;. Check each symbol before you hold it.</p>\n<h3 id=\"how_to_look_up_xm_overnight_fees_on_mt4mt5\">How To Look Up XM Overnight Fees On MT4/MT5</h3>\n<p>On MetaTrader the steps are straightforward:</p>\n<ol><li>Open <a href=\"https://www.metatrader5.com/en/terminal/help/trading/market_watch\" target=\"_blank\" rel=\"noopener\"><strong>Market Watch</strong></a>.</li><li>Right-click the symbol you want to check.</li><li>Select <strong>Specification</strong>.</li><li>Find <strong>Swap Long, Swap Short and Swap Mode</strong>.</li><li>Apply it to the position size you intend to trade.</li></ol>\n<h3 id=\"when_is_swap_waived_at_xm\">When Is Swap Waived At XM?</h3>\n<p>XM offers swap-free trading on some account configurations, but the conditions depend on region and instrument. Ultra Low is generally placed in the low-cost group that has a swap-free option.</p>\n<p>Islamic and swap-free accounts have their own conditions and approval rights: XM may ask you to demonstrate a genuine need, and can withdraw swap-free status where it finds abuse. Read the exact terms in your own Personal Area.</p>\n<p>So it is wrong to say that every instrument on an <strong>XM Ultra Low account</strong> is swap-free by default.</p>\n<h2 id=\"other-fees\">Other XM Fees To Check Before You Deposit</h2>\n<p>Beyond spread, commission and <strong>XM overnight fees</strong>, a few smaller items still make up part of your <strong>XM trading fees</strong> and are worth checking before you fund the account.</p>\n<h3 id=\"inactivity_fee\">Inactivity Fee</h3>\n<p>XM operates a dormant account policy.</p>\n<p>An account with no trading, deposit, withdrawal or internal transfer for at least <strong>90 calendar days</strong> can be treated as dormant.</p>\n<p>The charge is:</p>\n<ul><li><strong>$5 per month</strong>, or</li><li>The entire free balance if it is below $5.</li><li>Nothing at all if the free balance is zero.</li></ul>\n<p>Note the figure is $5 per month, not the $10 per month still quoted in some older round-ups.</p>\n<h3 id=\"deposit_and_withdrawal_fees\">Deposit And Withdrawal Fees</h3>\n<p>XM states that it charges no deposit or withdrawal fee on many methods and often covers part of the transfer cost. Fees from your bank or a third-party payment provider can still apply.</p>\n<p>With international bank transfers, small amounts are where fees tend to appear, charged by intermediary banks and payment providers rather than by the broker.</p>\n<p>One part of your XM trading fees that few people notice is <strong>the exchange rate on your local currency</strong>, which is a real cost even though the broker does not call it a deposit fee.</p>\n<h3 id=\"currency_conversion_and_vps\">Currency Conversion And VPS</h3>\n<p>If the currency you deposit differs from your account&#8217;s base currency, the conversion rate affects how much actually lands in the account.</p>\n<p>VPS conditions should also be checked at the time you apply. Do not assume VPS is always free on every account.</p>\n<h2 id=\"reduce-xm-trading-fees\">How To Reduce XM Trading Fees</h2>\n<p>You do not need to rebuild your strategy to trade more cheaply. The three most practical ways to reduce <strong>XM trading fees</strong> are choosing the right account, controlling swap, and recovering part of the cost through a rebate programme.</p>\n<h3 id=\"switch_to_the_xm_ultra_low_account_if_you_are_on_standard\">Switch To The XM Ultra Low Account If You Are On Standard</h3>\n<p>Take a trader doing 20 lots of EURUSD a month:</p>\n<ul><li>Standard: 1.6 pips ≈ $16 per lot.</li><li>Ultra Low: 0.8 pips ≈ $8 per lot.</li></ul>\n<p>The theoretical difference is:</p>\n<p><strong>$8 × 20 lots = $160 a month.</strong></p>\n<p>So for a high-volume trader, the <strong>XM Ultra Low account</strong> can cut <strong>XM trading fees</strong> directly, provided the live spread really does stay below Standard.</p>\n<p>If you already trade with XM, you usually do not need a brand-new client profile — you can open an additional trading account inside the same system.</p>\n<p>The steps for opening another account and moving your partner link are in our guide on <a href=\"/en/how-to-transfer-xm-ib-partner-for-rebates\">how to transfer your XM IB</a>.</p>\n<h3 id=\"control_your_overnight_costs\">Control Your Overnight Costs</h3>\n<p>Another way to reduce <strong>XM trading fees</strong> is simply not to let positions drift through rollover by accident.</p>\n<p>Short-term traders can:</p>\n<ul><li>Review open positions before 21:00–22:00 UTC.</li><li>Avoid carrying forex or gold through the triple-swap day unless the strategy requires it.</li><li>Check Swap Long and Swap Short before opening a swing trade.</li><li>Favour symbols or accounts that qualify as swap-free where it suits.</li><li>Avoid leaving money sitting in an unused account if you want to avoid the dormant fee.</li></ul>\n<p>For a swing trader, <strong>XM overnight fees</strong> sometimes matter more than a few tenths of a pip on the opening spread.</p>\n<h3 id=\"collect_an_ib_rebate_-_but_calculate_it_per_symbol\">Collect An IB Rebate — But Calculate It Per Symbol</h3>\n<p>BackComTrader returns part of the IB commission from your XM trades. The rate differs by account and instrument, so do not take a headline &#8220;up to $81 per lot&#8221; (silver on a Standard account) and apply it to every trade.</p>\n<p>Current BackComTrader reference levels include:</p>\n<figure><div data-block=\"table\"><table><thead><tr><th>Symbol</th><th>Standard</th><th>Ultra Low</th></tr></thead><tbody><tr><td>XAUUSD</td><td>$18.00 per lot</td><td>$9.00 per lot</td></tr><tr><td>EURUSD</td><td>$8.10 per lot</td><td>$3.15 per lot</td></tr><tr><td>USDJPY</td><td>$8.10 per lot</td><td>$2.70 per lot</td></tr><tr><td>AUDUSD</td><td>$8.10 per lot</td><td>$4.50 per lot</td></tr></tbody></table>\n</div>\n</figure>\n<p>The rate you actually receive depends on the symbol and on the reconciliation conditions at the time of the trade.</p>\n<p>Take EURUSD:</p>\n<figure><div data-block=\"table\"><table><thead><tr><th>Account</th><th>Spread cost in this example</th><th>Reference rebate</th><th>Cost remaining</th></tr></thead><tbody><tr><td>Standard</td><td>~$16.00</td><td>$8.10</td><td><strong>~$7.90</strong></td></tr><tr><td>Ultra Low</td><td>~$8.00</td><td>$3.15</td><td><strong>~$4.85</strong></td></tr></tbody></table>\n</div>\n</figure>\n<p>Ultra Low still wins here. On other instruments, though, the rebate ratio can change the gap between the two accounts.</p>\n<p>Which is why the most accurate way to reduce <strong>XM trading fees</strong> is to calculate:</p>\n<blockquote><p><strong>Net cost = Spread + Commission + Swap − Rebate</strong></p>\n</blockquote>\n<p>Rather than only asking which account has the tightest spread.</p>\n<p>You can register or link an account through <a href=\"/en/broker/xm\">XM rebates with BackComTrader</a>, and use the <a href=\"/en/tools/account-checker?san=xm\">XM rebate checker</a> to see the rate for the symbols you actually trade.</p>\n<h2 id=\"faq\">Frequently Asked Questions About XM Trading Fees</h2>\n<h3 id=\"are_xm_trading_fees_high_compared_with_other_brokers\">Are XM Trading Fees High Compared With Other Brokers?</h3>\n<p>It depends on the account. Looking at XM trading fees alone, Standard carries a wider reference spread than Ultra Low, while neither charges forex commission. So when you compare <strong>XM trading fees</strong>, add up spread, swap and rebate instead of reading the &#8220;commission $0&#8221; line on its own.</p>\n<h3 id=\"does_the_xm_ultra_low_account_charge_commission\">Does The XM Ultra Low Account Charge Commission?</h3>\n<p>Not on ordinary forex, based on the configuration BackComTrader currently tracks. The <strong>XM Ultra Low account</strong> uses a spread-only model with a $5 minimum deposit. Shares is the account type with its own commission mechanism.</p>\n<h3 id=\"what_time_are_xm_overnight_fees_charged\">What Time Are XM Overnight Fees Charged?</h3>\n<p><strong>XM overnight fees</strong> are recorded at 00:00 server time — 21:00 UTC when the server runs GMT+3, and 22:00 UTC when it runs GMT+2. Check MT5 directly, since the server schedule shifts with the season.</p>\n<h3 id=\"does_xm_charge_an_inactivity_fee\">Does XM Charge An Inactivity Fee?</h3>\n<p>Yes. An account dormant for at least 90 days without activity can be charged <strong>$5 per month</strong>, or the entire free balance if that balance is below $5. If the free balance is zero, nothing is charged.</p>\n<h3 id=\"can_xm_trading_fees_be_refunded\">Can XM Trading Fees Be Refunded?</h3>\n<p>Part of them can, through an IB such as BackComTrader. The rate depends on the account and the symbol — the levels BackComTrader publishes differ between XAUUSD, EURUSD and the other forex pairs. For anyone trading regular volume, it is a straightforward way to cut <strong>XM trading fees</strong>.</p>\n<p>Rates by symbol, how they are calculated and when they are paid are covered in our guide to the <a href=\"/en/xm-rebate-rates-calculation-payout-time\">XM rebate</a>.</p>\n<h2 id=\"summary\">Summary</h2>\n<p><strong>XM trading fees</strong> are not just commission. For most traders the real cost sits in <strong>XM spreads</strong>, in swap on positions held overnight, and in smaller items such as the inactivity fee.</p>\n<p>Three things to remember:</p>\n<ol><li><strong>No commission does not mean free trading:</strong> Standard and Ultra Low still charge a spread.</li><li><strong>XM overnight fees are easy to forget:</strong> especially for swing traders and positions carried through a triple-swap day.</li><li><strong>The best way to reduce XM trading fees is to total them up:</strong> pick the right account, control swap, then subtract the rebate you get back.</li></ol>\n<p>For anyone trading regularly, the <strong>XM Ultra Low account</strong> is usually worth considering for its tighter spread. Before switching, though, compare the rebate on the instruments you actually trade instead of reading the advertised spread alone.</p>\n<p>You can use <a href=\"/en/broker/xm\"><strong>XM Rebates</strong></a> to check your account, see the rebate rate per symbol and recover part of the <strong>XM trading fees</strong> you generate as you trade.</p>\n<aside data-block=\"top-brokers\" aria-label=\"Top Trusted Forex Brokers 2026\"><p data-role=\"badge\">★ Recommended</p>\n<p data-role=\"title\">Top Trusted Forex Brokers 2026</p>\n<ul><li><a href=\"https://go.backcom.io/exness\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/01/exness.webp\" alt=\"Exness\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Exness</strong><span data-role=\"rating\">4.9</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://go.backcom.io/xm\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/12/xm.webp\" alt=\"XM\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>XM</strong><span data-role=\"rating\">4.8</span><span data-role=\"label\">90% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://go.backcom.io/hfm\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/05/hfm.webp\" alt=\"HFM\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>HFM</strong><span data-role=\"rating\">4.7</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://go.backcom.io/vantage\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/03/idQAXq_VIl_logos.webp\" alt=\"Vantage\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Vantage</strong><span data-role=\"rating\">4.6</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://ic.com/?camp=95095\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/08/ICMarkets.webp\" alt=\"IC Markets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>IC Markets</strong><span data-role=\"rating\">4.6</span><span data-role=\"label\">$4 / lot Rebate</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://vtm.pro/la5-com/vi/0kpZyuRX\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/04/vtmarkets.webp\" alt=\"VTMarkets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>VTMarkets</strong><span data-role=\"rating\">4.5</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://go.backcom.io/ecmarkets\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/04/ec-markets.webp\" alt=\"ECMarkets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>ECMarkets</strong><span data-role=\"rating\">4.4</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://ultgo.com/la-com/ENGLISH/BX0KiiF3\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/12/ultima.webp\" alt=\"Ultima\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Ultima</strong><span data-role=\"rating\">4.4</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li></ul>\n</aside>",
+ "faq": [],
+ "related": [
+  "access-broker-sites-with-1-1-1-1-app",
+  "the5ers-review",
+  "prop-firm-risk-management"
+ ],
+ "alternates": {
+  "vi": "/vi/phi-giao-dich-xm-chi-tiet",
+  "en": "/en/xm-trading-fees"
+ },
+ "blocks": [
+  "table",
+  "top-brokers"
+ ],
+ "source": "https://backcom.io/en/xm-trading-fees",
+ "listReadingMinutes": 16,
+ "images": [
+  "/assets/img/posts/uploads/2026/09/xm-spreads-majors-gold-indices-1024x576.webp",
+  "/assets/img/posts/uploads/2026/09/xm-commission-1024x576.webp",
+  "/assets/img/posts/uploads/2026/09/xm-overnight-fees-triple-swap-1024x576.webp",
+  "/assets/img/posts/uploads/2026/01/exness.webp",
+  "/assets/img/posts/uploads/2025/12/xm.webp",
+  "/assets/img/posts/uploads/2025/05/hfm.webp",
+  "/assets/img/posts/uploads/2026/03/idQAXq_VIl_logos.webp",
+  "/assets/img/posts/uploads/2026/08/ICMarkets.webp",
+  "/assets/img/posts/uploads/2026/04/vtmarkets.webp",
+  "/assets/img/posts/uploads/2026/04/ec-markets.webp",
+  "/assets/img/posts/uploads/2025/12/ultima.webp"
+ ],
+ "rating": {
+  "score": 0,
+  "count": 0
+ }
+}

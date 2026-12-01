@@ -1,0 +1,189 @@
+{
+ "slug": "cach-tinh-pip-vang-xauusd-theo-lot",
+ "lang": "vi",
+ "url": "/vi/cach-tinh-pip-vang-xauusd-theo-lot",
+ "title": "Cách Tính Pip Vàng XAUUSD: 1 Pip Vàng Bằng Bao Nhiêu USD Theo Lot?",
+ "seoTitle": "Cách Tính Pip Vàng: 1 Pip Vàng Bằng Bao Nhiêu USD?",
+ "description": "Cách tính pip vàng khi sàn đếm 0,01 hay 0,1 USD: pip và point, 1 pip vàng bằng bao nhiêu, giá trị 1 pip vàng theo lot và 1 lot vàng bằng bao nhiêu oz.",
+ "excerpt": "Cùng một lệnh vàng, nơi ghi 85 pip, nơi ghi 850 pip, nhưng số USD lãi lỗ không…",
+ "category": "kien-thuc",
+ "categoryName": "Kiến Thức Cơ Bản",
+ "categories": [
+  "kien-thuc",
+  "forex"
+ ],
+ "tags": [
+  "Forex"
+ ],
+ "author": "bermouth",
+ "reviewer": "",
+ "published": "2026-10-19",
+ "updated": "2026-10-19",
+ "publishedAt": "2026-10-19T00:00:00+00:00",
+ "updatedAt": "2026-10-19T09:32:58+00:00",
+ "readingMinutes": 13,
+ "cover": "/assets/img/posts/uploads/2026/10/cach-tinh-pip-vang-thumbnail.webp",
+ "coverAlt": "Cách tính pip vàng XAUUSD: 1 pip vàng bằng bao nhiêu USD theo lot",
+ "coverCard": "/assets/img/posts/uploads/2026/10/cach-tinh-pip-vang-thumbnail-768x432.webp",
+ "summaryLabel": "Tóm tắt",
+ "summary": "Cùng một lệnh vàng, nơi ghi 85 pip, nơi ghi 850 pip, nhưng số USD lãi lỗ không đổi. Bài giải thích hai quy ước pip vàng, cách đổi mọi con số về USD trên mỗi 1 USD giá và cách quy spread, hoàn phí theo lot.",
+ "toc": [
+  {
+   "id": "pip_vang_la_gi_phan_biet_pip_va_point_tren_gia_xauusd",
+   "text": "Pip Vàng Là Gì? Phân Biệt Pip Và Point Trên Giá XAUUSD",
+   "level": 2
+  },
+  {
+   "id": "pip_va_point_tren_san_bao_gia_2_va_3_chu_so",
+   "text": "Pip Và Point Trên Sàn Báo Giá 2 Và 3 Chữ Số",
+   "level": 3
+  },
+  {
+   "id": "1_pip_vang_bang_bao_nhieu_vi_sao_moi_san_dem_001_hay_01_usd",
+   "text": "1 Pip Vàng Bằng Bao Nhiêu? Vì Sao Mỗi Sàn Đếm 0,01 Hay 0,1 USD",
+   "level": 2
+  },
+  {
+   "id": "bang_doi_chieu_quy_uoc_pip_vang_theo_tung_san",
+   "text": "Bảng Đối Chiếu Quy Ước Pip Vàng Theo Từng Sàn",
+   "level": 3
+  },
+  {
+   "id": "cach_kiem_digits_contract_size_va_tick_value_trong_mt5",
+   "text": "Cách Kiểm Digits, Contract Size Và Tick Value Trong MT5",
+   "level": 3
+  },
+  {
+   "id": "cong_thuc_cach_tinh_pip_vang_theo_lot_va_hop_dong_100_oz",
+   "text": "Công Thức Cách Tính Pip Vàng Theo Lot Và Hợp Đồng 100 Oz",
+   "level": 2
+  },
+  {
+   "id": "1_lot_vang_bang_bao_nhieu_oz_gram_va_luong",
+   "text": "1 Lot Vàng Bằng Bao Nhiêu Oz, Gram Và Lượng?",
+   "level": 3
+  },
+  {
+   "id": "bang_gia_tri_1_pip_vang_cho_1_lot_01_lot_va_001_lot",
+   "text": "Bảng Giá Trị 1 Pip Vàng Cho 1 Lot, 0,1 Lot Và 0,01 Lot",
+   "level": 2
+  },
+  {
+   "id": "vang_chay_1_gia_bang_bao_nhieu_pip_va_point",
+   "text": "Vàng Chạy 1 Giá Bằng Bao Nhiêu Pip Và Point?",
+   "level": 3
+  },
+  {
+   "id": "vi_du_cach_tinh_pip_vang_ra_lai_lo_va_khoi_luong_lenh",
+   "text": "Ví Dụ Cách Tính Pip Vàng Ra Lãi Lỗ Và Khối Lượng Lệnh",
+   "level": 2
+  },
+  {
+   "id": "tinh_lot_vang_theo_so_tien_chap_nhan_mat",
+   "text": "Tính Lot Vàng Theo Số Tiền Chấp Nhận Mất",
+   "level": 3
+  },
+  {
+   "id": "quy_doi_spread_va_hoan_phi_1_lot_vang_ra_usd",
+   "text": "Quy Đổi Spread Và Hoàn Phí 1 Lot Vàng Ra USD",
+   "level": 2
+  },
+  {
+   "id": "hoan_phi_1_lot_vang_quy_ra_usd_tren_moi_oz",
+   "text": "Hoàn Phí 1 Lot Vàng Quy Ra USD Trên Mỗi Oz",
+   "level": 3
+  },
+  {
+   "id": "cau_hoi_thuong_gap_ve_cach_tinh_pip_vang",
+   "text": "Câu Hỏi Thường Gặp Về Cách Tính Pip Vàng",
+   "level": 2
+  },
+  {
+   "id": "1_pip_vang_bang_bao_nhieu_usd_voi_001_lot",
+   "text": "1 Pip Vàng Bằng Bao Nhiêu USD Với 0,01 Lot?",
+   "level": 3
+  },
+  {
+   "id": "1_pip_vang_bang_bao_nhieu_point",
+   "text": "1 Pip Vàng Bằng Bao Nhiêu Point?",
+   "level": 3
+  },
+  {
+   "id": "100_pip_vang_la_bao_nhieu_gia_va_bao_nhieu_usd",
+   "text": "100 Pip Vàng Là Bao Nhiêu Giá Và Bao Nhiêu USD?",
+   "level": 3
+  },
+  {
+   "id": "gia_tri_1_pip_vang_co_doi_khi_gia_vang_tang_giam_khong",
+   "text": "Giá Trị 1 Pip Vàng Có Đổi Khi Giá Vàng Tăng Giảm Không?",
+   "level": 3
+  },
+  {
+   "id": "vi_sao_so_pip_tu_tinh_lech_10_hoac_100_lan_so_voi_mt5",
+   "text": "Vì Sao Số Pip Tự Tính Lệch 10 Hoặc 100 Lần So Với MT5?",
+   "level": 3
+  },
+  {
+   "id": "ket_luan",
+   "text": "Kết Luận",
+   "level": 2
+  }
+ ],
+ "html": "<p>Cùng lệnh Buy 0,1 lot vàng từ 4.150,00 lên 4.158,50 USD/oz, có nơi ghi 85 pip, nơi khác ghi 850 pip, còn MT5 lại hiện số point khác.</p>\n<p><strong>Cách tính pip vàng</strong> bắt đầu từ khoảng giá, kích thước hợp đồng và số lot. Trader cần biết <strong>1 pip vàng bằng bao nhiêu</strong> USD theo quy ước đang đọc: 0,01 hay 0,1 USD. Trong bài viết này, BackComTrader sẽ phân biệt <strong>pip và point</strong>, lập bảng <strong>giá trị 1 pip vàng</strong> theo lot, giải đáp <strong>1 lot vàng bằng bao nhiêu oz</strong> và quy lãi lỗ, spread, hoàn phí về USD.</p>\n<h2 id=\"pip_vang_la_gi_phan_biet_pip_va_point_tren_gia_xauusd\">Pip Vàng Là Gì? Phân Biệt Pip Và Point Trên Giá XAUUSD</h2>\n<figure><img width=\"1024\" height=\"576\" src=\"/assets/img/posts/uploads/2026/10/pip-va-point-gia-vang-xauusd-1024x576.webp\" alt=\"Cách tính pip vàng: phân biệt pip và point, báo giá hai chữ số có point 0,01 USD, báo giá ba chữ số có point 0,001 USD\" loading=\"lazy\" decoding=\"async\"><figcaption>Pip Vàng Là Gì? Phân Biệt Pip Và Point Trên Giá XAUUSD</figcaption></figure>\n<p><strong>Pip vàng</strong> đếm biến động XAUUSD, tức giá một troy ounce vàng tính bằng USD. Có tài liệu gọi bước 0,01 USD là một pip, nơi khác gọi bước 0,1 USD. <strong>Point</strong> là bước giá theo số chữ số thập phân của báo giá. Vì vậy, cách tính pip vàng cần bắt đầu từ việc xác định đơn vị đang dùng.</p>\n<ul><li><strong>Pip:</strong> Đơn vị này ứng với bước giá 0,01 hoặc 0,1 USD/oz, tùy quy ước của tài liệu đang đọc.</li><li><strong>Point:</strong> MT5 xác định bước giá này theo Digits: 0,01 USD ở báo giá hai chữ số thập phân và 0,001 USD ở báo giá ba chữ số.</li><li><strong>Pipette:</strong> Thuật ngữ này chỉ một phần mười pip và đôi khi được dùng cho chữ số thứ ba của báo giá vàng.</li></ul>\n<p>Ở EURUSD báo giá năm chữ số, một pip thường là 0,0001 hay 10 point. Trader có thể đối chiếu tại bài <a href=\"/vi/cong-thuc-tinh-loi-nhuan-forex-moi-nhat\">công thức tính lợi nhuận forex theo pip và lot</a>.</p>\n<h3 id=\"pip_va_point_tren_san_bao_gia_2_va_3_chu_so\">Pip Và Point Trên Sàn Báo Giá 2 Và 3 Chữ Số</h3>\n<p>Với báo giá giả định 4.150,25, một point bằng 0,01 USD, còn báo giá 4.150,253 có point bằng 0,001 USD.</p>\n<p>Market Watch hiển thị spread theo point khi chênh lệch Bid/Ask là 0,20 USD/oz. Báo giá hai chữ số ghi 20 point, còn báo giá ba chữ số ghi 200 point. Trader cần chia số point cho 100 hoặc 1.000 để so chi phí bằng USD/oz.</p>\n<h2 id=\"1_pip_vang_bang_bao_nhieu_vi_sao_moi_san_dem_001_hay_01_usd\">1 Pip Vàng Bằng Bao Nhiêu? Vì Sao Mỗi Sàn Đếm 0,01 Hay 0,1 USD</h2>\n<figure><img width=\"1024\" height=\"576\" src=\"/assets/img/posts/uploads/2026/10/1-pip-vang-bang-bao-nhieu-usd-1024x576.webp\" alt=\"Cách tính pip vàng theo hai quy ước: pip 0,01 USD cho 1 USD mỗi pip với 1 lot, pip 0,1 USD cho 10 USD mỗi pip, giá đi 1 USD thì 1 lot lãi lỗ 100 USD\" loading=\"lazy\" decoding=\"async\"><figcaption>1 Pip Vàng Bằng Bao Nhiêu? Vì Sao Mỗi Sàn Đếm 0,01 Hay 0,1 USD</figcaption></figure>\n<p>Câu trả lời cho <strong>1 pip vàng bằng bao nhiêu</strong> tùy quy ước tại nơi trader đọc số:</p>\n<ol><li><strong>Quy ước 0,01 USD:</strong> Một pip bằng 0,01 USD/oz, nên 1 lot chuẩn tương ứng <strong>1 USD/pip</strong>.</li><li><strong>Quy ước 0,1 USD:</strong> Một pip bằng 0,10 USD/oz, nên 1 lot chuẩn tương ứng <strong>10 USD/pip</strong>, như bài tiếng Việt của EBC trình bày.</li></ol>\n<blockquote><p>Với hợp đồng 100 oz, 1 lot lãi hoặc lỗ 100 USD khi giá đi 1 USD/oz, dù pip được quy ước là 0,01 hay 0,1 USD.</p>\n</blockquote>\n<h3 id=\"bang_doi_chieu_quy_uoc_pip_vang_theo_tung_san\">Bảng Đối Chiếu Quy Ước Pip Vàng Theo Từng Sàn</h3>\n<figure><div data-block=\"table\"><table><thead><tr><th data-align=\"left\">Sàn</th><th data-align=\"center\">1 lot chuẩn</th><th data-align=\"left\">Chữ số giá</th><th data-align=\"center\">1 pip theo tài liệu sàn</th><th data-align=\"left\">Lot nhỏ hoặc Cent/Micro</th></tr></thead><tbody><tr><td data-align=\"left\">Exness</td><td data-align=\"center\">100 oz</td><td data-align=\"left\">3</td><td data-align=\"center\">0,01 USD</td><td data-align=\"left\">Standard Cent: 1 cent lot = 0,01 lot chuẩn</td></tr><tr><td data-align=\"left\">XM</td><td data-align=\"center\">100 oz</td><td data-align=\"left\">Xem Specification</td><td data-align=\"center\">Tự quy theo Digits</td><td data-align=\"left\">Micro: 1 lot = 1 oz</td></tr><tr><td data-align=\"left\">HFM</td><td data-align=\"center\">100 oz</td><td data-align=\"left\">2</td><td data-align=\"center\">0,01 USD, bằng 1 point</td><td data-align=\"left\">Cent: 1 lot = 1 oz</td></tr><tr><td data-align=\"left\">Vantage</td><td data-align=\"center\">100 oz</td><td data-align=\"left\">2 trong ví dụ Help Center</td><td data-align=\"center\">0,01 USD</td><td data-align=\"left\">0,01 lot chuẩn = 1 oz</td></tr><tr><td data-align=\"left\">IC Markets</td><td data-align=\"center\">100 oz</td><td data-align=\"left\">Xem Specification</td><td data-align=\"center\">Tự quy theo Digits</td><td data-align=\"left\">Tối thiểu 0,01 lot = 1 oz</td></tr></tbody></table>\n</div>\n</figure>\n<p><strong>Tài liệu từng sàn được đối chiếu ngày 16/10/2026. Ô “Xem Specification” nghĩa là trader đọc Digits trong MT5 của chính tài khoản thay vì giả định kích thước pip. Bảng này không dùng để xếp hạng sàn.</strong></p>\n<p>BackComTrader không coi quy ước nào đúng duy nhất: công cụ tính khối lượng trên site dùng quy ước pip 0,1 USD. Tài liệu Exness và Vantage Academy lại dùng 0,01 USD cho mỗi pip vàng.</p>\n<h3 id=\"cach_kiem_digits_contract_size_va_tick_value_trong_mt5\">Cách Kiểm Digits, Contract Size Và Tick Value Trong MT5</h3>\n<p>Specification của MT5 không có trường “pip”, nên trader cần kiểm bốn mục quyết định bước giá và khối lượng:</p>\n<ol><li><strong>Mở Specification:</strong> Trong Market Watch, trader nhấp chuột phải vào mã vàng đang giao dịch rồi chọn “Specification”.</li><li><strong>Đọc Digits:</strong> Hai chữ số nghĩa là 1 point = 0,01 USD, còn ba chữ số nghĩa là 1 point = 0,001 USD.</li><li><strong>Đọc Contract size:</strong> Giá trị 100 nghĩa là 100 oz/lot, trong khi tài khoản Cent/Micro có thể ghi 1.</li><li><strong>Đọc Tick size và Tick value:</strong> Tick value chia Tick size cho biết số USD ứng với 1 USD giá trên 1 lot, ví dụ 1 ÷ 0,01 = 100 USD.</li></ol>\n<p>Tham khảo trực tiếp <a href=\"https://www.metatrader5.com/en/terminal/help/trading/market_watch\" target=\"_blank\" rel=\"noopener noreferrer\">hướng dẫn xem thông số mã giao dịch trong Market Watch của MetaTrader 5</a>.</p>\n<h2 id=\"cong_thuc_cach_tinh_pip_vang_theo_lot_va_hop_dong_100_oz\">Công Thức Cách Tính Pip Vàng Theo Lot Và Hợp Đồng 100 Oz</h2>\n<p>Với hợp đồng chuẩn, cách tính pip vàng cần ba đầu vào mà trader nên xác định trước khi đổi giá sang pip:</p>\n<ul><li><strong>Khoảng giá:</strong> Trader lấy chênh lệch giữa giá đóng và giá mở, tính bằng USD cho mỗi oz vàng.</li><li><strong>Contract size:</strong> Kích thước hợp đồng chuẩn trong các ví dụ là 100 oz cho mỗi 1 lot.</li><li><strong>Số lot:</strong> Một lot là 100 oz, 0,1 lot là 10 oz và 0,01 lot là 1 oz.</li></ul>\n<p>Các ví dụ dùng giá <strong>giả định 4.150,00 USD/oz</strong>, tài khoản USD và hợp đồng 100 oz.</p>\n<p>Với lệnh Buy, trader lấy giá đóng trừ giá mở, sau đó nhân với số ounce của vị thế:</p>\n<blockquote><p data-align=\"center\"><strong>Lãi/lỗ (USD) = (Giá đóng − Giá mở) × 100 × Số lot</strong></p>\n</blockquote>\n<p>Lệnh Sell đảo dấu chênh lệch, còn <strong>giá trị 1 pip vàng</strong> được tính bằng cách thay khoảng giá bằng kích thước pip:</p>\n<blockquote><p data-align=\"center\"><strong>Giá trị 1 pip (USD) = Kích thước pip × 100 × Số lot</strong></p>\n</blockquote>\n<p>Vì USD định giá XAU/USD, bước 0,01 USD vẫn đáng 1 USD trên 1 lot dù vàng ở 2.000 hay 4.150 USD/oz.</p>\n<p>Tại 4.150 USD/oz, 1 lot có <strong>giá trị danh nghĩa</strong> 415.000 USD, còn ký quỹ phụ thuộc đòn bẩy như giải thích trong bài <a href=\"/vi/cach-tinh-margin-margin-la-gi\">cách tính margin XAU/USD</a>.</p>\n<p>Tham khảo trực tiếp: <a href=\"https://cdn.icmarkets.com/uploads/Commodity+Specification+Sheet.pdf\" target=\"_blank\" rel=\"noopener noreferrer\">bảng thông số hàng hóa của IC Markets</a> ghi 100 oz/lot và khối lượng tối thiểu 1 oz.</p>\n<h3 id=\"1_lot_vang_bang_bao_nhieu_oz_gram_va_luong\">1 Lot Vàng Bằng Bao Nhiêu Oz, Gram Và Lượng?</h3>\n<p>Với câu hỏi <strong>1 lot vàng bằng bao nhiêu oz</strong>, tài khoản thường trong bảng trên có 100 troy ounce/lot. Theo <a href=\"https://www.nist.gov/system/files/documents/2017/05/09/Precious-Metals-Conversion-Information-march2015.pdf\" target=\"_blank\" rel=\"noopener noreferrer\">bảng quy đổi kim loại quý của NIST</a>, 1 troy ounce bằng 31,1034768 g. Theo cách quy đổi thông dụng, 1 lượng, hay 1 cây, bằng 37,5 g:</p>\n<ul><li><strong>1 lot:</strong> Vị thế gồm 100 oz ≈ 3.110,35 g ≈ 3,11 kg ≈ 82,94 lượng ≈ 829,4 chỉ vàng.</li><li><strong>0,1 lot:</strong> Vị thế gồm 10 oz, tức một phần mười quy mô của 1 lot chuẩn.</li><li><strong>0,01 lot:</strong> Vị thế gồm 1 oz ≈ 31,10 g ≈ 0,83 lượng ≈ 8,29 chỉ vàng.</li></ul>\n<p>CFD XAUUSD không giao nhận vàng vật chất, còn tài khoản Cent/Micro có hợp đồng 1 oz/lot tương ứng dòng 0,01 lot chuẩn. Vì vậy, câu trả lời cho <strong>1 lot vàng bằng bao nhiêu oz</strong> còn phụ thuộc loại tài khoản.</p>\n<h2 id=\"bang_gia_tri_1_pip_vang_cho_1_lot_01_lot_va_001_lot\">Bảng Giá Trị 1 Pip Vàng Cho 1 Lot, 0,1 Lot Và 0,01 Lot</h2>\n<figure><img width=\"1024\" height=\"576\" src=\"/assets/img/posts/uploads/2026/10/gia-tri-1-pip-vang-theo-lot-1024x576.webp\" alt=\"Cách tính pip vàng theo lot: bước 0,01 USD đáng 1 USD với 1 lot, 0,10 USD với 0,1 lot và 0,01 USD với 0,01 lot, hợp đồng 100 oz\" loading=\"lazy\" decoding=\"async\"><figcaption>Bảng Giá Trị 1 Pip Vàng Cho 1 Lot, 0,1 Lot Và 0,01 Lot</figcaption></figure>\n<p><strong>Giá trị 1 pip vàng</strong> nên được tra theo bước giá, với hợp đồng 100 oz và tài khoản USD:</p>\n<figure><div data-block=\"table\"><table><thead><tr><th data-align=\"center\">Bước giá vàng</th><th data-align=\"center\">1 lot</th><th data-align=\"center\">0,1 lot</th><th data-align=\"center\">0,01 lot</th></tr></thead><tbody><tr><td data-align=\"center\">0,001 USD, 1 point khi báo giá ba chữ số</td><td data-align=\"center\">0,10 USD</td><td data-align=\"center\">0,01 USD</td><td data-align=\"center\">0,001 USD</td></tr><tr><td data-align=\"center\">0,01 USD, 1 pip theo quy ước 0,01</td><td data-align=\"center\">1 USD</td><td data-align=\"center\">0,10 USD</td><td data-align=\"center\">0,01 USD</td></tr><tr><td data-align=\"center\">0,10 USD, 1 pip theo quy ước 0,1</td><td data-align=\"center\">10 USD</td><td data-align=\"center\">1 USD</td><td data-align=\"center\">0,10 USD</td></tr><tr><td data-align=\"center\">1 USD, “vàng chạy 1 giá”</td><td data-align=\"center\">100 USD</td><td data-align=\"center\">10 USD</td><td data-align=\"center\">1 USD</td></tr></tbody></table>\n</div>\n</figure>\n<p>Theo cách tính pip vàng này, bước 0,01 USD đáng 0,50 USD với 0,5 lot. Với mức 0,05 lot, cùng bước giá vàng này đáng 0,05 USD.</p>\n<p>Khi số dư hiển thị bằng USC, khoản 0,01 USD có thể hiện thành 1 USC.</p>\n<h3 id=\"vang_chay_1_gia_bang_bao_nhieu_pip_va_point\">Vàng Chạy 1 Giá Bằng Bao Nhiêu Pip Và Point?</h3>\n<ul><li><strong>Quy ước pip 0,01 USD:</strong> Khi giá đi 1 USD/oz, trader đếm được 100 pip theo quy ước này.</li><li><strong>Quy ước pip 0,1 USD:</strong> Cùng khoảng giá 1 USD/oz, trader đếm được 10 pip theo quy ước này.</li><li><strong>MT5:</strong> Báo giá hai chữ số ghi 100 point, còn báo giá ba chữ số ghi 1.000 point cho cùng khoảng giá.</li><li><strong>Giá trị tiền:</strong> Một lot tương ứng 100 USD, 0,1 lot là 10 USD và 0,01 lot là 1 USD.</li></ul>\n<h2 id=\"vi_du_cach_tinh_pip_vang_ra_lai_lo_va_khoi_luong_lenh\">Ví Dụ Cách Tính Pip Vàng Ra Lãi Lỗ Và Khối Lượng Lệnh</h2>\n<ol><li><strong>Buy 0,1 lot:</strong> Mở 4.150,00, đóng 4.158,50 USD/oz, nên lãi 8,50 × 100 × 0,1 = <strong>85 USD</strong>. Đó là 850 pip theo quy ước 0,01 hoặc 85 pip theo quy ước 0,1. Với MT5, cùng biến động hiện 850 point hay 8.500 point tùy Digits.</li><li><strong>Sell 0,05 lot chạm cắt lỗ:</strong> Mở 4.150,00, đóng 4.156,00, nên lỗ 6 × 100 × 0,05 = <strong>30 USD</strong>. Cùng biến động có thể được gọi là 600 pip hoặc 60 pip.</li><li><strong>Buy 1 lot:</strong> Mở 4.150,25, đóng 4.152,45, nên lãi 2,20 × 100 = <strong>220 USD</strong>, tương ứng 220 pip hoặc 22 pip.</li></ol>\n<h3 id=\"tinh_lot_vang_theo_so_tien_chap_nhan_mat\">Tính Lot Vàng Theo Số Tiền Chấp Nhận Mất</h3>\n<p>Trader có thể áp dụng <a href=\"/vi/quan-ly-von-forex-va-cach-tinh-lot\">cách tính lot theo quy tắc 1%</a> khi đã chọn mức cắt lỗ, còn cách đặt Stop Loss và lệnh chờ trên MT5 có trong bài <a href=\"/vi/cac-loai-lenh-trong-forex-lenh-cho\">các loại lệnh trong forex</a>. Với hợp đồng 100 oz, trader cần nhập khoảng cắt lỗ bằng đơn vị USD/oz:</p>\n<blockquote><p data-align=\"center\"><strong>Số lot = Số tiền rủi ro ÷ (Khoảng cắt lỗ × 100)</strong></p>\n</blockquote>\n<ul><li><strong>Rủi ro 100 USD, cắt lỗ cách 6 USD:</strong> Phép chia 100 ÷ 600 cho 0,1667 lot. Làm tròn xuống 0,16 lot thì mức lỗ theo giá dự kiến là 96 USD.</li><li><strong>Rủi ro 50 USD, cắt lỗ cách 5 USD:</strong> Phép chia 50 ÷ 500 cho đúng 0,10 lot, tương ứng mức rủi ro đã chọn.</li></ul>\n<p><a href=\"/vi/tools/position-size-calculator\">Công cụ tính khối lượng vào lệnh</a> dùng quy ước pip 0,1 USD, nên trader có thể nhập thẳng giá vào và giá cắt lỗ.</p>\n<p><strong>Cảnh báo:</strong> Nếu trader nhập 60 pip theo quy ước 0,01 USD vào công cụ dùng pip 0,1 USD, khoảng cắt lỗ bị hiểu thành 6 USD thay vì 0,60 USD, tức lớn gấp 10 lần so với dự định.</p>\n<h2 id=\"quy_doi_spread_va_hoan_phi_1_lot_vang_ra_usd\">Quy Đổi Spread Và Hoàn Phí 1 Lot Vàng Ra USD</h2>\n<figure><img width=\"1920\" height=\"1080\" src=\"/assets/img/posts/media/2026/11/chi-phi-spread-hoan-phi-1-lot-vang-rong.webp\" alt=\"Cách tính pip vàng khi quy đổi chi phí: spread giả định 0,25 USD/oz bằng 25 USD mỗi lot, trừ hoàn 9,59 USD còn 15,41 USD mỗi lot; 0,1 lot khoảng 1,54 USD, 10 lot 154,10 USD\" loading=\"lazy\" decoding=\"async\"><figcaption>Quy Đổi Spread Và Hoàn Phí 1 Lot Vàng Ra USD</figcaption></figure>\n<p>Spread là chênh lệch giữa giá Ask và Bid, tính bằng USD/oz. Chi phí trên một vị thế được tính bằng công thức sau:</p>\n<blockquote><p data-align=\"center\"><strong>Chi phí spread (USD) = Spread (USD/oz) × 100 × Số lot</strong></p>\n</blockquote>\n<p>Spread 0,01 USD/oz tốn 1 USD/lot chuẩn, còn bảng sau dùng <strong>spread giả định</strong> để minh họa phép quy đổi:</p>\n<figure><div data-block=\"table\"><table><thead><tr><th data-align=\"center\">Spread giả định (USD/oz)</th><th data-align=\"center\">1 lot</th><th data-align=\"center\">0,1 lot</th><th data-align=\"center\">MT5 hai chữ số</th><th data-align=\"center\">MT5 ba chữ số</th></tr></thead><tbody><tr><td data-align=\"center\">0,16</td><td data-align=\"center\">16 USD</td><td data-align=\"center\">1,60 USD</td><td data-align=\"center\">16 point</td><td data-align=\"center\">160 point</td></tr><tr><td data-align=\"center\">0,20</td><td data-align=\"center\">20 USD</td><td data-align=\"center\">2 USD</td><td data-align=\"center\">20 point</td><td data-align=\"center\">200 point</td></tr><tr><td data-align=\"center\">0,25</td><td data-align=\"center\">25 USD</td><td data-align=\"center\">2,50 USD</td><td data-align=\"center\">25 point</td><td data-align=\"center\">250 point</td></tr><tr><td data-align=\"center\">0,32</td><td data-align=\"center\">32 USD</td><td data-align=\"center\">3,20 USD</td><td data-align=\"center\">32 point</td><td data-align=\"center\">320 point</td></tr></tbody></table>\n</div>\n</figure>\n<p><strong>Spread trong bảng là giả định, không phải spread công bố của sàn nào.</strong> Spread 0,20 USD bằng 2 pip theo quy ước 0,1 USD, như cách quy đổi trong bài <a href=\"/vi/spread-la-gi-trong-forex\">spread là gì</a>. Commission khứ hồi 7 USD/lot trong thông số IC Markets Raw Spread cũng quy được thành 0,07 USD/oz, hay 7 point ở báo giá hai chữ số.</p>\n<h3 id=\"hoan_phi_1_lot_vang_quy_ra_usd_tren_moi_oz\">Hoàn Phí 1 Lot Vàng Quy Ra USD Trên Mỗi Oz</h3>\n<p>Hoàn phí tính theo lot giao dịch đủ điều kiện, kể cả lệnh lỗ, nên số tiền nhận được bằng:</p>\n<blockquote><p data-align=\"center\"><strong>Số tiền hoàn = Số lot × Mức hoàn mỗi lot</strong></p>\n</blockquote>\n<figure><div data-block=\"table\"><table><thead><tr><th data-align=\"left\">Sàn – tài khoản</th><th data-align=\"center\">1 lot</th><th data-align=\"center\">0,1 lot</th><th data-align=\"center\">0,01 lot (= 1 oz)</th></tr></thead><tbody><tr><td data-align=\"left\">Exness Standard</td><td data-align=\"center\">9,59 USD</td><td data-align=\"center\">0,959 USD</td><td data-align=\"center\">0,0959 USD</td></tr><tr><td data-align=\"left\">XM Standard</td><td data-align=\"center\">18 USD</td><td data-align=\"center\">1,80 USD</td><td data-align=\"center\">0,18 USD</td></tr><tr><td data-align=\"left\">XM Ultra Low</td><td data-align=\"center\">9 USD</td><td data-align=\"center\">0,90 USD</td><td data-align=\"center\">0,09 USD</td></tr><tr><td data-align=\"left\">HFM Premium</td><td data-align=\"center\">12 USD</td><td data-align=\"center\">1,20 USD</td><td data-align=\"center\">0,12 USD</td></tr><tr><td data-align=\"left\">HFM Pro</td><td data-align=\"center\">5,60 USD</td><td data-align=\"center\">0,56 USD</td><td data-align=\"center\">0,056 USD</td></tr><tr><td data-align=\"left\">Vantage Standard</td><td data-align=\"center\">khoảng 10 USD</td><td data-align=\"center\">khoảng 1 USD</td><td data-align=\"center\">khoảng 0,10 USD</td></tr><tr><td data-align=\"left\">IC Markets Standard</td><td data-align=\"center\">4 USD</td><td data-align=\"center\">0,40 USD</td><td data-align=\"center\">0,04 USD</td></tr><tr><td data-align=\"left\">IC Markets Raw Spread</td><td data-align=\"center\">2 USD</td><td data-align=\"center\">0,20 USD</td><td data-align=\"center\">0,02 USD</td></tr></tbody></table>\n</div>\n</figure>\n<p><strong>Mức hoàn được đối chiếu trên trang từng sàn ngày 20/11/2026 (cập nhật tháng 11/2026); mức Exness Standard và Vantage Standard đi theo spread nên thay đổi hằng ngày. Spread và commission khác nhau giữa các tài khoản, nên không dùng bảng để xếp hạng sàn.</strong></p>\n<p>Cột 0,01 lot cũng cho mức hoàn mỗi oz: 9,59 USD/lot bằng 0,0959 USD/oz, tương đương khoảng 9,6 point ở báo giá hai chữ số hoặc 96 point ở báo giá ba chữ số.</p>\n<p>Với spread Exness Standard <strong>giả định 0,25 USD/oz</strong>, commission bằng 0 và mức hoàn 9,59 USD/lot (cập nhật tháng 11/2026), chi phí ròng phụ thuộc khối lượng giao dịch. Một lot tốn <strong>15,41 USD</strong>, 0,1 lot khoảng <strong>1,54 USD</strong> và 10 lot tốn <strong>154,10 USD</strong>, như phân tích trong bài <a href=\"/vi/broker/exness\">backcom 1 lot vàng Exness</a>.</p>\n<p>Tra mức hoàn theo tài khoản tại <a href=\"/vi/broker\">bảng hoàn phí forex mỗi lot của từng sàn</a>. BackComTrader là đối tác giới thiệu (IB) của các sàn, còn phần hoàn cho trader được trích từ hoa hồng sàn trả theo <a href=\"/vi/risk-disclaimer\">điều khoản và cảnh báo rủi ro</a>.</p>\n<h2 id=\"cau_hoi_thuong_gap_ve_cach_tinh_pip_vang\">Câu Hỏi Thường Gặp Về Cách Tính Pip Vàng</h2>\n<div data-block=\"faq\"><details open><summary><h3 id=\"1_pip_vang_bang_bao_nhieu_usd_voi_001_lot\">1 Pip Vàng Bằng Bao Nhiêu USD Với 0,01 Lot?</h3>\n</summary><div data-role=\"answer\"><p>Theo quy ước 0,01 USD/oz, một pip trên 0,01 lot chuẩn đáng <strong>0,01 USD</strong>, còn pip 0,1 USD/oz đáng <strong>0,10 USD</strong>. Cả hai đều tạo 1 USD lãi hoặc lỗ khi giá đi 1 USD trên 1 oz, nên trader phải xác định quy ước trước khi tính.</p>\n</div>\n</details>\n<details><summary><h3 id=\"1_pip_vang_bang_bao_nhieu_point\">1 Pip Vàng Bằng Bao Nhiêu Point?</h3>\n</summary><div data-role=\"answer\"><p>Ở báo giá hai chữ số, pip 0,01 USD bằng 1 point, còn pip 0,1 USD bằng 10 point. Với báo giá ba chữ số, chúng lần lượt bằng 10 và 100 point, nên trader cần kiểm Digits trong Specification rồi đổi point về USD/oz.</p>\n</div>\n</details>\n<details><summary><h3 id=\"100_pip_vang_la_bao_nhieu_gia_va_bao_nhieu_usd\">100 Pip Vàng Là Bao Nhiêu Giá Và Bao Nhiêu USD?</h3>\n</summary><div data-role=\"answer\"><p>Nếu pip bằng 0,01 USD, 100 pip là <strong>1 USD giá</strong>: 100 USD với 1 lot hoặc 10 USD với 0,1 lot. Nếu pip bằng 0,1 USD, đó là <strong>10 USD giá</strong>: 1.000 USD hoặc 100 USD ở hai mức lot, nên trader cần ghi kèm khoảng giá USD/oz.</p>\n</div>\n</details>\n<details><summary><h3 id=\"gia_tri_1_pip_vang_co_doi_khi_gia_vang_tang_giam_khong\">Giá Trị 1 Pip Vàng Có Đổi Khi Giá Vàng Tăng Giảm Không?</h3>\n</summary><div data-role=\"answer\"><p>Không, nếu tài khoản giao dịch dùng USD và Contract size của vàng giữ nguyên. <strong>Giá trị 1 pip vàng</strong> phụ thuộc kích thước pip và số lot, vì USD định giá XAUUSD. Giá vàng tăng làm tăng giá trị danh nghĩa và có thể tăng ký quỹ, nhưng không đổi tiền trên mỗi pip.</p>\n</div>\n</details>\n<details><summary><h3 id=\"vi_sao_so_pip_tu_tinh_lech_10_hoac_100_lan_so_voi_mt5\">Vì Sao Số Pip Tự Tính Lệch 10 Hoặc 100 Lần So Với MT5?</h3>\n</summary><div data-role=\"answer\"><p>MT5 hiển thị point theo Digits, còn pip có thể bằng 0,01 hoặc 0,1 USD. Hai quy ước pip lệch 10 lần, còn pip 0,1 USD lệch 100 lần so với point của báo giá ba chữ số. Trader nên đổi về khoảng giá USD/oz để kiểm lãi lỗ hiển thị.</p>\n</div>\n</details>\n</div>\n<h2 id=\"ket_luan\">Kết Luận</h2>\n<p><strong>Cách tính pip vàng</strong> cần Contract size, Digits và quy ước pip 0,01 hay 0,1 USD, vì <strong>giá trị 1 pip vàng</strong> chỉ rõ ràng khi có đủ ba thông tin.</p>\n<p>Trader có thể nhập giá vào và giá cắt lỗ tại <a href=\"/vi/tools/position-size-calculator\">công cụ tính khối lượng vào lệnh</a> để tránh nhầm quy ước pip. Khi lệnh vàng đã có lãi, trader có thể dùng <a href=\"/vi/trailing-stop-la-gi-cach-cai-mt5\">trailing stop</a> để dời mức cắt lỗ theo giá, nhớ quy khoảng cách ra point theo số chữ số của báo giá.</p>\n<blockquote><p><strong>Disclaimer:</strong> Nội dung được BackComTrader tổng hợp để tham khảo, không phải khuyến nghị giao dịch. Vàng CFD có đòn bẩy có thể khiến trader mất toàn bộ vốn. Giá ví dụ là giả định, còn thông số hợp đồng, spread và hoàn phí có thể thay đổi theo tài khoản và thời điểm.</p>\n</blockquote>\n<aside data-block=\"top-brokers\" aria-label=\"Top sàn Forex uy tín 2026\"><p data-role=\"badge\">★ Đề xuất</p>\n<p data-role=\"title\">Top sàn Forex uy tín 2026</p>\n<ul><li><a href=\"https://go.backcom.io/exness\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/01/exness.webp\" alt=\"Exness\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Exness</strong><span data-role=\"rating\">4.9</span><span data-role=\"label\">100% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://go.backcom.io/xm\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/12/xm.webp\" alt=\"XM\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>XM</strong><span data-role=\"rating\">4.8</span><span data-role=\"label\">90% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://go.backcom.io/hfm\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/05/hfm.webp\" alt=\"HFM\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>HFM</strong><span data-role=\"rating\">4.7</span><span data-role=\"label\">100% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://go.backcom.io/vantage\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/03/idQAXq_VIl_logos.webp\" alt=\"Vantage\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Vantage</strong><span data-role=\"rating\">4.6</span><span data-role=\"label\">100% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://ic.com/?camp=95095\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/08/ICMarkets.webp\" alt=\"IC Markets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>IC Markets</strong><span data-role=\"rating\">4.6</span><span data-role=\"label\">Hoàn phí $4 / lot</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://vtm.pro/la5-com/vi/0kpZyuRX\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/04/vtmarkets.webp\" alt=\"VTMarkets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>VTMarkets</strong><span data-role=\"rating\">4.5</span><span data-role=\"label\">100% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://go.backcom.io/ecmarkets\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/04/ec-markets.webp\" alt=\"ECMarkets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>ECMarkets</strong><span data-role=\"rating\">4.4</span><span data-role=\"label\">100% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://ultgo.com/la-com/ENGLISH/BX0KiiF3\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/12/ultima.webp\" alt=\"Ultima\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Ultima</strong><span data-role=\"rating\">4.4</span><span data-role=\"label\">100% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li></ul>\n</aside>",
+ "faq": [
+  {
+   "q": "1 Pip Vàng Bằng Bao Nhiêu USD Với 0,01 Lot?",
+   "a": "Theo quy ước 0,01 USD/oz, một pip trên 0,01 lot chuẩn đáng 0,01 USD, còn pip 0,1 USD/oz đáng 0,10 USD. Cả hai đều tạo 1 USD lãi hoặc lỗ khi giá đi 1 USD trên 1 oz, nên trader phải xác định quy ước trước khi tính."
+  },
+  {
+   "q": "1 Pip Vàng Bằng Bao Nhiêu Point?",
+   "a": "Ở báo giá hai chữ số, pip 0,01 USD bằng 1 point, còn pip 0,1 USD bằng 10 point. Với báo giá ba chữ số, chúng lần lượt bằng 10 và 100 point, nên trader cần kiểm Digits trong Specification rồi đổi point về USD/oz."
+  },
+  {
+   "q": "100 Pip Vàng Là Bao Nhiêu Giá Và Bao Nhiêu USD?",
+   "a": "Nếu pip bằng 0,01 USD, 100 pip là 1 USD giá: 100 USD với 1 lot hoặc 10 USD với 0,1 lot. Nếu pip bằng 0,1 USD, đó là 10 USD giá: 1.000 USD hoặc 100 USD ở hai mức lot, nên trader cần ghi kèm khoảng giá USD/oz."
+  },
+  {
+   "q": "Giá Trị 1 Pip Vàng Có Đổi Khi Giá Vàng Tăng Giảm Không?",
+   "a": "Không, nếu tài khoản giao dịch dùng USD và Contract size của vàng giữ nguyên. Giá trị 1 pip vàng phụ thuộc kích thước pip và số lot, vì USD định giá XAUUSD. Giá vàng tăng làm tăng giá trị danh nghĩa và có thể tăng ký quỹ, nhưng không đổi tiền trên mỗi pip."
+  },
+  {
+   "q": "Vì Sao Số Pip Tự Tính Lệch 10 Hoặc 100 Lần So Với MT5?",
+   "a": "MT5 hiển thị point theo Digits, còn pip có thể bằng 0,01 hoặc 0,1 USD. Hai quy ước pip lệch 10 lần, còn pip 0,1 USD lệch 100 lần so với point của báo giá ba chữ số. Trader nên đổi về khoảng giá USD/oz để kiểm lãi lỗ hiển thị."
+  }
+ ],
+ "related": [
+  "sideway-la-gi-thi-truong-di-ngang-forex",
+  "cach-tinh-lot-xm-theo-loai-tai-khoan",
+  "san-forex-cho-scalping-tieu-chi-chon"
+ ],
+ "alternates": {
+  "vi": "/vi/cach-tinh-pip-vang-xauusd-theo-lot",
+  "en": "/en/how-to-calculate-gold-pips-xauusd"
+ },
+ "blocks": [
+  "faq",
+  "table",
+  "top-brokers"
+ ],
+ "source": "https://backcom.io/vi/cach-tinh-pip-vang-xauusd-theo-lot",
+ "listReadingMinutes": 13,
+ "images": [
+  "/assets/img/posts/uploads/2026/10/pip-va-point-gia-vang-xauusd-1024x576.webp",
+  "/assets/img/posts/uploads/2026/10/1-pip-vang-bang-bao-nhieu-usd-1024x576.webp",
+  "/assets/img/posts/uploads/2026/10/gia-tri-1-pip-vang-theo-lot-1024x576.webp",
+  "/assets/img/posts/media/2026/11/chi-phi-spread-hoan-phi-1-lot-vang-rong.webp",
+  "/assets/img/posts/uploads/2026/01/exness.webp",
+  "/assets/img/posts/uploads/2025/12/xm.webp",
+  "/assets/img/posts/uploads/2025/05/hfm.webp",
+  "/assets/img/posts/uploads/2026/03/idQAXq_VIl_logos.webp",
+  "/assets/img/posts/uploads/2026/08/ICMarkets.webp",
+  "/assets/img/posts/uploads/2026/04/vtmarkets.webp",
+  "/assets/img/posts/uploads/2026/04/ec-markets.webp",
+  "/assets/img/posts/uploads/2025/12/ultima.webp"
+ ],
+ "rating": {
+  "score": 0,
+  "count": 0
+ }
+}

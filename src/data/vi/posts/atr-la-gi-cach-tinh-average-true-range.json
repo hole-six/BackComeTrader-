@@ -1,0 +1,171 @@
+{
+ "slug": "atr-la-gi-cach-tinh-average-true-range",
+ "lang": "vi",
+ "url": "/vi/atr-la-gi-cach-tinh-average-true-range",
+ "title": "ATR Là Gì? Cách Tính Average True Range Và Dùng ATR Đặt Stop Loss, Chọn Lot",
+ "seoTitle": "ATR Là Gì? Cách Tính ATR 14 Và Dùng Để Đặt Stop Loss",
+ "description": "ATR là gì? Cách tính ATR 14 từ True Range, đọc chỉ báo ATR và dùng ATR đặt stop loss, chọn lot, kèm ví dụ thật trên biểu đồ vàng và EUR/USD.",
+ "excerpt": "Giải thích ATR từ True Range của từng nến, công thức làm mượt ATR 14 của Wilder, cách…",
+ "category": "phan-tich-ky-thuat",
+ "categoryName": "Phân Tích Kỹ Thuật",
+ "categories": [
+  "phan-tich-ky-thuat",
+  "forex"
+ ],
+ "tags": [
+  "Forex"
+ ],
+ "author": "backcom",
+ "reviewer": "jack",
+ "published": "2026-11-09",
+ "updated": "2026-11-09",
+ "publishedAt": "2026-11-09T00:00:00+00:00",
+ "updatedAt": "2026-11-09T04:06:09+00:00",
+ "readingMinutes": 14,
+ "cover": "/assets/img/posts/media/2026/11/atr-la-gi-thumbnail.webp",
+ "coverAlt": "ATR là gì: thước kẹp kim loại đo dải biên độ 3D màu xanh chanh trên bệ đá đen",
+ "coverCard": "/assets/img/posts/media/2026/11/atr-la-gi-thumbnail-card.webp",
+ "summaryLabel": "Tóm tắt",
+ "summary": "ATR (Average True Range) là chỉ báo đo mức dao động trung bình của giá trong một số nến gần nhất, tính bằng chính đơn vị giá như USD mỗi ounce với vàng, và không cho biết hướng giá. ATR làm mượt True Range của từng nến theo công thức Wilder, thường là ATR 14, để trader đặt stop theo độ rộng dao động thật rồi chọn lot cho khớp.",
+ "toc": [
+  {
+   "id": "atr_la_gi_chi_bao_do_bien_do_dao_dong_cua_gia",
+   "text": "ATR Là Gì? Chỉ Báo Đo Biên Độ Dao Động Của Giá",
+   "level": 2
+  },
+  {
+   "id": "cach_tinh_atr_true_range_va_cong_thuc_atr_14",
+   "text": "Cách Tính ATR: True Range Và Công Thức ATR 14",
+   "level": 2
+  },
+  {
+   "id": "true_range_cua_mot_nen",
+   "text": "True Range Của Một Nến",
+   "level": 3
+  },
+  {
+   "id": "cong_thuc_atr_14_theo_wilder",
+   "text": "Công Thức ATR 14 Theo Wilder",
+   "level": 3
+  },
+  {
+   "id": "chi_bao_atr_14_doc_the_nao_tren_bieu_do",
+   "text": "Chỉ Báo ATR 14 Đọc Thế Nào Trên Biểu Đồ",
+   "level": 2
+  },
+  {
+   "id": "dung_atr_dat_stop_loss_khoang_cach_theo_he_so",
+   "text": "Dùng ATR Đặt Stop Loss: Khoảng Cách Theo Hệ Số",
+   "level": 2
+  },
+  {
+   "id": "he_so_nao_bi_cham_thuong_xuyen_den_muc_nao",
+   "text": "Hệ Số Nào Bị Chạm Thường Xuyên Đến Mức Nào?",
+   "level": 3
+  },
+  {
+   "id": "vi_du_stop_co_dinh_va_stop_15_atr_tren_vang",
+   "text": "Ví Dụ: Stop Cố Định Và Stop 1,5 × ATR Trên Vàng",
+   "level": 3
+  },
+  {
+   "id": "dung_atr_chon_lot_tu_khoang_cach_stop_ra_khoi_luong",
+   "text": "Dùng ATR Chọn Lot: Từ Khoảng Cách Stop Ra Khối Lượng",
+   "level": 2
+  },
+  {
+   "id": "vi_du_eurusd",
+   "text": "Ví Dụ EUR/USD",
+   "level": 3
+  },
+  {
+   "id": "vi_du_vang",
+   "text": "Ví Dụ Vàng",
+   "level": 3
+  },
+  {
+   "id": "gioi_han_cua_atr_va_4_loi_hay_gap",
+   "text": "Giới Hạn Của ATR Và 4 Lỗi Hay Gặp",
+   "level": 2
+  },
+  {
+   "id": "cau_hoi_thuong_gap_ve_atr",
+   "text": "Câu Hỏi Thường Gặp Về ATR",
+   "level": 2
+  },
+  {
+   "id": "atr_14_la_gi",
+   "text": "ATR 14 Là Gì?",
+   "level": 3
+  },
+  {
+   "id": "atr_bao_nhieu_la_cao",
+   "text": "ATR Bao Nhiêu Là Cao?",
+   "level": 3
+  },
+  {
+   "id": "nen_dung_atr_de_vao_lenh_hay_chi_de_dat_stop",
+   "text": "Nên Dùng ATR Để Vào Lệnh Hay Chỉ Để Đặt Stop?",
+   "level": 3
+  },
+  {
+   "id": "atr_khac_gi_dai_bollinger",
+   "text": "ATR Khác Gì Dải Bollinger?",
+   "level": 3
+  },
+  {
+   "id": "ket_luan_atr_la_gi_va_dung_the_nao_cho_dung",
+   "text": "Kết Luận: ATR Là Gì Và Dùng Thế Nào Cho Đúng",
+   "level": 2
+  }
+ ],
+ "html": "<p>Trader đặt stop loss 40 USD trên vàng rồi bị quét ra chỉ sau vài phiên, trong khi giá vẫn đi đúng hướng ý tưởng ban đầu. Nguyên nhân thường nằm ở chỗ khoảng cách stop không được đo theo độ rộng dao động thật của thị trường, và đó chính là việc mà câu hỏi <strong>ATR là gì</strong> muốn trả lời.</p>\n<p>Trong bài viết này, BackComTrader sẽ đi qua những điều trader hay tra nhất về chỉ báo này:</p>\n<ul><li><strong>ATR là gì</strong> và vì sao chỉ báo này chỉ đo biên độ chứ không cho biết hướng giá.</li><li><strong>Cách tính ATR</strong> từ True Range của từng nến, kèm một ví dụ tính tay trên biểu đồ vàng thật.</li><li><strong>ATR 14 là gì</strong> và cách đọc chỉ báo ATR khi thị trường co lại hoặc giãn ra.</li><li>Cách <strong>dùng ATR đặt stop loss</strong> và chọn lot, có số liệu thống kê trên vàng và EUR/USD.</li></ul>\n<h2 id=\"atr_la_gi_chi_bao_do_bien_do_dao_dong_cua_gia\">ATR Là Gì? Chỉ Báo Đo Biên Độ Dao Động Của Giá</h2>\n<p><strong>ATR là gì?</strong> ATR (Average True Range) là chỉ báo đo mức dao động trung bình của giá trong một số nến gần nhất, tính bằng chính đơn vị giá của sản phẩm. Trên vàng ATR đọc bằng USD mỗi ounce, trên EUR/USD đọc bằng số lẻ thập phân hoặc pip.</p>\n<p>Điểm cần hiểu là ATR chỉ đo độ lớn của biến động. Theo <a href=\"https://www.tradingview.com/support/solutions/43000501823-average-true-range-atr/\">trang hướng dẫn ATR của TradingView</a>, đây là chỉ số dùng riêng để đo biến động, không đo hướng giá. Một nến giảm mạnh và một nến tăng mạnh cùng làm ATR tăng như nhau.</p>\n<p>J. Welles Wilder giới thiệu chỉ báo này năm 1978 trong cuốn <em>New Concepts in Technical Trading Systems</em>. Theo <a href=\"https://chartschool.stockcharts.com/table-of-contents/technical-indicators-and-overlays/technical-indicators/average-true-range-atr\">StockCharts ChartSchool</a>, ông thiết kế ATR chủ yếu cho hàng hóa và dữ liệu ngày, để bắt được những cú gap mà khoảng cao – thấp của nến bỏ sót.</p>\n<p>Vì vậy, trader nên nhìn ATR như một cái thước đo độ ồn của thị trường:</p>\n<ul><li>ATR cao nghĩa là mỗi nến đang chạy xa, stop hẹp rất dễ bị chạm.</li><li>ATR thấp nghĩa là thị trường đang co hẹp, cùng một mức stop trở nên rộng hơn so với nhịp giá.</li><li>ATR không báo mua hay bán, nên cần đi cùng một phương pháp xác định hướng.</li></ul>\n<h2 id=\"cach_tinh_atr_true_range_va_cong_thuc_atr_14\">Cách Tính ATR: True Range Và Công Thức ATR 14</h2>\n<figure><img src=\"/assets/img/posts/media/2026/11/true-range-gap-vang-31-08.webp\" alt=\"ATR là gì: cách tính ATR trên vàng, True Range nến 31/08/2026 bằng 84,30 USD vì gap giảm từ đóng cửa trước 4.529,90\" width=\"1920\" height=\"1080\" loading=\"lazy\" decoding=\"async\"><figcaption>Cách Tính ATR: True Range Và Công Thức ATR 14</figcaption></figure>\n<p><strong>Cách tính ATR</strong> gồm hai bước: tính True Range cho từng nến, rồi làm mượt các True Range đó theo công thức của Wilder. Cả hai bước đều đơn giản và tính tay được.</p>\n<h3 id=\"true_range_cua_mot_nen\">True Range Của Một Nến</h3>\n<p><strong>True Range (TR)</strong> là giá trị lớn nhất trong ba khoảng cách. Công thức đứng riêng một dòng:</p>\n<blockquote><p><strong>TR = lớn nhất của [Cao − Thấp ; |Cao − Đóng cửa trước| ; |Thấp − Đóng cửa trước|]</strong></p>\n</blockquote>\n<p>Lý do cần hai khoảng sau là gap. Khi giá mở cửa cách xa mức đóng cửa hôm trước, khoảng cao – thấp của riêng nến đó bỏ sót phần giá đã nhảy qua. True Range cộng phần nhảy đó vào.</p>\n<p>Ví dụ thật trên hợp đồng vàng tương lai COMEX (GC), nến ngày 31/08/2026:</p>\n<ul><li>Đóng cửa phiên trước (28/08): <strong>4.529,90</strong>.</li><li>Cao <strong>4.521,50</strong>, thấp <strong>4.445,60</strong>, nên Cao − Thấp = <strong>75,90</strong>.</li><li>|Cao − Đóng trước| = |4.521,50 − 4.529,90| = <strong>8,40</strong>.</li><li>|Thấp − Đóng trước| = |4.445,60 − 4.529,90| = <strong>84,30</strong>.</li></ul>\n<p>Giá trị lớn nhất là 84,30, nên TR của nến này bằng <strong>84,30 USD</strong>, lớn hơn 8,40 USD so với khoảng cao – thấp thuần túy. Nến mở cửa thấp hơn mức đóng trước nên phần gap giảm được tính vào.</p>\n<p><strong>Số liệu: nến ngày GC=F của Yahoo Finance, lấy ngày 08/11/2026, ATR tự tính theo cách Wilder. Đây là giá quá khứ, không phải khuyến nghị vào lệnh.</strong></p>\n<h3 id=\"cong_thuc_atr_14_theo_wilder\">Công Thức ATR 14 Theo Wilder</h3>\n<p><strong>ATR 14</strong> là trung bình làm mượt của 14 True Range gần nhất. Giá trị ATR đầu tiên là trung bình cộng của 14 True Range đầu, rồi từ nến thứ 15 trở đi áp dụng công thức:</p>\n<blockquote><p><strong>ATR hiện tại = (ATR trước × 13 + TR hiện tại) ÷ 14</strong></p>\n</blockquote>\n<p>Áp vào nến 31/08/2026 trên vàng, ATR của phiên trước là 107,54 và TR hiện tại là 84,30:</p>\n<ul><li>ATR mới = (107,54 × 13 + 84,30) ÷ 14 = (1.398,02 + 84,30) ÷ 14 = <strong>105,88</strong>.</li><li>Nến này có TR thấp hơn ATR cũ nên ATR giảm nhẹ, từ 107,54 xuống 105,88.</li></ul>\n<p>Cách làm mượt này gần với một đường trung bình động hàm mũ, nên mỗi nến mới chỉ kéo ATR lệch một phần nhỏ. TradingView mô tả cách làm mượt mặc định là RMA, tức trung bình động của Wilder. Trader chọn SMA, EMA hay WMA trong phần cài đặt thì con số sẽ lệch nhẹ.</p>\n<h2 id=\"chi_bao_atr_14_doc_the_nao_tren_bieu_do\">Chỉ Báo ATR 14 Đọc Thế Nào Trên Biểu Đồ</h2>\n<figure><img src=\"/assets/img/posts/media/2026/11/atr-14-bien-dong-gia-vang-2.webp\" alt=\"Chỉ báo ATR 14 trên vàng D1: ATR giảm từ 112,55 ngày 04/09/2026 xuống 75,41 ngày 29/10/2026\" width=\"1920\" height=\"1080\" loading=\"lazy\" decoding=\"async\"><figcaption>Chỉ Báo ATR 14 Đọc Thế Nào Trên Biểu Đồ</figcaption></figure>\n<p><strong>Chỉ báo ATR</strong> hiện ở khung riêng dưới biểu đồ giá dưới dạng một đường, và chu kỳ 14 là mặc định phổ biến nhất. Trader có thể đổi chu kỳ, nhưng chu kỳ ngắn làm ATR phản ứng nhanh hơn với một nến bất thường.</p>\n<p>Trên biểu đồ vàng ngày ở trên, ATR 14 đạt <strong>112,55</strong> vào 04/09/2026, rồi giảm dần xuống <strong>75,41</strong> vào 29/10/2026, thấp hơn khoảng 33%. Cũng trong thời gian đó giá vàng đi xuống chứ không đi lên, nên ATR giảm không đồng nghĩa với giá đảo chiều.</p>\n<p><strong>Số liệu: nến ngày GC=F của Yahoo Finance, lấy ngày 08/11/2026, ATR 14 tự tính theo Wilder. Đây là giá quá khứ, không phải khuyến nghị vào lệnh.</strong></p>\n<p>Khi đọc ATR, trader cần nhớ ba điều:</p>\n<ol><li><strong>ATR tăng:</strong> biên độ mỗi nến đang rộng ra, thường đi cùng tin tức mạnh hoặc xu hướng tăng tốc.</li><li><strong>ATR giảm:</strong> thị trường đang co hẹp và nhịp giá nhỏ lại, nhưng không báo trước thời điểm bùng phát.</li><li><strong>ATR không so được giữa các sản phẩm:</strong> 86,60 trên vàng và 0,00631 trên EUR/USD đo hai đơn vị khác nhau, nên chỉ so ATR của cùng một sản phẩm, cùng khung thời gian.</li></ol>\n<p>Cần lưu ý thêm rằng ATR ở khung H1 và khung D1 cho hai con số rất khác nhau. Trader giao dịch theo nhịp nhiều ngày nên đọc ATR ngày, còn trader lướt sóng trong phiên cần ATR của khung đang dùng để vào lệnh.</p>\n<p>Trên MetaTrader 5, ATR nằm trong nhóm chỉ báo Oscillators. <a href=\"https://www.metatrader5.com/en/terminal/help/indicators/oscillators/atr\">Trang trợ giúp của MetaTrader 5</a> mô tả ATR là trung bình động của True Range. Trang này không nói rõ kiểu làm mượt, nên con số trên MT5 có thể lệch nhẹ so với TradingView và trader nên đối chiếu trên chính nền tảng mình dùng.</p>\n<h2 id=\"dung_atr_dat_stop_loss_khoang_cach_theo_he_so\">Dùng ATR Đặt Stop Loss: Khoảng Cách Theo Hệ Số</h2>\n<figure><img src=\"/assets/img/posts/media/2026/11/stop-loss-1-5-atr-gia-vang.webp\" alt=\"Dùng ATR đặt stop loss trên vàng: stop cố định 40 USD bị quét ngày 22/10/2026, stop 1,5 lần ATR bị quét ngày 30/10\" width=\"1920\" height=\"1080\" loading=\"lazy\" decoding=\"async\"><figcaption>Dùng ATR Đặt Stop Loss: Khoảng Cách Theo Hệ Số</figcaption></figure>\n<p><strong>Dùng ATR đặt stop loss</strong> nghĩa là lấy khoảng cách từ giá vào lệnh đến stop bằng một hệ số nhân với ATR, thay cho một số pip cố định. Công thức cho lệnh mua:</p>\n<blockquote><p><strong>Stop loss lệnh mua = Giá vào lệnh − (Hệ số × ATR)</strong></p>\n</blockquote>\n<p>Lệnh bán thì cộng thay vì trừ. Bài <a href=\"/vi/stop-loss-la-gi-cach-dat-cat-lo\">stop loss là gì và cách đặt cắt lỗ</a> giải thích vì sao vị trí stop vẫn nên bám vào điểm vô hiệu hóa của ý tưởng, còn ATR dùng để kiểm tra stop có quá hẹp so với độ ồn hay không.</p>\n<h3 id=\"he_so_nao_bi_cham_thuong_xuyen_den_muc_nao\">Hệ Số Nào Bị Chạm Thường Xuyên Đến Mức Nào?</h3>\n<p>Để thấy hệ số ảnh hưởng ra sao, BackComTrader đếm trên dữ liệu ngày thật. Quy tắc đếm: coi mỗi nến đóng cửa là một điểm vào lệnh mua giả định, đặt mốc cách giá đóng cửa k × ATR(14) tại đúng nến đó, rồi xem giá thấp nhất của 1 phiên và 5 phiên kế tiếp có chạm mốc không. Đây là phép đo độ ồn, không phải chiến lược có lãi.</p>\n<div data-block=\"table\"><table><thead><tr><th>Khoảng cách mốc</th><th>Vàng (GC): chạm trong 1 phiên</th><th>Vàng: chạm trong 5 phiên</th><th>EUR/USD: chạm trong 1 phiên</th><th>EUR/USD: chạm trong 5 phiên</th></tr></thead><tbody><tr><td><strong>1 × ATR</strong></td><td>12,6%</td><td>40,3%</td><td>9,8%</td><td>44,2%</td></tr><tr><td><strong>1,5 × ATR</strong></td><td>4,8%</td><td>24,0%</td><td>3,7%</td><td>26,9%</td></tr><tr><td><strong>2 × ATR</strong></td><td>1,6%</td><td>15,1%</td><td>1,1%</td><td>15,3%</td></tr><tr><td><strong>3 × ATR</strong></td><td>0,5%</td><td>5,3%</td><td>0,0%</td><td>4,2%</td></tr><tr><td><strong>Cố định 40 USD (vàng) / 30 pip (EUR/USD)</strong></td><td>40,5%</td><td>68,0%</td><td>43,8%</td><td>74,0%</td></tr></tbody></table>\n</div>\n<p><strong>Số liệu: nến ngày GC=F và EURUSD=X của Yahoo Finance, lấy ngày 08/11/2026. Mẫu vàng 437 nến từ 06/02/2025 đến 30/10/2026, mẫu EUR/USD 457 nến từ 30/01/2025 đến 30/10/2026. Nến ngày EUR/USD gộp từ nến 1 giờ theo ngày UTC nên lệch nhẹ so với biểu đồ của sàn. Đây là giá quá khứ, không phải khuyến nghị vào lệnh.</strong></p>\n<p>Bảng cho thấy hai điều. Mốc cố định 40 USD trên vàng ứng với khoảng 0,4 lần ATR trung bình của mẫu (96,22 USD), nên bị chạm trong 5 phiên tới 68,0% số lần. Ngược lại mốc 2 × ATR chỉ bị chạm 15,1%. Tương tự, 30 pip trên EUR/USD ứng với khoảng 0,4 lần ATR trung bình (khoảng 72 pip).</p>\n<p>Bảng cũng không nói hệ số nào là đúng. Hệ số lớn ít bị quét nhưng buộc trader giảm lot, và bảng không đếm xem sau đó giá có đi đúng hướng hay không.</p>\n<h3 id=\"vi_du_stop_co_dinh_va_stop_15_atr_tren_vang\">Ví Dụ: Stop Cố Định Và Stop 1,5 × ATR Trên Vàng</h3>\n<p>Giả sử trader mua vàng tại giá đóng cửa ngày 14/10/2026 là <strong>4.107,90</strong>, khi ATR 14 bằng <strong>85,84</strong>. Hai cách đặt stop cho kết quả khác nhau:</p>\n<ul><li><strong>Stop cố định 40 USD:</strong> mức 4.067,90. Giá thấp ngày 22/10 là 4.036,80 nên stop bị quét ở phiên thứ 6 sau khi vào lệnh.</li><li><strong>Stop 1,5 × ATR:</strong> khoảng cách 1,5 × 85,84 = 128,76, làm tròn 128,80, nên stop ở 3.979,10. Stop này sống sót qua cú quét ngày 22/10, rồi bị quét ở ngày 30/10 khi giá thấp xuống 3.879,30, tức phiên thứ 12.</li></ul>\n<p>Trong 12 phiên đó giá đóng cửa cao nhất là 4.181,10 ngày 16/10, hơn giá vào 73,20 USD. Cả hai stop cuối cùng đều bị chạm, nên ví dụ này không chứng minh ATR \"thắng\". Điều nó cho thấy là stop theo ATR đứng ngoài nhiễu thông thường lâu hơn, đổi lại mỗi ounce thua lỗ rộng hơn (128,80 USD so với 40 USD).</p>\n<p><strong>Số liệu: nến ngày GC=F của Yahoo Finance, lấy ngày 08/11/2026, giả định khớp đúng tại giá stop, bỏ qua spread và trượt giá. Đây là giá quá khứ, không phải khuyến nghị vào lệnh.</strong></p>\n<h2 id=\"dung_atr_chon_lot_tu_khoang_cach_stop_ra_khoi_luong\">Dùng ATR Chọn Lot: Từ Khoảng Cách Stop Ra Khối Lượng</h2>\n<figure><img src=\"/assets/img/posts/media/2026/11/atr-chon-lot-tu-khoang-cach-stop.webp\" alt=\"Dùng ATR chọn lot: lot bằng số tiền rủi ro 1% chia cho khoảng cách stop 1,5 lần ATR nhân giá trị mỗi đơn vị giá của 1 lot\" width=\"1920\" height=\"1080\" loading=\"lazy\" decoding=\"async\"><figcaption>Dùng ATR Chọn Lot: Từ Khoảng Cách Stop Ra Khối Lượng</figcaption></figure>\n<p><strong>Dùng ATR chọn lot</strong> là chuyển khoảng cách stop thành khối lượng sao cho số tiền thua khi chạm stop đúng bằng mức rủi ro đã định. Khoảng cách stop càng rộng thì lot càng nhỏ. Công thức:</p>\n<blockquote><p><strong>Lot = Số tiền rủi ro ÷ (Khoảng cách stop × Giá trị mỗi đơn vị giá của 1 lot)</strong></p>\n</blockquote>\n<p>Bài <a href=\"/vi/quan-ly-von-forex-va-cach-tinh-lot\">quản lý vốn forex và cách tính lot</a> trình bày quy tắc 1% đầy đủ. Hai ví dụ dưới đây dùng ATR ngày 06/11/2026, tài khoản giả định 5.000 USD và rủi ro 1% tức 50 USD mỗi lệnh.</p>\n<h3 id=\"vi_du_eurusd\">Ví Dụ EUR/USD</h3>\n<p>ATR 14 ngày của EUR/USD ngày 06/11/2026 là 0,00631, tức khoảng <strong>63,1 pip</strong>. Hệ số 1,5 cho khoảng cách stop 94,7 pip. Một pip trên 1 lot EUR/USD là 10 USD với tài khoản USD, như trong bài <a href=\"/vi/pip-la-gi-cach-tinh-gia-tri-pip\">pip là gì và cách tính giá trị 1 pip</a>.</p>\n<ul><li>Lot = 50 ÷ (94,7 × 10) = <strong>0,053</strong>, làm tròn xuống <strong>0,05 lot</strong>.</li><li>Lỗ tối đa khi chạm stop = 0,05 × 94,7 × 10 = <strong>47,35 USD</strong>, thấp hơn mức 50 USD đã định.</li></ul>\n<h3 id=\"vi_du_vang\">Ví Dụ Vàng</h3>\n<p>ATR 14 ngày của vàng cùng ngày là 86,60 USD mỗi ounce, nên hệ số 1,5 cho khoảng cách stop <strong>129,90 USD</strong>. Phần lớn sàn quy ước 1 lot vàng bằng 100 ounce, nên mỗi 1 USD giá chạy là 100 USD mỗi lot. Trader nên kiểm tra thông số hợp đồng tại sàn mình dùng, theo bài <a href=\"/vi/cach-tinh-pip-vang-xauusd-theo-lot\">cách tính pip vàng theo lot</a>.</p>\n<ul><li>Lot = 50 ÷ (129,90 × 100) = <strong>0,0038</strong>, thấp hơn mức lot nhỏ nhất 0,01 mà nhiều sàn cho phép.</li><li>Nếu vẫn vào 0,01 lot, lỗ khi chạm stop là 129,90 USD, bằng <strong>2,6%</strong> tài khoản 5.000 USD.</li><li>Muốn giữ rủi ro 1% với 0,01 lot và stop 1,5 × ATR, tài khoản cần khoảng <strong>12.990 USD</strong>.</li></ul>\n<p>Lưu ý: vàng giao ngay XAUUSD tại sàn lệch một chút so với hợp đồng tương lai COMEX dùng trong bài, nên ATR trên nền tảng của trader sẽ khác vài đơn vị.</p>\n<p>Trader không cần tính tay mỗi lần vì <a href=\"/vi/tools/position-size-calculator\">máy tính cỡ lệnh của BackComTrader</a> nhận khoảng cách stop và mức rủi ro rồi trả ra lot ngay. Điều cần giữ là thứ tự: chọn stop trước, tính lot sau.</p>\n<h2 id=\"gioi_han_cua_atr_va_4_loi_hay_gap\">Giới Hạn Của ATR Và 4 Lỗi Hay Gặp</h2>\n<p><strong>ATR có giới hạn</strong> vì nó là trung bình của quá khứ gần. Khi thị trường chuyển trạng thái đột ngột, ATR luôn đến trễ. Bốn lỗi dưới đây thường gặp nhất:</p>\n<p><strong>1. Coi ATR là tín hiệu mua bán.</strong> ATR không có hướng. Trader cần một phương pháp khác để chọn bên mua hay bán, ví dụ đọc <a href=\"/vi/macd-la-gi-cach-doc-macd\">MACD</a> hoặc <a href=\"/vi/chi-bao-rsi-la-gi-cach-dung\">RSI</a> để xem động lượng.</p>\n<p><strong>2. Dùng ATR của khung sai.</strong> ATR H1 của vàng nhỏ hơn nhiều so với ATR ngày. Lệnh giữ nhiều ngày mà dùng ATR H1 thì stop gần như chắc chắn bị quét.</p>\n<p><strong>3. Quên tin tức và gap cuối tuần.</strong> ATR 14 pha loãng một nến cực lớn trong 14 nến. Trên vàng ngày 05/08/2026, True Range đạt 206,60 USD trong khi ATR liền trước là khoảng 92,63. Một phiên như vậy làm ATR nhảy lên 100,77 và giữ cao nhiều phiên sau.</p>\n<p><strong>4. Chọn hệ số theo cảm tính.</strong> Hệ số 1,5 đến 3 là thông lệ của nhiều trader chứ không phải quy tắc của Wilder. Trader nên thử trên dữ liệu quá khứ và tài khoản demo trước khi đưa vào lệnh thật.</p>\n<p>Ngoài ra, stop theo ATR vẫn không đảm bảo giá khớp đúng mức đặt. Gap qua cuối tuần hoặc tin tức mạnh có thể khiến lệnh khớp xa hơn, và spread của sàn cũng cộng thêm vào khoảng cách thực tế, như bài <a href=\"/vi/spread-la-gi-trong-forex\">spread là gì trong forex</a> phân tích.</p>\n<h2 id=\"cau_hoi_thuong_gap_ve_atr\">Câu Hỏi Thường Gặp Về ATR</h2>\n<div data-block=\"faq\"><details open><summary><h3 id=\"atr_14_la_gi\">ATR 14 Là Gì?</h3>\n</summary><div data-role=\"answer\"><p><strong>ATR 14</strong> là chỉ báo ATR tính trên 14 nến gần nhất, với 14 là chu kỳ mặc định của Wilder. Trên khung ngày, đó là biên độ trung bình của 14 phiên gần đây, có cộng cả phần gap. Chu kỳ ngắn hơn cho đường nhạy hơn, chu kỳ dài hơn cho đường êm hơn.</p>\n</div>\n</details>\n<details><summary><h3 id=\"atr_bao_nhieu_la_cao\">ATR Bao Nhiêu Là Cao?</h3>\n</summary><div data-role=\"answer\"><p>Không có ngưỡng chung, vì ATR phụ thuộc đơn vị giá của từng sản phẩm. Cách thực tế là so ATR hiện tại với chính lịch sử của sản phẩm đó. Ví dụ vàng có ATR 14 ở mức 112,55 vào tháng 9/2026 và 75,41 vào cuối tháng 10, nên mức 112 là cao so với giai đoạn đó.</p>\n</div>\n</details>\n<details><summary><h3 id=\"nen_dung_atr_de_vao_lenh_hay_chi_de_dat_stop\">Nên Dùng ATR Để Vào Lệnh Hay Chỉ Để Đặt Stop?</h3>\n</summary><div data-role=\"answer\"><p>ATR không cho tín hiệu vào lệnh vì nó không có hướng. Trader thường dùng ATR cho ba việc: kiểm tra stop có quá hẹp không, chọn lot theo khoảng cách stop, và nhận ra thị trường đang co hay giãn. Điểm vào lệnh vẫn cần một phương pháp riêng.</p>\n</div>\n</details>\n<details><summary><h3 id=\"atr_khac_gi_dai_bollinger\">ATR Khác Gì Dải Bollinger?</h3>\n</summary><div data-role=\"answer\"><p>Cả hai đều đo biến động nhưng bằng cách khác nhau. ATR dùng khoảng cao – thấp và gap của từng nến, còn dải Bollinger dùng độ lệch chuẩn của giá đóng cửa. ATR cho một con số khoảng cách, tiện cho việc đặt stop, còn Bollinger vẽ dải quanh giá.</p>\n</div>\n</details>\n</div>\n<h2 id=\"ket_luan_atr_la_gi_va_dung_the_nao_cho_dung\">Kết Luận: ATR Là Gì Và Dùng Thế Nào Cho Đúng</h2>\n<p><strong>ATR là gì</strong> có thể tóm lại thành ba ý: đó là trung bình làm mượt của True Range, đo độ rộng dao động chứ không đo hướng, và có tính theo đơn vị giá của từng sản phẩm. Trader cần nhìn đồng thời ba yếu tố gồm ATR của đúng khung thời gian, hệ số nhân và số tiền rủi ro cho mỗi lệnh.</p>\n<p>Việc nên làm ngay là mở biểu đồ đang dùng, thêm ATR 14, ghi lại giá trị hiện tại rồi thử tính khoảng cách stop và lot cho một lệnh giả định. Nếu muốn đi tiếp, trader có thể đọc bài <a href=\"/vi/lot-la-gi-1-lot-bang-bao-nhieu\">lot là gì và 1 lot bằng bao nhiêu</a> để nắm chắc khối lượng trước khi áp ATR vào lệnh thật.</p>\n<blockquote><p><strong>Disclaimer:</strong> Nội dung được BackComTrader tổng hợp nhằm mục đích cung cấp thông tin và tham khảo, không phải lời khuyên đầu tư, khuyến nghị giao dịch hay tư vấn tài chính. Số liệu và ví dụ là giá quá khứ, không đảm bảo kết quả trong tương lai. Giao dịch forex và vàng có rủi ro cao và trader có thể mất toàn bộ vốn.</p>\n</blockquote>\n<aside data-block=\"top-brokers\" aria-label=\"Top sàn Forex uy tín 2026\"><p data-role=\"badge\">★ Đề xuất</p>\n<p data-role=\"title\">Top sàn Forex uy tín 2026</p>\n<ul><li><a href=\"https://go.backcom.io/exness\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/01/exness.webp\" alt=\"Exness\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Exness</strong><span data-role=\"rating\">4.9</span><span data-role=\"label\">100% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://go.backcom.io/xm\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/12/xm.webp\" alt=\"XM\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>XM</strong><span data-role=\"rating\">4.8</span><span data-role=\"label\">90% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://go.backcom.io/hfm\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/05/hfm.webp\" alt=\"HFM\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>HFM</strong><span data-role=\"rating\">4.7</span><span data-role=\"label\">100% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://go.backcom.io/vantage\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/03/idQAXq_VIl_logos.webp\" alt=\"Vantage\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Vantage</strong><span data-role=\"rating\">4.6</span><span data-role=\"label\">100% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://ic.com/?camp=95095\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/08/ICMarkets.webp\" alt=\"IC Markets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>IC Markets</strong><span data-role=\"rating\">4.6</span><span data-role=\"label\">Hoàn phí $4 / lot</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://vtm.pro/la5-com/vi/0kpZyuRX\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/04/vtmarkets.webp\" alt=\"VTMarkets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>VTMarkets</strong><span data-role=\"rating\">4.5</span><span data-role=\"label\">100% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://go.backcom.io/ecmarkets\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/04/ec-markets.webp\" alt=\"ECMarkets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>ECMarkets</strong><span data-role=\"rating\">4.4</span><span data-role=\"label\">100% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://ultgo.com/la-com/ENGLISH/BX0KiiF3\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/12/ultima.webp\" alt=\"Ultima\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Ultima</strong><span data-role=\"rating\">4.4</span><span data-role=\"label\">100% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li></ul>\n</aside>",
+ "faq": [
+  {
+   "q": "ATR 14 Là Gì?",
+   "a": "ATR 14 là chỉ báo ATR tính trên 14 nến gần nhất, với 14 là chu kỳ mặc định của Wilder. Trên khung ngày, đó là biên độ trung bình của 14 phiên gần đây, có cộng cả phần gap. Chu kỳ ngắn hơn cho đường nhạy hơn, chu kỳ dài hơn cho đường êm hơn."
+  },
+  {
+   "q": "ATR Bao Nhiêu Là Cao?",
+   "a": "Không có ngưỡng chung, vì ATR phụ thuộc đơn vị giá của từng sản phẩm. Cách thực tế là so ATR hiện tại với chính lịch sử của sản phẩm đó. Ví dụ vàng có ATR 14 ở mức 112,55 vào tháng 9/2026 và 75,41 vào cuối tháng 10, nên mức 112 là cao so với giai đoạn đó."
+  },
+  {
+   "q": "Nên Dùng ATR Để Vào Lệnh Hay Chỉ Để Đặt Stop?",
+   "a": "ATR không cho tín hiệu vào lệnh vì nó không có hướng. Trader thường dùng ATR cho ba việc: kiểm tra stop có quá hẹp không, chọn lot theo khoảng cách stop, và nhận ra thị trường đang co hay giãn. Điểm vào lệnh vẫn cần một phương pháp riêng."
+  },
+  {
+   "q": "ATR Khác Gì Dải Bollinger?",
+   "a": "Cả hai đều đo biến động nhưng bằng cách khác nhau. ATR dùng khoảng cao – thấp và gap của từng nến, còn dải Bollinger dùng độ lệch chuẩn của giá đóng cửa. ATR cho một con số khoảng cách, tiện cho việc đặt stop, còn Bollinger vẽ dải quanh giá."
+  }
+ ],
+ "related": [
+  "open-interest-la-gi-cach-doc-futures-crypto",
+  "ichimoku-la-gi-cach-doc-ichimoku",
+  "cach-ve-trendline-duong-xu-huong"
+ ],
+ "alternates": {
+  "vi": "/vi/atr-la-gi-cach-tinh-average-true-range",
+  "en": "/en/atr-indicator-explained-average-true-range"
+ },
+ "blocks": [
+  "faq",
+  "table",
+  "top-brokers"
+ ],
+ "source": "https://backcom.io/vi/atr-la-gi-cach-tinh-average-true-range",
+ "listReadingMinutes": 13,
+ "images": [
+  "/assets/img/posts/media/2026/11/true-range-gap-vang-31-08.webp",
+  "/assets/img/posts/media/2026/11/atr-14-bien-dong-gia-vang-2.webp",
+  "/assets/img/posts/media/2026/11/stop-loss-1-5-atr-gia-vang.webp",
+  "/assets/img/posts/media/2026/11/atr-chon-lot-tu-khoang-cach-stop.webp",
+  "/assets/img/posts/uploads/2026/01/exness.webp",
+  "/assets/img/posts/uploads/2025/12/xm.webp",
+  "/assets/img/posts/uploads/2025/05/hfm.webp",
+  "/assets/img/posts/uploads/2026/03/idQAXq_VIl_logos.webp",
+  "/assets/img/posts/uploads/2026/08/ICMarkets.webp",
+  "/assets/img/posts/uploads/2026/04/vtmarkets.webp",
+  "/assets/img/posts/uploads/2026/04/ec-markets.webp",
+  "/assets/img/posts/uploads/2025/12/ultima.webp"
+ ]
+}

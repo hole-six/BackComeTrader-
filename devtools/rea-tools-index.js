@@ -1,0 +1,1 @@
+(() => { const m = document.querySelector('main'); return { links: [...m.querySelectorAll('a[href]')].map(a => a.getAttribute('href') + ' :: ' + a.innerText.replace(/\s+/g, ' ').slice(0, 120)), text: m.innerText.slice(0, 2500) }; })()

@@ -1,0 +1,458 @@
+[
+ {
+  "component": "OutletBoundary",
+  "props": {}
+ },
+ {
+  "component": "ViewportBoundary",
+  "props": {}
+ },
+ {
+  "component": "MetadataBoundary",
+  "props": {}
+ },
+ {
+  "component": "SpotlightRoot",
+  "props": {}
+ },
+ {
+  "component": "ThemeToggle",
+  "props": {
+   "label": "Đổi chế độ sáng/tối"
+  }
+ },
+ {
+  "component": "MenuBehaviour",
+  "props": {}
+ },
+ {
+  "component": "IconMark",
+  "props": {}
+ },
+ {
+  "component": "BrokerPageClient",
+  "props": {
+   "locale": "vi"
+  }
+ },
+ {
+  "component": "RevealRoot",
+  "props": {}
+ },
+ {
+  "component": "RebateCalc",
+  "props": {
+   "kind": "forex",
+   "tiers": [
+    {
+     "key": "supervip",
+     "label": "Standard — link Backcom Cao",
+     "hue": "#8dff08",
+     "icon": [
+      "$",
+      "svg",
+      null,
+      {
+       "viewBox": "0 0 24 24",
+       "width": 20,
+       "height": 20,
+       "fill": "none",
+       "stroke": "currentColor",
+       "strokeWidth": 1.8,
+       "strokeLinecap": "round",
+       "strokeLinejoin": "round",
+       "aria-hidden": true,
+       "children": [
+        [
+         "$",
+         "path",
+         null,
+         {
+          "d": "M4 20h16"
+         }
+        ],
+        [
+         "$",
+         "rect",
+         null,
+         {
+          "x": "5",
+          "y": "10",
+          "width": "3.2",
+          "height": "6.5",
+          "rx": "1"
+         }
+        ],
+        [
+         "$",
+         "rect",
+         null,
+         {
+          "x": "10.4",
+          "y": "5.5",
+          "width": "3.2",
+          "height": "11",
+          "rx": "1"
+         }
+        ],
+        [
+         "$",
+         "rect",
+         null,
+         {
+          "x": "15.8",
+          "y": "12",
+          "width": "3.2",
+          "height": "4.5",
+          "rx": "1"
+         }
+        ]
+       ]
+      }
+     ],
+     "art": [
+      "https://backcom.io/media/2026/11/anh-tai-khoan-vantage-standard-stp.webp"
+     ]
+    },
+    {
+     "key": "standard",
+     "label": "Standard STP (link thường)",
+     "hue": "#8dff08",
+     "icon": [
+      "$",
+      "svg",
+      null,
+      {
+       "viewBox": "0 0 24 24",
+       "width": 20,
+       "height": 20,
+       "fill": "none",
+       "stroke": "currentColor",
+       "strokeWidth": 1.8,
+       "strokeLinecap": "round",
+       "strokeLinejoin": "round",
+       "aria-hidden": true,
+       "children": [
+        [
+         "$",
+         "path",
+         null,
+         {
+          "d": "M4 20h16"
+         }
+        ],
+        [
+         "$",
+         "rect",
+         null,
+         {
+          "x": "5",
+          "y": "10",
+          "width": "3.2",
+          "height": "6.5",
+          "rx": "1"
+         }
+        ],
+        [
+         "$",
+         "rect",
+         null,
+         {
+          "x": "10.4",
+          "y": "5.5",
+          "width": "3.2",
+          "height": "11",
+          "rx": "1"
+         }
+        ],
+        [
+         "$",
+         "rect",
+         null,
+         {
+          "x": "15.8",
+          "y": "12",
+          "width": "3.2",
+          "height": "4.5",
+          "rx": "1"
+         }
+        ]
+       ]
+      }
+     ],
+     "art": [
+      "https://backcom.io/media/2026/11/anh-tai-khoan-vantage-standard-stp.webp"
+     ]
+    },
+    {
+     "key": "premium",
+     "label": "Premium Unlimited",
+     "hue": "#e9b872",
+     "icon": [
+      "$",
+      "svg",
+      null,
+      {
+       "viewBox": "0 0 24 24",
+       "width": 20,
+       "height": 20,
+       "fill": "none",
+       "stroke": "currentColor",
+       "strokeWidth": 1.8,
+       "strokeLinecap": "round",
+       "strokeLinejoin": "round",
+       "aria-hidden": true,
+       "children": [
+        [
+         "$",
+         "path",
+         null,
+         {
+          "d": "M4.5 16.5 3.5 7l4.8 3.6L12 5l3.7 5.6L20.5 7l-1 9.5h-15Z"
+         }
+        ],
+        [
+         "$",
+         "path",
+         null,
+         {
+          "d": "M5 20h14"
+         }
+        ]
+       ]
+      }
+     ],
+     "art": [
+      "https://backcom.io/media/2026/11/anh-tai-khoan-vantage-premium-unlimited.webp"
+     ]
+    },
+    {
+     "key": "raw",
+     "label": "RAW ECN",
+     "hue": "#2dd4bf",
+     "icon": [
+      "$",
+      "svg",
+      null,
+      {
+       "viewBox": "0 0 24 24",
+       "width": 20,
+       "height": 20,
+       "fill": "none",
+       "stroke": "currentColor",
+       "strokeWidth": 1.8,
+       "strokeLinecap": "round",
+       "strokeLinejoin": "round",
+       "aria-hidden": true,
+       "children": [
+        [
+         "$",
+         "circle",
+         null,
+         {
+          "cx": "6",
+          "cy": "6.5",
+          "r": "2.2"
+         }
+        ],
+        [
+         "$",
+         "circle",
+         null,
+         {
+          "cx": "18",
+          "cy": "6.5",
+          "r": "2.2"
+         }
+        ],
+        [
+         "$",
+         "circle",
+         null,
+         {
+          "cx": "12",
+          "cy": "17.5",
+          "r": "2.2"
+         }
+        ],
+        [
+         "$",
+         "path",
+         null,
+         {
+          "d": "M8.2 6.5h7.6M7.1 8.4l3.8 7.2M16.9 8.4l-3.8 7.2"
+         }
+        ]
+       ]
+      }
+     ],
+     "art": [
+      "https://backcom.io/media/2026/11/anh-tai-khoan-vantage-raw-ecn.webp"
+     ]
+    }
+   ],
+   "rows": [
+    {
+     "symbol": "XAUUSD",
+     "label": "Vàng (XAU/USD)",
+     "cells": {
+      "raw": 1.6,
+      "premium": 3.23,
+      "standard": 10,
+      "supervip": 18
+     }
+    },
+    {
+     "symbol": "EURUSD",
+     "label": "EUR/USD",
+     "cells": {
+      "raw": 1.6,
+      "premium": 1.54,
+      "standard": 6.12
+     }
+    },
+    {
+     "symbol": "GBPUSD",
+     "label": "GBP/USD",
+     "cells": {
+      "raw": 1.6,
+      "premium": 1.31,
+      "standard": 6.12
+     }
+    },
+    {
+     "symbol": "USDJPY",
+     "label": "USD/JPY",
+     "cells": {
+      "raw": 1.6,
+      "premium": 1.02,
+      "standard": 7.02
+     }
+    },
+    {
+     "symbol": "AUDUSD",
+     "label": "AUD/USD",
+     "cells": {
+      "raw": 1.6,
+      "premium": 1.5,
+      "standard": 6.91
+     }
+    },
+    {
+     "symbol": "USDCAD",
+     "label": "USD/CAD",
+     "cells": {
+      "raw": 1.6,
+      "premium": 2.06,
+      "standard": 6.07
+     }
+    },
+    {
+     "symbol": "USDCHF",
+     "label": "USD/CHF",
+     "cells": {
+      "raw": 1.6,
+      "premium": 2.65,
+      "standard": 8.74
+     }
+    },
+    {
+     "symbol": "EURJPY",
+     "label": "EUR/JPY",
+     "cells": {
+      "raw": 1.6,
+      "premium": 2.54,
+      "standard": 7.17
+     }
+    },
+    {
+     "symbol": "BTCUSD",
+     "label": "Bitcoin (BTC/USD)",
+     "cells": {
+      "raw": 7.66,
+      "premium": 4.76,
+      "standard": 7.66
+     }
+    },
+    {
+     "symbol": "ETHUSD",
+     "label": "Ethereum (ETH/USD)",
+     "cells": {
+      "raw": 1.35,
+      "premium": 0.84,
+      "standard": 1.35
+     }
+    }
+   ],
+   "tier": "supervip",
+   "symbol": "XAUUSD",
+   "s": {
+    "tier": "Loại tài khoản",
+    "symbol": "Mã giao dịch",
+    "lots": "Số lot mỗi tháng",
+    "quick": "Chọn nhanh",
+    "result": "Bạn nhận lại",
+    "month": "/ tháng",
+    "year": "mỗi năm",
+    "perLot": "/lot",
+    "cmp": "So sánh theo loại tài khoản",
+    "none": "Mã này không có ở loại tài khoản đã chọn — hãy đổi loại tài khoản khác.",
+    "note": "Ước tính theo bảng hoàn phí ở trên; số thực tế tính theo khối lượng đã đóng.",
+    "risk": "Hoàn phí làm giảm chi phí mỗi lệnh; nó không biến một chiến lược lỗ thành có lãi."
+   },
+   "cta": {
+    "href": "https://go.backcom.io/vantage-cao?utm_source=web-vi&utm_medium=broker_popup&utm_campaign=broker-vantage",
+    "label": "Nhận Hoàn Phí Ngay",
+    "target": "_blank",
+    "rel": "nofollow noopener sponsored"
+   }
+  }
+ },
+ {
+  "component": "BlogRating",
+  "props": {
+   "id": "/vi/broker/vantage",
+   "score": 0,
+   "count": 0,
+   "locale": "vi",
+   "size": 22,
+   "initial": {
+    "count": 0,
+    "sum": 0
+   },
+   "ariaLabel": "Chấm điểm Vantage",
+   "stack": true,
+   "tx": "$undefined"
+  }
+ },
+ {
+  "component": "TrackClicks",
+  "props": {}
+ },
+ {
+  "component": "SupportToggle",
+  "props": {
+   "label": "Liên hệ hỗ trợ",
+   "closeLabel": "Đóng"
+  }
+ },
+ {
+  "component": "BackToTop",
+  "props": {
+   "label": "Lên đầu trang"
+  }
+ },
+ {
+  "component": "ThemeToggle",
+  "props": {
+   "label": "Đổi chế độ sáng/tối",
+   "className": "absolute top-3 right-3 border border-edge sm:hidden"
+  }
+ },
+ {
+  "component": "CountUp",
+  "props": {
+   "value": "$$18"
+  }
+ }
+]

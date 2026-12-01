@@ -1,0 +1,439 @@
+{
+ "common": {
+  "navigation": {
+   "home": "Trang chủ",
+   "features": "Tính năng",
+   "pricing": "Bảng giá",
+   "contact": "Liên hệ",
+   "overview": "Tổng quan",
+   "exchanges": "Sàn giao dịch",
+   "campaigns": "Chiến dịch",
+   "rewards": "Phần thưởng",
+   "notifications": "Thông Báo",
+   "settings": "Cài Đặt"
+  },
+  "buttons": {
+   "getStarted": "Bắt đầu ngay",
+   "learnMore": "Tìm hiểu thêm",
+   "signUp": "Đăng ký",
+   "signIn": "Đăng nhập",
+   "cancel": "Hủy"
+  },
+  "language": "Ngôn ngữ",
+  "languages": {
+   "en": "Tiếng Anh",
+   "vi": "Tiếng Việt"
+  },
+  "copy": "Sao chép",
+  "copied": "Đã sao chép",
+  "error": "Lỗi",
+  "save": "Lưu",
+  "cancel": "Hủy",
+  "close": "Đóng",
+  "confirm": "Xác nhận",
+  "back": "Quay lại",
+  "next": "Tiếp tục",
+  "submit": "Gửi",
+  "delete": "Xóa",
+  "edit": "Sửa",
+  "view": "Xem",
+  "search": "Tìm kiếm",
+  "filter": "Lọc",
+  "sort": "Sắp xếp",
+  "refresh": "Làm mới",
+  "more": "Xem thêm",
+  "less": "Thu gọn",
+  "all": "Tất cả",
+  "none": "Không có",
+  "other": "Khác",
+  "yes": "Có",
+  "no": "Không",
+  "errors": {
+   "something_went_wrong": "Đã xảy ra lỗi. Vui lòng thử lại.",
+   "failed_to_load": "Không thể tải dữ liệu. Vui lòng thử lại.",
+   "failed_to_update": "Không thể cập nhật. Vui lòng thử lại.",
+   "network_error": "Lỗi kết nối. Vui lòng kiểm tra mạng của bạn."
+  },
+  "success": {
+   "notifications_marked_read": "Đã đánh dấu tất cả thông báo là đã đọc",
+   "general": "Thành công"
+  },
+  "time": {
+   "unknown": "Thời gian không xác định"
+  },
+  "status": {
+   "active": "Hoạt động",
+   "inactive": "Không hoạt động",
+   "pending": "Đang chờ",
+   "completed": "Hoàn thành",
+   "failed": "Thất bại",
+   "cancelled": "Đã hủy"
+  },
+  "loading": {
+   "countries": "Đang tải danh sách quốc gia...",
+   "general": "Đang tải..."
+  },
+  "select": {
+   "country": "Chọn quốc gia"
+  },
+  "telegram": {
+   "page_title": "Đăng nhập Telegram",
+   "page_description": "Đăng nhập bằng Telegram",
+   "title": "Đăng nhập Telegram",
+   "subtitle": "Xác thực tài khoản của bạn qua Telegram",
+   "processing": "Đang xử lý...",
+   "success": "Thành công!",
+   "error": "Có lỗi xảy ra",
+   "missing_data": "Thiếu thông tin xác thực từ Telegram",
+   "login_success": "Đăng nhập thành công! Đang chuyển hướng...",
+   "login_failed": "Đăng nhập thất bại",
+   "login_error": "Có lỗi xảy ra trong quá trình đăng nhập",
+   "no_data": "Không tìm thấy thông tin xác thực từ Telegram",
+   "registration_required": "Cần đăng ký! Đang chuyển hướng đến trang đăng ký...",
+   "login_with_email": "Đăng nhập bằng email",
+   "close_window": "Đóng cửa sổ",
+   "registration_notice": "Đăng ký Telegram: Tài khoản Telegram của bạn (ID: {{id}}) sẽ được liên kết với tài khoản này.",
+   "info_loaded": "Đã tải thông tin Telegram! Vui lòng hoàn thành đăng ký."
+  },
+  "telegram_link": {
+   "title": "Liên kết Telegram",
+   "description": "Đăng nhập nhanh từ Telegram và nhận cảnh báo bảo mật tài khoản.",
+   "benefits_title": "Lợi ích khi liên kết",
+   "quick_login": "Đăng nhập 1 chạm qua Telegram",
+   "benefit_1": "Cảnh báo bảo mật qua Telegram",
+   "benefit_2": "Điểm danh, dự đoán giá nhận thưởng",
+   "link_button": "Kết nối",
+   "success": "Liên kết Telegram thành công!",
+   "later": "Để sau"
+  },
+  "claimed": "Đã nhận",
+  "claim": "Nhận",
+  "claiming": "Đang nhận...",
+  "start": "Bắt đầu",
+  "pending": "Đang chờ",
+  "points": "Điểm",
+  "join_group": "Tham gia nhóm",
+  "two_factor": {
+   "title": "Xác thực hai lớp",
+   "description": "Nhập mã xác thực từ ứng dụng Authenticator để tiếp tục.",
+   "code_label": "Mã xác thực",
+   "code_required": "Vui lòng nhập mã 6 số",
+   "verify": "Xác thực",
+   "verifying": "Đang xác thực...",
+   "recovery_label": "Mã khôi phục",
+   "use_recovery": "Dùng mã khôi phục",
+   "use_app": "Dùng mã trong app xác thực",
+   "recovery_hint": "10 ký tự chữ và số, phân biệt chữ hoa và chữ thường. Mỗi mã chỉ dùng được một lần.",
+   "recovery_required": "Vui lòng nhập đủ mã khôi phục 10 ký tự"
+  },
+  "email_gate": {
+   "title": "Xác minh email của bạn",
+   "subtitle": "Bước cuối để bảo vệ tài khoản và mở khoá điểm danh, nhận thưởng.",
+   "hint": "Nhập mã 6 số vừa gửi tới",
+   "placeholder": "Mã 6 số",
+   "submit": "Xác minh",
+   "resend": "Gửi lại mã",
+   "resend_in": "Gửi lại sau {{s}}s",
+   "sent": "Đã gửi mã mới.",
+   "verified": "Đã xác minh email.",
+   "invalid": "Mã không đúng hoặc đã hết hạn.",
+   "send_failed": "Chưa gửi được mã, vui lòng thử lại.",
+   "logout": "Dùng tài khoản khác"
+  }
+ },
+ "auth/login": {
+  "meta": {
+   "title": "Đăng nhập",
+   "description": "Đăng nhập vào tài khoản Backcom của bạn."
+  },
+  "title": "Đăng nhập",
+  "subtitle": "Chào mừng trở lại! Vui lòng nhập thông tin",
+  "description": "Quản lý phần thưởng crypto của bạn",
+  "intro": {
+   "title": "Giao Dịch Thông Minh",
+   "subtitle": "Với Backcom.io",
+   "description": "Tham gia cùng hàng nghìn Smart Trader để nhận hoàn tiền trên mỗi giao dịch",
+   "partners": "Đối Tác Của Các Sàn Giao Dịch Hàng Đầu"
+  },
+  "form": {
+   "email": {
+    "label": "Địa chỉ Email",
+    "placeholder": "Nhập địa chỉ email của bạn"
+   },
+   "password": {
+    "label": "Mật khẩu",
+    "placeholder": "Nhập mật khẩu của bạn"
+   },
+   "remember": "Ghi nhớ đăng nhập",
+   "forgot_password": "Quên mật khẩu?",
+   "submit": "Đăng nhập",
+   "submitting": "Đang đăng nhập..."
+  },
+  "divider": "Hoặc tiếp tục với",
+  "social": {
+   "google": "Tiếp tục với Google",
+   "github": "Tiếp tục với GitHub"
+  },
+  "footer": {
+   "no_account": "Chưa có tài khoản?",
+   "sign_up": "Đăng ký ngay",
+   "terms": "Bằng cách đăng nhập, bạn đồng ý với",
+   "terms_link": "Điều khoản dịch vụ",
+   "and": "và",
+   "privacy_link": "Chính sách bảo mật"
+  },
+  "errors": {
+   "invalid_credentials": "Email hoặc mật khẩu không đúng",
+   "email_required": "Email là bắt buộc",
+   "email_invalid": "Vui lòng nhập địa chỉ email hợp lệ",
+   "password_required": "Mật khẩu là bắt buộc",
+   "password_min": "Mật khẩu phải có ít nhất 6 ký tự",
+   "login_failed": "Email hoặc mật khẩu không đúng",
+   "network_error": "Lỗi kết nối. Vui lòng kiểm tra lại mạng",
+   "email_not_verified": "Địa chỉ email của bạn chưa được xác thực",
+   "invalid_verification_code": "Mã xác thực không hợp lệ",
+   "verification_error": "Đã xảy ra lỗi trong quá trình xác thực"
+  },
+  "success": {
+   "login": "Đăng nhập thành công!",
+   "redirect": "Đang chuyển hướng...",
+   "login_successful": "Đăng nhập thành công!"
+  },
+  "actions": {
+   "verify_now": "Xác thực ngay",
+   "back": "Quay lại"
+  },
+  "forgot_password": {
+   "title": "Đặt lại mật khẩu",
+   "description": "Nhập địa chỉ email của bạn và chúng tôi sẽ gửi cho bạn liên kết để đặt lại mật khẩu.",
+   "send": "Gửi liên kết đặt lại",
+   "sending": "Đang gửi...",
+   "success": "Email đặt lại mật khẩu đã được gửi",
+   "error": "Không thể gửi email đặt lại mật khẩu",
+   "check_email": "Kiểm tra email của bạn",
+   "success_message": "Chúng tôi đã gửi cho bạn liên kết đặt lại mật khẩu. Vui lòng kiểm tra hộp thư của bạn.",
+   "back_to_login": "Quay lại đăng nhập",
+   "resend": "Gửi Lại Liên Kết",
+   "resend_in": "Gửi Lại Sau {{time}}",
+   "spam_tip": "Chưa thấy thư sau 1–2 phút? Bạn xem cả mục Spam / Quảng Cáo. Nếu gửi lại, chỉ liên kết trong thư mới nhất còn dùng được.",
+   "not_found": "Email này chưa có tài khoản Backcom.io. Bạn kiểm tra lại chính tả, hoặc đăng nhập bằng Google nếu đã đăng ký bằng Google."
+  },
+  "google": {
+   "or": "hoặc",
+   "continue": "Tiếp tục với Google",
+   "title": "Đăng Nhập Bằng Google",
+   "signing_in": "Đang đăng nhập…",
+   "failed": "Đăng nhập Google thất bại. Vui lòng thử lại.",
+   "back": "Quay lại đăng nhập",
+   "err_admin": "Tài khoản admin phải đăng nhập bằng email, mật khẩu và 2FA.",
+   "err_suspended": "Tài khoản này đã bị khoá.",
+   "err_unverified": "Email Google của bạn chưa được xác minh.",
+   "err_cancelled": "Bạn đã huỷ đăng nhập Google.",
+   "err_throttled": "Thử quá nhiều lần. Vui lòng đợi một phút rồi thử lại."
+  }
+ },
+ "auth/reset-password": {
+  "meta": {
+   "title": "Đặt lại mật khẩu"
+  },
+  "title": "Đặt lại mật khẩu",
+  "subtitle": "Chọn mật khẩu mới cho tài khoản của bạn",
+  "form": {
+   "password": {
+    "label": "Mật khẩu mới",
+    "placeholder": "Ít nhất 8 ký tự"
+   },
+   "confirm_password": {
+    "label": "Xác nhận mật khẩu mới",
+    "placeholder": "Nhập lại mật khẩu mới"
+   },
+   "submit": "Đặt lại mật khẩu",
+   "submitting": "Đang đặt lại..."
+  },
+  "footer": {
+   "remember": "Nhớ mật khẩu rồi?",
+   "sign_in": "Đăng nhập"
+  },
+  "errors": {
+   "password_required": "Vui lòng nhập mật khẩu",
+   "password_min": "Mật khẩu phải có ít nhất 8 ký tự",
+   "confirm_required": "Vui lòng xác nhận mật khẩu",
+   "passwords_not_match": "Mật khẩu không khớp",
+   "invalid_token": "Liên kết đặt lại không hợp lệ hoặc thiếu mã. Vui lòng yêu cầu liên kết mới.",
+   "failed": "Không thể đặt lại mật khẩu."
+  },
+  "success": {
+   "done": "Đặt lại mật khẩu thành công!",
+   "redirect": "Đang chuyển đến trang đăng nhập..."
+  }
+ },
+ "auth/forgot-password": {
+  "title": "Quên mật khẩu",
+  "subtitle": "Nhập địa chỉ email và chúng tôi sẽ gửi liên kết đặt lại cho bạn",
+  "form": {
+   "email": {
+    "label": "Địa chỉ email",
+    "placeholder": "Nhập địa chỉ email của bạn"
+   },
+   "submit": "Gửi liên kết đặt lại",
+   "submitting": "Đang gửi..."
+  },
+  "footer": {
+   "remember": "Nhớ mật khẩu của bạn?",
+   "back_to_login": "Quay lại đăng nhập"
+  },
+  "errors": {
+   "email_required": "Email là bắt buộc",
+   "email_invalid": "Vui lòng nhập địa chỉ email hợp lệ",
+   "email_not_found": "Không tìm thấy tài khoản với địa chỉ email này",
+   "send_failed": "Không thể gửi email đặt lại. Vui lòng thử lại.",
+   "network_error": "Lỗi kết nối. Vui lòng kiểm tra mạng của bạn."
+  },
+  "success": {
+   "email_sent": "Liên kết đặt lại đã được gửi!",
+   "check_inbox": "Vui lòng kiểm tra hộp thư của bạn để lấy liên kết đặt lại mật khẩu",
+   "redirect": "Đang chuyển hướng đến đăng nhập..."
+  }
+ },
+ "auth/register": {
+  "meta": {
+   "title": "Đăng ký",
+   "description": "Tạo tài khoản Backcom mới."
+  },
+  "title": "Đăng ký",
+  "subtitle": "Chào mừng! Vui lòng nhập thông tin của bạn",
+  "intro": {
+   "title": "Trade more.",
+   "subtitle": "Pay less.",
+   "description": "Ngày nào bạn cũng trả phí cho sàn mà chẳng nhận lại gì. Với Backcom.io, mỗi lệnh đều được hoàn.",
+   "badge_count": "10K+",
+   "badge_label": "trader tin dùng",
+   "partners": "Đối tác các sàn hàng đầu"
+  },
+  "form": {
+   "first_name": {
+    "label": "Tên",
+    "placeholder": "Nhập tên của bạn"
+   },
+   "last_name": {
+    "label": "Họ",
+    "placeholder": "Nhập họ của bạn"
+   },
+   "country": {
+    "label": "Quốc gia",
+    "placeholder": "Chọn quốc gia của bạn",
+    "loading": "Đang tải danh sách quốc gia...",
+    "search_placeholder": "Tìm kiếm quốc gia",
+    "no_results": "Không tìm thấy quốc gia nào"
+   },
+   "email": {
+    "label": "Địa chỉ email",
+    "placeholder": "Nhập địa chỉ email của bạn",
+    "note": "Vui lòng sử dụng địa chỉ email chính xác. Xác thực OTP qua email sẽ được yêu cầu khi rút tiền."
+   },
+   "phone": {
+    "label": "Số điện thoại",
+    "placeholder": "912 345 678"
+   },
+   "telegram_username": {
+    "label": "Telegram Username",
+    "placeholder": "username"
+   },
+   "optional": "Tùy chọn",
+   "telegram_notice": "Telegram: ID {{telegramId}} sẽ được liên kết.",
+   "password": {
+    "label": "Mật khẩu",
+    "placeholder": "Nhập mật khẩu của bạn",
+    "title": "Tạo mật khẩu",
+    "subtitle": "Tạo mật khẩu bảo mật cho tài khoản của bạn",
+    "requirements": "Yêu cầu mật khẩu",
+    "rules": {
+     "min": "Từ 8 ký tự",
+     "upper": "Chữ in hoa",
+     "lower": "Chữ thường",
+     "number": "Chữ số"
+    }
+   },
+   "next": "Tiếp tục",
+   "confirm_password": {
+    "label": "Xác nhận mật khẩu",
+    "placeholder": "Nhập lại mật khẩu của bạn"
+   },
+   "referral_code": {
+    "label": "Mã giới thiệu",
+    "placeholder": "Nhập mã giới thiệu",
+    "optional": "Tùy chọn"
+   },
+   "terms": "Tôi đồng ý với Điều khoản dịch vụ và Chính sách bảo mật",
+   "newsletter": "Đăng ký nhận bản tin cập nhật",
+   "submit": "Tạo tài khoản",
+   "submitting": "Đang tạo tài khoản...",
+   "forgot_password": "Quên mật khẩu?"
+  },
+  "divider": "Hoặc đăng ký với",
+  "social": {
+   "google": "Đăng ký với Google",
+   "github": "Đăng ký với GitHub"
+  },
+  "footer": {
+   "have_account": "Bạn đã có tài khoản?",
+   "sign_in": "Đăng nhập ngay"
+  },
+  "actions": {
+   "back": "Quay lại"
+  },
+  "errors": {
+   "first_name_required": "Tên là bắt buộc",
+   "last_name_required": "Họ là bắt buộc",
+   "email_required": "Email là bắt buộc",
+   "email_invalid": "Vui lòng nhập địa chỉ email hợp lệ",
+   "email_exists": "Email đã tồn tại",
+   "password_required": "Mật khẩu là bắt buộc",
+   "password_min": "Mật khẩu phải có ít nhất 8 ký tự",
+   "password_weak": "Mật khẩu phải chứa chữ hoa, chữ thường, số và ký tự đặc biệt",
+   "confirm_password_required": "Vui lòng xác nhận mật khẩu",
+   "passwords_not_match": "Mật khẩu không khớp",
+   "password_must_match": "Mật khẩu phải khớp",
+   "password_min_6": "Mật khẩu phải có ít nhất 6 ký tự",
+   "password_uppercase": "Mật khẩu phải chứa ít nhất một chữ hoa",
+   "password_lowercase": "Mật khẩu phải chứa ít nhất một chữ thường",
+   "password_number": "Mật khẩu phải chứa ít nhất một số",
+   "terms_required": "Bạn phải đồng ý với điều khoản và điều kiện",
+   "registration_failed": "Đăng ký thất bại. Vui lòng thử lại.",
+   "network_error": "Lỗi kết nối. Vui lòng kiểm tra mạng của bạn.",
+   "email_pending_verification": "Email này đã được đăng ký nhưng chưa xác thực",
+   "terms_required_message": "Bạn phải đồng ý với Điều khoản dịch vụ và Chính sách bảo mật",
+   "country_detection_failed": "Không thể xác định quốc gia của bạn. Vui lòng thử lại.",
+   "registration_failed_generic": "Đăng ký thất bại",
+   "connection_error": "Không thể kết nối đến máy chủ. Vui lòng thử lại.",
+   "registration_success": "Đăng ký thành công! Chào mừng đến với Backcom!",
+   "registration_success_verify": "Đăng ký thành công! Vui lòng xác thực email của bạn.",
+   "phone_required": "Vui lòng nhập số điện thoại.",
+   "phone_invalid": "Số điện thoại không hợp lệ. Hãy kiểm tra mã quốc gia và số.",
+   "phone_taken": "Số điện thoại này đã được dùng cho một tài khoản Backcom khác."
+  },
+  "confirm": {
+   "resend_verification": "Email này đã được đăng ký nhưng chưa xác thực. Bạn có muốn gửi lại email xác thực không?"
+  },
+  "success": {
+   "registration": "Tạo tài khoản thành công!",
+   "verification_sent": "Email xác thực đã được gửi đến hộp thư của bạn",
+   "redirect": "Đang chuyển hướng đến đăng nhập..."
+  },
+  "forgot_password": {
+   "title": "Đặt lại mật khẩu",
+   "description": "Nhập địa chỉ email của bạn và chúng tôi sẽ gửi cho bạn liên kết để đặt lại mật khẩu.",
+   "send": "Gửi liên kết đặt lại",
+   "sending": "Đang gửi...",
+   "success": "Email đặt lại mật khẩu đã được gửi",
+   "error": "Không thể gửi email đặt lại mật khẩu",
+   "check_email": "Kiểm tra email của bạn",
+   "success_message": "Chúng tôi đã gửi cho bạn liên kết đặt lại mật khẩu. Vui lòng kiểm tra hộp thư của bạn.",
+   "back_to_login": "Quay lại đăng nhập"
+  },
+  "google": {
+   "continue": "Đăng ký bằng Google",
+   "or": "hoặc đăng ký bằng email"
+  }
+ }
+}

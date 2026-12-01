@@ -1,0 +1,3 @@
+@keyframes bcfg-sweep{from{transform:rotate(-90deg)}to{transform:rotate(var(--bcfg-angle))}}
+.bcfg-needle{transform-origin:120px 120px;transform:rotate(var(--bcfg-angle));animation:bcfg-sweep 1.2s cubic-bezier(.2,.8,.2,1) both}
+@media (prefers-reduced-motion:reduce){.bcfg-needle{animation:none}}

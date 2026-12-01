@@ -1,0 +1,189 @@
+{
+ "slug": "what-is-leverage-in-forex",
+ "lang": "en",
+ "url": "/en/what-is-leverage-in-forex",
+ "title": "What Is Leverage In Forex? How To Calculate It And Choose A Level",
+ "seoTitle": "What Is Leverage In Forex? How To Calculate It And Use It",
+ "description": "What is leverage in forex? See margin and stop-out examples for EURUSD and gold, effective leverage, and five brokers' advertised limits.",
+ "excerpt": "A high account leverage setting lowers required margin but does not change pip value at a fixed lot…",
+ "category": "knowledge",
+ "categoryName": "Trading Basics",
+ "categories": [
+  "knowledge",
+  "forex"
+ ],
+ "tags": [
+  "Forex"
+ ],
+ "author": "bermouth",
+ "reviewer": "",
+ "published": "2026-10-14",
+ "updated": "2026-10-15",
+ "publishedAt": "2026-10-14T00:00:00+00:00",
+ "updatedAt": "2026-10-15T09:23:15+00:00",
+ "readingMinutes": 10,
+ "cover": "/assets/img/posts/uploads/2026/10/what-is-leverage-in-forex-thumbnail.webp",
+ "coverAlt": "What is leverage in forex: 1:500 leverage, margin, lot size and stop out explained for forex traders",
+ "coverCard": "/assets/img/posts/uploads/2026/10/what-is-leverage-in-forex-thumbnail-768x432.webp",
+ "summaryLabel": "Summary",
+ "summary": "A high account leverage setting lowers required margin but does not change pip value at a fixed lot size. Compare effective exposure, stop-out examples and broker limits.",
+ "toc": [
+  {
+   "id": "what_is_leverage_in_forex",
+   "text": "What Is Leverage In Forex?",
+   "level": 2
+  },
+  {
+   "id": "what_does_forex_leverage_do",
+   "text": "What Does Forex Leverage Do?",
+   "level": 3
+  },
+  {
+   "id": "how_do_account_leverage_and_effective_leverage_differ",
+   "text": "How Do Account Leverage And Effective Leverage Differ?",
+   "level": 3
+  },
+  {
+   "id": "how_to_calculate_forex_leverage_margin_and_maximum_lot_size",
+   "text": "How To Calculate Forex Leverage, Margin And Maximum Lot Size",
+   "level": 2
+  },
+  {
+   "id": "what_does_1500_leverage_mean_comparing_1100_1500_and_12000",
+   "text": "What Does 1:500 Leverage Mean? Comparing 1:100, 1:500 And 1:2000",
+   "level": 2
+  },
+  {
+   "id": "does_higher_leverage_increase_losses",
+   "text": "Does Higher Leverage Increase Losses?",
+   "level": 2
+  },
+  {
+   "id": "the_real_risk_is_a_position_too_large_for_your_equity",
+   "text": "The Real Risk Is A Position Too Large For Your Equity",
+   "level": 3
+  },
+  {
+   "id": "how_much_leverage_should_i_use_for_my_account_and_trading_style",
+   "text": "How Much Leverage Should I Use For My Account And Trading Style?",
+   "level": 2
+  },
+  {
+   "id": "effective_leverage_under_the_1_rule_and_different_trading_styles",
+   "text": "Effective Leverage Under The 1% Rule And Different Trading Styles",
+   "level": 3
+  },
+  {
+   "id": "regulatory_reference_point_301_for_retail_clients",
+   "text": "Regulatory Reference Point: 30:1 For Retail Clients",
+   "level": 3
+  },
+  {
+   "id": "maximum_forex_leverage_at_exness_xm_hfm_vantage_and_ic_markets",
+   "text": "Maximum Forex Leverage At Exness, XM, HFM, Vantage And IC Markets",
+   "level": 2
+  },
+  {
+   "id": "why_broker_maximums_differ",
+   "text": "Why Broker Maximums Differ",
+   "level": 3
+  },
+  {
+   "id": "what_is_unlimited_leverage_and_should_you_enable_it",
+   "text": "What Is Unlimited Leverage, And Should You Enable It?",
+   "level": 3
+  },
+  {
+   "id": "frequently_asked_questions_faq_about_forex_leverage",
+   "text": "Frequently Asked Questions (FAQ) About Forex Leverage",
+   "level": 2
+  },
+  {
+   "id": "how_much_margin_does_1100_leverage_require",
+   "text": "How Much Margin Does 1:100 Leverage Require?",
+   "level": 3
+  },
+  {
+   "id": "how_much_leverage_should_i_use_with_100",
+   "text": "How Much Leverage Should I Use With $100?",
+   "level": 3
+  },
+  {
+   "id": "can_i_change_leverage_while_a_trade_is_open",
+   "text": "Can I Change Leverage While A Trade Is Open?",
+   "level": 3
+  },
+  {
+   "id": "which_forex_broker_offers_the_highest_maximum_leverage",
+   "text": "Which Forex Broker Offers The Highest Maximum Leverage?",
+   "level": 3
+  },
+  {
+   "id": "does_leverage_change_spreads_trading_fees_or_rebates",
+   "text": "Does Leverage Change Spreads, Trading Fees Or Rebates?",
+   "level": 3
+  },
+  {
+   "id": "conclusion",
+   "text": "Conclusion",
+   "level": 2
+  }
+ ],
+ "html": "<p>Many traders choose a 1:2000 account expecting faster profits. Yet a 50-pip move on a one-lot EURUSD trade still makes or loses $500, whether the account is set to 1:500 or 1:2000.</p>\n<p>So what is leverage in forex, and how does it differ from the risk you actually take? Before choosing a setting, you need to separate the margin requirement from your effective leverage. In this article, BackComTrader explains 1:500 leverage, estimates the distance to stop out and compares the advertised maximums at five brokers.</p>\n<h2 id=\"what_is_leverage_in_forex\">What Is Leverage In Forex?</h2>\n<figure><img width=\"1024\" height=\"576\" src=\"/assets/img/posts/uploads/2026/10/what-is-leverage-in-forex-margin-flow-1024x576.webp\" alt=\"What is leverage in forex: a $1,000 account posts margin equal to trade value divided by leverage, while profit and loss apply to the full position; 1:100 means 1% margin\" loading=\"lazy\" decoding=\"async\"><figcaption>What Is Leverage In Forex?</figcaption></figure>\n<p><strong>Forex leverage</strong> is the ratio between the full value of a position and the margin your broker holds to open it. At 1:100, $1 of margin supports a $100 position, so the margin requirement is 1%. Profit and loss are still calculated on the full position.</p>\n<p><strong>Account equity → Margin held (position value ÷ leverage) → Full market position → Profit or loss on the full position</strong></p>\n<h3 id=\"what_does_forex_leverage_do\">What Does Forex Leverage Do?</h3>\n<p>Leverage changes the capital needed to open and maintain a trade:</p>\n<ul><li><strong>Larger positions:</strong> Vantage gives an example in which $1,000 at 1:500 could control up to $500,000, subject to its conditions.</li><li><strong>Less margin tied up:</strong> Lower required margin leaves more free funds to absorb price moves.</li><li><strong>Access for smaller accounts:</strong> A trader can open 0.01 lot without margin consuming nearly the entire account.</li><li><strong>More room to oversize:</strong> If you increase lots too far, even a small move can trigger stop out.</li></ul>\n<h3 id=\"how_do_account_leverage_and_effective_leverage_differ\">How Do Account Leverage And Effective Leverage Differ?</h3>\n<p><strong>Account leverage</strong> sets the margin requirement and the account’s potential position limit. <strong>Effective leverage</strong> divides the value of open positions by current equity. With $1,000 equity and a 1:500 setting, a 0.05-lot EURUSD trade at 1.1000 uses just 5.5 times effective leverage.</p>\n<p>A suggested range of 1:5–1:10 usually refers to effective leverage. Figures such as 1:100–1:500 refer to the account setting.</p>\n<h2 id=\"how_to_calculate_forex_leverage_margin_and_maximum_lot_size\">How To Calculate Forex Leverage, Margin And Maximum Lot Size</h2>\n<p>To calculate leverage and margin, start with three inputs:</p>\n<ul><li><strong>Contract size:</strong> These examples use 100,000 EUR per EURUSD lot and 100 ounces per XAUUSD lot.</li><li><strong>Entry price:</strong> This determines the position’s notional USD value.</li><li><strong>Symbol-specific leverage:</strong> The instrument may have a lower limit than the account.</li></ul>\n<p>Assume $1,000 equity, EURUSD at 1.1000, gold at $4,150 per ounce and a 50% stop-out level. Figures are rounded and exclude spread, commission and swap. For EURUSD in a USD account, or USD-quoted gold:</p>\n<blockquote><p data-align=\"center\"><strong>Margin = Lots × Contract size × Price ÷ Leverage</strong></p>\n</blockquote>\n<p>A 0.1-lot EURUSD position is worth $11,000. It needs $110 at 1:100, $22 at 1:500 or $5.50 at 1:2000. See <a href=\"https://www.metatrader5.com/en/terminal/help/trading_advanced/margin_forex\" target=\"_blank\" rel=\"noopener noreferrer\">MetaTrader 5’s forex margin calculation</a>.</p>\n<p>Pairs such as USDJPY and EURGBP require a conversion step, covered in this <a href=\"/en/how-to-calculate-margin-forex-xauusd\">margin calculation guide</a>. Rearranging the formula, maximum lots equal available margin times leverage, divided by contract size times price. To measure actual exposure:</p>\n<blockquote><p data-align=\"center\"><strong>Effective leverage = Total value of open positions ÷ Equity</strong></p>\n</blockquote>\n<figure><div data-block=\"table\"><table><thead><tr><th data-align=\"center\">Position size</th><th data-align=\"center\">EURUSD (1.1000)</th><th data-align=\"center\">XAUUSD ($4,150)</th></tr></thead><tbody><tr><td data-align=\"center\">0.01 lot</td><td data-align=\"center\">1.1 times</td><td data-align=\"center\">4.15 times</td></tr><tr><td data-align=\"center\">0.05 lot</td><td data-align=\"center\">5.5 times</td><td data-align=\"center\">20.75 times</td></tr><tr><td data-align=\"center\">0.1 lot</td><td data-align=\"center\">11 times</td><td data-align=\"center\">41.5 times</td></tr><tr><td data-align=\"center\">0.5 lot</td><td data-align=\"center\">55 times</td><td data-align=\"center\">207.5 times</td></tr><tr><td data-align=\"center\">1 lot</td><td data-align=\"center\">110 times</td><td data-align=\"center\">415 times</td></tr></tbody></table>\n</div>\n</figure>\n<p><strong>Note:</strong> IC Markets says margin may use the lower of account and symbol leverage. Some Vantage instruments have separate fixed limits, so MT5 may show more margin than this hand calculation.</p>\n<h2 id=\"what_does_1500_leverage_mean_comparing_1100_1500_and_12000\">What Does 1:500 Leverage Mean? Comparing 1:100, 1:500 And 1:2000</h2>\n<figure><img width=\"1024\" height=\"576\" src=\"/assets/img/posts/uploads/2026/10/what-does-1-500-leverage-mean-1024x576.webp\" alt=\"What does 1:500 leverage mean: 0.2% margin, up to 4.54 EURUSD lots on $1,000 and stop out after about 11 pips, compared with 1:100 and 1:2000\" loading=\"lazy\" decoding=\"async\"><figcaption>What Does 1:500 Leverage Mean? Comparing 1:100, 1:500 And 1:2000</figcaption></figure>\n<p><strong>1:500 leverage</strong> means $1 of margin can support a $500 position, equivalent to a 0.2% margin requirement. On the same $1,000 account, the settings produce different position ceilings:</p>\n<figure><div data-block=\"table\"><table><thead><tr><th data-align=\"center\">Account leverage</th><th data-align=\"center\">Margin requirement</th><th data-align=\"center\">Maximum EURUSD lots</th><th data-align=\"center\">Maximum XAUUSD lots</th><th data-align=\"center\">Adverse move to stop out at maximum size</th></tr></thead><tbody><tr><td data-align=\"center\">1:100</td><td data-align=\"center\">1%</td><td data-align=\"center\">0.90</td><td data-align=\"center\">0.24</td><td data-align=\"center\">About 0.5%: 55 EURUSD pips or $20.75 gold</td></tr><tr><td data-align=\"center\">1:500</td><td data-align=\"center\">0.2%</td><td data-align=\"center\">4.54</td><td data-align=\"center\">1.20</td><td data-align=\"center\">About 0.1%: 11 pips or $4.15</td></tr><tr><td data-align=\"center\">1:2000</td><td data-align=\"center\">0.05%</td><td data-align=\"center\">18.18</td><td data-align=\"center\">4.81</td><td data-align=\"center\">About 0.025%: 2.75 pips or $1.04</td></tr></tbody></table>\n</div>\n</figure>\n<p>Lots are rounded down to 0.01. The last column approximates (1 − 50%) ÷ leverage when almost all equity is held as margin; rounding the lots changes the exact distance.</p>\n<p>Three implications matter:</p>\n<ul><li>At 1:100, $1,000 cannot open one EURUSD lot because it requires $1,100 margin.</li><li>At 1:2000, the 18.18-lot EURUSD ceiling is almost 20 times the 1:100 ceiling.</li><li>Near that 1:2000 ceiling, an adverse EURUSD move of roughly 2.75 pips reaches the assumed stop-out level.</li></ul>\n<h2 id=\"does_higher_leverage_increase_losses\">Does Higher Leverage Increase Losses?</h2>\n<figure><img width=\"1024\" height=\"576\" src=\"/assets/img/posts/uploads/2026/10/does-higher-leverage-increase-losses-1024x576.webp\" alt=\"One lot of EURUSD moving 50 pips gains or loses $500 at both 1:500 and 1:2000 leverage: position size drives profit and loss\" loading=\"lazy\" decoding=\"async\"><figcaption>Does Higher Leverage Increase Losses?</figcaption></figure>\n<p><strong>No, when position size stays the same.</strong> One EURUSD lot is about $10 per pip. If one gold pip is defined as $0.10, one gold lot is also $10 per pip. Pip-based profit and loss depend on lots and price movement.</p>\n<p>A 50-pip loss on one EURUSD lot is $500. Numerically, that is 45.5% of the margin at 1:100, 227.3% at 1:500 and 909.1% at 1:2000. The $1,000 example account cannot actually open that one-lot trade at 1:100. For one long position, assuming margin remains fixed at the entry price:</p>\n<blockquote><p data-align=\"center\"><strong>Price distance to 50% stop out = (Equity − 50% × Margin) ÷ (Lots × Contract size)</strong></p>\n</blockquote>\n<figure><div data-block=\"table\"><table><thead><tr><th data-align=\"left\">Position</th><th data-align=\"center\">Profit/loss for 50 EURUSD pips or $10 gold</th><th data-align=\"left\">To stop out at 1:100</th><th data-align=\"center\">At 1:500</th><th data-align=\"center\">At 1:2000</th></tr></thead><tbody><tr><td data-align=\"left\">EURUSD 0.1 lot</td><td data-align=\"center\">$50</td><td data-align=\"left\">945 pips</td><td data-align=\"center\">989 pips</td><td data-align=\"center\">997.25 pips</td></tr><tr><td data-align=\"left\">EURUSD 1 lot</td><td data-align=\"center\">$500</td><td data-align=\"left\">Cannot open</td><td data-align=\"center\">89 pips</td><td data-align=\"center\">97.25 pips</td></tr><tr><td data-align=\"left\">XAUUSD 0.1 lot</td><td data-align=\"center\">$100</td><td data-align=\"left\">$79.25</td><td data-align=\"center\">$95.85</td><td data-align=\"center\">$98.96</td></tr><tr><td data-align=\"left\">XAUUSD 1 lot</td><td data-align=\"center\">$1,000</td><td data-align=\"left\">Cannot open</td><td data-align=\"center\">$5.85</td><td data-align=\"center\">$8.96</td></tr></tbody></table>\n</div>\n</figure>\n<blockquote><p>At a fixed lot size, changing account leverage does not change the profit or loss per pip. A higher setting permits a larger trade; the size you open determines how much price movement your equity can withstand.</p>\n</blockquote>\n<h3 id=\"the_real_risk_is_a_position_too_large_for_your_equity\">The Real Risk Is A Position Too Large For Your Equity</h3>\n<p>Retail CFD loss data show why oversizing matters:</p>\n<ul><li><strong>ESMA, 27 March 2018:</strong> 74–89% of retail accounts typically lost money; national authorities found average losses of €1,600–€29,000 per client.</li><li><strong>CySEC, 2019:</strong> A survey of 18 major providers covering 1 January–31 August 2017 found that 76% of accounts lost money.</li><li><strong>ASIC, 12 October 2026:</strong> In financial year 2023–24, 68% of retail CFD clients made a net loss; aggregate losses exceeded AUD 458 million.</li><li><strong>ASIC, 6 April 2022:</strong> In the first six months after leverage limits, aggregate net losses fell 91% and margin close-outs fell 87%.</li></ul>\n<p>See <a href=\"https://www.esma.europa.eu/press-news/esma-news/esma-agrees-prohibit-binary-options-and-restrict-cfds-protect-retail-investors\" target=\"_blank\" rel=\"noopener noreferrer\">ESMA’s announcement on retail CFD restrictions</a>.</p>\n<h2 id=\"how_much_leverage_should_i_use_for_my_account_and_trading_style\">How Much Leverage Should I Use For My Account And Trading Style?</h2>\n<figure><img width=\"1024\" height=\"576\" src=\"/assets/img/posts/uploads/2026/10/how-much-leverage-should-i-use-1024x576.webp\" alt=\"How much leverage should I use: effective leverage of 2.2–8.3 times under the 1% risk rule on a $1,000 account, a 10x suggested ceiling and the 30:1 EU and Australian retail cap\" loading=\"lazy\" decoding=\"async\"><figcaption>How Much Leverage Should I Use For My Account And Trading Style?</figcaption></figure>\n<p><strong>How much leverage should I use?</strong> There are two decisions:</p>\n<ol><li><strong>Account setting:</strong> Choose a level that leaves enough free equity after opening your usual lot size. On $1,000 equity, 0.1 gold lot ties up $415 at 1:100 or $83 at 1:500.</li><li><strong>Effective leverage:</strong> Divide the value of your actual open positions by equity.</li></ol>\n<h3 id=\"effective_leverage_under_the_1_rule_and_different_trading_styles\">Effective Leverage Under The 1% Rule And Different Trading Styles</h3>\n<p>Under the <a href=\"/en/forex-money-management-1-percent-rule-lot-size\">1% risk rule per trade</a>, a $1,000 account risks no more than $10 if the stop loss is hit:</p>\n<ul><li><strong>EURUSD, 20-pip stop:</strong> 0.05 lot risks $10 and uses 5.5 times effective leverage. Margin is $55, $11 or $2.75 at 1:100, 1:500 or 1:2000.</li><li><strong>EURUSD, 50-pip stop:</strong> 0.02 lot still risks $10 and uses 2.2 times effective leverage.</li><li><strong>Gold, $5-per-ounce stop:</strong> 0.02 lot risks $10 and uses 8.3 times effective leverage. Margin at those three settings is $83, $16.60 or $4.15.</li><li><strong>Gold, $15-per-ounce stop:</strong> The calculation gives 0.0067 lot, below the example’s 0.01-lot minimum step. At 0.01 lot, risk rises to $15, or 1.5% of equity.</li></ul>\n<p>Scalping uses tighter stops and may allow more lots. Swing trading generally needs fewer lots and room for overnight movement.</p>\n<h3 id=\"regulatory_reference_point_301_for_retail_clients\">Regulatory Reference Point: 30:1 For Retail Clients</h3>\n<p>Retail limits depend on jurisdiction:</p>\n<ul><li><strong>EU:</strong> Countries apply measures equivalent to ESMA’s framework: 30:1 for major currency pairs and 20:1 for gold or minor pairs. CySEC applies corresponding limits.</li><li><strong>Australia:</strong> ASIC set 30:1 for major pairs and 20:1 for gold from 29 March 2021, extending the order to 23 May 2027. See <a href=\"https://www.asic.gov.au/about-asic/news-centre/find-a-media-release/2020-releases/20-254mr-asic-product-intervention-order-strengthens-cfd-protections\" target=\"_blank\" rel=\"noopener noreferrer\">ASIC’s CFD product intervention order</a>.</li><li><strong>United States:</strong> <a href=\"https://www.nfa.futures.org/rulebooksql/rules.aspx?Section=7&amp;RuleID=SECTION+12\" target=\"_blank\" rel=\"noopener noreferrer\">NFA’s forex margin rule</a> requires at least 2% for major currencies, or 50:1, and 5% for others, or 20:1.</li></ul>\n<p>BackComTrader does not prescribe one account setting for every trader. Its risk-management suggestion is to <strong>keep effective leverage below 10 times</strong>; this is not a regulator’s rule. At 10 times, a 1% adverse move cuts equity by about 10% before costs.</p>\n<h2 id=\"maximum_forex_leverage_at_exness_xm_hfm_vantage_and_ic_markets\">Maximum Forex Leverage At Exness, XM, HFM, Vantage And IC Markets</h2>\n<p><strong>Maximum forex leverage</strong> is the highest setting a broker advertises for eligible accounts, not a level available on every trade.</p>\n<figure><div data-block=\"table\"><table><thead><tr><th data-align=\"left\">Broker</th><th data-align=\"left\">Advertised maximum</th><th data-align=\"left\">Entity / jurisdiction</th><th data-align=\"left\">Main conditions</th></tr></thead><tbody><tr><td data-align=\"left\"><a href=\"/en/broker/exness\">Exness</a></td><td data-align=\"left\">Conditional unlimited; generally up to 1:2000</td><td data-align=\"left\">Exness (SC) Ltd – Seychelles; Exness (VG) Ltd – BVI</td><td data-align=\"left\">Equity and trading history</td></tr><tr><td data-align=\"left\"><a href=\"/en/broker/xm\">XM</a></td><td data-align=\"left\">1:1000</td><td data-align=\"left\">XM Global Limited – Belize; EU entity: 1:30</td><td data-align=\"left\">Equity and instrument</td></tr><tr><td data-align=\"left\"><a href=\"/en/broker/hfm\">HFM</a></td><td data-align=\"left\">1:2000; InfinityX unlimited within lot limits</td><td data-align=\"left\">HF Markets (SV) Ltd – St Vincent &amp; Grenadines</td><td data-align=\"left\">Lot limits and equity</td></tr><tr><td data-align=\"left\"><a href=\"/en/broker/vantage\">Vantage</a></td><td data-align=\"left\">Conditional unlimited on Premium Unlimited</td><td data-align=\"left\">Vantage Global Limited – Vanuatu; Australian retail cap</td><td data-align=\"left\">Equity and news hours</td></tr><tr><td data-align=\"left\"><a href=\"/en/broker/icmarkets\">IC Markets</a></td><td data-align=\"left\">Introductory page states up to 1:5000 for forex</td><td data-align=\"left\">Raw Trading Ltd – Seychelles; separate Australian cap</td><td data-align=\"left\">Account and volume</td></tr></tbody></table>\n</div>\n</figure>\n<p><strong>Compiled from broker disclosures as at 14 October 2026.</strong> Actual limits can vary by entity, account, instrument and news hours. Traders should confirm their own settings in the broker portal before trading. Table order is not a ranking.</p>\n<p>BackComTrader is an independent introducing broker (IB/affiliate) for the brokers listed. Trader rebates come from commissions the brokers pay their partner, as explained in the <a href=\"/en/risk-disclaimer\">risk disclaimer</a>.</p>\n<h3 id=\"why_broker_maximums_differ\">Why Broker Maximums Differ</h3>\n<p><strong>The legal entity</strong> determines which limits apply. IC Markets’ materials show gold at 1:20 in Australia and 1:500 in Seychelles.</p>\n<p>For example, $300 equity and one EURUSD lot at 1:500 require $220 margin, putting equity at about 136% of margin. If applicable leverage drops to 1:200, margin rises to $550 and the ratio falls to 54.5%, close to a 50% stop-out level.</p>\n<h3 id=\"what_is_unlimited_leverage_and_should_you_enable_it\">What Is Unlimited Leverage, And Should You Enable It?</h3>\n<p><strong>Unlimited leverage</strong> means zero or near-zero required margin on eligible instruments. Three brokers in this comparison offer a version:</p>\n<ul><li><strong>Exness:</strong> Equity and trading-history conditions are covered in the <a href=\"/en/exness-account-types\">Exness account types</a> guide.</li><li><strong>HFM:</strong> Under its published terms, InfinityX applies unlimited leverage within the initial lot allowance; see <a href=\"/en/hfm-account-types\">HFM’s InfinityX account</a>.</li><li><strong>Vantage:</strong> Premium Unlimited uses dynamic limits based on equity and news hours; see <a href=\"/en/vantage-account-types\">Vantage’s Premium Unlimited account</a>.</li></ul>\n<p>According to broker disclosures, some such accounts have a 0% stop-out level, so a position may close only when equity is nearly exhausted.</p>\n<h2 id=\"frequently_asked_questions_faq_about_forex_leverage\">Frequently Asked Questions (FAQ) About Forex Leverage</h2>\n<div data-block=\"faq\"><details open><summary><h3 id=\"how_much_margin_does_1100_leverage_require\">How Much Margin Does 1:100 Leverage Require?</h3>\n</summary><div data-role=\"answer\"><p><strong>1:100 requires margin equal to 1% of the position value.</strong> At the prices assumed here, 0.1 EURUSD lot needs $110, one lot needs $1,100 and 0.01 gold lot needs $41.50. The minimum needed to open a trade is not a sensible target for your entire balance: leave free equity to absorb adverse price moves.</p>\n</div>\n</details>\n<details><summary><h3 id=\"how_much_leverage_should_i_use_with_100\">How Much Leverage Should I Use With $100?</h3>\n</summary><div data-role=\"answer\"><p><strong>Work out the lot size and stop loss before the account setting.</strong> At $100 equity, 0.01 gold lot needs $41.50 margin at 1:100 or $8.30 at 1:500, but still represents a $4,150 position. A $5-per-ounce adverse move costs $5, or 5% of equity. The trader needs a smaller lot.</p>\n</div>\n</details>\n<details><summary><h3 id=\"can_i_change_leverage_while_a_trade_is_open\">Can I Change Leverage While A Trade Is Open?</h3>\n</summary><div data-role=\"answer\"><p><strong>It depends on the broker and account type.</strong> The setting is usually changed in the broker’s client portal, not MT4 or MT5. IC Markets’ policy notes that changing it while positions remain open can raise required margin and cause stop out. Recalculate margin first, especially if equity is already close to the closing threshold.</p>\n</div>\n</details>\n<details><summary><h3 id=\"which_forex_broker_offers_the_highest_maximum_leverage\">Which Forex Broker Offers The Highest Maximum Leverage?</h3>\n</summary><div data-role=\"answer\"><p><strong>There is no fixed winner.</strong> As at 14 October 2026, Exness, HFM and Vantage advertised conditional unlimited modes. An IC Markets introductory page said up to 1:5000, while product materials gave lower limits for other scopes. Compare the legal entity, account type and trading symbol before treating any advertised maximum as available to you.</p>\n</div>\n</details>\n<details><summary><h3 id=\"does_leverage_change_spreads_trading_fees_or_rebates\">Does Leverage Change Spreads, Trading Fees Or Rebates?</h3>\n</summary><div data-role=\"answer\"><p><strong>Not directly.</strong> Spreads and commissions are generally calculated by lot; swap depends on the instrument, position size and holding time. Forex rebates depend on the conditions of the account and its eligible lots, not simply its leverage setting. Compare costs at the same position size to see what actually changes.</p>\n</div>\n</details>\n</div>\n<h2 id=\"conclusion\">Conclusion</h2>\n<p>Understanding <strong>forex leverage</strong> means separating the account setting, your effective exposure and the amount at risk on each trade. Choose lots from your stop-loss distance and the money you can afford to lose, then check effective leverage. The <a href=\"/en/tools/position-size-calculator\">position size calculator</a> converts a risk amount into lots before each trade.</p>\n<blockquote><p><strong>Disclaimer:</strong> This article was compiled by BackComTrader for information only and is not investment advice. Leveraged forex and CFDs can cost traders their entire capital. Examples use hypothetical prices; actual conditions vary by legal entity, account, instrument and time.</p>\n</blockquote>\n<aside data-block=\"top-brokers\" aria-label=\"Top Trusted Forex Brokers 2026\"><p data-role=\"badge\">★ Recommended</p>\n<p data-role=\"title\">Top Trusted Forex Brokers 2026</p>\n<ul><li><a href=\"https://go.backcom.io/exness\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/01/exness.webp\" alt=\"Exness\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Exness</strong><span data-role=\"rating\">4.9</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://go.backcom.io/xm\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/12/xm.webp\" alt=\"XM\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>XM</strong><span data-role=\"rating\">4.8</span><span data-role=\"label\">90% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://go.backcom.io/hfm\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/05/hfm.webp\" alt=\"HFM\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>HFM</strong><span data-role=\"rating\">4.7</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://go.backcom.io/vantage\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/03/idQAXq_VIl_logos.webp\" alt=\"Vantage\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Vantage</strong><span data-role=\"rating\">4.6</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://ic.com/?camp=95095\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/08/ICMarkets.webp\" alt=\"IC Markets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>IC Markets</strong><span data-role=\"rating\">4.6</span><span data-role=\"label\">$4 / lot Rebate</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://vtm.pro/la5-com/vi/0kpZyuRX\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/04/vtmarkets.webp\" alt=\"VTMarkets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>VTMarkets</strong><span data-role=\"rating\">4.5</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://go.backcom.io/ecmarkets\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/04/ec-markets.webp\" alt=\"ECMarkets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>ECMarkets</strong><span data-role=\"rating\">4.4</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://ultgo.com/la-com/ENGLISH/BX0KiiF3\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/12/ultima.webp\" alt=\"Ultima\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Ultima</strong><span data-role=\"rating\">4.4</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li></ul>\n</aside>",
+ "faq": [
+  {
+   "q": "How Much Margin Does 1:100 Leverage Require?",
+   "a": "1:100 requires margin equal to 1% of the position value. At the prices assumed here, 0.1 EURUSD lot needs $110, one lot needs $1,100 and 0.01 gold lot needs $41.50. The minimum needed to open a trade is not a sensible target for your entire balance: leave free equity to absorb adverse price moves."
+  },
+  {
+   "q": "How Much Leverage Should I Use With $100?",
+   "a": "Work out the lot size and stop loss before the account setting. At $100 equity, 0.01 gold lot needs $41.50 margin at 1:100 or $8.30 at 1:500, but still represents a $4,150 position. A $5-per-ounce adverse move costs $5, or 5% of equity. The trader needs a smaller lot."
+  },
+  {
+   "q": "Can I Change Leverage While A Trade Is Open?",
+   "a": "It depends on the broker and account type. The setting is usually changed in the broker's client portal, not MT4 or MT5. IC Markets' policy notes that changing it while positions remain open can raise required margin and cause stop out. Recalculate margin first, especially if equity is already close to the closing threshold."
+  },
+  {
+   "q": "Which Forex Broker Offers The Highest Maximum Leverage?",
+   "a": "There is no fixed winner. As at 14 October 2026, Exness, HFM and Vantage advertised conditional unlimited modes. An IC Markets introductory page said up to 1:5000, while product materials gave lower limits for other scopes. Compare the legal entity, account type and trading symbol before treating any advertised maximum as available to you."
+  },
+  {
+   "q": "Does Leverage Change Spreads, Trading Fees Or Rebates?",
+   "a": "Not directly. Spreads and commissions are generally calculated by lot; swap depends on the instrument, position size and holding time. Forex rebates depend on the conditions of the account and its eligible lots, not simply its leverage setting. Compare costs at the same position size to see what actually changes."
+  }
+ ],
+ "related": [
+  "average-entry-price-crypto-futures-formula",
+  "okx-funding-rate-schedule-formula",
+  "sideways-market-forex-spot-range-trade"
+ ],
+ "alternates": {
+  "vi": "/vi/don-bay-trong-forex-la-gi-cach-tinh",
+  "en": "/en/what-is-leverage-in-forex"
+ },
+ "blocks": [
+  "faq",
+  "table",
+  "top-brokers"
+ ],
+ "source": "https://backcom.io/en/what-is-leverage-in-forex",
+ "listReadingMinutes": 10,
+ "images": [
+  "/assets/img/posts/uploads/2026/10/what-is-leverage-in-forex-margin-flow-1024x576.webp",
+  "/assets/img/posts/uploads/2026/10/what-does-1-500-leverage-mean-1024x576.webp",
+  "/assets/img/posts/uploads/2026/10/does-higher-leverage-increase-losses-1024x576.webp",
+  "/assets/img/posts/uploads/2026/10/how-much-leverage-should-i-use-1024x576.webp",
+  "/assets/img/posts/uploads/2026/01/exness.webp",
+  "/assets/img/posts/uploads/2025/12/xm.webp",
+  "/assets/img/posts/uploads/2025/05/hfm.webp",
+  "/assets/img/posts/uploads/2026/03/idQAXq_VIl_logos.webp",
+  "/assets/img/posts/uploads/2026/08/ICMarkets.webp",
+  "/assets/img/posts/uploads/2026/04/vtmarkets.webp",
+  "/assets/img/posts/uploads/2026/04/ec-markets.webp",
+  "/assets/img/posts/uploads/2025/12/ultima.webp"
+ ],
+ "rating": {
+  "score": 0,
+  "count": 0
+ }
+}

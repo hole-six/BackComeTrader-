@@ -1,0 +1,24 @@
+const { chromium } = require('playwright');
+const fs = require('fs');
+const OUT = 'C:/Users/AnhDuong/Downloads/BackCom/docs/research/T6-chart-app/';
+(async () => {
+  const b = await chromium.launch();
+  const ctx = await b.newContext({ viewport: { width: 1440, height: 900 } });
+  const p = await ctx.newPage();
+  const reqs = [];
+  p.on('request', r => reqs.push(r.method() + ' ' + r.resourceType() + ' ' + r.url()));
+  p.on('websocket', ws => { reqs.push('WS ' + ws.url()); let n = 0; ws.on('framereceived', f => { if (n++ < 5) reqs.push('  <- ' + String(f.payload).slice(0, 400)); }); ws.on('framesent', f => reqs.push('  -> ' + String(f.payload).slice(0, 400))); });
+  await p.goto('https://app.turtletrading.vn/chart?sym=XAUUSD&tf=1m', { waitUntil: 'networkidle', timeout: 60000 }).catch(e => console.log('goto', e.message));
+  await p.waitForTimeout(6000);
+  await p.screenshot({ path: OUT + 'ref-desktop.png' });
+  fs.writeFileSync(OUT + 'ref-dom.html', await p.content());
+  const txt = await p.evaluate(() => document.body.innerText);
+  fs.writeFileSync(OUT + 'ref-text.txt', txt);
+  const globals = await p.evaluate(() => Object.keys(window).filter(k => /chart|tv|trading|lightweight|LightweightCharts|klinecharts|echarts/i.test(k)));
+  console.log('globals', globals);
+  await p.setViewportSize({ width: 390, height: 844 });
+  await p.waitForTimeout(2500);
+  await p.screenshot({ path: OUT + 'ref-mobile.png' });
+  fs.writeFileSync(OUT + 'ref-network.txt', reqs.join('\n'));
+  await b.close();
+})();

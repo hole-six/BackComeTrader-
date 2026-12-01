@@ -1,0 +1,423 @@
+[
+ {
+  "component": "OutletBoundary",
+  "props": {}
+ },
+ {
+  "component": "ViewportBoundary",
+  "props": {}
+ },
+ {
+  "component": "MetadataBoundary",
+  "props": {}
+ },
+ {
+  "component": "SpotlightRoot",
+  "props": {}
+ },
+ {
+  "component": "ThemeToggle",
+  "props": {
+   "label": "Đổi chế độ sáng/tối"
+  }
+ },
+ {
+  "component": "MenuBehaviour",
+  "props": {}
+ },
+ {
+  "component": "BrokerPageClient",
+  "props": {
+   "locale": "vi"
+  }
+ },
+ {
+  "component": "RevealRoot",
+  "props": {}
+ },
+ {
+  "component": "RebateCalc",
+  "props": {
+   "kind": "forex",
+   "tiers": [
+    {
+     "key": "standard",
+     "label": "Standard",
+     "hue": "#8dff08",
+     "icon": [
+      "$",
+      "svg",
+      null,
+      {
+       "viewBox": "0 0 24 24",
+       "width": 20,
+       "height": 20,
+       "fill": "none",
+       "stroke": "currentColor",
+       "strokeWidth": 1.8,
+       "strokeLinecap": "round",
+       "strokeLinejoin": "round",
+       "aria-hidden": true,
+       "children": [
+        [
+         "$",
+         "path",
+         null,
+         {
+          "d": "M4 20h16"
+         }
+        ],
+        [
+         "$",
+         "rect",
+         null,
+         {
+          "x": "5",
+          "y": "10",
+          "width": "3.2",
+          "height": "6.5",
+          "rx": "1"
+         }
+        ],
+        [
+         "$",
+         "rect",
+         null,
+         {
+          "x": "10.4",
+          "y": "5.5",
+          "width": "3.2",
+          "height": "11",
+          "rx": "1"
+         }
+        ],
+        [
+         "$",
+         "rect",
+         null,
+         {
+          "x": "15.8",
+          "y": "12",
+          "width": "3.2",
+          "height": "4.5",
+          "rx": "1"
+         }
+        ]
+       ]
+      }
+     ],
+     "art": "$undefined"
+    },
+    {
+     "key": "raw_spread",
+     "label": "Raw Spread",
+     "hue": "#2dd4bf",
+     "icon": [
+      "$",
+      "svg",
+      null,
+      {
+       "viewBox": "0 0 24 24",
+       "width": 20,
+       "height": 20,
+       "fill": "none",
+       "stroke": "currentColor",
+       "strokeWidth": 1.8,
+       "strokeLinecap": "round",
+       "strokeLinejoin": "round",
+       "aria-hidden": true,
+       "children": [
+        [
+         "$",
+         "circle",
+         null,
+         {
+          "cx": "6",
+          "cy": "6.5",
+          "r": "2.2"
+         }
+        ],
+        [
+         "$",
+         "circle",
+         null,
+         {
+          "cx": "18",
+          "cy": "6.5",
+          "r": "2.2"
+         }
+        ],
+        [
+         "$",
+         "circle",
+         null,
+         {
+          "cx": "12",
+          "cy": "17.5",
+          "r": "2.2"
+         }
+        ],
+        [
+         "$",
+         "path",
+         null,
+         {
+          "d": "M8.2 6.5h7.6M7.1 8.4l3.8 7.2M16.9 8.4l-3.8 7.2"
+         }
+        ]
+       ]
+      }
+     ],
+     "art": "$undefined"
+    },
+    {
+     "key": "raw_pro",
+     "label": "Raw Pro",
+     "hue": "#2dd4bf",
+     "icon": [
+      "$",
+      "svg",
+      null,
+      {
+       "viewBox": "0 0 24 24",
+       "width": 20,
+       "height": 20,
+       "fill": "none",
+       "stroke": "currentColor",
+       "strokeWidth": 1.8,
+       "strokeLinecap": "round",
+       "strokeLinejoin": "round",
+       "aria-hidden": true,
+       "children": [
+        [
+         "$",
+         "circle",
+         null,
+         {
+          "cx": "6",
+          "cy": "6.5",
+          "r": "2.2"
+         }
+        ],
+        [
+         "$",
+         "circle",
+         null,
+         {
+          "cx": "18",
+          "cy": "6.5",
+          "r": "2.2"
+         }
+        ],
+        [
+         "$",
+         "circle",
+         null,
+         {
+          "cx": "12",
+          "cy": "17.5",
+          "r": "2.2"
+         }
+        ],
+        [
+         "$",
+         "path",
+         null,
+         {
+          "d": "M8.2 6.5h7.6M7.1 8.4l3.8 7.2M16.9 8.4l-3.8 7.2"
+         }
+        ]
+       ]
+      }
+     ],
+     "art": "$undefined"
+    },
+    {
+     "key": "raw_pro_plus",
+     "label": "Raw Pro +",
+     "hue": "#2dd4bf",
+     "icon": [
+      "$",
+      "svg",
+      null,
+      {
+       "viewBox": "0 0 24 24",
+       "width": 20,
+       "height": 20,
+       "fill": "none",
+       "stroke": "currentColor",
+       "strokeWidth": 1.8,
+       "strokeLinecap": "round",
+       "strokeLinejoin": "round",
+       "aria-hidden": true,
+       "children": [
+        [
+         "$",
+         "circle",
+         null,
+         {
+          "cx": "6",
+          "cy": "6.5",
+          "r": "2.2"
+         }
+        ],
+        [
+         "$",
+         "circle",
+         null,
+         {
+          "cx": "18",
+          "cy": "6.5",
+          "r": "2.2"
+         }
+        ],
+        [
+         "$",
+         "circle",
+         null,
+         {
+          "cx": "12",
+          "cy": "17.5",
+          "r": "2.2"
+         }
+        ],
+        [
+         "$",
+         "path",
+         null,
+         {
+          "d": "M8.2 6.5h7.6M7.1 8.4l3.8 7.2M16.9 8.4l-3.8 7.2"
+         }
+        ]
+       ]
+      }
+     ],
+     "art": "$undefined"
+    }
+   ],
+   "rows": [
+    {
+     "symbol": "XAUUSD",
+     "label": "Vàng (XAU/USD)",
+     "cells": {
+      "raw_pro_plus": 0.55,
+      "raw_pro": 0.85,
+      "raw_spread": 2,
+      "standard": 4
+     }
+    },
+    {
+     "symbol": "XAGUSD",
+     "label": "Bạc (XAG/USD)",
+     "cells": {
+      "raw_pro_plus": 0.55,
+      "raw_pro": 0.85,
+      "raw_spread": 2,
+      "standard": 4
+     }
+    },
+    {
+     "symbol": "FX_ALL",
+     "label": "Ngoại hối (mọi cặp)",
+     "cells": {
+      "raw_pro_plus": 0.55,
+      "raw_pro": 0.85,
+      "raw_spread": 2
+     }
+    },
+    {
+     "symbol": "FX_MAJORS",
+     "label": "Ngoại hối major",
+     "cells": {
+      "standard": 4
+     }
+    }
+   ],
+   "tier": "standard",
+   "symbol": "XAUUSD",
+   "s": {
+    "tier": "Loại tài khoản",
+    "symbol": "Mã giao dịch",
+    "lots": "Số lot mỗi tháng",
+    "quick": "Chọn nhanh",
+    "result": "Bạn nhận lại",
+    "month": "/ tháng",
+    "year": "mỗi năm",
+    "perLot": "/lot",
+    "cmp": "So sánh theo loại tài khoản",
+    "none": "Mã này không có ở loại tài khoản đã chọn — hãy đổi loại tài khoản khác.",
+    "note": "Ước tính theo bảng hoàn phí ở trên; số thực tế tính theo khối lượng đã đóng.",
+    "risk": "Hoàn phí làm giảm chi phí mỗi lệnh; nó không biến một chiến lược lỗ thành có lãi."
+   },
+   "cta": {
+    "href": "https://go.backcom.io/icmarkets?utm_source=web-vi&utm_medium=broker_hero&utm_campaign=broker-icmarkets",
+    "label": "Nhận Hoàn Phí Ngay",
+    "target": "_blank",
+    "rel": "nofollow noopener sponsored"
+   }
+  }
+ },
+ {
+  "component": "BlogRating",
+  "props": {
+   "id": "/vi/broker/icmarkets",
+   "score": 0,
+   "count": 0,
+   "locale": "vi",
+   "size": 22,
+   "initial": {
+    "count": 0,
+    "sum": 0
+   },
+   "ariaLabel": "Chấm điểm IC Markets",
+   "stack": true,
+   "tx": "$undefined"
+  }
+ },
+ {
+  "component": "TrackClicks",
+  "props": {}
+ },
+ {
+  "component": "SupportToggle",
+  "props": {
+   "label": "Liên hệ hỗ trợ",
+   "closeLabel": "Đóng"
+  }
+ },
+ {
+  "component": "BackToTop",
+  "props": {
+   "label": "Lên đầu trang"
+  }
+ },
+ {
+  "component": "ThemeToggle",
+  "props": {
+   "label": "Đổi chế độ sáng/tối",
+   "className": "absolute top-3 right-3 border border-edge sm:hidden"
+  }
+ },
+ {
+  "component": "IconMark",
+  "props": {}
+ },
+ {
+  "component": "CountUp",
+  "props": {
+   "value": "$$4"
+  }
+ },
+ {
+  "component": "CountUp",
+  "props": {
+   "value": "+$40"
+  }
+ },
+ {
+  "component": "CountUp",
+  "props": {
+   "value": "+$40"
+  }
+ }
+]

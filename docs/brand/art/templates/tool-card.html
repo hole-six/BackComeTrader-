@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Tool card scene</title>
+<!-- Tools hub card scene (768x432): the tool's Muse icon (docs/brand/muse/MAPPING.md) on a gold-on-graphite stage
+     with a faint candlestick backdrop. Rendered by devtools/art-banners.cjs. Data: window.render({icon, tags[]}). -->
+<link rel="stylesheet" href="fonts.css">
+<style>
+.s{position:relative;width:100vw;height:100vh;overflow:hidden;container-type:size;font-family:"Be Vietnam Pro",system-ui,sans-serif;
+  background:radial-gradient(55cqw 70cqh at 50% 58%,rgba(255,199,44,.22),transparent 70%),linear-gradient(180deg,#121110 0%,#0B0B0C 62%,#0E0D0B 100%)}
+svg.bd{position:absolute;inset:0;width:100%;height:100%;opacity:.75}
+.grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:4cqw 4cqw;-webkit-mask-image:radial-gradient(70% 70% at 50% 50%,#000,transparent);mask-image:radial-gradient(70% 70% at 50% 50%,#000,transparent)}
+.floor{position:absolute;left:50%;bottom:9cqh;width:46cqw;height:12cqh;transform:translateX(-50%);border-radius:50%;
+  background:radial-gradient(closest-side,rgba(255,199,44,.45),rgba(255,199,44,.08) 70%,transparent);box-shadow:0 0 0 .25cqw rgba(255,214,110,.35) inset}
+.ring{position:absolute;left:50%;bottom:11cqh;width:38cqw;height:8cqh;transform:translateX(-50%);border-radius:50%;border:.3cqw solid rgba(255,199,44,.55);filter:blur(.15cqw)}
+.ic{position:absolute;left:50%;top:50%;height:70cqh;width:auto;transform:translate(-50%,-50%);filter:drop-shadow(0 3cqh 4cqh rgba(0,0,0,.75)) drop-shadow(0 0 5cqw rgba(255,199,44,.18))}
+.tag{position:absolute;display:flex;align-items:center;gap:.5em;font-weight:700;font-size:2.1cqw;letter-spacing:.06em;text-transform:uppercase;color:var(--gold-200);
+  padding:.6em 1em;border-radius:1.2cqw;background:linear-gradient(140deg,rgba(255,255,255,.10),rgba(255,255,255,.02));border:.15cqw solid rgba(255,214,110,.35);backdrop-filter:blur(4px);box-shadow:0 1.5cqw 3cqw rgba(0,0,0,.5)}
+.tag b{color:var(--paper);font-weight:700}
+.t0{left:7cqw;top:18cqh;transform:rotate(-6deg)}.t1{right:7cqw;top:22cqh;transform:rotate(5deg)}
+.t2{left:10cqw;bottom:20cqh;transform:rotate(4deg)}.t3{right:9cqw;bottom:18cqh;transform:rotate(-4deg)}
+</style>
+</head>
+<body>
+<div class="s"><svg class="bd" id="bd" viewBox="0 0 768 432" preserveAspectRatio="none"></svg><div class="grid"></div>
+  <div class="floor"></div><div class="ring"></div><img class="ic" id="ic" alt=""><div id="tags"></div></div>
+<script>
+// deterministic candlestick backdrop (seeded), gold/graphite, fading toward the centre
+function backdrop(seed) {
+  let x = seed || 7; const rnd = () => ((x = (x * 9301 + 49297) % 233280) / 233280);
+  let p = 300, out = '';
+  for (let i = 0; i < 48; i++) {
+    const o = p, c = p + (rnd() - 0.45) * 60, hi = Math.min(o, c) - rnd() * 26, lo = Math.max(o, c) + rnd() * 26; p = c;
+    const X = 8 + i * 16, up = c < o, col = up ? '#FFC72C' : '#5b5346';
+    out += `<line x1="${X}" x2="${X}" y1="${hi}" y2="${lo}" stroke="${col}" stroke-width="1.2" opacity=".55"/><rect x="${X - 4}" y="${Math.min(o, c)}" width="8" height="${Math.max(2, Math.abs(c - o))}" fill="${col}" opacity=".6"/>`;
+  }
+  return `<defs><radialGradient id="m" cx="50%" cy="50%" r="60%"><stop offset="0" stop-color="#000"/><stop offset=".45" stop-color="#000"/><stop offset="1" stop-color="#fff"/></radialGradient><mask id="k"><rect width="768" height="432" fill="url(#m)"/></mask></defs><g mask="url(#k)" transform="translate(0,-60)">${out}</g>`;
+}
+window.render = async (d) => {
+  document.getElementById('bd').innerHTML = backdrop(d.seed);
+  document.getElementById('ic').src = `/assets/img/icons3d/${d.icon}.webp`;
+  document.getElementById('tags').innerHTML = (d.tags || []).map((t, i) => `<span class="tag t${i}">${t}</span>`).join('');
+  await document.fonts.ready;
+  await Promise.all([...document.images].map((i) => i.decode().catch(() => {})));
+  return true;
+};
+</script>
+</body>
+</html>

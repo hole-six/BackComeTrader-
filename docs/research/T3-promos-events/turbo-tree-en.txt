@@ -1,0 +1,1366 @@
+<main .relative isolate overflow-x-clip [id=main]>
+  <div .relative isolate mx-auto w-full max-w-[1280px] px-4 pb-20 sm:px-6 >
+    <div .bc-page-band pointer-events-none absolute top-[-6rem] left-1/2 -z-10 h-[34rem] w-screen -translate-x-1/2>
+      <div .bc-hero-band absolute inset-0>
+      <div .bc-hero-dots absolute inset-0>
+    <section .relative grid grid-cols-1 gap-8 pt-6 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:items-start lg:gap-12 lg:pt-8>
+      <div .pointer-events-none absolute -top-16 -right-24 -z-10 hidden size-[640px] rounded-full bg-[radial-gradient(closest-side,v>
+      <div .min-w-0>
+        <nav .flex flex-wrap items-center gap-2 text-caption text-ink-dim [aria-label=Breadcrumb]>
+          <a .transition-colors hover:text-ink [href=/en]>
+            "Home"
+          <span>
+            "/"
+          <a .transition-colors hover:text-ink [href=/en/bonus]>
+            "Events"
+          <span>
+            "/"
+          <span .text-ink-3>
+            "Exness Turbo"
+        <div .mt-4 flex flex-wrap items-center gap-3>
+          <span .inline-flex items-center gap-2 rounded-full border border-exness/30 bg-brand-ink px-3 py-1.5>
+            <img .h-[14px] w-auto [src=/brokers/exness.svg alt=Exness width=84 height=14]>
+            <span .text-caption font-semibold text-exness>
+              "×"
+            <img .h-[14px] w-auto [src=/brand/logo-backcom.png alt=Backcom.io width=105 height=14]>
+          <p .inline-flex items-center gap-2 rounded-full border border-accent-edge bg-accent-soft px-3 py-1 text-micro font-semibold >
+            <span .size-2 rounded-full bg-accent>
+            "A Backcom.io Program"
+        <h1 .mt-4 text-h1 text-ink [id=tb-h1]>
+          <span .turbo-grad-text>
+            "Exness Turbo"
+          ": Extra Rewards On Trades Closed Within 5 Minutes"
+        <p .mt-3 max-w-[40em] text-body text-ink-3 lg:mt-4>
+          "Exness trades held for 5 minutes or less earn up to 5% extra on their own rebate with Backcom.io. The sooner you close, the higher the tier; settled at month end and paid to your Backcom.io Wallet."
+        <ul .mt-5 grid grid-cols-3 divide-x divide-hairline rounded-xl border border-hairline bg-surface-1>
+          <li .min-w-0 px-3 py-2.5 sm:px-4>
+            <p .text-small font-bold whitespace-nowrap tabular-nums sm:text-body text-accent>
+              "Up To +5%"
+            <p .text-caption text-ink-4>
+              "trades held ≤ 60 seconds"
+          <li .min-w-0 px-3 py-2.5 sm:px-4>
+            <p .text-small font-bold whitespace-nowrap tabular-nums sm:text-body text-ink>
+              "5 Tiers"
+            <p .text-caption text-ink-4>
+              "from +5% down to +1%"
+          <li .min-w-0 px-3 py-2.5 sm:px-4>
+            <p .text-small font-bold whitespace-nowrap tabular-nums sm:text-body text-ink>
+              "Monthly"
+            <p .text-caption text-ink-4>
+              "paid to your Backcom.io Wallet"
+        <div .mt-5 flex flex-col gap-3 sm:flex-row>
+          <a .bc-cta bc-press inline-flex min-h-12 items-center justify-center gap-2.5 rounded-2xl bg-cta px-6 text-body font-semibold [href=https://app.backcom.io/login data-track=cta_click data-track-id=turbo_hero_app]>
+            "See My Rewards"
+            <svg .size-[1em] shrink-0  [viewBox=0 0 24 24]>
+        <a .bc-press inline-flex min-h-12 items-center justify-center rounded-2xl border border-exness/60 px-6 text-body font-semibo [href=#sign-up data-track=cta_click data-track-id=turbo_hero_open_exness]>
+          "Open An Exness Account"
+      <p .mt-3 text-small text-ink-4>
+        "Already trading Exness with another partner?"
+        <a .font-semibold text-nav underline-offset-2 hover:underline [href=#switch-partner]>
+          "Move your account to Backcom.io"
+        "then connect it in the App."
+      <div .mt-5 border-t border-hairline pt-4>
+        <div .flex flex-wrap items-center justify-between gap-x-4 gap-y-3 [role=timer]>
+          <span .min-w-[12rem]>
+            <span .block text-caption text-ink-4>
+            <span .mt-0.5 block text-caption text-ink-dim>
+              "Runs 01/11/2026 – 28/04/2027."
+          <span .flex gap-1.5>
+            <span .inline-flex min-w-12 flex-col items-center rounded-lg border border-edge-soft bg-surface-1 px-2 py-1>
+              <span .font-mono text-body font-semibold text-ink tabular-nums>
+                "--"
+              <span .text-micro text-ink-dim>
+                "days"
+            <span .inline-flex min-w-12 flex-col items-center rounded-lg border border-edge-soft bg-surface-1 px-2 py-1>
+              <span .font-mono text-body font-semibold text-ink tabular-nums>
+                "--"
+              <span .text-micro text-ink-dim>
+                "hrs"
+            <span .inline-flex min-w-12 flex-col items-center rounded-lg border border-edge-soft bg-surface-1 px-2 py-1>
+              <span .font-mono text-body font-semibold text-ink tabular-nums>
+                "--"
+              <span .text-micro text-ink-dim>
+                "min"
+            <span .inline-flex min-w-12 flex-col items-center rounded-lg border border-edge-soft bg-surface-1 px-2 py-1>
+              <span .font-mono text-body font-semibold text-ink tabular-nums>
+                "--"
+              <span .text-micro text-ink-dim>
+                "sec"
+    <aside .min-w-0 rounded-[22px] border border-accent-edge bg-surface-1 p-5 sm:p-6>
+      <h2 .text-title text-ink [id=tb-ladder]>
+        "Reward Tiers By Holding Time"
+      <p .mt-1 text-caption text-ink-4>
+        "Measured from open to close, as reported by Exness."
+      <div .mt-4>
+        <div .relative mx-auto w-full max-w-[400px]>
+          <div .pointer-events-none absolute inset-[8%] rounded-full bg-[radial-gradient(closest-side,var(--color-accent-wash),transpare [style=opacity:1]>
+          <svg .relative block h-auto w-full [viewBox=0 0 260 186]>
+<text .fill-ink-4 font-mono>
+  "60"
+<text .fill-ink-4 font-mono>
+  "120"
+<text .fill-ink-4 font-mono>
+  "180"
+<text .fill-ink-4 font-mono>
+  "240"
+<text .fill-ink-4 font-mono>
+  "300"
+<div .absolute top-[66.7%] left-1/2 flex -translate-x-1/2 -translate-y-1/2 flex-col items-center text-center>
+  <span .flex gap-1>
+    <span .h-1.5 w-4 rounded-full bg-accent>
+    <span .h-1.5 w-4 rounded-full bg-accent>
+    <span .h-1.5 w-4 rounded-full bg-accent>
+    <span .h-1.5 w-4 rounded-full bg-accent>
+    <span .h-1.5 w-4 rounded-full bg-accent>
+  <span .mt-2 text-micro font-semibold tracking-widest uppercase text-ink-4>
+    "Turbo"
+  <span .text-[clamp(2.5rem,9vw,3.5rem)] leading-none font-bold tabular-nums text-accent>
+    "+5%"
+  <span .mt-1.5 font-mono text-caption whitespace-nowrap text-ink-3 tabular-nums>
+    "0:45"
+    "·"
+    "≤ 60 sec"
+<p .sr-only>
+  "≤ 60 sec"
+  ": +"
+  "5"
+  "%"
+  "rebate"
+<div .mt-4 grid grid-cols-5 gap-1.5 [role=group aria-label=Pick the minute you close in]>
+  <button .bc-press flex min-h-13 flex-col items-center justify-center gap-0.5 rounded-xl border px-1 py-2 transition-colors border [type=button]>
+    <span .text-caption whitespace-nowrap text-ink>
+      "Min 1"
+    <span .sr-only>
+      "("
+      "≤ 60 sec"
+      ")"
+    <span .font-mono text-small font-semibold tabular-nums text-accent>
+      "+"
+      "5"
+      "%"
+  <button .bc-press flex min-h-13 flex-col items-center justify-center gap-0.5 rounded-xl border px-1 py-2 transition-colors border [type=button]>
+    <span .text-caption whitespace-nowrap text-ink-4>
+      "Min 2"
+    <span .sr-only>
+      "("
+      "61 – 120 sec"
+      ")"
+    <span .font-mono text-small font-semibold tabular-nums text-ink-2>
+      "+"
+      "4"
+      "%"
+  <button .bc-press flex min-h-13 flex-col items-center justify-center gap-0.5 rounded-xl border px-1 py-2 transition-colors border [type=button]>
+    <span .text-caption whitespace-nowrap text-ink-4>
+      "Min 3"
+    <span .sr-only>
+      "("
+      "121 – 180 sec"
+      ")"
+    <span .font-mono text-small font-semibold tabular-nums text-ink-2>
+      "+"
+      "3"
+      "%"
+  <button .bc-press flex min-h-13 flex-col items-center justify-center gap-0.5 rounded-xl border px-1 py-2 transition-colors border [type=button]>
+    <span .text-caption whitespace-nowrap text-ink-4>
+      "Min 4"
+    <span .sr-only>
+      "("
+      "181 – 240 sec"
+      ")"
+    <span .font-mono text-small font-semibold tabular-nums text-ink-2>
+      "+"
+      "2"
+      "%"
+  <button .bc-press flex min-h-13 flex-col items-center justify-center gap-0.5 rounded-xl border px-1 py-2 transition-colors border [type=button]>
+    <span .text-caption whitespace-nowrap text-ink-4>
+      "Min 5"
+    <span .sr-only>
+      "("
+      "241 – 300 sec"
+      ")"
+    <span .font-mono text-small font-semibold tabular-nums text-ink-2>
+      "+"
+      "1"
+      "%"
+<div .mt-4 flex items-center gap-3>
+  <p .min-w-0 flex-1 text-caption text-ink-3>
+    "1 lot of gold on Standard held 45 seconds: rebate $7.96, extra reward $0.40."
+  <button .bc-press h-10 shrink-0 rounded-full border border-accent-edge px-4 text-small font-semibold text-accent transition-color [type=button]>
+    "Rev It"
+<p .mt-3 rounded-xl border border-hairline bg-well px-4 py-2.5 text-caption text-ink-4>
+  "From 301 seconds: no extra reward; your Exness rebate is paid as usual."
+<section .mt-16 scroll-mt-28 lg:mt-24 [id=leaderboard]>
+  <p .flex items-center gap-2.5 text-micro font-semibold tracking-wider text-nav uppercase>
+    <span .font-mono text-accent tabular-nums>
+      "01"
+    <span .h-px w-6 bg-edge>
+    "Leaderboard"
+  <h2 .mt-2 text-h2 text-ink [id=tb-board]>
+    "Estimated Reward Leaderboard"
+  <p .mt-3 max-w-[40em] text-body text-ink-4>
+    "Every Exness account under the Backcom.io partner with qualifying trades this period. Figures are estimates, refreshed every hour; final amounts are set after the month-end check."
+  <div .mt-8 overflow-hidden rounded-[22px] border border-hairline bg-surface-1>
+    <div .flex flex-wrap items-center justify-between gap-x-4 gap-y-1.5 border-b border-hairline px-4 py-3.5 sm:px-5>
+      <p .flex items-center gap-2 text-small font-semibold text-ink>
+        <span .size-2 rounded-full bg-accent>
+        "Period 12/2026"
+      <p .text-caption text-ink-4>
+        <strong .font-semibold text-ink tabular-nums>
+          "30"
+        "accounts with rewards"
+        "·"
+        "Updated 03:29 UTC, 1 Dec 2026"
+    <div .flex flex-col gap-3 border-b border-hairline bg-accent-soft px-4 py-3.5 sm:flex-row sm:items-center sm:justify-between s>
+      <p .text-small text-ink>
+        "Only accounts connected in the Backcom.io App get the reward added to their Wallet. See your account number but have not connected yet? Connect before the period closes to receive this period’s reward."
+      <a .inline-flex shrink-0 items-center gap-2 text-small font-semibold text-accent underline-offset-4 hover:underline [href=https://app.backcom.io/login data-track=cta_click data-track-id=turbo_board_app]>
+        "Connect The App To Claim"
+        <svg .size-[1em] shrink-0  [viewBox=0 0 24 24]>
+  <table .w-full table-fixed border-collapse text-left>
+    <colgroup>
+      <col .w-12 sm:w-16>
+      <col>
+      <col .w-[4.5rem] sm:w-32>
+      <col .w-0 sm:w-20>
+      <col .w-[6.5rem] sm:w-40>
+    <thead .border-b border-hairline bg-well>
+      <tr>
+        <th .px-2 py-2.5 text-micro font-semibold tracking-wider text-ink-dim uppercase text-center>
+          "Rank"
+        <th .px-2 py-2.5 text-micro font-semibold tracking-wider text-ink-dim uppercase>
+          "Account"
+        <th .px-2 py-2.5 text-micro font-semibold tracking-wider text-ink-dim uppercase text-right>
+          "Trades ≤ 5 min"
+        <th .px-2 py-2.5 text-micro font-semibold tracking-wider text-ink-dim uppercase px-0 text-right sm:px-2>
+          <span .hidden sm:inline>
+            "Lots"
+        <th .px-2 py-2.5 text-micro font-semibold tracking-wider text-ink-dim uppercase pr-4 text-right sm:pr-5>
+          "Est. reward"
+    <tbody>
+      <tr .border-b border-hairline last:border-b-0 bg-exness-wash>
+        <td .px-2 py-3>
+          <span .mx-auto block size-9>
+            <svg .size-full drop-shadow-[0_2px_6px_rgb(0_0_0/0.35)] [viewBox=0 0 32 36]>
+              <defs>
+<text>
+  "1"
+<span .sr-only>
+  "1"
+<td .truncate px-2 py-3 font-mono text-small font-semibold text-ink>
+  "427***70"
+<td .px-2 py-3 text-right text-small text-ink-3 tabular-nums>
+  "90"
+<td .overflow-hidden px-0 py-3 text-right text-small text-ink-3 tabular-nums sm:px-2>
+  <span .hidden sm:inline>
+    "27.00"
+<td .py-3 pr-4 pl-2 text-right text-body font-bold tabular-nums sm:pr-5 text-accent>
+  "$8.66"
+<tr .border-b border-hairline last:border-b-0 >
+  <td .px-2 py-3>
+    <span .mx-auto block size-9>
+      <svg .size-full drop-shadow-[0_2px_6px_rgb(0_0_0/0.35)] [viewBox=0 0 32 36]>
+        <defs>
+<text>
+  "2"
+<span .sr-only>
+  "2"
+<td .truncate px-2 py-3 font-mono text-small font-semibold text-ink>
+  "128***47"
+<td .px-2 py-3 text-right text-small text-ink-3 tabular-nums>
+  "163"
+<td .overflow-hidden px-0 py-3 text-right text-small text-ink-3 tabular-nums sm:px-2>
+  <span .hidden sm:inline>
+    "50.53"
+<td .py-3 pr-4 pl-2 text-right text-body font-bold tabular-nums sm:pr-5 text-accent>
+  "$5.90"
+<tr .border-b border-hairline last:border-b-0 >
+  <td .px-2 py-3>
+    <span .mx-auto block size-9>
+      <svg .size-full drop-shadow-[0_2px_6px_rgb(0_0_0/0.35)] [viewBox=0 0 32 36]>
+        <defs>
+<text>
+  "3"
+<span .sr-only>
+  "3"
+<td .truncate px-2 py-3 font-mono text-small font-semibold text-ink>
+  "513***32"
+<td .px-2 py-3 text-right text-small text-ink-3 tabular-nums>
+  "13"
+<td .overflow-hidden px-0 py-3 text-right text-small text-ink-3 tabular-nums sm:px-2>
+  <span .hidden sm:inline>
+    "3.18"
+<td .py-3 pr-4 pl-2 text-right text-body font-bold tabular-nums sm:pr-5 text-accent>
+  "$1.04"
+<tr .border-b border-hairline last:border-b-0 >
+  <td .px-2 py-3>
+    <span .mx-auto grid size-8 place-items-center font-mono text-small font-semibold text-ink-4 tabular-nums>
+      "4"
+  <td .truncate px-2 py-3 font-mono text-small font-semibold text-ink>
+    "425***68"
+  <td .px-2 py-3 text-right text-small text-ink-3 tabular-nums>
+    "14"
+  <td .overflow-hidden px-0 py-3 text-right text-small text-ink-3 tabular-nums sm:px-2>
+    <span .hidden sm:inline>
+      "3.30"
+  <td .py-3 pr-4 pl-2 text-right text-body font-bold tabular-nums sm:pr-5 text-ink>
+    "$0.98"
+<tr .border-b border-hairline last:border-b-0 >
+  <td .px-2 py-3>
+    <span .mx-auto grid size-8 place-items-center font-mono text-small font-semibold text-ink-4 tabular-nums>
+      "5"
+  <td .truncate px-2 py-3 font-mono text-small font-semibold text-ink>
+    "412***32"
+  <td .px-2 py-3 text-right text-small text-ink-3 tabular-nums>
+    "58"
+  <td .overflow-hidden px-0 py-3 text-right text-small text-ink-3 tabular-nums sm:px-2>
+    <span .hidden sm:inline>
+      "4.37"
+  <td .py-3 pr-4 pl-2 text-right text-body font-bold tabular-nums sm:pr-5 text-ink>
+    "$0.56"
+<tr .border-b border-hairline last:border-b-0 >
+  <td .px-2 py-3>
+    <span .mx-auto grid size-8 place-items-center font-mono text-small font-semibold text-ink-4 tabular-nums>
+      "6"
+  <td .truncate px-2 py-3 font-mono text-small font-semibold text-ink>
+    "218***89"
+  <td .px-2 py-3 text-right text-small text-ink-3 tabular-nums>
+    "3"
+  <td .overflow-hidden px-0 py-3 text-right text-small text-ink-3 tabular-nums sm:px-2>
+    <span .hidden sm:inline>
+      "1.20"
+  <td .py-3 pr-4 pl-2 text-right text-body font-bold tabular-nums sm:pr-5 text-ink>
+    "$0.36"
+<tr .border-b border-hairline last:border-b-0 >
+  <td .px-2 py-3>
+    <span .mx-auto grid size-8 place-items-center font-mono text-small font-semibold text-ink-4 tabular-nums>
+      "7"
+  <td .truncate px-2 py-3 font-mono text-small font-semibold text-ink>
+    "213***18"
+  <td .px-2 py-3 text-right text-small text-ink-3 tabular-nums>
+    "47"
+  <td .overflow-hidden px-0 py-3 text-right text-small text-ink-3 tabular-nums sm:px-2>
+    <span .hidden sm:inline>
+      "0.98"
+  <td .py-3 pr-4 pl-2 text-right text-body font-bold tabular-nums sm:pr-5 text-ink>
+    "$0.29"
+<tr .border-b border-hairline last:border-b-0 >
+  <td .px-2 py-3>
+    <span .mx-auto grid size-8 place-items-center font-mono text-small font-semibold text-ink-4 tabular-nums>
+      "8"
+  <td .truncate px-2 py-3 font-mono text-small font-semibold text-ink>
+    "290***55"
+  <td .px-2 py-3 text-right text-small text-ink-3 tabular-nums>
+    "52"
+  <td .overflow-hidden px-0 py-3 text-right text-small text-ink-3 tabular-nums sm:px-2>
+    <span .hidden sm:inline>
+      "0.68"
+  <td .py-3 pr-4 pl-2 text-right text-body font-bold tabular-nums sm:pr-5 text-ink>
+    "$0.25"
+<tr .border-b border-hairline last:border-b-0 >
+  <td .px-2 py-3>
+    <span .mx-auto grid size-8 place-items-center font-mono text-small font-semibold text-ink-4 tabular-nums>
+      "9"
+  <td .truncate px-2 py-3 font-mono text-small font-semibold text-ink>
+    "502***45"
+  <td .px-2 py-3 text-right text-small text-ink-3 tabular-nums>
+    "6"
+  <td .overflow-hidden px-0 py-3 text-right text-small text-ink-3 tabular-nums sm:px-2>
+    <span .hidden sm:inline>
+      "0.60"
+  <td .py-3 pr-4 pl-2 text-right text-body font-bold tabular-nums sm:pr-5 text-ink>
+    "$0.20"
+<tr .border-b border-hairline last:border-b-0 >
+  <td .px-2 py-3>
+    <span .mx-auto grid size-8 place-items-center font-mono text-small font-semibold text-ink-4 tabular-nums>
+      "10"
+  <td .truncate px-2 py-3 font-mono text-small font-semibold text-ink>
+    "213***79"
+  <td .px-2 py-3 text-right text-small text-ink-3 tabular-nums>
+    "12"
+  <td .overflow-hidden px-0 py-3 text-right text-small text-ink-3 tabular-nums sm:px-2>
+    <span .hidden sm:inline>
+      "1.20"
+  <td .py-3 pr-4 pl-2 text-right text-body font-bold tabular-nums sm:pr-5 text-ink>
+    "$0.18"
+<details .group/more border-t border-hairline>
+  <summary .flex cursor-pointer list-none items-center justify-center gap-1.5 px-4 py-3 text-caption font-semibold text-nav transiti>
+    "Show Ranks 11–30"
+    <svg .size-3.5 transition-transform group-open/more:rotate-180 motion-reduce:transition-none [viewBox=0 0 24 24]>
+<div .border-t border-hairline>
+  <table .w-full table-fixed border-collapse text-left>
+    <colgroup>
+      <col .w-12 sm:w-16>
+      <col>
+      <col .w-[4.5rem] sm:w-32>
+      <col .w-0 sm:w-20>
+      <col .w-[6.5rem] sm:w-40>
+    <thead>
+      <tr>
+        <th .sr-only text-center>
+          "Rank"
+        <th .sr-only>
+          "Account"
+        <th .sr-only text-right>
+          "Trades ≤ 5 min"
+        <th .sr-only>
+          <span>
+            "Lots"
+        <th .sr-only pr-4 text-right sm:pr-5>
+          "Est. reward"
+    <tbody>
+      <tr .border-b border-hairline last:border-b-0 >
+        <td .px-2 py-3>
+          <span .mx-auto grid size-8 place-items-center font-mono text-small font-semibold text-ink-4 tabular-nums>
+            "11"
+        <td .truncate px-2 py-3 font-mono text-small font-semibold text-ink>
+          "184***93"
+        <td .px-2 py-3 text-right text-small text-ink-3 tabular-nums>
+          "348"
+        <td .overflow-hidden px-0 py-3 text-right text-small text-ink-3 tabular-nums sm:px-2>
+          <span .hidden sm:inline>
+            "0.43"
+        <td .py-3 pr-4 pl-2 text-right text-body font-bold tabular-nums sm:pr-5 text-ink>
+          "$0.15"
+      <tr .border-b border-hairline last:border-b-0 >
+        <td .px-2 py-3>
+          <span .mx-auto grid size-8 place-items-center font-mono text-small font-semibold text-ink-4 tabular-nums>
+            "12"
+        <td .truncate px-2 py-3 font-mono text-small font-semibold text-ink>
+          "160***50"
+        <td .px-2 py-3 text-right text-small text-ink-3 tabular-nums>
+          "145"
+        <td .overflow-hidden px-0 py-3 text-right text-small text-ink-3 tabular-nums sm:px-2>
+          <span .hidden sm:inline>
+            "0.26"
+        <td .py-3 pr-4 pl-2 text-right text-body font-bold tabular-nums sm:pr-5 text-ink>
+          "$0.09"
+      <tr .border-b border-hairline last:border-b-0 >
+        <td .px-2 py-3>
+          <span .mx-auto grid size-8 place-items-center font-mono text-small font-semibold text-ink-4 tabular-nums>
+            "13"
+        <td .truncate px-2 py-3 font-mono text-small font-semibold text-ink>
+          "443***72"
+        <td .px-2 py-3 text-right text-small text-ink-3 tabular-nums>
+          "6"
+        <td .overflow-hidden px-0 py-3 text-right text-small text-ink-3 tabular-nums sm:px-2>
+          <span .hidden sm:inline>
+            "0.30"
+        <td .py-3 pr-4 pl-2 text-right text-body font-bold tabular-nums sm:pr-5 text-ink>
+          "$0.07"
+      <tr .border-b border-hairline last:border-b-0 >
+        <td .px-2 py-3>
+          <span .mx-auto grid size-8 place-items-center font-mono text-small font-semibold text-ink-4 tabular-nums>
+            "14"
+        <td .truncate px-2 py-3 font-mono text-small font-semibold text-ink>
+          "267***35"
+        <td .px-2 py-3 text-right text-small text-ink-3 tabular-nums>
+          "22"
+        <td .overflow-hidden px-0 py-3 text-right text-small text-ink-3 tabular-nums sm:px-2>
+          <span .hidden sm:inline>
+            "0.53"
+        <td .py-3 pr-4 pl-2 text-right text-body font-bold tabular-nums sm:pr-5 text-ink>
+          "$0.07"
+      <tr .border-b border-hairline last:border-b-0 >
+        <td .px-2 py-3>
+          <span .mx-auto grid size-8 place-items-center font-mono text-small font-semibold text-ink-4 tabular-nums>
+            "15"
+        <td .truncate px-2 py-3 font-mono text-small font-semibold text-ink>
+          "268***41"
+        <td .px-2 py-3 text-right text-small text-ink-3 tabular-nums>
+          "23"
+        <td .overflow-hidden px-0 py-3 text-right text-small text-ink-3 tabular-nums sm:px-2>
+          <span .hidden sm:inline>
+            "0.55"
+        <td .py-3 pr-4 pl-2 text-right text-body font-bold tabular-nums sm:pr-5 text-ink>
+          "$0.07"
+      <tr .border-b border-hairline last:border-b-0 >
+        <td .px-2 py-3>
+          <span .mx-auto grid size-8 place-items-center font-mono text-small font-semibold text-ink-4 tabular-nums>
+            "16"
+        <td .truncate px-2 py-3 font-mono text-small font-semibold text-ink>
+          "128***72"
+        <td .px-2 py-3 text-right text-small text-ink-3 tabular-nums>
+          "47"
+        <td .overflow-hidden px-0 py-3 text-right text-small text-ink-3 tabular-nums sm:px-2>
+          <span .hidden sm:inline>
+            "0.47"
+        <td .py-3 pr-4 pl-2 text-right text-body font-bold tabular-nums sm:pr-5 text-ink>
+          "$0.06"
+      <tr .border-b border-hairline last:border-b-0 >
+        <td .px-2 py-3>
+          <span .mx-auto grid size-8 place-items-center font-mono text-small font-semibold text-ink-4 tabular-nums>
+            "17"
+        <td .truncate px-2 py-3 font-mono text-small font-semibold text-ink>
+          "260***93"
+        <td .px-2 py-3 text-right text-small text-ink-3 tabular-nums>
+          "38"
+        <td .overflow-hidden px-0 py-3 text-right text-small text-ink-3 tabular-nums sm:px-2>
+          <span .hidden sm:inline>
+            "0.19"
+        <td .py-3 pr-4 pl-2 text-right text-body font-bold tabular-nums sm:pr-5 text-ink>
+          "$0.06"
+      <tr .border-b border-hairline last:border-b-0 >
+        <td .px-2 py-3>
+          <span .mx-auto grid size-8 place-items-center font-mono text-small font-semibold text-ink-4 tabular-nums>
+            "18"
+        <td .truncate px-2 py-3 font-mono text-small font-semibold text-ink>
+          "213***08"
+        <td .px-2 py-3 text-right text-small text-ink-3 tabular-nums>
+          "41"
+        <td .overflow-hidden px-0 py-3 text-right text-small text-ink-3 tabular-nums sm:px-2>
+          <span .hidden sm:inline>
+            "0.41"
+        <td .py-3 pr-4 pl-2 text-right text-body font-bold tabular-nums sm:pr-5 text-ink>
+          "$0.06"
+      <tr .border-b border-hairline last:border-b-0 >
+        <td .px-2 py-3>
+          <span .mx-auto grid size-8 place-items-center font-mono text-small font-semibold text-ink-4 tabular-nums>
+            "19"
+        <td .truncate px-2 py-3 font-mono text-small font-semibold text-ink>
+          "268***39"
+        <td .px-2 py-3 text-right text-small text-ink-3 tabular-nums>
+          "8"
+        <td .overflow-hidden px-0 py-3 text-right text-small text-ink-3 tabular-nums sm:px-2>
+          <span .hidden sm:inline>
+            "0.32"
+        <td .py-3 pr-4 pl-2 text-right text-body font-bold tabular-nums sm:pr-5 text-ink>
+          "$0.04"
+      <tr .border-b border-hairline last:border-b-0 >
+        <td .px-2 py-3>
+          <span .mx-auto grid size-8 place-items-center font-mono text-small font-semibold text-ink-4 tabular-nums>
+            "20"
+        <td .truncate px-2 py-3 font-mono text-small font-semibold text-ink>
+          "218***94"
+        <td .px-2 py-3 text-right text-small text-ink-3 tabular-nums>
+          "8"
+        <td .overflow-hidden px-0 py-3 text-right text-small text-ink-3 tabular-nums sm:px-2>
+          <span .hidden sm:inline>
+            "0.18"
+        <td .py-3 pr-4 pl-2 text-right text-body font-bold tabular-nums sm:pr-5 text-ink>
+          "$0.04"
+      <tr .border-b border-hairline last:border-b-0 >
+        <td .px-2 py-3>
+          <span .mx-auto grid size-8 place-items-center font-mono text-small font-semibold text-ink-4 tabular-nums>
+            "21"
+        <td .truncate px-2 py-3 font-mono text-small font-semibold text-ink>
+          "412***17"
+        <td .px-2 py-3 text-right text-small text-ink-3 tabular-nums>
+          "11"
+        <td .overflow-hidden px-0 py-3 text-right text-small text-ink-3 tabular-nums sm:px-2>
+          <span .hidden sm:inline>
+            "0.30"
+        <td .py-3 pr-4 pl-2 text-right text-body font-bold tabular-nums sm:pr-5 text-ink>
+          "$0.03"
+      <tr .border-b border-hairline last:border-b-0 >
+        <td .px-2 py-3>
+          <span .mx-auto grid size-8 place-items-center font-mono text-small font-semibold text-ink-4 tabular-nums>
+            "22"
+        <td .truncate px-2 py-3 font-mono text-small font-semibold text-ink>
+          "425***30"
+        <td .px-2 py-3 text-right text-small text-ink-3 tabular-nums>
+          "2"
+        <td .overflow-hidden px-0 py-3 text-right text-small text-ink-3 tabular-nums sm:px-2>
+          <span .hidden sm:inline>
+            "0.10"
+        <td .py-3 pr-4 pl-2 text-right text-body font-bold tabular-nums sm:pr-5 text-ink>
+          "$0.03"
+      <tr .border-b border-hairline last:border-b-0 >
+        <td .px-2 py-3>
+          <span .mx-auto grid size-8 place-items-center font-mono text-small font-semibold text-ink-4 tabular-nums>
+            "23"
+        <td .truncate px-2 py-3 font-mono text-small font-semibold text-ink>
+          "257***54"
+        <td .px-2 py-3 text-right text-small text-ink-3 tabular-nums>
+          "73"
+        <td .overflow-hidden px-0 py-3 text-right text-small text-ink-3 tabular-nums sm:px-2>
+          <span .hidden sm:inline>
+            "0.09"
+        <td .py-3 pr-4 pl-2 text-right text-body font-bold tabular-nums sm:pr-5 text-ink>
+          "$0.02"
+      <tr .border-b border-hairline last:border-b-0 >
+        <td .px-2 py-3>
+          <span .mx-auto grid size-8 place-items-center font-mono text-small font-semibold text-ink-4 tabular-nums>
+            "24"
+        <td .truncate px-2 py-3 font-mono text-small font-semibold text-ink>
+          "266***76"
+        <td .px-2 py-3 text-right text-small text-ink-3 tabular-nums>
+          "8"
+        <td .overflow-hidden px-0 py-3 text-right text-small text-ink-3 tabular-nums sm:px-2>
+          <span .hidden sm:inline>
+            "0.10"
+        <td .py-3 pr-4 pl-2 text-right text-body font-bold tabular-nums sm:pr-5 text-ink>
+          "$0.02"
+      <tr .border-b border-hairline last:border-b-0 >
+        <td .px-2 py-3>
+          <span .mx-auto grid size-8 place-items-center font-mono text-small font-semibold text-ink-4 tabular-nums>
+            "25"
+        <td .truncate px-2 py-3 font-mono text-small font-semibold text-ink>
+          "441***73"
+        <td .px-2 py-3 text-right text-small text-ink-3 tabular-nums>
+          "9"
+        <td .overflow-hidden px-0 py-3 text-right text-small text-ink-3 tabular-nums sm:px-2>
+          <span .hidden sm:inline>
+            "0.65"
+        <td .py-3 pr-4 pl-2 text-right text-body font-bold tabular-nums sm:pr-5 text-ink>
+          "$0.01"
+      <tr .border-b border-hairline last:border-b-0 >
+        <td .px-2 py-3>
+          <span .mx-auto grid size-8 place-items-center font-mono text-small font-semibold text-ink-4 tabular-nums>
+            "26"
+        <td .truncate px-2 py-3 font-mono text-small font-semibold text-ink>
+          "443***69"
+        <td .px-2 py-3 text-right text-small text-ink-3 tabular-nums>
+          "242"
+        <td .overflow-hidden px-0 py-3 text-right text-small text-ink-3 tabular-nums sm:px-2>
+          <span .hidden sm:inline>
+            "0.04"
+        <td .py-3 pr-4 pl-2 text-right text-body font-bold tabular-nums sm:pr-5 text-ink>
+          "$0.01"
+      <tr .border-b border-hairline last:border-b-0 >
+        <td .px-2 py-3>
+          <span .mx-auto grid size-8 place-items-center font-mono text-small font-semibold text-ink-4 tabular-nums>
+            "27"
+        <td .truncate px-2 py-3 font-mono text-small font-semibold text-ink>
+          "109***51"
+        <td .px-2 py-3 text-right text-small text-ink-3 tabular-nums>
+          "5"
+        <td .overflow-hidden px-0 py-3 text-right text-small text-ink-3 tabular-nums sm:px-2>
+          <span .hidden sm:inline>
+            "0.07"
+        <td .py-3 pr-4 pl-2 text-right text-body font-bold tabular-nums sm:pr-5 text-ink>
+          "$0.01"
+      <tr .border-b border-hairline last:border-b-0 >
+        <td .px-2 py-3>
+          <span .mx-auto grid size-8 place-items-center font-mono text-small font-semibold text-ink-4 tabular-nums>
+            "28"
+        <td .truncate px-2 py-3 font-mono text-small font-semibold text-ink>
+          "425***51"
+        <td .px-2 py-3 text-right text-small text-ink-3 tabular-nums>
+          "4"
+        <td .overflow-hidden px-0 py-3 text-right text-small text-ink-3 tabular-nums sm:px-2>
+          <span .hidden sm:inline>
+            "0.06"
+        <td .py-3 pr-4 pl-2 text-right text-body font-bold tabular-nums sm:pr-5 text-ink>
+          "$0.01"
+      <tr .border-b border-hairline last:border-b-0 >
+        <td .px-2 py-3>
+          <span .mx-auto grid size-8 place-items-center font-mono text-small font-semibold text-ink-4 tabular-nums>
+            "29"
+        <td .truncate px-2 py-3 font-mono text-small font-semibold text-ink>
+          "276***01"
+        <td .px-2 py-3 text-right text-small text-ink-3 tabular-nums>
+          "3"
+        <td .overflow-hidden px-0 py-3 text-right text-small text-ink-3 tabular-nums sm:px-2>
+          <span .hidden sm:inline>
+            "0.14"
+        <td .py-3 pr-4 pl-2 text-right text-body font-bold tabular-nums sm:pr-5 text-ink>
+          "$0.01"
+      <tr .border-b border-hairline last:border-b-0 >
+        <td .px-2 py-3>
+          <span .mx-auto grid size-8 place-items-center font-mono text-small font-semibold text-ink-4 tabular-nums>
+            "30"
+        <td .truncate px-2 py-3 font-mono text-small font-semibold text-ink>
+          "425***59"
+        <td .px-2 py-3 text-right text-small text-ink-3 tabular-nums>
+          "3"
+        <td .overflow-hidden px-0 py-3 text-right text-small text-ink-3 tabular-nums sm:px-2>
+          <span .hidden sm:inline>
+            "0.03"
+        <td .py-3 pr-4 pl-2 text-right text-body font-bold tabular-nums sm:pr-5 text-ink>
+          "$0.01"
+<p .border-t border-hairline bg-well px-4 py-4 text-caption text-ink-dim sm:px-5>
+  "Estimated rewards are provisional figures worked out from Exness trade reports and may change at the month-end check. Exness account numbers have their middle digits hidden."
+<section .mt-16 lg:mt-24>
+  <p .flex items-center gap-2.5 text-micro font-semibold tracking-wider text-nav uppercase>
+    <span .font-mono text-accent tabular-nums>
+      "02"
+    <span .h-px w-6 bg-edge>
+    "Who It Suits"
+  <h2 .mt-2 text-h2 text-ink [id=tb-fit]>
+    "Which Tier Each Trading Style Usually Lands In"
+  <p .mt-3 max-w-[40em] text-body text-ink-4>
+    "The bar under each card shows the usual holding time for that style, on the 0 to 6 minute scale of Exness Turbo."
+  <ul .mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4>
+    <li .flex min-w-0 flex-col rounded-2xl border p-5 border-hairline bg-surface-1>
+      <div .flex items-center gap-3>
+        <span .grid size-10 shrink-0 place-items-center rounded-xl ring-1 bg-accent-faint text-accent ring-accent-edge>
+          <svg [viewBox=0 0 24 24 width=20 height=20]>
+      <h3 .text-body font-semibold text-ink>
+        "Gold &amp; Forex Scalpers"
+    <p .mt-3 flex-1 text-small text-ink-3>
+      "Scalping M1–M5, in and out within minutes. Most trades land in the +5% or +4% tier."
+    <p .mt-4 border-t border-hairline pt-4 font-semibold tabular-nums font-mono text-title text-accent>
+      "+5% → +4%"
+    <div .relative mt-3 h-4>
+      <div .absolute inset-x-0 top-1/2 flex h-1.5 -translate-y-1/2 gap-px overflow-hidden rounded-full>
+        <span .flex-1 bg-accent [style=opacity:1]>
+        <span .flex-1 bg-accent [style=opacity:0.8]>
+        <span .flex-1 bg-accent [style=opacity:0.62]>
+        <span .flex-1 bg-accent [style=opacity:0.46]>
+        <span .flex-1 bg-accent [style=opacity:0.32]>
+        <span .flex-1 bg-down [style=opacity:0.3]>
+      <span .absolute top-0 h-4 w-0.5 -translate-x-1/2 rounded-full bg-down [style=left:83.33%]>
+      <span .absolute top-0 h-4 rounded-full border-2 border-ink [style=left:4.17%;width:29.17%]>
+    <p .mt-2 font-mono text-caption text-ink-4 tabular-nums>
+      "Usually holds 0:15 – 2:00"
+  <li .flex min-w-0 flex-col rounded-2xl border p-5 border-hairline bg-surface-1>
+    <div .flex items-center gap-3>
+      <span .grid size-10 shrink-0 place-items-center rounded-xl ring-1 bg-accent-faint text-accent ring-accent-edge>
+        <svg [viewBox=0 0 24 24 width=20 height=20]>
+    <h3 .text-body font-semibold text-ink>
+      "EAs &amp; Scalping Bots"
+  <p .mt-3 flex-1 text-small text-ink-3>
+    "Trades opened by an EA on MT4/MT5 count by holding time, the same as manual trades."
+  <p .mt-4 border-t border-hairline pt-4 font-semibold tabular-nums font-mono text-title text-accent>
+    "+5% → +3%"
+  <div .relative mt-3 h-4>
+    <div .absolute inset-x-0 top-1/2 flex h-1.5 -translate-y-1/2 gap-px overflow-hidden rounded-full>
+      <span .flex-1 bg-accent [style=opacity:1]>
+      <span .flex-1 bg-accent [style=opacity:0.8]>
+      <span .flex-1 bg-accent [style=opacity:0.62]>
+      <span .flex-1 bg-accent [style=opacity:0.46]>
+      <span .flex-1 bg-accent [style=opacity:0.32]>
+      <span .flex-1 bg-down [style=opacity:0.3]>
+    <span .absolute top-0 h-4 w-0.5 -translate-x-1/2 rounded-full bg-down [style=left:83.33%]>
+    <span .absolute top-0 h-4 rounded-full border-2 border-ink [style=left:1.39%;width:48.61%]>
+  <p .mt-2 font-mono text-caption text-ink-4 tabular-nums>
+    "Usually holds 0:05 – 3:00"
+<li .flex min-w-0 flex-col rounded-2xl border p-5 border-hairline bg-surface-1>
+  <div .flex items-center gap-3>
+    <span .grid size-10 shrink-0 place-items-center rounded-xl ring-1 bg-accent-faint text-accent ring-accent-edge>
+      <svg [viewBox=0 0 24 24 width=20 height=20]>
+  <h3 .text-body font-semibold text-ink>
+    "News Traders"
+<p .mt-3 flex-1 text-small text-ink-3>
+  "Quick entries and exits around NFP, CPI and rate decisions, usually from a few seconds to a minute or two."
+<p .mt-4 border-t border-hairline pt-4 font-semibold tabular-nums font-mono text-title text-accent>
+  "+5% → +4%"
+<div .relative mt-3 h-4>
+  <div .absolute inset-x-0 top-1/2 flex h-1.5 -translate-y-1/2 gap-px overflow-hidden rounded-full>
+    <span .flex-1 bg-accent [style=opacity:1]>
+    <span .flex-1 bg-accent [style=opacity:0.8]>
+    <span .flex-1 bg-accent [style=opacity:0.62]>
+    <span .flex-1 bg-accent [style=opacity:0.46]>
+    <span .flex-1 bg-accent [style=opacity:0.32]>
+    <span .flex-1 bg-down [style=opacity:0.3]>
+  <span .absolute top-0 h-4 w-0.5 -translate-x-1/2 rounded-full bg-down [style=left:83.33%]>
+  <span .absolute top-0 h-4 rounded-full border-2 border-ink [style=left:2.78%;width:22.22%]>
+<p .mt-2 font-mono text-caption text-ink-4 tabular-nums>
+  "Usually holds 0:10 – 1:30"
+<li .flex min-w-0 flex-col rounded-2xl border p-5 border-hairline bg-surface-1>
+  <div .flex items-center gap-3>
+    <span .grid size-10 shrink-0 place-items-center rounded-xl ring-1 bg-accent-faint text-accent ring-accent-edge>
+      <svg [viewBox=0 0 24 24 width=20 height=20]>
+  <h3 .text-body font-semibold text-ink>
+    "Quick-Exit Day Traders"
+<p .mt-3 flex-1 text-small text-ink-3>
+  "Hold for a few minutes to bank profit or cut a loss early. Any trade closed within 5 minutes earns a reward."
+<p .mt-4 border-t border-hairline pt-4 font-semibold tabular-nums font-mono text-title text-accent>
+  "+3% → +1%"
+<div .relative mt-3 h-4>
+  <div .absolute inset-x-0 top-1/2 flex h-1.5 -translate-y-1/2 gap-px overflow-hidden rounded-full>
+    <span .flex-1 bg-accent [style=opacity:1]>
+    <span .flex-1 bg-accent [style=opacity:0.8]>
+    <span .flex-1 bg-accent [style=opacity:0.62]>
+    <span .flex-1 bg-accent [style=opacity:0.46]>
+    <span .flex-1 bg-accent [style=opacity:0.32]>
+    <span .flex-1 bg-down [style=opacity:0.3]>
+  <span .absolute top-0 h-4 w-0.5 -translate-x-1/2 rounded-full bg-down [style=left:83.33%]>
+  <span .absolute top-0 h-4 rounded-full border-2 border-ink [style=left:41.67%;width:41.67%]>
+<p .mt-2 font-mono text-caption text-ink-4 tabular-nums>
+  "Usually holds 2:30 – 5:00"
+<h3 .mt-8 text-small font-semibold text-ink-3>
+  "No Turbo Reward"
+<ul .mt-3 grid grid-cols-1 gap-4 md:grid-cols-2>
+  <li .flex min-w-0 flex-col rounded-2xl border p-5 border-hairline bg-well>
+    <div .flex items-center gap-3>
+      <span .grid size-10 shrink-0 place-items-center rounded-xl ring-1 bg-surface-2 text-ink-4 ring-hairline>
+        <svg [viewBox=0 0 24 24 width=20 height=20]>
+    <h3 .text-body font-semibold text-ink-2>
+      "Swing &amp; Position"
+  <p .mt-3 flex-1 text-small text-ink-3>
+    "Holding for hours or days. No extra reward; your Exness rebate is paid as usual."
+  <p .mt-4 border-t border-hairline pt-4 font-semibold tabular-nums text-body text-ink-3>
+    "Regular rebate"
+  <div .relative mt-3 h-4>
+    <div .absolute inset-x-0 top-1/2 flex h-1.5 -translate-y-1/2 gap-px overflow-hidden rounded-full>
+      <span .flex-1 bg-accent [style=opacity:0.18]>
+      <span .flex-1 bg-accent [style=opacity:0.18]>
+      <span .flex-1 bg-accent [style=opacity:0.18]>
+      <span .flex-1 bg-accent [style=opacity:0.18]>
+      <span .flex-1 bg-accent [style=opacity:0.18]>
+      <span .flex-1 bg-down [style=opacity:0.8]>
+    <span .absolute top-0 h-4 w-0.5 -translate-x-1/2 rounded-full bg-down [style=left:83.33%]>
+    <span .absolute top-0 h-4 rounded-full border-2 border-down [style=left:83.33%;width:16.67%]>
+  <p .mt-2 font-mono text-caption text-ink-4 tabular-nums>
+    "Usually holds for hours or more"
+<li .flex min-w-0 flex-col rounded-2xl border p-5 border-hairline bg-well>
+  <div .flex items-center gap-3>
+    <span .grid size-10 shrink-0 place-items-center rounded-xl ring-1 bg-surface-2 text-ink-4 ring-hairline>
+      <svg [viewBox=0 0 24 24 width=20 height=20]>
+  <h3 .text-body font-semibold text-ink-2>
+    "Social Trading &amp; Portfolio Management"
+<p .mt-3 flex-1 text-small text-ink-3>
+  "These two account types do not count toward Exness Turbo."
+<p .mt-4 border-t border-hairline pt-4 font-semibold tabular-nums text-body text-down>
+  "Not counted"
+<p .mt-5 max-w-[52em] text-caption text-ink-dim>
+  "The reward only adds to the way you already trade. Trades whose rebate Exness cancels (for example EA trades that offset each other across accounts, or bulk open-and-close trades made only to generate commission) do not earn the reward."
+<section .mt-16 lg:mt-24>
+  <p .flex items-center gap-2.5 text-micro font-semibold tracking-wider text-nav uppercase>
+    <span .font-mono text-accent tabular-nums>
+      "03"
+    <span .h-px w-6 bg-edge>
+    "How It Works"
+  <h2 .mt-2 text-h2 text-ink [id=tb-how]>
+    "Three Steps From Trade To Reward"
+  <p .mt-3 max-w-[40em] text-body text-ink-4>
+    "Nothing to sign up for. Once your Exness account is connected in the Backcom.io App, qualifying trades count automatically."
+  <ol .mt-8 grid grid-cols-1 gap-4 md:grid-cols-3>
+    <li .relative flex min-w-0 flex-col gap-3 rounded-2xl border p-6 border-hairline bg-surface-1>
+      <span .absolute top-1/2 -right-[22px] z-10 hidden size-7 -translate-y-1/2 place-items-center rounded-full border border-accent->
+        <svg .size-[1em] shrink-0  [viewBox=0 0 24 24]>
+    <span .font-mono text-small font-semibold text-accent>
+      "01"
+    <h3 .text-title text-ink>
+      "Close Within 5 Minutes"
+    <p .text-small text-ink-3>
+      "Close time minus open time is 300 seconds or less, exactly as in the Exness trade report."
+    <span .mt-auto self-start rounded-lg border bg-well px-3 py-2 font-mono text-caption border-hairline text-ink-2>
+      "XAUUSD · held 0:45"
+  <li .relative flex min-w-0 flex-col gap-3 rounded-2xl border p-6 border-hairline bg-surface-1>
+    <span .absolute top-1/2 -right-[22px] z-10 hidden size-7 -translate-y-1/2 place-items-center rounded-full border border-accent->
+      <svg .size-[1em] shrink-0  [viewBox=0 0 24 24]>
+  <span .font-mono text-small font-semibold text-accent>
+    "02"
+  <h3 .text-title text-ink>
+    "The Rebate Of That Trade"
+  <p .text-small text-ink-3>
+    "Exness keeps paying your rebate into your trading account as before. Nothing changes there."
+  <span .mt-auto self-start rounded-lg border bg-well px-3 py-2 font-mono text-caption border-hairline text-ink-2>
+    "$7.96 / lot gold Standard"
+<li .relative flex min-w-0 flex-col gap-3 rounded-2xl border p-6 border-accent-edge bg-accent-faint>
+  <span .font-mono text-small font-semibold text-accent>
+    "03"
+  <h3 .text-title text-ink>
+    "Add The Tier Bonus"
+  <p .text-small text-ink-3>
+    "+5% up to 60 seconds, 1% less for each minute after. Backcom.io totals the month and pays your Wallet."
+  <span .mt-auto self-start rounded-lg border bg-well px-3 py-2 font-mono text-caption border-accent-edge text-accent>
+    "+$0.40 on that trade"
+<p .mt-5 flex flex-wrap items-center gap-x-3 gap-y-2 rounded-xl border border-edge-soft bg-well px-5 py-4 text-small text-in>
+  <span .font-bold text-accent>
+    "Reward"
+  <span .text-ink-dim>
+    "="
+  <span .rounded-lg border border-edge-soft bg-surface-2 px-3 py-1.5>
+    "Rebate of the trade"
+  <span .text-ink-dim>
+    "×"
+  <span .rounded-lg border border-accent-edge bg-accent-soft px-3 py-1.5 font-semibold text-accent>
+    "tier % by holding time"
+<section .mt-16 scroll-mt-28 lg:mt-24 [id=uoc-tinh]>
+  <p .flex items-center gap-2.5 text-micro font-semibold tracking-wider text-nav uppercase>
+    <span .font-mono text-accent tabular-nums>
+      "04"
+    <span .h-px w-6 bg-edge>
+    "Estimate"
+  <h2 .mt-2 text-h2 text-ink [id=tb-calc]>
+    "How Much Extra Each Month"
+  <div .mt-8 grid grid-cols-1 gap-5 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]>
+    <div .flex min-w-0 flex-col gap-6 rounded-2xl border border-hairline bg-surface-1 p-5 sm:p-7>
+      <div .flex flex-col gap-2.5>
+        <label .text-body font-semibold text-ink-2>
+          "Gold lots closed within 5 minutes per month"
+        <div .flex items-center gap-4>
+          <input .h-11 min-w-0 flex-1 cursor-pointer accent-accent [id=tb-lots type=range]>
+          <output .min-w-22 text-right font-mono text-title font-semibold text-ink tabular-nums>
+            "20"
+            "lots"
+      <fieldset .flex flex-col gap-2.5>
+        <legend .mb-2.5 text-body font-semibold text-ink-2>
+          "Account type"
+        <div .flex flex-wrap gap-2>
+          <button .bc-press flex min-h-14 flex-1 basis-28 flex-col items-start justify-center gap-0.5 rounded-xl border px-3.5 py-2 text-le [type=button]>
+            <span .flex items-center gap-2 text-small font-semibold>
+              <span .size-2 shrink-0 rounded-full bg-accent>
+              "Standard"
+            <span .font-mono text-caption text-accent >
+              "$7.96"
+              "/ lot"
+          <button .bc-press flex min-h-14 flex-1 basis-28 flex-col items-start justify-center gap-0.5 rounded-xl border px-3.5 py-2 text-le [type=button]>
+            <span .flex items-center gap-2 text-small font-semibold>
+              <span .size-2 shrink-0 rounded-full bg-nav>
+              "Pro"
+            <span .font-mono text-caption text-nav opacity-70>
+              "$3.47"
+              "/ lot"
+          <button .bc-press flex min-h-14 flex-1 basis-28 flex-col items-start justify-center gap-0.5 rounded-xl border px-3.5 py-2 text-le [type=button]>
+            <span .flex items-center gap-2 text-small font-semibold>
+              <span .size-2 shrink-0 rounded-full bg-info>
+              "Raw &amp; Zero"
+            <span .font-mono text-caption text-info opacity-70>
+              "$3.00"
+              "/ lot"
+      <fieldset .flex flex-col gap-2.5>
+        <legend .mb-2.5 text-body font-semibold text-ink-2>
+          "Your trades usually last"
+        <div .flex flex-wrap gap-2>
+          <button .bc-press flex min-h-14 flex-1 basis-28 flex-col items-start justify-center gap-0.5 rounded-xl border px-3.5 py-2 text-le [type=button]>
+            <span .text-small font-semibold>
+              "≤ 60s"
+            <span .font-mono text-caption text-accent>
+              "+"
+              "5"
+              "%"
+          <button .bc-press flex min-h-14 flex-1 basis-28 flex-col items-start justify-center gap-0.5 rounded-xl border px-3.5 py-2 text-le [type=button]>
+            <span .text-small font-semibold>
+              "61–120s"
+            <span .font-mono text-caption text-ink-4>
+              "+"
+              "4"
+              "%"
+          <button .bc-press flex min-h-14 flex-1 basis-28 flex-col items-start justify-center gap-0.5 rounded-xl border px-3.5 py-2 text-le [type=button]>
+            <span .text-small font-semibold>
+              "121–180s"
+            <span .font-mono text-caption text-ink-4>
+              "+"
+              "3"
+              "%"
+          <button .bc-press flex min-h-14 flex-1 basis-28 flex-col items-start justify-center gap-0.5 rounded-xl border px-3.5 py-2 text-le [type=button]>
+            <span .text-small font-semibold>
+              "181–240s"
+            <span .font-mono text-caption text-ink-4>
+              "+"
+              "2"
+              "%"
+          <button .bc-press flex min-h-14 flex-1 basis-28 flex-col items-start justify-center gap-0.5 rounded-xl border px-3.5 py-2 text-le [type=button]>
+            <span .text-small font-semibold>
+              "241–300s"
+            <span .font-mono text-caption text-ink-4>
+              "+"
+              "1"
+              "%"
+      <p .text-caption text-ink-dim>
+        "Gold (XAUUSD) rebates from the live Exness table at 03:10 UTC, 1 Dec 2026, refreshed every 15 minutes."
+    <div .relative isolate flex min-w-0 flex-col gap-4 overflow-hidden rounded-2xl border border-violet/50 bg-surface-1 bg-[linear>
+      <span .pointer-events-none absolute -top-24 -right-20 -z-10 size-72 rounded-full bg-[radial-gradient(closest-side,rgb(192_132_2>
+      <div .flex flex-wrap items-baseline justify-between gap-3>
+        <span .flex items-center gap-2 text-small text-ink-3>
+          "Rebate paid by Exness"
+          <span .inline-flex items-center gap-1.5 text-caption font-semibold text-accent>
+            <span .size-1.5 rounded-full bg-accent>
+            "Standard"
+        <span .font-mono text-title font-semibold text-ink tabular-nums>
+          "$159.20"
+      <div .h-px bg-hairline>
+      <div>
+        <p .text-small text-ink-3>
+          "Exness Turbo reward"
+          <span .font-mono text-accent>
+            "+"
+            "5"
+            "%"
+        <p .mt-1.5 text-h2 font-bold text-accent tabular-nums>
+          "+"
+          "$7.96"
+          <span .text-body font-medium text-ink-4>
+            "/ month"
+      <div .h-px bg-hairline>
+      <div .flex flex-wrap items-baseline justify-between gap-3>
+        <span .text-small text-ink-3>
+          "Total per month"
+        <span .font-mono text-title font-semibold text-ink tabular-nums>
+          "$167.16"
+      <p .mt-auto text-caption text-ink-4>
+        "Estimate for gold, with every trade in one tier. Real rewards are calculated trade by trade from the Exness report."
+<section .relative mt-16 scroll-mt-28 lg:mt-24 [id=sign-up]>
+  <span .absolute top-0 scroll-mt-28 [id=switch-partner]>
+  <p .flex items-center gap-2.5 text-micro font-semibold tracking-wider text-nav uppercase>
+    <span .font-mono text-accent tabular-nums>
+      "05"
+    <span .h-px w-6 bg-edge>
+    "Join"
+  <h2 .mt-2 text-h2 text-ink [id=tb-join]>
+    "Start Earning Exness Turbo"
+  <p .mt-3 max-w-[40em] text-body text-ink-4>
+    "Your Exness account needs to sit under the Backcom.io partner. Pick your case, follow the steps, then connect the account in the App."
+  <div>
+    <div .mt-8 grid grid-cols-1 gap-3 sm:grid-cols-2 [role=tablist aria-label=Your case]>
+      <button .flex items-center gap-4 rounded-2xl border p-4 text-left transition-colors sm:p-5 border-accent-edge bg-accent-faint [id=_R_auav5t6ivb_-tab-fresh role=tab type=button]>
+        <span .grid size-11 shrink-0 place-items-center rounded-xl ring-1 bg-accent-soft text-accent ring-accent-edge>
+          <svg [viewBox=0 0 24 24 width=20 height=20]>
+      <span .min-w-0>
+        <span .block text-body font-semibold text-ink>
+          "New To Exness"
+        <span .mt-0.5 block text-caption text-ink-4>
+          "Open an account through a Backcom.io link"
+    <button .flex items-center gap-4 rounded-2xl border p-4 text-left transition-colors sm:p-5 border-hairline bg-surface-1 hover:bor [id=_R_auav5t6ivb_-tab-have role=tab type=button]>
+      <span .grid size-11 shrink-0 place-items-center rounded-xl ring-1 bg-surface-2 text-ink-3 ring-hairline>
+        <svg [viewBox=0 0 24 24 width=20 height=20]>
+    <span .min-w-0>
+      <span .block text-body font-semibold text-ink-2>
+        "Already Trading Exness"
+      <span .mt-0.5 block text-caption text-ink-4>
+        "Add one with a new email, or change partner"
+<div .mt-4 [id=_R_auav5t6ivb_-panel-fresh role=tabpanel]>
+  <div .rounded-[22px] border border-hairline bg-surface-1 p-5 sm:p-7>
+    <div .mt-5 grid gap-4>
+      <ol>
+        <li .relative flex gap-3.5 pb-5 last:pb-0>
+          <span .absolute top-8 bottom-1 left-[13px] w-px bg-hairline [li:last-child&gt;&amp;]:hidden>
+          <span .grid size-7 shrink-0 place-items-center rounded-full bg-accent-faint font-mono text-caption font-semibold text-accent ri>
+            "1"
+          <div .min-w-0 flex-1 pt-0.5 text-small text-ink-2>
+            <span .xp-html>
+              "Register your Exness account through Backcom.io’s referral link (referral code:"
+              <strong>
+                "backcomio"
+              ")."
+            <div .mt-3 flex flex-col gap-2.5 sm:flex-row sm:items-center>
+              <a .bc-press inline-flex h-11 shrink-0 items-center justify-center gap-2 rounded-xl bg-exness px-5 text-small font-semibold  [href=https://one.toexness.com/a/backcomio data-track=broker_signup data-track-broker=exness data-track-link=turbo_fresh]>
+                "Sign Up With Exness"
+                <svg .size-[1em] shrink-0  [viewBox=0 0 24 24]>
+            <span .min-w-0 sm:w-64>
+              <span .bc-cf-row>
+                <span .bc-cf-lbl>
+                  "Referral code"
+                <span .bc-cf-val>
+                  "backcomio"
+                <button .bc-cf-copy [aria-label=Copy: Referral code data-copy=backcomio type=button]>
+                  <svg .bc-cf-ic [viewBox=0 0 24 24 width=14 height=14]>
+              <svg .bc-cf-ok [viewBox=0 0 24 24 width=14 height=14]>
+<li .relative flex gap-3.5 pb-5 last:pb-0>
+  <span .absolute top-8 bottom-1 left-[13px] w-px bg-hairline [li:last-child&gt;&amp;]:hidden>
+  <span .grid size-7 shrink-0 place-items-center rounded-full bg-accent-faint font-mono text-caption font-semibold text-accent ri>
+    "2"
+  <div .min-w-0 flex-1 pt-0.5 text-small text-ink-2>
+    <span .xp-html>
+      "Complete KYC (account verification) with one of three documents: national ID card, driver’s license, or passport."
+<li .relative flex gap-3.5 pb-5 last:pb-0>
+  <span .absolute top-8 bottom-1 left-[13px] w-px bg-hairline [li:last-child&gt;&amp;]:hidden>
+  <span .grid size-7 shrink-0 place-items-center rounded-full bg-accent-faint font-mono text-caption font-semibold text-accent ri>
+    "3"
+  <div .min-w-0 flex-1 pt-0.5 text-small text-ink-2>
+    <span .xp-html>
+      "Deposit and trade as usual — your Exness rebates are credited automatically, straight into your trading account."
+<div .mt-5>
+  <div .flex gap-2.5 rounded-xl bg-surface-2 px-3.5 py-2.5 text-caption leading-relaxed text-ink-3>
+    <svg .mt-0.5 shrink-0 text-mark [viewBox=0 0 24 24 width=16 height=16]>
+<div .xp-html min-w-0>
+  <strong>
+    "Note:"
+  "If you sign up via a browser, open an"
+  <strong>
+    "Incognito tab"
+  "so the referral link is not lost. Ideally,"
+  <strong>
+    "enter the referral code “backcomio”"
+  "when you sign up."
+<div .mt-5>
+  <button .inline-flex h-10 items-center gap-2 rounded-xl border border-hairline px-3.5 text-small font-semibold text-ink-2 transit [type=button]>
+    <svg .shrink-0 [viewBox=0 0 24 24 width=18 height=18]>
+"Video Guide"
+<dialog .m-auto w-[min(880px,calc(100vw-24px))] overflow-hidden rounded-3xl border border-hairline bg-surface-1 p-0 text-ink back [aria-label=How To Register A New Exness Account For 100% Daily Rebates]>
+  <div .flex items-center justify-between gap-4 px-5 py-3.5>
+    <p .min-w-0 truncate text-small font-semibold text-ink>
+      "How To Register A New Exness Account For 100% Daily Rebates"
+    <button .grid size-8 shrink-0 place-items-center rounded-full border border-hairline text-ink-3 hover:text-ink [aria-label=Close type=button]>
+      <svg [viewBox=0 0 24 24 width=14 height=14]>
+<div .aspect-video w-full bg-black>
+<div .mt-4 [id=_R_auav5t6ivb_-panel-have role=tabpanel hidden=]>
+  <div .grid grid-cols-1 gap-4 lg:grid-cols-2>
+    <div .min-w-0 rounded-[22px] border bg-surface-1 p-5 sm:p-7 border-accent-edge>
+      <p .xp-html text-body font-semibold text-ink>
+        "Option 1 — Recommended: open a new account with a different email"
+      <div .mt-5 grid gap-4>
+        <ol>
+          <li .relative flex gap-3.5 pb-5 last:pb-0>
+            <span .absolute top-8 bottom-1 left-[13px] w-px bg-hairline [li:last-child&gt;&amp;]:hidden>
+            <span .grid size-7 shrink-0 place-items-center rounded-full bg-accent-faint font-mono text-caption font-semibold text-accent ri>
+              "1"
+            <div .min-w-0 flex-1 pt-0.5 text-small text-ink-2>
+              <span .xp-html>
+                "Register a new Exness account through Backcom.io’s referral link (code:"
+                <strong>
+                  "backcomio"
+                ") using a new email address."
+              <div .mt-3 flex flex-col gap-2.5 sm:flex-row sm:items-center>
+                <a .bc-press inline-flex h-11 shrink-0 items-center justify-center gap-2 rounded-xl bg-exness px-5 text-small font-semibold  [href=https://one.toexness.com/a/backcomio data-track=broker_signup data-track-broker=exness data-track-link=turbo_have]>
+                  "Sign Up With Exness"
+                  <svg .size-[1em] shrink-0  [viewBox=0 0 24 24]>
+              <span .min-w-0 sm:w-64>
+                <span .bc-cf-row>
+                  <span .bc-cf-lbl>
+                    "Referral code"
+                  <span .bc-cf-val>
+                    "backcomio"
+                  <button .bc-cf-copy [aria-label=Copy: Referral code data-copy=backcomio type=button]>
+                    <svg .bc-cf-ic [viewBox=0 0 24 24 width=14 height=14]>
+                <svg .bc-cf-ok [viewBox=0 0 24 24 width=14 height=14]>
+  <li .relative flex gap-3.5 pb-5 last:pb-0>
+    <span .absolute top-8 bottom-1 left-[13px] w-px bg-hairline [li:last-child&gt;&amp;]:hidden>
+    <span .grid size-7 shrink-0 place-items-center rounded-full bg-accent-faint font-mono text-caption font-semibold text-accent ri>
+      "2"
+    <div .min-w-0 flex-1 pt-0.5 text-small text-ink-2>
+      <span .xp-html>
+        "Complete KYC with your national ID card / driver’s license / passport. Exness lets you use the same phone number and verification documents for multiple Exness accounts (one email each) — so a new email is all you need to start earning rebates."
+  <li .relative flex gap-3.5 pb-5 last:pb-0>
+    <span .absolute top-8 bottom-1 left-[13px] w-px bg-hairline [li:last-child&gt;&amp;]:hidden>
+    <span .grid size-7 shrink-0 place-items-center rounded-full bg-accent-faint font-mono text-caption font-semibold text-accent ri>
+      "3"
+    <div .min-w-0 flex-1 pt-0.5 text-small text-ink-2>
+      <span .xp-html>
+        "Deposit and trade as usual."
+<div .min-w-0 rounded-[22px] border bg-surface-1 p-5 sm:p-7 border-hairline>
+  <p .xp-html text-body font-semibold text-ink>
+    "Option 2 — Change partner (switch IB) if you don’t want a new account"
+  <div .mt-5 grid gap-4>
+    <ol>
+      <li .relative flex gap-3.5 pb-5 last:pb-0>
+        <span .absolute top-8 bottom-1 left-[13px] w-px bg-hairline [li:last-child&gt;&amp;]:hidden>
+        <span .grid size-7 shrink-0 place-items-center rounded-full bg-accent-faint font-mono text-caption font-semibold text-accent ri>
+          "1"
+        <div .min-w-0 flex-1 pt-0.5 text-small text-ink-2>
+          <span .xp-html>
+            "Log in to your Exness account, go to"
+            <strong>
+              "Profile"
+            ", then choose"
+            <strong>
+              "Live Chat"
+            "."
+      <li .relative flex gap-3.5 pb-5 last:pb-0>
+        <span .absolute top-8 bottom-1 left-[13px] w-px bg-hairline [li:last-child&gt;&amp;]:hidden>
+        <span .grid size-7 shrink-0 place-items-center rounded-full bg-accent-faint font-mono text-caption font-semibold text-accent ri>
+          "2"
+        <div .min-w-0 flex-1 pt-0.5 text-small text-ink-2>
+          <span .xp-html>
+            "Send the command"
+            <strong>
+              "“Change partner”"
+            "to request a partner-code change."
+      <li .relative flex gap-3.5 pb-5 last:pb-0>
+        <span .absolute top-8 bottom-1 left-[13px] w-px bg-hairline [li:last-child&gt;&amp;]:hidden>
+        <span .grid size-7 shrink-0 place-items-center rounded-full bg-accent-faint font-mono text-caption font-semibold text-accent ri>
+          "3"
+        <div .min-w-0 flex-1 pt-0.5 text-small text-ink-2>
+          <span .xp-html>
+            "Click the link the BOT sends to open the partner-change panel; log in to Exness, then return and click the link once more."
+      <li .relative flex gap-3.5 pb-5 last:pb-0>
+        <span .absolute top-8 bottom-1 left-[13px] w-px bg-hairline [li:last-child&gt;&amp;]:hidden>
+        <span .grid size-7 shrink-0 place-items-center rounded-full bg-accent-faint font-mono text-caption font-semibold text-accent ri>
+          "4"
+        <div .min-w-0 flex-1 pt-0.5 text-small text-ink-2>
+          <span .xp-html>
+            "Choose the reason"
+            <strong>
+              "“Trading signals”"
+            "and paste the partner link: https://one.toexness.com/a/backcomio."
+          <span .bc-cf>
+            <span .bc-cf-row>
+              <span .bc-cf-lbl>
+                "Partner link"
+              <span .bc-cf-val>
+                "https://one.toexness.com/a/backcomio"
+              <button .bc-cf-copy [aria-label=Copy: Partner link data-copy=https://one.toexness.com/a/backcomio type=button]>
+                <svg .bc-cf-ic [viewBox=0 0 24 24 width=14 height=14]>
+            <svg .bc-cf-ok [viewBox=0 0 24 24 width=14 height=14]>
+<li .relative flex gap-3.5 pb-5 last:pb-0>
+  <span .absolute top-8 bottom-1 left-[13px] w-px bg-hairline [li:last-child&gt;&amp;]:hidden>
+  <span .grid size-7 shrink-0 place-items-center rounded-full bg-accent-faint font-mono text-caption font-semibold text-accent ri>
+    "5"
+  <div .min-w-0 flex-1 pt-0.5 text-small text-ink-2>
+    <span .xp-html>
+      "Click"
+      <strong>
+        "Send"
+      "and wait for Exness to review it — the result email usually arrives within 24–48 hours. Exness may approve or decline a partner change."
+<li .relative flex gap-3.5 pb-5 last:pb-0>
+  <span .absolute top-8 bottom-1 left-[13px] w-px bg-hairline [li:last-child&gt;&amp;]:hidden>
+  <span .grid size-7 shrink-0 place-items-center rounded-full bg-accent-faint font-mono text-caption font-semibold text-accent ri>
+    "6"
+  <div .min-w-0 flex-1 pt-0.5 text-small text-ink-2>
+    <span .xp-html>
+      "Once Exness approves, open a new MT4/MT5 account and trade on it to earn Backcom."
+<div .mt-4 flex flex-wrap items-center justify-between gap-3>
+  <p .text-small text-ink-3>
+    "Trades count from the moment the account sits under Backcom.io."
+  <button .inline-flex h-10 items-center gap-2 rounded-xl border border-hairline px-3.5 text-small font-semibold text-ink-2 transit [type=button]>
+    <svg .shrink-0 [viewBox=0 0 24 24 width=18 height=18]>
+"Video Guide"
+<dialog .m-auto w-[min(880px,calc(100vw-24px))] overflow-hidden rounded-3xl border border-hairline bg-surface-1 p-0 text-ink back [aria-label=How To Transfer Your Exness IB To Backcom.io For Rebates]>
+  <div .flex items-center justify-between gap-4 px-5 py-3.5>
+    <p .min-w-0 truncate text-small font-semibold text-ink>
+      "How To Transfer Your Exness IB To Backcom.io For Rebates"
+    <button .grid size-8 shrink-0 place-items-center rounded-full border border-hairline text-ink-3 hover:text-ink [aria-label=Close type=button]>
+      <svg [viewBox=0 0 24 24 width=14 height=14]>
+<div .aspect-video w-full bg-black>
+<div .relative mt-4 flex flex-col gap-5 overflow-hidden rounded-[22px] border border-accent-edge bg-accent-faint p-5 pl-9 sm:f>
+  <span .absolute inset-y-0 left-0 w-4 bg-[conic-gradient(var(--color-ink)_25%,transparent_0_50%,var(--color-ink)_0_75%,transpare>
+  <div .min-w-0>
+    <p .text-micro font-semibold tracking-wider text-accent uppercase>
+      "Last Step For Exness Turbo"
+    <h3 .mt-1.5 text-title text-ink>
+      "Connect Your Exness Account In The Backcom.io App"
+    <p .mt-1.5 max-w-[44em] text-small text-ink-3>
+      "Backcom.io needs to know which account is yours to calculate the reward and pay your Wallet. Once connected, trades closed within 5 minutes count automatically."
+  <a .bc-cta bc-press inline-flex min-h-12 shrink-0 items-center justify-center gap-2 rounded-2xl bg-cta px-6 text-small font- [href=https://app.backcom.io/login data-track=cta_click data-track-id=turbo_join_app]>
+    "Open The Backcom.io App"
+    <svg .size-[1em] shrink-0  [viewBox=0 0 24 24]>
+<div .mt-16 grid grid-cols-1 gap-12 lg:mt-24 lg:grid-cols-2 lg:gap-14>
+  <section .min-w-0>
+    <p .flex items-center gap-2.5 text-micro font-semibold tracking-wider text-nav uppercase>
+      <span .font-mono text-accent tabular-nums>
+        "06"
+      <span .h-px w-6 bg-edge>
+      "Eligibility"
+    <h2 .mt-2 text-h2 text-ink [id=tb-who]>
+      "Who Gets The Reward"
+    <ul .mt-7 flex flex-col gap-4>
+      <li .flex items-start gap-3.5 text-body text-ink-2>
+        <svg .mt-0.5 size-[22px] shrink-0 text-accent [viewBox=0 0 24 24]>
+    <span>
+      "Your Exness account sits under Backcom.io: opened through a Backcom.io link, or moved over from another partner."
+  <li .flex items-start gap-3.5 text-body text-ink-2>
+    <svg .mt-0.5 size-[22px] shrink-0 text-accent [viewBox=0 0 24 24]>
+<span>
+  "Your Exness account is connected in the Backcom.io App, so Backcom.io knows whom to pay."
+<li .flex items-start gap-3.5 text-body text-ink-2>
+  <svg .mt-0.5 size-[22px] shrink-0 text-accent [viewBox=0 0 24 24]>
+<span>
+  "Standard, Standard Cent, Pro, Raw Spread or Zero accounts. Social Trading and Portfolio Management accounts do not count."
+<li .flex items-start gap-3.5 text-body text-ink-2>
+  <svg .mt-0.5 size-[22px] shrink-0 text-accent [viewBox=0 0 24 24]>
+<span>
+  "Trades opened and closed during the program, held for 5 minutes (300 seconds) or less."
+<li .flex items-start gap-3.5 text-body text-ink-2>
+  <svg .mt-0.5 size-[22px] shrink-0 text-accent [viewBox=0 0 24 24]>
+<span>
+  "Period rewards of $1 or more are paid; smaller amounts roll over to the next period."
+<div .mt-7 rounded-xl border border-warn-edge bg-warn-soft px-5 py-4>
+  <p .text-small font-semibold text-warn>
+    "Not Counted"
+  <p .mt-1.5 text-small text-ink-2>
+    "Trades whose rebate Exness cancels, for example EA trades that offset each other across accounts, or bulk open-and-close trades made only to generate commission."
+<section .min-w-0>
+  <p .flex items-center gap-2.5 text-micro font-semibold tracking-wider text-nav uppercase>
+    <span .font-mono text-accent tabular-nums>
+      "07"
+    <span .h-px w-6 bg-edge>
+    "One Period"
+  <h2 .mt-2 text-h2 text-ink [id=tb-time]>
+    "Estimate, Reconcile, Pay To Wallet"
+  <ol .mt-7 flex flex-col>
+    <li .flex gap-4>
+      <div .flex flex-col items-center>
+        <span .grid size-9 shrink-0 place-items-center rounded-full font-mono text-small font-semibold bg-accent text-cta-ink>
+          "1"
+        <span .min-h-7 w-0.5 flex-1 bg-edge-soft>
+      <div .pb-6>
+        <p .mt-1.5 font-mono text-caption text-accent>
+          "1st → month end"
+        <h3 .mt-1 text-title text-ink>
+          "Running Estimate"
+        <p .mt-1.5 text-small text-ink-3>
+          "Updated every hour in the Backcom.io App, trade by trade with each tier shown."
+    <li .flex gap-4>
+      <div .flex flex-col items-center>
+        <span .grid size-9 shrink-0 place-items-center rounded-full font-mono text-small font-semibold border-2 border-edge text-ink-2>
+          "2"
+        <span .min-h-7 w-0.5 flex-1 bg-edge-soft>
+      <div .pb-6>
+        <p .mt-1.5 font-mono text-caption text-ink-4>
+          "1st → 5th next month"
+        <h3 .mt-1 text-title text-ink>
+          "Reconcile"
+        <p .mt-1.5 text-small text-ink-3>
+          "Matched against the Exness report, invalid trades removed, final figures locked."
+    <li .flex gap-4>
+      <div .flex flex-col items-center>
+        <span .grid size-9 shrink-0 place-items-center rounded-full font-mono text-small font-semibold border-2 border-edge text-ink-2>
+          "3"
+      <div>
+        <p .mt-1.5 font-mono text-caption text-ink-4>
+          "before the 10th next month"
+        <h3 .mt-1 text-title text-ink>
+          "Paid To Your Backcom.io Wallet"
+        <p .mt-1.5 text-small text-ink-3>
+          "The reward lands in your Backcom.io Wallet; withdraw it like any other balance."
+  <p .mt-6 text-caption text-ink-dim>
+    "The first period is November 2026, counted from 17:00 UTC on 31/10/2026. The last period ends 28/04/2027."
+<section .mx-auto mt-16 max-w-[860px] lg:mt-24>
+  <p .flex items-center gap-2.5 text-micro font-semibold tracking-wider text-nav uppercase>
+    <span .font-mono text-accent tabular-nums>
+      "08"
+    <span .h-px w-6 bg-edge>
+    "FAQ"
+  <h2 .mt-2 mb-4 text-h2 text-ink [id=tb-faq]>
+    "Frequently Asked Questions"
+  <details .group border-b border-hairline [open=]>
+    <summary .flex cursor-pointer list-none items-start justify-between gap-4 py-5 text-body font-semibold text-ink [&amp;::-webkit-de>
+      <h3 .text-body font-semibold>
+        "Does This Reduce The Exness Rebate I Already Get?"
+      <span .mt-0.5 text-title text-accent transition-transform group-open:rotate-45 motion-reduce:transition-none>
+        "+"
+    <p .pb-5 text-small text-ink-3>
+      "No. Exness keeps paying your rebate into your trading account as before. The Exness Turbo reward is on top, paid monthly by Backcom.io to your Backcom.io Wallet."
+  <details .group border-b border-hairline>
+    <summary .flex cursor-pointer list-none items-start justify-between gap-4 py-5 text-body font-semibold text-ink [&amp;::-webkit-de>
+      <h3 .text-body font-semibold>
+        "How Is Holding Time Measured?"
+      <span .mt-0.5 text-title text-accent transition-transform group-open:rotate-45 motion-reduce:transition-none>
+        "+"
+    <p .pb-5 text-small text-ink-3>
+      "Close time minus open time in the Exness trade report, in seconds. Up to 60 seconds earns +5%, 61–120 seconds +4%, 121–180 seconds +3%, 181–240 seconds +2%, 241–300 seconds +1%. A trade held exactly 5 minutes still earns +1%; from 301 seconds it does not."
+  <details .group border-b border-hairline>
+    <summary .flex cursor-pointer list-none items-start justify-between gap-4 py-5 text-body font-semibold text-ink [&amp;::-webkit-de>
+      <h3 .text-body font-semibold>
+        "Is Exness Turbo Run By Exness?"
+      <span .mt-0.5 text-title text-accent transition-transform group-open:rotate-45 motion-reduce:transition-none>
+        "+"
+    <p .pb-5 text-small text-ink-3>
+      "Exness Turbo is run and paid by Backcom.io for traders who trade Exness through Backcom.io, from 01/11/2026 to 28/04/2027. The reward is worked out on each trade’s own rebate and paid to your Backcom.io Wallet."
+  <details .group border-b border-hairline>
+    <summary .flex cursor-pointer list-none items-start justify-between gap-4 py-5 text-body font-semibold text-ink [&amp;::-webkit-de>
+      <h3 .text-body font-semibold>
+        "My Exness Account Is With Another Partner. What Now?"
+      <span .mt-0.5 text-title text-accent transition-transform group-open:rotate-45 motion-reduce:transition-none>
+        "+"
+    <p .pb-5 text-small text-ink-3>
+      "Move it to Backcom.io or open a new account through a Backcom.io link, then connect it in the App. Trades count from the moment the account sits under Backcom.io."
+  <details .group border-b border-hairline>
+    <summary .flex cursor-pointer list-none items-start justify-between gap-4 py-5 text-body font-semibold text-ink [&amp;::-webkit-de>
+      <h3 .text-body font-semibold>
+        "Why Is The App Figure An Estimate?"
+      <span .mt-0.5 text-title text-accent transition-transform group-open:rotate-45 motion-reduce:transition-none>
+        "+"
+    <p .pb-5 text-small text-ink-3>
+      "It updates every hour from Exness data. Early next month Backcom.io reconciles against the official report; the final figure can differ slightly if Exness adjusts a trade."
+  <details .group border-b border-hairline>
+    <summary .flex cursor-pointer list-none items-start justify-between gap-4 py-5 text-body font-semibold text-ink [&amp;::-webkit-de>
+      <h3 .text-body font-semibold>
+        "When Do I Get Paid?"
+      <span .mt-0.5 text-title text-accent transition-transform group-open:rotate-45 motion-reduce:transition-none>
+        "+"
+    <p .pb-5 text-small text-ink-3>
+      "Before the 10th of the following month, into your Backcom.io Wallet. The App tells you when the period is locked and when the money has arrived."
+<section .mt-16 lg:mt-24>
+  <div .flex flex-col gap-6 rounded-[22px] border border-accent-edge bg-accent-faint p-6 sm:p-10 lg:flex-row lg:items-center lg:>
+    <div .min-w-0>
+      <span .inline-flex items-center gap-2 rounded-full border border-exness/30 bg-brand-ink px-3 py-1.5>
+        <img .h-[14px] w-auto [src=/brokers/exness.svg alt=Exness width=84 height=14]>
+        <span .text-caption font-semibold text-exness>
+          "×"
+        <img .h-[14px] w-auto [src=/brand/logo-backcom.png alt=Backcom.io width=105 height=14]>
+      <h2 .mt-4 text-h3 text-ink [id=tb-band]>
+        "Connect Exness In The App To See Your Rewards"
+      <p .mt-2 text-body text-ink-3>
+        "Every trade under 5 minutes, its tier, your running estimate and the payout date, all on one page."
+    <div .flex shrink-0 flex-col gap-3 sm:flex-row sm:items-center>
+      <a .bc-cta bc-press inline-flex min-h-13 items-center justify-center rounded-2xl bg-cta px-6 text-body font-semibold text-ct [href=https://app.backcom.io/login data-track=cta_click data-track-id=turbo_band_app]>
+        "Open The Backcom.io App"
+      <a .bc-press inline-flex min-h-13 items-center justify-center rounded-2xl border border-edge px-6 text-body font-semibold te [href=/en/go/whatsapp data-track=cta_click data-track-id=turbo_band_support]>
+        "Ask On WhatsApp"
+<p .mt-10 max-w-[60em] text-caption text-ink-dim>
+  "Trading CFDs and forex carries a high risk; you can lose all of your capital. Exness Turbo only adds a reward to trades you decide to make yourself and is not investment advice. Do not trade more often just to earn the reward."

@@ -1,0 +1,137 @@
+{
+  "slug": "tethermax",
+  "name": "TetherMax",
+  "type": "rebate-platform",
+  "aliases": [
+    "tethermax.io"
+  ],
+  "website": "https://tethermax.io",
+  "summary": {
+    "vi": "TetherMax là nền tảng hoàn phí giao dịch Crypto (phí futures) trả bằng USDT, do JOO HOLDINGS LTD (British Virgin Islands) vận hành. Trang nêu là đối tác chính thức của hơn 19 sàn.",
+    "en": "TetherMax is a crypto trading-fee (futures) cashback platform paying in USDT, operated by JOO HOLDINGS LTD (British Virgin Islands). It states it is an official partner of 19+ exchanges."
+  },
+  "fields": {
+    "company_entity": {
+      "value": "JOO HOLDINGS LTD (incorporated in the British Virgin Islands)",
+      "source": "https://tethermax.io/en/terms/use",
+      "checked": "2026-12-01"
+    },
+    "address": {
+      "value": "Charles Court, 1st Floor, 189 Main Street, PO Box 4406, Tortola VG1110, British Virgin Islands",
+      "source": "https://tethermax.io/en",
+      "checked": "2026-12-01"
+    },
+    "supported_exchanges": {
+      "value": [
+        "Bitget",
+        "Bybit",
+        "Toobit",
+        "OKX",
+        "Gate",
+        "WOO X Pro"
+      ],
+      "source": "https://tethermax.io/en",
+      "checked": "2026-12-01"
+    },
+    "rebate_share_pct": {
+      "value": [
+        {
+          "scope": "crypto",
+          "max_pct": 90,
+          "basis": "trading fees",
+          "note": "homepage \"up to 90% cashback\"; the article section on the same page says up to 80%"
+        },
+        {
+          "venue": "Bitget",
+          "pct": 77
+        },
+        {
+          "venue": "Bybit",
+          "pct": 52
+        },
+        {
+          "venue": "Toobit",
+          "pct": 65
+        },
+        {
+          "venue": "OKX",
+          "pct": 55
+        },
+        {
+          "venue": "Gate",
+          "pct": 75
+        }
+      ],
+      "source": "https://tethermax.io/en",
+      "checked": "2026-12-01"
+    },
+    "payout_frequency": {
+      "value": "Homepage: \"Get paid daily in USDT\"; FAQ: each exchange has its own cashback timeline; a withdrawal reaches the exchange account about 5 minutes to 1 hour after the request",
+      "source": "https://tethermax.io/en",
+      "checked": "2026-12-01"
+    },
+    "payout_methods": {
+      "value": [
+        "USDT to the linked partner-exchange account"
+      ],
+      "source": "https://tethermax.io/en/terms/use",
+      "checked": "2026-12-01"
+    },
+    "min_withdrawal_usd": {
+      "value": 10,
+      "source": "https://tethermax.io/en/terms/use",
+      "checked": "2026-12-01"
+    },
+    "withdrawal_terms": {
+      "value": "Minimum 10 USDT per linked exchange UID (Terms 6.9); Automatic Cashback Payouts after the exchange settlement data is verified, no fixed payout time guaranteed (Terms 6.14-6.15)",
+      "source": "https://tethermax.io/en/terms/use",
+      "checked": "2026-12-01"
+    },
+    "transparency": {
+      "value": {
+        "public_rate_tables": true,
+        "note": "rates per exchange shown on homepage; full list on exchange pages"
+      },
+      "source": "https://tethermax.io/en",
+      "checked": "2026-12-01"
+    },
+    "support_channels": {
+      "value": [
+        "24/7 live chat",
+        "Email support@tethermax.io",
+        "Telegram (t.me/tethermax_official)"
+      ],
+      "source": "https://tethermax.io/en",
+      "checked": "2026-12-01"
+    },
+    "referral_program": {
+      "value": "Member referral Rewards based on the referred user's accumulated cashback (Terms 6.3)",
+      "source": "https://tethermax.io/en/terms/use",
+      "checked": "2026-12-01"
+    },
+    "terms_published": {
+      "value": {
+        "published": true,
+        "effective": "05 11, 2026 (as written on the page; day/month order not stated)"
+      },
+      "source": "https://tethermax.io/en/terms/use",
+      "checked": "2026-12-01"
+    }
+  },
+  "unknown": [
+    "founded",
+    "governing_law",
+    "supported_brokers",
+    "xauusd_rebate",
+    "eurusd_rebate",
+    "fees_to_user",
+    "languages",
+    "vip_program",
+    "tracking_dashboard"
+  ],
+  "sources": [
+    "https://tethermax.io/en",
+    "https://tethermax.io/en/terms/use",
+    "https://tethermax.io/en/brokers"
+  ]
+}

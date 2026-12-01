@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BackCom Type Specimen</title>
+<link rel="stylesheet" href="fonts-v2.css">
+<link rel="stylesheet" href="tokens-v2.css">
+<style>
+  body { margin: 0; background: var(--color-page); color: var(--color-ink-2); font-family: var(--font-sans); }
+  .wrap { max-width: 1200px; margin: 0 auto; padding: 36px 24px 64px; }
+  h1 { font-size: 28px; font-weight: 600; margin: 0 0 4px; color: var(--color-ink); }
+  .lead { color: var(--color-ink-4); margin: 0 0 24px; }
+  .blk { border: 1px solid var(--color-hairline); background: var(--color-surface-1); border-radius: 18px; padding: 22px; margin-bottom: 16px; }
+  .lbl { font: 500 12px var(--font-mono); color: var(--color-accent); margin-bottom: 10px; }
+  .row { display: grid; grid-template-columns: 150px 1fr; gap: 16px; align-items: baseline; padding: 8px 0; border-top: 1px solid var(--color-hairline); }
+  .row:first-of-type { border-top: 0; }
+  .row small { font: 12px var(--font-mono); color: var(--color-ink-dim); }
+  .d { font-size: var(--text-display); line-height: var(--text-display--line-height); letter-spacing: var(--text-display--letter-spacing); font-weight: 700; color: var(--color-ink); }
+  .h2 { font-size: var(--text-h2); line-height: var(--text-h2--line-height); letter-spacing: var(--text-h2--letter-spacing); font-weight: 600; color: var(--color-ink); }
+  .num { font-family: var(--font-num); font-feature-settings: var(--num-features); }
+  .mono { font-family: var(--font-mono); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Type specimen: tiếng Việt đầy đủ dấu</h1>
+  <p class="lead">Be Vietnam Pro (chữ), Inter có số tabular (con số), JetBrains Mono (mã). Kiểm tra dấu chồng (Ấ Ầ Ẩ Ẫ Ậ, Ộ Ợ Ữ) ở cỡ lớn và line-height 1.12.</p>
+
+  <div class="blk"><div class="lbl">--font-sans · Be Vietnam Pro · display 700</div>
+    <div class="d">Hoàn Phí Tự Động Cho Trader Việt</div>
+    <div class="d" style="margin-top:8px">ẤẦẨẪẬ ỐỒỔỖỘ ỚỜỞỠỢ ỨỪỬỮỰ Đ</div>
+  </div>
+  <div class="blk"><div class="lbl">--font-sans · weights 400 / 500 / 600 / 700</div>
+    <div class="row"><small>400 body</small><span style="font-weight:400">Mỗi lot bạn giao dịch, sàn trả một khoản hoa hồng cho đối tác giới thiệu (IB). Quý khách được hoàn lại ở mức cao nhất.</span></div>
+    <div class="row"><small>500 nav</small><span style="font-weight:500">Trang Chủ · Hoàn Phí · Sản Phẩm · Công Cụ · Liên Hệ · Đăng Nhập</span></div>
+    <div class="row"><small>600 heading</small><span class="h2">Vì Sao Chọn Backcom.io? Ưu Đãi Đối Tác</span></div>
+    <div class="row"><small>700 accent</small><span style="font-weight:700;font-size:22px">Nhận Hoàn Phí Ngay · Khuyến Mãi · Sự Kiện Sàn</span></div>
+    <div class="row"><small>full set</small><span>aàảãáạ ăằẳẵắặ âầẩẫấậ eèẻẽéẹ êềểễếệ iìỉĩíị oòỏõóọ ôồổỗốộ ơờởỡớợ uùủũúụ ưừửữứự yỳỷỹýỵ đ ₫</span></div>
+    <div class="row"><small>full caps</small><span>AÀẢÃÁẠ ĂẰẲẴẮẶ ÂẦẨẪẤẬ EÈẺẼÉẸ ÊỀỂỄẾỆ IÌỈĨÍỊ OÒỎÕÓỌ ÔỒỔỖỐỘ ƠỜỞỠỚỢ UÙỦŨÚỤ ƯỪỬỮỨỰ YỲỶỸÝỴ Đ</span></div>
+  </div>
+  <div class="blk"><div class="lbl">--font-num · Inter · tabular figures (căn cột thẳng)</div>
+    <div class="row"><small>num-display</small><span class="num" style="font-size:44px;font-weight:600;letter-spacing:-.03em;color:var(--color-accent)">$8.2M+ · $398 · 98.6%</span></div>
+    <div class="row"><small>tabular</small><span class="num" style="font-size:18px;line-height:1.6">$1111.11<br>$7890.96<br>$0000.04</span></div>
+    <div class="row"><small>vi + num</small><span class="num" style="font-size:18px">Hoàn mỗi tháng $4.776 · cập nhật 01/12/2026 · Lên tới $34/lot</span></div>
+  </div>
+  <div class="blk"><div class="lbl">--font-mono · JetBrains Mono · mã, symbol</div>
+    <div class="row"><small>code</small><span class="mono" style="font-size:18px">backcomio · XAUUSD · EURUSD · SIBA/L/20/1133</span></div>
+    <div class="row"><small>vi</small><span class="mono">Mã giới thiệu: backcomio — Sao chép</span></div>
+  </div>
+</div>
+</body>
+</html>

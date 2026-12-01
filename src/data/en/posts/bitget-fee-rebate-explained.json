@@ -1,0 +1,163 @@
+{
+ "slug": "bitget-fee-rebate-explained",
+ "lang": "en",
+ "url": "/en/bitget-fee-rebate-explained",
+ "title": "Bitget Fee Rebate: How It Works And Where To Check The Payout",
+ "seoTitle": "Bitget Fee Rebate 2026: How It Works And Payout Check",
+ "description": "Bitget fee rebate explained: how a 50% referral rebate differs from the BGB fee discount, with a worked example and where to check your payout.",
+ "excerpt": "The difference between a Bitget fee discount and a partner rebate, what a cashback returns on real volume,…",
+ "category": "reviews",
+ "categoryName": "Reviews",
+ "categories": [
+  "reviews",
+  "crypto"
+ ],
+ "tags": [
+  "Crypto"
+ ],
+ "author": "backcom",
+ "reviewer": "jack",
+ "published": "2026-11-11",
+ "updated": "2026-11-16",
+ "publishedAt": "2026-11-11T00:00:00+00:00",
+ "updatedAt": "2026-11-16T03:32:45+00:00",
+ "readingMinutes": 12,
+ "cover": "/assets/img/posts/media/2026/11/bitget-fee-rebate-explained-cover.webp",
+ "coverAlt": "Bitget fee rebate explained: a glowing glass wallet with the Bitget logo receiving a coin on a black stone pedestal",
+ "coverCard": "/assets/img/posts/media/2026/11/bitget-fee-rebate-explained-cover-card.webp",
+ "summaryLabel": "Summary",
+ "summary": "A Bitget fee rebate returns a share of fees already paid when the account is registered through a partner link, while the BGB or VIP discount lowers the fee at execution. The Bitget Rebates page lists 50% of fees on spot and futures, 20% paid daily by Bitget and 30% every Monday by the partner, with no minimum volume.",
+ "toc": [
+  {
+   "id": "bitget_fee_rebate_at_a_glance",
+   "text": "Bitget Fee Rebate At A Glance",
+   "level": 2
+  },
+  {
+   "id": "how_a_bitget_referral_rebate_works",
+   "text": "How A Bitget Referral Rebate Works",
+   "level": 2
+  },
+  {
+   "id": "bitget_referral_fee_discount_vs_rebate_bgb_payment_and_cashback_compared",
+   "text": "Bitget Referral Fee Discount Vs Rebate: BGB Payment And Cashback Compared",
+   "level": 2
+  },
+  {
+   "id": "how_bitget_vip_tiers_interact_with_a_rebate",
+   "text": "How Bitget VIP Tiers Interact With A Rebate",
+   "level": 2
+  },
+  {
+   "id": "worked_example_what_a_bitget_cashback_returns_on_real_volume",
+   "text": "Worked Example: What A Bitget Cashback Returns On Real Volume",
+   "level": 2
+  },
+  {
+   "id": "where_to_check_your_bitget_rebate_payout",
+   "text": "Where To Check Your Bitget Rebate Payout",
+   "level": 2
+  },
+  {
+   "id": "conditions_that_decide_whether_you_get_paid",
+   "text": "Conditions That Decide Whether You Get Paid",
+   "level": 2
+  },
+  {
+   "id": "bitget_rebates_on_this_site_terms_as_at_10_november_2026",
+   "text": "Bitget Rebates On This Site: Terms As At 10 November 2026",
+   "level": 2
+  },
+  {
+   "id": "5_checks_before_you_rely_on_a_fee_rebate",
+   "text": "5 Checks Before You Rely On A Fee Rebate",
+   "level": 2
+  },
+  {
+   "id": "frequently_asked_questions_faq_about_bitget_fee_rebates",
+   "text": "Frequently Asked Questions (FAQ) About Bitget Fee Rebates",
+   "level": 2
+  },
+  {
+   "id": "how_does_the_bitget_fee_rebate_work",
+   "text": "How Does The Bitget Fee Rebate Work?",
+   "level": 3
+  },
+  {
+   "id": "is_a_bitget_fee_discount_the_same_as_a_rebate",
+   "text": "Is A Bitget Fee Discount The Same As A Rebate?",
+   "level": 3
+  },
+  {
+   "id": "can_i_get_a_bitget_cashback_on_my_existing_account",
+   "text": "Can I Get A Bitget Cashback On My Existing Account?",
+   "level": 3
+  },
+  {
+   "id": "where_can_i_see_my_bitget_rebate_payout",
+   "text": "Where Can I See My Bitget Rebate Payout?",
+   "level": 3
+  },
+  {
+   "id": "how_often_is_the_rebate_paid",
+   "text": "How Often Is The Rebate Paid?",
+   "level": 3
+  },
+  {
+   "id": "conclusion_what_a_bitget_fee_rebate_is_really_worth",
+   "text": "Conclusion: What A Bitget Fee Rebate Is Really Worth",
+   "level": 2
+  }
+ ],
+ "html": "<p>A <strong>Bitget fee rebate</strong> is a share of the trading fees you pay that returns to your account when it is registered through a partner link. It is separate from the fee discount Bitget itself gives for paying with BGB or reaching a higher VIP tier, and mixing the two up is the most common mistake. In this article, BackComTrader explains how each mechanism works, shows the arithmetic on a real-sized month of trading, and points to the place where you can check that a payout actually arrived. Fee rates come from Bitget's own help pages, and the rebate terms were read on 10 November 2026. Both can change.</p>\n<h2 id=\"bitget_fee_rebate_at_a_glance\">Bitget Fee Rebate At A Glance</h2>\n<p><strong>A rebate lowers your net cost after the fee is charged, while a discount lowers the fee at the moment of the trade.</strong> Both reduce what trading costs you, but they work in different places and carry different conditions:</p>\n<ul><li><strong>Fee discount:</strong> applied by Bitget at execution, through BGB payment on spot or a higher VIP tier.</li><li><strong>Rebate or cashback:</strong> a share of the fee you already paid, returned later by the exchange and the partner.</li><li><strong>Neither one changes</strong> your profit or loss on the trade itself, funding payments or slippage.</li></ul>\n<p>The Bitget Rebates page on this site lists <strong>50% of fees on spot and futures</strong>, split into 20% paid by Bitget every day and 30% paid by the partner every Monday, with no minimum volume. The page was updated on 23 October 2026 and read again on 10 November 2026. The sections below show what that means in dollars, where to check it, and what it does not cover.</p>\n<h2 id=\"how_a_bitget_referral_rebate_works\">How A Bitget Referral Rebate Works</h2>\n<p><strong>A Bitget referral rebate is paid out of the commission an exchange shares with its partners, and it is calculated on the fees your trades generate.</strong> The rate is not a universal Bitget rule. It is set by the agreement between the exchange and each partner, which is why advertised percentages differ so much between sites.</p>\n<p>Three consequences follow from that structure:</p>\n<ul><li><strong>No fees, no rebate.</strong> The rebate is a share of fees, so a month without filled orders returns nothing.</li><li><strong>The rate belongs to the program,</strong> not to the exchange. Always read the written terms of the exact program you join.</li><li><strong>The payer matters.</strong> Part of the rebate can come from the exchange and part from the partner, and each part can run on its own schedule.</li></ul>\n<p>Because the base fee sets the size of the rebate, it helps to know the starting point. Our review <a href=\"/en/is-bitget-legit-review\">Is Bitget Legit?</a> lists the standard rates, and <a href=\"https://www.bitget.com/support/articles/12560603892734\">Bitget's own help page</a>, dated 20 August 2026, gives the same figures for non-VIP accounts.</p>\n<h2 id=\"bitget_referral_fee_discount_vs_rebate_bgb_payment_and_cashback_compared\">Bitget Referral Fee Discount Vs Rebate: BGB Payment And Cashback Compared</h2>\n<figure><img src=\"/assets/img/posts/media/2026/11/bitget-spot-fee-rates-bgb-discount-vip-table.webp\" alt=\"Bitget referral fee discount in the official fee schedule: spot maker and taker rates by VIP level next to the BGB fee discount column\" width=\"1240\" height=\"1195\" loading=\"lazy\" decoding=\"async\"><figcaption>Bitget interface — Fee overview, spot fee rates with the BGB fee discount column</figcaption></figure>\n<p><strong>The Bitget fee discount from BGB payment cuts the spot fee when you choose to pay in BGB, while a Bitget cashback rebate returns a percentage of the fee afterwards.</strong> People often search for a \"referral fee discount\", but under the terms on this site the partner link works through the rebate, not through a lower fee at execution. The table puts the two side by side.</p>\n<div data-block=\"table\"><table><thead><tr><th>Item</th><th>BGB Payment Discount</th><th>Partner Rebate</th></tr></thead><tbody><tr><td>When it applies</td><td>At execution, as a lower fee</td><td>After the fee, as a payout</td></tr><tr><td>Where it applies</td><td>Spot, per Bitget's help page</td><td>Spot and futures, per this site's terms</td></tr><tr><td>Requires</td><td>BGB in the account and the BGB fee option switched on</td><td>Registration through the partner link and a linked UID</td></tr><tr><td>Main risk</td><td>Holding BGB exposes you to its price moves</td><td>A broken link or a missed condition means no payout</td></tr><tr><td>Rate</td><td>20% off the spot fee on Bitget's live fee schedule</td><td>50% of fees as at 10 November 2026</td></tr></tbody></table>\n</div>\n<p><strong>Standard rates reference: spot 0.10% maker and 0.10% taker, futures 0.02% maker and 0.06% taker, as stated by Bitget on 20 August 2026. Bitget can change them, so check the live <a href=\"https://www.bitget.com/fee\">Bitget fee schedule</a> before you trade.</strong> The help page notes that the VIP program and the BGB discount are separate mechanisms and can apply at the same time. It describes the BGB discount for spot only and does not mention one for futures.</p>\n<p>Two points are worth asking support about: whether a rebate is calculated on the fee after the BGB discount, and whether paying fees in BGB affects eligibility. Do not assume both benefits stack until support confirms it.</p>\n<h2 id=\"how_bitget_vip_tiers_interact_with_a_rebate\">How Bitget VIP Tiers Interact With A Rebate</h2>\n<p><strong>Bitget VIP tiers lower your base rate as trading volume, account assets or BGB holdings rise, and they change how much a rebate is worth in absolute terms.</strong> The help page does not give one fixed table here, so read the tier thresholds on the live fee schedule.</p>\n<p>A rebate is a percentage of the fee, so it shrinks together with the fee. A trader paying a 0.10% spot fee gets a larger rebate per dollar traded than a trader at a higher tier with a lower fee. That does not make the lower tier cheaper. The net cost after the rebate is still lower at the higher tier.</p>\n<p>If you trade at a very large scale, do not rely on a published percentage. Ask the partner in writing how the rebate applies to your tier. For how maker and taker orders change the starting fee, see our explainer on <a href=\"/en/maker-vs-taker-fees-crypto\">maker vs taker fees in crypto</a>.</p>\n<h2 id=\"worked_example_what_a_bitget_cashback_returns_on_real_volume\">Worked Example: What A Bitget Cashback Returns On Real Volume</h2>\n<figure><img src=\"/assets/img/posts/media/2026/11/bitget-cashback-worked-example.webp\" alt=\"Bitget fee rebate worked example: $200 in fees paid, a 50% rebate returns $100, leaving a net fee of $100\" width=\"1920\" height=\"1080\" loading=\"lazy\" decoding=\"async\"><figcaption>Worked Example: What A Bitget Cashback Returns On Real Volume</figcaption></figure>\n<p><strong>The rebate is a fixed share of the fee, so the arithmetic is simple: fee paid, multiplied by 50%, equals the amount returned.</strong> The examples use the standard rates above and the 50% terms on this site's rebate page. They are illustrations, not forecasts.</p>\n<div data-block=\"table\"><table><thead><tr><th>Scenario</th><th>Monthly Volume</th><th>Fee Rate</th><th>Fees Paid</th><th>Rebate At 50%</th><th>Net Fee</th></tr></thead><tbody><tr><td>Spot, maker or taker</td><td>$200,000</td><td>0.10%</td><td>$200</td><td>$100</td><td>$100</td></tr><tr><td>Futures, maker</td><td>$1,000,000</td><td>0.02%</td><td>$200</td><td>$100</td><td>$100</td></tr><tr><td>Futures, taker</td><td>$1,000,000</td><td>0.06%</td><td>$600</td><td>$300</td><td>$300</td></tr><tr><td>Mixed futures, half maker and half taker</td><td>$1,000,000</td><td>0.04% average</td><td>$400</td><td>$200</td><td>$200</td></tr></tbody></table>\n</div>\n<p><strong>The figures are calculated from the standard rates stated by Bitget on 20 August 2026 and the rebate terms read on 10 November 2026. Fee discounts, VIP tiers, spread, slippage and funding are excluded.</strong> The calculator on the rebate page uses a different input, $500 of monthly fees, which returns $250: $100 from Bitget every day and $150 from the partner every Monday, or $3,000 over twelve months at that level of fees.</p>\n<p>Note what the table does not show. A rebate does not change the cost of a losing trade, and it never replaces a stop-loss. A trader who loses $2,000 in a month and receives a $300 rebate still lost $1,700.</p>\n<h2 id=\"where_to_check_your_bitget_rebate_payout\">Where To Check Your Bitget Rebate Payout</h2>\n<p><strong>You check a Bitget rebate payout in two places: the accruals inside the BackComTrader App, and your own fee history on Bitget.</strong> Comparing both is the only way to know the number is right.</p>\n<ol><li><strong>Open the payout history in the BackComTrader App.</strong> The rebate page says every accrual can be tracked there, with the 20% exchange part and the 30% partner part shown separately.</li><li><strong>Open your fee history on Bitget.</strong> The rebate page tells you to check the exact rate in your exchange fee history, because the rate depends on your tier and order type.</li><li><strong>Multiply the fees you paid by 50%.</strong> The result should be close to the sum of the two parts. A large gap means a missed condition, a sub-account that is not linked, or a fee type that does not count.</li><li><strong>Look at the timing.</strong> The exchange part is described as daily and the partner part as weekly, on Mondays, so a payout that arrives on the wrong schedule is worth a question.</li></ol>\n<p>The page also advises checking accruals every week or two. A broken link caught in week one costs little, and one found after three months costs a lot.</p>\n<h2 id=\"conditions_that_decide_whether_you_get_paid\">Conditions That Decide Whether You Get Paid</h2>\n<p><strong>A Bitget fee rebate is only paid when the account is linked correctly, so the setup matters more than the percentage.</strong> The rebate page lists these conditions:</p>\n<ol><li><strong>Register through the partner link before your first trade.</strong> Rebates generally cannot be attached to trades that already happened.</li><li><strong>Complete KYC on Bitget if it is required</strong> for your account and country.</li><li><strong>Link your account UID in the BackComTrader App,</strong> so trades are tracked and rebates are credited automatically.</li><li><strong>Link every sub-account separately.</strong> A new sub-account does not inherit the rebate.</li><li><strong>Check accruals every week or two,</strong> so a broken link is caught early.</li></ol>\n<p>Existing accounts are the hard case. The page explains that an existing account is usually tied to another referrer, so a rebate normally requires a new account with a different email. If you already have an account, send your UID to support and ask for a check before you change anything. A rebate is not a reason to move an account, close positions or withdraw funds.</p>\n<p>Rules also differ by country of residence. Check that Bitget accepts your KYC country before you register.</p>\n<h2 id=\"bitget_rebates_on_this_site_terms_as_at_10_november_2026\">Bitget Rebates On This Site: Terms As At 10 November 2026</h2>\n<figure><img src=\"/assets/img/posts/media/2026/11/bitget-fee-rebate-terms-backcom-rebate-page.webp\" alt=\"Bitget fee rebate terms on the BackComTrader rebate page: 50% of fees on spot and futures, 20% from Bitget daily and 30% every Monday\" width=\"1240\" height=\"652\" loading=\"lazy\" decoding=\"async\"><figcaption>Bitget Rebates page on this site — rebate terms panel</figcaption></figure>\n<p><strong>The Bitget Rebates program on this site returns 50% of trading fees on spot and futures, with no minimum volume and no time limit.</strong> The page splits the payment into 20% from Bitget, paid daily, and 30% from the partner, paid every Monday. Read the current terms, the calculator and the step-by-step setup on the <a href=\"/en/exchange/bitget\">Bitget rebate page</a>.</p>\n<p>BackComTrader is an independent introducing broker (IB/affiliate) of the exchanges it lists, including Bitget; rebates are paid from the commission the exchange pays BackComTrader. See the <a href=\"/en/risk-disclaimer\">risk disclaimer</a> for details. A rebate is not a reason to open an account, deposit funds or trade more than you planned.</p>\n<p>One inconsistency is worth knowing about. The page's FAQ describes rebates as paid \"daily and direct\", while the terms above state a weekly payment for the partner part. Treat the split in the terms as the reference, and check the payment history in the BackComTrader App after your first week.</p>\n<h2 id=\"5_checks_before_you_rely_on_a_fee_rebate\">5 Checks Before You Rely On A Fee Rebate</h2>\n<p><strong>A rebate is a small cost reduction, so it should never drive your trading decisions.</strong> Before you count on one, run through these checks:</p>\n<ol><li><strong>Compare net cost, not the headline percentage.</strong> A 50% rebate on a high fee can still cost more than a low fee without a rebate.</li><li><strong>Confirm the payer.</strong> Know which part comes from the exchange and which part from the partner, and how often each is paid.</li><li><strong>Read the exclusions.</strong> Only trading fees count. Funding payments, deposit fees and withdrawal fees are not trading fees, so do not expect them to be rebated unless the terms say so.</li><li><strong>Keep your size and leverage unchanged.</strong> Trading more to earn more rebate defeats the purpose. Our guide to <a href=\"/en/crypto-exchange-rebate-comparison\">how rebate programs compare across exchanges</a> shows what to look at on any program.</li><li><strong>Track it.</strong> Open the payout history regularly and compare it with your own fee records.</li></ol>\n<p>None of these guarantees a lower total cost, because <a href=\"/en/what-is-slippage-in-crypto\">slippage</a> and price moves usually matter more than a fee difference of a few hundredths of a percent.</p>\n<h2 id=\"frequently_asked_questions_faq_about_bitget_fee_rebates\">Frequently Asked Questions (FAQ) About Bitget Fee Rebates</h2>\n<div data-block=\"faq\"><details open><summary><h3 id=\"how_does_the_bitget_fee_rebate_work\">How Does The Bitget Fee Rebate Work?</h3>\n</summary><div data-role=\"answer\"><p>You register through a partner link and link your UID. Each time you pay a trading fee, a share of it returns as a rebate. On this site's rebate page that share is 50% on spot and futures, as at 10 November 2026. It does not cover funding payments or trading losses.</p>\n</div>\n</details>\n<details><summary><h3 id=\"is_a_bitget_fee_discount_the_same_as_a_rebate\">Is A Bitget Fee Discount The Same As A Rebate?</h3>\n</summary><div data-role=\"answer\"><p>No. A fee discount, such as paying spot fees with BGB, lowers the fee at execution. A rebate returns part of the fee after you pay it. They have different conditions, and it is not confirmed whether they stack, so ask support.</p>\n</div>\n</details>\n<details><summary><h3 id=\"can_i_get_a_bitget_cashback_on_my_existing_account\">Can I Get A Bitget Cashback On My Existing Account?</h3>\n</summary><div data-role=\"answer\"><p>Usually not. This site's rebate page says an existing account is generally tied to another referrer, so a rebate normally needs a new account with a new email. Send your UID to support to check your case before you change anything.</p>\n</div>\n</details>\n<details><summary><h3 id=\"where_can_i_see_my_bitget_rebate_payout\">Where Can I See My Bitget Rebate Payout?</h3>\n</summary><div data-role=\"answer\"><p>In the payout history of the BackComTrader App, which shows each accrual. Compare it with the fee history inside your Bitget account to confirm the amount is close to 50% of the fees you paid.</p>\n</div>\n</details>\n<details><summary><h3 id=\"how_often_is_the_rebate_paid\">How Often Is The Rebate Paid?</h3>\n</summary><div data-role=\"answer\"><p>According to the terms on the rebate page, 20% is paid by Bitget daily and 30% by the partner every Monday. The FAQ on the same page uses looser wording, so check your first payouts in the BackComTrader App.</p>\n</div>\n</details>\n</div>\n<h2 id=\"conclusion_what_a_bitget_fee_rebate_is_really_worth\">Conclusion: What A Bitget Fee Rebate Is Really Worth</h2>\n<p><strong>A Bitget fee rebate is worth a share of the fees you were going to pay anyway, nothing more.</strong> At the standard spot rate, $200,000 of monthly volume costs about $200 in fees and a 50% rebate returns about $100. The value depends on your volume, order type and VIP tier, and it is paid only when the registration and UID link are correct. Compare the net cost, check the payout in two places, and treat the rebate as a reduction of cost, not a source of profit.</p>\n<blockquote><p><strong>Disclaimer:</strong> This content is compiled by BackComTrader for information only and is not investment advice. Crypto assets and leveraged futures are volatile and you can lose your capital. Fees, VIP tiers and rebate terms can change, and rules differ by country of residence. Check the current terms and your local regulations before you register or trade.</p>\n</blockquote>\n<aside data-block=\"top-brokers\" aria-label=\"Top Trusted Forex Brokers 2026\"><p data-role=\"badge\">★ Recommended</p>\n<p data-role=\"title\">Top Trusted Forex Brokers 2026</p>\n<ul><li><a href=\"https://go.backcom.io/exness\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/01/exness.webp\" alt=\"Exness\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Exness</strong><span data-role=\"rating\">4.9</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://go.backcom.io/xm\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/12/xm.webp\" alt=\"XM\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>XM</strong><span data-role=\"rating\">4.8</span><span data-role=\"label\">90% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://go.backcom.io/hfm\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/05/hfm.webp\" alt=\"HFM\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>HFM</strong><span data-role=\"rating\">4.7</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://go.backcom.io/vantage\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/03/idQAXq_VIl_logos.webp\" alt=\"Vantage\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Vantage</strong><span data-role=\"rating\">4.6</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://ic.com/?camp=95095\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/08/ICMarkets.webp\" alt=\"IC Markets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>IC Markets</strong><span data-role=\"rating\">4.6</span><span data-role=\"label\">$4 / lot Rebate</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://vtm.pro/la5-com/vi/0kpZyuRX\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/04/vtmarkets.webp\" alt=\"VTMarkets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>VTMarkets</strong><span data-role=\"rating\">4.5</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://go.backcom.io/ecmarkets\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/04/ec-markets.webp\" alt=\"ECMarkets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>ECMarkets</strong><span data-role=\"rating\">4.4</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://ultgo.com/la-com/ENGLISH/BX0KiiF3\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/12/ultima.webp\" alt=\"Ultima\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Ultima</strong><span data-role=\"rating\">4.4</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li></ul>\n</aside>",
+ "faq": [
+  {
+   "q": "How Does The Bitget Fee Rebate Work?",
+   "a": "You register through a partner link and link your UID. Each time you pay a trading fee, a share of it returns as a rebate. On this site's rebate page that share is 50% on spot and futures, as at 10 November 2026. It does not cover funding payments or trading losses."
+  },
+  {
+   "q": "Is A Bitget Fee Discount The Same As A Rebate?",
+   "a": "No. A fee discount, such as paying spot fees with BGB, lowers the fee at execution. A rebate returns part of the fee after you pay it. They have different conditions, and it is not confirmed whether they stack, so ask support."
+  },
+  {
+   "q": "Can I Get A Bitget Cashback On My Existing Account?",
+   "a": "Usually not. This site's rebate page says an existing account is generally tied to another referrer, so a rebate normally needs a new account with a new email. Send your UID to support to check your case before you change anything."
+  },
+  {
+   "q": "Where Can I See My Bitget Rebate Payout?",
+   "a": "In the payout history of the BackComTrader App, which shows each accrual. Compare it with the fee history inside your Bitget account to confirm the amount is close to 50% of the fees you paid."
+  },
+  {
+   "q": "How Often Is The Rebate Paid?",
+   "a": "According to the terms on the rebate page, 20% is paid by Bitget daily and 30% by the partner every Monday. The FAQ on the same page uses looser wording, so check your first payouts in the BackComTrader App."
+  }
+ ],
+ "related": [
+  "binance-vs-okx-futures-fees",
+  "how-to-check-forex-broker-license-steps",
+  "trusted-gold-trading-broker-criteria"
+ ],
+ "alternates": {
+  "en": "/en/bitget-fee-rebate-explained"
+ },
+ "blocks": [
+  "faq",
+  "table",
+  "top-brokers"
+ ],
+ "source": "https://backcom.io/en/bitget-fee-rebate-explained",
+ "listReadingMinutes": 11,
+ "images": [
+  "/assets/img/posts/media/2026/11/bitget-spot-fee-rates-bgb-discount-vip-table.webp",
+  "/assets/img/posts/media/2026/11/bitget-cashback-worked-example.webp",
+  "/assets/img/posts/media/2026/11/bitget-fee-rebate-terms-backcom-rebate-page.webp",
+  "/assets/img/posts/uploads/2026/01/exness.webp",
+  "/assets/img/posts/uploads/2025/12/xm.webp",
+  "/assets/img/posts/uploads/2025/05/hfm.webp",
+  "/assets/img/posts/uploads/2026/03/idQAXq_VIl_logos.webp",
+  "/assets/img/posts/uploads/2026/08/ICMarkets.webp",
+  "/assets/img/posts/uploads/2026/04/vtmarkets.webp",
+  "/assets/img/posts/uploads/2026/04/ec-markets.webp",
+  "/assets/img/posts/uploads/2025/12/ultima.webp"
+ ]
+}

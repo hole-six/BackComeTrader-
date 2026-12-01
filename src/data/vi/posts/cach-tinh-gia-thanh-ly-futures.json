@@ -1,0 +1,168 @@
+{
+ "slug": "cach-tinh-gia-thanh-ly-futures",
+ "lang": "vi",
+ "url": "/vi/cach-tinh-gia-thanh-ly-futures",
+ "title": "Cách Tính Giá Thanh Lý Futures: Công Thức, Ví Dụ Và Cách Tránh Bị Thanh Lý",
+ "seoTitle": "Cách Tính Giá Thanh Lý Futures: Công Thức Và 3 Ví Dụ",
+ "description": "Cách tính giá thanh lý futures lệnh long, short từ đòn bẩy, ký quỹ duy trì và giá đánh dấu; 3 ví dụ BTC ở 5x, 10x, 20x và cách giữ khoảng an toàn.",
+ "excerpt": "Từ đòn bẩy và tỷ lệ ký quỹ duy trì có thể tự ước lượng mức giá khiến…",
+ "category": "kien-thuc",
+ "categoryName": "Kiến Thức Cơ Bản",
+ "categories": [
+  "kien-thuc"
+ ],
+ "tags": [
+  "Crypto"
+ ],
+ "author": "bermouth",
+ "reviewer": "",
+ "published": "2026-10-14",
+ "updated": "2026-10-14",
+ "publishedAt": "2026-10-14T00:00:00+00:00",
+ "updatedAt": "2026-10-14T16:03:07+00:00",
+ "readingMinutes": 13,
+ "cover": "/assets/img/posts/uploads/2026/10/cach-tinh-gia-thanh-ly-futures-thumbnail.webp",
+ "coverAlt": "Cách tính giá thanh lý futures cho lệnh long và short từ đòn bẩy, ký quỹ duy trì và giá đánh dấu",
+ "coverCard": "/assets/img/posts/uploads/2026/10/cach-tinh-gia-thanh-ly-futures-thumbnail-768x432.webp",
+ "summaryLabel": "Tóm tắt",
+ "summary": "Từ đòn bẩy và tỷ lệ ký quỹ duy trì có thể tự ước lượng mức giá khiến vị thế futures bị đóng cưỡng bức. Bài giải thích công thức, bảng ví dụ BTC và lý do con số trên sàn thường lệch với phép tính tay.",
+ "toc": [
+  {
+   "id": "gia_thanh_ly_la_gi_va_khac_gia_danh_dau_the_nao",
+   "text": "Giá Thanh Lý Là Gì Và Khác Giá Đánh Dấu Thế Nào?",
+   "level": 2
+  },
+  {
+   "id": "gia_danh_dau_va_gia_khop_gan_nhat",
+   "text": "Giá Đánh Dấu Và Giá Khớp Gần Nhất",
+   "level": 3
+  },
+  {
+   "id": "cong_thuc_tinh_gia_thanh_ly_lenh_long_va_short_o_ky_quy_co_lap",
+   "text": "Công Thức Tính Giá Thanh Lý Lệnh Long Và Short Ở Ký Quỹ Cô Lập",
+   "level": 2
+  },
+  {
+   "id": "ky_quy_duy_tri_la_gi_va_vi_sao_moi_san_mot_muc",
+   "text": "Ký Quỹ Duy Trì Là Gì Và Vì Sao Mỗi Sàn Một Mức",
+   "level": 3
+  },
+  {
+   "id": "vi_du_cach_tinh_gia_thanh_ly_btc_o_don_bay_5x_10x_20x",
+   "text": "Ví Dụ Cách Tính Giá Thanh Lý BTC Ở Đòn Bẩy 5x, 10x, 20x",
+   "level": 2
+  },
+  {
+   "id": "vi_sao_gia_thanh_ly_tren_san_khac_so_tu_tinh",
+   "text": "Vì Sao Giá Thanh Lý Trên Sàn Khác Số Tự Tính",
+   "level": 2
+  },
+  {
+   "id": "ky_quy_cheo_va_ky_quy_co_lap_anh_huong_the_nao",
+   "text": "Ký Quỹ Chéo Và Ký Quỹ Cô Lập Ảnh Hưởng Thế Nào",
+   "level": 3
+  },
+  {
+   "id": "phi_thanh_ly_quy_bao_hiem_va_adl",
+   "text": "Phí Thanh Lý, Quỹ Bảo Hiểm Và ADL",
+   "level": 2
+  },
+  {
+   "id": "cach_giu_khoang_cach_an_toan_voi_gia_thanh_ly",
+   "text": "Cách Giữ Khoảng Cách An Toàn Với Giá Thanh Lý",
+   "level": 2
+  },
+  {
+   "id": "cau_hoi_thuong_gap_ve_gia_thanh_ly",
+   "text": "Câu Hỏi Thường Gặp Về Giá Thanh Lý",
+   "level": 2
+  },
+  {
+   "id": "rau_nen_cham_gia_thanh_ly_co_bi_thanh_ly_khong",
+   "text": "Râu Nến Chạm Giá Thanh Lý Có Bị Thanh Lý Không?",
+   "level": 3
+  },
+  {
+   "id": "stop_loss_va_thanh_ly_cai_nao_chay_truoc",
+   "text": "Stop Loss Và Thanh Lý Cái Nào Chạy Trước?",
+   "level": 3
+  },
+  {
+   "id": "bi_thanh_ly_co_mat_het_ky_quy_khong",
+   "text": "Bị Thanh Lý Có Mất Hết Ký Quỹ Không?",
+   "level": 3
+  },
+  {
+   "id": "ky_quy_duy_tri_co_giong_nhau_o_moi_don_bay_khong",
+   "text": "Ký Quỹ Duy Trì Có Giống Nhau Ở Mọi Đòn Bẩy Không?",
+   "level": 3
+  },
+  {
+   "id": "giao_dich_spot_co_bi_thanh_ly_khong",
+   "text": "Giao Dịch Spot Có Bị Thanh Lý Không?",
+   "level": 3
+  },
+  {
+   "id": "ket_luan",
+   "text": "Kết Luận",
+   "level": 2
+  }
+ ],
+ "html": "<p>Nhiều trader mở lệnh futures chỉ nhìn đòn bẩy và mức lãi kỳ vọng. Thực ra, <strong>cách tính giá thanh lý</strong> có thể bắt đầu từ ba dữ liệu: giá vào lệnh, đòn bẩy và tỷ lệ <strong>ký quỹ duy trì</strong>.</p>\n<p>Hiểu <strong>giá thanh lý là gì</strong> cũng đòi hỏi phân biệt <strong>giá đánh dấu</strong> với giá khớp gần nhất, vì hai mức giá này có thể khác nhau khi thị trường biến động mạnh. Trong bài viết này, BackComTrader sẽ trình bày <strong>công thức tính giá thanh lý</strong> cho lệnh long và short, ba ví dụ BTC ở mức 5x, 10x, 20x, cùng lý do kết quả tính tay có thể lệch số sàn hiển thị.</p>\n<h2 id=\"gia_thanh_ly_la_gi_va_khac_gia_danh_dau_the_nao\">Giá Thanh Lý Là Gì Và Khác Giá Đánh Dấu Thế Nào?</h2>\n<figure><img width=\"1024\" height=\"576\" src=\"/assets/img/posts/uploads/2026/10/gia-thanh-ly-la-gi-gia-pha-san-1024x576.webp\" alt=\"Giá thanh lý là gì: với lệnh long, giá đánh dấu giảm từ giá vào chạm giá thanh lý trước khi tới giá phá sản, nơi ký quỹ về 0\" loading=\"lazy\" decoding=\"async\"><figcaption>Giá Thanh Lý Là Gì Và Khác Giá Đánh Dấu Thế Nào?</figcaption></figure>\n<p><strong>Giá thanh lý</strong> là mức giá mà khi giá đánh dấu chạm tới, hệ thống quản lý rủi ro của sàn có thể đóng cưỡng bức một phần hoặc toàn bộ vị thế futures. Việc này xảy ra khi phần ký quỹ còn lại không đáp ứng yêu cầu ký quỹ duy trì.</p>\n<p>Nếu đang tìm hiểu <strong>giá thanh lý là gì</strong>, trader cần nhớ rằng thanh lý thường xảy ra <em>trước</em> khi ký quỹ về 0. Mức khiến ký quỹ cạn hết được gọi là giá phá sản.</p>\n<p>Với ký quỹ cô lập, khoản lỗ khi bị thanh lý thường đã ăn gần hết số tiền dành cho vị thế, dù giá thị trường chỉ đi ngược vài phần trăm. Đây là khác biệt quan trọng khi cân nhắc <a href=\"/vi/futures-hay-spot-cho-nguoi-dung-moi\">futures hay spot</a>: giao dịch spot thông thường không có cơ chế thanh lý do đòn bẩy. Cơ chế này cũng liên quan đến <a href=\"/vi/cach-tinh-margin-margin-la-gi\">margin (ký quỹ)</a>, nhưng ngưỡng xử lý phụ thuộc từng sản phẩm.</p>\n<h3 id=\"gia_danh_dau_va_gia_khop_gan_nhat\">Giá Đánh Dấu Và Giá Khớp Gần Nhất</h3>\n<p><strong>Giá đánh dấu</strong> (mark price) là mức giá tham chiếu dùng để đánh giá lãi lỗ chưa thực hiện và rủi ro thanh lý. Nó được xây dựng từ giá chỉ số của thị trường spot cùng cơ chế điều chỉnh của sàn. Giá khớp gần nhất (last price) chỉ là mức giá của giao dịch vừa diễn ra trên thị trường hợp đồng.</p>\n<p>Binance và OKX đều dùng giá đánh dấu để xét thanh lý. Vì vậy, một râu nến trên biểu đồ giá khớp gần nhất chạm mức thanh lý chưa đủ kết luận vị thế đã bị đóng.</p>\n<h2 id=\"cong_thuc_tinh_gia_thanh_ly_lenh_long_va_short_o_ky_quy_co_lap\">Công Thức Tính Giá Thanh Lý Lệnh Long Và Short Ở Ký Quỹ Cô Lập</h2>\n<p>Với ký quỹ cô lập, tiền ký quỹ ban đầu bằng giá trị vị thế chia cho đòn bẩy.</p>\n<p>Để tự ước lượng trước khi mở lệnh, <strong>công thức tính giá thanh lý</strong> gần đúng cho hợp đồng USDT-M là:</p>\n<p><strong>Giá thanh lý lệnh long ≈ Giá vào × (1 − 1 ÷ Đòn bẩy + Tỷ lệ ký quỹ duy trì)</strong></p>\n<p><strong>Giá thanh lý lệnh short ≈ Giá vào × (1 + 1 ÷ Đòn bẩy − Tỷ lệ ký quỹ duy trì)</strong></p>\n<p>Hai công thức trên dựa vào các giả định:</p>\n<ul><li>Vị thế nằm ở bậc ký quỹ đầu tiên.</li><li>Trader không thêm hoặc rút ký quỹ sau khi mở lệnh.</li><li>Phép tính bỏ qua phí giao dịch và funding.</li></ul>\n<p>Hệ thống của Binance và OKX dùng các biến số chi tiết hơn, trong đó có giá trị vị thế tại giá đánh dấu khi thanh lý. Vì vậy, kết quả chính xác có thể chênh vài chục USDT trong ví dụ BTC giá 60.000 USDT.</p>\n<p>Nếu chỉ cần đánh giá độ rộng của vùng rủi ro, trader có thể nhớ:</p>\n<p><strong>Khoảng cách tới giá thanh lý ≈ 1 ÷ Đòn bẩy − Tỷ lệ ký quỹ duy trì</strong></p>\n<p>Chẳng hạn, lệnh 10x với tỷ lệ duy trì 0,4% có khoảng cách gần đúng 10% − 0,4% = <strong>9,6%</strong> tính từ giá vào.</p>\n<p>Tham khảo trực tiếp: <a href=\"https://www.okx.com/vi/help/forced-liquidation-faq\" target=\"_blank\" rel=\"noopener noreferrer\">câu hỏi thường gặp về thanh lý bắt buộc của OKX</a>.</p>\n<h3 id=\"ky_quy_duy_tri_la_gi_va_vi_sao_moi_san_mot_muc\">Ký Quỹ Duy Trì Là Gì Và Vì Sao Mỗi Sàn Một Mức</h3>\n<p><strong>Ký quỹ duy trì</strong> là số tiền tối thiểu cần còn lại để giữ vị thế mở. Ở bậc đầu, trader có thể ước lượng bằng giá trị vị thế nhân với tỷ lệ ký quỹ duy trì.</p>\n<p>Khi vị thế tăng lên bậc cao hơn, tỷ lệ duy trì thường tăng và mức đòn bẩy tối đa giảm.</p>\n<figure><div data-block=\"table\"><table><thead><tr><th data-align=\"left\">Sàn</th><th data-align=\"center\">Bậc 1 BTCUSDT</th><th data-align=\"center\">Tỷ lệ ký quỹ duy trì</th><th data-align=\"center\">Đòn bẩy tối đa bậc 1</th></tr></thead><tbody><tr><td data-align=\"left\">Binance</td><td data-align=\"center\">Đến 300.000 USDT</td><td data-align=\"center\">0,40%</td><td data-align=\"center\">150x</td></tr><tr><td data-align=\"left\">OKX</td><td data-align=\"center\">Đến 10 BTC</td><td data-align=\"center\">0,40%</td><td data-align=\"center\">100x</td></tr><tr><td data-align=\"left\">Bybit</td><td data-align=\"center\">Đến 300.000 USDT</td><td data-align=\"center\">0,33%</td><td data-align=\"center\">150x</td></tr></tbody></table>\n</div>\n</figure>\n<p><strong>Số liệu bậc ký quỹ tại ngày 14/10/2026 theo dữ liệu công khai của từng sàn. Các mức này có thể thay đổi; trader cần kiểm tra trang quy tắc giao dịch của đúng hợp đồng trước khi vào lệnh.</strong></p>\n<h2 id=\"vi_du_cach_tinh_gia_thanh_ly_btc_o_don_bay_5x_10x_20x\">Ví Dụ Cách Tính Giá Thanh Lý BTC Ở Đòn Bẩy 5x, 10x, 20x</h2>\n<figure><img width=\"1024\" height=\"576\" src=\"/assets/img/posts/uploads/2026/10/vi-du-cach-tinh-gia-thanh-ly-btc-5x-10x-20x-1024x576.webp\" alt=\"Cách tính giá thanh lý lệnh long 1 BTC giá vào 60.000 USDT: 5x thanh lý ở 48.240 USDT, 10x ở 54.240 USDT, 20x ở 57.240 USDT\" loading=\"lazy\" decoding=\"async\"><figcaption>Ví Dụ Cách Tính Giá Thanh Lý BTC Ở Đòn Bẩy 5x, 10x, 20x</figcaption></figure>\n<p>Giả sử trader mở vị thế <strong>1 BTC tại giá vào 60.000 USDT</strong>, dùng ký quỹ cô lập và tỷ lệ duy trì giả định là <strong>0,4%</strong>. Các phép tính dưới đây bỏ qua phí giao dịch, funding và dùng công thức gần đúng ở phần trên.</p>\n<figure><div data-block=\"table\"><table><thead><tr><th data-align=\"center\">Đòn bẩy</th><th data-align=\"center\">Ký quỹ ban đầu</th><th data-align=\"center\">Giá thanh lý long</th><th data-align=\"center\">Giá thanh lý short</th><th data-align=\"center\">Khoảng cách tới giá vào</th><th data-align=\"center\">Phần ký quỹ đã mất khi thanh lý</th></tr></thead><tbody><tr><td data-align=\"center\">5x</td><td data-align=\"center\">12.000 USDT</td><td data-align=\"center\">48.240 USDT</td><td data-align=\"center\">71.760 USDT</td><td data-align=\"center\">19,6%</td><td data-align=\"center\">Khoảng 98%</td></tr><tr><td data-align=\"center\">10x</td><td data-align=\"center\">6.000 USDT</td><td data-align=\"center\">54.240 USDT</td><td data-align=\"center\">65.760 USDT</td><td data-align=\"center\">9,6%</td><td data-align=\"center\">Khoảng 96%</td></tr><tr><td data-align=\"center\">20x</td><td data-align=\"center\">3.000 USDT</td><td data-align=\"center\">57.240 USDT</td><td data-align=\"center\">62.760 USDT</td><td data-align=\"center\">4,6%</td><td data-align=\"center\">Khoảng 92%</td></tr></tbody></table>\n</div>\n</figure>\n<p>Cách đọc hàng 10x: trader đặt 6.000 USDT ký quỹ để giữ vị thế 1 BTC trị giá 60.000 USDT. Với lệnh long, nếu giá đánh dấu giảm khoảng 9,6% về vùng <strong>54.240 USDT</strong>, vị thế tiến tới ngưỡng thanh lý. Lệnh short có hướng rủi ro ngược lại, với mốc gần đúng <strong>65.760 USDT</strong>.</p>\n<p>Tại ngưỡng long 10x, khoản lỗ tính từ giá vào là 5.760 USDT, tương đương <strong>96%</strong> ký quỹ ban đầu.</p>\n<p><strong>Cách tính giá thanh lý</strong> cũng cho thấy vì sao đòn bẩy càng cao thì vùng chịu biến động càng hẹp. Nếu nâng lên 50x mà giữ nguyên giả định 0,4%, khoảng cách chỉ còn <strong>1,6%</strong>. Mốc long gần đúng lúc đó là <strong>59.040 USDT</strong>.</p>\n<p>Nếu áp dụng công thức chi tiết của Binance, giá thanh lý long 10x ở bậc đầu là khoảng <strong>54.216,87 USDT</strong>, thấp hơn phép tính tay khoảng 23 USDT.</p>\n<h2 id=\"vi_sao_gia_thanh_ly_tren_san_khac_so_tu_tinh\">Vì Sao Giá Thanh Lý Trên Sàn Khác Số Tự Tính</h2>\n<p>Giá hiển thị là một <strong>ước tính theo trạng thái tài khoản hiện tại</strong>. Ngoài đòn bẩy và giá vào, sáu yếu tố sau có thể làm nó khác phép tính tay:</p>\n<ol><li><strong>Cách tính ký quỹ duy trì:</strong> Công thức chi tiết có thể tính giá trị vị thế tại giá đánh dấu lúc thanh lý, thay vì cố định theo giá vào.</li><li><strong>Bậc ký quỹ:</strong> Vị thế lớn hơn có thể chuyển sang tỷ lệ duy trì cao hơn. Với ví dụ giả định 10 BTC ở giá vào 60.000 USDT, giá trị vị thế 600.000 USDT thuộc bậc 2 Binance. Tỷ lệ 0,5% đưa giá thanh lý long 10x tới khoảng <strong>54.241,21 USDT</strong>.</li><li><strong>Phí được đưa vào ngưỡng rủi ro:</strong> OKX tính thêm tỷ lệ phí trong công thức. Nếu giả định tỷ lệ này là <strong>0,05%</strong>, ví dụ long 10x có thể cho giá thanh lý khoảng <strong>54.244 USDT</strong>.</li><li><strong>Funding:</strong> Tại mỗi mốc thanh toán, <a href=\"/vi/funding-rate-la-gi-cach-tinh\">phí funding</a> được cộng vào hoặc trừ khỏi ký quỹ vị thế. Khi ký quỹ giảm, vùng đệm trước thanh lý cũng thu hẹp.</li><li><strong>Thay đổi vị thế hoặc ký quỹ:</strong> Thêm 2.000 USDT vào lệnh long cô lập 10x trong ví dụ có thể đẩy giá thanh lý theo công thức chi tiết xuống khoảng <strong>52.208,84 USDT</strong>.</li><li><strong>Ký quỹ chéo:</strong> Số dư dùng chung và lãi lỗ của vị thế khác cùng tham gia đáp ứng yêu cầu ký quỹ.</li></ol>\n<p>Công thức đầy đủ có trong <a href=\"https://www.binance.com/vi/support/faq/how-to-calculate-liquidation-price-of-usd%E2%93%A2-m-futures-contracts-b3c689c1f50a44cabb3a84e663b81d93\" target=\"_blank\" rel=\"noopener noreferrer\">hướng dẫn cách tính giá thanh lý của Binance</a>.</p>\n<h3 id=\"ky_quy_cheo_va_ky_quy_co_lap_anh_huong_the_nao\">Ký Quỹ Chéo Và Ký Quỹ Cô Lập Ảnh Hưởng Thế Nào</h3>\n<p>Để so sánh, tiếp tục giả định long <strong>1 BTC ở 60.000 USDT</strong>, đòn bẩy 10x, không có vị thế khác, bỏ qua phí và funding. Các mốc sau dựa trên công thức chi tiết dùng cho ví dụ Binance:</p>\n<figure><div data-block=\"table\"><table><thead><tr><th data-align=\"left\">Cách ký quỹ</th><th data-align=\"center\">Giá thanh lý long</th><th data-align=\"center\">Số tiền có thể mất</th></tr></thead><tbody><tr><td data-align=\"left\">Cô lập, ký quỹ 6.000 USDT</td><td data-align=\"center\">54.216,87 USDT, cách 9,64%</td><td data-align=\"center\">6.000 USDT</td></tr><tr><td data-align=\"left\">Cô lập, thêm ký quỹ lên 8.000 USDT</td><td data-align=\"center\">52.208,84 USDT, cách 12,99%</td><td data-align=\"center\">8.000 USDT</td></tr><tr><td data-align=\"left\">Chéo, số dư ví 10.000 USDT</td><td data-align=\"center\">50.200,80 USDT, cách 16,33%</td><td data-align=\"center\">Toàn bộ 10.000 USDT</td></tr></tbody></table>\n</div>\n</figure>\n<p>Thêm tiền ký quỹ hoặc dùng số dư chéo có thể đẩy ngưỡng thanh lý ra xa, nhưng số tiền đặt vào rủi ro cũng tăng. Nếu tài khoản chéo có nhiều vị thế, lãi lỗ của từng vị thế làm mức rủi ro chung thay đổi liên tục. OKX cho biết trong một số trường hợp có nhiều mã khác nhau, hệ thống không hiển thị giá thanh lý ước tính cho từng vị thế. Bài <a href=\"/vi/cross-va-isolated-ky-quy-cheo-co-lap\">ký quỹ chéo và ký quỹ cô lập</a> so sánh đầy đủ hai chế độ, kèm ví dụ hai vị thế trong cùng tài khoản.</p>\n<h2 id=\"phi_thanh_ly_quy_bao_hiem_va_adl\">Phí Thanh Lý, Quỹ Bảo Hiểm Và ADL</h2>\n<figure><img width=\"1024\" height=\"576\" src=\"/assets/img/posts/uploads/2026/10/phi-thanh-ly-quy-bao-hiem-adl-1024x576.webp\" alt=\"Sau thanh lý: phí thanh lý BTCUSDT 1,25% trên Binance, quỹ bảo hiểm bù thiếu hụt nhưng không bù lỗ cho trader, ADL giảm vị thế đang lãi\" loading=\"lazy\" decoding=\"async\"><figcaption>Phí Thanh Lý, Quỹ Bảo Hiểm Và ADL</figcaption></figure>\n<p>Bị thanh lý có thể tốn kém hơn việc chủ động đóng lệnh. Ngoài khoản lỗ do giá đi ngược, trader cần hiểu tiền ký quỹ còn lại được xử lý ra sao:</p>\n<ul><li><strong>Phí thanh lý:</strong> Thông số giao dịch Binance ghi phí thanh lý BTCUSDT là <strong>1,25%</strong> trên giá trị danh nghĩa tại thời điểm tham chiếu 14/10/2026. OKX mô tả phí theo mức taker của tài khoản và một khoản phí xử lý gắn với ký quỹ duy trì khi kích hoạt. Đóng lệnh thủ công không chịu phí dành riêng cho thanh lý, nhưng vẫn có thể chịu phí giao dịch thông thường.</li><li><strong>Quỹ bảo hiểm:</strong> Quỹ hỗ trợ xử lý phần thiếu hụt nếu vị thế bị tiếp quản không thể đóng ở mức đủ bù nghĩa vụ ký quỹ. Đây không phải sản phẩm bảo hiểm cho trader và <strong>không bù khoản lỗ của trader</strong>.</li><li><strong>ADL (giảm đòn bẩy tự động):</strong> Khi quỹ bảo hiểm không đủ hấp thụ phần thiếu hụt, hệ thống có thể tự động giảm vị thế đang có lãi ở phía đối diện. Thứ tự ưu tiên thường liên quan đến mức lãi và đòn bẩy.</li></ul>\n<p>Quy trình chi tiết xem <a href=\"https://www.binance.com/en/support/faq/liquidation-protocols-360033525271\" target=\"_blank\" rel=\"noopener noreferrer\">giao thức thanh lý của Binance Futures</a>.</p>\n<h2 id=\"cach_giu_khoang_cach_an_toan_voi_gia_thanh_ly\">Cách Giữ Khoảng Cách An Toàn Với Giá Thanh Lý</h2>\n<figure><img width=\"1024\" height=\"576\" src=\"/assets/img/posts/uploads/2026/10/cach-giu-khoang-cach-an-toan-voi-gia-thanh-ly-1024x576.webp\" alt=\"Giữ khoảng cách với giá thanh lý: chọn đòn bẩy theo điểm cắt lỗ, đặt stop loss cách xa, tính tiền rủi ro trước, theo dõi tỷ lệ ký quỹ duy trì\" loading=\"lazy\" decoding=\"async\"><figcaption>Cách Giữ Khoảng Cách An Toàn Với Giá Thanh Lý</figcaption></figure>\n<p>Biết <strong>cách tính giá thanh lý</strong> chỉ hữu ích khi trader dùng kết quả để giới hạn rủi ro trước lúc mở lệnh. Một số việc cần làm gồm:</p>\n<ul><li><strong>Chọn đòn bẩy theo điểm cắt lỗ:</strong> Với giả định trong bảng, 20x chỉ chừa khoảng 4,6% biến động bất lợi trước ngưỡng thanh lý. Nếu kế hoạch giao dịch cần chịu biên độ lớn hơn, quy mô hoặc đòn bẩy phải được điều chỉnh.</li><li><strong>Đặt stop loss có khoảng đệm:</strong> Stop loss và thanh lý là hai cơ chế độc lập. Điểm dừng lỗ nên nằm cách xa giá thanh lý để lệnh có cơ hội thoát trước khi ký quỹ cạn.</li><li><strong>Tính tiền rủi ro trước khối lượng:</strong> <a href=\"/vi/quan-ly-von-forex-va-cach-tinh-lot\">Quy tắc rủi ro 1% mỗi lệnh</a> là nguyên tắc quản lý vốn dùng được cho cả forex lẫn futures. Trader cần xác định số tiền chấp nhận mất tại stop loss rồi mới suy ra quy mô vị thế.</li><li><strong>Theo dõi tỷ lệ ký quỹ:</strong> Tránh nhồi lệnh cùng chiều chỉ để kéo giá vào trung bình khi thị trường đang đi ngược kế hoạch.</li><li><strong>Chú ý thời điểm biến động:</strong> Funding và tin tức lớn có thể cùng tác động lên phần ký quỹ và giá đánh dấu.</li></ul>\n<p>Theo <a href=\"https://www.coindesk.com/coindesk-indices/2025/10/15/crypto-s-black-friday\" target=\"_blank\" rel=\"noopener noreferrer\">CoinDesk</a>, trong 24 giờ quanh ngày 10/10/2025, hơn <strong>19 tỷ USD</strong> vị thế dùng đòn bẩy bị thanh lý, khoảng <strong>16 tỷ USD</strong> thuộc phía long. <a href=\"/vi/1011-whale-la-ai\">Cú sập ngày 11/10/2025</a> cho thấy các đợt đóng vị thế có thể khuếch đại biến động.</p>\n<p>BackComTrader không xem đòn bẩy cao là cách tự động tăng lợi nhuận. Nó cho phép giữ cùng một vị thế bằng ít ký quỹ hơn, đồng thời thu hẹp khoảng giá trader có thể chịu trước khi bị thanh lý.</p>\n<h2 id=\"cau_hoi_thuong_gap_ve_gia_thanh_ly\">Câu Hỏi Thường Gặp Về Giá Thanh Lý</h2>\n<div data-block=\"faq\"><details open><summary><h3 id=\"rau_nen_cham_gia_thanh_ly_co_bi_thanh_ly_khong\">Râu Nến Chạm Giá Thanh Lý Có Bị Thanh Lý Không?</h3>\n</summary><div data-role=\"answer\"><p><strong>Chưa chắc.</strong> Thanh lý được xét theo giá đánh dấu cùng tình trạng ký quỹ tại thời điểm đó. Trader nên mở biểu đồ Mark Price và kiểm tra lịch sử vị thế trước khi kết luận lệnh bị đóng sai mức giá.</p>\n</div>\n</details>\n<details><summary><h3 id=\"stop_loss_va_thanh_ly_cai_nao_chay_truoc\">Stop Loss Và Thanh Lý Cái Nào Chạy Trước?</h3>\n</summary><div data-role=\"answer\"><p>Điều kiện nào được kích hoạt trước sẽ được xử lý trước. Stop loss chạy theo loại giá đã chọn khi đặt lệnh, còn thanh lý dựa vào giá đánh dấu và yêu cầu ký quỹ duy trì. Việc đặt stop loss sát giá thanh lý không bảo đảm lệnh thoát sẽ khớp trước, đặc biệt khi giá biến động nhanh.</p>\n</div>\n</details>\n<details><summary><h3 id=\"bi_thanh_ly_co_mat_het_ky_quy_khong\">Bị Thanh Lý Có Mất Hết Ký Quỹ Không?</h3>\n</summary><div data-role=\"answer\"><p>Ở chế độ cô lập, trader thường mất gần hết khoản ký quỹ dành cho vị thế sau khi tính lỗ và phí liên quan. Với ký quỹ chéo, rủi ro có thể lan sang số dư dùng chung trong tài khoản giao dịch. Một số sàn giảm vị thế từng phần trước, nên kết quả thực tế cần xem trong lịch sử thanh lý.</p>\n</div>\n</details>\n<details><summary><h3 id=\"ky_quy_duy_tri_co_giong_nhau_o_moi_don_bay_khong\">Ký Quỹ Duy Trì Có Giống Nhau Ở Mọi Đòn Bẩy Không?</h3>\n</summary><div data-role=\"answer\"><p>Tỷ lệ <strong>ký quỹ duy trì</strong> chủ yếu theo bậc giá trị vị thế, không đơn giản tăng giảm cùng mức đòn bẩy trader chọn. Nếu quy mô vị thế tăng sang bậc khác, tỷ lệ duy trì cũng có thể đổi; trader nên kiểm tra bậc của đúng hợp đồng.</p>\n</div>\n</details>\n<details><summary><h3 id=\"giao_dich_spot_co_bi_thanh_ly_khong\">Giao Dịch Spot Có Bị Thanh Lý Không?</h3>\n</summary><div data-role=\"answer\"><p>Giao dịch spot thông thường không vay hoặc dùng đòn bẩy nên không có giá thanh lý như vị thế futures. Nếu sử dụng sản phẩm vay ký quỹ trên thị trường spot, trader phải xem riêng cơ chế thanh lý của sản phẩm đó.</p>\n</div>\n</details>\n</div>\n<h2 id=\"ket_luan\">Kết Luận</h2>\n<p><strong>Cách tính giá thanh lý</strong> gần đúng giúp trader nhìn thấy vùng rủi ro trước khi mở lệnh long hoặc short. Ba con số cần kiểm tra cùng nhau là <strong>đòn bẩy</strong>, tỷ lệ <strong>ký quỹ duy trì</strong> theo bậc và <strong>giá đánh dấu</strong> dùng để kích hoạt thanh lý. Giá hiển thị trên sàn có thể đổi khi phí, funding, ký quỹ hoặc vị thế thay đổi.</p>\n<p>Nếu mới làm quen với các khái niệm trong bài, có thể đọc thêm <a href=\"/vi/thuat-ngu-crypto-tien-dien-tu-trong-nam-2026\">thuật ngữ crypto cơ bản</a>.</p>\n<blockquote><p><strong>Disclaimer:</strong> Nội dung được BackComTrader tổng hợp để tham khảo, không phải lời khuyên đầu tư hay khuyến nghị giao dịch. Giao dịch futures dùng đòn bẩy có thể làm mất toàn bộ ký quỹ. Các ví dụ trong bài là giả định; công thức, phí và bậc ký quỹ của sàn có thể thay đổi.</p>\n</blockquote>\n<aside data-block=\"top-brokers\" aria-label=\"Top sàn Forex uy tín 2026\"><p data-role=\"badge\">★ Đề xuất</p>\n<p data-role=\"title\">Top sàn Forex uy tín 2026</p>\n<ul><li><a href=\"https://go.backcom.io/exness\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/01/exness.webp\" alt=\"Exness\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Exness</strong><span data-role=\"rating\">4.9</span><span data-role=\"label\">100% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://go.backcom.io/xm\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/12/xm.webp\" alt=\"XM\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>XM</strong><span data-role=\"rating\">4.8</span><span data-role=\"label\">90% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://go.backcom.io/hfm\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/05/hfm.webp\" alt=\"HFM\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>HFM</strong><span data-role=\"rating\">4.7</span><span data-role=\"label\">100% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://go.backcom.io/vantage\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/03/idQAXq_VIl_logos.webp\" alt=\"Vantage\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Vantage</strong><span data-role=\"rating\">4.6</span><span data-role=\"label\">100% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://ic.com/?camp=95095\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/08/ICMarkets.webp\" alt=\"IC Markets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>IC Markets</strong><span data-role=\"rating\">4.6</span><span data-role=\"label\">Hoàn phí $4 / lot</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://vtm.pro/la5-com/vi/0kpZyuRX\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/04/vtmarkets.webp\" alt=\"VTMarkets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>VTMarkets</strong><span data-role=\"rating\">4.5</span><span data-role=\"label\">100% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://go.backcom.io/ecmarkets\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/04/ec-markets.webp\" alt=\"ECMarkets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>ECMarkets</strong><span data-role=\"rating\">4.4</span><span data-role=\"label\">100% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://ultgo.com/la-com/ENGLISH/BX0KiiF3\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/12/ultima.webp\" alt=\"Ultima\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Ultima</strong><span data-role=\"rating\">4.4</span><span data-role=\"label\">100% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li></ul>\n</aside>",
+ "faq": [
+  {
+   "q": "Râu Nến Chạm Giá Thanh Lý Có Bị Thanh Lý Không?",
+   "a": "Chưa chắc. Thanh lý được xét theo giá đánh dấu cùng tình trạng ký quỹ tại thời điểm đó. Trader nên mở biểu đồ Mark Price và kiểm tra lịch sử vị thế trước khi kết luận lệnh bị đóng sai mức giá."
+  },
+  {
+   "q": "Stop Loss Và Thanh Lý Cái Nào Chạy Trước?",
+   "a": "Điều kiện nào được kích hoạt trước sẽ được xử lý trước. Stop loss chạy theo loại giá đã chọn khi đặt lệnh, còn thanh lý dựa vào giá đánh dấu và yêu cầu ký quỹ duy trì. Việc đặt stop loss sát giá thanh lý không bảo đảm lệnh thoát sẽ khớp trước, đặc biệt khi giá biến động nhanh."
+  },
+  {
+   "q": "Bị Thanh Lý Có Mất Hết Ký Quỹ Không?",
+   "a": "Ở chế độ cô lập, trader thường mất gần hết khoản ký quỹ dành cho vị thế sau khi tính lỗ và phí liên quan. Với ký quỹ chéo, rủi ro có thể lan sang số dư dùng chung trong tài khoản giao dịch. Một số sàn giảm vị thế từng phần trước, nên kết quả thực tế cần xem trong lịch sử thanh lý."
+  },
+  {
+   "q": "Ký Quỹ Duy Trì Có Giống Nhau Ở Mọi Đòn Bẩy Không?",
+   "a": "Tỷ lệ ký quỹ duy trì chủ yếu theo bậc giá trị vị thế, không đơn giản tăng giảm cùng mức đòn bẩy trader chọn. Nếu quy mô vị thế tăng sang bậc khác, tỷ lệ duy trì cũng có thể đổi; trader nên kiểm tra bậc của đúng hợp đồng."
+  },
+  {
+   "q": "Giao Dịch Spot Có Bị Thanh Lý Không?",
+   "a": "Giao dịch spot thông thường không vay hoặc dùng đòn bẩy nên không có giá thanh lý như vị thế futures. Nếu sử dụng sản phẩm vay ký quỹ trên thị trường spot, trader phải xem riêng cơ chế thanh lý của sản phẩm đó."
+  }
+ ],
+ "related": [
+  "sideway-la-gi-thi-truong-di-ngang-forex",
+  "cach-tinh-lot-xm-theo-loai-tai-khoan",
+  "san-forex-cho-scalping-tieu-chi-chon"
+ ],
+ "alternates": {
+  "vi": "/vi/cach-tinh-gia-thanh-ly-futures",
+  "en": "/en/how-to-calculate-liquidation-price"
+ },
+ "blocks": [
+  "faq",
+  "table",
+  "top-brokers"
+ ],
+ "source": "https://backcom.io/vi/cach-tinh-gia-thanh-ly-futures",
+ "listReadingMinutes": 13,
+ "images": [
+  "/assets/img/posts/uploads/2026/10/gia-thanh-ly-la-gi-gia-pha-san-1024x576.webp",
+  "/assets/img/posts/uploads/2026/10/vi-du-cach-tinh-gia-thanh-ly-btc-5x-10x-20x-1024x576.webp",
+  "/assets/img/posts/uploads/2026/10/phi-thanh-ly-quy-bao-hiem-adl-1024x576.webp",
+  "/assets/img/posts/uploads/2026/10/cach-giu-khoang-cach-an-toan-voi-gia-thanh-ly-1024x576.webp",
+  "/assets/img/posts/uploads/2026/01/exness.webp",
+  "/assets/img/posts/uploads/2025/12/xm.webp",
+  "/assets/img/posts/uploads/2025/05/hfm.webp",
+  "/assets/img/posts/uploads/2026/03/idQAXq_VIl_logos.webp",
+  "/assets/img/posts/uploads/2026/08/ICMarkets.webp",
+  "/assets/img/posts/uploads/2026/04/vtmarkets.webp",
+  "/assets/img/posts/uploads/2026/04/ec-markets.webp",
+  "/assets/img/posts/uploads/2025/12/ultima.webp"
+ ],
+ "rating": {
+  "score": 0,
+  "count": 0
+ }
+}

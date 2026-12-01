@@ -1,0 +1,189 @@
+{
+ "slug": "open-interest-la-gi-cach-doc-futures-crypto",
+ "lang": "vi",
+ "url": "/vi/open-interest-la-gi-cach-doc-futures-crypto",
+ "title": "Open Interest Là Gì? Cách Đọc Open Interest Trong Futures Crypto",
+ "seoTitle": "Open Interest Là Gì? Ý Nghĩa, So Với Volume Và Cách Đọc",
+ "description": "Open interest là gì? Hiểu ý nghĩa, open interest và volume khác nhau ra sao, cách đọc open interest tăng cùng giá và funding rate trong futures crypto.",
+ "excerpt": "Hướng dẫn dễ hiểu về open interest trong futures crypto: chỉ số này đếm gì, khác volume ở…",
+ "category": "phan-tich-ky-thuat",
+ "categoryName": "Phân Tích Kỹ Thuật",
+ "categories": [
+  "phan-tich-ky-thuat"
+ ],
+ "tags": [
+  "Crypto"
+ ],
+ "author": "jack",
+ "reviewer": "",
+ "published": "2026-11-04",
+ "updated": "2026-11-18",
+ "publishedAt": "2026-11-04T00:00:00+00:00",
+ "updatedAt": "2026-11-18T16:50:44+00:00",
+ "readingMinutes": 13,
+ "cover": "/assets/img/posts/media/2026/11/open-interest-la-gi-cach-doc-futures-crypto-thumbnail.webp",
+ "coverAlt": "Open interest là gì trong futures crypto? Bảng hợp đồng tương lai bằng kính xanh chanh phát sáng với các cột tăng dần trên bệ đen, ảnh bìa hướng dẫn cách đọc open interest",
+ "coverCard": "/assets/img/posts/media/2026/11/open-interest-la-gi-cach-doc-futures-crypto-thumbnail-card.webp",
+ "summaryLabel": "Tóm tắt",
+ "summary": "Open interest (OI) là tổng số hợp đồng phái sinh như futures còn đang mở, chưa bị đóng hay tất toán, nên nó đếm số vị thế đang tồn tại chứ không đếm số hợp đồng đã giao dịch như volume. Tự OI không nói gì về hướng giá; trader đọc OI cùng giá và funding rate để xem một phía có đang quá đông hay không.",
+ "toc": [
+  {
+   "id": "open_interest_la_gi_dinh_nghia_de_hieu",
+   "text": "Open Interest Là Gì? Định Nghĩa Dễ Hiểu",
+   "level": 2
+  },
+  {
+   "id": "vi_the_mo_duoc_dem_the_nao",
+   "text": "Vị Thế Mở Được Đếm Thế Nào?",
+   "level": 3
+  },
+  {
+   "id": "y_nghia_cua_open_interest_trong_futures_crypto",
+   "text": "Ý Nghĩa Của Open Interest Trong Futures Crypto",
+   "level": 2
+  },
+  {
+   "id": "vi_sao_trader_theo_doi_open_interest",
+   "text": "Vì Sao Trader Theo Dõi Open Interest?",
+   "level": 3
+  },
+  {
+   "id": "open_interest_va_volume_khac_nhau_the_nao",
+   "text": "Open Interest Và Volume Khác Nhau Thế Nào?",
+   "level": 2
+  },
+  {
+   "id": "vi_du_minh_hoa_tung_buoc",
+   "text": "Ví Dụ Minh Họa Từng Bước",
+   "level": 3
+  },
+  {
+   "id": "cach_doc_open_interest_tang_giam_cung_gia",
+   "text": "Cách Đọc Open Interest Tăng Giảm Cùng Giá",
+   "level": 2
+  },
+  {
+   "id": "gia_tang_cung_open_interest_tang",
+   "text": "Giá Tăng Cùng Open Interest Tăng",
+   "level": 3
+  },
+  {
+   "id": "gia_giam_cung_open_interest_tang",
+   "text": "Giá Giảm Cùng Open Interest Tăng",
+   "level": 3
+  },
+  {
+   "id": "open_interest_giam_sau_mot_cu_chay_manh",
+   "text": "Open Interest Giảm Sau Một Cú Chạy Mạnh",
+   "level": 3
+  },
+  {
+   "id": "open_interest_va_funding_rate_ket_hop_the_nao",
+   "text": "Open Interest Và Funding Rate Kết Hợp Thế Nào?",
+   "level": 2
+  },
+  {
+   "id": "vi_sao_che_do_ky_quy_quan_trong",
+   "text": "Vì Sao Chế Độ Ký Quỹ Quan Trọng?",
+   "level": 3
+  },
+  {
+   "id": "gioi_han_cua_open_interest_khi_dung_lam_tin_hieu",
+   "text": "Giới Hạn Của Open Interest Khi Dùng Làm Tín Hiệu",
+   "level": 2
+  },
+  {
+   "id": "cach_dung_open_interest_trong_mot_quy_trinh_don_gian",
+   "text": "Cách Dùng Open Interest Trong Một Quy Trình Đơn Giản",
+   "level": 2
+  },
+  {
+   "id": "cau_hoi_thuong_gap_ve_open_interest",
+   "text": "Câu Hỏi Thường Gặp Về Open Interest",
+   "level": 2
+  },
+  {
+   "id": "open_interest_la_gi_noi_don_gian",
+   "text": "Open Interest Là Gì Nói Đơn Giản?",
+   "level": 3
+  },
+  {
+   "id": "open_interest_cao_la_tang_gia_hay_giam_gia",
+   "text": "Open Interest Cao Là Tăng Giá Hay Giảm Giá?",
+   "level": 3
+  },
+  {
+   "id": "open_interest_va_volume_khac_nhau_o_diem_nao",
+   "text": "Open Interest Và Volume Khác Nhau Ở Điểm Nào?",
+   "level": 3
+  },
+  {
+   "id": "vi_sao_open_interest_giam_khi_thi_truong_sap",
+   "text": "Vì Sao Open Interest Giảm Khi Thị Trường Sập?",
+   "level": 3
+  },
+  {
+   "id": "tim_du_lieu_open_interest_o_dau",
+   "text": "Tìm Dữ Liệu Open Interest Ở Đâu?",
+   "level": 3
+  },
+  {
+   "id": "ket_luan_xem_open_interest_nhu_boi_canh",
+   "text": "Kết Luận: Xem Open Interest Như Bối Cảnh",
+   "level": 2
+  }
+ ],
+ "html": "<p><strong>Open interest là gì?</strong> Open interest (OI), hay khối lượng vị thế mở, là tổng số hợp đồng phái sinh như futures vẫn đang mở, chưa bị đóng lại hoặc tất toán. Chỉ số này cho trader biết hiện có bao nhiêu vị thế đang tồn tại trên thị trường, chứ không phải đã có bao nhiêu hợp đồng được giao dịch. Trong bài này, BackComTrader giải thích ý nghĩa của <strong>open interest</strong>, <strong>open interest và volume</strong> khác nhau ra sao, cách đọc <strong>open interest tăng</strong> cùng với giá, và cách <strong>open interest và funding rate</strong> kết hợp thành tín hiệu về mức độ đông đúc của một phía.</p>\n<h2 id=\"open_interest_la_gi_dinh_nghia_de_hieu\">Open Interest Là Gì? Định Nghĩa Dễ Hiểu</h2>\n<figure><img src=\"/assets/img/posts/media/2026/11/open-interest-la-gi-dinh-nghia.webp\" alt=\"Open interest là gì: số hợp đồng futures đang mở, mỗi cặp long và short chỉ đếm một lần, là số tồn chứ không phải dòng chảy\" width=\"1920\" height=\"1080\" loading=\"lazy\" decoding=\"async\"><figcaption>Open Interest Là Gì? Định Nghĩa Dễ Hiểu</figcaption></figure>\n<p><strong>Open interest là con số đếm liên tục các hợp đồng đang mở tại một thời điểm, nên nó đo xem còn bao nhiêu vị thế đang mở.</strong> Theo <a href=\"https://www.cmegroup.com/education/courses/introduction-to-futures/open-interest.html\">khóa học giáo dục của CME Group</a>, open interest là tổng số hợp đồng futures do người tham gia thị trường nắm giữ vào cuối ngày giao dịch, và được công bố vào cuối mỗi ngày trên các thị trường futures có quản lý. Các sàn phái sinh crypto áp dụng cùng ý tưởng đó, dù phần lớn hiển thị con số theo thời gian thực.</p>\n<p>Mỗi hợp đồng futures có hai phía: người mua (long) và người bán (short). Trong <a href=\"https://www.cftc.gov/MarketReports/CommitmentsofTraders/ExplanatoryNotes/index.htm\">ghi chú giải thích báo cáo Commitments of Traders</a>, CFTC của Hoa Kỳ cho biết open interest là tổng số hợp đồng đã ký và chưa được bù trừ, và toàn bộ open interest phía long luôn bằng toàn bộ open interest phía short. Vì vậy OI đếm mỗi cặp long và short một lần, không phải hai lần.</p>\n<p>Ba điểm sau giúp trader giữ khái niệm này cho rõ:</p>\n<ul><li><strong>Nó đếm vị thế đang mở:</strong> một hợp đồng còn nằm trong OI cho đến khi có người đóng, bị thanh lý hoặc hết hạn.</li><li><strong>Nó là số tồn, không phải dòng chảy:</strong> OI là một số dư tăng giảm, giống số xe đang đậu trong bãi.</li><li><strong>Nó không phải giá:</strong> tự bản thân OI không nói gì về hướng đi của thị trường.</li></ul>\n<h3 id=\"vi_the_mo_duoc_dem_the_nao\">Vị Thế Mở Được Đếm Thế Nào?</h3>\n<p><strong>Open interest chỉ thay đổi khi một giao dịch tạo ra hoặc xóa đi một vị thế.</strong> CME giải thích rằng con số này được tính bằng cách cộng hợp đồng từ các lệnh mới mở và trừ hợp đồng từ các lệnh đã đóng. Kết quả đi theo bốn trường hợp đơn giản:</p>\n<div data-block=\"table\"><table><thead><tr><th>Điều xảy ra</th><th>Tác động lên OI</th></tr></thead><tbody><tr><td>Một người mua mới và một người bán mới cùng mở vị thế</td><td>OI tăng</td></tr><tr><td>Một vị thế long và một vị thế short hiện có cùng đóng</td><td>OI giảm</td></tr><tr><td>Một trader mới nhận lại vị thế hiện có từ trader vừa thoát</td><td>OI giữ nguyên</td></tr><tr><td>Một trader đóng vị thế bằng cách giao dịch với người đang mở vị thế mới</td><td>OI giữ nguyên</td></tr></tbody></table>\n</div>\n<p><strong>Nguồn đối chiếu: CME Group, mục \"Open Interest\" trong khóa Introduction to Futures, kiểm tra ngày 03/11/2026.</strong></p>\n<p>Thanh lý một vị thế dùng đòn bẩy cũng làm hợp đồng biến mất khỏi OI. Đó là lý do OI thường tụt mạnh khi giá chạy nhanh, một điểm sẽ được nhắc lại ở phần sau.</p>\n<h2 id=\"y_nghia_cua_open_interest_trong_futures_crypto\">Ý Nghĩa Của Open Interest Trong Futures Crypto</h2>\n<p><strong>Trong crypto, open interest thường chỉ các hợp đồng tương lai vĩnh viễn và hợp đồng có kỳ hạn, hiển thị theo số coin hoặc theo giá trị đô la.</strong> Hợp đồng vĩnh viễn không có ngày hết hạn, nên vị thế có thể mở nhiều tuần và OI có thể tích tụ mà không bị cắt bớt như ở hợp đồng có kỳ hạn.</p>\n<p>Có hai chi tiết đáng biết trước khi đọc bất kỳ biểu đồ nào:</p>\n<ul><li><strong>Đơn vị khác nhau.</strong> Một sàn có thể hiển thị OI theo số hợp đồng, sàn khác theo số coin, sàn khác nữa theo USD. Số liệu tính bằng đô la tăng lên có thể một phần do giá cao hơn, chứ không phải do vị thế mới.</li><li><strong>Nơi hiển thị khác nhau.</strong> OI trên một sàn chỉ phản ánh riêng sàn đó. Các trang tổng hợp cộng nhiều nơi lại, và phương pháp của họ không giống nhau.</li></ul>\n<h3 id=\"vi_sao_trader_theo_doi_open_interest\">Vì Sao Trader Theo Dõi Open Interest?</h3>\n<p><strong>Trader theo dõi open interest vì nó cho thấy tiền mới đang đổ vào một nhịp giá hay nhịp giá hiện tại đang cạn nhiên liệu.</strong> Chỉ nhìn giá thì không biết được điều đó. Một nhịp tăng với nhiều vị thế mới là tình huống khác hẳn một nhịp tăng do các lệnh short đang đóng.</p>\n<p>Open interest còn gợi ý lượng đòn bẩy đang có trong hệ thống. Nhiều vị thế dùng đòn bẩy đang mở nghĩa là nguy cơ bị buộc bán hoặc buộc mua lớn hơn nếu giá đi ngược đám đông. Để hiểu cơ chế của các lệnh đóng cưỡng bức, hãy đọc bài <a href=\"/vi/cach-tinh-gia-thanh-ly-futures\">cách tính giá thanh lý futures</a>.</p>\n<h2 id=\"open_interest_va_volume_khac_nhau_the_nao\">Open Interest Và Volume Khác Nhau Thế Nào?</h2>\n<figure><img src=\"/assets/img/posts/media/2026/11/open-interest-va-volume-khac-nhau.webp\" alt=\"Open interest và volume khác nhau: volume đếm mọi hợp đồng đã giao dịch, còn open interest chỉ đếm hợp đồng vẫn mở, minh họa qua các bước mở, chuyển nhượng và đóng\" width=\"1920\" height=\"1080\" loading=\"lazy\" decoding=\"async\"><figcaption>Open Interest Và Volume Khác Nhau Thế Nào?</figcaption></figure>\n<p><strong>Volume đếm mọi hợp đồng đã được giao dịch trong một khoảng thời gian, còn open interest chỉ đếm những hợp đồng vẫn còn mở.</strong> CME cũng nêu cùng cách phân biệt đó: volume đo mức độ hoạt động giao dịch, còn open interest đo các vị thế còn tồn tại.</p>\n<div data-block=\"table\"><table><thead><tr><th>Điểm so sánh</th><th>Volume</th><th>Open interest</th></tr></thead><tbody><tr><td>Đếm cái gì</td><td>Hợp đồng được giao dịch trong một khoảng thời gian</td><td>Hợp đồng vẫn còn mở</td></tr><tr><td>Loại số đo</td><td>Dòng chảy, về 0 ở mỗi kỳ mới</td><td>Số tồn, được cộng dồn sang kỳ sau</td></tr><tr><td>Có giảm được không</td><td>Không giảm trong kỳ, chỉ đặt lại từ 0 khi sang kỳ mới</td><td>Có, khi vị thế được đóng</td></tr><tr><td>Trả lời câu hỏi</td><td>Giao dịch sôi động đến mức nào?</td><td>Còn bao nhiêu vị thế đang mở?</td></tr></tbody></table>\n</div>\n<h3 id=\"vi_du_minh_hoa_tung_buoc\">Ví Dụ Minh Họa Từng Bước</h3>\n<p><strong>Hãy hình dung một thị trường yên ắng, nơi chưa ai nắm vị thế nào.</strong> Trader A mua 10 hợp đồng từ Trader B, người bán 10 hợp đồng đó. Volume là 10 và OI là 10.</p>\n<p>Tiếp theo, Trader A bán 10 hợp đồng ấy cho Trader C, người mua lại. Volume của kỳ lúc này là 20, nhưng OI vẫn là 10, vì chính mười hợp đồng đó chỉ đổi chủ.</p>\n<p>Cuối cùng, Trader C và Trader B cùng đóng vị thế đối ứng với nhau. Volume tăng lên 30, còn OI rơi về 0. Đó là lý do volume cao nhưng OI đi ngang thường nghĩa là có nhiều lượt luân chuyển giữa các trader, chứ không có cam kết mới.</p>\n<h2 id=\"cach_doc_open_interest_tang_giam_cung_gia\">Cách Đọc Open Interest Tăng Giảm Cùng Giá</h2>\n<figure><img src=\"/assets/img/posts/media/2026/11/cach-doc-open-interest-tang-giam-cung-gia.webp\" alt=\"Cách đọc open interest tăng giảm cùng giá: bốn tổ hợp giữa giá và open interest, chỉ là công cụ hỗ trợ đọc chứ không phải quy tắc\" width=\"1920\" height=\"1080\" loading=\"lazy\" decoding=\"async\"><figcaption>Cách Đọc Open Interest Tăng Giảm Cùng Giá</figcaption></figure>\n<p><strong>Open interest tăng nghĩa là vị thế mới đang được mở, và ý nghĩa của nó phụ thuộc vào việc giá đang đi hướng nào.</strong> Nhiều người làm giáo dục thị trường dùng lưới bốn trường hợp dưới đây làm điểm xuất phát. Hãy xem đây là công cụ hỗ trợ đọc, không phải quy tắc, vì không cặp nào đáng tin khi đứng một mình.</p>\n<div data-block=\"table\"><table><thead><tr><th>Giá</th><th>Open interest</th><th>Cách đọc thường gặp</th></tr></thead><tbody><tr><td>Tăng</td><td>Tăng</td><td>Tiền mới đang tham gia xu hướng tăng, nhịp giá có thêm người tham gia</td></tr><tr><td>Tăng</td><td>Giảm</td><td>Các lệnh short có thể đang đóng, nhịp tăng ít lực đỡ mới hơn</td></tr><tr><td>Giảm</td><td>Tăng</td><td>Vị thế mới, thường là short, đang đè xu hướng giảm</td></tr><tr><td>Giảm</td><td>Giảm</td><td>Các lệnh long đang đóng hoặc bị thanh lý, đợt giảm có thể đang già đi</td></tr></tbody></table>\n</div>\n<h3 id=\"gia_tang_cung_open_interest_tang\">Giá Tăng Cùng Open Interest Tăng</h3>\n<p><strong>Khi giá và OI cùng đi lên, trader thường đọc rằng xu hướng đang được vốn mới nâng đỡ.</strong> Điều đó không làm cú tăng an toàn hơn. Các lệnh long mới có thể là người mua muộn, và phía long quá đông trở thành nguồn áp lực bán nếu giá quay đầu.</p>\n<h3 id=\"gia_giam_cung_open_interest_tang\">Giá Giảm Cùng Open Interest Tăng</h3>\n<p><strong>Giá giảm mà OI tăng cho thấy vị thế mới đang được mở trong lúc thị trường đi xuống.</strong> Đó có thể là các lệnh short đang thêm vào xu hướng, hoặc các lệnh long đang bình quân giá xuống. Chỉ riêng OI không cho biết là loại nào, nên hãy xem thêm dữ liệu khác trước khi quyết định.</p>\n<h3 id=\"open_interest_giam_sau_mot_cu_chay_manh\">Open Interest Giảm Sau Một Cú Chạy Mạnh</h3>\n<p><strong>Việc OI tụt đột ngột sau một cây nến lớn thường báo hiệu thanh lý và đóng vị thế, chứ không phải một xu hướng mới.</strong> Sau khi lượng mua hoặc bán cưỡng bức được dọn sạch, thị trường có thể trông yên hơn chỉ vì còn ít vị thế dùng đòn bẩy. Đừng mặc định giá sẽ đảo chiều, vì việc dọn vị thế tự nó không phải là một tín hiệu.</p>\n<h2 id=\"open_interest_va_funding_rate_ket_hop_the_nao\">Open Interest Và Funding Rate Kết Hợp Thế Nào?</h2>\n<figure><img src=\"/assets/img/posts/media/2026/11/open-interest-va-funding-rate-ket-hop.webp\" alt=\"Open interest và funding rate kết hợp: OI tăng cùng funding dương hoặc âm cho thấy vị thế đông đúc, OI giảm cùng funding gần 0 cho thấy đòn bẩy được hạ xuống\" width=\"1920\" height=\"1080\" loading=\"lazy\" decoding=\"async\"><figcaption>Open Interest Và Funding Rate Kết Hợp Thế Nào?</figcaption></figure>\n<p><strong>Open interest cho biết đám đông dùng đòn bẩy lớn đến đâu, còn funding rate cho biết phía nào của đám đông đang phải trả tiền.</strong> Trên futures vĩnh viễn, funding là khoản thanh toán qua lại giữa phía long và phía short để giữ giá hợp đồng sát giá giao ngay. Khi funding dương, long trả cho short, và khi funding âm, short trả cho long. Nếu còn lạ với khái niệm này, hãy bắt đầu từ bài <a href=\"/vi/funding-rate-la-gi-cach-tinh\">funding rate là gì và cách tính</a>.</p>\n<p>Đọc hai chỉ số cùng nhau, trader có thể thấy:</p>\n<ul><li><strong>OI tăng cùng funding dương cao:</strong> thị trường nghiêng về long và đang phải trả phí cho điều đó. Một giao dịch đông đúc như vậy dễ chịu cú rơi mạnh nếu giá trượt.</li><li><strong>OI tăng cùng funding âm:</strong> short đang được xây dựng dù họ phải trả phí để giữ. Điều đó cho thấy niềm tin, nhưng cũng để lại chỗ cho một cú squeeze nếu giá bật lên.</li><li><strong>OI giảm cùng funding gần 0:</strong> đòn bẩy đang được hạ xuống và thị trường bớt đông đúc.</li></ul>\n<p>Đây là xác suất, không phải dự báo. Trạng thái đông đúc có thể kéo dài rất lâu.</p>\n<h3 id=\"vi_sao_che_do_ky_quy_quan_trong\">Vì Sao Chế Độ Ký Quỹ Quan Trọng?</h3>\n<p><strong>Cách tài khoản chia sẻ tài sản ký quỹ quyết định một thị trường đông đúc có thể gây hại cho trader đến mức nào.</strong> Khi giá chạy nhanh, vị thế có thể bị thanh lý dù ý tưởng ban đầu đúng. Hãy hiểu sự khác nhau trong bài <a href=\"/vi/cross-va-isolated-ky-quy-cheo-co-lap\">Cross và Isolated: ký quỹ chéo và ký quỹ cô lập khác gì</a> trước khi giao dịch sản phẩm có đòn bẩy.</p>\n<h2 id=\"gioi_han_cua_open_interest_khi_dung_lam_tin_hieu\">Giới Hạn Của Open Interest Khi Dùng Làm Tín Hiệu</h2>\n<p><strong>Open interest là bối cảnh chứ không phải tín hiệu giao dịch, và nó có những điểm mù rõ ràng.</strong> Trader nên nhớ các giới hạn sau:</p>\n<ol><li><strong>Không có hướng.</strong> OI không cho biết các vị thế mới là long hay short, chỉ cho biết chúng tồn tại.</li><li><strong>Không thấy được người giao dịch.</strong> Một lệnh phòng hộ và một lệnh đầu cơ trông giống hệt nhau trong con số này.</li><li><strong>Hiệu ứng đơn vị và sàn.</strong> Mức tăng đo bằng USD có thể chỉ do giá, và một sàn không bao giờ cho thấy toàn thị trường.</li><li><strong>Độ trễ dữ liệu.</strong> Mỗi nguồn cập nhật với tốc độ khác nhau, vì vậy hãy so sánh mốc thời gian.</li><li><strong>Nhiễu quanh ngày đáo hạn.</strong> Hợp đồng có kỳ hạn làm OI giảm khi tất toán, và điều đó có thể bị đọc nhầm thành tín hiệu thị trường.</li></ol>\n<p>Hãy kết hợp OI với cấu trúc giá, funding và giới hạn rủi ro của riêng mình, và đừng bao giờ chọn khối lượng lệnh chỉ dựa vào một chỉ báo.</p>\n<h2 id=\"cach_dung_open_interest_trong_mot_quy_trinh_don_gian\">Cách Dùng Open Interest Trong Một Quy Trình Đơn Giản</h2>\n<p><strong>Một quy trình đơn giản giúp open interest giữ đúng vị trí là một đầu vào trong nhiều đầu vào.</strong> Trader mới có thể thử danh sách kiểm tra sau:</p>\n<ol><li><strong>Kiểm tra đơn vị và sàn</strong> để biết biểu đồ đang đo cái gì.</li><li><strong>So OI với giá</strong> bằng lưới bốn trường hợp ở trên.</li><li><strong>Nhìn funding</strong> để biết phía nào đang đông.</li><li><strong>Ghi nhận rủi ro đòn bẩy</strong> và giữ khối lượng sao cho một lần bị đóng cưỡng bức không gây thiệt hại nặng.</li><li><strong>Ghi lại nhận định rồi xem lại sau</strong> để biết kiểu tình huống nào hợp với mình.</li></ol>\n<p>Futures dùng đòn bẩy có thể thua lỗ rất nhanh, và phần lớn dữ liệu này mô tả quá khứ chứ không phải cây nến kế tiếp. Trader mới nên nắm vững <a href=\"/vi/cach-tinh-margin-margin-la-gi\">margin là gì và cách tính</a> hoặc xem thêm <a href=\"/vi/blog/crypto\">trang thị trường crypto</a> để có bối cảnh.</p>\n<h2 id=\"cau_hoi_thuong_gap_ve_open_interest\">Câu Hỏi Thường Gặp Về Open Interest</h2>\n<div data-block=\"faq\"><details open><summary><h3 id=\"open_interest_la_gi_noi_don_gian\">Open Interest Là Gì Nói Đơn Giản?</h3>\n</summary><div data-role=\"answer\"><p>Open interest là số hợp đồng futures hoặc hợp đồng vĩnh viễn đang mở và chưa được đóng hoặc tất toán. Nó cho biết có bao nhiêu vị thế tồn tại trên thị trường tại một thời điểm. Con số lớn hơn nghĩa là có nhiều vị thế hơn đang mở, nhưng nó không nói các vị thế đó là long hay short.</p>\n</div>\n</details>\n<details><summary><h3 id=\"open_interest_cao_la_tang_gia_hay_giam_gia\">Open Interest Cao Là Tăng Giá Hay Giảm Giá?</h3>\n</summary><div data-role=\"answer\"><p>Tự thân nó thì không phải cái nào. OI cao hoặc đang tăng chỉ cho thấy nhiều vị thế đang mở, không cho biết chúng nghiêng về hướng nào. Hãy đọc cùng giá và funding: giá tăng cùng OI tăng có thể là dấu hiệu có thêm người tham gia, còn cùng mức OI đó với funding cực đoan có thể chỉ một giao dịch quá đông.</p>\n</div>\n</details>\n<details><summary><h3 id=\"open_interest_va_volume_khac_nhau_o_diem_nao\">Open Interest Và Volume Khác Nhau Ở Điểm Nào?</h3>\n</summary><div data-role=\"answer\"><p>Volume đếm mọi hợp đồng được giao dịch trong một kỳ, còn open interest chỉ đếm hợp đồng vẫn còn mở. Nếu hai trader chuyển nhượng một vị thế hiện có, volume tăng nhưng open interest không đổi. Volume đo mức độ hoạt động, còn open interest đo mức cam kết đang tồn tại.</p>\n</div>\n</details>\n<details><summary><h3 id=\"vi_sao_open_interest_giam_khi_thi_truong_sap\">Vì Sao Open Interest Giảm Khi Thị Trường Sập?</h3>\n</summary><div data-role=\"answer\"><p>Open interest giảm khi vị thế đóng lại, và một đợt sập buộc nhiều vị thế phải đóng qua thanh lý. Khi các lệnh long dùng đòn bẩy chạm giá thanh lý, hợp đồng của chúng bị rút khỏi thị trường nên tổng số tụt xuống. Mức OI giảm sau cú sập thường phản ánh vị thế đã bị dọn sạch, chứ không phải xu hướng mới.</p>\n</div>\n</details>\n<details><summary><h3 id=\"tim_du_lieu_open_interest_o_dau\">Tìm Dữ Liệu Open Interest Ở Đâu?</h3>\n</summary><div data-role=\"answer\"><p>Hầu hết sàn phái sinh hiển thị open interest ngay trên trang của từng hợp đồng futures, và một số trang dữ liệu tổng hợp số liệu của nhiều sàn. Hãy kiểm tra biểu đồ đang dùng đơn vị nào và bao phủ sàn nào, vì sự lệch nhau có thể khiến hai nguồn trông rất khác.</p>\n</div>\n</details>\n</div>\n<h2 id=\"ket_luan_xem_open_interest_nhu_boi_canh\">Kết Luận: Xem Open Interest Như Bối Cảnh</h2>\n<p><strong>Open interest là số vị thế vẫn đang mở, và nó giúp trader đánh giá liệu một nhịp giá có người tham gia mới đứng sau hay không.</strong> Hãy ghép nó với giá, funding và một giới hạn rủi ro rõ ràng, đồng thời nhớ rằng nó cho thấy quy mô chứ không cho thấy hướng. BackComTrader đăng hướng dẫn này nhằm mục đích giáo dục, vì vậy hãy luyện cách đọc dữ liệu trước khi đặt tiền thật vào rủi ro.</p>\n<p>Ở Việt Nam, <a href=\"https://xaydungchinhsach.chinhphu.vn/toan-van-nghi-quyet-so-5-2025-nq-cp-ve-trien-khai-thi-diem-thi-truong-tai-san-ma-hoa-tai-viet-nam-119250909184045221.htm\">Nghị quyết 05/2025/NQ-CP</a> yêu cầu giao dịch tài sản mã hóa thực hiện qua tổ chức do Bộ Tài chính cấp phép, nên hãy kiểm tra quy định trước khi giao dịch.</p>\n<blockquote><p><strong>Lưu ý:</strong> Nội dung do BackComTrader tổng hợp chỉ nhằm cung cấp thông tin, không phải lời khuyên đầu tư. Phái sinh crypto có rủi ro thua lỗ cao, kể cả mất toàn bộ tiền ký quỹ. Quy định và thuế khác nhau theo từng quốc gia, vì vậy hãy kiểm tra yêu cầu áp dụng với bạn trước khi giao dịch.</p>\n</blockquote>\n<aside data-block=\"top-brokers\" aria-label=\"Top sàn Forex uy tín 2026\"><p data-role=\"badge\">★ Đề xuất</p>\n<p data-role=\"title\">Top sàn Forex uy tín 2026</p>\n<ul><li><a href=\"https://go.backcom.io/exness\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/01/exness.webp\" alt=\"Exness\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Exness</strong><span data-role=\"rating\">4.9</span><span data-role=\"label\">100% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://go.backcom.io/xm\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/12/xm.webp\" alt=\"XM\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>XM</strong><span data-role=\"rating\">4.8</span><span data-role=\"label\">90% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://go.backcom.io/hfm\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/05/hfm.webp\" alt=\"HFM\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>HFM</strong><span data-role=\"rating\">4.7</span><span data-role=\"label\">100% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://go.backcom.io/vantage\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/03/idQAXq_VIl_logos.webp\" alt=\"Vantage\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Vantage</strong><span data-role=\"rating\">4.6</span><span data-role=\"label\">100% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://ic.com/?camp=95095\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/08/ICMarkets.webp\" alt=\"IC Markets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>IC Markets</strong><span data-role=\"rating\">4.6</span><span data-role=\"label\">Hoàn phí $4 / lot</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://vtm.pro/la5-com/vi/0kpZyuRX\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/04/vtmarkets.webp\" alt=\"VTMarkets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>VTMarkets</strong><span data-role=\"rating\">4.5</span><span data-role=\"label\">100% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://go.backcom.io/ecmarkets\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/04/ec-markets.webp\" alt=\"ECMarkets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>ECMarkets</strong><span data-role=\"rating\">4.4</span><span data-role=\"label\">100% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://ultgo.com/la-com/ENGLISH/BX0KiiF3\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/12/ultima.webp\" alt=\"Ultima\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Ultima</strong><span data-role=\"rating\">4.4</span><span data-role=\"label\">100% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li></ul>\n</aside>",
+ "faq": [
+  {
+   "q": "Open Interest Là Gì Nói Đơn Giản?",
+   "a": "Open interest là số hợp đồng futures hoặc hợp đồng vĩnh viễn đang mở và chưa được đóng hoặc tất toán. Nó cho biết có bao nhiêu vị thế tồn tại trên thị trường tại một thời điểm. Con số lớn hơn nghĩa là có nhiều vị thế hơn đang mở, nhưng nó không nói các vị thế đó là long hay short."
+  },
+  {
+   "q": "Open Interest Cao Là Tăng Giá Hay Giảm Giá?",
+   "a": "Tự thân nó thì không phải cái nào. OI cao hoặc đang tăng chỉ cho thấy nhiều vị thế đang mở, không cho biết chúng nghiêng về hướng nào. Hãy đọc cùng giá và funding: giá tăng cùng OI tăng có thể là dấu hiệu có thêm người tham gia, còn cùng mức OI đó với funding cực đoan có thể chỉ một giao dịch quá đông."
+  },
+  {
+   "q": "Open Interest Và Volume Khác Nhau Ở Điểm Nào?",
+   "a": "Volume đếm mọi hợp đồng được giao dịch trong một kỳ, còn open interest chỉ đếm hợp đồng vẫn còn mở. Nếu hai trader chuyển nhượng một vị thế hiện có, volume tăng nhưng open interest không đổi. Volume đo mức độ hoạt động, còn open interest đo mức cam kết đang tồn tại."
+  },
+  {
+   "q": "Vì Sao Open Interest Giảm Khi Thị Trường Sập?",
+   "a": "Open interest giảm khi vị thế đóng lại, và một đợt sập buộc nhiều vị thế phải đóng qua thanh lý. Khi các lệnh long dùng đòn bẩy chạm giá thanh lý, hợp đồng của chúng bị rút khỏi thị trường nên tổng số tụt xuống. Mức OI giảm sau cú sập thường phản ánh vị thế đã bị dọn sạch, chứ không phải xu hướng mới."
+  },
+  {
+   "q": "Tìm Dữ Liệu Open Interest Ở Đâu?",
+   "a": "Hầu hết sàn phái sinh hiển thị open interest ngay trên trang của từng hợp đồng futures, và một số trang dữ liệu tổng hợp số liệu của nhiều sàn. Hãy kiểm tra biểu đồ đang dùng đơn vị nào và bao phủ sàn nào, vì sự lệch nhau có thể khiến hai nguồn trông rất khác."
+  }
+ ],
+ "related": [
+  "ichimoku-la-gi-cach-doc-ichimoku",
+  "cach-ve-trendline-duong-xu-huong",
+  "fibonacci-la-gi-cach-ve-fibonacci"
+ ],
+ "alternates": {
+  "vi": "/vi/open-interest-la-gi-cach-doc-futures-crypto",
+  "en": "/en/what-is-open-interest-crypto-futures"
+ },
+ "blocks": [
+  "faq",
+  "table",
+  "top-brokers"
+ ],
+ "source": "https://backcom.io/vi/open-interest-la-gi-cach-doc-futures-crypto",
+ "listReadingMinutes": 12,
+ "images": [
+  "/assets/img/posts/media/2026/11/open-interest-la-gi-dinh-nghia.webp",
+  "/assets/img/posts/media/2026/11/open-interest-va-volume-khac-nhau.webp",
+  "/assets/img/posts/media/2026/11/cach-doc-open-interest-tang-giam-cung-gia.webp",
+  "/assets/img/posts/media/2026/11/open-interest-va-funding-rate-ket-hop.webp",
+  "/assets/img/posts/uploads/2026/01/exness.webp",
+  "/assets/img/posts/uploads/2025/12/xm.webp",
+  "/assets/img/posts/uploads/2025/05/hfm.webp",
+  "/assets/img/posts/uploads/2026/03/idQAXq_VIl_logos.webp",
+  "/assets/img/posts/uploads/2026/08/ICMarkets.webp",
+  "/assets/img/posts/uploads/2026/04/vtmarkets.webp",
+  "/assets/img/posts/uploads/2026/04/ec-markets.webp",
+  "/assets/img/posts/uploads/2025/12/ultima.webp"
+ ]
+}

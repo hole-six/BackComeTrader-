@@ -1,0 +1,131 @@
+[
+ {
+  "id": "load",
+  "do": "goto",
+  "t": 9,
+  "read": {
+   "calc": "{\"label\":\"Trading volume / month\\n$1M\",\"val\":\"61\",\"min\":\"0\",\"max\":\"100\",\"valuetext\":\"$1M\",\"live\":[\"$250\",\"$3,000\"],\"badge\":\"50% of fees\",\"notes\":[\"Estimate: 0.05% trading fee × 50% rebate. Actual fees vary by exchange and order type.\"],\"cta\":\"Get ~$250/month with OKX\",\"ctaHref\":\"https://go.backcom.io/okx?utm_source=web-en&utm_medium=home_calc&utm_campaign=broker-okx\",\"lotsAttr\":\"vol:1000000\",\"brokerAttr\":\"OKX\",\"chips\":\"OKX*,Bybit,BingX,Binance,Bitget,MEXC,Gate.io,Kucoin,Bitunix\",\"rangeP\":\"61%\",\"pay\":\"0.83s\",\"runDur\":[\"0.27s/0s\"]}",
+   "compare": "{\"sub\":\"Active trader · 50 lot/mo\",\"checked\":[\"10 lot:false:-1\",\"50 lot:true:0\",\"200 lot:false:-1\"],\"rows\":[\"You get back per month\\n\\nEstimate · Exness $7.96/lot\\n\\n$398/mo\\n\\n≈ $4,776 per year\\n\\n$0\\n\\nMissing out on ≈ $398 a month\",\"Get Rebates Now\"]}",
+   "chrome": "{\"theme\":\"dark\",\"htmlClass\":\"bc-rv\",\"padBottom\":\"78px\",\"rbH\":\"78px\",\"bcdcHidden\":false,\"ldtb\":true,\"ldtbCd\":null,\"rbHidden\":false,\"cookieBar\":false,\"counters\":[\"Choose A Broker\",\"$250\",\"$3,000\"]}",
+   "faq": "{\"faqMore\":true,\"details\":14,\"rb\":true}",
+   "hydrated": "true"
+  }
+ },
+ {
+  "id": "disclaimer-ok",
+  "do": "click",
+  "t": 6083
+ },
+ {
+  "id": "vol-home",
+  "do": "press",
+  "t": 6838,
+  "read": {
+   "calc": "{\"label\":\"Trading volume / month\\n$10K\",\"val\":\"0\",\"min\":\"0\",\"max\":\"100\",\"valuetext\":\"$10K\",\"live\":[\"$3\",\"$30\"],\"badge\":\"50% of fees\",\"notes\":[\"Estimate: 0.05% trading fee × 50% rebate. Actual fees vary by exchange and order type.\"],\"cta\":\"Get ~$3/month with OKX\",\"ctaHref\":\"https://go.backcom.io/okx?utm_source=web-en&utm_medium=home_calc&utm_campaign=broker-okx\",\"lotsAttr\":\"vol:10000\",\"brokerAttr\":\"OKX\",\"chips\":\"OKX*,Bybit,BingX,Binance,Bitget,MEXC,Gate.io,Kucoin,Bitunix\",\"rangeP\":\"0%\",\"pay\":\"1.43s\",\"runDur\":[\"0.7s/0s\"]}"
+  }
+ },
+ {
+  "id": "vol-right",
+  "do": "press",
+  "t": 7919,
+  "read": {
+   "calc": "{\"label\":\"Trading volume / month\\n$11K\",\"val\":\"1\",\"min\":\"0\",\"max\":\"100\",\"valuetext\":\"$11K\",\"live\":[\"$3\",\"$33\"],\"badge\":\"50% of fees\",\"notes\":[\"Estimate: 0.05% trading fee × 50% rebate. Actual fees vary by exchange and order type.\"],\"cta\":\"Get ~$3/month with OKX\",\"ctaHref\":\"https://go.backcom.io/okx?utm_source=web-en&utm_medium=home_calc&utm_campaign=broker-okx\",\"lotsAttr\":\"vol:11000\",\"brokerAttr\":\"OKX\",\"chips\":\"OKX*,Bybit,BingX,Binance,Bitget,MEXC,Gate.io,Kucoin,Bitunix\",\"rangeP\":\"1%\",\"pay\":\"1.42s\",\"runDur\":[\"0.7s/0s\"]}"
+  }
+ },
+ {
+  "id": "vol-pageup-x5",
+  "do": "eval",
+  "t": 8976,
+  "eval": 1
+ },
+ {
+  "id": "vol-50",
+  "do": "press",
+  "t": 8990
+ },
+ {
+  "id": "vol-60",
+  "do": "press",
+  "t": 9412
+ },
+ {
+  "id": "vol-70",
+  "do": "press",
+  "t": 9761
+ },
+ {
+  "id": "vol-80",
+  "do": "press",
+  "t": 10181
+ },
+ {
+  "id": "vol-90",
+  "do": "press",
+  "t": 10537,
+  "read": {
+   "calc": "{\"label\":\"Trading volume / month\\n$480K\",\"val\":\"51\",\"min\":\"0\",\"max\":\"100\",\"valuetext\":\"$480K\",\"live\":[\"$120\",\"$1,440\"],\"badge\":\"50% of fees\",\"notes\":[\"Estimate: 0.05% trading fee × 50% rebate. Actual fees vary by exchange and order type.\"],\"cta\":\"Get ~$120/month with OKX\",\"ctaHref\":\"https://go.backcom.io/okx?utm_source=web-en&utm_medium=home_calc&utm_campaign=broker-okx\",\"lotsAttr\":\"vol:480000\",\"brokerAttr\":\"OKX\",\"chips\":\"OKX*,Bybit,BingX,Binance,Bitget,MEXC,Gate.io,Kucoin,Bitunix\",\"rangeP\":\"51%\",\"pay\":\"0.93s\",\"runDur\":[\"0.36s/0s\"]}"
+  }
+ },
+ {
+  "id": "vol-end",
+  "do": "press",
+  "t": 11621,
+  "read": {
+   "calc": "{\"label\":\"Trading volume / month\\n$20M\",\"val\":\"100\",\"min\":\"0\",\"max\":\"100\",\"valuetext\":\"$20M\",\"live\":[\"$5,000\",\"$60,000\"],\"badge\":\"50% of fees\",\"notes\":[\"Estimate: 0.05% trading fee × 50% rebate. Actual fees vary by exchange and order type.\"],\"cta\":\"Get ~$5,000/month with OKX\",\"ctaHref\":\"https://go.backcom.io/okx?utm_source=web-en&utm_medium=home_calc&utm_campaign=broker-okx\",\"lotsAttr\":\"vol:20000000\",\"brokerAttr\":\"OKX\",\"chips\":\"OKX*,Bybit,BingX,Binance,Bitget,MEXC,Gate.io,Kucoin,Bitunix\",\"rangeP\":\"100%\",\"pay\":\"0.50s\",\"runDur\":[\"0.27s/0s\"]}"
+  }
+ },
+ {
+  "id": "chip-binance",
+  "do": "click",
+  "t": 12776,
+  "read": {
+   "calc": "{\"label\":\"Trading volume / month\\n$20M\",\"val\":\"100\",\"min\":\"0\",\"max\":\"100\",\"valuetext\":\"$20M\",\"live\":[\"$3,000\",\"$36,000\"],\"badge\":\"30% of fees\",\"notes\":[\"Estimate: 0.05% trading fee × 30% rebate. Actual fees vary by exchange and order type.\"],\"cta\":\"Get ~$3,000/month with Binance\",\"ctaHref\":\"https://go.backcom.io/binance?utm_source=web-en&utm_medium=home_calc&utm_campaign=broker-binance\",\"lotsAttr\":\"vol:20000000\",\"brokerAttr\":\"Binance\",\"chips\":\"OKX,Bybit,BingX,Binance*,Bitget,MEXC,Gate.io,Kucoin,Bitunix\",\"rangeP\":\"100%\",\"pay\":\"0.50s\",\"runDur\":[\"0.19s/-0.02s\"]}"
+  }
+ },
+ {
+  "id": "chip-gate",
+  "do": "click",
+  "t": 14326,
+  "read": {
+   "calc": "{\"label\":\"Trading volume / month\\n$20M\",\"val\":\"100\",\"min\":\"0\",\"max\":\"100\",\"valuetext\":\"$20M\",\"live\":[\"$6,000\",\"$72,000\"],\"badge\":\"60% of fees\",\"notes\":[\"Estimate: 0.05% trading fee × 60% rebate. Actual fees vary by exchange and order type.\"],\"cta\":\"Get ~$6,000/month with Gate.io\",\"ctaHref\":\"https://go.backcom.io/gate?utm_source=web-en&utm_medium=home_calc&utm_campaign=broker-gate-io\",\"lotsAttr\":\"vol:20000000\",\"brokerAttr\":\"Gate.io\",\"chips\":\"OKX,Bybit,BingX,Binance,Bitget,MEXC,Gate.io*,Kucoin,Bitunix\",\"rangeP\":\"100%\",\"pay\":\"0.50s\",\"runDur\":[\"0.09s/-0.02s\"]}"
+  }
+ },
+ {
+  "id": "vol-home-gate",
+  "do": "press",
+  "t": 15648,
+  "read": {
+   "calc": "{\"label\":\"Trading volume / month\\n$10K\",\"val\":\"0\",\"min\":\"0\",\"max\":\"100\",\"valuetext\":\"$10K\",\"live\":[\"$3\",\"$36\"],\"badge\":\"60% of fees\",\"notes\":[\"Estimate: 0.05% trading fee × 60% rebate. Actual fees vary by exchange and order type.\"],\"cta\":\"Get ~$3/month with Gate.io\",\"ctaHref\":\"https://go.backcom.io/gate?utm_source=web-en&utm_medium=home_calc&utm_campaign=broker-gate-io\",\"lotsAttr\":\"vol:10000\",\"brokerAttr\":\"Gate.io\",\"chips\":\"OKX,Bybit,BingX,Binance,Bitget,MEXC,Gate.io*,Kucoin,Bitunix\",\"rangeP\":\"0%\",\"pay\":\"1.41s\",\"runDur\":[\"0.22s/-0.05s\"]}"
+  }
+ },
+ {
+  "id": "market-tabs",
+  "do": "eval",
+  "t": 16819,
+  "eval": "[\"Crypto9:true\",\"Forex10:false\",\"New to this broker:true\",\"Already have an account:false\",\"New to this broker:true\",\"Already have an account:false\"]"
+ },
+ {
+  "id": "market-forex",
+  "do": "click",
+  "t": 16854,
+  "read": {
+   "s": "{\"sel\":[\"Crypto9:false\",\"Forex10:true\",\"New to this broker:true\",\"Already have an account:false\",\"New to this broker:true\",\"Already have an account:false\"],\"visibleCard\":\"Exness\"}"
+  }
+ },
+ {
+  "id": "compare-200",
+  "do": "click",
+  "t": 17807,
+  "read": {
+   "compare": "{\"sub\":\"Pro trader · 200 lot/mo\",\"checked\":[\"10 lot:false:-1\",\"50 lot:false:-1\",\"200 lot:true:0\"],\"rows\":[\"You get back per month\\n\\nEstimate · Exness $7.96/lot\\n\\n$1,592/mo\\n\\n≈ $19,104 per year\\n\\n$0\\n\\nMissing out on ≈ $1,592 a month\",\"Get Rebates Now\"]}"
+  }
+ },
+ {
+  "id": "compare-10",
+  "do": "click",
+  "t": 18572,
+  "read": {
+   "compare": "{\"sub\":\"Casual trader · 10 lot/mo\",\"checked\":[\"10 lot:true:0\",\"50 lot:false:-1\",\"200 lot:false:-1\"],\"rows\":[\"You get back per month\\n\\nEstimate · Exness $7.96/lot\\n\\n$80/mo\\n\\n≈ $955 per year\\n\\n$0\\n\\nMissing out on ≈ $80 a month\",\"Get Rebates Now\"]}"
+  }
+ }
+]

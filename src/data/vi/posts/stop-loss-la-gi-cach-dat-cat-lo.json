@@ -1,0 +1,152 @@
+{
+ "slug": "stop-loss-la-gi-cach-dat-cat-lo",
+ "lang": "vi",
+ "url": "/vi/stop-loss-la-gi-cach-dat-cat-lo",
+ "title": "Stop Loss Là Gì? Cách Đặt Cắt Lỗ Theo Điểm Vô Hiệu Hóa Và ATR",
+ "seoTitle": "Stop Loss Là Gì? Cách Đặt Cắt Lỗ Theo Invalidation Và ATR",
+ "description": "Stop loss là gì? Cách đặt stop loss ở đâu theo điểm vô hiệu hóa (invalidation), stop loss theo ATR và tính lot ngược từ mức rủi ro, kèm ví dụ EUR/USD.",
+ "excerpt": "Giải thích stop loss từ đầu: vì sao lệnh cắt lỗ có thể trượt giá, đặt SL ở…",
+ "category": "quan-ly-von",
+ "categoryName": "Quản Lý Vốn & Tâm Lý",
+ "categories": [
+  "quan-ly-von",
+  "forex"
+ ],
+ "tags": [
+  "Forex",
+  "Crypto"
+ ],
+ "author": "jack",
+ "reviewer": "",
+ "published": "2026-11-02",
+ "updated": "2026-11-02",
+ "publishedAt": "2026-11-02T00:00:00+00:00",
+ "updatedAt": "2026-11-02T07:36:34+00:00",
+ "readingMinutes": 14,
+ "cover": "/assets/img/posts/media/2026/11/stop-loss-la-gi-cach-dat-cat-lo.webp",
+ "coverAlt": "Stop loss là gì: khiên kính 3D xanh chanh với đường giá giảm chạm ngưỡng cắt lỗ",
+ "coverCard": "/assets/img/posts/media/2026/11/stop-loss-la-gi-cach-dat-cat-lo-card.webp",
+ "summaryLabel": "Tóm tắt",
+ "summary": "Stop loss là lệnh tự động đóng vị thế khi giá chạm một mức định sẵn, đặt ngay lúc vào lệnh để khoản lỗ của lệnh sai có trần. SL nên đặt ở điểm vô hiệu hóa của ý tưởng, đo khoảng cách bằng ATR rồi tính lot ngược từ số tiền chấp nhận mất, và lệnh vẫn có thể trượt giá khi có tin mạnh hoặc gap.",
+ "toc": [
+  {
+   "id": "stop_loss_la_gi_lenh_cat_lo_gioi_han_muc_mat_truoc_khi_vao_lenh",
+   "text": "Stop Loss Là Gì? Lệnh Cắt Lỗ Giới Hạn Mức Mất Trước Khi Vào Lệnh",
+   "level": 2
+  },
+  {
+   "id": "vi_sao_stop_loss_khong_phai_luc_nao_cung_khop_dung_gia",
+   "text": "Vì Sao Stop Loss Không Phải Lúc Nào Cũng Khớp Đúng Giá",
+   "level": 2
+  },
+  {
+   "id": "dat_stop_loss_o_dau_diem_vo_hieu_hoa_invalidation_cua_y_tuong",
+   "text": "Đặt Stop Loss Ở Đâu? Điểm Vô Hiệu Hóa Invalidation Của Ý Tưởng",
+   "level": 2
+  },
+  {
+   "id": "chua_bien_dem_de_tranh_bi_quet_stop",
+   "text": "Chừa Biên Đệm Để Tránh Bị Quét Stop",
+   "level": 3
+  },
+  {
+   "id": "stop_loss_theo_atr_do_bien_do_dao_dong_that_cua_thi_truong",
+   "text": "Stop Loss Theo ATR: Đo Biên Độ Dao Động Thật Của Thị Trường",
+   "level": 2
+  },
+  {
+   "id": "cach_dat_stop_loss_tung_buoc_roi_tinh_lot_theo_rui_ro",
+   "text": "Cách Đặt Stop Loss Từng Bước Rồi Tính Lot Theo Rủi Ro",
+   "level": 2
+  },
+  {
+   "id": "nhung_sai_lam_khi_dat_stop_loss",
+   "text": "Những Sai Lầm Khi Đặt Stop Loss",
+   "level": 2
+  },
+  {
+   "id": "stop_loss_va_chi_phi_giao_dich_spread_anh_huong_the_nao",
+   "text": "Stop Loss Và Chi Phí Giao Dịch: Spread Ảnh Hưởng Thế Nào",
+   "level": 2
+  },
+  {
+   "id": "cau_hoi_thuong_gap_ve_stop_loss",
+   "text": "Câu Hỏi Thường Gặp Về Stop Loss",
+   "level": 2
+  },
+  {
+   "id": "stop_loss_co_dam_bao_mat_dung_so_tien_da_tinh_khong",
+   "text": "Stop Loss Có Đảm Bảo Mất Đúng Số Tiền Đã Tính Không?",
+   "level": 3
+  },
+  {
+   "id": "nen_dat_stop_loss_bao_nhieu_pip",
+   "text": "Nên Đặt Stop Loss Bao Nhiêu Pip?",
+   "level": 3
+  },
+  {
+   "id": "stop_loss_theo_atr_dung_he_so_bao_nhieu",
+   "text": "Stop Loss Theo ATR Dùng Hệ Số Bao Nhiêu?",
+   "level": 3
+  },
+  {
+   "id": "co_nen_giao_dich_khong_dat_stop_loss_khong",
+   "text": "Có Nên Giao Dịch Không Đặt Stop Loss Không?",
+   "level": 3
+  },
+  {
+   "id": "ket_luan_stop_loss_la_gi_va_cach_dat_cat_lo_de_rui_ro_co_tran",
+   "text": "Kết Luận: Stop Loss Là Gì Và Cách Đặt Cắt Lỗ Để Rủi Ro Có Trần",
+   "level": 2
+  }
+ ],
+ "html": "<p>Nhiều trader mất phần lớn vốn không phải vì phân tích sai cả chục lệnh liên tiếp, mà vì một lệnh sai không bao giờ bị cắt. <strong>Stop loss là gì</strong> là câu hỏi nền tảng nhất của quản trị rủi ro, vì đây là công cụ biến “mình có thể mất bao nhiêu” từ một cảm giác thành một con số cụ thể trước khi bấm vào lệnh.</p>\n<p>Trong bài viết này, BackComTrader sẽ đi qua những câu hỏi trader hay tra nhất:</p>\n<ul><li><strong>Stop loss là gì</strong> và vì sao lệnh cắt lỗ không phải lúc nào cũng khớp đúng giá đã đặt.</li><li><strong>Đặt stop loss ở đâu</strong> bằng nguyên tắc <strong>điểm vô hiệu hóa (invalidation)</strong> của ý tưởng giao dịch.</li><li><strong>Stop loss theo ATR</strong>, tức đo biên độ dao động thật của thị trường thay vì đoán số pip.</li><li><strong>Cách đặt stop loss</strong> từng bước, rồi tính lot ngược từ mức rủi ro chấp nhận, kèm ví dụ số giả định.</li></ul>\n<h2 id=\"stop_loss_la_gi_lenh_cat_lo_gioi_han_muc_mat_truoc_khi_vao_lenh\">Stop Loss Là Gì? Lệnh Cắt Lỗ Giới Hạn Mức Mất Trước Khi Vào Lệnh</h2>\n<p><strong>Stop loss là gì?</strong> Stop loss (SL) là lệnh tự động đóng vị thế khi giá chạm một mức định sẵn, nhằm giới hạn khoản lỗ tối đa của một lệnh. Trader đặt SL ngay lúc vào lệnh, nên quyết định cắt lỗ được đưa ra khi đầu óc còn tỉnh táo, không phải lúc giá đang chạy ngược và cảm xúc lấn át.</p>\n<p>Điểm cần hiểu là SL không làm lệnh thắng nhiều hơn. Nó làm mức lỗ của lệnh sai <strong>có trần</strong>, và nhờ đó mọi tính toán về lot, tỷ lệ lợi nhuận trên rủi ro hay chuỗi thua liên tiếp mới có ý nghĩa.</p>\n<p>Một lệnh có SL gồm ba con số cần xác định cùng lúc:</p>\n<ol><li><strong>Giá vào lệnh:</strong> mức giá thực tế lệnh được khớp.</li><li><strong>Giá stop loss:</strong> mức giá mà ý tưởng giao dịch được coi là sai.</li><li><strong>Khoảng cách SL:</strong> chênh lệch giữa hai mức trên, thường đếm bằng pip. Cách đổi pip ra tiền có trong bài <a href=\"/vi/cong-thuc-tinh-loi-nhuan-forex-moi-nhat\">công thức tính lợi nhuận forex theo pip và lot</a>.</li></ol>\n<p>Vì vậy, trader nên coi SL là một phần của kế hoạch lệnh, không phải phụ kiện thêm vào sau. Các loại lệnh khác đi kèm như lệnh chờ hay Take Profit được trình bày trong bài <a href=\"/vi/cac-loai-lenh-trong-forex-lenh-cho\">các loại lệnh trong forex</a>.</p>\n<h2 id=\"vi_sao_stop_loss_khong_phai_luc_nao_cung_khop_dung_gia\">Vì Sao Stop Loss Không Phải Lúc Nào Cũng Khớp Đúng Giá</h2>\n<figure><img src=\"/assets/img/posts/media/2026/11/vi-sao-stop-loss-khong-phai-luc-nao-cung-khop-dung-gia.webp\" alt=\"Stop loss là gì khi trượt giá: mức SL và giá khớp chênh nhau khi có tin mạnh hoặc gap\" width=\"1920\" height=\"1080\" loading=\"lazy\" decoding=\"async\"><figcaption>Vì Sao Stop Loss Không Phải Lúc Nào Cũng Khớp Đúng Giá</figcaption></figure>\n<p><strong>Stop loss</strong> thông thường là lệnh stop, tức khi giá chạm mức đặt, hệ thống chuyển nó thành lệnh thị trường và khớp ở giá tốt nhất đang có. Theo <a href=\"https://www.ig.com/en/glossary-trading-terms/slippage-definition\">giải thích của IG</a>, khi giá nhảy đột ngột qua mức đặt, lệnh stop có thể không được kích hoạt đúng ở mức đó.</p>\n<p>Hệ quả là giá khớp có thể xấu hơn giá đặt, và hiện tượng này gọi là trượt giá. Hai tình huống hay gặp:</p>\n<ul><li><strong>Tin tức mạnh:</strong> giá nhảy qua mức SL trong vài giây, lệnh khớp ở mức kế tiếp còn thanh khoản.</li><li><strong>Gap đầu tuần hoặc qua đêm:</strong> giá mở cửa cách xa giá đóng cửa trước đó, nên SL khớp ở giá mở cửa. Bài <a href=\"/vi/gap-gia-la-gi-gap-dau-tuan\">gap giá là gì</a> phân tích kỹ hơn.</li></ul>\n<p>Có hai cách giảm rủi ro này, mỗi cách đều có cái giá của nó:</p>\n<ul><li><strong>Stop-limit:</strong> giữ được mức giá tối thiểu mong muốn, nhưng nếu giá nhảy qua cả vùng limit thì lệnh có thể không khớp và vị thế vẫn mở.</li><li><strong>Guaranteed stop (SL được đảm bảo):</strong> một số sàn cung cấp, khớp đúng mức đặt kể cả khi gap, thường kèm phí hoặc spread rộng hơn. Không phải sàn nào cũng có.</li></ul>\n<p>Trader nên đọc thêm bài <a href=\"/vi/truot-gia-la-gi-slippage-forex\">trượt giá là gì và 6 cách hạn chế</a>. Quan trọng nhất, mức lỗ khi tính lot nên chừa một biên cho trượt giá thay vì coi SL là con số tuyệt đối.</p>\n<h2 id=\"dat_stop_loss_o_dau_diem_vo_hieu_hoa_invalidation_cua_y_tuong\">Đặt Stop Loss Ở Đâu? Điểm Vô Hiệu Hóa Invalidation Của Ý Tưởng</h2>\n<figure><img src=\"/assets/img/posts/media/2026/11/dat-stop-loss-o-dau.webp\" alt=\"Đặt stop loss ở đâu: SL 1,0820 dưới điểm vô hiệu hóa 1,0825 cộng biên đệm 5 pip, ví dụ EUR/USD\" width=\"1920\" height=\"1080\" loading=\"lazy\" decoding=\"async\"><figcaption>Đặt Stop Loss Ở Đâu? Điểm Vô Hiệu Hóa Invalidation Của Ý Tưởng</figcaption></figure>\n<p><strong>Đặt stop loss ở đâu</strong> là câu hỏi quan trọng hơn “đặt bao nhiêu pip”. Nguyên tắc cốt lõi là đặt SL tại điểm vô hiệu hóa, tức mức giá mà nếu chạm tới thì lý do vào lệnh không còn đúng nữa.</p>\n<p><strong>Điểm vô hiệu hóa invalidation</strong> là mức giá làm ý tưởng giao dịch mất cơ sở, chứ không phải mức giá khiến trader thấy khó chịu. Nếu trader mua vì giá bật khỏi một vùng hỗ trợ, ý tưởng sai khi giá đóng cửa xuyên thủng vùng đó. SL phải nằm ngoài vùng ấy, không nằm ở giữa.</p>\n<p>Cách xác định điểm vô hiệu hóa thường dựa vào cấu trúc giá:</p>\n<ol><li><strong>Lệnh mua sau nhịp bật hỗ trợ:</strong> SL đặt dưới đáy của nhịp bật, hoặc dưới vùng hỗ trợ.</li><li><strong>Lệnh bán sau nhịp bị kháng cự chặn:</strong> SL đặt trên đỉnh của nhịp từ chối, hoặc trên vùng kháng cự.</li><li><strong>Lệnh theo xu hướng sau nhịp hồi:</strong> SL đặt ngoài đáy hoặc đỉnh của nhịp hồi gần nhất.</li><li><strong>Lệnh phá vỡ:</strong> SL đặt phía bên kia của vùng giá vừa bị phá, vì giá quay lại vùng đó nghĩa là cú phá vỡ thất bại.</li></ol>\n<p>Cách xác định vùng hỗ trợ và kháng cự được hướng dẫn trong bài <a href=\"/vi/ho-tro-va-khang-cu-cach-xac-dinh\">hỗ trợ và kháng cự là gì, 5 cách xác định đúng vùng</a>.</p>\n<h3 id=\"chua_bien_dem_de_tranh_bi_quet_stop\">Chừa Biên Đệm Để Tránh Bị Quét Stop</h3>\n<p>Đặt SL đúng sát đáy hoặc đỉnh là lỗi phổ biến, vì nhiều trader khác cũng đặt ở đó và giá hay quét qua các mức này rồi quay đầu. Trader thường <strong>cộng thêm một biên đệm</strong> phía ngoài điểm vô hiệu hóa, ví dụ vài pip hoặc một phần nhỏ ATR. <strong>Tham khảo cách đặt SL theo cấu trúc tại ngày 02/11/2026. Các mức giá và số pip trong bài là giả định để minh họa, cần xem biểu đồ thực tế trước khi đặt lệnh.</strong></p>\n<p>Ví dụ giả định: trader mua EUR/USD ở 1,0850 sau khi giá bật khỏi đáy 1,0825. Điểm vô hiệu hóa là 1,0825, và trader cộng biên đệm 5 pip nên đặt SL ở 1,0820. Khoảng cách SL là 30 pip. Nếu giá bid chạm 1,0820, lệnh SL kích hoạt và vị thế được đóng, vì ý tưởng mua đã sai.</p>\n<h2 id=\"stop_loss_theo_atr_do_bien_do_dao_dong_that_cua_thi_truong\">Stop Loss Theo ATR: Đo Biên Độ Dao Động Thật Của Thị Trường</h2>\n<figure><img src=\"/assets/img/posts/media/2026/11/stop-loss-theo-atr.webp\" alt=\"Stop loss theo ATR: khoảng cách SL bằng hệ số nhân ATR(14), ví dụ 1,5 × 40 = 60 pip\" width=\"1920\" height=\"1080\" loading=\"lazy\" decoding=\"async\"><figcaption>Stop Loss Theo ATR: Đo Biên Độ Dao Động Thật Của Thị Trường</figcaption></figure>\n<p><strong>Stop loss theo ATR</strong> dùng chỉ báo Average True Range để đặt khoảng cách SL theo mức dao động trung bình của giá, thay vì chọn số pip cố định. Khi thị trường biến động mạnh, SL xa hơn. Khi thị trường yên ắng, SL gần hơn.</p>\n<p>ATR do J. Welles Wilder giới thiệu trong cuốn sách <em>New Concepts in Technical Trading Systems</em> năm 1978, với chu kỳ mặc định là 14 nến, theo <a href=\"https://www.luxalgo.com/library/concept/atr/\">thư viện khái niệm của LuxAlgo</a>. Mỗi nến có một giá trị True Range, là giá trị lớn nhất trong ba khoảng sau:</p>\n<ul><li>Cao nhất trừ thấp nhất của nến hiện tại.</li><li>Giá cao nhất của nến hiện tại trừ giá đóng cửa nến trước, lấy trị tuyệt đối.</li><li>Giá thấp nhất của nến hiện tại trừ giá đóng cửa nến trước, lấy trị tuyệt đối.</li></ul>\n<p>ATR là trung bình làm mượt của các True Range đó. Nó chỉ đo <strong>độ lớn</strong> của dao động, không cho biết giá sẽ đi lên hay xuống.</p>\n<p>Công thức đặt SL theo ATR:</p>\n<blockquote><p><strong>Khoảng cách SL = Hệ số × ATR(14)</strong></p>\n</blockquote>\n<p>Hệ số phổ biến mà nhiều trader dùng nằm khoảng 1,5 đến 3, và đó là thông lệ của cộng đồng chứ không phải quy tắc bắt buộc của Wilder. Hệ số thấp cho SL gần và dễ bị quét hơn. Hệ số cao cho SL xa, buộc phải giảm lot.</p>\n<p>Ví dụ giả định: ATR(14) trên khung H4 của EUR/USD là 40 pip, trader chọn hệ số 1,5. Khoảng cách SL là 1,5 × 40 = <strong>60 pip</strong>. Mua ở 1,0850 thì SL ở 1,0790. Trader cũng có thể lấy SL theo cấu trúc rồi dùng ATR để kiểm tra nó có quá hẹp không.</p>\n<div data-block=\"table\"><table><thead><tr><th>Cách đặt SL</th><th>Dựa vào</th><th>Điểm mạnh</th><th>Điểm cần lưu ý</th></tr></thead><tbody><tr><td><strong>Theo cấu trúc</strong></td><td>Hỗ trợ, kháng cự, đáy đỉnh gần nhất</td><td>Gắn với lý do vào lệnh</td><td>Khoảng cách có thể rất xa hoặc rất gần</td></tr><tr><td><strong>Theo ATR</strong></td><td>Biên độ dao động trung bình</td><td>Tự thích ứng với biến động</td><td>Không biết gì về cấu trúc giá</td></tr><tr><td><strong>Số pip cố định</strong></td><td>Một con số chọn trước</td><td>Dễ áp dụng</td><td>Bỏ qua cả cấu trúc lẫn biến động</td></tr></tbody></table>\n</div>\n<p><strong>Tham khảo ba cách đặt SL tại ngày 02/11/2026. Mỗi cách có giới hạn riêng, trader cần kiểm tra bằng dữ liệu của chính cặp tiền và khung thời gian mình giao dịch.</strong></p>\n<h2 id=\"cach_dat_stop_loss_tung_buoc_roi_tinh_lot_theo_rui_ro\">Cách Đặt Stop Loss Từng Bước Rồi Tính Lot Theo Rủi Ro</h2>\n<figure><img src=\"/assets/img/posts/media/2026/11/cach-dat-stop-loss-tung-buoc-roi-tinh-lot-theo-rui-ro.webp\" alt=\"Cách đặt stop loss từng bước rồi tính lot theo rủi ro: 20 USD, SL 30 pip ra 0,06 lot\" width=\"1920\" height=\"1080\" loading=\"lazy\" decoding=\"async\"><figcaption>Cách Đặt Stop Loss Từng Bước Rồi Tính Lot Theo Rủi Ro</figcaption></figure>\n<p><strong>Cách đặt stop loss</strong> hiệu quả đi theo thứ tự: xác định SL trước, tính lot sau. Nhiều trader mới làm ngược lại, chọn lot theo cảm giác rồi đặt SL vừa đủ cho số tiền “chịu được”, và kết quả là SL không còn gắn với biểu đồ.</p>\n<p>Quy trình gồm sáu bước:</p>\n<ol><li><strong>Chọn khung thời gian và ý tưởng:</strong> xác định lệnh dựa trên điều gì.</li><li><strong>Tìm điểm vô hiệu hóa:</strong> đáy, đỉnh hoặc vùng giá làm ý tưởng sai.</li><li><strong>Cộng biên đệm:</strong> chừa vài pip hoặc một phần ATR phía ngoài điểm đó.</li><li><strong>Đo khoảng cách SL bằng pip:</strong> từ giá vào lệnh đến giá SL.</li><li><strong>Chọn số tiền rủi ro:</strong> nhiều trader dùng khoảng 1% vốn, đó là điểm xuất phát phổ biến, không phải quy tắc bắt buộc.</li><li><strong>Tính lot ngược:</strong> lot nhỏ dần khi SL xa dần.</li></ol>\n<p>Công thức tính lot:</p>\n<blockquote><p><strong>Số lot = Số tiền rủi ro ÷ (Khoảng cách SL tính bằng pip × Giá trị 1 pip của 1 lot)</strong></p>\n</blockquote>\n<p>Ví dụ giả định: tài khoản 2.000 USD, rủi ro 1% là 20 USD, giao dịch EUR/USD với 1 pip của 1 lot đáng 10 USD.</p>\n<ul><li><strong>SL theo cấu trúc 30 pip:</strong> lot = 20 ÷ (30 × 10) = 0,067, làm tròn xuống <strong>0,06 lot</strong>. Lỗ tối đa khoảng 18 USD.</li><li><strong>SL theo ATR 60 pip:</strong> lot = 20 ÷ (60 × 10) = 0,033, làm tròn xuống <strong>0,03 lot</strong>. Lỗ tối đa khoảng 18 USD.</li></ul>\n<p>Cả hai trường hợp, mức lỗ gần như bằng nhau dù SL khác nhau gấp đôi. Đó là lý do trader nên điều chỉnh lot theo SL, không điều chỉnh SL theo lot. Trader có thể thử nhiều tổ hợp bằng công cụ <a href=\"/vi/tools/position-size-calculator\">tính khối lượng lệnh</a>, và đọc đầy đủ quy tắc 1% trong bài <a href=\"/vi/quan-ly-von-forex-va-cach-tinh-lot\">quản lý vốn forex và cách tính lot</a>. Các con số trong ví dụ chỉ để minh họa cách tính, không phải khuyến nghị về vốn hay mức rủi ro.</p>\n<h2 id=\"nhung_sai_lam_khi_dat_stop_loss\">Những Sai Lầm Khi Đặt Stop Loss</h2>\n<p><strong>Stop loss</strong> chỉ bảo vệ vốn khi trader giữ kỷ luật với nó. Các sai lầm sau xuất hiện thường xuyên:</p>\n<ul><li><strong>Dời SL ra xa khi giá sắp chạm:</strong> biến một khoản lỗ đã tính trước thành khoản lỗ không có trần. Đây là bước đầu của nhiều tài khoản cháy.</li><li><strong>Đặt SL quá sát:</strong> SL nằm trong nhịp nhiễu thông thường của giá nên bị quét liên tục dù hướng đi đúng.</li><li><strong>Nhồi thêm lệnh khi lệnh gốc đang lỗ:</strong> mỗi lệnh thêm vào làm tổng rủi ro lớn hơn. Rủi ro này được phân tích trong bài <a href=\"/vi/nhoi-lenh-la-gi-duong-am\">nhồi lệnh là gì</a>.</li></ul>\n<p>Dời SL về phía có lợi, tức đưa SL lên gần hoặc qua giá vào lệnh khi lệnh đã có lời, là kỹ thuật khác và hợp lệ. Cách làm tự động có trong bài <a href=\"/vi/trailing-stop-la-gi-cach-cai-mt5\">trailing stop là gì và cách cài trên MT5</a>. Trader nên ghi lại từng lệnh theo mẫu <a href=\"/vi/nhat-ky-giao-dich-trading-journal\">nhật ký giao dịch</a> để biết SL bị quét ở đâu.</p>\n<h2 id=\"stop_loss_va_chi_phi_giao_dich_spread_anh_huong_the_nao\">Stop Loss Và Chi Phí Giao Dịch: Spread Ảnh Hưởng Thế Nào</h2>\n<p><strong>Spread</strong> là chi phí ẩn nằm ngay trong khoảng cách SL. Với lệnh mua, SL kích hoạt theo giá bán (bid), trong khi lệnh vào theo giá mua (ask). Vì vậy một SL 30 pip trên màn hình thực chất “ngắn” hơn đúng bằng spread tại thời điểm vào lệnh. Với lệnh bán thì ngược lại: SL kích hoạt theo giá mua (ask) trong khi biểu đồ thường vẽ giá bán (bid), nên khi spread nới rộng quanh giờ tin, SL có thể bị kích hoạt dù đường giá trên biểu đồ chưa chạm mức. Nội dung này được phân tích trong bài <a href=\"/vi/spread-la-gi-trong-forex\">spread là gì trong forex</a>.</p>\n<p>Trader giao dịch ngắn hạn, SL hẹp và vào nhiều lệnh nên so sánh spread cùng commission giữa các sàn trước khi quyết định. Một phần chi phí này có thể được bù bằng khoản hoàn phí tính theo lot đã đóng. Hoàn phí không thay đổi lệnh đúng hay sai, và không bù được lệnh thua.</p>\n<p>BackComTrader là đối tác giới thiệu (IB/affiliate) độc lập của các sàn, khoản hoàn trích từ hoa hồng sàn trả cho BackComTrader, chi tiết tại <a href=\"/vi/risk-disclaimer\">tuyên bố rủi ro</a>. Trader có thể xem điều kiện và mức hoàn hiện hành tại danh sách <a href=\"/vi/broker\">các sàn đối tác</a>.</p>\n<h2 id=\"cau_hoi_thuong_gap_ve_stop_loss\">Câu Hỏi Thường Gặp Về Stop Loss</h2>\n<div data-block=\"faq\"><details open><summary><h3 id=\"stop_loss_co_dam_bao_mat_dung_so_tien_da_tinh_khong\">Stop Loss Có Đảm Bảo Mất Đúng Số Tiền Đã Tính Không?</h3>\n</summary><div data-role=\"answer\"><p>Không hoàn toàn. <strong>Stop loss</strong> khớp ở giá tốt nhất đang có khi mức đặt bị chạm, nên có thể xấu hơn giá đặt khi gap hoặc tin mạnh. Vì vậy trader nên chừa biên cho trượt giá trong tính toán lot, và cân nhắc giao dịch nhẹ tay hơn trước các sự kiện lớn hoặc cuối tuần.</p>\n</div>\n</details>\n<details><summary><h3 id=\"nen_dat_stop_loss_bao_nhieu_pip\">Nên Đặt Stop Loss Bao Nhiêu Pip?</h3>\n</summary><div data-role=\"answer\"><p>Không có số pip đúng cho mọi lệnh. <strong>Khoảng cách SL</strong> phụ thuộc cặp tiền, khung thời gian và điểm vô hiệu hóa của ý tưởng. Trader nên đặt SL theo cấu trúc giá, kiểm tra bằng ATR, rồi mới tính lot. Chọn số pip cố định trước thường làm SL lệch khỏi biểu đồ.</p>\n</div>\n</details>\n<details><summary><h3 id=\"stop_loss_theo_atr_dung_he_so_bao_nhieu\">Stop Loss Theo ATR Dùng Hệ Số Bao Nhiêu?</h3>\n</summary><div data-role=\"answer\"><p>Nhiều trader dùng hệ số khoảng 1,5 đến 3 lần <strong>ATR(14)</strong>, nhưng đây là thông lệ, không phải quy tắc của người tạo ra chỉ báo. Hệ số nhỏ cho SL gần và dễ bị quét. Hệ số lớn buộc phải giảm lot. Trader nên thử trên dữ liệu quá khứ và tài khoản demo trước.</p>\n</div>\n</details>\n<details><summary><h3 id=\"co_nen_giao_dich_khong_dat_stop_loss_khong\">Có Nên Giao Dịch Không Đặt Stop Loss Không?</h3>\n</summary><div data-role=\"answer\"><p>Phần lớn tài liệu quản trị rủi ro khuyên <strong>luôn có kế hoạch cắt lỗ</strong>. Một số trader dùng cắt lỗ thủ công hoặc phòng hộ thay cho lệnh SL, nhưng cách này đòi hỏi kỷ luật cao và dễ lỡ khi mất kết nối. Trader mới nên dùng SL trên nền tảng ngay từ đầu.</p>\n</div>\n</details>\n</div>\n<h2 id=\"ket_luan_stop_loss_la_gi_va_cach_dat_cat_lo_de_rui_ro_co_tran\">Kết Luận: Stop Loss Là Gì Và Cách Đặt Cắt Lỗ Để Rủi Ro Có Trần</h2>\n<p>Hiểu <strong>stop loss là gì</strong> nghĩa là nắm ba điều: SL giới hạn mức lỗ của lệnh sai nhưng không đảm bảo giá khớp, vị trí đặt phải bám vào <strong>điểm vô hiệu hóa</strong> của ý tưởng, và khoảng cách SL quyết định số lot chứ không ngược lại. Trader cần nhìn đồng thời cấu trúc giá, biên độ ATR và spread thay vì chỉ chọn một số pip.</p>\n<p>Việc nên làm ngay là viết điểm vô hiệu hóa vào kế hoạch cho mỗi lệnh, kiểm tra nó bằng ATR, rồi dùng công thức ngược để tính lot theo mức rủi ro đã đặt. Khi sẵn sàng đi tiếp, trader có thể đọc bài <a href=\"/vi/quan-ly-von-forex-va-cach-tinh-lot\">quản lý vốn forex và cách tính lot</a> để xây khung rủi ro cho cả tài khoản.</p>\n<blockquote><p><strong>Disclaimer:</strong> Nội dung được BackComTrader tổng hợp nhằm mục đích cung cấp thông tin và tham khảo, không phải lời khuyên đầu tư hay khuyến nghị giao dịch. Giao dịch forex và CFD có đòn bẩy, rủi ro cao và có thể mất toàn bộ vốn. Các ví dụ số trong bài là giả định, stop loss không đảm bảo giá khớp, trader cần tự kiểm tra thông số sàn trước khi đặt lệnh.</p>\n</blockquote>\n<aside data-block=\"top-brokers\" aria-label=\"Top sàn Forex uy tín 2026\"><p data-role=\"badge\">★ Đề xuất</p>\n<p data-role=\"title\">Top sàn Forex uy tín 2026</p>\n<ul><li><a href=\"https://go.backcom.io/exness\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/01/exness.webp\" alt=\"Exness\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Exness</strong><span data-role=\"rating\">4.9</span><span data-role=\"label\">100% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://go.backcom.io/xm\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/12/xm.webp\" alt=\"XM\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>XM</strong><span data-role=\"rating\">4.8</span><span data-role=\"label\">90% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://go.backcom.io/hfm\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/05/hfm.webp\" alt=\"HFM\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>HFM</strong><span data-role=\"rating\">4.7</span><span data-role=\"label\">100% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://go.backcom.io/vantage\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/03/idQAXq_VIl_logos.webp\" alt=\"Vantage\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Vantage</strong><span data-role=\"rating\">4.6</span><span data-role=\"label\">100% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://ic.com/?camp=95095\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/08/ICMarkets.webp\" alt=\"IC Markets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>IC Markets</strong><span data-role=\"rating\">4.6</span><span data-role=\"label\">Hoàn phí $4 / lot</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://vtm.pro/la5-com/vi/0kpZyuRX\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/04/vtmarkets.webp\" alt=\"VTMarkets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>VTMarkets</strong><span data-role=\"rating\">4.5</span><span data-role=\"label\">100% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://go.backcom.io/ecmarkets\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/04/ec-markets.webp\" alt=\"ECMarkets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>ECMarkets</strong><span data-role=\"rating\">4.4</span><span data-role=\"label\">100% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://ultgo.com/la-com/ENGLISH/BX0KiiF3\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/12/ultima.webp\" alt=\"Ultima\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Ultima</strong><span data-role=\"rating\">4.4</span><span data-role=\"label\">100% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li></ul>\n</aside>",
+ "faq": [
+  {
+   "q": "Stop Loss Có Đảm Bảo Mất Đúng Số Tiền Đã Tính Không?",
+   "a": "Không hoàn toàn. Stop loss khớp ở giá tốt nhất đang có khi mức đặt bị chạm, nên có thể xấu hơn giá đặt khi gap hoặc tin mạnh. Vì vậy trader nên chừa biên cho trượt giá trong tính toán lot, và cân nhắc giao dịch nhẹ tay hơn trước các sự kiện lớn hoặc cuối tuần."
+  },
+  {
+   "q": "Nên Đặt Stop Loss Bao Nhiêu Pip?",
+   "a": "Không có số pip đúng cho mọi lệnh. Khoảng cách SL phụ thuộc cặp tiền, khung thời gian và điểm vô hiệu hóa của ý tưởng. Trader nên đặt SL theo cấu trúc giá, kiểm tra bằng ATR, rồi mới tính lot. Chọn số pip cố định trước thường làm SL lệch khỏi biểu đồ."
+  },
+  {
+   "q": "Stop Loss Theo ATR Dùng Hệ Số Bao Nhiêu?",
+   "a": "Nhiều trader dùng hệ số khoảng 1,5 đến 3 lần ATR(14), nhưng đây là thông lệ, không phải quy tắc của người tạo ra chỉ báo. Hệ số nhỏ cho SL gần và dễ bị quét. Hệ số lớn buộc phải giảm lot. Trader nên thử trên dữ liệu quá khứ và tài khoản demo trước."
+  },
+  {
+   "q": "Có Nên Giao Dịch Không Đặt Stop Loss Không?",
+   "a": "Phần lớn tài liệu quản trị rủi ro khuyên luôn có kế hoạch cắt lỗ. Một số trader dùng cắt lỗ thủ công hoặc phòng hộ thay cho lệnh SL, nhưng cách này đòi hỏi kỷ luật cao và dễ lỡ khi mất kết nối. Trader mới nên dùng SL trên nền tảng ngay từ đầu."
+  }
+ ],
+ "related": [
+  "drawdown-la-gi-cach-tinh-drawdown",
+  "nhat-ky-giao-dich-trading-journal",
+  "trailing-stop-la-gi-cach-cai-mt5"
+ ],
+ "alternates": {
+  "vi": "/vi/stop-loss-la-gi-cach-dat-cat-lo",
+  "en": "/en/how-to-set-stop-loss-invalidation-atr"
+ },
+ "blocks": [
+  "faq",
+  "table",
+  "top-brokers"
+ ],
+ "source": "https://backcom.io/vi/stop-loss-la-gi-cach-dat-cat-lo",
+ "listReadingMinutes": 12,
+ "images": [
+  "/assets/img/posts/media/2026/11/vi-sao-stop-loss-khong-phai-luc-nao-cung-khop-dung-gia.webp",
+  "/assets/img/posts/media/2026/11/dat-stop-loss-o-dau.webp",
+  "/assets/img/posts/media/2026/11/stop-loss-theo-atr.webp",
+  "/assets/img/posts/media/2026/11/cach-dat-stop-loss-tung-buoc-roi-tinh-lot-theo-rui-ro.webp",
+  "/assets/img/posts/uploads/2026/01/exness.webp",
+  "/assets/img/posts/uploads/2025/12/xm.webp",
+  "/assets/img/posts/uploads/2025/05/hfm.webp",
+  "/assets/img/posts/uploads/2026/03/idQAXq_VIl_logos.webp",
+  "/assets/img/posts/uploads/2026/08/ICMarkets.webp",
+  "/assets/img/posts/uploads/2026/04/vtmarkets.webp",
+  "/assets/img/posts/uploads/2026/04/ec-markets.webp",
+  "/assets/img/posts/uploads/2025/12/ultima.webp"
+ ]
+}

@@ -1,0 +1,10 @@
+[
+ {"step_id": "tabTracker", "timeout_ms": 8000, "action": "click", "locator": {"kind": "css", "selector": "[role=tab][id$=tab-tracker]"}},
+ {"step_id": "arrowRight", "timeout_ms": 8000, "action": "press", "locator": {"kind": "css", "selector": "[role=tab][id$=tab-tracker]"}, "key": "ArrowRight"},
+ {"step_id": "arrowRightWrap", "timeout_ms": 8000, "action": "press", "locator": {"kind": "css", "selector": "[role=tab][id$=tab-accounts], [role=tab][aria-selected=true][id*=tab-]:not([id*=step])"}, "key": "ArrowRight"},
+ {"step_id": "agentStep3", "timeout_ms": 8000, "action": "click", "locator": {"kind": "css", "selector": "[role=tab][id$=step-2]"}},
+ {"step_id": "agentArrowDown", "timeout_ms": 8000, "action": "press", "locator": {"kind": "css", "selector": "[role=tab][id$=step-2]"}, "key": "ArrowDown"},
+ {"step_id": "agentEnd", "timeout_ms": 8000, "action": "press", "locator": {"kind": "css", "selector": "[role=tab][id$=step-3]"}, "key": "End"},
+ {"step_id": "agentWrap", "timeout_ms": 8000, "action": "press", "locator": {"kind": "css", "selector": "[role=tab][id$=step-4]"}, "key": "ArrowRight"},
+ {"step_id": "faq2", "timeout_ms": 8000, "action": "click", "locator": {"kind": "css", "selector": "main details:nth-of-type(2) > summary"}}
+]

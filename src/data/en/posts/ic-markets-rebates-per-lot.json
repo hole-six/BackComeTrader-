@@ -1,0 +1,165 @@
+{
+ "slug": "ic-markets-rebates-per-lot",
+ "lang": "en",
+ "url": "/en/ic-markets-rebates-per-lot",
+ "title": "IC Markets Rebates: Standard, Raw Spread, Raw Pro Rates And IB Code 95095",
+ "seoTitle": "IC Markets Rebates: 5 Rates And IB Code 95095",
+ "description": "IC Markets rebates for Standard, Raw Spread and Raw Pro, with EURUSD and gold cost examples plus steps to use IB code 95095 or transfer an account.",
+ "excerpt": "The headline rebate rate is only part of a trade’s cost. Compare account rates, ten-lot EURUSD and gold…",
+ "category": "rebates",
+ "categoryName": "Rebates",
+ "categories": [
+  "rebates",
+  "forex",
+  "ic-markets"
+ ],
+ "tags": [
+  "Forex",
+  "IC Markets"
+ ],
+ "author": "bermouth",
+ "reviewer": "",
+ "published": "2026-10-18",
+ "updated": "2026-10-19",
+ "publishedAt": "2026-10-18T00:00:00+00:00",
+ "updatedAt": "2026-10-19T13:51:18+00:00",
+ "readingMinutes": 11,
+ "cover": "/assets/img/posts/uploads/2026/10/ic-markets-rebates-thumbnail.webp",
+ "coverAlt": "IC Markets rebates: rates per lot and the IB transfer in three steps",
+ "coverCard": "/assets/img/posts/uploads/2026/10/ic-markets-rebates-thumbnail-768x432.webp",
+ "summaryLabel": "Summary",
+ "summary": "The headline rebate rate is only part of a trade’s cost. Compare account rates, ten-lot EURUSD and gold examples, and the steps for linking an account to IB code 95095.",
+ "toc": [
+  {
+   "id": "what_are_ic_markets_rebates_and_who_pays_them",
+   "text": "What Are IC Markets Rebates, And Who Pays Them?",
+   "level": 2
+  },
+  {
+   "id": "ic_markets_rebate_rates_by_account_type",
+   "text": "IC Markets Rebate Rates By Account Type",
+   "level": 2
+  },
+  {
+   "id": "rebates_on_non-usd_accounts_ctrader_and_tradingview",
+   "text": "Rebates On Non-USD Accounts, cTrader, And TradingView",
+   "level": 3
+  },
+  {
+   "id": "ic_markets_trading_costs_after_rebates_10_lots_of_eurusd_and_gold",
+   "text": "IC Markets Trading Costs After Rebates: 10 Lots Of EURUSD And Gold",
+   "level": 2
+  },
+  {
+   "id": "break-even_spread_difference_between_standard_and_raw_spread",
+   "text": "Break-Even Spread Difference Between Standard And Raw Spread",
+   "level": 3
+  },
+  {
+   "id": "how_to_get_rebates_with_ic_markets_ib_code_95095",
+   "text": "How To Get Rebates With IC Markets IB Code 95095",
+   "level": 2
+  },
+  {
+   "id": "ic_markets_ib_transfer_for_existing_accounts_3_email_steps",
+   "text": "IC Markets IB Transfer For Existing Accounts: 3 Email Steps",
+   "level": 2
+  },
+  {
+   "id": "ic_markets_is_becoming_ic_does_the_name_change_affect_rebates",
+   "text": "IC Markets Is Becoming IC: Does The Name Change Affect Rebates?",
+   "level": 2
+  },
+  {
+   "id": "frequently_asked_questions_faq_about_ic_markets_rebates",
+   "text": "Frequently Asked Questions (FAQ) About IC Markets Rebates",
+   "level": 2
+  },
+  {
+   "id": "do_ic_markets_rebates_widen_the_spread",
+   "text": "Do IC Markets Rebates Widen The Spread?",
+   "level": 3
+  },
+  {
+   "id": "should_i_pick_standard_just_for_its_4_rebate",
+   "text": "Should I Pick Standard Just For Its $4 Rebate?",
+   "level": 3
+  },
+  {
+   "id": "do_standard_accounts_earn_rebates_on_minor_and_exotic_forex_pairs",
+   "text": "Do Standard Accounts Earn Rebates On Minor And Exotic Forex Pairs?",
+   "level": 3
+  },
+  {
+   "id": "are_eu_or_australian_ic_markets_accounts_eligible_for_rebates",
+   "text": "Are EU Or Australian IC Markets Accounts Eligible For Rebates?",
+   "level": 3
+  },
+  {
+   "id": "how_long_does_an_ic_markets_ib_transfer_take_and_must_i_close_trades",
+   "text": "How Long Does An IC Markets IB Transfer Take, And Must I Close Trades?",
+   "level": 3
+  },
+  {
+   "id": "conclusion_judge_ic_markets_rebates_by_net_trading_cost",
+   "text": "Conclusion: Judge IC Markets Rebates By Net Trading Cost",
+   "level": 2
+  }
+ ],
+ "html": "<p>A larger rebate does not always mean a cheaper trade. To judge <strong>IC Markets rebates</strong>, you need to add the spread and any commission before subtracting the amount returned. New accounts can use <strong>IB code 95095</strong>; existing accounts need an email request to change their introducing broker (IB) link. In this article, BackComTrader compares rates checked on 16 October 2026, works through ten-lot EURUSD and gold examples, explains how to receive rebates, and looks at the broker’s move to the IC name.</p>\n<h2 id=\"what_are_ic_markets_rebates_and_who_pays_them\">What Are IC Markets Rebates, And Who Pays Them?</h2>\n<p><strong>IC Markets rebates</strong> are payments on eligible closed trading volume in an account linked to an introducing broker. The broker charges its usual spread or commission, pays the IB a partner commission, and the IB passes a stated share to the trader. The arrangement follows three steps:</p>\n<ol><li><strong>You pay trading costs:</strong> Standard accounts pay through a marked-up spread. Raw Spread accounts pay a raw spread plus commission. See the <a href=\"/en/ic-markets-trading-fees\">IC Markets trading fees</a> guide for the components.</li><li><strong>The broker pays the IB:</strong> Partner commission is tied to closed volume on accounts recorded under the partner code.</li><li><strong>The IB pays your rebate:</strong> The rate depends on account type and instrument. The payment goes to a BackComTrader wallet under the schedule published on the rebate page.</li></ol>\n<p>The <a href=\"/en/broker/icmarkets\">rebate page</a> says these payments come from the broker’s partner commission, with no extra trading charge. Spreads and trading conditions remain the same. A rebate lowers net cost, but it does not guarantee a profitable trading result.</p>\n<h2 id=\"ic_markets_rebate_rates_by_account_type\">IC Markets Rebate Rates By Account Type</h2>\n<figure><img width=\"1024\" height=\"576\" src=\"/assets/img/posts/uploads/2026/10/ic-markets-rebate-rates-account-type-1024x576.webp\" alt=\"IC Markets rebates per closed lot on USD accounts: Standard $4 for gold, silver and forex majors, Raw Spread $2, Raw Pro $0.85, Raw Pro+ $0.55\" loading=\"lazy\" decoding=\"async\"><figcaption>IC Markets Rebate Rates By Account Type</figcaption></figure>\n<p><strong>IC Markets rebate rates</strong> differ by account and instrument. For USD-denominated accounts, the published amounts per closed lot are:</p>\n<figure><div data-block=\"table\"><table><thead><tr><th data-align=\"left\">Instrument</th><th data-align=\"left\">Account type</th><th data-align=\"center\">Rebate</th></tr></thead><tbody><tr><td data-align=\"left\">Gold and silver (XAUUSD, XAGUSD)</td><td data-align=\"left\">Standard</td><td data-align=\"center\">$4/lot</td></tr><tr><td data-align=\"left\">Major forex pairs (EURUSD, GBPUSD, AUDUSD…)</td><td data-align=\"left\">Standard</td><td data-align=\"center\">$4/lot</td></tr><tr><td data-align=\"left\">Forex and metals</td><td data-align=\"left\">Raw Spread</td><td data-align=\"center\">$2/lot</td></tr><tr><td data-align=\"left\">Forex and metals</td><td data-align=\"left\">Raw Pro</td><td data-align=\"center\">$0.85/lot</td></tr><tr><td data-align=\"left\">Forex and metals</td><td data-align=\"left\">Raw Pro+</td><td data-align=\"center\">$0.55/lot</td></tr></tbody></table>\n</div>\n</figure>\n<p><strong>These rates were checked against the IC Markets rebate page on 16 October 2026 and apply to accounts opened in USD.</strong> Rates can change, so check again before opening an account.</p>\n<p>Read the table with four limits in mind:</p>\n<ul><li><strong>Standard:</strong> The $4/lot figure covers gold, silver, and forex majors. The page does not publish a rate for minor or exotic pairs on Standard.</li><li><strong>Raw Spread, Raw Pro, and Raw Pro+:</strong> The page groups forex and metals together, but gives each account type its own rate.</li><li><strong>Raw Pro and Raw Pro+:</strong> These accounts may not be offered to every trader. Check what your Client Portal offers before budgeting for a rebate.</li><li><strong>Accounts outside the table:</strong> Ask support for the rate on your exact account and instrument before trading.</li></ul>\n<p>Raw Spread resembles an ECN-style account in its pricing structure. The <a href=\"/en/ic-markets-account-types\">IC Markets account types</a> guide explains the account options and opening conditions.</p>\n<blockquote><p data-align=\"center\"><strong>Rebate amount = Closed lots × Rebate per lot</strong></p>\n</blockquote>\n<p>On ten closed lots of EURUSD, that is $40 for Standard or $20 for Raw Spread. Neither number tells you the full trading cost.</p>\n<h3 id=\"rebates_on_non-usd_accounts_ctrader_and_tradingview\">Rebates On Non-USD Accounts, cTrader, And TradingView</h3>\n<p><strong>Rebates on other account currencies and platforms</strong> need their own units; the USD table cannot simply be converted at a chosen exchange rate.</p>\n<ul><li><strong>Non-USD accounts:</strong> Payments use the account currency. The Raw Spread page lists AUD 2.0, EUR 1.6, GBP 1.3, JPY 170, SGD 2.5, CHF 1.9, NZD 2.5, CAD 2.0, and HKD 15 per lot.</li><li><strong>cTrader and TradingView:</strong> The page states $5 per $1 million in notional volume. It does not establish whether that volume is counted one way or both ways, so do not assume a dollar-per-lot equivalent.</li><li><strong>Indices and futures:</strong> Index rates are per contract: US500 $0.1, USTEC $0.4, and US30 $0.3. WTI, BRENT, and GC are listed at $0.5/lot.</li></ul>\n<p>Check current terms, rates, and the payout schedule on the <a href=\"/en/broker/icmarkets\">IC Markets rebate page</a>. BackComTrader is an independent introducing broker of IC Markets; rebates come from commission the broker pays the partner. Read the <a href=\"/en/risk-disclaimer\">risk disclaimer</a> before signing up.</p>\n<h2 id=\"ic_markets_trading_costs_after_rebates_10_lots_of_eurusd_and_gold\">IC Markets Trading Costs After Rebates: 10 Lots Of EURUSD And Gold</h2>\n<figure><img width=\"1024\" height=\"576\" src=\"/assets/img/posts/uploads/2026/10/ic-markets-trading-costs-after-rebates-1024x576.webp\" alt=\"IC Markets trading costs after rebates on 10 lots of EURUSD with assumed spreads: Standard 0.9 pip nets $50, Raw Spread 0.1 pip nets $60\" loading=\"lazy\" decoding=\"async\"><figcaption>IC Markets Trading Costs After Rebates: 10 Lots Of EURUSD And Gold</figcaption></figure>\n<p><strong>IC Markets trading costs after rebates</strong> equal spread cost plus commission, less the rebate. That total is more useful than the rebate rate when comparing accounts.</p>\n<p>IC Markets lists <strong>$7 per lot round turn</strong> ($3.50 per side) in commission for forex and gold on Raw Spread MT4/MT5. Standard has no separate commission, but its spread has a markup. After a $2 rebate, Raw Spread’s net commission component is <strong>$5/lot</strong>. Standard’s $4 rebate offsets part of its spread cost. See the broker’s <a href=\"https://cdn.icmarkets.com/uploads/Forex+Product+Specification+Sheet.pdf\" target=\"_blank\" rel=\"noopener noreferrer\">forex specification sheet</a> and <a href=\"https://cdn.icmarkets.com/uploads/Commodity+Specification+Sheet.pdf\" target=\"_blank\" rel=\"noopener noreferrer\">commodity specification sheet</a>.</p>\n<blockquote><p data-align=\"center\"><strong>Net cost = (Spread cost per lot + Round-turn commission per lot − Rebate per lot) × Lots</strong></p>\n</blockquote>\n<p>The examples assume a USD account on MT4/MT5 and ten round-turn lots. One EURUSD lot is 100,000 currency units and is worth about $10 per pip; one gold lot is 100 ounces. <strong>Assumed spreads:</strong> EURUSD Standard 0.9 pip and Raw Spread 0.1 pip; gold Standard $0.25/oz and Raw Spread $0.10/oz. Both examples exclude swaps, slippage, and deposit or withdrawal fees.</p>\n<p><strong>EURUSD, 10 lots:</strong></p>\n<figure><div data-block=\"table\"><table><thead><tr><th data-align=\"left\">Cost item (USD)</th><th data-align=\"center\">Standard (0.9 pip)</th><th data-align=\"center\">Raw Spread (0.1 pip)</th></tr></thead><tbody><tr><td data-align=\"left\">Spread cost</td><td data-align=\"center\">90.00</td><td data-align=\"center\">10.00</td></tr><tr><td data-align=\"left\">Commission</td><td data-align=\"center\">0</td><td data-align=\"center\">70.00</td></tr><tr><td data-align=\"left\">Before rebate</td><td data-align=\"center\">90.00</td><td data-align=\"center\">80.00</td></tr><tr><td data-align=\"left\">Rebate</td><td data-align=\"center\">40.00</td><td data-align=\"center\">20.00</td></tr><tr><td data-align=\"left\">After rebate</td><td data-align=\"center\">50.00 (5.00/lot)</td><td data-align=\"center\">60.00 (6.00/lot)</td></tr></tbody></table>\n</div>\n</figure>\n<p><strong>Gold XAUUSD, 10 lots:</strong></p>\n<figure><div data-block=\"table\"><table><thead><tr><th data-align=\"left\">Cost item (USD)</th><th data-align=\"center\">Standard ($0.25/oz)</th><th data-align=\"center\">Raw Spread ($0.10/oz)</th></tr></thead><tbody><tr><td data-align=\"left\">Spread cost</td><td data-align=\"center\">250.00</td><td data-align=\"center\">100.00</td></tr><tr><td data-align=\"left\">Commission</td><td data-align=\"center\">0</td><td data-align=\"center\">70.00</td></tr><tr><td data-align=\"left\">Before rebate</td><td data-align=\"center\">250.00</td><td data-align=\"center\">170.00</td></tr><tr><td data-align=\"left\">Rebate</td><td data-align=\"center\">40.00</td><td data-align=\"center\">20.00</td></tr><tr><td data-align=\"left\">After rebate</td><td data-align=\"center\">210.00 (21.00/lot)</td><td data-align=\"center\">150.00 (15.00/lot)</td></tr></tbody></table>\n</div>\n</figure>\n<p><strong>Both tables use hypothetical spreads, not spreads published by IC Markets.</strong> Real spreads float, so neither outcome applies to every trade.</p>\n<p>Under these assumptions, Standard costs $1/lot less on EURUSD, while Raw Spread costs $6/lot less on gold. The gold assumptions also appear in the <a href=\"/en/vantage-vs-ic-markets-gold-costs\">Vantage versus IC Markets gold cost comparison</a>.</p>\n<blockquote><p>A higher rebate need not produce a lower bill. Standard returns $4/lot but includes a spread markup; Raw Spread returns $2/lot and charges $7/lot round-turn commission. Compare the net amounts.</p>\n</blockquote>\n<p>Raw Pro, Raw Pro+, and cTrader are left out of the cost tables; check their commissions on the broker’s specification sheets before running the same calculation.</p>\n<h3 id=\"break-even_spread_difference_between_standard_and_raw_spread\">Break-Even Spread Difference Between Standard And Raw Spread</h3>\n<p><strong>The break-even spread difference</strong> makes both accounts cost the same after rebates. Per lot, the fixed components differ by <strong>$9</strong>: Raw Spread has $7 commission minus a $2 rebate, while Standard has no commission minus a $4 rebate.</p>\n<ul><li><strong>EURUSD:</strong> Standard costs less when its spread exceeds the Raw spread by less than <strong>0.9 pip</strong>. Divide $9 by the assumed $10-per-pip value.</li><li><strong>Gold:</strong> At 100 ounces per lot, the threshold is <strong>$0.09/oz</strong>. Above that spread difference, Raw Spread costs less under the same assumptions.</li><li><strong>Sensitivity check:</strong> Raise the assumed Standard EURUSD spread to 1.0 pip and both accounts cost $60 for ten lots. Set Standard gold to $0.20/oz and it costs $160, against Raw Spread’s $150.</li></ul>\n<p>BackComTrader does not rank either account as inherently cheaper: the spread difference can land on either side of the threshold. Measure spreads on MT5 and put your observations into the formula.</p>\n<h2 id=\"how_to_get_rebates_with_ic_markets_ib_code_95095\">How To Get Rebates With IC Markets IB Code 95095</h2>\n<p><strong>IC Markets IB code 95095</strong> identifies the partner when you register. Confirm the account is linked before relying on closed trading volume to earn a rebate.</p>\n<p>The rebate page describes automatic crediting, no minimum trading volume, and support for MT4, MT5, cTrader, and TradingView. Its four-step process is:</p>\n<ol><li><strong>Register through the rebate page or enter code 95095:</strong> The page recommends entering the code during registration. If using a browser link, an incognito tab can prevent an earlier browsing session from overriding the partner attribution.</li><li><strong>Complete KYC:</strong> Prepare a national ID, driving licence, or passport accepted by the broker. The details must match your account record.</li><li><strong>Fund and trade normally:</strong> Once the broker confirms the IB link, there is no separate action for each order.</li><li><strong>Receive payments in the BackComTrader wallet:</strong> Rebates follow the schedule on the rebate page. Check the current terms before trading.</li></ol>\n<p><strong>Entity eligibility may differ.</strong> Check the legal entity named in your agreement or Client Portal, then ask support whether that account qualifies.</p>\n<p>An account without a recorded partner code does not earn these rebates automatically. For the verification steps, see <a href=\"/en/how-to-open-an-ic-markets-account\">how to open an IC Markets account</a>.</p>\n<h2 id=\"ic_markets_ib_transfer_for_existing_accounts_3_email_steps\">IC Markets IB Transfer For Existing Accounts: 3 Email Steps</h2>\n<p><strong>An IC Markets IB transfer</strong> attaches an existing account profile to a new introducing broker. IC’s Partners APAC team reviews each email request case by case. The change takes effect only when IC confirms it.</p>\n<p><strong>Email from your registered address → Inform support → IC reviews and confirms → Only orders closed after confirmation qualify</strong></p>\n<p>The three steps are:</p>\n<ol><li><strong>Email from your IC Markets registered address:</strong> Send to partners.apac@ic.com with the subject “Request to link IB 95095”. In the body, write: “I would like to link my account profile to IB 95095 and unlink it from my current IB (if any).” A request from a different email address will be rejected.</li><li><strong>Inform support:</strong> Share the address you used via the <a href=\"/en/contact-us\">contact page</a> so the team can match the record. Keep your request and the broker’s reply.</li><li><strong>Wait for IC’s confirmation:</strong> Orders closed from the confirmation time onward qualify. Earlier closed orders are not credited retroactively.</li></ol>\n<p>Three points to know before you send the request:</p>\n<ul><li><strong>IC reviews each case:</strong> IC’s partner help centre says clients cannot change the referrer on their own account, so the email is a request and IC makes the final decision.</li><li><strong>If IC declines:</strong> IC’s published route is to open a new profile with a different email address and register with referral code 95095.</li><li><strong>Never share your password:</strong> BackComTrader never asks for your IC password or login codes.</li></ul>\n<p>IC may ask for extra confirmation if another IB already holds the account link. Timing and eligibility are the broker’s decision, so wait for its written reply before expecting a rebate.</p>\n<h2 id=\"ic_markets_is_becoming_ic_does_the_name_change_affect_rebates\">IC Markets Is Becoming IC: Does The Name Change Affect Rebates?</h2>\n<figure><img width=\"1024\" height=\"576\" src=\"/assets/img/posts/uploads/2026/10/ic-markets-becomes-ic-rebates-1024x576.webp\" alt=\"IC Markets is becoming IC, but the IB link stays and code 95095 is still published; check the link in the Client Portal\" loading=\"lazy\" decoding=\"async\"><figcaption>IC Markets Is Becoming IC: Does The Name Change Affect Rebates?</figcaption></figure>\n<p><strong>The IC name change</strong> does not, by itself, remove an account’s IB link. The rebate page still shows code 95095. What matters is the link recorded against your account in the Client Portal.</p>\n<p>The documents and registers show:</p>\n<ul><li><strong>Brand and website:</strong> Product specification sheets use IC and www.ic.com, while legal documents use contact@ic.com.</li><li><strong>Global entity:</strong> IC Markets Global is the trading name of Raw Trading Ltd, licensed by the Seychelles FSA under <strong>SD018</strong>. The FSA register still lists “IC Markets Global and IC MARKETS (SC)” as trading names.</li><li><strong>EU entity:</strong> The CySEC register lists IC Markets (EU) Ltd with licence <strong>362/18</strong>, and includes www.ic.com/eu among its approved domains.</li><li><strong>Partner code:</strong> The rebate page still publishes <strong>95095</strong>. IB transfer requests go to partners.apac@ic.com, the Partners APAC address IC lists on its contact page.</li></ul>\n<p>You can check the <a href=\"https://fsaseychelles.sc/search-business/raw-trading-ltd\" target=\"_blank\" rel=\"noopener noreferrer\">Seychelles FSA register for Raw Trading Ltd</a> and the <a href=\"https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/80418/\" target=\"_blank\" rel=\"noopener noreferrer\">CySEC register for IC Markets (EU) Ltd</a>.</p>\n<p>There is no need to open another account or request a fresh IB transfer solely because you see the IC name. If closed volume is missing, ask support to check your link and review the entity details in the <a href=\"/en/ic-markets-review-regulation-fees\">IC Markets review</a>.</p>\n<h2 id=\"frequently_asked_questions_faq_about_ic_markets_rebates\">Frequently Asked Questions (FAQ) About IC Markets Rebates</h2>\n<div data-block=\"faq\"><details open><summary><h3 id=\"do_ic_markets_rebates_widen_the_spread\">Do IC Markets Rebates Widen The Spread?</h3>\n</summary><div data-role=\"answer\"><p>Rebates come out of what IC pays its partner, not from an extra charge on the trader. Based on IC’s published figures, the partner payment ($2/lot on Raw Spread, 0.4 pip on Standard) is already built into Raw Spread’s $7/lot round-turn commission and Standard’s 0.8-pip markup; BackComTrader charges traders nothing. If you want to check your own account, record the spread at comparable trading times before and after the IB link is applied. Floating prices mean one isolated quote is not a fair comparison.</p>\n</div>\n</details>\n<details><summary><h3 id=\"should_i_pick_standard_just_for_its_4_rebate\">Should I Pick Standard Just For Its $4 Rebate?</h3>\n</summary><div data-role=\"answer\"><p>No. The $4/lot return is only one component of the bill. In these examples the fixed components differ by $9/lot, while Standard’s spread may be wider. The break-even difference is 0.9 pip on EURUSD and $0.09/oz on gold. Compare actual spreads and commission after rebates on the instrument you trade; the account with the bigger rebate can still cost more.</p>\n</div>\n</details>\n<details><summary><h3 id=\"do_standard_accounts_earn_rebates_on_minor_and_exotic_forex_pairs\">Do Standard Accounts Earn Rebates On Minor And Exotic Forex Pairs?</h3>\n</summary><div data-role=\"answer\"><p>The page checked on <strong>16 October 2026</strong> does not publish a Standard rate for those groups. Its $4/lot Standard line names gold, silver, and major pairs such as EURUSD, GBPUSD, and AUDUSD. An omitted line is not proof that a pair never qualifies. Ask support about the exact symbol and account before putting a rebate into your cost estimate.</p>\n</div>\n</details>\n<details><summary><h3 id=\"are_eu_or_australian_ic_markets_accounts_eligible_for_rebates\">Are EU Or Australian IC Markets Accounts Eligible For Rebates?</h3>\n</summary><div data-role=\"answer\"><p>There is no universal answer; terms may depend on the contracting entity. The documents identify Raw Trading Ltd under Seychelles FSA licence <strong>SD018</strong> and IC Markets (EU) Ltd under CySEC licence <strong>362/18</strong>. Check your agreement or Client Portal for the entity name, then get an eligibility answer from support for that account. Do not assume a rate on the global rebate page applies to every entity.</p>\n</div>\n</details>\n<details><summary><h3 id=\"how_long_does_an_ic_markets_ib_transfer_take_and_must_i_close_trades\">How Long Does An IC Markets IB Transfer Take, And Must I Close Trades?</h3>\n</summary><div data-role=\"answer\"><p>IC’s Partners APAC team (partners.apac@ic.com) reviews each case by email, so timing and conditions depend on IC’s reply. Send the request from your registered email address. The new link counts only once IC confirms it; orders closed earlier are not rebated. Save the confirmation and check that subsequent closed volume appears under the correct partner.</p>\n</div>\n</details>\n</div>\n<h2 id=\"conclusion_judge_ic_markets_rebates_by_net_trading_cost\">Conclusion: Judge IC Markets Rebates By Net Trading Cost</h2>\n<p><strong>IC Markets rebates</strong> reduce costs on eligible closed lots, but the useful comparison starts with the correct rate, your full spread and commission, and a confirmed IB link. For the examples here, the spread-difference threshold is 0.9 pip on EURUSD or $0.09/oz on gold. Measure your own spreads before choosing an account.</p>\n<p>New applicants can enter <strong>95095</strong>; existing traders can request an IB transfer by email. Check eligibility and the current payout schedule on the <a href=\"/en/broker/icmarkets\">IC Markets rebate page</a>. The rebate comes from partner commission, as explained in the <a href=\"/en/risk-disclaimer\">risk disclaimer</a>.</p>\n<blockquote><p><strong>Disclaimer:</strong> BackComTrader compiled this article from the rebate page and official documents checked on 16 October 2026. It is for information only, not investment advice or an account recommendation. Leveraged forex and gold CFD trading can cause a complete loss of capital. The examples use hypothetical spreads; rebates and eligibility rules can change.</p>\n</blockquote>\n<aside data-block=\"top-brokers\" aria-label=\"Top Trusted Forex Brokers 2026\"><p data-role=\"badge\">★ Recommended</p>\n<p data-role=\"title\">Top Trusted Forex Brokers 2026</p>\n<ul><li><a href=\"https://go.backcom.io/exness\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/01/exness.webp\" alt=\"Exness\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Exness</strong><span data-role=\"rating\">4.9</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://go.backcom.io/xm\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/12/xm.webp\" alt=\"XM\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>XM</strong><span data-role=\"rating\">4.8</span><span data-role=\"label\">90% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://go.backcom.io/hfm\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/05/hfm.webp\" alt=\"HFM\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>HFM</strong><span data-role=\"rating\">4.7</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://go.backcom.io/vantage\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/03/idQAXq_VIl_logos.webp\" alt=\"Vantage\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Vantage</strong><span data-role=\"rating\">4.6</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://ic.com/?camp=95095\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/08/ICMarkets.webp\" alt=\"IC Markets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>IC Markets</strong><span data-role=\"rating\">4.6</span><span data-role=\"label\">$4 / lot Rebate</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://vtm.pro/la5-com/vi/0kpZyuRX\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/04/vtmarkets.webp\" alt=\"VTMarkets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>VTMarkets</strong><span data-role=\"rating\">4.5</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://go.backcom.io/ecmarkets\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/04/ec-markets.webp\" alt=\"ECMarkets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>ECMarkets</strong><span data-role=\"rating\">4.4</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://ultgo.com/la-com/ENGLISH/BX0KiiF3\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/12/ultima.webp\" alt=\"Ultima\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Ultima</strong><span data-role=\"rating\">4.4</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li></ul>\n</aside>",
+ "faq": [
+  {
+   "q": "Do IC Markets Rebates Widen The Spread?",
+   "a": "Rebates come out of what IC pays its partner, not from an extra charge on the trader. Based on IC's published figures, the partner payment ($2/lot on Raw Spread, 0.4 pip on Standard) is already built into Raw Spread's $7/lot round-turn commission and Standard's 0.8-pip markup; BackComTrader charges traders nothing. If you want to check your own account, record the spread at comparable trading times before and after the IB link is applied. Floating prices mean one isolated quote is not a fair comparison."
+  },
+  {
+   "q": "Should I Pick Standard Just For Its $4 Rebate?",
+   "a": "No. The $4/lot return is only one component of the bill. In these examples the fixed components differ by $9/lot, while Standard's spread may be wider. The break-even difference is 0.9 pip on EURUSD and $0.09/oz on gold. Compare actual spreads and commission after rebates on the instrument you trade; the account with the bigger rebate can still cost more."
+  },
+  {
+   "q": "Do Standard Accounts Earn Rebates On Minor And Exotic Forex Pairs?",
+   "a": "The page checked on 16 October 2026 does not publish a Standard rate for those groups. Its $4/lot Standard line names gold, silver, and major pairs such as EURUSD, GBPUSD, and AUDUSD. An omitted line is not proof that a pair never qualifies. Ask support about the exact symbol and account before putting a rebate into your cost estimate."
+  },
+  {
+   "q": "Are EU Or Australian IC Markets Accounts Eligible For Rebates?",
+   "a": "There is no universal answer; terms may depend on the contracting entity. The documents identify Raw Trading Ltd under Seychelles FSA licence SD018 and IC Markets (EU) Ltd under CySEC licence 362/18. Check your agreement or Client Portal for the entity name, then get an eligibility answer from support for that account. Do not assume a rate on the global rebate page applies to every entity."
+  },
+  {
+   "q": "How Long Does An IC Markets IB Transfer Take, And Must I Close Trades?",
+   "a": "IC's Partners APAC team (partners.apac@ic.com) reviews each case by email, so timing and conditions depend on IC's reply. Send the request from your registered email address. The new link counts only once IC confirms it; orders closed earlier are not rebated. Save the confirmation and check that subsequent closed volume appears under the correct partner."
+  }
+ ],
+ "related": [
+  "ultima-markets-rebates-markup-links",
+  "vantage-rebate-rates-calculation-payout-time",
+  "how-to-transfer-vantage-ib-partner-for-rebates"
+ ],
+ "alternates": {
+  "vi": "/vi/hoan-phi-ic-markets-muc-hoan-moi-lot",
+  "en": "/en/ic-markets-rebates-per-lot"
+ },
+ "blocks": [
+  "faq",
+  "table",
+  "top-brokers"
+ ],
+ "source": "https://backcom.io/en/ic-markets-rebates-per-lot",
+ "listReadingMinutes": 11,
+ "images": [
+  "/assets/img/posts/uploads/2026/10/ic-markets-rebate-rates-account-type-1024x576.webp",
+  "/assets/img/posts/uploads/2026/10/ic-markets-trading-costs-after-rebates-1024x576.webp",
+  "/assets/img/posts/uploads/2026/10/ic-markets-becomes-ic-rebates-1024x576.webp",
+  "/assets/img/posts/uploads/2026/01/exness.webp",
+  "/assets/img/posts/uploads/2025/12/xm.webp",
+  "/assets/img/posts/uploads/2025/05/hfm.webp",
+  "/assets/img/posts/uploads/2026/03/idQAXq_VIl_logos.webp",
+  "/assets/img/posts/uploads/2026/08/ICMarkets.webp",
+  "/assets/img/posts/uploads/2026/04/vtmarkets.webp",
+  "/assets/img/posts/uploads/2026/04/ec-markets.webp",
+  "/assets/img/posts/uploads/2025/12/ultima.webp"
+ ],
+ "rating": {
+  "score": 0,
+  "count": 0
+ }
+}

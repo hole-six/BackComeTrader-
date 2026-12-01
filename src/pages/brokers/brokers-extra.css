@@ -1,0 +1,22 @@
+/* T2 hand fixes */
+
+/* QA-1: a verbatim source component file carries `html,body,body[class]{background-color:#090900!important}`; backcom.io
+   does not apply it on broker/exchange pages (html transparent, body = --color-page in both themes), so neutralise it. */
+html[data-theme]{background-color:transparent!important}
+html[data-theme] body[class]{background-color:var(--color-page)!important}
+
+/* ratings (docs/DECISIONS.md: no self-scored ratings): factual replacements for the old score slots */
+/* hub name pill (broker type / operating since): same pill as the old score badge */
+.bkh-fact{border:1px solid var(--color-hairline);background:var(--color-surface-2);color:var(--color-ink-2);border-radius:999px;align-items:center;padding:1px 8px;font-size:12px;font-weight:600;line-height:1.5;white-space:nowrap;display:inline-flex}
+/* detail hero chip: headline rebate / licence count in the old "★ 4.8 /5" link */
+.bk-fact-chip svg{color:var(--color-accent);flex:none}
+/* hero fact grid: one caption line where the score bar was */
+.bk-facts .bk-fact-sub{display:block;margin-top:calc(var(--spacing) * 1);font-size:var(--text-micro);line-height:1.35;color:var(--color-ink-4);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* overview trust card: names line where the star row was */
+.bk-trust .bk-trust-sub{font-size:var(--text-small);line-height:1.4;color:var(--color-ink-3);font-weight:600}
+.bk-trust .x1hxnil9{text-align:right;min-width:0;overflow-wrap:anywhere}
+/* compare table: licence names before the count (old star row slot) */
+.bk-lic-names{display:inline-block;max-width:150px;vertical-align:middle;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12.5px;color:var(--color-ink-4)}
+.bk-trust .x1oo3la3{flex:none}
+/* phones: the count only, like the old score figure (names stay in the title + screen-reader text) */
+@media (max-width: 619.98px){.bk-lic-names{display:none}}

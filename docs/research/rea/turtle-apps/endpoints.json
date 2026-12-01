@@ -1,0 +1,274 @@
+{
+ "generated": "2026-12-01",
+ "area": "turtle-apps",
+ "rule": "Behaviour reference only. BackCom must NEVER call Turtle hosts (*.turtletrading.vn). Use public exchange APIs (CORS-open, see cors) or BackCom-owned data.",
+ "evidence": {
+  "staticVsObserved": "ev_e2cf204e8d4341986e6b09df68e0559eaaaa3717edf540e9d7664e2e2b0533e6",
+  "har": "ev_c06d8b07ae038fc8aaabcbfc75aedd8bc66407c438c15aa8bed77ae65a2a3132",
+  "jsGraph": "ev_042634430e2f14295961227958de48a4054444190c152f0a3ea94e6b236fb893",
+  "chartInspect": "ev_bf707a916c038f58ef4f224381604130f38d50eb9134462ac7cd9c7c92fa3053",
+  "driver": "chart-flow2-driver.json"
+ },
+ "reference_endpoints": [
+  {
+   "id": "tt-catalog-fx",
+   "method": "GET",
+   "url": "https://chart.turtletrading.vn/api/fx/catalog",
+   "response": "[{s,n,i,c,p}] symbol,name,instrument,category,precision",
+   "cors": "ACAO *",
+   "staticObserved": "matched",
+   "use": "forex/metal/index universe",
+   "backcom": "replace with own static catalog JSON"
+  },
+  {
+   "id": "tt-catalog-us",
+   "method": "GET",
+   "url": "https://chart.turtletrading.vn/api/usstock/catalog",
+   "response": "[{s,n,c}]",
+   "cors": "ACAO *",
+   "staticObserved": "matched",
+   "backcom": "own catalog"
+  },
+  {
+   "id": "tt-catalog-fut",
+   "method": "GET",
+   "url": "https://chart.turtletrading.vn/api/fut/catalog",
+   "response": "[{s,n,c}]",
+   "cors": "ACAO *",
+   "staticObserved": "matched",
+   "backcom": "own catalog"
+  },
+  {
+   "id": "tt-catalog-macro",
+   "method": "GET",
+   "url": "https://chart.turtletrading.vn/api/macro/catalog",
+   "response": "[{s,n,kind,unit}]",
+   "cors": "ACAO *",
+   "staticObserved": "matched",
+   "backcom": "own catalog"
+  },
+  {
+   "id": "tt-stocks-summary",
+   "method": "GET",
+   "url": "https://data.signals.turtletrading.vn/api/stock/stocks-summary.json",
+   "response": "{stocks:[{symbol,name,exchange,last_close}]}",
+   "cors": "ACAO *",
+   "staticObserved": "observed-only (string-built)",
+   "backcom": "not needed"
+  },
+  {
+   "id": "tt-pcb-stocks",
+   "method": "GET",
+   "url": "https://phantichcoban.turtletrading.vn/data/stocks.json",
+   "response": "array or {rows|stocks:[{s,…}]}",
+   "cors": "ACAO *",
+   "staticObserved": "observed-only",
+   "backcom": "not needed"
+  },
+  {
+   "id": "tt-spot-catalog",
+   "method": "GET",
+   "url": "https://data.signals.turtletrading.vn/api/stock/spot-catalog.json",
+   "response": "[{s,n}]",
+   "cors": "ACAO *",
+   "staticObserved": "observed-only",
+   "backcom": "derive from Binance exchangeInfo"
+  },
+  {
+   "id": "tt-klines-static",
+   "method": "GET",
+   "url": "https://data.signals.turtletrading.vn/api/klines/{src}/{KEY}/{base}-recent.json",
+   "request": "src hl|bn, base ∈ 1m 5m 15m 1h 4h 1d",
+   "response": "{sym,src,interval,bars:[[ms,o,h,l,c,v]]}; 404 when not covered (observed for hl/XAUUSD)",
+   "cors": "ACAO *, Cache-Control max-age=5",
+   "staticObserved": "observed-only (string-built)",
+   "backcom": "use exchange klines directly"
+  },
+  {
+   "id": "tt-fxbars",
+   "method": "GET",
+   "url": "https://data.signals.turtletrading.vn/api/fxbars/{PAIR}/{base}-recent.json",
+   "response": "{pair,interval,bars:[[ms,o,h,l,c,v]]}; stale if Last-Modified > 10 min",
+   "cors": "ACAO *, max-age=5",
+   "staticObserved": "observed-only",
+   "backcom": "BackCom needs its own forex/gold source (no free CORS-open OANDA equivalent identified) — gap"
+  },
+  {
+   "id": "tt-dayopens",
+   "method": "GET",
+   "url": "https://data.signals.turtletrading.vn/api/klines/bn/dayopens-recent.json",
+   "response": "map pair → day open",
+   "cors": "ACAO *",
+   "staticObserved": "matched",
+   "backcom": "Binance 1d kline limit=1 open"
+  },
+  {
+   "id": "tt-overview",
+   "method": "GET",
+   "url": "https://data.signals.turtletrading.vn/api/overview/crypto-recent.json",
+   "cors": "ACAO *",
+   "staticObserved": "matched",
+   "backcom": "not needed"
+  },
+  {
+   "id": "tt-bundle",
+   "method": "GET",
+   "url": "https://data.signals.turtletrading.vn/api/bundle.json?h=<hash>",
+   "use": "MTF signals bundle",
+   "cors": "ACAO *",
+   "staticObserved": "observed-only",
+   "backcom": "compute MTF locally"
+  },
+  {
+   "id": "tt-mtf",
+   "method": "GET",
+   "url": "https://data.signals.turtletrading.vn/mtf/{key}?h=<hash>",
+   "use": "MTF panel",
+   "cors": "ACAO *",
+   "staticObserved": "observed-only",
+   "backcom": "compute locally"
+  },
+  {
+   "id": "tt-econ",
+   "method": "GET",
+   "url": "https://news.turtletrading.vn/api/calendar?kind=macro",
+   "use": "macro events band (TTL 5 min)",
+   "staticObserved": "static only",
+   "backcom": "optional; own calendar"
+  },
+  {
+   "id": "tt-strat-overlay",
+   "method": "POST?",
+   "url": "https://chart.turtletrading.vn/api/strat-overlay",
+   "staticObserved": "not-observed-in-capture",
+   "backcom": "out of scope"
+  },
+  {
+   "id": "tt-fxquotes",
+   "method": "GET",
+   "url": "https://data.signals.turtletrading.vn/api/fxbars/fxquotes-recent.json",
+   "staticObserved": "not-observed-in-capture",
+   "backcom": "out of scope"
+  },
+  {
+   "id": "tt-ws-crypto",
+   "method": "WS",
+   "url": "wss://data.signals.turtletrading.vn/ws/crypto",
+   "request": "{\"sub\":[coins…],\"b\":1}",
+   "response": "{\"t\":[[sym,mid],…]} batched (~6.7/s)",
+   "staticObserved": "observed-only",
+   "backcom": "use Hyperliquid/Binance public WS directly"
+  },
+  {
+   "id": "tt-ws-fx",
+   "method": "WS",
+   "url": "wss://data.signals.turtletrading.vn/ws/fx",
+   "request": "{\"sub\":[\"XAUUSD\"]}",
+   "response": "{\"sym\",\"bid\",\"ask\",\"mid\",\"ts\"}",
+   "staticObserved": "observed-only",
+   "backcom": "gap: needs a BackCom forex tick source"
+  },
+  {
+   "id": "tt-ws-us",
+   "method": "WS",
+   "url": "wss://data.signals.turtletrading.vn/ws/us",
+   "request": "{\"sub\":[tickers]}",
+   "response": "{\"sym\",\"price\",\"mid\",\"ts\"} (ignore if ts older than 20 min)",
+   "staticObserved": "static only",
+   "backcom": "out of scope"
+  },
+  {
+   "id": "tt-hub-sync",
+   "method": "POST",
+   "url": "https://app.turtletrading.vn/api/sync/{push|restore|group}",
+   "use": "cross-device settings sync (hub)",
+   "staticObserved": "static (E1)",
+   "backcom": "out of scope"
+  },
+  {
+   "id": "tt-hub-report",
+   "method": "POST",
+   "url": "https://app.turtletrading.vn/api/report",
+   "use": "bug report form (not submitted in research)",
+   "staticObserved": "static (E1)",
+   "backcom": "out of scope"
+  },
+  {
+   "id": "tt-telemetry",
+   "method": "POST",
+   "url": "https://data.signals.turtletrading.vn/t/e, https://analytics.turtletrading.vn/api/send",
+   "use": "analytics",
+   "backcom": "do not replicate"
+  }
+ ],
+ "public_endpoints_backcom_may_use": [
+  {
+   "id": "hl-info",
+   "method": "POST",
+   "url": "https://api.hyperliquid.xyz/info",
+   "request": [
+    "{\"type\":\"meta\"} → {universe:[{name,…}]} (skip names starting @ or #)",
+    "{\"type\":\"perpDexs\"} → [{name:\"xyz\",assetToStreamingOiCap:[[asset,…]]}]",
+    "{\"type\":\"candleSnapshot\",\"req\":{\"coin\":\"BTC\",\"interval\":\"1h\",\"startTime\":ms,\"endTime\":ms}} → [{t,T,s,i,o,c,h,l,v,n}]"
+   ],
+   "intervals": [
+    "1m",
+    "5m",
+    "15m",
+    "1h",
+    "4h",
+    "1d"
+   ],
+   "cors": "ACAO * (preflight allows content-type)",
+   "staticObserved": "matched",
+   "notes": "coin is case-sensitive; builder assets use lowercase prefix xyz:GOLD"
+  },
+  {
+   "id": "hl-ws",
+   "method": "WS",
+   "url": "wss://api.hyperliquid.xyz/ws",
+   "request": "{\"method\":\"subscribe\",\"subscription\":{\"type\":\"candle\",\"coin\":\"ETH\",\"interval\":\"1h\"}}",
+   "response": "{\"channel\":\"subscriptionResponse\",…} then {\"channel\":\"candle\",\"data\":{t,T,s,i,o,c,h,l,v,n}}",
+   "staticObserved": "observed-only"
+  },
+  {
+   "id": "bn-fapi-exchangeInfo",
+   "method": "GET",
+   "url": "https://fapi.binance.com/fapi/v1/exchangeInfo",
+   "response": "{symbols:[{baseAsset,quoteAsset,contractType,status}]} keep PERPETUAL+USDT+TRADING",
+   "cors": "ACAO *",
+   "staticObserved": "matched"
+  },
+  {
+   "id": "bn-fapi-klines",
+   "method": "GET",
+   "url": "https://fapi.binance.com/fapi/v1/klines?symbol=BTCUSDT&interval=1h&limit=1500",
+   "response": "[[openMs,\"o\",\"h\",\"l\",\"c\",\"v\",closeMs,\"qv\",trades,\"tbb\",\"tbq\",\"0\"]]",
+   "cors": "ACAO *",
+   "staticObserved": "static (string-built)"
+  },
+  {
+   "id": "bn-spot-klines",
+   "method": "GET",
+   "url": "https://api.binance.com/api/v3/klines?symbol=PEPEUSDT&interval=1h&limit=1500",
+   "response": "same row shape",
+   "cors": "ACAO *"
+  },
+  {
+   "id": "bn-ws-futures",
+   "method": "WS",
+   "url": "wss://fstream.binance.com/ws/<pair>@bookTicker",
+   "response": "{e:\"bookTicker\",b,a,…} mid=(b+a)/2"
+  },
+  {
+   "id": "bn-ws-spot",
+   "method": "WS",
+   "url": "wss://stream.binance.com:9443/ws/<pair>@bookTicker",
+   "response": "{u,s,b,B,a,A} (no e field)"
+  }
+ ],
+ "reader": {
+  "endpoints": [],
+  "note": "The reader (blog) is fully static HTML; no fetch/XHR observed during search, pagination, tag, archive, post, theme or EN flows (D3 net: 0 fetch/xhr). Search index is embedded in the page."
+ }
+}

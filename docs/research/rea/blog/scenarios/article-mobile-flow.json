@@ -1,0 +1,163 @@
+{
+ "browser": {
+  "mode": "launch",
+  "executable_path": "C:/Users/AnhDuong/AppData/Local/ms-playwright/chromium-1228/chrome-win64/chrome.exe"
+ },
+ "start_url": {
+  "url": "https://backcom.io/vi/gdp-la-gi-gdp-my-anh-huong-thi-truong"
+ },
+ "environment": {
+  "viewport": {
+   "width": 390,
+   "height": 844,
+   "device_scale_factor": 1
+  },
+  "locale": "vi-VN",
+  "timezone": "Asia/Ho_Chi_Minh",
+  "color_scheme": "dark",
+  "reduced_motion": "reduce",
+  "service_workers": "block"
+ },
+ "actions": [
+  {
+   "step_id": "settle",
+   "action": "wait_for_timeout",
+   "duration_ms": 2500
+  },
+  {
+   "step_id": "open-toc",
+   "action": "press",
+   "locator": {
+    "kind": "css",
+    "selector": "nav button[aria-haspopup=dialog]"
+   },
+   "timeout_ms": 20000,
+   "key": "Enter"
+  },
+  {
+   "step_id": "toc-open",
+   "action": "wait_for",
+   "locator": {
+    "kind": "css",
+    "selector": "dialog[open] #bc-toc-sheet-title"
+   },
+   "state": "visible",
+   "timeout_ms": 10000
+  },
+  {
+   "step_id": "toc-jump",
+   "action": "press",
+   "locator": {
+    "kind": "css",
+    "selector": "dialog[open] > ol > li:nth-child(3) > a"
+   },
+   "timeout_ms": 10000,
+   "key": "Enter"
+  },
+  {
+   "step_id": "toc-closed",
+   "action": "wait_for",
+   "locator": {
+    "kind": "css",
+    "selector": "#bc-toc-sheet-title"
+   },
+   "state": "hidden",
+   "timeout_ms": 10000
+  },
+  {
+   "step_id": "faq-2",
+   "action": "press",
+   "locator": {
+    "kind": "css",
+    "selector": ".bcbf > details.bcbf-i:nth-of-type(2) > summary"
+   },
+   "timeout_ms": 10000,
+   "key": "Enter"
+  },
+  {
+   "step_id": "faq-check",
+   "action": "wait_for",
+   "locator": {
+    "kind": "css",
+    "selector": ".bcbf > details.bcbf-i:nth-of-type(2)[open]"
+   },
+   "state": "attached",
+   "timeout_ms": 5000
+  },
+  {
+   "step_id": "faq-first-closed",
+   "action": "wait_for",
+   "locator": {
+    "kind": "css",
+    "selector": ".bcbf > details.bcbf-i:nth-of-type(1):not([open])"
+   },
+   "state": "attached",
+   "timeout_ms": 5000
+  },
+  {
+   "step_id": "zoom-open",
+   "action": "click",
+   "locator": {
+    "kind": "css",
+    "selector": ".bct-article > figure:first-of-type img"
+   },
+   "timeout_ms": 10000
+  },
+  {
+   "step_id": "zoom-visible",
+   "action": "wait_for",
+   "locator": {
+    "kind": "css",
+    "selector": "dialog[open] > [data-bc-zoom-bg]"
+   },
+   "state": "visible",
+   "timeout_ms": 10000
+  },
+  {
+   "step_id": "zoom-close",
+   "action": "press",
+   "locator": {
+    "kind": "css",
+    "selector": "dialog[open]"
+   },
+   "key": "Escape",
+   "timeout_ms": 10000
+  },
+  {
+   "step_id": "copy-link",
+   "action": "press",
+   "locator": {
+    "kind": "css",
+    "selector": "#bc-feedback [role=group] button"
+   },
+   "timeout_ms": 10000,
+   "key": "Enter"
+  },
+  {
+   "step_id": "end",
+   "action": "wait_for_timeout",
+   "duration_ms": 1500
+  }
+ ],
+ "capture": {
+  "after_each_step": [
+   "url",
+   "history"
+  ],
+  "at_end": [
+   "url",
+   "storage"
+  ],
+  "events": [
+   "network",
+   "console",
+   "page-errors"
+  ],
+  "network": {
+   "request_body": true,
+   "response_body": false,
+   "header_values": false
+  }
+ },
+ "command_timeout_ms": 180000
+}

@@ -1,0 +1,74 @@
+// Functional checks of shared chrome on the local build (port 4300). usage: node T0-test.cjs
+const { chromium } = require('playwright'); const path = require('path');
+const B = 'http://localhost:4300'; const OUT = path.join(__dirname, '../docs/research/T0-foundation/shots');
+let fails = 0;
+const ok = (c, m) => { if (!c) fails++; console.log((c ? 'PASS ' : 'FAIL ') + m); };
+const seed = (extra) => () => {
+  localStorage.setItem('bc_disc_v1', String(Date.now()));
+  localStorage.setItem('bc_consent_v1', JSON.stringify({ rev: 2, ts: Date.now(), analytics: true, marketing: false }));
+};
+(async () => {
+  const b = await chromium.launch(); const errs = [];
+  const watch = (p) => { p.on('pageerror', (e) => errs.push(e.message)); p.on('console', (m) => m.type() === 'error' && errs.push(m.text())); };
+  // fresh visit: disclaimer -> cookie bar
+  let ctx = await b.newContext({ viewport: { width: 1440, height: 900 } }); let p = await ctx.newPage(); watch(p);
+  await p.goto(B + '/styleguide'); await p.waitForTimeout(600);
+  ok(await p.isVisible('#bcdc'), 'disclaimer visible on fresh visit');
+  ok(!(await p.$('.bc-ck-bar')), 'cookie bar waits for disclaimer');
+  await p.screenshot({ path: `${OUT}/loc-vi-d-fresh.png` });
+  await p.click('#bcdc-ok'); await p.waitForTimeout(400);
+  ok(!(await p.isVisible('#bcdc')), 'disclaimer closes');
+  ok(!!(await p.$('.bc-ck-bar')), 'cookie bar shows after disclaimer');
+  ok(await p.isVisible('#bc-rb'), 'risk bar visible');
+  await p.click('.bc-ck-bar [data-ck=custom]'); await p.waitForTimeout(300); ok(await p.isVisible('.bc-ck-panel'), 'cookie panel opens');
+  await p.keyboard.press('Escape'); ok(!(await p.$('.bc-ck-panel')), 'cookie panel Esc closes');
+  await p.click('.bc-ck-bar [data-ck=reject]');
+  const c = await p.evaluate(() => JSON.parse(localStorage.getItem('bc_consent_v1')));
+  ok(c && c.rev === 2 && c.analytics === false, 'reject stores consent');
+  await p.click('footer [data-cookie-settings]'); ok(await p.isVisible('.bc-ck-panel'), 'footer Cookie Settings opens panel');
+  await p.check('#bc-ck-mk', { force: true }); await p.click('[data-ck=save]');
+  ok((await p.evaluate(() => JSON.parse(localStorage.getItem('bc_consent_v1')).marketing)) === true, 'save choices');
+  await p.click('#bc-rb-x'); await p.waitForTimeout(400); ok(!(await p.isVisible('#bc-rb')), 'risk bar closes');
+  await p.click('#ldtbClose'); ok(!(await p.isVisible('#ldtb')), 'promo bar closes');
+  await p.click('.bc-hd-theme [data-bc-theme-toggle]'); ok((await p.getAttribute('html', 'data-theme')) === 'light', 'theme -> light');
+  await p.reload(); ok((await p.getAttribute('html', 'data-theme')) === 'light', 'theme persists after reload');
+  await p.click('.bc-hd-theme [data-bc-theme-toggle]');
+  await p.hover('header .bc-nav-list > li:nth-child(2) summary'); await p.waitForTimeout(300);
+  ok(await p.isVisible('header .bc-nav-list > li:nth-child(2) .bc-mega'), 'mega opens on hover');
+  await p.hover('header .bc-nav [data-sub=crypto]'); await p.waitForTimeout(300);
+  ok(await p.isVisible('.bc-sub-crypto'), 'crypto sub panel on hover');
+  await p.mouse.move(700, 850); await p.waitForTimeout(400);
+  ok(!(await p.isVisible('header .bc-nav-list > li:nth-child(2) .bc-mega')), 'mega closes on leave');
+  await p.click('header .bc-nav-list > li:nth-child(4) summary'); await p.keyboard.press('Escape');
+  ok(!(await p.isVisible('header .bc-nav-list > li:nth-child(4) .bc-mega')), 'Esc closes mega');
+  ok((await p.$$eval('header .bc-nav a[href="/vi/tools/chart"], header .bc-nav a[href="/vi/library"]', (a) => a.length)) === 2, 'chart + library in Tools menu');
+  await p.mouse.move(700, 850); await p.waitForTimeout(300);
+  await p.click('.bc-lang-sum'); const en = await p.getAttribute('.bc-lang-opt[lang=en]', 'href'); ok(en === '/en/styleguide', 'lang switch uses alternates (' + en + ')');
+  await p.click('.bc-lang-opt[lang=en]'); await p.waitForLoadState(); ok(p.url().endsWith('/en/styleguide'), 'lang switch navigates');
+  await p.evaluate(() => window.scrollTo(0, 3000)); await p.waitForTimeout(500); ok(await p.isVisible('.bc-top.is-on'), 'back-to-top appears');
+  await p.click('.bc-top'); await p.waitForTimeout(1500); ok((await p.evaluate(() => scrollY)) < 50, 'back-to-top scrolls');
+  await p.click('#sg-t2'); ok((await p.isVisible('#sg-p2')) && !(await p.isVisible('#sg-p1')), 'tabs switch');
+  await p.click('[data-bc-modal-open=sg-modal]'); ok(await p.isVisible('[data-bc-modal=sg-modal]'), 'modal opens');
+  await p.keyboard.press('Escape'); ok(!(await p.isVisible('[data-bc-modal=sg-modal]')), 'modal closes');
+  await ctx.close();
+  for (const w of [375, 390]) {
+    ctx = await b.newContext({ viewport: { width: w, height: 812 }, hasTouch: true }); await ctx.addInitScript(seed()); p = await ctx.newPage(); watch(p);
+    await p.goto(B + '/styleguide'); await p.waitForTimeout(500);
+    const ov = await p.evaluate(() => document.documentElement.scrollWidth - innerWidth); ok(ov <= 0, `no horizontal overflow @${w} (${ov})`);
+    await p.click('.bc-burger-btn'); ok(await p.isVisible('.bc-drawer'), `drawer opens @${w}`);
+    await p.click('.bc-dr-list > li:nth-child(4) summary'); ok(await p.isVisible('.bc-dr-list a[href="/vi/tools/chart"]'), 'drawer tools has chart');
+    await p.screenshot({ path: `${OUT}/loc-vi-m-drawer-tools-${w}.png` });
+    await p.click('.bc-burger-btn'); ok(!(await p.isVisible('.bc-drawer')), 'drawer closes');
+    await p.click('.bc-sup-toggle'); ok(await p.isVisible('.bc-sup-btn.is-tg'), 'support toggle opens links');
+    await ctx.close();
+  }
+  ctx = await b.newContext({ viewport: { width: 1440, height: 900 } }); await ctx.addInitScript(seed()); p = await ctx.newPage(); watch(p);
+  await p.goto(B + '/vi/khong-ton-tai-xyz'); await p.waitForTimeout(800);
+  ok((await p.textContent('.bc-nf-h1')).includes('Không Tìm'), '404 vi'); ok((await p.textContent('[data-nf-path]')) === '/vi/khong-ton-tai-xyz', '404 path chip');
+  await p.screenshot({ path: `${OUT}/loc-404-d.png` });
+  await p.goto(B + '/en/does-not-exist-xyz'); await p.waitForTimeout(1500);
+  ok(((await p.textContent('.bc-nf-h1')) || '').includes('Page Not Found'), '404 en swap'); ok((await p.getAttribute('html', 'lang')) === 'en', '404 en lang');
+  await ctx.close();
+  console.log('errors:', errs.length ? errs : 'none', '| fails:', fails);
+  await b.close();
+})();

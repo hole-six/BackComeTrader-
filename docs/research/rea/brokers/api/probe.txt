@@ -1,0 +1,39 @@
+## GET post-rating
+HTTP/1.1 200 OK
+Content-Type: application/json
+X-Content-Type-Options: nosniff
+X-Content-Type-Options: nosniff
+cache-control: no-store
+{"success":true,"data":{"count":4,"sum":20}}
+
+## GET post-rating okx id
+{"success":true,"data":{"count":0,"sum":0}}
+## GET post-rating missing path
+{"success":false,"message":"badPath","data":null} [400]
+## OPTIONS preflight post-rating
+HTTP/1.1 204 No Content
+allow: GET, HEAD, OPTIONS, POST
+## OPTIONS preflight reviews
+HTTP/1.1 204 No Content
+allow: OPTIONS, POST
+## POST reviews invalid empty body (no review created)
+HTTP/1.1 400 Bad Request
+Content-Type: application/json
+X-Content-Type-Options: nosniff
+X-Content-Type-Options: nosniff
+{"success":false,"message":"badBody","data":null}
+
+## GET reviews
+ [405]
+## POST reviews structurally valid but invalid values (empty name, 1-char body; nothing stored)
+{"success":false,"message":"\u0110\u00e1nh gi\u00e1 ch\u01b0a h\u1ee3p l\u1ec7.","errors":{"fillMs":["too_fast"],"authorName":["length_1_40"],"body":["length_10_4000"]},"data":null} [422]
+## POST post-rating invalid stars (nothing stored)
+{"success":false,"message":"badBody","data":null} [400]
+
+## partner link redirects (HEAD, no follow)
+https://go.backcom.io/exness?utm_source=web-vi&utm_medium=broker_hero&utm_campaign=broker-exness
+HTTP/1.1 302 Found
+Location: https://one.toexness.com/a/backcomio
+https://go.backcom.io/okx?utm_source=web-en&utm_medium=hub_table&utm_campaign=broker-okx
+HTTP/1.1 301 Moved Permanently
+Location: https://www.okx.com/join/VIPBACKCOM

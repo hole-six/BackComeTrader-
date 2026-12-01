@@ -1,0 +1,171 @@
+{
+ "slug": "hedging-trong-forex-khoa-lenh",
+ "lang": "vi",
+ "url": "/vi/hedging-trong-forex-khoa-lenh",
+ "title": "Hedging Trong Forex Là Gì? Khóa Lệnh, Chi Phí Thật Và Rủi Ro Cần Biết",
+ "seoTitle": "Hedging Trong Forex Là Gì? Khóa Lệnh Tốn Bao Nhiêu?",
+ "description": "Hedging trong forex là mở lệnh ngược chiều để đóng băng lãi lỗ. Ví dụ chi phí spread, swap hai chiều, tài khoản hedging MT5 và rule prop firm hedging.",
+ "excerpt": "Khóa lệnh giữ lãi lỗ thả nổi đứng yên nhưng không xóa khoản lỗ, trong khi hai lệnh vẫn tốn spread, swap và chiếm…",
+ "category": "chien-luoc",
+ "categoryName": "Chiến Lược Giao Dịch",
+ "categories": [
+  "chien-luoc",
+  "forex"
+ ],
+ "tags": [
+  "Forex"
+ ],
+ "author": "bermouth",
+ "reviewer": "",
+ "published": "2026-10-23",
+ "updated": "2026-10-22",
+ "publishedAt": "2026-10-23T00:00:00+00:00",
+ "updatedAt": "2026-10-22T15:05:17+00:00",
+ "readingMinutes": 13,
+ "cover": "/assets/img/posts/uploads/2026/10/hedging-trong-forex-thumbnail.webp",
+ "coverAlt": "Hedging trong forex là gì: khóa lệnh, chi phí thật và rủi ro cần biết",
+ "coverCard": "/assets/img/posts/uploads/2026/10/hedging-trong-forex-thumbnail-768x432.webp",
+ "summaryLabel": "Tóm tắt",
+ "summary": "Khóa lệnh giữ lãi lỗ thả nổi đứng yên nhưng không xóa khoản lỗ, trong khi hai lệnh vẫn tốn spread, swap và chiếm margin tùy sàn. Bài quy chi phí ra USD bằng ví dụ EURUSD giả định, chỉ cách nhận biết tài khoản hedging trên MT5, lệnh Close By và tổng hợp rule hedge của các quỹ cấp vốn.",
+ "toc": [
+  {
+   "id": "hedging_trong_forex_la_gi_hedge_truc_tiep_va_hedge_bang_cap_tien_tuong_quan",
+   "text": "Hedging Trong Forex Là Gì: Hedge Trực Tiếp Và Hedge Bằng Cặp Tiền Tương Quan",
+   "level": 2
+  },
+  {
+   "id": "lenh_hedge_la_gi_va_khac_lenh_cat_lo_the_nao",
+   "text": "Lệnh Hedge Là Gì Và Khác Lệnh Cắt Lỗ Thế Nào?",
+   "level": 3
+  },
+  {
+   "id": "khoa_lenh_trong_forex_hoat_dong_ra_sao_vi_du_lai_lo_bi_dong_bang",
+   "text": "Khóa Lệnh Trong Forex Hoạt Động Ra Sao: Ví Dụ Lãi Lỗ Bị Đóng Băng",
+   "level": 2
+  },
+  {
+   "id": "cach_go_lenh_hedge_dong_ca_cap_hay_go_tung_chan",
+   "text": "Cách Gỡ Lệnh Hedge: Đóng Cả Cặp Hay Gỡ Từng Chân",
+   "level": 3
+  },
+  {
+   "id": "chi_phi_that_khi_hedge_spread_hai_lan_swap_hai_chieu_va_margin_phong_ho",
+   "text": "Chi Phí Thật Khi Hedge: Spread Hai Lần, Swap Hai Chiều Và Margin Phòng Hộ",
+   "level": 2
+  },
+  {
+   "id": "vi_du_khoa_lenh_6_ngay_swap_dat_hon_cat_lo_ngay_bao_nhieu",
+   "text": "Ví Dụ Khóa Lệnh 6 Ngày Swap: Đắt Hơn Cắt Lỗ Ngay Bao Nhiêu?",
+   "level": 3
+  },
+  {
+   "id": "margin_phong_ho_hedged_margin_tuy_san_cai_dat",
+   "text": "Margin Phòng Hộ (Hedged Margin) Tùy Sàn Cài Đặt",
+   "level": 3
+  },
+  {
+   "id": "hoan_phi_co_bu_duoc_chi_phi_khoa_lenh_khong",
+   "text": "Hoàn Phí Có Bù Được Chi Phí Khóa Lệnh Không?",
+   "level": 3
+  },
+  {
+   "id": "tai_khoan_hedging_va_netting_tren_mt5_cach_kiem_tra_va_dat_lenh_hedge",
+   "text": "Tài Khoản Hedging Và Netting Trên MT5: Cách Kiểm Tra Và Đặt Lệnh Hedge",
+   "level": 2
+  },
+  {
+   "id": "cach_nhan_biet_tai_khoan_hedging_tren_mt5",
+   "text": "Cách Nhận Biết Tài Khoản Hedging Trên MT5",
+   "level": 3
+  },
+  {
+   "id": "dat_lenh_hedge_va_go_bang_close_by",
+   "text": "Đặt Lệnh Hedge Và Gỡ Bằng Close By",
+   "level": 3
+  },
+  {
+   "id": "fifo_va_quy_dinh_nfa_vi_sao_co_noi_khong_cho_khoa_lenh",
+   "text": "FIFO Và Quy Định NFA: Vì Sao Có Nơi Không Cho Khóa Lệnh",
+   "level": 3
+  },
+  {
+   "id": "quy_cap_von_co_cho_hedging_khong_rule_prop_firm_hedging_cung_va_cheo_tai_khoan",
+   "text": "Quỹ Cấp Vốn Có Cho Hedging Không? Rule Prop Firm Hedging Cùng Và Chéo Tài Khoản",
+   "level": 2
+  },
+  {
+   "id": "cau_hoi_thuong_gap_ve_hedging_trong_forex",
+   "text": "Câu Hỏi Thường Gặp Về Hedging Trong Forex",
+   "level": 2
+  },
+  {
+   "id": "co_nen_khoa_lenh_khi_dang_lo_khong",
+   "text": "Có Nên Khóa Lệnh Khi Đang Lỗ Không?",
+   "level": 3
+  },
+  {
+   "id": "khoa_lenh_co_bi_tinh_phi_qua_dem_khong",
+   "text": "Khóa Lệnh Có Bị Tính Phí Qua Đêm Không?",
+   "level": 3
+  },
+  {
+   "id": "khoa_lenh_co_tranh_duoc_margin_call_khong",
+   "text": "Khóa Lệnh Có Tránh Được Margin Call Không?",
+   "level": 3
+  },
+  {
+   "id": "ket_luan",
+   "text": "Kết Luận",
+   "level": 2
+  }
+ ],
+ "html": "<p>Một lệnh Buy EURUSD 1 lot đang lỗ 400 USD, trader mở thêm Sell 1 lot để “khóa” vị thế, chờ giá hồi rồi gỡ. Đây là dạng <strong>hedging trong forex</strong> thường gọi là <strong>khóa lệnh trong forex</strong>. Lãi lỗ thả nổi gần như đứng yên, nhưng khoản lỗ không biến mất.</p>\n<p>Trong bài viết này, BackComTrader sẽ giải thích <strong>lệnh hedge là gì</strong>, quy chi phí bằng ví dụ giả định, chỉ cách nhận biết <strong>tài khoản hedging</strong> trên MT5 và tổng hợp rule <strong>prop firm hedging</strong> của quỹ cấp vốn.</p>\n<h2 id=\"hedging_trong_forex_la_gi_hedge_truc_tiep_va_hedge_bang_cap_tien_tuong_quan\">Hedging Trong Forex Là Gì: Hedge Trực Tiếp Và Hedge Bằng Cặp Tiền Tương Quan</h2>\n<figure><img width=\"1024\" height=\"576\" src=\"/assets/img/posts/uploads/2026/10/hedging-trong-forex-3-dang-hedge-1024x576.webp\" alt=\"Hedging trong forex là gì: hedge toàn phần, hedge một phần và hedge bằng cặp tiền tương quan\" loading=\"lazy\" decoding=\"async\"><figcaption>Hedging Trong Forex Là Gì: Hedge Trực Tiếp Và Hedge Bằng Cặp Tiền Tương Quan</figcaption></figure>\n<p><strong>Hedging trong forex</strong> là mở thêm vị thế để bù trừ rủi ro giá của vị thế đang có. Buy và Sell cùng cặp tiền, cùng khối lượng tạo thành cặp khóa, một trong ba dạng hedge thường gặp.</p>\n<ul><li><strong>Hedge toàn phần:</strong> Buy và Sell cùng mã, cùng khối lượng trên một tài khoản, nên biến động giá của hai chân gần như bù trừ hết.</li><li><strong>Hedge một phần:</strong> Buy 1 lot và Sell 0,5 lot vẫn để phần chênh chịu biến động giá.</li><li><strong>Hedge bằng cặp tương quan:</strong> Mở vị thế trên hai cặp tiền có diễn biến giá liên quan, nhưng mức bù trừ chỉ tương đối. Theo số <strong>tự tính</strong> từ tỷ giá tham chiếu ECB từ 01/10/2025 đến 16/10/2026, tương quan ngày của EURUSD và USDCHF là −0,84 nhưng dao động từ −0,93 đến −0,59 theo cửa sổ 60 phiên, nên lãi lỗ của cặp không đứng yên.</li></ul>\n<h3 id=\"lenh_hedge_la_gi_va_khac_lenh_cat_lo_the_nao\">Lệnh Hedge Là Gì Và Khác Lệnh Cắt Lỗ Thế Nào?</h3>\n<p>Hiểu đúng lệnh hedge là gì giúp trader phân biệt hai cách xử lý một lệnh đang lỗ, vì kết quả và chi phí của chúng khác nhau:</p>\n<ul><li><strong>Cắt lỗ:</strong> Đóng vị thế, ghi nhận khoản lỗ, giải phóng margin và ngừng phát sinh swap cho lệnh đó.</li><li><strong>Mở lệnh hedge:</strong> Giữ cả hai vị thế, hoãn quyết định đóng lệnh, trong khi swap và yêu cầu margin tiếp tục áp dụng.</li></ul>\n<p>Đặt mức cắt lỗ và khối lượng trước khi vào lệnh theo kế hoạch <a href=\"/vi/quan-ly-von-forex-va-cach-tinh-lot\">quản lý vốn forex</a> giúp trader có sẵn phương án khi giá đi ngược.</p>\n<h2 id=\"khoa_lenh_trong_forex_hoat_dong_ra_sao_vi_du_lai_lo_bi_dong_bang\">Khóa Lệnh Trong Forex Hoạt Động Ra Sao: Ví Dụ Lãi Lỗ Bị Đóng Băng</h2>\n<figure><img width=\"1024\" height=\"576\" src=\"/assets/img/posts/uploads/2026/10/khoa-lenh-trong-forex-vi-du-1024x576.webp\" alt=\"Khóa lệnh trong forex: Buy 1 lot EURUSD lỗ 400 USD, mở Sell 1 lot để khóa, tổng giữ ở −416 USD và thành −500 USD khi spread giãn\" loading=\"lazy\" decoding=\"async\"><figcaption>Khóa Lệnh Trong Forex Hoạt Động Ra Sao: Ví Dụ Lãi Lỗ Bị Đóng Băng</figcaption></figure>\n<p><strong>Khóa lệnh trong forex</strong> là giữ Buy và Sell cùng mã, cùng khối lượng trong tài khoản cho phép hedging. Theo Help Center Ultima Markets, tổng lãi lỗ gần như “đóng băng” tới khi đóng một chân, còn swap và margin vẫn áp dụng.</p>\n<p>Giả sử tài khoản hedging trên MT5 giao dịch EURUSD, 1 lot bằng 100.000 EUR và mỗi pip trị giá 10 USD. <strong>Spread cố định 1,6 pip</strong> tương đương 16 USD/lot và không có commission trong ví dụ giả định.</p>\n<figure><div data-block=\"table\"><table><thead><tr><th data-align=\"left\">Bước</th><th data-align=\"left\">Giá Bid / Ask</th><th data-align=\"left\">Lãi lỗ thả nổi</th></tr></thead><tbody><tr><td data-align=\"left\">Mở Buy 1 lot</td><td data-align=\"left\">Ask 1,10000</td><td data-align=\"left\">−16 USD do spread ban đầu</td></tr><tr><td data-align=\"left\">Giá giảm 40 pip</td><td data-align=\"left\">Bid 1,09600</td><td data-align=\"left\">Buy −400 USD</td></tr><tr><td data-align=\"left\">Mở Sell 1 lot để khóa</td><td data-align=\"left\">Bid 1,09600 / Ask 1,09616</td><td data-align=\"left\">Tổng −416 USD</td></tr><tr><td data-align=\"left\">Giá tới 1,08000, 1,09000, 1,10500 hoặc 1,12000</td><td data-align=\"left\">Spread vẫn 1,6 pip</td><td data-align=\"left\">Tổng vẫn −416 USD</td></tr><tr><td data-align=\"left\">Spread giãn lên 10 pip</td><td data-align=\"left\">Bid 1,09600 / Ask 1,09700</td><td data-align=\"left\">Tổng tạm thời −500 USD</td></tr></tbody></table>\n</div>\n</figure>\n<p>Khi hai lệnh cùng khối lượng, tổng kết quả theo giá được tính như sau:</p>\n<blockquote><p data-align=\"center\"><strong>Lãi lỗ của cặp lệnh khóa = (Giá mở Sell − Giá mở Buy) × 100.000 × Số lot − Spread hiện tại</strong></p>\n</blockquote>\n<p>Chênh lệch giá mở tạo lỗ 400 USD, trừ thêm spread 16 USD thành −416 USD. Khi spread giãn lên 10 pip, tổng thả nổi còn −500 USD, nên “đóng băng” chỉ đúng khi spread giữ nguyên.</p>\n<h3 id=\"cach_go_lenh_hedge_dong_ca_cap_hay_go_tung_chan\">Cách Gỡ Lệnh Hedge: Đóng Cả Cặp Hay Gỡ Từng Chân</h3>\n<p>Mở cặp khóa chỉ hoãn quyết định xử lý khoản lỗ, nên khi gỡ, trader phải chọn đóng cả cặp hay gỡ từng chân:</p>\n<ul><li><strong>Đóng cả cặp:</strong> Chốt kết quả đã khóa cộng chi phí phát sinh. Close By trên MT5 có thể tiết kiệm một lần spread so với đóng riêng.</li><li><strong>Đóng một chân:</strong> Vị thế còn lại tiếp tục chịu toàn bộ biến động giá, nên rủi ro một chiều xuất hiện trở lại.</li></ul>\n<p>Nếu Bid giảm tới 1,09300, đóng Sell tại Ask 1,09316 đem lại +284 USD, còn Buy đang lỗ −700 USD, nên tổng vẫn là −416 USD, chưa tính swap. Sau đó, tổng thành −16 USD nếu Bid hồi về 1,09700, vẫn −416 USD tại 1,09300 hoặc xuống −716 USD tại 1,09000.</p>\n<h2 id=\"chi_phi_that_khi_hedge_spread_hai_lan_swap_hai_chieu_va_margin_phong_ho\">Chi Phí Thật Khi Hedge: Spread Hai Lần, Swap Hai Chiều Và Margin Phòng Hộ</h2>\n<figure><img width=\"1024\" height=\"576\" src=\"/assets/img/posts/uploads/2026/10/chi-phi-khoa-lenh-so-voi-cat-lo-1024x576.webp\" alt=\"Chi phí khóa lệnh 6 ngày swap: cắt lỗ ngay −400,00 USD, khóa rồi Close By −444,40 USD, khóa rồi đóng riêng −460,40 USD\" loading=\"lazy\" decoding=\"async\"><figcaption>Chi Phí Thật Khi Hedge: Spread Hai Lần, Swap Hai Chiều Và Margin Phòng Hộ</figcaption></figure>\n<p>Chi phí của hedging trong forex phát sinh vì cả hai vị thế cùng tồn tại, nên trader cần tính đủ bốn khoản: spread ở hai chân, commission nếu tài khoản thu theo khối lượng, swap hai chiều và margin phòng hộ được tính lại khi gỡ một chân.</p>\n<h3 id=\"vi_du_khoa_lenh_6_ngay_swap_dat_hon_cat_lo_ngay_bao_nhieu\">Ví Dụ Khóa Lệnh 6 Ngày Swap: Đắt Hơn Cắt Lỗ Ngay Bao Nhiêu?</h3>\n<p>Giả sử Swap Long là −9,5 point và Swap Short là +2,1 point mỗi đêm, với 1 point của 1 lot bằng 1 USD. Bài <a href=\"/vi/phi-swap-la-gi-phi-qua-dem-forex\">phí swap</a> giải thích cách tính cho từng chân, còn với cặp lệnh khóa, swap ròng mỗi đêm bằng tổng swap của hai chân:</p>\n<blockquote><p data-align=\"center\"><strong>Swap ròng mỗi đêm của cặp lệnh khóa = Swap lệnh Buy + Swap lệnh Sell</strong></p>\n</blockquote>\n<p>Kết quả là −9,50 + 2,10 = −7,40 USD/đêm. Khóa từ thứ Hai tới thứ Sáu trước giờ chốt swap tạo 1 + 1 + 3 + 1 = 6 ngày swap, tổng −44,40 USD. Nếu Swap Short cũng âm ở mức giả định −1,0 point, tổng sáu ngày sẽ là −63,00 USD.</p>\n<figure><div data-block=\"table\"><table><thead><tr><th data-align=\"left\">Cách xử lý ở cùng Bid 1,09600</th><th data-align=\"center\">Lãi lỗ theo giá</th><th data-align=\"center\">Swap 6 ngày</th><th data-align=\"center\">Kết quả</th></tr></thead><tbody><tr><td data-align=\"left\">Cắt lỗ ngay lúc định khóa</td><td data-align=\"center\">−400,00 USD</td><td data-align=\"center\">0 USD</td><td data-align=\"center\">−400,00 USD</td></tr><tr><td data-align=\"left\">Khóa rồi gỡ bằng Close By</td><td data-align=\"center\">−400,00 USD</td><td data-align=\"center\">−44,40 USD</td><td data-align=\"center\">−444,40 USD</td></tr><tr><td data-align=\"left\">Khóa rồi đóng riêng hai lệnh</td><td data-align=\"center\">−416,00 USD</td><td data-align=\"center\">−44,40 USD</td><td data-align=\"center\">−460,40 USD</td></tr></tbody></table>\n</div>\n</figure>\n<p><strong>Số giả định: EURUSD 1 lot, spread 1,6 pip, Swap Long −9,5 và Swap Short +2,1 point, không phải mức của sàn nào và không dùng để xếp hạng sàn.</strong></p>\n<p>Chênh lệch giữa Close By và đóng riêng là 16 USD, đúng một lần spread theo giả định, và đây là lợi ích về cách đóng cặp chứ không phải khoản lỗ được hoàn lại.</p>\n<blockquote><p>Khóa sáu ngày swap không làm khoản lỗ 400 USD nhỏ đi: tổng chi phí tăng thêm 44,40–60,40 USD so với cắt lỗ ngay, chưa xét trường hợp swap hai chiều cùng âm.</p>\n</blockquote>\n<h3 id=\"margin_phong_ho_hedged_margin_tuy_san_cai_dat\">Margin Phòng Hộ (Hedged Margin) Tùy Sàn Cài Đặt</h3>\n<p>Theo <a href=\"https://www.metatrader5.com/en/terminal/help/trading_advanced/margin_forex#hedging\" target=\"_blank\" rel=\"noopener noreferrer\">tài liệu tính margin của MetaTrader 5</a>, sàn quyết định ký quỹ phòng hộ qua ô Hedged margin trong Specification. Với Buy 1 lot và Sell 1 lot EURUSD, đòn bẩy 1:500 và giá trong ví dụ giả định, bốn cách cài cho kết quả khác nhau:</p>\n<ul><li><strong>Hedged = 100.000:</strong> Margin của cặp lệnh khoảng 219,60 USD, gần bằng mức của một lệnh Buy.</li><li><strong>Hedged = 50.000:</strong> Margin của cặp lệnh giảm còn khoảng 109,80 USD.</li><li><strong>Hedged = 0:</strong> Phần khối lượng được bù trừ không bị giữ margin.</li><li><strong>Larger leg:</strong> Hệ thống lấy margin của chân lớn hơn, khoảng 220 USD theo giả định này.</li></ul>\n<p>Con số của một lệnh Buy có thể đối chiếu qua bài <a href=\"/vi/cach-tinh-margin-margin-la-gi\">cách tính margin</a>. VT Markets mục 3.7 cho phép giảm margin hedge về 0 và tính lại đầy đủ khi đóng một chân.</p>\n<h3 id=\"hoan_phi_co_bu_duoc_chi_phi_khoa_lenh_khong\">Hoàn Phí Có Bù Được Chi Phí Khóa Lệnh Không?</h3>\n<p>Thêm lệnh khóa làm khối lượng giao dịch tăng, nhưng lệnh mới cũng tốn thêm 16 USD spread. Giả sử mỗi lot được hoàn 8 USD theo cách <a href=\"/vi/rebate-forex-la-gi-cach-tinh-so-tien-hoan-theo-lot\">hoàn phí tính theo lot</a>, đây là mức <strong>giả định</strong> không gắn với sàn nào:</p>\n<ul><li><strong>Cắt lỗ ngay:</strong> Lệnh Buy 1 lot được tính hoàn 8 USD, nên kết quả là −400 + 8 = −392 USD.</li><li><strong>Khóa rồi đóng riêng:</strong> Hai lot được tính hoàn 16 USD, nên −460,40 + 16 = −444,40 USD, kém cắt lỗ ngay 52,40 USD.</li><li><strong>Khóa rồi dùng Close By:</strong> Kết quả trước hoàn là −444,40 USD. Một số sàn không tính lệnh Close By khi tính hoàn phí, nên trường hợp này có thể không được hoàn — trader cần kiểm điều khoản đối tác.</li></ul>\n<p>Trước khi giữ cặp lệnh khóa, trader nên hỏi bộ phận hỗ trợ cách tính tiền hoàn cho lệnh khóa và không nên mở hai chiều chỉ để tăng khối lượng nhận hoàn.</p>\n<h2 id=\"tai_khoan_hedging_va_netting_tren_mt5_cach_kiem_tra_va_dat_lenh_hedge\">Tài Khoản Hedging Và Netting Trên MT5: Cách Kiểm Tra Và Đặt Lệnh Hedge</h2>\n<figure><img width=\"1024\" height=\"576\" src=\"/assets/img/posts/uploads/2026/10/tai-khoan-hedging-va-netting-mt5-1024x576.webp\" alt=\"Tài khoản hedging giữ hai vị thế Buy và Sell cùng mã, còn tài khoản netting gộp thành một vị thế trên MT5\" loading=\"lazy\" decoding=\"async\"><figcaption>Tài Khoản Hedging Và Netting Trên MT5: Cách Kiểm Tra Và Đặt Lệnh Hedge</figcaption></figure>\n<p><strong>Tài khoản hedging</strong> giữ được Buy và Sell cùng mã, còn netting chỉ giữ một vị thế gộp, và theo MetaTrader 5, sàn đặt chế độ này cho từng tài khoản. Nếu đang Buy 1 lot trên netting, Sell 0,5 lot làm còn Buy 0,5 lot, Sell 1 lot đóng vị thế, Sell 1,5 lot đảo thành Sell 0,5 lot.</p>\n<p>Tham khảo trực tiếp cách <a href=\"https://www.metatrader5.com/en/terminal/help/trading/general_concept#position_type\" target=\"_blank\" rel=\"noopener noreferrer\">hạch toán vị thế trên MetaTrader 5</a>. MT4 chỉ dùng hedging, còn MT5 hỗ trợ cả hai như bài <a href=\"/vi/su-khac-nhau-giua-mt4-va-mt5\">sự khác nhau giữa MT4 và MT5</a> đã nêu.</p>\n<figure><div data-block=\"table\"><table><thead><tr><th data-align=\"left\">Tiêu chí</th><th data-align=\"left\">Hedging</th><th data-align=\"left\">Netting</th></tr></thead><tbody><tr><td data-align=\"left\">Số vị thế mỗi mã</td><td data-align=\"left\">Nhiều vị thế, kể cả hai chiều</td><td data-align=\"left\">Một vị thế gộp</td></tr><tr><td data-align=\"left\">Lệnh ngược chiều</td><td data-align=\"left\">Mở vị thế mới</td><td data-align=\"left\">Giảm, đóng hoặc đảo vị thế</td></tr><tr><td data-align=\"left\">Close By</td><td data-align=\"left\">Có</td><td data-align=\"left\">Không</td></tr><tr><td data-align=\"left\">Margin cặp ngược chiều</td><td data-align=\"left\">Theo cấu hình Hedged margin</td><td data-align=\"left\">Không áp dụng</td></tr><tr><td data-align=\"left\">FIFO khi sàn bật</td><td data-align=\"left\">Có thể áp dụng</td><td data-align=\"left\">Không áp dụng</td></tr></tbody></table>\n</div>\n</figure>\n<p><strong>Nguồn: trợ giúp MetaTrader 5, đối chiếu ngày 19/10/2026.</strong></p>\n<h3 id=\"cach_nhan_biet_tai_khoan_hedging_tren_mt5\">Cách Nhận Biết Tài Khoản Hedging Trên MT5</h3>\n<p>Chế độ tài khoản quyết định lệnh ngược chiều tạo cặp khóa hay xử lý vị thế cũ, nên trader nên kiểm tra ba dấu hiệu sau trước khi thử, hoặc hỏi trực tiếp sàn với tài khoản thật:</p>\n<ul><li><strong>Demo:</strong> Bật “Use hedge in trading” khi mở tài khoản để chọn hedging.</li><li><strong>Desktop:</strong> Chế độ hiện ở thanh tiêu đề và tab Journal trên MT5.</li><li><strong>Dấu hiệu suy ra:</strong> Có Close By gợi ý hedging, còn Sell làm Buy giảm gợi ý netting.</li></ul>\n<h3 id=\"dat_lenh_hedge_va_go_bang_close_by\">Đặt Lệnh Hedge Và Gỡ Bằng Close By</h3>\n<p>MT5 không có nút “hedge” riêng, nên quy trình trên tài khoản hỗ trợ hedging gồm bốn bước:</p>\n<ol><li><strong>Kiểm tra chế độ:</strong> Xác nhận tài khoản cho giữ hai vị thế cùng mã, vì trên netting, lệnh ở bước sau sẽ xử lý vị thế cũ.</li><li><strong>Mở lệnh ngược chiều:</strong> Chọn New Order và mở Sell cùng mã, cùng khối lượng với Buy đang có, trong khi vị thế Buy vẫn tồn tại.</li><li><strong>Chọn Close By khi cần đóng cặp:</strong> Trong tab Trade, mở cửa sổ đóng vị thế và chọn “Close By” ở ô Type.</li><li><strong>Chọn vị thế đối ứng rồi bấm Close:</strong> MT5 đóng cặp và ghi tổng lãi lỗ của thao tác vào lịch sử.</li></ol>\n<p>Close By dùng giá mở của hai vị thế để bù trừ và chỉ có trên tài khoản hedging. Xem <a href=\"https://www.metatrader5.com/en/terminal/help/trading/performing_deals#closeby\" target=\"_blank\" rel=\"noopener noreferrer\">hướng dẫn Close By của MetaTrader 5</a>.</p>\n<h3 id=\"fifo_va_quy_dinh_nfa_vi_sao_co_noi_khong_cho_khoa_lenh\">FIFO Và Quy Định NFA: Vì Sao Có Nơi Không Cho Khóa Lệnh</h3>\n<p><a href=\"https://www.nfa.futures.org/rulebooksql/rules.aspx?RuleID=RULE%202-43&amp;Section=4\" target=\"_blank\" rel=\"noopener noreferrer\">NFA Compliance Rule 2-43(b)</a>, có hiệu lực từ 15/05/2009, yêu cầu Forex Dealer Member của NFA bù trừ vị thế đối ứng trong tài khoản khách hàng theo <strong>FIFO</strong>, tức vị thế vào trước được xử lý trước. Quy định này áp dụng cho nhóm dealer thuộc phạm vi NFA tại Mỹ, không thể suy rộng thành lệnh cấm hedge ở mọi nơi. Trợ giúp MT5 cũng cho biết sàn có thể bật quy tắc đóng FIFO trên tài khoản hedging, và nếu trader đóng sai thứ tự, nền tảng sẽ báo lỗi.</p>\n<h2 id=\"quy_cap_von_co_cho_hedging_khong_rule_prop_firm_hedging_cung_va_cheo_tai_khoan\">Quỹ Cấp Vốn Có Cho Hedging Không? Rule Prop Firm Hedging Cùng Và Chéo Tài Khoản</h2>\n<p><strong>Prop firm hedging</strong> ở đây là rule giao dịch của quỹ cấp vốn, không phải hoạt động của hedge fund. Một số quỹ cho giữ Buy và Sell trong cùng tài khoản nhưng cấm vị thế đối ứng giữa nhiều tài khoản, còn FundingPips đưa “hedging” vào danh sách chiến lược bị cấm.</p>\n<figure><div data-block=\"table\"><table><thead><tr><th data-align=\"left\">Quỹ</th><th data-align=\"left\">Hedge cùng một tài khoản</th><th data-align=\"left\">Hedge chéo tài khoản</th><th data-align=\"left\">Ghi chú</th></tr></thead><tbody><tr><td data-align=\"left\">Blueberry Funded</td><td data-align=\"left\">Được ở mọi gói</td><td data-align=\"left\">Cấm, kể cả tài khoản của chính mình</td><td data-align=\"left\">Vi phạm nặng, có thể mất lợi nhuận</td></tr><tr><td data-align=\"left\">E8 Markets</td><td data-align=\"left\">Được trong một tài khoản</td><td data-align=\"left\">Cấm, kể cả cùng trader</td><td data-align=\"left\">Hedge né Best Day có thể bị gộp lợi nhuận</td></tr><tr><td data-align=\"left\">FTMO (bản US)</td><td data-align=\"left\">Được trên một tài khoản</td><td data-align=\"left\">Cấm giữa tài khoản liên kết hoặc nhà cung cấp khác</td><td data-align=\"left\">Cấm hedge nhằm né rule lợi nhuận</td></tr><tr><td data-align=\"left\">FundedNext</td><td data-align=\"left\">Được trong cùng tài khoản</td><td data-align=\"left\">Cấm</td><td data-align=\"left\">Có thể xem xét hành vi hedge rủi ro cao</td></tr><tr><td data-align=\"left\">FundingPips</td><td data-align=\"left\">“Hedging” nằm trong danh sách cấm</td><td data-align=\"left\">Cấm opposite account trading</td><td data-align=\"left\">Cần hỏi hỗ trợ về trường hợp cụ thể</td></tr></tbody></table>\n</div>\n</figure>\n<p><strong>Nguồn chính thức đã xác minh ngày 19/10/2026, FTMO bản US. Thứ tự chữ cái, không phải xếp hạng.</strong></p>\n<ul><li><strong>Chéo tài khoản của chính mình:</strong> Blueberry và E8 đều cấm hedge giữa các tài khoản của cùng một trader, và Blueberry tính vi phạm cả khi trader không cố ý.</li><li><strong>Mục đích né rule:</strong> FTMO US cấm dùng vị thế đối ứng để né Best Day Rule hay <a href=\"/vi/consistency-rule-la-gi-trade-quy\">consistency rule</a>, còn E8 có thể gộp lợi nhuận bị chia giữa các ngày bằng hedge.</li></ul>\n<p><strong>Cảnh báo:</strong> Mở vị thế đối ứng giữa tài khoản quỹ với tài khoản tại sàn hoặc quỹ khác có thể vi phạm điều khoản chéo tài khoản và khiến lợi nhuận bị hủy. Trước khi mua challenge, trader nên đọc FAQ hiện hành của quỹ và danh sách quốc gia được chấp nhận.</p>\n<h2 id=\"cau_hoi_thuong_gap_ve_hedging_trong_forex\">Câu Hỏi Thường Gặp Về Hedging Trong Forex</h2>\n<div data-block=\"faq\"><details open><summary><h3 id=\"co_nen_khoa_lenh_khi_dang_lo_khong\">Có Nên Khóa Lệnh Khi Đang Lỗ Không?</h3>\n</summary><div data-role=\"answer\"><p>Không có câu trả lời chung cho mọi tài khoản và kế hoạch giao dịch. <strong>Khóa lệnh trong forex</strong> không làm khoản lỗ nhỏ đi, vì ví dụ giả định cho thấy giữ cặp sáu ngày swap rồi đóng tốn thêm 44,40–60,40 USD so với cắt lỗ ngay. Trader nên định trước khối lượng và mức cắt lỗ trước khi vào lệnh.</p>\n</div>\n</details>\n<details><summary><h3 id=\"khoa_lenh_co_bi_tinh_phi_qua_dem_khong\">Khóa Lệnh Có Bị Tính Phí Qua Đêm Không?</h3>\n</summary><div data-role=\"answer\"><p>Có, cả Buy và Sell đều chịu swap theo mức riêng của từng chiều. Với giả định −9,5 và +2,1 point, đêm thứ Tư tạo −22,20 USD. Giữ 28 ngày tốn −207,20 USD, hoặc −294 USD nếu Short cũng âm ở −1,0 point, nên trader cần xem cả hai mức swap trong Specification trước khi giữ cặp lệnh qua đêm.</p>\n</div>\n</details>\n<details><summary><h3 id=\"khoa_lenh_co_tranh_duoc_margin_call_khong\">Khóa Lệnh Có Tránh Được Margin Call Không?</h3>\n</summary><div data-role=\"answer\"><p>Không, vì lệnh ngược chiều vẫn cần đủ free margin và có thể bị từ chối. Yêu cầu ký quỹ của cặp lệnh tùy sàn, trong khi spread giãn và swap vẫn làm equity giảm. Với số dư giả định 1.000 USD, equity sau khóa là 584 USD, rồi còn 500 USD khi spread giãn 10 pip.</p>\n</div>\n</details>\n</div>\n<h2 id=\"ket_luan\">Kết Luận</h2>\n<p><strong>Hedging trong forex</strong> bù biến động giá, nhưng <strong>khóa lệnh trong forex</strong> không xóa khoản lỗ. Hiểu <strong>lệnh hedge là gì</strong> mới là bước đầu, vì trước khi xử lý vị thế, trader còn cần kiểm tra bốn điểm sau:</p>\n<ul><li>Kiểm tra chế độ hedging hay netting trước khi mở lệnh mới.</li><li>Tính swap ròng của hai chân trước khi giữ cặp lệnh qua đêm.</li><li>Xem Hedged margin và free margin để biết đủ ký quỹ khi gỡ.</li><li>Đọc rule quỹ hiện hành nếu đang giao dịch trên tài khoản funded.</li></ul>\n<p>Hoàn phí chỉ bù một phần chi phí giao dịch, và trader muốn tra mức hoàn của từng sàn có thể xem <a href=\"/vi/broker\">bảng hoàn phí forex theo lot</a>. BackComTrader là đối tác giới thiệu (IB) của các sàn này và nhận hoa hồng từ sàn. Phần hoàn phí do BackComTrader chi trả được trích từ khoản hoa hồng đó. Xem thêm <a href=\"/vi/risk-disclaimer\">điều khoản và cảnh báo rủi ro</a>.</p>\n<blockquote><p><strong>Disclaimer:</strong> Nội dung được BackComTrader tổng hợp để tham khảo, không phải lời khuyên đầu tư hay khuyến nghị giao dịch. Giá, spread, swap, margin và mức hoàn trong ví dụ đều là giả định. Điều khoản sàn và rule quỹ có thể thay đổi theo pháp nhân, gói và thời điểm. Giao dịch forex, CFD có đòn bẩy có thể khiến trader mất toàn bộ vốn.</p>\n</blockquote>\n<aside data-block=\"top-brokers\" aria-label=\"Top sàn Forex uy tín 2026\"><p data-role=\"badge\">★ Đề xuất</p>\n<p data-role=\"title\">Top sàn Forex uy tín 2026</p>\n<ul><li><a href=\"https://go.backcom.io/exness\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/01/exness.webp\" alt=\"Exness\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Exness</strong><span data-role=\"rating\">4.9</span><span data-role=\"label\">100% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://go.backcom.io/xm\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/12/xm.webp\" alt=\"XM\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>XM</strong><span data-role=\"rating\">4.8</span><span data-role=\"label\">90% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://go.backcom.io/hfm\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/05/hfm.webp\" alt=\"HFM\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>HFM</strong><span data-role=\"rating\">4.7</span><span data-role=\"label\">100% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://go.backcom.io/vantage\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/03/idQAXq_VIl_logos.webp\" alt=\"Vantage\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Vantage</strong><span data-role=\"rating\">4.6</span><span data-role=\"label\">100% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://ic.com/?camp=95095\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/08/ICMarkets.webp\" alt=\"IC Markets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>IC Markets</strong><span data-role=\"rating\">4.6</span><span data-role=\"label\">Hoàn phí $4 / lot</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://vtm.pro/la5-com/vi/0kpZyuRX\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/04/vtmarkets.webp\" alt=\"VTMarkets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>VTMarkets</strong><span data-role=\"rating\">4.5</span><span data-role=\"label\">100% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://go.backcom.io/ecmarkets\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/04/ec-markets.webp\" alt=\"ECMarkets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>ECMarkets</strong><span data-role=\"rating\">4.4</span><span data-role=\"label\">100% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://ultgo.com/la-com/ENGLISH/BX0KiiF3\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/12/ultima.webp\" alt=\"Ultima\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Ultima</strong><span data-role=\"rating\">4.4</span><span data-role=\"label\">100% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li></ul>\n</aside>",
+ "faq": [
+  {
+   "q": "Có Nên Khóa Lệnh Khi Đang Lỗ Không?",
+   "a": "Không có câu trả lời chung cho mọi tài khoản và kế hoạch giao dịch. Khóa lệnh trong forex không làm khoản lỗ nhỏ đi, vì ví dụ giả định cho thấy giữ cặp sáu ngày swap rồi đóng tốn thêm 44,40–60,40 USD so với cắt lỗ ngay. Trader nên định trước khối lượng và mức cắt lỗ trước khi vào lệnh."
+  },
+  {
+   "q": "Khóa Lệnh Có Bị Tính Phí Qua Đêm Không?",
+   "a": "Có, cả Buy và Sell đều chịu swap theo mức riêng của từng chiều. Với giả định −9,5 và +2,1 point, đêm thứ Tư tạo −22,20 USD. Giữ 28 ngày tốn −207,20 USD, hoặc −294 USD nếu Short cũng âm ở −1,0 point, nên trader cần xem cả hai mức swap trong Specification trước khi giữ cặp lệnh qua đêm."
+  },
+  {
+   "q": "Khóa Lệnh Có Tránh Được Margin Call Không?",
+   "a": "Không, vì lệnh ngược chiều vẫn cần đủ free margin và có thể bị từ chối. Yêu cầu ký quỹ của cặp lệnh tùy sàn, trong khi spread giãn và swap vẫn làm equity giảm. Với số dư giả định 1.000 USD, equity sau khóa là 584 USD, rồi còn 500 USD khi spread giãn 10 pip."
+  }
+ ],
+ "related": [
+  "nhoi-lenh-la-gi-duong-am",
+  "swing-trading-la-gi-giao-dich-swing",
+  "scalping-la-gi-giao-dich-luot-song"
+ ],
+ "alternates": {
+  "vi": "/vi/hedging-trong-forex-khoa-lenh",
+  "en": "/en/hedging-in-forex-locked-trade-cost"
+ },
+ "blocks": [
+  "faq",
+  "table",
+  "top-brokers"
+ ],
+ "source": "https://backcom.io/vi/hedging-trong-forex-khoa-lenh",
+ "listReadingMinutes": 13,
+ "images": [
+  "/assets/img/posts/uploads/2026/10/hedging-trong-forex-3-dang-hedge-1024x576.webp",
+  "/assets/img/posts/uploads/2026/10/khoa-lenh-trong-forex-vi-du-1024x576.webp",
+  "/assets/img/posts/uploads/2026/10/chi-phi-khoa-lenh-so-voi-cat-lo-1024x576.webp",
+  "/assets/img/posts/uploads/2026/10/tai-khoan-hedging-va-netting-mt5-1024x576.webp",
+  "/assets/img/posts/uploads/2026/01/exness.webp",
+  "/assets/img/posts/uploads/2025/12/xm.webp",
+  "/assets/img/posts/uploads/2025/05/hfm.webp",
+  "/assets/img/posts/uploads/2026/03/idQAXq_VIl_logos.webp",
+  "/assets/img/posts/uploads/2026/08/ICMarkets.webp",
+  "/assets/img/posts/uploads/2026/04/vtmarkets.webp",
+  "/assets/img/posts/uploads/2026/04/ec-markets.webp",
+  "/assets/img/posts/uploads/2025/12/ultima.webp"
+ ],
+ "rating": {
+  "score": 0,
+  "count": 0
+ }
+}

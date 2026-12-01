@@ -1,0 +1,372 @@
+[
+ {
+  "component": "OutletBoundary",
+  "props": {}
+ },
+ {
+  "component": "ViewportBoundary",
+  "props": {}
+ },
+ {
+  "component": "MetadataBoundary",
+  "props": {}
+ },
+ {
+  "component": "SpotlightRoot",
+  "props": {}
+ },
+ {
+  "component": "ThemeToggle",
+  "props": {
+   "label": "Đổi chế độ sáng/tối"
+  }
+ },
+ {
+  "component": "MenuBehaviour",
+  "props": {}
+ },
+ {
+  "component": "IconMark",
+  "props": {}
+ },
+ {
+  "component": "BrokerPageClient",
+  "props": {
+   "locale": "vi"
+  }
+ },
+ {
+  "component": "RevealRoot",
+  "props": {}
+ },
+ {
+  "component": "RebateCalc",
+  "props": {
+   "kind": "forex",
+   "tiers": [
+    {
+     "key": "markup_1",
+     "label": "Link Markup 1 (spread SP43)",
+     "hue": "#9aa3ad",
+     "icon": [
+      "$",
+      "svg",
+      null,
+      {
+       "viewBox": "0 0 24 24",
+       "width": 20,
+       "height": 20,
+       "fill": "none",
+       "stroke": "currentColor",
+       "strokeWidth": 1.8,
+       "strokeLinecap": "round",
+       "strokeLinejoin": "round",
+       "aria-hidden": true,
+       "children": [
+        [
+         "$",
+         "rect",
+         null,
+         {
+          "x": "3.5",
+          "y": "5.5",
+          "width": "17",
+          "height": "13",
+          "rx": "2.5"
+         }
+        ],
+        [
+         "$",
+         "path",
+         null,
+         {
+          "d": "M3.5 10h17M7 15h4"
+         }
+        ]
+       ]
+      }
+     ],
+     "art": "$undefined"
+    },
+    {
+     "key": "premium",
+     "label": "Premium",
+     "hue": "#e9b872",
+     "icon": [
+      "$",
+      "svg",
+      null,
+      {
+       "viewBox": "0 0 24 24",
+       "width": 20,
+       "height": 20,
+       "fill": "none",
+       "stroke": "currentColor",
+       "strokeWidth": 1.8,
+       "strokeLinecap": "round",
+       "strokeLinejoin": "round",
+       "aria-hidden": true,
+       "children": [
+        [
+         "$",
+         "path",
+         null,
+         {
+          "d": "M4.5 16.5 3.5 7l4.8 3.6L12 5l3.7 5.6L20.5 7l-1 9.5h-15Z"
+         }
+        ],
+        [
+         "$",
+         "path",
+         null,
+         {
+          "d": "M5 20h14"
+         }
+        ]
+       ]
+      }
+     ],
+     "art": "$undefined"
+    },
+    {
+     "key": "zero",
+     "label": "Zero",
+     "hue": "#ff7a8a",
+     "icon": [
+      "$",
+      "svg",
+      null,
+      {
+       "viewBox": "0 0 24 24",
+       "width": 20,
+       "height": 20,
+       "fill": "none",
+       "stroke": "currentColor",
+       "strokeWidth": 1.8,
+       "strokeLinecap": "round",
+       "strokeLinejoin": "round",
+       "aria-hidden": true,
+       "children": [
+        [
+         "$",
+         "circle",
+         null,
+         {
+          "cx": "12",
+          "cy": "12",
+          "r": "8.5"
+         }
+        ],
+        [
+         "$",
+         "circle",
+         null,
+         {
+          "cx": "12",
+          "cy": "12",
+          "r": "4.2"
+         }
+        ],
+        [
+         "$",
+         "path",
+         null,
+         {
+          "d": "M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3"
+         }
+        ]
+       ]
+      }
+     ],
+     "art": "$undefined"
+    },
+    {
+     "key": "pro",
+     "label": "Pro",
+     "hue": "#4f9dff",
+     "icon": [
+      "$",
+      "svg",
+      null,
+      {
+       "viewBox": "0 0 24 24",
+       "width": 20,
+       "height": 20,
+       "fill": "none",
+       "stroke": "currentColor",
+       "strokeWidth": 1.8,
+       "strokeLinecap": "round",
+       "strokeLinejoin": "round",
+       "aria-hidden": true,
+       "children": [
+        "$",
+        "path",
+        null,
+        {
+         "d": "M13 3 5.5 13.5H11L10.5 21 18.5 10.5H13L13 3Z"
+        }
+       ]
+      }
+     ],
+     "art": "$undefined"
+    }
+   ],
+   "rows": [
+    {
+     "symbol": "XAUUSD",
+     "label": "Vàng (XAU/USD)",
+     "cells": {
+      "zero": 5.6,
+      "pro": 5.6,
+      "premium": 12,
+      "markup_1": 18
+     }
+    },
+    {
+     "symbol": "XAGUSD",
+     "label": "Bạc (XAG/USD)",
+     "cells": {
+      "zero": 5.6,
+      "pro": 5.6,
+      "premium": 9.6
+     }
+    },
+    {
+     "symbol": "EURUSD",
+     "label": "EUR/USD",
+     "cells": {
+      "zero": 3.2,
+      "pro": 3.2,
+      "premium": 7.2
+     }
+    },
+    {
+     "symbol": "GBPUSD",
+     "label": "GBP/USD",
+     "cells": {
+      "zero": 3.2,
+      "pro": 3.2,
+      "premium": 7.2
+     }
+    },
+    {
+     "symbol": "USDJPY",
+     "label": "USD/JPY",
+     "cells": {
+      "zero": 3.2,
+      "pro": 3.2,
+      "premium": 7.2
+     }
+    },
+    {
+     "symbol": "AUDUSD",
+     "label": "AUD/USD",
+     "cells": {
+      "zero": 3.2,
+      "pro": 3.2,
+      "premium": 7.2
+     }
+    },
+    {
+     "symbol": "USDCAD",
+     "label": "USD/CAD",
+     "cells": {
+      "zero": 3.2,
+      "pro": 3.2,
+      "premium": 7.2
+     }
+    },
+    {
+     "symbol": "BTCUSD",
+     "label": "Bitcoin (BTC/USD)",
+     "cells": {
+      "zero": 6.4,
+      "pro": 6.4,
+      "premium": 16
+     }
+    }
+   ],
+   "tier": "markup_1",
+   "symbol": "XAUUSD",
+   "s": {
+    "tier": "Loại tài khoản",
+    "symbol": "Mã giao dịch",
+    "lots": "Số lot mỗi tháng",
+    "quick": "Chọn nhanh",
+    "result": "Bạn nhận lại",
+    "month": "/ tháng",
+    "year": "mỗi năm",
+    "perLot": "/lot",
+    "cmp": "So sánh theo loại tài khoản",
+    "none": "Mã này không có ở loại tài khoản đã chọn — hãy đổi loại tài khoản khác.",
+    "note": "Ước tính theo bảng hoàn phí ở trên; số thực tế tính theo khối lượng đã đóng.",
+    "risk": "Hoàn phí làm giảm chi phí mỗi lệnh; nó không biến một chiến lược lỗ thành có lãi."
+   },
+   "cta": {
+    "href": "https://go.backcom.io/hfmmarkup?utm_source=web-vi&utm_medium=broker_popup&utm_campaign=broker-hfm",
+    "label": "Nhận Hoàn Phí Ngay",
+    "target": "_blank",
+    "rel": "nofollow noopener sponsored"
+   }
+  }
+ },
+ {
+  "component": "BlogRating",
+  "props": {
+   "id": "/vi/broker/hfm",
+   "score": 0,
+   "count": 0,
+   "locale": "vi",
+   "size": 22,
+   "initial": {
+    "count": 0,
+    "sum": 0
+   },
+   "ariaLabel": "Chấm điểm HFM",
+   "stack": true,
+   "tx": "$undefined"
+  }
+ },
+ {
+  "component": "TrackClicks",
+  "props": {}
+ },
+ {
+  "component": "SupportToggle",
+  "props": {
+   "label": "Liên hệ hỗ trợ",
+   "closeLabel": "Đóng"
+  }
+ },
+ {
+  "component": "BackToTop",
+  "props": {
+   "label": "Lên đầu trang"
+  }
+ },
+ {
+  "component": "ThemeToggle",
+  "props": {
+   "label": "Đổi chế độ sáng/tối",
+   "className": "absolute top-3 right-3 border border-edge sm:hidden"
+  }
+ },
+ {
+  "component": "CountUp",
+  "props": {
+   "value": "$$18"
+  }
+ },
+ {
+  "component": "CountUp",
+  "props": {
+   "value": "+$180"
+  }
+ },
+ {
+  "component": "CountUp",
+  "props": {
+   "value": "+$180"
+  }
+ }
+]

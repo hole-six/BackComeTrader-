@@ -1,0 +1,134 @@
+{
+ "evidence_id": "ev_936ebd736344c6c2e04389f3bcbdd33787e99b5543da8158f8a4b8ac9c43f8c9",
+ "steps": [
+  {
+   "i": 0,
+   "id": "scenario_start",
+   "action": "goto_start",
+   "outcome": "completed",
+   "ms": 1645,
+   "url": "https://backcom.io/vi/broker/hfm",
+   "hits": [
+    "- text: \"Đăng ký HFM qua Backcom.io (mã p9o7f2ai25), bạn nhận lại 100% hoa hồng IB mà HFM trả cho Backcom.io: $18/lot vàng (XAUUSD, Link Markup 1 (spread SP43)) — số cập nhật\"",
+    "- paragraph: Số tiền bạn nhận lại cho mỗi lot đã đóng, theo mã và loại tài khoản.",
+    "- paragraph: Chọn loại tài khoản, mã và khối lượng mỗi tháng để xem số tiền bạn nhận lại.",
+    "- button \"10 lot\" [pressed]",
+    "- paragraph: Bạn nhận lại",
+    "- paragraph: $180 / tháng",
+    "- paragraph: ≈ $2,160 mỗi năm",
+    "- button \"Link Markup 1 (spread SP43) $180\" [pressed]",
+    "- paragraph: Đăng ký HFM qua Backcom.io để nhận lại 100% hoa hồng IB, trả hằng ngày.",
+    "- paragraph: Ví dụĐóng 1 lot vàng (XAUUSD) trên tài khoản Link Markup 1 (spread SP43), bạn nhận lại $18. Đóng 10 lot, nhận $180. Số lấy từ bảng hoàn phí ở trên.",
+    "- paragraph: Đăng ký HFM qua Backcom.io để nhận lại 100% hoa hồng IB, trả hằng ngày.",
+    "- paragraph: Backcom.io là nền tảng hoàn phí giao dịch Crypto & Forex dành cho Trader. Chúng tôi giúp nhà đầu tư có thể nhận lại một phần phí giao dịch của mình thông qua Backcom.io."
+   ]
+  },
+  {
+   "i": 1,
+   "id": "wait-calc",
+   "action": "wait_for",
+   "outcome": "completed",
+   "ms": 167,
+   "url": "https://backcom.io/vi/broker/hfm",
+   "hits": [
+    "- text: \"Đăng ký HFM qua Backcom.io (mã p9o7f2ai25), bạn nhận lại 100% hoa hồng IB mà HFM trả cho Backcom.io: $18/lot vàng (XAUUSD, Link Markup 1 (spread SP43)) — số cập nhật\"",
+    "- paragraph: Số tiền bạn nhận lại cho mỗi lot đã đóng, theo mã và loại tài khoản.",
+    "- paragraph: Chọn loại tài khoản, mã và khối lượng mỗi tháng để xem số tiền bạn nhận lại.",
+    "- button \"10 lot\" [pressed]",
+    "- paragraph: Bạn nhận lại",
+    "- paragraph: $180 / tháng",
+    "- paragraph: ≈ $2,160 mỗi năm",
+    "- button \"Link Markup 1 (spread SP43) $180\" [pressed]",
+    "- paragraph: Đăng ký HFM qua Backcom.io để nhận lại 100% hoa hồng IB, trả hằng ngày.",
+    "- paragraph: Ví dụĐóng 1 lot vàng (XAUUSD) trên tài khoản Link Markup 1 (spread SP43), bạn nhận lại $18. Đóng 10 lot, nhận $180. Số lấy từ bảng hoàn phí ở trên.",
+    "- paragraph: Đăng ký HFM qua Backcom.io để nhận lại 100% hoa hồng IB, trả hằng ngày.",
+    "- paragraph: Backcom.io là nền tảng hoàn phí giao dịch Crypto & Forex dành cho Trader. Chúng tôi giúp nhà đầu tư có thể nhận lại một phần phí giao dịch của mình thông qua Backcom.io."
+   ]
+  },
+  {
+   "i": 2,
+   "id": "open-symbol",
+   "action": "click",
+   "outcome": "completed",
+   "ms": 178,
+   "url": "https://backcom.io/vi/broker/hfm",
+   "hits": [
+    "- text: \"Đăng ký HFM qua Backcom.io (mã p9o7f2ai25), bạn nhận lại 100% hoa hồng IB mà HFM trả cho Backcom.io: $18/lot vàng (XAUUSD, Link Markup 1 (spread SP43)) — số cập nhật\"",
+    "- paragraph: Số tiền bạn nhận lại cho mỗi lot đã đóng, theo mã và loại tài khoản.",
+    "- paragraph: Chọn loại tài khoản, mã và khối lượng mỗi tháng để xem số tiền bạn nhận lại.",
+    "- button \"10 lot\" [pressed]",
+    "- paragraph: Bạn nhận lại",
+    "- paragraph: $180 / tháng",
+    "- paragraph: ≈ $2,160 mỗi năm",
+    "- button \"Link Markup 1 (spread SP43) $180\" [pressed]",
+    "- paragraph: Đăng ký HFM qua Backcom.io để nhận lại 100% hoa hồng IB, trả hằng ngày.",
+    "- paragraph: Ví dụĐóng 1 lot vàng (XAUUSD) trên tài khoản Link Markup 1 (spread SP43), bạn nhận lại $18. Đóng 10 lot, nhận $180. Số lấy từ bảng hoàn phí ở trên.",
+    "- paragraph: Đăng ký HFM qua Backcom.io để nhận lại 100% hoa hồng IB, trả hằng ngày.",
+    "- paragraph: Backcom.io là nền tảng hoàn phí giao dịch Crypto & Forex dành cho Trader. Chúng tôi giúp nhà đầu tư có thể nhận lại một phần phí giao dịch của mình thông qua Backcom.io."
+   ]
+  },
+  {
+   "i": 3,
+   "id": "pick-xag",
+   "action": "click",
+   "outcome": "completed",
+   "ms": 402,
+   "url": "https://backcom.io/vi/broker/hfm",
+   "hits": [
+    "- text: \"Đăng ký HFM qua Backcom.io (mã p9o7f2ai25), bạn nhận lại 100% hoa hồng IB mà HFM trả cho Backcom.io: $18/lot vàng (XAUUSD, Link Markup 1 (spread SP43)) — số cập nhật\"",
+    "- paragraph: Số tiền bạn nhận lại cho mỗi lot đã đóng, theo mã và loại tài khoản.",
+    "- paragraph: Chọn loại tài khoản, mã và khối lượng mỗi tháng để xem số tiền bạn nhận lại.",
+    "- button \"10 lot\" [pressed]",
+    "- paragraph: Bạn nhận lại",
+    "- paragraph: Mã này không có ở loại tài khoản đã chọn — hãy đổi loại tài khoản khác.",
+    "- paragraph: Đăng ký HFM qua Backcom.io để nhận lại 100% hoa hồng IB, trả hằng ngày.",
+    "- paragraph: Ví dụĐóng 1 lot vàng (XAUUSD) trên tài khoản Link Markup 1 (spread SP43), bạn nhận lại $18. Đóng 10 lot, nhận $180. Số lấy từ bảng hoàn phí ở trên.",
+    "- paragraph: Đăng ký HFM qua Backcom.io để nhận lại 100% hoa hồng IB, trả hằng ngày.",
+    "- paragraph: Backcom.io là nền tảng hoàn phí giao dịch Crypto & Forex dành cho Trader. Chúng tôi giúp nhà đầu tư có thể nhận lại một phần phí giao dịch của mình thông qua Backcom.io."
+   ]
+  },
+  {
+   "i": 4,
+   "id": "p3",
+   "action": "wait_for_timeout",
+   "outcome": "completed",
+   "ms": 587,
+   "url": "https://backcom.io/vi/broker/hfm",
+   "hits": [
+    "- text: \"Đăng ký HFM qua Backcom.io (mã p9o7f2ai25), bạn nhận lại 100% hoa hồng IB mà HFM trả cho Backcom.io: $18/lot vàng (XAUUSD, Link Markup 1 (spread SP43)) — số cập nhật\"",
+    "- paragraph: Số tiền bạn nhận lại cho mỗi lot đã đóng, theo mã và loại tài khoản.",
+    "- paragraph: Chọn loại tài khoản, mã và khối lượng mỗi tháng để xem số tiền bạn nhận lại.",
+    "- button \"10 lot\" [pressed]",
+    "- paragraph: Bạn nhận lại",
+    "- paragraph: Mã này không có ở loại tài khoản đã chọn — hãy đổi loại tài khoản khác.",
+    "- paragraph: Đăng ký HFM qua Backcom.io để nhận lại 100% hoa hồng IB, trả hằng ngày.",
+    "- paragraph: Ví dụĐóng 1 lot vàng (XAUUSD) trên tài khoản Link Markup 1 (spread SP43), bạn nhận lại $18. Đóng 10 lot, nhận $180. Số lấy từ bảng hoàn phí ở trên.",
+    "- paragraph: Đăng ký HFM qua Backcom.io để nhận lại 100% hoa hồng IB, trả hằng ngày.",
+    "- paragraph: Backcom.io là nền tảng hoàn phí giao dịch Crypto & Forex dành cho Trader. Chúng tôi giúp nhà đầu tư có thể nhận lại một phần phí giao dịch của mình thông qua Backcom.io."
+   ]
+  }
+ ],
+ "network": [
+  "1x step0 GET document https://backcom.io/vi/broker/hfm -> 200",
+  "1x step0 GET script https://backcom.io/_next/static/chunks/310vm2bl3xxpt.js -> 200",
+  "1x step0 GET script https://backcom.io/_next/static/chunks/2mcpr3o7h01t_.js -> 200",
+  "1x step0 GET script https://backcom.io/_next/static/chunks/06wssonxhfb4y.js -> 200",
+  "1x step0 GET script https://backcom.io/_next/static/chunks/3rmsgflx555q8.js -> 200",
+  "1x step0 GET script https://backcom.io/_next/static/chunks/turbopack-3whsdrr2fvuze.js -> 200",
+  "1x step0 GET script https://backcom.io/_next/static/chunks/3oydny16h041t.js -> 200",
+  "1x step0 GET script https://backcom.io/_next/static/chunks/34ns1_wdcmu68.js -> 200",
+  "1x step0 GET script https://backcom.io/_next/static/chunks/3zpv-smfm7y5p.js -> 200",
+  "1x step0 GET script https://backcom.io/_next/static/chunks/3uav081ov7jhd.js -> 200",
+  "1x step0 GET script https://backcom.io/_next/static/chunks/0mq4pou7nkrw4.js -> 200",
+  "1x step0 GET script https://backcom.io/_next/static/chunks/0lndga4314193.js -> 200",
+  "1x step0 GET script https://backcom.io/_next/static/chunks/42ujrnudpb9f-.js -> 200",
+  "1x step0 GET script https://backcom.io/cdn-cgi/challenge-platform/scripts/jsd/main.js -> 302",
+  "1x step0 GET other https://backcom.io/wp-content/uploads/2025/05/backcom_icon.svg -> 200",
+  "1x step0 GET script https://backcom.io/cdn-cgi/challenge-platform/h/g/scripts/jsd/b9d4778be3d9/main.js -> 200",
+  "1x step1 POST xhr https://backcom.io/cdn-cgi/challenge-platform/h/g/jsd/oneshot/b9d4778be3d9/0.39562031601855996:1796092232:MOj9EjnDZqfeAKayg8OMlGWYd8eHIiX3rbzg05uQvI8/a62f2b267875fd8f -> 200",
+  "1x step1 GET fetch https://backcom.io/api/post-rating -> 200",
+  "1x step2 GET fetch https://backcom.io/cdn-cgi/trace -> 200",
+  "1x step3 POST ping https://www.google-analytics.com/g/collect -> 204"
+ ],
+ "networkCount": 77
+}

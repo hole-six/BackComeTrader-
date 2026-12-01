@@ -1,0 +1,265 @@
+{
+ "slug": "cach-chuyen-ib-doi-tac-xm-de-nhan-hoan-phi",
+ "lang": "vi",
+ "url": "/vi/cach-chuyen-ib-doi-tac-xm-de-nhan-hoan-phi",
+ "title": "Cách Chuyển IB/Đối Tác XM Để Nhận Hoàn Phí",
+ "seoTitle": "Cách Chuyển IB/Đối Tác XM Để Nhận Hoàn Phí - BackComTrader",
+ "description": "Chuyển IB/đối tác XM là việc liên kết tài khoản giao dịch với một đối tác mới để được hỗ trợ và nhận hoàn phí.",
+ "excerpt": "Chuyển IB/đối tác XM là việc liên kết tài khoản giao dịch với một đối tác mới để…",
+ "category": "hoan-phi",
+ "categoryName": "Hoàn Phí & Ưu Đãi",
+ "categories": [
+  "hoan-phi",
+  "forex",
+  "xm"
+ ],
+ "tags": [
+  "Forex",
+  "XM"
+ ],
+ "author": "mrdat",
+ "reviewer": "",
+ "published": "2026-08-10",
+ "updated": "2026-08-20",
+ "publishedAt": "2026-08-10T06:20:18+00:00",
+ "updatedAt": "2026-08-20T06:20:53+00:00",
+ "readingMinutes": 12,
+ "cover": "/assets/img/posts/uploads/2026/08/chuyen-IBdoi-tac-XM-768x432.webp",
+ "coverAlt": "Cách chuyển IB/đối tác XM để nhận hoàn phí",
+ "coverCard": "/assets/img/posts/uploads/2026/08/chuyen-IBdoi-tac-XM-300x169.webp",
+ "summaryLabel": "Tóm tắt",
+ "summary": "Chuyển IB/đối tác XM là việc liên kết tài khoản giao dịch với một đối tác mới để được hỗ trợ và nhận hoàn phí.",
+ "toc": [
+  {
+   "id": "chuyen_ibdoi_tac_xm_la_gi",
+   "text": "Chuyển IB/đối tác XM là gì?",
+   "level": 2
+  },
+  {
+   "id": "ib_xm_co_vai_tro_nhu_the_nao",
+   "text": "IB XM có vai trò như thế nào?",
+   "level": 3
+  },
+  {
+   "id": "chuyen_ib_xm_co_phai_thay_doi_tai_khoan_cu_khong",
+   "text": "Chuyển IB XM có phải thay đổi tài khoản cũ không?",
+   "level": 3
+  },
+  {
+   "id": "khi_nao_nen_chuyen_doi_tac_xm",
+   "text": "Khi nào nên chuyển đối tác XM?",
+   "level": 2
+  },
+  {
+   "id": "da_co_tai_khoan_xm_nhung_chua_lien_ket_voi_ib_hoan_phi",
+   "text": "Đã có tài khoản XM nhưng chưa liên kết với IB hoàn phí",
+   "level": 3
+  },
+  {
+   "id": "tai_khoan_dang_thuoc_mot_doi_tac_xm_khac",
+   "text": "Tài khoản đang thuộc một đối tác XM khác",
+   "level": 3
+  },
+  {
+   "id": "truong_hop_khong_can_thuc_hien_chuyen_doi_tac",
+   "text": "Trường hợp không cần thực hiện chuyển đối tác",
+   "level": 3
+  },
+  {
+   "id": "huong_dan_cach_chuyen_ibdoi_tac_xm_qua_backcomio",
+   "text": "Hướng dẫn cách chuyển IB/đối tác XM qua BackComTrader",
+   "level": 2
+  },
+  {
+   "id": "buoc_1_dang_nhap_khu_vuc_thanh_vien_xm",
+   "text": "Bước 1: Đăng nhập khu vực thành viên XM",
+   "level": 3
+  },
+  {
+   "id": "buoc_2_chon_mo_them_tai_khoan_giao_dich_xm",
+   "text": "Bước 2: Chọn mở thêm tài khoản giao dịch XM",
+   "level": 3
+  },
+  {
+   "id": "buoc_3_chon_loai_tai_khoan_va_nhap_ma_doi_tac_backcom",
+   "text": "Bước 3: Chọn loại tài khoản và nhập mã đối tác Backcom",
+   "level": 3
+  },
+  {
+   "id": "buoc_4_tao_mat_khau_va_luu_thong_tin_tai_khoan_moi",
+   "text": "Bước 4: Tạo mật khẩu và lưu thông tin tài khoản mới",
+   "level": 3
+  },
+  {
+   "id": "cach_kiem_tra_va_kich_hoat_nhan_hoan_phi_xm",
+   "text": "Cách kiểm tra và kích hoạt nhận hoàn phí XM",
+   "level": 2
+  },
+  {
+   "id": "kiem_tra_tai_khoan_xm_da_lien_ket_backcom_chua",
+   "text": "Kiểm tra tài khoản XM đã liên kết Backcom chưa",
+   "level": 3
+  },
+  {
+   "id": "kiem_tra_backcom_xm",
+   "text": "Kiểm tra Backcom XM",
+   "level": 3
+  },
+  {
+   "id": "bat_dau_giao_dich_tren_dung_tai_khoan_moi",
+   "text": "Bắt đầu giao dịch trên đúng tài khoản mới",
+   "level": 3
+  },
+  {
+   "id": "theo_doi_tien_hoan_tren_he_thong_backcom",
+   "text": "Theo dõi tiền hoàn trên hệ thống BackComTrader",
+   "level": 3
+  },
+  {
+   "id": "khong_chuyen_duoc_doi_tac_xm_phai_lam_sao",
+   "text": "Không chuyển được đối tác XM phải làm sao?",
+   "level": 2
+  },
+  {
+   "id": "khong_thay_o_nhap_ma_gioi_thieu",
+   "text": "Không thấy ô nhập mã giới thiệu",
+   "level": 3
+  },
+  {
+   "id": "da_nhap_ma_nhung_tai_khoan_chua_thuoc_backcom",
+   "text": "Đã nhập mã nhưng tài khoản chưa thuộc Backcom",
+   "level": 3
+  },
+  {
+   "id": "giao_dich_roi_nhung_chua_thay_tien_hoan",
+   "text": "Giao dịch rồi nhưng chưa thấy tiền hoàn",
+   "level": 3
+  },
+  {
+   "id": "nhung_luu_y_khi_chuyen_ib_xm",
+   "text": "Những lưu ý khi chuyển IB XM",
+   "level": 2
+  },
+  {
+   "id": "tong_ket",
+   "text": "Tổng kết",
+   "level": 2
+  },
+  {
+   "id": "cau_hoi_thuong_gap_faq",
+   "text": "Câu hỏi thường gặp (FAQ)",
+   "level": 2
+  },
+  {
+   "id": "co_the_doi_truc_tiep_ib_tren_tai_khoan_xm_cu_khong",
+   "text": "Có thể đổi trực tiếp IB trên tài khoản XM cũ không?",
+   "level": 3
+  },
+  {
+   "id": "chuyen_ib_xm_co_can_dang_ky_lai_ho_so_khong",
+   "text": "Chuyển IB XM có cần đăng ký lại hồ sơ không?",
+   "level": 3
+  },
+  {
+   "id": "tai_khoan_xm_cu_co_tiep_tuc_su_dung_duoc_khong",
+   "text": "Tài khoản XM cũ có tiếp tục sử dụng được không?",
+   "level": 3
+  },
+  {
+   "id": "tien_va_lenh_co_tu_chuyen_sang_tai_khoan_moi_khong",
+   "text": "Tiền và lệnh có tự chuyển sang tài khoản mới không?",
+   "level": 3
+  },
+  {
+   "id": "lam_sao_biet_tai_khoan_da_lien_ket_backcom",
+   "text": "Làm sao biết tài khoản đã liên kết BackComTrader?",
+   "level": 3
+  },
+  {
+   "id": "giao_dich_truoc_khi_lien_ket_co_duoc_hoan_phi_khong",
+   "text": "Giao dịch trước khi liên kết có được hoàn phí không?",
+   "level": 3
+  },
+  {
+   "id": "vi_sao_chua_thay_tien_hoan",
+   "text": "Vì sao chưa thấy tiền hoàn?",
+   "level": 3
+  },
+  {
+   "id": "chuyen_ib_xm_co_anh_huong_den_giao_dich_khong",
+   "text": "Chuyển IB XM có ảnh hưởng đến giao dịch không?",
+   "level": 3
+  }
+ ],
+ "html": "<p>Nếu đã có tài khoản XM nhưng chưa liên kết với đối tác hoàn phí, trader có thể mở thêm một tài khoản giao dịch MT4 hoặc MT5 trong hồ sơ XM hiện tại và nhập mã đối tác BackComTrader.</p>\n<p>Cần lưu ý, XM không hỗ trợ thay đổi trực tiếp IB trên tài khoản giao dịch cũ. Vì vậy, để được ghi nhận hoàn phí, trader cần:</p>\n<ol start=\"1\"><li>Mở thêm tài khoản giao dịch XM.</li><li>Nhập đúng mã đối tác khi tạo tài khoản.</li><li>Kiểm tra trạng thái liên kết.</li><li>Giao dịch trên đúng tài khoản mới.</li></ol>\n<p>Nội dung dưới đây sẽ hướng dẫn chi tiết cách <a href=\"/vi/broker/xm\">chuyển IB/đối tác XM</a>, kiểm tra liên kết và kích hoạt nhận hoàn phí.</p>\n<h2 id=\"chuyen_ibdoi_tac_xm_la_gi\">Chuyển IB/Đối Tác XM Là Gì?</h2>\n<p>Chuyển IB/đối tác XM là việc liên kết tài khoản giao dịch với một đối tác mới để được hỗ trợ và nhận hoàn phí.</p>\n<p>XM thường không cho đổi trực tiếp IB trên tài khoản MT4/MT5 cũ. Vì vậy, trader cần mở thêm một tài khoản giao dịch mới trong hồ sơ XM hiện tại, nhập mã đối tác BackComTrader và kiểm tra liên kết trước khi giao dịch.</p>\n<h3 id=\"ib_xm_co_vai_tro_nhu_the_nao\">IB XM Có Vai Trò Như Thế Nào?</h3>\n<figure><img width=\"1024\" height=\"576\" src=\"/assets/img/posts/uploads/2026/08/IB-XM-1024x576.webp\" alt=\"Vai trò của IB XM trong cơ chế hoàn phí\" loading=\"lazy\" decoding=\"async\"><figcaption>Vai trò của IB XM trong cơ chế hoàn phí</figcaption></figure>\n<p>IB là đối tác giới thiệu trader đến XM. Khi tài khoản phát sinh giao dịch hợp lệ:</p>\n<ul><li>XM ghi nhận khối lượng giao dịch.</li><li>XM trả hoa hồng cho IB.</li><li>Backcom chia lại một phần hoa hồng cho trader dưới dạng hoàn phí.</li></ul>\n<p>Tiền hoàn được tính theo giao dịch hợp lệ, không phụ thuộc lệnh lãi hay thua.</p>\n<h3 id=\"chuyen_ib_xm_co_phai_thay_doi_tai_khoan_cu_khong\">Chuyển IB XM Có Phải Thay Đổi Tài Khoản Cũ Không?</h3>\n<p>Không. Trader không cần xóa hồ sơ XM hoặc đăng ký lại thông tin cá nhân.</p>\n<p>Tuy nhiên, tài khoản MT4/MT5 cũ thường không thể đổi trực tiếp sang IB mới. Trader cần mở thêm một tài khoản giao dịch trong cùng hồ sơ XM và nhập mã đối tác ngay khi tạo.</p>\n<p>Cần lưu ý:</p>\n<ul><li>Tài khoản cũ vẫn hoạt động bình thường.</li><li>Tài khoản mới có ID và server riêng.</li><li>Lệnh và số dư không tự động chuyển sang tài khoản mới.</li><li>Giao dịch trên tài khoản cũ không tự động được tính hoàn phí qua BackComTrader.</li></ul>\n<h2 id=\"khi_nao_nen_chuyen_doi_tac_xm\">Khi Nào Nên Chuyển Đối Tác XM?</h2>\n<p>Trader nên chuyển đối tác XM khi tài khoản hiện tại chưa được liên kết với hệ thống hoàn phí hoặc đang thuộc một IB khác. Trước khi thực hiện, nên kiểm tra ID giao dịch để tránh mở thêm tài khoản không cần thiết.</p>\n<figure><img width=\"1024\" height=\"576\" src=\"/assets/img/posts/uploads/2026/08/khi-nao-nen-chuyen-doi-tac-XM-1024x576.webp\" alt=\"Khi nào nên chuyển đối tác XM?\" loading=\"lazy\" decoding=\"async\"><figcaption>Khi nào nên chuyển đối tác XM?</figcaption></figure>\n<h3 id=\"da_co_tai_khoan_xm_nhung_chua_lien_ket_voi_ib_hoan_phi\">Đã Có Tài Khoản XM Nhưng Chưa Liên Kết Với IB Hoàn Phí</h3>\n<p>Nên chuyển đối tác khi bạn:</p>\n<ul><li>Đăng ký XM trực tiếp và không nhập mã giới thiệu.</li><li>Đang giao dịch nhưng chưa nhận được hoàn phí.</li><li>Không biết tài khoản hiện tại thuộc IB nào.</li></ul>\n<p>Trong trường hợp này, trader cần mở thêm tài khoản MT4/MT5, nhập mã đối tác BackComTrader và kiểm tra liên kết trước khi giao dịch.</p>\n<h3 id=\"tai_khoan_dang_thuoc_mot_doi_tac_xm_khac\">Tài Khoản Đang Thuộc Một Đối Tác XM Khác</h3>\n<p>Nếu tài khoản cũ đang thuộc IB khác, trader thường không thể đổi trực tiếp mã đối tác trên ID đó.</p>\n<p>Cách phù hợp là:</p>\n<ol start=\"1\"><li>Giữ nguyên tài khoản cũ.</li><li>Mở thêm tài khoản giao dịch mới.</li><li>Nhập mã đối tác BackComTrader.</li><li>Giao dịch trên tài khoản đã được xác nhận liên kết.</li></ol>\n<h3 id=\"truong_hop_khong_can_thuc_hien_chuyen_doi_tac\">Trường Hợp Không Cần Thực Hiện Chuyển Đối Tác</h3>\n<p>Trader không cần chuyển IB XM nếu:</p>\n<ul><li>Chưa có tài khoản XM và có thể đăng ký mới qua BackComTrader.</li><li>Tài khoản hiện tại đã được xác nhận thuộc hệ thống BackComTrader.</li><li>Chỉ sử dụng tài khoản demo.</li><li>Không có nhu cầu nhận hoàn phí.</li></ul>\n<p>Nếu chưa chắc chắn, hãy kiểm tra ID XM trước khi mở thêm tài khoản mới.</p>\n<p>Nếu bạn chưa có tài khoản XM, hãy đăng ký bằng thông tin dưới đây để được nhận&nbsp;<strong>BackComTrader 90%</strong>&nbsp;khi giao dịch.</p>\n<aside data-block=\"broker-cta\" data-broker=\"XM\" data-code=\"BCGLOBAL\" data-copy-url=\"https://go.backcom.io/xm\" data-source=\"elementor\"><img width=\"614\" height=\"614\" src=\"/assets/img/posts/uploads/2025/12/xm.webp\" alt=\"XM\" loading=\"lazy\" decoding=\"async\"><p>Đăng ký tài khoản XM để hưởng <b>BONUS </b>dành cho người mới và nhận hoàn tới <b>90% hoa hồng IB</b> từ BackComTrader ngay hôm nay!</p>\n<p data-role=\"code\">Mã: <code>BCGLOBAL</code></p>\n<div data-role=\"timer\" data-elementor-id=\"e217602\" data-evergreen-interval=\"165540\"></div>\n<a href=\"https://go.backcom.io/xm\" target=\"_blank\" rel=\"sponsored nofollow noopener\" data-role=\"button\">Đăng Ký Tài Khoản XM</a></aside>\n<h2 id=\"huong_dan_cach_chuyen_ibdoi_tac_xm_qua_backcomio\">Hướng Dẫn Cách Chuyển IB/Đối Tác XM Qua BackComTrader</h2>\n<p>Để chuyển IB/đối tác XM, trader không cần tạo lại hồ sơ mới. Thay vào đó, hãy đăng nhập tài khoản XM hiện tại, mở thêm một tài khoản giao dịch và nhập mã đối tác BackComTrader trong quá trình thiết lập.</p>\n<h3 id=\"buoc_1_dang_nhap_khu_vuc_thanh_vien_xm\">Bước 1: Đăng Nhập Khu Vực Thành Viên XM</h3>\n<p>Truy cập website hoặc ứng dụng XM chính thức và đăng nhập bằng tài khoản hiện có.</p>\n<p>Trước khi thực hiện, nên kiểm tra:</p>\n<ul><li>Hồ sơ đã được xác minh.</li><li>Tài khoản vẫn hoạt động bình thường.</li><li>Không nhầm với tài khoản demo.</li></ul>\n<h3 id=\"buoc_2_chon_mo_them_tai_khoan_giao_dich_xm\">Bước 2: Chọn Mở Thêm Tài Khoản Giao Dịch XM</h3>\n<p>Trong khu vực quản lý tài khoản, chọn chức năng <strong>mở thêm tài khoản giao dịch thực</strong>.</p>\n<p>Trader chỉ cần tạo thêm một tài khoản MT4 hoặc MT5 trong cùng hồ sơ XM, không cần đăng ký lại thông tin cá nhân.</p>\n<h3 id=\"buoc_3_chon_loai_tai_khoan_va_nhap_ma_doi_tac_backcom\">Bước 3: Chọn Loại Tài Khoản Và Nhập Mã Đối Tác Backcom</h3>\n<p>Tiếp tục thiết lập các thông tin:</p>\n<ul><li>Nền tảng MT4 hoặc MT5.</li><li>Loại tài khoản.</li><li>Đồng tiền cơ sở.</li><li>Mức đòn bẩy.</li><li>Mã đối tác BackComTrader.</li></ul>\n<p>Hãy nhập đúng mã đối tác ngay tại bước này, vì tài khoản đã tạo thường không thể bổ sung hoặc thay đổi IB trực tiếp sau đó.</p>\n<h3 id=\"buoc_4_tao_mat_khau_va_luu_thong_tin_tai_khoan_moi\">Bước 4: Tạo Mật Khẩu Và Lưu Thông Tin Tài Khoản Mới</h3>\n<p>Hoàn tất thiết lập mật khẩu và lưu lại:</p>\n<ol start=\"1\"><li>ID tài khoản MT4/MT5.</li><li>Server giao dịch.</li><li>Loại tài khoản.</li><li>Mật khẩu đăng nhập.</li></ol>\n<p>Sau khi tạo xong, trader nên kiểm tra tài khoản đã liên kết BackComTrader thành công trước khi nạp tiền hoặc giao dịch khối lượng lớn.</p>\n<p>Nếu bạn cần hướng dẫn chi tiết hơn cách chuyển IB/đối tác XM có thể tham khảo video dưới dấy:</p>\n<figure data-block=\"video\"><iframe title=\"Backcom XM | Hướng Dẫn Chuyển Đối Tác XM (Tạo Tài Khoản MT4, MT5) Để Nhận Backcom 90% Từ Backcom.io\" width=\"800\" height=\"450\" src=\"https://www.youtube-nocookie.com/embed/m54aacypP4Q?feature=oembed\" allow=\"accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share\" referrerpolicy=\"strict-origin-when-cross-origin\" allowfullscreen loading=\"lazy\"></iframe></figure>\n<h2 id=\"cach_kiem_tra_va_kich_hoat_nhan_hoan_phi_xm\">Cách Kiểm Tra Và Kích Hoạt Nhận Hoàn Phí XM</h2>\n<p>Sau khi mở tài khoản XM mới và nhập mã đối tác BackComTrader, trader cần kiểm tra liên kết trước khi giao dịch. Việc này giúp bảo đảm khối lượng phát sinh được ghi nhận để tính hoàn phí.</p>\n<h3 id=\"kiem_tra_tai_khoan_xm_da_lien_ket_backcom_chua\">Kiểm Tra Tài Khoản XM Đã Liên Kết Backcom Chưa</h3>\n<p>Truy cập công cụ kiểm tra <strong>XM Checker</strong> của BackComTrader và nhập đúng ID tài khoản MT4/MT5 mới.</p>\n<div data-block=\"checker\" data-broker=\"xm\"><span id=\"kiem_tra_backcom_xm\"></span><p><a href=\"/vi/tools/kiem-tra-tai-khoan?broker=xm\" data-role=\"button\">Mở công cụ kiểm tra tài khoản</a></p>\n</div>\n<p>Kết quả thường gồm:</p>\n<ul><li><strong>Đã liên kết:</strong> Tài khoản đã thuộc hệ thống BackComTrader.</li><li><strong>Chưa liên kết:</strong> Dữ liệu chưa cập nhật hoặc tài khoản chưa nhập đúng mã đối tác.</li></ul>\n<p>Nếu chưa được ghi nhận, trader nên kiểm tra lại ID hoặc liên hệ BackComTrader trước khi giao dịch.</p>\n<h3 id=\"bat_dau_giao_dich_tren_dung_tai_khoan_moi\">Bắt Đầu Giao Dịch Trên Đúng Tài Khoản Mới</h3>\n<p>Sau khi xác nhận liên kết thành công, hãy đăng nhập MT4/MT5 bằng:</p>\n<ol start=\"1\"><li>ID tài khoản mới.</li><li>Đúng mật khẩu giao dịch.</li><li>Đúng server XM.</li></ol>\n<p>Chỉ các lệnh phát sinh trên tài khoản đã liên kết mới được xét tính hoàn phí. Giao dịch trên tài khoản cũ không tự động được ghi nhận.</p>\n<h3 id=\"theo_doi_tien_hoan_tren_he_thong_backcom\">Theo Dõi Tiền Hoàn Trên Hệ Thống Backcom</h3>\n<p>Sau khi lệnh được đóng và hoàn tất đối soát, trader có thể kiểm tra:</p>\n<ul><li>Khối lượng giao dịch.</li><li>Sản phẩm đã giao dịch.</li><li>Số tiền hoàn được ghi nhận.</li><li>Trạng thái thanh toán.</li></ul>\n<p>Nếu chưa thấy dữ liệu, hãy chờ hết chu kỳ cập nhật hoặc liên hệ BackComTrader và cung cấp ID tài khoản cùng thông tin lệnh để được kiểm tra.</p>\n<h2 id=\"khong_chuyen_duoc_doi_tac_xm_phai_lam_sao\">Không Chuyển Được Đối Tác XM Phải Làm Sao?</h2>\n<figure><img width=\"1024\" height=\"576\" src=\"/assets/img/posts/uploads/2026/08/khong-chuyen-duoc-XM-1024x576.webp\" alt=\"Không chuyển được đối tác XM phải làm sao?\" loading=\"lazy\" decoding=\"async\"><figcaption>Không chuyển được đối tác XM phải làm sao?</figcaption></figure>\n<p>Nếu tài khoản XM chưa được liên kết với BackComTrader, trader không nên giao dịch khối lượng lớn. Hãy kiểm tra lại quá trình tạo tài khoản, mã đối tác và ID MT4/MT5 trước khi liên hệ hỗ trợ.</p>\n<p>Nếu tài khoản không đủ điều kiện chuyển, trader có thể đăng ký tài khoản <a href=\"https://www.xmvntrader.com/vn/register/profile-account?utm_source=backcom.io&amp;utm_content=1306342&amp;utm_medium=affiliate&amp;clickid=f5dfd4e2-bd93-4950-9619-2e46f8d08687\">XM</a> mới qua liên kết của <a href=\"/vi\">BackComTrader</a>.</p>\n<h3 id=\"khong_thay_o_nhap_ma_gioi_thieu\">Không Thấy Ô Nhập Mã Giới Thiệu</h3>\n<p>Trường hợp không thấy mục nhập mã đối tác, trader nên:</p>\n<ol start=\"1\"><li>Kiểm tra đang chọn <strong>mở thêm tài khoản giao dịch thực</strong>.</li><li>Thử thao tác trên website hoặc trình duyệt khác.</li><li>Tìm các mục như <strong>Partner Code</strong>, <strong>Referral Code</strong> hoặc <strong>Mã đối tác</strong>.</li><li>Liên hệ BackComTrader để được hướng dẫn theo giao diện XM hiện tại.</li></ol>\n<p>Không nên hoàn tất tạo tài khoản nếu chưa chắc chắn mã đối tác đã được nhập đúng.</p>\n<h3 id=\"da_nhap_ma_nhung_tai_khoan_chua_thuoc_backcom\">Đã Nhập Mã Nhưng Tài Khoản Chưa Thuộc Backcom<br></h3>\n<p>Nếu tài khoản chưa được hệ thống ghi nhận, hãy:</p>\n<ul><li>Kiểm tra đúng ID MT4/MT5 mới.</li><li>Xác nhận mã đối tác không bị nhập sai.</li><li>Chờ hệ thống cập nhật dữ liệu.</li><li>Gửi ID tài khoản cho BackComTrader kiểm tra.</li></ul>\n<p>Nếu tài khoản được tạo sai mã, trader có thể cần mở thêm một tài khoản mới và thực hiện lại đúng quy trình.</p>\n<h3 id=\"giao_dich_roi_nhung_chua_thay_tien_hoan\">Giao Dịch Rồi Nhưng Chưa Thấy Tiền Hoàn</h3>\n<p>Tiền hoàn có thể chưa hiển thị do lệnh chưa đóng hoặc dữ liệu chưa hoàn tất đối soát. Trader cần kiểm tra:</p>\n<ul><li>Giao dịch có thực hiện trên đúng tài khoản đã liên kết không?</li><li>Lệnh đã đóng hoàn toàn chưa?</li><li>Khối lượng và sản phẩm có đủ điều kiện hoàn phí không?</li><li>Hệ thống đã đến thời điểm cập nhật chưa?</li></ul>\n<p>Nếu vẫn chưa được ghi nhận, hãy cung cấp ID tài khoản, mã lệnh, sản phẩm và khối lượng giao dịch để BackComTrader hỗ trợ kiểm tra. Không cung cấp mật khẩu hoặc mã xác thực tài khoản.</p>\n<h2 id=\"nhung_luu_y_khi_chuyen_ib_xm\">Những Lưu Ý Khi Chuyển IB XM</h2>\n<figure><img width=\"1024\" height=\"576\" src=\"/assets/img/posts/uploads/2026/08/nhung-luu-y-1024x576.webp\" alt=\"Những lưu ý quan trọng khi chuyển IB XM\" loading=\"lazy\" decoding=\"async\"><figcaption>Những lưu ý quan trọng khi chuyển IB XM</figcaption></figure>\n<p>Hoàn phí chỉ giúp giảm một phần chi phí giao dịch, không ảnh hưởng đến kết quả lãi lỗ và không loại bỏ rủi ro thị trường.</p>\n<h2 id=\"tong_ket\">Tổng Kết</h2>\n<p>Để chuyển IB/đối tác XM và nhận hoàn phí, trader cần mở thêm một tài khoản MT4/MT5 trong hồ sơ XM hiện tại, nhập đúng mã đối tác BackComTrader và kiểm tra liên kết trước khi giao dịch.</p>\n<p>Quy trình gồm:</p>\n<ol start=\"1\"><li>Đăng nhập tài khoản XM.</li><li>Mở thêm tài khoản giao dịch mới.</li><li>Nhập mã đối tác BackComTrader.</li><li>Kiểm tra ID đã liên kết thành công.</li><li>Giao dịch trên đúng tài khoản mới.</li><li>Theo dõi tiền hoàn trên hệ thống BackComTrader.</li></ol>\n<p>Trader không nên giao dịch khối lượng lớn khi tài khoản chưa được xác nhận. Đồng thời, cần lưu ý các lệnh phát sinh trên tài khoản cũ thường không được tính hoàn phí qua đối tác mới.</p>\n<p>Nếu bạn đang giao dịch trên XM mà chưa được hoàn phí thì có thể tham khảo chương trình hoàn phí XM của chúng tôi tại đây:&nbsp;<a href=\"/vi/broker/xm\">https://backcom.io/broker/xm</a></p>\n<h2 id=\"cau_hoi_thuong_gap_faq\">Câu Hỏi Thường Gặp (FAQ)</h2>\n<div data-block=\"faq\"><details open><summary><h3 id=\"co_the_doi_truc_tiep_ib_tren_tai_khoan_xm_cu_khong\">Có Thể Đổi Trực Tiếp IB Trên Tài Khoản XM Cũ Không?</h3>\n</summary><div data-role=\"answer\"><p>Không. Trader cần mở thêm tài khoản MT4/MT5 mới trong hồ sơ XM hiện tại và nhập mã đối tác khi tạo.</p>\n</div>\n</details>\n<details><summary><h3 id=\"chuyen_ib_xm_co_can_dang_ky_lai_ho_so_khong\">Chuyển IB XM Có Cần Đăng Ký Lại Hồ Sơ Không?</h3>\n</summary><div data-role=\"answer\"><p>Không. Bạn vẫn sử dụng hồ sơ XM cũ, chỉ mở thêm một tài khoản giao dịch mới.</p>\n</div>\n</details>\n<details><summary><h3 id=\"tai_khoan_xm_cu_co_tiep_tuc_su_dung_duoc_khong\">Tài Khoản XM Cũ Có Tiếp Tục Sử Dụng Được Không?</h3>\n</summary><div data-role=\"answer\"><p>Có. Tuy nhiên, giao dịch trên tài khoản cũ không tự động được tính hoàn phí qua BackComTrader.</p>\n</div>\n</details>\n<details><summary><h3 id=\"tien_va_lenh_co_tu_chuyen_sang_tai_khoan_moi_khong\">Tiền Và Lệnh Có Tự Chuyển Sang Tài Khoản Mới Không?</h3>\n</summary><div data-role=\"answer\"><p>Không. Tài khoản cũ và mới có ID, server, số dư và lịch sử riêng.</p>\n</div>\n</details>\n<details><summary><h3 id=\"lam_sao_biet_tai_khoan_da_lien_ket_backcom\">Làm Sao Biết Tài Khoản Đã Liên Kết Backcom?</h3>\n</summary><div data-role=\"answer\"><p>Nhập ID MT4/MT5 mới vào công cụ kiểm tra XM của BackComTrader. Chỉ nên giao dịch sau khi liên kết được xác nhận.</p>\n</div>\n</details>\n<details><summary><h3 id=\"giao_dich_truoc_khi_lien_ket_co_duoc_hoan_phi_khong\">Giao Dịch Trước Khi Liên Kết Có Được Hoàn Phí Không?</h3>\n</summary><div data-role=\"answer\"><p>Thông thường không. Hoàn phí chỉ áp dụng cho giao dịch hợp lệ trên tài khoản đã liên kết đúng đối tác.</p>\n</div>\n</details>\n<details><summary><h3 id=\"vi_sao_chua_thay_tien_hoan\">Vì Sao Chưa Thấy Tiền Hoàn?</h3>\n</summary><div data-role=\"answer\"><p>Một số nguyên nhân thường gặp:</p>\n<ul><li>Lệnh chưa đóng.</li><li>Giao dịch nhầm tài khoản.</li><li>Dữ liệu chưa đối soát.</li><li>Tài khoản chưa liên kết đúng.</li><li>Giao dịch chưa đủ điều kiện hoàn phí.</li></ul>\n</div>\n</details>\n<details><summary><h3 id=\"chuyen_ib_xm_co_anh_huong_den_giao_dich_khong\">Chuyển IB XM Có Ảnh Hưởng Đến Giao Dịch Không?</h3>\n</summary><div data-role=\"answer\"><p>Không. Kết quả lãi lỗ và điều kiện giao dịch vẫn phụ thuộc vào loại tài khoản, sản phẩm và thị trường.</p>\n</div>\n</details>\n</div>\n<aside data-block=\"top-brokers\" aria-label=\"Top sàn Forex uy tín 2026\"><p data-role=\"badge\">★ Đề xuất</p>\n<p data-role=\"title\">Top sàn Forex uy tín 2026</p>\n<ul><li><a href=\"https://go.backcom.io/exness\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/01/exness.webp\" alt=\"Exness\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Exness</strong><span data-role=\"rating\">4.9</span><span data-role=\"label\">100% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://go.backcom.io/xm\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/12/xm.webp\" alt=\"XM\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>XM</strong><span data-role=\"rating\">4.8</span><span data-role=\"label\">90% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://go.backcom.io/hfm\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/05/hfm.webp\" alt=\"HFM\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>HFM</strong><span data-role=\"rating\">4.7</span><span data-role=\"label\">100% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://go.backcom.io/vantage\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/03/idQAXq_VIl_logos.webp\" alt=\"Vantage\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Vantage</strong><span data-role=\"rating\">4.6</span><span data-role=\"label\">100% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://ic.com/?camp=95095\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/08/ICMarkets.webp\" alt=\"IC Markets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>IC Markets</strong><span data-role=\"rating\">4.6</span><span data-role=\"label\">Hoàn phí $4 / lot</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://vtm.pro/la5-com/vi/0kpZyuRX\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/04/vtmarkets.webp\" alt=\"VTMarkets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>VTMarkets</strong><span data-role=\"rating\">4.5</span><span data-role=\"label\">100% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://go.backcom.io/ecmarkets\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/04/ec-markets.webp\" alt=\"ECMarkets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>ECMarkets</strong><span data-role=\"rating\">4.4</span><span data-role=\"label\">100% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://ultgo.com/la-com/ENGLISH/BX0KiiF3\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/12/ultima.webp\" alt=\"Ultima\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Ultima</strong><span data-role=\"rating\">4.4</span><span data-role=\"label\">100% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li></ul>\n</aside>",
+ "faq": [
+  {
+   "q": "Có thể đổi trực tiếp IB trên tài khoản XM cũ không?",
+   "a": "Không. Trader cần mở thêm tài khoản MT4/MT5 mới trong hồ sơ XM hiện tại và nhập mã đối tác khi tạo."
+  },
+  {
+   "q": "Chuyển IB XM có cần đăng ký lại hồ sơ không?",
+   "a": "Không. Bạn vẫn sử dụng hồ sơ XM cũ, chỉ mở thêm một tài khoản giao dịch mới."
+  },
+  {
+   "q": "Tài khoản XM cũ có tiếp tục sử dụng được không?",
+   "a": "Có. Tuy nhiên, giao dịch trên tài khoản cũ không tự động được tính hoàn phí qua BackComTrader."
+  },
+  {
+   "q": "Tiền và lệnh có tự chuyển sang tài khoản mới không?",
+   "a": "Không. Tài khoản cũ và mới có ID, server, số dư và lịch sử riêng."
+  },
+  {
+   "q": "Làm sao biết tài khoản đã liên kết BackComTrader?",
+   "a": "Nhập ID MT4/MT5 mới vào công cụ kiểm tra XM của BackComTrader. Chỉ nên giao dịch sau khi liên kết được xác nhận."
+  },
+  {
+   "q": "Giao dịch trước khi liên kết có được hoàn phí không?",
+   "a": "Thông thường không. Hoàn phí chỉ áp dụng cho giao dịch hợp lệ trên tài khoản đã liên kết đúng đối tác."
+  },
+  {
+   "q": "Vì sao chưa thấy tiền hoàn?",
+   "a": "Một số nguyên nhân thường gặp: Lệnh chưa đóng.; Giao dịch nhầm tài khoản.; Dữ liệu chưa đối soát.; Tài khoản chưa liên kết đúng.; Giao dịch chưa đủ điều kiện hoàn phí."
+  },
+  {
+   "q": "Chuyển IB XM có ảnh hưởng đến giao dịch không?",
+   "a": "Không. Kết quả lãi lỗ và điều kiện giao dịch vẫn phụ thuộc vào loại tài khoản, sản phẩm và thị trường."
+  }
+ ],
+ "related": [
+  "vao-cac-san-bang-1-1-1-1",
+  "the5ers-review",
+  "quan-ly-rui-ro-trade-quy"
+ ],
+ "alternates": {
+  "vi": "/vi/cach-chuyen-ib-doi-tac-xm-de-nhan-hoan-phi",
+  "en": "/en/how-to-transfer-xm-ib-partner-for-rebates"
+ },
+ "blocks": [
+  "broker-cta",
+  "checker",
+  "faq",
+  "top-brokers",
+  "video"
+ ],
+ "source": "https://backcom.io/vi/cach-chuyen-ib-doi-tac-xm-de-nhan-hoan-phi",
+ "listReadingMinutes": 11,
+ "images": [
+  "/assets/img/posts/uploads/2026/08/IB-XM-1024x576.webp",
+  "/assets/img/posts/uploads/2026/08/khi-nao-nen-chuyen-doi-tac-XM-1024x576.webp",
+  "/assets/img/posts/uploads/2025/12/xm.webp",
+  "/assets/img/posts/uploads/2026/08/khong-chuyen-duoc-XM-1024x576.webp",
+  "/assets/img/posts/uploads/2026/08/nhung-luu-y-1024x576.webp",
+  "/assets/img/posts/uploads/2026/01/exness.webp",
+  "/assets/img/posts/uploads/2025/05/hfm.webp",
+  "/assets/img/posts/uploads/2026/03/idQAXq_VIl_logos.webp",
+  "/assets/img/posts/uploads/2026/08/ICMarkets.webp",
+  "/assets/img/posts/uploads/2026/04/vtmarkets.webp",
+  "/assets/img/posts/uploads/2026/04/ec-markets.webp",
+  "/assets/img/posts/uploads/2025/12/ultima.webp"
+ ],
+ "rating": {
+  "score": 5,
+  "count": 2
+ }
+}

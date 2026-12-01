@@ -1,0 +1,283 @@
+{
+ "evidence_id": "ev_ca1b66f942b034e9b38b653404c6a2ec84e7016cdd1921f9800c0b9bbdd64692",
+ "steps": [
+  {
+   "i": 0,
+   "id": "scenario_start",
+   "action": "goto_start",
+   "outcome": "completed",
+   "ms": 2812,
+   "url": "https://backcom.io/vi/broker/exness",
+   "hits": [
+    "- text: \"Đăng ký Exness qua Backcom.io (mã backcomio), bạn nhận lại 100% hoa hồng IB mà Exness trả cho Backcom.io: $7.96/lot vàng (XAUUSD, Standard), cao nhất $34/lot bạc (XAG/USD) — số cập nhật\"",
+    "- paragraph: Số tiền bạn nhận lại cho mỗi lot đã đóng, theo mã và loại tài khoản.",
+    "- paragraph: Chọn loại tài khoản, mã và khối lượng mỗi tháng để xem số tiền bạn nhận lại.",
+    "- button \"10 lot\" [pressed]",
+    "- paragraph: Bạn nhận lại",
+    "- paragraph: $79.6 / tháng",
+    "- paragraph: ≈ $955.2 mỗi năm",
+    "- button \"Standard $79.6\" [pressed]",
+    "- paragraph: Đăng ký Exness qua Backcom.io để nhận lại 100% hoa hồng IB, trả hàng ngày.",
+    "- paragraph: Ví dụĐóng 1 lot vàng (XAUUSD) trên tài khoản Standard, bạn nhận lại $7.96. Đóng 10 lot, nhận $79.6. Số lấy từ bảng hoàn phí ở trên.",
+    "- paragraph: Đăng ký Exness qua Backcom.io để nhận lại 100% hoa hồng IB, trả hàng ngày.",
+    "- paragraph: Backcom.io là nền tảng hoàn phí giao dịch Crypto & Forex dành cho Trader. Chúng tôi giúp nhà đầu tư có thể nhận lại một phần phí giao dịch của mình thông qua Backcom.io."
+   ]
+  },
+  {
+   "i": 1,
+   "id": "wait-calc",
+   "action": "wait_for",
+   "outcome": "completed",
+   "ms": 88,
+   "url": "https://backcom.io/vi/broker/exness",
+   "hits": [
+    "- text: \"Đăng ký Exness qua Backcom.io (mã backcomio), bạn nhận lại 100% hoa hồng IB mà Exness trả cho Backcom.io: $7.96/lot vàng (XAUUSD, Standard), cao nhất $34/lot bạc (XAG/USD) — số cập nhật\"",
+    "- paragraph: Số tiền bạn nhận lại cho mỗi lot đã đóng, theo mã và loại tài khoản.",
+    "- paragraph: Chọn loại tài khoản, mã và khối lượng mỗi tháng để xem số tiền bạn nhận lại.",
+    "- button \"10 lot\" [pressed]",
+    "- paragraph: Bạn nhận lại",
+    "- paragraph: $79.6 / tháng",
+    "- paragraph: ≈ $955.2 mỗi năm",
+    "- button \"Standard $79.6\" [pressed]",
+    "- paragraph: Đăng ký Exness qua Backcom.io để nhận lại 100% hoa hồng IB, trả hàng ngày.",
+    "- paragraph: Ví dụĐóng 1 lot vàng (XAUUSD) trên tài khoản Standard, bạn nhận lại $7.96. Đóng 10 lot, nhận $79.6. Số lấy từ bảng hoàn phí ở trên.",
+    "- paragraph: Đăng ký Exness qua Backcom.io để nhận lại 100% hoa hồng IB, trả hàng ngày.",
+    "- paragraph: Backcom.io là nền tảng hoàn phí giao dịch Crypto & Forex dành cho Trader. Chúng tôi giúp nhà đầu tư có thể nhận lại một phần phí giao dịch của mình thông qua Backcom.io."
+   ]
+  },
+  {
+   "i": 2,
+   "id": "chip-50",
+   "action": "click",
+   "outcome": "completed",
+   "ms": 222,
+   "url": "https://backcom.io/vi/broker/exness",
+   "hits": [
+    "- text: \"Đăng ký Exness qua Backcom.io (mã backcomio), bạn nhận lại 100% hoa hồng IB mà Exness trả cho Backcom.io: $7.96/lot vàng (XAUUSD, Standard), cao nhất $34/lot bạc (XAG/USD) — số cập nhật\"",
+    "- paragraph: Số tiền bạn nhận lại cho mỗi lot đã đóng, theo mã và loại tài khoản.",
+    "- paragraph: Chọn loại tài khoản, mã và khối lượng mỗi tháng để xem số tiền bạn nhận lại.",
+    "- button \"50 lot\" [pressed]",
+    "- paragraph: Bạn nhận lại",
+    "- paragraph: $398 / tháng",
+    "- paragraph: ≈ $4,776 mỗi năm",
+    "- button \"Standard $398\" [pressed]",
+    "- paragraph: Đăng ký Exness qua Backcom.io để nhận lại 100% hoa hồng IB, trả hàng ngày.",
+    "- paragraph: Ví dụĐóng 1 lot vàng (XAUUSD) trên tài khoản Standard, bạn nhận lại $7.96. Đóng 10 lot, nhận $79.6. Số lấy từ bảng hoàn phí ở trên.",
+    "- paragraph: Đăng ký Exness qua Backcom.io để nhận lại 100% hoa hồng IB, trả hàng ngày.",
+    "- paragraph: Backcom.io là nền tảng hoàn phí giao dịch Crypto & Forex dành cho Trader. Chúng tôi giúp nhà đầu tư có thể nhận lại một phần phí giao dịch của mình thông qua Backcom.io."
+   ]
+  },
+  {
+   "i": 3,
+   "id": "lots-123",
+   "action": "fill",
+   "outcome": "completed",
+   "ms": 491,
+   "url": "https://backcom.io/vi/broker/exness",
+   "hits": [
+    "- text: \"Đăng ký Exness qua Backcom.io (mã backcomio), bạn nhận lại 100% hoa hồng IB mà Exness trả cho Backcom.io: $7.96/lot vàng (XAUUSD, Standard), cao nhất $34/lot bạc (XAG/USD) — số cập nhật\"",
+    "- paragraph: Số tiền bạn nhận lại cho mỗi lot đã đóng, theo mã và loại tài khoản.",
+    "- paragraph: Chọn loại tài khoản, mã và khối lượng mỗi tháng để xem số tiền bạn nhận lại.",
+    "- paragraph: Bạn nhận lại",
+    "- paragraph: $979.08 / tháng",
+    "- paragraph: ≈ $11,749 mỗi năm",
+    "- button \"Standard $979.08\" [pressed]",
+    "- paragraph: Đăng ký Exness qua Backcom.io để nhận lại 100% hoa hồng IB, trả hàng ngày.",
+    "- paragraph: Ví dụĐóng 1 lot vàng (XAUUSD) trên tài khoản Standard, bạn nhận lại $7.96. Đóng 10 lot, nhận $79.6. Số lấy từ bảng hoàn phí ở trên.",
+    "- paragraph: Đăng ký Exness qua Backcom.io để nhận lại 100% hoa hồng IB, trả hàng ngày.",
+    "- paragraph: Backcom.io là nền tảng hoàn phí giao dịch Crypto & Forex dành cho Trader. Chúng tôi giúp nhà đầu tư có thể nhận lại một phần phí giao dịch của mình thông qua Backcom.io."
+   ]
+  },
+  {
+   "i": 4,
+   "id": "open-tier",
+   "action": "click",
+   "outcome": "completed",
+   "ms": 204,
+   "url": "https://backcom.io/vi/broker/exness",
+   "hits": [
+    "- text: \"Đăng ký Exness qua Backcom.io (mã backcomio), bạn nhận lại 100% hoa hồng IB mà Exness trả cho Backcom.io: $7.96/lot vàng (XAUUSD, Standard), cao nhất $34/lot bạc (XAG/USD) — số cập nhật\"",
+    "- paragraph: Số tiền bạn nhận lại cho mỗi lot đã đóng, theo mã và loại tài khoản.",
+    "- paragraph: Chọn loại tài khoản, mã và khối lượng mỗi tháng để xem số tiền bạn nhận lại.",
+    "- paragraph: Bạn nhận lại",
+    "- paragraph: $979.08 / tháng",
+    "- paragraph: ≈ $11,749 mỗi năm",
+    "- button \"Standard $979.08\" [pressed]",
+    "- paragraph: Đăng ký Exness qua Backcom.io để nhận lại 100% hoa hồng IB, trả hàng ngày.",
+    "- paragraph: Ví dụĐóng 1 lot vàng (XAUUSD) trên tài khoản Standard, bạn nhận lại $7.96. Đóng 10 lot, nhận $79.6. Số lấy từ bảng hoàn phí ở trên.",
+    "- paragraph: Đăng ký Exness qua Backcom.io để nhận lại 100% hoa hồng IB, trả hàng ngày.",
+    "- paragraph: Backcom.io là nền tảng hoàn phí giao dịch Crypto & Forex dành cho Trader. Chúng tôi giúp nhà đầu tư có thể nhận lại một phần phí giao dịch của mình thông qua Backcom.io."
+   ]
+  },
+  {
+   "i": 5,
+   "id": "pick-pro",
+   "action": "click",
+   "outcome": "completed",
+   "ms": 234,
+   "url": "https://backcom.io/vi/broker/exness",
+   "hits": [
+    "- text: \"Đăng ký Exness qua Backcom.io (mã backcomio), bạn nhận lại 100% hoa hồng IB mà Exness trả cho Backcom.io: $7.96/lot vàng (XAUUSD, Standard), cao nhất $34/lot bạc (XAG/USD) — số cập nhật\"",
+    "- paragraph: Số tiền bạn nhận lại cho mỗi lot đã đóng, theo mã và loại tài khoản.",
+    "- paragraph: Chọn loại tài khoản, mã và khối lượng mỗi tháng để xem số tiền bạn nhận lại.",
+    "- paragraph: Bạn nhận lại",
+    "- paragraph: $426.81 / tháng",
+    "- paragraph: ≈ $5,122 mỗi năm",
+    "- button \"Pro $426.81\" [pressed]",
+    "- paragraph: Đăng ký Exness qua Backcom.io để nhận lại 100% hoa hồng IB, trả hàng ngày.",
+    "- paragraph: Ví dụĐóng 1 lot vàng (XAUUSD) trên tài khoản Standard, bạn nhận lại $7.96. Đóng 10 lot, nhận $79.6. Số lấy từ bảng hoàn phí ở trên.",
+    "- paragraph: Đăng ký Exness qua Backcom.io để nhận lại 100% hoa hồng IB, trả hàng ngày.",
+    "- paragraph: Backcom.io là nền tảng hoàn phí giao dịch Crypto & Forex dành cho Trader. Chúng tôi giúp nhà đầu tư có thể nhận lại một phần phí giao dịch của mình thông qua Backcom.io."
+   ]
+  },
+  {
+   "i": 6,
+   "id": "open-symbol",
+   "action": "click",
+   "outcome": "completed",
+   "ms": 178,
+   "url": "https://backcom.io/vi/broker/exness",
+   "hits": [
+    "- text: \"Đăng ký Exness qua Backcom.io (mã backcomio), bạn nhận lại 100% hoa hồng IB mà Exness trả cho Backcom.io: $7.96/lot vàng (XAUUSD, Standard), cao nhất $34/lot bạc (XAG/USD) — số cập nhật\"",
+    "- paragraph: Số tiền bạn nhận lại cho mỗi lot đã đóng, theo mã và loại tài khoản.",
+    "- paragraph: Chọn loại tài khoản, mã và khối lượng mỗi tháng để xem số tiền bạn nhận lại.",
+    "- paragraph: Bạn nhận lại",
+    "- paragraph: $426.81 / tháng",
+    "- paragraph: ≈ $5,122 mỗi năm",
+    "- button \"Pro $426.81\" [pressed]",
+    "- paragraph: Đăng ký Exness qua Backcom.io để nhận lại 100% hoa hồng IB, trả hàng ngày.",
+    "- paragraph: Ví dụĐóng 1 lot vàng (XAUUSD) trên tài khoản Standard, bạn nhận lại $7.96. Đóng 10 lot, nhận $79.6. Số lấy từ bảng hoàn phí ở trên.",
+    "- paragraph: Đăng ký Exness qua Backcom.io để nhận lại 100% hoa hồng IB, trả hàng ngày.",
+    "- paragraph: Backcom.io là nền tảng hoàn phí giao dịch Crypto & Forex dành cho Trader. Chúng tôi giúp nhà đầu tư có thể nhận lại một phần phí giao dịch của mình thông qua Backcom.io."
+   ]
+  },
+  {
+   "i": 7,
+   "id": "pick-eurusd",
+   "action": "click",
+   "outcome": "completed",
+   "ms": 191,
+   "url": "https://backcom.io/vi/broker/exness",
+   "hits": [
+    "- text: \"Đăng ký Exness qua Backcom.io (mã backcomio), bạn nhận lại 100% hoa hồng IB mà Exness trả cho Backcom.io: $7.96/lot vàng (XAUUSD, Standard), cao nhất $34/lot bạc (XAG/USD) — số cập nhật\"",
+    "- paragraph: Số tiền bạn nhận lại cho mỗi lot đã đóng, theo mã và loại tài khoản.",
+    "- paragraph: Chọn loại tài khoản, mã và khối lượng mỗi tháng để xem số tiền bạn nhận lại.",
+    "- paragraph: Bạn nhận lại",
+    "- paragraph: $183.27 / tháng",
+    "- paragraph: ≈ $2,199 mỗi năm",
+    "- button \"Pro $183.27\" [pressed]",
+    "- paragraph: Đăng ký Exness qua Backcom.io để nhận lại 100% hoa hồng IB, trả hàng ngày.",
+    "- paragraph: Ví dụĐóng 1 lot vàng (XAUUSD) trên tài khoản Standard, bạn nhận lại $7.96. Đóng 10 lot, nhận $79.6. Số lấy từ bảng hoàn phí ở trên.",
+    "- paragraph: Đăng ký Exness qua Backcom.io để nhận lại 100% hoa hồng IB, trả hàng ngày.",
+    "- paragraph: Backcom.io là nền tảng hoàn phí giao dịch Crypto & Forex dành cho Trader. Chúng tôi giúp nhà đầu tư có thể nhận lại một phần phí giao dịch của mình thông qua Backcom.io."
+   ]
+  },
+  {
+   "i": 8,
+   "id": "cmp-raw",
+   "action": "click",
+   "outcome": "completed",
+   "ms": 173,
+   "url": "https://backcom.io/vi/broker/exness",
+   "hits": [
+    "- text: \"Đăng ký Exness qua Backcom.io (mã backcomio), bạn nhận lại 100% hoa hồng IB mà Exness trả cho Backcom.io: $7.96/lot vàng (XAUUSD, Standard), cao nhất $34/lot bạc (XAG/USD) — số cập nhật\"",
+    "- paragraph: Số tiền bạn nhận lại cho mỗi lot đã đóng, theo mã và loại tài khoản.",
+    "- paragraph: Chọn loại tài khoản, mã và khối lượng mỗi tháng để xem số tiền bạn nhận lại.",
+    "- paragraph: Bạn nhận lại",
+    "- paragraph: $107.01 / tháng",
+    "- paragraph: ≈ $1,284 mỗi năm",
+    "- button \"Raw Spread & Zero $107.01\" [pressed]",
+    "- paragraph: Đăng ký Exness qua Backcom.io để nhận lại 100% hoa hồng IB, trả hàng ngày.",
+    "- paragraph: Ví dụĐóng 1 lot vàng (XAUUSD) trên tài khoản Standard, bạn nhận lại $7.96. Đóng 10 lot, nhận $79.6. Số lấy từ bảng hoàn phí ở trên.",
+    "- paragraph: Đăng ký Exness qua Backcom.io để nhận lại 100% hoa hồng IB, trả hàng ngày.",
+    "- paragraph: Backcom.io là nền tảng hoàn phí giao dịch Crypto & Forex dành cho Trader. Chúng tôi giúp nhà đầu tư có thể nhận lại một phần phí giao dịch của mình thông qua Backcom.io."
+   ]
+  },
+  {
+   "i": 9,
+   "id": "p1",
+   "action": "wait_for_timeout",
+   "outcome": "completed",
+   "ms": 717,
+   "url": "https://backcom.io/vi/broker/exness",
+   "hits": [
+    "- text: \"Đăng ký Exness qua Backcom.io (mã backcomio), bạn nhận lại 100% hoa hồng IB mà Exness trả cho Backcom.io: $7.96/lot vàng (XAUUSD, Standard), cao nhất $34/lot bạc (XAG/USD) — số cập nhật\"",
+    "- paragraph: Số tiền bạn nhận lại cho mỗi lot đã đóng, theo mã và loại tài khoản.",
+    "- paragraph: Chọn loại tài khoản, mã và khối lượng mỗi tháng để xem số tiền bạn nhận lại.",
+    "- paragraph: Bạn nhận lại",
+    "- paragraph: $107.01 / tháng",
+    "- paragraph: ≈ $1,284 mỗi năm",
+    "- button \"Raw Spread & Zero $107.01\" [pressed]",
+    "- paragraph: Đăng ký Exness qua Backcom.io để nhận lại 100% hoa hồng IB, trả hàng ngày.",
+    "- paragraph: Ví dụĐóng 1 lot vàng (XAUUSD) trên tài khoản Standard, bạn nhận lại $7.96. Đóng 10 lot, nhận $79.6. Số lấy từ bảng hoàn phí ở trên.",
+    "- paragraph: Đăng ký Exness qua Backcom.io để nhận lại 100% hoa hồng IB, trả hàng ngày.",
+    "- paragraph: Backcom.io là nền tảng hoàn phí giao dịch Crypto & Forex dành cho Trader. Chúng tôi giúp nhà đầu tư có thể nhận lại một phần phí giao dịch của mình thông qua Backcom.io."
+   ]
+  },
+  {
+   "i": 10,
+   "id": "tab-existing",
+   "action": "click",
+   "outcome": "completed",
+   "ms": 167,
+   "url": "https://backcom.io/vi/broker/exness#huong-dan",
+   "hits": [
+    "- text: \"Đăng ký Exness qua Backcom.io (mã backcomio), bạn nhận lại 100% hoa hồng IB mà Exness trả cho Backcom.io: $7.96/lot vàng (XAUUSD, Standard), cao nhất $34/lot bạc (XAG/USD) — số cập nhật\"",
+    "- paragraph: Số tiền bạn nhận lại cho mỗi lot đã đóng, theo mã và loại tài khoản.",
+    "- paragraph: Chọn loại tài khoản, mã và khối lượng mỗi tháng để xem số tiền bạn nhận lại.",
+    "- paragraph: Bạn nhận lại",
+    "- paragraph: $107.01 / tháng",
+    "- paragraph: ≈ $1,284 mỗi năm",
+    "- button \"Raw Spread & Zero $107.01\" [pressed]",
+    "- paragraph: Đăng ký Exness qua Backcom.io để nhận lại 100% hoa hồng IB, trả hàng ngày.",
+    "- paragraph: Ví dụĐóng 1 lot vàng (XAUUSD) trên tài khoản Standard, bạn nhận lại $7.96. Đóng 10 lot, nhận $79.6. Số lấy từ bảng hoàn phí ở trên.",
+    "- paragraph: Đăng ký Exness qua Backcom.io để nhận lại 100% hoa hồng IB, trả hàng ngày.",
+    "- paragraph: Backcom.io là nền tảng hoàn phí giao dịch Crypto & Forex dành cho Trader. Chúng tôi giúp nhà đầu tư có thể nhận lại một phần phí giao dịch của mình thông qua Backcom.io."
+   ]
+  },
+  {
+   "i": 11,
+   "id": "p2",
+   "action": "wait_for_timeout",
+   "outcome": "completed",
+   "ms": 667,
+   "url": "https://backcom.io/vi/broker/exness#huong-dan",
+   "hits": [
+    "- text: \"Đăng ký Exness qua Backcom.io (mã backcomio), bạn nhận lại 100% hoa hồng IB mà Exness trả cho Backcom.io: $7.96/lot vàng (XAUUSD, Standard), cao nhất $34/lot bạc (XAG/USD) — số cập nhật\"",
+    "- paragraph: Số tiền bạn nhận lại cho mỗi lot đã đóng, theo mã và loại tài khoản.",
+    "- paragraph: Chọn loại tài khoản, mã và khối lượng mỗi tháng để xem số tiền bạn nhận lại.",
+    "- paragraph: Bạn nhận lại",
+    "- paragraph: $107.01 / tháng",
+    "- paragraph: ≈ $1,284 mỗi năm",
+    "- button \"Raw Spread & Zero $107.01\" [pressed]",
+    "- paragraph: Đăng ký Exness qua Backcom.io để nhận lại 100% hoa hồng IB, trả hàng ngày.",
+    "- paragraph: Ví dụĐóng 1 lot vàng (XAUUSD) trên tài khoản Standard, bạn nhận lại $7.96. Đóng 10 lot, nhận $79.6. Số lấy từ bảng hoàn phí ở trên.",
+    "- paragraph: Đăng ký Exness qua Backcom.io để nhận lại 100% hoa hồng IB, trả hàng ngày.",
+    "- paragraph: Backcom.io là nền tảng hoàn phí giao dịch Crypto & Forex dành cho Trader. Chúng tôi giúp nhà đầu tư có thể nhận lại một phần phí giao dịch của mình thông qua Backcom.io."
+   ]
+  }
+ ],
+ "network": [
+  "1x step0 GET document https://backcom.io/vi/broker/exness -> 200",
+  "1x step0 GET script https://backcom.io/_next/static/chunks/310vm2bl3xxpt.js -> 200",
+  "1x step0 GET script https://backcom.io/_next/static/chunks/2mcpr3o7h01t_.js -> 200",
+  "1x step0 GET script https://backcom.io/_next/static/chunks/06wssonxhfb4y.js -> 200",
+  "1x step0 GET script https://backcom.io/_next/static/chunks/3rmsgflx555q8.js -> 200",
+  "1x step0 GET script https://backcom.io/_next/static/chunks/turbopack-3whsdrr2fvuze.js -> 200",
+  "1x step0 GET script https://backcom.io/_next/static/chunks/3oydny16h041t.js -> 200",
+  "1x step0 GET script https://backcom.io/_next/static/chunks/34ns1_wdcmu68.js -> 200",
+  "1x step0 GET script https://backcom.io/_next/static/chunks/3zpv-smfm7y5p.js -> 200",
+  "1x step0 GET script https://backcom.io/_next/static/chunks/3uav081ov7jhd.js -> 200",
+  "1x step0 GET script https://backcom.io/_next/static/chunks/0mq4pou7nkrw4.js -> 200",
+  "1x step0 GET script https://backcom.io/_next/static/chunks/0lndga4314193.js -> 200",
+  "1x step0 GET script https://backcom.io/_next/static/chunks/42ujrnudpb9f-.js -> 200",
+  "1x step0 GET script https://backcom.io/cdn-cgi/challenge-platform/scripts/jsd/main.js -> 302",
+  "1x step0 GET script https://backcom.io/cdn-cgi/challenge-platform/h/g/scripts/jsd/b9d4778be3d9/main.js -> 200",
+  "1x step0 GET other https://backcom.io/wp-content/uploads/2025/05/backcom_icon.svg -> 200",
+  "1x step0 GET fetch https://backcom.io/api/post-rating -> 200",
+  "1x step0 POST xhr https://backcom.io/cdn-cgi/challenge-platform/h/g/jsd/oneshot/b9d4778be3d9/0.39562031601855996:1796092232:MOj9EjnDZqfeAKayg8OMlGWYd8eHIiX3rbzg05uQvI8/a62f2aebdaf4c8d1 -> 200",
+  "1x step2 GET fetch https://backcom.io/cdn-cgi/trace -> 200",
+  "1x step2 POST ping https://www.google-analytics.com/g/collect -> 204"
+ ],
+ "networkCount": 87
+}

@@ -1,0 +1,142 @@
+{
+ "slug": "risk-of-ruin-la-gi-xac-suat-chay-tai-khoan",
+ "lang": "vi",
+ "url": "/vi/risk-of-ruin-la-gi-xac-suat-chay-tai-khoan",
+ "title": "Risk Of Ruin Là Gì? Công Thức Xác Suất Cháy Tài Khoản Và Bảng Tra Theo % Rủi Ro",
+ "seoTitle": "Risk Of Ruin Là Gì? Công Thức Và Bảng Tra Cháy Tài Khoản",
+ "description": "Risk of ruin là gì? Công thức xác suất cháy tài khoản, bảng tra theo tỷ lệ thắng và rủi ro mỗi lệnh 1%, 2%, 5%, ví dụ tính tay cho trader.",
+ "excerpt": "Risk of ruin là xác suất tài khoản chạm mức mất vốn đã định. Bài giải thích công…",
+ "category": "kien-thuc",
+ "categoryName": "Kiến Thức Cơ Bản",
+ "categories": [
+  "kien-thuc",
+  "forex"
+ ],
+ "tags": [
+  "Forex"
+ ],
+ "author": "backcom",
+ "reviewer": "jack",
+ "published": "2026-11-27",
+ "updated": "2026-11-26",
+ "publishedAt": "2026-11-27T00:00:00+00:00",
+ "updatedAt": "2026-11-26T21:46:41+00:00",
+ "readingMinutes": 14,
+ "cover": "/assets/img/posts/media/2026/11/risk-of-ruin-la-gi-thumbnail.webp",
+ "coverAlt": "Risk of ruin là gì: trụ kính cạn vốn nứt đỏ và viên xúc xắc kính trên bệ đá đen, minh hoạ xác suất cháy tài khoản",
+ "coverCard": "/assets/img/posts/media/2026/11/risk-of-ruin-la-gi-thumbnail-card.webp",
+ "summaryLabel": "Tóm tắt",
+ "summary": "Risk of ruin là xác suất tài khoản sụt tới một ngưỡng vốn định trước, như mất 50% hoặc mất sạch vốn, nếu trader cứ giao dịch theo cùng một hệ thống đủ lâu. Con số này phụ thuộc vào tỷ lệ thắng, tỷ lệ lời/lỗ mỗi lệnh và phần vốn đem ra rủi ro; chỉ cần tăng phần vốn rủi ro mỗi lệnh là xác suất cháy tài khoản tăng theo cấp số nhân.",
+ "toc": [
+  {
+   "id": "risk_of_ruin_la_gi_xac_suat_chay_tai_khoan_trong_mot_cau",
+   "text": "Risk Of Ruin Là Gì? Xác Suất Cháy Tài Khoản Trong Một Câu",
+   "level": 2
+  },
+  {
+   "id": "cong_thuc_risk_of_ruin_tu_tung_dong_xu_den_chuoi_lenh_forex",
+   "text": "Công Thức Risk Of Ruin: Từ Tung Đồng Xu Đến Chuỗi Lệnh Forex",
+   "level": 2
+  },
+  {
+   "id": "bang_tra_risk_of_ruin_theo_ty_le_thang_va_rui_ro_moi_lenh_1_2_5",
+   "text": "Bảng Tra Risk Of Ruin Theo Tỷ Lệ Thắng Và Rủi Ro Mỗi Lệnh 1% 2% 5%",
+   "level": 2
+  },
+  {
+   "id": "vi_du_tinh_tay_risk_of_ruin_cho_tai_khoan_1000_usd",
+   "text": "Ví Dụ Tính Tay Risk Of Ruin Cho Tài Khoản 1.000 USD",
+   "level": 2
+  },
+  {
+   "id": "risk_of_ruin_va_ty_le_thang_vi_sao_thang_nhieu_van_co_the_chay_tai_khoan",
+   "text": "Risk Of Ruin Và Tỷ Lệ Thắng: Vì Sao Thắng Nhiều Vẫn Có Thể Cháy Tài Khoản?",
+   "level": 2
+  },
+  {
+   "id": "bon_bien_lam_risk_of_ruin_tang_nhanh_nhat",
+   "text": "Bốn Biến Làm Risk Of Ruin Tăng Nhanh Nhất",
+   "level": 2
+  },
+  {
+   "id": "cach_giam_risk_of_ruin_trong_giao_dich_thuc_te",
+   "text": "Cách Giảm Risk Of Ruin Trong Giao Dịch Thực Tế",
+   "level": 2
+  },
+  {
+   "id": "gioi_han_cua_cong_thuc_khi_nao_khong_nen_tin_con_so",
+   "text": "Giới Hạn Của Công Thức: Khi Nào Không Nên Tin Con Số",
+   "level": 2
+  },
+  {
+   "id": "cau_hoi_thuong_gap_ve_risk_of_ruin",
+   "text": "Câu Hỏi Thường Gặp Về Risk Of Ruin",
+   "level": 2
+  },
+  {
+   "id": "risk_of_ruin_bao_nhieu_la_an_toan",
+   "text": "Risk Of Ruin Bao Nhiêu Là An Toàn?",
+   "level": 3
+  },
+  {
+   "id": "ty_le_thang_70_co_chac_khong_chay_tai_khoan",
+   "text": "Tỷ Lệ Thắng 70% Có Chắc Không Cháy Tài Khoản?",
+   "level": 3
+  },
+  {
+   "id": "rui_ro_5_moi_lenh_co_qua_cao_khong",
+   "text": "Rủi Ro 5% Mỗi Lệnh Có Quá Cao Không?",
+   "level": 3
+  },
+  {
+   "id": "ket_luan",
+   "text": "Kết Luận",
+   "level": 2
+  }
+ ],
+ "html": "<p>Phần lớn trader cháy tài khoản không phải vì một lệnh sai, mà vì chuỗi lệnh thua đến lúc vốn không còn đủ để chờ lệnh thắng. <strong>Risk of ruin là gì</strong> chính là câu hỏi đo khả năng đó bằng một con số: xác suất tài khoản chạm mức mất vốn mà trader coi là không thể chấp nhận.</p>\n<p>Con số này phụ thuộc vào ba thứ trader tự quyết được: tỷ lệ thắng, tỷ lệ lời so với lỗ của mỗi lệnh và phần vốn đem ra rủi ro cho mỗi lệnh. Trong bài viết này, BackComTrader sẽ giải thích <strong>công thức risk of ruin</strong>, đưa bảng tra tính sẵn cho <strong>xác suất cháy tài khoản</strong> và chỉ ra vì sao đổi phần vốn rủi ro mỗi lệnh làm kết quả thay đổi theo cấp số nhân.</p>\n<h2 id=\"risk_of_ruin_la_gi_xac_suat_chay_tai_khoan_trong_mot_cau\">Risk Of Ruin Là Gì? Xác Suất Cháy Tài Khoản Trong Một Câu</h2>\n<p><strong>Risk of ruin</strong> (rủi ro phá sản) là xác suất một tài khoản giao dịch sụt xuống một ngưỡng vốn định trước, thường là mất sạch vốn hoặc mất 50% vốn, nếu trader cứ giao dịch theo cùng một hệ thống đủ lâu. Đây là khái niệm xác suất, không phải lời tiên đoán cho một chuỗi lệnh cụ thể.</p>\n<p>Điểm cần hiểu là ruin không đồng nghĩa với \"thua một lệnh lớn\". Nó là kết quả cộng dồn của nhiều lệnh nhỏ, và xảy ra ngay cả khi hệ thống có lợi thế dương nếu chuỗi thua đến sớm.</p>\n<p>Có ba cách hiểu thường gặp:</p>\n<ul><li><strong>Ruin hoàn toàn:</strong> vốn về 0, hoặc về mức không còn đủ ký quỹ để vào lệnh.</li><li><strong>Ruin theo ngưỡng chấp nhận:</strong> trader tự đặt, ví dụ mất 50% vốn thì dừng vì khó gỡ lại.</li><li><strong>Ruin theo luật quỹ:</strong> vượt giới hạn drawdown của quỹ cấp vốn thì tài khoản bị đóng.</li></ul>\n<p>Trước khi tính, trader cần chọn ngưỡng ruin của mình. Bài này dùng hai ngưỡng: mất 100% vốn và mất 50% vốn.</p>\n<h2 id=\"cong_thuc_risk_of_ruin_tu_tung_dong_xu_den_chuoi_lenh_forex\">Công Thức Risk Of Ruin: Từ Tung Đồng Xu Đến Chuỗi Lệnh Forex</h2>\n<figure><img src=\"/assets/img/posts/media/2026/11/risk-of-ruin-cong-thuc-tung-dong-xu-chuoi-lenh-forex.webp\" alt=\"Risk of ruin là gì: sơ đồ công thức với tung đồng xu, chuỗi thắng thua và thanh vốn cạn dần trong giao dịch forex\" width=\"1920\" height=\"1080\" loading=\"lazy\" decoding=\"async\"><figcaption>Công Thức Risk Of Ruin: Từ Tung Đồng Xu Đến Chuỗi Lệnh Forex</figcaption></figure>\n<p><strong>Công thức risk of ruin</strong> bắt nguồn từ bài toán gambler's ruin (người chơi phá sản) của lý thuyết xác suất: một người chơi với số vốn hữu hạn đối đầu một đối thủ có vốn vô hạn, mỗi ván thắng hoặc thua một đơn vị. Theo Wikipedia (trang sửa lần cuối 26/05/2026), người chơi vốn hữu hạn trong ván công bằng sẽ phá sản với xác suất tiến tới 1 nếu chơi đủ lâu.</p>\n<p>Tham khảo trực tiếp: <a href=\"https://en.wikipedia.org/wiki/Gambler%27s_ruin\">bài Gambler's ruin trên Wikipedia</a>.</p>\n<p>Với trader, mỗi lệnh là một ván. Gọi <strong>W</strong> là tỷ lệ thắng, <strong>U</strong> là số đơn vị rủi ro trong vốn, tức là vốn chia cho số tiền rủi ro mỗi lệnh. Rủi ro 2% mỗi lệnh thì U = 100 ÷ 2 = 50 đơn vị.</p>\n<p>Trường hợp đơn giản nhất là lệnh thắng được đúng bằng một lệnh thua (R:R 1:1). Khi đó:</p>\n<blockquote><p><strong>Risk of ruin = ((1 − W) ÷ W) ^ U</strong></p>\n</blockquote>\n<p>Công thức chỉ cho kết quả có ý nghĩa khi W lớn hơn 50%. Từ 50% trở xuống thì kỳ vọng không dương và xác suất cháy tiến tới 100% nếu giao dịch đủ lâu.</p>\n<p>Khi lệnh thắng được R lần lệnh thua (R:R 1:R), công thức không còn gọn như vậy. Gọi h là xác suất tài khoản từng sụt đúng một đơn vị rủi ro, thì h là nghiệm nhỏ nhất trong khoảng từ 0 đến 1 của phương trình bên dưới. Xác suất mất U đơn vị là h mũ U.</p>\n<blockquote><p><strong>h = (1 − W) + W × h ^ (R + 1)</strong></p>\n</blockquote>\n<p>Điều cần nhớ là U nằm ở số mũ, nên cắt rủi ro mỗi lệnh một nửa không làm risk of ruin giảm một nửa, mà làm nó giảm theo bình phương.</p>\n<p>Mô hình dùng trong bài có bốn giả định:</p>\n<ol><li>Mỗi lệnh độc lập với lệnh trước, xác suất thắng không đổi.</li><li>Lệnh thua mất đúng 1 đơn vị rủi ro, lệnh thắng được đúng R đơn vị.</li><li>Số tiền rủi ro mỗi lệnh cố định theo vốn ban đầu, không lãi kép.</li><li>Trader giao dịch vô hạn số lệnh, nên đây là cận trên của rủi ro.</li></ol>\n<p>Mô hình đủ để so sánh các mức rủi ro với nhau: mô phỏng 40.000 chuỗi lệnh cho cấu hình thắng 40%, R:R 1:2, rủi ro 5% ra 2,07%, sát với 2,03% của công thức.</p>\n<h2 id=\"bang_tra_risk_of_ruin_theo_ty_le_thang_va_rui_ro_moi_lenh_1_2_5\">Bảng Tra Risk Of Ruin Theo Tỷ Lệ Thắng Và Rủi Ro Mỗi Lệnh 1% 2% 5%</h2>\n<figure><img src=\"/assets/img/posts/media/2026/11/risk-of-ruin-bang-tra-ty-le-thang-rui-ro-moi-lenh.webp\" alt=\"Ba cột rủi ro mỗi lệnh 1%, 2%, 5% với thang màu xanh đến đỏ minh hoạ bảng tra risk of ruin\" width=\"1920\" height=\"1080\" loading=\"lazy\" decoding=\"async\"><figcaption>Bảng Tra Risk Of Ruin Theo Tỷ Lệ Thắng Và Rủi Ro Mỗi Lệnh 1% 2% 5%</figcaption></figure>\n<p>Bảng đầu là R:R 1:2, tức lệnh thắng được gấp đôi số tiền lệnh thua. Mỗi ô là xác suất tài khoản từng mất 50% vốn. Cột \"Kỳ vọng\" là lợi nhuận trung bình mỗi lệnh tính bằng đơn vị rủi ro, bằng W × 2 − (1 − W).</p>\n<div data-block=\"table\"><table><thead><tr><th>Tỷ lệ thắng</th><th>Kỳ vọng mỗi lệnh</th><th>Rủi ro 1%</th><th>Rủi ro 2%</th><th>Rủi ro 5%</th><th>Rủi ro 10%</th></tr></thead><tbody><tr><td><strong>35%</strong></td><td>+0,05R</td><td>8,4%</td><td>28,9%</td><td>60,9%</td><td>78,0%</td></tr><tr><td><strong>40%</strong></td><td>+0,20R</td><td>dưới 0,01%</td><td>0,76%</td><td>14,2%</td><td>37,7%</td></tr><tr><td><strong>45%</strong></td><td>+0,35R</td><td>dưới 0,01%</td><td>0,02%</td><td>3,4%</td><td>18,5%</td></tr><tr><td><strong>50%</strong></td><td>+0,50R</td><td>dưới 0,01%</td><td>dưới 0,01%</td><td>0,81%</td><td>9,0%</td></tr><tr><td><strong>60%</strong></td><td>+0,80R</td><td>dưới 0,01%</td><td>dưới 0,01%</td><td>0,04%</td><td>2,0%</td></tr></tbody></table>\n</div>\n<p><strong>Giả định: R:R 1:2, rủi ro cố định theo vốn ban đầu, ngưỡng ruin là mất 50% vốn, giao dịch vô hạn lệnh. Đây là xác suất lý thuyết, không phải dự báo kết quả thật.</strong></p>\n<p>Bảng thứ hai là R:R 1:1, với cùng ngưỡng mất 50% vốn:</p>\n<div data-block=\"table\"><table><thead><tr><th>Tỷ lệ thắng</th><th>Kỳ vọng mỗi lệnh</th><th>Rủi ro 1%</th><th>Rủi ro 2%</th><th>Rủi ro 5%</th><th>Rủi ro 10%</th></tr></thead><tbody><tr><td><strong>50% trở xuống</strong></td><td>không dương</td><td>100%</td><td>100%</td><td>100%</td><td>100%</td></tr><tr><td><strong>55%</strong></td><td>+0,10R</td><td>dưới 0,01%</td><td>0,66%</td><td>13,4%</td><td>36,7%</td></tr><tr><td><strong>60%</strong></td><td>+0,20R</td><td>dưới 0,01%</td><td>dưới 0,01%</td><td>1,7%</td><td>13,2%</td></tr><tr><td><strong>65%</strong></td><td>+0,30R</td><td>dưới 0,01%</td><td>dưới 0,01%</td><td>0,20%</td><td>4,5%</td></tr></tbody></table>\n</div>\n<p><strong>Giả định như bảng trên, chỉ khác R:R 1:1. Xác suất mất sạch 100% vốn luôn thấp hơn xác suất mất 50% vốn của cùng hệ thống.</strong></p>\n<p>Hai bảng cho thấy ba điều đáng chú ý:</p>\n<ul><li><strong>Mức rủi ro quan trọng hơn tỷ lệ thắng.</strong> Cùng một hệ thống thắng 40% với R:R 1:2, đổi rủi ro từ 2% lên 5% làm xác suất mất 50% vốn tăng từ <strong>0,76%</strong> lên <strong>14,2%</strong>.</li><li><strong>Lợi thế mỏng thì không chịu nổi rủi ro lớn.</strong> Ở mức thắng 35% với R:R 1:2, kỳ vọng chỉ +0,05R, và ngay cả rủi ro 2% cũng cho xác suất mất nửa vốn gần <strong>29%</strong>.</li><li><strong>Mất sạch vốn ít xảy ra hơn mất nửa vốn.</strong> Hệ thống thắng 40% với R:R 1:2 và rủi ro 5% có xác suất mất 100% vốn khoảng 2,0%, so với 14,2% cho mức mất 50%.</li></ul>\n<h2 id=\"vi_du_tinh_tay_risk_of_ruin_cho_tai_khoan_1000_usd\">Ví Dụ Tính Tay Risk Of Ruin Cho Tài Khoản 1.000 USD</h2>\n<figure><img src=\"/assets/img/posts/media/2026/11/risk-of-ruin-vi-du-tinh-tay-tai-khoan-1000-usd.webp\" alt=\"So sánh risk of ruin tài khoản 1.000 USD: rủi ro 10% mỗi lệnh ra 1,7%, rủi ro 2% mỗi lệnh gần 0%\" width=\"1920\" height=\"1080\" loading=\"lazy\" decoding=\"async\"><figcaption>Ví Dụ Tính Tay Risk Of Ruin Cho Tài Khoản 1.000 USD</figcaption></figure>\n<p>Giả sử tài khoản 1.000 USD, hệ thống thắng 60% với R:R 1:1, và trader cần biết xác suất mất sạch vốn ở hai mức rủi ro.</p>\n<p><strong>Trường hợp A: rủi ro 10% mỗi lệnh, tức 100 USD.</strong></p>\n<ol><li>U = 100 ÷ 10 = 10 đơn vị.</li><li>(1 − W) ÷ W = 0,4 ÷ 0,6 = 0,667.</li><li>Risk of ruin = 0,667 ^ 10 = <strong>1,7%</strong>.</li></ol>\n<p><strong>Trường hợp B: rủi ro 2% mỗi lệnh, tức 20 USD.</strong></p>\n<ol><li>U = 100 ÷ 2 = 50 đơn vị.</li><li>Risk of ruin = 0,667 ^ 50 = <strong>khoảng 0,0000002%</strong>.</li></ol>\n<p>Cùng một hệ thống, chỉ đổi kích thước lệnh mà xác suất mất sạch vốn giảm từ 1,7% xuống gần bằng không. Đây cũng là lý do chuẩn rủi ro 1% đến 2% mỗi lệnh được nhắc nhiều trong <a href=\"/vi/quan-ly-von-forex-va-cach-tinh-lot\">quản lý vốn forex và cách tính lot</a>.</p>\n<p>Với hệ thống thắng 55%, R:R 1:1 và ngưỡng ruin là mất 50% vốn, rủi ro 2% mỗi lệnh (20 USD) cho xác suất 0,66%, còn rủi ro 5% (50 USD) đẩy xác suất lên <strong>13,4%</strong>. Để giữ số tiền rủi ro cố định, trader tính lot bằng <a href=\"/vi/tools/position-size-calculator\">công cụ tính khối lượng lệnh</a>.</p>\n<h2 id=\"risk_of_ruin_va_ty_le_thang_vi_sao_thang_nhieu_van_co_the_chay_tai_khoan\">Risk Of Ruin Và Tỷ Lệ Thắng: Vì Sao Thắng Nhiều Vẫn Có Thể Cháy Tài Khoản?</h2>\n<p><strong>Risk of ruin và tỷ lệ thắng</strong> không đi cùng chiều như nhiều trader nghĩ. Tỷ lệ thắng chỉ là một nửa phương trình, nửa còn lại là độ lớn của lệnh thắng so với lệnh thua.</p>\n<p>Ví dụ một hệ thống thắng 80% nhưng mỗi lệnh thắng chỉ được 0,2 đơn vị rủi ro, trong khi lệnh thua mất 1 đơn vị. Kỳ vọng mỗi lệnh là 0,8 × 0,2 − 0,2 × 1 = <strong>−0,04R</strong>. Sau 100 lệnh, hệ thống mất trung bình khoảng 4R, và risk of ruin tiến tới 100% nếu cứ chạy mãi.</p>\n<p>Đây là kiểu hệ thống nhiều người dùng khi gồng lỗ rồi chốt lời sớm: tỷ lệ thắng đẹp trên báo cáo, nhưng vài lệnh thua lớn xóa sạch hàng chục lệnh thắng nhỏ. Bài <a href=\"/vi/expectancy-la-gi-trong-trading-cong-thuc\">expectancy là gì và công thức kỳ vọng lợi nhuận</a> giải thích cách ghép tỷ lệ thắng với R:R thành một con số kỳ vọng.</p>\n<p>Chiều ngược lại cũng đúng: hệ thống thắng chỉ 40% vẫn bền nếu R:R là 1:2 và rủi ro mỗi lệnh nhỏ. Bài <a href=\"/vi/risk-reward-la-gi-ty-le-thang-hoa-von\">risk reward là gì</a> cho biết tỷ lệ 1:2 cần thắng tối thiểu bao nhiêu lệnh để không lỗ.</p>\n<p>Cần lưu ý một điểm: kỳ vọng dương chỉ là điều kiện cần. Dòng thắng 35% với rủi ro 10% ở bảng đầu có kỳ vọng dương, nhưng xác suất mất nửa vốn vẫn lên tới <strong>78%</strong>.</p>\n<h2 id=\"bon_bien_lam_risk_of_ruin_tang_nhanh_nhat\">Bốn Biến Làm Risk Of Ruin Tăng Nhanh Nhất</h2>\n<figure><img src=\"/assets/img/posts/media/2026/11/risk-of-ruin-bon-bien-lam-tang-nhanh-nhat.webp\" alt=\"Bốn biến làm risk of ruin tăng nhanh: rủi ro mỗi lệnh, kỳ vọng, chuỗi thua và lệnh tương quan\" width=\"1920\" height=\"1080\" loading=\"lazy\" decoding=\"async\"><figcaption>Bốn Biến Làm Risk Of Ruin Tăng Nhanh Nhất</figcaption></figure>\n<p><strong>1. Rủi ro mỗi lệnh</strong></p>\n<p>Đây là biến mạnh nhất vì nó nằm ở số mũ của công thức. Đổi từ 2% lên 5% làm U giảm từ 50 xuống 20, và xác suất mất nửa vốn tăng khoảng 19 đến 160 lần ở các hệ thống thắng 40% và 45% với R:R 1:2.</p>\n<p><strong>2. Kỳ vọng của hệ thống</strong></p>\n<p>Kỳ vọng càng sát 0, risk of ruin càng cao và càng nhạy với sai số. Hệ thống +0,05R trong bảng đầu đã mất nửa vốn với xác suất <strong>8,4%</strong> ngay ở mức rủi ro 1%.</p>\n<p><strong>3. Chuỗi lệnh thua liên tiếp</strong></p>\n<p>Xác suất thua liên tiếp nhìn nhỏ nhưng không hiếm. Hệ thống thắng 40% có xác suất 0,6 ^ 10, khoảng <strong>0,60%</strong>, thua 10 lệnh liên tiếp từ một điểm bắt đầu bất kỳ. Sau 10 lệnh thua đó, nếu rủi ro tính theo vốn còn lại, tài khoản rủi ro 1% mỗi lệnh sụt khoảng 9,6%, rủi ro 2% sụt khoảng 18,3%, còn rủi ro 5% sụt khoảng 40,1%.</p>\n<p><strong>4. Các lệnh tương quan nhau</strong></p>\n<p>Mô hình giả định lệnh độc lập, nhưng nhiều trader mở cùng lúc EURUSD, GBPUSD và AUDUSD, ba cặp cùng chịu tác động của đồng USD. Ba lệnh rủi ro 2% mỗi lệnh như vậy có thể hoạt động như một lệnh rủi ro 6%. Đây cũng là chỗ <a href=\"/vi/nhoi-lenh-la-gi-duong-am\">nhồi lệnh</a> và đòn bẩy cao đẩy risk of ruin lên nhanh nhất, vì đòn bẩy quyết định lot và lot quyết định rủi ro mỗi lệnh. Trader mới nên đọc thêm về <a href=\"/vi/don-bay-trong-forex-la-gi-cach-tinh\">đòn bẩy trong forex</a> trước khi chọn kích thước lệnh.</p>\n<h2 id=\"cach_giam_risk_of_ruin_trong_giao_dich_thuc_te\">Cách Giảm Risk Of Ruin Trong Giao Dịch Thực Tế</h2>\n<p>Đường ngắn nhất tới an toàn là giảm rủi ro mỗi lệnh, rồi mới cải thiện hệ thống, theo thứ tự sau:</p>\n<ol><li><strong>Chọn ngưỡng ruin trước.</strong> Quyết định mức mất vốn nào là không chấp nhận được, ví dụ 50% hay 100%, rồi tra bảng theo ngưỡng đó.</li><li><strong>Hạ rủi ro mỗi lệnh xuống 1% đến 2%.</strong> Ở nhiều hệ thống trong bảng trên, mức này đưa xác suất mất nửa vốn xuống dưới 1%.</li><li><strong>Đặt cắt lỗ theo điểm vô hiệu hóa của kèo.</strong> Cắt lỗ tùy hứng làm R:R thật khác R:R kế hoạch, và mọi phép tính ở trên sai theo. Xem thêm <a href=\"/vi/stop-loss-la-gi-cach-dat-cat-lo\">stop loss là gì và cách đặt cắt lỗ</a>.</li><li><strong>Giới hạn thua trong ngày.</strong> Một mức dừng giao dịch theo ngày, ví dụ 3% vốn, chặn chuỗi thua dài trong một phiên.</li><li><strong>Theo dõi drawdown.</strong> Khi sụt giảm vượt kế hoạch thì giảm lot, đừng tăng lot để gỡ. Bài <a href=\"/vi/drawdown-la-gi-cach-tinh-drawdown\">drawdown là gì</a> hướng dẫn cách tính.</li></ol>\n<p>Với trader thi quỹ, ngưỡng ruin do quỹ đặt sẵn qua giới hạn drawdown, thấp hơn nhiều so với mất nửa vốn, nên bảng trên là quá lỏng. Chi tiết nằm trong bài <a href=\"/vi/quan-ly-rui-ro-trade-quy\">quản lý rủi ro trade quỹ</a>.</p>\n<p>BackComTrader không đưa ra một mức rủi ro \"đúng\" cho mọi người, vì kết quả phụ thuộc vào hệ thống và khẩu vị của từng trader. Điều có thể nói chắc là mọi kế hoạch giao dịch nên có một con số risk of ruin đã tính, thay vì để nó là ẩn số.</p>\n<h2 id=\"gioi_han_cua_cong_thuc_khi_nao_khong_nen_tin_con_so\">Giới Hạn Của Công Thức: Khi Nào Không Nên Tin Con Số</h2>\n<p>Trader cần nhớ ba giới hạn trước khi dựa vào bảng.</p>\n<ul><li><strong>Tỷ lệ thắng là ước lượng.</strong> Khi tỷ lệ thắng quanh 50%, từ 30 lệnh, tỷ lệ thắng đo được có thể lệch khoảng 18 điểm phần trăm so với giá trị thật ở mức tin cậy 95%, còn từ 100 lệnh thì lệch khoảng 10 điểm.</li><li><strong>Thị trường đổi chế độ.</strong> Hệ thống chạy tốt khi xu hướng rõ có thể mất lợi thế khi thị trường đi ngang.</li><li><strong>Lãi kép làm bài toán khác đi.</strong> Trader rủi ro theo phần trăm vốn hiện tại thì không bao giờ về đúng 0, nhưng vẫn có thể về mức không còn đáng giao dịch. Cách chia vốn theo tỷ lệ cố định này liên quan đến <a href=\"https://en.wikipedia.org/wiki/Kelly_criterion\">tiêu chí Kelly</a> của lý thuyết xác suất.</li></ul>\n<p>Vì vậy, cách dùng hợp lý là lấy W và R từ <a href=\"/vi/nhat-ky-giao-dich-trading-journal\">nhật ký giao dịch</a> có ít nhất vài chục lệnh, tra bảng, rồi giảm rủi ro một bậc so với ô vừa tra để có biên an toàn.</p>\n<h2 id=\"cau_hoi_thuong_gap_ve_risk_of_ruin\">Câu Hỏi Thường Gặp Về Risk Of Ruin</h2>\n<div data-block=\"faq\"><details open><summary><h3 id=\"risk_of_ruin_bao_nhieu_la_an_toan\">Risk Of Ruin Bao Nhiêu Là An Toàn?</h3>\n</summary><div data-role=\"answer\"><p>Không có một ngưỡng chung cho mọi trader, vì khẩu vị rủi ro mỗi người khác nhau. Bài này lấy mốc dưới 1% cho ngưỡng mất 50% vốn làm mốc tham khảo. Theo bảng trên, mốc đó thường đạt được khi rủi ro mỗi lệnh ở 1% đến 2% và hệ thống có kỳ vọng dương rõ. Trader cần tính theo hệ thống của chính mình thay vì lấy một con số có sẵn.</p>\n</div>\n</details>\n<details><summary><h3 id=\"ty_le_thang_70_co_chac_khong_chay_tai_khoan\">Tỷ Lệ Thắng 70% Có Chắc Không Cháy Tài Khoản?</h3>\n</summary><div data-role=\"answer\"><p>Không. Tỷ lệ thắng 70% với R:R 0,3 (lời nhỏ hơn lỗ rất nhiều) cho kỳ vọng 0,7 × 0,3 − 0,3 = −0,09R, tức âm, và risk of ruin tiến tới 100%.</p>\n</div>\n</details>\n<details><summary><h3 id=\"rui_ro_5_moi_lenh_co_qua_cao_khong\">Rủi Ro 5% Mỗi Lệnh Có Quá Cao Không?</h3>\n</summary><div data-role=\"answer\"><p>Theo bảng R:R 1:2, mức 5% cho xác suất mất nửa vốn từ 0,04% (thắng 60%) đến 14,2% (thắng 40%), và lên 60,9% khi lợi thế mỏng (thắng 35%). Mức 1% đến 2% cho xác suất dưới 1% ở mọi hệ thống có lợi thế rõ. Rủi ro 5% chỉ hợp lý khi hệ thống đã được kiểm chứng trên nhiều lệnh thật.</p>\n</div>\n</details>\n</div>\n<h2 id=\"ket_luan\">Kết Luận</h2>\n<p><strong>Risk of ruin</strong> biến câu hỏi \"rủi ro bao nhiêu thì quá nhiều\" thành một con số có thể tra. Trader cần nhìn đồng thời ba yếu tố: tỷ lệ thắng, R:R và rủi ro mỗi lệnh, trong đó rủi ro mỗi lệnh nằm ở số mũ nên có sức ảnh hưởng lớn nhất.</p>\n<p>Việc nên làm là chọn ngưỡng ruin, ghi nhật ký đủ vài chục lệnh để ước lượng W và R, tra bảng, rồi giảm rủi ro mỗi lệnh cho tới khi con số nằm trong mức chấp nhận được. Trader có thể tính lot theo số tiền rủi ro cố định bằng <a href=\"/vi/tools/position-size-calculator\">công cụ tính khối lượng lệnh</a>, và đọc <a href=\"/vi/margin-call-la-gi-khac-stop-out\">margin call là gì và khác gì stop out</a> để biết lúc nào sàn buộc đóng lệnh.</p>\n<blockquote><p><strong>Disclaimer:</strong> Nội dung được BackComTrader tổng hợp nhằm mục đích cung cấp thông tin và tham khảo, không phải lời khuyên đầu tư, khuyến nghị giao dịch hay tư vấn tài chính. Các bảng và ví dụ là mô hình xác suất lý thuyết với giả định đơn giản, không đảm bảo kết quả thực tế. Giao dịch forex và CFD có rủi ro cao, có thể mất toàn bộ vốn. Xem thêm <a href=\"/vi/risk-disclaimer\">tuyên bố rủi ro của BackComTrader</a>.</p>\n</blockquote>\n<aside data-block=\"top-brokers\" aria-label=\"Top sàn Forex uy tín 2026\"><p data-role=\"badge\">★ Đề xuất</p>\n<p data-role=\"title\">Top sàn Forex uy tín 2026</p>\n<ul><li><a href=\"https://go.backcom.io/exness\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/01/exness.webp\" alt=\"Exness\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Exness</strong><span data-role=\"rating\">4.9</span><span data-role=\"label\">100% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://go.backcom.io/xm\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/12/xm.webp\" alt=\"XM\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>XM</strong><span data-role=\"rating\">4.8</span><span data-role=\"label\">90% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://go.backcom.io/hfm\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/05/hfm.webp\" alt=\"HFM\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>HFM</strong><span data-role=\"rating\">4.7</span><span data-role=\"label\">100% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://go.backcom.io/vantage\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/03/idQAXq_VIl_logos.webp\" alt=\"Vantage\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Vantage</strong><span data-role=\"rating\">4.6</span><span data-role=\"label\">100% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://ic.com/?camp=95095\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/08/ICMarkets.webp\" alt=\"IC Markets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>IC Markets</strong><span data-role=\"rating\">4.6</span><span data-role=\"label\">Hoàn phí $4 / lot</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://vtm.pro/la5-com/vi/0kpZyuRX\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/04/vtmarkets.webp\" alt=\"VTMarkets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>VTMarkets</strong><span data-role=\"rating\">4.5</span><span data-role=\"label\">100% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://go.backcom.io/ecmarkets\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/04/ec-markets.webp\" alt=\"ECMarkets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>ECMarkets</strong><span data-role=\"rating\">4.4</span><span data-role=\"label\">100% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://ultgo.com/la-com/ENGLISH/BX0KiiF3\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/12/ultima.webp\" alt=\"Ultima\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Ultima</strong><span data-role=\"rating\">4.4</span><span data-role=\"label\">100% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li></ul>\n</aside>",
+ "faq": [
+  {
+   "q": "Risk Of Ruin Bao Nhiêu Là An Toàn?",
+   "a": "Không có một ngưỡng chung cho mọi trader, vì khẩu vị rủi ro mỗi người khác nhau. Bài này lấy mốc dưới 1% cho ngưỡng mất 50% vốn làm mốc tham khảo. Theo bảng trên, mốc đó thường đạt được khi rủi ro mỗi lệnh ở 1% đến 2% và hệ thống có kỳ vọng dương rõ. Trader cần tính theo hệ thống của chính mình thay vì lấy một con số có sẵn."
+  },
+  {
+   "q": "Tỷ Lệ Thắng 70% Có Chắc Không Cháy Tài Khoản?",
+   "a": "Không. Tỷ lệ thắng 70% với R:R 0,3 (lời nhỏ hơn lỗ rất nhiều) cho kỳ vọng 0,7 × 0,3 − 0,3 = −0,09R, tức âm, và risk of ruin tiến tới 100%."
+  },
+  {
+   "q": "Rủi Ro 5% Mỗi Lệnh Có Quá Cao Không?",
+   "a": "Theo bảng R:R 1:2, mức 5% cho xác suất mất nửa vốn từ 0,04% (thắng 60%) đến 14,2% (thắng 40%), và lên 60,9% khi lợi thế mỏng (thắng 35%). Mức 1% đến 2% cho xác suất dưới 1% ở mọi hệ thống có lợi thế rõ. Rủi ro 5% chỉ hợp lý khi hệ thống đã được kiểm chứng trên nhiều lệnh thật."
+  }
+ ],
+ "related": [
+  "sideway-la-gi-thi-truong-di-ngang-forex",
+  "cach-tinh-lot-xm-theo-loai-tai-khoan",
+  "san-forex-cho-scalping-tieu-chi-chon"
+ ],
+ "alternates": {
+  "vi": "/vi/risk-of-ruin-la-gi-xac-suat-chay-tai-khoan",
+  "en": "/en/risk-of-ruin-trading-formula-probability-table"
+ },
+ "blocks": [
+  "faq",
+  "table",
+  "top-brokers"
+ ],
+ "source": "https://backcom.io/vi/risk-of-ruin-la-gi-xac-suat-chay-tai-khoan",
+ "listReadingMinutes": 12,
+ "images": [
+  "/assets/img/posts/media/2026/11/risk-of-ruin-cong-thuc-tung-dong-xu-chuoi-lenh-forex.webp",
+  "/assets/img/posts/media/2026/11/risk-of-ruin-bang-tra-ty-le-thang-rui-ro-moi-lenh.webp",
+  "/assets/img/posts/media/2026/11/risk-of-ruin-vi-du-tinh-tay-tai-khoan-1000-usd.webp",
+  "/assets/img/posts/media/2026/11/risk-of-ruin-bon-bien-lam-tang-nhanh-nhat.webp",
+  "/assets/img/posts/uploads/2026/01/exness.webp",
+  "/assets/img/posts/uploads/2025/12/xm.webp",
+  "/assets/img/posts/uploads/2025/05/hfm.webp",
+  "/assets/img/posts/uploads/2026/03/idQAXq_VIl_logos.webp",
+  "/assets/img/posts/uploads/2026/08/ICMarkets.webp",
+  "/assets/img/posts/uploads/2026/04/vtmarkets.webp",
+  "/assets/img/posts/uploads/2026/04/ec-markets.webp",
+  "/assets/img/posts/uploads/2025/12/ultima.webp"
+ ]
+}

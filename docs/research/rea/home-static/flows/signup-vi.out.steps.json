@@ -1,0 +1,167 @@
+[
+ {
+  "id": "load",
+  "do": "goto",
+  "t": 1,
+  "read": {
+   "form": "{\"ids\":[\"bcf-g-name|name|text|req|name||Nguyễn Văn A\",\"bcf-g-email|email|email|req|email|email|ban@email.com\",\"bcf-g-phone|phone|tel|req|tel|tel|09xx xxx xxx\",\"bcf-g-telegram|telegram|text||off||@username\",\"bcf-g-exchange|exchange|select-one||||\",\"|website|text||off||\"],\"opts\":[\"\",\"[Sàn Forex]\",\"Exness\",\"XM\",\"Vantage\",\"HFM\",\"IC Markets\",\"EC Markets\",\"VT Markets\",\"Ultima Markets\",\"Tickmill\",\"TMGM\",\"[Sàn Crypto]\",\"Binance\",\"Bybit\",\"OKX\",\"BingX\",\"Bitget\",\"MEXC\",\"KuCoin\",\"Bitunix\",\"Sàn Khác\"],\"hpHidden\":\"absolute/-10000px\",\"novalidate\":true}",
+   "ls": "{\"bc_disc_v1\":\"1796096252910\",\"bc_riskbar_v1\":\"1\",\"bc-theme\":\"dark\",\"bc_turbo_bar_until\":\"1796701053622\"}"
+  }
+ },
+ {
+  "id": "submit-empty",
+  "do": "click",
+  "t": 2823,
+  "read": {
+   "state": "{\"errors\":[\"bcf-g-name-msg=Vui lòng điền ô này.\",\"bcf-g-email-msg=Vui lòng điền ô này.\",\"bcf-g-phone-msg=Vui lòng điền ô này.\"],\"invalid\":[\"name\",\"email\",\"phone\"],\"focus\":\"name\",\"alert\":null,\"busy\":\"false\",\"url\":\"/vi/dang-ky-hoan-phi\"}"
+  }
+ },
+ {
+  "id": "type-name-clears-error",
+  "do": "fill",
+  "t": 3848,
+  "read": {
+   "state": "{\"errors\":[\"bcf-g-email-msg=Vui lòng điền ô này.\",\"bcf-g-phone-msg=Vui lòng điền ô này.\"],\"invalid\":[\"email\",\"phone\"],\"focus\":\"name\",\"alert\":null,\"busy\":\"false\",\"url\":\"/vi/dang-ky-hoan-phi\"}"
+  }
+ },
+ {
+  "id": "name-with-link",
+  "do": "fill",
+  "t": 4135
+ },
+ {
+  "id": "bad-email",
+  "do": "fill",
+  "t": 4281
+ },
+ {
+  "id": "short-phone",
+  "do": "fill",
+  "t": 4451
+ },
+ {
+  "id": "tg-link",
+  "do": "fill",
+  "t": 4633
+ },
+ {
+  "id": "submit-invalid",
+  "do": "click",
+  "t": 4834,
+  "read": {
+   "state": "{\"errors\":[\"bcf-g-name-msg=Tên dài 1–80 ký tự, không chứa đường link.\",\"bcf-g-email-msg=Email chưa đúng định dạng.\",\"bcf-g-phone-msg=Số điện thoại cần 6–15 chữ số.\",\"bcf-g-telegram-msg=Telegram chưa đúng (tối đa 64 ký tự, không chứa đường link).\"],\"invalid\":[\"name\",\"email\",\"phone\",\"telegram\"],\"focus\":\"name\",\"alert\":null,\"busy\":\"false\",\"url\":\"/vi/dang-ky-hoan-phi\"}"
+  }
+ },
+ {
+  "id": "name-81",
+  "do": "fill",
+  "t": 5301
+ },
+ {
+  "id": "phone-letters",
+  "do": "fill",
+  "t": 5535
+ },
+ {
+  "id": "tg-ok-url",
+  "do": "fill",
+  "t": 5686
+ },
+ {
+  "id": "email-ok",
+  "do": "fill",
+  "t": 5840
+ },
+ {
+  "id": "submit-invalid-2",
+  "do": "click",
+  "t": 6025,
+  "read": {
+   "state": "{\"errors\":[\"bcf-g-name-msg=Tên dài 1–80 ký tự, không chứa đường link.\",\"bcf-g-phone-msg=Số điện thoại cần 6–15 chữ số.\"],\"invalid\":[\"name\",\"phone\"],\"focus\":\"name\",\"alert\":null,\"busy\":\"false\",\"url\":\"/vi/dang-ky-hoan-phi\"}"
+  }
+ },
+ {
+  "id": "phone-16-digits",
+  "do": "fill",
+  "t": 6448
+ },
+ {
+  "id": "name-ok",
+  "do": "fill",
+  "t": 6582
+ },
+ {
+  "id": "submit-invalid-3",
+  "do": "click",
+  "t": 6707,
+  "read": {
+   "state": "{\"errors\":[],\"invalid\":[],\"focus\":\"BODY\",\"alert\":null,\"url\":\"/vi/dang-ky-hoan-phi-giao-dich-thanh-cong\"}"
+  }
+ },
+ {
+  "t": 13536,
+  "console": "error",
+  "text": "Failed to load resource: net::ERR_QUIC_PROTOCOL_ERROR"
+ },
+ {
+  "t": 13601,
+  "console": "error",
+  "text": "Failed to load resource: the server responded with a status of 400 ()"
+ },
+ {
+  "id": "api-probe-invalid",
+  "do": "eval",
+  "t": 7101,
+  "eval": {
+   "status": 400,
+   "ct": "application/json",
+   "body": "{\"success\":false,\"message\":\"badBody\",\"data\":null}"
+  }
+ },
+ {
+  "t": 13663,
+  "console": "error",
+  "text": "Failed to load resource: the server responded with a status of 422 ()"
+ },
+ {
+  "id": "api-probe-bad-exchange",
+  "do": "eval",
+  "t": 13602,
+  "eval": {
+   "status": 422,
+   "ct": "application/json; charset=utf-8",
+   "body": "{\"success\":false,\"message\":\"Th\\u00f4ng tin \\u0111\\u0103ng k\\u00fd ch\\u01b0a h\\u1ee3p l\\u1ec7.\",\"errors\":{\"email\":[\"invalid\"],\"phone\":[\"invalid\"],\"telegram\":[\"invalid\"],\"fillMs\":[\"too_fast\"]},\"data\":null}"
+  }
+ },
+ {
+  "t": 13721,
+  "console": "error",
+  "text": "Failed to load resource: the server responded with a status of 405 ()"
+ },
+ {
+  "id": "api-probe-get",
+  "do": "eval",
+  "t": 13664,
+  "eval": {
+   "status": 405,
+   "ct": null,
+   "allow": null,
+   "body": ""
+  }
+ },
+ {
+  "t": 13777,
+  "console": "error",
+  "text": "Failed to load resource: the server responded with a status of 400 ()"
+ },
+ {
+  "id": "api-probe-malformed",
+  "do": "eval",
+  "t": 13722,
+  "eval": {
+   "status": 400,
+   "ct": "application/json",
+   "body": "{\"success\":false,\"message\":\"badJson\",\"data\":null}"
+  }
+ }
+]

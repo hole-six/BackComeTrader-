@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BackCom Interim Icons</title>
+<link rel="stylesheet" href="../fonts-v2.css">
+<link rel="stylesheet" href="../tokens-v2.css">
+<style>
+  body { margin: 0; background: var(--color-page); color: var(--color-ink); font-family: var(--font-sans); }
+  .wrap { max-width: 1280px; margin: 0 auto; padding: 36px 24px 72px; }
+  h1 { font-size: 30px; font-weight: 600; letter-spacing: -.02em; margin: 0 0 6px; }
+  .lead { color: var(--color-ink-4); margin: 0 0 20px; max-width: 760px; }
+  .bar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 24px; }
+  .bar button { font: 500 14px var(--font-sans); padding: 8px 14px; border-radius: 999px; border: 1px solid var(--color-edge-soft); background: var(--color-surface-1); color: var(--color-ink-2); cursor: pointer; }
+  .bar button[aria-pressed=true] { background: var(--color-cta); color: var(--color-cta-ink); border-color: transparent; }
+  h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .08em; color: var(--color-ink-dim); margin: 28px 0 12px; font-weight: 600; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(132px, 1fr)); gap: 10px; }
+  .it { background: var(--color-surface-1); border: 1px solid var(--color-hairline); border-radius: 14px; padding: 16px 10px 12px; text-align: center; }
+  .it svg { width: 28px; height: 28px; color: var(--color-ink); --icon-accent: var(--color-accent); }
+  .mono .it svg { --icon-accent: currentColor; }
+  .it b { display: block; font: 500 12px var(--font-mono); margin-top: 10px; color: var(--color-ink-2); }
+  .it span { display: block; font-size: 11px; color: var(--color-ink-dim); margin-top: 4px; line-height: 1.35; }
+  .sizes { display: flex; gap: 22px; align-items: center; padding: 16px; background: var(--color-surface-1); border-radius: 14px; border: 1px solid var(--color-hairline); flex-wrap: wrap; }
+  .sizes svg { color: var(--color-ink); --icon-accent: var(--color-accent); }
+  .tile { width: 48px; height: 48px; border-radius: 14px; display: grid; place-items: center; background: var(--color-accent-soft); color: var(--color-accent); }
+  .tile svg { --icon-accent: var(--color-accent); color: var(--color-ink); width: 24px; height: 24px; }
+  .tile.solid { background: var(--color-cta); }
+  .tile.solid svg { color: var(--color-cta-ink); --icon-accent: var(--color-cta-ink); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Bộ icon tạm (interim)</h1>
+  <p class="lead">Lưới 24px, vùng vẽ 2–22px, nét 1.75, đầu nét tròn. Màu chính là <code>currentColor</code>, một chi tiết nhấn dùng <code>var(--icon-accent, currentColor)</code>. Dùng cho đến khi bộ icon vàng tạo bằng Muse AI hoàn tất (xem ICON-PROMPTS.md).</p>
+  <div class="bar">
+    <button id="t-theme" aria-pressed="false">Light theme</button>
+    <button id="t-mono" aria-pressed="false">Một màu</button>
+  </div>
+  <div class="sizes" id="sizes"></div>
+  <div id="groups"></div>
+</div>
+<div id="sprite" hidden></div>
+<script>
+  const groups = { rebate: 'Hoàn phí', markets: 'Thị trường & sàn', products: 'Sản phẩm & công cụ', trust: 'Uy tín, hỗ trợ, cộng đồng', steps: 'Các bước', ui: 'Giao diện' };
+  Promise.all([fetch('_sprite.svg').then(r => r.text()), fetch('_manifest.json').then(r => r.json())]).then(([sprite, list]) => {
+    document.getElementById('sprite').innerHTML = sprite;
+    const use = n => `<svg viewBox="0 0 24 24"><use href="#bc-${n}"/></svg>`;
+    document.getElementById('sizes').innerHTML = [16, 20, 24, 32, 40].map(s => `<svg width="${s}" height="${s}" viewBox="0 0 24 24"><use href="#bc-rebate"/></svg>`).join('')
+      + ['rebate', 'calculator', 'shield-check', 'vip'].map(n => `<div class="tile">${use(n)}</div>`).join('')
+      + ['rebate', 'gift'].map(n => `<div class="tile solid">${use(n)}</div>`).join('');
+    document.getElementById('groups').innerHTML = Object.entries(groups).map(([g, label]) =>
+      `<h2>${label}</h2><div class="grid">${list.filter(i => i.group === g).map(i => `<div class="it">${use(i.name)}<b>${i.name}</b><span>${i.use}</span></div>`).join('')}</div>`).join('');
+  }).catch(() => { document.getElementById('groups').textContent = 'Mở trang qua một máy chủ tĩnh (fetch cần http://) hoặc xem từng file .svg.'; });
+  const tt = document.getElementById('t-theme'), tm = document.getElementById('t-mono');
+  tt.onclick = () => { const on = tt.getAttribute('aria-pressed') !== 'true'; tt.setAttribute('aria-pressed', on); document.documentElement.dataset.theme = on ? 'light' : 'dark'; };
+  tm.onclick = () => { const on = tm.getAttribute('aria-pressed') !== 'true'; tm.setAttribute('aria-pressed', on); document.body.classList.toggle('mono', on); };
+</script>
+</body>
+</html>

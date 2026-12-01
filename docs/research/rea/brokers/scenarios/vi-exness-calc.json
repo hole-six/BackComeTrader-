@@ -1,0 +1,172 @@
+{
+ "browser": {
+  "mode": "launch",
+  "executable_path": "C:/Users/AnhDuong/AppData/Local/ms-playwright/chromium-1228/chrome-win64/chrome.exe"
+ },
+ "start_url": {
+  "url": "https://backcom.io/vi/broker/exness"
+ },
+ "environment": {
+  "viewport": {
+   "width": 1280,
+   "height": 900,
+   "device_scale_factor": 1
+  },
+  "locale": "vi-VN",
+  "timezone": "Asia/Ho_Chi_Minh",
+  "color_scheme": "dark",
+  "reduced_motion": "reduce",
+  "service_workers": "block"
+ },
+ "storage": {
+  "cookies": [],
+  "local_storage": [
+   {
+    "origin": "https://backcom.io",
+    "entries": [
+     {
+      "name": "bc_disc_v1",
+      "value": {
+       "source": "literal",
+       "value": "1796097888131"
+      }
+     },
+     {
+      "name": "bc_riskbar_v1",
+      "value": {
+       "source": "literal",
+       "value": "1"
+      }
+     },
+     {
+      "name": "bc_turbo_bar_until",
+      "value": {
+       "source": "literal",
+       "value": "1798689888131"
+      }
+     }
+    ]
+   }
+  ],
+  "session_storage": []
+ },
+ "actions": [
+  {
+   "step_id": "wait-calc",
+   "action": "wait_for",
+   "locator": {
+    "kind": "css",
+    "selector": ".bk4-calc"
+   },
+   "state": "visible",
+   "timeout_ms": 90000
+  },
+  {
+   "step_id": "chip-50",
+   "action": "click",
+   "locator": {
+    "kind": "css",
+    "selector": ".bk4-calc .bk4-chip-btn:nth-of-type(2)"
+   },
+   "timeout_ms": 20000
+  },
+  {
+   "step_id": "lots-123",
+   "action": "fill",
+   "locator": {
+    "kind": "css",
+    "selector": ".bk4-calc input.bk4-num"
+   },
+   "value": {
+    "source": "literal",
+    "value": "123"
+   },
+   "timeout_ms": 20000
+  },
+  {
+   "step_id": "open-tier",
+   "action": "click",
+   "locator": {
+    "kind": "css",
+    "selector": ".bk4-calc > div:first-child > div:nth-child(1) button[role=combobox]"
+   },
+   "timeout_ms": 20000
+  },
+  {
+   "step_id": "pick-pro",
+   "action": "click",
+   "locator": {
+    "kind": "css",
+    "selector": ".bk4-calc .bk4-menu[data-open] li:nth-child(2)"
+   },
+   "timeout_ms": 20000
+  },
+  {
+   "step_id": "open-symbol",
+   "action": "click",
+   "locator": {
+    "kind": "css",
+    "selector": ".bk4-calc > div:first-child > div:nth-child(2) button[role=combobox]"
+   },
+   "timeout_ms": 20000
+  },
+  {
+   "step_id": "pick-eurusd",
+   "action": "click",
+   "locator": {
+    "kind": "css",
+    "selector": ".bk4-calc .bk4-menu[data-open] li:nth-child(7)"
+   },
+   "timeout_ms": 20000
+  },
+  {
+   "step_id": "cmp-raw",
+   "action": "click",
+   "locator": {
+    "kind": "css",
+    "selector": ".bk4-calc .bk4-calc-out li:nth-child(3) .bk4-cmpbar"
+   },
+   "timeout_ms": 20000
+  },
+  {
+   "step_id": "p1",
+   "action": "wait_for_timeout",
+   "duration_ms": 600
+  },
+  {
+   "step_id": "tab-existing",
+   "action": "click",
+   "locator": {
+    "kind": "css",
+    "selector": "#bk2-cta a[data-tab]"
+   },
+   "timeout_ms": 20000
+  },
+  {
+   "step_id": "p2",
+   "action": "wait_for_timeout",
+   "duration_ms": 500
+  }
+ ],
+ "capture": {
+  "after_each_step": [
+   "accessibility"
+  ],
+  "at_end": [
+   "url",
+   "storage",
+   "history"
+  ],
+  "events": [
+   "console",
+   "page-errors",
+   "network"
+  ],
+  "network": {
+   "request_body": true,
+   "response_body": false,
+   "header_values": false
+  }
+ },
+ "command_timeout_ms": 180000
+}

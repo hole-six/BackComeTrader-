@@ -1,0 +1,272 @@
+[
+ {
+  "id": "blog.url.index-pagination",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "id": "blog.url.archive-pagination",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "id": "blog.url.market-filter",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "id": "blog.url.search-param",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "id": "blog.url.full-navigation",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "id": "blog.url.404",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "id": "blog.list.index-layout",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "id": "blog.list.category-nav",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "id": "blog.list.category-layout",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "id": "blog.list.author-layout",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "id": "blog.list.card",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "id": "blog.list.sidebar",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "id": "blog.list.search-results",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "id": "blog.search.algorithm",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "id": "blog.list.seo",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "id": "blog.post.header",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "id": "blog.post.toc-desktop",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "id": "blog.post.toc-spy",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "id": "blog.post.reading-progress",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "id": "blog.post.toc-mobile",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "id": "blog.post.headings",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "id": "blog.post.faq",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "id": "blog.post.tables",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "id": "blog.post.image-zoom",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "id": "blog.post.feedback-share",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "id": "blog.post.author-box",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "id": "blog.post.disclaimer",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "id": "blog.post.community",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "id": "blog.post.related",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "id": "blog.post.sidebar",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "id": "blog.post.jsonld",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "id": "blog.post.legacy-kk",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "id": "blog.rating.render-condition",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "id": "blog.rating.fetch",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "id": "blog.rating.vote",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "id": "blog.rating.widget",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "id": "blog.api.post-rating-cors",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "id": "blog.embed.inventory",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "id": "blog.embed.tcx",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "id": "blog.embed.cta",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "id": "blog.embed.checker",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "id": "blog.embed.elementor-countdown",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "id": "blog.embed.youtube",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "id": "blog.embed.wp-buttons",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "id": "blog.ad.banner",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "id": "blog.ad.label",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "id": "blog.track.attributes",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "id": "blog.resp.breakpoints",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "id": "blog.resp.listing",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "id": "blog.motion.reduced",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "id": "blog.global.cdn-trace",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "id": "task.search-all-posts",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "id": "task.internal-links",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "id": "blog.post.toc-desktop:css-visual",
+  "status": "MANUAL",
+  "detail": "active-section highlight colours vs backcom.io screenshot"
+ }
+]

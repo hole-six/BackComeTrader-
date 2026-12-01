@@ -1,0 +1,376 @@
+{
+ "slug": "crypto-glossary-terms-explained",
+ "lang": "en",
+ "url": "/en/crypto-glossary-terms-explained",
+ "title": "Crypto Glossary: 140+ Crypto Terms Explained, From Bitcoin And Altcoins To DeFi, Layer 2 And On-Chain Data",
+ "seoTitle": "Crypto Glossary: 140+ Crypto Terms Explained Simply",
+ "description": "A crypto glossary of 140+ terms: Bitcoin and altcoin basics, futures, DeFi, Layer 2, airdrops, on-chain analysis and wallet security, explained simply.",
+ "excerpt": "More than 140 crypto terms grouped by topic, from blockchain and stablecoins to funding rates, rollups, airdrop snapshots,…",
+ "category": "knowledge",
+ "categoryName": "Trading Basics",
+ "categories": [
+  "knowledge",
+  "crypto"
+ ],
+ "tags": [
+  "Crypto"
+ ],
+ "author": "bermouth",
+ "reviewer": "",
+ "published": "2026-11-20",
+ "updated": "2026-11-20",
+ "publishedAt": "2026-11-20T00:00:00+00:00",
+ "updatedAt": "2026-11-20T10:44:21+00:00",
+ "readingMinutes": 28,
+ "cover": "/assets/img/posts/media/2026/11/crypto-glossary-terms-explained-thumbnail.webp",
+ "coverAlt": "Crypto glossary cover: a stack of three glass dictionaries with thumb-index tabs and a small chain of linked blockchain blocks on top",
+ "coverCard": "/assets/img/posts/media/2026/11/crypto-glossary-terms-explained-thumbnail-card.webp",
+ "summaryLabel": "Summary",
+ "summary": "Crypto vocabulary runs from basics such as circulating supply, whitepapers, CEX versus DEX and hot or cold wallets to advanced terms like funding rates, rollups, airdrop snapshots, SOPR and multi-sig wallets, and more than 140 of them get short definitions grouped by topic. Misreading them leads traders to misjudge the market.",
+ "toc": [
+  {
+   "id": "crypto_terms_for_beginners_the_basics",
+   "text": "Crypto Terms For Beginners: The Basics",
+   "level": 2
+  },
+  {
+   "id": "blockchain",
+   "text": "Blockchain",
+   "level": 3
+  },
+  {
+   "id": "bitcoin_btc",
+   "text": "Bitcoin (BTC)",
+   "level": 3
+  },
+  {
+   "id": "altcoin",
+   "text": "Altcoin",
+   "level": 3
+  },
+  {
+   "id": "coin_vs_token",
+   "text": "Coin Vs Token",
+   "level": 3
+  },
+  {
+   "id": "stablecoin",
+   "text": "Stablecoin",
+   "level": 3
+  },
+  {
+   "id": "market_cap",
+   "text": "Market Cap",
+   "level": 3
+  },
+  {
+   "id": "tokenomics",
+   "text": "Tokenomics",
+   "level": 3
+  },
+  {
+   "id": "private_key_and_seed_phrase",
+   "text": "Private Key And Seed Phrase",
+   "level": 3
+  },
+  {
+   "id": "gas_fee",
+   "text": "Gas Fee",
+   "level": 3
+  },
+  {
+   "id": "bitcoin_and_market-wide_terms",
+   "text": "Bitcoin And Market-Wide Terms",
+   "level": 2
+  },
+  {
+   "id": "bitcoin_dominance_btcd",
+   "text": "Bitcoin Dominance (BTC.D)",
+   "level": 3
+  },
+  {
+   "id": "bull_and_bear_market",
+   "text": "Bull And Bear Market",
+   "level": 3
+  },
+  {
+   "id": "halving",
+   "text": "Halving",
+   "level": 3
+  },
+  {
+   "id": "whale",
+   "text": "Whale",
+   "level": 3
+  },
+  {
+   "id": "fear_and_greed_index",
+   "text": "Fear And Greed Index",
+   "level": 3
+  },
+  {
+   "id": "crypto_trading_and_futures_terms",
+   "text": "Crypto Trading And Futures Terms",
+   "level": 2
+  },
+  {
+   "id": "altcoin_terms_and_market_narratives",
+   "text": "Altcoin Terms And Market Narratives",
+   "level": 2
+  },
+  {
+   "id": "altseason",
+   "text": "Altseason",
+   "level": 3
+  },
+  {
+   "id": "narrative_and_rotation",
+   "text": "Narrative And Rotation",
+   "level": 3
+  },
+  {
+   "id": "meme_coin",
+   "text": "Meme Coin",
+   "level": 3
+  },
+  {
+   "id": "token_unlock",
+   "text": "Token Unlock",
+   "level": 3
+  },
+  {
+   "id": "fully_diluted_valuation_fdv",
+   "text": "Fully Diluted Valuation (FDV)",
+   "level": 3
+  },
+  {
+   "id": "defi_terms_in_the_new_cycle",
+   "text": "DeFi Terms In The New Cycle",
+   "level": 2
+  },
+  {
+   "id": "defi_decentralised_finance",
+   "text": "DeFi (Decentralised Finance)",
+   "level": 3
+  },
+  {
+   "id": "smart_contract",
+   "text": "Smart Contract",
+   "level": 3
+  },
+  {
+   "id": "tvl_total_value_locked",
+   "text": "TVL (Total Value Locked)",
+   "level": 3
+  },
+  {
+   "id": "impermanent_loss",
+   "text": "Impermanent Loss",
+   "level": 3
+  },
+  {
+   "id": "flash_loan",
+   "text": "Flash Loan",
+   "level": 3
+  },
+  {
+   "id": "mev_maximal_extractable_value",
+   "text": "MEV (Maximal Extractable Value)",
+   "level": 3
+  },
+  {
+   "id": "layer_2_and_blockchain_infrastructure_terms",
+   "text": "Layer 2 And Blockchain Infrastructure Terms",
+   "level": 2
+  },
+  {
+   "id": "layer_1_and_layer_2",
+   "text": "Layer 1 And Layer 2",
+   "level": 3
+  },
+  {
+   "id": "rollup",
+   "text": "Rollup",
+   "level": 3
+  },
+  {
+   "id": "optimistic_vs_zk_rollup",
+   "text": "Optimistic Vs ZK Rollup",
+   "level": 3
+  },
+  {
+   "id": "modular_blockchain",
+   "text": "Modular Blockchain",
+   "level": 3
+  },
+  {
+   "id": "airdrop_and_incentive_programme_terms",
+   "text": "Airdrop And Incentive Programme Terms",
+   "level": 2
+  },
+  {
+   "id": "airdrop",
+   "text": "Airdrop",
+   "level": 3
+  },
+  {
+   "id": "retroactive_airdrop",
+   "text": "Retroactive Airdrop",
+   "level": 3
+  },
+  {
+   "id": "snapshot",
+   "text": "Snapshot",
+   "level": 3
+  },
+  {
+   "id": "sybil_attack",
+   "text": "Sybil Attack",
+   "level": 3
+  },
+  {
+   "id": "on-chain_analysis_and_data_terms",
+   "text": "On-Chain Analysis And Data Terms",
+   "level": 2
+  },
+  {
+   "id": "on-chain_analysis",
+   "text": "On-Chain Analysis",
+   "level": 3
+  },
+  {
+   "id": "sopr_spent_output_profit_ratio",
+   "text": "SOPR (Spent Output Profit Ratio)",
+   "level": 3
+  },
+  {
+   "id": "realized_price_and_realized_cap",
+   "text": "Realized Price And Realized Cap",
+   "level": 3
+  },
+  {
+   "id": "utxo_unspent_transaction_output",
+   "text": "UTXO (Unspent Transaction Output)",
+   "level": 3
+  },
+  {
+   "id": "coin_days_destroyed_cdd",
+   "text": "Coin Days Destroyed (CDD)",
+   "level": 3
+  },
+  {
+   "id": "crypto_wallet_and_security_terms",
+   "text": "Crypto Wallet And Security Terms",
+   "level": 2
+  },
+  {
+   "id": "multisignature_multi-sig",
+   "text": "Multisignature (Multi-Sig)",
+   "level": 3
+  },
+  {
+   "id": "mpc_multi-party_computation",
+   "text": "MPC (Multi-Party Computation)",
+   "level": 3
+  },
+  {
+   "id": "smart_contract_approval_and_revoke",
+   "text": "Smart Contract Approval And Revoke",
+   "level": 3
+  },
+  {
+   "id": "phishing",
+   "text": "Phishing",
+   "level": 3
+  },
+  {
+   "id": "address_poisoning",
+   "text": "Address Poisoning",
+   "level": 3
+  },
+  {
+   "id": "cold_storage_strategy",
+   "text": "Cold Storage Strategy",
+   "level": 3
+  },
+  {
+   "id": "frequently_asked_questions_faq_about_crypto_terms",
+   "text": "Frequently Asked Questions (FAQ) About Crypto Terms",
+   "level": 2
+  },
+  {
+   "id": "which_crypto_terms_should_beginners_learn_first",
+   "text": "Which Crypto Terms Should Beginners Learn First?",
+   "level": 3
+  },
+  {
+   "id": "what_is_the_difference_between_market_cap_and_fdv",
+   "text": "What Is The Difference Between Market Cap And FDV?",
+   "level": 3
+  },
+  {
+   "id": "what_is_the_difference_between_a_hot_wallet_and_a_cold_wallet",
+   "text": "What Is The Difference Between A Hot Wallet And A Cold Wallet?",
+   "level": 3
+  },
+  {
+   "id": "why_do_token_unlocks_matter_to_traders",
+   "text": "Why Do Token Unlocks Matter To Traders?",
+   "level": 3
+  },
+  {
+   "id": "conclusion_use_this_crypto_glossary_as_your_foundation",
+   "text": "Conclusion: Use This Crypto Glossary As Your Foundation",
+   "level": 2
+  }
+ ],
+ "html": "<p>The crypto market is no longer a simple game of a few ideas like Bitcoin and altcoins. Futures trading, DeFi, Layer 2 networks, AI-linked tokens and new reward models have all expanded the vocabulary, and each one brings terms that newcomers meet every day. Misreading those terms can lead you to misjudge how the market works, take positions without control and lose your edge from the start.</p>\n<p>This <strong>crypto glossary</strong> gathers more than 140 terms in one place, written to be short and easy to follow. It runs from the basics every beginner needs to the advanced vocabulary used by traders and on-chain analysts, grouped by topic so you can jump to the section you need. Each section opens with quick definitions of related terms, then explains the core terms under their own headings, with two reference tables for on-chain metrics and airdrop stages. BackComTrader put it together to help readers approach crypto more methodically, avoid unnecessary risk and build better trading habits over time.</p>\n<h2 id=\"crypto_terms_for_beginners_the_basics\">Crypto Terms For Beginners: The Basics</h2>\n<figure><img src=\"/assets/img/posts/media/2026/11/crypto-glossary-how-a-blockchain-works.webp\" alt=\"Crypto glossary basics: how a blockchain links blocks by hash, how nodes keep copies of the ledger and how a coin differs from a token\" width=\"1920\" height=\"1080\" loading=\"lazy\" decoding=\"async\"><figcaption>Crypto Terms For Beginners: The Basics</figcaption></figure>\n<p>These are the foundation terms you need before you take part in the crypto market. <strong>Knowing them well helps you avoid most beginner mistakes</strong> when you read news, join communities or start trading. Start with these quick definitions:</p>\n<ul><li><strong>Crypto (cryptocurrency):</strong> a digital asset built on blockchain technology and not controlled by any central bank or single organisation. People use it to store value, make transfers, invest or interact with decentralised applications, and our <a href=\"/en/what-is-crypto-beginner-guide\">beginner guide to crypto</a> explains how it works in more depth.</li><li><strong>Circulating supply and total supply:</strong> circulating supply is the number of tokens currently trading in the market, while total supply is the number created so far, before any that may be minted later. Both figures affect a token's value and how much future dilution holders may face.</li><li><strong>Whitepaper:</strong> a project's official document describing its technology, goals, tokenomics and roadmap. Read it before you consider holding any token for the long term.</li><li><strong>CEX and DEX:</strong> a centralised exchange (CEX), such as Binance or OKX, is run by one company that holds your funds while you trade. A decentralised exchange (DEX) lets you trade directly from your own wallet without an intermediary. The trade-offs are covered in <a href=\"/en/centralized-vs-decentralized-exchange\">centralised vs decentralised exchanges</a>.</li><li><strong>Crypto wallet:</strong> where you store and manage your crypto assets. A hot wallet is connected to the internet and convenient for frequent transactions, while a cold wallet is kept offline and is more secure for long-term storage.</li><li><strong>ATH and ATL:</strong> the all-time high is the highest price an asset has ever reached, and the all-time low is the lowest price ever recorded. Traders use both levels to judge where an asset sits in its cycle and how sentiment has shifted.</li><li><strong>FOMO and FUD:</strong> FOMO (fear of missing out) is the urge to buy because others seem to be profiting, which often leads to buying the top. FUD (fear, uncertainty and doubt) is negative news that spreads panic and often leads to selling the bottom. These two emotions shape beginner decisions more than anything else.</li></ul>\n<h3 id=\"blockchain\">Blockchain</h3>\n<p>A <strong>blockchain</strong> is a distributed ledger where every transaction is recorded publicly, transparently and in a way that is practically impossible to edit. Each block holds transaction data and links to the previous block, forming a chain.</p>\n<h3 id=\"bitcoin_btc\">Bitcoin (BTC)</h3>\n<p><strong>Bitcoin</strong> is the first cryptocurrency and the largest by market value, often seen as the backbone of crypto. According to the <a href=\"https://bitcoin.org/en/faq\">Bitcoin FAQ</a>, only 21 million bitcoins will ever be created. In practice, Bitcoin's direction often sets the tone for the rest of the market.</p>\n<h3 id=\"altcoin\">Altcoin</h3>\n<p>An <strong>altcoin</strong> is any cryptocurrency other than Bitcoin. Altcoins usually swing more than BTC, which brings higher risk along with sharper moves in both directions.</p>\n<h3 id=\"coin_vs_token\">Coin Vs Token</h3>\n<ul><li><strong>Coin:</strong> the native asset of its own blockchain, such as BTC, ETH or SOL.</li><li><strong>Token:</strong> an asset issued on an existing blockchain (ERC-20, BEP-20 and others), often used for DeFi, gaming, governance or utility.</li></ul>\n<h3 id=\"stablecoin\">Stablecoin</h3>\n<p>A <strong>stablecoin</strong> is a cryptocurrency pegged to a stable asset such as the US dollar, with USDT and USDC as the best-known examples. Traders use stablecoins to reduce volatility, lock in profit and move capital quickly. See <a href=\"/en/what-is-a-stablecoin\">what is a stablecoin</a> for the different types and their risks.</p>\n<h3 id=\"market_cap\">Market Cap</h3>\n<p><strong>Market cap = current price × circulating supply.</strong> It shows the size and influence of a project far better than the price of a single coin on its own.</p>\n<h3 id=\"tokenomics\">Tokenomics</h3>\n<p><strong>Tokenomics</strong> describes how a token is allocated, issued and used: total supply, unlock schedule and the shares for the team, investors and community. Weak tokenomics is a common reason a token's price falls sharply.</p>\n<h3 id=\"private_key_and_seed_phrase\">Private Key And Seed Phrase</h3>\n<ul><li><strong>Private key:</strong> the secret key that controls the assets in a wallet.</li><li><strong>Seed phrase:</strong> the list of words used to recover a wallet.</li></ul>\n<p>Losing your private key or seed phrase means losing access to the assets for good, with no way to recover them.</p>\n<h3 id=\"gas_fee\">Gas Fee</h3>\n<p>A <strong>gas fee</strong> is the transaction fee paid to miners or validators for processing a transaction on a blockchain. When the network is congested, <a href=\"https://ethereum.org/developers/docs/gas/\">gas fees</a> can rise sharply, and exchanges add their own charges on top, as explained in <a href=\"/en/crypto-withdrawal-fees-explained\">crypto withdrawal fees</a>.</p>\n<p><strong>A solid grasp of these basic terms lets you read the market, avoid misunderstandings and limit risk from day one.</strong> It is the foundation you need before moving on to <a href=\"/en/spot-vs-futures-trading-crypto\">spot and futures trading</a> or more advanced strategies.</p>\n<h2 id=\"bitcoin_and_market-wide_terms\">Bitcoin And Market-Wide Terms</h2>\n<p>Bitcoin and the wider market steer the whole crypto ecosystem. Understanding the terms below helps you follow <strong>market cycles, money flows and investor psychology</strong>, and explains why prices rise and fall, instead of reading charts on gut feeling alone. The supporting terms come first, in brief:</p>\n<ul><li><strong>Market cycle:</strong> the crypto market usually runs through four phases: accumulation, growth, distribution and decline. Knowing where you are in the cycle helps you avoid buying the top and selling the bottom.</li><li><strong>Smart money:</strong> capital from institutions, funds and professional investors. Its behaviour often shows up before a major trend becomes obvious to everyone else.</li><li><strong>Liquidity:</strong> how easily an asset can be bought or sold without moving its price much. High liquidity keeps the market stable, while thin liquidity makes sharp swings more likely, as our guide to <a href=\"/en/what-is-liquidity-in-crypto-slippage-fees\">liquidity in crypto</a> shows through slippage and fees.</li><li><strong>Volatility:</strong> how much a price moves over a given period. Crypto is highly volatile, which creates large opportunities but comes with equally large risk.</li><li><strong>Supply and demand:</strong> supply is the amount of Bitcoin that holders are ready to sell, and demand is the buying pressure coming from the market. The price rises when demand exceeds supply and falls when supply exceeds demand.</li><li><strong>Market sentiment:</strong> the general mood of investors, from greed to fear to neutral. It is often measured with the Fear and Greed Index explained below.</li><li><strong>Risk-on and risk-off:</strong> in risk-on phases investors accept risk and favour volatile assets such as crypto. In risk-off phases they avoid risk and prefer cash or safer assets.</li><li><strong>Correlation:</strong> how crypto, and Bitcoin in particular, moves together with traditional markets such as stocks, interest rates and the US dollar. It helps you judge how macro events may affect the price of BTC.</li><li><strong>Capitulation:</strong> a wave of panic selling, usually near the bottom of a cycle. It is a high-risk moment, but it can also hide long-term opportunity for patient investors.</li></ul>\n<h3 id=\"bitcoin_dominance_btcd\">Bitcoin Dominance (BTC.D)</h3>\n<p><strong>Bitcoin dominance</strong> is Bitcoin's share of the total crypto market value.</p>\n<ul><li><strong>Rising BTC.D:</strong> money is favouring Bitcoin, and altcoins usually look weak.</li><li><strong>Falling BTC.D:</strong> capital is starting to move into altcoins, which can open the way to altseason.</li></ul>\n<h3 id=\"bull_and_bear_market\">Bull And Bear Market</h3>\n<p>A <strong>bull market</strong> is a long period of rising prices, optimism and steady inflows. In a bull market, Bitcoin usually leads and the move then spreads to altcoins.</p>\n<p>A <strong>bear market</strong> is a long period of falling or sideways prices in which pessimism dominates. It is the phase that clears out weak projects and when patient investors accumulate for the next cycle.</p>\n<h3 id=\"halving\">Halving</h3>\n<p><strong>Halving</strong> is the event that cuts the Bitcoin mining reward in half, roughly every four years. It reduces the supply of new BTC and has often been followed by a long growth phase, although past cycles do not guarantee future ones.</p>\n<h3 id=\"whale\">Whale</h3>\n<p>A <strong>whale</strong> is an individual or organisation holding a very large amount of Bitcoin or another asset. Whales can move prices sharply through large trades.</p>\n<h3 id=\"fear_and_greed_index\">Fear And Greed Index</h3>\n<p>The <strong>Fear and Greed Index</strong> measures how fearful or greedy the crypto market is, and you can follow it on our <a href=\"/en/tools/fear-greed-index\">Fear &amp; Greed Index tool</a>.</p>\n<ul><li><strong>Extreme fear:</strong> the market is pessimistic and often closer to a bottom.</li><li><strong>Extreme greed:</strong> the market is euphoric and more prone to forming a top.</li></ul>\n<p>The Bitcoin and market-wide terms help you read cycles, money flows and sentiment, so your decisions rest on evidence rather than emotion or rumours.</p>\n<h2 id=\"crypto_trading_and_futures_terms\">Crypto Trading And Futures Terms</h2>\n<p>Many newcomers move from buying coins to trading derivatives, where <strong>leverage multiplies both gains and losses</strong>. Each term below links to a full guide, so the definitions stay short:</p>\n<ul><li><strong>Spot vs futures:</strong> spot means buying the asset itself, while futures are contracts on its price. See <a href=\"/en/spot-vs-futures-trading-crypto\">spot vs futures trading</a>.</li><li><strong>Perpetual futures:</strong> futures with no expiry date, kept close to the spot price through funding payments. See <a href=\"/en/what-is-perpetual-futures-crypto\">what are perpetual futures</a>.</li><li><strong>Leverage:</strong> borrowed exposure that lets a small margin control a larger position. See <a href=\"/en/what-is-leverage-in-crypto-trading\">leverage in crypto trading</a>.</li><li><strong>Margin call:</strong> a warning that your margin is close to the maintenance level. See <a href=\"/en/crypto-margin-call-explained\">crypto margin call explained</a>.</li><li><strong>Funding rate:</strong> the periodic payment between longs and shorts on perpetual contracts. See <a href=\"/en/what-is-funding-rate-guide\">what is the funding rate</a>.</li><li><strong>Open interest:</strong> the total value of futures positions still open. See <a href=\"/en/what-is-open-interest-crypto-futures\">open interest in crypto futures</a>.</li><li><strong>Liquidation price:</strong> the price at which the exchange closes a leveraged position. See <a href=\"/en/how-to-calculate-liquidation-price\">how to calculate liquidation price</a>.</li><li><strong>Liquidation cascade:</strong> forced closures that trigger more forced closures. See <a href=\"/en/what-is-a-liquidation-cascade-crypto\">what is a liquidation cascade</a>.</li><li><strong>Short squeeze:</strong> a fast rally that forces short sellers to buy back. See <a href=\"/en/what-is-a-short-squeeze-in-crypto\">what is a short squeeze</a>.</li><li><strong>Insurance fund:</strong> the reserve an exchange uses to cover losses beyond a trader's margin. See <a href=\"/en/insurance-fund-in-crypto-futures-explained\">the insurance fund in crypto futures</a>.</li><li><strong>Maker and taker fees:</strong> makers add orders to the book, takers remove them, and each pays a different fee. See <a href=\"/en/maker-vs-taker-fees-crypto\">maker vs taker fees</a>.</li><li><strong>Slippage:</strong> the gap between the expected price and the fill price. See <a href=\"/en/what-is-slippage-in-crypto\">slippage in crypto</a>.</li><li><strong>Order types and stop loss:</strong> limit, market and trigger orders, plus the stop that caps a loss. See <a href=\"/en/crypto-order-types-explained\">crypto order types</a> and <a href=\"/en/crypto-stop-loss-explained\">crypto stop loss</a>.</li></ul>\n<h2 id=\"altcoin_terms_and_market_narratives\">Altcoin Terms And Market Narratives</h2>\n<p>Altcoins are where crypto produces its sharpest moves, especially when money leaves Bitcoin to look for new opportunities. The terms below explain how altcoins behave, how money rotates and which <strong>narratives have shaped the 2025–2026 cycle</strong>, so you avoid confusion and blind trend-chasing. Related terms in brief:</p>\n<ul><li><strong>Sector:</strong> a group of altcoins working in the same field, such as DeFi, AI, Layer 2 or gaming. Money often rotates by sector rather than token by token.</li><li><strong>AI coin:</strong> an altcoin linked to artificial intelligence, from computing infrastructure and data to AI models and AI applications on blockchain. It has been one of the major narratives of the 2024–2026 period.</li><li><strong>RWA (real-world assets):</strong> the trend of tokenising real-world assets such as property, bonds, shares and commodities. It is seen as a bridge between traditional finance and crypto.</li><li><strong>DePIN (decentralised physical infrastructure network):</strong> a model that uses blockchain and tokens to decentralise physical infrastructure such as internet access, storage and energy.</li><li><strong>Layer 2 altcoin:</strong> the token of a project that builds scaling solutions for a base blockchain, lowering fees and speeding up transactions. This group tends to benefit when blockchain usage grows strongly.</li><li><strong>Low cap and mid cap:</strong> low-cap altcoins have a small market value, large upside swings and high risk. Mid-cap altcoins have a medium market value and a more balanced mix of risk and potential.</li><li><strong>VC-backed:</strong> altcoins funded by venture capital firms. These projects usually have strong resources but carry the risk of heavy selling when investor tokens unlock.</li><li><strong>Pump and dump:</strong> pushing a price up quickly through hype or manipulation, then selling hard so the price collapses. It is a common risk in the altcoin market and a classic red flag of the schemes described in <a href=\"/en/how-to-avoid-crypto-exchange-scams\">how to avoid crypto exchange scams</a>.</li><li><strong>Bag holder:</strong> an investor who bought an altcoin near the top, failed to exit in time and is left holding it after a deep fall.</li></ul>\n<h3 id=\"altseason\">Altseason</h3>\n<p><strong>Altseason</strong> is a period when a broad group of altcoins outperforms Bitcoin, often with sharp moves that can reverse just as fast. It usually appears once money has settled in Bitcoin and starts hunting for higher returns.</p>\n<h3 id=\"narrative_and_rotation\">Narrative And Rotation</h3>\n<p>A <strong>narrative</strong> is the theme or story that steers money in a given period. Altcoins rarely rise on technology alone, and they rally when they fit the narrative the market is paying attention to.</p>\n<p><strong>Rotation</strong> is the way money keeps moving from one group of altcoins to another. Understanding rotation helps traders avoid holding an asset whose move is over, or buying just as money is about to leave.</p>\n<h3 id=\"meme_coin\">Meme Coin</h3>\n<p>A <strong>meme coin</strong> is an altcoin driven by community, social media and speculation rather than technology. Meme coins can rise very quickly but also collapse when the money flows out.</p>\n<h3 id=\"token_unlock\">Token Unlock</h3>\n<p>A <strong>token unlock</strong> releases tokens to the team, early investors or funds. It can create heavy selling pressure if supply rises suddenly.</p>\n<h3 id=\"fully_diluted_valuation_fdv\">Fully Diluted Valuation (FDV)</h3>\n<p><strong>FDV</strong> is the theoretical market value if every token were already in circulation. An FDV far above the current market cap can signal future dilution.</p>\n<p>Understanding altcoin terms and the current narratives helps you read where money is heading and judge risk before you take part, rather than chasing whichever coin is trending on social media.</p>\n<h2 id=\"defi_terms_in_the_new_cycle\">DeFi Terms In The New Cycle</h2>\n<p>In this cycle, DeFi is no longer just \"yield farming\". It now covers decentralised financial infrastructure, on-chain governance and capital efficiency. These <strong>DeFi terms</strong> explain how the sector works at its core, so you are not confused when you meet new protocols. The supporting vocabulary, in short:</p>\n<ul><li><strong>Protocol:</strong> the set of rules and smart contracts behind a DeFi application. When you use DeFi, you are not just using an app but interacting directly with the protocol.</li><li><strong>Liquidity mining:</strong> rewarding users with tokens for providing liquidity or joining a protocol early. It is the main tool DeFi projects use to attract users in their early stages.</li><li><strong>Oracle:</strong> a service that feeds data from outside the blockchain, such as asset prices or interest rates, into smart contracts. A faulty oracle can put an entire protocol at serious risk.</li><li><strong>Collateral:</strong> an asset locked to secure a loan or a DeFi position. Its value determines how safe the position is.</li><li><strong>Overcollateralisation:</strong> requiring collateral worth more than the loan, to protect the protocol from sharp price swings. It is a standard feature of DeFi lending platforms.</li><li><strong>DAO (decentralised autonomous organisation):</strong> an organisation that makes decisions through on-chain voting with governance tokens instead of a traditional board.</li><li><strong>Governance token:</strong> a token that lets holders vote on key changes such as fees, budget allocation and protocol upgrades. It represents governance power, not only speculative value.</li><li><strong>Permissionless:</strong> anyone can use a DeFi protocol without registering, verifying their identity or asking for permission.</li><li><strong>Trustless:</strong> this does not mean \"trust no one\". It means you do not need to trust people, only the code and the rules of the smart contract.</li><li><strong>Bridge:</strong> a tool that moves assets between different blockchains. It is key infrastructure for multi-chain DeFi but also one of the biggest security weak points.</li><li><strong>Restaking:</strong> reusing assets that are already staked to help secure additional protocols. It is a newer trend aimed at making staked capital work harder.</li></ul>\n<h3 id=\"defi_decentralised_finance\">DeFi (Decentralised Finance)</h3>\n<p><strong>DeFi</strong> is a decentralised financial ecosystem where users can borrow, lend, trade and manage assets without banks or intermediaries. Every action runs automatically through code on a blockchain.</p>\n<h3 id=\"smart_contract\">Smart Contract</h3>\n<p>A <strong><a href=\"https://ethereum.org/smart-contracts/\">smart contract</a></strong> is an agreement written in code that executes automatically and usually cannot be changed after deployment. It is the core building block that lets DeFi run transparently without trusting people.</p>\n<h3 id=\"tvl_total_value_locked\">TVL (Total Value Locked)</h3>\n<p><strong>TVL</strong> is the total value of assets locked in a DeFi protocol. A higher TVL usually reflects:</p>\n<ul><li>the level of trust users place in the protocol;</li><li>the amount of liquidity and how much the protocol is actually used.</li></ul>\n<h3 id=\"impermanent_loss\">Impermanent Loss</h3>\n<p><strong>Impermanent loss</strong> is the temporary loss that occurs when the prices of assets in a liquidity pool move sharply compared with when you deposited them. Newcomers often underestimate it, so real returns end up lower than expected.</p>\n<h3 id=\"flash_loan\">Flash Loan</h3>\n<p>A <strong>flash loan</strong> is a loan with no collateral that must be repaid within the same block. Flash loans are used for arbitrage, restructuring positions and, unfortunately, for exploiting protocol bugs.</p>\n<h3 id=\"mev_maximal_extractable_value\">MEV (Maximal Extractable Value)</h3>\n<p><strong>MEV</strong> is the value that validators or bots can extract by reordering transactions. It directly affects costs, execution prices and fairness in DeFi.</p>\n<p>These DeFi terms help you spot hidden risks, judge the quality of a protocol and avoid the trap of illusory yields. In the new cycle, DeFi rewards people who understand its structure and real money flows, not those chasing the highest advertised return.</p>\n<h2 id=\"layer_2_and_blockchain_infrastructure_terms\">Layer 2 And Blockchain Infrastructure Terms</h2>\n<figure><img src=\"/assets/img/posts/media/2026/11/layer-2-rollup-vs-layer-1-diagram.webp\" alt=\"Layer 2 rollup diagram: the rollup executes and batches transactions, then posts compressed data to Layer 1 for settlement, security and data availability\" width=\"1920\" height=\"1080\" loading=\"lazy\" decoding=\"async\"><figcaption>Layer 2 And Blockchain Infrastructure Terms</figcaption></figure>\n<p>As blockchain usage grows, congestion, high fees and slow confirmations become major barriers. Layer 2 networks and new infrastructure aim to solve scaling, performance and user experience. The terms below help you understand <strong>how blockchains work behind the scenes</strong>, rather than only watching token prices. Quick definitions first:</p>\n<ul><li><strong>Scalability:</strong> a blockchain's ability to handle more transactions without raising costs or confirmation times. It is essential if a network is to serve millions of users.</li><li><strong>Throughput:</strong> the number of transactions a blockchain can process per unit of time. High throughput keeps the network running smoothly even when demand surges.</li><li><strong>Finality:</strong> the point at which a transaction is considered complete and cannot be reversed. Fast finality gives users confidence that a transfer is truly confirmed.</li><li><strong>Consensus mechanism:</strong> how network nodes agree on the state of the blockchain. It directly affects security, speed and how decentralised the network is.</li><li><strong>Validator:</strong> a node that verifies transactions and protects the network. Validators are central to modern blockchains and earn rewards when they behave correctly.</li><li><strong>Data availability:</strong> the ability for anyone to access transaction data so they can verify it. Without it, a system can lose its transparency.</li><li><strong>Settlement layer:</strong> the layer that gives final confirmation and resolves disputes. In multi-layer designs, Layer 1 usually plays this role.</li><li><strong>Execution layer:</strong> where transactions run, smart contracts execute and state is updated. Layer 2 networks often take on this role to improve performance.</li><li><strong>Interoperability:</strong> the ability of different blockchains to communicate and work together. It is the foundation for a healthy multi-chain ecosystem.</li><li><strong>Decentralisation:</strong> how widely control of a network is spread, so that no single entity holds it. It directly affects security and resistance to censorship.</li></ul>\n<h3 id=\"layer_1_and_layer_2\">Layer 1 And Layer 2</h3>\n<p><strong>Layer 1</strong> is the base blockchain, where transactions are processed and confirmed directly. Everything in the ecosystem starts on Layer 1, but an L1 often hits limits on speed and cost as usage grows.</p>\n<p>A <strong><a href=\"https://ethereum.org/layer-2/\">Layer 2</a></strong> is a scaling solution built on top of a Layer 1. It processes transactions off the main chain and sends the results back to the L1 for confirmation, cutting fees and raising speed while inheriting the L1's security.</p>\n<h3 id=\"rollup\">Rollup</h3>\n<p>A <strong>rollup</strong> is a Layer 2 design that bundles many transactions into one batch and posts compressed data to Layer 1. This significantly reduces cost and load on the base chain.</p>\n<h3 id=\"optimistic_vs_zk_rollup\">Optimistic Vs ZK Rollup</h3>\n<ul><li><strong>Optimistic rollup:</strong> assumes transactions are valid by default and checks them only if someone raises a challenge. This lowers costs but requires a waiting period for safety.</li><li><strong>Zero-knowledge rollup (ZK rollup):</strong> uses cryptographic proofs to confirm that transactions are valid without publishing all of the underlying data. It is highly regarded for speed and security.</li></ul>\n<h3 id=\"modular_blockchain\">Modular Blockchain</h3>\n<p>A <strong>modular blockchain</strong> separates functions such as transaction execution, data storage and security into different layers. This makes the ecosystem more flexible and easier to scale than a monolithic chain.</p>\n<p>Understanding Layer 2 and infrastructure terms helps you judge the real technical value of a project and tell lasting scaling solutions apart from short-lived narratives.</p>\n<h2 id=\"airdrop_and_incentive_programme_terms\">Airdrop And Incentive Programme Terms</h2>\n<figure><img src=\"/assets/img/posts/media/2026/11/how-an-airdrop-works-snapshot-claim-vesting.webp\" alt=\"Airdrop timeline from using the protocol to the snapshot, eligibility check, claim and vesting, with anti-Sybil filtering of fake wallets\" width=\"1920\" height=\"1080\" loading=\"lazy\" decoding=\"async\"><figcaption>Airdrop And Incentive Programme Terms</figcaption></figure>\n<p>In recent cycles, airdrops and user incentive programmes have become a common way for projects to build communities, distribute tokens and create early liquidity. <strong>Knowing these terms helps you take part properly</strong> and avoid wasting time on campaigns that lead nowhere. A few related terms first:</p>\n<ul><li><strong>Incentive programme:</strong> a scheme that rewards users with points, tokens or special benefits to encourage them to use a product in its early stage.</li><li><strong>Early user:</strong> someone who joined a project at a very early stage and is often prioritised in token distribution and long-term benefits.</li><li><strong>Anti-Sybil:</strong> measures that prevent cheating, for example by requiring transaction history, genuine activity or indirect identity checks so that distribution stays fair.</li><li><strong>Airdrop farming:</strong> the systematic use of a project to maximise the chance of an airdrop. Done badly, it costs fees and effort and brings no reward.</li></ul>\n<h3 id=\"airdrop\">Airdrop</h3>\n<p>An <strong>airdrop</strong> distributes free tokens to users who meet criteria set by the project. Its main goal is to grow the community and spread token ownership. Most campaigns use the same vocabulary from the first interaction to the final unlock:</p>\n<div data-block=\"table\"><table><thead><tr><th>Term</th><th>What it means</th><th>Why it matters</th></tr></thead><tbody><tr><td>Points system</td><td>Tracks user activity such as trading, providing liquidity or regular interaction</td><td>Points may later convert into tokens, but projects rarely guarantee it</td></tr><tr><td>Testnet reward</td><td>Goes to users who test a network before its mainnet launches</td><td>A common source of airdrops for infrastructure projects</td></tr><tr><td>Eligibility</td><td>The criteria a wallet must meet, such as transaction count, length of use, value of activity or specific actions</td><td>Wallets that miss the criteria do not receive the airdrop</td></tr><tr><td>Whitelist</td><td>A list of wallets given priority for an airdrop, a testnet or an early token sale</td><td>Not being on it often means you do not qualify or receive less</td></tr><tr><td>Claim</td><td>Collecting airdropped tokens into your wallet once the project opens distribution</td><td>If you miss the deadline, the reward can be lost permanently</td></tr><tr><td>Vesting</td><td>Releasing tokens in stages instead of all at once</td><td>Limits selling pressure right after an airdrop</td></tr><tr><td>Lock-up</td><td>A period when tokens cannot be traded or transferred</td><td>Usually applies to large rewards or early users</td></tr></tbody></table>\n</div>\n<h3 id=\"retroactive_airdrop\">Retroactive Airdrop</h3>\n<p>A <strong>retroactive airdrop</strong> rewards users who used a project before any token was announced. Early participants usually receive larger rewards.</p>\n<h3 id=\"snapshot\">Snapshot</h3>\n<p>A <strong>snapshot</strong> is the moment a project records on-chain data to decide which wallets qualify. Anything you do after the snapshot no longer affects the result.</p>\n<h3 id=\"sybil_attack\">Sybil Attack</h3>\n<p>A <strong>Sybil attack</strong> is the use of many fake wallets to game airdrop rewards. Projects now use a range of methods to detect and remove this behaviour.</p>\n<p>These airdrop terms help you judge the real value of a campaign, avoid chasing illusory rewards and spend your time and fees wisely.</p>\n<h2 id=\"on-chain_analysis_and_data_terms\">On-Chain Analysis And Data Terms</h2>\n<p>On-chain data reflects what market participants actually do, unaffected by news, influencers or crowd emotion. The terms below help you read <strong>money flows, holding periods and buying or selling pressure</strong> through data recorded directly on the blockchain. For practical research tools, see our <a href=\"/en/tools\">tools hub</a>. Three basic terms first:</p>\n<ul><li><strong>On-chain:</strong> all data recorded directly on a blockchain, including transactions, holding times, coin status and asset movements. Unlike technical analysis, on-chain data shows real actions, not price expectations.</li><li><strong>Address:</strong> a blockchain wallet location used to send and receive assets. Studying the number and behaviour of addresses shows how much a network is really used.</li><li><strong>On-chain divergence:</strong> price and on-chain data moving in opposite directions. For example, a rising price with weakening on-chain activity often signals that the trend is not sustainable.</li></ul>\n<h3 id=\"on-chain_analysis\">On-Chain Analysis</h3>\n<p><strong>On-chain analysis</strong> studies blockchain data such as transactions, wallets, holding periods and profit or loss status to judge investor behaviour and market health. These are the activity and holder metrics analysts check most often:</p>\n<div data-block=\"table\"><table><thead><tr><th>Metric</th><th>What it measures</th><th>How traders read it</th></tr></thead><tbody><tr><td>Active addresses</td><td>The number of addresses that transacted within a given period</td><td>Reflects real use of a blockchain rather than price speculation alone</td></tr><tr><td>Transaction count</td><td>The number of transactions on a blockchain over a period</td><td>Shows real usage and does not depend on price</td></tr><tr><td>Transaction volume</td><td>The total value of assets transferred on a blockchain</td><td>Rising volume shows large money at work, which matters most during accumulation or distribution</td></tr><tr><td>Dormancy</td><td>The average age of coins at the moment they are spent</td><td>Rising dormancy shows older coins are being sold, which often happens near cycle tops</td></tr><tr><td>Mean coin age</td><td>The average age of all coins on the network</td><td>A rising figure is a sign of accumulation, while a falling one means coins are starting to circulate quickly</td></tr><tr><td>Spent volume</td><td>The amount of coins spent at a given price level</td><td>Shows where holders are willing to sell, which helps map on-chain support and resistance</td></tr><tr><td>Miner revenue</td><td>Income miners earn from block rewards and transaction fees</td><td>Miner selling tends to rise when revenue drops sharply, which can affect short-term supply</td></tr><tr><td>Network growth</td><td>How fast new users join a blockchain</td><td>A key indicator of organic expansion that does not depend on speculation</td></tr></tbody></table>\n</div>\n<h3 id=\"sopr_spent_output_profit_ratio\">SOPR (Spent Output Profit Ratio)</h3>\n<p><strong>SOPR</strong> measures whether coins are sold at a profit or a loss at the moment they are spent.</p>\n<ul><li><strong>SOPR above 1:</strong> investors are taking profit.</li><li><strong>SOPR below 1:</strong> investors are selling at a loss.</li></ul>\n<h3 id=\"realized_price_and_realized_cap\">Realized Price And Realized Cap</h3>\n<p><strong>Realized cap</strong> values each coin at the price it last moved on-chain, rather than at today's price. It estimates the value the market has actually paid and filters out short-term price noise.</p>\n<p><strong>Realized price</strong> is the average price at which all coins on the network last moved, based on on-chain data. Comparing market price with realized price helps you judge:</p>\n<ul><li>whether the market as a whole is in profit or at a loss;</li><li>whether prices look cheap or expensive relative to the cycle.</li></ul>\n<h3 id=\"utxo_unspent_transaction_output\">UTXO (Unspent Transaction Output)</h3>\n<p>A <strong>UTXO</strong> is an amount of coin not yet spent since its last transaction, and every bitcoin exists as UTXOs. Analysing UTXOs shows:</p>\n<ul><li>whether coins are sitting still or circulating;</li><li>whether the market is accumulating or distributing.</li></ul>\n<h3 id=\"coin_days_destroyed_cdd\">Coin Days Destroyed (CDD)</h3>\n<p><strong>CDD</strong> measures the total \"holding days\" reset when coins are spent.</p>\n<ul><li><strong>High CDD:</strong> long-held coins are moving, a possible sign of distribution.</li><li><strong>Low CDD:</strong> long-term holders keep holding.</li></ul>\n<p>Mastering on-chain analysis terms helps you read real market behaviour, recognise accumulation and distribution, and avoid emotional decisions during volatile phases.</p>\n<h2 id=\"crypto_wallet_and_security_terms\">Crypto Wallet And Security Terms</h2>\n<figure><img src=\"/assets/img/posts/media/2026/11/hot-wallet-vs-cold-wallet-private-key-seed-phrase.webp\" alt=\"Crypto wallet security: hot wallet versus cold wallet, and what the private key, seed phrase and passphrase each protect\" width=\"1920\" height=\"1080\" loading=\"lazy\" decoding=\"async\"><figcaption>Crypto Wallet And Security Terms</figcaption></figure>\n<p>Asset security is a matter of survival in crypto. Most losses come not from price swings but from poor key management, mistakes or psychological attacks. The terms below focus on <strong>protecting assets at both the technical and the behavioural level</strong>. The supporting terms at a glance:</p>\n<ul><li><strong>Keypair:</strong> a public key and a private key created together and linked mathematically. The public key is used to receive assets, the private key signs transactions, and whoever controls the private key controls all of the assets.</li><li><strong>Signing:</strong> proving ownership of assets with a private key. Every crypto transaction must be validly signed, or the network rejects it.</li><li><strong>Hardware signing device:</strong> a physical device that stores the private key apart from the internet. Transactions are signed inside the device, which reduces the risk of keys being stolen by malware.</li><li><strong>Air-gapped:</strong> a device that never connects to the internet. It is considered one of the most secure ways to store high-value assets.</li><li><strong>Passphrase:</strong> an extra security layer that works like a second password. Even if the seed phrase leaks, an attacker cannot access the assets without it.</li><li><strong>Backup strategy:</strong> your plan for backing up keys, covering the number of copies, where each copy is stored and how to recover if something goes wrong. Poor backups are a common reason assets are lost forever.</li><li><strong>Dusting attack:</strong> sending very small amounts to many addresses to track how they transact, which breaks privacy or prepares a follow-up attack.</li><li><strong>Social engineering:</strong> a psychological attack that exploits a lack of knowledge or haste. It is the most common form of attack and hard to avoid without awareness.</li><li><strong>Operational security (OpSec):</strong> a set of security habits, such as not revealing how much you hold, not using unfamiliar devices to sign transactions and separating wallets by purpose.</li></ul>\n<h3 id=\"multisignature_multi-sig\">Multisignature (Multi-Sig)</h3>\n<p><strong>Multisignature</strong> requires several valid signatures before a transaction goes through, for example two of three. Multi-sig reduces the risk of:</p>\n<ul><li>one person losing a key;</li><li>a single point of failure.</li></ul>\n<h3 id=\"mpc_multi-party_computation\">MPC (Multi-Party Computation)</h3>\n<p><strong>MPC</strong> splits a private key into several parts so that no single party holds the whole key. A transaction is signed only when enough parties take part, which suits organisations and large funds.</p>\n<h3 id=\"smart_contract_approval_and_revoke\">Smart Contract Approval And Revoke</h3>\n<p>An <strong>approval</strong> is the permission you give a smart contract to spend your tokens. Many users lose funds because they forget to revoke approvals given to malicious or hacked contracts.</p>\n<p>To <strong>revoke</strong> is to withdraw a permission previously granted to a smart contract. It is a routine security task, especially for people who use DeFi often.</p>\n<h3 id=\"phishing\">Phishing</h3>\n<p><strong>Phishing</strong> steals information through fake websites, fake links, emails or impersonation messages. In crypto, signing one wrong transaction can be enough to lose everything, so the warning signs in <a href=\"/en/how-to-avoid-crypto-exchange-scams\">how to avoid crypto exchange scams</a> are worth learning.</p>\n<h3 id=\"address_poisoning\">Address Poisoning</h3>\n<p><strong>Address poisoning</strong> sends tiny transactions from an address that looks almost identical to one you use, so you copy the wrong address and send funds to the attacker next time.</p>\n<h3 id=\"cold_storage_strategy\">Cold Storage Strategy</h3>\n<p>A <strong>cold storage strategy</strong> keeps long-term assets offline and limits on-chain interaction to a minimum. It suits assets you do not trade often.</p>\n<p>Understanding these security terms helps you keep your money before you think about making more. Profit can come later, but one security mistake is enough to lose everything, and nobody will refund you if you make it.</p>\n<h2 id=\"frequently_asked_questions_faq_about_crypto_terms\">Frequently Asked Questions (FAQ) About Crypto Terms</h2>\n<div data-block=\"faq\"><details open><summary><h3 id=\"which_crypto_terms_should_beginners_learn_first\">Which Crypto Terms Should Beginners Learn First?</h3>\n</summary><div data-role=\"answer\"><p>Start with the basics in the first section: blockchain, Bitcoin, altcoin, coin vs token, stablecoin, wallet, private key and seed phrase. Then learn market cap, tokenomics and the CEX and DEX difference. <strong>Those terms cover most of what you will read in news and exchange interfaces</strong>, and they make the more advanced DeFi and on-chain sections much easier to follow.</p>\n</div>\n</details>\n<details><summary><h3 id=\"what_is_the_difference_between_market_cap_and_fdv\">What Is The Difference Between Market Cap And FDV?</h3>\n</summary><div data-role=\"answer\"><p>Market cap multiplies the current price by the circulating supply, so it reflects the tokens trading today. FDV multiplies the same price by the full supply, as if every locked token were already circulating. <strong>A large gap between the two signals future dilution</strong>, because more tokens will reach the market as they unlock.</p>\n</div>\n</details>\n<details><summary><h3 id=\"what_is_the_difference_between_a_hot_wallet_and_a_cold_wallet\">What Is The Difference Between A Hot Wallet And A Cold Wallet?</h3>\n</summary><div data-role=\"answer\"><p>A hot wallet stays connected to the internet, which makes trading and transfers convenient but exposes keys to online attacks. A cold wallet keeps keys offline, often on a hardware device, so it is safer for long-term holdings. Many people use a small hot wallet for daily activity and keep larger balances in cold storage.</p>\n</div>\n</details>\n<details><summary><h3 id=\"why_do_token_unlocks_matter_to_traders\">Why Do Token Unlocks Matter To Traders?</h3>\n</summary><div data-role=\"answer\"><p>A token unlock adds new supply from the team, investors or funds to the market. If demand does not rise at the same time, that extra supply can weigh on the price. Check a project's tokenomics and unlock calendar before holding a token, especially when FDV is far above market cap.</p>\n</div>\n</details>\n</div>\n<h2 id=\"conclusion_use_this_crypto_glossary_as_your_foundation\">Conclusion: Use This Crypto Glossary As Your Foundation</h2>\n<p>The crypto market is no longer a game of luck or rumours. It rewards knowledge, a correct understanding of how things work and sound risk management. The vocabulary keeps growing, from Bitcoin and altcoins to futures, DeFi, Layer 2, on-chain data and wallet security, and <strong>not knowing the terms means entering the market half blind</strong>.</p>\n<p>This crypto glossary brings together the terms any investor or trader will meet in the crypto market. Once you know them, you can read news, analysis and on-chain data more confidently, and avoid many of the common mistakes that cause beginners to lose money.</p>\n<p>In a market as volatile as crypto, <strong>understanding the terms will not make you rich quickly</strong>, but it helps you stay in the market long enough to have a real chance. That is the main advantage of people who approach crypto with method and discipline.</p>\n<blockquote><p><strong>Disclaimer:</strong> This content is compiled by BackComTrader for information only and is not investment advice. Crypto assets and leveraged products are highly volatile and can lead to the loss of your capital.</p>\n</blockquote>\n<aside data-block=\"top-brokers\" aria-label=\"Top Trusted Forex Brokers 2026\"><p data-role=\"badge\">★ Recommended</p>\n<p data-role=\"title\">Top Trusted Forex Brokers 2026</p>\n<ul><li><a href=\"https://go.backcom.io/exness\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/01/exness.webp\" alt=\"Exness\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Exness</strong><span data-role=\"rating\">4.9</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://go.backcom.io/xm\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/12/xm.webp\" alt=\"XM\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>XM</strong><span data-role=\"rating\">4.8</span><span data-role=\"label\">90% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://go.backcom.io/hfm\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/05/hfm.webp\" alt=\"HFM\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>HFM</strong><span data-role=\"rating\">4.7</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://go.backcom.io/vantage\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/03/idQAXq_VIl_logos.webp\" alt=\"Vantage\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Vantage</strong><span data-role=\"rating\">4.6</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://ic.com/?camp=95095\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/08/ICMarkets.webp\" alt=\"IC Markets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>IC Markets</strong><span data-role=\"rating\">4.6</span><span data-role=\"label\">$4 / lot Rebate</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://vtm.pro/la5-com/vi/0kpZyuRX\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/04/vtmarkets.webp\" alt=\"VTMarkets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>VTMarkets</strong><span data-role=\"rating\">4.5</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://go.backcom.io/ecmarkets\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/04/ec-markets.webp\" alt=\"ECMarkets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>ECMarkets</strong><span data-role=\"rating\">4.4</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://ultgo.com/la-com/ENGLISH/BX0KiiF3\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/12/ultima.webp\" alt=\"Ultima\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Ultima</strong><span data-role=\"rating\">4.4</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li></ul>\n</aside>",
+ "faq": [
+  {
+   "q": "Which Crypto Terms Should Beginners Learn First?",
+   "a": "Start with the basics in the first section: blockchain, Bitcoin, altcoin, coin vs token, stablecoin, wallet, private key and seed phrase. Then learn market cap, tokenomics and the CEX and DEX difference. Those terms cover most of what you will read in news and exchange interfaces, and they make the more advanced DeFi and on-chain sections much easier to follow."
+  },
+  {
+   "q": "What Is The Difference Between Market Cap And FDV?",
+   "a": "Market cap multiplies the current price by the circulating supply, so it reflects the tokens trading today. FDV multiplies the same price by the full supply, as if every locked token were already circulating. A large gap between the two signals future dilution, because more tokens will reach the market as they unlock."
+  },
+  {
+   "q": "What Is The Difference Between A Hot Wallet And A Cold Wallet?",
+   "a": "A hot wallet stays connected to the internet, which makes trading and transfers convenient but exposes keys to online attacks. A cold wallet keeps keys offline, often on a hardware device, so it is safer for long-term holdings. Many people use a small hot wallet for daily activity and keep larger balances in cold storage."
+  },
+  {
+   "q": "Why Do Token Unlocks Matter To Traders?",
+   "a": "A token unlock adds new supply from the team, investors or funds to the market. If demand does not rise at the same time, that extra supply can weigh on the price. Check a project's tokenomics and unlock calendar before holding a token, especially when FDV is far above market cap."
+  }
+ ],
+ "related": [
+  "average-entry-price-crypto-futures-formula",
+  "okx-funding-rate-schedule-formula",
+  "sideways-market-forex-spot-range-trade"
+ ],
+ "alternates": {
+  "vi": "/vi/thuat-ngu-crypto-tien-dien-tu-trong-nam-2026",
+  "en": "/en/crypto-glossary-terms-explained"
+ },
+ "blocks": [
+  "faq",
+  "table",
+  "top-brokers"
+ ],
+ "source": "https://backcom.io/en/crypto-glossary-terms-explained",
+ "listReadingMinutes": 30,
+ "images": [
+  "/assets/img/posts/media/2026/11/crypto-glossary-how-a-blockchain-works.webp",
+  "/assets/img/posts/media/2026/11/layer-2-rollup-vs-layer-1-diagram.webp",
+  "/assets/img/posts/media/2026/11/how-an-airdrop-works-snapshot-claim-vesting.webp",
+  "/assets/img/posts/media/2026/11/hot-wallet-vs-cold-wallet-private-key-seed-phrase.webp",
+  "/assets/img/posts/uploads/2026/01/exness.webp",
+  "/assets/img/posts/uploads/2025/12/xm.webp",
+  "/assets/img/posts/uploads/2025/05/hfm.webp",
+  "/assets/img/posts/uploads/2026/03/idQAXq_VIl_logos.webp",
+  "/assets/img/posts/uploads/2026/08/ICMarkets.webp",
+  "/assets/img/posts/uploads/2026/04/vtmarkets.webp",
+  "/assets/img/posts/uploads/2026/04/ec-markets.webp",
+  "/assets/img/posts/uploads/2025/12/ultima.webp"
+ ]
+}

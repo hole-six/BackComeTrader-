@@ -1,0 +1,88 @@
+// Shared page shell. OWNER: T0-foundation. Signature is a frozen contract — every page module calls it.
+//
+// renderPage({
+//   lang: 'vi' | 'en',
+//   url: '/vi/broker/exness',          // canonical local path (no trailing slash)
+//   title: 'Hoàn phí Exness | BackComTrader',
+//   description: '...',
+//   body: '<main>...</main>',          // page-specific HTML (everything between header and footer)
+//   css: ['/assets/css/pages/brokers.css'],
+//   js: ['/assets/js/pages/brokers.js'],
+//   bodyClass: 'page-broker',
+//   chrome: 'full' | 'app' | 'none',   // full = site header+footer; app = slim header, no footer (chart/reader); none = bare
+//   alternates: { vi: '/vi/...', en: '/en/...' }, // for hreflang + language switcher
+//   head: '',                          // extra raw <head> HTML (JSON-LD, preload...)
+// }) => full HTML document string
+//
+// Page bodies should wrap their content in <main id="main"> (skip link target). Site-wide behaviour hooks
+// (accordions, tabs, toasts, copy buttons, reveal-on-scroll, count-up…) are documented at the top of
+// /assets/js/core.js; shared component classes live in /assets/css/components.css (see /styleguide).
+import { header, footer, overlays } from './chrome.mjs';
+import { applyRedirects } from './redirects.mjs';
+import { BRAND, brandHtml, brandText, brandTitle } from '../config/brand.mjs';
+
+const esc = (s = '') => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+const OG = { vi: 'https://backcom.io/assets/img/brand/og-home-vi.jpg', en: 'https://backcom.io/assets/img/brand/og-home-en.jpg' };
+
+// Google consent mode defaults, applied before any tag (source inline script #1). Only queues into dataLayer:
+// no third-party request is made by this snippet. A valid stored bc_consent_v1 choice is re-applied as an update.
+const CONSENT_DEFAULTS = "<script>(function(){window.dataLayer=window.dataLayer||[];window.gtag=window.gtag||function(){window.dataLayer.push(arguments)};gtag('consent','default',{analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',wait_for_update:500});gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',region:['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IS','IE','IT','LV','LI','LT','LU','MT','NL','NO','PL','PT','RO','SK','SI','ES','SE','GB','CH']});try{var o=JSON.parse(localStorage.getItem('bc_consent_v1')||'null');if(o&&o.rev===2&&typeof o.ts==='number'&&Date.now()-o.ts<=31536000000){var g=function(b){return b===true?'granted':'denied'};gtag('consent','update',{analytics_storage:g(o.analytics),ad_storage:g(o.marketing),ad_user_data:g(o.marketing),ad_personalization:g(o.marketing)})}}catch(e){}})();</script>";
+
+export function renderPage(o) {
+  const {
+    lang = 'vi', url = '/', title = BRAND.name, description = '', body = '',
+    css = [], js = [], bodyClass = '', chrome = 'full', alternates = {}, head = '',
+  } = o;
+  const alt = Object.entries(alternates)
+    .map(([l, href]) => `<link rel="alternate" hreflang="${l}" href="https://backcom.io${href}">`).join('\n');
+  const xdef = alternates.en ? `\n<link rel="alternate" hreflang="x-default" href="https://backcom.io${alternates.en}">` : '';
+  const hasOg = /property="og:image"/.test(head);
+  // Brand wording rule (src/config/brand.mjs): "Backcom.io"/products -> BackComTrader, the generic word "Backcom" stays;
+  // URLs, e-mails, codes, handles and channel names untouched. One site suffix in the title.
+  const T = brandTitle(title); const D = brandText(description);
+  return `<!doctype html>
+<html lang="${lang === 'vi' ? 'vi-VN' : 'en'}" data-theme="dark" data-scroll-behavior="smooth">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${esc(T)}</title>
+<meta name="description" content="${esc(D)}">
+<meta name="theme-color" content="${BRAND.themeColor.dark}">
+<meta name="application-name" content="${BRAND.short}">
+<meta name="apple-mobile-web-app-title" content="${BRAND.short}">
+<link rel="canonical" href="https://backcom.io${url}">
+${alt}${xdef}
+<meta property="og:title" content="${esc(T)}">
+<meta property="og:description" content="${esc(D)}">
+<meta property="og:url" content="https://backcom.io${url}">
+<meta property="og:site_name" content="${BRAND.name}">
+<meta property="og:locale" content="${lang === 'vi' ? 'vi_VN' : 'en_US'}">
+${hasOg ? '' : `<meta property="og:image" content="${OG[lang] || OG.vi}">\n<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n`}<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/img/brand/favicon.svg" type="image/svg+xml" sizes="any">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="/assets/img/brand/apple-icon.png" sizes="180x180">
+<link rel="manifest" href="/site.webmanifest">
+<script>(function(){var d=document.documentElement,s=null;try{s=localStorage.getItem('bc-theme')}catch(e){}var t=s==='light'?'light':'dark';d.setAttribute('data-theme',t);var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',t==='light'?'${BRAND.themeColor.light}':'${BRAND.themeColor.dark}')})();</script>
+${chrome === 'none' ? '' : CONSENT_DEFAULTS}
+<link rel="preload" href="/assets/fonts/be-vietnam-pro-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/be-vietnam-pro-600-latin.woff2" as="font" type="font/woff2" crossorigin>
+${lang === 'vi' ? '<link rel="preload" href="/assets/fonts/be-vietnam-pro-400-vietnamese.woff2" as="font" type="font/woff2" crossorigin>\n<link rel="preload" href="/assets/fonts/be-vietnam-pro-600-vietnamese.woff2" as="font" type="font/woff2" crossorigin>\n' : ''}<link rel="stylesheet" href="/assets/css/fonts.css">
+<link rel="stylesheet" href="/assets/css/tokens.css">
+<link rel="stylesheet" href="/assets/css/base.css">
+<link rel="stylesheet" href="/assets/css/components.css">
+${css.map((h) => `<link rel="stylesheet" href="${h}">`).join('\n')}
+${brandHtml(head)}
+</head>
+<body class="${esc(bodyClass)} chrome-${chrome}">
+${brandHtml(`${chrome === 'none' ? '' : header({ lang, url, alternates, chrome })}
+${applyRedirects(body)}
+${chrome === 'full' ? footer({ lang, url }) : ''}
+${overlays({ lang, url, chrome })}`)}
+<script src="/assets/js/core.js" defer></script>
+${js.map((s) => `<script src="${s}" defer></script>`).join('\n')}
+</body>
+</html>`;
+}
+
+export { esc };

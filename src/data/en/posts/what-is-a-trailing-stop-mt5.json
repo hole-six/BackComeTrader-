@@ -1,0 +1,194 @@
+{
+ "slug": "what-is-a-trailing-stop-mt5",
+ "lang": "en",
+ "url": "/en/what-is-a-trailing-stop-mt5",
+ "title": "What Is A Trailing Stop? MT4, MT5 And VPS Guide",
+ "seoTitle": "What Is A Trailing Stop? 3 MT5 Steps And VPS Use",
+ "description": "What is a trailing stop? Learn how it moves Stop Loss on MT4 and MT5, how to set the distance in points, and when a VPS is needed.",
+ "excerpt": "See how a 30-pip trail changes a EUR/USD Stop Loss, then compare MT4, MT5, Windows VPS and MQL5…",
+ "category": "risk-psychology",
+ "categoryName": "Risk & Psychology",
+ "categories": [
+  "risk-psychology",
+  "forex"
+ ],
+ "tags": [
+  "Forex"
+ ],
+ "author": "bermouth",
+ "reviewer": "",
+ "published": "2026-10-19",
+ "updated": "2026-10-19",
+ "publishedAt": "2026-10-19T00:00:00+00:00",
+ "updatedAt": "2026-10-19T14:08:30+00:00",
+ "readingMinutes": 11,
+ "cover": "/assets/img/posts/media/2026/11/what-is-a-trailing-stop-mt5-cover.webp",
+ "coverAlt": "What Is A Trailing Stop: A Stop Loss That Climbs Behind Price To Lock In Gains On MT5, Kept Running On A Forex VPS",
+ "coverCard": "/assets/img/posts/media/2026/11/what-is-a-trailing-stop-mt5-cover-card.webp",
+ "summaryLabel": "Summary",
+ "summary": "See how a 30-pip trail changes a EUR/USD Stop Loss, then compare MT4, MT5, Windows VPS and MQL5 hosting before you leave a position running.",
+ "toc": [
+  {
+   "id": "what_is_a_trailing_stop_and_how_is_it_different_from_a_fixed_stop_loss",
+   "text": "What Is A Trailing Stop, And How Is It Different From A Fixed Stop Loss?",
+   "level": 2
+  },
+  {
+   "id": "how_the_stop_moves_when_a_trade_becomes_profitable",
+   "text": "How The Stop Moves When A Trade Becomes Profitable",
+   "level": 3
+  },
+  {
+   "id": "a_010-lot_eurusd_trailing_stop_example",
+   "text": "A 0.10-Lot EUR/USD Trailing Stop Example",
+   "level": 3
+  },
+  {
+   "id": "how_to_set_a_trailing_stop_on_mt5_in_3_steps",
+   "text": "How To Set A Trailing Stop On MT5 In 3 Steps",
+   "level": 2
+  },
+  {
+   "id": "trailing_stop_mt4_how_does_it_differ_from_mt5",
+   "text": "Trailing Stop MT4: How Does It Differ From MT5?",
+   "level": 3
+  },
+  {
+   "id": "does_a_trailing_stop_need_a_running_terminal_why_use_a_forex_vps",
+   "text": "Does A Trailing Stop Need A Running Terminal? Why Use A Forex VPS",
+   "level": 2
+  },
+  {
+   "id": "the_terminal_runs_the_trail_the_broker_server_holds_the_stop_loss",
+   "text": "The Terminal Runs The Trail; The Broker Server Holds The Stop Loss",
+   "level": 3
+  },
+  {
+   "id": "which_vps_keeps_a_trailing_stop_running_windows_vps_or_mql5_virtual_hosting",
+   "text": "Which VPS Keeps A Trailing Stop Running: Windows VPS Or MQL5 Virtual Hosting?",
+   "level": 3
+  },
+  {
+   "id": "how_to_choose_a_trailing_stop_distance_using_points_atr_and_price_structure",
+   "text": "How To Choose A Trailing Stop Distance Using Points, ATR And Price Structure",
+   "level": 2
+  },
+  {
+   "id": "convert_pips_to_points_and_check_the_stops_level_first",
+   "text": "Convert Pips To Points And Check The Stops Level First",
+   "level": 3
+  },
+  {
+   "id": "fixed_points_an_atr_multiple_or_price_structure",
+   "text": "Fixed Points, An ATR Multiple Or Price Structure?",
+   "level": 3
+  },
+  {
+   "id": "trailing_stops_with_eas_and_prop_firm_rules",
+   "text": "Trailing Stops With EAs And Prop Firm Rules",
+   "level": 2
+  },
+  {
+   "id": "when_does_a_trailing_ea_make_more_sense_than_the_built-in_menu",
+   "text": "When Does A Trailing EA Make More Sense Than The Built-In Menu?",
+   "level": 3
+  },
+  {
+   "id": "prop_firm_accounts_a_stop-moving_tool_may_count_as_an_ea",
+   "text": "Prop Firm Accounts: A Stop-Moving Tool May Count As An EA",
+   "level": 3
+  },
+  {
+   "id": "frequently_asked_questions_faq_about_trailing_stops",
+   "text": "Frequently Asked Questions (FAQ) About Trailing Stops",
+   "level": 2
+  },
+  {
+   "id": "can_you_set_a_trailing_stop_on_mobile",
+   "text": "Can You Set A Trailing Stop On Mobile?",
+   "level": 3
+  },
+  {
+   "id": "why_has_my_stop_loss_not_moved_after_i_enabled_trailing",
+   "text": "Why Has My Stop Loss Not Moved After I Enabled Trailing?",
+   "level": 3
+  },
+  {
+   "id": "how_many_points_should_i_use_for_a_trailing_stop",
+   "text": "How Many Points Should I Use For A Trailing Stop?",
+   "level": 3
+  },
+  {
+   "id": "will_trailing_resume_automatically_when_i_reopen_mt5",
+   "text": "Will Trailing Resume Automatically When I Reopen MT5?",
+   "level": 3
+  },
+  {
+   "id": "is_metatrader_trailing_the_same_as_a_stock_brokers_trailing_stop_order",
+   "text": "Is MetaTrader Trailing The Same As A Stock Broker’s Trailing Stop Order?",
+   "level": 3
+  },
+  {
+   "id": "conclusion",
+   "text": "Conclusion",
+   "level": 2
+  }
+ ],
+ "html": "<p>A EUR/USD buy trade is up 50 pips. Before the trader moves the Stop Loss, price reverses and hits the original stop. A winning position becomes a loss. <strong>What is a trailing stop</strong>, and could it have protected some of that gain?</p>\n<p>On MT4 and MT5, the built-in trailing stop moves a position’s Stop Loss as price moves favourably. It runs in the desktop terminal, while the latest Stop Loss sits on the broker’s server. In this article, BackComTrader explains the mechanics with numbers, shows the MT5 and MT4 settings, and explains when a VPS matters.</p>\n<h2 id=\"what_is_a_trailing_stop_and_how_is_it_different_from_a_fixed_stop_loss\">What Is A Trailing Stop, And How Is It Different From A Fixed Stop Loss?</h2>\n<figure><img width=\"1024\" height=\"576\" src=\"/assets/img/posts/uploads/2026/10/trailing-stop-vs-fixed-stop-loss-1024x576.webp\" alt=\"What is a trailing stop compared with a fixed Stop Loss: hypothetical EUR/USD 0.10 lot, fixed stop loses $30, 300-point trailing stop closes for about $50\" loading=\"lazy\" decoding=\"async\"><figcaption>What Is A Trailing Stop, And How Is It Different From A Fixed Stop Loss?</figcaption></figure>\n<p><strong>A trailing stop</strong> is a rule that moves the Stop Loss in the direction of profit while maintaining a chosen distance from the current price, measured in points. A fixed Stop Loss stays at its level until you change it manually. A trailing stop tightens automatically when price moves your way.</p>\n<h3 id=\"how_the_stop_moves_when_a_trade_becomes_profitable\">How The Stop Moves When A Trade Becomes Profitable</h3>\n<p><strong>New quote → Profit reaches the chosen distance → Terminal sends an updated Stop Loss to the server → A reversal leaves that Stop Loss in place</strong></p>\n<ul><li><strong>Initial threshold:</strong> Once profit in points reaches the chosen distance, the terminal places a new Stop Loss, usually at the entry price on the first move.</li><li><strong>Further gains:</strong> The stop rises for a buy position and falls for a sell position as profit increases.</li><li><strong>Reversal:</strong> The stop stays where it is, including when the trade already had an initial Stop Loss.</li><li><strong>Journal:</strong> Each automatic Stop Loss modification is logged in the terminal.</li></ul>\n<p>A buy position’s stop is tested against Bid; a sell position’s against Ask. The <a href=\"/en/what-are-bid-and-ask\">Bid and Ask prices</a> and spread therefore affect when a stop is reached.</p>\n<h3 id=\"a_010-lot_eurusd_trailing_stop_example\">A 0.10-Lot EUR/USD Trailing Stop Example</h3>\n<p>This is a <strong>hypothetical</strong> USD-account example. A trader buys 0.10 lot of EUR/USD, worth approximately $1 per pip. Entry is 1.10000, the initial stop is 30 pips away, and the trailing distance is 300 points, or 30 pips on a five-digit quote. The table follows Bid and ignores spread to isolate the stop movement.</p>\n<figure><div data-block=\"table\"><table><thead><tr><th data-align=\"left\">Bid price and event</th><th data-align=\"center\">Position gain</th><th data-align=\"center\">Stop after 300-point trailing</th><th data-align=\"left\">Outcome</th></tr></thead><tbody><tr><td data-align=\"left\">Open at 1.10000; initial stop 1.09700</td><td data-align=\"center\">0 pips</td><td data-align=\"center\">1.09700</td><td data-align=\"left\">Not active; roughly $30 at risk</td></tr><tr><td data-align=\"left\">Bid reaches 1.10200</td><td data-align=\"center\">+20 pips</td><td data-align=\"center\">1.09700</td><td data-align=\"left\">Below the 30-pip threshold</td></tr><tr><td data-align=\"left\">Bid reaches 1.10300</td><td data-align=\"center\">+30 pips</td><td data-align=\"center\">1.10000</td><td data-align=\"left\">Stop moves to entry</td></tr><tr><td data-align=\"left\">Bid reaches 1.10800</td><td data-align=\"center\">+80 pips</td><td data-align=\"center\">1.10500</td><td data-align=\"left\">Stop follows price</td></tr><tr><td data-align=\"left\">Bid reverses to 1.10500</td><td data-align=\"center\">+50 pips</td><td data-align=\"center\">1.10500</td><td data-align=\"left\">Filled; about $50 before costs</td></tr></tbody></table>\n</div>\n</figure>\n<p>If price then falls to 1.09700, the original fixed stop would lose about <strong>$30</strong>. The activated trailing stop in this example closes for about <strong>$50</strong>, an $80 difference before fees and slippage.</p>\n<p><strong>A stop at entry is not break-even after costs.</strong> At a hypothetical round-trip commission of $7 per lot, 0.10 lot costs $0.70. A fill exactly at entry is still down $0.70, before swap or slippage.</p>\n<h2 id=\"how_to_set_a_trailing_stop_on_mt5_in_3_steps\">How To Set A Trailing Stop On MT5 In 3 Steps</h2>\n<figure><img width=\"1024\" height=\"576\" src=\"/assets/img/posts/uploads/2026/10/how-to-set-a-trailing-stop-on-mt5-1024x576.webp\" alt=\"How to set a trailing stop on MT5 in 3 steps: open the Trade tab, right-click the position and choose Trailing Stop, pick a level or Custom; 300 points equal 30 pips\" loading=\"lazy\" decoding=\"async\"><figcaption>How To Set A Trailing Stop On MT5 In 3 Steps</figcaption></figure>\n<p><strong>Setting a trailing stop on MT5</strong> requires the desktop terminal:</p>\n<ol><li><strong>Open Trade:</strong> Press Ctrl+T for Toolbox, or Ctrl+F9 to open its Trade tab directly.</li><li><strong>Open the menu:</strong> Right-click a position or pending order and select Trailing Stop. MT5 permits one trailing setting per position or pending order.</li><li><strong>Choose the distance:</strong> Select a preset or Custom (Set custom level), then enter points. The Custom dialog shows that symbol’s minimum.</li></ol>\n<p>Check Journal for subsequent automatic stop changes. To alter the setting, reopen Trailing Stop and choose another level or edit Custom. None disables it for one order; Delete All disables it for every position and pending order.</p>\n<p>The key input is <strong>points, not pips</strong>. On five-digit EUR/USD, a 30-pip trail needs <strong>300 points</strong>. Entering “30” sets just <strong>3 pips</strong>, which ordinary price movement may hit quickly.</p>\n<h3 id=\"trailing_stop_mt4_how_does_it_differ_from_mt5\">Trailing Stop MT4: How Does It Differ From MT5?</h3>\n<p>For <strong>trailing stop MT4</strong>, open Terminal’s Trade tab, then right-click the position. The main differences are:</p>\n<figure><div data-block=\"table\"><table><thead><tr><th data-align=\"left\">Feature</th><th data-align=\"left\">MT4 trailing stop</th><th data-align=\"left\">MT5 trailing stop</th></tr></thead><tbody><tr><td data-align=\"left\">Menu location</td><td data-align=\"left\">Terminal, Trade tab</td><td data-align=\"left\">Toolbox, Trade tab</td></tr><tr><td data-align=\"left\">Applies to</td><td data-align=\"left\">Open positions</td><td data-align=\"left\">Positions and pending orders</td></tr><tr><td data-align=\"left\">Presets</td><td data-align=\"left\">15–50 points in five-point steps, plus Custom</td><td data-align=\"left\">Five-point steps and Custom; minimum displayed</td></tr><tr><td data-align=\"left\">Processing</td><td data-align=\"left\">Each tick</td><td data-align=\"left\">No more than once every 10 seconds per position</td></tr><tr><td data-align=\"left\">Several positions on one symbol</td><td data-align=\"left\">Latest opened position only</td><td data-align=\"left\">Processes in turn, starting with latest</td></tr></tbody></table>\n</div>\n</figure>\n<p>See MetaQuotes’ <a href=\"https://www.metatrader4.com/en/trading-platform/help/positions/trailing\" target=\"_blank\" rel=\"noopener noreferrer\">MT4 Trailing Stop documentation</a>. It also notes that a broker can disable the menu item; ask your broker if you cannot find it.</p>\n<h2 id=\"does_a_trailing_stop_need_a_running_terminal_why_use_a_forex_vps\">Does A Trailing Stop Need A Running Terminal? Why Use A Forex VPS</h2>\n<figure><img width=\"1024\" height=\"576\" src=\"/assets/img/posts/uploads/2026/10/trailing-stop-terminal-forex-vps-1024x576.webp\" alt=\"What is a trailing stop in terms of where it runs: Stop Loss stored on the broker server, trailing runs in the MT4/MT5 terminal, a forex VPS keeps the terminal online\" loading=\"lazy\" decoding=\"async\"><figcaption>Does A Trailing Stop Need A Running Terminal? Why Use A Forex VPS</figcaption></figure>\n<p><strong>Yes. The built-in MT4/MT5 trailing stop needs a running, connected terminal receiving quotes.</strong> Sleep mode, a network outage or a Windows restart interrupts further stop adjustments, particularly on trades held overnight. A forex VPS can keep a terminal running while your own computer is off.</p>\n<h3 id=\"the_terminal_runs_the_trail_the_broker_server_holds_the_stop_loss\">The Terminal Runs The Trail; The Broker Server Holds The Stop Loss</h3>\n<p>If the terminal closes, <strong>the last Stop Loss sent to the broker can still be triggered</strong>. It simply stops moving. This distinction is set out in the <a href=\"https://www.metatrader5.com/en/terminal/help/trading/general_concept#trailing_stop\" target=\"_blank\" rel=\"noopener noreferrer\">MetaTrader 5 Trailing Stop documentation</a>.</p>\n<figure><div data-block=\"table\"><table><thead><tr><th data-align=\"left\">Feature</th><th data-align=\"left\">Stop Loss / Take Profit</th><th data-align=\"left\">Built-in MT4/MT5 trailing</th><th data-align=\"left\">EA-based trailing</th></tr></thead><tbody><tr><td data-align=\"left\">Where processed</td><td data-align=\"left\">Broker server</td><td data-align=\"left\">Trader’s terminal</td><td data-align=\"left\">EA in terminal sends new Stop Loss</td></tr><tr><td data-align=\"left\">Computer or terminal off</td><td data-align=\"left\">Can still trigger</td><td data-align=\"left\">Stops moving; last Stop Loss remains</td><td data-align=\"left\">Stops moving</td></tr><tr><td data-align=\"left\">Mobile app or Web Terminal</td><td data-align=\"left\">Can place and edit</td><td data-align=\"left\">No built-in trailing control</td><td data-align=\"left\">Does not run EAs</td></tr><tr><td data-align=\"left\">MQL5 Virtual Hosting</td><td data-align=\"left\">Remains at broker server</td><td data-align=\"left\">Does not migrate</td><td data-align=\"left\">Runs after migration if no DLL is needed</td></tr></tbody></table>\n</div>\n</figure>\n<blockquote><p>The broker server holds the Stop Loss, but the built-in trailing rule lives in MT4/MT5 desktop. Closing the terminal freezes the Stop Loss at its last submitted level.</p>\n</blockquote>\n<h3 id=\"which_vps_keeps_a_trailing_stop_running_windows_vps_or_mql5_virtual_hosting\">Which VPS Keeps A Trailing Stop Running: Windows VPS Or MQL5 Virtual Hosting?</h3>\n<ol><li><strong>Third-party Windows VPS:</strong> Install MT5 on the VPS, sign in and enable Trailing Stop inside that terminal. A setting on your laptop does not transfer automatically because it is local. Leave Remote Desktop with Disconnect, not Shut down.</li><li><strong>MQL5 Virtual Hosting:</strong> MetaQuotes’ <a href=\"https://www.metatrader5.com/en/terminal/help/virtual_hosting/virtual_hosting_migration\" target=\"_blank\" rel=\"noopener noreferrer\">migration documentation</a> lists account connections, charts, EAs, indicators, Signals and email settings. Scripts do not migrate and DLL calls are prohibited. The migration list and an MQL5 forum moderator indicate that the built-in trailing setting does not migrate; <strong>the official help page does not say this explicitly</strong>. Use a trailing EA and migrate it if you need automatic stop updates there.</li></ol>\n<p>A third-party Windows VPS typically costs around <strong>$10–$30 per month</strong>, depending on provider and server configuration. As at <strong>16 October 2026</strong>, MQL5 Virtual Hosting lists <strong>$15 per month</strong> on a one-month plan or <strong>$10 per month</strong> on a 12-month plan. Its <strong>24-hour trial automatically changes to a paid plan</strong>, so review payment terms first. Some brokers offer VPS support under their own conditions; see the guide to <a href=\"/en/free-forex-vps-requirements-how-to-get\">free forex VPS requirements</a>.</p>\n<h2 id=\"how_to_choose_a_trailing_stop_distance_using_points_atr_and_price_structure\">How To Choose A Trailing Stop Distance Using Points, ATR And Price Structure</h2>\n<figure><img width=\"1024\" height=\"576\" src=\"/assets/img/posts/uploads/2026/10/choose-trailing-stop-distance-1024x576.webp\" alt=\"Choosing a trailing stop distance: fixed points, an ATR multiple or price structure, with points to enter equal to pips times 10\" loading=\"lazy\" decoding=\"async\"><figcaption>How To Choose A Trailing Stop Distance Using Points, ATR And Price Structure</figcaption></figure>\n<p><strong>A trailing stop distance</strong> that is too tight can close a trade on a routine pullback; one that is too wide can give back substantial profit. BackComTrader does not suggest one standard distance because volatility, spread and trading timeframe differ. These are ways to assess a setting, not trade signals.</p>\n<h3 id=\"convert_pips_to_points_and_check_the_stops_level_first\">Convert Pips To Points And Check The Stops Level First</h3>\n<p>For five-digit currency quotes such as EUR/USD and three-digit quotes such as USD/JPY, a common conversion is:</p>\n<blockquote><p data-align=\"center\"><strong>Points to enter = Pips × 10</strong></p>\n</blockquote>\n<ul><li><strong>Five-digit pairs:</strong> One point is 0.00001, making 30 pips <strong>300 points</strong>.</li><li><strong>XAU/USD:</strong> With two decimal places, 500 points equals <strong>$5.00 per ounce</strong>, or about <strong>$50</strong> for 0.10 lot under a <strong>hypothetical</strong> 100-ounce-per-lot contract. With three decimal places, 500 points equals only <strong>$0.50 per ounce</strong>.</li><li><strong>Stops level:</strong> Right-click the symbol in Market Watch and open Specification. This limits how close Stop Loss, Take Profit or pending orders may be placed. A stop set too close can return “Invalid Stops.”</li></ul>\n<h3 id=\"fixed_points_an_atr_multiple_or_price_structure\">Fixed Points, An ATR Multiple Or Price Structure?</h3>\n<ol><li><strong>Fixed points:</strong> The built-in menu is simple to monitor, but its distance does not widen automatically as volatility rises.</li><li><strong>ATR multiple:</strong> Multiply ATR on your trading timeframe by a chosen factor and convert the result to points. ATR measures range, <strong>not direction</strong>. The built-in menu keeps the original point value, so a fresh ATR-based distance requires manual edits or an EA.</li><li><strong>Price structure:</strong> Place a buy stop below a recent swing low or a sell stop above a recent swing high. The menu cannot identify these levels, so move the stop manually or use an EA.</li></ol>\n<p>Calculate position size from the <strong>initial Stop Loss</strong>, not the later trailing distance. The guide to the <a href=\"/en/forex-money-management-1-percent-rule-lot-size\">1% rule and lot sizing</a> explains how to cap risk before a trade becomes profitable.</p>\n<h2 id=\"trailing_stops_with_eas_and_prop_firm_rules\">Trailing Stops With EAs And Prop Firm Rules</h2>\n<p><strong>The built-in menu maintains a fixed point distance.</strong> An Expert Advisor can use other conditions for moving the Stop Loss.</p>\n<h3 id=\"when_does_a_trailing_ea_make_more_sense_than_the_built-in_menu\">When Does A Trailing EA Make More Sense Than The Built-In Menu?</h3>\n<p>Use an EA when the stop needs a rule the menu cannot apply:</p>\n<ul><li><strong>Indicator-based stops:</strong> MQL5 includes CTrailingFixedPips, CTrailingMA and CTrailingPSAR for fixed pips, Moving Average and Parabolic SAR; MQL5 Wizard also offers a Trailing step.</li><li><strong>MQL5 VPS operation:</strong> A trailing EA can migrate to the virtual terminal if it makes no DLL calls.</li><li><strong>Broker-side Stop Loss updates:</strong> The EA requests SL/TP changes, but its terminal or VPS must stay active to submit each new level.</li><li><strong>Message control:</strong> An EA that changes SL too frequently creates many server messages; one requiring DLLs cannot run on MQL5 VPS.</li></ul>\n<p>The <a href=\"/en/what-is-a-forex-expert-advisor\">forex EA guide</a> covers installation, Algo Trading and backtesting.</p>\n<h3 id=\"prop_firm_accounts_a_stop-moving_tool_may_count_as_an_ea\">Prop Firm Accounts: A Stop-Moving Tool May Count As An EA</h3>\n<p><strong>FundedNext’s September 2026 terms</strong> show why traders must check tools that only modify Stop Loss:</p>\n<ul><li><strong>$50,000 and above:</strong> Trading must be fully manual. FundedNext classifies tools that only change SL, TP or lot size as EAs. Below $50,000, eligible EA use on MT4/MT5 requires the EA or VPS &amp; EA add-on; separate VPS restrictions still apply.</li><li><strong>High activity:</strong> FundedNext defines hyperactivity at 200 trades or <strong>2,000 server messages per day</strong>, including Stop Loss changes. A third threshold event after warnings can breach the account.</li><li><strong>Built-in trailing:</strong> Whether FundedNext treats the terminal’s own feature as a prohibited automated tool is <strong>not verified</strong>. Ask support and retain its written answer.</li><li><strong>Theoretical modification rate:</strong> MT5 processes trailing no more than once every 10 seconds per position, or 360 times per hour. Actual changes are usually fewer because price must move further into profit.</li></ul>\n<p>Read the <a href=\"/en/prop-firm-ea-trading-rules\">prop firm EA rules</a> alongside the firm’s IP, device and VPS policies before using a VPS. <strong>Trailing drawdown</strong> is a loss limit that rises with an account’s peak balance or equity, separate from a position’s stop; the <a href=\"/en/prop-firm-risk-management\">prop firm risk management guide</a> explains its effect.</p>\n<h2 id=\"frequently_asked_questions_faq_about_trailing_stops\">Frequently Asked Questions (FAQ) About Trailing Stops</h2>\n<div data-block=\"faq\"><details open><summary><h3 id=\"can_you_set_a_trailing_stop_on_mobile\">Can You Set A Trailing Stop On Mobile?</h3>\n</summary><div data-role=\"answer\"><p><strong>The built-in trailing feature is unavailable in the mobile apps.</strong> <a href=\"https://global.vantagehelpcenter.com/hc/en-us/articles/11494566830735-How-to-set-up-and-manage-trailing-stops\" target=\"_blank\" rel=\"noopener noreferrer\">Vantage’s trailing stop help page</a> says it is available on MT4/MT5 desktop terminals. Set it on a computer or Windows VPS, then use the app to monitor the Stop Loss stored on the broker server and edit that level manually if needed.</p>\n</div>\n</details>\n<details><summary><h3 id=\"why_has_my_stop_loss_not_moved_after_i_enabled_trailing\">Why Has My Stop Loss Not Moved After I Enabled Trailing?</h3>\n</summary><div data-role=\"answer\"><p><strong>Most often, the trade has not reached the chosen profit threshold.</strong> A 300-point setting on a five-digit currency pair needs roughly 30 pips of profit before the first adjustment. A closed or disconnected terminal also stops updates; MT5 may additionally be waiting for its 10-second processing interval. Check Journal for the latest attempted or completed modification.</p>\n</div>\n</details>\n<details><summary><h3 id=\"how_many_points_should_i_use_for_a_trailing_stop\">How Many Points Should I Use For A Trailing Stop?</h3>\n</summary><div data-role=\"answer\"><p><strong>There is no universal number.</strong> The distance must satisfy the symbol’s Stops level and leave room for spread and ordinary movement within your strategy. Check ATR on your trading timeframe and convert pips using the symbol’s Digits setting. Try several distances on a demo account and compare results after costs before risking real money.</p>\n</div>\n</details>\n<details><summary><h3 id=\"will_trailing_resume_automatically_when_i_reopen_mt5\">Will Trailing Resume Automatically When I Reopen MT5?</h3>\n</summary><div data-role=\"answer\"><p><strong>Consistent automatic restoration of the setting has not been verified.</strong> While the terminal was closed, the Stop Loss remained at the last level submitted to the broker. After reopening MT4 or MT5, right-click each position to check which Trailing Stop level is selected. Then inspect Journal when price moves further in your favour.</p>\n</div>\n</details>\n<details><summary><h3 id=\"is_metatrader_trailing_the_same_as_a_stock_brokers_trailing_stop_order\">Is MetaTrader Trailing The Same As A Stock Broker’s Trailing Stop Order?</h3>\n</summary><div data-role=\"answer\"><p><strong>Not necessarily.</strong> Both move a stop when price moves favourably, but the feature described here runs in an MT4/MT5 desktop terminal for forex and CFDs. A stock broker’s order may have different storage and trigger rules. Read that broker’s own order documentation to learn where and how its trailing instruction is processed.</p>\n</div>\n</details>\n</div>\n<h2 id=\"conclusion\">Conclusion</h2>\n<p><strong>A trailing stop</strong> can protect part of a favourable move, provided its terminal stays online and price first reaches the activation distance. Set an initial Stop Loss from your risk budget, convert pips to points, configure MT5 or MT4 desktop, and review Journal. For operation while your computer is off, run the terminal on a Windows VPS or migrate a suitable trailing EA to MQL5 VPS.</p>\n<blockquote><p><strong>Disclaimer:</strong> BackComTrader provides this material for information only, not as investment advice or a trading recommendation. Trailing stops do not eliminate loss risk: fast moves or price gaps can produce a fill worse than the Stop Loss level. All numerical examples are hypothetical.</p>\n</blockquote>\n<aside data-block=\"top-brokers\" aria-label=\"Top Trusted Forex Brokers 2026\"><p data-role=\"badge\">★ Recommended</p>\n<p data-role=\"title\">Top Trusted Forex Brokers 2026</p>\n<ul><li><a href=\"https://go.backcom.io/exness\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/01/exness.webp\" alt=\"Exness\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Exness</strong><span data-role=\"rating\">4.9</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://go.backcom.io/xm\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/12/xm.webp\" alt=\"XM\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>XM</strong><span data-role=\"rating\">4.8</span><span data-role=\"label\">90% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://go.backcom.io/hfm\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/05/hfm.webp\" alt=\"HFM\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>HFM</strong><span data-role=\"rating\">4.7</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://go.backcom.io/vantage\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/03/idQAXq_VIl_logos.webp\" alt=\"Vantage\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Vantage</strong><span data-role=\"rating\">4.6</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://ic.com/?camp=95095\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/08/ICMarkets.webp\" alt=\"IC Markets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>IC Markets</strong><span data-role=\"rating\">4.6</span><span data-role=\"label\">$4 / lot Rebate</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://vtm.pro/la5-com/vi/0kpZyuRX\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/04/vtmarkets.webp\" alt=\"VTMarkets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>VTMarkets</strong><span data-role=\"rating\">4.5</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://go.backcom.io/ecmarkets\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/04/ec-markets.webp\" alt=\"ECMarkets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>ECMarkets</strong><span data-role=\"rating\">4.4</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://ultgo.com/la-com/ENGLISH/BX0KiiF3\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/12/ultima.webp\" alt=\"Ultima\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Ultima</strong><span data-role=\"rating\">4.4</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li></ul>\n</aside>",
+ "faq": [
+  {
+   "q": "Can You Set A Trailing Stop On Mobile?",
+   "a": "The built-in trailing feature is unavailable in the mobile apps. Vantage's trailing stop help page says it is available on MT4/MT5 desktop terminals. Set it on a computer or Windows VPS, then use the app to monitor the Stop Loss stored on the broker server and edit that level manually if needed."
+  },
+  {
+   "q": "Why Has My Stop Loss Not Moved After I Enabled Trailing?",
+   "a": "Most often, the trade has not reached the chosen profit threshold. A 300-point setting on a five-digit currency pair needs roughly 30 pips of profit before the first adjustment. A closed or disconnected terminal also stops updates; MT5 may additionally be waiting for its 10-second processing interval. Check Journal for the latest attempted or completed modification."
+  },
+  {
+   "q": "How Many Points Should I Use For A Trailing Stop?",
+   "a": "There is no universal number. The distance must satisfy the symbol's Stops level and leave room for spread and ordinary movement within your strategy. Check ATR on your trading timeframe and convert pips using the symbol's Digits setting. Try several distances on a demo account and compare results after costs before risking real money."
+  },
+  {
+   "q": "Will Trailing Resume Automatically When I Reopen MT5?",
+   "a": "Consistent automatic restoration of the setting has not been verified. While the terminal was closed, the Stop Loss remained at the last level submitted to the broker. After reopening MT4 or MT5, right-click each position to check which Trailing Stop level is selected. Then inspect Journal when price moves further in your favour."
+  },
+  {
+   "q": "Is MetaTrader Trailing The Same As A Stock Broker's Trailing Stop Order?",
+   "a": "Not necessarily. Both move a stop when price moves favourably, but the feature described here runs in an MT4/MT5 desktop terminal for forex and CFDs. A stock broker's order may have different storage and trigger rules. Read that broker's own order documentation to learn where and how its trailing instruction is processed."
+  }
+ ],
+ "related": [
+  "trading-journal-forex-template",
+  "what-is-drawdown-in-trading-formula-recovery",
+  "how-to-set-stop-loss-invalidation-atr"
+ ],
+ "alternates": {
+  "vi": "/vi/trailing-stop-la-gi-cach-cai-mt5",
+  "en": "/en/what-is-a-trailing-stop-mt5"
+ },
+ "blocks": [
+  "faq",
+  "table",
+  "top-brokers"
+ ],
+ "source": "https://backcom.io/en/what-is-a-trailing-stop-mt5",
+ "listReadingMinutes": 11,
+ "images": [
+  "/assets/img/posts/uploads/2026/10/trailing-stop-vs-fixed-stop-loss-1024x576.webp",
+  "/assets/img/posts/uploads/2026/10/how-to-set-a-trailing-stop-on-mt5-1024x576.webp",
+  "/assets/img/posts/uploads/2026/10/trailing-stop-terminal-forex-vps-1024x576.webp",
+  "/assets/img/posts/uploads/2026/10/choose-trailing-stop-distance-1024x576.webp",
+  "/assets/img/posts/uploads/2026/01/exness.webp",
+  "/assets/img/posts/uploads/2025/12/xm.webp",
+  "/assets/img/posts/uploads/2025/05/hfm.webp",
+  "/assets/img/posts/uploads/2026/03/idQAXq_VIl_logos.webp",
+  "/assets/img/posts/uploads/2026/08/ICMarkets.webp",
+  "/assets/img/posts/uploads/2026/04/vtmarkets.webp",
+  "/assets/img/posts/uploads/2026/04/ec-markets.webp",
+  "/assets/img/posts/uploads/2025/12/ultima.webp"
+ ],
+ "rating": {
+  "score": 0,
+  "count": 0
+ }
+}

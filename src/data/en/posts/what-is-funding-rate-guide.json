@@ -1,0 +1,184 @@
+{
+ "slug": "what-is-funding-rate-guide",
+ "lang": "en",
+ "url": "/en/what-is-funding-rate-guide",
+ "title": "What Is Funding Rate? How To Calculate Funding Fees And Check Binance Funding Rate",
+ "seoTitle": "What Is Funding Rate? How To Calculate Funding Fees",
+ "description": "What is funding rate? See who pays, calculate fees on 10,000 USDT, compare 8/4/1-hour intervals, and check Binance, OKX and Bybit.",
+ "excerpt": "Funding can change your futures balance without a new trade. Learn how settlement direction, contract value and timing…",
+ "category": "knowledge",
+ "categoryName": "Trading Basics",
+ "categories": [
+  "knowledge",
+  "crypto"
+ ],
+ "tags": [
+  "Crypto"
+ ],
+ "author": "bermouth",
+ "reviewer": "",
+ "published": "2026-10-14",
+ "updated": "2026-10-15",
+ "publishedAt": "2026-10-14T00:00:00+00:00",
+ "updatedAt": "2026-10-15T09:56:36+00:00",
+ "readingMinutes": 11,
+ "cover": "/assets/img/posts/uploads/2026/10/what-is-funding-rate-thumbnail.webp",
+ "coverAlt": "What is funding rate: the periodic funding fee between long and short positions on perpetual futures, how to calculate it and when it settles",
+ "coverCard": "/assets/img/posts/uploads/2026/10/what-is-funding-rate-thumbnail-768x432.webp",
+ "summaryLabel": "Summary",
+ "summary": "Funding can change your futures balance without a new trade. Learn how settlement direction, contract value and timing shape the payment.",
+ "toc": [
+  {
+   "id": "what_is_funding_rate_and_why_do_perpetual_futures_need_it",
+   "text": "What Is Funding Rate And Why Do Perpetual Futures Need It?",
+   "level": 2
+  },
+  {
+   "id": "what_is_a_funding_fee_a_transfer_between_traders",
+   "text": "What Is A Funding Fee? A Transfer Between Traders",
+   "level": 3
+  },
+  {
+   "id": "positive_and_negative_funding_rate_who_pays_whom",
+   "text": "Positive And Negative Funding Rate: Who Pays Whom?",
+   "level": 2
+  },
+  {
+   "id": "does_negative_funding_rate_mean_you_should_go_long",
+   "text": "Does Negative Funding Rate Mean You Should Go Long?",
+   "level": 3
+  },
+  {
+   "id": "how_to_calculate_funding_rate_payments_on_a_10000_usdt_position",
+   "text": "How To Calculate Funding Rate Payments On A 10,000 USDT Position",
+   "level": 2
+  },
+  {
+   "id": "where_does_the_funding_rate_come_from",
+   "text": "Where Does The Funding Rate Come From?",
+   "level": 3
+  },
+  {
+   "id": "funding_uses_position_value_not_initial_margin",
+   "text": "Funding Uses Position Value, Not Initial Margin",
+   "level": 3
+  },
+  {
+   "id": "funding_intervals_and_how_to_check_the_rate",
+   "text": "Funding Intervals And How To Check The Rate",
+   "level": 2
+  },
+  {
+   "id": "how_to_check_the_binance_funding_rate_okx_and_bybit",
+   "text": "How To Check The Binance Funding Rate, OKX And Bybit",
+   "level": 3
+  },
+  {
+   "id": "using_funding_rate_to_read_market_sentiment",
+   "text": "Using Funding Rate To Read Market Sentiment",
+   "level": 2
+  },
+  {
+   "id": "reducing_holding_costs_funding_trading_fees_and_maker_orders",
+   "text": "Reducing Holding Costs: Funding, Trading Fees And Maker Orders",
+   "level": 2
+  },
+  {
+   "id": "is_collecting_funding_really_risk-free",
+   "text": "Is Collecting Funding Really Risk-Free?",
+   "level": 3
+  },
+  {
+   "id": "frequently_asked_questions_faq_about_funding_rate",
+   "text": "Frequently Asked Questions (FAQ) About Funding Rate",
+   "level": 2
+  },
+  {
+   "id": "do_you_pay_funding_if_you_close_before_settlement",
+   "text": "Do You Pay Funding If You Close Before Settlement?",
+   "level": 3
+  },
+  {
+   "id": "where_is_the_funding_fee_deducted_and_can_it_change_your_liquidation_price",
+   "text": "Where Is The Funding Fee Deducted, And Can It Change Your Liquidation Price?",
+   "level": 3
+  },
+  {
+   "id": "how_high_is_too_high_for_a_funding_rate",
+   "text": "How High Is Too High For A Funding Rate?",
+   "level": 3
+  },
+  {
+   "id": "does_negative_funding_rate_always_benefit_a_long_position",
+   "text": "Does Negative Funding Rate Always Benefit A Long Position?",
+   "level": 3
+  },
+  {
+   "id": "how_does_the_binance_funding_rate_differ_from_okx_and_bybit",
+   "text": "How Does The Binance Funding Rate Differ From OKX And Bybit?",
+   "level": 3
+  },
+  {
+   "id": "conclusion",
+   "text": "Conclusion",
+   "level": 2
+  }
+ ],
+ "html": "<p>A futures position can stay open overnight while your USDT balance falls by a few dollars. No trade was closed: the change may be a <strong>funding fee</strong>. So <strong>what is funding rate</strong>, and how does that percentage become a payment? The rate sets the direction and size of the transfer between long and short positions; the fee is the amount credited or debited.</p>\n<p>In this article, BackComTrader explains the mechanism, walks through a 10,000 USDT position, and shows how to check the rate and settlement schedule before holding a trade.</p>\n<h2 id=\"what_is_funding_rate_and_why_do_perpetual_futures_need_it\">What Is Funding Rate And Why Do Perpetual Futures Need It?</h2>\n<figure><img width=\"1024\" height=\"576\" src=\"/assets/img/posts/uploads/2026/10/what-is-funding-rate-perpetual-futures-1024x576.webp\" alt=\"What is funding rate: when the perpetual trades above its index, longs pay shorts and the price is pulled back toward spot; paid between traders, not to the exchange\" loading=\"lazy\" decoding=\"async\"><figcaption>What Is Funding Rate And Why Do Perpetual Futures Need It?</figcaption></figure>\n<p><strong>Funding rate</strong> is the percentage used to calculate periodic payments between long and short holders of a perpetual futures contract. The payments encourage its price to stay near the spot index price, even though the two prices can diverge temporarily.</p>\n<p>Unlike a dated futures contract, a perpetual has no expiry date that forces convergence on a particular day. That distinction is central to this <a href=\"https://arxiv.org/abs/2212.06888\" target=\"_blank\" rel=\"noopener noreferrer\">research on perpetual futures</a>. Understanding funding helps you separate price-driven profit or loss from cash flows that occur while your position remains open. An ordinary spot purchase has no equivalent payment between opposing long and short holders.</p>\n<h3 id=\"what_is_a_funding_fee_a_transfer_between_traders\">What Is A Funding Fee? A Transfer Between Traders</h3>\n<p>A <strong>funding fee</strong> is the USDT paid or received at settlement. Binance and OKX say it passes between opposing positions; the exchange does not retain it as a service fee. Keep three futures costs separate:</p>\n<figure><div data-block=\"table\"><table><thead><tr><th data-align=\"left\">Charge</th><th data-align=\"left\">Recipient</th><th data-align=\"left\">When It Arises</th></tr></thead><tbody><tr><td data-align=\"left\"><strong>Maker/taker trading fee</strong></td><td data-align=\"left\">Exchange</td><td data-align=\"left\">When an opening or closing order fills.</td></tr><tr><td data-align=\"left\"><strong>Funding fee</strong></td><td data-align=\"left\">Trader on the opposing side</td><td data-align=\"left\">At settlement while the position remains open.</td></tr><tr><td data-align=\"left\"><strong>Liquidation fee</strong></td><td data-align=\"left\">Exchange or insurance fund, depending on the mechanism</td><td data-align=\"left\">When a position is liquidated.</td></tr></tbody></table>\n</div>\n</figure>\n<p>Funding sits outside the maker/taker fee schedule, so a lower trading commission does not reduce it. Like <a href=\"/en/what-is-cfd-trading\">overnight swap on a CFD</a>, it affects holding costs, although this payment moves between traders and can reverse direction.</p>\n<h2 id=\"positive_and_negative_funding_rate_who_pays_whom\">Positive And Negative Funding Rate: Who Pays Whom?</h2>\n<figure><img width=\"1024\" height=\"576\" src=\"/assets/img/posts/uploads/2026/10/positive-vs-negative-funding-rate-1024x576.webp\" alt=\"Positive funding rate means longs pay shorts; negative funding rate means shorts pay longs; base rate 0.01% per 8 hours\" loading=\"lazy\" decoding=\"async\"><figcaption>Positive And Negative Funding Rate: Who Pays Whom?</figcaption></figure>\n<p><strong>Positive and negative funding rates</strong> identify the paying side. The rate reflects the contract’s premium to its index, a base interest component, and contract-specific limits:</p>\n<ul><li><strong>Positive funding:</strong> Longs pay shorts. This commonly occurs when the perpetual trades above its index price.</li><li><strong>Negative funding rate:</strong> Shorts pay longs. This commonly accompanies a perpetual trading below its index price.</li></ul>\n<p>The transfer reverses when the sign changes. For many contracts on an eight-hour schedule, the published base interest component is <strong>0.01% per interval</strong>. A mildly positive rate around that level therefore does not, by itself, prove the market is overheated.</p>\n<h3 id=\"does_negative_funding_rate_mean_you_should_go_long\">Does Negative Funding Rate Mean You Should Go Long?</h3>\n<p><strong>Negative funding rate</strong> means shorts pay, but it is not a rule to buy. Receiving funding cannot protect a long from falling prices. On a 10,000 USDT position, receiving 0.02% produces 2 USDT per interval. A 1% price move on that same notional value represents 100 USDT.</p>\n<p>Sustained negative funding can precede a short squeeze if prices rebound. It can also persist for weeks during a decline. Opening a trade solely to collect the payment ignores price and liquidation risk; ignoring funding across several intervals understates holding costs.</p>\n<h2 id=\"how_to_calculate_funding_rate_payments_on_a_10000_usdt_position\">How To Calculate Funding Rate Payments On A 10,000 USDT Position</h2>\n<figure><img width=\"1024\" height=\"576\" src=\"/assets/img/posts/uploads/2026/10/how-to-calculate-funding-fee-10000-usdt-1024x576.webp\" alt=\"How to calculate funding rate payments: funding fee equals position value times funding rate; 10,000 USDT at 0.01% pays 1 USDT per interval and 90 USDT over 30 days\" loading=\"lazy\" decoding=\"async\"><figcaption>How To Calculate Funding Rate Payments On A 10,000 USDT Position</figcaption></figure>\n<p><strong>How to calculate funding rate payments</strong> begins with the position’s notional value at settlement. Multiply contract size by mark price, multiply that value by the settled rate, then use the sign to identify who pays. Initial margin is not the calculation base.</p>\n<p>For a USDT-margined contract:</p>\n<blockquote><p data-align=\"center\"><strong>Funding fee = Position value at mark price × Funding rate</strong></p>\n</blockquote>\n<p>See the <a href=\"https://www.okx.com/help/perps-funding-fee-mechanism\" target=\"_blank\" rel=\"noopener noreferrer\">OKX perpetual funding mechanism</a> for the exchange’s calculation and settlement rules.</p>\n<p><strong>Illustrative example:</strong> Assume a 10,000 USDT position and an unchanged rate and notional value throughout. Eight-hour settlement means three payments per day, or 90 over 30 days. Price moves and trading fees are excluded:</p>\n<figure><div data-block=\"table\"><table><thead><tr><th data-align=\"center\">Funding Rate Per 8 Hours</th><th data-align=\"center\">Per Interval</th><th data-align=\"center\">Per Day</th><th data-align=\"center\">30 Days</th><th data-align=\"left\">Payer → Recipient</th></tr></thead><tbody><tr><td data-align=\"center\">+0.01%</td><td data-align=\"center\">1 USDT</td><td data-align=\"center\">3 USDT</td><td data-align=\"center\">90 USDT</td><td data-align=\"left\">Long → short</td></tr><tr><td data-align=\"center\">+0.05%</td><td data-align=\"center\">5 USDT</td><td data-align=\"center\">15 USDT</td><td data-align=\"center\">450 USDT</td><td data-align=\"left\">Long → short</td></tr><tr><td data-align=\"center\">−0.02%</td><td data-align=\"center\">2 USDT</td><td data-align=\"center\">6 USDT</td><td data-align=\"center\">180 USDT</td><td data-align=\"left\">Short → long</td></tr></tbody></table>\n</div>\n</figure>\n<p>The notional value changes with the mark price. If you hold 0.125 BTC and the mark rises from 80,000 to 88,000 USDT, notional rises from 10,000 to 11,000 USDT. At 0.01%, the illustrative payment becomes 1.1 USDT.</p>\n<h3 id=\"where_does_the_funding_rate_come_from\">Where Does The Funding Rate Come From?</h3>\n<p><strong>The rate combines a base interest component and a premium index</strong>, which captures the gap between the perpetual and its index. Binance clamps the difference between interest and premium within ±0.05%. For an eight-hour interval, a premium from −0.04% to +0.06% leaves the resulting rate at 0.01%.</p>\n<p>Each contract also has a cap and floor. API data recorded on <strong>14 October 2026</strong> put BTCUSDT limits at ±0.3% on Binance, ±0.333% on Bybit, and ±0.375% on OKX. These are dated contract settings, not permanent thresholds.</p>\n<h3 id=\"funding_uses_position_value_not_initial_margin\">Funding Uses Position Value, Not Initial Margin</h3>\n<p><strong>Funding is charged on notional position value.</strong> Higher leverage reduces the initial margin needed for the same 10,000 USDT position, making an unchanged funding payment a larger share of that margin. Assume the position value and rate remain constant for 30 days:</p>\n<figure><div data-block=\"table\"><table><thead><tr><th data-align=\"center\">Leverage</th><th data-align=\"center\">Initial Margin</th><th data-align=\"center\">30 Days At +0.01% (90 USDT)</th><th data-align=\"center\">30 Days At +0.05% (450 USDT)</th></tr></thead><tbody><tr><td data-align=\"center\">5x</td><td data-align=\"center\">2,000 USDT</td><td data-align=\"center\">4.5% of margin</td><td data-align=\"center\">22.5% of margin</td></tr><tr><td data-align=\"center\">10x</td><td data-align=\"center\">1,000 USDT</td><td data-align=\"center\">9% of margin</td><td data-align=\"center\">45% of margin</td></tr><tr><td data-align=\"center\">20x</td><td data-align=\"center\">500 USDT</td><td data-align=\"center\">18% of margin</td><td data-align=\"center\">90% of margin</td></tr></tbody></table>\n</div>\n</figure>\n<p>OKX says a payment owed comes from position margin in isolated mode, or account equity in cross margin mode. A smaller equity buffer can bring the liquidation price closer to the current price. For the distinction between position value and collateral, see <a href=\"/en/how-to-calculate-margin-forex-xauusd\">how margin is calculated</a>.</p>\n<h2 id=\"funding_intervals_and_how_to_check_the_rate\">Funding Intervals And How To Check The Rate</h2>\n<figure><img width=\"1024\" height=\"576\" src=\"/assets/img/posts/uploads/2026/10/funding-rate-intervals-utc-1024x576.webp\" alt=\"Funding intervals: 8-hour contracts settle 3 times a day at 00:00, 08:00 and 16:00 UTC, 4-hour contracts 6 times, and 1-hour settlement after a cap is hit\" loading=\"lazy\" decoding=\"async\"><figcaption>Funding Intervals And How To Check The Rate</figcaption></figure>\n<p><strong>Funding intervals</strong> determine how many times a position can incur a payment each day. Check the schedule for the exact contract rather than assuming every market follows BTCUSDT:</p>\n<ul><li><strong>Eight hours:</strong> Common default times are <strong>00:00, 08:00 and 16:00 UTC</strong> — check how your platform displays them in local time. Binance, OKX and Bybit publish this default schedule.</li><li><strong>Four hours:</strong> API data recorded on 14 October 2026 listed 470 such contracts on Binance. Bybit had 419 four-hour pairs and 446 eight-hour pairs; BTCUSDT remained on eight hours at both.</li><li><strong>One hour after a limit is reached:</strong> Binance introduced faster settlement on 2 May 2025 and Bybit on 30 October 2025. OKX can move through 8 → 4 → 2 → 1-hour steps.</li><li><strong>Only open positions qualify:</strong> Close before assessment and you neither pay nor receive that interval’s funding. Actual assessment can deviate by about 15 seconds on Binance and take up to roughly one minute on OKX.</li></ul>\n<p>If both contracts displayed a hypothetical <strong>0.01% per interval</strong>, a four-hour contract would settle six times daily versus three for an eight-hour contract. On 10,000 USDT, that is 6 versus 3 USDT a day. This assumes an identical rate per interval; OKX actually normalises rates by interval length. Convert rates to <strong>percent per day</strong> before comparing contracts.</p>\n<h3 id=\"how_to_check_the_binance_funding_rate_okx_and_bybit\">How To Check The Binance Funding Rate, OKX And Bybit</h3>\n<p><strong>The Binance funding rate</strong> and countdown appear above the candlestick chart on its Futures interface. To review earlier settlements, open <strong>Data → Futures Data</strong> and select <strong>Real-Time Funding Rate</strong> or <strong>Funding Rate History</strong>. Settled history is more useful than a single live reading when estimating holding costs.</p>\n<p>OKX shows the rate, next settlement time and history in its perpetual contract details. Bybit publishes the rate, next payment time, interval and contract-specific limits. The live number is <strong>an estimate</strong>; the payment uses the rate finalised at settlement. Check the interval and recent history, especially near the cutoff.</p>\n<h2 id=\"using_funding_rate_to_read_market_sentiment\">Using Funding Rate To Read Market Sentiment</h2>\n<p><strong>Funding rate can reveal demand for leveraged positioning</strong>, particularly when its sign and size persist. Read it alongside price and liquidity:</p>\n<ul><li><strong>High positive funding over several intervals:</strong> Long holders accept a higher cost to stay open. A price reversal could trigger liquidations that amplify a long squeeze.</li><li><strong>Deep negative funding rate:</strong> Shorts accept a payment burden and may face pressure to close if prices rebound. <a href=\"https://www.coindesk.com/markets/2026/04/26/bitcoin-whales-build-long-positions-as-funding-stays-deeply-negative\" target=\"_blank\" rel=\"noopener noreferrer\">CoinDesk</a> reported roughly 47 consecutive days of negative funding in April 2026; that observation did not identify when a short squeeze would occur.</li><li><strong>Around 0.01% per eight hours:</strong> The contract may be close to its index, but one rate alone cannot establish that leverage is absent.</li></ul>\n<p>A 2023 <a href=\"https://www.bis.org/publications/working-paper-1087-crypto-carry\" target=\"_blank\" rel=\"noopener noreferrer\">BIS study of crypto carry</a> linked a large futures–spot spread to smaller investors seeking leveraged upside and to subsequent crash risk. Its subject was the broader futures–spot spread, not a stand-alone funding signal.</p>\n<p>Funding is delayed, does not show position size, and can differ across exchanges. Compare it with price, open interest and fear and greed measures, especially for thinly traded altcoins. The <strong>11 October 2025 liquidation shock</strong> illustrated how positioning pressure can magnify volatility. BackComTrader treats the rate as one window into crowded positioning, not an independent entry signal.</p>\n<h2 id=\"reducing_holding_costs_funding_trading_fees_and_maker_orders\">Reducing Holding Costs: Funding, Trading Fees And Maker Orders</h2>\n<p><strong>Funding adds a recurring cost</strong> to a position kept through settlement; closing earlier generally leaves trading fees as the principal charge. Assume a 10,000 USDT position, a <strong>0.05% taker fee</strong> and a <strong>0.02% maker fee</strong> on each fill. Opening and closing cost 10 USDT as taker or 4 USDT as maker. Actual fees depend on the account.</p>\n<figure><div data-block=\"table\"><table><thead><tr><th data-align=\"center\">Funding Per 8 Hours</th><th data-align=\"center\">Per Interval</th><th data-align=\"center\">Equals Round-Trip Taker Fees (10 USDT)</th><th data-align=\"center\">Equals Round-Trip Maker Fees (4 USDT)</th></tr></thead><tbody><tr><td data-align=\"center\">0.01%</td><td data-align=\"center\">1 USDT</td><td data-align=\"center\">10 intervals (~3.3 days)</td><td data-align=\"center\">4 intervals (~1.3 days)</td></tr><tr><td data-align=\"center\">0.02%</td><td data-align=\"center\">2 USDT</td><td data-align=\"center\">5 intervals (~1.7 days)</td><td data-align=\"center\">2 intervals (16 hours)</td></tr><tr><td data-align=\"center\">0.05%</td><td data-align=\"center\">5 USDT</td><td data-align=\"center\">2 intervals (16 hours)</td><td data-align=\"center\">1 interval (8 hours)</td></tr></tbody></table>\n</div>\n</figure>\n<p>At +0.01% every eight hours, 30 days costs 90 USDT, nine times the assumed round-trip taker charge. <strong>Actual funding costs require adding each settled interval</strong>, since rates and position values can change. Before holding, check:</p>\n<ol><li><strong>Settlement time:</strong> Confirm the interval and next assessment.</li><li><strong>Position size:</strong> Reducing notional value reduces the periodic payment.</li><li><strong>Order execution:</strong> A limit order receives the maker fee only if it adds liquidity.</li><li><strong>Paying side:</strong> Consider how long you plan to hold when that side faces a high rate.</li></ol>\n<h3 id=\"is_collecting_funding_really_risk-free\">Is Collecting Funding Really Risk-Free?</h3>\n<p><strong>Holding spot and shorting a perpetual</strong> to receive positive funding still leaves several risks:</p>\n<ul><li><strong>Four fills:</strong> Opening and closing both legs incurs fees and possible slippage.</li><li><strong>A sign change:</strong> Expected income can become a payment owed.</li><li><strong>Liquidation:</strong> A thinly margined short leg can be closed forcibly if the price rises.</li><li><strong>Price divergence:</strong> The two legs can diverge further just when you need to exit.</li></ul>\n<h2 id=\"frequently_asked_questions_faq_about_funding_rate\">Frequently Asked Questions (FAQ) About Funding Rate</h2>\n<div data-block=\"faq\"><details open><summary><h3 id=\"do_you_pay_funding_if_you_close_before_settlement\">Do You Pay Funding If You Close Before Settlement?</h3>\n</summary><div data-role=\"answer\"><p>No. Only positions still open at assessment pay or receive that interval’s funding. The actual charge may occur seconds, or roughly a minute, away from the displayed time. Avoid relying on a last-second exit. Check both the countdown and the exact contract’s schedule before deciding when to close.</p>\n</div>\n</details>\n<details><summary><h3 id=\"where_is_the_funding_fee_deducted_and_can_it_change_your_liquidation_price\">Where Is The Funding Fee Deducted, And Can It Change Your Liquidation Price?</h3>\n</summary><div data-role=\"answer\"><p>Yes, an outgoing payment can affect liquidation. OKX deducts it from position margin in isolated mode or account equity in cross mode. With less collateral or equity behind the trade, the liquidation price may move closer, depending on the margin mode and exchange rules. This matters most with high leverage and a thin buffer.</p>\n</div>\n</details>\n<details><summary><h3 id=\"how_high_is_too_high_for_a_funding_rate\">How High Is Too High For A Funding Rate?</h3>\n</summary><div data-role=\"answer\"><p>There is no universal threshold. Compare the contract’s recent history with the <strong>0.01% per eight-hour</strong> base and convert different intervals into daily percentages. On 14 October 2026, observed BTCUSDT caps ranged from ±0.3% to ±0.375% across the three exchanges. A technical cap is not a safe trading threshold.</p>\n</div>\n</details>\n<details><summary><h3 id=\"does_negative_funding_rate_always_benefit_a_long_position\">Does Negative Funding Rate Always Benefit A Long Position?</h3>\n</summary><div data-role=\"answer\"><p>No. An open long receives funding at a negative settled rate, but a 1% price decline can outweigh many small receipts. The displayed estimate may also change before settlement. Judge the potential payment alongside price risk, available margin and intended holding time, rather than treating the direction of funding as a trade signal.</p>\n</div>\n</details>\n<details><summary><h3 id=\"how_does_the_binance_funding_rate_differ_from_okx_and_bybit\">How Does The Binance Funding Rate Differ From OKX And Bybit?</h3>\n</summary><div data-role=\"answer\"><p>All three use transfers between longs and shorts. Their calculations involve a premium index, base interest and rate limits, but contract intervals, caps and rules for changing intervals can differ. Compare the same pair at the same time, and express each rate in <strong>percent per day</strong> before comparing its holding cost.</p>\n</div>\n</details>\n</div>\n<h2 id=\"conclusion\">Conclusion</h2>\n<p>Understanding the <strong>funding rate</strong> explains a balance change even when you place no new trade. Check the sign to see who pays, the interval to estimate daily cost, and notional value against margin to understand the pressure on your position.</p>\n<p>Before holding through settlement, review the countdown and calculate the payment for your current position. The figures here are illustrations; realised costs depend on each settled rate and your position value.</p>\n<blockquote><p><strong>Disclaimer:</strong> BackComTrader provides this material for information only, not as investment advice or a trading recommendation. Leveraged futures can cost you your entire margin. Calculations are hypothetical, and exchange mechanisms and settings may change.</p>\n</blockquote>\n<aside data-block=\"top-brokers\" aria-label=\"Top Trusted Forex Brokers 2026\"><p data-role=\"badge\">★ Recommended</p>\n<p data-role=\"title\">Top Trusted Forex Brokers 2026</p>\n<ul><li><a href=\"https://go.backcom.io/exness\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/01/exness.webp\" alt=\"Exness\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Exness</strong><span data-role=\"rating\">4.9</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://go.backcom.io/xm\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/12/xm.webp\" alt=\"XM\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>XM</strong><span data-role=\"rating\">4.8</span><span data-role=\"label\">90% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://go.backcom.io/hfm\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/05/hfm.webp\" alt=\"HFM\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>HFM</strong><span data-role=\"rating\">4.7</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://go.backcom.io/vantage\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/03/idQAXq_VIl_logos.webp\" alt=\"Vantage\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Vantage</strong><span data-role=\"rating\">4.6</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://ic.com/?camp=95095\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/08/ICMarkets.webp\" alt=\"IC Markets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>IC Markets</strong><span data-role=\"rating\">4.6</span><span data-role=\"label\">$4 / lot Rebate</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://vtm.pro/la5-com/vi/0kpZyuRX\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/04/vtmarkets.webp\" alt=\"VTMarkets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>VTMarkets</strong><span data-role=\"rating\">4.5</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://go.backcom.io/ecmarkets\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/04/ec-markets.webp\" alt=\"ECMarkets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>ECMarkets</strong><span data-role=\"rating\">4.4</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://ultgo.com/la-com/ENGLISH/BX0KiiF3\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/12/ultima.webp\" alt=\"Ultima\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Ultima</strong><span data-role=\"rating\">4.4</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li></ul>\n</aside>",
+ "faq": [
+  {
+   "q": "Do You Pay Funding If You Close Before Settlement?",
+   "a": "No. Only positions still open at assessment pay or receive that interval's funding. The actual charge may occur seconds, or roughly a minute, away from the displayed time. Avoid relying on a last-second exit. Check both the countdown and the exact contract's schedule before deciding when to close."
+  },
+  {
+   "q": "Where Is The Funding Fee Deducted, And Can It Change Your Liquidation Price?",
+   "a": "Yes, an outgoing payment can affect liquidation. OKX deducts it from position margin in isolated mode or account equity in cross mode. With less collateral or equity behind the trade, the liquidation price may move closer, depending on the margin mode and exchange rules. This matters most with high leverage and a thin buffer."
+  },
+  {
+   "q": "How High Is Too High For A Funding Rate?",
+   "a": "There is no universal threshold. Compare the contract's recent history with the 0.01% per eight-hour base and convert different intervals into daily percentages. On 14 October 2026, observed BTCUSDT caps ranged from ±0.3% to ±0.375% across the three exchanges. A technical cap is not a safe trading threshold."
+  },
+  {
+   "q": "Does Negative Funding Rate Always Benefit A Long Position?",
+   "a": "No. An open long receives funding at a negative settled rate, but a 1% price decline can outweigh many small receipts. The displayed estimate may also change before settlement. Judge the potential payment alongside price risk, available margin and intended holding time, rather than treating the direction of funding as a trade signal."
+  },
+  {
+   "q": "How Does The Binance Funding Rate Differ From OKX And Bybit?",
+   "a": "All three use transfers between longs and shorts. Their calculations involve a premium index, base interest and rate limits, but contract intervals, caps and rules for changing intervals can differ. Compare the same pair at the same time, and express each rate in percent per day before comparing its holding cost."
+  }
+ ],
+ "related": [
+  "average-entry-price-crypto-futures-formula",
+  "okx-funding-rate-schedule-formula",
+  "sideways-market-forex-spot-range-trade"
+ ],
+ "alternates": {
+  "vi": "/vi/funding-rate-la-gi-cach-tinh",
+  "en": "/en/what-is-funding-rate-guide"
+ },
+ "blocks": [
+  "faq",
+  "table",
+  "top-brokers"
+ ],
+ "source": "https://backcom.io/en/what-is-funding-rate-guide",
+ "listReadingMinutes": 11,
+ "images": [
+  "/assets/img/posts/uploads/2026/10/what-is-funding-rate-perpetual-futures-1024x576.webp",
+  "/assets/img/posts/uploads/2026/10/positive-vs-negative-funding-rate-1024x576.webp",
+  "/assets/img/posts/uploads/2026/10/how-to-calculate-funding-fee-10000-usdt-1024x576.webp",
+  "/assets/img/posts/uploads/2026/10/funding-rate-intervals-utc-1024x576.webp",
+  "/assets/img/posts/uploads/2026/01/exness.webp",
+  "/assets/img/posts/uploads/2025/12/xm.webp",
+  "/assets/img/posts/uploads/2025/05/hfm.webp",
+  "/assets/img/posts/uploads/2026/03/idQAXq_VIl_logos.webp",
+  "/assets/img/posts/uploads/2026/08/ICMarkets.webp",
+  "/assets/img/posts/uploads/2026/04/vtmarkets.webp",
+  "/assets/img/posts/uploads/2026/04/ec-markets.webp",
+  "/assets/img/posts/uploads/2025/12/ultima.webp"
+ ],
+ "rating": {
+  "score": 0,
+  "count": 0
+ }
+}

@@ -1,0 +1,150 @@
+{
+  "slug": "backcomhub-net",
+  "name": "BackcomHub (backcomhub.net)",
+  "type": "rebate-platform",
+  "aliases": [
+    "backcomhub.net"
+  ],
+  "website": "https://backcomhub.net",
+  "summary": {
+    "vi": "BackcomHub (backcomhub.net) là trang hoàn phí Forex cho trader Việt, khác với backcomhub.io. Trang nêu hoàn phí ở 5 sàn Forex, trả hằng ngày, và chưa có chương trình hoàn phí cho sàn Crypto.",
+    "en": "BackcomHub (backcomhub.net) is a Forex rebate site for Vietnamese traders, separate from backcomhub.io. It lists rebates at 5 Forex brokers, paid daily, and states it has no crypto exchange rebate program."
+  },
+  "fields": {
+    "supported_brokers": {
+      "value": [
+        "Exness",
+        "Vantage",
+        "XM",
+        "IC Markets",
+        "VT Markets"
+      ],
+      "source": "https://backcomhub.net/vi/",
+      "checked": "2026-12-01"
+    },
+    "supported_exchanges": {
+      "value": [],
+      "source": "https://backcomhub.net/vi/backcom/hoi-dap-backcom/",
+      "checked": "2026-12-01"
+    },
+    "xauusd_rebate": {
+      "value": [
+        {
+          "broker": "Exness",
+          "account": "Standard & Cent",
+          "rebate": 9.6,
+          "unit": "USD/lot"
+        },
+        {
+          "broker": "Vantage",
+          "account": "Standard",
+          "rebate": 18,
+          "unit": "USD/lot"
+        },
+        {
+          "broker": "XM",
+          "account": "Standard & Micro",
+          "rebate": 15.3,
+          "unit": "USD/lot"
+        },
+        {
+          "broker": "IC Markets",
+          "account": "Standard",
+          "rebate": 4,
+          "unit": "USD/lot"
+        },
+        {
+          "broker": "VT Markets",
+          "account": "not specified",
+          "rebate": 12.8,
+          "unit": "USD/lot"
+        }
+      ],
+      "source": "https://backcomhub.net/vi/",
+      "checked": "2026-12-01"
+    },
+    "eurusd_rebate": {
+      "value": [
+        {
+          "broker": "Exness",
+          "account": "Standard & Cent",
+          "rebate": 3.2,
+          "unit": "USD/lot"
+        },
+        {
+          "broker": "Vantage",
+          "account": "Standard",
+          "rebate": 6.12,
+          "unit": "USD/lot"
+        },
+        {
+          "broker": "XM",
+          "account": "Standard & Micro",
+          "rebate": 8.1,
+          "unit": "USD/lot"
+        },
+        {
+          "broker": "IC Markets",
+          "account": "Standard",
+          "rebate": 4,
+          "unit": "USD/lot"
+        },
+        {
+          "broker": "VT Markets",
+          "account": "all account types",
+          "rebate": 9.3,
+          "unit": "USD/lot"
+        }
+      ],
+      "source": "https://backcomhub.net/vi/",
+      "checked": "2026-12-01"
+    },
+    "payout_frequency": {
+      "value": "daily at all five brokers",
+      "source": "https://backcomhub.net/vi/backcom/hoi-dap-backcom/",
+      "checked": "2026-12-01"
+    },
+    "transparency": {
+      "value": {
+        "public_rate_tables": true,
+        "note": "the FAQ says the rate table figures come from dctoptrade.vn"
+      },
+      "source": "https://backcomhub.net/vi/backcom/hoi-dap-backcom/",
+      "checked": "2026-12-01"
+    },
+    "languages": {
+      "value": [
+        "vi",
+        "en"
+      ],
+      "source": "https://backcomhub.net/vi/",
+      "checked": "2026-12-01"
+    },
+    "support_channels": {
+      "value": [
+        "Telegram (t.me/backcomhubnet)"
+      ],
+      "source": "https://backcomhub.net/vi/",
+      "checked": "2026-12-01"
+    }
+  },
+  "unknown": [
+    "founded",
+    "company_entity",
+    "address",
+    "governing_law",
+    "rebate_share_pct",
+    "payout_methods",
+    "min_withdrawal_usd",
+    "withdrawal_terms",
+    "fees_to_user",
+    "referral_program",
+    "vip_program",
+    "tracking_dashboard",
+    "terms_published"
+  ],
+  "sources": [
+    "https://backcomhub.net/vi/",
+    "https://backcomhub.net/vi/backcom/hoi-dap-backcom/"
+  ]
+}

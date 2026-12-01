@@ -1,0 +1,79 @@
+{
+ "browser": {
+  "mode": "launch",
+  "executable_path": "C:/Users/AnhDuong/AppData/Local/ms-playwright/chromium-1228/chrome-win64/chrome.exe"
+ },
+ "start_url": {
+  "url": "https://backcom.io/vi/blog/kien-thuc"
+ },
+ "environment": {
+  "viewport": {
+   "width": 1440,
+   "height": 900,
+   "device_scale_factor": 1
+  },
+  "locale": "vi-VN",
+  "timezone": "Asia/Ho_Chi_Minh",
+  "color_scheme": "dark",
+  "reduced_motion": "no-preference",
+  "service_workers": "block"
+ },
+ "actions": [
+  {
+   "step_id": "market-crypto",
+   "action": "press",
+   "locator": {
+    "kind": "css",
+    "selector": "main a[href=\"/vi/blog/kien-thuc?thi-truong=crypto\"]"
+   },
+   "timeout_ms": 20000,
+   "key": "Enter"
+  },
+  {
+   "step_id": "wait-crypto",
+   "action": "wait_for",
+   "locator": {
+    "kind": "css",
+    "selector": "main nav a.next[href=\"/vi/blog/kien-thuc/page/2?thi-truong=crypto\"]"
+   },
+   "state": "attached",
+   "timeout_ms": 30000
+  },
+  {
+   "step_id": "cat-page2",
+   "action": "press",
+   "locator": {
+    "kind": "css",
+    "selector": "main nav a.next[href=\"/vi/blog/kien-thuc/page/2?thi-truong=crypto\"]"
+   },
+   "timeout_ms": 20000,
+   "key": "Enter"
+  },
+  {
+   "step_id": "settle",
+   "action": "wait_for_timeout",
+   "duration_ms": 2500
+  }
+ ],
+ "capture": {
+  "after_each_step": [
+   "url",
+   "history"
+  ],
+  "at_end": [
+   "url",
+   "storage"
+  ],
+  "events": [
+   "network",
+   "console",
+   "page-errors"
+  ],
+  "network": {
+   "request_body": false,
+   "response_body": false,
+   "header_values": false
+  }
+ },
+ "command_timeout_ms": 180000
+}

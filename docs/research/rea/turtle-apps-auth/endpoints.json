@@ -1,0 +1,781 @@
+{
+ "generated": "2026-12-01",
+ "area": "turtle-apps-auth",
+ "rule": "Behaviour reference only. BackCom must NEVER call *.turtletrading.vn. Every Turtle data endpoint below is anonymous (no account exists) and ACAO *, but it is Turtle-private infrastructure. Public exchange APIs (Hyperliquid, Binance) are the only reusable sources; see ../turtle-apps/endpoints.json public_endpoints_backcom_may_use.",
+ "evidence": {
+  "hubChartBundle": "ev_be12e5f12f352c6fef62ac21da94bb05ae980e0dd8390c3be21f30ebca7cc9dc",
+  "hubChartInspect": "ev_71bc4a196cbefa4b3e514c23b1a4643eed30cbb230bde9a0a149da20c2c601c9",
+  "observeSession": "ev_7de44ee438a4573328ded88e1bc70cda31f77152deddac2bca1505bfa7726cfb",
+  "network": [
+   "driver-chart-network.json",
+   "driver-chart-network2.json"
+  ]
+ },
+ "reference_endpoints": [
+  {
+   "id": "EP-A-01",
+   "method": "POST",
+   "url": "https://data.signals.turtletrading.vn/push/subscribe",
+   "request": "Content-Type: text/plain (body is JSON, kept CORS-simple). {subscription: PushSubscription.toJSON() = {endpoint, expirationTime, keys:{p256dh, auth}}, prefs: {mtf:bool, repeat:0|2, signal?:[sym]|null, liq?:{coin:usd}, whale?:{coin:usd}, calendar?:[ccy]|null, radar?:null, gex?:null}, price_alerts:[{coin, level:number, dir:'above'|'below', note:string<=160, rule_key:'pa-<b36 ts><6 rnd>', id?}], indicator_alerts:[{coin, tf, kind, dir:'up'|'down'|'both', params:{...}}], sync_group: '<8-char code>'|null}",
+   "response": "Body not read by the client (fire-and-await). Semantics inferred from comments: FULL-REPLACE of prefs + price_alerts + indicator_alerts for that endpoint; rules are re-inserted so ids change (client re-reads GET /alerts afterwards).",
+   "auth": "none (identity = push endpoint URL; subscription created with VAPID applicationServerKey)",
+   "cors_if_known": "Simple request (text/plain) by design; comment says the nginx OPTIONS handler sends no CORS headers, so a preflighted request would fail.",
+   "use": "Modal Save, every chart alert add/edit/delete (_applyChartAlert), boot reconcile (_reconcilePrefsFromLocal).",
+   "privacy_note": "Sends the browser push endpoint (a stable per-browser identifier) plus all alert rules, notes and the sync-group code to the server; links devices of one group server-side.",
+   "evidence": "HUB1026, HUB2143-HUB2160, HUB2787-HUB2803, HUB2885-HUB2907",
+   "sources": [
+    "draft-A"
+   ]
+  },
+  {
+   "id": "EP-A-02",
+   "method": "POST",
+   "url": "https://data.signals.turtletrading.vn/push/unsubscribe",
+   "request": "text/plain JSON {endpoint}",
+   "response": "Not read (fire-and-forget, errors swallowed).",
+   "auth": "none (endpoint)",
+   "cors_if_known": "Simple request (text/plain).",
+   "use": "Tắt hết / saving with no selection (disableNotif); followed by PushSubscription.unsubscribe().",
+   "privacy_note": "Endpoint only.",
+   "evidence": "HUB2814-HUB2825",
+   "sources": [
+    "draft-A"
+   ]
+  },
+  {
+   "id": "EP-A-03",
+   "method": "POST",
+   "url": "https://data.signals.turtletrading.vn/push/test",
+   "request": "text/plain JSON {endpoint}",
+   "response": "Not read. Server sends a welcome push.",
+   "auth": "none (endpoint)",
+   "cors_if_known": "Simple request (text/plain).",
+   "use": "First enable only (state was not 'on') after modal Save or first chart alert.",
+   "privacy_note": "Endpoint only.",
+   "evidence": "HUB2801, HUB2901",
+   "sources": [
+    "draft-A"
+   ]
+  },
+  {
+   "id": "EP-A-04",
+   "method": "GET",
+   "url": "https://data.signals.turtletrading.vn/push/alerts?endpoint=<urlencoded endpoint>",
+   "request": "Query only.",
+   "response": "{alerts:[{id, coin, level, dir, note?, rule_key?}], indicator_alerts?:[{coin, tf, kind, dir, params}]} — only ACTIVE (unfired) rules; non-2xx → treated as null (unknown).",
+   "auth": "none (knowledge of the endpoint URL)",
+   "cors_if_known": "Must return Access-Control-Allow-Origin for app.turtletrading.vn (client reads the body); not confirmed without live capture.",
+   "use": "Server-truth rule list: chart bell lines (__ttAlerts), Giá tab, reconcile before/after every mutation.",
+   "privacy_note": "Endpoint URL in a query string (may land in access logs).",
+   "evidence": "HUB2838-HUB2857, HUB2913-HUB2919",
+   "sources": [
+    "draft-A"
+   ]
+  },
+  {
+   "id": "EP-A-05",
+   "method": "GET",
+   "url": "https://data.signals.turtletrading.vn/push/prefs?endpoint=<urlencoded endpoint>",
+   "request": "Query only.",
+   "response": "{prefs:{...same shape as subscribe.prefs...}} or no/empty prefs.",
+   "auth": "none (endpoint)",
+   "cors_if_known": "Readable cross-origin (body is parsed); not confirmed live.",
+   "use": "Base prefs for chart-bridge subscribes (never clobber opt-ins); union merge at boot.",
+   "privacy_note": "Endpoint in query string.",
+   "evidence": "HUB2875-HUB2883, HUB2146-HUB2147",
+   "sources": [
+    "draft-A"
+   ]
+  },
+  {
+   "id": "EP-A-06",
+   "method": "POST",
+   "url": "https://data.signals.turtletrading.vn/push/ack",
+   "request": "From the service worker: mode cors, keepalive, Content-Type text/plain, JSON {endpoint, tag: base tag before '#'}",
+   "response": "Not read.",
+   "auth": "none (endpoint)",
+   "cors_if_known": "Simple request (text/plain); comment: OPTIONS handler sends no CORS headers.",
+   "use": "Cancels pending repeat notifications: on notification click, close, or when a hub window is visible at push time.",
+   "privacy_note": "Reveals that/when the user saw an alert.",
+   "evidence": "HSW121-HSW141, HSW171-HSW175, HSW193-HSW217",
+   "sources": [
+    "draft-A"
+   ]
+  },
+  {
+   "id": "EP-A-07",
+   "method": "PUSH",
+   "url": "<browser push service endpoint> → service worker 'push' event (hub /sw.js)",
+   "request": "Web Push encrypted with the subscription keys, signed with the server's VAPID private key matching public key BOj3lKjeiOpP0NfYB-Pr0g3KP3ROw81TZ3IYJuo9anQ3e6t3ziOHcM8Oqnu_rcqFQRCRV8X7QwIjB_sqJtfXobo",
+   "response": "Payload JSON {title, body, url, tag}; price alerts use tag 'pa-<disp>', repeats '<tag>#rN'.",
+   "auth": "vapid",
+   "cors_if_known": "n/a",
+   "use": "Shows the notification, logs it to IndexedDB tt-hub-notif/log, pings the hub to refresh chart alert lines.",
+   "privacy_note": "Server-side, not observable: sender daemons (signal-watcher, price_alerts.py, alert-watcher).",
+   "evidence": "HUB1025, HSW117-HSW189",
+   "sources": [
+    "draft-A"
+   ]
+  },
+  {
+   "id": "EP-A-08",
+   "method": "POST",
+   "url": "https://app.turtletrading.vn/api/report",
+   "request": "multipart/form-data: type ('bug'|'feature'), message (>=3 chars), contact? (email or '@telegram'), meta (JSON ≤1200 chars: env, std, tab, ua≤170, vw, vh, vv, scr, dpr, dm, on, net, ifr{w,h,shown}, url≤160, t, bld, sg, ws, sgEmpty, hubErr[≤3]), diag? (JSON ≤1800 chars from the active iframe's __ttDiag reply), cf-turnstile-response, photo × ≤10 (report<i>.jpg, JPEG q0.85, ≤1600 px)",
+   "response": "2xx = sent. Error JSON: {error:'turnstile_failed'} | {warn:string, popup?:true} (escalation/block) | other.",
+   "auth": "turnstile",
+   "cors_if_known": "Same-origin (hub worker).",
+   "use": "Bug/feature report relayed to the maintainer's Telegram (server-side, not observable). DESCRIBE ONLY — never submit.",
+   "privacy_note": "Sends UA, screen/viewport, current query string (≤160), the iframe diag (includes first 260 chars of chart2_v5 and localStorage key lengths), recent errors, a hash of the sync code (not the code), optional contact.",
+   "evidence": "HUB1106-HUB1307",
+   "sources": [
+    "draft-A"
+   ]
+  },
+  {
+   "id": "EP-A-09",
+   "method": "POST",
+   "url": "https://app.turtletrading.vn/api/sync/group",
+   "request": "application/json {token: <Turnstile token>, dev: 'd<8 b36><4 b36>', changes:[{k, v:'g:<b64 gzip>'|'r:<raw>', ts:ms}]} (full hub localStorage snapshot minus skip keys)",
+   "response": "{code: 8-char [A-Z0-9], serverTs} on success; {error:'turnstile_failed'} or other on failure.",
+   "auth": "turnstile",
+   "cors_if_known": "Same-origin.",
+   "use": "Create a sync group seeded with this device's settings.",
+   "privacy_note": "Uploads all synced settings (chart layout, watchlists, notif prefs, wealth/pcb stores, report contact) to Cloudflare storage keyed only by the group code.",
+   "evidence": "HUB1822-HUB1836",
+   "sources": [
+    "draft-A"
+   ]
+  },
+  {
+   "id": "EP-A-10",
+   "method": "POST",
+   "url": "https://app.turtletrading.vn/api/sync/push",
+   "request": "application/json {grp, dev, changes:[{k, v: encoded string | null (tombstone), ts}]}",
+   "response": "Only status checked (2xx → mark pushed).",
+   "auth": "none (group code is the credential)",
+   "cors_if_known": "Same-origin.",
+   "use": "HTTP fallback for pushes when the WebSocket is down; one-time purge tombstones for tt_copilot_cfg/tt_copilot_hist.",
+   "privacy_note": "Anyone holding the code can overwrite group settings.",
+   "evidence": "HUB1554-HUB1572, HUB1709-HUB1717",
+   "sources": [
+    "draft-A"
+   ]
+  },
+  {
+   "id": "EP-A-11",
+   "method": "GET",
+   "url": "https://app.turtletrading.vn/api/sync/pull?grp=<code>&since=<serverTs>&dev=<dev>",
+   "request": "cache: no-store",
+   "response": "{ok:true, changes:[{k, v:encoded|null}], serverTs}. 404 = group does not exist or expired.",
+   "auth": "none (group code)",
+   "cors_if_known": "Same-origin.",
+   "use": "Join (since=0) and polling fallback (8 s active / 25 s idle) while the WebSocket is down.",
+   "privacy_note": "Anyone holding the code can read every synced key.",
+   "evidence": "HUB1647-HUB1659, HUB1838-HUB1853",
+   "sources": [
+    "draft-A"
+   ]
+  },
+  {
+   "id": "EP-A-12",
+   "method": "WS",
+   "url": "wss://app.turtletrading.vn/api/sync/ws?grp=<code>&dev=<dev>&since=<serverTs>",
+   "request": "Client frames: {t:'push', changes:[{k, v, ts}]}",
+   "response": "Server frames: {t:'sync', changes:[{k, v}], serverTs} (catch-up since high-water mark, then live broadcasts from other devices).",
+   "auth": "none (group code)",
+   "cors_if_known": "Same-origin WebSocket.",
+   "use": "Primary live sync channel; reconnect backoff 1 s→30 s.",
+   "privacy_note": "Same as pull/push.",
+   "evidence": "HUB1663-HUB1688",
+   "sources": [
+    "draft-A"
+   ]
+  },
+  {
+   "id": "EP-A-13",
+   "method": "GET",
+   "url": "https://app.turtletrading.vn/api/sync/history?grp=<code>[&k=<key>]",
+   "request": "cache: no-store",
+   "response": "Without k: {ok, keys:[{k}]}. With k: {ok, current:{ts, bytes}, versions:[{ts, bytes, dev}]} (server keeps 8 versions per key).",
+   "auth": "none (group code)",
+   "cors_if_known": "Same-origin.",
+   "use": "Lịch sử UI.",
+   "privacy_note": "Exposes device ids and edit timestamps of the group.",
+   "evidence": "HUB1771-HUB1801",
+   "sources": [
+    "draft-A"
+   ]
+  },
+  {
+   "id": "EP-A-14",
+   "method": "POST",
+   "url": "https://app.turtletrading.vn/api/sync/restore",
+   "request": "application/json {grp, k, ts, dev}",
+   "response": "{ok:true} or {error}",
+   "auth": "none (group code)",
+   "cors_if_known": "Same-origin.",
+   "use": "Restore one historic version of a key for every device; client reloads to '/' after 900 ms.",
+   "privacy_note": "Group-wide effect.",
+   "evidence": "HUB1804-HUB1820",
+   "sources": [
+    "draft-A"
+   ]
+  },
+  {
+   "id": "EP-A-15",
+   "method": "GET",
+   "url": "https://app.turtletrading.vn/api/stocklist | /api/spotlist | /api/uslist",
+   "request": "cache: no-store",
+   "response": "stocklist: {stocks:[{symbol, name?, industry?}]}; spotlist/uslist: array or {stocks:[{symbol, name?}]}. Cached in th_stocklist_v1 / th_spotlist_v1 / th_uslist_v1 (not synced).",
+   "auth": "none",
+   "cors_if_known": "Same-origin proxy (avoids missing ACAO on the upstream and a 10 req/10 s rate limit).",
+   "use": "Signal-tab universes in the notification modal.",
+   "privacy_note": "None.",
+   "evidence": "HUB2196-HUB2201, HUB2702-HUB2752",
+   "sources": [
+    "draft-A"
+   ]
+  },
+  {
+   "id": "EP-A-16",
+   "method": "GET",
+   "url": "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit",
+   "request": "Script tag, lazily injected when the report or sync overlay opens; widget sitekey 0x4AAAAAADUJNOjTet5X4IOI (localhost test key 1x00000000000000000000AA).",
+   "response": "window.turnstile; token via callback, reset after each submit/expiry.",
+   "auth": "n/a",
+   "cors_if_known": "Third-party script.",
+   "use": "Anti-spam for /api/report and /api/sync/group.",
+   "privacy_note": "Loads Cloudflare challenge script (fingerprinting by Cloudflare).",
+   "evidence": "HUB1110, HUB1132-HUB1153, HUB1322-HUB1342",
+   "sources": [
+    "draft-A"
+   ]
+  },
+  {
+   "id": "EP-A-17",
+   "method": "POST",
+   "url": "{provider base}/chat/completions  (e.g. https://api.groq.com/openai/v1/chat/completions)",
+   "request": "Headers: Content-Type application/json, Authorization: Bearer <user key>, provider extras (OpenRouter HTTP-Referer/X-Title; Anthropic anthropic-dangerous-direct-browser-access: true). Body {model, messages (sanitised), temperature:0.3, tools:[10 function tools], tool_choice:'auto'}",
+   "response": "OpenAI chat completion: choices[0].message {content, tool_calls?}, usage.total_tokens. 429 → retry-after; 502/503/529 → overload retry; 413 → too long.",
+   "auth": "BYOK bearer key (user's own provider key)",
+   "cors_if_known": "Called directly from the browser; custom/local gateways must send CORS headers (hint links /9router#domain).",
+   "use": "Rùa AI agent loop (≤14 hops).",
+   "privacy_note": "Chat content + tab snapshots (prices, indicators, watchlists, optionally wealth summary) go to the chosen third-party LLM provider; never to Turtle servers.",
+   "evidence": "HUB2961-HUB2976, HUB3155-HUB3205",
+   "sources": [
+    "draft-A"
+   ]
+  },
+  {
+   "id": "EP-A-18",
+   "method": "GET",
+   "url": "{provider base}/models",
+   "request": "Authorization: Bearer <key> (+ extras); Anthropic: x-api-key + anthropic-version: 2023-06-01",
+   "response": "{data:[{id}]} or {models:[{name}]} → ids with 'models/' prefix stripped.",
+   "auth": "BYOK",
+   "cors_if_known": "Direct browser call.",
+   "use": "'Liệt kê model' helper in Rùa AI settings.",
+   "privacy_note": "Key sent only to the provider.",
+   "evidence": "HUB3388-HUB3410",
+   "sources": [
+    "draft-A"
+   ]
+  },
+  {
+   "id": "B-EP-1",
+   "method": "POST",
+   "url": "/api/strat-overlay (same origin as the chart app, chart.turtletrading.vn)",
+   "request": "content-type: application/json; body {strat: 'sonic'|'bob'|'nine', key: '<sym>:<tf>', bars: [[time_unix_s, open, high, low, close, vol||0], ...]} (>=3 bars; crypto/hip3 panes send ~1600 deep bars when display < 1400)",
+   "response": "JSON {declared:{name:{pts:[[t,v]],color,lineWidth,pane}}, manual:{name:[{time,value}|{brk:true}]}, manualConfig:{name:{color,lineWidth,lineStyle,pane,type}}, fills:[{a,b,color}], trades:[{openTime,closeTime,entry,exit,side,pnl,partial?}], pos:{openTime,entry,side}|null, error?:string}; non-2xx -> client error 'overlay <status>'",
+   "auth": "none (no account system; no cookies/headers beyond content-type)",
+   "use": "Compute geometry for the 3 built-in strategies (server-private rules). Re-posted only when a new bar opens, on symbol/TF/barstyle change, unhide, or TF-visibility change.",
+   "privacy_note": "Sends only OHLCV bars + strategy id + sym:tf key. BackCom must NOT call this; it must implement its own strategy compute (rules unknown from client source).",
+   "evidence": "chart_multi.js L7222-L7270, L3729-L3730",
+   "sources": [
+    "draft-B"
+   ]
+  },
+  {
+   "id": "B-EP-2",
+   "method": "GET (module Worker script)",
+   "url": "/strategy/code-worker.js (same origin); per comments it uses /strategy/runtime.js (ES module, served raw) and a wasm engine (~400KB total first load)",
+   "request": "new Worker('/strategy/code-worker.js', {type:'module'})",
+   "response": "worker script; once loaded posts {ready:true}",
+   "auth": "none",
+   "use": "Sandbox that evaluates user code (custom indicators + Quant strategies) off the main thread. Load timeout 25000 ms.",
+   "privacy_note": "Code and bars stay in the browser; the worker has no access to page storage. Source files were NOT captured — ctx.* runtime needs live capture.",
+   "evidence": "chart_multi.js L3822-L3831, L3864-L3887",
+   "sources": [
+    "draft-B"
+   ]
+  },
+  {
+   "id": "B-EP-3",
+   "method": "postMessage (main -> worker / worker -> main)",
+   "url": "Worker channel",
+   "request": "{id:number, code:string (codeWrap()-ed for custom indicators, param-patched source for Quant strategies), bars:[{time,open,high,low,close,volume}]}",
+   "response": "{ready:true} once; then {id, resp} | {id, error:{message, stack}}; resp.error (string) also = failure. resp shape = same as B-EP-1 plus drawings:{labels,lines,fills,barc,boxes,tables,shapes,bg}",
+   "auth": "n/a",
+   "use": "One job at a time; 8000 ms run timeout -> worker.terminate() + requeue others on a fresh worker",
+   "privacy_note": "local only",
+   "evidence": "chart_multi.js L3877-L3917, L4248-L4265",
+   "sources": [
+    "draft-B"
+   ]
+  },
+  {
+   "id": "B-EP-4",
+   "method": "POST",
+   "url": "Hyperliquid info endpoint (HL_INFO) via hlPost, body {type:'candleSnapshot', req:{coin, interval, startTime, endTime}} (extends ledger endpoint set)",
+   "request": "fetchHL(sym, tf, null, 1600): hours = clamp(72..87600, round(1600*barSec/3600)); times rounded to 20 s grid",
+   "response": "array of {t,o,h,l,c,v} -> bars",
+   "auth": "none (public)",
+   "use": "Deep warm-up history for strategy/custom-code compute on crypto/hip3 panes (display keeps ~500 bars)",
+   "privacy_note": "Public market data; only symbol/interval sent",
+   "evidence": "chart_multi.js L640-L660, L7232-L7241",
+   "sources": [
+    "draft-B"
+   ]
+  },
+  {
+   "id": "B-EP-5",
+   "method": "URL fragment (navigation)",
+   "url": "https://chart.turtletrading.vn/...#strat=<encodeURIComponent(base64(utf8(code)))>",
+   "request": "Produced by quant.turtletrading.vn 'Apply to Chart' (Quant source not captured); hub likely relays via postMessage {__ttGo:true, key:'chart', url} -> activate('chart', url) -> fresh iframe src (hash preserved through new URL())",
+   "response": "Chart decodes once at boot, history.replaceState removes hash, applies as slot strategy 'STRATEGY (Quant)' on active pane",
+   "auth": "none",
+   "use": "Import a user-written Quant strategy into the chart",
+   "privacy_note": "Fragment is never sent to a server (stated rationale). But the source is later relayed in the chart2 state blob (see B-EP-7).",
+   "evidence": "chart_multi.js L8833-L8845; hub_inline_3.js HUB376-HUB393, HUB763-HUB772",
+   "sources": [
+    "draft-B"
+   ]
+  },
+  {
+   "id": "B-EP-6",
+   "method": "postMessage (chart iframe <-> hub parent)",
+   "url": "window.parent, target '*'; hub accepts only origin hostname matching /(^|\\.)turtletrading\\.vn$/",
+   "request": "{__ttCopilotAsk:1, rid:'cc<ms>', text: codeAskText(pine)}",
+   "response": "{__ttCopilotAskAck:1, rid} within 1500 ms, else chart falls back to copy-prompt",
+   "auth": "origin allow-list on hub side",
+   "use": "'🐢 Nhờ Rùa AI chuyển' — hand Pine source to the hub's BYOK LLM assistant, which auto-sends (text sliced to 30000 chars)",
+   "privacy_note": "Pine text + later the generated code go to the user's chosen external LLM provider with the user's own key (not via Turtle servers). Quant strategies are deliberately excluded from the editor's recent list so they don't leak into this context.",
+   "evidence": "chart_multi.js L12128-L12144, L4085-L4087; hub_inline_3.js HUB3466-HUB3479",
+   "sources": [
+    "draft-B"
+   ]
+  },
+  {
+   "id": "B-EP-7",
+   "method": "postMessage (hub -> chart) commands + replies",
+   "url": "chart window message listener; origin hostname must match /(^|\\.)turtletrading\\.vn$/",
+   "request": "{__ttCopilotCmd:1, rid, cmd:{action:'getCustomCodeGuide'|'applyCustomCode'|'removeCustomCode', code?, name?}}; {__ttCopilotCtx:1, rid}",
+   "response": "{__ttCopilotCmdResult:1, rid, ok, msg}; ctx reply {__ttCopilotCtxResult:1, rid, ctx:{..., customIndicators:[{name,hidden,result,code(<=4000 chars)}], customIndicatorLimit:8, strategy:{name,custom}|null}}",
+   "auth": "origin allow-list",
+   "use": "Rùa AI agent reads the API guide, test-runs + applies custom code (name<=40 chars, same name = update), removes it; hub timeout 30000 ms for applyCustomCode, 3500 ms otherwise",
+   "privacy_note": "customIndicators[].code is included in the LLM context sent to the external provider.",
+   "evidence": "chart_multi.js L8898-L8955, L9025-L9031; hub_inline_3.js HUB2981, HUB3115, HUB3233",
+   "sources": [
+    "draft-B"
+   ]
+  },
+  {
+   "id": "B-EP-8",
+   "method": "postMessage (chart -> hub) + iframe URL query + hub device sync",
+   "url": "window.parent.postMessage({__ttNav:true, sym, tf, chart2:<lz blob incl. codeSrc>}, 'https://app.turtletrading.vn'); hub replays as ?chart2= on the chart iframe src; hub opt-in sync POST /api/sync/push",
+   "request": "chart2 blob = LZString.compressToEncodedURIComponent(JSON(state + {codeSrc:{hash:source}})) capped at 30000 chars (codeSrc dropped first when over)",
+   "response": "on boot chart adopts codeSrc entries whose hash verifies",
+   "auth": "none (sync group code for /api/sync)",
+   "use": "Carry custom-code / Quant-strategy sources between devices and across iOS storage eviction",
+   "privacy_note": "Contradicts the fragment-only rationale: source code ends up in an iframe URL query string (sent to chart server request line) and in the hub's server-side device sync when the user enabled sync.",
+   "evidence": "chart_multi.js L3847-L3863, L9148, L10640-L10666; hub_inline_3.js HUB444-HUB458, HUB1449-HUB1460, HUB1569",
+   "sources": [
+    "draft-B"
+   ]
+  },
+  {
+   "id": "C-EP-1",
+   "method": "GET",
+   "url": "https://data.signals.turtletrading.vn/api/cvd/{cvdSlug}/bundle.json?d={floor(now_ms/900000)}  (TF >= 15m)  |  .../bundle-1m.json?d={floor(now_ms/900000)} (TF < 15m)",
+   "request": "No body, no credentials. cvdSlug from STRUCT_MAP: btc, eth, sol, sp500, us100, gold, silver, wti. Cache-buster changes every 15 min.",
+   "response": "{rows:[{t:<unix sec, step-bucket START>, c:<cumulative taker delta in $M at bucket END>}]} — bundle.json = 300 s step (~30 d history), bundle-1m.json = 60 s step (~3 d). Consumer maps rows to {ts:t, cum:c}.",
+   "auth": "none",
+   "cors_if_known": "ACAO * on data.signals (observed on bundle.json in the logged-out HAR); fetched with default CORS mode",
+   "use": "CVD overlay subpane (Structure tab) — candlestick of cumulative delta per TF bucket; fetched once per attach (symbol/TF change), no polling",
+   "privacy_note": "Turtle-private relay (Turtle's own multi-venue aggregation; not a public exchange API)",
+   "evidence": "chart_multi.js L7683-L7708, L4348",
+   "sources": [
+    "draft-C"
+   ]
+  },
+  {
+   "id": "C-EP-2",
+   "method": "GET",
+   "url": "https://data.signals.turtletrading.vn/api/cvd/{cvdSlug}/{bundle.json|bundle-1m.json}?d={floor(now_ms/ttl)}  ttl = 60000 (TF<15m) or 300000",
+   "request": "Same files as C-EP-1 but a separate shared cache keyed slug|file with TTL 60 s / 300 s; callbacks re-render waiting Delta indicators.",
+   "response": "{rows:[{t,c}]} as C-EP-1; failure keeps last good rows.",
+   "auth": "none",
+   "cors_if_known": "ACAO * (same host)",
+   "use": "Delta (order flow) indicator histogram — per-bar net taker delta",
+   "privacy_note": "Turtle-private relay",
+   "evidence": "chart_multi.js L2086-L2120",
+   "sources": [
+    "draft-C"
+   ]
+  },
+  {
+   "id": "C-EP-3",
+   "method": "GET",
+   "url": "https://data.signals.turtletrading.vn/api/gex/{gexSlug}/today.json?d={floor(now_ms/900000)}",
+   "request": "gexSlug: btc, eth, sol, spy (SP500), qqq (US100), gld (gold), slv (silver), uso (WTI).",
+   "response": "{spot, spot_close, flow_divisor:{<k>:<number>}, levels:[{strike, side:'call'|'put', gex:<USD, signed>}], gamma_flip, max_pain, em_up1, em_dn1, em_up2, em_dn2, hvl} (all prices in the option underlying's units; rescaled to the chart axis client-side).",
+   "auth": "none",
+   "cors_if_known": "ACAO * (same host)",
+   "use": "GEX gamma-wall price lines + left-pinned labels (Structure tab); once per attach",
+   "privacy_note": "Turtle-private relay (options-derived; Deribit/US-options source not visible client-side)",
+   "evidence": "chart_multi.js L7745-L7769",
+   "sources": [
+    "draft-C"
+   ]
+  },
+  {
+   "id": "C-EP-4",
+   "method": "GET",
+   "url": "https://data.signals.turtletrading.vn/api/onchain/mvrv/{btc|eth}.json?d={floor(now_ms/86400000)}&v=2",
+   "request": "One fetch per pane per symbol, in-flight de-duplicated across the 12 on-chain overlays.",
+   "response": "{data:[{time:'YYYY-MM-DD', mvrv, rp, mvrvz, nf, res, aa, hr, puell}]} — daily UTC rows (Coin Metrics per menu note).",
+   "auth": "none",
+   "cors_if_known": "ACAO * (same host)",
+   "use": "All Onchain-tab overlays (MVRV, Realized Price, NUPL, MVRV Percentile, RP bands, Flow pressure, MVRV-Z, Net flow, Reserve, Active addresses, Hash rate, Puell); D1 only",
+   "privacy_note": "Turtle-private relay of Coin Metrics community data",
+   "evidence": "chart_multi.js L8006-L8020",
+   "sources": [
+    "draft-C"
+   ]
+  },
+  {
+   "id": "C-EP-5",
+   "method": "GET",
+   "url": "https://data.signals.turtletrading.vn/api/index-pe/{key}.json?d={floor((now_ms - 12.75*3600000)/86400000)}",
+   "request": "key ∈ vnindex, vn30, sp500, nas100, jp225, de40, sp500_cape. Cache key rolls at 12:45 UTC (feed updated daily 19:20 ICT). One promise per key per page life; null result is not memoised.",
+   "response": "{name, freq:'daily'|'monthly', basis, source, proxy:boolean, stats:{mean10, std10, pct10, last, mean, std, pct}, data:[{time:'YYYY-MM-DD', pe}]}",
+   "auth": "none",
+   "cors_if_known": "ACAO * (same host)",
+   "use": "Định giá tab — P/E and CAPE subpane with 10-year mean ±1σ",
+   "privacy_note": "Turtle-private relay (scraped/derived index valuation)",
+   "evidence": "chart_multi.js L4310-L4334, L8199-L8239",
+   "sources": [
+    "draft-C"
+   ]
+  },
+  {
+   "id": "C-EP-6",
+   "method": "GET",
+   "url": "https://data.signals.turtletrading.vn/api/bundle.json?h={floor(now_ms/60000)}",
+   "request": "fetch(..., {cache:'no-cache'}); controller-level cache 5 min + in-flight de-dup.",
+   "response": "{coins:{<BASE e.g. BTC>:{rh:<1H code>, rf:<4H code>, rd:<1D code>, …}}} — codes 1 uptrend, -1 downtrend, 2 sideways, 0 neutral. Body ~104 KB uncompressed (HAR). Other fields not consumed by the chart.",
+   "auth": "none",
+   "cors_if_known": "ACAO *, ACAM GET, POST, OPTIONS, ACAH Content-Type (logged-out HAR)",
+   "use": "MTF confluence panel fast path for crypto (extends logged-out endpoint tt-bundle)",
+   "privacy_note": "Turtle-private relay (server-side regime classification)",
+   "evidence": "chart_multi.js L10840-L10850, L10900-L10903",
+   "sources": [
+    "draft-C"
+   ],
+   "observed_live": {
+    "status": 200,
+    "acao": "*",
+    "cache": "public, max-age=300",
+    "file": "driver-chart-network2.json"
+   }
+  },
+  {
+   "id": "C-EP-7",
+   "method": "GET",
+   "url": "https://data.signals.turtletrading.vn/mtf/{encodeURIComponent(apiSym)}?h={floor(now_ms/300000)}",
+   "request": "apiSym: crypto → bare base (BTC); forex → 'fx:'+PAIR uppercase alnum (fx:XAUUSD); other (us stocks…) → raw chart symbol. Per-symbol cache 5 min.",
+   "response": "{coins:{<anyKey>:{rh, rf, rd}}} — first key taken; rh == null ⇒ treated as no data.",
+   "auth": "none",
+   "cors_if_known": "ACAO * (logged-out HAR)",
+   "use": "MTF panel fallback when the symbol is not in bundle.json ('computing…' state)",
+   "privacy_note": "Turtle-private relay (on-demand regime compute)",
+   "evidence": "chart_multi.js L10862-L10874, L10892-L10910",
+   "sources": [
+    "draft-C"
+   ],
+   "observed_live": {
+    "status": 200,
+    "acao": "*",
+    "cache": "public, max-age=300",
+    "file": "driver-chart-network2.json"
+   }
+  },
+  {
+   "id": "C-EP-8",
+   "method": "GET",
+   "url": "https://data.signals.turtletrading.vn/api/{stock|index|derivative}/{sym_lower}.json?h={floor(now_ms/300000)}",
+   "request": "Used when classify(sym) is stock/index/derivative (VN equities). Cache 5 min per kind:sym.",
+   "response": "{confluence:{color:'uptrend'|'downtrend'|'sideways'|…, label, detail}, d1:{regime}, w1:{regime}, …}",
+   "auth": "none",
+   "cors_if_known": "ACAO * (same host)",
+   "use": "MTF panel for VN equities (D1/W1 chips instead of 1H/4H/1D)",
+   "privacy_note": "Turtle-private relay",
+   "evidence": "chart_multi.js L10851-L10861, L10921-L10930",
+   "sources": [
+    "draft-C"
+   ]
+  },
+  {
+   "id": "C-EP-9",
+   "method": "GET",
+   "url": "https://news.turtletrading.vn/api/calendar?kind=macro",
+   "request": "Module cache TTL 300000 ms shared by all panes; failure memoised for 5 min keeping previous events.",
+   "response": "{events:[{ts:<unix sec>, ccy:'USD'|'EUR'|…|'All', title, time, date, day, actual, forecast, previous}]} — ForexFactory high-impact, window ≈ today−2 d … +3 weeks.",
+   "auth": "none",
+   "cors_if_known": "ACAO * (per source comment; API max-age 5 min)",
+   "use": "Macro event band + currency pills at the bottom of the price pane (setting 'Sự kiện vĩ mô', default off)",
+   "privacy_note": "Turtle-private relay of ForexFactory calendar",
+   "evidence": "chart_multi.js L2738-L2757, L6042-L6056",
+   "sources": [
+    "draft-C"
+   ]
+  },
+  {
+   "id": "C-EP-10",
+   "method": "GET",
+   "url": "https://data.signals.turtletrading.vn/api/footprint/{fpSlug}/{fpTf}/_dates.json  and  .../{YYYY-MM-DD}.json | .../today.json",
+   "request": "fetch(..., {mode:'cors'}). fpSlug ∈ btc, eth, sol, gold, silver, wti, sp500, us100; fpTf ∈ 1m, 5m, 15m, 1h, 4h, 1d. Manifest TTL 60 s; dated files cached forever; today.json TTL 30 s.",
+   "response": "_dates.json: {dates:['YYYY-MM-DD',…]}; day file: {bars:[{t:<unix sec>, vp:{'<price>':[buyVol, sellVol]}}]}",
+   "auth": "none",
+   "cors_if_known": "CORS expected (explicit mode:'cors'); comment says sig-exempt on data.signals",
+   "use": "Volume Profile indicator 'exact' upgrade (⚡) for the 8 footprint instruments",
+   "privacy_note": "Turtle-private relay (daemon aggregating HL+OKX+Bybit+Binance trades)",
+   "evidence": "chart_multi.js L3503-L3601",
+   "sources": [
+    "draft-C"
+   ]
+  },
+  {
+   "id": "C-EP-11",
+   "method": "GET",
+   "url": "https://data.signals.turtletrading.vn/api/liqheatmap/{liqSlug}.json?h={floor(now_ms/1800000)}",
+   "request": "DORMANT — handler exists but 'liq' is not in OV_LIST/_ovTable, so it is never called in this build.",
+   "response": "{price_bins:[…], time_axis:[unix sec…], long_intensity:[bin][col], short_intensity:[bin][col], max_intensity, current_price}",
+   "auth": "none",
+   "cors_if_known": "unknown (same host, presumably ACAO *)",
+   "use": "Liquidation heatmap primitive (dead code)",
+   "privacy_note": "Turtle-private relay",
+   "evidence": "chart_multi.js L7641-L7653, L7596",
+   "sources": [
+    "draft-C"
+   ]
+  },
+  {
+   "id": "C-EP-12",
+   "method": "GET",
+   "url": "https://data.signals.turtletrading.vn/api/liquidity/{base}/today.json?_={now_ms}  +  /api/liquidity_binance/{base}/today.json?_={now_ms}",
+   "request": "DORMANT. Both fetched in parallel, merged by ts.",
+   "response": "{bucket_usd:<default 100>, rows:[{ts, mid, b:{'<price>':<size>}, a:{'<price>':<size>}}]}",
+   "auth": "none",
+   "cors_if_known": "unknown",
+   "use": "Order-book depth heatmap + OFI subpane (dead code)",
+   "privacy_note": "Turtle-private relay (snapshots of exchange books)",
+   "evidence": "chart_multi.js L7656-L7668",
+   "sources": [
+    "draft-C"
+   ]
+  },
+  {
+   "id": "C-EP-13",
+   "method": "GET",
+   "url": "https://data.signals.turtletrading.vn/api/liquidity/{base}/oi.json?h={floor(now_ms/1800000)}",
+   "request": "DORMANT.",
+   "response": "{rows:[{ts, oi_usd}]}",
+   "auth": "none",
+   "cors_if_known": "unknown",
+   "use": "OI Delta histogram subpane (dead code)",
+   "privacy_note": "Turtle-private relay",
+   "evidence": "chart_multi.js L7885-L7903",
+   "sources": [
+    "draft-C"
+   ]
+  },
+  {
+   "id": "C-EP-14",
+   "method": "GET",
+   "url": "https://data.signals.turtletrading.vn/api/book/{bookSlug}/latest.json?t={floor(now_ms/8000)}  |  .../perp_latest.json?t=…",
+   "request": "DORMANT. Polled every 8 s while attached; skipped when document.hidden.",
+   "response": "{b:{'<price>':<size>}, a:{'<price>':<size>}, mid}",
+   "auth": "none",
+   "cors_if_known": "unknown; source notes a Cloudflare rate limit of 10 req / 10 s on data.signals",
+   "use": "Right-pinned order-book ladder (spot / perp) (dead code)",
+   "privacy_note": "Turtle-private relay",
+   "evidence": "chart_multi.js L7798-L7809",
+   "sources": [
+    "draft-C"
+   ]
+  },
+  {
+   "id": "C-EP-15",
+   "method": "GET",
+   "url": "https://data.signals.turtletrading.vn/api/whale/{bookSlug}/bigtape.json?t={floor(now_ms/300000)}",
+   "request": "DORMANT.",
+   "response": "{floor_usd:<default 5e5>, trades:[{ts, px, usd, side:'buy'|'sell'}]} (px in Hyperliquid-perp units)",
+   "auth": "none",
+   "cors_if_known": "unknown",
+   "use": "Big Tape whale bubbles (dead code)",
+   "privacy_note": "Turtle-private relay",
+   "evidence": "chart_multi.js L7844-L7857",
+   "sources": [
+    "draft-C"
+   ]
+  },
+  {
+   "id": "C-EP-16",
+   "method": "GET",
+   "url": "https://data.signals.turtletrading.vn/api/cvd/{cvdSlug}/today.json?_={now_ms}  +  /api/cvd/{cvdSlug}/{YYYY-MM-DD}.json × 14 previous UTC days",
+   "request": "DORMANT (15 parallel fetches — the source notes this pattern tripped HTTP 429 and was replaced by bundle.json for CVD).",
+   "response": "{rows:[{ts, hl_buy, bn_buy, hl_sell, bn_sell, …}]}",
+   "auth": "none",
+   "cors_if_known": "unknown",
+   "use": "AVI ratio histogram (dead code)",
+   "privacy_note": "Turtle-private relay",
+   "evidence": "chart_multi.js L7678-L7682, L7686-L7687, L7946-L7961",
+   "sources": [
+    "draft-C"
+   ]
+  }
+ ],
+ "observed_live_requests": [
+  {
+   "method": "GET",
+   "url": "https://data.signals.turtletrading.vn/api/fxbars/XAUUSD/1m-recent.json",
+   "status": 200,
+   "acao": "*",
+   "cache": "public, max-age=5",
+   "file": "driver-chart-network.json"
+  },
+  {
+   "method": "GET",
+   "url": "https://data.signals.turtletrading.vn/api/overview/crypto-recent.json",
+   "status": 200,
+   "acao": "*",
+   "cache": "public, max-age=30, stale-while-revalidate=120",
+   "file": "driver-chart-network.json"
+  },
+  {
+   "method": "GET",
+   "url": "https://data.signals.turtletrading.vn/api/klines/hl/BTC/1m-recent.json",
+   "status": 200,
+   "acao": "*",
+   "cache": "public, max-age=5",
+   "file": "driver-chart-network.json"
+  },
+  {
+   "method": "POST",
+   "url": "https://chart.turtletrading.vn/api/strat-overlay",
+   "status": 200,
+   "acao": "*",
+   "cache": "public, max-age=300",
+   "file": "driver-chart-network.json"
+  },
+  {
+   "method": "POST",
+   "url": "https://api.hyperliquid.xyz/info",
+   "status": 200,
+   "acao": "*",
+   "cache": null,
+   "file": "driver-chart-network.json"
+  },
+  {
+   "method": "WS",
+   "url": "wss://api.hyperliquid.xyz/ws",
+   "sent": [
+    "{\"method\":\"subscribe\",\"subscription\":{\"type\":\"candle\",\"coin\":\"BTC\",\"interval\":\"1m\"}}",
+    "{\"method\":\"unsubscribe\",\"subscription\":{\"type\":\"candle\",\"coin\":\"BTC\",\"interval\":\"1m\"}}"
+   ],
+   "recv": [
+    "{\"channel\":\"subscriptionResponse\",\"data\":{\"method\":\"subscribe\",\"subscription\":{\"type\":\"candle\",\"interval\":\"1m\",\"coin\":\"BTC\"}}}"
+   ],
+   "frames": 7,
+   "file": "driver-chart-network.json"
+  },
+  {
+   "method": "GET",
+   "url": "https://data.signals.turtletrading.vn/api/bundle.json?h=29935091",
+   "status": 200,
+   "acao": "*",
+   "cache": "public, max-age=300",
+   "file": "driver-chart-network2.json"
+  },
+  {
+   "method": "GET",
+   "url": "https://data.signals.turtletrading.vn/api/gex/btc/today.json?d=1995672",
+   "status": 200,
+   "acao": "*",
+   "cache": "public, max-age=30",
+   "file": "driver-chart-network2.json"
+  },
+  {
+   "method": "GET",
+   "url": "https://data.signals.turtletrading.vn/api/cvd/btc/bundle.json?d=1995672",
+   "status": 200,
+   "acao": "*",
+   "cache": "public, max-age=30",
+   "file": "driver-chart-network2.json"
+  },
+  {
+   "method": "GET",
+   "url": "https://data.signals.turtletrading.vn/api/index/vnindex.json?h=5987018",
+   "status": 200,
+   "acao": "*",
+   "cache": "public, max-age=300",
+   "file": "driver-chart-network2.json"
+  },
+  {
+   "method": "GET",
+   "url": "https://data.signals.turtletrading.vn/api/stock/h1live.json?t=59870184",
+   "status": 200,
+   "acao": "*",
+   "cache": "public, max-age=15",
+   "file": "driver-chart-network2.json"
+  },
+  {
+   "method": "GET",
+   "url": "https://data.signals.turtletrading.vn/api/stock/live.json?t=179610553",
+   "status": 200,
+   "acao": "*",
+   "cache": "public, max-age=15",
+   "file": "driver-chart-network2.json"
+  },
+  {
+   "method": "GET",
+   "url": "https://data.signals.turtletrading.vn/api/index-pe/vnindex.json?d=20787",
+   "status": 200,
+   "acao": "*",
+   "cache": "public, max-age=300",
+   "file": "driver-chart-network2.json"
+  },
+  {
+   "method": "GET",
+   "url": "https://data.signals.turtletrading.vn/mtf/fx%3AXAUUSD?h=5987018",
+   "status": 200,
+   "acao": "*",
+   "cache": "public, max-age=300",
+   "file": "driver-chart-network2.json"
+  },
+  {
+   "method": "WS",
+   "url": "wss://data.signals.turtletrading.vn/ws/fx",
+   "sent": [
+    "{\"sub\":[\"XAUUSD\"]}"
+   ],
+   "recv": [
+    "{\"sym\":\"XAUUSD\",\"bid\":3629.02,\"ask\":3629.46,\"mid\":3629.24,\"ts\":1796105544653}"
+   ],
+   "frames": 10,
+   "file": "driver-chart-network2.json"
+  }
+ ]
+}

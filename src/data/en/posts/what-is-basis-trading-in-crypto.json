@@ -1,0 +1,189 @@
+{
+ "slug": "what-is-basis-trading-in-crypto",
+ "lang": "en",
+ "url": "/en/what-is-basis-trading-in-crypto",
+ "title": "What Is Basis Trading In Crypto: Futures Premium, Funding And Risks",
+ "seoTitle": "What Is Basis Trading In Crypto? Premium, Funding, Risks",
+ "description": "What is basis trading in crypto? See how the futures basis is calculated, a cash and carry example with live BTC numbers, funding and the main risks.",
+ "excerpt": "Basis trading tries to earn the gap between a futures price and the spot price while hedging the…",
+ "category": "knowledge",
+ "categoryName": "Trading Basics",
+ "categories": [
+  "knowledge",
+  "crypto"
+ ],
+ "tags": [
+  "Crypto"
+ ],
+ "author": "backcom",
+ "reviewer": "jack",
+ "published": "2026-11-24",
+ "updated": "2026-11-24",
+ "publishedAt": "2026-11-24T00:00:00+00:00",
+ "updatedAt": "2026-11-24T06:50:17+00:00",
+ "readingMinutes": 12,
+ "cover": "/assets/img/posts/media/2026/11/what-is-basis-trading-in-crypto-thumbnail.webp",
+ "coverAlt": "What is basis trading in crypto: two glowing glass blocks for spot and futures joined by a hedge bar with a small bright gap between them",
+ "coverCard": "/assets/img/posts/media/2026/11/what-is-basis-trading-in-crypto-thumbnail-card.webp",
+ "summaryLabel": "Summary",
+ "summary": "Basis trading in crypto tries to earn the gap between a futures price and the spot price by holding the asset and shorting the same amount in futures, so price direction largely cancels out. The trade is hedged, not risk-free: it adds margin, cost and counterparty risk, and the edge per trade is small, so fees matter.",
+ "toc": [
+  {
+   "id": "what_is_basis_trading_in_crypto",
+   "text": "What Is Basis Trading In Crypto?",
+   "level": 2
+  },
+  {
+   "id": "how_is_the_crypto_futures_basis_calculated",
+   "text": "How Is The Crypto Futures Basis Calculated?",
+   "level": 2
+  },
+  {
+   "id": "a_live_btc_example_from_24_november_2026",
+   "text": "A Live BTC Example From 24 November 2026",
+   "level": 3
+  },
+  {
+   "id": "futures_premium_vs_spot_why_do_dated_futures_trade_above_the_index",
+   "text": "Futures Premium Vs Spot: Why Do Dated Futures Trade Above The Index?",
+   "level": 2
+  },
+  {
+   "id": "why_the_gap_closes_at_expiry",
+   "text": "Why The Gap Closes At Expiry",
+   "level": 3
+  },
+  {
+   "id": "dated_futures_vs_perpetuals",
+   "text": "Dated Futures Vs Perpetuals",
+   "level": 3
+  },
+  {
+   "id": "how_does_cash_and_carry_crypto_trading_work",
+   "text": "How Does Cash And Carry Crypto Trading Work?",
+   "level": 2
+  },
+  {
+   "id": "a_worked_example_with_real_basis_and_hypothetical_costs",
+   "text": "A Worked Example With Real Basis And Hypothetical Costs",
+   "level": 3
+  },
+  {
+   "id": "what_is_a_basis_trade_with_perpetuals_and_funding",
+   "text": "What Is A Basis Trade With Perpetuals And Funding?",
+   "level": 2
+  },
+  {
+   "id": "what_are_the_main_basis_trade_risks",
+   "text": "What Are The Main Basis Trade Risks?",
+   "level": 2
+  },
+  {
+   "id": "margin_calls_and_liquidation_on_the_short_leg",
+   "text": "Margin Calls And Liquidation On The Short Leg",
+   "level": 3
+  },
+  {
+   "id": "funding_flips_and_basis_moves",
+   "text": "Funding Flips And Basis Moves",
+   "level": 3
+  },
+  {
+   "id": "exchange_and_counterparty_risk",
+   "text": "Exchange And Counterparty Risk",
+   "level": 3
+  },
+  {
+   "id": "costs_capital_and_crowding",
+   "text": "Costs, Capital And Crowding",
+   "level": 3
+  },
+  {
+   "id": "frequently_asked_questions_faq_about_basis_trading_in_crypto",
+   "text": "Frequently Asked Questions (FAQ) About Basis Trading In Crypto",
+   "level": 2
+  },
+  {
+   "id": "what_is_basis_trading_in_crypto_in_simple_terms",
+   "text": "What Is Basis Trading In Crypto In Simple Terms?",
+   "level": 3
+  },
+  {
+   "id": "is_crypto_basis_trading_risk-free",
+   "text": "Is Crypto Basis Trading Risk-Free?",
+   "level": 3
+  },
+  {
+   "id": "how_do_you_calculate_the_annualised_basis",
+   "text": "How Do You Calculate The Annualised Basis?",
+   "level": 3
+  },
+  {
+   "id": "what_is_the_difference_between_the_basis_and_the_funding_rate",
+   "text": "What Is The Difference Between The Basis And The Funding Rate?",
+   "level": 3
+  },
+  {
+   "id": "why_does_the_futures_price_converge_to_the_spot_price",
+   "text": "Why Does The Futures Price Converge To The Spot Price?",
+   "level": 3
+  },
+  {
+   "id": "conclusion_basis_trading_is_a_hedged_trade_not_a_free_lunch",
+   "text": "Conclusion: Basis Trading Is A Hedged Trade, Not A Free Lunch",
+   "level": 2
+  }
+ ],
+ "html": "<p><strong>What is basis trading in crypto?</strong> It is a strategy that tries to earn the gap between a futures price and the spot price while hedging away most of the price move, usually by holding the asset and shorting the same amount in futures. In this article, BackComTrader explains the basis formula, a cash and carry example built on live BTC numbers, how perpetual funding fits in, and the risks that make the trade less safe than it looks.</p>\n<h2 id=\"what_is_basis_trading_in_crypto\">What Is Basis Trading In Crypto?</h2>\n<figure><img src=\"/assets/img/posts/media/2026/11/what-is-basis-trading-in-crypto.webp\" alt=\"What is basis trading in crypto: a long spot block and a short futures block cancel out price direction, leaving only the basis gap\" width=\"1920\" height=\"1080\" loading=\"lazy\" decoding=\"async\"><figcaption>What Is Basis Trading In Crypto?</figcaption></figure>\n<p><strong>Basis trading in crypto</strong> means taking two opposite positions in the same asset, one in the spot market and one in a futures contract, so that the price direction cancels out and only the <strong>basis</strong> is left. The basis is the difference between the futures price and the spot (or index) price.</p>\n<p>The idea is simple to state. If a futures contract trades above spot, you can <strong>buy spot and sell the futures</strong>. When the contract expires, its price must settle to the spot price, so the gap closes and you keep it, whether the coin went up or down in between.</p>\n<p>Three things to hold on to before going further:</p>\n<ul><li><strong>The trade is hedged, not risk-free.</strong> It removes most price exposure but adds margin, cost and counterparty risk.</li><li><strong>The return is the gap, not a bet on direction.</strong> A bigger gap does not mean a safer trade.</li><li><strong>It needs size and discipline.</strong> The edge is small per trade, so fees and mistakes matter more than the idea itself.</li></ul>\n<p>If you are new to the contracts involved, start with <a href=\"/en/what-is-crypto-beginner-guide\">what crypto is</a>, <a href=\"/en/spot-vs-futures-trading-crypto\">spot vs futures trading in crypto</a> and <a href=\"/en/what-is-perpetual-futures-crypto\">what perpetual futures are</a>.</p>\n<h2 id=\"how_is_the_crypto_futures_basis_calculated\">How Is The Crypto Futures Basis Calculated?</h2>\n<p>The <strong>crypto futures basis</strong> is the futures price minus the spot or index price, and most traders also express it as a percentage and as an annualised rate so contracts with different expiries can be compared.</p>\n<blockquote><p><strong>Basis % = (Futures price − Spot price) ÷ Spot price</strong></p>\n</blockquote>\n<blockquote><p><strong>Annualised basis = Basis % × 365 ÷ Days to expiry</strong></p>\n</blockquote>\n<p>This is a simple (non-compounded) annualisation. Some venues and data providers use other conventions, so compare like with like. The sign of the result tells you which market you are in:</p>\n<ul><li><strong>Positive basis (contango):</strong> futures trade at a <strong>premium</strong> to spot, which is the usual state for dated crypto contracts.</li><li><strong>Negative basis (backwardation):</strong> futures trade at a <strong>discount</strong> to spot, often a sign of stress or heavy short demand.</li></ul>\n<p><a href=\"https://www.binance.com/en/academy/glossary/contango-and-backwardation\">Binance Academy</a> describes contango as futures trading above spot and notes that the futures price tends to converge with spot as expiry approaches.</p>\n<h3 id=\"a_live_btc_example_from_24_november_2026\">A Live BTC Example From 24 November 2026</h3>\n<p>Here is the basis on two Bitcoin delivery contracts, using the public Binance data feed at about 06:00 UTC on 24 November 2026:</p>\n<div data-block=\"table\"><table><thead><tr><th>Contract</th><th>Futures mark price</th><th>Index price</th><th>Basis</th><th>Days to expiry</th><th>Annualised</th></tr></thead><tbody><tr><td>BTCUSDT_261225 (USDⓈ-M quarterly)</td><td>60,703.67</td><td>60,484.49</td><td>+219.18 (+0.36%)</td><td>about 31</td><td>about 4.3%</td></tr><tr><td>BTCUSD_270326 (COIN-M next quarter)</td><td>61,342.70</td><td>60,414.18</td><td>+928.52 (+1.54%)</td><td>about 122</td><td>about 4.6%</td></tr></tbody></table>\n</div>\n<p><strong>Data: Binance public API (premiumIndex and exchangeInfo), fetched 24 November 2026. Mark prices are exchange reference prices, not quotes you can necessarily trade at, and the two index values differ slightly between the two contract families. This is a snapshot, not a recommendation.</strong></p>\n<p>Notice that the longer contract carries a <strong>bigger raw gap</strong> but a <strong>similar annualised rate</strong>. That is why traders compare <strong>annualised</strong> numbers. For a broader view, a 6 January 2026 <a href=\"https://www.kaiko.com/resources/digital-asset-snapshot-2026-rally-etf-inflows-positioning-shifts\">Kaiko market snapshot</a> put BTC term-structure rates between about 4.7% and 6.3% a year depending on expiry and called the curve \"relatively flat\", which is one reading from one week.</p>\n<h2 id=\"futures_premium_vs_spot_why_do_dated_futures_trade_above_the_index\">Futures Premium Vs Spot: Why Do Dated Futures Trade Above The Index?</h2>\n<figure><img src=\"/assets/img/posts/media/2026/11/futures-premium-vs-spot-dated-futures-above-index.webp\" alt=\"Futures premium vs spot: the gap between a dated futures block and the spot block shrinks from today to mid-term to expiry\" width=\"1920\" height=\"1080\" loading=\"lazy\" decoding=\"async\"><figcaption>Futures Premium Vs Spot: Why Do Dated Futures Trade Above The Index?</figcaption></figure>\n<p>A <strong>futures premium vs spot</strong> exists mainly because of the <strong>cost of carry</strong>: holding a position until a later date has a financing cost, and the buyer of a dated future gets exposure without tying up the full amount today. <a href=\"https://www.binance.com/en/academy/glossary/contango-and-backwardation\">Binance Academy</a> says contango is often explained by this cost of carry.</p>\n<p>In crypto the premium is also shaped by demand. When many traders want leveraged long exposure, they bid up futures, and the premium widens. When fear dominates, the premium shrinks or turns negative.</p>\n<h3 id=\"why_the_gap_closes_at_expiry\">Why The Gap Closes At Expiry</h3>\n<p>A <strong>dated futures contract</strong> is settled to the underlying value on its <strong>expiry date</strong>, so the futures price and the spot price must meet. This <strong>convergence</strong> is what a basis trader relies on. It is also why the trade has a <strong>built-in end date</strong>, unlike perpetual contracts that never expire.</p>\n<h3 id=\"dated_futures_vs_perpetuals\">Dated Futures Vs Perpetuals</h3>\n<p>Perpetual futures have no expiry, so they use <strong>funding payments</strong> between longs and shorts to stay near the index price, a job that the premium or discount does on a dated contract. The table sets the two side by side:</p>\n<div data-block=\"table\"><table><thead><tr><th>Feature</th><th>Dated (quarterly) futures</th><th>Perpetual futures</th></tr></thead><tbody><tr><td>Expiry</td><td>Fixed date</td><td>None</td></tr><tr><td>How price is kept near spot</td><td>Convergence at expiry</td><td>Funding payments</td></tr><tr><td>Funding fees</td><td>None</td><td>Paid or received every funding interval</td></tr><tr><td>Basis visible as</td><td>Premium or discount to index</td><td>Funding rate plus a small mark-index gap</td></tr><tr><td>Main basis-trade use</td><td>Lock in a fixed gap to a known date</td><td>Collect (or pay) funding while hedged</td></tr></tbody></table>\n</div>\n<p>On the same snapshot, the <strong>BTCUSDT perpetual</strong> mark price (60,525.20) sat <strong>0.06% below</strong> its index (60,559.72). The quarterly sat <strong>0.36% above</strong>. The premium was in the dated contract, not the perpetual.</p>\n<h2 id=\"how_does_cash_and_carry_crypto_trading_work\">How Does Cash And Carry Crypto Trading Work?</h2>\n<figure><img src=\"/assets/img/posts/media/2026/11/how-does-cash-and-carry-crypto-trading-work.webp\" alt=\"Cash and carry crypto trading in four steps: buy spot, short futures, post margin, hold to expiry\" width=\"1920\" height=\"1080\" loading=\"lazy\" decoding=\"async\"><figcaption>How Does Cash And Carry Crypto Trading Work?</figcaption></figure>\n<p><strong>Cash and carry crypto trading</strong> is the classic basis trade: you buy the coin on the spot market (the cash leg), sell an equal notional of a dated future (the carry leg), and hold both until expiry. The profit comes from the futures premium converging to zero.</p>\n<p>The steps look like this:</p>\n<ol><li><strong>Check the basis.</strong> Compare the annualised premium with your costs and your alternative uses of the same capital.</li><li><strong>Buy spot.</strong> Purchase the coin you will hold, for example BTC.</li><li><strong>Short the same notional in the dated future.</strong> Match the size so a price move on one leg offsets the other.</li><li><strong>Fund the margin.</strong> The short leg needs collateral, and that collateral is capital you cannot use elsewhere.</li><li><strong>Hold or unwind.</strong> You can wait for expiry, or close both legs earlier if the basis narrows enough.</li></ol>\n<h3 id=\"a_worked_example_with_real_basis_and_hypothetical_costs\">A Worked Example With Real Basis And Hypothetical Costs</h3>\n<p>Take the BTCUSDT_261225 premium from the snapshot above (+0.3624%) and a <strong>hypothetical</strong> position of USD 100,000 on each leg. The costs and margin are assumptions for illustration, not quotes:</p>\n<ul><li><strong>Position size:</strong> USD 100,000 of BTC bought on spot and the same notional shorted in the quarterly.</li><li><strong>Costs:</strong> a combined <strong>0.10%</strong> for fees and slippage across four executions (open and close of both legs).</li><li><strong>Margin:</strong> an extra <strong>USD 20,000</strong> of collateral posted for the short leg.</li></ul>\n<div data-block=\"table\"><table><thead><tr><th>Item</th><th>Amount</th></tr></thead><tbody><tr><td>Gross basis captured at expiry (0.3624% of 100,000)</td><td>USD 362.37</td></tr><tr><td>Assumed total fees and slippage on four executions (0.10%)</td><td>−USD 100.00</td></tr><tr><td>Net result before financing</td><td>USD 262.37</td></tr><tr><td>Return on USD 100,000 spot capital, about 31 days</td><td>0.26% (about 3.1% annualised)</td></tr><tr><td>Return if you also lock USD 20,000 as extra margin</td><td>0.22% (about 2.6% annualised)</td></tr></tbody></table>\n</div>\n<p>The result is the <strong>same whether BTC ends at 40,000 or 90,000</strong>, because the long spot and the short future offset. But the gross figure is <strong>small</strong>, and one extra fee, one <strong>bad fill</strong> or a <strong>poorly sized margin</strong> can eat a large part of it. Use the guide on <a href=\"/en/calculate-crypto-futures-trading-fees\">how to calculate crypto futures trading fees</a> to test your own numbers.</p>\n<p><strong>Hypothetical sizing for illustration only. The gap you can lock depends on the price you actually get on both legs.</strong></p>\n<h2 id=\"what_is_a_basis_trade_with_perpetuals_and_funding\">What Is A Basis Trade With Perpetuals And Funding?</h2>\n<p>A <strong>basis trade with perpetuals</strong> swaps the expiry date for funding. You hold spot and short the perpetual, and while funding is positive, longs pay shorts, so your short leg <strong>receives</strong> a payment every interval. There is no convergence date, so the income arrives as a stream.</p>\n<p>Here is what that stream looked like on BTCUSDT over the last 30 days of Binance funding history (90 settlements from 25 October 08:00 UTC to 24 November 00:00 UTC):</p>\n<div data-block=\"table\"><table><thead><tr><th>Measure</th><th>Value</th></tr></thead><tbody><tr><td>Average rate per 8-hour settlement</td><td>0.0059%</td></tr><tr><td>Sum over 90 settlements</td><td>0.5339% of notional</td></tr><tr><td>Simple annualised equivalent</td><td>about 6.5%</td></tr><tr><td>Highest single rate</td><td>0.0100% (seen in 27 of 90 settlements)</td></tr><tr><td>Lowest single rate</td><td>−0.0061%</td></tr><tr><td>Settlements with a negative rate</td><td>7 of 90</td></tr></tbody></table>\n</div>\n<p><strong>Data: Binance public API (fundingRate), fetched 24 November 2026. Historical funding, not a forecast.</strong></p>\n<p>On a short perpetual position worth USD 100,000, 0.5339% is about <strong>USD 533.88</strong> received over those 30 days before fees. That looks better than the quarterly example, but it is <strong>variable</strong>. Funding can <strong>drop to zero or turn negative</strong>, and then your short <strong>pays instead of earns</strong>. For the mechanics, read <a href=\"/en/what-is-funding-rate-guide\">what the funding rate is and how it is calculated</a>.</p>\n<p>There is another difference. A quarterly basis is mostly <strong>known in advance</strong>. Funding is only known one interval at a time.</p>\n<h2 id=\"what_are_the_main_basis_trade_risks\">What Are The Main Basis Trade Risks?</h2>\n<figure><img src=\"/assets/img/posts/media/2026/11/main-basis-trade-risks.webp\" alt=\"Main basis trade risks: margin call, funding flip, basis widening and venue risk shown as four glass objects\" width=\"1920\" height=\"1080\" loading=\"lazy\" decoding=\"async\"><figcaption>What Are The Main Basis Trade Risks?</figcaption></figure>\n<p>The main <strong>basis trade risks</strong> are margin calls on the short leg, funding turning against you, a basis that widens before it narrows, exchange risk, and costs that eat a thin return. The strategy is often called market-neutral, but neutral does not mean safe.</p>\n<h3 id=\"margin_calls_and_liquidation_on_the_short_leg\">Margin Calls And Liquidation On The Short Leg</h3>\n<p>The spot leg and the futures leg are usually <strong>separate accounts or collateral pools</strong>. If BTC rises sharply, the short future loses cash immediately, while the matching gain sits unrealised in your spot holding. With USD 100,000 short and USD 20,000 of extra margin, a rise of around 20% would use up that margin on paper, and the exchange would liquidate <strong>before</strong> it hit zero.</p>\n<p><a href=\"https://www.okx.com/learn/expiry-futures-trading-in-singapore-on-okx\">OKX's explanation of expiry futures</a> notes that when the maintenance margin ratio falls to 100% or below, liquidation is triggered with no grace period. A forced close of the short leaves you holding <strong>unhedged spot</strong> at a bad moment. Learn <a href=\"/en/how-to-calculate-liquidation-price\">how to calculate liquidation price</a> and compare <a href=\"/en/cross-margin-vs-isolated-margin\">cross margin vs isolated margin</a> before you size the short.</p>\n<h3 id=\"funding_flips_and_basis_moves\">Funding Flips And Basis Moves</h3>\n<p>On the perpetual version, funding is not guaranteed. In the 30-day sample above it was negative in 7 of 90 settlements, and a sustained flip would turn income into a cost. On the dated version, the basis can <strong>widen</strong> before it narrows. If you must close early, you pay the wider gap and show a loss, even though holding to expiry would have worked.</p>\n<h3 id=\"exchange_and_counterparty_risk\">Exchange And Counterparty Risk</h3>\n<p>Both legs often sit on one venue, so a withdrawal freeze, outage or insolvency hits the whole trade. Fast cascades, where forced selling drives prices through levels, can also trigger liquidations faster than you can top up margin. See <a href=\"/en/what-is-a-liquidation-cascade-crypto\">what a liquidation cascade is</a> for how that unfolds.</p>\n<h3 id=\"costs_capital_and_crowding\">Costs, Capital And Crowding</h3>\n<p>A gap of only 0.36% leaves little room for leakage. Three costs reduce it:</p>\n<ul><li><strong>Trading fees</strong> on four executions.</li><li><strong>Slippage</strong> when you enter or exit a large size.</li><li><strong>Idle capital</strong> locked in margin that could earn elsewhere.</li></ul>\n<p>Crowding adds to this. Kaiko's January snapshot also showed how crowded positioning can get, with perpetuals at 96.8% against 3.2% for dated futures of BTC futures open interest, which is one reason funding can swing quickly. Watching <a href=\"/en/what-is-open-interest-crypto-futures\">open interest in crypto futures</a> helps you see when positioning is stretched.</p>\n<h2 id=\"frequently_asked_questions_faq_about_basis_trading_in_crypto\">Frequently Asked Questions (FAQ) About Basis Trading In Crypto</h2>\n<div data-block=\"faq\"><details open><summary><h3 id=\"what_is_basis_trading_in_crypto_in_simple_terms\">What Is Basis Trading In Crypto In Simple Terms?</h3>\n</summary><div data-role=\"answer\"><p>It is holding the coin in the spot market and shorting the same amount in a futures contract so that the price move cancels out. What remains is the gap between the two prices, which narrows to zero at expiry on a dated contract. The profit is that gap, minus fees and other costs.</p>\n</div>\n</details>\n<details><summary><h3 id=\"is_crypto_basis_trading_risk-free\">Is Crypto Basis Trading Risk-Free?</h3>\n</summary><div data-role=\"answer\"><p>No. It reduces price risk, but it adds <strong>liquidation risk</strong> on the short leg, funding risk on perpetuals, exchange risk and execution costs. A sharp rally can force a liquidation before the hedge pays off, so position size and margin buffer matter more than the headline rate.</p>\n</div>\n</details>\n<details><summary><h3 id=\"how_do_you_calculate_the_annualised_basis\">How Do You Calculate The Annualised Basis?</h3>\n</summary><div data-role=\"answer\"><p>Divide the futures price minus the spot price by the spot price, then multiply by 365 and divide by the days to expiry. On 24 November 2026, a 0.36% premium with about 31 days left worked out to roughly 4.3% a year using the simple method. Different venues may use other conventions.</p>\n</div>\n</details>\n<details><summary><h3 id=\"what_is_the_difference_between_the_basis_and_the_funding_rate\">What Is The Difference Between The Basis And The Funding Rate?</h3>\n</summary><div data-role=\"answer\"><p>The basis is the price gap on a <strong>dated</strong> futures contract and closes at expiry. The funding rate is a periodic payment on a <strong>perpetual</strong> contract that keeps it near spot. Both reflect demand for leveraged longs, but funding changes every interval, while a quarterly basis is largely set when you enter.</p>\n</div>\n</details>\n<details><summary><h3 id=\"why_does_the_futures_price_converge_to_the_spot_price\">Why Does The Futures Price Converge To The Spot Price?</h3>\n</summary><div data-role=\"answer\"><p>A dated future is settled to the value of the underlying asset at expiry, so at that moment the two prices have to match. Before then, the gap can move with demand and financing costs. That convergence is the mechanism a cash and carry trade relies on.</p>\n</div>\n</details>\n</div>\n<h2 id=\"conclusion_basis_trading_is_a_hedged_trade_not_a_free_lunch\">Conclusion: Basis Trading Is A Hedged Trade, Not A Free Lunch</h2>\n<p><strong>Basis trading in crypto</strong> turns a futures premium into a possible return by pairing spot with an opposite futures position. The live numbers show why it needs care: a 0.36% gap over about 31 days is only around 4.3% a year before costs, and the perpetual version paid about 6.5% annualised in one 30-day window that could easily change.</p>\n<p>If you study this strategy, check three things before you look at the headline rate:</p>\n<ul><li><strong>Margin buffer:</strong> how far the price can rise before the short leg is liquidated.</li><li><strong>Total cost:</strong> fees, slippage and the capital tied up in margin.</li><li><strong>Venue risk:</strong> where both legs are held and what happens if that venue fails.</li></ul>\n<p>Then read the related guides on funding, liquidation and open interest to see how the pieces fit.</p>\n<blockquote><p><strong>Disclaimer:</strong> This content is compiled by BackComTrader for information only and is not investment advice. Futures trading and leverage carry a high risk of loss, past data is not a forecast, and exchange rules differ by platform and by the country where you live.</p>\n</blockquote>\n<aside data-block=\"top-brokers\" aria-label=\"Top Trusted Forex Brokers 2026\"><p data-role=\"badge\">★ Recommended</p>\n<p data-role=\"title\">Top Trusted Forex Brokers 2026</p>\n<ul><li><a href=\"https://go.backcom.io/exness\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/01/exness.webp\" alt=\"Exness\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Exness</strong><span data-role=\"rating\">4.9</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://go.backcom.io/xm\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/12/xm.webp\" alt=\"XM\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>XM</strong><span data-role=\"rating\">4.8</span><span data-role=\"label\">90% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://go.backcom.io/hfm\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/05/hfm.webp\" alt=\"HFM\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>HFM</strong><span data-role=\"rating\">4.7</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://go.backcom.io/vantage\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/03/idQAXq_VIl_logos.webp\" alt=\"Vantage\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Vantage</strong><span data-role=\"rating\">4.6</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://ic.com/?camp=95095\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/08/ICMarkets.webp\" alt=\"IC Markets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>IC Markets</strong><span data-role=\"rating\">4.6</span><span data-role=\"label\">$4 / lot Rebate</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://vtm.pro/la5-com/vi/0kpZyuRX\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/04/vtmarkets.webp\" alt=\"VTMarkets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>VTMarkets</strong><span data-role=\"rating\">4.5</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://go.backcom.io/ecmarkets\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/04/ec-markets.webp\" alt=\"ECMarkets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>ECMarkets</strong><span data-role=\"rating\">4.4</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://ultgo.com/la-com/ENGLISH/BX0KiiF3\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/12/ultima.webp\" alt=\"Ultima\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Ultima</strong><span data-role=\"rating\">4.4</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li></ul>\n</aside>",
+ "faq": [
+  {
+   "q": "What Is Basis Trading In Crypto In Simple Terms?",
+   "a": "It is holding the coin in the spot market and shorting the same amount in a futures contract so that the price move cancels out. What remains is the gap between the two prices, which narrows to zero at expiry on a dated contract. The profit is that gap, minus fees and other costs."
+  },
+  {
+   "q": "Is Crypto Basis Trading Risk-Free?",
+   "a": "No. It reduces price risk, but it adds liquidation risk on the short leg, funding risk on perpetuals, exchange risk and execution costs. A sharp rally can force a liquidation before the hedge pays off, so position size and margin buffer matter more than the headline rate."
+  },
+  {
+   "q": "How Do You Calculate The Annualised Basis?",
+   "a": "Divide the futures price minus the spot price by the spot price, then multiply by 365 and divide by the days to expiry. On 24 November 2026, a 0.36% premium with about 31 days left worked out to roughly 4.3% a year using the simple method. Different venues may use other conventions."
+  },
+  {
+   "q": "What Is The Difference Between The Basis And The Funding Rate?",
+   "a": "The basis is the price gap on a dated futures contract and closes at expiry. The funding rate is a periodic payment on a perpetual contract that keeps it near spot. Both reflect demand for leveraged longs, but funding changes every interval, while a quarterly basis is largely set when you enter."
+  },
+  {
+   "q": "Why Does The Futures Price Converge To The Spot Price?",
+   "a": "A dated future is settled to the value of the underlying asset at expiry, so at that moment the two prices have to match. Before then, the gap can move with demand and financing costs. That convergence is the mechanism a cash and carry trade relies on."
+  }
+ ],
+ "related": [
+  "average-entry-price-crypto-futures-formula",
+  "okx-funding-rate-schedule-formula",
+  "sideways-market-forex-spot-range-trade"
+ ],
+ "alternates": {
+  "en": "/en/what-is-basis-trading-in-crypto"
+ },
+ "blocks": [
+  "faq",
+  "table",
+  "top-brokers"
+ ],
+ "source": "https://backcom.io/en/what-is-basis-trading-in-crypto",
+ "listReadingMinutes": 14,
+ "images": [
+  "/assets/img/posts/media/2026/11/what-is-basis-trading-in-crypto.webp",
+  "/assets/img/posts/media/2026/11/futures-premium-vs-spot-dated-futures-above-index.webp",
+  "/assets/img/posts/media/2026/11/how-does-cash-and-carry-crypto-trading-work.webp",
+  "/assets/img/posts/media/2026/11/main-basis-trade-risks.webp",
+  "/assets/img/posts/uploads/2026/01/exness.webp",
+  "/assets/img/posts/uploads/2025/12/xm.webp",
+  "/assets/img/posts/uploads/2025/05/hfm.webp",
+  "/assets/img/posts/uploads/2026/03/idQAXq_VIl_logos.webp",
+  "/assets/img/posts/uploads/2026/08/ICMarkets.webp",
+  "/assets/img/posts/uploads/2026/04/vtmarkets.webp",
+  "/assets/img/posts/uploads/2026/04/ec-markets.webp",
+  "/assets/img/posts/uploads/2025/12/ultima.webp"
+ ]
+}

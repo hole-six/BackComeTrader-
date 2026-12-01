@@ -1,0 +1,94 @@
+{
+  "area": "brokers",
+  "site": "https://backcom.io",
+  "capturedAt": "2026-12-01",
+  "summary": "Rates, tiers, scores and partner links are server-rendered data (Next.js RSC props + static HTML). No calculator, sort, filter, search or compare interaction makes a network request. The only first-party APIs used by these pages are the star rating (GET on load, POST on vote) and the review form (POST). Neither API sends Access-Control-Allow-Origin, so a rebuild on another origin cannot call them from the browser.",
+  "evidence": {
+    "static": "analyze_web_bundle ev_b934e0f5e0b59bce5cca4ede22b17a122cbd9569db3b440151c305754b191582 (observations.endpoints: call:fetch /api/reviews @42ujrnudpb9f-.js:1:6457, call:fetch /api/post-rating @0lndga4314193.js:1:7361)",
+    "observedHar": "inspect_web_network_capture ev_da3127dfe5c692f7fa074a96bac831d614e8f44a7c77e29abf24ff49a7d1b51f (284 records; api/brokers-session.clean.har)",
+    "comparison": "compare_static_and_observed_endpoints ev_8498ff83dc1dd80e485d26e5c4e6d2219e11fee950a196b2a9e4663c6eb320ad: /api/post-rating matched exactly; /api/reviews not-observed-in-capture (form never submitted)",
+    "scenarios": ["ev_ca1b66f942b034e9b38b653404c6a2ec84e7016cdd1921f9800c0b9bbdd64692", "ev_936ebd736344c6c2e04389f3bcbdd33787e99b5543da8158f8a4b8ac9c43f8c9", "ev_ac8b03066fcd32adb70f88ee91e6240cdc98cb1fb68b599eb1b9b9a0ca14b2a3", "ev_50519fa2c704d2ad0d7963dc10df7784daebf467ed47a22686b8926f4e168a08", "ev_f3df3b080ebd91103dacdb66a779e5ef3ed327da464f8db60deebb32c595e8fa", "ev_133fe24f7868afd837cff236344aea081b6f1b3718cc236cc37fa5d0b5fc8685"],
+    "probe": "api/probe.txt (curl, 2026-12-01)"
+  },
+  "endpoints": [
+    {
+      "id": "post-rating-get",
+      "method": "GET",
+      "url": "/api/post-rating?path={encodeURIComponent(id)}",
+      "usedBy": "BlogRating on every broker/exchange detail page (id = props.id, e.g. \"/vi/broker/exness\"; EN OKX page uses \"/vi/exchange/okx\")",
+      "when": "on mount, once per id per page (promise cached in a Map); fetch option cache:\"no-store\"",
+      "request": { "query": { "path": "string (page id)" }, "body": null },
+      "response": {
+        "200": { "success": true, "data": { "count": "number >= 0", "sum": "number >= 0" } },
+        "400": { "success": false, "message": "badPath", "data": null }
+      },
+      "observedExamples": [
+        { "request": "GET /api/post-rating?path=%2Fvi%2Fbroker%2Fexness", "status": 200, "body": { "success": true, "data": { "count": 4, "sum": 20 } }, "headers": { "content-type": "application/json", "cache-control": "no-store" } },
+        { "request": "GET /api/post-rating?path=%2Fvi%2Fexchange%2Fokx", "status": 200, "body": { "success": true, "data": { "count": 0, "sum": 0 } } },
+        { "request": "GET /api/post-rating", "status": 400, "body": { "success": false, "message": "badPath", "data": null } }
+      ],
+      "clientHandling": "res.ok ? json : null; p(e.data) accepts only finite non-negative count/sum; displayed aggregate = {count: props.count + live.count, sum: props.score*props.count + live.sum}; average = sum/count shown as toFixed(1) + \"/5 · {count} {votes}\"; failure keeps props.initial",
+      "cors": { "allowOrigin": null, "preflightOPTIONS": "204 No Content, allow: GET, HEAD, OPTIONS, POST, no Access-Control-Allow-* headers", "crossOriginBrowserCall": "blocked" },
+      "obligations": ["BRK-69", "BRK-80"]
+    },
+    {
+      "id": "post-rating-post",
+      "method": "POST",
+      "url": "/api/post-rating",
+      "usedBy": "BlogRating star click",
+      "request": { "headers": { "Content-Type": "application/json" }, "body": { "path": "string (page id)", "stars": "integer 1..5", "voter": "string matching ^[A-Za-z0-9_-]{16,64}$ (client generates 32 hex chars from crypto.getRandomValues(16 bytes), stored in localStorage bc_voter)" } },
+      "response": {
+        "2xx": { "success": true, "data": { "count": "number", "sum": "number" } },
+        "400": { "success": false, "message": "badBody", "data": null }
+      },
+      "observedExamples": [ { "request": { "path": "/vi/broker/exness", "stars": 9, "voter": "short" }, "status": 400, "body": { "success": false, "message": "badBody", "data": null }, "note": "invalid on purpose, nothing stored" } ],
+      "clientHandling": "fire-and-forget; on ok, replaces cached aggregate and dispatches window CustomEvent \"bc-rate\" {key:`bc_rate_${id}`, v:stars, live}; stars also saved in localStorage bc_rate_<id> (0 removes key); clearing allowed when a value is set",
+      "cors": { "allowOrigin": null, "crossOriginBrowserCall": "blocked" },
+      "obligations": ["BRK-69", "BRK-80"]
+    },
+    {
+      "id": "reviews-post",
+      "method": "POST",
+      "url": "/api/reviews",
+      "usedBy": "review form .bk2-rvform on broker/exchange detail pages (#reviews)",
+      "request": {
+        "headers": { "Content-Type": "application/json" },
+        "body": {
+          "exchange": "form.dataset.exchange (broker slug)",
+          "authorName": "trimmed text (1-40 chars)",
+          "body": "trimmed text (10-4000 chars, at most 1 link)",
+          "categoryRatings": { "management": "1..5|undefined", "spread": "1..5|undefined", "platform": "1..5|undefined", "withdrawal": "1..5|undefined" },
+          "fillMs": "Date.now() - mount time",
+          "website": "honeypot input value (must stay empty)",
+          "captchaToken": "string, added when the lazy captcha widget returned a token"
+        }
+      },
+      "response": {
+        "201": "accepted, pending moderation -> message ok, form reset, submit stays disabled",
+        "429": "rate limited -> message limit",
+        "422": { "success": false, "message": "string", "errors": { "fillMs": ["too_fast"], "authorName": ["length_1_40"], "body": ["length_10_4000"], "captcha": ["..."] }, "data": null },
+        "400": { "success": false, "message": "badBody", "data": null },
+        "405": "GET not allowed"
+      },
+      "observedExamples": [
+        { "request": {}, "status": 400, "body": { "success": false, "message": "badBody", "data": null } },
+        { "request": { "exchange": "exness", "authorName": "", "body": "x", "categoryRatings": { "management": 5, "spread": 5, "platform": 5, "withdrawal": 5 }, "fillMs": 50, "website": "" }, "status": 422, "body": { "success": false, "message": "Đánh giá chưa hợp lệ.", "errors": { "fillMs": ["too_fast"], "authorName": ["length_1_40"], "body": ["length_10_4000"] }, "data": null } },
+        { "request": "GET /api/reviews?exchange=exness", "status": 405 }
+      ],
+      "clientHandling": "422: errors.captcha -> captcha message; errors.fillMs includes \"too_fast\" -> fast message; else invalid message. Network error -> fail message. Messages verbatim per locale (vi/en/ko) in module 8038.",
+      "cors": { "allowOrigin": null, "preflightOPTIONS": "204 No Content, allow: OPTIONS, POST, no Access-Control-Allow-* headers", "crossOriginBrowserCall": "blocked" },
+      "safety": "never submitted with real content during research",
+      "obligations": ["BRK-68", "BRK-80"]
+    }
+  ],
+  "externalNavigation": [
+    { "id": "partner-shortlinks", "pattern": "https://go.backcom.io/{slug}?utm_source=web-{vi|en}&utm_medium={broker_hero|broker_popup|hub_table}&utm_campaign=broker-{brokerSlug}", "note": "slug can be a link variant, e.g. hfmmarkup, vantage-cao, ultima2pips, tmgm-standard, ecmarkets-no-markup, ultima-no-markup, tmgm-pro", "observedRedirects": [ { "from": "https://go.backcom.io/exness?...", "status": 302, "location": "https://one.toexness.com/a/backcomio" }, { "from": "https://go.backcom.io/okx?...", "status": 301, "location": "https://www.okx.com/join/VIPBACKCOM" } ], "obligations": ["BRK-70"] },
+    { "id": "attribution-rewrite", "pattern": "https://one.toexness.com/a/backcomio/?campaign={code}", "trigger": "sessionStorage bc_ad_src.utm_campaign maps through {\"exness-1111\":\"44806\"}", "obligations": ["BRK-71"] },
+    { "id": "app-link-utm", "pattern": "https://app.backcom.io/?utm_source=..&utm_medium=..&utm_campaign=..&utm_content=..&utm_term=..&utm_id=..", "trigger": "bc_ad_src present and the app link has no utm_* yet (fbclid never forwarded)", "obligations": ["BRK-71"] }
+  ],
+  "thirdPartyObserved": [
+    { "url": "https://backcom.io/cdn-cgi/challenge-platform/h/g/jsd/oneshot/...", "method": "POST", "note": "Cloudflare bot script, not app logic" },
+    { "url": "https://backcom.io/cdn-cgi/trace", "method": "GET", "note": "fetched once after the first interaction; initiator not captured (scenario records have no initiator stacks), most likely the inline GA-lite script" },
+    { "url": "https://www.google-analytics.com/g/collect", "method": "POST (ping)", "note": "analytics, after first interaction" }
+  ]
+}

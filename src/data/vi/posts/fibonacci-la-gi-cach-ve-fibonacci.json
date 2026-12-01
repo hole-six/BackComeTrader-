@@ -1,0 +1,157 @@
+{
+ "slug": "fibonacci-la-gi-cach-ve-fibonacci",
+ "lang": "vi",
+ "url": "/vi/fibonacci-la-gi-cach-ve-fibonacci",
+ "title": "Fibonacci Là Gì? Cách Vẽ Fibonacci Retracement Và Các Mức 38,2% 50% 61,8%",
+ "seoTitle": "Fibonacci Là Gì? Cách Vẽ Retracement Và Mức 61,8 Trong Forex",
+ "description": "Fibonacci là gì? Cách vẽ Fibonacci retracement, đọc mức Fibonacci 61,8, dùng Fibonacci extension chốt lời, ví dụ EUR/USD và giới hạn trong forex.",
+ "excerpt": "Giải thích Fibonacci từ dãy số đến công cụ trên biểu đồ: vẽ retracement đúng hai điểm, đọc…",
+ "category": "phan-tich-ky-thuat",
+ "categoryName": "Phân Tích Kỹ Thuật",
+ "categories": [
+  "phan-tich-ky-thuat",
+  "forex"
+ ],
+ "tags": [
+  "Forex",
+  "Crypto"
+ ],
+ "author": "jack",
+ "reviewer": "",
+ "published": "2026-11-03",
+ "updated": "2026-11-02",
+ "publishedAt": "2026-11-03T00:00:00+00:00",
+ "updatedAt": "2026-11-02T22:21:01+00:00",
+ "readingMinutes": 14,
+ "cover": "/assets/img/posts/media/2026/11/fibonacci-la-gi-thumbnail.webp",
+ "coverAlt": "Fibonacci là gì: xoắn ốc vàng Fibonacci bằng kính xanh chanh phát sáng trên bệ đá đen",
+ "coverCard": "/assets/img/posts/media/2026/11/fibonacci-la-gi-thumbnail-card.webp",
+ "summaryLabel": "Tóm tắt",
+ "summary": "Fibonacci trên biểu đồ là nhóm tỷ lệ rút từ dãy số Fibonacci, như 23,6%, 38,2%, 61,8%, cộng thêm mức 50% và 78,6%, dùng để đánh dấu vùng giá có thể hồi về. Retracement phải vẽ đúng từ đáy swing tới đỉnh swing hoặc ngược lại, và vì chưa có bằng chứng chắc chắn thị trường tuân theo các tỷ lệ này, mọi mức chỉ là vùng tham khảo.",
+ "toc": [
+  {
+   "id": "fibonacci_la_gi_tu_day_so_den_cong_cu_tren_bieu_do",
+   "text": "Fibonacci Là Gì? Từ Dãy Số Đến Công Cụ Trên Biểu Đồ",
+   "level": 2
+  },
+  {
+   "id": "fibonacci_trong_forex_hai_ho_cong_cu_chinh",
+   "text": "Fibonacci Trong Forex: Hai Họ Công Cụ Chính",
+   "level": 2
+  },
+  {
+   "id": "cach_ve_fibonacci_retracement_chon_dung_hai_diem_swing",
+   "text": "Cách Vẽ Fibonacci Retracement: Chọn Đúng Hai Điểm Swing",
+   "level": 2
+  },
+  {
+   "id": "nhung_loi_hay_gap_khi_ve",
+   "text": "Những Lỗi Hay Gặp Khi Vẽ",
+   "level": 3
+  },
+  {
+   "id": "muc_fibonacci_618_va_cac_muc_retracement_doc_nhu_the_nao",
+   "text": "Mức Fibonacci 61,8 Và Các Mức Retracement: Đọc Như Thế Nào",
+   "level": 2
+  },
+  {
+   "id": "vi_du_gia_dinh_tren_eurusd",
+   "text": "Ví Dụ Giả Định Trên EUR/USD",
+   "level": 3
+  },
+  {
+   "id": "fibonacci_extension_dat_muc_tieu_chot_loi_sau_nhip_hoi",
+   "text": "Fibonacci Extension: Đặt Mục Tiêu Chốt Lời Sau Nhịp Hồi",
+   "level": 2
+  },
+  {
+   "id": "ket_hop_fibonacci_voi_stop_loss_va_tinh_lot",
+   "text": "Kết Hợp Fibonacci Với Stop Loss Và Tính Lot",
+   "level": 2
+  },
+  {
+   "id": "diem_yeu_cua_fibonacci_va_cach_ket_hop_voi_cong_cu_khac",
+   "text": "Điểm Yếu Của Fibonacci Và Cách Kết Hợp Với Công Cụ Khác",
+   "level": 2
+  },
+  {
+   "id": "cau_hoi_thuong_gap_ve_fibonacci",
+   "text": "Câu Hỏi Thường Gặp Về Fibonacci",
+   "level": 2
+  },
+  {
+   "id": "fibonacci_co_chinh_xac_khong",
+   "text": "Fibonacci Có Chính Xác Không?",
+   "level": 3
+  },
+  {
+   "id": "muc_fibonacci_nao_quan_trong_nhat",
+   "text": "Mức Fibonacci Nào Quan Trọng Nhất?",
+   "level": 3
+  },
+  {
+   "id": "dung_fibonacci_retracement_tren_khung_thoi_gian_nao",
+   "text": "Dùng Fibonacci Retracement Trên Khung Thời Gian Nào?",
+   "level": 3
+  },
+  {
+   "id": "fibonacci_extension_khac_retracement_o_diem_nao",
+   "text": "Fibonacci Extension Khác Retracement Ở Điểm Nào?",
+   "level": 3
+  },
+  {
+   "id": "ket_luan_fibonacci_la_gi_va_cach_dung_de_co_ke_hoach_lenh_ro_rang",
+   "text": "Kết Luận: Fibonacci Là Gì Và Cách Dùng Để Có Kế Hoạch Lệnh Rõ Ràng",
+   "level": 2
+  }
+ ],
+ "html": "<p>Nhiều trader mở biểu đồ lên là thấy những đường ngang xếp đầy các con số 23,6%, 38,2%, 61,8%, nhưng không rõ chúng đến từ đâu và vẽ từ điểm nào tới điểm nào. <strong>Fibonacci là gì</strong> là câu hỏi nên trả lời trước khi dùng, vì một công cụ vẽ sai hai điểm đầu sẽ cho ra những mức giá trông rất “chuẩn” nhưng không có ý nghĩa gì.</p>\n<p>Trong bài viết này, BackComTrader sẽ đi qua những việc trader cần nắm:</p>\n<ul><li><strong>Fibonacci là gì</strong> và vì sao các tỷ lệ 38,2%, 61,8% xuất hiện trên biểu đồ giá.</li><li><strong>Cách vẽ Fibonacci retracement</strong> đúng hai điểm swing, cho cả xu hướng tăng và giảm.</li><li><strong>Mức Fibonacci 61,8</strong> cùng các mức còn lại: đọc thế nào và kết hợp với gì.</li><li><strong>Fibonacci extension</strong> để đặt mục tiêu chốt lời, kèm ví dụ số giả định.</li></ul>\n<h2 id=\"fibonacci_la_gi_tu_day_so_den_cong_cu_tren_bieu_do\">Fibonacci Là Gì? Từ Dãy Số Đến Công Cụ Trên Biểu Đồ</h2>\n<figure><img src=\"/assets/img/posts/media/2026/11/fibonacci-la-gi-day-so-ty-le-vang.webp\" alt=\"Fibonacci là gì: dãy số 0, 1, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89 và các tỷ lệ 0,618, 0,382, 0,236\" width=\"1920\" height=\"1080\" loading=\"lazy\" decoding=\"async\"><figcaption>Fibonacci Là Gì? Từ Dãy Số Đến Công Cụ Trên Biểu Đồ</figcaption></figure>\n<p><strong>Fibonacci là gì?</strong> Fibonacci là tên gọi của dãy số bắt đầu bằng 0, 1 rồi mỗi số bằng tổng hai số đứng trước: 0, 1, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89, 144. Nhà toán học Leonardo xứ Pisa, tức Fibonacci, đưa dãy số này vào châu Âu qua cuốn <em>Liber Abaci</em> năm 1202, theo <a href=\"https://en.wikipedia.org/wiki/Fibonacci_sequence\">trang tổng hợp về dãy Fibonacci trên Wikipedia</a>.</p>\n<p>Điểm khiến dãy số này được trader chú ý là tỷ lệ giữa các số liền kề. Chia một số cho số đứng ngay sau nó, kết quả dần tiến về khoảng <strong>0,618</strong>, còn gọi là tỷ lệ vàng. Chia một số cho số đứng sau nó hai bậc, kết quả tiến về <strong>0,382</strong>. Ba bậc thì ra <strong>0,236</strong>.</p>\n<p>Trader có thể kiểm tra bằng máy tính:</p>\n<ol><li><strong>34 ÷ 55 = 0,618:</strong> hai số liền kề ở phần giữa dãy.</li><li><strong>21 ÷ 55 = 0,382:</strong> hai số cách nhau hai bậc trong dãy (21, 34, 55).</li><li><strong>13 ÷ 55 = 0,236:</strong> hai số cách nhau ba bậc trong dãy (13, 21, 34, 55).</li></ol>\n<p>Mức <strong>50%</strong> không nằm trong số này, nhưng gần như phần mềm nào cũng đưa vào vì trader đã quen xem điểm giữa của một nhịp. Mức <strong>78,6%</strong> là căn bậc hai của 0,618. Vì vậy, khi nói “mức Fibonacci”, trader thực chất đang dùng một nhóm tỷ lệ gần như cố định, không phải một phép tính riêng cho từng biểu đồ.</p>\n<p>Cần nói rõ một điểm: không có bằng chứng chắc chắn rằng thị trường tài chính tuân theo các tỷ lệ này. Theo <a href=\"https://en.wikipedia.org/wiki/Fibonacci_retracement\">mục Fibonacci retracement trên Wikipedia</a>, một số nghiên cứu học thuật không xác nhận được ý nghĩa thống kê của các mức này. Vì vậy, trader nên xem Fibonacci như một cách chia nhịp giá thành vùng tham khảo, không phải quy luật của thị trường.</p>\n<h2 id=\"fibonacci_trong_forex_hai_ho_cong_cu_chinh\">Fibonacci Trong Forex: Hai Họ Công Cụ Chính</h2>\n<p><strong>Fibonacci trong forex</strong> thường xuất hiện dưới hai dạng trên MetaTrader và các nền tảng tương tự. Trader mới có thể đọc trước bài <a href=\"/vi/forex-la-gi-huong-dan-cho-nguoi-moi\">forex là gì và hướng dẫn cho người mới</a> để nắm thị trường và cặp tiền. Mỗi dạng trả lời một câu hỏi khác nhau, nên trader không nên trộn lẫn.</p>\n<div data-block=\"table\"><table><thead><tr><th>Công cụ</th><th>Trả lời câu hỏi</th><th>Vẽ từ</th><th>Mức thường dùng</th></tr></thead><tbody><tr><td><strong>Fibonacci retracement</strong></td><td>Giá có thể hồi về đâu</td><td>Đáy swing tới đỉnh swing (hoặc ngược lại)</td><td>23,6 / 38,2 / 50 / 61,8 / 78,6</td></tr><tr><td><strong>Fibonacci extension</strong></td><td>Giá có thể đi tới đâu</td><td>Cùng nhịp đó, đo vượt quá điểm cuối</td><td>127,2 / 161,8 / 261,8</td></tr></tbody></table>\n</div>\n<p><strong>Tham khảo các mức thường dùng tại ngày 02/11/2026. Mức hiển thị mặc định có thể khác nhau giữa các nền tảng, và trader có thể tự thêm hoặc bớt mức trong phần cài đặt của công cụ.</strong></p>\n<p>Retracement dùng để tìm vùng vào lệnh theo xu hướng sau một nhịp hồi. Extension dùng để đặt mục tiêu chốt lời. Cả hai đều cần xác định đúng nhịp giá trước, và việc đó bắt đầu bằng cách tìm điểm swing.</p>\n<h2 id=\"cach_ve_fibonacci_retracement_chon_dung_hai_diem_swing\">Cách Vẽ Fibonacci Retracement: Chọn Đúng Hai Điểm Swing</h2>\n<figure><img src=\"/assets/img/posts/media/2026/11/fibonacci-la-gi-cach-ve-hai-diem-swing.webp\" alt=\"Cách vẽ Fibonacci retracement: kéo từ đáy swing 1,0800 lên đỉnh swing 1,1000, ví dụ giả định EUR/USD\" width=\"1920\" height=\"1080\" loading=\"lazy\" decoding=\"async\"><figcaption>Cách Vẽ Fibonacci Retracement: Chọn Đúng Hai Điểm Swing</figcaption></figure>\n<p><strong>Cách vẽ Fibonacci retracement</strong> chỉ có một quy tắc cốt lõi: kéo từ điểm bắt đầu của nhịp chính tới điểm kết thúc của nhịp đó. Sai ở hai điểm này thì mọi mức phía sau đều lệch theo.</p>\n<p><strong>Điểm swing</strong> là đỉnh hoặc đáy mà ở đó giá đổi hướng rõ ràng so với các nến hai bên. Trader xác định xu hướng trước, rồi mới chọn nhịp để vẽ.</p>\n<p>Với <strong>xu hướng tăng</strong>, cách vẽ gồm các bước sau:</p>\n<ol><li><strong>Tìm nhịp tăng gần nhất:</strong> từ một đáy swing lên một đỉnh swing rõ ràng.</li><li><strong>Chọn công cụ:</strong> trên MetaTrader 5 là Insert → Objects → Fibonacci → Fibonacci Retracement.</li><li><strong>Click vào đáy swing:</strong> điểm này tương ứng mức 100%.</li><li><strong>Kéo tới đỉnh swing và nhả:</strong> điểm này tương ứng mức 0%.</li><li><strong>Quan sát vùng hồi:</strong> giá hồi xuống càng sâu thì càng tiến gần mức 100%.</li></ol>\n<p>Với <strong>xu hướng giảm</strong>, thao tác đảo lại. Trader kéo từ đỉnh swing xuống đáy swing, và giá hồi lên chạm các mức phía trên đáy.</p>\n<p>Bài <a href=\"/vi/ho-tro-va-khang-cu-cach-xac-dinh\">hỗ trợ và kháng cự là gì, 5 cách xác định đúng vùng</a> hướng dẫn cách nhận ra điểm swing có ý nghĩa.</p>\n<h3 id=\"nhung_loi_hay_gap_khi_ve\">Những Lỗi Hay Gặp Khi Vẽ</h3>\n<p>Phần lớn mức Fibonacci “không chạy” là do vẽ sai. Các lỗi thường gặp gồm:</p>\n<ul><li><strong>Dùng bóng nến lẫn thân nến không nhất quán:</strong> chọn bóng nến (cao nhất, thấp nhất) hoặc thân nến, rồi dùng đúng một cách cho cả hai điểm.</li><li><strong>Vẽ trên nhịp quá nhỏ:</strong> các nhịp vài nến dễ cho mức giá trùng với nhiễu.</li><li><strong>Đổi điểm vẽ liên tục:</strong> vẽ lại cho tới khi một mức nào đó “khớp” là cách tự thuyết phục mình, không phải phân tích.</li><li><strong>Vẽ ngược chiều:</strong> kéo sai thứ tự đảo cả bộ mức, khiến vùng vào lệnh nằm sai phía.</li></ul>\n<h2 id=\"muc_fibonacci_618_va_cac_muc_retracement_doc_nhu_the_nao\">Mức Fibonacci 61,8 Và Các Mức Retracement: Đọc Như Thế Nào</h2>\n<figure><img src=\"/assets/img/posts/media/2026/11/fibonacci-muc-61-8-cac-muc-retracement.webp\" alt=\"Mức Fibonacci 61,8% và các mức retracement 23,6%, 38,2%, 50%, 78,6% trên thang giá ví dụ giả định EUR/USD\" width=\"1920\" height=\"1080\" loading=\"lazy\" decoding=\"async\"><figcaption>Mức Fibonacci 61,8 Và Các Mức Retracement: Đọc Như Thế Nào</figcaption></figure>\n<p><strong>Mức Fibonacci 61,8</strong> là mức hồi gần bằng tỷ lệ vàng (golden ratio, 0,618) của nhịp trước. Đây là mức mà nhiều trader theo dõi nhất, vì hồi sâu tới đây vẫn có thể được coi là nhịp điều chỉnh bình thường của xu hướng.</p>\n<p>Mỗi mức có cách nhìn riêng, và nên coi chúng là <strong>vùng</strong> thay vì một đường duy nhất:</p>\n<ul><li><strong>23,6%:</strong> nhịp hồi nông. Giá hồi ít thường gặp khi xu hướng đang rất mạnh.</li><li><strong>38,2%:</strong> hồi vừa phải. Nhiều trader coi đây là điểm vào lệnh đầu tiên trong xu hướng khỏe.</li><li><strong>50%:</strong> điểm giữa của nhịp. Không phải tỷ lệ Fibonacci thật nhưng được theo dõi rộng rãi.</li><li><strong>61,8%:</strong> hồi sâu. Nếu giá vượt qua mức này, trader thường bắt đầu nghi ngờ xu hướng.</li><li><strong>78,6%:</strong> hồi rất sâu. Gần như tiến sát điểm bắt đầu nhịp nên khoảng cách tới stop loss ngắn, nhưng cũng cho thấy phe đi ngược xu hướng đang mạnh.</li></ul>\n<p>Giá chạm một mức Fibonacci không có nghĩa là sẽ bật. Điều đáng quan tâm là phản ứng của giá tại đó, ví dụ nến đảo chiều, giá đóng cửa trở lại phía có lợi, hoặc khối lượng thay đổi. Theo <a href=\"https://en.wikipedia.org/wiki/Fibonacci_retracement\">Wikipedia</a>, một số thử nghiệm trên dữ liệu cổ phiếu cho thấy các mức 38%, 50% và 62% không xuất hiện thường xuyên hơn các mức hồi khác. Đây cũng là lý do bài này không đưa ra tuyên bố nào về tỷ lệ thắng của một mức cụ thể.</p>\n<h3 id=\"vi_du_gia_dinh_tren_eurusd\">Ví Dụ Giả Định Trên EUR/USD</h3>\n<p>Giả sử EUR/USD đi từ đáy swing 1,0800 lên đỉnh swing 1,1000, tức nhịp tăng 200 pip. Công thức tính một mức hồi:</p>\n<blockquote><p><strong>Giá mức hồi = Đỉnh swing − (Tỷ lệ × Độ dài nhịp)</strong></p>\n</blockquote>\n<p>Áp dụng công thức cho từng mức, ta được bảng sau:</p>\n<div data-block=\"table\"><table><thead><tr><th>Mức</th><th>Cách tính</th><th>Giá</th></tr></thead><tbody><tr><td><strong>23,6%</strong></td><td>1,1000 − 0,236 × 0,0200</td><td>1,0953</td></tr><tr><td><strong>38,2%</strong></td><td>1,1000 − 0,382 × 0,0200</td><td>1,0924</td></tr><tr><td><strong>50%</strong></td><td>1,1000 − 0,500 × 0,0200</td><td>1,0900</td></tr><tr><td><strong>61,8%</strong></td><td>1,1000 − 0,618 × 0,0200</td><td>1,0876</td></tr><tr><td><strong>78,6%</strong></td><td>1,1000 − 0,786 × 0,0200</td><td>1,0843</td></tr></tbody></table>\n</div>\n<p><strong>Tham khảo ví dụ tính toán tại ngày 02/11/2026. Mọi mức giá và số pip trong bài là số giả định để minh họa, không phải dữ liệu thị trường thực tế.</strong></p>\n<p>Nếu giá hồi về vùng quanh 1,0876 và xuất hiện nến từ chối giảm, trader có thể cân nhắc lệnh mua, nhưng quyết định đó vẫn cần thêm xác nhận khác chứ không chỉ dựa vào một con số.</p>\n<h2 id=\"fibonacci_extension_dat_muc_tieu_chot_loi_sau_nhip_hoi\">Fibonacci Extension: Đặt Mục Tiêu Chốt Lời Sau Nhịp Hồi</h2>\n<figure><img src=\"/assets/img/posts/media/2026/11/fibonacci-extension-muc-tieu-chot-loi-2.webp\" alt=\"Fibonacci extension đặt mục tiêu chốt lời tại 127,2% (1,1054) và 161,8% (1,1124), ví dụ giả định EUR/USD\" width=\"1920\" height=\"1080\" loading=\"lazy\" decoding=\"async\"><figcaption>Fibonacci Extension: Đặt Mục Tiêu Chốt Lời Sau Nhịp Hồi</figcaption></figure>\n<p><strong>Fibonacci extension</strong> là công cụ đo vùng giá có thể tới sau khi nhịp hồi kết thúc và xu hướng tiếp tục. Thay vì chia nhịp từ 0% đến 100%, extension đo vượt qua điểm cuối của nhịp, nên các mức nằm ngoài khoảng đó, như 127,2% và 161,8%.</p>\n<p>Hai mức này cũng có nguồn gốc từ dãy số. Mức <strong>161,8%</strong> chính là tỷ lệ vàng. Mức <strong>127,2%</strong> là căn bậc hai của 1,618. Trader thường dùng chúng làm vùng chốt lời một phần hoặc toàn bộ, tùy kế hoạch.</p>\n<p>Công thức mục tiêu theo extension cho xu hướng tăng:</p>\n<blockquote><p><strong>Giá mục tiêu = Đáy swing + (Tỷ lệ extension × Độ dài nhịp)</strong></p>\n</blockquote>\n<p>Tiếp tục ví dụ trên: nhịp 200 pip, đáy 1,0800. Mục tiêu 127,2% là 1,0800 + 1,272 × 0,0200 = <strong>1,1054</strong>. Mục tiêu 161,8% là 1,0800 + 1,618 × 0,0200 = <strong>1,1124</strong>.</p>\n<p>Nếu dùng chính công cụ retracement đã vẽ (đáy là 100%, đỉnh là 0%), hai mục tiêu này hiện ra như các mức âm −27,2% và −61,8% phía trên đỉnh. Vì vậy trader nên tự tính bằng công thức trên hoặc dùng công cụ extension riêng của nền tảng, thay vì tìm số 127,2% bên dưới đáy.</p>\n<p>Công cụ extension trên một số nền tảng còn đo từ ba điểm thay vì hai, gồm hai điểm của nhịp và điểm kết thúc nhịp hồi. Dù dùng cách nào, trader cần kiểm tra lại xem mục tiêu có nằm gần một vùng kháng cự lớn không, vì khi đó giá có thể dừng sớm hơn.</p>\n<h2 id=\"ket_hop_fibonacci_voi_stop_loss_va_tinh_lot\">Kết Hợp Fibonacci Với Stop Loss Và Tính Lot</h2>\n<p>Một mức Fibonacci không thể tự trả lời câu hỏi “đặt stop loss ở đâu”. Điểm vô hiệu hóa của ý tưởng mới quyết định điều đó. Với lệnh mua tại vùng hồi, ý tưởng sai khi giá phá hẳn đáy swing, nên stop loss thường nằm dưới đáy đó cộng một biên đệm nhỏ.</p>\n<p>Tiếp tục ví dụ giả định ở trên với một kế hoạch lệnh hoàn chỉnh:</p>\n<ol><li><strong>Vào lệnh mua tại 1,0876:</strong> giá hồi về mức 61,8% và có nến từ chối giảm.</li><li><strong>Stop loss tại 1,0795:</strong> dưới đáy swing 1,0800 thêm biên đệm 5 pip. Khoảng cách SL là 81 pip.</li><li><strong>Take profit tại 1,1054:</strong> mức extension 127,2%. Khoảng cách TP là 178 pip.</li><li><strong>Tỷ lệ lợi nhuận trên rủi ro:</strong> 178 ÷ 81 ≈ <strong>2,2</strong>.</li></ol>\n<p>Công thức tính lot theo rủi ro:</p>\n<blockquote><p><strong>Số lot = Số tiền rủi ro ÷ (Khoảng cách SL tính bằng pip × Giá trị 1 pip của 1 lot)</strong></p>\n</blockquote>\n<p>Với tài khoản giả định 2.000 USD, rủi ro 1% là 20 USD, một pip của một lot EUR/USD đáng khoảng 10 USD: lot = 20 ÷ (81 × 10) = 0,0247, làm tròn xuống <strong>0,02 lot</strong>. Mức lỗ tối đa khoảng 16 USD nếu lệnh khớp đúng giá SL.</p>\n<p>Các con số trên chỉ minh họa cách tính, không phải khuyến nghị vốn hay mức rủi ro. Cách đổi pip ra tiền có trong bài <a href=\"/vi/pip-la-gi-cach-tinh-gia-tri-pip\">pip là gì và cách tính giá trị 1 pip</a>, còn nguyên tắc chọn lot nằm ở bài <a href=\"/vi/quan-ly-von-forex-va-cach-tinh-lot\">quản lý vốn forex và cách tính lot</a>. Trader cũng có thể thử các tổ hợp bằng công cụ <a href=\"/vi/tools/position-size-calculator\">tính khối lượng lệnh</a>.</p>\n<h2 id=\"diem_yeu_cua_fibonacci_va_cach_ket_hop_voi_cong_cu_khac\">Điểm Yếu Của Fibonacci Và Cách Kết Hợp Với Công Cụ Khác</h2>\n<p><strong>Fibonacci</strong> có hai điểm yếu lớn mà trader nên thừa nhận ngay từ đầu. Thứ nhất, kết quả phụ thuộc vào việc chọn swing, và hai trader có thể kéo công cụ ở hai điểm khác nhau trên cùng biểu đồ. Thứ hai, có quá nhiều mức nên hầu như lúc nào giá cũng nằm gần một mức nào đó, dễ tạo ảo giác rằng công cụ “đúng”.</p>\n<p>Một số cách giảm điểm yếu này mà nhiều trader áp dụng:</p>\n<ul><li><strong>Chỉ giao dịch khi nhiều yếu tố cùng chỉ một vùng:</strong> ví dụ mức 61,8% trùng với vùng hỗ trợ cũ.</li><li><strong>Chờ nến xác nhận:</strong> thay vì đặt lệnh sẵn tại mức, đợi nến từ chối hoặc đóng cửa trở lại.</li><li><strong>Kết hợp chỉ báo:</strong> <a href=\"/vi/chi-bao-rsi-la-gi-cach-dung\">chỉ báo RSI</a> cho tín hiệu quá mua hoặc quá bán tại vùng hồi.</li><li><strong>Dùng đúng khung thời gian:</strong> nhịp lớn trên H4 hoặc D1 thường đáng tin hơn nhịp nhỏ trên M5, như bài <a href=\"/vi/swing-trading-la-gi-giao-dich-swing\">swing trading là gì</a> phân tích.</li><li><strong>Ghi lại kết quả:</strong> <a href=\"/vi/nhat-ky-giao-dich-trading-journal\">nhật ký giao dịch</a> giúp trader biết mức nào thực sự hiệu quả với phong cách của mình.</li></ul>\n<p>Trader nên thử Fibonacci trên tài khoản demo trước khi dùng vốn thật, đồng thời so sánh spread cùng commission giữa các sàn. BackComTrader là đối tác giới thiệu (IB/affiliate) độc lập của các sàn, khoản hoàn phí trích từ hoa hồng sàn trả cho BackComTrader, chi tiết tại <a href=\"/vi/risk-disclaimer\">tuyên bố rủi ro</a>. Điều kiện và mức hoàn hiện hành nằm trong danh sách <a href=\"/vi/broker\">các sàn đối tác</a>. Hoàn phí không làm lệnh đúng hơn và không bù được lệnh thua.</p>\n<h2 id=\"cau_hoi_thuong_gap_ve_fibonacci\">Câu Hỏi Thường Gặp Về Fibonacci</h2>\n<div data-block=\"faq\"><details open><summary><h3 id=\"fibonacci_co_chinh_xac_khong\">Fibonacci Có Chính Xác Không?</h3>\n</summary><div data-role=\"answer\"><p>Không có công cụ nào chính xác tuyệt đối, và <strong>Fibonacci</strong> cũng vậy. Một số nghiên cứu học thuật không xác nhận được ý nghĩa thống kê của các mức hồi. Trader nên coi mỗi mức là vùng tham khảo, kết hợp với cấu trúc giá và quản lý rủi ro, thay vì kỳ vọng giá bật đúng một con số.</p>\n</div>\n</details>\n<details><summary><h3 id=\"muc_fibonacci_nao_quan_trong_nhat\">Mức Fibonacci Nào Quan Trọng Nhất?</h3>\n</summary><div data-role=\"answer\"><p>Không có mức nào “quan trọng nhất” cho mọi trường hợp. Nhiều trader theo dõi <strong>mức Fibonacci 61,8</strong> và 38,2% nhiều nhất, còn 50% được theo dõi vì thói quen. Trader nên kiểm tra bằng dữ liệu của chính cặp tiền mình giao dịch.</p>\n</div>\n</details>\n<details><summary><h3 id=\"dung_fibonacci_retracement_tren_khung_thoi_gian_nao\">Dùng Fibonacci Retracement Trên Khung Thời Gian Nào?</h3>\n</summary><div data-role=\"answer\"><p>Fibonacci dùng được trên mọi khung thời gian, nhưng nhịp trên khung lớn như H4, D1 thường ít nhiễu hơn. Khi <strong>vẽ Fibonacci retracement</strong> trên khung nhỏ, trader dễ gặp nhiều mức trùng với nhiễu. Cách phổ biến là xác định nhịp trên khung lớn rồi tìm điểm vào ở khung nhỏ hơn.</p>\n</div>\n</details>\n<details><summary><h3 id=\"fibonacci_extension_khac_retracement_o_diem_nao\">Fibonacci Extension Khác Retracement Ở Điểm Nào?</h3>\n</summary><div data-role=\"answer\"><p>Retracement đo mức giá có thể hồi về bên trong nhịp trước, còn <strong>Fibonacci extension</strong> đo vùng giá có thể tới bên ngoài nhịp đó. Trader thường dùng retracement để tìm điểm vào và extension để tìm điểm chốt lời. Cả hai đều dùng chung một nhịp swing nên cần vẽ cẩn thận.</p>\n</div>\n</details>\n</div>\n<h2 id=\"ket_luan_fibonacci_la_gi_va_cach_dung_de_co_ke_hoach_lenh_ro_rang\">Kết Luận: Fibonacci Là Gì Và Cách Dùng Để Có Kế Hoạch Lệnh Rõ Ràng</h2>\n<p>Hiểu <strong>Fibonacci là gì</strong> nghĩa là nắm ba điều: các tỷ lệ 38,2%, 61,8% đến từ phép chia giữa các số trong dãy, <strong>cách vẽ Fibonacci retracement</strong> quyết định toàn bộ độ hữu ích của các mức, và mọi mức chỉ là vùng tham khảo cần xác nhận bằng cấu trúc giá. Trader cần nhìn đồng thời nhịp swing, điểm vô hiệu hóa và tỷ lệ lợi nhuận trên rủi ro thay vì chỉ nhìn vào một con số trên biểu đồ.</p>\n<p>Việc nên làm ngay là chọn một cặp tiền, vẽ Fibonacci trên vài nhịp đã hoàn tất, rồi ghi lại giá phản ứng thế nào tại từng mức. Khi sẵn sàng đi tiếp, trader có thể đọc bài <a href=\"/vi/ho-tro-va-khang-cu-cach-xac-dinh\">hỗ trợ và kháng cự là gì</a> để biết cách kết hợp Fibonacci với vùng giá có sẵn trên biểu đồ.</p>\n<blockquote><p><strong>Disclaimer:</strong> Nội dung được BackComTrader tổng hợp nhằm mục đích cung cấp thông tin và tham khảo, không phải lời khuyên đầu tư hay khuyến nghị giao dịch. Giao dịch forex và CFD có đòn bẩy, rủi ro cao và có thể mất toàn bộ vốn. Các ví dụ số trong bài là giả định, Fibonacci không đảm bảo giá phản ứng tại bất kỳ mức nào, trader cần tự kiểm tra trước khi đặt lệnh.</p>\n</blockquote>\n<aside data-block=\"top-brokers\" aria-label=\"Top sàn Forex uy tín 2026\"><p data-role=\"badge\">★ Đề xuất</p>\n<p data-role=\"title\">Top sàn Forex uy tín 2026</p>\n<ul><li><a href=\"https://go.backcom.io/exness\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/01/exness.webp\" alt=\"Exness\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Exness</strong><span data-role=\"rating\">4.9</span><span data-role=\"label\">100% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://go.backcom.io/xm\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/12/xm.webp\" alt=\"XM\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>XM</strong><span data-role=\"rating\">4.8</span><span data-role=\"label\">90% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://go.backcom.io/hfm\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/05/hfm.webp\" alt=\"HFM\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>HFM</strong><span data-role=\"rating\">4.7</span><span data-role=\"label\">100% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://go.backcom.io/vantage\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/03/idQAXq_VIl_logos.webp\" alt=\"Vantage\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Vantage</strong><span data-role=\"rating\">4.6</span><span data-role=\"label\">100% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://ic.com/?camp=95095\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/08/ICMarkets.webp\" alt=\"IC Markets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>IC Markets</strong><span data-role=\"rating\">4.6</span><span data-role=\"label\">Hoàn phí $4 / lot</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://vtm.pro/la5-com/vi/0kpZyuRX\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/04/vtmarkets.webp\" alt=\"VTMarkets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>VTMarkets</strong><span data-role=\"rating\">4.5</span><span data-role=\"label\">100% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://go.backcom.io/ecmarkets\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/04/ec-markets.webp\" alt=\"ECMarkets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>ECMarkets</strong><span data-role=\"rating\">4.4</span><span data-role=\"label\">100% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://ultgo.com/la-com/ENGLISH/BX0KiiF3\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/12/ultima.webp\" alt=\"Ultima\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Ultima</strong><span data-role=\"rating\">4.4</span><span data-role=\"label\">100% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li></ul>\n</aside>",
+ "faq": [
+  {
+   "q": "Fibonacci Có Chính Xác Không?",
+   "a": "Không có công cụ nào chính xác tuyệt đối, và Fibonacci cũng vậy. Một số nghiên cứu học thuật không xác nhận được ý nghĩa thống kê của các mức hồi. Trader nên coi mỗi mức là vùng tham khảo, kết hợp với cấu trúc giá và quản lý rủi ro, thay vì kỳ vọng giá bật đúng một con số."
+  },
+  {
+   "q": "Mức Fibonacci Nào Quan Trọng Nhất?",
+   "a": "Không có mức nào “quan trọng nhất” cho mọi trường hợp. Nhiều trader theo dõi mức Fibonacci 61,8 và 38,2% nhiều nhất, còn 50% được theo dõi vì thói quen. Trader nên kiểm tra bằng dữ liệu của chính cặp tiền mình giao dịch."
+  },
+  {
+   "q": "Dùng Fibonacci Retracement Trên Khung Thời Gian Nào?",
+   "a": "Fibonacci dùng được trên mọi khung thời gian, nhưng nhịp trên khung lớn như H4, D1 thường ít nhiễu hơn. Khi vẽ Fibonacci retracement trên khung nhỏ, trader dễ gặp nhiều mức trùng với nhiễu. Cách phổ biến là xác định nhịp trên khung lớn rồi tìm điểm vào ở khung nhỏ hơn."
+  },
+  {
+   "q": "Fibonacci Extension Khác Retracement Ở Điểm Nào?",
+   "a": "Retracement đo mức giá có thể hồi về bên trong nhịp trước, còn Fibonacci extension đo vùng giá có thể tới bên ngoài nhịp đó. Trader thường dùng retracement để tìm điểm vào và extension để tìm điểm chốt lời. Cả hai đều dùng chung một nhịp swing nên cần vẽ cẩn thận."
+  }
+ ],
+ "related": [
+  "open-interest-la-gi-cach-doc-futures-crypto",
+  "ichimoku-la-gi-cach-doc-ichimoku",
+  "cach-ve-trendline-duong-xu-huong"
+ ],
+ "alternates": {
+  "vi": "/vi/fibonacci-la-gi-cach-ve-fibonacci",
+  "en": "/en/fibonacci-retracement-forex-how-to-draw-levels"
+ },
+ "blocks": [
+  "faq",
+  "table",
+  "top-brokers"
+ ],
+ "source": "https://backcom.io/vi/fibonacci-la-gi-cach-ve-fibonacci",
+ "listReadingMinutes": 13,
+ "images": [
+  "/assets/img/posts/media/2026/11/fibonacci-la-gi-day-so-ty-le-vang.webp",
+  "/assets/img/posts/media/2026/11/fibonacci-la-gi-cach-ve-hai-diem-swing.webp",
+  "/assets/img/posts/media/2026/11/fibonacci-muc-61-8-cac-muc-retracement.webp",
+  "/assets/img/posts/media/2026/11/fibonacci-extension-muc-tieu-chot-loi-2.webp",
+  "/assets/img/posts/uploads/2026/01/exness.webp",
+  "/assets/img/posts/uploads/2025/12/xm.webp",
+  "/assets/img/posts/uploads/2025/05/hfm.webp",
+  "/assets/img/posts/uploads/2026/03/idQAXq_VIl_logos.webp",
+  "/assets/img/posts/uploads/2026/08/ICMarkets.webp",
+  "/assets/img/posts/uploads/2026/04/vtmarkets.webp",
+  "/assets/img/posts/uploads/2026/04/ec-markets.webp",
+  "/assets/img/posts/uploads/2025/12/ultima.webp"
+ ]
+}

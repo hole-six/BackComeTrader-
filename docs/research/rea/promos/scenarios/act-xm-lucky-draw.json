@@ -1,0 +1,68 @@
+[
+ {
+  "step_id": "tabHave",
+  "timeout_ms": 8000,
+  "action": "click",
+  "locator": {
+   "kind": "css",
+   "selector": "label[for=ldjoin2]"
+  }
+ },
+ {
+  "step_id": "tabFresh",
+  "timeout_ms": 8000,
+  "action": "click",
+  "locator": {
+   "kind": "css",
+   "selector": "label[for=ldjoin1]"
+  }
+ },
+ {
+  "step_id": "copyCode",
+  "timeout_ms": 8000,
+  "action": "click",
+  "locator": {
+   "kind": "css",
+   "selector": ".ld-copy"
+  }
+ },
+ {
+  "step_id": "video",
+  "timeout_ms": 8000,
+  "action": "click",
+  "locator": {
+   "kind": "css",
+   "selector": ".ld-vid >> nth=0"
+  }
+ },
+ {
+  "step_id": "videoOpen",
+  "timeout_ms": 4000,
+  "action": "wait_for",
+  "locator": {
+   "kind": "css",
+   "selector": "#ld-vbox"
+  },
+  "state": "visible"
+ },
+ {
+  "step_id": "esc",
+  "timeout_ms": 4000,
+  "action": "press",
+  "locator": {
+   "kind": "css",
+   "selector": "body"
+  },
+  "key": "Escape"
+ },
+ {
+  "step_id": "videoClosed",
+  "timeout_ms": 4000,
+  "action": "wait_for",
+  "locator": {
+   "kind": "css",
+   "selector": "#ld-vbox"
+  },
+  "state": "hidden"
+ }
+]

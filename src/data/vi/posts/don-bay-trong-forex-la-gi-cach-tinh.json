@@ -1,0 +1,189 @@
+{
+ "slug": "don-bay-trong-forex-la-gi-cach-tinh",
+ "lang": "vi",
+ "url": "/vi/don-bay-trong-forex-la-gi-cach-tinh",
+ "title": "Đòn Bẩy Trong Forex Là Gì? Cách Tính, Nên Dùng Bao Nhiêu Và Đòn Bẩy Tối Đa Từng Sàn",
+ "seoTitle": "Đòn Bẩy Trong Forex Là Gì? Cách Tính Và Nên Dùng Bao Nhiêu",
+ "description": "Đòn bẩy trong forex là gì? Cách tính đòn bẩy hiệu dụng, ví dụ đòn bẩy 1:500 với EURUSD và vàng, nên dùng đòn bẩy bao nhiêu và đòn bẩy tối đa 6 sàn.",
+ "excerpt": "Bài giải thích vì sao cùng khối lượng lệnh thì lãi lỗ như nhau dù tài khoản để…",
+ "category": "kien-thuc",
+ "categoryName": "Kiến Thức Cơ Bản",
+ "categories": [
+  "kien-thuc",
+  "forex"
+ ],
+ "tags": [
+  "Forex"
+ ],
+ "author": "bermouth",
+ "reviewer": "",
+ "published": "2026-10-14",
+ "updated": "2026-10-14",
+ "publishedAt": "2026-10-14T00:00:00+00:00",
+ "updatedAt": "2026-10-14T16:06:46+00:00",
+ "readingMinutes": 13,
+ "cover": "/assets/img/posts/uploads/2026/10/don-bay-trong-forex-la-gi-thumbnail.webp",
+ "coverAlt": "Đòn bẩy trong forex là gì: đòn bẩy 1:500, cách tính ký quỹ, nên dùng đòn bẩy bao nhiêu và đòn bẩy tối đa từng sàn",
+ "coverCard": "/assets/img/posts/uploads/2026/10/don-bay-trong-forex-la-gi-thumbnail-768x432.webp",
+ "summaryLabel": "Tóm tắt",
+ "summary": "Bài giải thích vì sao cùng khối lượng lệnh thì lãi lỗ như nhau dù tài khoản để 1:100 hay 1:2000, và đòn bẩy thực sự thay đổi khối lượng tối đa, khoảng giá còn lại trước stop out ra sao. Bài cũng tổng hợp giới hạn đòn bẩy của cơ quan quản lý và mức 6 sàn forex công bố tại ngày 14/10/2026.",
+ "toc": [
+  {
+   "id": "don_bay_trong_forex_la_gi",
+   "text": "Đòn Bẩy Trong Forex Là Gì?",
+   "level": 2
+  },
+  {
+   "id": "don_bay_trong_forex_co_tac_dung_gi",
+   "text": "Đòn Bẩy Trong Forex Có Tác Dụng Gì?",
+   "level": 3
+  },
+  {
+   "id": "don_bay_cai_dat_va_don_bay_hieu_dung_khac_nhau_the_nao",
+   "text": "Đòn Bẩy Cài Đặt Và Đòn Bẩy Hiệu Dụng Khác Nhau Thế Nào?",
+   "level": 3
+  },
+  {
+   "id": "cach_tinh_don_bay_ky_quy_khoi_luong_toi_da_va_don_bay_hieu_dung",
+   "text": "Cách Tính Đòn Bẩy: Ký Quỹ, Khối Lượng Tối Đa Và Đòn Bẩy Hiệu Dụng",
+   "level": 2
+  },
+  {
+   "id": "don_bay_1500_la_gi_so_sanh_1100_1500_va_12000_tren_cung_tai_khoan",
+   "text": "Đòn Bẩy 1:500 Là Gì? So Sánh 1:100, 1:500 Và 1:2000 Trên Cùng Tài Khoản",
+   "level": 2
+  },
+  {
+   "id": "don_bay_cao_co_lam_lo_nhieu_hon_khong",
+   "text": "Đòn Bẩy Cao Có Làm Lỗ Nhiều Hơn Không?",
+   "level": 2
+  },
+  {
+   "id": "rui_ro_that_nam_o_khoi_luong_qua_lon_so_voi_von",
+   "text": "Rủi Ro Thật Nằm Ở Khối Lượng Quá Lớn So Với Vốn",
+   "level": 3
+  },
+  {
+   "id": "nen_dung_don_bay_bao_nhieu_theo_von_va_kieu_giao_dich",
+   "text": "Nên Dùng Đòn Bẩy Bao Nhiêu Theo Vốn Và Kiểu Giao Dịch",
+   "level": 2
+  },
+  {
+   "id": "don_bay_hieu_dung_theo_quy_tac_1_va_kieu_giao_dich",
+   "text": "Đòn Bẩy Hiệu Dụng Theo Quy Tắc 1% Và Kiểu Giao Dịch",
+   "level": 3
+  },
+  {
+   "id": "moc_tham_chieu_tu_co_quan_quan_ly_301_cho_khach_le",
+   "text": "Mốc Tham Chiếu Từ Cơ Quan Quản Lý: 30:1 Cho Khách Lẻ",
+   "level": 3
+  },
+  {
+   "id": "don_bay_toi_da_cua_exness_xm_hfm_vantage_ic_markets_va_ultima_markets",
+   "text": "Đòn Bẩy Tối Đa Của Exness, XM, HFM, Vantage, IC Markets Và Ultima Markets",
+   "level": 2
+  },
+  {
+   "id": "vi_sao_don_bay_toi_da_moi_noi_mot_khac",
+   "text": "Vì Sao Đòn Bẩy Tối Đa Mỗi Nơi Một Khác",
+   "level": 3
+  },
+  {
+   "id": "don_bay_vo_cuc_la_gi_co_nen_bat",
+   "text": "Đòn Bẩy Vô Cực Là Gì, Có Nên Bật?",
+   "level": 3
+  },
+  {
+   "id": "cau_hoi_thuong_gap_ve_don_bay_trong_forex",
+   "text": "Câu Hỏi Thường Gặp Về Đòn Bẩy Trong Forex",
+   "level": 2
+  },
+  {
+   "id": "don_bay_1100_can_ky_quy_bao_nhieu",
+   "text": "Đòn Bẩy 1:100 Cần Ký Quỹ Bao Nhiêu?",
+   "level": 3
+  },
+  {
+   "id": "von_100_usd_nen_dung_don_bay_bao_nhieu",
+   "text": "Vốn 100 USD Nên Dùng Đòn Bẩy Bao Nhiêu?",
+   "level": 3
+  },
+  {
+   "id": "co_the_doi_don_bay_khi_dang_co_lenh_mo_khong",
+   "text": "Có Thể Đổi Đòn Bẩy Khi Đang Có Lệnh Mở Không?",
+   "level": 3
+  },
+  {
+   "id": "san_forex_nao_co_don_bay_toi_da_cao_nhat",
+   "text": "Sàn Forex Nào Có Đòn Bẩy Tối Đa Cao Nhất?",
+   "level": 3
+  },
+  {
+   "id": "don_bay_co_lam_thay_doi_spread_phi_giao_dich_hay_hoan_phi_khong",
+   "text": "Đòn Bẩy Có Làm Thay Đổi Spread, Phí Giao Dịch Hay Hoàn Phí Không?",
+   "level": 3
+  },
+  {
+   "id": "ket_luan",
+   "text": "Kết Luận",
+   "level": 2
+  }
+ ],
+ "html": "<p>Nhiều trader chọn tài khoản 1:2000 vì nghĩ đòn bẩy cao giúp kiếm lời nhanh hơn. Nhưng cùng lệnh 1 lot EURUSD, giá đi 50 pip vẫn lãi hoặc lỗ 500 USD, dù tài khoản đặt 1:500 hay 1:2000.</p>\n<p>Hiểu <strong>đòn bẩy trong forex là gì</strong> giúp trader phân biệt ký quỹ với rủi ro của lệnh. Trước khi quyết định <strong>nên dùng đòn bẩy bao nhiêu</strong>, cần nắm <strong>cách tính đòn bẩy</strong> hiệu dụng.</p>\n<p>Trong bài viết này, BackComTrader sẽ giải thích <strong>đòn bẩy 1:500</strong>, tính khoảng giá tới stop out và tổng hợp <strong>đòn bẩy tối đa</strong> của sáu sàn forex.</p>\n<h2 id=\"don_bay_trong_forex_la_gi\">Đòn Bẩy Trong Forex Là Gì?</h2>\n<figure><img width=\"1024\" height=\"576\" src=\"/assets/img/posts/uploads/2026/10/don-bay-trong-forex-la-gi-ky-quy-1024x576.webp\" alt=\"Đòn bẩy trong forex là gì: vốn 1.000 USD, ký quỹ bằng giá trị lệnh chia đòn bẩy, lãi lỗ tính trên toàn vị thế; 1:100 tương ứng ký quỹ 1%\" loading=\"lazy\" decoding=\"async\"><figcaption>Đòn Bẩy Trong Forex Là Gì?</figcaption></figure>\n<p><strong>Đòn bẩy trong forex</strong> (leverage) là tỷ lệ giữa giá trị vị thế trader có thể mở và khoản ký quỹ sàn giữ cho vị thế đó. Mức 1:100 nghĩa là 1 USD ký quỹ có thể mở vị thế trị giá 100 USD, tương ứng ký quỹ 1% giá trị lệnh. Lãi hoặc lỗ vẫn được tính trên toàn bộ vị thế.</p>\n<p><strong>Vốn trong tài khoản → Ký quỹ bị giữ (giá trị lệnh ÷ đòn bẩy) → Vị thế đầy đủ trên thị trường → Lãi/lỗ tính trên toàn bộ vị thế</strong></p>\n<h3 id=\"don_bay_trong_forex_co_tac_dung_gi\">Đòn Bẩy Trong Forex Có Tác Dụng Gì?</h3>\n<p>Đòn bẩy tác động trực tiếp tới vốn cần để mở và duy trì lệnh:</p>\n<ul><li><strong>Mở vị thế lớn hơn vốn:</strong> Vantage nêu ví dụ 1.000 USD ở mức 1:500 có thể mở vị thế tới 500.000 USD nếu điều kiện cho phép.</li><li><strong>Giữ ít vốn bị khóa:</strong> Ký quỹ thấp để lại nhiều vốn khả dụng hơn cho biến động giá.</li><li><strong>Hỗ trợ tài khoản nhỏ:</strong> Trader có thể mở 0,01 lot mà ký quỹ không chiếm gần hết vốn.</li><li><strong>Tăng rủi ro nếu lạm dụng:</strong> Nếu tăng lot quá mức, biến động nhỏ cũng có thể dẫn tới stop out.</li></ul>\n<h3 id=\"don_bay_cai_dat_va_don_bay_hieu_dung_khac_nhau_the_nao\">Đòn Bẩy Cài Đặt Và Đòn Bẩy Hiệu Dụng Khác Nhau Thế Nào?</h3>\n<p><strong>Đòn bẩy cài đặt</strong> quyết định ký quỹ và trần khối lượng của tài khoản. <strong>Đòn bẩy hiệu dụng</strong> là giá trị vị thế đang mở chia cho equity. Tài khoản 1.000 USD đặt 1:500 nhưng chỉ mở 0,05 lot EURUSD ở giá 1,1000 đang dùng 5,5 lần.</p>\n<p>Vì vậy, gợi ý dùng 1:5–1:10 thường nói về mức hiệu dụng, còn mức 1:100–1:500 nói về cài đặt.</p>\n<h2 id=\"cach_tinh_don_bay_ky_quy_khoi_luong_toi_da_va_don_bay_hieu_dung\">Cách Tính Đòn Bẩy: Ký Quỹ, Khối Lượng Tối Đa Và Đòn Bẩy Hiệu Dụng</h2>\n<p>Ba đầu vào của <strong>cách tính đòn bẩy</strong> là:</p>\n<ul><li><strong>Kích thước hợp đồng:</strong> Ví dụ dùng 1 lot EURUSD bằng 100.000 EUR và 1 lot vàng (XAUUSD) bằng 100 oz.</li><li><strong>Giá mở lệnh:</strong> Giá quyết định giá trị danh nghĩa sau quy đổi sang USD.</li><li><strong>Mức áp cho mã:</strong> Đòn bẩy của sản phẩm có thể thấp hơn mức tài khoản.</li></ul>\n<p>Các ví dụ giả định vốn 1.000 USD, EURUSD ở 1,1000, vàng ở 4.150 USD/oz và stop out 50%. Số làm tròn, bỏ qua spread, phí và swap.</p>\n<p>Với EURUSD trên tài khoản USD hoặc vàng định giá bằng USD:</p>\n<blockquote><p data-align=\"center\"><strong>Ký quỹ = Số lot × Kích thước hợp đồng × Giá ÷ Đòn bẩy</strong></p>\n</blockquote>\n<p>Lệnh 0,1 lot EURUSD trị giá 11.000 USD cần 110 USD ký quỹ ở 1:100, 22 USD ở 1:500 và 5,50 USD ở 1:2000. Tham khảo <a href=\"https://www.metatrader5.com/en/terminal/help/trading_advanced/margin_forex\" target=\"_blank\" rel=\"noopener noreferrer\">cách MetaTrader 5 tính ký quỹ forex</a>.</p>\n<p>USDJPY và EURGBP cần bước quy đổi được giải thích trong bài <a href=\"/vi/cach-tinh-margin-margin-la-gi\">cách tính margin</a>. Đảo công thức trên, lot tối đa bằng ký quỹ khả dụng nhân đòn bẩy rồi chia cho kích thước hợp đồng nhân giá.</p>\n<p>Để đo vị thế đã mở so với vốn:</p>\n<blockquote><p data-align=\"center\"><strong>Đòn bẩy hiệu dụng = Tổng giá trị vị thế đang mở ÷ Vốn (equity)</strong></p>\n</blockquote>\n<figure><div data-block=\"table\"><table><thead><tr><th data-align=\"center\">Khối lượng</th><th data-align=\"center\">EURUSD (1,1000)</th><th data-align=\"center\">XAUUSD (4.150)</th></tr></thead><tbody><tr><td data-align=\"center\">0,01 lot</td><td data-align=\"center\">1,1 lần</td><td data-align=\"center\">4,15 lần</td></tr><tr><td data-align=\"center\">0,05 lot</td><td data-align=\"center\">5,5 lần</td><td data-align=\"center\">20,75 lần</td></tr><tr><td data-align=\"center\">0,1 lot</td><td data-align=\"center\">11 lần</td><td data-align=\"center\">41,5 lần</td></tr><tr><td data-align=\"center\">0,5 lot</td><td data-align=\"center\">55 lần</td><td data-align=\"center\">207,5 lần</td></tr><tr><td data-align=\"center\">1 lot</td><td data-align=\"center\">110 lần</td><td data-align=\"center\">415 lần</td></tr></tbody></table>\n</div>\n</figure>\n<p><strong>Lưu ý:</strong> IC Markets nêu ký quỹ có thể dùng mức thấp hơn giữa đòn bẩy tài khoản và mức của mã. Một số sản phẩm tại Vantage có mức cố định riêng, nên MT5 có thể hiển thị ký quỹ cao hơn phép tính tay.</p>\n<h2 id=\"don_bay_1500_la_gi_so_sanh_1100_1500_va_12000_tren_cung_tai_khoan\">Đòn Bẩy 1:500 Là Gì? So Sánh 1:100, 1:500 Và 1:2000 Trên Cùng Tài Khoản</h2>\n<figure><img width=\"1024\" height=\"576\" src=\"/assets/img/posts/uploads/2026/10/don-bay-1-500-so-sanh-1-100-1-2000-1024x576.webp\" alt=\"Đòn bẩy 1:500 cần ký quỹ 0,2%, vốn 1.000 USD mở tối đa 4,54 lot EURUSD và chạm stop out sau khoảng 11 pip; so với 1:100 và 1:2000\" loading=\"lazy\" decoding=\"async\"><figcaption>Đòn Bẩy 1:500 Là Gì? So Sánh 1:100, 1:500 Và 1:2000 Trên Cùng Tài Khoản</figcaption></figure>\n<p><strong>Đòn bẩy 1:500</strong> nghĩa là mỗi 1 USD ký quỹ có thể mở vị thế 500 USD, tương ứng ký quỹ 0,2%.</p>\n<p>Áp cách tính đòn bẩy cho cùng tài khoản 1.000 USD:</p>\n<figure><div data-block=\"table\"><table><thead><tr><th data-align=\"center\">Đòn bẩy</th><th data-align=\"center\">Ký quỹ</th><th data-align=\"center\">Lot EURUSD tối đa</th><th data-align=\"center\">Lot XAUUSD tối đa</th><th data-align=\"center\">Giá đi ngược tới stop out khi mở hết lot</th></tr></thead><tbody><tr><td data-align=\"center\">1:100</td><td data-align=\"center\">1%</td><td data-align=\"center\">0,90</td><td data-align=\"center\">0,24</td><td data-align=\"center\">Khoảng 0,5%: 55 pip EURUSD hoặc 20,75 USD vàng</td></tr><tr><td data-align=\"center\">1:500</td><td data-align=\"center\">0,2%</td><td data-align=\"center\">4,54</td><td data-align=\"center\">1,20</td><td data-align=\"center\">Khoảng 0,1%: 11 pip hoặc 4,15 USD</td></tr><tr><td data-align=\"center\">1:2000</td><td data-align=\"center\">0,05%</td><td data-align=\"center\">18,18</td><td data-align=\"center\">4,81</td><td data-align=\"center\">Khoảng 0,025%: 2,75 pip hoặc 1,04 USD</td></tr></tbody></table>\n</div>\n</figure>\n<p>Lot làm tròn xuống bước 0,01. Cột cuối xấp xỉ (1 − 50%) ÷ đòn bẩy khi gần toàn bộ vốn bị giữ làm ký quỹ.</p>\n<p>Ba điểm cần đọc cùng bảng:</p>\n<ul><li>Ở 1:100, vốn 1.000 USD không đủ mở 1 lot EURUSD vì cần 1.100 USD ký quỹ.</li><li>Mức 1:2000 cho phép mở 18,18 lot EURUSD, gần 20 lần trần ở 1:100.</li><li>Nếu mở sát trần 1:2000, giá chỉ cần đi ngược khoảng 2,75 pip EURUSD để chạm stop out giả định.</li></ul>\n<h2 id=\"don_bay_cao_co_lam_lo_nhieu_hon_khong\">Đòn Bẩy Cao Có Làm Lỗ Nhiều Hơn Không?</h2>\n<figure><img width=\"1024\" height=\"576\" src=\"/assets/img/posts/uploads/2026/10/don-bay-cao-co-lam-lo-nhieu-hon-khong-1024x576.webp\" alt=\"Cùng 1 lot EURUSD đi 50 pip, lãi lỗ đều 500 USD ở đòn bẩy 1:500 và 1:2000: khối lượng mới quyết định lãi lỗ\" loading=\"lazy\" decoding=\"async\"><figcaption>Đòn Bẩy Cao Có Làm Lỗ Nhiều Hơn Không?</figcaption></figure>\n<p><strong>Không, nếu khối lượng giữ nguyên.</strong> Với EURUSD, 1 lot trị giá khoảng 10 USD mỗi pip. Nếu quy ước 1 pip vàng bằng 0,1 USD, 1 lot vàng cũng trị giá 10 USD mỗi pip. Xem thêm <a href=\"/vi/cong-thuc-tinh-loi-nhuan-forex-moi-nhat\">công thức tính lợi nhuận forex theo pip</a>.</p>\n<p>Lệnh 1 lot EURUSD đi ngược 50 pip lỗ 500 USD, bằng 45,5% ký quỹ ở 1:100, 227,3% ở đòn bẩy 1:500 và 909,1% ở 1:2000. Với một lệnh mua và ký quỹ giữ nguyên theo giá mở, khoảng giá tới stop out 50% được ước lượng như sau:</p>\n<blockquote><p data-align=\"center\"><strong>Khoảng cách giá tới stop out = (Vốn − 50% × Ký quỹ) ÷ (Số lot × Kích thước hợp đồng)</strong></p>\n</blockquote>\n<figure><div data-block=\"table\"><table><thead><tr><th data-align=\"left\">Lệnh</th><th data-align=\"center\">Lãi/lỗ khi giá đi 50 pip EURUSD hoặc 10 USD vàng</th><th data-align=\"left\">Tới stop out ở 1:100</th><th data-align=\"center\">Ở 1:500</th><th data-align=\"center\">Ở 1:2000</th></tr></thead><tbody><tr><td data-align=\"left\">EURUSD 0,1 lot</td><td data-align=\"center\">50 USD</td><td data-align=\"left\">945 pip</td><td data-align=\"center\">989 pip</td><td data-align=\"center\">997,25 pip</td></tr><tr><td data-align=\"left\">EURUSD 1 lot</td><td data-align=\"center\">500 USD</td><td data-align=\"left\">Không mở được</td><td data-align=\"center\">89 pip</td><td data-align=\"center\">97,25 pip</td></tr><tr><td data-align=\"left\">XAUUSD 0,1 lot</td><td data-align=\"center\">100 USD</td><td data-align=\"left\">79,25 USD</td><td data-align=\"center\">95,85 USD</td><td data-align=\"center\">98,96 USD</td></tr><tr><td data-align=\"left\">XAUUSD 1 lot</td><td data-align=\"center\">1.000 USD</td><td data-align=\"left\">Không mở được</td><td data-align=\"center\">5,85 USD</td><td data-align=\"center\">8,96 USD</td></tr></tbody></table>\n</div>\n</figure>\n<blockquote><p>Cùng khối lượng, đòn bẩy không làm mỗi pip lãi hoặc lỗ nhiều hơn. Mức cài đặt cao cho phép mở lot lớn hơn, còn lot đã mở quyết định sức chịu đựng của tài khoản.</p>\n</blockquote>\n<h3 id=\"rui_ro_that_nam_o_khoi_luong_qua_lon_so_voi_von\">Rủi Ro Thật Nằm Ở Khối Lượng Quá Lớn So Với Vốn</h3>\n<p>Số liệu về CFD bán lẻ cho thấy rủi ro của việc mở khối lượng quá lớn:</p>\n<ul><li><strong>ESMA, 27/03/2018:</strong> 74–89% tài khoản thường thua lỗ, bình quân 1.600–29.000 EUR mỗi khách trong phân tích của các cơ quan quốc gia.</li><li><strong>CySEC, năm 2019:</strong> Khảo sát 18 nhà cung cấp lớn giai đoạn 01/01–31/08/2017 ghi nhận 76% tài khoản thua lỗ.</li><li><strong>ASIC, 12/10/2026:</strong> Năm tài chính 2023–24 có 68% khách CFD bán lẻ lỗ ròng, tổng lỗ vượt 458 triệu AUD.</li><li><strong>ASIC, 06/04/2022:</strong> Sau sáu tháng áp giới hạn, lỗ ròng gộp giảm 91% và số lần đóng lệnh vì thiếu ký quỹ giảm 87%.</li></ul>\n<p>Tham khảo <a href=\"https://www.esma.europa.eu/press-news/esma-news/esma-agrees-prohibit-binary-options-and-restrict-cfds-protect-retail-investors\" target=\"_blank\" rel=\"noopener noreferrer\">thông cáo của ESMA về giới hạn CFD cho nhà đầu tư cá nhân</a>.</p>\n<h2 id=\"nen_dung_don_bay_bao_nhieu_theo_von_va_kieu_giao_dich\">Nên Dùng Đòn Bẩy Bao Nhiêu Theo Vốn Và Kiểu Giao Dịch</h2>\n<figure><img width=\"1024\" height=\"576\" src=\"/assets/img/posts/uploads/2026/10/nen-dung-don-bay-bao-nhieu-hieu-dung-1024x576.webp\" alt=\"Nên dùng đòn bẩy bao nhiêu: đòn bẩy hiệu dụng 2,2–8,3 lần theo quy tắc 1% với vốn 1.000 USD, gợi ý dưới 10 lần, trần khách lẻ EU và Úc 30:1\" loading=\"lazy\" decoding=\"async\"><figcaption>Nên Dùng Đòn Bẩy Bao Nhiêu Theo Vốn Và Kiểu Giao Dịch</figcaption></figure>\n<p>Câu trả lời cho <strong>nên dùng đòn bẩy bao nhiêu</strong> gồm hai lớp:</p>\n<ol><li><strong>Mức cài đặt:</strong> Chọn sao cho ký quỹ của lot thường giao dịch không chiếm phần lớn vốn. Với 0,1 lot vàng trên vốn 1.000 USD, mức 1:100 giữ 415 USD, còn đòn bẩy 1:500 giữ 83 USD.</li><li><strong>Mức hiệu dụng:</strong> Tính từ giá trị vị thế đã mở chia cho equity.</li></ol>\n<h3 id=\"don_bay_hieu_dung_theo_quy_tac_1_va_kieu_giao_dich\">Đòn Bẩy Hiệu Dụng Theo Quy Tắc 1% Và Kiểu Giao Dịch</h3>\n<p>Theo <a href=\"/vi/quan-ly-von-forex-va-cach-tinh-lot\">quy tắc rủi ro 1% mỗi lệnh</a>, tài khoản 1.000 USD chỉ chấp nhận mất 10 USD khi chạm stop loss:</p>\n<ul><li><strong>EURUSD cắt lỗ 20 pip:</strong> 0,05 lot rủi ro 10 USD, mức hiệu dụng 5,5 lần. Ký quỹ là 55 USD, 11 USD hoặc 2,75 USD ở 1:100, 1:500 hoặc 1:2000.</li><li><strong>EURUSD cắt lỗ 50 pip:</strong> 0,02 lot vẫn rủi ro 10 USD, mức hiệu dụng 2,2 lần.</li><li><strong>Vàng cắt lỗ 5 USD/oz:</strong> 0,02 lot rủi ro 10 USD, mức hiệu dụng 8,3 lần. Ký quỹ ở ba mức trên là 83 USD, 16,60 USD và 4,15 USD.</li><li><strong>Vàng cắt lỗ 15 USD/oz:</strong> Phép tính cho 0,0067 lot, dưới bước tối thiểu 0,01 lot của ví dụ. Mở 0,01 lot làm rủi ro tăng thành 15 USD, tức 1,5% vốn.</li></ul>\n<p>Scalping dùng stop loss ngắn nên có thể mở lot lớn hơn. Swing cần lot nhỏ hơn và chịu biến động qua đêm.</p>\n<h3 id=\"moc_tham_chieu_tu_co_quan_quan_ly_301_cho_khach_le\">Mốc Tham Chiếu Từ Cơ Quan Quản Lý: 30:1 Cho Khách Lẻ</h3>\n<p>Giới hạn khách bán lẻ theo khu vực:</p>\n<ul><li><strong>EU:</strong> Các nước áp biện pháp tương đương khuôn khổ ESMA: 30:1 cho cặp tiền chính, 20:1 cho vàng hoặc cặp phụ. CySEC áp các mức tương ứng.</li><li><strong>Úc:</strong> ASIC áp 30:1 cho cặp tiền chính và 20:1 cho vàng từ 29/03/2021, đã gia hạn tới 23/05/2027. Xem <a href=\"https://www.asic.gov.au/about-asic/news-centre/find-a-media-release/2020-releases/20-254mr-asic-product-intervention-order-strengthens-cfd-protections\" target=\"_blank\" rel=\"noopener noreferrer\">lệnh can thiệp sản phẩm CFD của ASIC</a>.</li><li><strong>Mỹ:</strong> <a href=\"https://www.nfa.futures.org/rulebooksql/rules.aspx?Section=7&amp;RuleID=SECTION+12\" target=\"_blank\" rel=\"noopener noreferrer\">Quy định ký quỹ forex của NFA</a> yêu cầu tối thiểu 2% với đồng tiền chính, tương đương 50:1, và 5% với nhóm còn lại, tương đương 20:1.</li></ul>\n<p>BackComTrader không đưa ra mức cài đặt “chuẩn” cho mọi trader. Gợi ý quản lý rủi ro là <strong>giữ đòn bẩy hiệu dụng dưới 10 lần</strong>, không coi đây là quy định của cơ quan nào. Ở mức 10 lần, giá đi ngược 1% làm equity giảm khoảng 10% trước chi phí.</p>\n<h2 id=\"don_bay_toi_da_cua_exness_xm_hfm_vantage_ic_markets_va_ultima_markets\">Đòn Bẩy Tối Đa Của Exness, XM, HFM, Vantage, IC Markets Và Ultima Markets</h2>\n<p><strong>Đòn bẩy tối đa</strong> là mức cao nhất sàn công bố cho tài khoản đủ điều kiện, không áp cho mọi lệnh.</p>\n<figure><div data-block=\"table\"><table><thead><tr><th data-align=\"left\">Sàn</th><th data-align=\"left\">Mức tối đa công bố</th><th data-align=\"left\">Pháp nhân / khu vực</th><th data-align=\"left\">Điều kiện chính</th></tr></thead><tbody><tr><td data-align=\"left\"><a href=\"/vi/broker/exness\">Exness</a></td><td data-align=\"left\">Không giới hạn có điều kiện; thường tới 1:2000</td><td data-align=\"left\">Exness (SC) Ltd – Seychelles; Exness (VG) Ltd – BVI</td><td data-align=\"left\">Theo equity và lịch sử giao dịch</td></tr><tr><td data-align=\"left\"><a href=\"/vi/broker/xm\">XM</a></td><td data-align=\"left\">1:1000</td><td data-align=\"left\">XM Global Limited – Belize; pháp nhân EU: 1:30</td><td data-align=\"left\">Theo equity, sản phẩm</td></tr><tr><td data-align=\"left\"><a href=\"/vi/broker/hfm\">HFM</a></td><td data-align=\"left\">1:2000; InfinityX không giới hạn trong hạn mức lot</td><td data-align=\"left\">HF Markets (SV) Ltd – St Vincent &amp; Grenadines</td><td data-align=\"left\">Theo hạn mức lot, equity</td></tr><tr><td data-align=\"left\"><a href=\"/vi/broker/vantage\">Vantage</a></td><td data-align=\"left\">Premium Unlimited không giới hạn có điều kiện</td><td data-align=\"left\">Vantage Global Limited – Vanuatu; Úc: trần bán lẻ</td><td data-align=\"left\">Theo equity và giờ tin</td></tr><tr><td data-align=\"left\"><a href=\"/vi/broker/icmarkets\">IC Markets</a></td><td data-align=\"left\">Trang giới thiệu ghi tới 1:5000 cho forex</td><td data-align=\"left\">Raw Trading Ltd – Seychelles; Úc có trần riêng</td><td data-align=\"left\">Theo tài khoản, khối lượng</td></tr><tr><td data-align=\"left\"><a href=\"/vi/broker/ultima\">Ultima Markets</a></td><td data-align=\"left\">1:2000</td><td data-align=\"left\">Ultima Markets Ltd – Mauritius</td><td data-align=\"left\">Hạ quanh tin USD</td></tr></tbody></table>\n</div>\n</figure>\n<p><strong>Tổng hợp từ thông tin các sàn công bố ngày 14/10/2026; mức áp dụng có thể khác theo pháp nhân, loại tài khoản, công cụ và giờ tin. Trader cần kiểm lại trong khu vực cá nhân trước khi giao dịch. Thứ tự trong bảng không phải xếp hạng.</strong></p>\n<p>BackComTrader là đối tác giới thiệu (IB/affiliate) độc lập của các sàn trong bảng, và phần hoàn phí cho trader được trích từ hoa hồng sàn trả cho đối tác, như nêu tại <a href=\"/vi/risk-disclaimer\">điều khoản và cảnh báo rủi ro</a>.</p>\n<h3 id=\"vi_sao_don_bay_toi_da_moi_noi_mot_khac\">Vì Sao Đòn Bẩy Tối Đa Mỗi Nơi Một Khác</h3>\n<p><strong>Pháp nhân</strong> quyết định trần áp dụng. Tài liệu IC Markets ghi vàng 1:20 tại Úc và 1:500 tại Seychelles.</p>\n<p>Ví dụ giả định, vốn 300 USD mở 1 lot EURUSD ở 1:500 cần 220 USD ký quỹ, tương ứng tỷ lệ equity/ký quỹ khoảng 136%. Nếu mức áp hạ về 1:200, ký quỹ tăng thành 550 USD và tỷ lệ còn 54,5%, sát stop out 50%.</p>\n<h3 id=\"don_bay_vo_cuc_la_gi_co_nen_bat\">Đòn Bẩy Vô Cực Là Gì, Có Nên Bật?</h3>\n<p><strong>Đòn bẩy vô cực</strong> là chế độ yêu cầu ký quỹ bằng hoặc gần bằng 0 cho sản phẩm đủ điều kiện. Ba sàn có chế độ này gồm:</p>\n<ul><li><strong>Exness:</strong> Điều kiện equity và lịch sử giao dịch nằm trong bài <a href=\"/vi/cac-loai-tai-khoan-exness-so-sanh-chi-tiet\">các loại tài khoản Exness</a>.</li><li><strong>HFM:</strong> Theo điều khoản HFM công bố, InfinityX không giới hạn đòn bẩy trong hạn mức lot đầu tiên, như bài <a href=\"/vi/cac-loai-tai-khoan-hfm-so-sanh-chi-tiet\">tài khoản InfinityX của HFM</a> giải thích.</li><li><strong>Vantage:</strong> Premium Unlimited dùng mức động theo equity và giờ tin; xem <a href=\"/vi/cac-loai-tai-khoan-vantage\">tài khoản Premium Unlimited của Vantage</a>.</li></ul>\n<p>Theo thông tin sàn công bố, một số tài khoản loại này có stop out 0%, khiến lệnh chỉ đóng khi equity gần cạn.</p>\n<h2 id=\"cau_hoi_thuong_gap_ve_don_bay_trong_forex\">Câu Hỏi Thường Gặp Về Đòn Bẩy Trong Forex</h2>\n<div data-block=\"faq\"><details open><summary><h3 id=\"don_bay_1100_can_ky_quy_bao_nhieu\">Đòn Bẩy 1:100 Cần Ký Quỹ Bao Nhiêu?</h3>\n</summary><div data-role=\"answer\"><p>Mức 1:100 cần ký quỹ bằng 1% giá trị vị thế. Theo giá giả định của bài, 0,1 lot EURUSD cần 110 USD, 1 lot cần 1.100 USD, còn 0,01 lot vàng cần 41,50 USD. Trader nên chừa vốn khả dụng để chịu biến động thay vì chỉ tính vừa đủ tiền mở lệnh.</p>\n</div>\n</details>\n<details><summary><h3 id=\"von_100_usd_nen_dung_don_bay_bao_nhieu\">Vốn 100 USD Nên Dùng Đòn Bẩy Bao Nhiêu?</h3>\n</summary><div data-role=\"answer\"><p>Với 100 USD, <strong>lot và điểm cắt lỗ</strong> cần tính trước mức cài đặt. Lệnh 0,01 lot vàng cần 41,50 USD ký quỹ ở 1:100 hoặc 8,30 USD ở đòn bẩy 1:500, nhưng vị thế trị giá 4.150 USD. Giá vàng đi ngược 5 USD/oz sẽ làm mất 5% vốn. Trader cần giảm lot.</p>\n</div>\n</details>\n<details><summary><h3 id=\"co_the_doi_don_bay_khi_dang_co_lenh_mo_khong\">Có Thể Đổi Đòn Bẩy Khi Đang Có Lệnh Mở Không?</h3>\n</summary><div data-role=\"answer\"><p><strong>Tùy sàn và loại tài khoản.</strong> Mức cài đặt thường đổi trong khu vực cá nhân của sàn, không trên MT4/MT5. Chính sách IC Markets nêu thay đổi mức khi đang giữ lệnh có thể tăng ký quỹ và dẫn tới stop out. Trader nên tính lại ký quỹ trước khi đổi, nhất là khi equity gần ngưỡng đóng lệnh.</p>\n</div>\n</details>\n<details><summary><h3 id=\"san_forex_nao_co_don_bay_toi_da_cao_nhat\">Sàn Forex Nào Có Đòn Bẩy Tối Đa Cao Nhất?</h3>\n</summary><div data-role=\"answer\"><p><strong>Không có đáp án cố định.</strong> Ngày 14/10/2026, Exness, HFM và Vantage công bố chế độ không giới hạn kèm điều kiện. IC Markets có trang giới thiệu ghi tới 1:5000 nhưng tài liệu sản phẩm ghi mức thấp hơn cho phạm vi khác. Trader cần đối chiếu pháp nhân, tài khoản và mã giao dịch.</p>\n</div>\n</details>\n<details><summary><h3 id=\"don_bay_co_lam_thay_doi_spread_phi_giao_dich_hay_hoan_phi_khong\">Đòn Bẩy Có Làm Thay Đổi Spread, Phí Giao Dịch Hay Hoàn Phí Không?</h3>\n</summary><div data-role=\"answer\"><p><strong>Không trực tiếp.</strong> Spread và commission thường tính theo lot; swap phụ thuộc sản phẩm, khối lượng và thời gian giữ lệnh. Hoàn phí forex cần đối chiếu điều kiện từng tài khoản và số lot hợp lệ, thay vì suy từ mức cài đặt. Nên so sánh chi phí trên cùng khối lượng.</p>\n</div>\n</details>\n</div>\n<h2 id=\"ket_luan\">Kết Luận</h2>\n<p>Hiểu đòn bẩy trong forex là gì giúp trader tách mức cài đặt, mức hiệu dụng và rủi ro mỗi lệnh.</p>\n<p>Khi cân nhắc nên dùng đòn bẩy bao nhiêu, trader nên tính lot từ điểm cắt lỗ và số tiền chấp nhận mất, rồi kiểm bằng cách tính đòn bẩy hiệu dụng. <a href=\"/vi/tools/position-size-calculator\">Công cụ tính khối lượng vào lệnh</a> giúp quy mức rủi ro thành lot trước mỗi lệnh.</p>\n<blockquote><p><strong>Disclaimer:</strong> Nội dung được BackComTrader tổng hợp để tham khảo, không phải lời khuyên đầu tư. Forex và CFD có đòn bẩy có thể khiến trader mất toàn bộ vốn. Ví dụ dùng giá giả định; mức thực tế thay đổi theo pháp nhân, tài khoản, sản phẩm và thời điểm.</p>\n</blockquote>\n<aside data-block=\"top-brokers\" aria-label=\"Top sàn Forex uy tín 2026\"><p data-role=\"badge\">★ Đề xuất</p>\n<p data-role=\"title\">Top sàn Forex uy tín 2026</p>\n<ul><li><a href=\"https://go.backcom.io/exness\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/01/exness.webp\" alt=\"Exness\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Exness</strong><span data-role=\"rating\">4.9</span><span data-role=\"label\">100% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://go.backcom.io/xm\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/12/xm.webp\" alt=\"XM\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>XM</strong><span data-role=\"rating\">4.8</span><span data-role=\"label\">90% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://go.backcom.io/hfm\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/05/hfm.webp\" alt=\"HFM\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>HFM</strong><span data-role=\"rating\">4.7</span><span data-role=\"label\">100% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://go.backcom.io/vantage\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/03/idQAXq_VIl_logos.webp\" alt=\"Vantage\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Vantage</strong><span data-role=\"rating\">4.6</span><span data-role=\"label\">100% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://ic.com/?camp=95095\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/08/ICMarkets.webp\" alt=\"IC Markets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>IC Markets</strong><span data-role=\"rating\">4.6</span><span data-role=\"label\">Hoàn phí $4 / lot</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://vtm.pro/la5-com/vi/0kpZyuRX\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/04/vtmarkets.webp\" alt=\"VTMarkets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>VTMarkets</strong><span data-role=\"rating\">4.5</span><span data-role=\"label\">100% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://go.backcom.io/ecmarkets\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/04/ec-markets.webp\" alt=\"ECMarkets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>ECMarkets</strong><span data-role=\"rating\">4.4</span><span data-role=\"label\">100% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://ultgo.com/la-com/ENGLISH/BX0KiiF3\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/12/ultima.webp\" alt=\"Ultima\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Ultima</strong><span data-role=\"rating\">4.4</span><span data-role=\"label\">100% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li></ul>\n</aside>",
+ "faq": [
+  {
+   "q": "Đòn Bẩy 1:100 Cần Ký Quỹ Bao Nhiêu?",
+   "a": "Mức 1:100 cần ký quỹ bằng 1% giá trị vị thế. Theo giá giả định của bài, 0,1 lot EURUSD cần 110 USD, 1 lot cần 1.100 USD, còn 0,01 lot vàng cần 41,50 USD. Trader nên chừa vốn khả dụng để chịu biến động thay vì chỉ tính vừa đủ tiền mở lệnh."
+  },
+  {
+   "q": "Vốn 100 USD Nên Dùng Đòn Bẩy Bao Nhiêu?",
+   "a": "Với 100 USD, lot và điểm cắt lỗ cần tính trước mức cài đặt. Lệnh 0,01 lot vàng cần 41,50 USD ký quỹ ở 1:100 hoặc 8,30 USD ở đòn bẩy 1:500, nhưng vị thế trị giá 4.150 USD. Giá vàng đi ngược 5 USD/oz sẽ làm mất 5% vốn. Trader cần giảm lot."
+  },
+  {
+   "q": "Có Thể Đổi Đòn Bẩy Khi Đang Có Lệnh Mở Không?",
+   "a": "Tùy sàn và loại tài khoản. Mức cài đặt thường đổi trong khu vực cá nhân của sàn, không trên MT4/MT5. Chính sách IC Markets nêu thay đổi mức khi đang giữ lệnh có thể tăng ký quỹ và dẫn tới stop out. Trader nên tính lại ký quỹ trước khi đổi, nhất là khi equity gần ngưỡng đóng lệnh."
+  },
+  {
+   "q": "Sàn Forex Nào Có Đòn Bẩy Tối Đa Cao Nhất?",
+   "a": "Không có đáp án cố định. Ngày 14/10/2026, Exness, HFM và Vantage công bố chế độ không giới hạn kèm điều kiện. IC Markets có trang giới thiệu ghi tới 1:5000 nhưng tài liệu sản phẩm ghi mức thấp hơn cho phạm vi khác. Trader cần đối chiếu pháp nhân, tài khoản và mã giao dịch."
+  },
+  {
+   "q": "Đòn Bẩy Có Làm Thay Đổi Spread, Phí Giao Dịch Hay Hoàn Phí Không?",
+   "a": "Không trực tiếp. Spread và commission thường tính theo lot; swap phụ thuộc sản phẩm, khối lượng và thời gian giữ lệnh. Hoàn phí forex cần đối chiếu điều kiện từng tài khoản và số lot hợp lệ, thay vì suy từ mức cài đặt. Nên so sánh chi phí trên cùng khối lượng."
+  }
+ ],
+ "related": [
+  "sideway-la-gi-thi-truong-di-ngang-forex",
+  "cach-tinh-lot-xm-theo-loai-tai-khoan",
+  "san-forex-cho-scalping-tieu-chi-chon"
+ ],
+ "alternates": {
+  "vi": "/vi/don-bay-trong-forex-la-gi-cach-tinh",
+  "en": "/en/what-is-leverage-in-forex"
+ },
+ "blocks": [
+  "faq",
+  "table",
+  "top-brokers"
+ ],
+ "source": "https://backcom.io/vi/don-bay-trong-forex-la-gi-cach-tinh",
+ "listReadingMinutes": 13,
+ "images": [
+  "/assets/img/posts/uploads/2026/10/don-bay-trong-forex-la-gi-ky-quy-1024x576.webp",
+  "/assets/img/posts/uploads/2026/10/don-bay-1-500-so-sanh-1-100-1-2000-1024x576.webp",
+  "/assets/img/posts/uploads/2026/10/don-bay-cao-co-lam-lo-nhieu-hon-khong-1024x576.webp",
+  "/assets/img/posts/uploads/2026/10/nen-dung-don-bay-bao-nhieu-hieu-dung-1024x576.webp",
+  "/assets/img/posts/uploads/2026/01/exness.webp",
+  "/assets/img/posts/uploads/2025/12/xm.webp",
+  "/assets/img/posts/uploads/2025/05/hfm.webp",
+  "/assets/img/posts/uploads/2026/03/idQAXq_VIl_logos.webp",
+  "/assets/img/posts/uploads/2026/08/ICMarkets.webp",
+  "/assets/img/posts/uploads/2026/04/vtmarkets.webp",
+  "/assets/img/posts/uploads/2026/04/ec-markets.webp",
+  "/assets/img/posts/uploads/2025/12/ultima.webp"
+ ],
+ "rating": {
+  "score": 0,
+  "count": 0
+ }
+}

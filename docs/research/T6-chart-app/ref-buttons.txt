@@ -1,0 +1,67 @@
+49,7 116x34 <button id=p2-symbtn class="sym-box" title="Đổi symbol của khung đang chọn"> XAUUSD
+177,7 280x34 <div id= class="pill-row tf-row" title="Timeframe"> 5m 15m 1h 4h 1d 1w 1m ▾
+183,7 36x34 <button id= class="pill" title=""> 5m
+222,7 41x34 <button id= class="pill" title=""> 15m
+266,7 30x34 <button id= class="pill" title=""> 1h
+299,7 33x34 <button id= class="pill" title=""> 4h
+334,7 31x34 <button id= class="pill" title=""> 1d
+367,7 33x34 <button id= class="pill" title=""> 1w
+402,7 49x34 <button id= class="dd-btn pill tf-more-summary active" title="Khung khác · ghim favorite"> 1m ▾
+469,7 98x34 <button id= class="dd-btn" title="Bố cục & đồng bộ layout"> Bố cục
+576,7 98x34 <button id= class="dd-btn" title="Chỉ báo (khung đang chọn)"> Chỉ báo
+683,7 80x34 <button id= class="dd-btn" title="Kiểu nến (khung đang chọn)"> Nến
+772,7 76x34 <button id= class="dd-btn" title="Tải hoặc copy ảnh chart"> Ảnh
+1323,7 105x34 <a id=overview-link class="pill" title="Market Overview — bubbles + bảng tăng giảm crypto & cổ phiếu VN"> Tổng quan
+4,53 36x34 <button id= class="tool ui-iconized" title="Con trỏ (Esc)"> ⤢
+4,88 36x34 <button id= class="tool dfav-toggle dfav-on" title="Ẩn thanh công cụ yêu thích"> 
+4,133 36x34 <button id= class="tool tool-group ui-iconized" title="Đường ngang — click chart"> ╱ ▸
+4,168 36x34 <button id= class="tool tool-group ui-iconized" title="Hộp (2 điểm)"> ▭ ▸
+4,203 36x34 <button id= class="tool tool-group ui-iconized" title="Fibonacci Retracement (2 điểm)"> 𝐅 ▸
+4,238 36x34 <button id= class="tool tool-group ui-iconized" title="Pitchfork (3 đỉnh — Andrews/Schiff/Modified chọn trong sửa)"> 〽 ▸
+4,273 36x34 <button id= class="tool tool-group ui-iconized" title="Text — ghi chú"> 🔖 ▸
+4,308 36x34 <button id= class="tool ui-iconized" title="Brush — vẽ tay (giữ chuột kéo)"> ∿
+4,343 36x34 <button id= class="tool ui-iconized" title="Volume Profile vùng cố định (2 điểm)"> ▤
+4,378 36x34 <button id= class="tool ui-iconized" title="Position — kéo TP/SL"> 📈
+4,413 36x34 <button id=measure-tool class="tool ui-iconized" title="Measure — kéo đo %/giá/số nến"> 📐
+4,448 36x34 <button id=magnet-tool class="tool ui-iconized" title="Magnet — snap O/H/L/C (giữ Ctrl/⌘ để đảo)"> 🧲
+4,493 36x34 <button id= class="tool draws-eye-btn ui-iconized" title="Ẩn tất cả hình vẽ (giữ nguyên, không xóa)"> 👁
+4,528 36x34 <button id= class="tool inds-eye-btn ui-iconized" title="Ẩn/hiện indicator (Shift+I)"> ƒ
+4,563 36x34 <button id= class="tool alerts-eye-btn ui-iconized" title="Ẩn/hiện đường cảnh báo — vẫn nhận thông báo (Shift+A)"> 🔔
+4,598 36x34 <button id= class="tool alerts-lock-btn ui-iconized armed" title="Khóa/mở khóa kéo đường cảnh báo"> 
+4,633 36x34 <button id= class="tool clear-draws-btn ui-iconized" title="Xóa tất cả"> 🗑
+54,793 35x19 <a id=tv-attr-logo class="" title="Charting by TradingView"> 
+1204,818 26x26 <button id= class="p2-gear" title="Cài đặt biểu đồ"> 
+1086,823 93x27 <div id= class="p2-clock" title="Đổi múi giờ"> 10:05:31UTC+7
+461,712 359x40 <div id= class="dfav" title="Công cụ vẽ yêu thích"> 
+465,716 22x32 <button id= class="dfav-handle" title="Kéo thanh công cụ yêu thích"> 
+489,716 32x32 <button id= class="dfav-tool dfav-active" title="Con trỏ"> 
+522,716 32x32 <button id= class="dfav-tool" title="Trendline"> 
+555,716 32x32 <button id= class="dfav-tool" title="Hộp"> 
+588,716 32x32 <button id= class="dfav-tool" title="Parallel Channel"> 
+621,716 32x32 <button id= class="dfav-tool" title="Fibonacci"> 
+654,716 32x32 <button id= class="dfav-tool" title="Đường dẫn"> 
+687,716 32x32 <button id= class="dfav-tool" title="Text"> 
+720,716 32x32 <button id= class="dfav-tool" title="Position"> 
+756,716 32x32 <button id= class="dfav-picker" title="Chọn công cụ yêu thích"> 
+790,716 26x32 <button id= class="dfav-close" title="Ẩn thanh công cụ yêu thích"> 
+1236,48 4x802 <div id=resize-handle class="resize-handle" title="Kéo để chỉnh độ rộng"> 
+1250,53 115x29 <span id= class="wl-pick-wrap" title="Chọn watchlist"> Watchlist 1
+1250,53 115x29 <select id=wl-picker class="wl-picker" title=""> Watchlist 1
+1370,54 28x28 <button id=wl-add-head-btn class="wl-add-btn wl-add-head" title="Thêm symbol"> 
+1403,54 28x28 <button id=wl-add-btn class="wl-add-btn" title="Quản lý watchlist (danh sách, nhóm, import…)"> 
+1404,96 26x26 <span id= class="wl-rm-btn" title="Bỏ khỏi watchlist"> 
+1404,139 26x26 <span id= class="wl-rm-btn" title="Bỏ khỏi watchlist"> 
+1404,182 26x26 <span id= class="wl-rm-btn" title="Bỏ khỏi watchlist"> 
+1404,225 26x26 <span id= class="wl-rm-btn" title="Bỏ khỏi watchlist"> 
+1404,268 26x26 <span id= class="wl-rm-btn" title="Bỏ khỏi watchlist"> 
+1404,311 26x26 <span id= class="wl-rm-btn" title="Bỏ khỏi watchlist"> 
+1404,354 26x26 <span id= class="wl-rm-btn" title="Bỏ khỏi watchlist"> 
+1404,397 26x26 <span id= class="wl-rm-btn" title="Bỏ khỏi watchlist"> 
+1404,440 26x26 <span id= class="wl-rm-btn" title="Bỏ khỏi watchlist"> 
+1404,483 26x26 <span id= class="wl-rm-btn" title="Bỏ khỏi watchlist"> 
+1404,526 26x26 <span id= class="wl-rm-btn" title="Bỏ khỏi watchlist"> 
+1404,569 26x26 <span id= class="wl-rm-btn" title="Bỏ khỏi watchlist"> 
+1404,612 26x26 <span id= class="wl-rm-btn" title="Bỏ khỏi watchlist"> 
+1404,655 26x26 <span id= class="wl-rm-btn" title="Bỏ khỏi watchlist"> 
+1404,698 26x26 <span id= class="wl-rm-btn" title="Bỏ khỏi watchlist"> 
+1404,741 26x26 <span id= class="wl-rm-btn" title="Bỏ khỏi watchlist"> 

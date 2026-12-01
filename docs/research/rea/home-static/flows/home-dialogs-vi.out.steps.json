@@ -1,0 +1,107 @@
+[
+ {
+  "id": "load",
+  "do": "wait",
+  "t": 1
+ },
+ {
+  "id": "close-disclaimer",
+  "do": "eval",
+  "t": 2515,
+  "eval": true
+ },
+ {
+  "id": "picker-ecm",
+  "do": "click",
+  "t": 2934,
+  "read": {
+   "s": "{\"card\":\"ECMarkets\\n\\n★ 4.4 · 190+ Đã Tham Gia\\n\\n100%\\n\\nhoa hồng IB\\n\\nHoàn tối đa\\n$38/lot\\nChu kỳ trả\\nTức thì\\nNhận vào\\nVí IB trong cổng EC Markets\\n\\nNền tảng: MT4 · MT5\\n\\nHướng Dẫn Nhanh\\nVideo hướng dẫn\\nChưa có tài khoản\\nĐã có tài khoản\\n1\\nĐăng ký tài khoản ECMarkets qua link giới thiệu của Backcom.io. ECMarkets có 3 loại link với spread khác nhau: No Markup (Backcom $18/lot), Markup 1 (+1 pip — $28/lot) và Markup 2 (+2 pip — $38/lot) — chọn loại phù hợp với chiến lược của bạn.\\nĐăng Ký ECMarkets\\n2\\nKYC (xác minh tài khoản) bằng 1 trong 3 loại giấy tờ: CCCD, Bằng Lái Xe hoặc Hộ Chiếu (Passport).\\n3\\nNạp tiền vào tài khoản và giao dịch như bình thường.\\n4\\nLiên hệ đội ngũ hỗ trợ Backcom.io (Telegram / Zalo: 0358.360.365) để được setup Backcom tự động.\\nLưu ý: Nếu đăng ký bằng trình duyệt, hãy mở tab ẩn danh (Incognito) để tránh rớt link giới thiệu. Tốt nhất nên nhập đúng mã giới thiệu của loại link bạn đã chọn ở \",\"haspopup\":[\"Đăng Ký ECMarkets \"]}"
+  }
+ },
+ {
+  "id": "link-picker-open",
+  "do": "click",
+  "t": 3587,
+  "read": {
+   "dlg": "[{\"label\":\"_r_0_\",\"text\":\"Chọn Link Backcom ECMarkets\\n\\nECMarkets có 3 loại link với spread khác nhau — chọn loại phù hợp với chiến lược giao dịch của bạn.\\n\\nLOẠI LINK\\nSPREAD\\nMÃ\\nHOÀN PHÍ\\n\\nNo Markup\\n\\nNormal\\n\\nU4J3H\\nSao Chép\\n\\n$18/lot\\n\\nĐăng Ký\\n\\nMarkup 1\\n\\n+1 pip\\n\\n8JKS7\\nSao Chép\\n\\n$28/lot\\n\\nĐăng Ký\\n\\nMarkup 2\\nHoàn cao nhất\\n\\n+2 pip\\n\\n8M5BL\\nSao Chép\\n\\n$38/lot\\n\\nĐăng Ký\\n\\nMức hoàn tính trên vàng (XAUUSD).\",\"iframe\":null,\"links\":[\"https://go.backcom.io/ecmarkets-no-markup?utm_source=web-vi&utm_medium=home_popup&utm_campaign=broker-ecmarkets|no_markup\",\"https://go.backcom.io/ecmarkets-markup-1?utm_source=web-vi&utm_medium=home_popup&utm_campaign=broker-ecmarkets|markup_1\",\"https://go.backcom.io/ecmarkets?utm_source=web-vi&utm_medium=home_popup&utm_campaign=broker-ecmarkets|markup_2\"]}]"
+  }
+ },
+ {
+  "id": "link-picker-copy",
+  "do": "click",
+  "t": 5286,
+  "read": {
+   "s": "[\"U4J3HĐã Sao Chép\",\"8JKS7Sao Chép\",\"8M5BLSao Chép\"]"
+  }
+ },
+ {
+  "id": "link-picker-close",
+  "do": "click",
+  "t": 5645,
+  "read": {
+   "dlg": "[]"
+  }
+ },
+ {
+  "id": "picker-ecm-have",
+  "do": "click",
+  "t": 6125,
+  "read": {
+   "s": "{\"card\":\"ECMarkets\\n\\n★ 4.4 · 190+ Đã Tham Gia\\n\\n100%\\n\\nhoa hồng IB\\n\\nHoàn tối đa\\n$38/lot\\nChu kỳ trả\\nTức thì\\nNhận vào\\nVí IB trong cổng EC Markets\\n\\nNền tảng: MT4 · MT5\\n\\nHướng Dẫn Nhanh\\nChưa có tài khoản\\nĐã có tài khoản\\n\\nEC Markets cho phép một người KYC nhiều tài khoản, nên bạn không cần chuyển đối tác. Hãy mở tài khoản mới qua link Backcom.io và KYC như bình thường để bắt đầu nhận hoàn phí.\\n\\nXem Các Bước Mở Tài Khoản\\nXem hướng dẫn chi tiết\\n\\nLưu ý: Backcom.io là đơn vị trung gian hoàn phí (cashback) độc lập, không kêu gọi đầu tư và không cam kết lợi nhuận. Là nền tảng toàn cầu, bạn có trách nhiệm tuân thủ pháp luật tại quốc gia nơi mình cư trú. Giao dịch Forex tiềm ẩn rủi ro cao. Xem chi tiết\\n: Cảnh Báo Rủi Ro\",\"radios\":[]}"
+  }
+ },
+ {
+  "id": "picker-ecm-have-radio3",
+  "do": "click",
+  "t": 8666,
+  "error": "locator.click: Timeout 10000ms exceeded.",
+  "read": {
+   "s": "{\"codes\":[\"U4J3H\",\"8JKS7\",\"8M5BL\"],\"radios\":[],\"text\":\"ECMarkets\\n\\n★ 4.4 · 190+ Đã Tham Gia\\n\\n100%\\n\\nhoa hồng IB\\n\\nHoàn tối đa\\n$38/lot\\nChu kỳ trả\\nTức thì\\nNhận vào\\nVí IB trong cổng EC Markets\\n\\nNền tảng: MT4 · MT5\\n\\nHướng Dẫn Nhanh\\nChưa có tài khoản\\nĐã có tài khoản\\n\\nEC Markets cho phép một người KYC nhiều tài khoản, nên bạn không cần chuyển đối tác. Hãy mở tài khoản mới qua link Backcom.io và KYC như bình thường để bắt đầu nhận hoàn phí.\\n\\nXem Các Bước Mở Tài Khoản\\nXem hướng dẫn chi tiết\\n\\nLưu ý: Backcom.io là đơn vị trung gian hoàn phí (cashback) độc lập, không kêu gọi đầu tư và không cam kết lợi nhuận. Là nền tảng toàn cầu, bạn có trách nhiệm tuân thủ pháp luật tại quốc gia nơi mình cư trú. Giao dịch Forex tiềm ẩn rủi ro cao. Xem chi tiết\\n: Cảnh Báo Rủi Ro\"}"
+  }
+ },
+ {
+  "id": "picker-exness",
+  "do": "click",
+  "t": 18686
+ },
+ {
+  "id": "video-open",
+  "do": "click",
+  "t": 19174,
+  "read": {
+   "dlg": "[{\"label\":\"Hướng Dẫn Chuyển Đối Tác (IB) Exness Để Nhận Backcom 100%\",\"text\":\"Hướng Dẫn Chuyển Đối Tác (IB) Exness Để Nhận Backcom 100%\",\"iframe\":\"https://www.youtube-nocookie.com/embed/btm2jAxmcB0?autoplay=1&rel=0\",\"links\":[]}]"
+  }
+ },
+ {
+  "id": "video-close-backdrop",
+  "do": "eval",
+  "t": 21973,
+  "eval": true,
+  "read": {
+   "dlg": "[]"
+  }
+ },
+ {
+  "id": "have-tab",
+  "do": "click",
+  "t": 22342
+ },
+ {
+  "id": "why-app-open",
+  "do": "click",
+  "t": 22693,
+  "error": "locator.click: Timeout 10000ms exceeded.",
+  "read": {
+   "dlg": "[]"
+  }
+ },
+ {
+  "id": "why-app-esc",
+  "do": "press",
+  "t": 32707,
+  "error": "locator.press: Timeout 10000ms exceeded.",
+  "read": {
+   "dlg": "[]"
+  }
+ }
+]

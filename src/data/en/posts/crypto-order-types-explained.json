@@ -1,0 +1,199 @@
+{
+ "slug": "crypto-order-types-explained",
+ "lang": "en",
+ "url": "/en/crypto-order-types-explained",
+ "title": "Crypto Order Types Explained: Limit, Market, Stop And Trigger Orders",
+ "seoTitle": "Crypto Order Types: What Are Limit, Market And Stop?",
+ "description": "Crypto order types explained: limit vs market order, stop-limit, take profit and stop loss, OCO, reduce-only and time in force, with worked fee examples.",
+ "excerpt": "A plain guide to the order types on a crypto exchange: what each one does, what it guarantees,…",
+ "category": "knowledge",
+ "categoryName": "Trading Basics",
+ "categories": [
+  "knowledge",
+  "crypto"
+ ],
+ "tags": [
+  "Crypto"
+ ],
+ "author": "backcom",
+ "reviewer": "jack",
+ "published": "2026-11-14",
+ "updated": "2026-11-14",
+ "publishedAt": "2026-11-14T00:00:00+00:00",
+ "updatedAt": "2026-11-14T15:44:05+00:00",
+ "readingMinutes": 12,
+ "cover": "/assets/img/posts/media/2026/11/crypto-order-types-explained-cover.webp",
+ "coverAlt": "Crypto order types explained: a glowing glass arch with a stepped metal bar and a padlock on a black stone pedestal",
+ "coverCard": "/assets/img/posts/media/2026/11/crypto-order-types-explained-cover-card.webp",
+ "summaryLabel": "Summary",
+ "summary": "Market, limit, stop and trigger orders each trade certainty of execution against certainty of price: a market order fills at once at an uncertain price, while a limit order fixes the price but may never fill. Stop and trigger orders wait for a set price before acting, and the type chosen also decides the maker or taker fee.",
+ "toc": [
+  {
+   "id": "what_are_crypto_order_types_and_why_do_they_matter",
+   "text": "What Are Crypto Order Types And Why Do They Matter?",
+   "level": 2
+  },
+  {
+   "id": "limit_order_vs_market_order_crypto_the_core_trade-off",
+   "text": "Limit Order Vs Market Order Crypto: The Core Trade-Off",
+   "level": 2
+  },
+  {
+   "id": "market_order_certain_fill_uncertain_price",
+   "text": "Market Order: Certain Fill, Uncertain Price",
+   "level": 3
+  },
+  {
+   "id": "limit_order_certain_price_uncertain_fill",
+   "text": "Limit Order: Certain Price, Uncertain Fill",
+   "level": 3
+  },
+  {
+   "id": "a_worked_example_with_illustrative_numbers",
+   "text": "A Worked Example With Illustrative Numbers",
+   "level": 3
+  },
+  {
+   "id": "stop_limit_order_crypto_how_trigger_orders_work",
+   "text": "Stop Limit Order Crypto: How Trigger Orders Work",
+   "level": 2
+  },
+  {
+   "id": "stop-market_exit_first_price_second",
+   "text": "Stop-Market: Exit First, Price Second",
+   "level": 3
+  },
+  {
+   "id": "stop-limit_price_first_exit_second",
+   "text": "Stop-Limit: Price First, Exit Second",
+   "level": 3
+  },
+  {
+   "id": "take_profit_stop_loss_order_bracketing_a_trade",
+   "text": "Take Profit Stop Loss Order: Bracketing A Trade",
+   "level": 2
+  },
+  {
+   "id": "oco_and_trailing_orders_linking_exits",
+   "text": "OCO And Trailing Orders: Linking Exits",
+   "level": 2
+  },
+  {
+   "id": "oco_one_cancels_the_other",
+   "text": "OCO: One Cancels The Other",
+   "level": 3
+  },
+  {
+   "id": "trailing_stop_a_stop_that_follows_price",
+   "text": "Trailing Stop: A Stop That Follows Price",
+   "level": 3
+  },
+  {
+   "id": "reduce_only_order_post-only_and_time_in_force",
+   "text": "Reduce Only Order, Post-Only And Time In Force",
+   "level": 2
+  },
+  {
+   "id": "reduce_only_order",
+   "text": "Reduce Only Order",
+   "level": 3
+  },
+  {
+   "id": "post-only",
+   "text": "Post-Only",
+   "level": 3
+  },
+  {
+   "id": "time_in_force_gtc_ioc_and_fok",
+   "text": "Time In Force: GTC, IOC And FOK",
+   "level": 3
+  },
+  {
+   "id": "which_order_type_should_you_use",
+   "text": "Which Order Type Should You Use?",
+   "level": 2
+  },
+  {
+   "id": "common_mistakes_with_crypto_order_types",
+   "text": "Common Mistakes With Crypto Order Types",
+   "level": 2
+  },
+  {
+   "id": "frequently_asked_questions_faq_about_crypto_order_types",
+   "text": "Frequently Asked Questions (FAQ) About Crypto Order Types",
+   "level": 2
+  },
+  {
+   "id": "what_is_the_difference_between_a_limit_order_and_a_market_order_in_crypto",
+   "text": "What Is The Difference Between A Limit Order And A Market Order In Crypto?",
+   "level": 3
+  },
+  {
+   "id": "is_a_stop-limit_order_safer_than_a_stop-market_order",
+   "text": "Is A Stop-Limit Order Safer Than A Stop-Market Order?",
+   "level": 3
+  },
+  {
+   "id": "what_does_a_reduce-only_order_do",
+   "text": "What Does A Reduce-Only Order Do?",
+   "level": 3
+  },
+  {
+   "id": "do_i_need_different_order_types_for_spot_and_futures",
+   "text": "Do I Need Different Order Types For Spot And Futures?",
+   "level": 3
+  },
+  {
+   "id": "conclusion_choose_the_order_for_the_job",
+   "text": "Conclusion: Choose The Order For The Job",
+   "level": 2
+  }
+ ],
+ "html": "<p>The main <strong>crypto order types</strong> are market, limit, stop and trigger orders, and each one trades certainty of execution against certainty of price. Picking the wrong one is an expensive habit: it costs extra fees, bad fills and, on futures, positions that flip the wrong way. This guide explains what each order does, what it guarantees and what it does not, with worked numbers you can check yourself. In this article, BackComTrader keeps every example illustrative, because fees and rules differ by exchange.</p>\n<h2 id=\"what_are_crypto_order_types_and_why_do_they_matter\">What Are Crypto Order Types And Why Do They Matter?</h2>\n<p>An <strong>order type</strong> is the instruction that tells an exchange how and when to buy or sell. The same trade can be sent in several ways, and the way you choose decides three things: whether the trade is filled at all, at which price, and whether you pay the maker or the taker fee.</p>\n<p>Every order type answers the same two questions:</p>\n<ul><li><strong>When should it act?</strong> Right now, or only when the market reaches a price you set.</li><li><strong>What may it accept?</strong> Any price (certain fill), or only your price or better (certain price).</li></ul>\n<p>You cannot have both a guaranteed fill and a guaranteed price in a fast market. Once you accept that, the menu below becomes easy to read. If you are new to the market itself, start with the <a href=\"/en/what-is-crypto-beginner-guide\">beginner guide to how crypto works</a>.</p>\n<p>Exchanges name and group these orders differently, and spot and futures screens offer different sets. Treat the definitions here as the general logic, then confirm the labels on your own order form before you trade.</p>\n<h2 id=\"limit_order_vs_market_order_crypto_the_core_trade-off\">Limit Order Vs Market Order Crypto: The Core Trade-Off</h2>\n<figure><img src=\"/assets/img/posts/media/2026/11/limit-order-vs-market-order-crypto.webp\" alt=\"Crypto order types compared: limit order vs market order crypto, an open glass gate that fills now beside a padlocked glass staircase that waits for your price\" width=\"1920\" height=\"1080\" loading=\"lazy\" decoding=\"async\"><figcaption>Limit Order Vs Market Order Crypto: The Core Trade-Off</figcaption></figure>\n<p>The <strong>limit order vs market order crypto</strong> choice is the one you make most often, so it deserves the most care.</p>\n<h3 id=\"market_order_certain_fill_uncertain_price\">Market Order: Certain Fill, Uncertain Price</h3>\n<p>A <strong>market order</strong> buys or sells immediately at the best available price. Binance describes it as an order placed \"at the best current market price available\" in its <a href=\"https://www.binance.com/en/support/faq/detail/8a2973eef1de429dbfad38ab878aa3eb\">guide to spot order types</a>. You get the trade, but you do not control the price. A large order can walk through several levels of the order book, so the average fill is worse than the price on screen. That gap is <strong>slippage</strong>, covered in detail in our guide to <a href=\"/en/what-is-slippage-in-crypto\">slippage in crypto trading</a>.</p>\n<p>On futures, the engine may add its own protection. The <a href=\"https://bybit-exchange.github.io/docs/v5/order/create-order\">Bybit API documentation</a> states that market orders are converted into IOC limit orders, and that if there are no order book entries within the slippage limit, the order will not be executed. So even a market order is not an absolute promise on every venue.</p>\n<h3 id=\"limit_order_certain_price_uncertain_fill\">Limit Order: Certain Price, Uncertain Fill</h3>\n<p>A <strong>limit order</strong> rests on the order book at the price you choose and executes only at that price or better. Binance notes that it \"will not be executed immediately like a market order\". If the market never reaches your price, nothing happens. If your limit does not cross the spread, you usually become the <strong>maker</strong>, who adds liquidity and normally pays the lower fee. Our <a href=\"/en/maker-vs-taker-fees-crypto\">maker vs taker fees guide</a> explains that split.</p>\n<h3 id=\"a_worked_example_with_illustrative_numbers\">A Worked Example With Illustrative Numbers</h3>\n<p>You want to buy 0.5 BTC when BTC trades near 100,000 USDT. Assume a taker fee of 0.05% and a maker fee of 0.02%. These rates are assumptions for the example, not any exchange's schedule.</p>\n<div data-block=\"table\"><table><thead><tr><th>Item</th><th>Market order</th><th>Limit order</th></tr></thead><tbody><tr><td>Average fill price</td><td>100,040</td><td>99,950</td></tr><tr><td>Notional value</td><td>50,020</td><td>49,975</td></tr><tr><td>Fee rate</td><td>0.05% (taker)</td><td>0.02% (maker)</td></tr><tr><td>Fee paid</td><td>25.01</td><td>10.00</td></tr><tr><td>Slippage vs 100,000</td><td>20.00</td><td>none</td></tr><tr><td>Filled for sure?</td><td>Yes</td><td>Only if price drops to 99,950</td></tr></tbody></table>\n</div>\n<p><em>Figures are illustrative. Real fills, fees and slippage depend on the pair, the order book and your fee tier.</em></p>\n<p>In this example the market order carries about 45 USDT of slippage and fees, against about 10 USDT of fee for the limit order. The limit order is cheaper, but if BTC runs up without touching 99,950 you hold no position and pay no fee. That missed trade is the true cost of a limit order. Neither choice is better in general. Use the market order when being in or out matters more than a few basis points, and the limit order when price matters more than speed.</p>\n<h2 id=\"stop_limit_order_crypto_how_trigger_orders_work\">Stop Limit Order Crypto: How Trigger Orders Work</h2>\n<figure><img src=\"/assets/img/posts/media/2026/11/stop-limit-order-crypto-trigger.webp\" alt=\"Stop limit order crypto: a trigger releasing a solid barrier for the stop-market order and a glass staircase with a gap for the stop-limit order\" width=\"1920\" height=\"1080\" loading=\"lazy\" decoding=\"async\"><figcaption>Stop Limit Order Crypto: How Trigger Orders Work</figcaption></figure>\n<p>A <strong>stop order</strong> stays dormant until the market reaches a <strong>trigger price</strong> (also called a stop price). Then it releases a second order. The only difference between the two main stop types is what that second order is.</p>\n<h3 id=\"stop-market_exit_first_price_second\">Stop-Market: Exit First, Price Second</h3>\n<p>A stop-market order turns into a market order at the trigger. Binance warns that the executed price \"may be lower/higher than the last traded price\", and that extreme market moves can cause this. You are almost sure to exit, and you accept the slippage.</p>\n<h3 id=\"stop-limit_price_first_exit_second\">Stop-Limit: Price First, Exit Second</h3>\n<p>On a crypto exchange, a <strong>stop limit order</strong> has two prices: the stop price that activates it and the limit price that caps the worst fill. When the stop price is reached, a limit order is placed automatically. The danger is a gap. If price jumps through your limit and keeps going, the limit order rests unfilled while the position keeps losing.</p>\n<p>Suppose you hold 0.5 BTC long from 100,000 with a stop at 98,000:</p>\n<ul><li><strong>Stop-limit with a limit at 97,800:</strong> price gaps to 97,500, below your limit. The order does not fill, and the position stays open.</li><li><strong>Stop-market:</strong> the same gap fills at, say, 97,600. The loss is (100,000 − 97,600) × 0.5 = 1,200 USDT instead of the planned 1,000.</li></ul>\n<p>The stop-market loses more than planned but exits. The stop-limit may not exit at all. Our full guide to the <a href=\"/en/crypto-stop-loss-explained\">crypto stop loss</a> covers placement and trailing stops, and the <a href=\"/en/crypto-position-size-calculator-guide\">position size guide</a> shows how to size a trade from the stop distance.</p>\n<h2 id=\"take_profit_stop_loss_order_bracketing_a_trade\">Take Profit Stop Loss Order: Bracketing A Trade</h2>\n<p>A <strong>take profit stop loss order</strong> pair, often shortened to TP/SL, attaches an exit on each side of an open position. The take profit closes the trade at a target in your favour. The stop loss closes it at a level where your idea is wrong. Whichever is reached first closes the position.</p>\n<p>Futures exchanges usually let you set TP/SL when you enter, or add it to a position later. Most also let you pick the <strong>reference price</strong> that triggers it: last traded price, mark price or index price. The Bybit documentation lists last price, index price and mark price as the trigger options for conditional orders on perpetual and dated futures. This matters because liquidation is generally decided by the mark price, so a stop that watches only the last price can behave differently from the liquidation engine. Our guide to <a href=\"/en/how-to-calculate-liquidation-price\">calculating liquidation price</a> shows where your danger line sits.</p>\n<p>Two practical points apply to every TP/SL setup:</p>\n<ul><li><strong>Conditional orders are not guaranteed to be funded.</strong> The Bybit documentation says a conditional order does not occupy margin, and that if margin is insufficient once it triggers, the order is cancelled. Check that you keep enough free margin.</li><li><strong>Partial exits need care.</strong> If you close part of a position by hand, an old TP/SL sized for the full amount may no longer match. Check it after every change.</li></ul>\n<h2 id=\"oco_and_trailing_orders_linking_exits\">OCO And Trailing Orders: Linking Exits</h2>\n<p>Some orders are built from several parts so that one decision covers more than one outcome.</p>\n<h3 id=\"oco_one_cancels_the_other\">OCO: One Cancels The Other</h3>\n<p>An <strong>OCO order</strong> places two orders at once and cancels the other as soon as one is triggered. Binance describes it as a limit order combined with a stop-limit order. Only one of them can ever execute. It suits a trade you have already entered on spot, where you want a profit target and a protective stop without watching the screen.</p>\n<h3 id=\"trailing_stop_a_stop_that_follows_price\">Trailing Stop: A Stop That Follows Price</h3>\n<p>A <strong>trailing stop</strong> sets the trigger a fixed percentage from the market price and moves it in your favour as price advances. Binance stresses that it \"does not move back in the other direction\". If you hold long and price rises 5%, the stop rises with it. If price then falls by the set percentage, the stop triggers. It locks in part of a gain, but it also exits during a normal pullback. The mechanics, with a worked example, are in the <a href=\"/en/crypto-stop-loss-explained\">stop loss guide</a>.</p>\n<h2 id=\"reduce_only_order_post-only_and_time_in_force\">Reduce Only Order, Post-Only And Time In Force</h2>\n<figure><img src=\"/assets/img/posts/media/2026/11/reduce-only-order-time-in-force.webp\" alt=\"Reduce only order shown as a one-way valve, next to three hourglasses labeled GTC, IOC and FOK for time in force\" width=\"1920\" height=\"1080\" loading=\"lazy\" decoding=\"async\"><figcaption>Reduce Only Order, Post-Only And Time In Force</figcaption></figure>\n<p>Futures screens add options that are not separate order types but change how any order behaves. These are the ones that protect you from your own mistakes.</p>\n<h3 id=\"reduce_only_order\">Reduce Only Order</h3>\n<p>A <strong>reduce only order</strong> can only shrink or close a position, never open or enlarge one. The Bybit API documentation says that when the flag is set to true, your position can only reduce in size if the order is triggered, and that it must be set when you close or reduce a position.</p>\n<p>Here is why it matters. You are long 0.5 BTC with a resting take-profit sell for 0.5 BTC. You then close 0.3 BTC by hand, leaving 0.2 BTC. If the take-profit fills later without the reduce-only flag and your account is in one-way mode, it can sell the 0.2 BTC you still hold and then open a new 0.3 BTC short. With the flag on, it can only reduce, so the surplus is not executed. Always set it on exits you leave resting.</p>\n<h3 id=\"post-only\">Post-Only</h3>\n<p>A <strong>post-only</strong> order guarantees you are the maker. If it would fill immediately when submitted, it is cancelled instead. The Bybit documentation describes exactly this behaviour. You avoid the taker fee, and you accept that the order may be cancelled when the book moves.</p>\n<h3 id=\"time_in_force_gtc_ioc_and_fok\">Time In Force: GTC, IOC And FOK</h3>\n<p><strong>Time in force</strong> says how long a limit order stays alive:</p>\n<ul><li><strong>GTC (Good Till Cancelled):</strong> stays until it fills or you cancel it. Bybit's documentation says GTC is used by default if nothing is set.</li><li><strong>IOC (Immediate Or Cancel):</strong> fills whatever it can at once and cancels the rest.</li><li><strong>FOK (Fill Or Kill):</strong> fills in full at once or cancels completely, with no partial fill.</li></ul>\n<p>IOC and FOK suit traders who would rather miss a trade than be left with a partial position. GTC suits patient limit orders.</p>\n<h2 id=\"which_order_type_should_you_use\">Which Order Type Should You Use?</h2>\n<p>Match the order to the job instead of using one habit for everything:</p>\n<div data-block=\"table\"><table><thead><tr><th>Goal</th><th>Common choice</th><th>Main risk</th></tr></thead><tbody><tr><td>Enter now, no matter what</td><td>Market</td><td>Slippage and taker fee</td></tr><tr><td>Enter at a set price, lower fee</td><td>Limit</td><td>May never fill</td></tr><tr><td>Exit at a loss limit, must close</td><td>Stop-market</td><td>Worse fill than planned</td></tr><tr><td>Exit at a loss limit, control the price</td><td>Stop-limit</td><td>May not fill in a gap</td></tr><tr><td>Profit target and protective stop together</td><td>OCO or TP/SL</td><td>Unfunded or mismatched size</td></tr><tr><td>Close only, never flip</td><td>Reduce-only</td><td>None, if set correctly</td></tr><tr><td>Be the maker, never the taker</td><td>Post-only</td><td>Cancelled if it would match</td></tr></tbody></table>\n</div>\n<p><em>This table summarises general behaviour. Names and options differ by exchange and by product, so check your order form and the exchange's own documentation.</em></p>\n<p>Spot and futures also differ. On spot you own the coin, so a missed exit costs you price. On leveraged futures a missed exit can also cost you the position through liquidation, so the exit order types deserve extra care. The <a href=\"/en/spot-vs-futures-trading-crypto\">spot vs futures guide</a> and the <a href=\"/en/what-is-perpetual-futures-crypto\">explanation of perpetual futures</a> cover that difference. If you also trade forex, the <a href=\"/en/forex-order-types-mt5-guide\">MT5 order types guide</a> shows how pending orders work on that platform.</p>\n<h2 id=\"common_mistakes_with_crypto_order_types\">Common Mistakes With Crypto Order Types</h2>\n<p>Most losses from order types come from a short list of repeatable errors:</p>\n<ul><li><strong>Market orders on thin pairs:</strong> a large market order in a quiet book walks the price against you.</li><li><strong>Stop-limit as the only protection:</strong> a gap past the limit leaves the position open.</li><li><strong>No reduce-only on resting exits:</strong> an old order can open a position you never wanted.</li><li><strong>Forgetting that orders stay alive:</strong> a GTC order left from last week can fill at a price you no longer want.</li><li><strong>Trusting the label:</strong> the same word can mean different things between spot and futures screens, or between exchanges.</li><li><strong>Ignoring fees:</strong> the taker fee on frequent market orders adds up faster than most traders expect.</li></ul>\n<p>Test a new order type with a very small size first, and read the confirmation screen before you press the button.</p>\n<h2 id=\"frequently_asked_questions_faq_about_crypto_order_types\">Frequently Asked Questions (FAQ) About Crypto Order Types</h2>\n<div data-block=\"faq\"><details open><summary><h3 id=\"what_is_the_difference_between_a_limit_order_and_a_market_order_in_crypto\">What Is The Difference Between A Limit Order And A Market Order In Crypto?</h3>\n</summary><div data-role=\"answer\"><p>A market order fills immediately at the best available price, so the fill is certain but the price is not. A limit order only fills at your price or better, so the price is certain but the fill is not. Limit orders usually pay the lower maker fee, while market orders pay the taker fee.</p>\n</div>\n</details>\n<details><summary><h3 id=\"is_a_stop-limit_order_safer_than_a_stop-market_order\">Is A Stop-Limit Order Safer Than A Stop-Market Order?</h3>\n</summary><div data-role=\"answer\"><p>Not necessarily. A stop-limit controls the worst price, but it can stay unfilled if price gaps past the limit, leaving you in the trade. A stop-market almost always exits, though at a price that can be worse than your stop. Which is safer depends on whether you fear a bad fill or no fill more.</p>\n</div>\n</details>\n<details><summary><h3 id=\"what_does_a_reduce-only_order_do\">What Does A Reduce-Only Order Do?</h3>\n</summary><div data-role=\"answer\"><p>It allows an order to shrink or close a position but never to open a new one or increase it. It is useful for take-profit and stop orders you leave resting, because it stops them from flipping your position if the size changes before they trigger.</p>\n</div>\n</details>\n<details><summary><h3 id=\"do_i_need_different_order_types_for_spot_and_futures\">Do I Need Different Order Types For Spot And Futures?</h3>\n</summary><div data-role=\"answer\"><p>The basics are the same, but futures add options such as reduce-only, trigger price types and take profit and stop loss attached to a position. Availability and names vary by exchange, so check the order form for the product you are trading.</p>\n</div>\n</details>\n</div>\n<h2 id=\"conclusion_choose_the_order_for_the_job\">Conclusion: Choose The Order For The Job</h2>\n<p>The right <strong>crypto order type</strong> depends on what you need to be certain about. Use market orders when speed matters, limit orders when price matters, stop orders to cap a loss, and reduce-only and time-in-force options to stop old orders from acting in ways you did not intend. Learn each type on a very small size, and remember that a worked example uses illustrative numbers, not a promise about any fill.</p>\n<blockquote><p><strong>Disclaimer:</strong> This content is compiled by BackComTrader for information only and is not investment advice. Crypto trading, especially with leverage, carries a high risk of loss. Examples use illustrative numbers, and order types, fees and rules differ by exchange, so check the rules of your platform before trading.</p>\n</blockquote>\n<aside data-block=\"top-brokers\" aria-label=\"Top Trusted Forex Brokers 2026\"><p data-role=\"badge\">★ Recommended</p>\n<p data-role=\"title\">Top Trusted Forex Brokers 2026</p>\n<ul><li><a href=\"https://go.backcom.io/exness\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/01/exness.webp\" alt=\"Exness\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Exness</strong><span data-role=\"rating\">4.9</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://go.backcom.io/xm\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/12/xm.webp\" alt=\"XM\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>XM</strong><span data-role=\"rating\">4.8</span><span data-role=\"label\">90% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://go.backcom.io/hfm\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/05/hfm.webp\" alt=\"HFM\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>HFM</strong><span data-role=\"rating\">4.7</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://go.backcom.io/vantage\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/03/idQAXq_VIl_logos.webp\" alt=\"Vantage\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Vantage</strong><span data-role=\"rating\">4.6</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://ic.com/?camp=95095\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/08/ICMarkets.webp\" alt=\"IC Markets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>IC Markets</strong><span data-role=\"rating\">4.6</span><span data-role=\"label\">$4 / lot Rebate</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://vtm.pro/la5-com/vi/0kpZyuRX\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/04/vtmarkets.webp\" alt=\"VTMarkets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>VTMarkets</strong><span data-role=\"rating\">4.5</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://go.backcom.io/ecmarkets\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/04/ec-markets.webp\" alt=\"ECMarkets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>ECMarkets</strong><span data-role=\"rating\">4.4</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://ultgo.com/la-com/ENGLISH/BX0KiiF3\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/12/ultima.webp\" alt=\"Ultima\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Ultima</strong><span data-role=\"rating\">4.4</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li></ul>\n</aside>",
+ "faq": [
+  {
+   "q": "What Is The Difference Between A Limit Order And A Market Order In Crypto?",
+   "a": "A market order fills immediately at the best available price, so the fill is certain but the price is not. A limit order only fills at your price or better, so the price is certain but the fill is not. Limit orders usually pay the lower maker fee, while market orders pay the taker fee."
+  },
+  {
+   "q": "Is A Stop-Limit Order Safer Than A Stop-Market Order?",
+   "a": "Not necessarily. A stop-limit controls the worst price, but it can stay unfilled if price gaps past the limit, leaving you in the trade. A stop-market almost always exits, though at a price that can be worse than your stop. Which is safer depends on whether you fear a bad fill or no fill more."
+  },
+  {
+   "q": "What Does A Reduce-Only Order Do?",
+   "a": "It allows an order to shrink or close a position but never to open a new one or increase it. It is useful for take-profit and stop orders you leave resting, because it stops them from flipping your position if the size changes before they trigger."
+  },
+  {
+   "q": "Do I Need Different Order Types For Spot And Futures?",
+   "a": "The basics are the same, but futures add options such as reduce-only, trigger price types and take profit and stop loss attached to a position. Availability and names vary by exchange, so check the order form for the product you are trading."
+  }
+ ],
+ "related": [
+  "average-entry-price-crypto-futures-formula",
+  "okx-funding-rate-schedule-formula",
+  "sideways-market-forex-spot-range-trade"
+ ],
+ "alternates": {
+  "en": "/en/crypto-order-types-explained"
+ },
+ "blocks": [
+  "faq",
+  "table",
+  "top-brokers"
+ ],
+ "source": "https://backcom.io/en/crypto-order-types-explained",
+ "listReadingMinutes": 12,
+ "images": [
+  "/assets/img/posts/media/2026/11/limit-order-vs-market-order-crypto.webp",
+  "/assets/img/posts/media/2026/11/stop-limit-order-crypto-trigger.webp",
+  "/assets/img/posts/media/2026/11/reduce-only-order-time-in-force.webp",
+  "/assets/img/posts/uploads/2026/01/exness.webp",
+  "/assets/img/posts/uploads/2025/12/xm.webp",
+  "/assets/img/posts/uploads/2025/05/hfm.webp",
+  "/assets/img/posts/uploads/2026/03/idQAXq_VIl_logos.webp",
+  "/assets/img/posts/uploads/2026/08/ICMarkets.webp",
+  "/assets/img/posts/uploads/2026/04/vtmarkets.webp",
+  "/assets/img/posts/uploads/2026/04/ec-markets.webp",
+  "/assets/img/posts/uploads/2025/12/ultima.webp"
+ ]
+}

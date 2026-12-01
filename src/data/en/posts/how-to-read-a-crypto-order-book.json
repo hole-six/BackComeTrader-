@@ -1,0 +1,199 @@
+{
+ "slug": "how-to-read-a-crypto-order-book",
+ "lang": "en",
+ "url": "/en/how-to-read-a-crypto-order-book",
+ "title": "How To Read A Crypto Order Book: Bids, Asks, Depth And Spread",
+ "seoTitle": "How To Read A Crypto Order Book In 5 Steps",
+ "description": "Learn how to read a crypto order book: bids, asks, spread, depth and walls, with a real BTCUSDT snapshot, a worked market-order example and key limits.",
+ "excerpt": "An order book lists the buy and sell orders waiting at each price. This guide shows how to…",
+ "category": "knowledge",
+ "categoryName": "Trading Basics",
+ "categories": [
+  "knowledge",
+  "crypto"
+ ],
+ "tags": [
+  "Crypto"
+ ],
+ "author": "backcom",
+ "reviewer": "jack",
+ "published": "2026-11-26",
+ "updated": "2026-11-26",
+ "publishedAt": "2026-11-26T00:00:00+00:00",
+ "updatedAt": "2026-11-26T07:19:07+00:00",
+ "readingMinutes": 13,
+ "cover": "/assets/img/posts/media/2026/11/how-to-read-a-crypto-order-book-thumbnail.webp",
+ "coverAlt": "How to read a crypto order book: glowing glass bid and ask depth shape on a black reflective floor",
+ "coverCard": "/assets/img/posts/media/2026/11/how-to-read-a-crypto-order-book-thumbnail-card.webp",
+ "summaryLabel": "Summary",
+ "summary": "A crypto order book is a live table of resting limit orders: bids to buy, listed from the highest price down, and asks to sell, from the lowest up, with the spread as the gap between the top bid and the lowest ask. Depth near the price shows how much can trade without moving it, so a market order can fill worse than shown.",
+ "toc": [
+  {
+   "id": "1_what_is_a_crypto_order_book_and_what_does_it_show",
+   "text": "1. What Is A Crypto Order Book And What Does It Show?",
+   "level": 2
+  },
+  {
+   "id": "why_the_order_book_matters_to_you",
+   "text": "Why The Order Book Matters To You",
+   "level": 3
+  },
+  {
+   "id": "2_how_to_read_a_crypto_order_book_what_do_bids_asks_and_the_spread_mean",
+   "text": "2. How To Read A Crypto Order Book: What Do Bids, Asks And The Spread Mean?",
+   "level": 2
+  },
+  {
+   "id": "a_bid_and_ask_order_book_in_a_real_btcusdt_snapshot",
+   "text": "A Bid And Ask Order Book In A Real BTCUSDT Snapshot",
+   "level": 3
+  },
+  {
+   "id": "reading_the_spread_in_this_snapshot",
+   "text": "Reading The Spread In This Snapshot",
+   "level": 3
+  },
+  {
+   "id": "3_how_do_you_read_depth_size_levels_and_the_depth_chart",
+   "text": "3. How Do You Read Depth: Size, Levels And The Depth Chart?",
+   "level": 2
+  },
+  {
+   "id": "order_book_depth_crypto_traders_can_measure",
+   "text": "Order Book Depth Crypto Traders Can Measure",
+   "level": 3
+  },
+  {
+   "id": "how_the_market_depth_chart_shows_cumulative_size",
+   "text": "How The Market Depth Chart Shows Cumulative Size",
+   "level": 3
+  },
+  {
+   "id": "what_the_top_ten_levels_tell_you_and_what_they_do_not",
+   "text": "What The Top Ten Levels Tell You (And What They Do Not)",
+   "level": 3
+  },
+  {
+   "id": "4_what_does_a_market_order_do_to_the_order_book",
+   "text": "4. What Does A Market Order Do To The Order Book?",
+   "level": 2
+  },
+  {
+   "id": "5_how_do_you_spot_walls_imbalance_and_thin_books",
+   "text": "5. How Do You Spot Walls, Imbalance And Thin Books?",
+   "level": 2
+  },
+  {
+   "id": "buy_walls_and_sell_walls",
+   "text": "Buy Walls And Sell Walls",
+   "level": 3
+  },
+  {
+   "id": "order_book_imbalance",
+   "text": "Order Book Imbalance",
+   "level": 3
+  },
+  {
+   "id": "thin_books",
+   "text": "Thin Books",
+   "level": 3
+  },
+  {
+   "id": "6_why_cant_you_fully_trust_the_order_book",
+   "text": "6. Why Can't You Fully Trust The Order Book?",
+   "level": 2
+  },
+  {
+   "id": "7_how_can_you_use_the_order_book_in_a_simple_routine",
+   "text": "7. How Can You Use The Order Book In A Simple Routine?",
+   "level": 2
+  },
+  {
+   "id": "frequently_asked_questions_faq_about_reading_a_crypto_order_book",
+   "text": "Frequently Asked Questions (FAQ) About Reading A Crypto Order Book",
+   "level": 2
+  },
+  {
+   "id": "what_is_the_difference_between_an_order_book_and_a_depth_chart",
+   "text": "What Is The Difference Between An Order Book And A Depth Chart?",
+   "level": 3
+  },
+  {
+   "id": "does_a_bigger_bid_side_mean_price_will_go_up",
+   "text": "Does A Bigger Bid Side Mean Price Will Go Up?",
+   "level": 3
+  },
+  {
+   "id": "why_does_my_market_order_fill_at_a_different_price",
+   "text": "Why Does My Market Order Fill At A Different Price?",
+   "level": 3
+  },
+  {
+   "id": "are_buy_walls_and_sell_walls_reliable_signals",
+   "text": "Are Buy Walls And Sell Walls Reliable Signals?",
+   "level": 3
+  },
+  {
+   "id": "how_many_levels_of_the_order_book_should_i_look_at",
+   "text": "How Many Levels Of The Order Book Should I Look At?",
+   "level": 3
+  },
+  {
+   "id": "conclusion_use_the_order_book_to_measure_cost_not_to_guess_direction",
+   "text": "Conclusion: Use The Order Book To Measure Cost, Not To Guess Direction",
+   "level": 2
+  }
+ ],
+ "html": "<p>A <strong>crypto order book</strong> is the live list of buy and sell orders waiting at every price on an exchange. Every trade you make either joins that list or eats from it. If you learn <strong>how to read a crypto order book</strong>, you can judge trading costs, thin markets and misleading price levels before you click buy or sell. In this article, BackComTrader explains bids, asks, the spread and depth, with a real BTCUSDT snapshot, a worked market-order example and the limits of the data.</p>\n<h2 id=\"1_what_is_a_crypto_order_book_and_what_does_it_show\">1. What Is A Crypto Order Book And What Does It Show?</h2>\n<figure><img src=\"/assets/img/posts/media/2026/11/what-is-a-crypto-order-book-bids-and-asks.webp\" alt=\"What is a crypto order book: two facing stacks of glass slabs labeled bids and asks around a center line\" width=\"1920\" height=\"1080\" loading=\"lazy\" decoding=\"async\"><figcaption>What Is A Crypto Order Book And What Does It Show?</figcaption></figure>\n<p>A <strong>crypto order book</strong> is a real-time table of <strong>resting limit orders</strong>, split into buyers on one side and sellers on the other. Each row shows a <strong>price</strong> and the <strong>quantity</strong> waiting there. Nothing in the table has traded yet. Trades happen only when an incoming order meets an order already in the book.</p>\n<p>Binance Academy describes the layout in plain terms: buy orders (bids) are listed from the <strong>highest to the lowest</strong> price, and sell orders (asks) from the <strong>lowest to the highest</strong> price. See its explainer on <a href=\"https://www.binance.com/en/academy/articles/what-is-an-order-book-and-how-does-it-work\">what an order book is and how it works</a> for the standard layout.</p>\n<h3 id=\"why_the_order_book_matters_to_you\">Why The Order Book Matters To You</h3>\n<p>The book tells you three practical things before you trade:</p>\n<ul><li><strong>The real entry price:</strong> the best bid and best ask, not the last traded price.</li><li><strong>The cost of crossing the market:</strong> how far apart the two sides are.</li><li><strong>How much size you can trade without moving price:</strong> how thick the book is near the market.</li></ul>\n<p>It also explains why a market order can fill worse than the price on your screen. Our guide to <a href=\"/en/what-is-slippage-in-crypto\">what slippage is in crypto trading</a> covers that cost in detail.</p>\n<h2 id=\"2_how_to_read_a_crypto_order_book_what_do_bids_asks_and_the_spread_mean\">2. How To Read A Crypto Order Book: What Do Bids, Asks And The Spread Mean?</h2>\n<figure><img src=\"/assets/img/posts/media/2026/11/bid-ask-spread-order-book-explained.webp\" alt=\"How to read a crypto order book: green bid stack and red ask stack with the spread gap between them\" width=\"1920\" height=\"1080\" loading=\"lazy\" decoding=\"async\"><figcaption>How To Read A Crypto Order Book: What Do Bids, Asks And The Spread Mean?</figcaption></figure>\n<p><strong>Bids</strong> are orders to buy, <strong>asks</strong> are orders to sell, and the <strong>spread</strong> is the gap between the highest bid and the lowest ask. Binance Academy defines the spread as the difference between the highest price a buyer will pay and the lowest price a seller will accept, and calls it a hidden cost in every trade. Our short guide to <a href=\"/en/what-are-bid-and-ask\">what bid and ask mean</a> goes through the basics.</p>\n<h3 id=\"a_bid_and_ask_order_book_in_a_real_btcusdt_snapshot\">A Bid And Ask Order Book In A Real BTCUSDT Snapshot</h3>\n<p>A real snapshot makes this easier to see. The table below shows the <strong>top five levels</strong> of the BTCUSDT order book on Binance Spot, taken from the public depth endpoint on 26 November 2026 (update ID 103750421991).</p>\n<div data-block=\"table\"><table><thead><tr><th>Side</th><th>Price (USDT)</th><th>Size (BTC)</th></tr></thead><tbody><tr><td>Ask 5</td><td>60,595.41</td><td>0.20980</td></tr><tr><td>Ask 4</td><td>60,595.40</td><td>0.00018</td></tr><tr><td>Ask 3</td><td>60,595.14</td><td>0.01894</td></tr><tr><td>Ask 2</td><td>60,595.13</td><td>0.00235</td></tr><tr><td><strong>Ask 1 (best ask)</strong></td><td><strong>60,594.17</strong></td><td><strong>5.78768</strong></td></tr><tr><td><strong>Bid 1 (best bid)</strong></td><td><strong>60,594.16</strong></td><td><strong>0.62589</strong></td></tr><tr><td>Bid 2</td><td>60,594.15</td><td>0.00063</td></tr><tr><td>Bid 3</td><td>60,594.01</td><td>0.00027</td></tr><tr><td>Bid 4</td><td>60,594.00</td><td>0.01200</td></tr><tr><td>Bid 5</td><td>60,593.40</td><td>0.00010</td></tr></tbody></table>\n</div>\n<p><strong>Reference snapshot from the Binance Spot public API (top five of ten levels per side shown), taken on 26 November 2026. The book changes many times per second, so treat these figures as an illustration, not a quote.</strong></p>\n<h3 id=\"reading_the_spread_in_this_snapshot\">Reading The Spread In This Snapshot</h3>\n<p>The best bid is 60,594.16 and the best ask is 60,594.17, so the <strong>spread is 0.01 USDT</strong>. That is about 0.00002% of the price. A spread this tight is typical for the most traded pairs, and it is a sign of <strong>deep liquidity</strong>. Binance Academy notes that the larger the order book on both sides, the smaller the spread tends to be.</p>\n<p>On a thinly traded token the same gap can be far wider as a share of price, and the spread then becomes a large part of your cost. Compare it with the exchange fees in our guide to <a href=\"/en/maker-vs-taker-fees-crypto\">maker and taker fees</a>, because the spread is a cost on top of them.</p>\n<h2 id=\"3_how_do_you_read_depth_size_levels_and_the_depth_chart\">3. How Do You Read Depth: Size, Levels And The Depth Chart?</h2>\n<figure><img src=\"/assets/img/posts/media/2026/11/order-book-depth-chart-btcusdt-2.webp\" alt=\"BTCUSDT market depth chart from a real Binance snapshot: cumulative bid size in green, a 5.78768 BTC ask level in red\" width=\"1920\" height=\"1080\" loading=\"lazy\" decoding=\"async\"><figcaption>How Do You Read Depth: Size, Levels And The Depth Chart?</figcaption></figure>\n<p><strong>Depth</strong> means how much quantity is waiting at and near the market price. A book can show a tiny spread and still be thin if each level holds only a few cents' worth of coins. Reading depth means looking at <strong>size per level</strong> and at <strong>how far price must move to consume a given amount</strong>.</p>\n<h3 id=\"order_book_depth_crypto_traders_can_measure\">Order Book Depth Crypto Traders Can Measure</h3>\n<p>Two numbers are enough for a first check: the <strong>total size within a set distance of the price</strong> (for example the first 20 levels) and the <strong>price distance needed to absorb your order</strong>. The Binance guide to <a href=\"https://www.binance.com/en/academy/articles/bid-ask-spread-and-slippage-explained\">bid-ask spread and slippage</a> links both to cost: thin depth means a wider spread and more slippage.</p>\n<h3 id=\"how_the_market_depth_chart_shows_cumulative_size\">How The Market Depth Chart Shows Cumulative Size</h3>\n<p>Binance Academy explains the <strong>market depth chart</strong> as a picture of the same data. The x-axis shows price, the y-axis shows the <strong>cumulative volume</strong> of orders at each price, bids are drawn in green and asks in red. A steep line means a lot of size sits close to the market. A flat line means a thin book.</p>\n<h3 id=\"what_the_top_ten_levels_tell_you_and_what_they_do_not\">What The Top Ten Levels Tell You (And What They Do Not)</h3>\n<p>In the snapshot, the ten bid levels add up to <strong>0.65968 BTC</strong> and the ten ask levels to <strong>6.67525 BTC</strong>. That is a bid share of only about 9% of the visible size. It looks like heavy sell pressure, but two details change the story:</p>\n<ul><li><strong>One price level dominates each side.</strong> The best ask alone holds 5.78768 BTC, about 87% of the visible ask size. The best bid holds 0.62589 BTC, about 95% of the visible bid size. The API shows one total per price, so that may be one large order or several orders at the same price.</li><li><strong>The window is tiny.</strong> Ten bid levels span 2.71 USDT and ten ask levels span 2.07 USDT. That is less than 0.005% of the price.</li></ul>\n<p>So a ten-level view of a busy pair tells you about <strong>the next few seconds</strong>, not about the next move. The <a href=\"https://developers.binance.com/docs/binance-spot-api-docs/rest-api/market-data-endpoints\">Binance Spot API documentation</a> says the depth endpoint returns <strong>100 levels by default and up to 7,500</strong>, with a higher request weight for larger requests. Most trading interfaces let you choose how many levels to display, and you should widen the view before drawing any conclusion.</p>\n<h2 id=\"4_what_does_a_market_order_do_to_the_order_book\">4. What Does A Market Order Do To The Order Book?</h2>\n<p>A <strong>market order</strong> takes liquidity from the opposite side of the book, starting at the best price and moving outwards until the full size is filled. A <strong>limit order</strong> that does not cross the spread instead joins the book and waits. This is the single most useful idea for reading the screen, and it is the basis of the order types in our guide to <a href=\"/en/crypto-order-types-explained\">crypto order types</a>.</p>\n<p>Here is a worked example on the snapshot above.</p>\n<blockquote><p><strong>Average fill price = Total cost of all filled levels ÷ Total quantity filled</strong></p>\n</blockquote>\n<ol><li><strong>Buy 6 BTC at market.</strong> The order takes 5.78768 BTC at 60,594.17, then the remaining 0.21232 BTC from the next four levels. Total cost is about 363,565.28 USDT.</li><li><strong>Average price.</strong> Dividing 363,565.28 by 6 gives about <strong>60,594.21 USDT</strong>, only 0.04 USDT above the best ask.</li><li><strong>Sell 0.65 BTC at market.</strong> The order takes 0.62589 BTC at 60,594.16 and the rest from lower levels. The average fill is about <strong>60,594.12 USDT</strong>, 0.04 USDT below the best bid.</li></ol>\n<p><strong>These figures use the snapshot only. Real fills depend on how the book changes between the moment you see it and the moment your order reaches the exchange.</strong></p>\n<p>The lesson is not that slippage is always tiny. It is that <strong>BTCUSDT on a large exchange is deep</strong>, so a 6 BTC order barely moves it. Run the same maths on a thin pair and the average price can land several percent away from the best quote. A <a href=\"/en/what-is-a-post-only-order-crypto\">post-only order</a> avoids crossing the spread at all, because it is rejected instead of taking liquidity. A <a href=\"/en/what-is-a-reduce-only-order-crypto\">reduce-only order</a> is another order type that only reduces an existing position.</p>\n<h2 id=\"5_how_do_you_spot_walls_imbalance_and_thin_books\">5. How Do You Spot Walls, Imbalance And Thin Books?</h2>\n<figure><img src=\"/assets/img/posts/media/2026/11/order-book-walls-and-thin-books.webp\" alt=\"Order book wall: one tall glass slab standing above small thin levels in a thin crypto order book\" width=\"1920\" height=\"1080\" loading=\"lazy\" decoding=\"async\"><figcaption>How Do You Spot Walls, Imbalance And Thin Books?</figcaption></figure>\n<p>You spot these three patterns by comparing <strong>size across levels</strong> and <strong>between the two sides</strong>. Each one is a reading of the current book, not a forecast.</p>\n<h3 id=\"buy_walls_and_sell_walls\">Buy Walls And Sell Walls</h3>\n<p>A <strong>wall</strong> is an unusually large order at one price. Traders watch walls because a big resting bid may absorb selling at that level, and a big resting ask may absorb buying. Binance Academy describes buy walls and sell walls in exactly this way, as levels that may stop price moving past them.</p>\n<p>Look at three things before you give a wall any weight:</p>\n<ul><li><strong>Size relative to its neighbours:</strong> a wall is only meaningful when it is far larger than the surrounding levels.</li><li><strong>Distance from the market:</strong> a wall far from the price may never be tested.</li><li><strong>Persistence:</strong> does it stay while price approaches it, or does it vanish?</li></ul>\n<h3 id=\"order_book_imbalance\">Order Book Imbalance</h3>\n<p><strong>Order book imbalance</strong> compares the total size on the bid side with the ask side over a chosen number of levels. A simple version is:</p>\n<blockquote><p><strong>Bid share = Total bid size ÷ (Total bid size + Total ask size)</strong></p>\n</blockquote>\n<p>A bid share above 50% means more visible buy size, and below 50% means more visible sell size. In the snapshot it is about 9%. Remember that the figure depends on <strong>how many levels you include</strong> and on single large price levels, such as the 5.78768 BTC ask above.</p>\n<h3 id=\"thin_books\">Thin Books</h3>\n<p>A <strong>thin book</strong> has small size at each level and wide gaps between prices. The warning signs are a wide spread, big jumps between neighbouring prices and a depth chart that is nearly flat. In these conditions, market orders slip more, and stop orders can fill far from their trigger. Our guide to a <a href=\"/en/crypto-liquidation-heatmap-how-to-read\">liquidation heatmap</a> shows another way thin liquidity matters, because forced closings hit the book hard when depth is poor.</p>\n<h2 id=\"6_why_cant_you_fully_trust_the_order_book\">6. Why Can't You Fully Trust The Order Book?</h2>\n<p>You cannot fully trust the order book because it shows <strong>intentions, not trades</strong>, and intentions can change in a fraction of a second. Binance Academy warns that orders can be placed and removed easily, and that buy walls and sell walls are sometimes used to create <strong>false impressions of supply and demand</strong>. Such orders may be cancelled quickly once the desired price movement occurs.</p>\n<p>The main limits are:</p>\n<ul><li><strong>Orders can be cancelled instantly.</strong> A wall that looks solid can disappear as price approaches.</li><li><strong>The book is per exchange.</strong> The BTCUSDT book on one exchange is not the whole market. Other venues, and the futures market, have separate books.</li><li><strong>Not everything is displayed.</strong> Where an exchange offers order types that hide part of the size, you only see the visible part.</li><li><strong>Snapshots go stale.</strong> By the time you read a level, the book has updated many times.</li><li><strong>Spot and futures differ.</strong> Futures prices are also influenced by funding and open interest, which the book does not show. Our explainer on <a href=\"/en/what-is-open-interest-crypto-futures\">open interest in crypto futures</a> covers that missing context.</li></ul>\n<p>The practical rule is to treat the order book as <strong>one input</strong>. Combine it with price action, volume and your own risk limits. Binance Academy itself says the order book should be used together with other tools.</p>\n<h2 id=\"7_how_can_you_use_the_order_book_in_a_simple_routine\">7. How Can You Use The Order Book In A Simple Routine?</h2>\n<p>A sensible routine uses the order book to <strong>check cost and risk before you place an order</strong>, not to predict direction. These steps work on any exchange:</p>\n<ol><li><strong>Read the spread.</strong> Compare best bid and best ask, and note the gap as a percentage of price.</li><li><strong>Widen the view.</strong> Show at least the top 20 to 50 levels, or open the depth chart.</li><li><strong>Estimate your fill.</strong> Add up the levels your order would consume and calculate the average price with the formula above.</li><li><strong>Choose the order type.</strong> If the fill looks poor, use a limit order or split the order into smaller pieces.</li><li><strong>Re-check just before sending.</strong> The book may have moved while you were calculating.</li></ol>\n<h2 id=\"frequently_asked_questions_faq_about_reading_a_crypto_order_book\">Frequently Asked Questions (FAQ) About Reading A Crypto Order Book</h2>\n<div data-block=\"faq\"><details open><summary><h3 id=\"what_is_the_difference_between_an_order_book_and_a_depth_chart\">What Is The Difference Between An Order Book And A Depth Chart?</h3>\n</summary><div data-role=\"answer\"><p>The <strong>order book</strong> is the table of prices and sizes. The <strong>depth chart</strong> is a graph of the same data with price on the x-axis and cumulative size on the y-axis. The table is better for exact numbers at the top of the book. The chart is better for seeing walls, gaps and the overall shape of liquidity at a glance.</p>\n</div>\n</details>\n<details><summary><h3 id=\"does_a_bigger_bid_side_mean_price_will_go_up\">Does A Bigger Bid Side Mean Price Will Go Up?</h3>\n</summary><div data-role=\"answer\"><p>No. A larger bid side only means more <strong>visible buy size</strong> at that moment. Orders can be cancelled, and one large order can distort the total. Market buy orders and sell orders keep arriving, so imbalance describes the current queue, not where price must go next.</p>\n</div>\n</details>\n<details><summary><h3 id=\"why_does_my_market_order_fill_at_a_different_price\">Why Does My Market Order Fill At A Different Price?</h3>\n</summary><div data-role=\"answer\"><p>A market order walks through the book from the best price outward, so a larger order fills at <strong>several prices</strong> and the average moves away from the quote you saw. The book can also change between your click and the fill. Splitting the order or using a limit order reduces the effect.</p>\n</div>\n</details>\n<details><summary><h3 id=\"are_buy_walls_and_sell_walls_reliable_signals\">Are Buy Walls And Sell Walls Reliable Signals?</h3>\n</summary><div data-role=\"answer\"><p>Not on their own. A wall can hold price, but it can also be <strong>cancelled or moved</strong> before price arrives. Check whether it persists, how large it is next to nearby levels and whether trades actually happen against it before giving it weight.</p>\n</div>\n</details>\n<details><summary><h3 id=\"how_many_levels_of_the_order_book_should_i_look_at\">How Many Levels Of The Order Book Should I Look At?</h3>\n</summary><div data-role=\"answer\"><p>For a quick cost check, the <strong>top 10 to 20 levels</strong> are enough. To judge liquidity or a large order, look at 50 levels or more, or use the depth chart. On a liquid pair such as BTCUSDT, ten levels may cover only a few dollars, as the snapshot above shows.</p>\n</div>\n</details>\n</div>\n<h2 id=\"conclusion_use_the_order_book_to_measure_cost_not_to_guess_direction\">Conclusion: Use The Order Book To Measure Cost, Not To Guess Direction</h2>\n<p>Reading a <strong>crypto order book</strong> comes down to a short list: find the best bid and ask, measure the spread, check how much size sits near the market, and work out the average price your order would get. Walls and imbalance are useful context, but they can be cancelled in an instant, so they never replace risk limits. Start by checking the spread and your estimated fill on every order, then build further from our guide to <a href=\"/en/crypto-order-types-explained\">crypto order types</a>.</p>\n<blockquote><p><strong>Disclaimer:</strong> This content is compiled by BackComTrader for information only and is not investment advice. Crypto trading carries a high risk of loss, and rules differ by country, so check what applies where you live before you trade. Figures from the snapshot are illustrative and change continuously.</p>\n</blockquote>\n<aside data-block=\"top-brokers\" aria-label=\"Top Trusted Forex Brokers 2026\"><p data-role=\"badge\">★ Recommended</p>\n<p data-role=\"title\">Top Trusted Forex Brokers 2026</p>\n<ul><li><a href=\"https://go.backcom.io/exness\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/01/exness.webp\" alt=\"Exness\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Exness</strong><span data-role=\"rating\">4.9</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://go.backcom.io/xm\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/12/xm.webp\" alt=\"XM\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>XM</strong><span data-role=\"rating\">4.8</span><span data-role=\"label\">90% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://go.backcom.io/hfm\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/05/hfm.webp\" alt=\"HFM\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>HFM</strong><span data-role=\"rating\">4.7</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://go.backcom.io/vantage\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/03/idQAXq_VIl_logos.webp\" alt=\"Vantage\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Vantage</strong><span data-role=\"rating\">4.6</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://ic.com/?camp=95095\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/08/ICMarkets.webp\" alt=\"IC Markets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>IC Markets</strong><span data-role=\"rating\">4.6</span><span data-role=\"label\">$4 / lot Rebate</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://vtm.pro/la5-com/vi/0kpZyuRX\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/04/vtmarkets.webp\" alt=\"VTMarkets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>VTMarkets</strong><span data-role=\"rating\">4.5</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://go.backcom.io/ecmarkets\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/04/ec-markets.webp\" alt=\"ECMarkets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>ECMarkets</strong><span data-role=\"rating\">4.4</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://ultgo.com/la-com/ENGLISH/BX0KiiF3\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/12/ultima.webp\" alt=\"Ultima\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Ultima</strong><span data-role=\"rating\">4.4</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li></ul>\n</aside>",
+ "faq": [
+  {
+   "q": "What Is The Difference Between An Order Book And A Depth Chart?",
+   "a": "The order book is the table of prices and sizes. The depth chart is a graph of the same data with price on the x-axis and cumulative size on the y-axis. The table is better for exact numbers at the top of the book. The chart is better for seeing walls, gaps and the overall shape of liquidity at a glance."
+  },
+  {
+   "q": "Does A Bigger Bid Side Mean Price Will Go Up?",
+   "a": "No. A larger bid side only means more visible buy size at that moment. Orders can be cancelled, and one large order can distort the total. Market buy orders and sell orders keep arriving, so imbalance describes the current queue, not where price must go next."
+  },
+  {
+   "q": "Why Does My Market Order Fill At A Different Price?",
+   "a": "A market order walks through the book from the best price outward, so a larger order fills at several prices and the average moves away from the quote you saw. The book can also change between your click and the fill. Splitting the order or using a limit order reduces the effect."
+  },
+  {
+   "q": "Are Buy Walls And Sell Walls Reliable Signals?",
+   "a": "Not on their own. A wall can hold price, but it can also be cancelled or moved before price arrives. Check whether it persists, how large it is next to nearby levels and whether trades actually happen against it before giving it weight."
+  },
+  {
+   "q": "How Many Levels Of The Order Book Should I Look At?",
+   "a": "For a quick cost check, the top 10 to 20 levels are enough. To judge liquidity or a large order, look at 50 levels or more, or use the depth chart. On a liquid pair such as BTCUSDT, ten levels may cover only a few dollars, as the snapshot above shows."
+  }
+ ],
+ "related": [
+  "average-entry-price-crypto-futures-formula",
+  "okx-funding-rate-schedule-formula",
+  "sideways-market-forex-spot-range-trade"
+ ],
+ "alternates": {
+  "en": "/en/how-to-read-a-crypto-order-book"
+ },
+ "blocks": [
+  "faq",
+  "table",
+  "top-brokers"
+ ],
+ "source": "https://backcom.io/en/how-to-read-a-crypto-order-book",
+ "listReadingMinutes": 13,
+ "images": [
+  "/assets/img/posts/media/2026/11/what-is-a-crypto-order-book-bids-and-asks.webp",
+  "/assets/img/posts/media/2026/11/bid-ask-spread-order-book-explained.webp",
+  "/assets/img/posts/media/2026/11/order-book-depth-chart-btcusdt-2.webp",
+  "/assets/img/posts/media/2026/11/order-book-walls-and-thin-books.webp",
+  "/assets/img/posts/uploads/2026/01/exness.webp",
+  "/assets/img/posts/uploads/2025/12/xm.webp",
+  "/assets/img/posts/uploads/2025/05/hfm.webp",
+  "/assets/img/posts/uploads/2026/03/idQAXq_VIl_logos.webp",
+  "/assets/img/posts/uploads/2026/08/ICMarkets.webp",
+  "/assets/img/posts/uploads/2026/04/vtmarkets.webp",
+  "/assets/img/posts/uploads/2026/04/ec-markets.webp",
+  "/assets/img/posts/uploads/2025/12/ultima.webp"
+ ]
+}

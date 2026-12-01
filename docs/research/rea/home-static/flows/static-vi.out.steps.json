@@ -1,0 +1,326 @@
+[
+ {
+  "id": "home-load",
+  "do": "goto",
+  "t": 9,
+  "read": {
+   "ck": "{\"bar\":false,\"panel\":false,\"switches\":[],\"overflow\":\"\",\"consent\":null,\"gaCookies\":[\"_ga\",\"_ga_8NLTVFVY00\"]}"
+  }
+ },
+ {
+  "id": "disclaimer-esc",
+  "do": "press",
+  "t": 3382,
+  "read": {
+   "ck": "{\"bar\":true,\"panel\":false,\"switches\":[],\"overflow\":\"\",\"consent\":null,\"gaCookies\":[\"_ga\",\"_ga_8NLTVFVY00\"]}",
+   "disc": "1796097564210"
+  }
+ },
+ {
+  "id": "cookie-customize",
+  "do": "click",
+  "t": 4135,
+  "read": {
+   "ck": "{\"bar\":true,\"panel\":true,\"switches\":[\"analytics:true\",\"marketing:false\"],\"overflow\":\"hidden\",\"consent\":null,\"gaCookies\":[\"_ga\",\"_ga_8NLTVFVY00\"]}"
+  }
+ },
+ {
+  "id": "cookie-toggle-marketing",
+  "do": "click",
+  "t": 4866,
+  "read": {
+   "ck": "{\"bar\":true,\"panel\":true,\"switches\":[\"analytics:true\",\"marketing:true\"],\"overflow\":\"hidden\",\"consent\":null,\"gaCookies\":[\"_ga\",\"_ga_8NLTVFVY00\"]}"
+  }
+ },
+ {
+  "id": "cookie-esc",
+  "do": "press",
+  "t": 5391,
+  "read": {
+   "ck": "{\"bar\":true,\"panel\":false,\"switches\":[],\"overflow\":\"\",\"consent\":null,\"gaCookies\":[\"_ga\",\"_ga_8NLTVFVY00\"]}"
+  }
+ },
+ {
+  "id": "cookie-customize-2",
+  "do": "click",
+  "t": 5809,
+  "read": {
+   "ck": "{\"bar\":true,\"panel\":true,\"switches\":[\"analytics:true\",\"marketing:false\"],\"overflow\":\"hidden\",\"consent\":null,\"gaCookies\":[\"_ga\",\"_ga_8NLTVFVY00\"]}"
+  }
+ },
+ {
+  "id": "cookie-save",
+  "do": "click",
+  "t": 6273,
+  "read": {
+   "ck": "{\"bar\":false,\"panel\":false,\"switches\":[],\"overflow\":\"\",\"consent\":\"{\\\"rev\\\":2,\\\"ts\\\":1796097567177,\\\"analytics\\\":true,\\\"marketing\\\":false}\",\"gaCookies\":[\"_ga\",\"_ga_8NLTVFVY00\"]}"
+  }
+ },
+ {
+  "id": "cookie-reopen-hash",
+  "do": "goto",
+  "t": 6875,
+  "read": {
+   "ck": "{\"bar\":false,\"panel\":true,\"switches\":[\"analytics:true\",\"marketing:false\"],\"overflow\":\"hidden\",\"consent\":\"{\\\"rev\\\":2,\\\"ts\\\":1796097567177,\\\"analytics\\\":true,\\\"marketing\\\":false}\",\"gaCookies\":[\"_ga\",\"_ga_8NLTVFVY00\"]}"
+  }
+ },
+ {
+  "id": "cookie-reject-all",
+  "do": "click",
+  "t": 8098,
+  "read": {
+   "ck": "{\"bar\":false,\"panel\":false,\"switches\":[],\"overflow\":\"\",\"consent\":\"{\\\"rev\\\":2,\\\"ts\\\":1796097568995,\\\"analytics\\\":false,\\\"marketing\\\":false}\",\"gaCookies\":[]}"
+  }
+ },
+ {
+  "id": "cookie-footer-btn",
+  "do": "click",
+  "t": 8705,
+  "read": {
+   "ck": "{\"bar\":false,\"panel\":true,\"switches\":[\"analytics:false\",\"marketing:false\"],\"overflow\":\"hidden\",\"consent\":\"{\\\"rev\\\":2,\\\"ts\\\":1796097568995,\\\"analytics\\\":false,\\\"marketing\\\":false}\",\"gaCookies\":[]}"
+  }
+ },
+ {
+  "id": "cookie-accept-all",
+  "do": "click",
+  "t": 9290,
+  "read": {
+   "ck": "{\"bar\":false,\"panel\":false,\"switches\":[],\"overflow\":\"\",\"consent\":\"{\\\"rev\\\":2,\\\"ts\\\":1796097570044,\\\"analytics\\\":true,\\\"marketing\\\":true}\",\"gaCookies\":[]}"
+  }
+ },
+ {
+  "id": "cookie-preview",
+  "do": "goto",
+  "t": 9750,
+  "read": {
+   "ck": "{\"bar\":true,\"panel\":false,\"switches\":[],\"overflow\":\"\",\"consent\":\"{\\\"rev\\\":2,\\\"ts\\\":1796097570044,\\\"analytics\\\":true,\\\"marketing\\\":true}\",\"gaCookies\":[\"_ga\",\"_ga_8NLTVFVY00\"]}",
+   "tag": "Xem trước"
+  }
+ },
+ {
+  "id": "about",
+  "do": "goto",
+  "t": 12743,
+  "read": {
+   "summary": "{\"path\":\"/vi/about-us\",\"title\":\"Về Chúng Tôi – Backcom.io | Nền Tảng Hoàn Phí Forex & Crypto\",\"h1\":\"Đồng Hành Cùng Cộng Đồng Trader Forex & Crypto\",\"canonical\":\"https://backcom.io/vi/about-us\",\"alternates\":[\"en=/en/about-us\",\"vi=/vi/about-us\",\"ko=/ko/about-us\",\"fr=/fr/about-us\",\"id=/id/about-us\",\"th=/th/about-us\",\"ja=/ja/about-us\",\"ms=/ms/about-us\",\"ar=/ar/about-us\",\"pt=/pt/about-us\",\"uz=/uz/about-us\",\"hi=/hi/about-us\",\"ur=/ur/about-us\",\"bn=/bn/about-us\",\"am=/am/about-us\",\"x-default=/en/about-us\"],\"forms\":[],\"buttons\":[],\"details\":0,\"dialogs\":0,\"copy\":[],\"downloads\":[],\"tracks\":[\"cta_click:about_hero_start\",\"cta_click:about_eco_rebates\",\"cta_click:about_eco_app\",\"cta_click:about_eco_academy\",\"cta_click:about_eco_tools\",\"cta_click:about_eco_club\",\"cta_click:review_myfxbook_about\",\"cta_click:review_trustpilot_about\",\"cta_click:about_cta_rebates\"],\"ext\":[\"https://app.backcom.io/vi/register\",\"https://app.backcom.io/vi/dashboard/academy\",\"https://t.me/BackcomTradingClub\",\"https://www.myfxbook.com/reviews/rebate-programs/backcom/3372268,1\",\"https://www.trustpilot.com/review/backcom.io\"],\"rv\":0,\"countups\":[\" (mở tab mới)\",\" (mở tab mới)\"]}"
+  }
+ },
+ {
+  "id": "contact",
+  "do": "goto",
+  "t": 14861,
+  "read": {
+   "summary": "{\"path\":\"/vi/contact-us\",\"title\":\"Liên Hệ Backcom.io: Tư Vấn Hoàn Phí 1-1 | Backcom.io\",\"h1\":\"Liên Hệ Backcom.io\",\"canonical\":\"https://backcom.io/vi/contact-us\",\"alternates\":[\"en=/en/contact-us\",\"vi=/vi/contact-us\",\"ko=/ko/contact-us\",\"fr=/fr/contact-us\",\"id=/id/contact-us\",\"th=/th/contact-us\",\"ja=/ja/contact-us\",\"ms=/ms/contact-us\",\"ar=/ar/contact-us\",\"pt=/pt/contact-us\",\"uz=/uz/contact-us\",\"hi=/hi/contact-us\",\"ur=/ur/contact-us\",\"bn=/bn/contact-us\",\"am=/am/contact-us\",\"x-default=/en/contact-us\"],\"forms\":[],\"buttons\":[],\"details\":4,\"dialogs\":0,\"copy\":[],\"downloads\":[],\"tracks\":[\"cta_click:contact_hero_telegram\",\"cta_click:contact_hero_zalo\",\"cta_click:contact_card_telegram\",\"cta_click:contact_card_zalo\",\"cta_click:contact_card_email\",\"cta_click:contact_card_facebook\"],\"ext\":[\"https://app.backcom.io/vi/login\",\"https://t.me/BackcomTradingClub\",\"https://www.facebook.com/backcom.io\",\"https://www.tiktok.com/@backcom.io\",\"https://x.com/backcom_io\",\"https://www.youtube.com/@backcomio\"],\"rv\":0,\"countups\":[]}"
+  }
+ },
+ {
+  "id": "vip",
+  "do": "goto",
+  "t": 16908,
+  "read": {
+   "summary": "{\"path\":\"/vi/vip\",\"title\":\"Chương Trình VIP & Whale: Thưởng Volume | Backcom.io\",\"h1\":\"Chương Trình Ưu Đãi Dành Cho Whale/VIP\",\"canonical\":\"https://backcom.io/vi/vip\",\"alternates\":[\"en=/en/vip\",\"vi=/vi/vip\",\"ko=/ko/vip\",\"x-default=/en/vip\"],\"forms\":[],\"buttons\":[],\"details\":0,\"dialogs\":0,\"copy\":[],\"downloads\":[],\"tracks\":[],\"ext\":[\"https://t.me/TM_Backcom\"],\"rv\":0,\"countups\":[\"100+\",\"$200K+\",\"98.6%\"]}"
+  }
+ },
+ {
+  "id": "partner",
+  "do": "goto",
+  "t": 20319,
+  "read": {
+   "summary": "{\"path\":\"/vi/partner\",\"title\":\"Đối Tác IB Backcom.io: Chia Sẻ Hoa Hồng Sàn | Backcom.io\",\"h1\":\"Trở Thành Đối Tác Của Backcom.io\",\"canonical\":\"https://backcom.io/vi/partner\",\"alternates\":[\"vi=/vi/partner\",\"en=/en/partner\",\"ko=/ko/partner\",\"fr=/fr/partner\",\"id=/id/partner\",\"th=/th/partner\",\"ja=/ja/partner\",\"ms=/ms/partner\",\"ar=/ar/partner\",\"pt=/pt/partner\",\"uz=/uz/partner\",\"hi=/hi/partner\",\"ur=/ur/partner\",\"bn=/bn/partner\",\"am=/am/partner\",\"x-default=/en/partner\"],\"forms\":[\"grid gap-4 sm:grid-cols-2:fieldset,partnerType,partnerType,partnerType,partnerType,partnerType,name,email,phone,telegram,website,submit\"],\"buttons\":[\"Gửi Đăng Ký\"],\"details\":4,\"dialogs\":0,\"copy\":[],\"downloads\":[],\"tracks\":[\"cta_click:partner_hero_apply\",\"cta_click:partner_hero_telegram\"],\"ext\":[],\"rv\":0,\"countups\":[]}"
+  }
+ },
+ {
+  "id": "partner-submit-empty",
+  "do": "click",
+  "t": 22417,
+  "read": {
+   "s": "{\"valid\":false,\"firstInvalid\":\"\",\"msg\":\"\"}"
+  }
+ },
+ {
+  "id": "partner-chip",
+  "do": "click",
+  "t": 22831,
+  "read": {
+   "s": "[\"kol:false\",\"community:false\",\"ib:true\",\"edu:false\",\"other:false\"]"
+  }
+ },
+ {
+  "id": "partner-bad-phone",
+  "do": "fill",
+  "t": 23113,
+  "read": {
+   "s": "{\"phoneValid\":false,\"pattern\":\"[+0-9 .\\\\(\\\\)\\\\-]{6,32}\"}"
+  }
+ },
+ {
+  "id": "referral",
+  "do": "goto",
+  "t": 23261,
+  "read": {
+   "summary": "{\"path\":\"/vi/chuong-trinh-gioi-thieu\",\"title\":\"Giới Thiệu Bạn Bè Nhận Thưởng Tới $100/Lượt | Backcom.io\",\"h1\":\"Chương Trình Giới Thiệu Bạn Bè\",\"canonical\":\"https://backcom.io/vi/chuong-trinh-gioi-thieu\",\"alternates\":[\"en=/en/refer-a-friend\",\"vi=/vi/chuong-trinh-gioi-thieu\",\"ko=/ko/refer-a-friend\",\"x-default=/en/refer-a-friend\"],\"forms\":[],\"buttons\":[],\"details\":0,\"dialogs\":0,\"copy\":[],\"downloads\":[],\"tracks\":[],\"ext\":[\"https://app.backcom.io/dashboard/referral\"],\"rv\":0,\"countups\":[]}"
+  }
+ },
+ {
+  "id": "signup",
+  "do": "goto",
+  "t": 25300,
+  "read": {
+   "summary": "{\"path\":\"/vi/dang-ky-hoan-phi\",\"title\":\"Đăng Ký Hoàn Phí Giao Dịch Miễn Phí 1-1 | Backcom.io\",\"h1\":\"Đăng Ký Nhận Hoàn Phí Tại Backcom.io\",\"canonical\":\"https://backcom.io/vi/dang-ky-hoan-phi\",\"alternates\":[\"en=/en/rebate-signup\",\"vi=/vi/dang-ky-hoan-phi\",\"ko=/ko/rebate-signup\",\"fr=/fr/rebate-signup\",\"id=/id/rebate-signup\",\"th=/th/rebate-signup\",\"ja=/ja/rebate-signup\",\"ms=/ms/rebate-signup\",\"ar=/ar/rebate-signup\",\"pt=/pt/rebate-signup\",\"uz=/uz/rebate-signup\",\"hi=/hi/rebate-signup\",\"ur=/ur/rebate-signup\",\"bn=/bn/rebate-signup\",\"am=/am/rebate-signup\",\"x-default=/en/rebate-signup\"],\"forms\":[\"bcf-form:name,email,phone,telegram,exchange,website,submit\"],\"buttons\":[\"Đăng Ký Nhận Hoàn Phí\"],\"details\":0,\"dialogs\":0,\"copy\":[],\"downloads\":[],\"tracks\":[],\"ext\":[],\"rv\":0,\"countups\":[]}"
+  }
+ },
+ {
+  "id": "signup-success",
+  "do": "goto",
+  "t": 27581,
+  "read": {
+   "summary": "{\"path\":\"/vi/dang-ky-hoan-phi-giao-dich-thanh-cong\",\"title\":\"Đăng Ký Hoàn Phí Giao Dịch Thành Công - Backcom.io\",\"h1\":\"Cảm Ơn Bạn!\",\"alternates\":[\"en=/en/rebate-signup-success\",\"vi=/vi/dang-ky-hoan-phi-giao-dich-thanh-cong\",\"ko=/ko/rebate-signup-success\",\"x-default=/en/rebate-signup-success\"],\"forms\":[],\"buttons\":[],\"details\":0,\"dialogs\":0,\"copy\":[],\"downloads\":[],\"tracks\":[],\"ext\":[\"https://zalo.me/0358360365\",\"https://t.me/TM_Backcom\",\"https://t.me/BackcomOfficialBot\",\"https://t.me/+T-E94mdWyrBiNDA1\",\"https://t.me/BackcomTradingClub\",\"https://www.facebook.com/backcom.io\",\"https://x.com/backcom_io\",\"https://www.youtube.com/@backcomvn\",\"https://www.tiktok.com/backcomvn\"],\"rv\":0,\"countups\":[\"Telegram\",\"Facebook\",\"Twitter\",\"Youtube\",\"Tiktok\"]}",
+   "robots": "noindex, follow",
+   "text": "Cảm Ơn Bạn!\nCảm Ơn Bạn Đã Đăng Ký Tư Vấn\n\nChúng tôi đã tiếp nhận thông tin và sẽ gửi hướng dẫn chi tiết qua email sớm nhất. Hãy nhớ kiểm tra email (Inbox/Spam/Promotions) để không bỏ lỡ quyền lợi nhé!\n\nNếu bạn cần hỗ trợ nhanh, hãy liên hệ trực tiếp với đội ngũ hỗ trợ của chúng tôi.\n\nZalo: 0358.360.365\nTelegram Chat\nTrải Nghiệm Bot Hoàn Phí Ngay\n\n10K+ Trader Đã Sử Dụng\n\nTham Gia Vào Nhóm Trading\n\nKèo Futures Hàng Ngày Cực Chất \n\nTham Gia Ngay\nTham Gia Cộng Đồng Backcom\nĐể Cập Nhật Tin Tức Mới Nhất\nTelegram\nFacebook\nTwitter\nYoutube\nTiktok\nQuay Về Trang Chủ"
+  }
+ },
+ {
+  "id": "copy-trading",
+  "do": "goto",
+  "t": 29631,
+  "read": {
+   "summary": "{\"path\":\"/vi/copy-trading\",\"title\":\"Copy Trade Forex Có Hoàn Phí: Sắp Ra Mắt | Backcom.io\",\"h1\":\"Copy Trading\",\"canonical\":\"https://backcom.io/vi/copy-trading\",\"alternates\":[\"en=/en/copy-trading\",\"vi=/vi/copy-trading\",\"ko=/ko/copy-trading\",\"x-default=/en/copy-trading\"],\"forms\":[],\"buttons\":[],\"details\":0,\"dialogs\":0,\"copy\":[],\"downloads\":[],\"tracks\":[],\"ext\":[],\"rv\":0,\"countups\":[]}"
+  }
+ },
+ {
+  "id": "community",
+  "do": "goto",
+  "t": 31635,
+  "read": {
+   "summary": "{\"path\":\"/vi/cong-dong\",\"title\":\"Cộng Đồng Trader Telegram, YouTube, TikTok | Backcom.io\",\"h1\":\"Cộng Đồng Backcom.io\",\"canonical\":\"https://backcom.io/vi/cong-dong\",\"alternates\":[\"vi=/vi/cong-dong\",\"en=/en/community\",\"ko=/ko/community\",\"fr=/fr/community\",\"id=/id/community\",\"th=/th/community\",\"ja=/ja/community\",\"ms=/ms/community\",\"ar=/ar/community\",\"pt=/pt/community\",\"uz=/uz/community\",\"hi=/hi/community\",\"ur=/ur/community\",\"bn=/bn/community\",\"am=/am/community\",\"x-default=/en/community\"],\"forms\":[],\"buttons\":[\"Xem Video Mới Nhất\",\"Xem Video Mới Nhất\",\"Xem Video Mới Nhất\"],\"details\":0,\"dialogs\":0,\"copy\":[],\"downloads\":[],\"tracks\":[\"cta_click:community_hero_telegram\",\"cta_click:community_hero_second\",\"cta_click:community_tg_post\",\"cta_click:community_tg_card_open\",\"cta_click:community_tg_main\",\"cta_click:community_tg_forex\",\"cta_click:community_tg_folder\",\"cta_click:community_tg_support\",\"cta_click:community_follow_telegram\",\"cta_click:community_follow_yt-main\",\"cta_click:community_follow_yt-shorts\",\"cta_click:community_follow_tt-main\",\"cta_click:community_follow_tt-jack\",\"cta_click:community_follow_tt-cgdd\",\"cta_click:community_follow_facebook\",\"cta_click:community_follow_x\",\"cta_click:community_yt_subscribe\",\"cta_click:community_yt_video\",\"cta_click:community_yt_short\",\"cta_click:community_tiktok_follow_backcomio\",\"cta_click:community_tiktok_load\",\"cta_click:community_tiktok_follow_traderphongtro\",\"cta_click:community_tiktok_follow_cgdudinh\",\"cta_click:community_final_telegram\"],\"ext\":[\"https://t.me/BackcomTradingClub\",\"https://t.me/addlist/rNnWuoFlNI01MDE9\",\"https://t.me/BackcomTradingClub/3629\",\"https://t.me/BackcomTradingClub/3626\",\"https://t.me/BackcomTradingClub/3616\",\"https://t.me/+E1NRq9da-H5hYzA1\",\"https://www.youtube.com/@backcomio\",\"https://www.youtube.com/@backcomvn\",\"https://www.tiktok.com/@backcom.io\",\"https://www.tiktok.com/@traderphongtro\",\"https://www.tiktok.com/@cgdudinh\",\"https://www.facebook.com/backcom.io\",\"https://x.com/backcom_io\",\"https://www.youtube.com/watch?v=Rlsz7BaI5Rs\",\"https://www.youtube.com/watch?v=Uplu1P-LYps\",\"https://www.youtube.com/watch?v=06DazMIO1SQ\",\"https://www.youtube.com/watch?v=0AZ9sW-83jE\",\"https://www.youtube.com/watch?v=98AZFPJhKAk\",\"https://www.youtube.com/watch?v=K1prUKvCFns\",\"https://www.youtube.com/shorts/wVAmWF-K9nw\",\"https://www.youtube.com/shorts/7YoTJsWudqw\",\"https://www.youtube.com/shorts/S1ps0LA92i8\",\"https://www.youtube.com/shorts/8UtldAhgS-E\",\"https://www.youtube.com/shorts/IBDxtY5vPcI\",\"https://www.youtube.com/shorts/xck0D6ezoyI\"],\"rv\":0,\"countups\":[]}"
+  }
+ },
+ {
+  "t": 33923,
+  "console": "warning",
+  "text": "[Meta Pixel] - You are attempting to send an unverified event. The event was suppressed. Go to Events Manager to learn more."
+ },
+ {
+  "t": 34531,
+  "console": "error",
+  "text": "Failed to load resource: the server responded with a status of 400 ()"
+ },
+ {
+  "t": 34614,
+  "console": "error",
+  "text": "Failed to load resource: the server responded with a status of 400 ()"
+ },
+ {
+  "t": 36050,
+  "console": "error",
+  "text": "Permissions policy violation: accelerometer is not allowed in this document."
+ },
+ {
+  "t": 36050,
+  "console": "warning",
+  "text": "The devicemotion events are blocked by permissions policy. See https://github.com/w3c/webappsec-permissions-policy/blob/master/features.md#sensor-features"
+ },
+ {
+  "t": 36079,
+  "console": "error",
+  "text": "Permissions policy violation: accelerometer is not allowed in this document."
+ },
+ {
+  "t": 36079,
+  "console": "warning",
+  "text": "The devicemotion events are blocked by permissions policy. See https://github.com/w3c/webappsec-permissions-policy/blob/master/features.md#sensor-features"
+ },
+ {
+  "t": 36135,
+  "console": "error",
+  "text": "Permissions policy violation: accelerometer is not allowed in this document."
+ },
+ {
+  "t": 36135,
+  "console": "warning",
+  "text": "The devicemotion events are blocked by permissions policy. See https://github.com/w3c/webappsec-permissions-policy/blob/master/features.md#sensor-features"
+ },
+ {
+  "id": "community-tiktok-load",
+  "do": "click",
+  "t": 33874,
+  "read": {
+   "s": "{\"frames\":3,\"embedScript\":true,\"iframes\":[\"https://www.tiktok.com/embed/@backcom.io?lang=en-US&referrer=https%3A%2F%2Fbackc\",\"https://www.tiktok.com/embed/@traderphongtro?lang=en-US&referrer=https%3A%2F%2Fb\",\"https://www.tiktok.com/embed/@cgdudinh?lang=en-US&referrer=https%3A%2F%2Fbackcom\"]}"
+  }
+ },
+ {
+  "id": "brand",
+  "do": "goto",
+  "t": 36438,
+  "read": {
+   "summary": "{\"path\":\"/vi/brand-assets\",\"title\":\"Bộ Nhận Diện Thương Hiệu: Logo, Màu, Quy Tắc | Backcom.io\",\"h1\":\"Bộ Nhận Diện Thương Hiệu Backcom.io\",\"canonical\":\"https://backcom.io/vi/brand-assets\",\"alternates\":[\"vi=/vi/brand-assets\",\"en=/en/brand-assets\",\"ko=/ko/brand-assets\",\"x-default=/en/brand-assets\"],\"forms\":[],\"buttons\":[\"Sao chép Lime #8DFF08\",\"Sao chép Mint #08FFB5\",\"Sao chép Nền Tối #090A08\",\"Sao chép Chữ Sáng #F4F6F0\",\"Sao chép Xanh Đậm #071400\",\"Sao chép Lime Trên Nền Sáng #3A7D00\",\"Sao chép Dải Chuyển Màu Nút Chính\",\"Sao chép Giới Thiệu Ngắn Về Backcom.io: \",\"Sao chép Giới Thiệu Ngắn Về Backcom.io: \"],\"details\":0,\"dialogs\":0,\"copy\":[],\"downloads\":[\"/brand/kit/backcomio-brand-assets.zip\",\"/brand/kit/backcomio-logo-lime.png\",\"/brand/kit/backcomio-logo-lime.svg\",\"/brand/kit/backcomio-logo-white.png\",\"/brand/kit/backcomio-logo-white.svg\",\"/brand/kit/backcomio-logo-black.png\",\"/brand/kit/backcomio-logo-black.svg\",\"/brand/kit/backcomio-lockup-lime.png\",\"/brand/kit/backcomio-lockup-lime.svg\",\"/brand/kit/backcomio-lockup-white.png\",\"/brand/kit/backcomio-lockup-white.svg\",\"/brand/kit/backcomio-badge-dark.png\",\"/brand/kit/backcomio-badge-dark.svg\",\"/brand/kit/backcomio-badge-lime.png\",\"/brand/kit/backcomio-badge-lime.svg\",\"/brand/kit/backcomio-icon-lime.png\",\"/brand/kit/backcomio-icon-lime.svg\",\"/brand/kit/backcomio-icon-white.png\",\"/brand/kit/backcomio-icon-white.svg\",\"/brand/kit/backcomio-icon-black.png\",\"/brand/kit/backcomio-icon-black.svg\",\"/brand/kit/backcomio-icon-tile-dark.png\",\"/brand/kit/backcomio-icon-tile-dark.svg\",\"/brand/kit/backcomio-icon-tile-lime.png\",\"/brand/kit/backcomio-icon-tile-lime.svg\",\"/brand/kit/backcomio-mascot-wave.png\",\"/brand/kit/backcomio-mascot-thumbs-up.png\",\"/brand/kit/backcomio-mascot-presenting.png\",\"/brand/kit/backcomio-mascot-pointing.png\"],\"tracks\":[\"cta_click:brand_zip\",\"cta_click:brand_lime_png\",\"cta_click:brand_lime_svg\",\"cta_click:brand_white_png\",\"cta_click:brand_white_svg\",\"cta_click:brand_black_png\",\"cta_click:brand_black_svg\",\"cta_click:brand_lockup-lime_png\",\"cta_click:brand_lockup-lime_svg\",\"cta_click:brand_lockup-white_png\",\"cta_click:brand_lockup-white_svg\",\"cta_click:brand_badge-dark_png\",\"cta_click:brand_badge-dark_svg\",\"cta_click:brand_badge-lime_png\",\"cta_click:brand_badge-lime_svg\",\"cta_click:brand_icon-lime_png\",\"cta_click:brand_icon-lime_svg\",\"cta_click:brand_icon-white_png\",\"cta_click:brand_icon-white_svg\",\"cta_click:brand_icon-black_png\",\"cta_click:brand_icon-black_svg\",\"cta_click:brand_tile-dark_png\",\"cta_click:brand_tile-dark_svg\",\"cta_click:brand_tile-lime_png\",\"cta_click:brand_tile-lime_svg\",\"cta_click:brand_mascot_wave\",\"cta_click:brand_mascot_thumbs-up\",\"cta_click:brand_mascot_presenting\",\"cta_click:brand_mascot_pointing\",\"cta_click:brand_telegram\",\"cta_click:brand_email\"],\"ext\":[\"https://fonts.google.com/specimen/Be+Vietnam+Pro\",\"https://fonts.google.com/specimen/JetBrains+Mono\"],\"rv\":0,\"countups\":[\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\"]}",
+   "copyBtns": "[\"Sao chép Lime #8DFF08|Sao Chép\",\"Sao chép Mint #08FFB5|Sao Chép\",\"Sao chép Nền Tối #090A08|Sao Chép\",\"Sao chép Chữ Sáng #F4F6F0|Sao Chép\",\"Sao chép Xanh Đậm #071400|Sao Chép\",\"Sao chép Lime Trên Nền Sáng #3A7D00|Sao Chép\",\"Sao chép Dải Chuyển Màu Nút Chính|Sao Chép\",\"Sao chép Giới Thiệu Ngắn Về Backcom.io: Một Câu|Sao Chép\",\"Sao chép Giới Thiệu Ngắn Về Backcom.io: Một Đoạn|Sao Chép\"]"
+  }
+ },
+ {
+  "id": "brand-copy",
+  "do": "click",
+  "t": 38459,
+  "read": {
+   "s": "[\"Đã ChépĐã Chép|Đã Chép\",\"Sao Chép|\",\"Sao Chép|\"]"
+  }
+ },
+ {
+  "id": "brand-copy-reset",
+  "do": "wait",
+  "t": 38715,
+  "read": {
+   "s": "[\"Sao Chép\",\"Sao Chép\",\"Sao Chép\"]"
+  }
+ },
+ {
+  "id": "media-kit",
+  "do": "goto",
+  "t": 40833,
+  "read": {
+   "summary": "{\"path\":\"/vi/media-kit\",\"title\":\"Media Kit Backcom.io: Logo Và Tài Nguyên | Backcom.io\",\"h1\":\"Media Kit\",\"canonical\":\"https://backcom.io/vi/media-kit\",\"alternates\":[\"en=/en/media-kit\",\"vi=/vi/media-kit\",\"ko=/ko/media-kit\",\"x-default=/en/media-kit\"],\"forms\":[],\"buttons\":[],\"details\":0,\"dialogs\":0,\"copy\":[],\"downloads\":[],\"tracks\":[],\"ext\":[\"https://drive.google.com/file/d/1pjDw8NpmpMAAROfoAh0RIqyrMd_MwtQJ/view?usp=sharing\"],\"rv\":0,\"countups\":[]}"
+  }
+ },
+ {
+  "id": "privacy",
+  "do": "goto",
+  "t": 42780,
+  "read": {
+   "summary": "{\"path\":\"/vi/privacy-policy\",\"title\":\"Chính Sách Bảo Mật Dữ Liệu Cá Nhân | Backcom.io\",\"h1\":\"Chính Sách Bảo Mật\",\"canonical\":\"https://backcom.io/vi/privacy-policy\",\"alternates\":[\"en=/en/privacy-policy\",\"vi=/vi/privacy-policy\",\"ko=/ko/privacy-policy\",\"fr=/fr/privacy-policy\",\"id=/id/privacy-policy\",\"th=/th/privacy-policy\",\"ja=/ja/privacy-policy\",\"ms=/ms/privacy-policy\",\"ar=/ar/privacy-policy\",\"pt=/pt/privacy-policy\",\"uz=/uz/privacy-policy\",\"hi=/hi/privacy-policy\",\"ur=/ur/privacy-policy\",\"bn=/bn/privacy-policy\",\"am=/am/privacy-policy\",\"x-default=/en/privacy-policy\"],\"forms\":[],\"buttons\":[\"In Hoặc Lưu PDF\"],\"details\":1,\"dialogs\":0,\"copy\":[],\"downloads\":[],\"tracks\":[],\"ext\":[\"https://developers.google.com/terms/api-services-user-data-policy\",\"https://myaccount.google.com/permissions\"],\"rv\":0,\"countups\":[]}",
+   "toc": "[\"#pp-4\",\"#pp-8\",\"#pp-11\",\"#pp-13\",\"#pp-14\",\"#pp-1\",\"#pp-2\",\"#pp-3\",\"#pp-4\",\"#pp-5\",\"#pp-6\",\"#pp-7\",\"#pp-8\",\"#pp-9\",\"#pp-10\",\"#pp-11\",\"#pp-12\",\"#pp-13\",\"#pp-14\",\"#pp-15\",\"#pp-16\",\"#pp-17\",\"#pp-18\",\"#pp-19\"]"
+  }
+ },
+ {
+  "id": "privacy-print",
+  "do": "eval",
+  "t": 44754,
+  "eval": {
+   "btn": "In Hoặc Lưu PDF",
+   "printCalled": 1
+  }
+ },
+ {
+  "id": "cookie-policy",
+  "do": "goto",
+  "t": 44757,
+  "read": {
+   "summary": "{\"path\":\"/vi/chinh-sach-cookie\",\"title\":\"Chính Sách Cookie: Phân Loại Và Cách Tắt | Backcom.io\",\"h1\":\"Chính Sách Cookie\",\"canonical\":\"https://backcom.io/vi/chinh-sach-cookie\",\"alternates\":[\"en=/en/cookie-policy\",\"vi=/vi/chinh-sach-cookie\",\"ko=/ko/cookie-policy\",\"fr=/fr/cookie-policy\",\"id=/id/cookie-policy\",\"th=/th/cookie-policy\",\"ja=/ja/cookie-policy\",\"ms=/ms/cookie-policy\",\"ar=/ar/cookie-policy\",\"pt=/pt/cookie-policy\",\"uz=/uz/cookie-policy\",\"hi=/hi/cookie-policy\",\"ur=/ur/cookie-policy\",\"bn=/bn/cookie-policy\",\"am=/am/cookie-policy\",\"x-default=/en/cookie-policy\"],\"forms\":[],\"buttons\":[\"In Hoặc Lưu PDF\"],\"details\":1,\"dialogs\":0,\"copy\":[],\"downloads\":[],\"tracks\":[],\"ext\":[\"https://app.backcom.io/#cookie-settings\",\"https://tools.google.com/dlpage/gaoptout\",\"https://adssettings.google.com\"],\"rv\":0,\"countups\":[]}"
+  }
+ },
+ {
+  "id": "risk",
+  "do": "goto",
+  "t": 46732,
+  "read": {
+   "summary": "{\"path\":\"/vi/risk-disclaimer\",\"title\":\"Cảnh Báo Rủi Ro Giao Dịch Forex & Crypto | Backcom.io\",\"h1\":\"Cảnh Báo Rủi Ro\",\"canonical\":\"https://backcom.io/vi/risk-disclaimer\",\"alternates\":[\"en=/en/risk-disclaimer\",\"vi=/vi/risk-disclaimer\",\"ko=/ko/risk-disclaimer\",\"fr=/fr/risk-disclaimer\",\"id=/id/risk-disclaimer\",\"th=/th/risk-disclaimer\",\"ja=/ja/risk-disclaimer\",\"ms=/ms/risk-disclaimer\",\"ar=/ar/risk-disclaimer\",\"pt=/pt/risk-disclaimer\",\"uz=/uz/risk-disclaimer\",\"hi=/hi/risk-disclaimer\",\"ur=/ur/risk-disclaimer\",\"bn=/bn/risk-disclaimer\",\"am=/am/risk-disclaimer\",\"x-default=/en/risk-disclaimer\"],\"forms\":[],\"buttons\":[\"In Hoặc Lưu PDF\"],\"details\":1,\"dialogs\":0,\"copy\":[],\"downloads\":[],\"tracks\":[],\"ext\":[],\"rv\":0,\"countups\":[]}"
+  }
+ },
+ {
+  "id": "tos",
+  "do": "goto",
+  "t": 48651,
+  "read": {
+   "summary": "{\"path\":\"/vi/term-of-service\",\"title\":\"Điều Khoản Dịch Vụ Hoàn Phí Giao Dịch | Backcom.io\",\"h1\":\"Điều Khoản Dịch Vụ\",\"canonical\":\"https://backcom.io/vi/term-of-service\",\"alternates\":[\"en=/en/term-of-service\",\"vi=/vi/term-of-service\",\"ko=/ko/term-of-service\",\"fr=/fr/term-of-service\",\"id=/id/term-of-service\",\"th=/th/term-of-service\",\"ja=/ja/term-of-service\",\"ms=/ms/term-of-service\",\"ar=/ar/term-of-service\",\"pt=/pt/term-of-service\",\"uz=/uz/term-of-service\",\"hi=/hi/term-of-service\",\"ur=/ur/term-of-service\",\"bn=/bn/term-of-service\",\"am=/am/term-of-service\",\"x-default=/en/term-of-service\"],\"forms\":[],\"buttons\":[\"In Hoặc Lưu PDF\"],\"details\":1,\"dialogs\":0,\"copy\":[],\"downloads\":[],\"tracks\":[],\"ext\":[],\"rv\":0,\"countups\":[]}"
+  }
+ }
+]

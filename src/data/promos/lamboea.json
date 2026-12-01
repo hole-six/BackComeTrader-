@@ -1,0 +1,3552 @@
+{
+ "landing": {
+  "vi": {
+   "navLabel": "Đường dẫn",
+   "crumbs": [
+    {
+     "text": "Trang Chủ",
+     "href": "/vi"
+    },
+    {
+     "text": "LamboEA",
+     "href": null
+    }
+   ],
+   "lux": "Đặc Quyền",
+   "luxIcon": "M5 16 3 5l5.5 4L12 4l3.5 5L21 5l-2 11H5Zm-.5 3a1 1 0 0 1 1-1h13a1 1 0 1 1 0 2h-13a1 1 0 0 1-1-1Z",
+   "h1": {
+    "a": "Lambo",
+    "b": "EA",
+    "c": "— Trợ Lý MT5 Của Trader BackComTrader"
+   },
+   "lead": "Theo dõi hoàn phí, vào lệnh, chạy bot và đặt phanh rủi ro cho MT5, tất cả trong một app Windows.",
+   "points": [
+    "Hoàn phí tháng này và hoàn phí đang bỏ lỡ",
+    "Lệnh đặt trong app vào thẳng MT5 của bạn",
+    "Năm phanh rủi ro chạy ngay trong MT5",
+    "Dùng được mọi tính năng trên tài khoản demo"
+   ],
+   "ctas": [
+    {
+     "text": "Tải LamboEA Cho Windows",
+     "href": "https://download.backcom.io/lamboea/LamboEA-Setup.exe"
+    },
+    {
+     "text": "Xem Cách Bắt Đầu",
+     "href": "#bat-dau"
+    }
+   ],
+   "meta": "Bản 1.0.0 · Windows 10/11 64-bit · cần MT5 và tài khoản BackComTrader · ~114 MB",
+   "smartscreen": "Windows báo “Windows đã bảo vệ PC của bạn”? Bộ cài chưa ký số, bấm Thông tin thêm → Vẫn chạy để cài tiếp.",
+   "heroShot": {
+    "alt": "Trang Chủ LamboEA Với Hoàn Phí Tháng Này Và Thẻ Hoàn Phí Bạn Đang Bỏ Lỡ",
+    "cap": "Ảnh minh hoạ, số liệu mẫu"
+   },
+   "missed": {
+    "eyebrow": {
+     "n": "01",
+     "t": "Hoàn Phí"
+    },
+    "h2": "Hoàn Phí Bạn Đang Bỏ Lỡ",
+    "sub": "LamboEA thấy các tài khoản MT5 thật trên máy bạn chưa nhận hoàn phí và ước tính số tiền bạn đang bỏ lại. Con số hiện ngay trên Trang Chủ của app.",
+    "points": [
+     "Tìm các tài khoản thật trên máy chưa thuộc BackComTrader",
+     "Lấy số lot 30 ngày qua từ LamboEA Agent trong MT5",
+     "Ước khoảng hoàn phí theo bảng hoàn phí BackComTrader",
+     "Chỉ chỗ chuyển tài khoản về BackComTrader để bắt đầu nhận hoàn phí"
+    ],
+    "cap": "Ảnh minh hoạ, số liệu mẫu",
+    "note": "Số app đưa ra là ước tính theo bảng hoàn phí BackComTrader trên số lot 30 ngày qua của từng tài khoản, không phải số tiền đã trả hay chắc chắn nhận được.",
+    "crop": "--ar:547.2 / 306.0;--w:263.158%;--l:-157.895%;--t:-107.353%;--ar-sm:1152.0 / 306.0;--w-sm:125.000%;--l-sm:-22.500%;--t-sm:-107.353%",
+    "alt": "Trang Chủ LamboEA Với Hoàn Phí Tháng Này Và Thẻ Hoàn Phí Bạn Đang Bỏ Lỡ"
+   },
+   "features": {
+    "eyebrow": {
+     "n": "02",
+     "t": "Trong App"
+    },
+    "h2": "Vào Lệnh, Theo Dõi Và Đối Chiếu Trong Một App",
+    "sub": "Ba màn dùng hằng ngày, chạy trên cả tài khoản demo lẫn tài khoản thật."
+   },
+   "guard": {
+    "eyebrow": {
+     "n": "03",
+     "t": "Bộ An Toàn"
+    },
+    "h2": "Năm Chiếc Phanh Chạy Ngay Trong MT5",
+    "sub": "Bộ An Toàn nằm trong Kệ Công Cụ của app, áp cho cả lệnh tay lẫn lệnh bot. Phanh chạy trong MT5, kể cả khi LamboEA đã tắt.",
+    "brakes": [
+     {
+      "icon": "M8 3v3M16 3v3M4 9h16M5 5h14a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1ZM10 13l4 4M14 13l-4 4",
+      "h": "Phanh Lỗ Trong Ngày",
+      "p": "Lỗ trong ngày vượt mức bạn đặt thì đóng hết lệnh và khoá tới hết ngày."
+     },
+     {
+      "icon": "M22 17l-8.5-8.5-5 5L2 7M16 17h6v-6",
+      "h": "Phanh Theo Đỉnh",
+      "p": "Tài sản sụt quá mức tính từ đỉnh thì đóng hết lệnh và dừng tới khi bạn bấm Mở Lại. Tiền nạp/rút không bị tính vào mức sụt."
+     },
+     {
+      "icon": "M5 5h11v13a2 2 0 0 0 2 2H6a2 2 0 0 1-2-2V6a1 1 0 0 1 1-1ZM16 9h3a1 1 0 0 1 1 1v8a2 2 0 0 1-2 2M8 9h5M8 12.5h5M8 16h3",
+      "h": "Né Tin Mạnh",
+      "p": "Lệnh mở trong khung giờ quanh tin mạnh của lịch kinh tế MT5 bị đóng ngay."
+     },
+     {
+      "icon": "M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z",
+      "h": "Đóng Trước Cuối Tuần",
+      "p": "Đóng lệnh trước giờ nghỉ thứ Sáu, tránh gap sáng thứ Hai."
+     },
+     {
+      "icon": "M12 14l4-4M3.3 19a10 10 0 1 1 17.4 0Z",
+      "h": "Giới Hạn Cỡ Lot",
+      "p": "Lệnh lớn hơn mức bạn đặt bị đóng ngay, chống bấm nhầm."
+     }
+    ],
+    "pause": {
+     "icon": "M7 4.5h3v15H7ZM14 4.5h3v15h-3Z",
+     "h": "Tạm Dừng Tất Cả",
+     "p": "Nút luôn nằm ở thanh bên của app, cần dừng gấp thì bấm ở đó."
+    },
+    "alt": "Bộ An Toàn Trong Kệ Công Cụ Của LamboEA Với Năm Phanh Rủi Ro",
+    "cap": "Ảnh minh hoạ, số liệu mẫu",
+    "warn": "Bộ An Toàn giảm rủi ro chứ không loại bỏ được rủi ro. Khi thị trường có gap, giá có thể trượt qua mức phanh trước khi lệnh kịp đóng. Phanh chạy trong MT5 nên MT5 tắt thì phanh cũng dừng."
+   },
+   "bots": {
+    "eyebrow": {
+     "n": "04",
+     "t": "Thư Viện Bot"
+    },
+    "h2": "Bot Do BackComTrader Làm Và Tự Chạy Trước",
+    "sub": "Bot do BackComTrader tự chạy trước. Trong app, mỗi thẻ ghi rõ số nào là tiền thật, số nào là mô phỏng.",
+    "cards": [
+     {
+      "logo": "/assets/img/promos/lamboea/lamboea-mark.svg",
+      "name": "Lambo V10",
+      "ver": "v1.1.0",
+      "pill": {
+       "text": "Đang Mở",
+       "kind": "live"
+      },
+      "p": "Vàng · lưới một chiều, tự bật/tắt theo chế độ thị trường",
+      "live": "chạy tiền thật từ 20/10/2026",
+      "more": {
+       "text": "Xem Chi Tiết Bot",
+       "href": "/vi/lamboea/lambo-v10"
+      },
+      "hi": true
+     },
+     {
+      "logo": "/assets/img/promos/lamboea/keltnerbreak-mark.svg",
+      "name": "Keltner Break",
+      "ver": "v1.7.0",
+      "pill": {
+       "text": "Chỉ Demo",
+       "kind": "demo"
+      },
+      "p": "Vàng M15 · phá kênh Keltner, dừng lỗ ở dải giữa, một lệnh mỗi lúc",
+      "live": "",
+      "more": {
+       "text": "Xem Chi Tiết Bot",
+       "href": "/vi/lamboea/keltner-break"
+      },
+      "hi": false
+     },
+     {
+      "logo": "/assets/img/promos/lamboea/lambocopy-mark.svg",
+      "name": "Lambo Copy",
+      "ver": "v1.0.0",
+      "pill": {
+       "text": "Chỉ Demo",
+       "kind": "demo"
+      },
+      "p": "Công cụ · copy cùng chiều một tài khoản bất kỳ có mật khẩu xem",
+      "live": "",
+      "more": {
+       "text": "Xem Chi Tiết Bot",
+       "href": "/vi/lamboea/lambo-copy"
+      },
+      "hi": false
+     },
+     {
+      "logo": "/assets/img/promos/lamboea/lambomirror-mark.svg",
+      "name": "Lambo Mirror",
+      "ver": "v1.2.0",
+      "pill": {
+       "text": "Chỉ Demo",
+       "kind": "demo"
+      },
+      "p": "Công cụ · copy ngược một tài khoản bất kỳ có mật khẩu xem",
+      "live": "",
+      "more": {
+       "text": "Xem Chi Tiết Bot",
+       "href": "/vi/lamboea/lambo-mirror"
+      },
+      "hi": false
+     },
+     {
+      "logo": "/assets/img/promos/lamboea/hascalp-mark.svg",
+      "name": "HA Scalp",
+      "ver": "v1.1.0",
+      "pill": {
+       "text": "Sắp Lên Kệ",
+       "kind": "soon"
+      },
+      "p": "Vàng M15 · hồi nến Heikin Ashi, doji khối lượng lớn, dừng lỗ cấu trúc",
+      "live": "",
+      "more": {
+       "text": "Xem Chi Tiết Bot",
+       "href": "/vi/lamboea/ha-scalp"
+      },
+      "hi": false
+     }
+    ],
+    "notes": [
+     {
+      "text": "Trang này chỉ ghi tên, bản và trạng thái. Số của từng bot nằm trong Thư Viện Bot của app, mỗi số ghi rõ là tiền thật hay mô phỏng và đã chạy bao lâu.",
+      "warn": false,
+      "icon": "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18ZM12 11v5.5M12 7.8h.01"
+     },
+     {
+      "text": "Bot có thể thua lỗ. Số trong quá khứ, kể cả số tiền thật, không nói trước kết quả sau này. Hãy chạy thử trên tài khoản demo trước.",
+      "warn": true,
+      "icon": "M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0ZM12 9.5v4M12 17h.01"
+     }
+    ]
+   },
+   "start": {
+    "eyebrow": {
+     "n": "05",
+     "t": "Bắt Đầu"
+    },
+    "h2": "Bắt Đầu Với LamboEA Trong Ba Bước",
+    "steps": [
+     {
+      "n": "01",
+      "h": "Tải Và Đăng Nhập",
+      "p": "Cài LamboEA rồi đăng nhập bằng email và mật khẩu BackComTrader, kèm mã 2FA nếu bạn đã bật. Chưa có tài khoản thì đăng ký trên app.backcom.io.",
+      "cta": {
+       "text": "Tải LamboEA Cho Windows",
+       "href": "https://download.backcom.io/lamboea/LamboEA-Setup.exe"
+      },
+      "hi": true
+     },
+     {
+      "n": "02",
+      "h": "Gắn LamboEA Agent Vào MT5",
+      "p": "App chép sẵn Agent vào MT5. Bạn mở một biểu đồ mới trong MT5 và kéo Agent vào; app hướng dẫn từng bước bằng hình và tự báo khi đã nhận.",
+      "cta": null,
+      "hi": false
+     },
+     {
+      "n": "03",
+      "h": "Dùng Ngay Trên Demo, Nhận Hoàn Phí Trên Tài Khoản Thật",
+      "p": "Terminal, Tracker, Bộ An Toàn và bot chạy được trên tài khoản demo ngay. Tài khoản thật đăng ký qua BackComTrader thì mở được Bộ An Toàn và nhận hoàn phí.",
+      "cta": null,
+      "hi": false
+     }
+    ]
+   },
+   "req": {
+    "eyebrow": {
+     "n": "06",
+     "t": "Yêu Cầu"
+    },
+    "h2": "Cần Gì Để Chạy LamboEA",
+    "needH": "Cần Có",
+    "needs": [
+     {
+      "icon": "M4 4h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1ZM8 20h8M12 16v4",
+      "h": "Windows 10/11 64-Bit",
+      "p": "LamboEA là app cài trên máy tính Windows."
+     },
+     {
+      "icon": "M7 3v3M7 15v6M17 3v6M17 17v4M5 6h4v9H5ZM15 9h4v8h-4Z",
+      "h": "MetaTrader 5 Bản Desktop",
+      "p": "Cài trên cùng máy tính, để app chép LamboEA Agent vào và quét các tài khoản MT5."
+     },
+     {
+      "icon": "M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM4 21a8 8 0 0 1 16 0",
+      "h": "Tài Khoản BackComTrader",
+      "p": "Đăng nhập bằng email và mật khẩu BackComTrader, kèm mã 2FA nếu bạn đã bật. Chưa có thì đăng ký trên app.backcom.io."
+     }
+    ],
+    "noH": "Không Hỗ Trợ",
+    "noIcon": "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18ZM5.7 5.7l12.6 12.6",
+    "no": "Không có bản cho macOS hay điện thoại, và LamboEA không dùng với MT4.",
+    "modes": [
+     {
+      "icon": "M9 3h6M10 3v6.5L4.6 18.2A1.8 1.8 0 0 0 6.1 21h11.8a1.8 1.8 0 0 0 1.5-2.8L14 9.5V3M7.5 15h9",
+      "h": "Tài Khoản Demo",
+      "p": "Dùng được mọi tính năng: Terminal, Tracker, Bộ An Toàn và bot. Hợp để làm quen trước khi dùng tiền thật.",
+      "live": false
+     },
+     {
+      "icon": "M12 3l7.5 3v5.2c0 4.6-3.1 8.3-7.5 9.8-4.4-1.5-7.5-5.2-7.5-9.8V6L12 3ZM8.8 12l2.2 2.2 4.2-4.4",
+      "h": "Tài Khoản Thật",
+      "p": "Bộ An Toàn chỉ bật được khi tài khoản thuộc BackComTrader (đăng ký qua link BackComTrader). Tài khoản chưa thuộc thì app hiện nút “Chuyển TK Về BackComTrader”.",
+      "live": true
+     }
+    ]
+   },
+   "faq": {
+    "eyebrow": {
+     "n": "07",
+     "t": "Hỏi Đáp"
+    },
+    "h2": "Câu Hỏi Thường Gặp",
+    "items": [
+     {
+      "q": "LamboEA Có Mất Phí Không?",
+      "a": "Không. LamboEA là đặc quyền khách BackComTrader: đăng nhập bằng tài khoản BackComTrader là dùng được, không phải trả phí cho app. Trên tài khoản thật, Bộ An Toàn cần tài khoản giao dịch đó thuộc BackComTrader.",
+      "open": true
+     },
+     {
+      "q": "LamboEA Có Chạy Trên Mac Hay Điện Thoại Không?",
+      "a": "Không. LamboEA là app Windows 10/11 64-bit, chạy cùng MetaTrader 5 bản desktop. Không có bản cho macOS hay điện thoại, và không dùng được với MT4.",
+      "open": false
+     },
+     {
+      "q": "Vì Sao Windows Báo “Windows Đã Bảo Vệ PC Của Bạn”?",
+      "a": "Bộ cài LamboEA chưa được ký số nên Windows SmartScreen hiện cảnh báo này khi bạn mở tệp cài. Bấm Thông tin thêm → Vẫn chạy để cài tiếp. Chỉ tải bộ cài từ download.backcom.io, đúng link trên trang này.",
+      "open": false
+     },
+     {
+      "q": "LamboEA Có Cần Mật Khẩu MT5 Của Tôi Không?",
+      "a": "Không. LamboEA nối với MT5 qua LamboEA Agent, một EA nhỏ app tự chép vào MT5 để bạn kéo vào một biểu đồ mới. Bạn không phải đưa mật khẩu giao dịch MT5 cho app; đăng nhập LamboEA dùng tài khoản BackComTrader.",
+      "open": false
+     },
+     {
+      "q": "Tài Khoản Thật Chưa Thuộc BackComTrader Thì Dùng Được Gì?",
+      "a": "Terminal, Tracker, màn Tài Khoản và thẻ Hoàn Phí Bạn Đang Bỏ Lỡ vẫn dùng được. Riêng Bộ An Toàn chỉ bật được khi tài khoản thuộc BackComTrader (đăng ký qua link BackComTrader); với tài khoản chưa thuộc, app hiện nút “Chuyển TK Về BackComTrader”. Trên tài khoản demo thì mọi tính năng đều dùng được.",
+      "open": false
+     },
+     {
+      "q": "Tắt LamboEA Thì Bot Và Bộ An Toàn Còn Chạy Không?",
+      "a": "Còn. Bot và Bộ An Toàn chạy ngay trong MT5 nên vẫn chạy khi LamboEA đã tắt. MT5 tắt thì chúng dừng theo.",
+      "open": false
+     },
+     {
+      "q": "Cập Nhật LamboEA Bản Mới Thế Nào?",
+      "a": "LamboEA tự tải bản mới. Tải xong, bạn chỉ cần bấm “Khởi Động Lại Để Cập Nhật”. Link tải trên trang này luôn là bản mới nhất.",
+      "open": false
+     }
+    ]
+   },
+   "support": {
+    "eyebrow": {
+     "n": "08",
+     "t": "Hỗ Trợ"
+    },
+    "h2": "Cần Giúp Cài Đặt? Nhắn Ngay",
+    "sub": "Hỗ trợ 1-1 bằng tiếng Việt, kể cả cài LamboEA và gắn Agent. Muốn hỏi cộng đồng thì vào nhóm Backcom Trading Club.",
+    "links": [
+     {
+      "href": "https://t.me/jacklambo",
+      "icon": "M14.5 21.7a.5.5 0 0 0 .9 0l6.5-19a.5.5 0 0 0-.6-.6l-19 6.5a.5.5 0 0 0 0 .9l7.9 3.2a2 2 0 0 1 1.1 1.1ZM21.9 2.1 10.9 13.1",
+      "arrow": "M7 17 17 7M8.5 7H17v8.5",
+      "t": "Telegram @jacklambo",
+      "s": "Hỗ trợ 1-1 bằng tiếng Việt, kể cả cài đặt.",
+      "hi": true
+     },
+     {
+      "href": "https://t.me/BackcomTradingClub",
+      "icon": "M14.5 21.7a.5.5 0 0 0 .9 0l6.5-19a.5.5 0 0 0-.6-.6l-19 6.5a.5.5 0 0 0 0 .9l7.9 3.2a2 2 0 0 1 1.1 1.1ZM21.9 2.1 10.9 13.1",
+      "arrow": "M7 17 17 7M8.5 7H17v8.5",
+      "t": "Backcom Trading Club",
+      "s": "Nhóm Telegram tiếng Việt: hỏi đáp, cài bot, hoàn phí.",
+      "hi": false
+     }
+    ]
+   },
+   "band": {
+    "h2": "Hoàn Phí, Lệnh, Bot Và Phanh Rủi Ro Trong Một App",
+    "p": "LamboEA cho Windows, đặc quyền khách BackComTrader. Thử mọi thứ trên demo, nhận hoàn phí và mở Bộ An Toàn khi tài khoản thật thuộc BackComTrader.",
+    "cta": {
+     "text": "Tải LamboEA Cho Windows",
+     "href": "https://download.backcom.io/lamboea/LamboEA-Setup.exe"
+    },
+    "meta": "Bản 1.0.0 · ~114 MB · app tự cập nhật bản mới"
+   },
+   "risk": {
+    "h": "Cảnh Báo Rủi Ro",
+    "ps": [
+     "Giao dịch CFD và ngoại hối có rủi ro cao, bạn có thể mất toàn bộ vốn. Bot có thể thua lỗ, và kết quả trong quá khứ không nói trước kết quả sau này. LamboEA là công cụ tự động hoá giao dịch, không phải lời khuyên hay dịch vụ tư vấn đầu tư: bật bot, đặt phanh và vào lệnh là quyết định của bạn. Bộ An Toàn giảm rủi ro chứ không loại bỏ được rủi ro."
+    ]
+   },
+   "featureTabs": [
+    {
+     "id": "terminal",
+     "label": "Terminal",
+     "title": "Đặt Lệnh Trong LamboEA, Lệnh Vào Thẳng MT5 Của Bạn",
+     "body": "Biểu đồ nến, Danh Sách Theo Dõi lấy từ Market Watch của MT5 và phiếu lệnh nằm chung một màn. Lệnh đi qua LamboEA Agent vào chính MT5 của bạn.",
+     "points": [
+      "Lệnh Ngay, Limit, Stop với cỡ lot và SL/TP",
+      "Bảng lệnh đang mở hiện SL/TP, có Đóng ½ và Đóng",
+      "Chế độ To Hết Cỡ cho biểu đồ"
+     ]
+    },
+    {
+     "id": "tracker",
+     "label": "Tracker",
+     "title": "Theo Dõi Hiệu Suất Tài Khoản, Kể Cả Khi Không Chạy Bot",
+     "body": "Lịch sử và hiệu suất của tài khoản MT5, dành cho cả người chỉ giao dịch tay.",
+     "points": [
+      "Lãi/lỗ và % tăng trưởng không tính nạp/rút",
+      "Mức sụt vốn của tài khoản",
+      "Tách riêng lệnh tay và lệnh bot",
+      "Mục Lãi/Lỗ Sau Hoàn Phí"
+     ]
+    },
+    {
+     "id": "accounts",
+     "label": "Tài Khoản",
+     "title": "Biết Ngay Tài Khoản Nào Đã Thuộc BackComTrader",
+     "body": "Quét các tài khoản MT5 trên máy và đối chiếu từng tài khoản với BackComTrader.",
+     "points": [
+      "Trạng thái từng tài khoản: đã duyệt, chờ duyệt hay chưa thuộc BackComTrader",
+      "Tài khoản thật thuộc BackComTrader mở được Bộ An Toàn và nhận hoàn phí"
+     ]
+    }
+   ],
+   "featureLabel": "Màn hình trong app",
+   "featureShots": {
+    "terminal": {
+     "src": "/assets/img/promos/lamboea/lamboea-terminal-vi-1440.webp",
+     "width": 1440,
+     "height": 900,
+     "srcSet": "/assets/img/promos/lamboea/lamboea-terminal-vi-960.webp 960w, /assets/img/promos/lamboea/lamboea-terminal-vi-1440.webp 1440w"
+    },
+    "tracker": {
+     "src": "/assets/img/promos/lamboea/lamboea-tracker-vi-1440.webp",
+     "width": 1440,
+     "height": 900,
+     "srcSet": "/assets/img/promos/lamboea/lamboea-tracker-vi-960.webp 960w, /assets/img/promos/lamboea/lamboea-tracker-vi-1440.webp 1440w"
+    },
+    "accounts": {
+     "src": "/assets/img/promos/lamboea/lamboea-accounts-vi-1440.webp",
+     "width": 1440,
+     "height": 900,
+     "srcSet": "/assets/img/promos/lamboea/lamboea-accounts-vi-960.webp 960w, /assets/img/promos/lamboea/lamboea-accounts-vi-1440.webp 1440w"
+    }
+   },
+   "featureAlts": {
+    "terminal": "Màn Terminal Của LamboEA Với Biểu Đồ Nến, Danh Sách Theo Dõi Và Phiếu Lệnh",
+    "tracker": "Màn Tracker Của LamboEA Với Lãi/Lỗ, Tăng Trưởng Và Sụt Vốn Của Tài Khoản MT5",
+    "accounts": "Màn Tài Khoản Của LamboEA Đối Chiếu Các Tài Khoản MT5 Với BackComTrader"
+   },
+   "featureNote": "Ảnh minh hoạ, số liệu mẫu",
+   "agent": {
+    "title": "Gắn LamboEA Agent Trong 5 Bước",
+    "sub": "LamboEA Agent là một EA nhỏ app tự chép vào MT5. Bạn kéo nó vào một biểu đồ mới theo hộp hướng dẫn có sẵn trong app, không cần đưa mật khẩu giao dịch MT5 cho LamboEA.",
+    "steps": [
+     "Mở Một Biểu Đồ Mới Cho Agent",
+     "Tìm LamboEA_Agent Trong Navigator",
+     "Kéo Thả Vào Biểu Đồ Mới",
+     "Giữ Nguyên Và Bấm OK",
+     "Kiểm Tra Agent Đã Chạy"
+    ],
+    "note": "Hình MT5 trong hộp hướng dẫn là bản vẽ lại cho dễ nhìn. Gắn xong, app tự báo khi đã nhận Agent.",
+    "shots": [
+     {
+      "src": "/assets/img/promos/lamboea/lamboea-agent-1-vi-1322.webp",
+      "width": 1322,
+      "height": 1092,
+      "srcSet": "/assets/img/promos/lamboea/lamboea-agent-1-vi-661.webp 661w, /assets/img/promos/lamboea/lamboea-agent-1-vi-1322.webp 1322w"
+     },
+     {
+      "src": "/assets/img/promos/lamboea/lamboea-agent-2-vi-1322.webp",
+      "width": 1322,
+      "height": 1092,
+      "srcSet": "/assets/img/promos/lamboea/lamboea-agent-2-vi-661.webp 661w, /assets/img/promos/lamboea/lamboea-agent-2-vi-1322.webp 1322w"
+     },
+     {
+      "src": "/assets/img/promos/lamboea/lamboea-agent-3-vi-1322.webp",
+      "width": 1322,
+      "height": 1184,
+      "srcSet": "/assets/img/promos/lamboea/lamboea-agent-3-vi-661.webp 661w, /assets/img/promos/lamboea/lamboea-agent-3-vi-1322.webp 1322w"
+     },
+     {
+      "src": "/assets/img/promos/lamboea/lamboea-agent-4-vi-1322.webp",
+      "width": 1322,
+      "height": 1092,
+      "srcSet": "/assets/img/promos/lamboea/lamboea-agent-4-vi-661.webp 661w, /assets/img/promos/lamboea/lamboea-agent-4-vi-1322.webp 1322w"
+     },
+     {
+      "src": "/assets/img/promos/lamboea/lamboea-agent-5-vi-1322.webp",
+      "width": 1322,
+      "height": 1184,
+      "srcSet": "/assets/img/promos/lamboea/lamboea-agent-5-vi-661.webp 661w, /assets/img/promos/lamboea/lamboea-agent-5-vi-1322.webp 1322w"
+     }
+    ],
+    "alts": [
+     "Hướng Dẫn Gắn Agent, Bước 1: Mở Một Biểu Đồ Mới Cho Agent",
+     "Hướng Dẫn Gắn Agent, Bước 2: Tìm LamboEA_Agent Trong Navigator",
+     "Hướng Dẫn Gắn Agent, Bước 3: Kéo Thả Vào Biểu Đồ Mới",
+     "Hướng Dẫn Gắn Agent, Bước 4: Giữ Nguyên Và Bấm OK",
+     "Hướng Dẫn Gắn Agent, Bước 5: Kiểm Tra Agent Đã Chạy"
+    ]
+   }
+  },
+  "en": {
+   "navLabel": "Breadcrumb",
+   "crumbs": [
+    {
+     "text": "Home",
+     "href": "/en"
+    },
+    {
+     "text": "LamboEA",
+     "href": null
+    }
+   ],
+   "lux": "Exclusive",
+   "luxIcon": "M5 16 3 5l5.5 4L12 4l3.5 5L21 5l-2 11H5Zm-.5 3a1 1 0 0 1 1-1h13a1 1 0 1 1 0 2h-13a1 1 0 0 1-1-1Z",
+   "h1": {
+    "a": "Lambo",
+    "b": "EA",
+    "c": "— The MT5 Companion For BackComTrader Traders"
+   },
+   "lead": "Track your rebates, place trades, run bots and set risk brakes for MT5, all in one Windows app.",
+   "points": [
+    "This month’s rebates and the ones you’re missing",
+    "Trades placed in the app go straight into your MT5",
+    "Five risk brakes that run inside MT5",
+    "Every feature works on a demo account"
+   ],
+   "ctas": [
+    {
+     "text": "Download LamboEA For Windows",
+     "href": "https://download.backcom.io/lamboea/LamboEA-Setup.exe"
+    },
+    {
+     "text": "See How To Get Started",
+     "href": "#get-started"
+    }
+   ],
+   "meta": "Version 1.0.0 · Windows 10/11 64-bit · requires MT5 and a BackComTrader account · ~114 MB",
+   "smartscreen": "Windows says “Windows protected your PC”? The installer isn’t digitally signed yet: click More info → Run anyway to continue.",
+   "heroShot": {
+    "alt": "LamboEA Home With This Month’s Rebates And The Rebates You’re Missing Card",
+    "cap": "Illustration with sample data"
+   },
+   "missed": {
+    "eyebrow": {
+     "n": "01",
+     "t": "Rebates"
+    },
+    "h2": "Rebates You’re Missing",
+    "sub": "LamboEA spots the live MT5 accounts on your PC that aren’t earning rebates yet and estimates what you’re leaving on the table. The figure sits right on the app’s Home screen.",
+    "points": [
+     "Finds live accounts on your PC not linked to BackComTrader",
+     "Reads the last 30 days of lots from the LamboEA Agent in MT5",
+     "Estimates a rebate range from the BackComTrader rebate table",
+     "Shows you where to move the account to BackComTrader and start earning rebates"
+    ],
+    "cap": "Illustration with sample data",
+    "note": "The figure in the app is an estimate based on the BackComTrader rebate table and each account’s lots over the last 30 days, not money paid or money you are certain to receive.",
+    "crop": "--ar:547.2 / 306.0;--w:263.158%;--l:-157.895%;--t:-107.353%;--ar-sm:1152.0 / 306.0;--w-sm:125.000%;--l-sm:-22.500%;--t-sm:-107.353%",
+    "alt": "LamboEA Home With This Month’s Rebates And The Rebates You’re Missing Card"
+   },
+   "features": {
+    "eyebrow": {
+     "n": "02",
+     "t": "Inside The App"
+    },
+    "h2": "Trade, Track And Check Your Accounts In One App",
+    "sub": "Three screens you’ll use every day, on demo and live accounts alike."
+   },
+   "guard": {
+    "eyebrow": {
+     "n": "03",
+     "t": "Risk Guard"
+    },
+    "h2": "Five Brakes That Run Inside MT5",
+    "sub": "Risk Guard lives in the app’s Toolkit and covers manual and bot trades alike. The brakes run inside MT5, even when LamboEA is closed.",
+    "brakes": [
+     {
+      "icon": "M8 3v3M16 3v3M4 9h16M5 5h14a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1ZM10 13l4 4M14 13l-4 4",
+      "h": "Daily Loss Brake",
+      "p": "If the day’s loss goes past the limit you set, every position is closed and trading stays locked for the rest of the day."
+     },
+     {
+      "icon": "M22 17l-8.5-8.5-5 5L2 7M16 17h6v-6",
+      "h": "Peak Drawdown Brake",
+      "p": "If equity falls too far from its peak, every position is closed and trading stops until you click Resume. Deposits and withdrawals do not count toward the drop."
+     },
+     {
+      "icon": "M5 5h11v13a2 2 0 0 0 2 2H6a2 2 0 0 1-2-2V6a1 1 0 0 1 1-1ZM16 9h3a1 1 0 0 1 1 1v8a2 2 0 0 1-2 2M8 9h5M8 12.5h5M8 16h3",
+      "h": "High-Impact News Filter",
+      "p": "Positions opened in the window around high-impact news on the MT5 economic calendar are closed right away."
+     },
+     {
+      "icon": "M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z",
+      "h": "Weekend Close",
+      "p": "Closes positions before the Friday break, so you avoid the Monday-morning gap."
+     },
+     {
+      "icon": "M12 14l4-4M3.3 19a10 10 0 1 1 17.4 0Z",
+      "h": "Max Lot Size",
+      "p": "A trade larger than the size you set is closed right away, a guard against fat-finger mistakes."
+     }
+    ],
+    "pause": {
+     "icon": "M7 4.5h3v15H7ZM14 4.5h3v15h-3Z",
+     "h": "Pause All",
+     "p": "Always on the app’s sidebar, for when you need to stop in a hurry."
+    },
+    "alt": "LamboEA Risk Guard In The Toolkit With Five Risk Brakes",
+    "cap": "Illustration with sample data",
+    "warn": "Risk Guard reduces risk; it cannot remove it. When the market gaps, price can jump past a brake level before a position is closed. The brakes run inside MT5, so they stop when MT5 is closed."
+   },
+   "bots": {
+    "eyebrow": {
+     "n": "04",
+     "t": "Bot Library"
+    },
+    "h2": "Bots BackComTrader Builds And Runs First",
+    "sub": "BackComTrader runs its bots itself first. In the app, every card shows which numbers are live and which are simulated.",
+    "cards": [
+     {
+      "logo": "/assets/img/promos/lamboea/lamboea-mark.svg",
+      "name": "Lambo V10",
+      "ver": "v1.1.0",
+      "pill": {
+       "text": "Available",
+       "kind": "live"
+      },
+      "p": "Gold · one-way grid that turns itself on and off with the market",
+      "live": "live since 20 October 2026",
+      "more": {
+       "text": "View Bot Details",
+       "href": "/en/lamboea/lambo-v10"
+      },
+      "hi": true
+     },
+     {
+      "logo": "/assets/img/promos/lamboea/keltnerbreak-mark.svg",
+      "name": "Keltner Break",
+      "ver": "v1.7.0",
+      "pill": {
+       "text": "Demo Only",
+       "kind": "demo"
+      },
+      "p": "Gold M15 · Keltner breakout, middle-band stop, one trade at a time",
+      "live": "",
+      "more": {
+       "text": "View Bot Details",
+       "href": "/en/lamboea/keltner-break"
+      },
+      "hi": false
+     },
+     {
+      "logo": "/assets/img/promos/lamboea/lambocopy-mark.svg",
+      "name": "Lambo Copy",
+      "ver": "v1.0.0",
+      "pill": {
+       "text": "Demo Only",
+       "kind": "demo"
+      },
+      "p": "Tool · copy any account with its investor password, same direction",
+      "live": "",
+      "more": {
+       "text": "View Bot Details",
+       "href": "/en/lamboea/lambo-copy"
+      },
+      "hi": false
+     },
+     {
+      "logo": "/assets/img/promos/lamboea/lambomirror-mark.svg",
+      "name": "Lambo Mirror",
+      "ver": "v1.2.0",
+      "pill": {
+       "text": "Demo Only",
+       "kind": "demo"
+      },
+      "p": "Tool · trade against any account you hold the investor password for",
+      "live": "",
+      "more": {
+       "text": "View Bot Details",
+       "href": "/en/lamboea/lambo-mirror"
+      },
+      "hi": false
+     },
+     {
+      "logo": "/assets/img/promos/lamboea/hascalp-mark.svg",
+      "name": "HA Scalp",
+      "ver": "v1.1.0",
+      "pill": {
+       "text": "Coming Soon",
+       "kind": "soon"
+      },
+      "p": "Gold M15 · Heikin Ashi pullback, high-volume doji, structural stop",
+      "live": "",
+      "more": {
+       "text": "View Bot Details",
+       "href": "/en/lamboea/ha-scalp"
+      },
+      "hi": false
+     }
+    ],
+    "notes": [
+     {
+      "text": "This page lists only names, versions and status. Each bot’s numbers live in the app’s Bot Library, every one labelled live or simulated, with how long it has run.",
+      "warn": false,
+      "icon": "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18ZM12 11v5.5M12 7.8h.01"
+     },
+     {
+      "text": "Bots can lose money. Past results, live ones included, do not predict future results. Try a bot on a demo account first.",
+      "warn": true,
+      "icon": "M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0ZM12 9.5v4M12 17h.01"
+     }
+    ]
+   },
+   "start": {
+    "eyebrow": {
+     "n": "05",
+     "t": "Get Started"
+    },
+    "h2": "Get Started With LamboEA In Three Steps",
+    "steps": [
+     {
+      "n": "01",
+      "h": "Download And Sign In",
+      "p": "Install LamboEA and sign in with your BackComTrader email and password, plus your 2FA code if you have turned it on. No account yet? Sign up at app.backcom.io.",
+      "cta": {
+       "text": "Download LamboEA For Windows",
+       "href": "https://download.backcom.io/lamboea/LamboEA-Setup.exe"
+      },
+      "hi": true
+     },
+     {
+      "n": "02",
+      "h": "Attach The LamboEA Agent To MT5",
+      "p": "The app copies the Agent into MT5 for you. Open a new chart in MT5 and drag the Agent onto it; the app walks you through each step with pictures and tells you once it detects the Agent.",
+      "cta": null,
+      "hi": false
+     },
+     {
+      "n": "03",
+      "h": "Use It On Demo Now, Earn Rebates On Live",
+      "p": "Terminal, Tracker, Risk Guard and bots work on a demo account straight away. A live account opened through BackComTrader unlocks Risk Guard and earns rebates.",
+      "cta": null,
+      "hi": false
+     }
+    ]
+   },
+   "req": {
+    "eyebrow": {
+     "n": "06",
+     "t": "Requirements"
+    },
+    "h2": "What You Need To Run LamboEA",
+    "needH": "You Need",
+    "needs": [
+     {
+      "icon": "M4 4h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1ZM8 20h8M12 16v4",
+      "h": "Windows 10/11 64-Bit",
+      "p": "LamboEA is a desktop app for Windows PCs."
+     },
+     {
+      "icon": "M7 3v3M7 15v6M17 3v6M17 17v4M5 6h4v9H5ZM15 9h4v8h-4Z",
+      "h": "MetaTrader 5 Desktop",
+      "p": "Installed on the same PC, so the app can copy in the LamboEA Agent and scan your MT5 accounts."
+     },
+     {
+      "icon": "M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM4 21a8 8 0 0 1 16 0",
+      "h": "A BackComTrader Account",
+      "p": "Sign in with your BackComTrader email and password, plus your 2FA code if it is on. No account yet? Sign up at app.backcom.io."
+     }
+    ],
+    "noH": "Not Supported",
+    "noIcon": "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18ZM5.7 5.7l12.6 12.6",
+    "no": "There is no macOS or mobile version, and LamboEA does not work with MT4.",
+    "modes": [
+     {
+      "icon": "M9 3h6M10 3v6.5L4.6 18.2A1.8 1.8 0 0 0 6.1 21h11.8a1.8 1.8 0 0 0 1.5-2.8L14 9.5V3M7.5 15h9",
+      "h": "Demo Accounts",
+      "p": "Every feature works: Terminal, Tracker, Risk Guard and bots. A good place to get familiar before using real money.",
+      "live": false
+     },
+     {
+      "icon": "M12 3l7.5 3v5.2c0 4.6-3.1 8.3-7.5 9.8-4.4-1.5-7.5-5.2-7.5-9.8V6L12 3ZM8.8 12l2.2 2.2 4.2-4.4",
+      "h": "Live Accounts",
+      "p": "Risk Guard switches on only when the account is linked to BackComTrader (opened through a BackComTrader link). For other accounts the app shows a “Move Account to BackComTrader” button.",
+      "live": true
+     }
+    ]
+   },
+   "faq": {
+    "eyebrow": {
+     "n": "07",
+     "t": "FAQ"
+    },
+    "h2": "Frequently Asked Questions",
+    "items": [
+     {
+      "q": "Does LamboEA Cost Anything?",
+      "a": "No. LamboEA is included for BackComTrader clients: sign in with your BackComTrader account and start using it, with no fee for the app. On a live account, Risk Guard needs that trading account to be linked to BackComTrader.",
+      "open": true
+     },
+     {
+      "q": "Does LamboEA Run On Mac Or Mobile?",
+      "a": "No. LamboEA is a Windows 10/11 64-bit app that works with the desktop version of MetaTrader 5. There is no macOS or mobile version, and it does not work with MT4.",
+      "open": false
+     },
+     {
+      "q": "Why Does Windows Say “Windows Protected Your PC”?",
+      "a": "The LamboEA installer isn’t digitally signed yet, so Windows SmartScreen shows this warning when you open it. Click More info → Run anyway to continue. Only download the installer from download.backcom.io, the link on this page.",
+      "open": false
+     },
+     {
+      "q": "Does LamboEA Need My MT5 Password?",
+      "a": "No. LamboEA connects to MT5 through the LamboEA Agent, a small EA the app copies into MT5 for you to drag onto a new chart. You never give the app your MT5 trading password; you sign in to LamboEA with your BackComTrader account.",
+      "open": false
+     },
+     {
+      "q": "What Can I Use On A Live Account Not Linked To BackComTrader?",
+      "a": "Terminal, Tracker, the Accounts screen and the Rebates You’re Missing card all work. Only Risk Guard needs the account to be linked to BackComTrader (opened through a BackComTrader link); for other accounts the app shows a “Move Account to BackComTrader” button. On a demo account, every feature works.",
+      "open": false
+     },
+     {
+      "q": "Do Bots And Risk Guard Keep Running When LamboEA Is Closed?",
+      "a": "Yes. Bots and Risk Guard run inside MT5, so they keep going after you close LamboEA. If MT5 is closed, they stop too.",
+      "open": false
+     },
+     {
+      "q": "How Do I Update LamboEA?",
+      "a": "LamboEA downloads new versions by itself. When one is ready, just click “Restart to Update”. The download link on this page always points to the latest version.",
+      "open": false
+     }
+    ]
+   },
+   "support": {
+    "eyebrow": {
+     "n": "08",
+     "t": "Support"
+    },
+    "h2": "Need Help Setting Up? Message Us",
+    "sub": "Message the BackComTrader team on WhatsApp, or ask in the Backcom Global group on Telegram.",
+    "links": [
+     {
+      "href": "https://wa.me/backcomio",
+      "icon": "M7.9 20A9 9 0 1 0 4 16.1L2 22ZM9.2 8.6c.2 3.2 2.9 5.9 6.2 6.2l1.1-1.4-2-1-.9.7a3.6 3.6 0 0 1-2-2l.7-.9-1-2Z",
+      "arrow": "M7 17 17 7M8.5 7H17v8.5",
+      "t": "WhatsApp",
+      "s": "1-1 support from the BackComTrader team.",
+      "hi": true
+     },
+     {
+      "href": "https://t.me/BackcomGlobal",
+      "icon": "M14.5 21.7a.5.5 0 0 0 .9 0l6.5-19a.5.5 0 0 0-.6-.6l-19 6.5a.5.5 0 0 0 0 .9l7.9 3.2a2 2 0 0 1 1.1 1.1ZM21.9 2.1 10.9 13.1",
+      "arrow": "M7 17 17 7M8.5 7H17v8.5",
+      "t": "Backcom Global",
+      "s": "English Telegram group: bot releases, rebates and Q&A.",
+      "hi": false
+     }
+    ]
+   },
+   "band": {
+    "h2": "Rebates, Trades, Bots And Risk Brakes In One App",
+    "p": "LamboEA for Windows, a BackComTrader client perk. Try everything on demo, then earn rebates and unlock Risk Guard once your live account is linked to BackComTrader.",
+    "cta": {
+     "text": "Download LamboEA For Windows",
+     "href": "https://download.backcom.io/lamboea/LamboEA-Setup.exe"
+    },
+    "meta": "Version 1.0.0 · ~114 MB · updates itself"
+   },
+   "risk": {
+    "h": "Risk Warning",
+    "ps": [
+     "Trading CFDs and forex carries a high risk; you can lose all of your capital. Bots can lose money, and past results do not predict future results. LamboEA is a trading automation tool, not investment advice or an advisory service: turning on a bot, setting brakes and placing trades are your own decisions. Risk Guard reduces risk but cannot remove it."
+    ]
+   },
+   "featureTabs": [
+    {
+     "id": "terminal",
+     "label": "Terminal",
+     "title": "Trade In LamboEA, Straight Into Your Own MT5",
+     "body": "A candlestick chart, a Watchlist pulled from your MT5 Market Watch and an order ticket, all on one screen. Orders go through the LamboEA Agent into your own MT5.",
+     "points": [
+      "Market, Limit and Stop orders with lot size and SL/TP",
+      "Open positions show SL/TP, with Close ½ and Close",
+      "Full Screen mode for the chart"
+     ]
+    },
+    {
+     "id": "tracker",
+     "label": "Tracker",
+     "title": "Track Account Performance, Even Without Bots",
+     "body": "History and performance of your MT5 account, for traders who only trade by hand too.",
+     "points": [
+      "P/L and % growth that leaves out deposits and withdrawals",
+      "Account drawdown",
+      "Manual and bot trades shown separately",
+      "A P/L After Rebates view"
+     ]
+    },
+    {
+     "id": "accounts",
+     "label": "Accounts",
+     "title": "See Which Accounts Are Linked To BackComTrader",
+     "body": "Scans the MT5 accounts on your PC and checks each one against BackComTrader.",
+     "points": [
+      "Status for every account: approved, pending review or not linked to BackComTrader",
+      "Live accounts linked to BackComTrader unlock Risk Guard and earn rebates"
+     ]
+    }
+   ],
+   "featureLabel": "App screens",
+   "featureShots": {
+    "terminal": {
+     "src": "/assets/img/promos/lamboea/lamboea-terminal-en-1440.webp",
+     "width": 1440,
+     "height": 900,
+     "srcSet": "/assets/img/promos/lamboea/lamboea-terminal-en-960.webp 960w, /assets/img/promos/lamboea/lamboea-terminal-en-1440.webp 1440w"
+    },
+    "tracker": {
+     "src": "/assets/img/promos/lamboea/lamboea-tracker-en-1440.webp",
+     "width": 1440,
+     "height": 900,
+     "srcSet": "/assets/img/promos/lamboea/lamboea-tracker-en-960.webp 960w, /assets/img/promos/lamboea/lamboea-tracker-en-1440.webp 1440w"
+    },
+    "accounts": {
+     "src": "/assets/img/promos/lamboea/lamboea-accounts-en-1440.webp",
+     "width": 1440,
+     "height": 900,
+     "srcSet": "/assets/img/promos/lamboea/lamboea-accounts-en-960.webp 960w, /assets/img/promos/lamboea/lamboea-accounts-en-1440.webp 1440w"
+    }
+   },
+   "featureAlts": {
+    "terminal": "LamboEA Terminal With A Candlestick Chart, Watchlist And Order Ticket",
+    "tracker": "LamboEA Tracker With P/L, Growth And Drawdown For An MT5 Account",
+    "accounts": "LamboEA Accounts Screen Checking MT5 Accounts Against BackComTrader"
+   },
+   "featureNote": "Illustration with sample data",
+   "agent": {
+    "title": "Attach The LamboEA Agent In 5 Steps",
+    "sub": "The LamboEA Agent is a small EA the app copies into MT5. You drag it onto a new chart by following the guide built into the app, and you never hand LamboEA your MT5 trading password.",
+    "steps": [
+     "Open a New Chart for the Agent",
+     "Find LamboEA_Agent in the Navigator",
+     "Drag It Onto the New Chart",
+     "Keep the Defaults and Click OK",
+     "Check the Agent Is Running"
+    ],
+    "note": "The MT5 pictures in the guide are redrawn for clarity. Once you are done, the app tells you it has detected the Agent.",
+    "shots": [
+     {
+      "src": "/assets/img/promos/lamboea/lamboea-agent-1-en-1322.webp",
+      "width": 1322,
+      "height": 1092,
+      "srcSet": "/assets/img/promos/lamboea/lamboea-agent-1-en-661.webp 661w, /assets/img/promos/lamboea/lamboea-agent-1-en-1322.webp 1322w"
+     },
+     {
+      "src": "/assets/img/promos/lamboea/lamboea-agent-2-en-1322.webp",
+      "width": 1322,
+      "height": 1092,
+      "srcSet": "/assets/img/promos/lamboea/lamboea-agent-2-en-661.webp 661w, /assets/img/promos/lamboea/lamboea-agent-2-en-1322.webp 1322w"
+     },
+     {
+      "src": "/assets/img/promos/lamboea/lamboea-agent-3-en-1322.webp",
+      "width": 1322,
+      "height": 1184,
+      "srcSet": "/assets/img/promos/lamboea/lamboea-agent-3-en-661.webp 661w, /assets/img/promos/lamboea/lamboea-agent-3-en-1322.webp 1322w"
+     },
+     {
+      "src": "/assets/img/promos/lamboea/lamboea-agent-4-en-1322.webp",
+      "width": 1322,
+      "height": 1092,
+      "srcSet": "/assets/img/promos/lamboea/lamboea-agent-4-en-661.webp 661w, /assets/img/promos/lamboea/lamboea-agent-4-en-1322.webp 1322w"
+     },
+     {
+      "src": "/assets/img/promos/lamboea/lamboea-agent-5-en-1322.webp",
+      "width": 1322,
+      "height": 1184,
+      "srcSet": "/assets/img/promos/lamboea/lamboea-agent-5-en-661.webp 661w, /assets/img/promos/lamboea/lamboea-agent-5-en-1322.webp 1322w"
+     }
+    ],
+    "alts": [
+     "Agent Setup Guide, Step 1: Open A New Chart For The Agent",
+     "Agent Setup Guide, Step 2: Find LamboEA_Agent In The Navigator",
+     "Agent Setup Guide, Step 3: Drag It Onto The New Chart",
+     "Agent Setup Guide, Step 4: Keep The Defaults And Click OK",
+     "Agent Setup Guide, Step 5: Check The Agent Is Running"
+    ]
+   }
+  }
+ },
+ "bots": {
+  "lambo-v10": {
+   "vi": {
+    "navLabel": "Đường dẫn",
+    "crumbs": [
+     {
+      "text": "Trang Chủ",
+      "href": "/vi"
+     },
+     {
+      "text": "LamboEA",
+      "href": "/vi/lamboea"
+     },
+     {
+      "text": "Lambo V10",
+      "href": null
+     }
+    ],
+    "logo": "/assets/img/promos/lamboea/lamboea-mark.svg",
+    "h1": "Lambo V10",
+    "pill": {
+     "text": "Đang Mở",
+     "kind": "live"
+    },
+    "tagline": "Vàng · lưới một chiều, tự bật/tắt theo chế độ thị trường",
+    "ctas": [
+     {
+      "text": "Tải LamboEA Để Cài Bot",
+      "href": "https://download.backcom.io/lamboea/LamboEA-Setup.exe",
+      "primary": true
+     },
+     {
+      "text": "Về LamboEA",
+      "href": "/vi/lamboea",
+      "primary": false
+     }
+    ],
+    "facts": [
+     {
+      "dt": "Mã",
+      "dd": "XAUUSD"
+     },
+     {
+      "dt": "Khung",
+      "dd": "Khung nào cũng được"
+     },
+     {
+      "dt": "Kiểu",
+      "dd": "Lưới"
+     },
+     {
+      "dt": "Loại Bot",
+      "dd": "Bot DCA"
+     },
+     {
+      "dt": "Bản",
+      "dd": "v1.1.0"
+     }
+    ],
+    "note": {
+     "text": "Số đo của bot (lãi lỗ, sụt vốn, vốn) chỉ xem trong app LamboEA: ở đó mỗi số ghi rõ là tiền thật hay mô phỏng và đo trong bao lâu.",
+     "icon": "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18ZM12 11v5.5M12 7.8h.01"
+    },
+    "left": [
+     {
+      "id": "lbb-how",
+      "h2": "Bot Chạy Thế Nào",
+      "ps": [
+       {
+        "t": "Lưới một chiều trên vàng, có luật chế độ thị trường để tự ngừng mở chuỗi mới khi H1 xuống hoặc M15 có dấu hiệu xả. BackComTrader chạy chính bản này trên tài khoản tiền thật của mình — số lãi lỗ của tài khoản đó xem trong app.",
+        "boxed": false
+       },
+       {
+        "t": "Nhồi thêm lệnh khi giá đi ngược để kéo giá vốn bình quân — không cắt lỗ từng lệnh, rủi ro nằm ở vốn.",
+        "boxed": true
+       }
+      ],
+      "mobile": false,
+      "desktop": false
+     },
+     {
+      "id": "lbb-risk-m",
+      "h2": "Mức Rủi Ro",
+      "level": {
+       "text": "Rủi Ro Rất Cao",
+       "cls": "down",
+       "icon": "M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0ZM12 9.5v4M12 17h.01"
+      },
+      "ps": [
+       {
+        "t": "Rổ lệnh có thể sâu thêm và không có dừng lỗ từng lệnh. Mất phần lớn vốn trong MỘT đợt là chuyện đã đo được, không phải lo xa.",
+        "strong": true
+       },
+       {
+        "t": "Bot nhồi lệnh: rổ sâu thêm khi giá đi ngược và không lệnh nào có dừng lỗ riêng, nên khoản lỗ không có chặn trên. Đo trên nhiều năm dữ liệu vàng, cấu hình kiểu này đã cháy tài khoản nhiều lần, và một lần đo riêng thấy rổ lệnh của chính con này từng đứng rất sát mức margin call. Số đo cụ thể xem trong app.",
+        "strong": false
+       }
+      ],
+      "mobile": true,
+      "desktop": false
+     },
+     {
+      "id": "lbb-risks",
+      "h2": "Rủi Ro Cần Biết",
+      "items": [
+       {
+        "icon": "M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0ZM12 9.5v4M12 17h.01",
+        "t": "Tiền thật mới chạy chưa lâu so với nhịp cháy của lưới — chỉ dùng tiền chịu mất được.",
+        "d": "BackComTrader chạy bot bằng tiền của mình trên tài khoản tiền thật của mình, nhưng vài tuần hay vài tháng lãi đều vẫn chưa nói được gì: một lưới có thể lãi đều nhiều tháng rồi mất một khoản lớn trong một đợt giá chạy một chiều.",
+        "tone": "shrink-0 mt-0.5 size-[18px] shrink-0 text-warn"
+       },
+       {
+        "icon": "M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0ZM12 9.5v4M12 17h.01",
+        "t": "Vốn quyết định tất cả — lưới không cắt lỗ từng lệnh.",
+        "d": "Giá đi một chiều thì rổ dài ra và lỗ thả nổi lớn dần cho tới khi giá hồi. Vốn đủ thì ngồi đợi được; vốn mỏng thì tài khoản hết trước khi giá hồi. Chạy đúng bảng vốn trong app.",
+        "tone": "shrink-0 mt-0.5 size-[18px] shrink-0 text-warn"
+       },
+       {
+        "icon": "M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0ZM12 9.5v4M12 17h.01",
+        "t": "Bảng vốn trong app là mức lạc quan — thực tế có thể cần nhiều hơn.",
+        "d": "Phép đo đếm thiếu nhiều lần số rổ đi sâu so với thực tế, nên vốn thật sự cần có thể cao hơn bảng vốn trong app. Đừng chạy sát mép.",
+        "tone": "shrink-0 mt-0.5 size-[18px] shrink-0 text-warn"
+       },
+       {
+        "icon": "M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0ZM12 9.5v4M12 17h.01",
+        "t": "Cỡ hợp đồng vàng đổi mọi con số — bảng vốn trong app tính cho tài khoản Cent.",
+        "d": "Bảng vốn trong app tính cho loại 1 lot = 1 oz (tài khoản Cent). Trên tài khoản chuẩn 1 lot = 100 oz thì nhân 100.",
+        "tone": "shrink-0 mt-0.5 size-[18px] shrink-0 text-warn"
+       }
+      ],
+      "mobile": false,
+      "desktop": false
+     },
+     {
+      "id": "lbb-log",
+      "h2": "Nhật Ký Phiên Bản",
+      "log": [
+       {
+        "v": "v1.1.0",
+        "t": "Bảng trên chart làm lại theo giao diện LamboEA; luật lưới và mọi tham số không đổi.",
+        "date": "29/10/2026"
+       },
+       {
+        "v": "v1.0.2",
+        "t": "Vá công tắc từ xa — trước bản này nó chưa từng chạy ngày nào.",
+        "date": ""
+       },
+       {
+        "v": "v1.0.1",
+        "t": "Không mở chuỗi mới ngay sau khi nối lại mạng, và luật chế độ thị trường chờ đủ nến.",
+        "date": ""
+       },
+       {
+        "v": "v1.0.0",
+        "t": "Lên tài khoản tiền thật của BackComTrader.",
+        "date": "20/10/2026"
+       }
+      ],
+      "mobile": false,
+      "desktop": false
+     }
+    ],
+    "right": [
+     {
+      "id": "lbb-risk",
+      "h2": "Mức Rủi Ro",
+      "level": {
+       "text": "Rủi Ro Rất Cao",
+       "cls": "down",
+       "icon": "M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0ZM12 9.5v4M12 17h.01"
+      },
+      "ps": [
+       {
+        "t": "Rổ lệnh có thể sâu thêm và không có dừng lỗ từng lệnh. Mất phần lớn vốn trong MỘT đợt là chuyện đã đo được, không phải lo xa.",
+        "strong": true
+       },
+       {
+        "t": "Bot nhồi lệnh: rổ sâu thêm khi giá đi ngược và không lệnh nào có dừng lỗ riêng, nên khoản lỗ không có chặn trên. Đo trên nhiều năm dữ liệu vàng, cấu hình kiểu này đã cháy tài khoản nhiều lần, và một lần đo riêng thấy rổ lệnh của chính con này từng đứng rất sát mức margin call. Số đo cụ thể xem trong app.",
+        "strong": false
+       }
+      ],
+      "mobile": false,
+      "desktop": true
+     },
+     {
+      "id": "lbb-needs",
+      "h2": "Cần Có Để Chạy",
+      "items": [
+       {
+        "icon": "M8 12l3 3 5-6",
+        "t": "Tài khoản cho phép hedging",
+        "d": "",
+        "tone": "shrink-0 mt-0.5 size-[18px] shrink-0 text-accent"
+       },
+       {
+        "icon": "M8 12l3 3 5-6",
+        "t": "MT5 chạy liên tục, mạng ổn định",
+        "d": "Máy tắt giữa chừng là rổ nằm đó không ai trông.",
+        "tone": "shrink-0 mt-0.5 size-[18px] shrink-0 text-accent"
+       },
+       {
+        "icon": "M8 12l3 3 5-6",
+        "t": "Một biểu đồ riêng — khung nào cũng được",
+        "d": "Bot tự đọc M15 và H1 nên khung của biểu đồ không quan trọng, nhưng mỗi biểu đồ chỉ chạy được một EA.",
+        "tone": "shrink-0 mt-0.5 size-[18px] shrink-0 text-accent"
+       },
+       {
+        "icon": "M8 12l3 3 5-6",
+        "t": "Vàng spread thấp (Raw/Zero tốt hơn)",
+        "d": "",
+        "tone": "shrink-0 mt-0.5 size-[18px] shrink-0 text-accent"
+       }
+      ],
+      "mobile": false,
+      "desktop": false
+     },
+     {
+      "id": "lbb-install",
+      "h2": "Cài Bot Vào MT5",
+      "ps": [
+       {
+        "t": "Cài từ app LamboEA: Thư Viện Bot → mở bot → Cài Vào MT5, rồi trong MT5 mở Navigator → Expert Advisors → LamboEA và kéo bot vào một biểu đồ MỚI.",
+        "boxed": false
+       }
+      ],
+      "cta": {
+       "text": "Tải LamboEA Để Cài Bot",
+       "href": "https://download.backcom.io/lamboea/LamboEA-Setup.exe"
+      },
+      "mobile": false,
+      "desktop": false
+     }
+    ],
+    "othersH": "Các Bot Khác",
+    "others": [
+     {
+      "href": "/vi/lamboea/keltner-break",
+      "logo": "/assets/img/promos/lamboea/keltnerbreak-mark.svg",
+      "name": "Keltner Break",
+      "status": "Chỉ Demo"
+     },
+     {
+      "href": "/vi/lamboea/lambo-copy",
+      "logo": "/assets/img/promos/lamboea/lambocopy-mark.svg",
+      "name": "Lambo Copy",
+      "status": "Chỉ Demo"
+     },
+     {
+      "href": "/vi/lamboea/lambo-mirror",
+      "logo": "/assets/img/promos/lamboea/lambomirror-mark.svg",
+      "name": "Lambo Mirror",
+      "status": "Chỉ Demo"
+     },
+     {
+      "href": "/vi/lamboea/ha-scalp",
+      "logo": "/assets/img/promos/lamboea/hascalp-mark.svg",
+      "name": "HA Scalp",
+      "status": "Sắp Lên Kệ"
+     }
+    ],
+    "risk": {
+     "h": "Cảnh Báo Rủi Ro",
+     "ps": [
+      "Giao dịch CFD và ngoại hối có rủi ro cao, bạn có thể mất toàn bộ vốn. Bot có thể thua lỗ, và kết quả trong quá khứ không nói trước kết quả sau này. LamboEA là công cụ tự động hoá giao dịch, không phải lời khuyên hay dịch vụ tư vấn đầu tư: bật bot, đặt phanh và vào lệnh là quyết định của bạn. Bộ An Toàn giảm rủi ro chứ không loại bỏ được rủi ro.",
+      "Bot có thể thua lỗ. Số trong quá khứ, kể cả số tiền thật, không nói trước kết quả sau này. Hãy chạy thử trên tài khoản demo trước."
+     ]
+    }
+   },
+   "en": {
+    "navLabel": "Breadcrumb",
+    "crumbs": [
+     {
+      "text": "Home",
+      "href": "/en"
+     },
+     {
+      "text": "LamboEA",
+      "href": "/en/lamboea"
+     },
+     {
+      "text": "Lambo V10",
+      "href": null
+     }
+    ],
+    "logo": "/assets/img/promos/lamboea/lamboea-mark.svg",
+    "h1": "Lambo V10",
+    "pill": {
+     "text": "Available",
+     "kind": "live"
+    },
+    "tagline": "Gold · one-way grid that turns itself on and off with the market",
+    "ctas": [
+     {
+      "text": "Download LamboEA To Install",
+      "href": "https://download.backcom.io/lamboea/LamboEA-Setup.exe",
+      "primary": true
+     },
+     {
+      "text": "Back To LamboEA",
+      "href": "/en/lamboea",
+      "primary": false
+     }
+    ],
+    "facts": [
+     {
+      "dt": "Symbols",
+      "dd": "XAUUSD"
+     },
+     {
+      "dt": "Timeframe",
+      "dd": "Any timeframe"
+     },
+     {
+      "dt": "Style",
+      "dd": "Grid"
+     },
+     {
+      "dt": "Bot Type",
+      "dd": "DCA Bot"
+     },
+     {
+      "dt": "Version",
+      "dd": "v1.1.0"
+     }
+    ],
+    "note": {
+     "text": "The bot’s figures (profit and loss, drawdown, capital) are only shown in the LamboEA app, where every figure says whether it is live or simulated and how long it was measured.",
+     "icon": "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18ZM12 11v5.5M12 7.8h.01"
+    },
+    "left": [
+     {
+      "id": "lbb-how",
+      "h2": "How The Bot Works",
+      "ps": [
+       {
+        "t": "A one-way grid on gold with a market-regime filter that stops opening new baskets when H1 turns down or M15 shows signs of a sell-off. BackComTrader runs this exact version on its own live account — that account’s profit figures are in the app.",
+        "boxed": false
+       },
+       {
+        "t": "Adds trades as price moves against it to pull the average entry closer — no stop per trade, so the risk sits in your capital.",
+        "boxed": true
+       }
+      ],
+      "mobile": false,
+      "desktop": false
+     },
+     {
+      "id": "lbb-risk-m",
+      "h2": "Risk Level",
+      "level": {
+       "text": "Very High Risk",
+       "cls": "down",
+       "icon": "M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0ZM12 9.5v4M12 17h.01"
+      },
+      "ps": [
+       {
+        "t": "The basket can keep deepening and no single trade has a stop. Losing most of an account in ONE run is something that has been measured here, not a worry we invented.",
+        "strong": true
+       },
+       {
+        "t": "It averages down: the basket deepens as price moves against it and no single trade has a stop, so the loss has no ceiling. Over years of gold data a configuration of this shape burned the account repeatedly, and a separate measurement found this bot’s own basket sitting very close to a margin call. The exact figures are in the app.",
+        "strong": false
+       }
+      ],
+      "mobile": true,
+      "desktop": false
+     },
+     {
+      "id": "lbb-risks",
+      "h2": "Risks To Know",
+      "items": [
+       {
+        "icon": "M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0ZM12 9.5v4M12 17h.01",
+        "t": "The live record is short next to how rarely grids blow up — only risk money you can lose.",
+        "d": "BackComTrader runs the bot with its own money on its own live account, but weeks or even months of steady profit prove little: a grid can win steadily for months and then lose heavily in a single one-way run.",
+        "tone": "shrink-0 mt-0.5 size-[18px] shrink-0 text-warn"
+       },
+       {
+        "icon": "M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0ZM12 9.5v4M12 17h.01",
+        "t": "Capital decides everything — a grid has no stop loss per trade.",
+        "d": "When price runs one way, the basket grows and the floating loss deepens until price pulls back. With enough capital you can wait; with too little, the account runs out first. Stick to the capital table in the app.",
+        "tone": "shrink-0 mt-0.5 size-[18px] shrink-0 text-warn"
+       },
+       {
+        "icon": "M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0ZM12 9.5v4M12 17h.01",
+        "t": "The capital table in the app is optimistic — in practice you may need more.",
+        "d": "The test undercounted deep baskets many times over, so the capital you really need may be higher than the capital table in the app. Don’t run close to the edge.",
+        "tone": "shrink-0 mt-0.5 size-[18px] shrink-0 text-warn"
+       },
+       {
+        "icon": "M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0ZM12 9.5v4M12 17h.01",
+        "t": "The gold contract size changes every number — the capital table in the app is for Cent accounts.",
+        "d": "The capital table in the app assumes 1 lot = 1 oz (Cent account). On a standard account where 1 lot = 100 oz, multiply by 100.",
+        "tone": "shrink-0 mt-0.5 size-[18px] shrink-0 text-warn"
+       }
+      ],
+      "mobile": false,
+      "desktop": false
+     },
+     {
+      "id": "lbb-log",
+      "h2": "Version History",
+      "log": [
+       {
+        "v": "v1.1.0",
+        "t": "The on-chart panel now matches the LamboEA app; the grid rule and every input are unchanged.",
+        "date": "29 October 2026"
+       },
+       {
+        "v": "v1.0.2",
+        "t": "Fixed the remote switch — before this version it had never worked.",
+        "date": ""
+       },
+       {
+        "v": "v1.0.1",
+        "t": "No new baskets right after a reconnect, and the market-regime filter waits for enough candles.",
+        "date": ""
+       },
+       {
+        "v": "v1.0.0",
+        "t": "Went live on BackComTrader's own account.",
+        "date": "20 October 2026"
+       }
+      ],
+      "mobile": false,
+      "desktop": false
+     }
+    ],
+    "right": [
+     {
+      "id": "lbb-risk",
+      "h2": "Risk Level",
+      "level": {
+       "text": "Very High Risk",
+       "cls": "down",
+       "icon": "M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0ZM12 9.5v4M12 17h.01"
+      },
+      "ps": [
+       {
+        "t": "The basket can keep deepening and no single trade has a stop. Losing most of an account in ONE run is something that has been measured here, not a worry we invented.",
+        "strong": true
+       },
+       {
+        "t": "It averages down: the basket deepens as price moves against it and no single trade has a stop, so the loss has no ceiling. Over years of gold data a configuration of this shape burned the account repeatedly, and a separate measurement found this bot’s own basket sitting very close to a margin call. The exact figures are in the app.",
+        "strong": false
+       }
+      ],
+      "mobile": false,
+      "desktop": true
+     },
+     {
+      "id": "lbb-needs",
+      "h2": "What It Needs",
+      "items": [
+       {
+        "icon": "M8 12l3 3 5-6",
+        "t": "An account that allows hedging",
+        "d": "",
+        "tone": "shrink-0 mt-0.5 size-[18px] shrink-0 text-accent"
+       },
+       {
+        "icon": "M8 12l3 3 5-6",
+        "t": "MT5 running non-stop on a stable connection",
+        "d": "If your computer shuts down mid-basket, nobody is watching it.",
+        "tone": "shrink-0 mt-0.5 size-[18px] shrink-0 text-accent"
+       },
+       {
+        "icon": "M8 12l3 3 5-6",
+        "t": "A chart of its own — any timeframe",
+        "d": "The bot reads M15 and H1 by itself, so the chart's timeframe doesn't matter — but each chart runs only one EA.",
+        "tone": "shrink-0 mt-0.5 size-[18px] shrink-0 text-accent"
+       },
+       {
+        "icon": "M8 12l3 3 5-6",
+        "t": "Low-spread gold (Raw/Zero accounts are better)",
+        "d": "",
+        "tone": "shrink-0 mt-0.5 size-[18px] shrink-0 text-accent"
+       }
+      ],
+      "mobile": false,
+      "desktop": false
+     },
+     {
+      "id": "lbb-install",
+      "h2": "Install The Bot In MT5",
+      "ps": [
+       {
+        "t": "Install from the LamboEA app: Bot Library → open the bot → Install in MT5, then in MT5 open Navigator → Expert Advisors → LamboEA and drag the bot onto a NEW chart.",
+        "boxed": false
+       }
+      ],
+      "cta": {
+       "text": "Download LamboEA To Install",
+       "href": "https://download.backcom.io/lamboea/LamboEA-Setup.exe"
+      },
+      "mobile": false,
+      "desktop": false
+     }
+    ],
+    "othersH": "Other Bots",
+    "others": [
+     {
+      "href": "/en/lamboea/keltner-break",
+      "logo": "/assets/img/promos/lamboea/keltnerbreak-mark.svg",
+      "name": "Keltner Break",
+      "status": "Demo Only"
+     },
+     {
+      "href": "/en/lamboea/lambo-copy",
+      "logo": "/assets/img/promos/lamboea/lambocopy-mark.svg",
+      "name": "Lambo Copy",
+      "status": "Demo Only"
+     },
+     {
+      "href": "/en/lamboea/lambo-mirror",
+      "logo": "/assets/img/promos/lamboea/lambomirror-mark.svg",
+      "name": "Lambo Mirror",
+      "status": "Demo Only"
+     },
+     {
+      "href": "/en/lamboea/ha-scalp",
+      "logo": "/assets/img/promos/lamboea/hascalp-mark.svg",
+      "name": "HA Scalp",
+      "status": "Coming Soon"
+     }
+    ],
+    "risk": {
+     "h": "Risk Warning",
+     "ps": [
+      "Trading CFDs and forex carries a high risk; you can lose all of your capital. Bots can lose money, and past results do not predict future results. LamboEA is a trading automation tool, not investment advice or an advisory service: turning on a bot, setting brakes and placing trades are your own decisions. Risk Guard reduces risk but cannot remove it.",
+      "Bots can lose money. Past results, live ones included, do not predict future results. Try a bot on a demo account first."
+     ]
+    }
+   }
+  },
+  "keltner-break": {
+   "vi": {
+    "navLabel": "Đường dẫn",
+    "crumbs": [
+     {
+      "text": "Trang Chủ",
+      "href": "/vi"
+     },
+     {
+      "text": "LamboEA",
+      "href": "/vi/lamboea"
+     },
+     {
+      "text": "Keltner Break",
+      "href": null
+     }
+    ],
+    "logo": "/assets/img/promos/lamboea/keltnerbreak-mark.svg",
+    "h1": "Keltner Break",
+    "pill": {
+     "text": "Chỉ Demo",
+     "kind": "demo"
+    },
+    "tagline": "Vàng M15 · phá kênh Keltner, dừng lỗ ở dải giữa, một lệnh mỗi lúc",
+    "ctas": [
+     {
+      "text": "Tải LamboEA Để Cài Bot",
+      "href": "https://download.backcom.io/lamboea/LamboEA-Setup.exe",
+      "primary": true
+     },
+     {
+      "text": "Về LamboEA",
+      "href": "/vi/lamboea",
+      "primary": false
+     }
+    ],
+    "facts": [
+     {
+      "dt": "Mã",
+      "dd": "XAUUSD"
+     },
+     {
+      "dt": "Khung",
+      "dd": "M15 — bắt buộc"
+     },
+     {
+      "dt": "Kiểu",
+      "dd": "Theo Xu Hướng"
+     },
+     {
+      "dt": "Loại Bot",
+      "dd": "Bot Lệnh Đơn"
+     },
+     {
+      "dt": "Bản",
+      "dd": "v1.7.0"
+     }
+    ],
+    "note": {
+     "text": "Số đo của bot (lãi lỗ, sụt vốn, vốn) chỉ xem trong app LamboEA: ở đó mỗi số ghi rõ là tiền thật hay mô phỏng và đo trong bao lâu.",
+     "icon": "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18ZM12 11v5.5M12 7.8h.01"
+    },
+    "left": [
+     {
+      "id": "lbb-how",
+      "h2": "Bot Chạy Thế Nào",
+      "ps": [
+       {
+        "t": "Phá kênh Keltner trên vàng M15: vào khi nến đóng ra ngoài dải, dừng lỗ ở dải giữa, chốt lời ở một bội số cố định của khoảng dừng lỗ, và tự đóng lệnh khi hết hạn giữ. Mỗi lúc một lệnh, lệnh nào cũng có dừng lỗ cứng. Bội số chốt lời và hạn giữ nằm ở bảng Tham Số trong app — đổi chúng là đổi bot.",
+        "boxed": false
+       },
+       {
+        "t": "Mỗi lệnh vào một lần, có dừng lỗ riêng — không nhồi thêm lệnh khi giá đi ngược.",
+        "boxed": true
+       }
+      ],
+      "mobile": false,
+      "desktop": false
+     },
+     {
+      "id": "lbb-risk-m",
+      "h2": "Mức Rủi Ro",
+      "level": {
+       "text": "Rủi Ro Cao",
+       "cls": "warn",
+       "icon": "M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0ZM12 9.5v4M12 17h.01"
+      },
+      "ps": [
+       {
+        "t": "Lỗ mỗi lệnh vẫn có chặn trên, nhưng biên mỏng hoặc chưa chạy tiền thật ngày nào. Mất vốn DẦN thì có, mất sạch một lần thì không.",
+        "strong": true
+       },
+       {
+        "t": "Mỗi lệnh có dừng lỗ cứng ở dải giữa và chỉ một lệnh mỗi lúc, nên một lệnh thua có chặn trên — dù đo cả kỳ, lệnh thua sâu nhất vẫn lớn hơn mức rủi ro đã định. Nhưng: bot CHƯA chạy tiền thật ngày nào, hệ số lợi nhuận còn dưới cổng của chính chúng tôi, và mọi con số đo trên MỘT năm, MỘT mã.",
+        "strong": false
+       }
+      ],
+      "mobile": true,
+      "desktop": false
+     },
+     {
+      "id": "lbb-risks",
+      "h2": "Rủi Ro Cần Biết",
+      "items": [
+       {
+        "icon": "M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0ZM12 9.5v4M12 17h.01",
+        "t": "Chưa chạy tiền thật ngày nào — mọi số đo của bot là mô phỏng.",
+        "d": "Mô phỏng khớp ở giá mở của nến kế tiếp, cộng nửa spread mỗi chiều; chạy thật thì có thêm trượt giá và spread giãn lúc biến động — với luật phá kênh, đó là chỗ tốn tiền nhất. Không có tài khoản thật nào để bạn tự soi.",
+        "tone": "shrink-0 mt-0.5 size-[18px] shrink-0 text-warn"
+       },
+       {
+        "icon": "M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0ZM12 9.5v4M12 17h.01",
+        "t": "Hệ số lợi nhuận chưa qua cổng BackComTrader tự đặt — biên còn mỏng.",
+        "d": "BackComTrader chỉ coi một phương pháp là có biên chắc khi hệ số lợi nhuận qua cổng tự đặt; con này chưa qua (số xem trong app). Biên mỏng thì trượt giá hay spread cao hơn kỳ đo một chút cũng đủ ăn hết phần lãi.",
+        "tone": "shrink-0 mt-0.5 size-[18px] shrink-0 text-warn"
+       },
+       {
+        "icon": "M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0ZM12 9.5v4M12 17h.01",
+        "t": "Đo đúng một năm vàng có xu hướng mạnh — năm đi ngang thì kỳ vọng quanh mức hoà vốn.",
+        "d": "Cùng luật đo trên bốn năm vàng thì kỳ vọng mỗi lệnh gần như bằng không — hoà vốn. Phần hơn của bot so với giữ vàng suông không nằm ở mức lãi mà ở sụt vốn (mốc so sánh xem trong app).",
+        "tone": "shrink-0 mt-0.5 size-[18px] shrink-0 text-warn"
+       },
+       {
+        "icon": "M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0ZM12 9.5v4M12 17h.01",
+        "t": "Lãi đến từ đồng hồ đóng lệnh sau 4 giờ, không đến từ việc đoán đúng chiều.",
+        "d": "Đo ở bản 1.5: dừng lỗ và chốt lời gần như triệt tiêu nhau, toàn bộ lãi nằm ở nhóm lệnh bị đồng hồ đóng. Đảo ngẫu nhiên chiều các lệnh thì kết quả vẫn không vượt hẳn — luật không chứng minh được là nó biết hướng — và khoảng một nửa phần lãi ấy là nhờ vàng tăng trong kỳ. Bản 1.6.0 dồn thêm lệnh vào đúng nhóm đó.",
+        "tone": "shrink-0 mt-0.5 size-[18px] shrink-0 text-warn"
+       },
+       {
+        "icon": "M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0ZM12 9.5v4M12 17h.01",
+        "t": "Đổi khung biểu đồ là đổi bot — chỉ M15 được đo.",
+        "d": "Cùng luật trên M30 là một bot khác với lãi thấp hơn hẳn, còn trên M5 thì lỗ. Mọi số đo của bot chỉ đúng cho M15.",
+        "tone": "shrink-0 mt-0.5 size-[18px] shrink-0 text-warn"
+       },
+       {
+        "icon": "M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0ZM12 9.5v4M12 17h.01",
+        "t": "Lãi kép không giúp gì, và ở rủi ro cao hơn thì làm hại.",
+        "d": "Ở rủi ro 1%/lệnh, lãi kép chỉ thêm chút ít; ở 2%/lệnh kết quả có lãi kép còn thấp hơn không kép, vì sụt vốn sâu làm phép nhân dồn mất ở nhịp xuống nhiều hơn phần được ở nhịp lên. Đừng nâng rủi ro để đuổi lãi.",
+        "tone": "shrink-0 mt-0.5 size-[18px] shrink-0 text-warn"
+       }
+      ],
+      "mobile": false,
+      "desktop": false
+     },
+     {
+      "id": "lbb-log",
+      "h2": "Nhật Ký Phiên Bản",
+      "log": [
+       {
+        "v": "v1.7.0",
+        "t": "Bảng trên chart làm lại theo giao diện LamboEA; luật giao dịch không đổi.",
+        "date": "29/10/2026"
+       },
+       {
+        "v": "v1.6.3",
+        "t": "Bot chạy đúng luật đã đo: kênh ATR Wilder, hết giờ ~4h30, nghỉ tính từ lần vào, bỏ tín hiệu cũ, tắt lọc tin.",
+        "date": "24/10/2026"
+       },
+       {
+        "v": "v1.6.2",
+        "t": "Bot có dấu logo riêng, và chân bảng ghi rõ tác giả BackComTrader.",
+        "date": "24/10/2026"
+       },
+       {
+        "v": "v1.6.1",
+        "t": "Bảng hiện cả khi gắn bot ngoài giờ giao dịch, và đồng hồ đóng lệnh chạy cả khi không có giá về.",
+        "date": "24/10/2026"
+       },
+       {
+        "v": "v1.6.0",
+        "t": "Chốt lời nâng từ 1,5 lên 2,0 lần khoảng dừng lỗ.",
+        "date": "24/10/2026"
+       },
+       {
+        "v": "v1.5.1",
+        "t": "Số phiên bản hiện cạnh tên bot trên bảng và trong tên tệp EA.",
+        "date": ""
+       },
+       {
+        "v": "v1.5.0",
+        "t": "Rà theo quy chuẩn dựng bot: không tự gỡ khi ký hiệu sai, báo khung sai, giới hạn mũi tên, kèm preset.",
+        "date": ""
+       },
+       {
+        "v": "v1.4.0",
+        "t": "Nhận ra ký hiệu không giao dịch được (bản \"chỉ quy đổi tiền tệ\") và nói rõ lý do.",
+        "date": ""
+       },
+       {
+        "v": "v1.3.0",
+        "t": "Giao diện dựng lại bằng bộ của LamboV10, thêm nút PAUSE và nút CLOSE bấm hai nhịp.",
+        "date": ""
+       },
+       {
+        "v": "v1.2.0",
+        "t": "Mặc bộ nhận diện BackComTrader, vẽ kênh Keltner và mũi tên vào lệnh lên biểu đồ.",
+        "date": ""
+       },
+       {
+        "v": "v1.1.0",
+        "t": "Thêm bảng trạng thái trên biểu đồ và công tắc từ xa RUN/PAUSE/CLOSE.",
+        "date": ""
+       },
+       {
+        "v": "v1.0.0",
+        "t": "Bản đầu: luật đã đo chuyển sang MQL5, kèm đủ các chặn rủi ro mà phép đo đã bật.",
+        "date": ""
+       }
+      ],
+      "mobile": false,
+      "desktop": false
+     }
+    ],
+    "right": [
+     {
+      "id": "lbb-risk",
+      "h2": "Mức Rủi Ro",
+      "level": {
+       "text": "Rủi Ro Cao",
+       "cls": "warn",
+       "icon": "M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0ZM12 9.5v4M12 17h.01"
+      },
+      "ps": [
+       {
+        "t": "Lỗ mỗi lệnh vẫn có chặn trên, nhưng biên mỏng hoặc chưa chạy tiền thật ngày nào. Mất vốn DẦN thì có, mất sạch một lần thì không.",
+        "strong": true
+       },
+       {
+        "t": "Mỗi lệnh có dừng lỗ cứng ở dải giữa và chỉ một lệnh mỗi lúc, nên một lệnh thua có chặn trên — dù đo cả kỳ, lệnh thua sâu nhất vẫn lớn hơn mức rủi ro đã định. Nhưng: bot CHƯA chạy tiền thật ngày nào, hệ số lợi nhuận còn dưới cổng của chính chúng tôi, và mọi con số đo trên MỘT năm, MỘT mã.",
+        "strong": false
+       }
+      ],
+      "mobile": false,
+      "desktop": true
+     },
+     {
+      "id": "lbb-needs",
+      "h2": "Cần Có Để Chạy",
+      "items": [
+       {
+        "icon": "M8 12l3 3 5-6",
+        "t": "Biểu đồ M15 — bắt buộc; bot tự báo \"(NOT M15)\" nếu gắn sai khung",
+        "d": "Bot đọc đúng khung của biểu đồ nó nằm — gắn vào H1 là thành một bot khác, chưa ai đo.",
+        "tone": "shrink-0 mt-0.5 size-[18px] shrink-0 text-accent"
+       },
+       {
+        "icon": "M8 12l3 3 5-6",
+        "t": "Vàng spread thấp (Raw/Zero tốt hơn)",
+        "d": "",
+        "tone": "shrink-0 mt-0.5 size-[18px] shrink-0 text-accent"
+       },
+       {
+        "icon": "M8 12l3 3 5-6",
+        "t": "MT5 chạy liên tục — bot tự đóng lệnh khi hết giờ giữ",
+        "d": "Máy tắt giữa lệnh là mất cái đồng hồ đó, mà toàn bộ lãi của phép đo nằm ở nhóm lệnh đồng hồ ấy đóng.",
+        "tone": "shrink-0 mt-0.5 size-[18px] shrink-0 text-accent"
+       },
+       {
+        "icon": "M8 12l3 3 5-6",
+        "t": "Không cần tài khoản hedging — một lệnh mỗi lúc",
+        "d": "",
+        "tone": "shrink-0 mt-0.5 size-[18px] shrink-0 text-accent"
+       }
+      ],
+      "mobile": false,
+      "desktop": false
+     },
+     {
+      "id": "lbb-install",
+      "h2": "Cài Bot Vào MT5",
+      "ps": [
+       {
+        "t": "Cài từ app LamboEA: Thư Viện Bot → mở bot → Cài Vào MT5, rồi trong MT5 mở Navigator → Expert Advisors → LamboEA và kéo bot vào một biểu đồ MỚI.",
+        "boxed": false
+       }
+      ],
+      "cta": {
+       "text": "Tải LamboEA Để Cài Bot",
+       "href": "https://download.backcom.io/lamboea/LamboEA-Setup.exe"
+      },
+      "mobile": false,
+      "desktop": false
+     }
+    ],
+    "othersH": "Các Bot Khác",
+    "others": [
+     {
+      "href": "/vi/lamboea/lambo-v10",
+      "logo": "/assets/img/promos/lamboea/lamboea-mark.svg",
+      "name": "Lambo V10",
+      "status": "Đang Mở"
+     },
+     {
+      "href": "/vi/lamboea/lambo-copy",
+      "logo": "/assets/img/promos/lamboea/lambocopy-mark.svg",
+      "name": "Lambo Copy",
+      "status": "Chỉ Demo"
+     },
+     {
+      "href": "/vi/lamboea/lambo-mirror",
+      "logo": "/assets/img/promos/lamboea/lambomirror-mark.svg",
+      "name": "Lambo Mirror",
+      "status": "Chỉ Demo"
+     },
+     {
+      "href": "/vi/lamboea/ha-scalp",
+      "logo": "/assets/img/promos/lamboea/hascalp-mark.svg",
+      "name": "HA Scalp",
+      "status": "Sắp Lên Kệ"
+     }
+    ],
+    "risk": {
+     "h": "Cảnh Báo Rủi Ro",
+     "ps": [
+      "Giao dịch CFD và ngoại hối có rủi ro cao, bạn có thể mất toàn bộ vốn. Bot có thể thua lỗ, và kết quả trong quá khứ không nói trước kết quả sau này. LamboEA là công cụ tự động hoá giao dịch, không phải lời khuyên hay dịch vụ tư vấn đầu tư: bật bot, đặt phanh và vào lệnh là quyết định của bạn. Bộ An Toàn giảm rủi ro chứ không loại bỏ được rủi ro.",
+      "Bot có thể thua lỗ. Số trong quá khứ, kể cả số tiền thật, không nói trước kết quả sau này. Hãy chạy thử trên tài khoản demo trước."
+     ]
+    }
+   },
+   "en": {
+    "navLabel": "Breadcrumb",
+    "crumbs": [
+     {
+      "text": "Home",
+      "href": "/en"
+     },
+     {
+      "text": "LamboEA",
+      "href": "/en/lamboea"
+     },
+     {
+      "text": "Keltner Break",
+      "href": null
+     }
+    ],
+    "logo": "/assets/img/promos/lamboea/keltnerbreak-mark.svg",
+    "h1": "Keltner Break",
+    "pill": {
+     "text": "Demo Only",
+     "kind": "demo"
+    },
+    "tagline": "Gold M15 · Keltner breakout, middle-band stop, one trade at a time",
+    "ctas": [
+     {
+      "text": "Download LamboEA To Install",
+      "href": "https://download.backcom.io/lamboea/LamboEA-Setup.exe",
+      "primary": true
+     },
+     {
+      "text": "Back To LamboEA",
+      "href": "/en/lamboea",
+      "primary": false
+     }
+    ],
+    "facts": [
+     {
+      "dt": "Symbols",
+      "dd": "XAUUSD"
+     },
+     {
+      "dt": "Timeframe",
+      "dd": "M15 — required"
+     },
+     {
+      "dt": "Style",
+      "dd": "Trend Following"
+     },
+     {
+      "dt": "Bot Type",
+      "dd": "Single-Entry Bot"
+     },
+     {
+      "dt": "Version",
+      "dd": "v1.7.0"
+     }
+    ],
+    "note": {
+     "text": "The bot’s figures (profit and loss, drawdown, capital) are only shown in the LamboEA app, where every figure says whether it is live or simulated and how long it was measured.",
+     "icon": "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18ZM12 11v5.5M12 7.8h.01"
+    },
+    "left": [
+     {
+      "id": "lbb-how",
+      "h2": "How The Bot Works",
+      "ps": [
+       {
+        "t": "A Keltner channel breakout on gold M15: it enters when a candle closes outside the band, puts the stop on the middle band, takes profit at a fixed multiple of that distance, and closes the trade itself when the holding limit runs out. One position at a time, each with a hard stop. The profit multiple and the holding limit are in the Settings table in the app — change them and you change the bot.",
+        "boxed": false
+       },
+       {
+        "t": "Each trade is entered once with its own stop — it never adds to a losing position.",
+        "boxed": true
+       }
+      ],
+      "mobile": false,
+      "desktop": false
+     },
+     {
+      "id": "lbb-risk-m",
+      "h2": "Risk Level",
+      "level": {
+       "text": "High Risk",
+       "cls": "warn",
+       "icon": "M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0ZM12 9.5v4M12 17h.01"
+      },
+      "ps": [
+       {
+        "t": "The loss on any one trade is still capped, but the edge is thin or it has never traded real money. It can bleed an account down; it should not empty one at once.",
+        "strong": true
+       },
+       {
+        "t": "Every trade carries a hard stop on the middle band and only one position is open at a time, so a losing trade is capped — though across the test the deepest loss still ran past the risk set for it. But: this bot has NEVER traded real money, its profit factor sits below our own gate, and every figure comes from ONE year on ONE symbol.",
+        "strong": false
+       }
+      ],
+      "mobile": true,
+      "desktop": false
+     },
+     {
+      "id": "lbb-risks",
+      "h2": "Risks To Know",
+      "items": [
+       {
+        "icon": "M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0ZM12 9.5v4M12 17h.01",
+        "t": "It has never traded live money — every figure for this bot is simulated.",
+        "d": "The simulation fills at the next bar's open plus half the spread each way; live trading adds slippage and wider spreads in fast markets — for a channel-break rule, exactly where the money goes. There is no live account to inspect.",
+        "tone": "shrink-0 mt-0.5 size-[18px] shrink-0 text-warn"
+       },
+       {
+        "icon": "M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0ZM12 9.5v4M12 17h.01",
+        "t": "Profit factor below BackComTrader’s own gate — the edge is still thin.",
+        "d": "BackComTrader treats an edge as solid only once the profit factor clears its own gate; this one does not (figures in the app). With an edge this thin, a little more slippage or a wider spread than in the test can eat the whole profit.",
+        "tone": "shrink-0 mt-0.5 size-[18px] shrink-0 text-warn"
+       },
+       {
+        "icon": "M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0ZM12 9.5v4M12 17h.01",
+        "t": "Measured over one strong trend year for gold — a sideways year means roughly break-even.",
+        "d": "The same rule over four years of gold averages roughly zero per trade — break-even. What the bot adds over simply holding gold is not return but a shallower drawdown (the benchmark is in the app).",
+        "tone": "shrink-0 mt-0.5 size-[18px] shrink-0 text-warn"
+       },
+       {
+        "icon": "M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0ZM12 9.5v4M12 17h.01",
+        "t": "The profit comes from the 4-hour exit clock, not from calling direction.",
+        "d": "Measured on version 1.5: stops and targets almost cancel out, and all of the profit sits in trades the clock closed. With their sides randomised the result does not clearly stand out — the rule does not demonstrably pick direction — and about half of that profit comes from gold rising. Version 1.6.0 pushes more trades into that group.",
+        "tone": "shrink-0 mt-0.5 size-[18px] shrink-0 text-warn"
+       },
+       {
+        "icon": "M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0ZM12 9.5v4M12 17h.01",
+        "t": "Changing the chart timeframe changes the bot — only M15 was measured.",
+        "d": "The same rule on M30 is a different bot with a much lower return, and on M5 it loses. Every measured figure for this bot holds for M15 only.",
+        "tone": "shrink-0 mt-0.5 size-[18px] shrink-0 text-warn"
+       },
+       {
+        "icon": "M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0ZM12 9.5v4M12 17h.01",
+        "t": "Compounding adds nothing, and hurts at higher risk.",
+        "d": "At 1% risk per trade compounding adds very little; at 2% the compounded result comes out lower than the fixed one, because a deep drawdown costs more on the way down than compounding gains on the way up. Do not raise the risk to chase return.",
+        "tone": "shrink-0 mt-0.5 size-[18px] shrink-0 text-warn"
+       }
+      ],
+      "mobile": false,
+      "desktop": false
+     },
+     {
+      "id": "lbb-log",
+      "h2": "Version History",
+      "log": [
+       {
+        "v": "v1.7.0",
+        "t": "The on-chart panel now matches the LamboEA app; the trading rule is unchanged.",
+        "date": "29 October 2026"
+       },
+       {
+        "v": "v1.6.3",
+        "t": "The bot now runs the measured rule: Wilder ATR channel, ~4.5 h time exit, cooldown from entry, no stale signals.",
+        "date": "24 October 2026"
+       },
+       {
+        "v": "v1.6.2",
+        "t": "The bot has its own logo mark, and the panel foot now names BackComTrader as its author.",
+        "date": "24 October 2026"
+       },
+       {
+        "v": "v1.6.1",
+        "t": "The panel now appears when attached outside market hours, and the exit clock runs even without quotes.",
+        "date": "24 October 2026"
+       },
+       {
+        "v": "v1.6.0",
+        "t": "Take profit raised from 1.5 to 2.0 times the stop distance.",
+        "date": "24 October 2026"
+       },
+       {
+        "v": "v1.5.1",
+        "t": "The version number shows beside the bot name on the panel and in the EA file name.",
+        "date": ""
+       },
+       {
+        "v": "v1.5.0",
+        "t": "Audited against our bot standard: no self-removal on a bad symbol, wrong-timeframe warning, arrow cap, presets.",
+        "date": ""
+       },
+       {
+        "v": "v1.4.0",
+        "t": "Detects symbols that cannot be traded (\"conversion only\" variants) and says why.",
+        "date": ""
+       },
+       {
+        "v": "v1.3.0",
+        "t": "Interface rebuilt on the LamboV10 toolkit, with PAUSE and a two-press CLOSE.",
+        "date": ""
+       },
+       {
+        "v": "v1.2.0",
+        "t": "BackComTrader branding, plus the Keltner channel and entry arrows drawn on the chart.",
+        "date": ""
+       },
+       {
+        "v": "v1.1.0",
+        "t": "On-chart status panel and a remote RUN/PAUSE/CLOSE switch.",
+        "date": ""
+       },
+       {
+        "v": "v1.0.0",
+        "t": "First release: the measured rule ported to MQL5 with every risk guard the test used.",
+        "date": ""
+       }
+      ],
+      "mobile": false,
+      "desktop": false
+     }
+    ],
+    "right": [
+     {
+      "id": "lbb-risk",
+      "h2": "Risk Level",
+      "level": {
+       "text": "High Risk",
+       "cls": "warn",
+       "icon": "M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0ZM12 9.5v4M12 17h.01"
+      },
+      "ps": [
+       {
+        "t": "The loss on any one trade is still capped, but the edge is thin or it has never traded real money. It can bleed an account down; it should not empty one at once.",
+        "strong": true
+       },
+       {
+        "t": "Every trade carries a hard stop on the middle band and only one position is open at a time, so a losing trade is capped — though across the test the deepest loss still ran past the risk set for it. But: this bot has NEVER traded real money, its profit factor sits below our own gate, and every figure comes from ONE year on ONE symbol.",
+        "strong": false
+       }
+      ],
+      "mobile": false,
+      "desktop": true
+     },
+     {
+      "id": "lbb-needs",
+      "h2": "What It Needs",
+      "items": [
+       {
+        "icon": "M8 12l3 3 5-6",
+        "t": "An M15 chart — required; the bot shows \"(NOT M15)\" on the wrong timeframe",
+        "d": "The bot reads the timeframe of the chart it sits on — put it on H1 and it becomes a different bot that nobody has measured.",
+        "tone": "shrink-0 mt-0.5 size-[18px] shrink-0 text-accent"
+       },
+       {
+        "icon": "M8 12l3 3 5-6",
+        "t": "Low-spread gold (Raw/Zero accounts are better)",
+        "d": "",
+        "tone": "shrink-0 mt-0.5 size-[18px] shrink-0 text-accent"
+       },
+       {
+        "icon": "M8 12l3 3 5-6",
+        "t": "MT5 running non-stop — the bot closes trades itself when the hold runs out",
+        "d": "A machine that shuts down mid-trade loses that clock — and all of the measured profit sits in the trades it closes.",
+        "tone": "shrink-0 mt-0.5 size-[18px] shrink-0 text-accent"
+       },
+       {
+        "icon": "M8 12l3 3 5-6",
+        "t": "No hedging account needed — one position at a time",
+        "d": "",
+        "tone": "shrink-0 mt-0.5 size-[18px] shrink-0 text-accent"
+       }
+      ],
+      "mobile": false,
+      "desktop": false
+     },
+     {
+      "id": "lbb-install",
+      "h2": "Install The Bot In MT5",
+      "ps": [
+       {
+        "t": "Install from the LamboEA app: Bot Library → open the bot → Install in MT5, then in MT5 open Navigator → Expert Advisors → LamboEA and drag the bot onto a NEW chart.",
+        "boxed": false
+       }
+      ],
+      "cta": {
+       "text": "Download LamboEA To Install",
+       "href": "https://download.backcom.io/lamboea/LamboEA-Setup.exe"
+      },
+      "mobile": false,
+      "desktop": false
+     }
+    ],
+    "othersH": "Other Bots",
+    "others": [
+     {
+      "href": "/en/lamboea/lambo-v10",
+      "logo": "/assets/img/promos/lamboea/lamboea-mark.svg",
+      "name": "Lambo V10",
+      "status": "Available"
+     },
+     {
+      "href": "/en/lamboea/lambo-copy",
+      "logo": "/assets/img/promos/lamboea/lambocopy-mark.svg",
+      "name": "Lambo Copy",
+      "status": "Demo Only"
+     },
+     {
+      "href": "/en/lamboea/lambo-mirror",
+      "logo": "/assets/img/promos/lamboea/lambomirror-mark.svg",
+      "name": "Lambo Mirror",
+      "status": "Demo Only"
+     },
+     {
+      "href": "/en/lamboea/ha-scalp",
+      "logo": "/assets/img/promos/lamboea/hascalp-mark.svg",
+      "name": "HA Scalp",
+      "status": "Coming Soon"
+     }
+    ],
+    "risk": {
+     "h": "Risk Warning",
+     "ps": [
+      "Trading CFDs and forex carries a high risk; you can lose all of your capital. Bots can lose money, and past results do not predict future results. LamboEA is a trading automation tool, not investment advice or an advisory service: turning on a bot, setting brakes and placing trades are your own decisions. Risk Guard reduces risk but cannot remove it.",
+      "Bots can lose money. Past results, live ones included, do not predict future results. Try a bot on a demo account first."
+     ]
+    }
+   }
+  },
+  "lambo-copy": {
+   "vi": {
+    "navLabel": "Đường dẫn",
+    "crumbs": [
+     {
+      "text": "Trang Chủ",
+      "href": "/vi"
+     },
+     {
+      "text": "LamboEA",
+      "href": "/vi/lamboea"
+     },
+     {
+      "text": "Lambo Copy",
+      "href": null
+     }
+    ],
+    "logo": "/assets/img/promos/lamboea/lambocopy-mark.svg",
+    "h1": "Lambo Copy",
+    "pill": {
+     "text": "Chỉ Demo",
+     "kind": "demo"
+    },
+    "tagline": "Công cụ · copy cùng chiều một tài khoản bất kỳ có mật khẩu xem",
+    "ctas": [
+     {
+      "text": "Tải LamboEA Để Cài Bot",
+      "href": "https://download.backcom.io/lamboea/LamboEA-Setup.exe",
+      "primary": true
+     },
+     {
+      "text": "Về LamboEA",
+      "href": "/vi/lamboea",
+      "primary": false
+     }
+    ],
+    "facts": [
+     {
+      "dt": "Mã",
+      "dd": ""
+     },
+     {
+      "dt": "Khung",
+      "dd": "Khung nào cũng được"
+     },
+     {
+      "dt": "Kiểu",
+      "dd": "Sao Chép Lệnh"
+     },
+     {
+      "dt": "Bản",
+      "dd": "v1.0.0"
+     }
+    ],
+    "note": {
+     "text": "Số đo của công cụ (tốc độ copy, đo thật trên demo) chỉ xem trong app LamboEA. Lãi lỗ khi dùng nó là của tài khoản nguồn, không phải của công cụ.",
+     "icon": "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18ZM12 11v5.5M12 7.8h.01"
+    },
+    "left": [
+     {
+      "id": "lbb-how",
+      "h2": "Bot Chạy Thế Nào",
+      "ps": [
+       {
+        "t": "Một EA hai vai, cùng bộ máy với Lambo Mirror nhưng copy cùng chiều. Vai Nguồn gắn vào MT5 đăng nhập tài khoản cần copy bằng mật khẩu xem; vai Đích gắn vào MT5 của bạn. Nguồn BUY thì bạn BUY với cùng SL/TP; nguồn dời SL/TP, đóng bớt hay đóng hẳn thì bạn làm theo. Lot theo tỉ lệ, cố định hoặc theo vốn hai tài khoản; lệnh thấy muộn vẫn theo được nếu giá chưa chạy xa. Hai MT5 chạy trên cùng một máy.",
+        "boxed": false
+       }
+      ],
+      "mobile": false,
+      "desktop": false
+     },
+     {
+      "id": "lbb-risk-m",
+      "h2": "Mức Rủi Ro",
+      "level": {
+       "text": "Rủi Ro Cao",
+       "cls": "warn",
+       "icon": "M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0ZM12 9.5v4M12 17h.01"
+      },
+      "ps": [
+       {
+        "t": "Rủi ro bằng đúng tài khoản nguồn: nguồn đặt SL thì lệnh của bạn có chặn lỗ, nguồn không đặt thì lệnh của bạn cũng không — trừ khi bật SL dự phòng.",
+        "strong": true
+       },
+       {
+        "t": "Lãi hay lỗ hoàn toàn do tài khoản nguồn quyết định — công cụ chỉ chép lệnh, cộng thêm chênh lệch giá và phí giữa hai sàn. Nguồn gồng lỗ hay nhồi lệnh thì bạn gồng và nhồi y như vậy.",
+        "strong": false
+       }
+      ],
+      "mobile": true,
+      "desktop": false
+     },
+     {
+      "id": "lbb-risks",
+      "h2": "Rủi Ro Cần Biết",
+      "items": [
+       {
+        "icon": "M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0ZM12 9.5v4M12 17h.01",
+        "t": "Chưa chạy tiền thật — mới thử trên hai tài khoản demo",
+        "d": "",
+        "tone": "shrink-0 mt-0.5 size-[18px] shrink-0 text-warn"
+       },
+       {
+        "icon": "M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0ZM12 9.5v4M12 17h.01",
+        "t": "Copy một tài khoản thắng không chắc bạn cũng thắng",
+        "d": "Bạn vào sau nguồn một chút và ở sàn khác thì giá khác, spread và hoa hồng khác. Một tài khoản lãi mỏng — nhất là lướt sóng vài điểm — có thể thành lỗ sau khi cộng phần chênh đó. Xem nguồn lãi bao nhiêu mỗi lệnh trước khi copy.",
+        "tone": "shrink-0 mt-0.5 size-[18px] shrink-0 text-warn"
+       },
+       {
+        "icon": "M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0ZM12 9.5v4M12 17h.01",
+        "t": "Nguồn là bot lưới / gồng lỗ thì bạn gồng y như vậy",
+        "d": "Bot lưới thắng nhỏ đều và thua to hiếm hoi; copy nó là nhận cả hai. Trần số lệnh mở cùng lúc sẽ bỏ qua các bậc sau của một rổ lớn — tức là rổ của bạn khác rổ của nguồn, chốt lời khác nhau.",
+        "tone": "shrink-0 mt-0.5 size-[18px] shrink-0 text-warn"
+       },
+       {
+        "icon": "M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0ZM12 9.5v4M12 17h.01",
+        "t": "Nguồn không đặt SL thì lệnh của bạn cũng không có SL",
+        "d": "Mặc định bản copy y hệt nguồn, không tự thêm dừng lỗ. Muốn có lưới an toàn thì đặt SL dự phòng theo % giá.",
+        "tone": "shrink-0 mt-0.5 size-[18px] shrink-0 text-warn"
+       },
+       {
+        "icon": "M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0ZM12 9.5v4M12 17h.01",
+        "t": "Tắt MT5 nguồn hay máy ngủ là ngừng copy",
+        "d": "Lúc đó bot đứng yên và giữ nguyên lệnh đang có — kể cả khi nguồn đã đóng chúng trong lúc tắt. Chạy trên VPS để tránh.",
+        "tone": "shrink-0 mt-0.5 size-[18px] shrink-0 text-warn"
+       }
+      ],
+      "mobile": false,
+      "desktop": false
+     },
+     {
+      "id": "lbb-log",
+      "h2": "Nhật Ký Phiên Bản",
+      "log": [
+       {
+        "v": "v1.0.0",
+        "t": "Bản đầu: copy cùng chiều, cỡ lệnh theo vốn, vào muộn theo giá, lọc mã — chỉ lệnh thị trường.",
+        "date": "30/10/2026"
+       }
+      ],
+      "mobile": false,
+      "desktop": false
+     }
+    ],
+    "right": [
+     {
+      "id": "lbb-risk",
+      "h2": "Mức Rủi Ro",
+      "level": {
+       "text": "Rủi Ro Cao",
+       "cls": "warn",
+       "icon": "M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0ZM12 9.5v4M12 17h.01"
+      },
+      "ps": [
+       {
+        "t": "Rủi ro bằng đúng tài khoản nguồn: nguồn đặt SL thì lệnh của bạn có chặn lỗ, nguồn không đặt thì lệnh của bạn cũng không — trừ khi bật SL dự phòng.",
+        "strong": true
+       },
+       {
+        "t": "Lãi hay lỗ hoàn toàn do tài khoản nguồn quyết định — công cụ chỉ chép lệnh, cộng thêm chênh lệch giá và phí giữa hai sàn. Nguồn gồng lỗ hay nhồi lệnh thì bạn gồng và nhồi y như vậy.",
+        "strong": false
+       }
+      ],
+      "mobile": false,
+      "desktop": true
+     },
+     {
+      "id": "lbb-needs",
+      "h2": "Cần Có Để Chạy",
+      "items": [
+       {
+        "icon": "M8 12l3 3 5-6",
+        "t": "Hai MT5 trên CÙNG một máy (máy bạn hoặc VPS)",
+        "d": "",
+        "tone": "shrink-0 mt-0.5 size-[18px] shrink-0 text-accent"
+       },
+       {
+        "icon": "M8 12l3 3 5-6",
+        "t": "Mật khẩu xem (investor) của tài khoản nguồn",
+        "d": "Đăng nhập MT5 nguồn bằng mật khẩu xem chứ không phải mật khẩu chính: bot chỉ cần đọc, và mật khẩu xem không đặt được lệnh nào. Vai Nguồn của Lambo Mirror cũng dùng được.",
+        "tone": "shrink-0 mt-0.5 size-[18px] shrink-0 text-accent"
+       },
+       {
+        "icon": "M8 12l3 3 5-6",
+        "t": "Tài khoản đích kiểu HEDGING, bật Algo Trading",
+        "d": "",
+        "tone": "shrink-0 mt-0.5 size-[18px] shrink-0 text-accent"
+       }
+      ],
+      "mobile": false,
+      "desktop": false
+     },
+     {
+      "id": "lbb-install",
+      "h2": "Cài Bot Vào MT5",
+      "ps": [
+       {
+        "t": "Cài từ app LamboEA: Thư Viện Bot → mở bot → Cài Vào MT5, rồi trong MT5 mở Navigator → Expert Advisors → LamboEA và kéo bot vào một biểu đồ MỚI.",
+        "boxed": false
+       }
+      ],
+      "cta": {
+       "text": "Tải LamboEA Để Cài Bot",
+       "href": "https://download.backcom.io/lamboea/LamboEA-Setup.exe"
+      },
+      "mobile": false,
+      "desktop": false
+     }
+    ],
+    "othersH": "Các Bot Khác",
+    "others": [
+     {
+      "href": "/vi/lamboea/lambo-v10",
+      "logo": "/assets/img/promos/lamboea/lamboea-mark.svg",
+      "name": "Lambo V10",
+      "status": "Đang Mở"
+     },
+     {
+      "href": "/vi/lamboea/keltner-break",
+      "logo": "/assets/img/promos/lamboea/keltnerbreak-mark.svg",
+      "name": "Keltner Break",
+      "status": "Chỉ Demo"
+     },
+     {
+      "href": "/vi/lamboea/lambo-mirror",
+      "logo": "/assets/img/promos/lamboea/lambomirror-mark.svg",
+      "name": "Lambo Mirror",
+      "status": "Chỉ Demo"
+     },
+     {
+      "href": "/vi/lamboea/ha-scalp",
+      "logo": "/assets/img/promos/lamboea/hascalp-mark.svg",
+      "name": "HA Scalp",
+      "status": "Sắp Lên Kệ"
+     }
+    ],
+    "risk": {
+     "h": "Cảnh Báo Rủi Ro",
+     "ps": [
+      "Giao dịch CFD và ngoại hối có rủi ro cao, bạn có thể mất toàn bộ vốn. Bot có thể thua lỗ, và kết quả trong quá khứ không nói trước kết quả sau này. LamboEA là công cụ tự động hoá giao dịch, không phải lời khuyên hay dịch vụ tư vấn đầu tư: bật bot, đặt phanh và vào lệnh là quyết định của bạn. Bộ An Toàn giảm rủi ro chứ không loại bỏ được rủi ro.",
+      "Bot có thể thua lỗ. Số trong quá khứ, kể cả số tiền thật, không nói trước kết quả sau này. Hãy chạy thử trên tài khoản demo trước."
+     ]
+    }
+   },
+   "en": {
+    "navLabel": "Breadcrumb",
+    "crumbs": [
+     {
+      "text": "Home",
+      "href": "/en"
+     },
+     {
+      "text": "LamboEA",
+      "href": "/en/lamboea"
+     },
+     {
+      "text": "Lambo Copy",
+      "href": null
+     }
+    ],
+    "logo": "/assets/img/promos/lamboea/lambocopy-mark.svg",
+    "h1": "Lambo Copy",
+    "pill": {
+     "text": "Demo Only",
+     "kind": "demo"
+    },
+    "tagline": "Tool · copy any account with its investor password, same direction",
+    "ctas": [
+     {
+      "text": "Download LamboEA To Install",
+      "href": "https://download.backcom.io/lamboea/LamboEA-Setup.exe",
+      "primary": true
+     },
+     {
+      "text": "Back To LamboEA",
+      "href": "/en/lamboea",
+      "primary": false
+     }
+    ],
+    "facts": [
+     {
+      "dt": "Symbols",
+      "dd": ""
+     },
+     {
+      "dt": "Timeframe",
+      "dd": "Any timeframe"
+     },
+     {
+      "dt": "Style",
+      "dd": "Trade Copier"
+     },
+     {
+      "dt": "Version",
+      "dd": "v1.0.0"
+     }
+    ],
+    "note": {
+     "text": "The tool’s measurements (copy speed, measured live on demo) are only shown in the LamboEA app. Any profit or loss while using it belongs to the source account, not to the tool.",
+     "icon": "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18ZM12 11v5.5M12 7.8h.01"
+    },
+    "left": [
+     {
+      "id": "lbb-how",
+      "h2": "How The Bot Works",
+      "ps": [
+       {
+        "t": "One EA, two roles, on the Lambo Mirror engine but copying in the same direction. The Source role goes on an MT5 logged in to the account to copy with its investor password; the Target role goes on your own MT5. When the source buys you buy with its SL/TP; when it moves SL/TP, trims or closes, you follow. Lots scale by ratio, stay fixed or follow account size; late trades still copy if price has not run.",
+        "boxed": false
+       }
+      ],
+      "mobile": false,
+      "desktop": false
+     },
+     {
+      "id": "lbb-risk-m",
+      "h2": "Risk Level",
+      "level": {
+       "text": "High Risk",
+       "cls": "warn",
+       "icon": "M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0ZM12 9.5v4M12 17h.01"
+      },
+      "ps": [
+       {
+        "t": "The risk is exactly the source account's: if the source sets a stop loss your trade has one, if not neither does yours — unless you turn on the backup stop.",
+        "strong": true
+       },
+       {
+        "t": "Profit or loss is decided entirely by the source account — the tool only copies orders, plus the price and cost gap between the two brokers. If the source holds losers or adds to them, so do you.",
+        "strong": false
+       }
+      ],
+      "mobile": true,
+      "desktop": false
+     },
+     {
+      "id": "lbb-risks",
+      "h2": "Risks To Know",
+      "items": [
+       {
+        "icon": "M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0ZM12 9.5v4M12 17h.01",
+        "t": "Never run with real money — tested on two demo accounts only",
+        "d": "",
+        "tone": "shrink-0 mt-0.5 size-[18px] shrink-0 text-warn"
+       },
+       {
+        "icon": "M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0ZM12 9.5v4M12 17h.01",
+        "t": "Copying a winning account does not mean you win too",
+        "d": "You fill a moment after the source, and on another broker the price, spread and commission differ. An account with thin profits — scalping a few points especially — can turn into a loss once that gap is added. Check how much the source makes per trade before copying it.",
+        "tone": "shrink-0 mt-0.5 size-[18px] shrink-0 text-warn"
+       },
+       {
+        "icon": "M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0ZM12 9.5v4M12 17h.01",
+        "t": "If the source is a grid or no-stop bot, you hold the same losers",
+        "d": "A grid bot wins small often and loses big rarely; copying it gives you both. The open-trade cap skips the later steps of a large basket — so your basket differs from the source and takes profit differently.",
+        "tone": "shrink-0 mt-0.5 size-[18px] shrink-0 text-warn"
+       },
+       {
+        "icon": "M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0ZM12 9.5v4M12 17h.01",
+        "t": "If the source sets no SL, neither does your copy",
+        "d": "By default the copy matches the source exactly and adds no stop. For a safety net, set the backup SL as a % of price.",
+        "tone": "shrink-0 mt-0.5 size-[18px] shrink-0 text-warn"
+       },
+       {
+        "icon": "M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0ZM12 9.5v4M12 17h.01",
+        "t": "If the source MT5 closes or the computer sleeps, copying stops",
+        "d": "The bot then stands still and keeps the trades it has — even if the source closed them meanwhile. Run it on a VPS to avoid this.",
+        "tone": "shrink-0 mt-0.5 size-[18px] shrink-0 text-warn"
+       }
+      ],
+      "mobile": false,
+      "desktop": false
+     },
+     {
+      "id": "lbb-log",
+      "h2": "Version History",
+      "log": [
+       {
+        "v": "v1.0.0",
+        "t": "First release: same-direction copying, lots by equity, late entries by price, a symbol filter — market orders only.",
+        "date": "30 October 2026"
+       }
+      ],
+      "mobile": false,
+      "desktop": false
+     }
+    ],
+    "right": [
+     {
+      "id": "lbb-risk",
+      "h2": "Risk Level",
+      "level": {
+       "text": "High Risk",
+       "cls": "warn",
+       "icon": "M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0ZM12 9.5v4M12 17h.01"
+      },
+      "ps": [
+       {
+        "t": "The risk is exactly the source account's: if the source sets a stop loss your trade has one, if not neither does yours — unless you turn on the backup stop.",
+        "strong": true
+       },
+       {
+        "t": "Profit or loss is decided entirely by the source account — the tool only copies orders, plus the price and cost gap between the two brokers. If the source holds losers or adds to them, so do you.",
+        "strong": false
+       }
+      ],
+      "mobile": false,
+      "desktop": true
+     },
+     {
+      "id": "lbb-needs",
+      "h2": "What It Needs",
+      "items": [
+       {
+        "icon": "M8 12l3 3 5-6",
+        "t": "Two MT5s on the SAME computer (yours or a VPS)",
+        "d": "",
+        "tone": "shrink-0 mt-0.5 size-[18px] shrink-0 text-accent"
+       },
+       {
+        "icon": "M8 12l3 3 5-6",
+        "t": "The investor password of the source account",
+        "d": "Log in to the source MT5 with the investor password, not the master one: the bot only reads, and an investor login cannot place orders. The Source role of Lambo Mirror works too.",
+        "tone": "shrink-0 mt-0.5 size-[18px] shrink-0 text-accent"
+       },
+       {
+        "icon": "M8 12l3 3 5-6",
+        "t": "A HEDGING target account with Algo Trading on",
+        "d": "",
+        "tone": "shrink-0 mt-0.5 size-[18px] shrink-0 text-accent"
+       }
+      ],
+      "mobile": false,
+      "desktop": false
+     },
+     {
+      "id": "lbb-install",
+      "h2": "Install The Bot In MT5",
+      "ps": [
+       {
+        "t": "Install from the LamboEA app: Bot Library → open the bot → Install in MT5, then in MT5 open Navigator → Expert Advisors → LamboEA and drag the bot onto a NEW chart.",
+        "boxed": false
+       }
+      ],
+      "cta": {
+       "text": "Download LamboEA To Install",
+       "href": "https://download.backcom.io/lamboea/LamboEA-Setup.exe"
+      },
+      "mobile": false,
+      "desktop": false
+     }
+    ],
+    "othersH": "Other Bots",
+    "others": [
+     {
+      "href": "/en/lamboea/lambo-v10",
+      "logo": "/assets/img/promos/lamboea/lamboea-mark.svg",
+      "name": "Lambo V10",
+      "status": "Available"
+     },
+     {
+      "href": "/en/lamboea/keltner-break",
+      "logo": "/assets/img/promos/lamboea/keltnerbreak-mark.svg",
+      "name": "Keltner Break",
+      "status": "Demo Only"
+     },
+     {
+      "href": "/en/lamboea/lambo-mirror",
+      "logo": "/assets/img/promos/lamboea/lambomirror-mark.svg",
+      "name": "Lambo Mirror",
+      "status": "Demo Only"
+     },
+     {
+      "href": "/en/lamboea/ha-scalp",
+      "logo": "/assets/img/promos/lamboea/hascalp-mark.svg",
+      "name": "HA Scalp",
+      "status": "Coming Soon"
+     }
+    ],
+    "risk": {
+     "h": "Risk Warning",
+     "ps": [
+      "Trading CFDs and forex carries a high risk; you can lose all of your capital. Bots can lose money, and past results do not predict future results. LamboEA is a trading automation tool, not investment advice or an advisory service: turning on a bot, setting brakes and placing trades are your own decisions. Risk Guard reduces risk but cannot remove it.",
+      "Bots can lose money. Past results, live ones included, do not predict future results. Try a bot on a demo account first."
+     ]
+    }
+   }
+  },
+  "lambo-mirror": {
+   "vi": {
+    "navLabel": "Đường dẫn",
+    "crumbs": [
+     {
+      "text": "Trang Chủ",
+      "href": "/vi"
+     },
+     {
+      "text": "LamboEA",
+      "href": "/vi/lamboea"
+     },
+     {
+      "text": "Lambo Mirror",
+      "href": null
+     }
+    ],
+    "logo": "/assets/img/promos/lamboea/lambomirror-mark.svg",
+    "h1": "Lambo Mirror",
+    "pill": {
+     "text": "Chỉ Demo",
+     "kind": "demo"
+    },
+    "tagline": "Công cụ · copy ngược một tài khoản bất kỳ có mật khẩu xem",
+    "ctas": [
+     {
+      "text": "Tải LamboEA Để Cài Bot",
+      "href": "https://download.backcom.io/lamboea/LamboEA-Setup.exe",
+      "primary": true
+     },
+     {
+      "text": "Về LamboEA",
+      "href": "/vi/lamboea",
+      "primary": false
+     }
+    ],
+    "facts": [
+     {
+      "dt": "Mã",
+      "dd": ""
+     },
+     {
+      "dt": "Khung",
+      "dd": "Khung nào cũng được"
+     },
+     {
+      "dt": "Kiểu",
+      "dd": "Sao Chép Lệnh"
+     },
+     {
+      "dt": "Bản",
+      "dd": "v1.2.0"
+     }
+    ],
+    "note": {
+     "text": "Số đo của công cụ (tốc độ copy, đo thật trên demo) chỉ xem trong app LamboEA. Lãi lỗ khi dùng nó là của tài khoản nguồn, không phải của công cụ.",
+     "icon": "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18ZM12 11v5.5M12 7.8h.01"
+    },
+    "left": [
+     {
+      "id": "lbb-how",
+      "h2": "Bot Chạy Thế Nào",
+      "ps": [
+       {
+        "t": "Một EA hai vai. Vai Nguồn gắn vào MT5 đăng nhập tài khoản cần đánh ngược bằng mật khẩu xem; vai Đích gắn vào MT5 của bạn. Nguồn BUY thì bạn SELL, SL/TP đổi chỗ; nguồn đóng bớt hay đóng hẳn thì bạn làm theo. Muốn copy cùng chiều: dùng Lambo Copy. Hai MT5 chạy trên cùng một máy, không cần mở app. Nguồn mất kết nối thì bot đứng yên; lệnh nguồn mở trước lúc gắn bot hoặc thấy muộn quá 2 phút thì bỏ qua.",
+        "boxed": false
+       }
+      ],
+      "mobile": false,
+      "desktop": false
+     },
+     {
+      "id": "lbb-risk-m",
+      "h2": "Mức Rủi Ro",
+      "level": {
+       "text": "Rủi Ro Cao",
+       "cls": "warn",
+       "icon": "M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0ZM12 9.5v4M12 17h.01"
+      },
+      "ps": [
+       {
+        "t": "Rủi ro theo tài khoản nguồn, đánh ngược lại: nguồn có dừng lỗ thì lệnh của bạn có chặn; nguồn không đặt thì chỉ còn SL dự phòng.",
+        "strong": true
+       },
+       {
+        "t": "Lãi hay lỗ hoàn toàn do tài khoản nguồn quyết định — công cụ chỉ chép lệnh. Đánh ngược thì cả bạn lẫn nguồn đều trả spread, nên một tài khoản chỉ thua vì phí thì đánh ngược bạn cũng thua. Nguồn không đặt dừng lỗ thì lệnh của bạn chỉ có SL dự phòng.",
+        "strong": false
+       }
+      ],
+      "mobile": true,
+      "desktop": false
+     },
+     {
+      "id": "lbb-risks",
+      "h2": "Rủi Ro Cần Biết",
+      "items": [
+       {
+        "icon": "M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0ZM12 9.5v4M12 17h.01",
+        "t": "Chưa chạy tiền thật — mới thử trên hai tài khoản demo",
+        "d": "",
+        "tone": "shrink-0 mt-0.5 size-[18px] shrink-0 text-warn"
+       },
+       {
+        "icon": "M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0ZM12 9.5v4M12 17h.01",
+        "t": "Đánh ngược chỉ có lãi khi nguồn thua vì đi SAI HƯỚNG, không phải vì phí",
+        "d": "Bạn và nguồn cùng trả spread và hoa hồng. Một tài khoản hoà vốn trước phí thì đánh ngược nó bạn vẫn lỗ đúng phần phí của mình. Xem lịch sử nguồn trước: nó thua vì vào sai hướng, hay chỉ vì phí?",
+        "tone": "shrink-0 mt-0.5 size-[18px] shrink-0 text-warn"
+       },
+       {
+        "icon": "M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0ZM12 9.5v4M12 17h.01",
+        "t": "Nguồn là bot lưới / gồng lỗ thì đánh ngược thua lặt vặt đều đặn",
+        "d": "Bot lưới thắng nhỏ rất đều và thua to hiếm hoi. Đánh ngược nó là thua nhỏ đều đặn, chỉ thắng lớn đúng hôm nó cháy — bạn cần đủ vốn để chờ tới hôm đó, và trần số lệnh sẽ bỏ qua phần lớn lệnh của một bot lưới đông lệnh.",
+        "tone": "shrink-0 mt-0.5 size-[18px] shrink-0 text-warn"
+       },
+       {
+        "icon": "M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0ZM12 9.5v4M12 17h.01",
+        "t": "Nguồn không đặt TP thì lệnh ngược của bạn không có SL — chỉ còn SL dự phòng",
+        "d": "Đánh ngược thì SL của bạn chính là TP của nguồn. SL dự phòng mặc định cách giá vào 1%; đặt 0 là bỏ hẳn — đừng.",
+        "tone": "shrink-0 mt-0.5 size-[18px] shrink-0 text-warn"
+       },
+       {
+        "icon": "M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0ZM12 9.5v4M12 17h.01",
+        "t": "Bạn vào sau nguồn một chút, giá có thể khác",
+        "d": "Thử thật: ngay sau khi bật lại MT5 nguồn có lượt chậm vài giây, chưa rõ vì sao. Bật MT5 nguồn trước, chờ một phút rồi hãy để nguồn vào lệnh.",
+        "tone": "shrink-0 mt-0.5 size-[18px] shrink-0 text-warn"
+       },
+       {
+        "icon": "M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0ZM12 9.5v4M12 17h.01",
+        "t": "Tắt MT5 nguồn hay máy ngủ là ngừng copy",
+        "d": "Lúc đó bot đứng yên và giữ nguyên lệnh đang có — kể cả khi nguồn đã đóng chúng trong lúc tắt. Chạy trên VPS để tránh.",
+        "tone": "shrink-0 mt-0.5 size-[18px] shrink-0 text-warn"
+       }
+      ],
+      "mobile": false,
+      "desktop": false
+     },
+     {
+      "id": "lbb-log",
+      "h2": "Nhật Ký Phiên Bản",
+      "log": [
+       {
+        "v": "v1.2.0",
+        "t": "Chỉ còn copy ngược — copy cùng chiều tách thành bot riêng, Lambo Copy. Thêm cỡ lệnh theo vốn.",
+        "date": "30/10/2026"
+       },
+       {
+        "v": "v1.1.0",
+        "t": "Bảng trên chart làm lại theo giao diện LamboEA; cách copy không đổi.",
+        "date": "29/10/2026"
+       },
+       {
+        "v": "v1.0.0",
+        "t": "Bản đầu: copy ngược chạy ngay trong MT5, không cần mở app — chuyển từ bộ copy trong app đã thử trên demo.",
+        "date": "29/10/2026"
+       }
+      ],
+      "mobile": false,
+      "desktop": false
+     }
+    ],
+    "right": [
+     {
+      "id": "lbb-risk",
+      "h2": "Mức Rủi Ro",
+      "level": {
+       "text": "Rủi Ro Cao",
+       "cls": "warn",
+       "icon": "M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0ZM12 9.5v4M12 17h.01"
+      },
+      "ps": [
+       {
+        "t": "Rủi ro theo tài khoản nguồn, đánh ngược lại: nguồn có dừng lỗ thì lệnh của bạn có chặn; nguồn không đặt thì chỉ còn SL dự phòng.",
+        "strong": true
+       },
+       {
+        "t": "Lãi hay lỗ hoàn toàn do tài khoản nguồn quyết định — công cụ chỉ chép lệnh. Đánh ngược thì cả bạn lẫn nguồn đều trả spread, nên một tài khoản chỉ thua vì phí thì đánh ngược bạn cũng thua. Nguồn không đặt dừng lỗ thì lệnh của bạn chỉ có SL dự phòng.",
+        "strong": false
+       }
+      ],
+      "mobile": false,
+      "desktop": true
+     },
+     {
+      "id": "lbb-needs",
+      "h2": "Cần Có Để Chạy",
+      "items": [
+       {
+        "icon": "M8 12l3 3 5-6",
+        "t": "Hai MT5 trên CÙNG một máy (máy bạn hoặc VPS)",
+        "d": "",
+        "tone": "shrink-0 mt-0.5 size-[18px] shrink-0 text-accent"
+       },
+       {
+        "icon": "M8 12l3 3 5-6",
+        "t": "Mật khẩu xem (investor) của tài khoản nguồn",
+        "d": "Đăng nhập MT5 nguồn bằng mật khẩu xem chứ không phải mật khẩu chính: bot chỉ cần đọc, và mật khẩu xem không đặt được lệnh nào.",
+        "tone": "shrink-0 mt-0.5 size-[18px] shrink-0 text-accent"
+       },
+       {
+        "icon": "M8 12l3 3 5-6",
+        "t": "Tài khoản đích kiểu HEDGING, bật Algo Trading",
+        "d": "",
+        "tone": "shrink-0 mt-0.5 size-[18px] shrink-0 text-accent"
+       }
+      ],
+      "mobile": false,
+      "desktop": false
+     },
+     {
+      "id": "lbb-install",
+      "h2": "Cài Bot Vào MT5",
+      "ps": [
+       {
+        "t": "Cài từ app LamboEA: Thư Viện Bot → mở bot → Cài Vào MT5, rồi trong MT5 mở Navigator → Expert Advisors → LamboEA và kéo bot vào một biểu đồ MỚI.",
+        "boxed": false
+       }
+      ],
+      "cta": {
+       "text": "Tải LamboEA Để Cài Bot",
+       "href": "https://download.backcom.io/lamboea/LamboEA-Setup.exe"
+      },
+      "mobile": false,
+      "desktop": false
+     }
+    ],
+    "othersH": "Các Bot Khác",
+    "others": [
+     {
+      "href": "/vi/lamboea/lambo-v10",
+      "logo": "/assets/img/promos/lamboea/lamboea-mark.svg",
+      "name": "Lambo V10",
+      "status": "Đang Mở"
+     },
+     {
+      "href": "/vi/lamboea/keltner-break",
+      "logo": "/assets/img/promos/lamboea/keltnerbreak-mark.svg",
+      "name": "Keltner Break",
+      "status": "Chỉ Demo"
+     },
+     {
+      "href": "/vi/lamboea/lambo-copy",
+      "logo": "/assets/img/promos/lamboea/lambocopy-mark.svg",
+      "name": "Lambo Copy",
+      "status": "Chỉ Demo"
+     },
+     {
+      "href": "/vi/lamboea/ha-scalp",
+      "logo": "/assets/img/promos/lamboea/hascalp-mark.svg",
+      "name": "HA Scalp",
+      "status": "Sắp Lên Kệ"
+     }
+    ],
+    "risk": {
+     "h": "Cảnh Báo Rủi Ro",
+     "ps": [
+      "Giao dịch CFD và ngoại hối có rủi ro cao, bạn có thể mất toàn bộ vốn. Bot có thể thua lỗ, và kết quả trong quá khứ không nói trước kết quả sau này. LamboEA là công cụ tự động hoá giao dịch, không phải lời khuyên hay dịch vụ tư vấn đầu tư: bật bot, đặt phanh và vào lệnh là quyết định của bạn. Bộ An Toàn giảm rủi ro chứ không loại bỏ được rủi ro.",
+      "Bot có thể thua lỗ. Số trong quá khứ, kể cả số tiền thật, không nói trước kết quả sau này. Hãy chạy thử trên tài khoản demo trước."
+     ]
+    }
+   },
+   "en": {
+    "navLabel": "Breadcrumb",
+    "crumbs": [
+     {
+      "text": "Home",
+      "href": "/en"
+     },
+     {
+      "text": "LamboEA",
+      "href": "/en/lamboea"
+     },
+     {
+      "text": "Lambo Mirror",
+      "href": null
+     }
+    ],
+    "logo": "/assets/img/promos/lamboea/lambomirror-mark.svg",
+    "h1": "Lambo Mirror",
+    "pill": {
+     "text": "Demo Only",
+     "kind": "demo"
+    },
+    "tagline": "Tool · trade against any account you hold the investor password for",
+    "ctas": [
+     {
+      "text": "Download LamboEA To Install",
+      "href": "https://download.backcom.io/lamboea/LamboEA-Setup.exe",
+      "primary": true
+     },
+     {
+      "text": "Back To LamboEA",
+      "href": "/en/lamboea",
+      "primary": false
+     }
+    ],
+    "facts": [
+     {
+      "dt": "Symbols",
+      "dd": ""
+     },
+     {
+      "dt": "Timeframe",
+      "dd": "Any timeframe"
+     },
+     {
+      "dt": "Style",
+      "dd": "Trade Copier"
+     },
+     {
+      "dt": "Version",
+      "dd": "v1.2.0"
+     }
+    ],
+    "note": {
+     "text": "The tool’s measurements (copy speed, measured live on demo) are only shown in the LamboEA app. Any profit or loss while using it belongs to the source account, not to the tool.",
+     "icon": "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18ZM12 11v5.5M12 7.8h.01"
+    },
+    "left": [
+     {
+      "id": "lbb-how",
+      "h2": "How The Bot Works",
+      "ps": [
+       {
+        "t": "One EA, two roles. The Source role goes on an MT5 logged in to the account to trade against with its investor password; the Target role goes on your own MT5. When the source buys you sell, SL/TP swapped; when it trims or closes you follow. Same-direction copying: Lambo Copy. Both MT5s run on one computer. If the source goes offline the bot stands still; trades from before it started, or seen 2+ min late, get skipped.",
+        "boxed": false
+       }
+      ],
+      "mobile": false,
+      "desktop": false
+     },
+     {
+      "id": "lbb-risk-m",
+      "h2": "Risk Level",
+      "level": {
+       "text": "High Risk",
+       "cls": "warn",
+       "icon": "M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0ZM12 9.5v4M12 17h.01"
+      },
+      "ps": [
+       {
+        "t": "The risk follows the source account, reversed: if the source sets a stop your trade is capped; if not, only the backup stop caps it.",
+        "strong": true
+       },
+       {
+        "t": "Profit or loss is decided entirely by the source account — the tool only copies orders. When trading against it, both you and the source pay the spread, so an account that only loses to costs makes you lose too. If the source sets no stop, your trade only has the backup stop.",
+        "strong": false
+       }
+      ],
+      "mobile": true,
+      "desktop": false
+     },
+     {
+      "id": "lbb-risks",
+      "h2": "Risks To Know",
+      "items": [
+       {
+        "icon": "M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0ZM12 9.5v4M12 17h.01",
+        "t": "Never run with real money — tested on two demo accounts only",
+        "d": "",
+        "tone": "shrink-0 mt-0.5 size-[18px] shrink-0 text-warn"
+       },
+       {
+        "icon": "M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0ZM12 9.5v4M12 17h.01",
+        "t": "Trading against an account only pays if it loses on DIRECTION, not on costs",
+        "d": "You and the source both pay spread and commission. If an account breaks even before costs, trading against it still loses you your own costs. Check the source history first: does it lose by picking the wrong side, or only to costs?",
+        "tone": "shrink-0 mt-0.5 size-[18px] shrink-0 text-warn"
+       },
+       {
+        "icon": "M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0ZM12 9.5v4M12 17h.01",
+        "t": "Against a grid or no-stop bot, you lose small and often",
+        "d": "A grid bot wins small very often and loses big rarely. Trading against it means losing small, often, and only winning big on the day it blows up — you need the capital to wait for that day, and the open-trade cap will skip most orders of a busy grid.",
+        "tone": "shrink-0 mt-0.5 size-[18px] shrink-0 text-warn"
+       },
+       {
+        "icon": "M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0ZM12 9.5v4M12 17h.01",
+        "t": "If the source sets no TP, your reversed trade has no SL — only the backup stop",
+        "d": "When reversed, your SL is the source's TP. The backup stop defaults to 1% from entry; setting it to 0 removes it — don't.",
+        "tone": "shrink-0 mt-0.5 size-[18px] shrink-0 text-warn"
+       },
+       {
+        "icon": "M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0ZM12 9.5v4M12 17h.01",
+        "t": "You fill a moment after the source, possibly at another price",
+        "d": "Measured: right after the source MT5 restarted, some copies took a few seconds, cause not yet known. Start the source MT5 first and give it a minute.",
+        "tone": "shrink-0 mt-0.5 size-[18px] shrink-0 text-warn"
+       },
+       {
+        "icon": "M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0ZM12 9.5v4M12 17h.01",
+        "t": "If the source MT5 closes or the computer sleeps, copying stops",
+        "d": "The bot then stands still and keeps the trades it has — even if the source closed them meanwhile. Run it on a VPS to avoid this.",
+        "tone": "shrink-0 mt-0.5 size-[18px] shrink-0 text-warn"
+       }
+      ],
+      "mobile": false,
+      "desktop": false
+     },
+     {
+      "id": "lbb-log",
+      "h2": "Version History",
+      "log": [
+       {
+        "v": "v1.2.0",
+        "t": "Reverse copying only — same-direction copying is now its own bot, Lambo Copy. Adds lot sizing by equity.",
+        "date": "30 October 2026"
+       },
+       {
+        "v": "v1.1.0",
+        "t": "The on-chart panel now matches the LamboEA app; copying is unchanged.",
+        "date": "29 October 2026"
+       },
+       {
+        "v": "v1.0.0",
+        "t": "First release: reverse copying that runs inside MT5 without the app — ported from the in-app copier tested on demo.",
+        "date": "29 October 2026"
+       }
+      ],
+      "mobile": false,
+      "desktop": false
+     }
+    ],
+    "right": [
+     {
+      "id": "lbb-risk",
+      "h2": "Risk Level",
+      "level": {
+       "text": "High Risk",
+       "cls": "warn",
+       "icon": "M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0ZM12 9.5v4M12 17h.01"
+      },
+      "ps": [
+       {
+        "t": "The risk follows the source account, reversed: if the source sets a stop your trade is capped; if not, only the backup stop caps it.",
+        "strong": true
+       },
+       {
+        "t": "Profit or loss is decided entirely by the source account — the tool only copies orders. When trading against it, both you and the source pay the spread, so an account that only loses to costs makes you lose too. If the source sets no stop, your trade only has the backup stop.",
+        "strong": false
+       }
+      ],
+      "mobile": false,
+      "desktop": true
+     },
+     {
+      "id": "lbb-needs",
+      "h2": "What It Needs",
+      "items": [
+       {
+        "icon": "M8 12l3 3 5-6",
+        "t": "Two MT5s on the SAME computer (yours or a VPS)",
+        "d": "",
+        "tone": "shrink-0 mt-0.5 size-[18px] shrink-0 text-accent"
+       },
+       {
+        "icon": "M8 12l3 3 5-6",
+        "t": "The investor password of the source account",
+        "d": "Log in to the source MT5 with the investor password, not the master one: the bot only reads, and an investor login cannot place orders.",
+        "tone": "shrink-0 mt-0.5 size-[18px] shrink-0 text-accent"
+       },
+       {
+        "icon": "M8 12l3 3 5-6",
+        "t": "A HEDGING target account with Algo Trading on",
+        "d": "",
+        "tone": "shrink-0 mt-0.5 size-[18px] shrink-0 text-accent"
+       }
+      ],
+      "mobile": false,
+      "desktop": false
+     },
+     {
+      "id": "lbb-install",
+      "h2": "Install The Bot In MT5",
+      "ps": [
+       {
+        "t": "Install from the LamboEA app: Bot Library → open the bot → Install in MT5, then in MT5 open Navigator → Expert Advisors → LamboEA and drag the bot onto a NEW chart.",
+        "boxed": false
+       }
+      ],
+      "cta": {
+       "text": "Download LamboEA To Install",
+       "href": "https://download.backcom.io/lamboea/LamboEA-Setup.exe"
+      },
+      "mobile": false,
+      "desktop": false
+     }
+    ],
+    "othersH": "Other Bots",
+    "others": [
+     {
+      "href": "/en/lamboea/lambo-v10",
+      "logo": "/assets/img/promos/lamboea/lamboea-mark.svg",
+      "name": "Lambo V10",
+      "status": "Available"
+     },
+     {
+      "href": "/en/lamboea/keltner-break",
+      "logo": "/assets/img/promos/lamboea/keltnerbreak-mark.svg",
+      "name": "Keltner Break",
+      "status": "Demo Only"
+     },
+     {
+      "href": "/en/lamboea/lambo-copy",
+      "logo": "/assets/img/promos/lamboea/lambocopy-mark.svg",
+      "name": "Lambo Copy",
+      "status": "Demo Only"
+     },
+     {
+      "href": "/en/lamboea/ha-scalp",
+      "logo": "/assets/img/promos/lamboea/hascalp-mark.svg",
+      "name": "HA Scalp",
+      "status": "Coming Soon"
+     }
+    ],
+    "risk": {
+     "h": "Risk Warning",
+     "ps": [
+      "Trading CFDs and forex carries a high risk; you can lose all of your capital. Bots can lose money, and past results do not predict future results. LamboEA is a trading automation tool, not investment advice or an advisory service: turning on a bot, setting brakes and placing trades are your own decisions. Risk Guard reduces risk but cannot remove it.",
+      "Bots can lose money. Past results, live ones included, do not predict future results. Try a bot on a demo account first."
+     ]
+    }
+   }
+  },
+  "ha-scalp": {
+   "vi": {
+    "navLabel": "Đường dẫn",
+    "crumbs": [
+     {
+      "text": "Trang Chủ",
+      "href": "/vi"
+     },
+     {
+      "text": "LamboEA",
+      "href": "/vi/lamboea"
+     },
+     {
+      "text": "HA Scalp",
+      "href": null
+     }
+    ],
+    "logo": "/assets/img/promos/lamboea/hascalp-mark.svg",
+    "h1": "HA Scalp",
+    "pill": {
+     "text": "Sắp Lên Kệ",
+     "kind": "soon"
+    },
+    "tagline": "Vàng M15 · hồi nến Heikin Ashi, doji khối lượng lớn, dừng lỗ cấu trúc",
+    "ctas": [
+     {
+      "text": "Về LamboEA",
+      "href": "/vi/lamboea",
+      "primary": false
+     }
+    ],
+    "facts": [
+     {
+      "dt": "Mã",
+      "dd": "XAUUSD"
+     },
+     {
+      "dt": "Khung",
+      "dd": "M15 — bắt buộc"
+     },
+     {
+      "dt": "Kiểu",
+      "dd": "Lướt Nhanh"
+     },
+     {
+      "dt": "Loại Bot",
+      "dd": "Bot Lệnh Đơn"
+     },
+     {
+      "dt": "Bản",
+      "dd": "v1.1.0"
+     }
+    ],
+    "note": {
+     "text": "Số đo của bot (lãi lỗ, sụt vốn, vốn) chỉ xem trong app LamboEA: ở đó mỗi số ghi rõ là tiền thật hay mô phỏng và đo trong bao lâu.",
+     "icon": "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18ZM12 11v5.5M12 7.8h.01"
+    },
+    "left": [
+     {
+      "id": "lbb-how",
+      "h2": "Bot Chạy Thế Nào",
+      "ps": [
+       {
+        "t": "Lướt theo hồi trên vàng M15, đọc bằng nến Heikin Ashi. Xu hướng lấy từ đường bình quân 100 nến Heikin Ashi; bot chờ một nến hồi ngược xu hướng, rồi vào khi có nến thân nhỏ (doji) kèm khối lượng cao hơn hẳn bình thường. Dừng lỗ đặt ở đáy (hay đỉnh) của chính đoạn hồi đó — theo cấu trúc giá, không phải khoảng cố định — và chốt lời ở hai lần khoảng đó. Mỗi lúc một lệnh, lệnh nào cũng có dừng lỗ cứng.",
+        "boxed": false
+       },
+       {
+        "t": "Mỗi lệnh vào một lần, có dừng lỗ riêng — không nhồi thêm lệnh khi giá đi ngược.",
+        "boxed": true
+       }
+      ],
+      "mobile": false,
+      "desktop": false
+     },
+     {
+      "id": "lbb-risk-m",
+      "h2": "Mức Rủi Ro",
+      "level": {
+       "text": "Rủi Ro Cao",
+       "cls": "warn",
+       "icon": "M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0ZM12 9.5v4M12 17h.01"
+      },
+      "ps": [
+       {
+        "t": "Lỗ mỗi lệnh vẫn có chặn trên, nhưng biên mỏng hoặc chưa chạy tiền thật ngày nào. Mất vốn DẦN thì có, mất sạch một lần thì không.",
+        "strong": true
+       }
+      ],
+      "mobile": true,
+      "desktop": false
+     }
+    ],
+    "right": [
+     {
+      "id": "lbb-risk",
+      "h2": "Mức Rủi Ro",
+      "level": {
+       "text": "Rủi Ro Cao",
+       "cls": "warn",
+       "icon": "M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0ZM12 9.5v4M12 17h.01"
+      },
+      "ps": [
+       {
+        "t": "Lỗ mỗi lệnh vẫn có chặn trên, nhưng biên mỏng hoặc chưa chạy tiền thật ngày nào. Mất vốn DẦN thì có, mất sạch một lần thì không.",
+        "strong": true
+       }
+      ],
+      "mobile": false,
+      "desktop": true
+     },
+     {
+      "id": "lbb-needs",
+      "h2": "Cần Có Để Chạy",
+      "items": [
+       {
+        "icon": "M8 12l3 3 5-6",
+        "t": "Biểu đồ M15 — bắt buộc; bot tự báo \"(NOT M15)\" nếu gắn sai khung",
+        "d": "Bot đọc đúng khung của biểu đồ nó nằm — gắn vào H1 là thành một bot khác, chưa ai đo.",
+        "tone": "shrink-0 mt-0.5 size-[18px] shrink-0 text-accent"
+       },
+       {
+        "icon": "M8 12l3 3 5-6",
+        "t": "Vàng spread thấp (Raw/Zero tốt hơn)",
+        "d": "",
+        "tone": "shrink-0 mt-0.5 size-[18px] shrink-0 text-accent"
+       },
+       {
+        "icon": "M8 12l3 3 5-6",
+        "t": "Biểu đồ đã tải đủ lịch sử — khoảng 500 nến M15",
+        "d": "Bot tự tính nến Heikin Ashi và đường bình quân của chúng từ lịch sử trên máy bạn, nên biểu đồ mới mở có thể chưa đủ nến.",
+        "tone": "shrink-0 mt-0.5 size-[18px] shrink-0 text-accent"
+       },
+       {
+        "icon": "M8 12l3 3 5-6",
+        "t": "MT5 chạy liên tục — bot tự đóng lệnh khi hết giờ giữ",
+        "d": "",
+        "tone": "shrink-0 mt-0.5 size-[18px] shrink-0 text-accent"
+       },
+       {
+        "icon": "M8 12l3 3 5-6",
+        "t": "Không cần tài khoản hedging — một lệnh mỗi lúc",
+        "d": "",
+        "tone": "shrink-0 mt-0.5 size-[18px] shrink-0 text-accent"
+       }
+      ],
+      "mobile": false,
+      "desktop": false
+     },
+     {
+      "id": "lbb-install",
+      "h2": "Cài Bot Vào MT5",
+      "ps": [
+       {
+        "t": "Bot đang Sắp Lên Kệ: đã có trong Thư Viện Bot của app nhưng chưa cài được. Khi lên kệ, nút Cài Vào MT5 sẽ mở.",
+        "boxed": false
+       }
+      ],
+      "mobile": false,
+      "desktop": false
+     }
+    ],
+    "othersH": "Các Bot Khác",
+    "others": [
+     {
+      "href": "/vi/lamboea/lambo-v10",
+      "logo": "/assets/img/promos/lamboea/lamboea-mark.svg",
+      "name": "Lambo V10",
+      "status": "Đang Mở"
+     },
+     {
+      "href": "/vi/lamboea/keltner-break",
+      "logo": "/assets/img/promos/lamboea/keltnerbreak-mark.svg",
+      "name": "Keltner Break",
+      "status": "Chỉ Demo"
+     },
+     {
+      "href": "/vi/lamboea/lambo-copy",
+      "logo": "/assets/img/promos/lamboea/lambocopy-mark.svg",
+      "name": "Lambo Copy",
+      "status": "Chỉ Demo"
+     },
+     {
+      "href": "/vi/lamboea/lambo-mirror",
+      "logo": "/assets/img/promos/lamboea/lambomirror-mark.svg",
+      "name": "Lambo Mirror",
+      "status": "Chỉ Demo"
+     }
+    ],
+    "risk": {
+     "h": "Cảnh Báo Rủi Ro",
+     "ps": [
+      "Giao dịch CFD và ngoại hối có rủi ro cao, bạn có thể mất toàn bộ vốn. Bot có thể thua lỗ, và kết quả trong quá khứ không nói trước kết quả sau này. LamboEA là công cụ tự động hoá giao dịch, không phải lời khuyên hay dịch vụ tư vấn đầu tư: bật bot, đặt phanh và vào lệnh là quyết định của bạn. Bộ An Toàn giảm rủi ro chứ không loại bỏ được rủi ro.",
+      "Bot có thể thua lỗ. Số trong quá khứ, kể cả số tiền thật, không nói trước kết quả sau này. Hãy chạy thử trên tài khoản demo trước."
+     ]
+    }
+   },
+   "en": {
+    "navLabel": "Breadcrumb",
+    "crumbs": [
+     {
+      "text": "Home",
+      "href": "/en"
+     },
+     {
+      "text": "LamboEA",
+      "href": "/en/lamboea"
+     },
+     {
+      "text": "HA Scalp",
+      "href": null
+     }
+    ],
+    "logo": "/assets/img/promos/lamboea/hascalp-mark.svg",
+    "h1": "HA Scalp",
+    "pill": {
+     "text": "Coming Soon",
+     "kind": "soon"
+    },
+    "tagline": "Gold M15 · Heikin Ashi pullback, high-volume doji, structural stop",
+    "ctas": [
+     {
+      "text": "Back To LamboEA",
+      "href": "/en/lamboea",
+      "primary": false
+     }
+    ],
+    "facts": [
+     {
+      "dt": "Symbols",
+      "dd": "XAUUSD"
+     },
+     {
+      "dt": "Timeframe",
+      "dd": "M15 — required"
+     },
+     {
+      "dt": "Style",
+      "dd": "Scalping"
+     },
+     {
+      "dt": "Bot Type",
+      "dd": "Single-Entry Bot"
+     },
+     {
+      "dt": "Version",
+      "dd": "v1.1.0"
+     }
+    ],
+    "note": {
+     "text": "The bot’s figures (profit and loss, drawdown, capital) are only shown in the LamboEA app, where every figure says whether it is live or simulated and how long it was measured.",
+     "icon": "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18ZM12 11v5.5M12 7.8h.01"
+    },
+    "left": [
+     {
+      "id": "lbb-how",
+      "h2": "How The Bot Works",
+      "ps": [
+       {
+        "t": "A pullback scalp on gold M15 read through Heikin Ashi candles. The trend is a 100-period average of Heikin Ashi closes; the bot waits for one candle to pull back against it, then enters on a small-bodied candle (a doji) carrying clearly above-normal volume. The stop goes at the extreme of that pullback — the price structure, not a fixed distance — and the target at twice that. One at a time, each with a hard stop.",
+        "boxed": false
+       },
+       {
+        "t": "Each trade is entered once with its own stop — it never adds to a losing position.",
+        "boxed": true
+       }
+      ],
+      "mobile": false,
+      "desktop": false
+     },
+     {
+      "id": "lbb-risk-m",
+      "h2": "Risk Level",
+      "level": {
+       "text": "High Risk",
+       "cls": "warn",
+       "icon": "M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0ZM12 9.5v4M12 17h.01"
+      },
+      "ps": [
+       {
+        "t": "The loss on any one trade is still capped, but the edge is thin or it has never traded real money. It can bleed an account down; it should not empty one at once.",
+        "strong": true
+       }
+      ],
+      "mobile": true,
+      "desktop": false
+     }
+    ],
+    "right": [
+     {
+      "id": "lbb-risk",
+      "h2": "Risk Level",
+      "level": {
+       "text": "High Risk",
+       "cls": "warn",
+       "icon": "M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0ZM12 9.5v4M12 17h.01"
+      },
+      "ps": [
+       {
+        "t": "The loss on any one trade is still capped, but the edge is thin or it has never traded real money. It can bleed an account down; it should not empty one at once.",
+        "strong": true
+       }
+      ],
+      "mobile": false,
+      "desktop": true
+     },
+     {
+      "id": "lbb-needs",
+      "h2": "What It Needs",
+      "items": [
+       {
+        "icon": "M8 12l3 3 5-6",
+        "t": "An M15 chart — required; the bot shows \"(NOT M15)\" on the wrong timeframe",
+        "d": "The bot reads the timeframe of the chart it sits on — put it on H1 and it becomes a different bot that nobody has measured.",
+        "tone": "shrink-0 mt-0.5 size-[18px] shrink-0 text-accent"
+       },
+       {
+        "icon": "M8 12l3 3 5-6",
+        "t": "Low-spread gold (Raw/Zero accounts are better)",
+        "d": "",
+        "tone": "shrink-0 mt-0.5 size-[18px] shrink-0 text-accent"
+       },
+       {
+        "icon": "M8 12l3 3 5-6",
+        "t": "A chart with enough history loaded — about 500 M15 bars",
+        "d": "The bot builds the Heikin Ashi candles and their average from the history on your machine, so a freshly opened chart may not have enough bars yet.",
+        "tone": "shrink-0 mt-0.5 size-[18px] shrink-0 text-accent"
+       },
+       {
+        "icon": "M8 12l3 3 5-6",
+        "t": "MT5 running non-stop — the bot closes trades itself when the hold runs out",
+        "d": "",
+        "tone": "shrink-0 mt-0.5 size-[18px] shrink-0 text-accent"
+       },
+       {
+        "icon": "M8 12l3 3 5-6",
+        "t": "No hedging account needed — one position at a time",
+        "d": "",
+        "tone": "shrink-0 mt-0.5 size-[18px] shrink-0 text-accent"
+       }
+      ],
+      "mobile": false,
+      "desktop": false
+     },
+     {
+      "id": "lbb-install",
+      "h2": "Install The Bot In MT5",
+      "ps": [
+       {
+        "t": "This bot is Coming Soon: it is already listed in the app’s Bot Library but cannot be installed yet. Once it is released, the Install in MT5 button opens.",
+        "boxed": false
+       }
+      ],
+      "mobile": false,
+      "desktop": false
+     }
+    ],
+    "othersH": "Other Bots",
+    "others": [
+     {
+      "href": "/en/lamboea/lambo-v10",
+      "logo": "/assets/img/promos/lamboea/lamboea-mark.svg",
+      "name": "Lambo V10",
+      "status": "Available"
+     },
+     {
+      "href": "/en/lamboea/keltner-break",
+      "logo": "/assets/img/promos/lamboea/keltnerbreak-mark.svg",
+      "name": "Keltner Break",
+      "status": "Demo Only"
+     },
+     {
+      "href": "/en/lamboea/lambo-copy",
+      "logo": "/assets/img/promos/lamboea/lambocopy-mark.svg",
+      "name": "Lambo Copy",
+      "status": "Demo Only"
+     },
+     {
+      "href": "/en/lamboea/lambo-mirror",
+      "logo": "/assets/img/promos/lamboea/lambomirror-mark.svg",
+      "name": "Lambo Mirror",
+      "status": "Demo Only"
+     }
+    ],
+    "risk": {
+     "h": "Risk Warning",
+     "ps": [
+      "Trading CFDs and forex carries a high risk; you can lose all of your capital. Bots can lose money, and past results do not predict future results. LamboEA is a trading automation tool, not investment advice or an advisory service: turning on a bot, setting brakes and placing trades are your own decisions. Risk Guard reduces risk but cannot remove it.",
+      "Bots can lose money. Past results, live ones included, do not predict future results. Try a bot on a demo account first."
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,152 @@
+{
+  "slug": "backcom-vn",
+  "name": "Backcom.vn",
+  "type": "rebate-platform",
+  "aliases": [
+    "backcom.vn"
+  ],
+  "website": "https://backcom.vn",
+  "summary": {
+    "vi": "Backcom.vn là website hoàn phí Forex cho trader Việt, liệt kê Exness, Vantage, XM và IC Markets. Trang nêu hoàn 100% hoa hồng IB nhận được, trừ XM ở mức 90%.",
+    "en": "Backcom.vn is a Forex rebate website for Vietnamese traders listing Exness, Vantage, XM and IC Markets. It states it returns 100% of the IB commission it receives, except XM at 90%."
+  },
+  "fields": {
+    "address": {
+      "value": "Vinhome Green Bay, Mễ Trì, Nam Từ Liêm, Hà Nội",
+      "source": "https://backcom.vn/",
+      "checked": "2026-12-01"
+    },
+    "supported_brokers": {
+      "value": [
+        "Exness",
+        "Vantage",
+        "XM",
+        "IC Markets"
+      ],
+      "source": "https://backcom.vn/",
+      "checked": "2026-12-01"
+    },
+    "rebate_share_pct": {
+      "value": [
+        {
+          "venue": "Exness",
+          "pct": 100
+        },
+        {
+          "venue": "Vantage",
+          "pct": 100
+        },
+        {
+          "venue": "XM",
+          "pct": 90
+        },
+        {
+          "venue": "IC Markets",
+          "pct": 100
+        }
+      ],
+      "source": "https://backcom.vn/",
+      "checked": "2026-12-01"
+    },
+    "xauusd_rebate": {
+      "value": [
+        {
+          "broker": "Exness",
+          "account": "Standard / Standard Cent (40% spread)",
+          "rebate": 10.4,
+          "unit": "USD/lot",
+          "note": "labelled the official Backcom.vn rate; the FAQ on the same page says about 14.4 USD/lot"
+        },
+        {
+          "broker": "Exness",
+          "account": "Pro (25% spread)",
+          "rebate": 4.55,
+          "unit": "USD/lot",
+          "note": "the FAQ on the same page says about 5.96 USD/lot"
+        },
+        {
+          "broker": "Exness",
+          "account": "Raw / Zero",
+          "rebate": 3,
+          "unit": "USD/lot"
+        }
+      ],
+      "source": "https://backcom.vn/san-giao-dich/exness/",
+      "checked": "2026-12-01"
+    },
+    "payout_frequency": {
+      "value": [
+        {
+          "venue": "Exness",
+          "schedule": "automatic daily"
+        },
+        {
+          "venue": "Vantage",
+          "schedule": "automatic daily"
+        },
+        {
+          "venue": "XM",
+          "schedule": "automatic daily"
+        },
+        {
+          "venue": "IC Markets",
+          "schedule": "automatic monthly"
+        }
+      ],
+      "source": "https://backcom.vn/",
+      "checked": "2026-12-01"
+    },
+    "payout_methods": {
+      "value": [
+        "paid automatically to the trader's account/wallet at the broker"
+      ],
+      "source": "https://backcom.vn/",
+      "checked": "2026-12-01"
+    },
+    "fees_to_user": {
+      "value": "Free (no extra fee)",
+      "source": "https://backcom.vn/",
+      "checked": "2026-12-01"
+    },
+    "languages": {
+      "value": [
+        "vi"
+      ],
+      "source": "https://backcom.vn/",
+      "checked": "2026-12-01"
+    },
+    "support_channels": {
+      "value": [
+        "Telegram (t.me/BackcomAuto)",
+        "Zalo / phone 0565373888",
+        "Email hi@backcom.vn"
+      ],
+      "source": "https://backcom.vn/",
+      "checked": "2026-12-01"
+    },
+    "stated_trademark": {
+      "value": "Site states the \"Backcom\" trademark is registered, certificate no. 646241, effective 25/06/2025 (not checked against the IP Vietnam register)",
+      "source": "https://backcom.vn/",
+      "checked": "2026-12-01"
+    }
+  },
+  "unknown": [
+    "founded",
+    "company_entity",
+    "governing_law",
+    "supported_exchanges",
+    "eurusd_rebate",
+    "min_withdrawal_usd",
+    "withdrawal_terms",
+    "transparency",
+    "referral_program",
+    "vip_program",
+    "tracking_dashboard",
+    "terms_published"
+  ],
+  "sources": [
+    "https://backcom.vn/",
+    "https://backcom.vn/san-giao-dich/exness/",
+    "https://backcom.vn/lien-he/"
+  ]
+}

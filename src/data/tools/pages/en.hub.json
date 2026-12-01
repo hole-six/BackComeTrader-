@@ -1,0 +1,247 @@
+{
+ "title": "Free Forex Tools: Economic Calendar, Lot Size | BackComTrader",
+ "description": "Use 6 free forex tools with no sign-up: economic calendar, position size calculator, market hours, candlestick patterns, Fear & Greed and rebate rates.",
+ "crumbAria": "Tools",
+ "crumbs": [
+  {
+   "label": "Home",
+   "href": "/en"
+  },
+  {
+   "label": "Tools",
+   "href": null
+  }
+ ],
+ "eyebrow": "7 free tools",
+ "h1": "Free Forex Tools For Traders",
+ "lead": "A set of free tools to prepare before and during a trading session: check the news calendar, pick liquid hours, size positions by risk, spot candlestick patterns and compare broker rebates. Runs in your browser, no sign-up needed.",
+ "chips": [
+  {
+   "text": "Free, no sign-up",
+   "icon": "<svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m5 12.5 4.5 4.5L19 7\"></path></svg>"
+  },
+  {
+   "text": "Runs in your browser",
+   "icon": "<svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m5 12.5 4.5 4.5L19 7\"></path></svg>"
+  },
+  {
+   "text": "Works on mobile",
+   "icon": "<svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m5 12.5 4.5 4.5L19 7\"></path></svg>"
+  }
+ ],
+ "ctas": [
+  {
+   "href": "/en/tools/economic-calendar",
+   "label": "Open Economic Calendar",
+   "icon": "<svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 12h14M13 6l6 6-6 6\"></path></svg>"
+  },
+  {
+   "href": "#cong-cu",
+   "label": "See All Tools",
+   "icon": "<svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 5v14\"></path><path d=\"m6 13 6 6 6-6\"></path></svg>"
+  }
+ ],
+ "secs": [
+  {
+   "id": "cong-cu",
+   "h2": "Choose A Tool By What You Need",
+   "p": "Each tool handles one job in your trading routine."
+  },
+  {
+   "id": "",
+   "h2": "A 5-Step Routine Before Every Trade",
+   "p": "Use the tools in order to cut down on impulsive entries."
+  },
+  {
+   "id": "",
+   "h2": "Related Guides",
+   "p": ""
+  },
+  {
+   "id": "cau-hoi-thuong-gap",
+   "h2": "Frequently Asked Questions",
+   "p": "Can’t find your answer? Message the BackComTrader support team on Telegram or WhatsApp."
+  }
+ ],
+ "groups": [
+  {
+   "h3": "Track The Market",
+   "p": "Know the big news and the most liquid hours ahead of time.",
+   "cards": [
+    {
+     "href": "/en/tools/economic-calendar",
+     "img": "/tools/forex-economic-calendar-news-events-768x432.jpg",
+     "alt": "Forex economic calendar with market-moving news events",
+     "icon": "",
+     "title": "Economic Calendar",
+     "text": "Today’s and the next 30 days’ economic events: NFP, CPI, FOMC. Filter by impact and currency.",
+     "open": "Open Tool"
+    },
+    {
+     "href": "/en/tools/forex-market-hours",
+     "img": "/tools/forex-market-hours-sessions-clock-768x432.jpg",
+     "alt": "Forex market hours clock with the Sydney, Tokyo, London and New York sessions",
+     "icon": "",
+     "title": "Forex Market Hours",
+     "text": "Open and close times of the Sydney, Tokyo, London and New York sessions in your time zone, with countdowns and overlaps.",
+     "open": "Open Tool"
+    },
+    {
+     "href": "/en/tools/fear-greed-index",
+     "img": "/tools/crypto-fear-greed-index-gauge-768x432.jpg",
+     "alt": "Crypto Fear & Greed Index gauge",
+     "icon": "",
+     "title": "Fear & Greed Index",
+     "text": "Today’s crypto market sentiment, updated daily, with 30-day history and how to read it.",
+     "open": "Open Tool"
+    }
+   ]
+  },
+  {
+   "h3": "Risk Management & Analysis",
+   "p": "Enter with the right size and read price signals.",
+   "cards": [
+    {
+     "href": "/en/tools/position-size-calculator",
+     "img": "/tools/forex-position-size-calculator-lot-risk-768x432.jpg",
+     "alt": "Forex position size calculator: lot size from risk percentage and stop loss",
+     "icon": "",
+     "title": "Position Size Calculator",
+     "text": "Enter balance, risk % and stop loss to get the right lot size for EURUSD, USDJPY and gold with the 1% rule.",
+     "open": "Open Tool"
+    },
+    {
+     "href": "/en/tools/candlestick-patterns",
+     "img": "/tools/forex-candlestick-patterns-flashcards-768x432.jpg",
+     "alt": "Candlestick pattern flashcards: Doji, Hammer, Engulfing, Shooting Star",
+     "icon": "",
+     "title": "Candlestick Patterns",
+     "text": "44 candlestick patterns and 9 chart patterns as flashcards: meaning, examples, stop loss and take profit.",
+     "open": "Open Tool"
+    }
+   ]
+  },
+  {
+   "h3": "Lower Your Trading Costs",
+   "p": "Get part of every trade’s cost back through rebates.",
+   "cards": [
+    {
+     "href": "/en/so-sanh-hoan-phi-cac-san",
+     "img": "/tools/compare-forex-broker-rebates-768x432.jpg",
+     "alt": "Compare forex broker rebates side by side and find the best rate",
+     "icon": "",
+     "title": "Compare Broker Rebates",
+     "text": "Maximum rebates at Exness, XM, HFM, Vantage, ECMarkets and more, sorted and updated automatically.",
+     "open": "Open Tool"
+    },
+    {
+     "href": "/en/tools/account-checker",
+     "img": "",
+     "alt": "",
+     "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 3 5 6v5c0 4.5 3 8.4 7 10 4-1.6 7-5.5 7-10V6l-7-3z\"></path><path d=\"m9 12 2 2 4-4\"></path></svg>",
+     "title": "Account Checker",
+     "text": "Is your account under BackComTrader?",
+     "open": "Open Tool"
+    },
+    {
+     "app": true,
+     "href": "https://app.backcom.io/register",
+     "eyebrow": "BackComTrader App",
+     "title": "Check Your Rebates In BackComTrader App",
+     "text": "See whether your account is linked to BackComTrader and track rebates by broker and by day.",
+     "cta": "Open BackComTrader App"
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "n": "01",
+   "h3": "Check The News",
+   "p": "Avoid entering right before NFP, CPI or FOMC releases.",
+   "href": "/en/tools/economic-calendar",
+   "link": "Economic Calendar"
+  },
+  {
+   "n": "02",
+   "h3": "Pick The Session",
+   "p": "Trade when the market is liquid, especially during session overlaps.",
+   "href": "/en/tools/forex-market-hours",
+   "link": "Forex Market Hours"
+  },
+  {
+   "n": "03",
+   "h3": "Size The Position",
+   "p": "Keep the maximum loss per trade around 1% of your balance.",
+   "href": "/en/tools/position-size-calculator",
+   "link": "Position Size Calculator"
+  },
+  {
+   "n": "04",
+   "h3": "Confirm The Signal",
+   "p": "Check candlestick patterns at key price levels before entering.",
+   "href": "/en/tools/candlestick-patterns",
+   "link": "Candlestick Patterns"
+  },
+  {
+   "n": "05",
+   "h3": "Cut The Cost",
+   "p": "Trade through a broker with rebates to get part of each trade’s cost back.",
+   "href": "/en/so-sanh-hoan-phi-cac-san",
+   "link": "Compare Broker Rebates"
+  }
+ ],
+ "guides": [
+  {
+   "href": "/en/forex-money-management-1-percent-rule-lot-size",
+   "cat": "Risk & Psychology",
+   "color": "rgb(134, 239, 172)",
+   "title": "Forex Money Management: The 1% Rule Formula and How to Calculate Lot Size",
+   "with": "Goes with Position Size Calculator"
+  },
+  {
+   "href": "/en/what-is-fomc-meeting-schedule-2026",
+   "cat": "Fundamental Analysis",
+   "color": "rgb(255, 107, 96)",
+   "title": "What Is FOMC? 2026 Meeting Schedule and How to Trade It",
+   "with": "Goes with Economic Calendar"
+  },
+  {
+   "href": "/en/what-is-nonfarm-payrolls-how-to-read-nfp",
+   "cat": "Fundamental Analysis",
+   "color": "rgb(255, 107, 96)",
+   "title": "What Is Nonfarm Payrolls? How to Read the US NFP Report",
+   "with": "Goes with Economic Calendar"
+  }
+ ],
+ "faq": {
+  "h2": "Frequently Asked Questions",
+  "p": "Can’t find your answer? Message the BackComTrader support team on Telegram or WhatsApp.",
+  "items": [
+   {
+    "q": "Are BackComTrader Tools Free?",
+    "a": "Yes. All 7 tools are free and run in your browser with no account needed."
+   },
+   {
+    "q": "Which Time Zone Does The Economic Calendar Use?",
+    "a": "The English calendar shows times in your browser’s time zone and states which zone it is using. Each event lists its impact level, forecast and previous figure."
+   },
+   {
+    "q": "What Is The 1% Rule For Position Sizing?",
+    "a": "You risk at most 1% of your balance on each trade. The calculator divides that amount by the stop-loss distance and the pip value to get the lot size."
+   },
+   {
+    "q": "Do Market Hours Adjust For Daylight Saving Time?",
+    "a": "Yes. Session times follow the daylight saving schedules of Australia, the UK and the US automatically."
+   },
+   {
+    "q": "Where Can I Check My Rebates?",
+    "a": "In BackComTrader App: check whether your account is linked to BackComTrader and see rebates by broker and by day."
+   }
+  ]
+ },
+ "marketNow": {
+  "title": "Market right now",
+  "top": "Highest rebate$38/lotECMarkets · XAUUSD"
+ }
+}

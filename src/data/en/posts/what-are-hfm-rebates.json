@@ -1,0 +1,175 @@
+{
+ "slug": "what-are-hfm-rebates",
+ "lang": "en",
+ "url": "/en/what-are-hfm-rebates",
+ "title": "What Are HFM Rebates? Answering Every Question About HF Markets Rebates",
+ "seoTitle": "HFM Rebates: 5 Simple Answers On Rates And Payouts 2026",
+ "description": "In this article, you will get 5 clear answers to help you fully understand HFM rebates (also known as HF Markets rebates) in the most thorough, detailed way.",
+ "excerpt": "In this article, you'll get 5 clear answers to help you fully understand HFM Rebates (also known as…",
+ "category": "rebates",
+ "categoryName": "Rebates",
+ "categories": [
+  "rebates",
+  "forex",
+  "hfm"
+ ],
+ "tags": [
+  "Forex",
+  "HFM"
+ ],
+ "author": "bermouth",
+ "reviewer": "",
+ "published": "2026-08-03",
+ "updated": "2026-09-10",
+ "publishedAt": "2026-08-03T11:48:19+00:00",
+ "updatedAt": "2026-09-10T04:28:43+00:00",
+ "readingMinutes": 10,
+ "cover": "/assets/img/posts/uploads/2026/09/what-are-hfm-rebates-thumbnail-768x432.webp",
+ "coverAlt": "What Are HFM Rebates? Answering Every Question About HF Markets Rebates",
+ "coverCard": "/assets/img/posts/uploads/2026/09/what-are-hfm-rebates-thumbnail-300x169.webp",
+ "summaryLabel": "Summary",
+ "summary": "In this article, you'll get 5 clear answers to help you fully understand HFM Rebates (also known as HF Markets Rebates) in the most thorough, detailed way.",
+ "toc": [
+  {
+   "id": "what_are_hfm_rebates",
+   "text": "What Are HFM Rebates?",
+   "level": 2
+  },
+  {
+   "id": "where_does_the_rebate_money_come_from",
+   "text": "Where Does the Rebate Money Come From?",
+   "level": 3
+  },
+  {
+   "id": "how_are_hfm_rebates_different_from_an_hfm_bonus",
+   "text": "How Are HFM Rebates Different From an HFM Bonus?",
+   "level": 3
+  },
+  {
+   "id": "how_do_hfm_rebates_work",
+   "text": "How Do HFM Rebates Work?",
+   "level": 2
+  },
+  {
+   "id": "the_relationship_between_trader_hfm_and_the_ib_partner",
+   "text": "The Relationship Between Trader, HFM and the IB Partner",
+   "level": 3
+  },
+  {
+   "id": "do_winning_and_losing_trades_both_earn_a_rebate",
+   "text": "Do Winning and Losing Trades Both Earn a Rebate?",
+   "level": 3
+  },
+  {
+   "id": "how_are_hfm_rebate_rates_calculated",
+   "text": "How Are HFM Rebate Rates Calculated?",
+   "level": 2
+  },
+  {
+   "id": "what_affects_the_amount_you_receive",
+   "text": "What Affects the Amount You Receive",
+   "level": 3
+  },
+  {
+   "id": "formula_and_worked_example_for_hfm_rebate_rates",
+   "text": "Formula and Worked Example for HFM Rebate Rates",
+   "level": 3
+  },
+  {
+   "id": "how_to_claim_hfm_rebates_through_backcomio",
+   "text": "How to Claim HFM Rebates Through BackComTrader",
+   "level": 2
+  },
+  {
+   "id": "opening_a_new_hfm_account_through_the_partner_link",
+   "text": "Opening a New HFM Account Through the Partner Link",
+   "level": 3
+  },
+  {
+   "id": "adding_or_switching_the_hfm_partner_code_on_an_existing_account",
+   "text": "Adding or Switching the HFM Partner Code on an Existing Account",
+   "level": 3
+  },
+  {
+   "id": "do_hfm_rebates_affect_your_trading",
+   "text": "Do HFM Rebates Affect Your Trading?",
+   "level": 2
+  },
+  {
+   "id": "do_spread_commission_and_execution_change",
+   "text": "Do Spread, Commission and Execution Change?",
+   "level": 3
+  },
+  {
+   "id": "when_trades_do_not_qualify_for_a_rebate",
+   "text": "When Trades Do Not Qualify for a Rebate",
+   "level": 3
+  },
+  {
+   "id": "frequently_asked_questions_about_hfm_rebates",
+   "text": "Frequently Asked Questions About HFM Rebates",
+   "level": 2
+  },
+  {
+   "id": "when_is_the_rebate_credited",
+   "text": "When Is the Rebate Credited?",
+   "level": 3
+  },
+  {
+   "id": "can_i_get_a_rebate_on_an_existing_hfm_account",
+   "text": "Can I Get a Rebate on an Existing HFM Account?",
+   "level": 3
+  },
+  {
+   "id": "how_do_i_check_that_my_account_is_linked_to_backcomio",
+   "text": "How Do I Check That My Account Is Linked to BackComTrader?",
+   "level": 3
+  },
+  {
+   "id": "what_if_my_hfm_rebate_has_not_arrived",
+   "text": "What If My HFM Rebate Has Not Arrived?",
+   "level": 3
+  },
+  {
+   "id": "are_hfm_rebates_and_hf_markets_rebates_different",
+   "text": "Are HFM Rebates and HF Markets Rebates Different?",
+   "level": 3
+  }
+ ],
+ "html": "<p><strong>HFM rebates</strong> are a way for traders to get part of their trading costs back when they use an HFM account linked to the right partner. Even so, plenty of traders are still unclear on where the money actually comes from, how it is calculated, whether it affects their spread, and how to sign up for it in the first place.</p>\n<p>In this article, <strong>BackComTrader</strong> answers the common questions about <strong>HFM rebates</strong> — also called <strong>HF Markets rebates</strong> on BackComTrader — and walks through how to link your account, check your trades and receive the money, in plain language.</p>\n<h2 id=\"what_are_hfm_rebates\">What Are HFM Rebates?</h2>\n<p><strong>HFM rebates</strong> return part of your trading costs when you trade at HFM, provided you <a href=\"https://register.hfm.com/int/en/new-live-account?refid=30513100\" target=\"_blank\" rel=\"noopener\">registered</a> through one of the broker&#8217;s IB partners <em>(such as BackComTrader)</em>. The amount is normally calculated from your eligible trading volume — for example, the number of lots closed during the reconciliation period.</p>\n<p><strong>Put simply,</strong> when you trade at HFM:</p>\n<ol start=\"1\"><li><strong>HFM pays commission to the IB partner</strong> based on the client&#8217;s trading activity.</li><li><strong>The IB shares part of that commission back</strong> with the trader.</li><li>You keep trading your HFM account exactly as usual, and receive the rebate on top.</li></ol>\n<p><strong>An HFM rebate is not investment profit, and it does not depend on whether a trade closes in profit or at a loss.</strong> It is a refund of trading costs you have already incurred, which lowers your total cost of trading when you trade regularly.</p>\n<p class=\"backcom-note-block\"><strong>HF Markets rebates</strong> and <strong>HFM rebates</strong> are the same thing, <strong>because HFM is the brand name used by HF Markets.</strong> You will come across both wordings when searching for information about the programme.</p>\n<h3 id=\"where_does_the_rebate_money_come_from\">Where Does The Rebate Money Come From?</h3>\n<p>The money behind <strong>HFM cashback</strong> comes from <strong>the partner commission HFM pays to the IB</strong> <em>(such as BackComTrader)</em>. It is not deducted from your trading balance.</p>\n<p>The flow of funds works like this:</p>\n<figure><img width=\"1024\" height=\"576\" src=\"/assets/img/posts/uploads/2026/09/where-hfm-rebate-funds-come-from-1024x576.webp\" alt=\"Where HFM rebates come from: the trader trades on HFM, HFM records the volume and pays commission to the IB partner, and BackComTrader shares a portion back with the trader.\" loading=\"lazy\" decoding=\"async\"><figcaption>Where the money behind HFM rebates actually comes from</figcaption></figure>\n<p><strong>So the rebate:</strong></p>\n<ul><li>Is <strong>not</strong> taken out of your trading profit.</li><li>Is <strong>not</strong> a loan or an advance.</li><li>Does <strong>not</strong> change the profit or loss on any trade.</li><li>Is only credited on trades that meet the rebate conditions.</li></ul>\n<p class=\"backcom-note-block\">How much you receive <strong>depends on your trading volume, your account type, the instruments you trade and the commission policy in force at the time.</strong></p>\n<p class=\"backcom-note-block\"><strong>See also:</strong> <a href=\"/en/broker\">the list of forex brokers BackComTrader currently offers rebates on</a></p>\n<h3 id=\"how_are_hfm_rebates_different_from_an_hfm_bonus\">How Are HFM Rebates Different From An HFM Bonus?</h3>\n<p>Rebates and bonuses both add something for the trader, but they work in completely different ways.</p>\n<figure><div data-block=\"table\"><table><tbody><tr><th>Criterion</th><th>HFM rebate</th><th>HFM bonus</th></tr><tr><td>Source of funds</td><td>IB partner commission</td><td>HFM&#8217;s own promotional programme</td></tr><tr><td>How it is credited</td><td>Based on eligible trades</td><td>Based on each promotion&#8217;s conditions</td></tr><tr><td>Purpose</td><td>Refund part of the trading cost</td><td>Support capital or encourage trading</td></tr><tr><td>Conditions of use</td><td>Per the rebate policy</td><td>May require a deposit, volume or a deadline</td></tr><tr><td>Withdrawable</td><td>Per the rebate provider&#8217;s rules</td><td>Depends on each bonus&#8217;s terms</td></tr></tbody></table>\n</div>\n</figure>\n<p>You can receive a rebate without treating it as a bonus at all. Either way, check the rebate programme&#8217;s conditions and HFM&#8217;s promotional terms separately before you sign up.</p>\n<h2 id=\"how_do_hfm_rebates_work\">How Do HFM Rebates Work?</h2>\n<p>The mechanism runs on trade tracking: the system follows the trades generated by an HFM account that is linked to a BackComTrader partner code. When you close an eligible trade, the volume is recorded, reconciled and used as the basis for the rebate.</p>\n<p>For trades to be recorded correctly, the account has to be linked to the right partner <em>before</em> the trades are placed. Positions opened before the link was established may fall outside the scope of the rebate.</p>\n<h3 id=\"the_relationship_between_trader_hfm_and_the_ib_partner\">The Relationship Between Trader, HFM And The IB Partner</h3>\n<p>Three parties are involved:</p>\n<ul><li><strong>The trader:</strong> opens the account, deposits funds and places the trades.</li><li><strong>HFM:</strong> provides the platform, the instruments and the trading services.</li><li><strong>The IB partner:</strong> introduces clients and earns commission under HFM&#8217;s partner policy.</li></ul>\n<p><strong>BackComTrader acts as that IB partner</strong> and shares part of the commission back to the trader as a rebate.</p>\n<p class=\"backcom-note-block\">Joining a rebate programme does not change who controls the account. You still log in, trade, deposit and withdraw directly on HFM&#8217;s own system.</p>\n<h3 id=\"do_winning_and_losing_trades_both_earn_a_rebate\">Do Winning And Losing Trades Both Earn A Rebate?</h3>\n<p><strong>HFM cashback</strong> is normally calculated on <strong>eligible trading volume</strong>, not on whether an individual trade won or lost.</p>\n<figure><img width=\"1024\" height=\"576\" src=\"/assets/img/posts/uploads/2026/09/do-winning-or-losing-trades-qualify-for-hfm-rebates-1024x576.webp\" alt=\"Winning, losing and break-even trades can all qualify for HFM rebates, because the rebate is credited on eligible volume rather than on trade profit.\" loading=\"lazy\" decoding=\"async\"><figcaption>Profitable, losing or break-even — the trade can still earn a rebate</figcaption></figure>\n<p>For example, two trades of 1 lot each — one closed in profit, one at a loss — can earn the same rebate, provided they are on the same account type and instrument and meet the same conditions.</p>\n<p class=\"backcom-note-block\">In other words, the rebate follows the volume you actually traded, not whether you were right about the market.</p>\n<h2 id=\"how_are_hfm_rebate_rates_calculated\">How Are HFM Rebate Rates Calculated?</h2>\n<p><strong>HFM rebate rates</strong> are not a single flat number for every trade. They depend on your eligible lot volume and on the rebate policy applied to your account. The rebate is usually expressed as a USD amount per lot, or as a share of the commission HFM credits to the IB partner.</p>\n<p>Check the current figures on the <a href=\"/en/broker/hfm\">HFM rebate table</a> at the time you trade, because the policy can differ between instruments and account types.</p>\n<h3 id=\"what_affects_the_amount_you_receive\">What Affects The Amount You Receive</h3>\n<p>The size of your rebate usually comes down to these factors:</p>\n<ul><li><strong>Trading volume:</strong> the more eligible lots you close, the more the rebate accumulates.</li><li><strong>HFM account type:</strong> Cent, Premium, Pro and Zero each have a different spread, commission and partner-commission structure.</li><li><strong>Instrument traded:</strong> forex, gold, indices, energies and other CFDs carry their own rates.</li><li><strong>Commission policy:</strong> what HFM pays its partners can change by product group and over time. <em>(At BackComTrader gold pays up to 18 USD per lot through the Markup 1 link, which has a wider SP43 spread, or 12 USD per lot through the No Markup link.)</em></li><li><strong>BackComTrader&#8217;s share-back ratio:</strong> the rebate depends on how much of the commission is passed on to you.</li><li><strong>Confirmed volume:</strong> only trades that clear reconciliation count toward the rebate.</li></ul>\n<p>That is why two traders who both trade 1 lot can receive different amounts if they are on different account types or trading different instruments.</p>\n<h3 id=\"formula_and_worked_example_for_hfm_rebate_rates\">Formula And Worked Example For HFM Rebate Rates</h3>\n<p>When the rate is quoted in USD per lot, you can estimate your rebate accurately with this formula:</p>\n<p class=\"backcom-note-block\" data-align=\"center\"><strong>Rebate = eligible lots traded × rebate rate per lot</strong></p>\n<p><strong>Example:</strong> say you trade gold with</p>\n<ul><li>an eligible volume of 5 lots</li></ul>\n<ul><li>a rebate rate at BackComTrader of 18 USD per gold lot traded</li></ul>\n<p>The rebate you actually receive is:</p>\n<p><strong>18 × 5 = 90 USD</strong></p>\n<p>If you trade several instruments at different rates, work each group out separately:</p>\n<p class=\"backcom-note-block\" data-align=\"center\"><strong>Total rebate = forex rebate + gold rebate + rebate on other instruments</strong></p>\n<p><strong>Example:</strong> your trading data looks like this</p>\n<ul><li>Forex: 10 lots × 8 USD = 80 USD</li><li>Gold: 5 lots × 18 USD = 90 USD</li></ul>\n<p>Your expected total rebate is:</p>\n<p><strong>80 USD + 90 USD = 170 USD</strong></p>\n<p><strong><em>Note: </em></strong><em>the figures above only illustrate the method. Check your confirmed trading volume and the HFM rebate rates currently applied on BackComTrader to see your real amount.</em></p>\n<h2 id=\"how_to_claim_hfm_rebates_through_backcomio\">How To Claim HFM Rebates Through BackComTrader</h2>\n<p>To receive <strong>HFM rebates</strong>, your HFM account has to be registered or linked under BackComTrader&#8217;s partner code. Depending on whether you already hold an HFM account, take one of the two routes below.</p>\n<h3 id=\"opening_a_new_hfm_account_through_the_partner_link\">Opening A New HFM Account Through The Partner Link</h3>\n<p>If you do not have an HFM account yet, the process runs as follows.</p>\n<p><strong>Step 1:</strong> Open your account using the details in the box below.</p>\n<aside data-block=\"broker-cta\" data-broker=\"HFM\" data-code=\"30513100\" data-copy-url=\"/en/broker/hfm\"><img src=\"/assets/img/posts/uploads/2025/05/hfm.webp\" alt=\"HFM\" width=\"72\" height=\"72\" loading=\"lazy\" decoding=\"async\"><p>Register a <b>HFM</b> account to unlock a new-trader <b>BONUS</b> and up to <b>100% of the IB commission</b> back from BackComTrader today!</p>\n<p data-role=\"code\">Code: <code>30513100</code></p>\n<div data-role=\"timer\" aria-label=\"Time left on today's offer\"></div>\n<a href=\"/en/broker/hfm\" target=\"_blank\" rel=\"nofollow noopener sponsored\" data-role=\"button\">Register HFM Account</a></aside>\n<p><strong>Step 2:</strong> Complete identity verification with a national ID, driving licence or passport.</p>\n<p><strong>Step 3:</strong> Choose the trading account type you want <em>(Cent, Premium, Pro or Zero)</em>, deposit and start trading as normal.</p>\n<p>BackComTrader currently offers two HFM linking options:</p>\n<ul><li><strong>No Markup:</strong> the link in the box above, which keeps HFM&#8217;s standard spread.</li><li><strong>Markup 1:</strong> a marked-up spread structure with a higher rebate rate. <em>(You can read more <a href=\"/en/broker/hfm\">here</a>.)</em></li></ul>\n<p><strong>A few things to keep in mind:</strong></p>\n<ul><li>Compare the actual spread and the rebate rate of each option before registering, rather than looking at the rebate figure alone.</li><li>A Markup 1 account carries a wider spread — roughly one extra pip — so the trading cost is higher, but the rebate per lot is higher too. Work out the net cost after the rebate for the way you actually trade.</li><li>You need to register through the correct BackComTrader link from the outset. An account opened directly on the HFM website without a partner code attached may not be recognised for rebates.</li></ul>\n<h3 id=\"adding_or_switching_the_hfm_partner_code_on_an_existing_account\">Adding Or Switching The HFM Partner Code On An Existing Account</h3>\n<p>If you already have an HFM account, you do not have to register a whole new profile. You can add BackComTrader&#8217;s <strong>HFM partner code</strong> directly in the HFM app:</p>\n<figure><img width=\"1024\" height=\"576\" src=\"/assets/img/posts/uploads/2026/08/Guide-to-Switching-HFM-Partners-1024x576.webp\" alt=\"Existing HFM clients do not need to register again: the three steps for adding or switching the HFM partner code inside the HFM app.\" loading=\"lazy\" decoding=\"async\"><figcaption>Three steps to add or switch your HFM partner code if you already have an account</figcaption></figure>\n<p>Step by step:</p>\n<ol start=\"1\"><li>Log in to the <strong>HFM app</strong>.</li><li>On the app home screen, tap &#8220;<strong>More</strong>&#8221; and find &#8220;<strong>Set Partner &amp; Campaign ID</strong>&#8220;.</li><li>Enter the partner code: <strong>30513100</strong>.</li><li>Check the code is correct and tap ✅ to confirm.</li><li>Contact <a href=\"/en/contact-us\">BackComTrader support</a> to verify the link status.</li></ol>\n<p><strong>Important:</strong></p>\n<ul><li>After the partner switch goes through, you need to <strong>create a new trading account</strong> inside your HFM profile before rebates start.</li></ul>\n<ul><li>Trading accounts created before the partner code was added may not be moved into the rebate system automatically.</li></ul>\n<h2 id=\"do_hfm_rebates_affect_your_trading\">Do HFM Rebates Affect Your Trading?</h2>\n<p>Claiming <strong>HFM rebates</strong> <strong>does not</strong> change how you place orders, manage risk or use your account. You still log in and trade directly on MT4, MT5 or the HFM app; BackComTrader only records the data HFM reconciles in order to refund part of your trading cost.</p>\n<p>BackComTrader does not hold funds inside your HFM account, has no ability to open or close positions, and never asks for withdrawal rights. Your results still depend on your strategy, market conditions and HFM&#8217;s execution.</p>\n<h3 id=\"do_spread_commission_and_execution_change\">Do Spread, Commission And Execution Change?</h3>\n<p>As mentioned above, the effect on your trading cost depends on which link you use and which HFM account type you hold:</p>\n<ul><li><strong>No Markup:</strong> the spread stays at HFM&#8217;s standard level, with the matching rebate rate.</li><li><strong>Markup 1:</strong> the spread is adjusted higher, but the rebate per lot is higher as well.</li><li><strong>Commission:</strong> depends on the HFM account type. Some accounts charge none, while the Zero account applies commission by volume.</li><li><strong>Execution:</strong> orders are still filled on HFM&#8217;s own system and platforms; BackComTrader does not handle pricing or execution.</li></ul>\n<p>So do not compare rebate rates in isolation. What matters is the <strong>net cost after the rebate</strong>.</p>\n<h3 id=\"when_trades_do_not_qualify_for_a_rebate\">When Trades Do Not Qualify For A Rebate</h3>\n<p>Some trades are not credited with partner commission by HFM, so no rebate arises. The common cases are shown below:</p>\n<figure><img width=\"1024\" height=\"576\" src=\"/assets/img/posts/uploads/2026/09/trades-not-eligible-for-hfm-rebates-1024x576.webp\" alt=\"Six cases where trades are not eligible for HFM rebates: partner code not linked, trading on an old account, trade opened too early, account or product outside the policy, trade not closed, and trades excluded by HFM.\" loading=\"lazy\" decoding=\"async\"><figcaption>Cases where a trade does not qualify for a rebate</figcaption></figure>\n<p>In particular, if you already had an HFM account, you must create a <strong>new trading account</strong> once the partner code has been added. Continuing on the old account may leave those trades outside the rebate system.</p>\n<p>If your rebate has not appeared, check the partner code, the trading account number, when the trade was opened and its reconciliation status before contacting support.</p>\n<h2 id=\"frequently_asked_questions_about_hfm_rebates\">Frequently Asked Questions About HFM Rebates</h2>\n<h3 id=\"when_is_the_rebate_credited\">When Is The Rebate Credited?</h3>\n<p>The rebate is updated once the trade has closed and HFM has completed reconciliation. It can take longer if the trading data has not yet been confirmed.</p>\n<h3 id=\"can_i_get_a_rebate_on_an_existing_hfm_account\">Can I Get A Rebate On An Existing HFM Account?</h3>\n<p>Yes. You can add BackComTrader&#8217;s partner code to your existing HFM profile. Once the link succeeds, create a new trading account to start receiving the rebate.</p>\n<h3 id=\"how_do_i_check_that_my_account_is_linked_to_backcomio\">How Do I Check That My Account Is Linked To BackComTrader?</h3>\n<p>Send your email, UID or HFM account number to BackComTrader support and they will check the link status for you.</p>\n<h3 id=\"what_if_my_hfm_rebate_has_not_arrived\">What If My HFM Rebate Has Not Arrived?</h3>\n<p>Check that the account is linked to the correct partner, that the trade has closed, and that it was placed on an eligible account. If the money still has not arrived, contact BackComTrader for a reconciliation check.</p>\n<h3 id=\"are_hfm_rebates_and_hf_markets_rebates_different\">Are HFM Rebates And HF Markets Rebates Different?</h3>\n<p>No. HFM is the brand of HF Markets, so <strong>HFM rebates</strong> and <strong>HF Markets rebates</strong> refer to exactly the same programme.</p>\n<aside data-block=\"top-brokers\" aria-label=\"Top Trusted Forex Brokers 2026\"><p data-role=\"badge\">★ Recommended</p>\n<p data-role=\"title\">Top Trusted Forex Brokers 2026</p>\n<ul><li><a href=\"https://go.backcom.io/exness\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/01/exness.webp\" alt=\"Exness\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Exness</strong><span data-role=\"rating\">4.9</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://go.backcom.io/xm\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/12/xm.webp\" alt=\"XM\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>XM</strong><span data-role=\"rating\">4.8</span><span data-role=\"label\">90% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://go.backcom.io/hfm\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/05/hfm.webp\" alt=\"HFM\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>HFM</strong><span data-role=\"rating\">4.7</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://go.backcom.io/vantage\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/03/idQAXq_VIl_logos.webp\" alt=\"Vantage\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Vantage</strong><span data-role=\"rating\">4.6</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://ic.com/?camp=95095\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/08/ICMarkets.webp\" alt=\"IC Markets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>IC Markets</strong><span data-role=\"rating\">4.6</span><span data-role=\"label\">$4 / lot Rebate</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://vtm.pro/la5-com/vi/0kpZyuRX\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/04/vtmarkets.webp\" alt=\"VTMarkets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>VTMarkets</strong><span data-role=\"rating\">4.5</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://go.backcom.io/ecmarkets\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/04/ec-markets.webp\" alt=\"ECMarkets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>ECMarkets</strong><span data-role=\"rating\">4.4</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://ultgo.com/la-com/ENGLISH/BX0KiiF3\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/12/ultima.webp\" alt=\"Ultima\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Ultima</strong><span data-role=\"rating\">4.4</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li></ul>\n</aside>",
+ "faq": [],
+ "related": [
+  "access-broker-sites-with-1-1-1-1-app",
+  "the5ers-review",
+  "prop-firm-risk-management"
+ ],
+ "alternates": {
+  "vi": "/vi/backcom-hfm-la-gi-giai-dap-backcom-hf-markets",
+  "en": "/en/what-are-hfm-rebates"
+ },
+ "blocks": [
+  "broker-cta",
+  "table",
+  "top-brokers"
+ ],
+ "source": "https://backcom.io/en/what-are-hfm-rebates",
+ "listReadingMinutes": 11,
+ "images": [
+  "/assets/img/posts/uploads/2026/09/where-hfm-rebate-funds-come-from-1024x576.webp",
+  "/assets/img/posts/uploads/2026/09/do-winning-or-losing-trades-qualify-for-hfm-rebates-1024x576.webp",
+  "/assets/img/posts/uploads/2025/05/hfm.webp",
+  "/assets/img/posts/uploads/2026/08/Guide-to-Switching-HFM-Partners-1024x576.webp",
+  "/assets/img/posts/uploads/2026/09/trades-not-eligible-for-hfm-rebates-1024x576.webp",
+  "/assets/img/posts/uploads/2026/01/exness.webp",
+  "/assets/img/posts/uploads/2025/12/xm.webp",
+  "/assets/img/posts/uploads/2026/03/idQAXq_VIl_logos.webp",
+  "/assets/img/posts/uploads/2026/08/ICMarkets.webp",
+  "/assets/img/posts/uploads/2026/04/vtmarkets.webp",
+  "/assets/img/posts/uploads/2026/04/ec-markets.webp",
+  "/assets/img/posts/uploads/2025/12/ultima.webp"
+ ],
+ "rating": {
+  "score": 4.8,
+  "count": 5
+ }
+}

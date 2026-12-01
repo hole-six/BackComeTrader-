@@ -1,0 +1,155 @@
+{
+  "slug": "highfxrebates",
+  "name": "HighFxRebates",
+  "type": "rebate-platform",
+  "aliases": [
+    "HFR",
+    "PipRebate",
+    "piprebate.com"
+  ],
+  "website": "https://highfxrebates.com",
+  "summary": {
+    "vi": "HighFxRebates (HFR) là dịch vụ hoàn phí Forex và Crypto do PipRebate Ltd vận hành, hoạt động từ 2008; piprebate.com đổi tên thành highfxrebates.com vào tháng 8/2024.",
+    "en": "HighFxRebates (HFR) is a Forex and crypto rebate service operated by PipRebate Ltd since 2008; piprebate.com rebranded to highfxrebates.com in August 2024."
+  },
+  "fields": {
+    "founded": {
+      "value": 2008,
+      "source": "https://highfxrebates.com/help-center/",
+      "checked": "2026-12-01"
+    },
+    "company_entity": {
+      "value": "PipRebate Ltd",
+      "source": "https://highfxrebates.com/help-center/",
+      "checked": "2026-12-01"
+    },
+    "supported_brokers": {
+      "value": [
+        "RoboForex",
+        "HFM",
+        "XM",
+        "GO Markets",
+        "TIOMarkets",
+        "IQ Option",
+        "Vantage Markets",
+        "Pepperstone",
+        "InstaForex",
+        "Tickmill",
+        "LiteFinance",
+        "MarketsVox",
+        "FBS",
+        "ActivTrades",
+        "Axi",
+        "FxPro",
+        "PU Prime",
+        "FXView",
+        "TMGM",
+        "TopFX",
+        "xChief",
+        "Orbex",
+        "FXOpen"
+      ],
+      "source": "https://highfxrebates.com/forex-rebates-list/",
+      "checked": "2026-12-01"
+    },
+    "supported_exchanges": {
+      "value": [
+        "LBank",
+        "Binance",
+        "Bybit",
+        "PrimeXBT",
+        "Bitunix",
+        "MEXC",
+        "WEEX",
+        "Toobit",
+        "BYDFi",
+        "Gate",
+        "BloFin",
+        "BingX"
+      ],
+      "source": "https://highfxrebates.com/crypto-exchange-rebates-list/",
+      "checked": "2026-12-01"
+    },
+    "rebate_share_pct": {
+      "value": [
+        {
+          "scope": "forex",
+          "max_pct": 90,
+          "basis": "paid broker commission"
+        }
+      ],
+      "source": "https://highfxrebates.com/",
+      "checked": "2026-12-01"
+    },
+    "payout_frequency": {
+      "value": "Depends on the broker/exchange: \"direct\" option pays to the trading account; \"HFR\" option credits the HFR account daily, weekly or monthly. Withdrawal requests processed within 1-2 working days",
+      "source": "https://highfxrebates.com/help-center/",
+      "checked": "2026-12-01"
+    },
+    "payout_methods": {
+      "value": [
+        {
+          "method": "direct to trading account (direct option)",
+          "source": "https://highfxrebates.com/help-center/"
+        },
+        {
+          "method": "USDT",
+          "source": "https://highfxrebates.com/help-center/"
+        },
+        {
+          "method": "Bitcoin",
+          "source": "https://highfxrebates.com/help-center/"
+        },
+        {
+          "method": "USDT and Bitcoin payments appear in the public latest-withdrawals list",
+          "source": "https://highfxrebates.com/"
+        }
+      ],
+      "source": "https://highfxrebates.com/help-center/",
+      "checked": "2026-12-01"
+    },
+    "withdrawal_terms": {
+      "value": "A minimum withdrawal may apply per payment method (shown in the account withdrawal section); fees per method listed in a table on the help center",
+      "source": "https://highfxrebates.com/help-center/",
+      "checked": "2026-12-01"
+    },
+    "fees_to_user": {
+      "value": "No fees to participate",
+      "source": "https://highfxrebates.com/help-center/",
+      "checked": "2026-12-01"
+    },
+    "transparency": {
+      "value": {
+        "public_rate_tables": true
+      },
+      "source": "https://highfxrebates.com/forex-rebates-list/",
+      "checked": "2026-12-01"
+    },
+    "support_channels": {
+      "value": [
+        "Telegram",
+        "Email support@highfxrebates.com"
+      ],
+      "source": "https://highfxrebates.com/help-center/",
+      "checked": "2026-12-01"
+    }
+  },
+  "unknown": [
+    "address",
+    "governing_law",
+    "xauusd_rebate",
+    "eurusd_rebate",
+    "min_withdrawal_usd",
+    "languages",
+    "referral_program",
+    "vip_program",
+    "tracking_dashboard",
+    "terms_published"
+  ],
+  "sources": [
+    "https://highfxrebates.com/",
+    "https://highfxrebates.com/help-center/",
+    "https://highfxrebates.com/forex-rebates-list/",
+    "https://highfxrebates.com/crypto-exchange-rebates-list/"
+  ]
+}

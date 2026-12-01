@@ -1,0 +1,516 @@
+{
+  "capture_path": "C:\\Users\\AnhDuong\\Downloads\\BackCom\\docs\\research\\rea\\blog\\ev\\article-expectancy-scripts.nr.json",
+  "capture_sha256": "fd25ca7a4431580f39ed74ce1c27e2ae4d095cbf2013b8530ca4e9e0ff67f9ab",
+  "capture_kind": "page-inspection",
+  "source_evidence_id": null,
+  "capture_completeness": {
+    "status": "policy_filtered",
+    "conditions": [
+      "attach_limited",
+      "policy_filtered"
+    ],
+    "policy_filtered_sections": [
+      "accessibility",
+      "console_text",
+      "json_body_shapes",
+      "metadata",
+      "storage_keys",
+      "websocket_shapes"
+    ],
+    "attach_limited_sections": [
+      "console_events",
+      "metadata",
+      "network_requests",
+      "websocket_connections",
+      "websocket_frames",
+      "workers"
+    ],
+    "truncated_sections": [],
+    "unavailable_sections": [],
+    "excluded": [
+      {
+        "section": "accessibility",
+        "reason": "not_approved",
+        "count": 1929
+      },
+      {
+        "section": "console_text",
+        "reason": "not_approved",
+        "count": null
+      },
+      {
+        "section": "json_body_shapes",
+        "reason": "not_approved",
+        "count": null
+      },
+      {
+        "section": "metadata",
+        "reason": "disallowed_origin",
+        "count": 46
+      },
+      {
+        "section": "metadata",
+        "reason": "unsupported_url",
+        "count": 1
+      },
+      {
+        "section": "storage_keys",
+        "reason": "not_approved",
+        "count": null
+      },
+      {
+        "section": "websocket_shapes",
+        "reason": "not_approved",
+        "count": null
+      }
+    ],
+    "dropped_events": {
+      "scripts": 0,
+      "network_requests": 0,
+      "console_events": 0,
+      "websocket_connections": 0,
+      "websocket_frames": 0,
+      "webmcp_tools": 0,
+      "timeline_events": 0,
+      "total": 0
+    }
+  },
+  "output_directory": "C:\\Users\\AnhDuong\\Downloads\\BackCom\\docs\\research\\rea\\blog\\ev\\article-scripts",
+  "analysis_input": {
+    "input_path": "C:\\Users\\AnhDuong\\Downloads\\BackCom\\docs\\research\\rea\\blog\\ev\\article-scripts\\files",
+    "format": "directory"
+  },
+  "scripts": [
+    {
+      "source": {
+        "kind": "page-script",
+        "script_key": "scr_07e984c37f948f61745948c826625240b19d2adc97be45ce46beec5ec97b3a38",
+        "frame_id": "FC5C8F8765F415617EDB0E703863A536",
+        "is_module": false,
+        "language": "JavaScript",
+        "source_map_url": null
+      },
+      "url": "https://backcom.io/vi/expectancy-la-gi-trong-trading-cong-thuc",
+      "content": {
+        "state": "exported",
+        "relative_path": "isolated/source-1-088ec2cb25d4324707d9277ebe0c88f525819bc6d24376ada4810c7a4b85a00e.js",
+        "layout": "isolated",
+        "layout_reason": "URL path is not an ordinary portable JavaScript module path.",
+        "sha256": "fe7ea76a4d8447908831670da8e6f66a85cda1b3aeec9858d6272890585b0d45",
+        "bytes": 6100,
+        "media_type": "text/javascript",
+        "redacted": null,
+        "representation": "debugger-source-utf8"
+      }
+    },
+    {
+      "source": {
+        "kind": "page-script",
+        "script_key": "scr_0ce22ff7a8b73df3ae58e66003a13f81cc87e95cc7d5927fd97c78373d915ea2",
+        "frame_id": "FC5C8F8765F415617EDB0E703863A536",
+        "is_module": false,
+        "language": "JavaScript",
+        "source_map_url": null
+      },
+      "url": "https://backcom.io/_next/static/chunks/1lyj9-zvj8xkp.js",
+      "content": {
+        "state": "exported",
+        "relative_path": "origins/49aa8f6c665b5222e5085a816c60dec574af0b0fe2a1e4d89b3f312175113166/_next/static/chunks/1lyj9-zvj8xkp.js",
+        "layout": "url-path",
+        "layout_reason": null,
+        "sha256": "33a96d769f67abff12825490e5933dd1bb73282517abcf32b0f082d026dbae8d",
+        "bytes": 38408,
+        "media_type": "text/javascript",
+        "redacted": null,
+        "representation": "debugger-source-utf8"
+      }
+    },
+    {
+      "source": {
+        "kind": "page-script",
+        "script_key": "scr_274a37c0c838f8f1ea2d9d843ac91529a081c96b153dd4878dec9cf067616a5e",
+        "frame_id": "FC5C8F8765F415617EDB0E703863A536",
+        "is_module": false,
+        "language": "JavaScript",
+        "source_map_url": null
+      },
+      "url": "https://backcom.io/_next/static/chunks/3uav081ov7jhd.js",
+      "content": {
+        "state": "exported",
+        "relative_path": "origins/49aa8f6c665b5222e5085a816c60dec574af0b0fe2a1e4d89b3f312175113166/_next/static/chunks/3uav081ov7jhd.js",
+        "layout": "url-path",
+        "layout_reason": null,
+        "sha256": "60c7a7e475d1a54f1783cdc3572520d964bc7babe12f877915de1dc66691c095",
+        "bytes": 106379,
+        "media_type": "text/javascript",
+        "redacted": null,
+        "representation": "debugger-source-utf8"
+      }
+    },
+    {
+      "source": {
+        "kind": "page-script",
+        "script_key": "scr_53f338f20aadba5f2685852d8039ccfd7f8ea509bfa896f5ec964e17444cdcf4",
+        "frame_id": "FC5C8F8765F415617EDB0E703863A536",
+        "is_module": false,
+        "language": "JavaScript",
+        "source_map_url": null
+      },
+      "url": "https://backcom.io/vi/expectancy-la-gi-trong-trading-cong-thuc",
+      "content": {
+        "state": "exported",
+        "relative_path": "isolated/source-4-ad090d8082f94724de83c3ec42c7897ec4dcecfdcff904e9e977c3e380b2ef00.js",
+        "layout": "isolated",
+        "layout_reason": "URL path is not an ordinary portable JavaScript module path.",
+        "sha256": "9937c96f01523c6bac81e63e71dc03510bec26022b887c22ccfb158be1413d11",
+        "bytes": 777,
+        "media_type": "text/javascript",
+        "redacted": null,
+        "representation": "debugger-source-utf8"
+      }
+    },
+    {
+      "source": {
+        "kind": "page-script",
+        "script_key": "scr_548be144fbea8c231be42edda225c7fb86ea0a8b750ad257f5dc54fdfd6a0170",
+        "frame_id": "FC5C8F8765F415617EDB0E703863A536",
+        "is_module": false,
+        "language": "JavaScript",
+        "source_map_url": null
+      },
+      "url": "https://backcom.io/vi/expectancy-la-gi-trong-trading-cong-thuc",
+      "content": {
+        "state": "exported",
+        "relative_path": "isolated/source-5-d9bb278409dcdcfd530480a728b27d69c0abe257912e48340de0c964a4499eef.js",
+        "layout": "isolated",
+        "layout_reason": "URL path is not an ordinary portable JavaScript module path.",
+        "sha256": "dc8fed265bbe9edb80931465d2d76f621756b556bbda3e024109b088914eca70",
+        "bytes": 812,
+        "media_type": "text/javascript",
+        "redacted": null,
+        "representation": "debugger-source-utf8"
+      }
+    },
+    {
+      "source": {
+        "kind": "page-script",
+        "script_key": "scr_5a065f7ea2d8080e63cee19a6727f75eae7edca6217fb4d465e7cef95b22a39d",
+        "frame_id": "FC5C8F8765F415617EDB0E703863A536",
+        "is_module": false,
+        "language": "JavaScript",
+        "source_map_url": null
+      },
+      "url": "https://backcom.io/_next/static/chunks/2e4iq69amhffm.js",
+      "content": {
+        "state": "exported",
+        "relative_path": "origins/49aa8f6c665b5222e5085a816c60dec574af0b0fe2a1e4d89b3f312175113166/_next/static/chunks/2e4iq69amhffm.js",
+        "layout": "url-path",
+        "layout_reason": null,
+        "sha256": "8fe794c9477124b08d760baf075fdb7cc6828684f2987297fc1ca6af60e0add6",
+        "bytes": 51064,
+        "media_type": "text/javascript",
+        "redacted": null,
+        "representation": "debugger-source-utf8"
+      }
+    },
+    {
+      "source": {
+        "kind": "page-script",
+        "script_key": "scr_5a2c08daa6aacc0a9f2c9ec75a333ab010ad913f7a48b68d9353cae4b6d8e23f",
+        "frame_id": "FC5C8F8765F415617EDB0E703863A536",
+        "is_module": false,
+        "language": "JavaScript",
+        "source_map_url": null
+      },
+      "url": "https://backcom.io/_next/static/chunks/turbopack-3whsdrr2fvuze.js",
+      "content": {
+        "state": "exported",
+        "relative_path": "origins/49aa8f6c665b5222e5085a816c60dec574af0b0fe2a1e4d89b3f312175113166/_next/static/chunks/turbopack-3whsdrr2fvuze.js",
+        "layout": "url-path",
+        "layout_reason": null,
+        "sha256": "e9f5d501732014abe87bd9f176ff59293c5095109a029d36c1e485ab4fb1a20e",
+        "bytes": 9721,
+        "media_type": "text/javascript",
+        "redacted": null,
+        "representation": "debugger-source-utf8"
+      }
+    },
+    {
+      "source": {
+        "kind": "page-script",
+        "script_key": "scr_60a05b227350ec8f3e3b6077864ccaae25a9e3730680489ee775885798f42349",
+        "frame_id": "FC5C8F8765F415617EDB0E703863A536",
+        "is_module": false,
+        "language": "JavaScript",
+        "source_map_url": null
+      },
+      "url": "https://backcom.io/_next/static/chunks/3oydny16h041t.js",
+      "content": {
+        "state": "exported",
+        "relative_path": "origins/49aa8f6c665b5222e5085a816c60dec574af0b0fe2a1e4d89b3f312175113166/_next/static/chunks/3oydny16h041t.js",
+        "layout": "url-path",
+        "layout_reason": null,
+        "sha256": "b50e98888a7d86cfd10d2d5066c8b097ee71154e8439481f882f5d6352f29449",
+        "bytes": 14374,
+        "media_type": "text/javascript",
+        "redacted": null,
+        "representation": "debugger-source-utf8"
+      }
+    },
+    {
+      "source": {
+        "kind": "page-script",
+        "script_key": "scr_663dac320bd6f8afaccd146f30cc976c1210cfb87e998971b47155723304dd73",
+        "frame_id": "FC5C8F8765F415617EDB0E703863A536",
+        "is_module": false,
+        "language": "JavaScript",
+        "source_map_url": null
+      },
+      "url": "https://backcom.io/_next/static/chunks/06wssonxhfb4y.js",
+      "content": {
+        "state": "exported",
+        "relative_path": "origins/49aa8f6c665b5222e5085a816c60dec574af0b0fe2a1e4d89b3f312175113166/_next/static/chunks/06wssonxhfb4y.js",
+        "layout": "url-path",
+        "layout_reason": null,
+        "sha256": "2facde91b4e9199bb39cd95adb106551677a7dfb9f1657e9991001e77242e19b",
+        "bytes": 229156,
+        "media_type": "text/javascript",
+        "redacted": null,
+        "representation": "debugger-source-utf8"
+      }
+    },
+    {
+      "source": {
+        "kind": "page-script",
+        "script_key": "scr_7442e02a42ca339f52ce019147e4f400970b7a60f3c37d1ee40bc3053b93f7f3",
+        "frame_id": "FC5C8F8765F415617EDB0E703863A536",
+        "is_module": false,
+        "language": "JavaScript",
+        "source_map_url": null
+      },
+      "url": "https://backcom.io/_next/static/chunks/310vm2bl3xxpt.js",
+      "content": {
+        "state": "exported",
+        "relative_path": "origins/49aa8f6c665b5222e5085a816c60dec574af0b0fe2a1e4d89b3f312175113166/_next/static/chunks/310vm2bl3xxpt.js",
+        "layout": "url-path",
+        "layout_reason": null,
+        "sha256": "8a943b00599e56b53569f36f4341e3465ae7705c1391562cd6c7e1f290c0c387",
+        "bytes": 5364,
+        "media_type": "text/javascript",
+        "redacted": null,
+        "representation": "debugger-source-utf8"
+      }
+    },
+    {
+      "source": {
+        "kind": "page-script",
+        "script_key": "scr_9500ffc77b1427718d1d164bbd27170a6c0a611e2cf812cc6e544d7355416666",
+        "frame_id": "FC5C8F8765F415617EDB0E703863A536",
+        "is_module": false,
+        "language": "JavaScript",
+        "source_map_url": null
+      },
+      "url": "https://backcom.io/vi/expectancy-la-gi-trong-trading-cong-thuc",
+      "content": {
+        "state": "exported",
+        "relative_path": "isolated/source-11-0f5d20ed90bd9fbabe413c279bcb98b7a0024fea0ff90c502ce9ccee37825bd6.js",
+        "layout": "isolated",
+        "layout_reason": "URL path is not an ordinary portable JavaScript module path.",
+        "sha256": "330f69cc6c044f2709850bde98e732e3f7fcf6858955fbb2b807a498d7708f96",
+        "bytes": 943,
+        "media_type": "text/javascript",
+        "redacted": null,
+        "representation": "debugger-source-utf8"
+      }
+    },
+    {
+      "source": {
+        "kind": "page-script",
+        "script_key": "scr_958e8a67727926cea5e2dd72dd6245567f5304e6936ddb853c590975318ea546",
+        "frame_id": "FC5C8F8765F415617EDB0E703863A536",
+        "is_module": false,
+        "language": "JavaScript",
+        "source_map_url": null
+      },
+      "url": "https://backcom.io/_next/static/chunks/0mq4pou7nkrw4.js",
+      "content": {
+        "state": "exported",
+        "relative_path": "origins/49aa8f6c665b5222e5085a816c60dec574af0b0fe2a1e4d89b3f312175113166/_next/static/chunks/0mq4pou7nkrw4.js",
+        "layout": "url-path",
+        "layout_reason": null,
+        "sha256": "55c777e40ccccd3893b47c142da9d35e414f4fe068a40b75d387e5ece2dac2f5",
+        "bytes": 44217,
+        "media_type": "text/javascript",
+        "redacted": null,
+        "representation": "debugger-source-utf8"
+      }
+    },
+    {
+      "source": {
+        "kind": "page-script",
+        "script_key": "scr_9bcce35f9ebfb6e94a44d7631c5bc96bdf37a88735597e35d84847975012c7e2",
+        "frame_id": "FC5C8F8765F415617EDB0E703863A536",
+        "is_module": false,
+        "language": "JavaScript",
+        "source_map_url": null
+      },
+      "url": "https://backcom.io/_next/static/chunks/3rmsgflx555q8.js",
+      "content": {
+        "state": "exported",
+        "relative_path": "origins/49aa8f6c665b5222e5085a816c60dec574af0b0fe2a1e4d89b3f312175113166/_next/static/chunks/3rmsgflx555q8.js",
+        "layout": "url-path",
+        "layout_reason": null,
+        "sha256": "f5b023419e529c853b3308f153816c1ddb0cb8af7d6954fba854204ef0b148fc",
+        "bytes": 165736,
+        "media_type": "text/javascript",
+        "redacted": null,
+        "representation": "debugger-source-utf8"
+      }
+    },
+    {
+      "source": {
+        "kind": "page-script",
+        "script_key": "scr_bb742b97e1e00fdd77b04865a227661176e70663096bd3be1f0f7f7292d24d07",
+        "frame_id": "FC5C8F8765F415617EDB0E703863A536",
+        "is_module": false,
+        "language": "JavaScript",
+        "source_map_url": null
+      },
+      "url": "https://backcom.io/vi/expectancy-la-gi-trong-trading-cong-thuc",
+      "content": {
+        "state": "exported",
+        "relative_path": "isolated/source-14-dea8861594a455ae935cb83a81ae1611a63b29793da799af7d2da5f5c422f645.js",
+        "layout": "isolated",
+        "layout_reason": "URL path is not an ordinary portable JavaScript module path.",
+        "sha256": "f5379c651fa61287a36d26f5ddbef9efa445cf70e344029a598ef804fa4f5a8a",
+        "bytes": 1127,
+        "media_type": "text/javascript",
+        "redacted": null,
+        "representation": "debugger-source-utf8"
+      }
+    },
+    {
+      "source": {
+        "kind": "page-script",
+        "script_key": "scr_c559ae3c6816352ae8637524acf1b002e4cfe77c0eaf085c911f3c8f9f01a55a",
+        "frame_id": "FC5C8F8765F415617EDB0E703863A536",
+        "is_module": false,
+        "language": "JavaScript",
+        "source_map_url": null
+      },
+      "url": "https://backcom.io/_next/static/chunks/34ns1_wdcmu68.js",
+      "content": {
+        "state": "exported",
+        "relative_path": "origins/49aa8f6c665b5222e5085a816c60dec574af0b0fe2a1e4d89b3f312175113166/_next/static/chunks/34ns1_wdcmu68.js",
+        "layout": "url-path",
+        "layout_reason": null,
+        "sha256": "182ea6311f50bc98e97dac5f6b793bd1bb532600092bd2c38718d3c11c864656",
+        "bytes": 22821,
+        "media_type": "text/javascript",
+        "redacted": null,
+        "representation": "debugger-source-utf8"
+      }
+    },
+    {
+      "source": {
+        "kind": "page-script",
+        "script_key": "scr_ec33ba122e0b09244d24e2dbbcad566d8a7da7dc59c5db0b34e186c5cc199b98",
+        "frame_id": "FC5C8F8765F415617EDB0E703863A536",
+        "is_module": false,
+        "language": "JavaScript",
+        "source_map_url": null
+      },
+      "url": "https://backcom.io/_next/static/chunks/1lx-8m-cmp77l.js",
+      "content": {
+        "state": "exported",
+        "relative_path": "origins/49aa8f6c665b5222e5085a816c60dec574af0b0fe2a1e4d89b3f312175113166/_next/static/chunks/1lx-8m-cmp77l.js",
+        "layout": "url-path",
+        "layout_reason": null,
+        "sha256": "05334338ee5ac2c32595b5bba13a20338791e8b6f3ceab676ac1f7cd83f49f21",
+        "bytes": 45363,
+        "media_type": "text/javascript",
+        "redacted": null,
+        "representation": "debugger-source-utf8"
+      }
+    },
+    {
+      "source": {
+        "kind": "page-script",
+        "script_key": "scr_fb08ce700ee5b42fdbabc543f1daa3b2319ae1ee4ea5a5876adf0014e3961edd",
+        "frame_id": "FC5C8F8765F415617EDB0E703863A536",
+        "is_module": false,
+        "language": "JavaScript",
+        "source_map_url": null
+      },
+      "url": "https://backcom.io/vi/expectancy-la-gi-trong-trading-cong-thuc",
+      "content": {
+        "state": "exported",
+        "relative_path": "isolated/source-17-015cac73730980f25832f4671a6414a5ed375dfcc1877a96f7d27a92fd4d9a69.js",
+        "layout": "isolated",
+        "layout_reason": "URL path is not an ordinary portable JavaScript module path.",
+        "sha256": "a7687397852cad6fc3c3c52d5aae9379f2defb899ff68a3590d12f047c6f0ff4",
+        "bytes": 1232,
+        "media_type": "text/javascript",
+        "redacted": null,
+        "representation": "debugger-source-utf8"
+      }
+    },
+    {
+      "source": {
+        "kind": "page-script",
+        "script_key": "scr_fb6c61c3b9ff3f4d605be30f6400b7f2d0e1070695eb6f4d062ab5e392547f7b",
+        "frame_id": "FC5C8F8765F415617EDB0E703863A536",
+        "is_module": false,
+        "language": "JavaScript",
+        "source_map_url": null
+      },
+      "url": "https://backcom.io/_next/static/chunks/2mcpr3o7h01t_.js",
+      "content": {
+        "state": "exported",
+        "relative_path": "origins/49aa8f6c665b5222e5085a816c60dec574af0b0fe2a1e4d89b3f312175113166/_next/static/chunks/2mcpr3o7h01t_.js",
+        "layout": "url-path",
+        "layout_reason": null,
+        "sha256": "720c423058c4e166301be71a94ece258ec3e553e9103012739f686fa597b65f6",
+        "bytes": 28902,
+        "media_type": "text/javascript",
+        "redacted": null,
+        "representation": "debugger-source-utf8"
+      }
+    },
+    {
+      "source": {
+        "kind": "page-script",
+        "script_key": "scr_fbc87c216d8fbfef963df2c4a85300e94b90240129b7a68cf92ad6a1564e7b86",
+        "frame_id": "FC5C8F8765F415617EDB0E703863A536",
+        "is_module": false,
+        "language": "JavaScript",
+        "source_map_url": null
+      },
+      "url": "https://backcom.io/_next/static/chunks/3zpv-smfm7y5p.js",
+      "content": {
+        "state": "exported",
+        "relative_path": "origins/49aa8f6c665b5222e5085a816c60dec574af0b0fe2a1e4d89b3f312175113166/_next/static/chunks/3zpv-smfm7y5p.js",
+        "layout": "url-path",
+        "layout_reason": null,
+        "sha256": "922194dbc8a6db43c2a08c92bdca169abcee07bedde41efc390900f8a2541136",
+        "bytes": 39832,
+        "media_type": "text/javascript",
+        "redacted": null,
+        "representation": "debugger-source-utf8"
+      }
+    }
+  ],
+  "limitations": [
+    "Observation starts when REA attaches; prior network and console activity is unavailable.",
+    "Worker targets are a final inventory snapshot, not worker-session observation. Their attached flag describes any debugging client; this page-session collector does not observe worker network, console, or script events, and short-lived workers may be absent from the snapshot.",
+    "Raw network headers, bodies, cookies, storage values, console objects, and WebSocket payloads are never retained; explicitly requested primitive console text is retained verbatim, while payload captures retain value-free shapes.",
+    "Source maps are reported only as declarative URLs and are not fetched.",
+    "URL-less scripts and console events without an allowed source URL are excluded because their origin cannot be proven.",
+    "CDP discovery could not establish the target's debugger attachment state.",
+    "Only script bytes retained in this capture are exported. Sources are not refetched or executed, and a response or Debugger source does not prove execution.",
+    "Ordinary unambiguous URL paths preserve relative module layouts by origin, including case-distinct spellings. Query variants, exact path collisions, file/directory prefixes, inline sources, and unrepresentable paths are isolated. A case-distinct pair is isolated only when the destination filesystem cannot store both spellings; the record names that pair. Browser module relationships of isolated paths remain unknown.",
+    "Local JavaScript analysis does not implement browser import maps, root-relative URL resolution, remote URL loading, or browser runtime behavior. It may strip import queries and fragments; isolated variants are not canonical targets.",
+    "Source-map declarations are retained as metadata. No source maps or missing dependencies are fetched or reconstructed.",
+    "Scenario response bytes preserve the output of Playwright's Response.body() API; any source-body provenance caveat from the capture is retained in this manifest. Debugger sources are the exposed text encoded as UTF-8. Redacted bytes are exported exactly as retained, and may no longer parse as JavaScript."
+  ]
+}

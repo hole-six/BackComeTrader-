@@ -1,0 +1,364 @@
+[
+ {
+  "component": "OutletBoundary",
+  "props": {}
+ },
+ {
+  "component": "ViewportBoundary",
+  "props": {}
+ },
+ {
+  "component": "MetadataBoundary",
+  "props": {}
+ },
+ {
+  "component": "SpotlightRoot",
+  "props": {}
+ },
+ {
+  "component": "ThemeToggle",
+  "props": {
+   "label": "Switch light/dark theme"
+  }
+ },
+ {
+  "component": "MenuBehaviour",
+  "props": {}
+ },
+ {
+  "component": "CountUp",
+  "props": {
+   "value": "$$12.8"
+  }
+ },
+ {
+  "component": "BrokerPageClient",
+  "props": {
+   "locale": "en"
+  }
+ },
+ {
+  "component": "RevealRoot",
+  "props": {}
+ },
+ {
+  "component": "CountUp",
+  "props": {
+   "value": "+$128"
+  }
+ },
+ {
+  "component": "TrackClicks",
+  "props": {}
+ },
+ {
+  "component": "SupportToggle",
+  "props": {
+   "label": "Contact support",
+   "closeLabel": "Close"
+  }
+ },
+ {
+  "component": "BackToTop",
+  "props": {
+   "label": "Back to top"
+  }
+ },
+ {
+  "component": "ThemeToggle",
+  "props": {
+   "label": "Switch light/dark theme",
+   "className": "absolute top-3 right-3 border border-edge sm:hidden"
+  }
+ },
+ {
+  "component": "IconMark",
+  "props": {}
+ },
+ {
+  "component": "RebateCalc",
+  "props": {
+   "kind": "forex",
+   "tiers": [
+    {
+     "key": "exp",
+     "label": "EXP link",
+     "hue": "#9aa3ad",
+     "icon": [
+      "$",
+      "svg",
+      null,
+      {
+       "viewBox": "0 0 24 24",
+       "width": 20,
+       "height": 20,
+       "fill": "none",
+       "stroke": "currentColor",
+       "strokeWidth": 1.8,
+       "strokeLinecap": "round",
+       "strokeLinejoin": "round",
+       "aria-hidden": true,
+       "children": [
+        [
+         "$",
+         "rect",
+         null,
+         {
+          "x": "3.5",
+          "y": "5.5",
+          "width": "17",
+          "height": "13",
+          "rx": "2.5"
+         }
+        ],
+        [
+         "$",
+         "path",
+         null,
+         {
+          "d": "M3.5 10h17M7 15h4"
+         }
+        ]
+       ]
+      }
+     ],
+     "art": "$undefined"
+    },
+    {
+     "key": "mvp",
+     "label": "MVP link",
+     "hue": "#9aa3ad",
+     "icon": [
+      "$",
+      "svg",
+      null,
+      {
+       "viewBox": "0 0 24 24",
+       "width": 20,
+       "height": 20,
+       "fill": "none",
+       "stroke": "currentColor",
+       "strokeWidth": 1.8,
+       "strokeLinecap": "round",
+       "strokeLinejoin": "round",
+       "aria-hidden": true,
+       "children": [
+        [
+         "$",
+         "rect",
+         null,
+         {
+          "x": "3.5",
+          "y": "5.5",
+          "width": "17",
+          "height": "13",
+          "rx": "2.5"
+         }
+        ],
+        [
+         "$",
+         "path",
+         null,
+         {
+          "d": "M3.5 10h17M7 15h4"
+         }
+        ]
+       ]
+      }
+     ],
+     "art": "$undefined"
+    },
+    {
+     "key": "stp",
+     "label": "STP link",
+     "hue": "#9aa3ad",
+     "icon": [
+      "$",
+      "svg",
+      null,
+      {
+       "viewBox": "0 0 24 24",
+       "width": 20,
+       "height": 20,
+       "fill": "none",
+       "stroke": "currentColor",
+       "strokeWidth": 1.8,
+       "strokeLinecap": "round",
+       "strokeLinejoin": "round",
+       "aria-hidden": true,
+       "children": [
+        [
+         "$",
+         "rect",
+         null,
+         {
+          "x": "3.5",
+          "y": "5.5",
+          "width": "17",
+          "height": "13",
+          "rx": "2.5"
+         }
+        ],
+        [
+         "$",
+         "path",
+         null,
+         {
+          "d": "M3.5 10h17M7 15h4"
+         }
+        ]
+       ]
+      }
+     ],
+     "art": "$undefined"
+    }
+   ],
+   "rows": [
+    {
+     "symbol": "XAUUSD",
+     "label": "Gold (XAU/USD)",
+     "cells": {
+      "stp": 8.8,
+      "mvp": 10.8,
+      "exp": 12.8
+     }
+    },
+    {
+     "symbol": "XAGUSD",
+     "label": "Silver (XAG/USD)",
+     "cells": {
+      "stp": 44,
+      "mvp": 54,
+      "exp": 64
+     }
+    },
+    {
+     "symbol": "EURUSD",
+     "label": "EUR/USD",
+     "cells": {
+      "stp": 2.3,
+      "mvp": 7.2,
+      "exp": 9.3
+     }
+    },
+    {
+     "symbol": "GBPUSD",
+     "label": "GBP/USD",
+     "cells": {
+      "stp": 6,
+      "mvp": 8,
+      "exp": 10
+     }
+    },
+    {
+     "symbol": "USDJPY",
+     "label": "USD/JPY",
+     "cells": {
+      "stp": 10.5,
+      "mvp": 8.5,
+      "exp": 10.3
+     }
+    },
+    {
+     "symbol": "EURGBP",
+     "label": "EUR/GBP",
+     "cells": {
+      "stp": 5.6,
+      "mvp": 8.3,
+      "exp": 10.6
+     }
+    },
+    {
+     "symbol": "BTCUSD",
+     "label": "Bitcoin (BTC/USD)",
+     "cells": {
+      "stp": 6.4,
+      "mvp": 6.4,
+      "exp": 6.4
+     }
+    },
+    {
+     "symbol": "ETHUSD",
+     "label": "Ethereum (ETH/USD)",
+     "cells": {
+      "stp": 12,
+      "mvp": 12,
+      "exp": 12
+     }
+    },
+    {
+     "symbol": "ADAUSD",
+     "label": "Cardano (ADA/USD)",
+     "cells": {
+      "stp": 25.6,
+      "mvp": 25.6,
+      "exp": 25.6
+     }
+    },
+    {
+     "symbol": "DOGEUSD",
+     "label": "Dogecoin (DOGE/USD)",
+     "cells": {
+      "stp": 6,
+      "mvp": 6,
+      "exp": 6
+     }
+    },
+    {
+     "symbol": "OIL",
+     "label": "Oil",
+     "cells": {
+      "stp": 8.8,
+      "mvp": 10.8,
+      "exp": 12.8
+     }
+    }
+   ],
+   "tier": "exp",
+   "symbol": "XAUUSD",
+   "s": {
+    "tier": "Account type",
+    "symbol": "Symbol",
+    "lots": "Lots per month",
+    "quick": "Quick pick",
+    "result": "You get back",
+    "month": "/ month",
+    "year": "a year",
+    "perLot": "/lot",
+    "cmp": "By account type",
+    "none": "This symbol isn’t offered on the selected account type — pick another one.",
+    "note": "Estimate based on the table above; actual rebates follow your closed volume.",
+    "risk": "A rebate lowers the cost of each trade; it does not turn a losing strategy into a winning one."
+   },
+   "cta": {
+    "href": "https://go.backcom.io/vtmarkets?utm_source=web-en&utm_medium=broker_popup&utm_campaign=broker-vtmarkets",
+    "label": "Get Rebate Now",
+    "target": "_blank",
+    "rel": "nofollow noopener sponsored"
+   }
+  }
+ },
+ {
+  "component": "BlogRating",
+  "props": {
+   "id": "/vi/broker/vtmarkets",
+   "score": 0,
+   "count": 0,
+   "locale": "en",
+   "size": 22,
+   "initial": {
+    "count": 0,
+    "sum": 0
+   },
+   "ariaLabel": "Rate VTMarkets",
+   "stack": true,
+   "tx": "$undefined"
+  }
+ },
+ {
+  "component": "CountUp",
+  "props": {
+   "value": "+$128"
+  }
+ }
+]

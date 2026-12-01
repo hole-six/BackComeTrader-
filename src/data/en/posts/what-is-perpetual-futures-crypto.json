@@ -1,0 +1,175 @@
+{
+ "slug": "what-is-perpetual-futures-crypto",
+ "lang": "en",
+ "url": "/en/what-is-perpetual-futures-crypto",
+ "title": "What Is Perpetual Futures Trading In Crypto And How Does It Work",
+ "seoTitle": "What Is Perpetual Futures? Funding, Risks, Vs Futures",
+ "description": "What is perpetual futures trading? Learn how a perpetual contract works, how funding is paid, perpetual vs futures differences and the main risks.",
+ "excerpt": "A plain-English guide to crypto perpetual futures: no expiry, margin, funding payments, how they differ from dated futures…",
+ "category": "knowledge",
+ "categoryName": "Trading Basics",
+ "categories": [
+  "knowledge",
+  "crypto"
+ ],
+ "tags": [
+  "Crypto"
+ ],
+ "author": "jack",
+ "reviewer": "",
+ "published": "2026-11-03",
+ "updated": "2026-11-03",
+ "publishedAt": "2026-11-03T00:00:00+00:00",
+ "updatedAt": "2026-11-03T13:15:37+00:00",
+ "readingMinutes": 10,
+ "cover": "/assets/img/posts/media/2026/11/what-is-perpetual-futures-thumbnail.webp",
+ "coverAlt": "What is perpetual futures trading in crypto? Glowing lime-green glass infinity loop on a black pedestal, cover for a guide to perpetual futures explained",
+ "coverCard": "/assets/img/posts/media/2026/11/what-is-perpetual-futures-thumbnail-card.webp",
+ "summaryLabel": "Summary",
+ "summary": "A perpetual future is a derivative that tracks a coin's price like a futures contract but has no expiry, so a position stays open as long as margin allows. Funding payments between longs and shorts keep it near spot, while leverage magnifies gains and losses and equity below maintenance margin triggers liquidation.",
+ "toc": [
+  {
+   "id": "what_is_perpetual_futures_trading_in_crypto",
+   "text": "What Is Perpetual Futures Trading In Crypto?",
+   "level": 2
+  },
+  {
+   "id": "perpetual_contract_basics_long_short_and_margin",
+   "text": "Perpetual Contract Basics: Long, Short And Margin",
+   "level": 3
+  },
+  {
+   "id": "how_a_perpetual_contract_stays_close_to_the_spot_price",
+   "text": "How A Perpetual Contract Stays Close To The Spot Price",
+   "level": 2
+  },
+  {
+   "id": "perpetual_futures_funding_who_pays_whom",
+   "text": "Perpetual Futures Funding: Who Pays Whom",
+   "level": 2
+  },
+  {
+   "id": "a_worked_funding_example",
+   "text": "A Worked Funding Example",
+   "level": 3
+  },
+  {
+   "id": "perpetual_vs_futures_key_differences",
+   "text": "Perpetual Vs Futures: Key Differences",
+   "level": 2
+  },
+  {
+   "id": "which_one_fits_your_style",
+   "text": "Which One Fits Your Style?",
+   "level": 3
+  },
+  {
+   "id": "perpetual_swap_is_it_the_same_thing",
+   "text": "Perpetual Swap: Is It The Same Thing?",
+   "level": 2
+  },
+  {
+   "id": "risks_of_perpetual_futures",
+   "text": "Risks Of Perpetual Futures",
+   "level": 2
+  },
+  {
+   "id": "a_liquidation_example",
+   "text": "A Liquidation Example",
+   "level": 3
+  },
+  {
+   "id": "a_simple_checklist_before_your_first_perp_trade",
+   "text": "A Simple Checklist Before Your First Perp Trade",
+   "level": 2
+  },
+  {
+   "id": "frequently_asked_questions_faq_about_perpetual_futures",
+   "text": "Frequently Asked Questions (FAQ) About Perpetual Futures",
+   "level": 2
+  },
+  {
+   "id": "what_is_perpetual_futures_in_simple_words",
+   "text": "What Is Perpetual Futures In Simple Words?",
+   "level": 3
+  },
+  {
+   "id": "is_a_perpetual_contract_the_same_as_a_perpetual_swap",
+   "text": "Is A Perpetual Contract The Same As A Perpetual Swap?",
+   "level": 3
+  },
+  {
+   "id": "do_i_pay_funding_even_if_i_am_losing",
+   "text": "Do I Pay Funding Even If I Am Losing?",
+   "level": 3
+  },
+  {
+   "id": "can_i_lose_more_than_my_margin",
+   "text": "Can I Lose More Than My Margin?",
+   "level": 3
+  },
+  {
+   "id": "are_perpetual_futures_good_for_beginners",
+   "text": "Are Perpetual Futures Good For Beginners?",
+   "level": 3
+  },
+  {
+   "id": "conclusion_learn_the_mechanics_before_you_trade",
+   "text": "Conclusion: Learn The Mechanics Before You Trade",
+   "level": 2
+  }
+ ],
+ "html": "<p><strong>What is perpetual futures trading?</strong> A perpetual future is a crypto derivative that tracks the price of a coin like a normal futures contract but has no expiry date, so you can hold it for as long as your margin allows. It is one of the most widely traded crypto derivatives, and it is also one of the easiest ways to lose money fast. In this article, BackComTrader explains what <strong>perpetual futures</strong> are, how a <strong>perpetual contract</strong> stays close to spot, how <strong>perpetual futures funding</strong> works, the <strong>perpetual vs futures</strong> differences, and where a <strong>perpetual swap</strong> fits in.</p>\n<h2 id=\"what_is_perpetual_futures_trading_in_crypto\">What Is Perpetual Futures Trading In Crypto?</h2>\n<figure><img src=\"/assets/img/posts/media/2026/11/what-is-perpetual-futures-trading-in-crypto.webp\" alt=\"What is perpetual futures trading: a contract with no expiry date, long and short positions, and margin with leverage\" width=\"1920\" height=\"1080\" loading=\"lazy\" decoding=\"async\"><figcaption>What Is Perpetual Futures Trading In Crypto?</figcaption></figure>\n<p><strong>Perpetual futures are derivative contracts that let you take a long or short position on a coin without owning it and without a settlement date.</strong> You post margin, choose leverage and profit or lose as the contract price moves. Because there is no expiry, you never have to close or roll the position to a new month.</p>\n<p>Three features define the product:</p>\n<ul><li><strong>No expiry:</strong> the contract stays open until you close it, you are liquidated or the venue ends the market.</li><li><strong>Margin and leverage:</strong> you put up a fraction of the position size, so gains and losses are magnified.</li><li><strong>Funding payments:</strong> traders on one side pay the other side at regular intervals, which keeps the contract price near the spot price.</li></ul>\n<p>You do not receive the coin itself. You hold a contract whose value is linked to the coin's price, which is why derivatives are very different from buying on the spot market.</p>\n<h3 id=\"perpetual_contract_basics_long_short_and_margin\">Perpetual Contract Basics: Long, Short And Margin</h3>\n<p><strong>A perpetual contract has two sides: a long that profits when price rises and a short that profits when price falls.</strong> A trader who opens a long on 1 BTC worth of contracts gains if the index price climbs and loses if it drops. The short side is the mirror image.</p>\n<p>Margin is the collateral that backs the position. Initial margin opens it, and maintenance margin is the minimum that must remain. If your equity falls below that level, the venue closes the position, which is called liquidation. To see how that price is worked out, read our guide on <a href=\"/en/how-to-calculate-liquidation-price\">how to calculate liquidation price</a>.</p>\n<h2 id=\"how_a_perpetual_contract_stays_close_to_the_spot_price\">How A Perpetual Contract Stays Close To The Spot Price</h2>\n<p><strong>A dated futures contract is pulled toward spot because it must settle at spot on its expiry date, and a perpetual has no such date.</strong> So perpetuals use a different tool: the funding rate. When the perpetual trades above the spot index, funding pushes traders to sell it, and when it trades below, funding pushes traders to buy it.</p>\n<p>Venues also use a <strong>mark price</strong> to value positions and trigger liquidations. The mark price is usually based on an index of spot prices from several markets rather than the last trade on one order book. This reduces the chance that a brief spike on a single venue wipes out positions.</p>\n<h2 id=\"perpetual_futures_funding_who_pays_whom\">Perpetual Futures Funding: Who Pays Whom</h2>\n<figure><img src=\"/assets/img/posts/media/2026/11/perpetual-futures-funding-who-pays-whom.webp\" alt=\"Perpetual futures funding explained: with a positive rate longs pay shorts, with a negative rate shorts pay longs, one USDT per 10,000 USDT at 0.01%\" width=\"1920\" height=\"1080\" loading=\"lazy\" decoding=\"async\"><figcaption>Perpetual Futures Funding: Who Pays Whom</figcaption></figure>\n<p><strong>Funding is a periodic payment exchanged directly between long and short traders, not a fee paid to the exchange.</strong> Binance explains in its <a href=\"https://www.binance.com/en/support/faq/introduction-to-binance-futures-funding-rates-360033525031\">futures funding rate FAQ</a> that when the funding rate is positive, longs pay shorts, and when it is negative, shorts pay longs. Binance also states that it does not charge a fee on funding payments, and that you only pay or receive funding if you hold a position at the funding time.</p>\n<p>The same page gives the formula and the default schedule, checked on 3 November 2026:</p>\n<blockquote><p><strong>Funding amount = Position nominal value × Funding rate</strong></p>\n</blockquote>\n<div data-block=\"table\"><table><thead><tr><th>Item</th><th>How Binance describes it</th></tr></thead><tbody><tr><td>Default interval</td><td>Every 8 hours, at 00:00, 08:00 and 16:00 UTC</td></tr><tr><td>Nominal value</td><td>Mark price × contract size</td></tr><tr><td>Positive rate</td><td>Longs pay shorts</td></tr><tr><td>Negative rate</td><td>Shorts pay longs</td></tr><tr><td>Interval changes</td><td>The venue may shorten the interval, for example to 1 hour, in extreme volatility</td></tr></tbody></table>\n</div>\n<p><strong>Reference: Binance Support, \"Introduction to Binance Futures Funding Rates\", checked on 3 November 2026. Other venues use their own intervals and caps, so check the rules of the exchange you use.</strong></p>\n<p>For a deeper look at the rate itself, see our article on <a href=\"/en/what-is-funding-rate-guide\">what the funding rate is</a>.</p>\n<h3 id=\"a_worked_funding_example\">A Worked Funding Example</h3>\n<p><strong>Imagine you hold a long position with a nominal value of 10,000 USDT and the funding rate is 0.01% per 8-hour interval.</strong> Each payment is 10,000 × 0.0001 = 1 USDT paid by you to the short side.</p>\n<p>With three payments a day, that is 3 USDT per day, or about 1,095 USDT over a year if the rate never changed. On a 10,000 USDT position that equals roughly 10.95% a year. The example uses an illustrative rate. Real rates change with every interval and can be negative, so your actual cost or income will differ.</p>\n<p>The lesson is simple: <strong>holding a leveraged perpetual long for weeks during a crowded rally can cost more than the headline fee suggests</strong>, and the cost is paid whether or not the trade is winning.</p>\n<h2 id=\"perpetual_vs_futures_key_differences\">Perpetual Vs Futures: Key Differences</h2>\n<figure><img src=\"/assets/img/posts/media/2026/11/perpetual-vs-futures-key-differences.webp\" alt=\"Perpetual vs futures: a perpetual contract has no expiry and uses a funding rate, while a dated future has a fixed settlement date and needs rolling\" width=\"1920\" height=\"1080\" loading=\"lazy\" decoding=\"async\"><figcaption>Perpetual Vs Futures: Key Differences</figcaption></figure>\n<p><strong>The main difference in perpetual vs futures is time: a dated futures contract expires and settles, while a perpetual does not.</strong> The table below compares the two for a trader.</p>\n<div data-block=\"table\"><table><thead><tr><th>Point</th><th>Perpetual future</th><th>Dated (quarterly) future</th></tr></thead><tbody><tr><td>Expiry</td><td>None</td><td>Fixed date</td></tr><tr><td>Price link to spot</td><td>Funding rate</td><td>Convergence at settlement</td></tr><tr><td>Holding cost</td><td>Funding, paid or received</td><td>Built into the price gap to spot</td></tr><tr><td>Rolling needed</td><td>No</td><td>Yes, to keep exposure</td></tr><tr><td>Typical use</td><td>Short-term trading and hedging</td><td>Longer hedges, basis trades</td></tr></tbody></table>\n</div>\n<p><strong>Reference: general product mechanics, with the funding rules taken from the Binance page above, checked on 3 November 2026. Contract specifications differ by venue.</strong></p>\n<h3 id=\"which_one_fits_your_style\">Which One Fits Your Style?</h3>\n<p><strong>Choose the product that matches your holding period and your tolerance for changing costs.</strong> A perpetual suits short trades because there is nothing to roll. A dated future suits a trader who wants a known end date and a holding cost that is fixed in the price when the trade opens.</p>\n<p>Neither is safer. Both use leverage, and both can be liquidated in a fast move.</p>\n<h2 id=\"perpetual_swap_is_it_the_same_thing\">Perpetual Swap: Is It The Same Thing?</h2>\n<p><strong>A perpetual swap is another name for a perpetual future; in crypto the two terms are used for the same product.</strong> The word \"swap\" comes from the idea that the contract keeps swapping funding payments between longs and shorts. Some venues say \"perpetual swap\", others say \"perpetual contract\" or \"perp\", and the rules are the same in principle.</p>\n<p>Do not confuse the term with a token swap on a decentralised exchange, where you exchange one coin for another and receive the asset. A perpetual swap gives you price exposure only.</p>\n<p>You may also see two contract types:</p>\n<ul><li><strong>Linear (USDT or USDC margined):</strong> profit and loss are paid in a stablecoin, which is easier to follow.</li><li><strong>Inverse (coin margined):</strong> collateral and profit are in the coin itself, so your account value moves with the coin's price too.</li></ul>\n<p>Pick one type and learn its maths before you trade it. Linear contracts are usually easier for beginners because the profit and loss is quoted in a stable unit.</p>\n<h2 id=\"risks_of_perpetual_futures\">Risks Of Perpetual Futures</h2>\n<figure><img src=\"/assets/img/posts/media/2026/11/risks-of-perpetual-futures-leverage-liquidation.webp\" alt=\"Risks of perpetual futures: leverage and liquidation, funding cost, volatility gaps and venue risk\" width=\"1920\" height=\"1080\" loading=\"lazy\" decoding=\"async\"><figcaption>Risks Of Perpetual Futures</figcaption></figure>\n<p><strong>The biggest risk of perpetual futures is leverage, because a small price move can erase your margin.</strong> The BIS reports in its Working Paper No. 1087 (April 2023) on <a href=\"https://www.bis.org/publications/working-paper-1087-crypto-carry\">crypto carry</a> that crypto futures carry can become very large, up to 60% a year, and that high leverage is involved in the dynamics that may help explain frequent crashes. The paper also notes that margin requirements can spike and positions can be liquidated during drawdowns.</p>\n<p>Keep these risks in view:</p>\n<ol><li><strong>Liquidation:</strong> with 10x leverage, a move of about 10% against you can wipe out the margin, and maintenance margin and fees make the real level a little closer.</li><li><strong>Funding cost:</strong> a large positive rate makes long positions expensive to hold.</li><li><strong>Volatility gaps:</strong> price can jump past your stop, so the exit can be worse than planned.</li><li><strong>Venue risk:</strong> exchanges differ in rules, insurance funds and auto-deleveraging, so read their terms.</li><li><strong>Overtrading:</strong> it is easy to open and close positions all day, and fees add up.</li></ol>\n<p>Your margin mode matters here too. Read about <a href=\"/en/cross-margin-vs-isolated-margin\">cross margin vs isolated margin</a> before you decide how much of your account to put at risk.</p>\n<h3 id=\"a_liquidation_example\">A Liquidation Example</h3>\n<p><strong>Suppose you open a 10x long at a price of 50,000 with 1,000 USDT of margin, which gives a 10,000 USDT position.</strong> A fall of about 10% to 45,000 would cost 1,000 USDT, which is your whole margin. Because venues require maintenance margin and charge fees, they would liquidate you before that, slightly above 45,000. The exact price depends on the contract rules, so use the exchange's own calculator.</p>\n<h2 id=\"a_simple_checklist_before_your_first_perp_trade\">A Simple Checklist Before Your First Perp Trade</h2>\n<p><strong>Treat your first perpetual trades as practice, with a small size and a written plan.</strong> Use this routine:</p>\n<ol><li><strong>Learn the contract spec</strong> of the exact market you plan to trade: margin type, funding interval and maximum leverage.</li><li><strong>Use low leverage</strong> until you understand liquidation.</li><li><strong>Check the funding rate</strong> before you open and estimate the daily cost.</li><li><strong>Set a stop and a size</strong> so a loss stays at a level you accept.</li><li><strong>Review the trade</strong> afterwards and note what you would change.</li></ol>\n<p>Many exchanges also offer demo or paper-trading modes, which are a safer place to learn the mechanics.</p>\n<h2 id=\"frequently_asked_questions_faq_about_perpetual_futures\">Frequently Asked Questions (FAQ) About Perpetual Futures</h2>\n<div data-block=\"faq\"><details open><summary><h3 id=\"what_is_perpetual_futures_in_simple_words\">What Is Perpetual Futures In Simple Words?</h3>\n</summary><div data-role=\"answer\"><p>A perpetual future is a futures contract with no expiry date. It follows the price of a coin, lets you go long or short with leverage, and uses funding payments between traders to stay close to the spot price. You can hold it until you close it or are liquidated.</p>\n</div>\n</details>\n<details><summary><h3 id=\"is_a_perpetual_contract_the_same_as_a_perpetual_swap\">Is A Perpetual Contract The Same As A Perpetual Swap?</h3>\n</summary><div data-role=\"answer\"><p>In crypto, yes. Perpetual swap, perpetual contract and perp all describe a derivative with no expiry and a funding mechanism. Differences between venues are in the details, such as the funding interval, the margin type and the way liquidations are handled.</p>\n</div>\n</details>\n<details><summary><h3 id=\"do_i_pay_funding_even_if_i_am_losing\">Do I Pay Funding Even If I Am Losing?</h3>\n</summary><div data-role=\"answer\"><p>Yes. Funding depends on your position, the funding rate and the time you hold, not on whether the trade is in profit. If the rate is positive and you are long at the funding time, you pay; if it is negative, you receive. A position closed before the funding time does not pay or receive that payment.</p>\n</div>\n</details>\n<details><summary><h3 id=\"can_i_lose_more_than_my_margin\">Can I Lose More Than My Margin?</h3>\n</summary><div data-role=\"answer\"><p>It depends on the venue and the margin mode. Most exchanges liquidate a position before the margin is fully used, and many use insurance funds to cover shortfalls. In a very fast market, however, the closing price can be worse than expected. Read the exchange's rules on negative balances and auto-deleveraging.</p>\n</div>\n</details>\n<details><summary><h3 id=\"are_perpetual_futures_good_for_beginners\">Are Perpetual Futures Good For Beginners?</h3>\n</summary><div data-role=\"answer\"><p>They are complex and risky because of leverage and funding. Beginners should first learn spot trading, margin and liquidation, then practise with a demo account or a very small size. Never trade money you cannot afford to lose.</p>\n</div>\n</details>\n</div>\n<h2 id=\"conclusion_learn_the_mechanics_before_you_trade\">Conclusion: Learn The Mechanics Before You Trade</h2>\n<p><strong>What is perpetual futures trading? It is leveraged exposure to a coin's price with no expiry, kept near spot by funding payments between longs and shorts.</strong> That design makes it flexible, but funding costs and liquidation risk are real. BackComTrader publishes this guide for education, so study the contract rules, use low leverage and practise before you risk real money.</p>\n<blockquote><p><strong>Disclaimer:</strong> This content is compiled by BackComTrader for information only and is not investment advice. Crypto derivatives carry a high risk of loss, including the loss of your whole deposit. Rules and taxes differ by country, so check the requirements that apply to you before trading.</p>\n</blockquote>\n<aside data-block=\"top-brokers\" aria-label=\"Top Trusted Forex Brokers 2026\"><p data-role=\"badge\">★ Recommended</p>\n<p data-role=\"title\">Top Trusted Forex Brokers 2026</p>\n<ul><li><a href=\"https://go.backcom.io/exness\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/01/exness.webp\" alt=\"Exness\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Exness</strong><span data-role=\"rating\">4.9</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://go.backcom.io/xm\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/12/xm.webp\" alt=\"XM\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>XM</strong><span data-role=\"rating\">4.8</span><span data-role=\"label\">90% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://go.backcom.io/hfm\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/05/hfm.webp\" alt=\"HFM\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>HFM</strong><span data-role=\"rating\">4.7</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://go.backcom.io/vantage\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/03/idQAXq_VIl_logos.webp\" alt=\"Vantage\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Vantage</strong><span data-role=\"rating\">4.6</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://ic.com/?camp=95095\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/08/ICMarkets.webp\" alt=\"IC Markets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>IC Markets</strong><span data-role=\"rating\">4.6</span><span data-role=\"label\">$4 / lot Rebate</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://vtm.pro/la5-com/vi/0kpZyuRX\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/04/vtmarkets.webp\" alt=\"VTMarkets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>VTMarkets</strong><span data-role=\"rating\">4.5</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://go.backcom.io/ecmarkets\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/04/ec-markets.webp\" alt=\"ECMarkets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>ECMarkets</strong><span data-role=\"rating\">4.4</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://ultgo.com/la-com/ENGLISH/BX0KiiF3\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/12/ultima.webp\" alt=\"Ultima\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Ultima</strong><span data-role=\"rating\">4.4</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li></ul>\n</aside>",
+ "faq": [
+  {
+   "q": "What Is Perpetual Futures In Simple Words?",
+   "a": "A perpetual future is a futures contract with no expiry date. It follows the price of a coin, lets you go long or short with leverage, and uses funding payments between traders to stay close to the spot price. You can hold it until you close it or are liquidated."
+  },
+  {
+   "q": "Is A Perpetual Contract The Same As A Perpetual Swap?",
+   "a": "In crypto, yes. Perpetual swap, perpetual contract and perp all describe a derivative with no expiry and a funding mechanism. Differences between venues are in the details, such as the funding interval, the margin type and the way liquidations are handled."
+  },
+  {
+   "q": "Do I Pay Funding Even If I Am Losing?",
+   "a": "Yes. Funding depends on your position, the funding rate and the time you hold, not on whether the trade is in profit. If the rate is positive and you are long at the funding time, you pay; if it is negative, you receive. A position closed before the funding time does not pay or receive that payment."
+  },
+  {
+   "q": "Can I Lose More Than My Margin?",
+   "a": "It depends on the venue and the margin mode. Most exchanges liquidate a position before the margin is fully used, and many use insurance funds to cover shortfalls. In a very fast market, however, the closing price can be worse than expected. Read the exchange's rules on negative balances and auto-deleveraging."
+  },
+  {
+   "q": "Are Perpetual Futures Good For Beginners?",
+   "a": "They are complex and risky because of leverage and funding. Beginners should first learn spot trading, margin and liquidation, then practise with a demo account or a very small size. Never trade money you cannot afford to lose."
+  }
+ ],
+ "related": [
+  "average-entry-price-crypto-futures-formula",
+  "okx-funding-rate-schedule-formula",
+  "sideways-market-forex-spot-range-trade"
+ ],
+ "alternates": {
+  "vi": "/vi/perpetual-futures-la-gi-cach-hoat-dong",
+  "en": "/en/what-is-perpetual-futures-crypto"
+ },
+ "blocks": [
+  "faq",
+  "table",
+  "top-brokers"
+ ],
+ "source": "https://backcom.io/en/what-is-perpetual-futures-crypto",
+ "listReadingMinutes": 11,
+ "images": [
+  "/assets/img/posts/media/2026/11/what-is-perpetual-futures-trading-in-crypto.webp",
+  "/assets/img/posts/media/2026/11/perpetual-futures-funding-who-pays-whom.webp",
+  "/assets/img/posts/media/2026/11/perpetual-vs-futures-key-differences.webp",
+  "/assets/img/posts/media/2026/11/risks-of-perpetual-futures-leverage-liquidation.webp",
+  "/assets/img/posts/uploads/2026/01/exness.webp",
+  "/assets/img/posts/uploads/2025/12/xm.webp",
+  "/assets/img/posts/uploads/2025/05/hfm.webp",
+  "/assets/img/posts/uploads/2026/03/idQAXq_VIl_logos.webp",
+  "/assets/img/posts/uploads/2026/08/ICMarkets.webp",
+  "/assets/img/posts/uploads/2026/04/vtmarkets.webp",
+  "/assets/img/posts/uploads/2026/04/ec-markets.webp",
+  "/assets/img/posts/uploads/2025/12/ultima.webp"
+ ]
+}

@@ -1,0 +1,60 @@
+[
+ {
+  "component": "OutletBoundary",
+  "props": {}
+ },
+ {
+  "component": "ViewportBoundary",
+  "props": {}
+ },
+ {
+  "component": "MetadataBoundary",
+  "props": {}
+ },
+ {
+  "component": "SpotlightRoot",
+  "props": {}
+ },
+ {
+  "component": "SupportToggle",
+  "props": {
+   "label": "Contact support",
+   "closeLabel": "Close"
+  }
+ },
+ {
+  "component": "BackToTop",
+  "props": {
+   "label": "Back to top"
+  }
+ },
+ {
+  "component": "TrackClicks",
+  "props": {}
+ },
+ {
+  "component": "ThemeToggle",
+  "props": {
+   "label": "Switch light/dark theme",
+   "className": "absolute top-3 right-3 border border-edge sm:hidden"
+  }
+ },
+ {
+  "component": "TocSpy",
+  "props": {}
+ },
+ {
+  "component": "IconMark",
+  "props": {}
+ },
+ {
+  "component": "ThemeToggle",
+  "props": {
+   "label": "Switch light/dark theme"
+  }
+ },
+ {
+  "component": "MenuBehaviour",
+  "props": {}
+ }
+]

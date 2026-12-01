@@ -1,0 +1,160 @@
+{
+ "slug": "may-tinh-hoan-phi-forex-tinh-tien-hoan-moi-lot",
+ "lang": "vi",
+ "url": "/vi/may-tinh-hoan-phi-forex-tinh-tien-hoan-moi-lot",
+ "title": "Máy Tính Hoàn Phí Forex: Cách Tính Tiền Hoàn Mỗi Lot Và Tháng Với 6 Sàn",
+ "seoTitle": "Máy Tính Hoàn Phí Forex: Tiền Hoàn Mỗi Lot Của 6 Sàn",
+ "description": "Máy tính hoàn phí forex: công thức, bảng tính mẫu 1, 10, 50 lot cho Exness, XM, HFM, Vantage, IC Markets, EC Markets và ví dụ cả tháng. Số liệu 06/11/2026.",
+ "excerpt": "Cách tính tiền hoàn phí forex theo lot và theo tháng cho Exness, XM, HFM, Vantage, IC Markets,…",
+ "category": "huong-dan",
+ "categoryName": "Hướng Dẫn Sàn",
+ "categories": [
+  "huong-dan",
+  "forex"
+ ],
+ "tags": [
+  "Forex"
+ ],
+ "author": "mrdat",
+ "reviewer": "",
+ "published": "2026-11-10",
+ "updated": "2026-11-10",
+ "publishedAt": "2026-11-10T00:00:00+00:00",
+ "updatedAt": "2026-11-10T05:30:18+00:00",
+ "readingMinutes": 13,
+ "cover": "/assets/img/posts/media/2026/11/may-tinh-hoan-phi-forex-thumbnail.webp",
+ "coverAlt": "Máy tính hoàn phí forex tính tiền hoàn mỗi lot với 6 sàn Exness, XM, HFM, Vantage, IC Markets, EC Markets",
+ "coverCard": "/assets/img/posts/media/2026/11/may-tinh-hoan-phi-forex-thumbnail-card.webp",
+ "summaryLabel": "Tóm tắt",
+ "summary": "Tiền hoàn phí forex chỉ là một phép nhân: số lot đã đóng nhân mức hoàn mỗi lot của đúng cặp tiền và loại tài khoản, rồi cộng dồn thành tổng tháng; ví dụ 12 lot EURUSD ở Exness Standard hoàn 3,20 USD/lot ra 38,40 USD. Lệnh lời hay lỗ đều được hoàn, nên đây là khoản giảm chi phí chứ không phải lợi nhuận.",
+ "toc": [
+  {
+   "id": "cong_thuc_cua_may_tinh_hoan_phi_forex_mot_phep_nhan",
+   "text": "Công Thức Của Máy Tính Hoàn Phí Forex: Một Phép Nhân",
+   "level": 2
+  },
+  {
+   "id": "hoan_phi_forex_100_hoa_hong_ib_nghia_la_gi",
+   "text": "Hoàn Phí Forex 100% Hoa Hồng IB Nghĩa Là Gì?",
+   "level": 3
+  },
+  {
+   "id": "tinh_tien_hoan_phi_exness_tung_buoc",
+   "text": "Tính Tiền Hoàn Phí Exness Từng Bước",
+   "level": 3
+  },
+  {
+   "id": "bang_hoan_phi_moi_lot_cac_san_dung_lam_dau_vao",
+   "text": "Bảng Hoàn Phí Mỗi Lot Các Sàn Dùng Làm Đầu Vào",
+   "level": 2
+  },
+  {
+   "id": "bang_tinh_mau_voi_1_10_va_50_lot_moi_thang",
+   "text": "Bảng Tính Mẫu Với 1, 10 Và 50 Lot Mỗi Tháng",
+   "level": 2
+  },
+  {
+   "id": "vi_du_tinh_hoan_phi_forex_theo_thang_cho_mot_trader",
+   "text": "Ví Dụ Tính Hoàn Phí Forex Theo Tháng Cho Một Trader",
+   "level": 2
+  },
+  {
+   "id": "chia_tong_thang_theo_tuan",
+   "text": "Chia Tổng Tháng Theo Tuần",
+   "level": 3
+  },
+  {
+   "id": "tu_tien_hoan_den_chi_phi_thuc_moi_lot",
+   "text": "Từ Tiền Hoàn Đến Chi Phí Thực Mỗi Lot",
+   "level": 2
+  },
+  {
+   "id": "nhung_dieu_lam_so_thuc_nhan_thap_hon_bang",
+   "text": "Những Điều Làm Số Thực Nhận Thấp Hơn Bảng",
+   "level": 2
+  },
+  {
+   "id": "cach_dung_bang_tinh_de_lap_ke_hoach",
+   "text": "Cách Dùng Bảng Tính Để Lập Kế Hoạch",
+   "level": 2
+  },
+  {
+   "id": "cau_hoi_thuong_gap_ve_may_tinh_hoan_phi_forex",
+   "text": "Câu Hỏi Thường Gặp Về Máy Tính Hoàn Phí Forex",
+   "level": 2
+  },
+  {
+   "id": "tien_hoan_phi_forex_theo_thang_duoc_tinh_the_nao",
+   "text": "Tiền Hoàn Phí Forex Theo Tháng Được Tính Thế Nào?",
+   "level": 3
+  },
+  {
+   "id": "hoan_phi_forex_co_duoc_tra_khi_lenh_thua_khong",
+   "text": "Hoàn Phí Forex Có Được Trả Khi Lệnh Thua Không?",
+   "level": 3
+  },
+  {
+   "id": "muc_hoan_phi_moi_lot_cua_cac_san_co_co_dinh_khong",
+   "text": "Mức Hoàn Phí Mỗi Lot Của Các Sàn Có Cố Định Không?",
+   "level": 3
+  },
+  {
+   "id": "nen_chon_san_co_muc_hoan_cao_nhat_khong",
+   "text": "Nên Chọn Sàn Có Mức Hoàn Cao Nhất Không?",
+   "level": 3
+  },
+  {
+   "id": "ket_luan",
+   "text": "Kết Luận",
+   "level": 2
+  }
+ ],
+ "html": "<p>Nhiều trader biết sàn có hoàn phí, nhưng đến cuối tháng vẫn không trả lời được câu hỏi đơn giản nhất: với khối lượng của mình, <strong>máy tính hoàn phí forex</strong> sẽ ra bao nhiêu đô la? Con số đó không nằm trong một công cụ bấm nút, mà nằm trong một <strong>phép nhân</strong> mà trader hoàn toàn có thể tự làm trong một phút.</p>\n<p>Bài này đóng vai một chiếc máy tính viết sẵn. Trader nhập <strong>số lot</strong>, nhân với <strong>mức hoàn</strong> của đúng cặp tiền và đúng loại tài khoản, rồi cộng lại thành tổng tháng.</p>\n<p>Trong bài viết này, BackComTrader sẽ đưa ra công thức, bảng tính mẫu <strong>1, 10 và 50 lot</strong> cho <strong>6 sàn</strong>, một kịch bản tháng hoàn chỉnh và những sai lệch thường làm con số thực tế thấp hơn bảng.</p>\n<h2 id=\"cong_thuc_cua_may_tinh_hoan_phi_forex_mot_phep_nhan\">Công Thức Của Máy Tính Hoàn Phí Forex: Một Phép Nhân</h2>\n<figure><img src=\"/assets/img/posts/media/2026/11/cong-thuc-tinh-hoan-phi-forex-theo-lot.webp\" alt=\"Công thức máy tính hoàn phí forex: số lot nhân mức hoàn mỗi lot bằng tiền hoàn\" width=\"1920\" height=\"1080\" loading=\"lazy\" decoding=\"async\"><figcaption>Công Thức Của Máy Tính Hoàn Phí Forex: Một Phép Nhân</figcaption></figure>\n<p><strong>Công thức của máy tính hoàn phí forex</strong> chỉ gồm một phép nhân: <strong>số lot đã đóng</strong> nhân với <strong>mức hoàn mỗi lot</strong> của cặp tiền đó. Khái niệm rebate và nguồn tiền được giải thích riêng ở bài <a href=\"/vi/rebate-forex-la-gi-cach-tinh-so-tien-hoan-theo-lot\">rebate forex là gì và cách tính số tiền hoàn theo lot</a>, nên phần này chỉ giữ lại phép tính.</p>\n<blockquote><p><strong>Tiền hoàn = Số lot đã đóng × Mức hoàn mỗi lot (USD) của cặp tiền và loại tài khoản</strong></p>\n</blockquote>\n<p>Khi trader giao dịch nhiều cặp trong tháng, phép tính được lặp lại cho từng cặp rồi cộng dồn:</p>\n<blockquote><p><strong>Tổng hoàn tháng = (lot EURUSD × mức EURUSD) + (lot XAUUSD × mức XAUUSD) + (lot USDJPY × mức USDJPY) + …</strong></p>\n</blockquote>\n<p>Có ba điểm cần nắm trước khi bấm máy:</p>\n<ol><li><strong>Chỉ lệnh đã đóng mới được tính.</strong> Lệnh còn mở cuối tháng sẽ vào kỳ sau, không cộng vào tổng của tháng này.</li><li><strong>Mức hoàn khác nhau theo cặp tiền.</strong> Vàng thường cao hơn hẳn EURUSD ở phần lớn sàn trong bảng, nhưng không phải sàn nào cũng vậy. Cách hiểu 1 lot được trình bày ở bài <a href=\"/vi/lot-la-gi-1-lot-bang-bao-nhieu\">lot là gì và 1 lot bằng bao nhiêu</a>.</li><li><strong>Mức hoàn khác nhau theo loại tài khoản.</strong> Cùng một sàn, tài khoản <strong>Standard</strong> và tài khoản <strong>Raw Spread</strong> có thể chênh nhau nhiều lần.</li></ol>\n<p>Hoàn phí được trả trên khối lượng đã đóng, bất kể lệnh <strong>lời hay lỗ</strong>, trừ lệnh bị sàn huỷ hoặc xử lý như lạm dụng theo điều kiện của sàn. Vì vậy, trader không nên coi nó là lợi nhuận, mà là khoản <strong>giảm chi phí giao dịch</strong>.</p>\n<h3 id=\"hoan_phi_forex_100_hoa_hong_ib_nghia_la_gi\">Hoàn Phí Forex 100% Hoa Hồng IB Nghĩa Là Gì?</h3>\n<p>Cụm <strong>hoàn phí forex 100% hoa hồng IB</strong> nghĩa là trader nhận lại toàn bộ phần hoa hồng IB mà sàn trả cho đối tác giới thiệu. Đó không phải 100% phí giao dịch của trader, vì phí giao dịch gồm cả spread và hoa hồng mà sàn giữ lại.</p>\n<p>Do đó, phần hoàn thực tế mỗi lot luôn nhỏ hơn tổng phí mà trader đã trả. Con số mỗi lot này chính là đầu vào của mọi phép tính trong bài.</p>\n<h3 id=\"tinh_tien_hoan_phi_exness_tung_buoc\">Tính Tiền Hoàn Phí Exness Từng Bước</h3>\n<p>Để thấy phép nhân vận hành ra sao, hãy lấy một ví dụ cho <strong>tính tiền hoàn phí Exness</strong> với tài khoản <strong>Standard</strong>. Giả sử trong một tuần, trader đóng <strong>12 lot EURUSD</strong> và <strong>4 lot XAUUSD</strong>.</p>\n<p>Các bước tính được làm lần lượt như sau:</p>\n<ol><li>Tra mức EURUSD của Exness Standard: 3,20 USD mỗi lot.</li><li>Nhân: 12 × 3,20 = 38,40 USD.</li><li>Tra mức XAUUSD của Exness Standard: 9,60 USD mỗi lot.</li><li>Nhân: 4 × 9,60 = 38,40 USD.</li><li>Cộng hai kết quả: 38,40 + 38,40 = 76,80 USD.</li></ol>\n<p>Phép tính cho sàn khác hoàn toàn giống vậy, chỉ thay hai mức hoàn bằng số của sàn đó.</p>\n<h2 id=\"bang_hoan_phi_moi_lot_cac_san_dung_lam_dau_vao\">Bảng Hoàn Phí Mỗi Lot Các Sàn Dùng Làm Đầu Vào</h2>\n<p>Để tính được, trader cần mức hoàn mỗi lot làm đầu vào. Bảng dưới đây lấy các loại tài khoản phổ thông của từng sàn, theo số liệu hiển thị trên trang bảng tra cứu. Danh sách đầy đủ mọi loại tài khoản nằm ở bài <a href=\"/vi/muc-hoan-phi-forex-moi-lot-cac-san-bang-tra-cuu\">mức hoàn phí forex mỗi lot của các sàn</a>.</p>\n<div data-block=\"table\"><table><thead><tr><th>Sàn và loại tài khoản</th><th>EURUSD (USD/lot)</th><th>XAUUSD (USD/lot)</th><th>Chu kỳ trả</th></tr></thead><tbody><tr><td>Exness Standard</td><td>3,20</td><td>9,60</td><td>Hằng ngày</td></tr><tr><td>XM Standard</td><td>8,10</td><td>18,00</td><td>Hằng ngày</td></tr><tr><td>HFM Premium</td><td>7,20</td><td>12,00</td><td>Hằng ngày</td></tr><tr><td>Vantage Standard STP</td><td>6,12</td><td>11,30</td><td>Hằng ngày</td></tr><tr><td>IC Markets Standard</td><td>4,00</td><td>4,00</td><td>Đầu tháng</td></tr><tr><td>EC Markets STD</td><td>8,00</td><td>18,00</td><td>Hằng ngày</td></tr></tbody></table>\n</div>\n<p><strong>Tham khảo số liệu hiển thị trên website tại ngày 06/11/2026. Mức hoàn có thể thay đổi theo sàn và theo spread thực tế, cần kiểm tra lại trên trang từng sàn trước khi mở tài khoản.</strong></p>\n<p>Trang tổng hợp <a href=\"/vi/broker\">hoàn phí forex các sàn</a> cho thấy bức tranh chung trước khi vào từng sàn. Bảng của Exness tự cập nhật theo spread nên có thể đổi giữa các lần xem. Hai lưu ý khi đọc bảng. Thứ nhất, <strong>mức hoàn cao không đồng nghĩa chi phí thấp</strong>, vì mỗi sàn có spread và hoa hồng khác nhau. Thứ hai, một số link có <strong>markup</strong> trả hoàn cao hơn nhưng cộng thêm pip vào spread, nên chỉ có lợi khi phần hoàn lớn hơn phần spread tăng thêm.</p>\n<h2 id=\"bang_tinh_mau_voi_1_10_va_50_lot_moi_thang\">Bảng Tính Mẫu Với 1, 10 Và 50 Lot Mỗi Tháng</h2>\n<figure><img src=\"/assets/img/posts/media/2026/11/bang-tinh-mau-1-10-50-lot-moi-thang-2.webp\" alt=\"Bảng tính mẫu hoàn phí forex với 1, 10 và 50 lot mỗi tháng\" width=\"1920\" height=\"1080\" loading=\"lazy\" decoding=\"async\"><figcaption>Bảng Tính Mẫu Với 1, 10 Và 50 Lot Mỗi Tháng</figcaption></figure>\n<p>Phần này áp công thức vào ba mức khối lượng quen thuộc, tính riêng cho <strong>EURUSD</strong> để trader dễ đối chiếu. Mỗi ô là tích của số lot và mức EURUSD ở bảng trên.</p>\n<div data-block=\"table\"><table><thead><tr><th>Sàn</th><th>1 lot</th><th>10 lot</th><th>50 lot</th></tr></thead><tbody><tr><td>Exness Standard</td><td>3,20 USD</td><td>32,00 USD</td><td>160,00 USD</td></tr><tr><td>XM Standard</td><td>8,10 USD</td><td>81,00 USD</td><td>405,00 USD</td></tr><tr><td>HFM Premium</td><td>7,20 USD</td><td>72,00 USD</td><td>360,00 USD</td></tr><tr><td>Vantage Standard STP</td><td>6,12 USD</td><td>61,20 USD</td><td>306,00 USD</td></tr><tr><td>IC Markets Standard</td><td>4,00 USD</td><td>40,00 USD</td><td>200,00 USD</td></tr><tr><td>EC Markets STD</td><td>8,00 USD</td><td>80,00 USD</td><td>400,00 USD</td></tr></tbody></table>\n</div>\n<p><strong>Phép tính dựa trên mức EURUSD ngày 06/11/2026 và chưa trừ bất kỳ khoản nào khác. Số thực nhận phụ thuộc lệnh đã đóng và điều kiện của từng sàn.</strong></p>\n<p>Với vàng, phép tính giữ nguyên. Ví dụ, 10 lot XAUUSD ở Exness Standard cho ra 10 × 9,60 = <strong>96,00 USD</strong>, còn 10 lot XAUUSD ở XM Standard cho ra 10 × 18,00 = <strong>180,00 USD</strong>.</p>\n<p>Hai điều có thể rút ra từ bảng:</p>\n<ul><li><strong>Tiền hoàn tăng tuyến tính theo số lot.</strong> Gấp 5 lần khối lượng thì gấp 5 lần tiền hoàn.</li><li><strong>Khoảng cách giữa các sàn mở rộng theo khối lượng.</strong> Chênh lệch từ vài đô ở 1 lot lên hàng trăm đô ở 50 lot.</li></ul>\n<h2 id=\"vi_du_tinh_hoan_phi_forex_theo_thang_cho_mot_trader\">Ví Dụ Tính Hoàn Phí Forex Theo Tháng Cho Một Trader</h2>\n<p>Một tháng thực tế hiếm khi chỉ có một cặp tiền. Giả sử trader đóng <strong>40 lot EURUSD</strong> và <strong>6 lot XAUUSD</strong> trong tháng, tổng cộng <strong>46 lot</strong>, trên tài khoản phổ thông của từng sàn.</p>\n<p>Các bước tính gồm:</p>\n<ol><li>Nhân 40 lot với mức EURUSD của sàn.</li><li>Nhân 6 lot với mức XAUUSD của sàn.</li><li>Cộng hai kết quả để ra tổng hoàn tháng.</li></ol>\n<div data-block=\"table\"><table><thead><tr><th>Sàn</th><th>Hoàn EURUSD (40 lot)</th><th>Hoàn XAUUSD (6 lot)</th><th>Tổng hoàn tháng</th></tr></thead><tbody><tr><td>Exness Standard</td><td>128,00 USD</td><td>57,60 USD</td><td>185,60 USD</td></tr><tr><td>XM Standard</td><td>324,00 USD</td><td>108,00 USD</td><td>432,00 USD</td></tr><tr><td>HFM Premium</td><td>288,00 USD</td><td>72,00 USD</td><td>360,00 USD</td></tr><tr><td>Vantage Standard STP</td><td>244,80 USD</td><td>67,80 USD</td><td>312,60 USD</td></tr><tr><td>IC Markets Standard</td><td>160,00 USD</td><td>24,00 USD</td><td>184,00 USD</td></tr><tr><td>EC Markets STD</td><td>320,00 USD</td><td>108,00 USD</td><td>428,00 USD</td></tr></tbody></table>\n</div>\n<p><strong>Kịch bản giả định, dùng mức hoàn hiển thị tại ngày 06/11/2026. Đây là phép tính minh hoạ, không phải cam kết thu nhập hay kết quả giao dịch.</strong></p>\n<p>Con số cuối cùng trong ví dụ chỉ trả lời câu hỏi \"được hoàn bao nhiêu\". Nó chưa trả lời câu hỏi \"chi phí thực bao nhiêu\", và đó là bước trader cần làm tiếp.</p>\n<h3 id=\"chia_tong_thang_theo_tuan\">Chia Tổng Tháng Theo Tuần</h3>\n<p>Khối lượng của trader hiếm khi đều nhau giữa các tuần. Với XM Standard và 40 lot EURUSD ở trên, tổng tháng vẫn là <strong>324,00 USD</strong> dù chia theo tuần khác nhau.</p>\n<ul><li>Tuần 1: 8 lot × 8,10 = 64,80 USD.</li><li>Tuần 2: 15 lot × 8,10 = 121,50 USD.</li><li>Tuần 3: 5 lot × 8,10 = 40,50 USD.</li><li>Tuần 4: 12 lot × 8,10 = 97,20 USD.</li></ul>\n<p>Cộng bốn tuần ra 324,00 USD, khớp với phép nhân 40 × 8,10. Cách chia này giúp trader đối chiếu từng đợt nhận tiền với lịch sử lệnh của đúng tuần đó.</p>\n<h2 id=\"tu_tien_hoan_den_chi_phi_thuc_moi_lot\">Từ Tiền Hoàn Đến Chi Phí Thực Mỗi Lot</h2>\n<figure><img src=\"/assets/img/posts/media/2026/11/chi-phi-thuc-moi-lot-sau-hoan-phi-forex.webp\" alt=\"Chi phí gốc trừ tiền hoàn bằng chi phí thực mỗi lot khi giao dịch forex\" width=\"1920\" height=\"1080\" loading=\"lazy\" decoding=\"async\"><figcaption>Từ Tiền Hoàn Đến Chi Phí Thực Mỗi Lot</figcaption></figure>\n<p>Trader không nên chọn sàn chỉ vì dòng tổng hoàn tháng lớn nhất. <strong>Chi phí thực mỗi lot</strong> là chi phí giao dịch gốc (spread cộng hoa hồng, quy ra USD) trừ đi tiền hoàn của lot đó, và chỉ khi so cùng điều kiện thì con số mới có ý nghĩa.</p>\n<blockquote><p><strong>Chi phí thực mỗi lot = Chi phí giao dịch gốc mỗi lot − Mức hoàn mỗi lot</strong></p>\n</blockquote>\n<p>Ví dụ giả định để minh hoạ phép trừ, không phải số đo của sàn nào. Giả sử sàn A có chi phí gốc <strong>7,00 USD</strong> mỗi lot EURUSD và hoàn 3,00 USD, thì chi phí thực còn <strong>4,00 USD</strong>. Sàn B có chi phí gốc <strong>10,00 USD</strong> và hoàn 8,00 USD, thì chi phí thực còn <strong>2,00 USD</strong>.</p>\n<p>Ở ví dụ này, sàn B hoàn nhiều hơn nhưng nền chi phí cũng cao hơn. Kết luận chỉ đúng khi cả hai con số gốc được đo <strong>cùng giờ, cùng cặp, cùng loại tài khoản</strong>.</p>\n<p>Vì thế, bài này không đưa ra bảng xếp hạng \"sàn hoàn nhiều nhất là tốt nhất\". Cách so sánh theo chi phí thực được trình bày ở bài <a href=\"/vi/san-forex-hoan-phi-tot-nhat-chi-phi-thuc\">xếp hạng 6 sàn theo chi phí thực sau hoàn phí</a>, và cách phân biệt tài khoản Raw với Standard ở bài <a href=\"/vi/raw-spread-vs-standard-account-cost\">Raw Spread và Standard, loại nào có chi phí thực mỗi lot thấp hơn</a>.</p>\n<h2 id=\"nhung_dieu_lam_so_thuc_nhan_thap_hon_bang\">Những Điều Làm Số Thực Nhận Thấp Hơn Bảng</h2>\n<p><strong>Số thực nhận lệch khỏi bảng tính</strong> thường đến từ một vài nguyên nhân quen thuộc. Trader nên kiểm tra từng điểm trước khi lấy con số tính tay làm kế hoạch.</p>\n<p>Các nguyên nhân phổ biến gồm:</p>\n<ul><li><strong>Link hoặc IB chưa đúng:</strong> tài khoản không đi qua link đối tác hoặc chưa chuyển IB về đúng mã, nên lệnh không được theo dõi.</li><li><strong>Lệnh đóng quá sớm:</strong> một số sàn không tính lệnh đóng trước khi xác nhận IB, ví dụ IC Markets.</li><li><strong>Loại tài khoản không được hoàn:</strong> ví dụ tài khoản <strong>Cent</strong> ở Vantage.</li><li><strong>Spread thay đổi:</strong> mức hoàn thay đổi theo spread thực tế, nhất là ở những link có markup.</li><li><strong>Chu kỳ trả khác nhau:</strong> cùng khối lượng nhưng thời điểm tiền về không giống nhau.</li></ul>\n<p>Do đó, trader nên đối chiếu số lot đã đóng trong báo cáo của sàn với số lot được hoàn trong lịch sử nhận tiền, thay vì chỉ nhìn tổng cuối tháng.</p>\n<p>Về chu kỳ, bảng cho thấy <strong>năm trong sáu sàn</strong> trả hằng ngày, riêng <strong>IC Markets</strong> trả vào đầu tháng. Điều kiện chi tiết của từng sàn nằm ở trang sàn tương ứng, như <a href=\"/vi/broker/exness\">Exness</a>, <a href=\"/vi/broker/xm\">XM</a>, <a href=\"/vi/broker/hfm\">HFM</a>, <a href=\"/vi/broker/vantage\">Vantage</a>, <a href=\"/vi/broker/icmarkets\">IC Markets</a> và <a href=\"/vi/broker/ecmarkets\">EC Markets</a>.</p>\n<h2 id=\"cach_dung_bang_tinh_de_lap_ke_hoach\">Cách Dùng Bảng Tính Để Lập Kế Hoạch</h2>\n<p>Bảng tính có ích nhất khi trader dùng nó để <strong>đặt kỳ vọng</strong>, không phải để tăng khối lượng cho đủ tiền hoàn. Hoàn phí chỉ phát sinh khi lệnh được đóng, và mỗi lệnh đều mang theo <strong>rủi ro thua lỗ</strong> của chính nó.</p>\n<p>Quy trình ngắn gọn gồm ba bước:</p>\n<ul><li><strong>Bước 1: Lấy khối lượng thật.</strong> Dùng số lot trung bình của ba tháng gần nhất thay vì con số mong muốn.</li><li><strong>Bước 2: Chia theo cặp.</strong> Tách lot EURUSD, vàng và các cặp còn lại để áp đúng mức hoàn.</li><li><strong>Bước 3: Trừ vào chi phí.</strong> Đặt tiền hoàn cạnh chi phí giao dịch gốc để thấy chi phí thực.</li></ul>\n<p>Khối lượng vào lệnh nên bắt nguồn từ <strong>quản lý vốn</strong>, không từ mong muốn nhận hoàn nhiều hơn. Trader có thể dùng <a href=\"/vi/tools/position-size-calculator\">công cụ tính khối lượng vào lệnh</a> và bài <a href=\"/vi/quan-ly-von-forex-va-cach-tinh-lot\">quản lý vốn forex và cách tính lot</a> để chốt lot theo mức rủi ro, rồi mới đưa con số vào bảng hoàn phí.</p>\n<p>Tham khảo trực tiếp: <a href=\"https://www.investopedia.com/terms/l/lot.asp\">định nghĩa lot trên Investopedia</a> và <a href=\"https://www.investopedia.com/terms/i/introducingbroker.asp\">giải thích IB trên Investopedia</a>.</p>\n<h2 id=\"cau_hoi_thuong_gap_ve_may_tinh_hoan_phi_forex\">Câu Hỏi Thường Gặp Về Máy Tính Hoàn Phí Forex</h2>\n<div data-block=\"faq\"><details open><summary><h3 id=\"tien_hoan_phi_forex_theo_thang_duoc_tinh_the_nao\">Tiền Hoàn Phí Forex Theo Tháng Được Tính Thế Nào?</h3>\n</summary><div data-role=\"answer\"><p>Lấy số lot đã đóng nhân với mức hoàn mỗi lot của cặp tiền và loại tài khoản. Nếu có nhiều cặp, trader tính riêng từng cặp rồi cộng lại. Ví dụ, 10 lot EURUSD ở mức 8,10 USD mỗi lot cho ra 81,00 USD.</p>\n</div>\n</details>\n<details><summary><h3 id=\"hoan_phi_forex_co_duoc_tra_khi_lenh_thua_khong\">Hoàn Phí Forex Có Được Trả Khi Lệnh Thua Không?</h3>\n</summary><div data-role=\"answer\"><p>Có, vì hoàn phí tính trên khối lượng đã đóng chứ không phụ thuộc kết quả lời hay lỗ của lệnh, trừ lệnh bị sàn huỷ hoặc xử lý như lạm dụng theo điều kiện của sàn. Tuy nhiên, khoản hoàn không bù được lỗ nếu chiến lược thua. Trader chỉ nên coi đây là phần giảm chi phí giao dịch.</p>\n</div>\n</details>\n<details><summary><h3 id=\"muc_hoan_phi_moi_lot_cua_cac_san_co_co_dinh_khong\">Mức Hoàn Phí Mỗi Lot Của Các Sàn Có Cố Định Không?</h3>\n</summary><div data-role=\"answer\"><p>Không. Mức hoàn phụ thuộc loại tài khoản, link đăng ký, cặp tiền và đôi khi spread thực tế, nên có thể thay đổi theo thời gian. Vì vậy, trader cần kiểm tra lại mức hiển thị trên trang sàn tại thời điểm mở tài khoản.</p>\n</div>\n</details>\n<details><summary><h3 id=\"nen_chon_san_co_muc_hoan_cao_nhat_khong\">Nên Chọn Sàn Có Mức Hoàn Cao Nhất Không?</h3>\n</summary><div data-role=\"answer\"><p>Không nên chỉ dựa vào mức hoàn. Sàn hoàn cao có thể đi kèm spread rộng hơn, nên cần so chi phí thực mỗi lot sau khi trừ hoàn phí, cùng giờ và cùng loại tài khoản. Nếu thiếu dữ liệu cùng điều kiện, tốt hơn là chưa kết luận.</p>\n</div>\n</details>\n</div>\n<h2 id=\"ket_luan\">Kết Luận</h2>\n<p><strong>Máy tính hoàn phí forex</strong> thực chất là một phép nhân đơn giản: số lot đã đóng nhân với mức hoàn của đúng cặp tiền và loại tài khoản. Trader cần nhìn đồng thời ba yếu tố gồm <strong>khối lượng thật</strong>, <strong>mức hoàn đúng điều kiện</strong> và <strong>chi phí giao dịch gốc</strong> để ra chi phí thực.</p>\n<p>Nếu muốn áp bảng này vào tài khoản của mình, trader có thể xem <a href=\"/vi/dang-ky-hoan-phi\">cách đăng ký hoàn phí</a> hoặc tra mức hoàn từng sàn qua <a href=\"/vi/so-sanh-hoan-phi-cac-san\">bảng so sánh hoàn phí các sàn</a>.</p>\n<p>BackComTrader là đối tác giới thiệu (IB/affiliate) độc lập của các sàn được nhắc trong bài. Khoản hoàn phí được trích từ hoa hồng sàn trả cho BackComTrader, như trình bày chi tiết tại <a href=\"/vi/risk-disclaimer\">tuyên bố rủi ro và công bố liên kết</a>.</p>\n<blockquote><p><strong>Disclaimer:</strong> Nội dung được BackComTrader tổng hợp nhằm mục đích cung cấp thông tin và tham khảo, không phải lời khuyên đầu tư hay khuyến nghị giao dịch. Giao dịch CFD có đòn bẩy và có thể gây thua lỗ nhanh. Mức hoàn phí chỉ giảm chi phí giao dịch, không đảm bảo lợi nhuận.</p>\n</blockquote>\n<aside data-block=\"top-brokers\" aria-label=\"Top sàn Forex uy tín 2026\"><p data-role=\"badge\">★ Đề xuất</p>\n<p data-role=\"title\">Top sàn Forex uy tín 2026</p>\n<ul><li><a href=\"https://go.backcom.io/exness\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/01/exness.webp\" alt=\"Exness\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Exness</strong><span data-role=\"rating\">4.9</span><span data-role=\"label\">100% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://go.backcom.io/xm\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/12/xm.webp\" alt=\"XM\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>XM</strong><span data-role=\"rating\">4.8</span><span data-role=\"label\">90% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://go.backcom.io/hfm\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/05/hfm.webp\" alt=\"HFM\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>HFM</strong><span data-role=\"rating\">4.7</span><span data-role=\"label\">100% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://go.backcom.io/vantage\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/03/idQAXq_VIl_logos.webp\" alt=\"Vantage\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Vantage</strong><span data-role=\"rating\">4.6</span><span data-role=\"label\">100% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://ic.com/?camp=95095\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/08/ICMarkets.webp\" alt=\"IC Markets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>IC Markets</strong><span data-role=\"rating\">4.6</span><span data-role=\"label\">Hoàn phí $4 / lot</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://vtm.pro/la5-com/vi/0kpZyuRX\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/04/vtmarkets.webp\" alt=\"VTMarkets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>VTMarkets</strong><span data-role=\"rating\">4.5</span><span data-role=\"label\">100% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://go.backcom.io/ecmarkets\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/04/ec-markets.webp\" alt=\"ECMarkets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>ECMarkets</strong><span data-role=\"rating\">4.4</span><span data-role=\"label\">100% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://ultgo.com/la-com/ENGLISH/BX0KiiF3\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/12/ultima.webp\" alt=\"Ultima\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Ultima</strong><span data-role=\"rating\">4.4</span><span data-role=\"label\">100% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li></ul>\n</aside>",
+ "faq": [
+  {
+   "q": "Tiền Hoàn Phí Forex Theo Tháng Được Tính Thế Nào?",
+   "a": "Lấy số lot đã đóng nhân với mức hoàn mỗi lot của cặp tiền và loại tài khoản. Nếu có nhiều cặp, trader tính riêng từng cặp rồi cộng lại. Ví dụ, 10 lot EURUSD ở mức 8,10 USD mỗi lot cho ra 81,00 USD."
+  },
+  {
+   "q": "Hoàn Phí Forex Có Được Trả Khi Lệnh Thua Không?",
+   "a": "Có, vì hoàn phí tính trên khối lượng đã đóng chứ không phụ thuộc kết quả lời hay lỗ của lệnh, trừ lệnh bị sàn huỷ hoặc xử lý như lạm dụng theo điều kiện của sàn. Tuy nhiên, khoản hoàn không bù được lỗ nếu chiến lược thua. Trader chỉ nên coi đây là phần giảm chi phí giao dịch."
+  },
+  {
+   "q": "Mức Hoàn Phí Mỗi Lot Của Các Sàn Có Cố Định Không?",
+   "a": "Không. Mức hoàn phụ thuộc loại tài khoản, link đăng ký, cặp tiền và đôi khi spread thực tế, nên có thể thay đổi theo thời gian. Vì vậy, trader cần kiểm tra lại mức hiển thị trên trang sàn tại thời điểm mở tài khoản."
+  },
+  {
+   "q": "Nên Chọn Sàn Có Mức Hoàn Cao Nhất Không?",
+   "a": "Không nên chỉ dựa vào mức hoàn. Sàn hoàn cao có thể đi kèm spread rộng hơn, nên cần so chi phí thực mỗi lot sau khi trừ hoàn phí, cùng giờ và cùng loại tài khoản. Nếu thiếu dữ liệu cùng điều kiện, tốt hơn là chưa kết luận."
+  }
+ ],
+ "related": [
+  "loi-khi-mo-tai-khoan-exness-cach-xu-ly",
+  "trang-web-san-forex-khong-vao-duoc-tren-may-tinh",
+  "khong-nhan-duoc-ma-xac-minh-dang-nhap-san-forex"
+ ],
+ "alternates": {
+  "vi": "/vi/may-tinh-hoan-phi-forex-tinh-tien-hoan-moi-lot",
+  "en": "/en/forex-rebate-calculator-per-lot-monthly"
+ },
+ "blocks": [
+  "faq",
+  "table",
+  "top-brokers"
+ ],
+ "source": "https://backcom.io/vi/may-tinh-hoan-phi-forex-tinh-tien-hoan-moi-lot",
+ "listReadingMinutes": 12,
+ "images": [
+  "/assets/img/posts/media/2026/11/cong-thuc-tinh-hoan-phi-forex-theo-lot.webp",
+  "/assets/img/posts/media/2026/11/bang-tinh-mau-1-10-50-lot-moi-thang-2.webp",
+  "/assets/img/posts/media/2026/11/chi-phi-thuc-moi-lot-sau-hoan-phi-forex.webp",
+  "/assets/img/posts/uploads/2026/01/exness.webp",
+  "/assets/img/posts/uploads/2025/12/xm.webp",
+  "/assets/img/posts/uploads/2025/05/hfm.webp",
+  "/assets/img/posts/uploads/2026/03/idQAXq_VIl_logos.webp",
+  "/assets/img/posts/uploads/2026/08/ICMarkets.webp",
+  "/assets/img/posts/uploads/2026/04/vtmarkets.webp",
+  "/assets/img/posts/uploads/2026/04/ec-markets.webp",
+  "/assets/img/posts/uploads/2025/12/ultima.webp"
+ ]
+}

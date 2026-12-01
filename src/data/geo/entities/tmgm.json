@@ -1,0 +1,372 @@
+{
+  "slug": "tmgm",
+  "name": "TMGM",
+  "type": "broker",
+  "aliases": [
+    "Trademax",
+    "Trademax Global Limited",
+    "TradeMax Global Markets"
+  ],
+  "website": "https://www.tmgm.com",
+  "summary": {
+    "vi": "TMGM là thương hiệu môi giới forex và CFD của nhóm Trademax, hoạt động từ năm 2013, có pháp nhân được ASIC, VFSC, FSC Mauritius và FSA Seychelles cấp phép; tài khoản Edge và Classic nạp từ $100, đòn bẩy tới 1:1000. Backcom.io trả hoàn phí cố định theo lot hằng ngày.",
+    "en": "TMGM is the forex and CFD brand of the Trademax group, established in 2013, with entities licensed by ASIC, VFSC, the Mauritius FSC and the Seychelles FSA; Edge and Classic accounts start from $100 with leverage up to 1:1000. Backcom.io pays fixed per-lot rebates daily."
+  },
+  "fields": {
+    "founded": {
+      "value": 2013,
+      "source": "https://www.tmgm.com/en/trading/account-types",
+      "checked": "2026-12-01",
+      "note": "Page text: \"Established Since 2013\""
+    },
+    "regulators": {
+      "value": [
+        {
+          "name": "ASIC",
+          "country": "Australia",
+          "entity": "Trademax Australia Limited",
+          "license": "AFSL 436416",
+          "register_check": {
+            "register": null,
+            "result": "not checked on the regulator register"
+          }
+        },
+        {
+          "name": "VFSC",
+          "country": "Vanuatu",
+          "entity": "Trademax Global Limited",
+          "license": "40356",
+          "note": "Stated as registration number",
+          "register_check": {
+            "register": null,
+            "result": "not checked on the regulator register"
+          }
+        },
+        {
+          "name": "FSC",
+          "country": "Mauritius",
+          "entity": "Trademax Global Markets (International) Pty Ltd",
+          "license": "GB22201012",
+          "register_check": {
+            "register": null,
+            "result": "not checked on the regulator register"
+          }
+        },
+        {
+          "name": "FSA",
+          "country": "Seychelles",
+          "entity": "Trademax Global Markets (SE) Limited",
+          "license": "SD224",
+          "register_check": {
+            "register": "https://fsaseychelles.sc/regulated-entities/capital-markets",
+            "result": "Trademax Global Markets (SE) Limited listed under Securities Dealer; the list does not display licence numbers"
+          }
+        }
+      ],
+      "source": "https://www.tmgm.com/en",
+      "checked": "2026-12-01"
+    },
+    "min_deposit_usd": {
+      "value": 100,
+      "source": "https://www.tmgm.com/en/trading/account-types",
+      "checked": "2026-12-01",
+      "note": "Page text: \"Min Deposit From $100\""
+    },
+    "max_leverage": {
+      "value": "1:1000",
+      "source": "https://www.tmgm.com/en/trading/account-types",
+      "checked": "2026-12-01"
+    },
+    "platforms": {
+      "value": [
+        "MT4",
+        "MT5"
+      ],
+      "source": "https://www.tmgm.com/en/trading/account-types",
+      "checked": "2026-12-01"
+    },
+    "account_types": {
+      "value": [
+        {
+          "name": "EDGE",
+          "spread_from_pips": 0,
+          "max_leverage": "1:1000"
+        },
+        {
+          "name": "CLASSIC",
+          "spread_from_pips": 1,
+          "commission_per_lot_side_usd": 0,
+          "max_leverage": "1:1000"
+        }
+      ],
+      "source": "https://www.tmgm.com/en/trading/account-types",
+      "checked": "2026-12-01",
+      "note": "Edge commission not stated on this page"
+    },
+    "deposit_methods": {
+      "value": "Methods shown as logos; listed minimums $50–$1,000 per method, fees $0, processing instant to 0-3 hours; minimum deposit USD/AUD/NZD/CAD 100, EUR/GBP €100",
+      "source": "https://www.tmgm.com/en/trading/deposit-and-withdrawal",
+      "checked": "2026-12-01"
+    },
+    "restricted_regions": {
+      "value": "We are unable to offer accounts to visitors located in the United States.",
+      "source": "https://www.tmgm.com/en/trading/account-types",
+      "checked": "2026-12-01"
+    },
+    "backcom_referral_code": {
+      "value": "IB1750391361F",
+      "source": "https://backcom.io/vi/broker/tmgm",
+      "checked": "2026-12-01",
+      "note": "Standard link code; Classic IB1750391361G, Edge IB1750391361K, Pro IB1750391361I"
+    },
+    "backcom_rebate": {
+      "value": [
+        {
+          "account": "Standard",
+          "product": "XAUUSD",
+          "rebate": 18.4,
+          "unit": "USD/lot",
+          "basis": "fixed"
+        },
+        {
+          "account": "Pro",
+          "product": "XAUUSD",
+          "rebate": 8,
+          "unit": "USD/lot",
+          "basis": "fixed"
+        },
+        {
+          "account": "Classic",
+          "product": "XAUUSD",
+          "rebate": 3.2,
+          "unit": "USD/lot",
+          "basis": "fixed"
+        },
+        {
+          "account": "Edge",
+          "product": "XAUUSD",
+          "rebate": 1.6,
+          "unit": "USD/lot",
+          "basis": "fixed"
+        },
+        {
+          "account": "Standard",
+          "product": "XAGUSD",
+          "rebate": 18.4,
+          "unit": "USD/lot",
+          "basis": "fixed"
+        },
+        {
+          "account": "Pro",
+          "product": "XAGUSD",
+          "rebate": 8,
+          "unit": "USD/lot",
+          "basis": "fixed"
+        },
+        {
+          "account": "Classic",
+          "product": "XAGUSD",
+          "rebate": 3.2,
+          "unit": "USD/lot",
+          "basis": "fixed"
+        },
+        {
+          "account": "Edge",
+          "product": "XAGUSD",
+          "rebate": 1.6,
+          "unit": "USD/lot",
+          "basis": "fixed"
+        },
+        {
+          "account": "Standard",
+          "product": "Forex (all pairs)",
+          "rebate": 12,
+          "unit": "USD/lot",
+          "basis": "fixed"
+        },
+        {
+          "account": "Pro",
+          "product": "Forex (all pairs)",
+          "rebate": 1.6,
+          "unit": "USD/lot",
+          "basis": "fixed"
+        },
+        {
+          "account": "Classic",
+          "product": "Forex (all pairs)",
+          "rebate": 3.2,
+          "unit": "USD/lot",
+          "basis": "fixed"
+        },
+        {
+          "account": "Edge",
+          "product": "Forex (all pairs)",
+          "rebate": 1.6,
+          "unit": "USD/lot",
+          "basis": "fixed"
+        },
+        {
+          "account": "Standard",
+          "product": "Indices",
+          "rebate": 1.2,
+          "unit": "USD/lot",
+          "basis": "fixed"
+        },
+        {
+          "account": "Pro",
+          "product": "Indices",
+          "rebate": 1.2,
+          "unit": "USD/lot",
+          "basis": "fixed"
+        },
+        {
+          "account": "Classic",
+          "product": "Indices",
+          "rebate": 1.2,
+          "unit": "USD/lot",
+          "basis": "fixed"
+        },
+        {
+          "account": "Edge",
+          "product": "Indices",
+          "rebate": 1.2,
+          "unit": "USD/lot",
+          "basis": "fixed"
+        },
+        {
+          "account": "Standard",
+          "product": "Oil",
+          "rebate": 1.2,
+          "unit": "USD/lot",
+          "basis": "fixed"
+        },
+        {
+          "account": "Pro",
+          "product": "Oil",
+          "rebate": 1.2,
+          "unit": "USD/lot",
+          "basis": "fixed"
+        },
+        {
+          "account": "Classic",
+          "product": "Oil",
+          "rebate": 1.2,
+          "unit": "USD/lot",
+          "basis": "fixed"
+        },
+        {
+          "account": "Edge",
+          "product": "Oil",
+          "rebate": 1.2,
+          "unit": "USD/lot",
+          "basis": "fixed"
+        },
+        {
+          "account": "Standard",
+          "product": "Crypto CFDs",
+          "rebate": 1.2,
+          "unit": "USD/lot",
+          "basis": "fixed"
+        },
+        {
+          "account": "Pro",
+          "product": "Crypto CFDs",
+          "rebate": 1.2,
+          "unit": "USD/lot",
+          "basis": "fixed"
+        },
+        {
+          "account": "Classic",
+          "product": "Crypto CFDs",
+          "rebate": 1.2,
+          "unit": "USD/lot",
+          "basis": "fixed"
+        },
+        {
+          "account": "Edge",
+          "product": "Crypto CFDs",
+          "rebate": 1.2,
+          "unit": "USD/lot",
+          "basis": "fixed"
+        },
+        {
+          "account": "all",
+          "product": "US shares (1 lot = 1 share)",
+          "rebate": 0.016,
+          "unit": "USD/lot",
+          "basis": "fixed",
+          "source": "https://backcom.io/en/broker/tmgm"
+        },
+        {
+          "account": "all",
+          "product": "Hong Kong shares (1 lot = 100 shares)",
+          "rebate": 1.6,
+          "unit": "points/lot (converted at HKDUSD)",
+          "basis": "fixed",
+          "source": "https://backcom.io/en/broker/tmgm"
+        }
+      ],
+      "source": "https://backcom.io/vi/broker/tmgm",
+      "checked": "2026-12-01",
+      "note": "VI and EN tables identical; share rates from the EN guide table. Standard and Pro open only through their IB codes and have wider spreads than Classic. Cent account not in the table."
+    },
+    "backcom_rebate_basis": {
+      "value": "Fixed USD per closed lot by account type and product group (no IB-share percentage stated)",
+      "source": "https://backcom.io/en/broker/tmgm",
+      "checked": "2026-12-01"
+    },
+    "backcom_rates_effective": {
+      "value": "2026-11-27",
+      "source": "https://backcom.io/vi/broker/tmgm",
+      "checked": "2026-12-01"
+    },
+    "rebate_payout": {
+      "value": "daily",
+      "source": "https://backcom.io/vi/broker/tmgm",
+      "checked": "2026-12-01"
+    },
+    "rebate_payout_time": {
+      "value": "same day",
+      "source": "https://backcom.io/en/broker/tmgm",
+      "checked": "2026-12-01"
+    },
+    "rebate_payout_method": {
+      "value": "TMGM trading account (paid by TMGM)",
+      "source": "https://backcom.io/en/broker/tmgm",
+      "checked": "2026-12-01"
+    },
+    "rebate_min_payout_usd": {
+      "value": 0,
+      "source": "https://backcom.io/en/broker/tmgm",
+      "checked": "2026-12-01"
+    },
+    "rebate_exclusions": {
+      "value": [
+        "Trades placed before the account was linked to Backcom.io",
+        "Trades that TMGM excludes from partner commission under its own terms",
+        "Account types or instruments without a rate in the Backcom.io rebate table",
+        "Cent account"
+      ],
+      "source": "https://backcom.io/en/broker/tmgm",
+      "checked": "2026-12-01"
+    }
+  },
+  "unknown": [
+    "headquarters",
+    "withdrawal_methods",
+    "account_types.min_deposit_usd (per account)",
+    "backcom_ib_share_pct",
+    "rebate_payment_currency",
+    "backcom_traders_joined",
+    "vietnam_access"
+  ],
+  "sources": [
+    "https://backcom.io/en/broker/tmgm",
+    "https://www.tmgm.com/en/about/regulatory-supervision",
+    "https://www.tmgm.com/en/trading/account-types",
+    "https://www.tmgm.com/en",
+    "https://fsaseychelles.sc/regulated-entities/capital-markets",
+    "https://www.tmgm.com/en/trading/deposit-and-withdrawal",
+    "https://backcom.io/vi/broker/tmgm"
+  ]
+}

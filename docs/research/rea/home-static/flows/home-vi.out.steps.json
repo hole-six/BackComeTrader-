@@ -1,0 +1,368 @@
+[
+ {
+  "id": "load",
+  "do": "goto",
+  "t": 8,
+  "read": {
+   "chrome": "{\"theme\":\"dark\",\"htmlClass\":\"bc-rv\",\"padBottom\":\"78px\",\"rbH\":\"78px\",\"bcdcHidden\":false,\"ldtb\":true,\"ldtbCd\":null,\"rbHidden\":false,\"cookieBar\":false,\"counters\":[\"Chọn Sàn\",\"$398\",\"$4.776\"]}",
+   "calc": "{\"label\":\"Số lot giao dịch / tháng\\n50 lot\",\"val\":\"50\",\"min\":\"1\",\"max\":\"500\",\"valuetext\":null,\"live\":[\"$398\",\"$4.776\"],\"badge\":\"$7.96/lot\",\"notes\":[\"Ước tính theo mức hoàn $7.96/lot. Số thực tế tùy cặp tiền và loại tài khoản.\"],\"cta\":\"Nhận ~$398/tháng với Exness\",\"ctaHref\":\"https://go.backcom.io/exness?utm_source=web-vi&utm_medium=home_calc&utm_campaign=broker-exness\",\"lotsAttr\":\"50\",\"brokerAttr\":\"Exness\",\"chips\":\"Exness*,XM,Vantage,HFM,ECMarkets,IC Markets,VTMarkets,Ultima,Tickmill,TMGM\",\"rangeP\":\"9.819639278557114%\",\"pay\":\"0.77s\",\"runDur\":[\"0.66s/0s\"]}",
+   "compare": "{\"sub\":\"Trader tích cực · 50 lot/tháng\",\"checked\":[\"10 lot:false:-1\",\"50 lot:true:0\",\"200 lot:false:-1\"],\"rows\":[\"Bạn nhận lại mỗi tháng\\n\\nƯớc tính · Exness $7.96/lot\\n\\n$398/tháng\\n\\n≈ $4.776 mỗi năm\\n\\n$0\\n\\nBỏ lỡ ≈ $398 mỗi tháng\",\"Nhận Hoàn Phí Ngay\"]}",
+   "ls": "{\"ls\":{},\"ss\":{},\"cookies\":\"NEXT_LOCALE=vi; _ga=GA1.1.299716049.1796095240; _ga_8NLTVFVY00=GS2.1.s1796095240$o1$g1$t1796096241$j60$l0$h0\"}"
+  }
+ },
+ {
+  "id": "disclaimer-ok",
+  "do": "click",
+  "t": 10887,
+  "read": {
+   "chrome": "{\"theme\":\"dark\",\"htmlClass\":\"bc-rv\",\"padBottom\":\"78px\",\"rbH\":\"78px\",\"bcdcHidden\":true,\"ldtb\":true,\"ldtbCd\":null,\"rbHidden\":false,\"cookieBar\":true,\"counters\":[\"Chọn Sàn\",\"$398\",\"$4.776\"]}",
+   "ls": "{\"ls\":{\"bc_disc_v1\":\"1796096252910\"},\"ss\":{},\"cookies\":\"NEXT_LOCALE=vi; _ga=GA1.1.299716049.1796095240; _ga_8NLTVFVY00=GS2.1.s1796095240$o1$g1$t1796096241$j60$l0$h0\"}"
+  }
+ },
+ {
+  "id": "turbo-close",
+  "do": "click",
+  "t": 11912,
+  "read": {
+   "chrome": "{\"theme\":\"dark\",\"htmlClass\":\"bc-rv ldtb-off\",\"padBottom\":\"78px\",\"rbH\":\"78px\",\"bcdcHidden\":true,\"ldtb\":true,\"ldtbCd\":null,\"rbHidden\":false,\"cookieBar\":true,\"counters\":[\"Chọn Sàn\",\"$398\",\"$4.776\"]}",
+   "ls": "{\"ls\":{\"bc_disc_v1\":\"1796096252910\",\"bc_turbo_bar_until\":\"1796701053622\"},\"ss\":{},\"cookies\":\"NEXT_LOCALE=vi; _ga=GA1.1.299716049.1796095240; _ga_8NLTVFVY00=GS2.1.s1796095240$o1$g1$t1796096241$j60$l0$h0\"}"
+  }
+ },
+ {
+  "id": "riskbar-close",
+  "do": "click",
+  "t": 12422,
+  "read": {
+   "chrome": "{\"theme\":\"dark\",\"htmlClass\":\"bc-rv ldtb-off\",\"padBottom\":\"\",\"rbH\":\"0px\",\"bcdcHidden\":true,\"ldtb\":true,\"ldtbCd\":null,\"rbHidden\":true,\"cookieBar\":true,\"counters\":[\"Chọn Sàn\",\"$398\",\"$4.776\"]}",
+   "ls": "{\"ls\":{\"bc_disc_v1\":\"1796096252910\",\"bc_riskbar_v1\":\"1\",\"bc_turbo_bar_until\":\"1796701053622\"},\"ss\":{},\"cookies\":\"NEXT_LOCALE=vi; _ga=GA1.1.299716049.1796095240; _ga_8NLTVFVY00=GS2.1.s1796095240$o1$g1$t1796096241$j60$l0$h0\"}"
+  }
+ },
+ {
+  "id": "lots-home",
+  "do": "press",
+  "t": 13142,
+  "read": {
+   "calc": "{\"label\":\"Số lot giao dịch / tháng\\n1 lot\",\"val\":\"1\",\"min\":\"1\",\"max\":\"500\",\"valuetext\":null,\"live\":[\"$8\",\"$96\"],\"badge\":\"$7.96/lot\",\"notes\":[\"Ước tính theo mức hoàn $7.96/lot. Số thực tế tùy cặp tiền và loại tài khoản.\"],\"cta\":\"Nhận ~$8/tháng với Exness\",\"ctaHref\":\"https://go.backcom.io/exness?utm_source=web-vi&utm_medium=home_calc&utm_campaign=broker-exness\",\"lotsAttr\":\"1\",\"brokerAttr\":\"Exness\",\"chips\":\"Exness*,XM,Vantage,HFM,ECMarkets,IC Markets,VTMarkets,Ultima,Tickmill,TMGM\",\"rangeP\":\"0%\",\"pay\":\"1.30s\",\"runDur\":[\"0.66s/0s\"]}"
+  }
+ },
+ {
+  "id": "lots-right",
+  "do": "press",
+  "t": 14259,
+  "read": {
+   "calc": "{\"label\":\"Số lot giao dịch / tháng\\n2 lot\",\"val\":\"2\",\"min\":\"1\",\"max\":\"500\",\"valuetext\":null,\"live\":[\"$16\",\"$191\"],\"badge\":\"$7.96/lot\",\"notes\":[\"Ước tính theo mức hoàn $7.96/lot. Số thực tế tùy cặp tiền và loại tài khoản.\"],\"cta\":\"Nhận ~$16/tháng với Exness\",\"ctaHref\":\"https://go.backcom.io/exness?utm_source=web-vi&utm_medium=home_calc&utm_campaign=broker-exness\",\"lotsAttr\":\"2\",\"brokerAttr\":\"Exness\",\"chips\":\"Exness*,XM,Vantage,HFM,ECMarkets,IC Markets,VTMarkets,Ultima,Tickmill,TMGM\",\"rangeP\":\"0.2004008016032064%\",\"pay\":\"1.21s\",\"runDur\":[\"0.66s/0s\"]}"
+  }
+ },
+ {
+  "id": "lots-end",
+  "do": "press",
+  "t": 15356,
+  "read": {
+   "calc": "{\"label\":\"Số lot giao dịch / tháng\\n500 lot\",\"val\":\"500\",\"min\":\"1\",\"max\":\"500\",\"valuetext\":null,\"live\":[\"$3.980\",\"$47.760\"],\"badge\":\"$7.96/lot\",\"notes\":[\"Ước tính theo mức hoàn $7.96/lot. Số thực tế tùy cặp tiền và loại tài khoản.\"],\"cta\":\"Nhận ~$3.980/tháng với Exness\",\"ctaHref\":\"https://go.backcom.io/exness?utm_source=web-vi&utm_medium=home_calc&utm_campaign=broker-exness\",\"lotsAttr\":\"500\",\"brokerAttr\":\"Exness\",\"chips\":\"Exness*,XM,Vantage,HFM,ECMarkets,IC Markets,VTMarkets,Ultima,Tickmill,TMGM\",\"rangeP\":\"100%\",\"pay\":\"0.50s\",\"runDur\":[\"0.26s/0s\"]}"
+  }
+ },
+ {
+  "id": "lots-pagedown",
+  "do": "press",
+  "t": 16560,
+  "read": {
+   "calc": "{\"label\":\"Số lot giao dịch / tháng\\n450 lot\",\"val\":\"450\",\"min\":\"1\",\"max\":\"500\",\"valuetext\":null,\"live\":[\"$3.582\",\"$42.984\"],\"badge\":\"$7.96/lot\",\"notes\":[\"Ước tính theo mức hoàn $7.96/lot. Số thực tế tùy cặp tiền và loại tài khoản.\"],\"cta\":\"Nhận ~$3.582/tháng với Exness\",\"ctaHref\":\"https://go.backcom.io/exness?utm_source=web-vi&utm_medium=home_calc&utm_campaign=broker-exness\",\"lotsAttr\":\"450\",\"brokerAttr\":\"Exness\",\"chips\":\"Exness*,XM,Vantage,HFM,ECMarkets,IC Markets,VTMarkets,Ultima,Tickmill,TMGM\",\"rangeP\":\"89.97995991983969%\",\"pay\":\"0.50s\",\"runDur\":[\"0.26s/0s\"]}"
+  }
+ },
+ {
+  "id": "chip-2",
+  "do": "click",
+  "t": 17694,
+  "read": {
+   "calc": "{\"label\":\"Số lot giao dịch / tháng\\n450 lot\",\"val\":\"450\",\"min\":\"1\",\"max\":\"500\",\"valuetext\":null,\"live\":[\"$8.100\",\"$97.200\"],\"badge\":\"$18/lot\",\"notes\":[\"Ước tính theo mức hoàn $18/lot. Số thực tế tùy cặp tiền và loại tài khoản.\"],\"cta\":\"Nhận ~$8.100/tháng với XM\",\"ctaHref\":\"https://go.backcom.io/xm?utm_source=web-vi&utm_medium=home_calc&utm_campaign=broker-xm\",\"lotsAttr\":\"450\",\"brokerAttr\":\"XM\",\"chips\":\"Exness,XM*,Vantage,HFM,ECMarkets,IC Markets,VTMarkets,Ultima,Tickmill,TMGM\",\"rangeP\":\"89.97995991983969%\",\"pay\":\"0.50s\",\"runDur\":[\"0.24s/-0.09s\"]}"
+  }
+ },
+ {
+  "id": "chip-6",
+  "do": "click",
+  "t": 19001,
+  "read": {
+   "calc": "{\"label\":\"Số lot giao dịch / tháng\\n450 lot\",\"val\":\"450\",\"min\":\"1\",\"max\":\"500\",\"valuetext\":null,\"live\":[\"$1.800\",\"$21.600\"],\"badge\":\"$4/lot\",\"notes\":[\"Ước tính theo mức hoàn $4/lot. Số thực tế tùy cặp tiền và loại tài khoản.\"],\"cta\":\"Nhận ~$1.800/tháng với IC Markets\",\"ctaHref\":\"https://go.backcom.io/icmarkets?utm_source=web-vi&utm_medium=home_calc&utm_campaign=broker-icmarkets\",\"lotsAttr\":\"450\",\"brokerAttr\":\"IC Markets\",\"chips\":\"Exness,XM,Vantage,HFM,ECMarkets,IC Markets*,VTMarkets,Ultima,Tickmill,TMGM\",\"rangeP\":\"89.97995991983969%\",\"pay\":\"0.56s\",\"runDur\":[\"0.17s/-0.15s\"]}"
+  }
+ },
+ {
+  "id": "market-tab-2",
+  "do": "click",
+  "t": 20340,
+  "read": {
+   "s": "{\"sel\":[\"Forex10:false\",\"Crypto:true\",\"Chưa có tài khoản:true\",\"Đã có tài khoản:false\"],\"panels\":[\"false:Sàn Crypto Không Có Sẵn Ở Bản Tiếng Việt\\n\\nBackcom.io hiện không cung cấp nội dung giới thiệu sàn crypto bằng tiếng Việt.\",\"true:ExnessLên tới $34/lot100%XMLên tới $81/lot90%VantageLên tới $18/lot100%HFMLên tới $18/lot100%ECMarketsLên tới $38/lot100%IC MarketsLên tới $4/lot$4 / lotVTMarketsLên tới $64/lot100%UltimaLên tới $22.4\"]}"
+  }
+ },
+ {
+  "id": "market-tab-1",
+  "do": "click",
+  "t": 20889
+ },
+ {
+  "id": "picker-2",
+  "do": "click",
+  "t": 22541,
+  "read": {
+   "s": "{\"tabs\":\"false:-1,true:0,false:-1,false:-1,false:-1,false:-1,false:-1,false:-1,false:-1,false:-1\",\"card\":\"XM\\nĐối Tác Ưu Tiên\\n\\n★ 4.6 · 900+ Đã Tham Gia\\n\\n90%\\n\\nhoa hồng IB\\n\\nHoàn tối đa\\n$81/lot\\nChu kỳ trả\\nHàng ngày\\nNhận vào\\nVí My Wallet\\n\\nNền tảng: MT4 · MT5 · Web · iOS · Android\\n\\nHướng Dẫn Nhanh\\nVideo hướng dẫn\\nChưa có tài khoản\\nĐã có tài khoản\\n1\\nĐăng ký tài khoản XM qua link giới thiệu của Backcom.io (mã giới thiệu: BCGLOBAL).\\nĐăng Ký XM\\n\\nHoặc nhập mã giới thiệu khi đăng ký:\\n\\nMã Giới Thiệu:\\nBCGLOBAL\\nSao Chép\\n2\\nKYC (xác minh tài khoản) bằng 1 trong 3 loại giấy tờ: CCCD, Bằng Lái Xe hoặc Hộ Chiếu (Passport).\\n3\\nNạp tiền vào tài khoản và giao dịch như bình thường.\\nLưu ý: Nếu đăng ký bằng trình duyệt, hãy mở tab ẩn danh (Incognito) để tránh rớt link giới thiệu. Tốt nhất nên ưu tiên nhập mã giới thiệu “BCGLOBAL” khi đăng ký.\\nXem hướng dẫn chi tiết\\n\\nLưu ý: Backcom.io là đơn vị trung gian hoàn phí (cashback) độc lập, không kêu gọi đầu tư và không cam kết lợi nhuận. Là nền tảng toàn cầu, bạn có trách nhiệm tuân thủ pháp luật tại quốc gia nơi mình cư trú. Giao dịch Forex tiềm ẩn rủi ro cao. Xem chi tiết\\n: Cảnh Báo Rủi Ro\"}"
+  }
+ },
+ {
+  "id": "picker-have",
+  "do": "click",
+  "t": 23079,
+  "read": {
+   "s": "{\"card\":\"XM\\nĐối Tác Ưu Tiên\\n\\n★ 4.6 · 900+ Đã Tham Gia\\n\\n90%\\n\\nhoa hồng IB\\n\\nHoàn tối đa\\n$81/lot\\nChu kỳ trả\\nHàng ngày\\nNhận vào\\nVí My Wallet\\n\\nNền tảng: MT4 · MT5 · Web · iOS · Android\\n\\nHướng Dẫn Nhanh\\nVideo hướng dẫn\\nChưa có tài khoản\\nĐã có tài khoản\\nMã Giới Thiệu:\\nBCGLOBAL\\nSao Chép\\n1\\nĐăng ký tài khoản giao dịch XM mới trong phần Tổng Quan Về Tài Khoản.\\n2\\nChọn nền tảng giao dịch và loại tài khoản giao dịch.\\n3\\nThiết lập tài khoản và nhập mã giới thiệu BCGLOBAL để nhận hoàn phí mức tối đa XM cho phép (90% hoa hồng IB).\\n4\\nTạo mật khẩu cho ID tài khoản giao dịch mới.\\n5\\nHoàn tất và xác nhận chương trình Backcom XM.\\nXem hướng dẫn chi tiết\\n\\nLưu ý: Backcom.io là đơn vị trung gian hoàn phí (cashback) độc lập, không kêu gọi đầu tư và không cam kết lợi nhuận. Là nền tảng toàn cầu, bạn có trách nhiệm tuân thủ pháp luật tại quốc gia nơi mình cư trú. Giao dịch Forex tiềm ẩn rủi ro cao. Xem chi tiết\\n: Cảnh Báo Rủi Ro\",\"radios\":[]}"
+  }
+ },
+ {
+  "id": "picker-have-radio2",
+  "do": "click",
+  "t": 23653,
+  "error": "locator.click: Timeout 10000ms exceeded.",
+  "read": {
+   "s": "{\"card\":\"XM\\nĐối Tác Ưu Tiên\\n\\n★ 4.6 · 900+ Đã Tham Gia\\n\\n90%\\n\\nhoa hồng IB\\n\\nHoàn tối đa\\n$81/lot\\nChu kỳ trả\\nHàng ngày\\nNhận vào\\nVí My Wallet\\n\\nNền tảng: MT4 · MT5 · Web · iOS · Android\\n\\nHướng Dẫn Nhanh\\nVideo hướng dẫn\\nChưa có tài khoản\\nĐã có tài khoản\\nMã Giới Thiệu:\\nBCGLOBAL\\nSao Chép\\n1\\nĐăng ký tài khoản giao dịch XM mới trong phần Tổng Quan Về Tài Khoản.\\n2\\nChọn nền tảng giao dịch và loại tài khoản giao dịch.\\n3\\nThiết lập tài khoản và nhập mã giới thiệu BCGLOBAL để nhận hoàn phí mức tối đa XM cho phép (90% hoa hồng IB).\\n4\\nTạo mật khẩu cho ID tài khoản giao dịch mới.\\n5\\nHoàn tất và xác nhận chương trình Backcom XM.\\nXem hướng dẫn chi tiết\\n\\nLưu ý: Backcom.io là đơn vị trung gian hoàn phí (cashback) độc lập, không kêu gọi đầu tư và không cam kết lợi nhuận. Là nền tảng toàn cầu, bạn có trách nhiệm tuân thủ pháp luật tại quốc gia nơi mình cư trú. Giao dịch Forex tiềm ẩn rủi ro cao. Xem chi tiết\\n: Cảnh Báo Rủi Ro\",\"radios\":[]}"
+  }
+ },
+ {
+  "id": "picker-1",
+  "do": "click",
+  "t": 33670,
+  "read": {
+   "s": "{\"card\":\"Exness\\nĐối Tác Ưu Tiên\\n\\n★ 4.8 · 1,250+ Đã Tham Gia\\n\\n100%\\n\\nhoa hồng IB\\n\\nHoàn tối đa\\n$34/lot\\nChu kỳ trả\\nHàng ngày\\nNhận vào\\nTài khoản giao dịch\\n\\nNền tảng: MT4 · MT5 · Web · iOS · Android\\n\\nHướng Dẫn Nhanh\\nVideo hướng dẫn\\nChưa có tài khoản\\nĐã có tài khoản\\nMã Giới Thiệu:\\nbackcomio\\nSao Chép\\n\\nCách 1 — Khuyên dùng: tạo tài khoản mới bằng email khác\\n\\n1\\nĐăng ký tài khoản Exness mới qua link giới thiệu của Backcom.io (Mã: backcomio) bằng một địa chỉ email mới.\\n2\\nKYC bằng CCCD / Bằng lái xe / Hộ chiếu. Exness cho dùng cùng số điện thoại và giấy tờ xác minh cho nhiều tài khoản Exness (mỗi tài khoản một email riêng) — nên chỉ cần email mới là nhận được hoàn phí.\\n3\\nNạp tiền và giao dịch như bình thường.\\n\\nCách 2 — Chuyển đối tác (đổi IB) nếu không muốn tạo tài khoản mới\\n\\n1\\nĐăng nhập tài khoản Exness, vào mục Hồ sơ rồi chọn Chat trực tuyến.\\n2\\nGửi câu lệnh “Đổi đối tác” để yêu cầu thay đổi mã đối tác.\\n3\\nNhấn liên kết BOT gửi để mở bảng thay đổi đối tác; đăng nhập Exness rồi quay lại nhấn liên kết một lần nữa.\\n4\\nChọn lý do “Tín hiệu giao dịch”, dán link đối tác: https://one.toexness.com/a/backcomio.\\n5\\nNhấn Gửi và chờ Exness xem xét — thường 24–48 giờ có email kết quả. Exness có quyền chấp nhận hoặc từ chối yêu cầu đổi đối tác.\\n6\\nSau khi Exness duyệt, tạo tài khoản MT4/MT5 mới và giao dịch trên đó để nhận Backcom.\\nXem hướng dẫn chi tiết\\n\\nLưu ý: Backcom.io là đơn vị trung gian hoàn phí (cashback) độc lập, không kêu gọi đầu tư và không cam kết lợi nhuận. Là nền tảng toàn cầu, bạn có trách nhiệm tuâ\",\"copyBtns\":[\"Mã Giới Thiệu: backcomio|Mã Giới Thiệu:backcomioSao Chép\",\"Mã Giới Thiệu: backcomio|Mã Giới Thiệu:backcomioSao Chép\"]}"
+  }
+ },
+ {
+  "id": "copy-code",
+  "do": "click",
+  "t": 34178,
+  "read": {
+   "s": "[\"Mã Giới Thiệu:backcomioSao Chép\",\"Mã Giới Thiệu:backcomioĐã Sao Chép\"]"
+  }
+ },
+ {
+  "id": "copy-code-reset",
+  "do": "wait",
+  "t": 34514,
+  "read": {
+   "s": "[\"Mã Giới Thiệu:backcomioSao Chép\",\"Mã Giới Thiệu:backcomioSao Chép\"]"
+  }
+ },
+ {
+  "id": "picker-key-end",
+  "do": "press",
+  "t": 36285,
+  "read": {
+   "s": "9"
+  }
+ },
+ {
+  "id": "picker-key-down-wrap",
+  "do": "press",
+  "t": 36746,
+  "read": {
+   "s": "0"
+  }
+ },
+ {
+  "id": "compare-1",
+  "do": "click",
+  "t": 37155,
+  "read": {
+   "compare": "{\"sub\":\"Trader cá nhân · 10 lot/tháng\",\"checked\":[\"10 lot:true:0\",\"50 lot:false:-1\",\"200 lot:false:-1\"],\"rows\":[\"Bạn nhận lại mỗi tháng\\n\\nƯớc tính · Exness $7.96/lot\\n\\n$80/tháng\\n\\n≈ $955 mỗi năm\\n\\n$0\\n\\nBỏ lỡ ≈ $80 mỗi tháng\",\"Nhận Hoàn Phí Ngay\"]}"
+  }
+ },
+ {
+  "id": "compare-3",
+  "do": "click",
+  "t": 38606,
+  "read": {
+   "compare": "{\"sub\":\"Trader chuyên nghiệp · 200 lot/tháng\",\"checked\":[\"10 lot:false:-1\",\"50 lot:false:-1\",\"200 lot:true:0\"],\"rows\":[\"Bạn nhận lại mỗi tháng\\n\\nƯớc tính · Exness $7.96/lot\\n\\n$1.592/tháng\\n\\n≈ $19.104 mỗi năm\\n\\n$0\\n\\nBỏ lỡ ≈ $1.592 mỗi tháng\",\"Nhận Hoàn Phí Ngay\"]}"
+  }
+ },
+ {
+  "id": "compare-arrow-wrap",
+  "do": "press",
+  "t": 40017,
+  "read": {
+   "compare": "{\"sub\":\"Trader cá nhân · 10 lot/tháng\",\"checked\":[\"10 lot:true:0\",\"50 lot:false:-1\",\"200 lot:false:-1\"],\"rows\":[\"Bạn nhận lại mỗi tháng\\n\\nƯớc tính · Exness $7.96/lot\\n\\n$80/tháng\\n\\n≈ $955 mỗi năm\\n\\n$0\\n\\nBỏ lỡ ≈ $80 mỗi tháng\",\"Nhận Hoàn Phí Ngay\"]}"
+  }
+ },
+ {
+  "id": "faq-more",
+  "do": "click",
+  "t": 40376,
+  "read": {
+   "s": "{\"checked\":true,\"visible\":14,\"total\":14}"
+  }
+ },
+ {
+  "id": "faq-open-2",
+  "do": "click",
+  "t": 41117,
+  "read": {
+   "s": "[true,true,false,false,false,false,false,false,false,false,false,false,false,false]"
+  }
+ },
+ {
+  "id": "theme",
+  "do": "click",
+  "t": 41872,
+  "read": {
+   "s": "{\"theme\":\"light\",\"meta\":\"#eff1ea\",\"ls\":\"light\"}"
+  }
+ },
+ {
+  "id": "reload-persist",
+  "do": "reload",
+  "t": 42424,
+  "read": {
+   "chrome": "{\"theme\":\"light\",\"htmlClass\":\"ldtb-off bc-rv\",\"padBottom\":\"\",\"rbH\":\"\",\"bcdcHidden\":true,\"ldtb\":true,\"ldtbCd\":null,\"rbHidden\":true,\"cookieBar\":true,\"counters\":[\"Chọn Sàn\",\"$398\",\"$4.776\"]}",
+   "ls": "{\"ls\":{\"bc_disc_v1\":\"1796096252910\",\"bc_riskbar_v1\":\"1\",\"bc-theme\":\"light\",\"bc_turbo_bar_until\":\"1796701053622\"},\"ss\":{},\"cookies\":\"NEXT_LOCALE=vi; _ga=GA1.1.299716049.1796095240; _ga_8NLTVFVY00=GS2.1.s1796095240$o1$g1$t1796096284$j17$l0$h0\"}"
+  }
+ },
+ {
+  "id": "theme-back",
+  "do": "click",
+  "t": 45808,
+  "read": {
+   "s": "{\"theme\":\"dark\",\"ls\":\"dark\"}"
+  }
+ },
+ {
+  "id": "scroll-600",
+  "do": "scroll",
+  "t": 46204,
+  "read": {
+   "s": "{\"btt\":\"false\",\"headerCls\":\"bc-header-veil sticky top-2 z-40 mx-2 mt-2 h-16 sm:mx-3 sm:top-3 sm:mt-3\"}"
+  }
+ },
+ {
+  "id": "back-to-top",
+  "do": "click",
+  "t": 46739,
+  "read": {
+   "s": "{\"y\":0}"
+  }
+ },
+ {
+  "id": "mega-hover",
+  "do": "hover",
+  "t": 48337,
+  "read": {
+   "s": "{\"open\":[false,true,false,false],\"active\":null,\"text\":\"Sản Phẩm\\n\\nCheck Backcom\\n\\nTra cứu hoàn phí Exness, XM, Vantage\\n\\nExness\\nXM\\nVantage\\nHFM\\n\\nBackcom App & Bot\\n\\nTheo dõi hoàn phí realtime, bot Telegram tự động\\n\\nApp\\nBot\\nCopy Trading\\nSoon\\nSao chép giao dịch, vẫn nhận backcom\\nLamboEA\\nMới\\nApp MT5 cho Windows: hoàn phí, vào lệnh, bot, phanh rủi ro\"}"
+  }
+ },
+ {
+  "id": "mega-sub-hover",
+  "do": "hover",
+  "t": 48887,
+  "error": "locator.hover: Timeout 10000ms exceeded.",
+  "read": {
+   "s": "{\"active\":null,\"subs\":[]}"
+  }
+ },
+ {
+  "id": "mega-leave",
+  "do": "hover",
+  "t": 58902,
+  "read": {
+   "s": "0"
+  }
+ },
+ {
+  "id": "locale-open",
+  "do": "click",
+  "t": 59810,
+  "read": {
+   "s": "[\"en=/en\",\"vi=/vi*\",\"ko=/ko\",\"fr=/fr\",\"id=/id\",\"th=/th\",\"ja=/ja\",\"ms=/ms\",\"ar=/ar\",\"pt=/pt\",\"uz=/uz\",\"hi=/hi\",\"ur=/ur\",\"bn=/bn\",\"am=/am\"]"
+  }
+ },
+ {
+  "id": "locale-escape",
+  "do": "press",
+  "t": 60304,
+  "read": {
+   "s": "{\"open\":0,\"focus\":\"SUMMARY\"}"
+  }
+ },
+ {
+  "id": "mobile",
+  "do": "viewport",
+  "t": 60639,
+  "read": {
+   "s": "{\"sticky\":\"true\",\"href\":\"#san\",\"text\":\"Chọn Sàn & Nhận Hoàn Phí \"}"
+  }
+ },
+ {
+  "id": "mobile-scroll",
+  "do": "scroll",
+  "t": 61623,
+  "read": {
+   "s": "{\"sticky\":\"true\"}"
+  }
+ },
+ {
+  "id": "support-open",
+  "do": "click",
+  "t": 62344,
+  "error": "locator.click: Timeout 10000ms exceeded.",
+  "read": {
+   "s": "{\"exp\":\"false\",\"open\":false,\"links\":[\"/vi/go/telegram\",\"/vi/go/zalo\",\"/vi/go/whatsapp\"]}"
+  }
+ },
+ {
+  "id": "support-esc",
+  "do": "press",
+  "t": 72350,
+  "read": {
+   "s": "{\"open\":false}"
+  }
+ },
+ {
+  "id": "drawer-open",
+  "do": "click",
+  "t": 72686,
+  "read": {
+   "s": "{\"open\":true,\"text\":\"Trang Chủ\\nBackcom\\nSản Phẩm\\nCông Cụ\\nBlog\\nLiên Hệ\"}"
+  }
+ },
+ {
+  "id": "drawer-sub",
+  "do": "click",
+  "t": 73276,
+  "read": {
+   "s": "[false,true,false,false]"
+  }
+ },
+ {
+  "id": "drawer-esc",
+  "do": "press",
+  "t": 73677,
+  "read": {
+   "s": "false"
+  }
+ },
+ {
+  "id": "desktop",
+  "do": "viewport",
+  "t": 74018
+ },
+ {
+  "id": "scroll-top",
+  "do": "scroll",
+  "t": 74623
+ },
+ {
+  "id": "consult-hover",
+  "do": "hover",
+  "t": 75033
+ },
+ {
+  "id": "consult-open",
+  "do": "click",
+  "t": 77298,
+  "read": {
+   "s": "{\"url\":\"https://backcom.io/vi\",\"dialog\":[\"Đội Ngũ Backcom.io\\nTư vấn 1-1 miễn phí\\nĐăng Ký Tư Vấn Hoàn Phí\\n\\nĐể lại liên hệ, chúng tôi hướng dẫn bạn kích hoạt hoàn phí cho tài khoản đang dùng.\\n\\nTÊN CỦA BẠN\\nEMAIL\\nSỐ ĐIỆN THOẠI\\nTELEGRAM (NẾU CÓ)\\nSÀN BẠN ĐANG DÙNG\\nChọn sàn\\nExness\\nXM\\nVantage\\nHFM\\nIC Markets\\nEC Markets\\nVT Markets\\nUltima Markets\\nTickmill\\nTMGM\\nBinance\\nBybit\\nOKX\\nBingX\\nBitget\\nMEXC\\nKuCoin\\nBitunix\\nSàn Khác\\nWebsite\\nĐăng Ký Nhận Hoàn Phí\\n\\nThông tin chỉ dùng để tư vấn hoàn phí cho bạn. Chính Sách Bảo Mật\\n\\nMuốn nói chuyện ngay? Nhắn trực tiếp:\\n\\nZalo\\nTelegram\\nWhatsApp\\n\\n10K+ Trader Đã Tham Gia · $8.2M+ Đã Hoàn Lại\"],\"fields\":[\"BUTTON||button|||ĐỒNG Ý\",\"BUTTON||button|||Đóng\",\"INPUT|name|text|Nguyễn Văn A|req|\",\"INPUT|email|email|ban@email.com|req|\",\"INPUT|phone|tel|09xx xxx xxx|req|\",\"INPUT|telegram|text|@username||\",\"SELECT|exchange|select-one|||Chọn sànExnessXMVantageHFMIC MarketsEC MarketsVT M\",\"INPUT|website|text|||\",\"BUTTON||submit|||Đăng Ký Nhận Hoàn Phí\"],\"overflow\":\"hidden\"}"
+  }
+ }
+]

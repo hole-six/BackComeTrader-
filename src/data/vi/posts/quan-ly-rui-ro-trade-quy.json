@@ -1,0 +1,194 @@
+{
+ "slug": "quan-ly-rui-ro-trade-quy",
+ "lang": "vi",
+ "url": "/vi/quan-ly-rui-ro-trade-quy",
+ "title": "Quản Lý Rủi Ro Trade Quỹ: Sống Sót Qua Drawdown",
+ "seoTitle": "Quản Lý Rủi Ro Trade Quỹ 2026: Sống Sót Qua Drawdown",
+ "description": "Quản lý rủi ro trade quỹ 2026: daily drawdown tính từ mốc nào, max drawdown tĩnh hay trailing, và cách chia ngân sách rủi ro để không thủng giới hạn.",
+ "excerpt": "Quản lý rủi ro trade quỹ đúng cách: hiểu daily drawdown và max drawdown tính từ mốc nào,…",
+ "category": "trade-quy",
+ "categoryName": "Trade Quỹ",
+ "categories": [
+  "trade-quy",
+  "forex"
+ ],
+ "tags": [
+  "Forex"
+ ],
+ "author": "mrdat",
+ "reviewer": "",
+ "published": "2026-10-02",
+ "updated": "2026-10-02",
+ "publishedAt": "2026-10-02T09:27:37+00:00",
+ "updatedAt": "2026-10-02T09:29:55+00:00",
+ "readingMinutes": 20,
+ "cover": "/assets/img/posts/uploads/2026/09/quan-ly-rui-ro-trade-quy-song-sot-qua-drawdown-768x432.webp",
+ "coverAlt": "Quản Lý Rủi Ro Trade Quỹ: Sống Sót Qua Drawdown",
+ "coverCard": "/assets/img/posts/uploads/2026/09/quan-ly-rui-ro-trade-quy-song-sot-qua-drawdown-300x169.webp",
+ "summaryLabel": "Tóm tắt",
+ "summary": "Quản lý rủi ro trade quỹ đúng cách: hiểu daily drawdown và max drawdown tính từ mốc nào, rồi chia ngân sách rủi ro nhiều tầng để tài khoản không chạm giới hạn.",
+ "toc": [
+  {
+   "id": "quan-ly-rui-ro-khac-gi",
+   "text": "Quản lý rủi ro trade quỹ khác gì tài khoản cá nhân?",
+   "level": 2
+  },
+  {
+   "id": "vi_sao_rui_ro_2_moi_lenh_de_vuot_suc_chiu_dung_cua_quy",
+   "text": "Vì sao rủi ro 2% mỗi lệnh dễ vượt sức chịu đựng của quỹ?",
+   "level": 3
+  },
+  {
+   "id": "daily-drawdown-la-gi",
+   "text": "Daily drawdown là gì và quỹ tính như thế nào?",
+   "level": 2
+  },
+  {
+   "id": "vi_sao_lenh_chua_dong_van_co_the_lam_ban_rot",
+   "text": "Vì sao lệnh chưa đóng vẫn có thể làm bạn rớt?",
+   "level": 3
+  },
+  {
+   "id": "gio_reset_theo_gio_viet_nam_dung_lay_0000_tren_dien_thoai_lam_moc",
+   "text": "Giờ reset theo giờ Việt Nam: đừng lấy 00:00 trên điện thoại làm mốc",
+   "level": 3
+  },
+  {
+   "id": "max-drawdown-tinh-trailing",
+   "text": "Max drawdown: tĩnh, trailing và bẫy “lãi rồi vẫn rớt”",
+   "level": 2
+  },
+  {
+   "id": "max_drawdown_tinh_xac_dinh_san_tu_von_ban_dau",
+   "text": "Max drawdown tĩnh: xác định sàn từ vốn ban đầu",
+   "level": 3
+  },
+  {
+   "id": "trailing_drawdown_phai_biet_dinh_duoc_ghi_nhan_khi_nao",
+   "text": "Trailing drawdown: phải biết đỉnh được ghi nhận khi nào",
+   "level": 3
+  },
+  {
+   "id": "rut_loi_nhuan_roi_san_lo_co_doi_khong",
+   "text": "Rút lợi nhuận rồi, sàn lỗ có đổi không?",
+   "level": 3
+  },
+  {
+   "id": "ngan-sach-rui-ro-nhieu-tang",
+   "text": "Dựng ngân sách rủi ro nhiều tầng: từ giới hạn quỹ đến từng lệnh",
+   "level": 2
+  },
+  {
+   "id": "tinh_khoi_luong_lenh_tu_so_tien_chap_nhan_mat",
+   "text": "Tính khối lượng lệnh từ số tiền chấp nhận mất",
+   "level": 3
+  },
+  {
+   "id": "toan_phuc_hoi_khoan_lo_cang_sau_duong_ve_cang_dai",
+   "text": "Toán phục hồi: khoản lỗ càng sâu, đường về càng dài",
+   "level": 3
+  },
+  {
+   "id": "sau-tinh-huong-thung-drawdown",
+   "text": "Sáu tình huống làm thủng drawdown mà người mới dễ bỏ sót",
+   "level": 2
+  },
+  {
+   "id": "dang-trong-drawdown-lam-gi",
+   "text": "Đang trong drawdown thì làm gì? Quy trình ba mốc",
+   "level": 2
+  },
+  {
+   "id": "cau-hoi-thuong-gap",
+   "text": "Câu hỏi thường gặp về quản lý rủi ro trade quỹ",
+   "level": 2
+  },
+  {
+   "id": "daily_drawdown_la_gi_va_co_tinh_lenh_dang_mo_khong",
+   "text": "Daily drawdown là gì và có tính lệnh đang mở không?",
+   "level": 3
+  },
+  {
+   "id": "max_drawdown_tinh_va_trailing_khac_nhau_the_nao",
+   "text": "Max drawdown tĩnh và trailing khác nhau thế nào?",
+   "level": 3
+  },
+  {
+   "id": "vi_sao_toi_dang_lai_ma_van_rot_vi_trailing_drawdown",
+   "text": "Vì sao tôi đang lãi mà vẫn rớt vì trailing drawdown?",
+   "level": 3
+  },
+  {
+   "id": "nen_rui_ro_bao_nhieu_moi_lenh_khi_trade_quy",
+   "text": "Nên rủi ro bao nhiêu mỗi lệnh khi trade quỹ?",
+   "level": 3
+  },
+  {
+   "id": "cham_daily_drawdown_tren_tai_khoan_funded_co_mat_tai_khoan_khong",
+   "text": "Chạm daily drawdown trên tài khoản funded có mất tài khoản không?",
+   "level": 3
+  },
+  {
+   "id": "ket-luan",
+   "text": "Kết luận",
+   "level": 2
+  }
+ ],
+ "html": "<p><em>Cập nhật lần cuối: 24/09/2026. Cách tính tham chiếu của FTMO được kiểm tra ngày 24/09/2026; quy tắc của từng chương trình trade quỹ có thể thay đổi.</em></p>\n<p>Một tài khoản $100.000 từng lãi $6.000, nhưng lệnh vàng đang mở bất ngờ âm $5.200 lúc rạng sáng. Trader chưa đóng lệnh thua nào mà vẫn có thể vi phạm giới hạn lỗ ngày, vì quỹ theo dõi cả khoản lỗ đang chạy. <strong>Quản lý rủi ro trade quỹ</strong> vì thế bắt đầu từ việc hiểu quỹ tính <em>daily drawdown</em> và <em>max drawdown</em> ra sao, trước khi quyết định vào bao nhiêu lot.</p>\n<p><strong>Trong bài này:</strong></p>\n<ol><li>Bốn tầng giới hạn cần kiểm tra trước khi giao dịch</li><li>Daily drawdown được tính từ mốc nào và reset lúc mấy giờ</li><li>Max drawdown tĩnh, trailing và bẫy “đang lãi vẫn rớt”</li><li>Cách chia ngân sách rủi ro cho tài khoản $100.000</li><li>Sáu tình huống dễ làm thủng giới hạn</li><li>Quy trình xử lý khi tài khoản đang lỗ </li></ol>\n<h2 id=\"quan-ly-rui-ro-khac-gi\">Quản Lý Rủi Ro Trade Quỹ Khác Gì Tài Khoản Cá Nhân?</h2>\n<figure><img width=\"1024\" height=\"576\" src=\"/assets/img/posts/uploads/2026/09/quan-ly-rui-ro-trade-quy-khac-gi-tai-khoan-ca-nhan-1024x576.webp\" alt=\"Quản lý rủi ro trade quỹ khác tài khoản cá nhân ở chỗ có giới hạn lỗ bắt buộc của quỹ\" loading=\"lazy\" decoding=\"async\"><figcaption><em>Tài khoản quỹ bị ràng buộc bởi giới hạn lỗ do chương trình đặt ra; tài khoản cá nhân do trader tự quyết.</em></figcaption></figure>\n<p><strong>Quản lý rủi ro trade quỹ</strong> là giữ <em>equity</em> của tài khoản cách xa giới hạn lỗ ngày và giới hạn lỗ tổng do quỹ đặt ra. Equity bằng số dư cộng lãi hoặc lỗ của các lệnh đang mở, sau khi tính các chi phí áp dụng. Trader cần chia rủi ro thành giới hạn cho từng lệnh, từng ngày và toàn bộ tài khoản.</p>\n<p>Với tài khoản cá nhân, bạn có thể tự quyết định mức sụt giảm mình chấp nhận. Khi <strong>trade quỹ</strong>, một lần vi phạm quy tắc có thể khiến challenge hoặc tài khoản funded kết thúc. Mức 5% lỗ ngày và 10% lỗ tổng thường thấy trong các ví dụ chỉ là <strong>mức tham chiếu</strong>; hãy đọc đúng điều khoản của chương trình bạn tham gia.</p>\n<figure><div data-block=\"table\"><table><thead><tr><th>Tầng cần kiểm tra</th><th>Ví dụ hoặc cách áp dụng</th><th>Cần theo dõi điều gì?</th><th>Hệ quả có thể xảy ra</th></tr></thead><tbody><tr><td>Giới hạn lỗ ngày</td><td>FTMO 2-Step: 5%; FTMO 1-Step: 3% vốn ban đầu</td><td>Equity tại mọi thời điểm và mốc được tính lại mỗi ngày</td><td>Vi phạm quy tắc lỗ ngày</td></tr><tr><td>Giới hạn lỗ tổng</td><td>Ví dụ 10% vốn ban đầu; mốc có thể tĩnh hoặc trailing</td><td>Equity so với sàn lỗ của chương trình</td><td>Vi phạm quy tắc lỗ tổng</td></tr><tr><td>Quy tắc về kết quả giao dịch</td><td>Tùy chương trình, chẳng hạn quy tắc ngày lãi tốt nhất</td><td>Cách tính lợi nhuận để đạt mục tiêu hoặc đủ điều kiện nhận thưởng</td><td>Chưa đạt điều kiện dù tài khoản đang lãi</td></tr><tr><td>Số ngày giao dịch và quy tắc tài khoản</td><td>Tùy chương trình, giai đoạn challenge hay funded</td><td>Ngày giao dịch hợp lệ, hoạt động tài khoản và điều khoản riêng</td><td>Chưa hoàn thành giai đoạn hoặc phát sinh vi phạm khác</td></tr></tbody></table>\n</div>\n</figure>\n<p>Theo <a href=\"https://ftmo.com/en/trading-objectives/\" target=\"_blank\" rel=\"noopener\">Trading Objectives của FTMO</a>, 2-Step dùng mức lỗ ngày 5% và giới hạn lỗ tổng <strong>tĩnh</strong> 10% vốn ban đầu. 1-Step dùng mức lỗ ngày 3% và giới hạn lỗ tổng 10% theo cơ chế <strong>trailing cuối ngày</strong>. Cả hai đánh giá việc vi phạm dựa trên equity, có tính lệnh đang mở và chi phí.</p>\n<h3 id=\"vi_sao_rui_ro_2_moi_lenh_de_vuot_suc_chiu_dung_cua_quy\">Vì Sao Rủi Ro 2% Mỗi Lệnh Dễ Vượt Sức Chịu Đựng Của Quỹ?</h3>\n<p>Giả sử tài khoản trade quỹ $100.000 có giới hạn lỗ ngày $5.000. Ba lệnh thua liên tiếp, mỗi lệnh dự kiến mất $2.000, đã tạo mức lỗ <strong>$6.000</strong>. Bạn còn có thể chạm giới hạn sớm hơn nếu các lệnh mở cùng lúc, spread giãn hoặc giá khớp stop loss kém dự kiến.</p>\n<p>Quy tắc 1–2% thường được nhắc trong <a href=\"/vi/quan-ly-von-forex-va-cach-tinh-lot\">quản lý vốn forex và cách tính lot</a> cần được điều chỉnh theo giới hạn cụ thể của quỹ. Nếu mới tìm hiểu toàn cảnh <strong><a href=\"/vi/blog/trade-quy\">trade quỹ</a></strong>, hãy phân biệt ngay hai con số: <em>quỹ cho phép lỗ tối đa bao nhiêu</em> và <em>bạn tự cho phép mình lỗ bao nhiêu</em>. Con số thứ hai nên thấp hơn đáng kể.</p>\n<h2 id=\"daily-drawdown-la-gi\">Daily Drawdown Là Gì Và Quỹ Tính Như Thế Nào?</h2>\n<figure><img width=\"1024\" height=\"576\" src=\"/assets/img/posts/uploads/2026/09/daily-drawdown-la-gi-quy-tinh-the-nao-1024x576.webp\" alt=\"Daily drawdown là gì và quỹ tính từ mốc nào, reset vào giờ nào trong ngày\" loading=\"lazy\" decoding=\"async\"><figcaption><em>Daily drawdown tính theo equity và được đặt lại vào giờ reset của từng quỹ.</em></figcaption></figure>\n<p><strong>Daily drawdown là gì?</strong> Đó là giới hạn sụt giảm mà tài khoản được phép chịu trong một ngày giao dịch theo quy tắc của chương trình. Điều khó nằm ở <strong>mốc dùng để tính giới hạn</strong>, <strong>thời điểm bắt đầu ngày mới</strong> và việc quỹ kiểm tra <strong>equity</strong>, chứ không chỉ các lệnh đã đóng.</p>\n<p>Chẳng hạn, <a href=\"https://academy.ftmo.com/lesson/maximum-daily-loss/\" target=\"_blank\" rel=\"noopener\">FTMO Academy giải thích Maximum Daily Loss</a> của chương trình 2-Step bằng công thức:</p>\n<blockquote><p><strong>Sàn equity trong ngày = balance ghi nhận lúc 00:00 CE(S)T − 5% vốn mô phỏng ban đầu.</strong></p>\n</blockquote>\n<p>Với FTMO 1-Step, khoản trừ tương ứng là <strong>3% vốn ban đầu</strong>. Balance dùng làm mốc được ghi nhận lúc reset; sau đó equity được kiểm tra liên tục trong ngày. Lãi/lỗ chưa chốt, commission và swap đều có thể làm equity thay đổi.</p>\n<figure><div data-block=\"table\"><table><thead><tr><th>Câu hỏi cần đối chiếu</th><th>FTMO 2-Step</th><th>The5ers High Stakes</th></tr></thead><tbody><tr><td>Giới hạn lỗ ngày tham chiếu</td><td>5% vốn ban đầu</td><td>5% theo quy tắc của chương trình</td></tr><tr><td>Mốc đầu ngày</td><td>Balance ghi nhận lúc 00:00 CE(S)T</td><td>Balance hoặc equity đầu ngày, lấy mốc cao hơn theo mô tả High Stakes</td></tr><tr><td>Giá trị có thể gây vi phạm</td><td>Equity, gồm lệnh mở và chi phí</td><td>Cần theo dõi equity và quy tắc hiện trên dashboard</td></tr><tr><td>Giờ bắt đầu ngày mới</td><td>00:00 CE(S)T</td><td>Theo giờ server áp dụng cho chương trình</td></tr><tr><td>Việc trader nên làm</td><td>Ghi lại sàn equity mới sau mỗi lần reset</td><td>Xác nhận mốc và giờ reset trong điều khoản, dashboard trước khi giao dịch</td></tr></tbody></table>\n</div>\n</figure>\n<p>The5ers công bố High Stakes có giới hạn lỗ tổng 10% từ balance ban đầu và giới hạn lỗ ngày 5% lấy theo balance hoặc equity tại thời điểm xác định mốc đầu ngày, tùy giá trị nào cao hơn. Vì trang trợ giúp có thể thay đổi theo chương trình, đừng mang công thức FTMO sang áp dụng cho The5ers hoặc ngược lại.</p>\n<p>Ví dụ rõ nhất cho FTMO 2-Step: tài khoản vốn ban đầu $100.000, balance tại giờ reset là $110.000. Sàn equity của ngày mới bằng <strong>$110.000 − $5.000 = $105.000</strong>. Nếu lệnh đang mở kéo equity xuống dưới sàn này, tài khoản vi phạm quy tắc lỗ ngày, dù tổng thể vẫn cao hơn vốn ban đầu.</p>\n<h3 id=\"vi_sao_lenh_chua_dong_van_co_the_lam_ban_rot\">Vì Sao Lệnh Chưa Đóng Vẫn Có Thể Làm Bạn Rớt?</h3>\n<p>Giả sử bạn đã đóng một lệnh lỗ $1.500 và còn hai lệnh đang mở, mỗi lệnh âm $1.600. Tổng tác động lên equity là <strong>−$4.700</strong>, chưa tính phí. Một nhịp giá quét thêm $400 khiến equity giảm tổng cộng $5.100; với mốc lỗ ngày $5.000, giới hạn đã bị xuyên thủng trước khi bạn kịp đóng lệnh.</p>\n<p>Đây là lý do không thể nhìn riêng ô <em>Balance</em> trên MT4/MT5 để kết luận tài khoản còn an toàn. <a href=\"https://ftmo.com/en/blog/watch-out-for-open-losses/\" target=\"_blank\" rel=\"noopener\">FTMO cũng lưu ý về khoản lỗ của lệnh đang mở</a>: khi theo dõi quy tắc, biến động của equity mới là điều phải để mắt tới.</p>\n<h3 id=\"gio_reset_theo_gio_viet_nam_dung_lay_0000_tren_dien_thoai_lam_moc\">Giờ Reset Theo Giờ Việt Nam: Đừng Lấy 00:00 Trên Điện Thoại Làm Mốc</h3>\n<p>FTMO reset lúc <strong>00:00 CE(S)T</strong>. Quy đổi sang Việt Nam là khoảng <strong>05:00 khi châu Âu dùng giờ mùa hè (CEST)</strong> hoặc <strong>06:00 khi dùng giờ tiêu chuẩn (CET)</strong>. Hãy kiểm tra bộ chuyển múi giờ trong khu vực tài khoản trade quỹ vì ngày đổi giờ làm mốc này dịch đi một tiếng.</p>\n<p>Nếu một quỹ khác ghi “00:00 giờ server”, bạn còn phải biết server đó đang dùng UTC+2, UTC+3 hay múi giờ khác. Một lệnh giữ qua lúc reset có thể khiến sàn lỗ ngày mới thay đổi trong khi khoản lỗ nổi vẫn còn nguyên. Trước mỗi phiên, hãy đọc <strong>giới hạn hiện tại trên dashboard</strong>, không tính nhẩm theo lịch Việt Nam.</p>\n<h2 id=\"max-drawdown-tinh-trailing\">Max Drawdown: Tĩnh, Trailing Và Bẫy “Lãi Rồi Vẫn Rớt”</h2>\n<p><em>Max drawdown</em> trong quy tắc quỹ là giới hạn lỗ tổng của tài khoản. Đừng chỉ nhìn tỷ lệ “10%”: cần biết <strong>sàn lỗ đứng yên hay tăng theo thành tích</strong> và quỹ lấy đỉnh từ balance hay equity, theo thời gian thực hay cuối ngày. Hai chi tiết này quyết định khoảng cách an toàn mà <strong>quản lý rủi ro trade quỹ</strong> buộc bạn phải giữ trước sàn lỗ.</p>\n<figure><div data-block=\"table\"><table><thead><tr><th>Cơ chế minh họa trên tài khoản $100.000</th><th>Khi bắt đầu</th><th>Khi mốc tham chiếu lên $106.000</th><th>Nếu equity về $95.000</th></tr></thead><tbody><tr><td>Tĩnh, giới hạn 10% vốn ban đầu</td><td>Sàn $90.000</td><td>Vẫn $90.000</td><td>Chưa chạm sàn lỗ tổng</td></tr><tr><td>Trailing 10% <strong>của đỉnh $106.000</strong></td><td>Sàn $90.000</td><td>Sàn $95.400</td><td>Đã xuống dưới sàn</td></tr><tr><td>Trailing với <strong>khoản lỗ cố định $10.000</strong></td><td>Sàn $90.000</td><td>Sàn $96.000</td><td>Đã xuống dưới sàn</td></tr></tbody></table>\n</div>\n</figure>\n<p>Hai hàng trailing là <strong>hai công thức minh họa khác nhau</strong>, không phải một quy tắc chung. Quỹ có thể dùng đỉnh equity trong ngày, balance cuối ngày hoặc một cách tính riêng. Bạn phải đọc công thức của đúng gói tài khoản.</p>\n<h3 id=\"max_drawdown_tinh_xac_dinh_san_tu_von_ban_dau\">Max Drawdown Tĩnh: Xác Định Sàn Từ Vốn Ban Đầu</h3>\n<p>Với tài khoản $100.000 và sàn tĩnh $90.000, việc balance từng tăng lên $106.000 không tự kéo sàn lỗ tổng lên. FTMO <strong>2-Step</strong> là ví dụ: giới hạn lỗ tổng 10% được trừ khỏi vốn mô phỏng ban đầu; tài khoản vi phạm nếu equity xuống dưới sàn quy định.</p>\n<p>Sàn cố định giúp dễ theo dõi, nhưng khoản lãi hiện có không thay thế giới hạn lỗ ngày. Một trader trade quỹ đang lãi vẫn có thể rớt trong một phiên nếu để equity giảm quá mức cho phép của <strong>ngày đó</strong>.</p>\n<h3 id=\"trailing_drawdown_phai_biet_dinh_duoc_ghi_nhan_khi_nao\">Trailing Drawdown: Phải Biết Đỉnh Được Ghi Nhận Khi Nào</h3>\n<p><strong>Trailing drawdown</strong> khiến sàn lỗ tổng dịch lên sau khi tài khoản tạo mốc cao mới theo cách quỹ quy định. Điểm dễ nhầm là nhiều người nghe “trailing 10%” rồi tự suy ra quỹ luôn lấy 10% của đỉnh equity. Công thức thực tế có thể là <strong>đỉnh balance cuối ngày trừ một khoản cố định bằng 10% vốn ban đầu</strong>.</p>\n<p>FTMO <strong>1-Step</strong> là ví dụ cần đọc đúng: giới hạn lỗ tổng được tính từ <strong>balance cao nhất đã ghi nhận tại các mốc 00:00 CE(S)T</strong>, hoặc vốn ban đầu nếu giá trị này cao hơn, rồi trừ <strong>10% vốn ban đầu</strong>. Sàn chỉ có thể tăng, không giảm. Với tài khoản $100.000, nếu balance cao nhất được ghi nhận cuối ngày là $106.000 thì sàn thành <strong>$96.000</strong>; equity về $95.000 sẽ vi phạm, dù vẫn cao hơn $100.000? Không: $95.000 đã thấp hơn cả vốn ban đầu. Ví dụ có ý nghĩa hơn là khi sàn tăng tới <strong>$102.000</strong> sau một mốc balance $112.000: equity về $101.500 vẫn <strong>cao hơn vốn ban đầu</strong> nhưng đã vi phạm.</p>\n<p>Khi kiểm tra trailing drawdown, hãy ghi ba số cạnh nhau: <strong>đỉnh được quỹ công nhận, sàn lỗ tổng hiện tại và khoảng cách từ equity đến sàn</strong>. Khoảng cách cuối cùng mới là dư địa giao dịch thực tế.</p>\n<h3 id=\"rut_loi_nhuan_roi_san_lo_co_doi_khong\">Rút Lợi Nhuận Rồi, Sàn Lỗ Có Đổi Không?</h3>\n<p>Không có đáp án chung cho mọi chương trình trade quỹ. FTMO nêu riêng rằng khi rút Reward và được cấp FTMO Account mới theo cơ chế 1-Step, giới hạn Maximum Loss được reset về mốc ngày đầu. Một chương trình khác có thể xử lý payout và buffer theo cách khác. Vì vậy, trước khi rút, hãy kiểm tra <strong>balance sau payout, sàn lỗ sau payout và điều khoản tài khoản funded</strong>.</p>\n<h2 id=\"ngan-sach-rui-ro-nhieu-tang\">Dựng Ngân Sách Rủi Ro Nhiều Tầng: Từ Giới Hạn Quỹ Đến Từng Lệnh</h2>\n<p>Biết <strong>daily drawdown là gì</strong> mới giúp bạn tránh sai công thức; để sống sót lâu hơn, bạn cần một mức dừng <strong>do chính mình đặt ra trước giới hạn của quỹ</strong>. Một khung thận trọng để thử nghiệm là dùng khoảng một nửa giới hạn lỗ ngày làm <em>daily stop</em>. Đây là quy tắc tự quản, không phải yêu cầu của FTMO hay bất kỳ quỹ nào — và cũng là lớp đệm cốt lõi khi <strong>quản lý rủi ro trade quỹ</strong>.</p>\n<p>Giả sử tài khoản trade quỹ $100.000 có giới hạn lỗ ngày $5.000 và lỗ tổng tĩnh $10.000. Bảng dưới đây là <strong>kế hoạch mẫu</strong>, tính từ vốn ban đầu và phải điều chỉnh nếu sàn thực tế thay đổi.</p>\n<figure><div data-block=\"table\"><table><thead><tr><th>Tầng</th><th>Giới hạn của quỹ</th><th>Ngân sách tự đặt</th><th>Quy ra USD</th><th>Hành động khi đạt mốc tự đặt</th></tr></thead><tbody><tr><td>Mỗi lệnh</td><td>Không suy ra từ mức lỗ ngày</td><td>0,5% vốn ban đầu</td><td>$500</td><td>Không nới stop loss để giữ lệnh</td></tr><tr><td>Mỗi ngày</td><td>5%</td><td>2,5%</td><td>$2.500</td><td>Ngừng mở lệnh cho đến kỳ reset tiếp theo</td></tr><tr><td>Mỗi tuần</td><td>Không áp dụng trong ví dụ</td><td>4%</td><td>$4.000</td><td>Nghỉ giao dịch và xem lại nhật ký</td></tr><tr><td>Toàn tài khoản</td><td>10% tĩnh</td><td>6%</td><td>$6.000</td><td>Dừng đánh giá chiến lược, không cố gỡ</td></tr></tbody></table>\n</div>\n</figure>\n<p>Đặt một mốc cảnh báo sớm trước <em>daily stop</em>, chẳng hạn khi lỗ trong ngày tới $1.500. Mốc này cho bạn thời gian kiểm tra lệnh đang mở, phí và rủi ro cộng dồn. Đừng đợi equity cách sàn của quỹ vài chục USD mới xử lý: spread hoặc trượt giá có thể xóa khoảng đệm đó.</p>\n<h3 id=\"tinh_khoi_luong_lenh_tu_so_tien_chap_nhan_mat\">Tính Khối Lượng Lệnh Từ Số Tiền Chấp Nhận Mất</h3>\n<p>Công thức cơ bản là:</p>\n<blockquote><p><strong>Khối lượng (lot) = số USD chấp nhận rủi ro ÷ (khoảng stop loss tính bằng pip × giá trị USD của một pip trên một lot).</strong></p>\n</blockquote>\n<p>Ví dụ giả định giao dịch EURUSD, 1 lot tiêu chuẩn có giá trị khoảng $10/pip trong điều kiện tính phù hợp với tài khoản USD. Với ngân sách <strong>$500</strong> và stop loss <strong>25 pip</strong>, khối lượng tham khảo là <strong>$500 ÷ (25 × $10) = 2 lot</strong>. Cần tính lại nếu đồng tiền tài khoản, sản phẩm hoặc quy cách hợp đồng khác; vàng không thể tự động dùng giá trị pip này.</p>\n<p>Bạn có thể dùng <a href=\"/vi/tools/position-size-calculator\">công cụ tính khối lượng vào lệnh</a> trước khi đặt lệnh. Nếu cần ví dụ lot theo các cỡ tài khoản và cách tổ chức cả quá trình thi, xem thêm <a href=\"/vi/cach-vuot-challenge-quy\">cách vượt challenge quỹ</a>. Bài này tập trung vào <strong>ngân sách và khoảng cách tới giới hạn</strong>, thay vì lặp lại bảng lot.</p>\n<h3 id=\"toan_phuc_hoi_khoan_lo_cang_sau_duong_ve_cang_dai\">Toán Phục Hồi: Khoản Lỗ Càng Sâu, Đường Về Càng Dài</h3>\n<p>Khi tài khoản giảm <strong>x%</strong>, tỷ lệ tăng cần thiết để quay lại mốc cũ là <strong>x / (1 − x)</strong>, với <em>x</em> viết dưới dạng số thập phân:</p>\n<figure><div data-block=\"table\"><table><thead><tr><th>Mức giảm</th><th>Mức tăng cần để về mốc ban đầu</th></tr></thead><tbody><tr><td>5%</td><td>Khoảng 5,3%</td></tr><tr><td>10%</td><td>Khoảng 11,1%</td></tr><tr><td>20%</td><td>25%</td></tr></tbody></table>\n</div>\n</figure>\n<p>Nếu mỗi lệnh mất <strong>0,5% vốn ban đầu</strong>, mười lệnh thua liên tiếp tương đương khoảng <strong>−5%</strong>, giả sử khoản lỗ mỗi lệnh được kiểm soát đúng như dự kiến. Ở mức <strong>2%</strong>, chỉ năm lệnh thua đã là <strong>−10%</strong>. Trong thực tế, tài khoản còn có thể vi phạm giới hạn lỗ ngày trước khi chuỗi đó kết thúc.</p>\n<p><a href=\"https://en.wikipedia.org/wiki/Kelly_criterion\" target=\"_blank\" rel=\"noopener\">Tiêu chí Kelly</a> mô tả cách xác định tỷ lệ đặt cược từ lợi thế và xác suất của một chiến lược, nhưng trader phải <strong>ước lượng</strong> các đầu vào ấy từ dữ liệu giao dịch. Khi bị ràng buộc bởi sàn lỗ ngày và sàn lỗ tổng, hãy ưu tiên khối lượng có thể chịu được chuỗi thua cùng sai số của ước lượng, thay vì coi một tỷ lệ toán học là mức lot bắt buộc.</p>\n<h2 id=\"sau-tinh-huong-thung-drawdown\">Sáu Tình Huống Làm Thủng Drawdown Mà Người Mới Dễ Bỏ Sót</h2>\n<figure><img width=\"1024\" height=\"576\" src=\"/assets/img/posts/uploads/2026/09/sau-tinh-huong-lam-thung-drawdown-1024x576.webp\" alt=\"Sáu tình huống làm thủng drawdown khi trade quỹ mà người mới dễ bỏ sót\" loading=\"lazy\" decoding=\"async\"><figcaption><em>Sáu tình huống thường làm tài khoản chạm giới hạn lỗ mà trader mới ít để ý.</em></figcaption></figure>\n<p><strong>1. Lệnh âm qua giờ tin.</strong> Một lệnh chưa đóng vẫn kéo equity xuống. Giá giật trong vài giây quanh NFP hoặc FOMC có thể chạm sàn trước khi stop loss khớp như dự tính. Hãy kiểm tra <a href=\"/vi/tools/economic-calendar\">lịch kinh tế</a>, giảm rủi ro trước tin và đọc quy định giao dịch tin của quỹ. </p>\n<p><strong>2. Nhiều lệnh nhưng chỉ có một hướng cược.</strong> Mua EURUSD, mua GBPUSD và mua vàng có thể cùng chịu tác động khi USD tăng mạnh. Ba lệnh dự kiến rủi ro 0,5% tạo mức lỗ tiềm năng cộng dồn 1,5%, thậm chí lớn hơn nếu giá trượt. Hãy ghi rủi ro theo <strong>nhóm lệnh tương quan</strong>, không chỉ theo từng mã.</p>\n<p><strong>3. Gap làm stop loss khớp xa mức đặt.</strong> Mức SL là giá bạn yêu cầu hệ thống thực hiện, không phải lời bảo đảm luôn khớp đúng giá đó. Nếu giữ lệnh qua cuối tuần hoặc sự kiện lớn, hãy tính tới khả năng khoảng lỗ thực tế vượt ngân sách ban đầu; quy định giữ lệnh qua tuần cũng cần được kiểm tra riêng.</p>\n<p><strong>4. Swap và commission ăn vào khoảng đệm.</strong> Equity phản ánh chi phí giao dịch, nên một tài khoản sát sàn có thể bị đẩy xuống thêm ngay cả khi giá không đi xa. Trước khi giữ lệnh nhiều đêm, hãy xem thông số sản phẩm, chi phí dự kiến và khoản đệm còn lại trên dashboard.</p>\n<p><strong>5. Nhầm giờ reset hoặc nhầm mốc so sánh.</strong> Bạn nghĩ ngày mới đã bắt đầu theo giờ Việt Nam, trong khi quỹ vẫn tính phiên cũ. Hoặc bạn lấy balance hiện tại trừ 5%, dù quỹ dùng balance tại giờ reset trừ <strong>5% vốn ban đầu</strong>. Cách phòng tránh là lưu sàn lỗ ngày hiển thị sau mỗi lần reset và kiểm tra lại trước lệnh đầu tiên.</p>\n<p><strong>6. Tăng lot sau chuỗi thắng.</strong> Balance tăng có thể kéo sàn trailing lên trong chương trình áp dụng cơ chế ấy. Việc tăng lot đúng lúc khoảng cách từ equity đến sàn thu hẹp sẽ làm một lệnh thua xóa thành quả nhanh hơn bạn tưởng. Nếu giao dịch <a href=\"/vi/scalping-la-gi-giao-dich-luot-song\">chiến lược scalping</a>, càng cần cộng rủi ro của các lệnh mở sát nhau và kiểm tra quy tắc của quỹ quanh giờ tin.</p>\n<p>Cả sáu tình huống trade quỹ đều dẫn về một phép kiểm tra: <strong>nếu kịch bản xấu xảy ra trước khi mình kịp đóng lệnh, equity còn cách sàn của quỹ bao nhiêu?</strong> Nếu không tính được khoảng cách đó, khối lượng lệnh đang quá khó kiểm soát.</p>\n<h2 id=\"dang-trong-drawdown-lam-gi\">Đang Trong Drawdown Thì Làm Gì? Quy Trình Ba Mốc</h2>\n<figure><img width=\"1024\" height=\"576\" src=\"/assets/img/posts/uploads/2026/09/dang-trong-drawdown-thi-lam-gi-quy-trinh-ba-moc-1024x576.webp\" alt=\"Đang trong drawdown thì làm gì: quy trình ba mốc để giảm rủi ro và phục hồi tài khoản\" loading=\"lazy\" decoding=\"async\"><figcaption><em>Quy trình ba mốc khi tài khoản đang lỗ: giảm rủi ro, dừng đánh giá, rồi quay lại.</em></figcaption></figure>\n<p>Khi trade quỹ, một quy trình định trước giúp bạn không phải ra quyết định trong lúc muốn “gỡ”. Với tài khoản $100.000, sàn lỗ tổng tĩnh $90.000, có thể dùng ba mốc <strong>tự quản</strong> sau. Nếu chương trình dùng trailing, hãy thay các con số bằng khoảng cách tới <strong>sàn trailing hiện tại</strong>.</p>\n<ol><li><strong>Tài khoản giảm 3% còn $97.000:</strong> giảm ngân sách mỗi lệnh từ $500 xuống $250. Chỉ giao dịch setup đáp ứng đầy đủ điều kiện trong kế hoạch; giới hạn số lệnh mỗi ngày để không cộng dồn rủi ro.</li><li><strong>Tài khoản giảm 5% còn $95.000:</strong> tạm dừng hai ngày giao dịch. Xem lại mười lệnh gần nhất: lỗ đến từ chiến lược, vào sai thời điểm, các lệnh tương quan hay khối lượng vượt kế hoạch?</li><li><strong>Tài khoản giảm 6% còn $94.000:</strong> chạm giới hạn tự đặt cho toàn tài khoản. Dừng challenge để đánh giá lại. Nếu là tài khoản funded và quy tắc cho phép tiếp tục, chỉ cân nhắc giao dịch với quy mô nhỏ hơn sau khi đã xác định nguyên nhân; đừng tăng lot để về hòa vốn.</li></ol>\n<p>Cuối mỗi ngày trade quỹ, nhật ký nên có bốn số: <strong>balance tại giờ reset, equity thấp nhất trong ngày, sàn lỗ ngày và sàn lỗ tổng hiện hành</strong>. Ghi thêm lệnh nào khiến khoảng đệm thu hẹp, kể cả khi cuối cùng lệnh ấy có lãi. Nhờ đó, bạn phát hiện thói quen nguy hiểm trước khi nhận thông báo vi phạm.</p>\n<p>Trước khi trả phí challenge trade quỹ, hãy thử tuân thủ cùng ngân sách trên tài khoản luyện tập trong một đến hai tháng và đánh giá <strong>mức độ giữ kỷ luật</strong>, không chỉ lợi nhuận. Nếu chọn giao dịch tài khoản cá nhân, bạn có thể tham khảo <a href=\"/vi/so-sanh-hoan-phi-cac-san\">bảng so sánh hoàn phí các sàn</a> để xem chi phí. Khi chọn chương trình thử thách, đối chiếu thêm điều kiện tiếp nhận và quy tắc của từng <a href=\"/vi/quy-cap-von-uy-tin\">quỹ cấp vốn uy tín cho trader Việt</a>.</p>\n<h2 id=\"cau-hoi-thuong-gap\">Câu Hỏi Thường Gặp Về Quản Lý Rủi Ro Trade Quỹ</h2>\n<div data-block=\"faq\"><details open><summary><h3 id=\"daily_drawdown_la_gi_va_co_tinh_lenh_dang_mo_khong\">Daily Drawdown Là Gì Và Có Tính Lệnh Đang Mở Không?</h3>\n</summary><div data-role=\"answer\"><p>Đó là giới hạn lỗ cho một ngày giao dịch theo công thức của quỹ. Với FTMO, tài khoản vi phạm khi <strong>equity</strong> xuống dưới sàn lỗ ngày; equity tính cả lãi/lỗ của lệnh đang mở, swap và commission. Mốc đầu ngày cùng giờ reset có thể khác giữa các chương trình. Vì vậy, ngay cả khi chưa đóng lệnh thua, bạn vẫn phải theo dõi equity và sàn hiện hành trên dashboard. Đây là con số đầu tiên cần nắm khi <strong>quản lý rủi ro trade quỹ</strong>.</p>\n</div>\n</details>\n<details><summary><h3 id=\"max_drawdown_tinh_va_trailing_khac_nhau_the_nao\">Max Drawdown Tĩnh Và Trailing Khác Nhau Thế Nào?</h3>\n</summary><div data-role=\"answer\"><p>Với cơ chế tĩnh, sàn lỗ tổng được xác định từ vốn ban đầu và không tăng theo balance đã kiếm được. Với <strong>trailing drawdown</strong>, sàn có thể tăng khi tài khoản đạt mốc mới theo công thức quỹ quy định. FTMO 2-Step dùng sàn lỗ tổng tĩnh; FTMO 1-Step dùng trailing dựa trên balance cao nhất được ghi nhận tại thời điểm kết ngày của họ. Hãy kiểm tra đúng chương trình trước khi mua.</p>\n</div>\n</details>\n<details><summary><h3 id=\"vi_sao_toi_dang_lai_ma_van_rot_vi_trailing_drawdown\">Vì Sao Tôi Đang Lãi Mà Vẫn Rớt Vì Trailing Drawdown?</h3>\n</summary><div data-role=\"answer\"><p>“Đang lãi” chỉ cho biết equity có thể vẫn cao hơn vốn ban đầu; điều đó chưa chứng minh equity <strong>cao hơn sàn trailing</strong>. Ví dụ, tài khoản bắt đầu $100.000, sàn trailing đã tăng tới $102.000 sau khi quỹ ghi nhận một balance cao hơn. Equity về $101.500 vẫn lãi $1.500 so với lúc bắt đầu, nhưng thấp hơn sàn $500. Hãy theo dõi khoảng cách tới sàn sau mỗi lần mốc trailing được cập nhật.</p>\n</div>\n</details>\n<details><summary><h3 id=\"nen_rui_ro_bao_nhieu_moi_lenh_khi_trade_quy\">Nên Rủi Ro Bao Nhiêu Mỗi Lệnh Khi Trade Quỹ?</h3>\n</summary><div data-role=\"answer\"><p>Không có tỷ lệ phù hợp cho mọi chiến lược trade quỹ. <strong>0,25–0,5% vốn ban đầu mỗi lệnh</strong> là một khoảng tham khảo thận trọng để xây dựng ngân sách, rồi điều chỉnh theo stop loss, số lệnh có thể mở đồng thời và khoảng cách tới giới hạn của quỹ. Nếu ba lệnh cùng chịu một biến động thị trường, hãy cộng rủi ro của chúng. Mức lot phải được tính từ số USD chấp nhận mất, không chọn trước rồi mới đặt SL.</p>\n</div>\n</details>\n<details><summary><h3 id=\"cham_daily_drawdown_tren_tai_khoan_funded_co_mat_tai_khoan_khong\">Chạm Daily Drawdown Trên Tài Khoản Funded Có Mất Tài Khoản Không?</h3>\n</summary><div data-role=\"answer\"><p>Quy tắc lỗ ngày vẫn có thể áp dụng sau khi vượt challenge trade quỹ. FTMO nêu rằng các Trading Objectives liên quan tiếp tục được áp dụng với FTMO Account; equity xuống dưới sàn lỗ ngày là vi phạm. Hệ quả xử lý và khả năng mở tài khoản mới phụ thuộc điều khoản của từng quỹ, từng chương trình. Trước khi giao dịch tài khoản funded, hãy đọc lại giới hạn trên dashboard thay vì mặc định dùng thông số của giai đoạn thi.</p>\n</div>\n</details>\n</div>\n<h2 id=\"ket-luan\">Kết Luận</h2>\n<p><strong>Quản lý rủi ro trade quỹ</strong> bắt đầu bằng ba việc: biết chính xác quỹ lấy mốc nào để tính lỗ ngày, hiểu <em>max drawdown</em> là tĩnh hay trailing, rồi đặt ngân sách lệnh và ngân sách ngày thấp hơn giới hạn bắt buộc. Hãy thử quy trình trên tài khoản luyện tập trước khi trả phí challenge; nếu giao dịch tài khoản cá nhân, xem thêm so sánh hoàn phí các sàn để tính cả chi phí.</p>\n<p><em>Các mức rủi ro và ngân sách trong bài là ví dụ minh họa cách tính, không phải lời khuyên đầu tư và không bảo đảm vượt qua challenge. Quy tắc của mỗi chương trình trade quỹ có thể thay đổi — hãy đối chiếu điều khoản hiện hành của đúng chương trình bạn mua trước khi áp dụng.</em></p>\n<aside data-block=\"top-brokers\" aria-label=\"Top sàn Forex uy tín 2026\"><p data-role=\"badge\">★ Đề xuất</p>\n<p data-role=\"title\">Top sàn Forex uy tín 2026</p>\n<ul><li><a href=\"https://go.backcom.io/exness\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/01/exness.webp\" alt=\"Exness\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Exness</strong><span data-role=\"rating\">4.9</span><span data-role=\"label\">100% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://go.backcom.io/xm\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/12/xm.webp\" alt=\"XM\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>XM</strong><span data-role=\"rating\">4.8</span><span data-role=\"label\">90% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://go.backcom.io/hfm\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/05/hfm.webp\" alt=\"HFM\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>HFM</strong><span data-role=\"rating\">4.7</span><span data-role=\"label\">100% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://go.backcom.io/vantage\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/03/idQAXq_VIl_logos.webp\" alt=\"Vantage\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Vantage</strong><span data-role=\"rating\">4.6</span><span data-role=\"label\">100% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://ic.com/?camp=95095\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/08/ICMarkets.webp\" alt=\"IC Markets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>IC Markets</strong><span data-role=\"rating\">4.6</span><span data-role=\"label\">Hoàn phí $4 / lot</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://vtm.pro/la5-com/vi/0kpZyuRX\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/04/vtmarkets.webp\" alt=\"VTMarkets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>VTMarkets</strong><span data-role=\"rating\">4.5</span><span data-role=\"label\">100% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://go.backcom.io/ecmarkets\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/04/ec-markets.webp\" alt=\"ECMarkets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>ECMarkets</strong><span data-role=\"rating\">4.4</span><span data-role=\"label\">100% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://ultgo.com/la-com/ENGLISH/BX0KiiF3\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/12/ultima.webp\" alt=\"Ultima\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Ultima</strong><span data-role=\"rating\">4.4</span><span data-role=\"label\">100% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li></ul>\n</aside>",
+ "faq": [
+  {
+   "q": "Daily drawdown là gì và có tính lệnh đang mở không?",
+   "a": "Đó là giới hạn lỗ cho một ngày giao dịch theo công thức của quỹ. Với FTMO, tài khoản vi phạm khi equity xuống dưới sàn lỗ ngày; equity tính cả lãi/lỗ của lệnh đang mở, swap và commission. Mốc đầu ngày cùng giờ reset có thể khác giữa các chương trình. Vì vậy, ngay cả khi chưa đóng lệnh thua, bạn vẫn phải theo dõi equity và sàn hiện hành trên dashboard. Đây là con số đầu tiên cần nắm khi quản lý rủi ro trade quỹ."
+  },
+  {
+   "q": "Max drawdown tĩnh và trailing khác nhau thế nào?",
+   "a": "Với cơ chế tĩnh, sàn lỗ tổng được xác định từ vốn ban đầu và không tăng theo balance đã kiếm được. Với trailing drawdown, sàn có thể tăng khi tài khoản đạt mốc mới theo công thức quỹ quy định. FTMO 2-Step dùng sàn lỗ tổng tĩnh; FTMO 1-Step dùng trailing dựa trên balance cao nhất được ghi nhận tại thời điểm kết ngày của họ. Hãy kiểm tra đúng chương trình trước khi mua."
+  },
+  {
+   "q": "Vì sao tôi đang lãi mà vẫn rớt vì trailing drawdown?",
+   "a": "“Đang lãi” chỉ cho biết equity có thể vẫn cao hơn vốn ban đầu; điều đó chưa chứng minh equity cao hơn sàn trailing. Ví dụ, tài khoản bắt đầu $100.000, sàn trailing đã tăng tới $102.000 sau khi quỹ ghi nhận một balance cao hơn. Equity về $101.500 vẫn lãi $1.500 so với lúc bắt đầu, nhưng thấp hơn sàn $500. Hãy theo dõi khoảng cách tới sàn sau mỗi lần mốc trailing được cập nhật."
+  },
+  {
+   "q": "Nên rủi ro bao nhiêu mỗi lệnh khi trade quỹ?",
+   "a": "Không có tỷ lệ phù hợp cho mọi chiến lược trade quỹ. 0,25–0,5% vốn ban đầu mỗi lệnh là một khoảng tham khảo thận trọng để xây dựng ngân sách, rồi điều chỉnh theo stop loss, số lệnh có thể mở đồng thời và khoảng cách tới giới hạn của quỹ. Nếu ba lệnh cùng chịu một biến động thị trường, hãy cộng rủi ro của chúng. Mức lot phải được tính từ số USD chấp nhận mất, không chọn trước rồi mới đặt SL."
+  },
+  {
+   "q": "Chạm daily drawdown trên tài khoản funded có mất tài khoản không?",
+   "a": "Quy tắc lỗ ngày vẫn có thể áp dụng sau khi vượt challenge trade quỹ. FTMO nêu rằng các Trading Objectives liên quan tiếp tục được áp dụng với FTMO Account; equity xuống dưới sàn lỗ ngày là vi phạm. Hệ quả xử lý và khả năng mở tài khoản mới phụ thuộc điều khoản của từng quỹ, từng chương trình. Trước khi giao dịch tài khoản funded, hãy đọc lại giới hạn trên dashboard thay vì mặc định dùng thông số của giai đoạn thi."
+  }
+ ],
+ "related": [
+  "vao-cac-san-bang-1-1-1-1",
+  "the5ers-review",
+  "fundednext-review"
+ ],
+ "alternates": {
+  "vi": "/vi/quan-ly-rui-ro-trade-quy",
+  "en": "/en/prop-firm-risk-management"
+ },
+ "blocks": [
+  "faq",
+  "table",
+  "top-brokers"
+ ],
+ "source": "https://backcom.io/vi/quan-ly-rui-ro-trade-quy",
+ "listReadingMinutes": 21,
+ "images": [
+  "/assets/img/posts/uploads/2026/09/quan-ly-rui-ro-trade-quy-khac-gi-tai-khoan-ca-nhan-1024x576.webp",
+  "/assets/img/posts/uploads/2026/09/daily-drawdown-la-gi-quy-tinh-the-nao-1024x576.webp",
+  "/assets/img/posts/uploads/2026/09/sau-tinh-huong-lam-thung-drawdown-1024x576.webp",
+  "/assets/img/posts/uploads/2026/09/dang-trong-drawdown-thi-lam-gi-quy-trinh-ba-moc-1024x576.webp",
+  "/assets/img/posts/uploads/2026/01/exness.webp",
+  "/assets/img/posts/uploads/2025/12/xm.webp",
+  "/assets/img/posts/uploads/2025/05/hfm.webp",
+  "/assets/img/posts/uploads/2026/03/idQAXq_VIl_logos.webp",
+  "/assets/img/posts/uploads/2026/08/ICMarkets.webp",
+  "/assets/img/posts/uploads/2026/04/vtmarkets.webp",
+  "/assets/img/posts/uploads/2026/04/ec-markets.webp",
+  "/assets/img/posts/uploads/2025/12/ultima.webp"
+ ],
+ "rating": {
+  "score": 0,
+  "count": 0
+ }
+}

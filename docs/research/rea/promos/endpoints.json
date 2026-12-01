@@ -1,0 +1,176 @@
+{
+ "area": "promos",
+ "generated": "2026-12-01",
+ "summary": "No promo page calls an application API from the browser. All dynamic data (Exness live gold commission rates, Turbo leaderboard, countdown targets) is server-rendered into the HTML/RSC payload by Next.js (ISR: cache-control public, max-age=0, s-maxage=60, stale-while-revalidate=600; x-nextjs-stale-time 300). Only infrastructure/analytics/embeds hit the network.",
+ "evidence": {
+  "analyze_web_bundle": "ev_f0e7bfa21b0c776b3e1ca3235faa77eda7be61c3e5e084eacc511ff66803c5f4 (static endpoints: 0, endpoint candidates: 1 unresolved fetch in react/next runtime)",
+  "compare_static_and_observed": "ev_cf918a73fced8c440bcccb58f0b7574d0cc6445a9b1be0f3ee3ed0d493702017 (2 static candidates, 42 observed groups, 0 matches: every observed request is an asset/infra request)",
+  "har": {
+   "vi-exness-turbo": "ev_9eb21732ccdee646d06d87110b450acb295eefeaa69a10a914d425544eebf0b1",
+   "vi-xm-lucky-draw": "ev_3433244d5f146e1c47789b49bc5336d63ed85c0f037717755dad72ee26e79cab",
+   "vi-lamboea": "ev_99f1605c255a58cdf84abbaa7ab801ebaf776e4c4989ee4dbcebc2074d203b44",
+   "vi-bonus": "ev_bcaf09292b8378309b582e12b8263b6baef235278582b6df4b52ae97b8ca87fb"
+  },
+  "scenarios": "every *-scenario.json in this folder recorded network events; filtered non-asset responses listed below"
+ },
+ "endpoints": [
+  {
+   "id": "EP-01",
+   "method": "GET",
+   "url": "https://backcom.io/{lang}/<promo-path>",
+   "kind": "document",
+   "status": 200,
+   "request": "navigation",
+   "response": "text/html; Next.js App Router HTML + inline RSC payload (self.__next_f.push). Carries Turbo rates {std,pro,raw,liveAt}, leaderboard rows, labels, video ids.",
+   "cors": "same-origin navigation",
+   "rebuild": "static HTML generated at build time from src/data/promos/*.json",
+   "observedIn": [
+    "all scenarios"
+   ]
+  },
+  {
+   "id": "EP-02",
+   "method": "GET",
+   "url": "https://backcom.io/cdn-cgi/trace",
+   "kind": "fetch",
+   "status": 200,
+   "request": "no body",
+   "response": "text/plain key=value (Cloudflare trace; used by global GA-lite script for country/consent region)",
+   "cors": "same-origin; only exists behind Cloudflare",
+   "rebuild": "owned by T0 global analytics; not a promos feature; will 404 on a non-Cloudflare host",
+   "observedIn": [
+    "exness-turbo-calc-scenario.json",
+    "xm-lucky-draw-vi-scenario.json"
+   ]
+  },
+  {
+   "id": "EP-03",
+   "method": "POST",
+   "url": "https://backcom.io/cdn-cgi/challenge-platform/h/g/jsd/oneshot/...",
+   "kind": "xhr",
+   "status": 200,
+   "request": "Cloudflare bot-management payload",
+   "response": "opaque",
+   "cors": "same-origin",
+   "rebuild": "do NOT reproduce (Cloudflare-injected)",
+   "observedIn": [
+    "exness-turbo-calc-scenario.json",
+    "xm-lucky-draw-vi-scenario.json"
+   ]
+  },
+  {
+   "id": "EP-04",
+   "method": "POST",
+   "url": "https://www.google-analytics.com/g/collect?v=2&tid=G-8NLTVFVY00&...",
+   "kind": "beacon",
+   "status": "n/a",
+   "request": "GA4 measurement protocol (page_view, data-track clicks)",
+   "response": "204/none",
+   "cors": "cross-origin no-cors beacon",
+   "rebuild": "T0 global; promos pages only add data-track / data-track-id attributes (turbo_hero_app, turbo_join_app, broker_signup + data-track-broker=exness + data-track-link=turbo_fresh|turbo_have, cta_click)",
+   "observedIn": [
+    "exness-turbo-calc-scenario.json",
+    "xm-lucky-draw-vi-scenario.json"
+   ]
+  },
+  {
+   "id": "EP-05",
+   "method": "GET",
+   "url": "https://www.youtube-nocookie.com/embed/{id}?autoplay=1&rel=0",
+   "kind": "iframe",
+   "status": "not fetched in capture (cross-origin iframe)",
+   "request": "iframe src set only while the <dialog> is open",
+   "response": "YouTube player",
+   "cors": "iframe, allow=\"autoplay; encrypted-media; picture-in-picture\", allowFullScreen",
+   "ids": {
+    "vi.fresh": "YRZq7vX2gkc",
+    "vi.have": "btm2jAxmcB0",
+    "en.fresh": "bMIuK2nJ0fk",
+    "en.have": "g_Tc_Kw1SdM"
+   },
+   "page": "/{lang}/exness-turbo",
+   "observedIn": [
+    "exness-turbo-en-scenario.json (dialog + iframe present)"
+   ]
+  },
+  {
+   "id": "EP-06",
+   "method": "GET",
+   "url": "https://www.youtube-nocookie.com/embed/{id}?autoplay=1&rel=0 (data-src only)",
+   "kind": "iframe (lazy, never loaded)",
+   "status": "NO request observed",
+   "request": "xm-lucky-draw injects <iframe data-lazyloaded=\"1\" src=\"about:blank\" data-src=\"...\"> — no lazy-loader runs, so the video never loads on the source",
+   "ids": {
+    "new": "2lIVW3ZmeAA",
+    "switch": "m54aacypP4Q"
+   },
+   "page": "/{lang}/xm-lucky-draw",
+   "observedIn": [
+    "xm-lucky-draw-vi-scenario.json"
+   ],
+   "rebuild": "faithful = same DOM; recommended fix = set src directly (decision for T3, note in report)"
+  },
+  {
+   "id": "EP-07",
+   "method": "GET",
+   "url": "https://download.backcom.io/lamboea/LamboEA-Setup.exe",
+   "kind": "download link (anchor)",
+   "status": "not requested by research",
+   "page": "/{lang}/lamboea and EA detail pages except ha-scalp",
+   "rebuild": "keep href verbatim"
+  },
+  {
+   "id": "EP-08",
+   "method": "GET",
+   "url": "https://forms.gle/5ixd8B16eyNa1p3ZA",
+   "kind": "external form link (target=_blank rel=noopener noreferrer)",
+   "page": "/{lang}/bonus/vantage-levelup-x3-diem-thuong",
+   "note": "The \"form\" is a Google Form; there is no on-site form or POST endpoint in the promos area. Not submitted (harmless-only policy)."
+  }
+ ],
+ "externalLinks": {
+  "exnessSignup": "https://one.toexness.com/a/backcomio",
+  "exnessCode": "backcomio",
+  "xmCode": "BCGLOBAL",
+  "app": "https://app.backcom.io/vi/login (EN: /en/login)",
+  "telegram": "/{lang}/go/telegram",
+  "zalo": "/{lang}/go/zalo",
+  "lamboSupport": "https://t.me/jacklambo",
+  "tradingClub": "https://t.me/BackcomTradingClub",
+  "xmChecker": "https://backcom.io/vi/xm-checker",
+  "xmIbGuide": "https://backcom.io/vi/cach-chuyen-ib-doi-tac-xm-de-nhan-hoan-phi",
+  "okxBotCta": "# (dead link on source)"
+ },
+ "persistence": [
+  {
+   "key": "bc_turbo_bar_until",
+   "storage": "localStorage",
+   "value": "String(Date.now()+7*864e5)",
+   "writer": "click #ldtbClose",
+   "reader": "inline <head> script adds html.ldtb-off when value>now or now>2027-04-28T23:59:59Z"
+  },
+  {
+   "key": "bc_disc_v1",
+   "storage": "localStorage",
+   "value": "String(Date.now())",
+   "ttlMs": 2592000000,
+   "owner": "T0 (disclaimer dialog #bcdc)"
+  },
+  {
+   "key": "bc_riskbar_v1",
+   "storage": "localStorage",
+   "value": "'1'",
+   "owner": "T0 (risk bar #bc-rb); hidden under 1024px on bonus detail pages by CSS"
+  },
+  {
+   "key": "bc-theme",
+   "storage": "localStorage",
+   "owner": "T0"
+  },
+  {
+   "key": "bc_consent_v1",
+   "storage": "localStorage",
+   "owner": "T0"
+  }
+ ]
+}

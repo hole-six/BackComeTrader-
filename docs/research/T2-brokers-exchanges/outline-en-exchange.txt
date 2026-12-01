@@ -1,0 +1,162 @@
+main#main
+    div.bc-page-band.-z-10.-translate-x-1/2
+      div.bc-hero-band
+      div.bc-hero-dots
+      nav
+        a href=/en | Home
+          h1 | Crypto Rebates 2026: 9 Exchanges Compared, Up To 60% Of Fees Back
+            a href=#how-we-compare | How We Compare
+            a.bk2-cta href=#list
+            a href=#calc | Rebate Calculator
+      section#list.bkh-hub-sec
+              input.bkh-q
+              button.bk4-chip-btn | Backcom.io Score
+              button.bk4-chip-btn | Highest rebate
+              button.bk4-chip-btn | Fastest payout
+              button.bk4-chip-btn | A–Z
+              button.bk4-chip-btn | Exchange pays automatically
+              button.bk4-chip-btn | Two payouts
+              button.bk4-chip-btn | Paid by Backcom.io
+          ul.bkh-list
+                button.bkh-check
+                  img src=https://backcom.io/wp-content/uploads/2025/06/okx-logo-300x300.png
+                    a href=/en/exchange/okx | OKX
+                ul
+                  button.bkh-code
+                a.bk2-cta href=https://go.backcom.io/okx?utm_source=web-en&utm_medium=hub_table&utm_campaign=broker-okx | Get 50% Back
+                  a href=/en/exchange/okx | Details
+                  a href=/en/okx#how-to | Sign-up Guide
+                button.bkh-check
+                  img src=https://backcom.io/wp-content/uploads/2025/07/bybit-logo-white-1-300x300.png
+                    a href=/en/exchange/bybit | Bybit
+                ul
+                  button.bkh-code
+                a.bk2-cta href=https://go.backcom.io/bybit?utm_source=web-en&utm_medium=hub_table&utm_campaign=broker-bybit | Get 50% Back
+                  a href=/en/exchange/bybit | Details
+                  a href=/en/bybit#how-to | Sign-up Guide
+                button.bkh-check
+                  img src=https://backcom.io/wp-content/uploads/2025/06/binance-square-300x300.png
+                    a href=/en/exchange/binance | Binance
+                ul
+                  button.bkh-code
+                a.bk2-cta href=https://go.backcom.io/binance?utm_source=web-en&utm_medium=hub_table&utm_campaign=broker-binance | Get up to 30% Back
+                  a href=/en/exchange/binance | Details
+                  a href=/en/binance#how-to | Sign-up Guide
+                button.bkh-check
+                  img src=https://backcom.io/wp-content/uploads/2025/12/gateio-300x300.png
+                    a href=/en/exchange/gate-io | Gate.io
+                ul
+                  button.bkh-code
+                a.bk2-cta href=https://go.backcom.io/gate?utm_source=web-en&utm_medium=hub_table&utm_campaign=broker-gate-io | Get 60% Back
+                  a href=/en/exchange/gate-io | Details
+                  a href=/en/gate#how-to | Sign-up Guide
+                button.bkh-check
+                  img src=https://backcom.io/wp-content/uploads/2025/09/kucoin-square-300x300.png
+                    a href=/en/exchange/kucoin | Kucoin
+                ul
+                  button.bkh-code
+                a.bk2-cta href=https://go.backcom.io/kucoin?utm_source=web-en&utm_medium=hub_table&utm_campaign=broker-kucoin | Get 60% Back
+                  a href=/en/exchange/kucoin | Details
+                  a href=/en/exchange/kucoin#how-to | Sign-up Guide
+                button.bkh-check
+                  img src=https://backcom.io/wp-content/uploads/2025/09/bitget-300x300.png
+                    a href=/en/exchange/bitget | Bitget
+                ul
+                  button.bkh-code
+                a.bk2-cta href=https://go.backcom.io/bitget?utm_source=web-en&utm_medium=hub_table&utm_campaign=broker-bitget | Get 50% Back
+                  a href=/en/exchange/bitget | Details
+                  a href=/en/bitget#how-to | Sign-up Guide
+                button.bkh-check
+                  img src=https://backcom.io/wp-content/uploads/2025/09/bingx-300x300.png
+                    a href=/en/exchange/bingx | BingX
+                ul
+                  button.bkh-code
+                a.bk2-cta href=https://go.backcom.io/bingx?utm_source=web-en&utm_medium=hub_table&utm_campaign=broker-bingx | Get 50% Back
+                  a href=/en/exchange/bingx | Details
+                  a href=/en/bingx#how-to | Sign-up Guide
+                button.bkh-check
+                  img src=https://backcom.io/wp-content/uploads/2025/09/mexc-square-300x300.png
+                    a href=/en/exchange/mexc | MEXC
+                ul
+                  button.bkh-code
+                a.bk2-cta href=https://go.backcom.io/mexc?utm_source=web-en&utm_medium=hub_table&utm_campaign=broker-mexc | Get 50% Back
+                  a href=/en/exchange/mexc | Details
+                  a href=/en/mexc#how-to | Sign-up Guide
+                button.bkh-check
+                  img src=https://backcom.io/wp-content/uploads/2026/09/bitunix-icon.png
+                    a href=/en/exchange/bitunix | Bitunix
+                ul
+                  button.bkh-code
+                a.bk2-cta href=https://go.backcom.io/bitunix?utm_source=web-en&utm_medium=hub_table&utm_campaign=broker-bitunix | Get 60% Back
+                  a href=/en/exchange/bitunix | Details
+                  a href=/en/exchange/bitunix#how-to | Sign-up Guide
+      section#best-picks.bkh-hub-sec
+        h2.bk2-h2 | Best Pick For Your Situation
+                a href=/en/exchange/gate-io | Gate.io
+                a href=/en/exchange/kucoin | Kucoin
+                a href=/en/exchange/bitunix | Bitunix
+            button
+                a href=/en/exchange/bitunix | Bitunix
+            a href=/en/exchange/bitunix
+                a href=/en/exchange/okx | OKX
+                a href=/en/exchange/bybit | Bybit
+                a href=/en/exchange/binance | Binance
+            button
+                a href=/en/exchange/binance | Binance · 1,480+
+            a href=/en/exchange/binance
+      section#calc.bkh-hub-sec
+        h2.bk2-h2 | Crypto Rebate Calculator
+                input#cx-vol.bkh-range
+                  button.bk4-chip-btn
+                  button.bk4-chip-btn
+                  button.bk4-chip-btn
+      section
+        h2.bk2-h2 | Who Pays Your Rebate And When
+            ul
+                a href=/en/exchange/kucoin | Kucoin
+                a href=/en/exchange/bingx | BingX
+                a href=/en/exchange/bitunix | Bitunix
+            ul
+                a href=/en/exchange/bybit | Bybit
+                a href=/en/exchange/binance | Binance
+            ul
+                a href=/en/exchange/okx | OKX
+                a href=/en/exchange/gate-io | Gate.io
+                a href=/en/exchange/bitget | Bitget
+                a href=/en/exchange/mexc | MEXC
+      section
+        h2.bk2-h2 | Already Have An Account?
+        ul
+            a href=/en/exchange/okx#existing-account | OKX
+            a href=/en/exchange/bybit#existing-account | Bybit
+            a href=/en/exchange/binance#existing-account | Binance
+            a href=/en/exchange/gate-io#existing-account | Gate.io
+            a href=/en/exchange/kucoin#existing-account | Kucoin
+            a href=/en/exchange/bitget#existing-account | Bitget
+            a href=/en/exchange/bingx#existing-account | BingX
+            a href=/en/exchange/mexc#existing-account | MEXC
+            a href=/en/exchange/bitunix#existing-account | Bitunix
+      section
+        h2.bk2-h2 | Get Crypto Rebates In Just 3 Steps
+            h3.bk2-h3 | Sign Up With The Code
+            h3.bk2-h3 | Link Your UID
+            h3.bk2-h3 | Trade As Usual
+        h2.bk2-h2 | What Is Crypto Rebate?
+            a href=/en/blog/guides | Guides
+      section#how-we-compare.bkh-hub-sec
+        h2.bk2-h2 | How We Compare
+      section#faq.bkh-hub-sec
+        h2.bk2-h2 | Frequently Asked Questions About Crypto Rebates
+          details.bk2-faq.group
+            summary
+          details.bk2-faq.group
+            summary
+          details.bk2-faq.group
+            summary
+          details.bk2-faq.group
+            summary
+          details.bk2-faq.group
+            summary
+      section
+          h2.bk2-h2 | Start Earning Crypto Rebates Today
+        a.bk2-cta href=#list | Back To The Comparison

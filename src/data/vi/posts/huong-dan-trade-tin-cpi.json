@@ -1,0 +1,256 @@
+{
+ "slug": "huong-dan-trade-tin-cpi",
+ "lang": "vi",
+ "url": "/vi/huong-dan-trade-tin-cpi",
+ "title": "Hướng Dẫn Trade Tin CPI Chi Tiết Cho Người Mới",
+ "seoTitle": "Hướng Dẫn Trade Tin CPI Chi Tiết Cho Người Mới",
+ "description": "Hướng dẫn trade tin CPI Mỹ từ A–Z: cách đọc Forecast, chọn cặp tiền, thời điểm vào lệnh, đặt SL/TP và quản lý rủi ro cho người mới.",
+ "excerpt": "Trade tin CPI có thể tạo cơ hội lớn nhờ biến động mạnh của USD, Forex và vàng,…",
+ "category": "phan-tich-co-ban",
+ "categoryName": "Phân Tích Cơ Bản",
+ "categories": [
+  "phan-tich-co-ban",
+  "forex"
+ ],
+ "tags": [
+  "Forex"
+ ],
+ "author": "mrdat",
+ "reviewer": "",
+ "published": "2026-08-16",
+ "updated": "2026-08-20",
+ "publishedAt": "2026-08-16T06:46:18+00:00",
+ "updatedAt": "2026-08-20T05:48:06+00:00",
+ "readingMinutes": 11,
+ "cover": "/assets/img/posts/uploads/2026/08/anh-1-10-768x432.webp",
+ "coverAlt": "Hướng Dẫn Trade Tin CPI Chi Tiết Cho Người Mới",
+ "coverCard": "/assets/img/posts/uploads/2026/08/anh-1-10-300x169.webp",
+ "summaryLabel": "Tóm tắt",
+ "summary": "Trade tin CPI có thể tạo cơ hội lớn nhờ biến động mạnh của USD, Forex và vàng, nhưng cũng đi kèm rủi ro cao nếu vào lệnh sai thời điểm. Bài viết hướng dẫn cách trade tin CPI cho người mới, từ cách đọc Forecast – Actual, chọn cặp tiền, xác định thời điểm vào lệnh đến đặt SL/TP và quản lý lot size an toàn.",
+ "toc": [
+  {
+   "id": "trade_tin_cpi_-_co_hoi_lon_nhat_nam_nhung_cung_de_chay_account_nhat",
+   "text": "Trade Tin CPI — Cơ Hội Lớn Nhất Năm Nhưng Cũng Dễ Cháy Account Nhất",
+   "level": 2
+  },
+  {
+   "id": "truoc_khi_trade_tin_cpi_5_thu_can_chuan_bi",
+   "text": "Trước Khi Trade Tin CPI: 5 Thứ Cần Chuẩn Bị",
+   "level": 2
+  },
+  {
+   "id": "check_lich_cong_bo_cpi_my_2026_o_dau",
+   "text": "Check Lịch Công Bố CPI Mỹ 2026 Ở Đâu?",
+   "level": 3
+  },
+  {
+   "id": "doc_chi_so_forecast_vs_previous_nhu_the_nao",
+   "text": "Đọc Chỉ Số Forecast vs Previous Như Thế Nào?",
+   "level": 3
+  },
+  {
+   "id": "chon_khung_thoi_gian_trade_nao",
+   "text": "Chọn Khung Thời Gian Trade Nào?",
+   "level": 3
+  },
+  {
+   "id": "5_buoc_trade_tin_cpi_tu_a-z",
+   "text": "5 Bước Trade Tin CPI Từ A–Z",
+   "level": 2
+  },
+  {
+   "id": "buoc_1_truoc_gio_cong_bo_30-60_phut",
+   "text": "Bước 1: Trước Giờ Công Bố 30–60 Phút",
+   "level": 3
+  },
+  {
+   "id": "buoc_2_phut_0_-_tuyet_doi_khong_vao_lenh",
+   "text": "Bước 2: Phút 0 — Tuyệt Đối KHÔNG Vào Lệnh",
+   "level": 3
+  },
+  {
+   "id": "buoc_3_3-15_phut_sau_cong_bo_-_xac_dinh_huong_usd",
+   "text": "Bước 3: 3–15 Phút Sau Công Bố — Xác Định Hướng USD",
+   "level": 3
+  },
+  {
+   "id": "buoc_4_15_phut_-_2_gio_sau_-_chon_pattern_vao_lenh",
+   "text": "Bước 4: 15 Phút – 2 Giờ Sau — Chọn Pattern Vào Lệnh",
+   "level": 3
+  },
+  {
+   "id": "buoc_5_dat_sltp_trailing_stop",
+   "text": "Bước 5: Đặt SL/TP + Trailing Stop",
+   "level": 3
+  },
+  {
+   "id": "nen_chon_cap_tien_nao_khi_ra_tin_cpi",
+   "text": "Nên Chọn Cặp Tiền Nào Khi Ra Tin CPI?",
+   "level": 2
+  },
+  {
+   "id": "usdjpy_-_lua_chon_tot_nhat_cho_nguoi_moi",
+   "text": "USD/JPY — Lựa Chọn Tốt Nhất Cho Người Mới",
+   "level": 3
+  },
+  {
+   "id": "eurusd_gbpusd_-_cap_chinh_pho_bien",
+   "text": "EUR/USD, GBP/USD — Cặp Chính Phổ Biến",
+   "level": 3
+  },
+  {
+   "id": "xauusd_vang_-_co_hoi_lon_nhung_rui_ro_cao",
+   "text": "XAU/USD (vàng) — Cơ Hội Lớn Nhưng Rủi Ro Cao",
+   "level": 3
+  },
+  {
+   "id": "audusd_nzdusd_-_chi_trade_khi_da_quen",
+   "text": "AUD/USD, NZD/USD — Chỉ Trade Khi Đã Quen",
+   "level": 3
+  },
+  {
+   "id": "bang_sltp_cu_the_theo_pips_cho_tung_cap_tien",
+   "text": "Bảng SL/TP Cụ Thể Theo Pips Cho Từng Cặp Tiền",
+   "level": 2
+  },
+  {
+   "id": "5_sai_lam_nguoi_moi_hay_mac_khi_trade_tin_cpi",
+   "text": "5 Sai Lầm Người Mới Hay Mắc Khi Trade Tin CPI",
+   "level": 2
+  },
+  {
+   "id": "sniping_ngay_phut_0_-_tu_sat",
+   "text": "Sniping Ngay Phút 0 — Tự Sát",
+   "level": 3
+  },
+  {
+   "id": "khong_dat_sl_hoac_sl_qua_rong",
+   "text": "Không Đặt SL Hoặc SL Quá Rộng",
+   "level": 3
+  },
+  {
+   "id": "lot_size_qua_lon_khi_spread_gian_chay_kep",
+   "text": "Lot Size Quá Lớn Khi Spread Giãn = Cháy Kép",
+   "level": 3
+  },
+  {
+   "id": "trade_cap_khong_co_correlation_voi_usd_vi_du_audjpy",
+   "text": "Trade Cặp Không Có Correlation Với USD (Ví Dụ AUD/JPY)",
+   "level": 3
+  },
+  {
+   "id": "quen_check_lich_nghi_le_my_-_cpi_co_the_delay",
+   "text": "Quên Check Lịch Nghỉ Lễ Mỹ — CPI Có Thể Delay",
+   "level": 3
+  },
+  {
+   "id": "tong_ket",
+   "text": "Tổng Kết",
+   "level": 2
+  },
+  {
+   "id": "cau_hoi_thuong_gap_faq",
+   "text": "Câu Hỏi Thường Gặp (FAQ)",
+   "level": 2
+  },
+  {
+   "id": "trade_tin_cpi_luc_may_gio_viet_nam",
+   "text": "Trade Tin CPI Lúc Mấy Giờ Việt Nam?",
+   "level": 3
+  },
+  {
+   "id": "tin_cpi_my_co_trade_duoc_cho_nguoi_moi_khong",
+   "text": "Tin CPI Mỹ Có Trade Được Cho Người Mới Không?",
+   "level": 3
+  },
+  {
+   "id": "lot_size_bao_nhieu_cho_account_500_1000_5000",
+   "text": "Lot Size Bao Nhiêu Cho Account $500 / $1,000 / $5,000?",
+   "level": 3
+  },
+  {
+   "id": "spread_co_gian_khi_ra_tin_khong_-_bao_nhieu",
+   "text": "Spread Có Giãn Khi Ra Tin Không — Bao Nhiêu?",
+   "level": 3
+  },
+  {
+   "id": "core_cpi_quan_trong_hon_headline_cpi_dung_khong",
+   "text": "Core CPI Quan Trọng Hơn Headline CPI Đúng Không?",
+   "level": 3
+  },
+  {
+   "id": "cpi_cao_thi_usd_len_hay_xuong",
+   "text": "CPI Cao Thì USD Lên Hay Xuống?",
+   "level": 3
+  },
+  {
+   "id": "nen_dung_broker_nao_de_trade_tin_cpi_o_viet_nam",
+   "text": "Nên Dùng Broker Nào Để Trade Tin CPI Ở Việt Nam?",
+   "level": 3
+  }
+ ],
+ "html": "<p><strong>Trade tin CPI</strong> là chiến lược tận dụng biến động mạnh của thị trường khi Mỹ công bố Chỉ số Giá Tiêu dùng. Tuy nhiên, <strong>cách trade tin CPI</strong> hiệu quả không phải là đoán CPI rồi đặt lệnh ngay khi tin ra, mà cần biết đọc Actual – Forecast – Previous, kiểm soát khối lượng và chờ thị trường xác nhận hướng đi.</p>\n<p>Đặc biệt với người mới, mục tiêu đầu tiên khi giao dịch <strong>CPI Mỹ</strong> nên là <strong>bảo toàn tài khoản</strong>, sau đó mới nghĩ đến lợi nhuận.</p>\n<blockquote><p>Đọc thêm: <a href=\"/vi/cpi-my-la-gi\">CPI Mỹ là gì? Cách đọc và phân tích tin CPI Mỹ</a></p>\n</blockquote>\n<h2 id=\"trade_tin_cpi_-_co_hoi_lon_nhat_nam_nhung_cung_de_chay_account_nhat\">Trade Tin CPI — Cơ Hội Lớn Nhất Năm Nhưng Cũng Dễ Cháy Account Nhất</h2>\n<p>CPI là một trong những dữ liệu kinh tế Mỹ có khả năng tạo biến động mạnh cho USD, Forex và vàng. Khi kết quả thực tế chênh lệch lớn với dự báo, giá có thể di chuyển rất nhanh trong vài phút đầu.</p>\n<p>Điều này tạo ra cả <strong>cơ hội lẫn rủi ro</strong>:</p>\n<ul><li><strong>Biến động lớn:</strong> có thể xuất hiện xu hướng rõ sau tin.</li><li><strong>Spread giãn:</strong> chi phí vào lệnh có thể tăng mạnh.</li><li><strong>Slippage:</strong> giá khớp thực tế có thể khác giá đặt lệnh.</li><li><strong>False breakout:</strong> giá quét mạnh hai đầu trước khi xác định hướng.</li><li><strong>Đòn bẩy cao:</strong> chỉ một lệnh quá lớn cũng có thể gây thiệt hại đáng kể.</li></ul>\n<p>Vì vậy, trade CPI không nên được hiểu là <strong>“đánh bạc đúng thời điểm ra tin”</strong>. Cách tiếp cận hợp lý hơn là chờ dữ liệu được công bố, quan sát phản ứng của thị trường rồi mới tìm điểm vào.</p>\n<h2 id=\"truoc_khi_trade_tin_cpi_5_thu_can_chuan_bi\">Trước Khi Trade Tin CPI: 5 Thứ Cần Chuẩn Bị</h2>\n<p>Trước ngày CPI, trader nên chuẩn bị ít nhất 5 yếu tố:</p>\n<ol start=\"1\"><li><strong>Thời gian công bố CPI chính xác.</strong></li><li><strong>Forecast và Previous của Headline/Core CPI.</strong></li><li><strong>Cặp tiền hoặc sản phẩm sẽ giao dịch.</strong></li><li><strong>Mức rủi ro và lot size tối đa.</strong></li><li><strong>SL, TP và kịch bản nếu thị trường đi ngược dự đoán.</strong></li></ol>\n<p>Không nên đợi đến vài phút trước tin mới bắt đầu kiểm tra.</p>\n<h3 id=\"check_lich_cong_bo_cpi_my_2026_o_dau\">Check Lịch Công Bố CPI Mỹ 2026 Ở Đâu?</h3>\n<p>Nguồn chính thức tốt nhất là <strong>U.S. Bureau of Labor Statistics – BLS</strong>, cơ quan trực tiếp công bố CPI Mỹ. Theo lịch BLS, dữ liệu CPI được phát hành lúc <strong>8:30 AM theo giờ miền Đông Mỹ</strong>.</p>\n<p>Có thể theo dõi tại:</p>\n<ul><li><a href=\"https://www.bls.gov/schedule/news_release/cpi.htm\" target=\"_blank\" rel=\"noopener\">BLS – CPI Release Calendar</a> — nguồn chính thức.</li><li><a href=\"https://www.investing.com/economic-calendar/\" target=\"_blank\" rel=\"noopener\">Investing.com Economic Calendar</a> — tiện theo dõi Actual, Forecast và Previous.</li><li>Lịch kinh tế trên nền tảng giao dịch đang sử dụng.</li></ul>\n<p>Với trader Việt Nam, CPI thường được công bố:</p>\n<ul><li><strong>19:30 giờ Việt Nam</strong> khi Mỹ áp dụng Daylight Saving Time.</li><li><strong>20:30 giờ Việt Nam</strong> khi Mỹ sử dụng giờ tiêu chuẩn.</li></ul>\n<p>Do chênh lệch múi giờ thay đổi theo mùa, nên <strong>kiểm tra lại lịch trước mỗi kỳ CPI</strong>, thay vì ghi nhớ cố định một khung giờ.</p>\n<h3 id=\"doc_chi_so_forecast_vs_previous_nhu_the_nao\">Đọc Chỉ Số Forecast vs Previous Như Thế Nào?</h3>\n<p>Khi theo dõi lịch CPI, trader cần hiểu 3 số:</p>\n<ul><li><strong>Previous:</strong> CPI kỳ trước.</li><li><strong>Forecast:</strong> mức thị trường dự báo.</li><li><strong>Actual:</strong> số liệu thực tế vừa công bố.</li></ul>\n<p>Quan trọng nhất là <strong>so sánh Actual với Forecast</strong>:</p>\n<figure><img width=\"1024\" height=\"576\" src=\"/assets/img/posts/uploads/2026/08/anh-2-9-1024x576.webp\" alt=\"So sánh Actual với Forecast khi trade tin CPI\" loading=\"lazy\" decoding=\"async\"><figcaption>So sánh Actual với Forecast</figcaption></figure>\n<p><strong>Nguyên tắc:</strong> Forecast cho biết thị trường đang kỳ vọng gì, còn Actual cho biết dữ liệu thực tế có tạo bất ngờ hay không.</p>\n<h3 id=\"chon_khung_thoi_gian_trade_nao\">Chọn Khung Thời Gian Trade Nào?</h3>\n<p>Với trade CPI:</p>\n<ul><li><strong>M1:</strong> quá nhiễu với người mới.</li><li><strong>M5:</strong> quan sát phản ứng ban đầu.</li><li><strong>M15:</strong> phù hợp để xác nhận cấu trúc sau tin.</li><li><strong>H1:</strong> xác định xu hướng lớn hơn.</li></ul>\n<p>Cách đơn giản:</p>\n<blockquote><p class=\"backcom-note-block\"><strong>H1 xác định bối cảnh → M15 xác nhận → M5 tìm điểm vào.</strong></p>\n</blockquote>\n<p>Người mới không cần cố bắt đúng đáy hoặc đúng đỉnh ở M1.</p>\n<h2 id=\"5_buoc_trade_tin_cpi_tu_a-z\">5 Bước Trade Tin CPI Từ A–Z</h2>\n<figure><img width=\"1024\" height=\"576\" src=\"/assets/img/posts/uploads/2026/08/anh-3-7-1024x576.webp\" alt=\"5 bước trade tin CPI từ chuẩn bị đến đặt SL và TP\" loading=\"lazy\" decoding=\"async\"><figcaption>5 bước Trade tin CPI</figcaption></figure>\n<h3 id=\"buoc_1_truoc_gio_cong_bo_30-60_phut\">Bước 1: Trước Giờ Công Bố 30–60 Phút</h3>\n<p>Khoảng 30–60 phút trước CPI:</p>\n<ol start=\"1\"><li>Kiểm tra lại giờ công bố.</li><li>Ghi Forecast và Previous.</li><li>Đánh dấu hỗ trợ/kháng cự gần nhất trên M15/H1.</li><li>Xác định trước mức rủi ro tối đa.</li><li>Hạn chế mở thêm lệnh không liên quan.</li></ol>\n<p>Đồng thời chuẩn bị 3 kịch bản:</p>\n<ul><li><strong>CPI cao hơn rõ rệt Forecast → thiên hướng USD mạnh.</strong></li><li><strong>CPI thấp hơn rõ rệt Forecast → thiên hướng USD yếu.</strong></li><li><strong>CPI gần Forecast hoặc dữ liệu trái chiều → không vội trade.</strong></li></ul>\n<h3 id=\"buoc_2_phut_0_-_tuyet_doi_khong_vao_lenh\">Bước 2: Phút 0 — Tuyệt Đối KHÔNG Vào Lệnh</h3>\n<p>Vài giây đầu sau CPI thường là thời điểm:</p>\n<ul><li>Spread giãn mạnh.</li><li>Thanh khoản thay đổi nhanh.</li><li>Slippage tăng.</li><li>Giá quét cả Buy Stop và Sell Stop.</li><li>Nến xuất hiện wick rất dài.</li></ul>\n<p>Vì vậy, người mới <strong>không nên cố sniping ngay giây đầu tiên</strong>.</p>\n<p>Một lệnh đúng hướng nhưng khớp giá quá xấu vẫn có thể tạo kết quả không tốt.</p>\n<p>Tốt hơn nên để thị trường phản ứng trước rồi mới phân tích.</p>\n<h3 id=\"buoc_3_3-15_phut_sau_cong_bo_-_xac_dinh_huong_usd\">Bước 3: 3–15 Phút Sau Công Bố — Xác Định Hướng USD</h3>\n<p>Sau khoảng vài phút, bắt đầu kiểm tra:</p>\n<p><strong>1. Actual vs Forecast</strong></p>\n<p>Chênh lệch có đủ lớn để thay đổi kỳ vọng thị trường không?</p>\n<p><strong>2. Headline và Core có cùng hướng không?</strong></p>\n<p>Ví dụ:</p>\n<ul><li>Headline cao hơn dự báo.</li><li>Core cũng cao hơn dự báo.</li></ul>\n<p>→ Tín hiệu tương đối đồng thuận.</p>\n<p>Nếu Headline cao nhưng Core thấp, tín hiệu trở nên khó đọc hơn.</p>\n<p><strong>3. Giá có duy trì hướng đi ban đầu không?</strong></p>\n<p>Không nên chỉ nhìn số CPI.</p>\n<p>Ví dụ:</p>\n<blockquote><p>CPI nóng hơn kỳ vọng nhưng USD tăng vài phút rồi nhanh chóng bị bán xuống.</p>\n</blockquote>\n<p>Đây có thể là dấu hiệu thị trường đã định giá trước hoặc đang phản ứng với yếu tố khác.</p>\n<p>Khi dữ liệu và price action mâu thuẫn nhau, <strong>đứng ngoài cũng là một quyết định giao dịch</strong>.</p>\n<h3 id=\"buoc_4_15_phut_-_2_gio_sau_-_chon_pattern_vao_lenh\">Bước 4: 15 Phút – 2 Giờ Sau — Chọn Pattern Vào Lệnh</h3>\n<p>Sau khi biến động ban đầu giảm bớt, có thể tìm một trong ba setup đơn giản:</p>\n<p><strong>1. Breakout → Retest</strong></p>\n<p>Giá phá vùng quan trọng → quay lại retest → tiếp tục theo hướng breakout.</p>\n<p>Đây thường là setup dễ quản lý nhất.</p>\n<p><strong>2. Pullback theo xu hướng</strong></p>\n<p>Sau cú tăng/giảm mạnh, chờ giá điều chỉnh rồi mới vào theo hướng chính.</p>\n<p><strong>3. Failed Breakout</strong></p>\n<p>Giá phá mạnh một vùng nhưng nhanh chóng quay trở lại range.</p>\n<p>Không nên tiếp tục đuổi theo hướng breakout cũ.</p>\n<p>Nguyên tắc:</p>\n<blockquote><p class=\"backcom-note-block\"><strong>Không có setup rõ ràng = không cần vào lệnh.</strong></p>\n</blockquote>\n<p>CPI tháng nào cũng có, không cần bắt buộc giao dịch mọi kỳ.</p>\n<h3 id=\"buoc_5_dat_sltp_trailing_stop\">Bước 5: Đặt SL/TP + Trailing Stop</h3>\n<p>SL nên dựa trên <strong>cấu trúc giá</strong>, không đặt ngẫu nhiên.</p>\n<p>Ví dụ Buy:</p>\n<ul><li>Entry sau pullback.</li><li>SL dưới swing low gần nhất.</li><li>TP tại vùng kháng cự tiếp theo.</li><li>Risk/Reward nên hướng tới khoảng <strong>1:1,5 trở lên</strong> nếu cấu trúc thị trường cho phép.</li></ul>\n<p>Khi giá đã đi được khoảng 1R, có thể:</p>\n<ul><li>Chốt một phần.</li><li>Dời SL.</li><li>Hoặc sử dụng trailing stop.</li></ul>\n<p>Không nên dời SL xa hơn chỉ vì không muốn nhận lệnh thua.</p>\n<h2 id=\"nen_chon_cap_tien_nao_khi_ra_tin_cpi\">Nên Chọn Cặp Tiền Nào Khi Ra Tin CPI?</h2>\n<p>Ưu tiên các sản phẩm <strong>có USD trực tiếp</strong> vì phản ứng với CPI thường dễ quan sát hơn.</p>\n<h3 id=\"usdjpy_-_lua_chon_tot_nhat_cho_nguoi_moi\">USD/JPY — Lựa Chọn Tốt Nhất Cho Người Mới</h3>\n<p>USD/JPY thường phản ứng khá rõ với thay đổi trong kỳ vọng lãi suất và lợi suất Mỹ.</p>\n<p>Ưu điểm:</p>\n<ul><li>Thanh khoản cao.</li><li>Spread bình thường tương đối thấp tại nhiều broker.</li><li>Phản ứng USD thường dễ quan sát.</li></ul>\n<p>Tuy nhiên, USD/JPY còn chịu tác động của:</p>\n<ul><li>Chính sách Bank of Japan.</li><li>Lợi suất trái phiếu.</li><li>Dòng tiền trú ẩn.</li></ul>\n<p>Vì vậy, đây có thể là <strong>cặp dễ theo dõi</strong>, nhưng không đồng nghĩa là cặp “an toàn nhất”.</p>\n<h3 id=\"eurusd_gbpusd_-_cap_chinh_pho_bien\">EUR/USD, GBP/USD — Cặp Chính Phổ Biến</h3>\n<p><strong>EUR/USD</strong></p>\n<ul><li>Thanh khoản lớn.</li><li>Spread thường cạnh tranh.</li><li>Phù hợp để quan sát sức mạnh USD.</li></ul>\n<p><strong>GBP/USD</strong></p>\n<ul><li>Biên độ thường lớn hơn EUR/USD.</li><li>Cơ hội lớn nhưng wick cũng có thể mạnh hơn.</li></ul>\n<p>Người mới nên ưu tiên EUR/USD trước khi chuyển sang GBP/USD.</p>\n<h3 id=\"xauusd_vang_-_co_hoi_lon_nhung_rui_ro_cao\">XAU/USD (Vàng) — Cơ Hội Lớn Nhưng Rủi Ro Cao</h3>\n<p>Vàng thường phản ứng mạnh với CPI do liên quan đến:</p>\n<ul><li>USD.</li><li>Lợi suất trái phiếu Mỹ.</li><li>Kỳ vọng lãi suất.</li><li>Nhu cầu trú ẩn.</li></ul>\n<p>Nhưng XAU/USD cũng có:</p>\n<ul><li>Spread tăng mạnh khi tin ra.</li><li>Biên độ rất lớn.</li><li>Slippage cao hơn bình thường.</li></ul>\n<p>Do đó, không nên dùng cùng lot size của EUR/USD để áp trực tiếp sang vàng.</p>\n<h3 id=\"audusd_nzdusd_-_chi_trade_khi_da_quen\">AUD/USD, NZD/USD — Chỉ Trade Khi Đã Quen</h3>\n<p>AUD/USD và NZD/USD vẫn có USD ở phía quote nên có thể phản ứng với CPI Mỹ.</p>\n<p>Tuy nhiên, chúng còn chịu ảnh hưởng từ:</p>\n<ul><li>Kinh tế Australia/New Zealand.</li><li>Trung Quốc.</li><li>Giá hàng hóa.</li><li>Tâm lý risk-on/risk-off.</li></ul>\n<p>Nếu mới trade news, nên tập trung vào <strong>1–2 sản phẩm</strong> thay vì mở nhiều cặp cùng lúc.</p>\n<h2 id=\"bang_sltp_cu_the_theo_pips_cho_tung_cap_tien\">Bảng SL/TP Cụ Thể Theo Pips Cho Từng Cặp Tiền</h2>\n<p>Không tồn tại một mức SL cố định phù hợp cho mọi kỳ CPI. Bảng dưới chỉ nên dùng làm <strong>khoảng tham khảo sau khi biến động phút đầu đã giảm</strong>:</p>\n<figure><div data-block=\"table\"><table><thead><tr><th>Cặp</th><th>SL tham khảo</th><th>TP tham khảo</th><th>Mức độ</th></tr></thead><tbody><tr><td>EUR/USD</td><td>15–30 pips</td><td>25–60 pips</td><td>Trung bình</td></tr><tr><td>USD/JPY</td><td>15–30 pips</td><td>25–60 pips</td><td>Trung bình</td></tr><tr><td>GBP/USD</td><td>20–40 pips</td><td>30–80 pips</td><td>Cao</td></tr><tr><td>AUD/USD</td><td>15–30 pips</td><td>25–60 pips</td><td>Trung bình</td></tr><tr><td>NZD/USD</td><td>15–30 pips</td><td>25–60 pips</td><td>Trung bình</td></tr><tr><td>XAU/USD</td><td>Nên tính theo khoảng giá/ATR</td><td>1,5–2R</td><td>Rất cao</td></tr></tbody></table>\n</div>\n</figure>\n<p>Với vàng, không nên đưa ra một con số “pip” chung vì cách broker quy đổi point/pip có thể khác nhau.</p>\n<p>Cách an toàn hơn:</p>\n<blockquote><p class=\"backcom-note-block\"><strong>SL = ngoài vùng swing gần nhất + khoảng đệm biến động.</strong></p>\n</blockquote>\n<p>Sau đó tính lot size theo khoảng SL thay vì làm ngược lại.</p>\n<h2 id=\"5_sai_lam_nguoi_moi_hay_mac_khi_trade_tin_cpi\">5 Sai Lầm Người Mới Hay Mắc Khi Trade Tin CPI</h2>\n<figure><img width=\"1024\" height=\"576\" src=\"/assets/img/posts/uploads/2026/08/anh-4-7-1024x576.webp\" alt=\"5 sai lầm phổ biến khi trade tin CPI\" loading=\"lazy\" decoding=\"async\"><figcaption>5 sai lầm phổ biến khi Trade tin CPI</figcaption></figure>\n<h3 id=\"sniping_ngay_phut_0_-_tu_sat\">Sniping Ngay Phút 0 — Tự Sát</h3>\n<p>Sai lầm phổ biến nhất là đặt Buy Stop và Sell Stop sát giá trước tin để cố bắt breakout.</p>\n<p>Vấn đề:</p>\n<ul><li>Spread giãn.</li><li>Slippage.</li><li>False breakout.</li><li>Hai phía có thể cùng bị quét.</li></ul>\n<p>Người mới nên chờ thị trường ổn định hơn.</p>\n<h3 id=\"khong_dat_sl_hoac_sl_qua_rong\">Không Đặt SL Hoặc SL Quá Rộng</h3>\n<p>Không đặt SL khi trade CPI có thể khiến một lệnh thua nhỏ biến thành thua lỗ rất lớn.</p>\n<p>Ngược lại, đặt SL quá rộng nhưng giữ nguyên lot size cũng làm rủi ro tăng mạnh.</p>\n<p>Cần xác định:</p>\n<blockquote><p class=\"backcom-note-block\"><strong>Risk trước → SL → lot size.</strong></p>\n</blockquote>\n<p>Không phải:</p>\n<blockquote><p class=\"backcom-note-block\">Lot size trước → tìm chỗ đặt SL sau.</p>\n</blockquote>\n<h3 id=\"lot_size_qua_lon_khi_spread_gian_chay_kep\">Lot Size Quá Lớn Khi Spread Giãn = Cháy Kép</h3>\n<p>Khi CPI ra, spread có thể rộng hơn mức bình thường và mức giãn <strong>không có con số cố định</strong> vì phụ thuộc broker, thanh khoản, thời điểm và sản phẩm.</p>\n<p>Lot càng lớn:</p>\n<ul><li>Chi phí spread càng lớn.</li><li>Slippage càng ảnh hưởng mạnh.</li><li>Khoảng dao động nhỏ cũng gây thay đổi Equity lớn.</li></ul>\n<p>Với trade news, giảm lot thường hợp lý hơn tăng lot.</p>\n<h3 id=\"trade_cap_khong_co_correlation_voi_usd_vi_du_audjpy\">Trade Cặp Không Có Correlation Với USD (Ví Dụ AUD/JPY)</h3>\n<p>AUD/JPY không chứa USD trực tiếp.</p>\n<p>CPI Mỹ vẫn có thể tác động thông qua tâm lý thị trường, nhưng hướng đi khó đọc hơn vì cả AUD và JPY đều chịu các yếu tố riêng.</p>\n<p>Người mới nên ưu tiên:</p>\n<ul><li>EUR/USD.</li><li>USD/JPY.</li><li>GBP/USD.</li></ul>\n<p>Thay vì các cross pair không chứa USD.</p>\n<h3 id=\"quen_check_lich_nghi_le_my_-_cpi_co_the_delay\">Quên Check Lịch Nghỉ Lễ Mỹ — CPI Có Thể Delay</h3>\n<p>Cách hiểu chính xác hơn là:</p>\n<blockquote><p class=\"backcom-note-block\"><strong>Không nên tự giả định CPI sẽ bị delay chỉ vì có ngày nghỉ.</strong></p>\n</blockquote>\n<p>BLS công bố lịch phát hành chính thức từ trước và lịch có thể được cập nhật khi cần. Vì vậy, trader chỉ cần kiểm tra <strong>ngày và giờ chính thức trên BLS</strong> trước mỗi kỳ.</p>\n<h2 id=\"tong_ket\">Tổng Kết</h2>\n<p><strong>Cách trade tin CPI</strong> phù hợp cho người mới không phải là cố đoán dữ liệu trước khi công bố.</p>\n<p>Quy trình đơn giản hơn là:</p>\n<ol start=\"1\"><li><strong>Check lịch CPI.</strong></li><li><strong>Ghi Forecast và Previous.</strong></li><li><strong>Chờ Actual được công bố.</strong></li><li><strong>Không vào lệnh phút đầu.</strong></li><li><strong>So sánh Headline + Core CPI.</strong></li><li><strong>Quan sát phản ứng USD.</strong></li><li><strong>Chờ breakout/retest hoặc pullback.</strong></li><li><strong>Đặt SL theo cấu trúc.</strong></li><li><strong>Giảm lot size trong giai đoạn biến động cao.</strong></li></ol>\n<p>Nếu chưa hiểu rõ cách đọc dữ liệu, nên xem trước bài <a href=\"/vi/cpi-my-la-gi\">CPI Mỹ là gì? Cách đọc và phân tích tin CPI Mỹ</a> rồi mới áp dụng chiến lược trade news.</p>\n<h2 id=\"cau_hoi_thuong_gap_faq\">Câu Hỏi Thường Gặp (FAQ)</h2>\n<div data-block=\"faq\"><details open><summary><h3 id=\"trade_tin_cpi_luc_may_gio_viet_nam\">Trade Tin CPI Lúc Mấy Giờ Việt Nam?</h3>\n</summary><div data-role=\"answer\"><p>CPI Mỹ được công bố lúc <strong>8:30 AM ET</strong>, tương đương khoảng:</p>\n<ul><li><strong>19:30</strong> khi Mỹ áp dụng giờ mùa hè.</li><li><strong>20:30</strong> khi Mỹ dùng giờ tiêu chuẩn.</li></ul>\n<p>Nên kiểm tra lịch trước mỗi kỳ để tránh nhầm giờ.</p>\n</div>\n</details>\n<details><summary><h3 id=\"tin_cpi_my_co_trade_duoc_cho_nguoi_moi_khong\">Tin CPI Mỹ Có Trade Được Cho Người Mới Không?</h3>\n</summary><div data-role=\"answer\"><p>Có, nhưng người mới nên <strong>tránh vào lệnh ngay khi tin vừa công bố</strong>. Tốt hơn nên chờ vài phút, đọc Actual vs Forecast và đợi giá xác nhận hướng trên M5/M15.</p>\n</div>\n</details>\n<details><summary><h3 id=\"lot_size_bao_nhieu_cho_account_500_1000_5000\">Lot Size Bao Nhiêu Cho Account $500 / $1,000 / $5,000?</h3>\n</summary><div data-role=\"answer\"><p>Không có lot size cố định. Nên giới hạn rủi ro khoảng <strong>0,5–1% tài khoản/lệnh</strong> và tính lot dựa trên khoảng SL.</p>\n<p>Ví dụ risk 0,5%:</p>\n<ul><li>$500 → tối đa $2,5.</li><li>$1.000 → tối đa $5.</li><li>$5.000 → tối đa $25.</li></ul>\n</div>\n</details>\n<details><summary><h3 id=\"spread_co_gian_khi_ra_tin_khong_-_bao_nhieu\">Spread Có Giãn Khi Ra Tin Không — Bao Nhiêu?</h3>\n</summary><div data-role=\"answer\"><p>Có. Khi CPI công bố, spread có thể tăng mạnh do thanh khoản và biến động thay đổi. Mức giãn phụ thuộc từng broker, sản phẩm và điều kiện thị trường.</p>\n</div>\n</details>\n<details><summary><h3 id=\"core_cpi_quan_trong_hon_headline_cpi_dung_khong\">Core CPI Quan Trọng Hơn Headline CPI Đúng Không?</h3>\n</summary><div data-role=\"answer\"><p>Không hoàn toàn. <strong>Headline và Core CPI đều quan trọng</strong>. Core CPI loại bỏ thực phẩm và năng lượng nên thường giúp đánh giá xu hướng lạm phát nền rõ hơn.</p>\n</div>\n</details>\n<details><summary><h3 id=\"cpi_cao_thi_usd_len_hay_xuong\">CPI Cao Thì USD Lên Hay Xuống?</h3>\n</summary><div data-role=\"answer\"><p>Quan trọng nhất là <strong>Actual so với Forecast</strong>:</p>\n<ul><li><strong>Actual > Forecast:</strong> thường tích cực cho USD.</li><li><strong>Actual &lt; Forecast:</strong> thường gây áp lực lên USD.</li><li><strong>Actual ≈ Forecast:</strong> phản ứng có thể yếu hoặc phụ thuộc các thành phần CPI khác.</li></ul>\n<p>Không nên chỉ nhìn CPI tăng hay giảm so với kỳ trước.</p>\n</div>\n</details>\n<details><summary><h3 id=\"nen_dung_broker_nao_de_trade_tin_cpi_o_viet_nam\">Nên Dùng Broker Nào Để Trade Tin CPI Ở Việt Nam?</h3>\n</summary><div data-role=\"answer\"><p>Nên ưu tiên broker có:</p>\n<ul><li>Execution ổn định.</li><li>Spread cạnh tranh.</li><li>Chính sách giao dịch tin rõ ràng.</li><li>Server ổn định và quản lý SL/TP tốt.</li><li>Giấy phép, pháp nhân minh bạch.</li></ul>\n<p>Trader có thể tham khảo các broker đang được hỗ trợ tại <a href=\"/vi/broker\">BackComTrader</a> và so sánh điều kiện trước khi giao dịch.</p>\n</div>\n</details>\n</div>\n<aside data-block=\"top-brokers\" aria-label=\"Top sàn Forex uy tín 2026\"><p data-role=\"badge\">★ Đề xuất</p>\n<p data-role=\"title\">Top sàn Forex uy tín 2026</p>\n<ul><li><a href=\"https://go.backcom.io/exness\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/01/exness.webp\" alt=\"Exness\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Exness</strong><span data-role=\"rating\">4.9</span><span data-role=\"label\">100% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://go.backcom.io/xm\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/12/xm.webp\" alt=\"XM\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>XM</strong><span data-role=\"rating\">4.8</span><span data-role=\"label\">90% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://go.backcom.io/hfm\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/05/hfm.webp\" alt=\"HFM\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>HFM</strong><span data-role=\"rating\">4.7</span><span data-role=\"label\">100% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://go.backcom.io/vantage\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/03/idQAXq_VIl_logos.webp\" alt=\"Vantage\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Vantage</strong><span data-role=\"rating\">4.6</span><span data-role=\"label\">100% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://ic.com/?camp=95095\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/08/ICMarkets.webp\" alt=\"IC Markets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>IC Markets</strong><span data-role=\"rating\">4.6</span><span data-role=\"label\">Hoàn phí $4 / lot</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://vtm.pro/la5-com/vi/0kpZyuRX\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/04/vtmarkets.webp\" alt=\"VTMarkets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>VTMarkets</strong><span data-role=\"rating\">4.5</span><span data-role=\"label\">100% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://go.backcom.io/ecmarkets\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/04/ec-markets.webp\" alt=\"ECMarkets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>ECMarkets</strong><span data-role=\"rating\">4.4</span><span data-role=\"label\">100% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://ultgo.com/la-com/ENGLISH/BX0KiiF3\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/12/ultima.webp\" alt=\"Ultima\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Ultima</strong><span data-role=\"rating\">4.4</span><span data-role=\"label\">100% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li></ul>\n</aside>",
+ "faq": [
+  {
+   "q": "Trade Tin CPI Lúc Mấy Giờ Việt Nam?",
+   "a": "CPI Mỹ được công bố lúc 8:30 AM ET, tương đương khoảng: 19:30 khi Mỹ áp dụng giờ mùa hè.; 20:30 khi Mỹ dùng giờ tiêu chuẩn. Nên kiểm tra lịch trước mỗi kỳ để tránh nhầm giờ."
+  },
+  {
+   "q": "Tin CPI Mỹ Có Trade Được Cho Người Mới Không?",
+   "a": "Có, nhưng người mới nên tránh vào lệnh ngay khi tin vừa công bố. Tốt hơn nên chờ vài phút, đọc Actual vs Forecast và đợi giá xác nhận hướng trên M5/M15."
+  },
+  {
+   "q": "Lot Size Bao Nhiêu Cho Account $500 / $1,000 / $5,000?",
+   "a": "Không có lot size cố định. Nên giới hạn rủi ro khoảng 0,5–1% tài khoản/lệnh và tính lot dựa trên khoảng SL. Ví dụ risk 0,5%: $500 → tối đa $2,5.; $1.000 → tối đa $5.; $5.000 → tối đa $25."
+  },
+  {
+   "q": "Spread Có Giãn Khi Ra Tin Không — Bao Nhiêu?",
+   "a": "Có. Khi CPI công bố, spread có thể tăng mạnh do thanh khoản và biến động thay đổi. Mức giãn phụ thuộc từng broker, sản phẩm và điều kiện thị trường."
+  },
+  {
+   "q": "Core CPI Quan Trọng Hơn Headline CPI Đúng Không?",
+   "a": "Không hoàn toàn. Headline và Core CPI đều quan trọng. Core CPI loại bỏ thực phẩm và năng lượng nên thường giúp đánh giá xu hướng lạm phát nền rõ hơn."
+  },
+  {
+   "q": "CPI Cao Thì USD Lên Hay Xuống?",
+   "a": "Quan trọng nhất là Actual so với Forecast: Actual > Forecast: thường tích cực cho USD.; Actual < Forecast: thường gây áp lực lên USD.; Actual ≈ Forecast: phản ứng có thể yếu hoặc phụ thuộc các thành phần CPI khác. Không nên chỉ nhìn CPI tăng hay giảm so với kỳ trước."
+  },
+  {
+   "q": "Nên Dùng Broker Nào Để Trade Tin CPI Ở Việt Nam?",
+   "a": "Nên ưu tiên broker có: Execution ổn định.; Spread cạnh tranh.; Chính sách giao dịch tin rõ ràng.; Server ổn định và quản lý SL/TP tốt.; Giấy phép, pháp nhân minh bạch. Trader có thể tham khảo các broker đang được hỗ trợ tại BackComTrader và so sánh điều kiện trước khi giao dịch."
+  }
+ ],
+ "related": [
+  "cach-vuot-challenge-quy",
+  "quy-cap-von-uy-tin",
+  "vps-forex-la-gi-cach-dung-vps-mt5"
+ ],
+ "alternates": {
+  "vi": "/vi/huong-dan-trade-tin-cpi",
+  "en": "/en/how-to-trade-cpi-news"
+ },
+ "blocks": [
+  "faq",
+  "table",
+  "top-brokers"
+ ],
+ "source": "https://backcom.io/vi/huong-dan-trade-tin-cpi",
+ "listReadingMinutes": 13,
+ "images": [
+  "/assets/img/posts/uploads/2026/08/anh-2-9-1024x576.webp",
+  "/assets/img/posts/uploads/2026/08/anh-3-7-1024x576.webp",
+  "/assets/img/posts/uploads/2026/08/anh-4-7-1024x576.webp",
+  "/assets/img/posts/uploads/2026/01/exness.webp",
+  "/assets/img/posts/uploads/2025/12/xm.webp",
+  "/assets/img/posts/uploads/2025/05/hfm.webp",
+  "/assets/img/posts/uploads/2026/03/idQAXq_VIl_logos.webp",
+  "/assets/img/posts/uploads/2026/08/ICMarkets.webp",
+  "/assets/img/posts/uploads/2026/04/vtmarkets.webp",
+  "/assets/img/posts/uploads/2026/04/ec-markets.webp",
+  "/assets/img/posts/uploads/2025/12/ultima.webp"
+ ],
+ "rating": {
+  "score": 0,
+  "count": 0
+ }
+}

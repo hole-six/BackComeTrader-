@@ -1,0 +1,167 @@
+{
+ "slug": "kucoin-fee-rebate-explained",
+ "lang": "en",
+ "url": "/en/kucoin-fee-rebate-explained",
+ "title": "KuCoin Fee Rebate Explained: Referral Rebates, KCS Discount And Real Savings",
+ "seoTitle": "KuCoin Fee Rebate 2026: 60% Back, KCS Discount Compared",
+ "description": "KuCoin fee rebate explained: how a 60% rebate on fees paid differs from the KCS discount, with worked examples and a monthly payout check.",
+ "excerpt": "What a 60% KuCoin fee rebate returns on real volume, how it differs from the 20% KCS discount,…",
+ "category": "reviews",
+ "categoryName": "Reviews",
+ "categories": [
+  "reviews",
+  "crypto"
+ ],
+ "tags": [
+  "Crypto"
+ ],
+ "author": "backcom",
+ "reviewer": "jack",
+ "published": "2026-11-16",
+ "updated": "2026-11-16",
+ "publishedAt": "2026-11-16T00:00:00+00:00",
+ "updatedAt": "2026-11-16T09:19:53+00:00",
+ "readingMinutes": 11,
+ "cover": "/assets/img/posts/media/2026/11/kucoin-fee-rebate-explained-thumbnail.webp",
+ "coverAlt": "KuCoin fee rebate explained: a KuCoin coin with a glowing green return arrow on a black stone pedestal",
+ "coverCard": "/assets/img/posts/media/2026/11/kucoin-fee-rebate-explained-thumbnail-card.webp",
+ "summaryLabel": "Summary",
+ "summary": "KuCoin partner terms return 60% of fees paid on spot and futures, credited daily with no minimum volume or time limit, while the KCS discount lowers the fee at the moment of the trade. The full fee is still charged on each fill, 0.1% on Class A spot at VIP 0, and the rebate arrives later as a separate credit.",
+ "toc": [
+  {
+   "id": "what_is_a_kucoin_fee_rebate_and_who_pays_it",
+   "text": "What Is A KuCoin Fee Rebate And Who Pays It?",
+   "level": 2
+  },
+  {
+   "id": "what_does_kucoin_charge_before_any_rebate",
+   "text": "What Does KuCoin Charge Before Any Rebate?",
+   "level": 2
+  },
+  {
+   "id": "how_much_does_a_60_rebate_return_on_a_trade",
+   "text": "How Much Does A 60% Rebate Return On A Trade?",
+   "level": 2
+  },
+  {
+   "id": "kucoin_fee_discount_or_rebate_how_does_the_kcs_fee_discount_work",
+   "text": "KuCoin Fee Discount Or Rebate: How Does The KCS Fee Discount Work?",
+   "level": 2
+  },
+  {
+   "id": "do_the_kcs_discount_and_the_rebate_stack",
+   "text": "Do The KCS Discount And The Rebate Stack?",
+   "level": 3
+  },
+  {
+   "id": "is_kucoin_cashback_the_same_thing",
+   "text": "Is KuCoin Cashback The Same Thing?",
+   "level": 3
+  },
+  {
+   "id": "which_trades_count_towards_the_rebate",
+   "text": "Which Trades Count Towards The Rebate?",
+   "level": 2
+  },
+  {
+   "id": "how_do_you_check_that_your_rebate_is_correct",
+   "text": "How Do You Check That Your Rebate Is Correct?",
+   "level": 2
+  },
+  {
+   "id": "when_is_a_kucoin_rebate_worth_having_and_when_is_it_not",
+   "text": "When Is A KuCoin Rebate Worth Having, And When Is It Not?",
+   "level": 2
+  },
+  {
+   "id": "frequently_asked_questions_faq_about_kucoin_fee_rebates",
+   "text": "Frequently Asked Questions (FAQ) About KuCoin Fee Rebates",
+   "level": 2
+  },
+  {
+   "id": "how_much_is_the_kucoin_fee_rebate",
+   "text": "How Much Is The KuCoin Fee Rebate?",
+   "level": 3
+  },
+  {
+   "id": "is_a_kucoin_fee_rebate_the_same_as_the_kcs_discount",
+   "text": "Is A KuCoin Fee Rebate The Same As The KCS Discount?",
+   "level": 3
+  },
+  {
+   "id": "can_i_add_a_rebate_to_an_existing_kucoin_account",
+   "text": "Can I Add A Rebate To An Existing KuCoin Account?",
+   "level": 3
+  },
+  {
+   "id": "does_the_rebate_cover_funding_fees",
+   "text": "Does The Rebate Cover Funding Fees?",
+   "level": 3
+  },
+  {
+   "id": "does_every_sub-account_earn_the_rebate",
+   "text": "Does Every Sub-Account Earn The Rebate?",
+   "level": 3
+  },
+  {
+   "id": "conclusion_judge_the_net_fee_not_the_headline_rate",
+   "text": "Conclusion: Judge The Net Fee, Not The Headline Rate",
+   "level": 2
+  }
+ ],
+ "html": "<p>A <strong>KuCoin fee rebate</strong> returns part of the trading fees you pay on the exchange, so your net cost per trade is lower than the rate printed on the fee schedule. The headline percentage is easy to read and easy to misread: a rebate is a share of <strong>fees already paid</strong>, not a share of your volume or your profit. In this article, BackComTrader walks through what KuCoin charges, how a 60% rebate changes the maths on spot and futures, how it differs from the <strong>KCS discount</strong>, and where to confirm that every payout is correct.</p>\n<h2 id=\"what_is_a_kucoin_fee_rebate_and_who_pays_it\">What Is A KuCoin Fee Rebate And Who Pays It?</h2>\n<p>A <strong>KuCoin fee rebate</strong> is a payment funded by the commission KuCoin pays a partner for the trades of users linked to that partner. The partner passes a share of that commission back to the trader. You still pay the <strong>full fee</strong> when each order fills, and the rebate arrives <strong>afterwards</strong> as a <strong>separate daily credit</strong>.</p>\n<p>That is the key difference from a <strong>fee discount</strong>. With a discount, the fee itself is smaller at the moment of the trade. With a rebate, the fee is charged in full and a portion returns later. Both lower your net cost, but they show up in different places, so a trade history that lists the normal fee does not mean the rebate is missing.</p>\n<p>The partner terms published for KuCoin state <strong>60% of fees paid</strong>, covering <strong>spot and futures</strong>, <strong>paid daily</strong> by the exchange, with <strong>no minimum volume</strong> and <strong>no time limit</strong> for as long as you trade on the linked account. The page was last updated on 23 October 2026 and checked again on 16 November 2026. Rates are set by KuCoin and the partner agreement, so they can change. The live page is the reference, not this article.</p>\n<h2 id=\"what_does_kucoin_charge_before_any_rebate\">What Does KuCoin Charge Before Any Rebate?</h2>\n<figure><img src=\"/assets/img/posts/media/2026/11/kucoin-futures-fee-levels-vip-0.webp\" alt=\"KuCoin futures fee levels: 0.02% maker and 0.06% taker at LV0\" width=\"790\" height=\"440\" loading=\"lazy\" decoding=\"async\"><figcaption>KuCoin fee guide — futures fee levels</figcaption></figure>\n<figure><img src=\"/assets/img/posts/media/2026/11/kucoin-spot-fee-levels-class-a-vip-0.webp\" alt=\"KuCoin spot fee levels for Class A pairs: 0.1% maker and taker at LV0, 0.08% when paying with KCS\" width=\"790\" height=\"450\" loading=\"lazy\" decoding=\"async\"><figcaption>KuCoin fee guide — spot Class A fee levels</figcaption></figure>\n<figure><img src=\"/assets/img/posts/media/2026/11/kucoin-fees-before-rebate-spot-futures.webp\" alt=\"KuCoin fees before any rebate: spot 0.1% and futures maker 0.02% and taker 0.06% at VIP 0\" width=\"1920\" height=\"1080\" loading=\"lazy\" decoding=\"async\"><figcaption>What Does KuCoin Charge Before Any Rebate?</figcaption></figure>\n<p>The rebate is a share of a fee, so the starting point is the fee schedule. These are the entry-level rates for a standard account at VIP 0:</p>\n<div data-block=\"table\"><table><thead><tr><th>Product</th><th>Maker</th><th>Taker</th><th>Source</th></tr></thead><tbody><tr><td>Spot (Class A pairs)</td><td>0.100%</td><td>0.100%</td><td>KuCoin fee guide</td></tr><tr><td>Futures</td><td>0.020%</td><td>0.060%</td><td>KuCoin futures fee analysis</td></tr></tbody></table>\n</div>\n<p><strong>Reference rates as at 16 November 2026. They can change, so check the live schedule before trading.</strong> Spot pairs are grouped into classes, and KuCoin's own guide lists higher base rates of 0.16% and 0.24% for Class B and Class C pairs, so the pair you trade matters as much as the product.</p>\n<p>KuCoin explains the spot rate in its guide to <a href=\"https://www.kucoin.com/blog/kucoin-fees-a-full-breakdown-before-trading-crypto?lang=en_US\">KuCoin fees</a>, and the futures figures in its <a href=\"https://www.kucoin.com/tr/blog/bd-kucoin-futures-fees-analysis-how-to-reduce-costs-for-long-term-profitability\">futures fee analysis</a>. If the maker and taker distinction is new to you, our explainer on <a href=\"/en/maker-vs-taker-fees-crypto\">maker versus taker fees in crypto</a> covers why a resting order and a market order are charged differently. Higher VIP levels pay lower rates, so confirm the tier shown on your own account before relying on any number here.</p>\n<p><strong>Funding is separate.</strong> On perpetual contracts, funding is a payment between <strong>long and short holders</strong> that KuCoin describes as a non-fee cost settled every 8 hours. Because funding is a transfer between traders, it is <strong>not part of the trading fees</strong> a rebate is calculated on. Our guide to <a href=\"/en/what-is-funding-rate-guide\">what the funding rate is</a> shows how that cost is calculated.</p>\n<h2 id=\"how_much_does_a_60_rebate_return_on_a_trade\">How Much Does A 60% Rebate Return On A Trade?</h2>\n<figure><img src=\"/assets/img/posts/media/2026/11/kucoin-rebate-calculator-60-percent.webp\" alt=\"KuCoin rebate calculator showing a 60% rebate on monthly fees paid\" width=\"1320\" height=\"570\" loading=\"lazy\" decoding=\"async\"><figcaption>KuCoin rebate page on this site — rebate calculator</figcaption></figure>\n<figure><img src=\"/assets/img/posts/media/2026/11/kucoin-fee-return-on-100000-taker-futures.webp\" alt=\"KuCoin fee rebate example: $100,000 taker futures pays a $60 fee, $36 is returned and the net fee is $24\" width=\"1920\" height=\"1080\" loading=\"lazy\" decoding=\"async\"><figcaption>How Much Does A 60% Rebate Return On A Trade?</figcaption></figure>\n<p><strong>The rebate equals your fees paid multiplied by the rebate rate</strong>, so the amount depends on how many fees you generate and whether your orders are maker or taker.</p>\n<blockquote><p><strong>Rebate = Fees Paid × 60%</strong></p>\n</blockquote>\n<p>Take a purely arithmetic example with $100,000 of notional volume in one month and a single order type each time:</p>\n<div data-block=\"table\"><table><thead><tr><th>Scenario</th><th>Fee rate</th><th>Fees paid</th><th>60% rebate</th><th>Net fee</th></tr></thead><tbody><tr><td>Futures, all maker</td><td>0.020%</td><td>$20</td><td>$12</td><td>$8</td></tr><tr><td>Futures, all taker</td><td>0.060%</td><td>$60</td><td>$36</td><td>$24</td></tr><tr><td>Spot Class A, maker or taker</td><td>0.100%</td><td>$100</td><td>$60</td><td>$40</td></tr></tbody></table>\n</div>\n<p><strong>These are assumptions for illustration, not forecasts.</strong> The effective fee falls from <strong>0.06% to 0.024%</strong> on taker futures, and from <strong>0.1% to 0.04%</strong> on spot Class A pairs. A trader who generates $100,000 of volume a month gets <strong>between $12 and $60</strong> back, depending on the product and order type. That is a useful saving for an <strong>active trader</strong> and a rounding error for someone who trades twice a month.</p>\n<p>A mixed month is closer to real life. Suppose you trade $60,000 of taker futures and $40,000 of maker futures:</p>\n<ul><li><strong>taker fees:</strong> $60,000 × 0.060% = $36;</li><li><strong>maker fees:</strong> $40,000 × 0.020% = $8;</li><li><strong>total fees:</strong> $44, so the rebate is <strong>$26.40</strong> and the net fee is <strong>$17.60</strong>.</li></ul>\n<p>If you want to rebuild these numbers with your own position sizes, the guide to <a href=\"/en/calculate-crypto-futures-trading-fees\">calculating crypto futures trading fees</a> walks through the formula step by step.</p>\n<h2 id=\"kucoin_fee_discount_or_rebate_how_does_the_kcs_fee_discount_work\">KuCoin Fee Discount Or Rebate: How Does The KCS Fee Discount Work?</h2>\n<figure><img src=\"/assets/img/posts/media/2026/11/kucoin-kcs-fee-discount-vs-partner-credit-2.webp\" alt=\"KuCoin KCS fee discount of 20% on spot fees compared with a separate credit after the fee is charged\" width=\"1920\" height=\"1080\" loading=\"lazy\" decoding=\"async\"><figcaption>KuCoin Fee Discount Or Rebate: How Does The KCS Fee Discount Work?</figcaption></figure>\n<p><strong>The KCS discount and the rebate answer different questions.</strong> The discount decides what the fee is when the order fills. The rebate decides how much of that fee returns later. They are not interchangeable, so read the terms of each before assuming both apply.</p>\n<p>KuCoin's guide states that paying trading fees with <strong>KCS</strong>, the exchange's own token, gives a <strong>20% discount on spot trading fees</strong>. On a 0.1% spot fee, that means 0.08% when the fee is paid in KCS. The guide describes the discount for spot, so check the live fee page for whether the same option covers futures before counting on it.</p>\n<div data-block=\"table\"><table><thead><tr><th>Feature</th><th>KCS fee discount</th><th>Partner fee rebate</th></tr></thead><tbody><tr><td>When it applies</td><td>At order fill</td><td>After the fee is charged</td></tr><tr><td>Where you see it</td><td>Lower fee on the trade record</td><td>Separate daily credit</td></tr><tr><td>What it is based on</td><td>Paying the fee in KCS</td><td>Fees actually paid</td></tr><tr><td>Main risk</td><td>Holding a volatile token just for the discount</td><td>Not being linked to the right account</td></tr></tbody></table>\n</div>\n<h3 id=\"do_the_kcs_discount_and_the_rebate_stack\">Do The KCS Discount And The Rebate Stack?</h3>\n<p><strong>They can apply to the same trade, but the order matters.</strong> The rebate is a share of the fees you actually pay. On $100,000 of spot volume, the base fee is $100. If the fee is paid in KCS with a 20% discount, the fee falls to $80, and a 60% share of that is <strong>$48</strong>, leaving a net fee of <strong>$32</strong>. Without the KCS discount, the rebate is $60 on a $100 fee, a net fee of $40.</p>\n<p>The gap is smaller than it looks, because a discount shrinks the base the rebate is calculated on. Check your own payout history to see which fee amount your credit was based on, and remember that holding KCS means holding a token whose price moves.</p>\n<h3 id=\"is_kucoin_cashback_the_same_thing\">Is KuCoin Cashback The Same Thing?</h3>\n<p><strong>KuCoin cashback</strong> is usually just another name for a rebate: money that returns after the fee is charged. Many pages advertising a \"KuCoin referral code\" quote different discount or cashback figures, and they contradict each other. None of them is an official KuCoin source, so treat those numbers as marketing until you can see the rate applied on your own account. The only figure worth trusting is the one that appears on your own <strong>fee records</strong> and in your own <strong>payout history</strong>.</p>\n<h2 id=\"which_trades_count_towards_the_rebate\">Which Trades Count Towards The Rebate?</h2>\n<p><strong>Only trades made on a linked account count.</strong> The rebate follows the account identifier (UID), not the person, so the linking step matters more than any other detail.</p>\n<p>According to the published terms, the process works like this:</p>\n<ol><li><strong>Register</strong> a KuCoin account through the partner link before your first trade.</li><li><strong>Complete KYC</strong> (identity verification) on the new account.</li><li><strong>Link your UID</strong> in your rebate account dashboard.</li><li><strong>Trade as usual;</strong> the rebate accrues automatically and is credited daily.</li></ol>\n<p>Three details trip people up. First, the partner code normally cannot be added <strong>after</strong> you have signed up on the exchange, so an existing account may need a <strong>new registration with a new email</strong>. KuCoin allows one verified account per ID document, so a rejected KYC check is a question for KuCoin support. Second, each <strong>sub-account</strong> has its own UID and must be linked separately, because a new sub-account does not inherit the rebate. Third, trades made <strong>before the link is confirmed</strong> do not earn a rebate retroactively.</p>\n<p>Availability also depends on your country, so check KuCoin's terms of service for restricted jurisdictions before registering. Our review of <a href=\"/en/is-kucoin-legit-review\">whether KuCoin is legit</a> covers licensing, security and the regional entities in detail.</p>\n<h2 id=\"how_do_you_check_that_your_rebate_is_correct\">How Do You Check That Your Rebate Is Correct?</h2>\n<figure><img src=\"/assets/img/posts/media/2026/11/kucoin-rebate-payout-check-steps.webp\" alt=\"Three checks for a KuCoin fee rebate payout: fees paid, credit received and UID linked\" width=\"1920\" height=\"1080\" loading=\"lazy\" decoding=\"async\"><figcaption>How Do You Check That Your Rebate Is Correct?</figcaption></figure>\n<p><strong>Verify the payout against your own trade records rather than trusting the headline rate.</strong> Three checks take a few minutes each month:</p>\n<ol><li><strong>Fees paid on KuCoin.</strong> Export or read your fee total for the period from the exchange, split by spot and futures.</li><li><strong>Rebate credited in your dashboard.</strong> Compare the credited amount with <strong>60% of that fee total</strong>.</li><li><strong>UID status.</strong> Confirm every account and sub-account you trade on shows as <strong>linked</strong>.</li></ol>\n<p>If the credited amount is far below 60% of your fees, the most common causes are an <strong>unlinked sub-account</strong>, trades placed <strong>before the link was confirmed</strong>, or fees the programme does not cover. Ask support to explain the gap <strong>in writing</strong> and keep the answer.</p>\n<p>The rebate also <strong>does not remove your trading risk</strong>. Fees are a small part of what a leveraged position can cost you, and a rebate on a losing month is still a loss. Size positions from your risk limits first, and treat the rebate as a <strong>lower cost per trade</strong>, not as a reason to trade more often.</p>\n<h2 id=\"when_is_a_kucoin_rebate_worth_having_and_when_is_it_not\">When Is A KuCoin Rebate Worth Having, And When Is It Not?</h2>\n<p><strong>A rebate is worth having when you already trade on KuCoin regularly and the saving is meaningful at your volume.</strong> It is not a reason to choose an exchange, open an account or increase your activity.</p>\n<p>A short test helps:</p>\n<ul><li><strong>You trade often:</strong> monthly fees of <strong>$100 or more</strong> mean the rebate returns at least <strong>$60 a month</strong>.</li><li><strong>You mostly use maker orders:</strong> the fee base is small, so the rebate is small too.</li><li><strong>You trade rarely:</strong> the saving may not justify the extra <strong>linking step</strong>.</li><li><strong>You are comparing exchanges:</strong> compare the <strong>net fee</strong> after any rebate, not the headline rate. Our <a href=\"/en/crypto-exchange-rebate-comparison\">crypto exchange rebate comparison</a> lists what to check before you compare programmes.</li></ul>\n<p>If you decide the saving is relevant, you can read the full <strong>KuCoin Rebates</strong> terms and the linking steps on the <a href=\"/en/exchange/kucoin\">KuCoin exchange page</a>. BackComTrader is an independent introducing broker (IB/affiliate) of KuCoin; rebates are paid from the commission the exchange pays BackComTrader. See the <a href=\"/en/risk-disclaimer\">risk disclaimer</a> for the full disclosure.</p>\n<h2 id=\"frequently_asked_questions_faq_about_kucoin_fee_rebates\">Frequently Asked Questions (FAQ) About KuCoin Fee Rebates</h2>\n<div data-block=\"faq\"><details open><summary><h3 id=\"how_much_is_the_kucoin_fee_rebate\">How Much Is The KuCoin Fee Rebate?</h3>\n</summary><div data-role=\"answer\"><p>The partner terms published on the KuCoin exchange page state <strong>60% of fees paid</strong> on spot and futures, credited daily with no minimum volume. The percentage applies to fees, not volume, so a $100,000 month of taker futures trading with $60 in fees returns about $36. Rates can change, so confirm the current figure on the live page.</p>\n</div>\n</details>\n<details><summary><h3 id=\"is_a_kucoin_fee_rebate_the_same_as_the_kcs_discount\">Is A KuCoin Fee Rebate The Same As The KCS Discount?</h3>\n</summary><div data-role=\"answer\"><p>No. The KCS discount lowers the fee at the moment an order fills when you pay it in KCS, while a rebate charges the full fee and returns a share afterwards as a separate credit. Both reduce your net cost, but they appear in different places. Check your fee records and your payout history separately.</p>\n</div>\n</details>\n<details><summary><h3 id=\"can_i_add_a_rebate_to_an_existing_kucoin_account\">Can I Add A Rebate To An Existing KuCoin Account?</h3>\n</summary><div data-role=\"answer\"><p>Usually not. The partner code normally cannot be added after sign-up, so an existing account may need a new registration with a new email and fresh KYC. Confirm the current steps on the exchange page before you register, because the rules are set by KuCoin.</p>\n</div>\n</details>\n<details><summary><h3 id=\"does_the_rebate_cover_funding_fees\">Does The Rebate Cover Funding Fees?</h3>\n</summary><div data-role=\"answer\"><p>No. Funding is a payment between long and short holders, not a trading fee paid to the exchange. A rebate based on fees paid does not return funding costs, so count funding separately when you estimate the cost of a position.</p>\n</div>\n</details>\n<details><summary><h3 id=\"does_every_sub-account_earn_the_rebate\">Does Every Sub-Account Earn The Rebate?</h3>\n</summary><div data-role=\"answer\"><p>Only if it is linked. Each sub-account has its own UID, and a new sub-account does not inherit the rebate from the main account. Link each UID separately and check the status before you trade on it.</p>\n</div>\n</details>\n</div>\n<h2 id=\"conclusion_judge_the_net_fee_not_the_headline_rate\">Conclusion: Judge The Net Fee, Not The Headline Rate</h2>\n<p>A <strong>KuCoin fee rebate</strong> of 60% cuts the fees you pay on a linked account to 40% of the schedule, which means about 0.024% on taker futures and 0.04% on Class A spot at VIP 0. The saving scales with the fees you generate, so it matters for active traders and very little for occasional ones. Before relying on it, link every UID before trading, compare the credited amount with 60% of your fees each month, and treat funding and risk as costs the rebate does not touch.</p>\n<blockquote><p><strong>Disclaimer:</strong> This content is compiled by BackComTrader for information only and is not investment advice. Crypto trading carries a high risk of loss, and rebate terms can change. Nothing here encourages you to open an account, deposit funds or trade more because of a rebate.</p>\n</blockquote>\n<aside data-block=\"top-brokers\" aria-label=\"Top Trusted Forex Brokers 2026\"><p data-role=\"badge\">★ Recommended</p>\n<p data-role=\"title\">Top Trusted Forex Brokers 2026</p>\n<ul><li><a href=\"https://go.backcom.io/exness\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/01/exness.webp\" alt=\"Exness\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Exness</strong><span data-role=\"rating\">4.9</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://go.backcom.io/xm\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/12/xm.webp\" alt=\"XM\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>XM</strong><span data-role=\"rating\">4.8</span><span data-role=\"label\">90% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://go.backcom.io/hfm\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/05/hfm.webp\" alt=\"HFM\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>HFM</strong><span data-role=\"rating\">4.7</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://go.backcom.io/vantage\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/03/idQAXq_VIl_logos.webp\" alt=\"Vantage\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Vantage</strong><span data-role=\"rating\">4.6</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://ic.com/?camp=95095\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/08/ICMarkets.webp\" alt=\"IC Markets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>IC Markets</strong><span data-role=\"rating\">4.6</span><span data-role=\"label\">$4 / lot Rebate</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://vtm.pro/la5-com/vi/0kpZyuRX\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/04/vtmarkets.webp\" alt=\"VTMarkets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>VTMarkets</strong><span data-role=\"rating\">4.5</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://go.backcom.io/ecmarkets\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/04/ec-markets.webp\" alt=\"ECMarkets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>ECMarkets</strong><span data-role=\"rating\">4.4</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://ultgo.com/la-com/ENGLISH/BX0KiiF3\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/12/ultima.webp\" alt=\"Ultima\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Ultima</strong><span data-role=\"rating\">4.4</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li></ul>\n</aside>",
+ "faq": [
+  {
+   "q": "How Much Is The KuCoin Fee Rebate?",
+   "a": "The partner terms published on the KuCoin exchange page state 60% of fees paid on spot and futures, credited daily with no minimum volume. The percentage applies to fees, not volume, so a $100,000 month of taker futures trading with $60 in fees returns about $36. Rates can change, so confirm the current figure on the live page."
+  },
+  {
+   "q": "Is A KuCoin Fee Rebate The Same As The KCS Discount?",
+   "a": "No. The KCS discount lowers the fee at the moment an order fills when you pay it in KCS, while a rebate charges the full fee and returns a share afterwards as a separate credit. Both reduce your net cost, but they appear in different places. Check your fee records and your payout history separately."
+  },
+  {
+   "q": "Can I Add A Rebate To An Existing KuCoin Account?",
+   "a": "Usually not. The partner code normally cannot be added after sign-up, so an existing account may need a new registration with a new email and fresh KYC. Confirm the current steps on the exchange page before you register, because the rules are set by KuCoin."
+  },
+  {
+   "q": "Does The Rebate Cover Funding Fees?",
+   "a": "No. Funding is a payment between long and short holders, not a trading fee paid to the exchange. A rebate based on fees paid does not return funding costs, so count funding separately when you estimate the cost of a position."
+  },
+  {
+   "q": "Does Every Sub-Account Earn The Rebate?",
+   "a": "Only if it is linked. Each sub-account has its own UID, and a new sub-account does not inherit the rebate from the main account. Link each UID separately and check the status before you trade on it."
+  }
+ ],
+ "related": [
+  "binance-vs-okx-futures-fees",
+  "how-to-check-forex-broker-license-steps",
+  "trusted-gold-trading-broker-criteria"
+ ],
+ "alternates": {
+  "en": "/en/kucoin-fee-rebate-explained"
+ },
+ "blocks": [
+  "faq",
+  "table",
+  "top-brokers"
+ ],
+ "source": "https://backcom.io/en/kucoin-fee-rebate-explained",
+ "listReadingMinutes": 12,
+ "images": [
+  "/assets/img/posts/media/2026/11/kucoin-futures-fee-levels-vip-0.webp",
+  "/assets/img/posts/media/2026/11/kucoin-spot-fee-levels-class-a-vip-0.webp",
+  "/assets/img/posts/media/2026/11/kucoin-fees-before-rebate-spot-futures.webp",
+  "/assets/img/posts/media/2026/11/kucoin-rebate-calculator-60-percent.webp",
+  "/assets/img/posts/media/2026/11/kucoin-fee-return-on-100000-taker-futures.webp",
+  "/assets/img/posts/media/2026/11/kucoin-kcs-fee-discount-vs-partner-credit-2.webp",
+  "/assets/img/posts/media/2026/11/kucoin-rebate-payout-check-steps.webp",
+  "/assets/img/posts/uploads/2026/01/exness.webp",
+  "/assets/img/posts/uploads/2025/12/xm.webp",
+  "/assets/img/posts/uploads/2025/05/hfm.webp",
+  "/assets/img/posts/uploads/2026/03/idQAXq_VIl_logos.webp",
+  "/assets/img/posts/uploads/2026/08/ICMarkets.webp",
+  "/assets/img/posts/uploads/2026/04/vtmarkets.webp",
+  "/assets/img/posts/uploads/2026/04/ec-markets.webp",
+  "/assets/img/posts/uploads/2025/12/ultima.webp"
+ ]
+}

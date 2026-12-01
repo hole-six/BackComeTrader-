@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Blog cover</title>
+<!-- BackComTrader blog cover. Rendered by devtools/art-covers.cjs at the post's own cover sizes
+     (1920x1080, 1200x630, 768x432, 480x270, 300x169). Every size is laid out in container units (cqw/cqh),
+     so one template serves all aspect ratios. Data is injected with window.setCover({title, chip, lang, variant}). -->
+<style>
+@font-face{font-family:"Be Vietnam Pro";font-weight:500;src:url(/assets/fonts/be-vietnam-pro-500-vietnamese.woff2) format("woff2");unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB}
+@font-face{font-family:"Be Vietnam Pro";font-weight:500;src:url(/assets/fonts/be-vietnam-pro-500-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Be Vietnam Pro";font-weight:500;src:url(/assets/fonts/be-vietnam-pro-500-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Be Vietnam Pro";font-weight:700;src:url(/assets/fonts/be-vietnam-pro-700-vietnamese.woff2) format("woff2");unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB}
+@font-face{font-family:"Be Vietnam Pro";font-weight:700;src:url(/assets/fonts/be-vietnam-pro-700-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Be Vietnam Pro";font-weight:700;src:url(/assets/fonts/be-vietnam-pro-700-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+:root{--gold-200:#FFDF85;--gold-500:#FFC72C;--gold-600:#F2B50C;--paper:#F7F6F2;--graphite:#0B0B0C}
+html,body{margin:0;background:var(--graphite)}
+.c{position:relative;width:100vw;height:100vh;overflow:hidden;container-type:size;font-family:"Be Vietnam Pro",system-ui,sans-serif;color:var(--paper);background:var(--graphite)}
+.art{position:absolute;top:50%;right:-15cqw;height:112cqh;aspect-ratio:16/9;transform:translateY(-50%)}
+.art .plate{position:absolute;inset:0;width:100%;height:100%}
+.art .ic{position:absolute;left:74.5%;top:46%;width:25%;height:auto;transform:translate(-50%,-50%);filter:drop-shadow(0 1.2cqw 2.2cqw rgba(0,0,0,.6))}
+/* keep the title side quiet: a soft graphite wash from the left, plus a faint gold glow behind the loop */
+.shade{position:absolute;inset:0;background:
+  radial-gradient(60cqw 80cqh at 78% 52%,rgba(255,199,44,.10),transparent 70%),
+  linear-gradient(90deg,rgba(11,11,12,.97) 0%,rgba(11,11,12,.9) 42%,rgba(11,11,12,.4) 60%,rgba(11,11,12,0) 72%)}
+.grid{position:absolute;inset:0;opacity:.35;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:6cqw 6cqw;-webkit-mask-image:linear-gradient(90deg,#000,transparent 60%);mask-image:linear-gradient(90deg,#000,transparent 60%)}
+.logo{position:absolute;left:6cqw;top:6.4cqh;height:max(12px,3.3cqw);width:auto}
+.txt{position:absolute;left:6cqw;top:19cqh;bottom:15cqh;width:50cqw;display:flex;flex-direction:column;justify-content:center;gap:2.4cqh}
+.chip{align-self:flex-start;display:inline-flex;align-items:center;gap:.7em;font-weight:500;font-size:max(7px,1.55cqw);letter-spacing:.06em;text-transform:uppercase;color:var(--gold-200);padding:.5em 1.05em;border:max(1px,.12cqw) solid rgba(255,199,44,.55);border-radius:999px;background:rgba(255,199,44,.08);white-space:nowrap}
+.chip::before{content:"";width:.55em;height:.55em;border-radius:50%;background:var(--gold-500);box-shadow:0 0 .6em var(--gold-500)}
+h1{margin:0;font-weight:700;font-size:5.6cqw;line-height:1.14;letter-spacing:-.012em;text-wrap:balance;overflow-wrap:break-word}
+h1 .k{color:var(--gold-500);background:linear-gradient(100deg,var(--gold-500),var(--gold-200));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.rule{width:9cqw;height:max(2px,.42cqw);border-radius:9px;background:linear-gradient(90deg,var(--gold-500),var(--gold-200))}
+.foot{position:absolute;left:6cqw;bottom:6.4cqh;font-weight:500;font-size:max(7px,1.3cqw);letter-spacing:.14em;text-transform:uppercase;color:rgba(247,246,242,.55)}
+.foot b{color:var(--gold-500);font-weight:700}
+/* small card sizes: drop the footer line so the title gets the room */
+.c.sm .foot{display:none}.c.sm .txt{bottom:8cqh}
+/* brand default (no post title): big logo + tagline */
+.c.brand .txt{top:0;bottom:0}.c.brand .logo{display:none}.c.brand .big{height:6.6cqw;width:auto;align-self:flex-start}
+.c.brand h1{font-size:3.4cqw;font-weight:500;color:rgba(247,246,242,.86)}
+</style>
+</head>
+<body>
+<div class="c" id="c">
+  <div class="art"><img class="plate" src="/assets/img/icons3d/bc-cover-plate-dark.webp" alt=""><img class="ic" id="ic" alt=""></div><div class="shade"></div><div class="grid"></div>
+  <img class="logo" src="/assets/img/brand/logo-horizontal-on-dark.svg" alt="">
+  <div class="txt" id="txt"><span class="chip" id="chip"></span><h1 id="h"></h1><div class="rule"></div></div>
+  <div class="foot" id="foot"></div>
+</div>
+<script>
+// Gold accent: the lead phrase before ":" / " – " / " - " / "?" (when something follows) is set in gold.
+function accent(t) {
+  const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+  let m = t.match(/^(.{6,64}?[:?])\s+(.+)$/);
+  if (m) return '<span class="k">' + esc(m[1]) + '</span> ' + esc(m[2]);
+  m = t.match(/^(.{6,64}?)\s([–—-])\s(.+)$/);
+  if (m) return '<span class="k">' + esc(m[1]) + '</span> ' + m[2] + ' ' + esc(m[3]);
+  const w = t.split(' ');
+  const n = Math.min(3, Math.max(1, Math.round(w.length / 3)));
+  return '<span class="k">' + esc(w.slice(0, n).join(' ')) + '</span> ' + esc(w.slice(n).join(' '));
+}
+window.setCover = async ({ title, chip, lang, variant, icon }) => {
+  const ic = document.getElementById('ic'); if (icon) { ic.src = '/assets/img/icons3d/' + icon + '.webp'; ic.style.display = ''; } else ic.style.display = 'none';
+  const c = document.getElementById('c'), h = document.getElementById('h');
+  document.documentElement.lang = lang || 'vi';
+  c.classList.toggle('sm', innerWidth < 600);
+  c.classList.toggle('brand', variant === 'brand');
+  if (variant === 'brand') {
+    document.getElementById('txt').innerHTML = `<img class="big" src="/assets/img/brand/logo-horizontal-on-dark.svg" alt=""><h1>${title}</h1><div class="rule"></div>`;
+    document.getElementById('foot').innerHTML = '';
+  } else {
+    document.getElementById('chip').textContent = chip || '';
+    document.getElementById('chip').style.display = chip ? '' : 'none';
+    h.innerHTML = accent(title);
+    document.getElementById('foot').innerHTML = lang === 'en' ? '<b>BackComTrader</b> · Blog' : '<b>BackComTrader</b> · Blog kiến thức';
+  }
+  await document.fonts.ready;
+  await Promise.all([...document.images].map((i) => i.decode().catch(() => {})));
+  // fit: shrink the title until the text column fits its box (max 4 lines on wide, 4 on cards)
+  if (variant !== 'brand') {
+    const box = document.getElementById('txt');
+    let fs = 5.6;
+    h.style.fontSize = fs + 'cqw';
+    const lh = () => parseFloat(getComputedStyle(h).lineHeight);
+    while (fs > 2.4 && (box.scrollHeight > box.clientHeight + 1 || h.offsetHeight / lh() > 4.2)) { fs -= 0.15; h.style.fontSize = fs + 'cqw'; }
+  }
+  return true;
+};
+</script>
+</body>
+</html>

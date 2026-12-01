@@ -1,0 +1,160 @@
+{
+ "slug": "huong-dan-lay-bingx-uid",
+ "lang": "vi",
+ "url": "/vi/huong-dan-lay-bingx-uid",
+ "title": "Hướng Dẫn Cách Lấy BingX UID Nhanh & Chính Xác",
+ "seoTitle": "Cách Lấy BingX UID Trên App Và Website (Cập Nhật 2026)",
+ "description": "BingX UID là gì, xem và sao chép UID ở đâu trên app và website, khi nào cần cung cấp UID, có nên chia sẻ công khai không và cách xử lý khi không thấy UID.",
+ "excerpt": "Hướng dẫn cách lấy BingX UID nhanh và chính xác trên app & website. Giúp bạn gửi UID…",
+ "category": "huong-dan",
+ "categoryName": "Hướng Dẫn Sàn",
+ "categories": [
+  "huong-dan"
+ ],
+ "tags": [
+  "Crypto"
+ ],
+ "author": "backcom",
+ "reviewer": "",
+ "published": "2025-05-30",
+ "updated": "2026-02-06",
+ "publishedAt": "2025-05-30T04:50:40+00:00",
+ "updatedAt": "2026-02-06T16:29:22+00:00",
+ "readingMinutes": 3,
+ "cover": "/assets/img/posts/media/2026/11/huong-dan-lay-bingx-uid-thumbnail.webp",
+ "coverAlt": "Cách lấy UID BingX: tấm kính cảm biến với dấu vân tay xanh chanh phát sáng, ẩn dụ mã định danh riêng của mỗi tài khoản",
+ "coverCard": "/assets/img/posts/media/2026/11/huong-dan-lay-bingx-uid-thumbnail-card.webp",
+ "summaryLabel": "",
+ "summary": "",
+ "toc": [
+  {
+   "id": "bingx_uid_la_gi",
+   "text": "BingX UID là gì?",
+   "level": 2
+  },
+  {
+   "id": "vi_sao_can_biet_bingx_uid",
+   "text": "Vì sao cần biết BingX UID?",
+   "level": 2
+  },
+  {
+   "id": "cach_lay_bingx_uid_tren_app_bingx",
+   "text": "Cách lấy BingX UID trên App BingX",
+   "level": 2
+  },
+  {
+   "id": "buoc_1_dang_nhap_ung_dung_bingx",
+   "text": "Bước 1: Đăng nhập ứng dụng BingX",
+   "level": 3
+  },
+  {
+   "id": "buoc_2_truy_cap_trang_ho_so",
+   "text": "Bước 2: Truy cập trang Hồ sơ",
+   "level": 3
+  },
+  {
+   "id": "buoc_3_xem_va_sao_chep_bingx_uid",
+   "text": "Bước 3: Xem và sao chép BingX UID",
+   "level": 3
+  },
+  {
+   "id": "cach_lay_bingx_uid_tren_website_bingx",
+   "text": "Cách Lấy BingX UID Trên Website BingX",
+   "level": 2
+  },
+  {
+   "id": "co_nen_chia_se_bingx_uid_khong",
+   "text": "Có Nên Chia Sẻ BingX UID Không?",
+   "level": 2
+  },
+  {
+   "id": "cac_cau_hoi_thuong_gap",
+   "text": "Các câu hỏi thường gặp",
+   "level": 2
+  },
+  {
+   "id": "bingx_uid_co_thay_doi_khong",
+   "text": "BingX UID có thay đổi không?",
+   "level": 3
+  },
+  {
+   "id": "co_the_lay_bingx_uid_khi_chua_kyc_khong",
+   "text": "Có thể lấy BingX UID khi chưa KYC không?",
+   "level": 3
+  },
+  {
+   "id": "doi_email_hoac_so_dien_thoai_thi_uid_co_doi_khong",
+   "text": "Đổi Email Hoặc Số Điện Thoại Thì UID Có Đổi Không?",
+   "level": 3
+  },
+  {
+   "id": "nguoi_khac_biet_uid_cua_toi_thi_co_sao_khong",
+   "text": "Người Khác Biết UID Của Tôi Thì Có Sao Không?",
+   "level": 3
+  },
+  {
+   "id": "khong_tim_thay_uid_thi_phai_lam_sao",
+   "text": "Không tìm thấy UID thì phải làm sao?",
+   "level": 3
+  },
+  {
+   "id": "ket_luan",
+   "text": "Kết luận",
+   "level": 2
+  }
+ ],
+ "html": "<p>Trong quá trình sử dụng sàn <strong>BingX</strong>, bạn sẽ thường được yêu cầu cung cấp <strong>BingX UID</strong> khi:</p>\n<ul><li>Đối chiếu lệnh nạp, rút hoặc giao dịch khi thấy sai lệch</li><li>Liên hệ bộ phận hỗ trợ (Support)</li><li>Thực hiện chuyển danh tính (KYC)</li></ul>\n<p>Bài viết này hướng dẫn bạn <strong>cách lấy BingX UID đơn giản và chính xác</strong> trên cả <strong>App BingX</strong> lẫn <strong>Website BingX</strong> (giao diện cập nhật tháng 11/2026), kèm những lưu ý để chia sẻ UID an toàn.</p>\n<h2 id=\"bingx_uid_la_gi\">BingX UID Là Gì?</h2>\n<p><strong>BingX UID</strong> là <strong>mã định danh duy nhất</strong> của mỗi tài khoản BingX, thường là một dãy số. UID được dùng để:</p>\n<ul><li>Xác định chính xác tài khoản của bạn trên hệ thống BingX</li><li>Giải quyết các vấn đề liên quan đến tài khoản</li></ul>\n<p>Mỗi tài khoản BingX <strong>chỉ có một UID duy nhất</strong> và <strong>không thể thay đổi</strong>.</p>\n<p>UID khác với email, số điện thoại hay tên hiển thị (nickname). Bạn có thể đổi email, đổi số điện thoại hoặc đặt lại nickname, nhưng UID vẫn giữ nguyên. Vì vậy khi làm việc với bộ phận hỗ trợ, UID là thông tin giúp họ tìm đúng tài khoản nhanh nhất mà bạn không phải gửi email hay số điện thoại.</p>\n<h2 id=\"vi_sao_can_biet_bingx_uid\">Vì Sao Cần Biết BingX UID?</h2>\n<p>Bạn nên biết và lưu lại BingX UID trong các trường hợp sau:</p>\n<ul><li>Liên hệ Support BingX khi gặp sự cố</li><li>Kiểm tra trạng thái tài khoản, lịch sử nạp rút và lịch sử giao dịch</li><li>Thực hiện các thao tác xác minh liên quan đến tài khoản</li></ul>\n<p>Việc cung cấp đúng UID giúp <strong>xử lý yêu cầu nhanh và chính xác hơn</strong>.</p>\n<h2 id=\"cach_lay_bingx_uid_tren_app_bingx\">Cách Lấy BingX UID Trên App BingX</h2>\n<h3 id=\"buoc_1_dang_nhap_ung_dung_bingx\">Bước 1: Đăng Nhập Ứng Dụng BingX</h3>\n<ul><li>Mở <strong>App BingX</strong> trên điện thoại</li><li>Đăng nhập vào tài khoản của bạn</li></ul>\n<figure><img width=\"471\" height=\"1024\" src=\"/assets/img/posts/uploads/2026/02/huong-dan-chuyen-danh-tinh-bingx-1-471x1024.webp\" alt=\"Màn hình chính app BingX sau khi đăng nhập, số dư được ẩn và ảnh đại diện ở góc trên trái để mở trang hồ sơ\" loading=\"lazy\" decoding=\"async\"></figure>\n<h3 id=\"buoc_2_truy_cap_trang_ho_so\">Bước 2: Truy Cập Trang Hồ Sơ</h3>\n<ul><li>Nhấn vào <strong>biểu tượng hồ sơ (ảnh đại diện)</strong> ở góc trên bên trái màn hình</li><li>Chọn <strong>Hồ sơ / Profile</strong></li></ul>\n<figure><img width=\"471\" height=\"1024\" src=\"/assets/img/posts/uploads/2025/12/huong-dan-chuyen-danh-tinh-bingx-2-471x1024.webp\" alt=\"Trang hồ sơ trong app BingX mở từ ảnh đại diện, hiển thị tên tài khoản, dòng UID và các mục cài đặt\" loading=\"lazy\" decoding=\"async\"></figure>\n<h3 id=\"buoc_3_xem_va_sao_chep_bingx_uid\">Bước 3: Xem Và Sao Chép BingX UID</h3>\n<ul><li>Tại trang hồ sơ, dòng <strong>UID</strong> nằm ngay cạnh ảnh đại diện</li><li>Nhấn <strong>biểu tượng sao chép</strong> ở bên phải dòng UID</li><li>Dán UID vào nơi cần gửi, ví dụ khung chat hỗ trợ trong app BingX</li></ul>\n<figure><img width=\"471\" height=\"1024\" src=\"/assets/img/posts/uploads/2025/05/huong-dan-lay-uid-bingx-1-471x1024.webp\" alt=\"Trang hồ sơ app BingX với nút sao chép cạnh dòng UID được khoanh vàng, bấm vào để chép BingX UID\" loading=\"lazy\" decoding=\"async\"></figure>\n<p>Đây chính là <strong>BingX UID</strong> của bạn.</p>\n<h2 id=\"cach_lay_bingx_uid_tren_website_bingx\">Cách Lấy BingX UID Trên Website BingX</h2>\n<p style=\"line-height:2\">Nếu bạn dùng máy tính, thao tác còn nhanh hơn trên app:</p>\n<ol><li style=\"line-height:2\">Truy cập website chính thức <strong>bingx.com</strong> (gõ tay địa chỉ hoặc dùng dấu trang đã lưu, không bấm link lạ) và đăng nhập.</li><li style=\"line-height:2\">Di chuột tới <strong>biểu tượng hồ sơ</strong> ở góc trên bên phải màn hình.</li><li style=\"line-height:2\">Trong menu thả xuống, dòng <strong>UID</strong> hiện ngay dưới tên tài khoản.</li><li style=\"line-height:2\">Bấm <strong>biểu tượng sao chép</strong> bên phải để chép UID.</li></ol>\n<h2 id=\"co_nen_chia_se_bingx_uid_khong\">Có Nên Chia Sẻ BingX UID Không?</h2>\n<p style=\"line-height:2\">UID chỉ là mã nhận diện, <strong>không dùng để đăng nhập hay rút tiền</strong>, nên đưa UID cho bộ phận hỗ trợ chính thức của BingX là bình thường. Dù vậy, bạn nên giữ vài nguyên tắc sau:</p>\n<ul><li style=\"line-height:2\">Chỉ gửi UID qua kênh hỗ trợ chính thức (khung chat trong app hoặc website BingX), không gửi cho người tự xưng là nhân viên BingX nhắn tin riêng.</li><li style=\"line-height:2\">Không bao giờ gửi kèm <strong>mật khẩu, mã xác thực 2FA, mã OTP qua email/SMS</strong> hay ảnh giấy tờ tùy thân, dù đối phương nói là để “xác minh UID”.</li><li style=\"line-height:2\">Hạn chế đăng UID công khai trên mạng xã hội hay nhóm chat đông người, vì kẻ lừa đảo có thể dùng UID để giả làm bộ phận hỗ trợ và tạo lòng tin.</li><li style=\"line-height:2\">Bật bảo mật hai lớp (Google Authenticator) để kẻ gian không thể đăng nhập chỉ bằng mật khẩu.</li></ul>\n<h2 id=\"cac_cau_hoi_thuong_gap\">Các Câu Hỏi Thường Gặp</h2>\n<div data-block=\"faq\"><details open><summary><h3 id=\"bingx_uid_co_thay_doi_khong\">BingX UID Có Thay Đổi Không?</h3>\n</summary><div data-role=\"answer\"><p>→ <strong>Không.</strong> UID là cố định trong suốt vòng đời tài khoản.</p>\n</div>\n</details>\n<details><summary><h3 id=\"co_the_lay_bingx_uid_khi_chua_kyc_khong\">Có Thể Lấy BingX UID Khi Chưa KYC Không?</h3>\n</summary><div data-role=\"answer\"><p>→ <strong>Có.</strong> UID hiển thị ngay khi bạn tạo tài khoản BingX.</p>\n</div>\n</details>\n<details><summary><h3 id=\"doi_email_hoac_so_dien_thoai_thi_uid_co_doi_khong\">Đổi Email Hoặc Số Điện Thoại Thì UID Có Đổi Không?</h3>\n</summary><div data-role=\"answer\"><p style=\"line-height:2\">→ <strong>Không.</strong> UID gắn với tài khoản, không gắn với email hay số điện thoại, nên đổi thông tin đăng nhập không làm UID thay đổi.</p>\n</div>\n</details>\n<details><summary><h3 id=\"nguoi_khac_biet_uid_cua_toi_thi_co_sao_khong\">Người Khác Biết UID Của Tôi Thì Có Sao Không?</h3>\n</summary><div data-role=\"answer\"><p style=\"line-height:2\">→ Biết UID không đủ để đăng nhập hay rút tiền khỏi tài khoản của bạn. Rủi ro chính là bị kẻ xấu dùng UID để giả danh hỗ trợ, nên hãy cảnh giác với tin nhắn riêng đòi mật khẩu hoặc mã xác thực.</p>\n</div>\n</details>\n<details><summary><h3 id=\"khong_tim_thay_uid_thi_phai_lam_sao\">Không Tìm Thấy UID Thì Phải Làm Sao?</h3>\n</summary><div data-role=\"answer\"><p>→ Hãy thử:</p>\n<ul><li>Cập nhật ứng dụng BingX</li><li>Đăng xuất và đăng nhập lại</li><li>Liên hệ Support BingX nếu vẫn không thấy</li></ul>\n<hr>\n</div>\n</details>\n</div>\n<h2 id=\"ket_luan\">Kết Luận</h2>\n<p>Việc <strong>lấy BingX UID</strong> rất đơn giản nhưng lại cực kỳ quan trọng trong quá trình sử dụng sàn BingX, đặc biệt khi bạn cần hỗ trợ kỹ thuật. Chỉ mất vài giây để kiểm tra UID nhưng có thể giúp bạn <strong>tiết kiệm rất nhiều thời gian</strong> khi cần xử lý các vấn đề liên quan đến tài khoản. Nếu bạn dùng thêm Binance, xem bài <a href=\"/vi/cach-lay-binance-uid-2025\">cách lấy Binance UID</a>.</p>\n<aside data-block=\"top-brokers\" aria-label=\"Top sàn Forex uy tín 2026\"><p data-role=\"badge\">★ Đề xuất</p>\n<p data-role=\"title\">Top sàn Forex uy tín 2026</p>\n<ul><li><a href=\"https://go.backcom.io/exness\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/01/exness.webp\" alt=\"Exness\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Exness</strong><span data-role=\"rating\">4.9</span><span data-role=\"label\">100% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://go.backcom.io/xm\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/12/xm.webp\" alt=\"XM\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>XM</strong><span data-role=\"rating\">4.8</span><span data-role=\"label\">90% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://go.backcom.io/hfm\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/05/hfm.webp\" alt=\"HFM\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>HFM</strong><span data-role=\"rating\">4.7</span><span data-role=\"label\">100% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://go.backcom.io/vantage\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/03/idQAXq_VIl_logos.webp\" alt=\"Vantage\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Vantage</strong><span data-role=\"rating\">4.6</span><span data-role=\"label\">100% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://ic.com/?camp=95095\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/08/ICMarkets.webp\" alt=\"IC Markets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>IC Markets</strong><span data-role=\"rating\">4.6</span><span data-role=\"label\">Hoàn phí $4 / lot</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://vtm.pro/la5-com/vi/0kpZyuRX\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/04/vtmarkets.webp\" alt=\"VTMarkets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>VTMarkets</strong><span data-role=\"rating\">4.5</span><span data-role=\"label\">100% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://go.backcom.io/ecmarkets\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/04/ec-markets.webp\" alt=\"ECMarkets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>ECMarkets</strong><span data-role=\"rating\">4.4</span><span data-role=\"label\">100% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://ultgo.com/la-com/ENGLISH/BX0KiiF3\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/12/ultima.webp\" alt=\"Ultima\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Ultima</strong><span data-role=\"rating\">4.4</span><span data-role=\"label\">100% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li></ul>\n</aside>",
+ "faq": [
+  {
+   "q": "BingX UID có thay đổi không?",
+   "a": "→ Không. UID là cố định trong suốt vòng đời tài khoản."
+  },
+  {
+   "q": "Có thể lấy BingX UID khi chưa KYC không?",
+   "a": "→ Có. UID hiển thị ngay khi bạn tạo tài khoản BingX."
+  },
+  {
+   "q": "Đổi Email Hoặc Số Điện Thoại Thì UID Có Đổi Không?",
+   "a": "→ Không. UID gắn với tài khoản, không gắn với email hay số điện thoại, nên đổi thông tin đăng nhập không làm UID thay đổi."
+  },
+  {
+   "q": "Người Khác Biết UID Của Tôi Thì Có Sao Không?",
+   "a": "→ Biết UID không đủ để đăng nhập hay rút tiền khỏi tài khoản của bạn. Rủi ro chính là bị kẻ xấu dùng UID để giả danh hỗ trợ, nên hãy cảnh giác với tin nhắn riêng đòi mật khẩu hoặc mã xác thực."
+  },
+  {
+   "q": "Không tìm thấy UID thì phải làm sao?",
+   "a": "→ Hãy thử: Cập nhật ứng dụng BingX; Đăng xuất và đăng nhập lại; Liên hệ Support BingX nếu vẫn không thấy"
+  }
+ ],
+ "related": [
+  "vao-cac-san-bang-1-1-1-1",
+  "cai-mt5-tren-vps",
+  "vps-forex-la-gi-cach-dung-vps-mt5"
+ ],
+ "alternates": {
+  "vi": "/vi/huong-dan-lay-bingx-uid"
+ },
+ "blocks": [
+  "faq",
+  "top-brokers"
+ ],
+ "source": "https://backcom.io/vi/huong-dan-lay-bingx-uid",
+ "listReadingMinutes": 4,
+ "images": [
+  "/assets/img/posts/uploads/2026/02/huong-dan-chuyen-danh-tinh-bingx-1-471x1024.webp",
+  "/assets/img/posts/uploads/2025/12/huong-dan-chuyen-danh-tinh-bingx-2-471x1024.webp",
+  "/assets/img/posts/uploads/2025/05/huong-dan-lay-uid-bingx-1-471x1024.webp",
+  "/assets/img/posts/uploads/2026/01/exness.webp",
+  "/assets/img/posts/uploads/2025/12/xm.webp",
+  "/assets/img/posts/uploads/2025/05/hfm.webp",
+  "/assets/img/posts/uploads/2026/03/idQAXq_VIl_logos.webp",
+  "/assets/img/posts/uploads/2026/08/ICMarkets.webp",
+  "/assets/img/posts/uploads/2026/04/vtmarkets.webp",
+  "/assets/img/posts/uploads/2026/04/ec-markets.webp",
+  "/assets/img/posts/uploads/2025/12/ultima.webp"
+ ],
+ "rating": {
+  "score": 0,
+  "count": 0
+ }
+}

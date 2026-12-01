@@ -1,0 +1,227 @@
+{
+ "slug": "xm-blocked-access-dns-1-1-1-1-chrome",
+ "lang": "en",
+ "url": "/en/xm-blocked-access-dns-1-1-1-1-chrome",
+ "title": "XM Blocked? How To Access XM Using DNS 1.1.1.1 On Google Chrome",
+ "seoTitle": "XM Blocked? 5 Easy Steps To Access XM (DNS 1.1.1.1)",
+ "description": "XM blocked or the site will not load? Change Chrome DNS to Cloudflare DNS 1.1.1.1 in 2 minutes - a simple way to access XM, with step-by-step visuals.",
+ "excerpt": "XM blocked and the site will not load? The cause is usually the DNS layer. Here is how…",
+ "category": "guides",
+ "categoryName": "Guides",
+ "categories": [
+  "guides",
+  "forex",
+  "xm"
+ ],
+ "tags": [
+  "Forex",
+  "XM"
+ ],
+ "author": "mrdat",
+ "reviewer": "",
+ "published": "2026-10-01",
+ "updated": "2026-10-01",
+ "publishedAt": "2026-10-01T11:06:04+00:00",
+ "updatedAt": "2026-10-01T11:06:05+00:00",
+ "readingMinutes": 13,
+ "cover": "/assets/img/posts/uploads/2026/10/xm-blocked-access-dns-1-1-1-1-chrome-768x432.webp",
+ "coverAlt": "XM Blocked? How to Access XM Using DNS 1.1.1.1 on Google Chrome",
+ "coverCard": "/assets/img/posts/uploads/2026/10/xm-blocked-access-dns-1-1-1-1-chrome-300x169.webp",
+ "summaryLabel": "Summary",
+ "summary": "XM blocked and the site will not load? The cause is usually the DNS layer. Here is how to access XM with Cloudflare DNS 1.1.1.1 on Chrome, Android and iPhone, plus how to spot a fake XM site.",
+ "toc": [
+  {
+   "id": "why-blocked",
+   "text": "Why Is XM Blocked In Some Countries?",
+   "level": 2
+  },
+  {
+   "id": "how_to_tell_you_are_being_blocked_at_the_dns_layer",
+   "text": "How To Tell You Are Being Blocked At The DNS Layer",
+   "level": 3
+  },
+  {
+   "id": "what-is-dns",
+   "text": "What Does Change Chrome DNS Mean, And Why Does DNS 1.1.1.1 Restore Access?",
+   "level": 2
+  },
+  {
+   "id": "how_is_secure_dns_different_from_ordinary_dns",
+   "text": "How Is Secure DNS Different From Ordinary DNS?",
+   "level": 3
+  },
+  {
+   "id": "is_changing_dns_the_same_as_using_a_vpn",
+   "text": "Is Changing DNS The Same As Using A VPN?",
+   "level": 3
+  },
+  {
+   "id": "five-steps",
+   "text": "How To Access XM: Enable DNS 1.1.1.1 In Chrome In 5 Steps",
+   "level": 2
+  },
+  {
+   "id": "step_1_open_chrome_settings",
+   "text": "Step 1: Open Chrome Settings",
+   "level": 3
+  },
+  {
+   "id": "step_2_go_to_privacy_and_security",
+   "text": "Step 2: Go To Privacy And Security",
+   "level": 3
+  },
+  {
+   "id": "step_3_turn_on_use_secure_dns",
+   "text": "Step 3: Turn On Use Secure DNS",
+   "level": 3
+  },
+  {
+   "id": "step_4_select_cloudflare_1111",
+   "text": "Step 4: Select Cloudflare (1.1.1.1)",
+   "level": 3
+  },
+  {
+   "id": "step_5_close_settings_and_reload_the_xm_website",
+   "text": "Step 5: Close Settings And Reload The XM Website",
+   "level": 3
+  },
+  {
+   "id": "check_whether_dns_1111_is_actually_working",
+   "text": "Check Whether DNS 1.1.1.1 Is Actually Working",
+   "level": 3
+  },
+  {
+   "id": "on-mobile",
+   "text": "Change DNS 1.1.1.1 On Android And iPhone",
+   "level": 2
+  },
+  {
+   "id": "on_android",
+   "text": "On Android",
+   "level": 3
+  },
+  {
+   "id": "on_iphone",
+   "text": "On iPhone",
+   "level": 3
+  },
+  {
+   "id": "still-blocked",
+   "text": "Still Cannot Access XM? 5 Things To Try Next",
+   "level": 2
+  },
+  {
+   "id": "1_flush_the_dns_cache_and_the_browser_cache",
+   "text": "1. Flush The DNS Cache And The Browser Cache",
+   "level": 3
+  },
+  {
+   "id": "2_use_cloudflares_1111_app",
+   "text": "2. Use Cloudflare’s 1.1.1.1 App",
+   "level": 3
+  },
+  {
+   "id": "3_change_dns_at_the_operating_system_or_router_level",
+   "text": "3. Change DNS At The Operating System Or Router Level",
+   "level": 3
+  },
+  {
+   "id": "4_use_mt4_mt5_or_the_xm_app_in_the_meantime",
+   "text": "4. Use MT4, MT5 Or The XM App In The Meantime",
+   "level": 3
+  },
+  {
+   "id": "5_contact_xm_support",
+   "text": "5. Contact XM Support",
+   "level": 3
+  },
+  {
+   "id": "fake-sites",
+   "text": "Warning: Never Log In On Fake XM Websites",
+   "level": 2
+  },
+  {
+   "id": "signs_of_a_fake_xm_website",
+   "text": "Signs Of A Fake XM Website",
+   "level": 3
+  },
+  {
+   "id": "rules_for_accessing_xm_safely",
+   "text": "Rules For Accessing XM Safely",
+   "level": 3
+  },
+  {
+   "id": "faq",
+   "text": "Frequently Asked Questions About XM Blocked",
+   "level": 2
+  },
+  {
+   "id": "is_it_legal_and_safe_to_change_chrome_dns",
+   "text": "Is It Legal And Safe To Change Chrome DNS?",
+   "level": 3
+  },
+  {
+   "id": "does_dns_1111_slow_down_my_internet",
+   "text": "Does DNS 1.1.1.1 Slow Down My Internet?",
+   "level": 3
+  },
+  {
+   "id": "does_xm_blocked_affect_my_funds_and_open_positions",
+   "text": "Does XM Blocked Affect My Funds And Open Positions?",
+   "level": 3
+  },
+  {
+   "id": "i_changed_dns_and_still_cannot_access_xm_-_what_now",
+   "text": "I Changed DNS And Still Cannot Access XM — What Now?",
+   "level": 3
+  },
+  {
+   "id": "do_i_have_to_change_dns_every_time_i_open_xm",
+   "text": "Do I Have To Change DNS Every Time I Open XM?",
+   "level": 3
+  },
+  {
+   "id": "conclusion",
+   "text": "Conclusion",
+   "level": 2
+  }
+ ],
+ "html": "<p><strong>Last updated: 1 October 2026</strong></p>\n<p>You type <code>xm.com</code> into Google Chrome and the page spins forever or reports that the server cannot be found — right when you need to check a position or withdraw. In most cases <strong>XM blocked</strong> comes down to how your ISP handles the domain lookup, not to anything wrong with your account.</p>\n<p>The fastest way to <strong>access XM</strong> again is to <strong>change Chrome DNS</strong> to Cloudflare&#8217;s <strong>DNS 1.1.1.1</strong>: done inside the browser, no software to install, about two minutes. This guide covers 5 steps on desktop, how to change DNS on mobile, and what to do if you still <strong>cannot access XM</strong>.</p>\n<h2 id=\"why-blocked\">Why Is XM Blocked In Some Countries?</h2>\n<p><strong>XM blocked</strong> is usually the result of an ISP intervening at the DNS resolution layer. When you enter <code>xm.com</code>, your provider&#8217;s DNS server can return an empty address instead of the real IP, so the browser reports that it cannot find the server — which does not mean XM&#8217;s trading systems have stopped.</p>\n<p>How aggressively this is applied varies by provider and by the day, so a domain may refuse to open on Wi-Fi yet load normally over mobile data. The members area at <code>my.xmglobal.com</code> can be affected too, because it sits on the same delivery infrastructure.</p>\n<h3 id=\"how_to_tell_you_are_being_blocked_at_the_dns_layer\">How To Tell You Are Being Blocked At The DNS Layer</h3>\n<p>You can check this on Windows without installing anything: press <strong>Windows + R</strong>, type <code>cmd</code>, then run <code>nslookup xm.com</code> followed by <code>nslookup xm.com 1.1.1.1</code>. A typical result on an affected network looks like this:</p>\n<figure><div data-block=\"table\"><table><thead><tr><th>Check</th><th>Result</th></tr></thead><tbody><tr><td><code>nslookup xm.com</code> through the ISP DNS</td><td>Returns <code>127.0.0.1</code> or <code>::1</code> — the query is redirected to a local address</td></tr><tr><td><code>nslookup xm.com 1.1.1.1</code></td><td>Returns a real public IP such as <code>23.15.140.102</code> at the time of testing</td></tr><tr><td>Conclusion</td><td>The domain is blocked at the DNS layer while XM&#8217;s servers are still running</td></tr></tbody></table>\n</div>\n</figure>\n<p>The real IP can change because XM uses content delivery infrastructure; what matters is whether your ISP&#8217;s DNS returns an empty address. If Cloudflare returns a public IP and your default DNS does not, you have identified why you <strong>cannot access XM</strong> in about ten seconds.</p>\n<p><strong>Your funds and open positions are normally unaffected</strong>, because MT4, MT5 and the XM app connect straight to the trading servers rather than through the web domain. If you need to manage a position urgently, see how to <a href=\"/en/how-to-log-in-to-xm-mt4-mt5\">log in to XM on MT4/MT5</a>.</p>\n<h2 id=\"what-is-dns\">What Does Change Chrome DNS Mean, And Why Does DNS 1.1.1.1 Restore Access?</h2>\n<figure><img width=\"1024\" height=\"576\" src=\"/assets/img/posts/uploads/2026/10/changing-chrome-dns-why-dns-1-1-1-1-restores-access-1024x576.webp\" alt=\"What it means to change Chrome DNS and why DNS 1.1.1.1 restores access when the ISP DNS returns the wrong address\" loading=\"lazy\" decoding=\"async\"><figcaption><em>An ISP resolver returning the wrong address causes ERR_NAME_NOT_RESOLVED; DNS 1.1.1.1 returns the right one and the connection opens again.</em></figcaption></figure>\n<p>DNS is the phone book of the internet: when you type <code>xm.com</code>, DNS finds the matching IP address so the browser can connect. Chrome uses your ISP&#8217;s resolver by default, so if that lookup is interfered with, the page will not open even though XM&#8217;s servers are running normally.</p>\n<p>To <strong>change Chrome DNS</strong> is simply to tell the browser to use a different resolver. Switch to Cloudflare&#8217;s <strong>DNS 1.1.1.1</strong> and Chrome receives the real IP instead of a tampered answer — which is why this one setting usually fixes <strong>XM blocked</strong>.</p>\n<h3 id=\"how_is_secure_dns_different_from_ordinary_dns\">How Is Secure DNS Different From Ordinary DNS?</h3>\n<p>Ordinary DNS sends queries unencrypted, so a provider can observe or modify them. Secure DNS (DNS over HTTPS, or DoH) encrypts the query, making it much harder to read or rewrite in transit. This is built into Chrome, not an extension — see the <a href=\"https://support.google.com/chrome/answer/10468685\" target=\"_blank\" rel=\"noopener\">official Google Chrome documentation</a>. It only changes where Chrome looks up domain names; it does not touch your account, password or open orders.</p>\n<h3 id=\"is_changing_dns_the_same_as_using_a_vpn\">Is Changing DNS The Same As Using A VPN?</h3>\n<p><strong>No — change Chrome DNS is not the same as using a VPN.</strong> The two work in different ways:</p>\n<figure><div data-block=\"table\"><table><thead><tr><th>Criteria</th><th>Changing DNS</th><th>VPN</th></tr></thead><tbody><tr><td>Main function</td><td>Changes the domain name resolver</td><td>Routes all traffic through an intermediate server</td></tr><tr><td>Changes your public IP?</td><td>No</td><td>Usually yes</td></tr><tr><td>Encrypts all traffic?</td><td>No — only the query, when using DoH</td><td>Yes</td></tr><tr><td>Effect on speed</td><td>Normally negligible</td><td>Can add latency</td></tr><tr><td>Software needed?</td><td>No, enabled inside Chrome</td><td>Usually an app</td></tr></tbody></table>\n</div>\n</figure>\n<p>For a failure at the domain layer, secure DNS is usually the more sensible tool than a VPN: it does not change your trading IP and you can toggle it in Chrome. Cloudflare publishes <a href=\"https://developers.cloudflare.com/1.1.1.1/setup/\" target=\"_blank\" rel=\"noopener\">setup guides</a> for every device. Changing DNS is a common network setting, but you remain responsible for complying with the rules that apply where you are.</p>\n<h2 id=\"five-steps\">How To Access XM: Enable DNS 1.1.1.1 In Chrome In 5 Steps</h2>\n<figure><img width=\"1024\" height=\"576\" src=\"/assets/img/posts/anh/blog/2026/11/how-to-access-xm-enable-dns-1-1-1-1-chrome-en.webp\" alt=\"How to access XM by enabling Cloudflare DNS 1.1.1.1 in Chrome in 5 steps\" loading=\"lazy\" decoding=\"async\"><figcaption><em>How to access XM: turn on secure DNS and pick Cloudflare 1.1.1.1 inside Chrome settings.</em></figcaption></figure>\n<p>If <strong>XM blocked</strong> is caused by your ISP&#8217;s resolver returning the wrong address, you switch to Cloudflare inside Chrome settings in about two minutes.</p>\n<h3 id=\"step_1_open_chrome_settings\">Step 1: Open Chrome Settings</h3>\n<figure><img width=\"1024\" height=\"576\" src=\"/assets/img/posts/uploads/2026/10/change-chrome-dns-step-1-open-settings-1024x576.webp\" alt=\"Change Chrome DNS step 1: open the three-dot menu in the top right and choose Settings\" loading=\"lazy\" decoding=\"async\"><figcaption><em>Step 1: click the three-dot menu in the top right, then choose Settings.</em></figcaption></figure>\n<p>Click the <strong>three-dot</strong> icon in the top right and choose <strong>Settings</strong>. Faster: type <code>chrome://settings</code> straight into the address bar and press <strong>Enter</strong>.</p>\n<h3 id=\"step_2_go_to_privacy_and_security\">Step 2: Go To Privacy And Security</h3>\n<figure><img width=\"1024\" height=\"576\" src=\"/assets/img/posts/uploads/2026/10/change-chrome-dns-step-2-open-security-1024x576.webp\" alt=\"Change Chrome DNS step 2: choose Privacy and security, then click Security\" loading=\"lazy\" decoding=\"async\"><figcaption><em>Step 2: open Privacy and security in the left menu, then click Security.</em></figcaption></figure>\n<p>In the left-hand menu, select <strong>Privacy and security</strong>, then click <strong>Security</strong>. This is where Chrome&#8217;s DNS provider is managed.</p>\n<h3 id=\"step_3_turn_on_use_secure_dns\">Step 3: Turn On Use Secure DNS</h3>\n<figure><img width=\"1024\" height=\"576\" src=\"/assets/img/posts/uploads/2026/10/change-chrome-dns-step-3-enable-secure-dns-1024x576.webp\" alt=\"Change Chrome DNS step 3: switch on Use secure DNS under the Advanced section\" loading=\"lazy\" decoding=\"async\"><figcaption><em>Step 3: scroll to Advanced and switch on Use secure DNS.</em></figcaption></figure>\n<p>Scroll down to <strong>Advanced</strong>, find <strong>Use secure DNS</strong> and turn the toggle on if it is off. With it enabled, Chrome encrypts domain lookups instead of sending them straight through your ISP&#8217;s default resolver.</p>\n<h3 id=\"step_4_select_cloudflare_1111\">Step 4: Select Cloudflare (1.1.1.1)</h3>\n<p>Click <strong>With</strong> or <strong>Choose another provider</strong> depending on your Chrome version, then pick <strong>Cloudflare (1.1.1.1)</strong>. If Chrome asks for a custom entry, use <code>https://cloudflare-dns.com/dns-query</code>. The setting saves automatically.</p>\n<h3 id=\"step_5_close_settings_and_reload_the_xm_website\">Step 5: Close Settings And Reload The XM Website</h3>\n<p>Open a new tab and type XM&#8217;s official domain. If you still see the old error, close every Chrome window and reopen it to drop the cached DNS result, or press <strong>Ctrl + Shift + R</strong> to reload the page without cache.</p>\n<h3 id=\"check_whether_dns_1111_is_actually_working\">Check Whether DNS 1.1.1.1 Is Actually Working</h3>\n<ul><li><strong>Check online:</strong> open <a href=\"https://one.one.one.one/help/\" target=\"_blank\" rel=\"noopener\">Cloudflare&#8217;s connection test page</a>. If <strong>Connected to 1.1.1.1</strong> shows <strong>Yes</strong>, you are on Cloudflare; <strong>No</strong> means Chrome has not applied the setting or a network policy is overriding it. <strong>Using DNS over HTTPS (DoH): Yes</strong> confirms the query is encrypted.</li><li><strong>Check in Command Prompt:</strong> run <code>nslookup xm.com 1.1.1.1</code>. A public IP instead of <code>127.0.0.1</code> means Cloudflare resolved the domain successfully.</li></ul>\n<p>On a machine managed by an employer or a school, the secure DNS option may be locked. Do not try to override the system policy — use a personal device, switch to mobile data, or ask your administrator to look into it.</p>\n<h2 id=\"on-mobile\">Change DNS 1.1.1.1 On Android And iPhone</h2>\n<figure><img width=\"1024\" height=\"576\" src=\"/assets/img/posts/uploads/2026/10/switch-to-dns-1-1-1-1-android-iphone-1024x576.webp\" alt=\"Change DNS 1.1.1.1 on Android and iPhone to access XM more reliably\" loading=\"lazy\" decoding=\"async\"><figcaption><em>Android has a Private DNS setting; on iPhone you configure DNS manually under Wi-Fi.</em></figcaption></figure>\n<h3 id=\"on_android\">On Android</h3>\n<p>In Chrome for Android the steps to <strong>change Chrome DNS</strong> mirror the desktop version: <strong>three dots</strong> → <strong>Settings</strong> → <strong>Privacy and security</strong> → <strong>Use secure DNS</strong> → <strong>Choose another provider</strong> → <strong>Cloudflare (1.1.1.1)</strong>. Then close Chrome, reopen it and load XM&#8217;s official domain.</p>\n<p>That setting applies to Chrome only. To put the whole device on Cloudflare, go to <strong>Settings → Network and internet</strong> (or <strong>Connections</strong>) → <strong>Private DNS</strong> → <strong>Private DNS provider hostname</strong>, enter <code>one.one.one.one</code> and tap <strong>Save</strong>. Menu names vary by manufacturer. This covers other apps too, which helps when <strong>XM blocked</strong> is not limited to the browser.</p>\n<h3 id=\"on_iphone\">On iPhone</h3>\n<p>iPhone does not let you pick Cloudflare directly inside Chrome. You have two options:</p>\n<ul><li><strong>The Cloudflare app:</strong> install the <a href=\"https://one.one.one.one/\" target=\"_blank\" rel=\"noopener\">1.1.1.1 app</a> from the App Store and switch the connection on. It may ask permission to add a VPN configuration — that is the technical mechanism for routing DNS traffic through Cloudflare. Download only from the App Store and check the publisher.</li><li><strong>Set Wi-Fi DNS manually:</strong> <strong>Settings → Wi-Fi</strong> → the <strong>(i)</strong> icon next to your network → <strong>Configure DNS</strong> → switch to <strong>Manual</strong> → add <code>1.1.1.1</code> and <code>1.0.0.1</code> → <strong>Save</strong>.</li></ul>\n<p>A manual configuration applies only to the Wi-Fi network you just edited, not to mobile data, and has to be repeated on every new network. If you still <strong>cannot access XM</strong>, try switching to mobile data: if the page opens over 4G, the problem is the Wi-Fi network you were on.</p>\n<h2 id=\"still-blocked\">Still Cannot Access XM? 5 Things To Try Next</h2>\n<p>If <strong>DNS 1.1.1.1</strong> is on and you still <strong>cannot access XM</strong>, the cause may be a cache, a network configuration, or the account itself. Work through these in order, from the simplest — do not rush to install a VPN or click an unverified XM link.</p>\n<h3 id=\"1_flush_the_dns_cache_and_the_browser_cache\">1. Flush The DNS Cache And The Browser Cache</h3>\n<p>Windows and Chrome may still be using an old DNS answer. Open <strong>Command Prompt</strong>, run <code>ipconfig /flushdns</code>, then close every Chrome window and reopen it. Next, try XM in an incognito window (<strong>Ctrl + Shift + N</strong>): if that works, the cause is a cookie, the cache or an extension.</p>\n<h3 id=\"2_use_cloudflares_1111_app\">2. Use Cloudflare&#8217;S 1.1.1.1 App</h3>\n<p>To <strong>change Chrome DNS</strong> affects the browser only. If Firefox, Edge or the XM app fail too, use the 1.1.1.1 app to apply Cloudflare device-wide: try the plain <strong>1.1.1.1</strong> mode first, and only then <strong>WARP</strong>. WARP handles a wider range of traffic, so it can alter your route and latency — do not toggle it while an order is being placed.</p>\n<h3 id=\"3_change_dns_at_the_operating_system_or_router_level\">3. Change DNS At The Operating System Or Router Level</h3>\n<p>When every device on the same network fails, a Chrome-only setting is not enough. On Windows 11: <strong>Settings → Network and internet</strong> → select the <strong>Wi-Fi</strong> or <strong>Ethernet</strong> connection → <strong>DNS server assignment</strong> → <strong>Edit</strong> → <strong>Manual</strong> → preferred DNS <code>1.1.1.1</code>, alternate DNS <code>1.0.0.1</code> → save and reconnect.</p>\n<p>Changing DNS on the router suits a whole household or office, but it needs admin access and you should write down the old configuration first. If the router is managed by your ISP, contact their technical support rather than editing it yourself.</p>\n<h3 id=\"4_use_mt4_mt5_or_the_xm_app_in_the_meantime\">4. Use MT4, MT5 Or The XM App In The Meantime</h3>\n<p>A website that will not open does not mean the trading servers are down. MT4, MT5 and the XM app still connect while <strong>XM blocked</strong> applies only to the web domain, so you can watch prices, adjust Stop Loss and Take Profit, and close positions. Deposits, withdrawals and identity verification still need the members area.</p>\n<p>Other brokers run into the same thing — see <a href=\"/en/exness-blocked-access-dns-1-1-1-1-chrome\">Exness blocked and how to access it with DNS 1.1.1.1</a> for another worked example of diagnosing a domain-layer failure.</p>\n<h3 id=\"5_contact_xm_support\">5. Contact XM Support</h3>\n<p>If the XM site opens on another device but your account will not sign in, the cause may be a wrong password, a verification requirement or scheduled maintenance. Contact support through official channels and include a screenshot of the error, the ISP you are on, and the output of <code>nslookup xm.com</code>.</p>\n<p>Never send your password, two-factor code or an OTP to anyone — legitimate support staff do not need any of those to investigate why you <strong>cannot access XM</strong>.</p>\n<h2 id=\"fake-sites\">Warning: Never Log In On Fake XM Websites</h2>\n<figure><img width=\"1024\" height=\"576\" src=\"/assets/img/posts/uploads/2026/10/fake-xm-websites-warning-1024x576.webp\" alt=\"Warning about fake XM websites while XM is blocked: comparing the official xm.com domain with lookalike domains\" loading=\"lazy\" decoding=\"async\"><figcaption><em>While XM is blocked, fake sites surface quickly — always check the domain before you log in.</em></figcaption></figure>\n<p>When <strong>XM blocked</strong> hits, a lot of people search for a “new XM link” or click something shared in a Telegram, WhatsApp or Facebook group. That is exactly when fake sites reach the most users: attackers register a lookalike domain, copy the login screen, and harvest credentials.</p>\n<h3 id=\"signs_of_a_fake_xm_website\">Signs Of A Fake XM Website</h3>\n<ul><li>A domain with extra characters, a misspelling or an unusual extension.</li><li>A page claiming to be a “backup XM link” that appears nowhere on official channels, or that asks you to re-enter your password and OTP repeatedly.</li><li>Someone claiming to be XM staff or an IB who sends a login link, asks for remote control of your computer, or wants a transfer to a personal account.</li><li>An XM app delivered as an installer file from outside the App Store or Google Play.</li></ul>\n<p>A polished design and an HTTPS certificate prove nothing — a fake can display the padlock and the XM logo too. Cross-check the licence and the support channels as well; our <a href=\"/en/reputable-forex-broker-7-criteria\">criteria for choosing a reputable forex broker</a> cover the signals that expose a lack of transparency.</p>\n<h3 id=\"rules_for_accessing_xm_safely\">Rules For Accessing XM Safely</h3>\n<p>Once you have changed DNS and can <strong>access XM</strong> again: type the official domain yourself rather than clicking links in ads or messages, bookmark it after you have confirmed the site, read the full address up to the first slash, enable two-factor authentication, and install apps only from the official stores.</p>\n<p>If you suspect you have just logged in on a fake site, close the page immediately, change the password on your members area and the linked email, reset two-factor authentication, review your login history and withdrawal requests, then report it to XM support. If you downloaded a file from that site, run a malware scan and change the password anywhere you reused it.</p>\n<p>For background on the broker&#8217;s regulation and safety record, read <a href=\"/en/is-xm-legit\">Is XM legit?</a> before you go any further.</p>\n<h2 id=\"faq\">Frequently Asked Questions About XM Blocked</h2>\n<h3 id=\"is_it_legal_and_safe_to_change_chrome_dns\">Is It Legal And Safe To Change Chrome DNS?</h3>\n<p>Changing DNS is a built-in Chrome setting that only swaps the domain name resolver; it does not hide your IP the way a VPN does. To stay safe, pick a reputable provider such as Cloudflare, avoid DNS servers of unknown origin, and make sure you comply with the rules that apply where you live.</p>\n<h3 id=\"does_dns_1111_slow_down_my_internet\">Does DNS 1.1.1.1 Slow Down My Internet?</h3>\n<p>Normally no, because DNS is only used during the address lookup; in some cases pages even open faster thanks to a nearby Cloudflare server. If the connection behaves oddly, try the backup resolver <code>1.0.0.1</code> or revert to the default configuration.</p>\n<h3 id=\"does_xm_blocked_affect_my_funds_and_open_positions\">Does XM Blocked Affect My Funds And Open Positions?</h3>\n<p>Normally not. When <strong>XM blocked</strong> happens at the DNS layer, it mainly affects opening the website and the members area. MT4, MT5 and the trading apps connect to separate servers, so open positions, Stop Loss, Take Profit and your balance continue to be handled as usual.</p>\n<h3 id=\"i_changed_dns_and_still_cannot_access_xm_-_what_now\">I Changed DNS And Still Cannot Access XM — What Now?</h3>\n<p>Close Chrome completely, run <code>ipconfig /flushdns</code> and try again in an incognito window. Then switch from Wi-Fi to mobile data, or use the 1.1.1.1 app, to work out whether the problem is your device or your ISP. If the website opens but your account will not sign in, contact XM support.</p>\n<h3 id=\"do_i_have_to_change_dns_every_time_i_open_xm\">Do I Have To Change DNS Every Time I Open XM?</h3>\n<p>No. Once you <strong>change Chrome DNS</strong>, the browser stores the configuration and keeps using the provider you selected. You only need to set it again after a fresh install or a Chrome reset, or when you move to a different computer. The manual iPhone method is the exception: it applies per Wi-Fi network, so it has to be redone on each new network.</p>\n<h2 id=\"conclusion\">Conclusion</h2>\n<p><strong>XM blocked</strong> is usually an ISP intervening at the domain resolution layer, not a problem with your account or the trading servers. The quickest way to <strong>access XM</strong> again is to enable Cloudflare&#8217;s <strong>DNS 1.1.1.1</strong> in Chrome using the 5 steps above, then flush the DNS cache if the browser is still holding the old answer.</p>\n<p>While you are fixing it, only ever log in through the official domain and the official apps — never through an “unblocked XM link” from an unverified source. If you already trade with XM, you can look at <a href=\"/en/broker/xm\">XM cashback through BackComTrader</a> to cut part of the cost of every trade. </p>\n<aside data-block=\"top-brokers\" aria-label=\"Top Trusted Forex Brokers 2026\"><p data-role=\"badge\">★ Recommended</p>\n<p data-role=\"title\">Top Trusted Forex Brokers 2026</p>\n<ul><li><a href=\"https://go.backcom.io/exness\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/01/exness.webp\" alt=\"Exness\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Exness</strong><span data-role=\"rating\">4.9</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://go.backcom.io/xm\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/12/xm.webp\" alt=\"XM\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>XM</strong><span data-role=\"rating\">4.8</span><span data-role=\"label\">90% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://go.backcom.io/hfm\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/05/hfm.webp\" alt=\"HFM\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>HFM</strong><span data-role=\"rating\">4.7</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://go.backcom.io/vantage\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/03/idQAXq_VIl_logos.webp\" alt=\"Vantage\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Vantage</strong><span data-role=\"rating\">4.6</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://ic.com/?camp=95095\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/08/ICMarkets.webp\" alt=\"IC Markets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>IC Markets</strong><span data-role=\"rating\">4.6</span><span data-role=\"label\">$4 / lot Rebate</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://vtm.pro/la5-com/vi/0kpZyuRX\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/04/vtmarkets.webp\" alt=\"VTMarkets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>VTMarkets</strong><span data-role=\"rating\">4.5</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://go.backcom.io/ecmarkets\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/04/ec-markets.webp\" alt=\"ECMarkets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>ECMarkets</strong><span data-role=\"rating\">4.4</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://ultgo.com/la-com/ENGLISH/BX0KiiF3\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/12/ultima.webp\" alt=\"Ultima\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Ultima</strong><span data-role=\"rating\">4.4</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li></ul>\n</aside>",
+ "faq": [],
+ "related": [
+  "access-broker-sites-with-1-1-1-1-app",
+  "the5ers-review",
+  "prop-firm-risk-management"
+ ],
+ "alternates": {
+  "vi": "/vi/xm-bi-chan-truy-cap-dns-chrome",
+  "en": "/en/xm-blocked-access-dns-1-1-1-1-chrome"
+ },
+ "blocks": [
+  "table",
+  "top-brokers"
+ ],
+ "source": "https://backcom.io/en/xm-blocked-access-dns-1-1-1-1-chrome",
+ "listReadingMinutes": 15,
+ "images": [
+  "/assets/img/posts/uploads/2026/10/changing-chrome-dns-why-dns-1-1-1-1-restores-access-1024x576.webp",
+  "/assets/img/posts/anh/blog/2026/11/how-to-access-xm-enable-dns-1-1-1-1-chrome-en.webp",
+  "/assets/img/posts/uploads/2026/10/change-chrome-dns-step-1-open-settings-1024x576.webp",
+  "/assets/img/posts/uploads/2026/10/change-chrome-dns-step-2-open-security-1024x576.webp",
+  "/assets/img/posts/uploads/2026/10/change-chrome-dns-step-3-enable-secure-dns-1024x576.webp",
+  "/assets/img/posts/uploads/2026/10/switch-to-dns-1-1-1-1-android-iphone-1024x576.webp",
+  "/assets/img/posts/uploads/2026/10/fake-xm-websites-warning-1024x576.webp",
+  "/assets/img/posts/uploads/2026/01/exness.webp",
+  "/assets/img/posts/uploads/2025/12/xm.webp",
+  "/assets/img/posts/uploads/2025/05/hfm.webp",
+  "/assets/img/posts/uploads/2026/03/idQAXq_VIl_logos.webp",
+  "/assets/img/posts/uploads/2026/08/ICMarkets.webp",
+  "/assets/img/posts/uploads/2026/04/vtmarkets.webp",
+  "/assets/img/posts/uploads/2026/04/ec-markets.webp",
+  "/assets/img/posts/uploads/2025/12/ultima.webp"
+ ],
+ "rating": {
+  "score": 0,
+  "count": 0
+ }
+}

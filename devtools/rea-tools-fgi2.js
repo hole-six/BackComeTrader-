@@ -1,0 +1,4 @@
+(() => { const m=document.querySelector('main'); const g=m.querySelector('svg[viewBox="0 0 240 140"]'); const c=m.querySelector('svg[viewBox="0 0 1000 200"]');
+ const wrap=c.parentElement; const dots=[...wrap.parentElement.querySelectorAll('[title],[data-v],[aria-label]')].slice(0,40).map(e=>({tag:e.tagName,title:e.getAttribute('title'),aria:e.getAttribute('aria-label'),style:e.getAttribute('style'),cls:e.className&&e.className.baseVal!==undefined?e.className.baseVal:e.className}));
+ const css=[...document.styleSheets].flatMap(s=>{try{return [...s.cssRules].map(r=>r.cssText)}catch{return[]}}).filter(t=>/bcfg/.test(t));
+ return {gauge:g.outerHTML, chart:c.outerHTML, chartParent:wrap.parentElement.outerHTML.slice(0,6000), dots, css, fgiSection: g.closest('section')?.outerHTML.slice(0,9000)}; })()

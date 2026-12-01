@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BackCom Logo Concepts</title>
+<link rel="stylesheet" href="../fonts-v2.css">
+<link rel="stylesheet" href="../tokens-v2.css">
+<style>
+  body { margin: 0; background: var(--color-page); color: var(--color-ink); font-family: var(--font-sans); }
+  .wrap { max-width: 1280px; margin: 0 auto; padding: 40px 24px 80px; }
+  h1 { font-size: 32px; font-weight: 600; letter-spacing: -.02em; margin: 0 0 6px; }
+  .lead { color: var(--color-ink-4); margin: 0 0 32px; }
+  .concept { border: 1px solid var(--color-hairline); border-radius: 20px; padding: 24px; margin-bottom: 28px; background: var(--color-surface-1); }
+  .concept h2 { font-size: 20px; font-weight: 600; margin: 0 0 4px; display: flex; gap: 10px; align-items: center; }
+  .tag { font-size: 12px; font-weight: 600; padding: 3px 10px; border-radius: 999px; background: var(--color-accent); color: var(--color-cta-ink); }
+  .concept p { color: var(--color-ink-4); margin: 0 0 18px; font-size: 14px; }
+  .grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+  .cell { border-radius: 14px; display: grid; place-items: center; min-height: 168px; padding: 18px; position: relative; }
+  .cell small { position: absolute; left: 12px; bottom: 8px; font-size: 11px; opacity: .55; font-family: var(--font-mono); }
+  .d { background: #0B0B0C; color: #F7F6F2; border: 1px solid #222226; }
+  .l { background: #FFFFFF; color: #121110; border: 1px solid #E5E3DC; }
+  .w2 { grid-column: span 2; }
+  .cell img.h { width: min(100%, 300px); }
+  .cell img.s { height: 128px; }
+  .cell img.ic { width: 96px; border-radius: 22px; }
+  .favs { display: flex; gap: 14px; align-items: end; }
+  .favs img { display: block; }
+  .tab { display: flex; gap: 8px; align-items: center; background: #DEE1E6; border-radius: 10px 10px 0 0; padding: 8px 12px; font: 12px system-ui; color: #222; width: 210px; }
+  .tab.dk { background: #2B2C30; color: #ddd; }
+  @media (max-width: 900px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>BackCom: logo concepts</h1>
+  <p class="lead">Ba hướng logo vẽ tay bằng SVG. Mỗi hướng có lockup ngang, lockup dọc, app icon, favicon, trên nền tối và sáng. Đề xuất: <b>A · Return Loop</b>.</p>
+
+  <section class="concept" data-key="a-return-loop">
+    <h2>A · Return Loop <span class="tag">Đề xuất</span></h2>
+    <p>Chữ “b” thường, phần bụng là một mũi tên quay ngược về thân chữ: phí bạn trả quay về lại với bạn.</p>
+  </section>
+  <section class="concept" data-key="b-orbit">
+    <h2>B · Orbit</h2>
+    <p>Một đồng xu dạng vòng hở, đồng xu nhỏ quay về nằm đúng chỗ hở. Wordmark viết hoa, hai chữ C/O lặp lại hình vòng tròn.</p>
+  </section>
+  <section class="concept" data-key="c-rebate-ticket">
+    <h2>C · Rebate Ticket</h2>
+    <p>Hình phiếu hoàn tiền có hai khấc hai bên và đường xé, chữ B được đục rỗng trong phiếu. Wordmark nét đậm.</p>
+  </section>
+</div>
+<script>
+  document.querySelectorAll('.concept').forEach(sec => {
+    const k = sec.dataset.key, f = n => `${k}/${n}`;
+    sec.insertAdjacentHTML('beforeend', `
+    <div class="grid">
+      <div class="cell d w2"><img class="h" src="${f('horizontal-on-dark.svg')}" alt=""><small>horizontal-on-dark</small></div>
+      <div class="cell l w2"><img class="h" src="${f('horizontal-on-light.svg')}" alt=""><small>horizontal-on-light</small></div>
+      <div class="cell d"><img class="s" src="${f('stacked-on-dark.svg')}" alt=""><small>stacked-on-dark</small></div>
+      <div class="cell l"><img class="s" src="${f('stacked-on-light.svg')}" alt=""><small>stacked-on-light</small></div>
+      <div class="cell d"><div class="favs"><img class="ic" src="${f('app-icon.svg')}" alt=""><img class="ic" src="${f('app-icon-dark.svg')}" alt=""></div><small>app-icon · app-icon-dark</small></div>
+      <div class="cell l"><div>
+        <div class="tab"><img src="${f('favicon.svg')}" width="16" height="16" alt="">BackCom · Hoàn phí</div>
+        <div class="tab dk" style="margin-top:8px"><img src="${f('favicon.svg')}" width="16" height="16" alt="">BackCom · Hoàn phí</div>
+        <div class="favs" style="margin-top:12px"><img src="${f('favicon.svg')}" width="16" alt=""><img src="${f('favicon.svg')}" width="32" alt=""><img src="${f('favicon.svg')}" width="48" alt=""><img src="${f('mark.svg')}" width="48" style="background:#0B0B0C;border-radius:8px" alt=""></div>
+      </div><small>favicon 16/32/48 · mark</small></div>
+    </div>`);
+  });
+</script>
+</body>
+</html>

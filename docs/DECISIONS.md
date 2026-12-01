@@ -1,0 +1,62 @@
+# Decisions and roadmap
+
+## Decided (2026-12-01)
+- **Source of truth for content and logic:** backcom.io, which the user owns. It is cloned 1:1 (VI + EN), following the
+  ai-website-cloner method. Its logic is reverse-engineered with REA (see docs/REA.md).
+- **Utilities:** a chart app (`/tools/chart`) and a reading hub (`/library`), modelled on app.turtletrading.vn's
+  behaviour and rebuilt from scratch under the BackCom brand.
+- **Order (user clarification 2026-12-01):** first finish the FULL 1:1 clone of backcom.io's UI. The re-skin then KEEPS
+  backcom.io's own layout, components, spacing, typography and motion, which the user likes, and only shifts the colour
+  tone to the yellow family taken from DESIGN.md. The user finds the Binance sample itself not beautiful, so it is a
+  colour reference only, not a layout/component reference. Token names stay identical, so the re-skin is a token swap
+  plus a fix-up of hard-coded colours, gradients, glows and images that assume lime/mint.
+- **New visual identity (after the clone):** a yellow brand on a deep near-black canvas, based on `DESIGN.md`
+  (`npx getdesign@latest add binance`) and used as design-system inspiration only. We use our own logo, our own name and
+  fonts that support Vietnamese (BinanceNova/BinancePlex are proprietary, so they are not used). The site must not
+  be mistakable for Binance.
+- **Icons:** keep the broker and exchange logos. A new yellow icon set for BackCom's own UI will be generated with an
+  image AI (Muse) from the prompts in `docs/brand/ICON-PROMPTS.md`. SVG placeholders are used until those images exist.
+- **GEO/SEO:** an AI-readable layer of factual Markdown + JSON + HTML Q&A and comparisons (thousands of questions,
+  generated from a sourced facts dataset), plus llms.txt / llms-full.txt and JSON-LD.
+  - Answers are computed from data that carries a source URL and a check date.
+  - Claims about competitors are sourced, and anything we cannot verify is shown as "unknown".
+  - There are no invented rankings, reviews or superlatives. Where BackCom is better on a measurable criterion, the
+    answer says so with the numbers.
+
+- **Brand name (user, 2026-12-01): BackComTrader.** The logo wordmark and site name become "BackComTrader", using
+  logo concept A (Return Loop). backcom.io stays the content source; the user will buy the new domain later.
+- **Data conflicts in source copy:** compute the partner count from data (19 = 10 brokers + 9 exchanges). Use the EN
+  term for the Exness partner tier on EN pages and the VI term on VI pages, but present them as one tier (resolved by me
+  with the user's go-ahead).
+- **Self-scored ratings (4.8/5 Review/Rating JSON-LD):** remove them and replace with a factual rebate offer.
+- **Icons (DONE 2026-12-01, binding for the re-skin):** the full-site 3D gold icon/illustration set was generated with
+  Muse (muse.ai): 50 icons + 17 scenes, all in `assets/img/icons3d/` (transparent WebP; scenes also come as `-dark`).
+  The slot mapping is in `docs/brand/muse/MAPPING.md`. The re-skin MUST use these images in every feature-size
+  icon/illustration slot (eco cards, users/handshake/trophy spots, steps, category tiles, tool cards, mega-menu feature
+  icons, heroes, empty states, blog cover plate, promo plate). Use them instead of hue-shifting the lime renders.
+  Hue-shift only lime rasters that have no Muse equivalent (e.g. screenshots and article images that contain lime UI).
+
+- **Brand wording rule (decided by me):** "Backcom" is also the generic VI/EN word for a rebate. BackComTrader
+  replaces only references to the company, site or product ("Backcom.io", Backcom App/Bot/Score, site title suffix,
+  JSON-LD Organization with alternateName "Backcom.io"). Generic uses ("Nhận Backcom 100%", "Backcom Exness") stay.
+- **Ratings:** visible self-scored stars and scores are removed from broker/exchange UI and replaced with sourced facts.
+  Real reader votes on articles stay, labelled as reader votes.
+- **Raster artwork with the old wordmark:** regenerate covers and banners from HTML templates (Muse cover/promo plates
+  plus the real title) and re-shoot tool screenshots from our own pages.
+
+- **App (app.backcom.io → /app), user rule 2026-12-01: "giống 100% trước, sau đó chỉnh cho hoàn hảo".** The app UI must
+  first be proven 100% identical to the source: layout, spacing, type, components, states and motion. It must also
+  carry a source-skin switch (`?skin=source`) that loads app.backcom.io's original colour tokens, so it can be
+  pixel-compared side by side with the REA screenshots. Only after parity passes does the gold BackComTrader skin
+  become the default, followed by a design-perfection pass (alignment, spacing rhythm, contrast, motion, empty
+  states, mobile ergonomics) that must not break the parity of layout or behaviour.
+
+## Deferred
+- **Domain and deployment:** the user will buy the domain and set up hosting later. Do not deploy yet.
+- **Subdomain for the AI comparison hub:** the name is still open (candidates: compare., ai., hoi.). Content is built
+  under `ai/` and can be mounted on any subdomain.
+- **Dynamic site:** the user wants a dynamic web app later.
+  - Keep page modules as pure render functions over JSON data (`(ctx) => [{url, html}]`), so the same functions can
+    run server-side later (Node + Hono/Express, data moved from JSON to a DB, with live rebate rates, accounts,
+    account-check and rebate dashboards).
+  - Avoid patterns that only work as static files.

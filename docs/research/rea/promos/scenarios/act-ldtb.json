@@ -1,0 +1,10 @@
+[
+ {"step_id":"ldtbVisible","timeout_ms":8000,"action":"wait_for","locator":{"kind":"css","selector":"#ldtb"},"state":"visible"},
+ {"step_id":"ldtbClose","timeout_ms":8000,"action":"click","locator":{"kind":"css","selector":"#ldtbClose"}},
+ {"step_id":"ldtbHidden","timeout_ms":8000,"action":"wait_for","locator":{"kind":"css","selector":"#ldtb"},"state":"hidden"},
+ {"step_id":"reload","timeout_ms":60000,"action":"goto","destination":{"url":"https://backcom.io/vi/bonus"},"wait_until":"domcontentloaded"},
+ {"step_id":"settle2","action":"wait_for_timeout","duration_ms":2000},
+ {"step_id":"ldtbStillHidden","timeout_ms":8000,"action":"wait_for","locator":{"kind":"css","selector":"#ldtb"},"state":"hidden"},
+ {"step_id":"riskbarClose","timeout_ms":8000,"action":"click","locator":{"kind":"css","selector":"#bc-rb-x"}},
+ {"step_id":"riskbarHidden","timeout_ms":8000,"action":"wait_for","locator":{"kind":"css","selector":"#bc-rb"},"state":"hidden"}
+]

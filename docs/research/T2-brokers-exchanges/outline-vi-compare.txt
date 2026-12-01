@@ -1,0 +1,116 @@
+main#main
+    div.bc-page-band.-z-10.-translate-x-1/2
+      div.bc-hero-band
+      div.bc-hero-dots
+    nav
+          a href=/vi | Trang Chủ
+          a href=/vi/tools | Công Cụ
+      div.bc-fx-layer.bc-fx-aurora
+      h1 | So Sánh Hoàn Phí Các Sàn Forex 2026 — Mức Hoàn Mỗi Lot
+      a href=#huong-dan-su-dung
+    section.bct-tool
+        div.from-surface-1.to-transparent.bc-fx-elev-1
+          table
+                  button
+                  button
+                  button
+                  button
+                  button
+                  a.no-underline href=https://backcom.io/vi/broker/ecmarkets
+                      img src=https://backcom.io/wp-content/uploads/2026/04/ec-markets.jpeg
+                  a.bc-press.no-underline href=https://backcom.io/vi/broker/ecmarkets
+                  a.no-underline href=https://backcom.io/vi/broker/ultima
+                      img src=https://backcom.io/wp-content/uploads/2025/12/ultima.jpeg
+                  a.bc-press.no-underline href=https://backcom.io/vi/broker/ultima
+                  a.no-underline href=https://backcom.io/vi/broker/xm
+                      img src=https://backcom.io/wp-content/uploads/2025/12/xm.png
+                  a.bc-press.no-underline href=https://backcom.io/vi/broker/xm
+                  a.no-underline href=https://backcom.io/vi/broker/vantage
+                      img src=https://backcom.io/wp-content/uploads/2026/03/idQAXq_VIl_logos.webp
+                  a.bc-press.no-underline href=https://backcom.io/vi/broker/vantage
+                  a.no-underline href=https://backcom.io/vi/broker/hfm
+                      img src=https://backcom.io/wp-content/uploads/2025/05/hfm.jpg
+                  a.bc-press.no-underline href=https://backcom.io/vi/broker/hfm
+                  a.no-underline href=https://backcom.io/vi/broker/exness
+                      img src=https://backcom.io/wp-content/uploads/2026/01/exness.jpeg
+                  a.bc-press.no-underline href=https://backcom.io/vi/broker/exness
+                  a.no-underline href=https://backcom.io/vi/broker/vtmarkets
+                      img src=https://backcom.io/wp-content/uploads/2026/04/vtmarkets.png
+                  a.bc-press.no-underline href=https://backcom.io/vi/broker/vtmarkets
+                  a.no-underline href=https://backcom.io/vi/broker/icmarkets
+                      img src=https://backcom.io/wp-content/uploads/2026/08/ICMarkets.png
+                  a.bc-press.no-underline href=https://backcom.io/vi/broker/icmarkets
+        section.bct-guide
+          h2#huong-dan-su-dung | Cách Dùng Bảng So Sánh Hoàn Phí
+                  h3 | Đọc Cột Hoàn Tối Đa Trước
+              img.bct-guide-shot src=/anh/cong-cu/so-sanh-hoan-phi-cot-hoan-toi-da-1280.webp
+                  h3 | Xem Loại Sàn Và Điểm Đánh Giá
+              img.bct-guide-shot src=/anh/cong-cu/so-sanh-hoan-phi-cot-loai-va-danh-gia-1280.webp
+                  h3 | Kiểm Tần Suất Trả Và Nền Tảng
+              img.bct-guide-shot src=/anh/cong-cu/so-sanh-hoan-phi-cot-tan-suat-va-nen-tang-1280.webp
+                  h3 | Mở Trang Chi Tiết Từng Sàn
+              img.bct-guide-shot src=/anh/cong-cu/so-sanh-hoan-phi-mo-trang-chi-tiet-san-1280.webp
+                  h3 | Tính Chi Phí Thực Sau Hoàn
+              img.bct-guide-shot src=/anh/cong-cu/so-sanh-hoan-phi-chi-phi-thuc-sau-hoan-1280.webp
+                  h3 | Mở Hoặc Liên Kết Tài Khoản
+              img.bct-guide-shot src=/anh/cong-cu/so-sanh-hoan-phi-mo-hoac-lien-ket-tai-khoan-1280.webp
+            ul
+                a href=/vi/tools/position-size-calculator | Công cụ tính lot
+                a href=/vi/rebate-forex-la-gi-cach-tinh-so-tien-hoan-theo-lot | rebate forex là gì và cách tính tiền hoàn theo lot
+          nav
+                a href=#san-nao-hoan-phi-cao-nhat | Sàn Nào Hoàn Phí Cao Nhất?
+                a href=#hoan-phi-backcom-rebate-la-gi-va-hoat-dong-the-nao | Hoàn Phí (Backcom / Rebate) Là Gì Và Hoạt Động Thế Nào?
+                a href=#cach-doc-bang-so-sanh | Cách Đọc Bảng So Sánh
+                a href=#doc-dung-don-vi-lot-lot-cent-va-phan-tram-phi | Đọc Đúng Đơn Vị: $/Lot, Lot Cent Và Phần Trăm Phí
+                a href=#chon-san-theo-cach-ban-giao-dich | Chọn Sàn Theo Cách Bạn Giao Dịch
+                a href=#uoc-tinh-tien-hoan-moi-thang | Ước Tính Tiền Hoàn Mỗi Tháng
+                a href=#vi-sao-nen-nhan-hoan-phi-qua-backcom-io | Vì Sao Nên Nhận Hoàn Phí Qua Backcom.io?
+          h2#san-nao-hoan-phi-cao-nhat | Sàn Nào Hoàn Phí Cao Nhất?
+            img src=/anh/cong-cu/so-sanh-hoan-phi-bang-sap-theo-hoan-toi-da-1280.webp
+          h2#hoan-phi-backcom-rebate-la-gi-va-hoat-dong-the-nao | Hoàn Phí (Backcom / Rebate) Là Gì Và Hoạt Động Thế Nào?
+          h2#cach-doc-bang-so-sanh | Cách Đọc Bảng So Sánh
+          ul
+            img src=/anh/cong-cu/so-sanh-hoan-phi-bang-sap-theo-danh-gia-1280.webp
+          h2#doc-dung-don-vi-lot-lot-cent-va-phan-tram-phi | Đọc Đúng Đơn Vị: $/Lot, Lot Cent Và Phần Trăm Phí
+          ul
+          h2#chon-san-theo-cach-ban-giao-dich | Chọn Sàn Theo Cách Bạn Giao Dịch
+            img src=/anh/cong-cu/so-sanh-hoan-phi-ba-san-cung-muc-hoan-toi-da-1280.webp
+          h2#uoc-tinh-tien-hoan-moi-thang | Ước Tính Tiền Hoàn Mỗi Tháng
+            a href=/vi/tools/position-size-calculator | công cụ tính khối lượng vào lệnh
+          h2#vi-sao-nen-nhan-hoan-phi-qua-backcom-io | Vì Sao Nên Nhận Hoàn Phí Qua Backcom.io?
+          ul
+            a href=/vi/broker | danh sách sàn giao dịch Backcom.io
+            a href=/vi/exchange | so sánh hoàn phí sàn crypto
+        section
+          h2#cau-hoi-thuong-gap | Câu Hỏi Thường Gặp
+            details.group
+              summary
+            details.group
+              summary
+            details.group
+              summary
+            details.group
+              summary
+            details.group
+              summary
+      aside
+          a.bc-cta href=https://app.backcom.io/vi/register
+          section
+            h3
+            ul.divide-y.divide-hairline
+                a.group href=/vi/tools/gio-giao-dich-forex
+                a.group href=/vi/tools/position-size-calculator
+                a.group href=/vi/tools/economic-calendar
+                a.group href=/vi/tools/candlestick-patterns
+                a.group href=/vi/tools/chi-so-so-hai-tham-lam
+                a.group href=/vi/tools/kiem-tra-tai-khoan
+            a href=/vi/tools
+          nav.overscroll-contain
+                a href=#huong-dan-su-dung | Cách Dùng Bảng So Sánh Hoàn Phí
+                a href=#san-nao-hoan-phi-cao-nhat | Sàn Nào Hoàn Phí Cao Nhất?
+                a href=#hoan-phi-backcom-rebate-la-gi-va-hoat-dong-the-nao | Hoàn Phí (Backcom / Rebate) Là Gì Và Hoạt Động Thế Nào?
+                a href=#cach-doc-bang-so-sanh | Cách Đọc Bảng So Sánh
+                a href=#doc-dung-don-vi-lot-lot-cent-va-phan-tram-phi | Đọc Đúng Đơn Vị: $/Lot, Lot Cent Và Phần Trăm Phí
+                a href=#chon-san-theo-cach-ban-giao-dich | Chọn Sàn Theo Cách Bạn Giao Dịch
+                a href=#uoc-tinh-tien-hoan-moi-thang | Ước Tính Tiền Hoàn Mỗi Tháng
+                a href=#vi-sao-nen-nhan-hoan-phi-qua-backcom-io | Vì Sao Nên Nhận Hoàn Phí Qua Backcom.io?

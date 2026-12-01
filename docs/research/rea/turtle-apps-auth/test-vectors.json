@@ -1,0 +1,5096 @@
+{
+ "generated": "2026-12-01",
+ "area": "turtle-apps-auth",
+ "note": "Expected values for draft vectors were computed by executing reference excerpts in a scratch-only harness; OBS-V* are live observations.",
+ "vectors": [
+  {
+   "area": "alerts-sync-hub",
+   "id": "V-AL-KEY-1",
+   "fn": "alertKey",
+   "input": {
+    "sym": "BTC",
+    "note": "HL roster not loaded (hlReady()=false) → bare crypto stays HL-native"
+   },
+   "expected": "BTC",
+   "evidence": "chart_multi.js L548-L558 (classify L516-L541, binancePair L542)"
+  },
+  {
+   "area": "alerts-sync-hub",
+   "id": "V-AL-KEY-2",
+   "fn": "alertKey",
+   "input": {
+    "sym": "btcusdt",
+    "note": "HL roster not loaded (hlReady()=false) → bare crypto stays HL-native"
+   },
+   "expected": "BTC",
+   "evidence": "chart_multi.js L548-L558 (classify L516-L541, binancePair L542)"
+  },
+  {
+   "area": "alerts-sync-hub",
+   "id": "V-AL-KEY-3",
+   "fn": "alertKey",
+   "input": {
+    "sym": "bn:ETH"
+   },
+   "expected": "bn:ETHUSDT",
+   "evidence": "chart_multi.js L548-L558 (classify L516-L541, binancePair L542)"
+  },
+  {
+   "area": "alerts-sync-hub",
+   "id": "V-AL-KEY-4",
+   "fn": "alertKey",
+   "input": {
+    "sym": "bs:PEPEUSDT"
+   },
+   "expected": "bs:PEPEUSDT",
+   "evidence": "chart_multi.js L548-L558 (classify L516-L541, binancePair L542)"
+  },
+  {
+   "area": "alerts-sync-hub",
+   "id": "V-AL-KEY-5",
+   "fn": "alertKey",
+   "input": {
+    "sym": "xyz:gold"
+   },
+   "expected": "xyz:GOLD",
+   "evidence": "chart_multi.js L548-L558 (classify L516-L541, binancePair L542)"
+  },
+  {
+   "area": "alerts-sync-hub",
+   "id": "V-AL-KEY-6",
+   "fn": "alertKey",
+   "input": {
+    "sym": "fx:EUR_USD"
+   },
+   "expected": "fx:EURUSD",
+   "evidence": "chart_multi.js L548-L558 (classify L516-L541, binancePair L542)"
+  },
+  {
+   "area": "alerts-sync-hub",
+   "id": "V-AL-KEY-7",
+   "fn": "alertKey",
+   "input": {
+    "sym": "FPT"
+   },
+   "expected": "vn:FPT",
+   "evidence": "chart_multi.js L548-L558 (classify L516-L541, binancePair L542)"
+  },
+  {
+   "area": "alerts-sync-hub",
+   "id": "V-AL-KEY-8",
+   "fn": "alertKey",
+   "input": {
+    "sym": "VNINDEX"
+   },
+   "expected": "vn:VNINDEX",
+   "evidence": "chart_multi.js L548-L558 (classify L516-L541, binancePair L542)"
+  },
+  {
+   "area": "alerts-sync-hub",
+   "id": "V-AL-KEY-9",
+   "fn": "alertKey",
+   "input": {
+    "sym": "VN30F1M"
+   },
+   "expected": "vn:VN30F1M",
+   "evidence": "chart_multi.js L548-L558 (classify L516-L541, binancePair L542)"
+  },
+  {
+   "area": "alerts-sync-hub",
+   "id": "V-AL-KEY-10",
+   "fn": "alertKey",
+   "input": {
+    "sym": "AAPL"
+   },
+   "expected": null,
+   "evidence": "chart_multi.js L548-L558 (classify L516-L541, binancePair L542)"
+  },
+  {
+   "area": "alerts-sync-hub",
+   "id": "V-AL-KEY-11",
+   "fn": "alertKey",
+   "input": {
+    "sym": "us:TSLA"
+   },
+   "expected": null,
+   "evidence": "chart_multi.js L548-L558 (classify L516-L541, binancePair L542)"
+  },
+  {
+   "area": "alerts-sync-hub",
+   "id": "V-AL-KEY-12",
+   "fn": "alertKey",
+   "input": {
+    "sym": "fut:ES"
+   },
+   "expected": null,
+   "evidence": "chart_multi.js L548-L558 (classify L516-L541, binancePair L542)"
+  },
+  {
+   "area": "alerts-sync-hub",
+   "id": "V-AL-KEY-13",
+   "fn": "alertKey",
+   "input": {
+    "sym": "r:BTC,ETH"
+   },
+   "expected": null,
+   "evidence": "chart_multi.js L548-L558 (classify L516-L541, binancePair L542)"
+  },
+  {
+   "area": "alerts-sync-hub",
+   "id": "V-AL-KEY-14",
+   "fn": "alertKey",
+   "input": {
+    "sym": ""
+   },
+   "expected": null,
+   "evidence": "chart_multi.js L548-L558 (classify L516-L541, binancePair L542)"
+  },
+  {
+   "area": "alerts-sync-hub",
+   "id": "V-AL-FMT-1",
+   "fn": "fmtAlertPrice",
+   "input": {
+    "v": 65432.1,
+    "pane": {
+     "last": 65000,
+     "src": "crypto",
+     "sym": "BTC"
+    }
+   },
+   "expected": "65,432.10",
+   "evidence": "chart_multi.js L560-L563 (pricePrec L255-L263, isCrossPair L250)"
+  },
+  {
+   "area": "alerts-sync-hub",
+   "id": "V-AL-FMT-2",
+   "fn": "fmtAlertPrice",
+   "input": {
+    "v": 1.234567,
+    "pane": {
+     "last": 1.2,
+     "src": "forex",
+     "sym": "fx:EURUSD"
+    }
+   },
+   "expected": "1.23457",
+   "evidence": "chart_multi.js L560-L563 (pricePrec L255-L263, isCrossPair L250)"
+  },
+  {
+   "area": "alerts-sync-hub",
+   "id": "V-AL-FMT-3",
+   "fn": "fmtAlertPrice",
+   "input": {
+    "v": 0.0123456,
+    "pane": {
+     "last": 0.012,
+     "src": "crypto",
+     "sym": "DOGE"
+    }
+   },
+   "expected": "0.01235",
+   "evidence": "chart_multi.js L560-L563 (pricePrec L255-L263, isCrossPair L250)"
+  },
+  {
+   "area": "alerts-sync-hub",
+   "id": "V-AL-FMT-4",
+   "fn": "fmtAlertPrice",
+   "input": {
+    "v": 0.000012345,
+    "pane": {
+     "last": 0.0000123,
+     "src": "binance-spot",
+     "sym": "bs:PEPEUSDT"
+    }
+   },
+   "expected": "0.00001235",
+   "evidence": "chart_multi.js L560-L563 (pricePrec L255-L263, isCrossPair L250)"
+  },
+  {
+   "area": "alerts-sync-hub",
+   "id": "V-AL-FMT-5",
+   "fn": "fmtAlertPrice",
+   "input": {
+    "v": 0.0345,
+    "pane": {
+     "last": 0.0345,
+     "src": "binance-spot",
+     "sym": "bs:ETHBTC"
+    }
+   },
+   "expected": "0.03450",
+   "evidence": "chart_multi.js L560-L563 (pricePrec L255-L263, isCrossPair L250)"
+  },
+  {
+   "area": "alerts-sync-hub",
+   "id": "V-AL-FMT-6",
+   "fn": "fmtAlertPrice",
+   "input": {
+    "v": 27500,
+    "pane": {
+     "last": 27500,
+     "src": "stock",
+     "sym": "FPT"
+    }
+   },
+   "expected": "27,500.00",
+   "evidence": "chart_multi.js L560-L563 (pricePrec L255-L263, isCrossPair L250)"
+  },
+  {
+   "area": "alerts-sync-hub",
+   "id": "V-AL-FMT-7",
+   "fn": "fmtAlertPrice",
+   "input": {
+    "v": 157.123,
+    "pane": {
+     "last": 157,
+     "src": "forex",
+     "sym": "fx:USDJPY"
+    }
+   },
+   "expected": "157.123",
+   "evidence": "chart_multi.js L560-L563 (pricePrec L255-L263, isCrossPair L250)"
+  },
+  {
+   "area": "alerts-sync-hub",
+   "id": "V-AL-OK-1",
+   "fn": "_alertKeyOk",
+   "input": {
+    "key": "BTC"
+   },
+   "expected": true,
+   "evidence": "hub_inline_3.js HUB2834-HUB2836"
+  },
+  {
+   "area": "alerts-sync-hub",
+   "id": "V-AL-OK-2",
+   "fn": "_alertKeyOk",
+   "input": {
+    "key": "HYPE"
+   },
+   "expected": true,
+   "evidence": "hub_inline_3.js HUB2834-HUB2836"
+  },
+  {
+   "area": "alerts-sync-hub",
+   "id": "V-AL-OK-3",
+   "fn": "_alertKeyOk",
+   "input": {
+    "key": "DOGE"
+   },
+   "expected": false,
+   "evidence": "hub_inline_3.js HUB2834-HUB2836"
+  },
+  {
+   "area": "alerts-sync-hub",
+   "id": "V-AL-OK-4",
+   "fn": "_alertKeyOk",
+   "input": {
+    "key": "bn:DOGEUSDT"
+   },
+   "expected": true,
+   "evidence": "hub_inline_3.js HUB2834-HUB2836"
+  },
+  {
+   "area": "alerts-sync-hub",
+   "id": "V-AL-OK-5",
+   "fn": "_alertKeyOk",
+   "input": {
+    "key": "vn:FPT"
+   },
+   "expected": true,
+   "evidence": "hub_inline_3.js HUB2834-HUB2836"
+  },
+  {
+   "area": "alerts-sync-hub",
+   "id": "V-AL-OK-6",
+   "fn": "_alertKeyOk",
+   "input": {
+    "key": "us:AAPL"
+   },
+   "expected": false,
+   "evidence": "hub_inline_3.js HUB2834-HUB2836"
+  },
+  {
+   "area": "alerts-sync-hub",
+   "id": "V-AL-OK-7",
+   "fn": "_alertKeyOk",
+   "input": {
+    "key": "btc"
+   },
+   "expected": false,
+   "evidence": "hub_inline_3.js HUB2834-HUB2836"
+  },
+  {
+   "area": "alerts-sync-hub",
+   "id": "V-SYNC-HASH-1",
+   "fn": "sgrpHash",
+   "input": {
+    "s": ""
+   },
+   "expected": 5381,
+   "evidence": "hub_inline_3.js HUB1428"
+  },
+  {
+   "area": "alerts-sync-hub",
+   "id": "V-SYNC-HASH-2",
+   "fn": "sgrpHash",
+   "input": {
+    "s": "a"
+   },
+   "expected": 177670,
+   "evidence": "hub_inline_3.js HUB1428"
+  },
+  {
+   "area": "alerts-sync-hub",
+   "id": "V-SYNC-HASH-3",
+   "fn": "sgrpHash",
+   "input": {
+    "s": "K7MPQ2XR"
+   },
+   "expected": -164503247,
+   "evidence": "hub_inline_3.js HUB1428"
+  },
+  {
+   "area": "alerts-sync-hub",
+   "id": "V-SYNC-HASH-4",
+   "fn": "sgrpHash",
+   "input": {
+    "s": "{\"chart\":{}}"
+   },
+   "expected": 1409615877,
+   "evidence": "hub_inline_3.js HUB1428"
+  },
+  {
+   "area": "alerts-sync-hub",
+   "id": "V-HUB-SG-1",
+   "fn": "reportSg = (sgrpHash(code)>>>0).toString(36)",
+   "input": {
+    "code": "K7MPQ2XR"
+   },
+   "expected": "1wb66gh",
+   "evidence": "hub_inline_3.js HUB1274 (meta.sg), HUB1428"
+  },
+  {
+   "area": "alerts-sync-hub",
+   "id": "V-SYNC-ENC-1",
+   "fn": "sgrpEnc",
+   "input": {
+    "s": "{\"a\":1}",
+    "note": "≤1024 chars → raw prefix"
+   },
+   "expected": "r:{\"a\":1}",
+   "evidence": "hub_inline_3.js HUB1436-HUB1448"
+  },
+  {
+   "area": "alerts-sync-hub",
+   "id": "V-SYNC-ENC-2",
+   "fn": "sgrpEnc then decodeSyncPayload (round trip)",
+   "input": {
+    "s": "JSON.stringify({chart:{chart2:'x'.repeat(2000)}}) (2023 chars)"
+   },
+   "expected": {
+    "prefix": "g:",
+    "roundTripEqual": true,
+    "gzipMagicBase64": "H4sI"
+   },
+   "evidence": "hub_inline_3.js HUB1436-HUB1448, HUB1400-HUB1412"
+  },
+  {
+   "area": "alerts-sync-hub",
+   "id": "V-SYNC-DEC-1",
+   "fn": "decodeSyncPayload",
+   "input": {
+    "text": "r:hello"
+   },
+   "expected": "hello",
+   "evidence": "hub_inline_3.js HUB1400-HUB1412"
+  },
+  {
+   "area": "alerts-sync-hub",
+   "id": "V-SYNC-DEC-2",
+   "fn": "decodeSyncPayload",
+   "input": {
+    "text": "plain-legacy"
+   },
+   "expected": "plain-legacy",
+   "evidence": "hub_inline_3.js HUB1400-HUB1412"
+  },
+  {
+   "area": "alerts-sync-hub",
+   "id": "V-SYNC-ENC-3",
+   "fn": "sgrpEnc",
+   "input": {
+    "s": 42,
+    "note": "non-string passes through"
+   },
+   "expected": 42,
+   "evidence": "hub_inline_3.js HUB1437"
+  },
+  {
+   "area": "alerts-sync-hub",
+   "id": "V-SYNC-STRIP-1",
+   "fn": "sgrpStripPrefs",
+   "input": {
+    "raw": "{\"chart\":{\"sym\":\"BTC\"},\"quant\":{\"k\":\"v\"},\"replay\":{\"rs\":\"{}\"}}"
+   },
+   "expected": "{\"chart\":{\"sym\":\"BTC\"},\"replay\":{\"rs\":\"{}\"}}",
+   "evidence": "hub_inline_3.js HUB1454-HUB1472"
+  },
+  {
+   "area": "alerts-sync-hub",
+   "id": "V-SYNC-STRIP-2",
+   "fn": "sgrpStripPrefs",
+   "input": {
+    "raw": "{chart:{sym:'BTC'}, wealth:{wealth:'y'×153600}} (sub-object JSON > 150*1024 chars)"
+   },
+   "expected": "{\"chart\":{\"sym\":\"BTC\"}}",
+   "evidence": "hub_inline_3.js HUB1454-HUB1472"
+  },
+  {
+   "area": "alerts-sync-hub",
+   "id": "V-SYNC-STRIP-3",
+   "fn": "sgrpStripPrefs (chart2 LZ blob: drops active + cells[].view)",
+   "input": {
+    "raw": {
+     "chart": {
+      "sym": "BTC",
+      "chart2": "LZ({\"tpl\":\"1\",\"active\":0,\"cells\":[{\"sym\":\"BTC\",\"tf\":\"1h\",\"view\":{\"from\":1,\"to\":2}}]})"
+     }
+    }
+   },
+   "expected": {
+    "chart2Decoded": {
+     "tpl": "1",
+     "cells": [
+      {
+       "sym": "BTC",
+       "tf": "1h"
+      }
+     ]
+    }
+   },
+   "evidence": "hub_inline_3.js HUB1456-HUB1490"
+  },
+  {
+   "area": "alerts-sync-hub",
+   "id": "V-SYNC-STRIP-4",
+   "fn": "sgrpStripPrefs",
+   "input": {
+    "raw": "not json"
+   },
+   "expected": "not json",
+   "evidence": "hub_inline_3.js HUB1471"
+  },
+  {
+   "area": "alerts-sync-hub",
+   "id": "V-SYNC-CANON-1",
+   "fn": "sgrpCanon",
+   "input": {
+    "o": {
+     "b": 1,
+     "a": [
+      3,
+      {
+       "d": 1,
+       "c": 2
+      }
+     ]
+    }
+   },
+   "expected": "{\"a\":[3,{\"c\":2,\"d\":1}],\"b\":1}",
+   "evidence": "hub_inline_3.js HUB1493-HUB1499"
+  },
+  {
+   "area": "alerts-sync-hub",
+   "id": "V-SYNC-SEMEQ-1",
+   "fn": "sgrpSemEq",
+   "input": {
+    "field": "chart2",
+    "a": "LZ({tpl:'1',active:0,cells:[{sym:'BTC',view:{a:1}}]})",
+    "b": "{\"cells\":[{\"sym\":\"BTC\"}],\"tpl\":\"1\",\"active\":2}"
+   },
+   "expected": true,
+   "evidence": "hub_inline_3.js HUB1503-HUB1516"
+  },
+  {
+   "area": "alerts-sync-hub",
+   "id": "V-SYNC-SEMEQ-2",
+   "fn": "sgrpSemEq",
+   "input": {
+    "field": "chart2",
+    "a": "{\"cells\":[{\"sym\":\"BTC\"}],\"tpl\":\"1\",\"active\":2}",
+    "b": "{\"cells\":[{\"sym\":\"ETH\"}],\"tpl\":\"1\"}"
+   },
+   "expected": false,
+   "evidence": "hub_inline_3.js HUB1503-HUB1516"
+  },
+  {
+   "area": "alerts-sync-hub",
+   "id": "V-SYNC-SEMEQ-3",
+   "fn": "sgrpSemEq",
+   "input": {
+    "field": "rs",
+    "a": "{\"x\":1,\"y\":2}",
+    "b": "{\"y\":2,\"x\":1}"
+   },
+   "expected": true,
+   "evidence": "hub_inline_3.js HUB1503-HUB1516"
+  },
+  {
+   "area": "alerts-sync-hub",
+   "id": "V-SYNC-MERGE-1",
+   "fn": "sgrpMergePrefs",
+   "input": {
+    "localStorage_th_prefs_v1": {
+     "quant": {
+      "s1": "code"
+     },
+     "chart": {
+      "sym": "ETH",
+      "chart2": "LZ({tpl:'1',active:1,cells:[{sym:'ETH',view:{z:9}}]})"
+     }
+    },
+    "incoming": {
+     "chart": {
+      "sym": "BTC",
+      "chart2": "LZ({tpl:'1',cells:[{sym:'BTC'}]})"
+     },
+     "structure": {
+      "sym": "ETH"
+     }
+    }
+   },
+   "expected": {
+    "keys": [
+     "quant",
+     "chart",
+     "structure"
+    ],
+    "quant": {
+     "s1": "code"
+    },
+    "chartSym": "BTC",
+    "chart2Decoded": {
+     "tpl": "1",
+     "cells": [
+      {
+       "sym": "BTC",
+       "view": {
+        "z": 9
+       }
+      }
+     ],
+     "active": 1
+    },
+    "structure": {
+     "sym": "ETH"
+    }
+   },
+   "evidence": "hub_inline_3.js HUB1517-HUB1540"
+  },
+  {
+   "area": "alerts-sync-hub",
+   "id": "V-SYNC-KEEP-1",
+   "fn": "_keepsData",
+   "input": {
+    "field": "pcb",
+    "prev": "{\"lists\":{\"A\":[1]}}",
+    "next": "{\"lists\":{}}"
+   },
+   "expected": false,
+   "evidence": "hub_inline_3.js HUB196-HUB210"
+  },
+  {
+   "area": "alerts-sync-hub",
+   "id": "V-SYNC-KEEP-2",
+   "fn": "_keepsData",
+   "input": {
+    "field": "wealth",
+    "prev": "{\"holdings\":[]}",
+    "next": "{\"holdings\":[]}"
+   },
+   "expected": true,
+   "evidence": "hub_inline_3.js HUB196-HUB210"
+  },
+  {
+   "area": "alerts-sync-hub",
+   "id": "V-AL-PREFMERGE-1",
+   "fn": "_mergePrefs",
+   "input": {
+    "server": {
+     "mtf": false,
+     "repeat": 2,
+     "signal": [
+      "BTC",
+      "FPT"
+     ],
+     "liq": {
+      "BTC": 1000000
+     },
+     "calendar": [
+      "USD"
+     ]
+    },
+    "local": {
+     "mtf": true,
+     "signal": [
+      "ETH",
+      "BTC"
+     ],
+     "whale": {
+      "ETH": 250000
+     },
+     "radar": null
+    }
+   },
+   "expected": {
+    "mtf": true,
+    "repeat": 2,
+    "signal": [
+     "BTC",
+     "FPT",
+     "ETH"
+    ],
+    "liq": {
+     "BTC": 1000000
+    },
+    "whale": {
+     "ETH": 250000
+    },
+    "calendar": [
+     "USD"
+    ],
+    "radar": null
+   },
+   "evidence": "hub_inline_3.js HUB2119-HUB2136"
+  },
+  {
+   "area": "alerts-sync-hub",
+   "id": "V-AL-PREFMERGE-2",
+   "fn": "_mergePrefs",
+   "input": {
+    "server": {
+     "signal": [
+      "BTC"
+     ]
+    },
+    "local": {
+     "signal": null
+    }
+   },
+   "expected": {
+    "mtf": false,
+    "repeat": 0,
+    "signal": null
+   },
+   "evidence": "hub_inline_3.js HUB2122"
+  },
+  {
+   "area": "alerts-sync-hub",
+   "id": "V-AL-CANON-1",
+   "fn": "_canonPrefs",
+   "input": {
+    "p": {
+     "signal": [
+      "SOL",
+      "BTC"
+     ],
+     "mtf": true,
+     "liq": {
+      "ETH": 1,
+      "BTC": 2
+     }
+    }
+   },
+   "expected": "{\"liq\":{\"BTC\":2,\"ETH\":1},\"mtf\":true,\"signal\":[\"BTC\",\"SOL\"]}",
+   "evidence": "hub_inline_3.js HUB2106-HUB2116"
+  },
+  {
+   "area": "alerts-sync-hub",
+   "id": "V-AL-THR-1",
+   "fn": "_coerceThr",
+   "input": {
+    "v": [
+     "BTC",
+     "ETH"
+    ]
+   },
+   "expected": {
+    "BTC": 250000,
+    "ETH": 250000
+   },
+   "evidence": "hub_inline_3.js HUB2254-HUB2261, THR_DEFAULT HUB2234"
+  },
+  {
+   "area": "alerts-sync-hub",
+   "id": "V-AL-THR-2",
+   "fn": "_coerceThr",
+   "input": {
+    "v": {
+     "BTC": "500000",
+     "ETH": 0,
+     "SOL": "x"
+    }
+   },
+   "expected": {
+    "BTC": 500000
+   },
+   "evidence": "hub_inline_3.js HUB2254-HUB2261"
+  },
+  {
+   "area": "alerts-sync-hub",
+   "id": "V-AL-VAPID-1",
+   "fn": "_b64ToU8(VAPID_PUBLIC_KEY)",
+   "input": {
+    "b64": "BOj3lKjeiOpP0NfYB-Pr0g3KP3ROw81TZ3IYJuo9anQ3e6t3ziOHcM8Oqnu_rcqFQRCRV8X7QwIjB_sqJtfXobo"
+   },
+   "expected": {
+    "length": 65,
+    "firstByte": 4,
+    "first4hex": "04e8f794"
+   },
+   "evidence": "hub_inline_3.js HUB1025, HUB2085-HUB2090"
+  },
+  {
+   "area": "alerts-sync-hub",
+   "id": "V-HUB-CONTACT-1",
+   "fn": "normContact",
+   "input": {
+    "v": ""
+   },
+   "expected": "",
+   "evidence": "hub_inline_3.js HUB1123-HUB1129"
+  },
+  {
+   "area": "alerts-sync-hub",
+   "id": "V-HUB-CONTACT-2",
+   "fn": "normContact",
+   "input": {
+    "v": "ten@gmail.com"
+   },
+   "expected": "ten@gmail.com",
+   "evidence": "hub_inline_3.js HUB1123-HUB1129"
+  },
+  {
+   "area": "alerts-sync-hub",
+   "id": "V-HUB-CONTACT-3",
+   "fn": "normContact",
+   "input": {
+    "v": "t.me/turtle_user"
+   },
+   "expected": "@turtle_user",
+   "evidence": "hub_inline_3.js HUB1123-HUB1129"
+  },
+  {
+   "area": "alerts-sync-hub",
+   "id": "V-HUB-CONTACT-4",
+   "fn": "normContact",
+   "input": {
+    "v": "@abc"
+   },
+   "expected": null,
+   "evidence": "hub_inline_3.js HUB1123-HUB1129"
+  },
+  {
+   "area": "alerts-sync-hub",
+   "id": "V-HUB-CONTACT-5",
+   "fn": "normContact",
+   "input": {
+    "v": "turtle_user"
+   },
+   "expected": "@turtle_user",
+   "evidence": "hub_inline_3.js HUB1123-HUB1129"
+  },
+  {
+   "area": "alerts-sync-hub",
+   "id": "V-HUB-CONTACT-6",
+   "fn": "normContact",
+   "input": {
+    "v": "a b"
+   },
+   "expected": null,
+   "evidence": "hub_inline_3.js HUB1123-HUB1129"
+  },
+  {
+   "area": "alerts-sync-hub",
+   "id": "V-SYNC-CODEHASH-1",
+   "fn": "stratCodeHash",
+   "input": {
+    "code": ""
+   },
+   "expected": "45h-0",
+   "evidence": "chart_multi.js L3834"
+  },
+  {
+   "area": "alerts-sync-hub",
+   "id": "V-SYNC-CODEHASH-2",
+   "fn": "stratCodeHash",
+   "input": {
+    "code": "return 1;"
+   },
+   "expected": "kbo82t-9",
+   "evidence": "chart_multi.js L3834"
+  },
+  {
+   "area": "strategy-code",
+   "id": "QSTRAT-V1",
+   "fn": "decodeStratHash (L8838-8840)",
+   "input": {
+    "hash": "#strat=Ly8gQ2hp4bq%2FbiBsxrDhu6NjIHRo4butCmZ1bmN0aW9uIG9uSW5pdChjdHgpIHsgY3R4LnBhcmFtcy5sZW4gPSAyMDsgfQpmdW5jdGlvbiBvbkJhcihiYXIsIGN0eCkgeyBpZiAoYmFyLmNsb3NlID4gMCkgY3R4LmJ1eV9tYXJrZXQoMSk7IH0%3D"
+   },
+   "expected": {
+    "code": "// Chiến lược thử\nfunction onInit(ctx) { ctx.params.len = 20; }\nfunction onBar(bar, ctx) { if (bar.close > 0) ctx.buy_market(1); }",
+    "roundTrip": true,
+    "label": "STRATEGY (Quant)",
+    "urlAfter": "location.pathname + location.search (hash removed via history.replaceState)"
+   },
+   "evidence": "chart_multi.js L8838-L8843"
+  },
+  {
+   "area": "strategy-code",
+   "id": "QSTRAT-V2",
+   "fn": "decodeStratHash error path",
+   "input": {
+    "hash": "#strat=%E0%A4%A"
+   },
+   "expected": {
+    "throws": "URIError",
+    "effect": "console.error(\"[chart2] strat từ hash\", e); no strategy applied; boot continues"
+   },
+   "evidence": "chart_multi.js L8837-L8845"
+  },
+  {
+   "area": "strategy-code",
+   "id": "QSTRAT-V3",
+   "fn": "stratCodeHash (djb2-xor, base36 + \"-\" + len base36)",
+   "input": {
+    "codes": [
+     "abc",
+     "",
+     "// Chiến lược thử\nfunction onInit(ctx) { ctx.params.len = 20; }\nfunction onBar(bar, ctx) { if (bar.close > 0) ctx.buy_market(1); }"
+    ]
+   },
+   "expected": {
+    "hashes": [
+     "375fut-3",
+     "45h-0",
+     "pl4v4b-3m"
+    ]
+   },
+   "evidence": "chart_multi.js L3834"
+  },
+  {
+   "area": "strategy-code",
+   "id": "QSTRAT-V4",
+   "fn": "stratCodePut LRU (STRAT_CODE_MAX=24, key chart2_stratcode_v1)",
+   "input": {
+    "puts": "\"code0\"..\"code24\" then re-put \"code1\""
+   },
+   "expected": {
+    "countAfter25": 24,
+    "evicted": "2xct3s-5",
+    "firstKeyAfter25": "2xct3t-5",
+    "lastKeyAfterRePut": "2xct3t-5",
+    "lastEqualsHashOfCode1": true,
+    "stratCodeLast": "code1"
+   },
+   "evidence": "chart_multi.js L3832-L3846"
+  },
+  {
+   "area": "strategy-code",
+   "id": "QSTRAT-V5",
+   "fn": "codeSrcAdopt (hub ?chart2 codeSrc)",
+   "input": {
+    "src": {
+     "yix9l2-4": "good",
+     "zzz-3": "bad"
+    }
+   },
+   "expected": {
+    "stored": {
+     "yix9l2-4": "good"
+    }
+   },
+   "evidence": "chart_multi.js L3860-L3863, L9148"
+  },
+  {
+   "area": "strategy-code",
+   "id": "QSTRAT-V6",
+   "fn": "stratParseParams",
+   "input": {
+    "code": "function onInit(ctx){\n ctx.params.fast = 10;\n ctx.params[\"slow\"] = 30.5;\n ctx.params['thr'] = -2;\n ctx.params.fast = 99;\n ctx.params.name = \"x\";\n}"
+   },
+   "expected": {
+    "params": [
+     {
+      "name": "slow",
+      "def": 30.5
+     },
+     {
+      "name": "thr",
+      "def": -2
+     },
+     {
+      "name": "fast",
+      "def": 10
+     }
+    ]
+   },
+   "evidence": "chart_multi.js L3923-L3930"
+  },
+  {
+   "area": "strategy-code",
+   "id": "QSTRAT-V7",
+   "fn": "stratInjectParams",
+   "input": {
+    "code": "function onInit(ctx){\n ctx.params.fast = 10;\n ctx.params[\"slow\"] = 30.5;\n ctx.params['thr'] = -2;\n ctx.params.fast = 99;\n ctx.params.name = \"x\";\n}",
+    "ov": {
+     "fast": 12,
+     "slow": 40
+    }
+   },
+   "expected": {
+    "code": "function onInit(ctx){\n ctx.params.fast = 12;\n ctx.params[\"slow\"] = 40;\n ctx.params['thr'] = -2;\n ctx.params.fast = 12;\n ctx.params.name = \"x\";\n}"
+   },
+   "evidence": "chart_multi.js L3931-L3939"
+  },
+  {
+   "area": "strategy-code",
+   "id": "STRAT-V1",
+   "fn": "stratSplitLines (barSpacing=60)",
+   "input": {
+    "pts": [
+     {
+      "time": 0,
+      "value": 1
+     },
+     {
+      "time": 60,
+      "value": 2
+     },
+     {
+      "brk": true
+     },
+     {
+      "time": 120,
+      "value": 3
+     },
+     {
+      "time": 180,
+      "value": null
+     },
+     {
+      "time": 240,
+      "value": 4
+     },
+     {
+      "time": 480,
+      "value": 5
+     },
+     {
+      "time": 540,
+      "value": 6
+     }
+    ],
+    "barSpacing": 60
+   },
+   "expected": {
+    "segments": [
+     [
+      {
+       "time": 0,
+       "value": 1
+      },
+      {
+       "time": 60,
+       "value": 2
+      }
+     ],
+     [
+      {
+       "time": 120,
+       "value": 3
+      }
+     ],
+     [
+      {
+       "time": 240,
+       "value": 4
+      }
+     ],
+     [
+      {
+       "time": 480,
+       "value": 5
+      },
+      {
+       "time": 540,
+       "value": 6
+      }
+     ]
+    ]
+   },
+   "evidence": "chart_multi.js L3731-L3744"
+  },
+  {
+   "area": "strategy-code",
+   "id": "STRAT-V2",
+   "fn": "stratFillSegs (barSpacing=60)",
+   "input": {
+    "top": [
+     {
+      "time": 0,
+      "value": 10
+     },
+     {
+      "time": 60,
+      "value": 11
+     },
+     {
+      "time": 120,
+      "value": 12
+     },
+     {
+      "time": 300,
+      "value": 13
+     },
+     {
+      "time": 360,
+      "value": 14
+     }
+    ],
+    "bot": [
+     {
+      "time": 0,
+      "value": 5
+     },
+     {
+      "time": 60,
+      "value": 6
+     },
+     {
+      "time": 300,
+      "value": 7
+     },
+     {
+      "time": 360,
+      "value": 8
+     }
+    ],
+    "barSpacing": 60
+   },
+   "expected": {
+    "segments": [
+     [
+      {
+       "time": 0,
+       "top": 10,
+       "bottom": 5
+      },
+      {
+       "time": 60,
+       "top": 11,
+       "bottom": 6
+      }
+     ],
+     [
+      {
+       "time": 300,
+       "top": 13,
+       "bottom": 7
+      },
+      {
+       "time": 360,
+       "top": 14,
+       "bottom": 8
+      }
+     ]
+    ]
+   },
+   "evidence": "chart_multi.js L3745-L3760"
+  },
+  {
+   "area": "strategy-code",
+   "id": "STRAT-V3",
+   "fn": "stratSignalView mode=last limit=2",
+   "input": {
+    "resp": {
+     "trades": [
+      {
+       "openTime": 100,
+       "closeTime": 200,
+       "entry": 10,
+       "exit": 11,
+       "side": 1,
+       "pnl": 1
+      },
+      {
+       "openTime": 300,
+       "closeTime": 350,
+       "entry": 11,
+       "exit": 11.5,
+       "side": 1,
+       "pnl": 0.25,
+       "partial": true
+      },
+      {
+       "openTime": 300,
+       "closeTime": 400,
+       "entry": 11,
+       "exit": 12,
+       "side": 1,
+       "pnl": 0.5
+      },
+      {
+       "openTime": 500,
+       "closeTime": 600,
+       "entry": 12,
+       "exit": 11,
+       "side": -1,
+       "pnl": 1
+      }
+     ],
+     "pos": {
+      "openTime": 700,
+      "entry": 11,
+      "side": 1
+     },
+     "manual": {
+      "SL": [
+       {
+        "time": 100,
+        "value": 9
+       },
+       {
+        "brk": true
+       },
+       {
+        "time": 300,
+        "value": 10
+       },
+       {
+        "time": 500,
+        "value": 13
+       },
+       {
+        "time": 700,
+        "value": 10
+       }
+      ]
+     }
+    },
+    "st": {
+     "signalMode": "last",
+     "signalLimit": 2
+    }
+   },
+   "expected": {
+    "manual": {
+     "SL": [
+      {
+       "brk": true
+      },
+      {
+       "time": 300,
+       "value": 10
+      },
+      {
+       "time": 500,
+       "value": 13
+      },
+      {
+       "time": 700,
+       "value": 10
+      }
+     ]
+    },
+    "trades": [
+     {
+      "openTime": 300,
+      "closeTime": 350,
+      "entry": 11,
+      "exit": 11.5,
+      "side": 1,
+      "pnl": 0.25,
+      "partial": true
+     },
+     {
+      "openTime": 300,
+      "closeTime": 400,
+      "entry": 11,
+      "exit": 12,
+      "side": 1,
+      "pnl": 0.5
+     },
+     {
+      "openTime": 500,
+      "closeTime": 600,
+      "entry": 12,
+      "exit": 11,
+      "side": -1,
+      "pnl": 1
+     }
+    ]
+   },
+   "evidence": "chart_multi.js L3761-L3772"
+  },
+  {
+   "area": "strategy-code",
+   "id": "STRAT-V4",
+   "fn": "stratSignalView mode=active",
+   "input": {
+    "resp": {
+     "trades": [
+      {
+       "openTime": 100,
+       "closeTime": 200,
+       "entry": 10,
+       "exit": 11,
+       "side": 1,
+       "pnl": 1
+      },
+      {
+       "openTime": 300,
+       "closeTime": 350,
+       "entry": 11,
+       "exit": 11.5,
+       "side": 1,
+       "pnl": 0.25,
+       "partial": true
+      },
+      {
+       "openTime": 300,
+       "closeTime": 400,
+       "entry": 11,
+       "exit": 12,
+       "side": 1,
+       "pnl": 0.5
+      },
+      {
+       "openTime": 500,
+       "closeTime": 600,
+       "entry": 12,
+       "exit": 11,
+       "side": -1,
+       "pnl": 1
+      }
+     ],
+     "pos": {
+      "openTime": 700,
+      "entry": 11,
+      "side": 1
+     },
+     "manual": {
+      "SL": [
+       {
+        "time": 100,
+        "value": 9
+       },
+       {
+        "brk": true
+       },
+       {
+        "time": 300,
+        "value": 10
+       },
+       {
+        "time": 500,
+        "value": 13
+       },
+       {
+        "time": 700,
+        "value": 10
+       }
+      ]
+     }
+    },
+    "st": {
+     "signalMode": "active"
+    }
+   },
+   "expected": {
+    "manual": {
+     "SL": [
+      {
+       "brk": true
+      },
+      {
+       "time": 700,
+       "value": 10
+      }
+     ]
+    },
+    "trades": []
+   },
+   "evidence": "chart_multi.js L3761-L3772"
+  },
+  {
+   "area": "strategy-code",
+   "id": "STRAT-V5",
+   "fn": "stratSignalView mode=active, no open pos",
+   "input": {
+    "resp": {
+     "trades": [
+      {
+       "openTime": 100,
+       "closeTime": 200,
+       "entry": 10,
+       "exit": 11,
+       "side": 1,
+       "pnl": 1
+      },
+      {
+       "openTime": 300,
+       "closeTime": 350,
+       "entry": 11,
+       "exit": 11.5,
+       "side": 1,
+       "pnl": 0.25,
+       "partial": true
+      },
+      {
+       "openTime": 300,
+       "closeTime": 400,
+       "entry": 11,
+       "exit": 12,
+       "side": 1,
+       "pnl": 0.5
+      },
+      {
+       "openTime": 500,
+       "closeTime": 600,
+       "entry": 12,
+       "exit": 11,
+       "side": -1,
+       "pnl": 1
+      }
+     ],
+     "pos": null,
+     "manual": {
+      "SL": [
+       {
+        "time": 100,
+        "value": 9
+       },
+       {
+        "brk": true
+       },
+       {
+        "time": 300,
+        "value": 10
+       },
+       {
+        "time": 500,
+        "value": 13
+       },
+       {
+        "time": 700,
+        "value": 10
+       }
+      ]
+     }
+    },
+    "st": {
+     "signalMode": "active"
+    }
+   },
+   "expected": {
+    "manual": {
+     "SL": []
+    },
+    "trades": []
+   },
+   "evidence": "chart_multi.js L3763, L3769"
+  },
+  {
+   "area": "strategy-code",
+   "id": "STRAT-V6",
+   "fn": "stratPnlFmt + exit label text",
+   "input": {
+    "pnl": [
+     1234.56,
+     -12.345,
+     0.5,
+     -0.004
+    ]
+   },
+   "expected": {
+    "fmt": [
+     "1235",
+     "-12.3",
+     "0.50",
+     "-0.00"
+    ],
+    "labels": [
+     "EXIT BUY +1235",
+     "TP½ -12.3",
+     "EXIT SELL +0.50"
+    ]
+   },
+   "evidence": "chart_multi.js L3775, L3801-L3806"
+  },
+  {
+   "area": "strategy-code",
+   "id": "STRAT-V7",
+   "fn": "_stratText open-position badge",
+   "input": {
+    "cases": [
+     {
+      "pos": {
+       "entry": 100,
+       "side": 1
+      },
+      "lastClose": 103.456
+     },
+     {
+      "pos": {
+       "entry": 100,
+       "side": -1
+      },
+      "lastClose": 103.456
+     },
+     {
+      "pos": null
+     }
+    ]
+   },
+   "expected": {
+    "text": [
+     "🟢 LONG +3.46%",
+     "🔴 SHORT -3.46%",
+     "⚪ no pos"
+    ]
+   },
+   "evidence": "chart_multi.js L7559-L7571, L7573-L7580"
+  },
+  {
+   "area": "strategy-code",
+   "id": "CODE-V1",
+   "fn": "codeStripFence",
+   "input": {
+    "text": "Đây là code:\n```js\nfunction onBar(bar, ctx) { ctx.plot(\"C\", bar.close); }\n```\nPhần chưa chuyển: alertcondition"
+   },
+   "expected": {
+    "code": "function onBar(bar, ctx) { ctx.plot(\"C\", bar.close); }\n",
+    "plain": "x = 1"
+   },
+   "evidence": "chart_multi.js L4098"
+  },
+  {
+   "area": "strategy-code",
+   "id": "CODE-V2",
+   "fn": "codeNum",
+   "input": {
+    "values": [
+     12345.678,
+     52.12345,
+     0.000123456,
+     -3.14159
+    ]
+   },
+   "expected": {
+    "out": [
+     "12345.68",
+     "52.123",
+     "0.0001235",
+     "-3.142"
+    ]
+   },
+   "evidence": "chart_multi.js L4097"
+  },
+  {
+   "area": "strategy-code",
+   "id": "CODE-V3",
+   "fn": "codeErrLine/codeErrText (stack line - 2, min 1)",
+   "input": {
+    "error": {
+     "message": "x is not defined",
+     "stack": "ReferenceError: x is not defined\n    at onBar (eval at run (blob:x), <anonymous>:7:12)"
+    }
+   },
+   "expected": {
+    "line": 5,
+    "text": "x is not defined (dòng 5)",
+    "noStack": "boom"
+   },
+   "evidence": "chart_multi.js L4094-L4096"
+  },
+  {
+   "area": "strategy-code",
+   "id": "CODE-V4",
+   "fn": "codeRunSummary + codeSummaryText",
+   "input": {
+    "resp": {
+     "declared": {
+      "EMA": {
+       "pts": [
+        [
+         1,
+         10
+        ],
+        [
+         2,
+         11
+        ]
+       ],
+       "pane": 0
+      }
+     },
+     "manual": {
+      "70": [
+       {
+        "time": 1,
+        "value": 70
+       },
+       {
+        "time": 2,
+        "value": 70
+       }
+      ],
+      "RSI": [
+       {
+        "time": 1,
+        "value": 50
+       },
+       {
+        "time": 2,
+        "value": 55.5
+       }
+      ],
+      "Hist +": [
+       {
+        "time": 1,
+        "value": 2
+       },
+       {
+        "time": 2,
+        "value": "NaN"
+       }
+      ]
+     },
+     "manualConfig": {
+      "70": {
+       "pane": 1
+      },
+      "RSI": {
+       "pane": 1
+      },
+      "Hist +": {
+       "pane": 1
+      }
+     },
+     "drawings": {
+      "labels": [
+       1,
+       2
+      ],
+      "shapes": [
+       1
+      ]
+     },
+     "trades": []
+    }
+   },
+   "expected": {
+    "summary": {
+     "lines": [
+      {
+       "name": "EMA",
+       "last": 11,
+       "t": 2,
+       "pane": 0,
+       "stale": false
+      },
+      {
+       "name": "70",
+       "last": 70,
+       "t": 2,
+       "pane": 1,
+       "flat": true,
+       "stale": false
+      },
+      {
+       "name": "RSI",
+       "last": 55.5,
+       "t": 2,
+       "pane": 1,
+       "flat": false,
+       "stale": false
+      },
+      {
+       "name": "Hist +",
+       "last": 2,
+       "t": 1,
+       "pane": 1,
+       "flat": true,
+       "stale": true
+      }
+     ],
+     "trades": 0,
+     "draws": 3
+    },
+    "text": "Vẽ 4 đường: EMA = 11 · 70 [khung 1] = 70 · RSI [khung 1] = 55.5 · Hist + [khung 1] = 2 · 3 hình vẽ"
+   },
+   "evidence": "chart_multi.js L4100-L4117, L7562-L7566"
+  },
+  {
+   "area": "strategy-code",
+   "id": "CODE-V5",
+   "fn": "pine.sum/sma/wma/stdev/highest/lowest on array",
+   "input": {
+    "arr": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10
+    ],
+    "n": 4,
+    "arrB": [
+     2,
+     4,
+     4,
+     4,
+     5,
+     5,
+     7,
+     9
+    ]
+   },
+   "expected": {
+    "sum": 34,
+    "sma": 8.5,
+    "wma": 9,
+    "stdevB8": 2,
+    "highest": 10,
+    "lowest": 7,
+    "smaShort": "NaN",
+    "smaWithNaN": "NaN"
+   },
+   "evidence": "chart_multi.js L4131, L4154-L4159"
+  },
+  {
+   "area": "strategy-code",
+   "id": "CODE-V6",
+   "fn": "pine.ema/rma incremental, SMA seed of first n finite values, NaN skipped",
+   "input": {
+    "pushes": [
+     "NaN",
+     2,
+     4,
+     6,
+     8,
+     10
+    ],
+    "n": 3
+   },
+   "expected": {
+    "ema": [
+     "NaN",
+     "NaN",
+     "NaN",
+     4,
+     6,
+     8
+    ],
+    "rma": [
+     "NaN",
+     "NaN",
+     "NaN",
+     4,
+     5.333333,
+     6.888889
+    ]
+   },
+   "evidence": "chart_multi.js L4132-L4141, L4165-L4166"
+  },
+  {
+   "area": "strategy-code",
+   "id": "CODE-V7",
+   "fn": "pine.linreg",
+   "input": {
+    "arr": [
+     1,
+     3,
+     2,
+     5,
+     4
+    ],
+    "n": 5,
+    "offsets": [
+     0,
+     1
+    ]
+   },
+   "expected": {
+    "off0": 4.6,
+    "off1": 3.8
+   },
+   "evidence": "chart_multi.js L4160-L4164"
+  },
+  {
+   "area": "strategy-code",
+   "id": "CODE-V8",
+   "fn": "pine.at/change/crossover/crossunder/nz/avg",
+   "input": {
+    "a": [
+     1,
+     2,
+     5
+    ],
+    "b": [
+     3,
+     3,
+     3
+    ]
+   },
+   "expected": {
+    "at0": 5,
+    "at2": 1,
+    "atOut": "NaN",
+    "change1": 3,
+    "change2": 4,
+    "crossover": true,
+    "crossunder": true,
+    "crossoverTouch": true,
+    "nzNaN": 0,
+    "nzNaN7": 7,
+    "avg": 3
+   },
+   "evidence": "chart_multi.js L4151-L4153, L4167-L4169"
+  },
+  {
+   "area": "strategy-code",
+   "id": "CODE-V9",
+   "fn": "pine.pivothigh(L=2,R=2) / pivotlow(L=1,R=1) streamed per bar (value emitted at confirmation bar)",
+   "input": {
+    "series": [
+     1,
+     3,
+     2,
+     5,
+     4,
+     3,
+     6,
+     2,
+     1
+    ]
+   },
+   "expected": {
+    "pivothigh": [
+     "NaN",
+     "NaN",
+     "NaN",
+     "NaN",
+     "NaN",
+     5,
+     "NaN",
+     "NaN",
+     6
+    ],
+    "pivotlow": [
+     "NaN",
+     "NaN",
+     "NaN",
+     2,
+     "NaN",
+     "NaN",
+     3,
+     "NaN",
+     "NaN"
+    ]
+   },
+   "evidence": "chart_multi.js L4170-L4180"
+  },
+  {
+   "area": "strategy-code",
+   "id": "CODE-V10",
+   "fn": "codeWrap(program) run bar-by-bar with stub ctx (values handed to ctx.plot + pine._collect drawings)",
+   "input": {
+    "bars": [
+     {
+      "time": 1700000000,
+      "open": 9.5,
+      "high": 11,
+      "low": 9,
+      "close": 10,
+      "volume": 100
+     },
+     {
+      "time": 1700003600,
+      "open": 10.5,
+      "high": 12,
+      "low": 10,
+      "close": 11,
+      "volume": 101
+     },
+     {
+      "time": 1700007200,
+      "open": 11.5,
+      "high": 13,
+      "low": 11,
+      "close": 12,
+      "volume": 102
+     },
+     {
+      "time": 1700010800,
+      "open": 10.5,
+      "high": 12,
+      "low": 10,
+      "close": 11,
+      "volume": 103
+     },
+     {
+      "time": 1700014400,
+      "open": 12.5,
+      "high": 14,
+      "low": 12,
+      "close": 13,
+      "volume": 104
+     },
+     {
+      "time": 1700018000,
+      "open": 13.5,
+      "high": 15,
+      "low": 13,
+      "close": 14,
+      "volume": 105
+     },
+     {
+      "time": 1700021600,
+      "open": 12.5,
+      "high": 14,
+      "low": 12,
+      "close": 13,
+      "volume": 106
+     },
+     {
+      "time": 1700025200,
+      "open": 14.5,
+      "high": 16,
+      "low": 14,
+      "close": 15,
+      "volume": 107
+     },
+     {
+      "time": 1700028800,
+      "open": 15.5,
+      "high": 17,
+      "low": 15,
+      "close": 16,
+      "volume": 108
+     },
+     {
+      "time": 1700032400,
+      "open": 13.5,
+      "high": 15,
+      "low": 13,
+      "close": 14,
+      "volume": 109
+     }
+    ],
+    "program": "const xs = [];\nlet lb = null;\nfunction onInit(ctx) { ctx.params.len = 3; }\nfunction onBar(bar, ctx) {\n  const n = ctx.params.len;\n  const e = pine.ema(pine.close, n);\n  const s = pine.sma(bar.close - bar.open, 2);\n  xs.push(bar.close - pine.avg(pine.highest(pine.high, n), pine.lowest(pine.low, n)));\n  ctx.plot(\"EMA\", e, \"orange\");\n  ctx.plot(\"SMA(c-o)\", s, \"teal\", 1);\n  ctx.plot(\"LR\", pine.linreg(xs, n, 0), \"blue\", 2);\n  ctx.plot(\"Mom\", bar.close - pine.at(pine.close, 2), \"cyan\", 3);\n  pine.shape(pine.crossover(pine.close, pine.ema(pine.close, n)), {shape: \"arrowUp\", location: \"below\", color: \"lime\"});\n  if (lb) lb.delete(); lb = pine.label(pine.bar_index, bar.high, \"C=\" + bar.close, {style: \"down\"});\n  if (pine.bar_index === ctx.n_bars() - 1) { pine.line(pine.bar_index - 3, bar.low, pine.bar_index + 2, bar.high, {extend: \"right\"}); pine.table(\"t\", \"top_right\", [[\"Close\", String(bar.close)]]); }\n  if (pine.bar_index % 3 === 0) pine.bgcolor(\"rgba(0,255,0,0.15)\");\n}",
+    "note": "stub ctx.plot records values per call; real ctx.plot/ctx.ta live in /strategy/runtime.js (not saved). Note: in pine.crossover(pine.close, pine.ema(pine.close,n)) the 2nd arg is a NUMBER, so it is remembered in a hidden per-call-site series (EMA history); pine.sma(bar.close - bar.open, 2) likewise."
+   },
+   "expected": {
+    "plots": {
+     "EMA": [
+      "NaN",
+      "NaN",
+      11,
+      11,
+      12,
+      13,
+      13,
+      14,
+      15,
+      14.5
+     ],
+     "SMA(c-o)": [
+      "NaN",
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5
+     ],
+     "LR": [
+      "NaN",
+      "NaN",
+      "NaN",
+      "NaN",
+      0.5,
+      1.666667,
+      -0.083333,
+      0.416667,
+      1.666667,
+      -0.5
+     ],
+     "Mom": [
+      "NaN",
+      "NaN",
+      2,
+      0,
+      1,
+      3,
+      0,
+      1,
+      3,
+      -1
+     ]
+    },
+    "drawings": {
+     "labels": [
+      {
+       "x": {
+        "t": 1700032400
+       },
+       "y": 15,
+       "text": "C=14",
+       "color": "#2962ff",
+       "textcolor": "#ffffff",
+       "style": "down",
+       "size": "normal",
+       "pane": 0
+      }
+     ],
+     "lines": [
+      {
+       "a": {
+        "t": 1700021600
+       },
+       "b": {
+        "f": 2
+       },
+       "y1": 13,
+       "y2": 15,
+       "color": "#2962ff",
+       "width": 1,
+       "style": "solid",
+       "extend": "right",
+       "pane": 0
+      }
+     ],
+     "fills": [],
+     "barc": [],
+     "boxes": [],
+     "tables": [
+      {
+       "id": "t",
+       "position": "top_right",
+       "bgcolor": null,
+       "border_color": null,
+       "text_size": "normal",
+       "cells": [
+        [
+         {
+          "text": "Close",
+          "bg": null,
+          "color": null
+         },
+         {
+          "text": "14",
+          "bg": null,
+          "color": null
+         }
+        ]
+       ]
+      }
+     ],
+     "shapes": [
+      {
+       "x": {
+        "t": 1700014400
+       },
+       "shape": "arrowUp",
+       "location": "below",
+       "price": null,
+       "color": "lime",
+       "text": "",
+       "size": "small",
+       "pane": 0
+      },
+      {
+       "x": {
+        "t": 1700025200
+       },
+       "shape": "arrowUp",
+       "location": "below",
+       "price": null,
+       "color": "lime",
+       "text": "",
+       "size": "small",
+       "pane": 0
+      }
+     ],
+     "bg": [
+      {
+       "x": {
+        "t": 1700000000
+       },
+       "color": "rgba(0,255,0,0.15)",
+       "pane": 0
+      },
+      {
+       "x": {
+        "t": 1700010800
+       },
+       "color": "rgba(0,255,0,0.15)",
+       "pane": 0
+      },
+      {
+       "x": {
+        "t": 1700021600
+       },
+       "color": "rgba(0,255,0,0.15)",
+       "pane": 0
+      },
+      {
+       "x": {
+        "t": 1700032400
+       },
+       "color": "rgba(0,255,0,0.15)",
+       "pane": 0
+      }
+     ]
+    }
+   },
+   "evidence": "chart_multi.js L4122-L4272"
+  },
+  {
+   "area": "strategy-code",
+   "id": "CODE-V11",
+   "fn": "codeMarks (plotshape -> LWC series markers)",
+   "input": {
+    "shapes": [
+     {
+      "x": {
+       "t": 1700003600
+      },
+      "shape": "triangleup",
+      "location": "below",
+      "color": "lime",
+      "text": "B",
+      "size": "normal"
+     },
+     {
+      "x": {
+       "t": 1700000000
+      },
+      "shape": "xcross",
+      "location": "absolute",
+      "price": 9.5,
+      "color": "red",
+      "size": "huge"
+     },
+     {
+      "x": {
+       "f": 2
+      },
+      "shape": "circle",
+      "location": "above"
+     },
+     {
+      "x": {
+       "t": 1700007200
+      },
+      "shape": "labeldown",
+      "location": "location.inbar",
+      "color": "#fff",
+      "size": "weird"
+     }
+    ],
+    "barsTimes": [
+     1700000000,
+     1700003600,
+     1700007200,
+     1700010800,
+     1700014400,
+     1700018000,
+     1700021600,
+     1700025200,
+     1700028800,
+     1700032400
+    ]
+   },
+   "expected": {
+    "markers": [
+     {
+      "time": 1700000000,
+      "shape": "circle",
+      "color": "red",
+      "size": 2.6,
+      "position": "atPriceMiddle",
+      "price": 9.5
+     },
+     {
+      "time": 1700003600,
+      "shape": "arrowUp",
+      "color": "lime",
+      "size": 1.4,
+      "position": "belowBar",
+      "text": "B"
+     },
+     {
+      "time": 1700007200,
+      "shape": "arrowDown",
+      "color": "#fff",
+      "size": 1,
+      "position": "inBar"
+     }
+    ]
+   },
+   "evidence": "chart_multi.js L7480-L7494"
+  },
+  {
+   "area": "strategy-code",
+   "id": "CODE-V12",
+   "fn": "codeLineExt / codeDash",
+   "input": {
+    "line": {
+     "x1": 100,
+     "y1": 50,
+     "x2": 50,
+     "y2": 100,
+     "l": {
+      "extend": "both"
+     }
+    },
+    "W": 400
+   },
+   "expected": {
+    "ext": {
+     "x1": 0,
+     "y1": 150,
+     "x2": 400,
+     "y2": -250
+    },
+    "extRight": {
+     "x1": 0,
+     "y1": 0,
+     "x2": 100,
+     "y2": 50
+    },
+    "dashDashed2": [
+     12,
+     8
+    ],
+    "dashDotted1": [
+     1,
+     3
+    ],
+    "solid": []
+   },
+   "evidence": "chart_multi.js L7424-L7434"
+  },
+  {
+   "area": "strategy-code",
+   "id": "STRAT-V8",
+   "fn": "tfVisMatch (strategy/custom-code \"Hiển thị\" tab)",
+   "input": {
+    "tfVis": {
+     "MINUTES": {
+      "on": false,
+      "min": 1,
+      "max": 59
+     },
+     "HOURS": {
+      "on": true,
+      "min": 1,
+      "max": 4
+     }
+    },
+    "tfs": [
+     "5m",
+     "1h",
+     "4h",
+     "12h",
+     "1d"
+    ]
+   },
+   "expected": {
+    "visible": [
+     false,
+     true,
+     true,
+     false,
+     true
+    ],
+    "nullCfg": true
+   },
+   "evidence": "chart_multi.js L46-L56"
+  },
+  {
+   "area": "strategy-code",
+   "id": "CODE-V13",
+   "fn": "codeRecentAdd (CODE_RECENT_MAX=12, key chart2_customcode_recent_v1)",
+   "input": {
+    "adds": "h0..h13 then h5 again"
+   },
+   "expected": {
+    "list": [
+     "h2",
+     "h3",
+     "h4",
+     "h6",
+     "h7",
+     "h8",
+     "h9",
+     "h10",
+     "h11",
+     "h12",
+     "h13",
+     "h5"
+    ]
+   },
+   "evidence": "chart_multi.js L4088-L4090"
+  },
+  {
+   "area": "strategy-code",
+   "id": "CODE-V14",
+   "fn": "pine.* with NUMBER args: per-call-site hidden series (call-site index reset at each _push)",
+   "input": {
+    "values": [
+     5,
+     6,
+     7,
+     8
+    ],
+    "calls": [
+     "pine.sma(v*2, 2)",
+     "pine.sma(v, 3)"
+    ]
+   },
+   "expected": {
+    "perBar": [
+     [
+      "NaN",
+      "NaN"
+     ],
+     [
+      11,
+      "NaN"
+     ],
+     [
+      13,
+      6
+     ],
+     [
+      15,
+      7
+     ]
+    ]
+   },
+   "evidence": "chart_multi.js L4126-L4130, L4142-L4144"
+  },
+  {
+   "area": "strategy-code",
+   "id": "CODE-V15",
+   "fn": "pine._push history arrays (tr uses prev close; first bar tr = high-low)",
+   "input": {
+    "bars": [
+     {
+      "time": 1700000000,
+      "open": 9.5,
+      "high": 11,
+      "low": 9,
+      "close": 10,
+      "volume": 100
+     },
+     {
+      "time": 1700003600,
+      "open": 10.5,
+      "high": 12,
+      "low": 10,
+      "close": 11,
+      "volume": 101
+     },
+     {
+      "time": 1700007200,
+      "open": 11.5,
+      "high": 13,
+      "low": 11,
+      "close": 12,
+      "volume": 102
+     }
+    ]
+   },
+   "expected": {
+    "tr": [
+     2,
+     2,
+     2
+    ],
+    "hl2": [
+     10,
+     11,
+     12
+    ],
+    "hlc3": [
+     10,
+     11,
+     12
+    ],
+    "ohlc4": [
+     9.875,
+     10.875,
+     11.875
+    ],
+    "bar_index": 2
+   },
+   "evidence": "chart_multi.js L4142-L4150"
+  },
+  {
+   "area": "overlays-structure-mtf",
+   "id": "MTF-V1",
+   "fn": "mtfConfluence(rh,rf,rd)",
+   "input": {
+    "triples": [
+     [
+      1,
+      1,
+      1
+     ],
+     [
+      -1,
+      -1,
+      -1
+     ],
+     [
+      1,
+      1,
+      2
+     ],
+     [
+      1,
+      0,
+      1
+     ],
+     [
+      -1,
+      2,
+      -1
+     ],
+     [
+      2,
+      2,
+      2
+     ],
+     [
+      1,
+      -1,
+      2
+     ],
+     [
+      1,
+      -1,
+      -1
+     ],
+     [
+      1,
+      2,
+      2
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      2,
+      0,
+      1
+     ],
+     [
+      0,
+      2,
+      2
+     ]
+    ],
+    "note": "codes 1=uptrend,-1=downtrend,2=sideways,0=neutral for 1H/4H/1D"
+   },
+   "expected": [
+    {
+     "in": [
+      1,
+      1,
+      1
+     ],
+     "k": "uptrend",
+     "l": "Đồng thuận tăng",
+     "d": "1H, 4H, 1D đều tăng."
+    },
+    {
+     "in": [
+      -1,
+      -1,
+      -1
+     ],
+     "k": "downtrend",
+     "l": "Đồng thuận giảm",
+     "d": "1H, 4H, 1D đều giảm."
+    },
+    {
+     "in": [
+      1,
+      1,
+      2
+     ],
+     "k": "uptrend",
+     "l": "Đa phần tăng",
+     "d": "Đa số khung tăng, không khung nào giảm."
+    },
+    {
+     "in": [
+      1,
+      0,
+      1
+     ],
+     "k": "uptrend",
+     "l": "Đa phần tăng",
+     "d": "Đa số khung tăng, không khung nào giảm."
+    },
+    {
+     "in": [
+      -1,
+      2,
+      -1
+     ],
+     "k": "downtrend",
+     "l": "Đa phần giảm",
+     "d": "Đa số khung giảm, không khung nào tăng."
+    },
+    {
+     "in": [
+      2,
+      2,
+      2
+     ],
+     "k": "sideways",
+     "l": "Đều đi ngang",
+     "d": "1H, 4H, 1D đều đi ngang."
+    },
+    {
+     "in": [
+      1,
+      -1,
+      2
+     ],
+     "k": "sideways",
+     "l": "Phân kỳ",
+     "d": "Có khung tăng và khung giảm cùng lúc — chưa đồng pha."
+    },
+    {
+     "in": [
+      1,
+      -1,
+      -1
+     ],
+     "k": "sideways",
+     "l": "Phân kỳ",
+     "d": "Có khung tăng và khung giảm cùng lúc — chưa đồng pha."
+    },
+    {
+     "in": [
+      1,
+      2,
+      2
+     ],
+     "k": "sideways",
+     "l": "Đang chuyển",
+     "d": "Các khung đang chuyển trạng thái."
+    },
+    {
+     "in": [
+      0,
+      0,
+      0
+     ],
+     "k": "sideways",
+     "l": "Đang chuyển",
+     "d": "Các khung đang chuyển trạng thái."
+    },
+    {
+     "in": [
+      2,
+      0,
+      1
+     ],
+     "k": "sideways",
+     "l": "Đang chuyển",
+     "d": "Các khung đang chuyển trạng thái."
+    },
+    {
+     "in": [
+      0,
+      2,
+      2
+     ],
+     "k": "sideways",
+     "l": "Đang chuyển",
+     "d": "Các khung đang chuyển trạng thái."
+    }
+   ],
+   "evidence": "docs/research/rea/turtle-apps-auth/src/chart_multi.js L4392-L4401"
+  },
+  {
+   "area": "overlays-structure-mtf",
+   "id": "MTF-V2",
+   "fn": "mtfZone(rh,rf,rd) -> gauge zone; needle rotate(36*(zone-2) 100 100)",
+   "input": {
+    "triples": [
+     [
+      1,
+      1,
+      1
+     ],
+     [
+      -1,
+      -1,
+      -1
+     ],
+     [
+      1,
+      1,
+      2
+     ],
+     [
+      1,
+      0,
+      1
+     ],
+     [
+      -1,
+      2,
+      -1
+     ],
+     [
+      2,
+      2,
+      2
+     ],
+     [
+      1,
+      -1,
+      2
+     ],
+     [
+      1,
+      -1,
+      -1
+     ],
+     [
+      1,
+      2,
+      2
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      2,
+      0,
+      1
+     ],
+     [
+      0,
+      2,
+      2
+     ]
+    ]
+   },
+   "expected": [
+    {
+     "in": [
+      1,
+      1,
+      1
+     ],
+     "zone": 4,
+     "rotateDeg": 72
+    },
+    {
+     "in": [
+      -1,
+      -1,
+      -1
+     ],
+     "zone": 0,
+     "rotateDeg": -72
+    },
+    {
+     "in": [
+      1,
+      1,
+      2
+     ],
+     "zone": 3,
+     "rotateDeg": 36
+    },
+    {
+     "in": [
+      1,
+      0,
+      1
+     ],
+     "zone": 3,
+     "rotateDeg": 36
+    },
+    {
+     "in": [
+      -1,
+      2,
+      -1
+     ],
+     "zone": 1,
+     "rotateDeg": -36
+    },
+    {
+     "in": [
+      2,
+      2,
+      2
+     ],
+     "zone": 2,
+     "rotateDeg": 0
+    },
+    {
+     "in": [
+      1,
+      -1,
+      2
+     ],
+     "zone": 2,
+     "rotateDeg": 0
+    },
+    {
+     "in": [
+      1,
+      -1,
+      -1
+     ],
+     "zone": 2,
+     "rotateDeg": 0
+    },
+    {
+     "in": [
+      1,
+      2,
+      2
+     ],
+     "zone": 2,
+     "rotateDeg": 0
+    },
+    {
+     "in": [
+      0,
+      0,
+      0
+     ],
+     "zone": 2,
+     "rotateDeg": 0
+    },
+    {
+     "in": [
+      2,
+      0,
+      1
+     ],
+     "zone": 2,
+     "rotateDeg": 0
+    },
+    {
+     "in": [
+      0,
+      2,
+      2
+     ],
+     "zone": 2,
+     "rotateDeg": 0
+    }
+   ],
+   "evidence": "docs/research/rea/turtle-apps-auth/src/chart_multi.js L4402-L4405, L10919"
+  },
+  {
+   "area": "overlays-structure-mtf",
+   "id": "OVL-V1",
+   "fn": "ovBucket(ts, tf)",
+   "input": {
+    "cases": [
+     [
+      1767229199,
+      "1h"
+     ],
+     [
+      1767226600,
+      "15m"
+     ],
+     [
+      1767484805,
+      "1w"
+     ],
+     [
+      1770681600,
+      "1M"
+     ],
+     [
+      1770681600,
+      "3M"
+     ],
+     [
+      1768003200,
+      "2w"
+     ]
+    ]
+   },
+   "expected": [
+    {
+     "ts": 1767229199,
+     "tf": "1h",
+     "bucket": 1767225600,
+     "iso": "2026-01-01T00:00:00.000Z"
+    },
+    {
+     "ts": 1767226600,
+     "tf": "15m",
+     "bucket": 1767226500,
+     "iso": "2026-01-01T00:15:00.000Z"
+    },
+    {
+     "ts": 1767484805,
+     "tf": "1w",
+     "bucket": 1766966400,
+     "iso": "2025-12-29T00:00:00.000Z"
+    },
+    {
+     "ts": 1770681600,
+     "tf": "1M",
+     "bucket": 1769904000,
+     "iso": "2026-02-01T00:00:00.000Z"
+    },
+    {
+     "ts": 1770681600,
+     "tf": "3M",
+     "bucket": 1767225600,
+     "iso": "2026-01-01T00:00:00.000Z"
+    },
+    {
+     "ts": 1768003200,
+     "tf": "2w",
+     "bucket": 1767571200,
+     "iso": "2026-01-05T00:00:00.000Z"
+    }
+   ],
+   "evidence": "docs/research/rea/turtle-apps-auth/src/chart_multi.js L4300-L4306"
+  },
+  {
+   "area": "overlays-structure-mtf",
+   "id": "OVL-V2",
+   "fn": "ovBase/structSlug per kind",
+   "input": {
+    "syms": [
+     "BTCUSDT",
+     "bn:ETHUSDT",
+     "XAUUSD",
+     "xyz:GOLD",
+     "SPX500USD",
+     "NAS100USD",
+     "WTICOUSD",
+     "XAGUSD",
+     "DOGE"
+    ]
+   },
+   "expected": [
+    {
+     "sym": "BTCUSDT",
+     "base": "BTC",
+     "hasStruct": true,
+     "liq": "btc",
+     "cvd": "btc",
+     "book": "btc",
+     "gex": "btc"
+    },
+    {
+     "sym": "bn:ETHUSDT",
+     "base": "ETH",
+     "hasStruct": true,
+     "liq": "eth",
+     "cvd": "eth",
+     "book": "eth",
+     "gex": "eth"
+    },
+    {
+     "sym": "XAUUSD",
+     "base": "XAU",
+     "hasStruct": true,
+     "liq": "gld",
+     "cvd": "gold",
+     "book": "gold",
+     "gex": "gld"
+    },
+    {
+     "sym": "xyz:GOLD",
+     "base": "XAU",
+     "hasStruct": true,
+     "liq": "gld",
+     "cvd": "gold",
+     "book": "gold",
+     "gex": "gld"
+    },
+    {
+     "sym": "SPX500USD",
+     "base": "SP500",
+     "hasStruct": true,
+     "liq": "sp500",
+     "cvd": "sp500",
+     "book": "sp500",
+     "gex": "spy"
+    },
+    {
+     "sym": "NAS100USD",
+     "base": "XYZ100",
+     "hasStruct": true,
+     "liq": "us100",
+     "cvd": "us100",
+     "book": "us100",
+     "gex": "qqq"
+    },
+    {
+     "sym": "WTICOUSD",
+     "base": "CL",
+     "hasStruct": true,
+     "liq": "uso",
+     "cvd": "wti",
+     "book": "wti",
+     "gex": "uso"
+    },
+    {
+     "sym": "XAGUSD",
+     "base": "XAG",
+     "hasStruct": true,
+     "liq": "slv",
+     "cvd": "silver",
+     "book": "silver",
+     "gex": "slv"
+    },
+    {
+     "sym": "DOGE",
+     "base": "DOGE",
+     "hasStruct": false,
+     "liq": "doge",
+     "cvd": "doge",
+     "book": "doge",
+     "gex": "doge"
+    }
+   ],
+   "evidence": "docs/research/rea/turtle-apps-auth/src/chart_multi.js L4296-L4298, L4348-L4350"
+  },
+  {
+   "area": "overlays-structure-mtf",
+   "id": "OVL-V3",
+   "fn": "ChartPane._cvdRender: 5m cumulative CVD samples → OHLC candles per TF bucket, kept only where a real price bar exists",
+   "input": {
+    "tf": "15m",
+    "rows": [
+     {
+      "ts": 1767225600,
+      "cum": 1.2
+     },
+     {
+      "ts": 1767225900,
+      "cum": 0.7
+     },
+     {
+      "ts": 1767226200,
+      "cum": 1.5
+     },
+     {
+      "ts": 1767226500,
+      "cum": 1.8
+     },
+     {
+      "ts": 1767226800,
+      "cum": 0.7
+     },
+     {
+      "ts": 1767227100,
+      "cum": 0.3
+     },
+     {
+      "ts": 1767227400,
+      "cum": 2.3
+     },
+     {
+      "ts": 1767227700,
+      "cum": 2.4
+     },
+     {
+      "ts": 1767228000,
+      "cum": 2.1
+     },
+     {
+      "ts": 1767228300,
+      "cum": 2.7
+     },
+     {
+      "ts": 1767228600,
+      "cum": 2.5
+     },
+     {
+      "ts": 1767228900,
+      "cum": 3.4
+     }
+    ],
+    "priceBarTimes": [
+     1767225600,
+     1767226500,
+     1767227400
+    ]
+   },
+   "expected": [
+    {
+     "time": 1767225600,
+     "open": 1.2,
+     "high": 1.5,
+     "low": 0.7,
+     "close": 1.5
+    },
+    {
+     "time": 1767226500,
+     "open": 1.8,
+     "high": 1.8,
+     "low": 0.3,
+     "close": 0.3
+    },
+    {
+     "time": 1767227400,
+     "open": 2.3,
+     "high": 2.4,
+     "low": 2.1,
+     "close": 2.1
+    }
+   ],
+   "evidence": "docs/research/rea/turtle-apps-auth/src/chart_multi.js L7701-L7708"
+  },
+  {
+   "area": "overlays-structure-mtf",
+   "id": "OVL-V4",
+   "fn": "computeDeltaFlow: bar delta = last cumulative c inside bar − last c before bar ($M, 4dp)",
+   "input": {
+    "tf": "15m",
+    "rows": [
+     {
+      "t": 1767225600,
+      "c": 1.2
+     },
+     {
+      "t": 1767225900,
+      "c": 0.7
+     },
+     {
+      "t": 1767226200,
+      "c": 1.5
+     },
+     {
+      "t": 1767226500,
+      "c": 1.8
+     },
+     {
+      "t": 1767226800,
+      "c": 0.7
+     },
+     {
+      "t": 1767227100,
+      "c": 0.3
+     },
+     {
+      "t": 1767227400,
+      "c": 2.3
+     },
+     {
+      "t": 1767227700,
+      "c": 2.4
+     },
+     {
+      "t": 1767228000,
+      "c": 2.1
+     },
+     {
+      "t": 1767228300,
+      "c": 2.7
+     },
+     {
+      "t": 1767228600,
+      "c": 2.5
+     },
+     {
+      "t": 1767228900,
+      "c": 3.4
+     }
+    ],
+    "barTimes": [
+     1767225600,
+     1767226500,
+     1767227400,
+     1767228300
+    ]
+   },
+   "expected": {
+    "delta": [
+     null,
+     -1.2,
+     1.8,
+     1.3
+    ],
+    "avail": true
+   },
+   "evidence": "docs/research/rea/turtle-apps-auth/src/chart_multi.js L2086-L2120"
+  },
+  {
+   "area": "overlays-structure-mtf",
+   "id": "OVL-V5",
+   "fn": "liqColor(v,maxV) — effective (second) definition wins via hoisting; first-definition ramp is dead",
+   "input": {
+    "maxV": 100,
+    "values": [
+     0.5,
+     1,
+     10,
+     16,
+     49,
+     50,
+     100
+    ]
+   },
+   "expected": [
+    {
+     "v": 0.5,
+     "color": null
+    },
+    {
+     "v": 1,
+     "color": "rgba(56,140,255,0.198)"
+    },
+    {
+     "v": 10,
+     "color": "rgba(56,140,255,0.32341210428976597)"
+    },
+    {
+     "v": 16,
+     "color": "rgba(245,180,40,0.372)"
+    },
+    {
+     "v": 49,
+     "color": "rgba(239,83,80,0.546)"
+    },
+    {
+     "v": 50,
+     "color": "rgba(239,83,80,0.5501219330881976)"
+    },
+    {
+     "v": 100,
+     "color": "rgba(239,83,80,0.72)"
+    }
+   ],
+   "evidence": "docs/research/rea/turtle-apps-auth/src/chart_multi.js L4419-L4429"
+  },
+  {
+   "area": "overlays-structure-mtf",
+   "id": "OVL-V6",
+   "fn": "depthMerge(base, binance) then depthLatestPerBucket(rows, \"5m\")",
+   "input": {
+    "base": [
+     {
+      "ts": 1767225600,
+      "mid": 100,
+      "b": {
+       "99": 2
+      },
+      "a": {
+       "101": 1
+      }
+     },
+     {
+      "ts": 1767225720,
+      "mid": 100.5,
+      "b": {
+       "99.5": 3
+      },
+      "a": {}
+     }
+    ],
+    "binance": [
+     {
+      "ts": 1767225600,
+      "b": {
+       "98": 4,
+       "99": 1.5
+      },
+      "a": {
+       "101": 0.5
+      }
+     },
+     {
+      "ts": 1767226200,
+      "mid": 101,
+      "b": {
+       "100": 1
+      },
+      "a": {
+       "102": 2
+      }
+     }
+    ],
+    "tf": "5m"
+   },
+   "expected": {
+    "merged": [
+     {
+      "ts": 1767225600,
+      "mid": 100,
+      "b": {
+       "98": 4,
+       "99": 3.5
+      },
+      "a": {
+       "101": 1.5
+      }
+     },
+     {
+      "ts": 1767225720,
+      "mid": 100.5,
+      "b": {
+       "99.5": 3
+      },
+      "a": {}
+     },
+     {
+      "ts": 1767226200,
+      "mid": 101,
+      "b": {
+       "100": 1
+      },
+      "a": {
+       "102": 2
+      }
+     }
+    ],
+    "latestPerBucket": [
+     {
+      "ts": 1767225600,
+      "mid": 100.5,
+      "b": {
+       "99.5": 3
+      },
+      "a": {},
+      "_ts": 1767225720
+     },
+     {
+      "ts": 1767226200,
+      "mid": 101,
+      "b": {
+       "100": 1
+      },
+      "a": {
+       "102": 2
+      },
+      "_ts": 1767226200
+     }
+    ]
+   },
+   "evidence": "docs/research/rea/turtle-apps-auth/src/chart_multi.js L4407-L4415, L4482-L4486"
+  },
+  {
+   "area": "overlays-structure-mtf",
+   "id": "OVL-V7",
+   "fn": "OFI = (bidUSD−askUSD)/(bid+ask) within ±2.5% of mid, last snapshot per bucket; plotted as sign·sqrt(min(1,|ofi|))",
+   "input": {
+    "depthRows": [
+     {
+      "ts": 1767225600,
+      "mid": 100,
+      "b": {
+       "98": 4,
+       "99": 3.5
+      },
+      "a": {
+       "101": 1.5
+      }
+     },
+     {
+      "ts": 1767225720,
+      "mid": 100.5,
+      "b": {
+       "99.5": 3
+      },
+      "a": {}
+     },
+     {
+      "ts": 1767226200,
+      "mid": 101,
+      "b": {
+       "100": 1
+      },
+      "a": {
+       "102": 2
+      }
+     }
+    ],
+    "tf": "5m"
+   },
+   "expected": [
+    {
+     "ts": 1767225600,
+     "ofi": 1,
+     "plotted": 1
+    },
+    {
+     "ts": 1767226200,
+     "ofi": -0.342105,
+     "plotted": -0.584898
+    }
+   ],
+   "evidence": "docs/research/rea/turtle-apps-auth/src/chart_multi.js L7906-L7919, L7934"
+  },
+  {
+   "area": "overlays-structure-mtf",
+   "id": "OVL-V8",
+   "fn": "AVI (buy−sell)/(buy+sell) per bucket [dormant] and OI-delta $M per bucket [dormant]",
+   "input": {
+    "aviRows": [
+     {
+      "ts": 1767225600,
+      "hl_buy": 3,
+      "bn_buy": 1,
+      "hl_sell": 1,
+      "bn_sell": 1
+     },
+     {
+      "ts": 1767225900,
+      "hl_buy": 0,
+      "bn_buy": 0,
+      "hl_sell": 1,
+      "bn_sell": 0
+     },
+     {
+      "ts": 1767226500,
+      "hl_buy": 1,
+      "bn_buy": 1,
+      "hl_sell": 1,
+      "bn_sell": 1
+     }
+    ],
+    "oiRows": [
+     {
+      "ts": 1767225600,
+      "oi_usd": 1000000000
+     },
+     {
+      "ts": 1767225900,
+      "oi_usd": 1002000000
+     },
+     {
+      "ts": 1767226200,
+      "oi_usd": 1001000000
+     },
+     {
+      "ts": 1767226500,
+      "oi_usd": 1004000000
+     }
+    ],
+    "tf": "15m"
+   },
+   "expected": {
+    "avi": [
+     {
+      "ts": 1767225600,
+      "avi": 0.14285714285714285
+     },
+     {
+      "ts": 1767226500,
+      "avi": 0
+     }
+    ],
+    "oiDelta": [
+     {
+      "time": 1767225600,
+      "value": 1,
+      "color": "rgba(38,166,154,0.9)"
+     },
+     {
+      "time": 1767226500,
+      "value": 3,
+      "color": "rgba(38,166,154,0.9)"
+     }
+    ]
+   },
+   "evidence": "docs/research/rea/turtle-apps-auth/src/chart_multi.js L7940-L7945, L7896-L7902"
+  },
+  {
+   "area": "overlays-structure-mtf",
+   "id": "REG-V1",
+   "fn": "computeDivergence(osc, bars, look=2, \"both\")",
+   "input": {
+    "osc": [
+     50,
+     55,
+     62,
+     70,
+     63,
+     50,
+     30,
+     45,
+     52,
+     60,
+     55,
+     42,
+     35,
+     40,
+     48
+    ],
+    "highs": [
+     101,
+     102,
+     103,
+     105,
+     104,
+     100,
+     97,
+     99,
+     103,
+     108,
+     106,
+     100,
+     96,
+     98,
+     99
+    ],
+    "lows": [
+     99,
+     100,
+     101,
+     102,
+     100,
+     97,
+     95,
+     96,
+     100,
+     104,
+     101,
+     96,
+     93,
+     95,
+     96
+    ],
+    "look": 2,
+    "mode": "both"
+   },
+   "expected": {
+    "pivots": {
+     "hi": [
+      {
+       "idx": 3,
+       "val": 70
+      },
+      {
+       "idx": 9,
+       "val": 60
+      }
+     ],
+     "lo": [
+      {
+       "idx": 6,
+       "val": 30
+      },
+      {
+       "idx": 12,
+       "val": 35
+      }
+     ]
+    },
+    "count": 2,
+    "lines": [
+     {
+      "color": "#26a69a",
+      "lineWidth": 2,
+      "dash": null,
+      "nSeg": 1
+     },
+     {
+      "color": "#ef5350",
+      "lineWidth": 2,
+      "dash": null,
+      "nSeg": 1
+     }
+    ],
+    "marks": [
+     {
+      "idx": 9,
+      "text": "Bear",
+      "position": "aboveBar",
+      "color": "#ef5350"
+     },
+     {
+      "idx": 12,
+      "text": "Bull",
+      "position": "belowBar",
+      "color": "#26a69a"
+     }
+    ]
+   },
+   "evidence": "docs/research/rea/turtle-apps-auth/src/chart_multi.js L3413-L3461"
+  },
+  {
+   "area": "overlays-structure-mtf",
+   "id": "REG-V2",
+   "fn": "computeDivergence hidden case (price LH + osc HH = H.Bear; price HL + osc LL = H.Bull); mode \"regular\" suppresses hidden",
+   "input": {
+    "osc": [
+     50,
+     55,
+     62,
+     60,
+     52,
+     45,
+     30,
+     40,
+     50,
+     66,
+     55,
+     42,
+     25,
+     40,
+     48
+    ],
+    "highs": [
+     101,
+     102,
+     106,
+     104,
+     103,
+     100,
+     97,
+     99,
+     103,
+     104,
+     103,
+     100,
+     96,
+     98,
+     99
+    ],
+    "lows": [
+     99,
+     100,
+     101,
+     102,
+     100,
+     97,
+     93,
+     96,
+     100,
+     101,
+     100,
+     96,
+     95,
+     96,
+     97
+    ],
+    "look": 2
+   },
+   "expected": {
+    "both": {
+     "count": 2,
+     "marks": [
+      {
+       "idx": 9,
+       "text": "H.Bear"
+      },
+      {
+       "idx": 12,
+       "text": "H.Bull"
+      }
+     ]
+    },
+    "regularOnly": {
+     "count": 0
+    }
+   },
+   "evidence": "docs/research/rea/turtle-apps-auth/src/chart_multi.js L3426-L3461"
+  },
+  {
+   "area": "overlays-structure-mtf",
+   "id": "REG-V3",
+   "fn": "vpBin(bars,0,5,rows=8): range split proportionally by overlap, up=close>=open; POC=max row; VA expands from POC toward larger neighbour (ties go up) until ≥70%",
+   "input": {
+    "bars": [
+     {
+      "o": 10,
+      "h": 12,
+      "l": 10,
+      "c": 11,
+      "v": 100
+     },
+     {
+      "o": 11,
+      "h": 13,
+      "l": 11,
+      "c": 12.5,
+      "v": 200
+     },
+     {
+      "o": 12.5,
+      "h": 13,
+      "l": 12,
+      "c": 12.2,
+      "v": 150
+     },
+     {
+      "o": 12.2,
+      "h": 12.5,
+      "l": 11,
+      "c": 11.2,
+      "v": 300
+     },
+     {
+      "o": 11.2,
+      "h": 11.5,
+      "l": 10.5,
+      "c": 11.4,
+      "v": 50
+     },
+     {
+      "o": 11.4,
+      "h": 14,
+      "l": 11.4,
+      "c": 13.8,
+      "v": 400
+     }
+    ],
+    "rows": 8
+   },
+   "expected": {
+    "min": 10,
+    "max": 14,
+    "rowH": 0.5,
+    "sums": [
+     25,
+     50,
+     215.384615,
+     251.923077,
+     301.923077,
+     201.923077,
+     76.923077,
+     76.923077
+    ],
+    "up": [
+     25,
+     50,
+     115.384615,
+     151.923077,
+     126.923077,
+     126.923077,
+     76.923077,
+     76.923077
+    ],
+    "poc": 4,
+    "vaLo": 2,
+    "vaHi": 5,
+    "pocPrice": 12.25,
+    "vah": 13,
+    "val": 11
+   },
+   "evidence": "docs/research/rea/turtle-apps-auth/src/chart_multi.js L3469-L3502, L3651-L3653"
+  },
+  {
+   "area": "overlays-structure-mtf",
+   "id": "REG-V4",
+   "fn": "vpBin flat-range guard: max = min + |min|·1e-4; zero-span bar spreads evenly across its rows",
+   "input": {
+    "bars": "2 bars o=h=l=c=5 v=10",
+    "rows": 4
+   },
+   "expected": {
+    "min": 5,
+    "max": 5.0005,
+    "sums": [
+     20,
+     0,
+     0,
+     0
+    ],
+    "poc": 0,
+    "vaLo": 0,
+    "vaHi": 0
+   },
+   "evidence": "docs/research/rea/turtle-apps-auth/src/chart_multi.js L3473, L3481"
+  },
+  {
+   "area": "overlays-structure-mtf",
+   "id": "SMC-V1",
+   "fn": "SMC compute (swingLen=2, maxZones=5): swings, BOS/CHoCH, OB, FVG/IFVG, EQH/EQL, P/D; times shown as bar index",
+   "input": {
+    "bars": [
+     {
+      "o": 100,
+      "h": 101,
+      "l": 99,
+      "c": 100.5
+     },
+     {
+      "o": 100.5,
+      "h": 102,
+      "l": 100,
+      "c": 101.5
+     },
+     {
+      "o": 101.5,
+      "h": 104,
+      "l": 101,
+      "c": 103.5
+     },
+     {
+      "o": 103.5,
+      "h": 105,
+      "l": 103,
+      "c": 104
+     },
+     {
+      "o": 104,
+      "h": 104.5,
+      "l": 102,
+      "c": 102.5
+     },
+     {
+      "o": 102.5,
+      "h": 103,
+      "l": 100.5,
+      "c": 101
+     },
+     {
+      "o": 101,
+      "h": 101.5,
+      "l": 99,
+      "c": 99.5
+     },
+     {
+      "o": 99.5,
+      "h": 101,
+      "l": 99.2,
+      "c": 100.8
+     },
+     {
+      "o": 100.8,
+      "h": 102.5,
+      "l": 100.5,
+      "c": 102
+     },
+     {
+      "o": 102,
+      "h": 106,
+      "l": 103,
+      "c": 105.8
+     },
+     {
+      "o": 105.8,
+      "h": 107,
+      "l": 105.5,
+      "c": 106.5
+     },
+     {
+      "o": 106.5,
+      "h": 107.5,
+      "l": 105,
+      "c": 105.5
+     },
+     {
+      "o": 105.5,
+      "h": 106,
+      "l": 103.5,
+      "c": 104
+     },
+     {
+      "o": 104,
+      "h": 104.5,
+      "l": 102,
+      "c": 102.4
+     },
+     {
+      "o": 102.4,
+      "h": 103,
+      "l": 101,
+      "c": 101.5
+     },
+     {
+      "o": 101.5,
+      "h": 102,
+      "l": 98,
+      "c": 98.5
+     },
+     {
+      "o": 98.5,
+      "h": 99,
+      "l": 96,
+      "c": 96.5
+     },
+     {
+      "o": 96.5,
+      "h": 98,
+      "l": 96.2,
+      "c": 97.8
+     },
+     {
+      "o": 97.8,
+      "h": 99.5,
+      "l": 97.5,
+      "c": 99.2
+     },
+     {
+      "o": 99.2,
+      "h": 100,
+      "l": 98.5,
+      "c": 99.8
+     },
+     {
+      "o": 99.8,
+      "h": 100.2,
+      "l": 98.8,
+      "c": 99
+     },
+     {
+      "o": 99,
+      "h": 99.5,
+      "l": 97,
+      "c": 97.4
+     },
+     {
+      "o": 97.4,
+      "h": 98,
+      "l": 96.1,
+      "c": 96.6
+     },
+     {
+      "o": 96.6,
+      "h": 97.5,
+      "l": 96.3,
+      "c": 97.2
+     }
+    ],
+    "params": {
+     "swingLen": 2,
+     "maxZones": 5
+    }
+   },
+   "expected": {
+    "swings": [
+     {
+      "i": 11,
+      "price": 107.5,
+      "label": "HH"
+     },
+     {
+      "i": 16,
+      "price": 96,
+      "label": "LL"
+     },
+     {
+      "i": 20,
+      "price": 100.2,
+      "label": "LH"
+     }
+    ],
+    "struct": [
+     {
+      "fromI": 3,
+      "breakI": 9,
+      "price": 105,
+      "bull": true,
+      "choch": false
+     },
+     {
+      "fromI": 6,
+      "breakI": 15,
+      "price": 99,
+      "bull": false,
+      "choch": true
+     }
+    ],
+    "ob": [
+     {
+      "i": 10,
+      "endI": 23,
+      "top": 107,
+      "bottom": 105.5,
+      "bull": false,
+      "active": true
+     }
+    ],
+    "fvg": [
+     {
+      "i": 15,
+      "endI": 23,
+      "top": 101,
+      "bottom": 100.2,
+      "bull": false,
+      "active": true
+     },
+     {
+      "i": 21,
+      "endI": 23,
+      "top": 98.8,
+      "bottom": 98,
+      "bull": false,
+      "active": true
+     }
+    ],
+    "ifvg": [
+     {
+      "i": 15,
+      "endI": 23,
+      "top": 103,
+      "bottom": 101,
+      "bull": false,
+      "active": true
+     },
+     {
+      "i": 21,
+      "endI": 23,
+      "top": 98.5,
+      "bottom": 98,
+      "bull": false,
+      "active": true
+     }
+    ],
+    "liq": [],
+    "pdz": [
+     {
+      "i": 16,
+      "top": 100.2,
+      "bottom": 98.1,
+      "prem": true
+     },
+     {
+      "i": 16,
+      "top": 98.1,
+      "bottom": 96,
+      "prem": false
+     }
+    ]
+   },
+   "evidence": "docs/research/rea/turtle-apps-auth/src/chart_multi.js L2315-L2414"
+  },
+  {
+   "area": "overlays-structure-mtf",
+   "id": "SMC-V2",
+   "fn": "SMC FVG/IFVG lifecycle with maxZones=99 (all ACTIVE zones kept; inactive ones are never drawn)",
+   "input": {
+    "fixture": "same as SMC-V1",
+    "params": {
+     "swingLen": 2,
+     "maxZones": 99
+    }
+   },
+   "expected": {
+    "fvg": [
+     {
+      "i": 12,
+      "endI": 23,
+      "top": 105,
+      "bottom": 104.5,
+      "bull": false
+     },
+     {
+      "i": 13,
+      "endI": 23,
+      "top": 103.5,
+      "bottom": 103,
+      "bull": false
+     },
+     {
+      "i": 15,
+      "endI": 23,
+      "top": 101,
+      "bottom": 100.2,
+      "bull": false
+     },
+     {
+      "i": 21,
+      "endI": 23,
+      "top": 98.8,
+      "bottom": 98,
+      "bull": false
+     }
+    ],
+    "ifvg": [
+     {
+      "i": 13,
+      "endI": 23,
+      "top": 105.5,
+      "bottom": 103,
+      "bull": false
+     },
+     {
+      "i": 15,
+      "endI": 23,
+      "top": 103,
+      "bottom": 101,
+      "bull": false
+     },
+     {
+      "i": 21,
+      "endI": 23,
+      "top": 98.5,
+      "bottom": 98,
+      "bull": false
+     }
+    ],
+    "ob": [
+     {
+      "i": 10,
+      "top": 107,
+      "bottom": 105.5,
+      "bull": false
+     }
+    ],
+    "pdz": [
+     {
+      "top": 100.2,
+      "bottom": 98.1,
+      "prem": true
+     },
+     {
+      "top": 98.1,
+      "bottom": 96,
+      "prem": false
+     }
+    ]
+   },
+   "evidence": "docs/research/rea/turtle-apps-auth/src/chart_multi.js L2355-L2412"
+  },
+  {
+   "area": "overlays-structure-mtf",
+   "id": "SMC-V3",
+   "fn": "SMC on synthetic 400-bar series (LCG seed 12345; up 150 / flat 100 / down 150) with defaults swingLen=5,maxZones=5 — summary counts",
+   "input": {
+    "fixture": "synth(400,12345)",
+    "params": {
+     "swingLen": 5,
+     "maxZones": 5
+    },
+    "fixtureGenerator": "synth(400,12345): hourly bars from t0=1767225600; LCG s=(1664525*s+1013904223)>>>0, rnd=s/2^32; px0=100; drift +0.25 for i<150, 0 for i<250, -0.25 after; o=px, c=round4(px+drift+(rnd()-0.5)*1.2), h=round4(max(o,c)+rnd()*0.6), l=round4(min(o,c)-rnd()*0.6), volume=round(1000+rnd()*1000+(i%37===0?3000:0)); rnd() called in that order per bar"
+   },
+   "expected": {
+    "swings": 18,
+    "bos": 6,
+    "choch": 1,
+    "liq": 3,
+    "zonesShown": {
+     "fvg": 3,
+     "ifvg": 1,
+     "ob": 1
+    },
+    "pdz": 0
+   },
+   "evidence": "docs/research/rea/turtle-apps-auth/src/chart_multi.js L2315-L2414"
+  },
+  {
+   "area": "overlays-structure-mtf",
+   "id": "REG-V5",
+   "fn": "computeTrendRegime(synth400, defaults smaLen100/atr14/×1.5) — HTF 1h→1D, uses last CLOSED HTF bucket",
+   "input": {
+    "fixture": "synth(400,12345)",
+    "params": {
+     "smaLen": 100,
+     "atrLen": 14,
+     "atrMult": 1.5
+    },
+    "fixtureGenerator": "synth(400,12345): hourly bars from t0=1767225600; LCG s=(1664525*s+1013904223)>>>0, rnd=s/2^32; px0=100; drift +0.25 for i<150, 0 for i<250, -0.25 after; o=px, c=round4(px+drift+(rnd()-0.5)*1.2), h=round4(max(o,c)+rnd()*0.6), l=round4(min(o,c)-rnd()*0.6), volume=round(1000+rnd()*1000+(i%37===0?3000:0)); rnd() called in that order per bar"
+   },
+   "expected": {
+    "counts": {
+     "neutral": 216,
+     "downtrend": 184
+    },
+    "firstNonNull": 0,
+    "last": "downtrend",
+    "at150": "neutral",
+    "at200": "neutral",
+    "at399": "downtrend"
+   },
+   "evidence": "docs/research/rea/turtle-apps-auth/src/chart_multi.js L3044-L3081"
+  },
+  {
+   "area": "overlays-structure-mtf",
+   "id": "REG-V6",
+   "fn": "computeVolRegime(synth400, win20, p33/p66/p90)",
+   "input": {
+    "fixture": "synth(400,12345)",
+    "fixtureGenerator": "synth(400,12345): hourly bars from t0=1767225600; LCG s=(1664525*s+1013904223)>>>0, rnd=s/2^32; px0=100; drift +0.25 for i<150, 0 for i<250, -0.25 after; o=px, c=round4(px+drift+(rnd()-0.5)*1.2), h=round4(max(o,c)+rnd()*0.6), l=round4(min(o,c)-rnd()*0.6), volume=round(1000+rnd()*1000+(i%37===0?3000:0)); rnd() called in that order per bar"
+   },
+   "expected": {
+    "counts": {
+     "extreme": 38,
+     "high": 92,
+     "normal": 125,
+     "low": 125
+    },
+    "firstNonNull": 20,
+    "last": "high",
+    "at150": "low",
+    "at200": "low",
+    "at399": "high"
+   },
+   "evidence": "docs/research/rea/turtle-apps-auth/src/chart_multi.js L3084-L3106"
+  },
+  {
+   "area": "overlays-structure-mtf",
+   "id": "REG-V7",
+   "fn": "ADX / Bull-Bear / SuperTrend / Choppiness / Squeeze regimes on synth400 (defaults)",
+   "input": {
+    "fixture": "synth(400,12345)",
+    "fixtureGenerator": "synth(400,12345): hourly bars from t0=1767225600; LCG s=(1664525*s+1013904223)>>>0, rnd=s/2^32; px0=100; drift +0.25 for i<150, 0 for i<250, -0.25 after; o=px, c=round4(px+drift+(rnd()-0.5)*1.2), h=round4(max(o,c)+rnd()*0.6), l=round4(min(o,c)-rnd()*0.6), volume=round(1000+rnd()*1000+(i%37===0?3000:0)); rnd() called in that order per bar"
+   },
+   "expected": {
+    "adxregime": {
+     "counts": {
+      "up": 148,
+      "down": 166,
+      "weak": 40,
+      "range": 18
+     },
+     "firstNonNull": 28,
+     "last": "down",
+     "at150": "up",
+     "at200": "weak",
+     "at399": "down"
+    },
+    "bullbear": {
+     "counts": {
+      "bull": 59,
+      "bear": 142
+     },
+     "firstNonNull": 199,
+     "last": "bear",
+     "at150": null,
+     "at200": "bull",
+     "at399": "bear"
+    },
+    "supertrendreg": {
+     "counts": {
+      "down": 213,
+      "up": 178
+     },
+     "firstNonNull": 9,
+     "last": "down",
+     "at150": "up",
+     "at200": "down",
+     "at399": "down"
+    },
+    "chopreg": {
+     "counts": {
+      "transition": 186,
+      "trend": 155,
+      "chop": 45
+     },
+     "firstNonNull": 14,
+     "last": "trend",
+     "at150": "trend",
+     "at200": "transition",
+     "at399": "trend"
+    },
+    "squeeze": {
+     "counts": {
+      "up": 137,
+      "squeeze": 67,
+      "down": 177
+     },
+     "firstNonNull": 19,
+     "last": "down",
+     "at150": "up",
+     "at200": "down",
+     "at399": "down"
+    }
+   },
+   "evidence": "docs/research/rea/turtle-apps-auth/src/chart_multi.js L3146-L3230"
+  },
+  {
+   "area": "overlays-structure-mtf",
+   "id": "REG-V8",
+   "fn": "Structure / Drawdown / Volume / Hurst / HMM regimes on synth400 (defaults)",
+   "input": {
+    "fixture": "synth(400,12345)",
+    "fixtureGenerator": "synth(400,12345): hourly bars from t0=1767225600; LCG s=(1664525*s+1013904223)>>>0, rnd=s/2^32; px0=100; drift +0.25 for i<150, 0 for i<250, -0.25 after; o=px, c=round4(px+drift+(rnd()-0.5)*1.2), h=round4(max(o,c)+rnd()*0.6), l=round4(min(o,c)-rnd()*0.6), volume=round(1000+rnd()*1000+(i%37===0?3000:0)); rnd() called in that order per bar"
+   },
+   "expected": {
+    "structure": {
+     "counts": {
+      "uptrend": 117,
+      "range": 133,
+      "downtrend": 125
+     },
+     "firstNonNull": 25,
+     "last": "downtrend",
+     "at150": "uptrend",
+     "at200": "range",
+     "at399": "downtrend"
+    },
+    "drawdownreg": {
+     "counts": {
+      "high": 224,
+      "pullback": 46,
+      "correction": 64,
+      "bear": 66
+     },
+     "firstNonNull": 0,
+     "last": "bear",
+     "at150": "high",
+     "at200": "high",
+     "at399": "bear"
+    },
+    "volumereg": {
+     "counts": {
+      "normal": 371,
+      "high": 10
+     },
+     "firstNonNull": 19,
+     "last": "normal",
+     "at150": "normal",
+     "at200": "normal",
+     "at399": "normal"
+    },
+    "hurstreg": {
+     "counts": {
+      "trend": 213,
+      "random": 51,
+      "revert": 36
+     },
+     "firstNonNull": 100,
+     "last": "random",
+     "at150": "trend",
+     "at200": "trend",
+     "at399": "random"
+    },
+    "hmmreg": {
+     "counts": {
+      "up": 137,
+      "chop": 97,
+      "down": 165
+     },
+     "firstNonNull": 1,
+     "last": "down",
+     "at150": "up",
+     "at200": "chop",
+     "at399": "down"
+    }
+   },
+   "evidence": "docs/research/rea/turtle-apps-auth/src/chart_multi.js L3232-L3343"
+  },
+  {
+   "area": "overlays-structure-mtf",
+   "id": "REG-V9",
+   "fn": "regimeSegments: merge runs; t2 = next run first bar time; last run clamps to last bar; colour from map (null → skipped when drawing)",
+   "input": {
+    "barTimes": [
+     1767225600,
+     1767225660,
+     1767225720,
+     1767225780,
+     1767225840,
+     1767225900
+    ],
+    "states": [
+     null,
+     "up",
+     "up",
+     "down",
+     "down",
+     "up"
+    ],
+    "colorOf": {
+     "up": "G",
+     "down": "R"
+    }
+   },
+   "expected": [
+    {
+     "t1": 1767225660,
+     "t2": 1767225780,
+     "color": "G"
+    },
+    {
+     "t1": 1767225780,
+     "t2": 1767225900,
+     "color": "R"
+    },
+    {
+     "t1": 1767225900,
+     "t2": 1767225900,
+     "color": "G"
+    }
+   ],
+   "evidence": "docs/research/rea/turtle-apps-auth/src/chart_multi.js L3110-L3121"
+  },
+  {
+   "area": "overlays-structure-mtf",
+   "id": "REG-V10",
+   "fn": "computeDrawdownRegime on daily closes 100,102,103,97,89,80,100.5 (t1=3,t2=10,t3=20)",
+   "input": {
+    "closes": [
+     100,
+     102,
+     103,
+     97,
+     89,
+     80,
+     100.5
+    ]
+   },
+   "expected": [
+    "high",
+    "high",
+    "high",
+    "pullback",
+    "correction",
+    "bear",
+    "high"
+   ],
+   "evidence": "docs/research/rea/turtle-apps-auth/src/chart_multi.js L3249-L3258"
+  },
+  {
+   "area": "overlays-structure-mtf",
+   "id": "REG-V11",
+   "fn": "_regHtfSec step-up table + _htfLabel-equivalent",
+   "input": {
+    "tfSec": [
+     60,
+     300,
+     900,
+     1800,
+     3600,
+     7200,
+     14400,
+     21600,
+     43200,
+     86400,
+     604800
+    ]
+   },
+   "expected": [
+    {
+     "tfSec": 60,
+     "htfSec": 3600
+    },
+    {
+     "tfSec": 300,
+     "htfSec": 3600
+    },
+    {
+     "tfSec": 900,
+     "htfSec": 14400
+    },
+    {
+     "tfSec": 1800,
+     "htfSec": 14400
+    },
+    {
+     "tfSec": 3600,
+     "htfSec": 86400
+    },
+    {
+     "tfSec": 7200,
+     "htfSec": 604800
+    },
+    {
+     "tfSec": 14400,
+     "htfSec": 604800
+    },
+    {
+     "tfSec": 21600,
+     "htfSec": 604800
+    },
+    {
+     "tfSec": 43200,
+     "htfSec": 604800
+    },
+    {
+     "tfSec": 86400,
+     "htfSec": 2629800
+    },
+    {
+     "tfSec": 604800,
+     "htfSec": 2629800
+    }
+   ],
+   "evidence": "docs/research/rea/turtle-apps-auth/src/chart_multi.js L2905-L2912"
+  },
+  {
+   "area": "overlays-structure-mtf",
+   "id": "REG-V12",
+   "fn": "_regHtfKey bucket keys (week = Monday 00:00 UTC; month = calendar month)",
+   "input": {
+    "cases": [
+     [
+      1767664800,
+      604800
+     ],
+     [
+      1768089600,
+      2629800
+     ],
+     [
+      1767232900,
+      3600
+     ]
+    ]
+   },
+   "expected": [
+    {
+     "t": 1767664800,
+     "htfSec": 604800,
+     "key": 1767571200,
+     "iso": "2026-01-05T00:00:00.000Z"
+    },
+    {
+     "t": 1768089600,
+     "htfSec": 2629800,
+     "key": 1767225600,
+     "iso": "2026-01-01T00:00:00.000Z"
+    },
+    {
+     "t": 1767232900,
+     "htfSec": 3600,
+     "key": 1767232800,
+     "iso": "2026-01-01T02:00:00.000Z"
+    }
+   ],
+   "evidence": "docs/research/rea/turtle-apps-auth/src/chart_multi.js L2914-L2918"
+  },
+  {
+   "area": "overlays-structure-mtf",
+   "id": "REG-V13",
+   "fn": "computeHtfCandles(first 60 hourly bars of synth400, auto) → 1h CTF steps up to 1D; per bucket: wick poly + hollow body poly + fill band",
+   "input": {
+    "fixture": "synth(400,12345).slice(0,60)",
+    "fixtureGenerator": "synth(400,12345): hourly bars from t0=1767225600; LCG s=(1664525*s+1013904223)>>>0, rnd=s/2^32; px0=100; drift +0.25 for i<150, 0 for i<250, -0.25 after; o=px, c=round4(px+drift+(rnd()-0.5)*1.2), h=round4(max(o,c)+rnd()*0.6), l=round4(min(o,c)-rnd()*0.6), volume=round(1000+rnd()*1000+(i%37===0?3000:0)); rnd() called in that order per bar"
+   },
+   "expected": {
+    "htfSec": 86400,
+    "polylines": 6,
+    "bands": 3,
+    "firstBody": [
+     {
+      "t": 1767225600,
+      "v": 100
+     },
+     {
+      "t": 1767308400,
+      "v": 100
+     },
+     {
+      "t": 1767308400,
+      "v": 107.6156
+     },
+     {
+      "t": 1767225600,
+      "v": 107.6156
+     },
+     {
+      "t": 1767225600,
+      "v": 100
+     }
+    ],
+    "firstColor": "rgba(38,166,154,1.00)",
+    "bodyWidth": 2,
+    "wickWidth": 1,
+    "fillColor": "rgba(38,166,154,0.12)"
+   },
+   "evidence": "docs/research/rea/turtle-apps-auth/src/chart_multi.js L3016-L3042"
+  },
+  {
+   "area": "overlays-structure-mtf",
+   "id": "REG-V14",
+   "fn": "computeRangeVolatility / computeBreakoutCompression on synth400 (defaults) — first value index and last value",
+   "input": {
+    "fixture": "synth(400,12345)",
+    "fixtureGenerator": "synth(400,12345): hourly bars from t0=1767225600; LCG s=(1664525*s+1013904223)>>>0, rnd=s/2^32; px0=100; drift +0.25 for i<150, 0 for i<250, -0.25 after; o=px, c=round4(px+drift+(rnd()-0.5)*1.2), h=round4(max(o,c)+rnd()*0.6), l=round4(min(o,c)-rnd()*0.6), volume=round(1000+rnd()*1000+(i%37===0?3000:0)); rnd() called in that order per bar"
+   },
+   "expected": {
+    "rangevol": {
+     "firstIdx": 40,
+     "at100": 0.4875,
+     "at399": 0.715,
+     "at398": 0.715
+    },
+    "compression": {
+     "firstIdx": 63,
+     "at100": 0.485481,
+     "at399": 0.27837
+    }
+   },
+   "evidence": "docs/research/rea/turtle-apps-auth/src/chart_multi.js L2935-L2994"
+  },
+  {
+   "area": "overlays-structure-mtf",
+   "id": "REG-V15",
+   "fn": "econCcys(sym) — currencies whose high-impact events show",
+   "input": {
+    "syms": [
+     "XAUUSD",
+     "EURUSD",
+     "fx:GBPJPY",
+     "DE30EUR",
+     "BTCUSDT",
+     "VNINDEX",
+     "JP225YJPY"
+    ]
+   },
+   "expected": [
+    {
+     "sym": "XAUUSD",
+     "ccys": [
+      "All",
+      "USD"
+     ]
+    },
+    {
+     "sym": "EURUSD",
+     "ccys": [
+      "All",
+      "USD",
+      "EUR"
+     ]
+    },
+    {
+     "sym": "fx:GBPJPY",
+     "ccys": [
+      "All",
+      "JPY",
+      "GBP"
+     ]
+    },
+    {
+     "sym": "DE30EUR",
+     "ccys": [
+      "All",
+      "EUR"
+     ]
+    },
+    {
+     "sym": "BTCUSDT",
+     "ccys": [
+      "All",
+      "USD"
+     ]
+    },
+    {
+     "sym": "VNINDEX",
+     "ccys": [
+      "All",
+      "USD"
+     ]
+    },
+    {
+     "sym": "JP225YJPY",
+     "ccys": [
+      "All",
+      "JPY"
+     ]
+    }
+   ],
+   "evidence": "docs/research/rea/turtle-apps-auth/src/chart_multi.js L2758-L2769"
+  },
+  {
+   "area": "overlays-structure-mtf",
+   "id": "REG-V16",
+   "fn": "_econGroups: events → logical bar coordinate (fractional), extrapolated right of last bar up to 60 bars, grouped by round(l·4)/4",
+   "input": {
+    "sym": "XAUUSD",
+    "tf": "1h",
+    "barTimes": [
+     1767225600,
+     1767229200,
+     1767232800,
+     1767236400
+    ],
+    "events": [
+     {
+      "ts": 1767227400,
+      "ccy": "USD",
+      "title": "A"
+     },
+     {
+      "ts": 1767227600,
+      "ccy": "USD",
+      "title": "B"
+     },
+     {
+      "ts": 1767243600,
+      "ccy": "USD",
+      "title": "C"
+     },
+     {
+      "ts": 1767226200,
+      "ccy": "EUR",
+      "title": "D"
+     },
+     {
+      "ts": 1767226500,
+      "ccy": "All",
+      "title": "E"
+     }
+    ]
+   },
+   "expected": [
+    {
+     "l": 0.25,
+     "ccy": "All",
+     "titles": [
+      "E"
+     ]
+    },
+    {
+     "l": 0.5,
+     "ccy": "USD",
+     "titles": [
+      "A",
+      "B"
+     ]
+    },
+    {
+     "l": 5,
+     "ccy": "USD",
+     "titles": [
+      "C"
+     ]
+    }
+   ],
+   "evidence": "docs/research/rea/turtle-apps-auth/src/chart_multi.js L5994-L6016"
+  },
+  {
+   "area": "overlays-structure-mtf",
+   "id": "IND-V1",
+   "fn": "indexPeKey / indexCapeKey symbol mapping",
+   "input": {
+    "syms": [
+     "VNINDEX",
+     "VN30F1M",
+     "SPX500USD",
+     "xyz:SP500",
+     "NAS100USD",
+     "JP225YJPY",
+     "DE30EUR",
+     "BTCUSDT",
+     "US30USD"
+    ]
+   },
+   "expected": [
+    {
+     "sym": "VNINDEX",
+     "pe": "vnindex",
+     "cape": null
+    },
+    {
+     "sym": "VN30F1M",
+     "pe": "vn30",
+     "cape": null
+    },
+    {
+     "sym": "SPX500USD",
+     "pe": "sp500",
+     "cape": "sp500_cape"
+    },
+    {
+     "sym": "xyz:SP500",
+     "pe": "sp500",
+     "cape": "sp500_cape"
+    },
+    {
+     "sym": "NAS100USD",
+     "pe": "nas100",
+     "cape": null
+    },
+    {
+     "sym": "JP225YJPY",
+     "pe": "jp225",
+     "cape": null
+    },
+    {
+     "sym": "DE30EUR",
+     "pe": "de40",
+     "cape": null
+    },
+    {
+     "sym": "BTCUSDT",
+     "pe": null,
+     "cape": null
+    },
+    {
+     "sym": "US30USD",
+     "pe": null,
+     "cape": null
+    }
+   ],
+   "evidence": "docs/research/rea/turtle-apps-auth/src/chart_multi.js L4312-L4323"
+  },
+  {
+   "area": "overlays-structure-mtf",
+   "id": "IND-V2",
+   "fn": "peAlign(bars, rows): value = last observation before NEXT bar opens; older than 45 days → whitespace",
+   "input": {
+    "barDays": [
+     0,
+     10,
+     31,
+     40,
+     80,
+     120
+    ],
+    "rows": [
+     {
+      "day": 0,
+      "pe": 15
+     },
+     {
+      "day": 31,
+      "pe": 16
+     },
+     {
+      "day": 120,
+      "pe": 18
+     }
+    ]
+   },
+   "expected": [
+    {
+     "day": 0,
+     "value": 15
+    },
+    {
+     "day": 10,
+     "value": 15
+    },
+    {
+     "day": 31,
+     "value": 16
+    },
+    {
+     "day": 40,
+     "value": 16
+    },
+    {
+     "day": 80,
+     "value": null
+    },
+    {
+     "day": 120,
+     "value": 18
+    }
+   ],
+   "evidence": "docs/research/rea/turtle-apps-auth/src/chart_multi.js L4337-L4345"
+  },
+  {
+   "area": "overlays-structure-mtf",
+   "id": "IND-V3",
+   "fn": "deriveOnchainRows: NUPL = 1−1/MVRV; nfp7 = 100·Σnf[t−6..t]/res[t−7]; MVRV percentile only after 365 consecutive valid days",
+   "input": {
+    "rows": [
+     {
+      "time": 1767225600,
+      "mvrv": 1.5,
+      "nf": 100,
+      "res": 10000
+     },
+     {
+      "time": 1767312000,
+      "mvrv": 2,
+      "nf": -50,
+      "res": 10010
+     },
+     {
+      "time": 1767398400,
+      "mvrv": 0.8,
+      "nf": 20,
+      "res": 10020
+     },
+     {
+      "time": 1767484800,
+      "mvrv": 1,
+      "nf": 0,
+      "res": 10030
+     },
+     {
+      "time": 1767571200,
+      "mvrv": 4,
+      "nf": 30,
+      "res": 10040
+     },
+     {
+      "time": 1767657600,
+      "mvrv": 1.25,
+      "nf": -10,
+      "res": 10050
+     },
+     {
+      "time": 1767744000,
+      "mvrv": 1.6,
+      "nf": 5,
+      "res": 10060
+     },
+     {
+      "time": 1767830400,
+      "mvrv": 2.2,
+      "nf": 15,
+      "res": 10070
+     },
+     {
+      "time": 1767916800,
+      "mvrv": 3,
+      "nf": -25,
+      "res": 10080
+     },
+     {
+      "time": 1768003200,
+      "mvrv": 1.1,
+      "nf": 40,
+      "res": 10090
+     }
+    ]
+   },
+   "expected": [
+    {
+     "day": 0,
+     "nupl": 0.333333,
+     "zone": "optimism",
+     "nfp7": null,
+     "mvrvp": null
+    },
+    {
+     "day": 1,
+     "nupl": 0.5,
+     "zone": "belief",
+     "nfp7": null,
+     "mvrvp": null
+    },
+    {
+     "day": 2,
+     "nupl": -0.25,
+     "zone": "capitulation",
+     "nfp7": null,
+     "mvrvp": null
+    },
+    {
+     "day": 3,
+     "nupl": 0,
+     "zone": "hope",
+     "nfp7": null,
+     "mvrvp": null
+    },
+    {
+     "day": 4,
+     "nupl": 0.75,
+     "zone": "euphoria",
+     "nfp7": null,
+     "mvrvp": null
+    },
+    {
+     "day": 5,
+     "nupl": 0.2,
+     "zone": "hope",
+     "nfp7": null,
+     "mvrvp": null
+    },
+    {
+     "day": 6,
+     "nupl": 0.375,
+     "zone": "optimism",
+     "nfp7": null,
+     "mvrvp": null
+    },
+    {
+     "day": 7,
+     "nupl": 0.545455,
+     "zone": "belief",
+     "nfp7": 0.1,
+     "mvrvp": null
+    },
+    {
+     "day": 8,
+     "nupl": 0.666667,
+     "zone": "belief",
+     "nfp7": 0.34965,
+     "mvrvp": null
+    },
+    {
+     "day": 9,
+     "nupl": 0.090909,
+     "zone": "hope",
+     "nfp7": 0.548902,
+     "mvrvp": null
+    }
+   ],
+   "evidence": "docs/research/rea/turtle-apps-auth/src/chart_multi.js L7973-L8004, L8134-L8144"
+  },
+  {
+   "area": "overlays-structure-mtf",
+   "id": "OVL-V9",
+   "fn": "GEX attach: ratio = nearest anchor in {1, flow_divisor…} to last/spot_close within 6% (else live ratio); width = 1+round(3·|gex|/max|gex|)",
+   "input": {
+    "chartLastClose": 5905,
+    "payload": {
+     "spot": 590.2,
+     "spot_close": 588,
+     "flow_divisor": {
+      "spx": 10
+     },
+     "levels": [
+      {
+       "strike": 590,
+       "side": "call",
+       "gex": 2400000000
+      },
+      {
+       "strike": 580,
+       "side": "put",
+       "gex": -1200000000
+      },
+      {
+       "strike": 600,
+       "side": "call",
+       "gex": 300000000
+      }
+     ],
+     "gamma_flip": 585,
+     "max_pain": 590,
+     "em_up1": 596,
+     "em_dn1": 580,
+     "hvl": 587
+    }
+   },
+   "expected": {
+    "lines": [
+     {
+      "price": 5900,
+      "color": "rgba(38,166,154,.7)",
+      "lineWidth": 4,
+      "lineStyle": 0
+     },
+     {
+      "price": 5800,
+      "color": "rgba(239,83,80,.7)",
+      "lineWidth": 3,
+      "lineStyle": 0
+     },
+     {
+      "price": 6000,
+      "color": "rgba(38,166,154,.7)",
+      "lineWidth": 1,
+      "lineStyle": 0
+     },
+     {
+      "price": 5850,
+      "color": "#f5b301",
+      "lineWidth": 2,
+      "lineStyle": 2
+     },
+     {
+      "price": 5900,
+      "color": "#a855f7",
+      "lineWidth": 1,
+      "lineStyle": 3
+     },
+     {
+      "price": 5960,
+      "color": "rgba(125,143,163,.5)",
+      "lineWidth": 1,
+      "lineStyle": 2
+     },
+     {
+      "price": 5800,
+      "color": "rgba(125,143,163,.5)",
+      "lineWidth": 1,
+      "lineStyle": 2
+     },
+     {
+      "price": 5870,
+      "color": "rgba(56,189,248,.8)",
+      "lineWidth": 1,
+      "lineStyle": 0
+     }
+    ],
+    "labels": [
+     {
+      "price": 5900,
+      "text": "C 2.40B"
+     },
+     {
+      "price": 5800,
+      "text": "P -1.20B"
+     },
+     {
+      "price": 6000,
+      "text": "C 300.0M"
+     },
+     {
+      "price": 5850,
+      "text": "FLIP"
+     },
+     {
+      "price": 5900,
+      "text": "MaxPain"
+     },
+     {
+      "price": 5960,
+      "text": "1σ"
+     },
+     {
+      "price": 5800,
+      "text": "1σ"
+     },
+     {
+      "price": 5870,
+      "text": "HVL"
+     }
+    ]
+   },
+   "evidence": "docs/research/rea/turtle-apps-auth/src/chart_multi.js L7745-L7769"
+  },
+  {
+   "area": "observed-live",
+   "id": "OBS-V1",
+   "fn": "mtfConfluence + gauge (live)",
+   "input": {
+    "sym": "XAUUSD",
+    "rh": 1,
+    "rf": -1,
+    "rd": -1
+   },
+   "expected": {
+    "label": "Phân kỳ",
+    "detail": "Có khung tăng và khung giảm cùng lúc — chưa đồng pha.",
+    "chips": [
+     "1H ↑",
+     "4H ↓",
+     "1D ↓"
+    ],
+    "needle": "rotate(0 100 100)"
+   },
+   "evidence": "driver-chart-menus.json mtf-dom; driver-chart-network2.json mtf/fx%3AXAUUSD response"
+  },
+  {
+   "area": "observed-live",
+   "id": "OBS-V2",
+   "fn": "mtfConfluence (live)",
+   "input": {
+    "sym": "BTC",
+    "chips": [
+     "1H ~",
+     "4H ~",
+     "1D ↓"
+    ]
+   },
+   "expected": {
+    "label": "Đang chuyển",
+    "detail": "Các khung đang chuyển trạng thái."
+   },
+   "evidence": "shots/chart3-ovl-gex.png (MTF card)"
+  },
+  {
+   "area": "observed-live",
+   "id": "OBS-V3",
+   "fn": "snapshot header strip height",
+   "input": {
+    "canvasHeight": [
+     600,
+     880,
+     1200
+    ]
+   },
+   "expected": [
+    44,
+    44,
+    60
+   ],
+   "formula": "max(44, round(0.05*h))",
+   "evidence": "chart_multi.js L12815-L12830"
+  },
+  {
+   "area": "observed-live",
+   "id": "OBS-V4",
+   "fn": "snapshot file names",
+   "input": [
+    {
+     "mode": "pane",
+     "sym": "XAUUSD",
+     "tf": "1m"
+    },
+    {
+     "mode": "grid",
+     "panes": 4
+    }
+   ],
+   "expected": [
+    "XAUUSD-1m.png",
+    "multichart-4panes.png"
+   ],
+   "evidence": "chart_multi.js L12853-L12880"
+  },
+  {
+   "area": "observed-live",
+   "id": "OBS-V5",
+   "fn": "strat-overlay request body",
+   "input": {
+    "strat": "sonic",
+    "sym": "BTC",
+    "tf": "15m"
+   },
+   "expected": {
+    "strat": "sonic",
+    "key": "BTC:15m",
+    "bars": "[[tSec,o,h,l,c,v],…]"
+   },
+   "evidence": "driver-chart-network.json POST /api/strat-overlay"
+  },
+  {
+   "area": "observed-live",
+   "id": "OBS-V6",
+   "fn": "HL candle subscription on TF change",
+   "input": {
+    "from": "1m",
+    "to": "15m",
+    "coin": "BTC"
+   },
+   "expected": [
+    "{\"method\":\"unsubscribe\",\"subscription\":{\"type\":\"candle\",\"coin\":\"BTC\",\"interval\":\"1m\"}}",
+    "{\"method\":\"subscribe\",\"subscription\":{\"type\":\"candle\",\"coin\":\"BTC\",\"interval\":\"15m\"}}"
+   ],
+   "evidence": "driver-chart-network.json websockets"
+  },
+  {
+   "area": "observed-live",
+   "id": "OBS-V7",
+   "fn": "P/E legend",
+   "input": {
+    "sym": "VNINDEX",
+    "pe": 10.45,
+    "pct10y": 1,
+    "mean10y": 15.15
+   },
+   "expected": {
+    "legend": "P/E · VN-Index 10.45 · phân vị 10N 1%",
+    "meanLabel": "TB10N 15.15"
+   },
+   "evidence": "driver-chart-overlays2.json val-vnindex; shots/chart3-val-vnindex.png"
+  }
+ ]
+}

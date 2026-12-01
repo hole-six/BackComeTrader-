@@ -1,0 +1,466 @@
+{
+ "hub": {
+  "vi:exness": {
+   "go": {
+    "url": "https://go.backcom.io/exness?utm_source=web-vi&utm_medium=hub_table&utm_campaign=broker-exness",
+    "ext": true,
+    "code": "backcomio"
+   },
+   "goN": {
+    "url": "https://go.backcom.io/exness?utm_source=web-vi&utm_medium=hub_table&utm_campaign=broker-exness",
+    "ext": true,
+    "code": "backcomio"
+   }
+  },
+  "vi:xm": {
+   "go": {
+    "url": "https://go.backcom.io/xm?utm_source=web-vi&utm_medium=hub_table&utm_campaign=broker-xm",
+    "ext": true,
+    "code": "BCGLOBAL"
+   },
+   "goN": {
+    "url": "https://go.backcom.io/xm?utm_source=web-vi&utm_medium=hub_table&utm_campaign=broker-xm",
+    "ext": true,
+    "code": "BCGLOBAL"
+   }
+  },
+  "vi:hfm": {
+   "go": {
+    "url": "https://go.backcom.io/hfmmarkup?utm_source=web-vi&utm_medium=hub_table&utm_campaign=broker-hfm",
+    "ext": true,
+    "code": "p9o7f2ai25"
+   },
+   "goN": {
+    "url": "https://go.backcom.io/hfm?utm_source=web-vi&utm_medium=hub_table&utm_campaign=broker-hfm",
+    "ext": true,
+    "code": "30513100"
+   }
+  },
+  "vi:vantage": {
+   "go": {
+    "url": "https://go.backcom.io/vantage-cao?utm_source=web-vi&utm_medium=hub_table&utm_campaign=broker-vantage",
+    "ext": true,
+    "code": "supervip"
+   },
+   "goN": {
+    "url": "https://go.backcom.io/vantage?utm_source=web-vi&utm_medium=hub_table&utm_campaign=broker-vantage",
+    "ext": true,
+    "code": "standard"
+   }
+  },
+  "vi:icmarkets": {
+   "go": {
+    "url": "https://go.backcom.io/icmarkets?utm_source=web-vi&utm_medium=hub_table&utm_campaign=broker-icmarkets",
+    "ext": true,
+    "code": "95095"
+   },
+   "goN": {
+    "url": "https://go.backcom.io/icmarkets?utm_source=web-vi&utm_medium=hub_table&utm_campaign=broker-icmarkets",
+    "ext": true,
+    "code": "95095"
+   }
+  },
+  "vi:tickmill": {
+   "go": {
+    "url": "https://go.backcom.io/tickmill?utm_source=web-vi&utm_medium=hub_table&utm_campaign=broker-tickmill",
+    "ext": true,
+    "code": "IB91051307_MT"
+   },
+   "goN": {
+    "url": "https://go.backcom.io/tickmill?utm_source=web-vi&utm_medium=hub_table&utm_campaign=broker-tickmill",
+    "ext": true,
+    "code": "IB91051307_MT"
+   }
+  },
+  "vi:vtmarkets": {
+   "go": {
+    "url": "https://go.backcom.io/vtmarkets?utm_source=web-vi&utm_medium=hub_table&utm_campaign=broker-vtmarkets",
+    "ext": true,
+    "code": "0kpZyuRX"
+   },
+   "goN": {
+    "url": "#chon-link",
+    "ext": false,
+    "code": "0kpZyuRX"
+   }
+  },
+  "vi:ecmarkets": {
+   "go": {
+    "url": "https://go.backcom.io/ecmarkets?utm_source=web-vi&utm_medium=hub_table&utm_campaign=broker-ecmarkets",
+    "ext": true,
+    "code": "8M5BL"
+   },
+   "goN": {
+    "url": "https://go.backcom.io/ecmarkets-no-markup?utm_source=web-vi&utm_medium=hub_table&utm_campaign=broker-ecmarkets",
+    "ext": true,
+    "code": "U4J3H"
+   }
+  },
+  "vi:ultima": {
+   "go": {
+    "url": "https://go.backcom.io/ultima2pips?utm_source=web-vi&utm_medium=hub_table&utm_campaign=broker-ultima",
+    "ext": true,
+    "code": "BX0KiiF3"
+   },
+   "goN": {
+    "url": "https://go.backcom.io/ultima-no-markup?utm_source=web-vi&utm_medium=hub_table&utm_campaign=broker-ultima",
+    "ext": true,
+    "code": "yQAiI3Gi"
+   }
+  },
+  "vi:tmgm": {
+   "go": {
+    "url": "https://go.backcom.io/tmgm-standard?utm_source=web-vi&utm_medium=hub_table&utm_campaign=broker-tmgm",
+    "ext": true,
+    "code": "IB1750391361F"
+   },
+   "goN": {
+    "url": "https://go.backcom.io/tmgm-pro?utm_source=web-vi&utm_medium=hub_table&utm_campaign=broker-tmgm",
+    "ext": true,
+    "code": "IB1750391361I"
+   }
+  },
+  "en:exness": {
+   "go": {
+    "url": "https://go.backcom.io/exness?utm_source=web-en&utm_medium=hub_table&utm_campaign=broker-exness",
+    "ext": true,
+    "code": "backcomio"
+   },
+   "goN": {
+    "url": "https://go.backcom.io/exness?utm_source=web-en&utm_medium=hub_table&utm_campaign=broker-exness",
+    "ext": true,
+    "code": "backcomio"
+   }
+  },
+  "en:xm": {
+   "go": {
+    "url": "https://go.backcom.io/xm?utm_source=web-en&utm_medium=hub_table&utm_campaign=broker-xm",
+    "ext": true,
+    "code": "BCGLOBAL"
+   },
+   "goN": {
+    "url": "https://go.backcom.io/xm?utm_source=web-en&utm_medium=hub_table&utm_campaign=broker-xm",
+    "ext": true,
+    "code": "BCGLOBAL"
+   }
+  },
+  "en:hfm": {
+   "go": {
+    "url": "https://go.backcom.io/hfmmarkup?utm_source=web-en&utm_medium=hub_table&utm_campaign=broker-hfm",
+    "ext": true,
+    "code": "p9o7f2ai25"
+   },
+   "goN": {
+    "url": "https://go.backcom.io/hfm?utm_source=web-en&utm_medium=hub_table&utm_campaign=broker-hfm",
+    "ext": true,
+    "code": "30513100"
+   }
+  },
+  "en:vantage": {
+   "go": {
+    "url": "https://go.backcom.io/vantage-cao?utm_source=web-en&utm_medium=hub_table&utm_campaign=broker-vantage",
+    "ext": true,
+    "code": "supervip"
+   },
+   "goN": {
+    "url": "https://go.backcom.io/vantage?utm_source=web-en&utm_medium=hub_table&utm_campaign=broker-vantage",
+    "ext": true,
+    "code": "standard"
+   }
+  },
+  "en:icmarkets": {
+   "go": {
+    "url": "https://go.backcom.io/icmarkets?utm_source=web-en&utm_medium=hub_table&utm_campaign=broker-icmarkets",
+    "ext": true,
+    "code": "95095"
+   },
+   "goN": {
+    "url": "https://go.backcom.io/icmarkets?utm_source=web-en&utm_medium=hub_table&utm_campaign=broker-icmarkets",
+    "ext": true,
+    "code": "95095"
+   }
+  },
+  "en:tickmill": {
+   "go": {
+    "url": "https://go.backcom.io/tickmill?utm_source=web-en&utm_medium=hub_table&utm_campaign=broker-tickmill",
+    "ext": true,
+    "code": "IB91051307_MT"
+   },
+   "goN": {
+    "url": "https://go.backcom.io/tickmill?utm_source=web-en&utm_medium=hub_table&utm_campaign=broker-tickmill",
+    "ext": true,
+    "code": "IB91051307_MT"
+   }
+  },
+  "en:vtmarkets": {
+   "go": {
+    "url": "https://go.backcom.io/vtmarkets?utm_source=web-en&utm_medium=hub_table&utm_campaign=broker-vtmarkets",
+    "ext": true,
+    "code": "0kpZyuRX"
+   },
+   "goN": {
+    "url": "#chon-link",
+    "ext": false,
+    "code": "0kpZyuRX"
+   }
+  },
+  "en:ecmarkets": {
+   "go": {
+    "url": "https://go.backcom.io/ecmarkets?utm_source=web-en&utm_medium=hub_table&utm_campaign=broker-ecmarkets",
+    "ext": true,
+    "code": "8M5BL"
+   },
+   "goN": {
+    "url": "https://go.backcom.io/ecmarkets-no-markup?utm_source=web-en&utm_medium=hub_table&utm_campaign=broker-ecmarkets",
+    "ext": true,
+    "code": "U4J3H"
+   }
+  },
+  "en:ultima": {
+   "go": {
+    "url": "https://go.backcom.io/ultima2pips?utm_source=web-en&utm_medium=hub_table&utm_campaign=broker-ultima",
+    "ext": true,
+    "code": "BX0KiiF3"
+   },
+   "goN": {
+    "url": "https://go.backcom.io/ultima-no-markup?utm_source=web-en&utm_medium=hub_table&utm_campaign=broker-ultima",
+    "ext": true,
+    "code": "yQAiI3Gi"
+   }
+  },
+  "en:tmgm": {
+   "go": {
+    "url": "https://go.backcom.io/tmgm-standard?utm_source=web-en&utm_medium=hub_table&utm_campaign=broker-tmgm",
+    "ext": true,
+    "code": "IB1750391361F"
+   },
+   "goN": {
+    "url": "https://go.backcom.io/tmgm-pro?utm_source=web-en&utm_medium=hub_table&utm_campaign=broker-tmgm",
+    "ext": true,
+    "code": "IB1750391361I"
+   }
+  },
+  "en:okx": {
+   "go": {
+    "url": "https://go.backcom.io/okx?utm_source=web-en&utm_medium=hub_table&utm_campaign=broker-okx",
+    "ext": true,
+    "code": "VIPBACKCOM"
+   },
+   "guide": "/en/okx#how-to"
+  },
+  "en:bybit": {
+   "go": {
+    "url": "https://go.backcom.io/bybit?utm_source=web-en&utm_medium=hub_table&utm_campaign=broker-bybit",
+    "ext": true,
+    "code": "VIPBACKCOM"
+   },
+   "guide": "/en/bybit#how-to"
+  },
+  "en:binance": {
+   "go": {
+    "url": "https://go.backcom.io/binance?utm_source=web-en&utm_medium=hub_table&utm_campaign=broker-binance",
+    "ext": true,
+    "code": "BCVIP"
+   },
+   "guide": "/en/binance#how-to"
+  },
+  "en:gate-io": {
+   "go": {
+    "url": "https://go.backcom.io/gate?utm_source=web-en&utm_medium=hub_table&utm_campaign=broker-gate-io",
+    "ext": true,
+    "code": "BCGLOBAL"
+   },
+   "guide": "/en/gate#how-to"
+  },
+  "en:kucoin": {
+   "go": {
+    "url": "https://go.backcom.io/kucoin?utm_source=web-en&utm_medium=hub_table&utm_campaign=broker-kucoin",
+    "ext": true,
+    "code": "VIPBACKCOM"
+   },
+   "guide": "/en/exchange/kucoin#how-to"
+  },
+  "en:bitget": {
+   "go": {
+    "url": "https://go.backcom.io/bitget?utm_source=web-en&utm_medium=hub_table&utm_campaign=broker-bitget",
+    "ext": true,
+    "code": "backcom50"
+   },
+   "guide": "/en/bitget#how-to"
+  },
+  "en:bingx": {
+   "go": {
+    "url": "https://go.backcom.io/bingx?utm_source=web-en&utm_medium=hub_table&utm_campaign=broker-bingx",
+    "ext": true,
+    "code": "DEQWVR0B"
+   },
+   "guide": "/en/bingx#how-to"
+  },
+  "en:mexc": {
+   "go": {
+    "url": "https://go.backcom.io/mexc?utm_source=web-en&utm_medium=hub_table&utm_campaign=broker-mexc",
+    "ext": true,
+    "code": "mexc-backcomio"
+   },
+   "guide": "/en/mexc#how-to"
+  },
+  "en:bitunix": {
+   "go": {
+    "url": "https://go.backcom.io/bitunix?utm_source=web-en&utm_medium=hub_table&utm_campaign=broker-bitunix",
+    "ext": true,
+    "code": "vipbackcom"
+   },
+   "guide": "/en/exchange/bitunix#how-to"
+  }
+ },
+ "detailCta": {
+  "en_broker_ecmarkets": "https://go.backcom.io/ecmarkets?utm_source=web-en&utm_medium=broker_popup&utm_campaign=broker-ecmarkets",
+  "en_broker_exness": "https://go.backcom.io/exness?utm_source=web-en&utm_medium=broker_hero&utm_campaign=broker-exness",
+  "en_broker_hfm": "https://go.backcom.io/hfmmarkup?utm_source=web-en&utm_medium=broker_popup&utm_campaign=broker-hfm",
+  "en_broker_icmarkets": "https://go.backcom.io/icmarkets?utm_source=web-en&utm_medium=broker_hero&utm_campaign=broker-icmarkets",
+  "en_broker_tickmill": "https://go.backcom.io/tickmill?utm_source=web-en&utm_medium=broker_popup&utm_campaign=broker-tickmill",
+  "en_broker_tmgm": "https://go.backcom.io/tmgm-standard?utm_source=web-en&utm_medium=broker_popup&utm_campaign=broker-tmgm",
+  "en_broker_ultima": "https://go.backcom.io/ultima2pips?utm_source=web-en&utm_medium=broker_popup&utm_campaign=broker-ultima",
+  "en_broker_vantage": "https://go.backcom.io/vantage-cao?utm_source=web-en&utm_medium=broker_popup&utm_campaign=broker-vantage",
+  "en_broker_vtmarkets": "https://go.backcom.io/vtmarkets?utm_source=web-en&utm_medium=broker_popup&utm_campaign=broker-vtmarkets",
+  "en_broker_xm": "https://go.backcom.io/xm?utm_source=web-en&utm_medium=broker_hero&utm_campaign=broker-xm",
+  "vi_broker_ecmarkets": "https://go.backcom.io/ecmarkets?utm_source=web-vi&utm_medium=broker_popup&utm_campaign=broker-ecmarkets",
+  "vi_broker_exness": "https://go.backcom.io/exness?utm_source=web-vi&utm_medium=broker_hero&utm_campaign=broker-exness",
+  "vi_broker_hfm": "https://go.backcom.io/hfmmarkup?utm_source=web-vi&utm_medium=broker_popup&utm_campaign=broker-hfm",
+  "vi_broker_icmarkets": "https://go.backcom.io/icmarkets?utm_source=web-vi&utm_medium=broker_hero&utm_campaign=broker-icmarkets",
+  "vi_broker_tickmill": "https://go.backcom.io/tickmill?utm_source=web-vi&utm_medium=broker_popup&utm_campaign=broker-tickmill",
+  "vi_broker_tmgm": "https://go.backcom.io/tmgm-standard?utm_source=web-vi&utm_medium=broker_popup&utm_campaign=broker-tmgm",
+  "vi_broker_ultima": "https://go.backcom.io/ultima2pips?utm_source=web-vi&utm_medium=broker_popup&utm_campaign=broker-ultima",
+  "vi_broker_vantage": "https://go.backcom.io/vantage-cao?utm_source=web-vi&utm_medium=broker_popup&utm_campaign=broker-vantage",
+  "vi_broker_vtmarkets": "https://go.backcom.io/vtmarkets?utm_source=web-vi&utm_medium=broker_popup&utm_campaign=broker-vtmarkets",
+  "vi_broker_xm": "https://go.backcom.io/xm?utm_source=web-vi&utm_medium=broker_hero&utm_campaign=broker-xm"
+ },
+ "copyCodes": {
+  "en_broker_ecmarkets": [
+   "8M5BL",
+   "U4J3H",
+   "8JKS7"
+  ],
+  "en_broker_exness": [
+   "backcomio"
+  ],
+  "en_broker_hfm": [
+   "p9o7f2ai25",
+   "30513100"
+  ],
+  "en_broker_icmarkets": [
+   "95095",
+   "partners.apac@ic.com",
+   "Request to link IB 95095"
+  ],
+  "en_broker_tickmill": [
+   "IB91051307_MT"
+  ],
+  "en_broker_tmgm": [
+   "IB1750391361F",
+   "IB1750391361G",
+   "IB1750391361K",
+   "IB1750391361I"
+  ],
+  "en_broker_ultima": [
+   "BX0KiiF3",
+   "vietnam.cs@ultimamarkets.com",
+   "Please transfer me under IB 22592494",
+   "yQAiI3Gi",
+   "P8K42x9R"
+  ],
+  "en_broker_vantage": [
+   "supervip",
+   "vietnam.support@vantagemarkets.com",
+   "Change Account Owner",
+   "standard"
+  ],
+  "en_broker_vtmarkets": [
+   "0kpZyuRX",
+   "5rOZp2V6",
+   "a3FO5Sqx"
+  ],
+  "en_broker_xm": [
+   "BCGLOBAL"
+  ],
+  "en_exchange_binance": [
+   "BCVIP"
+  ],
+  "en_exchange_bingx": [
+   "DEQWVR0B"
+  ],
+  "en_exchange_bitget": [
+   "backcom50"
+  ],
+  "en_exchange_bitunix": [
+   "vipbackcom"
+  ],
+  "en_exchange_bybit": [
+   "VIPBACKCOM"
+  ],
+  "en_exchange_gate-io": [
+   "BCGLOBAL"
+  ],
+  "en_exchange_kucoin": [
+   "VIPBACKCOM"
+  ],
+  "en_exchange_mexc": [
+   "mexc-backcomio"
+  ],
+  "en_exchange_okx": [
+   "VIPBACKCOM"
+  ],
+  "vi_broker_ecmarkets": [
+   "8M5BL",
+   "U4J3H",
+   "8JKS7"
+  ],
+  "vi_broker_exness": [
+   "backcomio"
+  ],
+  "vi_broker_hfm": [
+   "p9o7f2ai25",
+   "30513100"
+  ],
+  "vi_broker_icmarkets": [
+   "95095",
+   "partners.apac@ic.com",
+   "Yêu cầu liên kết IB 95095"
+  ],
+  "vi_broker_tickmill": [
+   "IB91051307_MT"
+  ],
+  "vi_broker_tmgm": [
+   "IB1750391361F",
+   "IB1750391361G",
+   "IB1750391361K",
+   "IB1750391361I"
+  ],
+  "vi_broker_ultima": [
+   "BX0KiiF3",
+   "vietnam.cs@ultimamarkets.com",
+   "Please transfer me under IB 22592494",
+   "yQAiI3Gi",
+   "P8K42x9R"
+  ],
+  "vi_broker_vantage": [
+   "supervip",
+   "vietnam.support@vantagemarkets.com",
+   "Change Account Owner",
+   "standard"
+  ],
+  "vi_broker_vtmarkets": [
+   "0kpZyuRX",
+   "IB",
+   "26627834",
+   "26627843",
+   "26627844",
+   "Sẵn Sàng Hỗ Trợ Giao Dịch",
+   "5rOZp2V6",
+   "a3FO5Sqx"
+  ],
+  "vi_broker_xm": [
+   "BCGLOBAL"
+  ]
+ }
+}

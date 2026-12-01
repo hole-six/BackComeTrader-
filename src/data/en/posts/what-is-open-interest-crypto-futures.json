@@ -1,0 +1,190 @@
+{
+ "slug": "what-is-open-interest-crypto-futures",
+ "lang": "en",
+ "url": "/en/what-is-open-interest-crypto-futures",
+ "title": "What Is Open Interest In Crypto Futures And How To Read It",
+ "seoTitle": "What Is Open Interest? Meaning, Vs Volume, How To Read",
+ "description": "What is open interest? Learn the open interest meaning, open interest vs volume, how rising open interest and price interact, and how funding rate fits in.",
+ "excerpt": "A plain-English guide to open interest in crypto futures: what it counts, how it differs from volume, and…",
+ "category": "technical-analysis",
+ "categoryName": "Technical Analysis",
+ "categories": [
+  "technical-analysis",
+  "crypto"
+ ],
+ "tags": [
+  "Crypto"
+ ],
+ "author": "jack",
+ "reviewer": "",
+ "published": "2026-11-03",
+ "updated": "2026-11-03",
+ "publishedAt": "2026-11-03T00:00:00+00:00",
+ "updatedAt": "2026-11-03T08:58:01+00:00",
+ "readingMinutes": 10,
+ "cover": "/assets/img/posts/media/2026/11/what-is-open-interest-thumbnail.webp",
+ "coverAlt": "What is open interest in crypto futures? Glowing lime-green glass futures contract board with rising bars on a black pedestal, cover for a guide to reading open interest",
+ "coverCard": "/assets/img/posts/media/2026/11/what-is-open-interest-thumbnail-card.webp",
+ "summaryLabel": "Summary",
+ "summary": "Open interest is the total number of futures contracts still open, not yet closed, settled or liquidated, so it counts live positions rather than how much was traded. It shows no direction on its own, which is why traders read it next to price and the funding rate to judge whether one side of the market is crowded.",
+ "toc": [
+  {
+   "id": "what_is_open_interest_a_plain-english_definition",
+   "text": "What Is Open Interest? A Plain-English Definition",
+   "level": 2
+  },
+  {
+   "id": "how_is_open_interest_calculated",
+   "text": "How Is Open Interest Calculated?",
+   "level": 3
+  },
+  {
+   "id": "open_interest_meaning_in_crypto_futures",
+   "text": "Open Interest Meaning In Crypto Futures",
+   "level": 2
+  },
+  {
+   "id": "why_do_traders_watch_it",
+   "text": "Why Do Traders Watch It?",
+   "level": 3
+  },
+  {
+   "id": "open_interest_vs_volume_what_is_the_difference",
+   "text": "Open Interest Vs Volume: What Is The Difference?",
+   "level": 2
+  },
+  {
+   "id": "a_worked_example",
+   "text": "A Worked Example",
+   "level": 3
+  },
+  {
+   "id": "how_to_read_rising_open_interest_price_moves",
+   "text": "How To Read Rising Open Interest Price Moves",
+   "level": 2
+  },
+  {
+   "id": "rising_price_with_rising_open_interest",
+   "text": "Rising Price With Rising Open Interest",
+   "level": 3
+  },
+  {
+   "id": "falling_price_with_rising_open_interest",
+   "text": "Falling Price With Rising Open Interest",
+   "level": 3
+  },
+  {
+   "id": "falling_open_interest_after_a_sharp_move",
+   "text": "Falling Open Interest After A Sharp Move",
+   "level": 3
+  },
+  {
+   "id": "open_interest_and_funding_rate_together",
+   "text": "Open Interest And Funding Rate Together",
+   "level": 2
+  },
+  {
+   "id": "why_margin_mode_matters",
+   "text": "Why Margin Mode Matters",
+   "level": 3
+  },
+  {
+   "id": "limits_of_open_interest_as_a_signal",
+   "text": "Limits Of Open Interest As A Signal",
+   "level": 2
+  },
+  {
+   "id": "how_to_use_open_interest_in_a_simple_routine",
+   "text": "How To Use Open Interest In A Simple Routine",
+   "level": 2
+  },
+  {
+   "id": "frequently_asked_questions_faq_about_open_interest",
+   "text": "Frequently Asked Questions (FAQ) About Open Interest",
+   "level": 2
+  },
+  {
+   "id": "what_is_open_interest_in_simple_words",
+   "text": "What Is Open Interest In Simple Words?",
+   "level": 3
+  },
+  {
+   "id": "is_high_open_interest_bullish_or_bearish",
+   "text": "Is High Open Interest Bullish Or Bearish?",
+   "level": 3
+  },
+  {
+   "id": "what_is_the_difference_between_open_interest_and_volume",
+   "text": "What Is The Difference Between Open Interest And Volume?",
+   "level": 3
+  },
+  {
+   "id": "why_does_open_interest_fall_during_a_crash",
+   "text": "Why Does Open Interest Fall During A Crash?",
+   "level": 3
+  },
+  {
+   "id": "where_can_i_find_open_interest_data",
+   "text": "Where Can I Find Open Interest Data?",
+   "level": 3
+  },
+  {
+   "id": "conclusion_treat_open_interest_as_context",
+   "text": "Conclusion: Treat Open Interest As Context",
+   "level": 2
+  }
+ ],
+ "html": "<p><strong>What is open interest?</strong> Open interest is the total number of derivative contracts, such as futures, that are still open and have not been closed or settled. It tells you how many positions are currently open in a market, not how much was traded. In this article, BackComTrader explains the <strong>open interest meaning</strong>, how <strong>open interest vs volume</strong> differs, how to read <strong>rising open interest and price</strong> together, and how <strong>open interest and funding rate</strong> combine into a crowding signal.</p>\n<h2 id=\"what_is_open_interest_a_plain-english_definition\">What Is Open Interest? A Plain-English Definition</h2>\n<figure><img src=\"/assets/img/posts/media/2026/11/what-is-open-interest-plain-english-definition.webp\" alt=\"What is open interest: the count of open futures contracts, with each long and short pair counted once, a stock rather than a flow\" width=\"1920\" height=\"1080\" loading=\"lazy\" decoding=\"async\"><figcaption>What Is Open Interest? A Plain-English Definition</figcaption></figure>\n<p><strong>Open interest (OI) is a running count of contracts that are open at a given moment, so it measures how many positions are still alive.</strong> According to <a href=\"https://www.cmegroup.com/education/courses/introduction-to-futures/open-interest.html\">CME Group's education course</a>, open interest is the total number of futures contracts held by market participants at the end of the trading day, and it is published at the end of each day on regulated futures markets. Crypto derivatives venues apply the same idea, though most show the figure live.</p>\n<p>Every futures contract has two sides: a buyer (long) and a seller (short). The US CFTC explains in its <a href=\"https://www.cftc.gov/MarketReports/CommitmentsofTraders/ExplanatoryNotes/index.htm\">Commitments of Traders notes</a> that open interest is the total of contracts entered into and not yet offset, and that all long open interest equals all short open interest. So OI counts each long-and-short pair once, not twice.</p>\n<p>Three points keep the concept clear:</p>\n<ul><li><strong>It counts open positions:</strong> a contract stays in OI until someone closes it, it is liquidated or it expires.</li><li><strong>It is a stock, not a flow:</strong> it is a balance that rises and falls, like the number of cars parked in a lot.</li><li><strong>It is not a price:</strong> OI says nothing about direction on its own.</li></ul>\n<h3 id=\"how_is_open_interest_calculated\">How Is Open Interest Calculated?</h3>\n<p><strong>Open interest changes only when a trade creates or removes a position.</strong> CME explains that the figure is built by adding contracts from newly opened trades and subtracting contracts from trades that are closed. The result follows four simple cases:</p>\n<div data-block=\"table\"><table><thead><tr><th>What happens</th><th>Effect on OI</th></tr></thead><tbody><tr><td>A new buyer and a new seller open a position</td><td>OI goes up</td></tr><tr><td>An existing long and an existing short both close</td><td>OI goes down</td></tr><tr><td>A new trader takes over an existing position from a trader who exits</td><td>OI stays the same</td></tr><tr><td>One trader closes a position by trading against a trader opening a new one</td><td>OI stays the same</td></tr></tbody></table>\n</div>\n<p><strong>Reference: CME Group, \"Open Interest\", introduction-to-futures course, checked on 3 November 2026.</strong></p>\n<p>The liquidation of a leveraged position also removes contracts from OI. That is why OI often drops sharply in a fast price move, a point we return to below.</p>\n<h2 id=\"open_interest_meaning_in_crypto_futures\">Open Interest Meaning In Crypto Futures</h2>\n<p><strong>In crypto, open interest usually refers to perpetual futures and dated futures, shown either in coin units or in dollar value.</strong> Perpetual contracts have no expiry date, so positions can stay open for weeks and OI can build up without the forced roll-off you see in dated contracts.</p>\n<p>Two details are worth knowing before you read any chart:</p>\n<ul><li><strong>Units differ.</strong> One venue may show OI in contracts, another in coins, another in USD. A rising dollar figure can partly reflect a higher price, not new positions.</li><li><strong>Venues differ.</strong> The OI shown by one exchange covers only that exchange. Aggregator sites add several venues together, and their methods are not identical.</li></ul>\n<h3 id=\"why_do_traders_watch_it\">Why Do Traders Watch It?</h3>\n<p><strong>Traders watch open interest because it shows whether new money is entering a move or an existing move is running out of fuel.</strong> Price alone cannot tell you that. A rally with many fresh positions is a different situation from a rally caused by shorts closing.</p>\n<p>Open interest also hints at how much leverage is in the system. A large number of open leveraged positions means more potential forced selling or buying if price moves against the crowd. For the mechanics behind forced exits, read our guide on <a href=\"/en/how-to-calculate-liquidation-price\">how to calculate liquidation price</a>.</p>\n<h2 id=\"open_interest_vs_volume_what_is_the_difference\">Open Interest Vs Volume: What Is The Difference?</h2>\n<figure><img src=\"/assets/img/posts/media/2026/11/open-interest-vs-volume-difference.webp\" alt=\"Open interest vs volume: volume counts every contract traded while open interest counts only contracts still open, shown through open, transfer and close steps\" width=\"1920\" height=\"1080\" loading=\"lazy\" decoding=\"async\"><figcaption>Open Interest Vs Volume: What Is The Difference?</figcaption></figure>\n<p><strong>Volume counts every contract traded during a period, while open interest counts only the contracts that remain open.</strong> CME states the same split: volume measures trading activity, and open interest measures the positions still outstanding.</p>\n<div data-block=\"table\"><table><thead><tr><th>Point</th><th>Volume</th><th>Open interest</th></tr></thead><tbody><tr><td>What it counts</td><td>Contracts traded in a period</td><td>Contracts still open</td></tr><tr><td>Type of measure</td><td>Flow, resets each period</td><td>Stock, carries forward</td></tr><tr><td>Can it fall?</td><td>It restarts from zero each period</td><td>Yes, when positions close</td></tr><tr><td>Question it answers</td><td>How active was trading?</td><td>How many positions are still alive?</td></tr></tbody></table>\n</div>\n<h3 id=\"a_worked_example\">A Worked Example</h3>\n<p><strong>Imagine a quiet market where nobody holds a position.</strong> Trader A buys 10 contracts from Trader B, who sells 10. Volume is 10 and OI is 10.</p>\n<p>Next, Trader A sells those 10 contracts to Trader C, who buys them. Volume for the period is now 20, but OI is still 10, because the same ten contracts simply changed hands.</p>\n<p>Finally, Trader C and Trader B both close their positions against each other. Volume rises to 30, and OI falls back to 0. This is why high volume with flat OI often means a lot of turnover between traders, not new commitment.</p>\n<h2 id=\"how_to_read_rising_open_interest_price_moves\">How To Read Rising Open Interest Price Moves</h2>\n<figure><img src=\"/assets/img/posts/media/2026/11/how-to-read-rising-open-interest-price-moves.webp\" alt=\"How to read rising open interest and price moves: the four price and open interest combinations, a reading aid and not a rule\" width=\"1920\" height=\"1080\" loading=\"lazy\" decoding=\"async\"><figcaption>How To Read Rising Open Interest Price Moves</figcaption></figure>\n<p><strong>Rising open interest means new positions are being opened, and what it implies depends on which way price is moving.</strong> Many market educators use the four-way grid below as a starting point. Treat it as a reading aid, not a rule, because no pairing is reliable on its own.</p>\n<div data-block=\"table\"><table><thead><tr><th>Price</th><th>Open interest</th><th>Common reading</th></tr></thead><tbody><tr><td>Rising</td><td>Rising</td><td>New money is joining the uptrend; the move has fresh participation</td></tr><tr><td>Rising</td><td>Falling</td><td>Shorts may be closing; the rally has less new support</td></tr><tr><td>Falling</td><td>Rising</td><td>New positions, often shorts, are pressing the downtrend</td></tr><tr><td>Falling</td><td>Falling</td><td>Longs are closing or being liquidated; the sell-off may be maturing</td></tr></tbody></table>\n</div>\n<h3 id=\"rising_price_with_rising_open_interest\">Rising Price With Rising Open Interest</h3>\n<p><strong>When price and OI climb together, traders often read the trend as supported by fresh capital.</strong> That does not make the move safe. New longs can be late buyers, and a crowded long side becomes a source of selling if price turns.</p>\n<h3 id=\"falling_price_with_rising_open_interest\">Falling Price With Rising Open Interest</h3>\n<p><strong>Falling price with rising OI shows that new positions are being opened into a decline.</strong> They may be shorts adding to the trend, or longs averaging down. OI alone cannot say which one it is, so look at other data before you decide.</p>\n<h3 id=\"falling_open_interest_after_a_sharp_move\">Falling Open Interest After A Sharp Move</h3>\n<p><strong>A sudden drop in OI after a big candle often points to liquidations and position closing rather than a new trend.</strong> After the forced selling or buying clears, the market can look calmer simply because fewer leveraged positions remain. Do not assume the move will reverse, because a clearing of positions is not a signal by itself.</p>\n<h2 id=\"open_interest_and_funding_rate_together\">Open Interest And Funding Rate Together</h2>\n<figure><img src=\"/assets/img/posts/media/2026/11/open-interest-and-funding-rate-together.webp\" alt=\"Open interest and funding rate together: rising open interest with positive or negative funding, crowded positioning and falling open interest with near-zero funding\" width=\"1920\" height=\"1080\" loading=\"lazy\" decoding=\"async\"><figcaption>Open Interest And Funding Rate Together</figcaption></figure>\n<p><strong>Open interest shows how large the leveraged crowd is, and the funding rate shows which side of the crowd is paying.</strong> On perpetual futures, funding is the payment exchanged between longs and shorts to keep the contract close to the spot price. When funding is positive, longs pay shorts, and when it is negative, shorts pay longs. If you are new to it, start with our guide on <a href=\"/en/what-is-funding-rate-guide\">what the funding rate is</a>.</p>\n<p>Reading the two together:</p>\n<ul><li><strong>Rising OI with high positive funding:</strong> the market is leaning long and paying for it. A crowded trade like this can be vulnerable to a sharp drop if price slips.</li><li><strong>Rising OI with negative funding:</strong> shorts are building even though they pay to hold. That shows conviction, but it also leaves room for a squeeze if price jumps.</li><li><strong>Falling OI with funding near zero:</strong> leverage is being reduced and the market is less crowded.</li></ul>\n<p>These are probabilities, not predictions. Positioning can stay crowded for a long time.</p>\n<h3 id=\"why_margin_mode_matters\">Why Margin Mode Matters</h3>\n<p><strong>The way your account shares collateral decides how a crowded market can hurt you.</strong> In a fast move, positions can be liquidated even when your idea was right. Learn the difference in our article on <a href=\"/en/cross-margin-vs-isolated-margin\">cross margin vs isolated margin</a> before you trade leveraged products.</p>\n<h2 id=\"limits_of_open_interest_as_a_signal\">Limits Of Open Interest As A Signal</h2>\n<p><strong>Open interest is context, not a trading signal, and it has clear blind spots.</strong> Keep these limits in mind:</p>\n<ol><li><strong>No direction.</strong> OI cannot tell you whether the new positions are long or short, only that they exist.</li><li><strong>No view of the trader.</strong> A hedge and a speculative bet look identical in the number.</li><li><strong>Unit and venue effects.</strong> A rise measured in USD can come from price alone, and one venue never shows the whole market.</li><li><strong>Data delays.</strong> Different sources update at different speeds, so compare timestamps.</li><li><strong>Noise around expiries.</strong> Dated contracts reduce OI as they settle, which can look like a market signal when it is not.</li></ol>\n<p>Combine OI with price structure, funding and your own risk limits, and never size a position on one indicator.</p>\n<h2 id=\"how_to_use_open_interest_in_a_simple_routine\">How To Use Open Interest In A Simple Routine</h2>\n<p><strong>A simple routine keeps open interest in its place as one input among several.</strong> Try this checklist:</p>\n<ol><li><strong>Check units and venue</strong> so you know what the chart measures.</li><li><strong>Compare OI with price</strong> using the four-way grid above.</li><li><strong>Look at funding</strong> to see which side is crowded.</li><li><strong>Note the leverage risk</strong> and keep your own position sized so a forced exit would not hurt badly.</li><li><strong>Write down your reading and review it later</strong> to learn which setups worked for you.</li></ol>\n<p>Leveraged futures can lose money quickly, and most of this data describes the past, not the next candle.</p>\n<h2 id=\"frequently_asked_questions_faq_about_open_interest\">Frequently Asked Questions (FAQ) About Open Interest</h2>\n<div data-block=\"faq\"><details open><summary><h3 id=\"what_is_open_interest_in_simple_words\">What Is Open Interest In Simple Words?</h3>\n</summary><div data-role=\"answer\"><p>Open interest is the number of futures or perpetual contracts that are still open and not yet closed or settled. It shows how many positions exist in a market at a given moment. A higher number means more positions are alive, but it does not say whether they are long or short.</p>\n</div>\n</details>\n<details><summary><h3 id=\"is_high_open_interest_bullish_or_bearish\">Is High Open Interest Bullish Or Bearish?</h3>\n</summary><div data-role=\"answer\"><p>Neither on its own. High or rising OI shows that many positions are open, not which direction they favour. Read it with price and funding: rising price with rising OI can indicate fresh participation, while the same OI with extreme funding can point to a crowded trade.</p>\n</div>\n</details>\n<details><summary><h3 id=\"what_is_the_difference_between_open_interest_and_volume\">What Is The Difference Between Open Interest And Volume?</h3>\n</summary><div data-role=\"answer\"><p>Volume counts all contracts traded in a period, and open interest counts only the contracts that remain open. If two traders swap an existing position, volume increases but open interest does not change. Volume is a measure of activity; open interest is a measure of outstanding commitment.</p>\n</div>\n</details>\n<details><summary><h3 id=\"why_does_open_interest_fall_during_a_crash\">Why Does Open Interest Fall During A Crash?</h3>\n</summary><div data-role=\"answer\"><p>Open interest falls when positions close, and a crash forces many to close through liquidations. When leveraged longs hit their liquidation price, their contracts are removed from the market, so the total drops. A fall in OI after a crash usually reflects cleared positions, not a new trend.</p>\n</div>\n</details>\n<details><summary><h3 id=\"where_can_i_find_open_interest_data\">Where Can I Find Open Interest Data?</h3>\n</summary><div data-role=\"answer\"><p>Most derivatives exchanges show open interest on the page for each futures contract, and several data sites aggregate figures across venues. Check which units and exchanges a chart covers, because a mismatch can make two sources look very different.</p>\n</div>\n</details>\n</div>\n<h2 id=\"conclusion_treat_open_interest_as_context\">Conclusion: Treat Open Interest As Context</h2>\n<p><strong>What is open interest? It is a count of positions that are still open, and it helps you judge whether a price move has new participation behind it.</strong> Pair it with price, funding and a clear risk limit, and remember that it shows size, not direction. BackComTrader publishes this guide for education, so practise reading the data before you risk real money.</p>\n<blockquote><p><strong>Disclaimer:</strong> This content is compiled by BackComTrader for information only and is not investment advice. Crypto derivatives carry a high risk of loss, including the loss of your whole deposit. Rules and taxes differ by country, so check the requirements that apply to you before trading.</p>\n</blockquote>\n<aside data-block=\"top-brokers\" aria-label=\"Top Trusted Forex Brokers 2026\"><p data-role=\"badge\">★ Recommended</p>\n<p data-role=\"title\">Top Trusted Forex Brokers 2026</p>\n<ul><li><a href=\"https://go.backcom.io/exness\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/01/exness.webp\" alt=\"Exness\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Exness</strong><span data-role=\"rating\">4.9</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://go.backcom.io/xm\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/12/xm.webp\" alt=\"XM\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>XM</strong><span data-role=\"rating\">4.8</span><span data-role=\"label\">90% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://go.backcom.io/hfm\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/05/hfm.webp\" alt=\"HFM\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>HFM</strong><span data-role=\"rating\">4.7</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://go.backcom.io/vantage\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/03/idQAXq_VIl_logos.webp\" alt=\"Vantage\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Vantage</strong><span data-role=\"rating\">4.6</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://ic.com/?camp=95095\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/08/ICMarkets.webp\" alt=\"IC Markets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>IC Markets</strong><span data-role=\"rating\">4.6</span><span data-role=\"label\">$4 / lot Rebate</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://vtm.pro/la5-com/vi/0kpZyuRX\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/04/vtmarkets.webp\" alt=\"VTMarkets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>VTMarkets</strong><span data-role=\"rating\">4.5</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://go.backcom.io/ecmarkets\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/04/ec-markets.webp\" alt=\"ECMarkets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>ECMarkets</strong><span data-role=\"rating\">4.4</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://ultgo.com/la-com/ENGLISH/BX0KiiF3\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/12/ultima.webp\" alt=\"Ultima\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Ultima</strong><span data-role=\"rating\">4.4</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li></ul>\n</aside>",
+ "faq": [
+  {
+   "q": "What Is Open Interest In Simple Words?",
+   "a": "Open interest is the number of futures or perpetual contracts that are still open and not yet closed or settled. It shows how many positions exist in a market at a given moment. A higher number means more positions are alive, but it does not say whether they are long or short."
+  },
+  {
+   "q": "Is High Open Interest Bullish Or Bearish?",
+   "a": "Neither on its own. High or rising OI shows that many positions are open, not which direction they favour. Read it with price and funding: rising price with rising OI can indicate fresh participation, while the same OI with extreme funding can point to a crowded trade."
+  },
+  {
+   "q": "What Is The Difference Between Open Interest And Volume?",
+   "a": "Volume counts all contracts traded in a period, and open interest counts only the contracts that remain open. If two traders swap an existing position, volume increases but open interest does not change. Volume is a measure of activity; open interest is a measure of outstanding commitment."
+  },
+  {
+   "q": "Why Does Open Interest Fall During A Crash?",
+   "a": "Open interest falls when positions close, and a crash forces many to close through liquidations. When leveraged longs hit their liquidation price, their contracts are removed from the market, so the total drops. A fall in OI after a crash usually reflects cleared positions, not a new trend."
+  },
+  {
+   "q": "Where Can I Find Open Interest Data?",
+   "a": "Most derivatives exchanges show open interest on the page for each futures contract, and several data sites aggregate figures across venues. Check which units and exchanges a chart covers, because a mismatch can make two sources look very different."
+  }
+ ],
+ "related": [
+  "support-and-resistance-identify-zones",
+  "rsi-indicator-how-to-use-rsi",
+  "price-gap-forex-weekend-gap"
+ ],
+ "alternates": {
+  "vi": "/vi/open-interest-la-gi-cach-doc-futures-crypto",
+  "en": "/en/what-is-open-interest-crypto-futures"
+ },
+ "blocks": [
+  "faq",
+  "table",
+  "top-brokers"
+ ],
+ "source": "https://backcom.io/en/what-is-open-interest-crypto-futures",
+ "listReadingMinutes": 11,
+ "images": [
+  "/assets/img/posts/media/2026/11/what-is-open-interest-plain-english-definition.webp",
+  "/assets/img/posts/media/2026/11/open-interest-vs-volume-difference.webp",
+  "/assets/img/posts/media/2026/11/how-to-read-rising-open-interest-price-moves.webp",
+  "/assets/img/posts/media/2026/11/open-interest-and-funding-rate-together.webp",
+  "/assets/img/posts/uploads/2026/01/exness.webp",
+  "/assets/img/posts/uploads/2025/12/xm.webp",
+  "/assets/img/posts/uploads/2025/05/hfm.webp",
+  "/assets/img/posts/uploads/2026/03/idQAXq_VIl_logos.webp",
+  "/assets/img/posts/uploads/2026/08/ICMarkets.webp",
+  "/assets/img/posts/uploads/2026/04/vtmarkets.webp",
+  "/assets/img/posts/uploads/2026/04/ec-markets.webp",
+  "/assets/img/posts/uploads/2025/12/ultima.webp"
+ ]
+}

@@ -1,0 +1,464 @@
+[
+ {
+  "name": "rebate",
+  "group": "rebate",
+  "use": "Hoàn phí: signature icon (coin + return arrow)",
+  "file": "rebate.svg"
+ },
+ {
+  "name": "payout",
+  "group": "rebate",
+  "use": "Thanh toán hoàn phí / rút tiền",
+  "file": "payout.svg"
+ },
+ {
+  "name": "wallet",
+  "group": "rebate",
+  "use": "Ví Backcom",
+  "file": "wallet.svg"
+ },
+ {
+  "name": "percent",
+  "group": "rebate",
+  "use": "Tỷ lệ hoàn (100% hoa hồng IB)",
+  "file": "percent.svg"
+ },
+ {
+  "name": "coins",
+  "group": "rebate",
+  "use": "Số tiền đã hoàn / tiền mặt",
+  "file": "coins.svg"
+ },
+ {
+  "name": "infinity",
+  "group": "rebate",
+  "use": "Hoàn phí trọn đời",
+  "file": "infinity.svg"
+ },
+ {
+  "name": "lightning",
+  "group": "rebate",
+  "use": "Tự động / tức thì",
+  "file": "lightning.svg"
+ },
+ {
+  "name": "calendar-check",
+  "group": "rebate",
+  "use": "Chu kỳ trả (hàng ngày)",
+  "file": "calendar-check.svg"
+ },
+ {
+  "name": "forex",
+  "group": "markets",
+  "use": "Sàn Forex (menu, danh mục)",
+  "file": "forex.svg"
+ },
+ {
+  "name": "crypto",
+  "group": "markets",
+  "use": "Sàn Crypto (menu, danh mục)",
+  "file": "crypto.svg"
+ },
+ {
+  "name": "broker",
+  "group": "markets",
+  "use": "Sàn giao dịch / đối tác",
+  "file": "broker.svg"
+ },
+ {
+  "name": "candles",
+  "group": "markets",
+  "use": "Mô hình nến Nhật",
+  "file": "candles.svg"
+ },
+ {
+  "name": "chart",
+  "group": "markets",
+  "use": "Biểu đồ giao dịch (tools/chart)",
+  "file": "chart.svg"
+ },
+ {
+  "name": "trend-up",
+  "group": "markets",
+  "use": "Tăng / giao dịch & nhận hoàn",
+  "file": "trend-up.svg"
+ },
+ {
+  "name": "gauge",
+  "group": "markets",
+  "use": "Chỉ số Sợ hãi & Tham lam",
+  "file": "gauge.svg"
+ },
+ {
+  "name": "compare",
+  "group": "markets",
+  "use": "So sánh hoàn phí các sàn",
+  "file": "compare.svg"
+ },
+ {
+  "name": "spread",
+  "group": "markets",
+  "use": "Spread / chênh lệch",
+  "file": "spread.svg"
+ },
+ {
+  "name": "layers",
+  "group": "markets",
+  "use": "Khối lượng (lot)",
+  "file": "layers.svg"
+ },
+ {
+  "name": "leverage",
+  "group": "markets",
+  "use": "Đòn bẩy / thông số tài khoản",
+  "file": "leverage.svg"
+ },
+ {
+  "name": "monitor",
+  "group": "markets",
+  "use": "Nền tảng MT4 / MT5 / WebTrader",
+  "file": "monitor.svg"
+ },
+ {
+  "name": "target",
+  "group": "markets",
+  "use": "Quản lý rủi ro / khối lượng vào lệnh",
+  "file": "target.svg"
+ },
+ {
+  "name": "vip",
+  "group": "products",
+  "use": "VIP Program (Whale/VIP)",
+  "file": "vip.svg"
+ },
+ {
+  "name": "crown",
+  "group": "products",
+  "use": "Private Club",
+  "file": "crown.svg"
+ },
+ {
+  "name": "gift",
+  "group": "products",
+  "use": "Khuyến mãi / bonus",
+  "file": "gift.svg"
+ },
+ {
+  "name": "ticket",
+  "group": "products",
+  "use": "Sự kiện / lucky draw / referral voucher",
+  "file": "ticket.svg"
+ },
+ {
+  "name": "megaphone",
+  "group": "products",
+  "use": "Sự kiện sàn / thông báo khuyến mãi",
+  "file": "megaphone.svg"
+ },
+ {
+  "name": "trophy",
+  "group": "products",
+  "use": "Top Partner / bảng xếp hạng / V-Race",
+  "file": "trophy.svg"
+ },
+ {
+  "name": "account-check",
+  "group": "products",
+  "use": "Kiểm tra tài khoản đã về Backcom chưa",
+  "file": "account-check.svg"
+ },
+ {
+  "name": "app",
+  "group": "products",
+  "use": "Backcom App",
+  "file": "app.svg"
+ },
+ {
+  "name": "bot",
+  "group": "products",
+  "use": "Telegram bot / trợ lý tự động",
+  "file": "bot.svg"
+ },
+ {
+  "name": "ea",
+  "group": "products",
+  "use": "EA Bot / LamboEA",
+  "file": "ea.svg"
+ },
+ {
+  "name": "copy-trade",
+  "group": "products",
+  "use": "Copy Trade",
+  "file": "copy-trade.svg"
+ },
+ {
+  "name": "academy",
+  "group": "products",
+  "use": "Academy / kiến thức",
+  "file": "academy.svg"
+ },
+ {
+  "name": "book",
+  "group": "products",
+  "use": "Thư viện sách (library)",
+  "file": "book.svg"
+ },
+ {
+  "name": "blog",
+  "group": "products",
+  "use": "Blog / bài viết",
+  "file": "blog.svg"
+ },
+ {
+  "name": "video",
+  "group": "products",
+  "use": "Video hướng dẫn",
+  "file": "video.svg"
+ },
+ {
+  "name": "calculator",
+  "group": "products",
+  "use": "Máy tính hoàn phí / khối lượng",
+  "file": "calculator.svg"
+ },
+ {
+  "name": "calendar",
+  "group": "products",
+  "use": "Lịch kinh tế",
+  "file": "calendar.svg"
+ },
+ {
+  "name": "clock",
+  "group": "products",
+  "use": "Giờ giao dịch Forex",
+  "file": "clock.svg"
+ },
+ {
+  "name": "globe",
+  "group": "products",
+  "use": "Phiên giao dịch / ngôn ngữ",
+  "file": "globe.svg"
+ },
+ {
+  "name": "shield-check",
+  "group": "trust",
+  "use": "Bảo mật / uy tín / có giấy phép",
+  "file": "shield-check.svg"
+ },
+ {
+  "name": "license",
+  "group": "trust",
+  "use": "Giấy phép (CySEC, FCA, FSA…)",
+  "file": "license.svg"
+ },
+ {
+  "name": "eye",
+  "group": "trust",
+  "use": "Minh bạch / theo dõi realtime",
+  "file": "eye.svg"
+ },
+ {
+  "name": "lock",
+  "group": "trust",
+  "use": "An toàn dữ liệu",
+  "file": "lock.svg"
+ },
+ {
+  "name": "star",
+  "group": "trust",
+  "use": "Đánh giá / chấm điểm",
+  "file": "star.svg"
+ },
+ {
+  "name": "community",
+  "group": "trust",
+  "use": "Cộng đồng trader",
+  "file": "community.svg"
+ },
+ {
+  "name": "partner",
+  "group": "trust",
+  "use": "Hợp tác / đối tác (IB, KOL)",
+  "file": "partner.svg"
+ },
+ {
+  "name": "support",
+  "group": "trust",
+  "use": "Hỗ trợ 24/7",
+  "file": "support.svg"
+ },
+ {
+  "name": "chat",
+  "group": "trust",
+  "use": "Liên hệ / chat",
+  "file": "chat.svg"
+ },
+ {
+  "name": "send",
+  "group": "trust",
+  "use": "Telegram (kênh hỗ trợ)",
+  "file": "send.svg"
+ },
+ {
+  "name": "mail",
+  "group": "trust",
+  "use": "Email hỗ trợ",
+  "file": "mail.svg"
+ },
+ {
+  "name": "phone",
+  "group": "trust",
+  "use": "Zalo / hotline",
+  "file": "phone.svg"
+ },
+ {
+  "name": "user-plus",
+  "group": "steps",
+  "use": "Bước 1: Đăng ký tài khoản",
+  "file": "user-plus.svg"
+ },
+ {
+  "name": "link",
+  "group": "steps",
+  "use": "Bước 2: Liên kết UID",
+  "file": "link.svg"
+ },
+ {
+  "name": "receive",
+  "group": "steps",
+  "use": "Bước 3: Giao dịch & nhận hoàn",
+  "file": "receive.svg"
+ },
+ {
+  "name": "user",
+  "group": "ui",
+  "use": "Đăng nhập / tài khoản",
+  "file": "user.svg"
+ },
+ {
+  "name": "arrow-right",
+  "group": "ui",
+  "use": "CTA, liên kết",
+  "file": "arrow-right.svg"
+ },
+ {
+  "name": "arrow-up-right",
+  "group": "ui",
+  "use": "Liên kết ngoài",
+  "file": "arrow-up-right.svg"
+ },
+ {
+  "name": "external",
+  "group": "ui",
+  "use": "Mở tab mới",
+  "file": "external.svg"
+ },
+ {
+  "name": "chevron-down",
+  "group": "ui",
+  "use": "Dropdown, FAQ",
+  "file": "chevron-down.svg"
+ },
+ {
+  "name": "chevron-right",
+  "group": "ui",
+  "use": "Breadcrumb, list",
+  "file": "chevron-right.svg"
+ },
+ {
+  "name": "check",
+  "group": "ui",
+  "use": "Đã có / ưu điểm",
+  "file": "check.svg"
+ },
+ {
+  "name": "close",
+  "group": "ui",
+  "use": "Đóng / nhược điểm",
+  "file": "close.svg"
+ },
+ {
+  "name": "plus",
+  "group": "ui",
+  "use": "Mở rộng",
+  "file": "plus.svg"
+ },
+ {
+  "name": "minus",
+  "group": "ui",
+  "use": "Thu gọn",
+  "file": "minus.svg"
+ },
+ {
+  "name": "menu",
+  "group": "ui",
+  "use": "Menu mobile",
+  "file": "menu.svg"
+ },
+ {
+  "name": "search",
+  "group": "ui",
+  "use": "Tìm kiếm",
+  "file": "search.svg"
+ },
+ {
+  "name": "copy",
+  "group": "ui",
+  "use": "Sao chép mã giới thiệu",
+  "file": "copy.svg"
+ },
+ {
+  "name": "sun",
+  "group": "ui",
+  "use": "Chế độ sáng",
+  "file": "sun.svg"
+ },
+ {
+  "name": "moon",
+  "group": "ui",
+  "use": "Chế độ tối",
+  "file": "moon.svg"
+ },
+ {
+  "name": "info",
+  "group": "ui",
+  "use": "Ghi chú",
+  "file": "info.svg"
+ },
+ {
+  "name": "help",
+  "group": "ui",
+  "use": "Hỏi đáp / FAQ",
+  "file": "help.svg"
+ },
+ {
+  "name": "alert",
+  "group": "ui",
+  "use": "Cảnh báo rủi ro",
+  "file": "alert.svg"
+ },
+ {
+  "name": "play",
+  "group": "ui",
+  "use": "Phát video",
+  "file": "play.svg"
+ },
+ {
+  "name": "download",
+  "group": "ui",
+  "use": "Tải xuống",
+  "file": "download.svg"
+ },
+ {
+  "name": "filter",
+  "group": "ui",
+  "use": "Lọc",
+  "file": "filter.svg"
+ },
+ {
+  "name": "sort",
+  "group": "ui",
+  "use": "Sắp xếp",
+  "file": "sort.svg"
+ }
+]

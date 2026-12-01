@@ -1,0 +1,236 @@
+{
+ "slug": "vantage-bi-chan-truy-cap-dns-chrome",
+ "lang": "vi",
+ "url": "/vi/vantage-bi-chan-truy-cap-dns-chrome",
+ "title": "Vantage Bị Chặn? Cách Truy Cập Bằng DNS 1.1.1.1 Trên Google Chrome",
+ "seoTitle": "Vantage Bị Chặn? Cách Truy Cập Bằng DNS 1.1.1.1 Trên Chrome",
+ "description": "Hướng dẫn xử lý khi Vantage bị chặn: đổi DNS Chrome sang DNS 1.1.1.1 của Cloudflare trong 5 bước, cách đổi DNS trên Android, iPhone và khi vẫn lỗi.",
+ "excerpt": "Hướng dẫn xử lý khi Vantage bị chặn tại Việt Nam: nguyên nhân ở tầng DNS, cách truy…",
+ "category": "huong-dan",
+ "categoryName": "Hướng Dẫn Sàn",
+ "categories": [
+  "huong-dan",
+  "forex",
+  "vantage"
+ ],
+ "tags": [
+  "Forex",
+  "Vantage"
+ ],
+ "author": "mrdat",
+ "reviewer": "",
+ "published": "2026-10-01",
+ "updated": "2026-10-01",
+ "publishedAt": "2026-10-01T11:18:06+00:00",
+ "updatedAt": "2026-10-01T11:43:09+00:00",
+ "readingMinutes": 14,
+ "cover": "/assets/img/posts/uploads/2026/09/vantage-bi-chan-cach-truy-cap-dns-1111-chrome-768x432.webp",
+ "coverAlt": "Vantage Bị Chặn? Cách Truy Cập Bằng DNS 1.1.1.1 Trên Google Chrome",
+ "coverCard": "/assets/img/posts/uploads/2026/09/vantage-bi-chan-cach-truy-cap-dns-1111-chrome-300x169.webp",
+ "summaryLabel": "Tóm tắt",
+ "summary": "Hướng dẫn xử lý khi Vantage bị chặn tại Việt Nam: nguyên nhân ở tầng DNS, cách truy cập Vantage bằng DNS 1.1.1.1 của Cloudflare trên Chrome, Android, iPhone và cách nhận biết trang Vantage giả mạo.",
+ "toc": [
+  {
+   "id": "vi-sao-vantage-bi-chan",
+   "text": "Vì Sao Vantage Bị Chặn Ở Việt Nam? Chẩn Đoán Trong 30 Giây",
+   "level": 2
+  },
+  {
+   "id": "cach_kiem_tra_nhanh_co_phai_nha_mang_chan_dns_khong",
+   "text": "Cách Kiểm Tra Nhanh Có Phải Nhà Mạng Chặn DNS Không",
+   "level": 3
+  },
+  {
+   "id": "doi-dns-chrome-la-gi",
+   "text": "Đổi DNS 1.1.1.1 Trên Chrome Là Gì? Vì Sao Khôi Phục Được Truy Cập",
+   "level": 2
+  },
+  {
+   "id": "cach-truy-cap-vantage-5-buoc",
+   "text": "Cách Truy Cập Vantage: Bật DNS 1.1.1.1 Trên Chrome Trong 5 Bước",
+   "level": 2
+  },
+  {
+   "id": "buoc_1_mo_cai_dat_chrome",
+   "text": "Bước 1: Mở Cài Đặt Chrome",
+   "level": 3
+  },
+  {
+   "id": "buoc_2_vao_quyen_rieng_tu_va_bao_mat_-_bao_mat",
+   "text": "Bước 2: Vào Quyền Riêng Tư Và Bảo Mật → Bảo Mật",
+   "level": 3
+  },
+  {
+   "id": "buoc_3_bat_su_dung_dns_bao_mat",
+   "text": "Bước 3: Bật “Sử Dụng DNS Bảo Mật”",
+   "level": 3
+  },
+  {
+   "id": "buoc_4_doi_dns_1111_tren_chrome_bang_danh_sach_co_san_hoac_tuy_chinh",
+   "text": "Bước 4: Đổi DNS 1.1.1.1 Trên Chrome Bằng Danh Sách Có Sẵn Hoặc Tùy Chỉnh",
+   "level": 3
+  },
+  {
+   "id": "buoc_5_tai_lai_trang_vantage",
+   "text": "Bước 5: Tải Lại Trang Vantage",
+   "level": 3
+  },
+  {
+   "id": "kiem_tra_dns_1111_da_hoat_dong_chua",
+   "text": "Kiểm Tra DNS 1.1.1.1 Đã Hoạt Động Chưa",
+   "level": 3
+  },
+  {
+   "id": "meo_doi_dns_ca_windowsmacos_thay_vi_chi_chrome",
+   "text": "Mẹo: Đổi DNS Cả Windows/macOS Thay Vì Chỉ Chrome",
+   "level": 3
+  },
+  {
+   "id": "doi-dns-tren-dien-thoai",
+   "text": "Đổi DNS 1.1.1.1 Trên Điện Thoại (Android Và iPhone)",
+   "level": 2
+  },
+  {
+   "id": "tren_android_chrome_co_san_dns_bao_mat_hoac_dung_dns_rieng_toan_may",
+   "text": "Trên Android: Chrome Có Sẵn DNS Bảo Mật Hoặc Dùng DNS Riêng Toàn Máy",
+   "level": 3
+  },
+  {
+   "id": "tren_iphone_dung_ung_dung_1111_hoac_doi_dns_wi-fi",
+   "text": "Trên iPhone: Dùng Ứng Dụng 1.1.1.1 Hoặc Đổi DNS Wi-Fi",
+   "level": 3
+  },
+  {
+   "id": "van-khong-vao-duoc-vantage",
+   "text": "Vantage Không Vào Được? 5 Cách Xử Lý Tiếp Theo",
+   "level": 2
+  },
+  {
+   "id": "1_xoa_cache_dns_va_cache_trinh_duyet",
+   "text": "1. Xóa Cache DNS Và Cache Trình Duyệt",
+   "level": 3
+  },
+  {
+   "id": "2_neu_chinh_1111_bi_chan_dung_1001_google_dns_hoac_url_doh",
+   "text": "2. Nếu Chính 1.1.1.1 Bị Chặn: Dùng 1.0.0.1, Google DNS Hoặc URL DoH",
+   "level": 3
+  },
+  {
+   "id": "3_dung_app_vantage_thay_cho_web",
+   "text": "3. Dùng App Vantage Thay Cho Web",
+   "level": 3
+  },
+  {
+   "id": "4_giao_dich_qua_mt4mt5tradingview_-_lenh_dang_mo_khong_tu_mat",
+   "text": "4. Giao Dịch Qua MT4/MT5/TradingView — Lệnh Đang Mở Không Tự Mất",
+   "level": 3
+  },
+  {
+   "id": "5_dung_ung_dung_1111_voi_warp_hoac_vpn_va_lien_he_ho_tro",
+   "text": "5. Dùng Ứng Dụng 1.1.1.1 Với WARP Hoặc VPN Và Liên Hệ Hỗ Trợ",
+   "level": 3
+  },
+  {
+   "id": "canh-bao-trang-gia-mao",
+   "text": "Cảnh Báo: Không Đăng Nhập Vào Trang Giả Mạo Vantage Khi Tìm “Link Mới”",
+   "level": 2
+  },
+  {
+   "id": "cau-hoi-thuong-gap",
+   "text": "Câu Hỏi Thường Gặp (FAQ)",
+   "level": 2
+  },
+  {
+   "id": "doi_dns_1111_tren_chrome_co_hop_phap_va_an_toan_khong",
+   "text": "Đổi DNS 1.1.1.1 Trên Chrome Có Hợp Pháp Và An Toàn Không?",
+   "level": 3
+  },
+  {
+   "id": "dns_1111_co_lam_cham_mang_hoac_anh_huong_khop_lenh_khong",
+   "text": "DNS 1.1.1.1 Có Làm Chậm Mạng Hoặc Ảnh Hưởng Khớp Lệnh Không?",
+   "level": 3
+  },
+  {
+   "id": "vantage_khong_vao_duoc_co_anh_huong_den_tien_va_lenh_dang_mo_khong",
+   "text": "Vantage Không Vào Được Có Ảnh Hưởng Đến Tiền Và Lệnh Đang Mở Không?",
+   "level": 3
+  },
+  {
+   "id": "app_vantage_co_dung_duoc_khi_web_bi_chan_khong",
+   "text": "App Vantage Có Dùng Được Khi Web Bị Chặn Không?",
+   "level": 3
+  },
+  {
+   "id": "da_doi_dns_ma_vantage_van_bi_chan_thi_lam_sao",
+   "text": "Đã Đổi DNS Mà Vantage Vẫn Bị Chặn Thì Làm Sao?",
+   "level": 3
+  },
+  {
+   "id": "ket-luan",
+   "text": "Kết Luận",
+   "level": 2
+  }
+ ],
+ "html": "<p><strong>Cập nhật lần cuối: 22/09/2026</strong></p>\n<p>Đang có lệnh mở mà <strong>Vantage bị chặn</strong>, Chrome báo “Không thể truy cập trang web này” — tình huống này có thể xảy ra theo từng nhà mạng và thường không liên quan đến tài khoản của bạn. Nguyên nhân phổ biến là truy vấn tên miền bị chặn ở tầng DNS, vì vậy bạn có thể vào lại bằng cách đổi DNS Chrome mà không cần cài thêm phần mềm. Bài viết hướng dẫn <strong>cách truy cập Vantage</strong> trên máy tính và điện thoại, kèm các phương án xử lý khi <strong>Vantage không vào được</strong> dù đã đổi DNS.</p>\n<h2 id=\"vi-sao-vantage-bi-chan\">Vì Sao Vantage Bị Chặn Ở Việt Nam? Chẩn Đoán Trong 30 Giây</h2>\n<p><strong>Vantage bị chặn</strong> ở Việt Nam thường do nhà mạng không phân giải hoặc trả về kết quả sai đối với tên miền <code>vantagemarkets.com</code>. Website có thể không mở, nhưng tài khoản, số dư và lệnh đang chạy trên máy chủ giao dịch không tự thay đổi. Khi lỗi nằm ở DNS, chuyển sang Cloudflare 1.1.1.1 thường giúp khôi phục truy cập.</p>\n<p>Tình trạng có thể khác nhau giữa Viettel, VNPT, FPT, Wi-Fi và 4G. Một mạng không truy cập được không đồng nghĩa Vantage ngừng hoạt động toàn hệ thống. Việt Nam chưa cấp phép cho các sàn forex quốc tế hoạt động như sàn giao dịch trong nước, vì vậy tên miền có thể bị hạn chế mà không báo trước.</p>\n<figure><div data-block=\"table\"><table><tbody><tr><th>Triệu chứng</th><th>Nguyên nhân có thể</th><th>Cách xử lý ưu tiên</th></tr><tr><td>Chrome báo <code>DNS_PROBE_FINISHED_NXDOMAIN</code> hoặc “Không thể truy cập trang web này”, nhưng 4G hay mạng khác vẫn vào được</td><td>DNS của nhà mạng không phân giải tên miền</td><td>Bật DNS bảo mật Cloudflare trong Chrome</td></tr><tr><td>Trang tải liên tục, mọi mạng và thiết bị đều lỗi</td><td>Vantage bảo trì hoặc gặp sự cố hệ thống</td><td>Kiểm tra thông báo trong ứng dụng và chờ xác nhận</td></tr><tr><td>Website mở bình thường nhưng Client Portal báo sai mật khẩu, OTP hoặc khóa đăng nhập</td><td>Sự cố tài khoản, không phải chặn DNS</td><td>Đặt lại mật khẩu hoặc liên hệ hỗ trợ Vantage</td></tr><tr><td>MT4/MT5 vẫn nhận báo giá và khớp lệnh, chỉ website lỗi</td><td>Chỉ tên miền web bị ảnh hưởng</td><td>Dùng nền tảng giao dịch, ứng dụng hoặc đổi DNS</td></tr></tbody></table>\n</div>\n</figure>\n<p>Để đánh giá pháp lý, giấy phép và cơ chế bảo vệ tiền khách hàng, hãy xem bài <a href=\"/vi/vantage-co-uy-tin-khong\">Vantage có uy tín không</a>. Website lỗi không đủ để kết luận tài khoản có vấn đề.</p>\n<h3 id=\"cach_kiem_tra_nhanh_co_phai_nha_mang_chan_dns_khong\">Cách Kiểm Tra Nhanh Có Phải Nhà Mạng Chặn DNS Không</h3>\n<p>Trước tiên, tắt Wi-Fi và mở lại trang bằng 4G/5G. Nếu một kết nối vào được còn kết nối kia báo lỗi, khả năng cao vấn đề nằm ở mạng hoặc DNS đang dùng. Bạn cũng có thể mở <code>chrome://net-internals/#dns</code> để xóa bản ghi cũ rồi thử lại.</p>\n<p>Nếu <code>1.1.1.1/help</code> cũng không mở, có thể chính dịch vụ 1.1.1.1 đang bị mạng hiện tại hạn chế. Khi đó, dùng Google Public DNS hoặc URL DoH tùy chỉnh theo phần xử lý lỗi.</p>\n<h2 id=\"doi-dns-chrome-la-gi\">Đổi DNS 1.1.1.1 Trên Chrome Là Gì? Vì Sao Khôi Phục Được Truy Cập</h2>\n<figure><img width=\"1024\" height=\"576\" src=\"/assets/img/posts/uploads/2026/09/doi-dns-chrome-la-gi-dns-1111-khoi-phuc-truy-cap-1024x576.webp\" alt=\"Đổi DNS Chrome là gì và vì sao DNS 1.1.1.1 khôi phục được truy cập khi DNS nhà mạng trả sai địa chỉ\" loading=\"lazy\" decoding=\"async\"><figcaption><em>DNS nhà mạng trả sai địa chỉ gây lỗi phân giải tên miền; DNS 1.1.1.1 trả đúng và mở lại kết nối.</em></figcaption></figure>\n<p>DNS có thể hiểu như danh bạ của Internet: nó chuyển tên miền dễ nhớ thành địa chỉ máy chủ. Nếu DNS mặc định trả về kết quả sai hoặc không có kết quả, Chrome sẽ báo website không tồn tại dù máy chủ thực tế vẫn hoạt động.</p>\n<p>Tính năng “Sử dụng DNS bảo mật” của Chrome gửi truy vấn qua DNS over HTTPS (DoH). Truy vấn được mã hóa và chuyển trực tiếp tới nhà cung cấp mà bạn chọn, chẳng hạn Cloudflare, thay vì chỉ dựa vào DNS mặc định của nhà mạng. Theo <a href=\"https://developers.cloudflare.com/1.1.1.1/setup/\" target=\"_blank\" rel=\"noopener\">tài liệu cài đặt chính thức của Cloudflare</a>, 1.1.1.1 và 1.0.0.1 là hai địa chỉ DNS công cộng; Google Public DNS 8.8.8.8 có thể dùng làm phương án dự phòng.</p>\n<p><strong>Đổi DNS Chrome</strong> sang 1.1.1.1 có thể khắc phục lỗi phân giải tên miền, nhưng không xử lý lỗi máy chủ, tài khoản bị khóa hay mật khẩu sai. Cách này cũng áp dụng khi <a href=\"/vi/exness-bi-chan-truy-cap-dns-chrome\">Exness bị chặn</a> hoặc <a href=\"/vi/xm-bi-chan-truy-cap-dns-chrome\">XM bị chặn</a>.</p>\n<h2 id=\"cach-truy-cap-vantage-5-buoc\">Cách Truy Cập Vantage: Bật DNS 1.1.1.1 Trên Chrome Trong 5 Bước</h2>\n<figure><img width=\"1024\" height=\"576\" src=\"/assets/img/posts/uploads/2026/09/cach-truy-cap-vantage-bat-dns-1111-tren-chrome-1024x576.webp\" alt=\"Cách truy cập Vantage bằng cách bật DNS 1.1.1.1 của Cloudflare trên Chrome trong 5 bước\" loading=\"lazy\" decoding=\"async\"><figcaption><em>Cách truy cập Vantage: bật DNS bảo mật và chọn Cloudflare 1.1.1.1 trong cài đặt Chrome.</em></figcaption></figure>\n<p>Dưới đây là <strong>cách truy cập Vantage</strong> khi lỗi xuất phát từ DNS. Tên menu có thể đổi nhẹ theo phiên bản Chrome.</p>\n<p>Nếu muốn xem thao tác trực tiếp trước khi làm theo, video dưới đây hướng dẫn <strong>cách truy cập</strong> website khi bị chặn kết nối:</p>\n<figure data-block=\"video\"><iframe title=\"Hướ́ng Dẫn Truy Cập Website Khi Bị Chặn Kết Nối | Backcom Insight | Backcom.io\" width=\"800\" height=\"450\" src=\"https://www.youtube-nocookie.com/embed/33YdMP0W4WE?feature=oembed\" allow=\"accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share\" referrerpolicy=\"strict-origin-when-cross-origin\" allowfullscreen loading=\"lazy\"></iframe><figcaption><em>Hướng dẫn truy cập website khi bị chặn kết nối &mdash; Backcom Insight.</em></figcaption></figure>\n<h3 id=\"buoc_1_mo_cai_dat_chrome\">Bước 1: Mở Cài Đặt Chrome</h3>\n<figure><img width=\"1024\" height=\"576\" src=\"/assets/img/posts/uploads/2026/09/doi-dns-chrome-buoc-1-mo-cai-dat-1024x576.webp\" alt=\"Đổi DNS Chrome bước 1: mở menu ba chấm ở góc trên bên phải rồi chọn Cài đặt\" loading=\"lazy\" decoding=\"async\"><figcaption><em>Bước 1: nhấn menu ba chấm ở góc trên bên phải, sau đó chọn Cài đặt.</em></figcaption></figure>\n<p>Nhấn ba chấm ở góc trên bên phải rồi chọn <strong>Cài đặt</strong>. Hoặc nhập <code>chrome://settings/security</code> vào thanh địa chỉ. Cập nhật Chrome nếu thiếu tùy chọn bảo mật.</p>\n<h3 id=\"buoc_2_vao_quyen_rieng_tu_va_bao_mat_-_bao_mat\">Bước 2: Vào Quyền Riêng Tư Và Bảo Mật → Bảo Mật</h3>\n<figure><img width=\"1024\" height=\"576\" src=\"/assets/img/posts/uploads/2026/09/doi-dns-chrome-buoc-2-mo-muc-bao-mat-1024x576.webp\" alt=\"Đổi DNS Chrome bước 2: chọn Quyền riêng tư và bảo mật rồi nhấn vào mục Bảo mật\" loading=\"lazy\" decoding=\"async\"><figcaption><em>Bước 2: vào Quyền riêng tư và bảo mật ở menu bên trái, sau đó nhấn Bảo mật.</em></figcaption></figure>\n<p>Chọn <strong>Quyền riêng tư và bảo mật</strong> → <strong>Bảo mật</strong>, rồi kéo xuống khu vực cài đặt nâng cao.</p>\n<h3 id=\"buoc_3_bat_su_dung_dns_bao_mat\">Bước 3: Bật “Sử Dụng DNS Bảo Mật”</h3>\n<figure><img width=\"1024\" height=\"576\" src=\"/assets/img/posts/uploads/2026/09/doi-dns-chrome-buoc-3-bat-dns-bao-mat-1024x576.webp\" alt=\"Đổi DNS Chrome bước 3: bật công tắc Sử dụng DNS bảo mật trong phần Nâng cao\" loading=\"lazy\" decoding=\"async\"><figcaption><em>Bước 3: kéo xuống phần Nâng cao và bật công tắc Sử dụng DNS bảo mật.</em></figcaption></figure>\n<p>Bật <strong>Sử dụng DNS bảo mật</strong>. <a href=\"https://support.google.com/chrome/answer/10468685\" target=\"_blank\" rel=\"noopener\">Google mô tả tính năng DNS bảo mật</a> là cơ chế mã hóa quá trình tra cứu địa chỉ IP. Nếu công tắc bị mờ hoặc trình duyệt do tổ chức quản lý, hãy dùng DNS toàn máy hoặc điện thoại.</p>\n<h3 id=\"buoc_4_doi_dns_1111_tren_chrome_bang_danh_sach_co_san_hoac_tuy_chinh\">Bước 4: Đổi DNS 1.1.1.1 Trên Chrome Bằng Danh Sách Có Sẵn Hoặc Tùy Chỉnh</h3>\n<p>Tại mục chọn nhà cung cấp, chọn <strong>Cloudflare (1.1.1.1)</strong>. Nếu danh sách không có Cloudflare, chọn <strong>Tùy chỉnh</strong> rồi dán <code>https://cloudflare-dns.com/dns-query</code>. Đây là bước chính khi <strong>đổi DNS Chrome</strong> sang 1.1.1.1; không nhập địa chỉ này vào ô tìm kiếm Google.</p>\n<p>Nếu Cloudflare không hoạt động, chọn Google (Public DNS) hoặc nhập <code>https://dns.google/dns-query</code>. Không sao chép máy chủ lạ từ quảng cáo hay nhóm chat.</p>\n<h3 id=\"buoc_5_tai_lai_trang_vantage\">Bước 5: Tải Lại Trang Vantage</h3>\n<p>Đóng tab báo lỗi, mở tab mới và truy cập lại đúng tên miền chính thức. Bạn có thể nhấn <code>Ctrl + F5</code> để tải lại mà không dùng nội dung lưu tạm. Nếu <strong>Vantage bị chặn</strong> do bản ghi DNS cũ, trang thường sẽ hoạt động sau vài giây; nếu chưa được, xóa cache DNS theo phần H2 tiếp theo.</p>\n<h3 id=\"kiem_tra_dns_1111_da_hoat_dong_chua\">Kiểm Tra DNS 1.1.1.1 Đã Hoạt Động Chưa</h3>\n<p>Mở <a href=\"https://1.1.1.1/help\">trang kiểm tra của Cloudflare</a>. <strong>Connected to 1.1.1.1</strong> cho biết thiết bị dùng DNS Cloudflare; <strong>Using DNS over HTTPS (DoH)</strong> xác nhận truy vấn được mã hóa. Nếu vẫn là “No”, khởi động lại Chrome và kiểm tra nhà cung cấp.</p>\n<h3 id=\"meo_doi_dns_ca_windowsmacos_thay_vi_chi_chrome\">Mẹo: Đổi DNS Cả Windows/macOS Thay Vì Chỉ Chrome</h3>\n<p>Thiết lập Chrome chỉ ảnh hưởng trình duyệt đó. Để ứng dụng khác cùng dùng DNS mới, hãy đổi ở cấp hệ điều hành. Trên Windows, mở thuộc tính Wi-Fi/Ethernet và đặt <code>1.1.1.1</code>, <code>1.0.0.1</code>. Trên macOS, vào Cài đặt hệ thống → Mạng → kết nối đang dùng → DNS.</p>\n<p>Đổi DNS không đồng nghĩa giảm ping hay tăng tốc độ khớp lệnh MT4/MT5.</p>\n<h2 id=\"doi-dns-tren-dien-thoai\">Đổi DNS 1.1.1.1 Trên Điện Thoại (Android Và iPhone)</h2>\n<figure><img width=\"1024\" height=\"576\" src=\"/assets/img/posts/uploads/2026/09/doi-dns-1111-tren-android-va-iphone-1024x576.webp\" alt=\"Đổi DNS 1.1.1.1 trên điện thoại Android và iPhone để truy cập Vantage ổn định hơn\" loading=\"lazy\" decoding=\"async\"><figcaption><em>Android khai báo DNS riêng toàn máy, iPhone đổi DNS trong phần Wi-Fi.</em></figcaption></figure>\n<p>Nếu máy tính chưa vào được, hãy dùng điện thoại. Sau khi đổi DNS, đóng hẳn trình duyệt và <strong>app Vantage</strong> rồi mở lại.</p>\n<h3 id=\"tren_android_chrome_co_san_dns_bao_mat_hoac_dung_dns_rieng_toan_may\">Trên Android: Chrome Có Sẵn DNS Bảo Mật Hoặc Dùng DNS Riêng Toàn Máy</h3>\n<p>Trong Chrome Android, vào <strong>Cài đặt</strong> → <strong>Quyền riêng tư và bảo mật</strong> → <strong>Sử dụng DNS bảo mật</strong>, rồi chọn Cloudflare. Thiết lập này chỉ áp dụng trong Chrome.</p>\n<p>Với Android 9+, vào Cài đặt → Mạng và Internet/Kết nối → DNS riêng, nhập <code>one.one.one.one</code>. DNS riêng áp dụng cho Wi-Fi, dữ liệu di động, <strong>app Vantage</strong> và MT5. Nếu mất mạng, chuyển về Tự động và kiểm tra lại chính tả.</p>\n<h3 id=\"tren_iphone_dung_ung_dung_1111_hoac_doi_dns_wi-fi\">Trên iPhone: Dùng Ứng Dụng 1.1.1.1 Hoặc Đổi DNS Wi-Fi</h3>\n<p>Chrome trên iPhone không có công tắc Secure DNS như Android. Hãy cài ứng dụng 1.1.1.1 chính thức và bật chế độ <strong>1.1.1.1</strong>; chưa cần WARP nếu chỉ muốn đổi DNS.</p>\n<p>Để đổi Wi-Fi, vào Cài đặt → Wi-Fi → <code>(i)</code> → Cấu hình DNS → Thủ công, thêm <code>1.1.1.1</code> và <code>1.0.0.1</code>. Thiết lập chỉ áp dụng cho mạng Wi-Fi đó.</p>\n<h2 id=\"van-khong-vao-duoc-vantage\">Vantage Không Vào Được? 5 Cách Xử Lý Tiếp Theo</h2>\n<figure><img width=\"1024\" height=\"576\" src=\"/assets/img/posts/uploads/2026/09/vantage-khong-vao-duoc-5-cach-xu-ly-1024x576.webp\" alt=\"Vantage không vào được sau khi đổi DNS: 5 cách xử lý gồm xóa cache, thử DNS khác, kiểm tra website, dùng app và kiểm tra tài khoản\" loading=\"lazy\" decoding=\"async\"><figcaption><em>Vantage không vào được dù đã đổi DNS: xử lý lần lượt để khoanh vùng nguyên nhân.</em></figcaption></figure>\n<p>Nếu <strong>Vantage không vào được</strong> sau khi đổi DNS, hãy xử lý theo thứ tự dưới đây. Mục tiêu là xác định lỗi nằm ở dữ liệu lưu tạm, nhà cung cấp DNS, website, ứng dụng hay tài khoản, thay vì bật nhiều công cụ cùng lúc và khó tìm nguyên nhân.</p>\n<h3 id=\"1_xoa_cache_dns_va_cache_trinh_duyet\">1. Xóa Cache DNS Và Cache Trình Duyệt</h3>\n<p>Chrome có thể tiếp tục dùng câu trả lời DNS sai đã lưu trước đó. Trên Windows, mở Command Prompt và chạy <code>ipconfig /flushdns</code>. Sau đó nhập <code>chrome://net-internals/#dns</code> vào thanh địa chỉ, chọn <strong>Clear host cache</strong>, đóng Chrome rồi mở lại.</p>\n<p>Nếu trang mở nhưng bố cục lỗi hoặc quay vòng đăng nhập, hãy xóa cookie và dữ liệu riêng của <code>vantagemarkets.com</code>, không nhất thiết xóa toàn bộ lịch sử. Sau bước này, thử lại <strong>cách truy cập Vantage</strong> bằng cửa sổ ẩn danh để loại trừ tiện ích mở rộng và cache cũ.</p>\n<h3 id=\"2_neu_chinh_1111_bi_chan_dung_1001_google_dns_hoac_url_doh\">2. Nếu Chính 1.1.1.1 Bị Chặn: Dùng 1.0.0.1, Google DNS Hoặc URL DoH</h3>\n<p>Khi <strong>Vantage bị chặn</strong> và 1.1.1.1 không ổn định, trong Chrome hãy đổi sang <strong>Google (Public DNS)</strong> hoặc dùng URL <code>https://dns.google/dns-query</code>. Khi cấu hình DNS hệ điều hành, thử <code>1.0.0.1</code>, <code>8.8.8.8</code> và <code>8.8.4.4</code>.</p>\n<p>Sau mỗi lần thay đổi, xóa cache DNS và kiểm tra lại bằng mạng khác. Nếu cả Cloudflare lẫn Google đều không giúp nhưng 4G truy cập được, lỗi có thể nằm ở chính đường truyền. Nếu mọi mạng cùng lỗi, hãy xem thông báo bảo trì thay vì tiếp tục thay DNS.</p>\n<h3 id=\"3_dung_app_vantage_thay_cho_web\">3. Dùng App Vantage Thay Cho Web</h3>\n<p>Ứng dụng có thể tiếp tục hoạt động khi tên miền web gặp lỗi vì luồng kết nối không hoàn toàn giống trình duyệt. Bạn có thể dùng ứng dụng để theo dõi tài khoản, giao dịch và truy cập các chức năng quản lý được hỗ trợ. Hãy <a href=\"https://www.vantagemarkets.com/trading-platform/app/\" target=\"_blank\" rel=\"noopener\">tải app Vantage chính thức</a> qua liên kết của Vantage dẫn tới App Store hoặc Google Play; không cài APK do người lạ gửi.</p>\n<p>Nếu ứng dụng cũng không kết nối, hãy đổi DNS riêng toàn máy trên Android hoặc bật ứng dụng 1.1.1.1 trên iPhone, sau đó buộc dừng và mở lại. Trường hợp đăng nhập báo khóa, sai mật khẩu hoặc không nhận OTP cần được xử lý với bộ phận hỗ trợ, không phải bằng DNS.</p>\n<h3 id=\"4_giao_dich_qua_mt4mt5tradingview_-_lenh_dang_mo_khong_tu_mat\">4. Giao Dịch Qua MT4/MT5/TradingView — Lệnh Đang Mở Không Tự Mất</h3>\n<p>MT4, MT5 và kết nối TradingView sử dụng máy chủ giao dịch riêng. Nếu website lỗi nhưng giá trong MT5 vẫn nhảy, biểu tượng kết nối vẫn hoạt động và lịch sử lệnh cập nhật, lệnh đang mở tiếp tục được xử lý trên server. Đừng đóng lệnh chỉ vì không mở được website.</p>\n<p>Khi <strong>Vantage bị chặn</strong> và MT5 cũng báo “No connection”, thử 4G hoặc DNS toàn máy, đồng thời kiểm tra đúng server đăng nhập. Bạn cũng nên đọc <a href=\"/vi/huong-dan-giao-dich-tren-vantage\">hướng dẫn giao dịch an toàn trên Vantage</a> để tránh các chiến lược bị hạn chế và lỗi thao tác. Lưu ý, nạp/rút và một số cài đặt tài khoản vẫn cần Client Portal hoặc ứng dụng.</p>\n<h3 id=\"5_dung_ung_dung_1111_voi_warp_hoac_vpn_va_lien_he_ho_tro\">5. Dùng Ứng Dụng 1.1.1.1 Với WARP Hoặc VPN Và Liên Hệ Hỗ Trợ</h3>\n<p>WARP mã hóa và chuyển toàn bộ lưu lượng, phù hợp khi thay DNS đơn thuần không hiệu quả. Tuy nhiên, tuyến mạng có thể dài hơn, độ trễ có thể thay đổi và IP đăng nhập cũng thay đổi. Vì vậy, nên ưu tiên WARP để mở Client Portal, kiểm tra thông báo hoặc xử lý nạp/rút; không nên bật tắt liên tục khi đang scalping.</p>\n<p>VPN là phương án cuối, không phải lựa chọn đầu tiên. Chọn dịch vụ uy tín, tránh VPN miễn phí không rõ chính sách dữ liệu và không chia sẻ OTP. Nếu <strong>Vantage bị chặn</strong> trên mọi mạng, cả web lẫn ứng dụng đều lỗi, hãy chat với hỗ trợ Vantage để xác nhận bảo trì hoặc vấn đề tài khoản. Nếu cần mở thêm tài khoản, hãy đối chiếu <a href=\"/vi/cac-loai-tai-khoan-vantage\">7 loại tài khoản Vantage</a> trước khi lựa chọn.</p>\n<h2 id=\"canh-bao-trang-gia-mao\">Cảnh Báo: Không Đăng Nhập Vào Trang Giả Mạo Vantage Khi Tìm “Link Mới”</h2>\n<figure><img width=\"1024\" height=\"576\" src=\"/assets/img/posts/uploads/2026/09/canh-bao-trang-vantage-gia-mao-1024x576.webp\" alt=\"Cảnh báo trang giả mạo Vantage khi Vantage bị chặn: kiểm tra kỹ tên miền trước khi đăng nhập\" loading=\"lazy\" decoding=\"async\"><figcaption><em>Khi Vantage bị chặn, trang giả mạo dễ xuất hiện: kiểm tra tên miền trước khi đăng nhập.</em></figcaption></figure>\n<p>Khi <strong>Vantage bị chặn</strong>, nhiều người tìm “link Vantage mới” rồi nhấn quảng cáo hoặc đường dẫn được gửi qua Telegram, Zalo. Đây là thời điểm trang phishing dễ lấy mật khẩu, OTP và thông tin thanh toán. Chỉ sử dụng tên miền <code>vantagemarkets.com</code> và cổng khách hàng <code>secure.vantagemarkets.com</code>; với bất kỳ tên miền gần giống nào, hãy xác nhận qua ứng dụng hoặc hỗ trợ chính thức trước khi nhập dữ liệu.</p>\n<p>Dấu hiệu đáng ngờ gồm: tên miền thêm dấu gạch hay ký tự lạ, trang yêu cầu mật khẩu và OTP ngay khi vừa mở, nhân viên cá nhân thúc giục nạp tiền, hoặc tệp cài <strong>app Vantage</strong> nằm ngoài App Store/Google Play. Khi nghi ngờ, dừng thao tác, chụp lại URL và kiểm tra <a href=\"/vi/dau-hieu-nhan-biet-san-forex-lua-dao-cach-phong-tranh\">12 dấu hiệu nhận biết sàn forex lừa đảo</a>.</p>\n<p>Nếu đăng ký Vantage qua BackComTrader, hãy dùng đúng liên kết trên trang <a href=\"/vi/broker/vantage\">hoàn phí Vantage qua BackComTrader</a>. Cách này giúp bạn đi tới đúng luồng được BackComTrader cung cấp và giữ quyền nhận hoàn phí theo điều kiện hiện hành, thay vì truy cập một “link mới” chưa được xác minh.</p>\n<h2 id=\"cau-hoi-thuong-gap\">Câu Hỏi Thường Gặp (FAQ)</h2>\n<div data-block=\"faq\"><details open><summary><h3 id=\"doi_dns_1111_tren_chrome_co_hop_phap_va_an_toan_khong\">Đổi DNS 1.1.1.1 Trên Chrome Có Hợp Pháp Và An Toàn Không?</h3>\n</summary><div data-role=\"answer\"><p>DNS công cộng là công cụ mạng hợp pháp và Chrome tích hợp sẵn tùy chọn chọn nhà cung cấp. Việc đổi DNS không sửa số dư, lệnh hay thông tin tài khoản Vantage. Rủi ro chính vẫn là người dùng mở nhầm trang giả mạo sau khi tìm “link mới”. Vì vậy, dù dùng Cloudflare hay Google DNS, bạn vẫn phải kiểm tra chính xác tên miền trước khi nhập mật khẩu và OTP.</p>\n</div>\n</details>\n<details><summary><h3 id=\"dns_1111_co_lam_cham_mang_hoac_anh_huong_khop_lenh_khong\">DNS 1.1.1.1 Có Làm Chậm Mạng Hoặc Ảnh Hưởng Khớp Lệnh Không?</h3>\n</summary><div data-role=\"answer\"><p>DNS chủ yếu tham gia lúc phân giải tên miền, không nằm liên tục trên đường truyền báo giá và lệnh của MT4/MT5. Do đó, <strong>đổi DNS 1.1.1.1 trên Chrome</strong> thường không làm thay đổi tốc độ khớp lệnh. Nếu mở website chậm hơn, hãy thử 1.0.0.1 hoặc Google DNS. Ping giao dịch còn phụ thuộc vị trí máy chủ, đường truyền, VPS và tình trạng hệ thống của sàn.</p>\n</div>\n</details>\n<details><summary><h3 id=\"vantage_khong_vao_duoc_co_anh_huong_den_tien_va_lenh_dang_mo_khong\">Vantage Không Vào Được Có Ảnh Hưởng Đến Tiền Và Lệnh Đang Mở Không?</h3>\n</summary><div data-role=\"answer\"><p>Thông thường là không. Khi <strong>Vantage bị chặn</strong> ở tầng tên miền, số dư, Stop Loss, Take Profit và lệnh trên máy chủ giao dịch không trực tiếp thay đổi. Hãy mở MT4/MT5 để kiểm tra báo giá và kết nối. Tuy nhiên, nạp/rút hoặc quản lý hồ sơ có thể gián đoạn đến khi Client Portal hoạt động, bạn đổi DNS hoặc đăng nhập qua ứng dụng.</p>\n</div>\n</details>\n<details><summary><h3 id=\"app_vantage_co_dung_duoc_khi_web_bi_chan_khong\">App Vantage Có Dùng Được Khi Web Bị Chặn Không?</h3>\n</summary><div data-role=\"answer\"><p>Trong nhiều trường hợp, <strong>app Vantage</strong> vẫn dùng được vì ứng dụng có luồng kết nối riêng với các dịch vụ của sàn. Nếu app cũng lỗi trên Wi-Fi, hãy thử 4G/5G, DNS riêng toàn máy trên Android hoặc ứng dụng 1.1.1.1 trên iPhone. Chỉ cài app từ trang chính thức, App Store hay Google Play; không tải APK và không đăng nhập qua đường dẫn người lạ gửi.</p>\n</div>\n</details>\n<details><summary><h3 id=\"da_doi_dns_ma_vantage_van_bi_chan_thi_lam_sao\">Đã Đổi DNS Mà Vantage Vẫn Bị Chặn Thì Làm Sao?</h3>\n</summary><div data-role=\"answer\"><p>Khi <strong>Vantage bị chặn</strong> dù đã đổi DNS, hãy xóa cache, thử 1.0.0.1 hoặc 8.8.8.8, mở <code>1.1.1.1/help</code>, rồi kiểm tra bằng 4G. Nếu chỉ một mạng lỗi, tạm dùng mạng khác. Nếu web, ứng dụng và MT5 đều lỗi trên nhiều mạng, hệ thống có thể đang bảo trì; xem thông báo chính thức và không cài phần mềm từ nguồn lạ.</p>\n</div>\n</details>\n</div>\n<h2 id=\"ket-luan\">Kết Luận</h2>\n<p>Khi <strong>Vantage bị chặn</strong>, hãy xử lý theo ba lớp: bật DNS bảo mật trong Chrome, đổi DNS toàn máy hoặc điện thoại, sau đó chuyển sang ứng dụng hay MT4/MT5 nếu website vẫn lỗi. <strong>Cách truy cập Vantage</strong> an toàn nhất luôn bắt đầu từ đúng tên miền chính thức và không cung cấp mật khẩu, OTP cho người trung gian. Bạn có thể truy cập trang <a href=\"/vi/broker/vantage\">Backcom Vantage</a> để kiểm tra liên kết, chính sách hoàn phí và hướng dẫn hỗ trợ mới nhất.</p>\n<p><em>Bài viết được thực hiện bởi BackComTrader.</em></p>\n<aside data-block=\"top-brokers\" aria-label=\"Top sàn Forex uy tín 2026\"><p data-role=\"badge\">★ Đề xuất</p>\n<p data-role=\"title\">Top sàn Forex uy tín 2026</p>\n<ul><li><a href=\"https://go.backcom.io/exness\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/01/exness.webp\" alt=\"Exness\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Exness</strong><span data-role=\"rating\">4.9</span><span data-role=\"label\">100% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://go.backcom.io/xm\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/12/xm.webp\" alt=\"XM\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>XM</strong><span data-role=\"rating\">4.8</span><span data-role=\"label\">90% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://go.backcom.io/hfm\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/05/hfm.webp\" alt=\"HFM\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>HFM</strong><span data-role=\"rating\">4.7</span><span data-role=\"label\">100% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://go.backcom.io/vantage\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/03/idQAXq_VIl_logos.webp\" alt=\"Vantage\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Vantage</strong><span data-role=\"rating\">4.6</span><span data-role=\"label\">100% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://ic.com/?camp=95095\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/08/ICMarkets.webp\" alt=\"IC Markets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>IC Markets</strong><span data-role=\"rating\">4.6</span><span data-role=\"label\">Hoàn phí $4 / lot</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://vtm.pro/la5-com/vi/0kpZyuRX\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/04/vtmarkets.webp\" alt=\"VTMarkets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>VTMarkets</strong><span data-role=\"rating\">4.5</span><span data-role=\"label\">100% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://go.backcom.io/ecmarkets\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/04/ec-markets.webp\" alt=\"ECMarkets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>ECMarkets</strong><span data-role=\"rating\">4.4</span><span data-role=\"label\">100% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://ultgo.com/la-com/ENGLISH/BX0KiiF3\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/12/ultima.webp\" alt=\"Ultima\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Ultima</strong><span data-role=\"rating\">4.4</span><span data-role=\"label\">100% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li></ul>\n</aside>",
+ "faq": [
+  {
+   "q": "Đổi DNS 1.1.1.1 Trên Chrome Có Hợp Pháp Và An Toàn Không?",
+   "a": "DNS công cộng là công cụ mạng hợp pháp và Chrome tích hợp sẵn tùy chọn chọn nhà cung cấp. Việc đổi DNS không sửa số dư, lệnh hay thông tin tài khoản Vantage. Rủi ro chính vẫn là người dùng mở nhầm trang giả mạo sau khi tìm “link mới”. Vì vậy, dù dùng Cloudflare hay Google DNS, bạn vẫn phải kiểm tra chính xác tên miền trước khi nhập mật khẩu và OTP."
+  },
+  {
+   "q": "DNS 1.1.1.1 Có Làm Chậm Mạng Hoặc Ảnh Hưởng Khớp Lệnh Không?",
+   "a": "DNS chủ yếu tham gia lúc phân giải tên miền, không nằm liên tục trên đường truyền báo giá và lệnh của MT4/MT5. Do đó, đổi DNS 1.1.1.1 trên Chrome thường không làm thay đổi tốc độ khớp lệnh. Nếu mở website chậm hơn, hãy thử 1.0.0.1 hoặc Google DNS. Ping giao dịch còn phụ thuộc vị trí máy chủ, đường truyền, VPS và tình trạng hệ thống của sàn."
+  },
+  {
+   "q": "Vantage Không Vào Được Có Ảnh Hưởng Đến Tiền Và Lệnh Đang Mở Không?",
+   "a": "Thông thường là không. Khi Vantage bị chặn ở tầng tên miền, số dư, Stop Loss, Take Profit và lệnh trên máy chủ giao dịch không trực tiếp thay đổi. Hãy mở MT4/MT5 để kiểm tra báo giá và kết nối. Tuy nhiên, nạp/rút hoặc quản lý hồ sơ có thể gián đoạn đến khi Client Portal hoạt động, bạn đổi DNS hoặc đăng nhập qua ứng dụng."
+  },
+  {
+   "q": "App Vantage Có Dùng Được Khi Web Bị Chặn Không?",
+   "a": "Trong nhiều trường hợp, app Vantage vẫn dùng được vì ứng dụng có luồng kết nối riêng với các dịch vụ của sàn. Nếu app cũng lỗi trên Wi-Fi, hãy thử 4G/5G, DNS riêng toàn máy trên Android hoặc ứng dụng 1.1.1.1 trên iPhone. Chỉ cài app từ trang chính thức, App Store hay Google Play; không tải APK và không đăng nhập qua đường dẫn người lạ gửi."
+  },
+  {
+   "q": "Đã Đổi DNS Mà Vantage Vẫn Bị Chặn Thì Làm Sao?",
+   "a": "Khi Vantage bị chặn dù đã đổi DNS, hãy xóa cache, thử 1.0.0.1 hoặc 8.8.8.8, mở 1.1.1.1/help, rồi kiểm tra bằng 4G. Nếu chỉ một mạng lỗi, tạm dùng mạng khác. Nếu web, ứng dụng và MT5 đều lỗi trên nhiều mạng, hệ thống có thể đang bảo trì; xem thông báo chính thức và không cài phần mềm từ nguồn lạ."
+  }
+ ],
+ "related": [
+  "vao-cac-san-bang-1-1-1-1",
+  "the5ers-review",
+  "quan-ly-rui-ro-trade-quy"
+ ],
+ "alternates": {
+  "vi": "/vi/vantage-bi-chan-truy-cap-dns-chrome",
+  "en": "/en/vantage-blocked-access-dns-1-1-1-1-chrome"
+ },
+ "blocks": [
+  "faq",
+  "table",
+  "top-brokers",
+  "video"
+ ],
+ "source": "https://backcom.io/vi/vantage-bi-chan-truy-cap-dns-chrome",
+ "listReadingMinutes": 16,
+ "images": [
+  "/assets/img/posts/uploads/2026/09/doi-dns-chrome-la-gi-dns-1111-khoi-phuc-truy-cap-1024x576.webp",
+  "/assets/img/posts/uploads/2026/09/cach-truy-cap-vantage-bat-dns-1111-tren-chrome-1024x576.webp",
+  "/assets/img/posts/uploads/2026/09/doi-dns-chrome-buoc-1-mo-cai-dat-1024x576.webp",
+  "/assets/img/posts/uploads/2026/09/doi-dns-chrome-buoc-2-mo-muc-bao-mat-1024x576.webp",
+  "/assets/img/posts/uploads/2026/09/doi-dns-chrome-buoc-3-bat-dns-bao-mat-1024x576.webp",
+  "/assets/img/posts/uploads/2026/09/doi-dns-1111-tren-android-va-iphone-1024x576.webp",
+  "/assets/img/posts/uploads/2026/09/vantage-khong-vao-duoc-5-cach-xu-ly-1024x576.webp",
+  "/assets/img/posts/uploads/2026/09/canh-bao-trang-vantage-gia-mao-1024x576.webp",
+  "/assets/img/posts/uploads/2026/01/exness.webp",
+  "/assets/img/posts/uploads/2025/12/xm.webp",
+  "/assets/img/posts/uploads/2025/05/hfm.webp",
+  "/assets/img/posts/uploads/2026/03/idQAXq_VIl_logos.webp",
+  "/assets/img/posts/uploads/2026/08/ICMarkets.webp",
+  "/assets/img/posts/uploads/2026/04/vtmarkets.webp",
+  "/assets/img/posts/uploads/2026/04/ec-markets.webp",
+  "/assets/img/posts/uploads/2025/12/ultima.webp"
+ ],
+ "rating": {
+  "score": 0,
+  "count": 0
+ }
+}

@@ -1,0 +1,247 @@
+{
+ "title": "Công Cụ Forex Miễn Phí: Lịch Kinh Tế, Tính Lot | BackComTrader",
+ "description": "6 công cụ forex miễn phí, không cần đăng ký, chạy theo giờ Việt Nam: lịch kinh tế, giờ 4 phiên, tính lot vàng, mô hình nến, chỉ số tâm lý, so hoàn phí.",
+ "crumbAria": "Công Cụ",
+ "crumbs": [
+  {
+   "label": "Trang Chủ",
+   "href": "/vi"
+  },
+  {
+   "label": "Công Cụ",
+   "href": null
+  }
+ ],
+ "eyebrow": "7 công cụ miễn phí",
+ "h1": "Công Cụ Forex Miễn Phí Cho Trader",
+ "lead": "Bộ công cụ giúp bạn chuẩn bị trước và trong phiên giao dịch: xem lịch tin, chọn giờ có thanh khoản, tính khối lượng lệnh theo rủi ro, nhận diện mô hình nến và so sánh hoàn phí giữa các sàn. Chạy ngay trên trình duyệt, không cần đăng ký.",
+ "chips": [
+  {
+   "text": "Miễn phí, không cần đăng ký",
+   "icon": "<svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m5 12.5 4.5 4.5L19 7\"></path></svg>"
+  },
+  {
+   "text": "Theo giờ Việt Nam",
+   "icon": "<svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m5 12.5 4.5 4.5L19 7\"></path></svg>"
+  },
+  {
+   "text": "Dùng tốt trên điện thoại",
+   "icon": "<svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m5 12.5 4.5 4.5L19 7\"></path></svg>"
+  }
+ ],
+ "ctas": [
+  {
+   "href": "/vi/tools/economic-calendar",
+   "label": "Mở Lịch Kinh Tế",
+   "icon": "<svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 12h14M13 6l6 6-6 6\"></path></svg>"
+  },
+  {
+   "href": "#cong-cu",
+   "label": "Xem Tất Cả Công Cụ",
+   "icon": "<svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 5v14\"></path><path d=\"m6 13 6 6 6-6\"></path></svg>"
+  }
+ ],
+ "secs": [
+  {
+   "id": "cong-cu",
+   "h2": "Chọn Công Cụ Theo Nhu Cầu",
+   "p": "Mỗi công cụ giải đúng một việc trong quy trình giao dịch."
+  },
+  {
+   "id": "",
+   "h2": "Quy Trình 5 Bước Trước Khi Vào Lệnh",
+   "p": "Dùng các công cụ theo đúng thứ tự để bớt những lệnh vào theo cảm tính."
+  },
+  {
+   "id": "",
+   "h2": "Hướng Dẫn Liên Quan",
+   "p": ""
+  },
+  {
+   "id": "cau-hoi-thuong-gap",
+   "h2": "Câu Hỏi Thường Gặp",
+   "p": "Chưa thấy câu trả lời? Nhắn đội hỗ trợ BackComTrader qua Zalo hoặc Telegram."
+  }
+ ],
+ "groups": [
+  {
+   "h3": "Theo Dõi Thị Trường",
+   "p": "Biết trước tin mạnh và khung giờ có thanh khoản cao.",
+   "cards": [
+    {
+     "href": "/vi/tools/economic-calendar",
+     "img": "/tools/forex-economic-calendar-news-events-768x432.jpg",
+     "alt": "Lịch kinh tế forex với các sự kiện tin tức tác động tới thị trường",
+     "icon": "",
+     "title": "Lịch Kinh Tế",
+     "text": "Tin kinh tế hôm nay và 30 ngày tới theo giờ Việt Nam: NFP, CPI, FOMC. Lọc theo mức tác động và đồng tiền.",
+     "open": "Mở Công Cụ"
+    },
+    {
+     "href": "/vi/tools/gio-giao-dich-forex",
+     "img": "/tools/forex-market-hours-sessions-clock-768x432.jpg",
+     "alt": "Đồng hồ giờ giao dịch forex bốn phiên Sydney, Tokyo, London, New York",
+     "icon": "",
+     "title": "Giờ Giao Dịch Forex",
+     "text": "Giờ mở – đóng 4 phiên Sydney, Tokyo, London, New York theo múi giờ của bạn, có đếm ngược và giờ trùng phiên.",
+     "open": "Mở Công Cụ"
+    },
+    {
+     "href": "/vi/tools/chi-so-so-hai-tham-lam",
+     "img": "/tools/crypto-fear-greed-index-gauge-768x432.jpg",
+     "alt": "Đồng hồ chỉ số Sợ hãi và Tham lam của thị trường tiền mã hoá",
+     "icon": "",
+     "title": "Chỉ Số Sợ Hãi Và Tham Lam",
+     "text": "Tâm lý thị trường hôm nay, cập nhật hằng ngày, kèm lịch sử 30 ngày và cách đọc chỉ số.",
+     "open": "Mở Công Cụ"
+    }
+   ]
+  },
+  {
+   "h3": "Quản Lý Rủi Ro & Phân Tích",
+   "p": "Vào lệnh đúng khối lượng và đọc tín hiệu giá.",
+   "cards": [
+    {
+     "href": "/vi/tools/position-size-calculator",
+     "img": "/tools/forex-position-size-calculator-lot-risk-768x432.jpg",
+     "alt": "Máy tính khối lượng vào lệnh forex theo % rủi ro và điểm cắt lỗ",
+     "icon": "",
+     "title": "Tính Khối Lượng Vào Lệnh",
+     "text": "Nhập số dư, % rủi ro và điểm cắt lỗ để ra số lot chuẩn cho EURUSD, USDJPY, vàng theo quy tắc 1%.",
+     "open": "Mở Công Cụ"
+    },
+    {
+     "href": "/vi/tools/candlestick-patterns",
+     "img": "/tools/forex-candlestick-patterns-flashcards-768x432.jpg",
+     "alt": "Thẻ học mô hình nến Nhật: Doji, Hammer, Engulfing, Shooting Star",
+     "icon": "",
+     "title": "Mô Hình Nến Nhật",
+     "text": "44 mẫu nến và 9 mô hình giá dạng flashcard: ý nghĩa, ví dụ, cách đặt cắt lỗ và chốt lời.",
+     "open": "Mở Công Cụ"
+    }
+   ]
+  },
+  {
+   "h3": "Tối Ưu Chi Phí Giao Dịch",
+   "p": "Lấy lại một phần phí mỗi lệnh bằng hoàn phí.",
+   "cards": [
+    {
+     "href": "/vi/so-sanh-hoan-phi-cac-san",
+     "img": "/tools/compare-forex-broker-rebates-768x432.jpg",
+     "alt": "So sánh hoàn phí các sàn forex: sàn nào trả lại cho bạn nhiều nhất",
+     "icon": "",
+     "title": "So Sánh Hoàn Phí Các Sàn",
+     "text": "Bảng mức hoàn tối đa của Exness, XM, HFM, Vantage, ECMarkets…, sắp xếp và cập nhật tự động.",
+     "open": "Mở Công Cụ"
+    },
+    {
+     "href": "/vi/tools/kiem-tra-tai-khoan",
+     "img": "",
+     "alt": "",
+     "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 3 5 6v5c0 4.5 3 8.4 7 10 4-1.6 7-5.5 7-10V6l-7-3z\"></path><path d=\"m9 12 2 2 4-4\"></path></svg>",
+     "title": "Kiểm Tra Tài Khoản",
+     "text": "Tài khoản sàn đã về BackComTrader chưa?",
+     "open": "Mở Công Cụ"
+    },
+    {
+     "app": true,
+     "href": "https://app.backcom.io/vi/register",
+     "eyebrow": "BackComTrader App",
+     "title": "Kiểm Tra Hoàn Phí Trong BackComTrader App",
+     "text": "Kiểm tra tài khoản đã gắn link BackComTrader chưa và theo dõi hoàn phí theo từng sàn, từng ngày.",
+     "cta": "Mở BackComTrader App"
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "n": "01",
+   "h3": "Xem Lịch Tin",
+   "p": "Tránh vào lệnh sát giờ công bố NFP, CPI, FOMC.",
+   "href": "/vi/tools/economic-calendar",
+   "link": "Lịch Kinh Tế"
+  },
+  {
+   "n": "02",
+   "h3": "Chọn Phiên",
+   "p": "Giao dịch khi thị trường có thanh khoản, nhất là giờ hai phiên trùng nhau.",
+   "href": "/vi/tools/gio-giao-dich-forex",
+   "link": "Giờ Giao Dịch Forex"
+  },
+  {
+   "n": "03",
+   "h3": "Tính Khối Lượng",
+   "p": "Giữ mức lỗ tối đa mỗi lệnh khoảng 1% số dư tài khoản.",
+   "href": "/vi/tools/position-size-calculator",
+   "link": "Tính Khối Lượng Vào Lệnh"
+  },
+  {
+   "n": "04",
+   "h3": "Xác Nhận Tín Hiệu",
+   "p": "Đối chiếu mô hình nến tại vùng giá quan trọng trước khi vào lệnh.",
+   "href": "/vi/tools/candlestick-patterns",
+   "link": "Mô Hình Nến Nhật"
+  },
+  {
+   "n": "05",
+   "h3": "Giảm Chi Phí",
+   "p": "Giao dịch qua sàn có hoàn phí để lấy lại một phần phí mỗi lệnh.",
+   "href": "/vi/so-sanh-hoan-phi-cac-san",
+   "link": "So Sánh Hoàn Phí Các Sàn"
+  }
+ ],
+ "guides": [
+  {
+   "href": "/vi/gio-giao-dich-forex-theo-gio-viet-nam",
+   "cat": "Kiến Thức Cơ Bản",
+   "color": "rgb(87, 166, 255)",
+   "title": "Giờ Giao Dịch Forex Theo Giờ Việt Nam (Cập Nhật Mới Nhất)",
+   "with": "Đi kèm công cụ Giờ Giao Dịch Forex"
+  },
+  {
+   "href": "/vi/quan-ly-von-forex-va-cach-tinh-lot",
+   "cat": "Quản Lý Vốn & Tâm Lý",
+   "color": "rgb(134, 239, 172)",
+   "title": "Quản Lý Vốn Forex: Công Thức Quy Tắc 1% Và Cách Tính Lot",
+   "with": "Đi kèm công cụ Tính Khối Lượng Vào Lệnh"
+  },
+  {
+   "href": "/vi/fomc-la-gi-lich-hop-fomc-2026",
+   "cat": "Phân Tích Cơ Bản",
+   "color": "rgb(255, 107, 96)",
+   "title": "FOMC Là Gì? Lịch Họp FOMC 2026 Và Cách Ứng Phó Khi Giao Dịch Forex",
+   "with": "Đi kèm công cụ Lịch Kinh Tế"
+  }
+ ],
+ "faq": {
+  "h2": "Câu Hỏi Thường Gặp",
+  "p": "Chưa thấy câu trả lời? Nhắn đội hỗ trợ BackComTrader qua Zalo hoặc Telegram.",
+  "items": [
+   {
+    "q": "Các Công Cụ Của BackComTrader Có Mất Phí Không?",
+    "a": "Không. Cả 7 công cụ đều miễn phí và chạy ngay trên trình duyệt, không cần đăng ký tài khoản."
+   },
+   {
+    "q": "Lịch Kinh Tế Hiển Thị Theo Giờ Nào?",
+    "a": "Bản tiếng Việt luôn hiển thị theo giờ Việt Nam (GMT+7). Mỗi tin có mức tác động, số dự báo và số kỳ trước để bạn lọc ra tin quan trọng."
+   },
+   {
+    "q": "Quy Tắc 1% Khi Tính Khối Lượng Lệnh Là Gì?",
+    "a": "Mỗi lệnh chỉ chấp nhận lỗ tối đa 1% số dư. Công cụ lấy số tiền rủi ro đó chia cho khoảng cách cắt lỗ và giá trị pip để ra số lot phù hợp."
+   },
+   {
+    "q": "Giờ Giao Dịch Có Tự Đổi Khi Các Nước Chuyển Giờ Mùa Hè Không?",
+    "a": "Có. Giờ mở – đóng của 4 phiên tự điều chỉnh theo lịch giờ mùa hè của Úc, Anh và Mỹ."
+   },
+   {
+    "q": "Kiểm Tra Hoàn Phí Tài Khoản Ở Đâu?",
+    "a": "Trong BackComTrader App: bạn kiểm tra tài khoản đã gắn link BackComTrader chưa và xem hoàn phí theo từng sàn, từng ngày."
+   }
+  ]
+ },
+ "marketNow": {
+  "title": "Thị trường lúc này",
+  "top": "Hoàn phí cao nhất$38/lotECMarkets · XAUUSD"
+ }
+}

@@ -1,0 +1,1101 @@
+{
+ "_snapshot": {
+  "ratesAt": "2026-12-01T03:10:00Z",
+  "source": "https://backcom.io/vi/exness-turbo (SSR props rates{std,pro,raw,liveAt}; Exness live XAUUSD commission table, refreshed every 15 min on the source)",
+  "note": "Static snapshot. Live values need the backend described in src/api/promos.md (GET /api/promos/turbo/rates)."
+ },
+ "vi": {
+  "crumbs": [
+   {
+    "text": "Trang Chủ",
+    "href": "/vi"
+   },
+   {
+    "text": "Sự Kiện",
+    "href": "/vi/bonus"
+   },
+   {
+    "text": "Exness Turbo",
+    "href": null
+   }
+  ],
+  "navLabel": "Đường dẫn",
+  "tag": "Chương Trình Của BackComTrader",
+  "h1": {
+   "grad": "Exness Turbo",
+   "rest": ": Thưởng Thêm Cho Lệnh Đóng Trong Vòng 5 Phút"
+  },
+  "lead": "Lệnh Exness giữ không quá 5 phút được BackComTrader cộng thêm tới 5% hoa hồng của chính lệnh đó. Đóng càng sớm, thưởng càng cao; chốt sổ cuối tháng, trả vào Ví BackComTrader.",
+  "kpis": [
+   {
+    "v": "Tới +5%",
+    "l": "lệnh giữ ≤ 60 giây",
+    "accent": true
+   },
+   {
+    "v": "5 Bậc",
+    "l": "từ +5% xuống +1%",
+    "accent": false
+   },
+   {
+    "v": "Hằng Tháng",
+    "l": "trả vào Ví BackComTrader",
+    "accent": false
+   }
+  ],
+  "ctas": [
+   {
+    "text": "Xem Thưởng Của Tôi",
+    "href": "https://app.backcom.io/vi/login"
+   },
+   {
+    "text": "Mở Tài Khoản Exness",
+    "href": "#dang-ky"
+   }
+  ],
+  "switchNote": {
+   "pre": "Đã có tài khoản Exness ở đối tác khác?",
+   "link": {
+    "text": "Chuyển đối tác về BackComTrader",
+    "href": "#chuyen-doi-tac"
+   },
+   "post": "rồi kết nối tài khoản trong App."
+  },
+  "ladder": {
+   "title": "Bậc Thưởng Theo Thời Gian Giữ Lệnh",
+   "sub": "Tính từ lúc mở tới lúc đóng lệnh, theo báo cáo lệnh của Exness.",
+   "after": "Từ 301 giây trở đi: không có thưởng thêm, hoa hồng Exness vẫn trả như thường."
+  },
+  "board": {
+   "eyebrow": {
+    "n": "01",
+    "t": "Bảng Xếp Hạng"
+   },
+   "h2": "Bảng Xếp Hạng Thưởng Dự Kiến",
+   "sub": "Mọi tài khoản Exness dưới đối tác BackComTrader có lệnh đủ điều kiện trong kỳ. Số tạm tính, tự cập nhật mỗi giờ; số chính thức chốt sau đối soát cuối tháng.",
+   "period": "Kỳ Tháng 12/2026",
+   "count": "30",
+   "countLabel": "tài khoản có thưởng",
+   "updated": "Cập nhật 10:29 01/12/2026",
+   "connect": {
+    "text": "Chỉ tài khoản đã kết nối App BackComTrader mới được cộng thưởng vào Ví. Thấy số tài khoản của bạn mà chưa kết nối? Kết nối trước khi kỳ chốt sổ để nhận thưởng của kỳ này.",
+    "cta": {
+     "text": "Kết Nối App Để Nhận Thưởng",
+     "href": "https://app.backcom.io/vi/login"
+    }
+   },
+   "cols": [
+    "Hạng",
+    "Tài Khoản",
+    "Lệnh ≤ 5 phút",
+    "Lot",
+    "Thưởng dự kiến"
+   ],
+   "more": "Xem Hạng 11–30",
+   "note": "Thưởng dự kiến là số tạm tính từ báo cáo lệnh Exness, có thể thay đổi khi đối soát. Số tài khoản Exness đã được che bớt chữ số ở giữa."
+  },
+  "fit": {
+   "eyebrow": {
+    "n": "02",
+    "t": "Phù Hợp Với Ai"
+   },
+   "h2": "Kiểu Giao Dịch Thường Rơi Vào Bậc Nào",
+   "sub": "Thanh dưới mỗi thẻ là thời gian giữ lệnh thường gặp của kiểu giao dịch đó, trên thang 0 tới 6 phút của Exness Turbo.",
+   "cards": [
+    {
+     "icon": "<path d=\"M13 3 5 13.5h6L10 21l8-10.5h-6L13 3Z\"></path>",
+     "h": "Scalper Vàng & Forex",
+     "p": "Lướt sóng khung M1–M5, vào ra trong vài phút. Phần lớn lệnh rơi vào bậc +5% hoặc +4%.",
+     "range": "+5% → +4%",
+     "rangeCls": "accent",
+     "bar": {
+      "segs": [
+       1,
+       0.8,
+       0.62,
+       0.46,
+       0.32,
+       0.3
+      ],
+      "left": "4.17",
+      "width": "29.17",
+      "down": false
+     },
+     "hold": "Thường giữ 0:15 – 2:00"
+    },
+    {
+     "icon": "<path d=\"M12 4v3M7 7h10a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2ZM9.5 11.5v1M14.5 11.5v1M9.5 15.5h5M3 11.5v2M21 11.5v2\"></path>",
+     "h": "EA & Bot Lướt Sóng",
+     "p": "Lệnh do EA mở trên MT4/MT5 được tính theo thời gian giữ, như lệnh đặt tay.",
+     "range": "+5% → +3%",
+     "rangeCls": "accent",
+     "bar": {
+      "segs": [
+       1,
+       0.8,
+       0.62,
+       0.46,
+       0.32,
+       0.3
+      ],
+      "left": "1.39",
+      "width": "48.61",
+      "down": false
+     },
+     "hold": "Thường giữ 0:05 – 3:00"
+    },
+    {
+     "icon": "<path d=\"M5 5h11v13a2 2 0 0 0 2 2H6a2 2 0 0 1-2-2V6a1 1 0 0 1 1-1ZM16 9h3a1 1 0 0 1 1 1v8a2 2 0 0 1-2 2M8 9h5M8 12.5h5M8 16h3\"></path>",
+     "h": "Trader Tin Tức",
+     "p": "Vào ra nhanh quanh NFP, CPI, quyết định lãi suất. Lệnh thường chỉ vài chục giây tới 1–2 phút.",
+     "range": "+5% → +4%",
+     "rangeCls": "accent",
+     "bar": {
+      "segs": [
+       1,
+       0.8,
+       0.62,
+       0.46,
+       0.32,
+       0.3
+      ],
+      "left": "2.78",
+      "width": "22.22",
+      "down": false
+     },
+     "hold": "Thường giữ 0:10 – 1:30"
+    },
+    {
+     "icon": "<path d=\"M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18ZM12 7.5a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9ZM12 11.5v1\"></path>",
+     "h": "Day Trader Chốt Nhanh",
+     "p": "Giữ vài phút để chốt lời hoặc cắt lỗ sớm. Lệnh nào đóng trong 5 phút đều có thưởng.",
+     "range": "+3% → +1%",
+     "rangeCls": "accent",
+     "bar": {
+      "segs": [
+       1,
+       0.8,
+       0.62,
+       0.46,
+       0.32,
+       0.3
+      ],
+      "left": "41.67",
+      "width": "41.67",
+      "down": false
+     },
+     "hold": "Thường giữ 2:30 – 5:00"
+    }
+   ],
+   "noneH": "Không Có Thưởng Turbo",
+   "none": [
+    {
+     "icon": "<path d=\"M2 14c2.5 0 2.5-6 5-6s2.5 8 5 8 2.5-10 5-10 2.5 8 5 8\"></path>",
+     "h": "Swing & Position",
+     "p": "Giữ lệnh hàng giờ tới hàng ngày. Không có thưởng thêm, hoa hồng Exness vẫn trả như thường.",
+     "range": "Hoa hồng thường",
+     "rangeCls": "muted",
+     "bar": {
+      "segs": [
+       0.18,
+       0.18,
+       0.18,
+       0.18,
+       0.18,
+       0.8
+      ],
+      "left": "83.33",
+      "width": "16.67",
+      "down": true
+     },
+     "hold": "Thường giữ hàng giờ trở lên"
+    },
+    {
+     "icon": "<path d=\"M9 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM3 19a6 6 0 0 1 12 0M16 11a2.5 2.5 0 1 0 0-5M18 19a5 5 0 0 0-2.5-4.3\"></path>",
+     "h": "Social Trading & Portfolio Management",
+     "p": "Hai loại tài khoản này không được tính trong Exness Turbo.",
+     "range": "Không tính",
+     "rangeCls": "down",
+     "bar": null,
+     "hold": ""
+    }
+   ],
+   "note": "Thưởng chỉ cộng trên cách bạn vốn đang giao dịch. Lệnh bị Exness huỷ hoa hồng (ví dụ lệnh đánh đối ứng giữa các tài khoản, hoặc mở đóng hàng loạt chỉ để sinh hoa hồng) thì không được tính thưởng."
+  },
+  "how": {
+   "eyebrow": {
+    "n": "03",
+    "t": "Cách Tính"
+   },
+   "h2": "Ba Bước Từ Lệnh Tới Thưởng",
+   "sub": "Không cần đăng ký thêm. Tài khoản Exness đã kết nối App BackComTrader thì lệnh đủ điều kiện tự được tính.",
+   "steps": [
+    {
+     "n": "01",
+     "h": "Lệnh Đóng Trong 5 Phút",
+     "p": "Giờ đóng trừ giờ mở không quá 300 giây, lấy đúng theo báo cáo lệnh của Exness.",
+     "chip": "XAUUSD · giữ 0:45",
+     "hi": false
+    },
+    {
+     "n": "02",
+     "h": "Hoa Hồng Của Chính Lệnh Đó",
+     "p": "Exness vẫn trả hoa hồng vào tài khoản giao dịch như trước. Phần này không đổi.",
+     "chip": "$7.96 / lot vàng Standard",
+     "hi": false
+    },
+    {
+     "n": "03",
+     "h": "Cộng Thêm Theo Bậc",
+     "p": "+5% cho lệnh tối đa 60 giây, giảm 1% sau mỗi phút. BackComTrader gom cả tháng và trả vào Ví.",
+     "chip": "+$0.40 cho lệnh đó",
+     "hi": true
+    }
+   ],
+   "formula": [
+    "Thưởng",
+    "=",
+    "Hoa hồng của lệnh",
+    "×",
+    "% theo bậc giữ lệnh"
+   ]
+  },
+  "calc": {
+   "eyebrow": {
+    "n": "04",
+    "t": "Ước Tính"
+   },
+   "h2": "Bạn Nhận Thêm Bao Nhiêu Mỗi Tháng"
+  },
+  "join": {
+   "eyebrow": {
+    "n": "05",
+    "t": "Tham Gia"
+   },
+   "h2": "Bắt Đầu Nhận Exness Turbo",
+   "sub": "Tài khoản Exness cần nằm dưới đối tác BackComTrader. Chọn trường hợp của bạn, làm theo các bước, rồi kết nối tài khoản trong App."
+  },
+  "who": {
+   "eyebrow": {
+    "n": "06",
+    "t": "Điều Kiện"
+   },
+   "h2": "Ai Được Nhận Thưởng",
+   "items": [
+    "Tài khoản Exness nằm dưới đối tác BackComTrader: mở mới qua link BackComTrader hoặc đã chuyển đối tác về.",
+    "Đã kết nối tài khoản Exness trong App BackComTrader, để BackComTrader biết trả thưởng cho ai.",
+    "Tài khoản Standard, Standard Cent, Pro, Raw Spread hoặc Zero. Tài khoản Social Trading và Portfolio Management không được tính.",
+    "Lệnh mở và đóng trong thời gian chương trình, giữ không quá 5 phút (300 giây).",
+    "Thưởng cả kỳ từ $1 trở lên được trả; thấp hơn thì cộng dồn sang kỳ sau."
+   ],
+   "notH": "Không Tính",
+   "notP": "Lệnh bị Exness huỷ hoa hồng, ví dụ lệnh đánh đối ứng giữa các tài khoản, hoặc mở đóng hàng loạt chỉ để sinh hoa hồng."
+  },
+  "sched": {
+   "eyebrow": {
+    "n": "07",
+    "t": "Lịch Một Kỳ"
+   },
+   "h2": "Tính Tạm, Đối Soát, Trả Vào Ví",
+   "steps": [
+    {
+     "n": "1",
+     "when": "01 → cuối tháng",
+     "h": "Tính Tạm",
+     "p": "Thưởng tạm tính cập nhật mỗi giờ trong App BackComTrader, xem được từng lệnh và bậc của lệnh."
+    },
+    {
+     "n": "2",
+     "when": "01 → 05 tháng sau",
+     "h": "Đối Soát",
+     "p": "Đối chiếu với báo cáo Exness, loại lệnh không hợp lệ, chốt số cuối."
+    },
+    {
+     "n": "3",
+     "when": "trước ngày 10 tháng sau",
+     "h": "Trả Vào Ví BackComTrader",
+     "p": "Thưởng vào Ví BackComTrader, rút như mọi khoản khác trong ví."
+    }
+   ],
+   "note": "Kỳ đầu là Tháng 11/2026, tính từ 00:00 ngày 01/11/2026 (giờ Việt Nam). Kỳ cuối kết thúc 28/04/2027."
+  },
+  "faq": {
+   "eyebrow": {
+    "n": "08",
+    "t": "Hỏi Đáp"
+   },
+   "h2": "Câu Hỏi Thường Gặp",
+   "items": [
+    {
+     "q": "Thưởng Này Có Làm Giảm Hoa Hồng Exness Tôi Đang Nhận Không?",
+     "a": "Không. Exness vẫn trả hoa hồng vào tài khoản giao dịch như cũ. Thưởng Exness Turbo là khoản cộng thêm, do BackComTrader trả theo tháng vào Ví BackComTrader.",
+     "open": true
+    },
+    {
+     "q": "Thời Gian Giữ Lệnh Được Tính Thế Nào?",
+     "a": "Bằng giờ đóng trừ giờ mở của lệnh trong báo cáo Exness, tính theo giây. Tối đa 60 giây được +5%, 61–120 giây +4%, 121–180 giây +3%, 181–240 giây +2%, 241–300 giây +1%. Lệnh giữ đúng 5 phút vẫn được +1%; từ 301 giây trở đi thì không.",
+     "open": false
+    },
+    {
+     "q": "Exness Turbo Có Phải Chương Trình Của Exness Không?",
+     "a": "Exness Turbo do BackComTrader tổ chức và chi trả, dành cho khách giao dịch Exness qua BackComTrader, từ 01/11/2026 tới 28/04/2027. Thưởng tính trên hoa hồng của chính lệnh và trả vào Ví BackComTrader.",
+     "open": false
+    },
+    {
+     "q": "Tôi Đang Có Tài Khoản Exness Ở Đối Tác Khác Thì Sao?",
+     "a": "Chuyển đối tác về BackComTrader hoặc mở tài khoản mới qua link BackComTrader, rồi kết nối trong App. Lệnh được tính từ lúc tài khoản nằm dưới BackComTrader.",
+     "open": false
+    },
+    {
+     "q": "Vì Sao Số Trong App Là Tạm Tính?",
+     "a": "Số cập nhật mỗi giờ từ dữ liệu Exness. Đầu tháng sau BackComTrader đối soát với báo cáo chính thức; số chốt có thể lệch nhẹ nếu Exness điều chỉnh lệnh.",
+     "open": false
+    },
+    {
+     "q": "Khi Nào Tôi Nhận Được Tiền?",
+     "a": "Trước ngày 10 tháng sau, vào Ví BackComTrader. App báo khi kỳ đã chốt và khi tiền đã vào ví.",
+     "open": false
+    }
+   ]
+  },
+  "band": {
+   "h2": "Kết Nối Exness Trong App Để Xem Thưởng Của Bạn",
+   "p": "Từng lệnh trong 5 phút, bậc thưởng, thưởng tạm tính và ngày trả đều hiện ở một trang.",
+   "links": [
+    {
+     "text": "Mở App BackComTrader",
+     "href": "https://app.backcom.io/vi/login"
+    },
+    {
+     "text": "Hỏi Qua Telegram",
+     "href": "/vi/go/telegram"
+    },
+    {
+     "text": "hoặc Zalo",
+     "href": "/vi/go/zalo"
+    }
+   ]
+  },
+  "risk": "Giao dịch CFD và ngoại hối có rủi ro cao, bạn có thể mất toàn bộ vốn. Exness Turbo chỉ cộng thưởng trên lệnh bạn tự quyết định giao dịch, không phải lời khuyên đầu tư. Đừng tăng tần suất giao dịch chỉ để nhận thưởng.",
+  "medals": [
+   "<svg aria-hidden=\"true\" viewBox=\"0 0 32 36\"><defs><linearGradient id=\"tb-medal-1\" x1=\"0.2\" y1=\"0\" x2=\"0.8\" y2=\"1\"><stop offset=\"0\" stop-color=\"#FFF27A\"></stop><stop offset=\"0.5\" stop-color=\"#FFDE02\"></stop><stop offset=\"1\" stop-color=\"#E0A800\"></stop></linearGradient><linearGradient id=\"tb-ribbon-1\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#FFC72C\" style=\"stop-color:var(--gold-500)\"></stop><stop offset=\"1\" stop-color=\"#C99400\" style=\"stop-color:var(--gold-700)\"></stop></linearGradient></defs><path d=\"M7 1h6l5 12.5-6 2.2z\" fill=\"url(#tb-ribbon-1)\"></path><path d=\"M25 1h-6l-5 12.5 6 2.2z\" fill=\"url(#tb-ribbon-1)\"></path><circle cx=\"16\" cy=\"23\" r=\"11.5\" fill=\"url(#tb-medal-1)\" stroke=\"rgb(0 0 0 / 0.28)\" stroke-width=\"1\"></circle><circle cx=\"16\" cy=\"23\" r=\"8.6\" fill=\"none\" stroke=\"rgb(255 255 255 / 0.55)\" stroke-width=\"1\"></circle><text x=\"16\" y=\"23.5\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"11.5\" font-weight=\"800\" fill=\"#1A1600\" font-family=\"inherit\">1</text></svg>",
+   "<svg aria-hidden=\"true\" viewBox=\"0 0 32 36\"><defs><linearGradient id=\"tb-medal-2\" x1=\"0.2\" y1=\"0\" x2=\"0.8\" y2=\"1\"><stop offset=\"0\" stop-color=\"#F4F7FA\"></stop><stop offset=\"0.5\" stop-color=\"#C9D2DC\"></stop><stop offset=\"1\" stop-color=\"#8D99A6\"></stop></linearGradient><linearGradient id=\"tb-ribbon-2\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#B4BEC9\"></stop><stop offset=\"1\" stop-color=\"#6E7A87\"></stop></linearGradient></defs><path d=\"M7 1h6l5 12.5-6 2.2z\" fill=\"url(#tb-ribbon-2)\"></path><path d=\"M25 1h-6l-5 12.5 6 2.2z\" fill=\"url(#tb-ribbon-2)\"></path><circle cx=\"16\" cy=\"23\" r=\"11.5\" fill=\"url(#tb-medal-2)\" stroke=\"rgb(0 0 0 / 0.28)\" stroke-width=\"1\"></circle><circle cx=\"16\" cy=\"23\" r=\"8.6\" fill=\"none\" stroke=\"rgb(255 255 255 / 0.55)\" stroke-width=\"1\"></circle><text x=\"16\" y=\"23.5\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"11.5\" font-weight=\"800\" fill=\"#1B2129\" font-family=\"inherit\">2</text></svg>",
+   "<svg aria-hidden=\"true\" viewBox=\"0 0 32 36\"><defs><linearGradient id=\"tb-medal-3\" x1=\"0.2\" y1=\"0\" x2=\"0.8\" y2=\"1\"><stop offset=\"0\" stop-color=\"#F3C9A2\"></stop><stop offset=\"0.5\" stop-color=\"#CD8A55\"></stop><stop offset=\"1\" stop-color=\"#94572B\"></stop></linearGradient><linearGradient id=\"tb-ribbon-3\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#C78452\"></stop><stop offset=\"1\" stop-color=\"#7A4520\"></stop></linearGradient></defs><path d=\"M7 1h6l5 12.5-6 2.2z\" fill=\"url(#tb-ribbon-3)\"></path><path d=\"M25 1h-6l-5 12.5 6 2.2z\" fill=\"url(#tb-ribbon-3)\"></path><circle cx=\"16\" cy=\"23\" r=\"11.5\" fill=\"url(#tb-medal-3)\" stroke=\"rgb(0 0 0 / 0.28)\" stroke-width=\"1\"></circle><circle cx=\"16\" cy=\"23\" r=\"8.6\" fill=\"none\" stroke=\"rgb(255 255 255 / 0.55)\" stroke-width=\"1\"></circle><text x=\"16\" y=\"23.5\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"11.5\" font-weight=\"800\" fill=\"#2A1406\" font-family=\"inherit\">3</text></svg>"
+  ],
+  "gauge": {
+   "copy": {
+    "title": "Bậc Thưởng Theo Thời Gian Giữ Lệnh",
+    "sub": "Tính từ lúc mở tới lúc đóng lệnh, theo báo cáo lệnh của Exness.",
+    "rows": [
+     "≤ 60 giây",
+     "61 – 120 giây",
+     "121 – 180 giây",
+     "181 – 240 giây",
+     "241 – 300 giây"
+    ],
+    "unit": "hoa hồng",
+    "after": "Từ 301 giây trở đi: không có thưởng thêm, hoa hồng Exness vẫn trả như thường.",
+    "example": "1 lot vàng Standard giữ {secs} giây: hoa hồng {rate}, thưởng thêm {bonus}.",
+    "gears": [
+     "Phút 1",
+     "Phút 2",
+     "Phút 3",
+     "Phút 4",
+     "Phút 5"
+    ],
+    "gearsLabel": "Chọn phút đóng lệnh",
+    "boost": "Turbo",
+    "off": "Hết Turbo",
+    "over": "≥ 301 giây",
+    "rev": "Nhấn Ga",
+    "revAria": "Chạy lại kim từ 0 tới 6 phút"
+   },
+   "rate": 7.96
+  },
+  "calcProps": {
+   "rates": {
+    "std": 7.96,
+    "pro": 3.47,
+    "raw": 3,
+    "liveAt": "10:10 01/12/2026"
+   },
+   "copy": {
+    "lots": "Lot vàng đóng trong 5 phút mỗi tháng",
+    "lotUnit": "lot",
+    "perLot": "/ lot",
+    "acct": "Loại tài khoản",
+    "hold": "Lệnh của bạn thường giữ",
+    "rebate": "Hoa hồng Exness trả",
+    "bonus": "Thưởng Exness Turbo",
+    "perMonth": "/ tháng",
+    "total": "Tổng nhận mỗi tháng",
+    "note": "Ước tính trên lệnh vàng, mọi lệnh cùng một bậc. Thưởng thật tính theo từng lệnh trong báo cáo Exness.",
+    "rateNote": "Hoa hồng vàng (XAUUSD) theo bảng live của Exness lúc 10:10 01/12/2026, làm mới 15 phút một lần.",
+    "tierRows": [
+     "≤ 60s",
+     "61–120s",
+     "121–180s",
+     "181–240s",
+     "241–300s"
+    ]
+   }
+  },
+  "joinProps": {
+   "data": {
+    "fresh": [
+     {
+      "kind": "ol",
+      "items": [
+       "Đăng ký tài khoản Exness qua link giới thiệu của BackComTrader (Mã giới thiệu: <strong>backcomio</strong>).",
+       "KYC (xác minh tài khoản) bằng 1 trong 3 loại giấy tờ: CCCD, Bằng lái xe, Hộ chiếu (Passport).",
+       "Nạp tiền và giao dịch như bình thường — hoàn phí Exness tự động cộng thẳng vào tài khoản giao dịch."
+      ]
+     }
+    ],
+    "have": [
+     {
+      "title": "Cách 1 — Khuyên dùng: tạo tài khoản mới bằng email khác",
+      "recommended": true,
+      "blocks": [
+       {
+        "kind": "ol",
+        "items": [
+         "Đăng ký tài khoản Exness mới qua link giới thiệu của BackComTrader (Mã: <strong>backcomio</strong>) bằng một địa chỉ email mới.",
+         "KYC bằng CCCD / Bằng lái xe / Hộ chiếu. Exness cho dùng cùng số điện thoại và giấy tờ xác minh cho nhiều tài khoản Exness (mỗi tài khoản một email riêng) — nên chỉ cần email mới là nhận được hoàn phí.",
+         "Nạp tiền và giao dịch như bình thường."
+        ]
+       }
+      ]
+     },
+     {
+      "title": "Cách 2 — Chuyển đối tác (đổi IB) nếu không muốn tạo tài khoản mới",
+      "recommended": false,
+      "blocks": [
+       {
+        "kind": "ol",
+        "items": [
+         "Đăng nhập tài khoản Exness, vào mục <strong>Hồ sơ</strong> rồi chọn <strong>Chat trực tuyến</strong>.",
+         "Gửi câu lệnh <strong>“Đổi đối tác”</strong> để yêu cầu thay đổi mã đối tác.",
+         "Nhấn liên kết BOT gửi để mở bảng thay đổi đối tác; đăng nhập Exness rồi quay lại nhấn liên kết một lần nữa.",
+         "Chọn lý do <strong>“Tín hiệu giao dịch”</strong>, dán link đối tác: https://one.toexness.com/a/backcomio.",
+         "Nhấn <strong>Gửi</strong> và chờ Exness xem xét — thường 24–48 giờ có email kết quả. Exness có quyền chấp nhận hoặc từ chối yêu cầu đổi đối tác.",
+         "Sau khi Exness duyệt, tạo tài khoản MT4/MT5 mới và giao dịch trên đó để nhận Backcom."
+        ]
+       }
+      ]
+     }
+    ],
+    "note": "<strong>Lưu ý:</strong> Nếu đăng ký bằng trình duyệt, hãy mở <strong>tab ẩn danh (Incognito)</strong> để tránh rớt link giới thiệu. Tốt nhất nên <strong>ưu tiên nhập mã giới thiệu “backcomio”</strong> khi đăng ký.",
+    "signup": "https://one.toexness.com/a/backcomio",
+    "code": "backcomio",
+    "videos": {
+     "fresh": {
+      "id": "YRZq7vX2gkc",
+      "title": "Hướng Dẫn Đăng Ký Tài Khoản Exness Để Nhận Backcom 100%"
+     },
+     "have": {
+      "id": "btm2jAxmcB0",
+      "title": "Hướng Dẫn Chuyển Đối Tác (IB) Exness Để Nhận Backcom 100%"
+     }
+    }
+   },
+   "copy": {
+    "eyebrow": "Tham Gia",
+    "title": "Bắt Đầu Nhận Exness Turbo",
+    "sub": "Tài khoản Exness cần nằm dưới đối tác BackComTrader. Chọn trường hợp của bạn, làm theo các bước, rồi kết nối tài khoản trong App.",
+    "anchors": {
+     "fresh": "dang-ky",
+     "have": "chuyen-doi-tac"
+    },
+    "tabsLabel": "Trường hợp của bạn",
+    "tabs": [
+     {
+      "title": "Chưa Có Tài Khoản Exness",
+      "sub": "Mở mới qua link BackComTrader"
+     },
+     {
+      "title": "Đã Có Tài Khoản Exness",
+      "sub": "Mở thêm bằng email mới hoặc chuyển đối tác"
+     }
+    ],
+    "signup": "Đăng Ký Exness",
+    "code": "Mã giới thiệu",
+    "link": "Link đối tác",
+    "copy": "Sao chép",
+    "copied": "Đã sao chép",
+    "video": "Video Hướng Dẫn",
+    "close": "Đóng",
+    "haveNote": "Lệnh được tính từ lúc tài khoản nằm dưới BackComTrader.",
+    "final": {
+     "tag": "Bước Cuối Cho Exness Turbo",
+     "title": "Kết Nối Tài Khoản Exness Trong App BackComTrader",
+     "body": "BackComTrader cần biết tài khoản nào là của bạn để tính và trả thưởng vào Ví. Kết nối xong, lệnh đóng trong 5 phút tự được tính.",
+     "cta": "Mở App BackComTrader"
+    },
+    "full": "Xem Trang Exness Đầy Đủ",
+    "missing": "Các bước mở tài khoản và chuyển đối tác Exness có ở trang Exness của BackComTrader."
+   },
+   "appHref": "https://app.backcom.io/vi/login",
+   "brokerHref": "/vi/broker/exness"
+  },
+  "countdown": {
+   "labels": {
+    "live": "Kỳ Tháng {m}/{y} chốt sổ sau",
+    "soon": "Exness Turbo bắt đầu sau",
+    "ended": "Exness Turbo đã kết thúc. Cảm ơn bạn đã tham gia.",
+    "units": [
+     "ngày",
+     "giờ",
+     "phút",
+     "giây"
+    ]
+   },
+   "sub": "Diễn ra 01/11/2026 – 28/04/2027."
+  }
+ },
+ "en": {
+  "crumbs": [
+   {
+    "text": "Home",
+    "href": "/en"
+   },
+   {
+    "text": "Events",
+    "href": "/en/bonus"
+   },
+   {
+    "text": "Exness Turbo",
+    "href": null
+   }
+  ],
+  "navLabel": "Breadcrumb",
+  "tag": "A BackComTrader Program",
+  "h1": {
+   "grad": "Exness Turbo",
+   "rest": ": Extra Rewards On Trades Closed Within 5 Minutes"
+  },
+  "lead": "Exness trades held for 5 minutes or less earn up to 5% extra on their own rebate with BackComTrader. The sooner you close, the higher the tier; settled at month end and paid to your BackComTrader Wallet.",
+  "kpis": [
+   {
+    "v": "Up To +5%",
+    "l": "trades held ≤ 60 seconds",
+    "accent": true
+   },
+   {
+    "v": "5 Tiers",
+    "l": "from +5% down to +1%",
+    "accent": false
+   },
+   {
+    "v": "Monthly",
+    "l": "paid to your BackComTrader Wallet",
+    "accent": false
+   }
+  ],
+  "ctas": [
+   {
+    "text": "See My Rewards",
+    "href": "https://app.backcom.io/login"
+   },
+   {
+    "text": "Open An Exness Account",
+    "href": "#sign-up"
+   }
+  ],
+  "switchNote": {
+   "pre": "Already trading Exness with another partner?",
+   "link": {
+    "text": "Move your account to BackComTrader",
+    "href": "#switch-partner"
+   },
+   "post": "then connect it in the App."
+  },
+  "ladder": {
+   "title": "Reward Tiers By Holding Time",
+   "sub": "Measured from open to close, as reported by Exness.",
+   "after": "From 301 seconds: no extra reward; your Exness rebate is paid as usual."
+  },
+  "board": {
+   "eyebrow": {
+    "n": "01",
+    "t": "Leaderboard"
+   },
+   "h2": "Estimated Reward Leaderboard",
+   "sub": "Every Exness account under the BackComTrader partner with qualifying trades this period. Figures are estimates, refreshed every hour; final amounts are set after the month-end check.",
+   "period": "Period 12/2026",
+   "count": "30",
+   "countLabel": "accounts with rewards",
+   "updated": "Updated 03:29 UTC, 1 Dec 2026",
+   "connect": {
+    "text": "Only accounts connected in the BackComTrader App get the reward added to their Wallet. See your account number but have not connected yet? Connect before the period closes to receive this period’s reward.",
+    "cta": {
+     "text": "Connect The App To Claim",
+     "href": "https://app.backcom.io/login"
+    }
+   },
+   "cols": [
+    "Rank",
+    "Account",
+    "Trades ≤ 5 min",
+    "Lots",
+    "Est. reward"
+   ],
+   "more": "Show Ranks 11–30",
+   "note": "Estimated rewards are provisional figures worked out from Exness trade reports and may change at the month-end check. Exness account numbers have their middle digits hidden."
+  },
+  "fit": {
+   "eyebrow": {
+    "n": "02",
+    "t": "Who It Suits"
+   },
+   "h2": "Which Tier Each Trading Style Usually Lands In",
+   "sub": "The bar under each card shows the usual holding time for that style, on the 0 to 6 minute scale of Exness Turbo.",
+   "cards": [
+    {
+     "icon": "<path d=\"M13 3 5 13.5h6L10 21l8-10.5h-6L13 3Z\"></path>",
+     "h": "Gold & Forex Scalpers",
+     "p": "Scalping M1–M5, in and out within minutes. Most trades land in the +5% or +4% tier.",
+     "range": "+5% → +4%",
+     "rangeCls": "accent",
+     "bar": {
+      "segs": [
+       1,
+       0.8,
+       0.62,
+       0.46,
+       0.32,
+       0.3
+      ],
+      "left": "4.17",
+      "width": "29.17",
+      "down": false
+     },
+     "hold": "Usually holds 0:15 – 2:00"
+    },
+    {
+     "icon": "<path d=\"M12 4v3M7 7h10a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2ZM9.5 11.5v1M14.5 11.5v1M9.5 15.5h5M3 11.5v2M21 11.5v2\"></path>",
+     "h": "EAs & Scalping Bots",
+     "p": "Trades opened by an EA on MT4/MT5 count by holding time, the same as manual trades.",
+     "range": "+5% → +3%",
+     "rangeCls": "accent",
+     "bar": {
+      "segs": [
+       1,
+       0.8,
+       0.62,
+       0.46,
+       0.32,
+       0.3
+      ],
+      "left": "1.39",
+      "width": "48.61",
+      "down": false
+     },
+     "hold": "Usually holds 0:05 – 3:00"
+    },
+    {
+     "icon": "<path d=\"M5 5h11v13a2 2 0 0 0 2 2H6a2 2 0 0 1-2-2V6a1 1 0 0 1 1-1ZM16 9h3a1 1 0 0 1 1 1v8a2 2 0 0 1-2 2M8 9h5M8 12.5h5M8 16h3\"></path>",
+     "h": "News Traders",
+     "p": "Quick entries and exits around NFP, CPI and rate decisions, usually from a few seconds to a minute or two.",
+     "range": "+5% → +4%",
+     "rangeCls": "accent",
+     "bar": {
+      "segs": [
+       1,
+       0.8,
+       0.62,
+       0.46,
+       0.32,
+       0.3
+      ],
+      "left": "2.78",
+      "width": "22.22",
+      "down": false
+     },
+     "hold": "Usually holds 0:10 – 1:30"
+    },
+    {
+     "icon": "<path d=\"M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18ZM12 7.5a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9ZM12 11.5v1\"></path>",
+     "h": "Quick-Exit Day Traders",
+     "p": "Hold for a few minutes to bank profit or cut a loss early. Any trade closed within 5 minutes earns a reward.",
+     "range": "+3% → +1%",
+     "rangeCls": "accent",
+     "bar": {
+      "segs": [
+       1,
+       0.8,
+       0.62,
+       0.46,
+       0.32,
+       0.3
+      ],
+      "left": "41.67",
+      "width": "41.67",
+      "down": false
+     },
+     "hold": "Usually holds 2:30 – 5:00"
+    }
+   ],
+   "noneH": "No Turbo Reward",
+   "none": [
+    {
+     "icon": "<path d=\"M2 14c2.5 0 2.5-6 5-6s2.5 8 5 8 2.5-10 5-10 2.5 8 5 8\"></path>",
+     "h": "Swing & Position",
+     "p": "Holding for hours or days. No extra reward; your Exness rebate is paid as usual.",
+     "range": "Regular rebate",
+     "rangeCls": "muted",
+     "bar": {
+      "segs": [
+       0.18,
+       0.18,
+       0.18,
+       0.18,
+       0.18,
+       0.8
+      ],
+      "left": "83.33",
+      "width": "16.67",
+      "down": true
+     },
+     "hold": "Usually holds for hours or more"
+    },
+    {
+     "icon": "<path d=\"M9 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM3 19a6 6 0 0 1 12 0M16 11a2.5 2.5 0 1 0 0-5M18 19a5 5 0 0 0-2.5-4.3\"></path>",
+     "h": "Social Trading & Portfolio Management",
+     "p": "These two account types do not count toward Exness Turbo.",
+     "range": "Not counted",
+     "rangeCls": "down",
+     "bar": null,
+     "hold": ""
+    }
+   ],
+   "note": "The reward only adds to the way you already trade. Trades whose rebate Exness cancels (for example EA trades that offset each other across accounts, or bulk open-and-close trades made only to generate commission) do not earn the reward."
+  },
+  "how": {
+   "eyebrow": {
+    "n": "03",
+    "t": "How It Works"
+   },
+   "h2": "Three Steps From Trade To Reward",
+   "sub": "Nothing to sign up for. Once your Exness account is connected in the BackComTrader App, qualifying trades count automatically.",
+   "steps": [
+    {
+     "n": "01",
+     "h": "Close Within 5 Minutes",
+     "p": "Close time minus open time is 300 seconds or less, exactly as in the Exness trade report.",
+     "chip": "XAUUSD · held 0:45",
+     "hi": false
+    },
+    {
+     "n": "02",
+     "h": "The Rebate Of That Trade",
+     "p": "Exness keeps paying your rebate into your trading account as before. Nothing changes there.",
+     "chip": "$7.96 / lot gold Standard",
+     "hi": false
+    },
+    {
+     "n": "03",
+     "h": "Add The Tier Bonus",
+     "p": "+5% up to 60 seconds, 1% less for each minute after. BackComTrader totals the month and pays your Wallet.",
+     "chip": "+$0.40 on that trade",
+     "hi": true
+    }
+   ],
+   "formula": [
+    "Reward",
+    "=",
+    "Rebate of the trade",
+    "×",
+    "tier % by holding time"
+   ]
+  },
+  "calc": {
+   "eyebrow": {
+    "n": "04",
+    "t": "Estimate"
+   },
+   "h2": "How Much Extra Each Month"
+  },
+  "join": {
+   "eyebrow": {
+    "n": "05",
+    "t": "Join"
+   },
+   "h2": "Start Earning Exness Turbo",
+   "sub": "Your Exness account needs to sit under the BackComTrader partner. Pick your case, follow the steps, then connect the account in the App."
+  },
+  "who": {
+   "eyebrow": {
+    "n": "06",
+    "t": "Eligibility"
+   },
+   "h2": "Who Gets The Reward",
+   "items": [
+    "Your Exness account sits under BackComTrader: opened through a BackComTrader link, or moved over from another partner.",
+    "Your Exness account is connected in the BackComTrader App, so BackComTrader knows whom to pay.",
+    "Standard, Standard Cent, Pro, Raw Spread or Zero accounts. Social Trading and Portfolio Management accounts do not count.",
+    "Trades opened and closed during the program, held for 5 minutes (300 seconds) or less.",
+    "Period rewards of $1 or more are paid; smaller amounts roll over to the next period."
+   ],
+   "notH": "Not Counted",
+   "notP": "Trades whose rebate Exness cancels, for example EA trades that offset each other across accounts, or bulk open-and-close trades made only to generate commission."
+  },
+  "sched": {
+   "eyebrow": {
+    "n": "07",
+    "t": "One Period"
+   },
+   "h2": "Estimate, Reconcile, Pay To Wallet",
+   "steps": [
+    {
+     "n": "1",
+     "when": "1st → month end",
+     "h": "Running Estimate",
+     "p": "Updated every hour in the BackComTrader App, trade by trade with each tier shown."
+    },
+    {
+     "n": "2",
+     "when": "1st → 5th next month",
+     "h": "Reconcile",
+     "p": "Matched against the Exness report, invalid trades removed, final figures locked."
+    },
+    {
+     "n": "3",
+     "when": "before the 10th next month",
+     "h": "Paid To Your BackComTrader Wallet",
+     "p": "The reward lands in your BackComTrader Wallet; withdraw it like any other balance."
+    }
+   ],
+   "note": "The first period is November 2026, counted from 17:00 UTC on 31/10/2026. The last period ends 28/04/2027."
+  },
+  "faq": {
+   "eyebrow": {
+    "n": "08",
+    "t": "FAQ"
+   },
+   "h2": "Frequently Asked Questions",
+   "items": [
+    {
+     "q": "Does This Reduce The Exness Rebate I Already Get?",
+     "a": "No. Exness keeps paying your rebate into your trading account as before. The Exness Turbo reward is on top, paid monthly by BackComTrader to your BackComTrader Wallet.",
+     "open": true
+    },
+    {
+     "q": "How Is Holding Time Measured?",
+     "a": "Close time minus open time in the Exness trade report, in seconds. Up to 60 seconds earns +5%, 61–120 seconds +4%, 121–180 seconds +3%, 181–240 seconds +2%, 241–300 seconds +1%. A trade held exactly 5 minutes still earns +1%; from 301 seconds it does not.",
+     "open": false
+    },
+    {
+     "q": "Is Exness Turbo Run By Exness?",
+     "a": "Exness Turbo is run and paid by BackComTrader for traders who trade Exness through BackComTrader, from 01/11/2026 to 28/04/2027. The reward is worked out on each trade’s own rebate and paid to your BackComTrader Wallet.",
+     "open": false
+    },
+    {
+     "q": "My Exness Account Is With Another Partner. What Now?",
+     "a": "Move it to BackComTrader or open a new account through a BackComTrader link, then connect it in the App. Trades count from the moment the account sits under BackComTrader.",
+     "open": false
+    },
+    {
+     "q": "Why Is The App Figure An Estimate?",
+     "a": "It updates every hour from Exness data. Early next month BackComTrader reconciles against the official report; the final figure can differ slightly if Exness adjusts a trade.",
+     "open": false
+    },
+    {
+     "q": "When Do I Get Paid?",
+     "a": "Before the 10th of the following month, into your BackComTrader Wallet. The App tells you when the period is locked and when the money has arrived.",
+     "open": false
+    }
+   ]
+  },
+  "band": {
+   "h2": "Connect Exness In The App To See Your Rewards",
+   "p": "Every trade under 5 minutes, its tier, your running estimate and the payout date, all on one page.",
+   "links": [
+    {
+     "text": "Open The BackComTrader App",
+     "href": "https://app.backcom.io/login"
+    },
+    {
+     "text": "Ask On WhatsApp",
+     "href": "/en/go/whatsapp"
+    }
+   ]
+  },
+  "risk": "Trading CFDs and forex carries a high risk; you can lose all of your capital. Exness Turbo only adds a reward to trades you decide to make yourself and is not investment advice. Do not trade more often just to earn the reward.",
+  "medals": [
+   "<svg aria-hidden=\"true\" viewBox=\"0 0 32 36\"><defs><linearGradient id=\"tb-medal-1\" x1=\"0.2\" y1=\"0\" x2=\"0.8\" y2=\"1\"><stop offset=\"0\" stop-color=\"#FFF27A\"></stop><stop offset=\"0.5\" stop-color=\"#FFDE02\"></stop><stop offset=\"1\" stop-color=\"#E0A800\"></stop></linearGradient><linearGradient id=\"tb-ribbon-1\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#FFC72C\" style=\"stop-color:var(--gold-500)\"></stop><stop offset=\"1\" stop-color=\"#C99400\" style=\"stop-color:var(--gold-700)\"></stop></linearGradient></defs><path d=\"M7 1h6l5 12.5-6 2.2z\" fill=\"url(#tb-ribbon-1)\"></path><path d=\"M25 1h-6l-5 12.5 6 2.2z\" fill=\"url(#tb-ribbon-1)\"></path><circle cx=\"16\" cy=\"23\" r=\"11.5\" fill=\"url(#tb-medal-1)\" stroke=\"rgb(0 0 0 / 0.28)\" stroke-width=\"1\"></circle><circle cx=\"16\" cy=\"23\" r=\"8.6\" fill=\"none\" stroke=\"rgb(255 255 255 / 0.55)\" stroke-width=\"1\"></circle><text x=\"16\" y=\"23.5\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"11.5\" font-weight=\"800\" fill=\"#1A1600\" font-family=\"inherit\">1</text></svg>",
+   "<svg aria-hidden=\"true\" viewBox=\"0 0 32 36\"><defs><linearGradient id=\"tb-medal-2\" x1=\"0.2\" y1=\"0\" x2=\"0.8\" y2=\"1\"><stop offset=\"0\" stop-color=\"#F4F7FA\"></stop><stop offset=\"0.5\" stop-color=\"#C9D2DC\"></stop><stop offset=\"1\" stop-color=\"#8D99A6\"></stop></linearGradient><linearGradient id=\"tb-ribbon-2\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#B4BEC9\"></stop><stop offset=\"1\" stop-color=\"#6E7A87\"></stop></linearGradient></defs><path d=\"M7 1h6l5 12.5-6 2.2z\" fill=\"url(#tb-ribbon-2)\"></path><path d=\"M25 1h-6l-5 12.5 6 2.2z\" fill=\"url(#tb-ribbon-2)\"></path><circle cx=\"16\" cy=\"23\" r=\"11.5\" fill=\"url(#tb-medal-2)\" stroke=\"rgb(0 0 0 / 0.28)\" stroke-width=\"1\"></circle><circle cx=\"16\" cy=\"23\" r=\"8.6\" fill=\"none\" stroke=\"rgb(255 255 255 / 0.55)\" stroke-width=\"1\"></circle><text x=\"16\" y=\"23.5\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"11.5\" font-weight=\"800\" fill=\"#1B2129\" font-family=\"inherit\">2</text></svg>",
+   "<svg aria-hidden=\"true\" viewBox=\"0 0 32 36\"><defs><linearGradient id=\"tb-medal-3\" x1=\"0.2\" y1=\"0\" x2=\"0.8\" y2=\"1\"><stop offset=\"0\" stop-color=\"#F3C9A2\"></stop><stop offset=\"0.5\" stop-color=\"#CD8A55\"></stop><stop offset=\"1\" stop-color=\"#94572B\"></stop></linearGradient><linearGradient id=\"tb-ribbon-3\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#C78452\"></stop><stop offset=\"1\" stop-color=\"#7A4520\"></stop></linearGradient></defs><path d=\"M7 1h6l5 12.5-6 2.2z\" fill=\"url(#tb-ribbon-3)\"></path><path d=\"M25 1h-6l-5 12.5 6 2.2z\" fill=\"url(#tb-ribbon-3)\"></path><circle cx=\"16\" cy=\"23\" r=\"11.5\" fill=\"url(#tb-medal-3)\" stroke=\"rgb(0 0 0 / 0.28)\" stroke-width=\"1\"></circle><circle cx=\"16\" cy=\"23\" r=\"8.6\" fill=\"none\" stroke=\"rgb(255 255 255 / 0.55)\" stroke-width=\"1\"></circle><text x=\"16\" y=\"23.5\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"11.5\" font-weight=\"800\" fill=\"#2A1406\" font-family=\"inherit\">3</text></svg>"
+  ],
+  "gauge": {
+   "copy": {
+    "title": "Reward Tiers By Holding Time",
+    "sub": "Measured from open to close, as reported by Exness.",
+    "rows": [
+     "≤ 60 sec",
+     "61 – 120 sec",
+     "121 – 180 sec",
+     "181 – 240 sec",
+     "241 – 300 sec"
+    ],
+    "unit": "rebate",
+    "after": "From 301 seconds: no extra reward; your Exness rebate is paid as usual.",
+    "example": "1 lot of gold on Standard held {secs} seconds: rebate {rate}, extra reward {bonus}.",
+    "gears": [
+     "Min 1",
+     "Min 2",
+     "Min 3",
+     "Min 4",
+     "Min 5"
+    ],
+    "gearsLabel": "Pick the minute you close in",
+    "boost": "Turbo",
+    "off": "Turbo Off",
+    "over": "≥ 301 sec",
+    "rev": "Rev It",
+    "revAria": "Replay the needle from 0 to 6 minutes"
+   },
+   "rate": 7.96
+  },
+  "calcProps": {
+   "rates": {
+    "std": 7.96,
+    "pro": 3.47,
+    "raw": 3,
+    "liveAt": "03:10 UTC, 1 Dec 2026"
+   },
+   "copy": {
+    "lots": "Gold lots closed within 5 minutes per month",
+    "lotUnit": "lots",
+    "perLot": "/ lot",
+    "acct": "Account type",
+    "hold": "Your trades usually last",
+    "rebate": "Rebate paid by Exness",
+    "bonus": "Exness Turbo reward",
+    "perMonth": "/ month",
+    "total": "Total per month",
+    "note": "Estimate for gold, with every trade in one tier. Real rewards are calculated trade by trade from the Exness report.",
+    "rateNote": "Gold (XAUUSD) rebates from the live Exness table at 03:10 UTC, 1 Dec 2026, refreshed every 15 minutes.",
+    "tierRows": [
+     "≤ 60s",
+     "61–120s",
+     "121–180s",
+     "181–240s",
+     "241–300s"
+    ]
+   }
+  },
+  "joinProps": {
+   "data": {
+    "fresh": [
+     {
+      "kind": "ol",
+      "items": [
+       "Register your Exness account through BackComTrader’s referral link (referral code: <strong>backcomio</strong>).",
+       "Complete KYC (account verification) with one of three documents: national ID card, driver’s license, or passport.",
+       "Deposit and trade as usual — your Exness rebates are credited automatically, straight into your trading account."
+      ]
+     }
+    ],
+    "have": [
+     {
+      "title": "Option 1 — Recommended: open a new account with a different email",
+      "recommended": true,
+      "blocks": [
+       {
+        "kind": "ol",
+        "items": [
+         "Register a new Exness account through BackComTrader’s referral link (code: <strong>backcomio</strong>) using a new email address.",
+         "Complete KYC with your national ID card / driver’s license / passport. Exness lets you use the same phone number and verification documents for multiple Exness accounts (one email each) — so a new email is all you need to start earning rebates.",
+         "Deposit and trade as usual."
+        ]
+       }
+      ]
+     },
+     {
+      "title": "Option 2 — Change partner (switch IB) if you don’t want a new account",
+      "recommended": false,
+      "blocks": [
+       {
+        "kind": "ol",
+        "items": [
+         "Log in to your Exness account, go to <strong>Profile</strong>, then choose <strong>Live Chat</strong>.",
+         "Send the command <strong>“Change partner”</strong> to request a partner-code change.",
+         "Click the link the BOT sends to open the partner-change panel; log in to Exness, then return and click the link once more.",
+         "Choose the reason <strong>“Trading signals”</strong> and paste the partner link: https://one.toexness.com/a/backcomio.",
+         "Click <strong>Send</strong> and wait for Exness to review it — the result email usually arrives within 24–48 hours. Exness may approve or decline a partner change.",
+         "Once Exness approves, open a new MT4/MT5 account and trade on it to earn Backcom."
+        ]
+       }
+      ]
+     }
+    ],
+    "note": "<strong>Note:</strong> If you sign up via a browser, open an <strong>Incognito tab</strong> so the referral link is not lost. Ideally, <strong>enter the referral code “backcomio”</strong> when you sign up.",
+    "signup": "https://one.toexness.com/a/backcomio",
+    "code": "backcomio",
+    "videos": {
+     "fresh": {
+      "id": "bMIuK2nJ0fk",
+      "title": "How To Register A New Exness Account For 100% Daily Rebates"
+     },
+     "have": {
+      "id": "g_Tc_Kw1SdM",
+      "title": "How To Transfer Your Exness IB To BackComTrader For Rebates"
+     }
+    }
+   },
+   "copy": {
+    "eyebrow": "Join",
+    "title": "Start Earning Exness Turbo",
+    "sub": "Your Exness account needs to sit under the BackComTrader partner. Pick your case, follow the steps, then connect the account in the App.",
+    "anchors": {
+     "fresh": "sign-up",
+     "have": "switch-partner"
+    },
+    "tabsLabel": "Your case",
+    "tabs": [
+     {
+      "title": "New To Exness",
+      "sub": "Open an account through a BackComTrader link"
+     },
+     {
+      "title": "Already Trading Exness",
+      "sub": "Add one with a new email, or change partner"
+     }
+    ],
+    "signup": "Sign Up With Exness",
+    "code": "Referral code",
+    "link": "Partner link",
+    "copy": "Copy",
+    "copied": "Copied",
+    "video": "Video Guide",
+    "close": "Close",
+    "haveNote": "Trades count from the moment the account sits under BackComTrader.",
+    "final": {
+     "tag": "Last Step For Exness Turbo",
+     "title": "Connect Your Exness Account In The BackComTrader App",
+     "body": "BackComTrader needs to know which account is yours to calculate the reward and pay your Wallet. Once connected, trades closed within 5 minutes count automatically.",
+     "cta": "Open The BackComTrader App"
+    },
+    "full": "See The Full Exness Page",
+    "missing": "The steps to open an Exness account or change partner are on the BackComTrader Exness page."
+   },
+   "appHref": "https://app.backcom.io/login",
+   "brokerHref": "/en/broker/exness"
+  },
+  "countdown": {
+   "labels": {
+    "live": "Period {m}/{y} closes in",
+    "soon": "Exness Turbo starts in",
+    "ended": "Exness Turbo has ended. Thank you for taking part.",
+    "units": [
+     "days",
+     "hrs",
+     "min",
+     "sec"
+    ]
+   },
+   "sub": "Runs 01/11/2026 – 28/04/2027."
+  }
+ }
+}

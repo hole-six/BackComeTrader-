@@ -1,0 +1,141 @@
+{
+ "date": "2026-12-01T06:16:39.509Z",
+ "pass": 24,
+ "fail": 2,
+ "results": [
+  {
+   "name": "typing a letter opens search; \"eth\" lists ETHUSDT first (C-SYM-1/2)",
+   "pass": true
+  },
+  {
+   "name": "no match → \"Không tìm thấy\" (C-ERR-1)",
+   "pass": true
+  },
+  {
+   "name": "source chip filters by feed (all rows tagged BN)",
+   "pass": true
+  },
+  {
+   "name": "results render in batches of 60 (lazy on scroll)",
+   "pass": true
+  },
+  {
+   "name": "÷ ratio: XAUUSD ÷ XAGUSD → R:XAUUSD,XAGUSD with ratio bars (C-SYM-3)",
+   "pass": true
+  },
+  {
+   "name": "prefixed symbol xyz:GOLD resolves to XAUUSD (C-SYM-4)",
+   "pass": true
+  },
+  {
+   "name": "settings preview live (log scale applied before Apply)",
+   "pass": true
+  },
+  {
+   "name": "Cancel reverts the live preview",
+   "pass": true
+  },
+  {
+   "name": "settings Apply: preset theme, percent scale, watermark, time zone (C-SET-1 / C-CHART-7)",
+   "pass": true,
+   "info": {
+    "scale": "pct",
+    "bg": "#ffffff",
+    "wm": true,
+    "tz": "Asia/Ho_Chi_Minh",
+    "clock": "13:16:23 Ho Chi Minh"
+   }
+  },
+  {
+   "name": "Ctrl+Z undoes the settings change (config undo, C-UNDO-1)",
+   "pass": false
+  },
+  {
+   "name": "Ctrl+Y redoes it",
+   "pass": true
+  },
+  {
+   "name": "Alt+I inverts the price scale",
+   "pass": true
+  },
+  {
+   "name": "clock opens the 15-zone time-zone picker",
+   "pass": true
+  },
+  {
+   "name": "MTF panel classifies 1H / 4H / 1D from our own bars (C-MTF-1)",
+   "pass": true
+  },
+  {
+   "name": "lazy history: panning to the left edge prepends older bars (C-DATA-2)",
+   "pass": true,
+   "info": [
+    1000,
+    2000
+   ]
+  },
+  {
+   "name": "image export downloads a PNG of the active pane (C-EXP-1)",
+   "pass": true,
+   "info": "backcom-BTCUSDT-1h-2026-12-01-0616.png"
+  },
+  {
+   "name": "performance: 5000 bars + 9 indicators — rebuild 261 ms, frame median 16.7 ms, p95 33.4 ms",
+   "pass": true,
+   "info": {
+    "n": 5000,
+    "t": 261.39999997615814,
+    "med": 16.69999999999891,
+    "p95": 33.399999999999636
+   }
+  },
+  {
+   "name": "page hidden → every WebSocket closed and polls stopped; visible → resumed (C-DATA-5)",
+   "pass": true
+  },
+  {
+   "name": "EN page: English UI strings",
+   "pass": true
+  },
+  {
+   "name": "mobile 390: no horizontal scroll, chip watchlist, rail hidden, MTF pill, bottom nav (C-LAY-4)",
+   "pass": true,
+   "info": {
+    "sw": 390,
+    "chips": "flex",
+    "rail": "none",
+    "fab": "grid",
+    "nav": "grid"
+   }
+  },
+  {
+   "name": "mobile: tool strip + tap-tap draws a trend line",
+   "pass": true
+  },
+  {
+   "name": "mobile: MTF pill opens the multi-timeframe sheet",
+   "pass": true
+  },
+  {
+   "name": "mobile: chip strip switches symbol",
+   "pass": true
+  },
+  {
+   "name": "mobile: stacked panes (mobileN) for multi-chart layouts",
+   "pass": true
+  },
+  {
+   "name": "never calls the Turtle backend",
+   "pass": true,
+   "info": []
+  },
+  {
+   "name": "no page errors / console errors across the run",
+   "pass": false,
+   "info": [
+    "[mobile] console: Failed to load resource: the server responded with a status of 429 (Too Many Requests)",
+    "[mobile] console: Failed to load resource: the server responded with a status of 429 (Too Many Requests)"
+   ]
+  }
+ ]
+}

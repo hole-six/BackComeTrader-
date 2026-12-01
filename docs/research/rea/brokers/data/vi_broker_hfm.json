@@ -1,0 +1,215 @@
+[
+ {
+  "component": "BrokerPageClient",
+  "chunk": [
+   "/_next/static/chunks/3oydny16h041t.js",
+   "/_next/static/chunks/34ns1_wdcmu68.js",
+   "/_next/static/chunks/3zpv-smfm7y5p.js",
+   "/_next/static/chunks/3uav081ov7jhd.js",
+   "/_next/static/chunks/0mq4pou7nkrw4.js",
+   "/_next/static/chunks/0lndga4314193.js",
+   "/_next/static/chunks/42ujrnudpb9f-.js"
+  ],
+  "props": {
+   "locale": "vi"
+  }
+ },
+ {
+  "component": "RebateCalc",
+  "chunk": [
+   "/_next/static/chunks/3oydny16h041t.js",
+   "/_next/static/chunks/34ns1_wdcmu68.js",
+   "/_next/static/chunks/3zpv-smfm7y5p.js",
+   "/_next/static/chunks/3uav081ov7jhd.js",
+   "/_next/static/chunks/0mq4pou7nkrw4.js",
+   "/_next/static/chunks/0lndga4314193.js",
+   "/_next/static/chunks/42ujrnudpb9f-.js"
+  ],
+  "props": {
+   "kind": "forex",
+   "tiers": [
+    {
+     "key": "markup_1",
+     "label": "Link Markup 1 (spread SP43)",
+     "hue": "#9aa3ad",
+     "icon": "[svg]",
+     "art": "$undefined"
+    },
+    {
+     "key": "premium",
+     "label": "Premium",
+     "hue": "#e9b872",
+     "icon": "[svg]",
+     "art": "$undefined"
+    },
+    {
+     "key": "zero",
+     "label": "Zero",
+     "hue": "#ff7a8a",
+     "icon": "[svg]",
+     "art": "$undefined"
+    },
+    {
+     "key": "pro",
+     "label": "Pro",
+     "hue": "#4f9dff",
+     "icon": "[svg]",
+     "art": "$undefined"
+    }
+   ],
+   "rows": [
+    {
+     "symbol": "XAUUSD",
+     "label": "Vàng (XAU/USD)",
+     "cells": {
+      "zero": 5.6,
+      "pro": 5.6,
+      "premium": 12,
+      "markup_1": 18
+     }
+    },
+    {
+     "symbol": "XAGUSD",
+     "label": "Bạc (XAG/USD)",
+     "cells": {
+      "zero": 5.6,
+      "pro": 5.6,
+      "premium": 9.6
+     }
+    },
+    {
+     "symbol": "EURUSD",
+     "label": "EUR/USD",
+     "cells": {
+      "zero": 3.2,
+      "pro": 3.2,
+      "premium": 7.2
+     }
+    },
+    {
+     "symbol": "GBPUSD",
+     "label": "GBP/USD",
+     "cells": {
+      "zero": 3.2,
+      "pro": 3.2,
+      "premium": 7.2
+     }
+    },
+    {
+     "symbol": "USDJPY",
+     "label": "USD/JPY",
+     "cells": {
+      "zero": 3.2,
+      "pro": 3.2,
+      "premium": 7.2
+     }
+    },
+    {
+     "symbol": "AUDUSD",
+     "label": "AUD/USD",
+     "cells": {
+      "zero": 3.2,
+      "pro": 3.2,
+      "premium": 7.2
+     }
+    },
+    {
+     "symbol": "USDCAD",
+     "label": "USD/CAD",
+     "cells": {
+      "zero": 3.2,
+      "pro": 3.2,
+      "premium": 7.2
+     }
+    },
+    {
+     "symbol": "BTCUSD",
+     "label": "Bitcoin (BTC/USD)",
+     "cells": {
+      "zero": 6.4,
+      "pro": 6.4,
+      "premium": 16
+     }
+    }
+   ],
+   "tier": "markup_1",
+   "symbol": "XAUUSD",
+   "s": {
+    "tier": "Loại tài khoản",
+    "symbol": "Mã giao dịch",
+    "lots": "Số lot mỗi tháng",
+    "quick": "Chọn nhanh",
+    "result": "Bạn nhận lại",
+    "month": "/ tháng",
+    "year": "mỗi năm",
+    "perLot": "/lot",
+    "cmp": "So sánh theo loại tài khoản",
+    "none": "Mã này không có ở loại tài khoản đã chọn — hãy đổi loại tài khoản khác.",
+    "note": "Ước tính theo bảng hoàn phí ở trên; số thực tế tính theo khối lượng đã đóng.",
+    "risk": "Hoàn phí làm giảm chi phí mỗi lệnh; nó không biến một chiến lược lỗ thành có lãi."
+   },
+   "cta": {
+    "href": "https://go.backcom.io/hfmmarkup?utm_source=web-vi&utm_medium=broker_popup&utm_campaign=broker-hfm",
+    "label": "Nhận Hoàn Phí Ngay",
+    "target": "_blank",
+    "rel": "nofollow noopener sponsored"
+   }
+  }
+ },
+ {
+  "component": "BlogRating",
+  "chunk": [
+   "/_next/static/chunks/3oydny16h041t.js",
+   "/_next/static/chunks/34ns1_wdcmu68.js",
+   "/_next/static/chunks/3zpv-smfm7y5p.js",
+   "/_next/static/chunks/3uav081ov7jhd.js",
+   "/_next/static/chunks/0mq4pou7nkrw4.js",
+   "/_next/static/chunks/0lndga4314193.js",
+   "/_next/static/chunks/42ujrnudpb9f-.js"
+  ],
+  "props": {
+   "id": "/vi/broker/hfm",
+   "score": 0,
+   "count": 0,
+   "locale": "vi",
+   "size": 22,
+   "initial": {
+    "count": 0,
+    "sum": 0
+   },
+   "ariaLabel": "Chấm điểm HFM",
+   "stack": true,
+   "tx": "$undefined"
+  }
+ },
+ {
+  "component": "CountUp",
+  "chunk": [
+   "/_next/static/chunks/3oydny16h041t.js",
+   "/_next/static/chunks/34ns1_wdcmu68.js",
+   "/_next/static/chunks/3zpv-smfm7y5p.js",
+   "/_next/static/chunks/3uav081ov7jhd.js",
+   "/_next/static/chunks/0mq4pou7nkrw4.js",
+   "/_next/static/chunks/0lndga4314193.js",
+   "/_next/static/chunks/42ujrnudpb9f-.js"
+  ],
+  "props": {
+   "value": "$18"
+  }
+ },
+ {
+  "component": "CountUp",
+  "chunk": [
+   "/_next/static/chunks/3oydny16h041t.js",
+   "/_next/static/chunks/34ns1_wdcmu68.js",
+   "/_next/static/chunks/3zpv-smfm7y5p.js",
+   "/_next/static/chunks/3uav081ov7jhd.js",
+   "/_next/static/chunks/0mq4pou7nkrw4.js",
+   "/_next/static/chunks/0lndga4314193.js",
+   "/_next/static/chunks/42ujrnudpb9f-.js"
+  ],
+  "props": {
+   "value": "+$180"
+  }
+ }
+]

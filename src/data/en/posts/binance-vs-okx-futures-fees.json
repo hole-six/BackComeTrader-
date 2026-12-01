@@ -1,0 +1,195 @@
+{
+ "slug": "binance-vs-okx-futures-fees",
+ "lang": "en",
+ "url": "/en/binance-vs-okx-futures-fees",
+ "title": "Binance Vs OKX Futures Fees: Which Platform Costs Less In 2026?",
+ "seoTitle": "Binance Vs OKX Futures Fees: Which Is Cheaper In 2026?",
+ "description": "Binance vs OKX futures fees in 2026: maker and taker rates, the BNB discount, VIP tiers, funding and rebates, with a worked 100-trade cost example.",
+ "excerpt": "At the regular-user level Binance and OKX charge the same futures rates, so the real gap comes from…",
+ "category": "reviews",
+ "categoryName": "Reviews",
+ "categories": [
+  "reviews",
+  "crypto",
+  "binance"
+ ],
+ "tags": [
+  "Crypto",
+  "Binance"
+ ],
+ "author": "bermouth",
+ "reviewer": "",
+ "published": "2026-11-20",
+ "updated": "2026-11-20",
+ "publishedAt": "2026-11-20T00:00:00+00:00",
+ "updatedAt": "2026-11-20T14:01:50+00:00",
+ "readingMinutes": 9,
+ "cover": "/assets/img/posts/media/2026/11/binance-vs-okx-futures-fees-thumbnail.webp",
+ "coverAlt": "Binance vs OKX futures fees compared: maker and taker rates side by side",
+ "coverCard": "/assets/img/posts/media/2026/11/binance-vs-okx-futures-fees-thumbnail-card.webp",
+ "summaryLabel": "Summary",
+ "summary": "At the regular-user level Binance and OKX charge the same futures rates, 0.02% maker and 0.05% taker on the full notional, so neither is cheaper on the headline table. The real gap comes from Binance's 10% BNB discount, VIP tiers on each exchange, funding and rebates after the trade, so the answer depends on your volume.",
+ "toc": [
+  {
+   "id": "binance_futures_and_okx_futures_at_a_glance",
+   "text": "Binance Futures And OKX Futures At A Glance",
+   "level": 2
+  },
+  {
+   "id": "binance_futures_fees_maker_taker_and_bnb_discount",
+   "text": "Binance Futures Fees: Maker, Taker And BNB Discount",
+   "level": 2
+  },
+  {
+   "id": "basic_fee_structure_on_binance",
+   "text": "Basic Fee Structure On Binance",
+   "level": 3
+  },
+  {
+   "id": "what_changes_your_binance_futures_fee",
+   "text": "What Changes Your Binance Futures Fee",
+   "level": 3
+  },
+  {
+   "id": "other_costs_to_watch_on_binance",
+   "text": "Other Costs To Watch On Binance",
+   "level": 3
+  },
+  {
+   "id": "okx_futures_fees_maker_taker_and_vip_tiers",
+   "text": "OKX Futures Fees: Maker, Taker And VIP Tiers",
+   "level": 2
+  },
+  {
+   "id": "basic_fee_structure_on_okx",
+   "text": "Basic Fee Structure On OKX",
+   "level": 3
+  },
+  {
+   "id": "how_to_lower_okx_futures_fees",
+   "text": "How To Lower OKX Futures Fees",
+   "level": 3
+  },
+  {
+   "id": "costs_traders_overlook_on_okx",
+   "text": "Costs Traders Overlook On OKX",
+   "level": 3
+  },
+  {
+   "id": "binance_vs_okx_futures_fees_compared",
+   "text": "Binance Vs OKX Futures Fees Compared",
+   "level": 2
+  },
+  {
+   "id": "worked_example_100_round_trips_of_10000_usdt",
+   "text": "Worked Example: 100 Round Trips Of 10,000 USDT",
+   "level": 3
+  },
+  {
+   "id": "comparison_by_trading_style",
+   "text": "Comparison By Trading Style",
+   "level": 3
+  },
+  {
+   "id": "differences_traders_often_miss",
+   "text": "Differences Traders Often Miss",
+   "level": 3
+  },
+  {
+   "id": "which_platform_has_the_fee_edge_in_2026",
+   "text": "Which Platform Has The Fee Edge In 2026?",
+   "level": 2
+  },
+  {
+   "id": "looking_only_at_the_fee_schedule",
+   "text": "Looking Only At The Fee Schedule",
+   "level": 3
+  },
+  {
+   "id": "where_rebates_change_the_picture",
+   "text": "Where Rebates Change The Picture",
+   "level": 3
+  },
+  {
+   "id": "a_practical_view_for_futures_traders",
+   "text": "A Practical View For Futures Traders",
+   "level": 3
+  },
+  {
+   "id": "frequently_asked_questions_faq_about_binance_vs_okx_futures_fees",
+   "text": "Frequently Asked Questions (FAQ) About Binance Vs OKX Futures Fees",
+   "level": 2
+  },
+  {
+   "id": "is_okx_futures_cheaper_than_binance_futures",
+   "text": "Is OKX Futures Cheaper Than Binance Futures?",
+   "level": 3
+  },
+  {
+   "id": "does_holding_okb_lower_okx_futures_fees",
+   "text": "Does Holding OKB Lower OKX Futures Fees?",
+   "level": 3
+  },
+  {
+   "id": "how_much_does_bnb_save_on_binance_futures",
+   "text": "How Much Does BNB Save On Binance Futures?",
+   "level": 3
+  },
+  {
+   "id": "are_funding_fees_part_of_the_trading_fee",
+   "text": "Are Funding Fees Part Of The Trading Fee?",
+   "level": 3
+  },
+  {
+   "id": "conclusion_choosing_between_binance_and_okx_futures_on_cost",
+   "text": "Conclusion: Choosing Between Binance And OKX Futures On Cost",
+   "level": 2
+  }
+ ],
+ "html": "<p>Trading costs decide more of a futures trader's long-term result than most people expect. That is why <strong>Binance vs OKX futures fees</strong> deserve a proper comparison: both exchanges run large perpetual markets, yet their fee structures differ once you look past the headline rates.</p>\n<p>The useful questions are practical ones:</p>\n<ul><li>Which platform's futures fees are <strong>actually lower</strong> for a regular user?</li><li>Which fee structure suits <strong>which kind of trader</strong>: scalpers, swing traders or high-volume accounts?</li><li>Which <strong>hidden costs</strong> move your PnL even though they never appear in the fee table?</li></ul>\n<p>In this article, BackComTrader compares Binance Futures and OKX Futures purely on cost as at 20 November 2026, using each exchange's own help pages, so you can judge the fee edge from numbers rather than popularity.</p>\n<h2 id=\"binance_futures_and_okx_futures_at_a_glance\">Binance Futures And OKX Futures At A Glance</h2>\n<p><strong>Binance Futures and OKX Futures</strong> are the derivatives platforms of two large crypto exchanges, and both use the maker–taker model.</p>\n<p>Binance Futures is often chosen for:</p>\n<ul><li><strong>deep liquidity</strong> on major pairs</li><li><strong>a long list of contracts</strong> across USDⓈ-M and COIN-M markets</li><li><strong>a broad ecosystem</strong>, so spot, futures and earn products sit in one account.</li></ul>\n<p>OKX Futures is often chosen for:</p>\n<ul><li><strong>a flexible fee structure</strong> with VIP tiers based on volume or assets</li><li><strong>cost control</strong>, by traders who manage fees and capital closely.</li></ul>\n<p>What the two have in common:</p>\n<ul><li>USDT-margined and coin-margined contracts (Binance calls the first group USDⓈ-M)</li><li>long and short positions with leverage</li><li>funding payments on perpetual contracts.</li></ul>\n<p>If you are still choosing between the two markets, see <a href=\"/en/spot-vs-futures-trading-crypto\">spot vs futures trading</a>.</p>\n<p>With products this close, the long-term difference is rarely the interface. It is <strong>the fee rate and how it is calculated</strong>.</p>\n<h2 id=\"binance_futures_fees_maker_taker_and_bnb_discount\">Binance Futures Fees: Maker, Taker And BNB Discount</h2>\n<p><strong>Binance futures fees</strong> follow the maker–taker model: the rate depends on whether your order adds liquidity or takes it, on the contract type and on your account tier.</p>\n<h3 id=\"basic_fee_structure_on_binance\">Basic Fee Structure On Binance</h3>\n<ul><li><strong>Maker fee</strong>: charged when a resting limit order is filled and adds liquidity.</li><li><strong>Taker fee</strong>: charged when an order fills immediately against the order book.</li></ul>\n<p>Binance's <a href=\"https://www.binance.com/en/support/faq/360033544231\">futures fee structure FAQ</a>, updated on 1 May 2026, uses <strong>0.02% maker and 0.05% taker</strong> for a regular user. The commission is the notional value multiplied by the fee rate, so it is charged on the full position, not on your margin.</p>\n<h3 id=\"what_changes_your_binance_futures_fee\">What Changes Your Binance Futures Fee</h3>\n<p>Your rate can fall below the regular level through:</p>\n<ul><li><strong>VIP levels</strong>, set from 30-day trading volume and BNB balance, where futures volume counts both USDⓈ-M and COIN-M contracts</li><li><strong>paying fees in BNB</strong>, which gives <strong>10% off standard USDⓈ-M fees</strong> when the BNB sits in the USDⓈ-M Futures account, turning 0.02% and 0.05% into 0.018% and 0.045%</li><li><strong>Binance Rebates</strong> through a partner, which return part of the fee after the trade.</li></ul>\n<h3 id=\"other_costs_to_watch_on_binance\">Other Costs To Watch On Binance</h3>\n<p>Binance's <a href=\"https://www.binance.com/en/support/faq/detail/98488a516eb84e3eb34605683dffd554\">futures fee types FAQ</a> lists three charges: the commission, the <strong>funding fee</strong> exchanged between longs and shorts, and an <strong>insurance clearance fee</strong> taken when a position is liquidated. Funding is usually settled every 8 hours at 00:00, 08:00 and 16:00 UTC, with some pairs on a 4-hour cycle.</p>\n<p>For the full schedule and more examples, see our guide to <a href=\"/en/binance-futures-fees-explained\">Binance futures fees</a>.</p>\n<h2 id=\"okx_futures_fees_maker_taker_and_vip_tiers\">OKX Futures Fees: Maker, Taker And VIP Tiers</h2>\n<p><strong>OKX futures fees</strong> use the same maker–taker logic, but the way OKX tiers its fees and handles discounts differs from Binance in a few points that matter.</p>\n<h3 id=\"basic_fee_structure_on_okx\">Basic Fee Structure On OKX</h3>\n<p>OKX's <a href=\"https://www.okx.com/help/how-to-calculate-the-contract-transaction-fee\">contract fee guide</a>, updated on 26 August 2026, states that at fee level Lv1 the <strong>taker rate is 0.05% and the maker rate is 0.02%</strong>. The fee is the contract value times the number of contracts, the price and the fee rate. In OKX's own example, 100 contracts of 0.01 BTC at 10,000 USDT with a 0.05% taker fee cost <strong>5 USDT</strong> to open.</p>\n<h3 id=\"how_to_lower_okx_futures_fees\">How To Lower OKX Futures Fees</h3>\n<p>OKX's <a href=\"https://www.okx.com/help/trading-fee-rules-faq\">trading fee rules FAQ</a>, updated on 9 September 2026, makes two points:</p>\n<ul><li><strong>VIP tiers</strong> are based on 30-day trading volume <strong>or</strong> asset balance, with tiers updated daily</li><li><strong>no OKB discount</strong>: the platform does not currently let you offset trading fees by holding OKB.</li></ul>\n<p>The same FAQ's spot example shows a <strong>negative maker fee</strong>, where a maker is paid a small amount per fill; it applies only at specific VIP levels. Separately, partner rebates can return part of the fee after the trade.</p>\n<h3 id=\"costs_traders_overlook_on_okx\">Costs Traders Overlook On OKX</h3>\n<p>As on Binance, <strong>funding</strong> is paid or received on perpetual contracts at each settlement, and the rate and interval are shown per contract. Our guide to <a href=\"/en/okx-trading-fees-explained\">OKX trading fees</a> covers the spot side and the VIP table in more detail.</p>\n<h2 id=\"binance_vs_okx_futures_fees_compared\">Binance Vs OKX Futures Fees Compared</h2>\n<figure><img src=\"/assets/img/posts/media/2026/11/okx-rebate-page-how-the-rebate-is-paid.webp\" alt=\"OKX rebate terms for comparing Binance vs OKX futures fees: 20% credited by OKX hourly and 30% paid every Monday\" width=\"902\" height=\"294\" loading=\"lazy\" decoding=\"async\"><figcaption>OKX rebate page on this site — how the rebate is paid</figcaption></figure>\n<p>Put side by side, the <strong>Binance vs OKX futures fees</strong> gap at the regular level is zero on the published rates. The differences come from discounts, tiers and what happens after the trade.</p>\n<div data-block=\"table\"><table><thead><tr><th>Item</th><th>Binance Futures (USDⓈ-M)</th><th>OKX Futures (USDT-margined)</th></tr></thead><tbody><tr><td>Regular maker / taker</td><td>0.02% / 0.05%</td><td>0.02% / 0.05% (Lv1)</td></tr><tr><td>Token discount</td><td>10% with BNB in the futures account (0.018% / 0.045%)</td><td>No OKB discount on trading fees</td></tr><tr><td>VIP basis</td><td>30-day volume and BNB balance</td><td>30-day volume or asset balance, updated daily</td></tr><tr><td>Funding</td><td>Usually every 8 hours, some pairs every 4 hours</td><td>Rate and interval shown per contract</td></tr><tr><td>Rebates listed on 20 November 2026</td><td>Up to 30% of fees, paid every Monday</td><td>Up to 50%: 20% from OKX within hours, 30% paid every Monday</td></tr></tbody></table>\n</div>\n<p><strong>Fee data from the exchanges' help pages and rebate terms from the BackComTrader exchange pages, as at 20 November 2026. Rates and terms can change, so check them before you trade.</strong></p>\n<p>You can read the current Binance terms and use the calculator on the <a href=\"/en/exchange/binance\">Binance rebate page</a>. BackComTrader is an independent introducing broker (IB/affiliate) of Binance and OKX; rebates come from the commission each exchange pays it — see the <a href=\"/en/risk-disclaimer\">risk disclaimer</a>.</p>\n<h3 id=\"worked_example_100_round_trips_of_10000_usdt\">Worked Example: 100 Round Trips Of 10,000 USDT</h3>\n<p>Take 100 round trips a month on a 10,000 USDT position:</p>\n<blockquote><p><strong>Fee per round trip = position value × fee rate × 2</strong></p>\n</blockquote>\n<ul><li><strong>All taker orders</strong>: 10,000 × 0.05% × 2 = 10 USDT per round trip, so <strong>1,000 USDT</strong> a month on either exchange, or <strong>900 USDT</strong> on Binance with BNB.</li><li><strong>All maker orders</strong>: 10,000 × 0.02% × 2 = 4 USDT per round trip, so <strong>400 USDT</strong> a month, or <strong>360 USDT</strong> on Binance with BNB.</li></ul>\n<p>If the full headline rebate applied to the taker case, the net cost would be about <strong>500 USDT on OKX</strong> (1,000 less 50%) and <strong>630 USDT on Binance with BNB</strong> (900 less 30%). That is arithmetic on published terms, not a guaranteed outcome.</p>\n<h3 id=\"comparison_by_trading_style\">Comparison By Trading Style</h3>\n<ul><li><strong>Scalping and frequent market orders</strong>: the taker rate dominates. Binance's BNB discount lowers it by 10%, while rebate terms move the net cost more than the base rate does.</li><li><strong>Swing trading with limit orders</strong>: the maker rate dominates, and both platforms start at 0.02%.</li><li><strong>High-volume accounts</strong>: compare the VIP tables at your own volume, because the tier you reach outweighs the regular rate.</li></ul>\n<h3 id=\"differences_traders_often_miss\">Differences Traders Often Miss</h3>\n<ul><li><strong>Funding</strong> varies by contract and over time, and on a position held for days it can exceed the trading fee.</li><li><strong>Spread and slippage</strong> depend on liquidity in the pair you trade, not on the fee table.</li><li><strong>Small fees compound</strong>: hundreds of fills a month turn fractions of a percent into a real line on your statement.</li></ul>\n<p>The short version: <strong>no platform is cheapest for everyone</strong>. For a third reference point, see our <a href=\"/en/okx-vs-bybit-fees-comparison\">OKX vs Bybit fee comparison</a>.</p>\n<h2 id=\"which_platform_has_the_fee_edge_in_2026\">Which Platform Has The Fee Edge In 2026?</h2>\n<p>The <strong>fee edge</strong> between Binance Futures and OKX Futures in 2026 comes less from the base schedule and more from how a trader lowers costs after the trade.</p>\n<h3 id=\"looking_only_at_the_fee_schedule\">Looking Only At The Fee Schedule</h3>\n<p>On the published regular rates, the two platforms are level. Binance pulls ahead on the rate once you pay in BNB, and OKX can pull ahead at tiers that suit your volume or assets.</p>\n<h3 id=\"where_rebates_change_the_picture\">Where Rebates Change The Picture</h3>\n<figure><img src=\"/assets/img/posts/media/2026/11/binance-vs-okx-futures-rebate-flow.webp\" alt=\"How fee rebates work on Binance and OKX futures: the trader pays the fee, the exchange shares commission and part returns as a rebate\" width=\"1920\" height=\"1080\" loading=\"lazy\" decoding=\"async\"><figcaption>Which Platform Has The Fee Edge In 2026?</figcaption></figure>\n<p>Many active traders also use a <strong>fee rebate</strong>. As at 20 November 2026, the Binance rebate terms listed <strong>up to 30% of spot and futures fees</strong>, and the OKX terms listed <strong>up to 50%</strong>, split between 20% credited by OKX and 30% paid weekly. A rebate never changes your order or your risk: it only returns part of the fee afterwards.</p>\n<h3 id=\"a_practical_view_for_futures_traders\">A Practical View For Futures Traders</h3>\n<ul><li><strong>The more you trade, the more fee structure matters</strong>, both the rate and any rebate.</li><li><strong>The edge comes from optimising costs</strong>, not simply from picking Binance or OKX.</li><li><strong>Match the platform to your style</strong>: maker-heavy, taker-heavy or high volume.</li></ul>\n<p>The review of <a href=\"/en/binance-vs-bybit-exchange-comparison\">Binance vs Bybit</a> and the explainer on <a href=\"/en/what-is-funding-rate-guide\">funding rates</a> cover the non-fee factors.</p>\n<h2 id=\"frequently_asked_questions_faq_about_binance_vs_okx_futures_fees\">Frequently Asked Questions (FAQ) About Binance Vs OKX Futures Fees</h2>\n<div data-block=\"faq\"><details open><summary><h3 id=\"is_okx_futures_cheaper_than_binance_futures\">Is OKX Futures Cheaper Than Binance Futures?</h3>\n</summary><div data-role=\"answer\"><p>Not on the regular schedule: both list 0.02% maker and 0.05% taker. Binance becomes cheaper per fill if you pay in BNB on USDⓈ-M contracts, while OKX can come out ahead once rebates or higher VIP tiers are included. Compare the net cost at your own volume.</p>\n</div>\n</details>\n<details><summary><h3 id=\"does_holding_okb_lower_okx_futures_fees\">Does Holding OKB Lower OKX Futures Fees?</h3>\n</summary><div data-role=\"answer\"><p>No. OKX's trading fee rules FAQ, updated on 9 September 2026, states that the platform does not currently offer a way to offset trading fees by holding OKB. Lower OKX rates come from VIP tiers based on 30-day volume or asset balance; partner rebates, paid after the trade, are a separate route.</p>\n</div>\n</details>\n<details><summary><h3 id=\"how_much_does_bnb_save_on_binance_futures\">How Much Does BNB Save On Binance Futures?</h3>\n</summary><div data-role=\"answer\"><p>Paying fees in BNB gives 10% off the standard USDⓈ-M futures fee, so a regular user pays 0.018% maker and 0.045% taker instead of 0.02% and 0.05%. The BNB must sit in the USDⓈ-M Futures account; otherwise Binance charges the fee in USDT without the discount.</p>\n</div>\n</details>\n<details><summary><h3 id=\"are_funding_fees_part_of_the_trading_fee\">Are Funding Fees Part Of The Trading Fee?</h3>\n</summary><div data-role=\"answer\"><p>No. Funding is a periodic payment between long and short holders of perpetual contracts, settled at fixed times, and it can be positive or negative for you. It is separate from the maker or taker commission, and neither the BNB discount nor a fee rebate applies to it.</p>\n</div>\n</details>\n</div>\n<h2 id=\"conclusion_choosing_between_binance_and_okx_futures_on_cost\">Conclusion: Choosing Between Binance And OKX Futures On Cost</h2>\n<p>At the regular level, <strong>Binance vs OKX futures fees</strong> start from the same 0.02% maker and 0.05% taker. The real differences are Binance's 10% BNB discount on USDⓈ-M contracts, the way each exchange builds its VIP tiers, funding on the contracts you hold and the rebate terms available after the trade.</p>\n<p>Instead of searching for a platform that is \"cheaper\" in every case, start from <strong>your own trading frequency and order type</strong> and estimate the total monthly cost. The fee edge comes from managing costs consistently, not from the name on the exchange.</p>\n<blockquote><p><strong>Disclaimer:</strong> This content is compiled by BackComTrader for information only and is not investment advice. Futures trading with leverage carries a high risk of loss, fees and rebate terms can change at any time, and the products available to you depend on your country of residence.</p>\n</blockquote>\n<aside data-block=\"top-brokers\" aria-label=\"Top Trusted Forex Brokers 2026\"><p data-role=\"badge\">★ Recommended</p>\n<p data-role=\"title\">Top Trusted Forex Brokers 2026</p>\n<ul><li><a href=\"https://go.backcom.io/exness\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/01/exness.webp\" alt=\"Exness\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Exness</strong><span data-role=\"rating\">4.9</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://go.backcom.io/xm\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/12/xm.webp\" alt=\"XM\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>XM</strong><span data-role=\"rating\">4.8</span><span data-role=\"label\">90% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://go.backcom.io/hfm\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/05/hfm.webp\" alt=\"HFM\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>HFM</strong><span data-role=\"rating\">4.7</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://go.backcom.io/vantage\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/03/idQAXq_VIl_logos.webp\" alt=\"Vantage\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Vantage</strong><span data-role=\"rating\">4.6</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://ic.com/?camp=95095\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/08/ICMarkets.webp\" alt=\"IC Markets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>IC Markets</strong><span data-role=\"rating\">4.6</span><span data-role=\"label\">$4 / lot Rebate</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://vtm.pro/la5-com/vi/0kpZyuRX\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/04/vtmarkets.webp\" alt=\"VTMarkets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>VTMarkets</strong><span data-role=\"rating\">4.5</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://go.backcom.io/ecmarkets\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/04/ec-markets.webp\" alt=\"ECMarkets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>ECMarkets</strong><span data-role=\"rating\">4.4</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://ultgo.com/la-com/ENGLISH/BX0KiiF3\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/12/ultima.webp\" alt=\"Ultima\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Ultima</strong><span data-role=\"rating\">4.4</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li></ul>\n</aside>",
+ "faq": [
+  {
+   "q": "Is OKX Futures Cheaper Than Binance Futures?",
+   "a": "Not on the regular schedule: both list 0.02% maker and 0.05% taker. Binance becomes cheaper per fill if you pay in BNB on USDⓈ-M contracts, while OKX can come out ahead once rebates or higher VIP tiers are included. Compare the net cost at your own volume."
+  },
+  {
+   "q": "Does Holding OKB Lower OKX Futures Fees?",
+   "a": "No. OKX's trading fee rules FAQ, updated on 9 September 2026, states that the platform does not currently offer a way to offset trading fees by holding OKB. Lower OKX rates come from VIP tiers based on 30-day volume or asset balance; partner rebates, paid after the trade, are a separate route."
+  },
+  {
+   "q": "How Much Does BNB Save On Binance Futures?",
+   "a": "Paying fees in BNB gives 10% off the standard USDⓈ-M futures fee, so a regular user pays 0.018% maker and 0.045% taker instead of 0.02% and 0.05%. The BNB must sit in the USDⓈ-M Futures account; otherwise Binance charges the fee in USDT without the discount."
+  },
+  {
+   "q": "Are Funding Fees Part Of The Trading Fee?",
+   "a": "No. Funding is a periodic payment between long and short holders of perpetual contracts, settled at fixed times, and it can be positive or negative for you. It is separate from the maker or taker commission, and neither the BNB discount nor a fee rebate applies to it."
+  }
+ ],
+ "related": [
+  "how-to-check-forex-broker-license-steps",
+  "trusted-gold-trading-broker-criteria",
+  "is-mexc-legit"
+ ],
+ "alternates": {
+  "en": "/en/binance-vs-okx-futures-fees"
+ },
+ "blocks": [
+  "faq",
+  "table",
+  "top-brokers"
+ ],
+ "source": "https://backcom.io/en/binance-vs-okx-futures-fees",
+ "listReadingMinutes": 10,
+ "images": [
+  "/assets/img/posts/media/2026/11/okx-rebate-page-how-the-rebate-is-paid.webp",
+  "/assets/img/posts/media/2026/11/binance-vs-okx-futures-rebate-flow.webp",
+  "/assets/img/posts/uploads/2026/01/exness.webp",
+  "/assets/img/posts/uploads/2025/12/xm.webp",
+  "/assets/img/posts/uploads/2025/05/hfm.webp",
+  "/assets/img/posts/uploads/2026/03/idQAXq_VIl_logos.webp",
+  "/assets/img/posts/uploads/2026/08/ICMarkets.webp",
+  "/assets/img/posts/uploads/2026/04/vtmarkets.webp",
+  "/assets/img/posts/uploads/2026/04/ec-markets.webp",
+  "/assets/img/posts/uploads/2025/12/ultima.webp"
+ ]
+}

@@ -1,0 +1,180 @@
+{
+ "slug": "what-is-a-forex-expert-advisor",
+ "lang": "en",
+ "url": "/en/what-is-a-forex-expert-advisor",
+ "title": "What Is A Forex Expert Advisor? How Forex Robots Work, MT5 Setup And Risks",
+ "seoTitle": "What Is A Forex Expert Advisor? 4 Types, MT5 Setup And Risks",
+ "description": "What is a forex expert advisor? Learn how EAs trade, install and backtest one on MT5, calculate costs and spot scam warning signs.",
+ "excerpt": "An EA can automate entries, exits and trade management, but its loss-handling rules deserve close attention. This guide…",
+ "category": "bots-tools",
+ "categoryName": "Bots & Tools",
+ "categories": [
+  "bots-tools",
+  "forex"
+ ],
+ "tags": [
+  "Forex"
+ ],
+ "author": "bermouth",
+ "reviewer": "",
+ "published": "2026-10-14",
+ "updated": "2026-10-14",
+ "publishedAt": "2026-10-14T00:00:00+00:00",
+ "updatedAt": "2026-10-14T09:02:53+00:00",
+ "readingMinutes": 12,
+ "cover": "/assets/img/posts/media/2026/11/what-is-a-forex-expert-advisor-cover.webp",
+ "coverAlt": "What Is A Forex Expert Advisor: A Rule-Based Trading Robot On MT5, Its 4 Types, Setup And Risks",
+ "coverCard": "/assets/img/posts/media/2026/11/what-is-a-forex-expert-advisor-cover-card.webp",
+ "summaryLabel": "Summary",
+ "summary": "An EA can automate entries, exits and trade management, but its loss-handling rules deserve close attention. This guide covers MT5 setup, testing, running costs and warning signs.",
+ "toc": [
+  {
+   "id": "what_is_a_forex_expert_advisor_and_how_is_it_different_from_an_indicator",
+   "text": "What Is A Forex Expert Advisor And How Is It Different From An Indicator?",
+   "level": 2
+  },
+  {
+   "id": "how_an_ea_responds_to_each_new_price_tick",
+   "text": "How An EA Responds To Each New Price Tick",
+   "level": 3
+  },
+  {
+   "id": "ea_vs_indicator_vs_script_what_changes",
+   "text": "EA Vs Indicator Vs Script: What Changes?",
+   "level": 3
+  },
+  {
+   "id": "4_common_forex_trading_robot_strategies_trend_scalping_grid_and_martingale",
+   "text": "4 Common Forex Trading Robot Strategies: Trend, Scalping, Grid And Martingale",
+   "level": 2
+  },
+  {
+   "id": "why_grid_and_martingale_eas_can_show_smooth_returns_yet_blow_up_an_account",
+   "text": "Why Grid And Martingale EAs Can Show Smooth Returns Yet Blow Up An Account",
+   "level": 3
+  },
+  {
+   "id": "how_to_install_an_ea_on_mt5_and_test_it_on_demo",
+   "text": "How To Install An EA On MT5 And Test It On Demo",
+   "level": 2
+  },
+  {
+   "id": "test_on_demo_and_diagnose_an_ea_that_does_not_trade",
+   "text": "Test On Demo And Diagnose An EA That Does Not Trade",
+   "level": 3
+  },
+  {
+   "id": "how_to_backtest_an_ea_on_mt5_and_read_the_strategy_tester_report",
+   "text": "How To Backtest An EA On MT5 And Read The Strategy Tester Report",
+   "level": 2
+  },
+  {
+   "id": "which_ea_backtest_metrics_matter",
+   "text": "Which EA Backtest Metrics Matter?",
+   "level": 3
+  },
+  {
+   "id": "running_an_ea_around_the_clock_vps_latency_and_trading_costs",
+   "text": "Running An EA Around The Clock: VPS, Latency And Trading Costs",
+   "level": 2
+  },
+  {
+   "id": "when_does_a_forex_trading_robot_need_a_vps",
+   "text": "When Does A Forex Trading Robot Need A VPS?",
+   "level": 3
+  },
+  {
+   "id": "how_trading_costs_change_a_scalping_eas_result",
+   "text": "How Trading Costs Change A Scalping EA’s Result",
+   "level": 3
+  },
+  {
+   "id": "should_you_use_a_forex_trading_bot_ea_scam_warning_signs",
+   "text": "Should You Use A Forex Trading Bot? EA Scam Warning Signs",
+   "level": 2
+  },
+  {
+   "id": "frequently_asked_questions_faq_about_forex_expert_advisors",
+   "text": "Frequently Asked Questions (FAQ) About Forex Expert Advisors",
+   "level": 2
+  },
+  {
+   "id": "must_my_computer_stay_on_247_to_run_an_ea",
+   "text": "Must My Computer Stay On 24/7 To Run An EA?",
+   "level": 3
+  },
+  {
+   "id": "do_i_need_to_know_how_to_code_to_use_an_ea",
+   "text": "Do I Need To Know How To Code To Use An EA?",
+   "level": 3
+  },
+  {
+   "id": "can_an_mt4_ea_run_on_mt5",
+   "text": "Can An MT4 EA Run On MT5?",
+   "level": 3
+  },
+  {
+   "id": "is_a_strong_ea_backtest_enough_to_trust_it",
+   "text": "Is A Strong EA Backtest Enough To Trust It?",
+   "level": 3
+  },
+  {
+   "id": "conclusion",
+   "text": "Conclusion",
+   "level": 2
+  }
+ ],
+ "html": "<p>Many traders use automated systems to keep a strategy running throughout the trading day. The question to ask first is what the system does when a trade loses. <strong>What is a forex expert advisor?</strong> It is a MetaTrader program that can place orders automatically under predefined rules. You may also see it called a <strong>forex trading robot</strong> or <strong>forex trading bot</strong>.</p>\n<p>In this article, BackComTrader explains how EAs work, compares four common strategies, shows how to install and backtest one on MT5, and examines costs and scam warning signs.</p>\n<h2 id=\"what_is_a_forex_expert_advisor_and_how_is_it_different_from_an_indicator\">What Is A Forex Expert Advisor And How Is It Different From An Indicator?</h2>\n<figure><img width=\"1024\" height=\"576\" src=\"/assets/img/posts/uploads/2026/10/forex-expert-advisor-tick-to-order-1024x576.webp\" alt=\"What is a forex expert advisor: the EA receives a new tick, checks its conditions, places, modifies or closes an order and records the event, unlike an indicator\" loading=\"lazy\" decoding=\"async\"><figcaption>What Is A Forex Expert Advisor And How Is It Different From An Indicator?</figcaption></figure>\n<p>A <strong>forex expert advisor (EA)</strong> is a MetaTrader program that reads market data and, when trading is permitted, places, modifies or closes orders according to its code. It follows its programmed conditions; it cannot independently predict where the market will go.</p>\n<h3 id=\"how_an_ea_responds_to_each_new_price_tick\">How An EA Responds To Each New Price Tick</h3>\n<p><strong>New tick → Check conditions → Place, modify or close an order → Record the event</strong></p>\n<p>Each incoming tick can trigger the EA’s OnTick function. MT5 runs only one EA on a chart, so attaching another replaces the first. Disabling automated trading can leave the EA analysing prices, but prevents it from sending orders.</p>\n<h3 id=\"ea_vs_indicator_vs_script_what_changes\">EA Vs Indicator Vs Script: What Changes?</h3>\n<p>The three MetaTrader program types serve different purposes:</p>\n<figure><div data-block=\"table\"><table><thead><tr><th data-align=\"left\">Criterion</th><th data-align=\"left\">EA</th><th data-align=\"left\">Indicator</th><th data-align=\"left\">Script</th></tr></thead><tbody><tr><td data-align=\"left\">Main task</td><td data-align=\"left\">Analyse and trade</td><td data-align=\"left\">Analyse and display signals</td><td data-align=\"left\">Perform one task</td></tr><tr><td data-align=\"left\">Can send orders</td><td data-align=\"left\">Yes, with permission</td><td data-align=\"left\">No</td><td data-align=\"left\">Potentially</td></tr><tr><td data-align=\"left\">Running time</td><td data-align=\"left\">While the terminal is running</td><td data-align=\"left\">With the chart</td><td data-align=\"left\">Stops after its task</td></tr><tr><td data-align=\"left\">Folder</td><td data-align=\"left\">MQL5/Experts</td><td data-align=\"left\">MQL5/Indicators</td><td data-align=\"left\">MQL5/Scripts</td></tr></tbody></table>\n</div>\n</figure>\n<p>An MT4 EA uses MQL4 and an .ex4 file; MT5 uses MQL5 and .ex5. The files are not interchangeable. See the <a href=\"/en/mt4-vs-mt5-differences\">differences between MT4 and MT5</a>.</p>\n<h2 id=\"4_common_forex_trading_robot_strategies_trend_scalping_grid_and_martingale\">4 Common Forex Trading Robot Strategies: Trend, Scalping, Grid And Martingale</h2>\n<figure><img width=\"1024\" height=\"576\" src=\"/assets/img/posts/uploads/2026/10/forex-trading-robot-martingale-lot-doubling-1024x576.webp\" alt=\"Forex trading robot using martingale doubles lots from 0.01 to 1.28: after 7 losses the account is down $254 and a winning eighth trade nets only $2\" loading=\"lazy\" decoding=\"async\"><figcaption>4 Common Forex Trading Robot Strategies: Trend, Scalping, Grid And Martingale</figcaption></figure>\n<p>A <strong>forex trading robot</strong> is defined as much by its response to losses as by its entry signal. Check both before letting one trade:</p>\n<p><strong>1. Trend-following EA:</strong> Uses moving averages or breakout signals to enter. It may take several small losses while waiting for longer winning trades, and can suffer losing streaks in sideways markets.</p>\n<p><strong>2. Scalping EA:</strong> Seeks frequent, short trades, often targeting only a few pips. Spread, commission and execution delay therefore take a larger share of each result. See <a href=\"/en/what-is-scalping-strategies\">scalping strategies</a>.</p>\n<p><strong>3. Grid EA:</strong> Places orders at preset price intervals, such as every 20 pips. A range can let the basket close after a rebound; a sustained trend can build a large floating loss.</p>\n<p><strong>4. Martingale EA:</strong> Doubles the lot size after each losing trade, aiming for one winner to recover all earlier losses.</p>\n<h3 id=\"why_grid_and_martingale_eas_can_show_smooth_returns_yet_blow_up_an_account\">Why Grid And Martingale EAs Can Show Smooth Returns Yet Blow Up An Account</h3>\n<p>Assume EUR/USD, where one standard lot is worth $10 per pip. Start at 0.01 lot, double after each loss, and set both Stop Loss and Take Profit at 20 pips. The calculation excludes spread, commission and swap:</p>\n<figure><div data-block=\"table\"><table><thead><tr><th data-align=\"center\">Losing trade</th><th data-align=\"center\">Lot size</th><th data-align=\"center\">Cumulative lots</th><th data-align=\"center\">Loss on trade (USD)</th><th data-align=\"center\">Cumulative loss (USD)</th></tr></thead><tbody><tr><td data-align=\"center\">1</td><td data-align=\"center\">0.01</td><td data-align=\"center\">0.01</td><td data-align=\"center\">2</td><td data-align=\"center\">2</td></tr><tr><td data-align=\"center\">2</td><td data-align=\"center\">0.02</td><td data-align=\"center\">0.03</td><td data-align=\"center\">4</td><td data-align=\"center\">6</td></tr><tr><td data-align=\"center\">3</td><td data-align=\"center\">0.04</td><td data-align=\"center\">0.07</td><td data-align=\"center\">8</td><td data-align=\"center\">14</td></tr><tr><td data-align=\"center\">4</td><td data-align=\"center\">0.08</td><td data-align=\"center\">0.15</td><td data-align=\"center\">16</td><td data-align=\"center\">30</td></tr><tr><td data-align=\"center\">5</td><td data-align=\"center\">0.16</td><td data-align=\"center\">0.31</td><td data-align=\"center\">32</td><td data-align=\"center\">62</td></tr><tr><td data-align=\"center\">6</td><td data-align=\"center\">0.32</td><td data-align=\"center\">0.63</td><td data-align=\"center\">64</td><td data-align=\"center\">126</td></tr><tr><td data-align=\"center\">7</td><td data-align=\"center\">0.64</td><td data-align=\"center\">1.27</td><td data-align=\"center\">128</td><td data-align=\"center\">254</td></tr><tr><td data-align=\"center\">8</td><td data-align=\"center\">1.28</td><td data-align=\"center\">2.55</td><td data-align=\"center\">256</td><td data-align=\"center\">510</td></tr></tbody></table>\n</div>\n</figure>\n<p>Seven losses cost <strong>$254</strong>. The eighth order is 1.28 lots and, even if it wins, the whole sequence nets only $2. With a $1,000 account, an assumed EUR/USD rate of 1.1000 and 1:100 leverage, that order requires about <strong>$1,408 in margin</strong>, more than the remaining balance.</p>\n<p>If a grid holds all eight doubled positions, a 160-pip adverse move produces about <strong>$1,004 in floating loss</strong> under these assumptions. A rebound of roughly 35–40 pips can then take the basket close to breakeven, creating a deceptively smooth EA backtest.</p>\n<p>BackComTrader does not classify every grid or martingale EA as a scam. Check the maximum number of positions, a basket-wide Stop Loss and the drawdown level that makes the EA stop. Doubling lots differs sharply from the <a href=\"/en/forex-money-management-1-percent-rule-lot-size\">1% risk-per-trade rule</a>, which sets the maximum loss before entry.</p>\n<h2 id=\"how_to_install_an_ea_on_mt5_and_test_it_on_demo\">How To Install An EA On MT5 And Test It On Demo</h2>\n<figure><img width=\"1024\" height=\"576\" src=\"/assets/img/posts/uploads/2026/10/how-to-install-an-ea-on-mt5-1024x576.webp\" alt=\"How to install an EA on MT5: copy the .ex5 file to MQL5/Experts, refresh Navigator, attach the EA to a chart, enable Algo Trading and check the Experts tab\" loading=\"lazy\" decoding=\"async\"><figcaption>How To Install An EA On MT5 And Test It On Demo</figcaption></figure>\n<p><strong>How to install an EA on MT5</strong> comes down to six actions. Testing what it actually does deserves more time than copying the file.</p>\n<p><strong>Copy .ex5 → Refresh Navigator → Attach EA to chart → Enable Algo Trading → Check Experts tab</strong></p>\n<p>Follow this sequence:</p>\n<ol><li><strong>Use the right file:</strong> MT5 runs .ex5. If you have .mq5 source code, open it in MetaEditor and press F7 to compile it; uncompiled source will not appear in Navigator.</li><li><strong>Copy it to Experts:</strong> In MT5 choose File → Open Data Folder → MQL5 → Experts, then place the EA there.</li><li><strong>Refresh Navigator:</strong> Right-click Expert Advisors and select Refresh, or restart MT5.</li><li><strong>Attach it to a chart:</strong> Open the intended symbol and timeframe, then double-click the EA or drag it onto the chart.</li><li><strong>Set permissions and inputs:</strong> In Common, select Allow Algo Trading. In Inputs, set lot size, Stop Loss and Take Profit to match your risk plan.</li><li><strong>Enable platform-wide trading:</strong> Turn on the toolbar’s Algo Trading button. When it is off, no EA can trade even if its own permission is enabled.</li></ol>\n<p><strong>Allow DLL imports only when you trust the EA’s source.</strong> MetaQuotes warns that a DLL from an unknown source can put your computer and account at risk. See the <a href=\"https://www.metatrader5.com/en/terminal/help/algotrading/trade_robots_indicators\" target=\"_blank\" rel=\"noopener noreferrer\">MetaTrader 5 Expert Advisors guide</a>.</p>\n<h3 id=\"test_on_demo_and_diagnose_an_ea_that_does_not_trade\">Test On Demo And Diagnose An EA That Does Not Trade</h3>\n<p>Run the demo long enough to observe the EA in both quiet and volatile conditions. If it places no orders, check these possibilities in order:</p>\n<ul><li>The Algo Trading button is off, or Allow Algo Trading is disabled for that EA.</li><li>You signed in with an investor password, which gives view-only access.</li><li>The broker <a href=\"/en/forex-brokers-for-ea-trading\">does not permit automated trading</a> on that account.</li><li>The broker’s symbol has a different suffix from the one the EA expects, or the lot is below its minimum.</li><li>The entry conditions have not occurred; this is not necessarily an error.</li></ul>\n<p>The Experts and Journal tabs in Toolbox often explain rejected or missing orders. After the demo period, traders who need continuous operation can set up MT5 and the EA on a VPS.</p>\n<h2 id=\"how_to_backtest_an_ea_on_mt5_and_read_the_strategy_tester_report\">How To Backtest An EA On MT5 And Read The Strategy Tester Report</h2>\n<figure><img width=\"1024\" height=\"576\" src=\"/assets/img/posts/uploads/2026/10/how-to-backtest-an-ea-strategy-tester-1024x576.webp\" alt=\"How to backtest an EA on MT5: Strategy Tester report metrics including History Quality, Profit Factor, Equity Drawdown, Recovery Factor and Total Trades\" loading=\"lazy\" decoding=\"async\"><figcaption>How To Backtest An EA On MT5 And Read The Strategy Tester Report</figcaption></figure>\n<p><strong>How to backtest an EA</strong> starts with MT5’s Strategy Tester. It runs the program on historical prices so you can inspect its entries, profit, losses and drawdown before risking real money.</p>\n<p>Configure the test to reflect the account you expect to use:</p>\n<ul><li><strong>EA and data:</strong> Select the correct symbol, timeframe and a sufficiently long date range that includes volatile periods.</li><li><strong>Tick mode:</strong> Use Every tick based on real ticks when variable spreads matter. Simulated ticks use a fixed spread within each M1 bar and may understate a scalping EA’s costs when spreads widen.</li><li><strong>Capital and fees:</strong> Enter initial capital, leverage and commission close to those of the intended account.</li><li><strong>Execution delay:</strong> Try Random delay or Fixed delay. No delay represents ideal execution.</li><li><strong>Forward test:</strong> Reserve the newest one-third or one-quarter of the period to check parameters selected using earlier data.</li></ul>\n<p>If a parameter set looks strong during optimisation but deteriorates in the forward period, investigate <strong>overfitting</strong> before moving to demo.</p>\n<h3 id=\"which_ea_backtest_metrics_matter\">Which EA Backtest Metrics Matter?</h3>\n<p>The Strategy Tester report shows the risk taken to produce a return:</p>\n<figure><div data-block=\"table\"><table><thead><tr><th data-align=\"left\">Metric</th><th data-align=\"left\">MetaQuotes definition</th><th data-align=\"left\">What to check</th></tr></thead><tbody><tr><td data-align=\"left\"><strong>History Quality</strong></td><td data-align=\"left\">Share of valid M1 data</td><td data-align=\"left\">Red segments mean quality below 50%; results are less reliable.</td></tr><tr><td data-align=\"left\"><strong>Total Net Profit</strong></td><td data-align=\"left\">Gross Profit minus Gross Loss</td><td data-align=\"left\">Read alongside drawdown.</td></tr><tr><td data-align=\"left\"><strong>Profit Factor</strong></td><td data-align=\"left\">Gross Profit divided by Gross Loss</td><td data-align=\"left\">Near 1 leaves little room for real costs.</td></tr><tr><td data-align=\"left\"><strong>Balance/Equity Drawdown Maximal</strong></td><td data-align=\"left\">Largest decline from a peak to the following trough</td><td data-align=\"left\">A deeper equity decline reveals prolonged floating losses.</td></tr><tr><td data-align=\"left\"><strong>Recovery Factor</strong></td><td data-align=\"left\">Profit divided by maximum drawdown</td><td data-align=\"left\">Compare gains with the decline endured.</td></tr><tr><td data-align=\"left\"><strong>Expected Payoff</strong></td><td data-align=\"left\">Average result per trade</td><td data-align=\"left\">Compare with actual trading costs.</td></tr><tr><td data-align=\"left\"><strong>Total Trades</strong></td><td data-align=\"left\">Number of closed trades</td><td data-align=\"left\">Too few trades can make a result depend on chance.</td></tr></tbody></table>\n</div>\n</figure>\n<p>The <a href=\"https://www.metatrader5.com/en/terminal/help/algotrading/testing_report\" target=\"_blank\" rel=\"noopener noreferrer\">MetaTrader 5 Testing Report documentation</a> defines these measures. Profit Factor uses the absolute value of Gross Loss:</p>\n<blockquote><p data-align=\"center\"><strong>Profit Factor = Gross Profit ÷ Gross Loss</strong></p>\n</blockquote>\n<p>For example, suppose Gross Profit is $3,000, Gross Loss is $2,000 and the EA makes 250 trades. Total Net Profit is $1,000, Profit Factor is 1.5 and Expected Payoff is $4 per trade. If real costs exceed the tester’s assumptions by $1 per trade, net profit falls to $750.</p>\n<h2 id=\"running_an_ea_around_the_clock_vps_latency_and_trading_costs\">Running An EA Around The Clock: VPS, Latency And Trading Costs</h2>\n<p><strong>An EA runs only while MT5 stays open and connected.</strong> A shutdown, lost connection or operating-system update can stop it while positions remain open. A VPS can keep the terminal running when your own computer is off.</p>\n<h3 id=\"when_does_a_forex_trading_robot_need_a_vps\">When Does A Forex Trading Robot Need A VPS?</h3>\n<p>Scalping robots and EAs that manage open positions continuously are more sensitive to outages and latency than trend EAs on H4 or D1 charts. Measure latency to the broker’s trading server, not to your home computer.</p>\n<p>MetaQuotes advertises 0–5 ms latency for MQL5 VPS and access to 96% of broker servers in under 10 ms. As at <strong>14 October 2026</strong>, its listed price runs from <strong>$15 per month</strong> on a one-month plan to <strong>$10 per month</strong> with a 12-month commitment. The 24-hour trial switches automatically to a paid plan, and EAs requiring DLLs cannot run on this service.</p>\n<p>Third-party Windows VPS plans commonly cost around <strong>$10–$30 per month</strong>, depending on specifications.</p>\n<h3 id=\"how_trading_costs_change_a_scalping_eas_result\">How Trading Costs Change A Scalping EA’s Result</h3>\n<p>For a <strong>forex trading bot</strong> placing many small trades, convert every cost into cash. Assume 200 trades a month, each for 0.1 lot of EUR/USD. One pip on one standard lot is worth $10, and commission is charged round-trip:</p>\n<figure><div data-block=\"table\"><table><thead><tr><th data-align=\"left\">Illustrative account type</th><th data-align=\"center\">Spread</th><th data-align=\"center\">Commission (USD/lot)</th><th data-align=\"center\">Cost per 0.1-lot trade</th><th data-align=\"center\">Cost for 200 trades/month</th></tr></thead><tbody><tr><td data-align=\"left\">Standard-style account</td><td data-align=\"center\">1.0 pip</td><td data-align=\"center\">0</td><td data-align=\"center\">$1.00</td><td data-align=\"center\">$200</td></tr><tr><td data-align=\"left\">Raw/ECN-style account</td><td data-align=\"center\">0.1 pip</td><td data-align=\"center\">7</td><td data-align=\"center\">$0.80</td><td data-align=\"center\">$160</td></tr><tr><td data-align=\"left\">Zero-style account</td><td data-align=\"center\">0.0 pip</td><td data-align=\"center\">7</td><td data-align=\"center\">$0.70</td><td data-align=\"center\">$140</td></tr></tbody></table>\n</div>\n</figure>\n<p><strong>These are hypothetical figures as at 14 October 2026. They do not describe or rank any particular broker.</strong></p>\n<p>An assumed 0.3 pip of slippage per trade adds <strong>$60 a month</strong>. Knowing <a href=\"/en/what-is-forex-spread\">how to convert a forex spread into USD</a> is therefore more useful than comparing pip figures alone.</p>\n<p>With cost expressed in the same pip units as Take Profit and Stop Loss, the required breakeven win rate is:</p>\n<blockquote><p data-align=\"center\"><strong>Breakeven win rate = (Stop Loss + Cost per trade) ÷ (Take Profit + Stop Loss)</strong></p>\n</blockquote>\n<p>For an illustrative 5-pip Take Profit, 5-pip Stop Loss and 1-pip cost, the EA must win <strong>60%</strong> of trades to break even, rather than 50% before costs.</p>\n<h2 id=\"should_you_use_a_forex_trading_bot_ea_scam_warning_signs\">Should You Use A Forex Trading Bot? EA Scam Warning Signs</h2>\n<p>A <strong>forex trading bot</strong> can enforce a trading plan, but it cannot guarantee a profit. Not every EA is fraudulent; screenshots of gains alone are equally insufficient proof of reliability.</p>\n<p>Check these six warning signs before paying for software or funding an account:</p>\n<ol><li><strong>Fixed returns or a 100% win-rate claim:</strong> The CFTC warned on 25 January 2024 about bots advertised with 100% wins. France’s AMF documented promises of 5–15% monthly returns.</li><li><strong>Only balance screenshots or demo-account evidence:</strong> In the Mirror Trading International case described in the <a href=\"https://www.cftc.gov/LearnAndProtect/AdvisoriesAndArticles/SITradingBots.html\" target=\"_blank\" rel=\"noopener noreferrer\">CFTC trading-bot advisory</a>, operators used MetaTrader demo accounts to show fake balances. The case involved more than $1.7 billion and at least 23,000 people.</li><li><strong>Pressure to use a designated “partner” broker:</strong> Check the <a href=\"/en/signs-of-forex-broker-scam-how-to-avoid\">signs of a forex broker scam</a> before depositing.</li><li><strong>A licence sale with multi-level recruitment commissions:</strong> Regulators have warned about unlicensed multi-level models that rent out “AI robots” and pay commissions for recruiting new investors.</li><li><strong>No testing access and a demand to enable an unfamiliar DLL:</strong> MQL5 Market EA demos can run in Strategy Tester. An unknown DLL adds a computer-security risk.</li><li><strong>Extra payments demanded before withdrawal:</strong> Forex investment scams often demand “withdrawal fees,” “tax” or “verification fees” before letting victims withdraw.</li></ol>\n<p>Before committing real money, request a real-account history that can be independently verified. Then run your own test with a small amount of capital.</p>\n<h2 id=\"frequently_asked_questions_faq_about_forex_expert_advisors\">Frequently Asked Questions (FAQ) About Forex Expert Advisors</h2>\n<div data-block=\"faq\"><details open><summary><h3 id=\"must_my_computer_stay_on_247_to_run_an_ea\">Must My Computer Stay On 24/7 To Run An EA?</h3>\n</summary><div data-role=\"answer\"><p>Yes, if it runs on your computer, MT5 must remain open and connected. A VPS can keep the forex trading bot operating while your home computer is off. Before renting one, check the trial’s length and whether it renews automatically. An always-on terminal does not remove the need to monitor positions and errors.</p>\n</div>\n</details>\n<details><summary><h3 id=\"do_i_need_to_know_how_to_code_to_use_an_ea\">Do I Need To Know How To Code To Use An EA?</h3>\n</summary><div data-role=\"answer\"><p>No. You can run an existing .ex5 file without writing MQL5. But before granting trading permission, understand when the EA enters, what it does after a loss and what each Input setting controls. Otherwise, you may have no reliable way to judge its risk or spot behaviour that differs from the seller’s description.</p>\n</div>\n</details>\n<details><summary><h3 id=\"can_an_mt4_ea_run_on_mt5\">Can An MT4 EA Run On MT5?</h3>\n</summary><div data-role=\"answer\"><p>No. MT4’s .ex4 file is built from MQL4; MT5 runs .ex5 files built from MQL5. Simply changing the file extension does not convert the program. Ask the developer for an MT5 version or have the code rewritten. Once you have .ex5, follow the installation steps above and test it on demo.</p>\n</div>\n</details>\n<details><summary><h3 id=\"is_a_strong_ea_backtest_enough_to_trust_it\">Is A Strong EA Backtest Enough To Trust It?</h3>\n</summary><div data-role=\"answer\"><p>No. Parameters may be overfitted to historical prices, tick data may be unsuitable, or slippage and fees may be understated. Compare the EA backtest with a forward test, watch it on demo and then use a small live allocation. The reported profit matters only alongside the drawdown and the conditions used to generate it.</p>\n</div>\n</details>\n</div>\n<h2 id=\"conclusion\">Conclusion</h2>\n<p>Knowing <strong>what a forex expert advisor is</strong> is only the start. Examine both entry rules and loss handling, compare backtest and forward results, and account for spread, commission and VPS costs. Install the right file, test on demo, read drawdown, start with small capital and avoid any robot promising profits.</p>\n<p>If your EA trades many lots, the <a href=\"/en/so-sanh-hoan-phi-cac-san\">forex broker rebate comparison</a> can help you assess costs. BackComTrader is an independent introducing partner (IB/affiliate) of the brokers it lists, and rebates are paid out of the commission each broker pays its partner; see the <a href=\"/en/risk-disclaimer\">risk disclaimer</a>.</p>\n<blockquote><p><strong>Disclaimer:</strong> BackComTrader compiled this article for information only. It is neither investment advice nor a trading recommendation. An EA can lose money, including your entire capital. All numerical examples are hypothetical.</p>\n</blockquote>\n<aside data-block=\"top-brokers\" aria-label=\"Top Trusted Forex Brokers 2026\"><p data-role=\"badge\">★ Recommended</p>\n<p data-role=\"title\">Top Trusted Forex Brokers 2026</p>\n<ul><li><a href=\"https://go.backcom.io/exness\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/01/exness.webp\" alt=\"Exness\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Exness</strong><span data-role=\"rating\">4.9</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://go.backcom.io/xm\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/12/xm.webp\" alt=\"XM\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>XM</strong><span data-role=\"rating\">4.8</span><span data-role=\"label\">90% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://go.backcom.io/hfm\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/05/hfm.webp\" alt=\"HFM\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>HFM</strong><span data-role=\"rating\">4.7</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://go.backcom.io/vantage\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/03/idQAXq_VIl_logos.webp\" alt=\"Vantage\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Vantage</strong><span data-role=\"rating\">4.6</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://ic.com/?camp=95095\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/08/ICMarkets.webp\" alt=\"IC Markets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>IC Markets</strong><span data-role=\"rating\">4.6</span><span data-role=\"label\">$4 / lot Rebate</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://vtm.pro/la5-com/vi/0kpZyuRX\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/04/vtmarkets.webp\" alt=\"VTMarkets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>VTMarkets</strong><span data-role=\"rating\">4.5</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://go.backcom.io/ecmarkets\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/04/ec-markets.webp\" alt=\"ECMarkets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>ECMarkets</strong><span data-role=\"rating\">4.4</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://ultgo.com/la-com/ENGLISH/BX0KiiF3\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/12/ultima.webp\" alt=\"Ultima\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Ultima</strong><span data-role=\"rating\">4.4</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li></ul>\n</aside>",
+ "faq": [
+  {
+   "q": "Must My Computer Stay On 24/7 To Run An EA?",
+   "a": "Yes, if it runs on your computer, MT5 must remain open and connected. A VPS can keep the forex trading bot operating while your home computer is off. Before renting one, check the trial's length and whether it renews automatically. An always-on terminal does not remove the need to monitor positions and errors."
+  },
+  {
+   "q": "Do I Need To Know How To Code To Use An EA?",
+   "a": "No. You can run an existing .ex5 file without writing MQL5. But before granting trading permission, understand when the EA enters, what it does after a loss and what each Input setting controls. Otherwise, you may have no reliable way to judge its risk or spot behaviour that differs from the seller's description."
+  },
+  {
+   "q": "Can An MT4 EA Run On MT5?",
+   "a": "No. MT4's .ex4 file is built from MQL4; MT5 runs .ex5 files built from MQL5. Simply changing the file extension does not convert the program. Ask the developer for an MT5 version or have the code rewritten. Once you have .ex5, follow the installation steps above and test it on demo."
+  },
+  {
+   "q": "Is A Strong EA Backtest Enough To Trust It?",
+   "a": "No. Parameters may be overfitted to historical prices, tick data may be unsuitable, or slippage and fees may be understated. Compare the EA backtest with a forward test, watch it on demo and then use a small live allocation. The reported profit matters only alongside the drawdown and the conditions used to generate it."
+  }
+ ],
+ "related": [
+  "okx-wallet-extension-review-risks",
+  "hypurrscan-hyperliquid-explorer-guide",
+  "what-is-a-forex-vps-mt4-mt5"
+ ],
+ "alternates": {
+  "vi": "/vi/ea-forex-la-gi-robot-giao-dich",
+  "en": "/en/what-is-a-forex-expert-advisor"
+ },
+ "blocks": [
+  "faq",
+  "table",
+  "top-brokers"
+ ],
+ "source": "https://backcom.io/en/what-is-a-forex-expert-advisor",
+ "listReadingMinutes": 12,
+ "images": [
+  "/assets/img/posts/uploads/2026/10/forex-expert-advisor-tick-to-order-1024x576.webp",
+  "/assets/img/posts/uploads/2026/10/forex-trading-robot-martingale-lot-doubling-1024x576.webp",
+  "/assets/img/posts/uploads/2026/10/how-to-install-an-ea-on-mt5-1024x576.webp",
+  "/assets/img/posts/uploads/2026/10/how-to-backtest-an-ea-strategy-tester-1024x576.webp",
+  "/assets/img/posts/uploads/2026/01/exness.webp",
+  "/assets/img/posts/uploads/2025/12/xm.webp",
+  "/assets/img/posts/uploads/2025/05/hfm.webp",
+  "/assets/img/posts/uploads/2026/03/idQAXq_VIl_logos.webp",
+  "/assets/img/posts/uploads/2026/08/ICMarkets.webp",
+  "/assets/img/posts/uploads/2026/04/vtmarkets.webp",
+  "/assets/img/posts/uploads/2026/04/ec-markets.webp",
+  "/assets/img/posts/uploads/2025/12/ultima.webp"
+ ],
+ "rating": {
+  "score": 0,
+  "count": 0
+ }
+}

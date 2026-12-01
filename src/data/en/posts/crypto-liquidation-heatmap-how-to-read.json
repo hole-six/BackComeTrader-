@@ -1,0 +1,185 @@
+{
+ "slug": "crypto-liquidation-heatmap-how-to-read",
+ "lang": "en",
+ "url": "/en/crypto-liquidation-heatmap-how-to-read",
+ "title": "Crypto Liquidation Heatmap: How To Read It And Its Limits",
+ "seoTitle": "Crypto Liquidation Heatmap: How To Read It (6 Limits)",
+ "description": "Learn how to read a crypto liquidation heatmap: colours, leverage bands, time ranges, a real 10 Oct 2025 BTC example and the limits of the data.",
+ "excerpt": "A liquidation heatmap shows where leveraged crypto positions are estimated to be forced closed. This guide explains what…",
+ "category": "knowledge",
+ "categoryName": "Trading Basics",
+ "categories": [
+  "knowledge",
+  "crypto"
+ ],
+ "tags": [
+  "Crypto"
+ ],
+ "author": "backcom",
+ "reviewer": "jack",
+ "published": "2026-11-23",
+ "updated": "2026-11-22",
+ "publishedAt": "2026-11-23T00:00:00+00:00",
+ "updatedAt": "2026-11-22T19:42:56+00:00",
+ "readingMinutes": 11,
+ "cover": "/assets/img/posts/media/2026/11/crypto-liquidation-heatmap-how-to-read-thumbnail.webp",
+ "coverAlt": "Crypto liquidation heatmap: a layered glass slab glowing in orange and lime bands, a visual metaphor for how to read it",
+ "coverCard": "/assets/img/posts/media/2026/11/crypto-liquidation-heatmap-how-to-read-thumbnail-card.webp",
+ "summaryLabel": "Summary",
+ "summary": "A crypto liquidation heatmap estimates how much leveraged futures exposure would be liquidated at each price, with brighter bands for bigger clusters: shorts above the market, longs below. It is a model built from open interest and typical leverage, not a record of resting orders, so treat the bands as context, not targets.",
+ "toc": [
+  {
+   "id": "1_what_is_a_crypto_liquidation_heatmap",
+   "text": "1. What Is A Crypto Liquidation Heatmap?",
+   "level": 2
+  },
+  {
+   "id": "liquidation_heatmap_explained_in_one_line",
+   "text": "Liquidation Heatmap Explained In One Line",
+   "level": 3
+  },
+  {
+   "id": "2_how_are_liquidation_levels_estimated",
+   "text": "2. How Are Liquidation Levels Estimated?",
+   "level": 2
+  },
+  {
+   "id": "the_simple_maths_behind_one_liquidation_level",
+   "text": "The Simple Maths Behind One Liquidation Level",
+   "level": 3
+  },
+  {
+   "id": "liquidation_levels_bitcoin_traders_see_at_5x_10x_20x_and_50x",
+   "text": "Liquidation Levels Bitcoin Traders See At 5x, 10x, 20x And 50x",
+   "level": 3
+  },
+  {
+   "id": "3_how_to_read_liquidation_map_colours_axes_and_time_ranges",
+   "text": "3. How To Read Liquidation Map Colours, Axes And Time Ranges",
+   "level": 2
+  },
+  {
+   "id": "what_the_colours_mean",
+   "text": "What The Colours Mean",
+   "level": 3
+  },
+  {
+   "id": "how_the_coinglass_heatmap_handles_time_ranges_and_models",
+   "text": "How The CoinGlass Heatmap Handles Time Ranges And Models",
+   "level": 3
+  },
+  {
+   "id": "4_what_did_a_real_liquidation_flush_look_like_on_10_october_2025",
+   "text": "4. What Did A Real Liquidation Flush Look Like On 10 October 2025?",
+   "level": 2
+  },
+  {
+   "id": "what_the_candles_show",
+   "text": "What The Candles Show",
+   "level": 3
+  },
+  {
+   "id": "what_this_example_does_and_does_not_prove",
+   "text": "What This Example Does And Does Not Prove",
+   "level": 3
+  },
+  {
+   "id": "5_what_are_the_limits_of_a_liquidation_heatmap",
+   "text": "5. What Are The Limits Of A Liquidation Heatmap?",
+   "level": 2
+  },
+  {
+   "id": "why_brightness_is_not_a_price_target",
+   "text": "Why Brightness Is Not A Price Target",
+   "level": 3
+  },
+  {
+   "id": "exchange_mechanics_change_the_outcome",
+   "text": "Exchange Mechanics Change The Outcome",
+   "level": 3
+  },
+  {
+   "id": "6_how_can_you_use_a_heatmap_without_chasing_it",
+   "text": "6. How Can You Use A Heatmap Without Chasing It?",
+   "level": 2
+  },
+  {
+   "id": "frequently_asked_questions_faq_about_crypto_liquidation_heatmaps",
+   "text": "Frequently Asked Questions (FAQ) About Crypto Liquidation Heatmaps",
+   "level": 2
+  },
+  {
+   "id": "is_a_liquidation_heatmap_accurate",
+   "text": "Is A Liquidation Heatmap Accurate?",
+   "level": 3
+  },
+  {
+   "id": "does_price_always_move_to_the_brightest_liquidation_level",
+   "text": "Does Price Always Move To The Brightest Liquidation Level?",
+   "level": 3
+  },
+  {
+   "id": "what_is_the_difference_between_a_liquidation_heatmap_and_open_interest",
+   "text": "What Is The Difference Between A Liquidation Heatmap And Open Interest?",
+   "level": 3
+  },
+  {
+   "id": "can_you_trade_using_only_a_liquidation_heatmap",
+   "text": "Can You Trade Using Only A Liquidation Heatmap?",
+   "level": 3
+  },
+  {
+   "id": "conclusion_use_the_heatmap_as_a_map_of_risk_not_a_signal",
+   "text": "Conclusion: Use The Heatmap As A Map Of Risk, Not A Signal",
+   "level": 2
+  }
+ ],
+ "html": "<p>A <strong>crypto liquidation heatmap</strong> looks like a weather radar laid over a price chart: bright bands mark price levels where leveraged positions are estimated to be forced closed. Traders often treat those bands as targets, but the picture is a model, not a record of real orders. In this article, BackComTrader explains the heatmap, how to read it, a real BTC example from 10 October 2025, and where the data stops being reliable.</p>\n<h2 id=\"1_what_is_a_crypto_liquidation_heatmap\">1. What Is A Crypto Liquidation Heatmap?</h2>\n<figure><img src=\"/assets/img/posts/media/2026/11/what-is-a-crypto-liquidation-heatmap.webp\" alt=\"Layered glass object showing an estimated crypto liquidation heatmap, with shorts above and longs below\" width=\"1920\" height=\"1080\" loading=\"lazy\" decoding=\"async\"><figcaption>What Is A Crypto Liquidation Heatmap?</figcaption></figure>\n<p>A <strong>crypto liquidation heatmap</strong> is a chart that estimates how much <strong>leveraged futures exposure</strong> would be liquidated if price reached each level. It sits on top of a price chart. Every cell is a <strong>price level at a point in time</strong>, and brighter cells mean a bigger estimated liquidation cluster.</p>\n<p>The best-known version is the <a href=\"https://www.coinglass.com/LiquidationHeatMap\">CoinGlass liquidation heatmap</a>. Its own FAQ says the chart is an <strong>estimate</strong> built from each exchange's open interest and common leverage settings, and that it is <strong>not resting orders</strong>. That one sentence is the most important thing to remember about the tool.</p>\n<h3 id=\"liquidation_heatmap_explained_in_one_line\">Liquidation Heatmap Explained In One Line</h3>\n<p>A heatmap answers \"<strong>where would forced closing probably pile up?</strong>\", not \"where will price go?\". In practice it gives you three things:</p>\n<ul><li><strong>A price map:</strong> the levels where estimated liquidations cluster above and below the market.</li><li><strong>A relative size:</strong> brighter cells mean larger estimated clusters inside the same chart.</li><li><strong>A time view:</strong> how those estimates change as price and open interest move.</li></ul>\n<p>Here is what the main parts show:</p>\n<div data-block=\"table\"><table><thead><tr><th>Element</th><th>What it shows</th></tr></thead><tbody><tr><td>Price line or candles</td><td>Real trades from exchanges</td></tr><tr><td>Bright bands</td><td>Estimated liquidation clusters at that price</td></tr><tr><td>Above the current price</td><td>Estimated short liquidations</td></tr><tr><td>Below the current price</td><td>Estimated long liquidations</td></tr><tr><td>Time axis</td><td>When the estimate was calculated</td></tr></tbody></table>\n</div>\n<p><strong>Short positions</strong> are liquidated when price rises, so their clusters sit above the market. <strong>Long positions</strong> are liquidated when price falls, so theirs sit below. If you are new to the mechanics, our guide to <a href=\"/en/what-is-a-liquidation-cascade-crypto\">what a liquidation cascade is</a> shows what happens when a band is actually hit.</p>\n<h2 id=\"2_how_are_liquidation_levels_estimated\">2. How Are Liquidation Levels Estimated?</h2>\n<figure><img src=\"/assets/img/posts/media/2026/11/how-are-liquidation-levels-estimated.webp\" alt=\"Leverage ladder of 5x, 10x, 20x and 50x objects moving closer to the entry point, showing how liquidation levels are estimated\" width=\"1920\" height=\"1080\" loading=\"lazy\" decoding=\"async\"><figcaption>How Are Liquidation Levels Estimated?</figcaption></figure>\n<p>A heatmap provider cannot see individual accounts, so it <strong>works backwards from public data</strong>. According to the CoinGlass FAQ, prices and candles come from exchange trades, while <strong>liquidation prices and leverage are estimated</strong> from open interest and typical leverage choices. In principle, the model follows three steps:</p>\n<ol><li><strong>Assume a spread of entry prices</strong> from recent trading and open interest.</li><li><strong>Apply common leverage tiers</strong> to each entry price.</li><li><strong>Project the liquidation level</strong> of each tier and stack the results into bands.</li></ol>\n<h3 id=\"the_simple_maths_behind_one_liquidation_level\">The Simple Maths Behind One Liquidation Level</h3>\n<p>For a single isolated position, the liquidation price depends on <strong>entry price, leverage and the maintenance margin rate</strong>. A simplified version looks like this:</p>\n<blockquote><p><strong>Estimated long liquidation price ≈ Entry × (1 − 1 ÷ Leverage + Maintenance Margin Rate)</strong></p>\n</blockquote>\n<p>For a short, the sign flips: <strong>Entry × (1 + 1 ÷ Leverage − Maintenance Margin Rate)</strong>. Real exchanges also include <strong>fees, mark price and tiered margin rules</strong>, so treat this as a teaching formula. Hyperliquid's <a href=\"https://hyperliquid.gitbook.io/hyperliquid-docs/trading/liquidations\">documentation</a>, for example, says a liquidation event occurs when account equity falls below the <strong>maintenance margin</strong>, and that liquidations use the <strong>mark price</strong>.</p>\n<h3 id=\"liquidation_levels_bitcoin_traders_see_at_5x_10x_20x_and_50x\">Liquidation Levels Bitcoin Traders See At 5x, 10x, 20x And 50x</h3>\n<p>Take a hypothetical Bitcoin position opened at <strong>100,000 USDT</strong> with an assumed <strong>0.5% maintenance margin rate</strong>. The simplified levels are:</p>\n<div data-block=\"table\"><table><thead><tr><th>Leverage</th><th>Long liquidation</th><th>Short liquidation</th><th>Distance from entry</th></tr></thead><tbody><tr><td>5x</td><td>80,500</td><td>119,500</td><td>19.5%</td></tr><tr><td>10x</td><td>90,500</td><td>109,500</td><td>9.5%</td></tr><tr><td>20x</td><td>95,500</td><td>104,500</td><td>4.5%</td></tr><tr><td>50x</td><td>98,500</td><td>101,500</td><td>1.5%</td></tr></tbody></table>\n</div>\n<p><strong>These are illustrative numbers, not any exchange's live margin table.</strong> The pattern is what matters: <strong>higher leverage puts the liquidation level closer to the entry price</strong>. A heatmap stacks thousands of such estimates, which is why bands appear where many entries and leverage settings overlap. For a full worked calculation, see how to <a href=\"/en/how-to-calculate-liquidation-price\">calculate your liquidation price</a> with BTC examples, or the <a href=\"/en/crypto-futures-leverage-calculator-guide\">crypto futures leverage calculator guide</a>.</p>\n<h2 id=\"3_how_to_read_liquidation_map_colours_axes_and_time_ranges\">3. How To Read Liquidation Map Colours, Axes And Time Ranges</h2>\n<p>Reading a liquidation map takes four steps:</p>\n<ol><li><strong>Find the current price</strong> on the chart.</li><li><strong>Check which side the bands are on:</strong> shorts above, longs below.</li><li><strong>Compare brightness only inside the same chart,</strong> never across coins.</li><li><strong>Check the time range and the model</strong> before drawing any conclusion.</li></ol>\n<p>Skipping the last two steps is the usual source of misreadings.</p>\n<h3 id=\"what_the_colours_mean\">What The Colours Mean</h3>\n<p>On CoinGlass, <strong>brighter means more positions are estimated to be liquidated</strong> if price reaches that level. Brightness is scaled to the current range, with the brightest cells being about the <strong>top 0.5% of cells</strong>. So you can compare <strong>relative strength inside one chart</strong>, but not absolute brightness across different coins or different time ranges.</p>\n<h3 id=\"how_the_coinglass_heatmap_handles_time_ranges_and_models\">How The CoinGlass Heatmap Handles Time Ranges And Models</h3>\n<p>The default range is <strong>24 hours</strong>, and the default layout shows 24h, 3d, 7d and 30d panels. Column width grows with the range: according to the FAQ, a column is <strong>15 minutes at 3 days, 30 minutes at 7 days and 2 hours at 30 days</strong>. Longer ranges merge more candles into each cell, so cells look larger.</p>\n<p>CoinGlass also offers three models. <strong>Model 1</strong> suits short time frames, <strong>Model 3</strong> suits long ones, and Model 2 sits between them. Model 3 covers Binance, OKX, Bybit, Bitget and Hyperliquid. The page does not publish the exact data sources for each model, so you should not assume two models, or two providers, will agree.</p>\n<div data-block=\"table\"><table><thead><tr><th>What you see</th><th>How to read it</th><th>Common mistake</th></tr></thead><tbody><tr><td>Bright band above price</td><td>Estimated short liquidations</td><td>Treating it as a guaranteed price target</td></tr><tr><td>Bright band below price</td><td>Estimated long liquidations</td><td>Assuming price must drop to \"clear\" it</td></tr><tr><td>Band disappears after a move</td><td>Price swept through it, so those positions are assumed closed</td><td>Expecting it to refill automatically</td></tr><tr><td>Brighter in 30d than 24h</td><td>Larger cells merge more data</td><td>Comparing brightness across panels</td></tr></tbody></table>\n</div>\n<h2 id=\"4_what_did_a_real_liquidation_flush_look_like_on_10_october_2025\">4. What Did A Real Liquidation Flush Look Like On 10 October 2025?</h2>\n<figure><img src=\"/assets/img/posts/media/2026/11/btc-liquidation-flush-october-2025-chart.webp\" alt=\"Real Binance BTC/USDT hourly chart for 10 October 2025 showing a crypto liquidation flush from 122,550 to a 102,000 low\" width=\"1920\" height=\"1080\" loading=\"lazy\" decoding=\"async\"><figcaption>What Did A Real Liquidation Flush Look Like On 10 October 2025?</figcaption></figure>\n<p>On Friday, 10 October 2025, crypto markets suffered what was reported as the <strong>largest liquidation day on record</strong>. According to <a href=\"https://decrypt.co/343941\">Decrypt</a>, citing CoinGlass, <strong>more than USD 19 billion</strong> of liquidations occurred in 24 hours, affecting <strong>1,618,240 traders</strong>, with nearly USD 17 billion in long positions. <a href=\"https://finance.yahoo.com/news/record-19bn-crypto-crash-exposes-194741410.html\">DL News, syndicated on Yahoo Finance</a>, reported that Bitcoin fell about 10% within half an hour of a tariff announcement and that many exchanges used <strong>auto-deleveraging</strong> to close profitable short accounts.</p>\n<p>The chart below uses public Binance spot BTC/USDT hourly candles for the same window.</p>\n<p><strong>Chart data: Binance spot BTCUSDT 1-hour candles (public klines, retrieved 22 November 2026), all times UTC. Educational example, not a trade recommendation.</strong></p>\n<h3 id=\"what_the_candles_show\">What The Candles Show</h3>\n<p>Three numbers tell most of the story:</p>\n<ul><li><strong>The day's high</strong> was 122,550.00 in the 13:00 UTC hour.</li><li><strong>The 21:00 UTC candle</strong> opened at 114,266.82, printed a low of 102,000.00 and closed at 113,451.86.</li><li><strong>Volume</strong> in that hour was 22,932.6 BTC, against 4,454.6 BTC in the hour before.</li></ul>\n<p>From high to low that is a <strong>fall of about 16.8%</strong>. Notice how quickly price recovered: the close was 11,451.86 above the low, about 11.2%. That long lower wick is typical of a cascade. Forced selling pushes price through a thin area, then the pressure runs out and the market bounces. Other sources quote different lows, such as \"below 105,000\" (DL News) or \"below 106,000\" (Decrypt, citing CoinGecko), because <strong>each venue and data provider records its own prints</strong>.</p>\n<h3 id=\"what_this_example_does_and_does_not_prove\">What This Example Does And Does Not Prove</h3>\n<p>It shows that <strong>liquidation clusters can be hit in minutes, not days</strong>. It does not prove that a heatmap predicted the move. The trigger reported by DL News was a <strong>tariff headline</strong>, which no liquidation map contains. A heatmap can show where a move might speed up, but it cannot tell you <strong>whether</strong> or <strong>when</strong> price will arrive.</p>\n<h2 id=\"5_what_are_the_limits_of_a_liquidation_heatmap\">5. What Are The Limits Of A Liquidation Heatmap?</h2>\n<figure><img src=\"/assets/img/posts/media/2026/11/limits-of-a-liquidation-heatmap.webp\" alt=\"Magnifying glass over a blurry glass model block labelled model, not orders, illustrating the limits of a liquidation heatmap estimate\" width=\"1920\" height=\"1080\" loading=\"lazy\" decoding=\"async\"><figcaption>What Are The Limits Of A Liquidation Heatmap?</figcaption></figure>\n<p>A liquidation heatmap is <strong>an estimate built on assumptions</strong>, so it can be wrong in several ways at once. The CoinGlass FAQ is direct about this. When asked about trading with the chart, it says it does <strong>not recommend it</strong>, because the chart is estimated from open positions and common leverage, not real resting orders, and it does not account for changes in trend, news or liquidity.</p>\n<div data-block=\"table\"><table><thead><tr><th>Limit</th><th>Why it matters</th></tr></thead><tbody><tr><td>Estimated, not observed</td><td>Real leverage, entry prices and margin modes are not public</td></tr><tr><td>Model and provider differences</td><td>Different models and exchange coverage produce different pictures</td></tr><tr><td>Cross margin and manual action</td><td>Traders can add margin, reduce size or close early, which moves or removes the level</td></tr><tr><td>Stop-loss orders and hedges</td><td>Other orders and offsetting positions are invisible to the map</td></tr><tr><td>Incomplete reporting</td><td>CoinGlass noted on 10 October 2025 that Binance reports only one liquidation order per second, so totals are likely higher</td></tr><tr><td>Changing market conditions</td><td>Bands shift as open interest and price change</td></tr></tbody></table>\n</div>\n<h3 id=\"why_brightness_is_not_a_price_target\">Why Brightness Is Not A Price Target</h3>\n<p>Some guides call bright bands \"magnets\". That wording hides a real problem: a band only shows where a lot of exposure might be closed <strong>if</strong> price gets there. Positions can disappear before that, and price may never reach the band. Treat a heatmap as <strong>a map of fragility, not a forecast</strong>.</p>\n<h3 id=\"exchange_mechanics_change_the_outcome\">Exchange Mechanics Change The Outcome</h3>\n<p><strong>Liquidation engines are not identical.</strong> Hyperliquid, for example, says its positions are first closed by <strong>market orders sent to the order book</strong>, that large positions may only have 20% sent as a market liquidation order, and that a <strong>backstop liquidation</strong> can follow if equity falls below two thirds of maintenance margin. Other platforms use insurance funds or <a href=\"/en/auto-deleveraging-crypto-adl-explained\">auto-deleveraging</a> instead. See how an <a href=\"/en/insurance-fund-in-crypto-futures-explained\">insurance fund works</a> to compare approaches.</p>\n<h2 id=\"6_how_can_you_use_a_heatmap_without_chasing_it\">6. How Can You Use A Heatmap Without Chasing It?</h2>\n<p>The safest use of a heatmap is as a <strong>risk context tool</strong>, not an entry signal. It can remind you where <strong>volatility may speed up</strong>, and it should never replace your own risk limits. Here is a practical routine:</p>\n<ol><li><strong>Check the time range and model first.</strong> Note which panel and model you are reading before you interpret any band.</li><li><strong>Mark the nearest dense bands on each side.</strong> Ask how far they sit from your entry and your stop.</li><li><strong>Cross-check with other data.</strong> Compare with <a href=\"/en/what-is-open-interest-crypto-futures\">open interest</a>, the <a href=\"/en/what-is-funding-rate-guide\">funding rate</a> and the order book.</li><li><strong>Size the position from your stop, not from the heatmap.</strong> Our <a href=\"/en/crypto-position-size-calculator-guide\">position size calculator guide</a> shows how.</li><li><strong>Review your leverage.</strong> The lower the leverage, the further your liquidation level sits from a volatile spike.</li></ol>\n<p>Consider a hypothetical long at 100,000 with a <strong>10x position</strong> and an estimated liquidation near 90,500. If the map shows a dense cluster around 94,000, a stop placed just inside that band may be <strong>caught by a sweep</strong>, and you could then watch price rebound without you. That does not mean you should stop out earlier or later. It means your stop and your size should be chosen <strong>before</strong> the spike, with the possibility of a <strong>wick</strong> in mind. Our <a href=\"/en/crypto-stop-loss-explained\">crypto stop loss guide</a> covers placement in detail.</p>\n<p>Also remember that <strong>each extra trade costs money</strong>. If you trade often around spikes, learn how <a href=\"/en/calculate-crypto-futures-trading-fees\">crypto futures trading fees</a> add up, because slippage and fees can outweigh a small edge.</p>\n<h2 id=\"frequently_asked_questions_faq_about_crypto_liquidation_heatmaps\">Frequently Asked Questions (FAQ) About Crypto Liquidation Heatmaps</h2>\n<div data-block=\"faq\"><details open><summary><h3 id=\"is_a_liquidation_heatmap_accurate\">Is A Liquidation Heatmap Accurate?</h3>\n</summary><div data-role=\"answer\"><p>It is an estimate, not an exact record. CoinGlass says the chart is based on open interest and common leverage settings rather than real resting orders. Results differ between providers and models, so use it as context, not as a precise forecast.</p>\n</div>\n</details>\n<details><summary><h3 id=\"does_price_always_move_to_the_brightest_liquidation_level\">Does Price Always Move To The Brightest Liquidation Level?</h3>\n</summary><div data-role=\"answer\"><p>No. Price may never reach a band, and positions can be closed or adjusted before it does. A bright band shows where estimated exposure is concentrated, not where price must go. Always combine it with your own risk limits.</p>\n</div>\n</details>\n<details><summary><h3 id=\"what_is_the_difference_between_a_liquidation_heatmap_and_open_interest\">What Is The Difference Between A Liquidation Heatmap And Open Interest?</h3>\n</summary><div data-role=\"answer\"><p>Open interest measures the total number of outstanding futures contracts. A liquidation heatmap tries to turn that exposure into <strong>price levels</strong> where forced closing might occur. One is a total, the other is a modelled distribution.</p>\n</div>\n</details>\n<details><summary><h3 id=\"can_you_trade_using_only_a_liquidation_heatmap\">Can You Trade Using Only A Liquidation Heatmap?</h3>\n</summary><div data-role=\"answer\"><p>It is not advisable. CoinGlass itself says it does not recommend trading from the chart, because it ignores news, trend changes and liquidity. Use it as one input among several, with stops and position sizes decided in advance.</p>\n</div>\n</details>\n</div>\n<h2 id=\"conclusion_use_the_heatmap_as_a_map_of_risk_not_a_signal\">Conclusion: Use The Heatmap As A Map Of Risk, Not A Signal</h2>\n<p>A <strong>crypto liquidation heatmap</strong> can show where leveraged positions are estimated to be fragile, how that estimate changes across time ranges, and why cascades move so fast. It cannot show real orders, predict timing or tell you which way price will break. The 10 October 2025 flush, with a 16.8% high-to-low move on Binance spot, is a reminder that levels can be swept within hours.</p>\n<p>Read the colours inside one chart, check the model and time range, and cross-check with open interest and funding. Most important, decide leverage, stop and size before you open a position. If you want a deeper grounding, start with <a href=\"/en/what-is-leverage-in-crypto-trading\">what leverage means in crypto trading</a>.</p>\n<blockquote><p><strong>Disclaimer:</strong> This content is compiled by BackComTrader for information only and is not investment advice. Crypto futures carry a high risk of loss, and liquidation can wipe out your margin. Past price moves, including those shown above, do not predict future results.</p>\n</blockquote>\n<aside data-block=\"top-brokers\" aria-label=\"Top Trusted Forex Brokers 2026\"><p data-role=\"badge\">★ Recommended</p>\n<p data-role=\"title\">Top Trusted Forex Brokers 2026</p>\n<ul><li><a href=\"https://go.backcom.io/exness\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/01/exness.webp\" alt=\"Exness\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Exness</strong><span data-role=\"rating\">4.9</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://go.backcom.io/xm\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/12/xm.webp\" alt=\"XM\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>XM</strong><span data-role=\"rating\">4.8</span><span data-role=\"label\">90% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://go.backcom.io/hfm\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/05/hfm.webp\" alt=\"HFM\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>HFM</strong><span data-role=\"rating\">4.7</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://go.backcom.io/vantage\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/03/idQAXq_VIl_logos.webp\" alt=\"Vantage\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Vantage</strong><span data-role=\"rating\">4.6</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://ic.com/?camp=95095\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/08/ICMarkets.webp\" alt=\"IC Markets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>IC Markets</strong><span data-role=\"rating\">4.6</span><span data-role=\"label\">$4 / lot Rebate</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://vtm.pro/la5-com/vi/0kpZyuRX\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/04/vtmarkets.webp\" alt=\"VTMarkets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>VTMarkets</strong><span data-role=\"rating\">4.5</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://go.backcom.io/ecmarkets\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/04/ec-markets.webp\" alt=\"ECMarkets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>ECMarkets</strong><span data-role=\"rating\">4.4</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://ultgo.com/la-com/ENGLISH/BX0KiiF3\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/12/ultima.webp\" alt=\"Ultima\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Ultima</strong><span data-role=\"rating\">4.4</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li></ul>\n</aside>",
+ "faq": [
+  {
+   "q": "Is A Liquidation Heatmap Accurate?",
+   "a": "It is an estimate, not an exact record. CoinGlass says the chart is based on open interest and common leverage settings rather than real resting orders. Results differ between providers and models, so use it as context, not as a precise forecast."
+  },
+  {
+   "q": "Does Price Always Move To The Brightest Liquidation Level?",
+   "a": "No. Price may never reach a band, and positions can be closed or adjusted before it does. A bright band shows where estimated exposure is concentrated, not where price must go. Always combine it with your own risk limits."
+  },
+  {
+   "q": "What Is The Difference Between A Liquidation Heatmap And Open Interest?",
+   "a": "Open interest measures the total number of outstanding futures contracts. A liquidation heatmap tries to turn that exposure into price levels where forced closing might occur. One is a total, the other is a modelled distribution."
+  },
+  {
+   "q": "Can You Trade Using Only A Liquidation Heatmap?",
+   "a": "It is not advisable. CoinGlass itself says it does not recommend trading from the chart, because it ignores news, trend changes and liquidity. Use it as one input among several, with stops and position sizes decided in advance."
+  }
+ ],
+ "related": [
+  "average-entry-price-crypto-futures-formula",
+  "okx-funding-rate-schedule-formula",
+  "sideways-market-forex-spot-range-trade"
+ ],
+ "alternates": {
+  "en": "/en/crypto-liquidation-heatmap-how-to-read"
+ },
+ "blocks": [
+  "faq",
+  "table",
+  "top-brokers"
+ ],
+ "source": "https://backcom.io/en/crypto-liquidation-heatmap-how-to-read",
+ "listReadingMinutes": 13,
+ "images": [
+  "/assets/img/posts/media/2026/11/what-is-a-crypto-liquidation-heatmap.webp",
+  "/assets/img/posts/media/2026/11/how-are-liquidation-levels-estimated.webp",
+  "/assets/img/posts/media/2026/11/btc-liquidation-flush-october-2025-chart.webp",
+  "/assets/img/posts/media/2026/11/limits-of-a-liquidation-heatmap.webp",
+  "/assets/img/posts/uploads/2026/01/exness.webp",
+  "/assets/img/posts/uploads/2025/12/xm.webp",
+  "/assets/img/posts/uploads/2025/05/hfm.webp",
+  "/assets/img/posts/uploads/2026/03/idQAXq_VIl_logos.webp",
+  "/assets/img/posts/uploads/2026/08/ICMarkets.webp",
+  "/assets/img/posts/uploads/2026/04/vtmarkets.webp",
+  "/assets/img/posts/uploads/2026/04/ec-markets.webp",
+  "/assets/img/posts/uploads/2025/12/ultima.webp"
+ ]
+}

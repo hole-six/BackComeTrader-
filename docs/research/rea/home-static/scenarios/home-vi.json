@@ -1,0 +1,29 @@
+{
+  "browser": {"mode": "connect", "cdp_endpoint": "http://127.0.0.1:9341", "target_id": "222E35C28D0B31E216733B5842521F87"},
+  "start_url": {"url": "https://backcom.io/vi"},
+  "actions": [
+    {"step_id": "disclaimer-ok", "action": "click", "locator": {"kind": "css", "selector": "#bcdc-ok"}, "timeout_ms": 15000},
+    {"step_id": "turbo-bar-close", "action": "click", "locator": {"kind": "css", "selector": "#ldtbClose"}, "timeout_ms": 10000},
+    {"step_id": "riskbar-close", "action": "click", "locator": {"kind": "css", "selector": "#bc-rb-x"}, "timeout_ms": 10000},
+    {"step_id": "calc-lots-home", "action": "press", "locator": {"kind": "css", "selector": "#bc-calc-lots"}, "key": "Home"},
+    {"step_id": "wait1", "action": "wait_for_timeout", "duration_ms": 900},
+    {"step_id": "calc-lots-end", "action": "press", "locator": {"kind": "css", "selector": "#bc-calc-lots"}, "key": "End"},
+    {"step_id": "wait2", "action": "wait_for_timeout", "duration_ms": 900},
+    {"step_id": "calc-chip-xm", "action": "click", "locator": {"kind": "css", "selector": "button.bcx-chip:nth-child(2)"}},
+    {"step_id": "wait3", "action": "wait_for_timeout", "duration_ms": 900},
+    {"step_id": "market-tab-crypto", "action": "click", "locator": {"kind": "role", "role": "tab", "name": "Crypto"}},
+    {"step_id": "market-tab-forex", "action": "click", "locator": {"kind": "role", "role": "tab", "name": "Forex10"}},
+    {"step_id": "picker-xm", "action": "click", "locator": {"kind": "css", "selector": "[role=tablist][aria-orientation=vertical] [role=tab]:nth-child(2)"}},
+    {"step_id": "picker-have", "action": "click", "locator": {"kind": "role", "role": "tab", "name": "Đã có tài khoản"}},
+    {"step_id": "compare-200", "action": "click", "locator": {"kind": "role", "role": "radio", "name": "200 lot"}},
+    {"step_id": "faq-more", "action": "click", "locator": {"kind": "css", "selector": "label[for=bc-faq-more]"}},
+    {"step_id": "theme-toggle", "action": "click", "locator": {"kind": "css", "selector": "header button[aria-label='Đổi chế độ sáng/tối']:visible"}},
+    {"step_id": "back-to-top-wait", "action": "wait_for_timeout", "duration_ms": 500}
+  ],
+  "capture": {
+    "after_each_step": ["url", "storage"],
+    "at_end": ["url", "storage", "dom", "screenshot"],
+    "events": ["network", "console", "page-errors"],
+    "network": {"request_body": true, "response_body": false, "header_values": false}
+  }
+}

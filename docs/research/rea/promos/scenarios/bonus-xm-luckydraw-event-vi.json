@@ -1,0 +1,76 @@
+{
+ "browser": {
+  "mode": "launch",
+  "executable_path": "C:/Users/AnhDuong/AppData/Local/ms-playwright/chromium_headless_shell-1228/chrome-headless-shell-win64/chrome-headless-shell.exe",
+  "headless": true
+ },
+ "start_url": {
+  "url": "https://backcom.io/vi/bonus/xm-lucky-draw-event"
+ },
+ "command_timeout_ms": 60000,
+ "environment": {
+  "viewport": {
+   "width": 1440,
+   "height": 900,
+   "device_scale_factor": 1
+  },
+  "locale": "vi-VN",
+  "timezone": "Asia/Ho_Chi_Minh",
+  "color_scheme": "dark",
+  "reduced_motion": "no-preference",
+  "service_workers": "block"
+ },
+ "actions": [
+  {
+   "step_id": "settle",
+   "action": "wait_for_timeout",
+   "duration_ms": 2500
+  },
+  {
+   "step_id": "disclaimerOk",
+   "timeout_ms": 8000,
+   "action": "click",
+   "locator": {
+    "kind": "css",
+    "selector": "#bcdc-ok"
+   }
+  },
+  {
+   "step_id": "disclaimerGone",
+   "timeout_ms": 8000,
+   "action": "wait_for",
+   "locator": {
+    "kind": "css",
+    "selector": "#bcdc"
+   },
+   "state": "hidden"
+  },
+  {
+   "step_id": "final",
+   "action": "wait_for_timeout",
+   "duration_ms": 400
+  }
+ ],
+ "capture": {
+  "after_each_step": [
+   "url",
+   "accessibility"
+  ],
+  "at_end": [
+   "url",
+   "dom",
+   "storage",
+   "history"
+  ],
+  "events": [
+   "network",
+   "console",
+   "page-errors"
+  ],
+  "network": {
+   "request_body": false,
+   "response_body": false,
+   "header_values": false
+  }
+ }
+}

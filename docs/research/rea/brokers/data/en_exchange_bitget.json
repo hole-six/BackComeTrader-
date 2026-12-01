@@ -1,0 +1,102 @@
+[
+ {
+  "component": "CountUp",
+  "chunk": [
+   "/_next/static/chunks/3oydny16h041t.js",
+   "/_next/static/chunks/34ns1_wdcmu68.js",
+   "/_next/static/chunks/3zpv-smfm7y5p.js",
+   "/_next/static/chunks/3uav081ov7jhd.js",
+   "/_next/static/chunks/0mq4pou7nkrw4.js",
+   "/_next/static/chunks/13rijh0hajla5.js",
+   "/_next/static/chunks/42ujrnudpb9f-.js",
+   "/_next/static/chunks/3faf37ryzdd1g.js"
+  ],
+  "props": {
+   "value": "50%"
+  }
+ },
+ {
+  "component": "BrokerPageClient",
+  "chunk": [
+   "/_next/static/chunks/3oydny16h041t.js",
+   "/_next/static/chunks/34ns1_wdcmu68.js",
+   "/_next/static/chunks/3zpv-smfm7y5p.js",
+   "/_next/static/chunks/3uav081ov7jhd.js",
+   "/_next/static/chunks/0mq4pou7nkrw4.js",
+   "/_next/static/chunks/13rijh0hajla5.js",
+   "/_next/static/chunks/42ujrnudpb9f-.js",
+   "/_next/static/chunks/3faf37ryzdd1g.js"
+  ],
+  "props": {
+   "locale": "en"
+  }
+ },
+ {
+  "component": "RebateCalc",
+  "chunk": [
+   "/_next/static/chunks/3oydny16h041t.js",
+   "/_next/static/chunks/34ns1_wdcmu68.js",
+   "/_next/static/chunks/3zpv-smfm7y5p.js",
+   "/_next/static/chunks/3uav081ov7jhd.js",
+   "/_next/static/chunks/0mq4pou7nkrw4.js",
+   "/_next/static/chunks/13rijh0hajla5.js",
+   "/_next/static/chunks/42ujrnudpb9f-.js",
+   "/_next/static/chunks/3faf37ryzdd1g.js"
+  ],
+  "props": {
+   "kind": "crypto",
+   "total": 50,
+   "upTo": false,
+   "split": [
+    {
+     "label": "from Bitget · daily",
+     "percent": 20,
+     "backcom": false
+    },
+    {
+     "label": "from Backcom.io · every Monday",
+     "percent": 30,
+     "backcom": true
+    }
+   ],
+   "s": {
+    "volume": "Monthly trading volume (USD)",
+    "rate": "Your average fee rate",
+    "rateHint": "Check the exact rate in your exchange fee history.",
+    "quick": "Quick pick",
+    "fees": "Fees you pay",
+    "result": "Your rebate",
+    "month": "/ month",
+    "year": "Per year",
+    "risk": "Leverage magnifies losses. A rebate lowers your cost; it doesn’t make a losing strategy profitable, so don’t trade more just to earn it."
+   }
+  }
+ },
+ {
+  "component": "BlogRating",
+  "chunk": [
+   "/_next/static/chunks/3oydny16h041t.js",
+   "/_next/static/chunks/34ns1_wdcmu68.js",
+   "/_next/static/chunks/3zpv-smfm7y5p.js",
+   "/_next/static/chunks/3uav081ov7jhd.js",
+   "/_next/static/chunks/0mq4pou7nkrw4.js",
+   "/_next/static/chunks/13rijh0hajla5.js",
+   "/_next/static/chunks/42ujrnudpb9f-.js",
+   "/_next/static/chunks/3faf37ryzdd1g.js"
+  ],
+  "props": {
+   "id": "/vi/exchange/bitget",
+   "score": 0,
+   "count": 0,
+   "locale": "en",
+   "size": 22,
+   "initial": {
+    "count": 0,
+    "sum": 0
+   },
+   "ariaLabel": "Rate Bitget",
+   "stack": true,
+   "tx": "$undefined"
+  }
+ }
+]

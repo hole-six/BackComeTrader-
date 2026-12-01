@@ -1,0 +1,141 @@
+{
+ "slug": "ea-overfitting-signs-forward-testing",
+ "lang": "en",
+ "url": "/en/ea-overfitting-signs-forward-testing",
+ "title": "EA Overfitting: What It Is And How To Spot A Backtest That Looks Great But Loses Live",
+ "seoTitle": "EA Overfitting: What It Is And 5 Signs To Spot It",
+ "description": "EA overfitting explained: why a great backtest loses live, 5 curve fitting warning signs and how to check an EA with forward testing in MT5.",
+ "excerpt": "EA overfitting means a robot's parameters were tuned to fit one stretch of past data. This guide covers…",
+ "category": "bots-tools",
+ "categoryName": "Bots & Tools",
+ "categories": [
+  "bots-tools",
+  "forex"
+ ],
+ "tags": [
+  "Forex"
+ ],
+ "author": "backcom",
+ "reviewer": "jack",
+ "published": "2026-11-27",
+ "updated": "2026-11-27",
+ "publishedAt": "2026-11-27T00:00:00+00:00",
+ "updatedAt": "2026-11-27T07:04:19+00:00",
+ "readingMinutes": 12,
+ "cover": "/assets/img/posts/media/2026/11/ea-overfitting-in-eas-thumbnail.webp",
+ "coverAlt": "EA overfitting: a glass key fits one lock perfectly while a second lock with a red crack does not fit",
+ "coverCard": "/assets/img/posts/media/2026/11/ea-overfitting-in-eas-thumbnail-card.webp",
+ "summaryLabel": "Summary",
+ "summary": "EA overfitting is a robot whose parameters fit one stretch of past data so closely that the results do not repeat on new data, often after many optimization runs kept the prettiest curve. Check for it with a forward test on data the EA was not optimised on, and check that nearby parameter values still hold up.",
+ "toc": [
+  {
+   "id": "1_what_is_ea_overfitting_and_why_does_it_make_a_backtest_look_great",
+   "text": "1. What Is EA Overfitting And Why Does It Make A Backtest Look Great?",
+   "level": 2
+  },
+  {
+   "id": "2_what_is_ea_curve_fitting_and_how_does_parameter_optimization_create_it",
+   "text": "2. What Is EA Curve Fitting And How Does Parameter Optimization Create It?",
+   "level": 2
+  },
+  {
+   "id": "3_backtest_looks_great_but_loses_live_5_signs_to_check",
+   "text": "3. Backtest Looks Great But Loses Live: 5 Signs To Check",
+   "level": 2
+  },
+  {
+   "id": "4_what_is_forward_testing_for_an_ea_and_how_do_you_run_it_in_mt5",
+   "text": "4. What Is Forward Testing For An EA And How Do You Run It In MT5?",
+   "level": 2
+  },
+  {
+   "id": "5_how_to_check_if_an_ea_is_overfitted_with_4_tests",
+   "text": "5. How To Check If An EA Is Overfitted With 4 Tests",
+   "level": 2
+  },
+  {
+   "id": "6_how_can_real_trading_costs_ruin_a_great_backtest",
+   "text": "6. How Can Real Trading Costs Ruin A Great Backtest?",
+   "level": 2
+  },
+  {
+   "id": "frequently_asked_questions_faq_about_ea_overfitting",
+   "text": "Frequently Asked Questions (FAQ) About EA Overfitting",
+   "level": 2
+  },
+  {
+   "id": "what_is_ea_overfitting_in_short",
+   "text": "What Is EA Overfitting In Short?",
+   "level": 3
+  },
+  {
+   "id": "how_is_forward_testing_different_from_a_backtest",
+   "text": "How Is Forward Testing Different From A Backtest?",
+   "level": 3
+  },
+  {
+   "id": "is_a_backtest_that_looks_great_but_loses_live_always_overfitting",
+   "text": "Is A Backtest That Looks Great But Loses Live Always Overfitting?",
+   "level": 3
+  },
+  {
+   "id": "can_overfitting_be_removed_completely",
+   "text": "Can Overfitting Be Removed Completely?",
+   "level": 3
+  },
+  {
+   "id": "conclusion",
+   "text": "Conclusion",
+   "level": 2
+  }
+ ],
+ "html": "<p>A robot shows a steadily rising equity curve in its backtest, then collects losing trades within two weeks of going live. Many traders blame a sudden change in the market, but the more common cause sits earlier in the process: <strong>EA overfitting</strong> happens when a robot's parameters are tuned until they match every detail of one stretch of old data.</p>\n<p>In this article, BackComTrader explains <strong>what EA overfitting is</strong>, why it comes from the optimization step itself, and 5 warning signs that a robot may have been forced to fit. The last sections show how to <strong>check whether an EA is overfitted</strong> with forward testing and parameter stability. The mechanics of the Strategy Tester are already covered in <a href=\"/en/how-to-backtest-an-ea-in-mt5\">how to backtest an EA in MT5</a>, so this guide stays on the overfitting trap. Every tool description below comes from the official <strong>MetaTrader 5</strong> documentation, checked on 27 November 2026.</p>\n<h2 id=\"1_what_is_ea_overfitting_and_why_does_it_make_a_backtest_look_great\">1. What Is EA Overfitting And Why Does It Make A Backtest Look Great?</h2>\n<figure><img src=\"/assets/img/posts/media/2026/11/ea-overfitting-memorized-old-exam-backtest.webp\" alt=\"EA overfitting explained: a glass key fits the old-exam lock perfectly but not the new-exam lock\" width=\"1920\" height=\"1080\" loading=\"lazy\" decoding=\"async\"><figcaption>What Is EA Overfitting And Why Does It Make A Backtest Look Great?</figcaption></figure>\n<p><strong>EA overfitting</strong> is a robot whose parameter set fits one stretch of past data so closely that the results do not repeat on new data. The robot has stopped learning how the market behaves and has <strong>memorized</strong> movements that already happened. Three terms describe the same thing:</p>\n<ul><li><strong>Overfitting:</strong> the statistical term, stressing that the model fits the sample too closely.</li><li><strong>Curve fitting:</strong> the trader's term, stressing that the equity curve was bent into shape.</li><li><strong>Over-optimization:</strong> stressing that the cause is the optimization step.</li></ul>\n<p>Picture a student who memorizes the answers to last year's exam. The mock score looks excellent, but the real exam changes a few numbers and the student fails. In trading, last year's exam is the price history used for optimization, and the real exam is tomorrow's market.</p>\n<p>Overfitting does not need anyone to cheat. An honest seller can fall into it by running optimization many times and keeping the parameter set with the prettiest curve, so you should treat it as a process error, not automatic fraud. Deliberately presenting a backtest as live results is a separate problem, covered in <a href=\"/en/forex-robot-scam-red-flags-checklist\">6 checks to run on a trading robot before you buy</a>. If you are new to the topic, start with <a href=\"/en/what-is-a-forex-expert-advisor\">what a forex Expert Advisor is</a>.</p>\n<h2 id=\"2_what_is_ea_curve_fitting_and_how_does_parameter_optimization_create_it\">2. What Is EA Curve Fitting And How Does Parameter Optimization Create It?</h2>\n<figure><img src=\"/assets/img/posts/media/2026/11/ea-curve-fitting-160000-combinations.webp\" alt=\"EA curve fitting from parameter optimization: 20 × 20 × 20 × 20 = 160,000 combinations, one glowing cell among dark cells\" width=\"1920\" height=\"1080\" loading=\"lazy\" decoding=\"async\"><figcaption>What Is EA Curve Fitting And How Does Parameter Optimization Create It?</figcaption></figure>\n<p><strong>EA curve fitting</strong> is another name for overfitting, and its mechanism sits inside the MetaTrader 5 optimizer. The MT5 documentation describes optimization as running a strategy several times with different parameter sets so you can select the most appropriate combination. The two main algorithms are:</p>\n<ul><li><strong>Slow complete algorithm:</strong> tests every combination of the selected parameter values. It is the most precise but takes a long time.</li><li><strong>Fast genetic algorithm:</strong> much faster with almost the same quality, and it requires an optimization criterion such as Balance max, Profit Factor max or Drawdown min.</li></ul>\n<p>Reference: <a href=\"https://www.metatrader5.com/en/terminal/help/algotrading/optimization_types\">MetaTrader 5 optimization types</a>.</p>\n<p>The phrase \"most appropriate\" is where the trouble starts. MT5 ranks the runs by the criterion you choose, so the top row is simply the set that fits that specific stretch of data best. The usual criteria are:</p>\n<ul><li><strong>Balance max:</strong> the run with the highest final balance.</li><li><strong>Profit Factor max:</strong> the run with the best ratio of gross profit to gross loss.</li><li><strong>Drawdown min:</strong> the run with the lowest relative drawdown.</li></ul>\n<p>Whichever criterion you pick, the ranking only reflects the old data.</p>\n<p>A quick calculation shows the scale. Suppose a robot has 4 parameters and you test 20 values of each. That is 20 × 20 × 20 × 20 = <strong>160,000</strong> combinations. Test that many on one data set and it is very likely that some combinations will look excellent purely by chance. MT5 shows the total number of combinations under the parameter list, and it is the number you should read before pressing start.</p>\n<p>Three habits make overfitting worse:</p>\n<ol><li><strong>Optimizing too many parameters at once,</strong> especially small ones such as bar counts, indicator thresholds and entry hours.</li><li><strong>Re-running optimization</strong> until the curve looks right, then stopping.</li><li><strong>Using one data set</strong> both to choose parameters and to judge the result.</li></ol>\n<p>The third habit is exactly what forward testing is built to block, as section 4 explains.</p>\n<h2 id=\"3_backtest_looks_great_but_loses_live_5_signs_to_check\">3. Backtest Looks Great But Loses Live: 5 Signs To Check</h2>\n<p>A <strong>backtest that looks great but loses live</strong> rarely gives itself away through the profit figure. It shows in the shape of the results. You can check five signs before giving any robot real capital.</p>\n<p><strong>Sign 1: An equity curve that is too smooth.</strong> Real markets have sideways stretches and losing streaks. A curve that is almost a straight line for years, with almost no drawdown, is a reason to doubt rather than celebrate.</p>\n<p><strong>Sign 2: An oddly specific parameter set.</strong> If the robot only works when one parameter equals exactly 37 and loses at 35 or 40, the set is clinging to a very narrow patch of data.</p>\n<p><strong>Sign 3: Too many parameters for the number of trades.</strong> A backtest with a few dozen trades but a dozen tuned parameters cannot separate skill from luck.</p>\n<p><strong>Sign 4: Good in one pair, one session, one period only.</strong> If the curve collapses in another quarter or a similar pair, the robot probably fits one segment.</p>\n<p><strong>Sign 5: No forward period.</strong> The seller shows one report on the full data, with no split between the part used to choose parameters and a part never touched.</p>\n<p>These signs show risk, not proof. The only way to reach a conclusion is to run a test on new data, as the next two sections show. Maximum drawdown should also be read next to profit, and <a href=\"/en/what-is-drawdown-in-trading-formula-recovery\">what drawdown is and how to calculate it</a> covers the method.</p>\n<h2 id=\"4_what_is_forward_testing_for_an_ea_and_how_do_you_run_it_in_mt5\">4. What Is Forward Testing For An EA And How Do You Run It In MT5?</h2>\n<figure><img src=\"/assets/img/posts/media/2026/11/ea-forward-testing-hold-back-last-third-mt5.webp\" alt=\"Forward testing for an EA in MT5: hold back the last 1/3 of the data and compare Optimization Results with Forward Results\" width=\"1920\" height=\"1080\" loading=\"lazy\" decoding=\"async\"><figcaption>What Is Forward Testing For An EA And How Do You Run It In MT5?</figcaption></figure>\n<p><strong>Forward testing for an EA</strong> means running the robot again on a different time period from the one used for optimization. The MetaTrader 5 documentation says this feature helps you avoid fitting parameters to certain areas of historical data. It is a test built into MT5 that costs nothing extra.</p>\n<p>In the Strategy Tester, the <strong>Forward</strong> setting has five choices: <strong>No</strong>, <strong>1/2</strong>, <strong>1/3</strong>, <strong>1/4</strong> and <strong>Custom</strong>. The period you choose is split into two parts, and MT5 always takes the second, latest part for the forward test. Choosing 1/3 reserves the final third of the period, and it is never used to choose parameters.</p>\n<p>With forward testing enabled, MT5 handles the <strong>optimization results</strong> like this:</p>\n<ol><li>Optimization runs on the data of the first period.</li><li>MT5 selects the best <strong>10%</strong> of runs with the full search, or <strong>25%</strong> with the genetic algorithm.</li><li>The selected runs are tested again on the forward period.</li><li>The <strong>Optimization Results</strong> and <strong>Forward Results</strong> tabs let you compare both periods.</li></ol>\n<p>Reference: <a href=\"https://www.metatrader5.com/en/terminal/help/algotrading/strategy_optimization\">MetaTrader 5 strategy optimization</a>.</p>\n<p>Reading the two tables is practical. A good parameter set has forward results that stay reasonably close to the optimization period, and they do not need to look better. If the top 10 runs of the first period all show strong profit but the same sets lose or break even on the forward period, that is the clearest sign of overfitting.</p>\n<p><strong>Note:</strong> Forward testing only works if you do not go back and tweak parameters after seeing the forward result. Once you adjust to make the forward period look better, that period becomes optimization data and the test loses its value. To test again, you need a fresh stretch of data, or a real-time run on a demo account.</p>\n<h2 id=\"5_how_to_check_if_an_ea_is_overfitted_with_4_tests\">5. How To Check If An EA Is Overfitted With 4 Tests</h2>\n<figure><img src=\"/assets/img/posts/media/2026/11/how-to-check-ea-overfitted-4-tests.webp\" alt=\"How to check if an EA is overfitted with 4 tests: nudge parameters, area not peak, change period, trade count\" width=\"1920\" height=\"1080\" loading=\"lazy\" decoding=\"async\"><figcaption>How To Check If An EA Is Overfitted With 4 Tests</figcaption></figure>\n<p>After forward testing, four more tests can be run. All of them work with the Strategy Tester itself, with no outside software.</p>\n<p><strong>Test 1: Nudge each parameter.</strong> Take the best parameter set and raise or lower each parameter by about 10–20%, then run again. A robust robot gives results in the same range. An overfitted one often turns to a loss as soon as one parameter moves a single step.</p>\n<p><strong>Test 2: Look at the area, not the peak.</strong> In the Optimization tab, sort the results and look at the neighbours of the best set. A single isolated peak among losing combinations is more suspicious than a wide area where many combinations make a moderate profit.</p>\n<p><strong>Test 3: Change the period and a similar pair.</strong> Run the same parameters on a different year and, if the logic is not tied to one pair, on a pair with similar behavior. It does not have to earn as much, but it should not collapse.</p>\n<p><strong>Test 4: Compare trades with parameters.</strong> The more trades a backtest has relative to the number of optimized parameters, the more weight its conclusion carries. A robot with 8 hand-tuned parameters and a few dozen trades almost certainly does not give enough data to draw a conclusion.</p>\n<p>A sensible order for a new robot is: ask the seller which parameters were optimized and how many combinations were tested, run the forward test yourself, nudge the parameters, and only then run a real-time demo. For that last step you can leave the robot on a <a href=\"/en/what-is-a-forex-vps-mt4-mt5\">forex VPS running MT5 around the clock</a> and watch it for several weeks.</p>\n<h2 id=\"6_how_can_real_trading_costs_ruin_a_great_backtest\">6. How Can Real Trading Costs Ruin A Great Backtest?</h2>\n<p>Besides overfitting, a second group of causes makes a backtest look good but lose live: costs and delays the test ignored. The two can appear together, so you need to separate them to fix the right problem.</p>\n<p>The MT5 Strategy Tester has a <strong>Delays</strong> setting that emulates network delays during EA operation. The documentation lists three modes: <strong>No Delay</strong> (orders execute at requested prices without requotes), <strong>Random Delay</strong> and <strong>Fixed Delay</strong>. It also notes that delays only apply to trades performed by an EA, such as placing orders or changing stop levels.</p>\n<p>The table below helps separate the two groups of causes when a robot profits in a backtest but loses live:</p>\n<div data-block=\"table\"><table><thead><tr><th>Cause</th><th>What it looks like</th><th>How to check</th></tr></thead><tbody><tr><td><strong>Overfitting</strong></td><td>Forward results far worse than the optimization period</td><td>Enable Forward, nudge parameters</td></tr><tr><td><strong>Ignored delay</strong></td><td>Backtest set to No Delay, live fills are slower</td><td>Re-run with Random Delay or Fixed Delay</td></tr><tr><td><strong>Assumed spread and fees</strong></td><td>Profit per trade is tiny compared with real costs</td><td>Use the broker's own data and set commission in the advanced settings</td></tr><tr><td><strong>Slippage-sensitive strategy</strong></td><td>Scalping entries worth a few pips</td><td>Test on a demo account at the same broker</td></tr></tbody></table>\n</div>\n<p><strong>Based on the MetaTrader 5 Strategy Testing documentation as at 27 November 2026. Features may change with software updates, so check again on the version you use.</strong></p>\n<p>A robot with a thin profit per trade and frequent entries is the most sensitive to these costs. Before deciding that a robot is overfitted, re-run the backtest with four realistic settings:</p>\n<ol><li><strong>Delays:</strong> choose Random Delay or Fixed Delay instead of No Delay.</li><li><strong>Spread:</strong> run on the data of the same broker and account type, then read the spread in the report.</li><li><strong>Trading fees:</strong> add commission if the account charges it.</li><li><strong>Volume:</strong> use the exact lot size you will run, because margin, commission and drawdown change with lot size. The Strategy Tester does not simulate slippage by volume, so check that on a demo account.</li></ol>\n<p>Doing so avoids fixing the wrong thing. Reference: <a href=\"https://www.metatrader5.com/en/terminal/help/algotrading/testing\">MetaTrader 5 strategy testing</a>.</p>\n<h2 id=\"frequently_asked_questions_faq_about_ea_overfitting\">Frequently Asked Questions (FAQ) About EA Overfitting</h2>\n<div data-block=\"faq\"><details open><summary><h3 id=\"what_is_ea_overfitting_in_short\">What Is EA Overfitting In Short?</h3>\n</summary><div data-role=\"answer\"><p>EA overfitting is when a robot's parameters fit one stretch of past data so closely that results do not repeat on new data. The robot looks good in a backtest because it was tuned for that exact stretch. The fastest check is to enable Forward in the Strategy Tester and compare the two periods.</p>\n</div>\n</details>\n<details><summary><h3 id=\"how_is_forward_testing_different_from_a_backtest\">How Is Forward Testing Different From A Backtest?</h3>\n</summary><div data-role=\"answer\"><p>A backtest runs on the period used to choose parameters, while a forward test runs on a different period that was not used for that choice. In MT5 the forward part is always the latest part of the chosen range. This separation is what exposes overfitting, because the robot was never tuned for that data. A forward test still runs on historical data, not in real time.</p>\n</div>\n</details>\n<details><summary><h3 id=\"is_a_backtest_that_looks_great_but_loses_live_always_overfitting\">Is A Backtest That Looks Great But Loses Live Always Overfitting?</h3>\n</summary><div data-role=\"answer\"><p>No. Overfitting is one cause, but delayed order execution, spread and unrealistically low assumed fees also make live results worse than a backtest. You should check both groups of causes, starting with a forward test and then re-running the test with realistic delays and costs.</p>\n</div>\n</details>\n<details><summary><h3 id=\"can_overfitting_be_removed_completely\">Can Overfitting Be Removed Completely?</h3>\n</summary><div data-role=\"answer\"><p>No. Any process that selects parameters on past data carries some risk. You can only reduce it with fewer parameters, more trades, a separate forward period and a real-time demo run. A robot that passes every test can still lose when the market changes its behavior.</p>\n</div>\n</details>\n</div>\n<h2 id=\"conclusion\">Conclusion</h2>\n<p><strong>EA overfitting</strong> is a common reason a robot looks excellent in a backtest and then loses in live trading, and it comes from the optimization step itself. You need to look at three things together: how many combinations were tested, how stable the results stay when parameters move slightly, and what happens on a period never used to choose parameters.</p>\n<p>The routine fits in one line: ask how many combinations were optimized, enable Forward in the Strategy Tester, nudge each parameter, re-run with realistic delays and costs, and watch a demo before committing capital. A robot that cannot survive one of these steps is not ready for real money.</p>\n<p>Once the checks are done, you can compare technical conditions in <a href=\"/en/forex-brokers-for-ea-trading\">forex brokers for EA trading</a>. If you run EAs on a live account, you can also see how <a href=\"/en/lamboea\">trading with EAs and bots still earns rebates</a>.</p>\n<blockquote><p><strong>Disclaimer:</strong> This content is compiled by BackComTrader for information and reference only and is not investment advice or a trading recommendation. Trading forex and using trading robots carry a risk of losing capital, and past test results do not guarantee future results. Check the official documentation and take responsibility for your own decisions.</p>\n</blockquote>\n<aside data-block=\"top-brokers\" aria-label=\"Top Trusted Forex Brokers 2026\"><p data-role=\"badge\">★ Recommended</p>\n<p data-role=\"title\">Top Trusted Forex Brokers 2026</p>\n<ul><li><a href=\"https://go.backcom.io/exness\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/01/exness.webp\" alt=\"Exness\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Exness</strong><span data-role=\"rating\">4.9</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://go.backcom.io/xm\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/12/xm.webp\" alt=\"XM\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>XM</strong><span data-role=\"rating\">4.8</span><span data-role=\"label\">90% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://go.backcom.io/hfm\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/05/hfm.webp\" alt=\"HFM\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>HFM</strong><span data-role=\"rating\">4.7</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://go.backcom.io/vantage\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/03/idQAXq_VIl_logos.webp\" alt=\"Vantage\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Vantage</strong><span data-role=\"rating\">4.6</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://ic.com/?camp=95095\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/08/ICMarkets.webp\" alt=\"IC Markets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>IC Markets</strong><span data-role=\"rating\">4.6</span><span data-role=\"label\">$4 / lot Rebate</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://vtm.pro/la5-com/vi/0kpZyuRX\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/04/vtmarkets.webp\" alt=\"VTMarkets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>VTMarkets</strong><span data-role=\"rating\">4.5</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://go.backcom.io/ecmarkets\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/04/ec-markets.webp\" alt=\"ECMarkets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>ECMarkets</strong><span data-role=\"rating\">4.4</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://ultgo.com/la-com/ENGLISH/BX0KiiF3\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/12/ultima.webp\" alt=\"Ultima\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Ultima</strong><span data-role=\"rating\">4.4</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li></ul>\n</aside>",
+ "faq": [
+  {
+   "q": "What Is EA Overfitting In Short?",
+   "a": "EA overfitting is when a robot's parameters fit one stretch of past data so closely that results do not repeat on new data. The robot looks good in a backtest because it was tuned for that exact stretch. The fastest check is to enable Forward in the Strategy Tester and compare the two periods."
+  },
+  {
+   "q": "How Is Forward Testing Different From A Backtest?",
+   "a": "A backtest runs on the period used to choose parameters, while a forward test runs on a different period that was not used for that choice. In MT5 the forward part is always the latest part of the chosen range. This separation is what exposes overfitting, because the robot was never tuned for that data. A forward test still runs on historical data, not in real time."
+  },
+  {
+   "q": "Is A Backtest That Looks Great But Loses Live Always Overfitting?",
+   "a": "No. Overfitting is one cause, but delayed order execution, spread and unrealistically low assumed fees also make live results worse than a backtest. You should check both groups of causes, starting with a forward test and then re-running the test with realistic delays and costs."
+  },
+  {
+   "q": "Can Overfitting Be Removed Completely?",
+   "a": "No. Any process that selects parameters on past data carries some risk. You can only reduce it with fewer parameters, more trades, a separate forward period and a real-time demo run. A robot that passes every test can still lose when the market changes its behavior."
+  }
+ ],
+ "related": [
+  "okx-wallet-extension-review-risks",
+  "hypurrscan-hyperliquid-explorer-guide",
+  "what-is-a-forex-vps-mt4-mt5"
+ ],
+ "alternates": {
+  "vi": "/vi/overfitting-ea-la-gi-backtest-dep",
+  "en": "/en/ea-overfitting-signs-forward-testing"
+ },
+ "blocks": [
+  "faq",
+  "table",
+  "top-brokers"
+ ],
+ "source": "https://backcom.io/en/ea-overfitting-signs-forward-testing",
+ "listReadingMinutes": 13,
+ "images": [
+  "/assets/img/posts/media/2026/11/ea-overfitting-memorized-old-exam-backtest.webp",
+  "/assets/img/posts/media/2026/11/ea-curve-fitting-160000-combinations.webp",
+  "/assets/img/posts/media/2026/11/ea-forward-testing-hold-back-last-third-mt5.webp",
+  "/assets/img/posts/media/2026/11/how-to-check-ea-overfitted-4-tests.webp",
+  "/assets/img/posts/uploads/2026/01/exness.webp",
+  "/assets/img/posts/uploads/2025/12/xm.webp",
+  "/assets/img/posts/uploads/2025/05/hfm.webp",
+  "/assets/img/posts/uploads/2026/03/idQAXq_VIl_logos.webp",
+  "/assets/img/posts/uploads/2026/08/ICMarkets.webp",
+  "/assets/img/posts/uploads/2026/04/vtmarkets.webp",
+  "/assets/img/posts/uploads/2026/04/ec-markets.webp",
+  "/assets/img/posts/uploads/2025/12/ultima.webp"
+ ]
+}

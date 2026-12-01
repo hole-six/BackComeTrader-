@@ -1,0 +1,184 @@
+{
+ "slug": "trade-quy-bang-ea-quy-cho-phep",
+ "lang": "vi",
+ "url": "/vi/trade-quy-bang-ea-quy-cho-phep",
+ "title": "Trade Quỹ Bằng EA: Quỹ Nào Cho Phép, Loại EA Bị Cấm Và Cách Chạy EA Trên VPS",
+ "seoTitle": "Trade Quỹ Bằng EA: Quy Định EA Của 7 Quỹ Và Loại EA Bị Cấm",
+ "description": "Trade quỹ bằng EA được không? Quỹ cho phép EA, loại EA bị cấm (HFT, tick scalping, EA mua sẵn), rule IP/VPS của 7 quỹ và cách chạy EA trên VPS an toàn.",
+ "excerpt": "Bài tổng hợp quy định EA của FTMO, FundedNext, FundingPips, Blueberry Funded, E8 Markets, The5ers và Maven Trading…",
+ "category": "trade-quy",
+ "categoryName": "Trade Quỹ",
+ "categories": [
+  "trade-quy",
+  "forex"
+ ],
+ "tags": [
+  "Forex"
+ ],
+ "author": "bermouth",
+ "reviewer": "",
+ "published": "2026-10-15",
+ "updated": "2026-10-15",
+ "publishedAt": "2026-10-15T00:00:00+00:00",
+ "updatedAt": "2026-10-15T08:37:37+00:00",
+ "readingMinutes": 13,
+ "cover": "/assets/img/posts/uploads/2026/10/trade-quy-bang-ea-thumbnail.webp",
+ "coverAlt": "Trade quỹ bằng EA: quỹ nào cho phép, loại EA bị cấm, giới hạn lỗ ngày và cách chạy EA trên VPS",
+ "coverCard": "/assets/img/posts/uploads/2026/10/trade-quy-bang-ea-thumbnail-768x432.webp",
+ "summaryLabel": "Tóm tắt",
+ "summary": "Bài tổng hợp quy định EA của FTMO, FundedNext, FundingPips, Blueberry Funded, E8 Markets, The5ers và Maven Trading đến ngày 14/10/2026, ghi rõ ngày sửa và mức xác minh của từng nguồn. Phần ví dụ số cho thấy EA grid gấp đôi lot chạm giới hạn lỗ ngày ra sao trước khi trader kịp can thiệp.",
+ "toc": [
+  {
+   "id": "trade_quy_bang_ea_la_gi_va_vi_sao_quy_siet_rule_ea",
+   "text": "Trade Quỹ Bằng EA Là Gì Và Vì Sao Quỹ Siết Rule EA?",
+   "level": 2
+  },
+  {
+   "id": "quy_cho_phep_ea_bang_quy_dinh_ea_cua_7_quy_cap_von",
+   "text": "Quỹ Cho Phép EA: Bảng Quy Định EA Của 7 Quỹ Cấp Vốn",
+   "level": 2
+  },
+  {
+   "id": "trader_viet_nam_dang_bi_han_che_o_quy_nao",
+   "text": "Trader Việt Nam Đang Bị Hạn Chế Ở Quỹ Nào?",
+   "level": 3
+  },
+  {
+   "id": "loai_ea_bi_cam_khi_thi_quy_hft_tick_scalping_arbitrage_va_copy_trade",
+   "text": "Loại EA Bị Cấm Khi Thi Quỹ: HFT, Tick Scalping, Arbitrage Và Copy Trade",
+   "level": 2
+  },
+  {
+   "id": "nguong_qua_tai_may_chu_khac_nhau_theo_tung_quy",
+   "text": "Ngưỡng Quá Tải Máy Chủ Khác Nhau Theo Từng Quỹ",
+   "level": 3
+  },
+  {
+   "id": "martingale_va_grid_khong_phai_quy_nao_cung_cam",
+   "text": "Martingale Và Grid: Không Phải Quỹ Nào Cũng Cấm",
+   "level": 3
+  },
+  {
+   "id": "ea_va_gioi_han_lo_ngay_vi_du_so_tren_tai_khoan_100000_usd",
+   "text": "EA Và Giới Hạn Lỗ Ngày: Ví Dụ Số Trên Tài Khoản 100.000 USD",
+   "level": 2
+  },
+  {
+   "id": "cach_chay_ea_tren_vps_cho_tai_khoan_quy_khong_vuong_rule_ip",
+   "text": "Cách Chạy EA Trên VPS Cho Tài Khoản Quỹ Không Vướng Rule IP",
+   "level": 2
+  },
+  {
+   "id": "quy_dinh_vps_va_ip_cua_tung_quy",
+   "text": "Quy Định VPS Và IP Của Từng Quỹ",
+   "level": 3
+  },
+  {
+   "id": "cau_hinh_vps_toi_thieu_cho_tai_khoan_quy",
+   "text": "Cấu Hình VPS Tối Thiểu Cho Tài Khoản Quỹ",
+   "level": 3
+  },
+  {
+   "id": "6_buoc_gan_ea_tren_mt5_trong_vps",
+   "text": "6 Bước Gắn EA Trên MT5 Trong VPS",
+   "level": 3
+  },
+  {
+   "id": "checklist_8_diem_truoc_khi_trade_quy_bang_ea",
+   "text": "Checklist 8 Điểm Trước Khi Trade Quỹ Bằng EA",
+   "level": 2
+  },
+  {
+   "id": "cau_hoi_thuong_gap_ve_trade_quy_bang_ea",
+   "text": "Câu Hỏi Thường Gặp Về Trade Quỹ Bằng EA",
+   "level": 2
+  },
+  {
+   "id": "trade_quy_bang_ea_co_duoc_khong",
+   "text": "Trade Quỹ Bằng EA Có Được Không?",
+   "level": 3
+  },
+  {
+   "id": "ftmo_co_cho_dung_bot_khong",
+   "text": "FTMO Có Cho Dùng Bot Không?",
+   "level": 3
+  },
+  {
+   "id": "quy_nao_cam_ea_hoan_toan",
+   "text": "Quỹ Nào Cấm EA Hoàn Toàn?",
+   "level": 3
+  },
+  {
+   "id": "dung_ea_mua_san_de_thi_quy_co_bi_cam_khong",
+   "text": "Dùng EA Mua Sẵn Để Thi Quỹ Có Bị Cấm Không?",
+   "level": 3
+  },
+  {
+   "id": "chay_ea_tren_vps_co_bi_khoa_tai_khoan_vi_ip_khong",
+   "text": "Chạy EA Trên VPS Có Bị Khóa Tài Khoản Vì IP Không?",
+   "level": 3
+  },
+  {
+   "id": "ket_luan_doc_rule_truoc_khi_bat_algo_trading",
+   "text": "Kết Luận: Đọc Rule Trước Khi Bật Algo Trading",
+   "level": 2
+  }
+ ],
+ "html": "<p>EA giúp trader giữ kỷ luật khi <strong>trade quỹ bằng EA</strong>, nhưng robot chạy ổn trên tài khoản cá nhân vẫn có thể vi phạm điều khoản quỹ. Biết <strong>quỹ cho phép EA</strong> mới là bước đầu, bởi nhóm <strong>EA bị cấm</strong>, ngưỡng quá tải và quy định IP khác nhau. <strong>FTMO có cho dùng bot không</strong> chỉ giải đáp trường hợp FTMO.</p>\n<p>FundedNext và FundingPips hiện liệt Việt Nam vào danh sách nước bị hạn chế. Trong bài viết này, BackComTrader sẽ đối chiếu quy định của bảy quỹ đến ngày 14/10/2026, tính thử giới hạn lỗ ngày và nêu cách <strong>chạy EA trên VPS</strong> đúng điều khoản.</p>\n<h2 id=\"trade_quy_bang_ea_la_gi_va_vi_sao_quy_siet_rule_ea\">Trade Quỹ Bằng EA Là Gì Và Vì Sao Quỹ Siết Rule EA?</h2>\n<figure><img width=\"1024\" height=\"576\" src=\"/assets/img/posts/uploads/2026/10/trade-quy-bang-ea-la-gi-1024x576.webp\" alt=\"Trade quỹ bằng EA: ba nhóm EA tự viết, EA bên thứ ba, công cụ quản lý lệnh và ba lý do quỹ siết rule EA\" loading=\"lazy\" decoding=\"async\"><figcaption>Trade Quỹ Bằng EA Là Gì Và Vì Sao Quỹ Siết Rule EA?</figcaption></figure>\n<p><strong>Trade quỹ bằng EA</strong> là dùng Expert Advisor trên MetaTrader để mở, quản lý hoặc đóng lệnh trên tài khoản challenge hay funded. Robot vẫn phải tuân thủ giới hạn lỗ, quy định tin tức và chiến lược bị cấm như khi trader đặt lệnh thủ công.</p>\n<p>Trader nên hiểu <a href=\"/vi/trade-quy-la-gi-prop-trading\">trade quỹ là gì</a> trước khi dùng một trong ba nhóm công cụ:</p>\n<ul><li><strong>EA tự viết:</strong> Trader sở hữu mã nguồn và được Blueberry Funded, FundingPips cho tự động vào lệnh toàn phần theo điều kiện riêng.</li><li><strong>EA bên thứ ba:</strong> Công cụ mua, thuê, tải hoặc đặt người khác viết có thể khiến nhiều tài khoản dùng chung logic giao dịch.</li><li><strong>Công cụ quản lý lệnh:</strong> Robot tính lot, dời SL/TP hoặc chốt một phần mà không tạo tín hiệu, nhưng FundedNext vẫn tính là EA.</li></ul>\n<p>Kể cả <strong>quỹ cho phép EA</strong> cũng kiểm soát chiến lược trùng, lượng yêu cầu gửi tới máy chủ và hành vi khai thác độ trễ giá.</p>\n<h2 id=\"quy_cho_phep_ea_bang_quy_dinh_ea_cua_7_quy_cap_von\">Quỹ Cho Phép EA: Bảng Quy Định EA Của 7 Quỹ Cấp Vốn</h2>\n<p><strong>Quỹ cho phép EA</strong> vẫn đặt điều kiện theo robot và gói:</p>\n<figure><div data-block=\"table\"><table><thead><tr><th data-align=\"left\">Quỹ</th><th data-align=\"left\">EA được dùng?</th><th data-align=\"left\">Điều kiện chính</th><th data-align=\"left\">Cư dân Việt Nam</th><th data-align=\"left\">Nguồn, ngày sửa, mức xác minh</th></tr></thead><tbody><tr><td data-align=\"left\">Blueberry Funded</td><td data-align=\"left\">Chỉ EA tự viết, kể cả synthetic mua từ 08/10/2026</td><td data-align=\"left\">Phải khai báo, được duyệt trước</td><td data-align=\"left\">Không bị hạn chế</td><td data-align=\"left\">Help Center 08/10/2026, đã đối chiếu</td></tr><tr><td data-align=\"left\">E8 Markets</td><td data-align=\"left\">Có trên Classic Markets</td><td data-align=\"left\">Không dùng chung chiến lược EA</td><td data-align=\"left\">Nhận, E8 One giới hạn 200.000 USD</td><td data-align=\"left\">Help Center 05/10/2026, đã đối chiếu</td></tr><tr><td data-align=\"left\">FTMO</td><td data-align=\"left\">Có</td><td data-align=\"left\">EA bên thứ ba dễ trùng chiến lược, trần 400.000 USD</td><td data-align=\"left\">Chưa thấy hạn chế theo bài review</td><td data-align=\"left\">FAQ bản FTMO US 12/10/2026, bản global chưa đối chiếu</td></tr><tr><td data-align=\"left\">FundedNext</td><td data-align=\"left\">Có điều kiện</td><td data-align=\"left\">Dưới 50.000 USD trên MT4/MT5, cần add-on</td><td data-align=\"left\">Bị hạn chế</td><td data-align=\"left\">Help Center 08/09/2026, đã đối chiếu</td></tr><tr><td data-align=\"left\">FundingPips</td><td data-align=\"left\">Có điều kiện</td><td data-align=\"left\">EA tự viết cần chứng minh sở hữu, EA ngoài chỉ quản lý lệnh trừ 1K Instant</td><td data-align=\"left\">Bị hạn chế</td><td data-align=\"left\">Help Center 19/08/2026, đã đối chiếu</td></tr><tr><td data-align=\"left\">Maven Trading</td><td data-align=\"left\">Cấm, trừ ngoại lệ duyệt trước</td><td data-align=\"left\">Điều khoản chưa thống nhất</td><td data-align=\"left\">Chưa xác nhận</td><td data-align=\"left\">Theo thông tin quỹ công bố, chưa đối chiếu trực tiếp</td></tr><tr><td data-align=\"left\">The5ers</td><td data-align=\"left\">Có điều kiện</td><td data-align=\"left\">Cần sở hữu mã nguồn và hiển thị stop-loss</td><td data-align=\"left\">Chưa xác minh</td><td data-align=\"left\">Theo thông tin quỹ công bố, chưa đối chiếu trực tiếp</td></tr></tbody></table>\n</div>\n</figure>\n<p><strong>Đối chiếu điều khoản ngày 14/10/2026. Trader cần kiểm lại quy định đúng gói trước khi mua challenge.</strong></p>\n<p>Với câu hỏi <strong>FTMO có cho dùng bot không</strong>, bản FTMO US sửa 12/10/2026 cho phép EA nhưng cảnh báo chiến lược bên thứ ba dễ trùng. BackComTrader không xếp hạng vì quy định khác nhau giữa các gói.</p>\n<p>Khi <strong>trade quỹ bằng EA</strong>, trader nên xem <a href=\"https://help.blueberryfunded.com/en/articles/9550892-do-you-allow-bots-and-ea-expert-advisor-trading\" target=\"_blank\" rel=\"noopener noreferrer\">quy định EA của Blueberry Funded</a>.</p>\n<h3 id=\"trader_viet_nam_dang_bi_han_che_o_quy_nao\">Trader Việt Nam Đang Bị Hạn Chế Ở Quỹ Nào?</h3>\n<ul><li><strong>FundedNext:</strong> Danh sách sửa 27/08/2026 hạn chế cư dân và công dân Việt Nam với sản phẩm CFD.</li><li><strong>FundingPips:</strong> Tài liệu Get Started sửa 24/09/2026 liệt Việt Nam vào danh sách nước bị hạn chế.</li><li><strong>E8 Markets:</strong> Nhận trader Việt trên Classic Markets, giới hạn E8 One ở 200.000 USD, không cung cấp Futures và xác định quốc gia theo KYC — chi tiết trong bài <a href=\"/vi/quy-e8-markets-review\">review quỹ E8 Markets</a>.</li><li><strong>FTMO:</strong> Bài <a href=\"/vi/ftmo-la-gi-review-quy-ftmo\">review quỹ FTMO</a> ngày 26/09/2026 không ghi hạn chế Việt Nam với CFD, nhưng trạng thái này chưa được đối chiếu lại trên trang gốc.</li><li><strong>Blueberry Funded:</strong> Danh sách nước bị hạn chế sửa 02/07/2026 không liệt Việt Nam.</li><li><strong>Maven Trading và The5ers:</strong> Khả năng tiếp nhận trader Việt chưa xác minh — xem thêm <a href=\"/vi/quy-maven-trading-review\">review quỹ Maven Trading</a>.</li></ul>\n<p>Xem <a href=\"https://help.fundednext.com/en/articles/8020080-are-any-countries-restricted-on-fundednext-cfds\" target=\"_blank\" rel=\"noopener noreferrer\">danh sách nước bị hạn chế của FundedNext</a>.</p>\n<blockquote><p>Dùng VPN, VPS hoặc khai quốc gia khác để vượt hạn chế cư trú có thể khiến trader mất tài khoản và payout. VPS chỉ dùng để giữ robot chạy ổn định.</p>\n</blockquote>\n<h2 id=\"loai_ea_bi_cam_khi_thi_quy_hft_tick_scalping_arbitrage_va_copy_trade\">Loại EA Bị Cấm Khi Thi Quỹ: HFT, Tick Scalping, Arbitrage Và Copy Trade</h2>\n<figure><img width=\"1024\" height=\"576\" src=\"/assets/img/posts/uploads/2026/10/loai-ea-bi-cam-khi-thi-quy-1024x576.webp\" alt=\"Loại EA bị cấm khi thi quỹ: HFT, tick scalping, latency arbitrage, hedging chéo tài khoản, EA pass challenge và copy trade với người khác\" loading=\"lazy\" decoding=\"async\"><figcaption>Loại EA Bị Cấm Khi Thi Quỹ: HFT, Tick Scalping, Arbitrage Và Copy Trade</figcaption></figure>\n<p><strong>EA bị cấm</strong> là robot tạo hành vi quỹ cấm, kể cả EA tự viết. Các nhóm thường gặp gồm:</p>\n<ul><li><strong>HFT và quá tải:</strong> FTMO, FundedNext, FundingPips, Blueberry Funded và E8 Markets hạn chế việc gửi hoặc sửa lệnh dồn dập.</li><li><strong>Tick scalping:</strong> FundedNext, FundingPips và Blueberry Funded cấm kiếm vài tick qua nhiều lệnh, còn scalping thông thường được xét khác.</li><li><strong>Latency arbitrage:</strong> Cả năm quỹ trên cấm khai thác data feed chậm.</li><li><strong>Hedging chéo tài khoản:</strong> Mở vị thế đối ứng giữa các tài khoản bị cấm, còn hedge trong cùng tài khoản được xét tùy quỹ.</li><li><strong>EA chuyên pass challenge:</strong> FundedNext cấm robot chuyên vượt vòng đánh giá và việc kết nối tín hiệu qua ứng dụng nhắn tin.</li><li><strong>Copy trade với người khác:</strong> Sao chép tài khoản khác chủ hoặc nhờ người chạy hộ bị cấm, còn tài khoản cùng chủ được xét tùy quỹ.</li></ul>\n<p>Trader nên đối chiếu <a href=\"https://help.fundednext.com/en/articles/8020351-what-are-the-restricted-prohibited-trading-strategies\" target=\"_blank\" rel=\"noopener noreferrer\">danh sách chiến lược bị cấm của FundedNext</a>.</p>\n<h3 id=\"nguong_qua_tai_may_chu_khac_nhau_theo_tung_quy\">Ngưỡng Quá Tải Máy Chủ Khác Nhau Theo Từng Quỹ</h3>\n<p>Sửa SL/TP cũng tạo yêu cầu tới máy chủ, nên trader cần kiểm mốc riêng của từng quỹ:</p>\n<figure><div data-block=\"table\"><table><thead><tr><th data-align=\"left\">Quỹ</th><th data-align=\"left\">Mốc quá tải mỗi ngày</th><th data-align=\"left\">Giới hạn khác</th><th data-align=\"center\">Ngày sửa</th></tr></thead><tbody><tr><td data-align=\"left\">Blueberry Funded</td><td data-align=\"left\">10.000 request: cảnh báo</td><td data-align=\"left\">20.000 request: tự khóa</td><td data-align=\"center\">11/11/2024</td></tr><tr><td data-align=\"left\">E8 Markets</td><td data-align=\"left\">2.000 server request</td><td data-align=\"left\">100 lệnh mở và chờ, 2.000 vị thế/ngày</td><td data-align=\"center\">07/10/2026</td></tr><tr><td data-align=\"left\">FTMO, bản US</td><td data-align=\"left\">Trên 2.000 server request</td><td data-align=\"left\">200 lệnh chờ cùng lúc trên MT5</td><td data-align=\"center\">12/10/2026</td></tr><tr><td data-align=\"left\">FundedNext</td><td data-align=\"left\">200 lệnh hoặc 2.000 message: cảnh báo</td><td data-align=\"left\">15.000 message: khóa ngay</td><td data-align=\"center\">22/09/2026</td></tr></tbody></table>\n</div>\n</figure>\n<h3 id=\"martingale_va_grid_khong_phai_quy_nao_cung_cam\">Martingale Và Grid: Không Phải Quỹ Nào Cũng Cấm</h3>\n<p>Martingale tăng lot sau lệnh thua, còn grid đặt lệnh ở các mức giá cách đều:</p>\n<ul><li>FundedNext cấm grid nhưng không cấm martingale, theo tài liệu sửa 07/04 và 22/09/2026.</li><li>Blueberry Funded cho phép cả hai trên tài khoản thường mua từ 12/03/2026, nhưng cấm ở synthetic mua từ 08/10/2026.</li><li>E8 Markets cho phép martingale nếu có thể thực hiện trong thị trường thật, theo tài liệu sửa 09/10/2026.</li><li>Tài liệu FTMO đã đối chiếu không nêu đích danh hai chiến lược này.</li></ul>\n<h2 id=\"ea_va_gioi_han_lo_ngay_vi_du_so_tren_tai_khoan_100000_usd\">EA Và Giới Hạn Lỗ Ngày: Ví Dụ Số Trên Tài Khoản 100.000 USD</h2>\n<figure><img width=\"1024\" height=\"576\" src=\"/assets/img/posts/uploads/2026/10/ea-grid-gioi-han-lo-ngay-1024x576.webp\" alt=\"EA grid gấp đôi lot trên tài khoản quỹ 100.000 USD: lỗ thả nổi 2.400 USD ở 120 pip, chạm giới hạn lỗ ngày 5.000 USD ở khoảng 140 pip\" loading=\"lazy\" decoding=\"async\"><figcaption>EA Và Giới Hạn Lỗ Ngày: Ví Dụ Số Trên Tài Khoản 100.000 USD</figcaption></figure>\n<p>Khi <strong>trade quỹ bằng EA</strong>, trader dễ bỏ qua lúc equity chạm giới hạn lỗ ngày vì mức này có thể tính cả lỗ thả nổi trước khi robot đóng lệnh.</p>\n<p>Giả sử tài khoản 100.000 USD có giới hạn lỗ ngày 5.000 USD và lỗ tổng 10.000 USD như FTMO 2-Step. Với EURUSD ở mức 10 USD/pip/lot và bỏ qua swap, EA grid mở 0,10 lot rồi gấp đôi lot ở mỗi tầng cách nhau 20 pip:</p>\n<figure><div data-block=\"table\"><table><thead><tr><th data-align=\"center\">Giá đi ngược</th><th data-align=\"center\">Số lệnh đang mở</th><th data-align=\"center\">Tổng lot</th><th data-align=\"center\">Lỗ thả nổi (USD)</th><th data-align=\"center\">% vốn</th></tr></thead><tbody><tr><td data-align=\"center\">80 pip</td><td data-align=\"center\">5</td><td data-align=\"center\">3,10</td><td data-align=\"center\">520</td><td data-align=\"center\">0,52%</td></tr><tr><td data-align=\"center\">100 pip</td><td data-align=\"center\">6</td><td data-align=\"center\">6,30</td><td data-align=\"center\">1.140</td><td data-align=\"center\">1,14%</td></tr><tr><td data-align=\"center\">120 pip</td><td data-align=\"center\">7</td><td data-align=\"center\">12,70</td><td data-align=\"center\">2.400</td><td data-align=\"center\">2,4%</td></tr><tr><td data-align=\"center\">140 pip</td><td data-align=\"center\">8</td><td data-align=\"center\">25,50</td><td data-align=\"center\">4.940</td><td data-align=\"center\">4,94%</td></tr><tr><td data-align=\"center\">Khoảng 140,2 pip</td><td data-align=\"center\">8</td><td data-align=\"center\">25,50</td><td data-align=\"center\">5.000, chạm lỗ ngày</td><td data-align=\"center\">5%</td></tr><tr><td data-align=\"center\">Khoảng 159,8 pip</td><td data-align=\"center\">8</td><td data-align=\"center\">25,50</td><td data-align=\"center\">10.000, chạm lỗ tổng</td><td data-align=\"center\">10%</td></tr></tbody></table>\n</div>\n</figure>\n<p>EA chạm giới hạn lỗ ngày tại khoảng 140,2 pip và lỗ tổng tại khoảng 159,8 pip. Với chuỗi lệnh có stop-loss, trader còn phải tính phí:</p>\n<blockquote><p data-align=\"center\"><strong>Lỗ mỗi lệnh thua = Lot × Pip cắt lỗ × 10 USD + Lot × Phí mỗi lot</strong></p>\n</blockquote>\n<p>Giả sử stop-loss 20 pip, lệnh 5 lot có rủi ro giá 1% và phí giả định 9 USD/lot, gồm commission 7 USD khứ hồi cùng spread 0,2 pip. Phí này chỉ để minh họa: mỗi lệnh thua mất <strong>1.045 USD</strong>, bốn lệnh mất 4.180 USD và lệnh thứ năm đưa tổng lên 5.225 USD. Với 2,5 lot, mốc bị vượt ở lệnh thứ 10, còn với 10 lot là lệnh thứ ba.</p>\n<p><strong>Lưu ý:</strong> FTMO Rewards Standard và Blueberry Funded cấm mở hoặc đóng lệnh trong cửa sổ hai phút quanh tin thuộc diện hạn chế, kể cả khi SL/TP tự khớp. Trader có thể đặt ngưỡng dừng EA ở 3–4% nếu quỹ cho phép lỗ ngày 5%, còn cách tính equity có trong bài <a href=\"/vi/quan-ly-rui-ro-trade-quy\">quản lý rủi ro trade quỹ</a>.</p>\n<h2 id=\"cach_chay_ea_tren_vps_cho_tai_khoan_quy_khong_vuong_rule_ip\">Cách Chạy EA Trên VPS Cho Tài Khoản Quỹ Không Vướng Rule IP</h2>\n<figure><img width=\"1024\" height=\"576\" src=\"/assets/img/posts/uploads/2026/10/chay-ea-tren-vps-tai-khoan-quy-1024x576.webp\" alt=\"Cách chạy EA trên VPS cho tài khoản quỹ: 6 bước gắn EA trên MT5 và lưu ý VPS không dùng để đổi vị trí\" loading=\"lazy\" decoding=\"async\"><figcaption>Cách Chạy EA Trên VPS Cho Tài Khoản Quỹ Không Vướng Rule IP</figcaption></figure>\n<p><strong>Chạy EA trên VPS</strong> là đặt MT5 trên máy chủ ảo để robot tiếp tục hoạt động khi máy tính tại nhà tắt hoặc mất mạng. VPS không dùng để khai thác độ trễ giá hay đổi vị trí cư trú. Khái niệm cơ bản có trong bài <a href=\"/vi/vps-forex-la-gi-cach-dung-vps-mt5\">VPS forex là gì</a>.</p>\n<h3 id=\"quy_dinh_vps_va_ip_cua_tung_quy\">Quy Định VPS Và IP Của Từng Quỹ</h3>\n<p>Điều khoản VPS khác nhau theo từng quỹ:</p>\n<ul><li><strong>FTMO:</strong> FAQ bản FTMO US sửa 09/10/2026 cho dùng VPN/VPS, còn bản global chưa được đối chiếu tại ngày tham chiếu.</li><li><strong>Blueberry Funded:</strong> Tài liệu sửa 09/07/2026 yêu cầu VPS có IP tĩnh, một người hoặc một hộ trên mỗi IP và tối đa hai thiết bị đồng thời.</li><li><strong>FundingPips:</strong> Tài liệu sửa 19/08/2026 cấm truy cập qua VPN/VPS nhưng cũng nhắc hóa đơn VPS làm chứng từ vị trí, nên trader cần hỏi hỗ trợ về trường hợp cụ thể.</li><li><strong>FundedNext:</strong> Có add-on VPS &amp; EA trả phí và cấm dùng chung thiết bị, còn hạn chế quốc gia vẫn áp dụng.</li><li><strong>E8 Markets, The5ers và Maven Trading:</strong> Quy định VPS chưa rõ trong các trang đã đối chiếu, còn E8 giới hạn phân bổ theo hộ và IP.</li></ul>\n<h3 id=\"cau_hinh_vps_toi_thieu_cho_tai_khoan_quy\">Cấu Hình VPS Tối Thiểu Cho Tài Khoản Quỹ</h3>\n<p>Mốc cấu hình tham khảo:</p>\n<figure><div data-block=\"table\"><table><thead><tr><th data-align=\"left\">Mức</th><th data-align=\"center\">CPU</th><th data-align=\"center\">RAM</th><th data-align=\"left\">Ổ cứng</th><th data-align=\"left\">Phù hợp</th></tr></thead><tbody><tr><td data-align=\"left\">Tối thiểu</td><td data-align=\"center\">2 vCPU</td><td data-align=\"center\">2 GB</td><td data-align=\"left\">SSD 40 GB</td><td data-align=\"left\">1 terminal, EA nhẹ</td></tr><tr><td data-align=\"left\">Khuyến nghị</td><td data-align=\"center\">2–4 vCPU</td><td data-align=\"center\">4 GB</td><td data-align=\"left\">SSD/NVMe 60–80 GB</td><td data-align=\"left\">2–3 terminal</td></tr></tbody></table>\n</div>\n</figure>\n<p>Mỗi tài khoản cần một terminal riêng. Từ hai tài khoản trở lên, trader nên cân nhắc mức khuyến nghị và tránh backtest trên VPS đang chạy EA. Xem thêm bài <a href=\"/vi/cau-hinh-vps-forex-ram-cpu-chay-ea\">cấu hình VPS chạy EA</a>.</p>\n<h3 id=\"6_buoc_gan_ea_tren_mt5_trong_vps\">6 Bước Gắn EA Trên MT5 Trong VPS</h3>\n<p>Theo tài liệu MetaQuotes, trader thực hiện lần lượt:</p>\n<ol><li><strong>Chép EA:</strong> Mở File → Open Data Folder, đặt file .ex5 vào MQL5/Experts hoặc biên dịch file .mq5 bằng MetaEditor.</li><li><strong>Gắn EA:</strong> Nhấp đúp trong Navigator hoặc kéo chương trình vào chart, mỗi chart chỉ chạy một EA.</li><li><strong>Thiết lập quyền riêng:</strong> Bật Allow Algo Trading trong Common, rồi chỉnh lot, giờ lọc tin và giới hạn lỗ ngày trong Inputs.</li><li><strong>Kiểm tra quyền DLL:</strong> Chỉ bật Allow DLL imports khi tin nguồn file, vì thư viện ngoài có thể chạy mã trên VPS.</li><li><strong>Bật giao dịch toàn cục:</strong> Bật Algo Trading và cân nhắc tùy chọn Disable automated trading when switching accounts trong Tools → Options → Expert Advisors.</li><li><strong>Kiểm tra trước khi rời VPS:</strong> Xem biểu tượng EA, dùng mật khẩu giao dịch thay vì investor và chọn Disconnect thay vì Shut down.</li></ol>\n<p>Tham khảo trực tiếp: <a href=\"https://www.metatrader5.com/en/terminal/help/algotrading/trade_robots_indicators\" target=\"_blank\" rel=\"noopener noreferrer\">tài liệu Expert Advisors của MetaTrader 5</a>. Bài hướng dẫn cài MT5 vào VPS của BackComTrader giải thích bước cài terminal.</p>\n<h2 id=\"checklist_8_diem_truoc_khi_trade_quy_bang_ea\">Checklist 8 Điểm Trước Khi Trade Quỹ Bằng EA</h2>\n<p>Trước khi mua challenge, trader cần kiểm đủ tám điểm:</p>\n<ol><li><strong>Quốc gia:</strong> Đọc danh sách hạn chế mới nhất và xác định điều kiện cư trú, quốc tịch của quỹ.</li><li><strong>Đúng gói:</strong> So quy định EA theo cỡ tài khoản, nền tảng và giai đoạn challenge hoặc funded.</li><li><strong>Nguồn EA:</strong> Chuẩn bị mã nguồn và lịch sử chỉnh sửa nếu cần chứng minh chương trình tự viết.</li><li><strong>Xác nhận:</strong> Lưu thư quỹ trả lời cùng bản chụp điều khoản khi phải khai báo hoặc xin ngoại lệ.</li><li><strong>Ngưỡng dừng:</strong> Tính lỗ thả nổi, phí, spread và thử EA trên demo hoặc Free Trial qua ngày tin lớn.</li><li><strong>Lịch tin:</strong> Lọc thời điểm SL/TP tự khớp trong cửa sổ hạn chế và giờ đóng cửa thị trường.</li><li><strong>Tần suất:</strong> Giới hạn lệnh, lệnh chờ và số lần sửa lệnh để tránh nhóm <strong>EA bị cấm</strong> vì quá tải.</li><li><strong>Tính nhất quán:</strong> FundedNext cấm đổi từ EA ở challenge sang trade tay trên funded, hoặc ngược lại.</li></ol>\n<h2 id=\"cau_hoi_thuong_gap_ve_trade_quy_bang_ea\">Câu Hỏi Thường Gặp Về Trade Quỹ Bằng EA</h2>\n<div data-block=\"faq\"><details open><summary><h3 id=\"trade_quy_bang_ea_co_duoc_khong\">Trade Quỹ Bằng EA Có Được Không?</h3>\n</summary><div data-role=\"answer\"><p>Có, tùy quỹ và gói. FTMO, E8 Markets cho dùng theo điều kiện, còn Blueberry Funded nhận EA tự viết đã duyệt. FundedNext yêu cầu tài khoản dưới 50.000 USD trên MT4/MT5 kèm add-on, còn The5ers yêu cầu mã nguồn theo thông tin quỹ công bố, chưa đối chiếu trực tiếp. <strong>Quỹ cho phép EA</strong> vẫn có thể từ chối robot cụ thể.</p>\n</div>\n</details>\n<details><summary><h3 id=\"ftmo_co_cho_dung_bot_khong\">FTMO Có Cho Dùng Bot Không?</h3>\n</summary><div data-role=\"answer\"><p>Có, nếu tránh Forbidden Trading Practices. FAQ bản FTMO US sửa 12/10/2026 nêu tối đa 200 lệnh chờ trên MT5, trên 2.000 server request/ngày là quá tải và trần vốn mỗi trader hoặc chiến lược là 400.000 USD. EA bên thứ ba có thể trùng chiến lược, nên trader cần đối chiếu điều khoản của đúng tài khoản.</p>\n</div>\n</details>\n<details><summary><h3 id=\"quy_nao_cam_ea_hoan_toan\">Quỹ Nào Cấm EA Hoàn Toàn?</h3>\n</summary><div data-role=\"answer\"><p>Maven Trading công bố cấm EA nhưng nhắc ngoại lệ duyệt trước, theo thông tin quỹ công bố, chưa đối chiếu trực tiếp. FundedNext cấm trên tài khoản từ 50.000 USD, cTrader và Match-Trader. FundingPips cấm trong Monthly Competition, còn một số sản phẩm Futures của E8 Markets không hỗ trợ EA. Trader cần xác nhận ngoại lệ bằng văn bản.</p>\n</div>\n</details>\n<details><summary><h3 id=\"dung_ea_mua_san_de_thi_quy_co_bi_cam_khong\">Dùng EA Mua Sẵn Để Thi Quỹ Có Bị Cấm Không?</h3>\n</summary><div data-role=\"answer\"><p>Không phải mọi EA mua sẵn đều bị cấm. Blueberry Funded cấm EA thương mại, FundingPips chỉ cho EA bên thứ ba quản lý lệnh trừ 1K Instant. The5ers yêu cầu mã nguồn theo thông tin quỹ công bố, chưa đối chiếu trực tiếp. Năm tài khoản FTMO 100.000 USD cùng chiến lược có tổng vốn 500.000 USD, vượt trần 400.000 USD của bản FTMO US.</p>\n</div>\n</details>\n<details><summary><h3 id=\"chay_ea_tren_vps_co_bi_khoa_tai_khoan_vi_ip_khong\">Chạy EA Trên VPS Có Bị Khóa Tài Khoản Vì IP Không?</h3>\n</summary><div data-role=\"answer\"><p>Có thể nếu cách truy cập vi phạm quy định IP. FTMO US cho dùng VPS, Blueberry Funded yêu cầu IP tĩnh cho một người hoặc một hộ, còn FundingPips cấm kết nối qua VPN/VPS. FundedNext cấm dùng chung thiết bị, nên trước khi <strong>chạy EA trên VPS</strong>, trader cần kiểm tra điều khoản IP và lưu câu trả lời của quỹ bằng văn bản.</p>\n</div>\n</details>\n</div>\n<h2 id=\"ket_luan_doc_rule_truoc_khi_bat_algo_trading\">Kết Luận: Đọc Rule Trước Khi Bật Algo Trading</h2>\n<p><strong>Trade quỹ bằng EA</strong> được nhiều nơi chấp nhận, nhưng <strong>quỹ cho phép EA</strong> vẫn đặt điều kiện theo robot và gói. Trader cần kiểm tra quốc gia cư trú, nhóm <strong>EA bị cấm</strong> và ngưỡng lỗ ngày trước khi trả phí.</p>\n<p>Khi được phép <strong>chạy EA trên VPS</strong>, trader nên dùng IP riêng, ổn định và đúng vị trí cư trú. Trader có thể đọc thêm <a href=\"/vi/ea-forex-la-gi-robot-giao-dich\">EA forex là gì</a> cùng danh sách quỹ cấp vốn uy tín trước khi chọn challenge.</p>\n<blockquote><p><strong>Disclaimer:</strong> BackComTrader tổng hợp điều khoản quỹ tại ngày 14/10/2026 để tham khảo, không phải lời khuyên đầu tư hay khuyến nghị dùng EA cụ thể. Quy định có thể thay đổi và robot vẫn có thể khiến trader mất phí challenge, quyền nhận payout hoặc tài khoản.</p>\n</blockquote>\n<aside data-block=\"top-brokers\" aria-label=\"Top sàn Forex uy tín 2026\"><p data-role=\"badge\">★ Đề xuất</p>\n<p data-role=\"title\">Top sàn Forex uy tín 2026</p>\n<ul><li><a href=\"https://go.backcom.io/exness\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/01/exness.webp\" alt=\"Exness\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Exness</strong><span data-role=\"rating\">4.9</span><span data-role=\"label\">100% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://go.backcom.io/xm\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/12/xm.webp\" alt=\"XM\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>XM</strong><span data-role=\"rating\">4.8</span><span data-role=\"label\">90% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://go.backcom.io/hfm\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/05/hfm.webp\" alt=\"HFM\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>HFM</strong><span data-role=\"rating\">4.7</span><span data-role=\"label\">100% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://go.backcom.io/vantage\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/03/idQAXq_VIl_logos.webp\" alt=\"Vantage\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Vantage</strong><span data-role=\"rating\">4.6</span><span data-role=\"label\">100% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://ic.com/?camp=95095\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/08/ICMarkets.webp\" alt=\"IC Markets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>IC Markets</strong><span data-role=\"rating\">4.6</span><span data-role=\"label\">Hoàn phí $4 / lot</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://vtm.pro/la5-com/vi/0kpZyuRX\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/04/vtmarkets.webp\" alt=\"VTMarkets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>VTMarkets</strong><span data-role=\"rating\">4.5</span><span data-role=\"label\">100% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://go.backcom.io/ecmarkets\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/04/ec-markets.webp\" alt=\"ECMarkets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>ECMarkets</strong><span data-role=\"rating\">4.4</span><span data-role=\"label\">100% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://ultgo.com/la-com/ENGLISH/BX0KiiF3\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/12/ultima.webp\" alt=\"Ultima\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Ultima</strong><span data-role=\"rating\">4.4</span><span data-role=\"label\">100% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li></ul>\n</aside>",
+ "faq": [
+  {
+   "q": "Trade Quỹ Bằng EA Có Được Không?",
+   "a": "Có, tùy quỹ và gói. FTMO, E8 Markets cho dùng theo điều kiện, còn Blueberry Funded nhận EA tự viết đã duyệt. FundedNext yêu cầu tài khoản dưới 50.000 USD trên MT4/MT5 kèm add-on, còn The5ers yêu cầu mã nguồn theo thông tin quỹ công bố, chưa đối chiếu trực tiếp. Quỹ cho phép EA vẫn có thể từ chối robot cụ thể."
+  },
+  {
+   "q": "FTMO Có Cho Dùng Bot Không?",
+   "a": "Có, nếu tránh Forbidden Trading Practices. FAQ bản FTMO US sửa 12/10/2026 nêu tối đa 200 lệnh chờ trên MT5, trên 2.000 server request/ngày là quá tải và trần vốn mỗi trader hoặc chiến lược là 400.000 USD. EA bên thứ ba có thể trùng chiến lược, nên trader cần đối chiếu điều khoản của đúng tài khoản."
+  },
+  {
+   "q": "Quỹ Nào Cấm EA Hoàn Toàn?",
+   "a": "Maven Trading công bố cấm EA nhưng nhắc ngoại lệ duyệt trước, theo thông tin quỹ công bố, chưa đối chiếu trực tiếp. FundedNext cấm trên tài khoản từ 50.000 USD, cTrader và Match-Trader. FundingPips cấm trong Monthly Competition, còn một số sản phẩm Futures của E8 Markets không hỗ trợ EA. Trader cần xác nhận ngoại lệ bằng văn bản."
+  },
+  {
+   "q": "Dùng EA Mua Sẵn Để Thi Quỹ Có Bị Cấm Không?",
+   "a": "Không phải mọi EA mua sẵn đều bị cấm. Blueberry Funded cấm EA thương mại, FundingPips chỉ cho EA bên thứ ba quản lý lệnh trừ 1K Instant. The5ers yêu cầu mã nguồn theo thông tin quỹ công bố, chưa đối chiếu trực tiếp. Năm tài khoản FTMO 100.000 USD cùng chiến lược có tổng vốn 500.000 USD, vượt trần 400.000 USD của bản FTMO US."
+  },
+  {
+   "q": "Chạy EA Trên VPS Có Bị Khóa Tài Khoản Vì IP Không?",
+   "a": "Có thể nếu cách truy cập vi phạm quy định IP. FTMO US cho dùng VPS, Blueberry Funded yêu cầu IP tĩnh cho một người hoặc một hộ, còn FundingPips cấm kết nối qua VPN/VPS. FundedNext cấm dùng chung thiết bị, nên trước khi chạy EA trên VPS, trader cần kiểm tra điều khoản IP và lưu câu trả lời của quỹ bằng văn bản."
+  }
+ ],
+ "related": [
+  "quy-oanda-prop-trader-chuyen-ftmo",
+  "so-sanh-ftmo-va-the5ers-nen-chon-quy",
+  "scaling-plan-la-gi-tang-von-quy"
+ ],
+ "alternates": {
+  "vi": "/vi/trade-quy-bang-ea-quy-cho-phep",
+  "en": "/en/prop-firm-ea-trading-rules"
+ },
+ "blocks": [
+  "faq",
+  "table",
+  "top-brokers"
+ ],
+ "source": "https://backcom.io/vi/trade-quy-bang-ea-quy-cho-phep",
+ "listReadingMinutes": 13,
+ "images": [
+  "/assets/img/posts/uploads/2026/10/trade-quy-bang-ea-la-gi-1024x576.webp",
+  "/assets/img/posts/uploads/2026/10/loai-ea-bi-cam-khi-thi-quy-1024x576.webp",
+  "/assets/img/posts/uploads/2026/10/ea-grid-gioi-han-lo-ngay-1024x576.webp",
+  "/assets/img/posts/uploads/2026/10/chay-ea-tren-vps-tai-khoan-quy-1024x576.webp",
+  "/assets/img/posts/uploads/2026/01/exness.webp",
+  "/assets/img/posts/uploads/2025/12/xm.webp",
+  "/assets/img/posts/uploads/2025/05/hfm.webp",
+  "/assets/img/posts/uploads/2026/03/idQAXq_VIl_logos.webp",
+  "/assets/img/posts/uploads/2026/08/ICMarkets.webp",
+  "/assets/img/posts/uploads/2026/04/vtmarkets.webp",
+  "/assets/img/posts/uploads/2026/04/ec-markets.webp",
+  "/assets/img/posts/uploads/2025/12/ultima.webp"
+ ],
+ "rating": {
+  "score": 0,
+  "count": 0
+ }
+}

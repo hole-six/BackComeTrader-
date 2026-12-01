@@ -1,0 +1,160 @@
+{
+ "slug": "what-is-unrealized-pnl-crypto-futures",
+ "lang": "en",
+ "url": "/en/what-is-unrealized-pnl-crypto-futures",
+ "title": "What Is Unrealized PnL Crypto: Meaning, Formula And Futures Examples",
+ "seoTitle": "What Is Unrealized PnL Crypto? Formula And Examples",
+ "description": "What is unrealized PnL crypto? Learn unrealized PnL vs realized PnL, how to calculate PnL futures, ROI crypto futures and a PnL calculator crypto example.",
+ "excerpt": "Unrealized PnL is the paper profit or loss on an open futures position. This guide shows the formula…",
+ "category": "knowledge",
+ "categoryName": "Trading Basics",
+ "categories": [
+  "knowledge",
+  "crypto"
+ ],
+ "tags": [
+  "Crypto"
+ ],
+ "author": "backcom",
+ "reviewer": "jack",
+ "published": "2026-11-22",
+ "updated": "2026-11-21",
+ "publishedAt": "2026-11-22T00:00:00+00:00",
+ "updatedAt": "2026-11-21T22:12:56+00:00",
+ "readingMinutes": 12,
+ "cover": "/assets/img/posts/media/2026/11/what-is-unrealized-pnl-crypto-thumbnail.webp",
+ "coverAlt": "What is unrealized PnL crypto: a glowing lime glass coin floating above an open glass vault, not yet locked in",
+ "coverCard": "/assets/img/posts/media/2026/11/what-is-unrealized-pnl-crypto-thumbnail-card.webp",
+ "summaryLabel": "Summary",
+ "summary": "Unrealized PnL is the profit or loss on a futures position that is still open, valued at the mark price rather than locked in by closing, so it changes with every tick. Leverage does not change the dollar figure, only the margin and the percentage shown, and closing fees and the actual fill can make realized PnL differ.",
+ "toc": [
+  {
+   "id": "1_what_is_unrealized_pnl_crypto_traders_see_on_an_open_futures_position",
+   "text": "1. What Is Unrealized PnL Crypto Traders See On An Open Futures Position?",
+   "level": 2
+  },
+  {
+   "id": "2_unrealized_pnl_vs_realized_pnl_what_changes_when_you_close",
+   "text": "2. Unrealized PnL Vs Realized PnL: What Changes When You Close?",
+   "level": 2
+  },
+  {
+   "id": "3_how_to_calculate_pnl_futures_linear_and_inverse_contracts",
+   "text": "3. How To Calculate PnL Futures: Linear And Inverse Contracts",
+   "level": 2
+  },
+  {
+   "id": "worked_example_a_linear_btcusdt_long",
+   "text": "Worked Example: A Linear BTCUSDT Long",
+   "level": 3
+  },
+  {
+   "id": "worked_example_an_inverse_long",
+   "text": "Worked Example: An Inverse Long",
+   "level": 3
+  },
+  {
+   "id": "4_roi_crypto_futures_how_leverage_changes_the_percentage_you_see",
+   "text": "4. ROI Crypto Futures: How Leverage Changes The Percentage You See",
+   "level": 2
+  },
+  {
+   "id": "5_why_does_mark_price_make_your_unrealized_pnl_differ_from_the_last_price",
+   "text": "5. Why Does Mark Price Make Your Unrealized PnL Differ From The Last Price?",
+   "level": 2
+  },
+  {
+   "id": "6_which_costs_are_missing_from_unrealized_pnl",
+   "text": "6. Which Costs Are Missing From Unrealized PnL?",
+   "level": 2
+  },
+  {
+   "id": "7_does_unrealized_pnl_change_your_balance_margin_and_liquidation_risk",
+   "text": "7. Does Unrealized PnL Change Your Balance, Margin And Liquidation Risk?",
+   "level": 2
+  },
+  {
+   "id": "8_how_to_build_a_simple_pnl_calculator_crypto_traders_can_reuse",
+   "text": "8. How To Build A Simple PnL Calculator Crypto Traders Can Reuse",
+   "level": 2
+  },
+  {
+   "id": "frequently_asked_questions_faq_about_unrealized_pnl_in_crypto",
+   "text": "Frequently Asked Questions (FAQ) About Unrealized PnL In Crypto",
+   "level": 2
+  },
+  {
+   "id": "is_unrealized_pnl_real_money",
+   "text": "Is Unrealized PnL Real Money?",
+   "level": 3
+  },
+  {
+   "id": "why_does_my_unrealized_pnl_not_match_the_chart",
+   "text": "Why Does My Unrealized PnL Not Match The Chart?",
+   "level": 3
+  },
+  {
+   "id": "does_unrealized_pnl_include_fees_and_funding",
+   "text": "Does Unrealized PnL Include Fees And Funding?",
+   "level": 3
+  },
+  {
+   "id": "can_unrealized_pnl_cause_liquidation",
+   "text": "Can Unrealized PnL Cause Liquidation?",
+   "level": 3
+  },
+  {
+   "id": "conclusion_treat_unrealized_pnl_as_a_live_estimate_not_a_result",
+   "text": "Conclusion: Treat Unrealized PnL As A Live Estimate, Not A Result",
+   "level": 2
+  }
+ ],
+ "html": "<p><strong>Unrealized PnL</strong> is the profit or loss on a position that is still open, measured at the current price but not yet locked in by closing the trade. It is the number that flashes green or red on your futures screen, and it changes with every tick until you exit. Many beginners treat it as money in the account, which is where most of the confusion starts. In this article, BackComTrader explains <strong>what is unrealized PnL crypto</strong> exchanges show, how the formula works for linear and inverse contracts, and what the number leaves out.</p>\n<h2 id=\"1_what_is_unrealized_pnl_crypto_traders_see_on_an_open_futures_position\">1. What Is Unrealized PnL Crypto Traders See On An Open Futures Position?</h2>\n<p><strong>Unrealized PnL</strong> (unrealized profit and loss) is the gain or loss a futures position would show if it were valued right now, while the position is still open. The word \"unrealized\" means nothing has been settled: no closing order has filled, so the figure can still grow, shrink or flip sign.</p>\n<p>Exchanges usually calculate it against a reference price, not the last trade. OKX writes the long formula as face value × contracts × multiplier × (mark price − average open price), and Gate gives the same structure for its contracts (<a href=\"https://www.okx.com/help/futures-pnl-calculation-rules\">OKX help</a>, <a href=\"https://www.gate.com/help/futures/futures-logic/22067/mark-price-calculation\">Gate help</a>).</p>\n<p>Three inputs drive the number:</p>\n<ul><li><strong>Entry price.</strong> The average price at which the position was opened.</li><li><strong>Mark price.</strong> The exchange's fair-value reference, not necessarily the last traded price.</li><li><strong>Position size.</strong> The number of coins or contracts you hold, and whether you are long or short.</li></ul>\n<p>Leverage does not appear in the dollar formula. It only changes how much margin you post, which matters later when you read the percentage. If you are new to the product itself, our guide to <a href=\"/en/what-is-perpetual-futures-crypto\">perpetual futures in crypto</a> explains how these contracts work, and the <a href=\"/en/what-is-crypto-beginner-guide\">beginner guide to crypto</a> covers the basics before that.</p>\n<h2 id=\"2_unrealized_pnl_vs_realized_pnl_what_changes_when_you_close\">2. Unrealized PnL Vs Realized PnL: What Changes When You Close?</h2>\n<figure><img src=\"/assets/img/posts/media/2026/11/unrealized-vs-realized-pnl-what-changes-when-you-close.webp\" alt=\"What is unrealized PnL crypto vs realized PnL: an open position shown as a floating coin, a closed position as a coin locked in a glass safe\" width=\"1920\" height=\"1080\" loading=\"lazy\" decoding=\"async\"><figcaption>Unrealized PnL Vs Realized PnL: What Changes When You Close?</figcaption></figure>\n<p><strong>Unrealized PnL vs realized PnL</strong> is the difference between a paper result and a settled one. Unrealized PnL belongs to a position that is still open. <strong>Realized PnL</strong> is what remains after you close all or part of the position and the exchange books the result.</p>\n<div data-block=\"table\"><table><thead><tr><th>Item</th><th>Unrealized PnL</th><th>Realized PnL</th></tr></thead><tbody><tr><td>Position status</td><td>Open</td><td>Closed, fully or partly</td></tr><tr><td>Price used</td><td>Mark price (on most exchanges)</td><td>Actual execution price</td></tr><tr><td>Changes over time</td><td>Yes, with every price update</td><td>No, once booked</td></tr><tr><td>Includes closing fee</td><td>No</td><td>Yes, usually</td></tr><tr><td>Can reverse</td><td>Yes</td><td>No</td></tr></tbody></table>\n</div>\n<p><em>The table describes the common pattern. Each exchange sets its own display rules, so check the help page of the platform you use.</em></p>\n<p>Gate states the gap plainly: since unrealized PnL is calculated on the mark price, the displayed figure may differ from the PnL settled when you close the position. It adds that the mark price is for reference only and final PnL depends on the actual execution price. Kraken's formula for realized PnL subtracts total fees, which are the entry fee plus the exit fee (<a href=\"https://support.kraken.com/articles/pnl-calculations\">Kraken help</a>).</p>\n<p>Closing part of a position realizes only that part. If you close half, half of the result is booked and the rest stays unrealized until you act or the position is liquidated.</p>\n<h2 id=\"3_how_to_calculate_pnl_futures_linear_and_inverse_contracts\">3. How To Calculate PnL Futures: Linear And Inverse Contracts</h2>\n<figure><img src=\"/assets/img/posts/media/2026/11/how-to-calculate-pnl-futures-linear-and-inverse-contracts.webp\" alt=\"How to calculate PnL futures for linear and inverse contracts: a balance scale with coins beside a hexagonal gem and its mirror image\" width=\"1920\" height=\"1080\" loading=\"lazy\" decoding=\"async\"><figcaption>How To Calculate PnL Futures: Linear And Inverse Contracts</figcaption></figure>\n<p><strong>How to calculate PnL futures</strong> traders face depends on the contract type. <strong>Linear contracts</strong> (USDT or USDC margined) are priced and settled in a stablecoin. <strong>Inverse contracts</strong> (coin margined) are settled in the underlying coin, so the formula uses reciprocal prices.</p>\n<p>For a linear contract, the formula is simple:</p>\n<blockquote><p><strong>Long PnL = Size × (Mark Price − Entry Price)</strong></p>\n</blockquote>\n<blockquote><p><strong>Short PnL = Size × (Entry Price − Mark Price)</strong></p>\n</blockquote>\n<p>Here \"size\" is the quantity in coins. On exchanges that quote contracts, multiply by face value and the contract multiplier, as the OKX page does.</p>\n<p>For an inverse contract, OKX gives the long result as face value × contracts × multiplier × (1 ÷ average open price − 1 ÷ mark price), and the short result with the two terms swapped. The answer comes out in the margin coin.</p>\n<h3 id=\"worked_example_a_linear_btcusdt_long\">Worked Example: A Linear BTCUSDT Long</h3>\n<p>The numbers below are round figures for illustration, not a forecast and not a recommendation. You open a long position of 0.5 BTC on a BTCUSDT perpetual at an entry price of 100,000 USDT. The mark price rises to 104,000.</p>\n<ol><li>Price change: 104,000 − 100,000 = 4,000 USDT per BTC.</li><li>Unrealized PnL: 0.5 × 4,000 = <strong>2,000 USDT</strong>.</li></ol>\n<p>Now take the same size as a short at the same entry. The result is 0.5 × (100,000 − 104,000) = <strong>−2,000 USDT</strong>. A long and a short on the same move have equal and opposite results, which is why a rising market feels very different depending on your side.</p>\n<h3 id=\"worked_example_an_inverse_long\">Worked Example: An Inverse Long</h3>\n<p>Take an inverse contract with a face value of 1 USD, a position of 10,000 contracts, entry at 100,000 and mark at 104,000. The result is 10,000 × (1 ÷ 100,000 − 1 ÷ 104,000) = about <strong>0.003846 BTC</strong>. At 104,000 USD per BTC that equals roughly 400 USD. Notice that the profit is counted in BTC, so its dollar value moves with the coin itself.</p>\n<h2 id=\"4_roi_crypto_futures_how_leverage_changes_the_percentage_you_see\">4. ROI Crypto Futures: How Leverage Changes The Percentage You See</h2>\n<figure><img src=\"/assets/img/posts/media/2026/11/roi-crypto-futures-how-leverage-changes-the-percentage.webp\" alt=\"ROI crypto futures and leverage: a small stack of margin coins lifting a heavy position stone on a lever at 10x leverage\" width=\"1920\" height=\"1080\" loading=\"lazy\" decoding=\"async\"><figcaption>ROI Crypto Futures: How Leverage Changes The Percentage You See</figcaption></figure>\n<p><strong>ROI crypto futures</strong> screens show is the unrealized PnL divided by the margin you posted, not by the position value. OKX defines its ratio as P&amp;L divided by initial margin, and most platforms follow the same idea under names like \"ROE\" or \"PnL %\".</p>\n<blockquote><p><strong>ROI = Unrealized PnL ÷ Initial Margin</strong></p>\n</blockquote>\n<p>Initial margin equals position value divided by leverage. Using the long above:</p>\n<ul><li>Position value at entry: 0.5 × 100,000 = 50,000 USDT.</li><li>Initial margin at 10x leverage: 50,000 ÷ 10 = 5,000 USDT.</li><li>ROI: 2,000 ÷ 5,000 = <strong>40%</strong>.</li></ul>\n<p>The price moved only 4%, yet the screen shows 40%. Leverage multiplies the percentage in both directions: a 4% move against you would show −40%. At 20x the same 2,000 USDT gain would sit on 2,500 USDT of margin and read 80%, while a 5% adverse move would erase the whole initial margin before maintenance requirements and fees are even considered.</p>\n<p>This is why a big green percentage tells you little by itself. It says how large the result is relative to the margin you posted, not how safe the position is. Our guide to <a href=\"/en/what-is-leverage-in-crypto-trading\">leverage in crypto trading</a> covers the risk in more detail, and the <a href=\"/en/how-to-calculate-liquidation-price\">liquidation price guide</a> shows where the position would be closed by force.</p>\n<h2 id=\"5_why_does_mark_price_make_your_unrealized_pnl_differ_from_the_last_price\">5. Why Does Mark Price Make Your Unrealized PnL Differ From The Last Price?</h2>\n<figure><img src=\"/assets/img/posts/media/2026/11/mark-price-vs-last-price-unrealized-pnl-difference.webp\" alt=\"Mark price vs last price: a sharp glass spike for the last price, a steady glass orb for the mark price, feeding the unrealized PnL card\" width=\"1920\" height=\"1080\" loading=\"lazy\" decoding=\"async\"><figcaption>Why Does Mark Price Make Your Unrealized PnL Differ From The Last Price?</figcaption></figure>\n<p>The <strong>mark price</strong> is a fair-value estimate built to resist manipulation, and unrealized PnL is calculated from it rather than from the last trade. If one large order briefly pushes the last price away from fair value, the mark price absorbs part of the spike so that positions are not marked into profit or loss by a thin print.</p>\n<p>Gate describes its mark price as the median of three inputs: a price derived from the index and funding basis, a price derived from the spot index plus a moving average basis, and the latest traded price. It also caps the deviation from the spot index. Methods differ by exchange, and Kraken's help page says its mark price is typically the best bid for longs or the best ask for shorts.</p>\n<p>Here is what that does to your 0.5 BTC long, with entry 100,000 and 10x leverage:</p>\n<div data-block=\"table\"><table><thead><tr><th>Reference price</th><th>Price used</th><th>Unrealized PnL</th><th>ROI on 5,000 margin</th></tr></thead><tbody><tr><td>Last traded price</td><td>104,300</td><td>2,150 USDT</td><td>43%</td></tr><tr><td>Mark price</td><td>104,000</td><td>2,000 USDT</td><td>40%</td></tr></tbody></table>\n</div>\n<p>Both prices are invented for the example. A gap like this explains why your screen can disagree with a chart showing the last price. Liquidation checks also use the mark price, so it is the number that matters when risk is high. For a market-wide figure traders read alongside price, see our guide to <a href=\"/en/what-is-open-interest-crypto-futures\">open interest in crypto futures</a>.</p>\n<h2 id=\"6_which_costs_are_missing_from_unrealized_pnl\">6. Which Costs Are Missing From Unrealized PnL?</h2>\n<p><strong>Unrealized PnL does not show the full cost of a trade.</strong> It measures price movement against your entry, and several charges sit outside that figure or are applied separately.</p>\n<ul><li><strong>Trading fees.</strong> The entry fee is usually taken from the balance when the order fills, so it does not show in unrealized PnL, as Kraken's help page notes. The closing fee only appears once you exit.</li><li><strong>Funding payments.</strong> On perpetual contracts, longs and shorts exchange funding at set intervals. Kraken states that funding is not included in realized PnL, so you need to add the payments you made or received to see total return. Our <a href=\"/en/what-is-funding-rate-guide\">funding rate guide</a> shows how to calculate them.</li><li><strong>Slippage.</strong> A closing order can fill away from the mark price, especially in thin markets, as our explanation of <a href=\"/en/what-is-slippage-in-crypto\">slippage in crypto</a> shows.</li></ul>\n<p>Take the earlier long and assume, for illustration only, a 0.05% fee on each side. The entry fee is 50,000 × 0.0005 = 25 USDT. Closing 0.5 BTC at 104,000 is a notional of 52,000 USDT, so the exit fee is 26 USDT. If you also paid 10 USDT of funding while holding, the result is 2,000 − 25 − 26 − 10 = <strong>1,939 USDT</strong>, not 2,000. Real fee rates depend on your tier and order type; see our guide to <a href=\"/en/calculate-crypto-futures-trading-fees\">calculating futures trading fees</a> and the difference between <a href=\"/en/maker-vs-taker-fees-crypto\">maker and taker fees</a>.</p>\n<h2 id=\"7_does_unrealized_pnl_change_your_balance_margin_and_liquidation_risk\">7. Does Unrealized PnL Change Your Balance, Margin And Liquidation Risk?</h2>\n<p><strong>Unrealized PnL changes your account equity, but it is not cash.</strong> Many exchanges add it to, or subtract it from, your equity when they calculate margin. Whether unrealized profit can be withdrawn, or used to open new positions, depends on the margin mode and the exchange, so read the rules before you count on it.</p>\n<p>Losses matter more than gains here:</p>\n<ul><li><strong>Cross margin.</strong> One account balance backs all positions, so an unrealized loss on one position can use up margin that supports another.</li><li><strong>Isolated margin.</strong> Each position has its own margin, so a loss is limited to what you allocated, plus any top-ups you add.</li><li><strong>Open profits can vanish.</strong> Because the figure is not booked, a price reversal can erase it before you close. If a liquidation fills worse than the bankruptcy price, many exchanges use an <a href=\"/en/insurance-fund-in-crypto-futures-explained\">insurance fund</a> to cover the gap.</li></ul>\n<p>A rising unrealized loss also pushes your account toward a margin call. Our explanation of the <a href=\"/en/crypto-margin-call-explained\">crypto margin call</a> lists the warning signs. If you want to limit a loss before it grows, see our guide to <a href=\"/en/crypto-stop-loss-explained\">crypto stop loss orders</a>.</p>\n<h2 id=\"8_how_to_build_a_simple_pnl_calculator_crypto_traders_can_reuse\">8. How To Build A Simple PnL Calculator Crypto Traders Can Reuse</h2>\n<p>A <strong>PnL calculator crypto</strong> traders can trust needs only a handful of inputs and a few lines. You can build it in any spreadsheet in about five minutes, and then check it against the figure on your exchange.</p>\n<ol><li>Enter the <strong>side</strong> (long or short), <strong>size</strong>, <strong>entry price</strong>, <strong>mark price</strong> and <strong>leverage</strong>.</li><li>Calculate <strong>PnL</strong> with Size × (Mark − Entry) for a long, or Size × (Entry − Mark) for a short.</li><li>Calculate <strong>initial margin</strong> with Size × Entry ÷ Leverage.</li><li>Calculate <strong>ROI</strong> with PnL ÷ Initial Margin.</li><li>Subtract <strong>fees and funding</strong> in a separate row to get a net figure.</li></ol>\n<p>Use your exchange's calculator as a cross-check, not as your only source, because contract sizes and fee rules differ. If your number and the screen disagree, compare the reference price first, then the fees. For the sizing step before you enter, our <a href=\"/en/crypto-position-size-calculator-guide\">crypto position size calculator guide</a> walks through the maths.</p>\n<h2 id=\"frequently_asked_questions_faq_about_unrealized_pnl_in_crypto\">Frequently Asked Questions (FAQ) About Unrealized PnL In Crypto</h2>\n<div data-block=\"faq\"><details open><summary><h3 id=\"is_unrealized_pnl_real_money\">Is Unrealized PnL Real Money?</h3>\n</summary><div data-role=\"answer\"><p>No. <strong>Unrealized PnL</strong> is a mark-to-market estimate on an open position, so nothing has been paid or received yet. It affects your account equity and margin, but the profit only becomes yours once the position is closed and the result is realized. A reversal can reduce or erase it first.</p>\n</div>\n</details>\n<details><summary><h3 id=\"why_does_my_unrealized_pnl_not_match_the_chart\">Why Does My Unrealized PnL Not Match The Chart?</h3>\n</summary><div data-role=\"answer\"><p>The exchange usually calculates it from the <strong>mark price</strong>, while a chart shows the last traded price. The two can differ, especially in fast or thin markets. Your entry price may also be an average of several fills, which shifts the result. Check which price your platform uses before you compare.</p>\n</div>\n</details>\n<details><summary><h3 id=\"does_unrealized_pnl_include_fees_and_funding\">Does Unrealized PnL Include Fees And Funding?</h3>\n</summary><div data-role=\"answer\"><p>Usually not in full. Entry fees are often deducted from the balance at fill and do not appear in the unrealized figure, and funding payments are typically handled separately. To see your true result, subtract all fees and add or subtract funding yourself, or check the realized PnL after closing.</p>\n</div>\n</details>\n<details><summary><h3 id=\"can_unrealized_pnl_cause_liquidation\">Can Unrealized PnL Cause Liquidation?</h3>\n</summary><div data-role=\"answer\"><p>Yes. An unrealized loss reduces your equity, and if it falls below the maintenance margin the exchange may liquidate the position. High leverage makes this happen after a smaller price move. Watch the distance between the mark price and your liquidation price, not only the percentage on screen.</p>\n</div>\n</details>\n</div>\n<h2 id=\"conclusion_treat_unrealized_pnl_as_a_live_estimate_not_a_result\">Conclusion: Treat Unrealized PnL As A Live Estimate, Not A Result</h2>\n<p><strong>What is unrealized PnL crypto</strong> screens display? It is a live estimate of an open position, built from entry price, size and the mark price. Realized PnL is the settled outcome after the exit, and the gap between them comes from price references, fees, funding and slippage. Leverage inflates the percentage but not the dollar result.</p>\n<p>Before you act on a green or red number, check four things: which price the platform uses, how large the position is relative to margin, which costs are missing, and how far the liquidation price sits. Use the formulas above to confirm the figure, and keep size small enough that a reversal does not decide the outcome for you.</p>\n<blockquote><p><strong>Disclaimer:</strong> This content is compiled by BackComTrader for information only and is not investment advice. Crypto futures are leveraged products and you can lose more than you expect. All figures in the examples are illustrative, and fee and margin rules differ by exchange, so check the official terms before you trade.</p>\n</blockquote>\n<aside data-block=\"top-brokers\" aria-label=\"Top Trusted Forex Brokers 2026\"><p data-role=\"badge\">★ Recommended</p>\n<p data-role=\"title\">Top Trusted Forex Brokers 2026</p>\n<ul><li><a href=\"https://go.backcom.io/exness\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/01/exness.webp\" alt=\"Exness\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Exness</strong><span data-role=\"rating\">4.9</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://go.backcom.io/xm\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/12/xm.webp\" alt=\"XM\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>XM</strong><span data-role=\"rating\">4.8</span><span data-role=\"label\">90% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://go.backcom.io/hfm\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/05/hfm.webp\" alt=\"HFM\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>HFM</strong><span data-role=\"rating\">4.7</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://go.backcom.io/vantage\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/03/idQAXq_VIl_logos.webp\" alt=\"Vantage\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Vantage</strong><span data-role=\"rating\">4.6</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://ic.com/?camp=95095\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/08/ICMarkets.webp\" alt=\"IC Markets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>IC Markets</strong><span data-role=\"rating\">4.6</span><span data-role=\"label\">$4 / lot Rebate</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://vtm.pro/la5-com/vi/0kpZyuRX\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/04/vtmarkets.webp\" alt=\"VTMarkets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>VTMarkets</strong><span data-role=\"rating\">4.5</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://go.backcom.io/ecmarkets\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/04/ec-markets.webp\" alt=\"ECMarkets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>ECMarkets</strong><span data-role=\"rating\">4.4</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://ultgo.com/la-com/ENGLISH/BX0KiiF3\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/12/ultima.webp\" alt=\"Ultima\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Ultima</strong><span data-role=\"rating\">4.4</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li></ul>\n</aside>",
+ "faq": [
+  {
+   "q": "Is Unrealized PnL Real Money?",
+   "a": "No. Unrealized PnL is a mark-to-market estimate on an open position, so nothing has been paid or received yet. It affects your account equity and margin, but the profit only becomes yours once the position is closed and the result is realized. A reversal can reduce or erase it first."
+  },
+  {
+   "q": "Why Does My Unrealized PnL Not Match The Chart?",
+   "a": "The exchange usually calculates it from the mark price, while a chart shows the last traded price. The two can differ, especially in fast or thin markets. Your entry price may also be an average of several fills, which shifts the result. Check which price your platform uses before you compare."
+  },
+  {
+   "q": "Does Unrealized PnL Include Fees And Funding?",
+   "a": "Usually not in full. Entry fees are often deducted from the balance at fill and do not appear in the unrealized figure, and funding payments are typically handled separately. To see your true result, subtract all fees and add or subtract funding yourself, or check the realized PnL after closing."
+  },
+  {
+   "q": "Can Unrealized PnL Cause Liquidation?",
+   "a": "Yes. An unrealized loss reduces your equity, and if it falls below the maintenance margin the exchange may liquidate the position. High leverage makes this happen after a smaller price move. Watch the distance between the mark price and your liquidation price, not only the percentage on screen."
+  }
+ ],
+ "related": [
+  "average-entry-price-crypto-futures-formula",
+  "okx-funding-rate-schedule-formula",
+  "sideways-market-forex-spot-range-trade"
+ ],
+ "alternates": {
+  "en": "/en/what-is-unrealized-pnl-crypto-futures"
+ },
+ "blocks": [
+  "faq",
+  "table",
+  "top-brokers"
+ ],
+ "source": "https://backcom.io/en/what-is-unrealized-pnl-crypto-futures",
+ "listReadingMinutes": 13,
+ "images": [
+  "/assets/img/posts/media/2026/11/unrealized-vs-realized-pnl-what-changes-when-you-close.webp",
+  "/assets/img/posts/media/2026/11/how-to-calculate-pnl-futures-linear-and-inverse-contracts.webp",
+  "/assets/img/posts/media/2026/11/roi-crypto-futures-how-leverage-changes-the-percentage.webp",
+  "/assets/img/posts/media/2026/11/mark-price-vs-last-price-unrealized-pnl-difference.webp",
+  "/assets/img/posts/uploads/2026/01/exness.webp",
+  "/assets/img/posts/uploads/2025/12/xm.webp",
+  "/assets/img/posts/uploads/2025/05/hfm.webp",
+  "/assets/img/posts/uploads/2026/03/idQAXq_VIl_logos.webp",
+  "/assets/img/posts/uploads/2026/08/ICMarkets.webp",
+  "/assets/img/posts/uploads/2026/04/vtmarkets.webp",
+  "/assets/img/posts/uploads/2026/04/ec-markets.webp",
+  "/assets/img/posts/uploads/2025/12/ultima.webp"
+ ]
+}

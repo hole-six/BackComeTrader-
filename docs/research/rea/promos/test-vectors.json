@@ -1,0 +1,1710 @@
+{
+ "generated": "2026-12-01",
+ "area": "promos",
+ "notes": "Rates std/pro/raw are server data observed at liveAt \"10:10 01/12/2026\"; rerun vectors with the rebuilt page’s data if rates change. Time-dependent vectors give nowUtc; tests must mock Date.now().",
+ "listenerEvidence": {
+  "tb-lots": "ev_b4b30f1a4cd03f81234e4677acf9378a293815b553767309abef771b21f066bb",
+  "acct-pro": "ev_ba65b6048f625fd9776506edc97c80339554975b345118d0cd3e79b295b886ea",
+  "gear-3": "ev_cb3d286ee1c9a585c156b9ceafc7f003852fcd27f64a29d7f78fc6fc481536ac",
+  "tab-have": "ev_ef43b9cd65e80b7282009b6cd07c69479a28aebb417c061ac9936216a50cdadb",
+  "data-copy": "ev_dd526fc3a4afc9065e9dd365ea391eb516aec5e9dd9233f5d2c4540e4198e159",
+  "ldtbClose": "ev_8d6322517a974138cf9d74a96970af5d16dd10205eabfef10e771595c0ff020f",
+  "bcdc-ok": "ev_f245e093e900d4d0bf478a255a6156f20a1b23bcd9a90c7901cf44221f7ebf18",
+  "bc-rb-x": "ev_2fbe2eb2562836499abfbde05bf518b474132d21a5639314a7496f81ae44bb22",
+  "ld-copy": "ev_bbec34bfac918ff761d1b76e1e8b9dc3ca5f430bb789fcc1123e85e5495f77d2",
+  "ld-vid": "ev_88675756921b0d0c529b28b75f7697600856c28fd2caebb865461636f18ebc53",
+  "ld-label-ldjoin2": "ev_51abb18b3fc8147c01abb1a5028f16f346caf125807562c6f5275be5d8cbee89",
+  "ld-vclose": "ev_0e3cfe3820a6d082301cb5b5d89c26ac7ed7e75855800f010cf1584c46a84bf9",
+  "lambo-tab-tracker": "ev_b05b49e79a186765adc8b2495e7b6a567d21f253975ed64c7f9174c608c91ced",
+  "lambo-step-1": "ev_9da28a51aaa315c795c675cbdd989a13547f588af2f555d63dfad0a25d1c7a3c",
+  "lambo-faq-summary": "ev_67bcb4f16bebb2971d903bf60589ffdb5e082f4c4e77ea37b6ddc33fa3be0fed"
+ },
+ "vectors": [
+  {
+   "id": "TV-001",
+   "feature": "turbo.calculator",
+   "page": "/vi/exness-turbo",
+   "inputs": {
+    "lots": 20,
+    "account": "std",
+    "tierIndex": 0,
+    "ratePerLot": 7.96
+   },
+   "expected": {
+    "rebateText": "$159.20",
+    "bonusText": "+$7.96 / tháng",
+    "totalText": "$167.16",
+    "sliderValue": "20",
+    "outputText": "20 lot",
+    "pctText": "+5%"
+   },
+   "evidence": [
+    "ev_0c4929b7f2237237c554f22a180fcdee4190459f0dc6832e43e7aa147ee09e13"
+   ],
+   "how": "observed (capture-browser-scenario) and recomputed with turboEstimate"
+  },
+  {
+   "id": "TV-002",
+   "feature": "turbo.calculator",
+   "page": "/vi/exness-turbo",
+   "inputs": {
+    "lots": 100,
+    "account": "std",
+    "tierIndex": 0,
+    "ratePerLot": 7.96
+   },
+   "expected": {
+    "rebateText": "$796.00",
+    "bonusText": "+$39.80 / tháng",
+    "totalText": "$835.80",
+    "sliderValue": "100",
+    "outputText": "100 lot",
+    "pctText": "+5%"
+   },
+   "evidence": [
+    "ev_0c4929b7f2237237c554f22a180fcdee4190459f0dc6832e43e7aa147ee09e13"
+   ],
+   "how": "observed (capture-browser-scenario) and recomputed with turboEstimate"
+  },
+  {
+   "id": "TV-003",
+   "feature": "turbo.calculator",
+   "page": "/vi/exness-turbo",
+   "inputs": {
+    "lots": 100,
+    "account": "pro",
+    "tierIndex": 0,
+    "ratePerLot": 3.47
+   },
+   "expected": {
+    "rebateText": "$347.00",
+    "bonusText": "+$17.35 / tháng",
+    "totalText": "$364.35",
+    "sliderValue": "100",
+    "outputText": "100 lot",
+    "pctText": "+5%"
+   },
+   "evidence": [
+    "ev_0c4929b7f2237237c554f22a180fcdee4190459f0dc6832e43e7aa147ee09e13"
+   ],
+   "how": "observed (capture-browser-scenario) and recomputed with turboEstimate"
+  },
+  {
+   "id": "TV-004",
+   "feature": "turbo.calculator",
+   "page": "/vi/exness-turbo",
+   "inputs": {
+    "lots": 100,
+    "account": "pro",
+    "tierIndex": 1,
+    "ratePerLot": 3.47
+   },
+   "expected": {
+    "rebateText": "$347.00",
+    "bonusText": "+$13.88 / tháng",
+    "totalText": "$360.88",
+    "sliderValue": "100",
+    "outputText": "100 lot",
+    "pctText": "+4%"
+   },
+   "evidence": [
+    "ev_0c4929b7f2237237c554f22a180fcdee4190459f0dc6832e43e7aa147ee09e13"
+   ],
+   "how": "observed (capture-browser-scenario) and recomputed with turboEstimate"
+  },
+  {
+   "id": "TV-005",
+   "feature": "turbo.calculator",
+   "page": "/en/exness-turbo",
+   "inputs": {
+    "lots": 1,
+    "account": "std",
+    "tierIndex": 0,
+    "ratePerLot": 7.96
+   },
+   "expected": {
+    "rebateText": "$7.96",
+    "bonusText": "+$0.40 / month",
+    "totalText": "$8.36",
+    "sliderValue": "1",
+    "outputText": "1 lots",
+    "pctText": "+5%"
+   },
+   "evidence": [
+    "ev_92465a46d4766c7d28f1ec46fbae2fd9a1050e610f93ebeb6258d625fe062862"
+   ],
+   "how": "observed (capture-browser-scenario) and recomputed with turboEstimate"
+  },
+  {
+   "id": "TV-006",
+   "feature": "turbo.calculator",
+   "page": "/en/exness-turbo",
+   "inputs": {
+    "lots": 1,
+    "account": "raw",
+    "tierIndex": 0,
+    "ratePerLot": 3
+   },
+   "expected": {
+    "rebateText": "$3.00",
+    "bonusText": "+$0.15 / month",
+    "totalText": "$3.15",
+    "sliderValue": "1",
+    "outputText": "1 lots",
+    "pctText": "+5%"
+   },
+   "evidence": [
+    "ev_92465a46d4766c7d28f1ec46fbae2fd9a1050e610f93ebeb6258d625fe062862"
+   ],
+   "how": "observed (capture-browser-scenario) and recomputed with turboEstimate"
+  },
+  {
+   "id": "TV-007",
+   "feature": "turbo.calculator",
+   "page": "/en/exness-turbo",
+   "inputs": {
+    "lots": 1,
+    "account": "raw",
+    "tierIndex": 4,
+    "ratePerLot": 3
+   },
+   "expected": {
+    "rebateText": "$3.00",
+    "bonusText": "+$0.03 / month",
+    "totalText": "$3.03",
+    "sliderValue": "1",
+    "outputText": "1 lots",
+    "pctText": "+1%"
+   },
+   "evidence": [
+    "ev_92465a46d4766c7d28f1ec46fbae2fd9a1050e610f93ebeb6258d625fe062862"
+   ],
+   "how": "observed (capture-browser-scenario) and recomputed with turboEstimate"
+  },
+  {
+   "id": "TV-008",
+   "feature": "turbo.calculator",
+   "page": "/en/exness-turbo",
+   "inputs": {
+    "lots": 300,
+    "account": "raw",
+    "tierIndex": 4,
+    "ratePerLot": 3
+   },
+   "expected": {
+    "rebateText": "$900.00",
+    "bonusText": "+$9.00 / month",
+    "totalText": "$909.00",
+    "sliderValue": "300",
+    "outputText": "300 lots",
+    "pctText": "+1%"
+   },
+   "evidence": [
+    "ev_92465a46d4766c7d28f1ec46fbae2fd9a1050e610f93ebeb6258d625fe062862"
+   ],
+   "how": "observed (capture-browser-scenario) and recomputed with turboEstimate"
+  },
+  {
+   "id": "TV-009",
+   "feature": "turbo.calculator",
+   "page": "/en/exness-turbo",
+   "inputs": {
+    "lots": 37,
+    "account": "raw",
+    "tierIndex": 4,
+    "ratePerLot": 3
+   },
+   "expected": {
+    "rebateText": "$111.00",
+    "bonusText": "+$1.11 / month",
+    "totalText": "$112.11",
+    "sliderValue": "37",
+    "outputText": "37 lots",
+    "pctText": "+1%"
+   },
+   "evidence": [
+    "ev_92465a46d4766c7d28f1ec46fbae2fd9a1050e610f93ebeb6258d625fe062862"
+   ],
+   "how": "observed (capture-browser-scenario) and recomputed with turboEstimate"
+  },
+  {
+   "id": "TV-010",
+   "feature": "turbo.calculator",
+   "page": "/en/exness-turbo",
+   "inputs": {
+    "lots": 37,
+    "account": "std",
+    "tierIndex": 4,
+    "ratePerLot": 7.96
+   },
+   "expected": {
+    "rebateText": "$294.52",
+    "bonusText": "+$2.95 / month",
+    "totalText": "$297.47",
+    "sliderValue": "37",
+    "outputText": "37 lots",
+    "pctText": "+1%"
+   },
+   "evidence": [
+    "ev_92465a46d4766c7d28f1ec46fbae2fd9a1050e610f93ebeb6258d625fe062862"
+   ],
+   "how": "observed (capture-browser-scenario) and recomputed with turboEstimate"
+  },
+  {
+   "id": "TV-011",
+   "feature": "turbo.calculator",
+   "page": "/en/exness-turbo",
+   "inputs": {
+    "lots": 37,
+    "account": "std",
+    "tierIndex": 3,
+    "ratePerLot": 7.96
+   },
+   "expected": {
+    "rebateText": "$294.52",
+    "bonusText": "+$5.89 / month",
+    "totalText": "$300.41",
+    "sliderValue": "37",
+    "outputText": "37 lots",
+    "pctText": "+2%"
+   },
+   "evidence": [
+    "ev_92465a46d4766c7d28f1ec46fbae2fd9a1050e610f93ebeb6258d625fe062862"
+   ],
+   "how": "observed (capture-browser-scenario) and recomputed with turboEstimate"
+  },
+  {
+   "id": "TV-012",
+   "feature": "turbo.tierFor+bonus",
+   "page": "module 46519",
+   "inputs": {
+    "holdSeconds": -1,
+    "rate": 7.96
+   },
+   "expected": {
+    "tier": null,
+    "bonusUsdText": "$0.00"
+   },
+   "evidence": [
+    "ev_c2c7ac05288c3d64ae93845faec9bbea2af53870446af0c6ded93e5d3d54ab57"
+   ],
+   "how": "derived from verbatim turboTierFor/turboBonus"
+  },
+  {
+   "id": "TV-013",
+   "feature": "turbo.tierFor+bonus",
+   "page": "module 46519",
+   "inputs": {
+    "holdSeconds": 0,
+    "rate": 7.96
+   },
+   "expected": {
+    "tier": {
+     "maxSeconds": 60,
+     "pct": 5
+    },
+    "bonusUsdText": "$0.40"
+   },
+   "evidence": [
+    "ev_c2c7ac05288c3d64ae93845faec9bbea2af53870446af0c6ded93e5d3d54ab57"
+   ],
+   "how": "derived from verbatim turboTierFor/turboBonus"
+  },
+  {
+   "id": "TV-014",
+   "feature": "turbo.tierFor+bonus",
+   "page": "module 46519",
+   "inputs": {
+    "holdSeconds": 45,
+    "rate": 7.96
+   },
+   "expected": {
+    "tier": {
+     "maxSeconds": 60,
+     "pct": 5
+    },
+    "bonusUsdText": "$0.40"
+   },
+   "evidence": [
+    "ev_c2c7ac05288c3d64ae93845faec9bbea2af53870446af0c6ded93e5d3d54ab57"
+   ],
+   "how": "derived from verbatim turboTierFor/turboBonus"
+  },
+  {
+   "id": "TV-015",
+   "feature": "turbo.tierFor+bonus",
+   "page": "module 46519",
+   "inputs": {
+    "holdSeconds": 60,
+    "rate": 7.96
+   },
+   "expected": {
+    "tier": {
+     "maxSeconds": 60,
+     "pct": 5
+    },
+    "bonusUsdText": "$0.40"
+   },
+   "evidence": [
+    "ev_c2c7ac05288c3d64ae93845faec9bbea2af53870446af0c6ded93e5d3d54ab57"
+   ],
+   "how": "derived from verbatim turboTierFor/turboBonus"
+  },
+  {
+   "id": "TV-016",
+   "feature": "turbo.tierFor+bonus",
+   "page": "module 46519",
+   "inputs": {
+    "holdSeconds": 61,
+    "rate": 7.96
+   },
+   "expected": {
+    "tier": {
+     "maxSeconds": 120,
+     "pct": 4
+    },
+    "bonusUsdText": "$0.32"
+   },
+   "evidence": [
+    "ev_c2c7ac05288c3d64ae93845faec9bbea2af53870446af0c6ded93e5d3d54ab57"
+   ],
+   "how": "derived from verbatim turboTierFor/turboBonus"
+  },
+  {
+   "id": "TV-017",
+   "feature": "turbo.tierFor+bonus",
+   "page": "module 46519",
+   "inputs": {
+    "holdSeconds": 120,
+    "rate": 7.96
+   },
+   "expected": {
+    "tier": {
+     "maxSeconds": 120,
+     "pct": 4
+    },
+    "bonusUsdText": "$0.32"
+   },
+   "evidence": [
+    "ev_c2c7ac05288c3d64ae93845faec9bbea2af53870446af0c6ded93e5d3d54ab57"
+   ],
+   "how": "derived from verbatim turboTierFor/turboBonus"
+  },
+  {
+   "id": "TV-018",
+   "feature": "turbo.tierFor+bonus",
+   "page": "module 46519",
+   "inputs": {
+    "holdSeconds": 150,
+    "rate": 7.96
+   },
+   "expected": {
+    "tier": {
+     "maxSeconds": 180,
+     "pct": 3
+    },
+    "bonusUsdText": "$0.24"
+   },
+   "evidence": [
+    "ev_c2c7ac05288c3d64ae93845faec9bbea2af53870446af0c6ded93e5d3d54ab57"
+   ],
+   "how": "derived from verbatim turboTierFor/turboBonus"
+  },
+  {
+   "id": "TV-019",
+   "feature": "turbo.tierFor+bonus",
+   "page": "module 46519",
+   "inputs": {
+    "holdSeconds": 180,
+    "rate": 7.96
+   },
+   "expected": {
+    "tier": {
+     "maxSeconds": 180,
+     "pct": 3
+    },
+    "bonusUsdText": "$0.24"
+   },
+   "evidence": [
+    "ev_c2c7ac05288c3d64ae93845faec9bbea2af53870446af0c6ded93e5d3d54ab57"
+   ],
+   "how": "derived from verbatim turboTierFor/turboBonus"
+  },
+  {
+   "id": "TV-020",
+   "feature": "turbo.tierFor+bonus",
+   "page": "module 46519",
+   "inputs": {
+    "holdSeconds": 181,
+    "rate": 7.96
+   },
+   "expected": {
+    "tier": {
+     "maxSeconds": 240,
+     "pct": 2
+    },
+    "bonusUsdText": "$0.16"
+   },
+   "evidence": [
+    "ev_c2c7ac05288c3d64ae93845faec9bbea2af53870446af0c6ded93e5d3d54ab57"
+   ],
+   "how": "derived from verbatim turboTierFor/turboBonus"
+  },
+  {
+   "id": "TV-021",
+   "feature": "turbo.tierFor+bonus",
+   "page": "module 46519",
+   "inputs": {
+    "holdSeconds": 240,
+    "rate": 7.96
+   },
+   "expected": {
+    "tier": {
+     "maxSeconds": 240,
+     "pct": 2
+    },
+    "bonusUsdText": "$0.16"
+   },
+   "evidence": [
+    "ev_c2c7ac05288c3d64ae93845faec9bbea2af53870446af0c6ded93e5d3d54ab57"
+   ],
+   "how": "derived from verbatim turboTierFor/turboBonus"
+  },
+  {
+   "id": "TV-022",
+   "feature": "turbo.tierFor+bonus",
+   "page": "module 46519",
+   "inputs": {
+    "holdSeconds": 270,
+    "rate": 7.96
+   },
+   "expected": {
+    "tier": {
+     "maxSeconds": 300,
+     "pct": 1
+    },
+    "bonusUsdText": "$0.08"
+   },
+   "evidence": [
+    "ev_c2c7ac05288c3d64ae93845faec9bbea2af53870446af0c6ded93e5d3d54ab57"
+   ],
+   "how": "derived from verbatim turboTierFor/turboBonus"
+  },
+  {
+   "id": "TV-023",
+   "feature": "turbo.tierFor+bonus",
+   "page": "module 46519",
+   "inputs": {
+    "holdSeconds": 300,
+    "rate": 7.96
+   },
+   "expected": {
+    "tier": {
+     "maxSeconds": 300,
+     "pct": 1
+    },
+    "bonusUsdText": "$0.08"
+   },
+   "evidence": [
+    "ev_c2c7ac05288c3d64ae93845faec9bbea2af53870446af0c6ded93e5d3d54ab57"
+   ],
+   "how": "derived from verbatim turboTierFor/turboBonus"
+  },
+  {
+   "id": "TV-024",
+   "feature": "turbo.tierFor+bonus",
+   "page": "module 46519",
+   "inputs": {
+    "holdSeconds": 301,
+    "rate": 7.96
+   },
+   "expected": {
+    "tier": null,
+    "bonusUsdText": "$0.00"
+   },
+   "evidence": [
+    "ev_c2c7ac05288c3d64ae93845faec9bbea2af53870446af0c6ded93e5d3d54ab57"
+   ],
+   "how": "derived from verbatim turboTierFor/turboBonus"
+  },
+  {
+   "id": "TV-025",
+   "feature": "turbo.tierFor+bonus",
+   "page": "module 46519",
+   "inputs": {
+    "holdSeconds": "NaN",
+    "rate": 7.96
+   },
+   "expected": {
+    "tier": null,
+    "bonusUsdText": "$0.00"
+   },
+   "evidence": [
+    "ev_c2c7ac05288c3d64ae93845faec9bbea2af53870446af0c6ded93e5d3d54ab57"
+   ],
+   "how": "derived from verbatim turboTierFor/turboBonus"
+  },
+  {
+   "id": "TV-026",
+   "feature": "turbo.countdown",
+   "page": "/{lang}/exness-turbo",
+   "inputs": {
+    "nowUtc": "2026-10-31T16:59:59Z"
+   },
+   "expected": {
+    "state": "soon",
+    "month": null,
+    "year": null,
+    "targetUtc": "2026-10-31T17:00:00.000Z",
+    "parts_d_h_m_s": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "labelVi": "Exness Turbo bắt đầu sau",
+    "labelEn": "Exness Turbo starts in"
+   },
+   "evidence": [
+    "ev_c2c7ac05288c3d64ae93845faec9bbea2af53870446af0c6ded93e5d3d54ab57",
+    "ev_0c4929b7f2237237c554f22a180fcdee4190459f0dc6832e43e7aa147ee09e13",
+    "ev_92465a46d4766c7d28f1ec46fbae2fd9a1050e610f93ebeb6258d625fe062862"
+   ],
+   "how": "derived from verbatim turboPeriod + turboCountdownParts; live state observed 2026-12-01"
+  },
+  {
+   "id": "TV-027",
+   "feature": "turbo.countdown",
+   "page": "/{lang}/exness-turbo",
+   "inputs": {
+    "nowUtc": "2026-10-31T17:00:00Z"
+   },
+   "expected": {
+    "state": "live",
+    "month": 11,
+    "year": 2026,
+    "targetUtc": "2026-11-30T16:59:59.000Z",
+    "parts_d_h_m_s": [
+     29,
+     23,
+     59,
+     59
+    ],
+    "labelVi": "Kỳ Tháng 11/2026 chốt sổ sau",
+    "labelEn": "Period 11/2026 closes in"
+   },
+   "evidence": [
+    "ev_c2c7ac05288c3d64ae93845faec9bbea2af53870446af0c6ded93e5d3d54ab57",
+    "ev_0c4929b7f2237237c554f22a180fcdee4190459f0dc6832e43e7aa147ee09e13",
+    "ev_92465a46d4766c7d28f1ec46fbae2fd9a1050e610f93ebeb6258d625fe062862"
+   ],
+   "how": "derived from verbatim turboPeriod + turboCountdownParts; live state observed 2026-12-01"
+  },
+  {
+   "id": "TV-028",
+   "feature": "turbo.countdown",
+   "page": "/{lang}/exness-turbo",
+   "inputs": {
+    "nowUtc": "2026-11-15T00:00:00Z"
+   },
+   "expected": {
+    "state": "live",
+    "month": 11,
+    "year": 2026,
+    "targetUtc": "2026-11-30T16:59:59.000Z",
+    "parts_d_h_m_s": [
+     15,
+     16,
+     59,
+     59
+    ],
+    "labelVi": "Kỳ Tháng 11/2026 chốt sổ sau",
+    "labelEn": "Period 11/2026 closes in"
+   },
+   "evidence": [
+    "ev_c2c7ac05288c3d64ae93845faec9bbea2af53870446af0c6ded93e5d3d54ab57",
+    "ev_0c4929b7f2237237c554f22a180fcdee4190459f0dc6832e43e7aa147ee09e13",
+    "ev_92465a46d4766c7d28f1ec46fbae2fd9a1050e610f93ebeb6258d625fe062862"
+   ],
+   "how": "derived from verbatim turboPeriod + turboCountdownParts; live state observed 2026-12-01"
+  },
+  {
+   "id": "TV-029",
+   "feature": "turbo.countdown",
+   "page": "/{lang}/exness-turbo",
+   "inputs": {
+    "nowUtc": "2026-11-30T16:59:58Z"
+   },
+   "expected": {
+    "state": "live",
+    "month": 11,
+    "year": 2026,
+    "targetUtc": "2026-11-30T16:59:59.000Z",
+    "parts_d_h_m_s": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "labelVi": "Kỳ Tháng 11/2026 chốt sổ sau",
+    "labelEn": "Period 11/2026 closes in"
+   },
+   "evidence": [
+    "ev_c2c7ac05288c3d64ae93845faec9bbea2af53870446af0c6ded93e5d3d54ab57",
+    "ev_0c4929b7f2237237c554f22a180fcdee4190459f0dc6832e43e7aa147ee09e13",
+    "ev_92465a46d4766c7d28f1ec46fbae2fd9a1050e610f93ebeb6258d625fe062862"
+   ],
+   "how": "derived from verbatim turboPeriod + turboCountdownParts; live state observed 2026-12-01"
+  },
+  {
+   "id": "TV-030",
+   "feature": "turbo.countdown",
+   "page": "/{lang}/exness-turbo",
+   "inputs": {
+    "nowUtc": "2026-11-30T17:00:00Z"
+   },
+   "expected": {
+    "state": "live",
+    "month": 12,
+    "year": 2026,
+    "targetUtc": "2026-12-31T16:59:59.000Z",
+    "parts_d_h_m_s": [
+     30,
+     23,
+     59,
+     59
+    ],
+    "labelVi": "Kỳ Tháng 12/2026 chốt sổ sau",
+    "labelEn": "Period 12/2026 closes in"
+   },
+   "evidence": [
+    "ev_c2c7ac05288c3d64ae93845faec9bbea2af53870446af0c6ded93e5d3d54ab57",
+    "ev_0c4929b7f2237237c554f22a180fcdee4190459f0dc6832e43e7aa147ee09e13",
+    "ev_92465a46d4766c7d28f1ec46fbae2fd9a1050e610f93ebeb6258d625fe062862"
+   ],
+   "how": "derived from verbatim turboPeriod + turboCountdownParts; live state observed 2026-12-01"
+  },
+  {
+   "id": "TV-031",
+   "feature": "turbo.countdown",
+   "page": "/{lang}/exness-turbo",
+   "inputs": {
+    "nowUtc": "2026-12-01T03:35:59Z"
+   },
+   "expected": {
+    "state": "live",
+    "month": 12,
+    "year": 2026,
+    "targetUtc": "2026-12-31T16:59:59.000Z",
+    "parts_d_h_m_s": [
+     30,
+     13,
+     24,
+     0
+    ],
+    "labelVi": "Kỳ Tháng 12/2026 chốt sổ sau",
+    "labelEn": "Period 12/2026 closes in"
+   },
+   "evidence": [
+    "ev_c2c7ac05288c3d64ae93845faec9bbea2af53870446af0c6ded93e5d3d54ab57",
+    "ev_0c4929b7f2237237c554f22a180fcdee4190459f0dc6832e43e7aa147ee09e13",
+    "ev_92465a46d4766c7d28f1ec46fbae2fd9a1050e610f93ebeb6258d625fe062862"
+   ],
+   "how": "derived from verbatim turboPeriod + turboCountdownParts; live state observed 2026-12-01"
+  },
+  {
+   "id": "TV-032",
+   "feature": "turbo.countdown",
+   "page": "/{lang}/exness-turbo",
+   "inputs": {
+    "nowUtc": "2027-04-15T00:00:00Z"
+   },
+   "expected": {
+    "state": "live",
+    "month": 4,
+    "year": 2027,
+    "targetUtc": "2027-04-28T23:59:59.000Z",
+    "parts_d_h_m_s": [
+     13,
+     23,
+     59,
+     59
+    ],
+    "labelVi": "Kỳ Tháng 04/2027 chốt sổ sau",
+    "labelEn": "Period 04/2027 closes in"
+   },
+   "evidence": [
+    "ev_c2c7ac05288c3d64ae93845faec9bbea2af53870446af0c6ded93e5d3d54ab57",
+    "ev_0c4929b7f2237237c554f22a180fcdee4190459f0dc6832e43e7aa147ee09e13",
+    "ev_92465a46d4766c7d28f1ec46fbae2fd9a1050e610f93ebeb6258d625fe062862"
+   ],
+   "how": "derived from verbatim turboPeriod + turboCountdownParts; live state observed 2026-12-01"
+  },
+  {
+   "id": "TV-033",
+   "feature": "turbo.countdown",
+   "page": "/{lang}/exness-turbo",
+   "inputs": {
+    "nowUtc": "2027-04-28T23:59:59Z"
+   },
+   "expected": {
+    "state": "live",
+    "month": 4,
+    "year": 2027,
+    "targetUtc": "2027-04-28T23:59:59.000Z",
+    "parts_d_h_m_s": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "labelVi": "Kỳ Tháng 04/2027 chốt sổ sau",
+    "labelEn": "Period 04/2027 closes in"
+   },
+   "evidence": [
+    "ev_c2c7ac05288c3d64ae93845faec9bbea2af53870446af0c6ded93e5d3d54ab57",
+    "ev_0c4929b7f2237237c554f22a180fcdee4190459f0dc6832e43e7aa147ee09e13",
+    "ev_92465a46d4766c7d28f1ec46fbae2fd9a1050e610f93ebeb6258d625fe062862"
+   ],
+   "how": "derived from verbatim turboPeriod + turboCountdownParts; live state observed 2026-12-01"
+  },
+  {
+   "id": "TV-034",
+   "feature": "turbo.countdown",
+   "page": "/{lang}/exness-turbo",
+   "inputs": {
+    "nowUtc": "2027-04-29T00:00:00Z"
+   },
+   "expected": {
+    "state": "ended",
+    "month": null,
+    "year": null,
+    "targetUtc": null,
+    "parts_d_h_m_s": null,
+    "labelVi": "Exness Turbo đã kết thúc. Cảm ơn bạn đã tham gia.",
+    "labelEn": "Exness Turbo has ended. Thank you for taking part."
+   },
+   "evidence": [
+    "ev_c2c7ac05288c3d64ae93845faec9bbea2af53870446af0c6ded93e5d3d54ab57",
+    "ev_0c4929b7f2237237c554f22a180fcdee4190459f0dc6832e43e7aa147ee09e13",
+    "ev_92465a46d4766c7d28f1ec46fbae2fd9a1050e610f93ebeb6258d625fe062862"
+   ],
+   "how": "derived from verbatim turboPeriod + turboCountdownParts; live state observed 2026-12-01"
+  },
+  {
+   "id": "TV-035",
+   "feature": "turbo.usd",
+   "page": "module 46519",
+   "inputs": {
+    "value": 1234567.891
+   },
+   "expected": {
+    "text": "$1,234,567.89"
+   },
+   "evidence": [
+    "ev_c2c7ac05288c3d64ae93845faec9bbea2af53870446af0c6ded93e5d3d54ab57"
+   ],
+   "how": "verbatim usd(): toLocaleString(\"en-US\",{min/max 2 fraction digits})"
+  },
+  {
+   "id": "TV-036",
+   "feature": "turbo.usd",
+   "page": "module 46519",
+   "inputs": {
+    "value": 0
+   },
+   "expected": {
+    "text": "$0.00"
+   },
+   "evidence": [
+    "ev_c2c7ac05288c3d64ae93845faec9bbea2af53870446af0c6ded93e5d3d54ab57"
+   ],
+   "how": "verbatim usd(): toLocaleString(\"en-US\",{min/max 2 fraction digits})"
+  },
+  {
+   "id": "TV-037",
+   "feature": "turbo.usd",
+   "page": "module 46519",
+   "inputs": {
+    "value": 0.005
+   },
+   "expected": {
+    "text": "$0.01"
+   },
+   "evidence": [
+    "ev_c2c7ac05288c3d64ae93845faec9bbea2af53870446af0c6ded93e5d3d54ab57"
+   ],
+   "how": "verbatim usd(): toLocaleString(\"en-US\",{min/max 2 fraction digits})"
+  },
+  {
+   "id": "TV-038",
+   "feature": "turbo.usd",
+   "page": "module 46519",
+   "inputs": {
+    "value": 2.9452
+   },
+   "expected": {
+    "text": "$2.95"
+   },
+   "evidence": [
+    "ev_c2c7ac05288c3d64ae93845faec9bbea2af53870446af0c6ded93e5d3d54ab57"
+   ],
+   "how": "verbatim usd(): toLocaleString(\"en-US\",{min/max 2 fraction digits})"
+  },
+  {
+   "id": "TV-039",
+   "feature": "turbo.usd",
+   "page": "module 46519",
+   "inputs": {
+    "value": 3
+   },
+   "expected": {
+    "text": "$3.00"
+   },
+   "evidence": [
+    "ev_c2c7ac05288c3d64ae93845faec9bbea2af53870446af0c6ded93e5d3d54ab57"
+   ],
+   "how": "verbatim usd(): toLocaleString(\"en-US\",{min/max 2 fraction digits})"
+  },
+  {
+   "id": "TV-040",
+   "feature": "turbo.gauge.gear",
+   "page": "/vi/exness-turbo",
+   "inputs": {
+    "gearIndex": 0,
+    "rate": 7.96
+   },
+   "expected": {
+    "needleTargetSeconds": 45,
+    "pressedButtonIndex": 0,
+    "centerPct": "+5%",
+    "exampleText": "1 lot vàng Standard giữ 45 giây: hoa hồng $7.96, thưởng thêm $0.40."
+   },
+   "evidence": [
+    "ev_c2c7ac05288c3d64ae93845faec9bbea2af53870446af0c6ded93e5d3d54ab57"
+   ],
+   "how": "derived from verbatim TurboBoostGauge"
+  },
+  {
+   "id": "TV-041",
+   "feature": "turbo.gauge.gear",
+   "page": "/en/exness-turbo",
+   "inputs": {
+    "gearIndex": 0,
+    "rate": 7.96
+   },
+   "expected": {
+    "needleTargetSeconds": 45,
+    "pressedButtonIndex": 0,
+    "centerPct": "+5%",
+    "exampleText": "1 lot of gold on Standard held 45 seconds: rebate $7.96, extra reward $0.40."
+   },
+   "evidence": [
+    "ev_c2c7ac05288c3d64ae93845faec9bbea2af53870446af0c6ded93e5d3d54ab57"
+   ],
+   "how": "derived from verbatim TurboBoostGauge"
+  },
+  {
+   "id": "TV-042",
+   "feature": "turbo.gauge.gear",
+   "page": "/vi/exness-turbo",
+   "inputs": {
+    "gearIndex": 1,
+    "rate": 7.96
+   },
+   "expected": {
+    "needleTargetSeconds": 90,
+    "pressedButtonIndex": 1,
+    "centerPct": "+4%",
+    "exampleText": "1 lot vàng Standard giữ 90 giây: hoa hồng $7.96, thưởng thêm $0.32."
+   },
+   "evidence": [
+    "ev_c2c7ac05288c3d64ae93845faec9bbea2af53870446af0c6ded93e5d3d54ab57"
+   ],
+   "how": "derived from verbatim TurboBoostGauge"
+  },
+  {
+   "id": "TV-043",
+   "feature": "turbo.gauge.gear",
+   "page": "/en/exness-turbo",
+   "inputs": {
+    "gearIndex": 1,
+    "rate": 7.96
+   },
+   "expected": {
+    "needleTargetSeconds": 90,
+    "pressedButtonIndex": 1,
+    "centerPct": "+4%",
+    "exampleText": "1 lot of gold on Standard held 90 seconds: rebate $7.96, extra reward $0.32."
+   },
+   "evidence": [
+    "ev_c2c7ac05288c3d64ae93845faec9bbea2af53870446af0c6ded93e5d3d54ab57"
+   ],
+   "how": "derived from verbatim TurboBoostGauge"
+  },
+  {
+   "id": "TV-044",
+   "feature": "turbo.gauge.gear",
+   "page": "/vi/exness-turbo",
+   "inputs": {
+    "gearIndex": 2,
+    "rate": 7.96
+   },
+   "expected": {
+    "needleTargetSeconds": 150,
+    "pressedButtonIndex": 2,
+    "centerPct": "+3%",
+    "exampleText": "1 lot vàng Standard giữ 150 giây: hoa hồng $7.96, thưởng thêm $0.24."
+   },
+   "evidence": [
+    "ev_0c4929b7f2237237c554f22a180fcdee4190459f0dc6832e43e7aa147ee09e13"
+   ],
+   "how": "observed"
+  },
+  {
+   "id": "TV-045",
+   "feature": "turbo.gauge.gear",
+   "page": "/en/exness-turbo",
+   "inputs": {
+    "gearIndex": 2,
+    "rate": 7.96
+   },
+   "expected": {
+    "needleTargetSeconds": 150,
+    "pressedButtonIndex": 2,
+    "centerPct": "+3%",
+    "exampleText": "1 lot of gold on Standard held 150 seconds: rebate $7.96, extra reward $0.24."
+   },
+   "evidence": [
+    "ev_0c4929b7f2237237c554f22a180fcdee4190459f0dc6832e43e7aa147ee09e13"
+   ],
+   "how": "observed"
+  },
+  {
+   "id": "TV-046",
+   "feature": "turbo.gauge.gear",
+   "page": "/vi/exness-turbo",
+   "inputs": {
+    "gearIndex": 3,
+    "rate": 7.96
+   },
+   "expected": {
+    "needleTargetSeconds": 210,
+    "pressedButtonIndex": 3,
+    "centerPct": "+2%",
+    "exampleText": "1 lot vàng Standard giữ 210 giây: hoa hồng $7.96, thưởng thêm $0.16."
+   },
+   "evidence": [
+    "ev_c2c7ac05288c3d64ae93845faec9bbea2af53870446af0c6ded93e5d3d54ab57"
+   ],
+   "how": "derived from verbatim TurboBoostGauge"
+  },
+  {
+   "id": "TV-047",
+   "feature": "turbo.gauge.gear",
+   "page": "/en/exness-turbo",
+   "inputs": {
+    "gearIndex": 3,
+    "rate": 7.96
+   },
+   "expected": {
+    "needleTargetSeconds": 210,
+    "pressedButtonIndex": 3,
+    "centerPct": "+2%",
+    "exampleText": "1 lot of gold on Standard held 210 seconds: rebate $7.96, extra reward $0.16."
+   },
+   "evidence": [
+    "ev_c2c7ac05288c3d64ae93845faec9bbea2af53870446af0c6ded93e5d3d54ab57"
+   ],
+   "how": "derived from verbatim TurboBoostGauge"
+  },
+  {
+   "id": "TV-048",
+   "feature": "turbo.gauge.gear",
+   "page": "/vi/exness-turbo",
+   "inputs": {
+    "gearIndex": 4,
+    "rate": 7.96
+   },
+   "expected": {
+    "needleTargetSeconds": 270,
+    "pressedButtonIndex": 4,
+    "centerPct": "+1%",
+    "exampleText": "1 lot vàng Standard giữ 270 giây: hoa hồng $7.96, thưởng thêm $0.08."
+   },
+   "evidence": [
+    "ev_92465a46d4766c7d28f1ec46fbae2fd9a1050e610f93ebeb6258d625fe062862"
+   ],
+   "how": "observed"
+  },
+  {
+   "id": "TV-049",
+   "feature": "turbo.gauge.gear",
+   "page": "/en/exness-turbo",
+   "inputs": {
+    "gearIndex": 4,
+    "rate": 7.96
+   },
+   "expected": {
+    "needleTargetSeconds": 270,
+    "pressedButtonIndex": 4,
+    "centerPct": "+1%",
+    "exampleText": "1 lot of gold on Standard held 270 seconds: rebate $7.96, extra reward $0.08."
+   },
+   "evidence": [
+    "ev_92465a46d4766c7d28f1ec46fbae2fd9a1050e610f93ebeb6258d625fe062862"
+   ],
+   "how": "observed"
+  },
+  {
+   "id": "TV-050",
+   "feature": "turbo.joinTabs.hash",
+   "page": "/vi/exness-turbo#chuyen-doi-tac",
+   "inputs": {
+    "initialHash": "#chuyen-doi-tac"
+   },
+   "expected": {
+    "selectedTab": "have"
+   },
+   "evidence": [
+    "ev_b8b497ce1557b1767516b76892ff5ca3fa13daa86538f46fcac913668547e80d"
+   ],
+   "how": "observed at 390px"
+  },
+  {
+   "id": "TV-051",
+   "feature": "turbo.joinTabs.click",
+   "page": "/vi/exness-turbo",
+   "inputs": {
+    "click": "tab have"
+   },
+   "expected": {
+    "selectedTab": "have",
+    "urlHash": "#chuyen-doi-tac"
+   },
+   "evidence": [
+    "ev_0c4929b7f2237237c554f22a180fcdee4190459f0dc6832e43e7aa147ee09e13"
+   ],
+   "how": "observed (history.replaceState)"
+  },
+  {
+   "id": "TV-052",
+   "feature": "turbo.joinTabs.keyEnd",
+   "page": "/en/exness-turbo",
+   "inputs": {
+    "key": "End",
+    "focus": "tab fresh"
+   },
+   "expected": {
+    "selectedTab": "have",
+    "urlHash": "#switch-partner"
+   },
+   "evidence": [
+    "ev_92465a46d4766c7d28f1ec46fbae2fd9a1050e610f93ebeb6258d625fe062862"
+   ],
+   "how": "observed"
+  },
+  {
+   "id": "TV-053",
+   "feature": "turbo.copy",
+   "page": "/vi/exness-turbo",
+   "inputs": {
+    "click": "button[data-copy=\"backcomio\"]"
+   },
+   "expected": {
+    "classAdded": "is-done",
+    "durationMs": 1600,
+    "clipboard": "backcomio",
+    "fallback": "textarea+execCommand(\"copy\") when clipboard API missing or rejects"
+   },
+   "evidence": [
+    "ev_0c4929b7f2237237c554f22a180fcdee4190459f0dc6832e43e7aa147ee09e13"
+   ],
+   "how": "observed is-done (headless, fallback path) + verbatim copyText"
+  },
+  {
+   "id": "TV-054",
+   "feature": "turbo.leaderboard.expand",
+   "page": "/vi/exness-turbo",
+   "inputs": {
+    "click": "summary \"Xem Hạng 11–N\""
+   },
+   "expected": {
+    "rowsShown": "ranks 11..N (N = accounts with reward, 29 at 01/12/2026 10:09)"
+   },
+   "evidence": [
+    "ev_0c4929b7f2237237c554f22a180fcdee4190459f0dc6832e43e7aa147ee09e13"
+   ],
+   "how": "observed"
+  },
+  {
+   "id": "TV-055",
+   "feature": "turbo.videoDialog",
+   "page": "/en/exness-turbo",
+   "inputs": {
+    "click": "Video Guide (have tab)",
+    "thenKey": "Escape"
+   },
+   "expected": {
+    "dialogOpen": true,
+    "iframeSrc": "https://www.youtube-nocookie.com/embed/g_Tc_Kw1SdM?autoplay=1&rel=0",
+    "afterEscape": "dialog closed, iframe unmounted"
+   },
+   "evidence": [
+    "ev_92465a46d4766c7d28f1ec46fbae2fd9a1050e610f93ebeb6258d625fe062862"
+   ],
+   "how": "observed"
+  },
+  {
+   "id": "TV-056",
+   "feature": "global.turboBar.close",
+   "page": "all promo pages",
+   "inputs": {
+    "click": "#ldtbClose"
+   },
+   "expected": {
+    "htmlClass": "ldtb-off",
+    "localStorage": {
+     "bc_turbo_bar_until": "Date.now()+604800000 (string)"
+    },
+    "afterReload": "bar hidden"
+   },
+   "evidence": [
+    "ev_13715ad0785e7fd67d1cc96156f619ea6227689ac041b9ca74835b0ebb106b4a"
+   ],
+   "how": "observed (storage keys) + inline script"
+  },
+  {
+   "id": "TV-057",
+   "feature": "global.turboBar.expiry",
+   "page": "all promo pages",
+   "inputs": {
+    "nowUtc": "2027-04-29T00:00:00Z"
+   },
+   "expected": {
+    "htmlClass": "ldtb-off"
+   },
+   "evidence": [
+    "ev_c2c7ac05288c3d64ae93845faec9bbea2af53870446af0c6ded93e5d3d54ab57"
+   ],
+   "how": "inline head script: Date.now()>Date.parse(\"2027-04-28T23:59:59Z\")"
+  },
+  {
+   "id": "TV-058",
+   "feature": "xmLuckyDraw.countdown",
+   "page": "/{lang}/xm-lucky-draw",
+   "inputs": {
+    "nowUtc": "2026-09-30T16:59:59Z"
+   },
+   "expected": {
+    "dataPhase": "before",
+    "cells_d_h_m_s": [
+     "00",
+     "00",
+     "00",
+     "01"
+    ],
+    "labelVi": "Sự kiện bắt đầu sau",
+    "labelEn": "Starts in"
+   },
+   "evidence": [
+    "ev_19a18c14fa2c5656c940288a9931f6db4b717282bb0f299db6667e1ac22e21c7"
+   ],
+   "how": "derived from verbatim bc-ld-js"
+  },
+  {
+   "id": "TV-059",
+   "feature": "xmLuckyDraw.countdown",
+   "page": "/{lang}/xm-lucky-draw",
+   "inputs": {
+    "nowUtc": "2026-10-15T05:00:00Z"
+   },
+   "expected": {
+    "dataPhase": "running",
+    "cells_d_h_m_s": [
+     "16",
+     "11",
+     "59",
+     "59"
+    ],
+    "labelVi": "Thời gian còn lại",
+    "labelEn": "Time remaining"
+   },
+   "evidence": [
+    "ev_19a18c14fa2c5656c940288a9931f6db4b717282bb0f299db6667e1ac22e21c7"
+   ],
+   "how": "derived from verbatim bc-ld-js"
+  },
+  {
+   "id": "TV-060",
+   "feature": "xmLuckyDraw.countdown",
+   "page": "/{lang}/xm-lucky-draw",
+   "inputs": {
+    "nowUtc": "2026-10-31T16:59:59Z"
+   },
+   "expected": {
+    "dataPhase": "running",
+    "cells_d_h_m_s": [
+     "00",
+     "00",
+     "00",
+     "00"
+    ],
+    "labelVi": "Thời gian còn lại",
+    "labelEn": "Time remaining"
+   },
+   "evidence": [
+    "ev_19a18c14fa2c5656c940288a9931f6db4b717282bb0f299db6667e1ac22e21c7"
+   ],
+   "how": "derived from verbatim bc-ld-js"
+  },
+  {
+   "id": "TV-061",
+   "feature": "xmLuckyDraw.countdown",
+   "page": "/{lang}/xm-lucky-draw",
+   "inputs": {
+    "nowUtc": "2026-10-31T17:00:00Z"
+   },
+   "expected": {
+    "dataPhase": "ended",
+    "cells_d_h_m_s": [
+     "00",
+     "00",
+     "00",
+     "00"
+    ],
+    "labelVi": "Chương trình đã kết thúc",
+    "labelEn": "Promotion has ended"
+   },
+   "evidence": [
+    "ev_19a18c14fa2c5656c940288a9931f6db4b717282bb0f299db6667e1ac22e21c7"
+   ],
+   "how": "derived from verbatim bc-ld-js"
+  },
+  {
+   "id": "TV-062",
+   "feature": "xmLuckyDraw.countdown",
+   "page": "/{lang}/xm-lucky-draw",
+   "inputs": {
+    "nowUtc": "2026-12-01T03:43:00Z"
+   },
+   "expected": {
+    "dataPhase": "ended",
+    "cells_d_h_m_s": [
+     "00",
+     "00",
+     "00",
+     "00"
+    ],
+    "labelVi": "Chương trình đã kết thúc",
+    "labelEn": "Promotion has ended"
+   },
+   "evidence": [
+    "ev_19a18c14fa2c5656c940288a9931f6db4b717282bb0f299db6667e1ac22e21c7",
+    "ev_d2bf6cae6c6b017aaa4c1802604594e03c4fefa2e4831311ba39b50ea9fb87a9"
+   ],
+   "how": "observed"
+  },
+  {
+   "id": "TV-063",
+   "feature": "xmLuckyDraw.joinTabs",
+   "page": "/vi/xm-lucky-draw",
+   "inputs": {
+    "click": "label[for=ldjoin2]"
+   },
+   "expected": {
+    "checkedRadio": "ldjoin2",
+    "visiblePanel": ".ld-jpanel2",
+    "jsListeners": "none (CSS :checked)"
+   },
+   "evidence": [
+    "ev_19a18c14fa2c5656c940288a9931f6db4b717282bb0f299db6667e1ac22e21c7"
+   ],
+   "how": "observed + listener inspection"
+  },
+  {
+   "id": "TV-064",
+   "feature": "xmLuckyDraw.copy.rejected",
+   "page": "/vi/xm-lucky-draw",
+   "inputs": {
+    "click": ".ld-copy",
+    "clipboard": "writeText rejects (no permission)"
+   },
+   "expected": {
+    "isOkClass": false
+   },
+   "evidence": [
+    "ev_69287b3839e3b0cc2c97d730771661dd5001e941401b49001c4bedf329ecbbe4"
+   ],
+   "how": "observed: wait for .is-ok timed out after 3000 ms"
+  },
+  {
+   "id": "TV-065",
+   "feature": "xmLuckyDraw.copy.ok",
+   "page": "/vi/xm-lucky-draw",
+   "inputs": {
+    "click": ".ld-copy",
+    "clipboard": "writeText resolves"
+   },
+   "expected": {
+    "isOkClassMs": 1800,
+    "copiedText": "BCGLOBAL",
+    "label": "Đã chép"
+   },
+   "evidence": [
+    "ev_19a18c14fa2c5656c940288a9931f6db4b717282bb0f299db6667e1ac22e21c7"
+   ],
+   "how": "verbatim bc-ld-js"
+  },
+  {
+   "id": "TV-066",
+   "feature": "xmLuckyDraw.video",
+   "page": "/vi/xm-lucky-draw",
+   "inputs": {
+    "click": ".ld-vid[data-v=2lIVW3ZmeAA]",
+    "thenKey": "Escape"
+   },
+   "expected": {
+    "dialog": "Video hướng dẫn visible",
+    "bodyOverflow": "hidden",
+    "afterEscape": "#ld-vbox hidden, frame emptied, overflow restored",
+    "youtubeRequest": "none observed (iframe src about:blank + data-src)"
+   },
+   "evidence": [
+    "ev_19a18c14fa2c5656c940288a9931f6db4b717282bb0f299db6667e1ac22e21c7"
+   ],
+   "how": "observed"
+  },
+  {
+   "id": "TV-067",
+   "feature": "xmLuckyDraw.eligibility",
+   "page": "content",
+   "inputs": {
+    "depositUsd": 100,
+    "lotsStandard": 0.5,
+    "lotsUltraLow": 0,
+    "product": "GOLD",
+    "code": "BCGLOBAL",
+    "within": "01/10–31/10/2026 23:59 VN"
+   },
+   "expected": {
+    "eligible": true
+   },
+   "evidence": [
+    "ev_19a18c14fa2c5656c940288a9931f6db4b717282bb0f299db6667e1ac22e21c7"
+   ],
+   "how": "content rule (4 conditions all required; 0.5 lot Standard OR 1.5 lot Ultra Low)"
+  },
+  {
+   "id": "TV-068",
+   "feature": "xmLuckyDraw.eligibility",
+   "page": "content",
+   "inputs": {
+    "depositUsd": 99,
+    "lotsStandard": 5,
+    "product": "GOLD",
+    "code": "BCGLOBAL"
+   },
+   "expected": {
+    "eligible": false
+   },
+   "evidence": [
+    "ev_19a18c14fa2c5656c940288a9931f6db4b717282bb0f299db6667e1ac22e21c7"
+   ],
+   "how": "content rule"
+  },
+  {
+   "id": "TV-069",
+   "feature": "xmLuckyDraw.eligibility",
+   "page": "content",
+   "inputs": {
+    "depositUsd": 500,
+    "lotsStandard": 0.4,
+    "lotsUltraLow": 1.4,
+    "product": "FX",
+    "code": "BCGLOBAL"
+   },
+   "expected": {
+    "eligible": false
+   },
+   "evidence": [
+    "ev_19a18c14fa2c5656c940288a9931f6db4b717282bb0f299db6667e1ac22e21c7"
+   ],
+   "how": "content rule"
+  },
+  {
+   "id": "TV-070",
+   "feature": "lamboea.featureTabs",
+   "page": "/vi/lamboea",
+   "inputs": {
+    "action": "click Tracker"
+   },
+   "expected": {
+    "selectedTab": "tracker"
+   },
+   "evidence": [
+    "ev_a417847ed044e6619792cef16b664b6145a64865176a01075f8c9920611d5c42"
+   ],
+   "how": "observed"
+  },
+  {
+   "id": "TV-071",
+   "feature": "lamboea.featureTabs",
+   "page": "/vi/lamboea",
+   "inputs": {
+    "action": "ArrowRight on Tracker"
+   },
+   "expected": {
+    "selectedTab": "accounts"
+   },
+   "evidence": [
+    "ev_a417847ed044e6619792cef16b664b6145a64865176a01075f8c9920611d5c42"
+   ],
+   "how": "observed"
+  },
+  {
+   "id": "TV-072",
+   "feature": "lamboea.featureTabs",
+   "page": "/vi/lamboea",
+   "inputs": {
+    "action": "ArrowRight on Tài Khoản"
+   },
+   "expected": {
+    "selectedTab": "terminal (wraps)"
+   },
+   "evidence": [
+    "ev_a417847ed044e6619792cef16b664b6145a64865176a01075f8c9920611d5c42"
+   ],
+   "how": "observed"
+  },
+  {
+   "id": "TV-073",
+   "feature": "lamboea.agentSteps",
+   "page": "/vi/lamboea",
+   "inputs": {
+    "action": "click step 3"
+   },
+   "expected": {
+    "result": "step 3 selected, image 3 visible"
+   },
+   "evidence": [
+    "ev_a417847ed044e6619792cef16b664b6145a64865176a01075f8c9920611d5c42"
+   ],
+   "how": "observed"
+  },
+  {
+   "id": "TV-074",
+   "feature": "lamboea.agentSteps",
+   "page": "/vi/lamboea",
+   "inputs": {
+    "action": "ArrowDown on step 3"
+   },
+   "expected": {
+    "result": "step 4"
+   },
+   "evidence": [
+    "ev_a417847ed044e6619792cef16b664b6145a64865176a01075f8c9920611d5c42"
+   ],
+   "how": "observed"
+  },
+  {
+   "id": "TV-075",
+   "feature": "lamboea.agentSteps",
+   "page": "/vi/lamboea",
+   "inputs": {
+    "action": "End on step 4"
+   },
+   "expected": {
+    "result": "step 5"
+   },
+   "evidence": [
+    "ev_a417847ed044e6619792cef16b664b6145a64865176a01075f8c9920611d5c42"
+   ],
+   "how": "observed"
+  },
+  {
+   "id": "TV-076",
+   "feature": "lamboea.agentSteps",
+   "page": "/vi/lamboea",
+   "inputs": {
+    "action": "ArrowRight on step 5"
+   },
+   "expected": {
+    "result": "step 1 (wraps)"
+   },
+   "evidence": [
+    "ev_a417847ed044e6619792cef16b664b6145a64865176a01075f8c9920611d5c42"
+   ],
+   "how": "observed"
+  },
+  {
+   "id": "TV-077",
+   "feature": "bonus.xmTicket.cashback",
+   "page": "/vi/bonus/xm-doi-ticket-nhan-backcash",
+   "inputs": {
+    "volumeUsd": 2000000
+   },
+   "expected": {
+    "cashbackUsd": 9
+   },
+   "evidence": [
+    "ev_9e6e555336d2eb3d771fc8c357b5946042047c698f62f67f182022b6c4b988b1"
+   ],
+   "how": "content example verbatim"
+  },
+  {
+   "id": "TV-078",
+   "feature": "bonus.xmTicket.cashback",
+   "page": "/vi/bonus/xm-doi-ticket-nhan-backcash",
+   "inputs": {
+    "volumeUsd": 23000000
+   },
+   "expected": {
+    "cashbackUsd": 269
+   },
+   "evidence": [
+    "ev_9e6e555336d2eb3d771fc8c357b5946042047c698f62f67f182022b6c4b988b1"
+   ],
+   "how": "content example verbatim"
+  },
+  {
+   "id": "TV-079",
+   "feature": "bonus.xmTicket.cashback",
+   "page": "/vi/bonus/xm-doi-ticket-nhan-backcash",
+   "inputs": {
+    "volumeUsd": 3000000
+   },
+   "expected": {
+    "cashbackUsd": 19
+   },
+   "evidence": [
+    "ev_9e6e555336d2eb3d771fc8c357b5946042047c698f62f67f182022b6c4b988b1"
+   ],
+   "how": "derived from content tier table"
+  },
+  {
+   "id": "TV-080",
+   "feature": "bonus.xmTicket.cashback",
+   "page": "/vi/bonus/xm-doi-ticket-nhan-backcash",
+   "inputs": {
+    "volumeUsd": 40000000
+   },
+   "expected": {
+    "cashbackUsd": 549
+   },
+   "evidence": [
+    "ev_9e6e555336d2eb3d771fc8c357b5946042047c698f62f67f182022b6c4b988b1"
+   ],
+   "how": "derived from content tier table"
+  },
+  {
+   "id": "TV-081",
+   "feature": "bonus.xmTicket.cashback",
+   "page": "/vi/bonus/xm-doi-ticket-nhan-backcash",
+   "inputs": {
+    "volumeUsd": 44000000
+   },
+   "expected": {
+    "cashbackUsd": 629
+   },
+   "evidence": [
+    "ev_9e6e555336d2eb3d771fc8c357b5946042047c698f62f67f182022b6c4b988b1"
+   ],
+   "how": "derived from content tier table"
+  },
+  {
+   "id": "TV-082",
+   "feature": "bonus.xmTicket.cashback",
+   "page": "/vi/bonus/xm-doi-ticket-nhan-backcash",
+   "inputs": {
+    "volumeUsd": 400000
+   },
+   "expected": {
+    "cashbackUsd": 3
+   },
+   "evidence": [
+    "ev_9e6e555336d2eb3d771fc8c357b5946042047c698f62f67f182022b6c4b988b1"
+   ],
+   "how": "derived from content tier table"
+  },
+  {
+   "id": "TV-083",
+   "feature": "bonus.xmTicket.cashback",
+   "page": "/vi/bonus/xm-doi-ticket-nhan-backcash",
+   "inputs": {
+    "volumeUsd": 800000
+   },
+   "expected": {
+    "cashbackUsd": 3
+   },
+   "evidence": [
+    "ev_9e6e555336d2eb3d771fc8c357b5946042047c698f62f67f182022b6c4b988b1"
+   ],
+   "how": "derived; AMBIGUOUS in source (0–1.2M tier credits max 400K = 1 ticket)"
+  },
+  {
+   "id": "TV-084",
+   "feature": "bonus.vantageX3",
+   "page": "/vi/bonus/vantage-levelup-x3-diem-thuong",
+   "inputs": {
+    "vcEarned": 500
+   },
+   "expected": {
+    "vcAfterX3": 1500
+   },
+   "evidence": [
+    "ev_989b10db69fea5dd62949d741b11758e2067cf17eae04b77c35e21224abbc186"
+   ],
+   "how": "content example"
+  },
+  {
+   "id": "TV-085",
+   "feature": "bonus.vantageX3.vcRate",
+   "page": "/vi/bonus/vantage-levelup-x3-diem-thuong",
+   "inputs": {
+    "notionalUsd": 1000000
+   },
+   "expected": {
+    "vc": 100
+   },
+   "evidence": [
+    "ev_989b10db69fea5dd62949d741b11758e2067cf17eae04b77c35e21224abbc186"
+   ],
+   "how": "content: 1 VC per 10,000 USD notional"
+  },
+  {
+   "id": "TV-086",
+   "feature": "bonus.mobileBar",
+   "page": "/vi/bonus/vantage-levelup-x3-diem-thuong @390px",
+   "inputs": {
+    "viewport": 390
+   },
+   "expected": {
+    "fixedBar": "#bnp-mbar visible with CTA \"Đăng Ký Nhận X3\" → https://forms.gle/5ixd8B16eyNa1p3ZA",
+    "htmlPaddingBottom": "104px",
+    "riskBar": "hidden"
+   },
+   "evidence": [
+    "ev_17e9e27c2887718019abba3b964ac754d6c4677e4f6e77f2c7a532c47aa2c034"
+   ],
+   "how": "observed + CSS (max-width:1023.98px)"
+  },
+  {
+   "id": "TV-087",
+   "feature": "bonus.hub.counts",
+   "page": "/vi/bonus",
+   "inputs": {},
+   "expected": {
+    "liveOffers": 2,
+    "brokersWithOffers": 2,
+    "endedVi": 3,
+    "endedEn": 1
+   },
+   "evidence": [
+    "ev_df59aa594475e7742ce86ba133687a68badc84d9ed39d65d6e203b3ffeeb90c2",
+    "ev_0047749f877965d62b1c1a9bc3cda67d8f080cfa9aa71c895780980fe302c3cc"
+   ],
+   "how": "observed"
+  }
+ ]
+}

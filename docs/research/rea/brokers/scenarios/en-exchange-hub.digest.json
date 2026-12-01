@@ -1,0 +1,160 @@
+{
+ "evidence_id": "ev_f3df3b080ebd91103dacdb66a779e5ef3ed327da464f8db60deebb32c595e8fa",
+ "steps": [
+  {
+   "i": 0,
+   "id": "scenario_start",
+   "action": "goto_start",
+   "outcome": "completed",
+   "ms": 1294,
+   "url": "https://backcom.io/en/exchange",
+   "hits": [
+    "- text: Search exchanges",
+    "- button \"Backcom.io Score\" [pressed]",
+    "- text: 9 of 9 exchanges",
+    "- paragraph: \"Why: 60% of fees, the highest share in the table.\"",
+    "- button \"Futures · taker 0.05%\" [pressed]",
+    "- definition: 60% of fees on Bitunix, Gate.io & Kucoin",
+    "- paragraph: 60% of fees — $300 from Bitunix, instant",
+    "- paragraph: 60% of fees — $100 from Gate.io, daily + $200 from Backcom.io, every Monday",
+    "- paragraph: 60% of fees — $300 from Kucoin, daily",
+    "- paragraph: 50% of fees — $250 from BingX, daily",
+    "- paragraph: 50% of fees — $100 from Bitget, daily + $150 from Backcom.io, every Monday",
+    "- paragraph: 50% of fees — $250 from Backcom.io, every Monday"
+   ]
+  },
+  {
+   "i": 1,
+   "id": "wait-hub",
+   "action": "wait_for",
+   "outcome": "completed",
+   "ms": 63,
+   "url": "https://backcom.io/en/exchange",
+   "hits": [
+    "- text: Search exchanges",
+    "- button \"Backcom.io Score\" [pressed]",
+    "- text: 9 of 9 exchanges",
+    "- paragraph: \"Why: 60% of fees, the highest share in the table.\"",
+    "- button \"Futures · taker 0.05%\" [pressed]",
+    "- definition: 60% of fees on Bitunix, Gate.io & Kucoin",
+    "- paragraph: 60% of fees — $300 from Bitunix, instant",
+    "- paragraph: 60% of fees — $100 from Gate.io, daily + $200 from Backcom.io, every Monday",
+    "- paragraph: 60% of fees — $300 from Kucoin, daily",
+    "- paragraph: 50% of fees — $250 from BingX, daily",
+    "- paragraph: 50% of fees — $100 from Bitget, daily + $150 from Backcom.io, every Monday",
+    "- paragraph: 50% of fees — $250 from Backcom.io, every Monday"
+   ]
+  },
+  {
+   "i": 2,
+   "id": "sort-fast",
+   "action": "click",
+   "outcome": "completed",
+   "ms": 79,
+   "url": "https://backcom.io/en/exchange",
+   "hits": [
+    "- text: Search exchanges",
+    "- button \"Fastest payout\" [pressed]",
+    "- text: 9 of 9 exchanges",
+    "- paragraph: \"Why: 60% of fees, the highest share in the table.\"",
+    "- button \"Futures · taker 0.05%\" [pressed]",
+    "- definition: 60% of fees on Bitunix, Gate.io & Kucoin",
+    "- paragraph: 60% of fees — $300 from Bitunix, instant",
+    "- paragraph: 60% of fees — $100 from Gate.io, daily + $200 from Backcom.io, every Monday",
+    "- paragraph: 60% of fees — $300 from Kucoin, daily",
+    "- paragraph: 50% of fees — $250 from BingX, daily",
+    "- paragraph: 50% of fees — $100 from Bitget, daily + $150 from Backcom.io, every Monday",
+    "- paragraph: 50% of fees — $250 from Backcom.io, every Monday"
+   ]
+  },
+  {
+   "i": 3,
+   "id": "filter-two",
+   "action": "click",
+   "outcome": "completed",
+   "ms": 48,
+   "url": "https://backcom.io/en/exchange",
+   "hits": [
+    "- text: Search exchanges",
+    "- button \"Fastest payout\" [pressed]",
+    "- button \"Two payouts\" [pressed]",
+    "- text: 4 of 9 exchanges",
+    "- paragraph: \"Why: 60% of fees, the highest share in the table.\"",
+    "- button \"Futures · taker 0.05%\" [pressed]",
+    "- definition: 60% of fees on Bitunix, Gate.io & Kucoin",
+    "- paragraph: 60% of fees — $300 from Bitunix, instant",
+    "- paragraph: 60% of fees — $100 from Gate.io, daily + $200 from Backcom.io, every Monday",
+    "- paragraph: 60% of fees — $300 from Kucoin, daily",
+    "- paragraph: 50% of fees — $250 from BingX, daily",
+    "- paragraph: 50% of fees — $100 from Bitget, daily + $150 from Backcom.io, every Monday"
+   ]
+  },
+  {
+   "i": 4,
+   "id": "rate-maker",
+   "action": "click",
+   "outcome": "completed",
+   "ms": 66,
+   "url": "https://backcom.io/en/exchange",
+   "hits": [
+    "- text: Search exchanges",
+    "- button \"Fastest payout\" [pressed]",
+    "- button \"Two payouts\" [pressed]",
+    "- text: 4 of 9 exchanges",
+    "- paragraph: \"Why: 60% of fees, the highest share in the table.\"",
+    "- button \"Futures · maker 0.02%\" [pressed]",
+    "- definition: 60% of fees on Bitunix, Gate.io & Kucoin",
+    "- paragraph: 60% of fees — $120 from Bitunix, instant",
+    "- paragraph: 60% of fees — $40 from Gate.io, daily + $80 from Backcom.io, every Monday",
+    "- paragraph: 60% of fees — $120 from Kucoin, daily",
+    "- paragraph: 50% of fees — $100 from BingX, daily",
+    "- paragraph: 50% of fees — $40 from Bitget, daily + $60 from Backcom.io, every Monday"
+   ]
+  },
+  {
+   "i": 5,
+   "id": "p6",
+   "action": "wait_for_timeout",
+   "outcome": "completed",
+   "ms": 531,
+   "url": "https://backcom.io/en/exchange",
+   "hits": [
+    "- text: Search exchanges",
+    "- button \"Fastest payout\" [pressed]",
+    "- button \"Two payouts\" [pressed]",
+    "- text: 4 of 9 exchanges",
+    "- paragraph: \"Why: 60% of fees, the highest share in the table.\"",
+    "- button \"Futures · maker 0.02%\" [pressed]",
+    "- definition: 60% of fees on Bitunix, Gate.io & Kucoin",
+    "- paragraph: 60% of fees — $120 from Bitunix, instant",
+    "- paragraph: 60% of fees — $40 from Gate.io, daily + $80 from Backcom.io, every Monday",
+    "- paragraph: 60% of fees — $120 from Kucoin, daily",
+    "- paragraph: 50% of fees — $100 from BingX, daily",
+    "- paragraph: 50% of fees — $40 from Bitget, daily + $60 from Backcom.io, every Monday"
+   ]
+  }
+ ],
+ "network": [
+  "1x step0 GET document https://backcom.io/en/exchange -> 200",
+  "1x step0 GET script https://backcom.io/_next/static/chunks/310vm2bl3xxpt.js -> 200",
+  "1x step0 GET script https://backcom.io/_next/static/chunks/2mcpr3o7h01t_.js -> 200",
+  "1x step0 GET script https://backcom.io/_next/static/chunks/06wssonxhfb4y.js -> 200",
+  "1x step0 GET script https://backcom.io/_next/static/chunks/3rmsgflx555q8.js -> 200",
+  "1x step0 GET script https://backcom.io/_next/static/chunks/turbopack-3whsdrr2fvuze.js -> 200",
+  "1x step0 GET script https://backcom.io/_next/static/chunks/3oydny16h041t.js -> 200",
+  "1x step0 GET script https://backcom.io/_next/static/chunks/34ns1_wdcmu68.js -> 200",
+  "1x step0 GET script https://backcom.io/_next/static/chunks/3zpv-smfm7y5p.js -> 200",
+  "1x step0 GET script https://backcom.io/_next/static/chunks/3uav081ov7jhd.js -> 200",
+  "1x step0 GET script https://backcom.io/_next/static/chunks/0mq4pou7nkrw4.js -> 200",
+  "1x step0 GET script https://backcom.io/_next/static/chunks/13rijh0hajla5.js -> 200",
+  "1x step0 GET script https://backcom.io/_next/static/chunks/42ujrnudpb9f-.js -> 200",
+  "1x step0 GET script https://backcom.io/_next/static/chunks/3faf37ryzdd1g.js -> 200",
+  "1x step0 GET script https://backcom.io/cdn-cgi/challenge-platform/scripts/jsd/main.js -> 302",
+  "1x step0 GET script https://backcom.io/cdn-cgi/challenge-platform/h/g/scripts/jsd/b9d4778be3d9/main.js -> 200",
+  "1x step0 GET other https://backcom.io/wp-content/uploads/2025/05/backcom_icon.svg -> 200",
+  "1x step0 POST xhr https://backcom.io/cdn-cgi/challenge-platform/h/g/jsd/oneshot/b9d4778be3d9/0.39562031601855996:1796092232:MOj9EjnDZqfeAKayg8OMlGWYd8eHIiX3rbzg05uQvI8/a62f2bccac88d7bb -> 200",
+  "1x step1 GET fetch https://backcom.io/cdn-cgi/trace -> 200",
+  "1x step2 POST ping https://www.google-analytics.com/g/collect -> 204"
+ ],
+ "networkCount": 63
+}

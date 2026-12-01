@@ -1,0 +1,350 @@
+{
+ "area": "blog",
+ "generated": "2026-12-01",
+ "origin": "https://backcom.io",
+ "api": [
+  {
+   "id": "post-rating.get",
+   "method": "GET",
+   "path": "/api/post-rating",
+   "query": {
+    "path": "root-relative post path, encodeURIComponent, e.g. /vi/gdp-la-gi-gdp-my-anh-huong-thi-truong"
+   },
+   "requestOptions": {
+    "cache": "no-store"
+   },
+   "calledBy": "BlogRating (1lx-8m-cmp77l.js module 53993), once per path per page (memoised Map)",
+   "when": "Only on posts whose SSR passes a rating record (score/count)",
+   "response200": {
+    "success": true,
+    "data": {
+     "count": "int>=0",
+     "sum": "number>=0"
+    }
+   },
+   "response400": {
+    "success": false,
+    "message": "badPath",
+    "data": null,
+    "when": "path missing, not starting with \"/\", equal to \"/\", or containing \"?\""
+   },
+   "headers": {
+    "content-type": "application/json",
+    "cache-control": "no-store"
+   },
+   "cors": {
+    "allowOrigin": null,
+    "preflight": "204, allow: GET, HEAD, OPTIONS, POST, no Access-Control-Allow-* headers",
+    "result": "cross-origin calls blocked; rebuild must host its own endpoint"
+   },
+   "observed": true,
+   "evidence": [
+    "H",
+    "C",
+    "SM",
+    "SK",
+    "file:ev/http-probes.txt"
+   ]
+  },
+  {
+   "id": "post-rating.post",
+   "method": "POST",
+   "path": "/api/post-rating",
+   "headers": {
+    "Content-Type": "application/json"
+   },
+   "body": {
+    "path": "string",
+    "stars": "int 0..5 (0 = clear)",
+    "voter": "localStorage.bc_voter, /^[A-Za-z0-9_-]{16,64}$/ (generated 32 hex chars)"
+   },
+   "response200": {
+    "data": {
+     "count": "int",
+     "sum": "number"
+    }
+   },
+   "calledBy": "BlogRating onChange",
+   "observed": false,
+   "note": "Not sent during research (would write a real vote). Static evidence only.",
+   "evidence": [
+    "J",
+    "file:src/1lx-8m-cmp77l.pretty.js:401-427"
+   ]
+  }
+ ],
+ "checkerEmbed": {
+  "note": "Embedded checker on VI posts (locked:false) calls these; EN posts (locked:true) call nothing. All probed GETs return 503 {\"error\":\"notConfigured\"} with no CORS headers (2026-12-01).",
+  "calls": [
+   {
+    "method": "GET",
+    "path": "/api/checkers/exness/symbols",
+    "when": "mount (unlocked only)",
+    "response": {
+     "groups": [
+      {
+       "key": "string",
+       "symbols": [
+        "string"
+       ]
+      }
+     ]
+    },
+    "observedLive": "503 {\"error\":\"notConfigured\"}"
+   },
+   {
+    "method": "GET",
+    "path": "/api/checkers/exness/calc",
+    "query": {
+     "type": "account type",
+     "symbol": "instrument"
+    },
+    "response": {
+     "multipliers": {
+      "common": "number",
+      "common advanced": "number",
+      "bronze": "number",
+      "silver": "number",
+      "gold": "number",
+      "brilliant": "number"
+     }
+    },
+    "observedLive": "503 {\"error\":\"notConfigured\"}"
+   },
+   {
+    "method": "GET",
+    "path": "/api/checkers/exness/backcom",
+    "query": {
+     "account": "/^\\d{6,}$/"
+    },
+    "response": {
+     "linked": "boolean",
+     "fallback": {
+      "processedRebateUsd": "number|null",
+      "rewardUsd": "number|null",
+      "volumeLots": "number|null"
+     }
+    },
+    "observedLive": "not called"
+   },
+   {
+    "method": "GET",
+    "path": "/api/checkers/exness/rewards",
+    "query": {
+     "account": "string"
+    },
+    "response": {
+     "rewards": {
+      "total": "number",
+      "totalLots": "number",
+      "lastPayment": {
+       "date": "string",
+       "amount": "number"
+      },
+      "pending": {
+       "volumeLots": "number",
+       "countOrders": "number"
+      }
+     }
+    },
+    "observedLive": "not called"
+   },
+   {
+    "method": "GET",
+    "path": "/api/checkers/exness/rewards-daily",
+    "query": {
+     "account": "string"
+    },
+    "response": {
+     "daily": [
+      {
+       "date": "string",
+       "reward": "number",
+       "lots": "number"
+      }
+     ]
+    },
+    "observedLive": "not called"
+   },
+   {
+    "method": "POST",
+    "path": "/api/checkers/exness/email",
+    "body": {
+     "email": "string<=254"
+    },
+    "response": {
+     "affiliation": "boolean",
+     "accounts": [
+      "string"
+     ]
+    },
+    "observedLive": "not called"
+   },
+   {
+    "method": "GET",
+    "path": "/api/checkers/exness/transactions",
+    "query": {
+     "account": "string",
+     "from": "YYYY-MM-DD",
+     "to": "YYYY-MM-DD"
+    },
+    "observedLive": "not called"
+   },
+   {
+    "method": "GET",
+    "path": "/api/checkers/xm/profiles",
+    "observedLive": "not called"
+   },
+   {
+    "method": "GET",
+    "path": "/api/checkers/xm/check",
+    "observedLive": "not called"
+   },
+   {
+    "method": "GET",
+    "path": "/api/checkers/vantage/lookup",
+    "observedLive": "not called"
+   }
+  ],
+  "errorCodes": {
+   "notConfigured": "errNotConfigured",
+   "badInput": "err",
+   "tooMany": "errTooMany",
+   "unreachable": "errConn",
+   "badResponse": "errBadResponse",
+   "upstreamError": "err"
+  },
+  "evidence": [
+   "L",
+   "A",
+   "SK",
+   "H",
+   "file:ev/http-probes.txt",
+   "file:src/1lyj9-zvj8xkp.pretty.js"
+  ]
+ },
+ "staticButNotObservedOnBlog": [
+  {
+   "method": "GET?",
+   "path": "/api/checkers/exness/symbols",
+   "chunk": "_next/static/chunks/1lyj9-zvj8xkp.js",
+   "note": "checker tool (tools area); embedded checker on blog posts is locked, no request observed",
+   "evidence": [
+    "L",
+    "A",
+    "SK",
+    "H"
+   ]
+  },
+  {
+   "method": "POST?",
+   "path": "/api/checkers/exness/email",
+   "chunk": "_next/static/chunks/1lyj9-zvj8xkp.js",
+   "evidence": [
+    "L",
+    "A"
+   ]
+  },
+  {
+   "method": "GET?",
+   "path": "/api/checkers/xm/profiles",
+   "chunk": "_next/static/chunks/2e4iq69amhffm.js",
+   "evidence": [
+    "L",
+    "A"
+   ]
+  }
+ ],
+ "documents": [
+  {
+   "pattern": "/{lang}/blog",
+   "query": {
+    "q": "search text (trimmed)",
+    "pg": "int >= 2"
+   },
+   "perPage": 9,
+   "outOfRange": 404
+  },
+  {
+   "pattern": "/{lang}/blog/page/{n}",
+   "redirect": "301 -> /{lang}/blog?pg={n}"
+  },
+  {
+   "pattern": "/{lang}/blog/{category}",
+   "query": {
+    "thi-truong": "forex|crypto"
+   },
+   "perPage": 10,
+   "ignoredQuery": [
+    "q",
+    "pg"
+   ]
+  },
+  {
+   "pattern": "/{lang}/blog/{category}/page/{n}",
+   "query": {
+    "thi-truong": "forex|crypto"
+   },
+   "page1": "301 -> base",
+   "outOfRange": 404
+  },
+  {
+   "pattern": "/{lang}/author/{slug}",
+   "perPage": 12,
+   "paginatedAuthors": [
+    "mrdat",
+    "bermouth"
+   ],
+   "unpaginatedAuthors": [
+    "backcom",
+    "jack"
+   ]
+  },
+  {
+   "pattern": "/{lang}/author/{slug}/page/{n}",
+   "page1": "301 -> base",
+   "outOfRange": 404
+  },
+  {
+   "pattern": "/{lang}/{post-slug}",
+   "type": "article"
+  }
+ ],
+ "thirdParty": [
+  {
+   "url": "https://www.facebook.com/sharer/sharer.php?u={url}",
+   "kind": "share link"
+  },
+  {
+   "url": "https://t.me/share/url?url={url}&text={title}",
+   "kind": "share link"
+  },
+  {
+   "url": "https://twitter.com/intent/tweet?url={url}&text={title}",
+   "kind": "share link"
+  },
+  {
+   "url": "https://www.youtube-nocookie.com/embed/{id}?feature=oembed",
+   "kind": "iframe embed in 30 posts"
+  },
+  {
+   "url": "https://go.backcom.io/{broker}?utm_source=web-{lang}&utm_medium={blog_post_ad|blog_archive_ad|blog_post_brokers}&utm_campaign=broker-{broker}[&utm_content=ad-{a|b|c|d}]",
+   "kind": "tracked broker links"
+  },
+  {
+   "url": "https://app.backcom.io/{lang}/register",
+   "kind": "app CTA"
+  }
+ ],
+ "globalNotBlog": [
+  {
+   "method": "GET",
+   "path": "/cdn-cgi/trace",
+   "note": "fetched on every page by the shared layout (Cloudflare); not blog-owned",
+   "evidence": [
+    "H"
+   ]
+  }
+ ],
+ "navigationModel": "Full document navigations only; no RSC/prefetch requests observed (scenarios SL, SC; HAR H)."
+}

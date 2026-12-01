@@ -1,0 +1,169 @@
+{
+ "slug": "consistency-rule-la-gi-trade-quy",
+ "lang": "vi",
+ "url": "/vi/consistency-rule-la-gi-trade-quy",
+ "title": "Consistency Rule Là Gì? Cách Tính Quy Tắc Nhất Quán Khi Trade Quỹ Và Cách Không Bị Giữ Payout",
+ "seoTitle": "Consistency Rule Là Gì? Cách Tính Khi Trade Quỹ",
+ "description": "Consistency rule là gì trong trade quỹ? Công thức ngày lãi lớn nhất trên tổng lợi nhuận, ngưỡng 30–50%, quỹ nào áp dụng và cách không bị giữ payout.",
+ "excerpt": "Bài giải thích consistency rule bằng số liệu đọc ngày 16/10/2026 từ help center chính chủ của FTMO,…",
+ "category": "trade-quy",
+ "categoryName": "Trade Quỹ",
+ "categories": [
+  "trade-quy",
+  "forex"
+ ],
+ "tags": [
+  "Forex"
+ ],
+ "author": "bermouth",
+ "reviewer": "",
+ "published": "2026-10-17",
+ "updated": "2026-10-19",
+ "publishedAt": "2026-10-17T00:00:00+00:00",
+ "updatedAt": "2026-10-19T09:25:44+00:00",
+ "readingMinutes": 12,
+ "cover": "/assets/img/posts/uploads/2026/10/consistency-rule-la-gi-thumbnail.webp",
+ "coverAlt": "Consistency rule là gì? Cách tính quy tắc nhất quán khi trade quỹ và cách không bị giữ payout",
+ "coverCard": "/assets/img/posts/uploads/2026/10/consistency-rule-la-gi-thumbnail-768x432.webp",
+ "summaryLabel": "Tóm tắt",
+ "summary": "Bài giải thích consistency rule bằng số liệu đọc ngày 16/10/2026 từ help center chính chủ của FTMO, FundedNext và E8, kèm bảng ngưỡng 15–50% của 7 quỹ ghi rõ mức xác minh từng dòng. Trader nhận luôn công thức tính ngược tổng lợi nhuận cần đạt để không bị giữ payout.",
+ "toc": [
+  {
+   "id": "consistency_rule_la_gi_va_vi_sao_prop_firm_ap_dung",
+   "text": "Consistency Rule Là Gì Và Vì Sao Prop Firm Áp Dụng?",
+   "level": 2
+  },
+  {
+   "id": "best_day_rule_consistency_score_va_lan_doi_ten_cua_ftmo_tu_12102026",
+   "text": "Best Day Rule, Consistency Score Và Lần Đổi Tên Của FTMO Từ 12/10/2026",
+   "level": 3
+  },
+  {
+   "id": "cach_tinh_consistency_rule_cong_thuc_va_vi_du_3_nguong_30_40_50",
+   "text": "Cách Tính Consistency Rule: Công Thức Và Ví Dụ 3 Ngưỡng 30%, 40%, 50%",
+   "level": 2
+  },
+  {
+   "id": "ngay_thua_lo_lam_score_tang_ba_kieu_mau_so_can_phan_biet",
+   "text": "Ngày Thua Lỗ Làm Score Tăng: Ba Kiểu Mẫu Số Cần Phân Biệt",
+   "level": 3
+  },
+  {
+   "id": "consistency_rule_o_giai_doan_thi_va_giai_doan_funded_khac_nhau_theo_tung_quy",
+   "text": "Consistency Rule Ở Giai Đoạn Thi Và Giai Đoạn Funded: Khác Nhau Theo Từng Quỹ",
+   "level": 2
+  },
+  {
+   "id": "consistency_rule_fundednext_nhanh_cfd_stellar_khac_nhanh_futures_ra_sao",
+   "text": "Consistency Rule FundedNext: Nhánh CFD Stellar Khác Nhánh Futures Ra Sao",
+   "level": 3
+  },
+  {
+   "id": "quy_nao_ap_dung_consistency_rule_bang_so_sanh_7_quy_pho_bien",
+   "text": "Quỹ Nào Áp Dụng Consistency Rule? Bảng So Sánh 7 Quỹ Phổ Biến",
+   "level": 2
+  },
+  {
+   "id": "vi_pham_consistency_rule_thi_sao_khong_chay_tai_khoan_nhung_payout_bi_giu",
+   "text": "Vi Phạm Consistency Rule Thì Sao? Không Cháy Tài Khoản Nhưng Payout Bị Giữ",
+   "level": 2
+  },
+  {
+   "id": "cach_lap_ke_hoach_loi_nhuan_de_khong_vi_pham_quy_tac_nhat_quan",
+   "text": "Cách Lập Kế Hoạch Lợi Nhuận Để Không Vi Phạm Quy Tắc Nhất Quán",
+   "level": 2
+  },
+  {
+   "id": "cau_hoi_thuong_gap_ve_consistency_rule",
+   "text": "Câu Hỏi Thường Gặp Về Consistency Rule",
+   "level": 2
+  },
+  {
+   "id": "vi_pham_quy_tac_nhat_quan_co_bi_chay_tai_khoan_khong",
+   "text": "Vi Phạm Quy Tắc Nhất Quán Có Bị Cháy Tài Khoản Không?",
+   "level": 3
+  },
+  {
+   "id": "ftmo_co_consistency_rule_khong",
+   "text": "FTMO Có Consistency Rule Không?",
+   "level": 3
+  },
+  {
+   "id": "cach_tinh_consistency_rule_khi_co_ngay_thua_lo_the_nao",
+   "text": "Cách Tính Consistency Rule Khi Có Ngày Thua Lỗ Thế Nào?",
+   "level": 3
+  },
+  {
+   "id": "quy_nao_khong_co_consistency_rule",
+   "text": "Quỹ Nào Không Có Consistency Rule?",
+   "level": 3
+  },
+  {
+   "id": "consistency_rule_fundednext_ap_cho_tai_khoan_nao",
+   "text": "Consistency Rule FundedNext Áp Cho Tài Khoản Nào?",
+   "level": 3
+  },
+  {
+   "id": "ket_luan_tinh_nguoc_truoc_khi_rut_de_khong_bi_giu_payout",
+   "text": "Kết Luận: Tính Ngược Trước Khi Rút Để Không Bị Giữ Payout",
+   "level": 2
+  }
+ ],
+ "html": "<p>Một ngày lãi $1.800 tưởng là tin vui, nhưng ở một số prop firm, chính ngày đó có thể khiến payout bị giữ. <strong>Consistency rule là gì</strong> mà một phiên giao dịch thành công lại ảnh hưởng đến quyền rút tiền của trader?</p>\n<p>Tiếng Việt thường gọi đây là <strong>quy tắc nhất quán</strong>. FTMO từng dùng tên <strong>best day rule</strong>, còn <strong>consistency rule FundedNext</strong> thay đổi theo từng loại tài khoản. Hiểu <strong>cách tính consistency rule</strong> giúp trader biết cần thêm bao nhiêu lợi nhuận trước khi gửi yêu cầu rút.</p>\n<p>Trong bài viết này, BackComTrader sẽ giải thích công thức, tính thử các ngưỡng 30%, 40% và 50%, rồi đối chiếu điều kiện của bảy quỹ.</p>\n<h2 id=\"consistency_rule_la_gi_va_vi_sao_prop_firm_ap_dung\">Consistency Rule Là Gì Và Vì Sao Prop Firm Áp Dụng?</h2>\n<figure><img width=\"1024\" height=\"576\" src=\"/assets/img/posts/uploads/2026/10/consistency-rule-la-gi-co-che-1024x576.webp\" alt=\"Consistency rule là gì: giới hạn tỷ trọng ngày lãi cao nhất trên tổng lợi nhuận và ba lý do prop firm áp dụng quy tắc này\" loading=\"lazy\" decoding=\"async\"><figcaption>Consistency Rule Là Gì Và Vì Sao Prop Firm Áp Dụng?</figcaption></figure>\n<p><strong>Consistency rule là gì?</strong> Đây là quy tắc giới hạn phần lợi nhuận mà ngày giao dịch tốt nhất được phép đóng góp vào tổng lợi nhuận, thường tính bằng tỷ lệ phần trăm.</p>\n<p>Quy tắc nhất quán trade quỹ tập trung vào <strong>cách lợi nhuận được tạo ra theo ngày</strong>.</p>\n<p>Prop firm đặt quy tắc này vì ba lý do chính:</p>\n<ul><li><strong>Đánh giá khả năng lặp lại kết quả:</strong> Nhiều ngày có lãi cho quỹ thêm dữ liệu để xem kết quả đến từ cách giao dịch ổn định hay chỉ một phiên bất thường.</li><li><strong>Kiểm soát điều kiện trả thưởng:</strong> Quỹ cần xác định trader đã đáp ứng toàn bộ trading objective trước khi công nhận kết quả hoặc xử lý payout.</li><li><strong>Khuyến khích phân bổ lợi nhuận:</strong> Khi một ngày chiếm tỷ trọng quá lớn, trader cần tạo thêm lợi nhuận ở những ngày khác để đưa tỷ lệ về mức cho phép.</li></ul>\n<p>Trader mới tìm hiểu mô hình cấp vốn có thể đọc trước bài <a href=\"/vi/trade-quy-la-gi-prop-trading\">trade quỹ là gì và mô hình prop trading</a>.</p>\n<h3 id=\"best_day_rule_consistency_score_va_lan_doi_ten_cua_ftmo_tu_12102026\">Best Day Rule, Consistency Score Và Lần Đổi Tên Của FTMO Từ 12/10/2026</h3>\n<p><strong>Best day rule</strong> là tên FTMO dùng trước đây và E8 vẫn dùng trong tài liệu trợ giúp.</p>\n<p>FTMO công bố rằng từ <strong>09:00 ngày 12/10/2026</strong>, đơn 1-Step mới áp dụng tên <em>Consistency Rule</em> và mẫu số <strong>tổng lợi nhuận, gồm cả ngày lỗ</strong>. Đơn tạo trước mốc này tiếp tục theo best day rule, với mẫu số <em>Positive Days’ Profit</em> — tổng lợi nhuận của những ngày có lãi. FTMO cũng nêu quy định mới cho các Rewards Account được hợp nhất từ ngày 12/10/2026.</p>\n<p>Cả hai phiên bản của FTMO 1-Step dùng ngưỡng <strong>50%</strong> ở giai đoạn thi và funded; FTMO 2-Step không có rule này. Chi tiết thay đổi nằm trong <a href=\"https://ftmo.oanda.com/blog/trading-updates/trading-update-8-oct-2026/\" target=\"_blank\" rel=\"noopener noreferrer\">thông báo giao dịch ngày 08/10/2026 của FTMO</a>. Trader có đơn cũ có thể đối chiếu thêm <a href=\"https://ftmo.oanda.com/faq/how-does-the-best-day-rule-50-work-in-ftmo-challenge-1-step/\" target=\"_blank\" rel=\"noopener noreferrer\">FAQ Best Day Rule 50% của FTMO</a>.</p>\n<h2 id=\"cach_tinh_consistency_rule_cong_thuc_va_vi_du_3_nguong_30_40_50\">Cách Tính Consistency Rule: Công Thức Và Ví Dụ 3 Ngưỡng 30%, 40%, 50%</h2>\n<figure><img width=\"1024\" height=\"576\" src=\"/assets/img/posts/uploads/2026/10/cach-tinh-consistency-rule-vi-du-1024x576.webp\" alt=\"Cách tính consistency rule: best day chia tổng lợi nhuận nhân 100, ví dụ ba ngày 1.500, 1.200 và 1.800 USD cho tổng 4.500 USD vừa đạt ngưỡng 40%\" loading=\"lazy\" decoding=\"async\"><figcaption>Cách Tính Consistency Rule: Công Thức Và Ví Dụ 3 Ngưỡng 30%, 40%, 50%</figcaption></figure>\n<p><strong>Cách tính consistency rule</strong> bắt đầu bằng việc tìm ngày có lợi nhuận cao nhất và mẫu số đúng theo điều khoản của gói. Với quỹ dùng tổng lợi nhuận ròng, công thức là:</p>\n<blockquote><p data-align=\"center\"><strong>Consistency score (%) = Lợi nhuận ngày tốt nhất ÷ Tổng lợi nhuận × 100</strong></p>\n</blockquote>\n<p>FundedNext công bố phép tính này cho payout On-Demand của Stellar 2-Step và Stellar Lite.</p>\n<figure><div data-block=\"table\"><table><thead><tr><th data-align=\"center\">Ngày</th><th data-align=\"center\">Lãi trong ngày (USD)</th><th data-align=\"center\">Tổng lợi nhuận (USD)</th><th data-align=\"center\">Score</th><th data-align=\"left\">Ngưỡng 40%</th></tr></thead><tbody><tr><td data-align=\"center\">Ngày 1</td><td data-align=\"center\">1.500</td><td data-align=\"center\">1.500</td><td data-align=\"center\">100%</td><td data-align=\"left\">Chưa đạt</td></tr><tr><td data-align=\"center\">Ngày 2</td><td data-align=\"center\">1.200</td><td data-align=\"center\">2.700</td><td data-align=\"center\">55,56%</td><td data-align=\"left\">Chưa đạt</td></tr><tr><td data-align=\"center\">Ngày 3</td><td data-align=\"center\">1.800</td><td data-align=\"center\">4.500</td><td data-align=\"center\">40,00%</td><td data-align=\"left\">Đạt</td></tr></tbody></table>\n</div>\n</figure>\n<p>Sau ngày thứ ba, <strong>$1.800 trở thành best day</strong>, thay cho $1.500 của ngày đầu. Xem công thức và ví dụ tại <a href=\"https://help.fundednext.com/en/articles/15586820-does-fundednext-cfds-offer-on-demand-performance-rewards\" target=\"_blank\" rel=\"noopener noreferrer\">bài On-Demand Performance Rewards của FundedNext</a>.</p>\n<p>Để biết cần đạt tổng lợi nhuận bao nhiêu trước khi xin rút, trader tính ngược từ best day:</p>\n<blockquote><p data-align=\"center\"><strong>Tổng lợi nhuận tối thiểu cần đạt = Lợi nhuận ngày tốt nhất ÷ Ngưỡng</strong></p>\n</blockquote>\n<p>Ở công thức này, ngưỡng 40% được nhập là <strong>0,40</strong>. Giả sử best day là $1.500 và không xuất hiện ngày lãi nào lớn hơn, trader cần tổng lợi nhuận tối thiểu $3.750. Cùng dữ kiện đó, ba ngưỡng cho kết quả khác nhau:</p>\n<figure><div data-block=\"table\"><table><thead><tr><th data-align=\"center\">Ngưỡng</th><th data-align=\"center\">Tổng lợi nhuận tối thiểu khi best day là $1.500 (USD)</th><th data-align=\"center\">Phép tính</th></tr></thead><tbody><tr><td data-align=\"center\">50%</td><td data-align=\"center\">3.000</td><td data-align=\"center\">1.500 ÷ 0,50</td></tr><tr><td data-align=\"center\">40%</td><td data-align=\"center\">3.750</td><td data-align=\"center\">1.500 ÷ 0,40</td></tr><tr><td data-align=\"center\">30%</td><td data-align=\"center\">5.000</td><td data-align=\"center\">1.500 ÷ 0,30</td></tr></tbody></table>\n</div>\n</figure>\n<p>Ngưỡng 30% đòi tổng lợi nhuận cao hơn ngưỡng 50% trong cùng ví dụ.</p>\n<h3 id=\"ngay_thua_lo_lam_score_tang_ba_kieu_mau_so_can_phan_biet\">Ngày Thua Lỗ Làm Score Tăng: Ba Kiểu Mẫu Số Cần Phân Biệt</h3>\n<ul><li><strong>Tổng lợi nhuận ròng:</strong> FundedNext On-Demand và E8 dùng tổng lãi sau khi tính cả ngày thua. Nếu best day giữ nguyên mà tài khoản lỗ thêm, mẫu số giảm và score tăng.</li><li><strong>Positive Days’ Profit:</strong> FTMO 1-Step từ đơn trước 12/10/2026 chỉ cộng kết quả của những ngày có lãi. Ví dụ FTMO công bố chuỗi −$2.000, +$10.000, −$2.000, −$2.000, +$6.000: mẫu số là $16.000, nên best day $10.000 chiếm 62,5%.</li><li><strong>Phần trăm của profit target:</strong> FundedNext Futures Legacy và Flex ở giai đoạn thi so lãi một ngày với <strong>mục tiêu lợi nhuận</strong>, không dùng tổng lãi hiện tại. Nếu vượt, quỹ tính lại target phải đạt.</li></ul>\n<h2 id=\"consistency_rule_o_giai_doan_thi_va_giai_doan_funded_khac_nhau_theo_tung_quy\">Consistency Rule Ở Giai Đoạn Thi Và Giai Đoạn Funded: Khác Nhau Theo Từng Quỹ</h2>\n<figure><img width=\"1024\" height=\"576\" src=\"/assets/img/posts/uploads/2026/10/consistency-rule-thi-vs-funded-1024x576.webp\" alt=\"Consistency rule ở giai đoạn thi và funded: FTMO 1-Step 50%, FundedNext Futures Legacy và Flex 40% khi thi; E8 Signature 35%, Stellar 40% chỉ với payout On-Demand\" loading=\"lazy\" decoding=\"async\"><figcaption>Consistency Rule Ở Giai Đoạn Thi Và Giai Đoạn Funded: Khác Nhau Theo Từng Quỹ</figcaption></figure>\n<p>Quy tắc nhất quán có thể chặn <strong>mốc pass</strong> hoặc <strong>yêu cầu payout</strong>, tùy quỹ kiểm tra ở giai đoạn nào.</p>\n<ul><li><strong>Giai đoạn thi:</strong> FTMO 1-Step áp ngưỡng 50% ngay trong Challenge. Nếu chỉ có hai ngày lãi, hai ngày đó phải gần như ngang nhau để best day không vượt một nửa mẫu số. FundedNext Futures Legacy và Flex áp 40% của profit target. FTMO 2-Step không kiểm consistency rule.</li><li><strong>Giai đoạn funded:</strong> E8 Signature kiểm best day rule 35% khi xin payout. FundedNext Stellar 2-Step và Stellar Lite chỉ kiểm mức 40% khi trader chọn payout On-Demand; chu kỳ rút thông thường không áp điều kiện này.</li></ul>\n<h3 id=\"consistency_rule_fundednext_nhanh_cfd_stellar_khac_nhanh_futures_ra_sao\">Consistency Rule FundedNext: Nhánh CFD Stellar Khác Nhánh Futures Ra Sao</h3>\n<p><strong>Consistency rule FundedNext</strong> gồm những cơ chế khác nhau giữa nhánh CFD Stellar và nhánh Futures. Tài liệu trợ giúp chính chủ, đọc ngày 16/10/2026, phân biệt như sau:</p>\n<ul><li><strong>Stellar 2-Step và Stellar Lite:</strong> Payout theo chu kỳ thường không có rule này. Nếu chọn On-Demand, trader cần tăng trưởng ít nhất 2% và giữ best day ở mức không quá 40% tổng lợi nhuận.</li><li><strong>Stellar Instant:</strong> Không áp consistency rule. Cơ chế On-Demand của gói này dùng mốc tăng trưởng 5% và kiểm tra cuối ngày.</li><li><strong>Futures Legacy và Flex khi thi:</strong> Ngày lãi cao nhất không được vượt 40% profit target ban đầu nếu muốn giữ nguyên target. Với tài khoản $50.000 có target $3.000, ngưỡng ngày là $1.200. Nếu một ngày lãi $1.500, trader không trượt, nhưng target được tính lại thành <strong>$3.750</strong>.</li><li><strong>Futures sau khi funded:</strong> Rapid Pro áp 40% trước khi rút và cần ít nhất ba ngày giao dịch. Direct áp <strong>20% vĩnh viễn</strong>: best day cao nhất từng ghi nhận được mang sang chu kỳ sau.</li></ul>\n<p>Nguồn chi tiết: <a href=\"https://helpfutures.fundednext.com/en/articles/17230245-is-there-any-consistency-rule-to-be-followed-in-the-fundednext-futures-challenge-fundednext-account\" target=\"_blank\" rel=\"noopener noreferrer\">bài consistency rule của FundedNext Futures</a>. Những điều kiện khác của từng gói được trình bày trong <a href=\"/vi/fundednext-review\">review FundedNext</a>.</p>\n<p>Trader đang so cấu trúc challenge có thể đọc thêm bài <a href=\"/vi/thi-quy-1-buoc-hay-2-buoc\">thi quỹ 1 bước hay 2 bước</a>.</p>\n<h2 id=\"quy_nao_ap_dung_consistency_rule_bang_so_sanh_7_quy_pho_bien\">Quỹ Nào Áp Dụng Consistency Rule? Bảng So Sánh 7 Quỹ Phổ Biến</h2>\n<p>Bảng dưới giúp tra ngưỡng, giai đoạn và hệ quả khi chưa đạt.</p>\n<figure><div data-block=\"table\"><table><thead><tr><th data-align=\"left\">Quỹ / gói</th><th data-align=\"center\">Ngưỡng</th><th data-align=\"left\">Giai đoạn áp dụng</th><th data-align=\"left\">Khi chưa đạt</th><th data-align=\"left\">Xác minh</th></tr></thead><tbody><tr><td data-align=\"left\"><strong>FTMO 2-Step</strong></td><td data-align=\"center\">Không có</td><td data-align=\"left\">—</td><td data-align=\"left\">—</td><td data-align=\"left\">Chính chủ</td></tr><tr><td data-align=\"left\"><strong>FTMO 1-Step</strong></td><td data-align=\"center\">50%; mẫu số tùy ngày tạo đơn</td><td data-align=\"left\">Thi và funded</td><td data-align=\"left\">Trade tiếp trước khi pass hoặc rút</td><td data-align=\"left\">Chính chủ</td></tr><tr><td data-align=\"left\"><strong>FundedNext Stellar 2-Step / Lite</strong></td><td data-align=\"center\">40%</td><td data-align=\"left\">Funded, chỉ payout On-Demand</td><td data-align=\"left\">Chưa đủ điều kiện request</td><td data-align=\"left\">Chính chủ</td></tr><tr><td data-align=\"left\"><strong>FundedNext Stellar Instant</strong></td><td data-align=\"center\">Không có</td><td data-align=\"left\">—</td><td data-align=\"left\">—</td><td data-align=\"left\">Chính chủ</td></tr><tr><td data-align=\"left\"><strong>FundedNext Futures Legacy / Flex</strong></td><td data-align=\"center\">40% profit target</td><td data-align=\"left\">Thi</td><td data-align=\"left\">Target được tính lại</td><td data-align=\"left\">Chính chủ</td></tr><tr><td data-align=\"left\"><strong>FundedNext Futures Rapid Pro</strong></td><td data-align=\"center\">40%</td><td data-align=\"left\">Funded, trước khi rút</td><td data-align=\"left\">Trade tiếp tới khi đạt</td><td data-align=\"left\">Chính chủ</td></tr><tr><td data-align=\"left\"><strong>FundedNext Futures Direct</strong></td><td data-align=\"center\">20% vĩnh viễn</td><td data-align=\"left\">Funded, trước khi rút</td><td data-align=\"left\">Trade tiếp tới khi đạt</td><td data-align=\"left\">Chính chủ</td></tr><tr><td data-align=\"left\"><strong>E8 Signature</strong></td><td data-align=\"center\">35%</td><td data-align=\"left\">Performance, khi xin payout</td><td data-align=\"left\">Giữ quyền request tới khi đạt</td><td data-align=\"left\">Chính chủ</td></tr><tr><td data-align=\"left\"><strong>E8 One</strong></td><td data-align=\"center\">40%</td><td data-align=\"left\">Performance, khi xin payout</td><td data-align=\"left\">Trade tiếp tới khi đạt</td><td data-align=\"left\">Chính chủ</td></tr><tr><td data-align=\"left\"><strong>FundingPips 1-Step / 2-Step</strong></td><td data-align=\"center\">35%</td><td data-align=\"left\">Chỉ payout On-Demand</td><td data-align=\"left\">Hoãn payout</td><td data-align=\"left\">Nguồn thứ cấp</td></tr><tr><td data-align=\"left\"><strong>FundingPips Zero</strong></td><td data-align=\"center\">15%</td><td data-align=\"left\">Mọi payout</td><td data-align=\"left\">Hoãn payout</td><td data-align=\"left\">Nguồn thứ cấp</td></tr><tr><td data-align=\"left\"><strong>Maven Instant</strong></td><td data-align=\"center\">20%</td><td data-align=\"left\">Điều kiện rút</td><td data-align=\"left\">Hoãn rút</td><td data-align=\"left\">Nguồn thứ cấp</td></tr><tr><td data-align=\"left\"><strong>The5ers</strong></td><td data-align=\"center\">Không áp trên gói chính</td><td data-align=\"left\">—</td><td data-align=\"left\">—</td><td data-align=\"left\">Nguồn thứ cấp</td></tr><tr><td data-align=\"left\"><strong>Alpha Capital</strong></td><td data-align=\"center\">40%</td><td data-align=\"left\">Chỉ payout On-Demand</td><td data-align=\"left\">Hoãn payout</td><td data-align=\"left\">Nguồn thứ cấp</td></tr></tbody></table>\n</div>\n</figure>\n<p><strong>Số liệu đối chiếu trang chính chủ FTMO, FundedNext và E8 ngày 16/10/2026. Các dòng FundingPips, Maven, The5ers và Alpha theo nguồn thứ cấp. Luật quỹ có thể đổi nhanh; trader cần kiểm lại đúng gói trên trang chính chủ của quỹ trước khi thi hoặc rút.</strong></p>\n<p>Cột Xác minh trong bảng quan trọng vì chỉ một khác biệt về gói hoặc loại payout đã làm thay đổi kết luận.</p>\n<p>Nếu đang tìm tài khoản <strong>không áp consistency rule</strong>, trader cũng cần phân biệt các trường hợp:</p>\n<ul><li>FTMO 2-Step và FundedNext Stellar Instant không áp, theo tài liệu chính chủ.</li><li><strong>FundedNext Futures Rapid Daily</strong> không áp ở cả hai giai đoạn; Legacy và Flex không áp sau khi funded, theo tài liệu chính chủ.</li><li>The5ers không áp trên các chương trình chính, theo nguồn thứ cấp.</li><li><strong>Maven tiêu chuẩn 1/2/3-Step</strong> không hiển thị rule này trên thông tin sản phẩm được nguồn thứ cấp tổng hợp.</li></ul>\n<p>Với E8 và Maven, trader có thể xem thêm <a href=\"/vi/quy-e8-markets-review\">review quỹ E8 Markets</a> và <a href=\"/vi/quy-maven-trading-review\">review Maven Trading</a>, rồi đối chiếu điều khoản hiện hành của gói mình quan tâm.</p>\n<h2 id=\"vi_pham_consistency_rule_thi_sao_khong_chay_tai_khoan_nhung_payout_bi_giu\">Vi Phạm Consistency Rule Thì Sao? Không Cháy Tài Khoản Nhưng Payout Bị Giữ</h2>\n<p>Với các quy định được FTMO, FundedNext và E8 công bố, <strong>vượt tỷ lệ chưa phải breach làm mất tài khoản</strong>. Trong thời gian giao dịch thêm, các giới hạn daily loss và drawdown vẫn có hiệu lực.</p>\n<blockquote><p>Vượt ngưỡng consistency rule ở FTMO, E8 và FundedNext không tự làm cháy tài khoản. Trader cần tiếp tục giao dịch cho đến khi đáp ứng mốc pass hoặc payout của gói. Cố tình chia nhỏ một giao dịch thắng để né best day rule có thể bị quỹ xem là lách luật.</p>\n</blockquote>\n<p>Ví dụ E8 công bố bốn ngày có kết quả <strong>+$1.100, +$1.500, +$900 và −$400</strong>. Tổng lợi nhuận còn $3.100, trong khi best day $1.500 chiếm hơn ngưỡng 35% cho phép. Nếu best day không tăng, tổng phải đạt khoảng <strong>$4.286</strong> trước khi trader có thể yêu cầu rút.</p>\n<p>E8 còn nêu hai điểm dễ bị bỏ sót:</p>\n<ul><li><strong>Giao dịch bị xem là chia nhỏ để lách rule:</strong> Quỹ có thể gộp lợi nhuận của cùng một ý tưởng giao dịch về một ngày khi đánh giá best day.</li><li><strong>Sau payout:</strong> E8 đặt lại “Current Best Day” và “Current Performance”. Kỳ tiếp theo tính trên lợi nhuận mới; cơ chế này khác tài khoản Direct của FundedNext Futures.</li></ul>\n<p>Tham khảo trực tiếp: <a href=\"https://intercom.help/e8/en/articles/11865587-35-best-day-rule\" target=\"_blank\" rel=\"noopener noreferrer\">bài 35% Best Day Rule của E8</a>.</p>\n<h2 id=\"cach_lap_ke_hoach_loi_nhuan_de_khong_vi_pham_quy_tac_nhat_quan\">Cách Lập Kế Hoạch Lợi Nhuận Để Không Vi Phạm Quy Tắc Nhất Quán</h2>\n<figure><img width=\"1024\" height=\"576\" src=\"/assets/img/posts/uploads/2026/10/ke-hoach-loi-nhuan-nhat-quan-1024x576.webp\" alt=\"Bốn bước lập kế hoạch lợi nhuận theo quy tắc nhất quán: xác nhận ngưỡng, chia đều ngày lãi, tính ngược trước khi rút và theo dõi best day\" loading=\"lazy\" decoding=\"async\"><figcaption>Cách Lập Kế Hoạch Lợi Nhuận Để Không Vi Phạm Quy Tắc Nhất Quán</figcaption></figure>\n<p>Tuân thủ quy tắc nhất quán bắt đầu từ ba con số: ngưỡng của gói, best day hiện tại và mẫu số mà quỹ sử dụng. Trader có thể kiểm tra theo bốn bước:</p>\n<ol><li><strong>Xác nhận đúng điều khoản:</strong> Tra bảng để định vị gói, sau đó mở trang quỹ kiểm ngưỡng, giai đoạn áp dụng và mẫu số. Đặc biệt với FTMO 1-Step, cần biết đơn được tạo trước hay từ mốc 12/10/2026.</li><li><strong>Chia mục tiêu thành nhiều ngày:</strong> Nếu chỉ tính các ngày có lãi và lợi nhuận được chia đều, ngưỡng 40% cần ít nhất ba ngày; ngưỡng 30% cần ít nhất bốn ngày.</li><li><strong>Tính ngược trước khi request:</strong> Khi tổng hiện tại thấp hơn kết quả, trader chưa nên xem mình đã đủ điều kiện rút. Mỗi ngày lãi mới cũng cần được kiểm tra vì nó có thể trở thành best day mới.</li><li><strong>Theo dõi score sau ngày lãi lớn:</strong> Với mẫu số là tổng lợi nhuận ròng, ngày thua tiếp theo có thể đẩy score lên dù best day không đổi.</li></ol>\n<p><strong>Lưu ý:</strong> Một “ngày” được chốt theo giờ của quỹ. FTMO dùng mốc <strong>00:00 CE(S)T</strong>, tương ứng khoảng <strong>05:00 sáng giờ Việt Nam khi châu Âu dùng giờ hè</strong> và <strong>06:00 khi dùng giờ đông</strong>.</p>\n<p>Bài <a href=\"/vi/quan-ly-rui-ro-trade-quy\">quản lý rủi ro khi trade quỹ</a> trình bày cách đặt giới hạn theo ngày trước khi trader tăng thêm giao dịch để cải thiện score.</p>\n<h2 id=\"cau_hoi_thuong_gap_ve_consistency_rule\">Câu Hỏi Thường Gặp Về Consistency Rule</h2>\n<div data-block=\"faq\"><details open><summary><h3 id=\"vi_pham_quy_tac_nhat_quan_co_bi_chay_tai_khoan_khong\">Vi Phạm Quy Tắc Nhất Quán Có Bị Cháy Tài Khoản Không?</h3>\n</summary><div data-role=\"answer\"><p>Không tự động bị cháy. Theo tài liệu FTMO, FundedNext và E8 đọc ngày 16/10/2026, vượt ngưỡng quy tắc nhất quán khiến trader phải giao dịch tiếp trước khi được pass hoặc xin payout. FundedNext Futures Legacy và Flex ở vòng thi có thể bị tính lại profit target.</p>\n</div>\n</details>\n<details><summary><h3 id=\"ftmo_co_consistency_rule_khong\">FTMO Có Consistency Rule Không?</h3>\n</summary><div data-role=\"answer\"><p>Có ở FTMO 1-Step, với ngưỡng 50% trong giai đoạn thi và funded; FTMO 2-Step không áp. FTMO đổi từ best day rule sang consistency rule cho đơn 1-Step mới tạo từ 09:00 ngày 12/10/2026, đồng thời đổi mẫu số sang tổng lợi nhuận. Đơn cũ tiếp tục dùng Positive Days’ Profit.</p>\n</div>\n</details>\n<details><summary><h3 id=\"cach_tinh_consistency_rule_khi_co_ngay_thua_lo_the_nao\">Cách Tính Consistency Rule Khi Có Ngày Thua Lỗ Thế Nào?</h3>\n</summary><div data-role=\"answer\"><p>Điều đó phụ thuộc vào mẫu số. Cách tính consistency rule dùng tổng lợi nhuận ròng sẽ tính cả ngày thua, nên mẫu số giảm và tỷ lệ của best day tăng. FTMO 1-Step theo best day rule cũ chỉ cộng các ngày có lãi vào Positive Days’ Profit.</p>\n</div>\n</details>\n<details><summary><h3 id=\"quy_nao_khong_co_consistency_rule\">Quỹ Nào Không Có Consistency Rule?</h3>\n</summary><div data-role=\"answer\"><p>Theo tài liệu chính chủ đọc ngày 16/10/2026, <strong>FTMO 2-Step, FundedNext Stellar Instant và FundedNext Futures Rapid Daily</strong> không áp rule này. FundedNext Futures Legacy và Flex cũng không áp sau khi funded. Theo nguồn thứ cấp, The5ers không áp trên các chương trình chính.</p>\n</div>\n</details>\n<details><summary><h3 id=\"consistency_rule_fundednext_ap_cho_tai_khoan_nao\">Consistency Rule FundedNext Áp Cho Tài Khoản Nào?</h3>\n</summary><div data-role=\"answer\"><p>Consistency rule FundedNext bên CFD áp 40% cho Stellar 2-Step và Stellar Lite khi chọn payout On-Demand; Stellar Instant không áp. Bên Futures, Legacy và Flex chịu ngưỡng 40% của profit target khi thi. Sau khi funded, Rapid Pro áp 40%, Direct áp 20% vĩnh viễn, còn Rapid Daily và Legacy/Flex không áp.</p>\n</div>\n</details>\n</div>\n<h2 id=\"ket_luan_tinh_nguoc_truoc_khi_rut_de_khong_bi_giu_payout\">Kết Luận: Tính Ngược Trước Khi Rút Để Không Bị Giữ Payout</h2>\n<p>Hiểu <strong>consistency rule là gì</strong> giúp trader phân biệt một ngày lãi lớn với một lần vi phạm làm mất tài khoản.</p>\n<p>Để tuân thủ quy tắc nhất quán, hãy xác nhận chính sách đang có hiệu lực, chia mục tiêu theo nhiều ngày giao dịch và tính ngược tổng lợi nhuận cần đạt từ best day.</p>\n<p>Trước khi xin rút, trader có thể đọc tiếp bài <a href=\"/vi/payout-quy-cach-rut-tien-ty-le-chia\">payout quỹ: cách rút tiền và tỷ lệ chia</a> và <a href=\"/vi/7-loi-thi-quy-truot-challenge\">7 lỗi khiến trader trượt challenge</a>.</p>\n<blockquote><p><strong>Disclaimer:</strong> Nội dung được BackComTrader tổng hợp từ trang trợ giúp chính thức của FTMO, FundedNext, E8 và nguồn thứ cấp được ghi rõ, nhằm cung cấp thông tin tham khảo; đây không phải lời khuyên đầu tư hay khuyến nghị mua challenge. Quy định có thể thay đổi sau ngày 16/10/2026. Trader cần kiểm tra điều khoản chính chủ của tài khoản trước khi thi hoặc yêu cầu rút tiền.</p>\n</blockquote>\n<aside data-block=\"top-brokers\" aria-label=\"Top sàn Forex uy tín 2026\"><p data-role=\"badge\">★ Đề xuất</p>\n<p data-role=\"title\">Top sàn Forex uy tín 2026</p>\n<ul><li><a href=\"https://go.backcom.io/exness\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/01/exness.webp\" alt=\"Exness\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Exness</strong><span data-role=\"rating\">4.9</span><span data-role=\"label\">100% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://go.backcom.io/xm\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/12/xm.webp\" alt=\"XM\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>XM</strong><span data-role=\"rating\">4.8</span><span data-role=\"label\">90% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://go.backcom.io/hfm\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/05/hfm.webp\" alt=\"HFM\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>HFM</strong><span data-role=\"rating\">4.7</span><span data-role=\"label\">100% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://go.backcom.io/vantage\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/03/idQAXq_VIl_logos.webp\" alt=\"Vantage\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Vantage</strong><span data-role=\"rating\">4.6</span><span data-role=\"label\">100% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://ic.com/?camp=95095\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/08/ICMarkets.webp\" alt=\"IC Markets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>IC Markets</strong><span data-role=\"rating\">4.6</span><span data-role=\"label\">Hoàn phí $4 / lot</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://vtm.pro/la5-com/vi/0kpZyuRX\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/04/vtmarkets.webp\" alt=\"VTMarkets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>VTMarkets</strong><span data-role=\"rating\">4.5</span><span data-role=\"label\">100% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://go.backcom.io/ecmarkets\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/04/ec-markets.webp\" alt=\"ECMarkets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>ECMarkets</strong><span data-role=\"rating\">4.4</span><span data-role=\"label\">100% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://ultgo.com/la-com/ENGLISH/BX0KiiF3\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/12/ultima.webp\" alt=\"Ultima\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Ultima</strong><span data-role=\"rating\">4.4</span><span data-role=\"label\">100% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li></ul>\n</aside>",
+ "faq": [
+  {
+   "q": "Vi Phạm Quy Tắc Nhất Quán Có Bị Cháy Tài Khoản Không?",
+   "a": "Không tự động bị cháy. Theo tài liệu FTMO, FundedNext và E8 đọc ngày 16/10/2026, vượt ngưỡng quy tắc nhất quán khiến trader phải giao dịch tiếp trước khi được pass hoặc xin payout. FundedNext Futures Legacy và Flex ở vòng thi có thể bị tính lại profit target."
+  },
+  {
+   "q": "FTMO Có Consistency Rule Không?",
+   "a": "Có ở FTMO 1-Step, với ngưỡng 50% trong giai đoạn thi và funded; FTMO 2-Step không áp. FTMO đổi từ best day rule sang consistency rule cho đơn 1-Step mới tạo từ 09:00 ngày 12/10/2026, đồng thời đổi mẫu số sang tổng lợi nhuận. Đơn cũ tiếp tục dùng Positive Days’ Profit."
+  },
+  {
+   "q": "Cách Tính Consistency Rule Khi Có Ngày Thua Lỗ Thế Nào?",
+   "a": "Điều đó phụ thuộc vào mẫu số. Cách tính consistency rule dùng tổng lợi nhuận ròng sẽ tính cả ngày thua, nên mẫu số giảm và tỷ lệ của best day tăng. FTMO 1-Step theo best day rule cũ chỉ cộng các ngày có lãi vào Positive Days’ Profit."
+  },
+  {
+   "q": "Quỹ Nào Không Có Consistency Rule?",
+   "a": "Theo tài liệu chính chủ đọc ngày 16/10/2026, FTMO 2-Step, FundedNext Stellar Instant và FundedNext Futures Rapid Daily không áp rule này. FundedNext Futures Legacy và Flex cũng không áp sau khi funded. Theo nguồn thứ cấp, The5ers không áp trên các chương trình chính."
+  },
+  {
+   "q": "Consistency Rule FundedNext Áp Cho Tài Khoản Nào?",
+   "a": "Consistency rule FundedNext bên CFD áp 40% cho Stellar 2-Step và Stellar Lite khi chọn payout On-Demand; Stellar Instant không áp. Bên Futures, Legacy và Flex chịu ngưỡng 40% của profit target khi thi. Sau khi funded, Rapid Pro áp 40%, Direct áp 20% vĩnh viễn, còn Rapid Daily và Legacy/Flex không áp."
+  }
+ ],
+ "related": [
+  "quy-oanda-prop-trader-chuyen-ftmo",
+  "so-sanh-ftmo-va-the5ers-nen-chon-quy",
+  "scaling-plan-la-gi-tang-von-quy"
+ ],
+ "alternates": {
+  "vi": "/vi/consistency-rule-la-gi-trade-quy",
+  "en": "/en/prop-firm-consistency-rule-guide"
+ },
+ "blocks": [
+  "faq",
+  "table",
+  "top-brokers"
+ ],
+ "source": "https://backcom.io/vi/consistency-rule-la-gi-trade-quy",
+ "listReadingMinutes": 12,
+ "images": [
+  "/assets/img/posts/uploads/2026/10/consistency-rule-la-gi-co-che-1024x576.webp",
+  "/assets/img/posts/uploads/2026/10/cach-tinh-consistency-rule-vi-du-1024x576.webp",
+  "/assets/img/posts/uploads/2026/10/consistency-rule-thi-vs-funded-1024x576.webp",
+  "/assets/img/posts/uploads/2026/10/ke-hoach-loi-nhuan-nhat-quan-1024x576.webp",
+  "/assets/img/posts/uploads/2026/01/exness.webp",
+  "/assets/img/posts/uploads/2025/12/xm.webp",
+  "/assets/img/posts/uploads/2025/05/hfm.webp",
+  "/assets/img/posts/uploads/2026/03/idQAXq_VIl_logos.webp",
+  "/assets/img/posts/uploads/2026/08/ICMarkets.webp",
+  "/assets/img/posts/uploads/2026/04/vtmarkets.webp",
+  "/assets/img/posts/uploads/2026/04/ec-markets.webp",
+  "/assets/img/posts/uploads/2025/12/ultima.webp"
+ ],
+ "rating": {
+  "score": 0,
+  "count": 0
+ }
+}

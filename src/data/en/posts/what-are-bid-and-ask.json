@@ -1,0 +1,227 @@
+{
+ "slug": "what-are-bid-and-ask",
+ "lang": "en",
+ "url": "/en/what-are-bid-and-ask",
+ "title": "What Are Bid And Ask? How Bid, Ask And Spread Work In Forex",
+ "seoTitle": "What Are Bid And Ask? A Simple Guide + 3 Ways To Cut Cost",
+ "description": "What are bid and ask? Bid is your sell price, Ask your buy price, the gap is the spread. Which price fills which order, and 3 ways to cut your cost.",
+ "excerpt": "Every Forex platform quotes two prices at once: Bid is what you can sell at, Ask is what…",
+ "category": "knowledge",
+ "categoryName": "Trading Basics",
+ "categories": [
+  "knowledge",
+  "forex"
+ ],
+ "tags": [
+  "Forex"
+ ],
+ "author": "mrdat",
+ "reviewer": "",
+ "published": "2026-08-27",
+ "updated": "2026-09-03",
+ "publishedAt": "2026-08-27T07:02:45+00:00",
+ "updatedAt": "2026-09-03T05:17:57+00:00",
+ "readingMinutes": 12,
+ "cover": "/assets/img/posts/uploads/2026/08/what-are-bid-and-ask-768x432.webp",
+ "coverAlt": "What Are Bid and Ask? How Bid, Ask and Spread Work in Forex",
+ "coverCard": "/assets/img/posts/uploads/2026/08/what-are-bid-and-ask-300x169.webp",
+ "summaryLabel": "Summary",
+ "summary": "Every Forex platform quotes two prices at once: Bid is what you can sell at, Ask is what you pay to buy, and the gap between them is the spread charged on every trade. Here is which price fills which order, why MT4 hides one of them, and three ways to cut that cost.",
+ "toc": [
+  {
+   "id": "what_is_the_bid_price_how_to_read_bid_in_forex",
+   "text": "What Is the Bid Price? How to Read Bid in Forex",
+   "level": 2
+  },
+  {
+   "id": "bid_price_definition",
+   "text": "Bid Price Definition",
+   "level": 3
+  },
+  {
+   "id": "when_do_you_meet_the_bid_price",
+   "text": "When Do You Meet the Bid Price?",
+   "level": 3
+  },
+  {
+   "id": "what_is_the_ask_price_how_to_read_ask_in_forex",
+   "text": "What Is the Ask Price? How to Read Ask in Forex",
+   "level": 2
+  },
+  {
+   "id": "ask_price_definition",
+   "text": "Ask Price Definition",
+   "level": 3
+  },
+  {
+   "id": "when_do_you_meet_the_ask_price",
+   "text": "When Do You Meet the Ask Price?",
+   "level": 3
+  },
+  {
+   "id": "bid_and_ask_which_price_applies_to_which_order",
+   "text": "Bid and Ask: Which Price Applies to Which Order?",
+   "level": 2
+  },
+  {
+   "id": "why_does_the_mt4mt5_chart_show_only_one_price",
+   "text": "Why Does the MT4/MT5 Chart Show Only One Price?",
+   "level": 3
+  },
+  {
+   "id": "bid_and_ask_on_pending_orders",
+   "text": "Bid and Ask on Pending Orders",
+   "level": 3
+  },
+  {
+   "id": "reading_bid_and_ask_in_market_watch",
+   "text": "Reading Bid and Ask in Market Watch",
+   "level": 3
+  },
+  {
+   "id": "when_bid_and_ask_move_while_you_click",
+   "text": "When Bid and Ask Move While You Click",
+   "level": 3
+  },
+  {
+   "id": "bid_and_ask_on_gold_indices_and_cfds",
+   "text": "Bid and Ask on Gold, Indices and CFDs",
+   "level": 3
+  },
+  {
+   "id": "how_bid_and_ask_create_the_spread",
+   "text": "How Bid and Ask Create the Spread",
+   "level": 2
+  },
+  {
+   "id": "the_formula_ask_-_bid",
+   "text": "The Formula: Ask − Bid",
+   "level": 3
+  },
+  {
+   "id": "a_worked_example_on_eurusd",
+   "text": "A Worked Example on EUR/USD",
+   "level": 3
+  },
+  {
+   "id": "what_the_spread_means_for_your_results",
+   "text": "What the Spread Means for Your Results",
+   "level": 3
+  },
+  {
+   "id": "why_the_bid_and_ask_gap_changes",
+   "text": "Why the Bid and Ask Gap Changes",
+   "level": 2
+  },
+  {
+   "id": "fixed_vs_variable_spread_-_the_short_version",
+   "text": "Fixed vs Variable Spread — The Short Version",
+   "level": 3
+  },
+  {
+   "id": "3_ways_to_cut_the_cost_of_the_bid_and_ask_gap",
+   "text": "3 Ways to Cut the Cost of the Bid and Ask Gap",
+   "level": 2
+  },
+  {
+   "id": "1_trade_when_liquidity_is_deep",
+   "text": "1. Trade When Liquidity Is Deep",
+   "level": 3
+  },
+  {
+   "id": "2_compare_total_cost_not_just_the_spread",
+   "text": "2. Compare Total Cost, Not Just the Spread",
+   "level": 3
+  },
+  {
+   "id": "3_add_a_rebate_on_top",
+   "text": "3. Add a Rebate on Top",
+   "level": 3
+  },
+  {
+   "id": "conclusion",
+   "text": "Conclusion",
+   "level": 2
+  },
+  {
+   "id": "frequently_asked_questions",
+   "text": "Frequently Asked Questions",
+   "level": 2
+  },
+  {
+   "id": "what_do_bid_and_ask_mean",
+   "text": "What Do Bid and Ask Mean?",
+   "level": 3
+  },
+  {
+   "id": "is_bid_or_ask_higher",
+   "text": "Is Bid or Ask Higher?",
+   "level": 3
+  },
+  {
+   "id": "does_a_buy_order_fill_at_bid_or_ask",
+   "text": "Does a Buy Order Fill at Bid or Ask?",
+   "level": 3
+  },
+  {
+   "id": "why_is_my_position_negative_the_moment_it_opens",
+   "text": "Why Is My Position Negative the Moment It Opens?",
+   "level": 3
+  },
+  {
+   "id": "why_did_the_chart_hit_my_sl_but_the_trade_stayed_open",
+   "text": "Why Did the Chart Hit My SL but the Trade Stayed Open?",
+   "level": 3
+  },
+  {
+   "id": "why_didnt_my_pending_order_trigger",
+   "text": "Why Didn’t My Pending Order Trigger?",
+   "level": 3
+  },
+  {
+   "id": "do_bid_and_ask_exist_outside_forex",
+   "text": "Do Bid and Ask Exist Outside Forex?",
+   "level": 3
+  },
+  {
+   "id": "is_a_tighter_spread_always_better",
+   "text": "Is a Tighter Spread Always Better?",
+   "level": 3
+  }
+ ],
+ "html": "<p>Open MT4, MT5 or any Forex platform and every currency pair shows <strong>two prices at once</strong>. So what are <strong>bid and ask</strong>, why do the buy price and the sell price differ, and how does that gap affect the cost of every order you place?</p>\n<ul><li><strong>Bid:</strong> the price you can <strong>sell</strong> into the market.</li><li><strong>Ask:</strong> the price you pay when you <strong>buy</strong> from the market.</li><li><strong>Spread:</strong> the gap between Ask and Bid.</li></ul>\n<p>This is also why a Forex position almost always opens with a small loss showing immediately. This guide from <strong>BackComTrader</strong> explains bid and ask, how they create the spread, and how to cut that cost.</p>\n<h2 id=\"what_is_the_bid_price_how_to_read_bid_in_forex\">What Is The Bid Price? How To Read Bid In Forex</h2>\n<figure><img width=\"1024\" height=\"576\" src=\"/assets/img/posts/uploads/2026/08/what-is-bid-price-in-forex-1024x576.webp\" alt=\"What bid and ask mean - the Bid price concept in Forex\" loading=\"lazy\" decoding=\"async\"><figcaption>The Bid price explained</figcaption></figure>\n<h3 id=\"bid_price_definition\">Bid Price Definition</h3>\n<p>The <strong>Bid price</strong> is what the market or your broker is willing to <strong>pay</strong> to take a currency pair off your hands. From the trader&#8217;s side, Bid is the <strong>SELL price</strong>.</p>\n<p>Say EUR/USD is quoted <strong>Bid 1.08520 / Ask 1.08532</strong>. Place a SELL order on EUR/USD and it opens at the Bid, 1.08520.</p>\n<p class=\"backcom-note-block\"><strong>Bid = the trader&#8217;s selling price.</strong></p>\n<h3 id=\"when_do_you_meet_the_bid_price\">When Do You Meet The Bid Price?</h3>\n<ol start=\"1\"><li><strong>Opening a SELL:</strong> you expect EUR/USD to fall, hit Sell, and the position fills at the current Bid.</li><li><strong>Closing a BUY:</strong> holding a Buy position means you must sell it back to exit — so a Buy closes at the Bid.</li></ol>\n<p>This explains a situation that confuses almost every new trader: price on the chart looks like it touched Take Profit or Stop Loss, yet the order is still open. The reason is usually that the chart is showing only <em>one</em> of the two prices — covered in detail below.</p>\n<h2 id=\"what_is_the_ask_price_how_to_read_ask_in_forex\">What Is The Ask Price? How To Read Ask In Forex</h2>\n<figure><img width=\"1024\" height=\"576\" src=\"/assets/img/posts/uploads/2026/08/what-is-ask-price-in-forex-1024x576.webp\" alt=\"The Ask price concept in Forex and how it relates to the Bid price\" loading=\"lazy\" decoding=\"async\"><figcaption>The Ask price explained</figcaption></figure>\n<h3 id=\"ask_price_definition\">Ask Price Definition</h3>\n<p>The <strong>Ask price</strong> — sometimes called the <strong>Offer price</strong> — is what the market or broker is willing to <strong>sell</strong> a currency pair to you for. From the trader&#8217;s side, Ask is the <strong>BUY price</strong>.</p>\n<p class=\"backcom-note-block\"><strong>Ask = the trader&#8217;s buying price.</strong></p>\n<p>With the same quote of Bid 1.08520 / Ask 1.08532: hit BUY on EUR/USD and the position opens at <strong>1.08532</strong>, not 1.08520. Under normal conditions the <strong>Ask is always higher than the Bid</strong>, and the distance between them is the spread.</p>\n<h3 id=\"when_do_you_meet_the_ask_price\">When Do You Meet The Ask Price?</h3>\n<ol start=\"1\"><li><strong>Opening a BUY:</strong> buying EUR/USD, GBP/USD, XAU/USD or anything else fills at the Ask.</li><li><strong>Closing a SELL:</strong> a Sell was opened by selling at the Bid, so closing it means buying back — and that trade executes at the Ask.</li></ol>\n<h2 id=\"bid_and_ask_which_price_applies_to_which_order\">Bid And Ask: Which Price Applies To Which Order?</h2>\n<p>This is the single most important rule to take away. The table includes Take Profit and Stop Loss — the two places new traders get caught out most:</p>\n<figure><div data-block=\"table\"><table><thead><tr><th>Action</th><th>Price used</th><th>Note</th></tr></thead><tbody><tr><td>Open BUY</td><td><strong>Ask</strong></td><td>You pay the higher price</td></tr><tr><td>Close BUY</td><td><strong>Bid</strong></td><td>Including when TP/SL triggers</td></tr><tr><td>Open SELL</td><td><strong>Bid</strong></td><td>You receive the lower price</td></tr><tr><td>Close SELL</td><td><strong>Ask</strong></td><td>Including when TP/SL triggers</td></tr><tr><td>TP/SL on a BUY</td><td><strong>Bid</strong></td><td>Measured against the Bid line</td></tr><tr><td>TP/SL on a SELL</td><td><strong>Ask</strong></td><td>Measured against the Ask line, usually hidden</td></tr></tbody></table>\n</div>\n</figure>\n<h3 id=\"why_does_the_mt4mt5_chart_show_only_one_price\">Why Does The MT4/MT5 Chart Show Only One Price?</h3>\n<p>By default, candles on MT4 and MT5 are drawn from the <strong>Bid price</strong>. The Ask line is hidden. That is why a SELL position can look like it hit Stop Loss on the chart when it has not — the SL on a SELL is measured against the <strong>Ask</strong>, the price you cannot see.</p>\n<p>To display both prices:</p>\n<ol start=\"1\"><li>Right-click the chart and choose <strong>Properties</strong> (or press F8).</li><li>Open the <strong>Common</strong> tab.</li><li>Tick <strong>Show Ask line</strong> and click OK.</li></ol>\n<p>Once enabled, the gap between the two horizontal lines is your live spread — you can watch it stretch and contract as the market moves. If the two platforms are new to you, see <a href=\"/en/mt4-vs-mt5-differences\">the differences between MT4 and MT5</a>.</p>\n<h3 id=\"bid_and_ask_on_pending_orders\">Bid And Ask On Pending Orders</h3>\n<p>Pending orders are where new traders misplace entries most often. The bid and ask rule does not change — buy orders trigger on the Ask, sell orders on the Bid — but because you type the price in manually, it is easy to reference the wrong line:</p>\n<ul><li><strong>Buy Limit</strong> and <strong>Buy Stop:</strong> trigger when the <strong>Ask</strong> reaches your level.</li><li><strong>Sell Limit</strong> and <strong>Sell Stop:</strong> trigger when the <strong>Bid</strong> reaches your level.</li></ul>\n<p>The consequence is very concrete: you place a Buy Limit exactly on a support level you can see on the chart, the Bid touches it and bounces, but nothing fills. The Ask was still above that support by exactly the spread. On a pair with a 1.2 pip spread, your pending order effectively sits 1.2 pips away from where the chart says it is.</p>\n<p class=\"backcom-note-block\"><strong>Fix:</strong> place buy pendings one spread below the chart level, and sell pendings one spread above resistance.</p>\n<h3 id=\"reading_bid_and_ask_in_market_watch\">Reading Bid And Ask In Market Watch</h3>\n<p>The <strong>Market Watch</strong> window in MT4/MT5 shows only Bid and Ask columns by default. Right-click inside it and select <strong>Spread</strong> to add a third column showing the gap in points — the fastest way to compare cost across instruments before you commit to an order.</p>\n<p>Turn it on and compare EUR/USD, XAU/USD and an exotic pair at the same moment: the bid and ask gap can differ by tens of times. It is the clearest visual proof that liquidity drives cost.</p>\n<p>To judge a broker properly, log that Spread column at four different moments — the Asian session, London, the London–New York overlap, and the instant a major figure prints. The average of those readings is your real cost. Comparing it against the number in the advertising is usually more revealing than any review.</p>\n<h3 id=\"when_bid_and_ask_move_while_you_click\">When Bid And Ask Move While You Click</h3>\n<p>There is always a delay between pressing the button and the broker filling your order. If Bid and Ask shift in that window, two things can happen: <strong>slippage</strong> — the order still fills but at a different price — or a <strong>requote</strong>, where the broker returns a fresh quote and asks whether you accept.</p>\n<p>Both are far more common exactly when the bid and ask gap is stretching: the seconds around a news release, the market open, or thin liquidity. This is the real reason many traders believe a broker is &#8220;manipulating price&#8221;, when the cause sits in the two-way quoting mechanism.</p>\n<h3 id=\"bid_and_ask_on_gold_indices_and_cfds\">Bid And Ask On Gold, Indices And CFDs</h3>\n<figure><img width=\"1024\" height=\"576\" src=\"/assets/img/posts/uploads/2026/08/bid-ask-in-gold-indices-cfds-1024x576.webp\" alt=\"Bid and ask on gold, indices and CFDs - each converts to money differently\" loading=\"lazy\" decoding=\"async\"><figcaption>Bid and ask across gold, indices and CFDs</figcaption></figure>\n<p>The bid and ask principle is identical across every instrument, but <strong>converting it into money is not</strong>:</p>\n<ul><li><strong>Forex:</strong> measured in pips — 1 pip is normally 0.0001, or 0.01 on JPY pairs.</li><li><strong>XAU/USD:</strong> measured directly in USD per ounce, multiplied by contract size.</li><li><strong>Indices and CFDs:</strong> measured in points or ticks — check Tick Size and Tick Value in the Specification panel. See <a href=\"/en/what-is-cfd-trading\">what CFD trading is</a> for the full breakdown.</li></ul>\n<p>The same figure &#8220;0.20&#8221; can mean 2 pips on EUR/USD but 20 USD per lot on gold. Always open the contract specification and check the tick value before estimating what a trade will cost you.</p>\n<h2 id=\"how_bid_and_ask_create_the_spread\">How Bid And Ask Create The Spread</h2>\n<p>Bid, Ask and Spread are not three separate ideas. The spread is formed directly by the distance between the Ask and the Bid.</p>\n<h3 id=\"the_formula_ask_-_bid\">The Formula: Ask − Bid</h3>\n<p class=\"backcom-note-block\"><strong>Spread = Ask − Bid</strong></p>\n<p>For most pairs such as EUR/USD, GBP/USD or AUD/USD: <strong>1 pip = 0.0001</strong> and <strong>10 pipettes = 1 pip</strong>. The bid and ask concept is not unique to Forex — the US Securities and Exchange Commission defines the <a href=\"https://www.investor.gov/introduction-investing/investing-basics/glossary/bid-ask-spread\" target=\"_blank\" rel=\"noopener\">bid-ask spread</a> as the difference between the highest price a buyer will pay and the lowest a seller will accept.</p>\n<h3 id=\"a_worked_example_on_eurusd\">A Worked Example On EUR/USD</h3>\n<p>Suppose EUR/USD shows <strong>Bid 1.10000 / Ask 1.10012</strong>, a spread of 1.2 pips. You open a BUY of 1 lot at the Ask, 1.10012. Immediately afterwards, if the market has not moved at all, the position can only be closed at the Bid, 1.10000:</p>\n<p class=\"backcom-note-block\"><strong>1.10012 − 1.10000 = 1.2 pips → 1.2 × 10 USD = 12 USD</strong></p>\n<p>On 0.1 lot the same trade costs roughly <strong>1.2 USD</strong>. This is exactly why a freshly opened order already shows a small negative — not a platform bug, and not the broker cheating.</p>\n<p>A SELL works the same way in mirror. Open a SELL at the Bid 1.10000 and the position is immediately marked against the Ask 1.10012, so it also starts 1.2 pips down. Whichever direction you take, the bid and ask gap is charged once at entry — you are never billed twice for the same round trip.</p>\n<h3 id=\"what_the_spread_means_for_your_results\">What The Spread Means For Your Results</h3>\n<p>The spread moves your break-even point. The wider it is, the more it costs to open and close, the further price has to travel to get back to flat, and the harder scalpers and day traders are hit.</p>\n<p>A trader running <strong>50 lots a month</strong> at an average spread cost of 10 USD per lot has already paid around <strong>500 USD</strong> — before any market profit or loss. So when you assess a broker, do not stop at leverage and minimum deposit:</p>\n<p class=\"backcom-note-block\"><strong>Real cost = Spread + Commission + Swap − Rebate</strong></p>\n<h2 id=\"why_the_bid_and_ask_gap_changes\">Why The Bid And Ask Gap Changes</h2>\n<figure><img width=\"1024\" height=\"576\" src=\"/assets/img/posts/uploads/2026/08/why-the-bid-ask-gap-changes-1024x576.webp\" alt=\"Factors that make the bid and ask gap change in Forex\" loading=\"lazy\" decoding=\"async\"><figcaption>What moves the gap between Bid and Ask</figcaption></figure>\n<ol start=\"1\"><li><strong>Liquidity and trading session:</strong> deeper liquidity means a tighter Bid – Ask. Majors (EUR/USD, GBP/USD, USD/JPY) are always tighter than exotics, and the London–New York overlap is usually the narrowest window of the day.</li><li><strong>News and volatility:</strong> <a href=\"/en/what-is-cpi-impact-on-forex-gold-crypto\">CPI</a>, <a href=\"/en/what-is-nonfarm-payrolls-how-to-read-nfp\">Nonfarm Payrolls</a>, <a href=\"/en/what-is-fomc-meeting-schedule-2026\">FOMC</a> and rate decisions push Bid and Ask apart within seconds. The FOMC calendar is published a year ahead on the <a href=\"https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm\" target=\"_blank\" rel=\"noopener\">Federal Reserve site</a>, so it is entirely avoidable.</li><li><strong>Instrument, broker and account type:</strong> majors tight, minors wider, exotics considerably wider, gold on its own margin. Very tight spreads usually come with commission; Standard accounts charge none but quote wider.</li></ol>\n<p>Liquidity is the root of all of it: according to the <a href=\"https://www.bis.org/statistics/rpfx25_fx.htm\" target=\"_blank\" rel=\"noopener\">Bank for International Settlements survey</a>, global OTC foreign exchange turnover runs into trillions of dollars a day but is overwhelmingly concentrated in a handful of pairs. The <a href=\"https://www.cftc.gov/LearnAndProtect/AdvisoriesAndArticles/ForeignCurrencyTrading/index.htm\" target=\"_blank\" rel=\"noopener\">CFTC</a> also notes that retail OTC Forex behaves differently from exchange-listed products.</p>\n<h3 id=\"fixed_vs_variable_spread_-_the_short_version\">Fixed vs Variable Spread — The Short Version</h3>\n<ul><li><strong>Fixed:</strong> the broker holds a roughly constant level (EUR/USD around 1.5 pips). Easy to budget, but the base level is higher and exception clauses still apply in extreme volatility.</li><li><strong>Variable:</strong> moves continuously — EUR/USD might sit at 0.5–0.8 pips in deep liquidity, around 1 pip normally, and several pips on news. This is the common model today.</li></ul>\n<p>Never assume &#8220;fixed&#8221; means the spread never changes — read each account&#8217;s terms. The full analysis of both models, spread widening and how to compare brokers is in our guide to <a href=\"/en/what-is-forex-spread\">what forex spread is</a>.</p>\n<h2 id=\"3_ways_to_cut_the_cost_of_the_bid_and_ask_gap\">3 Ways To Cut The Cost Of The Bid And Ask Gap</h2>\n<h3 id=\"1_trade_when_liquidity_is_deep\">1. Trade When Liquidity Is Deep</h3>\n<p>Favour the hours when London and New York are both active. Be careful around rollover, weekends, the start of the week, and the minutes either side of major economic releases. For scalping, an extra 1–2 pips of spread is enough to flip a strategy from profitable to not.</p>\n<h3 id=\"2_compare_total_cost_not_just_the_spread\">2. Compare Total Cost, Not Just The Spread</h3>\n<p>The most common mistake is picking an account advertised at &#8220;spread from 0 pips&#8221; while ignoring commission. For example:</p>\n<ul><li><strong>Account A:</strong> 1 pip spread, no commission.</li><li><strong>Account B:</strong> 0.2 pip spread but round-turn commission.</li></ul>\n<p>B is not automatically cheaper — you have to convert everything to USD per lot to compare properly. Check real fee structures in <a href=\"/en/exness-trading-fees\">Exness trading fees</a> and <a href=\"/en/xm-account-types\">XM account types</a>, or see <a href=\"/en/top-low-spread-forex-brokers-optimize-trading-costs\">the top low-spread Forex brokers</a>.</p>\n<h3 id=\"3_add_a_rebate_on_top\">3. Add A Rebate On Top</h3>\n<p>For anyone trading regularly, a Forex rebate returns part of the cost you have already paid. The mechanism has four steps: open or link an account through an IB partner → trade as usual → the broker records your volume → part of the IB commission is paid back to you.</p>\n<p><a href=\"/en/broker\">Forex Rebates at BackComTrader</a> work exactly this way. To turn a rebate rate into a real number, see <a href=\"/en/what-is-forex-rebate-how-to-calculate-cashback-per-lot\">what a Forex rebate is and how it is calculated per lot</a>, and compare rates across brokers in the <a href=\"/en/so-sanh-hoan-phi-cac-san\">rebate comparison table</a>.</p>\n<p class=\"backcom-note-block\"><strong>Note:</strong> A rebate only reduces part of your trading cost. It does not reduce market risk and does not guarantee a profit.</p>\n<h2 id=\"conclusion\">Conclusion</h2>\n<p>Understanding <strong>bid and ask</strong> is groundwork you need before placing a live Forex order. Three lines to remember:</p>\n<ul><li><strong>Bid</strong> = the trader&#8217;s SELL price — and the price a BUY closes at.</li><li><strong>Ask</strong> = the trader&#8217;s BUY price — and the price a SELL closes at.</li><li><strong>Spread = Ask − Bid</strong>, and it is charged the moment your order fills.</li></ul>\n<p>Nearly every &#8220;the platform is wrong&#8221; moment in a beginner trading journal traces back to this one mechanism. </p>\n<p>Once that clicks, a position opening slightly negative stops being a mystery, and so does a chart that looks like it hit your Stop Loss without closing the trade. The next step is controlling the number: pick your hours, compare total cost rather than advertised spread, and use a rebate if you trade often.</p>\n<h2 id=\"frequently_asked_questions\">Frequently Asked Questions</h2>\n<h3 id=\"what_do_bid_and_ask_mean\">What Do Bid And Ask Mean?</h3>\n<p>Bid is the price you can sell at, Ask is the price you must pay to buy, quoted at the same moment on the same instrument. The gap between them is the spread.</p>\n<h3 id=\"is_bid_or_ask_higher\">Is Bid Or Ask Higher?</h3>\n<p>Under normal conditions the <strong>Ask is always higher</strong>. If the two are equal the spread is zero — rare, and usually only momentary on Raw/ECN accounts that charge a separate commission.</p>\n<h3 id=\"does_a_buy_order_fill_at_bid_or_ask\">Does A Buy Order Fill At Bid Or Ask?</h3>\n<p>A Buy <strong>opens</strong> at the Ask and <strong>closes</strong> at the Bid. A Sell is the mirror image: opens at the Bid, closes at the Ask.</p>\n<h3 id=\"why_is_my_position_negative_the_moment_it_opens\">Why Is My Position Negative The Moment It Opens?</h3>\n<p>Because you open at one price and are immediately revalued at the opposite one. A BUY fills at the Ask but is marked to the Bid, so the initial negative is exactly the spread — not a system error.</p>\n<h3 id=\"why_did_the_chart_hit_my_sl_but_the_trade_stayed_open\">Why Did The Chart Hit My SL But The Trade Stayed Open?</h3>\n<p>MT4/MT5 charts are drawn from the Bid by default, while a SELL order&#8217;s Stop Loss is measured against the Ask — the hidden line. Turn on <strong>Show Ask line</strong> in Properties (F8) and the real distance becomes visible.</p>\n<h3 id=\"why_didnt_my_pending_order_trigger\">Why Didn&#8217;T My Pending Order Trigger?</h3>\n<p>Because a buy pending triggers on the Ask while the chart is drawn from the Bid. When the Bid reaches your level, the Ask is still one spread above it, so the order does not qualify yet. Place buy pendings one spread below the chart level.</p>\n<h3 id=\"do_bid_and_ask_exist_outside_forex\">Do Bid And Ask Exist Outside Forex?</h3>\n<p>Yes. Shares, futures, options and crypto all quote two prices. What changes is how the gap forms: on an exchange it comes from the order book, while retail Forex quotes are supplied by the broker and may include a markup. The trading rule stays identical — you buy at the Ask and sell at the Bid.</p>\n<h3 id=\"is_a_tighter_spread_always_better\">Is A Tighter Spread Always Better?</h3>\n<p>Not necessarily. A tight spread paired with high commission, slow execution or frequent slippage can still cost more overall. Always compare <strong>Spread + Commission + Swap</strong> converted to USD per lot.</p>\n<aside data-block=\"top-brokers\" aria-label=\"Top Trusted Forex Brokers 2026\"><p data-role=\"badge\">★ Recommended</p>\n<p data-role=\"title\">Top Trusted Forex Brokers 2026</p>\n<ul><li><a href=\"https://go.backcom.io/exness\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/01/exness.webp\" alt=\"Exness\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Exness</strong><span data-role=\"rating\">4.9</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://go.backcom.io/xm\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/12/xm.webp\" alt=\"XM\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>XM</strong><span data-role=\"rating\">4.8</span><span data-role=\"label\">90% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://go.backcom.io/hfm\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/05/hfm.webp\" alt=\"HFM\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>HFM</strong><span data-role=\"rating\">4.7</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://go.backcom.io/vantage\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/03/idQAXq_VIl_logos.webp\" alt=\"Vantage\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Vantage</strong><span data-role=\"rating\">4.6</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://ic.com/?camp=95095\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/08/ICMarkets.webp\" alt=\"IC Markets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>IC Markets</strong><span data-role=\"rating\">4.6</span><span data-role=\"label\">$4 / lot Rebate</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://vtm.pro/la5-com/vi/0kpZyuRX\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/04/vtmarkets.webp\" alt=\"VTMarkets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>VTMarkets</strong><span data-role=\"rating\">4.5</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://go.backcom.io/ecmarkets\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/04/ec-markets.webp\" alt=\"ECMarkets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>ECMarkets</strong><span data-role=\"rating\">4.4</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://ultgo.com/la-com/ENGLISH/BX0KiiF3\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/12/ultima.webp\" alt=\"Ultima\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Ultima</strong><span data-role=\"rating\">4.4</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li></ul>\n</aside>",
+ "faq": [],
+ "related": [
+  "what-is-scalping-strategies",
+  "how-to-calculate-margin-forex-xauusd",
+  "forex-trading-hours-utc"
+ ],
+ "alternates": {
+  "vi": "/vi/bid-ask-la-gi",
+  "en": "/en/what-are-bid-and-ask"
+ },
+ "blocks": [
+  "table",
+  "top-brokers"
+ ],
+ "source": "https://backcom.io/en/what-are-bid-and-ask",
+ "listReadingMinutes": 13,
+ "images": [
+  "/assets/img/posts/uploads/2026/08/what-is-bid-price-in-forex-1024x576.webp",
+  "/assets/img/posts/uploads/2026/08/what-is-ask-price-in-forex-1024x576.webp",
+  "/assets/img/posts/uploads/2026/08/bid-ask-in-gold-indices-cfds-1024x576.webp",
+  "/assets/img/posts/uploads/2026/08/why-the-bid-ask-gap-changes-1024x576.webp",
+  "/assets/img/posts/uploads/2026/01/exness.webp",
+  "/assets/img/posts/uploads/2025/12/xm.webp",
+  "/assets/img/posts/uploads/2025/05/hfm.webp",
+  "/assets/img/posts/uploads/2026/03/idQAXq_VIl_logos.webp",
+  "/assets/img/posts/uploads/2026/08/ICMarkets.webp",
+  "/assets/img/posts/uploads/2026/04/vtmarkets.webp",
+  "/assets/img/posts/uploads/2026/04/ec-markets.webp",
+  "/assets/img/posts/uploads/2025/12/ultima.webp"
+ ],
+ "rating": {
+  "score": 0,
+  "count": 0
+ }
+}

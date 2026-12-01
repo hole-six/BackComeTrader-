@@ -1,0 +1,153 @@
+{
+ "slug": "exness-gold-spread-by-account-type",
+ "lang": "en",
+ "url": "/en/exness-gold-spread-by-account-type",
+ "title": "Exness Gold Spread: XAUUSD By Account Type And Cost Per Lot After Rebate",
+ "seoTitle": "Exness Gold Spread: XAUUSD Measured On 4 Account Types",
+ "description": "Exness gold spread measured on Standard, Pro, Raw Spread and Zero on 9 Nov 2026, with the XAUUSD cost per lot before and after rebate in USD.",
+ "excerpt": "Real MT5 Market Watch readings of the XAUUSD spread on four Exness account types, converted to USD per…",
+ "category": "reviews",
+ "categoryName": "Reviews",
+ "categories": [
+  "reviews",
+  "forex",
+  "exness"
+ ],
+ "tags": [
+  "Forex",
+  "Exness"
+ ],
+ "author": "backcom",
+ "reviewer": "jack",
+ "published": "2026-11-10",
+ "updated": "2026-11-16",
+ "publishedAt": "2026-11-10T00:00:00+00:00",
+ "updatedAt": "2026-11-16T03:32:29+00:00",
+ "readingMinutes": 12,
+ "cover": "/assets/img/posts/media/2026/11/exness-gold-spread-xauusd-cover.webp",
+ "coverAlt": "Exness gold spread by account type: an upright gold bar split by a glowing gap that stands for the XAUUSD spread, next to the Exness logo",
+ "coverCard": "/assets/img/posts/media/2026/11/exness-gold-spread-xauusd-cover-card.webp",
+ "summaryLabel": "Summary",
+ "summary": "The Exness gold spread differs by account type: in a live MT5 reading on 9 November 2026, XAUUSD on Standard showed 0.24 USD, about 24 USD per lot with no commission. Other account types trade a tighter spread for added commission, so compare them on cost per lot after rebate, measured in the hours you trade.",
+ "toc": [
+  {
+   "id": "what_is_the_exness_gold_spread_and_how_to_convert_it_to_cash_per_lot",
+   "text": "What Is The Exness Gold Spread And How To Convert It To Cash Per Lot",
+   "level": 2
+  },
+  {
+   "id": "exness_xauusd_spread_on_the_standard_account_024_usd_per_ounce",
+   "text": "Exness XAUUSD Spread On The Standard Account: 0.24 USD Per Ounce",
+   "level": 2
+  },
+  {
+   "id": "exness_pro_gold_spread_tighter_than_standard_still_no_commission",
+   "text": "Exness Pro Gold Spread: Tighter Than Standard, Still No Commission",
+   "level": 2
+  },
+  {
+   "id": "exness_raw_spread_gold_very_low_spread_plus_commission_per_lot",
+   "text": "Exness Raw Spread Gold: Very Low Spread Plus Commission Per Lot",
+   "level": 2
+  },
+  {
+   "id": "exness_zero_spread_gold_the_lowest_spread_conditions_to_check",
+   "text": "Exness Zero Spread Gold: The Lowest Spread, Conditions To Check",
+   "level": 2
+  },
+  {
+   "id": "gold_cost_per_lot_on_exness_after_rebate",
+   "text": "Gold Cost Per Lot On Exness After Rebate",
+   "level": 2
+  },
+  {
+   "id": "exness_gold_swap_and_other_costs_outside_the_spread",
+   "text": "Exness Gold Swap And Other Costs Outside The Spread",
+   "level": 2
+  },
+  {
+   "id": "choosing_an_exness_account_type_for_gold_trading",
+   "text": "Choosing An Exness Account Type For Gold Trading",
+   "level": 2
+  },
+  {
+   "id": "frequently_asked_questions_faq_about_exness_gold_spread",
+   "text": "Frequently Asked Questions (FAQ) About Exness Gold Spread",
+   "level": 2
+  },
+  {
+   "id": "what_is_the_exness_gold_spread_on_each_account_type",
+   "text": "What Is The Exness Gold Spread On Each Account Type?",
+   "level": 3
+  },
+  {
+   "id": "is_the_exness_zero_spread_on_gold_really_zero",
+   "text": "Is The Exness Zero Spread On Gold Really Zero?",
+   "level": 3
+  },
+  {
+   "id": "how_much_is_the_exness_xauusd_spread_in_cash_per_lot",
+   "text": "How Much Is The Exness XAUUSD Spread In Cash Per Lot?",
+   "level": 3
+  },
+  {
+   "id": "is_exness_gold_commission_charged_on_every_account_type",
+   "text": "Is Exness Gold Commission Charged On Every Account Type?",
+   "level": 3
+  },
+  {
+   "id": "conclusion_exness_gold_spread_only_makes_sense_in_usd_per_lot",
+   "text": "Conclusion: Exness Gold Spread Only Makes Sense In USD Per Lot",
+   "level": 2
+  }
+ ],
+ "html": "<p>The <strong>Exness gold spread</strong> is not a single fixed number. The same XAUUSD pair costs a different amount to enter on each account type, and many traders pick an account from a \"spreads from 0 pips\" banner, only to find that commission changes the real cost.</p>\n<p>To avoid guessing, this article measures the <strong>Exness XAUUSD spread</strong> directly in the MT5 Market Watch for four account types on <strong>9 November 2026</strong> (07:49 to 07:57 UTC, which is Exness MT5 server time). It then converts each reading into USD per lot and subtracts the rebate currently shown.</p>\n<p>In this article, BackComTrader walks through:</p>\n<ul><li>The measured spread on Standard, Pro, Raw Spread and Zero, with screenshots.</li><li>How to convert a spread into a per-lot cost, and when commission must be added.</li><li>Overnight swap on gold and the other costs that sit outside the spread.</li><li>A per-lot cost table after rebate, so the four account types can be compared.</li></ul>\n<h2 id=\"what_is_the_exness_gold_spread_and_how_to_convert_it_to_cash_per_lot\">What Is The Exness Gold Spread And How To Convert It To Cash Per Lot</h2>\n<p>The <strong>Exness gold spread</strong> is the gap between the Ask and Bid price of XAUUSD when you open a trade, and it is the first cost every trade pays. It is charged once for a full round trip, not separately for each direction.</p>\n<p>In MT5, the Spr. column in the Market Watch shows the spread in points. For XAUUSD quoted to three decimals, 100 points equals a 0.10 USD price gap. Assuming 1 lot of gold is 100 ounces, you can convert quickly with this formula:</p>\n<blockquote><p><strong>Spread cost per lot (USD) = (Ask − Bid) × 100</strong></p>\n</blockquote>\n<p>The 100-ounce figure is the usual convention, but you should still confirm the current contract size in the Exness Contract Specifications. See the official reference: <a href=\"https://www.metatrader5.com/en/terminal/help/trading/market_watch\">MetaTrader 5 Market Watch guide</a>.</p>\n<p>A 0.24 USD spread therefore equals 24 USD per lot for one open and close. This matches the 24 USD per lot example in our <a href=\"/en/exness-trading-fees\">Exness trading fees guide</a>.</p>\n<p>Three things make one reading differ from another:</p>\n<ol><li><strong>Timing:</strong> gold spreads widen around major news and in thin liquidity at the start of a session.</li><li><strong>Account type:</strong> each type prices differently, from a wide spread with no commission to a tight spread plus commission.</li><li><strong>Environment:</strong> demo and live accounts can show slightly different spreads.</li></ol>\n<p>So every figure here is <strong>a single reading</strong>, not a daily average. You should measure again in the hours you actually trade.</p>\n<h2 id=\"exness_xauusd_spread_on_the_standard_account_024_usd_per_ounce\">Exness XAUUSD Spread On The Standard Account: 0.24 USD Per Ounce</h2>\n<figure><img src=\"/assets/img/posts/media/2026/11/exness-xauusd-spread-standard-account-mt5.webp\" alt=\"Exness XAUUSD spread on a Standard account, 240 points in the MT5 Market Watch, per the Exness MT5 interface on 9 November 2026\" width=\"1920\" height=\"1080\" loading=\"lazy\" decoding=\"async\"><figcaption>Exness interface — MT5 Market Watch on a Standard account</figcaption></figure>\n<p>The <strong>Standard account</strong> charges no commission, so the entire cost sits in the spread. It is also the widest of the four types in this reading.</p>\n<p>At about 07:50 UTC on 9 November 2026, XAUUSDm on a live Standard account showed Bid 4088.484, Ask 4088.724 and a Spr. value of <strong>240 points</strong>. A 0.24 USD gap converts to roughly <strong>24 USD per lot</strong>.</p>\n<p>Symbol names can differ between account types, so check the exact symbol on your own account before comparing numbers.</p>\n<p>The Standard account suits two situations:</p>\n<ul><li>You open few trades and hold them for a long time, so the spread is a small share of the profit target.</li><li>You want costs that are easy to work out because there is no separate commission.</li></ul>\n<p>A trader scalping gold on M1 to M5 charts will find 24 USD per lot a heavy burden. With a take-profit of 3 to 5 USD per ounce, the spread eats a visible part of the move at entry.</p>\n<h2 id=\"exness_pro_gold_spread_tighter_than_standard_still_no_commission\">Exness Pro Gold Spread: Tighter Than Standard, Still No Commission</h2>\n<figure><img src=\"/assets/img/posts/media/2026/11/exness-gold-spread-pro-account-mt5.webp\" alt=\"Exness gold spread on a Pro demo account: XAUUSD at 168 points in the MT5 Market Watch, per the Exness MT5 interface on 9 November 2026\" width=\"1920\" height=\"1080\" loading=\"lazy\" decoding=\"async\"><figcaption>Exness interface — MT5 Market Watch on a Pro demo account</figcaption></figure>\n<p>The <strong>Pro account</strong> also has no separate commission, but its gold spread is tighter than Standard. It is a middle option for traders who want lower cost without adding a fixed fee.</p>\n<p>On a Pro demo account at 07:49 UTC the same day, XAUUSD showed Ask 4090.154 and a Spr. value of <strong>168 points</strong>, or 0.168 USD. That converts to about <strong>16.8 USD per lot</strong>, roughly 7.2 USD below Standard.</p>\n<p>The spread here is read from the Spr. column, and this is a demo account, so live spreads may differ slightly.</p>\n<p>One point needs saying plainly: the rebate on Pro is lower than on Standard. That is why cost should be compared after rebate, not on the raw spread alone.</p>\n<h2 id=\"exness_raw_spread_gold_very_low_spread_plus_commission_per_lot\">Exness Raw Spread Gold: Very Low Spread Plus Commission Per Lot</h2>\n<figure><img src=\"/assets/img/posts/media/2026/11/exness-gold-spread-raw-spread-account-mt5.webp\" alt=\"Exness Raw Spread gold spread on a demo account, XAUUSD at 80 points in MT5, per the Exness MT5 interface on 9 November 2026\" width=\"1920\" height=\"1080\" loading=\"lazy\" decoding=\"async\"><figcaption>Exness interface — MT5 Market Watch on a Raw Spread demo account</figcaption></figure>\n<p>The <strong>Raw Spread account</strong> splits the cost into two parts: a very tight raw spread and a fixed commission per lot. The real cost only becomes clear when both are added.</p>\n<p>On a Raw Spread demo account at 07:53 UTC, XAUUSD showed Bid 4087.315, Ask 4087.395 and a Spr. value of <strong>80 points</strong>. A 0.08 USD gap equals <strong>8 USD per lot</strong> before commission.</p>\n<p>Per our Exness trading fees guide, Raw Spread commission is up to 3.5 USD per lot per side, a general figure rather than a gold-specific one. With two sides, a full round trip can cost up to <strong>7 USD per lot</strong> if gold commission reaches the cap.</p>\n<p>In that case the pre-rebate cost is about 8 + 7 = 15 USD per lot, lower than Standard's 24 USD. The actual gold commission on Raw Spread should be checked in Contract Specifications.</p>\n<p>Raw Spread usually suits traders who place many orders at steady volume and already read cost reports. With few trades, the tight spread struggles to offset the added commission.</p>\n<h2 id=\"exness_zero_spread_gold_the_lowest_spread_conditions_to_check\">Exness Zero Spread Gold: The Lowest Spread, Conditions To Check</h2>\n<figure><img src=\"/assets/img/posts/media/2026/11/exness-gold-spread-zero-account-mt5.webp\" alt=\"Exness Zero gold spread on a demo account, XAUUSD at 40 points in MT5, per the Exness MT5 interface on 9 November 2026\" width=\"1920\" height=\"1080\" loading=\"lazy\" decoding=\"async\"><figcaption>Exness interface — MT5 Market Watch on a Zero demo account</figcaption></figure>\n<p>The <strong>Zero account</strong> is marketed with a spread of zero for most of the trading day. That does not mean XAUUSD always has a zero spread, and this is a common misunderstanding among newer traders.</p>\n<p>In our reading on 9 November 2026 at 07:57 UTC, XAUUSD on a Zero demo account showed Bid 4088.321, Ask 4088.361 and a Spr. value of <strong>40 points</strong>. A 0.04 USD gap is about <strong>4 USD per lot</strong>, the lowest of the four types but still not zero.</p>\n<p>On the same screen, currency pairs such as EURUSD and USDJPY showed a spread of 0 points, while gold did not. The lesson is not to carry the \"zero\" label over to every product.</p>\n<p>Zero commission varies by product, so read the figure specific to XAUUSD in Contract Specifications.</p>\n<p>Before choosing Zero for gold, you should do three things:</p>\n<ol><li>Open Contract Specifications for XAUUSD on the Zero account and note the commission per lot.</li><li>Measure the spread in at least three windows: the Asian session, the European session and a US news release.</li><li>Add the two-way commission to the spread before comparing it with another account type.</li></ol>\n<h2 id=\"gold_cost_per_lot_on_exness_after_rebate\">Gold Cost Per Lot On Exness After Rebate</h2>\n<p>To compare fairly, all four types must be put into one unit: USD per lot, for one open and close. The formula behind the table is:</p>\n<blockquote><p><strong>Cost after rebate = Spread per lot + Two-way commission − Rebate per lot</strong></p>\n</blockquote>\n<p>Rebates come from the live rebate table on the <a href=\"/en/broker/exness\">Exness Rebates page</a>, updated at 23:10 UTC on 9 November 2026 and refreshed every 15 minutes.</p>\n<div data-block=\"table\"><table><thead><tr><th>Account Type (Environment, UTC Time)</th><th>Measured Spread</th><th>Spread Per Lot</th><th>Two-Way Commission</th><th>Gold Rebate Per Lot</th><th>Cost After Rebate</th></tr></thead><tbody><tr><td><strong>Standard</strong> (live, 07:50 UTC)</td><td>0.24 USD</td><td>24.0 USD</td><td>None</td><td>9.64 USD</td><td>14.36 USD</td></tr><tr><td><strong>Pro</strong> (demo, 07:49 UTC)</td><td>0.168 USD</td><td>16.8 USD</td><td>None</td><td>4.21 USD</td><td>12.59 USD</td></tr><tr><td><strong>Raw Spread</strong> (demo, 07:53 UTC)</td><td>0.08 USD</td><td>8.0 USD</td><td>Up to 7.0 USD (assumed)</td><td>3.00 USD</td><td>Up to 12.0 USD</td></tr><tr><td><strong>Zero</strong> (demo, 07:57 UTC)</td><td>0.04 USD</td><td>4.0 USD</td><td>See Contract Specifications</td><td>3.00 USD</td><td>1.0 USD + gold commission</td></tr></tbody></table>\n</div>\n<p><strong>Reference readings as at 9 November 2026 and the rebate table at 23:10 UTC the same day. Spreads and rebates can change at any time, so check again before trading.</strong></p>\n<p>Four things stand out in the table:</p>\n<ul><li><strong>Standard</strong> has the widest spread in this reading but the highest rebate, so its gap to Pro after rebate shrinks to about <strong>1.8 USD per lot</strong>.</li><li><strong>Raw Spread</strong> had the lowest maximum cost of the three types with complete figures in this reading, but it depends entirely on the real gold commission.</li><li><strong>Zero</strong> cannot be ranked without its gold commission, because its figures are not yet on the same footing as the other three.</li><li><strong>Three of the four readings</strong> come from demo accounts, so small differences from live accounts are possible.</li></ul>\n<p>Rebates in the table are estimates based on displayed data, not a guarantee. Exness (SC) Ltd is authorised by the <a href=\"https://fsaseychelles.sc/\">Seychelles Financial Services Authority (FSA)</a> under licence SD025, so you can check the entity's regulatory details at the official source. The Exness rebate page itself notes that its figures come from the Exness API and may differ from official reports. For the wider picture of each type, read the <a href=\"/en/raw-spread-vs-standard-account-real-cost\">Raw Spread vs Standard real cost per lot</a> comparison and the <a href=\"/en/exness-account-types\">Exness account types guide</a>.</p>\n<h2 id=\"exness_gold_swap_and_other_costs_outside_the_spread\">Exness Gold Swap And Other Costs Outside The Spread</h2>\n<p>The <strong>Exness gold swap</strong> is the fee credited or charged when an XAUUSD position is held past the broker's daily rollover. It is separate from spread and commission, so a position held for several days can cost more than expected.</p>\n<p>Swap changes by day, by Buy or Sell direction and by account type. There is therefore no single fixed swap number, and the safe approach is to open Contract Specifications for XAUUSD and read the current Swap Long and Swap Short.</p>\n<p>Beyond spread and swap, gold traders should watch:</p>\n<ul><li><strong>Commission:</strong> only on Raw Spread and Zero, charged per lot and per side.</li><li><strong>Slippage:</strong> when major news hits, the fill price can differ from the price you clicked, and this is not in the table.</li><li><strong>Spread widening:</strong> XAUUSD often widens around US data releases and session changes.</li><li><strong>Deposit and withdrawal fees:</strong> these depend on the payment method, not the account type.</li></ul>\n<p>A cost table therefore reflects normal conditions only, so if you trade around news you should measure in those exact conditions. Our guide to <a href=\"/en/trusted-gold-trading-broker-criteria\">criteria for a trusted gold trading broker</a> adds more on licensing, swap and rebates.</p>\n<h2 id=\"choosing_an_exness_account_type_for_gold_trading\">Choosing An Exness Account Type For Gold Trading</h2>\n<p>No account type is right for everyone. A sensible choice rests on three factors: your trades per month, how long you hold positions and how comfortable you are measuring your own costs.</p>\n<p>A simple way to orient yourself:</p>\n<ol><li><strong>Few trades, holding for days:</strong> Standard or Pro, because fixed costs are lower and easier to track.</li><li><strong>Moderate trading within the day:</strong> Pro, or Raw Spread once you have checked the gold commission.</li><li><strong>Scalping with steady volume:</strong> Raw Spread or Zero, but only after adding the full two-way commission.</li><li><strong>Just starting out:</strong> Standard, then switch types once you have your own trading data.</li></ol>\n<p>A common mistake is choosing an account only because its spread column is smallest. Multiply the cost after rebate in the table by your monthly lots, for example 40 lots, to see the real difference.</p>\n<p>To check the rebate that applies to your account, see the <a href=\"/en/broker/exness\">Exness trading conditions and rebates page</a>. When opening a new account, you can use the <a href=\"https://go.backcom.io/exness?utm_source=web-en&amp;utm_medium=article_end&amp;utm_campaign=p439\" rel=\"sponsored nofollow\">Exness sign-up link</a> with code <strong>backcomio</strong>. BackComTrader is an independent introducing broker (IB/affiliate) of Exness; rebates are paid from the commission the broker pays BackComTrader — see the <a href=\"/en/risk-disclaimer\">risk disclaimer</a>.</p>\n<h2 id=\"frequently_asked_questions_faq_about_exness_gold_spread\">Frequently Asked Questions (FAQ) About Exness Gold Spread</h2>\n<div data-block=\"faq\"><details open><summary><h3 id=\"what_is_the_exness_gold_spread_on_each_account_type\">What Is The Exness Gold Spread On Each Account Type?</h3>\n</summary><div data-role=\"answer\"><p>There is no fixed level, because spread changes by moment. In our reading on 9 November 2026, the <strong>Exness gold spread</strong> was 0.24 USD on Standard, 0.168 USD on Pro, 0.08 USD on Raw Spread and 0.04 USD on Zero. It is one reading, so measure again in the hours you trade.</p>\n</div>\n</details>\n<details><summary><h3 id=\"is_the_exness_zero_spread_on_gold_really_zero\">Is The Exness Zero Spread On Gold Really Zero?</h3>\n</summary><div data-role=\"answer\"><p>No. In this reading, XAUUSD on Zero still showed a 40-point spread, even though several currency pairs on the same screen showed 0 points. Zero also carries commission that varies by product, so the <strong>Exness Zero gold spread</strong> must be added to commission before you compare it.</p>\n</div>\n</details>\n<details><summary><h3 id=\"how_much_is_the_exness_xauusd_spread_in_cash_per_lot\">How Much Is The Exness XAUUSD Spread In Cash Per Lot?</h3>\n</summary><div data-role=\"answer\"><p>Assuming 1 lot is 100 ounces, spread cost per lot equals the Ask-Bid gap multiplied by 100. A 0.24 USD spread is 24 USD per lot and 0.08 USD is 8 USD. Confirm the contract size in Contract Specifications before calculating.</p>\n</div>\n</details>\n<details><summary><h3 id=\"is_exness_gold_commission_charged_on_every_account_type\">Is Exness Gold Commission Charged On Every Account Type?</h3>\n</summary><div data-role=\"answer\"><p>No. The <strong>Exness gold commission</strong> applies only to some types: Standard and Pro charge no separate commission, while Raw Spread and Zero charge commission per lot. Per our Exness trading fees guide, Raw Spread is up to 3.5 USD per lot per side and Zero varies by product, but gold-specific commission should be checked with the broker.</p>\n</div>\n</details>\n</div>\n<h2 id=\"conclusion_exness_gold_spread_only_makes_sense_in_usd_per_lot\">Conclusion: Exness Gold Spread Only Makes Sense In USD Per Lot</h2>\n<p>The <strong>Exness gold spread</strong> only becomes meaningful when it is converted to USD per lot and set beside commission, swap and rebate. You should look at three things together: the measured spread, the two-way commission and the rebate that comes back.</p>\n<p>The next steps are clear: measure the spread in your own trading hours, open Contract Specifications to read the gold commission and swap, then multiply the cost after rebate by your monthly volume before switching account types.</p>\n<p>For a wider look at the fee structure, read the <a href=\"/en/exness-trading-fees\">Exness trading fees guide</a> and the <a href=\"/en/exness-vs-vantage-gold-costs-rebates\">Exness vs Vantage gold costs and rebates comparison</a>.</p>\n<blockquote><p><strong>Disclaimer:</strong> This content is compiled by BackComTrader for information only and is not investment advice, a trading recommendation or financial advice. Trading gold CFDs involves high leverage and may lose all of the capital you deposit. Spreads, commission and rebates change over time, so check the official Exness information before you trade.</p>\n</blockquote>\n<aside data-block=\"top-brokers\" aria-label=\"Top Trusted Forex Brokers 2026\"><p data-role=\"badge\">★ Recommended</p>\n<p data-role=\"title\">Top Trusted Forex Brokers 2026</p>\n<ul><li><a href=\"https://go.backcom.io/exness\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/01/exness.webp\" alt=\"Exness\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Exness</strong><span data-role=\"rating\">4.9</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://go.backcom.io/xm\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/12/xm.webp\" alt=\"XM\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>XM</strong><span data-role=\"rating\">4.8</span><span data-role=\"label\">90% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://go.backcom.io/hfm\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/05/hfm.webp\" alt=\"HFM\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>HFM</strong><span data-role=\"rating\">4.7</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://go.backcom.io/vantage\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/03/idQAXq_VIl_logos.webp\" alt=\"Vantage\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Vantage</strong><span data-role=\"rating\">4.6</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://ic.com/?camp=95095\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/08/ICMarkets.webp\" alt=\"IC Markets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>IC Markets</strong><span data-role=\"rating\">4.6</span><span data-role=\"label\">$4 / lot Rebate</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://vtm.pro/la5-com/vi/0kpZyuRX\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/04/vtmarkets.webp\" alt=\"VTMarkets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>VTMarkets</strong><span data-role=\"rating\">4.5</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://go.backcom.io/ecmarkets\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/04/ec-markets.webp\" alt=\"ECMarkets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>ECMarkets</strong><span data-role=\"rating\">4.4</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://ultgo.com/la-com/ENGLISH/BX0KiiF3\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/12/ultima.webp\" alt=\"Ultima\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Ultima</strong><span data-role=\"rating\">4.4</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li></ul>\n</aside>",
+ "faq": [
+  {
+   "q": "What Is The Exness Gold Spread On Each Account Type?",
+   "a": "There is no fixed level, because spread changes by moment. In our reading on 9 November 2026, the Exness gold spread was 0.24 USD on Standard, 0.168 USD on Pro, 0.08 USD on Raw Spread and 0.04 USD on Zero. It is one reading, so measure again in the hours you trade."
+  },
+  {
+   "q": "Is The Exness Zero Spread On Gold Really Zero?",
+   "a": "No. In this reading, XAUUSD on Zero still showed a 40-point spread, even though several currency pairs on the same screen showed 0 points. Zero also carries commission that varies by product, so the Exness Zero gold spread must be added to commission before you compare it."
+  },
+  {
+   "q": "How Much Is The Exness XAUUSD Spread In Cash Per Lot?",
+   "a": "Assuming 1 lot is 100 ounces, spread cost per lot equals the Ask-Bid gap multiplied by 100. A 0.24 USD spread is 24 USD per lot and 0.08 USD is 8 USD. Confirm the contract size in Contract Specifications before calculating."
+  },
+  {
+   "q": "Is Exness Gold Commission Charged On Every Account Type?",
+   "a": "No. The Exness gold commission applies only to some types: Standard and Pro charge no separate commission, while Raw Spread and Zero charge commission per lot. Per our Exness trading fees guide, Raw Spread is up to 3.5 USD per lot per side and Zero varies by product, but gold-specific commission should be checked with the broker."
+  }
+ ],
+ "related": [
+  "binance-vs-okx-futures-fees",
+  "how-to-check-forex-broker-license-steps",
+  "trusted-gold-trading-broker-criteria"
+ ],
+ "alternates": {
+  "vi": "/vi/spread-vang-exness-xauusd-theo-tai-khoan",
+  "en": "/en/exness-gold-spread-by-account-type"
+ },
+ "blocks": [
+  "faq",
+  "table",
+  "top-brokers"
+ ],
+ "source": "https://backcom.io/en/exness-gold-spread-by-account-type",
+ "listReadingMinutes": 12,
+ "images": [
+  "/assets/img/posts/media/2026/11/exness-xauusd-spread-standard-account-mt5.webp",
+  "/assets/img/posts/media/2026/11/exness-gold-spread-pro-account-mt5.webp",
+  "/assets/img/posts/media/2026/11/exness-gold-spread-raw-spread-account-mt5.webp",
+  "/assets/img/posts/media/2026/11/exness-gold-spread-zero-account-mt5.webp",
+  "/assets/img/posts/uploads/2026/01/exness.webp",
+  "/assets/img/posts/uploads/2025/12/xm.webp",
+  "/assets/img/posts/uploads/2025/05/hfm.webp",
+  "/assets/img/posts/uploads/2026/03/idQAXq_VIl_logos.webp",
+  "/assets/img/posts/uploads/2026/08/ICMarkets.webp",
+  "/assets/img/posts/uploads/2026/04/vtmarkets.webp",
+  "/assets/img/posts/uploads/2026/04/ec-markets.webp",
+  "/assets/img/posts/uploads/2025/12/ultima.webp"
+ ]
+}

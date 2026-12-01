@@ -1,0 +1,174 @@
+{
+ "slug": "kucoin-trading-fees-explained",
+ "lang": "en",
+ "url": "/en/kucoin-trading-fees-explained",
+ "title": "KuCoin Trading Fees: Spot Classes A, B And C, Futures And VIP Levels Explained",
+ "seoTitle": "KuCoin Trading Fees 2026: Spot, Futures And VIP 0–12",
+ "description": "KuCoin trading fees by VIP level: spot Class A, B and C maker and taker rates, futures fees, the 20% KCS discount and worked examples to price a trade.",
+ "excerpt": "KuCoin charges a different rate for each spot fee class, for futures and for each of its 13…",
+ "category": "reviews",
+ "categoryName": "Reviews",
+ "categories": [
+  "reviews",
+  "crypto"
+ ],
+ "tags": [
+  "Crypto"
+ ],
+ "author": "bermouth",
+ "reviewer": "",
+ "published": "2026-11-20",
+ "updated": "2026-11-20",
+ "publishedAt": "2026-11-20T00:00:00+00:00",
+ "updatedAt": "2026-11-20T10:39:59+00:00",
+ "readingMinutes": 10,
+ "cover": "/assets/img/posts/media/2026/11/kucoin-trading-fees-explained-thumbnail.webp",
+ "coverAlt": "KuCoin trading fees for spot Classes A, B and C, futures and VIP levels",
+ "coverCard": "/assets/img/posts/media/2026/11/kucoin-trading-fees-explained-thumbnail-card.webp",
+ "summaryLabel": "Summary",
+ "summary": "KuCoin trading fees depend on product, order role, the coin's fee class and VIP level: Class B spot pairs cost twice the Class A rate and Class C three times, across 13 VIP levels from VIP 0 to VIP 12. Makers pay less and reach 0% at the top levels, while futures fees are charged on the full position value, not the margin.",
+ "toc": [
+  {
+   "id": "what_are_kucoin_trading_fees",
+   "text": "What Are KuCoin Trading Fees?",
+   "level": 2
+  },
+  {
+   "id": "what_are_kucoin_maker_taker_fees",
+   "text": "What Are KuCoin Maker Taker Fees?",
+   "level": 2
+  },
+  {
+   "id": "kucoin_spot_fees_by_class_and_vip_level",
+   "text": "KuCoin Spot Fees By Class And VIP Level",
+   "level": 2
+  },
+  {
+   "id": "how_kucoin_vip_fee_levels_are_set",
+   "text": "How KuCoin VIP Fee Levels Are Set",
+   "level": 3
+  },
+  {
+   "id": "kucoin_spot_fee_table_for_class_a",
+   "text": "KuCoin Spot Fee Table For Class A",
+   "level": 3
+  },
+  {
+   "id": "kucoin_spot_fee_table_for_class_b",
+   "text": "KuCoin Spot Fee Table For Class B",
+   "level": 3
+  },
+  {
+   "id": "kucoin_spot_fee_table_for_class_c",
+   "text": "KuCoin Spot Fee Table For Class C",
+   "level": 3
+  },
+  {
+   "id": "kucoin_futures_fees_by_vip_level",
+   "text": "KuCoin Futures Fees By VIP Level",
+   "level": 2
+  },
+  {
+   "id": "how_do_kucoin_rebates_lower_your_net_fee",
+   "text": "How Do KuCoin Rebates Lower Your Net Fee?",
+   "level": 2
+  },
+  {
+   "id": "frequently_asked_questions_faq_about_kucoin_trading_fees",
+   "text": "Frequently Asked Questions (FAQ) About KuCoin Trading Fees",
+   "level": 2
+  },
+  {
+   "id": "how_are_kucoin_trading_fees_calculated",
+   "text": "How Are KuCoin Trading Fees Calculated?",
+   "level": 3
+  },
+  {
+   "id": "is_the_kucoin_spot_fee_always_01",
+   "text": "Is The KuCoin Spot Fee Always 0.1%?",
+   "level": 3
+  },
+  {
+   "id": "does_paying_with_kcs_lower_kucoin_fees",
+   "text": "Does Paying With KCS Lower KuCoin Fees?",
+   "level": 3
+  },
+  {
+   "id": "how_do_you_move_up_a_kucoin_vip_level",
+   "text": "How Do You Move Up A KuCoin VIP Level?",
+   "level": 3
+  },
+  {
+   "id": "does_kucoin_still_pay_negative_maker_fees",
+   "text": "Does KuCoin Still Pay Negative Maker Fees?",
+   "level": 3
+  },
+  {
+   "id": "which_is_cheaper_on_kucoin_spot_or_futures",
+   "text": "Which Is Cheaper On KuCoin, Spot Or Futures?",
+   "level": 3
+  },
+  {
+   "id": "conclusion_check_the_class_your_level_and_your_order_type",
+   "text": "Conclusion: Check The Class, Your Level And Your Order Type",
+   "level": 2
+  }
+ ],
+ "html": "<p><strong>KuCoin trading fees</strong> are not one flat rate. What you pay depends on the product, your order type, the fee class of the coin and your VIP level. In this article, BackComTrader sets out the KuCoin fee schedule for spot Classes A, B and C and for futures from VIP 0 to VIP 12, and explains how the KCS discount works.</p>\n<h2 id=\"what_are_kucoin_trading_fees\">What Are KuCoin Trading Fees?</h2>\n<p><strong>KuCoin trading fees</strong> are the charges the exchange takes each time one of your orders is filled. They are a percentage of the order value, so for anyone who trades often or scalps short moves, they decide a large share of the final result.</p>\n<p>KuCoin uses the <strong>maker–taker model</strong>, where each order role has its own rate. Spot fees are only one cost on the platform. KuCoin also charges:</p>\n<ul><li><strong>futures trading fees</strong>, calculated on the full position value rather than on your margin;</li><li><strong>borrowing interest</strong> when you trade on margin;</li><li><strong>withdrawal fees</strong>, which depend on the coin and the network you choose.</li></ul>\n<p>Our guide to <a href=\"/en/crypto-withdrawal-fees-explained\">crypto withdrawal fees</a> covers the last item.</p>\n<h2 id=\"what_are_kucoin_maker_taker_fees\">What Are KuCoin Maker Taker Fees?</h2>\n<figure><img src=\"/assets/img/posts/media/2026/11/kucoin-maker-taker-fees-order-book.webp\" alt=\"KuCoin maker taker fees: a resting limit order pays the maker rate, a market order pays the taker rate\" width=\"1920\" height=\"1080\" loading=\"lazy\" decoding=\"async\"><figcaption>What Are KuCoin Maker Taker Fees?</figcaption></figure>\n<p><strong>KuCoin maker taker fees</strong> separate orders by how they join the market, and the exchange charges each role a different rate.</p>\n<p>A <strong>maker</strong> supplies liquidity: an order that does not fill immediately rests on the order book until another trader matches it. Because it makes the book deeper, makers pay less, and at the top VIP levels the KuCoin maker fee falls to <strong>0%</strong>.</p>\n<p>A <strong>taker</strong> removes liquidity: a market order, or a limit order priced to fill straight away, takes an existing order out of the book and pays the higher rate. In short:</p>\n<ul><li><strong>Maker:</strong> a resting order that does not fill at once, adds liquidity and pays the lower fee;</li><li><strong>Taker:</strong> an order that fills immediately, removes liquidity and pays the higher fee.</li></ul>\n<p>Knowing which role an order will play gives you control over part of your cost. Our explainer on <a href=\"/en/maker-vs-taker-fees-crypto\">maker vs taker fees in crypto</a> covers the mechanics in more depth.</p>\n<h2 id=\"kucoin_spot_fees_by_class_and_vip_level\">KuCoin Spot Fees By Class And VIP Level</h2>\n<figure><img src=\"/assets/img/posts/media/2026/11/kucoin-spot-fee-classes-vip-table.webp\" alt=\"KuCoin trading fees table with spot Class A, B and C maker and taker rates and KCS discounts from VIP 0 to VIP 12\" width=\"724\" height=\"802\" loading=\"lazy\" decoding=\"async\"><figcaption>KuCoin website — VIP fee rate table, spot columns</figcaption></figure>\n<p><strong>KuCoin spot fees</strong> do not use one rate for every pair. The exchange sorts spot pairs into three fee classes:</p>\n<ul><li><strong>Class A:</strong> major coins with deep liquidity, such as BTC and ETH, with the lowest rates of the three;</li><li><strong>Class B:</strong> mid-tier coins, charged at <strong>twice</strong> the Class A rate;</li><li><strong>Class C:</strong> low-liquidity or higher-risk coins, charged at <strong>three times</strong> the Class A rate.</li></ul>\n<p>As a rule, <strong>the further down the classes you go, the higher the fee</strong>, even at the same VIP level.</p>\n<h3 id=\"how_kucoin_vip_fee_levels_are_set\">How KuCoin VIP Fee Levels Are Set</h3>\n<p>KuCoin runs <strong>13 VIP fee levels, from VIP 0 to VIP 12</strong>. You qualify by meeting any one of five criteria: <strong>KCS holdings</strong>, <strong>30-day spot volume</strong>, <strong>30-day futures volume</strong>, <strong>30-day average net borrowing</strong> or <strong>account assets</strong>. VIP 1, for example, needs 1,000 KCS, 1,000,000 USDT of 30-day spot volume or 5,000,000 USDT of 30-day futures volume, per KuCoin's <a href=\"https://www.kucoin.com/support/48142946141649\">VIP qualification page</a>.</p>\n<p>The tables below follow KuCoin's <a href=\"https://www.kucoin.com/support/48142946141635\">VIP fee structure page</a>, last updated on 7 May 2026. The KCS columns show the rate after the <strong>20% discount</strong> for paying fees in KCS. From VIP 8 upwards the spot maker fee is 0%, so that discount applies to the taker side only.</p>\n<h3 id=\"kucoin_spot_fee_table_for_class_a\">KuCoin Spot Fee Table For Class A</h3>\n<div data-block=\"table\"><table><thead><tr><th>VIP Level</th><th>Maker / Taker</th><th>With KCS (20% Off)</th><th>24h Withdrawal Limit (USDT)</th></tr></thead><tbody><tr><td>VIP 0</td><td>0.100% / 0.100%</td><td>0.080% / 0.080%</td><td>1,000,000</td></tr><tr><td>VIP 1</td><td>0.095% / 0.100%</td><td>0.076% / 0.080%</td><td>3,000,000</td></tr><tr><td>VIP 2</td><td>0.090% / 0.100%</td><td>0.072% / 0.080%</td><td>3,000,000</td></tr><tr><td>VIP 3</td><td>0.075% / 0.090%</td><td>0.060% / 0.072%</td><td>5,000,000</td></tr><tr><td>VIP 4</td><td>0.055% / 0.075%</td><td>0.044% / 0.060%</td><td>5,000,000</td></tr><tr><td>VIP 5</td><td>0.035% / 0.055%</td><td>0.028% / 0.044%</td><td>10,000,000</td></tr><tr><td>VIP 6</td><td>0.025% / 0.045%</td><td>0.020% / 0.036%</td><td>10,000,000</td></tr><tr><td>VIP 7</td><td>0.015% / 0.042%</td><td>0.012% / 0.0336%</td><td>15,000,000</td></tr><tr><td>VIP 8</td><td>0.000% / 0.042%</td><td>0.000% / 0.0336%</td><td>15,000,000</td></tr><tr><td>VIP 9</td><td>0.000% / 0.040%</td><td>0.000% / 0.032%</td><td>30,000,000</td></tr><tr><td>VIP 10</td><td>0.000% / 0.030%</td><td>0.000% / 0.024%</td><td>40,000,000</td></tr><tr><td>VIP 11</td><td>0.000% / 0.028%</td><td>0.000% / 0.0224%</td><td>50,000,000</td></tr><tr><td>VIP 12</td><td>0.000% / 0.025%</td><td>0.000% / 0.020%</td><td>60,000,000</td></tr></tbody></table>\n</div>\n<p><strong>Reference rates as at 20 November 2026, from KuCoin's VIP fee structure. Individual coins can carry different rates, so check the live schedule before trading.</strong></p>\n<h3 id=\"kucoin_spot_fee_table_for_class_b\">KuCoin Spot Fee Table For Class B</h3>\n<div data-block=\"table\"><table><thead><tr><th>VIP Level</th><th>Maker / Taker</th><th>With KCS (20% Off)</th></tr></thead><tbody><tr><td>VIP 0</td><td>0.200% / 0.200%</td><td>0.160% / 0.160%</td></tr><tr><td>VIP 1</td><td>0.190% / 0.200%</td><td>0.152% / 0.160%</td></tr><tr><td>VIP 2</td><td>0.180% / 0.200%</td><td>0.144% / 0.160%</td></tr><tr><td>VIP 3</td><td>0.150% / 0.180%</td><td>0.120% / 0.144%</td></tr><tr><td>VIP 4</td><td>0.110% / 0.150%</td><td>0.088% / 0.120%</td></tr><tr><td>VIP 5</td><td>0.070% / 0.110%</td><td>0.056% / 0.088%</td></tr><tr><td>VIP 6</td><td>0.050% / 0.090%</td><td>0.040% / 0.072%</td></tr><tr><td>VIP 7</td><td>0.030% / 0.084%</td><td>0.024% / 0.0672%</td></tr><tr><td>VIP 8</td><td>0.000% / 0.084%</td><td>0.000% / 0.0672%</td></tr><tr><td>VIP 9</td><td>0.000% / 0.080%</td><td>0.000% / 0.064%</td></tr><tr><td>VIP 10</td><td>0.000% / 0.060%</td><td>0.000% / 0.048%</td></tr><tr><td>VIP 11</td><td>0.000% / 0.056%</td><td>0.000% / 0.0448%</td></tr><tr><td>VIP 12</td><td>0.000% / 0.050%</td><td>0.000% / 0.040%</td></tr></tbody></table>\n</div>\n<p><strong>Class B rates are exactly double the Class A rates at every level, as at 20 November 2026.</strong></p>\n<h3 id=\"kucoin_spot_fee_table_for_class_c\">KuCoin Spot Fee Table For Class C</h3>\n<div data-block=\"table\"><table><thead><tr><th>VIP Level</th><th>Maker / Taker</th><th>With KCS (20% Off)</th></tr></thead><tbody><tr><td>VIP 0</td><td>0.300% / 0.300%</td><td>0.240% / 0.240%</td></tr><tr><td>VIP 1</td><td>0.285% / 0.300%</td><td>0.228% / 0.240%</td></tr><tr><td>VIP 2</td><td>0.270% / 0.300%</td><td>0.216% / 0.240%</td></tr><tr><td>VIP 3</td><td>0.225% / 0.270%</td><td>0.180% / 0.216%</td></tr><tr><td>VIP 4</td><td>0.165% / 0.225%</td><td>0.132% / 0.180%</td></tr><tr><td>VIP 5</td><td>0.105% / 0.165%</td><td>0.084% / 0.132%</td></tr><tr><td>VIP 6</td><td>0.075% / 0.135%</td><td>0.060% / 0.108%</td></tr><tr><td>VIP 7</td><td>0.045% / 0.126%</td><td>0.036% / 0.1008%</td></tr><tr><td>VIP 8</td><td>0.000% / 0.126%</td><td>0.000% / 0.1008%</td></tr><tr><td>VIP 9</td><td>0.000% / 0.120%</td><td>0.000% / 0.096%</td></tr><tr><td>VIP 10</td><td>0.000% / 0.090%</td><td>0.000% / 0.072%</td></tr><tr><td>VIP 11</td><td>0.000% / 0.084%</td><td>0.000% / 0.0672%</td></tr><tr><td>VIP 12</td><td>0.000% / 0.075%</td><td>0.000% / 0.060%</td></tr></tbody></table>\n</div>\n<p><strong>Class C rates are three times the Class A rates at every level, as at 20 November 2026.</strong> Before you buy a smaller coin, check its class on the trading screen, because a 0.3% fee on each side can erase a small move entirely.</p>\n<h2 id=\"kucoin_futures_fees_by_vip_level\">KuCoin Futures Fees By VIP Level</h2>\n<figure><img src=\"/assets/img/posts/media/2026/11/kucoin-futures-vip4-fee-notice.webp\" alt=\"KuCoin futures fees notice raising the VIP 4 taker fee from 0.053% to 0.060% with the maker fee unchanged at 0.008%\" width=\"900\" height=\"550\" loading=\"lazy\" decoding=\"async\"><figcaption>KuCoin website — VIP 4 futures fee notice</figcaption></figure>\n<p><strong>KuCoin futures fees</strong> come from a single column of the VIP table: KuCoin lists one futures rate for each level, so your VIP level is the main variable. The maker rate reaches <strong>0% from VIP 8</strong>, and the taker rate falls step by step to <strong>0.025% at VIP 12</strong>.</p>\n<div data-block=\"table\"><table><thead><tr><th>VIP Level</th><th>Maker / Taker</th><th>24h Withdrawal Limit (USDT)</th></tr></thead><tbody><tr><td>VIP 0</td><td>0.020% / 0.060%</td><td>1,000,000</td></tr><tr><td>VIP 1</td><td>0.018% / 0.060%</td><td>3,000,000</td></tr><tr><td>VIP 2</td><td>0.015% / 0.060%</td><td>3,000,000</td></tr><tr><td>VIP 3</td><td>0.010% / 0.060%</td><td>5,000,000</td></tr><tr><td>VIP 4</td><td>0.008% / 0.060%</td><td>5,000,000</td></tr><tr><td>VIP 5</td><td>0.006% / 0.048%</td><td>10,000,000</td></tr><tr><td>VIP 6</td><td>0.004% / 0.043%</td><td>10,000,000</td></tr><tr><td>VIP 7</td><td>0.002% / 0.039%</td><td>15,000,000</td></tr><tr><td>VIP 8</td><td>0.000% / 0.036%</td><td>15,000,000</td></tr><tr><td>VIP 9</td><td>0.000% / 0.033%</td><td>30,000,000</td></tr><tr><td>VIP 10</td><td>0.000% / 0.030%</td><td>40,000,000</td></tr><tr><td>VIP 11</td><td>0.000% / 0.028%</td><td>50,000,000</td></tr><tr><td>VIP 12</td><td>0.000% / 0.025%</td><td>60,000,000</td></tr></tbody></table>\n</div>\n<p><strong>Reference rates as at 20 November 2026. The VIP 4 taker rate rose from 0.053% to 0.060% on 18 May 2026, per KuCoin's <a href=\"https://www.kucoin.com/announcement/en-kucoin-futures-vip4-fee-adjustment-announcement\">VIP 4 futures fee notice</a>.</strong></p>\n<p>Futures fees are charged on the <strong>position value, not on your margin</strong>, on both entry and exit. At VIP 0, a 10,000 USDT position opened and closed with market orders costs 10,000 × 0.06% × 2 = <strong>12 USDT</strong>. The same trade with two maker orders costs 10,000 × 0.02% × 2 = <strong>4 USDT</strong>, a third of the taker cost.</p>\n<p>Perpetuals also carry <strong>funding</strong>, a payment between traders that never appears on the fee table. See <a href=\"/en/what-is-funding-rate-guide\">what the funding rate is</a> and <a href=\"/en/calculate-crypto-futures-trading-fees\">how to calculate crypto futures trading fees</a> to price a full round trip.</p>\n<h2 id=\"how_do_kucoin_rebates_lower_your_net_fee\">How Do KuCoin Rebates Lower Your Net Fee?</h2>\n<figure><img src=\"/assets/img/posts/media/2026/11/kucoin-rebate-page-payment-terms.webp\" alt=\"KuCoin rebate page showing a 60% rebate paid daily by the exchange with no minimum volume\" width=\"910\" height=\"280\" loading=\"lazy\" decoding=\"async\"><figcaption>KuCoin rebate page on this site — rebate terms</figcaption></figure>\n<p><strong>A rebate returns part of the trading fees you have already paid</strong>, so it lowers your net cost without changing the rate on the order. The KuCoin exchange page on this site lists a <strong>60% rebate on spot and futures fees</strong>, credited daily by KuCoin with no minimum volume, under terms last updated on 23 October 2026.</p>\n<div data-block=\"table\"><table><thead><tr><th>Example At VIP 0</th><th>Fees Paid</th><th>60% Rebate</th><th>Net Cost</th></tr></thead><tbody><tr><td>Spot Class A, 1,000 USDT taker order</td><td>1.00 USDT</td><td>0.60 USDT</td><td>0.40 USDT</td></tr><tr><td>Futures, 10,000 USDT taker round trip</td><td>12.00 USDT</td><td>7.20 USDT</td><td>4.80 USDT</td></tr></tbody></table>\n</div>\n<p><strong>Illustration only, using terms last updated on 23 October 2026. A rebate is a share of fees paid, not of volume or profit, and it does not return funding payments or trading losses.</strong></p>\n<p>Three conditions apply:</p>\n<ul><li><strong>New account:</strong> register through the partner link before your first trade;</li><li><strong>Linked UID:</strong> link the account UID in the BackComTrader app;</li><li><strong>Sub-accounts:</strong> link each one separately, as a new sub-account does not inherit the rebate.</li></ul>\n<p>You can read the full <strong>KuCoin Rebates</strong> terms on the <a href=\"/en/exchange/kucoin\">KuCoin exchange page</a>. BackComTrader is an independent introducing broker (IB/affiliate) of KuCoin; the rebate comes from the commission KuCoin pays on referred accounts and is credited by KuCoin — see the <a href=\"/en/risk-disclaimer\">risk disclaimer</a>.</p>\n<h2 id=\"frequently_asked_questions_faq_about_kucoin_trading_fees\">Frequently Asked Questions (FAQ) About KuCoin Trading Fees</h2>\n<div data-block=\"faq\"><details open><summary><h3 id=\"how_are_kucoin_trading_fees_calculated\">How Are KuCoin Trading Fees Calculated?</h3>\n</summary><div data-role=\"answer\"><p>KuCoin multiplies the order value by the rate for your role, product, fee class and VIP level. A market buy of BTC worth 1,000 USDT at VIP 0 is a Class A taker trade, so the fee is 1,000 × 0.1% = <strong>1 USDT</strong>. With KCS fee payment on, it falls to 0.8 USDT, deducted in KCS.</p>\n</div>\n</details>\n<details><summary><h3 id=\"is_the_kucoin_spot_fee_always_01\">Is The KuCoin Spot Fee Always 0.1%?</h3>\n</summary><div data-role=\"answer\"><p>No. <strong>0.1% is the VIP 0 rate for Class A pairs only.</strong> At VIP 0, Class B pairs cost 0.2% for both makers and takers, and Class C pairs cost 0.3%. The class of the pair matters as much as your level.</p>\n</div>\n</details>\n<details><summary><h3 id=\"does_paying_with_kcs_lower_kucoin_fees\">Does Paying With KCS Lower KuCoin Fees?</h3>\n</summary><div data-role=\"answer\"><p>Yes. Paying trading fees in KCS gives a <strong>20% discount</strong>, and from VIP 8 upwards it applies to the taker fee only, because the maker fee is already 0%. KuCoin also lists a KCS Loyalty discount of 0.5% to 2%. Holding KCS to save a fraction of a fee exposes you to the token's price swings.</p>\n</div>\n</details>\n<details><summary><h3 id=\"how_do_you_move_up_a_kucoin_vip_level\">How Do You Move Up A KuCoin VIP Level?</h3>\n</summary><div data-role=\"answer\"><p>You need to meet any <strong>one</strong> of five criteria: hold enough KCS, reach the 30-day spot or futures volume, reach the 30-day average net borrowing, or hold enough account assets. The thresholds for every level are on KuCoin's VIP page.</p>\n</div>\n</details>\n<details><summary><h3 id=\"does_kucoin_still_pay_negative_maker_fees\">Does KuCoin Still Pay Negative Maker Fees?</h3>\n</summary><div data-role=\"answer\"><p>Not on the standard VIP schedule. KuCoin set VIP 9 to VIP 12 futures maker fees to 0% on 23 March 2026 under its futures VIP and market maker fee notice, then removed negative spot maker fees on 30 April 2026, as its <a href=\"https://www.kucoin.com/announcement/en-kucoin-spot-fee-adjustment-notice-removal-of-negative-maker-fees-and-optimization-of-vip8-vip12-structure\">spot fee adjustment notice</a> explains. The lowest maker rate for regular VIP users is now 0% on spot and futures.</p>\n</div>\n</details>\n<details><summary><h3 id=\"which_is_cheaper_on_kucoin_spot_or_futures\">Which Is Cheaper On KuCoin, Spot Or Futures?</h3>\n</summary><div data-role=\"answer\"><p>By rate, futures look cheaper: 0.02% maker and 0.06% taker at VIP 0, against 0.1% for Class A spot. However, futures fees apply to the <strong>leveraged position value</strong>. A 100 USDT margin at 10x opens a 1,000 USDT position, so one taker side costs 0.6 USDT, compared with 0.1 USDT for a 100 USDT spot taker trade.</p>\n</div>\n</details>\n</div>\n<h2 id=\"conclusion_check_the_class_your_level_and_your_order_type\">Conclusion: Check The Class, Your Level And Your Order Type</h2>\n<p><strong>KuCoin trading fees</strong> come down to three checks: the <strong>fee class</strong> of the pair, your <strong>VIP level</strong>, and whether you enter as a <strong>maker or a taker</strong>. Beginners most often overpay by trading Class C coins without noticing the triple rate, leaving KCS fee payment off, and using market orders for every entry and exit.</p>\n<p>KuCoin adjusts its schedule from time to time, so check your account's VIP section for today's rates. To compare costs elsewhere, see our guides to <a href=\"/en/mexc-trading-fees-explained\">MEXC trading fees</a> and <a href=\"/en/bingx-trading-fees-compared\">BingX trading fees</a>, and read <a href=\"/en/is-kucoin-legit-review\">is KuCoin legit</a> for the security side.</p>\n<blockquote><p><strong>Disclaimer:</strong> This content is for information only and is not investment advice. Crypto trading, especially with leverage, carries a high risk of loss, and fee schedules and rebate terms can change at any time. Nothing here encourages you to open an account, deposit funds or trade more because of a fee rate or rebate.</p>\n</blockquote>\n<aside data-block=\"top-brokers\" aria-label=\"Top Trusted Forex Brokers 2026\"><p data-role=\"badge\">★ Recommended</p>\n<p data-role=\"title\">Top Trusted Forex Brokers 2026</p>\n<ul><li><a href=\"https://go.backcom.io/exness\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/01/exness.webp\" alt=\"Exness\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Exness</strong><span data-role=\"rating\">4.9</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://go.backcom.io/xm\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/12/xm.webp\" alt=\"XM\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>XM</strong><span data-role=\"rating\">4.8</span><span data-role=\"label\">90% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://go.backcom.io/hfm\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/05/hfm.webp\" alt=\"HFM\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>HFM</strong><span data-role=\"rating\">4.7</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://go.backcom.io/vantage\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/03/idQAXq_VIl_logos.webp\" alt=\"Vantage\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Vantage</strong><span data-role=\"rating\">4.6</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://ic.com/?camp=95095\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/08/ICMarkets.webp\" alt=\"IC Markets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>IC Markets</strong><span data-role=\"rating\">4.6</span><span data-role=\"label\">$4 / lot Rebate</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://vtm.pro/la5-com/vi/0kpZyuRX\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/04/vtmarkets.webp\" alt=\"VTMarkets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>VTMarkets</strong><span data-role=\"rating\">4.5</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://go.backcom.io/ecmarkets\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/04/ec-markets.webp\" alt=\"ECMarkets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>ECMarkets</strong><span data-role=\"rating\">4.4</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://ultgo.com/la-com/ENGLISH/BX0KiiF3\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/12/ultima.webp\" alt=\"Ultima\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Ultima</strong><span data-role=\"rating\">4.4</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li></ul>\n</aside>",
+ "faq": [
+  {
+   "q": "How Are KuCoin Trading Fees Calculated?",
+   "a": "KuCoin multiplies the order value by the rate for your role, product, fee class and VIP level. A market buy of BTC worth 1,000 USDT at VIP 0 is a Class A taker trade, so the fee is 1,000 × 0.1% = 1 USDT. With KCS fee payment on, it falls to 0.8 USDT, deducted in KCS."
+  },
+  {
+   "q": "Is The KuCoin Spot Fee Always 0.1%?",
+   "a": "No. 0.1% is the VIP 0 rate for Class A pairs only. At VIP 0, Class B pairs cost 0.2% for both makers and takers, and Class C pairs cost 0.3%. The class of the pair matters as much as your level."
+  },
+  {
+   "q": "Does Paying With KCS Lower KuCoin Fees?",
+   "a": "Yes. Paying trading fees in KCS gives a 20% discount, and from VIP 8 upwards it applies to the taker fee only, because the maker fee is already 0%. KuCoin also lists a KCS Loyalty discount of 0.5% to 2%. Holding KCS to save a fraction of a fee exposes you to the token's price swings."
+  },
+  {
+   "q": "How Do You Move Up A KuCoin VIP Level?",
+   "a": "You need to meet any one of five criteria: hold enough KCS, reach the 30-day spot or futures volume, reach the 30-day average net borrowing, or hold enough account assets. The thresholds for every level are on KuCoin's VIP page."
+  },
+  {
+   "q": "Does KuCoin Still Pay Negative Maker Fees?",
+   "a": "Not on the standard VIP schedule. KuCoin set VIP 9 to VIP 12 futures maker fees to 0% on 23 March 2026 under its futures VIP and market maker fee notice, then removed negative spot maker fees on 30 April 2026, as its spot fee adjustment notice explains. The lowest maker rate for regular VIP users is now 0% on spot and futures."
+  },
+  {
+   "q": "Which Is Cheaper On KuCoin, Spot Or Futures?",
+   "a": "By rate, futures look cheaper: 0.02% maker and 0.06% taker at VIP 0, against 0.1% for Class A spot. However, futures fees apply to the leveraged position value. A 100 USDT margin at 10x opens a 1,000 USDT position, so one taker side costs 0.6 USDT, compared with 0.1 USDT for a 100 USDT spot taker trade."
+  }
+ ],
+ "related": [
+  "binance-vs-okx-futures-fees",
+  "how-to-check-forex-broker-license-steps",
+  "trusted-gold-trading-broker-criteria"
+ ],
+ "alternates": {
+  "vi": "/vi/phi-giao-dich-kucoin-cap-nhat-moi-nhat-2026",
+  "en": "/en/kucoin-trading-fees-explained"
+ },
+ "blocks": [
+  "faq",
+  "table",
+  "top-brokers"
+ ],
+ "source": "https://backcom.io/en/kucoin-trading-fees-explained",
+ "listReadingMinutes": 12,
+ "images": [
+  "/assets/img/posts/media/2026/11/kucoin-maker-taker-fees-order-book.webp",
+  "/assets/img/posts/media/2026/11/kucoin-spot-fee-classes-vip-table.webp",
+  "/assets/img/posts/media/2026/11/kucoin-futures-vip4-fee-notice.webp",
+  "/assets/img/posts/media/2026/11/kucoin-rebate-page-payment-terms.webp",
+  "/assets/img/posts/uploads/2026/01/exness.webp",
+  "/assets/img/posts/uploads/2025/12/xm.webp",
+  "/assets/img/posts/uploads/2025/05/hfm.webp",
+  "/assets/img/posts/uploads/2026/03/idQAXq_VIl_logos.webp",
+  "/assets/img/posts/uploads/2026/08/ICMarkets.webp",
+  "/assets/img/posts/uploads/2026/04/vtmarkets.webp",
+  "/assets/img/posts/uploads/2026/04/ec-markets.webp",
+  "/assets/img/posts/uploads/2025/12/ultima.webp"
+ ]
+}

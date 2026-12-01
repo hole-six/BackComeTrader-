@@ -1,0 +1,210 @@
+{
+ "en_broker": [
+  "CountUp",
+  "FxTable",
+  "PickCompare",
+  "FxCalc",
+  "PickCompare"
+ ],
+ "en_broker_ecmarkets": [
+  "CountUp",
+  "BlogRating",
+  "CountUp",
+  "BrokerPageClient",
+  "RebateCalc"
+ ],
+ "en_broker_exness": [
+  "CountUp",
+  "BrokerPageClient",
+  "RebateCalc",
+  "BlogRating"
+ ],
+ "en_broker_hfm": [
+  "CountUp",
+  "BrokerPageClient",
+  "CountUp",
+  "RebateCalc",
+  "BlogRating"
+ ],
+ "en_broker_icmarkets": [
+  "CountUp",
+  "RebateCalc",
+  "BrokerPageClient",
+  "BlogRating",
+  "CountUp"
+ ],
+ "en_broker_tickmill": [
+  "CountUp",
+  "BrokerPageClient",
+  "RebateCalc",
+  "BlogRating"
+ ],
+ "en_broker_tmgm": [
+  "CountUp",
+  "BrokerPageClient",
+  "RebateCalc",
+  "BlogRating"
+ ],
+ "en_broker_ultima": [
+  "CountUp",
+  "BrokerPageClient",
+  "RebateCalc",
+  "BlogRating"
+ ],
+ "en_broker_vantage": [
+  "CountUp",
+  "RebateCalc",
+  "BrokerPageClient",
+  "BlogRating"
+ ],
+ "en_broker_vtmarkets": [
+  "CountUp",
+  "BrokerPageClient",
+  "RebateCalc",
+  "BlogRating"
+ ],
+ "en_broker_xm": [
+  "CountUp",
+  "BrokerPageClient",
+  "RebateCalc",
+  "BlogRating"
+ ],
+ "en_exchange": [
+  "CountUp",
+  "CxTable",
+  "PickCompare",
+  "CxCalc",
+  "PickCompare"
+ ],
+ "en_exchange_binance": [
+  "CountUp",
+  "BrokerPageClient",
+  "RebateCalc",
+  "BlogRating"
+ ],
+ "en_exchange_bingx": [
+  "CountUp",
+  "BrokerPageClient",
+  "RebateCalc",
+  "BlogRating"
+ ],
+ "en_exchange_bitget": [
+  "CountUp",
+  "BrokerPageClient",
+  "RebateCalc",
+  "BlogRating"
+ ],
+ "en_exchange_bitunix": [
+  "CountUp",
+  "RebateCalc",
+  "BlogRating",
+  "BrokerPageClient"
+ ],
+ "en_exchange_bybit": [
+  "CountUp",
+  "BrokerPageClient",
+  "RebateCalc",
+  "BlogRating"
+ ],
+ "en_exchange_gate-io": [
+  "CountUp",
+  "BrokerPageClient",
+  "RebateCalc",
+  "BlogRating"
+ ],
+ "en_exchange_kucoin": [
+  "CountUp",
+  "BrokerPageClient",
+  "RebateCalc",
+  "BlogRating"
+ ],
+ "en_exchange_mexc": [
+  "CountUp",
+  "BrokerPageClient",
+  "RebateCalc",
+  "BlogRating"
+ ],
+ "en_exchange_okx": [
+  "CountUp",
+  "BrokerPageClient",
+  "RebateCalc",
+  "BlogRating"
+ ],
+ "en_so-sanh-hoan-phi-cac-san": [
+  "CompareTable(default)"
+ ],
+ "vi_broker": [
+  "CountUp",
+  "FxTable",
+  "PickCompare",
+  "PickCompare",
+  "FxCalc"
+ ],
+ "vi_broker_ecmarkets": [
+  "BrokerPageClient",
+  "RebateCalc",
+  "CountUp",
+  "BlogRating",
+  "CountUp"
+ ],
+ "vi_broker_exness": [
+  "CountUp",
+  "BrokerPageClient",
+  "RebateCalc",
+  "BlogRating"
+ ],
+ "vi_broker_hfm": [
+  "BrokerPageClient",
+  "RebateCalc",
+  "BlogRating",
+  "CountUp",
+  "CountUp"
+ ],
+ "vi_broker_icmarkets": [
+  "BrokerPageClient",
+  "RebateCalc",
+  "BlogRating",
+  "CountUp",
+  "CountUp"
+ ],
+ "vi_broker_tickmill": [
+  "BrokerPageClient",
+  "CountUp",
+  "RebateCalc",
+  "BlogRating"
+ ],
+ "vi_broker_tmgm": [
+  "CountUp",
+  "RebateCalc",
+  "BlogRating",
+  "BrokerPageClient"
+ ],
+ "vi_broker_ultima": [
+  "BrokerPageClient",
+  "RebateCalc",
+  "BlogRating",
+  "CountUp"
+ ],
+ "vi_broker_vantage": [
+  "BrokerPageClient",
+  "RebateCalc",
+  "BlogRating",
+  "CountUp"
+ ],
+ "vi_broker_vtmarkets": [
+  "BrokerPageClient",
+  "RebateCalc",
+  "BlogRating",
+  "CountUp"
+ ],
+ "vi_broker_xm": [
+  "BrokerPageClient",
+  "RebateCalc",
+  "BlogRating",
+  "CountUp"
+ ],
+ "vi_exchange": [],
+ "vi_so-sanh-hoan-phi-cac-san": [
+  "CompareTable(default)"
+ ]
+}

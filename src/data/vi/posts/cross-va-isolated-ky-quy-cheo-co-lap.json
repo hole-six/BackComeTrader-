@@ -1,0 +1,178 @@
+{
+ "slug": "cross-va-isolated-ky-quy-cheo-co-lap",
+ "lang": "vi",
+ "url": "/vi/cross-va-isolated-ky-quy-cheo-co-lap",
+ "title": "Ký Quỹ Chéo Và Ký Quỹ Cô Lập (Cross Và Isolated): Khác Nhau Thế Nào, Nên Dùng Khi Nào?",
+ "seoTitle": "Cross Và Isolated: Ký Quỹ Chéo Và Ký Quỹ Cô Lập Khác Gì?",
+ "description": "Cross và isolated khác nhau ở phạm vi rủi ro, giá thanh lý, hiệu quả vốn. Ví dụ cùng một lệnh BTC, cách đổi chế độ ký quỹ và nên dùng cross hay isolated.",
+ "excerpt": "Ký quỹ chéo dùng chung số dư cho mọi vị thế, còn ký quỹ cô lập giới hạn…",
+ "category": "kien-thuc",
+ "categoryName": "Kiến Thức Cơ Bản",
+ "categories": [
+  "kien-thuc"
+ ],
+ "tags": [
+  "Crypto"
+ ],
+ "author": "bermouth",
+ "reviewer": "",
+ "published": "2026-10-14",
+ "updated": "2026-10-14",
+ "publishedAt": "2026-10-14T00:00:00+00:00",
+ "updatedAt": "2026-10-14T16:06:15+00:00",
+ "readingMinutes": 13,
+ "cover": "/assets/img/posts/uploads/2026/10/cross-va-isolated-ky-quy-cheo-co-lap-thumbnail.webp",
+ "coverAlt": "Cross và isolated: ký quỹ chéo dùng chung số dư cho nhiều vị thế, ký quỹ cô lập tách ký quỹ riêng từng lệnh futures",
+ "coverCard": "/assets/img/posts/uploads/2026/10/cross-va-isolated-ky-quy-cheo-co-lap-thumbnail-768x432.webp",
+ "summaryLabel": "Tóm tắt",
+ "summary": "Ký quỹ chéo dùng chung số dư cho mọi vị thế, còn ký quỹ cô lập giới hạn rủi ro trong phần tiền gán cho từng lệnh. Bài đặt hai chế độ cạnh nhau trên cùng giả định long 1 BTC 10x và chỉ ra lúc lệnh này kéo lệnh kia tới gần giá thanh lý.",
+ "toc": [
+  {
+   "id": "ky_quy_cheo_la_gi_cross_margin_dung_chung_so_du_the_nao",
+   "text": "Ký Quỹ Chéo Là Gì? Cross Margin Dùng Chung Số Dư Thế Nào",
+   "level": 2
+  },
+  {
+   "id": "ky_quy_co_lap_la_gi_isolated_margin_khoa_rui_ro_tung_lenh_ra_sao",
+   "text": "Ký Quỹ Cô Lập Là Gì? Isolated Margin Khóa Rủi Ro Từng Lệnh Ra Sao",
+   "level": 2
+  },
+  {
+   "id": "cross_va_isolated_khac_nhau_the_nao_rui_ro_gia_thanh_ly_hieu_qua_von",
+   "text": "Cross Và Isolated Khác Nhau Thế Nào: Rủi Ro, Giá Thanh Lý, Hiệu Quả Vốn",
+   "level": 2
+  },
+  {
+   "id": "vi_du_cung_mot_lenh_btc_o_cross_va_isolated",
+   "text": "Ví Dụ Cùng Một Lệnh BTC Ở Cross Và Isolated",
+   "level": 2
+  },
+  {
+   "id": "khi_them_lenh_thu_hai_vao_tai_khoan_cross",
+   "text": "Khi Thêm Lệnh Thứ Hai Vào Tài Khoản Cross",
+   "level": 3
+  },
+  {
+   "id": "che_do_ky_quy_tren_binance_okx_bybit_va_cach_chuyen",
+   "text": "Chế Độ Ký Quỹ Trên Binance, OKX, Bybit Và Cách Chuyển",
+   "level": 2
+  },
+  {
+   "id": "binance_mac_dinh_cross_doi_theo_tung_hop_dong",
+   "text": "Binance: Mặc Định Cross, Đổi Theo Từng Hợp Đồng",
+   "level": 3
+  },
+  {
+   "id": "okx_chon_ky_quy_cheo_hoac_co_lap_cho_tung_cap",
+   "text": "OKX: Chọn Ký Quỹ Chéo Hoặc Cô Lập Cho Từng Cặp",
+   "level": 3
+  },
+  {
+   "id": "bybit_mot_che_do_ky_quy_cho_ca_tai_khoan",
+   "text": "Bybit: Một Chế Độ Ký Quỹ Cho Cả Tài Khoản",
+   "level": 3
+  },
+  {
+   "id": "cross_trong_futures_khac_vi_cross_margin_the_nao",
+   "text": "Cross Trong Futures Khác Ví Cross Margin Thế Nào",
+   "level": 3
+  },
+  {
+   "id": "nen_dung_cross_hay_isolated_chon_theo_chien_luoc_giao_dich",
+   "text": "Nên Dùng Cross Hay Isolated? Chọn Theo Chiến Lược Giao Dịch",
+   "level": 2
+  },
+  {
+   "id": "cau_hoi_thuong_gap_ve_ky_quy_cheo_va_ky_quy_co_lap",
+   "text": "Câu Hỏi Thường Gặp Về Ký Quỹ Chéo Và Ký Quỹ Cô Lập",
+   "level": 2
+  },
+  {
+   "id": "dang_co_lenh_mo_co_doi_che_do_ky_quy_duoc_khong",
+   "text": "Đang Có Lệnh Mở Có Đổi Chế Độ Ký Quỹ Được Không?",
+   "level": 3
+  },
+  {
+   "id": "cross_20x_tren_binance_nghia_la_gi",
+   "text": "Cross 20x Trên Binance Nghĩa Là Gì?",
+   "level": 3
+  },
+  {
+   "id": "vi_sao_gia_thanh_ly_o_che_do_cross_lien_tuc_thay_doi",
+   "text": "Vì Sao Giá Thanh Lý Ở Chế Độ Cross Liên Tục Thay Đổi?",
+   "level": 3
+  },
+  {
+   "id": "bi_thanh_ly_o_cross_co_mat_het_tien_trong_vi_futures_khong",
+   "text": "Bị Thanh Lý Ở Cross Có Mất Hết Tiền Trong Ví Futures Không?",
+   "level": 3
+  },
+  {
+   "id": "o_ky_quy_co_lap_co_them_ky_quy_duoc_khong",
+   "text": "Ở Ký Quỹ Cô Lập Có Thêm Ký Quỹ Được Không?",
+   "level": 3
+  },
+  {
+   "id": "ket_luan",
+   "text": "Kết Luận",
+   "level": 2
+  }
+ ],
+ "html": "<p>Nhiều trader mở lệnh futures mà không để ý nút Cross, dù lựa chọn giữa <strong>cross và isolated</strong> quyết định một lệnh sai hướng có thể lấy đi bao nhiêu tiền. Hỏi <strong>ký quỹ chéo là gì</strong> và <strong>ký quỹ cô lập là gì</strong> thực chất là hỏi phạm vi chịu rủi ro: một vị thế hay cả ví.</p>\n<p>Binance và Bybit mặc định dùng chéo, nên trader không đổi <strong>chế độ ký quỹ</strong> có thể vô tình đặt cả ví vào rủi ro. Trong bài viết này, BackComTrader sẽ dùng một lệnh BTC để so sánh, chỉ ra tác động giữa hai vị thế và trả lời <strong>nên dùng cross hay isolated</strong>.</p>\n<h2 id=\"ky_quy_cheo_la_gi_cross_margin_dung_chung_so_du_the_nao\">Ký Quỹ Chéo Là Gì? Cross Margin Dùng Chung Số Dư Thế Nào</h2>\n<p><strong>Ký quỹ chéo</strong> (cross margin) là chế độ ký quỹ futures dùng số dư của cùng một tài sản ký quỹ trong ví để đảm bảo cho các vị thế chéo đang mở. Với hợp đồng USDT, số dư và lãi lỗ chưa chốt của các vị thế liên quan cùng quyết định rủi ro tài khoản.</p>\n<p>Giá thanh lý thường xa hơn vì cả số dư cùng chịu rủi ro. OKX gọi đây là “ký quỹ chéo”, Binance hiển thị [Cross], còn trader hay nói “lệnh cross”. Cơ chế gồm:</p>\n<ul><li><strong>Dùng chung số dư:</strong> Một nguồn vốn hỗ trợ các vị thế có cùng tài sản ký quỹ, nên ký quỹ ban đầu không giới hạn khoản mất.</li><li><strong>Lãi lỗ bù trừ:</strong> Lãi chưa chốt của một vị thế đỡ lỗ vị thế khác, còn hai lệnh cùng lỗ sẽ ăn vào vốn chung.</li><li><strong>Thanh lý theo rủi ro chung:</strong> Sàn xét tỷ lệ ký quỹ của số dư chéo, vốn có thể gần cạn khi chạm ngưỡng.</li></ul>\n<p>Vì vậy, trader có thể mất cả số dư cùng tài sản ký quỹ. Tham khảo trực tiếp: <a href=\"https://www.binance.com/vi/academy/articles/what-are-isolated-margin-and-cross-margin-in-crypto-trading\" target=\"_blank\" rel=\"noopener noreferrer\">Isolated Margin và Cross Margin trên Binance Academy</a>.</p>\n<p><a href=\"/vi/cach-tinh-margin-margin-la-gi\">Margin là gì</a> giải thích khoản đảm bảo nói chung, còn bài <a href=\"/vi/futures-hay-spot-cho-nguoi-dung-moi\">futures hay spot</a> giúp phân biệt với spot mua bằng tiền sẵn có, vốn không có giá thanh lý.</p>\n<h2 id=\"ky_quy_co_lap_la_gi_isolated_margin_khoa_rui_ro_tung_lenh_ra_sao\">Ký Quỹ Cô Lập Là Gì? Isolated Margin Khóa Rủi Ro Từng Lệnh Ra Sao</h2>\n<p><strong>Ký quỹ cô lập</strong> (isolated margin) gán cho mỗi vị thế một khoản đảm bảo riêng. Nếu lệnh bị thanh lý, khoản này chịu lỗ, còn tiền chưa phân bổ không tự chuyển sang cứu lệnh, giúp trader biết trước phạm vi có thể mất.</p>\n<p>Binance Academy gọi đây là “ký quỹ riêng biệt”, với ký quỹ ban đầu tính bằng:</p>\n<p><strong>Ký quỹ ban đầu của vị thế cô lập = Giá trị vị thế ÷ Đòn bẩy</strong></p>\n<p>Trong giả định long 1 BTC ở 60.000 USDT với đòn bẩy 10x, ký quỹ ban đầu là 6.000 USDT. Ba điểm cần theo dõi là:</p>\n<ul><li><strong>Giới hạn lỗ:</strong> Khi thanh lý, trader mất phần ký quỹ đã gán và bổ sung.</li><li><strong>Rủi ro riêng:</strong> Lệnh khác không kéo giá thanh lý của vị thế này.</li><li><strong>Quản lý chủ động:</strong> Vì tiền nhàn rỗi không tự đỡ lệnh, trader phải thêm ký quỹ nếu muốn đẩy mốc thanh lý ra xa.</li></ul>\n<p><strong>Lưu ý:</strong> Theo mục trợ giúp của Bybit, vị thế cô lập có tùy chọn tự động thêm ký quỹ, nên khi bật, khoản mất có thể vượt ký quỹ ban đầu.</p>\n<h2 id=\"cross_va_isolated_khac_nhau_the_nao_rui_ro_gia_thanh_ly_hieu_qua_von\">Cross Và Isolated Khác Nhau Thế Nào: Rủi Ro, Giá Thanh Lý, Hiệu Quả Vốn</h2>\n<figure><img width=\"1024\" height=\"576\" src=\"/assets/img/posts/uploads/2026/10/cross-va-isolated-khac-nhau-the-nao-1024x576.webp\" alt=\"Cross và isolated khác nhau ở phạm vi rủi ro, giá thanh lý và hiệu quả vốn: ký quỹ chéo dùng cả số dư, ký quỹ cô lập riêng từng lệnh\" loading=\"lazy\" decoding=\"async\"><figcaption>Cross Và Isolated Khác Nhau Thế Nào: Rủi Ro, Giá Thanh Lý, Hiệu Quả Vốn</figcaption></figure>\n<p>Sau khi rõ ký quỹ chéo là gì và ký quỹ cô lập là gì, có thể thấy <strong>cross và isolated</strong> khác nhau ở phạm vi tiền chịu rủi ro:</p>\n<figure><div data-block=\"table\"><table><thead><tr><th data-align=\"left\">Tiêu chí</th><th data-align=\"left\">Ký quỹ chéo (cross)</th><th data-align=\"left\">Ký quỹ cô lập (isolated)</th></tr></thead><tbody><tr><td data-align=\"left\">Phạm vi rủi ro</td><td data-align=\"left\">Số dư chung cùng tài sản ký quỹ</td><td data-align=\"left\">Ký quỹ gán cho từng vị thế</td></tr><tr><td data-align=\"left\">Lãi lỗ vị thế khác</td><td data-align=\"left\">Tính chung, có thể bù trừ</td><td data-align=\"left\">Không tác động trực tiếp</td></tr><tr><td data-align=\"left\">Giá thanh lý</td><td data-align=\"left\">Thay đổi theo số dư và vị thế khác</td><td data-align=\"left\">Đổi khi điều chỉnh ký quỹ vị thế</td></tr><tr><td data-align=\"left\">Hiệu quả vốn</td><td data-align=\"left\">Một số dư hỗ trợ nhiều vị thế</td><td data-align=\"left\">Mỗi vị thế cần ký quỹ riêng</td></tr><tr><td data-align=\"left\">Mất tối đa</td><td data-align=\"left\">Có thể là cả số dư tài sản ký quỹ</td><td data-align=\"left\">Ký quỹ đã gán và bổ sung</td></tr><tr><td data-align=\"left\">Khi bị thanh lý</td><td data-align=\"left\">Lệnh chờ khác có thể bị hủy</td><td data-align=\"left\">Xử lý trong phạm vi vị thế liên quan</td></tr></tbody></table>\n</div>\n</figure>\n<p>Tổng hợp từ tài liệu Binance, OKX và Bybit tại ngày 14/10/2026, với chi tiết xử lý lệnh tùy sàn.</p>\n<p>OKX cho dùng lãi nổi để mở lệnh mới, còn Bybit tính lãi lỗ chưa chốt vào số dư khả dụng. Điều này giúp chéo dùng vốn linh hoạt hơn nhưng cũng khiến một lệnh lỗ ảnh hưởng vị thế khác.</p>\n<p>Đòn bẩy đặt cho hợp đồng khác đòn bẩy của toàn tài khoản, vốn được tính bằng công thức:</p>\n<blockquote><p data-align=\"center\"><strong>Đòn bẩy thực của tài khoản = Giá trị vị thế ÷ Vốn tài khoản</strong></p>\n</blockquote>\n<p>Vị thế 60.000 USDT với ví 10.000 USDT tương đương 6x. Nếu khối lượng và số dư giữ nguyên, chỉnh đòn bẩy hợp đồng chỉ đổi ký quỹ ban đầu bị khóa, không đổi giá thanh lý chéo.</p>\n<h2 id=\"vi_du_cung_mot_lenh_btc_o_cross_va_isolated\">Ví Dụ Cùng Một Lệnh BTC Ở Cross Và Isolated</h2>\n<figure><img width=\"1024\" height=\"576\" src=\"/assets/img/posts/uploads/2026/10/vi-du-lenh-btc-ky-quy-cheo-va-co-lap-1024x576.webp\" alt=\"Long 1 BTC giá 60.000 USDT đòn bẩy 10x: ký quỹ cô lập 6.000 USDT thanh lý ở 54.216,87, ký quỹ chéo ví 10.000 USDT thanh lý ở 50.200,80\" loading=\"lazy\" decoding=\"async\"><figcaption>Ví Dụ Cùng Một Lệnh BTC Ở Cross Và Isolated</figcaption></figure>\n<p>Giả định trader giao dịch Binance USDⓈ-M một chiều, có ví 10.000 USDT và long 1 BTC tại 60.000 USDT, đòn bẩy 10x. Bậc ký quỹ 1 có tỷ lệ duy trì 0,4% tại ngày 14/10/2026. Tính theo giá đánh dấu, bỏ qua phí giao dịch, funding và phí thanh lý.</p>\n<p>Cô lập gán 6.000 USDT, còn chéo dùng cả 10.000 USDT, nên giá thanh lý ước tính lần lượt là 54.216,87 USDT và 50.200,80 USDT, cách giá vào 9,64% và 16,33%. Xem <a href=\"/vi/cach-tinh-gia-thanh-ly-futures\">cách tính giá thanh lý futures</a> để đối chiếu.</p>\n<blockquote><p>Với một vị thế, ký quỹ chéo cho cùng giá thanh lý như cô lập nếu trader gán toàn bộ 10.000 USDT vào lệnh. Khoảng cách tới thanh lý lớn hơn vì có nhiều tiền hơn chịu rủi ro.</p>\n</blockquote>\n<p>Bảng đường giá giả định dưới đây cho thấy điểm khác biệt khi giá giảm sâu rồi hồi:</p>\n<figure><div data-block=\"table\"><table><thead><tr><th data-align=\"center\">Đường giá BTC (USDT)</th><th data-align=\"left\">Cô lập: 6.000 USDT</th><th data-align=\"left\">Chéo: 10.000 USDT</th></tr></thead><tbody><tr><td data-align=\"center\">60.000 → 53.000 → 62.000</td><td data-align=\"left\">Thanh lý ở 54.216,87, ví còn 4.000</td><td data-align=\"left\">Không thanh lý, ví đạt 12.000</td></tr><tr><td data-align=\"center\">60.000 → 49.000</td><td data-align=\"left\">Thanh lý, ví còn 4.000</td><td data-align=\"left\">Thanh lý ở 50.200,80, ví gần 0</td></tr><tr><td data-align=\"center\">60.000 → 66.000</td><td data-align=\"left\">Ví đạt 16.000</td><td data-align=\"left\">Ví đạt 16.000</td></tr></tbody></table>\n</div>\n</figure>\n<p>Chéo chịu nhịp giảm sâu hơn nhưng có thể mất cả ví, còn cô lập cắt lệnh sớm và giữ khoản chưa gán. Đó là khác biệt giữa <strong>cross và isolated</strong> khi giá đi ngược.</p>\n<h3 id=\"khi_them_lenh_thu_hai_vao_tai_khoan_cross\">Khi Thêm Lệnh Thứ Hai Vào Tài Khoản Cross</h3>\n<p>Vẫn ví 10.000 USDT và long 1 BTC, trader thêm 10 ETH tại 3.000 USDT, đòn bẩy 10x, nâng tổng ký quỹ ban đầu lên 9.000 USDT. Dù short hay long ETH, mốc thanh lý BTC đều thay đổi:</p>\n<figure><div data-block=\"table\"><table><thead><tr><th data-align=\"left\">Tình huống trong tài khoản chéo</th><th data-align=\"center\">Giá thanh lý long BTC (USDT)</th><th data-align=\"center\">Cách giá vào 60.000</th></tr></thead><tbody><tr><td data-align=\"left\">Chỉ có long BTC</td><td data-align=\"center\">50.200,80</td><td data-align=\"center\">16,33%</td></tr><tr><td data-align=\"left\">Thêm short 10 ETH, ETH ở 3.000</td><td data-align=\"center\">50.321,29</td><td data-align=\"center\">16,13%</td></tr><tr><td data-align=\"left\">Short ETH lãi, ETH về 2.700</td><td data-align=\"center\">47.297,19</td><td data-align=\"center\">21,17%</td></tr><tr><td data-align=\"left\">Short ETH lỗ, ETH lên 3.300</td><td data-align=\"center\">53.345,38</td><td data-align=\"center\">11,09%</td></tr><tr><td data-align=\"left\">Thay bằng long 10 ETH, ETH giảm 15%</td><td data-align=\"center\">54.821,29</td><td data-align=\"center\">8,63%</td></tr></tbody></table>\n</div>\n</figure>\n<p>Số liệu giả định theo công thức giá thanh lý Binance, bậc ký quỹ 1 ngày 14/10/2026, chưa tính phí và funding.</p>\n<p>Có ba cách đọc bảng cần chú ý:</p>\n<ul><li><strong>Bù trừ:</strong> BTC và ETH cùng giảm 10% khiến long BTC lỗ 6.000 USDT, short ETH lãi 3.000, nên vốn còn <strong>7.000 USDT</strong> với tỷ lệ ký quỹ <strong>4,63%</strong>. Trong khi đó, BTC cô lập đã bị thanh lý trước mốc 54.000.</li><li><strong>Lây lan:</strong> Khi ETH lên 3.300, lệnh short ETH lỗ và đẩy mốc thanh lý BTC lên 53.345,38. Nếu thay bằng long ETH và ETH giảm 15%, mốc này lên <strong>54.821,29 USDT</strong> dù BTC đứng giá.</li><li><strong>Cùng chiều:</strong> Khi hai lệnh long cùng giảm <strong>10,75%</strong>, tài khoản chéo thanh lý ở BTC 53.547,52 và ETH 2.677,38. Nếu tách cô lập, trader mất 9.000 nhưng giữ <strong>1.000 USDT</strong>.</li></ul>\n<h2 id=\"che_do_ky_quy_tren_binance_okx_bybit_va_cach_chuyen\">Chế Độ Ký Quỹ Trên Binance, OKX, Bybit Và Cách Chuyển</h2>\n<figure><img width=\"1024\" height=\"576\" src=\"/assets/img/posts/uploads/2026/10/che-do-ky-quy-binance-okx-bybit-1024x576.webp\" alt=\"Chế độ ký quỹ: Binance chọn theo từng hợp đồng, OKX theo từng cặp, Bybit áp cho cả tài khoản; Binance và Bybit mặc định chéo\" loading=\"lazy\" decoding=\"async\"><figcaption>Chế Độ Ký Quỹ Trên Binance, OKX, Bybit Và Cách Chuyển</figcaption></figure>\n<p>Binance chọn cross và isolated theo hợp đồng, OKX theo cặp, Bybit theo tài khoản, nên trader cần xác định phạm vi <strong>chế độ ký quỹ</strong> trước khi mở lệnh.</p>\n<h3 id=\"binance_mac_dinh_cross_doi_theo_tung_hop_dong\">Binance: Mặc Định Cross, Đổi Theo Từng Hợp Đồng</h3>\n<p>FAQ Binance ngày 14/01/2026 ghi mặc định là Cross Margin, và trên web, trader chuyển chế độ qua ba bước:</p>\n<ol><li>Trader mở giao diện Futures và bấm nút <strong>[Cross]</strong> ở góc trên bên phải.</li><li>Trader chọn Cross hoặc Isolated trong cửa sổ hiện ra.</li><li>Trader bấm <strong>[Xác nhận]</strong> để áp dụng lựa chọn.</li></ol>\n<p>Chế độ mới chỉ áp dụng cho hợp đồng đang chọn. Binance không cho đổi khi có lệnh chờ hoặc vị thế mở, còn Multi-Assets Mode chỉ hỗ trợ Cross Margin. Tham khảo trực tiếp: <a href=\"https://www.binance.com/vi/support/faq/how-to-switch-between-the-cross-margin-and-isolated-margin-modes-360038075852\" target=\"_blank\" rel=\"noopener noreferrer\">hướng dẫn chuyển giữa Cross Margin và Isolated Margin của Binance</a>.</p>\n<h3 id=\"okx_chon_ky_quy_cheo_hoac_co_lap_cho_tung_cap\">OKX: Chọn Ký Quỹ Chéo Hoặc Cô Lập Cho Từng Cặp</h3>\n<p>Tài liệu OKX ngày 02/09/2026 mô tả cách chọn trên web qua ba bước:</p>\n<ol><li>Trader vào <strong>Giao dịch &gt; Futures</strong> và chọn cặp muốn giao dịch.</li><li>Trên bảng đặt lệnh, trader mở bộ chọn chế độ rồi chọn chéo hoặc cô lập.</li><li>Trader thiết lập đòn bẩy, kiểm tra lệnh rồi đặt lệnh.</li></ol>\n<p>Mục “Cài đặt chế độ ký quỹ” cho phép chọn nhiều cặp, nhưng <strong>vị thế đã mở không chuyển trực tiếp</strong> giữa hai chế độ. Theo thông báo ngày 10/10/2025, OKX ngừng hỗ trợ vị thế cô lập ở chế độ đa đồng tiền và danh mục, nên trader cần kiểm tra lại trong phần cài đặt tài khoản. Tham khảo trực tiếp: <a href=\"https://www.okx.com/vi/help/how-do-i-trade-using-cross-and-isolated-modes\" target=\"_blank\" rel=\"noopener noreferrer\">cách giao dịch bằng chế độ ký quỹ chéo và ký quỹ cô lập trên OKX</a>.</p>\n<h3 id=\"bybit_mot_che_do_ky_quy_cho_ca_tai_khoan\">Bybit: Một Chế Độ Ký Quỹ Cho Cả Tài Khoản</h3>\n<p>Tài liệu Bybit ghi ba điểm về tài khoản giao dịch hợp nhất (UTA):</p>\n<ul><li><strong>Ba lựa chọn:</strong> UTA có Isolated Margin, Regular Margin tức chéo và Portfolio Margin, trong đó chế độ mặc định là chéo.</li><li><strong>Phạm vi tài khoản:</strong> Chế độ áp cho cả tài khoản, nên trader không chọn riêng từng cặp như trên Binance hay OKX.</li><li><strong>Giá thanh lý ước tính:</strong> Giá hiển thị cho vị thế chéo có thể thay đổi theo tình trạng tài khoản.</li></ul>\n<p>Trước khi đổi, trader nên kiểm tra mục trợ giúp Bybit.</p>\n<h3 id=\"cross_trong_futures_khac_vi_cross_margin_the_nao\">Cross Trong Futures Khác Ví Cross Margin Thế Nào</h3>\n<p>Ví Margin của Binance dùng vốn vay để giao dịch spot, trong đó Cross Margin chia sẻ tài khoản giữa các cặp, còn Isolated Margin tách theo cặp. Cơ chế này khác futures, dù tên gọi tương tự cũng xuất hiện ở sản phẩm vay ký quỹ cổ phiếu.</p>\n<p>Multi-Assets, ký quỹ đa đồng tiền và Portfolio Margin gộp tài sản đảm bảo rộng hơn, giúp dùng vốn linh hoạt nhưng tăng rủi ro khi tài sản mất giá.</p>\n<p>Trong <a href=\"/vi/1011-whale-la-ai\">cú sập ngày 11/10/2025</a>, USDe từng về 0,65 USD và wBETH gần 430 USD trên Binance, theo <a href=\"https://www.coindesk.com/markets/2025/10/12/binance-to-compensate-users-affected-by-crash-in-wbeth-bnsol-and-ethena-s-usde\" target=\"_blank\" rel=\"noopener noreferrer\">CoinDesk</a>. Hai mốc này chưa đủ để xác định nguyên nhân thanh lý từng tài khoản.</p>\n<h2 id=\"nen_dung_cross_hay_isolated_chon_theo_chien_luoc_giao_dich\">Nên Dùng Cross Hay Isolated? Chọn Theo Chiến Lược Giao Dịch</h2>\n<figure><img width=\"1024\" height=\"576\" src=\"/assets/img/posts/uploads/2026/10/nen-dung-cross-hay-isolated-1024x576.webp\" alt=\"Nên dùng cross hay isolated: người mới và scalping dùng cô lập, hedge bù trừ cân nhắc chéo, nhiều altcoin cùng chiều thận trọng với chéo\" loading=\"lazy\" decoding=\"async\"><figcaption>Nên Dùng Cross Hay Isolated? Chọn Theo Chiến Lược Giao Dịch</figcaption></figure>\n<p><strong>Nên dùng cross hay isolated</strong> tùy số lệnh, tương quan và khoản trader chấp nhận mất:</p>\n<ul><li><strong>Người mới hoặc scalping:</strong> Trader ưu tiên cô lập, gán khoản chấp nhận mất cho từng lệnh và kiểm tra chế độ trước khi mở vị thế. Xem thêm về <a href=\"/vi/scalping-la-gi-giao-dich-luot-song\">scalping</a>.</li><li><strong>Hedge bù trừ:</strong> Trader cân nhắc chéo khi giữ long và short 1 BTC giả định tại 60.000 USDT trong ví 12.000 USDT, mỗi chân ký quỹ 6.000 ở 10x. Ở cô lập, long thanh lý tại <strong>54.216,87</strong>, short tại <strong>65.737,05</strong>, nên giá xuống 54.000 rồi hồi về 60.000 khiến ví còn <strong>6.000 USDT</strong>. Ở chéo, hai chân bù trừ và ví giữ <strong>12.000 USDT</strong> trước phí và funding.</li><li><strong>Giữ lệnh dài:</strong> Trader dùng chéo thì chỉ chuyển vào ví khoản chấp nhận mất, còn dùng cô lập thì chủ động quản lý ký quỹ vì funding có thể bào mòn vốn.</li><li><strong>Nhiều altcoin cùng chiều:</strong> Trader thận trọng với chéo vì các lệnh tương quan dễ cùng lỗ, như ví dụ long ETH kéo mốc thanh lý BTC lên dù BTC đứng giá.</li><li><strong>Bot hoặc nhiều lệnh chờ:</strong> Trader cân nhắc cô lập vì OKX cho biết thanh lý chéo có thể hủy lệnh chờ, kể cả lệnh bot. Trader cần kiểm tra cơ chế TP/SL.</li></ul>\n<p>Cô lập dễ đối chiếu <a href=\"/vi/quan-ly-von-forex-va-cach-tinh-lot\">quy tắc 1% mỗi lệnh</a> trong forex nếu ký quỹ gán cho vị thế đúng mức trader chấp nhận mất.</p>\n<p>BackComTrader không xem chế độ nào an toàn tuyệt đối: chéo dời rủi ro sang số dư chung, còn cô lập chỉ giới hạn lỗ khi trader kiểm soát ký quỹ bổ sung.</p>\n<h2 id=\"cau_hoi_thuong_gap_ve_ky_quy_cheo_va_ky_quy_co_lap\">Câu Hỏi Thường Gặp Về Ký Quỹ Chéo Và Ký Quỹ Cô Lập</h2>\n<div data-block=\"faq\"><details open><summary><h3 id=\"dang_co_lenh_mo_co_doi_che_do_ky_quy_duoc_khong\">Đang Có Lệnh Mở Có Đổi Chế Độ Ký Quỹ Được Không?</h3>\n</summary><div data-role=\"answer\"><p>Thường là không, vì Binance không cho đổi <strong>chế độ ký quỹ</strong> khi có lệnh chờ hoặc vị thế, còn OKX không cho chuyển vị thế đã mở. Bybit áp chế độ ở cấp tài khoản, nên trader cần kiểm tra mục trợ giúp. Vì vậy, trader nên chọn chế độ trước khi vào lệnh, rồi đóng vị thế và hủy lệnh chờ nếu muốn chuyển.</p>\n</div>\n</details>\n<details><summary><h3 id=\"cross_20x_tren_binance_nghia_la_gi\">Cross 20x Trên Binance Nghĩa Là Gì?</h3>\n</summary><div data-role=\"answer\"><p><strong>Cross 20x</strong> nghĩa là chế độ chéo với đòn bẩy 20x. Long 1 BTC giả định tại 60.000 USDT khóa 6.000 ở 10x hoặc 3.000 ở 20x, nhưng với ví 10.000 USDT, giá thanh lý vẫn khoảng <strong>50.200,80 USDT</strong>. Ở chế độ chéo, mức 20x không giới hạn khoản lỗ, nên trader cần nhìn đòn bẩy thực của cả tài khoản.</p>\n</div>\n</details>\n<details><summary><h3 id=\"vi_sao_gia_thanh_ly_o_che_do_cross_lien_tuc_thay_doi\">Vì Sao Giá Thanh Lý Ở Chế Độ Cross Liên Tục Thay Đổi?</h3>\n</summary><div data-role=\"answer\"><p><strong>Giá thanh lý chéo</strong> phụ thuộc số dư, lãi lỗ chưa chốt, ký quỹ duy trì và funding, nên Bybit coi đây là giá ước tính thay đổi theo tình trạng tài khoản. OKX có thể không hiển thị mốc nếu có từ hai mã USDT chéo. Trader nên theo dõi tỷ lệ ký quỹ để thấy rủi ro chung.</p>\n</div>\n</details>\n<details><summary><h3 id=\"bi_thanh_ly_o_cross_co_mat_het_tien_trong_vi_futures_khong\">Bị Thanh Lý Ở Cross Có Mất Hết Tiền Trong Ví Futures Không?</h3>\n</summary><div data-role=\"answer\"><p>Có thể, vì <strong>rủi ro chéo</strong> bao trùm số dư cùng tài sản ký quỹ. Ví giả định còn khoảng 200 USDT tại thanh lý, thấp hơn phí thanh lý Binance <strong>1,25%</strong> danh nghĩa ngày 14/10/2026, nên gần mất trọn. Tài sản ngoài ký quỹ không bị kéo vào, trừ chế độ đa tài sản, nên trader chỉ chuyển vào ví khoản chấp nhận mất.</p>\n</div>\n</details>\n<details><summary><h3 id=\"o_ky_quy_co_lap_co_them_ky_quy_duoc_khong\">Ở Ký Quỹ Cô Lập Có Thêm Ký Quỹ Được Không?</h3>\n</summary><div data-role=\"answer\"><p>Có. Trên Binance, trader vào <strong>[Vị thế]</strong>, bấm biểu tượng sửa, nhập khoản điều chỉnh rồi xác nhận, còn Bybit hỗ trợ thêm thủ công hoặc tự động. Giả định thêm 2.000 USDT đẩy giá thanh lý từ 54.216,87 xuống <strong>52.208,84 USDT</strong>, nhưng mức mất tăng lên 8.000. Trader chỉ nên thêm khi luận điểm giao dịch còn đúng.</p>\n</div>\n</details>\n</div>\n<h2 id=\"ket_luan\">Kết Luận</h2>\n<p><strong>Cross và isolated</strong> khác nhau ở phạm vi rủi ro, nên trader cần xét số lệnh, tương quan và khoản chấp nhận mất. Để quyết định <strong>nên dùng cross hay isolated</strong>, trader chọn chế độ trước khi vào lệnh, dùng cô lập để giới hạn lỗ và theo dõi tỷ lệ ký quỹ nếu dùng chéo.</p>\n<p>Xem <a href=\"/vi/cach-tinh-gia-thanh-ly-futures\">công thức tính giá thanh lý cho từng mức đòn bẩy</a> và <a href=\"/vi/funding-rate-la-gi-cach-tinh\">funding rate là gì và cách tính</a> khi giữ lệnh qua nhiều kỳ funding.</p>\n<blockquote><p><strong>Disclaimer:</strong> BackComTrader cung cấp thông tin tham khảo, không phải lời khuyên đầu tư. Futures dùng đòn bẩy có thể mất toàn bộ ký quỹ, còn chế độ chéo có thể làm mất cả ví futures. Mọi ví dụ đều là giả định, còn cơ chế từng sàn có thể thay đổi.</p>\n</blockquote>\n<aside data-block=\"top-brokers\" aria-label=\"Top sàn Forex uy tín 2026\"><p data-role=\"badge\">★ Đề xuất</p>\n<p data-role=\"title\">Top sàn Forex uy tín 2026</p>\n<ul><li><a href=\"https://go.backcom.io/exness\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/01/exness.webp\" alt=\"Exness\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Exness</strong><span data-role=\"rating\">4.9</span><span data-role=\"label\">100% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://go.backcom.io/xm\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/12/xm.webp\" alt=\"XM\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>XM</strong><span data-role=\"rating\">4.8</span><span data-role=\"label\">90% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://go.backcom.io/hfm\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/05/hfm.webp\" alt=\"HFM\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>HFM</strong><span data-role=\"rating\">4.7</span><span data-role=\"label\">100% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://go.backcom.io/vantage\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/03/idQAXq_VIl_logos.webp\" alt=\"Vantage\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Vantage</strong><span data-role=\"rating\">4.6</span><span data-role=\"label\">100% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://ic.com/?camp=95095\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/08/ICMarkets.webp\" alt=\"IC Markets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>IC Markets</strong><span data-role=\"rating\">4.6</span><span data-role=\"label\">Hoàn phí $4 / lot</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://vtm.pro/la5-com/vi/0kpZyuRX\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/04/vtmarkets.webp\" alt=\"VTMarkets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>VTMarkets</strong><span data-role=\"rating\">4.5</span><span data-role=\"label\">100% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://go.backcom.io/ecmarkets\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/04/ec-markets.webp\" alt=\"ECMarkets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>ECMarkets</strong><span data-role=\"rating\">4.4</span><span data-role=\"label\">100% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://ultgo.com/la-com/ENGLISH/BX0KiiF3\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/12/ultima.webp\" alt=\"Ultima\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Ultima</strong><span data-role=\"rating\">4.4</span><span data-role=\"label\">100% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li></ul>\n</aside>",
+ "faq": [
+  {
+   "q": "Đang Có Lệnh Mở Có Đổi Chế Độ Ký Quỹ Được Không?",
+   "a": "Thường là không, vì Binance không cho đổi chế độ ký quỹ khi có lệnh chờ hoặc vị thế, còn OKX không cho chuyển vị thế đã mở. Bybit áp chế độ ở cấp tài khoản, nên trader cần kiểm tra mục trợ giúp. Vì vậy, trader nên chọn chế độ trước khi vào lệnh, rồi đóng vị thế và hủy lệnh chờ nếu muốn chuyển."
+  },
+  {
+   "q": "Cross 20x Trên Binance Nghĩa Là Gì?",
+   "a": "Cross 20x nghĩa là chế độ chéo với đòn bẩy 20x. Long 1 BTC giả định tại 60.000 USDT khóa 6.000 ở 10x hoặc 3.000 ở 20x, nhưng với ví 10.000 USDT, giá thanh lý vẫn khoảng 50.200,80 USDT. Ở chế độ chéo, mức 20x không giới hạn khoản lỗ, nên trader cần nhìn đòn bẩy thực của cả tài khoản."
+  },
+  {
+   "q": "Vì Sao Giá Thanh Lý Ở Chế Độ Cross Liên Tục Thay Đổi?",
+   "a": "Giá thanh lý chéo phụ thuộc số dư, lãi lỗ chưa chốt, ký quỹ duy trì và funding, nên Bybit coi đây là giá ước tính thay đổi theo tình trạng tài khoản. OKX có thể không hiển thị mốc nếu có từ hai mã USDT chéo. Trader nên theo dõi tỷ lệ ký quỹ để thấy rủi ro chung."
+  },
+  {
+   "q": "Bị Thanh Lý Ở Cross Có Mất Hết Tiền Trong Ví Futures Không?",
+   "a": "Có thể, vì rủi ro chéo bao trùm số dư cùng tài sản ký quỹ. Ví giả định còn khoảng 200 USDT tại thanh lý, thấp hơn phí thanh lý Binance 1,25% danh nghĩa ngày 14/10/2026, nên gần mất trọn. Tài sản ngoài ký quỹ không bị kéo vào, trừ chế độ đa tài sản, nên trader chỉ chuyển vào ví khoản chấp nhận mất."
+  },
+  {
+   "q": "Ở Ký Quỹ Cô Lập Có Thêm Ký Quỹ Được Không?",
+   "a": "Có. Trên Binance, trader vào [Vị thế], bấm biểu tượng sửa, nhập khoản điều chỉnh rồi xác nhận, còn Bybit hỗ trợ thêm thủ công hoặc tự động. Giả định thêm 2.000 USDT đẩy giá thanh lý từ 54.216,87 xuống 52.208,84 USDT, nhưng mức mất tăng lên 8.000. Trader chỉ nên thêm khi luận điểm giao dịch còn đúng."
+  }
+ ],
+ "related": [
+  "sideway-la-gi-thi-truong-di-ngang-forex",
+  "cach-tinh-lot-xm-theo-loai-tai-khoan",
+  "san-forex-cho-scalping-tieu-chi-chon"
+ ],
+ "alternates": {
+  "vi": "/vi/cross-va-isolated-ky-quy-cheo-co-lap",
+  "en": "/en/cross-margin-vs-isolated-margin"
+ },
+ "blocks": [
+  "faq",
+  "table",
+  "top-brokers"
+ ],
+ "source": "https://backcom.io/vi/cross-va-isolated-ky-quy-cheo-co-lap",
+ "listReadingMinutes": 13,
+ "images": [
+  "/assets/img/posts/uploads/2026/10/cross-va-isolated-khac-nhau-the-nao-1024x576.webp",
+  "/assets/img/posts/uploads/2026/10/vi-du-lenh-btc-ky-quy-cheo-va-co-lap-1024x576.webp",
+  "/assets/img/posts/uploads/2026/10/che-do-ky-quy-binance-okx-bybit-1024x576.webp",
+  "/assets/img/posts/uploads/2026/10/nen-dung-cross-hay-isolated-1024x576.webp",
+  "/assets/img/posts/uploads/2026/01/exness.webp",
+  "/assets/img/posts/uploads/2025/12/xm.webp",
+  "/assets/img/posts/uploads/2025/05/hfm.webp",
+  "/assets/img/posts/uploads/2026/03/idQAXq_VIl_logos.webp",
+  "/assets/img/posts/uploads/2026/08/ICMarkets.webp",
+  "/assets/img/posts/uploads/2026/04/vtmarkets.webp",
+  "/assets/img/posts/uploads/2026/04/ec-markets.webp",
+  "/assets/img/posts/uploads/2025/12/ultima.webp"
+ ],
+ "rating": {
+  "score": 0,
+  "count": 0
+ }
+}

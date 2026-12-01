@@ -1,0 +1,252 @@
+// Shared site chrome (header, footer, site-wide overlays). OWNER: T0-foundation.
+// Markup mirrors backcom.io's rendered DOM (Next.js) with Tailwind utility soup re-expressed as semantic
+// classes defined in /assets/css/components.css. Behaviour lives in /assets/js/core.js.
+//
+// header({ lang, url, alternates, chrome })  chrome: 'full' (promo bar + glass header) | 'app' (slim header)
+// footer({ lang, url })                       full site footer
+// overlays({ lang, url, chrome })             floating support buttons, risk bar, cookie consent mount (+ disclaimer)
+import { readFileSync, existsSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import { NAV, FOOTER } from './nav-data.mjs';
+import { logoSvg } from './logo.mjs';
+import { brandText } from '../config/brand.mjs';
+
+const ROOT = fileURLToPath(new URL('../../', import.meta.url));
+const jsonCache = new Map();
+function staticData(lang, name) {
+  const k = `${lang}/${name}`;
+  if (!jsonCache.has(k)) {
+    const f = `${ROOT}src/data/${lang}/static/${name}.json`;
+    jsonCache.set(k, existsSync(f) ? JSON.parse(readFileSync(f, 'utf8')) : null);
+  }
+  return jsonCache.get(k);
+}
+// /{lang}/go/* chat redirects (static redirect pages; 302 on the future server). EN has no Zalo in the support FAB.
+export const GO_TARGETS = { telegram: 'https://t.me/TM_Backcom', zalo: 'https://zalo.me/0358360365', whatsapp: 'https://wa.me/backcomio' };
+// Thank-you page after a successful consult submission (signupThanksPath in the source).
+export const THANKS = { vi: '/vi/dang-ky-hoan-phi-giao-dich-thanh-cong', en: '/en/rebate-signup-success' };
+// Short risk-warning page linked from the risk bar (noindex on the source).
+export const RISK_WARNING = { vi: '/vi/canh-bao-rui-ro', en: '/en/risk-warning' };
+
+const esc = (s = '') => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+// text that was extracted with entities already decoded -> escape for HTML
+const t = esc;
+
+export const LANGS = { vi: { name: 'Tiếng Việt', flag: '/assets/img/brand/lang/vi.svg' }, en: { name: 'English', flag: '/assets/img/brand/lang/en.svg' } };
+
+export const STR = {
+  vi: {
+    skip: 'Bỏ Qua Tới Nội Dung', langLabel: 'Ngôn ngữ', theme: 'Đổi chế độ sáng/tối', menu: 'Menu', newBadge: 'Mới',
+    ldtbAria: 'Exness Turbo – Thưởng Thêm Cho Lệnh Đóng Trong 5 Phút', ldtbTxt: 'Thưởng thêm tới <b>+5% hoa hồng</b> cho lệnh Exness đóng trong 5 phút',
+    ldtbShort: '<b>+5% hoa hồng</b> lệnh ≤ 5 phút', ldtbGo: 'Xem Chi Tiết', ldtbClose: 'Đóng thông báo',
+    dcTitle: 'Miễn Trừ Trách Nhiệm', dcP1: 'Tất cả nội dung trên website này đều vì mục đích cung cấp thông tin và không phải lời khuyên đầu tư.',
+    dcP2: 'Tại Việt Nam, giao dịch CFD forex có các rủi ro nhất định, trong đó bao gồm rủi ro về pháp lý. Độc giả nên tìm hiểu kỹ trước khi đưa ra quyết định tham gia.',
+    dcOk: 'ĐỒNG Ý', dcMore: 'Đọc Thông báo Rủi ro đầy đủ',
+    support: 'Liên hệ hỗ trợ', supportClose: 'Đóng', top: 'Lên đầu trang',
+    rbAria: 'Cảnh báo rủi ro', rbTitle: 'Cảnh báo Rủi ro:', rbText: 'Có rủi ro vốn. Các sản phẩm có đòn bẩy có thể không phù hợp với tất cả mọi người.',
+    rbPre: 'Hãy đọc kỹ', rbLink: 'Thông báo Rủi ro', rbPost: 'của chúng tôi.', rbClose: 'Đóng cảnh báo',
+    newTab: '(mở tab mới)',
+  },
+  en: {
+    skip: 'Skip To Content', langLabel: 'Language', theme: 'Switch light/dark theme', menu: 'Menu', newBadge: 'New',
+    ldtbAria: 'Exness Turbo – Extra Rewards On 5-Minute Trades', ldtbTxt: 'Up to <b>+5% extra</b> on your rebate for Exness trades closed within 5 minutes',
+    ldtbShort: '<b>+5% extra</b> on trades ≤ 5 min', ldtbGo: 'See Details', ldtbClose: 'Dismiss',
+    dcTitle: 'Disclaimer', dcP1: 'All content on this website is for informational purposes only and does not constitute investment advice.',
+    dcP2: 'Trading forex CFDs involves significant risks, including legal and regulatory risks in certain jurisdictions. Please research carefully before deciding to participate.',
+    dcOk: 'I UNDERSTAND', dcMore: 'Read the full Risk Disclosure',
+    support: 'Contact support', supportClose: 'Close', top: 'Back to top',
+    rbAria: 'Risk warning', rbTitle: 'Risk Warning:', rbText: 'Your capital is at risk. Leveraged products may not be suitable for everyone.',
+    rbPre: 'Please read our', rbLink: 'Risk Disclosure', rbPost: 'carefully.', rbClose: 'Close warning',
+    newTab: '(opens in a new tab)',
+  },
+};
+
+// ---------- icons (verbatim from source) ----------
+const CHEV = '<svg class="bc-chev" aria-hidden="true" viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6l4 4 4-4"></path></svg>';
+const ARROW = '<svg class="bc-arrow" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>';
+const MI_ARROW = '<svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" class="bc-mi-arrow"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>';
+const SUN = '<svg aria-hidden="true" class="bc-theme-sun" viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="10" cy="10" r="3.6"></circle><path d="M10 1.8v1.7M10 16.5v1.7M1.8 10h1.7M16.5 10h1.7M4.4 4.4l1.2 1.2M14.4 14.4l1.2 1.2M15.6 4.4l-1.2 1.2M5.6 14.4l-1.2 1.2"></path></svg>';
+const MOON = '<svg aria-hidden="true" class="bc-theme-moon" viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M16.2 12.6A6.9 6.9 0 0 1 7.4 3.8a6.9 6.9 0 1 0 8.8 8.8Z"></path></svg>';
+const LOGIN_IC = '<svg aria-hidden="true" viewBox="0 0 20 20" width="16" height="16" class="bc-login-ic" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H4.5A1.5 1.5 0 0 0 3 4.5v11A1.5 1.5 0 0 0 4.5 17H8"></path><path d="M12.5 6.5 16 10l-3.5 3.5M16 10H7"></path></svg>';
+const BURGER = '<svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 5h14" class="bc-burger-a"></path><path d="M3 10h14" class="bc-burger-b"></path><path d="M3 15h14" class="bc-burger-a"></path><path d="M3 10h14" class="bc-burger-c"></path></svg>';
+const WARN_TRI = '<svg aria-hidden="true" viewBox="0 0 24 24" class="bc-dc-ico" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.46 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"></path><path d="M12 9v4M12 17h.01"></path></svg>';
+
+const isExt = (h = '') => /^https?:|^mailto:/.test(h);
+const relAttr = (o) => (o.rel ? ` rel="${esc(o.rel)}"` : isExt(o.href) && !/^mailto:/.test(o.href) ? ' rel="noopener noreferrer"' : '') + (o.target ? ` target="${esc(o.target)}"` : '');
+const cur = (href, url) => (href && url && href.split('?')[0] === url ? ' aria-current="page"' : '');
+const flag = (lang) => `<span aria-hidden="true" class="bc-flag" style="background-image:url(${LANGS[lang].flag})"></span>`;
+const badge = (txt) => (txt ? `<em class="bc-badge-new">${t(txt)}</em>` : '');
+
+// language switcher target: alternates map, else /{lang}
+export function langHref(target, alternates = {}) { return alternates[target] || `/${target}`; }
+
+function themeBtn(lang, extra = '') {
+  return `<button type="button" class="bc-icon-btn bc-press bc-theme-toggle${extra}" data-bc-theme-toggle aria-label="${esc(STR[lang].theme)}" title="${esc(STR[lang].theme)}">${SUN}${MOON}</button>`;
+}
+
+function langSwitcher(lang, alternates, url) {
+  // LocaleSwitcher: a page without a counterpart in a locale renders that locale as disabled text (e.g. /vi/forex).
+  const known = Object.keys(alternates || {}).length > 0;
+  const items = ['en', 'vi'].map((l) => l === lang
+    ? `<li><a lang="${l}" aria-current="page" class="bc-lang-opt is-current" href="${esc(alternates[l] || url || `/${l}`)}">${flag(l)}${LANGS[l].name}</a></li>`
+    : known && !alternates[l]
+      ? `<li><span lang="${l}" class="bc-lang-opt is-disabled" aria-disabled="true" style="opacity:.45;cursor:not-allowed">${flag(l)}${LANGS[l].name}</span></li>`
+      : `<li><a hreflang="${l}" lang="${l}" class="bc-lang-opt" data-bc-lang-link="${l}" href="${esc(langHref(l, alternates))}">${flag(l)}${LANGS[l].name}</a></li>`).join('');
+  return `<details data-bcnav data-bc-lang class="bc-lang"><summary aria-label="${esc(STR[lang].langLabel)}: ${LANGS[lang].name}" class="bc-lang-sum">${flag(lang)}<span class="bc-lang-name">${LANGS[lang].name}</span>${CHEV}</summary><ul class="bc-lang-menu">${items}</ul></details>`;
+}
+
+// ---------- desktop mega menus ----------
+function megaItem(i, lang, url) {
+  if (i.kind === 'mg') {
+    return `<li class="${i.span2 ? 'bc-span2' : ''}"><div class="bc-mg bc-lens"><span aria-hidden="true" class="bc-ni bc-lens">${i.icon}</span><div class="bc-mg-body"><p class="bc-mi-title">${t(i.title)}</p><p class="bc-mi-desc">${t(i.desc)}</p><ul class="bc-mg-chips">${i.chips.map((c) => `<li><a class="bc-mg-chip bc-lens" href="${esc(c.href)}"${relAttr(c)}>${t(c.label)}</a></li>`).join('')}</ul></div></div></li>`;
+  }
+  const b = i.badge || (i.isNew ? STR[lang].newBadge : '');
+  return `<li${i.span2 ? ' class="bc-span2"' : ''}${i.sub ? ` data-sub="${i.sub}"` : ''}><a href="${esc(i.href)}" class="bc-mi"${relAttr(i)}${cur(i.href, url)}><span aria-hidden="true" class="bc-ni bc-lens">${i.icon}</span><span class="bc-mi-body"><span class="bc-mi-title">${t(i.title)}${badge(b)}</span>${i.desc ? `<span class="bc-mi-desc">${t(i.desc)}</span>` : ''}</span>${MI_ARROW}</a></li>`;
+}
+
+function megaSubs(subs) {
+  return `<div class="bc-subs bc-lens">${subs.map((s) => `<div class="bc-sub bc-sub-${s.key}"><p class="bc-sub-head">${t(s.heading)}</p>${s.links.length ? `<ul class="bc-sub-grid">${s.links.map((l) => `<li><a class="bc-sub-link" href="${esc(l.href)}"><img src="${esc(l.img)}" alt="" width="22" height="22" loading="lazy" decoding="async">${t(l.label)}</a></li>`).join('')}</ul>` : ''}${s.all ? `<a class="bc-sub-all" href="${esc(s.all.href)}">${t(s.all.label)} ${ARROW}</a>` : ''}${s.notice ? `<div class="bc-sub-notice bc-lens"><span class="bc-sub-notice-ic bc-lens" aria-hidden="true">${s.notice.icon}</span><p class="bc-sub-notice-t">${t(s.notice.title)}</p><p class="bc-sub-notice-d">${t(s.notice.text)}</p><a class="bc-sub-notice-cta" href="${esc(s.notice.cta.href)}">${t(s.notice.cta.label)} ${ARROW}</a></div>` : ''}</div>`).join('')}</div>`;
+}
+
+function desktopNav(n, lang, url) {
+  const li = n.bar.map((b) => {
+    if (b.type === 'link') return `<li><a href="${esc(b.href)}" class="bc-bar-item"${cur(b.href, url)}>${t(b.label)}</a></li>`;
+    const list = `<ul class="bc-mega-list${b.cols === 2 ? ' is-2col' : ''}${b.subs ? ' is-stack' : ''}">${b.items.map((i) => megaItem(i, lang, url)).join('')}</ul>`;
+    const inner = b.subs ? `<div class="bc-mega-split">${list}${megaSubs(b.subs)}</div>` : list;
+    return `<li><details data-bcnav data-bcnav-bar class="bc-sec"><summary class="bc-bar-item">${t(b.label)}${CHEV}</summary><div class="bc-mega bc-glass-menu">${inner}</div></details></li>`;
+  }).join('');
+  return `<nav aria-label="${esc(n.menuLabel)}" class="bc-nav"><ul class="bc-nav-list">${li}</ul></nav>`;
+}
+
+// ---------- mobile drawer ----------
+function drawerNav(n, lang, url) {
+  const li = n.drawer.map((s) => {
+    if (s.type === 'link') return `<li><a href="${esc(s.href)}" class="bc-sub-link bc-dr-item"${cur(s.href, url)}>${t(s.label)}</a></li>`;
+    const items = s.items.map((i) => {
+      if (i.kind === 'group') return `<li><div class="bc-dr-group"><p class="bc-dr-group-t">${t(i.title)}</p><p class="bc-dr-group-d">${t(i.desc)}</p><ul class="bc-dr-chips">${i.chips.map((c) => `<li><a class="bc-dr-chip" href="${esc(c.href)}"${relAttr(c)}>${t(c.label)}</a></li>`).join('')}</ul></div></li>`;
+      const isNew = /\/(tools\/chart|library)$/.test(i.href || '');
+      return `<li><a href="${esc(i.href)}" class="bc-sub-link bc-dr-link"${relAttr(i)}${cur(i.href, url)}><span class="bc-dr-link-t">${t(i.title)}${badge(i.badge || (isNew ? STR[lang].newBadge : ''))}</span>${i.desc ? `<span class="bc-dr-link-d">${t(i.desc)}</span>` : ''}</a></li>`;
+    }).join('');
+    return `<li><details data-bcnav class="bc-sec"><summary class="bc-sub-link bc-dr-item">${t(s.label)}${CHEV}</summary><ul class="bc-dr-sub">${items}</ul></details></li>`;
+  }).join('');
+  return `<details data-bcnav data-bc-drawer class="bc-burger"><summary aria-label="${esc(n.menuLabel)}" class="bc-burger-btn">${BURGER}</summary><div class="bc-glass-menu bc-glass-menu--drawer bc-drawer"><div class="bc-drawer-in"><nav aria-label="${esc(n.menuLabel)}"><ul class="bc-dr-list">${li}</ul></nav></div>${themeBtn(lang, ' bc-drawer-theme')}</div></details>`;
+}
+
+// ---------- promo bar (Exness Turbo) ----------
+function promoBar(lang) {
+  const s = STR[lang];
+  return `<script>try{var u=parseInt(localStorage.getItem('bc_turbo_bar_until')||'0',10);if(u>Date.now()||Date.now()>Date.parse('2027-04-28T23:59:59Z'))document.documentElement.classList.add('ldtb-off');}catch(e){}</script>
+<div class="ldtb ldtb--turbo" id="ldtb" role="region" aria-label="${esc(s.ldtbAria)}" data-start="2026-10-01T00:00:00+07:00" data-end="2027-04-28T23:59:59Z"><a class="ldtb-link" href="/${lang}/exness-turbo"><span class="ldtb-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M13 3 5 13.5h6L10 21l8-10.5h-6L13 3Z"></path></svg></span><span class="ldtb-tag"><span class="ldtb-ex">Exness</span> Turbo</span><span class="ldtb-sep" aria-hidden="true"></span><span class="ldtb-txt">${s.ldtbTxt}</span><span class="ldtb-short">${s.ldtbShort}</span><span class="ldtb-go">${s.ldtbGo}${ARROW}</span></a><button class="ldtb-x" type="button" id="ldtbClose" aria-label="${esc(s.ldtbClose)}">×</button></div>`;
+}
+
+// ---------- disclaimer dialog (shown once per 30 days, key bc_disc_v1) ----------
+function disclaimer(lang) {
+  const s = STR[lang];
+  return `<div id="bcdc" hidden role="dialog" aria-modal="true" aria-labelledby="bcdc-t" tabindex="-1" class="bc-dc-scrim"><div class="bc-glass-dialog bc-dc">${WARN_TRI}<h3 id="bcdc-t" class="bc-dc-title">${s.dcTitle}</h3><p class="bc-dc-p">${s.dcP1}</p><p class="bc-dc-p">${s.dcP2}</p><button type="button" id="bcdc-ok" class="bc-dc-ok">${s.dcOk}</button><a href="/${lang}/risk-disclaimer" class="bc-dc-more">${s.dcMore}</a></div></div>
+<script>try{if(Date.now()-(+localStorage.getItem('bc_disc_v1')||0)>=2592000000)document.getElementById('bcdc').hidden=false}catch(e){}</script>`;
+}
+
+export function header({ lang = 'vi', url = '', alternates = {}, chrome = 'full' } = {}) {
+  const n = NAV[lang] || NAV.vi; const s = STR[lang] || STR.vi;
+  // BackComTrader lockup (concept A + wordmark), inline so the wordmark follows currentColor and the light theme gets the gold tile
+  const logo = `<a href="/${lang}" class="bc-logo-link">${logoSvg(brandText(n.logoAlt))}</a>`;
+  const login = `<a href="${esc(n.login.href)}" class="bc-press bc-cta bc-login" aria-label="${esc(n.login.label)}" rel="noopener noreferrer">${LOGIN_IC}<span class="bc-login-t">${t(n.login.label)}</span></a>`;
+  const skip = `<a href="#main" class="bc-skip">${s.skip}</a>`;
+  if (chrome === 'app') {
+    // slim variant for full-screen apps (chart / library): logo, compact nav (desktop), lang + theme, drawer on mobile
+    return `${skip}
+<header class="bc-header bc-header--app" data-chrome="app"><div class="bc-app-bar">${logo}${desktopNav(n, lang, url)}<div class="bc-hd-actions"><span class="bc-hd-theme">${themeBtn(lang)}</span>${langSwitcher(lang, alternates, url)}${drawerNav(n, lang, url)}</div></div></header>
+${disclaimer(lang)}`;
+  }
+  return `${skip}
+${promoBar(lang)}
+${disclaimer(lang)}
+<header class="bc-header bc-header-veil" data-chrome="full"><div class="bc-glass-bar">${logo}${desktopNav(n, lang, url)}<div class="bc-hd-actions"><span class="bc-hd-theme">${themeBtn(lang)}</span>${langSwitcher(lang, alternates, url)}${login}${drawerNav(n, lang, url)}</div></div></header>`;
+}
+
+// ---------- footer ----------
+export function footer({ lang = 'vi', url = '' } = {}) {
+  const f = FOOTER[lang] || FOOTER.vi; const s = STR[lang] || STR.vi;
+  const reviews = f.reviews.map((r) => r.label
+    ? `<li><a class="bc-ft-review" href="${esc(r.href)}" target="_blank" rel="noopener noreferrer" data-track="cta_click" data-track-id="${esc(r.track)}"><span class="bc-ft-review-in"><img src="/assets/img/brand/reviews/myfxbook-icon.webp" alt="" width="16" height="16" class="bc-ft-review-ic" loading="lazy">${t(r.label)}</span><span class="sr-only">${t(r.sr)}</span></a></li>`
+    : `<li><a class="bc-ft-review" href="${esc(r.href)}" target="_blank" rel="noopener noreferrer" data-track="cta_click" data-track-id="${esc(r.track)}"><img class="bc-rv-ondark" src="/assets/img/brand/reviews/trustpilot-logo-white.svg" alt="Trustpilot" width="61" height="15" loading="lazy"><img class="bc-rv-onlight" src="/assets/img/brand/reviews/trustpilot-logo-black.svg" alt="Trustpilot" width="61" height="15" loading="lazy"><span class="sr-only">${t(r.sr)}</span></a></li>`).join('');
+  const cols = f.cols.map((c) => `<nav class="bc-ft-col" aria-labelledby="${c.id}"><p class="bc-ft-h" id="${c.id}">${t(c.title)}</p><ul class="bc-ft-links">${c.links.map((l) => l.button
+    ? `<li><button type="button" class="bc-ft-link" data-cookie-settings>${t(l.label)}</button></li>`
+    : `<li><a class="bc-ft-link" href="${esc(l.href)}"${relAttr(l)}${cur(l.href, url)}>${t(l.label)}</a></li>`).join('')}</ul></nav>`).join('');
+  const info = f.infoLinks.map((i) => `<li><a class="bc-ft-info" href="${esc(i.href)}"${relAttr(i)}><span class="bc-ft-info-ic" aria-hidden="true">${i.icon || ''}</span><span>${i.sr ? `<span class="sr-only">${t(i.sr)}</span>` : ''}${t(i.text)}</span></a></li>`).join('');
+  const socials = f.socials.map((so) => `<li><a class="bc-ft-social" href="${esc(so.href)}" aria-label="${esc(so.label)}"${relAttr(so)}><img src="${esc(so.img)}" alt="" width="16" height="16" loading="lazy"><span class="sr-only">${t(so.label)}</span></a></li>`).join('');
+  return `<footer class="bc-footer"><div class="bc-ambient" aria-hidden="true"></div><div class="bc-ft-in">
+<div class="bc-ft-top"><div class="bc-ft-brand">${logoSvg(brandText(NAV[lang].logoAlt), 'bc-ft-logo')}<p class="bc-ft-intro">${t(f.intro)}</p><div class="bc-ft-reviews"><span class="bc-ft-reviews-l">${t(f.reviewsLabel)}</span><ul>${reviews}</ul></div></div><a class="bc-press bc-cta bc-btn bc-btn--cta bc-ft-cta" href="${esc(f.cta.href)}" data-track="cta_click" data-track-id="footer">${t(f.cta.label)} ${ARROW}</a></div>
+<div class="bc-ft-grid${f.cols.length > 4 ? ' is-6' : ''}">${cols}<div class="bc-ft-col bc-ft-info-col"><p class="bc-ft-h">${t(f.infoTitle)}</p><ul class="bc-ft-infos">${info}</ul><p class="bc-ft-h bc-ft-follow">${t(f.followTitle)}</p><ul class="bc-ft-socials">${socials}</ul></div></div>
+<div class="bc-ft-risk"><h3 class="bc-ft-risk-h">${f.riskIcon ? f.riskIcon.replace(/ class="[^"]*"/, ' class="bc-ft-risk-ic"') : ''}${t(f.riskTitle)}</h3>${f.riskPs.map((p) => `<p class="bc-ft-risk-p">${p}</p>`).join('')}</div>
+<div class="bc-ft-bottom"><p class="bc-ft-copy">${t(f.copyright)}</p></div>
+</div></footer>`;
+}
+
+// ---------- floating support, risk bar, cookie consent ----------
+export function overlays({ lang = 'vi', chrome = 'full' } = {}) {
+  if (chrome !== 'full') return '';
+  const s = STR[lang] || STR.vi;
+  const mid = lang === 'vi'
+    ? `<a href="/${lang}/go/zalo" class="bc-sup-btn is-zalo" aria-label="Zalo" target="_blank" rel="noopener"><img src="/assets/img/brand/support/zalo.svg" alt="" width="28" height="28" decoding="async"></a>`
+    : `<a href="mailto:support%40backcom.io" class="bc-sup-btn is-mail" aria-label="Email"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#805B00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 6.5h17v11h-17zm0 0 8.5 6.5 8.5-6.5"></path></svg></a>`;
+  return `<div class="bc-support" data-bc-support><div id="bc-support-links" class="bc-support-links"><a href="/${lang}/go/telegram" class="bc-sup-btn is-tg" aria-label="Telegram" target="_blank" rel="noopener"><img src="/assets/img/brand/support/telegram.svg" alt="" width="44" height="44" decoding="async"></a>${mid}<a href="/${lang}/go/whatsapp" class="bc-sup-btn is-wa" aria-label="WhatsApp" target="_blank" rel="noopener"><img src="/assets/img/brand/support/whatsapp.svg" alt="" width="24" height="24" decoding="async"></a></div><button type="button" class="bc-glass bc-sup-toggle" aria-expanded="false" aria-controls="bc-support-links" aria-label="${esc(s.support)}" title="${esc(s.support)}" data-label-open="${esc(s.support)}" data-label-close="${esc(s.supportClose)}"><svg class="bc-sup-ic-chat" aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 1 1 3.4 6.5L4 19.5l1.1-3.3A7.9 7.9 0 0 1 4 12Z"></path><path d="M8.5 11h.01M12 11h.01M15.5 11h.01" stroke-width="2.6"></path></svg><svg class="bc-sup-ic-x" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"></path></svg><span aria-hidden="true" class="bc-sup-dot"></span></button><button type="button" class="bc-top" data-bc-top aria-label="${esc(s.top)}" aria-hidden="true" tabindex="-1"><svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"></path></svg></button></div>
+<div id="bc-rb" hidden role="region" aria-label="${esc(s.rbAria)}" class="bc-glass bc-rb"><div class="bc-rb-in"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" class="bc-rb-ic" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><path d="M12 9v4"></path><path d="M12 17h.01"></path></svg><p class="bc-rb-p"><b>${s.rbTitle}</b> ${s.rbText} ${s.rbPre} <a href="${RISK_WARNING[lang] || RISK_WARNING.vi}">${s.rbLink}</a> ${s.rbPost}</p><button type="button" id="bc-rb-x" class="bc-rb-x" aria-label="${esc(s.rbClose)}"><svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"></path></svg></button></div></div>
+<div id="bc-ck-root" data-lang="${lang}"></div>
+${consultModal(lang)}`;
+}
+
+// ---------- consult modal (ConsultModal + ConsultForm, source "popup") ----------
+// Rendered as a <template> so the form ids (bcf-p-*) only exist once core.js opens the modal; core.js intercepts clicks on
+// signup links (SIGNUP_PATH_RE), lazy-loads /assets/css/consult.css on hover/focus (the source prefetches the form chunk),
+// and posts to the same-origin /api/consult (contract: src/api/home-static.md) with a chat-channel fallback offline.
+const FIELD_IC = {
+  name: 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM4 20c1.6-3.6 4.6-5.4 8-5.4s6.4 1.8 8 5.4',
+  email: 'M5.5 5h13A2.5 2.5 0 0 1 21 7.5v9a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 16.5v-9A2.5 2.5 0 0 1 5.5 5ZM4 7l8 6 8-6',
+  phone: 'M5 4h3.5l1.8 4.6-2.2 1.4a11 11 0 0 0 5.9 5.9l1.4-2.2L20 15.5V19a1.5 1.5 0 0 1-1.6 1.5C10.6 20 4 13.4 3.5 5.6A1.5 1.5 0 0 1 5 4z',
+  telegram: 'M21 4L3 11l6.5 2.5L18 7l-6.5 7.5L17 20z',
+  exchange: 'M4 20V10M10 20V4M16 20v-8M22 20H2',
+};
+const fic = (d, cls = 'bcf-icon') => `<svg class="${cls}" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"></path></svg>`;
+const localAsset = (u = '') => String(u).replace(/^\/brand\/support\//, '/assets/img/brand/support/');
+
+// channels with local /go/* hrefs, shared by the modal and the offline fallback of every consult form
+export function consultChannels(lang) {
+  const c = staticData(lang, 'consult');
+  return ((c && c.copy.channels) || []).map((ch) => ({ name: ch.name, label: ch.label, href: ch.href, icon: ch.icon ? localAsset(ch.icon) : null, newTab: !!ch.newTab }));
+}
+
+// config read by core.js for every form[data-consult]
+export function consultConfig(lang, source, extra = {}) {
+  const c = staticData(lang, 'consult'); if (!c) return null;
+  const f = c.copy.form;
+  return { locale: lang, source, thanks: THANKS[lang] || THANKS.en, submit: f.submit, sending: f.sending, errors: f.errors, chatTitle: c.copy.chatTitle, channels: consultChannels(lang), ...extra };
+}
+
+export function consultFormHtml(lang, prefix = 'p', source = 'popup') {
+  const c = staticData(lang, 'consult'); if (!c) return '';
+  const f = c.copy.form; const L = f.labels; const P = f.placeholders; const id = (k) => `bcf-${prefix}-${k}`;
+  const field = (k, type, attrs, half = false) => `<div class="bcf-item${half ? ' bcf-half' : ''}"><div class="bcf-field">${fic(FIELD_IC[k])}<label for="${id(k)}" class="bcf-label">${t(L[k])}</label><input id="${id(k)}" type="${type}" ${attrs} placeholder="${esc(P[k])}" name="${k}" value=""></div></div>`;
+  const groups = (f.exchangeGroups || []).map((g) => `<optgroup label="${esc(g.label)}">${g.options.map((o) => `<option value="${esc(o)}">${t(o)}</option>`).join('')}</optgroup>`).join('');
+  return `<form class="bcf-form" action="/api/consult" method="post" novalidate aria-busy="false" data-consult='${esc(JSON.stringify(consultConfig(lang, source)))}'><div class="bcf-grid">`
+    + field('name', 'text', 'autocomplete="name" required')
+    + field('email', 'email', 'autocomplete="email" inputmode="email" required')
+    + field('phone', 'tel', 'autocomplete="tel" inputmode="tel" required', true)
+    + field('telegram', 'text', 'autocomplete="off"', true)
+    + `<div class="bcf-item"><div class="bcf-field bcf-select">${fic(FIELD_IC.exchange)}<label for="${id('exchange')}" class="bcf-label">${t(L.exchange)}</label><select id="${id('exchange')}" name="exchange"><option value="" selected>${t(P.exchange)}</option>${groups}<option value="Sàn Khác">${t(f.otherExchange)}</option></select>${fic('M6 9l6 6 6-6', 'bcf-chevron')}</div></div></div>`
+    + `<div class="bcf-hp" aria-hidden="true"><label>Website<input type="text" tabindex="-1" autocomplete="off" name="website" value=""></label></div>`
+    + `<button type="submit" class="bcf-submit">${t(f.submit)}${fic('M5 12h14M13 6l6 6-6 6', 'bcf-arrow')}</button>`
+    + (f.note ? `<p class="bcf-note">${t(f.note.text)} <a href="${esc(f.note.href)}">${t(f.note.link)}</a></p>` : '')
+    + '</form>';
+}
+
+function consultModal(lang) {
+  const c = staticData(lang, 'consult'); if (!c) return '';
+  const k = c.copy;
+  const chan = consultChannels(lang).map((ch) => `<a href="${esc(ch.href)}"${ch.newTab ? ' target="_blank" rel="noopener"' : ''} data-track="cta_click" data-track-id="consult_${esc(ch.name.toLowerCase())}" class="bc-press bcm-chan">${ch.name === 'Zalo'
+    ? `<span class="bcm-chan-zalo"><img src="${esc(ch.icon)}" alt="" width="20" height="20" decoding="async"></span>`
+    : ch.icon ? `<img src="${esc(ch.icon)}" alt="" width="22" height="22" decoding="async" class="bcm-chan-ic">`
+      : '<svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" class="bcm-chan-ic bcm-chan-mail" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 6.5h17v11h-17zm0 0 8.5 6.5 8.5-6.5"></path></svg>'}${t(ch.label || ch.name)}</a>`).join('');
+  const trust = (k.trust || []).map((e, i) => `<span>${i > 0 ? ' · ' : ''}<strong>${t(e.val)}</strong> ${t(e.label)}</span>`).join('');
+  return `<template id="bc-consult-tpl"><div class="bc-consult" hidden><div aria-hidden="true" class="bc-consult-scrim" data-consult-close></div><div role="dialog" aria-modal="true" aria-labelledby="bc-consult-t" tabindex="-1" class="bc-consult-panel"><span aria-hidden="true" class="bcm-grip"></span><button type="button" data-consult-close aria-label="${esc(k.close)}" class="bc-press bcm-x"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"></path></svg></button><div class="bcm-team"><span class="bcm-av"><img src="/assets/img/home/brand/mascot-consult-128.webp" alt="" width="64" height="61" decoding="async"></span><span class="bcm-team-t"><span class="bcm-team-n">${t(k.team)}</span><span class="bcm-tag"><span aria-hidden="true" class="bcm-dot"></span>${t(k.tag)}</span></span></div><div class="bcm-head"><h2 id="bc-consult-t" class="bcm-title">${t(k.title)}</h2><p class="bcm-intro">${t(k.intro)}</p></div>${consultFormHtml(lang, 'p', 'popup')}<div class="bcm-chat"><p class="bcm-chat-t">${t(k.chatTitle)}</p><div class="bcm-chans">${chan}</div></div><p class="bcm-trust"><svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg><span>${trust}</span></p></div></div></template>`;
+}

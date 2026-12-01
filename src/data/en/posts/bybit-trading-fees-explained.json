@@ -1,0 +1,138 @@
+{
+ "slug": "bybit-trading-fees-explained",
+ "lang": "en",
+ "url": "/en/bybit-trading-fees-explained",
+ "title": "Bybit Trading Fees: Spot, Futures And Options Rates For VIP And Pro Users",
+ "seoTitle": "Bybit Trading Fees 2026: Spot, Futures And VIP Rates",
+ "description": "Bybit trading fees by level: spot, perpetual and options maker and taker rates, VIP and Pro requirements, and worked examples of what a trade costs.",
+ "excerpt": "Bybit charges different maker and taker rates for spot, perpetual and options trading, and the rate falls with…",
+ "category": "reviews",
+ "categoryName": "Reviews",
+ "categories": [
+  "reviews",
+  "crypto",
+  "bybit"
+ ],
+ "tags": [
+  "Crypto",
+  "Bybit"
+ ],
+ "author": "bermouth",
+ "reviewer": "",
+ "published": "2026-11-20",
+ "updated": "2026-11-20",
+ "publishedAt": "2026-11-20T00:00:00+00:00",
+ "updatedAt": "2026-11-20T10:40:08+00:00",
+ "readingMinutes": 8,
+ "cover": "/assets/img/posts/media/2026/11/bybit-trading-fees-explained-thumbnail.webp",
+ "coverAlt": "Bybit trading fees for spot, futures and options by VIP and Pro level",
+ "coverCard": "/assets/img/posts/media/2026/11/bybit-trading-fees-explained-thumbnail-card.webp",
+ "summaryLabel": "Summary",
+ "summary": "At VIP 0, Bybit charges 0.1000% for makers and takers on spot, 0.0200% maker and 0.0550% taker on perpetual and expiry contracts, and 0.0200% and 0.0300% on options, with rates falling through VIP and Pro levels. Funding, borrowing costs, withdrawal fees and the bid-ask spread come on top, and rates can vary by region.",
+ "toc": [
+  {
+   "id": "what_are_bybit_trading_fees",
+   "text": "What Are Bybit Trading Fees?",
+   "level": 2
+  },
+  {
+   "id": "what_are_bybit_maker_taker_fees",
+   "text": "What Are Bybit Maker Taker Fees?",
+   "level": 2
+  },
+  {
+   "id": "bybit_vip_fee_rates_for_spot_futures_and_options",
+   "text": "Bybit VIP Fee Rates For Spot, Futures And Options",
+   "level": 2
+  },
+  {
+   "id": "how_bybit_vip_levels_are_assigned",
+   "text": "How Bybit VIP Levels Are Assigned",
+   "level": 3
+  },
+  {
+   "id": "how_to_calculate_bybit_spot_fees",
+   "text": "How To Calculate Bybit Spot Fees",
+   "level": 2
+  },
+  {
+   "id": "how_to_calculate_bybit_futures_fees",
+   "text": "How To Calculate Bybit Futures Fees",
+   "level": 2
+  },
+  {
+   "id": "bybit_pro_fee_levels_for_api_traders",
+   "text": "Bybit Pro Fee Levels For API Traders",
+   "level": 2
+  },
+  {
+   "id": "frequently_asked_questions_faq_about_bybit_trading_fees",
+   "text": "Frequently Asked Questions (FAQ) About Bybit Trading Fees",
+   "level": 2
+  },
+  {
+   "id": "what_are_the_bybit_fees_for_a_new_account",
+   "text": "What Are The Bybit Fees For A New Account?",
+   "level": 3
+  },
+  {
+   "id": "are_bybit_futures_fees_charged_on_margin_or_position_value",
+   "text": "Are Bybit Futures Fees Charged On Margin Or Position Value?",
+   "level": 3
+  },
+  {
+   "id": "how_can_you_lower_bybit_trading_fees",
+   "text": "How Can You Lower Bybit Trading Fees?",
+   "level": 3
+  },
+  {
+   "id": "conclusion_price_the_order_type_before_the_rate",
+   "text": "Conclusion: Price The Order Type Before The Rate",
+   "level": 2
+  }
+ ],
+ "html": "<p><strong>Bybit trading fees</strong> change with the product, the order type and your account level, and the maker–taker gap is larger than most beginners expect. In this article, BackComTrader sets out the current Bybit rates for spot, perpetual and options trading, explains how VIP and Pro levels are assigned and works through what a typical trade costs.</p>\n<h2 id=\"what_are_bybit_trading_fees\">What Are Bybit Trading Fees?</h2>\n<p><strong>Bybit trading fees</strong> are the charges you pay each time an order is filled on Bybit. Each product has its own schedule.</p>\n<p>The trading fee is not the only cost. You may also pay:</p>\n<ul><li><strong>funding payments</strong> on perpetual contracts, exchanged between long and short holders;</li><li><strong>borrowing costs</strong> on margin and leveraged positions;</li><li><strong>withdrawal fees</strong>, which depend on the coin and the network;</li><li><strong>the bid–ask spread</strong>, which acts like a hidden cost on every market order.</li></ul>\n<h2 id=\"what_are_bybit_maker_taker_fees\">What Are Bybit Maker Taker Fees?</h2>\n<figure><img src=\"/assets/img/posts/media/2026/11/bybit-maker-taker-fees-order-book.webp\" alt=\"Bybit maker taker fees: a resting limit order pays 0.02% and a market order pays 0.055% on futures at VIP 0\" width=\"1920\" height=\"1080\" loading=\"lazy\" decoding=\"async\"><figcaption>What Are Bybit Maker Taker Fees?</figcaption></figure>\n<p><strong>Bybit maker taker fees</strong> sort every order by whether it adds liquidity to the order book or removes it.</p>\n<p>A <strong>maker</strong> provides liquidity: a limit order that does not fill straight away adds depth to the book, so it pays the lower rate. A <strong>taker</strong> removes liquidity by filling an order that is already on the book, which is what every market order does.</p>\n<p>The deciding factor is <strong>whether your order fills immediately</strong>:</p>\n<ul><li>a <strong>market order</strong> always executes as a taker order,</li><li>a <strong>limit order</strong> can be a maker or a taker order, depending on whether it fills at once or rests on the book.</li></ul>\n<div data-block=\"table\"><table><thead><tr><th>Role</th><th>Effect On The Order Book</th><th>Fills</th><th>Futures Fee (VIP 0)</th><th>Spot Fee (VIP 0)</th></tr></thead><tbody><tr><td>Maker</td><td>Adds liquidity</td><td>Not immediately</td><td>0.0200%</td><td>0.1000%</td></tr><tr><td>Taker</td><td>Removes liquidity</td><td>Immediately</td><td>0.0550%</td><td>0.1000%</td></tr></tbody></table>\n</div>\n<p><strong>Reference rates as at 20 November 2026, from Bybit's <a href=\"https://www.bybit.com/en/help-center/article/Trading-Fee-Structure\">trading fee structure</a>.</strong> At VIP 0, the futures taker pays <strong>2.75 times</strong> the maker rate. Our guide to <a href=\"/en/maker-vs-taker-fees-crypto\">maker vs taker fees in crypto</a> explains the mechanics in more depth.</p>\n<h2 id=\"bybit_vip_fee_rates_for_spot_futures_and_options\">Bybit VIP Fee Rates For Spot, Futures And Options</h2>\n<figure><img src=\"/assets/img/posts/media/2026/11/bybit-trading-fee-rate-vip-table.webp\" alt=\"Bybit trading fees table from VIP 0 to Supreme VIP with spot, perpetual and options taker and maker rates\" width=\"1069\" height=\"560\" loading=\"lazy\" decoding=\"async\"><figcaption>Bybit website — Trading fee rate table</figcaption></figure>\n<p><strong>Bybit VIP fee rates</strong> fall as you move up the VIP programme. The table shows the base maker and taker rates for crypto spot pairs, perpetual and expiry contracts, and options:</p>\n<div data-block=\"table\"><table><thead><tr><th>Level</th><th>Spot Maker / Taker</th><th>Perpetual &amp; Expiry Maker / Taker</th><th>Options Maker / Taker</th></tr></thead><tbody><tr><td>VIP 0</td><td>0.1000% / 0.1000%</td><td>0.0200% / 0.0550%</td><td>0.0200% / 0.0300%</td></tr><tr><td>VIP 1</td><td>0.0675% / 0.0800%</td><td>0.0180% / 0.0400%</td><td>0.0150% / 0.0200%</td></tr><tr><td>VIP 2</td><td>0.0650% / 0.0775%</td><td>0.0160% / 0.0375%</td><td>0.0150% / 0.0200%</td></tr><tr><td>VIP 3</td><td>0.0625% / 0.0750%</td><td>0.0140% / 0.0350%</td><td>0.0150% / 0.0200%</td></tr><tr><td>VIP 4</td><td>0.0500% / 0.0600%</td><td>0.0120% / 0.0320%</td><td>0.0150% / 0.0180%</td></tr><tr><td>VIP 5</td><td>0.0400% / 0.0500%</td><td>0.0100% / 0.0320%</td><td>0.0100% / 0.0150%</td></tr><tr><td>Supreme VIP</td><td>0.0300% / 0.0450%</td><td>0.0000% / 0.0300%</td><td>0.0050% / 0.0150%</td></tr></tbody></table>\n</div>\n<p><strong>Reference rates as at 20 November 2026. Bybit notes that actual rates can vary by region, so check the My Fee Rate page after identity verification.</strong> Fiat pairs, the Adventure Zone and pre-market contracts have their own, higher schedules.</p>\n<h3 id=\"how_bybit_vip_levels_are_assigned\">How Bybit VIP Levels Are Assigned</h3>\n<p>Bybit assigns your level from your <strong>asset balance or your 30-day trading volume</strong>, whichever qualifies you for the higher tier, and you only need to meet one condition.</p>\n<div data-block=\"table\"><table><thead><tr><th>Level</th><th>Asset Balance (USD)</th><th>30-Day Spot Volume</th><th>30-Day Derivatives Volume</th><th>30-Day Options Volume</th></tr></thead><tbody><tr><td>VIP 1</td><td>≥ 100K</td><td>≥ 1M</td><td>≥ 10M</td><td>≥ 5M</td></tr><tr><td>VIP 2</td><td>≥ 250K</td><td>≥ 5M</td><td>≥ 25M</td><td>≥ 10M</td></tr><tr><td>VIP 3</td><td>≥ 500K</td><td>≥ 10M</td><td>≥ 50M</td><td>≥ 15M</td></tr><tr><td>VIP 4</td><td>≥ 1M</td><td>≥ 25M</td><td>≥ 100M</td><td>≥ 25M</td></tr><tr><td>VIP 5</td><td>≥ 2M</td><td>≥ 50M</td><td>≥ 250M</td><td>≥ 40M</td></tr><tr><td>Supreme VIP</td><td>Not applicable</td><td>≥ 100M</td><td>≥ 500M</td><td>≥ 100M</td></tr></tbody></table>\n</div>\n<p><strong>Reference requirements as at 20 November 2026, from Bybit's trading fee structure. Bybit can change these thresholds at any time.</strong></p>\n<p>Net borrowing and structured products volume also count. From VIP 4, the volume route requires API trading to stay at <strong>20% or less</strong> of your volume. Levels refresh daily at 07:00 UTC, sub-accounts take the main account's rates, and funding paid or received does not count as volume. Paying fees in MNT takes a further 25% off spot fees and 10% off futures fees, though not for Pro or API users. Our guide to <a href=\"/en/bybit-fee-discount-ways\">Bybit fee discounts</a> covers how to switch it on.</p>\n<h2 id=\"how_to_calculate_bybit_spot_fees\">How To Calculate Bybit Spot Fees</h2>\n<p><strong>Bybit spot fees</strong> are a simple percentage of the filled value:</p>\n<blockquote><p><strong>Spot fee = Filled order value × Fee rate</strong></p>\n</blockquote>\n<p>Take two traders at VIP 0:</p>\n<ul><li>Trader A buys BTC with a <strong>market order</strong> worth 10,000 USDT, so the taker fee is 10,000 × 0.10% = <strong>10 USDT</strong>.</li><li>Trader B sells BTC with a <strong>limit order</strong> worth 10,000 USDT, so the maker fee is 10,000 × 0.10% = <strong>10 USDT</strong>.</li></ul>\n<p>At VIP 0 both pay the same fee. The gap opens from VIP 1, where the maker rate drops below the taker rate.</p>\n<h2 id=\"how_to_calculate_bybit_futures_fees\">How To Calculate Bybit Futures Fees</h2>\n<figure><img src=\"/assets/img/posts/media/2026/11/bybit-usdt-futures-fees-explained.webp\" alt=\"Bybit futures fees for USDT perpetual and expiry contracts: 0.055% taker, 0.02% maker, fee formula and 0.05% delisting fee\" width=\"1090\" height=\"960\" loading=\"lazy\" decoding=\"async\"><figcaption>Bybit website — USDT perpetual and expiry fees</figcaption></figure>\n<p><strong>Bybit futures fees</strong> are charged on the full position value, not on your margin:</p>\n<blockquote><p><strong>Futures fee = Position value × Fee rate</strong></p>\n</blockquote>\n<blockquote><p><strong>Position value = Margin × Leverage</strong></p>\n</blockquote>\n<p>At VIP 0, Trader A opens a long BTCUSDT perpetual with <strong>10,000 USDT of margin at 10x</strong> using a market order, while Trader B opens a short of the same size with a limit order. The position value is 100,000 USDT for each:</p>\n<ul><li>Taker fee for Trader A: 100,000 × 0.055% = <strong>55 USDT</strong></li><li>Maker fee for Trader B: 100,000 × 0.02% = <strong>20 USDT</strong></li></ul>\n<p>Both pay again when they close, at the taker or maker rate depending on the closing order. A full taker round trip on this position therefore costs <strong>110 USDT</strong>, more than 1% of the margin.</p>\n<p>Futures carry a few costs outside the trading fee:</p>\n<ul><li><strong>funding</strong>, exchanged between longs and shorts on perpetual contracts, as our guide to <a href=\"/en/what-is-funding-rate-guide\">what the funding rate is</a> explains,</li><li>a <strong>0.05% settlement fee</strong> on inverse expiry contracts held to settlement, which USDT expiry contracts do not charge,</li><li>a <strong>fixed 0.05% fee</strong> when a delisted pair's positions are closed.</li></ul>\n<p>Bybit's <a href=\"https://www.bybit.com/en/help-center/article/Futures-Contracts-Fees-Explained\">futures fees guide</a> gives further examples for each contract type.</p>\n<h2 id=\"bybit_pro_fee_levels_for_api_traders\">Bybit Pro Fee Levels For API Traders</h2>\n<figure><img src=\"/assets/img/posts/media/2026/11/bybit-pro-perpetual-fee-table.webp\" alt=\"Bybit Pro fee levels for perpetual and expiry contracts from Pro 1 to Pro 6 with G1, Altcoin and TradFi rates\" width=\"1090\" height=\"1000\" loading=\"lazy\" decoding=\"async\"><figcaption>Bybit website — Pro perpetual fee table</figcaption></figure>\n<p><strong>Bybit Pro levels</strong> are for highly active traders and institutions whose <strong>API trading exceeds 20%</strong> of their volume. Six Pro levels, based on 30-day volume, offer lower rates than the VIP schedule:</p>\n<div data-block=\"table\"><table><thead><tr><th>Level</th><th>30-Day Spot Volume</th><th>Spot Maker / Taker</th><th>30-Day Derivatives Volume</th><th>Major Coin Perpetuals Maker / Taker</th></tr></thead><tbody><tr><td>Pro 1</td><td>≥ 25M</td><td>0.0400% / 0.0600%</td><td>≥ 100M</td><td>0.010% / 0.028%</td></tr><tr><td>Pro 2</td><td>≥ 50M</td><td>0.0300% / 0.0500%</td><td>≥ 250M</td><td>0.005% / 0.025%</td></tr><tr><td>Pro 3</td><td>≥ 100M</td><td>0.0200% / 0.0400%</td><td>≥ 750M</td><td>0.0025% / 0.022%</td></tr><tr><td>Pro 4</td><td>≥ 200M</td><td>0.0150% / 0.0300%</td><td>≥ 1,500M</td><td>0.001% / 0.020%</td></tr><tr><td>Pro 5</td><td>≥ 500M</td><td>0.0100% / 0.0200%</td><td>≥ 3,000M</td><td>0.000% / 0.018%</td></tr><tr><td>Pro 6</td><td>≥ 1,000M</td><td>0.0050% / 0.0150%</td><td>≥ 5,000M</td><td>0.000% / 0.015%</td></tr></tbody></table>\n</div>\n<p><strong>Reference rates as at 20 November 2026, from Bybit's <a href=\"https://www.bybit.com/en/help-center/article/Benefits-of-the-Pro-Program\">Pro programme page</a>.</strong> Altcoin and TradFi perpetuals use separate Pro schedules, and market makers have their own incentive programme.</p>\n<h2 id=\"frequently_asked_questions_faq_about_bybit_trading_fees\">Frequently Asked Questions (FAQ) About Bybit Trading Fees</h2>\n<div data-block=\"faq\"><details open><summary><h3 id=\"what_are_the_bybit_fees_for_a_new_account\">What Are The Bybit Fees For A New Account?</h3>\n</summary><div data-role=\"answer\"><p>A new account starts at VIP 0: <strong>0.1% maker and taker on spot</strong>, <strong>0.02% maker and 0.055% taker on perpetual and expiry contracts</strong>, and 0.02% maker and 0.03% taker on options.</p>\n</div>\n</details>\n<details><summary><h3 id=\"are_bybit_futures_fees_charged_on_margin_or_position_value\">Are Bybit Futures Fees Charged On Margin Or Position Value?</h3>\n</summary><div data-role=\"answer\"><p>On position value. With 10,000 USDT of margin at 10x, the position is worth 100,000 USDT, so a taker order costs 55 USDT at VIP 0. Higher leverage raises the fee relative to your margin.</p>\n</div>\n</details>\n<details><summary><h3 id=\"how_can_you_lower_bybit_trading_fees\">How Can You Lower Bybit Trading Fees?</h3>\n</summary><div data-role=\"answer\"><p>Use limit orders where speed is not critical, and compare the net cost after any rebate. For side-by-side numbers, see our <a href=\"/en/bitget-vs-bybit-fees-comparison\">Bitget vs Bybit fees</a> and <a href=\"/en/okx-vs-bybit-fees-comparison\">OKX vs Bybit fees</a> comparisons.</p>\n</div>\n</details>\n</div>\n<h2 id=\"conclusion_price_the_order_type_before_the_rate\">Conclusion: Price The Order Type Before The Rate</h2>\n<p>The clearest saving on Bybit comes from the order type: on futures, a maker order costs well under half a taker order. <strong>Bybit trading fees</strong> at VIP 0 start at 0.1% on spot and 0.02% maker or 0.055% taker on perpetuals, and the funding you pay while holding can matter as much as the fee itself. For the safety side, read <a href=\"/en/is-bybit-legit-review\">is Bybit legit</a>.</p>\n<p>A rebate lowers the net cost without changing the rate on the order. The <a href=\"/en/exchange/bybit\">Bybit exchange page</a> lists <strong>Bybit Rebates of 50% of spot and futures fees</strong>, paid every Monday with no minimum volume, under terms updated on 23 October 2026. BackComTrader is an independent introducing broker (IB/affiliate) of Bybit; rebates are paid from the commission the exchange pays BackComTrader — see the <a href=\"/en/risk-disclaimer\">risk disclaimer</a>.</p>\n<blockquote><p><strong>Disclaimer:</strong> This content is for information only and is not investment advice. Crypto trading, especially with leverage, carries a high risk of loss, and fee schedules and rebate terms can change at any time. Nothing here encourages you to open an account, deposit funds or trade more because of a fee rate or rebate.</p>\n</blockquote>\n<aside data-block=\"top-brokers\" aria-label=\"Top Trusted Forex Brokers 2026\"><p data-role=\"badge\">★ Recommended</p>\n<p data-role=\"title\">Top Trusted Forex Brokers 2026</p>\n<ul><li><a href=\"https://go.backcom.io/exness\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/01/exness.webp\" alt=\"Exness\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Exness</strong><span data-role=\"rating\">4.9</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://go.backcom.io/xm\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/12/xm.webp\" alt=\"XM\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>XM</strong><span data-role=\"rating\">4.8</span><span data-role=\"label\">90% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://go.backcom.io/hfm\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/05/hfm.webp\" alt=\"HFM\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>HFM</strong><span data-role=\"rating\">4.7</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://go.backcom.io/vantage\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/03/idQAXq_VIl_logos.webp\" alt=\"Vantage\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Vantage</strong><span data-role=\"rating\">4.6</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://ic.com/?camp=95095\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/08/ICMarkets.webp\" alt=\"IC Markets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>IC Markets</strong><span data-role=\"rating\">4.6</span><span data-role=\"label\">$4 / lot Rebate</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://vtm.pro/la5-com/vi/0kpZyuRX\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/04/vtmarkets.webp\" alt=\"VTMarkets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>VTMarkets</strong><span data-role=\"rating\">4.5</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://go.backcom.io/ecmarkets\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/04/ec-markets.webp\" alt=\"ECMarkets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>ECMarkets</strong><span data-role=\"rating\">4.4</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://ultgo.com/la-com/ENGLISH/BX0KiiF3\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/12/ultima.webp\" alt=\"Ultima\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Ultima</strong><span data-role=\"rating\">4.4</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li></ul>\n</aside>",
+ "faq": [
+  {
+   "q": "What Are The Bybit Fees For A New Account?",
+   "a": "A new account starts at VIP 0: 0.1% maker and taker on spot, 0.02% maker and 0.055% taker on perpetual and expiry contracts, and 0.02% maker and 0.03% taker on options."
+  },
+  {
+   "q": "Are Bybit Futures Fees Charged On Margin Or Position Value?",
+   "a": "On position value. With 10,000 USDT of margin at 10x, the position is worth 100,000 USDT, so a taker order costs 55 USDT at VIP 0. Higher leverage raises the fee relative to your margin."
+  },
+  {
+   "q": "How Can You Lower Bybit Trading Fees?",
+   "a": "Use limit orders where speed is not critical, and compare the net cost after any rebate. For side-by-side numbers, see our Bitget vs Bybit fees and OKX vs Bybit fees comparisons."
+  }
+ ],
+ "related": [
+  "binance-vs-okx-futures-fees",
+  "how-to-check-forex-broker-license-steps",
+  "trusted-gold-trading-broker-criteria"
+ ],
+ "alternates": {
+  "en": "/en/bybit-trading-fees-explained"
+ },
+ "blocks": [
+  "faq",
+  "table",
+  "top-brokers"
+ ],
+ "source": "https://backcom.io/en/bybit-trading-fees-explained",
+ "listReadingMinutes": 9,
+ "images": [
+  "/assets/img/posts/media/2026/11/bybit-maker-taker-fees-order-book.webp",
+  "/assets/img/posts/media/2026/11/bybit-trading-fee-rate-vip-table.webp",
+  "/assets/img/posts/media/2026/11/bybit-usdt-futures-fees-explained.webp",
+  "/assets/img/posts/media/2026/11/bybit-pro-perpetual-fee-table.webp",
+  "/assets/img/posts/uploads/2026/01/exness.webp",
+  "/assets/img/posts/uploads/2025/12/xm.webp",
+  "/assets/img/posts/uploads/2025/05/hfm.webp",
+  "/assets/img/posts/uploads/2026/03/idQAXq_VIl_logos.webp",
+  "/assets/img/posts/uploads/2026/08/ICMarkets.webp",
+  "/assets/img/posts/uploads/2026/04/vtmarkets.webp",
+  "/assets/img/posts/uploads/2026/04/ec-markets.webp",
+  "/assets/img/posts/uploads/2025/12/ultima.webp"
+ ]
+}

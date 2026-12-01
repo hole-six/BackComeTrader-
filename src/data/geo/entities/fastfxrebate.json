@@ -1,0 +1,111 @@
+{
+  "slug": "fastfxrebate",
+  "name": "FastFXRebate",
+  "type": "rebate-platform",
+  "aliases": [
+    "fastfxrebate.com"
+  ],
+  "website": "https://www.fastfxrebate.com",
+  "summary": {
+    "vi": "FastFXRebate là dịch vụ hoàn phí Forex không cần tạo tài khoản: trader mở tài khoản sàn qua link đối tác rồi xác minh số tài khoản. Trang nêu trả 100% hoàn phí trực tiếp vào tài khoản sàn, hiện ở 3 sàn.",
+    "en": "FastFXRebate is a no-registration Forex rebate service: traders open a broker account via the partner link and verify the account number. It states it pays 100% of the rebate directly to the broker account, currently at 3 brokers."
+  },
+  "fields": {
+    "supported_brokers": {
+      "value": [
+        "JustMarkets",
+        "Tickmill",
+        "RoboForex"
+      ],
+      "source": "https://www.fastfxrebate.com/",
+      "checked": "2026-12-01"
+    },
+    "rebate_share_pct": {
+      "value": [
+        {
+          "scope": "forex",
+          "max_pct": 100,
+          "basis": "rebate from the broker",
+          "note": "site says it earns from volume-based broker bonuses and partner tiers"
+        },
+        {
+          "venue": "JustMarkets",
+          "value": "Standard Cent 45% of spread, Standard 45% of spread, Pro 30% of spread, Raw up to 20 USD/lot"
+        },
+        {
+          "venue": "Tickmill",
+          "value": "Classic up to 50 USD/lot, Raw up to 12.5 USD/lot"
+        },
+        {
+          "venue": "RoboForex",
+          "value": "ProCent up to 19.8 USD/lot, Pro up to 19.8 USD/lot, ECN 50% of commission, Prime 50% of commission"
+        }
+      ],
+      "source": "https://www.fastfxrebate.com/",
+      "checked": "2026-12-01"
+    },
+    "payout_frequency": {
+      "value": [
+        {
+          "venue": "JustMarkets",
+          "schedule": "daily"
+        },
+        {
+          "venue": "Tickmill",
+          "schedule": "weekly"
+        },
+        {
+          "venue": "RoboForex",
+          "schedule": "daily"
+        }
+      ],
+      "source": "https://www.fastfxrebate.com/",
+      "checked": "2026-12-01"
+    },
+    "payout_methods": {
+      "value": [
+        "credited directly to the broker trading account"
+      ],
+      "source": "https://www.fastfxrebate.com/",
+      "checked": "2026-12-01"
+    },
+    "fees_to_user": {
+      "value": "No fee, no account, no password",
+      "source": "https://www.fastfxrebate.com/",
+      "checked": "2026-12-01"
+    },
+    "transparency": {
+      "value": {
+        "public_rate_tables": true
+      },
+      "source": "https://www.fastfxrebate.com/",
+      "checked": "2026-12-01"
+    },
+    "support_channels": {
+      "value": [
+        "Email cashback@fastfxrebate.com"
+      ],
+      "source": "https://www.fastfxrebate.com/",
+      "checked": "2026-12-01"
+    }
+  },
+  "unknown": [
+    "founded",
+    "company_entity",
+    "address",
+    "governing_law",
+    "supported_exchanges",
+    "xauusd_rebate",
+    "eurusd_rebate",
+    "min_withdrawal_usd",
+    "withdrawal_terms",
+    "languages",
+    "referral_program",
+    "vip_program",
+    "tracking_dashboard",
+    "terms_published"
+  ],
+  "sources": [
+    "https://www.fastfxrebate.com/"
+  ]
+}

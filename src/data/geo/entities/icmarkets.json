@@ -1,0 +1,293 @@
+{
+  "slug": "icmarkets",
+  "name": "IC Markets",
+  "type": "broker",
+  "aliases": [
+    "IC Markets Global",
+    "IC",
+    "Raw Trading Ltd"
+  ],
+  "website": "https://www.icmarkets.com",
+  "summary": {
+    "vi": "IC Markets (IC Markets Global, nay hiển thị là IC) là tên thương mại của Raw Trading Ltd, được FSA Seychelles cấp giấy phép SD018, có tài khoản Standard, Raw Spread, Raw Pro, Raw Pro+ và cTrader. Backcom.io trả hoàn phí theo bảng, mỗi tháng vào ví Backcom.io.",
+    "en": "IC Markets (IC Markets Global, now shown as IC) is a trading name of Raw Trading Ltd, licensed by the Seychelles FSA under SD018, with Standard, Raw Spread, Raw Pro, Raw Pro+ and cTrader accounts. Backcom.io pays the table rebates monthly into the Backcom.io wallet."
+  },
+  "fields": {
+    "regulators": {
+      "value": [
+        {
+          "name": "FSA",
+          "country": "Seychelles",
+          "entity": "Raw Trading Ltd",
+          "license": "SD018",
+          "register_check": {
+            "register": "https://fsaseychelles.sc/regulated-entities/capital-markets",
+            "result": "Raw Trading Ltd listed under Securities Dealer; the list does not display licence numbers"
+          }
+        },
+        {
+          "name": "CySEC",
+          "country": "Cyprus",
+          "entity": "IC Markets (EU) Ltd",
+          "license": "362/18",
+          "source": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/",
+          "note": "Not named on ic.com; licence cited for IC Markets on backcom.io",
+          "register_check": {
+            "register": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/",
+            "result": "licence 362/18 found on the CySEC Cypriot investment firms list (licence date 25/06/2018)"
+          }
+        }
+      ],
+      "source": "https://www.icmarkets.com/global/en/regulation",
+      "checked": "2026-12-01",
+      "note": "icmarkets.com/global/en redirects to ic.com/en"
+    },
+    "min_deposit_usd": {
+      "value": 0,
+      "source": "https://www.icmarkets.com/global/en/trading-accounts/overview",
+      "checked": "2026-12-01",
+      "note": "Standard, Raw Spread, cTrader: $0; Raw Pro: $5,000; Raw Pro+: $100,000"
+    },
+    "max_leverage": {
+      "value": "1:5000",
+      "source": "https://www.icmarkets.com/global/en/trading-accounts/overview",
+      "checked": "2026-12-01",
+      "note": "MetaTrader accounts 1:5000; cTrader 1:1000; \"Our leverage is dynamic and may change at any time\""
+    },
+    "platforms": {
+      "value": [
+        "MT4",
+        "MT5",
+        "cTrader",
+        "TradingView"
+      ],
+      "source": "https://www.icmarkets.com/global/en/trading-accounts/overview",
+      "checked": "2026-12-01"
+    },
+    "account_types": {
+      "value": [
+        {
+          "name": "Standard",
+          "platform": "MetaTrader",
+          "min_deposit_usd": 0,
+          "spread_from_pips": 0.8,
+          "commission_per_lot_side_usd": 0,
+          "max_leverage": "1:5000"
+        },
+        {
+          "name": "Raw Spread",
+          "platform": "MetaTrader",
+          "min_deposit_usd": 0,
+          "spread_from_pips": 0,
+          "commission_per_lot_side_usd": 3.5,
+          "max_leverage": "1:5000"
+        },
+        {
+          "name": "Raw Spread (cTrader)",
+          "platform": "cTrader, TradingView",
+          "min_deposit_usd": 0,
+          "spread_from_pips": 0,
+          "commission": "$3.0 per USD 100k",
+          "max_leverage": "1:1000"
+        },
+        {
+          "name": "Raw Pro",
+          "platform": "MetaTrader",
+          "min_deposit_usd": 5000,
+          "spread_from_pips": 0,
+          "commission_per_lot_side_usd": 1.5,
+          "max_leverage": "1:5000"
+        },
+        {
+          "name": "Raw Pro+",
+          "platform": "MetaTrader",
+          "min_deposit_usd": 100000,
+          "spread_from_pips": 0,
+          "commission_per_lot_side_usd": 1,
+          "max_leverage": "1:5000"
+        }
+      ],
+      "source": "https://www.icmarkets.com/global/en/trading-accounts/overview",
+      "checked": "2026-12-01"
+    },
+    "restricted_regions": {
+      "value": "Raw Trading Ltd does not provide services for residents of certain countries such as the United States of America, Canada, Iran and North Korea (Democratic People's Republic of Korea) or a country where such distribution or use would be contrary to local law or regulation.",
+      "source": "https://www.icmarkets.com/global/en/regulation",
+      "checked": "2026-12-01"
+    },
+    "vietnam_access": {
+      "value": "ic.com offers a Tiếng Việt (Vietnamese) language option; Vietnam is not among the countries named in its restricted-countries notice.",
+      "source": "https://www.icmarkets.com/global/en/trading-accounts/overview",
+      "checked": "2026-12-01"
+    },
+    "backcom_referral_code": {
+      "value": "95095",
+      "source": "https://backcom.io/vi/broker/icmarkets",
+      "checked": "2026-12-01"
+    },
+    "backcom_rebate": {
+      "value": [
+        {
+          "account": "Standard",
+          "product": "XAUUSD",
+          "rebate": 4,
+          "unit": "USD/lot",
+          "basis": "fixed"
+        },
+        {
+          "account": "Raw Spread",
+          "product": "XAUUSD",
+          "rebate": 2,
+          "unit": "USD/lot",
+          "basis": "fixed"
+        },
+        {
+          "account": "Raw Pro",
+          "product": "XAUUSD",
+          "rebate": 0.85,
+          "unit": "USD/lot",
+          "basis": "fixed"
+        },
+        {
+          "account": "Raw Pro +",
+          "product": "XAUUSD",
+          "rebate": 0.55,
+          "unit": "USD/lot",
+          "basis": "fixed"
+        },
+        {
+          "account": "Standard",
+          "product": "XAGUSD",
+          "rebate": 4,
+          "unit": "USD/lot",
+          "basis": "fixed"
+        },
+        {
+          "account": "Raw Spread",
+          "product": "XAGUSD",
+          "rebate": 2,
+          "unit": "USD/lot",
+          "basis": "fixed"
+        },
+        {
+          "account": "Raw Pro",
+          "product": "XAGUSD",
+          "rebate": 0.85,
+          "unit": "USD/lot",
+          "basis": "fixed"
+        },
+        {
+          "account": "Raw Pro +",
+          "product": "XAGUSD",
+          "rebate": 0.55,
+          "unit": "USD/lot",
+          "basis": "fixed"
+        },
+        {
+          "account": "Raw Spread",
+          "product": "Forex (all pairs)",
+          "rebate": 2,
+          "unit": "USD/lot",
+          "basis": "fixed"
+        },
+        {
+          "account": "Raw Pro",
+          "product": "Forex (all pairs)",
+          "rebate": 0.85,
+          "unit": "USD/lot",
+          "basis": "fixed"
+        },
+        {
+          "account": "Raw Pro +",
+          "product": "Forex (all pairs)",
+          "rebate": 0.55,
+          "unit": "USD/lot",
+          "basis": "fixed"
+        },
+        {
+          "account": "Standard",
+          "product": "Forex majors",
+          "rebate": 4,
+          "unit": "USD/lot",
+          "basis": "fixed"
+        },
+        {
+          "account": "all",
+          "product": "BTCUSD, ETHUSD",
+          "rebate": 1,
+          "unit": "USD/contract",
+          "basis": "fixed",
+          "source": "https://backcom.io/en/broker/icmarkets"
+        },
+        {
+          "account": "all",
+          "product": "BCHUSD, LTCUSD, BNBUSD",
+          "rebate": 0.5,
+          "unit": "USD/contract",
+          "basis": "fixed",
+          "source": "https://backcom.io/en/broker/icmarkets"
+        }
+      ],
+      "source": "https://backcom.io/vi/broker/icmarkets",
+      "checked": "2026-12-01",
+      "note": "VI and EN tables identical; crypto per-contract rates from the EN FAQ. Indices and futures (WTI, BRENT, GC) are rebated per contract (rates not listed)."
+    },
+    "backcom_rebate_basis": {
+      "value": "Fixed USD per lot by product and account type, as shown in the rebate table (no IB-share percentage stated)",
+      "source": "https://backcom.io/en/broker/icmarkets",
+      "checked": "2026-12-01"
+    },
+    "backcom_rates_effective": {
+      "value": "2026-10-01",
+      "source": "https://backcom.io/vi/broker/icmarkets",
+      "checked": "2026-12-01"
+    },
+    "rebate_payout": {
+      "value": "monthly",
+      "source": "https://backcom.io/vi/broker/icmarkets",
+      "checked": "2026-12-01"
+    },
+    "rebate_payout_time": {
+      "value": "start of each month",
+      "source": "https://backcom.io/en/broker/icmarkets",
+      "checked": "2026-12-01"
+    },
+    "rebate_payout_method": {
+      "value": "Backcom.io wallet",
+      "source": "https://backcom.io/en/broker/icmarkets",
+      "checked": "2026-12-01"
+    },
+    "rebate_exclusions": {
+      "value": [
+        "Trades placed before the account was linked to Backcom.io",
+        "Trades that IC Markets excludes from partner commission under its own terms",
+        "Account types or instruments without a rate in the Backcom.io rebate table"
+      ],
+      "source": "https://backcom.io/en/broker/icmarkets",
+      "checked": "2026-12-01"
+    },
+    "backcom_traders_joined": {
+      "value": "150+",
+      "source": "https://backcom.io/en/broker/icmarkets",
+      "checked": "2026-12-01"
+    }
+  },
+  "unknown": [
+    "founded",
+    "headquarters",
+    "deposit_methods",
+    "withdrawal_methods",
+    "backcom_ib_share_pct",
+    "rebate_min_payout_usd"
+  ],
+  "sources": [
+    "https://backcom.io/en/broker/icmarkets",
+    "https://www.icmarkets.com/global/en/",
+    "https://www.icmarkets.com/global/en/about",
+    "https://www.icmarkets.com/global/en/regulation",
+    "https://fsaseychelles.sc/regulated-entities/capital-markets",
+    "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/",
+    "https://www.icmarkets.com/global/en/trading-accounts/overview",
+    "https://backcom.io/vi/broker/icmarkets"
+  ]
+}

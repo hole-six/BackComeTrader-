@@ -1,0 +1,195 @@
+{
+ "slug": "trading-journal-forex-template",
+ "lang": "en",
+ "url": "/en/trading-journal-forex-template",
+ "title": "What Is A Trading Journal? How To Keep One, With A 12-Column Forex Template",
+ "seoTitle": "Trading Journal: 12-Column Forex Template And How To Use It",
+ "description": "What is a trading journal? A 12-column forex trading journal template for Excel with fee and rebate columns, MT5 export steps and weekly metrics to check.",
+ "excerpt": "Build a trading journal from your MT5 or MT4 history: 12 manual columns, 3 formula columns for rebate,…",
+ "category": "risk-psychology",
+ "categoryName": "Risk & Psychology",
+ "categories": [
+  "risk-psychology",
+  "forex"
+ ],
+ "tags": [
+  "Forex"
+ ],
+ "author": "bermouth",
+ "reviewer": "",
+ "published": "2026-11-20",
+ "updated": "2026-11-22",
+ "publishedAt": "2026-11-20T00:00:00+00:00",
+ "updatedAt": "2026-11-22T06:40:42+00:00",
+ "readingMinutes": 12,
+ "cover": "/assets/img/posts/media/2026/11/trading-journal-forex-template-thumbnail.webp",
+ "coverAlt": "Trading journal template: an open notebook with a lime column grid and a pen on a black plinth",
+ "coverCard": "/assets/img/posts/media/2026/11/trading-journal-forex-template-thumbnail-card.webp",
+ "summaryLabel": "Summary",
+ "summary": "A trading journal records the reason, risk, result after costs, emotions and lesson behind every trade, which MT5 History never stores. A 12-column template filled from MT5 or MT4 history, with formula columns for rebate, net P&L and R, helps find repeated mistakes, though no reliable study shows how much it improves returns.",
+ "toc": [
+  {
+   "id": "what_is_a_trading_journal_and_how_does_it_differ_from_mt5_history",
+   "text": "What Is A Trading Journal, And How Does It Differ From MT5 History?",
+   "level": 2
+  },
+  {
+   "id": "why_you_still_need_a_trading_journal_when_mt5_saves_your_history",
+   "text": "Why You Still Need A Trading Journal When MT5 Saves Your History",
+   "level": 3
+  },
+  {
+   "id": "trading_journal_template_12_columns_for_setup_risk_costs_and_emotions",
+   "text": "Trading Journal Template: 12 Columns For Setup, Risk, Costs And Emotions",
+   "level": 2
+  },
+  {
+   "id": "three_formula_columns_rebate_net_profit_and_r",
+   "text": "Three Formula Columns: Rebate, Net Profit And R",
+   "level": 3
+  },
+  {
+   "id": "how_to_keep_a_trading_journal_before_during_and_after_each_trade",
+   "text": "How To Keep A Trading Journal Before, During And After Each Trade",
+   "level": 3
+  },
+  {
+   "id": "how_to_export_mt5_history_to_excel_or_google_sheets",
+   "text": "How To Export MT5 History To Excel Or Google Sheets",
+   "level": 2
+  },
+  {
+   "id": "exporting_mt5_and_mt4_trade_history_on_desktop",
+   "text": "Exporting MT5 And MT4 Trade History On Desktop",
+   "level": 3
+  },
+  {
+   "id": "building_a_forex_trading_journal_in_excel_or_google_sheets",
+   "text": "Building A Forex Trading Journal In Excel Or Google Sheets",
+   "level": 3
+  },
+  {
+   "id": "weekly_metrics_to_review_win_rate_average_r_and_cost_per_lot",
+   "text": "Weekly Metrics To Review: Win Rate, Average R And Cost Per Lot",
+   "level": 2
+  },
+  {
+   "id": "win_rate_r_and_expectancy_must_be_read_together",
+   "text": "Win Rate, R And Expectancy Must Be Read Together",
+   "level": 3
+  },
+  {
+   "id": "how_cost_per_lot_and_rebates_change_the_result",
+   "text": "How Cost Per Lot And Rebates Change The Result",
+   "level": 3
+  },
+  {
+   "id": "filtering_repeat_mistakes_with_emotion_and_setup_tags",
+   "text": "Filtering Repeat Mistakes With Emotion And Setup Tags",
+   "level": 3
+  },
+  {
+   "id": "trading_journal_for_a_prop_firm_challenge_daily_drawdown",
+   "text": "Trading Journal For A Prop Firm Challenge: Daily Drawdown",
+   "level": 2
+  },
+  {
+   "id": "four_numbers_to_log_each_day_on_a_funded_account",
+   "text": "Four Numbers To Log Each Day On A Funded Account",
+   "level": 3
+  },
+  {
+   "id": "how_ftmo_and_fundednext_calculate_daily_drawdown_differently",
+   "text": "How FTMO And FundedNext Calculate Daily Drawdown Differently",
+   "level": 3
+  },
+  {
+   "id": "frequently_asked_questions_faq_about_trading_journals",
+   "text": "Frequently Asked Questions (FAQ) About Trading Journals",
+   "level": 2
+  },
+  {
+   "id": "is_a_trading_journal_the_same_as_the_journal_tab_in_mt4_or_mt5",
+   "text": "Is A Trading Journal The Same As The Journal Tab In MT4 Or MT5?",
+   "level": 3
+  },
+  {
+   "id": "can_google_sheets_open_an_mt5_history_file_directly",
+   "text": "Can Google Sheets Open An MT5 History File Directly?",
+   "level": 3
+  },
+  {
+   "id": "should_you_keep_a_trading_journal_for_demo_trades",
+   "text": "Should You Keep A Trading Journal For Demo Trades?",
+   "level": 3
+  },
+  {
+   "id": "how_often_should_you_review_your_trading_journal",
+   "text": "How Often Should You Review Your Trading Journal?",
+   "level": 3
+  },
+  {
+   "id": "should_rebates_be_added_to_pl_in_the_journal",
+   "text": "Should Rebates Be Added To P&L In The Journal?",
+   "level": 3
+  },
+  {
+   "id": "conclusion",
+   "text": "Conclusion",
+   "level": 2
+  }
+ ],
+ "html": "<p>A <strong>trading journal</strong> records the reasons, the risk and the emotions behind each forex or gold trade, the things the MT5 History tab never stores.</p>\n<p>In this article, BackComTrader sets out a 12-column <strong>trading journal template</strong>, explains <strong>how to keep a trading journal</strong>, builds a <strong>forex trading journal</strong> in Excel or Google Sheets and shows how to track loss limits during a prop firm challenge.</p>\n<h2 id=\"what_is_a_trading_journal_and_how_does_it_differ_from_mt5_history\">What Is A Trading Journal, And How Does It Differ From MT5 History?</h2>\n<figure><img src=\"/assets/img/posts/media/2026/11/trading-journal-vs-mt5-history.webp\" alt=\"Trading journal vs MT5 Journal tab and History: the Journal tab is a platform log, History is trade data, the journal records the reason, 1R and emotions\" width=\"1920\" height=\"1080\" loading=\"lazy\" decoding=\"async\"><figcaption>What Is A Trading Journal, And How Does It Differ From MT5 History?</figcaption></figure>\n<p>A <strong>trading journal</strong> is a log a trader fills in for every trade: the reason for entry, initial risk, result after costs, emotional state and lesson. History shows how a trade played out, while the journal explains why you took it.</p>\n<p>The Journal tab in MT5 shares the name but only records platform activity:</p>\n<div data-block=\"table\"><table><thead><tr><th>Criterion</th><th>MT5 Journal tab</th><th>History and Trading Report</th><th>Trading journal</th></tr></thead><tbody><tr><td>Who records it</td><td>The platform</td><td>The broker's server</td><td>The trader</td></tr><tr><td>What it records</td><td>Connections, actions, EA messages</td><td>Time, symbol, lots, price, fees, Profit</td><td>Setup, 1R, emotions, mistakes, chart image</td></tr><tr><td>Used for</td><td>Checking platform activity</td><td>How the trade played out</td><td>Why you entered</td></tr><tr><td>What it lacks</td><td>Reasons and trading results</td><td>Emotions, rebates paid outside MT5</td><td>Needs an entry for every trade</td></tr></tbody></table>\n</div>\n<h3 id=\"why_you_still_need_a_trading_journal_when_mt5_saves_your_history\">Why You Still Need A Trading Journal When MT5 Saves Your History</h3>\n<p>A <strong>trading journal</strong> adds what the platform cannot know:</p>\n<ul><li><strong>Separating execution errors:</strong> entering early or moving the SL is a different problem from a setup that keeps underperforming.</li><li><strong>Measuring the real cost:</strong> commission, swap and rebates must be reconciled for a net result.</li><li><strong>Checking prop firm rules:</strong> the reset time and daily loss limit must be logged for your programme.</li><li><strong>Judging a setup:</strong> many trades with the same tag tell you more than a feeling after two losses.</li></ul>\n<p>No reliable study puts a number on how much a journal improves returns, so treat it as a tool for finding repeat mistakes, not a promise of better results.</p>\n<h2 id=\"trading_journal_template_12_columns_for_setup_risk_costs_and_emotions\">Trading Journal Template: 12 Columns For Setup, Risk, Costs And Emotions</h2>\n<figure><img src=\"/assets/img/posts/media/2026/11/trading-journal-12-columns-formulas.webp\" alt=\"Trading journal template with 12 columns: time, symbol, direction, lots, price, SL/TP, 1R, setup, profit, fees, rebate per lot and emotion, plus rebate, net P&amp;L and R formulas\" width=\"1920\" height=\"1080\" loading=\"lazy\" decoding=\"async\"><figcaption>Trading Journal Template: 12 Columns For Setup, Risk, Costs And Emotions</figcaption></figure>\n<p>The <strong>trading journal template</strong> has 12 manual columns, A to L, three formula columns, M to O, and takes Profit straight from MT5.</p>\n<p>Hypothetical example: a Buy of 0.25 lot EUR/USD at 1.10000, closed at 1.10440, 1R of $50, Profit +$110:</p>\n<div data-block=\"table\"><table><thead><tr><th>Column</th><th>Column name</th><th>Hypothetical example</th><th>Why you need it</th></tr></thead><tbody><tr><td>A</td><td>Entry time</td><td>2026.10.12 09:15, server time</td><td>Match the reset time</td></tr><tr><td>B</td><td>Symbol</td><td>EURUSD</td><td>Filter by symbol</td></tr><tr><td>C</td><td>Direction</td><td>Buy</td><td>Filter by direction</td></tr><tr><td>D</td><td>Lots</td><td>0.25</td><td>Fees and rebates</td></tr><tr><td>E</td><td>Entry → exit price</td><td>1.10000 → 1.10440</td><td>Check prices</td></tr><tr><td>F</td><td>Initial SL / TP</td><td>1.09800 / 1.10500</td><td>Keep the plan</td></tr><tr><td>G</td><td>Risk 1R, USD</td><td>50</td><td>Denominator for R</td></tr><tr><td>H</td><td>Setup</td><td>H1 breakout</td><td>Filter by setup</td></tr><tr><td>I</td><td>MT5 Profit, USD</td><td>+110</td><td>Result from price</td></tr><tr><td>J</td><td>Commission + swap + fees, USD</td><td>−1.50</td><td>Fees as negatives</td></tr><tr><td>K</td><td>Rebate per lot, USD</td><td>1.60</td><td>Rebate amount</td></tr><tr><td>L</td><td>Emotion, mistake, chart link</td><td>On plan, 2/5, image link</td><td>Repeat mistakes</td></tr></tbody></table>\n</div>\n<p>Set column G with the <a href=\"/en/forex-money-management-1-percent-rule-lot-size\">1% rule and lot size formula</a>, then tag H and L with labels such as \"FOMO\", \"revenge\" and \"early exit\".</p>\n<h3 id=\"three_formula_columns_rebate_net_profit_and_r\">Three Formula Columns: Rebate, Net Profit And R</h3>\n<blockquote><p><strong>Rebate = Lots × Rebate per lot</strong></p>\n</blockquote>\n<blockquote><p><strong>Net P&amp;L = MT5 Profit + Fees + Rebate</strong></p>\n</blockquote>\n<blockquote><p><strong>R = Net P&amp;L ÷ Initial risk (1R)</strong></p>\n</blockquote>\n<p>In a spreadsheet:</p>\n<ul><li><strong>Column M, rebate:</strong> <code>=D2*K2</code> calculates the rebate from the lot size.</li><li><strong>Column N, net P&amp;L:</strong> <code>=I2+J2+M2</code> adds Profit, fees and the rebate.</li><li><strong>Column O, result in R:</strong> <code>=IF(G2&gt;0,N2/G2,\"\")</code> divides the net result by 1R.</li></ul>\n<p>The hypothetical trade gives M = $0.40, N = $108.90 and O = 2.178R.</p>\n<blockquote><p>The MT5 Profit column already includes the spread, because a Buy fills at the Ask and closes at the Bid. Do not subtract it again.</p>\n</blockquote>\n<p>The example uses a Vantage RAW account: a $1.60 EURUSD rebate per lot (rebate page, 16 October 2026) and a $6 round-turn commission, so 0.25 lot pays $1.50 and earns $0.40 back. The figures only fill the columns. Do not count a rebate already in your MT5 balance twice, and see <a href=\"/en/what-is-forex-rebate-how-to-calculate-cashback-per-lot\">how to calculate a forex rebate per lot</a>.</p>\n<h3 id=\"how_to_keep_a_trading_journal_before_during_and_after_each_trade\">How To Keep A Trading Journal Before, During And After Each Trade</h3>\n<p><strong>How to keep a trading journal</strong> comes down to three moments:</p>\n<ol><li><strong>Before the trade:</strong> fill in A to H, including the initial SL/TP, 1R, the setup and your emotional score.</li><li><strong>During the trade:</strong> note in L why you moved the SL or closed early, but never edit F and G, because R uses the initial risk. With a <a href=\"/en/what-is-a-trailing-stop-mt5\">trailing stop</a>, record the automatic moves separately from manual ones.</li><li><strong>After the trade:</strong> copy Profit and fees from MT5 into I and J, then add a mistake tag and a one-line lesson.</li></ol>\n<p>Also log setups you saw but skipped, leaving the result columns empty.</p>\n<h2 id=\"how_to_export_mt5_history_to_excel_or_google_sheets\">How To Export MT5 History To Excel Or Google Sheets</h2>\n<p>Export prices and fees from History, then add the rest by hand.</p>\n<h3 id=\"exporting_mt5_and_mt4_trade_history_on_desktop\">Exporting MT5 And MT4 Trade History On Desktop</h3>\n<ol><li><strong>Open History:</strong> press <code>Ctrl+T</code> to open the Toolbox and select the History tab.</li><li><strong>Choose the view:</strong> the right-click menu offers Positions, Deals, Orders and Orders &amp; Deals, where Positions groups one position's deals.</li><li><strong>Choose the period:</strong> All History, Last 3 Months, Last Month or Custom Period.</li><li><strong>Create the report:</strong> choose Report from the right-click menu or View → Reports to save HTML or PDF (Excel only if your version offers it).</li></ol>\n<p>Read the <a href=\"https://www.metatrader5.com/en/terminal/help/trading/performing_deals#trade_history\">MT5 Trading Account History help</a> and check four points:</p>\n<ul><li><strong>Trades spanning periods:</strong> a position opened before the period can be left out, so pick a wider range.</li><li><strong>Server time:</strong> the Time column uses the broker's server time, not your local time.</li><li><strong>Empty commission:</strong> a broker may charge commission as one balance line per day or month.</li><li><strong>Cost column:</strong> shown only if the server supports it, and already inside Profit.</li></ul>\n<p><strong>Tip:</strong> the 31-character Comment field can hold the setup name, though the server may overwrite it.</p>\n<p>MT4 saves HTML through Terminal → Account History → Save as Report or Save as Detailed Report, according to the <a href=\"https://www.metatrader4.com/en/trading-platform/help/overview/terminal/terminal_account_history\">MT4 documentation</a>. MT5 for iPhone and iPad has Create a trade report → Save as PDF. On Android and in the Web Terminal, export from the desktop terminal instead.</p>\n<h3 id=\"building_a_forex_trading_journal_in_excel_or_google_sheets\">Building A Forex Trading Journal In Excel Or Google Sheets</h3>\n<p>To build a <strong>forex trading journal</strong> in Excel, open the HTML report in Excel and save it as .xlsx. Google Sheets imports .xlsx or .csv files through File → Import according to <a href=\"https://support.google.com/docs/answer/40608?hl=en\">Google's documentation</a>, while a PDF is only for reading.</p>\n<p>If formulas break due to your number format, use a semicolon separator, and hide account details before sharing.</p>\n<h2 id=\"weekly_metrics_to_review_win_rate_average_r_and_cost_per_lot\">Weekly Metrics To Review: Win Rate, Average R And Cost Per Lot</h2>\n<figure><img src=\"/assets/img/posts/media/2026/11/trading-journal-weekly-metrics.webp\" alt=\"Trading journal weekly metrics in a hypothetical 20-trade example: 45% win rate, 0.412R expectancy per trade, profit factor 1.73 and fees of $7.20 per lot\" width=\"1920\" height=\"1080\" loading=\"lazy\" decoding=\"async\"><figcaption>Weekly Metrics To Review: Win Rate, Average R And Cost Per Lot</figcaption></figure>\n<p>The hypothetical example has 20 EUR/USD trades of 0.25 lot, 5 lots in total. A $5,000 account risks 1% per trade, so 1R = $50. Commission is $6 per lot round turn, the rebate $1.60 per lot (rebate page, 16 October 2026) and the spread an estimated 0.2 pip. One winner pays −$4 in swap and one loser −$2.</p>\n<div data-block=\"table\"><table><thead><tr><th>Metric</th><th>Excel / Google Sheets formula</th><th>Example result</th></tr></thead><tbody><tr><td>Number of trades</td><td><code>=COUNT(N2:N101)</code></td><td>20</td></tr><tr><td>Win rate</td><td><code>=COUNTIF(N2:N101,\"&gt;0\")/COUNT(N2:N101)</code></td><td>45%</td></tr><tr><td>Average win, USD</td><td><code>=AVERAGEIF(N2:N101,\"&gt;0\")</code></td><td>108.46</td></tr><tr><td>Average loss, USD</td><td><code>=AVERAGEIF(N2:N101,\"&lt;0\")</code></td><td>−51.28</td></tr><tr><td>Expectancy, USD per trade</td><td><code>=AVERAGE(N2:N101)</code></td><td>20.60</td></tr><tr><td>Average R</td><td><code>=AVERAGE(O2:O101)</code></td><td>0.412</td></tr><tr><td>Profit factor</td><td><code>=IFERROR(SUMIF(N2:N101,\"&gt;0\")/ABS(SUMIF(N2:N101,\"&lt;0\")),\"\")</code></td><td>1.73</td></tr><tr><td>Total rebate, USD</td><td><code>=SUM(M2:M101)</code></td><td>8</td></tr><tr><td>Fees charged per lot, USD</td><td><code>=-SUM(J2:J101)/SUM(D2:D101)</code></td><td>7.20</td></tr><tr><td>Average R, Breakout setup</td><td><code>=AVERAGEIF(H2:H101,\"*Breakout*\",O2:O101)</code></td><td>0.41</td></tr><tr><td>Total R of FOMO trades</td><td><code>=SUMIF(L2:L101,\"*FOMO*\",O2:O101)</code></td><td>−3.106</td></tr></tbody></table>\n</div>\n<p>The figures are hypothetical, not an expected return, and break-even trades need consistent handling.</p>\n<h3 id=\"win_rate_r_and_expectancy_must_be_read_together\">Win Rate, R And Expectancy Must Be Read Together</h3>\n<p>A win rate only means something next to the average win and average loss:</p>\n<blockquote><p><strong>Expectancy = Win rate × Average win − Loss rate × Average loss</strong></p>\n</blockquote>\n<p>Before fees, 9 winners averaging 2.2R and 11 losers of −1R give a 45% win rate and an expectancy of 0.44R per trade, or $22. The profit factor is 990 ÷ 550 = 1.80, and the break-even win rate is 1 ÷ (1 + 2.2) = 31.25%.</p>\n<p>The Trading Report shows Win Trades, Profit Factor, Recovery Factor, Max. Drawdown, MFE/MAE and Fees by Symbols. Its Summary leaves swap and commission out of Gross Profit/Loss, while the Profit/Loss section includes them, as the <a href=\"https://www.metatrader5.com/en/terminal/help/trading/report\">MT5 documentation</a> describes.</p>\n<h3 id=\"how_cost_per_lot_and_rebates_change_the_result\">How Cost Per Lot And Rebates Change The Result</h3>\n<blockquote><p><strong>Cost per lot = Spread × Contract + Round-turn commission + Swap per lot − Rebate per lot</strong></p>\n</blockquote>\n<p>The EUR/USD spread, <strong>estimated</strong> at 0.2 pip, equals $2 per lot and is already inside Profit:</p>\n<ul><li><strong>Fees on 5 lots:</strong> $30 of commission plus $6 of swap is $7.20 per lot. With the spread it is $9.20, and after the rebate $7.60 per lot.</li><li><strong>Total result:</strong> +$440 from price becomes +$404 after fees and +$412 = 8.24R after rebates. Fees take 8.2% of the price gain, and the rebate offsets 22.2% of the fees.</li><li><strong>Expectancy and profit factor:</strong> net expectancy is 0.412R, or $20.60 per trade. The profit factor moves from 1.80 to 1.71 after fees and 1.73 after rebates.</li><li><strong>A trade stopped at SL:</strong> a 1R loss from price becomes −1.022R after fees and rebate, or −1.062R with a −$2 swap.</li></ul>\n<h3 id=\"filtering_repeat_mistakes_with_emotion_and_setup_tags\">Filtering Repeat Mistakes With Emotion And Setup Tags</h3>\n<p>The three losing trades tagged FOMO total −3.106R, about −$155.30. The other 17 trades make +$567.30, an average of $33.37 or 0.667R per trade, with a 52.9% win rate. This is a filter on hypothetical data, not a forecast.</p>\n<p>Use <code>COUNTIF(L2:L101,\"*FOMO*\")</code> to count tags, <code>SUMIF</code> to add up R and <code>AVERAGEIF</code> to compare setups, then compare them with the <a href=\"/en/prop-firm-challenge-mistakes\">7 prop firm challenge mistakes</a>.</p>\n<h2 id=\"trading_journal_for_a_prop_firm_challenge_daily_drawdown\">Trading Journal For A Prop Firm Challenge: Daily Drawdown</h2>\n<figure><img src=\"/assets/img/posts/media/2026/11/trading-journal-prop-firm-daily-drawdown.webp\" alt=\"Trading journal for a prop firm challenge, hypothetical: balance at reset $101,200, daily loss floor $96,200, lowest equity $99,350 and $650 left before the personal stop\" width=\"1920\" height=\"1080\" loading=\"lazy\" decoding=\"async\"><figcaption>Trading Journal For A Prop Firm Challenge: Daily Drawdown</figcaption></figure>\n<p>In a challenge, summarise each day by the firm's reset time, not your computer clock.</p>\n<h3 id=\"four_numbers_to_log_each_day_on_a_funded_account\">Four Numbers To Log Each Day On A Funded Account</h3>\n<p>Log the balance at reset, lowest equity, daily loss floor and overall loss floor, then compare them with your <a href=\"/en/prop-firm-risk-management\">prop firm risk management</a> plan.</p>\n<p>Example: a hypothetical FTMO 2-Step $100,000 account with a 5% daily loss limit, a static 10% maximum loss and a 2.5% personal stop.</p>\n<div data-block=\"table\"><table><thead><tr><th>Field</th><th>Calculation</th><th>Amount (USD)</th></tr></thead><tbody><tr><td>Balance at reset time</td><td>—</td><td>101,200</td></tr><tr><td>Daily loss floor</td><td>101,200 − 5% × 100,000</td><td>96,200</td></tr><tr><td>Static overall loss floor</td><td>100,000 − 10% × 100,000</td><td>90,000</td></tr><tr><td>Lowest equity of the day</td><td>—</td><td>99,350</td></tr><tr><td>Buffer to the daily floor</td><td>99,350 − 96,200</td><td>3,150</td></tr><tr><td>Buffer to the overall floor</td><td>99,350 − 90,000</td><td>9,350</td></tr><tr><td>Lost since the reset balance</td><td>101,200 − 99,350</td><td>1,850</td></tr><tr><td>Left before the 2.5% personal stop</td><td>2,500 − 1,850</td><td>650</td></tr></tbody></table>\n</div>\n<p>That leaves $3,150 before the firm's daily floor but only $650 before the personal stop.</p>\n<h3 id=\"how_ftmo_and_fundednext_calculate_daily_drawdown_differently\">How FTMO And FundedNext Calculate Daily Drawdown Differently</h3>\n<p><strong>Daily drawdown</strong> rules differ between programmes:</p>\n<ul><li><strong>FTMO 2-Step:</strong> the daily floor is the balance at 00:00 CE(S)T minus 5% of the initial capital, measured on equity including open trades, fees and swap. Max Loss is a static 10%, and the reset falls at 22:00 UTC during CEST and 23:00 UTC during CET.</li><li><strong>FTMO 1-Step:</strong> the daily loss is 3%, and Max Loss is a 10% trailing limit based on the end-of-day balance that only rises with the peak balance.</li><li><strong>FundedNext Stellar 2-Step:</strong> a $100,000 account has a base daily limit of $5,000, reset at 00:00 server time. A $2,000 intraday profit can lift that day's limit to $7,000, recalculated after the reset. Check the accepted countries list for your KYC country.</li></ul>\n<p>A daily P&amp;L column helps you check the <a href=\"/en/prop-firm-consistency-rule-guide\">consistency rule</a>, and a \"major news\" tag filters trades affected by <a href=\"/en/prop-firm-news-trading-rules\">prop firm news trading rules</a>. Each weekend, review off-plan trades against your <a href=\"/en/how-to-pass-a-prop-firm-challenge\">plan for passing a prop firm challenge</a>.</p>\n<p><strong>Warning:</strong> the firm's dashboard decides whether a rule was breached, so check it whenever your sheet disagrees.</p>\n<h2 id=\"frequently_asked_questions_faq_about_trading_journals\">Frequently Asked Questions (FAQ) About Trading Journals</h2>\n<div data-block=\"faq\"><details open><summary><h3 id=\"is_a_trading_journal_the_same_as_the_journal_tab_in_mt4_or_mt5\">Is A Trading Journal The Same As The Journal Tab In MT4 Or MT5?</h3>\n</summary><div data-role=\"answer\"><p>No. A <strong>trading journal</strong> is your own log of the reason and result of every trade, while the Journal tab in MT4 or MT5 is a platform log with no setups or emotions. Any template you use should keep fee and rebate columns.</p>\n</div>\n</details>\n<details><summary><h3 id=\"can_google_sheets_open_an_mt5_history_file_directly\">Can Google Sheets Open An MT5 History File Directly?</h3>\n</summary><div data-role=\"answer\"><p><strong>Usually not</strong> for HTML or PDF files, because Google Sheets accepts .xlsx and .csv. Open the HTML report in Excel, save it as .xlsx, then use File → Import. If your MT5 version offers an Excel export, import that file directly.</p>\n</div>\n</details>\n<details><summary><h3 id=\"should_you_keep_a_trading_journal_for_demo_trades\">Should You Keep A Trading Journal For Demo Trades?</h3>\n</summary><div data-role=\"answer\"><p><strong>Yes, with every column filled in</strong>, but keep demo trades apart from live ones. Challenge trades need logging too, because a rule breach can end the account. Demo psychology and execution differ from live trading, so compare the data before increasing size.</p>\n</div>\n</details>\n<details><summary><h3 id=\"how_often_should_you_review_your_trading_journal\">How Often Should You Review Your Trading Journal?</h3>\n</summary><div data-role=\"answer\"><p><strong>Every week</strong>, review win rate, average R, costs and off-plan trades, and during a challenge check the four drawdown numbers daily. Twenty trades is a small sample for judging a setup, so look at mistakes before total P&amp;L.</p>\n</div>\n</details>\n<details><summary><h3 id=\"should_rebates_be_added_to_pl_in_the_journal\">Should Rebates Be Added To P&amp;L In The Journal?</h3>\n</summary><div data-role=\"answer\"><p><strong>Yes, in a separate column</strong>, so you can compare results before and after the rebate: lots times the rebate per lot, added to P&amp;L after fees. If the rebate already sits in your MT5 balance, do not add it again. Judge a setup after fees first.</p>\n</div>\n</details>\n</div>\n<h2 id=\"conclusion\">Conclusion</h2>\n<p>A <strong>trading journal</strong> links your results in R, your cost per lot and your repeat mistakes. Build the 12-column <strong>trading journal template</strong>, log each trade at the three moments, then review the metrics weekly and the four prop firm numbers daily.</p>\n<p>For the right rebate per symbol and account, see the <a href=\"/en/broker\">forex rebate rates for each broker</a>. BackComTrader is an independent introducing broker (IB/affiliate) of the brokers listed; rebates are paid from the commission the brokers pay BackComTrader — see the <a href=\"/en/risk-disclaimer\">risk disclaimer</a>.</p>\n<blockquote><p><strong>Disclaimer:</strong> This content is compiled by BackComTrader for information only and is not investment advice or a trading recommendation. The 20-trade example and the funded account are hypothetical. Rebate rates refer to 16 October 2026, and prop firm rules and platform features can change, so check the official conditions first.</p>\n</blockquote>\n<aside data-block=\"top-brokers\" aria-label=\"Top Trusted Forex Brokers 2026\"><p data-role=\"badge\">★ Recommended</p>\n<p data-role=\"title\">Top Trusted Forex Brokers 2026</p>\n<ul><li><a href=\"https://go.backcom.io/exness\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/01/exness.webp\" alt=\"Exness\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Exness</strong><span data-role=\"rating\">4.9</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://go.backcom.io/xm\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/12/xm.webp\" alt=\"XM\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>XM</strong><span data-role=\"rating\">4.8</span><span data-role=\"label\">90% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://go.backcom.io/hfm\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/05/hfm.webp\" alt=\"HFM\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>HFM</strong><span data-role=\"rating\">4.7</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://go.backcom.io/vantage\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/03/idQAXq_VIl_logos.webp\" alt=\"Vantage\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Vantage</strong><span data-role=\"rating\">4.6</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://ic.com/?camp=95095\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/08/ICMarkets.webp\" alt=\"IC Markets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>IC Markets</strong><span data-role=\"rating\">4.6</span><span data-role=\"label\">$4 / lot Rebate</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://vtm.pro/la5-com/vi/0kpZyuRX\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/04/vtmarkets.webp\" alt=\"VTMarkets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>VTMarkets</strong><span data-role=\"rating\">4.5</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://go.backcom.io/ecmarkets\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/04/ec-markets.webp\" alt=\"ECMarkets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>ECMarkets</strong><span data-role=\"rating\">4.4</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://ultgo.com/la-com/ENGLISH/BX0KiiF3\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/12/ultima.webp\" alt=\"Ultima\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Ultima</strong><span data-role=\"rating\">4.4</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li></ul>\n</aside>",
+ "faq": [
+  {
+   "q": "Is A Trading Journal The Same As The Journal Tab In MT4 Or MT5?",
+   "a": "No. A trading journal is your own log of the reason and result of every trade, while the Journal tab in MT4 or MT5 is a platform log with no setups or emotions. Any template you use should keep fee and rebate columns."
+  },
+  {
+   "q": "Can Google Sheets Open An MT5 History File Directly?",
+   "a": "Usually not for HTML or PDF files, because Google Sheets accepts .xlsx and .csv. Open the HTML report in Excel, save it as .xlsx, then use File → Import. If your MT5 version offers an Excel export, import that file directly."
+  },
+  {
+   "q": "Should You Keep A Trading Journal For Demo Trades?",
+   "a": "Yes, with every column filled in, but keep demo trades apart from live ones. Challenge trades need logging too, because a rule breach can end the account. Demo psychology and execution differ from live trading, so compare the data before increasing size."
+  },
+  {
+   "q": "How Often Should You Review Your Trading Journal?",
+   "a": "Every week, review win rate, average R, costs and off-plan trades, and during a challenge check the four drawdown numbers daily. Twenty trades is a small sample for judging a setup, so look at mistakes before total P&L."
+  },
+  {
+   "q": "Should Rebates Be Added To P&L In The Journal?",
+   "a": "Yes, in a separate column, so you can compare results before and after the rebate: lots times the rebate per lot, added to P&L after fees. If the rebate already sits in your MT5 balance, do not add it again. Judge a setup after fees first."
+  }
+ ],
+ "related": [
+  "what-is-drawdown-in-trading-formula-recovery",
+  "how-to-set-stop-loss-invalidation-atr",
+  "what-is-a-trailing-stop-mt5"
+ ],
+ "alternates": {
+  "vi": "/vi/nhat-ky-giao-dich-trading-journal",
+  "en": "/en/trading-journal-forex-template"
+ },
+ "blocks": [
+  "faq",
+  "table",
+  "top-brokers"
+ ],
+ "source": "https://backcom.io/en/trading-journal-forex-template",
+ "listReadingMinutes": 14,
+ "images": [
+  "/assets/img/posts/media/2026/11/trading-journal-vs-mt5-history.webp",
+  "/assets/img/posts/media/2026/11/trading-journal-12-columns-formulas.webp",
+  "/assets/img/posts/media/2026/11/trading-journal-weekly-metrics.webp",
+  "/assets/img/posts/media/2026/11/trading-journal-prop-firm-daily-drawdown.webp",
+  "/assets/img/posts/uploads/2026/01/exness.webp",
+  "/assets/img/posts/uploads/2025/12/xm.webp",
+  "/assets/img/posts/uploads/2025/05/hfm.webp",
+  "/assets/img/posts/uploads/2026/03/idQAXq_VIl_logos.webp",
+  "/assets/img/posts/uploads/2026/08/ICMarkets.webp",
+  "/assets/img/posts/uploads/2026/04/vtmarkets.webp",
+  "/assets/img/posts/uploads/2026/04/ec-markets.webp",
+  "/assets/img/posts/uploads/2025/12/ultima.webp"
+ ]
+}

@@ -1,0 +1,159 @@
+{
+ "slug": "crypto-position-size-calculator-guide",
+ "lang": "en",
+ "url": "/en/crypto-position-size-calculator-guide",
+ "title": "Crypto Position Size Calculator: How To Calculate Position Size In Futures",
+ "seoTitle": "Crypto Position Size Calculator: Formula And 3 Examples",
+ "description": "Crypto position size calculator guide: formula, 1% risk per trade, stop loss position size and fee and slippage adjustments, with worked futures examples.",
+ "excerpt": "Work out how many coins to trade on futures from your risk per trade and stop distance, with…",
+ "category": "risk-psychology",
+ "categoryName": "Risk & Psychology",
+ "categories": [
+  "risk-psychology",
+  "crypto"
+ ],
+ "tags": [
+  "Crypto"
+ ],
+ "author": "backcom",
+ "reviewer": "jack",
+ "published": "2026-11-10",
+ "updated": "2026-11-10",
+ "publishedAt": "2026-11-10T00:00:00+00:00",
+ "updatedAt": "2026-11-10T06:14:40+00:00",
+ "readingMinutes": 10,
+ "cover": "/assets/img/posts/media/2026/11/crypto-position-size-calculator-cover-2.webp",
+ "coverAlt": "Crypto position size calculator guide: how to calculate position size in futures with a glass balance scale of coins and a shield",
+ "coverCard": "/assets/img/posts/media/2026/11/crypto-position-size-calculator-cover-2-card.webp",
+ "summaryLabel": "Summary",
+ "summary": "Crypto position size is the money at risk divided by the loss per coin if the stop is hit, so the stop distance, not leverage, decides how many coins to open. Many traders start at 1% risk per trade; at 5%, ten straight stops remove about 40% of the account, which then needs a gain of roughly 67% to recover.",
+ "toc": [
+  {
+   "id": "what_is_position_size_in_crypto_futures",
+   "text": "What Is Position Size In Crypto Futures?",
+   "level": 2
+  },
+  {
+   "id": "risk_per_trade_crypto_traders_use_the_1_rule",
+   "text": "Risk Per Trade Crypto Traders Use: The 1% Rule",
+   "level": 2
+  },
+  {
+   "id": "the_position_size_formula_step_by_step",
+   "text": "The Position Size Formula, Step By Step",
+   "level": 2
+  },
+  {
+   "id": "worked_example_a_long_position_on_btc",
+   "text": "Worked Example: A Long Position On BTC",
+   "level": 3
+  },
+  {
+   "id": "stop_loss_position_size_wider_stops_mean_smaller_positions",
+   "text": "Stop Loss Position Size: Wider Stops Mean Smaller Positions",
+   "level": 2
+  },
+  {
+   "id": "worked_example_a_short_position_on_an_altcoin",
+   "text": "Worked Example: A Short Position On An Altcoin",
+   "level": 3
+  },
+  {
+   "id": "fees_and_slippage_adjust_the_loss_budget",
+   "text": "Fees And Slippage: Adjust The Loss Budget",
+   "level": 2
+  },
+  {
+   "id": "crypto_futures_risk_management_leverage_and_liquidation",
+   "text": "Crypto Futures Risk Management: Leverage And Liquidation",
+   "level": 2
+  },
+  {
+   "id": "common_position_sizing_mistakes",
+   "text": "Common Position Sizing Mistakes",
+   "level": 2
+  },
+  {
+   "id": "a_quick_pre-trade_checklist",
+   "text": "A Quick Pre-Trade Checklist",
+   "level": 3
+  },
+  {
+   "id": "frequently_asked_questions_faq_about_crypto_position_size",
+   "text": "Frequently Asked Questions (FAQ) About Crypto Position Size",
+   "level": 2
+  },
+  {
+   "id": "how_do_i_use_a_crypto_position_size_calculator",
+   "text": "How Do I Use A Crypto Position Size Calculator?",
+   "level": 3
+  },
+  {
+   "id": "is_1_risk_per_trade_too_low_for_crypto",
+   "text": "Is 1% Risk Per Trade Too Low For Crypto?",
+   "level": 3
+  },
+  {
+   "id": "does_leverage_change_my_position_size",
+   "text": "Does Leverage Change My Position Size?",
+   "level": 3
+  },
+  {
+   "id": "should_i_include_fees_in_the_calculation",
+   "text": "Should I Include Fees In The Calculation?",
+   "level": 3
+  },
+  {
+   "id": "conclusion_let_the_stop_decide_the_size",
+   "text": "Conclusion: Let The Stop Decide The Size",
+   "level": 2
+  }
+ ],
+ "html": "<p>A <strong>crypto position size calculator</strong> answers one question before every trade: how many coins or contracts can you open without losing more than you planned if the stop is hit? Most account blowups on futures do not come from a bad entry. They come from a position that was too large for the distance to the stop. This guide shows the formula, three worked examples with illustrative numbers, and how fees, slippage and leverage change the answer. In this article, BackComTrader keeps the arithmetic simple enough to check with a basic calculator.</p>\n<h2 id=\"what_is_position_size_in_crypto_futures\">What Is Position Size In Crypto Futures?</h2>\n<p><strong>Position size</strong> is the amount you trade, measured in coins, contracts or notional value (coins multiplied by price). It is not the same as the margin you post. A 1,000 USDT position at 10x leverage needs only 100 USDT of margin, yet it moves your account by the full 1,000 USDT exposure.</p>\n<p>That distinction is why leverage does not tell you how risky a trade is. Risk depends on two things: the size of the position and how far price must travel to reach your stop. If you need a refresher on the mechanics, read <a href=\"/en/what-is-leverage-in-crypto-trading\">what leverage means in crypto trading</a> first.</p>\n<p>Forex traders size in lots instead of coins, as explained in <a href=\"/en/lot-size-in-forex-standard-micro-guide\">lot size in forex</a>. Position sizing works backwards. You decide what you are willing to lose, then you let the stop distance decide the size. The size is an output, not a feeling.</p>\n<h2 id=\"risk_per_trade_crypto_traders_use_the_1_rule\">Risk Per Trade Crypto Traders Use: The 1% Rule</h2>\n<figure><img src=\"/assets/img/posts/media/2026/11/crypto-risk-per-trade-1-percent-rule.webp\" alt=\"Risk per trade in crypto: a 5,000 USDT account times 1% risk equals a 50 USDT maximum loss\" width=\"1920\" height=\"1080\" loading=\"lazy\" decoding=\"async\"><figcaption>Risk Per Trade Crypto Traders Use: The 1% Rule</figcaption></figure>\n<p><strong>Risk per trade crypto</strong> traders choose is the share of the account they accept losing if one stop is hit. A common starting point is 1%. According to the <a href=\"https://www.binance.com/en/academy/articles/how-to-calculate-position-size-in-trading\">Binance Academy guide to position size</a>, the 1% rule caps the loss, not the position: a trade can be much larger than 1% of your account as long as the stop limits the loss to 1%.</p>\n<p>The rule exists because losses compound against you. The table below shows the account drawdown after ten losing trades in a row at different risk levels.</p>\n<div data-block=\"table\"><table><thead><tr><th>Risk Per Trade</th><th>Loss After 10 Straight Stops</th><th>Balance Left From 5,000 USDT</th></tr></thead><tbody><tr><td>0.5%</td><td>4.9%</td><td>4,756 USDT</td></tr><tr><td>1%</td><td>9.6%</td><td>4,522 USDT</td></tr><tr><td>2%</td><td>18.3%</td><td>4,085 USDT</td></tr><tr><td>5%</td><td>40.1%</td><td>2,994 USDT</td></tr></tbody></table>\n</div>\n<p><em>Illustrative arithmetic: each loss is a percentage of the remaining balance, so the total is 1 minus (1 minus risk) to the power of 10. Real results depend on your win rate and costs.</em></p>\n<p>At 1% you can survive a long losing streak and still trade. At 5% the same streak removes about 40% of the account, and recovering that needs a gain of roughly 67%. For a wider view of sizing across markets, see <a href=\"/en/forex-money-management-1-percent-rule-lot-size\">the 1% rule for forex money management</a>.</p>\n<h2 id=\"the_position_size_formula_step_by_step\">The Position Size Formula, Step By Step</h2>\n<figure><img src=\"/assets/img/posts/media/2026/11/crypto-position-size-formula-step-by-step.webp\" alt=\"Crypto position size calculator formula: 50 USDT risk divided by a 3,000 USDT stop distance gives 0.0167 BTC\" width=\"1920\" height=\"1080\" loading=\"lazy\" decoding=\"async\"><figcaption>The Position Size Formula, Step By Step</figcaption></figure>\n<p>The <strong>position size formula</strong> divides your money at risk by the loss per coin if the stop is hit:</p>\n<blockquote><p><strong>Position size = (Account balance × Risk %) ÷ |Entry price − Stop price|</strong></p>\n</blockquote>\n<p>The result is in coins. Multiply by the entry price to get the notional value. Follow these steps:</p>\n<ol><li><strong>Set the risk amount:</strong> account balance multiplied by your risk percentage.</li><li><strong>Mark the stop:</strong> place it at a level that invalidates your idea, not at a distance you can afford.</li><li><strong>Measure the distance:</strong> the absolute gap between entry and stop, in price units.</li><li><strong>Divide:</strong> risk amount divided by the distance gives the size in coins.</li><li><strong>Check the margin:</strong> notional value divided by leverage must fit your free balance.</li></ol>\n<p>Notice the order. The stop comes before the size. If you pick the size first and then squeeze the stop to fit, the stop no longer reflects the market.</p>\n<h3 id=\"worked_example_a_long_position_on_btc\">Worked Example: A Long Position On BTC</h3>\n<p>Assume a 5,000 USDT account, 1% risk, and a long entry on BTC at 100,000 USDT with a stop at 97,000 USDT. These prices are illustrative.</p>\n<ul><li>Risk amount: 5,000 × 1% = 50 USDT.</li><li>Stop distance: 100,000 − 97,000 = 3,000 USDT per BTC, which is 3%.</li><li>Position size: 50 ÷ 3,000 = 0.0167 BTC.</li><li>Notional value: 0.0167 × 100,000 = about 1,667 USDT.</li></ul>\n<p>If the stop fills exactly at 97,000, the loss is 0.0167 × 3,000 = 50 USDT. The same answer comes from dividing the risk amount by the stop percentage: 50 ÷ 0.03 = 1,667 USDT.</p>\n<p>The margin you post is a separate choice. At 5x leverage you would lock about 333 USDT, at 10x about 167 USDT. Both give the same 50 USDT risk, because the stop and the size did not change.</p>\n<h2 id=\"stop_loss_position_size_wider_stops_mean_smaller_positions\">Stop Loss Position Size: Wider Stops Mean Smaller Positions</h2>\n<figure><img src=\"/assets/img/posts/media/2026/11/crypto-stop-loss-position-size-wider-stops.webp\" alt=\"Stop loss position size comparison: a stop at 97,000 gives 0.0167 BTC while a wider stop at 94,000 gives 0.0083 BTC for the same 50 USDT risk\" width=\"1920\" height=\"1080\" loading=\"lazy\" decoding=\"async\"><figcaption>Stop Loss Position Size: Wider Stops Mean Smaller Positions</figcaption></figure>\n<p><strong>Stop loss position size</strong> moves in the opposite direction to stop distance. Double the distance and you halve the position. Keep the BTC example above but widen the stop to 94,000 USDT:</p>\n<ul><li>Stop distance: 6,000 USDT, which is 6%.</li><li>Position size: 50 ÷ 6,000 = 0.0083 BTC.</li><li>Notional value: about 833 USDT.</li></ul>\n<p>The dollar risk is still 50 USDT, but the exposure is half as large. This is the point many beginners miss: a wider stop is not riskier if the size shrinks with it. A tight stop with an oversized position is the dangerous combination.</p>\n<p>For the distance itself, some traders use a volatility measure instead of a fixed percentage. A stop set at two times the average true range, for example, adapts to quiet and busy markets. Our guide to the <a href=\"/en/atr-indicator-explained-average-true-range\">ATR indicator for stop loss and lot size</a> explains the calculation. To see how stop-market orders can fill worse than the trigger, read <a href=\"/en/what-is-slippage-in-crypto\">what slippage means in crypto</a>.</p>\n<h3 id=\"worked_example_a_short_position_on_an_altcoin\">Worked Example: A Short Position On An Altcoin</h3>\n<p>The formula works the same way for shorts, and for coins priced in cents. Assume a short entry at 2.00 USDT with a stop at 2.10 USDT, a 5,000 USDT account and 1% risk.</p>\n<ul><li>Risk amount: 50 USDT.</li><li>Stop distance: 2.10 − 2.00 = 0.10 USDT per coin.</li><li>Position size: 50 ÷ 0.10 = 500 coins.</li><li>Notional value: 500 × 2.00 = 1,000 USDT.</li></ul>\n<p>Here the stop is 5% away, so the notional value is smaller than in the BTC case. A volatile coin with a wide stop naturally gets a small position.</p>\n<h2 id=\"fees_and_slippage_adjust_the_loss_budget\">Fees And Slippage: Adjust The Loss Budget</h2>\n<p>Real losses are larger than the stop distance suggests, because fees and slippage add to them. Account for both before you click.</p>\n<p><strong>Fees.</strong> Futures exchanges charge a fee on the entry and another on the exit. Suppose the taker fee is 0.05% each way (an illustrative rate; check your own tier and read <a href=\"/en/maker-vs-taker-fees-crypto\">maker vs taker fees in crypto</a>). On the BTC example, the fee per BTC is about 100,000 × 0.0005 + 97,000 × 0.0005 = 98.5 USDT. Add that to the stop distance:</p>\n<blockquote><p><strong>Adjusted size = 50 ÷ (3,000 + 98.5) = 0.0161 BTC</strong></p>\n</blockquote>\n<p>The notional value falls from about 1,667 to about 1,614 USDT. The difference looks small, yet it keeps the full loss, fees included, near your 50 USDT limit.</p>\n<p><strong>Slippage.</strong> A stop-market order fills at the next available price, which can be worse than the trigger. Suppose the BTC stop fills 200 USDT lower at 96,800. The loss on 0.0167 BTC becomes 0.0167 × 3,200 = about 53 USDT before fees, roughly 7% above the planned 50. Slippage rises in thin books and fast candles, so keep a margin of safety on volatile coins.</p>\n<h2 id=\"crypto_futures_risk_management_leverage_and_liquidation\">Crypto Futures Risk Management: Leverage And Liquidation</h2>\n<p><strong>Crypto futures risk management</strong> has a hard boundary that spot trading does not: liquidation. If price reaches your liquidation level before your stop, the exchange closes the position and you lose the margin, not just your planned 50 USDT.</p>\n<p>On Binance Futures, liquidation is triggered when the mark price reaches your liquidation price, as stated in the <a href=\"https://www.binance.com/en/support/faq/360033525271\">Binance Futures liquidation protocols</a>. Your stop may trigger on the last price instead, so the two can diverge in fast markets. Leave a clear buffer between the stop and liquidation, and read the rules of the exchange you use.</p>\n<p>Two checks keep the stop in charge:</p>\n<ul><li><strong>Stop before liquidation:</strong> the stop price must sit on the safe side of the liquidation price, with room for slippage. Learn the calculation in <a href=\"/en/how-to-calculate-liquidation-price\">how to calculate liquidation price</a>.</li><li><strong>Margin mode:</strong> cross margin shares your whole balance across positions, while isolated margin limits the loss to the margin assigned. The trade-offs are covered in <a href=\"/en/cross-margin-vs-isolated-margin\">cross margin vs isolated margin</a>.</li></ul>\n<p>Leverage should follow from the size, not the other way round. In the BTC example the position is 1,667 USDT on a 5,000 USDT account, so even 1x leverage would carry it. Higher leverage only reduces the margin locked, and it also moves liquidation closer to your entry. If you hold several positions at once, remember that their risks add up: three trades at 1% each can lose 3% together when the market moves as one.</p>\n<h2 id=\"common_position_sizing_mistakes\">Common Position Sizing Mistakes</h2>\n<p>These errors appear again and again in futures accounts:</p>\n<ul><li><strong>Sizing by leverage:</strong> choosing \"20x\" first and calling that a plan. Leverage is not risk.</li><li><strong>Moving the stop after entry:</strong> widening it to avoid a loss turns a 1% risk into an unplanned 3%.</li><li><strong>Ignoring fees and slippage:</strong> the real loss is always larger than distance times size.</li><li><strong>Averaging down without recalculating:</strong> adding to a loser raises the total risk beyond the original budget.</li><li><strong>Sizing every trade the same:</strong> a fixed coin amount ignores that stop distance changes from setup to setup.</li><li><strong>Risking too much after a loss:</strong> raising the risk percentage to win it back is how streaks become blowups.</li></ul>\n<p>Write the risk amount, stop price and size down before you enter. A short checklist beats memory when the market is moving fast.</p>\n<h3 id=\"a_quick_pre-trade_checklist\">A Quick Pre-Trade Checklist</h3>\n<p>Run through these five lines before every order:</p>\n<ul><li><strong>Risk amount:</strong> balance multiplied by your fixed percentage, written as a number.</li><li><strong>Stop price:</strong> the level where the idea is wrong, placed before you look at size.</li><li><strong>Size:</strong> risk amount divided by stop distance plus estimated fees.</li><li><strong>Liquidation:</strong> confirmed to sit beyond the stop with a buffer for slippage.</li><li><strong>Total exposure:</strong> all open trades together stay inside your overall risk limit.</li></ul>\n<h2 id=\"frequently_asked_questions_faq_about_crypto_position_size\">Frequently Asked Questions (FAQ) About Crypto Position Size</h2>\n<div data-block=\"faq\"><details open><summary><h3 id=\"how_do_i_use_a_crypto_position_size_calculator\">How Do I Use A Crypto Position Size Calculator?</h3>\n</summary><div data-role=\"answer\"><p>Enter your account balance, risk percentage, entry price and stop price. The calculator returns the size in coins and the notional value. You can reproduce it by hand: risk amount divided by the gap between entry and stop. Always check that the margin fits your free balance and that liquidation sits beyond your stop.</p>\n</div>\n</details>\n<details><summary><h3 id=\"is_1_risk_per_trade_too_low_for_crypto\">Is 1% Risk Per Trade Too Low For Crypto?</h3>\n</summary><div data-role=\"answer\"><p>Not for most traders. Crypto moves fast, so stops get hit often, and a small risk percentage keeps a losing streak survivable. Some experienced traders risk less, others slightly more. There is no number that guarantees profit, and a higher percentage mainly increases drawdowns.</p>\n</div>\n</details>\n<details><summary><h3 id=\"does_leverage_change_my_position_size\">Does Leverage Change My Position Size?</h3>\n</summary><div data-role=\"answer\"><p>No. The size comes from risk amount and stop distance. Leverage only changes how much margin the exchange locks and how close the liquidation price sits. A 1,667 USDT position carries the same risk at 3x or at 10x, but the higher setting leaves less room before liquidation.</p>\n</div>\n</details>\n<details><summary><h3 id=\"should_i_include_fees_in_the_calculation\">Should I Include Fees In The Calculation?</h3>\n</summary><div data-role=\"answer\"><p>Yes. Fees on entry and exit add to every loss, and futures fees apply to the full notional value. Add the estimated fee per coin to the stop distance, as in the adjusted example above, so the total loss stays inside your budget.</p>\n</div>\n</details>\n</div>\n<h2 id=\"conclusion_let_the_stop_decide_the_size\">Conclusion: Let The Stop Decide The Size</h2>\n<p>Position sizing turns a vague plan into a number. Pick your risk per trade, place the stop where the idea fails, divide, and then adjust for fees and slippage. A wider stop means a smaller position, and leverage is only a margin setting. To go deeper on exits, read our guide to <a href=\"/en/crypto-stop-loss-explained\">crypto stop loss types and placement</a>, and keep liquidation beyond your stop at all times.</p>\n<blockquote><p><strong>Disclaimer:</strong> This content is compiled by BackComTrader for information only and is not investment advice. Crypto and leveraged futures carry a high risk of loss, and all prices and fees in the examples are illustrative. Check current rules on your exchange and in your country of residence.</p>\n</blockquote>\n<aside data-block=\"top-brokers\" aria-label=\"Top Trusted Forex Brokers 2026\"><p data-role=\"badge\">★ Recommended</p>\n<p data-role=\"title\">Top Trusted Forex Brokers 2026</p>\n<ul><li><a href=\"https://go.backcom.io/exness\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/01/exness.webp\" alt=\"Exness\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Exness</strong><span data-role=\"rating\">4.9</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://go.backcom.io/xm\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/12/xm.webp\" alt=\"XM\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>XM</strong><span data-role=\"rating\">4.8</span><span data-role=\"label\">90% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://go.backcom.io/hfm\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/05/hfm.webp\" alt=\"HFM\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>HFM</strong><span data-role=\"rating\">4.7</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://go.backcom.io/vantage\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/03/idQAXq_VIl_logos.webp\" alt=\"Vantage\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Vantage</strong><span data-role=\"rating\">4.6</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://ic.com/?camp=95095\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/08/ICMarkets.webp\" alt=\"IC Markets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>IC Markets</strong><span data-role=\"rating\">4.6</span><span data-role=\"label\">$4 / lot Rebate</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://vtm.pro/la5-com/vi/0kpZyuRX\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/04/vtmarkets.webp\" alt=\"VTMarkets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>VTMarkets</strong><span data-role=\"rating\">4.5</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://go.backcom.io/ecmarkets\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/04/ec-markets.webp\" alt=\"ECMarkets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>ECMarkets</strong><span data-role=\"rating\">4.4</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://ultgo.com/la-com/ENGLISH/BX0KiiF3\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/12/ultima.webp\" alt=\"Ultima\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Ultima</strong><span data-role=\"rating\">4.4</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li></ul>\n</aside>",
+ "faq": [
+  {
+   "q": "How Do I Use A Crypto Position Size Calculator?",
+   "a": "Enter your account balance, risk percentage, entry price and stop price. The calculator returns the size in coins and the notional value. You can reproduce it by hand: risk amount divided by the gap between entry and stop. Always check that the margin fits your free balance and that liquidation sits beyond your stop."
+  },
+  {
+   "q": "Is 1% Risk Per Trade Too Low For Crypto?",
+   "a": "Not for most traders. Crypto moves fast, so stops get hit often, and a small risk percentage keeps a losing streak survivable. Some experienced traders risk less, others slightly more. There is no number that guarantees profit, and a higher percentage mainly increases drawdowns."
+  },
+  {
+   "q": "Does Leverage Change My Position Size?",
+   "a": "No. The size comes from risk amount and stop distance. Leverage only changes how much margin the exchange locks and how close the liquidation price sits. A 1,667 USDT position carries the same risk at 3x or at 10x, but the higher setting leaves less room before liquidation."
+  },
+  {
+   "q": "Should I Include Fees In The Calculation?",
+   "a": "Yes. Fees on entry and exit add to every loss, and futures fees apply to the full notional value. Add the estimated fee per coin to the stop distance, as in the adjusted example above, so the total loss stays inside your budget."
+  }
+ ],
+ "related": [
+  "trading-journal-forex-template",
+  "what-is-drawdown-in-trading-formula-recovery",
+  "how-to-set-stop-loss-invalidation-atr"
+ ],
+ "alternates": {
+  "en": "/en/crypto-position-size-calculator-guide"
+ },
+ "blocks": [
+  "faq",
+  "table",
+  "top-brokers"
+ ],
+ "source": "https://backcom.io/en/crypto-position-size-calculator-guide",
+ "listReadingMinutes": 11,
+ "images": [
+  "/assets/img/posts/media/2026/11/crypto-risk-per-trade-1-percent-rule.webp",
+  "/assets/img/posts/media/2026/11/crypto-position-size-formula-step-by-step.webp",
+  "/assets/img/posts/media/2026/11/crypto-stop-loss-position-size-wider-stops.webp",
+  "/assets/img/posts/uploads/2026/01/exness.webp",
+  "/assets/img/posts/uploads/2025/12/xm.webp",
+  "/assets/img/posts/uploads/2025/05/hfm.webp",
+  "/assets/img/posts/uploads/2026/03/idQAXq_VIl_logos.webp",
+  "/assets/img/posts/uploads/2026/08/ICMarkets.webp",
+  "/assets/img/posts/uploads/2026/04/vtmarkets.webp",
+  "/assets/img/posts/uploads/2026/04/ec-markets.webp",
+  "/assets/img/posts/uploads/2025/12/ultima.webp"
+ ]
+}

@@ -1,0 +1,219 @@
+[
+ {
+  "component": "BrokerPageClient",
+  "chunk": [
+   "/_next/static/chunks/3oydny16h041t.js",
+   "/_next/static/chunks/34ns1_wdcmu68.js",
+   "/_next/static/chunks/3zpv-smfm7y5p.js",
+   "/_next/static/chunks/3uav081ov7jhd.js",
+   "/_next/static/chunks/0mq4pou7nkrw4.js",
+   "/_next/static/chunks/0lndga4314193.js",
+   "/_next/static/chunks/42ujrnudpb9f-.js"
+  ],
+  "props": {
+   "locale": "vi"
+  }
+ },
+ {
+  "component": "RebateCalc",
+  "chunk": [
+   "/_next/static/chunks/3oydny16h041t.js",
+   "/_next/static/chunks/34ns1_wdcmu68.js",
+   "/_next/static/chunks/3zpv-smfm7y5p.js",
+   "/_next/static/chunks/3uav081ov7jhd.js",
+   "/_next/static/chunks/0mq4pou7nkrw4.js",
+   "/_next/static/chunks/0lndga4314193.js",
+   "/_next/static/chunks/42ujrnudpb9f-.js"
+  ],
+  "props": {
+   "kind": "forex",
+   "tiers": [
+    {
+     "key": "exp",
+     "label": "Link EXP",
+     "hue": "#9aa3ad",
+     "icon": "[svg]",
+     "art": "$undefined"
+    },
+    {
+     "key": "mvp",
+     "label": "Link MVP",
+     "hue": "#9aa3ad",
+     "icon": "[svg]",
+     "art": "$undefined"
+    },
+    {
+     "key": "stp",
+     "label": "Link STP",
+     "hue": "#9aa3ad",
+     "icon": "[svg]",
+     "art": "$undefined"
+    }
+   ],
+   "rows": [
+    {
+     "symbol": "XAUUSD",
+     "label": "Vàng (XAU/USD)",
+     "cells": {
+      "stp": 8.8,
+      "mvp": 10.8,
+      "exp": 12.8
+     }
+    },
+    {
+     "symbol": "XAGUSD",
+     "label": "Bạc (XAG/USD)",
+     "cells": {
+      "stp": 44,
+      "mvp": 54,
+      "exp": 64
+     }
+    },
+    {
+     "symbol": "EURUSD",
+     "label": "EUR/USD",
+     "cells": {
+      "stp": 2.3,
+      "mvp": 7.2,
+      "exp": 9.3
+     }
+    },
+    {
+     "symbol": "GBPUSD",
+     "label": "GBP/USD",
+     "cells": {
+      "stp": 6,
+      "mvp": 8,
+      "exp": 10
+     }
+    },
+    {
+     "symbol": "USDJPY",
+     "label": "USD/JPY",
+     "cells": {
+      "stp": 10.5,
+      "mvp": 8.5,
+      "exp": 10.3
+     }
+    },
+    {
+     "symbol": "EURGBP",
+     "label": "EUR/GBP",
+     "cells": {
+      "stp": 5.6,
+      "mvp": 8.3,
+      "exp": 10.6
+     }
+    },
+    {
+     "symbol": "BTCUSD",
+     "label": "Bitcoin (BTC/USD)",
+     "cells": {
+      "stp": 6.4,
+      "mvp": 6.4,
+      "exp": 6.4
+     }
+    },
+    {
+     "symbol": "ETHUSD",
+     "label": "Ethereum (ETH/USD)",
+     "cells": {
+      "stp": 12,
+      "mvp": 12,
+      "exp": 12
+     }
+    },
+    {
+     "symbol": "ADAUSD",
+     "label": "Cardano (ADA/USD)",
+     "cells": {
+      "stp": 25.6,
+      "mvp": 25.6,
+      "exp": 25.6
+     }
+    },
+    {
+     "symbol": "DOGEUSD",
+     "label": "Dogecoin (DOGE/USD)",
+     "cells": {
+      "stp": 6,
+      "mvp": 6,
+      "exp": 6
+     }
+    },
+    {
+     "symbol": "OIL",
+     "label": "Dầu",
+     "cells": {
+      "stp": 8.8,
+      "mvp": 10.8,
+      "exp": 12.8
+     }
+    }
+   ],
+   "tier": "exp",
+   "symbol": "XAUUSD",
+   "s": {
+    "tier": "Loại tài khoản",
+    "symbol": "Mã giao dịch",
+    "lots": "Số lot mỗi tháng",
+    "quick": "Chọn nhanh",
+    "result": "Bạn nhận lại",
+    "month": "/ tháng",
+    "year": "mỗi năm",
+    "perLot": "/lot",
+    "cmp": "So sánh theo loại tài khoản",
+    "none": "Mã này không có ở loại tài khoản đã chọn — hãy đổi loại tài khoản khác.",
+    "note": "Ước tính theo bảng hoàn phí ở trên; số thực tế tính theo khối lượng đã đóng.",
+    "risk": "Hoàn phí làm giảm chi phí mỗi lệnh; nó không biến một chiến lược lỗ thành có lãi."
+   },
+   "cta": {
+    "href": "https://go.backcom.io/vtmarkets?utm_source=web-vi&utm_medium=broker_popup&utm_campaign=broker-vtmarkets",
+    "label": "Nhận Hoàn Phí Ngay",
+    "target": "_blank",
+    "rel": "nofollow noopener sponsored"
+   }
+  }
+ },
+ {
+  "component": "BlogRating",
+  "chunk": [
+   "/_next/static/chunks/3oydny16h041t.js",
+   "/_next/static/chunks/34ns1_wdcmu68.js",
+   "/_next/static/chunks/3zpv-smfm7y5p.js",
+   "/_next/static/chunks/3uav081ov7jhd.js",
+   "/_next/static/chunks/0mq4pou7nkrw4.js",
+   "/_next/static/chunks/0lndga4314193.js",
+   "/_next/static/chunks/42ujrnudpb9f-.js"
+  ],
+  "props": {
+   "id": "/vi/broker/vtmarkets",
+   "score": 0,
+   "count": 0,
+   "locale": "vi",
+   "size": 22,
+   "initial": {
+    "count": 0,
+    "sum": 0
+   },
+   "ariaLabel": "Chấm điểm VTMarkets",
+   "stack": true,
+   "tx": "$undefined"
+  }
+ },
+ {
+  "component": "CountUp",
+  "chunk": [
+   "/_next/static/chunks/3oydny16h041t.js",
+   "/_next/static/chunks/34ns1_wdcmu68.js",
+   "/_next/static/chunks/3zpv-smfm7y5p.js",
+   "/_next/static/chunks/3uav081ov7jhd.js",
+   "/_next/static/chunks/0mq4pou7nkrw4.js",
+   "/_next/static/chunks/0lndga4314193.js",
+   "/_next/static/chunks/42ujrnudpb9f-.js"
+  ],
+  "props": {
+   "value": "$12.8"
+  }
+ }
+]

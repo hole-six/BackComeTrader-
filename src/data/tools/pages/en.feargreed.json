@@ -1,0 +1,210 @@
+{
+ "title": "Crypto Fear & Greed Index Today And History | BackComTrader",
+ "description": "Track the crypto Fear & Greed Index today on a live 0–100 gauge vs yesterday, 7 and 30 days ago, plus annual highs, lows and averages since 2018.",
+ "crumbs": [
+  {
+   "label": "Home",
+   "href": "/en"
+  },
+  {
+   "label": "Tools",
+   "href": "/en/tools"
+  },
+  {
+   "label": "Crypto Fear & Greed Index Today",
+   "href": null
+  }
+ ],
+ "crumbAria": "Tools",
+ "h1": "Crypto Fear & Greed Index Today",
+ "badge": "",
+ "lead": "See today's crypto Fear & Greed Index on a live 0–100 gauge, compare it with yesterday and 30 days ago, and check the yearly history since 2018.",
+ "howto": {
+  "label": "How To Use",
+  "href": "#how-to-use"
+ },
+ "toolAttr": "fear-greed",
+ "guide": {
+  "id": "how-to-use",
+  "h2": "How To Read The Crypto Fear & Greed Index",
+  "intro": [
+   "<p>This tool shows whether crypto market sentiment is leaning towards fear or greed today on a 0–100 scale, with four comparison points and a 30-day chart. There is nothing to enter: the reading loads with the page and takes under a minute to interpret.</p>"
+  ],
+  "steps": [
+   {
+    "num": "01",
+    "h3": "Read The Number And The Zone",
+    "html": "<p>The needle and the large number just below it show the latest reading, from 0 (extreme fear) to 100 (extreme greed); the word underneath, such as <strong>Fear</strong>, is the label the source assigns. The arc colours run from red through orange, yellow and green to lime as you move from extreme fear to extreme greed.</p>",
+    "img": "/anh/cong-cu/fear-greed-index-reading-on-the-gauge-1280.webp",
+    "alt": "Fear & Greed gauge with the needle, the reading 29 and the Fear label highlighted; the arc runs from red through orange, yellow and green to lime",
+    "w": "1280",
+    "h": "800"
+   },
+   {
+    "num": "02",
+    "h3": "Check Which Day The Reading Covers",
+    "html": "<p>The <strong>Data for</strong> line gives the date of the reading in UTC. The index itself changes once a day at 00:00 UTC; <strong>refreshed hourly</strong> means this page re-checks the source every hour, not that the value moves every hour. If an extra orange line says \"The newest reading from the source is…\", no newer value has been published and you are looking at an older reading.</p>",
+    "img": "/anh/cong-cu/fear-greed-index-data-date-line-1280.webp",
+    "alt": "The line Data for 11 Nov 2026 · refreshed hourly, just below the gauge reading of 29, highlighted",
+    "w": "1280",
+    "h": "800"
+   },
+   {
+    "num": "03",
+    "h3": "Compare Four Points In Time",
+    "html": "<p>The panel beside the gauge (below it on a phone) lists <strong>Now</strong>, <strong>Yesterday</strong>, <strong>7 days ago</strong> and <strong>30 days ago</strong>, each with a coloured label and its value. Reading all four tells you whether sentiment is heating up or cooling down, rather than judging a single day.</p>",
+    "img": "/anh/cong-cu/fear-greed-index-four-comparison-points-1280.webp",
+    "alt": "Comparison panel highlighted: Now 29, Yesterday 32 and 7 days ago 34 labelled Fear, 30 days ago 69 labelled Greed",
+    "w": "1280",
+    "h": "800"
+   },
+   {
+    "num": "04",
+    "h3": "Match The Value To The Five Zones",
+    "html": "<p>Below those rows, the legend shows the page's colour scale: <strong>Extreme Fear</strong> 0–25, <strong>Fear</strong> 26–46, <strong>Neutral</strong> 47–54, <strong>Greed</strong> 55–75 and <strong>Extreme Greed</strong> 76–100. Place today's number on it to see whether it sits near a boundary or deep inside a zone.</p>",
+    "img": "/anh/cong-cu/fear-greed-index-five-zone-legend-1280.webp",
+    "alt": "Five-zone legend highlighted: Extreme Fear 0–25, Fear 26–46, Neutral 47–54, Greed 55–75, Extreme Greed 76–100",
+    "w": "1280",
+    "h": "800"
+   },
+   {
+    "num": "05",
+    "h3": "Follow The Trend On The 30-Day Chart",
+    "html": "<p>The <strong>Last 30 days</strong> chart plots one dot per day in its zone colour, and the larger ringed dot at the right edge is the latest day. <strong>High</strong>, <strong>Low</strong> and <strong>Average</strong> above the chart sum up the month; on a desktop, hover over any dot to see its date, value and label.</p>",
+    "img": "/anh/cong-cu/fear-greed-index-30-day-trend-chart-1280.webp",
+    "alt": "Last 30 days chart highlighted, from 13 Oct to 11 Nov 2026, with High 68 · Low 25 · Average 45 shown above it",
+    "w": "1280",
+    "h": "800"
+   }
+  ],
+  "tipsLabel": "Tips",
+  "tips": "<li>The text label comes straight from alternative.me, and the colours and legend use the source's own five-zone scale, so label, colour and legend always point to the same zone. A reading right on a boundary (25 or 26, say) can sit in the next zone a day later, so do not read too much into a one- or two-point move.</li><li>Direction and duration matter more than any single reading: several days in the same zone say more than a one-day spike that reverses the next day.</li><li>The index tracks overall crypto sentiment, weighted towards Bitcoin, so it says little about any single altcoin and nothing about forex or gold. Big macro releases can flip sentiment within a day, so check the <a href=\"/en/tools/economic-calendar\">Economic Calendar</a> as well.</li><li>It is a reference gauge, not a buy or sell signal. If you do trade on it, size each position for the risk you can afford, as shown in the <a href=\"/en/crypto-position-size-calculator-guide\">crypto position sizing guide</a>.</li>"
+ },
+ "tocTitle": "Table Of Contents",
+ "article": "<h2 id=\"what-is-the-fear-amp-greed-index\">What Is The Fear &amp; Greed Index?</h2>\n<p>The Fear &amp; Greed Index compresses the mood of the <b>crypto market</b> into a single number from 0 to 100. Near 0 the market is in extreme fear — panic selling, capitulation; near 100 it is in extreme greed — everyone is buying because they are afraid of missing out. The index is published daily by alternative.me and is weighted mainly towards Bitcoin, because Bitcoin sets the tone for the whole market. You will also see it called a crypto fear meter or a crypto sentiment gauge; they all refer to this same daily reading.</p>\n<figure class=\"bct-figure\"><img src=\"/anh/cong-cu/fear-greed-index-gauge-0-to-100-scale-1280.webp\" width=\"1280\" height=\"841\" alt=\"Crypto Fear and Greed gauge on 11 Nov 2026 with the needle at 29 and the Fear label, on a scale from 0 to 100\"><figcaption>The gauge on 11 November 2026: the needle sits at 29, inside the Fear zone of the 0–100 scale.</figcaption></figure>\n<p>The idea goes back to Warren Buffett's line: <b>\"be fearful when others are greedy, and greedy when others are fearful.\"</b> Crowd emotion tends to overshoot reality, so the moments when the gauge pins to either end of the scale are often the moments when the market is about to turn — often, not always, as the history below shows.</p>\n\n<h2 id=\"how-is-it-calculated\">How Is It Calculated?</h2>\n<p>According to alternative.me, the index blends several data sources with different weights:</p>\n<ul>\n<li><b>Volatility (25%)</b> — current volatility and maximum drawdown compared with the 30- and 90-day averages; an unusual rise in volatility reads as fear.</li>\n<li><b>Market momentum and volume (25%)</b> — unusually high buying volume in a rising market reads as greed.</li>\n<li><b>Social media (15%)</b> — the volume and speed of engagement around crypto hashtags.</li>\n<li><b>Bitcoin dominance (10%)</b> — money retreating into Bitcoin reads as fear; money flowing into altcoins reads as greed.</li>\n<li><b>Search trends (10%)</b> — Google search volume for Bitcoin-related terms.</li>\n<li><b>Surveys (15%)</b> — currently paused, with the weight redistributed.</li>\n</ul>\n\n<h2 id=\"how-to-read-the-gauge\">How To Read The Gauge</h2>\n<p>The dial above splits the scale into five zones: <b>0–25 extreme fear</b>, <b>26–46 fear</b>, <b>47–54 neutral</b>, <b>55–75 greed</b>, <b>76–100 extreme greed</b> — the same scale the source uses for its labels. What matters is rarely a single day's reading but <b>the direction and the duration</b>: a market that has sat in extreme greed for weeks is a very different animal from one that spiked there yesterday and fell back today. The 30-day chart above exists to answer exactly that question.</p>\n<p class=\"bct-tip\">Historically the index fell below 10 in March 2020, when markets crashed at the start of the pandemic, and climbed above 90 in early 2021 at the peak of that bull run. In both cases the crowd was wrong at precisely the extreme.</p>\n<p>Sentiment also tends to swing around major US macro releases such as <a href=\"/en/what-is-cpi-impact-on-forex-gold-crypto\">CPI</a> and <a href=\"/en/how-nonfarm-news-affects-gold-forex-bitcoin\">Nonfarm Payrolls</a>, and the index can jump a whole zone in a day. That is why many traders keep the <a href=\"/en/tools/economic-calendar\">economic calendar</a> open next to the gauge: it tells you where a sudden change of colour came from.</p>\n\n<h2 id=\"crypto-fear-amp-greed-index-history-since-2018\">Crypto Fear &amp; Greed Index History Since 2018</h2>\n<p>The index has been published by alternative.me daily since 1 February 2018. The table below summarises each year from the source's full series (3,201 daily readings, measured on 10 November 2026). The last column counts days by the source's own labels, with the extreme levels included; the remaining days were neutral.</p>\n<div class=\"bct-tw\"><table class=\"bct-t2\">\n<thead>\n<tr><th>Year</th><th>Low</th><th>High</th><th>Average</th><th>Fear / greed days</th></tr>\n</thead>\n<tbody>\n<tr><td>2018 (from 1 Feb)</td><td>8 (6 Feb)</td><td>74 (17 Feb)</td><td>31</td><td>285 / 23</td></tr>\n<tr><td>2019</td><td>5 (22 Aug)</td><td>95 (26 Jun)</td><td>45</td><td>216 / 121</td></tr>\n<tr><td>2020</td><td>8 (14 Mar)</td><td>95 (1 Dec)</td><td>53</td><td>169 / 143</td></tr>\n<tr><td>2021</td><td>10 (24 May)</td><td>95 (6 Jan)</td><td>55</td><td>139 / 199</td></tr>\n<tr><td>2022</td><td>6 (18 Jun)</td><td>60 (28 Mar)</td><td>25</td><td>343 / 3</td></tr>\n<tr><td>2023</td><td>25 (7 Jan)</td><td>75 (5 Dec)</td><td>55</td><td>63 / 165</td></tr>\n<tr><td>2024</td><td>17 (6 Aug)</td><td>94 (22 Nov)</td><td>63</td><td>61 / 263</td></tr>\n<tr><td>2025</td><td>10 (27 Feb)</td><td>84 (22 Jan)</td><td>49</td><td>153 / 153</td></tr>\n<tr><td>2026 (to 10 Nov)</td><td>5 (12 Feb)</td><td>78 (22 Sep)</td><td>33</td><td>230 / 61</td></tr>\n</tbody>\n</table></div>\n<p>Dates in brackets are the first day that year the index hit that level; the average is the mean of the year's daily readings, rounded.</p>\n<p>Across the whole series the source labelled 1,659 days as fear or extreme fear (about 52%), 1,131 as greed or extreme greed (about 35%) and 411 as neutral (about 13%). The record low is <b>5</b> (22 August 2019, then 12 and 23 February 2026); the record high is <b>95</b>, first reached on 26 June 2019 and last on 17 February 2021. The longest run of extreme fear lasted 74 days (6 May to 18 July 2022), and the longest run of extreme greed 76 days (6 November 2020 to 20 January 2021).</p>\n<p>The clearest lesson from the history is that the market can sit at one end of the scale for weeks or even months: the whole of 2022 had only 3 days labelled greed. A single visit to an extreme zone is therefore not enough to call a turn. The chart above shows only the latest 30 days; if you need the full series for research, the source publishes it as raw data.</p>\n<figure class=\"bct-figure\"><img src=\"/anh/cong-cu/fear-greed-index-30-day-history-chart-1280.webp\" width=\"1280\" height=\"315\" alt=\"30-day Fear and Greed chart from 13 Oct to 11 Nov 2026, one dot per day in its zone colour, sliding from around 50 to below 30\"><figcaption>The 30-day chart on this page (13 Oct to 11 Nov 2026): high 68, low 25, average 45.</figcaption></figure>\n\n<h2 id=\"three-ways-traders-use-it\">Three Ways Traders Use It</h2>\n<ul>\n<li><b>As a contrarian signal:</b> some investors treat prolonged extreme fear as a time to consider accumulating gradually, for example through a <a href=\"/en/dca-crypto-strategy-guide\">DCA plan</a>, and extreme greed as a time to take some profit or tighten risk — not to add <a href=\"/en/what-is-leverage-in-crypto-trading\">leverage</a>. It comes with no guarantee: in 2022 the index sat in fear or extreme fear on 343 of 365 days while Bitcoin lost roughly two thirds of its value over the year.</li>\n<li><b>As a filter on an existing strategy:</b> many traders only take entries from their own system while sentiment is not at an extreme, to avoid buying an emotional top.</li>\n<li><b>As a discipline check:</b> if you notice you want to buy exactly when the index is above 80, that is the moment to ask whether you are analysing or following the crowd.</li>\n</ul>\n\n<h2 id=\"limitations\">Limitations</h2>\n<p>This is a measure of <b>sentiment</b>, not of value. It reflects what has already happened, so it lags; it is centred on Bitcoin, so it says little about any individual altcoin; and it has no fixed \"buy\" or \"sell\" threshold — a market can sit in greed for months during a genuine bull run. Treat it as one more layer of information next to your own analysis, never as a standalone signal.</p>\n<p>Two further limits are easy to miss. First, there is only <b>one value per day</b>, fixed at 00:00 UTC, so a sharp crash or rally during the day will not show up until the next daily calculation. Second, inputs such as social media and search trends measure <b>attention</b>, not actual money flows, which is why many traders read the index alongside derivatives data such as <a href=\"/en/what-is-open-interest-crypto-futures\">open interest</a> and funding rates rather than on its own.</p>\n\n<h2 id=\"where-the-numbers-on-this-page-come-from\">Where The Numbers On This Page Come From</h2>\n<p>Every number on this page comes from the public API of <b>alternative.me</b>, the publisher of the index. Each time the page refreshes its data it pulls the latest 90 days: the newest day drives the gauge, the comparison panel uses yesterday, 7 days ago and 30 days ago, and the chart plots the last 30 days. The page re-checks the source every hour, while the source itself publishes one new value a day at around 00:00 UTC.</p>\n<figure class=\"bct-figure\"><img src=\"/anh/cong-cu/fear-greed-index-full-tool-overview-1280.webp\" width=\"1280\" height=\"848\" alt=\"Full Fear and Greed tool view: gauge at 29, four comparison rows, five-zone legend, 30-day chart and the alternative.me source line\"><figcaption>The whole tool: the gauge shows the newest day, the panel compares yesterday, 7 and 30 days ago, the chart plots 30 days, and the source line credits alternative.me.</figcaption></figure>\n<p>The page does not adjust or smooth the source's numbers. If the newest reading is more than 48 hours old, a line under the gauge says \"The newest reading from the source is …\" so you know you are looking at an older value; if the source cannot be reached, the page says \"Could not reach the index data source\" instead of showing a guessed number.</p>\n<p>The text labels (Fear, Greed and so on) also come straight from the source. Across its full history, alternative.me labels 0–25 as extreme fear, 26–46 as fear, 47–54 as neutral, 55–75 as greed and 76–100 as extreme greed; the colours on the dial, the chart and the legend use exactly those five bands, so the label and the colour always point to the same zone.</p>\n\n<h2 id=\"how-it-differs-from-cnn-s-fear-amp-greed-index\">How It Differs From CNN's Fear &amp; Greed Index</h2>\n<p>CNN publishes an index with the same name that measures <b>US equities</b>, built from seven very different inputs: the put/call ratio, the VIX volatility index, junk bond demand, S&amp;P 500 momentum, market breadth, safe-haven demand and stock price strength. The two are not interchangeable; this page tracks the crypto version only.</p>\n\n<h2 id=\"sentiment-and-your-trading-costs\">Sentiment And Your Trading Costs</h2>\n<p>Extreme readings usually coincide with a surge in trading volume — and with it, a surge in the fees you pay. Whether the market is fearful or greedy, part of the fees you pay on a linked exchange still <b>comes back to you as a rebate through BackComTrader</b>. See the <a href=\"/en/exchange\">list of crypto exchanges with rebates</a> for the rate on each one.</p>\n<p>Emotional phases also tend to mean more trades, and every extra trade adds to the bill: fees are certain, profits are not. Fixing your risk per trade before you look at the gauge keeps the crowd's mood from pushing you into oversized positions; the <a href=\"/en/crypto-position-size-calculator-guide\">crypto position size guide</a> shows the formula with worked examples.</p>",
+ "faq": {
+  "id": "cau-hoi-thuong-gap",
+  "h2": "Frequently Asked Questions",
+  "items": [
+   {
+    "q": "How Often Is The Index Updated?",
+    "a": "The source recalculates it once a day, around 00:00 UTC. This page pulls fresh data every hour, so a new reading appears here at most an hour after it is published."
+   },
+   {
+    "q": "Does It Apply To Forex Or Stocks?",
+    "a": "No. This index is specific to the crypto market. US equities have CNN's index of the same name with a different methodology; forex has no widely recognised equivalent."
+   },
+   {
+    "q": "At What Value Should I Buy?",
+    "a": "There is no fixed threshold. Prolonged extreme fear has historically coincided with market bottoms, but \"often\" is not \"always\" — in 2022 the index sat in fear for months while prices kept falling. Combine it with your own analysis and position sizing."
+   },
+   {
+    "q": "Why Does The Number Differ From Other Sites?",
+    "a": "A few providers publish similar indexes with their own formulas (CoinMarketCap, for example). The number on this page comes directly from alternative.me — the most widely cited version, with the longest history, going back to 2018."
+   },
+   {
+    "q": "Can I See More Than 30 Days Of History?",
+    "a": "This page keeps the latest 90 days and charts 30 for readability. If you need the full series for research, alternative.me publishes the complete history since 2018 as raw data."
+   },
+   {
+    "q": "What Is The Crypto Fear & Greed Index Today?",
+    "a": "The large number on the gauge at the top of this page is the latest reading, with the date it covers shown just below it. The source publishes a new value once a day at around 00:00 UTC and this page usually shows it within the hour; the panel beside the gauge gives yesterday, 7 days ago and 30 days ago for comparison."
+   },
+   {
+    "q": "What Are The Highest And Lowest Readings On Record?",
+    "a": "In alternative.me's data from 1 February 2018 to 10 November 2026, the lowest reading is 5 (22 August 2019, 12 February 2026 and 23 February 2026) and the highest is 95, reached on 12 days between June 2019 and February 2021. The year-by-year history table above lists each year's low, high and average."
+   }
+  ]
+ },
+ "app": {
+  "eyebrow": "BackComTrader App",
+  "title": "Track Your Rebates Every Day",
+  "text": "Every rebate is visible by broker and by day. Manage your wallet and withdrawals in one place.",
+  "cta": "Open BackComTrader App",
+  "href": "https://app.backcom.io/register"
+ },
+ "more": {
+  "title": "More Tools",
+  "items": [
+   {
+    "href": "/en/tools/forex-market-hours",
+    "label": "Forex Market Hours",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z\"></path><path d=\"M12 7v5l3 2\"></path></svg>"
+   },
+   {
+    "href": "/en/tools/position-size-calculator",
+    "label": "Position Size Calculator",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M6 3h12v18H6z\"></path><path d=\"M9 7h6\"></path><path d=\"M9 11h.01\"></path><path d=\"M12 11h.01\"></path><path d=\"M15 11h.01\"></path><path d=\"M9 14.5h.01\"></path><path d=\"M12 14.5h.01\"></path><path d=\"M15 14.5h.01\"></path><path d=\"M9 18h6\"></path></svg>"
+   },
+   {
+    "href": "/en/tools/economic-calendar",
+    "label": "Economic Calendar",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 5h16v15H4z\"></path><path d=\"M8 3v4\"></path><path d=\"M16 3v4\"></path><path d=\"M4 10h16\"></path><path d=\"M8 14h3\"></path><path d=\"M8 17h6\"></path></svg>"
+   },
+   {
+    "href": "/en/tools/candlestick-patterns",
+    "label": "Candlestick Patterns",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M8 3v3\"></path><path d=\"M8 15v6\"></path><path d=\"M16 4v5\"></path><path d=\"M16 17v3\"></path><path d=\"M5 6h6v9H5z\"></path><path d=\"M13 9h6v8h-6z\"></path></svg>"
+   },
+   {
+    "href": "/en/so-sanh-hoan-phi-cac-san",
+    "label": "Compare Broker Rebates",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 20h18\"></path><path d=\"M6 17v-6\"></path><path d=\"M11 17V6\"></path><path d=\"M16 17v-9\"></path><path d=\"M20 17v-3\"></path></svg>"
+   },
+   {
+    "href": "/en/tools/account-checker",
+    "label": "Account Checker",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 3 5 6v5c0 4.5 3 8.4 7 10 4-1.6 7-5.5 7-10V6l-7-3z\"></path><path d=\"m9 12 2 2 4-4\"></path></svg>"
+   }
+  ],
+  "all": {
+   "label": "View All Tools",
+   "href": "/en/tools"
+  }
+ },
+ "toc": {
+  "label": "Table Of Contents",
+  "items": [
+   {
+    "href": "#how-to-use",
+    "label": "How To Read The Crypto Fear & Greed Index"
+   },
+   {
+    "href": "#what-is-the-fear-amp-greed-index",
+    "label": "What Is The Fear &Amp; Greed Index?"
+   },
+   {
+    "href": "#how-is-it-calculated",
+    "label": "How Is It Calculated?"
+   },
+   {
+    "href": "#how-to-read-the-gauge",
+    "label": "How To Read The Gauge"
+   },
+   {
+    "href": "#crypto-fear-amp-greed-index-history-since-2018",
+    "label": "Crypto Fear &Amp; Greed Index History Since 2018"
+   },
+   {
+    "href": "#three-ways-traders-use-it",
+    "label": "Three Ways Traders Use It"
+   },
+   {
+    "href": "#limitations",
+    "label": "Limitations"
+   },
+   {
+    "href": "#where-the-numbers-on-this-page-come-from",
+    "label": "Where The Numbers On This Page Come From"
+   },
+   {
+    "href": "#how-it-differs-from-cnn-s-fear-amp-greed-index",
+    "label": "How It Differs From CNN's Fear &Amp; Greed Index"
+   },
+   {
+    "href": "#sentiment-and-your-trading-costs",
+    "label": "Sentiment And Your Trading Costs"
+   }
+  ]
+ }
+}

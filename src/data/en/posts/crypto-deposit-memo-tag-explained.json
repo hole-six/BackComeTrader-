@@ -1,0 +1,159 @@
+{
+ "slug": "crypto-deposit-memo-tag-explained",
+ "lang": "en",
+ "url": "/en/crypto-deposit-memo-tag-explained",
+ "title": "Crypto Deposit Memo Tag: What They Are And What Happens If You Leave Them Out",
+ "seoTitle": "Crypto Deposit Memo Tag: What If You Forget It?",
+ "description": "Crypto deposit memo tag explained: which coins need one, what happens if it is missing, how exchanges handle recovery and a checklist to avoid the mistake.",
+ "excerpt": "A memo or tag tells an exchange which account a deposit belongs to. This guide shows which networks use one, what happens when it…",
+ "category": "knowledge",
+ "categoryName": "Trading Basics",
+ "categories": [
+  "knowledge",
+  "crypto"
+ ],
+ "tags": [
+  "Crypto"
+ ],
+ "author": "backcom",
+ "reviewer": "jack",
+ "published": "2026-12-01",
+ "updated": "2026-11-30",
+ "publishedAt": "2026-12-01T00:00:00+00:00",
+ "updatedAt": "2026-11-30T23:12:53+00:00",
+ "readingMinutes": 11,
+ "cover": "/assets/img/posts/media/2026/11/crypto-deposit-memo-tag-explained-thumbnail.webp",
+ "coverAlt": "Memo and tag explained: a glowing green tag key inserted into a crypto deposit slot, showing what a crypto deposit memo tag is",
+ "coverCard": "/assets/img/posts/media/2026/11/crypto-deposit-memo-tag-explained-thumbnail-card.webp",
+ "summaryLabel": "Summary",
+ "summary": "A crypto deposit memo tag is an extra field that tells an exchange which account a deposit belongs to. If you leave it out, the coins usually reach the exchange but are not credited until support matches them, which can take time, cost a fee and is never guaranteed.",
+ "toc": [
+  {
+   "id": "1_what_is_a_memo_tag_crypto_exchanges_ask_you_to_add",
+   "text": "1. What Is A Memo Tag Crypto Exchanges Ask You To Add?",
+   "level": 2
+  },
+  {
+   "id": "2_which_coins_make_a_memo_required_exchange_deposit_rule_apply",
+   "text": "2. Which Coins Make A Memo Required Exchange Deposit Rule Apply?",
+   "level": 2
+  },
+  {
+   "id": "3_why_do_exchanges_need_a_crypto_deposit_memo_tag",
+   "text": "3. Why Do Exchanges Need A Crypto Deposit Memo Tag?",
+   "level": 2
+  },
+  {
+   "id": "4_xrp_destination_tag_missing_what_happens_if_you_leave_it_out",
+   "text": "4. XRP Destination Tag Missing: What Happens If You Leave It Out?",
+   "level": 2
+  },
+  {
+   "id": "5_how_can_you_try_to_recover_a_deposit_sent_without_a_memo",
+   "text": "5. How Can You Try To Recover A Deposit Sent Without A Memo?",
+   "level": 2
+  },
+  {
+   "id": "deposit_without_memo_recover_options_what_does_binance_say",
+   "text": "Deposit Without Memo Recover Options: What Does Binance Say?",
+   "level": 3
+  },
+  {
+   "id": "what_does_kraken_say",
+   "text": "What Does Kraken Say?",
+   "level": 3
+  },
+  {
+   "id": "6_how_do_you_avoid_memo_and_tag_mistakes",
+   "text": "6. How Do You Avoid Memo And Tag Mistakes?",
+   "level": 2
+  },
+  {
+   "id": "frequently_asked_questions_faq_about_crypto_deposit_memo_and_tag",
+   "text": "Frequently Asked Questions (FAQ) About Crypto Deposit Memo And Tag",
+   "level": 2
+  },
+  {
+   "id": "is_a_memo_the_same_as_a_destination_tag",
+   "text": "Is A Memo The Same As A Destination Tag?",
+   "level": 3
+  },
+  {
+   "id": "can_i_get_my_coins_back_if_i_forgot_the_memo",
+   "text": "Can I Get My Coins Back If I Forgot The Memo?",
+   "level": 3
+  },
+  {
+   "id": "what_if_i_used_the_wrong_tag_not_a_missing_one",
+   "text": "What If I Used The Wrong Tag, Not A Missing One?",
+   "level": 3
+  },
+  {
+   "id": "do_all_coins_need_a_memo_or_tag",
+   "text": "Do All Coins Need A Memo Or Tag?",
+   "level": 3
+  },
+  {
+   "id": "can_a_wallet_block_a_transfer_without_a_memo",
+   "text": "Can A Wallet Block A Transfer Without A Memo?",
+   "level": 3
+  },
+  {
+   "id": "conclusion_treat_the_memo_like_part_of_the_address",
+   "text": "Conclusion: Treat The Memo Like Part Of The Address",
+   "level": 2
+  }
+ ],
+ "html": "<p>A <strong>crypto deposit memo tag</strong> is a short extra field that tells an exchange <strong>which customer account</strong> a deposit belongs to. Leave it out, or type the wrong one, and your <strong>coins can reach the exchange's address without ever appearing in your balance</strong>. The money is usually not lost, but getting it credited can take a support ticket, a wait and sometimes a fee. In this article, BackComTrader explains what memos and tags are, which networks need them, what happens when one is missing and what you can realistically do about it.</p>\n<h2 id=\"1_what_is_a_memo_tag_crypto_exchanges_ask_you_to_add\">1. What Is A Memo Tag Crypto Exchanges Ask You To Add?</h2>\n<figure><img src=\"/assets/img/posts/media/2026/11/one-shared-crypto-address-many-memo-tags-flat-number-analogy.webp\" alt=\"Glass apartment building showing one shared address and a memo acting as the flat number for a memo tag on a crypto deposit\" width=\"1920\" height=\"1080\" loading=\"lazy\" decoding=\"async\"><figcaption>What Is A Memo Tag Crypto Exchanges Ask You To Add?</figcaption></figure>\n<p><strong>A memo, a tag and a destination tag are three names for the same idea: a reference number attached to a transfer.</strong> The blockchain only records the sender, the receiving address and the amount. When thousands of customers share one receiving address, that is not enough to tell them apart, so the platform asks you to add a second piece of information.</p>\n<p>The name depends on the network:</p>\n<ul><li><strong>Destination tag:</strong> the term used on the XRP Ledger. It is a number, and <a href=\"https://support.kraken.com/articles/360000184443-destination-tag-for-ripple-xrp-deposits\">Kraken's help page</a> says its XRP tags have 10 digits.</li><li><strong>Memo:</strong> the term used on Stellar (XLM) and several other networks. It can be a number or a short piece of text.</li><li><strong>Comment or note:</strong> some wallets and exchanges use their own label, but it plays the same role.</li></ul>\n<p>Think of a block of flats with one street address. The <strong>street address</strong> gets the parcel to the building, and the <strong>flat number</strong> gets it to your door. The memo or tag is the flat number. If the flat number is missing, the parcel arrives at the building, but the person sorting the mail has to work out whose it is.</p>\n<p>If you are new to moving coins between platforms, our <a href=\"/en/what-is-crypto-beginner-guide\">beginner guide to what crypto is</a> covers addresses, networks and wallets before you go deeper here.</p>\n<h2 id=\"2_which_coins_make_a_memo_required_exchange_deposit_rule_apply\">2. Which Coins Make A Memo Required Exchange Deposit Rule Apply?</h2>\n<p><strong>Only some networks need one, and the exchange's deposit page is always the authority.</strong> Networks where an exchange gives every customer a unique deposit address do not need a memo. Networks where the exchange runs one shared address do.</p>\n<div data-block=\"table\"><table><thead><tr><th>Network</th><th>What it is called</th><th>What to know</th></tr></thead><tbody><tr><td>XRP Ledger (XRP)</td><td>Destination tag</td><td>An account can require tags; payments without one are rejected with the error tecDST_TAG_NEEDED</td></tr><tr><td>Stellar (XLM)</td><td>Memo</td><td>Exchanges can flag an account as memo-required using the config.memo_required data entry (SEP-29)</td></tr><tr><td>Bitcoin, Litecoin</td><td>None</td><td>A new address is normally generated per deposit</td></tr><tr><td>Ethereum and ERC-20 tokens</td><td>None</td><td>Each account normally gets its own address</td></tr></tbody></table>\n</div>\n<p><strong>Reference only: based on the XRPL documentation, Kraken's help page and the Stellar blog read on 1 December 2026. Exchanges can change their rules, so check the deposit screen before you send.</strong></p>\n<p><strong>Some other networks</strong> also use memos. The list changes as exchanges add coins, which is why you should never rely on a table, including this one, to decide for a specific coin. Open the deposit page for the exact coin and network, and if it shows a memo or tag field, treat it as <strong>part of the address</strong>.</p>\n<h2 id=\"3_why_do_exchanges_need_a_crypto_deposit_memo_tag\">3. Why Do Exchanges Need A Crypto Deposit Memo Tag?</h2>\n<figure><img src=\"/assets/img/posts/media/2026/11/shared-exchange-deposit-address-memo-routes-each-deposit.webp\" alt=\"Three deposits pass through one shared exchange address and the crypto deposit memo tag routes each to its own account\" width=\"1920\" height=\"1080\" loading=\"lazy\" decoding=\"async\"><figcaption>Why Do Exchanges Need A Crypto Deposit Memo Tag?</figcaption></figure>\n<p><strong>Exchanges use one shared address on some networks because it is cheaper and simpler to run, and the memo is what routes the deposit.</strong> Kraken's help page explains that all of its accounts share a single XRP deposit address, and the tag decides which account receives the funds.</p>\n<p>The networks themselves have built tools to enforce this:</p>\n<ul><li><strong>On the XRP Ledger,</strong> an account can switch on the RequireDest setting. The <a href=\"https://xrpl.org/docs/tutorials/compliance-features/require-destination-tags\">XRPL tutorial</a> says the ledger then rejects any payment to that address if it does not specify a destination tag. The same page notes that the ledger has no idea whether a particular tag is valid inside the exchange's own system.</li><li><strong>On Stellar,</strong> the <a href=\"https://stellar.org/blog/developers/fixing-memo-less-payments\">SEP-29 proposal</a> lets an exchange add the data entry config.memo_required with the value 1 to its account. Wallets built on a recent Stellar SDK then refuse to send a payment without a memo to that address.</li></ul>\n<p>These protections only help when your wallet supports them. A wallet that ignores the setting, or an older tool, may let you press send with the field empty. Two details follow from that. A transaction that the network accepts is <strong>final</strong>, so the exchange cannot simply cancel it. And a tag that is <strong>present but wrong</strong> is not blocked by anything, because the ledger cannot check it against the exchange's customer list.</p>\n<p>The same care applies to the address itself. Our guide to <a href=\"/en/crypto-withdrawal-fees-explained\">crypto withdrawal fees and network costs</a> explains why the network you choose matters as much as the address you paste.</p>\n<h2 id=\"4_xrp_destination_tag_missing_what_happens_if_you_leave_it_out\">4. XRP Destination Tag Missing: What Happens If You Leave It Out?</h2>\n<figure><img src=\"/assets/img/posts/media/2026/11/xrp-destination-tag-missing-deposit-balance-stays-zero.webp\" alt=\"XRP destination tag missing: an empty tag slot on a vault door and a balance dial that still reads zero\" width=\"1920\" height=\"1080\" loading=\"lazy\" decoding=\"async\"><figcaption>XRP Destination Tag Missing: What Happens If You Leave It Out?</figcaption></figure>\n<p><strong>The deposit is usually visible on the blockchain but is not credited to your account until the exchange identifies it manually.</strong> What exactly happens depends on three things: whether the network rejected the transfer, whether the exchange supports recovery for that coin, and whether the tag you used belongs to someone else.</p>\n<div data-block=\"table\"><table><thead><tr><th>Situation</th><th>Typical outcome</th><th>What decides it</th></tr></thead><tbody><tr><td>Wallet or network refuses to send without a tag</td><td>Nothing leaves your wallet</td><td>Network rule such as RequireDest or SEP-29</td></tr><tr><td>Transfer confirmed with no tag</td><td>Delayed credit, sometimes after a support request</td><td>Exchange recovery policy for that coin</td></tr><tr><td>Transfer confirmed with a wrong tag</td><td>Credited to the wrong account, or held</td><td>Whether the tag matches another customer</td></tr><tr><td>Coin the exchange does not list</td><td>Often not recoverable</td><td>Exchange rules for unsupported assets</td></tr></tbody></table>\n</div>\n<p>Kraken's page for XRP says forgetting the destination tag will lead to <strong>significant delays</strong> in crediting and, in certain cases, might even make the deposit <strong>irretrievable</strong>. It does not state a fixed time or fee on that page. Binance says it handles missing-tag cases through a retrieval service, with conditions described in the next section.</p>\n<p><strong>An example with assumed numbers:</strong> you send 500 XRP to an exchange and forget the destination tag. The transaction confirms in seconds and your balance stays at zero. The exchange has received the coins at its shared address, but its system cannot match them to you. This is a typical case support teams can sometimes fix, but there is no guarantee, and the example is an illustration rather than a prediction.</p>\n<h2 id=\"5_how_can_you_try_to_recover_a_deposit_sent_without_a_memo\">5. How Can You Try To Recover A Deposit Sent Without A Memo?</h2>\n<p><strong>Act quickly, collect the proof the exchange will ask for and use only the official support channel.</strong> The exact process differs by platform, so read the platform's own page first.</p>\n<ol><li><strong>Do not send the coins again.</strong> A second transfer without the tag only repeats the problem.</li><li><strong>Save the transaction ID (TxID).</strong> Open the withdrawal history on the sending platform and copy the hash. Support teams almost always ask for it.</li><li><strong>Wait for the transaction to confirm.</strong> A pending transfer cannot be reviewed yet.</li><li><strong>Check the deposit address and coin.</strong> Confirm that you sent the right coin to the right network.</li><li><strong>Open the official recovery form or support ticket on the receiving platform.</strong> Use the link inside your logged-in account, not a link from a message or a search ad.</li><li><strong>Provide what is asked:</strong> TxID, coin, amount, deposit address, date and time, and screenshots if requested.</li><li><strong>Read the fee and conditions before you submit.</strong> Binance charges the transaction fee of the coin, and Kraken says its fee is stated before it processes the request.</li></ol>\n<h3 id=\"deposit_without_memo_recover_options_what_does_binance_say\">Deposit Without Memo Recover Options: What Does Binance Say?</h3>\n<p>The <a href=\"https://www.binance.com/en/support/faq/40b87335db904481888ef406b105442b\">Binance help page</a> on retrieving a deposit with a wrong or missing tag or memo (published 17 September 2020, read 1 December 2026) lists several conditions. The coin must currently be <strong>listed on Binance</strong>. Deposits without a tag are eligible only on networks where one address is shared and a memo separates users. Binance says it collects a <strong>fee for the service</strong>, equal to the <strong>transaction fee</strong> of the crypto you are retrieving. If the amount left after the fee is below the minimum withdrawal, the funds cannot be retrieved.</p>\n<p>The page also says the deposit is <strong>returned to the original sender's address</strong>, and that Binance will not assist if the tag you entered matches another customer's account.</p>\n<h3 id=\"what_does_kraken_say\">What Does Kraken Say?</h3>\n<p>Kraken's XRP page says to contact support if you forgot the destination tag. Its separate <a href=\"https://support.kraken.com/articles/crypto-assets-deposit-recovery\">deposit recovery article</a> describes a fee table by case. For a missing or wrong tag or memo, it lists the network fee, and it says the fee is stated before the request is processed. Treat any figure as a guide and verify it on the live page, because fees change.</p>\n<p><strong>Never pay anyone who contacts you offering to \"recover\" coins.</strong> Recovery scams follow public complaints on social media. Our list of <a href=\"/en/how-to-avoid-crypto-exchange-scams\">red flags before you deposit</a> shows the patterns to watch for.</p>\n<h2 id=\"6_how_do_you_avoid_memo_and_tag_mistakes\">6. How Do You Avoid Memo And Tag Mistakes?</h2>\n<figure><img src=\"/assets/img/posts/media/2026/11/avoid-memo-and-tag-mistakes-deposit-checklist.webp\" alt=\"Three-step checklist to avoid memo and tag mistakes: copy address and memo separately, check the memo, send a small test\" width=\"1920\" height=\"1080\" loading=\"lazy\" decoding=\"async\"><figcaption>How Do You Avoid Memo And Tag Mistakes?</figcaption></figure>\n<p><strong>A short routine before every first deposit to a new coin removes almost all of the risk.</strong> Use it each time, even if you have sent the same coin before.</p>\n<ol><li><strong>Open the deposit page for the exact coin and network.</strong> Look for a field labelled memo, tag or destination tag.</li><li><strong>Copy the address and the memo as two separate items.</strong> Paste each into its own field in your wallet.</li><li><strong>Check the memo against the screen before sending.</strong> Compare the first and last digits, and check the length.</li><li><strong>Send a small test amount first.</strong> Wait until it is credited, then send the rest. The extra network fee is cheap insurance.</li><li><strong>Do not reuse an old memo.</strong> An exchange can change a tag or memo, so copy it fresh from the deposit page each time.</li><li><strong>Save a screenshot of the deposit page and the confirmation.</strong> Support teams look at both.</li></ol>\n<p>Wallet apps also differ: some show the memo field only after you select the right network, so choose the network first and look again. For questions about order types and how trades work after your coins arrive, our guide to <a href=\"/en/crypto-order-types-explained\">crypto order types</a> is a good next step.</p>\n<h2 id=\"frequently_asked_questions_faq_about_crypto_deposit_memo_and_tag\">Frequently Asked Questions (FAQ) About Crypto Deposit Memo And Tag</h2>\n<div data-block=\"faq\"><details open><summary><h3 id=\"is_a_memo_the_same_as_a_destination_tag\">Is A Memo The Same As A Destination Tag?</h3>\n</summary><div data-role=\"answer\"><p><strong>In practice, yes.</strong> Both are reference fields that route a deposit to the right account on a shared address. \"Destination tag\" is the XRP Ledger term and \"memo\" is the Stellar term, while some wallets use \"tag\", \"comment\" or \"note\". Whatever the label, copy the value exactly as the exchange shows it and treat it as <strong>part of the address</strong>.</p>\n</div>\n</details>\n<details><summary><h3 id=\"can_i_get_my_coins_back_if_i_forgot_the_memo\">Can I Get My Coins Back If I Forgot The Memo?</h3>\n</summary><div data-role=\"answer\"><p><strong>Sometimes.</strong> Binance and Kraken both describe recovery routes, but neither promises success, and Binance's page lists conditions such as a listed coin and a shared-address network. Fees can apply. The fastest path is to save the transaction ID and open a request through the official support channel in your account.</p>\n</div>\n</details>\n<details><summary><h3 id=\"what_if_i_used_the_wrong_tag_not_a_missing_one\">What If I Used The Wrong Tag, Not A Missing One?</h3>\n</summary><div data-role=\"answer\"><p><strong>This is usually harder than a missing tag.</strong> If the tag belongs to another customer, the exchange may credit that person, and Binance's page says it cannot assist in that case. Contact support at once with the transaction ID, the tag you used and the tag you should have used, and do not contact the other party yourself.</p>\n</div>\n</details>\n<details><summary><h3 id=\"do_all_coins_need_a_memo_or_tag\">Do All Coins Need A Memo Or Tag?</h3>\n</summary><div data-role=\"answer\"><p><strong>No.</strong> Coins such as Bitcoin, Litecoin and most Ethereum-based tokens normally give each customer a unique deposit address. XRP and Stellar are the best-known cases that use a memo or tag. Because exchanges differ, always read the deposit screen for your exact coin and network before sending.</p>\n</div>\n</details>\n<details><summary><h3 id=\"can_a_wallet_block_a_transfer_without_a_memo\">Can A Wallet Block A Transfer Without A Memo?</h3>\n</summary><div data-role=\"answer\"><p><strong>Sometimes, but do not count on it.</strong> A network can reject payments without a tag, as the XRP Ledger does for accounts with RequireDest, and Stellar's SEP-29 lets wallets refuse memo-less payments. Not every wallet supports these checks, and no check can tell whether a tag you typed is the right one.</p>\n</div>\n</details>\n</div>\n<h2 id=\"conclusion_treat_the_memo_like_part_of_the_address\">Conclusion: Treat The Memo Like Part Of The Address</h2>\n<p>A memo or tag is a routing detail, but it decides whether a deposit reaches your balance. The safe habit is simple: read the deposit page, copy the address and memo separately, test with a small amount and keep the transaction ID. If something goes wrong, use the official channel only, expect conditions and possible fees, and never pay a stranger to fix it.</p>\n<blockquote><p><strong>Disclaimer:</strong> This content is compiled by BackComTrader for information only and is not investment advice. Crypto involves a high risk of loss, deposit and recovery rules differ by platform and change over time, and recovery is never guaranteed. Always check the official help pages before you send funds.</p>\n</blockquote>\n<aside data-block=\"top-brokers\" aria-label=\"Top Trusted Forex Brokers 2026\"><p data-role=\"badge\">★ Recommended</p>\n<p data-role=\"title\">Top Trusted Forex Brokers 2026</p>\n<ul><li><a href=\"https://go.backcom.io/exness\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/01/exness.webp\" alt=\"Exness\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Exness</strong><span data-role=\"rating\">4.9</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://go.backcom.io/xm\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/12/xm.webp\" alt=\"XM\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>XM</strong><span data-role=\"rating\">4.8</span><span data-role=\"label\">90% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://go.backcom.io/hfm\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/05/hfm.webp\" alt=\"HFM\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>HFM</strong><span data-role=\"rating\">4.7</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://go.backcom.io/vantage\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/03/idQAXq_VIl_logos.webp\" alt=\"Vantage\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Vantage</strong><span data-role=\"rating\">4.6</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://ic.com/?camp=95095\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/08/ICMarkets.webp\" alt=\"IC Markets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>IC Markets</strong><span data-role=\"rating\">4.6</span><span data-role=\"label\">$4 / lot Rebate</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://vtm.pro/la5-com/vi/0kpZyuRX\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/04/vtmarkets.webp\" alt=\"VTMarkets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>VTMarkets</strong><span data-role=\"rating\">4.5</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://go.backcom.io/ecmarkets\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/04/ec-markets.webp\" alt=\"ECMarkets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>ECMarkets</strong><span data-role=\"rating\">4.4</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://ultgo.com/la-com/ENGLISH/BX0KiiF3\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/12/ultima.webp\" alt=\"Ultima\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Ultima</strong><span data-role=\"rating\">4.4</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li></ul>\n</aside>",
+ "faq": [
+  {
+   "q": "Is A Memo The Same As A Destination Tag?",
+   "a": "In practice, yes. Both are reference fields that route a deposit to the right account on a shared address. \"Destination tag\" is the XRP Ledger term and \"memo\" is the Stellar term, while some wallets use \"tag\", \"comment\" or \"note\". Whatever the label, copy the value exactly as the exchange shows it and treat it as part of the address."
+  },
+  {
+   "q": "Can I Get My Coins Back If I Forgot The Memo?",
+   "a": "Sometimes. Binance and Kraken both describe recovery routes, but neither promises success, and Binance's page lists conditions such as a listed coin and a shared-address network. Fees can apply. The fastest path is to save the transaction ID and open a request through the official support channel in your account."
+  },
+  {
+   "q": "What If I Used The Wrong Tag, Not A Missing One?",
+   "a": "This is usually harder than a missing tag. If the tag belongs to another customer, the exchange may credit that person, and Binance's page says it cannot assist in that case. Contact support at once with the transaction ID, the tag you used and the tag you should have used, and do not contact the other party yourself."
+  },
+  {
+   "q": "Do All Coins Need A Memo Or Tag?",
+   "a": "No. Coins such as Bitcoin, Litecoin and most Ethereum-based tokens normally give each customer a unique deposit address. XRP and Stellar are the best-known cases that use a memo or tag. Because exchanges differ, always read the deposit screen for your exact coin and network before sending."
+  },
+  {
+   "q": "Can A Wallet Block A Transfer Without A Memo?",
+   "a": "Sometimes, but do not count on it. A network can reject payments without a tag, as the XRP Ledger does for accounts with RequireDest, and Stellar's SEP-29 lets wallets refuse memo-less payments. Not every wallet supports these checks, and no check can tell whether a tag you typed is the right one."
+  }
+ ],
+ "related": [
+  "oco-order-crypto-explained",
+  "average-entry-price-crypto-futures-formula",
+  "okx-funding-rate-schedule-formula"
+ ],
+ "alternates": {
+  "en": "/en/crypto-deposit-memo-tag-explained"
+ },
+ "blocks": [
+  "faq",
+  "table",
+  "top-brokers"
+ ],
+ "source": "https://backcom.io/en/crypto-deposit-memo-tag-explained",
+ "listReadingMinutes": 12,
+ "images": [
+  "/assets/img/posts/media/2026/11/one-shared-crypto-address-many-memo-tags-flat-number-analogy.webp",
+  "/assets/img/posts/media/2026/11/shared-exchange-deposit-address-memo-routes-each-deposit.webp",
+  "/assets/img/posts/media/2026/11/xrp-destination-tag-missing-deposit-balance-stays-zero.webp",
+  "/assets/img/posts/media/2026/11/avoid-memo-and-tag-mistakes-deposit-checklist.webp",
+  "/assets/img/posts/uploads/2026/01/exness.webp",
+  "/assets/img/posts/uploads/2025/12/xm.webp",
+  "/assets/img/posts/uploads/2025/05/hfm.webp",
+  "/assets/img/posts/uploads/2026/03/idQAXq_VIl_logos.webp",
+  "/assets/img/posts/uploads/2026/08/ICMarkets.webp",
+  "/assets/img/posts/uploads/2026/04/vtmarkets.webp",
+  "/assets/img/posts/uploads/2026/04/ec-markets.webp",
+  "/assets/img/posts/uploads/2025/12/ultima.webp"
+ ]
+}

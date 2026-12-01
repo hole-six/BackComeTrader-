@@ -1,0 +1,328 @@
+main#main
+    div.bc-page-band.-z-10.-translate-x-1/2
+      div.bc-hero-band
+      div.bc-hero-dots
+    div#bk2-top.bk2
+      nav
+        a href=/vi | Trang Chủ
+        a href=/vi/broker | Sàn Forex
+        div.bk2-hero.bc-spot
+              img src=https://backcom.io/wp-content/uploads/2026/01/exness.jpeg
+              h1
+                a href=#tong-quan
+        aside#bk2-cta.bk4-offer
+                lineargradient#bk-gem-g
+            button.bk2-copy
+          a.bk2-cta href=https://go.backcom.io/exness?utm_source=web-vi&utm_medium=broker_hero&utm_campaign=broker-exness
+          a href=#huong-dan | Đã Có Tài Khoản Exness?
+            a href=#huong-dan | Đã có tài khoản Exness? Xem cách nhận hoàn phí cho tài khoản cũ.
+              a.align-middle href=/vi/author/jack
+                img src=/brand/team/jack-lambo.webp
+            ul
+              ul
+                  img src=/flags/bc/cy.svg
+                  img src=/flags/bc/gb.svg
+                  img src=/flags/bc/sc.svg
+                  img src=/flags/bc/vg.svg
+          ul.bk4-strip
+      nav.bk2-nav.sticky.-mx-4
+        ul
+            a.bk2-navlink href=#huong-dan | Cách Nhận
+            a.bk2-navlink href=#hoan-phi | Bảng Hoàn Phí
+            a.bk2-navlink href=#tinh-hoan-phi | Tính Hoàn Phí
+            a.bk2-navlink href=#tong-quan | Uy Tín & Giấy Phép
+            a.bk2-navlink href=#reviews | Đánh Giá
+            a.bk2-navlink href=#faq | Hỏi Đáp
+        div#bk2-body
+          section#huong-dan.bk2-sec.bk2-guide
+            input#bk2g1.bk2-gradio
+            input#bk2g2.bk2-gradio
+              h2.bk2-h2 | Mở Tài Khoản Exness & Nhận Hoàn Phí
+                      button.bk2-copy.!h-10.!w-auto
+                      a.bk2-cta href=https://go.backcom.io/exness?utm_source=web-vi&utm_medium=broker_hero&utm_campaign=broker-exness
+              h2.bk2-h2 | Đã Có Tài Khoản Exness? Liên Kết Để Nhận Hoàn Phí
+                button.bk2-copy.!h-10.!w-auto
+                a.bk2-cta href=https://go.backcom.io/exness?utm_source=web-vi&utm_medium=broker_hero&utm_campaign=broker-exness
+            div#video.bk2-sec
+              h3
+                a.group href=https://www.youtube.com/watch?v=YRZq7vX2gkc
+                    img.bk2-vthumb src=/anh/video/exness-dang-ky-tai-khoan-1280.webp
+                a.group href=https://www.youtube.com/watch?v=btm2jAxmcB0
+                    img.bk2-vthumb src=/anh/video/exness-chuyen-ib-ve-backcom-1280.webp
+                a.group href=https://www.youtube.com/watch?v=5QgvMYyunJM
+                    img.bk2-vthumb src=/anh/video/exness-kiem-tra-hoan-phi-1280.webp
+                a.group href=https://www.youtube.com/watch?v=iSKRTnP2S2Q
+                    img.bk2-vthumb src=/anh/video/backcom-exness-la-gi-1280.webp
+                a.group href=https://www.youtube.com/watch?v=uCmN9lc-Gh4
+                    img.bk2-vthumb src=/anh/video/exness-dang-nhap-mt4-mt5-1280.webp
+                a.group href=https://www.youtube.com/watch?v=F38pBlHMOgg
+                    img.bk2-vthumb src=/anh/video/exness-loi-khong-tim-thay-server-mt5-1280.webp
+          section#hoan-phi.bk2-sec
+              h2.bk2-h2 | Bảng Tỷ Lệ Hoàn Phí Exness
+              table.bk2-table
+          section#tinh-hoan-phi.bk2-sec
+            h2.bk2-h2 | Tính Tiền Hoàn Phí Exness
+                  p#_R_36ld5fiv5t6ivb_-tl | Loại tài khoản
+                    button#_R_36ld5fiv5t6ivb_-t.bk4-pick
+                    ul#_R_36ld5fiv5t6ivb_-t-lb.bk4-menu
+                      li#_R_36ld5fiv5t6ivb_-t-o0.bk4-opt
+                      li#_R_36ld5fiv5t6ivb_-t-o1.bk4-opt
+                      li#_R_36ld5fiv5t6ivb_-t-o2.bk4-opt
+                      li#_R_36ld5fiv5t6ivb_-t-o3.bk4-opt
+                  p#_R_36ld5fiv5t6ivb_-sl | Mã giao dịch
+                    button#_R_36ld5fiv5t6ivb_-s.bk4-pick
+                    ul#_R_36ld5fiv5t6ivb_-s-lb.bk4-menu
+                      li#_R_36ld5fiv5t6ivb_-s-o0.bk4-opt
+                      li#_R_36ld5fiv5t6ivb_-s-o1.bk4-opt
+                      li#_R_36ld5fiv5t6ivb_-s-o2.bk4-opt
+                      li#_R_36ld5fiv5t6ivb_-s-o3.bk4-opt
+                      li#_R_36ld5fiv5t6ivb_-s-o4.bk4-opt
+                      li#_R_36ld5fiv5t6ivb_-s-o5.bk4-opt
+                      li#_R_36ld5fiv5t6ivb_-s-o6.bk4-opt
+                      li#_R_36ld5fiv5t6ivb_-s-o7.bk4-opt
+                      li#_R_36ld5fiv5t6ivb_-s-o8.bk4-opt
+                      li#_R_36ld5fiv5t6ivb_-s-o9.bk4-opt
+                      li#_R_36ld5fiv5t6ivb_-s-o10.bk4-opt
+                      li#_R_36ld5fiv5t6ivb_-s-o11.bk4-opt
+                      li#_R_36ld5fiv5t6ivb_-s-o12.bk4-opt
+                    input.bk4-num
+                    input#_R_36ld5fiv5t6ivb_-lots.bk4-range
+                    button.bk4-chip-btn | 10 lot
+                    button.bk4-chip-btn | 50 lot
+                    button.bk4-chip-btn | 200 lot
+                  ul
+                      button.bk4-cmpbar
+                      button.bk4-cmpbar
+                      button.bk4-cmpbar
+                      button.bk4-cmpbar
+                a.bk2-cta href=https://go.backcom.io/exness?utm_source=web-vi&utm_medium=broker_hero&utm_campaign=broker-exness
+          section#tong-quan.bk2-sec
+            h2.bk2-h2 | Exness Có Uy Tín Không?
+                ul
+                  a.align-middle href=/vi/author/jack
+                    img src=/brand/team/jack-lambo.webp
+                h3.bk2-h3
+                ul.divide-y.divide-hairline
+                    img src=/flags/bc/cy.svg
+                    img src=/flags/bc/gb.svg
+                    img src=/flags/bc/sc.svg
+                    img src=/flags/bc/vg.svg
+                h3.bk2-h3 | Thông Số
+              h3.bk2-h3 | Ưu & Nhược Điểm
+                  h3
+                  ul.divide-y.divide-hairline
+                  h3
+                  ul.divide-y.divide-hairline
+              a href=/vi/broker/xm | XM
+              a href=/vi/broker/vantage | Vantage
+              a href=/vi/broker/hfm | HFM
+          section#reviews.bk2-sec
+            h2.bk2-h2 | Đánh Giá & Chấm Điểm
+                            button
+                            button
+                            button
+                            button
+                            button
+                      input#rv2_management5
+                      input#rv2_management4
+                      input#rv2_management3
+                      input#rv2_management2
+                      input#rv2_management1
+                      input#rv2_spread5
+                      input#rv2_spread4
+                      input#rv2_spread3
+                      input#rv2_spread2
+                      input#rv2_spread1
+                      input#rv2_platform5
+                      input#rv2_platform4
+                      input#rv2_platform3
+                      input#rv2_platform2
+                      input#rv2_platform1
+                      input#rv2_withdrawal5
+                      input#rv2_withdrawal4
+                      input#rv2_withdrawal3
+                      input#rv2_withdrawal2
+                      input#rv2_withdrawal1
+                input.bk2-rvin
+                    input
+                  button | Gửi đánh giá
+            ul
+          section#dieu-kien.bk2-sec
+            h2.bk2-h2 | Điều Kiện Nhận Hoàn Phí Exness
+                h3 | Cần Có
+                ul
+                h3 | Không Được Hoàn
+                ul
+            h3 | Cách Trả Tiền Hoàn
+            div#luu-y.bk2-sec
+              h3 | Lưu Ý Khi Tham Gia Hoàn Phí Exness
+                  h3
+                  ul.divide-y.divide-hairline
+                  h3
+                  ul.divide-y.divide-hairline
+          section#tai-khoan.bk2-sec
+              h2.bk2-h2 | Loại Tài Khoản Exness
+                  button.bk2-snav
+                  button.bk2-snav
+            ul.bk2-accts.snap-x.snap-mandatory
+                    img src=https://backcom.io/wp-content/uploads/2026/06/at-standard.png
+                ul
+                    img src=https://backcom.io/wp-content/uploads/2026/06/at-cent.png
+                ul
+                    img src=https://backcom.io/wp-content/uploads/2026/07/pro.png
+                ul
+                    img src=https://backcom.io/wp-content/uploads/2026/06/at-raw.png
+                ul
+                    img src=https://backcom.io/wp-content/uploads/2026/06/at-zero.png
+                ul
+          section#dang-ky.bk2-sec
+                h2 | Sẵn Sàng Nhận Hoàn Phí Exness?
+                a.bk2-cta href=https://go.backcom.io/exness?utm_source=web-vi&utm_medium=broker_hero&utm_campaign=broker-exness
+                a href=#huong-dan | Đã có tài khoản
+          section#faq.bk2-sec
+            h2.bk2-h2 | Câu Hỏi Thường Gặp Về Hoàn Phí Exness
+              details.bk2-faq.group
+                summary
+              details.bk2-faq.group
+                summary
+              details.bk2-faq.group
+                summary
+              details.bk2-faq.group
+                summary
+              details.bk2-faq.group
+                summary
+              details.bk2-faq.group
+                summary
+              details.bk2-faq.group
+                summary
+              details.bk2-faq.group
+                summary
+              details.bk2-faq.group
+                summary
+              details.bk2-faq.group
+                summary
+              details.bk2-faq.group
+                summary
+              details.bk2-faq.group
+                summary
+          section#chi-tiet.bk2-sec
+              img src=/brand/team/jack-lambo.webp
+              a href=/vi/author/jack | Jack Lambo
+            div#backcom-la-gi.bk2-sec
+                div.bc-hero-glow.-z-10
+                h2 | Backcom Exness Là Gì?
+                img src=/anh/broker/backcom-exness-la-gi-1280.webp
+                    a href=/vi/backcom-la-gi-hoan-phi-giao-dich | Backcom Là Gì
+                  ul
+                        h3 | Tiền Mặt, Không Phải Bonus
+                        h3 | Lệnh Lỗ Cũng Được Hoàn
+                        h3 | Đăng Ký Một Lần
+              input#bk2-more.bk2-more-t
+                  h2#tien-hoan-phi-exness-den-tu-dau-va-di-qua-he-thong-nao | Tiền Hoàn Phí Exness Đến Từ Đâu Và Đi Qua Hệ Thống Nào
+                    img src=https://backcom.io/media/2026/11/tien-hoan-exness-di-duong-nao-hang-ngay.webp
+                    a href=https://get.exness-affiliates.help/hc/vi/articles/360016493440 | hệ thống chiết khấu của Exness
+                    a href=https://backcom.io/vi/chuong-trinh-hoan-phi-forex-hoat-dong | cơ chế chung của một chương trình hoàn phí forex
+                  h2#100-hoa-hong-ib-la-100-cua-bao-nhieu-bang-cap-doi-tac-exness | 100% Hoa Hồng IB Là 100% Của Bao Nhiêu? Bảng Cấp Đối Tác Exness
+                    img src=https://backcom.io/media/2026/11/bang-cap-doi-tac-exness-phan-tram-spread.webp
+                    img src=https://backcom.io/media/2026/11/bang-cap-doi-tac-exness-hoa-hong-ib.webp
+                  table
+                    a href=https://get.exness-affiliates.help/hc/vi/articles/360016470800 | cấu trúc tiền thưởng dành cho đối tác
+                    a href=https://backcom.io/vi/backcom-la-gi-hoan-phi-giao-dich | backcom là gì
+                    img src=https://backcom.io/media/2026/11/cap-doi-tac-exness-cua-backcom-io-kim-cuong.webp
+                  h2#cong-thuc-exness-tinh-hoan-phi-cho-tung-loai-tai-khoan | Công Thức Exness Tính Hoàn Phí Cho Từng Loại Tài Khoản
+                    img src=https://backcom.io/media/2026/11/hoan-phi-vang-exness-5-loai-tai-khoan.webp
+                    a href=https://backcom.io/vi/spread-vang-exness-xauusd-theo-tai-khoan | chi phí 1 lot vàng Exness sau hoàn phí
+                  h2#vi-sao-muc-hoan-phi-exness-moi-ngay-mot-khac | Vì Sao Mức Hoàn Phí Exness Mỗi Ngày Một Khác
+                    img src=https://backcom.io/media/2026/11/vi-sao-hoan-phi-exness-moi-ngay-mot-khac.webp
+                  ul
+                  h2#loai-tai-khoan-exness-nao-co-chi-phi-sau-hoan-thap-hon | Loại Tài Khoản Exness Nào Có Chi Phí Sau Hoàn Thấp Hơn
+                    img src=https://backcom.io/media/2026/11/chi-phi-sau-hoan-exness-theo-loai-tai-khoan.webp
+                  ul
+                    a href=https://get.exness.help/hc/vi/articles/360013782240 | trang các loại tài khoản giao dịch của Exness
+                    a href=https://backcom.io/vi/hoan-phi-forex-cho-scalping | hoàn phí cho scalping
+                    a href=https://backcom.io/vi/cac-loai-tai-khoan-exness | so sánh các loại tài khoản Exness
+                  h2#mo-tai-khoan-moi-hay-doi-doi-tac-de-nhan-backcom-exness | Mở Tài Khoản Mới Hay Đổi Đối Tác Để Nhận Backcom Exness
+                  table
+                    a href=https://backcom.io/vi/cach-chuyen-ib-doi-tac-exness-de-nhan-hoan-phi | các bước chuyển IB/đối tác Exness
+                    a href=https://backcom.io/vi/cach-dang-ky-tai-khoan-exness | đăng ký tài khoản Exness từng bước
+                  h2#hoan-phi-exness-ve-luc-nao-va-kiem-tra-o-dau | Hoàn Phí Exness Về Lúc Nào Và Kiểm Tra Ở Đâu
+                    img src=https://backcom.io/media/2026/11/lich-su-hoan-phi-exness-trong-khu-vuc-ca-nhan.webp
+                      a href=https://app.backcom.io/vi/register | theo dõi trên Backcom App
+                  h2#nhung-truong-hop-exness-khong-tra-hoan-phi | Những Trường Hợp Exness Không Trả Hoàn Phí
+                    img src=https://backcom.io/media/2026/11/exness-khong-tra-hoan-phi-khi-nao.webp
+                  ul
+                  h2#tu-lam-ib-exness-de-tu-hoan-phi-co-duoc-khong | Tự Làm IB Exness Để Tự Hoàn Phí Có Được Không?
+                    img src=https://backcom.io/media/2026/11/thoa-thuan-doi-tac-exness-muc-5-7-tu-gioi-thieu.webp
+                    a href=https://www.exness.com/cdn/media/forexite/forexite_partnership_agreement.pdf | Thoả thuận Đối tác của Exness (PDF)
+                    a href=https://backcom.io/vi/hoan-phi-forex-co-that-khong | hoàn phí forex có thật không
+                  h2#cach-nhan-biet-ben-hoan-phi-exness-dang-tin | Cách Nhận Biết Bên Hoàn Phí Exness Đáng Tin
+                    img src=https://backcom.io/media/2026/11/dau-hieu-ben-hoan-phi-exness-dang-tin.webp
+                    a href=https://backcom.io/vi/danh-gia-san-exness | Exness có uy tín không
+                    a href=https://go.backcom.io/exness?utm_source=web-vi&utm_medium=broker_content&utm_campaign=broker-exness | mở tài khoản Exness qua link giới thiệu
+                    a href=https://backcom.io/vi/risk-disclaimer | tuyên bố rủi ro
+          section#bat-dau.bk2-sec
+              div.bc-hero-glow.-z-10
+                img src=https://backcom.io/wp-content/uploads/2026/01/exness.jpeg
+              h2.bk2-h2 | Bắt Đầu Nhận Hoàn Phí Exness
+                  button.bk2-copy.!h-10.!w-auto
+                  a.bk2-cta href=https://go.backcom.io/exness?utm_source=web-vi&utm_medium=broker_hero&utm_campaign=broker-exness
+                a href=#huong-dan | Đã có tài khoản?
+          section#san-khac.bk2-sec
+            h2.bk2-h2 | Sàn Forex Khác Có Hoàn Phí
+            ul
+                a.group href=/vi/broker/xm
+                    img src=https://backcom.io/wp-content/uploads/2025/12/xm-300x300.png
+                a.group href=/vi/broker/vantage
+                    img src=https://backcom.io/wp-content/uploads/2026/03/idQAXq_VIl_logos.webp
+                a.group href=/vi/broker/hfm
+                    img src=https://backcom.io/wp-content/uploads/2025/05/hfm-300x300.jpg
+                a.group href=/vi/broker/ecmarkets
+                    img src=https://backcom.io/wp-content/uploads/2026/04/ec-markets-300x300.jpeg
+                a.group href=/vi/broker/icmarkets
+                    img src=https://backcom.io/wp-content/uploads/2026/08/ICMarkets-300x300.png
+                a.group href=/vi/broker/vtmarkets
+                    img src=https://backcom.io/wp-content/uploads/2026/04/vtmarkets.png
+                a.group href=/vi/broker/ultima
+                    img src=https://backcom.io/wp-content/uploads/2025/12/ultima-300x300.jpeg
+                a.group href=/vi/broker/tickmill
+                    img src=https://backcom.io/media/2026/11/tickmill-logo.webp
+                a.group href=/vi/broker/tmgm
+                    img src=https://backcom.io/media/2026/11/tmgm-logo.webp
+              a href=/vi/broker
+              a href=/vi/so-sanh-hoan-phi-cac-san
+          section#ve-bai-danh-gia.bk2-sec
+            h2.bk2-h2 | Về Bài Đánh Giá Này
+                img src=/brand/team/jack-lambo.webp
+                    a href=/vi/author/jack | Jack Lambo
+                    h3 | Nguồn dữ liệu
+                    h3 | Công bố hợp tác
+        aside
+                  img src=https://backcom.io/wp-content/uploads/2026/01/exness.jpeg
+              a.bk2-cta href=https://go.backcom.io/exness?utm_source=web-vi&utm_medium=broker_hero&utm_campaign=broker-exness
+            nav.bk2-toc
+                  a.bk2-toclink href=#huong-dan | Cách Nhận
+                  a.bk2-toclink href=#hoan-phi | Bảng Hoàn Phí
+                  a.bk2-toclink href=#tinh-hoan-phi | Tính Hoàn Phí
+                  a.bk2-toclink href=#tong-quan | Uy Tín & Giấy Phép
+                  a.bk2-toclink href=#reviews | Đánh Giá
+                  a.bk2-toclink href=#dieu-kien | Điều Kiện & Lưu Ý
+                  a.bk2-toclink href=#tai-khoan | Loại Tài Khoản
+                  a.bk2-toclink href=#faq | Hỏi Đáp
+                  a.bk2-toclink href=#chi-tiet | Hướng Dẫn Chi Tiết
+                        a.bk2-toclink.bk2-toclink--sub href=#backcom-la-gi | Backcom Exness Là Gì?
+                        a.bk2-toclink.bk2-toclink--sub href=#tien-hoan-phi-exness-den-tu-dau-va-di-qua-he-thong-nao | Tiền Hoàn Phí Exness Đến Từ Đâu Và Đi Qua Hệ Thống Nào
+                        a.bk2-toclink.bk2-toclink--sub href=#100-hoa-hong-ib-la-100-cua-bao-nhieu-bang-cap-doi-tac-exness | 100% Hoa Hồng IB Là 100% Của Bao Nhiêu? Bảng Cấp Đối Tác Exness
+                        a.bk2-toclink.bk2-toclink--sub href=#cong-thuc-exness-tinh-hoan-phi-cho-tung-loai-tai-khoan | Công Thức Exness Tính Hoàn Phí Cho Từng Loại Tài Khoản
+                        a.bk2-toclink.bk2-toclink--sub href=#vi-sao-muc-hoan-phi-exness-moi-ngay-mot-khac | Vì Sao Mức Hoàn Phí Exness Mỗi Ngày Một Khác
+                        a.bk2-toclink.bk2-toclink--sub href=#loai-tai-khoan-exness-nao-co-chi-phi-sau-hoan-thap-hon | Loại Tài Khoản Exness Nào Có Chi Phí Sau Hoàn Thấp Hơn
+                        a.bk2-toclink.bk2-toclink--sub href=#mo-tai-khoan-moi-hay-doi-doi-tac-de-nhan-backcom-exness | Mở Tài Khoản Mới Hay Đổi Đối Tác Để Nhận Backcom Exness
+                        a.bk2-toclink.bk2-toclink--sub href=#hoan-phi-exness-ve-luc-nao-va-kiem-tra-o-dau | Hoàn Phí Exness Về Lúc Nào Và Kiểm Tra Ở Đâu
+                        a.bk2-toclink.bk2-toclink--sub href=#nhung-truong-hop-exness-khong-tra-hoan-phi | Những Trường Hợp Exness Không Trả Hoàn Phí
+                        a.bk2-toclink.bk2-toclink--sub href=#tu-lam-ib-exness-de-tu-hoan-phi-co-duoc-khong | Tự Làm IB Exness Để Tự Hoàn Phí Có Được Không?
+                        a.bk2-toclink.bk2-toclink--sub href=#cach-nhan-biet-ben-hoan-phi-exness-dang-tin | Cách Nhận Biết Bên Hoàn Phí Exness Đáng Tin
+                  a.bk2-toclink href=#san-khac | Sàn Khác
+                  a.bk2-toclink href=#ve-bai-danh-gia | Về Bài Đánh Giá
+              a href=#bk2-top
+      div#bk2-mbar.bk2-mbar.fixed
+            img src=https://backcom.io/wp-content/uploads/2026/01/exness.jpeg
+          a href=https://go.backcom.io/exness?utm_source=web-vi&utm_medium=broker_hero&utm_campaign=broker-exness | Nhận Hoàn Phí Ngay

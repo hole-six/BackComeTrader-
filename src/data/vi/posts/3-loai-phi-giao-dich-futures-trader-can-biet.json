@@ -1,0 +1,131 @@
+{
+ "slug": "3-loai-phi-giao-dich-futures-trader-can-biet",
+ "lang": "vi",
+ "url": "/vi/3-loai-phi-giao-dich-futures-trader-can-biet",
+ "title": "3 Loại Phí Giao Dịch Futures Phải Biết – Loại Thứ 3 Nhiều Trader Bỏ Qua",
+ "seoTitle": "Phí Giao Dịch Futures: 3 Loại Phí Trader Cần Biết",
+ "description": "Ba loại phí giao dịch Futures gồm phí maker/taker, funding rate và phí thanh lý: cách tính trên giá trị vị thế, mức tham khảo và cách giảm từng loại phí.",
+ "excerpt": "Bạn có biết phí thanh lý là \"kẻ giết tài khoản thầm lặng\"? Tìm hiểu ngay 3 loại…",
+ "category": "kien-thuc",
+ "categoryName": "Kiến Thức Cơ Bản",
+ "categories": [
+  "kien-thuc"
+ ],
+ "tags": [
+  "Crypto"
+ ],
+ "author": "backcom",
+ "reviewer": "",
+ "published": "2025-12-22",
+ "updated": "2025-12-24",
+ "publishedAt": "2025-12-22T05:22:18+00:00",
+ "updatedAt": "2025-12-24T14:49:50+00:00",
+ "readingMinutes": 3,
+ "cover": "/assets/img/posts/media/2026/11/3-loai-phi-giao-dich-futures-trader-can-biet-thumbnail.webp",
+ "coverAlt": "3 loại phí giao dịch Futures trader phải biết: tảng băng kính xanh chanh ba tầng, phần chìm sâu nhất dưới mặt nước phát sáng mạnh nhất",
+ "coverCard": "/assets/img/posts/media/2026/11/3-loai-phi-giao-dich-futures-trader-can-biet-thumbnail-card.webp",
+ "summaryLabel": "Tóm tắt",
+ "summary": "Bạn có biết phí thanh lý là \"kẻ giết tài khoản thầm lặng\"? Tìm hiểu ngay 3 loại phí trader Futures phải biết để tối ưu lợi nhuận và tránh cháy tài khoản nhanh chóng.",
+ "toc": [
+  {
+   "id": "phi_futures_tinh_tren_gia_tri_vi_the_khong_phai_ky_quy",
+   "text": "Phí Futures Tính Trên Giá Trị Vị Thế, Không Phải Ký Quỹ",
+   "level": 2
+  },
+  {
+   "id": "1_phi_mo_va_dong_lenh_maker_va_taker",
+   "text": "1. Phí Mở Và Đóng Lệnh (Maker Và Taker)",
+   "level": 2
+  },
+  {
+   "id": "2_phi_funding_funding_rate_-_chi_phi_giu_lenh",
+   "text": "2. Phí Funding (Funding Rate) – Chi Phí Giữ Lệnh",
+   "level": 2
+  },
+  {
+   "id": "3_phi_thanh_ly_-_loai_phi_nhieu_trader_bo_qua",
+   "text": "3. Phí Thanh Lý – Loại Phí Nhiều Trader Bỏ Qua",
+   "level": 2
+  },
+  {
+   "id": "bang_so_sanh_3_loai_phi_futures",
+   "text": "Bảng So Sánh 3 Loại Phí Futures",
+   "level": 2
+  },
+  {
+   "id": "cach_giam_phi_giao_dich_futures",
+   "text": "Cách Giảm Phí Giao Dịch Futures",
+   "level": 2
+  },
+  {
+   "id": "cau_hoi_thuong_gap_ve_phi_giao_dich_futures",
+   "text": "Câu Hỏi Thường Gặp Về Phí Giao Dịch Futures",
+   "level": 2
+  },
+  {
+   "id": "phi_giao_dich_futures_tinh_tren_ky_quy_hay_gia_tri_vi_the",
+   "text": "Phí Giao Dịch Futures Tính Trên Ký Quỹ Hay Giá Trị Vị Thế?",
+   "level": 3
+  },
+  {
+   "id": "phi_funding_co_phai_tra_cho_san_khong",
+   "text": "Phí Funding Có Phải Trả Cho Sàn Không?",
+   "level": 3
+  },
+  {
+   "id": "bi_thanh_ly_co_mat_them_phi_khong",
+   "text": "Bị Thanh Lý Có Mất Thêm Phí Không?",
+   "level": 3
+  },
+  {
+   "id": "ket_luan",
+   "text": "Kết Luận",
+   "level": 2
+  }
+ ],
+ "html": "<p>Nhiều trader Futures có tỷ lệ thắng (win rate) cao nhưng tài khoản vẫn “âm” đều đặn. Nguyên nhân thường không nằm ở điểm vào lệnh, mà ở <strong>phí giao dịch Futures</strong>: khoản tiền bị trừ ở mỗi lần mở, đóng, giữ lệnh và cả khi vị thế bị thanh lý.</p>\n<p>Có ba loại phí trader cần nắm: <strong>phí maker/taker</strong>, <strong>funding rate</strong> và <strong>phí thanh lý</strong>. Điểm chung của cả ba là đều tính trên giá trị vị thế chứ không tính trên số tiền ký quỹ, nên đòn bẩy càng cao thì phí càng “nặng” so với vốn bỏ ra.</p>\n<p>Trong bài viết này, BackComTrader giải thích cách tính từng loại phí, mức tham khảo trên một sàn lớn và cách giảm phí mà không cần đổi chiến lược.</p>\n<h2 id=\"phi_futures_tinh_tren_gia_tri_vi_the_khong_phai_ky_quy\">Phí Futures Tính Trên Giá Trị Vị Thế, Không Phải Ký Quỹ</h2>\n<p><strong>Giá trị vị thế</strong> (notional) là quy mô thật của lệnh, bằng số tiền ký quỹ nhân với đòn bẩy. Mọi loại phí Futures đều lấy con số này làm gốc.</p>\n<p>Ví dụ, trader ký quỹ <strong>100 USDT</strong> với đòn bẩy <strong>20x</strong> thì vị thế có giá trị <strong>2.000 USDT</strong>. Với phí taker 0,05%, mỗi lần mở hoặc đóng lệnh tốn 1 USDT, một vòng mở và đóng tốn <strong>2 USDT</strong>, tức <strong>2% số vốn ký quỹ</strong> chỉ riêng cho phí giao dịch.</p>\n<p>Đây là lý do một chiến lược thắng nhiều lệnh vẫn có thể lỗ ròng khi vào ra liên tục bằng đòn bẩy cao.</p>\n<h2 id=\"1_phi_mo_va_dong_lenh_maker_va_taker\">1. Phí Mở Và Đóng Lệnh (Maker Và Taker)</h2>\n<p><strong>Phí giao dịch Futures</strong> phát sinh ngay khi lệnh được khớp, cả lúc mở lẫn lúc đóng vị thế. Mức phí phụ thuộc vào việc lệnh lấy đi hay cung cấp thanh khoản cho sổ lệnh:</p>\n<ul><li><strong>Taker:</strong> lệnh khớp ngay với lệnh đang chờ trên sổ, thường là lệnh thị trường (Market). Phí cao hơn vì lệnh lấy thanh khoản đi.</li><li><strong>Maker:</strong> lệnh chờ (Limit) nằm lại trên sổ và được người khác khớp vào. Phí thấp hơn để khuyến khích cung cấp thanh khoản.</li></ul>\n<p>Mức tham khảo: với hợp đồng USDⓈ-M của Binance, người dùng thường (chưa lên cấp VIP) chịu phí <strong>0,02% cho maker</strong> và <strong>0,05% cho taker</strong>, cập nhật tháng 11/2026. Các sàn lớn khác dùng cùng kiểu biểu phí maker/taker, mức cụ thể cần xem trên trang phí của sàn đang dùng.</p>\n<figure><div data-block=\"table\"><table style=\"border-width:1px\"><thead><tr><td><strong>Cách vào và ra lệnh</strong></td><td><strong>Phí mỗi vòng (vị thế 2.000 USDT)</strong></td><td><strong>So với ký quỹ 100 USDT</strong></td></tr></thead><tbody><tr><td><strong>Limit vào, Limit ra (maker + maker)</strong></td><td>0,8 USDT</td><td>0,8%</td></tr><tr><td><strong>Limit vào, Market ra (maker + taker)</strong></td><td>1,4 USDT</td><td>1,4%</td></tr><tr><td><strong>Market vào, Market ra (taker + taker)</strong></td><td>2 USDT</td><td>2%</td></tr></tbody></table>\n</div>\n</figure>\n<p><strong>Tính theo mức 0,02% / 0,05% của Binance USDⓈ-M cho người dùng thường, cập nhật tháng 11/2026. Biểu phí có thể thay đổi, cần kiểm tra lại trên sàn trước khi giao dịch.</strong></p>\n<p>Vì vậy, trader giao dịch tần suất cao nên ưu tiên lệnh Limit ở những chỗ không cần khớp gấp, và chỉ dùng lệnh Market khi cần thoát nhanh.</p>\n<h2 id=\"2_phi_funding_funding_rate_-_chi_phi_giu_lenh\">2. Phí Funding (Funding Rate) – Chi Phí Giữ Lệnh</h2>\n<p><strong>Funding rate</strong> là cơ chế giữ giá hợp đồng Futures vĩnh cửu bám sát giá giao ngay (spot). Đây không phải phí trả cho sàn mà là khoản thanh toán qua lại giữa phe Long và phe Short:</p>\n<ul><li><strong>Funding dương:</strong> phe Long trả cho phe Short.</li><li><strong>Funding âm:</strong> phe Short trả cho phe Long.</li></ul>\n<p>Công thức: <strong>Phí funding = Giá trị vị thế × Funding rate</strong>. Chỉ vị thế còn mở đúng thời điểm thanh toán mới bị tính; đóng lệnh trước mốc đó thì không trả cũng không nhận.</p>\n<p>Trên Binance, funding mặc định thanh toán <strong>mỗi 8 giờ</strong> lúc 00:00, 08:00 và 16:00 UTC, tức 07:00, 15:00 và 23:00 giờ Việt Nam. Khi funding chạm trần hoặc sàn, chu kỳ có thể rút xuống còn 1 giờ, nên phí giữ lệnh tăng nhanh đúng lúc thị trường hưng phấn nhất (cập nhật tháng 11/2026).</p>\n<p>Ví dụ với vị thế 2.000 USDT ở trên:</p>\n<ul><li>Funding 0,01% mỗi kỳ: trả 0,2 USDT mỗi 8 giờ, khoảng 0,6 USDT mỗi ngày.</li><li>Funding 0,1% mỗi kỳ: trả 2 USDT mỗi kỳ, khoảng <strong>6 USDT mỗi ngày</strong>, bằng 6% ký quỹ 100 USDT.</li></ul>\n<p>Gồng một lệnh lỗ vài ngày trong lúc funding cao, khoản phí này âm thầm ăn vào ký quỹ và kéo giá thanh lý lại gần. Cách đọc và tính chi tiết có tại bài <a href=\"/vi/funding-rate-la-gi-cach-tinh\">funding rate là gì</a>.</p>\n<h2 id=\"3_phi_thanh_ly_-_loai_phi_nhieu_trader_bo_qua\">3. Phí Thanh Lý – Loại Phí Nhiều Trader Bỏ Qua</h2>\n<p>Khi tài sản ký quỹ của vị thế giảm xuống dưới <strong>mức ký quỹ duy trì</strong> (maintenance margin), hệ thống tự đóng vị thế. Lúc này trader không chỉ mất phần lỗ do giá đi ngược, mà còn có thể bị trừ thêm <strong>phí thanh lý</strong>.</p>\n<p>Ở Binance, phí này có tên liquidation clearance fee:</p>\n<ul><li>Tính bằng <strong>giá trị vị thế × tỷ lệ phí thanh lý</strong> của từng hợp đồng; tỷ lệ cụ thể ghi trong bảng thông số giao dịch của sàn.</li><li>Trừ vào phần tài sản ký quỹ còn lại sau khi vị thế bị đóng.</li><li>Không tính với vị thế đã phá sản, tức ký quỹ đã về 0.</li></ul>\n<p>Hệ quả là trader bị thanh lý thường mất gần hết ký quỹ của vị thế: phần còn lại sau khi giá chạm ngưỡng thanh lý bị trừ phí, cộng thêm trượt giá nếu thị trường chạy mạnh. Vì phí tính trên giá trị vị thế, đòn bẩy càng cao thì phí thanh lý càng lớn so với số vốn bỏ ra.</p>\n<p>Giả sử tỷ lệ phí thanh lý là 1% (chỉ để minh họa), vị thế 2.000 USDT bị thanh lý có thể mất thêm tới 20 USDT, tức 20% ký quỹ 100 USDT, trong giới hạn phần ký quỹ còn lại.</p>\n<p>Cách tính giá thanh lý có ví dụ tại bài <a href=\"/vi/cach-tinh-gia-thanh-ly-futures\">cách tính giá thanh lý Futures</a>. Muốn giới hạn khoản mất khi bị thanh lý trong từng lệnh, nên tìm hiểu <a href=\"/vi/cross-va-isolated-ky-quy-cheo-co-lap\">ký quỹ cô lập (Isolated)</a>.</p>\n<h2 id=\"bang_so_sanh_3_loai_phi_futures\">Bảng So Sánh 3 Loại Phí Futures</h2>\n<figure><div data-block=\"table\"><table style=\"border-width:1px\"><thead><tr><td><strong>Loại phí</strong></td><td><strong>Khả năng kiểm soát</strong></td><td><strong>Mức độ ảnh hưởng</strong></td><td><strong>Lời khuyên</strong></td></tr></thead><tbody><tr><td><strong>Giao dịch (Maker/Taker)</strong></td><td>Dễ</td><td>Trung bình, tăng theo số lần vào ra</td><td>Ưu tiên lệnh Limit, giảm số lần vào ra</td></tr><tr><td><strong>Funding Rate</strong></td><td>Trung bình</td><td>Cao khi giữ lệnh lâu</td><td>Tránh giữ lệnh khi funding cao cùng chiều vị thế</td></tr><tr><td><strong>Thanh lý</strong></td><td>Khó</td><td>Rất cao, mất gần hết ký quỹ</td><td>Dùng đòn bẩy thấp, cắt lỗ trước giá thanh lý</td></tr></tbody></table>\n</div>\n</figure>\n<h2 id=\"cach_giam_phi_giao_dich_futures\">Cách Giảm Phí Giao Dịch Futures</h2>\n<p>Trader không thể bỏ hẳn phí, nhưng có thể giảm đáng kể bằng vài thói quen:</p>\n<ol><li><strong>Hạ đòn bẩy:</strong> cùng số vốn, vị thế nhỏ hơn thì phí giao dịch, funding và phí thanh lý đều nhỏ hơn.</li><li><strong>Ưu tiên lệnh Limit:</strong> hưởng mức phí maker thay vì taker ở những lệnh không cần khớp ngay.</li><li><strong>Xem funding trước khi giữ lệnh qua mốc thanh toán:</strong> funding cao cùng chiều với vị thế là chi phí cố định mỗi kỳ.</li><li><strong>Giảm số lần vào ra:</strong> mỗi vòng mở và đóng là một lần trả phí, giao dịch ít mà chọn lọc giữ chi phí thấp hơn.</li><li><strong>Cắt lỗ trước giá thanh lý:</strong> chủ động đóng lệnh ở mức lỗ đã tính trước luôn rẻ hơn để hệ thống thanh lý.</li><li><strong>Dùng ưu đãi phí chính thức của sàn:</strong> cấp VIP theo khối lượng hoặc trả phí bằng token của sàn, nếu sàn có chương trình này.</li></ol>\n<p>Nếu mới làm quen với Futures, nên đọc trước <a href=\"/vi/perpetual-futures-la-gi-cach-hoat-dong\">perpetual futures là gì</a> và <a href=\"/vi/futures-hay-spot-cho-nguoi-dung-moi\">futures hay spot cho người mới</a>.</p>\n<h2 id=\"cau_hoi_thuong_gap_ve_phi_giao_dich_futures\">Câu Hỏi Thường Gặp Về Phí Giao Dịch Futures</h2>\n<div data-block=\"faq\"><details open><summary><h3 id=\"phi_giao_dich_futures_tinh_tren_ky_quy_hay_gia_tri_vi_the\">Phí Giao Dịch Futures Tính Trên Ký Quỹ Hay Giá Trị Vị Thế?</h3>\n</summary><div data-role=\"answer\"><p>Trên giá trị vị thế. Ký quỹ 100 USDT với đòn bẩy 20x tạo vị thế 2.000 USDT, nên phí taker 0,05% là 1 USDT mỗi chiều, tương đương 1% ký quỹ. Đòn bẩy càng cao, phí càng lớn so với vốn.</p>\n</div>\n</details>\n<details><summary><h3 id=\"phi_funding_co_phai_tra_cho_san_khong\">Phí Funding Có Phải Trả Cho Sàn Không?</h3>\n</summary><div data-role=\"answer\"><p>Không. Binance cho biết sàn không thu phí trên khoản funding; tiền chuyển trực tiếp giữa phe Long và phe Short. Trader chỉ trả hoặc nhận nếu còn giữ vị thế đúng mốc thanh toán.</p>\n</div>\n</details>\n<details><summary><h3 id=\"bi_thanh_ly_co_mat_them_phi_khong\">Bị Thanh Lý Có Mất Thêm Phí Không?</h3>\n</summary><div data-role=\"answer\"><p>Có thể. Ngoài phần lỗ do giá, sàn có thể trừ phí thanh lý tính trên giá trị vị thế từ phần ký quỹ còn lại. Đặt cắt lỗ trước giá thanh lý giúp tránh khoản phí này.</p>\n</div>\n</details>\n</div>\n<h2 id=\"ket_luan\">Kết Luận</h2>\n<p><strong>Phí giao dịch Futures</strong> gồm ba lớp: phí maker/taker ở mỗi lần khớp lệnh, funding rate khi giữ lệnh qua mốc thanh toán và phí thanh lý khi vị thế bị đóng cưỡng bức. Cả ba đều tính trên giá trị vị thế, nên đòn bẩy cao khuếch đại chi phí y như khuếch đại lãi lỗ.</p>\n<p>Trader muốn đi đường dài với Futures nên tính phí vào kế hoạch ngay từ đầu: dùng đòn bẩy vừa phải, ưu tiên lệnh Limit, kiểm tra funding trước khi giữ lệnh và luôn cắt lỗ trước khi chạm giá thanh lý.</p>\n<blockquote><p><strong>Lưu ý rủi ro:</strong> Nội dung được BackComTrader tổng hợp để tham khảo, không phải khuyến nghị giao dịch. Giao dịch Futures dùng đòn bẩy có thể mất toàn bộ ký quỹ.</p>\n</blockquote>\n<aside data-block=\"top-brokers\" aria-label=\"Top sàn Forex uy tín 2026\"><p data-role=\"badge\">★ Đề xuất</p>\n<p data-role=\"title\">Top sàn Forex uy tín 2026</p>\n<ul><li><a href=\"https://go.backcom.io/exness\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/01/exness.webp\" alt=\"Exness\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Exness</strong><span data-role=\"rating\">4.9</span><span data-role=\"label\">100% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://go.backcom.io/xm\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/12/xm.webp\" alt=\"XM\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>XM</strong><span data-role=\"rating\">4.8</span><span data-role=\"label\">90% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://go.backcom.io/hfm\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/05/hfm.webp\" alt=\"HFM\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>HFM</strong><span data-role=\"rating\">4.7</span><span data-role=\"label\">100% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://go.backcom.io/vantage\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/03/idQAXq_VIl_logos.webp\" alt=\"Vantage\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Vantage</strong><span data-role=\"rating\">4.6</span><span data-role=\"label\">100% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://ic.com/?camp=95095\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/08/ICMarkets.webp\" alt=\"IC Markets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>IC Markets</strong><span data-role=\"rating\">4.6</span><span data-role=\"label\">Hoàn phí $4 / lot</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://vtm.pro/la5-com/vi/0kpZyuRX\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/04/vtmarkets.webp\" alt=\"VTMarkets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>VTMarkets</strong><span data-role=\"rating\">4.5</span><span data-role=\"label\">100% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://go.backcom.io/ecmarkets\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/04/ec-markets.webp\" alt=\"ECMarkets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>ECMarkets</strong><span data-role=\"rating\">4.4</span><span data-role=\"label\">100% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://ultgo.com/la-com/ENGLISH/BX0KiiF3\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/12/ultima.webp\" alt=\"Ultima\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Ultima</strong><span data-role=\"rating\">4.4</span><span data-role=\"label\">100% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li></ul>\n</aside>",
+ "faq": [
+  {
+   "q": "Phí Giao Dịch Futures Tính Trên Ký Quỹ Hay Giá Trị Vị Thế?",
+   "a": "Trên giá trị vị thế. Ký quỹ 100 USDT với đòn bẩy 20x tạo vị thế 2.000 USDT, nên phí taker 0,05% là 1 USDT mỗi chiều, tương đương 1% ký quỹ. Đòn bẩy càng cao, phí càng lớn so với vốn."
+  },
+  {
+   "q": "Phí Funding Có Phải Trả Cho Sàn Không?",
+   "a": "Không. Binance cho biết sàn không thu phí trên khoản funding; tiền chuyển trực tiếp giữa phe Long và phe Short. Trader chỉ trả hoặc nhận nếu còn giữ vị thế đúng mốc thanh toán."
+  },
+  {
+   "q": "Bị Thanh Lý Có Mất Thêm Phí Không?",
+   "a": "Có thể. Ngoài phần lỗ do giá, sàn có thể trừ phí thanh lý tính trên giá trị vị thế từ phần ký quỹ còn lại. Đặt cắt lỗ trước giá thanh lý giúp tránh khoản phí này."
+  }
+ ],
+ "related": [
+  "vao-cac-san-bang-1-1-1-1",
+  "the5ers-review",
+  "quan-ly-rui-ro-trade-quy"
+ ],
+ "alternates": {
+  "vi": "/vi/3-loai-phi-giao-dich-futures-trader-can-biet",
+  "en": "/en/calculate-crypto-futures-trading-fees"
+ },
+ "blocks": [
+  "faq",
+  "table",
+  "top-brokers"
+ ],
+ "source": "https://backcom.io/vi/3-loai-phi-giao-dich-futures-trader-can-biet",
+ "listReadingMinutes": 4,
+ "images": [
+  "/assets/img/posts/uploads/2026/01/exness.webp",
+  "/assets/img/posts/uploads/2025/12/xm.webp",
+  "/assets/img/posts/uploads/2025/05/hfm.webp",
+  "/assets/img/posts/uploads/2026/03/idQAXq_VIl_logos.webp",
+  "/assets/img/posts/uploads/2026/08/ICMarkets.webp",
+  "/assets/img/posts/uploads/2026/04/vtmarkets.webp",
+  "/assets/img/posts/uploads/2026/04/ec-markets.webp",
+  "/assets/img/posts/uploads/2025/12/ultima.webp"
+ ],
+ "rating": {
+  "score": 4.8,
+  "count": 9
+ }
+}

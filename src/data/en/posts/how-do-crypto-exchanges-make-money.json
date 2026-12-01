@@ -1,0 +1,164 @@
+{
+ "slug": "how-do-crypto-exchanges-make-money",
+ "lang": "en",
+ "url": "/en/how-do-crypto-exchanges-make-money",
+ "title": "How Do Crypto Exchanges Make Money: Fees, Spreads, Listings And Lending",
+ "seoTitle": "How Do Crypto Exchanges Make Money? 5 Revenue Sources",
+ "description": "How do crypto exchanges make money? See trading fees, spreads, listing fees, staking and withdrawal charges, with a worked fee example.",
+ "excerpt": "Crypto exchanges earn from many small charges that add up with volume. This guide explains each revenue source,…",
+ "category": "knowledge",
+ "categoryName": "Trading Basics",
+ "categories": [
+  "knowledge",
+  "crypto"
+ ],
+ "tags": [
+  "Crypto"
+ ],
+ "author": "backcom",
+ "reviewer": "jack",
+ "published": "2026-11-17",
+ "updated": "2026-11-17",
+ "publishedAt": "2026-11-17T00:00:00+00:00",
+ "updatedAt": "2026-11-17T13:47:09+00:00",
+ "readingMinutes": 12,
+ "cover": "/assets/img/posts/media/2026/11/how-do-crypto-exchanges-make-money-thumbnail-2.webp",
+ "coverAlt": "How do crypto exchanges make money: a glass vault with a coin pipe and rising stacks of coins on a black stone plinth",
+ "coverCard": "/assets/img/posts/media/2026/11/how-do-crypto-exchanges-make-money-thumbnail-2-card.webp",
+ "summaryLabel": "Summary",
+ "summary": "Crypto exchanges make most of their money from small trading fees on a very large number of orders, so revenue rises and falls with volume. They also earn from spreads in instant-buy screens, staking and lending services, stablecoin income, withdrawal charges and, on some platforms, disputed listing fees.",
+ "toc": [
+  {
+   "id": "1_how_do_crypto_exchanges_make_money_the_basic_business_model",
+   "text": "1. How Do Crypto Exchanges Make Money? The Basic Business Model",
+   "level": 2
+  },
+  {
+   "id": "2_exchange_trading_fee_revenue_how_much_do_trading_fees_contribute",
+   "text": "2. Exchange Trading Fee Revenue: How Much Do Trading Fees Contribute?",
+   "level": 2
+  },
+  {
+   "id": "crypto_exchange_revenue_in_practice_what_does_coinbase_show",
+   "text": "Crypto Exchange Revenue In Practice: What Does Coinbase Show?",
+   "level": 3
+  },
+  {
+   "id": "3_how_do_spreads_and_instant_buy_screens_make_money",
+   "text": "3. How Do Spreads And Instant Buy Screens Make Money?",
+   "level": 2
+  },
+  {
+   "id": "4_listing_fees_crypto_exchange_projects_pay_do_they_exist",
+   "text": "4. Listing Fees Crypto Exchange Projects Pay: Do They Exist?",
+   "level": 2
+  },
+  {
+   "id": "5_how_do_exchanges_earn_from_lending_staking_and_stablecoins",
+   "text": "5. How Do Exchanges Earn From Lending, Staking And Stablecoins?",
+   "level": 2
+  },
+  {
+   "id": "6_why_exchanges_charge_withdrawal_fees_network_cost_and_margin",
+   "text": "6. Why Exchanges Charge Withdrawal Fees: Network Cost And Margin",
+   "level": 2
+  },
+  {
+   "id": "7_what_about_funding_rates_liquidations_and_market_making",
+   "text": "7. What About Funding Rates, Liquidations And Market Making?",
+   "level": 2
+  },
+  {
+   "id": "8_how_can_you_tell_what_an_exchange_earns_from_you",
+   "text": "8. How Can You Tell What An Exchange Earns From You?",
+   "level": 2
+  },
+  {
+   "id": "frequently_asked_questions_faq_about_how_crypto_exchanges_make_money",
+   "text": "Frequently Asked Questions (FAQ) About How Crypto Exchanges Make Money",
+   "level": 2
+  },
+  {
+   "id": "how_do_free_crypto_exchanges_make_money",
+   "text": "How Do Free Crypto Exchanges Make Money?",
+   "level": 3
+  },
+  {
+   "id": "do_crypto_exchanges_make_money_when_you_lose",
+   "text": "Do Crypto Exchanges Make Money When You Lose?",
+   "level": 3
+  },
+  {
+   "id": "do_exchanges_charge_projects_to_list_tokens",
+   "text": "Do Exchanges Charge Projects To List Tokens?",
+   "level": 3
+  },
+  {
+   "id": "why_is_the_withdrawal_fee_different_for_each_coin",
+   "text": "Why Is The Withdrawal Fee Different For Each Coin?",
+   "level": 3
+  },
+  {
+   "id": "where_does_an_exchange_keep_its_revenue_data",
+   "text": "Where Does An Exchange Keep Its Revenue Data?",
+   "level": 3
+  },
+  {
+   "id": "conclusion_follow_the_volume_then_read_the_small_print",
+   "text": "Conclusion: Follow The Volume, Then Read The Small Print",
+   "level": 2
+  }
+ ],
+ "html": "<p><strong>How do crypto exchanges make money?</strong> Most of the income comes from small charges on a very large number of trades, plus a growing list of side businesses such as staking, stablecoin income and lending. If you can open an account for free and trade without a monthly bill, the cost is simply hidden in places you do not look at first. In this article, BackComTrader walks through each source of <strong>crypto exchange revenue</strong>, shows how <strong>exchange trading fee revenue</strong> adds up in a worked example, looks at <strong>listing fees on a crypto exchange</strong>, and explains <strong>why exchanges charge withdrawal fees</strong>.</p>\n<h2 id=\"1_how_do_crypto_exchanges_make_money_the_basic_business_model\">1. How Do Crypto Exchanges Make Money? The Basic Business Model</h2>\n<p><strong>A crypto exchange is a marketplace that earns a small slice of the value that passes through it.</strong> It does not need you to lose money to make money. It needs you to trade, hold assets on the platform, or use its other services.</p>\n<p>Think of a shopping mall, a simple picture if you are still learning <a href=\"/en/what-is-crypto-beginner-guide\">how crypto works</a>. The mall does not sell most of the goods. It collects rent and fees from the shops and from the people moving through. An exchange works the same way, with traders as the shoppers and the order book as the shopfloor.</p>\n<p>Revenue usually falls into five groups:</p>\n<ul><li><strong>Trading fees:</strong> a percentage of each order, charged on spot and derivatives trades.</li><li><strong>Spreads and conversion charges:</strong> the gap built into \"instant buy\" and convert screens.</li><li><strong>Financial services:</strong> staking commission, lending and margin interest, and income on stablecoins.</li><li><strong>Listing and marketing services:</strong> claimed by some platforms, denied by others, and often disputed.</li><li><strong>Withdrawal and other service charges:</strong> fees for moving coins out and for extras such as custody or paid tiers.</li></ul>\n<p>The mix differs a lot between platforms. A derivatives venue leans on trading fees. A large listed exchange increasingly leans on services. Our guide to the <a href=\"/en/centralized-vs-decentralized-exchange\">difference between centralized and decentralized exchanges</a> explains why the model also changes with the type of platform.</p>\n<h2 id=\"2_exchange_trading_fee_revenue_how_much_do_trading_fees_contribute\">2. Exchange Trading Fee Revenue: How Much Do Trading Fees Contribute?</h2>\n<figure><img src=\"/assets/img/posts/media/2026/11/exchange-trading-fee-revenue-and-volume.webp\" alt=\"How do crypto exchanges make money from fees: a glass toll gate takes a 0.10% fee from a stream of orders, about USD 20 per round trip on a USD 10,000 order\" width=\"1920\" height=\"1080\" loading=\"lazy\" decoding=\"async\"><figcaption>Exchange Trading Fee Revenue: How Much Do Trading Fees Contribute?</figcaption></figure>\n<p><strong>Trading fees are the core of exchange trading fee revenue: every executed order pays a percentage to the platform, so revenue rises and falls with trading volume.</strong> That link to volume is the single most important fact about the business.</p>\n<p>Fees are usually split into maker and taker rates. A taker removes liquidity by hitting an existing order and normally pays more. A maker adds a resting order to the book and normally pays less. If you are new to the split, read our explainer on <a href=\"/en/maker-vs-taker-fees-crypto\">maker versus taker fees in crypto</a>.</p>\n<p>Here is a simple worked example. The rate below is an assumption chosen for easy arithmetic, not any exchange's published fee:</p>\n<div data-block=\"table\"><table><thead><tr><th>Item</th><th>Value</th></tr></thead><tbody><tr><td>Order size</td><td>USD 10,000</td></tr><tr><td>Assumed taker fee</td><td>0.10%</td></tr><tr><td>Fee to open the trade</td><td>USD 10</td></tr><tr><td>Fee to close the trade</td><td>USD 10</td></tr><tr><td>Total fees for one round trip</td><td>USD 20</td></tr></tbody></table>\n</div>\n<blockquote><p><strong>Fee per round trip = Order size × Fee rate × 2</strong></p>\n</blockquote>\n<p>One trader paying USD 20 is nothing. A platform with 1,000 such round trips in a day collects USD 20,000 from that activity alone. Multiply that by many more traders, plus much larger professional orders at lower rates, and you can see why volume is the number every exchange watches.</p>\n<p><strong>Illustrative only: the figures above show how the arithmetic scales and do not describe any specific exchange. Check the live fee schedule of the platform you use before you trade.</strong></p>\n<p>The same logic explains the tier system. High-volume traders pay lower rates because the exchange still earns on size. It also explains why exchanges compete hard on volume, since quiet markets cut revenue fast.</p>\n<h3 id=\"crypto_exchange_revenue_in_practice_what_does_coinbase_show\">Crypto Exchange Revenue In Practice: What Does Coinbase Show?</h3>\n<p><strong>Coinbase is one of the few large exchanges that publishes a detailed revenue split, so it is a useful real-world check.</strong> Its third-quarter 2026 results, reported on 29 October 2026, <a href=\"https://www.pymnts.com/cryptocurrency/2026/coinbase-cuts-trading-reliance-as-subscription-and-services-revenue-nears-50/\">were summarised by PYMNTS</a> as roughly USD 590 million in transaction revenue and USD 570 million in subscription and services revenue. Subscription and services made up 49% of net revenue, up from 41% in the third quarter of 2025.</p>\n<p>Two lessons follow. First, trading fees still produce about half of the income, so volume matters. Second, a platform that wants steadier revenue builds other lines, because trading volume swings with the market.</p>\n<h2 id=\"3_how_do_spreads_and_instant_buy_screens_make_money\">3. How Do Spreads And Instant Buy Screens Make Money?</h2>\n<figure><img src=\"/assets/img/posts/media/2026/11/how-spreads-and-instant-buy-screens-make-money.webp\" alt=\"How spreads make money for crypto exchanges: the gap between the Bid and Ask prices on an instant buy screen\" width=\"1920\" height=\"1080\" loading=\"lazy\" decoding=\"async\"><figcaption>How Do Spreads And Instant Buy Screens Make Money?</figcaption></figure>\n<p><strong>A spread is the gap between the price you buy at and the price you could sell at, and a platform can keep part of that gap as revenue.</strong> On a professional order book screen, the spread is set by the market and the exchange charges an explicit fee on top. On a simple \"buy\" or \"convert\" screen, the platform quotes you a single price and may build its charge into it.</p>\n<p>That is why a trade labelled \"no fee\" can still cost you. The charge sits inside the quoted price rather than on a separate line. When you compare two screens, compare the final amount of coin received for the same amount of money, not the headline fee.</p>\n<p>A practical check works like this:</p>\n<ol><li>Note the amount you want to spend.</li><li>Look at how much coin each screen says you will receive.</li><li>Compare that with the order book price on the same platform.</li><li>Treat the difference as part of your cost.</li></ol>\n<p>Thin markets widen this gap further. Our guides on <a href=\"/en/what-is-slippage-in-crypto\">slippage in crypto trading</a> and on <a href=\"/en/crypto-order-types-explained\">crypto order types</a> show how order choice changes the price you actually get.</p>\n<h2 id=\"4_listing_fees_crypto_exchange_projects_pay_do_they_exist\">4. Listing Fees Crypto Exchange Projects Pay: Do They Exist?</h2>\n<p><strong>A listing fee is a payment a token project makes to have its coin traded on an exchange, and whether such fees exist is openly disputed.</strong> Exchanges describe their listing process as selective and say the decision is not for sale. Some project founders say the real cost can show up in other forms.</p>\n<p>The public record shows the disagreement clearly:</p>\n<ul><li><strong>Coinbase</strong> says on its <a href=\"https://www.coinbase.com/assethub\">Asset Hub page</a> that issuers apply through a review process, and its product team has said that listing an asset is free of fees. <a href=\"https://blockworks.co/news/coinbase-clarifies-token-listing-policy\">Blockworks reported</a> that Coinbase takes a small fee for optional Earn marketing campaigns, and that taking part does not affect the listing decision.</li><li><strong>Binance</strong> says it does not profit from listings and that any deposits it asks for are typically refundable. In October 2025 a project founder alleged that it asked for a share of the token supply and a security deposit. Binance called those allegations false and defamatory, as <a href=\"https://www.theblock.co/post/374675/binance-claims-does-not-profit-token-listing-calls-allegations-false-defamatory\">The Block reported</a>.</li></ul>\n<p>Both sides are on the record, and the public evidence does not settle the question. What you can do is treat listing as a <strong>possible</strong> income source and a <strong>possible</strong> conflict of interest. A listing brings new trading volume to the exchange, which is the reason an exchange wants good listings, and also the reason a project may want one badly.</p>\n<p><strong>Practical takeaway: a coin being listed is not a quality check. Do your own research and read the project's disclosures before you buy a newly listed token.</strong></p>\n<h2 id=\"5_how_do_exchanges_earn_from_lending_staking_and_stablecoins\">5. How Do Exchanges Earn From Lending, Staking And Stablecoins?</h2>\n<figure><img src=\"/assets/img/posts/media/2026/11/how-exchanges-earn-from-lending-staking-and-stablecoins.webp\" alt=\"How exchanges earn from lending, staking and stablecoins: three glass objects in a loop with a platform share tray at the centre\" width=\"1920\" height=\"1080\" loading=\"lazy\" decoding=\"async\"><figcaption>How Do Exchanges Earn From Lending, Staking And Stablecoins?</figcaption></figure>\n<p><strong>Exchanges also earn money by putting customers' assets to work and by taking a share of the yield, and for large platforms this is now a major revenue line.</strong> Coinbase's own shareholder letter for the third quarter of 2025 <a href=\"https://www.sec.gov/Archives/edgar/data/1679788/000167978825000207/q325shareholderletter.htm\">breaks subscription and services revenue</a> into four parts: stablecoin revenue of USD 354.7 million, blockchain rewards of USD 184.6 million, interest and finance fee income of USD 64.8 million, and other services of USD 142.7 million.</p>\n<p>In plain words, those lines work like this:</p>\n<ul><li><strong>Staking and blockchain rewards:</strong> you stake a coin through the platform, the network pays rewards, and the exchange keeps a commission before passing the rest on.</li><li><strong>Stablecoin income:</strong> when a stablecoin issuer earns interest on its reserves, it can share part of that income with the platforms that distribute the coin.</li><li><strong>Margin and lending interest:</strong> traders who borrow to trade pay interest, and part of that stays with the platform.</li><li><strong>Subscriptions and services:</strong> paid tiers, custody for institutions and other extras.</li></ul>\n<p>Each of these carries its own risk for the customer. Assets lent out or staked are not sitting idle in a vault, so the platform's risk management matters. If you use any yield product, read how the platform treats your balance and what happens if a borrower fails to repay.</p>\n<h2 id=\"6_why_exchanges_charge_withdrawal_fees_network_cost_and_margin\">6. Why Exchanges Charge Withdrawal Fees: Network Cost And Margin</h2>\n<figure><img src=\"/assets/img/posts/media/2026/11/why-exchanges-charge-withdrawal-fees-network-cost-and-margin.webp\" alt=\"Why exchanges charge crypto withdrawal fees: a wallet linked to a blockchain with a fee bar split into network fee and exchange margin\" width=\"1920\" height=\"1080\" loading=\"lazy\" decoding=\"async\"><figcaption>Why Exchanges Charge Withdrawal Fees: Network Cost And Margin</figcaption></figure>\n<p><strong>Exchanges charge withdrawal fees mainly to cover the network cost of sending your coins, and in some cases to add a margin on top.</strong> Every on-chain transfer requires a network fee paid to validators or miners. The exchange pays that fee from its own wallets, then passes some or all of it to you.</p>\n<p>Three things explain why the amounts differ:</p>\n<ul><li><strong>Network congestion:</strong> a busy chain makes each transfer more expensive.</li><li><strong>Fixed versus variable pricing:</strong> many platforms charge a flat amount per coin, so a small withdrawal pays proportionally more.</li><li><strong>Margin:</strong> a flat fee set above the average network cost works as a small extra revenue line.</li></ul>\n<p>Withdrawal charges also act as a speed bump for abuse, such as moving tiny amounts around to exploit promotions. Our guide to <a href=\"/en/crypto-withdrawal-fees-explained\">crypto withdrawal fees</a> shows how to tell the network part from the exchange part and how to lower both.</p>\n<h2 id=\"7_what_about_funding_rates_liquidations_and_market_making\">7. What About Funding Rates, Liquidations And Market Making?</h2>\n<p><strong>Some charges that look like exchange income are not, and a few hidden sources of income are easy to miss.</strong> The distinction matters when you read about a platform's profits.</p>\n<ul><li><strong>Funding rates:</strong> on perpetual futures, the funding payment normally passes between long and short traders, not to the exchange. Our guide to the <a href=\"/en/what-is-funding-rate-guide\">funding rate</a> explains how it is calculated.</li><li><strong>Liquidation fees:</strong> some platforms charge a fee when a leveraged position is forcibly closed. Where it goes, to the platform or to an insurance fund, depends on the exchange's own rules.</li><li><strong>Market making and own trading:</strong> some exchanges or their affiliates trade on their own books. That can create a conflict of interest, and it is one reason trust and transparency matter. It is a good reason to read how a platform handles its own trading and customer funds.</li></ul>\n<p>If you trade leveraged products, read our overview of <a href=\"/en/what-is-perpetual-futures-crypto\">perpetual futures in crypto</a> and how fees stack up before you open a position.</p>\n<h2 id=\"8_how_can_you_tell_what_an_exchange_earns_from_you\">8. How Can You Tell What An Exchange Earns From You?</h2>\n<p><strong>You can estimate your own cost to the platform by adding every charge on a typical month of activity.</strong> That figure tells you more than any marketing banner.</p>\n<p>Use this short checklist:</p>\n<ol><li><strong>Trading fees:</strong> read the maker and taker rates for your volume tier.</li><li><strong>Spread:</strong> compare the instant-buy price with the order book price.</li><li><strong>Funding and interest:</strong> add funding or borrowing costs if you use derivatives or margin.</li><li><strong>Withdrawals:</strong> note the fee for each coin you plan to move.</li><li><strong>Idle balances:</strong> ask whether the platform lends or stakes assets you leave with it.</li></ol>\n<p>If one line is large compared with the others, that is where the platform earns most from your style of trading. A high-frequency trader pays mostly in fees and spread. A long-term holder may pay mostly in withdrawal and conversion charges.</p>\n<h2 id=\"frequently_asked_questions_faq_about_how_crypto_exchanges_make_money\">Frequently Asked Questions (FAQ) About How Crypto Exchanges Make Money</h2>\n<div data-block=\"faq\"><details open><summary><h3 id=\"how_do_free_crypto_exchanges_make_money\">How Do Free Crypto Exchanges Make Money?</h3>\n</summary><div data-role=\"answer\"><p>A platform that advertises \"no trading fees\" still has to cover its costs. It can earn from spreads, conversion charges, withdrawal fees, margin interest, staking commission or income on stablecoins. Always compare the total amount received for the amount you pay, not the headline fee.</p>\n</div>\n</details>\n<details><summary><h3 id=\"do_crypto_exchanges_make_money_when_you_lose\">Do Crypto Exchanges Make Money When You Lose?</h3>\n</summary><div data-role=\"answer\"><p>Not directly. On a spot or futures order book, the exchange earns fees whether your trade wins or loses. Its income depends on volume, so it benefits when you trade often. Some platforms or their affiliates may also trade on their own account, which can create conflicts of interest.</p>\n</div>\n</details>\n<details><summary><h3 id=\"do_exchanges_charge_projects_to_list_tokens\">Do Exchanges Charge Projects To List Tokens?</h3>\n</summary><div data-role=\"answer\"><p>It is disputed. Coinbase says listing is free of fees. Binance says it does not profit from listings. Some founders have said other costs, such as deposits or token allocations, can arise. Treat a listing as neither proof of quality nor proof of a payment.</p>\n</div>\n</details>\n<details><summary><h3 id=\"why_is_the_withdrawal_fee_different_for_each_coin\">Why Is The Withdrawal Fee Different For Each Coin?</h3>\n</summary><div data-role=\"answer\"><p>Each blockchain has its own transfer cost, and that cost moves with network congestion. Many exchanges publish a flat fee per coin, set from average network costs plus a margin. The fee shown at withdrawal is the one that applies.</p>\n</div>\n</details>\n<details><summary><h3 id=\"where_does_an_exchange_keep_its_revenue_data\">Where Does An Exchange Keep Its Revenue Data?</h3>\n</summary><div data-role=\"answer\"><p>Only listed companies publish detailed accounts. Coinbase, for example, files shareholder letters with the US Securities and Exchange Commission. Many other exchanges are private and publish little. Treat unaudited revenue claims with caution.</p>\n</div>\n</details>\n</div>\n<h2 id=\"conclusion_follow_the_volume_then_read_the_small_print\">Conclusion: Follow The Volume, Then Read The Small Print</h2>\n<p><strong>Crypto exchanges make money from trading fees, spreads, staking and stablecoin income, lending interest, withdrawal charges and, in some cases, services tied to token listings.</strong> The biggest driver is volume, which is why platforms compete for active traders. Before you trade, add up the fees, spread and withdrawal cost for your own pattern, and read how the platform treats assets left on it.</p>\n<blockquote><p><strong>Disclaimer:</strong> This content is compiled by BackComTrader for information only and is not investment advice. Crypto assets are volatile and you can lose all of the money you put in. Rules differ by country of residence, so check what applies to you before you trade. Figures quoted from company reports are accurate to the sources and dates shown.</p>\n</blockquote>\n<aside data-block=\"top-brokers\" aria-label=\"Top Trusted Forex Brokers 2026\"><p data-role=\"badge\">★ Recommended</p>\n<p data-role=\"title\">Top Trusted Forex Brokers 2026</p>\n<ul><li><a href=\"https://go.backcom.io/exness\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/01/exness.webp\" alt=\"Exness\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Exness</strong><span data-role=\"rating\">4.9</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://go.backcom.io/xm\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/12/xm.webp\" alt=\"XM\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>XM</strong><span data-role=\"rating\">4.8</span><span data-role=\"label\">90% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://go.backcom.io/hfm\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/05/hfm.webp\" alt=\"HFM\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>HFM</strong><span data-role=\"rating\">4.7</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://go.backcom.io/vantage\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/03/idQAXq_VIl_logos.webp\" alt=\"Vantage\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Vantage</strong><span data-role=\"rating\">4.6</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://ic.com/?camp=95095\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/08/ICMarkets.webp\" alt=\"IC Markets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>IC Markets</strong><span data-role=\"rating\">4.6</span><span data-role=\"label\">$4 / lot Rebate</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://vtm.pro/la5-com/vi/0kpZyuRX\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/04/vtmarkets.webp\" alt=\"VTMarkets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>VTMarkets</strong><span data-role=\"rating\">4.5</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://go.backcom.io/ecmarkets\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/04/ec-markets.webp\" alt=\"ECMarkets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>ECMarkets</strong><span data-role=\"rating\">4.4</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://ultgo.com/la-com/ENGLISH/BX0KiiF3\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/12/ultima.webp\" alt=\"Ultima\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Ultima</strong><span data-role=\"rating\">4.4</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li></ul>\n</aside>",
+ "faq": [
+  {
+   "q": "How Do Free Crypto Exchanges Make Money?",
+   "a": "A platform that advertises \"no trading fees\" still has to cover its costs. It can earn from spreads, conversion charges, withdrawal fees, margin interest, staking commission or income on stablecoins. Always compare the total amount received for the amount you pay, not the headline fee."
+  },
+  {
+   "q": "Do Crypto Exchanges Make Money When You Lose?",
+   "a": "Not directly. On a spot or futures order book, the exchange earns fees whether your trade wins or loses. Its income depends on volume, so it benefits when you trade often. Some platforms or their affiliates may also trade on their own account, which can create conflicts of interest."
+  },
+  {
+   "q": "Do Exchanges Charge Projects To List Tokens?",
+   "a": "It is disputed. Coinbase says listing is free of fees. Binance says it does not profit from listings. Some founders have said other costs, such as deposits or token allocations, can arise. Treat a listing as neither proof of quality nor proof of a payment."
+  },
+  {
+   "q": "Why Is The Withdrawal Fee Different For Each Coin?",
+   "a": "Each blockchain has its own transfer cost, and that cost moves with network congestion. Many exchanges publish a flat fee per coin, set from average network costs plus a margin. The fee shown at withdrawal is the one that applies."
+  },
+  {
+   "q": "Where Does An Exchange Keep Its Revenue Data?",
+   "a": "Only listed companies publish detailed accounts. Coinbase, for example, files shareholder letters with the US Securities and Exchange Commission. Many other exchanges are private and publish little. Treat unaudited revenue claims with caution."
+  }
+ ],
+ "related": [
+  "average-entry-price-crypto-futures-formula",
+  "okx-funding-rate-schedule-formula",
+  "sideways-market-forex-spot-range-trade"
+ ],
+ "alternates": {
+  "en": "/en/how-do-crypto-exchanges-make-money"
+ },
+ "blocks": [
+  "faq",
+  "table",
+  "top-brokers"
+ ],
+ "source": "https://backcom.io/en/how-do-crypto-exchanges-make-money",
+ "listReadingMinutes": 13,
+ "images": [
+  "/assets/img/posts/media/2026/11/exchange-trading-fee-revenue-and-volume.webp",
+  "/assets/img/posts/media/2026/11/how-spreads-and-instant-buy-screens-make-money.webp",
+  "/assets/img/posts/media/2026/11/how-exchanges-earn-from-lending-staking-and-stablecoins.webp",
+  "/assets/img/posts/media/2026/11/why-exchanges-charge-withdrawal-fees-network-cost-and-margin.webp",
+  "/assets/img/posts/uploads/2026/01/exness.webp",
+  "/assets/img/posts/uploads/2025/12/xm.webp",
+  "/assets/img/posts/uploads/2025/05/hfm.webp",
+  "/assets/img/posts/uploads/2026/03/idQAXq_VIl_logos.webp",
+  "/assets/img/posts/uploads/2026/08/ICMarkets.webp",
+  "/assets/img/posts/uploads/2026/04/vtmarkets.webp",
+  "/assets/img/posts/uploads/2026/04/ec-markets.webp",
+  "/assets/img/posts/uploads/2025/12/ultima.webp"
+ ]
+}

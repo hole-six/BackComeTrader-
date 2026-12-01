@@ -1,0 +1,58 @@
+HTTP probes against https://backcom.io, 2026-12-01 (curl, harmless GET/OPTIONS only; no POST was sent).
+Evidence id used in LEDGER.md: file:ev/http-probes.txt
+
+== /api/post-rating (GET) ==
+GET /api/post-rating?path=%2Fvi%2Fgdp-la-gi-gdp-my-anh-huong-thi-truong  (Origin: http://localhost:4305)
+  HTTP/1.1 200 OK | Content-Type: application/json | cache-control: no-store | cf-cache-status: DYNAMIC
+  NO access-control-allow-origin header
+  {"success":true,"data":{"count":0,"sum":0}}
+GET ...path=/vi/expectancy-la-gi-trong-trading-cong-thuc  -> 200 {"success":true,"data":{"count":0,"sum":0}}
+GET ...path=/en/exness-review                              -> 200 {"success":true,"data":{"count":0,"sum":0}}
+GET /api/post-rating (no path)                             -> 400 {"success":false,"message":"badPath","data":null}
+GET ...path=abc                                            -> 400 {"success":false,"message":"badPath","data":null}
+GET ...path=/vi/does-not-exist-xyz                         -> 200 {"success":true,"data":{"count":0,"sum":0}}
+GET ...path=%2Fvi%2Fblog                                   -> 200 {"success":true,"data":{"count":0,"sum":0}}
+GET ...path=%2F                                            -> 400 {"success":false,"message":"badPath","data":null}
+GET ...path=/vi/gdp-...-truong?x=1                         -> 400 {"success":false,"message":"badPath","data":null}
+GET ...path=%2Fvi%2Fblog with Origin: https://evil.example -> no access-control-* header in response
+OPTIONS /api/post-rating (Origin localhost, ACRM: POST, ACRH: content-type) -> 204 No Content, allow: GET, HEAD, OPTIONS, POST, no access-control-allow-* headers
+=> CORS: cross-origin reads and the JSON POST preflight are NOT permitted. A rebuild on another origin must host its own /api/post-rating.
+
+== Listing / query-state status codes ==
+/vi/blog/kien-thuc/page/2 -> 200
+/vi/blog/kien-thuc/page/7 -> 200 (last page)
+/vi/blog/kien-thuc/page/8 -> 404 (robots noindex)
+/vi/blog/kien-thuc/page/1 -> 301 Location https://backcom.io/vi/blog/kien-thuc
+/vi/blog/kien-thuc/page/abc -> 404 noindex
+/vi/blog/page/2 -> 301 Location https://backcom.io/vi/blog?pg=2
+/en/blog/page/3 -> 301 Location https://backcom.io/en/blog?pg=3
+/vi/author/mrdat/page/1 -> 301 Location https://backcom.io/vi/author/mrdat
+/vi/author/mrdat/page/2 -> 200 ; /vi/author/mrdat/page/6 -> 404
+/vi/author/bermouth/page/10 -> 200 (12 h3 incl. 2 non-card h3) ; /en/author/bermouth/page/5 -> 200 ; /en/author/bermouth/page/6 -> 404
+/vi/author/backcom/page/2 -> 404 ; /vi/author/jack/page/2 -> 404
+/vi/blog/khong-ton-tai -> 404 ; /vi/author/khong-ton-tai -> 404
+/vi/blog?pg=31 -> 404 noindex (H1 "Không Tìm Thấy Trang")
+/vi/blog?pg=0 | ?pg=abc | ?pg=-1 | ?pg=1 -> 200, page 1, canonical https://backcom.io/vi/blog
+/vi/blog?pg=2.5 -> 200, canonical https://backcom.io/vi/blog?pg=2 (parseInt)
+/vi/blog?q= and ?q=%20%20 -> 200, normal index (no search)
+/vi/blog?q=mt5 and ?q=%20MT5%20 -> "— 68 bài viết" (same as MT5; trimmed, case-insensitive), canonical https://backcom.io/vi/blog
+/vi/blog?q=zzzxqv&pg=2 -> 404 ; /vi/blog?q=MT5&pg=9 -> 404 (8 pages exist)
+/vi/blog/kien-thuc?q=MT5 -> 200, q ignored on category pages, canonical /vi/blog/kien-thuc
+/vi/blog/kien-thuc?thi-truong=crypto -> 200, "17 bài viết", canonical https://backcom.io/vi/blog/kien-thuc, pagination links /vi/blog/kien-thuc/page/2?thi-truong=crypto
+/en/blog/knowledge -> market links /en/blog/knowledge?thi-truong=forex|crypto (same Vietnamese param name in EN)
+
+== Search totals (result header "Kết quả cho “q” — N bài viết" / "Results for “q” — N articles") ==
+VI: MT5=68 mt5=68 "MT 5"=76 "hoàn phí"=122 "hoan phi"=122 "HOÀN PHÍ"=122 "phí hoàn"=122 "trade quỹ"=107 "quỹ trade"=107 "Trade quỹ"=107
+    1.1.1.1=10 VPS=17 exness=39 a=126 %=92 _=119 <script>=0 sideway=1 expectancy=2 "Risk of ruin"=0 zzzxqv=0
+EN: MT5=51 rebate=60 sideways=0 expectancy=1 exness=28 zzzxqv=0 ("No articles found for this keyword.")
+Note: the newest posts are not in the search index: /vi/sideway-la-gi-... (29/11/2026) is not returned for "sideway" and
+/vi/expectancy-la-gi-... (21/11/2026) is not returned for "expectancy"; the newest result date seen in any query is 02.10.2026.
+
+== Embedded checker API (read-only GETs; Origin: http://localhost:4305) ==
+GET /api/checkers/exness/symbols                       -> 503 {"error":"notConfigured"} | Content-Type: application/json; charset=utf-8 | cache-control: private, no-store, no-cache, must-revalidate, max-age=0 | no access-control-allow-origin
+GET /api/checkers/exness/calc?type=Standard&symbol=XAUUSD -> 503 {"error":"notConfigured"}
+GET /api/checkers/exness/calc?type=Pro&symbol=EURUSD      -> 503 {"error":"notConfigured"}
+GET /api/checkers/exness/calc?type=Bogus&symbol=XAUUSD    -> 503 {"error":"notConfigured"}
+(Account, email and report lookups were not called: they query real customer data.)
+Checker lock flag in SSR payload: vi__phi-giao-dich-exness "locked":false ; en__exness-trading-fees "locked":true.
+Static scan of the 22 cached checker posts: 11 contain data-checker-locked (all EN), 11 do not (all VI).

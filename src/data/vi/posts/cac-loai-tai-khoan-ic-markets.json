@@ -1,0 +1,211 @@
+{
+ "slug": "cac-loai-tai-khoan-ic-markets",
+ "lang": "vi",
+ "url": "/vi/cac-loai-tai-khoan-ic-markets",
+ "title": "Các Loại Tài Khoản IC Markets 2026: So Sánh Chi Tiết & Nên Chọn Loại Nào Phù Hợp",
+ "seoTitle": "Các Loại Tài Khoản IC Markets 2026: Nên Chọn Loại Nào?",
+ "description": "So sánh các loại tài khoản IC Markets 2026: Standard, Raw Spread, cTrader Raw, Raw Pro và Raw Pro+ theo spread, commission và chi phí thực tế sau hoàn phí.",
+ "excerpt": "So sánh 5 loại tài khoản IC Markets 2026 gồm Standard, Raw Spread, cTrader Raw, Raw Pro và…",
+ "category": "danh-gia-san",
+ "categoryName": "Đánh Giá Sàn",
+ "categories": [
+  "danh-gia-san",
+  "forex",
+  "ic-markets"
+ ],
+ "tags": [
+  "Forex",
+  "IC Markets"
+ ],
+ "author": "mrdat",
+ "reviewer": "",
+ "published": "2026-09-22",
+ "updated": "2026-09-22",
+ "publishedAt": "2026-09-22T13:21:25+00:00",
+ "updatedAt": "2026-09-22T13:24:35+00:00",
+ "readingMinutes": 15,
+ "cover": "/assets/img/posts/uploads/2026/09/cac-loai-tai-khoan-ic-markets-2026-so-sanh-768x432.webp",
+ "coverAlt": "Các Loại Tài Khoản IC Markets 2026: So Sánh Chi Tiết & Nên Chọn Loại Nào Phù Hợp",
+ "coverCard": "/assets/img/posts/uploads/2026/09/cac-loai-tai-khoan-ic-markets-2026-so-sanh-300x169.webp",
+ "summaryLabel": "Tóm tắt",
+ "summary": "So sánh 5 loại tài khoản IC Markets 2026 gồm Standard, Raw Spread, cTrader Raw, Raw Pro và Raw Pro+ theo spread, commission, nền tảng và chi phí thực tế 1 lot sau hoàn phí từ BackComTrader.",
+ "toc": [
+  {
+   "id": "so-sanh-cac-loai-tai-khoan-ic-markets",
+   "text": "So Sánh Các Loại Tài Khoản IC Markets: Bảng Tổng Hợp 5 Loại",
+   "level": 2
+  },
+  {
+   "id": "tai-khoan-standard",
+   "text": "Tài Khoản Standard IC Markets: Không Commission, Spread Cộng Markup",
+   "level": 2
+  },
+  {
+   "id": "cach_ic_markets_tinh_phi_tren_tai_khoan_standard",
+   "text": "Cách IC Markets Tính Phí Trên Tài Khoản Standard",
+   "level": 3
+  },
+  {
+   "id": "ai_nen_dung_tai_khoan_standard_ic_markets",
+   "text": "Ai Nên Dùng Tài Khoản Standard IC Markets?",
+   "level": 3
+  },
+  {
+   "id": "tai-khoan-raw-spread",
+   "text": "Tài Khoản Raw Spread IC Markets: Spread Từ 0.0 Pip Cộng $3.5/Lot/Chiều",
+   "level": 2
+  },
+  {
+   "id": "quy_commission_ra_pip_raw_spread_co_that_su_re_hon_standard",
+   "text": "Quy Commission Ra Pip: Raw Spread Có Thật Sự Rẻ Hơn Standard?",
+   "level": 3
+  },
+  {
+   "id": "raw_spread_hop_voi_ai",
+   "text": "Raw Spread Hợp Với Ai?",
+   "level": 3
+  },
+  {
+   "id": "ctrader-raw-va-raw-pro",
+   "text": "cTrader Raw, Raw Pro Và Raw Pro+: Ba Biến Thể Raw Còn Lại",
+   "level": 2
+  },
+  {
+   "id": "tai_khoan_ctrader_raw_commission_tinh_theo_100000_usd",
+   "text": "Tài Khoản cTrader Raw: Commission Tính Theo 100.000 USD",
+   "level": 3
+  },
+  {
+   "id": "tai_khoan_raw_pro_va_raw_pro_commission_thap_hon_cho_von_lon",
+   "text": "Tài Khoản Raw Pro Và Raw Pro+: Commission Thấp Hơn Cho Vốn Lớn",
+   "level": 3
+  },
+  {
+   "id": "chon_metatrader_hay_ctrader_cho_tai_khoan_raw",
+   "text": "Chọn MetaTrader Hay cTrader Cho Tài Khoản Raw?",
+   "level": 3
+  },
+  {
+   "id": "chi-phi-thuc-te",
+   "text": "Chi Phí Thực Tế 1 Lot Trên Từng Loại Tài Khoản IC Markets Trước Và Sau Hoàn Phí",
+   "level": 2
+  },
+  {
+   "id": "vi_du_voi_eurusd",
+   "text": "Ví Dụ Với EUR/USD",
+   "level": 3
+  },
+  {
+   "id": "vi_du_voi_xauusd",
+   "text": "Ví Dụ Với XAU/USD",
+   "level": 3
+  },
+  {
+   "id": "nen-chon-loai-nao",
+   "text": "Nên Chọn Tài Khoản IC Markets Nào? Gợi Ý Theo 5 Hồ Sơ Trader",
+   "level": 2
+  },
+  {
+   "id": "4_sai_lam_thuong_gap_khi_chon_tai_khoan_ic_markets",
+   "text": "4 Sai Lầm Thường Gặp Khi Chọn Tài Khoản IC Markets",
+   "level": 3
+  },
+  {
+   "id": "cach_mo_them_tai_khoan_ic_markets_loai_khac_trong_secure_client_portal",
+   "text": "Cách Mở Thêm Tài Khoản IC Markets Loại Khác Trong Secure Client Portal",
+   "level": 3
+  },
+  {
+   "id": "cau-hoi-thuong-gap",
+   "text": "Câu Hỏi Thường Gặp",
+   "level": 2
+  },
+  {
+   "id": "tai_khoan_standard_ic_markets_co_mat_commission_khong",
+   "text": "Tài Khoản Standard IC Markets Có Mất Commission Không?",
+   "level": 3
+  },
+  {
+   "id": "tai_khoan_raw_spread_ic_markets_commission_bao_nhieu",
+   "text": "Tài Khoản Raw Spread IC Markets Commission Bao Nhiêu?",
+   "level": 3
+  },
+  {
+   "id": "nap_toi_thieu_ic_markets_la_bao_nhieu",
+   "text": "Nạp Tối Thiểu IC Markets Là Bao Nhiêu?",
+   "level": 3
+  },
+  {
+   "id": "ic_markets_doi_ten_thanh_ic_tai_khoan_co_doi_khong",
+   "text": "IC Markets Đổi Tên Thành IC, Tài Khoản Có Đổi Không?",
+   "level": 3
+  },
+  {
+   "id": "loai_tai_khoan_ic_markets_nao_duoc_hoan_phi_nhieu_nhat",
+   "text": "Loại Tài Khoản IC Markets Nào Được Hoàn Phí Nhiều Nhất?",
+   "level": 3
+  },
+  {
+   "id": "ket-luan",
+   "text": "Kết Luận",
+   "level": 2
+  }
+ ],
+ "html": "<p><strong>Cập nhật lần cuối: 16/09/2026</strong></p>\n<p>IC Markets, hiện đã đổi nhận diện thương hiệu thành <strong>IC</strong>, được nhiều trader biết đến nhờ mô hình spread thấp, trong đó một số tài khoản có spread từ 0.0 pip. Tuy nhiên, không ít người vẫn mở tài khoản Standard theo mặc định mà chưa tính phần markup trong spread, hoặc chọn Raw Spread trên MT4/MT5 mà chưa so sánh với cTrader Raw.</p>\n<p>Bài viết này sẽ <strong>so sánh các loại tài khoản IC Markets</strong> gồm <strong>tài khoản Standard IC Markets, tài khoản Raw Spread IC Markets, cTrader Raw, Raw Pro và Raw Pro+</strong> dựa trên spread, commission, nền tảng và mức vốn yêu cầu.</p>\n<p>Quan trọng hơn, Backcom sẽ giúp bạn xác định <strong>nên chọn tài khoản IC Markets nào</strong> theo phong cách giao dịch, đồng thời tính thử chi phí trước và sau hoàn phí để tránh chỉ nhìn vào con số spread quảng cáo.</p>\n<p>Nếu bạn muốn tìm hiểu về giấy phép và thực thể phục vụ khách hàng Việt Nam trước khi mở tài khoản, có thể xem thêm bài <a href=\"/vi/danh-gia-san-ic-markets-lua-dao-hay-uy-tin\">IC Markets có uy tín không</a>.</p>\n<h2 id=\"so-sanh-cac-loai-tai-khoan-ic-markets\">So Sánh Các Loại Tài Khoản IC Markets: Bảng Tổng Hợp 5 Loại </h2>\n<p><strong>Các loại tài khoản IC Markets</strong> có thể chia thành 5 nhóm chính: Standard không thu commission nhưng cộng markup vào spread; Raw Spread MT4/MT5 có spread từ 0.0 pip và commission khoảng $3.5/lot/chiều; cTrader Raw tính commission theo giá trị danh nghĩa; Raw Pro và Raw Pro+ hướng đến trader có quy mô vốn và khối lượng giao dịch lớn hơn.</p>\n<figure><div data-block=\"table\"><table><tbody><tr><th>Loại tài khoản</th><th>Nạp tối thiểu</th><th>Spread từ</th><th>Commission/chiều</th><th>Commission khứ hồi</th><th>Nền tảng</th><th>Đòn bẩy</th><th>Phù hợp</th></tr><tr><td>Standard</td><td>Không yêu cầu</td><td>khoảng 0.8 pip</td><td>$0</td><td>$0</td><td>MT4, MT5, cTrader</td><td>1:5000 (MT4/MT5)</td><td>Người mới, khối lượng nhỏ</td></tr><tr><td>Raw Spread</td><td>Không yêu cầu</td><td>0.0 pip</td><td>$3.5/lot</td><td>$7/lot</td><td>MT4, MT5</td><td>1:5000</td><td>Scalper, EA, day trader</td></tr><tr><td>cTrader Raw</td><td>Không yêu cầu</td><td>0.0 pip</td><td>khoảng $3/100.000 USD</td><td>khoảng $6+</td><td>cTrader, TradingView</td><td>1:1000</td><td>Scalper thủ công</td></tr><tr><td>Raw Pro</td><td>$5.000</td><td>0.0 pip</td><td>khoảng $1.5/lot</td><td>khoảng $3/lot</td><td>MT4, MT5</td><td>1:5000</td><td>Trader khối lượng lớn</td></tr><tr><td>Raw Pro+</td><td>$100.000</td><td>0.0 pip</td><td>khoảng $1/lot</td><td>khoảng $2/lot</td><td>MT4, MT5</td><td>1:5000</td><td>Vốn rất lớn, chuyên nghiệp</td></tr></tbody></table>\n</div>\n</figure>\n<p>Theo <a href=\"https://www.icmarkets.com/global/en/trading-accounts/overview\" target=\"_blank\" rel=\"noopener\">bảng tài khoản chính chủ của IC Markets</a>, sự khác biệt quan trọng giữa các loại tài khoản chủ yếu nằm ở cách thu phí: cộng markup vào spread hoặc giữ spread thô rồi tính commission riêng.</p>\n<p>Trader mới cũng nên hiểu rõ <a href=\"/vi/spread-la-gi-trong-forex\">spread là gì trong Forex</a>, bởi spread từ 0.0 pip không đồng nghĩa tổng chi phí giao dịch bằng 0.</p>\n<p>Từ tháng 7/2026, IC Markets đã chuyển sang nhận diện <strong>IC</strong> và domain ic.com. Việc thay đổi thương hiệu không đồng nghĩa các tài khoản giao dịch cũ bị thay thế, nhưng tên hiển thị hoặc giao diện trong Client Portal có thể được cập nhật.</p>\n<p>Riêng Raw Pro và Raw Pro+, khả năng mở tài khoản có thể phụ thuộc thực thể pháp lý và điều kiện của từng khách hàng. Trader Việt nên kiểm tra trực tiếp mục <strong>Open Additional Account</strong> trong Secure Client Portal trước khi nạp vốn.</p>\n<h2 id=\"tai-khoan-standard\">Tài Khoản Standard IC Markets: Không Commission, Spread Cộng Markup</h2>\n<figure><img width=\"1024\" height=\"576\" src=\"/assets/img/posts/uploads/2026/09/tai-khoan-standard-ic-markets-spread-cong-markup-1024x576.webp\" alt=\"Tài khoản Standard IC Markets không thu commission, chi phí nằm trong spread cộng markup\" loading=\"lazy\" decoding=\"async\"><figcaption><em>Tài khoản Standard IC Markets không thu commission riêng, chi phí được cộng vào spread.</em></figcaption></figure>\n<p><strong>Tài khoản Standard IC Markets</strong> là loại dễ hiểu nhất trong các loại tài khoản IC Markets vì trader không phải theo dõi commission riêng cho mỗi giao dịch.</p>\n<p>Đổi lại, chi phí được tích hợp trực tiếp vào spread.</p>\n<h3 id=\"cach_ic_markets_tinh_phi_tren_tai_khoan_standard\">Cách IC Markets Tính Phí Trên Tài Khoản Standard</h3>\n<p>Tài khoản Standard không thu commission theo lot. Thay vào đó, sàn cộng một mức markup vào giá thô.</p>\n<p>Ví dụ đơn giản:</p>\n<ul><li>Spread thị trường thô EUR/USD: 0.1 pip.</li><li>Markup giả định: 0.8 pip.</li><li>Spread hiển thị cho trader: khoảng 0.9 pip.</li><li>Giá trị 1 pip của 1 lot EUR/USD: khoảng $10.</li><li>Tổng chi phí spread: khoảng $9/lot.</li></ul>\n<p>Như vậy, việc <strong>tài khoản Standard IC Markets không có commission không có nghĩa giao dịch miễn phí</strong>.</p>\n<p>Nếu so với tài khoản Raw Spread IC Markets, Standard có thể nhìn đơn giản hơn trên lịch sử giao dịch nhưng chi phí nằm trực tiếp trong spread.</p>\n<p>Đây cũng là lý do khi <strong>so sánh các loại tài khoản IC Markets</strong>, trader không nên chỉ nhìn vào cột commission.</p>\n<h3 id=\"ai_nen_dung_tai_khoan_standard_ic_markets\">Ai Nên Dùng Tài Khoản Standard IC Markets?</h3>\n<p>Tài khoản Standard IC Markets phù hợp hơn với:</p>\n<ul><li>Người mới bắt đầu giao dịch Forex.</li><li>Trader giao dịch khối lượng nhỏ.</li><li>Người không scalping nhiều lệnh trong ngày.</li><li>Trader muốn chi phí được thể hiện chủ yếu qua spread.</li><li>Người ưu tiên mức hoàn phí cao trên từng lot.</li></ul>\n<p>Theo chính sách hoàn phí được BackComTrader công bố cho nhóm Forex và kim loại, Standard có mức hoàn tham khảo khoảng <strong>$4/lot</strong>, cao hơn Raw Spread.</p>\n<p>Điều này có thể khiến chênh lệch chi phí thực tế giữa hai tài khoản thu hẹp đáng kể sau cashback.</p>\n<p>Ngược lại, nếu bạn chạy EA hoặc giao dịch hàng chục đến hàng trăm lot mỗi tháng, tài khoản Standard IC Markets thường không phải lựa chọn đầu tiên vì markup spread có thể tạo ra chi phí đáng kể theo khối lượng.</p>\n<h2 id=\"tai-khoan-raw-spread\">Tài Khoản Raw Spread IC Markets: Spread Từ 0.0 Pip Cộng $3.5/Lot/Chiều</h2>\n<figure><img width=\"1024\" height=\"576\" src=\"/assets/img/posts/uploads/2026/09/tai-khoan-raw-spread-ic-markets-0-pip-commission-1024x576.webp\" alt=\"Tài khoản Raw Spread IC Markets spread từ 0.0 pip cộng commission 3,5 USD mỗi lot mỗi chiều\" loading=\"lazy\" decoding=\"async\"><figcaption><em>Tài khoản Raw Spread IC Markets giữ spread từ 0.0 pip và thu commission khoảng 3,5 USD/lot/chiều.</em></figcaption></figure>\n<p><strong>Tài khoản Raw Spread IC Markets</strong> là loại được nhắc đến nhiều nhất khi trader tìm kiếm IC Markets vì spread có thể bắt đầu từ 0.0 pip.</p>\n<p>Khác tài khoản Standard IC Markets, Raw Spread giữ spread gần với mức giá thô hơn và thu commission riêng.</p>\n<p>Theo mức phí niêm yết trên <a href=\"https://www.icmarkets.com/global/en/trading-accounts/raw-spread-account\" target=\"_blank\" rel=\"noopener\">trang Raw Spread Account của IC Markets</a>, commission trên MetaTrader thường được tính khoảng <strong>$3.5/lot/chiều</strong>, tương đương <strong>$7 cho một giao dịch mở và đóng 1 lot</strong>.</p>\n<h3 id=\"quy_commission_ra_pip_raw_spread_co_that_su_re_hon_standard\">Quy Commission Ra Pip: Raw Spread Có Thật Sự Rẻ Hơn Standard?</h3>\n<p>Giả sử giao dịch 1 lot EUR/USD:</p>\n<p><strong>Raw Spread:</strong></p>\n<ul><li>Spread thực tế: 0.1 pip ≈ $1.</li><li>Commission mở lệnh: $3.5.</li><li>Commission đóng lệnh: $3.5.</li><li>Tổng commission: $7.</li><li>Tổng chi phí: khoảng $8.</li></ul>\n<p><strong>Standard:</strong></p>\n<ul><li>Spread giả định: 0.9 pip.</li><li>Chi phí: khoảng $9.</li><li>Commission: $0.</li></ul>\n<p>Trong ví dụ này, tài khoản Raw Spread IC Markets rẻ hơn khoảng $1/lot trước khi tính hoàn phí.</p>\n<p>Điểm cần lưu ý là spread không cố định. Trong thời điểm thanh khoản thấp, rollover hoặc tin kinh tế lớn, chênh lệch có thể mở rộng nên chi phí thực tế không phải lúc nào cũng đúng bằng ví dụ trên.</p>\n<h3 id=\"raw_spread_hop_voi_ai\">Raw Spread Hợp Với Ai?</h3>\n<p>Raw Spread thường phù hợp với:</p>\n<ul><li>Scalper.</li><li>Day trader.</li><li>Người chạy EA trên MT4 hoặc MT5.</li><li>Trader vào nhiều lệnh mỗi ngày.</li><li>Người muốn kiểm soát rõ spread và commission.</li><li>Trader khối lượng lớn nhưng chưa đủ điều kiện Raw Pro.</li></ul>\n<p>Với chiến lược vào ra nhanh, một vài phần mười pip cũng có thể ảnh hưởng đáng kể đến kết quả dài hạn. Bạn có thể xem thêm cách hoạt động của <a href=\"/vi/scalping-la-gi-giao-dich-luot-song\">chiến lược scalping</a>.</p>\n<p>Nếu đang phân vân giữa tài khoản Standard IC Markets và tài khoản Raw Spread IC Markets, hãy tính <strong>tổng spread + commission + cashback</strong>, thay vì kết luận Raw luôn rẻ chỉ vì có spread từ 0.0 pip.</p>\n<h2 id=\"ctrader-raw-va-raw-pro\">cTrader Raw, Raw Pro Và Raw Pro+: Ba Biến Thể Raw Còn Lại</h2>\n<figure><img width=\"1024\" height=\"576\" src=\"/assets/img/posts/uploads/2026/09/tai-khoan-ctrader-raw-raw-pro-raw-pro-plus-1024x576.webp\" alt=\"cTrader Raw, Raw Pro và Raw Pro+ là ba biến thể tài khoản Raw còn lại của IC Markets\" loading=\"lazy\" decoding=\"async\"><figcaption><em>Ba biến thể Raw còn lại: cTrader Raw, Raw Pro và Raw Pro+ dành cho nền tảng và nhóm vốn khác nhau.</em></figcaption></figure>\n<p>Ngoài Raw Spread MetaTrader, các loại tài khoản IC Markets còn có những cấu hình Raw dành cho nền tảng hoặc nhóm khách hàng khác nhau.</p>\n<p>Ba cái tên cần chú ý là <strong>cTrader Raw, Raw Pro và Raw Pro+</strong>.</p>\n<h3 id=\"tai_khoan_ctrader_raw_commission_tinh_theo_100000_usd\">Tài Khoản cTrader Raw: Commission Tính Theo 100.000 USD</h3>\n<p>Đây là phần nhiều trader dễ hiểu nhầm.</p>\n<p>Commission trên cTrader Raw không nhất thiết được biểu thị theo cách <code>$x/lot</code> giống tài khoản Raw Spread IC Markets trên MetaTrader.</p>\n<p>Cách tính phổ biến là khoảng <strong>$3 trên mỗi 100.000 USD giá trị danh nghĩa cho một chiều giao dịch</strong>.</p>\n<p>Ví dụ, nếu 1 lot EUR/USD tại thời điểm giao dịch có giá trị danh nghĩa khoảng 110.000 USD, commission có thể vào khoảng:</p>\n<p><strong>110.000 / 100.000 × $3 = $3.3/chiều.</strong></p>\n<p>Mở và đóng lệnh tương đương khoảng $6.6.</p>\n<p>Do tỷ giá của cặp tiền thay đổi, chi phí quy đổi sang “mỗi lot” cũng có thể thay đổi nhẹ.</p>\n<p>cTrader Raw phù hợp với người thích:</p>\n<ul><li>Giao diện cTrader.</li><li>Depth of Market.</li><li>Giao dịch thủ công tốc độ cao.</li><li>Khớp lệnh Raw.</li><li>Commission cạnh tranh.</li><li>Kết hợp TradingView nếu hệ thống tài khoản hỗ trợ.</li></ul>\n<h3 id=\"tai_khoan_raw_pro_va_raw_pro_commission_thap_hon_cho_von_lon\">Tài Khoản Raw Pro Và Raw Pro+: Commission Thấp Hơn Cho Vốn Lớn</h3>\n<p>Raw Pro và Raw Pro+ hướng đến nhóm khách hàng có quy mô vốn cao hơn.</p>\n<p>Theo bảng tài khoản chính thức của IC Markets:</p>\n<ul><li><strong>Raw Pro:</strong> mức vốn tối thiểu khoảng $5.000, commission khoảng $1.5/lot/chiều.</li><li><strong>Raw Pro+:</strong> mức vốn tối thiểu khoảng $100.000, commission khoảng $1/lot/chiều.</li></ul>\n<p>So với tài khoản Raw Spread IC Markets với commission $3.5/lot/chiều, mức chênh lệch có thể đáng kể nếu trader giao dịch hàng trăm lot.</p>\n<p>Ví dụ Raw Spread có commission khứ hồi $7 trong khi Raw Pro khoảng $3, chênh lệch là khoảng <strong>$4 mỗi lot</strong>.</p>\n<p>Giao dịch 100 lot/tháng tương đương khoản chênh khoảng:</p>\n<p><strong>100 × $4 = $400/tháng.</strong></p>\n<p>Tuy nhiên, Raw Pro và Raw Pro+ có thể phụ thuộc điều kiện tài khoản và thực thể phục vụ khách hàng. Trader không nên nạp $5.000 hoặc $100.000 chỉ vì nhìn thấy mức commission thấp hơn mà chưa kiểm tra khả năng mở loại tài khoản này trong Client Portal.</p>\n<h3 id=\"chon_metatrader_hay_ctrader_cho_tai_khoan_raw\">Chọn MetaTrader Hay cTrader Cho Tài Khoản Raw?</h3>\n<figure><div data-block=\"table\"><table><tbody><tr><th>Tiêu chí</th><th>Raw Spread MT4/MT5</th><th>cTrader Raw</th></tr><tr><td>Cách tính commission</td><td>Theo lot</td><td>Theo giá trị danh nghĩa</td></tr><tr><td>Giao dịch tự động</td><td>EA trên MT4/MT5</td><td>cBot</td></tr><tr><td>Điểm mạnh</td><td>Hệ sinh thái EA lớn</td><td>DOM, giao diện scalping tốt</td></tr></tbody></table>\n</div>\n</figure>\n<p>IC cũng cung cấp tài liệu về các nền tảng và thao tác tài khoản trong <a href=\"https://www.ic.com/en/help-resources/help-centre\" target=\"_blank\" rel=\"noopener\">Help Centre chính thức</a>.</p>\n<p>Nếu bạn đã có hệ thống EA viết cho MT4/MT5, Raw Spread thường thuận tiện hơn. Nếu giao dịch thủ công và quen Depth of Market, cTrader Raw đáng cân nhắc.</p>\n<h2 id=\"chi-phi-thuc-te\">Chi Phí Thực Tế 1 Lot Trên Từng Loại Tài Khoản IC Markets Trước Và Sau Hoàn Phí</h2>\n<p>Một trong những sai lầm khi <strong>so sánh các loại tài khoản IC Markets</strong> là chỉ nhìn spread hoặc commission riêng lẻ.</p>\n<p>Chi phí thực tế nên được tính theo công thức:</p>\n<p><strong>Tổng chi phí = Spread + Commission − Hoàn phí.</strong></p>\n<p>Để hiểu đầy đủ cách tính, bạn có thể xem bài <a href=\"/vi/phi-giao-dich-ic-markets\">phí giao dịch IC Markets: spread, commission và swap</a>.</p>\n<h3 id=\"vi_du_voi_eurusd\">Ví Dụ Với EUR/USD</h3>\n<p>Bảng dưới đây sử dụng ví dụ spread để minh họa cách tính, không phải mức spread cố định tại mọi thời điểm.</p>\n<figure><div data-block=\"table\"><table><tbody><tr><th>Tài khoản</th><th>Spread giả định</th><th>Commission khứ hồi</th><th>Tổng trước hoàn phí</th><th>Hoàn phí Backcom tham khảo</th><th>Chi phí sau hoàn</th></tr><tr><td>Standard</td><td>$9</td><td>$0</td><td>$9</td><td>$4</td><td>~$5</td></tr><tr><td>Raw Spread</td><td>$1</td><td>$7</td><td>$8</td><td>$2</td><td>~$6</td></tr><tr><td>Raw Pro</td><td>$1</td><td>$3</td><td>$4</td><td>$0.85</td><td>~$3.15</td></tr><tr><td>Raw Pro+</td><td>$1</td><td>$2</td><td>$3</td><td>$0.55</td><td>~$2.45</td></tr></tbody></table>\n</div>\n</figure>\n<p>cTrader Raw không nằm trong bảng vì mức hoàn phí của nhóm cTrader/TradingView được Backcom tính theo giá trị danh nghĩa (khoảng $5 cho mỗi 1 triệu USD) thay vì theo lot, nên không quy trực tiếp về cùng một đơn vị với bốn tài khoản còn lại.</p>\n<p>Điểm đáng chú ý là tài khoản Standard IC Markets có thể không còn “đắt rõ rệt” sau khi tính cashback.</p>\n<p>Trong ví dụ trên:</p>\n<ul><li>Standard sau hoàn phí: khoảng $5/lot.</li><li>Raw Spread sau hoàn phí: khoảng $6/lot.</li></ul>\n<p>Điều này không có nghĩa Standard luôn rẻ hơn Raw. Kết quả phụ thuộc spread thực tế, thời điểm giao dịch và mức cashback áp dụng cho tài khoản.</p>\n<h3 id=\"vi_du_voi_xauusd\">Ví Dụ Với XAU/USD</h3>\n<p>Với vàng, biến động spread lớn hơn Forex majors nên không nên quy thẳng ví dụ EUR/USD sang XAU/USD.</p>\n<p>Cách tính vẫn giữ nguyên:</p>\n<ol start=\"1\"><li>Ghi nhận spread thực tế khi vào lệnh.</li><li>Quy spread thành USD trên 1 lot.</li><li>Cộng commission nếu là Raw.</li><li>Trừ mức hoàn phí được áp dụng.</li></ol>\n<figure><div data-block=\"table\"><table><tbody><tr><th>Tài khoản</th><th>Spread thực tế</th><th>Commission</th><th>Hoàn phí tham khảo</th></tr><tr><td>Standard</td><td>Theo thị trường</td><td>$0</td><td>$4/lot</td></tr><tr><td>Raw Spread</td><td>Theo thị trường</td><td>Theo biểu phí Raw</td><td>$2/lot</td></tr><tr><td>Raw Pro</td><td>Theo thị trường</td><td>Theo biểu phí Pro</td><td>$0.85/lot</td></tr><tr><td>Raw Pro+</td><td>Theo thị trường</td><td>Theo biểu phí Pro+</td><td>$0.55/lot</td></tr></tbody></table>\n</div>\n</figure>\n<p>Backcom áp dụng cơ chế hoàn phí cho các tài khoản đủ điều kiện và tiền hoàn được chuyển về <strong>ví BackComTrader theo lịch thanh toán của chương trình</strong>.</p>\n<p>Nếu cần so cashback IC Markets với những broker khác, bạn có thể tham khảo <a href=\"/vi/so-sanh-hoan-phi-cac-san\">bảng so sánh hoàn phí các sàn</a>.</p>\n<h2 id=\"nen-chon-loai-nao\">Nên Chọn Tài Khoản IC Markets Nào? Gợi Ý Theo 5 Hồ Sơ Trader</h2>\n<figure><img width=\"1024\" height=\"576\" src=\"/assets/img/posts/uploads/2026/09/nen-chon-tai-khoan-ic-markets-nao-theo-ho-so-trader-1024x576.webp\" alt=\"Nên chọn tài khoản IC Markets nào: gợi ý loại tài khoản theo 5 nhóm trader khác nhau\" loading=\"lazy\" decoding=\"async\"><figcaption><em>Gợi ý nhanh theo nhóm trader; điều kiện chi tiết xem bảng bên dưới.</em></figcaption></figure>\n<p>Không có một loại tài khoản tốt nhất cho tất cả mọi người.</p>\n<p>Để biết <strong>nên chọn tài khoản IC Markets nào</strong>, hãy xét đồng thời 3 yếu tố: <strong>khối lượng giao dịch, nền tảng sử dụng và quy mô vốn</strong>.</p>\n<figure><div data-block=\"table\"><table><tbody><tr><th>Hồ sơ trader</th><th>Tài khoản nên cân nhắc</th></tr><tr><td>Người mới, giao dịch dưới khoảng 5 lot/tháng</td><td>Standard</td></tr><tr><td>Scalper hoặc chạy EA MT4/MT5</td><td>Raw Spread</td></tr><tr><td>Scalper thủ công, thích DOM/cTrader</td><td>cTrader Raw</td></tr><tr><td>Vốn từ khoảng $5.000, volume lớn</td><td>Raw Pro nếu đủ điều kiện</td></tr><tr><td>Vốn từ khoảng $100.000</td><td>Raw Pro+ nếu đủ điều kiện</td></tr></tbody></table>\n</div>\n</figure>\n<p>Nếu vẫn chưa biết <strong>nên chọn tài khoản IC Markets nào</strong>, Standard hoặc Raw Spread là hai lựa chọn dễ tiếp cận nhất với phần lớn trader cá nhân.</p>\n<p>Standard đơn giản, không commission và có mức hoàn phí cao hơn. Raw Spread phù hợp hơn khi chiến lược cần spread thấp, chạy EA hoặc giao dịch liên tục.</p>\n<p>Sau khi xác định loại tài khoản phù hợp, bạn có thể tham khảo chương trình <a href=\"/vi/broker/icmarkets\">hoàn phí IC Markets qua BackComTrader</a>.</p>\n<p>Nếu muốn so sánh với một broker có nhiều cấu hình tài khoản hơn, xem thêm <a href=\"/vi/cac-loai-tai-khoan-vantage\">7 loại tài khoản Vantage</a>.</p>\n<h3 id=\"4_sai_lam_thuong_gap_khi_chon_tai_khoan_ic_markets\">4 Sai Lầm Thường Gặp Khi Chọn Tài Khoản IC Markets</h3>\n<p><strong>1. Chọn Standard chỉ vì thấy “không commission”</strong></p>\n<p>Commission bằng 0 nhưng chi phí vẫn nằm trong spread. Với volume lớn, markup có thể đáng kể.</p>\n<p><strong>2. Chọn Raw MT5 trong khi không cần hệ sinh thái MetaTrader</strong></p>\n<p>Trader giao dịch hoàn toàn thủ công có thể nên so sánh thêm cTrader Raw trước khi quyết định.</p>\n<p><strong>3. Tưởng cTrader Raw tính commission cố định theo lot</strong></p>\n<p>Commission cTrader có thể tính theo giá trị danh nghĩa USD, vì vậy số tiền tương đương 1 lot thay đổi theo sản phẩm và tỷ giá.</p>\n<p><strong>4. Không tính hoàn phí</strong></p>\n<p>Nếu chỉ nhìn chi phí trước cashback, kết quả <strong>so sánh các loại tài khoản IC Markets</strong> có thể khác đáng kể so với chi phí ròng thực tế.</p>\n<h3 id=\"cach_mo_them_tai_khoan_ic_markets_loai_khac_trong_secure_client_portal\">Cách Mở Thêm Tài Khoản IC Markets Loại Khác Trong Secure Client Portal</h3>\n<p>Nếu đã có tài khoản IC Markets nhưng chọn sai loại, thông thường bạn không cần đăng ký hồ sơ mới.</p>\n<p>Quy trình cơ bản:</p>\n<ol start=\"1\"><li>Đăng nhập <strong>Secure Client Portal</strong>.</li><li>Chọn <strong>Open Additional Account</strong>.</li><li>Chọn loại tài khoản, nền tảng, tiền tệ cơ sở và mức đòn bẩy được phép.</li><li>Sau khi tài khoản được tạo, thực hiện chuyển tiền nội bộ nếu cần.</li></ol>\n<p>Loại tài khoản đã mở thường không được chuyển trực tiếp từ Standard sang Raw hoặc ngược lại. Cách đơn giản hơn là tạo thêm tài khoản giao dịch mới.</p>\n<p>Nếu chưa có tài khoản, xem trước <a href=\"/vi/cach-dang-ky-tai-khoan-ic-markets\">cách đăng ký tài khoản IC Markets từng bước</a>, hoặc bắt đầu tại trang <a href=\"/vi/broker/icmarkets\">chương trình IC Markets tại BackComTrader</a>.</p>\n<h2 id=\"cau-hoi-thuong-gap\">Câu Hỏi Thường Gặp </h2>\n<div data-block=\"faq\"><details open><summary><h3 id=\"tai_khoan_standard_ic_markets_co_mat_commission_khong\">Tài Khoản Standard IC Markets Có Mất Commission Không?</h3>\n</summary><div data-role=\"answer\"><p>Không. <strong>Tài khoản Standard IC Markets</strong> không thu commission riêng theo lot. Chi phí chủ yếu được đưa vào spread thông qua markup. Vì vậy trader vẫn phải trả chi phí giao dịch dù lịch sử lệnh không hiển thị một dòng commission riêng.</p>\n<p>Standard cũng đang là nhóm có mức hoàn phí tham khảo cao nhất trong chương trình Backcom IC Markets.</p>\n</div>\n</details>\n<details><summary><h3 id=\"tai_khoan_raw_spread_ic_markets_commission_bao_nhieu\">Tài Khoản Raw Spread IC Markets Commission Bao Nhiêu?</h3>\n</summary><div data-role=\"answer\"><p><strong>Tài khoản Raw Spread IC Markets</strong> trên MT4/MT5 có mức commission tham khảo khoảng <strong>$3.5/lot/chiều</strong>, tương đương khoảng <strong>$7/lot khứ hồi</strong>.</p>\n<p>Với cTrader Raw, cách tính khác: commission có thể được tính khoảng $3 trên mỗi 100.000 USD giá trị danh nghĩa cho một chiều giao dịch.</p>\n</div>\n</details>\n<details><summary><h3 id=\"nap_toi_thieu_ic_markets_la_bao_nhieu\">Nạp Tối Thiểu IC Markets Là Bao Nhiêu?</h3>\n</summary><div data-role=\"answer\"><p>Theo <a href=\"https://www.icmarkets.com/global/en/trading-accounts/overview\" target=\"_blank\" rel=\"noopener\">bảng tài khoản chính thức của IC Markets Global</a>, Standard, Raw Spread và cTrader Raw hiện <strong>không yêu cầu mức nạp tối thiểu</strong>. Nhiều hướng dẫn cũ vẫn ghi mức $200 — đây là con số trước đây.</p>\n<p>Raw Pro có ngưỡng vốn cao hơn, khoảng <strong>$5.000</strong>, trong khi Raw Pro+ hướng đến tài khoản vốn rất lớn với mức khoảng <strong>$100.000</strong>. Điều kiện thực tế nên được kiểm tra lại trong Client Portal.</p>\n</div>\n</details>\n<details><summary><h3 id=\"ic_markets_doi_ten_thanh_ic_tai_khoan_co_doi_khong\">IC Markets Đổi Tên Thành IC, Tài Khoản Có Đổi Không?</h3>\n</summary><div data-role=\"answer\"><p>Không phải mở lại tài khoản chỉ vì IC Markets đổi nhận diện thành <strong>IC</strong>.</p>\n<p>Thương hiệu và domain được cập nhật trong năm 2026, trong khi hệ thống tài khoản của khách hàng tiếp tục được duy trì. Tuy nhiên, tên hiển thị, logo và giao diện Client Portal có thể khác so với các hướng dẫn hoặc ảnh chụp cũ.</p>\n</div>\n</details>\n<details><summary><h3 id=\"loai_tai_khoan_ic_markets_nao_duoc_hoan_phi_nhieu_nhat\">Loại Tài Khoản IC Markets Nào Được Hoàn Phí Nhiều Nhất?</h3>\n</summary><div data-role=\"answer\"><p>Theo bảng chương trình Backcom được dùng trong bài này, Standard có mức hoàn tham khảo khoảng <strong>$4/lot</strong>, Raw Spread khoảng $2/lot, Raw Pro khoảng $0.85/lot và Raw Pro+ khoảng $0.55/lot với nhóm Forex/kim loại đủ điều kiện.</p>\n<p>Tiền hoàn được xử lý về ví BackComTrader theo lịch thanh toán của chương trình.</p>\n</div>\n</details>\n</div>\n<h2 id=\"ket-luan\">Kết Luận</h2>\n<p><strong>Các loại tài khoản IC Markets</strong> khác nhau chủ yếu ở cách thu phí, nền tảng giao dịch và điều kiện vốn. Standard đưa chi phí vào spread; Raw Spread và các biến thể Raw giữ spread thấp hơn nhưng tính commission riêng.</p>\n<p>Nếu bạn đang cân nhắc <strong>nên chọn tài khoản IC Markets nào</strong>, có thể tham khảo nguyên tắc đơn giản:</p>\n<ul><li>Người mới, volume thấp: <strong>Standard</strong>.</li><li>Scalper hoặc EA trên MT4/MT5: <strong>Raw Spread</strong>.</li><li>Trader thủ công sử dụng cTrader: <strong>cTrader Raw</strong>.</li><li>Volume và vốn lớn: xem xét <strong>Raw Pro hoặc Raw Pro+</strong> nếu tài khoản đủ điều kiện.</li></ul>\n<p>Quan trọng nhất, khi <strong>so sánh các loại tài khoản IC Markets</strong>, đừng chỉ nhìn spread từ 0.0 pip hay commission bằng $0. Hãy tính tổng spread, commission và khoản hoàn phí thực nhận.</p>\n<p>Bạn có thể xem chính sách và mức hoàn hiện hành tại <a href=\"/vi/broker/icmarkets\">Backcom IC Markets</a> trước khi lựa chọn tài khoản.</p>\n<aside data-block=\"top-brokers\" aria-label=\"Top sàn Forex uy tín 2026\"><p data-role=\"badge\">★ Đề xuất</p>\n<p data-role=\"title\">Top sàn Forex uy tín 2026</p>\n<ul><li><a href=\"https://go.backcom.io/exness\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/01/exness.webp\" alt=\"Exness\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Exness</strong><span data-role=\"rating\">4.9</span><span data-role=\"label\">100% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://go.backcom.io/xm\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/12/xm.webp\" alt=\"XM\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>XM</strong><span data-role=\"rating\">4.8</span><span data-role=\"label\">90% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://go.backcom.io/hfm\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/05/hfm.webp\" alt=\"HFM\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>HFM</strong><span data-role=\"rating\">4.7</span><span data-role=\"label\">100% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://go.backcom.io/vantage\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/03/idQAXq_VIl_logos.webp\" alt=\"Vantage\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Vantage</strong><span data-role=\"rating\">4.6</span><span data-role=\"label\">100% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://ic.com/?camp=95095\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/08/ICMarkets.webp\" alt=\"IC Markets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>IC Markets</strong><span data-role=\"rating\">4.6</span><span data-role=\"label\">Hoàn phí $4 / lot</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://vtm.pro/la5-com/vi/0kpZyuRX\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/04/vtmarkets.webp\" alt=\"VTMarkets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>VTMarkets</strong><span data-role=\"rating\">4.5</span><span data-role=\"label\">100% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://go.backcom.io/ecmarkets\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/04/ec-markets.webp\" alt=\"ECMarkets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>ECMarkets</strong><span data-role=\"rating\">4.4</span><span data-role=\"label\">100% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://ultgo.com/la-com/ENGLISH/BX0KiiF3\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/12/ultima.webp\" alt=\"Ultima\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Ultima</strong><span data-role=\"rating\">4.4</span><span data-role=\"label\">100% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li></ul>\n</aside>",
+ "faq": [
+  {
+   "q": "Tài Khoản Standard IC Markets Có Mất Commission Không?",
+   "a": "Không. Tài khoản Standard IC Markets không thu commission riêng theo lot. Chi phí chủ yếu được đưa vào spread thông qua markup. Vì vậy trader vẫn phải trả chi phí giao dịch dù lịch sử lệnh không hiển thị một dòng commission riêng. Standard cũng đang là nhóm có mức hoàn phí tham khảo cao nhất trong chương trình Backcom IC Markets."
+  },
+  {
+   "q": "Tài Khoản Raw Spread IC Markets Commission Bao Nhiêu?",
+   "a": "Tài khoản Raw Spread IC Markets trên MT4/MT5 có mức commission tham khảo khoảng $3.5/lot/chiều, tương đương khoảng $7/lot khứ hồi. Với cTrader Raw, cách tính khác: commission có thể được tính khoảng $3 trên mỗi 100.000 USD giá trị danh nghĩa cho một chiều giao dịch."
+  },
+  {
+   "q": "Nạp Tối Thiểu IC Markets Là Bao Nhiêu?",
+   "a": "Theo bảng tài khoản chính thức của IC Markets Global, Standard, Raw Spread và cTrader Raw hiện không yêu cầu mức nạp tối thiểu. Nhiều hướng dẫn cũ vẫn ghi mức $200 — đây là con số trước đây. Raw Pro có ngưỡng vốn cao hơn, khoảng $5.000, trong khi Raw Pro+ hướng đến tài khoản vốn rất lớn với mức khoảng $100.000. Điều kiện thực tế nên được kiểm tra lại trong Client Portal."
+  },
+  {
+   "q": "IC Markets Đổi Tên Thành IC, Tài Khoản Có Đổi Không?",
+   "a": "Không phải mở lại tài khoản chỉ vì IC Markets đổi nhận diện thành IC. Thương hiệu và domain được cập nhật trong năm 2026, trong khi hệ thống tài khoản của khách hàng tiếp tục được duy trì. Tuy nhiên, tên hiển thị, logo và giao diện Client Portal có thể khác so với các hướng dẫn hoặc ảnh chụp cũ."
+  },
+  {
+   "q": "Loại Tài Khoản IC Markets Nào Được Hoàn Phí Nhiều Nhất?",
+   "a": "Theo bảng chương trình Backcom được dùng trong bài này, Standard có mức hoàn tham khảo khoảng $4/lot, Raw Spread khoảng $2/lot, Raw Pro khoảng $0.85/lot và Raw Pro+ khoảng $0.55/lot với nhóm Forex/kim loại đủ điều kiện. Tiền hoàn được xử lý về ví BackComTrader theo lịch thanh toán của chương trình."
+  }
+ ],
+ "related": [
+  "vao-cac-san-bang-1-1-1-1",
+  "the5ers-review",
+  "quan-ly-rui-ro-trade-quy"
+ ],
+ "alternates": {
+  "vi": "/vi/cac-loai-tai-khoan-ic-markets",
+  "en": "/en/ic-markets-account-types"
+ },
+ "blocks": [
+  "faq",
+  "table",
+  "top-brokers"
+ ],
+ "source": "https://backcom.io/vi/cac-loai-tai-khoan-ic-markets",
+ "listReadingMinutes": 17,
+ "images": [
+  "/assets/img/posts/uploads/2026/09/tai-khoan-standard-ic-markets-spread-cong-markup-1024x576.webp",
+  "/assets/img/posts/uploads/2026/09/tai-khoan-raw-spread-ic-markets-0-pip-commission-1024x576.webp",
+  "/assets/img/posts/uploads/2026/09/tai-khoan-ctrader-raw-raw-pro-raw-pro-plus-1024x576.webp",
+  "/assets/img/posts/uploads/2026/09/nen-chon-tai-khoan-ic-markets-nao-theo-ho-so-trader-1024x576.webp",
+  "/assets/img/posts/uploads/2026/01/exness.webp",
+  "/assets/img/posts/uploads/2025/12/xm.webp",
+  "/assets/img/posts/uploads/2025/05/hfm.webp",
+  "/assets/img/posts/uploads/2026/03/idQAXq_VIl_logos.webp",
+  "/assets/img/posts/uploads/2026/08/ICMarkets.webp",
+  "/assets/img/posts/uploads/2026/04/vtmarkets.webp",
+  "/assets/img/posts/uploads/2026/04/ec-markets.webp",
+  "/assets/img/posts/uploads/2025/12/ultima.webp"
+ ],
+ "rating": {
+  "score": 0,
+  "count": 0
+ }
+}

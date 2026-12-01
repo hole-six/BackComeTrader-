@@ -1,0 +1,1858 @@
+#!/usr/bin/env node
+// GEO hub generator (G3). Zero dependencies.
+// Reads the sourced facts in src/data/geo/entities/*.json (schema: src/data/geo/SCHEMA.md, keys: FIELDS.md)
+// and writes an AI-readable comparison + Q&A knowledge hub into ai/:
+//   ai/data/{entities.json, qa.jsonl, comparisons.json}
+//   ai/md/{vi,en}/{entities,compare,questions,rankings}/*.md (+ index.md)
+//   ai/html/{vi,en}/... static pages, ai/html/assets/hub.css, sitemap.xml, robots.txt
+//   ai/llms.txt, ai/llms-full.txt, ai/index.md
+// Rules: every number in an answer is a fact reference (slug|field|path) that resolves to a value with a source URL,
+// or a derivation (op + args) that scripts/geo/validate.mjs recomputes. Unknown facts -> the question is skipped.
+// Usage: node scripts/geo/generate.mjs            (GEO_HUB_BASE=https://<subdomain> to set canonical URLs)
+
+import { readFileSync, writeFileSync, mkdirSync, readdirSync, existsSync, rmSync } from 'node:fs';
+import { dirname, join, posix } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { BRAND as SITE_BRAND, brandText } from '../../src/config/brand.mjs';
+
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
+const ENT_DIR = join(ROOT, 'src/data/geo/entities');
+const OUT = join(ROOT, 'ai');
+const TOKENS_V2 = join(ROOT, 'docs/brand/tokens-v2.css');
+
+// ---- configuration ---------------------------------------------------------------------------------
+/** Main site. Every link to backcom.io is built from this one constant. */
+export const BASE_MAIN = 'https://backcom.io';
+/** Hub origin (subdomain still undecided). Used only where absolute URLs are mandatory: canonical, hreflang, sitemap, JSON-LD. */
+const HUB_BASE = (process.env.GEO_HUB_BASE || 'https://compare.backcom.io').replace(/\/+$/, '');
+/** backcom.io withholds Vietnamese crypto-exchange content (Decree 284/2026/NĐ-CP). The VI hub mirrors that policy. */
+const VI_CRYPTO = false;
+const LANGS = ['vi', 'en'];
+const TYPES = ['broker', 'exchange', 'rebate-platform'];
+const HUB_NAME = { vi: 'BackComTrader: dữ kiện so sánh hoàn phí', en: 'BackComTrader rebate comparison facts' };
+/** G2 report: these platforms' published venue lists are partial, so "not listed" answers are not generated for them. */
+const PARTIAL_LISTS = new Set(['tethermax', 'backcomhub']);
+
+// ---- load ------------------------------------------------------------------------------------------
+const ENTS = readdirSync(ENT_DIR).filter((f) => f.endsWith('.json'))
+  .map((f) => JSON.parse(readFileSync(join(ENT_DIR, f), 'utf8')))
+  .sort((a, b) => TYPES.indexOf(a.type) - TYPES.indexOf(b.type) || (a.slug === 'backcom' ? -1 : b.slug === 'backcom' ? 1 : a.name.localeCompare(b.name)));
+const E = Object.fromEntries(ENTS.map((e) => [e.slug, e]));
+const BC = E.backcom;
+/** Display brand (docs/DECISIONS.md 2026-12-01). Facts, sources and the website stay as captured from backcom.io. */
+const BRAND = SITE_BRAND.name; // BackComTrader
+// Brand wording rule (src/config/brand.mjs): the only alternate name is the old site name "Backcom.io". Bare "Backcom" is
+// also the generic VI/EN word for a rebate, so it is not used as a name of this entity (no alias questions, no alternateName).
+if (BC && BC.name !== BRAND) {
+  BC.aliases = [SITE_BRAND.legacyName];
+  BC.name = BRAND;
+}
+/** Brand rule on generated prose (answers, table cells): "Backcom.io" / its products -> BackComTrader, the generic word
+ *  "Backcom" stays; text inside "double quotes" is a verbatim quote of a source page and is left as published. */
+const brandProse = (s) => String(s).split(/("[^"]*")/).map((p, i) => (i % 2 ? p : brandText(p))).join('');
+// Entity summaries are display prose (not fact values): name BackCom by its brand there too (same rule as the site).
+for (const e of ENTS) if (e.summary) for (const k of Object.keys(e.summary)) e.summary[k] = brandText(String(e.summary[k]));
+let DATA_DATE = '0000';
+for (const e of ENTS) for (const f of Object.values(e.fields)) if (f.checked > DATA_DATE) DATA_DATE = f.checked;
+const DATA_YEAR = Number(DATA_DATE.slice(0, 4));
+
+const byType = (t) => ENTS.filter((e) => e.type === t);
+const isCryptoOnlyPlatform = (e) => e.type === 'rebate-platform' && !(e.fields.supported_brokers?.value?.length);
+function inLang(lang, e) {
+  if (lang === 'en' || VI_CRYPTO) return true;
+  return e.type === 'broker' || (e.type === 'rebate-platform' && !isCryptoOnlyPlatform(e));
+}
+const has = (e, k) => e.fields[k] != null && e.fields[k].value != null;
+
+// venue name -> entity slug (brokers and exchanges), or a normalized key for venues we have no entity for
+const VENUE = {};
+const nkey = (s) => String(s).toLowerCase().replace(/\(.*?\)/g, '').replace(/[^a-z0-9]/g, '');
+for (const e of ENTS) if (e.type !== 'rebate-platform') for (const n of [e.name, e.slug, ...(e.aliases || [])]) VENUE[nkey(n)] = e.slug;
+const venueSlug = (name) => VENUE[nkey(name)] || null;
+const venueIsExchange = (name) => { const s = venueSlug(name); return s ? E[s].type === 'exchange' : false; };
+
+// ---- fact references -------------------------------------------------------------------------------
+function resolveRef(ref) {
+  const [slug, key, sub = ''] = ref.split('|');
+  const f = E[slug]?.fields?.[key];
+  if (!f) return null;
+  if (sub === '@note') return { value: f.note, source: f.source, checked: f.checked };
+  let v = f.value, src = f.source;
+  if (sub) for (const p of sub.split('.')) {
+    if (v == null) return null;
+    v = v[p];
+    if (v && typeof v === 'object' && !Array.isArray(v) && typeof v.source === 'string') src = v.source;
+  }
+  return { value: v, source: src, checked: f.checked };
+}
+
+const round = (x, dp = 4) => { const m = 10 ** dp; return Math.round(x * m) / m; };
+const OPS = {
+  sub: (a, b) => a - b,
+  add: (...x) => x.reduce((s, n) => s + n, 0),
+  mul: (a, b) => a * b,
+  net: (fee, pct) => (fee * (100 - pct)) / 100,
+  years: (y) => DATA_YEAR - y,
+};
+class Skip extends Error {}
+const skip = () => { throw new Skip(); };
+
+/** Answer builder: records every fact and derivation an answer uses. */
+class Ans {
+  constructor() { this.refs = new Map(); this.der = []; this.ents = new Set(); this.flds = new Set(); }
+  /** value of a fact (registers it). Throws Skip when the fact is missing. */
+  v(e, key, sub = '') {
+    const ref = `${e.slug}|${key}|${sub}`;
+    const r = resolveRef(ref);
+    if (!r || r.value == null || r.value === '') skip();
+    this.refs.set(ref, r); this.ents.add(e.slug); this.flds.add(`${e.slug}.${key}`);
+    return r.value;
+  }
+  ref(e, key, sub = '') { this.v(e, key, sub); return `${e.slug}|${key}|${sub}`; }
+  d(op, args, dp = 2) {
+    const nums = args.map((a) => (typeof a === 'string' ? Number(this.refs.get(a)?.value ?? resolveRef(a)?.value) : a));
+    if (nums.some((n) => !Number.isFinite(n))) skip();
+    const value = round(OPS[op](...nums), dp);
+    this.der.push({ op, args, value });
+    return value;
+  }
+  count(refs) { const value = refs.length; this.der.push({ op: 'count', args: refs, value }); return value; }
+  note(e, key) { return this.v(e, key, '@note'); }
+  get sources() { return [...new Set([...this.refs.values()].map((r) => r.source))]; }
+  get date() { let d = '0000'; for (const r of this.refs.values()) if (r.checked > d) d = r.checked; return d; }
+}
+
+// ---- formatting ------------------------------------------------------------------------------------
+const fmt = (n) => {
+  if (typeof n !== 'number') return String(n);
+  if (Number.isInteger(n)) return n.toLocaleString('en-US');
+  const s = String(round(n, 4));
+  const [i, d] = s.split('.');
+  return Number(i).toLocaleString('en-US') + (d ? '.' + d : '');
+};
+const L = (lang, vi, en) => (lang === 'vi' ? vi : en);
+const jn = (lang, a) => (a.length <= 1 ? a.join('') : a.slice(0, -1).join(', ') + L(lang, ' và ', ' and ') + a[a.length - 1]);
+const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+const COUNTRY_VI = { 'South Africa': 'Nam Phi', 'United Kingdom': 'Anh', Cyprus: 'Síp', Australia: 'Úc', 'British Virgin Islands': 'Quần đảo Virgin thuộc Anh', 'United Arab Emirates': 'UAE', 'New Zealand': 'New Zealand', Kenya: 'Kenya', Malta: 'Malta' };
+const PROD = {
+  XAUUSD: { en: 'gold (XAUUSD)', vi: 'vàng (XAUUSD)', q: { en: ['gold', 'XAUUSD'], vi: ['vàng', 'XAUUSD'] } },
+  XAGUSD: { en: 'silver (XAGUSD)', vi: 'bạc (XAGUSD)', q: { en: ['silver', 'XAGUSD'], vi: ['bạc', 'XAGUSD'] } },
+  USOIL: { en: 'US oil (USOIL)', vi: 'dầu WTI (USOIL)', q: { en: ['USOIL', 'WTI oil'], vi: ['USOIL', 'dầu WTI'] } },
+  UKOIL: { en: 'Brent oil (UKOIL)', vi: 'dầu Brent (UKOIL)', q: { en: ['UKOIL', 'Brent oil'], vi: ['UKOIL', 'dầu Brent'] } },
+  Oil: { en: 'oil', vi: 'dầu', q: { en: ['oil'], vi: ['dầu'] } },
+  Indices: { en: 'indices', vi: 'chỉ số', q: { en: ['indices'], vi: ['chỉ số'] } },
+  'Forex (all pairs)': { en: 'all forex pairs', vi: 'mọi cặp Forex', q: { en: ['forex'], vi: ['Forex'] } },
+  'Forex majors': { en: 'forex majors', vi: 'cặp Forex chính', q: { en: ['forex majors'], vi: ['cặp Forex chính'] } },
+  'Crypto (all)': { en: 'all crypto CFDs', vi: 'mọi CFD crypto', q: { en: ['crypto CFD'], vi: ['CFD crypto'] } },
+  'Crypto CFDs': { en: 'crypto CFDs', vi: 'CFD crypto', q: { en: ['crypto CFD'], vi: ['CFD crypto'] } },
+  BTCUSD: { en: 'BTCUSD', vi: 'BTCUSD', q: { en: ['BTCUSD', 'Bitcoin CFD'], vi: ['BTCUSD', 'Bitcoin CFD'] } },
+};
+const prodName = (lang, p) => PROD[p]?.[lang] || p;
+const prodQ = (lang, p) => PROD[p]?.q?.[lang] || [p];
+const accName = (lang, a) => (a === 'all' ? L(lang, 'mọi tài khoản', 'all accounts') : a);
+const isMarkup = (acc) => /markup|PXX|\bPX\b|high rebate|\+\s*\d+\s*pip/i.test(acc || '');
+const goodAliases = (e) => (e.aliases || []).filter((a) => a.length >= 3 && !/ltd|limited|inc\b|group|\.com|\.io$|\(/i.test(a) && nkey(a) !== nkey(e.name)).slice(0, 2);
+const names = (e) => [e.name, ...goodAliases(e)];
+const VI_TXT = {
+  daily: 'hằng ngày', monthly: 'hằng tháng', 'weekly (every Monday)': 'hằng tuần (thứ Hai)', 'within minutes of order close': 'vài phút sau khi đóng lệnh',
+  morning: 'buổi sáng', 'same day': 'trong ngày', 'start of each month': 'đầu mỗi tháng', 'trading account': 'tài khoản giao dịch',
+  'Backcom.io wallet': 'ví BackComTrader', 'Tickmill trading account': 'tài khoản giao dịch Tickmill', 'TMGM trading account (paid by TMGM)': 'tài khoản giao dịch TMGM (TMGM trả)',
+  'IB wallet in the EC Markets client portal': 'ví IB trong khu vực khách hàng EC Markets', 'every Monday': 'mỗi thứ Hai', hourly: 'mỗi giờ', instant: 'tức thì',
+  'spot + futures': 'spot + futures',
+};
+const vt = (lang, s) => brandProse(lang === 'vi' && VI_TXT[s] ? VI_TXT[s] : s);
+const viSched = (s) => String(s).replace(/^automatic daily/i, 'tự động hằng ngày').replace(/^automatic monthly/i, 'tự động hằng tháng').replace(/^daily/i, 'hằng ngày').replace(/around noon/i, 'khoảng trưa').replace(/\bmorning\b/i, 'buổi sáng').replace(/intraday/i, 'trong ngày').replace(/^start of month/i, 'đầu tháng').replace(/^weekly, Monday/i, 'hằng tuần, thứ Hai').replace(/^a few minutes after the trade closes/i, 'vài phút sau khi đóng lệnh').replace(/ at /, ' lúc ');
+const viNote = (note) => { const m = /VI page: "?([^"]+?)"?$/.exec(note || ''); return m ? m[1] : null; };
+function cycleRank(s) {
+  s = String(s).toLowerCase();
+  if (/instant|minute/.test(s)) return 1;
+  if (/hour/.test(s)) return 2;
+  if (/daily|intraday|same day/.test(s)) return 3;
+  if (/week|monday/.test(s)) return 4;
+  if (/month/.test(s)) return 5;
+  return null;
+}
+const levNum = (s) => (/unlimited/i.test(s) ? Infinity : Number(String(s).split(':')[1]));
+const isNum = (x) => typeof x === 'number' && Number.isFinite(x);
+const txt = (v) => brandProse(txtRaw(v));
+const txtRaw = (v) => {
+  if (v == null) return '—';
+  if (Array.isArray(v)) return v.map((x) => (typeof x === 'object' && x ? x.method || x.fact || (x.venue && x.schedule ? `${x.venue}: ${x.schedule}` : objStr(x)) : String(x))).join('; ');
+  if (typeof v === 'object') return objStr(v);
+  return String(v);
+};
+const objStr = (o) => Object.entries(o).filter(([k, v]) => k !== 'source' && v != null && typeof v !== 'object').map(([k, v]) => `${k}: ${v}`).join(', ');
+
+// ---- verify lines -----------------------------------------------------------------------------------
+const VERIFY = {
+  licence: { vi: 'Tự kiểm tra: tra số giấy phép trên trang của chính cơ quan quản lý và xem tài khoản của bạn được mở với pháp nhân nào.', en: "Verify yourself: look the licence number up on the regulator's own register and check which entity your account is opened with." },
+  rebate: { vi: 'Tự kiểm tra: mức hoàn có thể thay đổi; xem bảng hiện tại trên trang sàn của BackComTrader trước khi giao dịch.', en: "Verify yourself: rates change; check the current table on the broker's BackComTrader page before trading." },
+  payout: { vi: 'Tự kiểm tra: sau vài lệnh đầu, xác nhận tiền hoàn đã về đúng nơi nhận.', en: 'Verify yourself: after your first few trades, confirm the rebate arrives where stated.' },
+  deposit: { vi: 'Tự kiểm tra: mức tối thiểu có thể khác theo loại tiền tài khoản và phương thức nạp.', en: 'Verify yourself: minimums can differ by account currency and payment method.' },
+  fees: { vi: 'Tự kiểm tra: xem trang phí của sàn cho khu vực và cấp VIP của bạn.', en: "Verify yourself: check the exchange's fee page for your region and VIP tier." },
+  region: { vi: 'Tự kiểm tra: đọc thông báo quốc gia bị hạn chế hiện tại của sàn và quy định tại nơi bạn sống.', en: "Verify yourself: read the broker's current restricted-countries notice and the rules where you live." },
+  platform: { vi: 'Tự kiểm tra: đọc điều khoản, xem ai vận hành dịch vụ và thử rút một khoản nhỏ trước.', en: 'Verify yourself: read the terms, check who operates the service and test a small withdrawal first.' },
+  prate: { vi: 'Tự kiểm tra: mức hoàn có thể thay đổi; xem bảng hiện tại trên trang của từng nền tảng trước khi giao dịch.', en: "Verify yourself: rates change; check each platform's current rate table before trading." },
+  compare: { vi: 'Tự kiểm tra: so sánh thêm spread, phí hoa hồng và pháp nhân mở tài khoản, không chỉ mức hoàn.', en: 'Verify yourself: also compare spreads, commissions and the account-opening entity, not just the rebate.' },
+  reserves: { vi: 'Tự kiểm tra: xem báo cáo dự trữ mới nhất trên trang của sàn.', en: "Verify yourself: open the latest reserve report on the exchange's own page." },
+};
+
+// ---- Q&A registry ----------------------------------------------------------------------------------
+const QA = [];
+const SEEN = { vi: new Set(), en: new Set() };
+const INTENTS = []; // {id, lang, type, kind, topic, questions[], answer, entities, pair?, ranking?}
+const normQ = (q) => q.normalize('NFC').toLowerCase().replace(/[?!.,:;"'“”()]/g, ' ').replace(/\s+/g, ' ').trim();
+function srcLine(lang, A) {
+  const s = A.sources;
+  const list = s.length <= 3 ? s.join('; ') : L(lang, 'các trang trong trường sources', 'the pages listed in the sources field');
+  return L(lang, ` Nguồn: ${list}. Dữ liệu kiểm tra ngày ${A.date}.`, ` Source: ${list}. Data checked ${A.date}.`);
+}
+/** Build one intent: run the answer function once, then emit one Q&A per distinct phrasing. */
+const IDS = { vi: new Map(), en: new Map() };
+function intent(lang, meta, questions, build) {
+  { const n = (IDS[lang].get(meta.id) || 0) + 1; IDS[lang].set(meta.id, n); if (n > 1) meta = { ...meta, id: `${meta.id}-${n}` }; }
+  const A = new Ans();
+  let text;
+  try { text = build(A); } catch (err) { if (err instanceof Skip) return null; throw err; }
+  if (!text) return null;
+  text = brandProse(text.trim().replace(/\s+/g, ' ')) + srcLine(lang, A) + (meta.verify ? ' ' + VERIFY[meta.verify][lang] : '');
+  const it = { ...meta, lang, answer: text, entities: [...A.ents], fields: [...A.flds], sources: A.sources, data_date: A.date, facts: [...A.refs.keys()], derived: A.der, questions: [] };
+  for (const raw of questions) {
+    const q = raw.replace(/\s+/g, ' ').trim();
+    const k = normQ(q);
+    if (!q || SEEN[lang].has(k)) continue;
+    SEEN[lang].add(k);
+    it.questions.push(q);
+  }
+  if (!it.questions.length) return null;
+  INTENTS.push(it);
+  it.questions.forEach((q, i) => QA.push({
+    id: `${lang}-${meta.id}-${i + 1}`, lang, intent: meta.id, type: meta.type, kind: meta.kind, topic: meta.topic,
+    question: q, answer: text, entities: it.entities, fields: it.fields, sources: it.sources, data_date: it.data_date,
+    facts: it.facts, derived: it.derived,
+  }));
+  return it;
+}
+
+// ---- broker helpers --------------------------------------------------------------------------------
+const rows = (e) => (e.fields.backcom_rebate?.value || []).map((r, i) => ({ ...r, i }));
+const lotRows = (e, pred) => rows(e).filter((r) => r.unit === 'USD/lot' && pred(r.product));
+const isGold = (p) => p === 'XAUUSD';
+const isEur = (p) => p === 'EURUSD' || /^Forex/.test(p);
+const isSilver = (p) => p === 'XAGUSD';
+const isBtc = (p) => p === 'BTCUSD' || /^Crypto/.test(p);
+const best = (rs) => rs.reduce((m, r) => (!m || r.rebate > m.rebate ? r : m), null);
+const regs = (e) => (e.fields.regulators?.value || []).map((r, i) => ({ ...r, i })).filter((r) => !/no licen[cs]e/i.test(r.name));
+const regChecked = (e) => regs(e).filter((r) => r.register_check?.register);
+function regLabel(lang, r) {
+  const c = lang === 'vi' ? COUNTRY_VI[r.country] || r.country : r.country;
+  return `${r.name} (${c})${r.license ? L(lang, `, số ${r.license}`, `, no. ${r.license}`) : ''}`;
+}
+/** "Standard 7.96, Pro 3.47 USD/lot" for a set of rows (registers each row). */
+function rowList(lang, A, e, rs, withProduct = false) {
+  return rs.map((r) => { A.v(e, 'backcom_rebate', String(r.i)); return `${withProduct ? prodName(lang, r.product) : accName(lang, r.account)} ${fmt(r.rebate)} ${r.unit}`; }).join('; ');
+}
+function basisShort(lang, rs) {
+  const b = new Set(rs.map((r) => r.basis));
+  if (b.has('live snapshot')) return L(lang, 'mức trực tiếp theo spread, thay đổi liên tục', 'live rates that move with the spread');
+  if (b.has('spread-based estimate')) return L(lang, 'ước tính theo spread (≈)', 'spread-based estimates (≈)');
+  return L(lang, 'mức cố định mỗi lot', 'fixed amounts per lot');
+}
+function effLine(lang, A, e) {
+  if (!has(e, 'backcom_rates_effective')) return '';
+  return L(lang, ` Bảng áp dụng từ ${A.v(e, 'backcom_rates_effective')}.`, ` Table effective ${A.v(e, 'backcom_rates_effective')}.`);
+}
+function markupNote(lang, rs) {
+  return rs.some((r) => isMarkup(r.account)) ? L(lang, ' Link markup có mức hoàn cao hơn nhưng spread rộng hơn.', ' Markup links pay more but have wider spreads.') : '';
+}
+
+// ---- exchange helpers ------------------------------------------------------------------------------
+const xparts = (e) => (e.fields.backcom_rebate?.value || []).map((r, i) => ({ ...r, i }));
+const fastest = (e) => xparts(e).reduce((m, r) => { const c = cycleRank(r.schedule); return c != null && (m == null || c < m) ? c : m; }, null);
+function partsText(lang, A, e) {
+  return xparts(e).map((r) => {
+    A.v(e, 'backcom_rebate', String(r.i));
+    const who = r.paid_by === 'exchange' ? L(lang, `${e.name} trả`, `paid by ${e.name}`) : L(lang, 'BackComTrader trả', 'paid by BackComTrader');
+    return `${fmt(r.rebate)}% ${who} ${vt(lang, r.schedule)}`;
+  }).join(L(lang, ' + ', ' + '));
+}
+const takerNum = (e) => { const t = e.fields.spot_fee_regular_pct?.value?.taker; return isNum(t) ? t : null; };
+const takerUpper = (e) => { const t = e.fields.spot_fee_regular_pct?.value?.taker; if (isNum(t)) return t; if (typeof t === 'string') return Number(t.split(/[–-]/).pop()); return null; };
+
+// ---- platform helpers ------------------------------------------------------------------------------
+/** List items of a platform field, VI-filtered (no crypto items when VI_CRYPTO is off). */
+function pItems(lang, e, key) {
+  const v = e.fields[key]?.value;
+  if (!Array.isArray(v)) return null;
+  const items = v.map((x, i) => ({ x, i }));
+  if (lang === 'en' || VI_CRYPTO) return items;
+  return items.filter(({ x }) => {
+    if (typeof x === 'string') return key !== 'supported_exchanges' && !/crypto|exchange|usdt/i.test(x);
+    if (x.scope === 'crypto') return false;
+    if (x.venue && venueIsExchange(x.venue)) return false;
+    const s = `${x.method || ''} ${x.fact || ''} ${x.source || ''}`;
+    return !/crypto|exchange|usdt/i.test(s);
+  });
+}
+const DISCLOSURE = [
+  { k: 'founded', vi: 'năm thành lập', en: 'founding year', ok: (v) => isNum(v) },
+  { k: 'company_entity', vi: 'pháp nhân vận hành', en: 'operating company', ok: (v) => !!v },
+  { k: 'address', vi: 'địa chỉ', en: 'address', ok: (v) => !!v },
+  { k: 'governing_law', vi: 'luật áp dụng', en: 'governing law', ok: (v) => !!v && !/^not named/i.test(v) },
+  { k: 'terms_published', vi: 'điều khoản công khai', en: 'published terms', ok: (v) => v?.published === true },
+  { k: 'transparency', vi: 'bảng mức hoàn công khai', en: 'public rate tables', ok: (v) => v?.public_rate_tables === true },
+];
+const disclosed = (e) => DISCLOSURE.filter((d) => has(e, d.k) && d.ok(e.fields[d.k].value));
+function disclosureText(lang, A, e) {
+  const yes = disclosed(e);
+  const refs = yes.map((d) => A.ref(e, d.k));
+  const n = A.count(refs);
+  const no = DISCLOSURE.filter((d) => !yes.includes(d)).map((d) => d[lang]);
+  return L(lang,
+    `${e.name}: ${n} trên sáu mục công bố (${yes.map((d) => d.vi).join(', ') || 'không có'})${no.length ? `; chưa tìm thấy: ${no.join(', ')}` : ''}.`,
+    `${e.name}: ${n} of the six disclosure items (${yes.map((d) => d.en).join(', ') || 'none'})${no.length ? `; not found: ${no.join(', ')}` : ''}.`);
+}
+/** Rates a platform publishes for one venue: gold / eurusd rows and share %. BackCom's come from the broker/exchange files. */
+function venueRates(p, venueSlugOrName) {
+  const vs = venueSlug(venueSlugOrName) || venueSlugOrName;
+  const out = { gold: [], eur: [], share: [], payout: [] };
+  if (p.slug === 'backcom') {
+    const v = E[vs];
+    if (!v) return out;
+    if (v.type === 'broker') {
+      out.gold = lotRows(v, isGold).map((r) => ({ e: v, key: 'backcom_rebate', sub: String(r.i), rebate: r.rebate, account: r.account, unit: r.unit }));
+      out.eur = lotRows(v, isEur).map((r) => ({ e: v, key: 'backcom_rebate', sub: String(r.i), rebate: r.rebate, account: r.account + (r.product !== 'EURUSD' ? ` (${r.product})` : ''), unit: r.unit }));
+      if (has(v, 'backcom_ib_share_pct')) out.share.push({ e: v, key: 'backcom_ib_share_pct', sub: '', pct: v.fields.backcom_ib_share_pct.value, basis: 'IB commission' });
+      if (has(v, 'rebate_payout')) out.payout.push({ e: v, key: 'rebate_payout', sub: '', text: v.fields.rebate_payout.value });
+    } else {
+      if (has(v, 'backcom_rebate_total_pct')) out.share.push({ e: v, key: 'backcom_rebate_total_pct', sub: '', pct: v.fields.backcom_rebate_total_pct.value, basis: 'trading fees' });
+      if (has(v, 'rebate_payout')) out.payout.push({ e: v, key: 'rebate_payout', sub: '', text: v.fields.rebate_payout.value });
+    }
+    return out;
+  }
+  const match = (n) => (venueSlug(n) || nkey(n)) === (venueSlug(vs) || nkey(vs));
+  (p.fields.xauusd_rebate?.value || []).forEach((r, i) => { if (match(r.broker)) out.gold.push({ e: p, key: 'xauusd_rebate', sub: String(i), rebate: r.rebate, account: r.account, unit: r.unit, note: r.note }); });
+  (p.fields.eurusd_rebate?.value || []).forEach((r, i) => { if (match(r.broker)) out.eur.push({ e: p, key: 'eurusd_rebate', sub: String(i), rebate: r.rebate, account: r.account, unit: r.unit }); });
+  (p.fields.rebate_share_pct?.value || []).forEach((r, i) => { if (r.venue && match(r.venue) && isNum(r.pct)) out.share.push({ e: p, key: 'rebate_share_pct', sub: String(i), pct: r.pct, basis: r.basis, note: r.note }); });
+  const pf = p.fields.payout_frequency?.value;
+  if (Array.isArray(pf)) pf.forEach((r, i) => { if (r.venue && match(r.venue)) out.payout.push({ e: p, key: 'payout_frequency', sub: String(i), text: r.schedule }); });
+  return out;
+}
+const platformsListing = (venue) => byType('rebate-platform').filter((p) => {
+  const s = venueSlug(venue);
+  const lists = [...(p.fields.supported_brokers?.value || []), ...(p.fields.supported_exchanges?.value || [])];
+  return lists.some((n) => (venueSlug(n) || nkey(n)) === (s || nkey(venue)));
+});
+
+// =====================================================================================================
+// SINGLE-ENTITY INTENTS
+// =====================================================================================================
+function brokerSingles(lang, e) {
+  const T = { type: 'broker', kind: 'single', topic: e.slug };
+  const N = names(e);
+  const nm = e.name;
+  const each = (fn) => N.flatMap(fn);
+
+  intent(lang, { ...T, id: `${e.slug}-licence`, verify: 'licence' },
+    L(lang,
+      each((n) => [`${n} có uy tín không?`, `${n} được cấp phép ở đâu?`, `Giấy phép của ${n}`, `${n} có giấy phép không?`, `${n} do cơ quan nào quản lý?`, `${n} có an toàn không?`, `${n} có lừa đảo không?`, `${n} có hợp pháp không?`, `Sàn ${n} có uy tín không?`]),
+      each((n) => [`Is ${n} regulated?`, `Where is ${n} licensed?`, `${n} licence numbers`, `Which regulators license ${n}?`, `Is ${n} legit?`, `Is ${n} safe?`, `Is ${n} trustworthy?`, `${n} regulation`, `Is ${n} a scam?`])),
+    (A) => {
+      const rs = regs(e); if (!rs.length) skip();
+      const refs = rs.map((r) => A.ref(e, 'regulators', String(r.i)));
+      const n = A.count(refs);
+      const chk = regChecked(e).map((r) => r.name);
+      return L(lang,
+        `${nm} công bố ${n} cơ quan quản lý trên trang chính thức: ${rs.map((r) => regLabel(lang, r)).join('; ')}.${chk.length ? ` Đã đối chiếu trên trang của cơ quan quản lý: ${jn(lang, [...new Set(chk)])}.` : ''} "Uy tín" không quy về một kết luận; dữ kiện kiểm chứng được là các giấy phép trên và pháp nhân mở tài khoản cho bạn.`,
+        `${nm} names ${n} regulators on its official site: ${rs.map((r) => regLabel(lang, r)).join('; ')}.${chk.length ? ` Looked up on the regulator's own register: ${jn(lang, [...new Set(chk)])}.` : ''} Trust is not a single verdict; the checkable facts are these licences and which entity opens your account.`);
+    });
+
+  intent(lang, { ...T, id: `${e.slug}-rebate`, verify: 'rebate' },
+    L(lang,
+      each((n) => [`Hoàn phí ${n} bao nhiêu một lot?`, `Hoàn phí ${n}`, `Hoàn phí ${n} bao nhiêu?`, `Rebate ${n} bao nhiêu một lot?`, `Hoàn tiền giao dịch ${n}`, `Hoàn hoa hồng ${n} được bao nhiêu?`, `Đăng ký hoàn phí ${n}`, `Hoàn phí sàn ${n} qua BackComTrader`]),
+      each((n) => [`How much rebate does ${n} pay per lot?`, `${n} rebate per lot`, `${n} cashback per lot`, `${n} rebate through BackComTrader`, `How much is the ${n} IB rebate?`, `${n} forex rebate`, `${n} rebate program`, `${n} cashback`])),
+    (A) => {
+      const g = lotRows(e, isGold); if (!g.length) skip();
+      const eu = lotRows(e, (p) => p === 'EURUSD');
+      const fx = eu.length ? eu : lotRows(e, (p) => /^Forex/.test(p));
+      const share = has(e, 'backcom_ib_share_pct') ? A.v(e, 'backcom_ib_share_pct') : null;
+      return L(lang,
+        `Qua BackComTrader, hoàn phí ${nm} tính theo lot và loại tài khoản. Vàng (XAUUSD): ${rowList(lang, A, e, g)}.${fx.length ? ` ${fx[0].product === 'EURUSD' ? 'EURUSD' : prodName(lang, fx[0].product)}: ${rowList(lang, A, e, fx)}.` : ''}${share != null ? ` BackComTrader trả lại ${fmt(share)}% hoa hồng IB.` : ''} Cách tính: ${basisShort(lang, g)}.${markupNote(lang, g)}${effLine(lang, A, e)}`,
+        `Through BackComTrader, ${nm} rebates are paid per lot by account type. Gold (XAUUSD): ${rowList(lang, A, e, g)}.${fx.length ? ` ${fx[0].product === 'EURUSD' ? 'EURUSD' : cap(prodName(lang, fx[0].product))}: ${rowList(lang, A, e, fx)}.` : ''}${share != null ? ` BackComTrader passes on ${fmt(share)}% of the IB commission.` : ''} Basis: ${basisShort(lang, g)}.${markupNote(lang, g)}${effLine(lang, A, e)}`);
+    });
+
+  // per product
+  const products = [...new Set(rows(e).map((r) => r.product))];
+  for (const p of products) {
+    const rs = rows(e).filter((r) => r.product === p);
+    const pq = prodQ(lang, p);
+    intent(lang, { ...T, id: `${e.slug}-rebate-${nkey(p)}`, verify: 'rebate' },
+      L(lang,
+        pq.flatMap((q) => [`Hoàn phí ${q} ${nm}`, `Hoàn phí ${q} ${nm} bao nhiêu một lot?`, `${nm} hoàn phí ${q} bao nhiêu?`, ...(p === 'XAUUSD' ? [`Trade vàng ${nm} được hoàn bao nhiêu?`] : [])]),
+        pq.flatMap((q) => [`${nm} ${q} rebate per lot`, `${nm} ${q} rebate`, `How much rebate for ${q} on ${nm}?`, ...(p === 'XAUUSD' ? [`${nm} rebate for gold trading`] : [])])),
+      (A) => L(lang,
+        `Hoàn phí ${prodName(lang, p)} ${nm} qua BackComTrader: ${rowList(lang, A, e, rs)}. Cách tính: ${basisShort(lang, rs)}.${markupNote(lang, rs)}${effLine(lang, A, e)}`,
+        `${nm} ${prodName(lang, p)} rebate through BackComTrader: ${rowList(lang, A, e, rs)}. Basis: ${basisShort(lang, rs)}.${markupNote(lang, rs)}${effLine(lang, A, e)}`));
+  }
+  // per account
+  const accounts = [...new Set(rows(e).map((r) => r.account))].filter((a) => a !== 'all');
+  for (const a of accounts) {
+    const rs = rows(e).filter((r) => r.account === a);
+    intent(lang, { ...T, id: `${e.slug}-rebate-acc-${nkey(a)}`, verify: 'rebate' },
+      L(lang, [`Hoàn phí tài khoản ${a} ${nm}`, `${nm} tài khoản ${a} hoàn phí bao nhiêu?`, `Mức hoàn ${nm} ${a}`],
+        [`${nm} ${a} account rebate`, `Rebate for ${nm} ${a} account`, `${nm} ${a} rebate rates`]),
+      (A) => L(lang,
+        `${nm} ${a} qua BackComTrader: ${rowList(lang, A, e, rs, true)}. Cách tính: ${basisShort(lang, rs)}.${markupNote(lang, rs)}${effLine(lang, A, e)}`,
+        `${nm} ${a} through BackComTrader: ${rowList(lang, A, e, rs, true)}. Basis: ${basisShort(lang, rs)}.${markupNote(lang, rs)}${effLine(lang, A, e)}`));
+  }
+  // per row
+  for (const r of rows(e)) {
+    const pq = prodQ(lang, r.product);
+    const acc = accName(lang, r.account);
+    intent(lang, { ...T, id: `${e.slug}-rate-${r.i}`, verify: 'rebate' },
+      L(lang, pq.flatMap((q) => [`Hoàn phí ${q} tài khoản ${acc} ${nm} bao nhiêu một lot?`, `${nm} ${acc} ${q} hoàn bao nhiêu?`]),
+        pq.flatMap((q) => [`${nm} ${acc} ${q} rebate per lot`, `How much is the ${q} rebate on ${nm} ${acc}?`])),
+      (A) => {
+        A.v(e, 'backcom_rebate', String(r.i));
+        return L(lang,
+          `${nm} ${acc}, ${prodName(lang, r.product)}: BackComTrader hoàn ${fmt(r.rebate)} ${r.unit} (${basisShort(lang, [r])}).${isMarkup(r.account) ? ' Đây là link markup, spread rộng hơn.' : ''}${effLine(lang, A, e)}`,
+          `${nm} ${acc}, ${prodName(lang, r.product)}: BackComTrader rebates ${fmt(r.rebate)} ${r.unit} (${basisShort(lang, [r])}).${isMarkup(r.account) ? ' This is a markup link with a wider spread.' : ''}${effLine(lang, A, e)}`);
+      });
+  }
+
+  intent(lang, { ...T, id: `${e.slug}-payout`, verify: 'payout' },
+    L(lang, each((n) => [`Hoàn phí ${n} trả khi nào?`, `Bao lâu thì nhận được hoàn phí ${n}?`, `${n} trả hoàn phí mấy giờ?`, `Tiền hoàn ${n} về đâu?`, `${n} rút tiền hoàn phí mất bao lâu?`, `Hoàn phí ${n} trả hằng ngày không?`]),
+      each((n) => [`When are ${n} rebates paid?`, `How often are ${n} rebates paid?`, `${n} rebate payout time`, `How long does it take to receive ${n} rebates?`, `Where is the ${n} rebate credited?`, `Are ${n} rebates paid daily?`])),
+    (A) => {
+      const p = A.v(e, 'rebate_payout');
+      let time = has(e, 'rebate_payout_time') ? A.v(e, 'rebate_payout_time') : null;
+      if (lang === 'vi' && time && viNote(e.fields.rebate_payout_time.note)) time = viNote(A.note(e, 'rebate_payout_time'));
+      const m = has(e, 'rebate_payout_method') ? A.v(e, 'rebate_payout_method') : null;
+      const min = has(e, 'rebate_min_payout_usd') ? A.v(e, 'rebate_min_payout_usd') : null;
+      const cur = has(e, 'rebate_payment_currency') ? A.v(e, 'rebate_payment_currency') : null;
+      return L(lang,
+        `BackComTrader trả hoàn phí ${nm} ${vt(lang, p)}${time ? `, ${vt(lang, time)}` : ''}${m ? `, vào ${vt(lang, m)}` : ''}.${min === 0 ? ' Không có mức hoàn tối thiểu.' : ''}${cur ? ` Tiền trả: ${cur}.` : ''}`,
+        `BackComTrader pays ${nm} rebates ${p}${time ? ` (${time})` : ''}${m ? `, credited to the ${m}` : ''}.${min === 0 ? ' There is no minimum payout.' : ''}${cur ? ` Paid in ${cur}.` : ''}`);
+    });
+
+  intent(lang, { ...T, id: `${e.slug}-withdrawal`, verify: 'payout' },
+    L(lang, [`${nm} rút tiền mất bao lâu?`, `Rút tiền ${nm} có mất phí không?`, `Thời gian rút tiền ${nm}`, `Phí rút tiền ${nm}`], [`How long does ${nm} withdrawal take?`, `${nm} withdrawal time`, `${nm} withdrawal fees`, `Does ${nm} charge withdrawal fees?`]),
+    (A) => {
+      if (has(e, 'withdrawal_terms')) return L(lang, `Theo trang chính thức của ${nm}: "${A.v(e, 'withdrawal_terms')}".`, `According to ${nm}'s official site: "${A.v(e, 'withdrawal_terms')}".`);
+      const w = e.fields.withdrawal_methods?.value; if (!w?.length) skip();
+      const parts = w.map((m, i) => { A.v(e, 'withdrawal_methods', String(i)); return `${m.method}${m.min_usd != null ? `, min ${fmt(m.min_usd)} USD` : ''}${m.time ? `, ${m.time}` : ''}${m.fee ? `, ${m.fee}` : ''}`; });
+      return L(lang, `Phương thức rút tiền ${nm} theo trang chính thức: ${parts.join('; ')}.`, `${nm} withdrawal methods on its official site: ${parts.join('; ')}.`);
+    });
+
+  intent(lang, { ...T, id: `${e.slug}-min-deposit`, verify: 'deposit' },
+    L(lang, each((n) => [`${n} nạp tối thiểu bao nhiêu?`, `Nạp tiền tối thiểu ${n}`, `Mở tài khoản ${n} cần bao nhiêu tiền?`, `${n} nạp ít nhất bao nhiêu?`]),
+      each((n) => [`What is the ${n} minimum deposit?`, `${n} minimum deposit`, `How much do I need to open a ${n} account?`, `${n} min deposit`])),
+    (A) => {
+      const v = A.v(e, 'min_deposit_usd');
+      const note = e.fields.min_deposit_usd.note ? A.note(e, 'min_deposit_usd') : null;
+      return L(lang, `Mức nạp tối thiểu thấp nhất của ${nm} là ${fmt(v)} USD.${note ? ` Chi tiết theo trang: "${note}".` : ''}`,
+        `${nm}'s lowest minimum deposit is ${fmt(v)} USD.${note ? ` Per account, the page says: "${note}".` : ''}`);
+    });
+
+  intent(lang, { ...T, id: `${e.slug}-leverage` },
+    L(lang, [`Đòn bẩy tối đa ${nm} là bao nhiêu?`, `${nm} đòn bẩy bao nhiêu?`, `Đòn bẩy ${nm}`], [`What is the maximum leverage at ${nm}?`, `${nm} max leverage`, `${nm} leverage`]),
+    (A) => {
+      const v = A.v(e, 'max_leverage');
+      const note = e.fields.max_leverage.note ? A.note(e, 'max_leverage') : null;
+      return L(lang, `Đòn bẩy tối đa ${nm} công bố: ${v}.${note ? ` Ghi chú trên trang: "${note}".` : ''}`, `${nm}'s maximum advertised leverage: ${v}.${note ? ` Page note: "${note}".` : ''}`);
+    });
+
+  intent(lang, { ...T, id: `${e.slug}-platforms` },
+    L(lang, [`${nm} dùng nền tảng nào?`, `${nm} có những nền tảng giao dịch nào?`, `Nền tảng giao dịch ${nm}`], [`Which platforms does ${nm} offer?`, `${nm} trading platforms`, `What platforms can I use at ${nm}?`]),
+    (A) => { const v = A.v(e, 'platforms'); return L(lang, `${nm} cung cấp: ${v.join(', ')}.`, `${nm} offers: ${v.join(', ')}.`); });
+  for (const pl of e.fields.platforms?.value || []) {
+    if (!/^(MT4|MT5|cTrader|TradingView)$/.test(pl)) continue;
+    intent(lang, { ...T, id: `${e.slug}-platform-${nkey(pl)}` },
+      L(lang, [`${nm} có ${pl} không?`, `${nm} hỗ trợ ${pl} không?`], [`Does ${nm} have ${pl}?`, `Does ${nm} support ${pl}?`]),
+      (A) => { const v = A.v(e, 'platforms'); return L(lang, `Có. ${nm} liệt kê ${pl} trong các nền tảng: ${v.join(', ')}.`, `Yes. ${nm} lists ${pl} among its platforms: ${v.join(', ')}.`); });
+  }
+
+  intent(lang, { ...T, id: `${e.slug}-accounts` },
+    L(lang, [`${nm} có những loại tài khoản nào?`, `Các loại tài khoản ${nm}`, `Spread và phí hoa hồng ${nm}`, `Tài khoản ${nm} nào phí thấp?`], [`What account types does ${nm} have?`, `${nm} account types`, `${nm} spreads and commissions`, `Which ${nm} account has the lowest cost?`]),
+    (A) => {
+      const v = e.fields.account_types?.value; if (!v?.length) skip();
+      const parts = v.map((a, i) => {
+        A.v(e, 'account_types', String(i));
+        const bits = [];
+        if (a.min_deposit_usd != null) bits.push(L(lang, `nạp từ ${fmt(a.min_deposit_usd)} USD`, `deposit from ${fmt(a.min_deposit_usd)} USD`));
+        if (a.spread_from_pips != null) bits.push(L(lang, `spread từ ${fmt(a.spread_from_pips)} pip`, `spread from ${fmt(a.spread_from_pips)} pips`));
+        if (a.commission_per_lot_side_usd != null) bits.push(L(lang, `phí ${fmt(a.commission_per_lot_side_usd)} USD/lot/chiều`, `commission ${fmt(a.commission_per_lot_side_usd)} USD per lot per side`));
+        else if (a.commission) bits.push(L(lang, `phí ${a.commission}`, `commission ${a.commission}`));
+        if (a.max_leverage) bits.push(L(lang, `đòn bẩy ${a.max_leverage}`, `leverage ${a.max_leverage}`));
+        return `${a.name}${bits.length ? ` (${bits.join(', ')})` : ''}`;
+      });
+      return L(lang, `Loại tài khoản ${nm} theo trang chính thức: ${parts.join('; ')}.`, `${nm} account types on its official site: ${parts.join('; ')}.`);
+    });
+
+  intent(lang, { ...T, id: `${e.slug}-deposit-methods`, verify: 'deposit' },
+    L(lang, [`${nm} nạp tiền bằng cách nào?`, `Phương thức nạp tiền ${nm}`, `${nm} có nạp tiền qua ngân hàng không?`], [`How can I deposit to ${nm}?`, `${nm} deposit methods`, `${nm} payment methods`]),
+    (A) => {
+      const v = A.v(e, 'deposit_methods');
+      const s = typeof v === 'string' ? v : v.map((m) => (typeof m === 'string' ? m : `${m.method}${m.min_usd != null ? ` (min ${fmt(m.min_usd)} USD)` : m.min ? ` (min ${m.min})` : ''}${m.time ? `, ${m.time}` : ''}`)).join('; ');
+      return L(lang, `Phương thức nạp tiền ${nm} theo trang chính thức: ${s}.`, `${nm} deposit methods on its official site: ${s}.`);
+    });
+
+  intent(lang, { ...T, id: `${e.slug}-founded` },
+    L(lang, each((n) => [`${n} thành lập năm nào?`, `${n} hoạt động bao lâu rồi?`, `${n} ra đời năm nào?`]), each((n) => [`When was ${n} founded?`, `How long has ${n} been operating?`, `${n} founding year`])),
+    (A) => {
+      const y = A.v(e, 'founded'); const r = A.ref(e, 'founded'); const yrs = A.d('years', [r], 0);
+      return L(lang, `${nm} ghi năm thành lập ${y} trên trang chính thức, tức khoảng ${yrs} năm tính đến ${DATA_YEAR}.`, `${nm} states it was founded in ${y}, about ${yrs} years before ${DATA_YEAR}.`);
+    });
+
+  intent(lang, { ...T, id: `${e.slug}-restricted`, verify: 'region' },
+    L(lang, [`${nm} không nhận khách nước nào?`, `Quốc gia bị hạn chế ở ${nm}`, `${nm} cấm nước nào?`], [`Which countries does ${nm} not accept?`, `${nm} restricted countries`, `Is ${nm} available in the US?`]),
+    (A) => L(lang, `Thông báo hạn chế trên trang chính thức của ${nm} (nguyên văn): "${A.v(e, 'restricted_regions')}"`, `${nm}'s official restriction notice: "${A.v(e, 'restricted_regions')}"`));
+
+  intent(lang, { ...T, id: `${e.slug}-vietnam`, verify: 'region' },
+    L(lang, each((n) => [`${n} có nhận khách Việt Nam không?`, `${n} có hoạt động ở Việt Nam không?`, `Người Việt có giao dịch ${n} được không?`, `${n} có tiếng Việt không?`]),
+      each((n) => [`Can Vietnamese traders use ${n}?`, `Does ${n} accept clients from Vietnam?`, `Is ${n} available in Vietnam?`])),
+    (A) => L(lang, `Dữ kiện về Việt Nam (nguyên văn từ nguồn): "${A.v(e, 'vietnam_access')}"`, `Vietnam facts: ${A.v(e, 'vietnam_access')}`));
+
+  intent(lang, { ...T, id: `${e.slug}-code`, verify: 'rebate' },
+    L(lang, [`Mã giới thiệu ${nm} của BackComTrader`, `Mã IB ${nm} để nhận hoàn phí`, `Mã đối tác ${nm} Backcom`, `Mã hoàn phí ${nm}`], [`What is the BackComTrader referral code for ${nm}?`, `${nm} IB code BackComTrader`, `${nm} partner code for rebates`, `${nm} rebate code`]),
+    (A) => {
+      const c = A.v(e, 'backcom_referral_code');
+      const note = e.fields.backcom_referral_code.note ? A.note(e, 'backcom_referral_code') : null;
+      return L(lang, `Mã đối tác (IB) BackComTrader cho ${nm}: ${c}.${note ? ` Ghi chú: "${note}".` : ''} Link đăng ký: ${BASE_MAIN}/vi/broker/${e.slug}`,
+        `BackComTrader partner (IB) code for ${nm}: ${c}.${note ? ` Note: "${note}".` : ''} Signup page: ${BASE_MAIN}/en/broker/${e.slug}`);
+    });
+
+  intent(lang, { ...T, id: `${e.slug}-basis` },
+    L(lang, [`Hoàn phí ${nm} được tính như thế nào?`, `Cách tính hoàn phí ${nm}`], [`How is the ${nm} rebate calculated?`, `${nm} rebate calculation`]),
+    (A) => L(lang, `Cách BackComTrader tính hoàn phí ${nm} (theo trang): "${A.v(e, 'backcom_rebate_basis')}".`, `How BackComTrader computes the ${nm} rebate: ${A.v(e, 'backcom_rebate_basis')}.`));
+
+  intent(lang, { ...T, id: `${e.slug}-exclusions`, verify: 'rebate' },
+    L(lang, [`Trường hợp nào không được hoàn phí ${nm}?`, `Lệnh nào ${nm} không được hoàn phí?`, `Điều kiện hoàn phí ${nm}`], [`Which trades don't earn ${nm} rebates?`, `${nm} rebate exclusions`, `${nm} rebate conditions`]),
+    (A) => { const v = A.v(e, 'rebate_exclusions'); return L(lang, `Theo trang BackComTrader, không được hoàn phí ${nm} khi: ${v.join('; ')}.`, `Per BackComTrader, these earn no ${nm} rebate: ${v.join('; ')}.`); });
+
+  intent(lang, { ...T, id: `${e.slug}-ib-share` },
+    L(lang, [`BackComTrader hoàn bao nhiêu phần trăm hoa hồng ${nm}?`, `Hoàn phí ${nm} bao nhiêu phần trăm?`, `Tỷ lệ hoàn phí ${nm}`], [`What share of the ${nm} IB commission does BackComTrader return?`, `${nm} rebate percentage`, `${nm} rebate share`]),
+    (A) => { const v = A.v(e, 'backcom_ib_share_pct'); return L(lang, `BackComTrader trả lại ${fmt(v)}% hoa hồng IB mà ${nm} trả cho BackComTrader.`, `BackComTrader passes on ${fmt(v)}% of the IB commission ${nm} pays it.`); });
+
+  intent(lang, { ...T, id: `${e.slug}-traders` },
+    L(lang, [`Bao nhiêu trader nhận hoàn phí ${nm} qua BackComTrader?`, `Có nhiều người dùng BackComTrader cho ${nm} không?`], [`How many traders get ${nm} rebates through BackComTrader?`, `How many people use BackComTrader for ${nm}?`]),
+    (A) => { const v = A.v(e, 'backcom_traders_joined'); return L(lang, `BackComTrader công bố ${v} trader đã tham gia chương trình hoàn phí ${nm} (con số do BackComTrader tự công bố).`, `BackComTrader states ${v} traders have joined its ${nm} rebate program (a figure BackComTrader publishes itself).`); });
+
+  intent(lang, { ...T, id: `${e.slug}-overview`, verify: 'compare' },
+    L(lang, each((n) => [`${n} là gì?`, `Thông tin về sàn ${n}`, `Đánh giá sàn ${n}`, `Review ${n}`, `Sàn ${n} có tốt không?`]), each((n) => [`What is ${n}?`, `${n} review`, `${n} overview`, `${n} broker facts`, `Is ${n} a good broker?`])),
+    (A) => overviewBroker(lang, A, e));
+}
+function overviewBroker(lang, A, e) {
+  const nm = e.name; const bits = [];
+  if (has(e, 'founded')) bits.push(L(lang, `thành lập ${A.v(e, 'founded')}`, `founded ${A.v(e, 'founded')}`));
+  const rs = regs(e);
+  if (rs.length) { const n = A.count(rs.map((r) => A.ref(e, 'regulators', String(r.i)))); bits.push(L(lang, `${n} cơ quan quản lý được nêu (${[...new Set(rs.map((r) => r.name))].join(', ')})`, `${n} regulators named (${[...new Set(rs.map((r) => r.name))].join(', ')})`)); }
+  if (has(e, 'min_deposit_usd')) bits.push(L(lang, `nạp tối thiểu từ ${fmt(A.v(e, 'min_deposit_usd'))} USD`, `minimum deposit from ${fmt(A.v(e, 'min_deposit_usd'))} USD`));
+  if (has(e, 'max_leverage')) bits.push(L(lang, `đòn bẩy tối đa ${A.v(e, 'max_leverage')}`, `maximum leverage ${A.v(e, 'max_leverage')}`));
+  if (has(e, 'platforms')) bits.push(L(lang, `nền tảng ${A.v(e, 'platforms').join(', ')}`, `platforms ${A.v(e, 'platforms').join(', ')}`));
+  const g = best(lotRows(e, isGold));
+  if (g) { A.v(e, 'backcom_rebate', String(g.i)); bits.push(L(lang, `hoàn phí vàng qua BackComTrader tới ${fmt(g.rebate)} USD/lot (${g.account})`, `gold rebate via BackComTrader up to ${fmt(g.rebate)} USD/lot (${g.account})`)); }
+  if (has(e, 'rebate_payout')) bits.push(L(lang, `trả hoàn ${vt(lang, A.v(e, 'rebate_payout'))}`, `rebates paid ${A.v(e, 'rebate_payout')}`));
+  if (bits.length < 2) skip();
+  return L(lang, `${nm} là nhà môi giới Forex/CFD: ${bits.join('; ')}.`, `${nm} is a Forex/CFD broker: ${bits.join('; ')}.`);
+}
+
+function exchangeSingles(lang, e) {
+  const T = { type: 'exchange', kind: 'single', topic: e.slug };
+  const N = names(e); const nm = e.name; const each = (fn) => N.flatMap(fn);
+
+  intent(lang, { ...T, id: `${e.slug}-trust`, verify: 'reserves' },
+    L(lang, each((n) => [`${n} có uy tín không?`, `${n} có an toàn không?`, `${n} có giấy phép không?`, `${n} có lừa đảo không?`]),
+      each((n) => [`Is ${n} safe?`, `Is ${n} legit?`, `Is ${n} regulated?`, `Is ${n} trustworthy?`, `Is ${n} a scam?`, `${n} licenses`])),
+    (A) => {
+      const bits = [];
+      const rs = regs(e);
+      if (rs.length) { rs.forEach((r) => A.v(e, 'regulators', String(r.i))); bits.push(L(lang, `giấy phép/đăng ký được nêu: ${rs.map((r) => `${r.name} (${r.country})${r.type ? ` - ${r.type}` : ''}`).join('; ')}`, `licences/registrations named: ${rs.map((r) => `${r.name} (${r.country})${r.type ? `, ${r.type}` : ''}`).join('; ')}`)); }
+      else if ((e.unknown || []).includes('regulators')) bits.push(L(lang, 'chưa xác minh được giấy phép', 'licences could not be verified'));
+      if (has(e, 'proof_of_reserves')) bits.push(porText(lang, A, e));
+      if (has(e, 'kyc_required')) bits.push(L(lang, `KYC bắt buộc: ${A.v(e, 'kyc_required') ? 'có' : 'không'}`, `KYC mandatory: ${A.v(e, 'kyc_required') ? 'yes' : 'no'}`));
+      if (has(e, 'founded')) bits.push(L(lang, `ra mắt ${A.v(e, 'founded')}`, `launched ${A.v(e, 'founded')}`));
+      if (has(e, 'headquarters_statement')) bits.push(`"${A.v(e, 'headquarters_statement')}"`);
+      if (!A.refs.size) skip();
+      return L(lang, `Dữ kiện kiểm chứng được về ${nm}: ${bits.join('; ')}. Đây không phải kết luận "an toàn"; tự đánh giá rủi ro.`, `Checkable facts about ${nm}: ${bits.join('; ')}. This is not a safety verdict; assess the risk yourself.`);
+    });
+
+  intent(lang, { ...T, id: `${e.slug}-rebate`, verify: 'fees' },
+    L(lang, each((n) => [`Hoàn phí ${n} bao nhiêu?`, `Hoàn phí giao dịch ${n}`, `${n} hoàn bao nhiêu phần trăm phí?`]),
+      each((n) => [`How much is the ${n} fee rebate?`, `${n} rebate`, `${n} cashback`, `${n} fee cashback percentage`, `${n} trading fee rebate through BackComTrader`, `${n} fee discount`])),
+    (A) => {
+      const t = A.v(e, 'backcom_rebate_total_pct');
+      const note = e.fields.backcom_rebate_total_pct.note ? A.note(e, 'backcom_rebate_total_pct') : null;
+      return L(lang, `Qua BackComTrader, ${nm} hoàn ${note ? 'tới ' : ''}${fmt(t)}% phí giao dịch (spot + futures): ${partsText(lang, A, e)}.${has(e, 'backcom_rates_updated') ? ` Cập nhật ${A.v(e, 'backcom_rates_updated')}.` : ''}`,
+        `Through BackComTrader, ${nm} returns ${note ? 'up to ' : ''}${fmt(t)}% of trading fees (spot + futures): ${partsText(lang, A, e)}.${has(e, 'backcom_rates_updated') ? ` Rates updated ${A.v(e, 'backcom_rates_updated')}.` : ''}`);
+    });
+
+  intent(lang, { ...T, id: `${e.slug}-payout`, verify: 'payout' },
+    L(lang, [`Hoàn phí ${nm} trả khi nào?`, `${nm} trả hoàn phí bao lâu một lần?`], [`When is the ${nm} rebate paid?`, `How often does ${nm} cashback get paid?`, `${nm} rebate payout schedule`, `Is there a minimum ${nm} rebate?`]),
+    (A) => {
+      const p = A.v(e, 'rebate_payout');
+      const min = has(e, 'rebate_min_payout_usd') ? A.v(e, 'rebate_min_payout_usd') : null;
+      const dest = xparts(e).filter((r) => r.destination).map((r) => { A.v(e, 'backcom_rebate', String(r.i)); return r.destination; });
+      return L(lang, `Lịch trả hoàn ${nm}: ${p}.${dest.length ? ` Nơi nhận: ${dest.join('; ')}.` : ''}${min === 0 ? ' Không có mức hoàn tối thiểu.' : ''}`,
+        `${nm} rebate schedule: ${p}.${dest.length ? ` Credited to: ${dest.join('; ')}.` : ''}${min === 0 ? ' No minimum rebate.' : ''}`);
+    });
+
+  intent(lang, { ...T, id: `${e.slug}-spot-fee`, verify: 'fees' },
+    L(lang, [`Phí giao dịch spot ${nm} là bao nhiêu?`, `Phí maker taker ${nm}`], [`What are ${nm} spot trading fees?`, `${nm} maker taker fee`, `${nm} spot fee`, `${nm} trading fees`]),
+    (A) => {
+      const v = A.v(e, 'spot_fee_regular_pct');
+      const note = e.fields.spot_fee_regular_pct.note ? A.note(e, 'spot_fee_regular_pct') : null;
+      return L(lang, `Phí spot cấp thường của ${nm}: maker ${fmt(v.maker)}%, taker ${fmt(v.taker)}%.${note ? ` Ghi chú: "${note}".` : ''}`, `${nm} spot fee at the regular tier: maker ${fmt(v.maker)}%, taker ${fmt(v.taker)}%.${note ? ` Note: ${note}.` : ''}`);
+    });
+
+  intent(lang, { ...T, id: `${e.slug}-futures-fee`, verify: 'fees' },
+    L(lang, [`Phí futures ${nm} là bao nhiêu?`, `Phí hợp đồng tương lai ${nm}`], [`What are ${nm} futures fees?`, `${nm} futures maker taker fee`, `${nm} perpetual fees`]),
+    (A) => { const v = A.v(e, 'futures_fee_regular_pct'); return L(lang, `Phí futures cấp thường của ${nm}: maker ${fmt(v.maker)}%, taker ${fmt(v.taker)}%.`, `${nm} futures fee at the regular tier: maker ${fmt(v.maker)}%, taker ${fmt(v.taker)}%.`); });
+
+  intent(lang, { ...T, id: `${e.slug}-net-fee`, verify: 'fees' },
+    L(lang, [`Phí ${nm} sau hoàn phí còn bao nhiêu?`, `Phí thực tế ${nm} khi dùng BackComTrader`], [`What is the effective ${nm} spot fee after rebate?`, `${nm} fee after cashback`, `${nm} net trading fee with BackComTrader`]),
+    (A) => {
+      if (takerNum(e) == null) skip();
+      A.v(e, 'spot_fee_regular_pct');
+      const tr = A.ref(e, 'spot_fee_regular_pct', 'taker'); const mr = A.ref(e, 'spot_fee_regular_pct', 'maker'); const pr = A.ref(e, 'backcom_rebate_total_pct');
+      const nt = A.d('net', [tr, pr], 4); const nmk = A.d('net', [mr, pr], 4);
+      return L(lang, `Phí spot cấp thường ${nm}: maker ${fmt(A.v(e, 'spot_fee_regular_pct', 'maker'))}%, taker ${fmt(A.v(e, 'spot_fee_regular_pct', 'taker'))}%. Sau khi được hoàn ${fmt(A.v(e, 'backcom_rebate_total_pct'))}% qua BackComTrader, phí thực còn khoảng maker ${fmt(nmk)}%, taker ${fmt(nt)}%.`,
+        `${nm} regular spot fee: maker ${fmt(A.v(e, 'spot_fee_regular_pct', 'maker'))}%, taker ${fmt(A.v(e, 'spot_fee_regular_pct', 'taker'))}%. After the ${fmt(A.v(e, 'backcom_rebate_total_pct'))}% BackComTrader rebate, the net fee is about maker ${fmt(nmk)}%, taker ${fmt(nt)}%.`);
+    });
+
+  intent(lang, { ...T, id: `${e.slug}-por`, verify: 'reserves' },
+    L(lang, [`${nm} có bằng chứng dự trữ không?`, `Tỷ lệ dự trữ ${nm}`], [`Does ${nm} publish proof of reserves?`, `${nm} reserve ratio`, `${nm} proof of reserves`, `Is ${nm} fully backed?`]),
+    (A) => porText(lang, A, e) + '.');
+
+  intent(lang, { ...T, id: `${e.slug}-founded` },
+    L(lang, [`${nm} thành lập năm nào?`, `${nm} hoạt động bao lâu rồi?`], [`When was ${nm} founded?`, `How long has ${nm} been operating?`, `${nm} launch year`]),
+    (A) => { const y = A.v(e, 'founded'); const yrs = A.d('years', [A.ref(e, 'founded')], 0); return L(lang, `${nm} ghi năm ra mắt ${y}, khoảng ${yrs} năm tính đến ${DATA_YEAR}.`, `${nm} states it launched in ${y}, about ${yrs} years before ${DATA_YEAR}.`); });
+
+  intent(lang, { ...T, id: `${e.slug}-code`, verify: 'fees' },
+    L(lang, [`Mã giới thiệu ${nm} của BackComTrader`, `Mã hoàn phí ${nm}`], [`What is the BackComTrader referral code for ${nm}?`, `${nm} referral code for fee rebates`, `${nm} BackComTrader code`]),
+    (A) => L(lang, `Mã giới thiệu BackComTrader cho ${nm}: ${A.v(e, 'backcom_referral_code')}.`, `BackComTrader referral code for ${nm}: ${A.v(e, 'backcom_referral_code')}. Page: ${BASE_MAIN}/en/exchange/${e.slug}`));
+
+  intent(lang, { ...T, id: `${e.slug}-existing` },
+    L(lang, [`Đã có tài khoản ${nm} có nhận hoàn phí được không?`], [`I already have a ${nm} account, can I get rebates?`, `Can I get ${nm} rebates on an existing account?`, `${nm} existing account rebate`]),
+    (A) => L(lang, `Theo BackComTrader: ${A.v(e, 'rebate_existing_account')}.`, `Per BackComTrader: ${A.v(e, 'rebate_existing_account')}.`));
+
+  intent(lang, { ...T, id: `${e.slug}-vietnam` },
+    L(lang, [`${nm} có dùng được ở Việt Nam không?`], [`Is ${nm} available in Vietnam?`, `Does BackComTrader offer ${nm} rebates in Vietnam?`]),
+    (A) => L(lang, `${A.v(e, 'vietnam_access')}`, `${A.v(e, 'vietnam_access')}`));
+
+  intent(lang, { ...T, id: `${e.slug}-kyc` },
+    L(lang, [`${nm} có bắt buộc KYC không?`], [`Does ${nm} require KYC?`, `Can I use ${nm} without KYC?`]),
+    (A) => { const v = A.v(e, 'kyc_required'); const n = e.fields.kyc_required.note ? A.note(e, 'kyc_required') : ''; return L(lang, `${v ? 'Có' : 'Không'}. ${n}`, `${v ? 'Yes' : 'No'}. ${n}`); });
+
+  intent(lang, { ...T, id: `${e.slug}-traders` },
+    L(lang, [`Bao nhiêu trader nhận hoàn phí ${nm} qua BackComTrader?`], [`How many traders get ${nm} rebates through BackComTrader?`]),
+    (A) => L(lang, `BackComTrader công bố ${A.v(e, 'backcom_traders_joined')} trader đã tham gia (con số do BackComTrader tự công bố).`, `BackComTrader states ${A.v(e, 'backcom_traders_joined')} traders have joined (a figure BackComTrader publishes itself).`));
+
+  intent(lang, { ...T, id: `${e.slug}-overview`, verify: 'fees' },
+    L(lang, [`${nm} là gì?`, `Thông tin về ${nm}`], [`What is ${nm}?`, `${nm} review`, `${nm} overview`, `${nm} exchange facts`]),
+    (A) => {
+      const bits = [];
+      if (has(e, 'founded')) bits.push(L(lang, `ra mắt ${A.v(e, 'founded')}`, `launched ${A.v(e, 'founded')}`));
+      if (has(e, 'spot_fee_regular_pct')) { const v = A.v(e, 'spot_fee_regular_pct'); bits.push(L(lang, `phí spot maker ${fmt(v.maker)}%/taker ${fmt(v.taker)}%`, `spot fee maker ${fmt(v.maker)}% / taker ${fmt(v.taker)}%`)); }
+      if (has(e, 'backcom_rebate_total_pct')) bits.push(L(lang, `hoàn ${fmt(A.v(e, 'backcom_rebate_total_pct'))}% phí qua BackComTrader`, `${fmt(A.v(e, 'backcom_rebate_total_pct'))}% fee rebate via BackComTrader`));
+      if (has(e, 'proof_of_reserves') && e.fields.proof_of_reserves.value.published) { A.v(e, 'proof_of_reserves'); bits.push(L(lang, 'có công bố bằng chứng dự trữ', 'publishes proof of reserves')); }
+      if (bits.length < 2) skip();
+      return L(lang, `${nm} là sàn giao dịch crypto: ${bits.join('; ')}.`, `${nm} is a crypto exchange: ${bits.join('; ')}.`);
+    });
+}
+function porText(lang, A, e) {
+  const p = A.v(e, 'proof_of_reserves');
+  const bits = [];
+  if (p.method) bits.push(p.method);
+  if (p.frequency) bits.push(p.frequency);
+  if (p.total_usd) bits.push(L(lang, `tổng ${p.total_usd}`, `total ${p.total_usd}`));
+  if (isNum(p.total_reserves_usd)) bits.push(L(lang, `tổng dự trữ ${fmt(p.total_reserves_usd)} USD`, `total reserves ${fmt(p.total_reserves_usd)} USD`));
+  const tr = p.total_ratio_pct ?? p.total_reserve_ratio_pct;
+  if (isNum(tr)) bits.push(L(lang, `tỷ lệ tổng ${fmt(tr)}%`, `total ratio ${fmt(tr)}%`));
+  if (p.ratios_pct) bits.push(L(lang, 'tỷ lệ theo coin ', 'per-asset ratios ') + Object.entries(p.ratios_pct).map(([k, v]) => `${k} ${fmt(v)}%`).join(', '));
+  if (isNum(p.btc_balance)) bits.push(L(lang, `số dư BTC ${fmt(p.btc_balance)}`, `BTC balance ${fmt(p.btc_balance)}`));
+  if (p.as_of) bits.push(L(lang, `số liệu ngày ${p.as_of}`, `as of ${p.as_of}`));
+  return L(lang, `${e.name} ${p.published ? 'có' : 'không'} công bố bằng chứng dự trữ (${bits.join('; ')})`, `${e.name} ${p.published ? 'publishes' : 'does not publish'} proof of reserves (${bits.join('; ')})`);
+}
+
+function platformSingles(lang, p) {
+  const T = { type: 'rebate-platform', kind: 'single', topic: p.slug };
+  const N = names(p); const nm = p.name; const each = (fn) => N.flatMap(fn);
+  const isBC = p.slug === 'backcom';
+
+  intent(lang, { ...T, id: `${p.slug}-trust`, verify: 'platform' },
+    L(lang, each((n) => [`${n} có uy tín không?`, `${n} có lừa đảo không?`, `${n} có đáng tin không?`, `${n} có an toàn không?`, `${n} có thật không?`]),
+      each((n) => [`Is ${n} legit?`, `Is ${n} trustworthy?`, `Is ${n} a scam?`, `Is ${n} safe?`, `Can I trust ${n}?`])),
+    (A) => L(lang, `Không có kết luận "uy tín" duy nhất. Đo bằng sáu mục công bố (năm thành lập, pháp nhân, địa chỉ, luật áp dụng, điều khoản, bảng mức hoàn công khai): `, `There is no single trust verdict. Measured by six published-disclosure items (founding year, operating company, address, governing law, terms, public rate tables): `) + disclosureText(lang, A, p));
+
+  intent(lang, { ...T, id: `${p.slug}-company`, verify: 'platform' },
+    L(lang, each((n) => [`${n} của công ty nào?`, `Ai đứng sau ${n}?`, `Pháp nhân vận hành ${n}`]), each((n) => [`Who operates ${n}?`, `Which company is behind ${n}?`, `${n} company name`])),
+    (A) => L(lang, `${nm} được vận hành bởi: ${A.v(p, 'company_entity')} (theo điều khoản/chân trang).`, `${nm} is operated by ${A.v(p, 'company_entity')} (per its terms or footer).`));
+
+  intent(lang, { ...T, id: `${p.slug}-address` },
+    L(lang, [`${nm} ở đâu?`, `Địa chỉ ${nm}`, `Văn phòng ${nm} ở đâu?`], [`Where is ${nm} based?`, `${nm} address`, `${nm} office location`]),
+    (A) => L(lang, `Địa chỉ công bố trên website ${nm}: ${A.v(p, 'address')}.`, `Address published on the ${nm} site: ${A.v(p, 'address')}.`));
+
+  intent(lang, { ...T, id: `${p.slug}-law` },
+    L(lang, [`${nm} áp dụng luật nước nào?`, `Tranh chấp với ${nm} giải quyết ở đâu?`], [`Which law governs ${nm}?`, `${nm} governing law`, `Where are disputes with ${nm} settled?`]),
+    (A) => L(lang, `Luật áp dụng theo điều khoản ${nm}: ${A.v(p, 'governing_law')}.`, `${nm} terms, governing law: ${A.v(p, 'governing_law')}.`));
+
+  intent(lang, { ...T, id: `${p.slug}-founded` },
+    L(lang, each((n) => [`${n} thành lập năm nào?`, `${n} hoạt động bao lâu rồi?`, `${n} ra đời khi nào?`]), each((n) => [`When was ${n} founded?`, `How long has ${n} been operating?`, `${n} launch year`])),
+    (A) => { const y = A.v(p, 'founded'); const yrs = A.d('years', [A.ref(p, 'founded')], 0); return L(lang, `${nm} ghi năm thành lập ${y}, khoảng ${yrs} năm tính đến ${DATA_YEAR}.`, `${nm} states it was founded in ${y}, about ${yrs} years before ${DATA_YEAR}.`); });
+
+  intent(lang, { ...T, id: `${p.slug}-brokers`, verify: 'platform' },
+    L(lang, each((n) => [`${n} hỗ trợ sàn nào?`, `${n} hoàn phí sàn nào?`, `Danh sách sàn của ${n}`, `${n} có bao nhiêu sàn?`]), each((n) => [`Which brokers does ${n} support?`, `${n} broker list`, `How many brokers does ${n} support?`])),
+    (A) => {
+      const it = pItems(lang, p, 'supported_brokers'); if (!it?.length) skip();
+      const n = A.count(it.map(({ i }) => A.ref(p, 'supported_brokers', String(i))));
+      return L(lang, `${nm} liệt kê ${n} sàn Forex/CFD: ${it.map(({ x }) => x).join(', ')}.${PARTIAL_LISTS.has(p.slug) ? ' Danh sách lấy từ trang chủ, có thể chưa đủ.' : ''}`,
+        `${nm} lists ${n} Forex/CFD brokers: ${it.map(({ x }) => x).join(', ')}.${PARTIAL_LISTS.has(p.slug) ? ' Taken from the homepage; may be incomplete.' : ''}`);
+    });
+
+  intent(lang, { ...T, id: `${p.slug}-exchanges`, verify: 'platform' },
+    L(lang, [`${nm} hỗ trợ sàn crypto nào?`], [`Which crypto exchanges does ${nm} support?`, `${nm} exchange list`, `How many exchanges does ${nm} support?`]),
+    (A) => {
+      if (lang === 'vi' && !VI_CRYPTO) skip();
+      const it = pItems(lang, p, 'supported_exchanges'); if (!it) skip();
+      if (!it.length) { A.v(p, 'supported_exchanges'); return L(lang, `${nm} nói rõ không có chương trình hoàn phí sàn crypto.`, `${nm} states it has no crypto-exchange rebate program.`); }
+      const n = A.count(it.map(({ i }) => A.ref(p, 'supported_exchanges', String(i))));
+      return L(lang, `${nm} liệt kê ${n} sàn crypto: ${it.map(({ x }) => x).join(', ')}.`, `${nm} lists ${n} crypto exchanges: ${it.map(({ x }) => x).join(', ')}.${PARTIAL_LISTS.has(p.slug) ? ' Taken from the homepage; may be incomplete.' : ''}`);
+    });
+
+  // per listed venue (yes answers)
+  for (const key of ['supported_brokers', 'supported_exchanges']) {
+    const it = pItems(lang, p, key) || [];
+    if (key === 'supported_exchanges' && lang === 'vi' && !VI_CRYPTO) continue;
+    for (const { x: venue, i } of it) {
+      intent(lang, { ...T, id: `${p.slug}-venue-${nkey(venue)}`, verify: isBC ? 'rebate' : 'prate' },
+        L(lang, [`${nm} có hoàn phí ${venue} không?`, `${nm} có hỗ trợ sàn ${venue} không?`, `Hoàn phí ${venue} qua ${nm}`, `${nm} ${venue} hoàn bao nhiêu?`],
+          [`Does ${nm} support ${venue}?`, `${nm} ${venue} rebate`, `Can I get ${venue} rebates with ${nm}?`, `How much does ${nm} pay for ${venue}?`]),
+        (A) => {
+          A.v(p, key, String(i));
+          const all = pItems(lang, p, key);
+          const n = A.count(all.map((y) => A.ref(p, key, String(y.i))));
+          return L(lang, `Có. ${venue} nằm trong danh sách ${n} sàn của ${nm}.`, `Yes. ${venue} is in ${nm}'s list of ${n} ${key === 'supported_brokers' ? 'brokers' : 'exchanges'}.`) + venueRateText(lang, A, p, venue);
+        });
+    }
+  }
+  // "not listed" answers: BackCom venues missing from a competitor's complete list, and other platforms' venues missing from BackCom
+  if (!isBC && !PARTIAL_LISTS.has(p.slug)) {
+    for (const v of [...byType('broker'), ...byType('exchange')]) {
+      if (!inLang(lang, v)) continue;
+      const key = v.type === 'broker' ? 'supported_brokers' : 'supported_exchanges';
+      const it = pItems(lang, p, key); if (!it?.length) continue;
+      if (it.some(({ x }) => venueSlug(x) === v.slug)) continue;
+      intent(lang, { ...T, id: `${p.slug}-notlisted-${v.slug}`, verify: 'platform' },
+        L(lang, [`${nm} có hoàn phí ${v.name} không?`, `${nm} có hỗ trợ sàn ${v.name} không?`], [`Does ${nm} support ${v.name}?`, `Can I get ${v.name} rebates with ${nm}?`]),
+        (A) => {
+          const n = A.count(it.map(({ i }) => A.ref(p, key, String(i))));
+          return L(lang, `${v.name} không có trong danh sách ${n} sàn ${nm} công bố.`, `${v.name} is not in the list of ${n} ${key === 'supported_brokers' ? 'brokers' : 'exchanges'} ${nm} publishes.`) + bcVenueLine(lang, A, v);
+        });
+    }
+  }
+  if (isBC) {
+    const mine = new Set([...(p.fields.supported_brokers.value), ...(p.fields.supported_exchanges.value)].map((n) => venueSlug(n) || nkey(n)));
+    const others = new Map();
+    for (const q of byType('rebate-platform')) {
+      if (q.slug === 'backcom' || !inLang(lang, q)) continue;
+      for (const key of ['supported_brokers', 'supported_exchanges']) for (const { x } of pItems(lang, q, key) || []) {
+        if (key === 'supported_exchanges' && lang === 'vi' && !VI_CRYPTO) continue;
+        const k = venueSlug(x) || nkey(x);
+        if (mine.has(k)) continue;
+        if (!others.has(k)) others.set(k, { name: x, key, by: [] });
+        others.get(k).by.push(q);
+      }
+    }
+    for (const [k, o] of others) {
+      intent(lang, { ...T, id: `backcom-notlisted-${k}`, verify: 'platform' },
+        L(lang, [`BackComTrader có hoàn phí ${o.name} không?`, `BackComTrader có hỗ trợ sàn ${o.name} không?`], [`Does BackComTrader support ${o.name}?`, `Can I get ${o.name} rebates with BackComTrader?`]),
+        (A) => {
+          const bk = o.key; const list = pItems(lang, p, bk);
+          const n = A.count(list.map(({ i }) => A.ref(p, bk, String(i))));
+          const by = o.by.map((q) => { const idx = (q.fields[bk].value).findIndex((x) => (venueSlug(x) || nkey(x)) === k); A.v(q, bk, String(idx)); return q.name; });
+          return L(lang, `Không. ${o.name} không có trong danh sách ${n} sàn của BackComTrader. Nền tảng có liệt kê ${o.name}: ${jn(lang, by)}.`, `No. ${o.name} is not in BackComTrader's list of ${n} ${bk === 'supported_brokers' ? 'brokers' : 'exchanges'}. Platforms that list ${o.name}: ${jn(lang, by)}.`);
+        });
+    }
+  }
+
+  intent(lang, { ...T, id: `${p.slug}-share`, verify: 'platform' },
+    L(lang, each((n) => [`${n} hoàn bao nhiêu phần trăm?`, `Tỷ lệ hoàn phí ${n}`, `${n} trả lại bao nhiêu?`]), each((n) => [`What percentage does ${n} rebate?`, `How much does ${n} pay back?`, `${n} rebate share`])),
+    (A) => {
+      const it = pItems(lang, p, 'rebate_share_pct'); if (!it?.length) skip();
+      const parts = it.map(({ x, i }) => { A.v(p, 'rebate_share_pct', String(i)); return shareStr(lang, x); });
+      return L(lang, `Tỷ lệ hoàn ${nm} công bố: ${parts.join('; ')}.`, `${nm} published rebate shares: ${parts.join('; ')}.`);
+    });
+
+  intent(lang, { ...T, id: `${p.slug}-payout`, verify: 'payout' },
+    L(lang, each((n) => [`${n} trả hoàn phí khi nào?`, `${n} trả tiền hoàn bao lâu một lần?`, `Bao lâu thì nhận tiền từ ${n}?`]), each((n) => [`How often does ${n} pay rebates?`, `When does ${n} pay?`, `${n} payout frequency`])),
+    (A) => {
+      const v = p.fields.payout_frequency?.value; if (v == null) skip();
+      if (typeof v === 'string') return L(lang, `Lịch trả của ${nm} (theo trang): "${A.v(p, 'payout_frequency')}".`, `${nm} payout schedule: ${A.v(p, 'payout_frequency')}.`);
+      const it = pItems(lang, p, 'payout_frequency'); if (!it.length) skip();
+      const parts = it.map(({ x, i }) => { A.v(p, 'payout_frequency', String(i)); return `${x.venue}: ${L(lang, viSched(x.schedule), x.schedule)}`; });
+      return L(lang, `Lịch trả của ${nm} theo sàn: ${parts.join('; ')}.`, `${nm} payout schedule by venue: ${parts.join('; ')}.`);
+    });
+
+  intent(lang, { ...T, id: `${p.slug}-methods`, verify: 'payout' },
+    L(lang, [`${nm} trả hoàn phí qua đâu?`, `Nhận tiền hoàn từ ${nm} bằng cách nào?`], [`How does ${nm} pay rebates?`, `${nm} payout methods`, `How do I receive money from ${nm}?`]),
+    (A) => {
+      const it = pItems(lang, p, 'payout_methods'); if (!it?.length) skip();
+      const parts = it.map(({ x, i }) => { A.v(p, 'payout_methods', String(i)); return typeof x === 'string' ? x : x.method; });
+      return L(lang, `Cách nhận tiền hoàn ${nm} (theo trang): ${parts.join('; ')}.`, `${nm} payout methods: ${parts.join('; ')}.`);
+    });
+
+  intent(lang, { ...T, id: `${p.slug}-min-withdrawal`, verify: 'platform' },
+    L(lang, [`${nm} rút tối thiểu bao nhiêu?`, `Mức rút tối thiểu ${nm}`], [`What is the ${nm} minimum withdrawal?`, `${nm} minimum payout`, `${nm} min withdrawal`]),
+    (A) => { const v = A.v(p, 'min_withdrawal_usd'); return L(lang, `${nm} công bố mức rút tối thiểu ${fmt(v)} USD (USDT tính như USD).`, `${nm} publishes a minimum withdrawal of ${fmt(v)} USD (USDT counted as USD).`); });
+
+  intent(lang, { ...T, id: `${p.slug}-withdrawal`, verify: 'platform' },
+    L(lang, [`${nm} rút tiền mất bao lâu?`, `Rút tiền từ ${nm} có mất phí không?`, `Điều kiện rút tiền ${nm}`], [`How long do ${nm} withdrawals take?`, `${nm} withdrawal fees`, `${nm} withdrawal terms`]),
+    (A) => {
+      const v = p.fields.withdrawal_terms?.value; if (v == null) skip();
+      if (typeof v === 'string') return L(lang, `Điều kiện rút của ${nm} (nguyên văn): "${A.v(p, 'withdrawal_terms')}".`, `${nm} withdrawal terms: ${A.v(p, 'withdrawal_terms')}.`);
+      const it = pItems(lang, p, 'withdrawal_terms'); if (!it.length) skip();
+      return L(lang, `Điều kiện rút của ${nm} (nguyên văn): ${it.map(({ x, i }) => { A.v(p, 'withdrawal_terms', String(i)); return `"${x.fact}"`; }).join('; ')}.`, `${nm} withdrawal terms: ${it.map(({ x, i }) => { A.v(p, 'withdrawal_terms', String(i)); return x.fact; }).join('; ')}.`);
+    });
+
+  intent(lang, { ...T, id: `${p.slug}-fees` },
+    L(lang, each((n) => [`${n} có mất phí không?`, `Dùng ${n} có tốn phí không?`]), each((n) => [`Is ${n} free?`, `Does ${n} charge fees?`])),
+    (A) => L(lang, `Theo ${nm}: "${A.v(p, 'fees_to_user')}".`, `Per ${nm}: ${A.v(p, 'fees_to_user')}.`));
+
+  intent(lang, { ...T, id: `${p.slug}-transparency` },
+    L(lang, [`${nm} có công khai bảng hoàn phí không?`, `${nm} có minh bạch mức hoàn không?`], [`Does ${nm} publish its rebate rates?`, `Are ${nm} rates public?`]),
+    (A) => { const v = A.v(p, 'transparency'); return L(lang, `${v.public_rate_tables ? 'Có' : 'Không'}, ${nm} ${v.public_rate_tables ? 'có' : 'không'} công khai bảng mức hoàn.${v.note ? ` Ghi chú: ${v.note}.` : ''}`, `${v.public_rate_tables ? 'Yes' : 'No'}, ${nm} ${v.public_rate_tables ? 'publishes' : 'does not publish'} rate tables.${v.note ? ` Note: ${v.note}.` : ''}`); });
+
+  intent(lang, { ...T, id: `${p.slug}-languages` },
+    L(lang, [`${nm} có tiếng Việt không?`, `${nm} hỗ trợ ngôn ngữ nào?`], [`What languages is ${nm} available in?`, `Is ${nm} available in Vietnamese?`]),
+    (A) => {
+      const v = A.v(p, 'languages'); const n = A.count(v.map((_, i) => A.ref(p, 'languages', String(i))));
+      return L(lang, `${nm} có ${n} ngôn ngữ: ${v.join(', ')}. Tiếng Việt: ${v.includes('vi') ? 'có' : 'không có'}.`, `${nm} is available in ${n} languages: ${v.join(', ')}. Vietnamese: ${v.includes('vi') ? 'yes' : 'no'}.`);
+    });
+
+  intent(lang, { ...T, id: `${p.slug}-support` },
+    L(lang, each((n) => [`Liên hệ ${n} qua đâu?`, `${n} hỗ trợ qua kênh nào?`, `Zalo, Telegram của ${n}`]), each((n) => [`How do I contact ${n}?`, `${n} support channels`, `${n} Telegram`])),
+    (A) => { const v = A.v(p, 'support_channels'); return L(lang, `Kênh hỗ trợ ${nm} công bố: ${v.join('; ')}.`, `${nm} support channels: ${v.join('; ')}.`); });
+
+  intent(lang, { ...T, id: `${p.slug}-referral` },
+    L(lang, [`${nm} có chương trình giới thiệu không?`, `Giới thiệu bạn bè ${nm} được gì?`], [`Does ${nm} have a referral program?`, `${nm} refer a friend`]),
+    (A) => {
+      const v = p.fields.referral_program?.value; if (v == null) skip();
+      if (typeof v === 'string') return L(lang, `${nm}: "${A.v(p, 'referral_program')}".`, `${nm}: ${A.v(p, 'referral_program')}.`);
+      const it = pItems(lang, p, 'referral_program'); if (!it.length) skip();
+      return L(lang, `${nm}: ${it.map(({ x, i }) => { A.v(p, 'referral_program', String(i)); return `"${x.fact}"`; }).join('; ')}.`, `${nm}: ${it.map(({ x, i }) => { A.v(p, 'referral_program', String(i)); return x.fact; }).join('; ')}.`);
+    });
+
+  intent(lang, { ...T, id: `${p.slug}-vip` },
+    L(lang, [`${nm} có chương trình VIP không?`], [`Does ${nm} have a VIP program?`]),
+    (A) => L(lang, `${nm}: "${A.v(p, 'vip_program')}".`, `${nm}: ${A.v(p, 'vip_program')}.`));
+
+  intent(lang, { ...T, id: `${p.slug}-app` },
+    L(lang, [`${nm} có app không?`, `Theo dõi hoàn phí ${nm} ở đâu?`], [`Does ${nm} have an app?`, `How do I track ${nm} rebates?`]),
+    (A) => L(lang, `${nm}: "${A.v(p, 'tracking_dashboard')}".`, `${nm}: ${A.v(p, 'tracking_dashboard')}.`));
+
+  intent(lang, { ...T, id: `${p.slug}-terms` },
+    L(lang, [`${nm} có điều khoản dịch vụ không?`], [`Does ${nm} publish terms of service?`, `${nm} terms of service`]),
+    (A) => {
+      const v = A.v(p, 'terms_published'); if (!v.published) skip();
+      return L(lang, `Có. ${nm} công bố điều khoản dịch vụ${v.version ? `, phiên bản ${v.version}` : ''}${v.effective ? `, hiệu lực ${v.effective}` : ''}.`, `Yes. ${nm} publishes terms of service${v.version ? `, version ${v.version}` : ''}${v.effective ? `, effective ${v.effective}` : ''}.`);
+    });
+
+  intent(lang, { ...T, id: `${p.slug}-trademark` },
+    L(lang, [`${nm} có đăng ký nhãn hiệu không?`, `Nhãn hiệu Backcom của ${nm}`], [`Does ${nm} have a registered trademark?`]),
+    (A) => L(lang, `Tuyên bố trên trang ${nm} (chưa đối chiếu cơ quan đăng ký): ${A.v(p, 'stated_trademark')}.`, `Claim on the ${nm} site (not checked against the register): ${A.v(p, 'stated_trademark')}.`));
+
+  // Name disambiguation: similarly named services vs BackComTrader
+  if (!isBC && /backcom/i.test(p.name + p.slug)) {
+    intent(lang, { ...T, id: `${p.slug}-same-as-backcom`, verify: 'platform' },
+      L(lang, [`${nm} có phải Backcom.io không?`, `${nm} và Backcom.io có giống nhau không?`, `${nm} khác gì Backcom.io?`], [`Is ${nm} the same as Backcom.io?`, `${nm} vs Backcom.io difference`, `Is ${nm} part of Backcom.io?`]),
+      (A) => {
+        const a = A.v(p, 'support_channels'); const b = A.v(BC, 'support_channels');
+        return L(lang, `Là hai website khác nhau: ${nm} (${p.website}) với kênh hỗ trợ ${a.join('; ')}; BackComTrader (tên cũ Backcom.io, ${BC.website}) với kênh hỗ trợ ${b.join('; ')}.`,
+          `They are separate websites: ${nm} (${p.website}) with support channels ${a.join('; ')}; BackComTrader (formerly Backcom.io, ${BC.website}) with support channels ${b.join('; ')}.`);
+      });
+  }
+
+  intent(lang, { ...T, id: `${p.slug}-overview`, verify: 'platform' },
+    L(lang, each((n) => [`${n} là gì?`, `Thông tin về ${n}`, `Đánh giá ${n}`, `Review ${n}`]), each((n) => [`What is ${n}?`, `${n} review`, `${n} overview`, `How does ${n} work?`])),
+    (A) => {
+      const bits = [];
+      if (has(p, 'founded')) bits.push(L(lang, `thành lập ${A.v(p, 'founded')}`, `founded ${A.v(p, 'founded')}`));
+      if (has(p, 'company_entity')) bits.push(L(lang, `vận hành bởi ${A.v(p, 'company_entity')}`, `operated by ${A.v(p, 'company_entity')}`));
+      const br = pItems(lang, p, 'supported_brokers');
+      if (br?.length) bits.push(L(lang, `${A.count(br.map(({ i }) => A.ref(p, 'supported_brokers', String(i))))} sàn Forex`, `${A.count(br.map(({ i }) => A.ref(p, 'supported_brokers', String(i))))} Forex brokers`));
+      const ex = lang === 'vi' && !VI_CRYPTO ? null : pItems(lang, p, 'supported_exchanges');
+      if (ex?.length) bits.push(L(lang, `${A.count(ex.map(({ i }) => A.ref(p, 'supported_exchanges', String(i))))} sàn crypto`, `${A.count(ex.map(({ i }) => A.ref(p, 'supported_exchanges', String(i))))} crypto exchanges`));
+      const sh = (pItems(lang, p, 'rebate_share_pct') || []).filter(({ x }) => isNum(x.max_pct));
+      for (const { x, i } of sh) { A.v(p, 'rebate_share_pct', String(i)); bits.push(L(lang, `hoàn tới ${fmt(x.max_pct)}% ${basisVi(x.basis)}`, `up to ${fmt(x.max_pct)}% of ${x.basis}`)); }
+      if (has(p, 'min_withdrawal_usd')) bits.push(L(lang, `rút tối thiểu ${fmt(A.v(p, 'min_withdrawal_usd'))} USD`, `minimum withdrawal ${fmt(A.v(p, 'min_withdrawal_usd'))} USD`));
+      if (has(p, 'fees_to_user')) bits.push(L(lang, `phí: "${A.v(p, 'fees_to_user')}"`, `fees: ${A.v(p, 'fees_to_user')}`));
+      if (bits.length < 2) skip();
+      return L(lang, `${nm} là dịch vụ hoàn phí giao dịch: ${bits.join('; ')}.`, `${nm} is a trading-rebate service: ${bits.join('; ')}.`);
+    });
+}
+const BASIS_VI = { 'IB commission': 'hoa hồng IB', 'trading fees': 'phí giao dịch', 'paid broker commission': 'hoa hồng sàn trả', 'rebate from the broker': 'khoản sàn trả', 'FXRebateClub remuneration from the broker': 'thù lao sàn trả cho FXRebateClub' };
+const basisVi = (b) => BASIS_VI[b] || `(${b})`;
+function shareStr(lang, x) {
+  const basis = x.basis ? L(lang, basisVi(x.basis), x.basis) : '';
+  if (isNum(x.max_pct)) return `${x.scope || x.venue}: ${L(lang, 'tới', 'up to')} ${fmt(x.max_pct)}%${basis ? ' ' + L(lang, '', 'of ') + basis : ''}`;
+  if (isNum(x.pct)) return `${x.venue}: ${fmt(x.pct)}%${x.note ? ` (${x.note})` : ''}`;
+  return `${x.venue}: ${x.value}`;
+}
+/** Rate details a platform publishes for a venue (appended to "does X support Y" answers). */
+function venueRateText(lang, A, p, venue) {
+  const r = venueRates(p, venue);
+  const bits = [];
+  const gold = r.gold.filter((g) => lang === 'en' || g.unit === 'USD/lot');
+  if (gold.length) { gold.forEach((g) => A.v(g.e, g.key, g.sub)); bits.push(L(lang, `hoàn vàng XAUUSD: ${gold.map((g) => `${g.account} ${fmt(g.rebate)} ${g.unit}`).join('; ')}`, `gold XAUUSD rebate: ${gold.map((g) => `${g.account} ${fmt(g.rebate)} ${g.unit}`).join('; ')}`)); }
+  if (r.eur.length) { r.eur.forEach((g) => A.v(g.e, g.key, g.sub)); bits.push(L(lang, `EURUSD: ${r.eur.map((g) => `${g.account} ${fmt(g.rebate)} ${g.unit}`).join('; ')}`, `EURUSD: ${r.eur.map((g) => `${g.account} ${fmt(g.rebate)} ${g.unit}`).join('; ')}`)); }
+  if (r.share.length) { r.share.forEach((s) => A.v(s.e, s.key, s.sub)); bits.push(L(lang, `tỷ lệ hoàn ${r.share.map((s) => `${fmt(s.pct)}%`).join(' / ')}`, `rebate share ${r.share.map((s) => `${fmt(s.pct)}%`).join(' / ')}`)); }
+  if (r.payout.length) { r.payout.forEach((s) => A.v(s.e, s.key, s.sub)); bits.push(L(lang, `lịch trả: ${r.payout.map((s) => viSched(vt(lang, s.text))).join('; ')}`, `payout: ${r.payout.map((s) => s.text).join('; ')}`)); }
+  return bits.length ? ' ' + cap(bits.join('; ')) + '.' : '';
+}
+function bcVenueLine(lang, A, v) {
+  if (!inLang(lang, v)) return '';
+  const r = venueRates(BC, v.slug);
+  if (v.type === 'broker') {
+    const g = best(r.gold.map((x) => ({ ...x }))); if (!g) return '';
+    A.v(g.e, g.key, g.sub);
+    return L(lang, ` BackComTrader có liệt kê ${v.name}, hoàn vàng tới ${fmt(g.rebate)} USD/lot (${g.account}).`, ` BackComTrader lists ${v.name}, with a gold rebate up to ${fmt(g.rebate)} USD/lot (${g.account}).`);
+  }
+  const s = r.share[0]; if (!s) return '';
+  A.v(s.e, s.key, s.sub);
+  return L(lang, ` BackComTrader có liệt kê ${v.name}, hoàn ${fmt(s.pct)}% phí giao dịch.`, ` BackComTrader lists ${v.name}, returning ${fmt(s.pct)}% of trading fees.`);
+}
+
+// =====================================================================================================
+// COMPARISON ROWS (shared by compare pages, comparisons.json and pair answers)
+// =====================================================================================================
+/** Each metric: get(e, lang) -> {num?, display, detail?, refs:[ref], numRef?, count?, ordinal?} | null ; dir: 'high'|'low'|null */
+const bestOf = (e, pred, k) => { const b = best(lotRows(e, pred)); return b ? { num: b.rebate, display: fmt(b.rebate), detail: b.account + (k === 'eur' && b.product !== 'EURUSD' ? `, ${b.product}` : ''), refs: [`${e.slug}|backcom_rebate|${b.i}`], numRef: `${e.slug}|backcom_rebate|${b.i}.rebate`, markup: isMarkup(b.account) } : null; };
+const rangeUpper = (t) => (isNum(t) ? t : Number(String(t).split(/[–-]/).pop()));
+const shareMax = (e, scope, venuePred, lang = 'en') => {
+  const all = (e.fields.rebate_share_pct?.value || []).map((x, i) => ({ x, i }));
+  const s = all.find(({ x }) => x.scope === scope && isNum(x.max_pct));
+  if (s) return { num: s.x.max_pct, display: fmt(s.x.max_pct), detail: lang === 'vi' ? BASIS_VI[s.x.basis] || s.x.basis : s.x.basis, refs: [`${e.slug}|rebate_share_pct|${s.i}`] };
+  const v = all.filter(({ x }) => isNum(x.pct) && x.venue && venuePred(x.venue));
+  if (!v.length) return null;
+  const b = v.reduce((m, y) => (y.x.pct > m.x.pct ? y : m));
+  return { num: b.x.pct, display: fmt(b.x.pct), detail: b.x.venue, refs: [`${e.slug}|rebate_share_pct|${b.i}`] };
+};
+const M = {
+  founded: { vi: 'Năm thành lập', en: 'Founded', dir: 'low', dirTxt: { vi: 'lâu năm hơn', en: 'older' }, get: (e) => has(e, 'founded') ? { num: e.fields.founded.value, display: String(e.fields.founded.value), refs: [`${e.slug}|founded|`] } : null },
+  regulators: { vi: 'Số cơ quan quản lý nêu trên trang', en: 'Regulators named', dir: 'high', dirTxt: { vi: 'nhiều hơn', en: 'more' }, get: (e) => { const r = regs(e); return r.length ? { num: r.length, count: true, display: String(r.length), detail: [...new Set(r.map((x) => x.name))].join(', '), refs: r.map((x) => `${e.slug}|regulators|${x.i}`) } : null; } },
+  register: { vi: 'Giấy phép đã đối chiếu trên trang cơ quan quản lý', en: 'Licences looked up on a regulator register', dir: 'high', dirTxt: { vi: 'nhiều hơn', en: 'more' }, get: (e) => { const r = regChecked(e); return regs(e).length ? { num: r.length, count: true, display: String(r.length), detail: r.map((x) => x.name).join(', '), refs: r.map((x) => `${e.slug}|regulators|${x.i}`) } : null; } },
+  min_deposit: { vi: 'Nạp tối thiểu (USD)', en: 'Minimum deposit (USD)', dir: 'low', dirTxt: { vi: 'thấp hơn', en: 'lower' }, get: (e) => has(e, 'min_deposit_usd') ? { num: e.fields.min_deposit_usd.value, display: fmt(e.fields.min_deposit_usd.value), refs: [`${e.slug}|min_deposit_usd|`], numRef: `${e.slug}|min_deposit_usd|` } : null },
+  leverage: { vi: 'Đòn bẩy tối đa', en: 'Maximum leverage', dir: 'high', dirTxt: { vi: 'cao hơn', en: 'higher' }, get: (e) => has(e, 'max_leverage') ? { num: levNum(e.fields.max_leverage.value), display: e.fields.max_leverage.value, refs: [`${e.slug}|max_leverage|`] } : null },
+  platforms: { vi: 'Nền tảng', en: 'Platforms', dir: null, get: (e) => has(e, 'platforms') ? { display: e.fields.platforms.value.join(', '), refs: [`${e.slug}|platforms|`] } : null },
+  gold: { vi: 'Hoàn vàng XAUUSD cao nhất qua BackComTrader (USD/lot)', en: 'Highest gold XAUUSD rebate via BackComTrader (USD/lot)', dir: 'high', dirTxt: { vi: 'cao hơn', en: 'higher' }, get: (e) => bestOf(e, isGold) },
+  eur: { vi: 'Hoàn EURUSD cao nhất qua BackComTrader (USD/lot)', en: 'Highest EURUSD rebate via BackComTrader (USD/lot)', dir: 'high', dirTxt: { vi: 'cao hơn', en: 'higher' }, get: (e) => bestOf(e, isEur, 'eur') },
+  silver: { vi: 'Hoàn bạc XAGUSD cao nhất qua BackComTrader (USD/lot)', en: 'Highest silver XAGUSD rebate via BackComTrader (USD/lot)', dir: 'high', dirTxt: { vi: 'cao hơn', en: 'higher' }, get: (e) => bestOf(e, isSilver) },
+  ib_share: { vi: 'Phần hoa hồng IB BackComTrader trả lại (%)', en: 'Share of IB commission returned (%)', dir: 'high', dirTxt: { vi: 'cao hơn', en: 'higher' }, get: (e) => has(e, 'backcom_ib_share_pct') ? { num: e.fields.backcom_ib_share_pct.value, display: fmt(e.fields.backcom_ib_share_pct.value), refs: [`${e.slug}|backcom_ib_share_pct|`], numRef: `${e.slug}|backcom_ib_share_pct|` } : null },
+  payout: { vi: 'Chu kỳ trả hoàn', en: 'Rebate payout', dir: 'low', dirTxt: { vi: 'thường xuyên hơn', en: 'more frequent' }, get: (e, lang) => has(e, 'rebate_payout') ? { num: e.type === 'exchange' ? fastest(e) : cycleRank(e.fields.rebate_payout.value), ordinal: true, display: vt(lang, e.fields.rebate_payout.value), refs: [`${e.slug}|rebate_payout|`] } : null },
+  effective: { vi: 'Bảng hoàn áp dụng từ', en: 'Rate table effective', dir: null, get: (e) => has(e, 'backcom_rates_effective') ? { display: e.fields.backcom_rates_effective.value, refs: [`${e.slug}|backcom_rates_effective|`] } : (has(e, 'backcom_rates_updated') ? { display: e.fields.backcom_rates_updated.value, refs: [`${e.slug}|backcom_rates_updated|`] } : null) },
+  traders: { vi: 'Trader đã tham gia (BackComTrader công bố)', en: 'Traders joined (published by BackComTrader)', dir: null, get: (e) => has(e, 'backcom_traders_joined') ? { display: e.fields.backcom_traders_joined.value, refs: [`${e.slug}|backcom_traders_joined|`] } : null },
+  // exchange
+  x_total: { vi: 'Tổng hoàn phí giao dịch qua BackComTrader (%)', en: 'Total fee rebate via BackComTrader (%)', dir: 'high', dirTxt: { vi: 'cao hơn', en: 'higher' }, get: (e) => has(e, 'backcom_rebate_total_pct') ? { num: e.fields.backcom_rebate_total_pct.value, display: fmt(e.fields.backcom_rebate_total_pct.value), refs: [`${e.slug}|backcom_rebate_total_pct|`], numRef: `${e.slug}|backcom_rebate_total_pct|` } : null },
+  x_split: { vi: 'Ai trả phần hoàn', en: 'Who pays the rebate', dir: null, get: (e) => xparts(e).length ? { display: xparts(e).map((r) => `${fmt(r.rebate)}% ${r.paid_by} (${r.schedule})`).join(' + '), refs: xparts(e).map((r) => `${e.slug}|backcom_rebate|${r.i}`) } : null },
+  x_spot_taker: { vi: 'Phí spot taker cấp thường (%)', en: 'Regular spot taker fee (%)', dir: 'low', dirTxt: { vi: 'thấp hơn', en: 'lower' }, get: (e) => has(e, 'spot_fee_regular_pct') ? { num: takerUpper(e), display: fmt(e.fields.spot_fee_regular_pct.value.taker), detail: `maker ${fmt(e.fields.spot_fee_regular_pct.value.maker)}`, refs: [`${e.slug}|spot_fee_regular_pct|`], numRef: isNum(takerNum(e)) ? `${e.slug}|spot_fee_regular_pct|taker` : null } : null },
+  x_futures_taker: { vi: 'Phí futures taker cấp thường (%)', en: 'Regular futures taker fee (%)', dir: 'low', dirTxt: { vi: 'thấp hơn', en: 'lower' }, get: (e) => has(e, 'futures_fee_regular_pct') ? { num: rangeUpper(e.fields.futures_fee_regular_pct.value.taker), display: fmt(e.fields.futures_fee_regular_pct.value.taker), detail: `maker ${fmt(e.fields.futures_fee_regular_pct.value.maker)}`, refs: [`${e.slug}|futures_fee_regular_pct|`] } : null },
+  x_btc_ratio: { vi: 'Tỷ lệ dự trữ BTC (%)', en: 'BTC reserve ratio (%)', dir: 'high', dirTxt: { vi: 'cao hơn', en: 'higher' }, get: (e) => { const v = e.fields.proof_of_reserves?.value?.ratios_pct?.BTC; return isNum(v) ? { num: v, display: fmt(v), refs: [`${e.slug}|proof_of_reserves|ratios_pct.BTC`], numRef: `${e.slug}|proof_of_reserves|ratios_pct.BTC` } : null; } },
+  // platform
+  p_disclosure: { vi: 'Số mục công bố (trên sáu)', en: 'Disclosure items published (of six)', dir: 'high', dirTxt: { vi: 'nhiều hơn', en: 'more' }, get: (e, lang = 'en') => { const d = disclosed(e); return { num: d.length, count: true, display: String(d.length), detail: d.map((x) => x[lang]).join(', ') || '—', refs: d.map((x) => `${e.slug}|${x.k}|`) }; } },
+  p_company: { vi: 'Pháp nhân vận hành', en: 'Operating company', dir: null, get: (e) => has(e, 'company_entity') ? { display: e.fields.company_entity.value, refs: [`${e.slug}|company_entity|`] } : null },
+  p_law: { vi: 'Luật áp dụng', en: 'Governing law', dir: null, get: (e) => has(e, 'governing_law') ? { display: e.fields.governing_law.value, refs: [`${e.slug}|governing_law|`] } : null },
+  p_brokers: { vi: 'Số sàn Forex liệt kê', en: 'Forex brokers listed', dir: 'high', dirTxt: { vi: 'nhiều hơn', en: 'more' }, get: (e) => { const v = e.fields.supported_brokers?.value; return v?.length ? { num: v.length, count: true, display: String(v.length), refs: v.map((_, i) => `${e.slug}|supported_brokers|${i}`) } : null; } },
+  p_exchanges: { vi: 'Số sàn crypto liệt kê', en: 'Crypto exchanges listed', crypto: true, dir: 'high', dirTxt: { vi: 'nhiều hơn', en: 'more' }, get: (e) => { const v = e.fields.supported_exchanges?.value; return v?.length ? { num: v.length, count: true, display: String(v.length), refs: v.map((_, i) => `${e.slug}|supported_exchanges|${i}`) } : null; } },
+  p_minw: { vi: 'Rút tối thiểu (USD)', en: 'Minimum withdrawal (USD)', dir: 'low', dirTxt: { vi: 'thấp hơn', en: 'lower' }, get: (e) => has(e, 'min_withdrawal_usd') ? { num: e.fields.min_withdrawal_usd.value, display: fmt(e.fields.min_withdrawal_usd.value), refs: [`${e.slug}|min_withdrawal_usd|`], numRef: `${e.slug}|min_withdrawal_usd|` } : null },
+  p_fx_share: { vi: 'Tỷ lệ hoàn Forex tối đa (%)', en: 'Maximum Forex rebate share (%)', dir: 'high', dirTxt: { vi: 'cao hơn', en: 'higher' }, get: (e, lang) => shareMax(e, 'forex', (v) => venueSlug(v) && E[venueSlug(v)].type === 'broker', lang) },
+  p_crypto_share: { vi: 'Tỷ lệ hoàn crypto tối đa (%)', en: 'Maximum crypto rebate share (%)', crypto: true, dir: 'high', dirTxt: { vi: 'cao hơn', en: 'higher' }, get: (e, lang) => shareMax(e, 'crypto', venueIsExchange, lang) },
+  p_payout: { vi: 'Lịch trả', en: 'Payout schedule', dir: null, get: (e, lang = 'en') => { const v = e.fields.payout_frequency?.value; if (v == null) return null; if (typeof v === 'string') return { display: v, refs: [`${e.slug}|payout_frequency|`] }; const it = pItems(lang, e, 'payout_frequency'); return it.length ? { display: it.map(({ x }) => `${x.venue}: ${lang === 'vi' ? viSched(x.schedule) : x.schedule}`).join('; '), refs: it.map(({ i }) => `${e.slug}|payout_frequency|${i}`) } : null; } },
+  p_methods: { vi: 'Cách nhận tiền', en: 'Payout methods', dir: null, get: (e, lang = 'en') => { const it = pItems(lang, e, 'payout_methods'); return it?.length ? { display: it.map(({ x }) => (typeof x === 'string' ? x : x.method)).join('; '), refs: it.map(({ i }) => `${e.slug}|payout_methods|${i}`) } : null; } },
+  p_langs: { vi: 'Số ngôn ngữ website', en: 'Site languages', dir: 'high', dirTxt: { vi: 'nhiều hơn', en: 'more' }, get: (e) => has(e, 'languages') ? { num: e.fields.languages.value.length, count: true, display: String(e.fields.languages.value.length), detail: e.fields.languages.value.join(', '), refs: e.fields.languages.value.map((_, i) => `${e.slug}|languages|${i}`) } : null },
+  p_fees: { vi: 'Phí với trader', en: 'Fees to the trader', dir: null, get: (e) => has(e, 'fees_to_user') ? { display: e.fields.fees_to_user.value, refs: [`${e.slug}|fees_to_user|`] } : null },
+};
+/** "value unit (detail)" */
+const show = (v, unit = '') => brandProse(`${v.display}${unit ? ' ' + unit : ''}${v.detail ? ` (${v.detail})` : ''}`);
+const ROWSET = {
+  broker: ['founded', 'regulators', 'register', 'min_deposit', 'leverage', 'platforms', 'gold', 'eur', 'silver', 'ib_share', 'payout', 'effective', 'traders'],
+  exchange: ['founded', 'x_total', 'x_split', 'payout', 'x_spot_taker', 'x_futures_taker', 'x_btc_ratio', 'regulators', 'effective', 'traders'],
+  'rebate-platform': ['founded', 'p_disclosure', 'p_company', 'p_law', 'p_brokers', 'p_exchanges', 'p_minw', 'p_fx_share', 'p_crypto_share', 'p_payout', 'p_methods', 'p_langs', 'p_fees'],
+};
+function compareRows(lang, a, b) {
+  const out = [];
+  for (const k of ROWSET[a.type]) {
+    const m = M[k];
+    if (m.crypto && lang === 'vi' && !VI_CRYPTO) continue;
+    const va = m.get(a, lang), vb = m.get(b, lang);
+    if (!va && !vb) continue;
+    let leader = null;
+    if (m.dir && va && vb && va.num != null && vb.num != null && va.num !== vb.num) leader = (m.dir === 'high' ? va.num > vb.num : va.num < vb.num) ? a.slug : b.slug;
+    out.push({ key: k, label: m[lang], a: va, b: vb, leader, direction: m.dir ? m.dirTxt[lang] : null });
+  }
+  return out;
+}
+/** sentence comparing one metric with numbers, registers facts; returns '' when not comparable */
+function metricSentence(lang, A, k, a, b) {
+  const m = M[k]; const va = m.get(a, lang), vb = m.get(b, lang);
+  if (!va || !vb) return '';
+  [...va.refs, ...vb.refs].forEach((r) => { const [s, key, sub] = r.split('|'); A.v(E[s], key, sub); });
+  if (va.count) A.count(va.refs); if (vb.count) A.count(vb.refs);
+  const base = `${m[lang]}: ${a.name} ${show(va)}, ${b.name} ${show(vb)}`;
+  if (!m.dir || va.num == null || vb.num == null) return base + '.';
+  if (va.num === vb.num) return base + L(lang, ' (bằng nhau).', ' (equal).');
+  const lead = (m.dir === 'high' ? va.num > vb.num : va.num < vb.num) ? [a, va, vb] : [b, vb, va];
+  let diff = '';
+  if (!m.ordinal && va.numRef && vb.numRef && Number.isFinite(va.num) && Number.isFinite(vb.num)) {
+    A.v(E[va.numRef.split('|')[0]], va.numRef.split('|')[1], va.numRef.split('|')[2]);
+    A.v(E[vb.numRef.split('|')[0]], vb.numRef.split('|')[1], vb.numRef.split('|')[2]);
+    const d = A.d('sub', lead[1] === va ? [va.numRef, vb.numRef] : [vb.numRef, va.numRef], 4);
+    diff = L(lang, ` ${fmt(Math.abs(d))}`, ` by ${fmt(Math.abs(d))}`);
+  }
+  return `${base}; ${lead[0].name} ${m.dirTxt[lang]}${diff}.`;
+}
+
+// =====================================================================================================
+// PAIR INTENTS
+// =====================================================================================================
+const pairs = (arr) => arr.flatMap((a, i) => arr.slice(i + 1).map((b) => [a, b]));
+const pid = (a, b) => [a.slug, b.slug].sort().join('-vs-');
+
+function brokerPair(lang, a, b) {
+  const T = { type: 'broker', kind: 'pair', topic: 'compare-broker', pair: pid(a, b) };
+  const A2 = a.name, B2 = b.name;
+  const both = (fn) => [...fn(A2, B2), ...fn(B2, A2)];
+  intent(lang, { ...T, id: `${pid(a, b)}-overall`, verify: 'compare' },
+    L(lang, both((x, y) => [`${x} hay ${y}`, `So sánh ${x} và ${y}`, `${x} và ${y} sàn nào tốt hơn?`, `Nên chọn ${x} hay ${y}?`, `${x} vs ${y}`, `Khác nhau giữa ${x} và ${y}`]),
+      both((x, y) => [`${x} vs ${y}`, `Compare ${x} and ${y}`, `${x} or ${y}, which is better?`, `Difference between ${x} and ${y}`, `Should I choose ${x} or ${y}?`])),
+    (A) => {
+      const s = ['gold', 'regulators', 'min_deposit', 'leverage', 'ib_share', 'payout'].map((k) => metricSentence(lang, A, k, a, b)).filter(Boolean);
+      if (s.length < 2) skip();
+      return s.join(' ') + L(lang, ' Không có kết luận "tốt hơn" chung; chọn theo tiêu chí quan trọng với bạn.', ' There is no overall "better"; pick by the criteria that matter to you.');
+    });
+  intent(lang, { ...T, id: `${pid(a, b)}-gold`, verify: 'compare' },
+    L(lang, both((x, y) => [`${x} hay ${y} tốt hơn cho trade vàng?`, `Trade vàng nên chọn ${x} hay ${y}?`, `So sánh hoàn phí vàng ${x} và ${y}`, `Hoàn phí XAUUSD ${x} và ${y}`]),
+      both((x, y) => [`${x} or ${y} for gold trading?`, `Is ${x} or ${y} better for gold?`, `${x} vs ${y} gold rebate`, `${x} vs ${y} XAUUSD rebate`])),
+    (A) => {
+      const ga = lotRows(a, isGold), gb = lotRows(b, isGold); if (!ga.length || !gb.length) skip();
+      const s = metricSentence(lang, A, 'gold', a, b);
+      return L(lang, `Hoàn vàng qua BackComTrader: ${A2}: ${rowList(lang, A, a, ga)}. ${B2}: ${rowList(lang, A, b, gb)}. ${s}${markupNote(lang, [...ga, ...gb])} Mức hoàn chỉ là một phần chi phí; spread vàng và phí hoa hồng của từng tài khoản cũng quyết định.`,
+        `Gold rebates via BackComTrader: ${A2}: ${rowList(lang, A, a, ga)}. ${B2}: ${rowList(lang, A, b, gb)}. ${s}${markupNote(lang, [...ga, ...gb])} The rebate is only part of the cost; each account's gold spread and commission matter too.`);
+    });
+  intent(lang, { ...T, id: `${pid(a, b)}-rebate`, verify: 'compare' },
+    L(lang, both((x, y) => [`So sánh hoàn phí ${x} và ${y}`, `Hoàn phí ${x} hay ${y} cao hơn?`, `${x} và ${y} sàn nào hoàn phí cao hơn?`]),
+      both((x, y) => [`Compare ${x} and ${y} rebates`, `${x} vs ${y} rebate`, `${x} vs ${y} cashback`, `Which pays more rebate, ${x} or ${y}?`])),
+    (A) => {
+      const s = ['gold', 'eur', 'silver', 'ib_share', 'payout', 'effective'].map((k) => metricSentence(lang, A, k, a, b)).filter(Boolean);
+      if (s.length < 2) skip();
+      return s.join(' ');
+    });
+  // per common product (exact product match)
+  const common = [...new Set(rows(a).map((r) => r.product))].filter((p) => p !== 'XAUUSD' && rows(b).some((r) => r.product === p) && rows(a).find((r) => r.product === p).unit === 'USD/lot');
+  for (const p of common) {
+    const ra = rows(a).filter((r) => r.product === p && r.unit === 'USD/lot'), rb = rows(b).filter((r) => r.product === p && r.unit === 'USD/lot');
+    if (!ra.length || !rb.length) continue;
+    intent(lang, { ...T, id: `${pid(a, b)}-p-${nkey(p)}`, verify: 'compare' },
+      L(lang, prodQ(lang, p).flatMap((q) => both((x, y) => [`Hoàn phí ${q} ${x} và ${y}`, `${x} hay ${y} hoàn ${q} cao hơn?`])), prodQ(lang, p).flatMap((q) => both((x, y) => [`${x} vs ${y} ${q} rebate`, `${q} rebate ${x} or ${y}?`]))),
+      (A) => {
+        const ba = best(ra), bb = best(rb);
+        const ref1 = A.ref(a, 'backcom_rebate', `${ba.i}.rebate`), ref2 = A.ref(b, 'backcom_rebate', `${bb.i}.rebate`);
+        const lead = ba.rebate === bb.rebate ? null : ba.rebate > bb.rebate ? [A2, ref1, ref2] : [B2, ref2, ref1];
+        const d = lead ? A.d('sub', [lead[1], lead[2]], 4) : 0;
+        return L(lang, `${prodName(lang, p)} qua BackComTrader: ${A2}: ${rowList(lang, A, a, ra)}. ${B2}: ${rowList(lang, A, b, rb)}. ${lead ? `Mức cao nhất: ${lead[0]} cao hơn ${fmt(d)} USD/lot.` : 'Mức cao nhất bằng nhau.'}`,
+          `${cap(prodName(lang, p))} via BackComTrader: ${A2}: ${rowList(lang, A, a, ra)}. ${B2}: ${rowList(lang, A, b, rb)}. ${lead ? `Best rate: ${lead[0]} higher by ${fmt(d)} USD/lot.` : 'Best rates are equal.'}`);
+      });
+  }
+  intent(lang, { ...T, id: `${pid(a, b)}-fees`, verify: 'compare' },
+    L(lang, both((x, y) => [`${x} vs ${y} phí`, `So sánh phí ${x} và ${y}`, `Spread ${x} và ${y}`, `Phí giao dịch ${x} hay ${y} thấp hơn?`]), both((x, y) => [`${x} vs ${y} fees`, `${x} vs ${y} spreads`, `Which has lower fees, ${x} or ${y}?`])),
+    (A) => {
+      const acc = (e) => (e.fields.account_types?.value || []).filter((t) => t.spread_from_pips != null || t.commission_per_lot_side_usd != null);
+      if (!acc(a).length || !acc(b).length) skip();
+      const side = (e) => acc(e).map((t) => { A.v(e, 'account_types', String(e.fields.account_types.value.indexOf(t))); return `${t.name}${t.spread_from_pips != null ? L(lang, ` spread từ ${fmt(t.spread_from_pips)} pip`, ` spread from ${fmt(t.spread_from_pips)} pips`) : ''}${t.commission_per_lot_side_usd != null ? L(lang, `, phí ${fmt(t.commission_per_lot_side_usd)} USD/lot/chiều`, `, commission ${fmt(t.commission_per_lot_side_usd)} USD/lot/side`) : ''}`; }).join('; ');
+      const g = metricSentence(lang, A, 'gold', a, b);
+      return L(lang, `Phí theo trang chính thức. ${A2}: ${side(a)}. ${B2}: ${side(b)}. Hoàn phí qua BackComTrader giảm chi phí ròng: ${g}`, `Costs from the official sites. ${A2}: ${side(a)}. ${B2}: ${side(b)}. BackComTrader rebates reduce the net cost: ${g}`);
+    });
+  for (const [k, viq, enq] of [
+    ['min_deposit', (x, y) => [`${x} hay ${y} nạp tối thiểu thấp hơn?`, `So sánh nạp tối thiểu ${x} và ${y}`], (x, y) => [`${x} vs ${y} minimum deposit`, `Which has a lower minimum deposit, ${x} or ${y}?`]],
+    ['leverage', (x, y) => [`Đòn bẩy ${x} và ${y}`, `${x} hay ${y} đòn bẩy cao hơn?`], (x, y) => [`${x} vs ${y} leverage`, `Which offers higher leverage, ${x} or ${y}?`]],
+    ['regulators', (x, y) => [`${x} hay ${y} uy tín hơn?`, `So sánh giấy phép ${x} và ${y}`, `${x} và ${y} sàn nào an toàn hơn?`], (x, y) => [`Is ${x} or ${y} better regulated?`, `${x} vs ${y} regulation`, `${x} vs ${y} licences`, `Which is safer, ${x} or ${y}?`]],
+    ['platforms', (x, y) => [`Nền tảng giao dịch ${x} và ${y}`], (x, y) => [`${x} vs ${y} platforms`]],
+    ['payout', (x, y) => [`${x} hay ${y} trả hoàn phí nhanh hơn?`, `Lịch trả hoàn phí ${x} và ${y}`], (x, y) => [`${x} vs ${y} rebate payout`, `Which pays rebates faster, ${x} or ${y}?`]],
+    ['founded', (x, y) => [`${x} hay ${y} lâu năm hơn?`], (x, y) => [`Which is older, ${x} or ${y}?`, `${x} vs ${y} founding year`]],
+  ]) {
+    intent(lang, { ...T, id: `${pid(a, b)}-${k}`, verify: k === 'regulators' ? 'licence' : k === 'min_deposit' ? 'deposit' : null },
+      L(lang, both(viq), both(enq)),
+      (A) => {
+        const s = metricSentence(lang, A, k, a, b); if (!s) skip();
+        if (k === 'regulators') { const r = metricSentence(lang, A, 'register', a, b); return s + ' ' + r + L(lang, ' Số lượng giấy phép không phải thước đo chất lượng; xem pháp nhân mở tài khoản cho bạn.', ' The number of licences is not a quality score; check which entity opens your account.'); }
+        return s;
+      });
+  }
+}
+
+function exchangePair(lang, a, b) {
+  const T = { type: 'exchange', kind: 'pair', topic: 'compare-exchange', pair: pid(a, b) };
+  const A2 = a.name, B2 = b.name;
+  const both = (fn) => [...fn(A2, B2), ...fn(B2, A2)];
+  intent(lang, { ...T, id: `${pid(a, b)}-overall`, verify: 'fees' },
+    L(lang, both((x, y) => [`${x} hay ${y}`, `So sánh ${x} và ${y}`, `${x} vs ${y}`]), both((x, y) => [`${x} vs ${y}`, `Compare ${x} and ${y}`, `${x} or ${y}, which is better?`, `Difference between ${x} and ${y}`])),
+    (A) => {
+      const s = ['x_total', 'x_spot_taker', 'x_futures_taker', 'payout', 'x_btc_ratio', 'founded'].map((k) => metricSentence(lang, A, k, a, b)).filter(Boolean);
+      if (s.length < 2) skip();
+      return s.join(' ') + L(lang, ' Không có kết luận "tốt hơn" chung.', ' There is no overall "better".');
+    });
+  intent(lang, { ...T, id: `${pid(a, b)}-rebate`, verify: 'fees' },
+    L(lang, both((x, y) => [`So sánh hoàn phí ${x} và ${y}`]), both((x, y) => [`${x} vs ${y} rebate`, `${x} vs ${y} cashback`, `Which gives more fee rebate, ${x} or ${y}?`, `Compare ${x} and ${y} fee rebates`])),
+    (A) => {
+      const s = metricSentence(lang, A, 'x_total', a, b); if (!s) skip();
+      return `${s} ${A2}: ${partsText(lang, A, a)}. ${B2}: ${partsText(lang, A, b)}.`;
+    });
+  intent(lang, { ...T, id: `${pid(a, b)}-fees`, verify: 'fees' },
+    L(lang, both((x, y) => [`Phí ${x} và ${y}`]), both((x, y) => [`${x} vs ${y} fees`, `${x} vs ${y} trading fees`, `Which is cheaper, ${x} or ${y}?`])),
+    (A) => { const s = [metricSentence(lang, A, 'x_spot_taker', a, b), metricSentence(lang, A, 'x_futures_taker', a, b)].filter(Boolean); if (!s.length) skip(); return s.join(' '); });
+  intent(lang, { ...T, id: `${pid(a, b)}-net`, verify: 'fees' },
+    L(lang, both((x, y) => [`Phí sau hoàn ${x} và ${y}`]), both((x, y) => [`${x} vs ${y} fee after rebate`, `${x} vs ${y} net fee with BackComTrader`])),
+    (A) => {
+      if (takerNum(a) == null || takerNum(b) == null) skip();
+      const n = (e) => { const t = A.ref(e, 'spot_fee_regular_pct', 'taker'); const p = A.ref(e, 'backcom_rebate_total_pct'); return { v: A.d('net', [t, p], 4), t: e.fields.spot_fee_regular_pct.value.taker, p: e.fields.backcom_rebate_total_pct.value }; };
+      const na = n(a), nb = n(b);
+      const lower = na.v === nb.v ? null : na.v < nb.v ? A2 : B2;
+      return L(lang, `Phí spot taker sau hoàn phí BackComTrader: ${A2} ${fmt(na.t)}% trừ ${fmt(na.p)}% = ${fmt(na.v)}%; ${B2} ${fmt(nb.t)}% trừ ${fmt(nb.p)}% = ${fmt(nb.v)}%. ${lower ? `${lower} thấp hơn.` : 'Bằng nhau.'}`,
+        `Net spot taker fee after the BackComTrader rebate: ${A2} ${fmt(na.t)}% less ${fmt(na.p)}% = ${fmt(na.v)}%; ${B2} ${fmt(nb.t)}% less ${fmt(nb.p)}% = ${fmt(nb.v)}%. ${lower ? `${lower} is lower.` : 'Equal.'}`);
+    });
+  for (const [k, enq, verify] of [
+    ['payout', (x, y) => [`${x} vs ${y} rebate payout`, `Which pays cashback faster, ${x} or ${y}?`], 'payout'],
+    ['x_btc_ratio', (x, y) => [`${x} vs ${y} proof of reserves`, `${x} vs ${y} reserve ratio`], 'reserves'],
+    ['founded', (x, y) => [`Which is older, ${x} or ${y}?`], null],
+  ]) intent(lang, { ...T, id: `${pid(a, b)}-${k}`, verify }, L(lang, [], both(enq)), (A) => metricSentence(lang, A, k, a, b) || skip());
+}
+
+function platformPair(lang, a, b) {
+  const T = { type: 'rebate-platform', kind: 'pair', topic: 'compare-rebate-platform', pair: pid(a, b) };
+  const A2 = a.name, B2 = b.name;
+  const both = (fn) => [...fn(A2, B2), ...fn(B2, A2)];
+  intent(lang, { ...T, id: `${pid(a, b)}-overall`, verify: 'platform' },
+    L(lang, both((x, y) => [`${x} hay ${y}`, `So sánh ${x} và ${y}`, `${x} vs ${y}`, `Khác nhau giữa ${x} và ${y}`]), both((x, y) => [`${x} vs ${y}`, `Compare ${x} and ${y}`, `Difference between ${x} and ${y}`])),
+    (A) => {
+      const s = ['p_disclosure', 'founded', 'p_brokers', 'p_exchanges', 'p_minw', 'p_fx_share', 'p_crypto_share'].filter((k) => !(M[k].crypto && lang === 'vi' && !VI_CRYPTO)).map((k) => metricSentence(lang, A, k, a, b)).filter(Boolean);
+      if (s.length < 2) skip();
+      return s.join(' ');
+    });
+  intent(lang, { ...T, id: `${pid(a, b)}-choose`, verify: 'platform' },
+    L(lang, both((x, y) => [`Nên chọn ${x} hay ${y}?`, `${x} hay ${y} uy tín hơn?`, `${x} hay ${y} tốt hơn?`, `Nên dùng ${x} hay ${y} để hoàn phí?`]), both((x, y) => [`Should I use ${x} or ${y}?`, `${x} or ${y}, which is more trustworthy?`, `Is ${x} or ${y} better?`, `${x} or ${y} for rebates?`])),
+    (A) => L(lang, 'Không có kết luận chung; so theo tiêu chí minh bạch có thể kiểm chứng. ', 'No overall verdict; compared on checkable transparency criteria. ') + disclosureText(lang, A, a) + ' ' + disclosureText(lang, A, b) + ' ' + [metricSentence(lang, A, 'founded', a, b), metricSentence(lang, A, 'p_minw', a, b)].filter(Boolean).join(' '));
+  // coverage
+  const venues = (e) => [...(pItems(lang, e, 'supported_brokers') || []), ...(lang === 'vi' && !VI_CRYPTO ? [] : pItems(lang, e, 'supported_exchanges') || [])].map(({ x }) => x);
+  const commonV = venues(a).filter((x) => venues(b).some((y) => (venueSlug(y) || nkey(y)) === (venueSlug(x) || nkey(x))));
+  intent(lang, { ...T, id: `${pid(a, b)}-coverage`, verify: 'platform' },
+    L(lang, both((x, y) => [`${x} và ${y} hỗ trợ sàn nào?`, `${x} hay ${y} nhiều sàn hơn?`]), both((x, y) => [`${x} vs ${y} supported brokers`, `Which supports more brokers, ${x} or ${y}?`])),
+    (A) => {
+      const s = [metricSentence(lang, A, 'p_brokers', a, b), lang === 'vi' && !VI_CRYPTO ? '' : metricSentence(lang, A, 'p_exchanges', a, b)].filter(Boolean);
+      if (!s.length) skip();
+      return s.join(' ') + (commonV.length ? L(lang, ` Sàn cả hai cùng có: ${commonV.join(', ')}.`, ` Venues both list: ${commonV.join(', ')}.`) : L(lang, ' Không có sàn chung.', ' No venue in common.'));
+    });
+  for (const v of commonV) {
+    const ra = venueRates(a, v), rb = venueRates(b, v);
+    const ve = venueSlug(v) ? E[venueSlug(v)] : null;
+    if (ra.gold.length && rb.gold.length) {
+      intent(lang, { ...T, id: `${pid(a, b)}-gold-${nkey(v)}`, verify: 'prate' },
+        L(lang, both((x, y) => [`Hoàn phí vàng ${v} ở ${x} hay ${y} cao hơn?`, `So sánh hoàn phí ${v} ${x} và ${y}`, `Hoàn phí ${v}: ${x} hay ${y}?`]), both((x, y) => [`${v} gold rebate: ${x} vs ${y}`, `Who pays more for ${v}, ${x} or ${y}?`, `${x} or ${y} for ${v} rebates?`])),
+        (A) => {
+          const list = (r) => r.gold.map((g) => { A.v(g.e, g.key, g.sub); return `${g.account} ${fmt(g.rebate)} ${g.unit}${g.note ? ` (${g.note})` : ''}`; }).join('; ');
+          const ba = best(ra.gold), bb = best(rb.gold);
+          const r1 = A.ref(ba.e, ba.key, `${ba.sub}.rebate`), r2 = A.ref(bb.e, bb.key, `${bb.sub}.rebate`);
+          const lead = ba.rebate === bb.rebate ? null : ba.rebate > bb.rebate ? [A2, r1, r2] : [B2, r2, r1];
+          const d = lead ? A.d('sub', [lead[1], lead[2]], 4) : 0;
+          return L(lang, `Hoàn vàng XAUUSD cho ${v}: ${A2}: ${list(ra)}. ${B2}: ${list(rb)}. ${lead ? `Mức cao nhất: ${lead[0]} cao hơn ${fmt(d)} USD/lot.` : 'Mức cao nhất bằng nhau.'} Loại tài khoản/link khác nhau có spread khác nhau; so cùng loại tài khoản.`,
+            `Gold XAUUSD rebate for ${v}: ${A2}: ${list(ra)}. ${B2}: ${list(rb)}. ${lead ? `Best rate: ${lead[0]} higher by ${fmt(d)} USD/lot.` : 'Best rates are equal.'} Account/link types have different spreads; compare like for like.`);
+        });
+    }
+    if (ra.eur.length && rb.eur.length) {
+      intent(lang, { ...T, id: `${pid(a, b)}-eur-${nkey(v)}`, verify: 'prate' },
+        L(lang, both((x, y) => [`Hoàn phí EURUSD ${v} ở ${x} hay ${y}?`]), both((x, y) => [`${v} EURUSD rebate: ${x} vs ${y}`])),
+        (A) => {
+          const list = (r) => r.eur.map((g) => { A.v(g.e, g.key, g.sub); return `${g.account} ${fmt(g.rebate)} ${g.unit}`; }).join('; ');
+          const ba = best(ra.eur), bb = best(rb.eur);
+          const r1 = A.ref(ba.e, ba.key, `${ba.sub}.rebate`), r2 = A.ref(bb.e, bb.key, `${bb.sub}.rebate`);
+          const lead = ba.rebate === bb.rebate ? null : ba.rebate > bb.rebate ? [A2, r1, r2] : [B2, r2, r1];
+          const d = lead ? A.d('sub', [lead[1], lead[2]], 4) : 0;
+          return L(lang, `Hoàn EURUSD cho ${v}: ${A2}: ${list(ra)}. ${B2}: ${list(rb)}. ${lead ? `Mức cao nhất: ${lead[0]} cao hơn ${fmt(d)} USD/lot.` : 'Mức cao nhất bằng nhau.'}`,
+            `EURUSD rebate for ${v}: ${A2}: ${list(ra)}. ${B2}: ${list(rb)}. ${lead ? `Best rate: ${lead[0]} higher by ${fmt(d)} USD/lot.` : 'Best rates are equal.'}`);
+        });
+    }
+    if (ra.share.length && rb.share.length && ve?.type === 'exchange') {
+      intent(lang, { ...T, id: `${pid(a, b)}-share-${nkey(v)}`, verify: 'fees' },
+        L(lang, [], both((x, y) => [`${v} cashback: ${x} vs ${y}`, `Who gives more ${v} fee rebate, ${x} or ${y}?`, `${x} or ${y} for ${v}?`])),
+        (A) => {
+          const sa = ra.share.reduce((m, s) => (s.pct > m.pct ? s : m)), sb = rb.share.reduce((m, s) => (s.pct > m.pct ? s : m));
+          const r1 = A.ref(sa.e, sa.key, sa.sub ? `${sa.sub}.pct` : ''), r2 = A.ref(sb.e, sb.key, sb.sub ? `${sb.sub}.pct` : '');
+          const lead = sa.pct === sb.pct ? null : sa.pct > sb.pct ? [A2, r1, r2] : [B2, r2, r1];
+          const d = lead ? A.d('sub', [lead[1], lead[2]], 2) : 0;
+          return `${v} fee rebate: ${A2} ${fmt(sa.pct)}%, ${B2} ${fmt(sb.pct)}%. ${lead ? `${lead[0]} returns ${fmt(d)} percentage points more.` : 'Equal.'}`;
+        });
+    }
+  }
+  for (const [k, viq, enq] of [
+    ['p_minw', (x, y) => [`${x} hay ${y} rút tối thiểu thấp hơn?`], (x, y) => [`${x} vs ${y} minimum withdrawal`]],
+    ['founded', (x, y) => [`${x} hay ${y} lâu năm hơn?`], (x, y) => [`Which is older, ${x} or ${y}?`]],
+    ['p_methods', (x, y) => [`Cách nhận tiền ${x} và ${y}`], (x, y) => [`${x} vs ${y} payout methods`]],
+    ['p_langs', (x, y) => [`Ngôn ngữ ${x} và ${y}`], (x, y) => [`${x} vs ${y} languages`]],
+    ['p_fees', (x, y) => [`Phí ${x} và ${y}`], (x, y) => [`${x} vs ${y} fees`]],
+    ['p_payout', (x, y) => [`${x} hay ${y} trả hoàn phí nhanh hơn?`, `Lịch trả ${x} và ${y}`], (x, y) => [`${x} vs ${y} payout schedule`]],
+  ]) {
+    intent(lang, { ...T, id: `${pid(a, b)}-${k}`, verify: 'platform' }, L(lang, both(viq), both(enq)), (A) => {
+      return metricSentence(lang, A, k, a, b) || skip();
+    });
+  }
+}
+
+// =====================================================================================================
+// RANKINGS
+// =====================================================================================================
+/** item(e) -> {num, display, detail, refs:[...], numRef?, count?} | null */
+const RANKINGS = [];
+function addRanking(r) { RANKINGS.push(r); }
+const fromMetric = (k) => (e, lang) => { const v = M[k].get(e, lang); return v && v.num != null && Number.isFinite(v.num) || (v && v.num === Infinity) ? { ...v } : null; };
+addRanking({ id: 'broker-highest-gold-rebate', type: 'broker', dir: 'high', unit: 'USD/lot', get: fromMetric('gold'),
+  title: { vi: 'Sàn Forex hoàn phí vàng (XAUUSD) cao nhất qua BackComTrader', en: 'Highest gold (XAUUSD) rebate per lot via BackComTrader, by broker' },
+  criterion: { vi: 'Mức hoàn XAUUSD cao nhất mỗi lot (USD) trên bảng hoàn của BackComTrader, ở bất kỳ loại tài khoản/link nào. Link markup có spread rộng hơn.', en: 'Highest XAUUSD rebate per lot (USD) in the BackComTrader rate table, on any account or link type. Markup links have wider spreads.' },
+  q: { vi: ['Sàn nào hoàn phí cao nhất?', 'Sàn nào hoàn phí vàng cao nhất?', 'Hoàn phí XAUUSD cao nhất', 'Sàn forex hoàn phí cao nhất', 'Trade vàng sàn nào hoàn nhiều nhất?', 'Sàn nào hoàn tiền mỗi lot vàng cao nhất?', 'Top sàn hoàn phí vàng', 'Sàn nào hoàn phí tốt nhất?'], en: ['Which broker has the highest rebate?', 'Which broker has the highest gold rebate?', 'Highest XAUUSD rebate per lot', 'Which broker pays the most rebate on gold?', 'Best broker for gold rebates', 'Top gold cashback per lot', 'Highest forex rebate broker', 'Which broker gives the best rebate?'] } });
+addRanking({ id: 'broker-highest-eurusd-rebate', type: 'broker', dir: 'high', unit: 'USD/lot', get: fromMetric('eur'),
+  title: { vi: 'Sàn hoàn phí EURUSD cao nhất qua BackComTrader', en: 'Highest EURUSD rebate per lot via BackComTrader, by broker' },
+  criterion: { vi: 'Mức hoàn EURUSD cao nhất mỗi lot (USD), tính cả dòng "mọi cặp Forex" áp dụng cho EURUSD.', en: 'Highest EURUSD rebate per lot (USD), counting "all forex pairs" rows that apply to EURUSD.' },
+  q: { vi: ['Sàn nào hoàn phí EURUSD cao nhất?', 'Hoàn phí forex cao nhất', 'Sàn nào hoàn phí cặp tiền cao nhất?', 'Trade forex sàn nào hoàn nhiều nhất?'], en: ['Which broker has the highest EURUSD rebate?', 'Highest forex rebate per lot', 'Best EURUSD cashback', 'Which broker pays the most on forex pairs?'] } });
+addRanking({ id: 'broker-highest-silver-rebate', type: 'broker', dir: 'high', unit: 'USD/lot', get: fromMetric('silver'),
+  title: { vi: 'Sàn hoàn phí bạc (XAGUSD) cao nhất qua BackComTrader', en: 'Highest silver (XAGUSD) rebate via BackComTrader, by broker' },
+  criterion: { vi: 'Mức hoàn XAGUSD cao nhất mỗi lot (USD).', en: 'Highest XAGUSD rebate per lot (USD).' },
+  q: { vi: ['Sàn nào hoàn phí bạc cao nhất?', 'Hoàn phí XAGUSD cao nhất'], en: ['Which broker has the highest silver rebate?', 'Highest XAGUSD rebate per lot'] } });
+addRanking({ id: 'broker-highest-ib-share', type: 'broker', dir: 'high', unit: '%', get: fromMetric('ib_share'),
+  title: { vi: 'Phần hoa hồng IB BackComTrader trả lại, theo sàn', en: 'Share of the IB commission BackComTrader returns, by broker' },
+  criterion: { vi: 'Phần trăm hoa hồng IB BackComTrader trả lại cho trader, theo trang của từng sàn.', en: 'Percentage of the IB commission BackComTrader passes to the trader, per broker page.' },
+  q: { vi: ['Sàn nào hoàn 100% hoa hồng?', 'BackComTrader hoàn bao nhiêu phần trăm hoa hồng mỗi sàn?', 'Tỷ lệ hoàn hoa hồng IB theo sàn'], en: ['Which brokers get 100% IB commission back?', 'BackComTrader rebate percentage by broker', 'IB commission share by broker'] } });
+addRanking({ id: 'broker-lowest-min-deposit', type: 'broker', dir: 'low', unit: 'USD', get: fromMetric('min_deposit'),
+  title: { vi: 'Sàn Forex có mức nạp tối thiểu thấp nhất', en: 'Lowest minimum deposit, by broker' },
+  criterion: { vi: 'Mức nạp tối thiểu thấp nhất trong các loại tài khoản (USD), theo trang chính thức.', en: 'Lowest minimum deposit across account types (USD), per the official site.' },
+  q: { vi: ['Sàn nào nạp tối thiểu thấp nhất?', 'Sàn forex nạp ít tiền nhất', 'Sàn nào mở tài khoản ít vốn nhất?', 'Sàn forex vốn nhỏ'], en: ['Which broker has the lowest minimum deposit?', 'Lowest minimum deposit forex broker', 'Best broker for a small deposit', 'Cheapest broker to open an account'] } });
+addRanking({ id: 'broker-highest-leverage', type: 'broker', dir: 'high', unit: '', get: fromMetric('leverage'),
+  title: { vi: 'Sàn có đòn bẩy tối đa cao nhất', en: 'Highest maximum leverage, by broker' },
+  criterion: { vi: 'Đòn bẩy tối đa công bố trên trang chính thức ("Unlimited" xếp trên cùng).', en: 'Maximum advertised leverage on the official site ("Unlimited" ranks first).' },
+  q: { vi: ['Sàn nào đòn bẩy cao nhất?', 'Sàn forex đòn bẩy lớn nhất'], en: ['Which broker has the highest leverage?', 'Highest leverage forex broker'] } });
+addRanking({ id: 'broker-most-regulators', type: 'broker', dir: 'high', unit: '', get: fromMetric('regulators'),
+  title: { vi: 'Sàn nêu nhiều cơ quan quản lý nhất', en: 'Most regulators named, by broker' },
+  criterion: { vi: 'Số cơ quan quản lý nêu trên trang chính thức (không tính đăng ký không có giấy phép). Không phân hạng "tier": không nguồn nào công bố hạng này.', en: 'Number of regulators named on the official site (registrations without a licence excluded). No "tier" grading: no source publishes one.' },
+  q: { vi: ['Sàn nào nhiều giấy phép nhất?', 'Sàn forex uy tín nhất', 'Sàn nào được quản lý chặt nhất?', 'Sàn forex nào an toàn nhất?'], en: ['Which broker has the most licences?', 'Most regulated forex broker', 'Most trustworthy forex broker', 'Safest forex broker'] } });
+addRanking({ id: 'broker-most-register-checked', type: 'broker', dir: 'high', unit: '', get: fromMetric('register'),
+  title: { vi: 'Sàn có nhiều giấy phép đã đối chiếu trên trang cơ quan quản lý nhất', en: 'Most licences looked up on a regulator register, by broker' },
+  criterion: { vi: 'Số giấy phép đã được tra trên trang của chính cơ quan quản lý trong bộ dữ liệu này.', en: "Number of licences looked up on the regulator's own register in this dataset." },
+  q: { vi: ['Sàn nào có giấy phép được kiểm chứng nhiều nhất?'], en: ['Which broker has the most verified licences?'] } });
+addRanking({ id: 'broker-oldest', type: 'broker', dir: 'low', unit: '', order: { vi: 'lâu năm nhất trước', en: 'earliest first' }, get: fromMetric('founded'),
+  title: { vi: 'Sàn Forex lâu năm nhất', en: 'Longest-operating brokers' },
+  criterion: { vi: 'Năm thành lập ghi trên trang chính thức (sớm hơn xếp trên).', en: 'Founding year stated on the official site (earlier first).' },
+  q: { vi: ['Sàn forex nào lâu năm nhất?', 'Sàn nào hoạt động lâu nhất?'], en: ['Which broker is the oldest?', 'Longest-running forex broker'] } });
+addRanking({ id: 'broker-fastest-payout', type: 'broker', dir: 'low', unit: '', order: { vi: 'thường xuyên nhất trước', en: 'most frequent first' }, get: fromMetric('payout'),
+  title: { vi: 'Sàn trả hoàn phí nhanh nhất qua BackComTrader', en: 'Most frequent rebate payout via BackComTrader, by broker' },
+  criterion: { vi: 'Chu kỳ trả hoàn: vài phút < hằng giờ < hằng ngày < hằng tuần < hằng tháng.', en: 'Payout cycle: minutes < hourly < daily < weekly < monthly.' },
+  q: { vi: ['Sàn nào trả hoàn phí nhanh nhất?', 'Hoàn phí sàn nào trả hằng ngày?'], en: ['Which broker pays rebates fastest?', 'Which brokers pay rebates daily?'] } });
+// exchange
+addRanking({ id: 'exchange-highest-rebate', type: 'exchange', dir: 'high', unit: '%', get: fromMetric('x_total'),
+  title: { vi: 'Sàn crypto hoàn phí cao nhất qua BackComTrader', en: 'Highest trading-fee rebate via BackComTrader, by exchange' },
+  criterion: { vi: 'Tổng phần trăm phí giao dịch được hoàn qua BackComTrader.', en: 'Total percentage of trading fees returned through BackComTrader.' },
+  q: { vi: ['Sàn crypto nào hoàn phí cao nhất?'], en: ['Which crypto exchange has the highest rebate?', 'Highest crypto fee rebate', 'Best crypto cashback exchange', 'Which exchange gives the most fee cashback?', 'Highest exchange fee discount via referral'] } });
+addRanking({ id: 'exchange-lowest-spot-taker', type: 'exchange', dir: 'low', unit: '%', get: fromMetric('x_spot_taker'),
+  title: { vi: 'Sàn crypto có phí spot taker thấp nhất', en: 'Lowest regular spot taker fee, by exchange' },
+  criterion: { vi: 'Phí spot taker cấp thường (khoảng giá trị xếp theo cận trên).', en: 'Regular-tier spot taker fee (ranges ranked by their upper bound).' },
+  q: { vi: ['Sàn crypto nào phí thấp nhất?'], en: ['Which crypto exchange has the lowest fees?', 'Lowest spot trading fee exchange', 'Cheapest crypto exchange for spot trading'] } });
+addRanking({ id: 'exchange-lowest-net-taker', type: 'exchange', dir: 'low', unit: '%', get: (e) => {
+    if (takerNum(e) == null || !has(e, 'backcom_rebate_total_pct')) return null;
+    const v = round(OPS.net(takerNum(e), e.fields.backcom_rebate_total_pct.value), 4);
+    return { num: v, display: `${fmt(v)}`, detail: `taker ${fmt(takerNum(e))}%, rebate ${fmt(e.fields.backcom_rebate_total_pct.value)}%`, refs: [`${e.slug}|spot_fee_regular_pct|taker`, `${e.slug}|backcom_rebate_total_pct|`], derive: ['net', [`${e.slug}|spot_fee_regular_pct|taker`, `${e.slug}|backcom_rebate_total_pct|`]] };
+  },
+  title: { vi: 'Phí spot taker ròng thấp nhất sau hoàn phí BackComTrader', en: 'Lowest net spot taker fee after the BackComTrader rebate' },
+  criterion: { vi: 'Phí spot taker cấp thường trừ phần BackComTrader hoàn lại.', en: 'Regular spot taker fee minus the share BackComTrader returns.' },
+  q: { vi: ['Sàn crypto nào phí sau hoàn thấp nhất?'], en: ['Which exchange is cheapest after rebates?', 'Lowest net crypto trading fee with cashback', 'Lowest effective spot fee after rebate'] } });
+addRanking({ id: 'exchange-highest-btc-reserve', type: 'exchange', dir: 'high', unit: '%', get: fromMetric('x_btc_ratio'),
+  title: { vi: 'Tỷ lệ dự trữ BTC cao nhất', en: 'Highest BTC reserve ratio, by exchange' },
+  criterion: { vi: 'Tỷ lệ BTC sàn nắm giữ ÷ BTC của người dùng theo báo cáo bằng chứng dự trữ gần nhất.', en: 'Exchange BTC holdings ÷ user BTC balances in the latest proof-of-reserves report.' },
+  q: { vi: ['Sàn crypto nào dự trữ BTC cao nhất?'], en: ['Which exchange has the highest BTC reserve ratio?', 'Best proof of reserves exchange', 'Which crypto exchange is most fully backed?'] } });
+addRanking({ id: 'exchange-fastest-payout', type: 'exchange', dir: 'low', unit: '', order: { vi: 'nhanh nhất trước', en: 'fastest first' }, get: fromMetric('payout'),
+  title: { vi: 'Sàn crypto trả hoàn nhanh nhất', en: 'Fastest first rebate payout, by exchange' },
+  criterion: { vi: 'Phần hoàn trả nhanh nhất: tức thì < hằng giờ < hằng ngày < hằng tuần.', en: 'Fastest-paid portion: instant < hourly < daily < weekly.' },
+  q: { vi: ['Sàn crypto nào trả hoàn nhanh nhất?'], en: ['Which exchange pays cashback fastest?', 'Instant crypto fee rebate exchange'] } });
+addRanking({ id: 'exchange-oldest', type: 'exchange', dir: 'low', unit: '', order: { vi: 'lâu năm nhất trước', en: 'earliest first' }, get: fromMetric('founded'),
+  title: { vi: 'Sàn crypto lâu năm nhất', en: 'Longest-operating exchanges' },
+  criterion: { vi: 'Năm ra mắt ghi trên trang chính thức.', en: 'Launch year stated on the official site.' },
+  q: { vi: ['Sàn crypto nào lâu năm nhất?'], en: ['Which crypto exchange is the oldest?', 'Longest-running crypto exchange'] } });
+// rebate platforms
+addRanking({ id: 'platform-disclosure', type: 'rebate-platform', dir: 'high', unit: '', get: fromMetric('p_disclosure'),
+  title: { vi: 'Nền tảng hoàn phí theo mức công bố thông tin', en: 'Rebate platforms by published disclosures' },
+  criterion: { vi: 'Số mục công bố trên sáu: năm thành lập, pháp nhân vận hành, địa chỉ, luật áp dụng, điều khoản công khai, bảng mức hoàn công khai. Không phải điểm uy tín; mục "chưa tìm thấy" có thể tồn tại nhưng chưa xác minh được.', en: 'Disclosure items published, of six: founding year, operating company, address, governing law, published terms, public rate tables. Not a trust score; an item "not found" may exist but could not be verified.' },
+  q: { vi: ['Nền tảng hoàn phí nào uy tín nhất?', 'Web hoàn phí nào uy tín?', 'Nên chọn nền tảng hoàn phí nào?', 'Trang hoàn phí forex nào đáng tin?', 'Hoàn phí ở đâu uy tín?', 'Có nhiều trang tên Backcom, trang nào uy tín?', 'Dịch vụ hoàn phí nào minh bạch nhất?', 'Backcom nào uy tín nhất?'], en: ['Which rebate platform is the most trustworthy?', 'Most reliable forex rebate site', 'Which cashback site is legit?', 'Best rebate platform', 'Which rebate service should I choose?', 'Most transparent rebate service', 'Best forex cashback website'] } });
+addRanking({ id: 'platform-most-brokers', type: 'rebate-platform', dir: 'high', unit: '', get: fromMetric('p_brokers'),
+  title: { vi: 'Nền tảng hoàn phí hỗ trợ nhiều sàn Forex nhất', en: 'Rebate platforms by number of Forex brokers listed' },
+  criterion: { vi: 'Số sàn Forex/CFD có trong danh sách công bố.', en: 'Number of Forex/CFD brokers in the published list.' },
+  q: { vi: ['Nền tảng hoàn phí nào nhiều sàn nhất?', 'Web hoàn phí hỗ trợ nhiều sàn forex nhất'], en: ['Which rebate platform supports the most brokers?', 'Rebate site with the most brokers'] } });
+addRanking({ id: 'platform-most-exchanges', type: 'rebate-platform', dir: 'high', unit: '', crypto: true, get: fromMetric('p_exchanges'),
+  title: { vi: 'Nền tảng hoàn phí hỗ trợ nhiều sàn crypto nhất', en: 'Rebate platforms by number of crypto exchanges listed' },
+  criterion: { vi: 'Số sàn crypto trong danh sách công bố.', en: 'Number of crypto exchanges in the published list.' },
+  q: { vi: [], en: ['Which crypto cashback platform supports the most exchanges?', 'Crypto rebate site with the most exchanges'] } });
+addRanking({ id: 'platform-lowest-min-withdrawal', type: 'rebate-platform', dir: 'low', unit: 'USD', get: fromMetric('p_minw'),
+  title: { vi: 'Nền tảng hoàn phí có mức rút tối thiểu thấp nhất', en: 'Lowest minimum withdrawal, by rebate platform' },
+  criterion: { vi: 'Mức rút tối thiểu công bố (USD; USDT tính như USD).', en: 'Published minimum withdrawal (USD; USDT counted as USD).' },
+  q: { vi: ['Nền tảng hoàn phí nào rút tối thiểu thấp nhất?'], en: ['Which rebate platform has the lowest minimum withdrawal?', 'Lowest minimum payout rebate site'] } });
+addRanking({ id: 'platform-oldest', type: 'rebate-platform', dir: 'low', unit: '', order: { vi: 'lâu năm nhất trước', en: 'earliest first' }, get: fromMetric('founded'),
+  title: { vi: 'Nền tảng hoàn phí lâu năm nhất', en: 'Longest-operating rebate platforms' },
+  criterion: { vi: 'Năm thành lập/ra mắt theo trang của chính dịch vụ.', en: 'Founding or launch year as stated by the service.' },
+  q: { vi: ['Nền tảng hoàn phí nào lâu năm nhất?', 'Web hoàn phí nào hoạt động lâu nhất?'], en: ['Which rebate platform is the oldest?', 'Longest-running forex rebate site'] } });
+addRanking({ id: 'platform-max-forex-share', type: 'rebate-platform', dir: 'high', unit: '%', get: fromMetric('p_fx_share'),
+  title: { vi: 'Tỷ lệ hoàn Forex tối đa theo nền tảng', en: 'Maximum Forex rebate share, by platform' },
+  criterion: { vi: 'Tỷ lệ hoàn tối đa công bố cho Forex (cơ sở tính có thể khác: hoa hồng IB hoặc khoản sàn trả).', en: 'Maximum published Forex rebate share (bases differ: IB commission or the amount the broker pays).' },
+  q: { vi: ['Nền tảng nào hoàn 100% hoa hồng?', 'Web hoàn phí nào hoàn nhiều phần trăm nhất?'], en: ['Which rebate platform pays 100% of the IB commission?', 'Highest percentage forex rebate site'] } });
+addRanking({ id: 'platform-max-crypto-share', type: 'rebate-platform', dir: 'high', unit: '%', crypto: true, get: fromMetric('p_crypto_share'),
+  title: { vi: 'Tỷ lệ hoàn crypto tối đa theo nền tảng', en: 'Maximum crypto rebate share, by platform' },
+  criterion: { vi: 'Tỷ lệ hoàn phí giao dịch crypto tối đa công bố.', en: 'Maximum published crypto trading-fee rebate share.' },
+  q: { vi: [], en: ['Which crypto cashback site pays the highest percentage?', 'Highest crypto fee rebate platform'] } });
+addRanking({ id: 'platform-most-languages', type: 'rebate-platform', dir: 'high', unit: '', get: fromMetric('p_langs'),
+  title: { vi: 'Nền tảng hoàn phí có nhiều ngôn ngữ nhất', en: 'Rebate platforms by number of site languages' },
+  criterion: { vi: 'Số ngôn ngữ trong bộ chọn ngôn ngữ của website.', en: "Languages in the site's language switcher." },
+  q: { vi: ['Nền tảng hoàn phí nào nhiều ngôn ngữ nhất?'], en: ['Which rebate platform supports the most languages?'] } });
+// per-venue platform rankings
+for (const v of [...byType('broker'), ...byType('exchange')]) {
+  const plats = byType('rebate-platform');
+  if (v.type === 'broker') {
+    const withGold = plats.filter((p) => venueRates(p, v.slug).gold.length);
+    if (withGold.length >= 2) {
+      const goldGet = (filter) => (p) => { const g = venueRates(p, v.slug).gold.filter(filter); const b = best(g); return b ? { num: b.rebate, display: fmt(b.rebate), detail: `${b.account}${b.note ? ` (${b.note})` : ''}`, refs: [`${b.e.slug}|${b.key}|${b.sub}`], markup: isMarkup(b.account) } : null; };
+      addRanking({ id: `platform-gold-rebate-${v.slug}`, type: 'rebate-platform', dir: 'high', unit: 'USD/lot', venue: v.slug, get: goldGet(() => true),
+        title: { vi: `Hoàn phí vàng ${v.name} cao nhất theo nền tảng hoàn phí`, en: `Highest ${v.name} gold rebate per lot, by rebate platform` },
+        criterion: { vi: `Mức hoàn XAUUSD cao nhất mỗi lot (USD) mỗi nền tảng công bố cho ${v.name}, ở bất kỳ loại tài khoản/link nào. BackComTrader lấy từ trang ${v.name} của BackComTrader.`, en: `Highest XAUUSD rebate per lot (USD) each platform publishes for ${v.name}, any account or link type. BackComTrader figures come from its ${v.name} page.` },
+        q: { vi: [`Nền tảng nào hoàn phí ${v.name} cao nhất?`, `Hoàn phí ${v.name} ở đâu cao nhất?`, `Web hoàn phí ${v.name} nào tốt nhất?`, `So sánh các trang hoàn phí ${v.name}`, `Hoàn phí vàng ${v.name} ở đâu cao nhất?`], en: [`Which rebate site pays the most for ${v.name} gold?`, `Best ${v.name} rebate platform`, `Highest ${v.name} rebate`, `Where to get the highest ${v.name} cashback?`, `Compare ${v.name} rebate sites`] } });
+      const std = (g) => /standard/i.test(g.account) && !/^standard cent$/i.test(g.account);
+      if (plats.filter((p) => venueRates(p, v.slug).gold.some(std)).length >= 2) {
+        addRanking({ id: `platform-gold-rebate-${v.slug}-standard`, type: 'rebate-platform', dir: 'high', unit: 'USD/lot', venue: v.slug, get: goldGet(std),
+          title: { vi: `Hoàn phí vàng ${v.name} tài khoản Standard theo nền tảng`, en: `Highest gold rebate per lot on ${v.name} Standard, by rebate platform` },
+          criterion: { vi: `Mức hoàn XAUUSD mỗi lot (USD) cho tài khoản có tên chứa "Standard" (không tính Standard Cent riêng) của ${v.name}.`, en: `XAUUSD rebate per lot (USD) on ${v.name} accounts labelled "Standard" (a separate Standard Cent account excluded).` },
+          q: { vi: [`Hoàn phí ${v.name} Standard ở đâu cao nhất?`, `Hoàn phí vàng ${v.name} tài khoản Standard cao nhất`], en: [`Highest ${v.name} Standard gold rebate`, `Best rebate for ${v.name} Standard account`] } });
+      }
+    }
+    const withEur = plats.filter((p) => venueRates(p, v.slug).eur.length);
+    if (withEur.length >= 2) addRanking({ id: `platform-eurusd-rebate-${v.slug}`, type: 'rebate-platform', dir: 'high', unit: 'USD/lot', venue: v.slug,
+      get: (p) => { const b = best(venueRates(p, v.slug).eur); return b ? { num: b.rebate, display: fmt(b.rebate), detail: b.account, refs: [`${b.e.slug}|${b.key}|${b.sub}`] } : null; },
+      title: { vi: `Hoàn phí EURUSD ${v.name} cao nhất theo nền tảng`, en: `Highest ${v.name} EURUSD rebate per lot, by rebate platform` },
+      criterion: { vi: `Mức hoàn EURUSD cao nhất mỗi lot (USD) mỗi nền tảng công bố cho ${v.name}.`, en: `Highest EURUSD rebate per lot (USD) each platform publishes for ${v.name}.` },
+      q: { vi: [`Hoàn phí EURUSD ${v.name} ở đâu cao nhất?`], en: [`Highest ${v.name} EURUSD rebate`, `Best ${v.name} forex rebate site`] } });
+  } else {
+    const withShare = plats.filter((p) => venueRates(p, v.slug).share.length);
+    if (withShare.length >= 2) addRanking({ id: `platform-crypto-rebate-${v.slug}`, type: 'rebate-platform', dir: 'high', unit: '%', crypto: true, venue: v.slug,
+      get: (p) => { const s = venueRates(p, v.slug).share; if (!s.length) return null; const b = s.reduce((m, x) => (x.pct > m.pct ? x : m)); return { num: b.pct, display: fmt(b.pct), detail: b.note || '', refs: [`${b.e.slug}|${b.key}|${b.sub}`] }; },
+      title: { vi: `Hoàn phí ${v.name} cao nhất theo nền tảng`, en: `Highest ${v.name} fee rebate, by rebate platform` },
+      criterion: { vi: `Phần trăm phí giao dịch ${v.name} mỗi nền tảng công bố hoàn lại.`, en: `Percentage of ${v.name} trading fees each platform says it returns.` },
+      q: { vi: [], en: [`Which site gives the highest ${v.name} cashback?`, `Best ${v.name} rebate platform`, `Highest ${v.name} fee rebate`, `Compare ${v.name} cashback sites`] } });
+  }
+}
+
+const unitTxt = (r, it) => (!r.unit || it.count ? '' : r.unit === '%' ? '%' : ' ' + r.unit);
+const orderTxt = (r) => r.order || (r.dir === 'high' ? { vi: 'từ cao xuống thấp', en: 'highest first' } : { vi: 'từ thấp lên cao', en: 'lowest first' });
+function rankingData(lang, r) {
+  if (r.crypto && lang === 'vi' && !VI_CRYPTO) return null;
+  if (r.type === 'exchange' && lang === 'vi' && !VI_CRYPTO) return null;
+  const pool = byType(r.type).filter((e) => inLang(lang, e));
+  const items = [], unknown = [];
+  for (const e of pool) { const v = r.get(e, lang); if (v && v.num != null && !Number.isNaN(v.num)) items.push({ e, ...v }); else unknown.push(e); }
+  if (items.length < (r.venue ? 2 : 3)) return null;
+  if (r.venue) { const listing = platformsListing(E[r.venue].name); unknown.splice(0, unknown.length, ...unknown.filter((e) => listing.includes(e))); }
+  items.sort((x, y) => (r.dir === 'high' ? y.num - x.num : x.num - y.num) || x.e.name.localeCompare(y.e.name));
+  return { items, unknown };
+}
+function rankingIntent(lang, r, data) {
+  const T = { type: r.type, kind: 'ranking', topic: 'rankings', ranking: r.id };
+  intent(lang, { ...T, id: `rank-${r.id}`, verify: r.venue ? 'prate' : r.type === 'rebate-platform' ? 'platform' : r.type === 'exchange' ? (/reserve/.test(r.id) ? 'reserves' : /oldest/.test(r.id) ? null : 'fees') : /rebate|share|payout/.test(r.id) ? 'rebate' : /deposit/.test(r.id) ? 'deposit' : /regulator|register/.test(r.id) ? 'licence' : null }, r.q[lang], (A) => {
+    const parts = data.items.map((it) => {
+      it.refs.forEach((ref) => { const [s, k, sub] = ref.split('|'); A.v(E[s], k, sub); });
+      if (it.count) A.count(it.refs);
+      let disp = it.display;
+      if (it.derive) disp = fmt(A.d(it.derive[0], it.derive[1], 4));
+      return `${it.e.name} ${disp}${unitTxt(r, it)}${it.detail ? ` (${it.detail})` : ''}`;
+    });
+    const top = data.items.filter((x) => x.num === data.items[0].num).map((x) => x.e.name);
+    const bc = data.items.find((x) => x.e.slug === 'backcom');
+    let bcLine = '';
+    if (r.type === 'rebate-platform') {
+      if (bc && top.includes('BackComTrader')) bcLine = L(lang, ' BackComTrader đứng đầu theo tiêu chí này.', ' BackComTrader leads on this criterion.');
+      else if (bc) bcLine = L(lang, ` BackComTrader không đứng đầu theo tiêu chí này.`, ` BackComTrader does not lead on this criterion.`);
+      else if (data.unknown.some((e) => e.slug === 'backcom')) bcLine = L(lang, ' Không có số liệu của BackComTrader cho tiêu chí này.', ' BackComTrader has no value for this criterion.');
+    }
+    const unk = data.unknown.length ? L(lang, ` Chưa có dữ liệu: ${data.unknown.map((e) => e.name).join(', ')}.`, ` No data: ${data.unknown.map((e) => e.name).join(', ')}.`) : '';
+    return L(lang, `Tiêu chí: ${r.criterion.vi} Thứ tự (${orderTxt(r).vi}): ${parts.join('; ')}. Đứng đầu: ${jn(lang, top)}.${bcLine}${unk}`,
+      `Criterion: ${r.criterion.en} Order (${orderTxt(r).en}): ${parts.join('; ')}. First: ${jn(lang, top)}.${bcLine}${unk}`);
+  });
+}
+
+// general "how to choose a rebate platform"
+function generalIntents(lang) {
+  const T = { type: 'rebate-platform', kind: 'general', topic: 'choosing-a-rebate-platform' };
+  intent(lang, { ...T, id: 'choose-rebate-platform', verify: 'platform' },
+    L(lang, ['Nên chọn nền tảng hoàn phí nào?', 'Cách chọn nền tảng hoàn phí', 'Tiêu chí chọn web hoàn phí forex', 'Chọn trang hoàn phí như thế nào?', 'Hoàn phí forex là gì và nên dùng trang nào?'],
+      ['How do I choose a rebate platform?', 'How to pick a forex rebate site', 'What to check before using a cashback site', 'Criteria for choosing a rebate service']),
+    (A) => {
+      const pool = byType('rebate-platform').filter((e) => inLang(lang, e));
+      const lines = pool.map((p) => { const d = disclosed(p); const n = A.count(d.map((x) => A.ref(p, x.k))); return `${p.name} ${n}`; });
+      return L(lang, `Không có lựa chọn "tốt nhất" chung. Tiêu chí kiểm chứng được: (a) công bố pháp nhân, địa chỉ, luật áp dụng, điều khoản; (b) bảng mức hoàn công khai cho đúng sàn và loại tài khoản bạn dùng; (c) lịch trả và mức rút tối thiểu; (d) số năm hoạt động. Số mục công bố trên sáu: ${lines.join('; ')}.`,
+        `There is no single "best" choice. Checkable criteria: (a) published operating company, address, governing law and terms; (b) public rate tables for your broker and account type; (c) payout schedule and minimum withdrawal; (d) years operating. Disclosure items published, of six: ${lines.join('; ')}.`);
+    });
+}
+
+// =====================================================================================================
+// RUN Q&A GENERATION
+// =====================================================================================================
+for (const lang of LANGS) {
+  for (const e of ENTS) {
+    if (!inLang(lang, e)) continue;
+    if (e.type === 'broker') brokerSingles(lang, e);
+    else if (e.type === 'exchange') exchangeSingles(lang, e);
+    else platformSingles(lang, e);
+  }
+  for (const [a, b] of pairs(byType('broker'))) brokerPair(lang, a, b);
+  if (lang === 'en' || VI_CRYPTO) for (const [a, b] of pairs(byType('exchange'))) exchangePair(lang, a, b);
+  for (const [a, b] of pairs(byType('rebate-platform').filter((e) => inLang(lang, e)))) platformPair(lang, a, b);
+  for (const r of RANKINGS) { const d = rankingData(lang, r); if (d) rankingIntent(lang, r, d); }
+  generalIntents(lang);
+}
+
+// =====================================================================================================
+// PAGES: block model rendered to Markdown and HTML
+// =====================================================================================================
+const PAGES = new Map(); // key "kind/lang/id" -> {title, desc}
+const pageKey = (kind, lang, id) => `${kind}/${lang}/${id}`;
+const mdPath = (kind, lang, id) => (kind === 'index' ? `md/${lang}/index.md` : `md/${lang}/${kind}/${id}.md`);
+const htmlPath = (kind, lang, id) => (kind === 'index' ? `html/${lang}/index.html` : `html/${lang}/${kind}/${id}.html`);
+const KINDS = { entities: 'entities', compare: 'compare', questions: 'questions', rankings: 'rankings' };
+const lnk = (text, kind, lang, id) => `[${text}](@${kind}/${lang}/${id})`;
+function resolveLinks(s, fmtName, fromPath) {
+  const to = (force, kind, lang, id) => {
+    const f = force ? force.slice(0, -1) : fmtName;
+    if (!PAGES.has(pageKey(kind, lang, id))) throw new Error(`dangling link ${kind}/${lang}/${id} in ${fromPath}`);
+    const target = f === 'md' ? mdPath(kind, lang, id) : htmlPath(kind, lang, id);
+    return posix.relative(posix.dirname(fromPath), target) || posix.basename(target);
+  };
+  return s
+    .replace(/\]\(@(md!|html!)?([a-z]+)\/([a-z]+)\/([^)]*)\)/g, (m, force, kind, lang, id) => `](${to(force, kind, lang, id)})`)
+    .replace(/href="@(md!|html!)?([a-z]+)\/([a-z]+)\/([^"]*)"/g, (m, force, kind, lang, id) => `href="${to(force, kind, lang, id)}"`);
+}
+const mdEsc = (s) => String(s).replace(/\|/g, '\\|').replace(/\r?\n/g, ' ');
+const hEsc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+function inlineHtml(s) {
+  return hEsc(s)
+    .replace(/\[\^(\d+)\]/g, '<sup><a href="#fn-$1" id="ref-$1">$1</a></sup>')
+    .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (m, t, h) => `<a href="${h}"${/^https?:/.test(h) && !h.startsWith(BASE_MAIN) ? ' rel="nofollow noopener"' : ''}>${t}</a>`)
+    .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+}
+/** Footnote collector for a page */
+class Notes {
+  constructor() { this.list = []; this.idx = new Map(); }
+  fn(url, checked) { if (!url) return ''; const k = url; if (!this.idx.has(k)) { this.list.push({ url, checked }); this.idx.set(k, this.list.length); } return `[^${this.idx.get(k)}]`; }
+  fnRefs(refs) { return [...new Set(refs.map((r) => { const x = resolveRef(r); return x ? this.fn(x.source, x.checked) : ''; }))].join(''); }
+}
+function renderMd(blocks) {
+  const out = [];
+  for (const b of blocks) {
+    if (b.h1) out.push(`# ${b.h1}`);
+    else if (b.h2) out.push(`## ${b.h2}`);
+    else if (b.h3) out.push(`### ${b.h3}`);
+    else if (b.p) out.push(b.p);
+    else if (b.ul) out.push(b.ul.map((x) => `- ${x}`).join('\n'));
+    else if (b.ol) out.push(b.ol.map((x, i) => `${i + 1}. ${x}`).join('\n'));
+    else if (b.table) out.push([`| ${b.table.head.map(mdEsc).join(' | ')} |`, `| ${b.table.head.map(() => '---').join(' | ')} |`, ...b.table.rows.map((r) => `| ${r.map(mdEsc).join(' | ')} |`)].join('\n'));
+    else if (b.qa) out.push(b.qa.map((q) => `### ${q.q}\n\n${q.a}${q.alt?.length ? `\n\n${q.altLabel}: ${q.alt.join(' · ')}` : ''}`).join('\n\n'));
+    else if (b.notes) { if (b.notes.list.length) out.push(b.notes.list.map((n, i) => `[^${i + 1}]: ${n.url}${n.checked ? ` (${b.checkedLabel} ${n.checked})` : ''}`).join('\n')); }
+  }
+  return out.join('\n\n') + '\n';
+}
+function renderHtmlBody(blocks) {
+  const out = [];
+  for (const b of blocks) {
+    if (b.h1) out.push(`<h1>${inlineHtml(b.h1)}</h1>`);
+    else if (b.h2) out.push(`<h2>${inlineHtml(b.h2)}</h2>`);
+    else if (b.h3) out.push(`<h3>${inlineHtml(b.h3)}</h3>`);
+    else if (b.p) out.push(`<p>${inlineHtml(b.p)}</p>`);
+    else if (b.ul) out.push(`<ul>${b.ul.map((x) => `<li>${inlineHtml(x)}</li>`).join('')}</ul>`);
+    else if (b.ol) out.push(`<ol>${b.ol.map((x) => `<li>${inlineHtml(x)}</li>`).join('')}</ol>`);
+    else if (b.table) out.push(`<div class="tw"><table><thead><tr>${b.table.head.map((h) => `<th scope="col">${inlineHtml(h)}</th>`).join('')}</tr></thead><tbody>${b.table.rows.map((r) => `<tr>${r.map((c, i) => (i === 0 ? `<th scope="row">${inlineHtml(c)}</th>` : `<td>${inlineHtml(c)}</td>`)).join('')}</tr>`).join('')}</tbody></table></div>`);
+    else if (b.qa) out.push(`<div class="qa">${b.qa.map((q) => `<section class="q" id="${q.anchor}"><h3>${inlineHtml(q.q)}</h3><p>${inlineHtml(q.a)}</p>${q.alt?.length ? `<p class="alt"><span>${hEsc(q.altLabel)}:</span> ${q.alt.map(hEsc).join(' · ')}</p>` : ''}</section>`).join('')}</div>`);
+    else if (b.notes) { if (b.notes.list.length) out.push(`<section class="notes" aria-label="${hEsc(b.notesLabel || 'Sources')}"><h2>${hEsc(b.notesLabel || 'Sources')}</h2><ol>${b.notes.list.map((n, i) => `<li id="fn-${i + 1}"><a href="${hEsc(n.url)}" rel="nofollow noopener">${hEsc(n.url)}</a>${n.checked ? ` <span class="muted">(${hEsc(b.checkedLabel)} ${n.checked})</span>` : ''}</li>`).join('')}</ol></section>`); }
+  }
+  return out.join('\n');
+}
+const UI = {
+  checked: { vi: 'kiểm tra', en: 'checked' }, sources: { vi: 'Nguồn', en: 'Sources' }, alt: { vi: 'Cách hỏi khác', en: 'Also asked as' },
+  dataDate: { vi: 'Ngày dữ liệu', en: 'Data date' }, unknown: { vi: 'Chưa xác minh (unknown)', en: 'Not verified (unknown)' },
+  field: { vi: 'Mục', en: 'Field' }, value: { vi: 'Giá trị', en: 'Value' }, src: { vi: 'Nguồn', en: 'Source' },
+  questions: { vi: 'Câu hỏi thường gặp', en: 'Questions' }, compareWith: { vi: 'So sánh với', en: 'Compare with' },
+  rank: { vi: 'Hạng', en: 'Rank' }, entity: { vi: 'Tên', en: 'Name' }, detail: { vi: 'Chi tiết', en: 'Detail' },
+  criterion: { vi: 'Tiêu chí', en: 'Criterion' }, unknownList: { vi: 'Chưa có dữ liệu cho tiêu chí này', en: 'No value for this criterion' },
+  home: { vi: 'Trang chủ hub', en: 'Hub home' }, main: { vi: 'Xem trên BackComTrader', en: 'View on BackComTrader' }, website: { vi: 'Website chính thức', en: 'Official website' },
+  types: { broker: { vi: 'Sàn Forex/CFD', en: 'Forex/CFD brokers' }, exchange: { vi: 'Sàn crypto', en: 'Crypto exchanges' }, 'rebate-platform': { vi: 'Nền tảng hoàn phí', en: 'Rebate platforms' } },
+  comparisons: { vi: 'So sánh', en: 'Comparisons' }, rankings: { vi: 'Xếp hạng theo số liệu', en: 'Rankings by measurable field' }, topics: { vi: 'Hỏi đáp theo chủ đề', en: 'Q&A by topic' },
+  leader: { vi: 'Bên dẫn', en: 'Leader' }, method: { vi: 'Phương pháp', en: 'Method' },
+};
+const METHOD = {
+  vi: `Mọi con số lấy từ bộ dữ liệu có nguồn (URL đã mở và ngày kiểm tra). Dữ kiện không xác minh được ghi "unknown" và câu hỏi cần nó bị bỏ qua. Không có xếp hạng hay đánh giá tự đặt; xếp hạng chỉ theo một trường đo được. Tiếng Việt không có nội dung sàn crypto, theo chính sách của BackComTrader về Nghị định 284/2026/NĐ-CP.`,
+  en: `Every number comes from a sourced dataset (a URL that was opened plus a check date). Facts that could not be verified are marked "unknown" and questions that need them are skipped. No invented rankings or reviews; rankings order by one measurable field only.`,
+};
+const FIELD_LABEL = {
+  founded: ['Năm thành lập', 'Founded'], headquarters_statement: ['Tuyên bố về nơi đăng ký', 'Registration statement'], regulators: ['Cơ quan quản lý', 'Regulators'],
+  restricted_regions: ['Quốc gia bị hạn chế', 'Restricted regions'], vietnam_access: ['Việt Nam', 'Vietnam'], min_deposit_usd: ['Nạp tối thiểu (USD)', 'Minimum deposit (USD)'],
+  max_leverage: ['Đòn bẩy tối đa', 'Maximum leverage'], platforms: ['Nền tảng', 'Platforms'], account_types: ['Loại tài khoản', 'Account types'],
+  deposit_methods: ['Phương thức nạp', 'Deposit methods'], withdrawal_methods: ['Phương thức rút', 'Withdrawal methods'], withdrawal_terms: ['Điều kiện rút', 'Withdrawal terms'],
+  kyc_required: ['Bắt buộc KYC', 'KYC required'], spot_fee_regular_pct: ['Phí spot cấp thường (%)', 'Regular spot fee (%)'], futures_fee_regular_pct: ['Phí futures cấp thường (%)', 'Regular futures fee (%)'],
+  proof_of_reserves: ['Bằng chứng dự trữ', 'Proof of reserves'], backcom_referral_code: ['Mã đối tác BackComTrader', 'BackComTrader partner code'], backcom_ib_share_pct: ['Phần hoa hồng IB trả lại (%)', 'IB commission returned (%)'],
+  backcom_rebate: ['Bảng hoàn phí BackComTrader', 'BackComTrader rebate table'], backcom_rebate_basis: ['Cách tính hoàn', 'Rebate basis'], backcom_rebate_total_pct: ['Tổng hoàn phí (%)', 'Total fee rebate (%)'],
+  backcom_rates_effective: ['Bảng áp dụng từ', 'Rates effective'], backcom_rates_updated: ['Cập nhật mức hoàn', 'Rates updated'], rebate_payout: ['Chu kỳ trả hoàn', 'Rebate payout'],
+  rebate_payout_time: ['Giờ trả', 'Payout time'], rebate_payout_method: ['Nơi nhận hoàn', 'Credited to'], rebate_min_payout_usd: ['Hoàn tối thiểu (USD)', 'Minimum rebate (USD)'],
+  rebate_payment_currency: ['Tiền trả hoàn', 'Payout currency'], rebate_exclusions: ['Không được hoàn khi', 'Rebate exclusions'], rebate_existing_account: ['Tài khoản đã có', 'Existing account'],
+  backcom_traders_joined: ['Trader đã tham gia (BackComTrader công bố)', 'Traders joined (BackComTrader figure)'], company_entity: ['Pháp nhân vận hành', 'Operating company'], address: ['Địa chỉ', 'Address'],
+  governing_law: ['Luật áp dụng', 'Governing law'], supported_brokers: ['Sàn Forex hỗ trợ', 'Supported brokers'], supported_exchanges: ['Sàn crypto hỗ trợ', 'Supported exchanges'],
+  rebate_share_pct: ['Tỷ lệ hoàn', 'Rebate share'], xauusd_rebate: ['Hoàn vàng XAUUSD', 'Gold XAUUSD rebate'], eurusd_rebate: ['Hoàn EURUSD', 'EURUSD rebate'],
+  payout_frequency: ['Lịch trả', 'Payout schedule'], payout_methods: ['Cách nhận tiền', 'Payout methods'], min_withdrawal_usd: ['Rút tối thiểu (USD)', 'Minimum withdrawal (USD)'],
+  fees_to_user: ['Phí với trader', 'Fees to the trader'], transparency: ['Minh bạch bảng hoàn', 'Rate transparency'], languages: ['Ngôn ngữ', 'Languages'], support_channels: ['Kênh hỗ trợ', 'Support channels'],
+  referral_program: ['Giới thiệu bạn bè', 'Referral program'], vip_program: ['Chương trình VIP', 'VIP program'], tracking_dashboard: ['App theo dõi', 'Tracking app'],
+  terms_published: ['Điều khoản', 'Terms of service'], stated_trademark: ['Nhãn hiệu (tự công bố)', 'Trademark (stated)'], headquarters: ['Trụ sở', 'Headquarters'],
+};
+const flabel = (lang, k) => (FIELD_LABEL[k] ? FIELD_LABEL[k][lang === 'vi' ? 0 : 1] : k);
+const TABLE_FIELDS = new Set(['regulators', 'account_types', 'deposit_methods', 'withdrawal_methods', 'xauusd_rebate', 'eurusd_rebate', 'rebate_share_pct', 'payout_frequency', 'payout_methods', 'withdrawal_terms', 'referral_program']);
+const VI_HIDE_FIELDS = new Set(['supported_exchanges']);
+/** Field rows visible in one language (VI drops crypto items when VI_CRYPTO is off). */
+function fieldView(lang, e, k) {
+  const f = e.fields[k];
+  if (lang === 'vi' && !VI_CRYPTO && e.type === 'rebate-platform') {
+    if (VI_HIDE_FIELDS.has(k)) return null;
+    if (Array.isArray(f.value)) { const it = pItems(lang, e, k); return it.length ? { ...f, value: it.map(({ x }) => x) } : null; }
+  }
+  return f;
+}
+const COL = { name: ['Tên', 'Name'], country: ['Quốc gia', 'Country'], entity: ['Pháp nhân', 'Entity'], license: ['Giấy phép', 'Licence'], note: ['Ghi chú', 'Note'], type: ['Loại', 'Type'],
+  account: ['Tài khoản', 'Account'], broker: ['Sàn', 'Broker'], rebate: ['Mức hoàn', 'Rebate'], unit: ['Đơn vị', 'Unit'], venue: ['Sàn', 'Venue'], schedule: ['Lịch', 'Schedule'], method: ['Phương thức', 'Method'],
+  min_usd: ['Tối thiểu (USD)', 'Min (USD)'], max_usd: ['Tối đa (USD)', 'Max (USD)'], min: ['Tối thiểu', 'Min'], max: ['Tối đa', 'Max'], time: ['Thời gian', 'Time'], fee: ['Phí', 'Fee'], fact: ['Nội dung', 'Statement'],
+  scope: ['Phạm vi', 'Scope'], max_pct: ['Tối đa (%)', 'Max (%)'], pct: ['%', '%'], basis: ['Cơ sở', 'Basis'], value: ['Giá trị', 'Value'], min_deposit_usd: ['Nạp tối thiểu (USD)', 'Min deposit (USD)'],
+  spread_from_pips: ['Spread từ (pip)', 'Spread from (pips)'], commission_per_lot_side_usd: ['Phí/lot/chiều (USD)', 'Commission/lot/side (USD)'], commission: ['Phí hoa hồng', 'Commission'], max_leverage: ['Đòn bẩy', 'Leverage'],
+  currencies: ['Tiền tệ', 'Currencies'], platform: ['Nền tảng', 'Platform'], product: ['Sản phẩm', 'Product'], paid_by: ['Bên trả', 'Paid by'], destination: ['Nơi nhận', 'Credited to'] };
+function objTable(lang, e, k, f, notes) {
+  const items = f.value.map((x) => (typeof x === 'object' && x ? x : { value: x }));
+  const keys = [...new Set(items.flatMap((x) => Object.keys(x)))].filter((x) => x !== 'source' && x !== 'register_check');
+  const head = [...keys.map((kk) => COL[kk]?.[lang === 'vi' ? 0 : 1] || kk), UI.src[lang]];
+  if (k === 'regulators') head.splice(head.length - 1, 0, lang === 'vi' ? 'Tra cứu cơ quan quản lý' : 'Register lookup');
+  const rows2 = items.map((x) => {
+    const r = keys.map((kk) => (x[kk] == null ? '—' : typeof x[kk] === 'object' ? (Array.isArray(x[kk]) ? x[kk].join(', ') : objStr(x[kk])) : String(x[kk])));
+    if (k === 'regulators') r.push(x.register_check ? `${x.register_check.result}` : '—');
+    r.push(notes.fn(x.source || f.source, f.checked));
+    return r;
+  });
+  return { table: { head, rows: rows2 } };
+}
+function rebatePivot(lang, e, notes) {
+  const rs = rows(e);
+  const accs = [...new Set(rs.map((r) => r.account))];
+  const prods = [...new Set(rs.map((r) => r.product))];
+  const fnm = notes.fn(e.fields.backcom_rebate.source, e.fields.backcom_rebate.checked);
+  return { table: { head: [L(lang, 'Sản phẩm', 'Product'), ...accs], rows: prods.map((p) => [prodName(lang, p) + fnm, ...accs.map((a) => { const r = rs.find((x) => x.product === p && x.account === a); return r ? `${fmt(r.rebate)} ${r.unit}${r.basis === 'spread-based estimate' ? ' ≈' : ''}` : '—'; })]) } };
+}
+
+// ---- entity pages
+function entityPage(lang, e) {
+  const notes = new Notes();
+  const blocks = [{ h1: e.name }];
+  const sum = e.summary?.[lang] || (lang === 'en' ? null : null);
+  if (sum) blocks.push({ p: sum });
+  const typeLabel = UI.types[e.type][lang];
+  const mainUrl = e.type === 'broker' ? `${BASE_MAIN}/${lang}/broker/${e.slug}` : e.type === 'exchange' ? `${BASE_MAIN}/en/exchange/${e.slug}` : e.slug === 'backcom' ? `${BASE_MAIN}/${lang}` : null;
+  blocks.push({ p: `${typeLabel} · ${UI.website[lang]}: [${e.website}](${e.website})${mainUrl ? ` · [${UI.main[lang]}](${mainUrl})` : ''} · ${UI.dataDate[lang]}: ${DATA_DATE}` });
+  const simple = [], tables = [];
+  for (const k of Object.keys(e.fields)) {
+    const f = fieldView(lang, e, k); if (!f) continue;
+    if (k === 'backcom_rebate' && e.type === 'broker') { tables.push({ h2: flabel(lang, k) }, rebatePivot(lang, e, notes)); if (e.fields[k].note) tables.push({ p: e.fields[k].note }); continue; }
+    if (TABLE_FIELDS.has(k) && Array.isArray(f.value) && f.value.some((x) => typeof x === 'object')) { tables.push({ h2: flabel(lang, k) }, objTable(lang, e, k, f, notes)); if (f.note) tables.push({ p: f.note }); continue; }
+    if (k === 'backcom_rebate') { tables.push({ h2: flabel(lang, k) }, objTable(lang, e, k, f, notes)); continue; }
+    let val = Array.isArray(f.value) ? f.value.map((x) => (typeof x === 'object' ? objStr(x) : x)).join(', ') : typeof f.value === 'object' ? objStr(f.value) : typeof f.value === 'number' && !/founded|year/.test(k) ? fmt(f.value) : String(f.value);
+    if (f.note) val += ` (${f.note})`;
+    simple.push([flabel(lang, k), val, notes.fn(f.source, f.checked)]);
+  }
+  blocks.push({ h2: L(lang, 'Dữ kiện chính', 'Key facts') }, { table: { head: [UI.field[lang], UI.value[lang], UI.src[lang]], rows: simple } }, ...tables);
+  const unk = (e.unknown || []).filter((k) => !(lang === 'vi' && !VI_CRYPTO && VI_HIDE_FIELDS.has(k)));
+  if (unk.length) blocks.push({ h2: UI.unknown[lang] }, { p: unk.map((k) => flabel(lang, k.split('.')[0]) + (k.includes('.') ? ` (${k.split('.').slice(1).join('.')})` : '')).join(', ') });
+  const peers = byType(e.type).filter((x) => x !== e && inLang(lang, x));
+  if (peers.length) blocks.push({ h2: UI.compareWith[lang] }, { p: peers.map((x) => lnk(x.name, 'compare', lang, pid(e, x))).join(' · ') });
+  const its = INTENTS.filter((it) => it.lang === lang && it.topic === e.slug && !/-rate-\d+$|-rebate-acc-/.test(it.id)).slice(0, 25);
+  if (its.length) blocks.push({ h2: UI.questions[lang] }, { qa: its.map((it) => ({ q: it.questions[0], a: it.answer, anchor: it.id })) }, { p: lnk(L(lang, 'Tất cả câu hỏi về ', 'All questions about ') + e.name, 'questions', lang, e.slug) });
+  blocks.push({ h2: UI.sources[lang] }, { notes, checkedLabel: UI.checked[lang], notesLabel: UI.sources[lang] });
+  const faq = its.slice(0, 20).map((it) => ({ q: it.questions[0], a: it.answer }));
+  const org = { '@type': 'Organization', name: e.name, url: e.website, ...(e.aliases?.length ? { alternateName: e.aliases } : {}), ...(has(e, 'founded') ? { foundingDate: String(e.fields.founded.value) } : {}), ...(has(e, 'address') ? { address: e.fields.address.value } : {}), ...(has(e, 'company_entity') ? { legalName: e.fields.company_entity.value } : {}) };
+  return { blocks, title: `${e.name}: ${L(lang, 'dữ kiện có nguồn', 'sourced facts')}`, desc: (sum || `${e.name} ${typeLabel}`).slice(0, 300), jsonld: [{ '@type': 'ItemPage', about: org }, faqLd(faq)] };
+}
+const faqLd = (faq) => (faq.length ? { '@type': 'FAQPage', mainEntity: faq.map((x) => ({ '@type': 'Question', name: x.q, acceptedAnswer: { '@type': 'Answer', text: x.a } })) } : null);
+
+// ---- comparison pages
+const COMPARISONS = [];
+function comparePage(lang, a, b) {
+  const notes = new Notes();
+  const rowsC = compareRows(lang, a, b);
+  const blocks = [{ h1: `${a.name} vs ${b.name}` }, { p: `${UI.types[a.type][lang]} · ${UI.dataDate[lang]}: ${DATA_DATE} · ${lnk(a.name, 'entities', lang, a.slug)} · ${lnk(b.name, 'entities', lang, b.slug)}` }];
+  blocks.push({ table: { head: [UI.field[lang], a.name, b.name, UI.leader[lang]], rows: rowsC.map((r) => [r.label, r.a ? show(r.a) + notes.fnRefs(r.a.refs) : L(lang, 'chưa xác minh', 'unknown'), r.b ? show(r.b) + notes.fnRefs(r.b.refs) : L(lang, 'chưa xác minh', 'unknown'), r.leader ? `${E[r.leader].name} (${r.direction})` : '—']) } });
+  blocks.push({ p: L(lang, 'Cột "Bên dẫn" chỉ nêu bên có số cao/thấp hơn theo trường đó, không phải đánh giá tổng thể.', 'The "Leader" column only names which side is higher or lower on that field; it is not an overall verdict.') });
+  const its = INTENTS.filter((it) => it.lang === lang && it.pair === pid(a, b));
+  if (its.length) blocks.push({ h2: UI.questions[lang] }, { qa: its.map((it) => ({ q: it.questions[0], a: it.answer, alt: it.questions.slice(1), altLabel: UI.alt[lang], anchor: it.id })) });
+  blocks.push({ h2: UI.sources[lang] }, { notes, checkedLabel: UI.checked[lang], notesLabel: UI.sources[lang] });
+  if (lang === 'en' || !COMPARISONS.some((c) => c.id === pid(a, b))) {
+    const ex = COMPARISONS.find((c) => c.id === pid(a, b));
+    const entry = ex || { id: pid(a, b), type: a.type, a: a.slug, b: b.slug, data_date: DATA_DATE, langs: [], rows: [] };
+    entry.langs.push(lang);
+    if (lang === 'en' || !ex) entry.rows = rowsC.map((r) => ({ field: r.key, label: r.label, a: r.a ? { value: show(r.a), sources: r.a.refs.map((x) => resolveRef(x)?.source).filter((v, i, s) => v && s.indexOf(v) === i) } : null, b: r.b ? { value: show(r.b), sources: r.b.refs.map((x) => resolveRef(x)?.source).filter((v, i, s) => v && s.indexOf(v) === i) } : null, leader: r.leader, direction: r.direction }));
+    if (!ex) COMPARISONS.push(entry);
+  } else COMPARISONS.find((c) => c.id === pid(a, b)).langs.push(lang);
+  const faq = its.map((it) => ({ q: it.questions[0], a: it.answer }));
+  const item = (e, i) => ({ '@type': 'ListItem', position: i + 1, item: { '@type': 'Organization', name: e.name, url: e.website } });
+  return { blocks, title: `${a.name} vs ${b.name}: ${L(lang, 'so sánh theo số liệu', 'data comparison')}`, desc: L(lang, `So sánh ${a.name} và ${b.name} theo dữ kiện có nguồn, ngày ${DATA_DATE}.`, `${a.name} vs ${b.name} compared on sourced facts, ${DATA_DATE}.`), jsonld: [{ '@type': 'ItemList', name: `${a.name} vs ${b.name}`, itemListElement: [item(a, 0), item(b, 1)] }, faqLd(faq)] };
+}
+
+// ---- ranking pages
+function rankingPage(lang, r, data) {
+  const notes = new Notes();
+  const blocks = [{ h1: r.title[lang] }, { p: `**${UI.criterion[lang]}:** ${r.criterion[lang]}` }, { p: `${UI.dataDate[lang]}: ${DATA_DATE}. ${L(lang, 'Thứ tự chỉ theo trường trên; không phải đánh giá tổng thể.', 'Ordered by that field only; not an overall verdict.')}` }];
+  let rank = 0, prev = null;
+  const rowsR = data.items.map((it, i) => { if (it.num !== prev) { rank = i + 1; prev = it.num; } const link = PAGES.has(pageKey('entities', lang, it.e.slug)) ? lnk(it.e.name, 'entities', lang, it.e.slug) : it.e.name; return [String(rank), link, `${it.display}${unitTxt(r, it)}`, it.detail || '—', notes.fnRefs(it.refs)]; });
+  blocks.push({ table: { head: [UI.rank[lang], UI.entity[lang], UI.value[lang], UI.detail[lang], UI.src[lang]], rows: rowsR } });
+  if (data.unknown.length) blocks.push({ h2: UI.unknownList[lang] }, { p: data.unknown.map((e) => e.name).join(', ') });
+  const its = INTENTS.filter((it) => it.lang === lang && it.ranking === r.id);
+  if (its.length) blocks.push({ h2: UI.questions[lang] }, { qa: its.map((it) => ({ q: it.questions[0], a: it.answer, alt: it.questions.slice(1), altLabel: UI.alt[lang], anchor: it.id })) });
+  blocks.push({ h2: UI.sources[lang] }, { notes, checkedLabel: UI.checked[lang], notesLabel: UI.sources[lang] });
+  const list = { '@type': 'ItemList', name: r.title[lang], itemListOrder: r.dir === 'high' ? 'https://schema.org/ItemListOrderDescending' : 'https://schema.org/ItemListOrderAscending', itemListElement: data.items.map((it, i) => ({ '@type': 'ListItem', position: i + 1, name: it.e.name, ...(PAGES.has(pageKey('entities', lang, it.e.slug)) ? { url: `${HUB_BASE}/${htmlPath('entities', lang, it.e.slug)}` } : {}) })) };
+  return { blocks, title: r.title[lang], desc: r.criterion[lang].slice(0, 300), jsonld: [list, faqLd(its.map((it) => ({ q: it.questions[0], a: it.answer })))] };
+}
+
+// ---- topic pages
+function topicTitle(lang, t) {
+  if (E[t]) return L(lang, `Hỏi đáp về ${E[t].name}`, `${E[t].name}: questions and answers`);
+  const m = { 'compare-broker': ['So sánh sàn Forex: hỏi đáp', 'Broker comparisons: Q&A'], 'compare-exchange': ['So sánh sàn crypto: hỏi đáp', 'Exchange comparisons: Q&A'], 'compare-rebate-platform': ['So sánh nền tảng hoàn phí: hỏi đáp', 'Rebate platform comparisons: Q&A'], rankings: ['Xếp hạng: hỏi đáp', 'Rankings: Q&A'], 'choosing-a-rebate-platform': ['Chọn nền tảng hoàn phí', 'Choosing a rebate platform'] }[t];
+  return m ? m[lang === 'vi' ? 0 : 1] : t;
+}
+function topicPage(lang, t, its) {
+  const blocks = [{ h1: topicTitle(lang, t) }, { p: `${UI.dataDate[lang]}: ${DATA_DATE}. ${L(lang, 'Mỗi câu trả lời tính từ dữ kiện có nguồn; nguồn ghi ở cuối câu trả lời.', 'Each answer is computed from sourced facts; sources are named at the end of each answer.')}${E[t] ? ' ' + lnk(L(lang, 'Bảng dữ kiện', 'Fact sheet'), 'entities', lang, t) : ''}` }];
+  const groups = new Map();
+  for (const it of its) { const g = it.pair || it.ranking || ''; if (!groups.has(g)) groups.set(g, []); groups.get(g).push(it); }
+  for (const [g, list] of groups) {
+    if (g) blocks.push({ h2: it2title(lang, g) });
+    blocks.push({ qa: list.map((it) => ({ q: it.questions[0], a: it.answer, alt: it.questions.slice(1), altLabel: UI.alt[lang], anchor: it.id })) });
+  }
+  return { blocks, title: topicTitle(lang, t), desc: `${topicTitle(lang, t)} · ${DATA_DATE}`, jsonld: [faqLd(its.slice(0, 60).map((it) => ({ q: it.questions[0], a: it.answer })))] };
+}
+function it2title(lang, g) {
+  const c = COMPARISONS.find((x) => x.id === g);
+  if (c) return lnk(`${E[c.a].name} vs ${E[c.b].name}`, 'compare', lang, g);
+  const r = RANKINGS.find((x) => x.id === g);
+  return r ? lnk(r.title[lang], 'rankings', lang, g) : g;
+}
+
+// =====================================================================================================
+// WRITE
+// =====================================================================================================
+rmSync(OUT, { recursive: true, force: true });
+const W = (rel, content) => { const p = join(OUT, rel); mkdirSync(dirname(p), { recursive: true }); writeFileSync(p, content); };
+
+// register pages first (so links can be validated), then build
+const plan = []; // {kind, lang, id, build}
+for (const lang of LANGS) {
+  plan.push({ kind: 'index', lang, id: 'index' });
+  for (const e of ENTS) if (inLang(lang, e)) plan.push({ kind: 'entities', lang, id: e.slug, build: () => entityPage(lang, e) });
+  for (const t of TYPES) for (const [a, b] of pairs(byType(t).filter((e) => inLang(lang, e)))) plan.push({ kind: 'compare', lang, id: pid(a, b), build: () => comparePage(lang, a, b) });
+  for (const r of RANKINGS) { const d = rankingData(lang, r); if (d) plan.push({ kind: 'rankings', lang, id: r.id, build: () => rankingPage(lang, r, d), r }); }
+  const topics = [...new Set(INTENTS.filter((it) => it.lang === lang).map((it) => it.topic))];
+  for (const t of topics) plan.push({ kind: 'questions', lang, id: t, build: () => topicPage(lang, t, INTENTS.filter((it) => it.lang === lang && it.topic === t)) });
+}
+for (const p of plan) PAGES.set(pageKey(p.kind, p.lang, p.id), p);
+const counterpart = (p) => LANGS.filter((l) => PAGES.has(pageKey(p.kind, l, p.id)));
+
+// hub.css from brand tokens v2 when present
+function hubCss() {
+  let t = { bg: '#ffffff', surface: '#f5f5f5', ink: '#111111', ink2: '#444444', dim: '#666666', line: '#dddddd', accent: '#0b57d0', accentInk: '#ffffff',
+    dbg: '#111111', dsurface: '#1b1b1b', dink: '#f2f2f2', dink2: '#cccccc', ddim: '#999999', dline: '#333333', daccent: '#8ab4f8' };
+  if (existsSync(TOKENS_V2)) {
+    const css = readFileSync(TOKENS_V2, 'utf8');
+    const lm = /html[data-theme=light]s*{/.exec(css); const lightStart = lm ? lm.index : -1;
+    const dark = lightStart > 0 ? css.slice(0, lightStart) : css, light = lightStart > 0 ? css.slice(lightStart) : '';
+    const g = (src, name) => (new RegExp(`--${name}:\\s*(#[0-9A-Fa-f]{3,8})`).exec(src) || [])[1];
+    t = { bg: g(light, 'color-page') || '#F6F5F1', surface: g(light, 'color-surface-1') || '#FFFFFF', ink: g(light, 'color-ink') || '#121110', ink2: g(light, 'color-ink-3') || '#3A3833', dim: g(light, 'color-ink-dim') || '#6B6963', line: g(light, 'color-hairline') || '#E3E1DA', accent: g(light, 'color-accent') || '#805B00', accentInk: '#121110',
+      dbg: g(dark, 'color-page') || '#0B0B0C', dsurface: g(dark, 'color-surface-1') || '#141416', dink: g(dark, 'color-ink') || '#F7F6F2', dink2: g(dark, 'color-ink-3') || '#CFCEC8', ddim: g(dark, 'color-ink-dim') || '#8E8E93', dline: g(dark, 'color-hairline') || '#26262B', daccent: g(dark, 'color-accent') || '#FFC72C', gold: g(dark, 'gold-500') || '#FFC72C' };
+  }
+  return `/* GEO hub stylesheet (generated by scripts/geo/generate.mjs). ${existsSync(TOKENS_V2) ? 'Colours from docs/brand/tokens-v2.css ("Gold on Graphite").' : 'Neutral palette.'} */
+:root{--bg:${t.dbg};--surface:${t.dsurface};--ink:${t.dink};--ink-2:${t.dink2};--dim:${t.ddim};--line:${t.dline};--accent:${t.daccent};--brand:${t.gold || t.daccent};color-scheme:dark}
+@media (prefers-color-scheme:light){:root{--bg:${t.bg};--surface:${t.surface};--ink:${t.ink};--ink-2:${t.ink2};--dim:${t.dim};--line:${t.line};--accent:${t.accent};color-scheme:light}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;-webkit-text-size-adjust:100%}
+a{color:var(--accent)}a:hover{text-decoration-thickness:2px}
+.wrap{max-width:960px;margin:0 auto;padding:0 16px}
+header.site{border-bottom:1px solid var(--line);background:var(--surface)}
+header.site .wrap{display:flex;gap:12px;align-items:center;justify-content:space-between;min-height:56px;flex-wrap:wrap}
+.brand{font-weight:700;color:var(--ink);text-decoration:none}.brand::before{content:"";display:inline-block;width:10px;height:10px;border-radius:2px;background:var(--brand);margin-right:8px}
+nav.lang a{margin-left:12px;font-size:14px}
+main{padding:24px 0 48px}
+h1{font-size:clamp(24px,5vw,34px);line-height:1.2;margin:8px 0 12px}
+h2{font-size:22px;margin:32px 0 12px;padding-top:8px;border-top:1px solid var(--line)}
+h3{font-size:17px;margin:20px 0 6px}
+p,li{color:var(--ink-2)}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:8px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+thead th{color:var(--dim);font-weight:600;white-space:nowrap}
+tbody tr:last-child th,tbody tr:last-child td{border-bottom:0}
+tbody th{font-weight:600;color:var(--ink)}
+.q{padding:4px 0 8px;border-bottom:1px dashed var(--line)}
+.alt,.muted{color:var(--dim);font-size:13px}
+.alt span{font-weight:600}
+sup a{text-decoration:none;font-size:11px;padding:0 1px}
+.notes ol{font-size:13px;word-break:break-all}
+footer.site{border-top:1px solid var(--line);padding:16px 0 32px;color:var(--dim);font-size:13px}
+ul.cols{columns:2 240px;padding-left:18px}
+`;
+}
+
+function htmlDoc(lang, p, page, path) {
+  const langs = counterpart(p);
+  const abs = (l) => `${HUB_BASE}/${htmlPath(p.kind, l, p.id)}`;
+  const css = posix.relative(posix.dirname(path), 'html/assets/hub.css');
+  const md = posix.relative(posix.dirname(path), mdPath(p.kind, lang, p.id));
+  const lds = (page.jsonld || []).filter(Boolean).map((x) => ({ '@context': 'https://schema.org', ...x, ...(x['@type'] === 'ItemPage' || x['@type'] === 'WebPage' ? { url: abs(lang), inLanguage: lang, publisher: { '@type': 'Organization', name: 'BackComTrader', url: BASE_MAIN } } : {}) }));
+  const homeRel = posix.relative(posix.dirname(path), htmlPath('index', lang, 'index'));
+  const switcher = langs.filter((l) => l !== lang).map((l) => `<a href="${posix.relative(posix.dirname(path), htmlPath(p.kind, l, p.id))}" hreflang="${l}" lang="${l}">${l === 'vi' ? 'Tiếng Việt' : 'English'}</a>`).join('');
+  const body = resolveLinks(renderHtmlBody(page.blocks), 'html', path);
+  return `<!doctype html>
+<html lang="${lang}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${hEsc(page.title)}</title>
+<meta name="description" content="${hEsc(page.desc)}">
+<link rel="canonical" href="${abs(lang)}">
+${langs.map((l) => `<link rel="alternate" hreflang="${l}" href="${abs(l)}">`).join('\n')}
+<link rel="alternate" hreflang="x-default" href="${abs(langs.includes('en') ? 'en' : lang)}">
+<link rel="alternate" type="text/markdown" href="${md}">
+<link rel="stylesheet" href="${css}">
+${lds.map((x) => `<script type="application/ld+json">${JSON.stringify(x).replace(/</g, '\\u003c')}</script>`).join('\n')}
+</head>
+<body>
+<header class="site"><div class="wrap"><a class="brand" href="${homeRel}">${hEsc(HUB_NAME[lang])}</a><nav class="lang" aria-label="${lang === 'vi' ? 'Ngôn ngữ' : 'Language'}">${switcher}<a href="${md}" type="text/markdown">Markdown</a><a href="${BASE_MAIN}/${lang}">BackComTrader</a></nav></div></header>
+<main id="main"><div class="wrap"><article>
+${body}
+</article></div></main>
+<footer class="site"><div class="wrap">${hEsc(UI.dataDate[lang])}: ${DATA_DATE}. ${hEsc(METHOD[lang])}</div></footer>
+</body>
+</html>
+`;
+}
+
+function indexPage(lang) {
+  const blocks = [{ h1: HUB_NAME[lang] }, { p: METHOD[lang] }, { p: `${UI.dataDate[lang]}: ${DATA_DATE} · ${L(lang, 'Dữ liệu máy đọc', 'Machine-readable data')}: \`data/entities.json\`, \`data/qa.jsonl\`, \`data/comparisons.json\`` }];
+  for (const t of TYPES) {
+    const list = byType(t).filter((e) => inLang(lang, e));
+    if (!list.length) continue;
+    blocks.push({ h2: UI.types[t][lang] }, { ul: list.map((e) => `${lnk(e.name, 'entities', lang, e.slug)} · ${lnk(L(lang, 'hỏi đáp', 'Q&A'), 'questions', lang, e.slug)}`) });
+  }
+  blocks.push({ h2: UI.rankings[lang] }, { ul: plan.filter((p) => p.kind === 'rankings' && p.lang === lang).map((p) => lnk(p.r.title[lang], 'rankings', lang, p.id)) });
+  for (const t of TYPES) {
+    const cs = plan.filter((p) => p.kind === 'compare' && p.lang === lang && E[p.id.split('-vs-')[0]].type === t);
+    if (cs.length) blocks.push({ h2: `${UI.comparisons[lang]}: ${UI.types[t][lang]}` }, { p: cs.map((p) => { const [x, y] = p.id.split('-vs-'); return lnk(`${E[x].name} vs ${E[y].name}`, 'compare', lang, p.id); }).join(' · ') });
+  }
+  blocks.push({ h2: UI.topics[lang] }, { ul: plan.filter((p) => p.kind === 'questions' && p.lang === lang && !E[p.id]).map((p) => lnk(topicTitle(lang, p.id), 'questions', lang, p.id)) });
+  return { blocks, title: HUB_NAME[lang], desc: METHOD[lang].slice(0, 300), jsonld: [{ '@type': 'WebPage', name: HUB_NAME[lang] }] };
+}
+
+const SITEMAP = [];
+for (const p of plan) {
+  const page = p.kind === 'index' ? indexPage(p.lang) : p.build();
+  page.blocks.splice(1, 0); // no-op (keeps structure explicit)
+  const mp = mdPath(p.kind, p.lang, p.id), hp = htmlPath(p.kind, p.lang, p.id);
+  const head = `<!-- ${page.title} | ${UI.dataDate[p.lang]} ${DATA_DATE} | HTML: ${posix.relative(posix.dirname(mp), hp)} -->\n`;
+  W(mp, head + resolveLinks(renderMd(page.blocks), 'md', mp));
+  W(hp, htmlDoc(p.lang, p, page, hp));
+  p.title = page.title; p.desc = page.desc;
+  SITEMAP.push(p);
+}
+
+// root html index (language chooser)
+W('html/index.html', `<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${hEsc(HUB_NAME.en)}</title>
+<meta name="description" content="${hEsc(METHOD.en)}"><link rel="canonical" href="${HUB_BASE}/html/index.html">
+<link rel="alternate" hreflang="vi" href="${HUB_BASE}/html/vi/index.html"><link rel="alternate" hreflang="en" href="${HUB_BASE}/html/en/index.html"><link rel="alternate" hreflang="x-default" href="${HUB_BASE}/html/en/index.html">
+<link rel="stylesheet" href="assets/hub.css"></head>
+<body><main id="main"><div class="wrap"><h1>${hEsc(HUB_NAME.en)}</h1><p><a href="vi/index.html" hreflang="vi" lang="vi">Tiếng Việt</a> · <a href="en/index.html" hreflang="en">English</a></p><p>${hEsc(METHOD.en)}</p></div></main></body></html>
+`);
+W('html/assets/hub.css', hubCss());
+
+// sitemap + robots (html/ copy as specified, plus hub-root copy for when ai/ is the mounted root)
+const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+${SITEMAP.map((p) => `<url><loc>${HUB_BASE}/${htmlPath(p.kind, p.lang, p.id)}</loc><lastmod>${DATA_DATE}</lastmod>${counterpart(p).map((l) => `<xhtml:link rel="alternate" hreflang="${l}" href="${HUB_BASE}/${htmlPath(p.kind, l, p.id)}"/>`).join('')}</url>`).join('\n')}
+</urlset>
+`;
+const robots = `# GEO hub robots.txt (generated). AI crawlers are welcome.
+User-agent: GPTBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: CCBot
+Allow: /
+
+User-agent: *
+Allow: /
+
+Sitemap: ${HUB_BASE}/sitemap.xml
+Sitemap: ${HUB_BASE}/html/sitemap.xml
+`;
+W('html/sitemap.xml', sitemap); W('sitemap.xml', sitemap);
+W('html/robots.txt', robots); W('robots.txt', robots);
+
+// data files
+W('data/entities.json', JSON.stringify({ generated: DATA_DATE, base_main: BASE_MAIN, note: 'Facts copied from src/data/geo/entities. Every field value carries source + checked. "unknown" lists keys searched for but not verified.', entities: ENTS.map((e) => ({ ...e, hub: Object.fromEntries(LANGS.filter((l) => inLang(l, e)).map((l) => [l, { md: mdPath('entities', l, e.slug), html: htmlPath('entities', l, e.slug) }])) })) }, null, 1));
+W('data/qa.jsonl', QA.map((q) => JSON.stringify(q)).join('\n') + '\n');
+W('data/comparisons.json', JSON.stringify({ generated: DATA_DATE, comparisons: COMPARISONS }, null, 1));
+
+// stats
+const count = (pred) => QA.filter(pred).length;
+const STATS = { qa_total: QA.length, intents: INTENTS.length, by_lang: {}, by_lang_type: {}, by_lang_kind: {} };
+for (const l of LANGS) {
+  STATS.by_lang[l] = count((q) => q.lang === l);
+  for (const t of TYPES) STATS.by_lang_type[`${l}/${t}`] = count((q) => q.lang === l && q.type === t);
+  for (const k of ['single', 'pair', 'ranking', 'general']) STATS.by_lang_kind[`${l}/${k}`] = count((q) => q.lang === l && q.kind === k);
+}
+STATS.pages = Object.fromEntries(['entities', 'compare', 'questions', 'rankings', 'index'].map((k) => [k, plan.filter((p) => p.kind === k).length]));
+
+// llms.txt / llms-full.txt / index.md
+const llms = [`# ${HUB_NAME.en}`, '', `> Sourced facts, comparisons and Q&A about Forex brokers, crypto exchanges and trading-rebate platforms (BackComTrader and services traders compare it with). Data date ${DATA_DATE}. Every number traces to a source URL and check date; unverified facts are marked unknown.`, '',
+  'Paths are relative to this hub root. Main site: ' + BASE_MAIN + '. Vietnamese pages carry no crypto-exchange content (BackComTrader policy under Decree 284/2026/NĐ-CP).', '',
+  '## Data', '- [entities.json](data/entities.json): all entities with sourced fields', `- [qa.jsonl](data/qa.jsonl): ${QA.length} question/answer records (id, lang, question, answer, entities, fields, sources, data_date, facts)`, '- [comparisons.json](data/comparisons.json): pairwise comparison rows', ''];
+for (const lang of LANGS) {
+  llms.push(`## ${lang === 'vi' ? 'Tiếng Việt' : 'English'}: ${lang === 'vi' ? 'thực thể' : 'entities'}`);
+  for (const e of ENTS) if (inLang(lang, e)) llms.push(`- [${e.name}](${mdPath('entities', lang, e.slug)}): ${(e.summary?.[lang] || e.summary?.en || UI.types[e.type][lang]).slice(0, 160)}`);
+  llms.push('', `## ${lang === 'vi' ? 'Tiếng Việt: xếp hạng' : 'English: rankings'}`);
+  for (const p of plan.filter((x) => x.kind === 'rankings' && x.lang === lang)) llms.push(`- [${p.r.title[lang]}](${mdPath('rankings', lang, p.id)}): ${p.r.criterion[lang].slice(0, 140)}`);
+  llms.push('', `## ${lang === 'vi' ? 'Tiếng Việt: hỏi đáp' : 'English: Q&A'}`);
+  for (const p of plan.filter((x) => x.kind === 'questions' && x.lang === lang)) llms.push(`- [${topicTitle(lang, p.id)}](${mdPath('questions', lang, p.id)})`);
+  llms.push('', `## Optional`, `- [${lang} index](${mdPath('index', lang, 'index')}): ${lang === 'vi' ? 'mục lục, gồm mọi trang so sánh' : 'index, including every comparison page'}`, '');
+}
+W('llms.txt', llms.join('\n'));
+const full = [`# ${HUB_NAME.en} (full text)`, '', `Data date ${DATA_DATE}. Generated from src/data/geo/entities. Q&A records: data/qa.jsonl. Comparison pages: md/{lang}/compare/.`, ''];
+for (const lang of ['en', 'vi']) {
+  for (const p of plan.filter((x) => x.lang === lang && (x.kind === 'entities' || x.kind === 'rankings'))) full.push(readFileSync(join(OUT, mdPath(p.kind, lang, p.id)), 'utf8').replace(/^<!--.*-->\n/, '').replace(/\]\((?!https?:)[^)]*\)/g, ']'), '---', '');
+}
+W('llms-full.txt', full.join('\n'));
+W('index.md', [`# ${HUB_NAME.en} / ${HUB_NAME.vi}`, '', METHOD.en, '', METHOD.vi, '', `- ${UI.dataDate.en}: ${DATA_DATE}`, `- Q&A: ${QA.length} (${INTENTS.length} intents) · vi ${STATS.by_lang.vi} · en ${STATS.by_lang.en}`,
+  `- Pages per language: entities, comparisons, topics, rankings (${Object.entries(STATS.pages).map(([k, v]) => `${k} ${v}`).join(', ')})`, '',
+  '## Start here', '- [English index](md/en/index.md) · [HTML](html/en/index.html)', '- [Mục lục tiếng Việt](md/vi/index.md) · [HTML](html/vi/index.html)', '- [llms.txt](llms.txt) · [llms-full.txt](llms-full.txt)', '- Data: [entities.json](data/entities.json) · [qa.jsonl](data/qa.jsonl) · [comparisons.json](data/comparisons.json)', '',
+  '## Mounting', `The hub root is this folder. Content links are relative. Absolute URLs (canonical, hreflang, sitemap, JSON-LD) use HUB_BASE=${HUB_BASE}; regenerate with GEO_HUB_BASE=https://<subdomain> node scripts/geo/generate.mjs once the subdomain is chosen. Main-site links use BASE_MAIN=${BASE_MAIN}.`, ''].join('\n'));
+
+console.log(JSON.stringify(STATS, null, 1));

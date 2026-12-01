@@ -1,0 +1,164 @@
+{
+ "slug": "sent-crypto-to-wrong-network-recovery",
+ "lang": "en",
+ "url": "/en/sent-crypto-to-wrong-network-recovery",
+ "title": "Sent Crypto To Wrong Network? What Can Be Recovered And How To Avoid It",
+ "seoTitle": "Sent Crypto To Wrong Network? What You Can Recover",
+ "description": "Sent crypto to wrong network? See which mistakes exchanges may recover, what the fees look like, the first steps to take and how to avoid it next time.",
+ "excerpt": "A wrong-network transfer is not always lost, but recovery is never guaranteed and often costs a fee. This guide sorts the cases, shows published…",
+ "category": "guides",
+ "categoryName": "Guides",
+ "categories": [
+  "guides",
+  "crypto"
+ ],
+ "tags": [
+  "Crypto"
+ ],
+ "author": "mrdat",
+ "reviewer": "",
+ "published": "2026-11-30",
+ "updated": "2026-11-29",
+ "publishedAt": "2026-11-30T00:00:00+00:00",
+ "updatedAt": "2026-11-29T19:44:41+00:00",
+ "readingMinutes": 12,
+ "cover": "/assets/img/posts/media/2026/11/sent-crypto-to-wrong-network-recovery-thumbnail.webp",
+ "coverAlt": "Sent crypto to wrong network: a glowing glass coin rolling off the correct track toward a dark gate at the edge of a cliff",
+ "coverCard": "/assets/img/posts/media/2026/11/sent-crypto-to-wrong-network-recovery-thumbnail-card.webp",
+ "summaryLabel": "Summary",
+ "summary": "Sent crypto to the wrong network? Sometimes the funds can be recovered, but only if the receiving platform controls the address and agrees to help, and it usually charges a fee. Funds sent to a wallet or contract nobody controls are almost always gone, so act on the transaction ID quickly and never pay a stranger to get them back.",
+ "toc": [
+  {
+   "id": "1_what_happens_when_you_have_sent_crypto_to_wrong_network",
+   "text": "1. What Happens When You Have Sent Crypto To Wrong Network?",
+   "level": 2
+  },
+  {
+   "id": "2_which_wrong-network_mistakes_can_sometimes_be_recovered",
+   "text": "2. Which Wrong-Network Mistakes Can Sometimes Be Recovered?",
+   "level": 2
+  },
+  {
+   "id": "deposit_wrong_network_exchange_which_cases_can_support_fix",
+   "text": "Deposit Wrong Network Exchange: Which Cases Can Support Fix?",
+   "level": 3
+  },
+  {
+   "id": "3_what_do_exchanges_say_about_recovery_and_fees",
+   "text": "3. What Do Exchanges Say About Recovery And Fees?",
+   "level": 2
+  },
+  {
+   "id": "does_recovery_make_financial_sense_for_small_amounts",
+   "text": "Does Recovery Make Financial Sense For Small Amounts?",
+   "level": 3
+  },
+  {
+   "id": "4_how_do_you_recover_crypto_wrong_chain_mistakes_in_the_first_hour",
+   "text": "4. How Do You Recover Crypto Wrong Chain Mistakes In The First Hour?",
+   "level": 2
+  },
+  {
+   "id": "5_how_do_you_contact_support_without_falling_for_a_recovery_scam",
+   "text": "5. How Do You Contact Support Without Falling For A Recovery Scam?",
+   "level": 2
+  },
+  {
+   "id": "6_how_do_you_avoid_sending_crypto_to_the_wrong_network_next_time",
+   "text": "6. How Do You Avoid Sending Crypto To The Wrong Network Next Time?",
+   "level": 2
+  },
+  {
+   "id": "why_a_test_transfer_is_worth_the_extra_fee",
+   "text": "Why A Test Transfer Is Worth The Extra Fee",
+   "level": 3
+  },
+  {
+   "id": "frequently_asked_questions_faq_about_sending_crypto_to_the_wrong_network",
+   "text": "Frequently Asked Questions (FAQ) About Sending Crypto To The Wrong Network",
+   "level": 2
+  },
+  {
+   "id": "can_i_get_my_crypto_back_if_i_sent_it_to_the_wrong_network",
+   "text": "Can I Get My Crypto Back If I Sent It To The Wrong Network?",
+   "level": 3
+  },
+  {
+   "id": "how_long_does_exchange_recovery_take",
+   "text": "How Long Does Exchange Recovery Take?",
+   "level": 3
+  },
+  {
+   "id": "exchange_deposit_not_showing_is_it_a_wrong-network_problem",
+   "text": "Exchange Deposit Not Showing: Is It A Wrong-Network Problem?",
+   "level": 3
+  },
+  {
+   "id": "is_it_safe_to_use_a_recovery_service_i_found_online",
+   "text": "Is It Safe To Use A Recovery Service I Found Online?",
+   "level": 3
+  },
+  {
+   "id": "does_a_usdt_erc20_trc20_mistake_lose_my_money",
+   "text": "Does A USDT ERC20 TRC20 Mistake Lose My Money?",
+   "level": 3
+  },
+  {
+   "id": "conclusion_stay_calm_keep_the_hash_and_check_the_network_every_time",
+   "text": "Conclusion: Stay Calm, Keep The Hash And Check The Network Every Time",
+   "level": 2
+  }
+ ],
+ "html": "<p>If you have just <strong>sent crypto to wrong network</strong>, the first thing to know is that the funds are not always gone, and they are not always coming back either. The outcome depends on one question: does the platform that owns the receiving address have a recovery process, and will it use it for your case? In this article, BackComTrader sorts wrong-network mistakes into cases that can sometimes be recovered and cases that cannot, shows the recovery fees that two exchanges publish, and gives you a checklist that makes the mistake much harder to repeat.</p>\n<h2 id=\"1_what_happens_when_you_have_sent_crypto_to_wrong_network\">1. What Happens When You Have Sent Crypto To Wrong Network?</h2>\n<figure><img src=\"/assets/img/posts/media/2026/11/sent-crypto-to-wrong-network-what-happens.webp\" alt=\"What happens when you sent crypto to wrong network: a coin can land in your own wallet, an exchange address or an address nobody controls\" width=\"1920\" height=\"1080\" loading=\"lazy\" decoding=\"async\"><figcaption>What Happens When You Have Sent Crypto To Wrong Network?</figcaption></figure>\n<p><strong>A wrong-network transfer is a valid transaction that lands somewhere you did not intend.</strong> Blockchain transactions are final once confirmed, so nobody can reverse them, including the exchange, the wallet app or the network itself. What differs between cases is who controls the address your coins arrived at.</p>\n<p>Many networks share the same address format. Ethereum, BNB Smart Chain and Polygon all use addresses that start with 0x, so a wallet will happily let you send a token on one chain to an address copied from another. A personal wallet can use the same key on all of those chains, but an exchange may only watch and credit the chains it lists. Tron addresses start with T and Bitcoin addresses with 1, 3 or bc1, so a mismatch between those formats is usually blocked by the wallet before you can send.</p>\n<p>Three outcomes are possible:</p>\n<ul><li><strong>You control the address on both chains.</strong> This is common with a self-custody wallet that supports several networks. The coins are visible once you add the other network, and nothing is lost.</li><li><strong>A platform controls the address on one chain only.</strong> An exchange may not watch the chain you used, so the deposit never credits. This is the case support teams can sometimes fix manually.</li><li><strong>Nobody controls the address.</strong> The coins went to a contract, a burn address or a typo. They are effectively gone.</li></ul>\n<p>If your problem is a deposit that simply looks late, check the network status first. Our guide to <a href=\"/en/crypto-withdrawal-fees-explained\">crypto withdrawal fees and network costs</a> explains why a transfer can be pending for reasons that have nothing to do with a mistake.</p>\n<h2 id=\"2_which_wrong-network_mistakes_can_sometimes_be_recovered\">2. Which Wrong-Network Mistakes Can Sometimes Be Recovered?</h2>\n<figure><img src=\"/assets/img/posts/media/2026/11/sent-crypto-to-wrong-network-recoverable-cases.webp\" alt=\"Wrong-network mistakes that can sometimes be recovered: your own wallet, exchange support, and a wrong address that is locked away\" width=\"1920\" height=\"1080\" loading=\"lazy\" decoding=\"async\"><figcaption>Which Wrong-Network Mistakes Can Sometimes Be Recovered?</figcaption></figure>\n<p><strong>Recovery is realistic only when a company that controls the receiving address is willing to move the funds for you.</strong> The table below summarises the typical cases. It describes what exchange support pages say, not a guarantee for your transaction.</p>\n<div data-block=\"table\"><table><thead><tr><th>Situation</th><th>Can it be recovered?</th><th>What decides it</th></tr></thead><tbody><tr><td>Right coin, wrong network, sent to your own multi-chain wallet</td><td>Usually yes</td><td>You hold the keys; add the network in the wallet</td></tr><tr><td>Right coin, wrong network, sent to an exchange deposit address</td><td>Sometimes</td><td>Whether the exchange controls that address and offers recovery</td></tr><tr><td>Token the exchange does not list, sent to its address</td><td>Sometimes</td><td>Recovery policy and fee for unlisted assets</td></tr><tr><td>Missing or wrong memo or tag</td><td>Often, for a fee</td><td>Exchange recovery form; usually a network fee</td></tr><tr><td>Sent to a private wallet or a contract that is not yours</td><td>Almost never</td><td>Only the owner of that address can move it</td></tr><tr><td>Sent to an address you typed wrongly</td><td>Almost never</td><td>No one holds the keys</td></tr></tbody></table>\n</div>\n<h3 id=\"deposit_wrong_network_exchange_which_cases_can_support_fix\">Deposit Wrong Network Exchange: Which Cases Can Support Fix?</h3>\n<p>A <strong>deposit wrong network exchange</strong> case is the one support teams see most often: you withdrew from one place and pasted the address from another network's tab. Two details matter in practice. First, the exchange can only help with an address <strong>it</strong> controls, so a deposit to a personal wallet that belongs to a friend or a stranger is out of its reach. Second, a transaction that is still <strong>pending</strong> is a different problem from one that is <strong>confirmed</strong>. Exchanges generally ask for a confirmed hash before they open a recovery request.</p>\n<p>If the destination was a forex broker rather than an exchange, the same principle applies. The broker's cashier shows one specific network per deposit address, and our checklist for <a href=\"/en/deposit-usdt-to-a-forex-broker\">depositing USDT to a forex broker</a> shows how to verify the network before sending.</p>\n<h2 id=\"3_what_do_exchanges_say_about_recovery_and_fees\">3. What Do Exchanges Say About Recovery And Fees?</h2>\n<p><strong>Exchanges that offer recovery charge for most cases, and both of the exchanges below say success is not guaranteed.</strong> The published figures below come from their official help pages. Fees and conditions change, so treat them as a guide and confirm the current amount before you submit anything.</p>\n<div data-block=\"table\"><table><thead><tr><th>Exchange</th><th>Cases covered (per its help page)</th><th>Published fee</th><th>Guarantee</th></tr></thead><tbody><tr><td>Binance</td><td>Unlisted tokens, unsupported EVM networks, missing memo, deposits not credited</td><td>Free or network fee for some cases; 20 USDT for unlisted tokens on supported networks and unsupported EVM networks; 1 USDT for smart retrieval</td><td>Not guaranteed; fee collected only if retrieval succeeds</td></tr><tr><td>Kraken</td><td>Unsupported tokens, wrong network, missing tag, deposit to hot wallet, deposit not credited</td><td>Free for not credited; network fee for missing tag; USD 200 for unsupported tokens on supported networks; USD 500 for unlisted assets on unsupported networks</td><td>Not guaranteed</td></tr></tbody></table>\n</div>\n<p><strong>Reference only, as at 29 November 2026 (Binance page updated 29 May 2026, Kraken page updated 21 September 2026). Fees and eligibility can change, so check the current page before you rely on them.</strong> For the original wording see the <a href=\"https://www.binance.com/en/support/faq/4d1347b4d6d44564ba44ea785703a4fd\">Binance self-service recovery page</a> and the <a href=\"https://support.kraken.com/articles/crypto-assets-deposit-recovery\">Kraken deposit recovery page</a>. Policies differ between platforms, so read your own platform's help page before assuming anything can be recovered.</p>\n<p>Binance also lists processing times of roughly 5 to 30 working days depending on the case, and says its request processing starts once it has the required information and the fee. Kraken gives no fixed timeframe and notes that complex or high-value cases can take longer. Kraken also says fees are communicated before it proceeds.</p>\n<h3 id=\"does_recovery_make_financial_sense_for_small_amounts\">Does Recovery Make Financial Sense For Small Amounts?</h3>\n<p><strong>Compare the published fee with the amount that is stuck before you apply.</strong> Here is a hypothetical example, not a quote. Suppose you send 150 USDT on an unsupported EVM network and the exchange charges the 20 USDT fee Binance lists for that case. You would keep about 130 USDT before network costs, which can still be worth the effort. Under a USD 200 or USD 500 fee like the Kraken cases above, the same 150 USDT would cost more to recover than it is worth. With 5,000 USDT stuck, even a USD 500 fee is a small price for a real chance to get the money back.</p>\n<p>The formula is simple:</p>\n<blockquote><p><strong>Net amount returned = Amount stuck − Recovery fee − Network fee</strong></p>\n</blockquote>\n<p>A fee that is charged only when retrieval succeeds, as Binance describes, lowers the risk of trying. A fee that is paid up front changes the maths.</p>\n<h2 id=\"4_how_do_you_recover_crypto_wrong_chain_mistakes_in_the_first_hour\">4. How Do You Recover Crypto Wrong Chain Mistakes In The First Hour?</h2>\n<figure><img src=\"/assets/img/posts/media/2026/11/sent-crypto-wrong-chain-first-hour-steps.webp\" alt=\"How to recover crypto wrong chain mistakes in the first hour: stop sending, copy the TxID, open a support ticket\" width=\"1920\" height=\"1080\" loading=\"lazy\" decoding=\"async\"><figcaption>How Do You Recover Crypto Wrong Chain Mistakes In The First Hour?</figcaption></figure>\n<p>To <strong>recover crypto wrong chain</strong> transfers, <strong>stop sending, collect proof and open an official ticket.</strong> Speed helps because support teams ask for the same details, and the longer you wait the more likely you are to make a second mistake. Work through these steps in order:</p>\n<ol><li><strong>Do not send more funds</strong> to \"test\" the address or to \"unstick\" the first transfer. A second transfer can create a second problem.</li><li><strong>Copy the transaction hash (TxID)</strong> from your wallet or the withdrawing exchange. This is the single most important detail.</li><li><strong>Open the hash in a block explorer</strong> for the network you used. Confirm that it shows as confirmed, the exact amount, the token contract and the receiving address.</li><li><strong>Identify who owns the receiving address.</strong> If it is an exchange deposit address you copied from your account, you are in the \"maybe recoverable\" group. If it is another person's wallet, it is not.</li><li><strong>Note the network, token, amount, time and the deposit address</strong> you used. Take screenshots of the withdrawal screen and the deposit page.</li><li><strong>Open a ticket with the receiving platform</strong> through its official recovery form or help centre, and attach the details above.</li></ol>\n<p>A clear case file speeds up the review. Kraken, for example, asks for the transaction ID, the cryptocurrency and amount, the deposit address and the date and time. Binance asks that you only apply for transactions marked as confirmed on the blockchain.</p>\n<h2 id=\"5_how_do_you_contact_support_without_falling_for_a_recovery_scam\">5. How Do You Contact Support Without Falling For A Recovery Scam?</h2>\n<p><strong>Only use channels you reach through the official app or website, and never pay a stranger who promises to reverse the transfer.</strong> Wrong-network losses attract scammers. People post about their mistake in public forums and within minutes receive messages from \"recovery agents\".</p>\n<p>Warning signs include:</p>\n<ul><li>A recovery service that contacts you first, on social media or by email.</li><li>A request for your seed phrase, private key or remote access to your device.</li><li>A fee paid up front by crypto or gift card, with a promise of a refund \"after recovery\".</li><li>A claim that a hacker, lawyer or insider can reverse a confirmed transaction.</li></ul>\n<p><strong>No legitimate service needs your seed phrase.</strong> Exchanges that offer recovery handle it inside your logged-in account and tell you the fee before they proceed. Our guide to <a href=\"/en/how-to-avoid-crypto-exchange-scams\">avoiding crypto exchange scams</a> lists more red flags, and the same habits apply here: type the website address yourself, ignore unsolicited help and keep every message in writing.</p>\n<p>If you lose money to a scam while trying to recover it, report it to your local consumer protection or financial regulator and to the platform involved.</p>\n<h2 id=\"6_how_do_you_avoid_sending_crypto_to_the_wrong_network_next_time\">6. How Do You Avoid Sending Crypto To The Wrong Network Next Time?</h2>\n<figure><img src=\"/assets/img/posts/media/2026/11/avoid-sending-crypto-to-wrong-network-checklist.webp\" alt=\"How to avoid sending crypto to the wrong network: match the network, send a small test, save verified addresses\" width=\"1920\" height=\"1080\" loading=\"lazy\" decoding=\"async\"><figcaption>How Do You Avoid Sending Crypto To The Wrong Network Next Time?</figcaption></figure>\n<p><strong>Match three things before every transfer: the coin, the network and the address format.</strong> The sending platform and the receiving platform must both list the same network for the same token. A short routine prevents most mistakes.</p>\n<ol><li><strong>Pick the token and network on the receiving side first.</strong> Open the deposit page, choose the coin, then choose the network. Copy the address only after both are selected.</li><li><strong>Select the same network on the sending side.</strong> Names can look alike. \"USDT\" on BNB Smart Chain, Ethereum (ERC-20) and Tron (TRC-20) are different assets on different chains.</li><li><strong>Check the address prefix.</strong> An address that starts with 0x is an EVM address, which does not tell you which EVM chain. Read the network label, not just the address.</li><li><strong>Send a small test amount</strong> first, wait for it to credit, then send the rest. The test costs one extra network fee, which is cheap insurance.</li><li><strong>Check for a memo or tag</strong> if the coin needs one, and copy it exactly.</li><li><strong>Verify the minimum deposit and the fee</strong> shown on the receiving page. A transfer below the minimum may not be credited.</li><li><strong>Use the exchange's address book or whitelist</strong> so a saved, verified address is reused instead of retyped.</li></ol>\n<p>The tabs on the deposit page are usually the cleanest source. A network that is not listed there is not supported, however similar it looks. For background on why USDT exists in several versions, see our explainer on <a href=\"/en/what-is-a-stablecoin\">what a stablecoin is and how USDT and USDC work</a> and the <a href=\"/en/usdt-vs-usdc-differences-risks\">USDT versus USDC comparison</a>.</p>\n<h3 id=\"why_a_test_transfer_is_worth_the_extra_fee\">Why A Test Transfer Is Worth The Extra Fee</h3>\n<p><strong>A test transfer costs a few dollars and caps the loss at that amount.</strong> If you move 3,000 USDT and the network fee is about 1 USDT, a test adds 1 USDT to the total cost, which is about 0.03% of the amount. If the first transfer is sent to the wrong network, you lose only the test amount instead of the full balance. Network fees vary, so check the live figure on your platform, and read our guide to <a href=\"/en/centralized-vs-decentralized-exchange\">centralized versus decentralized exchanges</a> if you move funds between custodial and self-custody wallets.</p>\n<h2 id=\"frequently_asked_questions_faq_about_sending_crypto_to_the_wrong_network\">Frequently Asked Questions (FAQ) About Sending Crypto To The Wrong Network</h2>\n<div data-block=\"faq\"><details open><summary><h3 id=\"can_i_get_my_crypto_back_if_i_sent_it_to_the_wrong_network\">Can I Get My Crypto Back If I Sent It To The Wrong Network?</h3>\n</summary><div data-role=\"answer\"><p>Sometimes. If the receiving address belongs to an exchange or a wallet you control, recovery may be possible, often for a fee. If the address belongs to another person, to a contract or to nobody, it is almost never recoverable. No platform can reverse a confirmed transaction, so even a successful recovery is a manual move by the platform, not a reversal.</p>\n</div>\n</details>\n<details><summary><h3 id=\"how_long_does_exchange_recovery_take\">How Long Does Exchange Recovery Take?</h3>\n</summary><div data-role=\"answer\"><p>It depends on the case and the platform. Binance lists estimated processing times of roughly 5 to 30 working days in its recovery table, and Kraken says the time varies with the complexity of the issue. Both start processing after they have received the details they ask for. Expect days to weeks rather than minutes.</p>\n</div>\n</details>\n<details><summary><h3 id=\"exchange_deposit_not_showing_is_it_a_wrong-network_problem\">Exchange Deposit Not Showing: Is It A Wrong-Network Problem?</h3>\n</summary><div data-role=\"answer\"><p>Not necessarily. If your <strong>exchange deposit not showing</strong> is the only symptom, check the transaction hash in a block explorer to see whether it is confirmed, whether it reached the correct address and whether the network matches the deposit page. A transfer can also be waiting for network confirmations or may be below the minimum deposit. Only after those checks should you open a ticket.</p>\n</div>\n</details>\n<details><summary><h3 id=\"is_it_safe_to_use_a_recovery_service_i_found_online\">Is It Safe To Use A Recovery Service I Found Online?</h3>\n</summary><div data-role=\"answer\"><p>No, treat any unsolicited recovery service as a scam. Official recovery goes through the receiving platform's own help centre, and the platform tells you the fee before it starts. Never share a seed phrase or private key with anyone offering help.</p>\n</div>\n</details>\n<details><summary><h3 id=\"does_a_usdt_erc20_trc20_mistake_lose_my_money\">Does A USDT ERC20 TRC20 Mistake Lose My Money?</h3>\n</summary><div data-role=\"answer\"><p>It depends on how the transfer was made. A <strong>USDT ERC20 TRC20 mistake</strong> is the best-known example, because the same coin exists on both networks. Between incompatible address formats, such as 0x and T, the wallet usually blocks the transfer. Between networks that share a format, the funds may arrive at an address the receiving platform does not monitor. Contact that platform with the transaction hash before you try anything else.</p>\n</div>\n</details>\n</div>\n<h2 id=\"conclusion_stay_calm_keep_the_hash_and_check_the_network_every_time\">Conclusion: Stay Calm, Keep The Hash And Check The Network Every Time</h2>\n<p><strong>Sending crypto to the wrong network is sometimes fixable and never reversible by itself.</strong> Your odds depend on who controls the receiving address and on how fast you give support a clean case file. Keep the transaction hash, open an official ticket, compare the published fee with the amount stuck and ignore anyone who contacts you offering to get the money back. Next time, select the network on the receiving page first, match it on the sending side and send a small test amount before the full transfer.</p>\n<blockquote><p><strong>Disclaimer:</strong> This content is compiled by BackComTrader for information only and is not investment, legal or financial advice. Recovery fees, conditions and outcomes are set by each platform, change over time and are not guaranteed. Check the current official help page of the platform involved before you act.</p>\n</blockquote>\n<aside data-block=\"top-brokers\" aria-label=\"Top Trusted Forex Brokers 2026\"><p data-role=\"badge\">★ Recommended</p>\n<p data-role=\"title\">Top Trusted Forex Brokers 2026</p>\n<ul><li><a href=\"https://go.backcom.io/exness\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/01/exness.webp\" alt=\"Exness\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Exness</strong><span data-role=\"rating\">4.9</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://go.backcom.io/xm\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/12/xm.webp\" alt=\"XM\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>XM</strong><span data-role=\"rating\">4.8</span><span data-role=\"label\">90% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://go.backcom.io/hfm\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/05/hfm.webp\" alt=\"HFM\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>HFM</strong><span data-role=\"rating\">4.7</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://go.backcom.io/vantage\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/03/idQAXq_VIl_logos.webp\" alt=\"Vantage\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Vantage</strong><span data-role=\"rating\">4.6</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://ic.com/?camp=95095\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/08/ICMarkets.webp\" alt=\"IC Markets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>IC Markets</strong><span data-role=\"rating\">4.6</span><span data-role=\"label\">$4 / lot Rebate</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://vtm.pro/la5-com/vi/0kpZyuRX\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/04/vtmarkets.webp\" alt=\"VTMarkets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>VTMarkets</strong><span data-role=\"rating\">4.5</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://go.backcom.io/ecmarkets\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/04/ec-markets.webp\" alt=\"ECMarkets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>ECMarkets</strong><span data-role=\"rating\">4.4</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://ultgo.com/la-com/ENGLISH/BX0KiiF3\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/12/ultima.webp\" alt=\"Ultima\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Ultima</strong><span data-role=\"rating\">4.4</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li></ul>\n</aside>",
+ "faq": [
+  {
+   "q": "Can I Get My Crypto Back If I Sent It To The Wrong Network?",
+   "a": "Sometimes. If the receiving address belongs to an exchange or a wallet you control, recovery may be possible, often for a fee. If the address belongs to another person, to a contract or to nobody, it is almost never recoverable. No platform can reverse a confirmed transaction, so even a successful recovery is a manual move by the platform, not a reversal."
+  },
+  {
+   "q": "How Long Does Exchange Recovery Take?",
+   "a": "It depends on the case and the platform. Binance lists estimated processing times of roughly 5 to 30 working days in its recovery table, and Kraken says the time varies with the complexity of the issue. Both start processing after they have received the details they ask for. Expect days to weeks rather than minutes."
+  },
+  {
+   "q": "Exchange Deposit Not Showing: Is It A Wrong-Network Problem?",
+   "a": "Not necessarily. If your exchange deposit not showing is the only symptom, check the transaction hash in a block explorer to see whether it is confirmed, whether it reached the correct address and whether the network matches the deposit page. A transfer can also be waiting for network confirmations or may be below the minimum deposit. Only after those checks should you open a ticket."
+  },
+  {
+   "q": "Is It Safe To Use A Recovery Service I Found Online?",
+   "a": "No, treat any unsolicited recovery service as a scam. Official recovery goes through the receiving platform's own help centre, and the platform tells you the fee before it starts. Never share a seed phrase or private key with anyone offering help."
+  },
+  {
+   "q": "Does A USDT ERC20 TRC20 Mistake Lose My Money?",
+   "a": "It depends on how the transfer was made. A USDT ERC20 TRC20 mistake is the best-known example, because the same coin exists on both networks. Between incompatible address formats, such as 0x and T, the wallet usually blocks the transfer. Between networks that share a format, the funds may arrive at an address the receiving platform does not monitor. Contact that platform with the transaction hash before you try anything else."
+  }
+ ],
+ "related": [
+  "exness-account-opening-error-fixes",
+  "exness-deposit-and-withdrawal-time",
+  "forex-broker-website-not-loading-on-computer"
+ ],
+ "alternates": {
+  "en": "/en/sent-crypto-to-wrong-network-recovery"
+ },
+ "blocks": [
+  "faq",
+  "table",
+  "top-brokers"
+ ],
+ "source": "https://backcom.io/en/sent-crypto-to-wrong-network-recovery",
+ "listReadingMinutes": 13,
+ "images": [
+  "/assets/img/posts/media/2026/11/sent-crypto-to-wrong-network-what-happens.webp",
+  "/assets/img/posts/media/2026/11/sent-crypto-to-wrong-network-recoverable-cases.webp",
+  "/assets/img/posts/media/2026/11/sent-crypto-wrong-chain-first-hour-steps.webp",
+  "/assets/img/posts/media/2026/11/avoid-sending-crypto-to-wrong-network-checklist.webp",
+  "/assets/img/posts/uploads/2026/01/exness.webp",
+  "/assets/img/posts/uploads/2025/12/xm.webp",
+  "/assets/img/posts/uploads/2025/05/hfm.webp",
+  "/assets/img/posts/uploads/2026/03/idQAXq_VIl_logos.webp",
+  "/assets/img/posts/uploads/2026/08/ICMarkets.webp",
+  "/assets/img/posts/uploads/2026/04/vtmarkets.webp",
+  "/assets/img/posts/uploads/2026/04/ec-markets.webp",
+  "/assets/img/posts/uploads/2025/12/ultima.webp"
+ ]
+}

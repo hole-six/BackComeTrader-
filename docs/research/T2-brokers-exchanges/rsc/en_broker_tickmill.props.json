@@ -1,0 +1,266 @@
+[
+ {
+  "component": "OutletBoundary",
+  "props": {}
+ },
+ {
+  "component": "ViewportBoundary",
+  "props": {}
+ },
+ {
+  "component": "MetadataBoundary",
+  "props": {}
+ },
+ {
+  "component": "SpotlightRoot",
+  "props": {}
+ },
+ {
+  "component": "ThemeToggle",
+  "props": {
+   "label": "Switch light/dark theme"
+  }
+ },
+ {
+  "component": "MenuBehaviour",
+  "props": {}
+ },
+ {
+  "component": "CountUp",
+  "props": {
+   "value": "$$16"
+  }
+ },
+ {
+  "component": "BrokerPageClient",
+  "props": {
+   "locale": "en"
+  }
+ },
+ {
+  "component": "RevealRoot",
+  "props": {}
+ },
+ {
+  "component": "RebateCalc",
+  "props": {
+   "kind": "forex",
+   "tiers": [
+    {
+     "key": "classic",
+     "label": "Classic",
+     "hue": "#8dff08",
+     "icon": [
+      "$",
+      "svg",
+      null,
+      {
+       "viewBox": "0 0 24 24",
+       "width": 20,
+       "height": 20,
+       "fill": "none",
+       "stroke": "currentColor",
+       "strokeWidth": 1.8,
+       "strokeLinecap": "round",
+       "strokeLinejoin": "round",
+       "aria-hidden": true,
+       "children": [
+        [
+         "$",
+         "path",
+         null,
+         {
+          "d": "M4 20h16"
+         }
+        ],
+        [
+         "$",
+         "rect",
+         null,
+         {
+          "x": "5",
+          "y": "10",
+          "width": "3.2",
+          "height": "6.5",
+          "rx": "1"
+         }
+        ],
+        [
+         "$",
+         "rect",
+         null,
+         {
+          "x": "10.4",
+          "y": "5.5",
+          "width": "3.2",
+          "height": "11",
+          "rx": "1"
+         }
+        ],
+        [
+         "$",
+         "rect",
+         null,
+         {
+          "x": "15.8",
+          "y": "12",
+          "width": "3.2",
+          "height": "4.5",
+          "rx": "1"
+         }
+        ]
+       ]
+      }
+     ],
+     "art": "$undefined"
+    },
+    {
+     "key": "raw",
+     "label": "Raw",
+     "hue": "#2dd4bf",
+     "icon": [
+      "$",
+      "svg",
+      null,
+      {
+       "viewBox": "0 0 24 24",
+       "width": 20,
+       "height": 20,
+       "fill": "none",
+       "stroke": "currentColor",
+       "strokeWidth": 1.8,
+       "strokeLinecap": "round",
+       "strokeLinejoin": "round",
+       "aria-hidden": true,
+       "children": [
+        [
+         "$",
+         "circle",
+         null,
+         {
+          "cx": "6",
+          "cy": "6.5",
+          "r": "2.2"
+         }
+        ],
+        [
+         "$",
+         "circle",
+         null,
+         {
+          "cx": "18",
+          "cy": "6.5",
+          "r": "2.2"
+         }
+        ],
+        [
+         "$",
+         "circle",
+         null,
+         {
+          "cx": "12",
+          "cy": "17.5",
+          "r": "2.2"
+         }
+        ],
+        [
+         "$",
+         "path",
+         null,
+         {
+          "d": "M8.2 6.5h7.6M7.1 8.4l3.8 7.2M16.9 8.4l-3.8 7.2"
+         }
+        ]
+       ]
+      }
+     ],
+     "art": "$undefined"
+    }
+   ],
+   "rows": [
+    {
+     "symbol": "XAUUSD",
+     "label": "Gold (XAU/USD)",
+     "cells": {
+      "raw": 2,
+      "classic": 16
+     }
+    },
+    {
+     "symbol": "FX_ALL",
+     "label": "Forex (all pairs)",
+     "cells": {
+      "raw": 2
+     }
+    }
+   ],
+   "tier": "classic",
+   "symbol": "XAUUSD",
+   "s": {
+    "tier": "Account type",
+    "symbol": "Symbol",
+    "lots": "Lots per month",
+    "quick": "Quick pick",
+    "result": "You get back",
+    "month": "/ month",
+    "year": "a year",
+    "perLot": "/lot",
+    "cmp": "By account type",
+    "none": "This symbol isn’t offered on the selected account type — pick another one.",
+    "note": "Estimate based on the table above; actual rebates follow your closed volume.",
+    "risk": "A rebate lowers the cost of each trade; it does not turn a losing strategy into a winning one."
+   },
+   "cta": {
+    "href": "https://go.backcom.io/tickmill?utm_source=web-en&utm_medium=broker_popup&utm_campaign=broker-tickmill",
+    "label": "Get Rebate Now",
+    "target": "_blank",
+    "rel": "nofollow noopener sponsored"
+   }
+  }
+ },
+ {
+  "component": "BlogRating",
+  "props": {
+   "id": "/vi/broker/tickmill",
+   "score": 0,
+   "count": 0,
+   "locale": "en",
+   "size": 22,
+   "initial": {
+    "count": 0,
+    "sum": 0
+   },
+   "ariaLabel": "Rate Tickmill",
+   "stack": true,
+   "tx": "$undefined"
+  }
+ },
+ {
+  "component": "TrackClicks",
+  "props": {}
+ },
+ {
+  "component": "SupportToggle",
+  "props": {
+   "label": "Contact support",
+   "closeLabel": "Close"
+  }
+ },
+ {
+  "component": "BackToTop",
+  "props": {
+   "label": "Back to top"
+  }
+ },
+ {
+  "component": "IconMark",
+  "props": {}
+ },
+ {
+  "component": "ThemeToggle",
+  "props": {
+   "label": "Switch light/dark theme",
+   "className": "absolute top-3 right-3 border border-edge sm:hidden"
+  }
+ }
+]

@@ -1,0 +1,150 @@
+{
+ "slug": "crypto-take-profit-order-guide",
+ "lang": "en",
+ "url": "/en/crypto-take-profit-order-guide",
+ "title": "Crypto Take Profit Order: How To Set It, Place It And Avoid Mistakes",
+ "seoTitle": "Crypto Take Profit Order: 7 Steps To Set It Right",
+ "description": "Learn how a crypto take profit order works in futures: order types, step-by-step setup, target placement, partial exits, fees and common mistakes.",
+ "excerpt": "A take profit order closes your futures position at a price you chose in advance. This guide covers…",
+ "category": "knowledge",
+ "categoryName": "Trading Basics",
+ "categories": [
+  "knowledge",
+  "crypto"
+ ],
+ "tags": [
+  "Crypto"
+ ],
+ "author": "backcom",
+ "reviewer": "jack",
+ "published": "2026-11-20",
+ "updated": "2026-11-20",
+ "publishedAt": "2026-11-20T00:00:00+00:00",
+ "updatedAt": "2026-11-20T11:17:35+00:00",
+ "readingMinutes": 12,
+ "cover": "/assets/img/posts/media/2026/11/crypto-take-profit-order-guide-thumbnail-2.webp",
+ "coverAlt": "Crypto take profit order guide: glass staircase reaching a glowing target ring",
+ "coverCard": "/assets/img/posts/media/2026/11/crypto-take-profit-order-guide-thumbnail-2-card.webp",
+ "summaryLabel": "Summary",
+ "summary": "A crypto take profit order closes part or all of a futures position once price reaches a level set in advance, above entry on a long and below it on a short. A resting limit order usually pays the maker fee but may not fill, a trigger with a market order almost always fills at the taker fee, and neither guarantees a profit.",
+ "toc": [
+  {
+   "id": "1_take_profit_vs_stop_loss_crypto_what_is_a_crypto_take_profit_order",
+   "text": "1. Take Profit Vs Stop Loss Crypto: What Is A Crypto Take Profit Order?",
+   "level": 2
+  },
+  {
+   "id": "2_which_take_profit_order_types_can_you_use_on_futures",
+   "text": "2. Which Take Profit Order Types Can You Use On Futures?",
+   "level": 2
+  },
+  {
+   "id": "3_how_to_set_take_profit_crypto_futures_positions_step_by_step",
+   "text": "3. How To Set Take Profit Crypto Futures Positions Step By Step",
+   "level": 2
+  },
+  {
+   "id": "4_where_should_you_place_a_take_profit_level",
+   "text": "4. Where Should You Place A Take Profit Level?",
+   "level": 2
+  },
+  {
+   "id": "5_how_does_partial_take_profit_work",
+   "text": "5. How Does Partial Take Profit Work?",
+   "level": 2
+  },
+  {
+   "id": "a_worked_example",
+   "text": "A Worked Example",
+   "level": 3
+  },
+  {
+   "id": "6_take_profit_fees_maker_taker_why_does_the_order_type_matter",
+   "text": "6. Take Profit Fees Maker Taker: Why Does The Order Type Matter?",
+   "level": 2
+  },
+  {
+   "id": "7_what_are_the_most_common_take_profit_mistakes",
+   "text": "7. What Are The Most Common Take Profit Mistakes?",
+   "level": 2
+  },
+  {
+   "id": "frequently_asked_questions_faq_about_crypto_take_profit_orders",
+   "text": "Frequently Asked Questions (FAQ) About Crypto Take Profit Orders",
+   "level": 2
+  },
+  {
+   "id": "what_is_the_difference_between_take_profit_and_stop_loss",
+   "text": "What Is The Difference Between Take Profit And Stop Loss?",
+   "level": 3
+  },
+  {
+   "id": "should_i_use_a_limit_or_market_take_profit",
+   "text": "Should I Use A Limit Or Market Take Profit?",
+   "level": 3
+  },
+  {
+   "id": "does_take_profit_protect_me_from_liquidation",
+   "text": "Does Take Profit Protect Me From Liquidation?",
+   "level": 3
+  },
+  {
+   "id": "how_many_take_profit_levels_should_i_use",
+   "text": "How Many Take Profit Levels Should I Use?",
+   "level": 3
+  },
+  {
+   "id": "conclusion_plan_the_exit_before_you_enter",
+   "text": "Conclusion: Plan The Exit Before You Enter",
+   "level": 2
+  }
+ ],
+ "html": "<p>A <strong>crypto take profit order</strong> is an instruction that closes part or all of a futures position once the price reaches a level you chose in advance. It turns a plan made while calm into an action that happens without you, which matters in a market that trades around the clock and can move several percent in minutes. In this article, BackComTrader explains how to set take profit in crypto futures: which order types you can use, where to place the target, how partial exits work, what the fee difference looks like and the mistakes that cost traders the most.</p>\n<h2 id=\"1_take_profit_vs_stop_loss_crypto_what_is_a_crypto_take_profit_order\">1. Take Profit Vs Stop Loss Crypto: What Is A Crypto Take Profit Order?</h2>\n<figure><img src=\"/assets/img/posts/media/2026/11/take-profit-vs-stop-loss-crypto.webp\" alt=\"Take profit vs stop loss crypto: take profit target ring above the entry and a stop loss barrier below\" width=\"1920\" height=\"1080\" loading=\"lazy\" decoding=\"async\"><figcaption>Take Profit Vs Stop Loss Crypto: What Is A Crypto Take Profit Order?</figcaption></figure>\n<p>A <strong>take profit (TP) order</strong> closes a position at a favourable price so the gain is realised instead of staying on screen. On a long position the TP sits above your entry price, and on a short position it sits below. When the market reaches that price, the exchange sends an order to close the position, or the part of it you specified.</p>\n<p>Three terms appear in almost every TP form:</p>\n<ul><li><strong>Trigger price:</strong> the price that activates the order. Many exchanges let you choose whether the trigger follows the last traded price or the mark price.</li><li><strong>Order price:</strong> the price at which the closing order is placed. A market TP has no fixed order price, while a limit TP has one.</li><li><strong>Quantity:</strong> how much of the position the order closes. It can be the whole position or only a share of it.</li></ul>\n<p>A take profit order is the opposite partner of a stop-loss. The stop limits what you can lose, and the TP locks in what you have gained. Our guide to <a href=\"/en/crypto-stop-loss-explained\">crypto stop loss orders</a> covers the loss side, and the overview of <a href=\"/en/crypto-order-types-explained\">crypto order types</a> shows where TP fits among limit, market and trigger orders.</p>\n<p>One point is easy to miss. A TP does not guarantee a profit, and it does not protect you from liquidation. Coinbase states in its <a href=\"https://help.coinbase.com/en/coinbase/derivatives/bracket-orders\">TP/SL help page</a> that TP/SL \"does not guarantee a profit, a maximum loss, or protection from liquidation\".</p>\n<h2 id=\"2_which_take_profit_order_types_can_you_use_on_futures\">2. Which Take Profit Order Types Can You Use On Futures?</h2>\n<figure><img src=\"/assets/img/posts/media/2026/11/take-profit-order-types-futures.webp\" alt=\"Crypto take profit order types on futures: limit, trigger market and trigger limit\" width=\"1920\" height=\"1080\" loading=\"lazy\" decoding=\"async\"><figcaption>Which Take Profit Order Types Can You Use On Futures?</figcaption></figure>\n<p>There are <strong>three common ways</strong> to set take profit in crypto futures, and they differ in how the exit is filled.</p>\n<div data-block=\"table\"><table><thead><tr><th>Method</th><th>How it exits</th><th>Fill certainty</th><th>Typical fee side</th></tr></thead><tbody><tr><td>Limit order resting in the book</td><td>Waits at your price as a normal limit order</td><td>Fills only if price trades through it</td><td>Maker</td></tr><tr><td>Take profit trigger with market order</td><td>Fires a market order when the trigger is hit</td><td>Almost always fills, price can slip</td><td>Taker</td></tr><tr><td>Take profit trigger with limit order</td><td>Fires a limit order when the trigger is hit</td><td>May not fill if price moves away</td><td>Depends on fill</td></tr></tbody></table>\n</div>\n<p><strong>A plain limit order</strong> is the simplest TP. You place a sell order above your long entry, and it rests in the order book until buyers meet it. Because it adds liquidity, it is normally charged the lower maker fee. The risk is that price can touch your level and turn around before your order is fully filled.</p>\n<p><strong>A trigger TP with a market order</strong> is built for certainty. Once the trigger price is reached, a market order closes the position at the best available prices. It nearly always fills, but in a fast move you can lose some of the target to <a href=\"/en/what-is-slippage-in-crypto\">slippage</a>, and you pay the taker fee.</p>\n<p><strong>A trigger TP with a limit order</strong> sits between the two. It activates at the trigger and then places a limit order at the price you set. Coinbase describes its take profit leg as working like a limit order that starts to fill when the contract price crosses the take profit price. The trade-off is the same as any limit: a better price, but no promise of a fill.</p>\n<p>Many platforms also offer a <strong>bracket or OCO setup</strong>, which attaches a TP and a stop-loss to the same position. When one side executes, the other is cancelled. <a href=\"https://support.kraken.com/articles/take-profit-stop-loss-bracket-orders-derivatives\">Kraken</a> documents this kind of take profit and stop loss bracket for derivatives, and the same idea exists on most major futures venues under different names.</p>\n<h2 id=\"3_how_to_set_take_profit_crypto_futures_positions_step_by_step\">3. How To Set Take Profit Crypto Futures Positions Step By Step</h2>\n<p>The exact buttons differ by platform, but the process is the same almost everywhere. Use this sequence the first time and check it on a small position.</p>\n<ol><li><strong>Open the position and note the entry price.</strong> Use the average entry if you scaled in.</li><li><strong>Decide the stop-loss first.</strong> Your TP only makes sense relative to the risk you accept, so the stop comes first.</li><li><strong>Choose the order type.</strong> Limit if you want the maker fee and can accept a missed fill, or trigger with market if you want the exit to happen.</li><li><strong>Set the trigger price or limit price.</strong> For a long, enter a level above entry. For a short, enter a level below.</li><li><strong>Set the quantity.</strong> Enter the full position or a share of it, for example 50%.</li><li><strong>Check the trigger source.</strong> Last price reacts to every trade, while mark price is smoother and is the price used for liquidation on most platforms.</li><li><strong>Confirm and re-open the position panel.</strong> Make sure the order shows as active and linked to the position, not as a separate new order.</li></ol>\n<p>In step 7, look for a <strong>reduce-only</strong> label or setting. Bybit explains in its <a href=\"https://www.bybit.com/en/help-center/article/Reduce-Only-Order\">reduce-only order guide</a> that the purpose is to make sure a take profit limit order is not unintentionally executed as a new position in the opposite direction. Coinbase says the same about its exit orders: they can reduce or close a position, but cannot increase it or open one in the opposite direction.</p>\n<h2 id=\"4_where_should_you_place_a_take_profit_level\">4. Where Should You Place A Take Profit Level?</h2>\n<p>There is no level that works every time, but there are <strong>sensible ways to choose</strong> one instead of guessing. The common methods are listed below, and none of them is a prediction.</p>\n<ul><li><strong>Risk to reward ratio.</strong> Pick a multiple of the distance to your stop. If the stop is 2% away, a 2R target is 4% away. This ties the exit to the risk you set. Our <a href=\"/en/crypto-position-size-calculator-guide\">position size calculator guide</a> shows how to size a trade from the same stop distance.</li><li><strong>Support and resistance.</strong> Place the TP just below a resistance zone for a long, because price often stalls there and your order can fill before the reversal.</li><li><strong>Recent swing highs and lows.</strong> The last high is a natural first target for a long. A level that price has already respected before is more believable than a round number picked at random.</li><li><strong>Volatility.</strong> A multiple of the average true range scales the target to current market conditions, so you do not use the same 3% in a quiet week and a wild one.</li><li><strong>Fixed percent of margin.</strong> Some traders exit at a set return on margin. With leverage this is dangerous, because a small price move already produces a large percentage on margin.</li></ul>\n<p><strong>Leverage changes the picture.</strong> A 3% price move is a 30% gain on margin at 10x, but it also means an adverse move of roughly 10% or less can liquidate the position. If you are unsure how leverage affects exposure, see <a href=\"/en/what-is-leverage-in-crypto-trading\">what leverage is in crypto trading</a>.</p>\n<h2 id=\"5_how_does_partial_take_profit_work\">5. How Does Partial Take Profit Work?</h2>\n<figure><img src=\"/assets/img/posts/media/2026/11/partial-take-profit-crypto-futures.webp\" alt=\"Partial take profit in crypto futures: closing 50% at the first target and 50% at the second\" width=\"1920\" height=\"1080\" loading=\"lazy\" decoding=\"async\"><figcaption>How Does Partial Take Profit Work?</figcaption></figure>\n<p>A <strong>partial take profit</strong> closes only a share of the position at each target. It is often called scaling out, and it reduces the pressure of choosing one perfect exit.</p>\n<p>Kraken says you can \"specify the exact quantity you wish to close\" when you set up TP/SL orders. <a href=\"https://www.coinex.com/announcements/detail/43502900801940\">CoinEx</a> documents that a position can hold up to 20 TP or SL orders.</p>\n<h3 id=\"a_worked_example\">A Worked Example</h3>\n<p>The numbers below are illustrative only, not a forecast and not a recommendation. Suppose you buy 0.1 BTC on a perpetual contract at 100,000 USDT, with a stop-loss at 98,000.</p>\n<ul><li><strong>Risk:</strong> 0.1 × (100,000 − 98,000) = <strong>200 USDT</strong>.</li><li><strong>Single target:</strong> a TP for the whole position at 104,000 gives 0.1 × 4,000 = <strong>400 USDT</strong>, a 2R result.</li><li><strong>Two-step exit:</strong> close 0.05 BTC at 103,000 and 0.05 BTC at 106,000.</li></ul>\n<div data-block=\"table\"><table><thead><tr><th>Exit</th><th>Size</th><th>Price</th><th>Gross result</th></tr></thead><tbody><tr><td>TP 1</td><td>0.05 BTC</td><td>103,000</td><td>0.05 × 3,000 = 150 USDT</td></tr><tr><td>TP 2</td><td>0.05 BTC</td><td>106,000</td><td>0.05 × 6,000 = 300 USDT</td></tr><tr><td>Total</td><td>0.1 BTC</td><td>–</td><td><strong>450 USDT</strong></td></tr></tbody></table>\n</div>\n<p>The two-step plan makes more only if price keeps rising to 106,000. If price turns back after TP 1, you would have kept 150 USDT on half the position, while the single 104,000 target would not have been reached. <strong>Partial exits lock in part of the gain early.</strong> That helps when price turns back after TP 1, while a single target can win more when price runs straight to it.</p>\n<p>Once TP 1 fills, many traders move the stop on the remaining half to the entry price, so the rest of the trade cannot become a loss before fees. That is a rule you choose, not something the exchange does for you.</p>\n<h2 id=\"6_take_profit_fees_maker_taker_why_does_the_order_type_matter\">6. Take Profit Fees Maker Taker: Why Does The Order Type Matter?</h2>\n<figure><img src=\"/assets/img/posts/media/2026/11/take-profit-fees-maker-vs-taker.webp\" alt=\"Take profit fees maker taker: maker order with lower fee versus taker order with higher fee\" width=\"1920\" height=\"1080\" loading=\"lazy\" decoding=\"async\"><figcaption>Take Profit Fees Maker Taker: Why Does The Order Type Matter?</figcaption></figure>\n<p><strong>Your fee depends on whether the order adds or removes liquidity.</strong> A limit order that rests in the book is a maker order. A market order, including the one a trigger TP fires, is a taker order. Takers usually pay more. Our guide to <a href=\"/en/maker-vs-taker-fees-crypto\">maker vs taker fees in crypto</a> explains the logic, and the guide to <a href=\"/en/calculate-crypto-futures-trading-fees\">calculating crypto futures trading fees</a> shows the full formula.</p>\n<p>Here is an example with <strong>hypothetical rates</strong>: a taker fee of 0.05% and a maker fee of 0.02%. Closing 0.05 BTC at 103,000 is a notional of 5,150 USDT.</p>\n<div data-block=\"table\"><table><thead><tr><th>Exit type</th><th>Rate</th><th>Fee on 5,150 USDT</th></tr></thead><tbody><tr><td>Taker (market TP)</td><td>0.05%</td><td>2.575 USDT</td></tr><tr><td>Maker (limit TP)</td><td>0.02%</td><td>1.030 USDT</td></tr><tr><td>Difference</td><td>0.03%</td><td><strong>1.545 USDT</strong></td></tr></tbody></table>\n</div>\n<p>On one exit the difference is small. Repeated across many trades and larger sizes, it adds up. It also shows that the fee should not be the reason to choose a limit TP, because a missed fill on a big move costs far more than 1.5 USDT. Real rates differ by exchange and tier, so read your own fee schedule before counting on any saving.</p>\n<h2 id=\"7_what_are_the_most_common_take_profit_mistakes\">7. What Are The Most Common Take Profit Mistakes?</h2>\n<p>Most take profit errors come from <strong>setting orders without thinking about how they interact</strong> with the position, the fees and the market. These are the ones to check first.</p>\n<ol><li><strong>No stop-loss next to the TP.</strong> A TP without a stop leaves half the plan missing. Set both.</li><li><strong>A target that ignores fees and slippage.</strong> If your TP is 0.2% away and round-trip fees plus slippage are 0.15%, the trade has almost no room.</li><li><strong>Reduce-only orders that exceed the position.</strong> If your reduce-only orders together are larger than the open position, the exchange may trim or cancel some. Bybit reduces the one furthest from the market first, and <a href=\"https://www.coinex.com/announcements/detail/43502900801940\">CoinEx</a> adjusts or cancels lower-priority ones.</li><li><strong>Forgetting the order after the position changes.</strong> If you add to a position or close part of it manually, check that the TP quantity still matches.</li><li><strong>Using last price in thin markets.</strong> A brief wick can hit a last-price trigger, then price returns. Mark price triggers are less exposed to single trades.</li><li><strong>Moving the target further away when price approaches.</strong> Greed turns a plan into a hope. Change the plan only when your reasons change, not because the market is close.</li><li><strong>Leverage so high that liquidation comes before your stop.</strong> On a high-leverage trade, the liquidation price can sit closer to your entry than your stop-loss, so the position is closed by the exchange before your own exit plan matters. Check how to <a href=\"/en/how-to-calculate-liquidation-price\">calculate liquidation price</a> before you decide on the stop and the target.</li></ol>\n<h2 id=\"frequently_asked_questions_faq_about_crypto_take_profit_orders\">Frequently Asked Questions (FAQ) About Crypto Take Profit Orders</h2>\n<div data-block=\"faq\"><details open><summary><h3 id=\"what_is_the_difference_between_take_profit_and_stop_loss\">What Is The Difference Between Take Profit And Stop Loss?</h3>\n</summary><div data-role=\"answer\"><p>A take profit closes a position when the price moves in your favour, while a stop-loss closes it when the price moves against you. They protect different sides of the same trade. Many platforms let you attach both to one position so that when one executes, the other is cancelled.</p>\n</div>\n</details>\n<details><summary><h3 id=\"should_i_use_a_limit_or_market_take_profit\">Should I Use A Limit Or Market Take Profit?</h3>\n</summary><div data-role=\"answer\"><p>A limit TP can earn the lower maker fee and a better price, but it may not fill if price only touches your level. A market TP fills almost every time but can slip and pays the taker fee. Pick based on whether certainty or price matters more for that trade.</p>\n</div>\n</details>\n<details><summary><h3 id=\"does_take_profit_protect_me_from_liquidation\">Does Take Profit Protect Me From Liquidation?</h3>\n</summary><div data-role=\"answer\"><p>No. A take profit only closes the position at a profit level. If price moves against you first, liquidation can happen before any TP triggers. A stop-loss placed well inside your liquidation price and sensible leverage are the tools for that risk.</p>\n</div>\n</details>\n<details><summary><h3 id=\"how_many_take_profit_levels_should_i_use\">How Many Take Profit Levels Should I Use?</h3>\n</summary><div data-role=\"answer\"><p>There is no ideal number. Two or three levels are common because they balance simplicity and flexibility. Each extra level adds order management and fees. Platforms also cap how many TP orders a position can have, so check your venue's limit.</p>\n</div>\n</details>\n</div>\n<h2 id=\"conclusion_plan_the_exit_before_you_enter\">Conclusion: Plan The Exit Before You Enter</h2>\n<p>Setting take profit in crypto futures is less about the button and more about the plan. Decide the stop-loss, choose a target tied to your risk, pick a limit or market exit knowing the fee and fill trade-off, and use reduce-only so the order cannot open a new position. Partial take profits can soften the choice of one exit, but they do not make the trade safer. No target removes the risk of loss, so keep leverage modest and size every position so one stop-out is survivable. For the wider picture, start with the <a href=\"/en/what-is-crypto-beginner-guide\">beginner guide to crypto</a> and our guide to <a href=\"/en/what-is-perpetual-futures-crypto\">perpetual futures in crypto</a>.</p>\n<blockquote><p><strong>Disclaimer:</strong> This content is compiled by BackComTrader for information only and is not investment advice. Leveraged crypto trading carries a high risk of loss, including the loss of your whole margin. Figures in the examples are illustrative and not a forecast.</p>\n</blockquote>\n<aside data-block=\"top-brokers\" aria-label=\"Top Trusted Forex Brokers 2026\"><p data-role=\"badge\">★ Recommended</p>\n<p data-role=\"title\">Top Trusted Forex Brokers 2026</p>\n<ul><li><a href=\"https://go.backcom.io/exness\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/01/exness.webp\" alt=\"Exness\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Exness</strong><span data-role=\"rating\">4.9</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://go.backcom.io/xm\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/12/xm.webp\" alt=\"XM\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>XM</strong><span data-role=\"rating\">4.8</span><span data-role=\"label\">90% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://go.backcom.io/hfm\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/05/hfm.webp\" alt=\"HFM\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>HFM</strong><span data-role=\"rating\">4.7</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://go.backcom.io/vantage\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/03/idQAXq_VIl_logos.webp\" alt=\"Vantage\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Vantage</strong><span data-role=\"rating\">4.6</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://ic.com/?camp=95095\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/08/ICMarkets.webp\" alt=\"IC Markets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>IC Markets</strong><span data-role=\"rating\">4.6</span><span data-role=\"label\">$4 / lot Rebate</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://vtm.pro/la5-com/vi/0kpZyuRX\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/04/vtmarkets.webp\" alt=\"VTMarkets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>VTMarkets</strong><span data-role=\"rating\">4.5</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://go.backcom.io/ecmarkets\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/04/ec-markets.webp\" alt=\"ECMarkets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>ECMarkets</strong><span data-role=\"rating\">4.4</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://ultgo.com/la-com/ENGLISH/BX0KiiF3\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/12/ultima.webp\" alt=\"Ultima\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Ultima</strong><span data-role=\"rating\">4.4</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li></ul>\n</aside>",
+ "faq": [
+  {
+   "q": "What Is The Difference Between Take Profit And Stop Loss?",
+   "a": "A take profit closes a position when the price moves in your favour, while a stop-loss closes it when the price moves against you. They protect different sides of the same trade. Many platforms let you attach both to one position so that when one executes, the other is cancelled."
+  },
+  {
+   "q": "Should I Use A Limit Or Market Take Profit?",
+   "a": "A limit TP can earn the lower maker fee and a better price, but it may not fill if price only touches your level. A market TP fills almost every time but can slip and pays the taker fee. Pick based on whether certainty or price matters more for that trade."
+  },
+  {
+   "q": "Does Take Profit Protect Me From Liquidation?",
+   "a": "No. A take profit only closes the position at a profit level. If price moves against you first, liquidation can happen before any TP triggers. A stop-loss placed well inside your liquidation price and sensible leverage are the tools for that risk."
+  },
+  {
+   "q": "How Many Take Profit Levels Should I Use?",
+   "a": "There is no ideal number. Two or three levels are common because they balance simplicity and flexibility. Each extra level adds order management and fees. Platforms also cap how many TP orders a position can have, so check your venue's limit."
+  }
+ ],
+ "related": [
+  "average-entry-price-crypto-futures-formula",
+  "okx-funding-rate-schedule-formula",
+  "sideways-market-forex-spot-range-trade"
+ ],
+ "alternates": {
+  "en": "/en/crypto-take-profit-order-guide"
+ },
+ "blocks": [
+  "faq",
+  "table",
+  "top-brokers"
+ ],
+ "source": "https://backcom.io/en/crypto-take-profit-order-guide",
+ "listReadingMinutes": 12,
+ "images": [
+  "/assets/img/posts/media/2026/11/take-profit-vs-stop-loss-crypto.webp",
+  "/assets/img/posts/media/2026/11/take-profit-order-types-futures.webp",
+  "/assets/img/posts/media/2026/11/partial-take-profit-crypto-futures.webp",
+  "/assets/img/posts/media/2026/11/take-profit-fees-maker-vs-taker.webp",
+  "/assets/img/posts/uploads/2026/01/exness.webp",
+  "/assets/img/posts/uploads/2025/12/xm.webp",
+  "/assets/img/posts/uploads/2025/05/hfm.webp",
+  "/assets/img/posts/uploads/2026/03/idQAXq_VIl_logos.webp",
+  "/assets/img/posts/uploads/2026/08/ICMarkets.webp",
+  "/assets/img/posts/uploads/2026/04/vtmarkets.webp",
+  "/assets/img/posts/uploads/2026/04/ec-markets.webp",
+  "/assets/img/posts/uploads/2025/12/ultima.webp"
+ ]
+}

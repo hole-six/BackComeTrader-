@@ -1,0 +1,210 @@
+{
+ "title": "Chỉ Số Sợ Hãi Và Tham Lam Crypto Hôm Nay | BackComTrader",
+ "description": "Theo dõi chỉ số sợ hãi và tham lam crypto hôm nay (Fear & Greed): thang 0–100 cập nhật 7h sáng giờ Việt Nam, so hôm qua, 30 ngày trước và lịch sử 2018.",
+ "crumbs": [
+  {
+   "label": "Trang Chủ",
+   "href": "/vi"
+  },
+  {
+   "label": "Công Cụ",
+   "href": "/vi/tools"
+  },
+  {
+   "label": "Chỉ Số Sợ Hãi Và Tham Lam Crypto Hôm Nay",
+   "href": null
+  }
+ ],
+ "crumbAria": "Công Cụ",
+ "h1": "Chỉ Số Sợ Hãi Và Tham Lam Crypto Hôm Nay",
+ "badge": "",
+ "lead": "Chỉ số Sợ hãi và Tham lam (Fear & Greed) crypto hôm nay: đồng hồ 0–100 cập nhật mỗi ngày, so với hôm qua, 30 ngày trước và bảng lịch sử từ 2018.",
+ "howto": {
+  "label": "Cách Dùng",
+  "href": "#huong-dan-su-dung"
+ },
+ "toolAttr": "fear-greed",
+ "guide": {
+  "id": "huong-dan-su-dung",
+  "h2": "Cách Đọc Chỉ Số Sợ Hãi Và Tham Lam",
+  "intro": [
+   "<p>Công cụ cho biết tâm lý chung của thị trường tiền mã hoá hôm nay đang nghiêng về sợ hãi hay tham lam trên thang 0–100, kèm bốn mốc so sánh và biểu đồ 30 ngày. Không cần nhập gì: mở trang là có số, đọc hết chưa tới một phút.</p>"
+  ],
+  "steps": [
+   {
+    "num": "01",
+    "h3": "Đọc Con Số Và Vùng Trên Đồng Hồ",
+    "html": "<p>Kim và con số lớn ngay dưới kim là giá trị mới nhất, từ 0 (sợ hãi tột độ) đến 100 (tham lam tột độ); dòng chữ ngay dưới, ví dụ <strong>Sợ hãi</strong>, là nhãn do nguồn gắn. Màu cung đi từ đỏ, cam, vàng, xanh lá tới xanh chanh khi chuyển từ sợ hãi tột độ sang tham lam tột độ.</p>",
+    "img": "/anh/cong-cu/chi-so-so-hai-tham-lam-doc-con-so-tren-dong-ho-1280.webp",
+    "alt": "Đồng hồ chỉ số sợ hãi và tham lam: kim, con số 29 và nhãn Sợ hãi được viền, cung màu đi từ đỏ qua cam, vàng, xanh lá tới xanh chanh",
+    "w": "1280",
+    "h": "800"
+   },
+   {
+    "num": "02",
+    "h3": "Kiểm Tra Ngày Của Số Liệu",
+    "html": "<p>Dòng <strong>Dữ liệu ngày</strong> cho biết con số thuộc ngày nào (theo giờ UTC). Chỉ số chỉ đổi một lần mỗi ngày lúc 0 giờ UTC, tức 7 giờ sáng giờ Việt Nam; <strong>cập nhật hàng giờ</strong> nghĩa là trang hỏi lại nguồn mỗi giờ, không phải con số đổi mỗi giờ. Nếu có thêm dòng chữ cam \"Số liệu mới nhất từ nguồn là ngày…\", nguồn chưa công bố số mới và bạn đang xem số cũ.</p>",
+    "img": "/anh/cong-cu/chi-so-so-hai-tham-lam-ngay-cua-so-lieu-1280.webp",
+    "alt": "Dòng Dữ liệu ngày 11/11/2026 · cập nhật hàng giờ ngay dưới con số 29 của đồng hồ được viền",
+    "w": "1280",
+    "h": "800"
+   },
+   {
+    "num": "03",
+    "h3": "So Sánh Bốn Mốc Thời Gian",
+    "html": "<p>Khung cạnh đồng hồ (trên điện thoại là ngay bên dưới) xếp <strong>Hôm nay</strong>, <strong>Hôm qua</strong>, <strong>7 ngày trước</strong> và <strong>30 ngày trước</strong>, mỗi mốc có nhãn màu và con số. Đọc cả bốn để biết tâm lý đang nóng lên hay nguội đi, thay vì chỉ nhìn một ngày.</p>",
+    "img": "/anh/cong-cu/chi-so-so-hai-tham-lam-so-sanh-bon-moc-thoi-gian-1280.webp",
+    "alt": "Khung bốn mốc được viền: Hôm nay 29, Hôm qua 32, 7 ngày trước 34 cùng nhãn Sợ hãi, 30 ngày trước 69 nhãn Tham lam",
+    "w": "1280",
+    "h": "800"
+   },
+   {
+    "num": "04",
+    "h3": "Đối Chiếu Với Chú Giải 5 Vùng",
+    "html": "<p>Ngay dưới bốn mốc là chú giải thang màu của trang: <strong>Sợ hãi tột độ</strong> 0–25, <strong>Sợ hãi</strong> 26–46, <strong>Trung lập</strong> 47–54, <strong>Tham lam</strong> 55–75 và <strong>Tham lam tột độ</strong> 76–100. Dò con số hôm nay vào thang này để biết nó đang sát ranh giới hay đã nằm sâu trong một vùng.</p>",
+    "img": "/anh/cong-cu/chi-so-so-hai-tham-lam-chu-giai-nam-vung-1280.webp",
+    "alt": "Chú giải năm vùng được viền: Sợ hãi tột độ 0–25, Sợ hãi 26–46, Trung lập 47–54, Tham lam 55–75, Tham lam tột độ 76–100",
+    "w": "1280",
+    "h": "800"
+   },
+   {
+    "num": "05",
+    "h3": "Xem Xu Hướng Trên Biểu Đồ 30 Ngày",
+    "html": "<p>Biểu đồ <strong>30 ngày gần nhất</strong> vẽ mỗi ngày một chấm theo màu vùng, chấm to có viền ở mép phải là ngày mới nhất. Dòng <strong>Cao nhất</strong>, <strong>Thấp nhất</strong>, <strong>Trung bình</strong> tóm tắt cả tháng; trên máy tính, rê chuột vào một chấm để xem ngày, giá trị và nhãn của ngày đó.</p>",
+    "img": "/anh/cong-cu/chi-so-so-hai-tham-lam-xu-huong-bieu-do-30-ngay-1280.webp",
+    "alt": "Biểu đồ 30 ngày gần nhất được viền, từ 13/10 tới 11/11/2026, với dòng Cao nhất 68 · Thấp nhất 25 · Trung bình 45 phía trên",
+    "w": "1280",
+    "h": "800"
+   }
+  ],
+  "tipsLabel": "Mẹo Dùng Hiệu Quả",
+  "tips": "<li>Nhãn chữ lấy nguyên từ alternative.me, và màu cùng chú giải dùng đúng thang 5 vùng của nguồn, nên nhãn, màu và chú giải luôn chỉ cùng một vùng. Số nằm sát ranh giới (như 25 hay 26) thì một ngày sau có thể đã sang vùng bên cạnh, nên đừng đọc quá nhiều vào một bước nhảy một hai điểm.</li><li>Hướng đi và độ dài quan trọng hơn con số của một ngày: nhiều ngày liền trong cùng một vùng nói nhiều hơn một cú nhảy rồi quay về ngay hôm sau.</li><li>Chỉ số đo tâm lý chung và nặng về Bitcoin, nên nói rất ít về từng altcoin (xem <a href=\"/vi/altcoin-la-gi-vi-sao-loi-nhuan-khong-den-tu-bitcoin\">Altcoin là gì</a>) và không dùng cho forex hay vàng. Tin vĩ mô lớn có thể đổi tâm lý trong một ngày, nên xem trước <a href=\"/vi/tools/economic-calendar\">Lịch Kinh Tế</a>.</li><li>Đây là thước đo tham khảo, không phải tín hiệu mua bán. Hãy dùng nó để tự hỏi mình đang phân tích hay đang chạy theo đám đông, không để nó quyết định thay kế hoạch của bạn.</li>"
+ },
+ "tocTitle": "Mục Lục",
+ "article": "<h2 id=\"chi-so-so-hai-va-tham-lam-la-gi\">Chỉ Số Sợ Hãi Và Tham Lam Là Gì?</h2>\n<p>Chỉ số Sợ hãi và Tham lam (Fear &amp; Greed Index) là một con số từ 0 đến 100 tóm tắt <b>tâm lý chung của thị trường tiền mã hoá</b> ở thời điểm hiện tại. Về phía 0 là sợ hãi tột độ — nhà đầu tư bán tháo, hoảng loạn; về phía 100 là tham lam tột độ — ai cũng lao vào mua vì sợ bỏ lỡ. Chỉ số này do alternative.me tính và công bố mỗi ngày, lấy Bitcoin làm trọng số chính vì Bitcoin dẫn dắt cả thị trường. Một số nơi gọi ngược là chỉ số tham lam và sợ hãi, hay gọi tắt là chỉ số Fear &amp; Greed crypto; tất cả đều chỉ cùng một thước đo này.</p>\n<figure class=\"bct-figure\"><img src=\"/anh/cong-cu/chi-so-so-hai-tham-lam-dong-ho-thang-0-den-100-1280.webp\" width=\"1280\" height=\"841\" alt=\"Đồng hồ chỉ số sợ hãi và tham lam ngày 11/11/2026, kim chỉ 29, nhãn Sợ hãi, thang từ 0 tới 100\"><figcaption>Đồng hồ trên trang ngày 11/11/2026: kim chỉ 29, nằm trong vùng Sợ hãi của thang 0–100.</figcaption></figure>\n<p>Ý tưởng gốc đến từ Warren Buffett: <b>\"hãy sợ hãi khi người khác tham lam, và tham lam khi người khác sợ hãi\"</b>. Cảm xúc đám đông thường cực đoan quá mức so với thực tế, nên những lúc chỉ số chạm hai đầu thang đo cũng hay là lúc thị trường sắp đảo chiều — \"hay là\" chứ không phải \"luôn là\", như phần lịch sử bên dưới cho thấy.</p>\n\n<h2 id=\"chi-so-duoc-tinh-nhu-the-nao\">Chỉ Số Được Tính Như Thế Nào?</h2>\n<p>Theo công bố của alternative.me, chỉ số gộp từ nhiều nguồn dữ liệu với trọng số khác nhau:</p>\n<ul>\n<li><b>Biến động giá (25%)</b> — so mức dao động và mức sụt giảm tối đa hiện tại với trung bình 30 và 90 ngày; biến động tăng bất thường được xem là dấu hiệu sợ hãi.</li>\n<li><b>Động lượng và khối lượng (25%)</b> — khối lượng mua cao bất thường trong một thị trường đang tăng cho thấy đám đông đang tham lam.</li>\n<li><b>Mạng xã hội (15%)</b> — số lượng và tốc độ tương tác quanh các hashtag tiền mã hoá.</li>\n<li><b>Tỷ trọng Bitcoin (10%)</b> — dòng tiền rút về Bitcoin thường là dấu hiệu sợ hãi, chảy sang altcoin là dấu hiệu tham lam.</li>\n<li><b>Xu hướng tìm kiếm (10%)</b> — lượng tìm kiếm Google các cụm từ liên quan tới Bitcoin.</li>\n<li><b>Khảo sát (15%)</b> — hiện đang tạm dừng, trọng số này được phân bổ lại.</li>\n</ul>\n\n<h2 id=\"doc-chi-so-the-nao-cho-dung\">Đọc Chỉ Số Thế Nào Cho Đúng?</h2>\n<p>Đồng hồ phía trên chia thang đo thành năm vùng: <b>0–25 sợ hãi tột độ</b>, <b>26–46 sợ hãi</b>, <b>47–54 trung lập</b>, <b>55–75 tham lam</b>, <b>76–100 tham lam tột độ</b> — đúng thang mà nguồn dùng để gắn nhãn. Điều đáng nhìn không phải con số của một ngày mà là <b>hướng đi và độ dài</b> của nó: thị trường ở trong vùng tham lam tột độ nhiều tuần liền là chuyện khác hẳn với một cú nhảy lên rồi hạ ngay hôm sau. Biểu đồ 30 ngày bên trên có đúng để trả lời câu hỏi đó.</p>\n<p class=\"bct-tip\">Trong lịch sử, chỉ số từng rơi xuống dưới 10 vào tháng 3/2020 khi thị trường sụp đổ vì đại dịch, và vượt 90 vào đầu năm 2021 ở đỉnh sóng tăng. Cả hai lần, đám đông đều sai ở đúng điểm cực đoan.</p>\n<p>Tâm lý cũng hay đổi chiều quanh các tin vĩ mô lớn của Mỹ, chẳng hạn quyết định lãi suất sau cuộc họp <a href=\"/vi/fomc-la-gi-lich-hop-fomc-2026\">FOMC</a>: chỉ số có thể nhảy một vùng chỉ sau một ngày. Vì vậy nhiều người xem <a href=\"/vi/tools/economic-calendar\">lịch kinh tế</a> cùng lúc với chỉ số này, để biết một cú đổi màu đến từ đâu.</p>\n\n<h2 id=\"lich-su-chi-so-so-hai-va-tham-lam-tu-2018\">Lịch Sử Chỉ Số Sợ Hãi Và Tham Lam Từ 2018</h2>\n<p>Nguồn alternative.me công bố chỉ số hằng ngày từ 01/02/2018. Bảng dưới tóm tắt từng năm từ toàn bộ chuỗi của nguồn (3.201 ngày có dữ liệu, đo ngày 10/11/2026). Cột cuối đếm số ngày theo nhãn của chính nguồn, gộp cả mức tột độ; phần còn lại là những ngày trung lập.</p>\n<div class=\"bct-tw\"><table class=\"bct-t2\">\n<thead>\n<tr><th>Năm</th><th>Thấp nhất</th><th>Cao nhất</th><th>Trung bình</th><th>Số ngày sợ hãi / tham lam</th></tr>\n</thead>\n<tbody>\n<tr><td>2018 (từ 01/02)</td><td>8 (06/02)</td><td>74 (17/02)</td><td>31</td><td>285 / 23</td></tr>\n<tr><td>2019</td><td>5 (22/08)</td><td>95 (26/06)</td><td>45</td><td>216 / 121</td></tr>\n<tr><td>2020</td><td>8 (14/03)</td><td>95 (01/12)</td><td>53</td><td>169 / 143</td></tr>\n<tr><td>2021</td><td>10 (24/05)</td><td>95 (06/01)</td><td>55</td><td>139 / 199</td></tr>\n<tr><td>2022</td><td>6 (18/06)</td><td>60 (28/03)</td><td>25</td><td>343 / 3</td></tr>\n<tr><td>2023</td><td>25 (07/01)</td><td>75 (05/12)</td><td>55</td><td>63 / 165</td></tr>\n<tr><td>2024</td><td>17 (06/08)</td><td>94 (22/11)</td><td>63</td><td>61 / 263</td></tr>\n<tr><td>2025</td><td>10 (27/02)</td><td>84 (22/01)</td><td>49</td><td>153 / 153</td></tr>\n<tr><td>2026 (đến 10/11)</td><td>5 (12/02)</td><td>78 (22/09)</td><td>33</td><td>230 / 61</td></tr>\n</tbody>\n</table></div>\n<p>Ngày trong ngoặc là lần đầu tiên trong năm chỉ số chạm mức đó; cột trung bình là trung bình cộng các ngày trong năm, làm tròn.</p>\n<p>Trên toàn chuỗi, nguồn gắn nhãn sợ hãi hoặc sợ hãi tột độ cho 1.659 ngày (khoảng 52%), tham lam hoặc tham lam tột độ cho 1.131 ngày (khoảng 35%) và trung lập cho 411 ngày (khoảng 13%). Mức thấp nhất từng ghi nhận là <b>5</b> (22/08/2019, rồi 12/02/2026 và 23/02/2026); mức cao nhất là <b>95</b>, chạm lần đầu ngày 26/06/2019 và lần gần nhất ngày 17/02/2021. Chuỗi sợ hãi tột độ dài nhất kéo dài 74 ngày liền (06/05–18/07/2022), còn chuỗi tham lam tột độ dài nhất là 76 ngày (06/11/2020–20/01/2021).</p>\n<p>Điều lịch sử cho thấy rõ nhất: thị trường có thể nằm ở một đầu thang đo nhiều tuần, thậm chí nhiều tháng. Cả năm 2022 chỉ có 3 ngày được gắn nhãn tham lam. Vì vậy một lần chạm vùng cực đoan chưa đủ để kết luận thị trường sắp đảo chiều. Biểu đồ trên trang chỉ vẽ 30 ngày gần nhất; nếu cần chuỗi đầy đủ để nghiên cứu, nguồn cung cấp toàn bộ dữ liệu thô từ 2018.</p>\n<figure class=\"bct-figure\"><img src=\"/anh/cong-cu/chi-so-so-hai-tham-lam-bieu-do-lich-su-30-ngay-1280.webp\" width=\"1280\" height=\"315\" alt=\"Biểu đồ chỉ số sợ hãi và tham lam 30 ngày, từ 13/10 tới 11/11/2026, mỗi ngày một chấm theo màu vùng, đi từ quanh 50 xuống dưới 30\"><figcaption>Biểu đồ 30 ngày gần nhất trên trang (13/10–11/11/2026): cao nhất 68, thấp nhất 25, trung bình 45.</figcaption></figure>\n\n<h2 id=\"ba-cach-nha-giao-dich-dung-chi-so-nay\">Ba Cách Nhà Giao Dịch Dùng Chỉ Số Này</h2>\n<ul>\n<li><b>Tín hiệu ngược chiều:</b> một số nhà đầu tư coi sợ hãi tột độ kéo dài là lúc cân nhắc tích luỹ dần, và tham lam tột độ là lúc chốt bớt lời hoặc siết quản trị rủi ro, chứ không phải lúc tăng đòn bẩy. Cách dùng này không có gì bảo đảm: năm 2022 chỉ số ở vùng sợ hãi hoặc sợ hãi tột độ 343 trên 365 ngày, trong khi giá Bitcoin mất khoảng hai phần ba trong năm.</li>\n<li><b>Bộ lọc cho chiến lược sẵn có:</b> nhiều người chỉ vào lệnh theo hệ thống của mình khi tâm lý chưa cực đoan, để tránh mua ở đỉnh cảm xúc.</li>\n<li><b>Thước đo kỷ luật cá nhân:</b> nếu bạn thấy mình muốn mua đúng lúc chỉ số trên 80, đó là lúc dừng lại tự hỏi bạn đang phân tích hay đang chạy theo đám đông.</li>\n</ul>\n\n<h2 id=\"gioi-han-cua-chi-so\">Giới Hạn Của Chỉ Số</h2>\n<p>Đây là thước đo <b>tâm lý</b>, không phải thước đo giá trị. Nó phản ánh những gì đã xảy ra, nên có độ trễ; nó tập trung vào Bitcoin, nên không nói được nhiều về từng altcoin riêng lẻ; và nó không có ngưỡng \"mua\" hay \"bán\" cố định — thị trường có thể ở trong vùng tham lam hàng tháng trong một sóng tăng thật sự. Hãy dùng nó như một lớp thông tin bổ sung bên cạnh phân tích của bạn, không phải như một tín hiệu độc lập.</p>\n<p>Thêm hai giới hạn ít người để ý. Thứ nhất, chỉ số chỉ có <b>một giá trị mỗi ngày</b>, chốt lúc 0 giờ UTC, nên một cú sập hay bật giá giữa ngày phải đợi tới lần tính kế tiếp mới hiện vào con số. Thứ hai, các thành phần như mạng xã hội và xu hướng tìm kiếm đo <b>sự chú ý</b> chứ không đo dòng tiền thật; vì vậy nhiều người đặt chỉ số cạnh các số liệu của thị trường phái sinh, như open interest hay funding rate, thay vì đọc nó một mình.</p>\n\n<h2 id=\"nguon-du-lieu-va-gio-cap-nhat\">Nguồn Dữ Liệu Và Giờ Cập Nhật</h2>\n<p>Mọi con số trên trang lấy từ API công khai của <b>alternative.me</b>, đơn vị tạo ra chỉ số này. Mỗi lần làm mới, trang lấy 90 ngày gần nhất: ngày mới nhất lên đồng hồ, khung so sánh lấy hôm qua, 7 ngày và 30 ngày trước, còn biểu đồ vẽ 30 ngày. Trang hỏi lại nguồn mỗi giờ, trong khi nguồn chỉ công bố một giá trị mới mỗi ngày vào khoảng 0 giờ UTC, tức 7 giờ sáng giờ Việt Nam.</p>\n<figure class=\"bct-figure\"><img src=\"/anh/cong-cu/chi-so-so-hai-tham-lam-toan-canh-cong-cu-1280.webp\" width=\"1280\" height=\"827\" alt=\"Toàn cảnh công cụ chỉ số sợ hãi và tham lam: đồng hồ 29, bốn mốc so sánh, chú giải năm vùng, biểu đồ 30 ngày và dòng nguồn alternative.me\"><figcaption>Cả công cụ: đồng hồ lấy ngày mới nhất, khung so sánh lấy hôm qua, 7 ngày và 30 ngày trước, biểu đồ vẽ 30 ngày, dòng cuối ghi nguồn alternative.me.</figcaption></figure>\n<p>Trang không chỉnh hay làm mượt số của nguồn. Nếu điểm mới nhất đã cũ hơn 48 giờ, dưới đồng hồ sẽ có dòng \"Số liệu mới nhất từ nguồn là ngày …\" để bạn biết mình đang xem số cũ; nếu không kết nối được nguồn, trang báo \"Không kết nối được nguồn dữ liệu chỉ số\" thay vì hiện một con số đoán.</p>\n<p>Nhãn chữ (Sợ hãi, Tham lam…) cũng lấy nguyên từ nguồn. Trên toàn bộ dữ liệu, alternative.me gắn nhãn theo năm dải 0–25 sợ hãi tột độ, 26–46 sợ hãi, 47–54 trung lập, 55–75 tham lam và 76–100 tham lam tột độ; màu của đồng hồ, của biểu đồ và chú giải trên trang dùng đúng năm dải đó, nên nhãn và màu luôn chỉ cùng một vùng.</p>\n\n<h2 id=\"khac-gi-voi-chi-so-fear-amp-greed-cua-cnn\">Khác Gì Với Chỉ Số Fear &amp; Greed Của CNN?</h2>\n<p>CNN có một chỉ số cùng tên nhưng đo <b>chứng khoán Mỹ</b>, dựa trên bảy yếu tố khác hẳn: tỷ lệ quyền chọn bán/mua, chỉ số biến động VIX, nhu cầu trái phiếu rủi ro, động lượng giá S&amp;P 500, độ rộng thị trường, nhu cầu tài sản trú ẩn và sức mạnh giá cổ phiếu. Hai chỉ số không thay thế được nhau; trang này chỉ theo dõi phiên bản dành cho tiền mã hoá.</p>\n\n<h2 id=\"tam-ly-thi-truong-va-chi-phi-giao-dich\">Tâm Lý Thị Trường Và Chi Phí Giao Dịch</h2>\n<p>Những giai đoạn cực đoan thường đi kèm khối lượng giao dịch tăng vọt. Khi hoảng loạn hoặc hưng phấn, người ta có xu hướng vào ra lệnh nhiều hơn bình thường, và lệnh nào cũng tốn phí: phí là khoản <b>chắc chắn phải trả</b>, còn lợi nhuận thì không chắc chắn. Vì vậy những ngày chỉ số chạm hai đầu thang đo cũng là lúc nên đếm lại số lệnh mình đã đặt và tổng phí đã trả, chứ không chỉ nhìn giá.</p>\n<p>Một cách giữ kỷ luật phổ biến là cố định mức rủi ro cho mỗi lệnh, ví dụ không quá 1% tài khoản, rồi mới tính khối lượng từ mức đó; <a href=\"/vi/tools/position-size-calculator\">công cụ tính khối lượng lệnh theo quy tắc 1%</a> làm phép tính này cho bạn. Khi mức rủi ro đã được chốt trước, cảm xúc của đám đông khó kéo bạn vào những lệnh quá tay.</p>",
+ "faq": {
+  "id": "cau-hoi-thuong-gap",
+  "h2": "Câu Hỏi Thường Gặp",
+  "items": [
+   {
+    "q": "Chỉ Số Cập Nhật Bao Lâu Một Lần?",
+    "a": "Nguồn tính lại một lần mỗi ngày vào khoảng 0 giờ UTC (7 giờ sáng giờ Việt Nam). Trang này kéo dữ liệu về mỗi giờ, nên chậm nhất một giờ sau khi có số mới bạn sẽ thấy nó ở đây."
+   },
+   {
+    "q": "Chỉ Số Này Có Dùng Cho Forex Hay Chứng Khoán Không?",
+    "a": "Không. Đây là chỉ số riêng cho thị trường tiền mã hoá. Chứng khoán Mỹ có chỉ số cùng tên của CNN với cách tính khác; forex không có chỉ số tương đương được công nhận rộng rãi."
+   },
+   {
+    "q": "Chỉ Số Bao Nhiêu Thì Nên Mua?",
+    "a": "Không có ngưỡng cố định. Sợ hãi tột độ kéo dài lịch sử hay trùng với vùng đáy, nhưng \"hay trùng\" không phải \"luôn luôn\" — năm 2022 chỉ số ở vùng sợ hãi suốt nhiều tháng trong khi giá vẫn tiếp tục giảm. Hãy kết hợp với phân tích và quản trị vốn của bạn."
+   },
+   {
+    "q": "Vì Sao Số Ở Đây Khác Với Trang Khác?",
+    "a": "Có vài đơn vị tính chỉ số tương tự với công thức riêng (ví dụ CoinMarketCap). Số trên trang này lấy trực tiếp từ alternative.me — bộ chỉ số được trích dẫn nhiều nhất và có lịch sử dài nhất, từ năm 2018."
+   },
+   {
+    "q": "Dữ Liệu Lịch Sử Có Xem Xa Hơn 30 Ngày Không?",
+    "a": "Trang này giữ 90 ngày gần nhất và vẽ 30 ngày để dễ đọc. Nếu bạn cần chuỗi dài hơn để nghiên cứu, alternative.me cung cấp toàn bộ lịch sử từ 2018 ở dạng dữ liệu thô."
+   },
+   {
+    "q": "Chỉ Số Sợ Hãi Và Tham Lam Hôm Nay Là Bao Nhiêu?",
+    "a": "Con số lớn trên đồng hồ ở đầu trang là giá trị mới nhất, ngày của số liệu ghi ngay bên dưới. Nguồn công bố số mới mỗi ngày vào khoảng 7 giờ sáng giờ Việt Nam và trang thường hiện số đó trong vòng một giờ; khung bên cạnh đồng hồ cho thấy giá trị hôm qua, 7 ngày và 30 ngày trước để bạn so sánh."
+   },
+   {
+    "q": "Chỉ Số Từng Thấp Nhất Và Cao Nhất Là Bao Nhiêu?",
+    "a": "Theo dữ liệu của alternative.me từ 01/02/2018 tới 10/11/2026, mức thấp nhất là 5 (các ngày 22/08/2019, 12/02/2026 và 23/02/2026), mức cao nhất là 95, đạt 12 ngày trong khoảng từ 06/2019 tới 02/2021. Bảng lịch sử theo năm ở phần trên ghi mức thấp, cao và trung bình của từng năm."
+   }
+  ]
+ },
+ "app": {
+  "eyebrow": "BackComTrader App",
+  "title": "Theo Dõi Hoàn Phí Mỗi Ngày",
+  "text": "Mọi khoản hoàn phí hiện rõ theo từng sàn, từng ngày. Quản lý ví và rút hoàn phí ở cùng một nơi.",
+  "cta": "Mở BackComTrader App",
+  "href": "https://app.backcom.io/vi/register"
+ },
+ "more": {
+  "title": "Công Cụ Khác",
+  "items": [
+   {
+    "href": "/vi/tools/gio-giao-dich-forex",
+    "label": "Giờ Giao Dịch Forex",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z\"></path><path d=\"M12 7v5l3 2\"></path></svg>"
+   },
+   {
+    "href": "/vi/tools/position-size-calculator",
+    "label": "Tính Khối Lượng Vào Lệnh",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M6 3h12v18H6z\"></path><path d=\"M9 7h6\"></path><path d=\"M9 11h.01\"></path><path d=\"M12 11h.01\"></path><path d=\"M15 11h.01\"></path><path d=\"M9 14.5h.01\"></path><path d=\"M12 14.5h.01\"></path><path d=\"M15 14.5h.01\"></path><path d=\"M9 18h6\"></path></svg>"
+   },
+   {
+    "href": "/vi/tools/economic-calendar",
+    "label": "Lịch Kinh Tế",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 5h16v15H4z\"></path><path d=\"M8 3v4\"></path><path d=\"M16 3v4\"></path><path d=\"M4 10h16\"></path><path d=\"M8 14h3\"></path><path d=\"M8 17h6\"></path></svg>"
+   },
+   {
+    "href": "/vi/tools/candlestick-patterns",
+    "label": "Mô Hình Nến Nhật",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M8 3v3\"></path><path d=\"M8 15v6\"></path><path d=\"M16 4v5\"></path><path d=\"M16 17v3\"></path><path d=\"M5 6h6v9H5z\"></path><path d=\"M13 9h6v8h-6z\"></path></svg>"
+   },
+   {
+    "href": "/vi/so-sanh-hoan-phi-cac-san",
+    "label": "So Sánh Hoàn Phí Các Sàn",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 20h18\"></path><path d=\"M6 17v-6\"></path><path d=\"M11 17V6\"></path><path d=\"M16 17v-9\"></path><path d=\"M20 17v-3\"></path></svg>"
+   },
+   {
+    "href": "/vi/tools/kiem-tra-tai-khoan",
+    "label": "Kiểm Tra Tài Khoản",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 3 5 6v5c0 4.5 3 8.4 7 10 4-1.6 7-5.5 7-10V6l-7-3z\"></path><path d=\"m9 12 2 2 4-4\"></path></svg>"
+   }
+  ],
+  "all": {
+   "label": "Xem Tất Cả Công Cụ",
+   "href": "/vi/tools"
+  }
+ },
+ "toc": {
+  "label": "Mục Lục",
+  "items": [
+   {
+    "href": "#huong-dan-su-dung",
+    "label": "Cách Đọc Chỉ Số Sợ Hãi Và Tham Lam"
+   },
+   {
+    "href": "#chi-so-so-hai-va-tham-lam-la-gi",
+    "label": "Chỉ Số Sợ Hãi Và Tham Lam Là Gì?"
+   },
+   {
+    "href": "#chi-so-duoc-tinh-nhu-the-nao",
+    "label": "Chỉ Số Được Tính Như Thế Nào?"
+   },
+   {
+    "href": "#doc-chi-so-the-nao-cho-dung",
+    "label": "Đọc Chỉ Số Thế Nào Cho Đúng?"
+   },
+   {
+    "href": "#lich-su-chi-so-so-hai-va-tham-lam-tu-2018",
+    "label": "Lịch Sử Chỉ Số Sợ Hãi Và Tham Lam Từ 2018"
+   },
+   {
+    "href": "#ba-cach-nha-giao-dich-dung-chi-so-nay",
+    "label": "Ba Cách Nhà Giao Dịch Dùng Chỉ Số Này"
+   },
+   {
+    "href": "#gioi-han-cua-chi-so",
+    "label": "Giới Hạn Của Chỉ Số"
+   },
+   {
+    "href": "#nguon-du-lieu-va-gio-cap-nhat",
+    "label": "Nguồn Dữ Liệu Và Giờ Cập Nhật"
+   },
+   {
+    "href": "#khac-gi-voi-chi-so-fear-amp-greed-cua-cnn",
+    "label": "Khác Gì Với Chỉ Số Fear &Amp; Greed Của CNN?"
+   },
+   {
+    "href": "#tam-ly-thi-truong-va-chi-phi-giao-dich",
+    "label": "Tâm Lý Thị Trường Và Chi Phí Giao Dịch"
+   }
+  ]
+ }
+}

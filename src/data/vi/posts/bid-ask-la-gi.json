@@ -1,0 +1,252 @@
+{
+ "slug": "bid-ask-la-gi",
+ "lang": "vi",
+ "url": "/vi/bid-ask-la-gi",
+ "title": "Bid Và Ask Là Gì? Mối Quan Hệ Giữa Giá Bid, Ask Và Spread",
+ "seoTitle": "Bid Ask Là Gì? Giá Bid, Ask Và 3 Cách Giảm Chi Phí Spread",
+ "description": "Bid ask là gì? Giá Bid là giá bán, Ask là giá mua, chênh lệch là spread. Cách đọc bid ask trên MT4/MT5, lệnh nào khớp giá nào và 3 cách giảm chi phí.",
+ "excerpt": "Tìm hiểu Bid Ask là gì, cách đọc giá Bid và Ask trong Forex, công thức tính spread…",
+ "category": "kien-thuc",
+ "categoryName": "Kiến Thức Cơ Bản",
+ "categories": [
+  "kien-thuc",
+  "forex"
+ ],
+ "tags": [
+  "Forex"
+ ],
+ "author": "mrdat",
+ "reviewer": "",
+ "published": "2026-08-27",
+ "updated": "2026-09-03",
+ "publishedAt": "2026-08-27T07:02:45+00:00",
+ "updatedAt": "2026-09-03T05:17:54+00:00",
+ "readingMinutes": 13,
+ "cover": "/assets/img/posts/uploads/2026/08/anh-1-24-768x432.webp",
+ "coverAlt": "Bid Và Ask Là Gì? Mối Quan Hệ Giữa Giá Bid, Ask Và Spread",
+ "coverCard": "/assets/img/posts/uploads/2026/08/anh-1-24-300x169.webp",
+ "summaryLabel": "Tóm tắt",
+ "summary": "Tìm hiểu Bid Ask là gì, cách đọc giá Bid và Ask trong Forex, công thức tính spread và mối quan hệ giữa Bid, Ask với chi phí giao dịch. Bài viết cũng hướng dẫn trader cách nhận biết các loại spread và tối ưu chi phí khi giao dịch Forex.",
+ "toc": [
+  {
+   "id": "bid_la_gi_khai_niem_va_cach_doc_gia_bid_trong_forex",
+   "text": "Bid Là Gì? Khái Niệm Và Cách Đọc Giá Bid Trong Forex",
+   "level": 2
+  },
+  {
+   "id": "gia_bid_la_gi",
+   "text": "Giá Bid Là Gì?",
+   "level": 3
+  },
+  {
+   "id": "khi_nao_ban_gap_gia_bid",
+   "text": "Khi Nào Bạn Gặp Giá Bid?",
+   "level": 3
+  },
+  {
+   "id": "ask_la_gi_khai_niem_va_cach_doc_gia_ask_trong_forex",
+   "text": "Ask Là Gì? Khái Niệm Và Cách Đọc Giá Ask Trong Forex",
+   "level": 2
+  },
+  {
+   "id": "gia_ask_la_gi",
+   "text": "Giá Ask Là Gì?",
+   "level": 3
+  },
+  {
+   "id": "khi_nao_ban_gap_gia_ask",
+   "text": "Khi Nào Bạn Gặp Giá Ask?",
+   "level": 3
+  },
+  {
+   "id": "bid_ask_ap_dung_cho_lenh_nao_bang_tra_nhanh",
+   "text": "Bid Ask Áp Dụng Cho Lệnh Nào? Bảng Tra Nhanh",
+   "level": 2
+  },
+  {
+   "id": "vi_sao_bieu_do_mt4mt5_chi_hien_mot_muc_gia",
+   "text": "Vì Sao Biểu Đồ MT4/MT5 Chỉ Hiện Một Mức Giá?",
+   "level": 3
+  },
+  {
+   "id": "bid_ask_voi_lenh_cho_pending_order",
+   "text": "Bid Ask Với Lệnh Chờ (Pending Order)",
+   "level": 3
+  },
+  {
+   "id": "doc_bid_ask_tren_market_watch",
+   "text": "Đọc Bid Ask Trên Market Watch",
+   "level": 3
+  },
+  {
+   "id": "khi_bid_ask_nhay_giua_luc_ban_bam_lenh",
+   "text": "Khi Bid Ask Nhảy Giữa Lúc Bạn Bấm Lệnh",
+   "level": 3
+  },
+  {
+   "id": "bid_ask_voi_vang_chi_so_va_cfd",
+   "text": "Bid Ask Với Vàng, Chỉ Số Và CFD",
+   "level": 3
+  },
+  {
+   "id": "moi_quan_he_giua_bid_ask_va_spread",
+   "text": "Mối Quan Hệ Giữa Bid, Ask Và Spread",
+   "level": 2
+  },
+  {
+   "id": "cong_thuc_tinh_spread_ask_-_bid",
+   "text": "Công Thức Tính Spread: Ask − Bid",
+   "level": 3
+  },
+  {
+   "id": "vi_du_minh_hoa_voi_cap_eurusd",
+   "text": "Ví Dụ Minh Họa Với Cặp EUR/USD",
+   "level": 3
+  },
+  {
+   "id": "y_nghia_cua_spread_voi_trader",
+   "text": "Ý Nghĩa Của Spread Với Trader",
+   "level": 3
+  },
+  {
+   "id": "vi_sao_khoang_cach_bid_ask_thay_doi",
+   "text": "Vì Sao Khoảng Cách Bid Ask Thay Đổi?",
+   "level": 2
+  },
+  {
+   "id": "fixed_spread_va_variable_spread_-_phan_biet_nhanh",
+   "text": "Fixed Spread Và Variable Spread — Phân Biệt Nhanh",
+   "level": 3
+  },
+  {
+   "id": "3_cach_toi_uu_chi_phi_tu_chenh_lech_bid_ask",
+   "text": "3 Cách Tối Ưu Chi Phí Từ Chênh Lệch Bid Ask",
+   "level": 2
+  },
+  {
+   "id": "1_uu_tien_giao_dich_khi_thanh_khoan_tot",
+   "text": "1. Ưu Tiên Giao Dịch Khi Thanh Khoản Tốt",
+   "level": 3
+  },
+  {
+   "id": "2_so_sanh_tong_chi_phi_thay_vi_chi_nhin_spread",
+   "text": "2. So Sánh Tổng Chi Phí Thay Vì Chỉ Nhìn Spread",
+   "level": 3
+  },
+  {
+   "id": "3_ket_hop_hoan_phi_de_giam_chi_phi_tich_luy",
+   "text": "3. Kết Hợp Hoàn Phí Để Giảm Chi Phí Tích Lũy",
+   "level": 3
+  },
+  {
+   "id": "tong_ket",
+   "text": "Tổng Kết",
+   "level": 2
+  },
+  {
+   "id": "cau_hoi_thuong_gap",
+   "text": "Câu Hỏi Thường Gặp",
+   "level": 2
+  },
+  {
+   "id": "bid_ask_la_gi",
+   "text": "Bid Ask Là Gì?",
+   "level": 3
+  },
+  {
+   "id": "gia_bid_hay_ask_cao_hon",
+   "text": "Giá Bid Hay Ask Cao Hơn?",
+   "level": 3
+  },
+  {
+   "id": "lenh_buy_khop_theo_gia_bid_hay_ask",
+   "text": "Lệnh Buy Khớp Theo Giá Bid Hay Ask?",
+   "level": 3
+  },
+  {
+   "id": "tai_sao_vua_mo_lenh_da_bi_am",
+   "text": "Tại Sao Vừa Mở Lệnh Đã Bị Âm?",
+   "level": 3
+  },
+  {
+   "id": "vi_sao_chart_cham_sl_ma_lenh_chua_dong",
+   "text": "Vì Sao Chart Chạm SL Mà Lệnh Chưa Đóng?",
+   "level": 3
+  },
+  {
+   "id": "vi_sao_lenh_cho_khong_khop_du_gia_da_cham",
+   "text": "Vì Sao Lệnh Chờ Không Khớp Dù Giá Đã Chạm?",
+   "level": 3
+  },
+  {
+   "id": "spread_cang_thap_co_cang_tot_khong",
+   "text": "Spread Càng Thấp Có Càng Tốt Không?",
+   "level": 3
+  }
+ ],
+ "html": "<p>Khi mở MT4, MT5 hoặc bất kỳ nền tảng Forex nào, mỗi cặp tiền luôn hiện <strong>hai mức giá cùng lúc</strong>. Vậy <strong>bid ask là gì</strong>, vì sao giá mua và giá bán lại khác nhau, và khoảng chênh lệch đó ảnh hưởng thế nào đến chi phí mỗi lệnh?</p>\n<ul><li><strong>Bid:</strong> mức giá bạn có thể <strong>bán</strong> vào thị trường.</li><li><strong>Ask:</strong> mức giá bạn phải trả khi <strong>mua</strong> từ thị trường.</li><li><strong>Spread:</strong> khoảng chênh lệch giữa Ask và Bid.</li></ul>\n<p>Đây cũng là lý do một lệnh Forex gần như luôn bắt đầu với khoản lỗ nhỏ ngay sau khi khớp. Bài viết của <strong>BackComTrader</strong> giải thích Bid, Ask, mối quan hệ với spread, và cách giảm phần chi phí này.</p>\n<h2 id=\"bid_la_gi_khai_niem_va_cach_doc_gia_bid_trong_forex\">Bid Là Gì? Khái Niệm Và Cách Đọc Giá Bid Trong Forex</h2>\n<figure><img width=\"1024\" height=\"576\" src=\"/assets/img/posts/uploads/2026/08/anh-2-20-1024x576.webp\" alt=\"Bid ask là gì - khái niệm giá Bid trong Forex\" loading=\"lazy\" decoding=\"async\"><figcaption>Khái niệm giá Bid trong Forex</figcaption></figure>\n<h3 id=\"gia_bid_la_gi\">Giá Bid Là Gì?</h3>\n<p><strong>Bid Price</strong> là mức giá mà thị trường hoặc broker sẵn sàng <strong>mua</strong> một cặp tiền từ trader. Nhìn từ phía người giao dịch, Bid chính là <strong>giá SELL</strong>.</p>\n<p>Ví dụ EUR/USD đang báo giá <strong>Bid 1.08520 / Ask 1.08532</strong>. Nếu bạn đặt lệnh SELL EUR/USD, lệnh sẽ mở tại mức Bid 1.08520.</p>\n<p class=\"backcom-note-block\"><strong>Bid = giá bán của trader.</strong></p>\n<h3 id=\"khi_nao_ban_gap_gia_bid\">Khi Nào Bạn Gặp Giá Bid?</h3>\n<ol start=\"1\"><li><strong>Mở lệnh SELL:</strong> dự đoán EUR/USD giảm và nhấn Sell, vị thế khớp theo giá Bid hiện tại.</li><li><strong>Đóng lệnh BUY:</strong> đang giữ vị thế Buy, muốn thoát thì phải bán lại — nên lệnh Buy được đóng theo giá Bid.</li></ol>\n<p>Điều này giải thích một tình huống khiến rất nhiều trader mới bối rối: giá trên biểu đồ trông như đã chạm Take Profit hoặc Stop Loss nhưng lệnh vẫn chưa đóng. Nguyên nhân thường nằm ở chỗ biểu đồ chỉ hiển thị <em>một</em> trong hai mức giá — phần dưới sẽ nói kỹ.</p>\n<h2 id=\"ask_la_gi_khai_niem_va_cach_doc_gia_ask_trong_forex\">Ask Là Gì? Khái Niệm Và Cách Đọc Giá Ask Trong Forex</h2>\n<figure><img width=\"1024\" height=\"576\" src=\"/assets/img/posts/uploads/2026/08/anh-3-19-1024x576.webp\" alt=\"Khái niệm giá Ask trong Forex và quan hệ với giá Bid\" loading=\"lazy\" decoding=\"async\"><figcaption>Khái niệm giá Ask trong Forex</figcaption></figure>\n<h3 id=\"gia_ask_la_gi\">Giá Ask Là Gì?</h3>\n<p><strong>Ask Price</strong> — đôi khi gọi là <strong>Offer Price</strong> — là mức giá mà thị trường hoặc broker sẵn sàng <strong>bán</strong> một cặp tiền cho trader. Nhìn từ phía người giao dịch, Ask chính là <strong>giá BUY</strong>.</p>\n<p class=\"backcom-note-block\"><strong>Ask = giá mua của trader.</strong></p>\n<p>Vẫn với báo giá Bid 1.08520 / Ask 1.08532: nhấn BUY EUR/USD thì vị thế mở ở <strong>1.08532</strong>, không phải 1.08520. Trong điều kiện thị trường bình thường, <strong>Ask gần như luôn cao hơn Bid</strong>, và khoảng cách giữa hai mức giá đó chính là spread.</p>\n<h3 id=\"khi_nao_ban_gap_gia_ask\">Khi Nào Bạn Gặp Giá Ask?</h3>\n<ol start=\"1\"><li><strong>Mở lệnh BUY:</strong> mua EUR/USD, GBP/USD, XAU/USD hay sản phẩm khác đều khớp tại mức Ask.</li><li><strong>Đóng lệnh SELL:</strong> vị thế Sell mở bằng cách bán tại Bid, nên muốn đóng thì phải mua lại — giao dịch đó thực hiện theo Ask.</li></ol>\n<h2 id=\"bid_ask_ap_dung_cho_lenh_nao_bang_tra_nhanh\">Bid Ask Áp Dụng Cho Lệnh Nào? Bảng Tra Nhanh</h2>\n<p>Đây là nguyên tắc quan trọng nhất khi tìm hiểu <strong>bid ask là gì</strong>. Bảng dưới gồm cả Take Profit và Stop Loss — hai chỗ trader mới hay nhầm nhất:</p>\n<figure><div data-block=\"table\"><table><thead><tr><th>Hoạt động</th><th>Giá áp dụng</th><th>Ghi chú</th></tr></thead><tbody><tr><td>Mở BUY</td><td><strong>Ask</strong></td><td>Trả giá cao hơn</td></tr><tr><td>Đóng BUY</td><td><strong>Bid</strong></td><td>Kể cả khi chạm TP/SL</td></tr><tr><td>Mở SELL</td><td><strong>Bid</strong></td><td>Nhận giá thấp hơn</td></tr><tr><td>Đóng SELL</td><td><strong>Ask</strong></td><td>Kể cả khi chạm TP/SL</td></tr><tr><td>TP/SL của lệnh BUY</td><td><strong>Bid</strong></td><td>So với đường Bid trên chart</td></tr><tr><td>TP/SL của lệnh SELL</td><td><strong>Ask</strong></td><td>So với đường Ask, thường bị ẩn</td></tr></tbody></table>\n</div>\n</figure>\n<h3 id=\"vi_sao_bieu_do_mt4mt5_chi_hien_mot_muc_gia\">Vì Sao Biểu Đồ MT4/MT5 Chỉ Hiện Một Mức Giá?</h3>\n<p>Mặc định, nến trên MT4 và MT5 được vẽ theo <strong>giá Bid</strong>. Đường Ask bị ẩn. Đó là lý do lệnh SELL trông như đã chạm Stop Loss trên biểu đồ mà thực tế chưa — vì SL của lệnh SELL được so với <strong>Ask</strong>, mức giá đang không hiển thị.</p>\n<p>Cách bật đường Ask để nhìn thấy cả hai:</p>\n<ol start=\"1\"><li>Nhấn chuột phải vào biểu đồ, chọn <strong>Properties</strong> (hoặc phím F8).</li><li>Vào tab <strong>Common</strong>.</li><li>Tích chọn <strong>Show Ask line</strong> rồi bấm OK.</li></ol>\n<p>Sau khi bật, khoảng cách giữa hai đường ngang chính là spread thời gian thực — nó nở ra và co lại ngay trước mắt khi thị trường biến động. Nếu chưa quen giao diện hai nền tảng, xem thêm <a href=\"/vi/su-khac-nhau-giua-mt4-va-mt5\">sự khác nhau giữa MT4 và MT5</a>.</p>\n<h3 id=\"bid_ask_voi_lenh_cho_pending_order\">Bid Ask Với Lệnh Chờ (Pending Order)</h3>\n<p>Phần khiến trader mới đặt sai lệnh nhiều nhất chính là lệnh chờ. Nguyên tắc bid ask vẫn giữ nguyên — lệnh mua kích hoạt theo Ask, lệnh bán kích hoạt theo Bid — nhưng vì bạn nhập giá thủ công nên rất dễ nhầm mức tham chiếu:</p>\n<ul><li><strong>Buy Limit</strong> và <strong>Buy Stop:</strong> kích hoạt khi <strong>giá Ask</strong> chạm mức bạn đặt.</li><li><strong>Sell Limit</strong> và <strong>Sell Stop:</strong> kích hoạt khi <strong>giá Bid</strong> chạm mức bạn đặt.</li></ul>\n<p>Hệ quả rất cụ thể: bạn đặt Buy Limit ngay tại một mức hỗ trợ nhìn thấy trên biểu đồ, giá Bid chạm đúng mức đó rồi bật lên, nhưng lệnh không khớp. Lý do là Ask khi ấy vẫn cao hơn hỗ trợ đúng bằng spread. Với cặp có spread 1.2 pip, lệnh chờ của bạn thực chất nằm cách chart 1.2 pip.</p>\n<p class=\"backcom-note-block\"><strong>Mẹo:</strong> đặt lệnh chờ mua thấp hơn mức hỗ trợ trên chart một khoảng bằng spread, và lệnh chờ bán cao hơn kháng cự một khoảng tương ứng.</p>\n<h3 id=\"doc_bid_ask_tren_market_watch\">Đọc Bid Ask Trên Market Watch</h3>\n<p>Cửa sổ <strong>Market Watch</strong> của MT4/MT5 mặc định chỉ hiện hai cột Bid và Ask. Nhấn chuột phải vào cửa sổ này rồi chọn <strong>Spread</strong> để thêm cột thứ ba hiển thị chênh lệch theo point — cách nhanh nhất để so sánh chi phí giữa các sản phẩm ngay trước khi vào lệnh.</p>\n<p>Bật cột này rồi quan sát cùng một thời điểm, bạn sẽ thấy khoảng cách bid ask của EUR/USD, XAU/USD và một cặp Exotic chênh nhau tới hàng chục lần. Đó là bằng chứng trực quan nhất cho việc thanh khoản quyết định chi phí.</p>\n<h3 id=\"khi_bid_ask_nhay_giua_luc_ban_bam_lenh\">Khi Bid Ask Nhảy Giữa Lúc Bạn Bấm Lệnh</h3>\n<p>Từ lúc bạn bấm nút đến lúc broker khớp lệnh luôn có độ trễ. Nếu Bid và Ask thay đổi trong khoảng đó, hai tình huống có thể xảy ra: <strong>slippage</strong> — lệnh vẫn khớp nhưng ở mức giá khác dự kiến, hoặc <strong>requote</strong> — broker trả về báo giá mới và hỏi bạn có chấp nhận không.</p>\n<p>Cả hai đều phổ biến hơn hẳn vào đúng những thời điểm khoảng cách bid ask đang giãn: giây phút ra tin, lúc mở cửa phiên, hoặc khi thanh khoản mỏng. Đây là lý do thực tế khiến nhiều trader nghĩ broker &#8220;can thiệp giá&#8221;, trong khi nguyên nhân nằm ở cơ chế báo giá hai chiều.</p>\n<h3 id=\"bid_ask_voi_vang_chi_so_va_cfd\">Bid Ask Với Vàng, Chỉ Số Và CFD</h3>\n<figure><img width=\"1024\" height=\"576\" src=\"/assets/img/posts/uploads/2026/08/anh-4-18-1024x576.webp\" alt=\"Bid ask với vàng, chỉ số và CFD - cách quy đổi khác nhau\" loading=\"lazy\" decoding=\"async\"><figcaption>Bid Ask với Vàng, Chỉ số và CFD</figcaption></figure>\n<p>Nguyên tắc Bid/Ask giống nhau ở mọi sản phẩm, nhưng <strong>cách quy đổi ra tiền thì khác</strong>:</p>\n<ul><li><strong>Forex:</strong> chênh lệch tính bằng pip, 1 pip thường là 0.0001 (các cặp JPY là 0.01).</li><li><strong>XAU/USD:</strong> chênh lệch tính thẳng bằng USD trên mỗi ounce, nhân với contract size — xem <a href=\"/vi/broker/exness\">1 lot vàng Exness là bao nhiêu</a>.</li><li><strong>Chỉ số và CFD:</strong> tính bằng point hoặc tick, phải tra Tick Size và Tick Value trong phần Specification — chi tiết trong bài <a href=\"/vi/cfd-la-gi-giao-dich-cfd\">CFD là gì</a>.</li></ul>\n<p>Cùng một con số chênh lệch &#8220;0.20&#8221; có thể là 2 pip với EUR/USD nhưng là 20 USD/lot với vàng. Luôn kiểm tra quy cách hợp đồng trước khi ước lượng chi phí.</p>\n<h2 id=\"moi_quan_he_giua_bid_ask_va_spread\">Mối Quan Hệ Giữa Bid, Ask Và Spread</h2>\n<p>Bid, Ask và Spread không phải ba khái niệm tách rời. Spread hình thành trực tiếp từ khoảng cách giữa giá Ask và giá Bid.</p>\n<h3 id=\"cong_thuc_tinh_spread_ask_-_bid\">Công Thức Tính Spread: Ask − Bid</h3>\n<p class=\"backcom-note-block\"><strong>Spread = Ask − Bid</strong></p>\n<p>Với phần lớn cặp tiền như EUR/USD, GBP/USD hay AUD/USD: <strong>1 pip = 0.0001</strong> và <strong>10 pipette = 1 pip</strong>. Khái niệm Bid – Ask Spread không riêng của Forex — Ủy ban Chứng khoán Mỹ định nghĩa <a href=\"https://www.investor.gov/introduction-investing/investing-basics/glossary/bid-ask-spread\" target=\"_blank\" rel=\"noopener\">bid-ask spread</a> là chênh lệch giữa giá cao nhất người mua sẵn sàng trả và giá thấp nhất người bán sẵn sàng nhận.</p>\n<h3 id=\"vi_du_minh_hoa_voi_cap_eurusd\">Ví Dụ Minh Họa Với Cặp EUR/USD</h3>\n<p>Giả sử EUR/USD có <strong>Bid 1.10000 / Ask 1.10012</strong>, tức spread 1.2 pip. Trader mở BUY 1 lot tại Ask 1.10012. Ngay sau đó, nếu thị trường chưa nhúc nhích, vị thế chỉ có thể đóng theo Bid 1.10000:</p>\n<p class=\"backcom-note-block\"><strong>1.10012 − 1.10000 = 1.2 pip → 1.2 × 10 USD = 12 USD</strong></p>\n<p>Với 0.1 lot, chi phí tương ứng chỉ khoảng <strong>1.2 USD</strong>. Đây chính là lý do lệnh vừa mở đã âm nhẹ dù thị trường gần như đứng yên — không phải lỗi nền tảng, cũng không phải broker &#8220;ăn gian&#8221;.</p>\n<h3 id=\"y_nghia_cua_spread_voi_trader\">Ý Nghĩa Của Spread Với Trader</h3>\n<p>Spread ảnh hưởng trực tiếp đến điểm hòa vốn. Spread càng lớn thì chi phí mở và đóng vị thế càng cao, giá phải đi xa hơn mới về hòa vốn, và scalper cùng day trader chịu tác động nặng nhất.</p>\n<p>Một trader giao dịch <strong>50 lot mỗi tháng</strong> với chi phí spread trung bình 10 USD/lot đã trả khoảng <strong>500 USD</strong> — trước khi tính đến lãi lỗ thị trường. Vì vậy khi đánh giá broker, đừng chỉ nhìn đòn bẩy hay mức nạp tối thiểu:</p>\n<p class=\"backcom-note-block\"><strong>Chi phí thực = Spread + Commission + Swap − Rebate</strong></p>\n<h2 id=\"vi_sao_khoang_cach_bid_ask_thay_doi\">Vì Sao Khoảng Cách Bid Ask Thay Đổi?</h2>\n<figure><img width=\"1024\" height=\"576\" src=\"/assets/img/posts/uploads/2026/08/anh-5-7-1024x576.webp\" alt=\"Các yếu tố khiến khoảng cách bid ask thay đổi\" loading=\"lazy\" decoding=\"async\"><figcaption>Các yếu tố khiến khoảng cách giữa giá Bid và Ask thay đổi</figcaption></figure>\n<p>Khoảng cách Bid – Ask không cố định. Ba nhóm nguyên nhân chính:</p>\n<ol start=\"1\"><li><strong>Thanh khoản và phiên giao dịch:</strong> thanh khoản càng cao thì Bid – Ask càng sát. Nhóm Major (EUR/USD, GBP/USD, USD/JPY) luôn hẹp hơn nhóm Exotic, và khung London – New York trùng nhau thường là lúc chênh lệch nhỏ nhất trong ngày. Quy đổi các khung giờ này sang giờ Việt Nam trong bài <a href=\"/vi/gio-giao-dich-forex-theo-gio-viet-nam\">giờ giao dịch Forex theo giờ Việt Nam</a>.</li><li><strong>Tin tức và biến động:</strong> <a href=\"/vi/cpi-la-gi\">CPI</a>, <a href=\"/vi/nonfarm-la-gi-cach-doc-bang-luong-phi-nong-nghiep-my\">Nonfarm Payrolls</a>, <a href=\"/vi/fomc-la-gi-lich-hop-fomc-2026\">FOMC</a> hay quyết định lãi suất đều khiến Bid và Ask tách xa nhau trong vài giây. Lịch họp FOMC được công bố trước cả năm trên <a href=\"https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm\" target=\"_blank\" rel=\"noopener\">trang chính thức của Fed</a> nên hoàn toàn tránh được.</li><li><strong>Sản phẩm, broker và loại tài khoản:</strong> Major spread thấp, Minor cao hơn, Exotic cao đáng kể, vàng có biên riêng. Tài khoản spread rất thấp thường đi kèm commission, còn Standard không thu commission nhưng spread rộng hơn.</li></ol>\n<p>Quy mô thanh khoản là gốc rễ của chênh lệch này: theo <a href=\"https://www.bis.org/statistics/rpfx25_fx.htm\" target=\"_blank\" rel=\"noopener\">khảo sát của Ngân hàng Thanh toán Quốc tế (BIS)</a>, khối lượng ngoại hối OTC toàn cầu đạt hàng nghìn tỷ USD mỗi ngày nhưng tập trung áp đảo ở một số ít cặp tiền. <a href=\"https://www.cftc.gov/LearnAndProtect/AdvisoriesAndArticles/ForeignCurrencyTrading/index.htm\" target=\"_blank\" rel=\"noopener\">CFTC</a> cũng lưu ý Forex retail OTC vận hành khác sản phẩm niêm yết trên sở tập trung.</p>\n<h3 id=\"fixed_spread_va_variable_spread_-_phan_biet_nhanh\">Fixed Spread Và Variable Spread — Phân Biệt Nhanh</h3>\n<ul><li><strong>Fixed Spread:</strong> broker giữ mức tương đối cố định (ví dụ EUR/USD 1.5 pip). Dễ dự tính chi phí, nhưng mức nền thường cao hơn và vẫn có điều khoản ngoại lệ khi biến động cực mạnh.</li><li><strong>Variable Spread:</strong> thay đổi liên tục — EUR/USD có thể 0.5–0.8 pip lúc thanh khoản cao, khoảng 1 pip lúc bình thường, và vài pip khi ra tin. Đây là cơ chế phổ biến nhất hiện nay.</li></ul>\n<p>Đừng mặc định &#8220;fixed&#8221; nghĩa là spread không bao giờ đổi — hãy đọc thông số từng loại tài khoản. Phần phân tích đầy đủ về hai cơ chế này, hiện tượng giãn spread và cách so sánh giữa các sàn nằm trong bài <a href=\"/vi/spread-la-gi-trong-forex\">spread là gì trong Forex</a>.</p>\n<h2 id=\"3_cach_toi_uu_chi_phi_tu_chenh_lech_bid_ask\">3 Cách Tối Ưu Chi Phí Từ Chênh Lệch Bid Ask</h2>\n<h3 id=\"1_uu_tien_giao_dich_khi_thanh_khoan_tot\">1. Ưu Tiên Giao Dịch Khi Thanh Khoản Tốt</h3>\n<p>Ưu tiên giai đoạn London và New York cùng hoạt động. Thận trọng với thời điểm rollover, cuối tuần, đầu tuần và vài phút trước — sau tin kinh tế lớn. Với scalping, spread tăng thêm 1–2 pip cũng đủ làm đảo chiều hiệu quả của cả chiến lược.</p>\n<h3 id=\"2_so_sanh_tong_chi_phi_thay_vi_chi_nhin_spread\">2. So Sánh Tổng Chi Phí Thay Vì Chỉ Nhìn Spread</h3>\n<p>Lỗi phổ biến nhất là chọn tài khoản quảng cáo &#8220;spread từ 0 pip&#8221; mà bỏ qua commission. Ví dụ:</p>\n<ul><li><strong>Tài khoản A:</strong> spread 1 pip, không commission.</li><li><strong>Tài khoản B:</strong> spread 0.2 pip nhưng thu commission hai chiều.</li></ul>\n<p>Tài khoản B chưa chắc rẻ hơn — phải quy đổi toàn bộ về USD/lot mới so được. Đối chiếu cấu trúc phí thực tế trong bài <a href=\"/vi/phi-giao-dich-xm-chi-tiet\">phí giao dịch XM 2026</a> và <a href=\"/vi/phi-giao-dich-exness\">phí giao dịch Exness</a>, hoặc xem <a href=\"/vi/san-forex-spread-thap-chi-phi-giao-dich\">top sàn Forex spread thấp</a>.</p>\n<h3 id=\"3_ket_hop_hoan_phi_de_giam_chi_phi_tich_luy\">3. Kết Hợp Hoàn Phí Để Giảm Chi Phí Tích Lũy</h3>\n<p>Với trader giao dịch thường xuyên, rebate Forex giúp thu lại một phần chi phí đã trả. Cơ chế gồm bốn bước: mở hoặc liên kết tài khoản qua đối tác IB → giao dịch bình thường → broker ghi nhận khối lượng → một phần hoa hồng IB được hoàn lại cho trader.</p>\n<p><a href=\"/vi/forex\">Backcom Forex</a> hoạt động theo đúng cơ chế này. Cách quy đổi mức hoàn phí thành con số thực tế có trong bài <a href=\"/vi/rebate-forex-la-gi-cach-tinh-so-tien-hoan-theo-lot\">rebate Forex là gì và cách tính tiền hoàn theo lot</a>, còn mức hoàn của từng sàn nằm ở <a href=\"/vi/so-sanh-hoan-phi-cac-san\">bảng so sánh hoàn phí các sàn</a>.</p>\n<p class=\"backcom-note-block\"><strong>Lưu ý:</strong> Hoàn phí chỉ giảm một phần chi phí giao dịch, không làm giảm rủi ro thị trường và không đảm bảo lợi nhuận.</p>\n<h2 id=\"tong_ket\">Tổng Kết</h2>\n<p>Hiểu <strong>bid ask là gì</strong> là kiến thức nền bắt buộc trước khi vào lệnh Forex. Ba dòng cần nhớ:</p>\n<ul><li><strong>Bid</strong> = giá trader SELL — cũng là giá đóng lệnh BUY.</li><li><strong>Ask</strong> = giá trader BUY — cũng là giá đóng lệnh SELL.</li><li><strong>Spread = Ask − Bid</strong>, và đó là chi phí bạn trả ngay khi lệnh khớp.</li></ul>\n<p>Nắm được nguyên tắc này, bạn sẽ không còn hoang mang khi lệnh vừa mở đã âm, hay khi giá trên chart trông như đã chạm SL mà lệnh chưa đóng. Bước tiếp theo là kiểm soát con số đó: chọn đúng khung giờ, so sánh tổng chi phí thay vì spread quảng cáo, và tận dụng hoàn phí nếu giao dịch thường xuyên.</p>\n<h2 id=\"cau_hoi_thuong_gap\">Câu Hỏi Thường Gặp</h2>\n<div data-block=\"faq\"><details open><summary><h3 id=\"bid_ask_la_gi\">Bid Ask Là Gì?</h3>\n</summary><div data-role=\"answer\"><p>Bid là mức giá trader có thể bán, Ask là mức giá trader phải trả để mua, tại cùng một thời điểm trên cùng một sản phẩm. Chênh lệch giữa hai mức giá đó là spread.</p>\n</div>\n</details>\n<details><summary><h3 id=\"gia_bid_hay_ask_cao_hon\">Giá Bid Hay Ask Cao Hơn?</h3>\n</summary><div data-role=\"answer\"><p>Trong điều kiện bình thường, <strong>Ask luôn cao hơn Bid</strong>. Nếu hai mức bằng nhau thì spread bằng 0 — trường hợp hiếm và thường chỉ xuất hiện trong khoảnh khắc ở tài khoản Raw/ECN có commission riêng.</p>\n</div>\n</details>\n<details><summary><h3 id=\"lenh_buy_khop_theo_gia_bid_hay_ask\">Lệnh Buy Khớp Theo Giá Bid Hay Ask?</h3>\n</summary><div data-role=\"answer\"><p>Lệnh Buy <strong>mở</strong> theo giá Ask và <strong>đóng</strong> theo giá Bid. Lệnh Sell thì ngược lại: mở theo Bid, đóng theo Ask.</p>\n</div>\n</details>\n<details><summary><h3 id=\"tai_sao_vua_mo_lenh_da_bi_am\">Tại Sao Vừa Mở Lệnh Đã Bị Âm?</h3>\n</summary><div data-role=\"answer\"><p>Vì bạn mở ở một mức giá và được định giá lại ngay theo mức giá đối diện. Mở BUY tại Ask nhưng vị thế được tính theo Bid, nên khoản âm ban đầu đúng bằng spread — không phải lỗi hệ thống.</p>\n</div>\n</details>\n<details><summary><h3 id=\"vi_sao_chart_cham_sl_ma_lenh_chua_dong\">Vì Sao Chart Chạm SL Mà Lệnh Chưa Đóng?</h3>\n</summary><div data-role=\"answer\"><p>Biểu đồ MT4/MT5 mặc định vẽ theo giá Bid. Stop Loss của lệnh SELL lại được so với giá Ask — mức đang bị ẩn. Bật <strong>Show Ask line</strong> trong Properties (F8) là thấy ngay khoảng cách thật.</p>\n</div>\n</details>\n<details><summary><h3 id=\"vi_sao_lenh_cho_khong_khop_du_gia_da_cham\">Vì Sao Lệnh Chờ Không Khớp Dù Giá Đã Chạm?</h3>\n</summary><div data-role=\"answer\"><p>Vì lệnh chờ mua kích hoạt theo giá Ask, còn biểu đồ lại vẽ theo giá Bid. Khi Bid chạm đúng mức bạn đặt thì Ask vẫn còn cao hơn đúng bằng spread, nên lệnh chưa đủ điều kiện khớp. Đặt lệnh chờ mua thấp hơn mức trên chart một khoảng bằng spread là xử lý được.</p>\n</div>\n</details>\n<details><summary><h3 id=\"spread_cang_thap_co_cang_tot_khong\">Spread Càng Thấp Có Càng Tốt Không?</h3>\n</summary><div data-role=\"answer\"><p>Không hẳn. Spread thấp đi kèm commission cao, khớp lệnh chậm hay slippage nhiều thì tổng chi phí vẫn có thể đắt hơn. Luôn so sánh <strong>Spread + Commission + Swap</strong> quy về USD/lot.</p>\n</div>\n</details>\n</div>\n<aside data-block=\"top-brokers\" aria-label=\"Top sàn Forex uy tín 2026\"><p data-role=\"badge\">★ Đề xuất</p>\n<p data-role=\"title\">Top sàn Forex uy tín 2026</p>\n<ul><li><a href=\"https://go.backcom.io/exness\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/01/exness.webp\" alt=\"Exness\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Exness</strong><span data-role=\"rating\">4.9</span><span data-role=\"label\">100% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://go.backcom.io/xm\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/12/xm.webp\" alt=\"XM\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>XM</strong><span data-role=\"rating\">4.8</span><span data-role=\"label\">90% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://go.backcom.io/hfm\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/05/hfm.webp\" alt=\"HFM\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>HFM</strong><span data-role=\"rating\">4.7</span><span data-role=\"label\">100% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://go.backcom.io/vantage\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/03/idQAXq_VIl_logos.webp\" alt=\"Vantage\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Vantage</strong><span data-role=\"rating\">4.6</span><span data-role=\"label\">100% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://ic.com/?camp=95095\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/08/ICMarkets.webp\" alt=\"IC Markets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>IC Markets</strong><span data-role=\"rating\">4.6</span><span data-role=\"label\">Hoàn phí $4 / lot</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://vtm.pro/la5-com/vi/0kpZyuRX\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/04/vtmarkets.webp\" alt=\"VTMarkets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>VTMarkets</strong><span data-role=\"rating\">4.5</span><span data-role=\"label\">100% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://go.backcom.io/ecmarkets\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/04/ec-markets.webp\" alt=\"ECMarkets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>ECMarkets</strong><span data-role=\"rating\">4.4</span><span data-role=\"label\">100% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://ultgo.com/la-com/ENGLISH/BX0KiiF3\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/12/ultima.webp\" alt=\"Ultima\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Ultima</strong><span data-role=\"rating\">4.4</span><span data-role=\"label\">100% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li></ul>\n</aside>",
+ "faq": [
+  {
+   "q": "Bid Ask Là Gì?",
+   "a": "Bid là mức giá trader có thể bán, Ask là mức giá trader phải trả để mua, tại cùng một thời điểm trên cùng một sản phẩm. Chênh lệch giữa hai mức giá đó là spread."
+  },
+  {
+   "q": "Giá Bid Hay Ask Cao Hơn?",
+   "a": "Trong điều kiện bình thường, Ask luôn cao hơn Bid. Nếu hai mức bằng nhau thì spread bằng 0 — trường hợp hiếm và thường chỉ xuất hiện trong khoảnh khắc ở tài khoản Raw/ECN có commission riêng."
+  },
+  {
+   "q": "Lệnh Buy Khớp Theo Giá Bid Hay Ask?",
+   "a": "Lệnh Buy mở theo giá Ask và đóng theo giá Bid. Lệnh Sell thì ngược lại: mở theo Bid, đóng theo Ask."
+  },
+  {
+   "q": "Tại Sao Vừa Mở Lệnh Đã Bị Âm?",
+   "a": "Vì bạn mở ở một mức giá và được định giá lại ngay theo mức giá đối diện. Mở BUY tại Ask nhưng vị thế được tính theo Bid, nên khoản âm ban đầu đúng bằng spread — không phải lỗi hệ thống."
+  },
+  {
+   "q": "Vì Sao Chart Chạm SL Mà Lệnh Chưa Đóng?",
+   "a": "Biểu đồ MT4/MT5 mặc định vẽ theo giá Bid. Stop Loss của lệnh SELL lại được so với giá Ask — mức đang bị ẩn. Bật Show Ask line trong Properties (F8) là thấy ngay khoảng cách thật."
+  },
+  {
+   "q": "Vì Sao Lệnh Chờ Không Khớp Dù Giá Đã Chạm?",
+   "a": "Vì lệnh chờ mua kích hoạt theo giá Ask, còn biểu đồ lại vẽ theo giá Bid. Khi Bid chạm đúng mức bạn đặt thì Ask vẫn còn cao hơn đúng bằng spread, nên lệnh chưa đủ điều kiện khớp. Đặt lệnh chờ mua thấp hơn mức trên chart một khoảng bằng spread là xử lý được."
+  },
+  {
+   "q": "Spread Càng Thấp Có Càng Tốt Không?",
+   "a": "Không hẳn. Spread thấp đi kèm commission cao, khớp lệnh chậm hay slippage nhiều thì tổng chi phí vẫn có thể đắt hơn. Luôn so sánh Spread + Commission + Swap quy về USD/lot."
+  }
+ ],
+ "related": [
+  "cach-vuot-challenge-quy",
+  "quy-cap-von-uy-tin",
+  "vps-forex-la-gi-cach-dung-vps-mt5"
+ ],
+ "alternates": {
+  "vi": "/vi/bid-ask-la-gi",
+  "en": "/en/what-are-bid-and-ask"
+ },
+ "blocks": [
+  "faq",
+  "table",
+  "top-brokers"
+ ],
+ "source": "https://backcom.io/vi/bid-ask-la-gi",
+ "listReadingMinutes": 14,
+ "images": [
+  "/assets/img/posts/uploads/2026/08/anh-2-20-1024x576.webp",
+  "/assets/img/posts/uploads/2026/08/anh-3-19-1024x576.webp",
+  "/assets/img/posts/uploads/2026/08/anh-4-18-1024x576.webp",
+  "/assets/img/posts/uploads/2026/08/anh-5-7-1024x576.webp",
+  "/assets/img/posts/uploads/2026/01/exness.webp",
+  "/assets/img/posts/uploads/2025/12/xm.webp",
+  "/assets/img/posts/uploads/2025/05/hfm.webp",
+  "/assets/img/posts/uploads/2026/03/idQAXq_VIl_logos.webp",
+  "/assets/img/posts/uploads/2026/08/ICMarkets.webp",
+  "/assets/img/posts/uploads/2026/04/vtmarkets.webp",
+  "/assets/img/posts/uploads/2026/04/ec-markets.webp",
+  "/assets/img/posts/uploads/2025/12/ultima.webp"
+ ],
+ "rating": {
+  "score": 0,
+  "count": 0
+ }
+}

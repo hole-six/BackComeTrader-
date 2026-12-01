@@ -1,0 +1,158 @@
+{
+ "evidence_id": "ev_133fe24f7868afd837cff236344aea081b6f1b3718cc236cc37fa5d0b5fc8685",
+ "steps": [
+  {
+   "i": 0,
+   "id": "scenario_start",
+   "action": "goto_start",
+   "outcome": "completed",
+   "ms": 1665,
+   "url": "https://backcom.io/vi/so-sanh-hoan-phi-cac-san",
+   "hits": [
+    "- caption: Hoàn phí tối đa mỗi lot của 8 sàn forex, sắp theo mức hoàn giảm dần.",
+    "- row \"Sàn giao dịch Loại Đánh giá Hoàn tối đa Tần suất Nền tảng\":",
+    "- columnheader \"Sàn giao dịch\":",
+    "- columnheader \"Loại\":",
+    "- columnheader \"Đánh giá\":",
+    "- columnheader \"Hoàn tối đa\":",
+    "- columnheader \"Tần suất\":",
+    "- columnheader \"Nền tảng\"",
+    "- row \"ECMarkets ECMarkets ECN 4.4 Đánh giá 4.4 trên 5 $38 / lot Hằng ngày MT4, MT5 Xem chi tiết hoàn phí ECMarkets\":",
+    "- row \"Ultima Ultima ECN 4.4 Đánh giá 4.4 trên 5 $22.4 / lot Hằng ngày MT4, MT5 Xem chi tiết hoàn phí Ultima\":",
+    "- row \"XM XM Market Maker 4.3 Đánh giá 4.3 trên 5 $18 / lot Hằng ngày MT4, MT5, WebTrader Xem chi tiết hoàn phí XM\":",
+    "- row \"Vantage Vantage ECN 4.0 Đánh giá 4.0 trên 5 $18 / lot Hằng ngày MT4, MT5, WebTrader Xem chi tiết hoàn phí Vantage\":"
+   ]
+  },
+  {
+   "i": 1,
+   "id": "wait-table",
+   "action": "wait_for",
+   "outcome": "completed",
+   "ms": 32,
+   "url": "https://backcom.io/vi/so-sanh-hoan-phi-cac-san",
+   "hits": [
+    "- caption: Hoàn phí tối đa mỗi lot của 8 sàn forex, sắp theo mức hoàn giảm dần.",
+    "- row \"Sàn giao dịch Loại Đánh giá Hoàn tối đa Tần suất Nền tảng\":",
+    "- columnheader \"Sàn giao dịch\":",
+    "- columnheader \"Loại\":",
+    "- columnheader \"Đánh giá\":",
+    "- columnheader \"Hoàn tối đa\":",
+    "- columnheader \"Tần suất\":",
+    "- columnheader \"Nền tảng\"",
+    "- row \"ECMarkets ECMarkets ECN 4.4 Đánh giá 4.4 trên 5 $38 / lot Hằng ngày MT4, MT5 Xem chi tiết hoàn phí ECMarkets\":",
+    "- row \"Ultima Ultima ECN 4.4 Đánh giá 4.4 trên 5 $22.4 / lot Hằng ngày MT4, MT5 Xem chi tiết hoàn phí Ultima\":",
+    "- row \"XM XM Market Maker 4.3 Đánh giá 4.3 trên 5 $18 / lot Hằng ngày MT4, MT5, WebTrader Xem chi tiết hoàn phí XM\":",
+    "- row \"Vantage Vantage ECN 4.0 Đánh giá 4.0 trên 5 $18 / lot Hằng ngày MT4, MT5, WebTrader Xem chi tiết hoàn phí Vantage\":"
+   ]
+  },
+  {
+   "i": 2,
+   "id": "sort-max",
+   "action": "click",
+   "outcome": "completed",
+   "ms": 128,
+   "url": "https://backcom.io/vi/so-sanh-hoan-phi-cac-san",
+   "hits": [
+    "- caption: Hoàn phí tối đa mỗi lot của 8 sàn forex, đang sắp theo Hoàn tối đa, từ thấp đến cao.",
+    "- row \"Sàn giao dịch Loại Đánh giá Hoàn tối đa Tần suất Nền tảng\":",
+    "- columnheader \"Sàn giao dịch\":",
+    "- columnheader \"Loại\":",
+    "- columnheader \"Đánh giá\":",
+    "- columnheader \"Hoàn tối đa\":",
+    "- columnheader \"Tần suất\":",
+    "- columnheader \"Nền tảng\"",
+    "- row \"IC Markets IC Markets ECN 4.6 Đánh giá 4.6 trên 5 $4 / lot Đầu tháng MT4, MT5, cTrader Xem chi tiết hoàn phí IC Markets\":",
+    "- row \"VTMarkets VTMarkets ECN 4.5 Đánh giá 4.5 trên 5 $12.8 / lot Hằng ngày MT4, MT5 Xem chi tiết hoàn phí VTMarkets\":",
+    "- row \"Exness Exness ECN 4.8 Đánh giá 4.8 trên 5 $14.4 / lot Hằng ngày MT4, MT5, WebTrader Xem chi tiết hoàn phí Exness\":",
+    "- row \"XM XM Market Maker 4.3 Đánh giá 4.3 trên 5 $18 / lot Hằng ngày MT4, MT5, WebTrader Xem chi tiết hoàn phí XM\":"
+   ]
+  },
+  {
+   "i": 3,
+   "id": "sort-name",
+   "action": "click",
+   "outcome": "completed",
+   "ms": 80,
+   "url": "https://backcom.io/vi/so-sanh-hoan-phi-cac-san",
+   "hits": [
+    "- caption: Hoàn phí tối đa mỗi lot của 8 sàn forex, đang sắp theo Sàn giao dịch, từ A đến Z.",
+    "- row \"Sàn giao dịch Loại Đánh giá Hoàn tối đa Tần suất Nền tảng\":",
+    "- columnheader \"Sàn giao dịch\":",
+    "- columnheader \"Loại\":",
+    "- columnheader \"Đánh giá\":",
+    "- columnheader \"Hoàn tối đa\":",
+    "- columnheader \"Tần suất\":",
+    "- columnheader \"Nền tảng\"",
+    "- row \"ECMarkets ECMarkets ECN 4.4 Đánh giá 4.4 trên 5 $38 / lot Hằng ngày MT4, MT5 Xem chi tiết hoàn phí ECMarkets\":",
+    "- row \"Exness Exness ECN 4.8 Đánh giá 4.8 trên 5 $14.4 / lot Hằng ngày MT4, MT5, WebTrader Xem chi tiết hoàn phí Exness\":",
+    "- row \"HFM HFM Hybrid 4.3 Đánh giá 4.3 trên 5 $18 / lot Hằng ngày MT4, MT5, WebTrader Xem chi tiết hoàn phí HFM\":",
+    "- row \"IC Markets IC Markets ECN 4.6 Đánh giá 4.6 trên 5 $4 / lot Đầu tháng MT4, MT5, cTrader Xem chi tiết hoàn phí IC Markets\":"
+   ]
+  },
+  {
+   "i": 4,
+   "id": "sort-freq",
+   "action": "click",
+   "outcome": "completed",
+   "ms": 50,
+   "url": "https://backcom.io/vi/so-sanh-hoan-phi-cac-san",
+   "hits": [
+    "- caption: Hoàn phí tối đa mỗi lot của 8 sàn forex, đang sắp theo Tần suất, trả thường xuyên nhất trước.",
+    "- row \"Sàn giao dịch Loại Đánh giá Hoàn tối đa Tần suất Nền tảng\":",
+    "- columnheader \"Sàn giao dịch\":",
+    "- columnheader \"Loại\":",
+    "- columnheader \"Đánh giá\":",
+    "- columnheader \"Hoàn tối đa\":",
+    "- columnheader \"Tần suất\":",
+    "- columnheader \"Nền tảng\"",
+    "- row \"ECMarkets ECMarkets ECN 4.4 Đánh giá 4.4 trên 5 $38 / lot Hằng ngày MT4, MT5 Xem chi tiết hoàn phí ECMarkets\":",
+    "- row \"Ultima Ultima ECN 4.4 Đánh giá 4.4 trên 5 $22.4 / lot Hằng ngày MT4, MT5 Xem chi tiết hoàn phí Ultima\":",
+    "- row \"XM XM Market Maker 4.3 Đánh giá 4.3 trên 5 $18 / lot Hằng ngày MT4, MT5, WebTrader Xem chi tiết hoàn phí XM\":",
+    "- row \"Vantage Vantage ECN 4.0 Đánh giá 4.0 trên 5 $18 / lot Hằng ngày MT4, MT5, WebTrader Xem chi tiết hoàn phí Vantage\":"
+   ]
+  },
+  {
+   "i": 5,
+   "id": "p7",
+   "action": "wait_for_timeout",
+   "outcome": "completed",
+   "ms": 337,
+   "url": "https://backcom.io/vi/so-sanh-hoan-phi-cac-san",
+   "hits": [
+    "- caption: Hoàn phí tối đa mỗi lot của 8 sàn forex, đang sắp theo Tần suất, trả thường xuyên nhất trước.",
+    "- row \"Sàn giao dịch Loại Đánh giá Hoàn tối đa Tần suất Nền tảng\":",
+    "- columnheader \"Sàn giao dịch\":",
+    "- columnheader \"Loại\":",
+    "- columnheader \"Đánh giá\":",
+    "- columnheader \"Hoàn tối đa\":",
+    "- columnheader \"Tần suất\":",
+    "- columnheader \"Nền tảng\"",
+    "- row \"ECMarkets ECMarkets ECN 4.4 Đánh giá 4.4 trên 5 $38 / lot Hằng ngày MT4, MT5 Xem chi tiết hoàn phí ECMarkets\":",
+    "- row \"Ultima Ultima ECN 4.4 Đánh giá 4.4 trên 5 $22.4 / lot Hằng ngày MT4, MT5 Xem chi tiết hoàn phí Ultima\":",
+    "- row \"XM XM Market Maker 4.3 Đánh giá 4.3 trên 5 $18 / lot Hằng ngày MT4, MT5, WebTrader Xem chi tiết hoàn phí XM\":",
+    "- row \"Vantage Vantage ECN 4.0 Đánh giá 4.0 trên 5 $18 / lot Hằng ngày MT4, MT5, WebTrader Xem chi tiết hoàn phí Vantage\":"
+   ]
+  }
+ ],
+ "network": [
+  "1x step0 GET document https://backcom.io/vi/so-sanh-hoan-phi-cac-san -> 200",
+  "1x step0 GET script https://backcom.io/_next/static/chunks/310vm2bl3xxpt.js -> 200",
+  "1x step0 GET script https://backcom.io/_next/static/chunks/2mcpr3o7h01t_.js -> 200",
+  "1x step0 GET script https://backcom.io/_next/static/chunks/06wssonxhfb4y.js -> 200",
+  "1x step0 GET script https://backcom.io/_next/static/chunks/3rmsgflx555q8.js -> 200",
+  "1x step0 GET script https://backcom.io/_next/static/chunks/turbopack-3whsdrr2fvuze.js -> 200",
+  "1x step0 GET script https://backcom.io/_next/static/chunks/3oydny16h041t.js -> 200",
+  "1x step0 GET script https://backcom.io/_next/static/chunks/34ns1_wdcmu68.js -> 200",
+  "1x step0 GET script https://backcom.io/_next/static/chunks/3zpv-smfm7y5p.js -> 200",
+  "1x step0 GET script https://backcom.io/_next/static/chunks/3uav081ov7jhd.js -> 200",
+  "1x step0 GET script https://backcom.io/_next/static/chunks/0mq4pou7nkrw4.js -> 200",
+  "1x step0 GET script https://backcom.io/_next/static/chunks/1kz88hnlrw7z_.js -> 200",
+  "1x step0 GET script https://backcom.io/cdn-cgi/challenge-platform/scripts/jsd/main.js -> 302",
+  "1x step0 GET script https://backcom.io/cdn-cgi/challenge-platform/h/g/scripts/jsd/b9d4778be3d9/main.js -> 200",
+  "1x step0 POST xhr https://backcom.io/cdn-cgi/challenge-platform/h/g/jsd/oneshot/b9d4778be3d9/0.5568220614460619:1796096117:x2mPSX-ajHUEg_WroIiurdgJBVrPgrrqEUqCtR471V4/a62f360a1877281e -> 200",
+  "1x step0 GET other https://backcom.io/wp-content/uploads/2025/05/backcom_icon.svg -> 200",
+  "1x step2 GET fetch https://backcom.io/cdn-cgi/trace -> 200",
+  "1x step3 POST ping https://www.google-analytics.com/g/collect -> 204"
+ ],
+ "networkCount": 50
+}

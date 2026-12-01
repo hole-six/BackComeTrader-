@@ -1,0 +1,159 @@
+{
+ "slug": "what-is-proof-of-reserves-crypto-exchange",
+ "lang": "en",
+ "url": "/en/what-is-proof-of-reserves-crypto-exchange",
+ "title": "What Is Proof Of Reserves On A Crypto Exchange And How To Read It",
+ "seoTitle": "What Is Proof Of Reserves On A Crypto Exchange?",
+ "description": "What is proof of reserves on a crypto exchange? Learn how Merkle trees work, how to read a reserve ratio, verify your balance and what PoR cannot prove.",
+ "excerpt": "Proof of reserves shows whether an exchange holds the assets it owes customers. This guide covers Merkle trees,…",
+ "category": "knowledge",
+ "categoryName": "Trading Basics",
+ "categories": [
+  "knowledge",
+  "crypto"
+ ],
+ "tags": [
+  "Crypto"
+ ],
+ "author": "backcom",
+ "reviewer": "jack",
+ "published": "2026-11-17",
+ "updated": "2026-11-16",
+ "publishedAt": "2026-11-17T00:00:00+00:00",
+ "updatedAt": "2026-11-16T23:12:13+00:00",
+ "readingMinutes": 10,
+ "cover": "/assets/img/posts/media/2026/11/what-is-proof-of-reserves-crypto-exchange-thumbnail.webp",
+ "coverAlt": "What is proof of reserves: a transparent glass safe holding gold bars and coins with a glowing Merkle tree inside",
+ "coverCard": "/assets/img/posts/media/2026/11/what-is-proof-of-reserves-crypto-exchange-thumbnail-card.webp",
+ "summaryLabel": "Summary",
+ "summary": "Proof of reserves is a published check that the on-chain assets an exchange controls cover the balances it owes customers, shown as a ratio of reserves to liabilities. A Merkle tree lets each user verify that their own balance is included, but each report covers a single moment and is only one safety signal.",
+ "toc": [
+  {
+   "id": "what_is_proof_of_reserves_on_a_crypto_exchange",
+   "text": "What Is Proof Of Reserves On A Crypto Exchange?",
+   "level": 2
+  },
+  {
+   "id": "proof_of_reserves_explained_why_exchanges_publish_it",
+   "text": "Proof Of Reserves Explained: Why Exchanges Publish It",
+   "level": 2
+  },
+  {
+   "id": "how_does_merkle_tree_proof_of_reserves_work",
+   "text": "How Does Merkle Tree Proof Of Reserves Work?",
+   "level": 2
+  },
+  {
+   "id": "what_do_zero-knowledge_proofs_add",
+   "text": "What Do Zero-Knowledge Proofs Add?",
+   "level": 3
+  },
+  {
+   "id": "what_is_an_exchange_reserve_ratio",
+   "text": "What Is An Exchange Reserve Ratio?",
+   "level": 2
+  },
+  {
+   "id": "how_to_verify_proof_of_reserves_step_by_step",
+   "text": "How To Verify Proof Of Reserves Step By Step",
+   "level": 2
+  },
+  {
+   "id": "where_should_you_start_if_you_are_a_beginner",
+   "text": "Where Should You Start If You Are A Beginner?",
+   "level": 3
+  },
+  {
+   "id": "what_proof_of_reserves_does_not_prove",
+   "text": "What Proof Of Reserves Does Not Prove",
+   "level": 2
+  },
+  {
+   "id": "how_is_proof_of_reserves_different_from_an_audit",
+   "text": "How Is Proof Of Reserves Different From An Audit?",
+   "level": 3
+  },
+  {
+   "id": "red_flags_when_you_read_a_proof_of_reserves_report",
+   "text": "Red Flags When You Read A Proof Of Reserves Report",
+   "level": 2
+  },
+  {
+   "id": "frequently_asked_questions_faq_about_proof_of_reserves",
+   "text": "Frequently Asked Questions (FAQ) About Proof Of Reserves",
+   "level": 2
+  },
+  {
+   "id": "is_proof_of_reserves_the_same_as_a_financial_audit",
+   "text": "Is Proof Of Reserves The Same As A Financial Audit?",
+   "level": 3
+  },
+  {
+   "id": "does_a_reserve_ratio_above_100_mean_my_funds_are_safe",
+   "text": "Does A Reserve Ratio Above 100% Mean My Funds Are Safe?",
+   "level": 3
+  },
+  {
+   "id": "how_often_should_an_exchange_publish_proof_of_reserves",
+   "text": "How Often Should An Exchange Publish Proof Of Reserves?",
+   "level": 3
+  },
+  {
+   "id": "can_i_verify_proof_of_reserves_without_technical_skills",
+   "text": "Can I Verify Proof Of Reserves Without Technical Skills?",
+   "level": 3
+  },
+  {
+   "id": "conclusion_use_proof_of_reserves_as_one_check_not_the_only_one",
+   "text": "Conclusion: Use Proof Of Reserves As One Check, Not The Only One",
+   "level": 2
+  }
+ ],
+ "html": "<p><strong>What is proof of reserves on a crypto exchange?</strong> It is a published check that shows whether an exchange holds at least as many assets as it owes to its customers. After several platforms failed in 2022, users stopped taking \"your funds are safe\" on trust and started asking for evidence. In this article, BackComTrader explains <strong>proof of reserves</strong>, how a <strong>Merkle tree</strong> works, how to read a <strong>reserve ratio</strong>, how to verify your own balance and what the method cannot prove.</p>\n<h2 id=\"what_is_proof_of_reserves_on_a_crypto_exchange\">What Is Proof Of Reserves On A Crypto Exchange?</h2>\n<p><strong>Proof of reserves (PoR) is a method that lets an exchange show that the assets it controls on the blockchain cover the balances it has promised to customers.</strong> The idea is simple. An exchange is not a bank vault with your coins in a labelled box. It keeps a database of what each customer is owed and a set of wallets that hold the actual coins.</p>\n<p>A PoR report compares the two sides. The first side is the <strong>liabilities</strong>, meaning the sum of all customer balances. The second side is the <strong>reserves</strong>, meaning the coins held in wallets the exchange can prove it controls.</p>\n<p>Three terms appear in nearly every report:</p>\n<ul><li><strong>Reserves:</strong> the on-chain assets the exchange says it holds.</li><li><strong>Liabilities:</strong> the balances customers could ask to withdraw.</li><li><strong>Reserve ratio:</strong> reserves divided by liabilities, shown as a percentage.</li></ul>\n<p>A ratio of 100% means the exchange holds exactly what it owes. Anything above that is a cushion. Anything below it is a shortfall.</p>\n<h2 id=\"proof_of_reserves_explained_why_exchanges_publish_it\">Proof Of Reserves Explained: Why Exchanges Publish It</h2>\n<p><strong>Proof of reserves exists because a centralised exchange holds your assets in custody, so you carry the risk that it cannot give them back.</strong> When you deposit coins, you swap a private key you control for a promise in a ledger. Our guide to <a href=\"/en/centralized-vs-decentralized-exchange\">centralized vs decentralized exchanges</a> shows why that trade-off matters.</p>\n<p>Exchanges began publishing PoR in a wave at the end of 2022. On 16 December 2022, <a href=\"https://www.cnbc.com/2022/12/16/mazars-suspends-all-work-with-crypto-clients-including-binance-cryptocom.html\">CNBC reported</a> that the accounting firm Mazars had paused its proof-of-reserves work for crypto clients. In February 2023, Binance <a href=\"https://www.theblock.co/post/210137/binance-deploys-zk-snarks-on-proof-of-reserves-system\">added zk-SNARK proofs</a> to its reserve system, and other platforms followed with their own versions.</p>\n<p>Today the main reasons exchanges publish a report are:</p>\n<ul><li><strong>Trust:</strong> to show customers that balances are covered at a given moment.</li><li><strong>Competition:</strong> to answer the question \"is this exchange safe?\" before a rival does.</li></ul>\n<p>Publishing a report is a good sign, but it is only one signal. Our review of <a href=\"/en/is-gate-legit-review\">Gate and its proof of reserves</a> shows how this fits next to licences, fees and security history.</p>\n<h2 id=\"how_does_merkle_tree_proof_of_reserves_work\">How Does Merkle Tree Proof Of Reserves Work?</h2>\n<figure><img src=\"/assets/img/posts/media/2026/11/merkle-tree-proof-of-reserves-how-it-works.webp\" alt=\"What is proof of reserves? Merkle tree diagram: account balances hashed in pairs up to a single root hash\" width=\"1920\" height=\"1080\" loading=\"lazy\" decoding=\"async\"><figcaption>How Does Merkle Tree Proof Of Reserves Work?</figcaption></figure>\n<p><strong>A Merkle tree is a structure that turns a long list of account balances into one short fingerprint, called the root hash.</strong> The root changes if any single balance in the list changes. That property lets an exchange publish one number that stands for every customer account, without revealing who owns what.</p>\n<p>The process follows five steps:</p>\n<ol><li><strong>Snapshot:</strong> the exchange freezes every customer balance at a chosen time.</li><li><strong>Leaf:</strong> each account becomes a leaf, built from a hashed user ID and the balance.</li><li><strong>Pairing:</strong> leaves are hashed together in pairs, then those results are paired again.</li><li><strong>Root:</strong> the process repeats until one hash remains. That is the Merkle root.</li><li><strong>Publication:</strong> the exchange publishes the root and the total, so anyone can check them.</li></ol>\n<p>Binance describes this on its <a href=\"https://www.binance.com/en/proof-of-reserves\">proof of reserves page</a>: each leaf is based on a hashed user ID and balance, and the root changes if any account ID or balance changes. Kraken's <a href=\"https://www.kraken.com/proof-of-reserves\">proof of reserves page</a> says an independent third-party accountant takes an anonymised snapshot of client balances and aggregates it into a Merkle tree.</p>\n<h3 id=\"what_do_zero-knowledge_proofs_add\">What Do Zero-Knowledge Proofs Add?</h3>\n<p><strong>Zero-knowledge proofs are extra mathematics that let an exchange prove facts about the tree without exposing individual accounts.</strong> Binance says its zk-SNARK circuit checks three things for each leaf. The balance must be included in the total, the net balance must be at least zero, and the update of the Merkle root must be valid.</p>\n<p>The second check matters more than it looks. Without it, an exchange could hide a gap by adding fake accounts with negative balances that cancel out real ones. OKX describes a similar design on its <a href=\"https://www.okx.com/proof-of-reserves\">proof of reserves page</a>, using zk-STARK proofs for the total, the non-negative rule and inclusion of every account.</p>\n<h2 id=\"what_is_an_exchange_reserve_ratio\">What Is An Exchange Reserve Ratio?</h2>\n<figure><img src=\"/assets/img/posts/media/2026/11/kraken-reserve-ratio-by-asset.webp\" alt=\"Exchange reserve ratio by coin on a proof of reserves page: BTC 103.2%, ETH 100.7%, SOL 101.7%, XRP 102.7%, USDC and USDT 105%+\" width=\"1060\" height=\"455\" loading=\"lazy\" decoding=\"async\"><figcaption>Kraken proof of reserves page — reserve ratio by asset</figcaption></figure>\n<p><strong>An exchange reserve ratio is the value of assets held divided by the value of customer balances, calculated separately for each coin.</strong> A single combined number would hide problems, because a surplus in one coin does not repay a shortfall in another.</p>\n<p>Kraken shows the ratio per asset. For its snapshot dated 30 September 2026, the page lists 103.2% for BTC, 100.7% for ETH, 101.7% for SOL, 102.7% for XRP and 105%+ for USDC and USDT.</p>\n<p>When you read a ratio, keep these points in mind:</p>\n<ul><li><strong>Above 100%:</strong> the exchange claims more assets than customer balances for that coin.</li><li><strong>Exactly 100%:</strong> every balance is covered, with no cushion for errors or moves in price.</li><li><strong>Below 100%:</strong> the report shows a gap, which needs an explanation.</li><li><strong>Per coin:</strong> check the coins you actually hold, not only the headline figure.</li></ul>\n<p>OKX reports ratios from 100% to 108% depending on the asset in its 49th report. A ratio that stays slightly above 100% over many reports is more reassuring than one that appears once.</p>\n<p><strong>Reserve ratios are snapshots, so check the date and compare several reports before drawing a conclusion.</strong></p>\n<h2 id=\"how_to_verify_proof_of_reserves_step_by_step\">How To Verify Proof Of Reserves Step By Step</h2>\n<figure><img src=\"/assets/img/posts/media/2026/11/how-to-verify-proof-of-reserves-5-steps.webp\" alt=\"How to verify proof of reserves in five steps: open the report, get your leaf, run the checker, compare the root, check wallets\" width=\"1920\" height=\"1080\" loading=\"lazy\" decoding=\"async\"><figcaption>How To Verify Proof Of Reserves Step By Step</figcaption></figure>\n<p><strong>You verify proof of reserves by checking that your own balance sits inside the published Merkle tree and that the exchange controls the wallets it names.</strong> The exact menus differ by platform, but the logic is the same everywhere.</p>\n<p>Follow this order:</p>\n<ol><li><strong>Open the report.</strong> Find the proof of reserves page and pick the snapshot date you want to check.</li><li><strong>Get your leaf.</strong> Log in and download your own record. Kraken calls it a Merkle Leaf ID and Binance a Merkle Leaf with a Record ID.</li><li><strong>Run the checker.</strong> Use the exchange's open-source tool or the auditor's tool. Binance's <a href=\"https://www.binance.com/en/support/faq/819fadc1c16b499d85bc3a3d0fab76bc\">help article on Merkle tree verification</a> describes downloading the tree and running a verification script on it.</li><li><strong>Compare the root.</strong> The root your tool computes must match the root in the published report.</li><li><strong>Check the wallets.</strong> Look for signed messages that prove the exchange controls the addresses, then compare on-chain balances with the totals.</li></ol>\n<p>Step 5 is the one most users skip, and it is the one that links the report to real coins. Technical users can also read the open-source code that OKX and Binance publish for their systems.</p>\n<h3 id=\"where_should_you_start_if_you_are_a_beginner\">Where Should You Start If You Are A Beginner?</h3>\n<p><strong>Start with your own record, because it is the quickest check and proves that the exchange counted you.</strong> If your balance is missing from the tree or does not match your account, treat that as a serious warning. After that, read the headline ratio and the date. For safer habits on the account itself, see our <a href=\"/en/binance-account-security-checklist\">security checklist for exchange accounts</a>.</p>\n<h2 id=\"what_proof_of_reserves_does_not_prove\">What Proof Of Reserves Does Not Prove</h2>\n<figure><img src=\"/assets/img/posts/media/2026/11/proof-of-reserves-limits-what-it-cannot-prove.webp\" alt=\"Cracked glass shield showing what proof of reserves cannot prove: hidden debts, key control, after the snapshot, limited scope\" width=\"1920\" height=\"1080\" loading=\"lazy\" decoding=\"async\"><figcaption>What Proof Of Reserves Does Not Prove</figcaption></figure>\n<p><strong>Proof of reserves proves that assets existed at one moment, not that an exchange is solvent, well run or safe for the long term.</strong> The limits are real, and honest exchanges state them.</p>\n<p>The main gaps are:</p>\n<ul><li><strong>Liabilities beyond customer balances:</strong> a report may not show loans, debts or other obligations. News coverage in December 2022 noted that the Mazars report for Binance did not show liabilities for its lending arm.</li><li><strong>Hidden encumbrances:</strong> Kraken's page says its review cannot detect hidden encumbrances such as borrowed funds.</li><li><strong>Key control:</strong> the same page says the review cannot prove exclusive control of private keys.</li><li><strong>Time:</strong> coins can move after the snapshot. Kraken notes that its review cannot account for changes after that date.</li><li><strong>Scope:</strong> a report may cover only some coins. The Mazars report for Binance covered only bitcoin.</li></ul>\n<p>Mazars said in 2022 that its reports \"do not constitute either an assurance or an audit opinion\". They reported limited findings on agreed procedures at a point in time. Treat any PoR report the same way: useful evidence, not a guarantee.</p>\n<h3 id=\"how_is_proof_of_reserves_different_from_an_audit\">How Is Proof Of Reserves Different From An Audit?</h3>\n<p><strong>A full audit tests financial statements, controls and obligations, while proof of reserves tests one narrow claim about assets.</strong> Some exchanges commission both, which gives more reassurance than either alone. A report written by the exchange itself, with no outside accountant, deserves the least weight.</p>\n<h2 id=\"red_flags_when_you_read_a_proof_of_reserves_report\">Red Flags When You Read A Proof Of Reserves Report</h2>\n<p><strong>A red flag is anything that makes a report harder to check than it should be.</strong> Look for these signs:</p>\n<ul><li><strong>No verification tool:</strong> you cannot check your own record.</li><li><strong>Stale or irregular dates:</strong> reports appear rarely or stop without explanation.</li><li><strong>Only one headline number:</strong> there is no ratio per coin.</li><li><strong>No signed wallet proof:</strong> addresses are listed but ownership is not shown.</li><li><strong>Missing auditor details:</strong> nobody outside the exchange reviewed the work.</li></ul>\n<p>None of these proves wrongdoing alone. Together they show an exchange that asks you to trust it more than it lets you verify it. Our guide to <a href=\"/en/how-to-avoid-crypto-exchange-scams\">crypto exchange scams</a> lists other warning signs worth checking before you deposit.</p>\n<h2 id=\"frequently_asked_questions_faq_about_proof_of_reserves\">Frequently Asked Questions (FAQ) About Proof Of Reserves</h2>\n<div data-block=\"faq\"><details open><summary><h3 id=\"is_proof_of_reserves_the_same_as_a_financial_audit\">Is Proof Of Reserves The Same As A Financial Audit?</h3>\n</summary><div data-role=\"answer\"><p>No. Proof of reserves is a narrow check of assets against customer balances at a chosen time. A financial audit examines statements, controls and liabilities over a period. Mazars described its crypto reports as agreed-upon procedures rather than an assurance opinion, so a PoR report should be read as partial evidence.</p>\n</div>\n</details>\n<details><summary><h3 id=\"does_a_reserve_ratio_above_100_mean_my_funds_are_safe\">Does A Reserve Ratio Above 100% Mean My Funds Are Safe?</h3>\n</summary><div data-role=\"answer\"><p>It means the exchange claims to hold more of that coin than it owes at the snapshot date. It does not rule out hidden debts, later withdrawals or weak security. Compare several reports over time, check the coins you hold and treat the ratio as one input among many.</p>\n</div>\n</details>\n<details><summary><h3 id=\"how_often_should_an_exchange_publish_proof_of_reserves\">How Often Should An Exchange Publish Proof Of Reserves?</h3>\n</summary><div data-role=\"answer\"><p>There is no universal rule. Some exchanges describe their reports as regular, and OKX says it publishes them periodically. A steady schedule with consistent methods and a clear date on each report is a better sign than a single report that is never updated.</p>\n</div>\n</details>\n<details><summary><h3 id=\"can_i_verify_proof_of_reserves_without_technical_skills\">Can I Verify Proof Of Reserves Without Technical Skills?</h3>\n</summary><div data-role=\"answer\"><p>Yes, for the basic check. Most exchanges let you download your own record and paste it into a checker, and several offer a self-check page. The deeper wallet check is harder, but you can read the auditor's summary and the per-coin ratios without writing code.</p>\n</div>\n</details>\n</div>\n<h2 id=\"conclusion_use_proof_of_reserves_as_one_check_not_the_only_one\">Conclusion: Use Proof Of Reserves As One Check, Not The Only One</h2>\n<p><strong>Proof of reserves shows whether an exchange holds the assets it owes, but only at one moment and only for the coins and balances in scope.</strong> A Merkle tree lets you check that your own account was counted. Per-coin reserve ratios show the size of the cushion, and signed wallet proofs link the report to real coins. Limits remain: debts may be hidden, keys may not be proven and balances can change after the snapshot.</p>\n<p>Use PoR together with licences, security history and withdrawal experience. A good habit is to check your record once, read the date and ratios, and keep only the amount you are ready to leave on a platform. If you are new to the field, start with our <a href=\"/en/what-is-crypto-beginner-guide\">beginner guide to what crypto is</a> and read how <a href=\"/en/what-is-a-stablecoin\">stablecoin reserves</a> raise the same trust questions.</p>\n<blockquote><p><strong>Disclaimer:</strong> This content is compiled by BackComTrader for information only and is not investment advice. Crypto assets are volatile and carry a risk of total loss. Figures quoted come from the exchanges' public pages and may change, so check the latest report before you rely on them.</p>\n</blockquote>\n<aside data-block=\"top-brokers\" aria-label=\"Top Trusted Forex Brokers 2026\"><p data-role=\"badge\">★ Recommended</p>\n<p data-role=\"title\">Top Trusted Forex Brokers 2026</p>\n<ul><li><a href=\"https://go.backcom.io/exness\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/01/exness.webp\" alt=\"Exness\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Exness</strong><span data-role=\"rating\">4.9</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://go.backcom.io/xm\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/12/xm.webp\" alt=\"XM\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>XM</strong><span data-role=\"rating\">4.8</span><span data-role=\"label\">90% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://go.backcom.io/hfm\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/05/hfm.webp\" alt=\"HFM\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>HFM</strong><span data-role=\"rating\">4.7</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://go.backcom.io/vantage\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/03/idQAXq_VIl_logos.webp\" alt=\"Vantage\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Vantage</strong><span data-role=\"rating\">4.6</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://ic.com/?camp=95095\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/08/ICMarkets.webp\" alt=\"IC Markets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>IC Markets</strong><span data-role=\"rating\">4.6</span><span data-role=\"label\">$4 / lot Rebate</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://vtm.pro/la5-com/vi/0kpZyuRX\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/04/vtmarkets.webp\" alt=\"VTMarkets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>VTMarkets</strong><span data-role=\"rating\">4.5</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://go.backcom.io/ecmarkets\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/04/ec-markets.webp\" alt=\"ECMarkets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>ECMarkets</strong><span data-role=\"rating\">4.4</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://ultgo.com/la-com/ENGLISH/BX0KiiF3\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/12/ultima.webp\" alt=\"Ultima\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Ultima</strong><span data-role=\"rating\">4.4</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li></ul>\n</aside>",
+ "faq": [
+  {
+   "q": "Is Proof Of Reserves The Same As A Financial Audit?",
+   "a": "No. Proof of reserves is a narrow check of assets against customer balances at a chosen time. A financial audit examines statements, controls and liabilities over a period. Mazars described its crypto reports as agreed-upon procedures rather than an assurance opinion, so a PoR report should be read as partial evidence."
+  },
+  {
+   "q": "Does A Reserve Ratio Above 100% Mean My Funds Are Safe?",
+   "a": "It means the exchange claims to hold more of that coin than it owes at the snapshot date. It does not rule out hidden debts, later withdrawals or weak security. Compare several reports over time, check the coins you hold and treat the ratio as one input among many."
+  },
+  {
+   "q": "How Often Should An Exchange Publish Proof Of Reserves?",
+   "a": "There is no universal rule. Some exchanges describe their reports as regular, and OKX says it publishes them periodically. A steady schedule with consistent methods and a clear date on each report is a better sign than a single report that is never updated."
+  },
+  {
+   "q": "Can I Verify Proof Of Reserves Without Technical Skills?",
+   "a": "Yes, for the basic check. Most exchanges let you download your own record and paste it into a checker, and several offer a self-check page. The deeper wallet check is harder, but you can read the auditor's summary and the per-coin ratios without writing code."
+  }
+ ],
+ "related": [
+  "average-entry-price-crypto-futures-formula",
+  "okx-funding-rate-schedule-formula",
+  "sideways-market-forex-spot-range-trade"
+ ],
+ "alternates": {
+  "en": "/en/what-is-proof-of-reserves-crypto-exchange"
+ },
+ "blocks": [
+  "faq",
+  "top-brokers"
+ ],
+ "source": "https://backcom.io/en/what-is-proof-of-reserves-crypto-exchange",
+ "listReadingMinutes": 11,
+ "images": [
+  "/assets/img/posts/media/2026/11/merkle-tree-proof-of-reserves-how-it-works.webp",
+  "/assets/img/posts/media/2026/11/kraken-reserve-ratio-by-asset.webp",
+  "/assets/img/posts/media/2026/11/how-to-verify-proof-of-reserves-5-steps.webp",
+  "/assets/img/posts/media/2026/11/proof-of-reserves-limits-what-it-cannot-prove.webp",
+  "/assets/img/posts/uploads/2026/01/exness.webp",
+  "/assets/img/posts/uploads/2025/12/xm.webp",
+  "/assets/img/posts/uploads/2025/05/hfm.webp",
+  "/assets/img/posts/uploads/2026/03/idQAXq_VIl_logos.webp",
+  "/assets/img/posts/uploads/2026/08/ICMarkets.webp",
+  "/assets/img/posts/uploads/2026/04/vtmarkets.webp",
+  "/assets/img/posts/uploads/2026/04/ec-markets.webp",
+  "/assets/img/posts/uploads/2025/12/ultima.webp"
+ ]
+}

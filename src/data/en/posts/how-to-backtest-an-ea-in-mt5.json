@@ -1,0 +1,177 @@
+{
+ "slug": "how-to-backtest-an-ea-in-mt5",
+ "lang": "en",
+ "url": "/en/how-to-backtest-an-ea-in-mt5",
+ "title": "How To Backtest An EA In MT5: Strategy Tester Guide And Report Reading",
+ "seoTitle": "How To Backtest An EA In MT5: Step-By-Step Guide",
+ "description": "How to backtest an EA in MT5 with the Strategy Tester: modelling modes, a real XAUUSD report explained, plus overfitting and forward test checks.",
+ "excerpt": "What backtesting is and why a good-looking result is not enough. A step-by-step MT5 Strategy Tester setup, the…",
+ "category": "guides",
+ "categoryName": "Guides",
+ "categories": [
+  "guides",
+  "forex"
+ ],
+ "tags": [
+  "Forex"
+ ],
+ "author": "mrdat",
+ "reviewer": "",
+ "published": "2026-11-10",
+ "updated": "2026-11-18",
+ "publishedAt": "2026-11-10T00:00:00+00:00",
+ "updatedAt": "2026-11-18T17:28:29+00:00",
+ "readingMinutes": 12,
+ "cover": "/assets/img/posts/media/2026/11/how-to-backtest-ea-mt5-thumbnail.webp",
+ "coverAlt": "How to backtest an EA in MT5: glass time-reel unwinding backwards beside a reverse-spinning clock, a metaphor for testing a strategy on past data",
+ "coverCard": "/assets/img/posts/media/2026/11/how-to-backtest-ea-mt5-thumbnail-card.webp",
+ "summaryLabel": "Summary",
+ "summary": "Backtest an EA in MT5 by opening the Strategy Tester from the Navigator, setting the EA, symbol, timeframe, dates and a modelling mode that suits the robot, then reading the report beyond the profit line. Passing is necessary but never sufficient, so follow with a forward test on unseen data and a demo to catch overfitting.",
+ "toc": [
+  {
+   "id": "what_is_backtesting_testing_a_strategy_on_past_data",
+   "text": "What Is Backtesting? Testing A Strategy On Past Data",
+   "level": 2
+  },
+  {
+   "id": "backtest_forward_test_and_demo_what_each_one_answers",
+   "text": "Backtest, Forward Test And Demo: What Each One Answers",
+   "level": 3
+  },
+  {
+   "id": "how_to_backtest_an_ea_in_mt5_with_the_strategy_tester",
+   "text": "How To Backtest An EA In MT5 With The Strategy Tester",
+   "level": 2
+  },
+  {
+   "id": "a_real_example_a_sample_ea_on_xauusd_in_the_mt5_strategy_tester",
+   "text": "A Real Example: A Sample EA On XAUUSD In The MT5 Strategy Tester",
+   "level": 3
+  },
+  {
+   "id": "which_modelling_mode_should_you_choose_the_5_mt5_modes",
+   "text": "Which Modelling Mode Should You Choose? The 5 MT5 Modes",
+   "level": 2
+  },
+  {
+   "id": "history_quality_do_not_run_on_missing_data",
+   "text": "History Quality: Do Not Run On Missing Data",
+   "level": 3
+  },
+  {
+   "id": "how_to_read_a_backtest_report_a_real_xauusd_example",
+   "text": "How To Read A Backtest Report: A Real XAUUSD Example",
+   "level": 2
+  },
+  {
+   "id": "profit_factor_expected_payoff_and_recovery_factor",
+   "text": "Profit Factor, Expected Payoff And Recovery Factor",
+   "level": 3
+  },
+  {
+   "id": "a_low_win_rate_can_still_be_profitable_read_both_sides",
+   "text": "A Low Win Rate Can Still Be Profitable: Read Both Sides",
+   "level": 3
+  },
+  {
+   "id": "drawdown_a_more_important_number_than_profit",
+   "text": "Drawdown: A More Important Number Than Profit",
+   "level": 3
+  },
+  {
+   "id": "a_small_sample_23_trades_prove_very_little",
+   "text": "A Small Sample: 23 Trades Prove Very Little",
+   "level": 3
+  },
+  {
+   "id": "overfitting_in_backtesting_and_forward_tests_why_a_great_result_can_still_fail",
+   "text": "Overfitting In Backtesting And Forward Tests: Why A Great Result Can Still Fail",
+   "level": 2
+  },
+  {
+   "id": "forward_test_vs_backtest_what_the_forward_setting_does",
+   "text": "Forward Test Vs Backtest: What The Forward Setting Does",
+   "level": 3
+  },
+  {
+   "id": "7_common_backtesting_mistakes_to_avoid",
+   "text": "7 Common Backtesting Mistakes To Avoid",
+   "level": 2
+  },
+  {
+   "id": "from_backtest_to_demo_and_a_live_account",
+   "text": "From Backtest To Demo And A Live Account",
+   "level": 2
+  },
+  {
+   "id": "frequently_asked_questions_faq_about_backtesting_eas_in_mt5",
+   "text": "Frequently Asked Questions (FAQ) About Backtesting EAs In MT5",
+   "level": 2
+  },
+  {
+   "id": "is_a_backtest_accurate",
+   "text": "Is A Backtest Accurate?",
+   "level": 3
+  },
+  {
+   "id": "how_many_years_of_data_is_enough",
+   "text": "How Many Years Of Data Is Enough?",
+   "level": 3
+  },
+  {
+   "id": "does_a_great_backtest_mean_the_ea_will_profit",
+   "text": "Does A Great Backtest Mean The EA Will Profit?",
+   "level": 3
+  },
+  {
+   "id": "conclusion_what_backtesting_can_and_cannot_tell_you",
+   "text": "Conclusion: What Backtesting Can And Cannot Tell You",
+   "level": 2
+  }
+ ],
+ "html": "<p>An EA can draw a smooth, rising equity curve on historical data and still lose money in its first week on a live account. The usual cause is not the robot itself but how it was tested: the wrong modelling mode, too little data, or a single profit number taken at face value.</p>\n<p>This guide covers <strong>how to backtest an EA in MT5</strong> from concept to practice. You will see how the <strong>MT5 Strategy Tester</strong> works, which modelling mode fits which robot, how to read a real report from a gold run, and when a pretty result is just <strong>overfitting in backtesting</strong>.</p>\n<p>In this article, BackComTrader walks through the concept, the setup, the modelling modes, the report, forward testing and the most common mistakes before a robot moves to a demo account.</p>\n<h2 id=\"what_is_backtesting_testing_a_strategy_on_past_data\">What Is Backtesting? Testing A Strategy On Past Data</h2>\n<figure><img src=\"/assets/img/posts/media/2026/11/what-is-backtesting-vs-forward-test-vs-demo.webp\" alt=\"What is backtesting and how it differs from forward testing and demo: a rewinding hourglass, a telescope and a tablet for three ways to test a strategy\" width=\"1920\" height=\"1080\" loading=\"lazy\" decoding=\"async\"><figcaption>What Is Backtesting? Testing A Strategy On Past Data</figcaption></figure>\n<p><strong>Backtesting</strong> means running a trading strategy on price data that has already happened, to see how the rules would have performed at the time. The strategy can be a hand-written rule set or an EA, an automated robot that follows a fixed algorithm.</p>\n<p>The key point is that a backtest does not predict the future. It answers a narrower question: over the chosen history, with the assumed spread, delay and starting capital, does this rule set behave the way its author claims?</p>\n<p>Traders use backtesting for three jobs:</p>\n<ul><li>Filtering out ideas that lose even under ideal conditions.</li><li>Measuring the maximum drawdown before real money is at stake.</li><li>Checking that an EA does what its description says.</li></ul>\n<p>An EA that fails a backtest has no reason to run live. Passing is only a necessary condition, never a sufficient one. If you are new to robots, start with <a href=\"/en/what-is-a-forex-expert-advisor\">what a Forex Expert Advisor is</a>.</p>\n<h3 id=\"backtest_forward_test_and_demo_what_each_one_answers\">Backtest, Forward Test And Demo: What Each One Answers</h3>\n<p>These three steps are often lumped together, yet each answers a different question:</p>\n<ol><li><strong>Backtest:</strong> runs on past data in minutes and asks whether the idea is logical.</li><li><strong>Forward test:</strong> runs on a data segment the EA was never optimised on and asks whether results repeat out of sample.</li><li><strong>Demo:</strong> runs in real time on a virtual account for a few weeks and asks how the EA copes with live prices, spreads and delays.</li></ol>\n<h2 id=\"how_to_backtest_an_ea_in_mt5_with_the_strategy_tester\">How To Backtest An EA In MT5 With The Strategy Tester</h2>\n<figure><img src=\"/assets/img/posts/media/2026/11/how-to-backtest-ea-mt5-strategy-tester-settings-2.webp\" alt=\"How to backtest an EA in MT5 with the Strategy Tester: Settings tab with the EA, XAUUSD symbol, H1 timeframe, date range and starting deposit\" width=\"1920\" height=\"1080\" loading=\"lazy\" decoding=\"async\"><figcaption>Exness MT5 interface — Strategy Tester Settings tab</figcaption></figure>\n<p>The <strong>MT5 Strategy Tester</strong> is the built-in testing module of MetaTrader 5. It runs an EA on historical data without placing a single real order. Traders open it by right-clicking an EA in the Navigator and choosing Test.</p>\n<p>The settings panel has these main fields:</p>\n<ol><li><strong>Expert:</strong> the EA to test.</li><li><strong>Symbol and timeframe:</strong> the main chart for the run, for example XAUUSD on H1.</li><li><strong>Date:</strong> a preset range, or Custom period with your own start and end dates.</li><li><strong>Forward:</strong> leave it at No for a plain backtest, or pick 1/2, 1/3, 1/4 to reserve the final part of the range for a forward test.</li><li><strong>Delays:</strong> emulates execution delay to reproduce slippage and requotes.</li><li><strong>Modelling:</strong> how price is simulated, which decides accuracy.</li><li><strong>Deposit and leverage:</strong> starting capital and leverage.</li><li><strong>Optimization:</strong> switch it off when running a single parameter set.</li></ol>\n<p>According to the MetaTrader 5 documentation, a test starts at 00:00 on the first date and the end date itself is excluded. The tester also downloads at least 100 extra bars before the start date so the EA has data for its indicators.</p>\n<p>Direct reference: <a href=\"https://www.metatrader5.com/en/terminal/help/algotrading/testing\">the official MetaTrader 5 guide to testing Expert Advisors</a>, checked on 9 November 2026.</p>\n<h3 id=\"a_real_example_a_sample_ea_on_xauusd_in_the_mt5_strategy_tester\">A Real Example: A Sample EA On XAUUSD In The MT5 Strategy Tester</h3>\n<p>This example runs the Strategy Tester in MetaTrader 5 on an Exness server. The EA is the sample that ships with MetaTrader 5, run with default parameters. It illustrates the steps only and is not a trading recommendation.</p>\n<p>The settings for this run are:</p>\n<ul><li><strong>Expert:</strong> Examples\\Moving Average\\Moving Average.ex5.</li><li><strong>Symbol:</strong> XAUUSDm on H1.</li><li><strong>Date:</strong> Custom period, 2026.10.09 to 2026.11.08.</li><li><strong>Forward:</strong> No.</li><li><strong>Delays:</strong> Zero latency, ideal execution.</li><li><strong>Modelling:</strong> 1 minute OHLC.</li><li><strong>Deposit:</strong> 10,000 USD with 1:100 leverage.</li><li><strong>Optimization:</strong> Disabled.</li></ul>\n<p>After you press Start, results appear in the Backtest and Graph tabs of the Strategy Tester. The next section explains why the Modelling field matters more than newcomers expect.</p>\n<h2 id=\"which_modelling_mode_should_you_choose_the_5_mt5_modes\">Which Modelling Mode Should You Choose? The 5 MT5 Modes</h2>\n<p><strong>Modelling mode</strong> is how the tester rebuilds price movement inside each candle. The more detailed the mode, the closer the result to reality, but the longer the run and the more data it needs.</p>\n<div data-block=\"table\"><table><thead><tr><th>Mode</th><th>How it simulates</th><th>Use it when</th></tr></thead><tbody><tr><td><strong>Every tick</strong></td><td>Simulates every tick</td><td>The EA trades on ticks and needs high accuracy</td></tr><tr><td><strong>Every tick based on real ticks</strong></td><td>Uses real ticks stored by the broker, no simulation</td><td>A final check before moving to demo</td></tr><tr><td><strong>1 minute OHLC</strong></td><td>Emulates only Open, High, Low and Close of each minute</td><td>A quick check for EAs that work on candles</td></tr><tr><td><strong>Open prices only</strong></td><td>Uses only the candle's opening price</td><td>The EA decides only when a new candle forms</td></tr><tr><td><strong>Math calculations</strong></td><td>Downloads no history and only runs calculations</td><td>Testing an algorithm, not judging profit</td></tr></tbody></table>\n</div>\n<p><strong>Modelling modes as described in the MetaTrader 5 documentation on 9 November 2026. Features can change between versions, so check them again in your own MT5 build.</strong></p>\n<p>The rule of thumb is simple. An EA that decides only on candle close can use Open prices only to screen ideas. A scalping EA, or one with a tight stop loss that depends on movement inside the candle, needs Every tick, ideally on real ticks.</p>\n<h3 id=\"history_quality_do_not_run_on_missing_data\">History Quality: Do Not Run On Missing Data</h3>\n<p>The report includes a <strong>History Quality</strong> line showing the share of correct one-minute data against incorrect data or gaps. According to the MetaTrader 5 documentation, data segments with quality below 50% are shown in red. Low-quality data makes both good and bad results unreliable.</p>\n<h2 id=\"how_to_read_a_backtest_report_a_real_xauusd_example\">How To Read A Backtest Report: A Real XAUUSD Example</h2>\n<figure><img src=\"/assets/img/posts/media/2026/11/read-backtest-report-xauusd-mt5-2.webp\" alt=\"Reading an EA backtest report in MT5 on XAUUSD: net profit, profit factor, maximal drawdown and total trades in the Backtest tab\" width=\"1920\" height=\"1080\" loading=\"lazy\" decoding=\"async\"><figcaption>Exness MT5 interface — Strategy Tester Backtest tab</figcaption></figure>\n<p>The <strong>backtest report</strong> sits in the Backtest tab of the Strategy Tester and collects every figure from the run. Beginners tend to look only at Total Net Profit, yet the risk metrics tell you whether the equity curve could survive on a live account.</p>\n<p>The table below shows the result of the run above. The three groups worth reading first are profit, drawdown and trade count.</p>\n<div data-block=\"table\"><table><thead><tr><th>Metric</th><th>Value</th><th>Meaning</th></tr></thead><tbody><tr><td><strong>History Quality</strong></td><td>100%</td><td>One-minute data complete and correct</td></tr><tr><td><strong>Total Net Profit</strong></td><td>429.28 USD</td><td>Net gain on a 10,000 USD deposit</td></tr><tr><td><strong>Profit Factor</strong></td><td>1.57</td><td>Gross Profit 1,185.35 divided by Gross Loss 756.07</td></tr><tr><td><strong>Balance Drawdown Maximal</strong></td><td>339.62 USD (3.40%)</td><td>Largest balance drop, closed trades only</td></tr><tr><td><strong>Equity Drawdown Maximal</strong></td><td>679.87 USD (6.24%)</td><td>Largest drop including open trades</td></tr><tr><td><strong>Recovery Factor</strong></td><td>0.63</td><td>Net profit divided by drawdown</td></tr><tr><td><strong>Total Trades</strong></td><td>23</td><td>Trades over 30 days</td></tr><tr><td><strong>Profit Trades</strong></td><td>5 (21.74%)</td><td>Share of winning trades</td></tr></tbody></table>\n</div>\n<p><strong>Figures from Exness MT5 on 9 November 2026, 1 minute OHLC mode, sample EA with default parameters. Past results do not represent future results.</strong></p>\n<h3 id=\"profit_factor_expected_payoff_and_recovery_factor\">Profit Factor, Expected Payoff And Recovery Factor</h3>\n<p>According to the MetaTrader 5 documentation, <strong>Profit Factor</strong> is gross profit divided by gross loss, and a value of 1 means the two are equal, so anything above 1 means gross profit is larger. In the example, 1,185.35 divided by 756.07 gives about 1.57.</p>\n<p><strong>Expected Payoff</strong> is the average expected gain per trade, here 18.66 USD. <strong>Recovery Factor</strong> is net profit divided by the maximum drawdown, showing how much the EA earned per unit of risk taken.</p>\n<p>A Recovery Factor of 0.63 means the net profit did not even cover the equity drawdown. That is a caution flag even though the Profit Factor looks decent.</p>\n<h3 id=\"a_low_win_rate_can_still_be_profitable_read_both_sides\">A Low Win Rate Can Still Be Profitable: Read Both Sides</h3>\n<p>Only 5 of 23 trades won, or 21.74%, yet the total is positive. Dividing the report figures shows an average winner of roughly 237 USD against an average loser of roughly 42 USD.</p>\n<p>That is why the <strong>win rate</strong> alone cannot judge a strategy. Read it together with the size of winners and losers instead of picking an EA because it advertises 80% winners.</p>\n<h3 id=\"drawdown_a_more_important_number_than_profit\">Drawdown: A More Important Number Than Profit</h3>\n<p>The report shows two kinds of <strong>drawdown</strong>, and they differ. Balance drawdown counts closed trades only, while equity drawdown includes open positions and therefore reflects the real dip more closely.</p>\n<p>The example has a balance drawdown of 3.40% but an equity drawdown of 6.24%. When judging what an account can endure, use the larger figure. The guide to <a href=\"/en/what-is-drawdown-in-trading-formula-recovery\">what drawdown is and how to calculate it</a> covers this in depth.</p>\n<h3 id=\"a_small_sample_23_trades_prove_very_little\">A Small Sample: 23 Trades Prove Very Little</h3>\n<p>The run contains only 23 trades in 30 days. The Sharpe Ratio shows 2.43, and the MetaTrader 5 documentation treats 1.0 or higher as good, but with a sample this small the number carries little statistical weight.</p>\n<p>This example only shows how a report is read; it does not judge the sample EA. A serious backtest needs a long history covering different market conditions and hundreds of trades.</p>\n<h2 id=\"overfitting_in_backtesting_and_forward_tests_why_a_great_result_can_still_fail\">Overfitting In Backtesting And Forward Tests: Why A Great Result Can Still Fail</h2>\n<figure><img src=\"/assets/img/posts/media/2026/11/overfitting-backtest-forward-test-key-and-lock.webp\" alt=\"Overfitting in backtesting: a key that fits its mould perfectly but cracks in a different lock, a metaphor for a great backtest that fails on new data\" width=\"1920\" height=\"1080\" loading=\"lazy\" decoding=\"async\"><figcaption>Overfitting In Backtesting And Forward Tests: Why A Great Result Can Still Fail</figcaption></figure>\n<p><strong>Overfitting</strong> happens when an EA's parameters are tuned so tightly to one stretch of history that it looks excellent there and fails on new data. It is the most common reason a robot that shines in a backtest loses on a live account.</p>\n<p>Optimisation, which tries many parameter sets, always carries this risk: test enough sets and one will look good by chance alone. Three signs give it away:</p>\n<ul><li>A tiny parameter change makes the result collapse.</li><li>Profit is concentrated in a few single trades.</li><li>The strategy works only in one market phase.</li></ul>\n<h3 id=\"forward_test_vs_backtest_what_the_forward_setting_does\">Forward Test Vs Backtest: What The Forward Setting Does</h3>\n<p>A <strong>forward test</strong> reruns the best optimisation results on a different period, one on which the parameters were never tuned. According to the MetaTrader 5 documentation, the feature exists to avoid parameters being fitted to a particular area of historical data.</p>\n<p>In the Forward field of the Strategy Tester you choose 1/2, 1/3, 1/4 or Custom, and the final part of the range is set aside for the forward run. The documentation also notes that the closer the backtest and forward results are, the more likely the EA is to perform well in real trading.</p>\n<p>Direct reference: <a href=\"https://www.metatrader5.com/en/terminal/help/algotrading/strategy_optimization\">the optimisation and forward testing section of the MetaTrader 5 guide</a>, checked on 9 November 2026.</p>\n<h2 id=\"7_common_backtesting_mistakes_to_avoid\">7 Common Backtesting Mistakes To Avoid</h2>\n<p>These mistakes repeat across many new traders, and most can be avoided with a quick check before you press Start.</p>\n<p><strong>1. Using too short a period.</strong> A few weeks or a few dozen trades cannot support a conclusion. Cover trending, ranging and volatile phases.</p>\n<p><strong>2. Using a rough mode for a price-sensitive EA.</strong> A scalping EA run on Open prices only will not give a realistic result.</p>\n<p><strong>3. Ignoring delay.</strong> Zero latency gives a more ideal outcome than reality. Try Random Delay or a fixed delay to see how much slippage the EA can take.</p>\n<p><strong>4. Not checking trading costs.</strong> Spread and fees eat into profit per trade, especially on short-term strategies. The guide to <a href=\"/en/what-is-forex-spread\">what the Forex spread is</a> helps you count this properly.</p>\n<p><strong>5. Optimising too many parameters at once.</strong> The more parameters you sweep, the higher the overfitting risk.</p>\n<p><strong>6. Looking only at net profit.</strong> Read drawdown, Profit Factor, trade count and the spread of wins and losses together.</p>\n<p><strong>7. Using a fixed lot unrelated to capital.</strong> A result on 10,000 USD does not transfer unchanged to a smaller account. Sizing lots by risk is covered in <a href=\"/en/forex-money-management-1-percent-rule-lot-size\">Forex money management and lot size</a>.</p>\n<h2 id=\"from_backtest_to_demo_and_a_live_account\">From Backtest To Demo And A Live Account</h2>\n<p>A passed backtest only lets an EA move on to real-time checks. A sensible workflow has four steps:</p>\n<ol><li>Backtest a long history with a suitable tick mode and check History Quality.</li><li>Forward test on data that was not optimised.</li><li>Run a demo for a few weeks to see spreads, slippage and how the EA behaves on live prices.</li><li>Go live with a small lot, increasing only while the numbers match the backtest.</li></ol>\n<p>To see the robots BackComTrader features, visit the <a href=\"/en/lamboea\">EA bot trade page</a> and backtest them yourself with the steps above before using them. Before choosing where to run an EA, check that the broker allows it. The <a href=\"/en/forex-brokers-for-ea-trading\">brokers for EA trading</a> comparison covers this. For prop trading, EA rules differ by firm, so see the <a href=\"/en/prop-firm-ea-trading-rules\">prop firm EA trading rules</a>.</p>\n<h2 id=\"frequently_asked_questions_faq_about_backtesting_eas_in_mt5\">Frequently Asked Questions (FAQ) About Backtesting EAs In MT5</h2>\n<div data-block=\"faq\"><details open><summary><h3 id=\"is_a_backtest_accurate\">Is A Backtest Accurate?</h3>\n</summary><div data-role=\"answer\"><p>Not completely. A backtest only simulates, and accuracy depends on the modelling mode, data quality and the assumptions about spread and delay. Treat the result as first evidence, then check further with a forward test and a demo.</p>\n</div>\n</details>\n<details><summary><h3 id=\"how_many_years_of_data_is_enough\">How Many Years Of Data Is Enough?</h3>\n</summary><div data-role=\"answer\"><p>There is no single threshold for every strategy. The data should cover different market phases and produce hundreds of trades. One month with 23 trades, as in the example above, only suits learning how to read a report.</p>\n</div>\n</details>\n<details><summary><h3 id=\"does_a_great_backtest_mean_the_ea_will_profit\">Does A Great Backtest Mean The EA Will Profit?</h3>\n</summary><div data-role=\"answer\"><p>No. A great backtest only shows the strategy once worked on the data that was run. Overfitting, real costs and changing markets can all shift the outcome, so run a forward test and a demo before using real money.</p>\n</div>\n</details>\n</div>\n<h2 id=\"conclusion_what_backtesting_can_and_cannot_tell_you\">Conclusion: What Backtesting Can And Cannot Tell You</h2>\n<p><strong>Backtesting</strong> is the step that removes weak ideas using past data, not proof of future profit. Traders should weigh three things together: data quality, modelling mode and risk metrics such as drawdown.</p>\n<p>The practical routine is to run enough data, read Profit Factor, Recovery Factor and the trade distribution, check overfitting with a forward test, then go through demo before committing capital. For the basics first, read <a href=\"/en/what-is-a-forex-expert-advisor\">what a Forex Expert Advisor is</a> and come back to practise in the Strategy Tester.</p>\n<blockquote><p><strong>Disclaimer:</strong> This content is compiled by BackComTrader for information only and is not investment advice, a trading recommendation or an assessment of any specific EA. The figures in the example come from one illustrative run of a sample EA; past results do not guarantee future results. Trading Forex and gold carries a risk of losing capital.</p>\n</blockquote>\n<aside data-block=\"top-brokers\" aria-label=\"Top Trusted Forex Brokers 2026\"><p data-role=\"badge\">★ Recommended</p>\n<p data-role=\"title\">Top Trusted Forex Brokers 2026</p>\n<ul><li><a href=\"https://go.backcom.io/exness\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/01/exness.webp\" alt=\"Exness\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Exness</strong><span data-role=\"rating\">4.9</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://go.backcom.io/xm\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/12/xm.webp\" alt=\"XM\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>XM</strong><span data-role=\"rating\">4.8</span><span data-role=\"label\">90% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://go.backcom.io/hfm\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/05/hfm.webp\" alt=\"HFM\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>HFM</strong><span data-role=\"rating\">4.7</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://go.backcom.io/vantage\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/03/idQAXq_VIl_logos.webp\" alt=\"Vantage\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Vantage</strong><span data-role=\"rating\">4.6</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://ic.com/?camp=95095\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/08/ICMarkets.webp\" alt=\"IC Markets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>IC Markets</strong><span data-role=\"rating\">4.6</span><span data-role=\"label\">$4 / lot Rebate</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://vtm.pro/la5-com/vi/0kpZyuRX\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/04/vtmarkets.webp\" alt=\"VTMarkets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>VTMarkets</strong><span data-role=\"rating\">4.5</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://go.backcom.io/ecmarkets\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/04/ec-markets.webp\" alt=\"ECMarkets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>ECMarkets</strong><span data-role=\"rating\">4.4</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://ultgo.com/la-com/ENGLISH/BX0KiiF3\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/12/ultima.webp\" alt=\"Ultima\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Ultima</strong><span data-role=\"rating\">4.4</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li></ul>\n</aside>",
+ "faq": [
+  {
+   "q": "Is A Backtest Accurate?",
+   "a": "Not completely. A backtest only simulates, and accuracy depends on the modelling mode, data quality and the assumptions about spread and delay. Treat the result as first evidence, then check further with a forward test and a demo."
+  },
+  {
+   "q": "How Many Years Of Data Is Enough?",
+   "a": "There is no single threshold for every strategy. The data should cover different market phases and produce hundreds of trades. One month with 23 trades, as in the example above, only suits learning how to read a report."
+  },
+  {
+   "q": "Does A Great Backtest Mean The EA Will Profit?",
+   "a": "No. A great backtest only shows the strategy once worked on the data that was run. Overfitting, real costs and changing markets can all shift the outcome, so run a forward test and a demo before using real money."
+  }
+ ],
+ "related": [
+  "sent-crypto-to-wrong-network-recovery",
+  "exness-account-opening-error-fixes",
+  "exness-deposit-and-withdrawal-time"
+ ],
+ "alternates": {
+  "vi": "/vi/backtest-la-gi-backtest-ea-mt5",
+  "en": "/en/how-to-backtest-an-ea-in-mt5"
+ },
+ "blocks": [
+  "faq",
+  "table",
+  "top-brokers"
+ ],
+ "source": "https://backcom.io/en/how-to-backtest-an-ea-in-mt5",
+ "listReadingMinutes": 13,
+ "images": [
+  "/assets/img/posts/media/2026/11/what-is-backtesting-vs-forward-test-vs-demo.webp",
+  "/assets/img/posts/media/2026/11/how-to-backtest-ea-mt5-strategy-tester-settings-2.webp",
+  "/assets/img/posts/media/2026/11/read-backtest-report-xauusd-mt5-2.webp",
+  "/assets/img/posts/media/2026/11/overfitting-backtest-forward-test-key-and-lock.webp",
+  "/assets/img/posts/uploads/2026/01/exness.webp",
+  "/assets/img/posts/uploads/2025/12/xm.webp",
+  "/assets/img/posts/uploads/2025/05/hfm.webp",
+  "/assets/img/posts/uploads/2026/03/idQAXq_VIl_logos.webp",
+  "/assets/img/posts/uploads/2026/08/ICMarkets.webp",
+  "/assets/img/posts/uploads/2026/04/vtmarkets.webp",
+  "/assets/img/posts/uploads/2026/04/ec-markets.webp",
+  "/assets/img/posts/uploads/2025/12/ultima.webp"
+ ]
+}

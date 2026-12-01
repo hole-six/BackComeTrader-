@@ -1,0 +1,150 @@
+{
+ "slug": "crypto-withdrawal-fees-explained",
+ "lang": "en",
+ "url": "/en/crypto-withdrawal-fees-explained",
+ "title": "Crypto Withdrawal Fees Explained: Network Fees, Exchange Fees And How To Lower Them",
+ "seoTitle": "Crypto Withdrawal Fees: 7 Ways To Pay Less Per Transfer",
+ "description": "Crypto withdrawal fees explained: network fee vs withdrawal fee, minimum withdrawal, choosing a network for USDT and 7 ways to pay less on every transfer.",
+ "excerpt": "What you pay when you move crypto off an exchange, who actually receives the fee, why the same…",
+ "category": "knowledge",
+ "categoryName": "Trading Basics",
+ "categories": [
+  "knowledge",
+  "crypto"
+ ],
+ "tags": [
+  "Crypto"
+ ],
+ "author": "backcom",
+ "reviewer": "jack",
+ "published": "2026-11-14",
+ "updated": "2026-11-13",
+ "publishedAt": "2026-11-14T00:00:00+00:00",
+ "updatedAt": "2026-11-13T18:18:39+00:00",
+ "readingMinutes": 11,
+ "cover": "/assets/img/posts/media/2026/11/crypto-withdrawal-fees-explained-cover-2.webp",
+ "coverAlt": "Crypto withdrawal fees explained: a glass crypto wallet with a glowing arrow and a coin split off as a fee on a black pedestal",
+ "coverCard": "/assets/img/posts/media/2026/11/crypto-withdrawal-fees-explained-cover-2-card.webp",
+ "summaryLabel": "Summary",
+ "summary": "Crypto withdrawal fees are the charge for sending coins from an exchange onto a blockchain, usually the exchange's estimate of the network fee paid to miners or validators rather than to the exchange. The same token can cost very different amounts by network and at busy times, so compare networks and minimums first.",
+ "toc": [
+  {
+   "id": "what_are_crypto_withdrawal_fees",
+   "text": "What Are Crypto Withdrawal Fees?",
+   "level": 2
+  },
+  {
+   "id": "network_fee_vs_withdrawal_fee_what_is_the_difference",
+   "text": "Network Fee Vs Withdrawal Fee: What Is The Difference?",
+   "level": 2
+  },
+  {
+   "id": "exchange_withdrawal_fee_what_you_actually_pay",
+   "text": "Exchange Withdrawal Fee: What You Actually Pay",
+   "level": 2
+  },
+  {
+   "id": "a_worked_example_with_illustrative_numbers",
+   "text": "A Worked Example With Illustrative Numbers",
+   "level": 3
+  },
+  {
+   "id": "minimum_withdrawal_crypto_exchanges_set_and_why",
+   "text": "Minimum Withdrawal Crypto Exchanges Set, And Why",
+   "level": 2
+  },
+  {
+   "id": "cheapest_network_to_withdraw_usdt_how_to_compare",
+   "text": "Cheapest Network To Withdraw USDT: How To Compare",
+   "level": 2
+  },
+  {
+   "id": "wrong_network_missing_memos_and_other_costly_mistakes",
+   "text": "Wrong Network, Missing Memos And Other Costly Mistakes",
+   "level": 2
+  },
+  {
+   "id": "how_to_lower_your_crypto_withdrawal_fees",
+   "text": "How To Lower Your Crypto Withdrawal Fees",
+   "level": 2
+  },
+  {
+   "id": "frequently_asked_questions_faq_about_crypto_withdrawal_fees",
+   "text": "Frequently Asked Questions (FAQ) About Crypto Withdrawal Fees",
+   "level": 2
+  },
+  {
+   "id": "does_the_exchange_keep_the_withdrawal_fee",
+   "text": "Does The Exchange Keep The Withdrawal Fee?",
+   "level": 3
+  },
+  {
+   "id": "why_did_my_withdrawal_fee_change_since_yesterday",
+   "text": "Why Did My Withdrawal Fee Change Since Yesterday?",
+   "level": 3
+  },
+  {
+   "id": "do_exchanges_charge_a_fee_to_deposit_crypto",
+   "text": "Do Exchanges Charge A Fee To Deposit Crypto?",
+   "level": 3
+  },
+  {
+   "id": "can_i_get_my_money_back_if_i_chose_the_wrong_network",
+   "text": "Can I Get My Money Back If I Chose The Wrong Network?",
+   "level": 3
+  },
+  {
+   "id": "conclusion_check_the_fee_before_you_confirm_not_after",
+   "text": "Conclusion: Check The Fee Before You Confirm, Not After",
+   "level": 2
+  }
+ ],
+ "html": "<p><strong>Crypto withdrawal fees</strong> are the charges you pay when you move coins from an exchange account to an outside wallet or another platform. They look small on the confirmation screen, but they repeat every time you transfer, and they depend on the coin, the network and the amount more than most beginners expect. In this article, BackComTrader explains what you are really paying for, how a network fee differs from the fee the exchange shows, why minimums exist, and how to compare networks before you confirm. All amounts below are illustrative unless a source is named.</p>\n<h2 id=\"what_are_crypto_withdrawal_fees\">What Are Crypto Withdrawal Fees?</h2>\n<p><strong>Crypto withdrawal fees</strong> are the cost of sending an asset out of an exchange onto a blockchain. Unlike a trading fee, which depends on your order, a withdrawal fee depends on the <strong>network</strong> the coin travels over and how busy that network is at the moment.</p>\n<p>Most exchanges charge nothing to deposit. Binance, for example, states on its <a href=\"https://www.binance.com/en/fee/cryptoFee\">fee page</a> that it does not charge deposit fees, while each withdrawal carries a flat fee that covers the cost of moving the asset off the platform. The same page says the rate is set by the blockchain network and can fluctuate without notice.</p>\n<p>Three things decide what you pay:</p>\n<ul><li><strong>The coin and its network:</strong> the same token can exist on several chains, each with its own <strong>cost</strong>.</li><li><strong>Network demand:</strong> fees <strong>rise when many people transact</strong> at once and fall when activity is quiet.</li><li><strong>The exchange's own rules:</strong> each platform sets <strong>minimum amounts</strong> and decides how it passes the cost on.</li></ul>\n<p>If you are new to the market itself, our <a href=\"/en/what-is-crypto-beginner-guide\">beginner guide to crypto</a> covers the basics first.</p>\n<h2 id=\"network_fee_vs_withdrawal_fee_what_is_the_difference\">Network Fee Vs Withdrawal Fee: What Is The Difference?</h2>\n<figure><img src=\"/assets/img/posts/media/2026/11/network-fee-vs-withdrawal-fee-crypto.webp\" alt=\"Network fee vs withdrawal fee in crypto: a glowing blockchain chain on the left and a receipt printer showing the exchange-quoted fee on the right\" width=\"1920\" height=\"1080\" loading=\"lazy\" decoding=\"async\"><figcaption>Network Fee Vs Withdrawal Fee: What Is The Difference?</figcaption></figure>\n<p>A <strong>network fee</strong> (also called a gas fee) is what the blockchain charges to process a transaction, while the <strong>withdrawal fee</strong> is the amount the exchange shows and deducts for sending your coins. In practice the withdrawal fee is the exchange's estimate of the network fee, quoted as one number.</p>\n<p>Binance's support article on <a href=\"https://www.binance.com/en/support/faq/d9ff84dccc24423cbe6d59859d86afe3\">crypto withdrawal fees</a> says the fee is not paid to Binance but to miners or validators, and that it is based on an estimate of network transaction fees. Its guide to <a href=\"https://www.binance.com/en/support/faq/detail/daa7138d192646829b8fe2a1ba0fef59\">network fees</a> adds that none of the network fee goes to the exchange and that the amount is dynamic. Other platforms may structure the charge differently, so read the breakdown on your own withdrawal screen.</p>\n<p>Here is why the network side moves so much:</p>\n<ul><li><strong>Ethereum and other EVM chains:</strong> according to <a href=\"https://ethereum.org/developers/docs/gas/\">ethereum.org</a>, the fee equals units of gas used multiplied by the base fee plus the priority fee. A plain ETH transfer needs 21,000 units of gas, so a 10 gwei base fee plus a 2 gwei tip costs 21,000 × 12 = 252,000 gwei, or 0.000252 ETH. When demand is high, users offer larger tips to be included first.</li><li><strong>TRON:</strong> Binance explains that TRON uses a resource model of bandwidth and energy rather than bidding. If your account lacks bandwidth or energy, the transfer burns TRX instead. Binance notes that one token transfer may cost 0.5 TRX and another 25 TRX, depending on whether the token's contract creator covers part of the energy cost.</li><li><strong>Bitcoin:</strong> according to the <a href=\"https://developer.bitcoin.org/devguide/transactions.html\">Bitcoin developer guide</a>, transactions pay fees based on the total byte size of the signed transaction, so the amount you send does not set the fee by itself, and fees per byte rise as demand for block space increases.</li></ul>\n<p><strong>Withdrawal fee ≈ Network cost estimated by the exchange</strong></p>\n<p>Read that line as a rule of thumb: the label on the screen is the exchange's price for the trip, and the trip itself is priced by the chain.</p>\n<h2 id=\"exchange_withdrawal_fee_what_you_actually_pay\">Exchange Withdrawal Fee: What You Actually Pay</h2>\n<figure><img src=\"/assets/img/posts/media/2026/11/exchange-withdrawal-fee-crypto-what-you-pay.webp\" alt=\"Crypto withdrawal fees example: a flat 1 USDT exchange withdrawal fee is 2.00% of a 50 USDT withdrawal but only 0.02% of a 5,000 USDT withdrawal\" width=\"1920\" height=\"1080\" loading=\"lazy\" decoding=\"async\"><figcaption>Exchange Withdrawal Fee: What You Actually Pay</figcaption></figure>\n<p>An <strong>exchange withdrawal fee</strong> is usually a fixed amount per request, shown in the coin you are sending, not a percentage of the amount. That has one important effect: a flat fee hurts small transfers far more than large ones.</p>\n<p>Because the figure changes with network conditions, any fixed number printed in an article goes stale quickly. Binance's fee page directs users to the withdrawal page of each asset for the latest data. Treat the number on that screen, on the day you send, as the only reliable one.</p>\n<h3 id=\"a_worked_example_with_illustrative_numbers\">A Worked Example With Illustrative Numbers</h3>\n<p>Assume a flat fee of 1 USDT per withdrawal. The numbers are invented to show the effect, not to quote any exchange.</p>\n<div data-block=\"table\"><table><thead><tr><th>Amount sent</th><th>Flat fee</th><th>Fee as a share of the transfer</th><th>You receive</th></tr></thead><tbody><tr><td>50 USDT</td><td>1 USDT</td><td>2.00%</td><td>49 USDT</td></tr><tr><td>500 USDT</td><td>1 USDT</td><td>0.20%</td><td>499 USDT</td></tr><tr><td>5,000 USDT</td><td>1 USDT</td><td>0.02%</td><td>4,999 USDT</td></tr></tbody></table>\n</div>\n<p><em>This table uses simplified assumptions for teaching. Whether the fee is deducted from the amount or added on top depends on the exchange, so check the preview before confirming.</em></p>\n<p>The same flat fee takes <strong>2% of a small transfer</strong> and <strong>0.02% of a large one</strong>. Splitting a larger sum into several withdrawals multiplies the cost: three withdrawals of 500 USDT pay <strong>3 USDT in total</strong>, while one withdrawal of 1,500 USDT pays <strong>1 USDT</strong>.</p>\n<p>If you also trade on the platform, withdrawal costs sit next to trading costs, so it helps to understand <a href=\"/en/maker-vs-taker-fees-crypto\">maker and taker fees</a> as well. Withdrawal fees are charged on transfers, never on trades.</p>\n<h2 id=\"minimum_withdrawal_crypto_exchanges_set_and_why\">Minimum Withdrawal Crypto Exchanges Set, And Why</h2>\n<p>The <strong>minimum withdrawal</strong> is the smallest amount an exchange lets you request for a given coin and network. Binance's support article states that each coin has a minimum and that if the amount is too little you will not be able to request a withdrawal.</p>\n<p>Minimums exist because moving a tiny amount would cost more than it is worth. The fee is roughly fixed, so a transfer smaller than the fee would leave you with nothing or less. Three practical points follow:</p>\n<ul><li><strong>Minimums differ by coin and by network.</strong> The figure for one chain does <strong>not carry over</strong> to another chain for the same token.</li><li><strong>Small leftovers can become stuck.</strong> If a remaining balance is <strong>below the minimum</strong>, you may not be able to withdraw it until you add more or trade it into another asset.</li><li><strong>A fee plus a minimum can eat a small balance.</strong> Check <strong>both numbers</strong> before you convert to a coin you plan to move.</li></ul>\n<p>Look up the minimum on the withdrawal page for the exact asset and chain you intend to use, because the page shows current values.</p>\n<h2 id=\"cheapest_network_to_withdraw_usdt_how_to_compare\">Cheapest Network To Withdraw USDT: How To Compare</h2>\n<figure><img src=\"/assets/img/posts/media/2026/11/cheapest-network-to-withdraw-usdt-compare.webp\" alt=\"Cheapest network to withdraw USDT: four steps to compare fees, check network support, confirm speed and recheck before sending\" width=\"1920\" height=\"1080\" loading=\"lazy\" decoding=\"async\"><figcaption>Cheapest Network To Withdraw USDT: How To Compare</figcaption></figure>\n<p>The <strong>cheapest network to withdraw USDT</strong> is the chain that gives the lowest total cost for your transfer and that the receiving side supports. USDT exists on several networks, and the fee shown for each can differ by a large multiple, so this is the single biggest saving most people can make. For background on how the token works, see our guide to <a href=\"/en/what-is-a-stablecoin\">what a stablecoin is</a>.</p>\n<p>Use this checklist instead of trusting a ranking from an old article:</p>\n<ul><li><strong>Open the withdrawal screen and select USDT.</strong> The exchange lists each supported network with its own <strong>fee and minimum</strong>.</li><li><strong>Compare the fee on at least two networks.</strong> Congested networks cost more at busy times, so the <strong>cheaper option can change day to day</strong>.</li><li><strong>Confirm the receiving platform accepts that exact network.</strong> A cheap route is useless if the destination does not support it.</li><li><strong>Confirm the speed you need.</strong> Some chains confirm faster than others, and a cheap but slow route may not suit a time-sensitive transfer.</li></ul>\n<p>A network that is cheapest this week can be more expensive next week. That is why a <strong>fixed \"best network\" claim</strong> cannot be trusted for long. If you move USDT to a forex broker, our checklist on <a href=\"/en/deposit-usdt-to-a-forex-broker\">depositing USDT to a forex broker</a> lists the checks to run on the receiving side.</p>\n<h2 id=\"wrong_network_missing_memos_and_other_costly_mistakes\">Wrong Network, Missing Memos And Other Costly Mistakes</h2>\n<figure><img src=\"/assets/img/posts/media/2026/11/wrong-network-missing-memo-crypto-withdrawal-mistakes.webp\" alt=\"Costly crypto withdrawal mistakes: wrong network, missing memo, third-party transfers and why to send a test transfer first\" width=\"1920\" height=\"1080\" loading=\"lazy\" decoding=\"async\"><figcaption>Wrong Network, Missing Memos And Other Costly Mistakes</figcaption></figure>\n<p>The most expensive withdrawal is the one sent to the wrong place. Binance warns that if you select the wrong network your funds might be lost and cannot be recovered.</p>\n<p>Common mistakes and what they can cost:</p>\n<ul><li><strong>Choosing a network the destination does not support:</strong> the coins may never arrive, or arrive on a chain you cannot access.</li><li><strong>Leaving out a memo or tag:</strong> some assets need a memo to identify your account. Binance's <a href=\"https://www.binance.com/en/support/faq/40b87335db904481888ef406b105442b\">tag and memo recovery</a> page says retrieval fees equal the transaction fee of the crypto, and that if the memo you entered belongs to another user, the deposit may go to that account and Binance cannot help.</li><li><strong>Sending on after the funds left the exchange:</strong> once tokens move to a third-party platform, Binance says it can no longer help recover them.</li></ul>\n<p>Recovery is never guaranteed and often costs a fee. Prevention is cheaper, which is why a small test transfer is common practice for a large first withdrawal. If you cash out through P2P instead of an on-chain withdrawal, our guide to <a href=\"/en/binance-deposit-and-withdrawal-p2p\">Binance deposit and withdrawal via P2P</a> covers the safety rules. For account-level protection, our checklist on <a href=\"/en/binance-account-security-checklist\">Binance account security</a> covers settings such as withdrawal whitelists.</p>\n<h2 id=\"how_to_lower_your_crypto_withdrawal_fees\">How To Lower Your Crypto Withdrawal Fees</h2>\n<p>You cannot negotiate the network's price, but you can control when, how much and where you withdraw. Use these steps:</p>\n<ol><li><strong>Withdraw less often, in larger amounts.</strong> A flat fee is a smaller share of a bigger transfer.</li><li><strong>Compare networks on the withdrawal screen.</strong> Pick the lowest fee among the chains your destination supports.</li><li><strong>Avoid peak congestion when you can.</strong> Fees on busy chains rise with demand, so a quiet period can cost less if the transfer is not urgent.</li><li><strong>Check the minimum before you convert.</strong> Do not end up with a balance below the minimum.</li><li><strong>Keep a small buffer of the network's native coin when you self-custody.</strong> Moving tokens later from your own wallet requires gas in that chain's coin, such as ETH or TRX.</li><li><strong>Send a test amount first.</strong> The fee on a small test is a cheap price for confirming address, network and memo.</li><li><strong>Keep funds on the destination you will use.</strong> If you plan to trade or hold on one platform, consider whether you need to move the money at all.</li></ol>\n<p>Not every step suits every situation. A time-sensitive transfer may justify a higher fee, and a first transfer to a new address should favour safety over price.</p>\n<h2 id=\"frequently_asked_questions_faq_about_crypto_withdrawal_fees\">Frequently Asked Questions (FAQ) About Crypto Withdrawal Fees</h2>\n<div data-block=\"faq\"><details open><summary><h3 id=\"does_the_exchange_keep_the_withdrawal_fee\">Does The Exchange Keep The Withdrawal Fee?</h3>\n</summary><div data-role=\"answer\"><p>Not for the network part. Binance's support pages state that the fee is paid to miners or validators and that none of the network fee goes to the exchange. Policies can differ between platforms, so read the fee breakdown shown before you confirm.</p>\n</div>\n</details>\n<details><summary><h3 id=\"why_did_my_withdrawal_fee_change_since_yesterday\">Why Did My Withdrawal Fee Change Since Yesterday?</h3>\n</summary><div data-role=\"answer\"><p>Withdrawal fees follow network conditions. Binance says the amount is an estimate that can fluctuate without notice because of factors such as congestion. A busy chain produces a higher fee, and a quiet chain a lower one, so always read the figure on the day you send.</p>\n</div>\n</details>\n<details><summary><h3 id=\"do_exchanges_charge_a_fee_to_deposit_crypto\">Do Exchanges Charge A Fee To Deposit Crypto?</h3>\n</summary><div data-role=\"answer\"><p>Often not. Binance states on its fee page that it does not charge deposit fees. If you move funds in from another platform, you still pay that sending platform's withdrawal fee, so the <strong>cost of the whole transfer sits on the sending side</strong>.</p>\n</div>\n</details>\n<details><summary><h3 id=\"can_i_get_my_money_back_if_i_chose_the_wrong_network\">Can I Get My Money Back If I Chose The Wrong Network?</h3>\n</summary><div data-role=\"answer\"><p>Sometimes, but not reliably. Binance says that a wrong network can mean funds are lost and cannot be recovered, and its recovery tools apply only in specific cases and carry a fee. Prevention, such as a small test transfer, is the safer approach.</p>\n</div>\n</details>\n</div>\n<h2 id=\"conclusion_check_the_fee_before_you_confirm_not_after\">Conclusion: Check The Fee Before You Confirm, Not After</h2>\n<p><strong>Crypto withdrawal fees</strong> are mostly the blockchain's price, passed on by the exchange as a flat amount, and they matter most when your transfers are small or frequent. The three habits that save the most are to compare networks on the withdrawal screen, to withdraw in larger and fewer transfers, and to confirm the network and memo before sending anything. Next, see how trading costs add up in our guide to <a href=\"/en/calculate-crypto-futures-trading-fees\">calculating crypto futures trading fees</a>.</p>\n<blockquote><p><strong>Disclaimer:</strong> This content is compiled by BackComTrader for information only and is not investment advice. Fees, minimums and supported networks change often, so check the current figures on the platform before you transfer. Crypto assets are volatile and carry risk of loss.</p>\n</blockquote>\n<aside data-block=\"top-brokers\" aria-label=\"Top Trusted Forex Brokers 2026\"><p data-role=\"badge\">★ Recommended</p>\n<p data-role=\"title\">Top Trusted Forex Brokers 2026</p>\n<ul><li><a href=\"https://go.backcom.io/exness\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/01/exness.webp\" alt=\"Exness\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Exness</strong><span data-role=\"rating\">4.9</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://go.backcom.io/xm\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/12/xm.webp\" alt=\"XM\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>XM</strong><span data-role=\"rating\">4.8</span><span data-role=\"label\">90% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://go.backcom.io/hfm\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/05/hfm.webp\" alt=\"HFM\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>HFM</strong><span data-role=\"rating\">4.7</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://go.backcom.io/vantage\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/03/idQAXq_VIl_logos.webp\" alt=\"Vantage\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Vantage</strong><span data-role=\"rating\">4.6</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://ic.com/?camp=95095\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/08/ICMarkets.webp\" alt=\"IC Markets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>IC Markets</strong><span data-role=\"rating\">4.6</span><span data-role=\"label\">$4 / lot Rebate</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://vtm.pro/la5-com/vi/0kpZyuRX\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/04/vtmarkets.webp\" alt=\"VTMarkets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>VTMarkets</strong><span data-role=\"rating\">4.5</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://go.backcom.io/ecmarkets\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/04/ec-markets.webp\" alt=\"ECMarkets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>ECMarkets</strong><span data-role=\"rating\">4.4</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://ultgo.com/la-com/ENGLISH/BX0KiiF3\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/12/ultima.webp\" alt=\"Ultima\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Ultima</strong><span data-role=\"rating\">4.4</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li></ul>\n</aside>",
+ "faq": [
+  {
+   "q": "Does The Exchange Keep The Withdrawal Fee?",
+   "a": "Not for the network part. Binance's support pages state that the fee is paid to miners or validators and that none of the network fee goes to the exchange. Policies can differ between platforms, so read the fee breakdown shown before you confirm."
+  },
+  {
+   "q": "Why Did My Withdrawal Fee Change Since Yesterday?",
+   "a": "Withdrawal fees follow network conditions. Binance says the amount is an estimate that can fluctuate without notice because of factors such as congestion. A busy chain produces a higher fee, and a quiet chain a lower one, so always read the figure on the day you send."
+  },
+  {
+   "q": "Do Exchanges Charge A Fee To Deposit Crypto?",
+   "a": "Often not. Binance states on its fee page that it does not charge deposit fees. If you move funds in from another platform, you still pay that sending platform's withdrawal fee, so the cost of the whole transfer sits on the sending side."
+  },
+  {
+   "q": "Can I Get My Money Back If I Chose The Wrong Network?",
+   "a": "Sometimes, but not reliably. Binance says that a wrong network can mean funds are lost and cannot be recovered, and its recovery tools apply only in specific cases and carry a fee. Prevention, such as a small test transfer, is the safer approach."
+  }
+ ],
+ "related": [
+  "average-entry-price-crypto-futures-formula",
+  "okx-funding-rate-schedule-formula",
+  "sideways-market-forex-spot-range-trade"
+ ],
+ "alternates": {
+  "en": "/en/crypto-withdrawal-fees-explained"
+ },
+ "blocks": [
+  "faq",
+  "table",
+  "top-brokers"
+ ],
+ "source": "https://backcom.io/en/crypto-withdrawal-fees-explained",
+ "listReadingMinutes": 11,
+ "images": [
+  "/assets/img/posts/media/2026/11/network-fee-vs-withdrawal-fee-crypto.webp",
+  "/assets/img/posts/media/2026/11/exchange-withdrawal-fee-crypto-what-you-pay.webp",
+  "/assets/img/posts/media/2026/11/cheapest-network-to-withdraw-usdt-compare.webp",
+  "/assets/img/posts/media/2026/11/wrong-network-missing-memo-crypto-withdrawal-mistakes.webp",
+  "/assets/img/posts/uploads/2026/01/exness.webp",
+  "/assets/img/posts/uploads/2025/12/xm.webp",
+  "/assets/img/posts/uploads/2025/05/hfm.webp",
+  "/assets/img/posts/uploads/2026/03/idQAXq_VIl_logos.webp",
+  "/assets/img/posts/uploads/2026/08/ICMarkets.webp",
+  "/assets/img/posts/uploads/2026/04/vtmarkets.webp",
+  "/assets/img/posts/uploads/2026/04/ec-markets.webp",
+  "/assets/img/posts/uploads/2025/12/ultima.webp"
+ ]
+}

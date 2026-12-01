@@ -1,0 +1,164 @@
+{
+ "slug": "bingx-vs-bitget-fees-comparison",
+ "lang": "en",
+ "url": "/en/bingx-vs-bitget-fees-comparison",
+ "title": "BingX Vs Bitget Fees: Maker, Taker And Perpetual Futures Rates Compared",
+ "seoTitle": "BingX Vs Bitget Fees: Which Costs Less In 2026?",
+ "description": "BingX vs Bitget fees compared: spot and futures maker/taker rates, VIP tiers, BGB discount and a worked cost example. Rates read 28 Nov 2026.",
+ "excerpt": "BingX and Bitget both start at 0.1% on spot, but their futures rates, VIP ladders and discounts differ.…",
+ "category": "reviews",
+ "categoryName": "Reviews",
+ "categories": [
+  "reviews",
+  "crypto"
+ ],
+ "tags": [
+  "Crypto"
+ ],
+ "author": "backcom",
+ "reviewer": "jack",
+ "published": "2026-11-29",
+ "updated": "2026-11-28",
+ "publishedAt": "2026-11-29T00:00:00+00:00",
+ "updatedAt": "2026-11-28T22:44:53+00:00",
+ "readingMinutes": 11,
+ "cover": "/assets/img/posts/media/2026/11/bingx-vs-bitget-fees-thumbnail.webp",
+ "coverAlt": "BingX vs Bitget fees compared: two glass blocks with the BingX and Bitget logos on a lime-lit black pedestal",
+ "coverCard": "/assets/img/posts/media/2026/11/bingx-vs-bitget-fees-thumbnail-card.webp",
+ "summaryLabel": "Summary",
+ "summary": "On the VIP 0 base schedules, BingX is slightly cheaper for futures takers at 0.05% against Bitget's 0.06%, while spot is tied at 0.1% unless you pay Bitget fees in BGB. The VIP ladders and your order mix change the answer as volume grows.",
+ "toc": [
+  {
+   "id": "bingx_vs_bitget_fees_at_a_glance",
+   "text": "BingX Vs Bitget Fees At A Glance",
+   "level": 2
+  },
+  {
+   "id": "bingx_vs_bitget_spot_fees_where_the_01_base_rate_starts_to_differ",
+   "text": "BingX Vs Bitget Spot Fees: Where The 0.1% Base Rate Starts To Differ",
+   "level": 2
+  },
+  {
+   "id": "bingx_vs_bitget_futures_fees_maker_and_taker_on_usdt-margined_perpetuals",
+   "text": "BingX Vs Bitget Futures Fees: Maker And Taker On USDT-Margined Perpetuals",
+   "level": 2
+  },
+  {
+   "id": "bitget_vs_bingx_maker_taker_rates_which_orders_pay_what",
+   "text": "Bitget Vs BingX Maker Taker Rates: Which Orders Pay What",
+   "level": 2
+  },
+  {
+   "id": "bingx_bitget_vip_fee_tiers_how_rates_fall_as_you_trade",
+   "text": "BingX Bitget VIP Fee Tiers: How Rates Fall As You Trade",
+   "level": 2
+  },
+  {
+   "id": "bingx_levels",
+   "text": "BingX Levels",
+   "level": 3
+  },
+  {
+   "id": "bitget_levels",
+   "text": "Bitget Levels",
+   "level": 3
+  },
+  {
+   "id": "worked_example_what_1000000_usdt_of_volume_costs",
+   "text": "Worked Example: What 1,000,000 USDT Of Volume Costs",
+   "level": 2
+  },
+  {
+   "id": "spot_trading",
+   "text": "Spot Trading",
+   "level": 3
+  },
+  {
+   "id": "futures_trading",
+   "text": "Futures Trading",
+   "level": 3
+  },
+  {
+   "id": "bingx_vs_bitget_fees_which_is_cheaper_and_where_rebates_change_the_picture",
+   "text": "BingX Vs Bitget Fees: Which Is Cheaper And Where Rebates Change The Picture",
+   "level": 2
+  },
+  {
+   "id": "frequently_asked_questions_faq_about_bingx_vs_bitget_fees",
+   "text": "Frequently Asked Questions (FAQ) About BingX Vs Bitget Fees",
+   "level": 2
+  },
+  {
+   "id": "is_bingx_cheaper_than_bitget",
+   "text": "Is BingX Cheaper Than Bitget?",
+   "level": 3
+  },
+  {
+   "id": "what_are_the_base_spot_and_futures_fees_on_each_exchange",
+   "text": "What Are The Base Spot And Futures Fees On Each Exchange?",
+   "level": 3
+  },
+  {
+   "id": "do_funding_fees_count_as_part_of_the_trading_fee",
+   "text": "Do Funding Fees Count As Part Of The Trading Fee?",
+   "level": 3
+  },
+  {
+   "id": "do_i_need_to_hold_bgb_to_get_a_discount",
+   "text": "Do I Need To Hold BGB To Get A Discount?",
+   "level": 3
+  },
+  {
+   "id": "conclusion_compare_your_own_trading_pattern_not_the_headline_rate",
+   "text": "Conclusion: Compare Your Own Trading Pattern, Not The Headline Rate",
+   "level": 2
+  }
+ ],
+ "html": "<p>BingX and Bitget both open spot trading at 0.1%, yet their futures rates, VIP ladders and token discounts pull the real cost apart. The headline numbers look close, so the difference only shows once you price your own order mix. This guide puts <strong>BingX vs Bitget fees</strong> side by side using each exchange's own published schedule. In this article, BackComTrader also prices one month of volume on both platforms, with and without rebates, using arithmetic you can repeat with your own numbers.</p>\n<p>All rates were read on <strong>28 November 2026</strong> from the BingX fee schedule and the Bitget fee overview. Neither page shows a last-updated date, and both exchanges can change a rate or run a promotion at any time, so check your own account before you rely on a figure.</p>\n<h2 id=\"bingx_vs_bitget_fees_at_a_glance\">BingX Vs Bitget Fees At A Glance</h2>\n<p><strong>BingX vs Bitget fees</strong> are identical on spot at the base level and slightly different on futures. Both exchanges charge a base account, called VIP 0, and then lower the rate as your level rises. The table shows what a new user without any discount pays.</p>\n<div data-block=\"table\"><table><thead><tr><th>Item</th><th>BingX</th><th>Bitget</th></tr></thead><tbody><tr><td>Spot maker / taker (VIP 0)</td><td>0.1000% / 0.1000%</td><td>0.1% / 0.1%</td></tr><tr><td>Spot with exchange token</td><td>No token discount shown on the fee table</td><td>0.08% / 0.08% paying fees in BGB (20% off)</td></tr><tr><td>USDT-margined perpetual maker / taker (VIP 0)</td><td>0.0200% / 0.0500%</td><td>0.02% / 0.06%</td></tr><tr><td>Tier ladder on the fee page</td><td>Elite, then VIP 1 and above</td><td>VIP 1 to VIP 7 with published thresholds</td></tr></tbody></table>\n</div>\n<p><strong>Reference rates as at 28 November 2026, read from each exchange's public fee page. Fees can change, so check the live schedule before you trade.</strong></p>\n<p>Two facts stand out. <strong>Spot is a tie at 0.1% on both sides</strong>, so a spot trader only separates the two by using the Bitget BGB discount or by climbing a ladder. <strong>Futures taker fees differ by 0.01 percentage points</strong>, with BingX at 0.050% and Bitget at 0.060%.</p>\n<h2 id=\"bingx_vs_bitget_spot_fees_where_the_01_base_rate_starts_to_differ\">BingX Vs Bitget Spot Fees: Where The 0.1% Base Rate Starts To Differ</h2>\n<figure><img src=\"/assets/img/posts/media/2026/11/bingx-vs-bitget-spot-fees.webp\" alt=\"BingX vs Bitget fees on spot: both 0.1% at VIP 0, Bitget 0.08% when fees are paid in BGB\" width=\"1920\" height=\"1080\" loading=\"lazy\" decoding=\"async\"><figcaption>BingX Vs Bitget Spot Fees: Where The 0.1% Base Rate Starts To Differ</figcaption></figure>\n<p><strong>BingX vs Bitget spot fees</strong> start from the same place and then split at the first discount. The <a href=\"https://bingx.com/en/support/costs\">BingX fee schedule</a> lists VIP 0 at 0.1000% taker and 0.1000% maker. The <a href=\"https://www.bitget.com/fee\">Bitget fee overview</a> lists VIP 0 at 0.1% maker and 0.1% taker, and 0.08% on both sides when fees are paid in BGB, the exchange token.</p>\n<p>On a spot trade worth 1,000 USDT, the cost looks like this:</p>\n<ul><li><strong>BingX maker or taker at VIP 0:</strong> 1.00 USDT.</li><li><strong>Bitget maker or taker at VIP 0:</strong> 1.00 USDT.</li><li><strong>Bitget paying in BGB:</strong> 0.80 USDT.</li></ul>\n<p>The BGB discount only works if you hold BGB and choose to pay fees with it, so a trader with no tokens pays the same 0.1% on either exchange. BingX's fee table shows no token column, so the only way to lower the base spot rate there is a higher level. For a refresher on what the two columns mean, read the guide to <a href=\"/en/maker-vs-taker-fees-crypto\">maker vs taker fees in crypto</a>.</p>\n<h2 id=\"bingx_vs_bitget_futures_fees_maker_and_taker_on_usdt-margined_perpetuals\">BingX Vs Bitget Futures Fees: Maker And Taker On USDT-Margined Perpetuals</h2>\n<figure><img src=\"/assets/img/posts/media/2026/11/bingx-vs-bitget-futures-fees.webp\" alt=\"BingX vs Bitget futures fees on USDT-margined perpetuals: BingX 0.02% maker and 0.05% taker, Bitget 0.02% maker and 0.06% taker\" width=\"1920\" height=\"1080\" loading=\"lazy\" decoding=\"async\"><figcaption>BingX Vs Bitget Futures Fees: Maker And Taker On USDT-Margined Perpetuals</figcaption></figure>\n<p><strong>BingX vs Bitget futures fees</strong> show the clearest gap at the base level. BingX lists perpetual futures at <strong>0.0200% maker and 0.0500% taker</strong> at VIP 0, and states that perpetual copy trading and grid bots charge the same rates. Bitget lists USDT-M futures at <strong>0.02% maker and 0.06% taker</strong> at VIP 0, and shows the same base rates for coin-margined and USDC-margined contracts.</p>\n<p>The maker fee is the same, so the difference sits entirely on the taker side:</p>\n<ul><li><strong>Maker:</strong> 0.02% on both exchanges.</li><li><strong>Taker:</strong> 0.05% on BingX against 0.06% on Bitget, which makes Bitget's taker fee 20% higher.</li></ul>\n<p>Taker orders match immediately against the order book, which is how market orders usually execute, so <strong>traders who rely on market orders feel the taker gap most</strong>. On a 100,000 USDT market order the gap is 10 USDT each way, so a round trip differs by 20 USDT.</p>\n<p>Funding is a separate cost on perpetual contracts and is not part of either schedule. The guide on <a href=\"/en/what-is-funding-rate-guide\">how funding fees are calculated</a> covers it, and <a href=\"/en/calculate-crypto-futures-trading-fees\">how to calculate crypto futures trading fees</a> shows the fee part step by step.</p>\n<h2 id=\"bitget_vs_bingx_maker_taker_rates_which_orders_pay_what\">Bitget Vs BingX Maker Taker Rates: Which Orders Pay What</h2>\n<p><strong>Bitget vs BingX maker taker rates</strong> matter because a maker order rests on the book and adds liquidity, while a taker order removes it. Neither exchange pays you to rest orders at the base level, but the maker column is much cheaper on futures than on spot.</p>\n<div data-block=\"table\"><table><thead><tr><th>Order type</th><th>BingX spot</th><th>Bitget spot</th><th>BingX futures</th><th>Bitget futures</th></tr></thead><tbody><tr><td>Maker (limit order that rests)</td><td>0.1000%</td><td>0.1%</td><td>0.0200%</td><td>0.02%</td></tr><tr><td>Taker (market order)</td><td>0.1000%</td><td>0.1%</td><td>0.0500%</td><td>0.06%</td></tr></tbody></table>\n</div>\n<p><strong>Reference rates as at 28 November 2026 at VIP 0. Bitget notes that certain coins may not follow these rates during specific periods, so check the pair you trade on either exchange.</strong></p>\n<p>At VIP 0, switching from market orders to limit orders saves nothing on spot on either exchange, but it cuts the futures fee from 0.05% to 0.02% on BingX and from 0.06% to 0.02% on Bitget. That is why <strong>your maker share matters more than the headline rate</strong> on futures. A trader who mostly places limit orders sees almost no difference between the two exchanges, while a market-order trader sees the full taker gap.</p>\n<h2 id=\"bingx_bitget_vip_fee_tiers_how_rates_fall_as_you_trade\">BingX Bitget VIP Fee Tiers: How Rates Fall As You Trade</h2>\n<p><strong>BingX Bitget VIP fee tiers</strong> work differently. Bitget publishes a full ladder with volume, balance and BGB thresholds. BingX shows the rates by level, with an extra Elite step ahead of VIP 1, but the fee page read here does not list the qualifying thresholds.</p>\n<h3 id=\"bingx_levels\">BingX Levels</h3>\n<p>The BingX spot and perpetual schedules show the first levels like this.</p>\n<div data-block=\"table\"><table><thead><tr><th>Level</th><th>Spot taker / maker</th><th>Perpetual taker / maker</th></tr></thead><tbody><tr><td>VIP 0</td><td>0.1000% / 0.1000%</td><td>0.0500% / 0.0200%</td></tr><tr><td>Elite</td><td>0.0800% / 0.0500%</td><td>0.0450% / 0.0180%</td></tr><tr><td>VIP 1</td><td>0.0600% / 0.0350%</td><td>0.0400% / 0.0140%</td></tr><tr><td>VIP 2</td><td>0.0500% / 0.0200%</td><td>0.0375% / 0.0120%</td></tr><tr><td>VIP 3</td><td>0.0450% / 0.0150%</td><td>0.0350% / 0.0100%</td></tr><tr><td>VIP 4</td><td>0.0375% / 0.0125%</td><td>0.0315% / 0.0080%</td></tr></tbody></table>\n</div>\n<p><strong>Reference rates as at 28 November 2026, read from the BingX fee schedule. The page read for this guide does not show how each level is reached, so check your account for your own requirements.</strong></p>\n<p>On spot, the BingX maker fee falls from 0.1000% to 0.0500% at Elite and to 0.0200% at VIP 2. Because BingX does not show the qualifying thresholds on the page read here, the two ladders cannot be compared level by level.</p>\n<h3 id=\"bitget_levels\">Bitget Levels</h3>\n<p>Bitget lists the 30-day volume needed for each level. A user qualifies at the highest level that any of the volume, balance or BGB holding conditions reaches, and the level updates daily at 9:00 UTC+8 (01:00 UTC).</p>\n<div data-block=\"table\"><table><thead><tr><th>Level</th><th>30-day spot volume</th><th>Spot maker / taker</th><th>30-day futures volume</th><th>USDT-M maker / taker</th></tr></thead><tbody><tr><td>VIP 0</td><td>0</td><td>0.1% / 0.1%</td><td>0</td><td>0.02% / 0.06%</td></tr><tr><td>VIP 1</td><td>500,000 USDT</td><td>0.08% / 0.08%</td><td>5,000,000 USDT</td><td>0.019% / 0.06%</td></tr><tr><td>VIP 2</td><td>2,000,000 USDT</td><td>0.065% / 0.07%</td><td>10,000,000 USDT</td><td>0.016% / 0.04%</td></tr><tr><td>VIP 3</td><td>8,000,000 USDT</td><td>0.05% / 0.06%</td><td>20,000,000 USDT</td><td>0.014% / 0.0375%</td></tr><tr><td>VIP 4</td><td>30,000,000 USDT</td><td>0.04% / 0.05%</td><td>50,000,000 USDT</td><td>0.012% / 0.035%</td></tr></tbody></table>\n</div>\n<p><strong>Reference rates as at 28 November 2026, read from the Bitget fee overview. VIP 5 to VIP 7 need much higher volumes and are listed on the same page.</strong></p>\n<p>The practical difference is that <strong>Bitget ties its tiers to published volume</strong>, so you can see what it takes to reach VIP 1 on spot (500,000 USDT in 30 days). For BingX, confirm the requirements for each level in your own account before you plan around a lower rate.</p>\n<h2 id=\"worked_example_what_1000000_usdt_of_volume_costs\">Worked Example: What 1,000,000 USDT Of Volume Costs</h2>\n<figure><img src=\"/assets/img/posts/media/2026/11/bingx-vs-bitget-1000000-usdt-fee-example.webp\" alt=\"BingX vs Bitget fees worked example: 1,000,000 USDT of futures volume at 70% taker and 30% maker costs 410 USDT on BingX and 480 USDT on Bitget\" width=\"1920\" height=\"1080\" loading=\"lazy\" decoding=\"async\"><figcaption>Worked Example: What 1,000,000 USDT Of Volume Costs</figcaption></figure>\n<p>A concrete month makes the difference easy to see. Assume a trader trades <strong>1,000,000 USDT of volume</strong> in a month at VIP 0 on both exchanges. These are illustrative figures, not a forecast.</p>\n<blockquote><p><strong>Fee = Traded volume × Fee rate</strong></p>\n</blockquote>\n<h3 id=\"spot_trading\">Spot Trading</h3>\n<ul><li><strong>BingX, maker or taker:</strong> 0.1% is 1,000 USDT.</li><li><strong>Bitget, maker or taker:</strong> 0.1% is 1,000 USDT, or 800 USDT with the BGB discount.</li></ul>\n<h3 id=\"futures_trading\">Futures Trading</h3>\n<p>On USDT-margined perpetual contracts, using the rates from the two exchanges' own pages:</p>\n<ul><li><strong>All taker:</strong> 0.05% on BingX is 500 USDT; 0.06% on Bitget is 600 USDT.</li><li><strong>All maker:</strong> 0.02% on both is 200 USDT.</li></ul>\n<p>Most traders use a mix. If 70% of the volume is taker and 30% is maker, BingX costs 0.7 × 500 + 0.3 × 200 = <strong>410 USDT</strong>, and Bitget costs 0.7 × 600 + 0.3 × 200 = <strong>480 USDT</strong>. The 70 USDT gap shrinks to nothing for a pure maker strategy, so <strong>check your own taker share</strong> in your trade history before you compare.</p>\n<p>Remember what this example leaves out: funding payments, the spread you pay on entry, withdrawal costs and any pair that carries a special rate.</p>\n<h2 id=\"bingx_vs_bitget_fees_which_is_cheaper_and_where_rebates_change_the_picture\">BingX Vs Bitget Fees: Which Is Cheaper And Where Rebates Change The Picture</h2>\n<p>On the published VIP 0 schedules, <strong>BingX is cheaper for futures takers and the two are tied on spot</strong>, unless a Bitget trader pays fees in BGB, which makes Bitget cheaper on spot. The answer also depends on order type, level and whether you hold the exchange token.</p>\n<p>A rebate can change the result for a trader who pays fees. On the rebate pages, BingX is listed at <strong>50% of fees</strong>, credited daily by BingX. Bitget is listed at <strong>50% of fees</strong>, made up of 20% credited daily by Bitget and 30% paid every Monday. The conditions are short:</p>\n<ul><li><strong>Register through the right link</strong> before the first trade, because most exchanges cannot attach a rebate afterwards.</li><li><strong>Link your account UID</strong> in the BackComTrader App so every trade is tracked.</li><li><strong>Check existing accounts first.</strong> An older account that already has a referrer usually cannot be moved, and the exchange's own rules decide what is possible.</li><li><strong>A rebate is a share of fees you pay.</strong> It does not reduce the fee itself, and it does not apply where the fee is 0%.</li></ul>\n<p>Applied to the 70% taker, 30% maker futures month above, and leaving out token discounts because the rebate pages do not say whether the two stack:</p>\n<ul><li><strong>BingX:</strong> 410 USDT less a 50% rebate leaves <strong>205 USDT</strong>.</li><li><strong>Bitget:</strong> 480 USDT less a 50% rebate leaves <strong>240 USDT</strong>.</li></ul>\n<p>With equal rebate shares, the gap between the two stays proportional. You can read the current terms on the <a href=\"/en/exchange/bingx\">BingX Rebates page</a>. BackComTrader is an independent introducing broker (IB/affiliate) of BingX and Bitget, and its rebates come from the commission the exchange pays it, as explained in the <a href=\"/en/risk-disclaimer\">risk disclaimer</a>. Rebates reduce the cost of trading but do not make a losing strategy profitable.</p>\n<p>Bitget's own fee page adds that a VIP user whose 30-day spot volume is 50 million USDT or more, or whose 30-day futures volume is 100 million USDT or more, and whose API trading is 20% or more of total volume, is not eligible for its platform rebate program, so high-volume accounts should confirm eligibility first. For a wider view of how rebate programs work, read the <a href=\"/en/crypto-exchange-rebate-comparison\">crypto exchange rebate comparison</a>. For more detail on each side, see <a href=\"/en/bingx-trading-fees-compared\">BingX trading fees compared</a> and <a href=\"/en/bitget-trading-fees-explained\">Bitget trading fees explained</a>. To compare Bitget with another exchange, read <a href=\"/en/binance-vs-bitget-fees-comparison\">Binance vs Bitget fees</a> and <a href=\"/en/bitget-vs-bybit-fees-comparison\">Bitget vs Bybit fees</a>.</p>\n<h2 id=\"frequently_asked_questions_faq_about_bingx_vs_bitget_fees\">Frequently Asked Questions (FAQ) About BingX Vs Bitget Fees</h2>\n<div data-block=\"faq\"><details open><summary><h3 id=\"is_bingx_cheaper_than_bitget\">Is BingX Cheaper Than Bitget?</h3>\n</summary><div data-role=\"answer\"><p>For futures takers at the base level, yes. BingX lists 0.050% taker on perpetual futures, while Bitget lists 0.06% on USDT-M contracts. Maker fees are equal at 0.02%, and spot is 0.1% on both unless a Bitget user pays fees in BGB. Your level and order mix can change the result.</p>\n</div>\n</details>\n<details><summary><h3 id=\"what_are_the_base_spot_and_futures_fees_on_each_exchange\">What Are The Base Spot And Futures Fees On Each Exchange?</h3>\n</summary><div data-role=\"answer\"><p>At VIP 0, BingX lists spot at 0.1000% maker and taker, and perpetual futures at 0.0200% maker and 0.0500% taker. Bitget lists spot at 0.1% on both sides and USDT-M futures at 0.02% maker and 0.06% taker. Promotions and pair-specific rates can differ.</p>\n</div>\n</details>\n<details><summary><h3 id=\"do_funding_fees_count_as_part_of_the_trading_fee\">Do Funding Fees Count As Part Of The Trading Fee?</h3>\n</summary><div data-role=\"answer\"><p>No. Funding is exchanged between long and short traders on perpetual contracts and is not part of the maker or taker fee. Compare funding separately from the fee schedule on each exchange, because it can outweigh the trading fee on a long holding period.</p>\n</div>\n</details>\n<details><summary><h3 id=\"do_i_need_to_hold_bgb_to_get_a_discount\">Do I Need To Hold BGB To Get A Discount?</h3>\n</summary><div data-role=\"answer\"><p>Yes. Bitget's 0.08% spot rate at VIP 0 applies when fees are paid in BGB, so you need BGB in the account and the option switched on. If you hold none, you pay the standard 0.1%. The BingX fee table read here shows no token discount.</p>\n</div>\n</details>\n</div>\n<h2 id=\"conclusion_compare_your_own_trading_pattern_not_the_headline_rate\">Conclusion: Compare Your Own Trading Pattern, Not The Headline Rate</h2>\n<p><strong>BingX vs Bitget fees</strong> are close at the base level: spot is tied, futures makers pay the same, and BingX is 0.01 percentage points lower for futures takers. Before you choose, collect three numbers:</p>\n<ul><li><strong>Your 30-day volume</strong>, split between spot and futures.</li><li><strong>Your taker share</strong>, from your trade history.</li><li><strong>Your BGB holdings</strong>, since the Bitget spot discount depends on them.</li></ul>\n<p>Run the arithmetic from the worked example with those numbers, then check the live schedule on each exchange.</p>\n<blockquote><p><strong>Disclaimer:</strong> This content is compiled by BackComTrader for information only and is not investment advice. Crypto and leveraged trading carry a high risk of loss, including the loss of your whole deposit. Rates and rebates change, so verify the current terms before you trade.</p>\n</blockquote>\n<aside data-block=\"top-brokers\" aria-label=\"Top Trusted Forex Brokers 2026\"><p data-role=\"badge\">★ Recommended</p>\n<p data-role=\"title\">Top Trusted Forex Brokers 2026</p>\n<ul><li><a href=\"https://go.backcom.io/exness\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/01/exness.webp\" alt=\"Exness\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Exness</strong><span data-role=\"rating\">4.9</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://go.backcom.io/xm\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/12/xm.webp\" alt=\"XM\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>XM</strong><span data-role=\"rating\">4.8</span><span data-role=\"label\">90% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://go.backcom.io/hfm\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/05/hfm.webp\" alt=\"HFM\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>HFM</strong><span data-role=\"rating\">4.7</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://go.backcom.io/vantage\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/03/idQAXq_VIl_logos.webp\" alt=\"Vantage\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Vantage</strong><span data-role=\"rating\">4.6</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://ic.com/?camp=95095\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/08/ICMarkets.webp\" alt=\"IC Markets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>IC Markets</strong><span data-role=\"rating\">4.6</span><span data-role=\"label\">$4 / lot Rebate</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://vtm.pro/la5-com/vi/0kpZyuRX\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/04/vtmarkets.webp\" alt=\"VTMarkets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>VTMarkets</strong><span data-role=\"rating\">4.5</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://go.backcom.io/ecmarkets\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/04/ec-markets.webp\" alt=\"ECMarkets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>ECMarkets</strong><span data-role=\"rating\">4.4</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://ultgo.com/la-com/ENGLISH/BX0KiiF3\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/12/ultima.webp\" alt=\"Ultima\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Ultima</strong><span data-role=\"rating\">4.4</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li></ul>\n</aside>",
+ "faq": [
+  {
+   "q": "Is BingX Cheaper Than Bitget?",
+   "a": "For futures takers at the base level, yes. BingX lists 0.050% taker on perpetual futures, while Bitget lists 0.06% on USDT-M contracts. Maker fees are equal at 0.02%, and spot is 0.1% on both unless a Bitget user pays fees in BGB. Your level and order mix can change the result."
+  },
+  {
+   "q": "What Are The Base Spot And Futures Fees On Each Exchange?",
+   "a": "At VIP 0, BingX lists spot at 0.1000% maker and taker, and perpetual futures at 0.0200% maker and 0.0500% taker. Bitget lists spot at 0.1% on both sides and USDT-M futures at 0.02% maker and 0.06% taker. Promotions and pair-specific rates can differ."
+  },
+  {
+   "q": "Do Funding Fees Count As Part Of The Trading Fee?",
+   "a": "No. Funding is exchanged between long and short traders on perpetual contracts and is not part of the maker or taker fee. Compare funding separately from the fee schedule on each exchange, because it can outweigh the trading fee on a long holding period."
+  },
+  {
+   "q": "Do I Need To Hold BGB To Get A Discount?",
+   "a": "Yes. Bitget's 0.08% spot rate at VIP 0 applies when fees are paid in BGB, so you need BGB in the account and the option switched on. If you hold none, you pay the standard 0.1%. The BingX fee table read here shows no token discount."
+  }
+ ],
+ "related": [
+  "binance-vs-okx-futures-fees",
+  "how-to-check-forex-broker-license-steps",
+  "trusted-gold-trading-broker-criteria"
+ ],
+ "alternates": {
+  "en": "/en/bingx-vs-bitget-fees-comparison"
+ },
+ "blocks": [
+  "faq",
+  "table",
+  "top-brokers"
+ ],
+ "source": "https://backcom.io/en/bingx-vs-bitget-fees-comparison",
+ "listReadingMinutes": 12,
+ "images": [
+  "/assets/img/posts/media/2026/11/bingx-vs-bitget-spot-fees.webp",
+  "/assets/img/posts/media/2026/11/bingx-vs-bitget-futures-fees.webp",
+  "/assets/img/posts/media/2026/11/bingx-vs-bitget-1000000-usdt-fee-example.webp",
+  "/assets/img/posts/uploads/2026/01/exness.webp",
+  "/assets/img/posts/uploads/2025/12/xm.webp",
+  "/assets/img/posts/uploads/2025/05/hfm.webp",
+  "/assets/img/posts/uploads/2026/03/idQAXq_VIl_logos.webp",
+  "/assets/img/posts/uploads/2026/08/ICMarkets.webp",
+  "/assets/img/posts/uploads/2026/04/vtmarkets.webp",
+  "/assets/img/posts/uploads/2026/04/ec-markets.webp",
+  "/assets/img/posts/uploads/2025/12/ultima.webp"
+ ]
+}

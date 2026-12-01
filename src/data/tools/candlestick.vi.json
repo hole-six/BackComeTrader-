@@ -1,0 +1,1521 @@
+[
+ {
+  "slug": "bua",
+  "group": "bull",
+  "name": "Nến Búa",
+  "en": "Hammer",
+  "tin": 3,
+  "identify": "Thân nhỏ nằm trên, bóng dưới dài ít nhất gấp đôi thân. Xuất hiện sau xu hướng giảm.",
+  "meaning": "Phe bán đẩy giá xuống sâu nhưng bị phe mua kéo ngược lên — áp lực bán đang cạn.",
+  "caution": "Chỉ có giá trị khi nằm ở ĐÁY xu hướng giảm. Chờ nến sau xác nhận đóng cửa cao hơn.",
+  "neck": null,
+  "candles": [
+   [
+    70,
+    78,
+    82,
+    20
+   ]
+  ]
+ },
+ {
+  "slug": "bua-nguoc",
+  "group": "bull",
+  "name": "Búa Ngược",
+  "en": "Inverted Hammer",
+  "tin": 2,
+  "identify": "Thân nhỏ nằm dưới, bóng trên dài. Xuất hiện cuối xu hướng giảm.",
+  "meaning": "Phe mua đã thử đẩy giá lên mạnh. Dù bị đẩy lại, đây là tín hiệu dò đáy.",
+  "caution": "Yếu hơn nến Búa. Bắt buộc chờ nến xanh xác nhận ngay sau đó.",
+  "neck": null,
+  "candles": [
+   [
+    25,
+    33,
+    85,
+    20
+   ]
+  ]
+ },
+ {
+  "slug": "nhan-chim-tang",
+  "group": "bull",
+  "name": "Nhấn Chìm Tăng",
+  "en": "Bullish Engulfing",
+  "tin": 3,
+  "identify": "Nến xanh lớn bao trùm hoàn toàn thân nến đỏ trước đó.",
+  "meaning": "Phe mua áp đảo hoàn toàn chỉ trong một phiên. Một trong các mẫu đảo chiều mạnh nhất.",
+  "caution": "Thân nến xanh càng dài, tín hiệu càng mạnh. Kết hợp vùng hỗ trợ để vào lệnh.",
+  "neck": null,
+  "candles": [
+   [
+    60,
+    45,
+    63,
+    42
+   ],
+   [
+    40,
+    70,
+    73,
+    37
+   ]
+  ]
+ },
+ {
+  "slug": "xuyen-thau",
+  "group": "bull",
+  "name": "Xuyên Thấu",
+  "en": "Piercing Line",
+  "tin": 2,
+  "identify": "Nến xanh mở cửa thấp hơn đáy nến đỏ trước, rồi đóng cửa trên nửa thân nến đó.",
+  "meaning": "Phe mua giành lại hơn nửa phần đã mất — đảo chiều đang hình thành.",
+  "caution": "Phải đóng cửa TRÊN trung điểm nến đỏ. Nếu chưa tới, mẫu hình vô hiệu.",
+  "neck": null,
+  "candles": [
+   [
+    80,
+    45,
+    83,
+    42
+   ],
+   [
+    38,
+    65,
+    68,
+    35
+   ]
+  ]
+ },
+ {
+  "slug": "sao-mai",
+  "group": "bull",
+  "name": "Sao Mai",
+  "en": "Morning Star",
+  "tin": 3,
+  "identify": "Ba nến: đỏ dài → nến nhỏ do dự → xanh dài. Nến giữa là điểm cân bằng.",
+  "meaning": "Đà giảm hụt hơi, thị trường lưỡng lự, rồi phe mua tiếp quản.",
+  "caution": "Mẫu hình đảo chiều đáng tin nhất. Nến thứ 3 nên đóng trên trung điểm nến thứ 1.",
+  "neck": null,
+  "candles": [
+   [
+    80,
+    50,
+    83,
+    47
+   ],
+   [
+    42,
+    45,
+    48,
+    38
+   ],
+   [
+    50,
+    78,
+    81,
+    47
+   ]
+  ]
+ },
+ {
+  "slug": "ba-linh-trang",
+  "group": "bull",
+  "name": "Ba Chàng Lính Trắng",
+  "en": "Three White Soldiers",
+  "tin": 3,
+  "identify": "Ba nến xanh dài liên tiếp, mỗi nến mở trong thân nến trước và đóng cao hơn.",
+  "meaning": "Lực mua bền bỉ qua nhiều phiên — xu hướng tăng đang được thiết lập.",
+  "caution": "Nếu bóng trên dài dần thì lực mua đang yếu đi, cẩn thận vào lệnh muộn.",
+  "neck": null,
+  "candles": [
+   [
+    25,
+    45,
+    48,
+    22
+   ],
+   [
+    42,
+    62,
+    65,
+    39
+   ],
+   [
+    59,
+    80,
+    83,
+    56
+   ]
+  ]
+ },
+ {
+  "slug": "harami-tang",
+  "group": "bull",
+  "name": "Harami Tăng",
+  "en": "Bullish Harami",
+  "tin": 2,
+  "identify": "Nến xanh nhỏ nằm gọn trong thân nến đỏ dài trước đó.",
+  "meaning": "Đà bán đột ngột chững lại. Là tín hiệu CẢNH BÁO đảo chiều, chưa phải xác nhận.",
+  "caution": "Nên đợi thêm nến xác nhận. Dùng để siết lệnh bán hơn là mở lệnh mua.",
+  "neck": null,
+  "candles": [
+   [
+    75,
+    35,
+    78,
+    32
+   ],
+   [
+    45,
+    58,
+    62,
+    42
+   ]
+  ]
+ },
+ {
+  "slug": "day-nhip",
+  "group": "bull",
+  "name": "Đáy Nhíp",
+  "en": "Tweezer Bottom",
+  "tin": 2,
+  "identify": "Hai nến liên tiếp có mức đáy gần như bằng nhau.",
+  "meaning": "Cùng một vùng giá bị từ chối hai lần — hỗ trợ đang rất cứng.",
+  "caution": "Càng mạnh khi trùng vùng hỗ trợ hoặc Fibonacci đã có sẵn.",
+  "neck": null,
+  "candles": [
+   [
+    70,
+    35,
+    73,
+    25
+   ],
+   [
+    35,
+    68,
+    71,
+    25
+   ]
+  ]
+ },
+ {
+  "slug": "doji-chuon-chuon",
+  "group": "bull",
+  "name": "Doji Chuồn Chuồn",
+  "en": "Dragonfly Doji",
+  "tin": 2,
+  "identify": "Giá mở và đóng gần bằng nhau ở vùng đỉnh, bóng dưới rất dài.",
+  "meaning": "Phe bán ép giá xuống sâu nhưng mất sạch thành quả trước khi đóng phiên.",
+  "caution": "Ở đáy xu hướng giảm là tín hiệu mua. Ở đỉnh thì ngược lại, phải cẩn trọng.",
+  "neck": null,
+  "candles": [
+   [
+    75,
+    75,
+    78,
+    25
+   ]
+  ]
+ },
+ {
+  "slug": "nguoi-treo-co",
+  "group": "bear",
+  "name": "Người Treo Cổ",
+  "en": "Hanging Man",
+  "tin": 2,
+  "identify": "Hình dạng giống nến Búa nhưng xuất hiện ở ĐỈNH xu hướng tăng.",
+  "meaning": "Phe bán đã đủ sức kéo giá xuống sâu trong phiên — cảnh báo đỉnh.",
+  "caution": "Vị trí quyết định tất cả: cùng hình dạng, ở đáy là Búa (tăng), ở đỉnh là Người Treo (giảm).",
+  "neck": null,
+  "candles": [
+   [
+    78,
+    70,
+    82,
+    20
+   ]
+  ]
+ },
+ {
+  "slug": "sao-bang",
+  "group": "bear",
+  "name": "Sao Băng",
+  "en": "Shooting Star",
+  "tin": 3,
+  "identify": "Thân nhỏ nằm dưới, bóng trên dài gấp 2–3 lần thân, ở đỉnh xu hướng tăng.",
+  "meaning": "Phe mua đẩy giá lên cao rồi bị đánh bật hoàn toàn — lực mua đã kiệt.",
+  "caution": "Bóng trên càng dài càng đáng tin. Đặt cắt lỗ trên đỉnh bóng nến.",
+  "neck": null,
+  "candles": [
+   [
+    33,
+    25,
+    85,
+    20
+   ]
+  ]
+ },
+ {
+  "slug": "nhan-chim-giam",
+  "group": "bear",
+  "name": "Nhấn Chìm Giảm",
+  "en": "Bearish Engulfing",
+  "tin": 3,
+  "identify": "Nến đỏ lớn bao trùm hoàn toàn thân nến xanh trước đó.",
+  "meaning": "Phe bán chiếm quyền kiểm soát dứt khoát. Đảo chiều giảm mạnh.",
+  "caution": "Xuất hiện sau đợt tăng dài và tại kháng cự thì độ tin cậy rất cao.",
+  "neck": null,
+  "candles": [
+   [
+    45,
+    60,
+    63,
+    42
+   ],
+   [
+    70,
+    40,
+    73,
+    37
+   ]
+  ]
+ },
+ {
+  "slug": "may-den-che-phu",
+  "group": "bear",
+  "name": "Mây Đen Che Phủ",
+  "en": "Dark Cloud Cover",
+  "tin": 2,
+  "identify": "Nến đỏ mở cửa trên đỉnh nến xanh trước, rồi đóng dưới nửa thân nến đó.",
+  "meaning": "Mở cửa hưng phấn nhưng bị bán tháo — bẫy tăng giá điển hình.",
+  "caution": "Là phiên bản \"chưa trọn vẹn\" của Nhấn Chìm Giảm, nên tín hiệu nhẹ hơn.",
+  "neck": null,
+  "candles": [
+   [
+    45,
+    80,
+    83,
+    42
+   ],
+   [
+    88,
+    60,
+    91,
+    57
+   ]
+  ]
+ },
+ {
+  "slug": "sao-hom",
+  "group": "bear",
+  "name": "Sao Hôm",
+  "en": "Evening Star",
+  "tin": 3,
+  "identify": "Ba nến: xanh dài → nến nhỏ do dự trên đỉnh → đỏ dài.",
+  "meaning": "Đà tăng cạn kiệt, thị trường do dự, rồi phe bán nhảy vào.",
+  "caution": "Mẫu đối xứng với Sao Mai. Nến thứ 3 nên ăn quá nửa thân nến thứ 1.",
+  "neck": null,
+  "candles": [
+   [
+    50,
+    80,
+    83,
+    47
+   ],
+   [
+    85,
+    88,
+    92,
+    82
+   ],
+   [
+    78,
+    50,
+    81,
+    47
+   ]
+  ]
+ },
+ {
+  "slug": "ba-qua-den",
+  "group": "bear",
+  "name": "Ba Con Quạ Đen",
+  "en": "Three Black Crows",
+  "tin": 3,
+  "identify": "Ba nến đỏ dài liên tiếp, mỗi nến đóng cửa thấp hơn nến trước.",
+  "meaning": "Áp lực bán duy trì nhiều phiên — xu hướng giảm đã hình thành.",
+  "caution": "Sau 3 nến này giá thường đã đi khá xa; vào lệnh muộn dễ dính hồi.",
+  "neck": null,
+  "candles": [
+   [
+    80,
+    59,
+    83,
+    56
+   ],
+   [
+    62,
+    42,
+    65,
+    39
+   ],
+   [
+    45,
+    25,
+    48,
+    22
+   ]
+  ]
+ },
+ {
+  "slug": "harami-giam",
+  "group": "bear",
+  "name": "Harami Giảm",
+  "en": "Bearish Harami",
+  "tin": 2,
+  "identify": "Nến đỏ nhỏ nằm gọn trong thân nến xanh dài trước đó.",
+  "meaning": "Lực tăng đột ngột mất đà — cảnh báo sớm chứ chưa xác nhận đảo chiều.",
+  "caution": "Dùng để chốt lời lệnh mua. Muốn bán thì đợi nến xác nhận.",
+  "neck": null,
+  "candles": [
+   [
+    35,
+    75,
+    78,
+    32
+   ],
+   [
+    58,
+    45,
+    62,
+    42
+   ]
+  ]
+ },
+ {
+  "slug": "dinh-nhip",
+  "group": "bear",
+  "name": "Đỉnh Nhíp",
+  "en": "Tweezer Top",
+  "tin": 2,
+  "identify": "Hai nến liên tiếp có mức đỉnh gần như bằng nhau.",
+  "meaning": "Một vùng giá bị từ chối hai lần liên tiếp — kháng cự rất cứng.",
+  "caution": "Mạnh nhất khi trùng kháng cự cũ hoặc đỉnh lịch sử.",
+  "neck": null,
+  "candles": [
+   [
+    35,
+    70,
+    78,
+    32
+   ],
+   [
+    70,
+    37,
+    78,
+    34
+   ]
+  ]
+ },
+ {
+  "slug": "doji-bia-mo",
+  "group": "bear",
+  "name": "Doji Bia Mộ",
+  "en": "Gravestone Doji",
+  "tin": 2,
+  "identify": "Giá mở và đóng gần bằng nhau ở vùng đáy, bóng trên rất dài.",
+  "meaning": "Phe mua đẩy giá lên cao rồi bị trả về điểm xuất phát — thất bại hoàn toàn.",
+  "caution": "Ở đỉnh xu hướng tăng là tín hiệu bán rõ ràng.",
+  "neck": null,
+  "candles": [
+   [
+    25,
+    25,
+    75,
+    22
+   ]
+  ]
+ },
+ {
+  "slug": "doji",
+  "group": "neutral",
+  "name": "Doji",
+  "en": "Doji",
+  "tin": 1,
+  "identify": "Giá mở cửa và đóng cửa gần như trùng nhau, tạo thân nến rất mỏng.",
+  "meaning": "Phe mua và phe bán cân bằng. Thị trường đang lưỡng lự chờ tin.",
+  "caution": "Bản thân Doji KHÔNG cho tín hiệu mua bán. Phải xét vị trí và nến kế tiếp.",
+  "neck": null,
+  "candles": [
+   [
+    50,
+    50,
+    75,
+    25
+   ]
+  ]
+ },
+ {
+  "slug": "con-xoay",
+  "group": "neutral",
+  "name": "Con Xoay",
+  "en": "Spinning Top",
+  "tin": 1,
+  "identify": "Thân nhỏ nằm giữa, bóng trên và bóng dưới đều dài.",
+  "meaning": "Giá dao động mạnh hai chiều nhưng kết phiên không đi đâu — do dự.",
+  "caution": "Thường báo hiệu xu hướng đang chững. Tránh vào lệnh mới khi chưa rõ hướng.",
+  "neck": null,
+  "candles": [
+   [
+    45,
+    55,
+    80,
+    20
+   ]
+  ]
+ },
+ {
+  "slug": "marubozu-tang",
+  "group": "neutral",
+  "name": "Marubozu Tăng",
+  "en": "Bullish Marubozu",
+  "tin": 3,
+  "identify": "Nến xanh đặc, gần như không có bóng ở cả hai đầu.",
+  "meaning": "Phe mua kiểm soát từ đầu tới cuối phiên — động lượng rất mạnh.",
+  "caution": "Thường là nến tiếp diễn xu hướng tăng, cũng hay xuất hiện khi phá kháng cự.",
+  "neck": null,
+  "candles": [
+   [
+    25,
+    80,
+    80,
+    25
+   ]
+  ]
+ },
+ {
+  "slug": "marubozu-giam",
+  "group": "neutral",
+  "name": "Marubozu Giảm",
+  "en": "Bearish Marubozu",
+  "tin": 3,
+  "identify": "Nến đỏ đặc, gần như không có bóng ở cả hai đầu.",
+  "meaning": "Phe bán áp đảo suốt phiên — động lượng giảm rất mạnh.",
+  "caution": "Hay gặp khi giá phá vỡ hỗ trợ. Đừng bắt dao rơi ngay sau nến này.",
+  "neck": null,
+  "candles": [
+   [
+    80,
+    25,
+    80,
+    25
+   ]
+  ]
+ },
+ {
+  "slug": "tam-phap-tang",
+  "group": "cont",
+  "name": "Tam Pháp Tăng",
+  "en": "Rising Three Methods",
+  "tin": 3,
+  "identify": "Nến xanh dài → 3 nến nhỏ điều chỉnh nằm trong biên độ nến đó → nến xanh dài phá đỉnh.",
+  "meaning": "Đợt nghỉ lấy đà giữa xu hướng tăng, không phải đảo chiều.",
+  "caution": "Các nến điều chỉnh không được phá đáy nến xanh đầu tiên, nếu phá là mẫu hình hỏng.",
+  "neck": null,
+  "candles": [
+   [
+    30,
+    65,
+    68,
+    27
+   ],
+   [
+    62,
+    55,
+    64,
+    52
+   ],
+   [
+    57,
+    50,
+    59,
+    47
+   ],
+   [
+    52,
+    45,
+    54,
+    42
+   ],
+   [
+    48,
+    80,
+    83,
+    45
+   ]
+  ]
+ },
+ {
+  "slug": "tam-phap-giam",
+  "group": "cont",
+  "name": "Tam Pháp Giảm",
+  "en": "Falling Three Methods",
+  "tin": 3,
+  "identify": "Nến đỏ dài → 3 nến nhỏ hồi lên trong biên độ → nến đỏ dài phá đáy.",
+  "meaning": "Nhịp hồi kỹ thuật giữa xu hướng giảm, sau đó giảm tiếp.",
+  "caution": "Đây là bẫy tăng giá kinh điển — nhiều người bắt đáy ở 3 nến hồi.",
+  "neck": null,
+  "candles": [
+   [
+    70,
+    35,
+    73,
+    32
+   ],
+   [
+    38,
+    45,
+    48,
+    36
+   ],
+   [
+    43,
+    50,
+    53,
+    41
+   ],
+   [
+    48,
+    55,
+    58,
+    46
+   ],
+   [
+    52,
+    20,
+    55,
+    17
+   ]
+  ]
+ },
+ {
+  "slug": "pin-bar-tang",
+  "group": "bull",
+  "name": "Pin Bar Tăng",
+  "en": "Bullish Pin Bar",
+  "tin": 3,
+  "identify": "Thân nến rất nhỏ nằm sát đỉnh, bóng dưới chiếm ít nhất 2/3 chiều dài cả cây nến.",
+  "meaning": "Giá bị đẩy xuống sâu rồi bật lại gần như toàn bộ — vùng dưới bị từ chối dứt khoát.",
+  "caution": "Đuôi nến phải thò ra khỏi vùng giá của các nến xung quanh thì mới có giá trị. Pin Bar giữa vùng đi ngang gần như vô nghĩa.",
+  "neck": null,
+  "candles": [
+   [
+    72,
+    76,
+    80,
+    15
+   ]
+  ]
+ },
+ {
+  "slug": "ba-nen-tang-trong",
+  "group": "bull",
+  "name": "Ba Nến Tăng Bên Trong",
+  "en": "Three Inside Up",
+  "tin": 3,
+  "identify": "Chính là Harami Tăng cộng thêm nến thứ ba đóng cửa trên đỉnh nến đỏ đầu tiên.",
+  "meaning": "Nến thứ ba biến cảnh báo của Harami thành xác nhận thực sự.",
+  "caution": "Đây là bản \"đã xác nhận\" của Harami Tăng, nên đáng tin hơn hẳn Harami đơn lẻ.",
+  "neck": null,
+  "candles": [
+   [
+    75,
+    35,
+    78,
+    32
+   ],
+   [
+    45,
+    58,
+    61,
+    42
+   ],
+   [
+    56,
+    82,
+    85,
+    53
+   ]
+  ]
+ },
+ {
+  "slug": "ba-nen-tang-ngoai",
+  "group": "bull",
+  "name": "Ba Nến Tăng Bên Ngoài",
+  "en": "Three Outside Up",
+  "tin": 3,
+  "identify": "Chính là Nhấn Chìm Tăng cộng thêm nến xanh thứ ba đóng cửa cao hơn nữa.",
+  "meaning": "Lực mua không chỉ áp đảo một phiên mà còn duy trì sang phiên kế tiếp.",
+  "caution": "Nến thứ ba là điểm vào lệnh an toàn hơn, đổi lại giá đã đi được một đoạn.",
+  "neck": null,
+  "candles": [
+   [
+    58,
+    45,
+    61,
+    42
+   ],
+   [
+    40,
+    68,
+    71,
+    37
+   ],
+   [
+    66,
+    88,
+    91,
+    63
+   ]
+  ]
+ },
+ {
+  "slug": "nen-da-tang",
+  "group": "bull",
+  "name": "Nến Đá Tăng",
+  "en": "Bullish Kicker",
+  "tin": 3,
+  "identify": "Nến đỏ, rồi nến xanh mở cửa nhảy hẳn lên trên đỉnh nến đỏ, tạo khoảng trống không lấp.",
+  "meaning": "Thị trường đảo chiều tức thì, thường do tin tức bất ngờ — không ai kịp giao dịch trong khoảng trống.",
+  "caution": "Là một trong các mô hình mạnh nhất, nhưng vào lệnh muộn rất dễ mua đúng đỉnh nhịp bật.",
+  "neck": null,
+  "candles": [
+   [
+    55,
+    30,
+    58,
+    27
+   ],
+   [
+    62,
+    88,
+    91,
+    60
+   ]
+  ]
+ },
+ {
+  "slug": "that-lung-tang",
+  "group": "bull",
+  "name": "Thắt Lưng Tăng",
+  "en": "Bullish Belt Hold",
+  "tin": 2,
+  "identify": "Nến xanh dài mở cửa đúng tại đáy (không có bóng dưới) rồi tăng một mạch.",
+  "meaning": "Phe mua giành quyền kiểm soát ngay từ giây đầu phiên và không nhả ra.",
+  "caution": "Xuất hiện sau nhịp giảm dài thì đáng tin. Giữa xu hướng tăng thì chỉ là nến động lượng bình thường.",
+  "neck": null,
+  "candles": [
+   [
+    22,
+    78,
+    82,
+    22
+   ]
+  ]
+ },
+ {
+  "slug": "em-be-bo-roi-tang",
+  "group": "bull",
+  "name": "Em Bé Bị Bỏ Rơi Tăng",
+  "en": "Bullish Abandoned Baby",
+  "tin": 3,
+  "identify": "Giống Sao Mai nhưng nến giữa là Doji và bị tách hẳn khỏi hai nến bên bằng hai khoảng trống.",
+  "meaning": "Bán tháo hoảng loạn rồi đảo chiều dứt khoát, không có vùng giá chồng lấn nào.",
+  "caution": "Rất hiếm gặp trên forex vì thị trường chạy 24/5 nên ít khi có gap. Hay thấy ở chứng khoán và crypto cuối tuần.",
+  "neck": null,
+  "candles": [
+   [
+    78,
+    52,
+    81,
+    49
+   ],
+   [
+    38,
+    38,
+    41,
+    35
+   ],
+   [
+    52,
+    80,
+    83,
+    49
+   ]
+  ]
+ },
+ {
+  "slug": "chim-bo-cau",
+  "group": "bull",
+  "name": "Chim Bồ Câu",
+  "en": "Homing Pigeon",
+  "tin": 2,
+  "identify": "Hai nến đỏ liên tiếp, nến thứ hai nhỏ và nằm gọn trong thân nến thứ nhất.",
+  "meaning": "Vẫn là nến giảm nhưng biên độ co lại rõ rệt — đà bán đang yếu đi.",
+  "caution": "Cả hai nến đều đỏ nên nhiều người bỏ qua. Đây là tín hiệu sớm, bắt buộc chờ nến xanh xác nhận.",
+  "neck": null,
+  "candles": [
+   [
+    80,
+    40,
+    83,
+    37
+   ],
+   [
+    68,
+    52,
+    71,
+    49
+   ]
+  ]
+ },
+ {
+  "slug": "pin-bar-giam",
+  "group": "bear",
+  "name": "Pin Bar Giảm",
+  "en": "Bearish Pin Bar",
+  "tin": 3,
+  "identify": "Thân nến rất nhỏ nằm sát đáy, bóng trên chiếm ít nhất 2/3 chiều dài cả cây nến.",
+  "meaning": "Giá bị đẩy lên cao rồi trả lại gần hết — vùng trên bị từ chối dứt khoát.",
+  "caution": "Đuôi nến càng thò ra khỏi các nến xung quanh càng đáng tin. Đặt cắt lỗ ngay trên đỉnh đuôi.",
+  "neck": null,
+  "candles": [
+   [
+    28,
+    24,
+    85,
+    20
+   ]
+  ]
+ },
+ {
+  "slug": "ba-nen-giam-trong",
+  "group": "bear",
+  "name": "Ba Nến Giảm Bên Trong",
+  "en": "Three Inside Down",
+  "tin": 3,
+  "identify": "Chính là Harami Giảm cộng thêm nến thứ ba đóng cửa dưới đáy nến xanh đầu tiên.",
+  "meaning": "Nến thứ ba xác nhận điều mà Harami mới chỉ cảnh báo.",
+  "caution": "Đáng tin hơn Harami Giảm đơn lẻ. Cắt lỗ đặt trên đỉnh nến xanh đầu tiên.",
+  "neck": null,
+  "candles": [
+   [
+    35,
+    75,
+    78,
+    32
+   ],
+   [
+    58,
+    45,
+    61,
+    42
+   ],
+   [
+    46,
+    22,
+    49,
+    19
+   ]
+  ]
+ },
+ {
+  "slug": "ba-nen-giam-ngoai",
+  "group": "bear",
+  "name": "Ba Nến Giảm Bên Ngoài",
+  "en": "Three Outside Down",
+  "tin": 3,
+  "identify": "Chính là Nhấn Chìm Giảm cộng thêm nến đỏ thứ ba đóng cửa thấp hơn nữa.",
+  "meaning": "Phe bán áp đảo và tiếp tục duy trì sang phiên sau.",
+  "caution": "Vào lệnh ở nến thứ ba an toàn hơn nhưng giá đã rơi một đoạn, cân nhắc khối lượng nhỏ lại.",
+  "neck": null,
+  "candles": [
+   [
+    45,
+    58,
+    61,
+    42
+   ],
+   [
+    68,
+    38,
+    71,
+    35
+   ],
+   [
+    40,
+    15,
+    43,
+    12
+   ]
+  ]
+ },
+ {
+  "slug": "nen-da-giam",
+  "group": "bear",
+  "name": "Nến Đá Giảm",
+  "en": "Bearish Kicker",
+  "tin": 3,
+  "identify": "Nến xanh, rồi nến đỏ mở cửa nhảy hẳn xuống dưới đáy nến xanh, tạo khoảng trống không lấp.",
+  "meaning": "Đảo chiều tức thì do tin xấu bất ngờ — thị trường không cho ai cơ hội thoát ở giữa.",
+  "caution": "Rất mạnh nhưng cũng rất dễ vào lệnh muộn. Nếu giá lấp lại khoảng trống thì mô hình hỏng.",
+  "neck": null,
+  "candles": [
+   [
+    45,
+    70,
+    73,
+    42
+   ],
+   [
+    38,
+    12,
+    40,
+    9
+   ]
+  ]
+ },
+ {
+  "slug": "that-lung-giam",
+  "group": "bear",
+  "name": "Thắt Lưng Giảm",
+  "en": "Bearish Belt Hold",
+  "tin": 2,
+  "identify": "Nến đỏ dài mở cửa đúng tại đỉnh (không có bóng trên) rồi giảm một mạch.",
+  "meaning": "Phe bán kiểm soát ngay từ đầu phiên và giữ tới lúc đóng cửa.",
+  "caution": "Chỉ có ý nghĩa khi xuất hiện sau nhịp tăng dài hoặc tại kháng cự.",
+  "neck": null,
+  "candles": [
+   [
+    78,
+    22,
+    78,
+    18
+   ]
+  ]
+ },
+ {
+  "slug": "em-be-bo-roi-giam",
+  "group": "bear",
+  "name": "Em Bé Bị Bỏ Rơi Giảm",
+  "en": "Bearish Abandoned Baby",
+  "tin": 3,
+  "identify": "Giống Sao Hôm nhưng nến giữa là Doji tách rời hẳn bằng hai khoảng trống.",
+  "meaning": "Hưng phấn đẩy giá vọt lên rồi sụp đổ ngay, không có vùng giá chồng lấn.",
+  "caution": "Hiếm trên forex, thường gặp ở chứng khoán khi có tin ra ngoài giờ giao dịch.",
+  "neck": null,
+  "candles": [
+   [
+    22,
+    48,
+    51,
+    19
+   ],
+   [
+    62,
+    62,
+    65,
+    59
+   ],
+   [
+    48,
+    20,
+    51,
+    17
+   ]
+  ]
+ },
+ {
+  "slug": "khoi-tien-cong",
+  "group": "bear",
+  "name": "Khối Tiến Công",
+  "en": "Advance Block",
+  "tin": 2,
+  "identify": "Ba nến xanh liên tiếp nhưng thân ngắn dần và bóng trên dài dần.",
+  "meaning": "Vẫn đang tăng nhưng mỗi phiên lại bị chặn sớm hơn — lực mua đang đuối.",
+  "caution": "Dễ nhầm với Ba Chàng Lính Trắng. Khác nhau ở chỗ thân nến NHỎ DẦN và bóng trên dài ra.",
+  "neck": null,
+  "candles": [
+   [
+    25,
+    50,
+    53,
+    22
+   ],
+   [
+    48,
+    65,
+    72,
+    45
+   ],
+   [
+    63,
+    72,
+    85,
+    60
+   ]
+  ]
+ },
+ {
+  "slug": "doji-chan-dai",
+  "group": "neutral",
+  "name": "Doji Chân Dài",
+  "en": "Long-legged Doji",
+  "tin": 1,
+  "identify": "Giá mở và đóng gần trùng nhau ở giữa, bóng trên và bóng dưới đều rất dài.",
+  "meaning": "Biến động cực mạnh cả hai chiều nhưng kết phiên hòa — thị trường mất phương hướng hoàn toàn.",
+  "caution": "Thường xuất hiện quanh tin lớn. Chờ nến sau phá đỉnh hoặc đáy của nó rồi mới hành động.",
+  "neck": null,
+  "candles": [
+   [
+    50,
+    50,
+    88,
+    12
+   ]
+  ]
+ },
+ {
+  "slug": "nen-song-cao",
+  "group": "neutral",
+  "name": "Nến Sóng Cao",
+  "en": "High Wave",
+  "tin": 1,
+  "identify": "Thân nến nhỏ, hai bóng dài bất thường so với các nến xung quanh.",
+  "meaning": "Thị trường đang giằng co dữ dội, chưa bên nào thắng.",
+  "caution": "Nhiều nến Sóng Cao liên tiếp là dấu hiệu xu hướng cũ sắp kết thúc. Giảm khối lượng giao dịch lúc này.",
+  "neck": null,
+  "candles": [
+   [
+    46,
+    54,
+    90,
+    10
+   ]
+  ]
+ },
+ {
+  "slug": "khoang-trong-tang",
+  "group": "cont",
+  "name": "Khoảng Trống Tăng",
+  "en": "Rising Window",
+  "tin": 2,
+  "identify": "Hai nến xanh với một khoảng trống giá giữa đỉnh nến trước và đáy nến sau.",
+  "meaning": "Lực mua mạnh tới mức không có giao dịch nào diễn ra trong vùng trống đó.",
+  "caution": "Khoảng trống này trở thành vùng HỖ TRỢ. Giá hay quay lại test rồi mới đi tiếp — đó là điểm vào đẹp.",
+  "neck": null,
+  "candles": [
+   [
+    25,
+    45,
+    48,
+    22
+   ],
+   [
+    55,
+    78,
+    81,
+    52
+   ]
+  ],
+  "dir": "long"
+ },
+ {
+  "slug": "khoang-trong-giam",
+  "group": "cont",
+  "name": "Khoảng Trống Giảm",
+  "en": "Falling Window",
+  "tin": 2,
+  "identify": "Hai nến đỏ với một khoảng trống giá giữa đáy nến trước và đỉnh nến sau.",
+  "meaning": "Áp lực bán mạnh tới mức giá nhảy qua cả một vùng không giao dịch.",
+  "caution": "Khoảng trống trở thành vùng KHÁNG CỰ. Nếu giá lấp đầy và đóng cửa trên đó thì xu hướng giảm đã hỏng.",
+  "neck": null,
+  "candles": [
+   [
+    75,
+    55,
+    78,
+    52
+   ],
+   [
+    45,
+    22,
+    48,
+    19
+   ]
+  ],
+  "dir": "short"
+ },
+ {
+  "slug": "tasuki-tang",
+  "group": "cont",
+  "name": "Tasuki Gap Tăng",
+  "en": "Upside Tasuki Gap",
+  "tin": 2,
+  "identify": "Hai nến xanh có khoảng trống tăng, rồi một nến đỏ lùi vào nhưng KHÔNG lấp hết khoảng trống.",
+  "meaning": "Nhịp chốt lời ngắn hạn, phe mua vẫn giữ được vùng trống — xu hướng tăng còn nguyên.",
+  "caution": "Nếu nến đỏ lấp đầy hẳn khoảng trống thì mô hình mất hiệu lực, chuyển thành cảnh báo đảo chiều.",
+  "neck": null,
+  "candles": [
+   [
+    22,
+    42,
+    45,
+    19
+   ],
+   [
+    52,
+    72,
+    75,
+    49
+   ],
+   [
+    66,
+    50,
+    69,
+    47
+   ]
+  ],
+  "dir": "long"
+ },
+ {
+  "slug": "mat-hold",
+  "group": "cont",
+  "name": "Mat Hold",
+  "en": "Mat Hold",
+  "tin": 3,
+  "identify": "Nến xanh dài, một khoảng trống nhỏ, ba nến điều chỉnh giữ trên nửa thân nến đầu, rồi nến xanh dài phá đỉnh.",
+  "meaning": "Điều chỉnh rất nông giữa xu hướng tăng — phe mua thậm chí không cho giá về sâu.",
+  "caution": "Giống Tam Pháp Tăng nhưng nhịp điều chỉnh NÔNG hơn nhiều, nên tín hiệu tiếp diễn mạnh hơn.",
+  "neck": null,
+  "candles": [
+   [
+    20,
+    55,
+    58,
+    17
+   ],
+   [
+    62,
+    56,
+    65,
+    53
+   ],
+   [
+    56,
+    50,
+    58,
+    47
+   ],
+   [
+    51,
+    46,
+    53,
+    43
+   ],
+   [
+    48,
+    85,
+    88,
+    45
+   ]
+  ],
+  "dir": "long"
+ },
+ {
+  "slug": "hai-day",
+  "group": "price",
+  "name": "Hai Đáy (W)",
+  "en": "Double Bottom",
+  "tin": 3,
+  "identify": "Giá tạo hai đáy ngang nhau, ở giữa là một nhịp hồi. Đường nối đỉnh nhịp hồi gọi là đường viền cổ.",
+  "meaning": "Vùng đáy bị từ chối hai lần — phe bán không đẩy giá xuống thấp hơn được nữa.",
+  "caution": "Mô hình chỉ hoàn tất khi giá ĐÓNG CỬA trên đường viền cổ. Trước đó vẫn có thể thành đáy thứ ba.",
+  "neck": 60,
+  "path": [
+   85,
+   32,
+   60,
+   30,
+   88
+  ],
+  "lv": [
+   62,
+   23,
+   92
+  ],
+  "tl": [
+   [
+    1,
+    32,
+    3,
+    30,
+    "l"
+   ]
+  ],
+  "dir": "long"
+ },
+ {
+  "slug": "hai-dinh",
+  "group": "price",
+  "name": "Hai Đỉnh (M)",
+  "en": "Double Top",
+  "tin": 3,
+  "identify": "Giá tạo hai đỉnh ngang nhau, ở giữa là một nhịp điều chỉnh. Đáy nhịp đó là đường viền cổ.",
+  "meaning": "Phe mua thử phá đỉnh hai lần đều thất bại — lực mua đã cạn.",
+  "caution": "Vào lệnh khi giá thủng viền cổ. Nếu đỉnh thứ hai cao hơn hẳn đỉnh thứ nhất thì không còn là Hai Đỉnh.",
+  "neck": 40,
+  "path": [
+   15,
+   68,
+   40,
+   70,
+   12
+  ],
+  "lv": [
+   38,
+   77,
+   8
+  ],
+  "tl": [
+   [
+    1,
+    68,
+    3,
+    70,
+    "h"
+   ]
+  ],
+  "dir": "short"
+ },
+ {
+  "slug": "vai-dau-vai",
+  "group": "price",
+  "name": "Vai Đầu Vai",
+  "en": "Head and Shoulders",
+  "tin": 3,
+  "identify": "Ba đỉnh: vai trái, đầu cao nhất ở giữa, vai phải thấp ngang vai trái. Nối hai đáy được đường viền cổ.",
+  "meaning": "Đỉnh sau không cao bằng đỉnh giữa — xu hướng tăng đã mất cấu trúc đỉnh cao dần.",
+  "caution": "Mục tiêu giá ≈ khoảng cách từ đỉnh đầu xuống viền cổ, chiếu từ điểm phá vỡ. Giá hay quay lại test viền cổ.",
+  "neck": 38,
+  "path": [
+   15,
+   55,
+   38,
+   78,
+   38,
+   56,
+   12
+  ],
+  "lv": [
+   36,
+   68,
+   8
+  ],
+  "dir": "short"
+ },
+ {
+  "slug": "vai-dau-vai-nguoc",
+  "group": "price",
+  "name": "Vai Đầu Vai Ngược",
+  "en": "Inverse Head and Shoulders",
+  "tin": 3,
+  "identify": "Ba đáy: vai trái, đầu thấp nhất ở giữa, vai phải cao ngang vai trái. Nối hai đỉnh được đường viền cổ.",
+  "meaning": "Đáy sau không thấp bằng đáy giữa — xu hướng giảm đã mất cấu trúc đáy thấp dần.",
+  "caution": "Khối lượng tăng lên ở nhịp phá viền cổ là dấu hiệu xác nhận tốt. Không có khối lượng thì dễ phá vỡ giả.",
+  "neck": 62,
+  "path": [
+   85,
+   45,
+   62,
+   22,
+   62,
+   44,
+   88
+  ],
+  "lv": [
+   64,
+   40,
+   92
+  ],
+  "dir": "long"
+ },
+ {
+  "slug": "co-tang",
+  "group": "price",
+  "name": "Cờ Tăng",
+  "en": "Bull Flag",
+  "tin": 3,
+  "identify": "Một nhịp tăng dốc (cán cờ), sau đó giá đi ngang hoặc trôi nhẹ xuống trong kênh hẹp (lá cờ).",
+  "meaning": "Thị trường nghỉ lấy sức sau nhịp tăng mạnh, không phải đảo chiều.",
+  "caution": "Lá cờ không được điều chỉnh quá sâu — hồi quá nửa cán cờ thì mô hình yếu hẳn.",
+  "neck": null,
+  "path": [
+   15,
+   72,
+   62,
+   68,
+   56,
+   62,
+   52,
+   92
+  ],
+  "xw": [
+   0.9,
+   0.55,
+   0.55,
+   0.55,
+   0.55,
+   0.55,
+   1
+  ],
+  "lv": [
+   64,
+   48,
+   96
+  ],
+  "tl": [
+   [
+    1,
+    72,
+    5,
+    62,
+    "h"
+   ],
+   [
+    2,
+    62,
+    6,
+    52,
+    "l"
+   ]
+  ],
+  "dir": "long",
+  "nature": "cont"
+ },
+ {
+  "slug": "co-giam",
+  "group": "price",
+  "name": "Cờ Giảm",
+  "en": "Bear Flag",
+  "tin": 3,
+  "identify": "Một nhịp giảm dốc, sau đó giá hồi nhẹ đi lên trong kênh hẹp nghiêng ngược xu hướng.",
+  "meaning": "Nhịp hồi kỹ thuật để phe bán vào thêm lệnh, xu hướng giảm chưa kết thúc.",
+  "caution": "Rất dễ nhầm là đảo chiều tăng. Chừng nào giá chưa phá đỉnh lá cờ thì vẫn là xu hướng giảm.",
+  "neck": null,
+  "path": [
+   85,
+   28,
+   38,
+   32,
+   44,
+   38,
+   48,
+   8
+  ],
+  "xw": [
+   0.9,
+   0.55,
+   0.55,
+   0.55,
+   0.55,
+   0.55,
+   1
+  ],
+  "lv": [
+   36,
+   52,
+   4
+  ],
+  "tl": [
+   [
+    1,
+    28,
+    5,
+    38,
+    "l"
+   ],
+   [
+    2,
+    38,
+    6,
+    48,
+    "h"
+   ]
+  ],
+  "dir": "short",
+  "nature": "cont"
+ },
+ {
+  "slug": "co-duoi-nheo",
+  "group": "price",
+  "name": "Cờ Đuôi Nheo",
+  "en": "Pennant",
+  "tin": 2,
+  "identify": "Sau nhịp tăng mạnh, biên độ co hẹp dần tạo hình tam giác nhỏ nhọn dần.",
+  "meaning": "Hai phe cân bằng tạm thời, biên độ nén lại trước khi bung theo hướng cũ.",
+  "caution": "Khác Cờ Tăng ở chỗ biên độ CO HẸP dần chứ không song song. Nén càng lâu, nhịp bung càng mạnh.",
+  "neck": null,
+  "path": [
+   15,
+   78,
+   52,
+   72,
+   58,
+   68,
+   62,
+   66,
+   95
+  ],
+  "xw": [
+   0.9,
+   0.5,
+   0.5,
+   0.5,
+   0.5,
+   0.5,
+   0.5,
+   1
+  ],
+  "lv": [
+   68,
+   56,
+   98
+  ],
+  "tl": [
+   [
+    1,
+    78,
+    7,
+    66,
+    "h"
+   ],
+   [
+    2,
+    52,
+    6,
+    62,
+    "l"
+   ]
+  ],
+  "dir": "long",
+  "nature": "cont"
+ },
+ {
+  "slug": "tam-giac-tang",
+  "group": "price",
+  "name": "Tam Giác Tăng",
+  "en": "Ascending Triangle",
+  "tin": 3,
+  "identify": "Cạnh trên nằm ngang (kháng cự cứng), các đáy nâng dần lên tạo cạnh dưới đi lên.",
+  "meaning": "Phe mua sẵn sàng mua giá cao hơn sau mỗi nhịp, ép dần vào vùng kháng cự.",
+  "caution": "Cần ít nhất 2 lần chạm kháng cự và 2 đáy nâng dần. Vào lệnh khi đóng cửa TRÊN cạnh ngang.",
+  "neck": 70,
+  "path": [
+   25,
+   70,
+   42,
+   70,
+   52,
+   70,
+   58,
+   92
+  ],
+  "xw": [
+   0.8,
+   0.7,
+   0.7,
+   0.7,
+   0.7,
+   0.7,
+   1
+  ],
+  "lv": [
+   72,
+   55,
+   96
+  ],
+  "tl": [
+   [
+    1,
+    70,
+    5,
+    70,
+    "h"
+   ],
+   [
+    2,
+    42,
+    6,
+    58,
+    "l"
+   ]
+  ],
+  "dir": "long",
+  "nature": "cont"
+ },
+ {
+  "slug": "tam-giac-giam",
+  "group": "price",
+  "name": "Tam Giác Giảm",
+  "en": "Descending Triangle",
+  "tin": 3,
+  "identify": "Cạnh dưới nằm ngang (hỗ trợ cứng), các đỉnh thấp dần tạo cạnh trên đi xuống.",
+  "meaning": "Phe bán chấp nhận bán giá thấp hơn sau mỗi nhịp, ép dần vào vùng hỗ trợ.",
+  "caution": "Hỗ trợ bị test càng nhiều lần càng dễ thủng, ngược với trực giác \"hỗ trợ mạnh\".",
+  "neck": 30,
+  "path": [
+   75,
+   30,
+   58,
+   30,
+   48,
+   30,
+   42,
+   8
+  ],
+  "xw": [
+   0.8,
+   0.7,
+   0.7,
+   0.7,
+   0.7,
+   0.7,
+   1
+  ],
+  "lv": [
+   28,
+   45,
+   4
+  ],
+  "tl": [
+   [
+    1,
+    30,
+    5,
+    30,
+    "l"
+   ],
+   [
+    2,
+    58,
+    6,
+    42,
+    "h"
+   ]
+  ],
+  "dir": "short",
+  "nature": "cont"
+ }
+]

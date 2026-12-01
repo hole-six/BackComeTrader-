@@ -1,0 +1,490 @@
+{
+  "slug": "ecmarkets",
+  "name": "EC Markets",
+  "type": "broker",
+  "aliases": [
+    "ECMarkets",
+    "EC Markets Limited",
+    "EC Markets Group"
+  ],
+  "website": "https://www.ecmarkets.sc",
+  "summary": {
+    "vi": "EC Markets là nhóm môi giới forex và CFD; tài khoản mở qua Backcom.io đăng ký trên ecmarkets.sc của EC Markets Limited (FSA Seychelles, giấy phép SD009). Backcom.io hoàn 100% hoa hồng IB vào ví IB vài phút sau khi lệnh đóng.",
+    "en": "EC Markets is a forex and CFD group; accounts opened through Backcom.io register on ecmarkets.sc, operated by EC Markets Limited (Seychelles FSA licence SD009). Backcom.io passes on 100% of the IB commission to the IB wallet within minutes of the order closing."
+  },
+  "fields": {
+    "regulators": {
+      "value": [
+        {
+          "name": "FSA",
+          "country": "Seychelles",
+          "entity": "EC Markets Limited",
+          "license": "SD009",
+          "register_check": {
+            "register": "https://fsaseychelles.sc/regulated-entities/capital-markets",
+            "result": "EC Markets Limited listed under Securities Dealer; the list does not display licence numbers"
+          }
+        },
+        {
+          "name": "FSC",
+          "country": "Mauritius",
+          "entity": "EC Markets Limited",
+          "license": "GB21200130",
+          "register_check": {
+            "register": null,
+            "result": "not checked on the regulator register"
+          }
+        },
+        {
+          "name": "FCA",
+          "country": "United Kingdom",
+          "entity": "EC Markets Group Ltd",
+          "license": "571881",
+          "register_check": {
+            "register": "https://register.fca.org.uk/s/search?q=571881&type=Companies",
+            "result": "reference 571881 returns \"EC MARKETS GROUP LTD\" on the FCA register search; authorisation status not read"
+          }
+        },
+        {
+          "name": "ASIC",
+          "country": "Australia",
+          "entity": "EC Markets Financial Limited",
+          "license": "AFSL 414198",
+          "register_check": {
+            "register": null,
+            "result": "not checked on the regulator register"
+          }
+        },
+        {
+          "name": "FMA",
+          "country": "New Zealand",
+          "entity": "EC Markets Financial Limited",
+          "license": "FSP197465",
+          "register_check": {
+            "register": null,
+            "result": "not checked on the regulator register"
+          }
+        },
+        {
+          "name": "FSCA",
+          "country": "South Africa",
+          "entity": "EC Markets Financial Limited",
+          "license": "51886",
+          "register_check": {
+            "register": null,
+            "result": "not checked on the regulator register"
+          }
+        }
+      ],
+      "source": "https://www.ecmarkets.sc/",
+      "checked": "2026-12-01"
+    },
+    "max_leverage": {
+      "value": "1:1000",
+      "source": "https://www.ecmarkets.sc/",
+      "checked": "2026-12-01",
+      "note": "Page text: \"Leverage up to 1000:1\" (forex, STD and ECN)"
+    },
+    "platforms": {
+      "value": [
+        "MT4"
+      ],
+      "source": "https://www.ecmarkets.sc/",
+      "checked": "2026-12-01",
+      "note": "Only MetaTrader 4 is mentioned on this page"
+    },
+    "account_types": {
+      "value": [
+        {
+          "name": "STD",
+          "spread_from_pips": 1,
+          "max_leverage": "1:1000",
+          "note": "Forex 1000:1"
+        },
+        {
+          "name": "ECN",
+          "spread_from_pips": 0,
+          "max_leverage": "1:1000",
+          "note": "Forex 1000:1"
+        }
+      ],
+      "source": "https://www.ecmarkets.sc/",
+      "checked": "2026-12-01"
+    },
+    "restricted_regions": {
+      "value": "This website does not apply to residents in the UK, EU and USA, or those who use this information in violation of local laws and regulations.",
+      "source": "https://www.ecmarkets.sc/",
+      "checked": "2026-12-01"
+    },
+    "backcom_referral_code": {
+      "value": "8M5BL",
+      "source": "https://backcom.io/vi/broker/ecmarkets",
+      "checked": "2026-12-01",
+      "note": "Code shown for the STD-PXX (+2 pips) link; the page text also cites partner code U4J3H and offers two other links"
+    },
+    "backcom_ib_share_pct": {
+      "value": 100,
+      "source": "https://backcom.io/vi/broker/ecmarkets",
+      "checked": "2026-12-01"
+    },
+    "backcom_rebate": {
+      "value": [
+        {
+          "account": "STD-PXX",
+          "product": "XAUUSD",
+          "rebate": 38,
+          "unit": "USD/lot",
+          "basis": "fixed"
+        },
+        {
+          "account": "STD-PX",
+          "product": "XAUUSD",
+          "rebate": 28,
+          "unit": "USD/lot",
+          "basis": "fixed"
+        },
+        {
+          "account": "STD",
+          "product": "XAUUSD",
+          "rebate": 18,
+          "unit": "USD/lot",
+          "basis": "fixed"
+        },
+        {
+          "account": "ECN-UV",
+          "product": "XAUUSD",
+          "rebate": 2.5,
+          "unit": "USD/lot",
+          "basis": "fixed"
+        },
+        {
+          "account": "Cent STD-PXX",
+          "product": "XAUUSD",
+          "rebate": 0.38,
+          "unit": "USD/lot",
+          "basis": "fixed"
+        },
+        {
+          "account": "Cent STD-PX",
+          "product": "XAUUSD",
+          "rebate": 0.28,
+          "unit": "USD/lot",
+          "basis": "fixed"
+        },
+        {
+          "account": "Cent STD",
+          "product": "XAUUSD",
+          "rebate": 0.18,
+          "unit": "USD/lot",
+          "basis": "fixed"
+        },
+        {
+          "account": "STD-PXX",
+          "product": "XAGUSD",
+          "rebate": 38,
+          "unit": "USD/lot",
+          "basis": "fixed"
+        },
+        {
+          "account": "STD-PX",
+          "product": "XAGUSD",
+          "rebate": 28,
+          "unit": "USD/lot",
+          "basis": "fixed"
+        },
+        {
+          "account": "STD",
+          "product": "XAGUSD",
+          "rebate": 18,
+          "unit": "USD/lot",
+          "basis": "fixed"
+        },
+        {
+          "account": "ECN-UV",
+          "product": "XAGUSD",
+          "rebate": 2.5,
+          "unit": "USD/lot",
+          "basis": "fixed"
+        },
+        {
+          "account": "Cent STD-PXX",
+          "product": "XAGUSD",
+          "rebate": 0.38,
+          "unit": "USD/lot",
+          "basis": "fixed"
+        },
+        {
+          "account": "Cent STD-PX",
+          "product": "XAGUSD",
+          "rebate": 0.28,
+          "unit": "USD/lot",
+          "basis": "fixed"
+        },
+        {
+          "account": "Cent STD",
+          "product": "XAGUSD",
+          "rebate": 0.18,
+          "unit": "USD/lot",
+          "basis": "fixed"
+        },
+        {
+          "account": "STD-PXX",
+          "product": "Forex (all pairs)",
+          "rebate": 28,
+          "unit": "USD/lot",
+          "basis": "fixed"
+        },
+        {
+          "account": "STD-PX",
+          "product": "Forex (all pairs)",
+          "rebate": 18,
+          "unit": "USD/lot",
+          "basis": "fixed"
+        },
+        {
+          "account": "STD",
+          "product": "Forex (all pairs)",
+          "rebate": 8,
+          "unit": "USD/lot",
+          "basis": "fixed"
+        },
+        {
+          "account": "ECN-UV",
+          "product": "Forex (all pairs)",
+          "rebate": 2.5,
+          "unit": "USD/lot",
+          "basis": "fixed"
+        },
+        {
+          "account": "Cent STD-PXX",
+          "product": "Forex (all pairs)",
+          "rebate": 0.28,
+          "unit": "USD/lot",
+          "basis": "fixed"
+        },
+        {
+          "account": "Cent STD-PX",
+          "product": "Forex (all pairs)",
+          "rebate": 0.18,
+          "unit": "USD/lot",
+          "basis": "fixed"
+        },
+        {
+          "account": "Cent STD",
+          "product": "Forex (all pairs)",
+          "rebate": 0.08,
+          "unit": "USD/lot",
+          "basis": "fixed"
+        },
+        {
+          "account": "STD-PXX",
+          "product": "Indices",
+          "rebate": 28,
+          "unit": "USD/lot",
+          "basis": "fixed"
+        },
+        {
+          "account": "STD-PX",
+          "product": "Indices",
+          "rebate": 18,
+          "unit": "USD/lot",
+          "basis": "fixed"
+        },
+        {
+          "account": "STD",
+          "product": "Indices",
+          "rebate": 8,
+          "unit": "USD/lot",
+          "basis": "fixed"
+        },
+        {
+          "account": "ECN-UV",
+          "product": "Indices",
+          "rebate": 2.5,
+          "unit": "USD/lot",
+          "basis": "fixed"
+        },
+        {
+          "account": "Cent STD-PXX",
+          "product": "Indices",
+          "rebate": 0.28,
+          "unit": "USD/lot",
+          "basis": "fixed"
+        },
+        {
+          "account": "Cent STD-PX",
+          "product": "Indices",
+          "rebate": 0.18,
+          "unit": "USD/lot",
+          "basis": "fixed"
+        },
+        {
+          "account": "Cent STD",
+          "product": "Indices",
+          "rebate": 0.08,
+          "unit": "USD/lot",
+          "basis": "fixed"
+        },
+        {
+          "account": "STD-PXX",
+          "product": "Oil",
+          "rebate": 28,
+          "unit": "USD/lot",
+          "basis": "fixed"
+        },
+        {
+          "account": "STD-PX",
+          "product": "Oil",
+          "rebate": 18,
+          "unit": "USD/lot",
+          "basis": "fixed"
+        },
+        {
+          "account": "STD",
+          "product": "Oil",
+          "rebate": 8,
+          "unit": "USD/lot",
+          "basis": "fixed"
+        },
+        {
+          "account": "ECN-UV",
+          "product": "Oil",
+          "rebate": 2.5,
+          "unit": "USD/lot",
+          "basis": "fixed"
+        },
+        {
+          "account": "Cent STD-PXX",
+          "product": "Oil",
+          "rebate": 0.28,
+          "unit": "USD/lot",
+          "basis": "fixed"
+        },
+        {
+          "account": "Cent STD-PX",
+          "product": "Oil",
+          "rebate": 0.18,
+          "unit": "USD/lot",
+          "basis": "fixed"
+        },
+        {
+          "account": "Cent STD",
+          "product": "Oil",
+          "rebate": 0.08,
+          "unit": "USD/lot",
+          "basis": "fixed"
+        },
+        {
+          "account": "STD-PXX",
+          "product": "Crypto (all)",
+          "rebate": 8,
+          "unit": "USD/lot",
+          "basis": "fixed"
+        },
+        {
+          "account": "STD-PX",
+          "product": "Crypto (all)",
+          "rebate": 8,
+          "unit": "USD/lot",
+          "basis": "fixed"
+        },
+        {
+          "account": "STD",
+          "product": "Crypto (all)",
+          "rebate": 8,
+          "unit": "USD/lot",
+          "basis": "fixed"
+        },
+        {
+          "account": "ECN-UV",
+          "product": "Crypto (all)",
+          "rebate": 2.5,
+          "unit": "USD/lot",
+          "basis": "fixed"
+        },
+        {
+          "account": "Cent STD-PXX",
+          "product": "Crypto (all)",
+          "rebate": 0.08,
+          "unit": "USD/lot",
+          "basis": "fixed"
+        },
+        {
+          "account": "Cent STD-PX",
+          "product": "Crypto (all)",
+          "rebate": 0.08,
+          "unit": "USD/lot",
+          "basis": "fixed"
+        },
+        {
+          "account": "Cent STD",
+          "product": "Crypto (all)",
+          "rebate": 0.08,
+          "unit": "USD/lot",
+          "basis": "fixed"
+        }
+      ],
+      "source": "https://backcom.io/vi/broker/ecmarkets",
+      "checked": "2026-12-01",
+      "note": "VI and EN tables identical. STD-PXX = Markup 2 link (+2 pips), STD = No Markup link."
+    },
+    "backcom_rebate_basis": {
+      "value": "Fixed USD per lot by product group and account/link; 100% of the IB commission; markup links have wider spreads",
+      "source": "https://backcom.io/en/broker/ecmarkets",
+      "checked": "2026-12-01"
+    },
+    "backcom_rates_effective": {
+      "value": "2026-10-01",
+      "source": "https://backcom.io/vi/broker/ecmarkets",
+      "checked": "2026-12-01"
+    },
+    "rebate_payout": {
+      "value": "within minutes of order close",
+      "source": "https://backcom.io/vi/broker/ecmarkets",
+      "checked": "2026-12-01"
+    },
+    "rebate_payout_method": {
+      "value": "IB wallet in the EC Markets client portal",
+      "source": "https://backcom.io/en/broker/ecmarkets",
+      "checked": "2026-12-01"
+    },
+    "rebate_min_payout_usd": {
+      "value": 0,
+      "source": "https://backcom.io/en/broker/ecmarkets",
+      "checked": "2026-12-01"
+    },
+    "rebate_exclusions": {
+      "value": [
+        "Trades placed before the account was linked to Backcom.io",
+        "Trades that EC Markets excludes from partner commission under its own terms",
+        "Account types or instruments without a rate in the Backcom.io rebate table"
+      ],
+      "source": "https://backcom.io/en/broker/ecmarkets",
+      "checked": "2026-12-01"
+    },
+    "backcom_traders_joined": {
+      "value": "190+",
+      "source": "https://backcom.io/en/broker/ecmarkets",
+      "checked": "2026-12-01"
+    }
+  },
+  "unknown": [
+    "founded",
+    "headquarters",
+    "min_deposit_usd",
+    "account_types.commission",
+    "deposit_methods",
+    "withdrawal_methods",
+    "rebate_payment_currency",
+    "vietnam_access"
+  ],
+  "sources": [
+    "https://backcom.io/en/broker/ecmarkets",
+    "https://www.ecmarkets.com/",
+    "https://www.ecmarkets.sc/en-US/trade/account/overview/",
+    "https://www.ecmarkets.sc/",
+    "https://fsaseychelles.sc/regulated-entities/capital-markets",
+    "https://register.fca.org.uk/s/search?q=571881&type=Companies",
+    "https://backcom.io/vi/broker/ecmarkets"
+  ]
+}

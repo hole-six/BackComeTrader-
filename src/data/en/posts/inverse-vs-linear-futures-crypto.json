@@ -1,0 +1,200 @@
+{
+ "slug": "inverse-vs-linear-futures-crypto",
+ "lang": "en",
+ "url": "/en/inverse-vs-linear-futures-crypto",
+ "title": "Inverse Vs Linear Futures: Differences, Margin And PnL Explained",
+ "seoTitle": "Inverse Vs Linear Futures: A 10x BTC Margin And PnL Example",
+ "description": "Inverse vs linear futures explained: margin asset, PnL formulas, liquidation price and a worked 10x BTC example for COIN-M and USDT-M contracts.",
+ "excerpt": "Inverse contracts are margined and settled in the coin; linear contracts in a stablecoin. This guide compares margin,…",
+ "category": "knowledge",
+ "categoryName": "Trading Basics",
+ "categories": [
+  "knowledge",
+  "crypto"
+ ],
+ "tags": [
+  "Crypto"
+ ],
+ "author": "backcom",
+ "reviewer": "jack",
+ "published": "2026-11-26",
+ "updated": "2026-11-26",
+ "publishedAt": "2026-11-26T00:00:00+00:00",
+ "updatedAt": "2026-11-26T14:50:42+00:00",
+ "readingMinutes": 12,
+ "cover": "/assets/img/posts/media/2026/11/inverse-vs-linear-futures-thumbnail.webp",
+ "coverAlt": "Inverse vs linear futures: glass blocks with a Bitcoin coin and a USDT dollar coin balanced on a black pedestal",
+ "coverCard": "/assets/img/posts/media/2026/11/inverse-vs-linear-futures-thumbnail-card.webp",
+ "summaryLabel": "Summary",
+ "summary": "Linear futures are margined and settled in a stablecoin such as USDT, with straight-line PnL, while inverse futures are quoted in USD but margined and settled in the coin itself. Inverse PnL is curved and the margin's USD value moves with the coin, so a 10x Bitcoin long carries different risk in each.",
+ "toc": [
+  {
+   "id": "what_are_linear_and_inverse_futures_in_crypto",
+   "text": "What Are Linear And Inverse Futures In Crypto?",
+   "level": 2
+  },
+  {
+   "id": "linear_perpetual_vs_inverse_the_differences_at_a_glance",
+   "text": "Linear Perpetual Vs Inverse: The Differences At A Glance",
+   "level": 3
+  },
+  {
+   "id": "how_does_margin_work_in_usdt_margined_futures_and_coin_margined_futures",
+   "text": "How Does Margin Work In USDT Margined Futures And Coin Margined Futures?",
+   "level": 2
+  },
+  {
+   "id": "margin_in_a_linear_contract",
+   "text": "Margin In A Linear Contract",
+   "level": 3
+  },
+  {
+   "id": "margin_in_an_inverse_contract",
+   "text": "Margin In An Inverse Contract",
+   "level": 3
+  },
+  {
+   "id": "how_is_pnl_calculated_in_linear_versus_inverse_contracts",
+   "text": "How Is PnL Calculated In Linear Versus Inverse Contracts?",
+   "level": 2
+  },
+  {
+   "id": "the_linear_formula",
+   "text": "The Linear Formula",
+   "level": 3
+  },
+  {
+   "id": "the_inverse_perpetual_contract_formula",
+   "text": "The Inverse Perpetual Contract Formula",
+   "level": 3
+  },
+  {
+   "id": "inverse_vs_linear_futures_a_worked_10x_bitcoin_example",
+   "text": "Inverse Vs Linear Futures: A Worked 10x Bitcoin Example",
+   "level": 2
+  },
+  {
+   "id": "what_the_table_shows",
+   "text": "What The Table Shows",
+   "level": 3
+  },
+  {
+   "id": "which_is_riskier_coin_margined_futures_or_usdt_margined_futures",
+   "text": "Which Is Riskier: Coin Margined Futures Or USDT Margined Futures?",
+   "level": 2
+  },
+  {
+   "id": "risks_specific_to_linear_contracts",
+   "text": "Risks Specific To Linear Contracts",
+   "level": 3
+  },
+  {
+   "id": "risks_specific_to_inverse_contracts",
+   "text": "Risks Specific To Inverse Contracts",
+   "level": 3
+  },
+  {
+   "id": "costs_that_apply_to_both",
+   "text": "Costs That Apply To Both",
+   "level": 3
+  },
+  {
+   "id": "when_do_people_use_inverse_contracts_instead_of_linear_ones",
+   "text": "When Do People Use Inverse Contracts Instead Of Linear Ones?",
+   "level": 2
+  },
+  {
+   "id": "hedging_a_coin_holding",
+   "text": "Hedging A Coin Holding",
+   "level": 3
+  },
+  {
+   "id": "dollar-based_strategies",
+   "text": "Dollar-Based Strategies",
+   "level": 3
+  },
+  {
+   "id": "questions_to_ask_before_choosing",
+   "text": "Questions To Ask Before Choosing",
+   "level": 3
+  },
+  {
+   "id": "frequently_asked_questions_faq_about_inverse_and_linear_futures",
+   "text": "Frequently Asked Questions (FAQ) About Inverse And Linear Futures",
+   "level": 2
+  },
+  {
+   "id": "is_an_inverse_perpetual_the_same_as_a_coin-m_contract",
+   "text": "Is An Inverse Perpetual The Same As A COIN-M Contract?",
+   "level": 3
+  },
+  {
+   "id": "why_does_an_inverse_position_have_non-linear_pnl",
+   "text": "Why Does An Inverse Position Have Non-Linear PnL?",
+   "level": 3
+  },
+  {
+   "id": "which_contract_has_the_higher_liquidation_risk_for_longs",
+   "text": "Which Contract Has The Higher Liquidation Risk For Longs?",
+   "level": 3
+  },
+  {
+   "id": "can_i_use_usdt-margined_futures_if_i_hold_bitcoin",
+   "text": "Can I Use USDT-Margined Futures If I Hold Bitcoin?",
+   "level": 3
+  },
+  {
+   "id": "conclusion_pick_the_margin_asset_before_you_pick_the_leverage",
+   "text": "Conclusion: Pick The Margin Asset Before You Pick The Leverage",
+   "level": 2
+  }
+ ],
+ "html": "<p>Two traders can open a \"$10,000 long on Bitcoin\" and end up holding very different risks, because the contract is quoted in dollars but <strong>margined and settled in different assets</strong>. That is the heart of <strong>inverse vs linear futures</strong>: one pays profit and loss in the coin itself, the other in a stablecoin. In this article, BackComTrader explains how each type works, how the PnL formulas differ, why liquidation prices are not the same and which contract fits which job, using one hypothetical 10x Bitcoin example.</p>\n<h2 id=\"what_are_linear_and_inverse_futures_in_crypto\">What Are Linear And Inverse Futures In Crypto?</h2>\n<figure><img src=\"/assets/img/posts/media/2026/11/what-are-linear-and-inverse-futures-in-crypto.webp\" alt=\"Linear futures margined in USDT next to inverse futures margined in BTC, shown as two coin pedestals\" width=\"1920\" height=\"1080\" loading=\"lazy\" decoding=\"async\"><figcaption>What Are Linear And Inverse Futures In Crypto?</figcaption></figure>\n<p><strong>Linear futures</strong> are contracts whose profit and loss grow in a straight line with price and are paid in a stablecoin, which is why they are also called <strong>USDT margined futures</strong>. <strong>Inverse futures</strong> are contracts quoted in a currency such as USD but margined and settled in the underlying coin, so they are also called <strong>coin margined futures</strong>. A <strong>linear perpetual vs inverse</strong> comparison is therefore really a comparison of margin assets. An <strong>inverse perpetual contract</strong> is the same idea with no expiry date. If you are starting from zero, our <a href=\"/en/what-is-crypto-beginner-guide\">beginner guide to crypto</a> covers the basics first.</p>\n<p>Exchanges use different labels for the same split. Binance calls them USDⓈ-M and COIN-M contracts, and its own <a href=\"https://www.binance.com/en/support/faq/85eac2bba0b342819122dc9bd4745e9b\">help page on the two types</a> says COIN-margined contracts are denominated and settled in the underlying cryptocurrency, while USDⓈ-margined contracts are settled in USDT or USDC. Other venues use \"linear\" and \"inverse\" directly.</p>\n<h3 id=\"linear_perpetual_vs_inverse_the_differences_at_a_glance\">Linear Perpetual Vs Inverse: The Differences At A Glance</h3>\n<div data-block=\"table\"><table><thead><tr><th>Feature</th><th>Linear (USDT-margined)</th><th>Inverse (coin-margined)</th></tr></thead><tbody><tr><td>Margin asset</td><td>Stablecoin such as USDT or USDC</td><td>The coin itself, such as BTC</td></tr><tr><td>PnL paid in</td><td>Stablecoin</td><td>The coin</td></tr><tr><td>Contract unit</td><td>A fixed amount of the coin</td><td>A fixed amount of USD</td></tr><tr><td>PnL versus price</td><td>Straight line</td><td>Curved (based on 1 divided by price)</td></tr><tr><td>Value of your margin</td><td>Stays near its face value</td><td>Moves with the coin's USD price</td></tr></tbody></table>\n</div>\n<p>On Binance, according to the same help page, one BTC COIN-M contract represents 100 USD and one ETH contract represents 10 USD, while BTCUSDT and ETHUSDT linear contracts represent one unit of the coin, like the spot market. Contract sizes differ by venue, so read the specification of the exact contract before you trade it. If perpetual contracts are new to you, start with our guide to <a href=\"/en/what-is-perpetual-futures-crypto\">perpetual futures</a>.</p>\n<h2 id=\"how_does_margin_work_in_usdt_margined_futures_and_coin_margined_futures\">How Does Margin Work In USDT Margined Futures And Coin Margined Futures?</h2>\n<figure><img src=\"/assets/img/posts/media/2026/11/how-does-margin-work-in-usdt-and-coin-margined-futures.webp\" alt=\"USDT margined futures keep a steady stablecoin margin while coin margined futures hold BTC margin that moves with price\" width=\"1920\" height=\"1080\" loading=\"lazy\" decoding=\"async\"><figcaption>How Does Margin Work In USDT Margined Futures And Coin Margined Futures?</figcaption></figure>\n<p><strong>Margin is the collateral you post to open and hold a leveraged position, and the asset it is posted in is the first real difference between the two types.</strong> In a linear contract you post USDT or USDC. In an inverse contract you post BTC to trade a BTC contract. Initial margin is the position size divided by leverage in both cases; only the unit changes.</p>\n<h3 id=\"margin_in_a_linear_contract\">Margin In A Linear Contract</h3>\n<p>Your collateral is a stablecoin, so its dollar value barely moves while the trade is open. A 10x position on a 10,000 USD notional needs about <strong>1,000 USDT</strong> of initial margin. If Bitcoin falls, the only thing that shrinks is your unrealised PnL. Stablecoins carry their own risk, which our guides to <a href=\"/en/usdt-vs-usdc-differences-risks\">USDT versus USDC</a> and <a href=\"/en/what-is-a-stablecoin\">what a stablecoin is</a> cover in detail.</p>\n<h3 id=\"margin_in_an_inverse_contract\">Margin In An Inverse Contract</h3>\n<p>Your collateral is the coin, so its dollar value moves <strong>at the same time</strong> as your trade. At an entry price of 50,000, the same 10x position on 10,000 USD needs 10,000 / 50,000 / 10 = <strong>0.02 BTC</strong>. That is worth 1,000 USD at entry, but if Bitcoin drops to 45,000 the 0.02 BTC is worth only 900 USD, even before any trading loss.</p>\n<p>This is why inverse contracts have been popular with people who already hold the coin: the margin is something they already own. It is also why a long position in an inverse contract carries a hidden second exposure. Your collateral and your bet point the same way.</p>\n<p><strong>Isolated or cross margin</strong> works on both types, as the Binance page notes. Our guide to <a href=\"/en/cross-margin-vs-isolated-margin\">cross margin versus isolated margin</a> explains how that choice changes what is at risk.</p>\n<h2 id=\"how_is_pnl_calculated_in_linear_versus_inverse_contracts\">How Is PnL Calculated In Linear Versus Inverse Contracts?</h2>\n<p><strong>PnL in a linear contract is a simple price difference times quantity, while PnL in an inverse contract is based on the reciprocal of price and is paid in the coin.</strong> Binance's <a href=\"https://www.binance.com/en/support/faq/3a55a23768cb416fb404f06ffedde4b2\">PnL calculation page</a> shows both, and it states that profit and loss follow the contract's collateral: USDT for a USDⓈ-M contract and BTC for a BTC COIN-M contract.</p>\n<h3 id=\"the_linear_formula\">The Linear Formula</h3>\n<p>For a long position:</p>\n<blockquote><p><strong>PnL (USDT) = (Exit Price − Entry Price) × Quantity</strong></p>\n</blockquote>\n<p>Binance's own example is a 1 BTC long opened at 50,000 USDT and closed at 55,000, which gives (55,000 − 50,000) × 1 = 5,000 USDT. Double the move and you double the profit.</p>\n<h3 id=\"the_inverse_perpetual_contract_formula\">The Inverse Perpetual Contract Formula</h3>\n<p>For a long position:</p>\n<blockquote><p><strong>PnL (BTC) = (1 / Entry Price − 1 / Exit Price) × Contract Value In USD</strong></p>\n</blockquote>\n<p>Binance's example uses 100 contracts of 100 USD each, entry at 50,000 and exit at 55,000. Its page shows ((1 / 50,000) − (1 / 55,000)) × (100 × 100) = <strong>0.0182 BTC</strong>. Deribit's education page on <a href=\"https://insights.deribit.com/education/deribit-inverse-contracts-calculating-profit-in-btc-and-usd/\">inverse contract profit in BTC and USD</a> has a worked example of profit in both units. For a short, the sign flips.</p>\n<p>Two details are easy to miss. First, because the formula uses 1 / price, the <strong>coin value of a long's profit slows down as price rises</strong>, while its losses speed up as price falls. Second, the answer comes out in BTC, so converting it to dollars needs a price, and which price you use matters.</p>\n<h2 id=\"inverse_vs_linear_futures_a_worked_10x_bitcoin_example\">Inverse Vs Linear Futures: A Worked 10x Bitcoin Example</h2>\n<figure><img src=\"/assets/img/posts/media/2026/11/inverse-vs-linear-futures-worked-10x-bitcoin-example-2.webp\" alt=\"Inverse vs linear futures worked example: a 10x long entered at 50,000 reaches its inverse liquidation line at about 45,455, just before the linear line at 45,000\" width=\"1920\" height=\"1080\" loading=\"lazy\" decoding=\"async\"><figcaption>Inverse Vs Linear Futures: A Worked 10x Bitcoin Example</figcaption></figure>\n<p><strong>The cleanest way to see the difference is to run the same dollar bet through both contracts.</strong> The numbers below are hypothetical, not market data. Assume a long on 10,000 USD of Bitcoin, entry at 50,000, 10x leverage, and ignore fees, funding and maintenance margin.</p>\n<div data-block=\"table\"><table><thead><tr><th>Item</th><th>Linear (USDT-margined)</th><th>Inverse (coin-margined)</th></tr></thead><tbody><tr><td>Position</td><td>0.2 BTC</td><td>100 contracts × 100 USD</td></tr><tr><td>Initial margin</td><td>1,000 USDT</td><td>0.02 BTC</td></tr><tr><td>Price rises to 55,000</td><td>+1,000 USDT</td><td>+0.01818 BTC (about 1,000 USD at 55,000)</td></tr><tr><td>Price falls to 45,000</td><td>−1,000 USDT</td><td>−0.02222 BTC (about 1,000 USD at 45,000)</td></tr><tr><td>Long liquidation price</td><td>45,000</td><td>about 45,454.55</td></tr><tr><td>Short liquidation price</td><td>55,000</td><td>about 55,555.56</td></tr></tbody></table>\n</div>\n<p><strong>Illustrative figures only, calculated from the formulas above. Real liquidation prices include maintenance margin, fees and each exchange's own rules.</strong></p>\n<h3 id=\"what_the_table_shows\">What The Table Shows</h3>\n<p>Measured in dollars at the exit price, the profit and loss are the same in both contracts: about 1,000 USD each way. The difference is in the <strong>unit</strong> and in the <strong>margin</strong>. On the inverse long, a 10% rise earns 0.01818 BTC but a 10% fall loses 0.02222 BTC, so the coin-denominated result is lopsided.</p>\n<p>The liquidation prices follow from the margin. A 10x linear long is wiped out when price falls 10%, to 45,000. The inverse long has only 0.02 BTC of margin, and its loss in BTC at 45,000 is 0.02222 BTC, which is more than the margin, so it is liquidated earlier, near <strong>45,454.55</strong>. For a short the effect reverses: the inverse short survives slightly longer, to about 55,555.56. A deeper walk-through of that arithmetic is in our guide on <a href=\"/en/how-to-calculate-liquidation-price\">how to calculate liquidation price</a>, and the gap between starting and maintenance margin is covered in <a href=\"/en/initial-margin-vs-maintenance-margin-crypto\">initial vs maintenance margin</a>.</p>\n<p><strong>Takeaway:</strong> at the same leverage, an inverse long is slightly more fragile than a linear long, and an inverse short is slightly sturdier than a linear short, before maintenance margin and fees.</p>\n<h2 id=\"which_is_riskier_coin_margined_futures_or_usdt_margined_futures\">Which Is Riskier: Coin Margined Futures Or USDT Margined Futures?</h2>\n<p><strong>Neither is safer in general: they move the risk to different places.</strong> Leverage itself is the larger danger in both, and our overview of <a href=\"/en/what-is-leverage-in-crypto-trading\">leverage in crypto trading</a> covers how fast a position can be liquidated. The structural differences are narrower, and they fall into three groups:</p>\n<ul><li><strong>Where the margin sits:</strong> a stablecoin in linear contracts, the coin in inverse contracts.</li><li><strong>How the PnL curve bends:</strong> straight in linear contracts, curved in inverse contracts.</li><li><strong>Which side is more fragile:</strong> the inverse long, as the example above showed.</li></ul>\n<h3 id=\"risks_specific_to_linear_contracts\">Risks Specific To Linear Contracts</h3>\n<ul><li><strong>Stablecoin risk:</strong> your margin and profit are a stablecoin, so a depeg of USDT or USDC affects the account.</li><li><strong>Cash-like accounting:</strong> profit and loss are simple, which is easier for beginners but also makes oversized positions feel small.</li><li><strong>Exchange limits:</strong> which stablecoins can be used as margin depends on the venue.</li></ul>\n<h3 id=\"risks_specific_to_inverse_contracts\">Risks Specific To Inverse Contracts</h3>\n<ul><li><strong>Collateral that moves:</strong> if you are long and the coin falls, the position loses and the margin loses value together.</li><li><strong>Non-linear PnL:</strong> a mental model built on \"10% up, 10% down\" is wrong in coin terms, as the example showed.</li><li><strong>Harder bookkeeping:</strong> every result is in the coin, so tracking dollar profit needs conversion at the right price.</li></ul>\n<h3 id=\"costs_that_apply_to_both\">Costs That Apply To Both</h3>\n<p>Trading fees, funding payments and the spread are charged on both types, and the asset they are charged in can differ by contract, so check the specification. Our <a href=\"/en/what-is-funding-rate-guide\">funding rate guide</a> explains the periodic payment, and the guide to <a href=\"/en/calculate-crypto-futures-trading-fees\">calculating crypto futures trading fees</a> shows worked examples.</p>\n<h2 id=\"when_do_people_use_inverse_contracts_instead_of_linear_ones\">When Do People Use Inverse Contracts Instead Of Linear Ones?</h2>\n<figure><img src=\"/assets/img/posts/media/2026/11/when-to-use-inverse-contracts-instead-of-linear.webp\" alt=\"A shield with a Bitcoin coin for hedging beside a balance scale weighing BTC against a dollar coin\" width=\"1920\" height=\"1080\" loading=\"lazy\" decoding=\"async\"><figcaption>When Do People Use Inverse Contracts Instead Of Linear Ones?</figcaption></figure>\n<p><strong>Inverse contracts are mostly chosen by people whose wealth is already in the coin and who think in the coin.</strong> Linear contracts are the default for people who think in dollars. Neither choice is a recommendation; the point is to match the contract to the problem you are trying to solve.</p>\n<h3 id=\"hedging_a_coin_holding\">Hedging A Coin Holding</h3>\n<p>Suppose you hold 0.2 BTC bought at 50,000 and short 100 contracts of 100 USD on an inverse contract. If price falls to 40,000, the short gains 10,000 × (1 / 40,000 − 1 / 50,000) = <strong>0.05 BTC</strong>. Your holding is then 0.25 BTC, which is worth 10,000 USD at 40,000. If price rises to 62,500 instead, the short loses 0.04 BTC and your 0.16 BTC is again worth 10,000 USD. The dollar value stays flat, which is the point of a hedge.</p>\n<p>That example ignores fees, funding and the margin you must post, and a real hedge needs ongoing management. It simply shows why holders of the coin often reach for inverse contracts. For a general look at the first step, see our comparison of <a href=\"/en/spot-vs-futures-trading-crypto\">spot and futures trading</a>.</p>\n<h3 id=\"dollar-based_strategies\">Dollar-Based Strategies</h3>\n<p>If you track results in dollars, a linear contract is usually simpler: the PnL formula is a straight line, position sizing is easy to compute and your margin does not change value on its own. Many traders also prefer to keep the account in a stablecoin so that a drop in the coin does not shrink the collateral.</p>\n<h3 id=\"questions_to_ask_before_choosing\">Questions To Ask Before Choosing</h3>\n<ol><li><strong>What asset do I want my profit paid in?</strong> The coin or a stablecoin.</li><li><strong>Do I already hold the coin?</strong> If so, inverse margin uses what you own.</li><li><strong>Can I tolerate collateral that falls in value?</strong> Inverse long positions have this built in.</li><li><strong>Which unit do I track?</strong> Switching units mid-trade makes results hard to read.</li><li><strong>Have I read the contract specification?</strong> Size, margin asset and fee asset vary by exchange.</li></ol>\n<h2 id=\"frequently_asked_questions_faq_about_inverse_and_linear_futures\">Frequently Asked Questions (FAQ) About Inverse And Linear Futures</h2>\n<div data-block=\"faq\"><details open><summary><h3 id=\"is_an_inverse_perpetual_the_same_as_a_coin-m_contract\">Is An Inverse Perpetual The Same As A COIN-M Contract?</h3>\n</summary><div data-role=\"answer\"><p>In practice, yes. An <strong>inverse perpetual contract</strong> is quoted in a currency like USD and margined in the coin, which matches how Binance describes COIN-margined contracts. Perpetual means there is no expiry date. Some venues also sell dated inverse contracts, so check the product page for the exact name and terms.</p>\n</div>\n</details>\n<details><summary><h3 id=\"why_does_an_inverse_position_have_non-linear_pnl\">Why Does An Inverse Position Have Non-Linear PnL?</h3>\n</summary><div data-role=\"answer\"><p>Because the profit is paid in the coin and the formula uses 1 divided by price. A fixed dollar position is worth fewer coins at a higher price, so each extra dollar of price adds less coin profit, and each dollar lost costs more. In dollar terms measured at the exit price, the result is the same as a linear contract.</p>\n</div>\n</details>\n<details><summary><h3 id=\"which_contract_has_the_higher_liquidation_risk_for_longs\">Which Contract Has The Higher Liquidation Risk For Longs?</h3>\n</summary><div data-role=\"answer\"><p>At the same leverage and ignoring maintenance margin and fees, an inverse long liquidates slightly earlier than a linear long. In the 10x example, a linear long liquidates at 45,000 and an inverse long near 45,454.55. Real values depend on the exchange's margin rules, so use its own calculator.</p>\n</div>\n</details>\n<details><summary><h3 id=\"can_i_use_usdt-margined_futures_if_i_hold_bitcoin\">Can I Use USDT-Margined Futures If I Hold Bitcoin?</h3>\n</summary><div data-role=\"answer\"><p>Usually you would need to post a stablecoin or an eligible asset as margin, and some exchanges accept other coins as collateral. The rules differ by venue and account mode. Check which assets count as margin, how they are valued and whether a haircut applies before you open a position.</p>\n</div>\n</details>\n</div>\n<h2 id=\"conclusion_pick_the_margin_asset_before_you_pick_the_leverage\">Conclusion: Pick The Margin Asset Before You Pick The Leverage</h2>\n<p><strong>Inverse vs linear futures is mainly a decision about which asset carries your risk.</strong> Linear contracts keep margin and PnL in a stablecoin with a straight-line formula. Inverse contracts keep both in the coin, which suits holders and hedgers but adds curved PnL and collateral that moves with the market. Whichever you use, read the contract specification, size positions from the loss you can afford and treat every liquidation price in this article as an estimate. For the exchange-level details, always rely on the venue's own documentation.</p>\n<blockquote><p><strong>Disclaimer:</strong> This content is compiled by BackComTrader for information only and is not investment advice. Crypto futures are leveraged, can lose the whole margin and are not suitable for everyone. All figures in the worked examples are hypothetical.</p>\n</blockquote>\n<aside data-block=\"top-brokers\" aria-label=\"Top Trusted Forex Brokers 2026\"><p data-role=\"badge\">★ Recommended</p>\n<p data-role=\"title\">Top Trusted Forex Brokers 2026</p>\n<ul><li><a href=\"https://go.backcom.io/exness\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/01/exness.webp\" alt=\"Exness\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Exness</strong><span data-role=\"rating\">4.9</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://go.backcom.io/xm\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/12/xm.webp\" alt=\"XM\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>XM</strong><span data-role=\"rating\">4.8</span><span data-role=\"label\">90% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://go.backcom.io/hfm\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/05/hfm.webp\" alt=\"HFM\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>HFM</strong><span data-role=\"rating\">4.7</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://go.backcom.io/vantage\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/03/idQAXq_VIl_logos.webp\" alt=\"Vantage\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Vantage</strong><span data-role=\"rating\">4.6</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://ic.com/?camp=95095\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/08/ICMarkets.webp\" alt=\"IC Markets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>IC Markets</strong><span data-role=\"rating\">4.6</span><span data-role=\"label\">$4 / lot Rebate</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://vtm.pro/la5-com/vi/0kpZyuRX\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/04/vtmarkets.webp\" alt=\"VTMarkets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>VTMarkets</strong><span data-role=\"rating\">4.5</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://go.backcom.io/ecmarkets\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/04/ec-markets.webp\" alt=\"ECMarkets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>ECMarkets</strong><span data-role=\"rating\">4.4</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://ultgo.com/la-com/ENGLISH/BX0KiiF3\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/12/ultima.webp\" alt=\"Ultima\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Ultima</strong><span data-role=\"rating\">4.4</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li></ul>\n</aside>",
+ "faq": [
+  {
+   "q": "Is An Inverse Perpetual The Same As A COIN-M Contract?",
+   "a": "In practice, yes. An inverse perpetual contract is quoted in a currency like USD and margined in the coin, which matches how Binance describes COIN-margined contracts. Perpetual means there is no expiry date. Some venues also sell dated inverse contracts, so check the product page for the exact name and terms."
+  },
+  {
+   "q": "Why Does An Inverse Position Have Non-Linear PnL?",
+   "a": "Because the profit is paid in the coin and the formula uses 1 divided by price. A fixed dollar position is worth fewer coins at a higher price, so each extra dollar of price adds less coin profit, and each dollar lost costs more. In dollar terms measured at the exit price, the result is the same as a linear contract."
+  },
+  {
+   "q": "Which Contract Has The Higher Liquidation Risk For Longs?",
+   "a": "At the same leverage and ignoring maintenance margin and fees, an inverse long liquidates slightly earlier than a linear long. In the 10x example, a linear long liquidates at 45,000 and an inverse long near 45,454.55. Real values depend on the exchange's margin rules, so use its own calculator."
+  },
+  {
+   "q": "Can I Use USDT-Margined Futures If I Hold Bitcoin?",
+   "a": "Usually you would need to post a stablecoin or an eligible asset as margin, and some exchanges accept other coins as collateral. The rules differ by venue and account mode. Check which assets count as margin, how they are valued and whether a haircut applies before you open a position."
+  }
+ ],
+ "related": [
+  "average-entry-price-crypto-futures-formula",
+  "okx-funding-rate-schedule-formula",
+  "sideways-market-forex-spot-range-trade"
+ ],
+ "alternates": {
+  "en": "/en/inverse-vs-linear-futures-crypto"
+ },
+ "blocks": [
+  "faq",
+  "table",
+  "top-brokers"
+ ],
+ "source": "https://backcom.io/en/inverse-vs-linear-futures-crypto",
+ "listReadingMinutes": 13,
+ "images": [
+  "/assets/img/posts/media/2026/11/what-are-linear-and-inverse-futures-in-crypto.webp",
+  "/assets/img/posts/media/2026/11/how-does-margin-work-in-usdt-and-coin-margined-futures.webp",
+  "/assets/img/posts/media/2026/11/inverse-vs-linear-futures-worked-10x-bitcoin-example-2.webp",
+  "/assets/img/posts/media/2026/11/when-to-use-inverse-contracts-instead-of-linear.webp",
+  "/assets/img/posts/uploads/2026/01/exness.webp",
+  "/assets/img/posts/uploads/2025/12/xm.webp",
+  "/assets/img/posts/uploads/2025/05/hfm.webp",
+  "/assets/img/posts/uploads/2026/03/idQAXq_VIl_logos.webp",
+  "/assets/img/posts/uploads/2026/08/ICMarkets.webp",
+  "/assets/img/posts/uploads/2026/04/vtmarkets.webp",
+  "/assets/img/posts/uploads/2026/04/ec-markets.webp",
+  "/assets/img/posts/uploads/2025/12/ultima.webp"
+ ]
+}

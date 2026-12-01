@@ -1,0 +1,74 @@
+{
+ "browser": {
+  "mode": "launch",
+  "executable_path": "C:/Users/AnhDuong/AppData/Local/ms-playwright/chromium-1228/chrome-win64/chrome.exe"
+ },
+ "start_url": {
+  "url": "https://backcom.io/en/exness-trading-fees"
+ },
+ "environment": {
+  "viewport": {
+   "width": 1440,
+   "height": 900,
+   "device_scale_factor": 1
+  },
+  "locale": "en-US",
+  "timezone": "UTC",
+  "color_scheme": "dark",
+  "reduced_motion": "reduce",
+  "service_workers": "block"
+ },
+ "actions": [
+  {
+   "step_id": "settle",
+   "action": "wait_for_timeout",
+   "duration_ms": 3000
+  },
+  {
+   "step_id": "tcx-next",
+   "action": "press",
+   "locator": {
+    "kind": "css",
+    "selector": "[data-bc-tcx] button[data-next]"
+   },
+   "timeout_ms": 10000,
+   "key": "Enter"
+  },
+  {
+   "step_id": "ad-info",
+   "action": "press",
+   "locator": {
+    "kind": "css",
+    "selector": "button[aria-label=\"About this ad\"]"
+   },
+   "timeout_ms": 10000,
+   "key": "Enter"
+  },
+  {
+   "step_id": "end",
+   "action": "wait_for_timeout",
+   "duration_ms": 2000
+  }
+ ],
+ "capture": {
+  "after_each_step": [
+   "url",
+   "history"
+  ],
+  "at_end": [
+   "url",
+   "storage"
+  ],
+  "events": [
+   "network",
+   "console",
+   "page-errors"
+  ],
+  "network": {
+   "request_body": true,
+   "response_body": false,
+   "header_values": false
+  }
+ },
+ "command_timeout_ms": 180000
+}

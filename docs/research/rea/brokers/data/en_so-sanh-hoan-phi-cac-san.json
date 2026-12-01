@@ -1,0 +1,176 @@
+[
+ {
+  "component": "CompareTable(default)",
+  "chunk": [
+   "/_next/static/chunks/3oydny16h041t.js",
+   "/_next/static/chunks/34ns1_wdcmu68.js",
+   "/_next/static/chunks/3zpv-smfm7y5p.js",
+   "/_next/static/chunks/3uav081ov7jhd.js",
+   "/_next/static/chunks/0mq4pou7nkrw4.js",
+   "/_next/static/chunks/1kz88hnlrw7z_.js"
+  ],
+  "props": {
+   "lang": "en",
+   "className": "w-full min-w-[640px] border-separate border-spacing-0 text-[14px]",
+   "caption": "Maximum per-lot rebate across 8 forex brokers, highest first.",
+   "columns": [
+    {
+     "key": "name",
+     "label": "Broker",
+     "hint": "Sort by Broker",
+     "className": "sticky top-0 z-[2] whitespace-nowrap border-b border-hairline bg-surface-1 px-4 py-[13px] text-left text-[12.5px] font-extrabold uppercase tracking-[0.02em] text-ink-3 left-0 z-[3]",
+     "numeric": false,
+     "decorative": false
+    },
+    {
+     "key": "type",
+     "label": "Type",
+     "hint": "Sort by Type",
+     "className": "sticky top-0 z-[2] whitespace-nowrap border-b border-hairline bg-surface-1 px-4 py-[13px] text-left text-[12.5px] font-extrabold uppercase tracking-[0.02em] text-ink-3",
+     "numeric": false,
+     "decorative": false
+    },
+    {
+     "key": "score",
+     "label": "Rating",
+     "hint": "Sort by Rating",
+     "className": "sticky top-0 z-[2] whitespace-nowrap border-b border-hairline bg-surface-1 px-4 py-[13px] text-left text-[12.5px] font-extrabold uppercase tracking-[0.02em] text-ink-3 !text-right",
+     "numeric": true,
+     "decorative": false
+    },
+    {
+     "key": "max",
+     "label": "Max rebate",
+     "hint": "Sort by Max rebate",
+     "className": "sticky top-0 z-[2] whitespace-nowrap border-b border-hairline bg-surface-1 px-4 py-[13px] text-left text-[12.5px] font-extrabold uppercase tracking-[0.02em] text-ink-3 !text-right !text-up",
+     "numeric": true,
+     "decorative": false
+    },
+    {
+     "key": "freq",
+     "label": "Payout",
+     "hint": "Sort by Payout",
+     "className": "sticky top-0 z-[2] whitespace-nowrap border-b border-hairline bg-surface-1 px-4 py-[13px] text-left text-[12.5px] font-extrabold uppercase tracking-[0.02em] text-ink-3 hidden min-[620px]:table-cell",
+     "numeric": false,
+     "decorative": false
+    },
+    {
+     "key": null,
+     "label": "Platforms",
+     "hint": "$undefined",
+     "className": "sticky top-0 z-[2] whitespace-nowrap border-b border-hairline bg-surface-1 px-4 py-[13px] text-left text-[12.5px] font-extrabold uppercase tracking-[0.02em] text-ink-3 hidden min-[620px]:table-cell",
+     "numeric": false,
+     "decorative": false
+    },
+    {
+     "key": null,
+     "label": "",
+     "hint": "$undefined",
+     "className": "sticky top-0 z-[2] whitespace-nowrap border-b border-hairline bg-surface-1 px-4 py-[13px] text-left text-[12.5px] font-extrabold uppercase tracking-[0.02em] text-ink-3",
+     "numeric": false,
+     "decorative": true
+    }
+   ],
+   "rows": [
+    {
+     "id": "https://backcom.io/en/broker/ecmarkets",
+     "name": "ECMarkets",
+     "type": "ECN",
+     "score": 4.4,
+     "maxnum": 38,
+     "freq": "Daily",
+     "node": {
+      "text": "ECMarketsECN",
+      "hrefs": [
+       "https://backcom.io/en/broker/ecmarkets"
+      ]
+     }
+    },
+    {
+     "id": "https://backcom.io/en/broker/ultima",
+     "name": "Ultima",
+     "type": "ECN",
+     "score": 4.4,
+     "maxnum": 22.4,
+     "freq": "Daily",
+     "node": {
+      "text": "",
+      "hrefs": []
+     }
+    },
+    {
+     "id": "https://backcom.io/en/broker/xm",
+     "name": "XM",
+     "type": "Market Maker",
+     "score": 4.3,
+     "maxnum": 18,
+     "freq": "Daily",
+     "node": {
+      "text": "",
+      "hrefs": []
+     }
+    },
+    {
+     "id": "https://backcom.io/en/broker/vantage",
+     "name": "Vantage",
+     "type": "ECN",
+     "score": 4,
+     "maxnum": 18,
+     "freq": "Daily",
+     "node": {
+      "text": "",
+      "hrefs": []
+     }
+    },
+    {
+     "id": "https://backcom.io/en/broker/hfm",
+     "name": "HFM",
+     "type": "Hybrid",
+     "score": 4.3,
+     "maxnum": 18,
+     "freq": "Daily",
+     "node": {
+      "text": "",
+      "hrefs": []
+     }
+    },
+    {
+     "id": "https://backcom.io/en/broker/exness",
+     "name": "Exness",
+     "type": "ECN",
+     "score": 4.8,
+     "maxnum": 14.4,
+     "freq": "Daily",
+     "node": {
+      "text": "",
+      "hrefs": []
+     }
+    },
+    {
+     "id": "https://backcom.io/en/broker/vtmarkets",
+     "name": "VTMarkets",
+     "type": "ECN",
+     "score": 4.5,
+     "maxnum": 12.8,
+     "freq": "Daily",
+     "node": {
+      "text": "",
+      "hrefs": []
+     }
+    },
+    {
+     "id": "https://backcom.io/en/broker/icmarkets",
+     "name": "IC Markets",
+     "type": "ECN",
+     "score": 4.6,
+     "maxnum": 4,
+     "freq": "Monthly",
+     "node": {
+      "text": "",
+      "hrefs": []
+     }
+    }
+   ]
+  }
+ }
+]

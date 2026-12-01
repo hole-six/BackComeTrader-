@@ -1,0 +1,159 @@
+{
+ "slug": "trade-tin-khi-thi-quy-news-trading",
+ "lang": "vi",
+ "url": "/vi/trade-tin-khi-thi-quy-news-trading",
+ "title": "Trade Tin Khi Thi Quỹ: Quy Định News Trading Của FTMO, FundedNext, The5ers Và Cách Tránh Vi Phạm",
+ "seoTitle": "Trade Tin Khi Thi Quỹ: Quỹ Nào Cấm, Quỹ Nào Cho Phép?",
+ "description": "Trade tin khi thi quỹ có bị cấm không? Quy định news trading của FTMO, FundedNext, The5ers, khung phút quanh tin mạnh, lệnh đang mở và cách lọc lịch tin.",
+ "excerpt": "Bài đối chiếu quy định news trading đọc ngày 16/10/2026 từ FAQ chính chủ của FTMO, FundedNext, E8…",
+ "category": "trade-quy",
+ "categoryName": "Trade Quỹ",
+ "categories": [
+  "trade-quy",
+  "forex"
+ ],
+ "tags": [
+  "Forex"
+ ],
+ "author": "bermouth",
+ "reviewer": "",
+ "published": "2026-10-17",
+ "updated": "2026-10-19",
+ "publishedAt": "2026-10-17T00:00:00+00:00",
+ "updatedAt": "2026-10-19T09:26:32+00:00",
+ "readingMinutes": 13,
+ "cover": "/assets/img/posts/uploads/2026/10/trade-tin-khi-thi-quy-thumbnail.webp",
+ "coverAlt": "Trade tin khi thi quỹ: quỹ nào cấm, quỹ nào cho phép và lịch tin cần xem",
+ "coverCard": "/assets/img/posts/uploads/2026/10/trade-tin-khi-thi-quy-thumbnail-768x432.webp",
+ "summaryLabel": "Tóm tắt",
+ "summary": "Bài đối chiếu quy định news trading đọc ngày 16/10/2026 từ FAQ chính chủ của FTMO, FundedNext, E8 Markets, cùng quy định của The5ers, FundingPips và Alpha Capital. Phần riêng về lệnh đang mở và SL/TP tự khớp trong khung tin cho biết thao tác nào bị tính vi phạm dù trader không bấm lệnh.",
+ "toc": [
+  {
+   "id": "trade_tin_khi_thi_quy_co_bi_cam_khong_vi_sao_quy_cam_trade_tin_khi_da_funded",
+   "text": "Trade Tin Khi Thi Quỹ Có Bị Cấm Không? Vì Sao Quỹ Cấm Trade Tin Khi Đã Funded",
+   "level": 2
+  },
+  {
+   "id": "quy_dinh_news_trading_prop_firm_theo_tung_quy_ftmo_fundednext_e8_the5ers",
+   "text": "Quy Định News Trading Prop Firm Theo Từng Quỹ: FTMO, FundedNext, E8, The5ers",
+   "level": 2
+  },
+  {
+   "id": "ftmo_news_rule_khung_2_phut_chi_ap_cho_tai_khoan_funded_standard",
+   "text": "FTMO News Rule: Khung ±2 Phút Chỉ Áp Cho Tài Khoản Funded Standard",
+   "level": 3
+  },
+  {
+   "id": "fundednext_news_reward_share_5_phut_lai_tinh_40_khong_breach",
+   "text": "FundedNext News Reward Share: ±5 Phút, Lãi Tính 40%, Không Breach",
+   "level": 3
+  },
+  {
+   "id": "giu_lenh_qua_tin_nonfarm_lenh_dang_mo_va_sltp_tu_khop_trong_khung_tin_bi_tinh_the_nao",
+   "text": "Giữ Lệnh Qua Tin Nonfarm: Lệnh Đang Mở Và SL/TP Tự Khớp Trong Khung Tin Bị Tính Thế Nào",
+   "level": 2
+  },
+  {
+   "id": "tin_nao_bi_tinh_high_impact_nfp_cpi_fomc_va_lich_tin_rieng_cua_tung_quy",
+   "text": "Tin Nào Bị Tính High Impact: NFP, CPI, FOMC Và Lịch Tin Riêng Của Từng Quỹ",
+   "level": 2
+  },
+  {
+   "id": "cach_loc_lich_kinh_te_va_tat_ea_quanh_gio_tin_de_khong_vi_pham",
+   "text": "Cách Lọc Lịch Kinh Tế Và Tắt EA Quanh Giờ Tin Để Không Vi Phạm",
+   "level": 2
+  },
+  {
+   "id": "cau_hoi_thuong_gap_ve_trade_tin_khi_thi_quy",
+   "text": "Câu Hỏi Thường Gặp Về Trade Tin Khi Thi Quỹ",
+   "level": 2
+  },
+  {
+   "id": "dang_thi_challenge_co_duoc_trade_tin_khong",
+   "text": "Đang Thi Challenge Có Được Trade Tin Không?",
+   "level": 3
+  },
+  {
+   "id": "sl_khop_dung_phut_ra_tin_co_bi_tinh_vi_pham_khong",
+   "text": "SL Khớp Đúng Phút Ra Tin Có Bị Tính Vi Phạm Không?",
+   "level": 3
+  },
+  {
+   "id": "quy_xem_lich_tin_o_dau_co_giong_forex_factory_khong",
+   "text": "Quỹ Xem Lịch Tin Ở Đâu, Có Giống Forex Factory Không?",
+   "level": 3
+  },
+  {
+   "id": "ftmo_news_rule_co_ap_dung_cho_tai_khoan_swing_va_giai_doan_thi_khong",
+   "text": "FTMO News Rule Có Áp Dụng Cho Tài Khoản Swing Và Giai Đoạn Thi Không?",
+   "level": 3
+  },
+  {
+   "id": "giu_lenh_qua_tin_nonfarm_o_tai_khoan_funded_co_bi_phat_khong",
+   "text": "Giữ Lệnh Qua Tin Nonfarm Ở Tài Khoản Funded Có Bị Phạt Không?",
+   "level": 3
+  },
+  {
+   "id": "ket_luan_doc_rule_theo_giai_doan_va_loai_tai_khoan_truoc_khi_vao_mua_tin",
+   "text": "Kết Luận: Đọc Rule Theo Giai Đoạn Và Loại Tài Khoản Trước Khi Vào Mùa Tin",
+   "level": 2
+  }
+ ],
+ "html": "<p>Nhiều trader bỏ qua NFP vì sợ phạm rule, nhưng <strong>trade tin khi thi quỹ</strong> thường được phép.</p>\n<p>Bài này đối chiếu <strong>news trading prop firm</strong> theo từng quỹ, giải thích vì sao <strong>quỹ cấm trade tin</strong> khi đã funded, làm rõ <strong>FTMO news rule</strong> ±2 phút và cách <strong>giữ lệnh qua tin Nonfarm</strong> khi SL/TP có thể tự khớp.</p>\n<p>Trong bài viết này, BackComTrader sẽ đối chiếu quy định tại ngày 16/10/2026, tách ba tình huống mở lệnh, giữ lệnh và SL/TP tự khớp, rồi đưa ra checklist lọc lịch theo giờ Việt Nam.</p>\n<h2 id=\"trade_tin_khi_thi_quy_co_bi_cam_khong_vi_sao_quy_cam_trade_tin_khi_da_funded\">Trade Tin Khi Thi Quỹ Có Bị Cấm Không? Vì Sao Quỹ Cấm Trade Tin Khi Đã Funded</h2>\n<figure><img width=\"1024\" height=\"576\" src=\"/assets/img/posts/uploads/2026/10/trade-tin-khi-thi-quy-giai-doan-1024x576.webp\" alt=\"Trade tin khi thi quỹ phần lớn được phép ở giai đoạn thi; FTMO, FundedNext và E8 chỉ siết trên một số tài khoản funded\" loading=\"lazy\" decoding=\"async\"><figcaption>Trade Tin Khi Thi Quỹ Có Bị Cấm Không? Vì Sao Quỹ Cấm Trade Tin Khi Đã Funded</figcaption></figure>\n<p><strong>Trade tin khi thi quỹ</strong> phần lớn không bị cấm. Theo FAQ chính thức tại ngày 16/10/2026, FTMO không hạn chế ở giai đoạn Evaluation, FundedNext miễn quy tắc News Reward Share cho Challenge Account, còn E8 cho phép giao dịch tin ở giai đoạn thi. Hạn chế chủ yếu bắt đầu trên một số tài khoản funded.</p>\n<p>Điểm cần hiểu là rule phụ thuộc đồng thời vào <strong>giai đoạn và loại tài khoản</strong>. Ngoại lệ cần kiểm tra là The5ers High Stakes: theo các trang review, khung ±2 phút có thể áp cả lúc evaluation. Trader thi gói này cần đọc lại điều khoản của The5ers trước khi thi.</p>\n<p>Vì sao nhiều quỹ siết giao dịch tin khi đã funded? Ba lý do thường gặp là:</p>\n<ul><li><strong>Giá khớp khó dự đoán:</strong> E8 cảnh báo slippage quanh NFP, FOMC có thể khiến lệnh đóng xa mức kỳ vọng.</li><li><strong>Kiểm soát lệnh ăn cú giật:</strong> E8 One Performance hạn chế chiến thuật kẹp lệnh hai đầu quanh tin. Theo các trang review, The5ers cũng hạn chế cách đặt lệnh bracket, nhưng trader cần kiểm lại điều khoản chính thức.</li><li><strong>Cách tính Reward thay đổi:</strong> FundedNext áp News Reward Share trên một số tài khoản funded nhưng miễn cho Challenge.</li></ul>\n<p>Các trang tổng hợp giai đoạn 2025–2026 ghi nhận chính sách phân hóa: có quỹ thêm <em>blackout window</em>, có quỹ cho giao dịch nhưng giới hạn phần lãi được tính. Trader vẫn cần kiểm tra điều khoản hiện hành của chương trình mình dùng.</p>\n<p>Trader chưa phân biệt Challenge, Verification và funded nên xem cấu trúc chương trình trong bài <a href=\"/vi/thi-quy-1-buoc-hay-2-buoc\">thi quỹ 1 bước hay 2 bước</a> trước khi áp bảng quy định bên dưới.</p>\n<h2 id=\"quy_dinh_news_trading_prop_firm_theo_tung_quy_ftmo_fundednext_e8_the5ers\">Quy Định News Trading Prop Firm Theo Từng Quỹ: FTMO, FundedNext, E8, The5ers</h2>\n<figure><img width=\"1024\" height=\"576\" src=\"/assets/img/posts/uploads/2026/10/news-trading-prop-firm-tung-quy-1024x576.webp\" alt=\"Quy định news trading prop firm ở tài khoản funded: FTMO Standard cấm ±2 phút, FTMO Swing không hạn chế, FundedNext Stellar ±5 phút lãi tính 40%, E8 One ±5 phút trừ lãi khi payout\" loading=\"lazy\" decoding=\"async\"><figcaption>Quy Định News Trading Prop Firm Theo Từng Quỹ: FTMO, FundedNext, E8, The5ers</figcaption></figure>\n<p>Bảng đối chiếu <strong>quy định news trading prop firm</strong> theo giai đoạn và loại tài khoản.</p>\n<figure><div data-block=\"table\"><table><thead><tr><th data-align=\"left\">Quỹ / chương trình</th><th data-align=\"left\">Giai đoạn thi</th><th data-align=\"left\">Tài khoản funded</th><th data-align=\"left\">SL/TP tự khớp trong khung</th><th data-align=\"left\">Hậu quả</th><th data-align=\"left\">Mức xác minh</th></tr></thead><tbody><tr><td data-align=\"left\"><strong>FTMO Standard</strong></td><td data-align=\"left\">Không hạn chế</td><td data-align=\"left\">±2 phút, trên cặp bị ảnh hưởng</td><td data-align=\"left\">Bị tính vi phạm</td><td data-align=\"left\">Breach FTMO Account Agreement</td><td data-align=\"left\">FAQ chính chủ</td></tr><tr><td data-align=\"left\"><strong>FTMO Swing</strong></td><td data-align=\"left\">Không hạn chế</td><td data-align=\"left\">Không hạn chế</td><td data-align=\"left\">Không áp khung cấm</td><td data-align=\"left\">Không áp khung cấm</td><td data-align=\"left\">FAQ chính chủ</td></tr><tr><td data-align=\"left\"><strong>FundedNext Stellar 1-Step / 2-Step / Lite</strong></td><td data-align=\"left\">Challenge miễn rule</td><td data-align=\"left\">±5 phút, với tin được liệt kê</td><td data-align=\"left\">Tính vào rule 40%</td><td data-align=\"left\">Lãi tính 40%, lỗ tính 100%; không breach</td><td data-align=\"left\">Help center chính chủ</td></tr><tr><td data-align=\"left\"><strong>E8 Signature / Pro</strong></td><td data-align=\"left\">Không hạn chế</td><td data-align=\"left\">Không hạn chế</td><td data-align=\"left\">Không áp khung cấm</td><td data-align=\"left\">Không áp khung cấm</td><td data-align=\"left\">Help center chính chủ</td></tr><tr><td data-align=\"left\"><strong>E8 One</strong></td><td data-align=\"left\">Challenge không hạn chế</td><td data-align=\"left\">SimFi Performance ±5 phút</td><td data-align=\"left\">Bị cấm khớp</td><td data-align=\"left\">Lợi nhuận bị trừ khi yêu cầu payout</td><td data-align=\"left\">Help center chính chủ</td></tr><tr><td data-align=\"left\"><strong>The5ers High Stakes</strong></td><td data-align=\"left\">Theo review: có thể áp ±2 phút</td><td data-align=\"left\">Theo review: ±2 phút</td><td data-align=\"left\">Một số review nói được phép</td><td data-align=\"left\">Các nguồn mô tả cách xử lý vi phạm mâu thuẫn</td><td data-align=\"left\">Thứ cấp, kiểm lại</td></tr><tr><td data-align=\"left\"><strong>FundingPips Master</strong></td><td data-align=\"left\">Theo review: không hạn chế</td><td data-align=\"left\">Theo review: khoảng ±5 phút</td><td data-align=\"left\">Kiểm điều khoản của quỹ</td><td data-align=\"left\">Theo review: lãi trong khung không tính</td><td data-align=\"left\">Thứ cấp, kiểm lại</td></tr><tr><td data-align=\"left\"><strong>Alpha Capital funded</strong></td><td data-align=\"left\">Nguồn mâu thuẫn</td><td data-align=\"left\">Theo review: ±5 phút</td><td data-align=\"left\">Kiểm điều khoản của quỹ</td><td data-align=\"left\">Theo review: soft breach, loại lãi</td><td data-align=\"left\">Thứ cấp, kiểm lại</td></tr></tbody></table>\n</div>\n</figure>\n<p><strong>Đối chiếu ngày 16/10/2026: FTMO, FundedNext và E8 dựa trên FAQ hoặc trang trợ giúp chính chủ. The5ers, FundingPips và Alpha Capital chỉ có nguồn thứ cấp. Rule có thể đổi nhanh, trader cần kiểm lại điều khoản trước mỗi kỳ tin.</strong></p>\n<p>Đây cũng là lý do BackComTrader không gắn nhãn quỹ nào “dễ nhất”: khung phút chỉ so được khi cùng giai đoạn, loại tài khoản và mức xác minh.</p>\n<h3 id=\"ftmo_news_rule_khung_2_phut_chi_ap_cho_tai_khoan_funded_standard\">FTMO News Rule: Khung ±2 Phút Chỉ Áp Cho Tài Khoản Funded Standard</h3>\n<p><strong>FTMO news rule</strong> cấm mở hoặc đóng lệnh trên FTMO Account Standard trong khoảng 2 phút trước và 2 phút sau tin bị hạn chế. FAQ “Can I trade news?” trên trang chính thức của FTMO tính cả pending order, Stop Loss và Take Profit tự khớp trong khung.</p>\n<p>Trader cần phân biệt:</p>\n<ul><li><strong>Cặp bị ảnh hưởng:</strong> Với NFP, FAQ nêu EURGBP và AUDNZD vẫn được giao dịch, còn USDJPY và GBPUSD bị hạn chế trong khung.</li><li><strong>Loại tài khoản:</strong> Swing không chịu hạn chế news trading này.</li><li><strong>Giai đoạn:</strong> Challenge và Verification không bị giới hạn, bất kể loại tài khoản.</li><li><strong>Danh sách tin:</strong> FTMO có restricted events riêng.</li></ul>\n<p>Một trang tổng hợp tháng 04/2026 cho rằng tài khoản funded theo lộ trình 1-Step có thể khác. Trader cần <strong>kiểm FAQ đúng gói</strong> và có thể xem thêm bài <a href=\"/vi/ftmo-la-gi-review-quy-ftmo\">review quỹ FTMO</a> để phân biệt các chương trình.</p>\n<h3 id=\"fundednext_news_reward_share_5_phut_lai_tinh_40_khong_breach\">FundedNext News Reward Share: ±5 Phút, Lãi Tính 40%, Không Breach</h3>\n<p>FundedNext gọi cơ chế này là <strong>News Reward Share</strong>. Trên tài khoản Stellar 1-Step, 2-Step và Lite đã funded, lệnh khớp trong ±5 phút quanh tin high-impact được liệt kê chỉ ghi nhận 40% lãi, trong khi 100% khoản lỗ vẫn được giữ.</p>\n<p>Theo bài trợ giúp cập nhật tháng 09/2026, rule áp cho cả market order, pending order và lệnh đóng một phần. Nếu đóng một phần trong khung, cả lệnh bị điều chỉnh. Quỹ tính lại khi hết chu kỳ; nếu balance sau điều chỉnh thấp hơn mức ban đầu, chu kỳ mới bắt đầu từ initial balance và trader chưa thể yêu cầu Reward cho tới khi vượt mốc đó.</p>\n<p>Tham khảo trực tiếp: <a href=\"https://help.fundednext.com/en/articles/10701447-is-news-trading-allowed-at-fundednext\" target=\"_blank\" rel=\"noopener noreferrer\">quy định news trading của FundedNext</a>.</p>\n<p>E8 One chỉ hạn chế tại SimFi Performance: khung ±5 phút, riêng bài phát biểu tính từ 5 phút trước khi bắt đầu đến 5 phút sau khi kết thúc. Xem FAQ chính chủ <a href=\"https://intercom.help/e8/en/articles/9185497-can-i-trade-news\" target=\"_blank\" rel=\"noopener noreferrer\">Can I trade news? — E8 Markets</a>.</p>\n<p><a href=\"https://propfirmsfinder.com/guides/prop-firm-news-trading-rules/\" rel=\"nofollow noopener noreferrer\" target=\"_blank\">Prop Firm News Trading Rules — PropFirmsFinder</a> là một nguồn tổng hợp tự ghi mốc 04/2026, không thay thế điều khoản của quỹ.</p>\n<h2 id=\"giu_lenh_qua_tin_nonfarm_lenh_dang_mo_va_sltp_tu_khop_trong_khung_tin_bi_tinh_the_nao\">Giữ Lệnh Qua Tin Nonfarm: Lệnh Đang Mở Và SL/TP Tự Khớp Trong Khung Tin Bị Tính Thế Nào</h2>\n<figure><img width=\"1024\" height=\"576\" src=\"/assets/img/posts/uploads/2026/10/giu-lenh-qua-tin-nonfarm-sl-tp-1024x576.webp\" alt=\"Giữ lệnh qua tin Nonfarm: SL/TP tự khớp trong khung tin vẫn bị tính — FTMO funded Standard là breach, FundedNext tính 40% lãi, E8 One trừ lãi\" loading=\"lazy\" decoding=\"async\"><figcaption>Giữ Lệnh Qua Tin Nonfarm: Lệnh Đang Mở Và SL/TP Tự Khớp Trong Khung Tin Bị Tính Thế Nào</figcaption></figure>\n<p>Giữ vị thế mở từ trước khác với mở hoặc đóng lệnh trong khung tin. Vị thế có thể tiếp tục chạy, nhưng SL/TP tự khớp vẫn là một hành vi đóng lệnh. Ba quỹ có nguồn chính chủ xử lý các tình huống này khác nhau:</p>\n<figure><div data-block=\"table\"><table><thead><tr><th data-align=\"left\">Tình huống</th><th data-align=\"left\">FTMO funded Standard, ±2 phút</th><th data-align=\"left\">FundedNext Stellar funded, ±5 phút</th><th data-align=\"left\">E8 One Performance, ±5 phút</th></tr></thead><tbody><tr><td data-align=\"left\"><strong>Chủ động mở / đóng</strong></td><td data-align=\"left\">Breach</td><td data-align=\"left\">Lãi lệnh tính 40%</td><td data-align=\"left\">Bị cấm; lãi bị trừ khi payout</td></tr><tr><td data-align=\"left\"><strong>Giữ vị thế mở trước khung</strong></td><td data-align=\"left\">Được nếu mở hơn 2 phút trước tin</td><td data-align=\"left\">Được giữ không hạn chế</td><td data-align=\"left\">Được giữ, nhưng tránh thao tác trong khung</td></tr><tr><td data-align=\"left\"><strong>SL/TP tự khớp</strong></td><td data-align=\"left\">Breach</td><td data-align=\"left\">Lãi tính 40%, lỗ giữ 100%</td><td data-align=\"left\">Vi phạm; lãi bị trừ</td></tr></tbody></table>\n</div>\n</figure>\n<blockquote><p>SL hoặc TP tự khớp trong khung tin vẫn có thể bị tính dù trader không bấm lệnh: FTMO funded Standard coi đó là breach, FundedNext áp quy tắc 40%, còn E8 One Performance trừ lợi nhuận liên quan khi payout. Trader muốn giữ vị thế cần xem lại rủi ro khớp SL/TP trước khi khung mở.</p>\n</blockquote>\n<p>Dời SL ra xa chỉ giảm khả năng khớp, không bảo đảm tránh vi phạm và còn làm khoản lỗ tiềm năng tăng. FundedNext cho giữ lệnh qua tin, nhưng điều chỉnh lãi nếu lệnh đóng trong ±5 phút.</p>\n<p>Theo một vài trang review, The5ers High Stakes có thể cho SL/TP tự khớp trong khung. Trader cần <strong>kiểm lại điều khoản của The5ers</strong> trước khi dựa vào đó để giữ lệnh.</p>\n<p>Ví dụ, trader buy GBPUSD từ phiên Á và giữ tới NFP lúc <strong>19:30 giờ Việt Nam vào mùa hè Mỹ</strong>. Bài <a href=\"/vi/nonfarm-la-gi-cach-doc-bang-luong-phi-nong-nghiep-my\">Nonfarm là gì và cách đọc bảng lương phi nông nghiệp Mỹ</a> giải thích bối cảnh của tin này. Nếu SL khớp đúng phút công bố, FTMO funded Standard ghi breach dù lệnh đã mở nhiều giờ trước.</p>\n<p>Trước giờ tin, trader có ba lựa chọn:</p>\n<ol><li><strong>Đóng trước khung:</strong> Với FTMO Standard, cần hoàn tất trước mốc 2 phút. Trader tránh rủi ro SL khớp trong khung nhưng không còn vị thế sau tin.</li><li><strong>Điều chỉnh SL/TP:</strong> Giữ lệnh có thể hợp lệ, nhưng SL xa hơn làm tăng khoản lỗ tiềm năng. Trader phải tính lại giới hạn rủi ro trước khi sửa lệnh.</li><li><strong>Áp đúng rule:</strong> FundedNext chỉ tính 40% lãi nếu lệnh đóng trong khung, còn E8 One Performance trừ lãi liên quan.</li></ol>\n<h2 id=\"tin_nao_bi_tinh_high_impact_nfp_cpi_fomc_va_lich_tin_rieng_cua_tung_quy\">Tin Nào Bị Tính High Impact: NFP, CPI, FOMC Và Lịch Tin Riêng Của Từng Quỹ</h2>\n<p>Muốn biết <strong>quỹ cấm trade tin</strong> khi nào, trader phải đối chiếu danh sách sự kiện mà quỹ dùng để tính rule. Các nhóm tin cần đánh dấu gồm:</p>\n<ul><li><strong>NFP:</strong> Bảng lương phi nông nghiệp Mỹ thường công bố thứ Sáu đầu tháng vào khoảng 8:30 giờ miền Đông Mỹ. Mốc này tương ứng khoảng <strong>19:30 giờ Việt Nam vào mùa hè Mỹ, 20:30 vào mùa đông</strong>.</li><li><strong>CPI và quyết định lãi suất/FOMC:</strong> Ngày, giờ công bố cần tra từng kỳ thay vì ghi nhớ một mốc cố định. Cách thị trường phản ứng với lạm phát được trình bày trong bài <a href=\"/vi/huong-dan-trade-tin-cpi\">hướng dẫn trade tin CPI</a>.</li><li><strong>Sự kiện khác:</strong> Tùy quỹ, PCE, GDP hoặc phát biểu của chủ tịch ngân hàng trung ương cũng có thể được tính.</li></ul>\n<p>FTMO và FundedNext xét <strong>instrument bị ảnh hưởng</strong>, nên tin USD không khóa toàn bộ tài khoản. Nguồn lịch cần đối chiếu là:</p>\n<figure><div data-block=\"table\"><table><thead><tr><th data-align=\"left\">Quỹ</th><th data-align=\"left\">Nguồn lịch tính rule</th><th data-align=\"left\">Mức xác minh</th></tr></thead><tbody><tr><td data-align=\"left\"><strong>FTMO</strong></td><td data-align=\"left\">Danh sách restricted events riêng</td><td data-align=\"left\">Có trong FAQ; hỏi hỗ trợ FTMO nơi xem danh sách</td></tr><tr><td data-align=\"left\"><strong>FundedNext</strong></td><td data-align=\"left\">Danh sách high-impact và Affected Instruments trên help center</td><td data-align=\"left\">Chính chủ</td></tr><tr><td data-align=\"left\"><strong>E8 Markets</strong></td><td data-align=\"left\">Lịch kinh tế của E8</td><td data-align=\"left\">Chính chủ</td></tr><tr><td data-align=\"left\"><strong>FundingPips</strong></td><td data-align=\"left\">Theo review: tin red folder trên Forex Factory</td><td data-align=\"left\">Thứ cấp, kiểm lại</td></tr></tbody></table>\n</div>\n</figure>\n<p>Lịch công cộng có thể khác danh sách quỹ dùng để tính rule. Với FundingPips, thông tin về Forex Factory mới là nguồn thứ cấp và trader cần kiểm lại chính sách. Trước tuần có NFP, CPI hoặc FOMC, nên so danh sách tin, cặp bị ảnh hưởng và múi giờ của cả hai lịch.</p>\n<h2 id=\"cach_loc_lich_kinh_te_va_tat_ea_quanh_gio_tin_de_khong_vi_pham\">Cách Lọc Lịch Kinh Tế Và Tắt EA Quanh Giờ Tin Để Không Vi Phạm</h2>\n<figure><img width=\"1024\" height=\"576\" src=\"/assets/img/posts/uploads/2026/10/loc-lich-tin-tat-ea-dung-gio-1024x576.webp\" alt=\"Lọc lịch kinh tế theo giờ Việt Nam, xác định khung ±2 hoặc ±5 phút và tạm dừng EA trước giờ tin mạnh để không vi phạm\" loading=\"lazy\" decoding=\"async\"><figcaption>Cách Lọc Lịch Kinh Tế Và Tắt EA Quanh Giờ Tin Để Không Vi Phạm</figcaption></figure>\n<p>Checklist trước giờ ra tin gồm:</p>\n<ol><li><strong>Xác định tài khoản:</strong> Ghi rõ đang Challenge, Verification hay funded, rồi đối chiếu đúng gói Standard, Swing, Stellar hoặc E8 One.</li><li><strong>Mở lịch quỹ:</strong> Tìm mục news trading hoặc restricted events, lưu ảnh chụp kèm ngày.</li><li><strong>Lọc theo cặp:</strong> Chọn tin high-impact và đồng tiền liên quan. Chuyển lịch sang <strong>giờ Việt Nam</strong>, rồi kiểm tra lại chênh lệch giữa mùa hè và mùa đông.</li><li><strong>Đặt mốc ngừng thao tác:</strong> Đánh dấu thời điểm bắt đầu và kết thúc khung ±2 hoặc ±5 phút theo đúng quỹ. Với chương trình tính cả SL/TP, cần kiểm tra lệnh chờ trước khung và chừa thêm 1–2 phút để thao tác.</li><li><strong>Tạm dừng EA:</strong> Trader cần kiểm tra cơ chế EA của mình và quy định sử dụng bot trong bài <a href=\"/vi/trade-quy-bang-ea-quy-cho-phep\">trade quỹ bằng EA và quỹ nào cho phép</a>.</li><li><strong>Lưu bằng chứng:</strong> Giữ bản chụp rule, lịch tin và log có timestamp thực tế của lệnh. Nếu phát sinh tranh chấp về giờ khớp, các dữ liệu này giúp trader đối chiếu với quỹ.</li></ol>\n<p><strong>Lưu ý:</strong> Được phép giao dịch tin không có nghĩa nên vào lệnh đúng phút công bố. E8 cảnh báo slippage có thể khiến lệnh đóng xa giá dự tính; spread giãn cũng khiến SL/TP khớp khác giá đặt. Trader chỉ nên dời SL khi mức lỗ mới vẫn chấp nhận được.</p>\n<h2 id=\"cau_hoi_thuong_gap_ve_trade_tin_khi_thi_quy\">Câu Hỏi Thường Gặp Về Trade Tin Khi Thi Quỹ</h2>\n<div data-block=\"faq\"><details open><summary><h3 id=\"dang_thi_challenge_co_duoc_trade_tin_khong\">Đang Thi Challenge Có Được Trade Tin Không?</h3>\n</summary><div data-role=\"answer\"><p><strong>Trade tin khi thi quỹ</strong> phần lớn được phép. FTMO không hạn chế ở Evaluation, FundedNext miễn rule cho Challenge và E8 cho giao dịch tin ở giai đoạn thi, theo tài liệu của quỹ tại ngày 16/10/2026. Theo các trang review, The5ers High Stakes có thể áp ±2 phút từ evaluation. Trader nên đọc điều khoản đúng gói trước khi vào lệnh.</p>\n</div>\n</details>\n<details><summary><h3 id=\"sl_khop_dung_phut_ra_tin_co_bi_tinh_vi_pham_khong\">SL Khớp Đúng Phút Ra Tin Có Bị Tính Vi Phạm Không?</h3>\n</summary><div data-role=\"answer\"><p>Tùy quỹ. FTMO funded Standard xem SL/TP khớp trong ±2 phút là breach. FundedNext Stellar funded không coi là breach nhưng chỉ tính 40% lãi, trong khi giữ 100% lỗ. E8 One Performance trừ lãi liên quan khi lệnh khớp trong ±5 phút.</p>\n</div>\n</details>\n<details><summary><h3 id=\"quy_xem_lich_tin_o_dau_co_giong_forex_factory_khong\">Quỹ Xem Lịch Tin Ở Đâu, Có Giống Forex Factory Không?</h3>\n</summary><div data-role=\"answer\"><p>Không nhất thiết. FundedNext đăng tin high-impact kèm cặp bị ảnh hưởng, còn E8 dùng lịch riêng. FTMO có restricted events riêng, trader nên hỏi hỗ trợ FTMO nơi xem danh sách. Theo các trang review, FundingPips tham chiếu red folder Forex Factory; trader cần kiểm lại điều khoản chính thức.</p>\n</div>\n</details>\n<details><summary><h3 id=\"ftmo_news_rule_co_ap_dung_cho_tai_khoan_swing_va_giai_doan_thi_khong\">FTMO News Rule Có Áp Dụng Cho Tài Khoản Swing Và Giai Đoạn Thi Không?</h3>\n</summary><div data-role=\"answer\"><p>Không. <strong>FTMO news rule</strong> ±2 phút chỉ áp cho FTMO Account Standard; Swing được miễn. Theo FAQ FTMO tại ngày 16/10/2026, Challenge và Verification cũng không bị hạn chế, bất kể loại tài khoản.</p>\n</div>\n</details>\n<details><summary><h3 id=\"giu_lenh_qua_tin_nonfarm_o_tai_khoan_funded_co_bi_phat_khong\">Giữ Lệnh Qua Tin Nonfarm Ở Tài Khoản Funded Có Bị Phạt Không?</h3>\n</summary><div data-role=\"answer\"><p>Giữ lệnh thường được phép, nhưng giờ đóng lệnh quyết định kết quả. FTMO funded Standard cho <strong>giữ lệnh qua tin Nonfarm</strong> nếu mở hơn 2 phút trước tin; SL/TP khớp trong khung vẫn là breach. FundedNext cho giữ, nhưng lệnh đóng trong ±5 phút chỉ tính 40% lãi. Trader nên kiểm tra lịch và SL/TP trước kỳ NFP cụ thể.</p>\n</div>\n</details>\n</div>\n<h2 id=\"ket_luan_doc_rule_theo_giai_doan_va_loai_tai_khoan_truoc_khi_vao_mua_tin\">Kết Luận: Đọc Rule Theo Giai Đoạn Và Loại Tài Khoản Trước Khi Vào Mùa Tin</h2>\n<p><strong>Trade tin khi thi quỹ</strong> thường được phép ở Challenge; hạn chế chủ yếu xuất hiện trên một số tài khoản funded.</p>\n<p>Với <strong>news trading prop firm</strong>, trader nên xử lý SL/TP và EA trước giờ tin, đồng thời lưu bản chụp rule cùng log lệnh. Trước tuần có NFP, CPI hoặc FOMC, trader có thể lọc tin theo cặp và xem giờ Việt Nam trên <a href=\"/vi/tools/economic-calendar\">công cụ lịch kinh tế</a>.</p>\n<blockquote><p><strong>Disclaimer:</strong> Nội dung được BackComTrader tổng hợp từ FAQ và trang trợ giúp của FTMO, FundedNext, E8 tại ngày 16/10/2026; dữ liệu The5ers, FundingPips, Alpha Capital dựa trên nguồn thứ cấp. Bài viết chỉ nhằm tham khảo, không phải lời khuyên đầu tư. Rule có thể thay đổi, trader cần đối chiếu điều khoản chính thức trước khi giao dịch.</p>\n</blockquote>\n<aside data-block=\"top-brokers\" aria-label=\"Top sàn Forex uy tín 2026\"><p data-role=\"badge\">★ Đề xuất</p>\n<p data-role=\"title\">Top sàn Forex uy tín 2026</p>\n<ul><li><a href=\"https://go.backcom.io/exness\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/01/exness.webp\" alt=\"Exness\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Exness</strong><span data-role=\"rating\">4.9</span><span data-role=\"label\">100% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://go.backcom.io/xm\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/12/xm.webp\" alt=\"XM\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>XM</strong><span data-role=\"rating\">4.8</span><span data-role=\"label\">90% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://go.backcom.io/hfm\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/05/hfm.webp\" alt=\"HFM\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>HFM</strong><span data-role=\"rating\">4.7</span><span data-role=\"label\">100% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://go.backcom.io/vantage\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/03/idQAXq_VIl_logos.webp\" alt=\"Vantage\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Vantage</strong><span data-role=\"rating\">4.6</span><span data-role=\"label\">100% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://ic.com/?camp=95095\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/08/ICMarkets.webp\" alt=\"IC Markets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>IC Markets</strong><span data-role=\"rating\">4.6</span><span data-role=\"label\">Hoàn phí $4 / lot</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://vtm.pro/la5-com/vi/0kpZyuRX\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/04/vtmarkets.webp\" alt=\"VTMarkets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>VTMarkets</strong><span data-role=\"rating\">4.5</span><span data-role=\"label\">100% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://go.backcom.io/ecmarkets\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/04/ec-markets.webp\" alt=\"ECMarkets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>ECMarkets</strong><span data-role=\"rating\">4.4</span><span data-role=\"label\">100% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://ultgo.com/la-com/ENGLISH/BX0KiiF3\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/12/ultima.webp\" alt=\"Ultima\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Ultima</strong><span data-role=\"rating\">4.4</span><span data-role=\"label\">100% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li></ul>\n</aside>",
+ "faq": [
+  {
+   "q": "Đang Thi Challenge Có Được Trade Tin Không?",
+   "a": "Trade tin khi thi quỹ phần lớn được phép. FTMO không hạn chế ở Evaluation, FundedNext miễn rule cho Challenge và E8 cho giao dịch tin ở giai đoạn thi, theo tài liệu của quỹ tại ngày 16/10/2026. Theo các trang review, The5ers High Stakes có thể áp ±2 phút từ evaluation. Trader nên đọc điều khoản đúng gói trước khi vào lệnh."
+  },
+  {
+   "q": "SL Khớp Đúng Phút Ra Tin Có Bị Tính Vi Phạm Không?",
+   "a": "Tùy quỹ. FTMO funded Standard xem SL/TP khớp trong ±2 phút là breach. FundedNext Stellar funded không coi là breach nhưng chỉ tính 40% lãi, trong khi giữ 100% lỗ. E8 One Performance trừ lãi liên quan khi lệnh khớp trong ±5 phút."
+  },
+  {
+   "q": "Quỹ Xem Lịch Tin Ở Đâu, Có Giống Forex Factory Không?",
+   "a": "Không nhất thiết. FundedNext đăng tin high-impact kèm cặp bị ảnh hưởng, còn E8 dùng lịch riêng. FTMO có restricted events riêng, trader nên hỏi hỗ trợ FTMO nơi xem danh sách. Theo các trang review, FundingPips tham chiếu red folder Forex Factory; trader cần kiểm lại điều khoản chính thức."
+  },
+  {
+   "q": "FTMO News Rule Có Áp Dụng Cho Tài Khoản Swing Và Giai Đoạn Thi Không?",
+   "a": "Không. FTMO news rule ±2 phút chỉ áp cho FTMO Account Standard; Swing được miễn. Theo FAQ FTMO tại ngày 16/10/2026, Challenge và Verification cũng không bị hạn chế, bất kể loại tài khoản."
+  },
+  {
+   "q": "Giữ Lệnh Qua Tin Nonfarm Ở Tài Khoản Funded Có Bị Phạt Không?",
+   "a": "Giữ lệnh thường được phép, nhưng giờ đóng lệnh quyết định kết quả. FTMO funded Standard cho giữ lệnh qua tin Nonfarm nếu mở hơn 2 phút trước tin; SL/TP khớp trong khung vẫn là breach. FundedNext cho giữ, nhưng lệnh đóng trong ±5 phút chỉ tính 40% lãi. Trader nên kiểm tra lịch và SL/TP trước kỳ NFP cụ thể."
+  }
+ ],
+ "related": [
+  "quy-oanda-prop-trader-chuyen-ftmo",
+  "so-sanh-ftmo-va-the5ers-nen-chon-quy",
+  "scaling-plan-la-gi-tang-von-quy"
+ ],
+ "alternates": {
+  "vi": "/vi/trade-tin-khi-thi-quy-news-trading",
+  "en": "/en/prop-firm-news-trading-rules"
+ },
+ "blocks": [
+  "faq",
+  "table",
+  "top-brokers"
+ ],
+ "source": "https://backcom.io/vi/trade-tin-khi-thi-quy-news-trading",
+ "listReadingMinutes": 13,
+ "images": [
+  "/assets/img/posts/uploads/2026/10/trade-tin-khi-thi-quy-giai-doan-1024x576.webp",
+  "/assets/img/posts/uploads/2026/10/news-trading-prop-firm-tung-quy-1024x576.webp",
+  "/assets/img/posts/uploads/2026/10/giu-lenh-qua-tin-nonfarm-sl-tp-1024x576.webp",
+  "/assets/img/posts/uploads/2026/10/loc-lich-tin-tat-ea-dung-gio-1024x576.webp",
+  "/assets/img/posts/uploads/2026/01/exness.webp",
+  "/assets/img/posts/uploads/2025/12/xm.webp",
+  "/assets/img/posts/uploads/2025/05/hfm.webp",
+  "/assets/img/posts/uploads/2026/03/idQAXq_VIl_logos.webp",
+  "/assets/img/posts/uploads/2026/08/ICMarkets.webp",
+  "/assets/img/posts/uploads/2026/04/vtmarkets.webp",
+  "/assets/img/posts/uploads/2026/04/ec-markets.webp",
+  "/assets/img/posts/uploads/2025/12/ultima.webp"
+ ],
+ "rating": {
+  "score": 0,
+  "count": 0
+ }
+}

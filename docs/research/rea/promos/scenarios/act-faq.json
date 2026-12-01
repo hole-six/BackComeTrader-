@@ -1,0 +1,1 @@
+[{"step_id":"faq2","timeout_ms":8000,"action":"click","locator":{"kind":"css","selector":"main details:nth-of-type(2) > summary"}},{"step_id":"faq1close","timeout_ms":8000,"action":"click","locator":{"kind":"css","selector":"main details[open] > summary >> nth=0"}}]

@@ -1,0 +1,156 @@
+{
+ "slug": "what-is-a-pip-in-forex",
+ "lang": "en",
+ "url": "/en/what-is-a-pip-in-forex",
+ "title": "What Is A Pip In Forex? How To Calculate Pip Value By Currency Pair And Lot Size",
+ "seoTitle": "What Is A Pip In Forex? How To Calculate Pip Value",
+ "description": "What is a pip in forex? How much 1 pip is worth, what a pipette is and how to calculate pip value by pair and lot size, with EUR/USD and USD/JPY examples.",
+ "excerpt": "A plain-English guide to pips: why 1 pip is 0.0001 or 0.01 depending on the pair, what a…",
+ "category": "knowledge",
+ "categoryName": "Trading Basics",
+ "categories": [
+  "knowledge",
+  "forex"
+ ],
+ "tags": [
+  "Forex"
+ ],
+ "author": "jack",
+ "reviewer": "",
+ "published": "2026-11-02",
+ "updated": "2026-11-02",
+ "publishedAt": "2026-11-02T00:00:00+00:00",
+ "updatedAt": "2026-11-02T03:12:34+00:00",
+ "readingMinutes": 12,
+ "cover": "/assets/img/posts/media/2026/11/what-is-a-pip-in-forex.webp",
+ "coverAlt": "What is a pip in forex? A glass magnifier over a metal measuring ruler on a black stone plinth, dark background with lime glow",
+ "coverCard": "/assets/img/posts/media/2026/11/what-is-a-pip-in-forex-card.webp",
+ "summaryLabel": "Summary",
+ "summary": "A pip is the smallest standard price change in a currency pair: 0.0001 for most pairs and 0.01 for pairs with the Japanese yen, while a pipette is one tenth of a pip. A pip is a distance in price, not a fixed amount of money, so its cash value depends on the pair and the number of lots held.",
+ "toc": [
+  {
+   "id": "what_is_a_pip_in_forex_the_unit_that_measures_price_movement",
+   "text": "What Is A Pip In Forex? The Unit That Measures Price Movement",
+   "level": 2
+  },
+  {
+   "id": "how_much_is_1_pip_decimal_places_for_each_currency_pair",
+   "text": "How Much Is 1 Pip? Decimal Places For Each Currency Pair",
+   "level": 2
+  },
+  {
+   "id": "what_is_a_pipette_the_fifth_decimal_on_your_price_feed",
+   "text": "What Is A Pipette? The Fifth Decimal On Your Price Feed",
+   "level": 2
+  },
+  {
+   "id": "what_is_pip_value_how_much_one_pip_is_worth_in_money",
+   "text": "What Is Pip Value? How Much One Pip Is Worth In Money",
+   "level": 2
+  },
+  {
+   "id": "why_the_pip_value_of_cross_pairs_keeps_changing",
+   "text": "Why The Pip Value Of Cross Pairs Keeps Changing",
+   "level": 3
+  },
+  {
+   "id": "how_to_calculate_pips_in_forex_step_by_step",
+   "text": "How To Calculate Pips In Forex, Step By Step",
+   "level": 2
+  },
+  {
+   "id": "using_pips_to_set_a_stop_loss_and_choose_lot_size_by_risk",
+   "text": "Using Pips To Set A Stop Loss And Choose Lot Size By Risk",
+   "level": 2
+  },
+  {
+   "id": "common_mistakes_when_calculating_pips",
+   "text": "Common Mistakes When Calculating Pips",
+   "level": 3
+  },
+  {
+   "id": "pips_and_trading_costs_spread_commission_and_rebates",
+   "text": "Pips And Trading Costs: Spread, Commission And Rebates",
+   "level": 2
+  },
+  {
+   "id": "frequently_asked_questions_faq_about_pips_in_forex",
+   "text": "Frequently Asked Questions (FAQ) About Pips In Forex",
+   "level": 2
+  },
+  {
+   "id": "how_much_money_is_1_pip_worth",
+   "text": "How Much Money Is 1 Pip Worth?",
+   "level": 3
+  },
+  {
+   "id": "how_many_points_is_1_pip",
+   "text": "How Many Points Is 1 Pip?",
+   "level": 3
+  },
+  {
+   "id": "what_is_a_pipette_and_does_it_matter",
+   "text": "What Is A Pipette, And Does It Matter?",
+   "level": 3
+  },
+  {
+   "id": "do_jpy_pairs_calculate_pips_differently",
+   "text": "Do JPY Pairs Calculate Pips Differently?",
+   "level": 3
+  },
+  {
+   "id": "conclusion_understand_what_a_pip_is_to_count_profit_loss_and_risk_correctly",
+   "text": "Conclusion: Understand What A Pip Is To Count Profit, Loss And Risk Correctly",
+   "level": 2
+  }
+ ],
+ "html": "<p>Many new traders watch EUR/USD jump from 1.0850 to 1.0875, hear someone say “25 pips,” and have no idea what that is worth in their own account. <strong>What is a pip in forex</strong> is the first question to settle, because the pip is the common unit for measuring price movement, working out profit and loss, placing a Stop Loss and judging trading costs.</p>\n<p>In this article, BackComTrader walks through the questions traders search for most:</p>\n<ul><li><strong>What a pip is</strong>, and why pairs with the Japanese yen (JPY) are counted differently from the rest.</li><li><strong>How much 1 pip is</strong> in price terms, and <strong>what a pipette is</strong> when your quote shows one extra decimal.</li><li><strong>What pip value means</strong>, that is, how much money one pip is worth for each currency pair and lot size.</li><li><strong>How to calculate pips in forex</strong> step by step, with illustrative examples for EUR/USD, USD/JPY, GBP/USD and USD/CAD.</li></ul>\n<h2 id=\"what_is_a_pip_in_forex_the_unit_that_measures_price_movement\">What Is A Pip In Forex? The Unit That Measures Price Movement</h2>\n<figure><img src=\"/assets/img/posts/media/2026/11/what-is-a-pip-in-forex-2.webp\" alt=\"What is a pip in forex: a unit of price movement used for stop loss, take profit, profit and loss, and spread\" width=\"1920\" height=\"1080\" loading=\"lazy\" decoding=\"async\"><figcaption>What Is A Pip In Forex? The Unit That Measures Price Movement</figcaption></figure>\n<p><strong>A pip</strong> is the smallest standard price change in a currency pair’s exchange rate, used to measure how far the price has moved. The name is usually explained as “percentage in point” or “price interest point.”</p>\n<p>The key point is that a pip is <strong>not a fixed amount of money</strong>. It is a distance in price, while the cash value depends on the pair and the number of lots you hold. So “up 30 pips” can mean a few cents or a few hundred dollars, depending on trade size.</p>\n<p>Traders use pips for four main jobs:</p>\n<ol><li><strong>Measuring movement:</strong> saying how far price has travelled without reading a long string of decimals.</li><li><strong>Placing Stop Loss and Take Profit:</strong> distances are usually counted in pips.</li><li><strong>Calculating profit and loss:</strong> multiply pips by the pip value and the lot size.</li><li><strong>Measuring cost:</strong> the <a href=\"/en/what-is-forex-spread\">forex spread</a> is also quoted in pips.</li></ol>\n<p>According to the definition on <a href=\"https://www.babypips.com/learn/forex/pips-and-pipettes\">BabyPips</a>, a pip is the smallest conventional change in an exchange rate, and a pipette is one tenth of it. Thanks to this convention, two traders on different platforms speak the same language when they discuss a move.</p>\n<h2 id=\"how_much_is_1_pip_decimal_places_for_each_currency_pair\">How Much Is 1 Pip? Decimal Places For Each Currency Pair</h2>\n<figure><img src=\"/assets/img/posts/media/2026/11/how-much-is-1-pip.webp\" alt=\"How much is 1 pip: 0.0001 on EUR/USD and GBP/USD, 0.01 on yen pairs such as USD/JPY and EUR/JPY\" width=\"1920\" height=\"1080\" loading=\"lazy\" decoding=\"async\"><figcaption>How Much Is 1 Pip? Decimal Places For Each Currency Pair</figcaption></figure>\n<p><strong>How much is 1 pip?</strong> For most currency pairs, 1 pip is 0.0001, the fourth decimal place. For pairs involving the Japanese yen, 1 pip is 0.01, the second decimal place.</p>\n<div data-block=\"table\"><table><thead><tr><th>Currency pair</th><th>Quote format</th><th>1 pip equals</th><th>Example of a 1-pip move</th></tr></thead><tbody><tr><td><strong>EUR/USD</strong></td><td>4 decimals (5 with a pipette)</td><td>0.0001</td><td>1.0850 to 1.0851</td></tr><tr><td><strong>GBP/USD</strong></td><td>4 decimals</td><td>0.0001</td><td>1.2700 to 1.2701</td></tr><tr><td><strong>USD/JPY</strong></td><td>2 decimals (3 with a pipette)</td><td>0.01</td><td>150.25 to 150.26</td></tr><tr><td><strong>EUR/JPY</strong></td><td>2 decimals</td><td>0.01</td><td>162.40 to 162.41</td></tr></tbody></table>\n</div>\n<p><strong>Pip convention referenced as at 2 November 2026. Prices in the table are illustrative; check live prices on your platform before sizing a trade.</strong></p>\n<p>A few points make the table easier to read:</p>\n<ul><li>The yen has a low nominal value, so its exchange rates carry fewer decimals, which is why the JPY pip is 100 times larger.</li><li>Gold, silver, indices and crypto have <strong>no single pip convention</strong>, so each broker may define it differently.</li><li>For gold, check the broker’s contract specification instead of applying the currency-pair formula.</li></ul>\n<h2 id=\"what_is_a_pipette_the_fifth_decimal_on_your_price_feed\">What Is A Pipette? The Fifth Decimal On Your Price Feed</h2>\n<p><strong>A pipette</strong> is one tenth of a pip: the fifth decimal place on regular pairs and the third on JPY pairs. For example, GBP/USD moving from 1.30542 to 1.30543 is a rise of 1 pipette.</p>\n<p>Brokers that quote five digits can show finer spreads. Instead of 1 pip or 2 pips, the spread might read 1.3 pips, which is 13 pipettes. Quick conversions:</p>\n<ul><li><strong>10 pipettes = 1 pip</strong>, for both regular and JPY pairs.</li><li><strong>1 pipette on EUR/USD = 0.00001</strong>, and on USD/JPY = 0.001.</li><li>When sizing a trade, <strong>convert to pips</strong> first and then multiply by the pip value to avoid a factor-of-10 mistake.</li></ul>\n<p>A common error is reading 15 pipettes as 15 pips and then setting a Stop Loss far too close to price. Before placing an order, check whether your calculator or Stop Loss field counts in pips or in points.</p>\n<h2 id=\"what_is_pip_value_how_much_one_pip_is_worth_in_money\">What Is Pip Value? How Much One Pip Is Worth In Money</h2>\n<figure><img src=\"/assets/img/posts/media/2026/11/what-is-pip-value.webp\" alt=\"What is pip value: USD 10 per pip on 1.00 lot, USD 1 on 0.10 lot and USD 0.10 on 0.01 lot of EUR/USD\" width=\"1920\" height=\"1080\" loading=\"lazy\" decoding=\"async\"><figcaption>What Is Pip Value? How Much One Pip Is Worth In Money</figcaption></figure>\n<p><strong>Pip value</strong> is the amount gained or lost when price moves one pip, for a specific trade size. It scales with lot size and changes by pair, because it is first calculated in the quote currency and then converted into your account currency.</p>\n<p>The general formula for a standard pair is:</p>\n<blockquote><p><strong>Pip value = (1 pip × Contract size) ÷ Exchange rate</strong></p>\n</blockquote>\n<p>This follows the calculation <a href=\"https://www.ig.com/en/glossary-trading-terms/pip-value-definition\">IG describes</a>. Dividing by the exchange rate converts the result into the base currency, so it applies only when your account currency comes first in the pair, such as USD/JPY or USD/CAD with a USD account. A pair quoted in USD needs no division.</p>\n<p>For 1 standard lot of 100,000 base units:</p>\n<ul><li><strong>EUR/USD:</strong> 0.0001 × 100,000 = <strong>USD 10</strong> per pip. The quote currency is USD, so no conversion applies.</li><li><strong>USD/JPY:</strong> 0.01 × 100,000 = JPY 1,000 per pip. At a rate of 150 that is about 1,000 ÷ 150 = <strong>USD 6.67</strong>. This is an illustrative figure.</li><li><strong>GBP/USD:</strong> USD 10 per pip, because USD is the quote currency.</li><li><strong>USD/CAD:</strong> 0.0001 × 100,000 = CAD 10, which at 1.36 is about 10 ÷ 1.36 = <strong>USD 7.35</strong>. This is an illustrative figure.</li></ul>\n<p>Smaller lots scale proportionally: a mini lot of 0.10 gives USD 1 per pip and a micro lot of 0.01 gives USD 0.10 per pip on EUR/USD. If lot sizes are still unclear, read the guide to <a href=\"/en/forex-money-management-1-percent-rule-lot-size\">forex money management and lot size</a> first.</p>\n<p><strong>Pip values referenced as at 2 November 2026. Exchange rates change constantly and contract specifications differ by broker; check again before sizing a trade.</strong></p>\n<h3 id=\"why_the_pip_value_of_cross_pairs_keeps_changing\">Why The Pip Value Of Cross Pairs Keeps Changing</h3>\n<p>For a pair without USD, such as EUR/GBP, the pip is counted in pounds and must be converted to USD at the current GBP/USD rate. If GBP/USD is 1.27, one pip on 1 lot of EUR/GBP is worth 10 × 1.27 = <strong>USD 12.70</strong> (illustrative). The next day the rate differs and so does the value. Traders who use many cross pairs should rely on a calculator rather than a memorised number.</p>\n<h2 id=\"how_to_calculate_pips_in_forex_step_by_step\">How To Calculate Pips In Forex, Step By Step</h2>\n<figure><img src=\"/assets/img/posts/media/2026/11/how-to-calculate-pips-in-forex-step-by-step.webp\" alt=\"How to calculate pips in forex: 25 pips times USD 3 per pip on 0.30 lots equals USD 75, hypothetical EUR/USD example\" width=\"1920\" height=\"1080\" loading=\"lazy\" decoding=\"async\"><figcaption>How To Calculate Pips In Forex, Step By Step</figcaption></figure>\n<p><strong>Calculating pips in forex</strong> takes two separate operations: counting how many pips price has moved, then converting those pips into money. Keeping the steps apart stops you from mixing price distance with cash.</p>\n<p><strong>Step 1: Count the pips price has moved</strong></p>\n<p>Subtract the opening price from the closing price and divide by the pip size of the pair. If you buy EUR/USD at 1.0850 and close at 1.0875, the difference is 0.0025, divided by 0.0001 gives <strong>25 pips</strong>. For USD/JPY, buying at 150.25 and closing at 150.85 gives 0.60, divided by 0.01, so <strong>60 pips</strong>.</p>\n<p><strong>Step 2: Get the pip value for your lot size</strong></p>\n<p>Use the formula above to get the value per pip for the size you hold. With 0.30 lots of EUR/USD, each pip is worth 10 × 0.30 = USD 3.</p>\n<p><strong>Step 3: Multiply the two</strong></p>\n<blockquote><p><strong>Profit or loss = Pips × Pip value of 1 lot × Number of lots</strong></p>\n</blockquote>\n<p>Illustrative example: a trader buys 0.30 lots of EUR/USD and price moves 25 pips in their favour. The profit is 25 × 10 × 0.30 = <strong>USD 75</strong>. If price moves 25 pips against them, the loss is also <strong>USD 75</strong>. These are hypothetical numbers, not real trading results.</p>\n<p>The table below applies the same 25-pip move to different EUR/USD trade sizes:</p>\n<div data-block=\"table\"><table><thead><tr><th>Trade size</th><th>Value of 1 pip</th><th>Profit or loss on a 25-pip move</th></tr></thead><tbody><tr><td><strong>0.01 lot</strong></td><td>USD 0.10</td><td>USD 2.50</td></tr><tr><td><strong>0.10 lot</strong></td><td>USD 1.00</td><td>USD 25.00</td></tr><tr><td><strong>0.30 lot</strong></td><td>USD 3.00</td><td>USD 75.00</td></tr><tr><td><strong>1.00 lot</strong></td><td>USD 10.00</td><td>USD 250.00</td></tr></tbody></table>\n</div>\n<p><strong>Referenced as at 2 November 2026, assuming 1 lot = 100,000 units and a USD account. Contract size may differ by broker.</strong></p>\n<p>The pip count stays the same while the money changes 100-fold as the lot goes from 0.01 to 1.00. This is where new traders lose control: they still risk “only 25 pips” as planned, but the size is many times larger than intended.</p>\n<h2 id=\"using_pips_to_set_a_stop_loss_and_choose_lot_size_by_risk\">Using Pips To Set A Stop Loss And Choose Lot Size By Risk</h2>\n<p><strong>Pips</strong> are most useful when you work backwards from the amount you are willing to lose, rather than only calculating profit after a trade has moved. This keeps risk per trade stable whether the Stop Loss is wide or tight.</p>\n<blockquote><p><strong>Lots = Amount at risk ÷ (Stop Loss in pips × Pip value of 1 lot)</strong></p>\n</blockquote>\n<p>There are four steps:</p>\n<ol><li><strong>Choose the amount at risk:</strong> many traders use about 1% of the account, which is a common starting point, not a rule.</li><li><strong>Set the Stop Loss from price structure,</strong> then count the distance in pips.</li><li><strong>Take the pip value of 1 lot</strong> for the pair you trade.</li><li><strong>Calculate the lots and round down</strong> to the broker’s lot step.</li></ol>\n<p>Illustrative example: a USD 1,000 account, 1% risk is USD 10, with a 20-pip Stop Loss on EUR/USD. The size is 10 ÷ (20 × 10) = <strong>0.05 lots</strong>. If the Stop Loss widens to 40 pips, the size drops to 0.025, rounded down to 0.02. The wider the stop, the smaller the lot needed to hold risk constant.</p>\n<p>You can test combinations with the <a href=\"/en/tools/position-size-calculator\">position size calculator</a>, and see how to place stop orders on MT5 in the guide to <a href=\"/en/forex-order-types-mt5-guide\">forex order types</a>. The numbers here only show how the calculation works; they are not a recommendation on account size or risk level.</p>\n<h3 id=\"common_mistakes_when_calculating_pips\">Common Mistakes When Calculating Pips</h3>\n<p>New traders often make these errors:</p>\n<ul><li><strong>Applying USD 10 per pip to every pair,</strong> although that only holds for pairs quoted in USD.</li><li><strong>Confusing pips with pipettes,</strong> which puts the Stop Loss ten times closer than intended.</li><li><strong>Forgetting that JPY pairs use 0.01,</strong> and miscounting pips from the price table.</li><li><strong>Using the forex formula for gold and indices</strong> even though each broker defines the pip its own way.</li><li><strong>Looking only at pips and ignoring lots,</strong> which understates the real loss.</li></ul>\n<p>To avoid these, open the product’s Specification on MT5, note the contract size and number of decimals, and check with one small test trade on a demo account.</p>\n<h2 id=\"pips_and_trading_costs_spread_commission_and_rebates\">Pips And Trading Costs: Spread, Commission And Rebates</h2>\n<p><strong>The spread</strong> is the gap between the selling and buying price, quoted in pips, and it is the cost you pay as soon as you enter. A 1.2-pip spread on EUR/USD equals 1.2 × 10 = USD 12 per lot, or about USD 1.20 for 0.10 lot. This is an illustrative figure.</p>\n<p>It means a new trade starts “negative” by exactly the spread, and price has to cross that gap before the trade breaks even. Active traders who open many positions a day should compare spreads in pips together with commission per lot, as the guide to <a href=\"/en/what-are-bid-and-ask\">bid and ask prices</a> explains.</p>\n<p>Part of this cost can be offset by a <a href=\"/en/what-is-forex-rebate-how-to-calculate-cashback-per-lot\">forex rebate</a>, a payment calculated on the lots you close. Because a rebate depends on lots, not on pips won or lost, it lowers cost but does not change whether a trade was right or wrong.</p>\n<p>BackComTrader is an independent introducing broker (IB/affiliate) of the brokers it lists, and rebates are paid from the commission the broker pays BackComTrader; see the <a href=\"/en/risk-disclaimer\">risk disclaimer</a>. You can check current terms and rebate levels for each broker in the list of <a href=\"/en/broker\">partner brokers</a>. A rebate only offsets costs and cannot make up for losing trades.</p>\n<h2 id=\"frequently_asked_questions_faq_about_pips_in_forex\">Frequently Asked Questions (FAQ) About Pips In Forex</h2>\n<div data-block=\"faq\"><details open><summary><h3 id=\"how_much_money_is_1_pip_worth\">How Much Money Is 1 Pip Worth?</h3>\n</summary><div data-role=\"answer\"><p><strong>1 pip</strong> has no fixed cash value because it depends on the pair and the lot size. On EUR/USD, one pip is worth USD 10 per standard lot, USD 1 per 0.10 lot and USD 0.10 per 0.01 lot. For pairs quoted in another currency, convert at the exchange rate: about USD 6.67 per pip on USD/JPY at 150.</p>\n</div>\n</details>\n<details><summary><h3 id=\"how_many_points_is_1_pip\">How Many Points Is 1 Pip?</h3>\n</summary><div data-role=\"answer\"><p>On a broker quoting five digits, <strong>1 pip usually equals 10 points</strong>, since a point is the last decimal place. A four-digit quote makes 1 pip equal to 1 point. Check the number of digits in the Specification on MT5 before placing a Stop Loss.</p>\n</div>\n</details>\n<details><summary><h3 id=\"what_is_a_pipette_and_does_it_matter\">What Is A Pipette, And Does It Matter?</h3>\n</summary><div data-role=\"answer\"><p><strong>A pipette</strong> is one tenth of a pip, shown at the fifth decimal place (the third on yen pairs). It matters when comparing spreads between brokers, because a few pipettes can decide the cost for someone trading often. When calculating profit and loss, convert everything to pips to avoid a factor-of-10 error.</p>\n</div>\n</details>\n<details><summary><h3 id=\"do_jpy_pairs_calculate_pips_differently\">Do JPY Pairs Calculate Pips Differently?</h3>\n</summary><div data-role=\"answer\"><p>Yes, the pip on a yen pair is 0.01 instead of 0.0001. The money calculation follows the same formula, but the result comes out in yen and is then converted to dollars at the exchange rate. So the pip value of USD/JPY moves with the rate and is not fixed like EUR/USD.</p>\n</div>\n</details>\n</div>\n<h2 id=\"conclusion_understand_what_a_pip_is_to_count_profit_loss_and_risk_correctly\">Conclusion: Understand What A Pip Is To Count Profit, Loss And Risk Correctly</h2>\n<p>Knowing <strong>what a pip is</strong> means holding three ideas together: a pip is a price distance, not money; the convention differs between regular and JPY pairs; and the value of each pip depends on the pair and the lot size. Traders should look at pips, pip value and trade size together rather than at the pip count alone.</p>\n<p>A practical next step is to open the Specification of your product on MT5, work out the pip value for the pair you trade, and use the backward formula to choose lot size from your set risk. Once you are ready, the guide to <a href=\"/en/forex-money-management-1-percent-rule-lot-size\">forex money management and lot size</a> helps build a full risk rule.</p>\n<blockquote><p><strong>Disclaimer:</strong> This content is compiled by BackComTrader for information and reference only and is not investment advice or a trading recommendation. Trading forex and CFDs on leverage is high risk and you can lose your entire capital. Numerical examples in this article are hypothetical, contract specifications differ by broker, and traders must check them before placing an order.</p>\n</blockquote>\n<aside data-block=\"top-brokers\" aria-label=\"Top Trusted Forex Brokers 2026\"><p data-role=\"badge\">★ Recommended</p>\n<p data-role=\"title\">Top Trusted Forex Brokers 2026</p>\n<ul><li><a href=\"https://go.backcom.io/exness\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/01/exness.webp\" alt=\"Exness\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Exness</strong><span data-role=\"rating\">4.9</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://go.backcom.io/xm\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/12/xm.webp\" alt=\"XM\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>XM</strong><span data-role=\"rating\">4.8</span><span data-role=\"label\">90% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://go.backcom.io/hfm\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/05/hfm.webp\" alt=\"HFM\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>HFM</strong><span data-role=\"rating\">4.7</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://go.backcom.io/vantage\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/03/idQAXq_VIl_logos.webp\" alt=\"Vantage\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Vantage</strong><span data-role=\"rating\">4.6</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://ic.com/?camp=95095\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/08/ICMarkets.webp\" alt=\"IC Markets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>IC Markets</strong><span data-role=\"rating\">4.6</span><span data-role=\"label\">$4 / lot Rebate</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://vtm.pro/la5-com/vi/0kpZyuRX\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/04/vtmarkets.webp\" alt=\"VTMarkets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>VTMarkets</strong><span data-role=\"rating\">4.5</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://go.backcom.io/ecmarkets\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/04/ec-markets.webp\" alt=\"ECMarkets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>ECMarkets</strong><span data-role=\"rating\">4.4</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://ultgo.com/la-com/ENGLISH/BX0KiiF3\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/12/ultima.webp\" alt=\"Ultima\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Ultima</strong><span data-role=\"rating\">4.4</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li></ul>\n</aside>",
+ "faq": [
+  {
+   "q": "How Much Money Is 1 Pip Worth?",
+   "a": "1 pip has no fixed cash value because it depends on the pair and the lot size. On EUR/USD, one pip is worth USD 10 per standard lot, USD 1 per 0.10 lot and USD 0.10 per 0.01 lot. For pairs quoted in another currency, convert at the exchange rate: about USD 6.67 per pip on USD/JPY at 150."
+  },
+  {
+   "q": "How Many Points Is 1 Pip?",
+   "a": "On a broker quoting five digits, 1 pip usually equals 10 points, since a point is the last decimal place. A four-digit quote makes 1 pip equal to 1 point. Check the number of digits in the Specification on MT5 before placing a Stop Loss."
+  },
+  {
+   "q": "What Is A Pipette, And Does It Matter?",
+   "a": "A pipette is one tenth of a pip, shown at the fifth decimal place (the third on yen pairs). It matters when comparing spreads between brokers, because a few pipettes can decide the cost for someone trading often. When calculating profit and loss, convert everything to pips to avoid a factor-of-10 error."
+  },
+  {
+   "q": "Do JPY Pairs Calculate Pips Differently?",
+   "a": "Yes, the pip on a yen pair is 0.01 instead of 0.0001. The money calculation follows the same formula, but the result comes out in yen and is then converted to dollars at the exchange rate. So the pip value of USD/JPY moves with the rate and is not fixed like EUR/USD."
+  }
+ ],
+ "related": [
+  "average-entry-price-crypto-futures-formula",
+  "okx-funding-rate-schedule-formula",
+  "sideways-market-forex-spot-range-trade"
+ ],
+ "alternates": {
+  "vi": "/vi/pip-la-gi-cach-tinh-gia-tri-pip",
+  "en": "/en/what-is-a-pip-in-forex"
+ },
+ "blocks": [
+  "faq",
+  "table",
+  "top-brokers"
+ ],
+ "source": "https://backcom.io/en/what-is-a-pip-in-forex",
+ "listReadingMinutes": 12,
+ "images": [
+  "/assets/img/posts/media/2026/11/what-is-a-pip-in-forex-2.webp",
+  "/assets/img/posts/media/2026/11/how-much-is-1-pip.webp",
+  "/assets/img/posts/media/2026/11/what-is-pip-value.webp",
+  "/assets/img/posts/media/2026/11/how-to-calculate-pips-in-forex-step-by-step.webp",
+  "/assets/img/posts/uploads/2026/01/exness.webp",
+  "/assets/img/posts/uploads/2025/12/xm.webp",
+  "/assets/img/posts/uploads/2025/05/hfm.webp",
+  "/assets/img/posts/uploads/2026/03/idQAXq_VIl_logos.webp",
+  "/assets/img/posts/uploads/2026/08/ICMarkets.webp",
+  "/assets/img/posts/uploads/2026/04/vtmarkets.webp",
+  "/assets/img/posts/uploads/2026/04/ec-markets.webp",
+  "/assets/img/posts/uploads/2025/12/ultima.webp"
+ ]
+}

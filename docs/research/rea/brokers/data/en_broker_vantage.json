@@ -1,0 +1,226 @@
+[
+ {
+  "component": "CountUp",
+  "chunk": [
+   "/_next/static/chunks/3oydny16h041t.js",
+   "/_next/static/chunks/34ns1_wdcmu68.js",
+   "/_next/static/chunks/3zpv-smfm7y5p.js",
+   "/_next/static/chunks/3uav081ov7jhd.js",
+   "/_next/static/chunks/0mq4pou7nkrw4.js",
+   "/_next/static/chunks/0lndga4314193.js",
+   "/_next/static/chunks/42ujrnudpb9f-.js"
+  ],
+  "props": {
+   "value": "$18"
+  }
+ },
+ {
+  "component": "RebateCalc",
+  "chunk": [
+   "/_next/static/chunks/3oydny16h041t.js",
+   "/_next/static/chunks/34ns1_wdcmu68.js",
+   "/_next/static/chunks/3zpv-smfm7y5p.js",
+   "/_next/static/chunks/3uav081ov7jhd.js",
+   "/_next/static/chunks/0mq4pou7nkrw4.js",
+   "/_next/static/chunks/0lndga4314193.js",
+   "/_next/static/chunks/42ujrnudpb9f-.js"
+  ],
+  "props": {
+   "kind": "forex",
+   "tiers": [
+    {
+     "key": "supervip",
+     "label": "Standard — High Rebate link",
+     "hue": "#8dff08",
+     "icon": "[svg]",
+     "art": [
+      "https://backcom.io/media/2026/11/anh-tai-khoan-vantage-standard-stp.webp"
+     ]
+    },
+    {
+     "key": "standard",
+     "label": "Standard STP (standard link)",
+     "hue": "#8dff08",
+     "icon": "[svg]",
+     "art": [
+      "https://backcom.io/media/2026/11/anh-tai-khoan-vantage-standard-stp.webp"
+     ]
+    },
+    {
+     "key": "premium",
+     "label": "Premium Unlimited",
+     "hue": "#e9b872",
+     "icon": "[svg]",
+     "art": [
+      "https://backcom.io/media/2026/11/anh-tai-khoan-vantage-premium-unlimited.webp"
+     ]
+    },
+    {
+     "key": "raw",
+     "label": "RAW ECN",
+     "hue": "#2dd4bf",
+     "icon": "[svg]",
+     "art": [
+      "https://backcom.io/media/2026/11/anh-tai-khoan-vantage-raw-ecn.webp"
+     ]
+    }
+   ],
+   "rows": [
+    {
+     "symbol": "XAUUSD",
+     "label": "Gold (XAU/USD)",
+     "cells": {
+      "raw": 1.6,
+      "premium": 3.23,
+      "standard": 10,
+      "supervip": 18
+     }
+    },
+    {
+     "symbol": "EURUSD",
+     "label": "EUR/USD",
+     "cells": {
+      "raw": 1.6,
+      "premium": 1.54,
+      "standard": 6.12
+     }
+    },
+    {
+     "symbol": "GBPUSD",
+     "label": "GBP/USD",
+     "cells": {
+      "raw": 1.6,
+      "premium": 1.31,
+      "standard": 6.12
+     }
+    },
+    {
+     "symbol": "USDJPY",
+     "label": "USD/JPY",
+     "cells": {
+      "raw": 1.6,
+      "premium": 1.02,
+      "standard": 7.02
+     }
+    },
+    {
+     "symbol": "AUDUSD",
+     "label": "AUD/USD",
+     "cells": {
+      "raw": 1.6,
+      "premium": 1.5,
+      "standard": 6.91
+     }
+    },
+    {
+     "symbol": "USDCAD",
+     "label": "USD/CAD",
+     "cells": {
+      "raw": 1.6,
+      "premium": 2.06,
+      "standard": 6.07
+     }
+    },
+    {
+     "symbol": "USDCHF",
+     "label": "USD/CHF",
+     "cells": {
+      "raw": 1.6,
+      "premium": 2.65,
+      "standard": 8.74
+     }
+    },
+    {
+     "symbol": "EURJPY",
+     "label": "EUR/JPY",
+     "cells": {
+      "raw": 1.6,
+      "premium": 2.54,
+      "standard": 7.17
+     }
+    },
+    {
+     "symbol": "BTCUSD",
+     "label": "Bitcoin (BTC/USD)",
+     "cells": {
+      "raw": 7.66,
+      "premium": 4.76,
+      "standard": 7.66
+     }
+    },
+    {
+     "symbol": "ETHUSD",
+     "label": "Ethereum (ETH/USD)",
+     "cells": {
+      "raw": 1.35,
+      "premium": 0.84,
+      "standard": 1.35
+     }
+    }
+   ],
+   "tier": "supervip",
+   "symbol": "XAUUSD",
+   "s": {
+    "tier": "Account type",
+    "symbol": "Symbol",
+    "lots": "Lots per month",
+    "quick": "Quick pick",
+    "result": "You get back",
+    "month": "/ month",
+    "year": "a year",
+    "perLot": "/lot",
+    "cmp": "By account type",
+    "none": "This symbol isn’t offered on the selected account type — pick another one.",
+    "note": "Estimate based on the table above; actual rebates follow your closed volume.",
+    "risk": "A rebate lowers the cost of each trade; it does not turn a losing strategy into a winning one."
+   },
+   "cta": {
+    "href": "https://go.backcom.io/vantage-cao?utm_source=web-en&utm_medium=broker_popup&utm_campaign=broker-vantage",
+    "label": "Get Rebate Now",
+    "target": "_blank",
+    "rel": "nofollow noopener sponsored"
+   }
+  }
+ },
+ {
+  "component": "BrokerPageClient",
+  "chunk": [
+   "/_next/static/chunks/3oydny16h041t.js",
+   "/_next/static/chunks/34ns1_wdcmu68.js",
+   "/_next/static/chunks/3zpv-smfm7y5p.js",
+   "/_next/static/chunks/3uav081ov7jhd.js",
+   "/_next/static/chunks/0mq4pou7nkrw4.js",
+   "/_next/static/chunks/0lndga4314193.js",
+   "/_next/static/chunks/42ujrnudpb9f-.js"
+  ],
+  "props": {
+   "locale": "en"
+  }
+ },
+ {
+  "component": "BlogRating",
+  "chunk": [
+   "/_next/static/chunks/3oydny16h041t.js",
+   "/_next/static/chunks/34ns1_wdcmu68.js",
+   "/_next/static/chunks/3zpv-smfm7y5p.js",
+   "/_next/static/chunks/3uav081ov7jhd.js",
+   "/_next/static/chunks/0mq4pou7nkrw4.js",
+   "/_next/static/chunks/0lndga4314193.js",
+   "/_next/static/chunks/42ujrnudpb9f-.js"
+  ],
+  "props": {
+   "id": "/vi/broker/vantage",
+   "score": 0,
+   "count": 0,
+   "locale": "en",
+   "size": 22,
+   "initial": {
+    "count": 0,
+    "sum": 0
+   },
+   "ariaLabel": "Rate Vantage",
+   "stack": true,
+   "tx": "$undefined"
+  }
+ }
+]

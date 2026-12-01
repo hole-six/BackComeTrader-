@@ -1,0 +1,146 @@
+{
+ "slug": "cac-cap-tien-te-forex-major-minor-exotic",
+ "lang": "vi",
+ "url": "/vi/cac-cap-tien-te-forex-major-minor-exotic",
+ "title": "Các Cặp Tiền Tệ Forex: Major, Minor, Exotic Là Gì Và Nên Chọn Cặp Nào Khi Mới Bắt Đầu",
+ "seoTitle": "Các Cặp Tiền Tệ Forex: Major, Minor, Exotic Là Gì?",
+ "description": "Các cặp tiền tệ forex chia thành major, minor, exotic. Cách đọc cặp tiền, so spread, tránh cặp tiền tương quan và chọn cặp cho người mới bắt đầu.",
+ "excerpt": "Phân biệt cặp major, minor, exotic bằng số liệu BIS 2025, cách so chi phí spread giữa các…",
+ "category": "kien-thuc",
+ "categoryName": "Kiến Thức Cơ Bản",
+ "categories": [
+  "kien-thuc",
+  "forex"
+ ],
+ "tags": [
+  "Forex"
+ ],
+ "author": "backcom",
+ "reviewer": "jack",
+ "published": "2026-11-14",
+ "updated": "2026-11-14",
+ "publishedAt": "2026-11-14T00:00:00+00:00",
+ "updatedAt": "2026-11-14T04:57:57+00:00",
+ "readingMinutes": 14,
+ "cover": "/assets/img/posts/media/2026/11/cac-cap-tien-te-forex-major-minor-exotic-thumbnail-3.webp",
+ "coverAlt": "Các cặp tiền tệ forex major, minor, exotic: đồng xu euro và đô la Mỹ phát sáng xanh chanh trên bệ đá đen",
+ "coverCard": "/assets/img/posts/media/2026/11/cac-cap-tien-te-forex-major-minor-exotic-thumbnail-3-card.webp",
+ "summaryLabel": "Tóm tắt",
+ "summary": "Các cặp tiền forex chia ba nhóm major, minor và exotic; major là 7 cặp có đô la Mỹ ở một vế như EUR/USD, USD/JPY, dẫn đầu thanh khoản vì USD có mặt ở 89,2% giao dịch theo BIS tháng 4/2025. Người mới nên bắt đầu với một hai cặp, so chi phí thực mỗi lot thay vì số pip và tránh mở hai lệnh thực chất là một trên cặp tương quan.",
+ "toc": [
+  {
+   "id": "cac_cap_tien_te_forex_la_gi_cach_doc_dong_tien_co_so_va_dong_tien_dinh_gia",
+   "text": "Các Cặp Tiền Tệ Forex Là Gì? Cách Đọc Đồng Tiền Cơ Sở Và Đồng Tiền Định Giá",
+   "level": 2
+  },
+  {
+   "id": "cap_tien_major_minor_exotic_major_la_7_cap_co_do_la_my_va_dan_dau_thanh_khoan",
+   "text": "Cặp Tiền Major Minor Exotic: Major Là 7 Cặp Có Đô La Mỹ Và Dẫn Đầu Thanh Khoản",
+   "level": 2
+  },
+  {
+   "id": "cap_tien_minor_va_cap_cheo_khong_co_usd_thuong_ton_chi_phi_hon",
+   "text": "Cặp Tiền Minor Và Cặp Chéo: Không Có USD, Thường Tốn Chi Phí Hơn",
+   "level": 2
+  },
+  {
+   "id": "cap_tien_exotic_vi_sao_spread_va_phi_qua_dem_thuong_cao_hon",
+   "text": "Cặp Tiền Exotic: Vì Sao Spread Và Phí Qua Đêm Thường Cao Hơn",
+   "level": 2
+  },
+  {
+   "id": "cap_tien_spread_thap_cach_so_sanh_chi_phi_giua_cac_cap",
+   "text": "Cặp Tiền Spread Thấp: Cách So Sánh Chi Phí Giữa Các Cặp",
+   "level": 2
+  },
+  {
+   "id": "cap_tien_tuong_quan_khi_hai_lenh_thuc_ra_la_mot_cuoc",
+   "text": "Cặp Tiền Tương Quan: Khi Hai Lệnh Thực Ra Là Một Cược",
+   "level": 2
+  },
+  {
+   "id": "cap_tien_forex_cho_nguoi_moi_nen_chon_cap_nao_va_cach_chon",
+   "text": "Cặp Tiền Forex Cho Người Mới: Nên Chọn Cặp Nào Và Cách Chọn",
+   "level": 2
+  },
+  {
+   "id": "cau_hoi_thuong_gap_ve_cac_cap_tien_te_forex",
+   "text": "Câu Hỏi Thường Gặp Về Các Cặp Tiền Tệ Forex",
+   "level": 2
+  },
+  {
+   "id": "cap_tien_nao_tot_nhat_cho_nguoi_moi_bat_dau",
+   "text": "Cặp Tiền Nào Tốt Nhất Cho Người Mới Bắt Đầu?",
+   "level": 3
+  },
+  {
+   "id": "major_minor_exotic_khac_nhau_o_diem_nao",
+   "text": "Major, Minor, Exotic Khác Nhau Ở Điểm Nào?",
+   "level": 3
+  },
+  {
+   "id": "cap_nao_co_spread_thap_nhat",
+   "text": "Cặp Nào Có Spread Thấp Nhất?",
+   "level": 3
+  },
+  {
+   "id": "co_nen_mo_hai_cap_tuong_quan_cung_luc_khong",
+   "text": "Có Nên Mở Hai Cặp Tương Quan Cùng Lúc Không?",
+   "level": 3
+  },
+  {
+   "id": "ket_luan_chon_it_cap_hieu_ky_va_tinh_rui_ro_gop",
+   "text": "Kết Luận: Chọn Ít Cặp, Hiểu Kỹ Và Tính Rủi Ro Gộp",
+   "level": 2
+  }
+ ],
+ "html": "<p>Mở nền tảng giao dịch lần đầu, trader mới thường thấy danh sách hàng chục, có khi hàng trăm mã như EUR/USD, GBP/JPY hay USD/TRY mà không biết cặp nào dành cho mình. Thực tế <strong>các cặp tiền tệ forex</strong> được chia thành ba nhóm là major, minor và exotic, và nhóm quyết định phần lớn chi phí giao dịch cùng mức độ khó của từng cặp.</p>\n<p>Trong bài viết này, BackComTrader sẽ giải thích <strong>cặp tiền major minor exotic</strong> khác nhau ở đâu, cách so sánh chi phí giữa các cặp, cách tránh mở hai lệnh thực chất là một, rồi gợi ý <strong>cặp tiền forex cho người mới</strong> nên bắt đầu từ đâu:</p>\n<ul><li>Cách đọc một cặp tiền và ba nhóm major, minor, exotic kèm số liệu thị trường của BIS.</li><li>Cách so sánh <strong>cặp tiền spread thấp</strong> bằng chi phí thực mỗi lot thay vì chỉ nhìn số pip.</li><li>Nhận biết <strong>cặp tiền tương quan</strong> để không nhân đôi rủi ro mà không hay biết.</li><li>Cách chọn một hai cặp để luyện tập trước khi mở rộng danh mục.</li></ul>\n<h2 id=\"cac_cap_tien_te_forex_la_gi_cach_doc_dong_tien_co_so_va_dong_tien_dinh_gia\">Các Cặp Tiền Tệ Forex Là Gì? Cách Đọc Đồng Tiền Cơ Sở Và Đồng Tiền Định Giá</h2>\n<p><strong>Cặp tiền tệ forex</strong> là hai đồng tiền được niêm yết cùng nhau để cho biết một đồng đáng giá bao nhiêu đồng còn lại. Đồng đứng trước gọi là đồng tiền cơ sở, đồng đứng sau gọi là đồng tiền định giá, và giá của cặp luôn là số đơn vị đồng định giá cần có để đổi một đơn vị đồng cơ sở.</p>\n<p>Ví dụ, nếu EUR/USD đang ở 1,1000 thì 1 euro đổi được 1,1000 đô la Mỹ. Khi trader mua EUR/USD, trader mua euro và bán đô la. Khi trader bán cặp này, trader bán euro và mua đô la. Mọi lệnh forex là hai giao dịch gộp thành một, nên đồng này yếu đi thì đồng kia mạnh lên.</p>\n<p>Trước khi vào từng nhóm, trader cần nắm hai điều về cách niêm yết:</p>\n<ol><li><strong>Giá bid và ask:</strong> sàn luôn báo hai giá, và khoảng cách giữa chúng là spread. Bài <a href=\"/vi/bid-ask-la-gi\">bid ask là gì</a> giải thích chi tiết hơn.</li><li><strong>Đơn vị pip:</strong> hầu hết cặp tính pip ở chữ số thập phân thứ tư, riêng cặp có đồng yên Nhật tính ở chữ số thứ hai. Cách quy đổi nằm ở bài <a href=\"/vi/pip-la-gi-cach-tinh-gia-tri-pip\">pip là gì và cách tính giá trị pip</a>.</li></ol>\n<h2 id=\"cap_tien_major_minor_exotic_major_la_7_cap_co_do_la_my_va_dan_dau_thanh_khoan\">Cặp Tiền Major Minor Exotic: Major Là 7 Cặp Có Đô La Mỹ Và Dẫn Đầu Thanh Khoản</h2>\n<figure><img src=\"/assets/img/posts/media/2026/11/ba-nhom-cap-tien-major-minor-exotic.webp\" alt=\"Sơ đồ các cặp tiền tệ forex chia thành ba nhóm major, minor, exotic với đồng USD ở trung tâm, major là 7 cặp có USD\" width=\"1920\" height=\"1080\" loading=\"lazy\" decoding=\"async\"><figcaption>Cặp Tiền Major Minor Exotic: Major Là 7 Cặp Có Đô La Mỹ Và Dẫn Đầu Thanh Khoản</figcaption></figure>\n<p><strong>Cặp tiền major</strong> là nhóm cặp có đô la Mỹ ở một vế cùng một trong các đồng tiền lớn khác, và danh sách thông dụng gồm bảy cặp. Tên nhóm có thể khác nhau chút ít giữa các sàn.</p>\n<div data-block=\"table\"><table><thead><tr><th>Cặp</th><th>Hai đồng tiền</th></tr></thead><tbody><tr><td><strong>EUR/USD</strong></td><td>Euro, đô la Mỹ</td></tr><tr><td><strong>USD/JPY</strong></td><td>Đô la Mỹ, yên Nhật</td></tr><tr><td><strong>GBP/USD</strong></td><td>Bảng Anh, đô la Mỹ</td></tr><tr><td><strong>USD/CHF</strong></td><td>Đô la Mỹ, franc Thụy Sĩ</td></tr><tr><td><strong>AUD/USD</strong></td><td>Đô la Úc, đô la Mỹ</td></tr><tr><td><strong>USD/CAD</strong></td><td>Đô la Mỹ, đô la Canada</td></tr><tr><td><strong>NZD/USD</strong></td><td>Đô la New Zealand, đô la Mỹ</td></tr></tbody></table>\n</div>\n<p>Vì sao nhóm này được gọi là major? Câu trả lời nằm ở thanh khoản. Theo khảo sát ba năm một lần của Ngân hàng Thanh toán Quốc tế (BIS), giao dịch ngoại hối OTC đạt khoảng <strong>9,5 nghìn tỷ USD mỗi ngày</strong> vào tháng 4/2025 (bản công bố đầu ngày 30/09/2025 ghi 9,6 nghìn tỷ, sau đó BIS hiệu chỉnh), và đô la Mỹ xuất hiện ở một vế của <strong>89,2%</strong> số giao dịch. Euro có mặt ở 28,9%, yên Nhật 16,8% và bảng Anh 10,2%. Các tỷ trọng cộng lại thành 200% vì mỗi giao dịch có hai đồng tiền.</p>\n<p>Số liệu theo từng cặp trong bảng chi tiết của BIS cho thấy khoảng cách giữa các cặp lớn đến mức nào:</p>\n<div data-block=\"table\"><table><thead><tr><th>Cặp</th><th>Doanh số trung bình mỗi ngày, tháng 4/2025 (mọi loại hợp đồng)</th></tr></thead><tbody><tr><td><strong>EUR/USD</strong></td><td>khoảng 1.970 tỷ USD</td></tr><tr><td><strong>USD/JPY</strong></td><td>khoảng 1.370 tỷ USD</td></tr><tr><td><strong>GBP/USD</strong></td><td>khoảng 715 tỷ USD</td></tr><tr><td><strong>USD/CAD</strong></td><td>khoảng 492 tỷ USD</td></tr><tr><td><strong>AUD/USD</strong></td><td>khoảng 467 tỷ USD</td></tr><tr><td><strong>USD/CHF</strong></td><td>khoảng 455 tỷ USD</td></tr></tbody></table>\n</div>\n<p><strong>Tham khảo bảng 3 trong báo cáo BIS Triennial Central Bank Survey 2025, công bố ngày 30/09/2025 và đối chiếu tại ngày 14/11/2026, đã loại trùng giữa các dealer, gồm giao ngay, kỳ hạn, hoán đổi và quyền chọn. Số liệu có thể được BIS hiệu chỉnh, cần kiểm tra lại trên trang của BIS.</strong></p>\n<p>Tham khảo trực tiếp: <a href=\"https://www.bis.org/publications/202509-commentary-otc-derivatives\">trang thống kê BIS về doanh số ngoại hối tháng 4/2025</a>, <a href=\"https://www.bis.org/publ/qtrpdf/r_qt2512b.htm\">bản hiệu chỉnh trong BIS Quarterly Review 12/2025</a>, <a href=\"https://www.bis.org/media-releases/20250930-global-fx-trading-hits-96-trillion-day-april-2025-and-otc-interest-rate-derivatives-surge-79\">thông cáo của BIS về khảo sát ngoại hối tháng 4/2025</a> và <a href=\"https://www.bankofengland.co.uk/markets/london-foreign-exchange-joint-standing-committee/results-of-the-semi-annual-fx-turnover-surveys-in-april-2025\">số liệu riêng cho thị trường London của Ngân hàng Trung ương Anh</a>.</p>\n<p><strong>Thanh khoản cao</strong> có ba hệ quả thực tế cho trader: <strong>spread thường hẹp hơn</strong>, giá ít bị trượt khi vào lệnh, và tin tức về từng đồng tiền được phân tích rộng rãi. Đổi lại, các cặp major cũng là nơi tin vĩ mô như lãi suất Fed hay bảng lương phi nông nghiệp tạo biến động mạnh trong vài phút. Bài <a href=\"/vi/fed-la-gi-lai-suat-fed-vang-usd\">Fed là gì và lãi suất Fed tác động ra sao</a> giải thích vì sao đô la hay gây các cú giật giá.</p>\n<h2 id=\"cap_tien_minor_va_cap_cheo_khong_co_usd_thuong_ton_chi_phi_hon\">Cặp Tiền Minor Và Cặp Chéo: Không Có USD, Thường Tốn Chi Phí Hơn</h2>\n<p><strong>Cặp tiền minor</strong>, còn gọi là cặp chéo (cross), là cặp hai đồng tiền lớn không có đô la Mỹ. Các cặp phổ biến gồm EUR/GBP, EUR/JPY, GBP/JPY, EUR/CHF, AUD/JPY, EUR/AUD và GBP/CAD.</p>\n<p>Chúng được gọi là <strong>cặp chéo</strong> vì giá được suy ra từ hai cặp major. Chẳng hạn EUR/JPY phản ánh sự kết hợp giữa EUR/USD và USD/JPY. Trader nên nhớ ba đặc điểm của nhóm này:</p>\n<ul><li><strong>Spread thường rộng hơn:</strong> khối lượng giao dịch thấp hơn major, dù mức chênh lệch khác nhau giữa các sàn và loại tài khoản.</li><li><strong>Biên độ lớn hơn:</strong> các cặp như GBP/JPY thường dao động trong ngày mạnh hơn EUR/USD, nên cùng khoảng cách cắt lỗ tính theo pip thì rủi ro khác nhau.</li><li><strong>Giá trị pip đổi theo tỷ giá:</strong> đồng định giá không phải đô la nên 1 pip phải quy đổi, và con số thay đổi theo thời điểm.</li></ul>\n<p>Lấy ví dụ giả định để thấy điểm cuối. Với EUR/GBP, đồng định giá là bảng Anh nên 1 pip trị giá 10 bảng cho mỗi lot tiêu chuẩn. Nếu GBP/USD đang ở 1,3000, 10 bảng tương đương khoảng 13 USD. Khi tỷ giá GBP/USD đổi, giá trị pip của EUR/GBP đổi theo ngay cả khi giá EUR/GBP không nhúc nhích.</p>\n<p>Vì vậy trader dùng cặp chéo nên tính khối lượng bằng công cụ chứ không nhẩm. <a href=\"/vi/tools/position-size-calculator\">Công cụ tính khối lượng lệnh</a> làm việc này, và bài <a href=\"/vi/lot-la-gi-1-lot-bang-bao-nhieu\">lot là gì</a> giải thích đơn vị lot.</p>\n<h2 id=\"cap_tien_exotic_vi_sao_spread_va_phi_qua_dem_thuong_cao_hon\">Cặp Tiền Exotic: Vì Sao Spread Và Phí Qua Đêm Thường Cao Hơn</h2>\n<figure><img src=\"/assets/img/posts/media/2026/11/cap-tien-exotic-spread-phi-qua-dem-cao.webp\" alt=\"So sánh spread hẹp của cặp major với spread rộng và phí qua đêm cao của cặp tiền exotic\" width=\"1920\" height=\"1080\" loading=\"lazy\" decoding=\"async\"><figcaption>Cặp Tiền Exotic: Vì Sao Spread Và Phí Qua Đêm Thường Cao Hơn</figcaption></figure>\n<p><strong>Cặp tiền exotic</strong> là cặp ghép một đồng tiền lớn với đồng tiền của một nền kinh tế mới nổi hoặc nhỏ, ví dụ USD/TRY (lira Thổ Nhĩ Kỳ), USD/ZAR (rand Nam Phi), USD/MXN (peso Mexico) hoặc USD/SGD (đô la Singapore). Nhiều sàn xếp USD/SGD vào nhóm này dù đồng Singapore khá ổn định, nên trader cần xem phân loại trên chính sàn mình dùng.</p>\n<p>Nhóm exotic có bốn đặc điểm trader cần cân nhắc:</p>\n<ol><li><strong>Spread rộng:</strong> thanh khoản thấp nên chênh lệch bid ask thường lớn hơn nhiều so với major, và có thể nở thêm khi thị trường thưa người hoặc có tin.</li><li><strong>Swap đáng kể:</strong> chênh lệch lãi suất giữa hai đồng tiền thường lớn nên phí qua đêm có thể cao khi giữ lệnh nhiều ngày. Chiều lệnh quyết định trader nhận hay trả swap.</li><li><strong>Biến động theo tin địa phương:</strong> quyết định của một ngân hàng trung ương nhỏ hay biến cố trong nước có thể khiến giá nhảy mạnh.</li><li><strong>Giờ giao dịch lệch:</strong> cặp exotic thường sôi động theo phiên của quốc gia đó, ngoài giờ giá dễ thưa và giật.</li></ol>\n<p>Exotic không \"xấu\", nhưng chi phí và rủi ro nhiều tầng hơn, nên trader mới chưa cần chạm vào nhóm này. Bài <a href=\"/vi/spread-la-gi-trong-forex\">spread là gì trong forex</a> là chỗ nên học trước.</p>\n<h2 id=\"cap_tien_spread_thap_cach_so_sanh_chi_phi_giua_cac_cap\">Cặp Tiền Spread Thấp: Cách So Sánh Chi Phí Giữa Các Cặp</h2>\n<figure><img src=\"/assets/img/posts/media/2026/11/cap-tien-spread-thap-cong-thuc-chi-phi-moi-lot.webp\" alt=\"Công thức so sánh cặp tiền spread thấp: spread nhân giá trị 1 pip bằng chi phí mỗi lot, ví dụ 0,8 pip nhân 10 USD bằng 8 USD\" width=\"1920\" height=\"1080\" loading=\"lazy\" decoding=\"async\"><figcaption>Cặp Tiền Spread Thấp: Cách So Sánh Chi Phí Giữa Các Cặp</figcaption></figure>\n<p>Câu hỏi hay gặp nhất là cặp nào có spread thấp nhất, nhưng câu trả lời phụ thuộc vào sàn, loại tài khoản và giờ giao dịch. EUR/USD thường nằm trong nhóm spread hẹp nhất, nhưng con số mỗi sàn mỗi khác nên không có một mức chung.</p>\n<p>Cách so sánh đúng gồm ba bước:</p>\n<ol><li><strong>Chọn cùng điều kiện:</strong> cùng sàn, cùng loại tài khoản, cùng khung giờ. Spread lúc 03:00 giờ Việt Nam không so được với spread đầu phiên Âu.</li><li><strong>Quy ra tiền cho 1 lot:</strong> chi phí = spread tính bằng pip × giá trị 1 pip, cộng commission nếu loại tài khoản có tính.</li><li><strong>So thêm swap nếu giữ lệnh qua đêm:</strong> với lệnh lướt trong ngày có thể bỏ qua, với lệnh nhiều ngày thì swap đôi khi lớn hơn spread.</li></ol>\n<p>Ví dụ giả định, không phải số của sàn nào. Cặp A có spread 0,8 pip và 1 pip trị giá 10 USD thì chi phí vào lệnh khoảng 8 USD cho 1 lot. Cặp B có spread 12 pip và 1 pip trị giá 7 USD thì chi phí khoảng 84 USD cho 1 lot, cao hơn mười lần. Vì vậy trader nên hỏi \"<strong>một vòng mua bán tốn bao nhiêu tiền</strong>\" thay vì chỉ so số pip.</p>\n<p>Công thức đứng riêng cho dễ nhớ:</p>\n<blockquote><p><strong>Chi phí spread mỗi lot = Spread (pip) × Giá trị 1 pip (USD)</strong></p>\n</blockquote>\n<p>Trader giao dịch nhiều lot nên tính phí theo tháng. Hoàn phí giúp giảm phần chi phí này, nhưng không thay thế việc chọn cặp có chi phí hợp lý. Trader có thể xem <a href=\"/vi/so-sanh-hoan-phi-cac-san\">so sánh hoàn phí các sàn</a> để biết mức hoàn của từng sàn. BackComTrader là đối tác giới thiệu (IB/affiliate) độc lập của các sàn, khoản hoàn phí được trích từ hoa hồng sàn trả cho BackComTrader, xem thêm tại <a href=\"/vi/risk-disclaimer\">tuyên bố rủi ro</a>.</p>\n<h2 id=\"cap_tien_tuong_quan_khi_hai_lenh_thuc_ra_la_mot_cuoc\">Cặp Tiền Tương Quan: Khi Hai Lệnh Thực Ra Là Một Cược</h2>\n<figure><img src=\"/assets/img/posts/media/2026/11/cap-tien-tuong-quan-hai-lenh-mot-cuoc.webp\" alt=\"Cặp tiền tương quan: mua EUR/USD và mua GBP/USD cùng bán đô la nên rủi ro gộp thành một\" width=\"1920\" height=\"1080\" loading=\"lazy\" decoding=\"async\"><figcaption>Cặp Tiền Tương Quan: Khi Hai Lệnh Thực Ra Là Một Cược</figcaption></figure>\n<p><strong>Cặp tiền tương quan</strong> là các cặp có giá thường đi cùng hướng hoặc ngược hướng nhau theo một quy luật khá ổn định. Mức độ tương quan được đo bằng hệ số từ -1 đến +1: gần +1 là hai cặp hay đi cùng chiều, gần -1 là hay đi ngược chiều, gần 0 là gần như không liên quan.</p>\n<p>Nguyên nhân phổ biến nhất là <strong>một đồng tiền chung</strong>. EUR/USD và GBP/USD cùng có đô la Mỹ ở vế sau, nên khi đô la mạnh lên, cả hai thường giảm. USD/CHF có đô la ở vế đầu nên thường đi ngược EUR/USD. AUD/USD và NZD/USD cũng thường đi gần nhau vì hai nền kinh tế có nhiều điểm giống.</p>\n<p>Hệ quả cho trader nằm ở cách đếm rủi ro:</p>\n<ul><li>Mua EUR/USD và mua GBP/USD cùng lúc là hai lệnh cùng bán đô la.</li><li>Mua EUR/USD và bán USD/CHF cũng cùng bán đô la, dù nhìn là hai cặp khác nhau.</li><li>Nếu mỗi lệnh rủi ro 1% tài khoản và ba lệnh cùng phía đô la, rủi ro thực có thể tiến gần 3% khi đô la đảo chiều.</li></ul>\n<p>Điều đáng chú ý là tương quan <strong>không cố định</strong>. Hai cặp đi cùng nhau mấy tháng qua có thể tách ra khi một ngân hàng trung ương đổi chính sách. Cách làm gọn là liệt kê mọi lệnh đang mở, ghi đồng tiền nào được mua, đồng nào bị bán, rồi đếm xem đồng nào lặp lại.</p>\n<p>Bài <a href=\"/vi/quan-ly-von-forex-va-cach-tinh-lot\">quản lý vốn forex và cách tính lot</a> hướng dẫn tính khối lượng để <strong>tổng rủi ro</strong> vẫn nằm trong mức chấp nhận được.</p>\n<h2 id=\"cap_tien_forex_cho_nguoi_moi_nen_chon_cap_nao_va_cach_chon\">Cặp Tiền Forex Cho Người Mới: Nên Chọn Cặp Nào Và Cách Chọn</h2>\n<p>Người mới không cần biết hết hàng trăm mã mà chỉ cần hiểu thật kỹ <strong>một đến hai cặp</strong>, vì mỗi cặp có nhịp và phản ứng với tin khác nhau. Bốn tiêu chí giúp lọc nhanh:</p>\n<ol><li><strong>Thanh khoản và spread:</strong> ưu tiên cặp major, vì chi phí vào lệnh thấp và giá ít bị giật bất thường.</li><li><strong>Giờ giao dịch của trader:</strong> chọn cặp sôi động đúng khung giờ mình rảnh. Bài <a href=\"/vi/gio-giao-dich-forex-theo-gio-viet-nam\">giờ giao dịch forex theo giờ Việt Nam</a> và <a href=\"/vi/tools/gio-giao-dich-forex\">công cụ giờ giao dịch forex</a> cho biết phiên nào mở khi nào.</li><li><strong>Biến động phù hợp khẩu vị:</strong> cặp biến động mạnh lãi nhanh nhưng cũng lỗ nhanh, nên cần giảm khối lượng.</li><li><strong>Dễ tìm thông tin:</strong> EUR/USD và USD/JPY được phân tích nhiều nên dễ tìm lịch tin và dữ liệu hơn cặp ít người trade.</li></ol>\n<p>Lộ trình thực tế cho người mới gồm ba giai đoạn:</p>\n<ul><li><strong>Giai đoạn 1:</strong> theo dõi một cặp major trên tài khoản demo, ghi lại giờ giá chạy mạnh và tin nào làm giá giật.</li><li><strong>Giai đoạn 2:</strong> giao dịch thật với <strong>khối lượng nhỏ</strong> trên chính cặp đó, giữ rủi ro mỗi lệnh thấp.</li><li><strong>Giai đoạn 3:</strong> thêm cặp thứ hai khi đã kiểm tra tương quan, tránh hai cặp cùng có đô la ở một vế nếu chưa muốn nhân đôi rủi ro. Khi quen tính giá trị pip, trader có thể cân nhắc thêm minor và nên xem <a href=\"/vi/don-bay-trong-forex-la-gi-cach-tinh\">đòn bẩy trong forex</a> trước.</li></ul>\n<h2 id=\"cau_hoi_thuong_gap_ve_cac_cap_tien_te_forex\">Câu Hỏi Thường Gặp Về Các Cặp Tiền Tệ Forex</h2>\n<div data-block=\"faq\"><details open><summary><h3 id=\"cap_tien_nao_tot_nhat_cho_nguoi_moi_bat_dau\">Cặp Tiền Nào Tốt Nhất Cho Người Mới Bắt Đầu?</h3>\n</summary><div data-role=\"answer\"><p>Không có cặp tốt nhất cho tất cả, nhưng trader mới thường bắt đầu với một cặp major như <strong>EUR/USD</strong> hoặc USD/JPY vì thanh khoản lớn, tài liệu nhiều. Điều quan trọng hơn tên cặp là theo một cặp vài tuần trên demo, rồi mới chuyển sang tiền thật với khối lượng nhỏ.</p>\n</div>\n</details>\n<details><summary><h3 id=\"major_minor_exotic_khac_nhau_o_diem_nao\">Major, Minor, Exotic Khác Nhau Ở Điểm Nào?</h3>\n</summary><div data-role=\"answer\"><p><strong>Major</strong> là các cặp có đô la Mỹ và một đồng tiền lớn, thanh khoản cao nhất. <strong>Minor</strong> là cặp giữa hai đồng lớn không có đô la, như EUR/GBP. <strong>Exotic</strong> ghép một đồng lớn với tiền của nền kinh tế nhỏ hoặc mới nổi, như USD/TRY. Spread và rủi ro nhìn chung tăng dần từ major tới exotic.</p>\n</div>\n</details>\n<details><summary><h3 id=\"cap_nao_co_spread_thap_nhat\">Cặp Nào Có Spread Thấp Nhất?</h3>\n</summary><div data-role=\"answer\"><p><strong>Spread</strong> phụ thuộc sàn, loại tài khoản và giờ giao dịch, nên không có một con số chung. Thường thì EUR/USD nằm trong nhóm spread hẹp, nhưng trader nên so cùng sàn, cùng loại tài khoản, cùng khung giờ rồi quy ra tiền cho 1 lot.</p>\n</div>\n</details>\n<details><summary><h3 id=\"co_nen_mo_hai_cap_tuong_quan_cung_luc_khong\">Có Nên Mở Hai Cặp Tương Quan Cùng Lúc Không?</h3>\n</summary><div data-role=\"answer\"><p>Chỉ nên làm khi trader chủ đích tăng cùng một hướng và đã tính rủi ro gộp. Mua EUR/USD và GBP/USD cùng lúc thực chất là <strong>hai lệnh bán đô la</strong>, nên tổng rủi ro gần gấp đôi một lệnh. Với người mới, cách an toàn là giữ một lệnh cho mỗi đồng tiền chính.</p>\n</div>\n</details>\n</div>\n<h2 id=\"ket_luan_chon_it_cap_hieu_ky_va_tinh_rui_ro_gop\">Kết Luận: Chọn Ít Cặp, Hiểu Kỹ Và Tính Rủi Ro Gộp</h2>\n<p><strong>Các cặp tiền tệ forex</strong> không khó nếu trader chia chúng thành major, minor và exotic, rồi đánh giá theo ba thứ: thanh khoản, chi phí quy ra tiền cho mỗi lot, và mức độ tương quan với các lệnh đang mở. Trader cần nhìn đồng thời ba yếu tố này thay vì chỉ chọn cặp vì nghe nói biến động mạnh.</p>\n<p>Việc nên làm gọn lại như sau: chọn <strong>một cặp major</strong>, theo dõi trên demo, tính <strong>chi phí thật cho 1 lot</strong>, ghi lại đồng tiền nào đang mua và bán trong mọi lệnh, rồi mới nghĩ tới cặp thứ hai. Nếu bắt đầu từ con số 0, trader có thể đọc <a href=\"/vi/forex-la-gi-huong-dan-cho-nguoi-moi\">forex là gì dành cho người mới</a> trước khi quay lại bài này để chọn cặp phù hợp, và xem <a href=\"/vi/broker\">danh sách sàn forex</a> khi cần so điều kiện giao dịch giữa các sàn.</p>\n<blockquote><p><strong>Disclaimer:</strong> Nội dung được BackComTrader tổng hợp nhằm mục đích cung cấp thông tin và tham khảo, không phải lời khuyên đầu tư, khuyến nghị giao dịch hay tư vấn thuế/pháp lý. Giao dịch forex và CFD có đòn bẩy tiềm ẩn rủi ro mất vốn cao. Số liệu thị trường được trích từ BIS và có thể được hiệu chỉnh, cần kiểm tra lại trên nguồn gốc trước khi sử dụng.</p>\n</blockquote>\n<aside data-block=\"top-brokers\" aria-label=\"Top sàn Forex uy tín 2026\"><p data-role=\"badge\">★ Đề xuất</p>\n<p data-role=\"title\">Top sàn Forex uy tín 2026</p>\n<ul><li><a href=\"https://go.backcom.io/exness\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/01/exness.webp\" alt=\"Exness\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Exness</strong><span data-role=\"rating\">4.9</span><span data-role=\"label\">100% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://go.backcom.io/xm\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/12/xm.webp\" alt=\"XM\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>XM</strong><span data-role=\"rating\">4.8</span><span data-role=\"label\">90% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://go.backcom.io/hfm\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/05/hfm.webp\" alt=\"HFM\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>HFM</strong><span data-role=\"rating\">4.7</span><span data-role=\"label\">100% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://go.backcom.io/vantage\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/03/idQAXq_VIl_logos.webp\" alt=\"Vantage\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Vantage</strong><span data-role=\"rating\">4.6</span><span data-role=\"label\">100% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://ic.com/?camp=95095\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/08/ICMarkets.webp\" alt=\"IC Markets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>IC Markets</strong><span data-role=\"rating\">4.6</span><span data-role=\"label\">Hoàn phí $4 / lot</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://vtm.pro/la5-com/vi/0kpZyuRX\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/04/vtmarkets.webp\" alt=\"VTMarkets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>VTMarkets</strong><span data-role=\"rating\">4.5</span><span data-role=\"label\">100% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://go.backcom.io/ecmarkets\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/04/ec-markets.webp\" alt=\"ECMarkets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>ECMarkets</strong><span data-role=\"rating\">4.4</span><span data-role=\"label\">100% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://ultgo.com/la-com/ENGLISH/BX0KiiF3\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/12/ultima.webp\" alt=\"Ultima\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Ultima</strong><span data-role=\"rating\">4.4</span><span data-role=\"label\">100% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li></ul>\n</aside>",
+ "faq": [
+  {
+   "q": "Cặp Tiền Nào Tốt Nhất Cho Người Mới Bắt Đầu?",
+   "a": "Không có cặp tốt nhất cho tất cả, nhưng trader mới thường bắt đầu với một cặp major như EUR/USD hoặc USD/JPY vì thanh khoản lớn, tài liệu nhiều. Điều quan trọng hơn tên cặp là theo một cặp vài tuần trên demo, rồi mới chuyển sang tiền thật với khối lượng nhỏ."
+  },
+  {
+   "q": "Major, Minor, Exotic Khác Nhau Ở Điểm Nào?",
+   "a": "Major là các cặp có đô la Mỹ và một đồng tiền lớn, thanh khoản cao nhất. Minor là cặp giữa hai đồng lớn không có đô la, như EUR/GBP. Exotic ghép một đồng lớn với tiền của nền kinh tế nhỏ hoặc mới nổi, như USD/TRY. Spread và rủi ro nhìn chung tăng dần từ major tới exotic."
+  },
+  {
+   "q": "Cặp Nào Có Spread Thấp Nhất?",
+   "a": "Spread phụ thuộc sàn, loại tài khoản và giờ giao dịch, nên không có một con số chung. Thường thì EUR/USD nằm trong nhóm spread hẹp, nhưng trader nên so cùng sàn, cùng loại tài khoản, cùng khung giờ rồi quy ra tiền cho 1 lot."
+  },
+  {
+   "q": "Có Nên Mở Hai Cặp Tương Quan Cùng Lúc Không?",
+   "a": "Chỉ nên làm khi trader chủ đích tăng cùng một hướng và đã tính rủi ro gộp. Mua EUR/USD và GBP/USD cùng lúc thực chất là hai lệnh bán đô la, nên tổng rủi ro gần gấp đôi một lệnh. Với người mới, cách an toàn là giữ một lệnh cho mỗi đồng tiền chính."
+  }
+ ],
+ "related": [
+  "sideway-la-gi-thi-truong-di-ngang-forex",
+  "cach-tinh-lot-xm-theo-loai-tai-khoan",
+  "san-forex-cho-scalping-tieu-chi-chon"
+ ],
+ "alternates": {
+  "vi": "/vi/cac-cap-tien-te-forex-major-minor-exotic",
+  "en": "/en/major-minor-exotic-currency-pairs-forex"
+ },
+ "blocks": [
+  "faq",
+  "table",
+  "top-brokers"
+ ],
+ "source": "https://backcom.io/vi/cac-cap-tien-te-forex-major-minor-exotic",
+ "listReadingMinutes": 13,
+ "images": [
+  "/assets/img/posts/media/2026/11/ba-nhom-cap-tien-major-minor-exotic.webp",
+  "/assets/img/posts/media/2026/11/cap-tien-exotic-spread-phi-qua-dem-cao.webp",
+  "/assets/img/posts/media/2026/11/cap-tien-spread-thap-cong-thuc-chi-phi-moi-lot.webp",
+  "/assets/img/posts/media/2026/11/cap-tien-tuong-quan-hai-lenh-mot-cuoc.webp",
+  "/assets/img/posts/uploads/2026/01/exness.webp",
+  "/assets/img/posts/uploads/2025/12/xm.webp",
+  "/assets/img/posts/uploads/2025/05/hfm.webp",
+  "/assets/img/posts/uploads/2026/03/idQAXq_VIl_logos.webp",
+  "/assets/img/posts/uploads/2026/08/ICMarkets.webp",
+  "/assets/img/posts/uploads/2026/04/vtmarkets.webp",
+  "/assets/img/posts/uploads/2026/04/ec-markets.webp",
+  "/assets/img/posts/uploads/2025/12/ultima.webp"
+ ]
+}

@@ -1,0 +1,227 @@
+{
+ "slug": "hfm-blocked-access-dns-1-1-1-1-chrome",
+ "lang": "en",
+ "url": "/en/hfm-blocked-access-dns-1-1-1-1-chrome",
+ "title": "HFM Blocked? How To Access HFM Using DNS 1.1.1.1 On Chrome",
+ "seoTitle": "HFM Blocked? 5 Steps To Access HFM (DNS 1.1.1.1)",
+ "description": "HFM blocked or the site will not load? Change Chrome DNS to Cloudflare DNS 1.1.1.1 in 5 steps - how to access HFM on desktop, Android and iPhone.",
+ "excerpt": "HFM blocked and the site will not load? The cause is usually the DNS layer. Here is how…",
+ "category": "guides",
+ "categoryName": "Guides",
+ "categories": [
+  "guides",
+  "forex",
+  "hfm"
+ ],
+ "tags": [
+  "Forex",
+  "HFM"
+ ],
+ "author": "mrdat",
+ "reviewer": "",
+ "published": "2026-10-01",
+ "updated": "2026-10-01",
+ "publishedAt": "2026-10-01T15:14:49+00:00",
+ "updatedAt": "2026-10-01T15:14:50+00:00",
+ "readingMinutes": 12,
+ "cover": "/assets/img/posts/uploads/2026/10/hfm-blocked-access-dns-1-1-1-1-chrome-768x432.webp",
+ "coverAlt": "HFM Blocked? How to Access HFM Using DNS 1.1.1.1 on Chrome",
+ "coverCard": "/assets/img/posts/uploads/2026/10/hfm-blocked-access-dns-1-1-1-1-chrome-300x169.webp",
+ "summaryLabel": "Summary",
+ "summary": "HFM blocked and the site will not load? The cause is usually the DNS layer. Here is how to access HFM with Cloudflare DNS 1.1.1.1 on Chrome, Android and iPhone, plus which HFM domains to trust.",
+ "toc": [
+  {
+   "id": "why-blocked",
+   "text": "Why Is HFM Blocked? A 30-Second Diagnosis",
+   "level": 2
+  },
+  {
+   "id": "how_to_tell_you_are_being_blocked_at_the_dns_layer",
+   "text": "How To Tell You Are Being Blocked At The DNS Layer",
+   "level": 3
+  },
+  {
+   "id": "what-is-dns",
+   "text": "What Does Change Chrome DNS To 1.1.1.1 Mean, And Why Does It Restore Access?",
+   "level": 2
+  },
+  {
+   "id": "how_is_secure_dns_different_from_ordinary_dns",
+   "text": "How Is Secure DNS Different From Ordinary DNS?",
+   "level": 3
+  },
+  {
+   "id": "is_changing_dns_the_same_as_using_a_vpn",
+   "text": "Is Changing DNS The Same As Using A VPN?",
+   "level": 3
+  },
+  {
+   "id": "five-steps",
+   "text": "How To Access HFM: Enable DNS 1.1.1.1 In Chrome In 5 Steps",
+   "level": 2
+  },
+  {
+   "id": "step_1_open_chrome_settings",
+   "text": "Step 1: Open Chrome Settings",
+   "level": 3
+  },
+  {
+   "id": "step_2_go_to_privacy_and_security",
+   "text": "Step 2: Go To Privacy And Security",
+   "level": 3
+  },
+  {
+   "id": "step_3_turn_on_use_secure_dns",
+   "text": "Step 3: Turn On “Use Secure DNS”",
+   "level": 3
+  },
+  {
+   "id": "step_4_change_chrome_dns_to_1111_from_the_list_or_a_custom_entry",
+   "text": "Step 4: Change Chrome DNS To 1.1.1.1 From The List Or A Custom Entry",
+   "level": 3
+  },
+  {
+   "id": "step_5_reload_the_hfm_website",
+   "text": "Step 5: Reload The HFM Website",
+   "level": 3
+  },
+  {
+   "id": "check_whether_dns_1111_is_actually_working",
+   "text": "Check Whether DNS 1.1.1.1 Is Actually Working",
+   "level": 3
+  },
+  {
+   "id": "on-mobile",
+   "text": "Change DNS 1.1.1.1 On Android And iPhone",
+   "level": 2
+  },
+  {
+   "id": "on_android",
+   "text": "On Android",
+   "level": 3
+  },
+  {
+   "id": "on_iphone",
+   "text": "On iPhone",
+   "level": 3
+  },
+  {
+   "id": "still-blocked",
+   "text": "Still Cannot Access HFM? 5 Things To Try Next",
+   "level": 2
+  },
+  {
+   "id": "1_flush_the_dns_cache_and_the_browser_cache",
+   "text": "1. Flush The DNS Cache And The Browser Cache",
+   "level": 3
+  },
+  {
+   "id": "2_use_a_backup_resolver_when_1111_is_blocked_too",
+   "text": "2. Use A Backup Resolver When 1.1.1.1 Is Blocked Too",
+   "level": 3
+  },
+  {
+   "id": "3_change_dns_at_the_operating_system_or_router",
+   "text": "3. Change DNS At The Operating System Or Router",
+   "level": 3
+  },
+  {
+   "id": "4_use_the_hfm_app_or_myhf_for_funding_and_mt4mt5_to_trade",
+   "text": "4. Use The HFM App Or myHF For Funding, And MT4/MT5 To Trade",
+   "level": 3
+  },
+  {
+   "id": "5_contact_hfm_support",
+   "text": "5. Contact HFM Support",
+   "level": 3
+  },
+  {
+   "id": "fake-sites",
+   "text": "Warning: Do Not Log In On Fake HFM Sites While Hunting For A “New Link”",
+   "level": 2
+  },
+  {
+   "id": "official_hfm_domains_and_the_ones_to_be_careful_with",
+   "text": "Official HFM Domains And The Ones To Be Careful With",
+   "level": 3
+  },
+  {
+   "id": "rules_for_accessing_hfm_safely",
+   "text": "Rules For Accessing HFM Safely",
+   "level": 3
+  },
+  {
+   "id": "faq",
+   "text": "Frequently Asked Questions About HFM Blocked",
+   "level": 2
+  },
+  {
+   "id": "is_it_legal_and_safe_to_change_chrome_dns_to_1111",
+   "text": "Is It Legal And Safe To Change Chrome DNS To 1.1.1.1?",
+   "level": 3
+  },
+  {
+   "id": "does_dns_1111_slow_my_connection_or_affect_execution",
+   "text": "Does DNS 1.1.1.1 Slow My Connection Or Affect Execution?",
+   "level": 3
+  },
+  {
+   "id": "does_hfm_blocked_affect_my_funds_and_open_positions",
+   "text": "Does HFM Blocked Affect My Funds And Open Positions?",
+   "level": 3
+  },
+  {
+   "id": "does_the_hfm_app_work_when_the_website_is_blocked",
+   "text": "Does The HFM App Work When The Website Is Blocked?",
+   "level": 3
+  },
+  {
+   "id": "do_i_have_to_change_dns_every_time_i_open_hfm",
+   "text": "Do I Have To Change DNS Every Time I Open HFM?",
+   "level": 3
+  },
+  {
+   "id": "conclusion",
+   "text": "Conclusion",
+   "level": 2
+  }
+ ],
+ "html": "<p><strong>Last updated: 1 October 2026</strong></p>\n<p>You have a position open and suddenly <strong>HFM blocked</strong> — Chrome reports “This site can&#8217;t be reached”. The error varies by internet provider and does not mean there is anything wrong with your account. This guide covers how to <strong>access HFM</strong> on desktop and mobile, 5 things to try when you still <strong>cannot access HFM</strong>, and how to avoid fake sites.</p>\n<h2 id=\"why-blocked\">Why Is HFM Blocked? A 30-Second Diagnosis</h2>\n<p><strong>HFM blocked</strong> usually comes down to your internet provider failing to resolve <code>hfm.com</code> correctly through its default DNS. The website may not open, but your myHF account, the trading servers and your running orders do not change by themselves. Switching to Cloudflare DNS 1.1.1.1 normally restores access.</p>\n<p>The behaviour can differ between providers, and between Wi-Fi and mobile data. If the site opens on one network but fails on another, the problem is most likely DNS. The licensing picture is analysed separately in our <a href=\"/en/hfm-review\">HFM review</a>.</p>\n<p>Before you change any settings, match your symptom against this table:</p>\n<figure><div data-block=\"table\"><table><tbody><tr><th>Symptom</th><th>Likely cause</th><th>What to do</th></tr><tr><td>Chrome shows <code>DNS_PROBE_FINISHED_NXDOMAIN</code>, but mobile data or another network opens it</td><td>The ISP resolver is not returning the right address</td><td>Enable DNS 1.1.1.1 in Chrome using the 5 steps below</td></tr><tr><td>Every network fails, the page loads forever or shows a maintenance notice</td><td>HFM maintenance or a server incident</td><td>Check the in-app notices and contact HFM support</td></tr><tr><td>The website opens but myHF rejects your login details</td><td>Wrong password, wrong region or a restricted account</td><td>Reset the password and contact support — changing DNS does not fix an account issue</td></tr><tr><td>MT4/MT5 and the <strong>HFM app</strong> still show prices, only the website fails</td><td>Only the web domain is unreachable</td><td>Keep managing orders in the app or MT4/MT5, then change DNS</td></tr></tbody></table>\n</div>\n</figure>\n<p>In a number of countries, international forex brokers are not licensed to operate domestically, and broker domains have been restricted before. That makes it important to separate a website failure from the state of your account and the trading servers.</p>\n<h3 id=\"how_to_tell_you_are_being_blocked_at_the_dns_layer\">How To Tell You Are Being Blocked At The DNS Layer</h3>\n<p>Turn Wi-Fi off and try <code>hfm.com</code> over mobile data. If it works, the fault is probably the Wi-Fi network. Then open <code>one.one.one.one/help</code> to check 1.1.1.1 and DoH, and use <code>chrome://net-internals/#dns</code> to clear stale records. <strong>HFM blocked</strong> at the domain layer does not erase your balance or your orders.</p>\n<h2 id=\"what-is-dns\">What Does Change Chrome DNS To 1.1.1.1 Mean, And Why Does It Restore Access?</h2>\n<figure><img width=\"1024\" height=\"576\" src=\"/assets/img/posts/uploads/2026/10/changing-chrome-dns-what-it-is-and-why-dns-1-1-1-1-restores-access-1024x576.webp\" alt=\"Why HFM is blocked at the DNS layer and how to change Chrome DNS to 1.1.1.1 to restore access\" loading=\"lazy\" decoding=\"async\"><figcaption><em>An ISP resolver returning the wrong address causes a name resolution error; DNS 1.1.1.1 returns the right one and the connection opens again.</em></figcaption></figure>\n<p>DNS is the “phone book” that turns <code>hfm.com</code> into a server address. If your provider&#8217;s resolver returns the wrong answer or none at all, Chrome can report that the page does not exist even though the website is running.</p>\n<p>When you <strong>change Chrome DNS</strong> to 1.1.1.1, the browser asks Cloudflare over DNS over HTTPS instead of relying solely on the default resolver. See <a href=\"https://developers.cloudflare.com/1.1.1.1/setup/\" target=\"_blank\" rel=\"noopener\">Cloudflare&#8217;s official setup documentation</a> for the details.</p>\n<p>This is a relatively fast way to <strong>access HFM</strong> again, because it needs no extra software and does not change your whole device&#8217;s connection. The same method applies to comparable cases such as <a href=\"/en/xm-blocked-access-dns-1-1-1-1-chrome\">XM blocked and how to access it with DNS 1.1.1.1</a> or <a href=\"/en/exness-blocked-access-dns-1-1-1-1-chrome\">Exness blocked</a>.</p>\n<h3 id=\"how_is_secure_dns_different_from_ordinary_dns\">How Is Secure DNS Different From Ordinary DNS?</h3>\n<p>Secure DNS encrypts the query to the provider you selected. It does not turn a fake website into a safe one, so you still have to check the domain before entering a password, an OTP, or making a deposit or withdrawal.</p>\n<h3 id=\"is_changing_dns_the_same_as_using_a_vpn\">Is Changing DNS The Same As Using A VPN?</h3>\n<p>No. DNS only changes where domain names are looked up, while a VPN routes your traffic through an intermediate server. DNS does not sit permanently on the MT4/MT5 price path, so it normally does not slow execution. If <strong>HFM blocked</strong> is being enforced by some other mechanism, you will need the next options below.</p>\n<h2 id=\"five-steps\">How To Access HFM: Enable DNS 1.1.1.1 In Chrome In 5 Steps</h2>\n<figure><img width=\"1024\" height=\"576\" src=\"/assets/img/posts/uploads/2026/10/how-to-access-hfm-enable-dns-1-1-1-1-chrome-1024x576.webp\" alt=\"How to access HFM by enabling Cloudflare DNS 1.1.1.1 in Chrome in 5 steps\" loading=\"lazy\" decoding=\"async\"><figcaption><em>How to access HFM: turn on Use secure DNS and pick Cloudflare 1.1.1.1 in Chrome settings.</em></figcaption></figure>\n<p>Here is how to <strong>access HFM</strong> using secure DNS in desktop Chrome. Menu names shift slightly between versions.</p>\n<h3 id=\"step_1_open_chrome_settings\">Step 1: Open Chrome Settings</h3>\n<figure><img width=\"1024\" height=\"576\" src=\"/assets/img/posts/uploads/2026/10/hfm-change-chrome-dns-step-1-open-settings-1024x576.webp\" alt=\"Change Chrome DNS step 1: open the three-dot menu in the top right and choose Settings\" loading=\"lazy\" decoding=\"async\"><figcaption><em>Step 1: click the three-dot menu in the top right, then choose Settings.</em></figcaption></figure>\n<p>Open Chrome, click the three-dot icon in the top right and choose <strong>Settings</strong>. Faster: paste <code>chrome://settings/security</code> into the address bar and press Enter to jump straight to the security page.</p>\n<h3 id=\"step_2_go_to_privacy_and_security\">Step 2: Go To Privacy And Security</h3>\n<figure><img width=\"1024\" height=\"576\" src=\"/assets/img/posts/uploads/2026/10/hfm-change-chrome-dns-step-2-open-security-1024x576.webp\" alt=\"Change Chrome DNS step 2: choose Privacy and security, then click Security\" loading=\"lazy\" decoding=\"async\"><figcaption><em>Step 2: open Privacy and security in the left menu, then click Security.</em></figcaption></figure>\n<p>In the left-hand menu, select <strong>Privacy and security</strong>, then open <strong>Security</strong>. If your Chrome looks different, use the search box inside Settings and type “secure DNS”.</p>\n<h3 id=\"step_3_turn_on_use_secure_dns\">Step 3: Turn On “Use Secure DNS”</h3>\n<figure><img width=\"1024\" height=\"576\" src=\"/assets/img/posts/uploads/2026/10/hfm-change-chrome-dns-step-3-enable-secure-dns-1024x576.webp\" alt=\"Change Chrome DNS step 3: switch on Use secure DNS under the Advanced section\" loading=\"lazy\" decoding=\"async\"><figcaption><em>Step 3: scroll to Advanced and switch on Use secure DNS.</em></figcaption></figure>\n<p>Scroll to the advanced section and switch on <strong>Use secure DNS</strong>. If the toggle is greyed out, the browser may be under a company, school or parental-control policy. In that case, change DNS at the operating system, the router, or on your phone.</p>\n<h3 id=\"step_4_change_chrome_dns_to_1111_from_the_list_or_a_custom_entry\">Step 4: Change Chrome DNS To 1.1.1.1 From The List Or A Custom Entry</h3>\n<p>Choose the option to select another provider, then pick <strong>Cloudflare (1.1.1.1)</strong> from the list. If Cloudflare is not shown, choose the custom provider field and enter <code>https://cloudflare-dns.com/dns-query</code>. This is the decisive step when you <strong>change Chrome DNS</strong> to 1.1.1.1.</p>\n<p><a href=\"https://support.google.com/chrome/answer/10468685\" target=\"_blank\" rel=\"noopener\">Google documents Chrome&#8217;s secure DNS feature</a> along the same path: Settings → Privacy and security → Security. Never enter a DNS address taken from an unfamiliar website — an untrustworthy resolver can hand back fake addresses.</p>\n<h3 id=\"step_5_reload_the_hfm_website\">Step 5: Reload The HFM Website</h3>\n<p>Close the Settings tab, reopen your saved HFM link or reload with <code>Ctrl + F5</code>. If <strong>HFM blocked</strong> was caused by the default resolver, the page usually works after this step. If it still fails, flush the DNS cache as described in the next section and retry in an incognito window.</p>\n<p>The whole process takes about two minutes. When the page opens, check the domain before you log in.</p>\n<h3 id=\"check_whether_dns_1111_is_actually_working\">Check Whether DNS 1.1.1.1 Is Actually Working</h3>\n<p>Open <a href=\"https://one.one.one.one/help/\" target=\"_blank\" rel=\"noopener\">Cloudflare&#8217;s 1.1.1.1 test page</a>. If <strong>Connected to 1.1.1.1</strong> and <strong>Using DNS over HTTPS (DoH)</strong> both say “Yes”, Chrome is connected correctly. If either says “No”, restart Chrome and re-check the DNS provider setting.</p>\n<h2 id=\"on-mobile\">Change DNS 1.1.1.1 On Android And iPhone</h2>\n<figure><img width=\"1024\" height=\"576\" src=\"/assets/img/posts/uploads/2026/10/change-dns-1-1-1-1-on-android-and-iphone-hfm-1024x576.webp\" alt=\"Change DNS 1.1.1.1 on Android and iPhone to access HFM more reliably\" loading=\"lazy\" decoding=\"async\"><figcaption><em>Android has a device-wide Private DNS setting; on iPhone you change DNS under Wi-Fi.</em></figcaption></figure>\n<p>If the desktop still will not connect, your phone is the backup route to <strong>access HFM</strong>, check the account and manage orders. Unlike the Chrome-only setting, a device-wide Private DNS covers the browser, MT5 mobile and the <strong>HFM app</strong>.</p>\n<h3 id=\"on_android\">On Android</h3>\n<p>In Chrome for Android, go to <strong>Settings → Privacy and security → Use secure DNS</strong>, enable it and select Cloudflare. On Android 9 and later you can change it for the whole device via <strong>Settings → Network and internet → Private DNS → Private DNS provider hostname</strong>: enter <code>one.one.one.one</code> and save.</p>\n<p>Menu names vary by manufacturer. Search for “Private DNS” in Settings, save, then toggle Wi-Fi or mobile data off and on. Android&#8217;s Private DNS applies to both network types.</p>\n<h3 id=\"on_iphone\">On iPhone</h3>\n<p>For Wi-Fi, go to <strong>Settings → Wi-Fi → the (i) icon next to your network → Configure DNS → Manual</strong>. Remove the old entries if needed, add <code>1.1.1.1</code> and <code>1.0.0.1</code>, then save. This applies only to the Wi-Fi network you selected, not to mobile data.</p>\n<p>To cover mobile data, install the official <strong>1.1.1.1 + WARP</strong> app. Select 1.1.1.1 first and only enable WARP if the resolver alone is not enough. Then reopen your verified HFM link.</p>\n<h2 id=\"still-blocked\">Still Cannot Access HFM? 5 Things To Try Next</h2>\n<figure><img width=\"1024\" height=\"576\" src=\"/assets/img/posts/anh/blog/2026/11/cannot-access-hfm-5-troubleshooting-steps-en.webp\" alt=\"Still cannot access HFM after changing DNS: 5 fixes covering cache, another resolver, another device, the website and the account\" loading=\"lazy\" decoding=\"async\"><figcaption><em>Cannot access HFM even with secure DNS on: work through these five options to isolate the cause.</em></figcaption></figure>\n<p>If secure DNS is on and you still <strong>cannot access HFM</strong>, do not change several settings at once. Work through the five options below to establish whether the fault is the cache, the resolver, the device, the website or the account.</p>\n<h3 id=\"1_flush_the_dns_cache_and_the_browser_cache\">1. Flush The DNS Cache And The Browser Cache</h3>\n<p>Chrome may still be holding the bad answer it resolved earlier. On Windows, open Command Prompt with the right permissions, type <code>ipconfig /flushdns</code> and press Enter. Then open <code>chrome://net-internals/#dns</code>, choose <strong>Clear host cache</strong>, close every Chrome window and restart.</p>\n<p>If it still fails, clear the cookies for <code>hfm.com</code> specifically or try an incognito window. This helps when the new resolver is already working but Chrome remembers the old record.</p>\n<h3 id=\"2_use_a_backup_resolver_when_1111_is_blocked_too\">2. Use A Backup Resolver When 1.1.1.1 Is Blocked Too</h3>\n<p>In Chrome, switch the provider to Google Public DNS or enter <code>https://dns.google/dns-query</code>. At the operating system level you can try <code>1.0.0.1</code>, <code>8.8.8.8</code> and <code>8.8.4.4</code>. Change one setting at a time and re-test, so you know which one actually worked.</p>\n<p>If secure DNS itself is restricted, try <a href=\"/en/access-broker-sites-with-1-1-1-1-app\">the 1.1.1.1 app with WARP</a>. Because WARP routes more of your traffic and can add latency, do not make it your default while scalping if the ping rises noticeably.</p>\n<h3 id=\"3_change_dns_at_the_operating_system_or_router\">3. Change DNS At The Operating System Or Router</h3>\n<p>When several browsers and apps all fail, a Chrome-only setting is not enough. On Windows, open the network settings, select the active Wi-Fi or Ethernet connection, set <strong>DNS server assignment</strong> to manual and enter <code>1.1.1.1</code> and <code>1.0.0.1</code>. On macOS, go to <strong>System Settings → Network → Details → DNS</strong> and add the same two addresses.</p>\n<p>Changing DNS in the router&#8217;s Internet, WAN or DHCP section applies it to every device. The menu location depends on the modem — write down the old DNS before you edit anything.</p>\n<h3 id=\"4_use_the_hfm_app_or_myhf_for_funding_and_mt4mt5_to_trade\">4. Use The HFM App Or MyHF For Funding, And MT4/MT5 To Trade</h3>\n<p>The <strong>HFM app</strong> is the quickest fallback while the website is down. According to the official app page, existing users can sign in, reach their trading accounts and manage funds in the HF Wallet. <a href=\"https://www.hfm.com/int/en/platforms/mobile-application\" target=\"_blank\" rel=\"noopener\">Download the official HFM app from HFM&#8217;s own page</a> so you are sent to the correct Google Play or App Store listing.</p>\n<p>If the <strong>HFM app</strong> shows your balance and MT4/MT5 still quotes prices, the incident is probably limited to the website. Keep managing orders on the platform, and see our guide on <a href=\"/en/how-to-log-in-to-hfm-mt4-mt5\">logging in to HFM on MT4/MT5</a> if you need it.</p>\n<p>If both the app and MT5 lose connection, switch to mobile data or change DNS device-wide. Check the quotes, the journal and the official notices before drawing a conclusion.</p>\n<h3 id=\"5_contact_hfm_support\">5. Contact HFM Support</h3>\n<p>If <strong>HFM blocked</strong> persists on every network, contact support through the app, a myHF session that is still signed in, or an official contact channel. Ask two specific questions: whether the system is under maintenance, and which domain HFM confirms for your region.</p>\n<p>Never post a password, an OTP, an identity document or card details into a community group. If the problem involves login or verification, changing DNS to <strong>access HFM</strong> is no substitute for account support.</p>\n<h2 id=\"fake-sites\">Warning: Do Not Log In On Fake HFM Sites While Hunting For A “New Link”</h2>\n<p>When <strong>HFM blocked</strong> hits, searching for a “new HFM link” can land you on a website that has copied the interface. Fake domains often bolt on a country abbreviation or a hyphen to look official.</p>\n<h3 id=\"official_hfm_domains_and_the_ones_to_be_careful_with\">Official HFM Domains And The Ones To Be Careful With</h3>\n<figure><div data-block=\"table\"><table><tbody><tr><th>Status</th><th>Domain or domain pattern</th><th>What to do</th></tr><tr><td>Verified through HFM&#8217;s own systems</td><td><code>hfm.com</code></td><td>The international site and HFM&#8217;s language paths</td></tr><tr><td>Verified through HFM&#8217;s own systems</td><td><code>my.hfm.com</code></td><td>The myHF client area — open it from a saved link or the app</td></tr><tr><td>Not sufficiently established as official</td><td>Regional look-alike domains (e.g. <code>hf&lt;country&gt;.com</code>)</td><td>Do not enter any details until HFM or the partner responsible confirms it directly</td></tr><tr><td>Unverified and structured to cause confusion</td><td>Names such as <code>hfm-login</code>, <code>hfm-secure</code>, <code>my-hfm</code>, <code>login-hfm</code>, <code>hfm-official</code></td><td>Do not log in, do not deposit, do not download an app from these</td></tr></tbody></table>\n</div>\n</figure>\n<p>This table does not claim that every unverified domain is fraudulent. It does mean you should not hand over sensitive information before you have official confirmation — use the app or a link you saved earlier.</p>\n<h3 id=\"rules_for_accessing_hfm_safely\">Rules For Accessing HFM Safely</h3>\n<ul><li>Check for HTTPS and read the whole domain, especially the characters immediately before <code>.com</code>.</li><li>Never enter your myHF password or an OTP through a link sent in a private message.</li><li>Enable the extra security layers myHF supports, and do not reuse your email password.</li><li>Install the <strong>HFM app</strong> only from Google Play, the App Store or HFM&#8217;s official app page.</li></ul>\n<p>It is worth reviewing the <a href=\"/en/signs-of-forex-broker-scam-how-to-avoid\">signs of a forex broker scam</a> as well. If you trade through BackComTrader, open the <a href=\"/en/broker/hfm\">HFM cashback page</a> to use the link the team actually maintains.</p>\n<h2 id=\"faq\">Frequently Asked Questions About HFM Blocked</h2>\n<h3 id=\"is_it_legal_and_safe_to_change_chrome_dns_to_1111\">Is It Legal And Safe To Change Chrome DNS To 1.1.1.1?</h3>\n<p>Public DNS is a legitimate service and Chrome ships with secure DNS built in. The change does not alter your balance or your control over the account. What DNS does not do is protect you when you log in on a lookalike domain. Always check the domain before entering a password, an OTP or payment details.</p>\n<h3 id=\"does_dns_1111_slow_my_connection_or_affect_execution\">Does DNS 1.1.1.1 Slow My Connection Or Affect Execution?</h3>\n<p>DNS is used only while the device resolves a domain; it does not sit permanently on the MT4/MT5 price feed. Changing the resolver therefore does not normally affect execution. If web pages feel slow, try <code>1.0.0.1</code> or Google DNS — note that WARP can increase ping.</p>\n<h3 id=\"does_hfm_blocked_affect_my_funds_and_open_positions\">Does HFM Blocked Affect My Funds And Open Positions?</h3>\n<p>Normally not. A name resolution failure does not directly touch the servers, your balance or orders you have already sent. Stop Loss and Take Profit continue to work if they were set successfully. Check in MT4/MT5 or the <strong>HFM app</strong>; if every channel fails, contact HFM through official means.</p>\n<h3 id=\"does_the_hfm_app_work_when_the_website_is_blocked\">Does The HFM App Work When The Website Is Blocked?</h3>\n<p>In many cases the <strong>HFM app</strong> keeps working and still supports trading accounts and the HF Wallet. If the app will not connect, try mobile data, Android Private DNS or the 1.1.1.1 app on iPhone. Install only from official stores and check the publisher.</p>\n<h3 id=\"do_i_have_to_change_dns_every_time_i_open_hfm\">Do I Have To Change DNS Every Time I Open HFM?</h3>\n<p>No. Chrome remembers the DNS provider until you change the setting. You only need to switch if the network blocks DoH, Cloudflare has an incident, or 1.1.1.1 stops working. In that case try <code>1.0.0.1</code>, Google DNS, or a resolver set at the operating system level.</p>\n<h2 id=\"conclusion\">Conclusion</h2>\n<p>When <strong>HFM blocked</strong> happens, work through three layers: turn on Cloudflare DNS in Chrome; if that is not enough, change DNS device-wide, on the router or on your phone; finally, use the <strong>HFM app</strong> or MT4/MT5 to manage the account while you wait. The safest way to <strong>access HFM</strong> is still the official domain or a link you have already verified. Visit the <a href=\"/en/broker/hfm\">HFM Rebates</a> page for the current guidance and cashback policy.</p>\n<aside data-block=\"top-brokers\" aria-label=\"Top Trusted Forex Brokers 2026\"><p data-role=\"badge\">★ Recommended</p>\n<p data-role=\"title\">Top Trusted Forex Brokers 2026</p>\n<ul><li><a href=\"https://go.backcom.io/exness\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/01/exness.webp\" alt=\"Exness\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Exness</strong><span data-role=\"rating\">4.9</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://go.backcom.io/xm\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/12/xm.webp\" alt=\"XM\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>XM</strong><span data-role=\"rating\">4.8</span><span data-role=\"label\">90% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://go.backcom.io/hfm\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/05/hfm.webp\" alt=\"HFM\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>HFM</strong><span data-role=\"rating\">4.7</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://go.backcom.io/vantage\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/03/idQAXq_VIl_logos.webp\" alt=\"Vantage\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Vantage</strong><span data-role=\"rating\">4.6</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://ic.com/?camp=95095\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/08/ICMarkets.webp\" alt=\"IC Markets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>IC Markets</strong><span data-role=\"rating\">4.6</span><span data-role=\"label\">$4 / lot Rebate</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://vtm.pro/la5-com/vi/0kpZyuRX\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/04/vtmarkets.webp\" alt=\"VTMarkets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>VTMarkets</strong><span data-role=\"rating\">4.5</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://go.backcom.io/ecmarkets\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/04/ec-markets.webp\" alt=\"ECMarkets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>ECMarkets</strong><span data-role=\"rating\">4.4</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://ultgo.com/la-com/ENGLISH/BX0KiiF3\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/12/ultima.webp\" alt=\"Ultima\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Ultima</strong><span data-role=\"rating\">4.4</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li></ul>\n</aside>",
+ "faq": [],
+ "related": [
+  "access-broker-sites-with-1-1-1-1-app",
+  "the5ers-review",
+  "prop-firm-risk-management"
+ ],
+ "alternates": {
+  "vi": "/vi/hfm-bi-chan-truy-cap-dns-chrome",
+  "en": "/en/hfm-blocked-access-dns-1-1-1-1-chrome"
+ },
+ "blocks": [
+  "table",
+  "top-brokers"
+ ],
+ "source": "https://backcom.io/en/hfm-blocked-access-dns-1-1-1-1-chrome",
+ "listReadingMinutes": 14,
+ "images": [
+  "/assets/img/posts/uploads/2026/10/changing-chrome-dns-what-it-is-and-why-dns-1-1-1-1-restores-access-1024x576.webp",
+  "/assets/img/posts/uploads/2026/10/how-to-access-hfm-enable-dns-1-1-1-1-chrome-1024x576.webp",
+  "/assets/img/posts/uploads/2026/10/hfm-change-chrome-dns-step-1-open-settings-1024x576.webp",
+  "/assets/img/posts/uploads/2026/10/hfm-change-chrome-dns-step-2-open-security-1024x576.webp",
+  "/assets/img/posts/uploads/2026/10/hfm-change-chrome-dns-step-3-enable-secure-dns-1024x576.webp",
+  "/assets/img/posts/uploads/2026/10/change-dns-1-1-1-1-on-android-and-iphone-hfm-1024x576.webp",
+  "/assets/img/posts/anh/blog/2026/11/cannot-access-hfm-5-troubleshooting-steps-en.webp",
+  "/assets/img/posts/uploads/2026/01/exness.webp",
+  "/assets/img/posts/uploads/2025/12/xm.webp",
+  "/assets/img/posts/uploads/2025/05/hfm.webp",
+  "/assets/img/posts/uploads/2026/03/idQAXq_VIl_logos.webp",
+  "/assets/img/posts/uploads/2026/08/ICMarkets.webp",
+  "/assets/img/posts/uploads/2026/04/vtmarkets.webp",
+  "/assets/img/posts/uploads/2026/04/ec-markets.webp",
+  "/assets/img/posts/uploads/2025/12/ultima.webp"
+ ],
+ "rating": {
+  "score": 0,
+  "count": 0
+ }
+}

@@ -1,0 +1,518 @@
+<header .bc-header-veil sticky top-2 z-40 mx-2 mt>
+  <div .bc-glass-bar relative mx-auto flex h-16 >
+    <a .flex shrink-0 items-center focus-visible href=/vi>
+      <img .bc-logo h-[22px] w-[165px] max-w-[132px] src="/brand/logo-backcom.png" alt="Backcom.io – Nền Tảng Hoàn Phí Giao Dịch Crypto &amp; Forex">
+    <nav .hidden min-w-0 lg:block aria-label="Menu">
+      <ul .flex items-center gap-0.5 whitespace-now>
+        <li>
+          <a .bc-bar-item flex h-10 items-center gap-1 href=/vi>
+            "Trang Chủ"
+        <li>
+          <details .group/sec data-bcnav="true" data-bcnav-bar="true">
+            <summary .bc-bar-item flex h-10 items-center gap-1>
+              "Backcom"
+              <svg .shrink-0 text-ink-dim transition-transfo aria-hidden="true">
+            <div .bc-mega bc-glass-menu absolute top-[calc>
+              <div .grid grid-cols-[minmax(0,1fr)_minmax(0,1>
+                <ul .grid content-start gap-1>
+                  <li data-sub="crypto">
+                    <a .bc-mi flex h-full items-center gap-3.5 r href=/vi/exchange>
+                      <span .bc-ni bc-lens grid size-10 shrink-0 plac aria-hidden="true">
+                        <svg>
+                      <span .min-w-0 flex-1>
+                        <span .flex items-center gap-2 text-small font->
+                          "Crypto"
+                        <span .block text-caption text-ink-4 whitespace>
+                          "Tổng hợp sàn Crypto hoàn phí"
+                      <svg .bc-mi-arrow shrink-0 aria-hidden="true">
+                  <li data-sub="forex">
+                    <a .bc-mi flex h-full items-center gap-3.5 r href=/vi/broker>
+                      <span .bc-ni bc-lens grid size-10 shrink-0 plac aria-hidden="true">
+                        <svg>
+                      <span .min-w-0 flex-1>
+                        <span .flex items-center gap-2 text-small font->
+                          "Forex"
+                        <span .block text-caption text-ink-4 whitespace>
+                          "Tổng hợp sàn Forex hoàn phí"
+                      <svg .bc-mi-arrow shrink-0 aria-hidden="true">
+                  <li>
+                    <a .bc-mi flex h-full items-center gap-3.5 r href=/vi/vip>
+                      <span .bc-ni bc-lens grid size-10 shrink-0 plac aria-hidden="true">
+                        <svg>
+                      <span .min-w-0 flex-1>
+                        <span .flex items-center gap-2 text-small font->
+                          "VIP Program"
+                        <span .block text-caption text-ink-4 whitespace>
+                          "Ưu đãi dành cho Whale / VIP"
+                      <svg .bc-mi-arrow shrink-0 aria-hidden="true">
+                  <li>
+                    <a .bc-mi flex h-full items-center gap-3.5 r href=/vi/bonus>
+                      <span .bc-ni bc-lens grid size-10 shrink-0 plac aria-hidden="true">
+                        <svg>
+                      <span .min-w-0 flex-1>
+                        <span .flex items-center gap-2 text-small font->
+                          "Chương Trình Khuyến Mãi"
+                        <span .block text-caption text-ink-4 whitespace>
+                          "Ưu đãi &amp; bonus từ các sàn đối tác"
+                      <svg .bc-mi-arrow shrink-0 aria-hidden="true">
+                <div .bc-subs bc-lens rounded-xl p-2>
+                  <div .bc-sub bc-sub-forex>
+                    <p .px-2 pb-2 text-micro font-semibold track>
+                      "Forex"
+                    <ul .grid grid-cols-2 gap-1>
+                      <li>
+                        <a .bc-sub-link flex items-center gap-2 roun href=/vi/broker/exness>
+                          <img .size-[22px] shrink-0 rounded-md object-c src="/brokers/sq/exness.webp" alt="">
+                          "Exness"
+                      <li>
+                        <a .bc-sub-link flex items-center gap-2 roun href=/vi/broker/xm>
+                          <img .size-[22px] shrink-0 rounded-md object-c src="/brokers/sq/xm.webp" alt="">
+                          "XM"
+                      <li>
+                        <a .bc-sub-link flex items-center gap-2 roun href=/vi/broker/vantage>
+                          <img .size-[22px] shrink-0 rounded-md object-c src="/brokers/sq/vantage.webp" alt="">
+                          "Vantage"
+                      <li>
+                        <a .bc-sub-link flex items-center gap-2 roun href=/vi/broker/hfm>
+                          <img .size-[22px] shrink-0 rounded-md object-c src="/brokers/sq/hfm.webp" alt="">
+                          "HFM"
+                      <li>
+                        <a .bc-sub-link flex items-center gap-2 roun href=/vi/broker/ecmarkets>
+                          <img .size-[22px] shrink-0 rounded-md object-c src="/brokers/sq/ecmarkets.webp" alt="">
+                          "EC Markets"
+                      <li>
+                        <a .bc-sub-link flex items-center gap-2 roun href=/vi/broker/icmarkets>
+                          <img .size-[22px] shrink-0 rounded-md object-c src="/brokers/sq/icmarkets.webp" alt="">
+                          "IC Markets"
+                      <li>
+                        <a .bc-sub-link flex items-center gap-2 roun href=/vi/broker/vtmarkets>
+                          <img .size-[22px] shrink-0 rounded-md object-c src="/brokers/sq/vtmarkets.webp" alt="">
+                          "VT Markets"
+                      <li>
+                        <a .bc-sub-link flex items-center gap-2 roun href=/vi/broker/ultima>
+                          <img .size-[22px] shrink-0 rounded-md object-c src="/brokers/sq/ultima.webp" alt="">
+                          "Ultima Markets"
+                      <li>
+                        <a .bc-sub-link flex items-center gap-2 roun href=/vi/broker/tickmill>
+                          <img .size-[22px] shrink-0 rounded-md object-c src="/brokers/sq/tickmill.webp" alt="">
+                          "Tickmill"
+                      <li>
+                        <a .bc-sub-link flex items-center gap-2 roun href=/vi/broker/tmgm>
+                          <img .size-[22px] shrink-0 rounded-md object-c src="/brokers/sq/tmgm.webp" alt="">
+                          "TMGM"
+                    <a .mt-2 flex items-center gap-1 px-2 text-c href=/vi/broker>
+                      "Tổng hợp sàn Forex hoàn phí"
+                      "!-- -->"
+                      <svg .size-[1em] shrink-0  aria-hidden="true">
+                  <div .bc-sub bc-sub-crypto>
+                    <p .px-2 pb-2 text-micro font-semibold track>
+                      "Crypto"
+                    <div .bc-lens mx-1 rounded-lg p-4 whitespace-n>
+                      <span .bc-lens grid size-9 place-items-center r aria-hidden="true">
+                        <svg>
+                      <p .mt-3 text-small font-semibold text-ink>
+                        "Không Khả Dụng Bằng Tiếng Việt"
+                      <p .mt-1 text-caption text-ink-4>
+                        "Nội dung sàn Crypto chỉ có ở bản tiếng Anh, dành cho người dùng ngoài Việt Nam."
+                      <a .mt-3 inline-flex h-9 items-center gap-1. href=/en/exchange>
+                        "Chuyển Sang Tiếng Anh"
+                        "!-- -->"
+                        <svg .size-[1em] shrink-0  aria-hidden="true">
+        <li>
+          <details .group/sec data-bcnav="true" data-bcnav-bar="true">
+            <summary .bc-bar-item flex h-10 items-center gap-1>
+              "Sản Phẩm"
+              <svg .shrink-0 text-ink-dim transition-transfo aria-hidden="true">
+            <div .bc-mega bc-glass-menu absolute top-[calc>
+              <ul .grid gap-1.5 grid-cols-2>
+                <li .col-span-2>
+                  <div .bc-mg bc-lens flex gap-3.5 rounded-xl px>
+                    <span .bc-ni bc-lens grid size-10 shrink-0 plac aria-hidden="true">
+                      <svg>
+                    <div .min-w-0 flex-1>
+                      <p .text-small font-medium text-ink>
+                        "Check Backcom"
+                      <p .text-caption text-ink-4 whitespace-norma>
+                        "Tra cứu hoàn phí Exness, XM, Vantage"
+                      <ul .mt-2 flex flex-wrap gap-1.5>
+                        <li>
+                          <a .bc-lens bc-sub-link inline-flex items-ce href=/vi/tools/kiem-tra-tai-khoan?san=exness>
+                            "Exness"
+                        <li>
+                          <a .bc-lens bc-sub-link inline-flex items-ce href=/vi/tools/kiem-tra-tai-khoan?san=xm>
+                            "XM"
+                        <li>
+                          <a .bc-lens bc-sub-link inline-flex items-ce href=/vi/tools/kiem-tra-tai-khoan?san=vantage>
+                            "Vantage"
+                        <li>
+                          <a .bc-lens bc-sub-link inline-flex items-ce href=/vi/tools/kiem-tra-tai-khoan?san=hfm>
+                            "HFM"
+                <li .col-span-2>
+                  <div .bc-mg bc-lens flex gap-3.5 rounded-xl px>
+                    <span .bc-ni bc-lens grid size-10 shrink-0 plac aria-hidden="true">
+                      <svg .[html[data-theme='light']_&amp;]:brightn>
+                    <div .min-w-0 flex-1>
+                      <p .text-small font-medium text-ink>
+                        "Backcom App &amp; Bot"
+                      <p .text-caption text-ink-4 whitespace-norma>
+                        "Theo dõi hoàn phí realtime, bot Telegram tự động"
+                      <ul .mt-2 flex flex-wrap gap-1.5>
+                        <li>
+                          <a .bc-lens bc-sub-link inline-flex items-ce href=https://app.backcom.io/ rel="noopener noreferrer">
+                            "App"
+                        <li>
+                          <a .bc-lens bc-sub-link inline-flex items-ce href=https://t.me/BackcomOfficialBOt rel="noopener noreferrer">
+                            "Bot"
+                <li>
+                  <a .bc-mi flex h-full items-center gap-3.5 r href=/vi/copy-trading>
+                    <span .bc-ni bc-lens grid size-10 shrink-0 plac aria-hidden="true">
+                      <svg>
+                    <span .min-w-0 flex-1>
+                      <span .flex items-center gap-2 text-small font->
+                        "Copy Trading"
+                        <em .rounded-md bg-accent-soft px-1.5 py-px t>
+                          "Soon"
+                      <span .block text-caption text-ink-4 whitespace>
+                        "Sao chép giao dịch, vẫn nhận backcom"
+                    <svg .bc-mi-arrow shrink-0 aria-hidden="true">
+                <li>
+                  <a .bc-mi flex h-full items-center gap-3.5 r href=/vi/lamboea>
+                    <span .bc-ni bc-lens grid size-10 shrink-0 plac aria-hidden="true">
+                      <svg .[html[data-theme='light']_&amp;]:brightn>
+                    <span .min-w-0 flex-1>
+                      <span .flex items-center gap-2 text-small font->
+                        "LamboEA"
+                        <em .rounded-md bg-accent-soft px-1.5 py-px t>
+                          "Mới"
+                      <span .block text-caption text-ink-4 whitespace>
+                        "App MT5 cho Windows: hoàn phí, vào lệnh, bot, phanh rủi ro"
+                    <svg .bc-mi-arrow shrink-0 aria-hidden="true">
+        <li>
+          <details .group/sec data-bcnav="true" data-bcnav-bar="true">
+            <summary .bc-bar-item flex h-10 items-center gap-1>
+              "Công Cụ"
+              <svg .shrink-0 text-ink-dim transition-transfo aria-hidden="true">
+            <div .bc-mega bc-glass-menu absolute top-[calc>
+              <ul .grid gap-1.5 grid-cols-2>
+                <li .col-span-2>
+                  <a .bc-mi flex h-full items-center gap-3.5 r href=/vi/tools/kiem-tra-tai-khoan>
+                    <span .bc-ni bc-lens grid size-10 shrink-0 plac aria-hidden="true">
+                      <svg>
+                    <span .min-w-0 flex-1>
+                      <span .flex items-center gap-2 text-small font->
+                        "Kiểm Tra Tài Khoản"
+                      <span .block text-caption text-ink-4 whitespace>
+                        "Tài khoản sàn đã về Backcom.io chưa?"
+                    <svg .bc-mi-arrow shrink-0 aria-hidden="true">
+                <li>
+                  <a .bc-mi flex h-full items-center gap-3.5 r href=/vi/tools/gio-giao-dich-forex>
+                    <span .bc-ni bc-lens grid size-10 shrink-0 plac aria-hidden="true">
+                      <svg>
+                    <span .min-w-0 flex-1>
+                      <span .flex items-center gap-2 text-small font->
+                        "Giờ Giao Dịch Forex"
+                    <svg .bc-mi-arrow shrink-0 aria-hidden="true">
+                <li>
+                  <a .bc-mi flex h-full items-center gap-3.5 r href=/vi/tools/position-size-calculator>
+                    <span .bc-ni bc-lens grid size-10 shrink-0 plac aria-hidden="true">
+                      <svg>
+                    <span .min-w-0 flex-1>
+                      <span .flex items-center gap-2 text-small font->
+                        "Tính Khối Lượng Vào Lệnh"
+                    <svg .bc-mi-arrow shrink-0 aria-hidden="true">
+                <li>
+                  <a .bc-mi flex h-full items-center gap-3.5 r href=/vi/tools/economic-calendar>
+                    <span .bc-ni bc-lens grid size-10 shrink-0 plac aria-hidden="true">
+                      <svg>
+                    <span .min-w-0 flex-1>
+                      <span .flex items-center gap-2 text-small font->
+                        "Lịch Kinh Tế"
+                    <svg .bc-mi-arrow shrink-0 aria-hidden="true">
+                <li>
+                  <a .bc-mi flex h-full items-center gap-3.5 r href=/vi/tools/candlestick-patterns>
+                    <span .bc-ni bc-lens grid size-10 shrink-0 plac aria-hidden="true">
+                      <svg>
+                    <span .min-w-0 flex-1>
+                      <span .flex items-center gap-2 text-small font->
+                        "Mô Hình Nến Nhật"
+                    <svg .bc-mi-arrow shrink-0 aria-hidden="true">
+                <li>
+                  <a .bc-mi flex h-full items-center gap-3.5 r href=/vi/tools/chi-so-so-hai-tham-lam>
+                    <span .bc-ni bc-lens grid size-10 shrink-0 plac aria-hidden="true">
+                      <svg>
+                    <span .min-w-0 flex-1>
+                      <span .flex items-center gap-2 text-small font->
+                        "Chỉ Số Sợ Hãi Và Tham Lam"
+                    <svg .bc-mi-arrow shrink-0 aria-hidden="true">
+                <li>
+                  <a .bc-mi flex h-full items-center gap-3.5 r href=/vi/so-sanh-hoan-phi-cac-san>
+                    <span .bc-ni bc-lens grid size-10 shrink-0 plac aria-hidden="true">
+                      <svg>
+                    <span .min-w-0 flex-1>
+                      <span .flex items-center gap-2 text-small font->
+                        "So Sánh Hoàn Phí Các Sàn"
+                    <svg .bc-mi-arrow shrink-0 aria-hidden="true">
+        <li>
+          <a .bc-bar-item flex h-10 items-center gap-1 href=/vi/blog>
+            "Blog"
+        <li>
+          <details .group/sec data-bcnav="true" data-bcnav-bar="true">
+            <summary .bc-bar-item flex h-10 items-center gap-1>
+              "Liên Hệ"
+              <svg .shrink-0 text-ink-dim transition-transfo aria-hidden="true">
+            <div .bc-mega bc-glass-menu absolute top-[calc>
+              <ul .grid gap-1.5 grid-cols-2>
+                <li>
+                  <a .bc-mi flex h-full items-center gap-3.5 r href=/vi/contact-us>
+                    <span .bc-ni bc-lens grid size-10 shrink-0 plac aria-hidden="true">
+                      <svg>
+                    <span .min-w-0 flex-1>
+                      <span .flex items-center gap-2 text-small font->
+                        "Liên Hệ"
+                      <span .block text-caption text-ink-4 whitespace>
+                        "Kênh hỗ trợ Backcom.io"
+                    <svg .bc-mi-arrow shrink-0 aria-hidden="true">
+                <li>
+                  <a .bc-mi flex h-full items-center gap-3.5 r href=/vi/partner>
+                    <span .bc-ni bc-lens grid size-10 shrink-0 plac aria-hidden="true">
+                      <svg>
+                    <span .min-w-0 flex-1>
+                      <span .flex items-center gap-2 text-small font->
+                        "Trở Thành Đối Tác"
+                      <span .block text-caption text-ink-4 whitespace>
+                        "Hợp tác cùng Backcom.io"
+                    <svg .bc-mi-arrow shrink-0 aria-hidden="true">
+    <div .ml-auto flex shrink-0 items-center gap-1>
+      <span .hidden sm:contents>
+        <button .bc-press flex h-10 w-10 shrink-0 items-c aria-label="Đổi chế độ sáng/tối">
+          <svg .bc-theme-sun aria-hidden="true">
+          <svg .bc-theme-moon aria-hidden="true">
+      <details .group relative hidden min-[390px]:block data-bcnav="true">
+        <summary .flex h-9 cursor-pointer list-none items- aria-label="Ngôn ngữ: Tiếng Việt">
+          <span .inline-block h-3 w-4 shrink-0 rounded-[2 aria-hidden="true">
+          <span .hidden sm:inline lg:hidden xl:inline>
+            "Tiếng Việt"
+          <svg .shrink-0 text-ink-dim transition-transfo aria-hidden="true">
+        <ul .z-50 mt-1 grid grid-cols-2 gap-0.5 round>
+          <li>
+            <a .flex items-center gap-2 rounded-lg px-2. href=/en>
+              <span .inline-block h-3 w-4 shrink-0 rounded-[2 aria-hidden="true">
+              "English"
+          <li>
+            <a .flex items-center gap-2 rounded-lg px-2. href=/vi aria-current="page">
+              <span .inline-block h-3 w-4 shrink-0 rounded-[2 aria-hidden="true">
+              "Tiếng Việt"
+          <li>
+            <a .flex items-center gap-2 rounded-lg px-2. href=/ko>
+              <span .inline-block h-3 w-4 shrink-0 rounded-[2 aria-hidden="true">
+              "한국어"
+          <li>
+            <a .flex items-center gap-2 rounded-lg px-2. href=/fr>
+              <span .inline-block h-3 w-4 shrink-0 rounded-[2 aria-hidden="true">
+              "Français"
+          <li>
+            <a .flex items-center gap-2 rounded-lg px-2. href=/id>
+              <span .inline-block h-3 w-4 shrink-0 rounded-[2 aria-hidden="true">
+              "Bahasa Indonesia"
+          <li>
+            <a .flex items-center gap-2 rounded-lg px-2. href=/th>
+              <span .inline-block h-3 w-4 shrink-0 rounded-[2 aria-hidden="true">
+              "ไทย"
+          <li>
+            <a .flex items-center gap-2 rounded-lg px-2. href=/ja>
+              <span .inline-block h-3 w-4 shrink-0 rounded-[2 aria-hidden="true">
+              "日本語"
+          <li>
+            <a .flex items-center gap-2 rounded-lg px-2. href=/ms>
+              <span .inline-block h-3 w-4 shrink-0 rounded-[2 aria-hidden="true">
+              "Bahasa Melayu"
+          <li>
+            <a .flex items-center gap-2 rounded-lg px-2. href=/ar>
+              <span .inline-block h-3 w-4 shrink-0 rounded-[2 aria-hidden="true">
+              "العربية"
+          <li>
+            <a .flex items-center gap-2 rounded-lg px-2. href=/pt>
+              <span .inline-block h-3 w-4 shrink-0 rounded-[2 aria-hidden="true">
+              "Português"
+          <li>
+            <a .flex items-center gap-2 rounded-lg px-2. href=/uz>
+              <span .inline-block h-3 w-4 shrink-0 rounded-[2 aria-hidden="true">
+              "Oʻzbekcha"
+          <li>
+            <a .flex items-center gap-2 rounded-lg px-2. href=/hi>
+              <span .inline-block h-3 w-4 shrink-0 rounded-[2 aria-hidden="true">
+              "हिन्दी"
+          <li>
+            <a .flex items-center gap-2 rounded-lg px-2. href=/ur>
+              <span .inline-block h-3 w-4 shrink-0 rounded-[2 aria-hidden="true">
+              "اردو"
+          <li>
+            <a .flex items-center gap-2 rounded-lg px-2. href=/bn>
+              <span .inline-block h-3 w-4 shrink-0 rounded-[2 aria-hidden="true">
+              "বাংলা"
+          <li>
+            <a .flex items-center gap-2 rounded-lg px-2. href=/am>
+              <span .inline-block h-3 w-4 shrink-0 rounded-[2 aria-hidden="true">
+              "አማርኛ"
+      <a .bc-press bc-cta flex h-9 items-center ju href=https://app.backcom.io aria-label="Đăng Nhập" rel="noopener noreferrer">
+        <svg .shrink-0 min-[340px]:hidden aria-hidden="true">
+        <span .hidden min-[340px]:inline>
+          "Đăng Nhập"
+      <details .group lg:hidden data-bcnav="true">
+        <summary .flex h-10 w-10 cursor-pointer list-none  aria-label="Menu">
+          <svg aria-hidden="true">
+        <div .bc-glass-menu bc-glass-menu--drawer abso>
+          <div .mx-auto w-full max-w-[1280px]>
+            <nav .lg:hidden aria-label="Menu">
+              <ul .flex flex-col gap-1>
+                <li>
+                  <a .bc-sub-link flex items-center justify-be href=/vi>
+                    "Trang Chủ"
+                <li>
+                  <details .group/sec data-bcnav="true">
+                    <summary .bc-sub-link flex items-center justify-be>
+                      "Backcom"
+                      <svg .shrink-0 text-ink-dim transition-transfo aria-hidden="true">
+                    <ul .mt-0.5 mb-1 flex flex-col gap-0.5 border>
+                      <li>
+                        <a .bc-sub-link block rounded-lg px-3 py-2 t href=/vi/exchange>
+                          <span .flex items-center gap-2 text-sm font-med>
+                            "Crypto"
+                          <span .mt-0.5 block text-xs leading-snug text-i>
+                            "Tổng hợp sàn Crypto hoàn phí"
+                      <li>
+                        <a .bc-sub-link block rounded-lg px-3 py-2 t href=/vi/broker>
+                          <span .flex items-center gap-2 text-sm font-med>
+                            "Forex"
+                          <span .mt-0.5 block text-xs leading-snug text-i>
+                            "Tổng hợp sàn Forex hoàn phí"
+                      <li>
+                        <a .bc-sub-link block rounded-lg px-3 py-2 t href=/vi/vip>
+                          <span .flex items-center gap-2 text-sm font-med>
+                            "VIP Program"
+                          <span .mt-0.5 block text-xs leading-snug text-i>
+                            "Ưu đãi dành cho Whale / VIP"
+                      <li>
+                        <a .bc-sub-link block rounded-lg px-3 py-2 t href=/vi/bonus>
+                          <span .flex items-center gap-2 text-sm font-med>
+                            "Chương Trình Khuyến Mãi"
+                          <span .mt-0.5 block text-xs leading-snug text-i>
+                            "Ưu đãi &amp; bonus từ các sàn đối tác"
+                <li>
+                  <details .group/sec data-bcnav="true">
+                    <summary .bc-sub-link flex items-center justify-be>
+                      "Sản Phẩm"
+                      <svg .shrink-0 text-ink-dim transition-transfo aria-hidden="true">
+                    <ul .mt-0.5 mb-1 flex flex-col gap-0.5 border>
+                      <li>
+                        <div .px-3 pt-2>
+                          <p .text-[11px] font-semibold tracking-wide >
+                            "Check Backcom"
+                          <p .mt-0.5 text-xs leading-snug text-ink-dim>
+                            "Tra cứu hoàn phí Exness, XM, Vantage"
+                          <ul .mt-1 mb-1 flex flex-wrap gap-1>
+                            <li>
+                              <a .inline-flex items-center rounded-lg bord href=/vi/tools/kiem-tra-tai-khoan?san=exness>
+                                "Exness"
+                            <li>
+                              <a .inline-flex items-center rounded-lg bord href=/vi/tools/kiem-tra-tai-khoan?san=xm>
+                                "XM"
+                            <li>
+                              <a .inline-flex items-center rounded-lg bord href=/vi/tools/kiem-tra-tai-khoan?san=vantage>
+                                "Vantage"
+                            <li>
+                              <a .inline-flex items-center rounded-lg bord href=/vi/tools/kiem-tra-tai-khoan?san=hfm>
+                                "HFM"
+                      <li>
+                        <div .px-3 pt-2>
+                          <p .text-[11px] font-semibold tracking-wide >
+                            "Backcom App &amp; Bot"
+                          <p .mt-0.5 text-xs leading-snug text-ink-dim>
+                            "Theo dõi hoàn phí realtime, bot Telegram tự động"
+                          <ul .mt-1 mb-1 flex flex-wrap gap-1>
+                            <li>
+                              <a .inline-flex items-center rounded-lg bord href=https://app.backcom.io/ rel="noopener noreferrer">
+                                "App"
+                            <li>
+                              <a .inline-flex items-center rounded-lg bord href=https://t.me/BackcomOfficialBOt rel="noopener noreferrer">
+                                "Bot"
+                      <li>
+                        <a .bc-sub-link block rounded-lg px-3 py-2 t href=/vi/copy-trading>
+                          <span .flex items-center gap-2 text-sm font-med>
+                            "Copy Trading"
+                            <em .rounded bg-nav-soft px-1.5 py-px text-[1>
+                              "Soon"
+                          <span .mt-0.5 block text-xs leading-snug text-i>
+                            "Sao chép giao dịch, vẫn nhận backcom"
+                      <li>
+                        <a .bc-sub-link block rounded-lg px-3 py-2 t href=/vi/lamboea>
+                          <span .flex items-center gap-2 text-sm font-med>
+                            "LamboEA"
+                            <em .rounded bg-nav-soft px-1.5 py-px text-[1>
+                              "Mới"
+                          <span .mt-0.5 block text-xs leading-snug text-i>
+                            "App MT5 cho Windows: hoàn phí, vào lệnh, bot, phanh rủi ro"
+                <li>
+                  <details .group/sec data-bcnav="true">
+                    <summary .bc-sub-link flex items-center justify-be>
+                      "Công Cụ"
+                      <svg .shrink-0 text-ink-dim transition-transfo aria-hidden="true">
+                    <ul .mt-0.5 mb-1 flex flex-col gap-0.5 border>
+                      <li>
+                        <a .bc-sub-link block rounded-lg px-3 py-2 t href=/vi/tools>
+                          <span .flex items-center gap-2 text-sm font-med>
+                            "Công Cụ Giao Dịch"
+                      <li>
+                        <a .bc-sub-link block rounded-lg px-3 py-2 t href=/vi/tools/kiem-tra-tai-khoan>
+                          <span .flex items-center gap-2 text-sm font-med>
+                            "Kiểm Tra Tài Khoản"
+                          <span .mt-0.5 block text-xs leading-snug text-i>
+                            "Tài khoản sàn đã về Backcom.io chưa?"
+                      <li>
+                        <a .bc-sub-link block rounded-lg px-3 py-2 t href=/vi/tools/gio-giao-dich-forex>
+                          <span .flex items-center gap-2 text-sm font-med>
+                            "Giờ Giao Dịch Forex"
+                      <li>
+                        <a .bc-sub-link block rounded-lg px-3 py-2 t href=/vi/tools/position-size-calculator>
+                          <span .flex items-center gap-2 text-sm font-med>
+                            "Tính Khối Lượng Vào Lệnh"
+                      <li>
+                        <a .bc-sub-link block rounded-lg px-3 py-2 t href=/vi/tools/economic-calendar>
+                          <span .flex items-center gap-2 text-sm font-med>
+                            "Lịch Kinh Tế"
+                      <li>
+                        <a .bc-sub-link block rounded-lg px-3 py-2 t href=/vi/tools/candlestick-patterns>
+                          <span .flex items-center gap-2 text-sm font-med>
+                            "Mô Hình Nến Nhật"
+                      <li>
+                        <a .bc-sub-link block rounded-lg px-3 py-2 t href=/vi/tools/chi-so-so-hai-tham-lam>
+                          <span .flex items-center gap-2 text-sm font-med>
+                            "Chỉ Số Sợ Hãi Và Tham Lam"
+                      <li>
+                        <a .bc-sub-link block rounded-lg px-3 py-2 t href=/vi/so-sanh-hoan-phi-cac-san>
+                          <span .flex items-center gap-2 text-sm font-med>
+                            "So Sánh Hoàn Phí Các Sàn"
+                <li>
+                  <a .bc-sub-link flex items-center justify-be href=/vi/blog>
+                    "Blog"
+                <li>
+                  <details .group/sec data-bcnav="true">
+                    <summary .bc-sub-link flex items-center justify-be>
+                      "Liên Hệ"
+                      <svg .shrink-0 text-ink-dim transition-transfo aria-hidden="true">
+                    <ul .mt-0.5 mb-1 flex flex-col gap-0.5 border>
+                      <li>
+                        <a .bc-sub-link block rounded-lg px-3 py-2 t href=/vi/contact-us>
+                          <span .flex items-center gap-2 text-sm font-med>
+                            "Liên Hệ"
+                          <span .mt-0.5 block text-xs leading-snug text-i>
+                            "Kênh hỗ trợ Backcom.io"
+                      <li>
+                        <a .bc-sub-link block rounded-lg px-3 py-2 t href=/vi/partner>
+                          <span .flex items-center gap-2 text-sm font-med>
+                            "Trở Thành Đối Tác"
+                          <span .mt-0.5 block text-xs leading-snug text-i>
+                            "Hợp tác cùng Backcom.io"
+          <button .bc-press flex h-10 w-10 shrink-0 items-c aria-label="Đổi chế độ sáng/tối">
+            <svg .bc-theme-sun aria-hidden="true">
+            <svg .bc-theme-moon aria-hidden="true">

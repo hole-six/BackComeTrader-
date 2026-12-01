@@ -1,0 +1,229 @@
+{
+  "slug": "tickmill",
+  "name": "Tickmill",
+  "type": "broker",
+  "aliases": [
+    "Tickmill Ltd",
+    "Tickmill Group"
+  ],
+  "website": "https://www.tickmill.com",
+  "summary": {
+    "vi": "Tickmill là nhóm môi giới forex và CFD có pháp nhân tại Anh (FCA), Síp (CySEC), Nam Phi (FSCA) và Seychelles (FSA SD008); tài khoản Classic và Raw nạp tối thiểu $100. Backcom.io trả hoàn phí cố định theo lot vào thứ Hai hằng tuần.",
+    "en": "Tickmill is a forex and CFD group with entities in the UK (FCA), Cyprus (CySEC), South Africa (FSCA) and Seychelles (FSA SD008); Classic and Raw accounts need a $100 minimum deposit. Backcom.io pays fixed per-lot rebates every Monday."
+  },
+  "fields": {
+    "regulators": {
+      "value": [
+        {
+          "name": "FSA",
+          "country": "Seychelles",
+          "entity": "Tickmill Ltd",
+          "license": "SD008",
+          "register_check": {
+            "register": "https://fsaseychelles.sc/regulated-entities/capital-markets",
+            "result": "Tickmill Ltd listed under Securities Dealer; the list does not display licence numbers"
+          }
+        },
+        {
+          "name": "FCA",
+          "country": "United Kingdom",
+          "entity": "Tickmill UK Ltd",
+          "license": "717270",
+          "register_check": {
+            "register": "https://register.fca.org.uk/s/search?q=717270&type=Companies",
+            "result": "reference 717270 returns \"TICKMILL UK LTD\" on the FCA register search; authorisation status not read"
+          }
+        },
+        {
+          "name": "CySEC",
+          "country": "Cyprus",
+          "entity": "Tickmill Europe Ltd",
+          "license": "278/15",
+          "register_check": {
+            "register": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/",
+            "result": "licence 278/15 found on the CySEC Cypriot investment firms list (licence date 05/08/2015)"
+          }
+        },
+        {
+          "name": "FSCA",
+          "country": "South Africa",
+          "entity": "Tickmill South Africa (Pty) Ltd",
+          "license": "FSP 49464",
+          "register_check": {
+            "register": null,
+            "result": "not checked on the regulator register"
+          }
+        },
+        {
+          "name": "DFSA",
+          "country": "United Arab Emirates",
+          "entity": "Tickmill UK Ltd (representative office)",
+          "license": "F007663",
+          "register_check": {
+            "register": null,
+            "result": "not checked on the regulator register"
+          }
+        }
+      ],
+      "source": "https://www.tickmill.com/about/licences-and-regulation",
+      "checked": "2026-12-01"
+    },
+    "min_deposit_usd": {
+      "value": 100,
+      "source": "https://www.tickmill.com/trading/accounts-overview",
+      "checked": "2026-12-01",
+      "note": "Classic and Raw: $100; Futures accounts: $1,000; may vary by base currency"
+    },
+    "platforms": {
+      "value": [
+        "MT4",
+        "MT5",
+        "TradingView",
+        "Tickmill Trader"
+      ],
+      "source": "https://www.tickmill.com/trading/accounts-overview",
+      "checked": "2026-12-01"
+    },
+    "account_types": {
+      "value": [
+        {
+          "name": "Classic",
+          "min_deposit_usd": 100,
+          "spread_from_pips": 1.6,
+          "commission_per_lot_side_usd": 0
+        },
+        {
+          "name": "Raw",
+          "min_deposit_usd": 100,
+          "spread_from_pips": 0,
+          "commission_per_lot_side_usd": 3
+        },
+        {
+          "name": "Raw (TradingView)",
+          "spread_from_pips": 0,
+          "commission_per_lot_side_usd": 3.5
+        },
+        {
+          "name": "Futures",
+          "min_deposit_usd": 1000
+        }
+      ],
+      "source": "https://www.tickmill.com/trading/accounts-overview",
+      "checked": "2026-12-01"
+    },
+    "deposit_methods": {
+      "value": [
+        "Bank wire",
+        "Credit/debit card",
+        "Crypto payments",
+        "Skrill",
+        "Neteller",
+        "UnionPay"
+      ],
+      "source": "https://www.tickmill.com/conditions/deposit-and-withdrawal",
+      "checked": "2026-12-01",
+      "note": "Minimum 100 USD for all account types; bank fees covered for single wire deposits from USD 5,000 (up to USD 100 reimbursed)"
+    },
+    "withdrawal_terms": {
+      "value": "Most withdrawals process within 1 working day; bank wire 1-3 working days; Tickmill charges zero withdrawal fees; payments processed in EUR, GBP, ZAR and USD only; card withdrawals return to the card up to the card deposit total",
+      "source": "https://www.tickmill.com/conditions/deposit-and-withdrawal",
+      "checked": "2026-12-01"
+    },
+    "restricted_regions": {
+      "value": "The services of Tickmill and the information on this site are not directed at or intended for access by persons in Singapore, the United States, Iran, India or any other jurisdiction where the offering of such products or services would be unlawful.",
+      "source": "https://www.tickmill.com/about/licences-and-regulation",
+      "checked": "2026-12-01"
+    },
+    "vietnam_access": {
+      "value": "tickmill.com offers a Tiếng Việt version (https://www.tickmill.com/vi); Vietnam is not among the jurisdictions named in its restriction notice.",
+      "source": "https://www.tickmill.com/",
+      "checked": "2026-12-01"
+    },
+    "backcom_referral_code": {
+      "value": "IB91051307_MT",
+      "source": "https://backcom.io/vi/broker/tickmill",
+      "checked": "2026-12-01"
+    },
+    "backcom_rebate": {
+      "value": [
+        {
+          "account": "Classic",
+          "product": "XAUUSD",
+          "rebate": 16,
+          "unit": "USD/lot",
+          "basis": "fixed"
+        },
+        {
+          "account": "Raw",
+          "product": "XAUUSD",
+          "rebate": 2,
+          "unit": "USD/lot",
+          "basis": "fixed"
+        },
+        {
+          "account": "Raw",
+          "product": "Forex (all pairs)",
+          "rebate": 2,
+          "unit": "USD/lot",
+          "basis": "fixed"
+        }
+      ],
+      "source": "https://backcom.io/vi/broker/tickmill",
+      "checked": "2026-12-01",
+      "note": "VI and EN tables identical. Classic forex rate shown as \"To be updated\". TradingView Raw accounts are not in the table yet."
+    },
+    "backcom_rebate_basis": {
+      "value": "Fixed USD per closed lot, forex and gold only (no IB-share percentage stated)",
+      "source": "https://backcom.io/en/broker/tickmill",
+      "checked": "2026-12-01"
+    },
+    "backcom_rates_effective": {
+      "value": "2026-11-24",
+      "source": "https://backcom.io/vi/broker/tickmill",
+      "checked": "2026-12-01"
+    },
+    "rebate_payout": {
+      "value": "weekly (every Monday)",
+      "source": "https://backcom.io/vi/broker/tickmill",
+      "checked": "2026-12-01"
+    },
+    "rebate_payout_method": {
+      "value": "Tickmill trading account",
+      "source": "https://backcom.io/en/broker/tickmill",
+      "checked": "2026-12-01"
+    },
+    "rebate_exclusions": {
+      "value": [
+        "Trades placed before the account was linked to Backcom.io",
+        "Trades that Tickmill excludes from partner commission under its own terms",
+        "Account types or instruments without a rate in the Backcom.io rebate table",
+        "Silver, other metals, oil and other commodities",
+        "Indices",
+        "Share and ETF CFDs",
+        "Crypto CFDs"
+      ],
+      "source": "https://backcom.io/en/broker/tickmill",
+      "checked": "2026-12-01"
+    }
+  },
+  "unknown": [
+    "founded",
+    "headquarters",
+    "max_leverage",
+    "backcom_ib_share_pct",
+    "rebate_min_payout_usd",
+    "backcom_traders_joined"
+  ],
+  "sources": [
+    "https://backcom.io/en/broker/tickmill",
+    "https://www.tickmill.com/about/why-tickmill",
+    "https://www.tickmill.com/about/licences-and-regulation",
+    "https://fsaseychelles.sc/regulated-entities/capital-markets",
+    "https://register.fca.org.uk/s/search?q=717270&type=Companies",
+    "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/",
+    "https://www.tickmill.com/trading/accounts-overview",
+    "https://www.tickmill.com/conditions/deposit-and-withdrawal",
+    "https://www.tickmill.com/",
+    "https://backcom.io/vi/broker/tickmill"
+  ]
+}

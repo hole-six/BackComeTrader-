@@ -1,0 +1,152 @@
+{
+ "slug": "forex-account-unauthorized-login-what-to-do",
+ "lang": "en",
+ "url": "/en/forex-account-unauthorized-login-what-to-do",
+ "title": "Forex Account Unauthorized Login Or Suspected Hack: 7 Things To Do Now Through Official Channels",
+ "seoTitle": "Forex Account Unauthorized Login: 7 Things To Do Now",
+ "description": "Forex account unauthorized login or suspected hack? 7 steps: change your MT5 password, sign out sessions, check withdrawals and report to the broker.",
+ "excerpt": "The order to follow when a broker account shows signs of a stranger's access: change passwords, sign out…",
+ "category": "knowledge",
+ "categoryName": "Trading Basics",
+ "categories": [
+  "knowledge",
+  "forex"
+ ],
+ "tags": [
+  "Forex"
+ ],
+ "author": "backcom",
+ "reviewer": "jack",
+ "published": "2026-11-24",
+ "updated": "2026-11-23",
+ "publishedAt": "2026-11-24T00:00:00+00:00",
+ "updatedAt": "2026-11-23T19:17:59+00:00",
+ "readingMinutes": 12,
+ "cover": "/assets/img/posts/media/2026/11/unauthorized-login-alert-forex-account-thumbnail.webp",
+ "coverAlt": "Glowing open padlock with a red warning triangle illustrating a forex account unauthorized login alert",
+ "coverCard": "/assets/img/posts/media/2026/11/unauthorized-login-alert-forex-account-thumbnail-card.webp",
+ "summaryLabel": "Summary",
+ "summary": "Treat any login alert you do not recognise as a breach: open the broker's site yourself, change the client area password and sign out of every device. Then tighten 2FA, check trades, withdrawals and contact details, change the MT5 passwords and report through official channels, never giving a code to anyone who contacts you.",
+ "toc": [
+  {
+   "id": "1_what_are_the_signs_of_a_broker_account_suspicious_login_alert",
+   "text": "1. What Are The Signs Of A Broker Account Suspicious Login Alert?",
+   "level": 2
+  },
+  {
+   "id": "2_what_should_you_do_first_about_your_client_area_password_and_active_sessions",
+   "text": "2. What Should You Do First About Your Client Area Password And Active Sessions?",
+   "level": 2
+  },
+  {
+   "id": "3_change_mt5_password_after_breach_what_do_you_need_to_know",
+   "text": "3. Change MT5 Password After Breach: What Do You Need To Know?",
+   "level": 2
+  },
+  {
+   "id": "4_do_you_need_to_check_the_email_you_registered_with_the_broker",
+   "text": "4. Do You Need To Check The Email You Registered With The Broker?",
+   "level": 2
+  },
+  {
+   "id": "5_which_two-factor_authentication_method_should_you_turn_on",
+   "text": "5. Which Two-Factor Authentication Method Should You Turn On?",
+   "level": 2
+  },
+  {
+   "id": "6_how_do_you_review_trades_withdrawals_and_saved_withdrawal_addresses",
+   "text": "6. How Do You Review Trades, Withdrawals And Saved Withdrawal Addresses?",
+   "level": 2
+  },
+  {
+   "id": "7_report_compromised_trading_account_to_broker_which_channel_is_safe",
+   "text": "7. Report Compromised Trading Account To Broker: Which Channel Is Safe?",
+   "level": 2
+  },
+  {
+   "id": "8_when_must_you_scan_your_devices_eas_and_vps_before_changing_passwords",
+   "text": "8. When Must You Scan Your Devices, EAs And VPS Before Changing Passwords?",
+   "level": 2
+  },
+  {
+   "id": "9_forex_account_hacked_in_what_order_do_the_7_things_go_and_who_do_you_tell_if_money_is_lost",
+   "text": "9. Forex Account Hacked: In What Order Do The 7 Things Go, And Who Do You Tell If Money Is Lost?",
+   "level": 2
+  },
+  {
+   "id": "10_forex_account_hacked_what_to_do_next_time_to_reduce_the_risk",
+   "text": "10. Forex Account Hacked What To Do Next Time To Reduce The Risk?",
+   "level": 2
+  },
+  {
+   "id": "frequently_asked_questions_faq_about_forex_account_unauthorized_login",
+   "text": "Frequently Asked Questions (FAQ) About Forex Account Unauthorized Login",
+   "level": 2
+  },
+  {
+   "id": "i_got_a_suspicious_login_email_but_lost_no_money_should_i_still_change_the_password",
+   "text": "I Got A Suspicious Login Email But Lost No Money. Should I Still Change The Password?",
+   "level": 3
+  },
+  {
+   "id": "if_my_investor_password_leaks_can_someone_place_trades",
+   "text": "If My Investor Password Leaks, Can Someone Place Trades?",
+   "level": 3
+  },
+  {
+   "id": "someone_claiming_to_be_broker_support_messaged_me_for_a_verification_code_what_now",
+   "text": "Someone Claiming To Be Broker Support Messaged Me For A Verification Code. What Now?",
+   "level": 3
+  },
+  {
+   "id": "conclusion_doing_things_in_the_right_order_matters_more_than_doing_one_thing_fast",
+   "text": "Conclusion: Doing Things In The Right Order Matters More Than Doing One Thing Fast",
+   "level": 2
+  }
+ ],
+ "html": "<p>You open your email at midnight and find a <strong>forex account unauthorized login</strong> alert: a device and a country you have never used. Most traders freeze at that point. What helps is a clear order of actions, because every hour of delay gives a stranger another chance to withdraw funds or change your details.</p>\n<p>Whether you suspect a <strong>forex account hacked</strong> or have only seen one odd signal, every step below can be done right away through your broker's official channels, with no unusual tools.</p>\n<p>In this article, BackComTrader sets out the signs that should count as an alarm, 7 things to do in priority order, how to change your MT5 password after a breach, and how to contact broker support without falling for an impersonator.</p>\n<h2 id=\"1_what_are_the_signs_of_a_broker_account_suspicious_login_alert\">1. What Are The Signs Of A Broker Account Suspicious Login Alert?</h2>\n<p>A <strong>forex account unauthorized login</strong> means someone other than you has accessed your broker's client area or your MT4/MT5 trading account without your knowledge. That person may only look at your balance, but could also change contact details, place trades or submit a withdrawal request.</p>\n<p>According to the official MetaTrader 5 documentation, a trading account has several passwords with different rights: <strong>Master</strong> gives full access, <strong>Investor</strong> is read-only, <strong>Money</strong> covers cash operations only, and <strong>Trader</strong> covers trading operations only. Knowing which one may have leaked tells you what a stranger could do.</p>\n<p>Common signs include:</p>\n<ul><li><strong>A suspicious login alert</strong> from the broker, sent to your registration email.</li><li><strong>Your usual password suddenly fails</strong>, or a password-reset email arrives that you never requested.</li><li><strong>Trades opened, closed or modified that you did not place</strong>, even small test trades.</li><li><strong>A new withdrawal request, withdrawal address or bank account</strong> in your history.</li><li><strong>Recovery email or phone number changed</strong>, or two-factor authentication switched off.</li><li><strong>A call or message from \"support\"</strong> asking for a verification code right after the alert.</li></ul>\n<p>Not every alert means a break-in, since a new phone or network can trigger one. If you are unsure, <strong>treat it as a breach</strong>: one unnecessary password change costs a few minutes.</p>\n<h2 id=\"2_what_should_you_do_first_about_your_client_area_password_and_active_sessions\">2. What Should You Do First About Your Client Area Password And Active Sessions?</h2>\n<figure><img src=\"/assets/img/posts/media/2026/11/change-password-sign-out-all-devices-forex-account.webp\" alt=\"After a forex account unauthorized login, replace the broken old key with a new password and sign out of every active session on laptop, phone and tablet\" width=\"1920\" height=\"1080\" loading=\"lazy\" decoding=\"async\"><figcaption>What Should You Do First About Your Client Area Password And Active Sessions?</figcaption></figure>\n<p>The first step is to <strong>change your client area password</strong> and sign out of every device. The FTC, the US consumer protection agency, lists these two steps in its guide to recovering a hacked account: change the password to one that is hard to guess, and sign out of all devices so anyone logged in elsewhere is kicked out. The FTC also says to run a scan before recovering the account, so if you suspect the device you use is infected, do section 8 first.</p>\n<p>Work through it in this order:</p>\n<ol><li><strong>Open the broker's site or app yourself</strong> from a saved bookmark, never from a link in the alert email. Fake login alerts are a common trick.</li><li><strong>Set a completely new password.</strong> The FTC suggests at least 15 characters for passwords you create, and recommends a password manager.</li><li><strong>Find the device or session management section</strong> in the security settings and sign out of everything. The name of this section differs between brokers.</li></ol>\n<p>The UK's National Cyber Security Centre (NCSC) adds a point that is often missed: change the password on <strong>every account that shares it</strong>, because one leak exposes the whole chain.</p>\n<p>If your password has already been changed, use the forgot-password function <strong>from the official site</strong>, then go to section 7. If no code arrives, see <a href=\"/en/forex-broker-verification-code-not-received\">what to do when the verification code is not received</a>.</p>\n<h2 id=\"3_change_mt5_password_after_breach_what_do_you_need_to_know\">3. Change MT5 Password After Breach: What Do You Need To Know?</h2>\n<figure><img src=\"/assets/img/posts/media/2026/11/four-mt5-passwords-master-investor-money-trader.webp\" alt=\"Four MT5 passwords to change after a breach: Master with full access, Investor read-only, Money and Trader\" width=\"1920\" height=\"1080\" loading=\"lazy\" decoding=\"async\"><figcaption>Change MT5 Password After Breach: What Do You Need To Know?</figcaption></figure>\n<p>To <strong>change your MT5 password after a breach</strong> is a step many traders skip because they assume changing the client area password is enough. In fact the MT4/MT5 password is a separate layer. Someone who knows it can still open the account on the platform and place trades, even if the client area is locked.</p>\n<p>MetaQuotes documentation points out the essentials:</p>\n<ul><li>To change any password you must enter the <strong>current master password</strong>.</li><li>The new password must differ from the current one and contain lowercase and uppercase letters, a number and a special character.</li><li>When a master password change is forced, the old investor, money and trader passwords are invalidated.</li></ul>\n<p>The documentation only says the other passwords are invalidated when the broker forces a master change, not when you change it yourself. Someone who already holds the master password may have set a trader or money password of their own. So <strong>change the master password, then reset the investor, money and trader passwords</strong> in the same dialog. An investor password you gave to a signal group, copy service or statistics app is no longer safe either.</p>\n<p>Many brokers let you change the trading password inside the client area, as in this guide to <a href=\"/en/change-vantage-trading-password\">changing the Vantage trading password</a>. Afterwards, log in to MT5 again and update any EA or VPS still using the old password.</p>\n<p>Direct reference: <a href=\"https://www.metatrader5.com/en/terminal/help/startworking/authorization\">MetaQuotes MT5 login and password help</a>.</p>\n<h2 id=\"4_do_you_need_to_check_the_email_you_registered_with_the_broker\">4. Do You Need To Check The Email You Registered With The Broker?</h2>\n<p>Yes, and right after changing the broker password. Your registration email is the <strong>key that resets every other password</strong>. If a stranger still has the mailbox, they can click forgot password and intercept the reset mail.</p>\n<p>The FTC and NCSC both point to the same places to check when an email account has been taken over:</p>\n<ol><li><strong>Forwarding rules and filters:</strong> NCSC notes that setting up a forwarding rule is a common tactic of cyber criminals. Delete any rule you did not create.</li><li><strong>Recovery email addresses and phone numbers:</strong> the FTC advises making sure they are ones you entered and still have access to.</li><li><strong>Sent mail and logged-in sessions</strong> of the mailbox itself, then sign out everywhere.</li></ol>\n<p>Then change the email password and add two-factor authentication. If the mailbox was compromised, broker notices from that period may have been read or deleted, so \"I saw no email\" is not proof that the account is safe.</p>\n<h2 id=\"5_which_two-factor_authentication_method_should_you_turn_on\">5. Which Two-Factor Authentication Method Should You Turn On?</h2>\n<p>Two-factor authentication (2FA) makes it harder for someone who only has your password. NCSC explains that with two-step verification, a criminal who knows your password still cannot get into your accounts. The FTC advises turning it on wherever it is offered, starting with the most sensitive accounts such as bank and email.</p>\n<p>Methods differ in strength. Codes sent by SMS or email are, in the FTC's words, \"better than nothing\", an authenticator app is safer because the code is generated on your phone, and a hardware security key is the strongest because it does not use credentials hackers can steal.</p>\n<p>Turn 2FA on for <strong>both your email and your broker account</strong>, since each protects the other, and store backup codes apart from the phone you use. Never read a 2FA code to anyone by phone or message, even someone claiming to be broker staff.</p>\n<h2 id=\"6_how_do_you_review_trades_withdrawals_and_saved_withdrawal_addresses\">6. How Do You Review Trades, Withdrawals And Saved Withdrawal Addresses?</h2>\n<figure><img src=\"/assets/img/posts/media/2026/11/review-withdrawals-addresses-trades-three-layers.webp\" alt=\"Three layers to review after a suspected hack: withdrawals first, then saved addresses, then trades\" width=\"1920\" height=\"1080\" loading=\"lazy\" decoding=\"async\"><figcaption>How Do You Review Trades, Withdrawals And Saved Withdrawal Addresses?</figcaption></figure>\n<p>With the doors locked, you need to see <strong>what the stranger did</strong>. Read it in three layers, from largest damage to smallest:</p>\n<ol><li><strong>Withdrawals and internal transfers:</strong> check cash history in the client area for requests you did not make. A pending request should be reported to the broker at once so they can be asked to stop it.</li><li><strong>Saved withdrawal addresses, wallets and bank accounts:</strong> if a new entry was added, remove it and tell the broker.</li><li><strong>Trades:</strong> in MT5, executed orders and deals appear on the History tab of the Toolbox window. Filter by date range to see which trades were placed while you were away from the screen.</li></ol>\n<p>Also <strong>note the time, amount, order ID and transaction ID</strong>, and take screenshots before anything changes. Do not delete history or close positions in a hurry before you know who placed what.</p>\n<p>If you run an EA or copy trading, check what that EA itself did before concluding an outsider traded. Our guide to <a href=\"/en/what-is-a-forex-expert-advisor\">what a forex expert advisor is</a> covers the risks. Direct reference: <a href=\"https://www.metatrader5.com/en/terminal/help/trading/performing_deals\">MetaQuotes help on executing trades and the History tab</a>.</p>\n<h2 id=\"7_report_compromised_trading_account_to_broker_which_channel_is_safe\">7. Report Compromised Trading Account To Broker: Which Channel Is Safe?</h2>\n<figure><img src=\"/assets/img/posts/media/2026/11/report-compromised-account-safe-support-channel.webp\" alt=\"Report a compromised trading account through in-account support, never to strangers asking for a 2FA code or unlock fee\" width=\"1920\" height=\"1080\" loading=\"lazy\" decoding=\"async\"><figcaption>Report Compromised Trading Account To Broker: Which Channel Is Safe?</figcaption></figure>\n<p>To <strong>report a compromised trading account to your broker</strong>, use the channel inside your logged-in account or the official site you saved earlier. You are anxious and looking for help, so Telegram groups, comment sections and private messages from \"support admins\" are where impersonators appear faster than real staff.</p>\n<p>Have ready your account number and registration email, the time of the alert, the transactions or requests you suspect, and what you have already changed. <strong>Never send a password or verification code.</strong></p>\n<p>A few rules to avoid a second trap:</p>\n<ol><li><strong>A genuine broker does not need your password or 2FA code</strong> to handle an incident. Anyone asking for them is an impersonator.</li><li><strong>Do not pay \"unlock\", \"verification\" or \"account insurance\" fees</strong> to anyone claiming to be support.</li><li><strong>Do not click links sent by strangers in chat</strong>, even if the page looks like your broker. Our guide to <a href=\"/en/signs-of-forex-broker-scam-how-to-avoid\">signs of a forex broker scam</a> lists general red flags.</li><li><strong>Keep the conversation in a channel that stores history</strong>, such as a support ticket or email from an address you have verified.</li></ol>\n<p>If you cannot log in, <a href=\"/en/forex-broker-app-login-problems-mt5-fixes\">forex broker app login problems and MT5 fixes</a> helps tell an access problem from a real intrusion. When a broker is blocked, fake links multiply, so see also <a href=\"/en/access-broker-sites-with-1-1-1-1-app\">how to access broker sites when they are blocked</a>.</p>\n<h2 id=\"8_when_must_you_scan_your_devices_eas_and_vps_before_changing_passwords\">8. When Must You Scan Your Devices, EAs And VPS Before Changing Passwords?</h2>\n<p>Scan first if you suspect the machine you use is infected. Changing a password on an infected machine just hands the new password to the attacker. That is why the FTC advises you to <strong>update your security software and run a scan</strong> before recovering the account.</p>\n<p>Check these in turn:</p>\n<ul><li><strong>The computer and phone you log in from:</strong> scan, update, and remove apps or browser extensions you do not remember installing.</li><li><strong>The VPS running your EA:</strong> change the VPS password and check open Remote Desktop sessions.</li><li><strong>EAs, indicators and copy tools from unknown sources:</strong> remove anything of unclear origin, since it may read account information.</li></ul>\n<p>If a device itself was infected, change the passwords again <strong>from a clean device</strong> once it is fixed.</p>\n<h2 id=\"9_forex_account_hacked_in_what_order_do_the_7_things_go_and_who_do_you_tell_if_money_is_lost\">9. Forex Account Hacked: In What Order Do The 7 Things Go, And Who Do You Tell If Money Is Lost?</h2>\n<p>In short, the <strong>7 things</strong> by urgency are:</p>\n<div data-block=\"table\"><table><thead><tr><th>Order</th><th>What To Do</th><th>Purpose</th></tr></thead><tbody><tr><td><strong>1</strong></td><td>Change the client area password, sign out of all devices</td><td>Remove the stranger's session</td></tr><tr><td><strong>2</strong></td><td>Change the MT5 master password, reset investor, money and trader passwords</td><td>Stop trading from the platform</td></tr><tr><td><strong>3</strong></td><td>Check the registration email: forwarding, recovery, sessions</td><td>Protect the reset key</td></tr><tr><td><strong>4</strong></td><td>Turn on or tighten two-factor authentication</td><td>Cover you if a password leaks</td></tr><tr><td><strong>5</strong></td><td>Review withdrawals, addresses and trades</td><td>Measure damage, keep evidence</td></tr><tr><td><strong>6</strong></td><td>Report to broker support through an official channel</td><td>Ask to stop withdrawals</td></tr><tr><td><strong>7</strong></td><td>Scan devices, VPS, EAs and third-party services</td><td>Close the leak</td></tr></tbody></table>\n</div>\n<p><strong>Guidance from the FTC, NCSC and MetaQuotes referenced as at 23 November 2026. If you suspect your device is infected, do step 7 first. Broker procedures and agency guidance can change, so check again before relying on them.</strong></p>\n<p>The order is not rigid: if a withdrawal is pending, contact the broker (6) at the same time as step 1. If money is already gone, NCSC advises telling your bank and reporting it as a fraud offence. Report to the authorities where you live, and keep screenshots, transaction IDs and your whole exchange with the broker as a record.</p>\n<h2 id=\"10_forex_account_hacked_what_to_do_next_time_to_reduce_the_risk\">10. Forex Account Hacked What To Do Next Time To Reduce The Risk?</h2>\n<p>A few settings cut the risk noticeably: <strong>a unique password for each service</strong>, <strong>2FA through an authenticator app</strong>, <strong>entering the broker through a saved bookmark</strong>, and <strong>never sharing the master password</strong>. If you are opening a new account, see the guide to <a href=\"/en/how-to-log-in-to-exness-mt4-mt5\">logging in to Exness MT4/MT5</a> and the trading conditions and rebate currently shown on the <a href=\"/en/broker/exness\">Exness broker page</a>. BackComTrader is an independent introducing broker (IB/affiliate) of Exness; rebates are paid from the commission the broker pays BackComTrader, see the <a href=\"/en/risk-disclaimer\">risk disclaimer</a>.</p>\n<h2 id=\"frequently_asked_questions_faq_about_forex_account_unauthorized_login\">Frequently Asked Questions (FAQ) About Forex Account Unauthorized Login</h2>\n<div data-block=\"faq\"><details open><summary><h3 id=\"i_got_a_suspicious_login_email_but_lost_no_money_should_i_still_change_the_password\">I Got A Suspicious Login Email But Lost No Money. Should I Still Change The Password?</h3>\n</summary><div data-role=\"answer\"><p>Yes. No loss does not mean the stranger has not been in, since they may be browsing your information or preparing to withdraw. <strong>Change your client area and MT5 passwords</strong>, sign out of sessions and turn on 2FA now, instead of waiting for damage.</p>\n</div>\n</details>\n<details><summary><h3 id=\"if_my_investor_password_leaks_can_someone_place_trades\">If My Investor Password Leaks, Can Someone Place Trades?</h3>\n</summary><div data-role=\"answer\"><p>No. According to MetaQuotes, logging in with the investor password lets you view the account and analyse prices, but not trade. A stranger can still <strong>see your positions, balance and strategy</strong>, so if you ever shared it with a third party, change it.</p>\n</div>\n</details>\n<details><summary><h3 id=\"someone_claiming_to_be_broker_support_messaged_me_for_a_verification_code_what_now\">Someone Claiming To Be Broker Support Messaged Me For A Verification Code. What Now?</h3>\n</summary><div data-role=\"answer\"><p>Do not give the code and do not click their link. A genuine broker needs neither your 2FA code nor your password to handle an incident. Open the support channel inside your already logged-in account to ask, and keep the impersonator's messages as evidence.</p>\n</div>\n</details>\n</div>\n<h2 id=\"conclusion_doing_things_in_the_right_order_matters_more_than_doing_one_thing_fast\">Conclusion: Doing Things In The Right Order Matters More Than Doing One Thing Fast</h2>\n<p>After a <strong>forex account unauthorized login</strong>, three layers must be locked together: the client area, the MT5 platform and the email inbox. If you change only one, the attacker can return through the other two.</p>\n<p>Traders should keep three questions in view: how the stranger got in, what they did, and whether your own device is still clean. If you are choosing a broker again after an incident, read the <a href=\"/en/reputable-forex-broker-7-criteria\">7 criteria for a reputable forex broker</a>.</p>\n<blockquote><p><strong>Disclaimer:</strong> This content is compiled by BackComTrader for information and reference only. It is not investment advice, a trading recommendation, or legal or cyber-security advice. Forex and CFD trading carries a high level of risk and you can lose all your capital. Guidance from the FTC, NCSC and MetaQuotes is cited as at 23 November 2026 and may change; check the original sources and your broker's own procedures before acting.</p>\n</blockquote>\n<aside data-block=\"top-brokers\" aria-label=\"Top Trusted Forex Brokers 2026\"><p data-role=\"badge\">★ Recommended</p>\n<p data-role=\"title\">Top Trusted Forex Brokers 2026</p>\n<ul><li><a href=\"https://go.backcom.io/exness\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/01/exness.webp\" alt=\"Exness\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Exness</strong><span data-role=\"rating\">4.9</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://go.backcom.io/xm\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/12/xm.webp\" alt=\"XM\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>XM</strong><span data-role=\"rating\">4.8</span><span data-role=\"label\">90% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://go.backcom.io/hfm\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/05/hfm.webp\" alt=\"HFM\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>HFM</strong><span data-role=\"rating\">4.7</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://go.backcom.io/vantage\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/03/idQAXq_VIl_logos.webp\" alt=\"Vantage\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Vantage</strong><span data-role=\"rating\">4.6</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://ic.com/?camp=95095\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/08/ICMarkets.webp\" alt=\"IC Markets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>IC Markets</strong><span data-role=\"rating\">4.6</span><span data-role=\"label\">$4 / lot Rebate</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://vtm.pro/la5-com/vi/0kpZyuRX\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/04/vtmarkets.webp\" alt=\"VTMarkets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>VTMarkets</strong><span data-role=\"rating\">4.5</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://go.backcom.io/ecmarkets\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/04/ec-markets.webp\" alt=\"ECMarkets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>ECMarkets</strong><span data-role=\"rating\">4.4</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://ultgo.com/la-com/ENGLISH/BX0KiiF3\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/12/ultima.webp\" alt=\"Ultima\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Ultima</strong><span data-role=\"rating\">4.4</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li></ul>\n</aside>",
+ "faq": [
+  {
+   "q": "I Got A Suspicious Login Email But Lost No Money. Should I Still Change The Password?",
+   "a": "Yes. No loss does not mean the stranger has not been in, since they may be browsing your information or preparing to withdraw. Change your client area and MT5 passwords, sign out of sessions and turn on 2FA now, instead of waiting for damage."
+  },
+  {
+   "q": "If My Investor Password Leaks, Can Someone Place Trades?",
+   "a": "No. According to MetaQuotes, logging in with the investor password lets you view the account and analyse prices, but not trade. A stranger can still see your positions, balance and strategy, so if you ever shared it with a third party, change it."
+  },
+  {
+   "q": "Someone Claiming To Be Broker Support Messaged Me For A Verification Code. What Now?",
+   "a": "Do not give the code and do not click their link. A genuine broker needs neither your 2FA code nor your password to handle an incident. Open the support channel inside your already logged-in account to ask, and keep the impersonator's messages as evidence."
+  }
+ ],
+ "related": [
+  "average-entry-price-crypto-futures-formula",
+  "okx-funding-rate-schedule-formula",
+  "sideways-market-forex-spot-range-trade"
+ ],
+ "alternates": {
+  "vi": "/vi/tai-khoan-forex-bi-dang-nhap-la-nghi-bi-hack",
+  "en": "/en/forex-account-unauthorized-login-what-to-do"
+ },
+ "blocks": [
+  "faq",
+  "table",
+  "top-brokers"
+ ],
+ "source": "https://backcom.io/en/forex-account-unauthorized-login-what-to-do",
+ "listReadingMinutes": 13,
+ "images": [
+  "/assets/img/posts/media/2026/11/change-password-sign-out-all-devices-forex-account.webp",
+  "/assets/img/posts/media/2026/11/four-mt5-passwords-master-investor-money-trader.webp",
+  "/assets/img/posts/media/2026/11/review-withdrawals-addresses-trades-three-layers.webp",
+  "/assets/img/posts/media/2026/11/report-compromised-account-safe-support-channel.webp",
+  "/assets/img/posts/uploads/2026/01/exness.webp",
+  "/assets/img/posts/uploads/2025/12/xm.webp",
+  "/assets/img/posts/uploads/2025/05/hfm.webp",
+  "/assets/img/posts/uploads/2026/03/idQAXq_VIl_logos.webp",
+  "/assets/img/posts/uploads/2026/08/ICMarkets.webp",
+  "/assets/img/posts/uploads/2026/04/vtmarkets.webp",
+  "/assets/img/posts/uploads/2026/04/ec-markets.webp",
+  "/assets/img/posts/uploads/2025/12/ultima.webp"
+ ]
+}

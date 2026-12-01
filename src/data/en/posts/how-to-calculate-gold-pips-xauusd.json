@@ -1,0 +1,185 @@
+{
+ "slug": "how-to-calculate-gold-pips-xauusd",
+ "lang": "en",
+ "url": "/en/how-to-calculate-gold-pips-xauusd",
+ "title": "How To Calculate Gold Pips: How Much Is 1 Pip In XAUUSD Per Lot?",
+ "seoTitle": "How To Calculate Gold Pips: 1 Pip In USD Per Lot",
+ "description": "How to calculate gold pips when brokers count 0.01 or 0.10 USD: pips vs points, the gold pip value per lot and how many ounces are in 1 lot of gold.",
+ "excerpt": "The same gold trade can read 85 pips in one place and 850 in another while the dollar…",
+ "category": "knowledge",
+ "categoryName": "Trading Basics",
+ "categories": [
+  "knowledge",
+  "forex"
+ ],
+ "tags": [
+  "Forex"
+ ],
+ "author": "bermouth",
+ "reviewer": "",
+ "published": "2026-11-20",
+ "updated": "2026-11-20",
+ "publishedAt": "2026-11-20T00:00:00+00:00",
+ "updatedAt": "2026-11-20T15:22:21+00:00",
+ "readingMinutes": 12,
+ "cover": "/assets/img/posts/media/2026/11/how-to-calculate-gold-pips-xauusd-thumbnail.webp",
+ "coverAlt": "How to calculate gold pips: a gold bar on a glass ruler marking the 0.01 and 0.10 USD pip steps",
+ "coverCard": "/assets/img/posts/media/2026/11/how-to-calculate-gold-pips-xauusd-thumbnail-card.webp",
+ "summaryLabel": "Summary",
+ "summary": "Gold pip value depends on the convention: if a pip is 0.01 USD per ounce, one standard lot is worth $1 per pip, and if it is 0.10 USD, $10 per pip. Either way, a 100 oz lot gains or loses $100 for each 1 USD move in XAUUSD, so convert every quote, spread and rebate into dollars per lot before comparing.",
+ "toc": [
+  {
+   "id": "what_is_a_gold_pip_pips_and_points_on_the_xauusd_price",
+   "text": "What Is A Gold Pip? Pips And Points On The XAUUSD Price",
+   "level": 2
+  },
+  {
+   "id": "pips_and_points_on_2-digit_and_3-digit_gold_quotes",
+   "text": "Pips And Points On 2-Digit And 3-Digit Gold Quotes",
+   "level": 3
+  },
+  {
+   "id": "how_much_is_1_pip_in_gold_why_brokers_count_001_or_010_usd",
+   "text": "How Much Is 1 Pip In Gold? Why Brokers Count 0.01 Or 0.10 USD",
+   "level": 2
+  },
+  {
+   "id": "gold_pip_conventions_by_broker",
+   "text": "Gold Pip Conventions By Broker",
+   "level": 3
+  },
+  {
+   "id": "how_to_check_digits_contract_size_and_tick_value_in_mt5",
+   "text": "How To Check Digits, Contract Size And Tick Value In MT5",
+   "level": 3
+  },
+  {
+   "id": "the_formula_how_to_calculate_gold_pips_by_lot_on_a_100_oz_contract",
+   "text": "The Formula: How To Calculate Gold Pips By Lot On A 100 Oz Contract",
+   "level": 2
+  },
+  {
+   "id": "how_many_ounces_and_grams_are_in_1_lot_of_gold",
+   "text": "How Many Ounces And Grams Are In 1 Lot Of Gold?",
+   "level": 3
+  },
+  {
+   "id": "gold_pip_value_table_for_1_lot_01_lot_and_001_lot",
+   "text": "Gold Pip Value Table For 1 Lot, 0.1 Lot And 0.01 Lot",
+   "level": 2
+  },
+  {
+   "id": "how_many_pips_and_points_is_a_1_move_in_gold",
+   "text": "How Many Pips And Points Is A $1 Move In Gold?",
+   "level": 3
+  },
+  {
+   "id": "worked_examples_gold_pips_to_profit_loss_and_lot_size",
+   "text": "Worked Examples: Gold Pips To Profit, Loss And Lot Size",
+   "level": 2
+  },
+  {
+   "id": "sizing_a_gold_trade_from_the_amount_you_are_willing_to_lose",
+   "text": "Sizing A Gold Trade From The Amount You Are Willing To Lose",
+   "level": 3
+  },
+  {
+   "id": "converting_gold_spread_and_rebates_per_lot_into_usd",
+   "text": "Converting Gold Spread And Rebates Per Lot Into USD",
+   "level": 2
+  },
+  {
+   "id": "gold_rebates_per_lot_expressed_in_usd_per_ounce",
+   "text": "Gold Rebates Per Lot Expressed In USD Per Ounce",
+   "level": 3
+  },
+  {
+   "id": "frequently_asked_questions_faq_about_how_to_calculate_gold_pips",
+   "text": "Frequently Asked Questions (FAQ) About How To Calculate Gold Pips",
+   "level": 2
+  },
+  {
+   "id": "how_much_is_1_pip_in_gold_on_001_lot",
+   "text": "How Much Is 1 Pip In Gold On 0.01 Lot?",
+   "level": 3
+  },
+  {
+   "id": "how_many_points_is_1_pip_in_gold",
+   "text": "How Many Points Is 1 Pip In Gold?",
+   "level": 3
+  },
+  {
+   "id": "how_much_price_and_money_is_100_gold_pips",
+   "text": "How Much Price And Money Is 100 Gold Pips?",
+   "level": 3
+  },
+  {
+   "id": "does_the_gold_pip_value_change_when_the_gold_price_moves",
+   "text": "Does The Gold Pip Value Change When The Gold Price Moves?",
+   "level": 3
+  },
+  {
+   "id": "why_is_my_own_pip_count_10_or_100_times_off_mt5",
+   "text": "Why Is My Own Pip Count 10 Or 100 Times Off MT5?",
+   "level": 3
+  },
+  {
+   "id": "conclusion",
+   "text": "Conclusion",
+   "level": 2
+  }
+ ],
+ "html": "<p>Take one gold trade: Buy 0.1 lot from 4,150.00 to 4,158.50 USD/oz. One source calls the move 85 pips, another calls it 850 pips, and MT5 shows yet another number in points. The dollar result does not change, but the labels do.</p>\n<p>Learning <strong>how to calculate gold pips</strong> starts with the price distance, the contract size and the number of lots. You also need to know <strong>how much 1 pip in gold is worth</strong> under the convention you are reading: 0.01 or 0.10 USD. In this article, BackComTrader separates <strong>pips and points</strong>, builds a <strong>gold pip value</strong> table by lot size, answers how many ounces are in <strong>1 lot of gold</strong>, and converts profit, spread and rebates into dollars.</p>\n<h2 id=\"what_is_a_gold_pip_pips_and_points_on_the_xauusd_price\">What Is A Gold Pip? Pips And Points On The XAUUSD Price</h2>\n<figure><img src=\"/assets/img/posts/media/2026/11/gold-pips-and-points-xauusd-quote.webp\" alt=\"Pips and points on the gold price: a two-decimal quote has a 0.01 USD point, a three-decimal quote has a 0.001 USD point\" width=\"1920\" height=\"1080\" loading=\"lazy\" decoding=\"async\"><figcaption>What Is A Gold Pip? Pips And Points On The XAUUSD Price</figcaption></figure>\n<p>A <strong>gold pip</strong> measures movement in XAUUSD, the price of one troy ounce of gold in US dollars. Some material calls a 0.01 USD step one pip, while other material uses a 0.10 USD step. A <strong>point</strong> is the smallest price step set by the number of decimals in the quote. So first identify which unit is being used:</p>\n<ul><li><strong>Pip:</strong> a price step of 0.01 or 0.10 USD/oz, depending on the source's convention.</li><li><strong>Point:</strong> MT5 defines this step from Digits: 0.01 USD on a two-decimal quote and 0.001 USD on a three-decimal quote.</li><li><strong>Pipette:</strong> one tenth of a pip, sometimes used for the third decimal of a gold quote.</li></ul>\n<p>On a five-digit EURUSD quote, by comparison, one pip is usually 0.0001, or 10 points, as explained in our guide to <a href=\"/en/what-is-a-pip-in-forex\">what a pip is in forex</a>. The same pip and lot arithmetic drives <a href=\"/en/how-to-calculate-profit-in-forex\">how to calculate profit in forex</a>.</p>\n<h3 id=\"pips_and_points_on_2-digit_and_3-digit_gold_quotes\">Pips And Points On 2-Digit And 3-Digit Gold Quotes</h3>\n<p>With a hypothetical quote of 4,150.25, one point equals 0.01 USD, while a quote of 4,150.253 has a point of 0.001 USD.</p>\n<p>Market Watch shows the spread in points. When the Bid/Ask gap is 0.20 USD/oz, a two-decimal quote shows 20 points and a three-decimal quote shows 200 points. Divide the points by 100 or by 1,000 to compare costs in USD/oz.</p>\n<h2 id=\"how_much_is_1_pip_in_gold_why_brokers_count_001_or_010_usd\">How Much Is 1 Pip In Gold? Why Brokers Count 0.01 Or 0.10 USD</h2>\n<figure><img src=\"/assets/img/posts/media/2026/11/1-pip-in-gold-usd-per-lot.webp\" alt=\"How to calculate gold pips under two conventions: a 0.01 USD pip is $1 per lot, a 0.10 USD pip is $10 per lot, and a 1 USD move is $100 per lot\" width=\"1920\" height=\"1080\" loading=\"lazy\" decoding=\"async\"><figcaption>How Much Is 1 Pip In Gold? Why Brokers Count 0.01 Or 0.10 USD</figcaption></figure>\n<p>The answer to <strong>how much 1 pip in gold</strong> is worth depends on the convention used where you read the number:</p>\n<ol><li><strong>The 0.01 USD convention:</strong> one pip equals 0.01 USD/oz, so one standard lot is worth <strong>$1 per pip</strong>.</li><li><strong>The 0.10 USD convention:</strong> one pip equals 0.10 USD/oz, so one standard lot is worth <strong>$10 per pip</strong>.</li></ol>\n<blockquote><p>On a 100 oz contract, one lot gains or loses $100 when gold moves 1 USD/oz, whether a pip is defined as 0.01 or 0.10 USD.</p>\n</blockquote>\n<h3 id=\"gold_pip_conventions_by_broker\">Gold Pip Conventions By Broker</h3>\n<p>All five brokers use a 100 oz standard lot:</p>\n<div data-block=\"table\"><table><thead><tr><th>Broker</th><th>1 standard lot</th><th>Small lot, Cent or Micro</th></tr></thead><tbody><tr><td>Exness</td><td>100 oz</td><td>Standard Cent: 1 cent lot = 0.01 standard lot</td></tr><tr><td>XM</td><td>100 oz</td><td>Micro: 1 lot = 1 oz</td></tr><tr><td>HFM</td><td>100 oz</td><td>Cent: 1 lot = 1 oz</td></tr><tr><td>Vantage</td><td>100 oz</td><td>0.01 standard lot = 1 oz</td></tr><tr><td>IC Markets</td><td>100 oz</td><td>Minimum 0.01 lot = 1 oz</td></tr></tbody></table>\n</div>\n<p><strong>Broker documents checked on 16 October 2026. The table compares contract sizes only and is not a broker ranking.</strong></p>\n<p>Where broker documents define a gold pip:</p>\n<ul><li><strong>Exness:</strong> quotes gold to three decimals and counts 0.01 USD as one pip.</li><li><strong>HFM:</strong> quotes gold to two decimals, where 0.01 USD is one pip and also one point.</li><li><strong>Vantage:</strong> its Help Center example quotes gold to two decimals and uses a 0.01 USD pip.</li></ul>\n<p>For any other broker, read Digits in the MT5 Specification rather than assuming a pip size. Neither convention is the only correct one: the position size calculator on our site uses a 0.10 USD pip, while Exness documentation and Vantage's Help Center example use 0.01 USD per gold pip.</p>\n<h3 id=\"how_to_check_digits_contract_size_and_tick_value_in_mt5\">How To Check Digits, Contract Size And Tick Value In MT5</h3>\n<p>The MT5 Specification has no \"pip\" field, so check these four items instead:</p>\n<ol><li><strong>Open Specification:</strong> in Market Watch, right-click the gold symbol you trade and choose \"Specification\".</li><li><strong>Read Digits:</strong> two digits mean 1 point = 0.01 USD, and three digits mean 1 point = 0.001 USD.</li><li><strong>Read Contract size:</strong> a value of 100 means 100 oz per lot, while a Cent or Micro account may show 1.</li><li><strong>Read Tick size and Tick value:</strong> Tick value divided by Tick size gives the USD value of a 1 USD price move on one lot, for example 1 ÷ 0.01 = 100 USD.</li></ol>\n<p>See the source directly: <a href=\"https://www.metatrader5.com/en/terminal/help/trading/market_watch\">MetaTrader 5 help on viewing symbol specifications in Market Watch</a>.</p>\n<h2 id=\"the_formula_how_to_calculate_gold_pips_by_lot_on_a_100_oz_contract\">The Formula: How To Calculate Gold Pips By Lot On A 100 Oz Contract</h2>\n<p>On a standard contract, working out gold pips needs three inputs:</p>\n<ul><li><strong>Price distance:</strong> the difference between the closing and opening price, in USD per ounce of gold.</li><li><strong>Contract size:</strong> the standard contract in the examples is 100 oz per lot.</li><li><strong>Number of lots:</strong> one lot is 100 oz, 0.1 lot is 10 oz and 0.01 lot is 1 oz.</li></ul>\n<p>The examples use a <strong>hypothetical price of 4,150.00 USD/oz</strong>, a USD account and a 100 oz contract.</p>\n<p>For a Buy, multiply the closing minus the opening price by the ounces held:</p>\n<blockquote><p><strong>Profit/loss (USD) = (Close price − Open price) × 100 × Lots</strong></p>\n</blockquote>\n<p>A Sell reverses the sign of the difference. The <strong>gold pip value</strong> comes from replacing the price distance with the pip size:</p>\n<blockquote><p><strong>Value of 1 pip (USD) = Pip size × 100 × Lots</strong></p>\n</blockquote>\n<p>Because XAUUSD is priced in USD, a 0.01 USD step is still worth $1 on one lot whether gold trades at 2,000 or 4,150 USD/oz.</p>\n<p>At 4,150 USD/oz, one lot has a <strong>notional value</strong> of $415,000, while the margin depends on leverage, as explained in our guide to <a href=\"/en/how-to-calculate-margin-forex-xauusd\">calculating margin for forex and gold</a>.</p>\n<p>See the source directly: <a href=\"https://cdn.icmarkets.com/uploads/Commodity+Specification+Sheet.pdf\">IC Markets' commodity specification sheet</a>, which lists 100 oz per lot and a minimum volume of 1 oz.</p>\n<h3 id=\"how_many_ounces_and_grams_are_in_1_lot_of_gold\">How Many Ounces And Grams Are In 1 Lot Of Gold?</h3>\n<p>On the standard accounts in the table above, <strong>1 lot of gold</strong> is 100 troy ounces. According to the <a href=\"https://www.nist.gov/system/files/documents/2017/05/09/Precious-Metals-Conversion-Information-march2015.pdf\">NIST precious metals conversion table</a>, one troy ounce equals 31.1034768 grams:</p>\n<ul><li><strong>1 lot:</strong> a position of 100 oz ≈ 3,110.35 g ≈ 3.11 kg.</li><li><strong>0.1 lot:</strong> a position of 10 oz ≈ 311.03 g, one tenth of a standard lot.</li><li><strong>0.01 lot:</strong> a position of 1 oz ≈ 31.10 g.</li></ul>\n<p>An XAUUSD CFD involves no delivery of physical gold, and Cent or Micro accounts use a 1 oz contract per lot, the same size as 0.01 standard lot. So the ounces in 1 lot of gold also depend on the account type.</p>\n<h2 id=\"gold_pip_value_table_for_1_lot_01_lot_and_001_lot\">Gold Pip Value Table For 1 Lot, 0.1 Lot And 0.01 Lot</h2>\n<figure><img src=\"/assets/img/posts/media/2026/11/gold-pip-value-1-lot-0-1-0-01-lot.webp\" alt=\"Gold pip value table on a 100 oz contract: a 0.01 USD step is worth $1 on 1 lot, $0.10 on 0.1 lot and $0.01 on 0.01 lot\" width=\"1920\" height=\"1080\" loading=\"lazy\" decoding=\"async\"><figcaption>Gold Pip Value Table For 1 Lot, 0.1 Lot And 0.01 Lot</figcaption></figure>\n<p>The <strong>gold pip value</strong> is easiest to read by price step, on a 100 oz contract and a USD account:</p>\n<div data-block=\"table\"><table><thead><tr><th>Gold price step</th><th>1 lot</th><th>0.1 lot</th><th>0.01 lot</th></tr></thead><tbody><tr><td>0.001 USD, 1 point on a three-decimal quote</td><td>$0.10</td><td>$0.01</td><td>$0.001</td></tr><tr><td>0.01 USD, 1 pip under the 0.01 convention</td><td>$1</td><td>$0.10</td><td>$0.01</td></tr><tr><td>0.10 USD, 1 pip under the 0.10 convention</td><td>$10</td><td>$1</td><td>$0.10</td></tr><tr><td>1 USD, a \"one-dollar move\" in gold</td><td>$100</td><td>$10</td><td>$1</td></tr></tbody></table>\n</div>\n<p>Likewise, a 0.01 USD step is worth $0.50 on 0.5 lot and $0.05 on 0.05 lot.</p>\n<p>If your balance is shown in USC, a $0.01 amount appears as 1 USC.</p>\n<h3 id=\"how_many_pips_and_points_is_a_1_move_in_gold\">How Many Pips And Points Is A $1 Move In Gold?</h3>\n<p>The same 1 USD/oz move gives a different count in each unit:</p>\n<ul><li><strong>Under the 0.01 USD pip convention:</strong> a 1 USD/oz move is 100 pips.</li><li><strong>Under the 0.10 USD pip convention:</strong> the same 1 USD/oz move is 10 pips.</li><li><strong>In MT5:</strong> a two-decimal quote shows 100 points, while a three-decimal quote shows 1,000 points for the same move.</li><li><strong>In money:</strong> one lot gains or loses $100, 0.1 lot $10 and 0.01 lot $1.</li></ul>\n<h2 id=\"worked_examples_gold_pips_to_profit_loss_and_lot_size\">Worked Examples: Gold Pips To Profit, Loss And Lot Size</h2>\n<p>Three hypothetical trades convert price into pips and dollars:</p>\n<ol><li><strong>Buy 0.1 lot:</strong> open 4,150.00, close 4,158.50 USD/oz, so the profit is 8.50 × 100 × 0.1 = <strong>$85</strong>. That is 850 pips under the 0.01 convention or 85 pips under the 0.10 convention. MT5 shows the same move as 850 or 8,500 points, depending on Digits.</li><li><strong>Sell 0.05 lot, stopped out:</strong> open 4,150.00, close 4,156.00, so the loss is 6 × 100 × 0.05 = <strong>$30</strong>. The same move can be called 600 pips or 60 pips.</li><li><strong>Buy 1 lot:</strong> open 4,150.25, close 4,152.45, so the profit is 2.20 × 100 = <strong>$220</strong>, which is 220 pips or 22 pips.</li></ol>\n<h3 id=\"sizing_a_gold_trade_from_the_amount_you_are_willing_to_lose\">Sizing A Gold Trade From The Amount You Are Willing To Lose</h3>\n<p>You can apply the <a href=\"/en/forex-money-management-1-percent-rule-lot-size\">1% rule and lot size formula</a> once the stop loss is set, and placing stop and pending orders in MT5 is covered in our guide to <a href=\"/en/forex-order-types-mt5-guide\">forex order types in MT5</a>. On a 100 oz contract, enter the stop distance in USD/oz:</p>\n<blockquote><p><strong>Lots = Risk amount ÷ (Stop distance × 100)</strong></p>\n</blockquote>\n<ul><li><strong>$100 risk, stop $6 away:</strong> 100 ÷ 600 gives 0.1667 lot. Rounding down to 0.16 lot puts the planned loss at $96.</li><li><strong>$50 risk, stop $5 away:</strong> 50 ÷ 500 gives exactly 0.10 lot, matching the chosen risk.</li></ul>\n<p>The <a href=\"/en/tools/position-size-calculator\">position size calculator</a> uses the 0.10 USD pip convention, so you can simply enter the entry and stop prices.</p>\n<p><strong>Warning:</strong> if you type 60 pips counted under the 0.01 USD convention into a tool that uses 0.10 USD pips, the stop distance becomes 6 USD instead of 0.60 USD, ten times too large.</p>\n<h2 id=\"converting_gold_spread_and_rebates_per_lot_into_usd\">Converting Gold Spread And Rebates Per Lot Into USD</h2>\n<figure><img src=\"/assets/img/posts/media/2026/11/gold-spread-cost-rebate-net-per-lot.webp\" alt=\"Converting gold spread and rebate per lot: a hypothetical 0.25 USD/oz spread costs $25 per lot, minus a $9.59 rebate leaves $15.41\" width=\"1920\" height=\"1080\" loading=\"lazy\" decoding=\"async\"><figcaption>Converting Gold Spread And Rebates Per Lot Into USD</figcaption></figure>\n<p>The spread is the Ask–Bid gap in USD/oz, and its cost on a position is:</p>\n<blockquote><p><strong>Spread cost (USD) = Spread (USD/oz) × 100 × Lots</strong></p>\n</blockquote>\n<p>A 0.01 USD/oz spread costs $1 per standard lot. The table below uses <strong>hypothetical spreads</strong> to show the conversion:</p>\n<div data-block=\"table\"><table><thead><tr><th>Hypothetical spread (USD/oz)</th><th>1 lot</th><th>0.1 lot</th><th>MT5, two decimals</th><th>MT5, three decimals</th></tr></thead><tbody><tr><td>0.16</td><td>$16</td><td>$1.60</td><td>16 points</td><td>160 points</td></tr><tr><td>0.20</td><td>$20</td><td>$2</td><td>20 points</td><td>200 points</td></tr><tr><td>0.25</td><td>$25</td><td>$2.50</td><td>25 points</td><td>250 points</td></tr><tr><td>0.32</td><td>$32</td><td>$3.20</td><td>32 points</td><td>320 points</td></tr></tbody></table>\n</div>\n<p><strong>The spreads in this table are hypothetical and are not any broker's published spread.</strong> A 0.20 USD spread equals 2 pips under the 0.10 convention, the conversion used in our guide to <a href=\"/en/what-is-forex-spread\">what forex spread is</a>. The $7/lot round-turn commission in the IC Markets Raw Spread specification also converts to 0.07 USD/oz, or 7 points on a two-decimal quote.</p>\n<h3 id=\"gold_rebates_per_lot_expressed_in_usd_per_ounce\">Gold Rebates Per Lot Expressed In USD Per Ounce</h3>\n<p>Rebates are paid on eligible traded lots, including losing trades, so the amount received is:</p>\n<blockquote><p><strong>Rebate = Lots × Rebate per lot</strong></p>\n</blockquote>\n<div data-block=\"table\"><table><thead><tr><th>Broker and account</th><th>1 lot</th><th>0.1 lot</th><th>0.01 lot (= 1 oz)</th></tr></thead><tbody><tr><td>Exness Standard</td><td>$9.59</td><td>$0.959</td><td>$0.0959</td></tr><tr><td>XM Standard</td><td>$18</td><td>$1.80</td><td>$0.18</td></tr><tr><td>XM Ultra Low</td><td>$9</td><td>$0.90</td><td>$0.09</td></tr><tr><td>HFM Premium</td><td>$12</td><td>$1.20</td><td>$0.12</td></tr><tr><td>HFM Pro</td><td>$5.60</td><td>$0.56</td><td>$0.056</td></tr><tr><td>Vantage Standard</td><td>about $10</td><td>about $1</td><td>about $0.10</td></tr><tr><td>IC Markets Standard</td><td>$4</td><td>$0.40</td><td>$0.04</td></tr><tr><td>IC Markets Raw Spread</td><td>$2</td><td>$0.20</td><td>$0.02</td></tr></tbody></table>\n</div>\n<p><strong>Rebate rates checked on each broker's rebate page on 20 November 2026. The Exness and Vantage Standard rates follow the live spread and change daily. Spreads and commissions differ between accounts, so the table is not a broker ranking.</strong></p>\n<p>The 0.01 lot column also gives the rebate per ounce: $9.59 per lot is $0.0959/oz, roughly 9.6 points on a two-decimal quote or 96 points on a three-decimal quote.</p>\n<p>With a <strong>hypothetical Exness Standard spread of 0.25 USD/oz</strong>, zero commission and a rebate of $9.59 per lot, the net cost scales with volume. One lot costs <strong>$15.41</strong>, 0.1 lot about <strong>$1.54</strong> and 10 lots <strong>$154.10</strong>.</p>\n<p>You can look up rebates by account type on the <a href=\"/en/broker\">per-lot forex rebate table for each broker</a>. BackComTrader is an independent introducing broker (IB/affiliate) of the brokers listed; rebates are paid from the commission the brokers pay BackComTrader — see the <a href=\"/en/risk-disclaimer\">risk disclaimer</a>.</p>\n<h2 id=\"frequently_asked_questions_faq_about_how_to_calculate_gold_pips\">Frequently Asked Questions (FAQ) About How To Calculate Gold Pips</h2>\n<div data-block=\"faq\"><details open><summary><h3 id=\"how_much_is_1_pip_in_gold_on_001_lot\">How Much Is 1 Pip In Gold On 0.01 Lot?</h3>\n</summary><div data-role=\"answer\"><p>Under the 0.01 USD/oz convention, one pip on 0.01 standard lot is worth <strong>$0.01</strong>, while a 0.10 USD/oz pip is worth <strong>$0.10</strong>. Both produce $1 of profit or loss when gold moves 1 USD on 1 oz, so identify the convention first.</p>\n</div>\n</details>\n<details><summary><h3 id=\"how_many_points_is_1_pip_in_gold\">How Many Points Is 1 Pip In Gold?</h3>\n</summary><div data-role=\"answer\"><p>On a two-decimal quote, a 0.01 USD pip is 1 point and a 0.10 USD pip is 10 points. On a three-decimal quote they are 10 and 100 points respectively, so check Digits in the Specification and convert points back into USD/oz.</p>\n</div>\n</details>\n<details><summary><h3 id=\"how_much_price_and_money_is_100_gold_pips\">How Much Price And Money Is 100 Gold Pips?</h3>\n</summary><div data-role=\"answer\"><p>If a pip is 0.01 USD, 100 pips is a <strong>1 USD price move</strong>: $100 on one lot or $10 on 0.1 lot. If a pip is 0.10 USD, it is a <strong>10 USD price move</strong>: $1,000 or $100 at the same lot sizes. Always note the price distance in USD/oz next to the pip count.</p>\n</div>\n</details>\n<details><summary><h3 id=\"does_the_gold_pip_value_change_when_the_gold_price_moves\">Does The Gold Pip Value Change When The Gold Price Moves?</h3>\n</summary><div data-role=\"answer\"><p>No, as long as the account is in USD and the gold contract size stays the same. The <strong>gold pip value</strong> depends on the pip size and the number of lots, because XAUUSD is priced in USD. A higher gold price raises the notional value and can raise the margin, but it does not change the money per pip.</p>\n</div>\n</details>\n<details><summary><h3 id=\"why_is_my_own_pip_count_10_or_100_times_off_mt5\">Why Is My Own Pip Count 10 Or 100 Times Off MT5?</h3>\n</summary><div data-role=\"answer\"><p>MT5 shows points according to Digits, while a pip can be 0.01 or 0.10 USD. The two pip conventions differ by a factor of 10, and the 0.10 USD pip differs by a factor of 100 from the point on a three-decimal quote. Convert everything back into USD/oz to check the profit and loss shown.</p>\n</div>\n</details>\n</div>\n<h2 id=\"conclusion\">Conclusion</h2>\n<p>Knowing <strong>how to calculate gold pips</strong> takes three pieces of information: the contract size, Digits and whether a pip means 0.01 or 0.10 USD. The <strong>gold pip value</strong> is only clear once all three are known.</p>\n<p>You can enter your entry and stop prices in the <a href=\"/en/tools/position-size-calculator\">position size calculator</a> to avoid mixing up pip conventions. Once a gold trade is in profit, a <a href=\"/en/what-is-a-trailing-stop-mt5\">trailing stop</a> can move the stop loss with the price, as long as you convert the distance into points using the quote's decimals.</p>\n<blockquote><p><strong>Disclaimer:</strong> This content is compiled by BackComTrader for information only and is not a trading recommendation. Leveraged gold CFDs can cause you to lose all of your capital. The example prices are hypothetical, and contract specifications, spreads and rebates can change by account and date.</p>\n</blockquote>\n<aside data-block=\"top-brokers\" aria-label=\"Top Trusted Forex Brokers 2026\"><p data-role=\"badge\">★ Recommended</p>\n<p data-role=\"title\">Top Trusted Forex Brokers 2026</p>\n<ul><li><a href=\"https://go.backcom.io/exness\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/01/exness.webp\" alt=\"Exness\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Exness</strong><span data-role=\"rating\">4.9</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://go.backcom.io/xm\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/12/xm.webp\" alt=\"XM\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>XM</strong><span data-role=\"rating\">4.8</span><span data-role=\"label\">90% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://go.backcom.io/hfm\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/05/hfm.webp\" alt=\"HFM\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>HFM</strong><span data-role=\"rating\">4.7</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://go.backcom.io/vantage\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/03/idQAXq_VIl_logos.webp\" alt=\"Vantage\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Vantage</strong><span data-role=\"rating\">4.6</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://ic.com/?camp=95095\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/08/ICMarkets.webp\" alt=\"IC Markets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>IC Markets</strong><span data-role=\"rating\">4.6</span><span data-role=\"label\">$4 / lot Rebate</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://vtm.pro/la5-com/vi/0kpZyuRX\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/04/vtmarkets.webp\" alt=\"VTMarkets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>VTMarkets</strong><span data-role=\"rating\">4.5</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://go.backcom.io/ecmarkets\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/04/ec-markets.webp\" alt=\"ECMarkets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>ECMarkets</strong><span data-role=\"rating\">4.4</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://ultgo.com/la-com/ENGLISH/BX0KiiF3\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/12/ultima.webp\" alt=\"Ultima\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Ultima</strong><span data-role=\"rating\">4.4</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li></ul>\n</aside>",
+ "faq": [
+  {
+   "q": "How Much Is 1 Pip In Gold On 0.01 Lot?",
+   "a": "Under the 0.01 USD/oz convention, one pip on 0.01 standard lot is worth $0.01, while a 0.10 USD/oz pip is worth $0.10. Both produce $1 of profit or loss when gold moves 1 USD on 1 oz, so identify the convention first."
+  },
+  {
+   "q": "How Many Points Is 1 Pip In Gold?",
+   "a": "On a two-decimal quote, a 0.01 USD pip is 1 point and a 0.10 USD pip is 10 points. On a three-decimal quote they are 10 and 100 points respectively, so check Digits in the Specification and convert points back into USD/oz."
+  },
+  {
+   "q": "How Much Price And Money Is 100 Gold Pips?",
+   "a": "If a pip is 0.01 USD, 100 pips is a 1 USD price move: $100 on one lot or $10 on 0.1 lot. If a pip is 0.10 USD, it is a 10 USD price move: $1,000 or $100 at the same lot sizes. Always note the price distance in USD/oz next to the pip count."
+  },
+  {
+   "q": "Does The Gold Pip Value Change When The Gold Price Moves?",
+   "a": "No, as long as the account is in USD and the gold contract size stays the same. The gold pip value depends on the pip size and the number of lots, because XAUUSD is priced in USD. A higher gold price raises the notional value and can raise the margin, but it does not change the money per pip."
+  },
+  {
+   "q": "Why Is My Own Pip Count 10 Or 100 Times Off MT5?",
+   "a": "MT5 shows points according to Digits, while a pip can be 0.01 or 0.10 USD. The two pip conventions differ by a factor of 10, and the 0.10 USD pip differs by a factor of 100 from the point on a three-decimal quote. Convert everything back into USD/oz to check the profit and loss shown."
+  }
+ ],
+ "related": [
+  "average-entry-price-crypto-futures-formula",
+  "okx-funding-rate-schedule-formula",
+  "sideways-market-forex-spot-range-trade"
+ ],
+ "alternates": {
+  "vi": "/vi/cach-tinh-pip-vang-xauusd-theo-lot",
+  "en": "/en/how-to-calculate-gold-pips-xauusd"
+ },
+ "blocks": [
+  "faq",
+  "table",
+  "top-brokers"
+ ],
+ "source": "https://backcom.io/en/how-to-calculate-gold-pips-xauusd",
+ "listReadingMinutes": 13,
+ "images": [
+  "/assets/img/posts/media/2026/11/gold-pips-and-points-xauusd-quote.webp",
+  "/assets/img/posts/media/2026/11/1-pip-in-gold-usd-per-lot.webp",
+  "/assets/img/posts/media/2026/11/gold-pip-value-1-lot-0-1-0-01-lot.webp",
+  "/assets/img/posts/media/2026/11/gold-spread-cost-rebate-net-per-lot.webp",
+  "/assets/img/posts/uploads/2026/01/exness.webp",
+  "/assets/img/posts/uploads/2025/12/xm.webp",
+  "/assets/img/posts/uploads/2025/05/hfm.webp",
+  "/assets/img/posts/uploads/2026/03/idQAXq_VIl_logos.webp",
+  "/assets/img/posts/uploads/2026/08/ICMarkets.webp",
+  "/assets/img/posts/uploads/2026/04/vtmarkets.webp",
+  "/assets/img/posts/uploads/2026/04/ec-markets.webp",
+  "/assets/img/posts/uploads/2025/12/ultima.webp"
+ ]
+}

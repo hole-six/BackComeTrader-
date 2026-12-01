@@ -1,0 +1,140 @@
+{
+ "slug": "ec-markets-trading-fees-spread-commission-swap",
+ "lang": "en",
+ "url": "/en/ec-markets-trading-fees-spread-commission-swap",
+ "title": "EC Markets Trading Fees 2026: Spread, Commission And Swap By Account Type",
+ "seoTitle": "EC Markets Trading Fees 2026: Spread, Commission, Swap",
+ "description": "EC Markets trading fees: STD, ECN and PRO spread, 1.5 USD per side ECN commission, overnight swap and cost per lot after rebate, checked 11/11/2026.",
+ "excerpt": "Spread, commission and swap for the three EC Markets accounts, checked on the broker's official pages on 11/11/2026,…",
+ "category": "reviews",
+ "categoryName": "Reviews",
+ "categories": [
+  "reviews",
+  "forex"
+ ],
+ "tags": [
+  "Forex"
+ ],
+ "author": "backcom",
+ "reviewer": "jack",
+ "published": "2026-11-11",
+ "updated": "2026-11-21",
+ "publishedAt": "2026-11-11T00:00:00+00:00",
+ "updatedAt": "2026-11-21T08:13:09+00:00",
+ "readingMinutes": 11,
+ "cover": "/assets/img/posts/media/2026/11/ec-markets-trading-fees-2026-thumbnail.webp",
+ "coverAlt": "EC Markets trading fees 2026: spread, commission and swap by account type, with the EC Markets logo on a glass price tag",
+ "coverCard": "/assets/img/posts/media/2026/11/ec-markets-trading-fees-2026-thumbnail-card.webp",
+ "summaryLabel": "Summary",
+ "summary": "EC Markets STD has spreads from 1.0 pip with no commission, ECN from 0.0 pip plus 1.5 USD per side, and PRO from 0.0 pip with no commission but a 5,000 USD minimum deposit. Those spreads are floors, not averages, and swap comes on top, so convert every cost into dollars per lot and subtract the rebate before comparing.",
+ "toc": [
+  {
+   "id": "ec_markets_account_types_trading_fees_compared_in_one_table",
+   "text": "EC Markets Account Types: Trading Fees Compared In One Table",
+   "level": 2
+  },
+  {
+   "id": "ec_markets_spread_how_to_read_from_00_pips",
+   "text": "EC Markets Spread: How To Read \"From 0.0 Pips\"",
+   "level": 2
+  },
+  {
+   "id": "ec_markets_commission_what_the_ecn_account_charges_per_lot",
+   "text": "EC Markets Commission: What The ECN Account Charges Per Lot",
+   "level": 2
+  },
+  {
+   "id": "ec_markets_swap_fees_rollover_time_triple_swap_and_what_is_not_verified",
+   "text": "EC Markets Swap Fees: Rollover Time, Triple Swap And What Is Not Verified",
+   "level": 2
+  },
+  {
+   "id": "leverage_margin_call_and_stop_out_how_they_affect_cost",
+   "text": "Leverage, Margin Call And Stop Out: How They Affect Cost",
+   "level": 2
+  },
+  {
+   "id": "the_real_cost_of_one_ec_markets_lot_after_a_rebate_by_link",
+   "text": "The Real Cost Of One EC Markets Lot After A Rebate, By Link",
+   "level": 2
+  },
+  {
+   "id": "frequently_asked_questions_faq_about_ec_markets_trading_fees",
+   "text": "Frequently Asked Questions (FAQ) About EC Markets Trading Fees",
+   "level": 2
+  },
+  {
+   "id": "does_ec_markets_have_a_raw_spread_account",
+   "text": "Does EC Markets Have A Raw Spread Account?",
+   "level": 3
+  },
+  {
+   "id": "which_ec_markets_account_is_the_cheapest",
+   "text": "Which EC Markets Account Is The Cheapest?",
+   "level": 3
+  },
+  {
+   "id": "what_time_does_ec_markets_charge_overnight_swap",
+   "text": "What Time Does EC Markets Charge Overnight Swap?",
+   "level": 3
+  },
+  {
+   "id": "does_ec_markets_charge_deposit_or_withdrawal_fees",
+   "text": "Does EC Markets Charge Deposit Or Withdrawal Fees?",
+   "level": 3
+  },
+  {
+   "id": "conclusion_measure_the_real_spread_before_choosing_an_account",
+   "text": "Conclusion: Measure The Real Spread Before Choosing An Account",
+   "level": 2
+  }
+ ],
+ "html": "<p><strong>EC Markets trading fees</strong> are more than the \"spreads from 0.0 pips\" headline on the broker's marketing pages, because the real cost of a trade is spread, commission and overnight financing added together. Each account type sets those three costs differently, so picking the wrong one can leave a trader paying more per lot than expected.</p>\n<p>The figures below come from three official EC Markets pages as of <strong>11/11/2026</strong>: the account types page, the leverage page and the Pricing page.</p>\n<p>In this article, BackComTrader walks through:</p>\n<ul><li>A side-by-side table of <strong>EC Markets spread</strong> and commission on the STD, ECN and PRO accounts.</li><li>How to convert <strong>EC Markets commission</strong> from dollars into pips so it can be compared with spread.</li><li><strong>EC Markets swap fees</strong>: rollover time, the triple-swap day and what the broker has not published.</li><li>The real cost of one lot after a rebate, for each registration link.</li></ul>\n<h2 id=\"ec_markets_account_types_trading_fees_compared_in_one_table\">EC Markets Account Types: Trading Fees Compared In One Table</h2>\n<figure><img src=\"/assets/img/posts/media/2026/11/ec-markets-account-types-comparison-table.webp\" alt=\"EC Markets trading fees compared across STD, ECN and PRO accounts: spreads from, commission, minimum deposit, margin call and stop out\" width=\"1370\" height=\"1035\" loading=\"lazy\" decoding=\"async\"><figcaption>EC Markets interface — Compare Trading Account Types table</figcaption></figure>\n<p><strong>EC Markets trading fees</strong> depend first on the account type, because the broker splits its offer into three groups: STD has no commission, ECN charges a separate commission and PRO asks for a much larger minimum deposit. According to the official account types page, all three use market execution, maximum leverage of 1:1000 and the MT4 and MT5 platforms.</p>\n<div data-block=\"table\"><table><thead><tr><th>Account type</th><th>Spread from</th><th>Commission per lot</th><th>Minimum deposit</th><th>Margin call / Stop out</th></tr></thead><tbody><tr><td><strong>STD</strong></td><td>1.0 pip</td><td>0</td><td>10 USD</td><td>50% / 30%</td></tr><tr><td><strong>ECN</strong></td><td>0.0 pip</td><td>1.5 USD per side</td><td>10 USD</td><td>50% / 30%</td></tr><tr><td><strong>PRO</strong></td><td>0.0 pip</td><td>0</td><td>5,000 USD</td><td>50% / 30%</td></tr></tbody></table>\n</div>\n<p><strong>Reference as of 11/11/2026. Account terms can change, so check the broker's official page again before opening an account.</strong></p>\n<p>All three types have a minimum trade size of 0.01 lot, a 50-lot maximum per open order and a USD account currency. Direct reference: <a href=\"https://www.ecmarkets.com/trading/account-types/\">the official EC Markets account types page</a>.</p>\n<p>Traders should read three points carefully before comparing:</p>\n<ol><li><strong>\"Spread from\" is a floor, not an average.</strong> It only shows how low the spread can go under the best conditions.</li><li><strong>The official page has no account called \"Raw\".</strong> The closest match to a raw spread plus commission model is ECN.</li><li><strong>The page does not mention Cent or swap-free accounts.</strong> The rebate table on the broker page does include a Cent line, so traders should ask the broker's support before choosing that type.</li></ol>\n<p>For a comparison with a broker in the same group, traders can also read the <a href=\"/en/ic-markets-trading-fees\">IC Markets trading fees guide</a>, or the <a href=\"/en/broker/icmarkets\">IC Markets Rebates page</a> if both brokers are on the shortlist.</p>\n<h2 id=\"ec_markets_spread_how_to_read_from_00_pips\">EC Markets Spread: How To Read \"From 0.0 Pips\"</h2>\n<p><strong>EC Markets spread</strong> is the gap between the Ask price and the Bid price, and it is the first cost a trader pays the moment an order opens. Spread is not fixed: it widens around major news or in thin liquidity, so \"from 0.0 pips\" is only true in the most favourable moments.</p>\n<p>The broker's Pricing page gives only a general figure for major forex pairs, \"as low as 0.0 pips\". It has no average spread table by pair, no separate figure for gold, indices or oil, and no update date.</p>\n<p>The reliable way to learn the real spread is to measure it:</p>\n<ul><li>Open Market Watch in MT5 and switch on the <strong>Spread</strong> column through the right-click Columns menu.</li><li>Measure the same symbol (for example EURUSD or XAUUSD) on a demo account of each type, in the same time window.</li><li>Record at least three moments: the Asian session, the European session and a high-impact news release.</li><li>Convert the result to dollars per lot before comparing account types.</li></ul>\n<p>On EURUSD, 1 pip is worth about 10 USD per standard lot. A 1.0 pip spread therefore costs roughly 10 USD to open and close one lot. For gold, traders can see the conversion method in the <a href=\"/en/exness-gold-spread-by-account-type\">Exness gold spread guide</a>, because a gold pip differs from a forex pip. The article on <a href=\"/en/what-are-bid-and-ask\">what bid and ask mean</a> refreshes the underlying concept.</p>\n<p>Direct reference: <a href=\"https://www.ecmarkets.com/pricing/\">the EC Markets Pricing page</a>.</p>\n<h2 id=\"ec_markets_commission_what_the_ecn_account_charges_per_lot\">EC Markets Commission: What The ECN Account Charges Per Lot</h2>\n<figure><img src=\"/assets/img/posts/media/2026/11/ec-markets-ecn-account-commission-details.webp\" alt=\"EC Markets commission on the ECN account: 1.5 USD per lot per side, spreads from 0.0 pips, minimum deposit 10 USD\" width=\"1380\" height=\"800\" loading=\"lazy\" decoding=\"async\"><figcaption>EC Markets interface — ECN Account page, account details table</figcaption></figure>\n<p><strong>EC Markets commission</strong> only applies to the ECN account, at <strong>1.5 USD per lot per side</strong>. A full trade has an opening order and a closing order, so the round-turn commission is <strong>3 USD per lot</strong>.</p>\n<p>This is the conversion traders should do before comparing ECN with STD:</p>\n<blockquote><p><strong>Commission in pips = Round-turn commission (USD) ÷ 10 (USD per pip on 1 lot)</strong></p>\n</blockquote>\n<p>At 3 USD round-turn, the ECN commission equals about <strong>0.3 pip</strong> on a pair where 1 pip is worth 10 USD. ECN is therefore cheaper than STD only when the real ECN spread plus 0.3 pip is still lower than the STD spread.</p>\n<p>The illustration below uses assumed numbers to show the method, not measured broker data:</p>\n<ul><li>STD: assumed spread of 1.0 pip, zero commission, total about 1.0 pip or 10 USD per lot.</li><li>ECN: assumed spread of 0.2 pip plus 0.3 pip commission, total about 0.5 pip or 5 USD per lot.</li><li>PRO: spread varies by moment, zero commission, but a minimum deposit of 5,000 USD applies.</li></ul>\n<p>If the real ECN spread rises to 0.8 pip, the total becomes 1.1 pips and is higher than STD. Traders should therefore measure the live spread before deciding which account costs less. The guide on <a href=\"/en/raw-spread-vs-standard-account-real-cost\">raw spread versus standard account cost</a> explains this comparison method in more detail.</p>\n<h2 id=\"ec_markets_swap_fees_rollover_time_triple_swap_and_what_is_not_verified\">EC Markets Swap Fees: Rollover Time, Triple Swap And What Is Not Verified</h2>\n<p><strong>EC Markets swap fees</strong> are the credits or charges applied when a trader holds a position through the daily rollover point. According to the Pricing page, swap reflects the difference between the spot price and the interest rates of the two currencies in the pair.</p>\n<p>What the broker publishes:</p>\n<ul><li>Rollover happens at <strong>00:00 GMT+2</strong>, with a note about daylight saving time.</li><li>A position held from Wednesday to Thursday is charged <strong>three days of interest</strong> to cover Friday through Sunday, settled on Monday.</li></ul>\n<p>In UTC terms, that rollover point falls at <strong>22:00 UTC</strong> when daylight saving is not in effect and at 21:00 UTC when it is. The broker does not state the UTC time directly, so traders should confirm it on MT5.</p>\n<p>What the broker <strong>has not published</strong>:</p>\n<ul><li>The specific swap rate for each forex pair, gold and index.</li><li>Whether a swap-free (Islamic) account exists.</li><li>Any inactivity fee.</li></ul>\n<p>To find the real swap, a trader opens Market Watch, right-clicks the symbol, chooses <strong>Specification</strong> and reads the Swap Long and Swap Short lines. These values move with interest rates, so they need rechecking regularly, especially for positions held several days.</p>\n<h2 id=\"leverage_margin_call_and_stop_out_how_they_affect_cost\">Leverage, Margin Call And Stop Out: How They Affect Cost</h2>\n<p><strong>Margin call and stop out</strong> are not fees, but they decide whether a position is closed by force, and a position closed while spread is wide raises the real cost. According to the account types page, STD, ECN and PRO all have a margin call at 50% and a stop out at 30%.</p>\n<p>According to the official leverage page, the maximum leverage depends on the product group, not on the account type:</p>\n<div data-block=\"table\"><table><thead><tr><th>Product group</th><th>Leverage</th></tr></thead><tbody><tr><td>FX Majors, FX Minors</td><td>Up to 1:1000</td></tr><tr><td>FX Exotics</td><td>Up to 1:100</td></tr><tr><td>Metals</td><td>Up to 1:1000</td></tr><tr><td>Indices</td><td>Fixed 1:500</td></tr><tr><td>Energies</td><td>Fixed 1:400</td></tr><tr><td>Crypto</td><td>Fixed 1:200</td></tr></tbody></table>\n</div>\n<p><strong>Reference as of 11/11/2026. Leverage can change, so check again before trading.</strong> The broker also reserves the right to apply a maximum of 1:30 at its own discretion. Direct reference: <a href=\"https://www.ecmarkets.com/leverage/\">the EC Markets leverage page</a>.</p>\n<p>High leverage means low margin, and low margin makes it easy for a trader to open a position that is too large for the account. Traders should read the guide on <a href=\"/en/margin-call-vs-stop-out-forex\">margin call versus stop out</a> to learn how to keep the margin level well above the 50% threshold.</p>\n<p>On other fees, the Pricing page states that the broker charges <strong>no deposit fees</strong> and credits withdrawals within <strong>2 hours</strong>. These are the broker's own claims, so traders should check them against the payment method they use, because banks and payment processors can still add their own charges.</p>\n<h2 id=\"the_real_cost_of_one_ec_markets_lot_after_a_rebate_by_link\">The Real Cost Of One EC Markets Lot After A Rebate, By Link</h2>\n<figure><img src=\"/assets/img/posts/media/2026/11/ec-markets-rebate-rate-table-backcom.webp\" alt=\"EC Markets rebate rate table on BackComTrader: FX, indices and oil at 8, 18 and 28 USD per lot, gold and silver at 18, 28 and 38 USD per lot by account type\" width=\"907\" height=\"465\" loading=\"lazy\" decoding=\"async\"><figcaption>ECMarkets Rebates page on this site — Rebate Rate Table</figcaption></figure>\n<p><strong>The real cost of one lot</strong> is spread plus commission minus the rebate, and it is the number that should drive the choice of how to open an account. EC Markets offers three referral links that differ in spread markup and rebate level.</p>\n<div data-block=\"table\"><table><thead><tr><th>Registration link</th><th>Spread per the broker page (described on gold)</th><th>FX, indices, oil rebate</th><th>Gold, silver rebate</th></tr></thead><tbody><tr><td><strong>No Markup</strong></td><td>Normal</td><td>8 USD/lot</td><td>18 USD/lot</td></tr><tr><td><strong>Markup 1</strong></td><td>Plus 1 pip</td><td>18 USD/lot</td><td>28 USD/lot</td></tr><tr><td><strong>Markup 2</strong></td><td>Plus 2 pips</td><td>28 USD/lot</td><td>38 USD/lot</td></tr></tbody></table>\n</div>\n<p><strong>Rebate reference as of 11/11/2026 from the EC Markets broker page on the site, effective from 1 October 2026. Rebates can change, so check again before opening an account.</strong></p>\n<p>The broker page only describes the spread markup on gold (XAUUSD), so the example below uses one gold lot. Assume 1 gold pip equals 10 USD per lot, and call the base spread of the No Markup link S (traders measure it on MT5):</p>\n<blockquote><p><strong>Real cost = Spread cost + Commission − Rebate</strong></p>\n</blockquote>\n<ul><li>No Markup: spread S, minus an 18 USD rebate, so the real cost is S − 18 USD.</li><li>Markup 1: spread S plus 10 USD, minus a 28 USD rebate, so the real cost is still S − 18 USD.</li><li>Markup 2: spread S plus 20 USD, minus a 38 USD rebate, so the real cost is still S − 18 USD.</li></ul>\n<p>All three give almost the same result, because the rebate rises by 10 USD at each markup step, exactly the cost of one extra pip of spread. The markup on forex pairs is not described on the broker page, so <strong>measure the EURUSD spread on each link</strong> before applying the same comparison. Traders should not pick a markup link only because the rebate figure looks larger.</p>\n<p>The 8, 18 and 28 USD figures in the table apply to the STD account. The rebate table also has an ECN-UV line at <strong>2.5 USD/lot</strong> and no separate line for the PRO account, so <strong>confirm the PRO rebate with support</strong> before choosing that account. The rebate is paid out of the IB commission that EC Markets pays to the introducing partner, not a refund of the broker's own trading fee, and it is calculated on closed lots whether the trade wins or loses. The guide to <a href=\"/en/trusted-gold-trading-broker-criteria\">trusted gold trading brokers</a> adds criteria for comparing gold spreads across brokers.</p>\n<p>To see the rebate currently applied, traders can open the <a href=\"/en/broker/ecmarkets\">EC Markets Rebates and trading conditions page</a>, or use the <a href=\"https://go.backcom.io/ecmarkets?utm_source=web-en&amp;utm_medium=article_end&amp;utm_campaign=p451\" rel=\"sponsored nofollow\">EC Markets registration link</a> when opening a new account. BackComTrader is an independent introducing broker (IB/affiliate) of EC Markets; rebates are paid from the commission the broker pays BackComTrader — see the <a href=\"/en/risk-disclaimer\">risk disclaimer</a>.</p>\n<h2 id=\"frequently_asked_questions_faq_about_ec_markets_trading_fees\">Frequently Asked Questions (FAQ) About EC Markets Trading Fees</h2>\n<div data-block=\"faq\"><details open><summary><h3 id=\"does_ec_markets_have_a_raw_spread_account\">Does EC Markets Have A Raw Spread Account?</h3>\n</summary><div data-role=\"answer\"><p>There is no account named Raw on the official page. The equivalent is <strong>ECN</strong>, with spreads from 0.0 pip plus a commission of 1.5 USD per side. Traders used to Raw accounts elsewhere should compare the 3 USD round-turn commission per lot, not just the spread.</p>\n</div>\n</details>\n<details><summary><h3 id=\"which_ec_markets_account_is_the_cheapest\">Which EC Markets Account Is The Cheapest?</h3>\n</summary><div data-role=\"answer\"><p>There is no single answer for every trader. STD has no commission but spreads from 1.0 pip, ECN is cheaper when the live spread is low enough to absorb the 0.3 pip commission, and PRO needs <strong>5,000 USD</strong> as a minimum deposit. The reliable method is to measure demo spreads on each type and convert them into dollars per lot.</p>\n</div>\n</details>\n<details><summary><h3 id=\"what_time_does_ec_markets_charge_overnight_swap\">What Time Does EC Markets Charge Overnight Swap?</h3>\n</summary><div data-role=\"answer\"><p>The broker states rollover at 00:00 GMT+2, which equals about <strong>22:00 UTC</strong> outside daylight saving time. Positions held from Wednesday to Thursday are charged three days of interest. Exact swap rates are not published on the Pricing page, so traders need to read them in the MT5 Specification window.</p>\n</div>\n</details>\n<details><summary><h3 id=\"does_ec_markets_charge_deposit_or_withdrawal_fees\">Does EC Markets Charge Deposit Or Withdrawal Fees?</h3>\n</summary><div data-role=\"answer\"><p>The Pricing page states no deposit fees and withdrawals credited within 2 hours. This is the broker's own information. Banks or payment processors may still charge their own fees, so traders should check before depositing a large amount.</p>\n</div>\n</details>\n</div>\n<h2 id=\"conclusion_measure_the_real_spread_before_choosing_an_account\">Conclusion: Measure The Real Spread Before Choosing An Account</h2>\n<p><strong>EC Markets trading fees</strong> are best read in three layers: spread, the 1.5 USD per side ECN commission and overnight swap. Traders need to weigh the account type, the spread measured live on MT5 and the rebate together, rather than relying on the \"from 0.0 pips\" headline.</p>\n<p>Before depositing, a trader should open a demo, measure spread in the same time window on each type, read the swap in Specification and convert everything to dollars per lot. For the broker's entities and licences, traders can read <a href=\"/en/is-ec-markets-legit\">Is EC Markets legit</a>.</p>\n<blockquote><p><strong>Disclaimer:</strong> This content is compiled by BackComTrader for information and reference only. It is not investment advice, a trading recommendation or financial advice. CFD trading carries high leverage risk and traders can lose all the capital they deposit. Spreads, commissions, swap and rebates change over time, so traders should check the broker's official pages before trading.</p>\n</blockquote>\n<aside data-block=\"top-brokers\" aria-label=\"Top Trusted Forex Brokers 2026\"><p data-role=\"badge\">★ Recommended</p>\n<p data-role=\"title\">Top Trusted Forex Brokers 2026</p>\n<ul><li><a href=\"https://go.backcom.io/exness\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/01/exness.webp\" alt=\"Exness\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Exness</strong><span data-role=\"rating\">4.9</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://go.backcom.io/xm\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/12/xm.webp\" alt=\"XM\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>XM</strong><span data-role=\"rating\">4.8</span><span data-role=\"label\">90% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://go.backcom.io/hfm\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/05/hfm.webp\" alt=\"HFM\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>HFM</strong><span data-role=\"rating\">4.7</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://go.backcom.io/vantage\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/03/idQAXq_VIl_logos.webp\" alt=\"Vantage\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Vantage</strong><span data-role=\"rating\">4.6</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://ic.com/?camp=95095\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/08/ICMarkets.webp\" alt=\"IC Markets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>IC Markets</strong><span data-role=\"rating\">4.6</span><span data-role=\"label\">$4 / lot Rebate</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://vtm.pro/la5-com/vi/0kpZyuRX\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/04/vtmarkets.webp\" alt=\"VTMarkets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>VTMarkets</strong><span data-role=\"rating\">4.5</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://go.backcom.io/ecmarkets\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/04/ec-markets.webp\" alt=\"ECMarkets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>ECMarkets</strong><span data-role=\"rating\">4.4</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://ultgo.com/la-com/ENGLISH/BX0KiiF3\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/12/ultima.webp\" alt=\"Ultima\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Ultima</strong><span data-role=\"rating\">4.4</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li></ul>\n</aside>",
+ "faq": [
+  {
+   "q": "Does EC Markets Have A Raw Spread Account?",
+   "a": "There is no account named Raw on the official page. The equivalent is ECN, with spreads from 0.0 pip plus a commission of 1.5 USD per side. Traders used to Raw accounts elsewhere should compare the 3 USD round-turn commission per lot, not just the spread."
+  },
+  {
+   "q": "Which EC Markets Account Is The Cheapest?",
+   "a": "There is no single answer for every trader. STD has no commission but spreads from 1.0 pip, ECN is cheaper when the live spread is low enough to absorb the 0.3 pip commission, and PRO needs 5,000 USD as a minimum deposit. The reliable method is to measure demo spreads on each type and convert them into dollars per lot."
+  },
+  {
+   "q": "What Time Does EC Markets Charge Overnight Swap?",
+   "a": "The broker states rollover at 00:00 GMT+2, which equals about 22:00 UTC outside daylight saving time. Positions held from Wednesday to Thursday are charged three days of interest. Exact swap rates are not published on the Pricing page, so traders need to read them in the MT5 Specification window."
+  },
+  {
+   "q": "Does EC Markets Charge Deposit Or Withdrawal Fees?",
+   "a": "The Pricing page states no deposit fees and withdrawals credited within 2 hours. This is the broker's own information. Banks or payment processors may still charge their own fees, so traders should check before depositing a large amount."
+  }
+ ],
+ "related": [
+  "binance-vs-okx-futures-fees",
+  "how-to-check-forex-broker-license-steps",
+  "trusted-gold-trading-broker-criteria"
+ ],
+ "alternates": {
+  "vi": "/vi/phi-giao-dich-ec-markets-spread-commission-swap",
+  "en": "/en/ec-markets-trading-fees-spread-commission-swap"
+ },
+ "blocks": [
+  "faq",
+  "table",
+  "top-brokers"
+ ],
+ "source": "https://backcom.io/en/ec-markets-trading-fees-spread-commission-swap",
+ "listReadingMinutes": 12,
+ "images": [
+  "/assets/img/posts/media/2026/11/ec-markets-account-types-comparison-table.webp",
+  "/assets/img/posts/media/2026/11/ec-markets-ecn-account-commission-details.webp",
+  "/assets/img/posts/media/2026/11/ec-markets-rebate-rate-table-backcom.webp",
+  "/assets/img/posts/uploads/2026/01/exness.webp",
+  "/assets/img/posts/uploads/2025/12/xm.webp",
+  "/assets/img/posts/uploads/2025/05/hfm.webp",
+  "/assets/img/posts/uploads/2026/03/idQAXq_VIl_logos.webp",
+  "/assets/img/posts/uploads/2026/08/ICMarkets.webp",
+  "/assets/img/posts/uploads/2026/04/vtmarkets.webp",
+  "/assets/img/posts/uploads/2026/04/ec-markets.webp",
+  "/assets/img/posts/uploads/2025/12/ultima.webp"
+ ]
+}

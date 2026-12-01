@@ -1,0 +1,5034 @@
+{
+ "area": "blog",
+ "generated": "2026-12-01",
+ "source": "https://backcom.io",
+ "evidenceIndex": {
+  "L": {
+   "id": "ev_b15ac8c164fd2599ddde5668e9307432f7dfb6c67e1b0d1ad9160910f52d8320",
+   "what": "analyze-web-bundle /vi/blog (scripts, endpoints)",
+   "file": "docs/research/rea/blog/ev/vi-blog-bundle.json"
+  },
+  "A": {
+   "id": "ev_65192398e5ee3fe11e59a8f6e20634855ae3b4e3ad13cdb6c85e83c3972c7a16",
+   "what": "analyze-web-bundle article /vi/expectancy-la-gi-trong-trading-cong-thuc",
+   "file": "docs/research/rea/blog/ev/article-expectancy-bundle.json"
+  },
+  "AI": {
+   "id": "ev_c2230bb254e16135a783aca9e76d8da6545f4e5159a8ddf83bb876940b38fd96",
+   "what": "inspect-web-page article (DOM, resources, storage keys)",
+   "file": "docs/research/rea/blog/ev/article-expectancy-inspect.json"
+  },
+  "AS": {
+   "id": "ev_40e1fa34c7955cd9893d0694d77baee05b29aa06a1a6d933d8f0bec0e711b4d2",
+   "what": "inspect-web-page article with script sources (input of export-web-scripts)",
+   "file": "docs/research/rea/blog/ev/article-expectancy-scripts.json"
+  },
+  "SL": {
+   "id": "ev_67353579f1fec0797e3b8a67bfe3dabb8473ee56e43e7759fa20f1b716295ff2",
+   "what": "capture-browser-scenario: /vi/blog search \"MT5\" -> pg=2 (network)",
+   "file": "docs/research/rea/blog/ev/scenario-listing-flow.json"
+  },
+  "SC": {
+   "id": "ev_61a3d04a512158639f4de9bf96c96a399e3ec330cce53cad5c468d6334edc79b",
+   "what": "capture-browser-scenario: category market filter + /page/2?thi-truong=crypto",
+   "file": "docs/research/rea/blog/ev/scenario-category-flow.json"
+  },
+  "SM": {
+   "id": "ev_615bb0d98d9be00e1703d1aa1e03095d932cd533e85f4bf10ab0fe7db022edce",
+   "what": "capture-browser-scenario 390px: TOC sheet open/jump/close, FAQ exclusive accordion, post-rating GET",
+   "file": "docs/research/rea/blog/ev/scenario-article-mobile-flow.json"
+  },
+  "SD": {
+   "id": "ev_8292159b0fdb3ea271349c203882e5699e8ee952a4ad040f1b22aadbcfd97a7c",
+   "what": "capture-browser-scenario 1440px: copy link, broker carousel next, storage snapshot",
+   "file": "docs/research/rea/blog/ev/scenario-article-desktop-flow.json"
+  },
+  "SK": {
+   "id": "ev_278607127a19417879e65e84ddf707b180116cb6efee9ac698821f6a433912c7",
+   "what": "capture-browser-scenario: checker article (locked, no checker API), carousel, ad info",
+   "file": "docs/research/rea/blog/ev/scenario-checker-article-flow.json"
+  },
+  "H": {
+   "id": "ev_ca8f5b4a40f257957bbc63755d428a00a03ce7037d561197c41368cfc49ed8c2",
+   "what": "inspect-web-network-capture of HAR (8 blog pages, document+API requests)",
+   "file": "docs/research/rea/blog/ev/blog-flows-har.json"
+  },
+  "C": {
+   "id": "ev_48ffbedbc8555a21b5cc6b168cd49a9eb49c7d16451a6798212db312889a87aa",
+   "what": "compare-static-and-observed-endpoints (blog chunk vs HAR): /api/post-rating matched",
+   "file": "docs/research/rea/blog/ev/compare-endpoints.json"
+  },
+  "J": {
+   "id": "ev_a850e2676920ab15fa7d3b97629ffacf431e23d1b3d537a33c31d03882d7e73f",
+   "what": "analyze-javascript-application of blog chunk 1lx-8m-cmp77l.js",
+   "file": "docs/research/rea/blog/ev/js-app-blog.json"
+  },
+  "LA1": {
+   "id": "ev_fe217b4f64636740f5a58cd0283dba7b9aff61359616ff3a7d44f860363cb5a9",
+   "what": "listeners a[data-tocl]: none (native anchor)",
+   "file": "docs/research/rea/blog/ev/listeners/article-1.json"
+  },
+  "LA2": {
+   "id": "ev_4cb7dea8380ddfc9c16e1584a138785f77a55af802ad5f65ae1266197a80e5fc",
+   "what": "listeners mobile TOC button: React click",
+   "file": "docs/research/rea/blog/ev/listeners/article-2.json"
+  },
+  "LA3": {
+   "id": "ev_852e8e1ee6a3b3278625decb4833d54a00a53969a4b5d8fe8201ff2b133038ca",
+   "what": "listeners FAQ summary: none (native <details>)",
+   "file": "docs/research/rea/blog/ev/listeners/article-3.json"
+  },
+  "LA4": {
+   "id": "ev_38508c4739fabbdf2cedc6c61d2c238fee13339f1bf3f158608bd838ee93b440",
+   "what": "listeners #bc-feedback button (React root delegation)",
+   "file": "docs/research/rea/blog/ev/listeners/article-4.json"
+  },
+  "LA5": {
+   "id": "ev_6fd81819460a0981ad95bc52e809d62e143cda09ca7cd805050db8a7acc82d00",
+   "what": "listeners carousel next button: React click",
+   "file": "docs/research/rea/blog/ev/listeners/article-5.json"
+  },
+  "LA6": {
+   "id": "ev_1aa5c247db6ac08e51851485b64f213b281cf13b2569bb704104cb1e79cc1f2e",
+   "what": "listeners ad-info button: React click",
+   "file": "docs/research/rea/blog/ev/listeners/article-6.json"
+  },
+  "LA7": {
+   "id": "ev_470b32206ae07e70ba7afa9a220804d07472cdc995f5258c69b258e8886e343c",
+   "what": "listeners #bc-article: native click (image zoom) at 1lx-8m-cmp77l.js:5483",
+   "file": "docs/research/rea/blog/ev/listeners/article-7.json"
+  },
+  "LA8": {
+   "id": "ev_e66b4db83dd18bbf1be1c53b14165cc8c689e1c2e440bd5bfdfb02b2702dbdbf",
+   "what": "listeners rating row (React root delegation)",
+   "file": "docs/research/rea/blog/ev/listeners/article-8.json"
+  },
+  "LA9": {
+   "id": "ev_4fd022e9542b6c011383d065d54a0e47c3eff3b334832c3f26411a5e8dfb9a69",
+   "what": "listeners rating star (React root delegation)",
+   "file": "docs/research/rea/blog/ev/listeners/article-9.json"
+  },
+  "LL1": {
+   "id": "ev_c2e388ee311dac8881f598205d93b35e85180f0a9d744e28c28bc8435b77fb9f",
+   "what": "listeners search form: none (native GET form)",
+   "file": "docs/research/rea/blog/ev/listeners/listing-1.json"
+  },
+  "LL2": {
+   "id": "ev_625166a088c5037ce411c91aace1c59aa31a384e1de1f0769259a324aad86c23",
+   "what": "listeners search button: none",
+   "file": "docs/research/rea/blog/ev/listeners/listing-2.json"
+  },
+  "LL3": {
+   "id": "ev_ce9ae79444130e83089d36714825ed5411781dbadd56717bf67db884e5e30674",
+   "what": "listeners search input: only React \"invalid\"",
+   "file": "docs/research/rea/blog/ev/listeners/listing-3.json"
+  },
+  "LL4": {
+   "id": "ev_dd59ae3c76f9f138ac0a1830cfcbb0343270f87c41472982ecf9e51e4f591bf5",
+   "what": "listeners market chip: none (plain link)",
+   "file": "docs/research/rea/blog/ev/listeners/listing-4.json"
+  },
+  "LL5": {
+   "id": "ev_f88c521a88162c819a7f104398564bd043e8548957cef369f5ef90b3361e0973",
+   "what": "listeners category pagination link: none (plain link)",
+   "file": "docs/research/rea/blog/ev/listeners/listing-5.json"
+  },
+  "LL6": {
+   "id": "ev_168b9dc8b01306ac9a5cca666a88c204919fb3bca1d0a9a15ce31abc92cc5507",
+   "what": "listeners ad banner link: none",
+   "file": "docs/research/rea/blog/ev/listeners/listing-6.json"
+  },
+  "LL7": {
+   "id": "ev_92fa173550be07339573f773ff7aca917b250304e44d2b38a85dddf81fb3b024",
+   "what": "listeners ad-info button: React click",
+   "file": "docs/research/rea/blog/ev/listeners/listing-7.json"
+  }
+ },
+ "count": 190,
+ "vectors": [
+  {
+   "id": "reading.progress.1440.0",
+   "feature": "reading.progress",
+   "page": "/vi/expectancy-la-gi-trong-trading-cong-thuc",
+   "inputs": {
+    "viewport": {
+     "width": 1440,
+     "height": 900
+    },
+    "articleTop": 158,
+    "articleHeight": 13169,
+    "readMinutes": 14,
+    "scrollY": 158
+   },
+   "expected": {
+    "pct": "0%",
+    "readLeftText": "còn khoảng 14 phút",
+    "topBarTransformApprox": "scaleX(0)"
+   },
+   "evidence": [
+    "SM",
+    "file:ev/scrolltest-1440.json"
+   ],
+   "check": "Scroll window to scrollY after layout settles; compare [data-read-pct] text, [data-read-left] text. Formula: L=H-0.6*vh; c=clamp((scrollY-articleTop)/L,0,1); pct=round(100c); left=max(1,ceil(readMinutes*(1-c))). Article height depends on rendered layout, so recompute expected from the local page geometry with the same formula if heights differ."
+  },
+  {
+   "id": "reading.progress.1440.1",
+   "feature": "reading.progress",
+   "page": "/vi/expectancy-la-gi-trong-trading-cong-thuc",
+   "inputs": {
+    "viewport": {
+     "width": 1440,
+     "height": 900
+    },
+    "articleTop": 158,
+    "articleHeight": 13169,
+    "readMinutes": 14,
+    "scrollY": 1391
+   },
+   "expected": {
+    "pct": "10%",
+    "readLeftText": "còn khoảng 13 phút",
+    "topBarTransformApprox": "scaleX(0.0976357)"
+   },
+   "evidence": [
+    "SM",
+    "file:ev/scrolltest-1440.json"
+   ],
+   "check": "Scroll window to scrollY after layout settles; compare [data-read-pct] text, [data-read-left] text. Formula: L=H-0.6*vh; c=clamp((scrollY-articleTop)/L,0,1); pct=round(100c); left=max(1,ceil(readMinutes*(1-c))). Article height depends on rendered layout, so recompute expected from the local page geometry with the same formula if heights differ."
+  },
+  {
+   "id": "toc.spy.1440.1",
+   "feature": "toc.spy",
+   "page": "/vi/expectancy-la-gi-trong-trading-cong-thuc",
+   "inputs": {
+    "viewport": {
+     "width": 1440,
+     "height": 900
+    },
+    "scrollY": 1391,
+    "note": "single programmatic jump from previous sample"
+   },
+   "expected": {
+    "activeHref": "#expectancy_la_gi_trong_trading_ky_vong_toan_hoc_trong_trading_noi_len_dieu_gi",
+    "mobileBarText": "Mục Lục · 1/10Expectancy Là Gì Trong Trading? Kỳ Vọng Toán Học Trong Trading Nói"
+   },
+   "evidence": [
+    "SM",
+    "file:ev/scrolltest-1440.json"
+   ],
+   "check": "a[data-tocl].is-on href; mobile bar text \"Mục Lục · i/N <title>\". Depends on jump history (active = last heading entering the -15%/-70% band)."
+  },
+  {
+   "id": "reading.progress.1440.2",
+   "feature": "reading.progress",
+   "page": "/vi/expectancy-la-gi-trong-trading-cong-thuc",
+   "inputs": {
+    "viewport": {
+     "width": 1440,
+     "height": 900
+    },
+    "articleTop": 158,
+    "articleHeight": 13169,
+    "readMinutes": 14,
+    "scrollY": 3182
+   },
+   "expected": {
+    "pct": "24%",
+    "readLeftText": "còn khoảng 11 phút",
+    "topBarTransformApprox": "scaleX(0.239457)"
+   },
+   "evidence": [
+    "SM",
+    "file:ev/scrolltest-1440.json"
+   ],
+   "check": "Scroll window to scrollY after layout settles; compare [data-read-pct] text, [data-read-left] text. Formula: L=H-0.6*vh; c=clamp((scrollY-articleTop)/L,0,1); pct=round(100c); left=max(1,ceil(readMinutes*(1-c))). Article height depends on rendered layout, so recompute expected from the local page geometry with the same formula if heights differ."
+  },
+  {
+   "id": "toc.spy.1440.2",
+   "feature": "toc.spy",
+   "page": "/vi/expectancy-la-gi-trong-trading-cong-thuc",
+   "inputs": {
+    "viewport": {
+     "width": 1440,
+     "height": 900
+    },
+    "scrollY": 3182,
+    "note": "single programmatic jump from previous sample"
+   },
+   "expected": {
+    "activeHref": "#expectancy_la_gi_trong_trading_ky_vong_toan_hoc_trong_trading_noi_len_dieu_gi",
+    "mobileBarText": "Mục Lục · 1/10Expectancy Là Gì Trong Trading? Kỳ Vọng Toán Học Trong Trading Nói"
+   },
+   "evidence": [
+    "SM",
+    "file:ev/scrolltest-1440.json"
+   ],
+   "check": "a[data-tocl].is-on href; mobile bar text \"Mục Lục · i/N <title>\". Depends on jump history (active = last heading entering the -15%/-70% band)."
+  },
+  {
+   "id": "reading.progress.1440.3",
+   "feature": "reading.progress",
+   "page": "/vi/expectancy-la-gi-trong-trading-cong-thuc",
+   "inputs": {
+    "viewport": {
+     "width": 1440,
+     "height": 900
+    },
+    "articleTop": 158,
+    "articleHeight": 13169,
+    "readMinutes": 14,
+    "scrollY": 5336
+   },
+   "expected": {
+    "pct": "41%",
+    "readLeftText": "còn khoảng 9 phút",
+    "topBarTransformApprox": "scaleX(0.410022)"
+   },
+   "evidence": [
+    "SM",
+    "file:ev/scrolltest-1440.json"
+   ],
+   "check": "Scroll window to scrollY after layout settles; compare [data-read-pct] text, [data-read-left] text. Formula: L=H-0.6*vh; c=clamp((scrollY-articleTop)/L,0,1); pct=round(100c); left=max(1,ceil(readMinutes*(1-c))). Article height depends on rendered layout, so recompute expected from the local page geometry with the same formula if heights differ."
+  },
+  {
+   "id": "toc.spy.1440.3",
+   "feature": "toc.spy",
+   "page": "/vi/expectancy-la-gi-trong-trading-cong-thuc",
+   "inputs": {
+    "viewport": {
+     "width": 1440,
+     "height": 900
+    },
+    "scrollY": 5336,
+    "note": "single programmatic jump from previous sample"
+   },
+   "expected": {
+    "activeHref": "#expectancy_la_gi_trong_trading_ky_vong_toan_hoc_trong_trading_noi_len_dieu_gi",
+    "mobileBarText": "Mục Lục · 1/10Expectancy Là Gì Trong Trading? Kỳ Vọng Toán Học Trong Trading Nói"
+   },
+   "evidence": [
+    "SM",
+    "file:ev/scrolltest-1440.json"
+   ],
+   "check": "a[data-tocl].is-on href; mobile bar text \"Mục Lục · i/N <title>\". Depends on jump history (active = last heading entering the -15%/-70% band)."
+  },
+  {
+   "id": "reading.progress.1440.4",
+   "feature": "reading.progress",
+   "page": "/vi/expectancy-la-gi-trong-trading-cong-thuc",
+   "inputs": {
+    "viewport": {
+     "width": 1440,
+     "height": 900
+    },
+    "articleTop": 158,
+    "articleHeight": 13169,
+    "readMinutes": 14,
+    "scrollY": 7760
+   },
+   "expected": {
+    "pct": "60%",
+    "readLeftText": "còn khoảng 6 phút",
+    "topBarTransformApprox": "scaleX(0.601968)"
+   },
+   "evidence": [
+    "SM",
+    "file:ev/scrolltest-1440.json"
+   ],
+   "check": "Scroll window to scrollY after layout settles; compare [data-read-pct] text, [data-read-left] text. Formula: L=H-0.6*vh; c=clamp((scrollY-articleTop)/L,0,1); pct=round(100c); left=max(1,ceil(readMinutes*(1-c))). Article height depends on rendered layout, so recompute expected from the local page geometry with the same formula if heights differ."
+  },
+  {
+   "id": "toc.spy.1440.4",
+   "feature": "toc.spy",
+   "page": "/vi/expectancy-la-gi-trong-trading-cong-thuc",
+   "inputs": {
+    "viewport": {
+     "width": 1440,
+     "height": 900
+    },
+    "scrollY": 7760,
+    "note": "single programmatic jump from previous sample"
+   },
+   "expected": {
+    "activeHref": "#chi_phi_giao_dich_an_vao_expectancy_nhu_the_nao",
+    "mobileBarText": "Mục Lục · 6/10Chi Phí Giao Dịch Ăn Vào Expectancy Như Thế Nào"
+   },
+   "evidence": [
+    "SM",
+    "file:ev/scrolltest-1440.json"
+   ],
+   "check": "a[data-tocl].is-on href; mobile bar text \"Mục Lục · i/N <title>\". Depends on jump history (active = last heading entering the -15%/-70% band)."
+  },
+  {
+   "id": "reading.progress.1440.5",
+   "feature": "reading.progress",
+   "page": "/vi/expectancy-la-gi-trong-trading-cong-thuc",
+   "inputs": {
+    "viewport": {
+     "width": 1440,
+     "height": 900
+    },
+    "articleTop": 158,
+    "articleHeight": 13169,
+    "readMinutes": 14,
+    "scrollY": 11138
+   },
+   "expected": {
+    "pct": "87%",
+    "readLeftText": "còn khoảng 2 phút",
+    "topBarTransformApprox": "scaleX(0.869457)"
+   },
+   "evidence": [
+    "SM",
+    "file:ev/scrolltest-1440.json"
+   ],
+   "check": "Scroll window to scrollY after layout settles; compare [data-read-pct] text, [data-read-left] text. Formula: L=H-0.6*vh; c=clamp((scrollY-articleTop)/L,0,1); pct=round(100c); left=max(1,ceil(readMinutes*(1-c))). Article height depends on rendered layout, so recompute expected from the local page geometry with the same formula if heights differ."
+  },
+  {
+   "id": "toc.spy.1440.5",
+   "feature": "toc.spy",
+   "page": "/vi/expectancy-la-gi-trong-trading-cong-thuc",
+   "inputs": {
+    "viewport": {
+     "width": 1440,
+     "height": 900
+    },
+    "scrollY": 11138,
+    "note": "single programmatic jump from previous sample"
+   },
+   "expected": {
+    "activeHref": "#can_bao_nhieu_lenh_de_tinh_expectancy",
+    "mobileBarText": "Mục Lục · 9/10Câu Hỏi Thường Gặp Về Expectancy Trong Trading"
+   },
+   "evidence": [
+    "SM",
+    "file:ev/scrolltest-1440.json"
+   ],
+   "check": "a[data-tocl].is-on href; mobile bar text \"Mục Lục · i/N <title>\". Depends on jump history (active = last heading entering the -15%/-70% band)."
+  },
+  {
+   "id": "reading.progress.1440.6",
+   "feature": "reading.progress",
+   "page": "/vi/expectancy-la-gi-trong-trading-cong-thuc",
+   "inputs": {
+    "viewport": {
+     "width": 1440,
+     "height": 900
+    },
+    "articleTop": 158,
+    "articleHeight": 13169,
+    "readMinutes": 14,
+    "scrollY": 11756
+   },
+   "expected": {
+    "pct": "92%",
+    "readLeftText": "còn khoảng 2 phút",
+    "topBarTransformApprox": "scaleX(0.918393)"
+   },
+   "evidence": [
+    "SM",
+    "file:ev/scrolltest-1440.json"
+   ],
+   "check": "Scroll window to scrollY after layout settles; compare [data-read-pct] text, [data-read-left] text. Formula: L=H-0.6*vh; c=clamp((scrollY-articleTop)/L,0,1); pct=round(100c); left=max(1,ceil(readMinutes*(1-c))). Article height depends on rendered layout, so recompute expected from the local page geometry with the same formula if heights differ."
+  },
+  {
+   "id": "toc.spy.1440.6",
+   "feature": "toc.spy",
+   "page": "/vi/expectancy-la-gi-trong-trading-cong-thuc",
+   "inputs": {
+    "viewport": {
+     "width": 1440,
+     "height": 900
+    },
+    "scrollY": 11756,
+    "note": "single programmatic jump from previous sample"
+   },
+   "expected": {
+    "activeHref": "#can_bao_nhieu_lenh_de_tinh_expectancy",
+    "mobileBarText": "Mục Lục · 9/10Câu Hỏi Thường Gặp Về Expectancy Trong Trading"
+   },
+   "evidence": [
+    "SM",
+    "file:ev/scrolltest-1440.json"
+   ],
+   "check": "a[data-tocl].is-on href; mobile bar text \"Mục Lục · i/N <title>\". Depends on jump history (active = last heading entering the -15%/-70% band)."
+  },
+  {
+   "id": "reading.progress.390.0",
+   "feature": "reading.progress",
+   "page": "/vi/expectancy-la-gi-trong-trading-cong-thuc",
+   "inputs": {
+    "viewport": {
+     "width": 390,
+     "height": 900
+    },
+    "articleTop": 237,
+    "articleHeight": 16059,
+    "readMinutes": 14,
+    "scrollY": 237
+   },
+   "expected": {
+    "pct": "0%",
+    "readLeftText": "còn khoảng 14 phút",
+    "topBarTransformApprox": "scaleX(0)"
+   },
+   "evidence": [
+    "SM",
+    "file:ev/scrolltest-390.json"
+   ],
+   "check": "Scroll window to scrollY after layout settles; compare [data-read-pct] text, [data-read-left] text. Formula: L=H-0.6*vh; c=clamp((scrollY-articleTop)/L,0,1); pct=round(100c); left=max(1,ceil(readMinutes*(1-c))). Article height depends on rendered layout, so recompute expected from the local page geometry with the same formula if heights differ."
+  },
+  {
+   "id": "reading.progress.390.1",
+   "feature": "reading.progress",
+   "page": "/vi/expectancy-la-gi-trong-trading-cong-thuc",
+   "inputs": {
+    "viewport": {
+     "width": 390,
+     "height": 900
+    },
+    "articleTop": 237,
+    "articleHeight": 16059,
+    "readMinutes": 14,
+    "scrollY": 1734
+   },
+   "expected": {
+    "pct": "10%",
+    "readLeftText": "còn khoảng 13 phút",
+    "topBarTransformApprox": "scaleX(0.0964759)"
+   },
+   "evidence": [
+    "SM",
+    "file:ev/scrolltest-390.json"
+   ],
+   "check": "Scroll window to scrollY after layout settles; compare [data-read-pct] text, [data-read-left] text. Formula: L=H-0.6*vh; c=clamp((scrollY-articleTop)/L,0,1); pct=round(100c); left=max(1,ceil(readMinutes*(1-c))). Article height depends on rendered layout, so recompute expected from the local page geometry with the same formula if heights differ."
+  },
+  {
+   "id": "toc.spy.390.1",
+   "feature": "toc.spy",
+   "page": "/vi/expectancy-la-gi-trong-trading-cong-thuc",
+   "inputs": {
+    "viewport": {
+     "width": 390,
+     "height": 900
+    },
+    "scrollY": 1734,
+    "note": "single programmatic jump from previous sample"
+   },
+   "expected": {
+    "activeHref": "#expectancy_la_gi_trong_trading_ky_vong_toan_hoc_trong_trading_noi_len_dieu_gi",
+    "mobileBarText": "MỤC LỤC · 1/10 Expectancy Là Gì Trong Trading? Kỳ Vọng Toán Học Trong Trading Nó"
+   },
+   "evidence": [
+    "SM",
+    "file:ev/scrolltest-390.json"
+   ],
+   "check": "a[data-tocl].is-on href; mobile bar text \"Mục Lục · i/N <title>\". Depends on jump history (active = last heading entering the -15%/-70% band)."
+  },
+  {
+   "id": "reading.progress.390.2",
+   "feature": "reading.progress",
+   "page": "/vi/expectancy-la-gi-trong-trading-cong-thuc",
+   "inputs": {
+    "viewport": {
+     "width": 390,
+     "height": 900
+    },
+    "articleTop": 237,
+    "articleHeight": 16059,
+    "readMinutes": 14,
+    "scrollY": 4134
+   },
+   "expected": {
+    "pct": "25%",
+    "readLeftText": "còn khoảng 11 phút",
+    "topBarTransformApprox": "scaleX(0.246489)"
+   },
+   "evidence": [
+    "SM",
+    "file:ev/scrolltest-390.json"
+   ],
+   "check": "Scroll window to scrollY after layout settles; compare [data-read-pct] text, [data-read-left] text. Formula: L=H-0.6*vh; c=clamp((scrollY-articleTop)/L,0,1); pct=round(100c); left=max(1,ceil(readMinutes*(1-c))). Article height depends on rendered layout, so recompute expected from the local page geometry with the same formula if heights differ."
+  },
+  {
+   "id": "toc.spy.390.2",
+   "feature": "toc.spy",
+   "page": "/vi/expectancy-la-gi-trong-trading-cong-thuc",
+   "inputs": {
+    "viewport": {
+     "width": 390,
+     "height": 900
+    },
+    "scrollY": 4134,
+    "note": "single programmatic jump from previous sample"
+   },
+   "expected": {
+    "activeHref": "#expectancy_la_gi_trong_trading_ky_vong_toan_hoc_trong_trading_noi_len_dieu_gi",
+    "mobileBarText": "MỤC LỤC · 1/10 Expectancy Là Gì Trong Trading? Kỳ Vọng Toán Học Trong Trading Nó"
+   },
+   "evidence": [
+    "SM",
+    "file:ev/scrolltest-390.json"
+   ],
+   "check": "a[data-tocl].is-on href; mobile bar text \"Mục Lục · i/N <title>\". Depends on jump history (active = last heading entering the -15%/-70% band)."
+  },
+  {
+   "id": "reading.progress.390.3",
+   "feature": "reading.progress",
+   "page": "/vi/expectancy-la-gi-trong-trading-cong-thuc",
+   "inputs": {
+    "viewport": {
+     "width": 390,
+     "height": 900
+    },
+    "articleTop": 237,
+    "articleHeight": 16059,
+    "readMinutes": 14,
+    "scrollY": 7376
+   },
+   "expected": {
+    "pct": "46%",
+    "readLeftText": "còn khoảng 8 phút",
+    "topBarTransformApprox": "scaleX(0.460039)"
+   },
+   "evidence": [
+    "SM",
+    "file:ev/scrolltest-390.json"
+   ],
+   "check": "Scroll window to scrollY after layout settles; compare [data-read-pct] text, [data-read-left] text. Formula: L=H-0.6*vh; c=clamp((scrollY-articleTop)/L,0,1); pct=round(100c); left=max(1,ceil(readMinutes*(1-c))). Article height depends on rendered layout, so recompute expected from the local page geometry with the same formula if heights differ."
+  },
+  {
+   "id": "toc.spy.390.3",
+   "feature": "toc.spy",
+   "page": "/vi/expectancy-la-gi-trong-trading-cong-thuc",
+   "inputs": {
+    "viewport": {
+     "width": 390,
+     "height": 900
+    },
+    "scrollY": 7376,
+    "note": "single programmatic jump from previous sample"
+   },
+   "expected": {
+    "activeHref": "#ty_le_thang_bao_nhieu_la_du_bang_expectancy_theo_win_rate_va_rr",
+    "mobileBarText": "MỤC LỤC · 5/10 Tỷ Lệ Thắng Bao Nhiêu Là Đủ? Bảng Expectancy Theo Win Rate Và R:R"
+   },
+   "evidence": [
+    "SM",
+    "file:ev/scrolltest-390.json"
+   ],
+   "check": "a[data-tocl].is-on href; mobile bar text \"Mục Lục · i/N <title>\". Depends on jump history (active = last heading entering the -15%/-70% band)."
+  },
+  {
+   "id": "reading.progress.390.4",
+   "feature": "reading.progress",
+   "page": "/vi/expectancy-la-gi-trong-trading-cong-thuc",
+   "inputs": {
+    "viewport": {
+     "width": 390,
+     "height": 900
+    },
+    "articleTop": 237,
+    "articleHeight": 16059,
+    "readMinutes": 14,
+    "scrollY": 10605
+   },
+   "expected": {
+    "pct": "67%",
+    "readLeftText": "còn khoảng 5 phút",
+    "topBarTransformApprox": "scaleX(0.668112)"
+   },
+   "evidence": [
+    "SM",
+    "file:ev/scrolltest-390.json"
+   ],
+   "check": "Scroll window to scrollY after layout settles; compare [data-read-pct] text, [data-read-left] text. Formula: L=H-0.6*vh; c=clamp((scrollY-articleTop)/L,0,1); pct=round(100c); left=max(1,ceil(readMinutes*(1-c))). Article height depends on rendered layout, so recompute expected from the local page geometry with the same formula if heights differ."
+  },
+  {
+   "id": "toc.spy.390.4",
+   "feature": "toc.spy",
+   "page": "/vi/expectancy-la-gi-trong-trading-cong-thuc",
+   "inputs": {
+    "viewport": {
+     "width": 390,
+     "height": 900
+    },
+    "scrollY": 10605,
+    "note": "single programmatic jump from previous sample"
+   },
+   "expected": {
+    "activeHref": "#bao_nhieu_lenh_thi_expectancy_dang_tin_sai_so_cua_mau_nho",
+    "mobileBarText": "MỤC LỤC · 7/10 Bao Nhiêu Lệnh Thì Expectancy Đáng Tin? Sai Số Của Mẫu Nhỏ"
+   },
+   "evidence": [
+    "SM",
+    "file:ev/scrolltest-390.json"
+   ],
+   "check": "a[data-tocl].is-on href; mobile bar text \"Mục Lục · i/N <title>\". Depends on jump history (active = last heading entering the -15%/-70% band)."
+  },
+  {
+   "id": "reading.progress.390.5",
+   "feature": "reading.progress",
+   "page": "/vi/expectancy-la-gi-trong-trading-cong-thuc",
+   "inputs": {
+    "viewport": {
+     "width": 390,
+     "height": 900
+    },
+    "articleTop": 237,
+    "articleHeight": 16059,
+    "readMinutes": 14,
+    "scrollY": 14387
+   },
+   "expected": {
+    "pct": "91%",
+    "readLeftText": "còn khoảng 2 phút",
+    "topBarTransformApprox": "scaleX(0.91182)"
+   },
+   "evidence": [
+    "SM",
+    "file:ev/scrolltest-390.json"
+   ],
+   "check": "Scroll window to scrollY after layout settles; compare [data-read-pct] text, [data-read-left] text. Formula: L=H-0.6*vh; c=clamp((scrollY-articleTop)/L,0,1); pct=round(100c); left=max(1,ceil(readMinutes*(1-c))). Article height depends on rendered layout, so recompute expected from the local page geometry with the same formula if heights differ."
+  },
+  {
+   "id": "toc.spy.390.5",
+   "feature": "toc.spy",
+   "page": "/vi/expectancy-la-gi-trong-trading-cong-thuc",
+   "inputs": {
+    "viewport": {
+     "width": 390,
+     "height": 900
+    },
+    "scrollY": 14387,
+    "note": "single programmatic jump from previous sample"
+   },
+   "expected": {
+    "activeHref": "#ket_luan_dung_expectancy_de_danh_gia_he_thong_khong_chi_nhin_ty_le_thang",
+    "mobileBarText": "MỤC LỤC · 10/10 Kết Luận: Dùng Expectancy Để Đánh Giá Hệ Thống, Không Chỉ Nhìn T"
+   },
+   "evidence": [
+    "SM",
+    "file:ev/scrolltest-390.json"
+   ],
+   "check": "a[data-tocl].is-on href; mobile bar text \"Mục Lục · i/N <title>\". Depends on jump history (active = last heading entering the -15%/-70% band)."
+  },
+  {
+   "id": "reading.progress.390.6",
+   "feature": "reading.progress",
+   "page": "/vi/expectancy-la-gi-trong-trading-cong-thuc",
+   "inputs": {
+    "viewport": {
+     "width": 390,
+     "height": 900
+    },
+    "articleTop": 237,
+    "articleHeight": 16059,
+    "readMinutes": 14,
+    "scrollY": 15717
+   },
+   "expected": {
+    "pct": "100%",
+    "readLeftText": "còn khoảng 1 phút",
+    "topBarTransformApprox": "scaleX(0.99617)"
+   },
+   "evidence": [
+    "SM",
+    "file:ev/scrolltest-390.json"
+   ],
+   "check": "Scroll window to scrollY after layout settles; compare [data-read-pct] text, [data-read-left] text. Formula: L=H-0.6*vh; c=clamp((scrollY-articleTop)/L,0,1); pct=round(100c); left=max(1,ceil(readMinutes*(1-c))). Article height depends on rendered layout, so recompute expected from the local page geometry with the same formula if heights differ."
+  },
+  {
+   "id": "toc.spy.390.6",
+   "feature": "toc.spy",
+   "page": "/vi/expectancy-la-gi-trong-trading-cong-thuc",
+   "inputs": {
+    "viewport": {
+     "width": 390,
+     "height": 900
+    },
+    "scrollY": 15717,
+    "note": "single programmatic jump from previous sample"
+   },
+   "expected": {
+    "activeHref": "#ket_luan_dung_expectancy_de_danh_gia_he_thong_khong_chi_nhin_ty_le_thang",
+    "mobileBarText": "MỤC LỤC · 10/10 Kết Luận: Dùng Expectancy Để Đánh Giá Hệ Thống, Không Chỉ Nhìn T"
+   },
+   "evidence": [
+    "SM",
+    "file:ev/scrolltest-390.json"
+   ],
+   "check": "a[data-tocl].is-on href; mobile bar text \"Mục Lục · i/N <title>\". Depends on jump history (active = last heading entering the -15%/-70% band)."
+  },
+  {
+   "id": "rating.display.gdp",
+   "feature": "rating.display",
+   "page": "article with rating",
+   "inputs": {
+    "lang": "vi",
+    "score": 4.7,
+    "count": 3,
+    "live": {
+     "count": 0,
+     "sum": 0
+    },
+    "ownVote": 0,
+    "compact": true
+   },
+   "expected": {
+    "text": "4.7/5 · 3 lượt",
+    "litStars": 5
+   },
+   "evidence": [
+    "SM",
+    "J",
+    "file:src/1lx-8m-cmp77l.pretty.js:342-437"
+   ],
+   "check": "Render BlogRating with server score/count and mocked GET data; check text and lit stars."
+  },
+  {
+   "id": "rating.display.btc",
+   "feature": "rating.display",
+   "page": "article with rating",
+   "inputs": {
+    "lang": "vi",
+    "score": 5,
+    "count": 1,
+    "live": {
+     "count": 0,
+     "sum": 0
+    },
+    "ownVote": 0,
+    "compact": true
+   },
+   "expected": {
+    "text": "5.0/5 · 1 lượt",
+    "litStars": 5
+   },
+   "evidence": [
+    "SM",
+    "J",
+    "file:src/1lx-8m-cmp77l.pretty.js:342-437"
+   ],
+   "check": "Render BlogRating with server score/count and mocked GET data; check text and lit stars."
+  },
+  {
+   "id": "rating.display.none-vi",
+   "feature": "rating.display",
+   "page": "article with rating",
+   "inputs": {
+    "lang": "vi",
+    "score": 0,
+    "count": 0,
+    "live": {
+     "count": 0,
+     "sum": 0
+    },
+    "ownVote": 0,
+    "compact": true,
+    "showNone": true
+   },
+   "expected": {
+    "text": "Chưa có đánh giá",
+    "litStars": 0
+   },
+   "evidence": [
+    "SM",
+    "J",
+    "file:src/1lx-8m-cmp77l.pretty.js:342-437"
+   ],
+   "check": "Render BlogRating with server score/count and mocked GET data; check text and lit stars."
+  },
+  {
+   "id": "rating.display.none-en-feedback",
+   "feature": "rating.display",
+   "page": "article with rating",
+   "inputs": {
+    "lang": "en",
+    "score": 0,
+    "count": 0,
+    "live": {
+     "count": 0,
+     "sum": 0
+    },
+    "ownVote": 0,
+    "showNone": false
+   },
+   "expected": {
+    "text": "",
+    "litStars": 0
+   },
+   "evidence": [
+    "SM",
+    "J",
+    "file:src/1lx-8m-cmp77l.pretty.js:342-437"
+   ],
+   "check": "Render BlogRating with server score/count and mocked GET data; check text and lit stars."
+  },
+  {
+   "id": "rating.display.merge-live",
+   "feature": "rating.display",
+   "page": "article with rating",
+   "inputs": {
+    "lang": "vi",
+    "score": 4.7,
+    "count": 3,
+    "live": {
+     "count": 2,
+     "sum": 9
+    },
+    "ownVote": 0,
+    "compact": true
+   },
+   "expected": {
+    "text": "4.6/5 · 5 lượt",
+    "avg": 4.62,
+    "litStars": 5
+   },
+   "evidence": [
+    "SM",
+    "J",
+    "file:src/1lx-8m-cmp77l.pretty.js:342-437"
+   ],
+   "check": "Render BlogRating with server score/count and mocked GET data; check text and lit stars."
+  },
+  {
+   "id": "rating.display.own-vote",
+   "feature": "rating.display",
+   "page": "article with rating",
+   "inputs": {
+    "lang": "en",
+    "score": 4.7,
+    "count": 3,
+    "live": {
+     "count": 0,
+     "sum": 0
+    },
+    "ownVote": 2,
+    "compact": false
+   },
+   "expected": {
+    "text": "4.7/5 · 3 votes",
+    "litStars": 2,
+    "allowClear": true
+   },
+   "evidence": [
+    "SM",
+    "J",
+    "file:src/1lx-8m-cmp77l.pretty.js:342-437"
+   ],
+   "check": "Render BlogRating with server score/count and mocked GET data; check text and lit stars."
+  },
+  {
+   "id": "rating.display.malformed-live",
+   "feature": "rating.display",
+   "page": "article with rating",
+   "inputs": {
+    "lang": "vi",
+    "score": 4.7,
+    "count": 3,
+    "liveResponse": {
+     "success": true,
+     "data": {
+      "count": -1,
+      "sum": 5
+     }
+    }
+   },
+   "expected": {
+    "text": "4.7/5 · 3 lượt",
+    "note": "live data rejected (negative)"
+   },
+   "evidence": [
+    "SM",
+    "J",
+    "file:src/1lx-8m-cmp77l.pretty.js:342-437"
+   ],
+   "check": "Render BlogRating with server score/count and mocked GET data; check text and lit stars."
+  },
+  {
+   "id": "rating.vote.1",
+   "feature": "rating.vote",
+   "page": "article with rating",
+   "inputs": {
+    "path": "/vi/gdp-la-gi-gdp-my-anh-huong-thi-truong",
+    "clickStar": 4,
+    "localStorageBefore": {}
+   },
+   "expected": {
+    "localStorageAfter": {
+     "bc_rate_/vi/gdp-la-gi-gdp-my-anh-huong-thi-truong": "4",
+     "bc_voter": "/^[0-9a-f]{32}$/"
+    },
+    "request": {
+     "method": "POST",
+     "url": "/api/post-rating",
+     "headers": {
+      "Content-Type": "application/json"
+     },
+     "body": {
+      "path": "/vi/gdp-la-gi-gdp-my-anh-huong-thi-truong",
+      "stars": 4,
+      "voter": "<bc_voter>"
+     }
+    },
+    "windowEvent": {
+     "type": "bc-rate",
+     "detail": {
+      "key": "bc_rate_/vi/gdp-la-gi-gdp-my-anh-huong-thi-truong",
+      "v": 4
+     }
+    }
+   },
+   "evidence": [
+    "J",
+    "file:src/1lx-8m-cmp77l.pretty.js:359-437"
+   ],
+   "check": "Use a local mock API; never send to backcom.io."
+  },
+  {
+   "id": "rating.vote.clear",
+   "feature": "rating.vote",
+   "page": "article with rating",
+   "inputs": {
+    "path": "/vi/x",
+    "ownVote": 4,
+    "clickStar": 4
+   },
+   "expected": {
+    "localStorageRemoved": "bc_rate_/vi/x",
+    "requestBodyStars": 0
+   },
+   "evidence": [
+    "J"
+   ],
+   "check": "Same star again clears (allowClear only after a vote)."
+  },
+  {
+   "id": "rating.vote.badvoter",
+   "feature": "rating.vote",
+   "page": "article with rating",
+   "inputs": {
+    "localStorageBefore": {
+     "bc_voter": "short"
+    },
+    "clickStar": 3
+   },
+   "expected": {
+    "bc_voterReplacedWith": "/^[0-9a-f]{32}$/"
+   },
+   "evidence": [
+    "J"
+   ],
+   "check": "Voter id must match /^[A-Za-z0-9_-]{16,64}$/."
+  },
+  {
+   "id": "rating.fetch.dedupe",
+   "feature": "rating.fetch",
+   "page": "/vi/gdp-la-gi-gdp-my-anh-huong-thi-truong",
+   "inputs": {
+    "widgetsOnPage": 3
+   },
+   "expected": {
+    "getRequests": 1,
+    "url": "/api/post-rating?path=%2Fvi%2Fgdp-la-gi-gdp-my-anh-huong-thi-truong",
+    "cache": "no-store"
+   },
+   "evidence": [
+    "SM",
+    "H"
+   ],
+   "check": "Count network requests on load."
+  },
+  {
+   "id": "rating.fetch.none",
+   "feature": "rating.fetch",
+   "page": "/vi/expectancy-la-gi-trong-trading-cong-thuc",
+   "inputs": {},
+   "expected": {
+    "getRequests": 0,
+    "starsRendered": 0,
+    "feedbackText": "Bài viết có hữu ích không?"
+   },
+   "evidence": [
+    "H"
+   ],
+   "check": "Posts without rating record make no request."
+  },
+  {
+   "id": "api.post-rating._vi_gdp_la_gi_gdp_my_anh_huong_thi_truong",
+   "feature": "api.post-rating",
+   "page": "/api/post-rating",
+   "inputs": {
+    "method": "GET",
+    "query": {
+     "path": "/vi/gdp-la-gi-gdp-my-anh-huong-thi-truong"
+    }
+   },
+   "expected": {
+    "status": 200,
+    "json": {
+     "success": true,
+     "data": {
+      "count": 0,
+      "sum": 0
+     }
+    },
+    "headers": {
+     "content-type": "application/json",
+     "cache-control": "no-store"
+    }
+   },
+   "evidence": [
+    "H",
+    "file:ev/http-probes.txt"
+   ],
+   "check": "Call the rebuilt API (source has no CORS)."
+  },
+  {
+   "id": "api.post-rating.missing",
+   "feature": "api.post-rating",
+   "page": "/api/post-rating",
+   "inputs": {
+    "method": "GET",
+    "query": {}
+   },
+   "expected": {
+    "status": 400,
+    "json": {
+     "success": false,
+     "message": "badPath",
+     "data": null
+    },
+    "headers": {
+     "content-type": "application/json",
+     "cache-control": "no-store"
+    }
+   },
+   "evidence": [
+    "H",
+    "file:ev/http-probes.txt"
+   ],
+   "check": "Call the rebuilt API (source has no CORS)."
+  },
+  {
+   "id": "api.post-rating.abc",
+   "feature": "api.post-rating",
+   "page": "/api/post-rating",
+   "inputs": {
+    "method": "GET",
+    "query": {
+     "path": "abc"
+    }
+   },
+   "expected": {
+    "status": 400,
+    "json": {
+     "success": false,
+     "message": "badPath",
+     "data": null
+    },
+    "headers": {
+     "content-type": "application/json",
+     "cache-control": "no-store"
+    }
+   },
+   "evidence": [
+    "H",
+    "file:ev/http-probes.txt"
+   ],
+   "check": "Call the rebuilt API (source has no CORS)."
+  },
+  {
+   "id": "api.post-rating._",
+   "feature": "api.post-rating",
+   "page": "/api/post-rating",
+   "inputs": {
+    "method": "GET",
+    "query": {
+     "path": "/"
+    }
+   },
+   "expected": {
+    "status": 400,
+    "json": {
+     "success": false,
+     "message": "badPath",
+     "data": null
+    },
+    "headers": {
+     "content-type": "application/json",
+     "cache-control": "no-store"
+    }
+   },
+   "evidence": [
+    "H",
+    "file:ev/http-probes.txt"
+   ],
+   "check": "Call the rebuilt API (source has no CORS)."
+  },
+  {
+   "id": "api.post-rating._vi_x_x_1",
+   "feature": "api.post-rating",
+   "page": "/api/post-rating",
+   "inputs": {
+    "method": "GET",
+    "query": {
+     "path": "/vi/x?x=1"
+    }
+   },
+   "expected": {
+    "status": 400,
+    "json": {
+     "success": false,
+     "message": "badPath",
+     "data": null
+    },
+    "headers": {
+     "content-type": "application/json",
+     "cache-control": "no-store"
+    }
+   },
+   "evidence": [
+    "H",
+    "file:ev/http-probes.txt"
+   ],
+   "check": "Call the rebuilt API (source has no CORS)."
+  },
+  {
+   "id": "api.post-rating._vi_does_not_exist_xyz",
+   "feature": "api.post-rating",
+   "page": "/api/post-rating",
+   "inputs": {
+    "method": "GET",
+    "query": {
+     "path": "/vi/does-not-exist-xyz"
+    }
+   },
+   "expected": {
+    "status": 200,
+    "json": {
+     "success": true,
+     "data": {
+      "count": 0,
+      "sum": 0
+     }
+    },
+    "headers": {
+     "content-type": "application/json",
+     "cache-control": "no-store"
+    }
+   },
+   "evidence": [
+    "H",
+    "file:ev/http-probes.txt"
+   ],
+   "check": "Call the rebuilt API (source has no CORS)."
+  },
+  {
+   "id": "search.totals.vi.MT5",
+   "feature": "search.totals",
+   "page": "/vi/blog?q=MT5",
+   "inputs": {
+    "lang": "vi",
+    "q": "MT5"
+   },
+   "expected": {
+    "total": 68,
+    "pages": 8,
+    "header": "Kết quả cho “MT5” — 68 bài viết",
+    "emptyText": null
+   },
+   "evidence": [
+    "SL",
+    "file:ev/http-probes.txt"
+   ],
+   "check": "Source corpus = posts indexed up to 2026-10-02 (see blog.search.algorithm). If the rebuild indexes all posts, totals for terms present in newer posts will be higher — record the deviation."
+  },
+  {
+   "id": "search.totals.vi.mt5",
+   "feature": "search.totals",
+   "page": "/vi/blog?q=mt5",
+   "inputs": {
+    "lang": "vi",
+    "q": "mt5"
+   },
+   "expected": {
+    "total": 68,
+    "pages": 8,
+    "header": "Kết quả cho “mt5” — 68 bài viết",
+    "emptyText": null
+   },
+   "evidence": [
+    "SL",
+    "file:ev/http-probes.txt"
+   ],
+   "check": "Source corpus = posts indexed up to 2026-10-02 (see blog.search.algorithm). If the rebuild indexes all posts, totals for terms present in newer posts will be higher — record the deviation."
+  },
+  {
+   "id": "search.totals.vi.MT_5",
+   "feature": "search.totals",
+   "page": "/vi/blog?q=MT%205",
+   "inputs": {
+    "lang": "vi",
+    "q": "MT 5"
+   },
+   "expected": {
+    "total": 76,
+    "pages": 9,
+    "header": "Kết quả cho “MT 5” — 76 bài viết",
+    "emptyText": null
+   },
+   "evidence": [
+    "SL",
+    "file:ev/http-probes.txt"
+   ],
+   "check": "Source corpus = posts indexed up to 2026-10-02 (see blog.search.algorithm). If the rebuild indexes all posts, totals for terms present in newer posts will be higher — record the deviation."
+  },
+  {
+   "id": "search.totals.vi.ho_n_ph_",
+   "feature": "search.totals",
+   "page": "/vi/blog?q=ho%C3%A0n%20ph%C3%AD",
+   "inputs": {
+    "lang": "vi",
+    "q": "hoàn phí"
+   },
+   "expected": {
+    "total": 122,
+    "pages": 14,
+    "header": "Kết quả cho “hoàn phí” — 122 bài viết",
+    "emptyText": null
+   },
+   "evidence": [
+    "SL",
+    "file:ev/http-probes.txt"
+   ],
+   "check": "Source corpus = posts indexed up to 2026-10-02 (see blog.search.algorithm). If the rebuild indexes all posts, totals for terms present in newer posts will be higher — record the deviation."
+  },
+  {
+   "id": "search.totals.vi.hoan_phi",
+   "feature": "search.totals",
+   "page": "/vi/blog?q=hoan%20phi",
+   "inputs": {
+    "lang": "vi",
+    "q": "hoan phi"
+   },
+   "expected": {
+    "total": 122,
+    "pages": 14,
+    "header": "Kết quả cho “hoan phi” — 122 bài viết",
+    "emptyText": null
+   },
+   "evidence": [
+    "SL",
+    "file:ev/http-probes.txt"
+   ],
+   "check": "Source corpus = posts indexed up to 2026-10-02 (see blog.search.algorithm). If the rebuild indexes all posts, totals for terms present in newer posts will be higher — record the deviation."
+  },
+  {
+   "id": "search.totals.vi.HO_N_PH_",
+   "feature": "search.totals",
+   "page": "/vi/blog?q=HO%C3%80N%20PH%C3%8D",
+   "inputs": {
+    "lang": "vi",
+    "q": "HOÀN PHÍ"
+   },
+   "expected": {
+    "total": 122,
+    "pages": 14,
+    "header": "Kết quả cho “HOÀN PHÍ” — 122 bài viết",
+    "emptyText": null
+   },
+   "evidence": [
+    "SL",
+    "file:ev/http-probes.txt"
+   ],
+   "check": "Source corpus = posts indexed up to 2026-10-02 (see blog.search.algorithm). If the rebuild indexes all posts, totals for terms present in newer posts will be higher — record the deviation."
+  },
+  {
+   "id": "search.totals.vi.ph_ho_n",
+   "feature": "search.totals",
+   "page": "/vi/blog?q=ph%C3%AD%20ho%C3%A0n",
+   "inputs": {
+    "lang": "vi",
+    "q": "phí hoàn"
+   },
+   "expected": {
+    "total": 122,
+    "pages": 14,
+    "header": "Kết quả cho “phí hoàn” — 122 bài viết",
+    "emptyText": null
+   },
+   "evidence": [
+    "SL",
+    "file:ev/http-probes.txt"
+   ],
+   "check": "Source corpus = posts indexed up to 2026-10-02 (see blog.search.algorithm). If the rebuild indexes all posts, totals for terms present in newer posts will be higher — record the deviation."
+  },
+  {
+   "id": "search.totals.vi.trade_qu_",
+   "feature": "search.totals",
+   "page": "/vi/blog?q=trade%20qu%E1%BB%B9",
+   "inputs": {
+    "lang": "vi",
+    "q": "trade quỹ"
+   },
+   "expected": {
+    "total": 107,
+    "pages": 12,
+    "header": "Kết quả cho “trade quỹ” — 107 bài viết",
+    "emptyText": null
+   },
+   "evidence": [
+    "SL",
+    "file:ev/http-probes.txt"
+   ],
+   "check": "Source corpus = posts indexed up to 2026-10-02 (see blog.search.algorithm). If the rebuild indexes all posts, totals for terms present in newer posts will be higher — record the deviation."
+  },
+  {
+   "id": "search.totals.vi.qu_trade",
+   "feature": "search.totals",
+   "page": "/vi/blog?q=qu%E1%BB%B9%20trade",
+   "inputs": {
+    "lang": "vi",
+    "q": "quỹ trade"
+   },
+   "expected": {
+    "total": 107,
+    "pages": 12,
+    "header": "Kết quả cho “quỹ trade” — 107 bài viết",
+    "emptyText": null
+   },
+   "evidence": [
+    "SL",
+    "file:ev/http-probes.txt"
+   ],
+   "check": "Source corpus = posts indexed up to 2026-10-02 (see blog.search.algorithm). If the rebuild indexes all posts, totals for terms present in newer posts will be higher — record the deviation."
+  },
+  {
+   "id": "search.totals.vi.1_1_1_1",
+   "feature": "search.totals",
+   "page": "/vi/blog?q=1.1.1.1",
+   "inputs": {
+    "lang": "vi",
+    "q": "1.1.1.1"
+   },
+   "expected": {
+    "total": 10,
+    "pages": 2,
+    "header": "Kết quả cho “1.1.1.1” — 10 bài viết",
+    "emptyText": null
+   },
+   "evidence": [
+    "SL",
+    "file:ev/http-probes.txt"
+   ],
+   "check": "Source corpus = posts indexed up to 2026-10-02 (see blog.search.algorithm). If the rebuild indexes all posts, totals for terms present in newer posts will be higher — record the deviation."
+  },
+  {
+   "id": "search.totals.vi.VPS",
+   "feature": "search.totals",
+   "page": "/vi/blog?q=VPS",
+   "inputs": {
+    "lang": "vi",
+    "q": "VPS"
+   },
+   "expected": {
+    "total": 17,
+    "pages": 2,
+    "header": "Kết quả cho “VPS” — 17 bài viết",
+    "emptyText": null
+   },
+   "evidence": [
+    "SL",
+    "file:ev/http-probes.txt"
+   ],
+   "check": "Source corpus = posts indexed up to 2026-10-02 (see blog.search.algorithm). If the rebuild indexes all posts, totals for terms present in newer posts will be higher — record the deviation."
+  },
+  {
+   "id": "search.totals.vi.exness",
+   "feature": "search.totals",
+   "page": "/vi/blog?q=exness",
+   "inputs": {
+    "lang": "vi",
+    "q": "exness"
+   },
+   "expected": {
+    "total": 39,
+    "pages": 5,
+    "header": "Kết quả cho “exness” — 39 bài viết",
+    "emptyText": null
+   },
+   "evidence": [
+    "SL",
+    "file:ev/http-probes.txt"
+   ],
+   "check": "Source corpus = posts indexed up to 2026-10-02 (see blog.search.algorithm). If the rebuild indexes all posts, totals for terms present in newer posts will be higher — record the deviation."
+  },
+  {
+   "id": "search.totals.vi._script_",
+   "feature": "search.totals",
+   "page": "/vi/blog?q=%3Cscript%3E",
+   "inputs": {
+    "lang": "vi",
+    "q": "<script>"
+   },
+   "expected": {
+    "total": 0,
+    "pages": 0,
+    "header": "Kết quả cho “<script>” — 0 bài viết",
+    "emptyText": "Không tìm thấy bài viết nào cho từ khoá này."
+   },
+   "evidence": [
+    "SL",
+    "file:ev/http-probes.txt"
+   ],
+   "check": "Source corpus = posts indexed up to 2026-10-02 (see blog.search.algorithm). If the rebuild indexes all posts, totals for terms present in newer posts will be higher — record the deviation."
+  },
+  {
+   "id": "search.totals.vi.sideway",
+   "feature": "search.totals",
+   "page": "/vi/blog?q=sideway",
+   "inputs": {
+    "lang": "vi",
+    "q": "sideway"
+   },
+   "expected": {
+    "total": 1,
+    "pages": 1,
+    "header": "Kết quả cho “sideway” — 1 bài viết",
+    "emptyText": null
+   },
+   "evidence": [
+    "SL",
+    "file:ev/http-probes.txt"
+   ],
+   "check": "Source corpus = posts indexed up to 2026-10-02 (see blog.search.algorithm). If the rebuild indexes all posts, totals for terms present in newer posts will be higher — record the deviation."
+  },
+  {
+   "id": "search.totals.vi.expectancy",
+   "feature": "search.totals",
+   "page": "/vi/blog?q=expectancy",
+   "inputs": {
+    "lang": "vi",
+    "q": "expectancy"
+   },
+   "expected": {
+    "total": 2,
+    "pages": 1,
+    "header": "Kết quả cho “expectancy” — 2 bài viết",
+    "emptyText": null
+   },
+   "evidence": [
+    "SL",
+    "file:ev/http-probes.txt"
+   ],
+   "check": "Source corpus = posts indexed up to 2026-10-02 (see blog.search.algorithm). If the rebuild indexes all posts, totals for terms present in newer posts will be higher — record the deviation."
+  },
+  {
+   "id": "search.totals.vi.Risk_of_ruin",
+   "feature": "search.totals",
+   "page": "/vi/blog?q=Risk%20of%20ruin",
+   "inputs": {
+    "lang": "vi",
+    "q": "Risk of ruin"
+   },
+   "expected": {
+    "total": 0,
+    "pages": 0,
+    "header": "Kết quả cho “Risk of ruin” — 0 bài viết",
+    "emptyText": "Không tìm thấy bài viết nào cho từ khoá này."
+   },
+   "evidence": [
+    "SL",
+    "file:ev/http-probes.txt"
+   ],
+   "check": "Source corpus = posts indexed up to 2026-10-02 (see blog.search.algorithm). If the rebuild indexes all posts, totals for terms present in newer posts will be higher — record the deviation."
+  },
+  {
+   "id": "search.totals.vi.zzzxqv",
+   "feature": "search.totals",
+   "page": "/vi/blog?q=zzzxqv",
+   "inputs": {
+    "lang": "vi",
+    "q": "zzzxqv"
+   },
+   "expected": {
+    "total": 0,
+    "pages": 0,
+    "header": "Kết quả cho “zzzxqv” — 0 bài viết",
+    "emptyText": "Không tìm thấy bài viết nào cho từ khoá này."
+   },
+   "evidence": [
+    "SL",
+    "file:ev/http-probes.txt"
+   ],
+   "check": "Source corpus = posts indexed up to 2026-10-02 (see blog.search.algorithm). If the rebuild indexes all posts, totals for terms present in newer posts will be higher — record the deviation."
+  },
+  {
+   "id": "search.totals.en.MT5",
+   "feature": "search.totals",
+   "page": "/en/blog?q=MT5",
+   "inputs": {
+    "lang": "en",
+    "q": "MT5"
+   },
+   "expected": {
+    "total": 51,
+    "pages": 6,
+    "header": "Results for “MT5” — 51 articles",
+    "emptyText": null
+   },
+   "evidence": [
+    "SL",
+    "file:ev/http-probes.txt"
+   ],
+   "check": "Source corpus = posts indexed up to 2026-10-02 (see blog.search.algorithm). If the rebuild indexes all posts, totals for terms present in newer posts will be higher — record the deviation."
+  },
+  {
+   "id": "search.totals.en.rebate",
+   "feature": "search.totals",
+   "page": "/en/blog?q=rebate",
+   "inputs": {
+    "lang": "en",
+    "q": "rebate"
+   },
+   "expected": {
+    "total": 60,
+    "pages": 7,
+    "header": "Results for “rebate” — 60 articles",
+    "emptyText": null
+   },
+   "evidence": [
+    "SL",
+    "file:ev/http-probes.txt"
+   ],
+   "check": "Source corpus = posts indexed up to 2026-10-02 (see blog.search.algorithm). If the rebuild indexes all posts, totals for terms present in newer posts will be higher — record the deviation."
+  },
+  {
+   "id": "search.totals.en.sideways",
+   "feature": "search.totals",
+   "page": "/en/blog?q=sideways",
+   "inputs": {
+    "lang": "en",
+    "q": "sideways"
+   },
+   "expected": {
+    "total": 0,
+    "pages": 0,
+    "header": "Results for “sideways” — 0 articles",
+    "emptyText": "No articles found for this keyword."
+   },
+   "evidence": [
+    "SL",
+    "file:ev/http-probes.txt"
+   ],
+   "check": "Source corpus = posts indexed up to 2026-10-02 (see blog.search.algorithm). If the rebuild indexes all posts, totals for terms present in newer posts will be higher — record the deviation."
+  },
+  {
+   "id": "search.totals.en.expectancy",
+   "feature": "search.totals",
+   "page": "/en/blog?q=expectancy",
+   "inputs": {
+    "lang": "en",
+    "q": "expectancy"
+   },
+   "expected": {
+    "total": 1,
+    "pages": 1,
+    "header": "Results for “expectancy” — 1 articles",
+    "emptyText": null
+   },
+   "evidence": [
+    "SL",
+    "file:ev/http-probes.txt"
+   ],
+   "check": "Source corpus = posts indexed up to 2026-10-02 (see blog.search.algorithm). If the rebuild indexes all posts, totals for terms present in newer posts will be higher — record the deviation."
+  },
+  {
+   "id": "search.totals.en.exness",
+   "feature": "search.totals",
+   "page": "/en/blog?q=exness",
+   "inputs": {
+    "lang": "en",
+    "q": "exness"
+   },
+   "expected": {
+    "total": 28,
+    "pages": 4,
+    "header": "Results for “exness” — 28 articles",
+    "emptyText": null
+   },
+   "evidence": [
+    "SL",
+    "file:ev/http-probes.txt"
+   ],
+   "check": "Source corpus = posts indexed up to 2026-10-02 (see blog.search.algorithm). If the rebuild indexes all posts, totals for terms present in newer posts will be higher — record the deviation."
+  },
+  {
+   "id": "search.totals.en.zzzxqv",
+   "feature": "search.totals",
+   "page": "/en/blog?q=zzzxqv",
+   "inputs": {
+    "lang": "en",
+    "q": "zzzxqv"
+   },
+   "expected": {
+    "total": 0,
+    "pages": 0,
+    "header": "Results for “zzzxqv” — 0 articles",
+    "emptyText": "No articles found for this keyword."
+   },
+   "evidence": [
+    "SL",
+    "file:ev/http-probes.txt"
+   ],
+   "check": "Source corpus = posts indexed up to 2026-10-02 (see blog.search.algorithm). If the rebuild indexes all posts, totals for terms present in newer posts will be higher — record the deviation."
+  },
+  {
+   "id": "search.order.vi.MT5",
+   "feature": "search.order",
+   "page": "/vi/blog?q=MT5",
+   "inputs": {
+    "lang": "vi",
+    "q": "MT5"
+   },
+   "expected": {
+    "orderedHrefs": [
+     "/vi/vps-forex-tot-nhat-cho-mt4-mt5-ea",
+     "/vi/cai-mt5-tren-vps",
+     "/vi/vps-forex-la-gi-cach-dung-vps-mt5",
+     "/vi/su-khac-nhau-giua-mt4-va-mt5",
+     "/vi/huong-dan-dang-nhap-hfm-vao-mt4-mt5-chi-tiet",
+     "/vi/huong-dan-dang-nhap-vantage-vao-mt4-mt5",
+     "/vi/dang-nhap-xm-vao-mt4-mt5-chi-tiet-cho-nguoi-moi",
+     "/vi/huong-dan-dang-nhap-exness-vao-mt4-mt5",
+     "/vi/khong-tim-thay-server-exness-mt5",
+     "/vi/vao-cac-san-bang-1-1-1-1",
+     "/vi/the5ers-review",
+     "/vi/quan-ly-rui-ro-trade-quy",
+     "/vi/cach-vuot-challenge-quy",
+     "/vi/quy-cap-von-uy-tin",
+     "/vi/hfm-bi-chan-truy-cap-dns-chrome",
+     "/vi/ic-markets-bi-chan-truy-cap-dns-chrome",
+     "/vi/ultima-bi-chan-truy-cap-dns-chrome",
+     "/vi/vantage-bi-chan-truy-cap-dns-chrome",
+     "/vi/xm-bi-chan-truy-cap-dns-chrome",
+     "/vi/quy-futures-vs-quy-forex-topstep",
+     "/vi/review-quy-fundingpips-phi-re",
+     "/vi/ftmo-la-gi-review-quy-ftmo",
+     "/vi/cac-loai-tai-khoan-ic-markets",
+     "/vi/cach-dang-ky-tai-khoan-ic-markets",
+     "/vi/cau-hinh-vps-forex-ram-cpu-chay-ea",
+     "/vi/vps-forex-mien-phi-dieu-kien-dang-ky",
+     "/vi/cach-mo-remote-desktop-connection-vao-vps",
+     "/vi/cac-loai-tai-khoan-ultima-markets",
+     "/vi/danh-gia-san-ic-markets-lua-dao-hay-uy-tin",
+     "/vi/phi-giao-dich-ultima-markets",
+     "/vi/cac-loai-tai-khoan-hfm-so-sanh-chi-tiet",
+     "/vi/cach-dang-ky-tai-khoan-hfm",
+     "/vi/xm-co-uy-tin-khong",
+     "/vi/cac-loai-tai-khoan-vantage",
+     "/vi/ultima-markets-co-uy-tin-khong",
+     "/vi/phi-giao-dich-xm-chi-tiet",
+     "/vi/cac-loai-tai-khoan-exness-so-sanh-chi-tiet",
+     "/vi/phi-giao-dich-ic-markets",
+     "/vi/hfm-co-uy-tin-khong",
+     "/vi/phi-giao-dich-hfm",
+     "/vi/vantage-co-uy-tin-khong",
+     "/vi/san-forex-uy-tin-tieu-chi-lua-chon",
+     "/vi/phi-giao-dich-vantage",
+     "/vi/bid-ask-la-gi",
+     "/vi/spread-la-gi-trong-forex",
+     "/vi/san-forex-spread-thap-chi-phi-giao-dich",
+     "/vi/cfd-la-gi-giao-dich-cfd",
+     "/vi/so-sanh-exness-voi-cac-san-cung-phan-khuc",
+     "/vi/cac-loai-tai-khoan-xm-so-sanh-chi-tiet",
+     "/vi/doi-mat-khau-giao-dich-vantage",
+     "/vi/dau-hieu-nhan-biet-san-forex-lua-dao-cach-phong-tranh",
+     "/vi/danh-gia-san-exness",
+     "/vi/huong-dan-trade-tin-ppi-forex-chi-tiet-cho-nguoi-moi",
+     "/vi/chuyen-ib-doi-tac-vantage-nhan-hoan-phi-giao-dich",
+     "/vi/hoan-phi-hfm-cach-tinh-chuan-xac-nhat",
+     "/vi/cach-chuyen-ib-doi-tac-xm-de-nhan-hoan-phi",
+     "/vi/hoan-phi-xm-muc-hoan-cach-tinh-thoi-gian-nhan-webp",
+     "/vi/backcom-xm-la-gi-cach-nhan-hoan-phi-giao-dich-xm-webp",
+     "/vi/backcom-forex-la-gi-cach-trader-nhan-lai-mot-phan-phi-giao-dich",
+     "/vi/chuyen-ib-doi-tac-hfm-nhan-hoan-phi-giao-dich-hfm",
+     "/vi/cach-chuyen-ib-doi-tac-exness-de-nhan-hoan-phi",
+     "/vi/backcom-exness-la-gi-cach-nhan-hoan-phi-giao-dich-exness",
+     "/vi/backcom-hfm-la-gi-giai-dap-backcom-hf-markets",
+     "/vi/rebate-forex-la-gi-cach-tinh-so-tien-hoan-theo-lot",
+     "/vi/cach-dang-nhap-exness-khi-bi-chan",
+     "/vi/so-sanh-cac-loai-tai-khoan-hfm-moi-nhat",
+     "/vi/backcom-hfm-hoan-phi-hfm",
+     "/vi/so-sanh-san-exness-va-xm"
+    ],
+    "titleMatchGroupSize": 9,
+    "page1": [
+     "/vi/vps-forex-tot-nhat-cho-mt4-mt5-ea",
+     "/vi/cai-mt5-tren-vps",
+     "/vi/vps-forex-la-gi-cach-dung-vps-mt5",
+     "/vi/su-khac-nhau-giua-mt4-va-mt5",
+     "/vi/huong-dan-dang-nhap-hfm-vao-mt4-mt5-chi-tiet",
+     "/vi/huong-dan-dang-nhap-vantage-vao-mt4-mt5",
+     "/vi/dang-nhap-xm-vao-mt4-mt5-chi-tiet-cho-nguoi-moi",
+     "/vi/huong-dan-dang-nhap-exness-vao-mt4-mt5",
+     "/vi/khong-tim-thay-server-exness-mt5"
+    ]
+   },
+   "evidence": [
+    "SL",
+    "file:ev/search/vi-q-MT5.json"
+   ],
+   "check": "Title matches first (date desc), then content matches (date desc)."
+  },
+  {
+   "id": "search.order.vi.1111",
+   "feature": "search.order",
+   "page": "/vi/blog?q=1.1.1.1",
+   "inputs": {
+    "lang": "vi",
+    "q": "1.1.1.1"
+   },
+   "expected": {
+    "orderedHrefs": [
+     "/vi/vao-cac-san-bang-1-1-1-1",
+     "/vi/hfm-bi-chan-truy-cap-dns-chrome",
+     "/vi/ic-markets-bi-chan-truy-cap-dns-chrome",
+     "/vi/ultima-bi-chan-truy-cap-dns-chrome",
+     "/vi/vantage-bi-chan-truy-cap-dns-chrome",
+     "/vi/xm-bi-chan-truy-cap-dns-chrome",
+     "/vi/exness-bi-chan-truy-cap-dns-chrome",
+     "/vi/cach-dang-ky-tai-khoan-ic-markets",
+     "/vi/khong-tim-thay-server-exness-mt5",
+     "/vi/cach-dang-nhap-exness-khi-bi-chan"
+    ]
+   },
+   "evidence": [
+    "file:ev/http-probes.txt"
+   ],
+   "check": ""
+  },
+  {
+   "id": "pagination.index.p1",
+   "feature": "pagination.index",
+   "page": "/vi/blog",
+   "inputs": {
+    "pg": null
+   },
+   "expected": {
+    "status": 200,
+    "cards": 9,
+    "canonical": "https://backcom.io/vi/blog",
+    "sections": [
+     "Mới Cập Nhật",
+     "Bài Viết Mới Nhất",
+     "Khám Phá Theo Chủ Đề"
+    ],
+    "paginationLinks": [
+     "1(current)",
+     "2",
+     "3",
+     "…",
+     "30",
+     "›"
+    ]
+   },
+   "evidence": [
+    "SL"
+   ],
+   "check": "HTTP status + visible card count + canonical."
+  },
+  {
+   "id": "pagination.index.p2",
+   "feature": "pagination.index",
+   "page": "/vi/blog?pg=2",
+   "inputs": {
+    "pg": "2"
+   },
+   "expected": {
+    "status": 200,
+    "cards": 9,
+    "canonical": "https://backcom.io/vi/blog?pg=2",
+    "sections": [
+     "Tất Cả Bài Viết"
+    ],
+    "paginationLinks": [
+     "‹",
+     "1",
+     "2(current)",
+     "3",
+     "4",
+     "…",
+     "30",
+     "›"
+    ]
+   },
+   "evidence": [
+    "SL"
+   ],
+   "check": "HTTP status + visible card count + canonical."
+  },
+  {
+   "id": "pagination.index.p30",
+   "feature": "pagination.index",
+   "page": "/vi/blog?pg=30",
+   "inputs": {
+    "pg": "30"
+   },
+   "expected": {
+    "status": 200,
+    "cards": 7,
+    "paginationLinks": [
+     "‹",
+     "1",
+     "…",
+     "28",
+     "29",
+     "30(current)"
+    ]
+   },
+   "evidence": [
+    "H"
+   ],
+   "check": "HTTP status + visible card count + canonical."
+  },
+  {
+   "id": "pagination.index.p31",
+   "feature": "pagination.index",
+   "page": "/vi/blog?pg=31",
+   "inputs": {
+    "pg": "31"
+   },
+   "expected": {
+    "status": 404,
+    "robots": "noindex",
+    "h1": "Không Tìm Thấy Trang"
+   },
+   "evidence": [
+    "file:ev/http-probes.txt"
+   ],
+   "check": "HTTP status + visible card count + canonical."
+  },
+  {
+   "id": "pagination.index.pg_0",
+   "feature": "pagination.index",
+   "page": "/vi/blog?pg=0",
+   "inputs": {
+    "pg": "0"
+   },
+   "expected": {
+    "status": 200,
+    "showsPage": 1,
+    "canonical": "https://backcom.io/vi/blog"
+   },
+   "evidence": [
+    "file:ev/http-probes.txt"
+   ],
+   "check": "HTTP status + visible card count + canonical."
+  },
+  {
+   "id": "pagination.index.pg_abc",
+   "feature": "pagination.index",
+   "page": "/vi/blog?pg=abc",
+   "inputs": {
+    "pg": "abc"
+   },
+   "expected": {
+    "status": 200,
+    "showsPage": 1,
+    "canonical": "https://backcom.io/vi/blog"
+   },
+   "evidence": [
+    "file:ev/http-probes.txt"
+   ],
+   "check": "HTTP status + visible card count + canonical."
+  },
+  {
+   "id": "pagination.index.pg_m1",
+   "feature": "pagination.index",
+   "page": "/vi/blog?pg=-1",
+   "inputs": {
+    "pg": "-1"
+   },
+   "expected": {
+    "status": 200,
+    "showsPage": 1,
+    "canonical": "https://backcom.io/vi/blog"
+   },
+   "evidence": [
+    "file:ev/http-probes.txt"
+   ],
+   "check": "HTTP status + visible card count + canonical."
+  },
+  {
+   "id": "pagination.index.pg_1",
+   "feature": "pagination.index",
+   "page": "/vi/blog?pg=1",
+   "inputs": {
+    "pg": "1"
+   },
+   "expected": {
+    "status": 200,
+    "showsPage": 1,
+    "canonical": "https://backcom.io/vi/blog"
+   },
+   "evidence": [
+    "file:ev/http-probes.txt"
+   ],
+   "check": "HTTP status + visible card count + canonical."
+  },
+  {
+   "id": "pagination.index.pg_2_5",
+   "feature": "pagination.index",
+   "page": "/vi/blog?pg=2.5",
+   "inputs": {
+    "pg": "2.5"
+   },
+   "expected": {
+    "status": 200,
+    "showsPage": 2,
+    "canonical": "https://backcom.io/vi/blog?pg=2"
+   },
+   "evidence": [
+    "file:ev/http-probes.txt"
+   ],
+   "check": "HTTP status + visible card count + canonical."
+  },
+  {
+   "id": "pagination.index.redirect",
+   "feature": "pagination.index",
+   "page": "/vi/blog/page/2",
+   "inputs": {},
+   "expected": {
+    "status": 301,
+    "location": "https://backcom.io/vi/blog?pg=2"
+   },
+   "evidence": [
+    "file:ev/http-probes.txt"
+   ],
+   "check": "HTTP status + visible card count + canonical."
+  },
+  {
+   "id": "pagination.index.en",
+   "feature": "pagination.index",
+   "page": "/en/blog",
+   "inputs": {},
+   "expected": {
+    "totalPosts": 321,
+    "pages": 36,
+    "lastPageCards": 6
+   },
+   "evidence": [
+    "file:docs/research/T5b-blog/listing/en.json"
+   ],
+   "check": "HTTP status + visible card count + canonical."
+  },
+  {
+   "id": "pagination.category.kien-thuc",
+   "feature": "pagination.category",
+   "page": "/vi/blog/kien-thuc",
+   "inputs": {},
+   "expected": {
+    "perPage": [
+     10,
+     10,
+     10,
+     10,
+     10,
+     10,
+     2
+    ],
+    "total": 62,
+    "lastPage": 7,
+    "page8Status": 404,
+    "page1Redirect": "/vi/blog/kien-thuc/page/1 -> 301 /vi/blog/kien-thuc"
+   },
+   "evidence": [
+    "SC",
+    "file:ev/http-probes.txt",
+    "file:ev/search/vi-cat-kien-thuc.json"
+   ],
+   "check": "HTTP status + visible card count + canonical."
+  },
+  {
+   "id": "pagination.category.crypto-filter",
+   "feature": "pagination.category",
+   "page": "/vi/blog/kien-thuc?thi-truong=crypto",
+   "inputs": {},
+   "expected": {
+    "total": 17,
+    "page2": "/vi/blog/kien-thuc/page/2?thi-truong=crypto",
+    "canonical": "https://backcom.io/vi/blog/kien-thuc"
+   },
+   "evidence": [
+    "SC",
+    "file:ev/http-probes.txt"
+   ],
+   "check": "HTTP status + visible card count + canonical."
+  },
+  {
+   "id": "pagination.category.vi_blog_kien-thuc",
+   "feature": "pagination.category",
+   "page": "/vi/blog/kien-thuc",
+   "inputs": {},
+   "expected": {
+    "perPage": [
+     10,
+     10,
+     10,
+     10,
+     10,
+     10,
+     2
+    ],
+    "total": 62,
+    "pages": 7,
+    "pageUrl": "/vi/blog/kien-thuc/page/2",
+    "firstCards": [
+     "/vi/sideway-la-gi-thi-truong-di-ngang-forex",
+     "/vi/cach-tinh-lot-xm-theo-loai-tai-khoan",
+     "/vi/doanh-so-ban-le-my-retail-sales-la-gi",
+     "/vi/risk-of-ruin-la-gi-xac-suat-chay-tai-khoan"
+    ]
+   },
+   "evidence": [
+    "file:docs/research/T5b-blog/listing/vi.json",
+    "file:ev/http-probes.txt"
+   ],
+   "check": "Data snapshot 2026-12-01 (T5b crawl). Totals change as posts are added; the partition rule matters."
+  },
+  {
+   "id": "pagination.category.vi_blog_phan-tich-ky-thuat",
+   "feature": "pagination.category",
+   "page": "/vi/blog/phan-tich-ky-thuat",
+   "inputs": {},
+   "expected": {
+    "perPage": [
+     10,
+     2
+    ],
+    "total": 12,
+    "pages": 2,
+    "pageUrl": "/vi/blog/phan-tich-ky-thuat/page/2",
+    "firstCards": [
+     "/vi/mao-danh-ho-tro-san-forex-telegram-zalo",
+     "/vi/phan-ky-rsi-la-gi-phan-ky-thuong-va-an",
+     "/vi/atr-la-gi-cach-tinh-average-true-range",
+     "/vi/stochastic-la-gi-cach-doc-stochastic"
+    ]
+   },
+   "evidence": [
+    "file:docs/research/T5b-blog/listing/vi.json",
+    "file:ev/http-probes.txt"
+   ],
+   "check": "Data snapshot 2026-12-01 (T5b crawl). Totals change as posts are added; the partition rule matters."
+  },
+  {
+   "id": "pagination.category.vi_blog_phan-tich-co-ban",
+   "feature": "pagination.category",
+   "page": "/vi/blog/phan-tich-co-ban",
+   "inputs": {},
+   "expected": {
+    "perPage": [
+     10,
+     10
+    ],
+    "total": 20,
+    "pages": 2,
+    "pageUrl": "/vi/blog/phan-tich-co-ban/page/2",
+    "firstCards": [
+     "/vi/pmi-la-gi-chi-so-pmi-san-xuat",
+     "/vi/chi-so-dxy-la-gi-usd-index",
+     "/vi/gdp-la-gi-gdp-my-anh-huong-thi-truong",
+     "/vi/pce-la-gi-fed-uu-tien-pce-hon-cpi"
+    ]
+   },
+   "evidence": [
+    "file:docs/research/T5b-blog/listing/vi.json",
+    "file:ev/http-probes.txt"
+   ],
+   "check": "Data snapshot 2026-12-01 (T5b crawl). Totals change as posts are added; the partition rule matters."
+  },
+  {
+   "id": "pagination.category.vi_blog_chien-luoc",
+   "feature": "pagination.category",
+   "page": "/vi/blog/chien-luoc",
+   "inputs": {},
+   "expected": {
+    "perPage": [
+     6
+    ],
+    "total": 6,
+    "pages": 1,
+    "pageUrl": null,
+    "firstCards": [
+     "/vi/san-forex-cho-scalping-tieu-chi-chon",
+     "/vi/hoan-phi-forex-cho-scalping",
+     "/vi/nhoi-lenh-la-gi-duong-am",
+     "/vi/hedging-trong-forex-khoa-lenh"
+    ]
+   },
+   "evidence": [
+    "file:docs/research/T5b-blog/listing/vi.json",
+    "file:ev/http-probes.txt"
+   ],
+   "check": "Data snapshot 2026-12-01 (T5b crawl). Totals change as posts are added; the partition rule matters."
+  },
+  {
+   "id": "pagination.category.vi_blog_quan-ly-von",
+   "feature": "pagination.category",
+   "page": "/vi/blog/quan-ly-von",
+   "inputs": {},
+   "expected": {
+    "perPage": [
+     9
+    ],
+    "total": 9,
+    "pages": 1,
+    "pageUrl": null,
+    "firstCards": [
+     "/vi/revenge-trading-la-gi-cach-dung-lai",
+     "/vi/trade-forex-can-bao-nhieu-von",
+     "/vi/margin-call-la-gi-khac-stop-out",
+     "/vi/drawdown-la-gi-cach-tinh-drawdown"
+    ]
+   },
+   "evidence": [
+    "file:docs/research/T5b-blog/listing/vi.json",
+    "file:ev/http-probes.txt"
+   ],
+   "check": "Data snapshot 2026-12-01 (T5b crawl). Totals change as posts are added; the partition rule matters."
+  },
+  {
+   "id": "pagination.category.vi_blog_bot-cong-cu",
+   "feature": "pagination.category",
+   "page": "/vi/blog/bot-cong-cu",
+   "inputs": {},
+   "expected": {
+    "perPage": [
+     10,
+     6
+    ],
+    "total": 16,
+    "pages": 2,
+    "pageUrl": "/vi/blog/bot-cong-cu/page/2",
+    "firstCards": [
+     "/vi/overfitting-ea-la-gi-backtest-dep",
+     "/vi/ea-forex-lua-dao-dau-hieu-nhan-biet",
+     "/vi/bot-grid-la-gi-cach-cai-bot-luoi",
+     "/vi/copy-trade-crypto-so-sanh-san"
+    ]
+   },
+   "evidence": [
+    "file:docs/research/T5b-blog/listing/vi.json",
+    "file:ev/http-probes.txt"
+   ],
+   "check": "Data snapshot 2026-12-01 (T5b crawl). Totals change as posts are added; the partition rule matters."
+  },
+  {
+   "id": "pagination.category.vi_blog_danh-gia-san",
+   "feature": "pagination.category",
+   "page": "/vi/blog/danh-gia-san",
+   "inputs": {},
+   "expected": {
+    "perPage": [
+     10,
+     10,
+     10,
+     10,
+     10,
+     5
+    ],
+    "total": 55,
+    "pages": 6,
+    "pageUrl": "/vi/blog/danh-gia-san/page/2",
+    "firstCards": [
+     "/vi/hoan-phi-vang-xauusd-moi-lot-6-san",
+     "/vi/trang-web-hoan-phi-forex-6-tieu-chi",
+     "/vi/hoan-phi-forex-co-dang-khong-tinh-10-lot",
+     "/vi/phi-giao-dich-ec-markets-spread-commission-swap"
+    ]
+   },
+   "evidence": [
+    "file:docs/research/T5b-blog/listing/vi.json",
+    "file:ev/http-probes.txt"
+   ],
+   "check": "Data snapshot 2026-12-01 (T5b crawl). Totals change as posts are added; the partition rule matters."
+  },
+  {
+   "id": "pagination.category.vi_blog_huong-dan",
+   "feature": "pagination.category",
+   "page": "/vi/blog/huong-dan",
+   "inputs": {},
+   "expected": {
+    "perPage": [
+     10,
+     10,
+     10,
+     10,
+     4
+    ],
+    "total": 44,
+    "pages": 5,
+    "pageUrl": "/vi/blog/huong-dan/page/2",
+    "firstCards": [
+     "/vi/loi-khi-mo-tai-khoan-exness-cach-xu-ly",
+     "/vi/trang-web-san-forex-khong-vao-duoc-tren-may-tinh",
+     "/vi/khong-nhan-duoc-ma-xac-minh-dang-nhap-san-forex",
+     "/vi/mt5-khong-ket-noi-duoc-no-connection-invalid-account"
+    ]
+   },
+   "evidence": [
+    "file:docs/research/T5b-blog/listing/vi.json",
+    "file:ev/http-probes.txt"
+   ],
+   "check": "Data snapshot 2026-12-01 (T5b crawl). Totals change as posts are added; the partition rule matters."
+  },
+  {
+   "id": "pagination.category.vi_blog_hoan-phi",
+   "feature": "pagination.category",
+   "page": "/vi/blog/hoan-phi",
+   "inputs": {},
+   "expected": {
+    "perPage": [
+     10,
+     10,
+     3
+    ],
+    "total": 23,
+    "pages": 3,
+    "pageUrl": "/vi/blog/hoan-phi/page/2",
+    "firstCards": [
+     "/vi/hoan-phi-ec-markets-chon-link-markup",
+     "/vi/hoan-phi-vt-markets-muc-hoan-moi-lot",
+     "/vi/hoan-phi-ic-markets-muc-hoan-moi-lot",
+     "/vi/hoan-phi-ultima-markets-chon-link"
+    ]
+   },
+   "evidence": [
+    "file:docs/research/T5b-blog/listing/vi.json",
+    "file:ev/http-probes.txt"
+   ],
+   "check": "Data snapshot 2026-12-01 (T5b crawl). Totals change as posts are added; the partition rule matters."
+  },
+  {
+   "id": "pagination.category.vi_blog_trade-quy",
+   "feature": "pagination.category",
+   "page": "/vi/blog/trade-quy",
+   "inputs": {},
+   "expected": {
+    "perPage": [
+     10,
+     10,
+     1
+    ],
+    "total": 21,
+    "pages": 3,
+    "pageUrl": "/vi/blog/trade-quy/page/2",
+    "firstCards": [
+     "/vi/quy-oanda-prop-trader-chuyen-ftmo",
+     "/vi/so-sanh-ftmo-va-the5ers-nen-chon-quy",
+     "/vi/scaling-plan-la-gi-tang-von-quy",
+     "/vi/trade-tin-khi-thi-quy-news-trading"
+    ]
+   },
+   "evidence": [
+    "file:docs/research/T5b-blog/listing/vi.json",
+    "file:ev/http-probes.txt"
+   ],
+   "check": "Data snapshot 2026-12-01 (T5b crawl). Totals change as posts are added; the partition rule matters."
+  },
+  {
+   "id": "pagination.category.vi_blog_forex",
+   "feature": "pagination.category",
+   "page": "/vi/blog/forex",
+   "inputs": {},
+   "expected": {
+    "perPage": [
+     10,
+     10,
+     10,
+     10,
+     10,
+     10,
+     10,
+     10,
+     10,
+     10,
+     10,
+     10,
+     10,
+     10,
+     10,
+     10,
+     10,
+     10,
+     10,
+     10,
+     10,
+     10,
+     4
+    ],
+    "total": 224,
+    "pages": 23,
+    "pageUrl": "/vi/blog/forex/page/2",
+    "firstCards": [
+     "/vi/sideway-la-gi-thi-truong-di-ngang-forex",
+     "/vi/cach-tinh-lot-xm-theo-loai-tai-khoan",
+     "/vi/san-forex-cho-scalping-tieu-chi-chon",
+     "/vi/doanh-so-ban-le-my-retail-sales-la-gi"
+    ]
+   },
+   "evidence": [
+    "file:docs/research/T5b-blog/listing/vi.json",
+    "file:ev/http-probes.txt"
+   ],
+   "check": "Data snapshot 2026-12-01 (T5b crawl). Totals change as posts are added; the partition rule matters."
+  },
+  {
+   "id": "pagination.category.vi_blog_crypto",
+   "feature": "pagination.category",
+   "page": "/vi/blog/crypto",
+   "inputs": {},
+   "expected": {
+    "perPage": [
+     10,
+     10,
+     10,
+     10,
+     10,
+     7
+    ],
+    "total": 57,
+    "pages": 6,
+    "pageUrl": "/vi/blog/crypto/page/2",
+    "firstCards": [
+     "/vi/cex-va-dex-khac-nhau-the-nao",
+     "/vi/tien-dien-tu-la-gi-huong-dan-cho-nguoi-moi",
+     "/vi/slippage-crypto-la-gi-cach-giam",
+     "/vi/perpetual-futures-la-gi-cach-hoat-dong"
+    ]
+   },
+   "evidence": [
+    "file:docs/research/T5b-blog/listing/vi.json",
+    "file:ev/http-probes.txt"
+   ],
+   "check": "Data snapshot 2026-12-01 (T5b crawl). Totals change as posts are added; the partition rule matters."
+  },
+  {
+   "id": "pagination.category.vi_blog_exness",
+   "feature": "pagination.category",
+   "page": "/vi/blog/exness",
+   "inputs": {},
+   "expected": {
+    "perPage": [
+     10,
+     10,
+     3
+    ],
+    "total": 23,
+    "pages": 3,
+    "pageUrl": "/vi/blog/exness/page/2",
+    "firstCards": [
+     "/vi/loi-khi-mo-tai-khoan-exness-cach-xu-ly",
+     "/vi/nap-toi-thieu-exness-theo-loai-tai-khoan",
+     "/vi/hoan-phi-forex-cho-scalping",
+     "/vi/don-bay-exness-toi-da-cach-doi"
+    ]
+   },
+   "evidence": [
+    "file:docs/research/T5b-blog/listing/vi.json",
+    "file:ev/http-probes.txt"
+   ],
+   "check": "Data snapshot 2026-12-01 (T5b crawl). Totals change as posts are added; the partition rule matters."
+  },
+  {
+   "id": "pagination.category.vi_blog_xm",
+   "feature": "pagination.category",
+   "page": "/vi/blog/xm",
+   "inputs": {},
+   "expected": {
+    "perPage": [
+     10,
+     7
+    ],
+    "total": 17,
+    "pages": 2,
+    "pageUrl": "/vi/blog/xm/page/2",
+    "firstCards": [
+     "/vi/cach-tinh-lot-xm-theo-loai-tai-khoan",
+     "/vi/phi-khong-hoat-dong-xm-moc-90-ngay",
+     "/vi/nap-rut-tien-xm-thoi-gian-phi",
+     "/vi/don-bay-xm-toi-da-cach-doi"
+    ]
+   },
+   "evidence": [
+    "file:docs/research/T5b-blog/listing/vi.json",
+    "file:ev/http-probes.txt"
+   ],
+   "check": "Data snapshot 2026-12-01 (T5b crawl). Totals change as posts are added; the partition rule matters."
+  },
+  {
+   "id": "pagination.category.vi_blog_hfm",
+   "feature": "pagination.category",
+   "page": "/vi/blog/hfm",
+   "inputs": {},
+   "expected": {
+    "perPage": [
+     10,
+     9
+    ],
+    "total": 19,
+    "pages": 2,
+    "pageUrl": "/vi/blog/hfm/page/2",
+    "firstCards": [
+     "/vi/hfm-nap-toi-thieu-bao-nhieu",
+     "/vi/nap-rut-tien-hfm-thoi-gian-phi",
+     "/vi/hoan-phi-hfm-tru-vao-chi-phi-thuc-moi-lot",
+     "/vi/so-sanh-exness-va-hfm-phi-hoan-phi"
+    ]
+   },
+   "evidence": [
+    "file:docs/research/T5b-blog/listing/vi.json",
+    "file:ev/http-probes.txt"
+   ],
+   "check": "Data snapshot 2026-12-01 (T5b crawl). Totals change as posts are added; the partition rule matters."
+  },
+  {
+   "id": "pagination.category.vi_blog_vantage",
+   "feature": "pagination.category",
+   "page": "/vi/blog/vantage",
+   "inputs": {},
+   "expected": {
+    "perPage": [
+     10,
+     7
+    ],
+    "total": 17,
+    "pages": 2,
+    "pageUrl": "/vi/blog/vantage/page/2",
+    "firstCards": [
+     "/vi/vps-mien-phi-vantage-dieu-kien-nop-hoa-don",
+     "/vi/tai-khoan-mien-swap-vantage-phi-qua-dem",
+     "/vi/hoan-phi-vantage-co-dang-khong-standard-stp-raw-ecn",
+     "/vi/so-sanh-exness-va-vantage-phi-hoan-phi"
+    ]
+   },
+   "evidence": [
+    "file:docs/research/T5b-blog/listing/vi.json",
+    "file:ev/http-probes.txt"
+   ],
+   "check": "Data snapshot 2026-12-01 (T5b crawl). Totals change as posts are added; the partition rule matters."
+  },
+  {
+   "id": "pagination.category.vi_blog_ic-markets",
+   "feature": "pagination.category",
+   "page": "/vi/blog/ic-markets",
+   "inputs": {},
+   "expected": {
+    "perPage": [
+     7
+    ],
+    "total": 7,
+    "pages": 1,
+    "pageUrl": null,
+    "firstCards": [
+     "/vi/hoan-phi-ic-markets-muc-hoan-moi-lot",
+     "/vi/so-sanh-vantage-va-ic-markets",
+     "/vi/ic-markets-bi-chan-truy-cap-dns-chrome",
+     "/vi/cac-loai-tai-khoan-ic-markets"
+    ]
+   },
+   "evidence": [
+    "file:docs/research/T5b-blog/listing/vi.json",
+    "file:ev/http-probes.txt"
+   ],
+   "check": "Data snapshot 2026-12-01 (T5b crawl). Totals change as posts are added; the partition rule matters."
+  },
+  {
+   "id": "pagination.author.vi_author_mrdat",
+   "feature": "pagination.author",
+   "page": "/vi/author/mrdat",
+   "inputs": {},
+   "expected": {
+    "perPage": [
+     12,
+     12,
+     12,
+     12,
+     17
+    ],
+    "total": 65,
+    "pages": 5,
+    "pageUrl": "/vi/author/mrdat/page/2",
+    "firstCards": [
+     "/vi/loi-khi-mo-tai-khoan-exness-cach-xu-ly",
+     "/vi/trang-web-san-forex-khong-vao-duoc-tren-may-tinh",
+     "/vi/khong-nhan-duoc-ma-xac-minh-dang-nhap-san-forex",
+     "/vi/mt5-khong-ket-noi-duoc-no-connection-invalid-account"
+    ]
+   },
+   "evidence": [
+    "file:docs/research/T5b-blog/listing/vi.json",
+    "file:ev/http-probes.txt"
+   ],
+   "check": "Data snapshot 2026-12-01 (T5b crawl). Totals change as posts are added; the partition rule matters."
+  },
+  {
+   "id": "pagination.author.vi_author_bermouth",
+   "feature": "pagination.author",
+   "page": "/vi/author/bermouth",
+   "inputs": {},
+   "expected": {
+    "perPage": [
+     12,
+     12,
+     12,
+     12,
+     12,
+     12,
+     12,
+     12,
+     12,
+     10
+    ],
+    "total": 118,
+    "pages": 10,
+    "pageUrl": "/vi/author/bermouth/page/2",
+    "firstCards": [
+     "/vi/hedging-trong-forex-khoa-lenh",
+     "/vi/gap-gia-la-gi-gap-dau-tuan",
+     "/vi/swing-trading-la-gi-giao-dich-swing",
+     "/vi/chi-so-dxy-la-gi-usd-index"
+    ]
+   },
+   "evidence": [
+    "file:docs/research/T5b-blog/listing/vi.json",
+    "file:ev/http-probes.txt"
+   ],
+   "check": "Data snapshot 2026-12-01 (T5b crawl). Totals change as posts are added; the partition rule matters."
+  },
+  {
+   "id": "pagination.author.vi_author_backcom",
+   "feature": "pagination.author",
+   "page": "/vi/author/backcom",
+   "inputs": {},
+   "expected": {
+    "perPage": [
+     54
+    ],
+    "total": 54,
+    "pages": 1,
+    "pageUrl": null,
+    "firstCards": [
+     "/vi/sideway-la-gi-thi-truong-di-ngang-forex",
+     "/vi/cach-tinh-lot-xm-theo-loai-tai-khoan",
+     "/vi/san-forex-cho-scalping-tieu-chi-chon",
+     "/vi/doanh-so-ban-le-my-retail-sales-la-gi"
+    ]
+   },
+   "evidence": [
+    "file:docs/research/T5b-blog/listing/vi.json",
+    "file:ev/http-probes.txt"
+   ],
+   "check": "Data snapshot 2026-12-01 (T5b crawl). Totals change as posts are added; the partition rule matters."
+  },
+  {
+   "id": "pagination.author.vi_author_jack",
+   "feature": "pagination.author",
+   "page": "/vi/author/jack",
+   "inputs": {},
+   "expected": {
+    "perPage": [
+     31
+    ],
+    "total": 31,
+    "pages": 1,
+    "pageUrl": null,
+    "firstCards": [
+     "/vi/chuong-trinh-hoan-phi-forex-hoat-dong",
+     "/vi/tai-khoan-mien-swap-vantage-phi-qua-dem",
+     "/vi/backcom-la-gi-hoan-phi-giao-dich",
+     "/vi/raw-spread-vs-standard-account-cost"
+    ]
+   },
+   "evidence": [
+    "file:docs/research/T5b-blog/listing/vi.json",
+    "file:ev/http-probes.txt"
+   ],
+   "check": "Data snapshot 2026-12-01 (T5b crawl). Totals change as posts are added; the partition rule matters."
+  },
+  {
+   "id": "pagination.category.en_blog_knowledge",
+   "feature": "pagination.category",
+   "page": "/en/blog/knowledge",
+   "inputs": {},
+   "expected": {
+    "perPage": [
+     10,
+     10,
+     10,
+     10,
+     10,
+     10,
+     10,
+     10,
+     10,
+     10,
+     2
+    ],
+    "total": 102,
+    "pages": 11,
+    "pageUrl": "/en/blog/knowledge/page/2",
+    "firstCards": [
+     "/en/crypto-deposit-memo-tag-explained",
+     "/en/oco-order-crypto-explained",
+     "/en/average-entry-price-crypto-futures-formula",
+     "/en/okx-funding-rate-schedule-formula"
+    ]
+   },
+   "evidence": [
+    "file:docs/research/T5b-blog/listing/en.json",
+    "file:ev/http-probes.txt"
+   ],
+   "check": "Data snapshot 2026-12-01 (T5b crawl). Totals change as posts are added; the partition rule matters."
+  },
+  {
+   "id": "pagination.category.en_blog_technical-analysis",
+   "feature": "pagination.category",
+   "page": "/en/blog/technical-analysis",
+   "inputs": {},
+   "expected": {
+    "perPage": [
+     10,
+     1
+    ],
+    "total": 11,
+    "pages": 2,
+    "pageUrl": "/en/blog/technical-analysis/page/2",
+    "firstCards": [
+     "/en/support-and-resistance-identify-zones",
+     "/en/rsi-indicator-how-to-use-rsi",
+     "/en/price-gap-forex-weekend-gap",
+     "/en/rsi-divergence-regular-vs-hidden-forex"
+    ]
+   },
+   "evidence": [
+    "file:docs/research/T5b-blog/listing/en.json",
+    "file:ev/http-probes.txt"
+   ],
+   "check": "Data snapshot 2026-12-01 (T5b crawl). Totals change as posts are added; the partition rule matters."
+  },
+  {
+   "id": "pagination.category.en_blog_fundamental-analysis",
+   "feature": "pagination.category",
+   "page": "/en/blog/fundamental-analysis",
+   "inputs": {},
+   "expected": {
+    "perPage": [
+     10,
+     3
+    ],
+    "total": 13,
+    "pages": 2,
+    "pageUrl": "/en/blog/fundamental-analysis/page/2",
+    "firstCards": [
+     "/en/dxy-index-us-dollar-index-gold",
+     "/en/what-is-pmi-forex-ism-pmi-guide",
+     "/en/what-is-gdp-us-gdp-financial-markets",
+     "/en/what-is-pce-index-fed-prefers-over-cpi"
+    ]
+   },
+   "evidence": [
+    "file:docs/research/T5b-blog/listing/en.json",
+    "file:ev/http-probes.txt"
+   ],
+   "check": "Data snapshot 2026-12-01 (T5b crawl). Totals change as posts are added; the partition rule matters."
+  },
+  {
+   "id": "pagination.category.en_blog_strategies",
+   "feature": "pagination.category",
+   "page": "/en/blog/strategies",
+   "inputs": {},
+   "expected": {
+    "perPage": [
+     8
+    ],
+    "total": 8,
+    "pages": 1,
+    "pageUrl": null,
+    "firstCards": [
+     "/en/forex-broker-for-scalping-selection-criteria",
+     "/en/swing-trading-forex-holding-costs",
+     "/en/hedging-in-forex-locked-trade-cost",
+     "/en/forex-news-trading-strategy-process"
+    ]
+   },
+   "evidence": [
+    "file:docs/research/T5b-blog/listing/en.json",
+    "file:ev/http-probes.txt"
+   ],
+   "check": "Data snapshot 2026-12-01 (T5b crawl). Totals change as posts are added; the partition rule matters."
+  },
+  {
+   "id": "pagination.category.en_blog_risk-psychology",
+   "feature": "pagination.category",
+   "page": "/en/blog/risk-psychology",
+   "inputs": {},
+   "expected": {
+    "perPage": [
+     10
+    ],
+    "total": 10,
+    "pages": 1,
+    "pageUrl": null,
+    "firstCards": [
+     "/en/trading-journal-forex-template",
+     "/en/revenge-trading-signs-how-to-stop",
+     "/en/crypto-margin-call-explained",
+     "/en/crypto-position-size-calculator-guide"
+    ]
+   },
+   "evidence": [
+    "file:docs/research/T5b-blog/listing/en.json",
+    "file:ev/http-probes.txt"
+   ],
+   "check": "Data snapshot 2026-12-01 (T5b crawl). Totals change as posts are added; the partition rule matters."
+  },
+  {
+   "id": "pagination.category.en_blog_bots-tools",
+   "feature": "pagination.category",
+   "page": "/en/blog/bots-tools",
+   "inputs": {},
+   "expected": {
+    "perPage": [
+     10,
+     2
+    ],
+    "total": 12,
+    "pages": 2,
+    "pageUrl": "/en/blog/bots-tools/page/2",
+    "firstCards": [
+     "/en/ea-overfitting-signs-forward-testing",
+     "/en/okx-wallet-extension-review-risks",
+     "/en/hypurrscan-hyperliquid-explorer-guide",
+     "/en/what-is-a-forex-vps-mt4-mt5"
+    ]
+   },
+   "evidence": [
+    "file:docs/research/T5b-blog/listing/en.json",
+    "file:ev/http-probes.txt"
+   ],
+   "check": "Data snapshot 2026-12-01 (T5b crawl). Totals change as posts are added; the partition rule matters."
+  },
+  {
+   "id": "pagination.category.en_blog_reviews",
+   "feature": "pagination.category",
+   "page": "/en/blog/reviews",
+   "inputs": {},
+   "expected": {
+    "perPage": [
+     10,
+     10,
+     10,
+     10,
+     10,
+     10,
+     10,
+     10,
+     1
+    ],
+    "total": 81,
+    "pages": 9,
+    "pageUrl": "/en/blog/reviews/page/2",
+    "firstCards": [
+     "/en/bingx-vs-bitget-fees-comparison",
+     "/en/gate-vs-mexc-fees-comparison",
+     "/en/mexc-vs-bybit-fees-comparison",
+     "/en/binance-vs-bitget-fees-comparison"
+    ]
+   },
+   "evidence": [
+    "file:docs/research/T5b-blog/listing/en.json",
+    "file:ev/http-probes.txt"
+   ],
+   "check": "Data snapshot 2026-12-01 (T5b crawl). Totals change as posts are added; the partition rule matters."
+  },
+  {
+   "id": "pagination.category.en_blog_guides",
+   "feature": "pagination.category",
+   "page": "/en/blog/guides",
+   "inputs": {},
+   "expected": {
+    "perPage": [
+     10,
+     10,
+     10,
+     10,
+     6
+    ],
+    "total": 46,
+    "pages": 5,
+    "pageUrl": "/en/blog/guides/page/2",
+    "firstCards": [
+     "/en/sent-crypto-to-wrong-network-recovery",
+     "/en/exness-account-opening-error-fixes",
+     "/en/exness-deposit-and-withdrawal-time",
+     "/en/forex-broker-website-not-loading-on-computer"
+    ]
+   },
+   "evidence": [
+    "file:docs/research/T5b-blog/listing/en.json",
+    "file:ev/http-probes.txt"
+   ],
+   "check": "Data snapshot 2026-12-01 (T5b crawl). Totals change as posts are added; the partition rule matters."
+  },
+  {
+   "id": "pagination.category.en_blog_rebates",
+   "feature": "pagination.category",
+   "page": "/en/blog/rebates",
+   "inputs": {},
+   "expected": {
+    "perPage": [
+     10,
+     8
+    ],
+    "total": 18,
+    "pages": 2,
+    "pageUrl": "/en/blog/rebates/page/2",
+    "firstCards": [
+     "/en/ic-markets-rebates-per-lot",
+     "/en/ultima-markets-rebates-markup-links",
+     "/en/vantage-rebate-rates-calculation-payout-time",
+     "/en/how-to-transfer-vantage-ib-partner-for-rebates"
+    ]
+   },
+   "evidence": [
+    "file:docs/research/T5b-blog/listing/en.json",
+    "file:ev/http-probes.txt"
+   ],
+   "check": "Data snapshot 2026-12-01 (T5b crawl). Totals change as posts are added; the partition rule matters."
+  },
+  {
+   "id": "pagination.category.en_blog_prop-trading",
+   "feature": "pagination.category",
+   "page": "/en/blog/prop-trading",
+   "inputs": {},
+   "expected": {
+    "perPage": [
+     10,
+     10
+    ],
+    "total": 20,
+    "pages": 2,
+    "pageUrl": "/en/blog/prop-trading/page/2",
+    "firstCards": [
+     "/en/ftmo-vs-the5ers-comparison",
+     "/en/ftmo-review-rules-fees-payouts",
+     "/en/prop-firm-challenge-mistakes",
+     "/en/ftmo-vs-fundednext-comparison"
+    ]
+   },
+   "evidence": [
+    "file:docs/research/T5b-blog/listing/en.json",
+    "file:ev/http-probes.txt"
+   ],
+   "check": "Data snapshot 2026-12-01 (T5b crawl). Totals change as posts are added; the partition rule matters."
+  },
+  {
+   "id": "pagination.category.en_blog_forex",
+   "feature": "pagination.category",
+   "page": "/en/blog/forex",
+   "inputs": {},
+   "expected": {
+    "perPage": [
+     10,
+     10,
+     10,
+     10,
+     10,
+     10,
+     10,
+     10,
+     10,
+     10,
+     10,
+     10,
+     10,
+     10,
+     10,
+     10,
+     10,
+     10,
+     10,
+     10,
+     9
+    ],
+    "total": 209,
+    "pages": 21,
+    "pageUrl": "/en/blog/forex/page/2",
+    "firstCards": [
+     "/en/sideways-market-forex-spot-range-trade",
+     "/en/forex-broker-for-scalping-selection-criteria",
+     "/en/us-retail-sales-forex-impact-usd-gold",
+     "/en/ea-overfitting-signs-forward-testing"
+    ]
+   },
+   "evidence": [
+    "file:docs/research/T5b-blog/listing/en.json",
+    "file:ev/http-probes.txt"
+   ],
+   "check": "Data snapshot 2026-12-01 (T5b crawl). Totals change as posts are added; the partition rule matters."
+  },
+  {
+   "id": "pagination.category.en_blog_crypto",
+   "feature": "pagination.category",
+   "page": "/en/blog/crypto",
+   "inputs": {},
+   "expected": {
+    "perPage": [
+     10,
+     10,
+     10,
+     10,
+     10,
+     10,
+     10,
+     10,
+     10,
+     10,
+     10,
+     10,
+     2
+    ],
+    "total": 122,
+    "pages": 13,
+    "pageUrl": "/en/blog/crypto/page/2",
+    "firstCards": [
+     "/en/crypto-deposit-memo-tag-explained",
+     "/en/oco-order-crypto-explained",
+     "/en/average-entry-price-crypto-futures-formula",
+     "/en/okx-funding-rate-schedule-formula"
+    ]
+   },
+   "evidence": [
+    "file:docs/research/T5b-blog/listing/en.json",
+    "file:ev/http-probes.txt"
+   ],
+   "check": "Data snapshot 2026-12-01 (T5b crawl). Totals change as posts are added; the partition rule matters."
+  },
+  {
+   "id": "pagination.category.en_blog_exness",
+   "feature": "pagination.category",
+   "page": "/en/blog/exness",
+   "inputs": {},
+   "expected": {
+    "perPage": [
+     10,
+     8
+    ],
+    "total": 18,
+    "pages": 2,
+    "pageUrl": "/en/blog/exness/page/2",
+    "firstCards": [
+     "/en/exness-account-opening-error-fixes",
+     "/en/exness-deposit-and-withdrawal-time",
+     "/en/exness-minimum-deposit-by-account-type",
+     "/en/forex-rebates-for-scalping-short-trades"
+    ]
+   },
+   "evidence": [
+    "file:docs/research/T5b-blog/listing/en.json",
+    "file:ev/http-probes.txt"
+   ],
+   "check": "Data snapshot 2026-12-01 (T5b crawl). Totals change as posts are added; the partition rule matters."
+  },
+  {
+   "id": "pagination.category.en_blog_xm",
+   "feature": "pagination.category",
+   "page": "/en/blog/xm",
+   "inputs": {},
+   "expected": {
+    "perPage": [
+     9
+    ],
+    "total": 9,
+    "pages": 1,
+    "pageUrl": null,
+    "firstCards": [
+     "/en/xm-vs-hfm-gold-trading-costs",
+     "/en/xm-blocked-access-dns-1-1-1-1-chrome",
+     "/en/is-xm-legit",
+     "/en/xm-trading-fees"
+    ]
+   },
+   "evidence": [
+    "file:docs/research/T5b-blog/listing/en.json",
+    "file:ev/http-probes.txt"
+   ],
+   "check": "Data snapshot 2026-12-01 (T5b crawl). Totals change as posts are added; the partition rule matters."
+  },
+  {
+   "id": "pagination.category.en_blog_hfm",
+   "feature": "pagination.category",
+   "page": "/en/blog/hfm",
+   "inputs": {},
+   "expected": {
+    "perPage": [
+     10,
+     5
+    ],
+    "total": 15,
+    "pages": 2,
+    "pageUrl": "/en/blog/hfm/page/2",
+    "firstCards": [
+     "/en/hfm-minimum-deposit-account-types",
+     "/en/hfm-deposit-and-withdrawal-time-steps",
+     "/en/hfm-cashback-net-cost-per-lot",
+     "/en/exness-vs-hfm-gold-costs-rebates"
+    ]
+   },
+   "evidence": [
+    "file:docs/research/T5b-blog/listing/en.json",
+    "file:ev/http-probes.txt"
+   ],
+   "check": "Data snapshot 2026-12-01 (T5b crawl). Totals change as posts are added; the partition rule matters."
+  },
+  {
+   "id": "pagination.category.en_blog_vantage",
+   "feature": "pagination.category",
+   "page": "/en/blog/vantage",
+   "inputs": {},
+   "expected": {
+    "perPage": [
+     10,
+     6
+    ],
+    "total": 16,
+    "pages": 2,
+    "pageUrl": "/en/blog/vantage/page/2",
+    "firstCards": [
+     "/en/vantage-free-vps-requirements-invoice",
+     "/en/vantage-swap-free-account-admin-fee",
+     "/en/vantage-cashback-standard-stp-vs-raw-ecn",
+     "/en/exness-vs-vantage-gold-costs-rebates"
+    ]
+   },
+   "evidence": [
+    "file:docs/research/T5b-blog/listing/en.json",
+    "file:ev/http-probes.txt"
+   ],
+   "check": "Data snapshot 2026-12-01 (T5b crawl). Totals change as posts are added; the partition rule matters."
+  },
+  {
+   "id": "pagination.category.en_blog_ic-markets",
+   "feature": "pagination.category",
+   "page": "/en/blog/ic-markets",
+   "inputs": {},
+   "expected": {
+    "perPage": [
+     7
+    ],
+    "total": 7,
+    "pages": 1,
+    "pageUrl": null,
+    "firstCards": [
+     "/en/ic-markets-rebates-per-lot",
+     "/en/vantage-vs-ic-markets-gold-costs",
+     "/en/ic-markets-blocked-access-dns-1-1-1-1-chrome",
+     "/en/ic-markets-account-types"
+    ]
+   },
+   "evidence": [
+    "file:docs/research/T5b-blog/listing/en.json",
+    "file:ev/http-probes.txt"
+   ],
+   "check": "Data snapshot 2026-12-01 (T5b crawl). Totals change as posts are added; the partition rule matters."
+  },
+  {
+   "id": "pagination.category.en_blog_binance",
+   "feature": "pagination.category",
+   "page": "/en/blog/binance",
+   "inputs": {},
+   "expected": {
+    "perPage": [
+     8
+    ],
+    "total": 8,
+    "pages": 1,
+    "pageUrl": null,
+    "firstCards": [
+     "/en/binance-loans-ltv-liquidation-risk",
+     "/en/binance-vs-okx-futures-fees",
+     "/en/binance-trading-fees-spot-futures",
+     "/en/binance-deposit-and-withdrawal-p2p"
+    ]
+   },
+   "evidence": [
+    "file:docs/research/T5b-blog/listing/en.json",
+    "file:ev/http-probes.txt"
+   ],
+   "check": "Data snapshot 2026-12-01 (T5b crawl). Totals change as posts are added; the partition rule matters."
+  },
+  {
+   "id": "pagination.category.en_blog_bybit",
+   "feature": "pagination.category",
+   "page": "/en/blog/bybit",
+   "inputs": {},
+   "expected": {
+    "perPage": [
+     6
+    ],
+    "total": 6,
+    "pages": 1,
+    "pageUrl": null,
+    "firstCards": [
+     "/en/bybit-trading-fees-explained",
+     "/en/how-to-sign-up-for-bybit",
+     "/en/is-bybit-legit-review",
+     "/en/binance-vs-bybit-exchange-comparison"
+    ]
+   },
+   "evidence": [
+    "file:docs/research/T5b-blog/listing/en.json",
+    "file:ev/http-probes.txt"
+   ],
+   "check": "Data snapshot 2026-12-01 (T5b crawl). Totals change as posts are added; the partition rule matters."
+  },
+  {
+   "id": "pagination.author.en_author_mrdat",
+   "feature": "pagination.author",
+   "page": "/en/author/mrdat",
+   "inputs": {},
+   "expected": {
+    "perPage": [
+     12,
+     12,
+     12,
+     12,
+     22
+    ],
+    "total": 70,
+    "pages": 5,
+    "pageUrl": "/en/author/mrdat/page/2",
+    "firstCards": [
+     "/en/sent-crypto-to-wrong-network-recovery",
+     "/en/exness-account-opening-error-fixes",
+     "/en/forex-broker-website-not-loading-on-computer",
+     "/en/forex-broker-verification-code-not-received"
+    ]
+   },
+   "evidence": [
+    "file:docs/research/T5b-blog/listing/en.json",
+    "file:ev/http-probes.txt"
+   ],
+   "check": "Data snapshot 2026-12-01 (T5b crawl). Totals change as posts are added; the partition rule matters."
+  },
+  {
+   "id": "pagination.author.en_author_bermouth",
+   "feature": "pagination.author",
+   "page": "/en/author/bermouth",
+   "inputs": {},
+   "expected": {
+    "perPage": [
+     12,
+     12,
+     12,
+     12,
+     44
+    ],
+    "total": 92,
+    "pages": 5,
+    "pageUrl": "/en/author/bermouth/page/2",
+    "firstCards": [
+     "/en/binance-loans-ltv-liquidation-risk",
+     "/en/okx-wallet-extension-review-risks",
+     "/en/binance-vs-okx-futures-fees",
+     "/en/hypurrscan-hyperliquid-explorer-guide"
+    ]
+   },
+   "evidence": [
+    "file:docs/research/T5b-blog/listing/en.json",
+    "file:ev/http-probes.txt"
+   ],
+   "check": "Data snapshot 2026-12-01 (T5b crawl). Totals change as posts are added; the partition rule matters."
+  },
+  {
+   "id": "pagination.author.en_author_backcom",
+   "feature": "pagination.author",
+   "page": "/en/author/backcom",
+   "inputs": {},
+   "expected": {
+    "perPage": [
+     118
+    ],
+    "total": 118,
+    "pages": 1,
+    "pageUrl": null,
+    "firstCards": [
+     "/en/crypto-deposit-memo-tag-explained",
+     "/en/oco-order-crypto-explained",
+     "/en/average-entry-price-crypto-futures-formula",
+     "/en/okx-funding-rate-schedule-formula"
+    ]
+   },
+   "evidence": [
+    "file:docs/research/T5b-blog/listing/en.json",
+    "file:ev/http-probes.txt"
+   ],
+   "check": "Data snapshot 2026-12-01 (T5b crawl). Totals change as posts are added; the partition rule matters."
+  },
+  {
+   "id": "pagination.author.en_author_jack",
+   "feature": "pagination.author",
+   "page": "/en/author/jack",
+   "inputs": {},
+   "expected": {
+    "perPage": [
+     41
+    ],
+    "total": 41,
+    "pages": 1,
+    "pageUrl": null,
+    "firstCards": [
+     "/en/forex-rebate-program-how-it-works",
+     "/en/vantage-swap-free-account-admin-fee",
+     "/en/forex-no-deposit-bonus-vs-rebate",
+     "/en/what-is-backcom-rebate-5-checks"
+    ]
+   },
+   "evidence": [
+    "file:docs/research/T5b-blog/listing/en.json",
+    "file:ev/http-probes.txt"
+   ],
+   "check": "Data snapshot 2026-12-01 (T5b crawl). Totals change as posts are added; the partition rule matters."
+  },
+  {
+   "id": "filter.market.kien-thuc",
+   "feature": "filter.market",
+   "page": "/vi/blog/kien-thuc",
+   "inputs": {},
+   "expected": {
+    "chips": [
+     {
+      "label": "Tất Cả",
+      "count": 62,
+      "href": "/vi/blog/kien-thuc",
+      "current": true
+     },
+     {
+      "label": "Forex",
+      "count": 46,
+      "href": "/vi/blog/kien-thuc?thi-truong=forex"
+     },
+     {
+      "label": "Crypto",
+      "count": 17,
+      "href": "/vi/blog/kien-thuc?thi-truong=crypto"
+     }
+    ]
+   },
+   "evidence": [
+    "SC",
+    "file:ev/live-listing/vi_blog_kien-thuc.json"
+   ],
+   "check": ""
+  },
+  {
+   "id": "filter.market.chien-luoc",
+   "feature": "filter.market",
+   "page": "/vi/blog/chien-luoc",
+   "inputs": {},
+   "expected": {
+    "chips": [
+     {
+      "label": "Tất Cả",
+      "count": 6
+     },
+     {
+      "label": "Forex",
+      "count": 6
+     },
+     {
+      "label": "Crypto",
+      "count": 2
+     }
+    ]
+   },
+   "evidence": [
+    "file:ev/live-listing/vi_blog_chien-luoc.json"
+   ],
+   "check": ""
+  },
+  {
+   "id": "counts.categories.vi",
+   "feature": "counts.categories",
+   "page": "/vi/blog",
+   "inputs": {},
+   "expected": {
+    "Tất Cả": 268,
+    "Forex": 224,
+    "Crypto": 57,
+    "Kiến Thức Cơ Bản": 62,
+    "Phân Tích Kỹ Thuật": 12,
+    "Phân Tích Cơ Bản": 20,
+    "Chiến Lược Giao Dịch": 6,
+    "Quản Lý Vốn & Tâm Lý": 9,
+    "Bot & Công Cụ": 16,
+    "Đánh Giá Sàn": 55,
+    "Hướng Dẫn Sàn": 44,
+    "Hoàn Phí & Ưu Đãi": 23,
+    "Trade Quỹ": 21,
+    "Exness": 23,
+    "XM": 17,
+    "HFM": 19,
+    "Vantage": 17,
+    "IC Markets": 7
+   },
+   "evidence": [
+    "file:ev/live-listing/vi_blog.json"
+   ],
+   "check": "Counts are derived from data (snapshot)."
+  },
+  {
+   "id": "counts.categories.en",
+   "feature": "counts.categories",
+   "page": "/en/blog",
+   "inputs": {},
+   "expected": {
+    "All": 321,
+    "Forex": 209,
+    "Crypto": 122,
+    "Trading Basics": 102,
+    "Technical Analysis": 11,
+    "Fundamental Analysis": 13,
+    "Trading Strategies": 8,
+    "Risk & Psychology": 10,
+    "Bots & Tools": 12,
+    "Reviews": 81,
+    "Guides": 46,
+    "Rebates": 18,
+    "Prop Trading": 20,
+    "Exness": 18,
+    "XM": 9,
+    "HFM": 15,
+    "Vantage": 16,
+    "IC Markets": 7
+   },
+   "evidence": [
+    "file:ev/live-listing/en_blog_binance.json"
+   ],
+   "check": ""
+  },
+  {
+   "id": "layout.listing.vi_blog",
+   "feature": "layout.listing",
+   "page": "/vi/blog",
+   "inputs": {
+    "viewport": 1440
+   },
+   "expected": {
+    "cardWidths": {
+     "featured": 722,
+     "rows": [
+      404,
+      404,
+      404
+     ],
+     "latest": [
+      418,
+      418,
+      272,
+      272,
+      272
+     ]
+    }
+   },
+   "evidence": [
+    "file:ev/live-listing/layout_vi_blog.json"
+   ],
+   "check": "Approximate widths at 1440px."
+  },
+  {
+   "id": "layout.listing.category",
+   "feature": "layout.listing",
+   "page": "/vi/blog/kien-thuc",
+   "inputs": {
+    "viewport": 1440
+   },
+   "expected": {
+    "cards": 10,
+    "featured": 1,
+    "rows": 3,
+    "grid": 6
+   },
+   "evidence": [
+    "file:ev/live-listing/layout_vi_blog_kien-thuc.json"
+   ],
+   "check": ""
+  },
+  {
+   "id": "layout.listing.author",
+   "feature": "layout.listing",
+   "page": "/vi/author/mrdat",
+   "inputs": {
+    "viewport": 1440
+   },
+   "expected": {
+    "page1": {
+     "featured": 1,
+     "rows": 3,
+     "grid": 8
+    },
+    "page2": {
+     "grid": 12
+    }
+   },
+   "evidence": [
+    "file:ev/live-listing/layout_vi_author_mrdat.json"
+   ],
+   "check": ""
+  },
+  {
+   "id": "zoom.width.664_2621.15",
+   "feature": "zoom.width",
+   "page": "article",
+   "inputs": {
+    "renderedWidth": 664,
+    "naturalWidth": 2621.15
+   },
+   "expected": {
+    "zoomedWidth": 1992
+   },
+   "evidence": [
+    "LA7",
+    "file:src/1lx-8m-cmp77l.pretty.js:160-170"
+   ],
+   "check": "width = min(max(2w, natural), 3w)"
+  },
+  {
+   "id": "zoom.width.664_1000",
+   "feature": "zoom.width",
+   "page": "article",
+   "inputs": {
+    "renderedWidth": 664,
+    "naturalWidth": 1000
+   },
+   "expected": {
+    "zoomedWidth": 1328
+   },
+   "evidence": [
+    "LA7",
+    "file:src/1lx-8m-cmp77l.pretty.js:160-170"
+   ],
+   "check": "width = min(max(2w, natural), 3w)"
+  },
+  {
+   "id": "zoom.width.664_3000",
+   "feature": "zoom.width",
+   "page": "article",
+   "inputs": {
+    "renderedWidth": 664,
+    "naturalWidth": 3000
+   },
+   "expected": {
+    "zoomedWidth": 1992
+   },
+   "evidence": [
+    "LA7",
+    "file:src/1lx-8m-cmp77l.pretty.js:160-170"
+   ],
+   "check": "width = min(max(2w, natural), 3w)"
+  },
+  {
+   "id": "zoom.width.358_1672",
+   "feature": "zoom.width",
+   "page": "article",
+   "inputs": {
+    "renderedWidth": 358,
+    "naturalWidth": 1672
+   },
+   "expected": {
+    "zoomedWidth": 1074
+   },
+   "evidence": [
+    "LA7",
+    "file:src/1lx-8m-cmp77l.pretty.js:160-170"
+   ],
+   "check": "width = min(max(2w, natural), 3w)"
+  },
+  {
+   "id": "zoom.swipe.-80_10",
+   "feature": "zoom.swipe",
+   "page": "article",
+   "inputs": {
+    "dx": -80,
+    "dy": 10
+   },
+   "expected": {
+    "action": "next"
+   },
+   "evidence": [
+    "LA7",
+    "file:src/1lx-8m-cmp77l.pretty.js:139-148"
+   ],
+   "check": "|dx|>60 && |dx|>1.5|dy|"
+  },
+  {
+   "id": "zoom.swipe.80_10",
+   "feature": "zoom.swipe",
+   "page": "article",
+   "inputs": {
+    "dx": 80,
+    "dy": 10
+   },
+   "expected": {
+    "action": "prev"
+   },
+   "evidence": [
+    "LA7",
+    "file:src/1lx-8m-cmp77l.pretty.js:139-148"
+   ],
+   "check": "|dx|>60 && |dx|>1.5|dy|"
+  },
+  {
+   "id": "zoom.swipe.50_0",
+   "feature": "zoom.swipe",
+   "page": "article",
+   "inputs": {
+    "dx": 50,
+    "dy": 0
+   },
+   "expected": {
+    "action": "none"
+   },
+   "evidence": [
+    "LA7",
+    "file:src/1lx-8m-cmp77l.pretty.js:139-148"
+   ],
+   "check": "|dx|>60 && |dx|>1.5|dy|"
+  },
+  {
+   "id": "zoom.swipe.-80_60",
+   "feature": "zoom.swipe",
+   "page": "article",
+   "inputs": {
+    "dx": -80,
+    "dy": 60
+   },
+   "expected": {
+    "action": "none"
+   },
+   "evidence": [
+    "LA7",
+    "file:src/1lx-8m-cmp77l.pretty.js:139-148"
+   ],
+   "check": "|dx|>60 && |dx|>1.5|dy|"
+  },
+  {
+   "id": "zoom.flow.gdp",
+   "feature": "zoom.flow",
+   "page": "/vi/gdp-la-gi-gdp-my-anh-huong-thi-truong",
+   "inputs": {
+    "clickZoomableIndex": 1
+   },
+   "expected": {
+    "zoomableCount": 5,
+    "counter": "2 / 5",
+    "afterArrowRight": "3 / 5",
+    "htmlOverflowWhileOpen": "hidden",
+    "closeButtons": [
+     "Đóng",
+     "Ảnh trước",
+     "Ảnh sau"
+    ]
+   },
+   "evidence": [
+    "LA7",
+    "file:ev/live-articles/"
+   ],
+   "check": ""
+  },
+  {
+   "id": "share.urls.expectancy",
+   "feature": "share.urls",
+   "page": "/vi/expectancy-la-gi-trong-trading-cong-thuc",
+   "inputs": {
+    "url": "https://backcom.io/vi/expectancy-la-gi-trong-trading-cong-thuc",
+    "title": "Expectancy Là Gì Trong Trading? Công Thức Và Cách Tính"
+   },
+   "expected": {
+    "facebook": "https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fbackcom.io%2Fvi%2Fexpectancy-la-gi-trong-trading-cong-thuc",
+    "telegram": "https://t.me/share/url?url=https%3A%2F%2Fbackcom.io%2Fvi%2Fexpectancy-la-gi-trong-trading-cong-thuc&text=Expectancy%20L%C3%A0%20G%C3%AC%20Trong%20Trading%3F%20C%C3%B4ng%20Th%E1%BB%A9c%20V%C3%A0%20C%C3%A1ch%20T%C3%ADnh",
+    "x": "https://twitter.com/intent/tweet?url=https%3A%2F%2Fbackcom.io%2Fvi%2Fexpectancy-la-gi-trong-trading-cong-thuc&text=Expectancy%20L%C3%A0%20G%C3%AC%20Trong%20Trading%3F%20C%C3%B4ng%20Th%E1%BB%A9c%20V%C3%A0%20C%C3%A1ch%20T%C3%ADnh"
+   },
+   "evidence": [
+    "AI",
+    "file:src/1lx-8m-cmp77l.pretty.js:502-535"
+   ],
+   "check": "title = document title used by the source share links (observed in live links)."
+  },
+  {
+   "id": "copy.feedback",
+   "feature": "copy.feedback",
+   "page": "article",
+   "inputs": {
+    "clickCopy": true
+   },
+   "expected": {
+    "clipboard": "<canonical url>",
+    "statusText": {
+     "vi": "Đã sao chép",
+     "en": "Copied"
+    },
+    "revertAfterMs": 1600
+   },
+   "evidence": [
+    "SD",
+    "file:src/1lx-8m-cmp77l.pretty.js:1040-1058"
+   ],
+   "check": ""
+  },
+  {
+   "id": "tcx.scroll.158",
+   "feature": "tcx.scroll",
+   "page": "article",
+   "inputs": {
+    "cardWidth": 158,
+    "button": "next"
+   },
+   "expected": {
+    "scrollByLeft": 338
+   },
+   "evidence": [
+    "SD",
+    "LA5"
+   ],
+   "check": "scrollBy left = dir*2*(cardWidth+11)"
+  },
+  {
+   "id": "tcx.scroll.200",
+   "feature": "tcx.scroll",
+   "page": "article",
+   "inputs": {
+    "cardWidth": 200,
+    "button": "next"
+   },
+   "expected": {
+    "scrollByLeft": 422
+   },
+   "evidence": [
+    "SD",
+    "LA5"
+   ],
+   "check": "scrollBy left = dir*2*(cardWidth+11)"
+  },
+  {
+   "id": "cta.countdown.101530",
+   "feature": "cta.countdown",
+   "page": "article with [data-bc-blog=cta]",
+   "inputs": {
+    "localNow": "2026-12-01T10:15:30"
+   },
+   "expected": {
+    "d_h_m_s": [
+     "00",
+     "13",
+     "44",
+     "30"
+    ]
+   },
+   "evidence": [
+    "A",
+    "file:src/1lx-8m-cmp77l.pretty.js:666-700"
+   ],
+   "check": "Countdown to next local midnight, ticks every 1000ms."
+  },
+  {
+   "id": "cta.countdown.235959",
+   "feature": "cta.countdown",
+   "page": "article with [data-bc-blog=cta]",
+   "inputs": {
+    "localNow": "2026-12-01T23:59:59"
+   },
+   "expected": {
+    "d_h_m_s": [
+     "00",
+     "00",
+     "00",
+     "01"
+    ]
+   },
+   "evidence": [
+    "A",
+    "file:src/1lx-8m-cmp77l.pretty.js:666-700"
+   ],
+   "check": "Countdown to next local midnight, ticks every 1000ms."
+  },
+  {
+   "id": "cta.countdown.000000",
+   "feature": "cta.countdown",
+   "page": "article with [data-bc-blog=cta]",
+   "inputs": {
+    "localNow": "2026-12-01T00:00:00"
+   },
+   "expected": {
+    "d_h_m_s": [
+     "01",
+     "00",
+     "00",
+     "00"
+    ]
+   },
+   "evidence": [
+    "A",
+    "file:src/1lx-8m-cmp77l.pretty.js:666-700"
+   ],
+   "check": "Countdown to next local midnight, ticks every 1000ms."
+  },
+  {
+   "id": "elementor.countdown.first",
+   "feature": "elementor.countdown",
+   "page": "/vi/cach-chuyen-ib-doi-tac-exness-de-nhan-hoan-phi",
+   "inputs": {
+    "dataId": "e217602",
+    "evergreenInterval": 165540,
+    "localStorageBefore": {}
+   },
+   "expected": {
+    "display": [
+     "01",
+     "21",
+     "59",
+     "00"
+    ],
+    "localStorageAfter": {
+     "e217602-evergreen_interval": "165540",
+     "e217602-evergreen_due_date": "<now+165540000>"
+    }
+   },
+   "evidence": [
+    "file:src/1lx-8m-cmp77l.pretty.js:1009-1039"
+   ],
+   "check": ""
+  },
+  {
+   "id": "elementor.countdown.resume",
+   "feature": "elementor.countdown",
+   "page": "same",
+   "inputs": {
+    "localStorageBefore": {
+     "e217602-evergreen_interval": "165540",
+     "e217602-evergreen_due_date": "<now+3600000>"
+    }
+   },
+   "expected": {
+    "display": [
+     "00",
+     "01",
+     "00",
+     "00"
+    ]
+   },
+   "evidence": [
+    "file:src/1lx-8m-cmp77l.pretty.js:1009-1039"
+   ],
+   "check": "Stored due date reused when interval matches."
+  },
+  {
+   "id": "checker.calc.mock_1",
+   "feature": "checker.calc",
+   "page": "/vi/phi-giao-dich-exness (embedded Exness checker)",
+   "inputs": {
+    "type": "Standard",
+    "symbol": "XAUUSD",
+    "lotsInput": "1",
+    "mockResponse": {
+     "multipliers": {
+      "common": 4,
+      "common advanced": 5,
+      "bronze": 6,
+      "silver": 7,
+      "gold": 8,
+      "brilliant": 9.6
+     }
+    }
+   },
+   "expected": {
+    "rate": 9.6,
+    "total": 9.6,
+    "otherMin": 4,
+    "otherMax": 8,
+    "otherMinTotal": 4,
+    "otherMaxTotal": 8,
+    "gain": 5.6,
+    "pct": 140
+   },
+   "evidence": [
+    "file:src/1lyj9-zvj8xkp.pretty.js"
+   ],
+   "check": "Mock GET /api/checkers/exness/calc; values are synthetic, formula is verbatim."
+  },
+  {
+   "id": "checker.calc.mock_2.5",
+   "feature": "checker.calc",
+   "page": "/vi/phi-giao-dich-exness (embedded Exness checker)",
+   "inputs": {
+    "type": "Standard",
+    "symbol": "XAUUSD",
+    "lotsInput": "2.5",
+    "mockResponse": {
+     "multipliers": {
+      "common": 4,
+      "common advanced": 5,
+      "bronze": 6,
+      "silver": 7,
+      "gold": 8,
+      "brilliant": 9.6
+     }
+    }
+   },
+   "expected": {
+    "rate": 9.6,
+    "total": 24,
+    "otherMin": 4,
+    "otherMax": 8,
+    "otherMinTotal": 10,
+    "otherMaxTotal": 20,
+    "gain": 14,
+    "pct": 140
+   },
+   "evidence": [
+    "file:src/1lyj9-zvj8xkp.pretty.js"
+   ],
+   "check": "Mock GET /api/checkers/exness/calc; values are synthetic, formula is verbatim."
+  },
+  {
+   "id": "checker.calc.tierMissing",
+   "feature": "checker.calc",
+   "page": "embedded checker",
+   "inputs": {
+    "lotsInput": "1",
+    "mockResponse": {
+     "multipliers": {
+      "common": 4
+     }
+    }
+   },
+   "expected": {
+    "message": "Chưa lấy được bậc đối tác của Backcom.io cho lựa chọn này. Vui lòng thử lại sau."
+   },
+   "evidence": [
+    "file:src/1lyj9-zvj8xkp.pretty.js"
+   ],
+   "check": ""
+  },
+  {
+   "id": "checker.calc.badlots_0",
+   "feature": "checker.calc",
+   "page": "embedded checker",
+   "inputs": {
+    "lotsInput": "0"
+   },
+   "expected": {
+    "warning": "Nhập số lô hợp lệ.",
+    "request": false
+   },
+   "evidence": [
+    "file:src/1lyj9-zvj8xkp.pretty.js"
+   ],
+   "check": "parseFloat(v)||0 <= 0"
+  },
+  {
+   "id": "checker.calc.badlots_empty",
+   "feature": "checker.calc",
+   "page": "embedded checker",
+   "inputs": {
+    "lotsInput": ""
+   },
+   "expected": {
+    "warning": "Nhập số lô hợp lệ.",
+    "request": false
+   },
+   "evidence": [
+    "file:src/1lyj9-zvj8xkp.pretty.js"
+   ],
+   "check": "parseFloat(v)||0 <= 0"
+  },
+  {
+   "id": "checker.calc.badlots_abc",
+   "feature": "checker.calc",
+   "page": "embedded checker",
+   "inputs": {
+    "lotsInput": "abc"
+   },
+   "expected": {
+    "warning": "Nhập số lô hợp lệ.",
+    "request": false
+   },
+   "evidence": [
+    "file:src/1lyj9-zvj8xkp.pretty.js"
+   ],
+   "check": "parseFloat(v)||0 <= 0"
+  },
+  {
+   "id": "checker.calc.badlots_m1",
+   "feature": "checker.calc",
+   "page": "embedded checker",
+   "inputs": {
+    "lotsInput": "-1"
+   },
+   "expected": {
+    "warning": "Nhập số lô hợp lệ.",
+    "request": false
+   },
+   "evidence": [
+    "file:src/1lyj9-zvj8xkp.pretty.js"
+   ],
+   "check": "parseFloat(v)||0 <= 0"
+  },
+  {
+   "id": "checker.calc.live503",
+   "feature": "checker.calc",
+   "page": "/vi/phi-giao-dich-exness",
+   "inputs": {
+    "type": "Standard",
+    "symbol": "XAUUSD",
+    "lotsInput": "1"
+   },
+   "expected": {
+    "sourceResponse": {
+     "status": 503,
+     "json": {
+      "error": "notConfigured"
+     }
+    },
+    "message": "Checker chưa được cấu hình."
+   },
+   "evidence": [
+    "file:ev/http-probes.txt"
+   ],
+   "check": "Observed on backcom.io 2026-12-01."
+  },
+  {
+   "id": "checker.lock.en",
+   "feature": "checker.lock",
+   "page": "/en/exness-trading-fees",
+   "inputs": {},
+   "expected": {
+    "lockedWrapper": "[data-checker-locked] > [inert]",
+    "notice": "Track Your Exness Rebates In The Backcom App",
+    "checkerRequests": 0
+   },
+   "evidence": [
+    "SK",
+    "H"
+   ],
+   "check": ""
+  },
+  {
+   "id": "checker.lock.vi",
+   "feature": "checker.lock",
+   "page": "/vi/phi-giao-dich-exness",
+   "inputs": {},
+   "expected": {
+    "lockedWrapper": null,
+    "tabs": [
+     "Máy Tính",
+     "Check Backcom",
+     "Check Email",
+     "Báo Cáo"
+    ],
+    "symbolsRequestOnMount": "GET /api/checkers/exness/symbols"
+   },
+   "evidence": [
+    "file:ev/checker-vi-phi-giao-dich-exness.html",
+    "file:src/1lyj9-zvj8xkp.pretty.js"
+   ],
+   "check": "locked:false in SSR payload"
+  },
+  {
+   "id": "checker.validate.account",
+   "feature": "checker.validate",
+   "page": "embedded checker",
+   "inputs": {
+    "cases": {
+     "12345": false,
+     "123456": true,
+     "12a456": false,
+     " 1234567 ": true
+    }
+   },
+   "expected": {
+    "regex": "/^\\d{6,}$/ after trim"
+   },
+   "evidence": [
+    "file:src/1lyj9-zvj8xkp.pretty.js"
+   ],
+   "check": ""
+  },
+  {
+   "id": "checker.validate.range",
+   "feature": "checker.validate",
+   "page": "embedded checker",
+   "inputs": {
+    "cases": [
+     {
+      "from": "2026-11-01",
+      "to": "2026-11-30",
+      "ok": true
+     },
+     {
+      "from": "2026-11-30",
+      "to": "2026-11-01",
+      "ok": false,
+      "msg": "errRange"
+     },
+     {
+      "from": "2026-10-01",
+      "to": "2026-11-15",
+      "ok": false,
+      "msg": "errTooWide"
+     }
+    ]
+   },
+   "expected": {},
+   "evidence": [
+    "file:src/1lyj9-zvj8xkp.pretty.js"
+   ],
+   "check": "range > 30 days → errTooWide"
+  },
+  {
+   "id": "ad.variant.a",
+   "feature": "ad.variant",
+   "page": "article sidebar",
+   "inputs": {
+    "random": "a",
+    "href": "https://go.backcom.io/exness?utm_source=web-vi&utm_medium=blog_post_ad&utm_campaign=broker-exness",
+    "trackId": "blog_post_ad",
+    "locale": "vi"
+   },
+   "expected": {
+    "href": "https://go.backcom.io/exness?utm_source=web-vi&utm_medium=blog_post_ad&utm_campaign=broker-exness&utm_content=ad-a",
+    "image": "/ads/exness/a-vi.webp",
+    "dataTrackId": "blog_post_ad_a"
+   },
+   "evidence": [
+    "L",
+    "file:src/1lx-8m-cmp77l.pretty.js:758-792"
+   ],
+   "check": ""
+  },
+  {
+   "id": "ad.variant.b",
+   "feature": "ad.variant",
+   "page": "article sidebar",
+   "inputs": {
+    "random": "b",
+    "href": "https://go.backcom.io/exness?utm_source=web-vi&utm_medium=blog_post_ad&utm_campaign=broker-exness",
+    "trackId": "blog_post_ad",
+    "locale": "vi"
+   },
+   "expected": {
+    "href": "https://go.backcom.io/exness?utm_source=web-vi&utm_medium=blog_post_ad&utm_campaign=broker-exness&utm_content=ad-b",
+    "image": "/ads/exness/b-vi.webp",
+    "dataTrackId": "blog_post_ad_b"
+   },
+   "evidence": [
+    "L",
+    "file:src/1lx-8m-cmp77l.pretty.js:758-792"
+   ],
+   "check": ""
+  },
+  {
+   "id": "ad.variant.c",
+   "feature": "ad.variant",
+   "page": "article sidebar",
+   "inputs": {
+    "random": "c",
+    "href": "https://go.backcom.io/exness?utm_source=web-vi&utm_medium=blog_post_ad&utm_campaign=broker-exness",
+    "trackId": "blog_post_ad",
+    "locale": "vi"
+   },
+   "expected": {
+    "href": "https://go.backcom.io/exness?utm_source=web-vi&utm_medium=blog_post_ad&utm_campaign=broker-exness&utm_content=ad-c",
+    "image": "/ads/exness/c-vi.webp",
+    "dataTrackId": "blog_post_ad_c"
+   },
+   "evidence": [
+    "L",
+    "file:src/1lx-8m-cmp77l.pretty.js:758-792"
+   ],
+   "check": ""
+  },
+  {
+   "id": "ad.variant.d",
+   "feature": "ad.variant",
+   "page": "article sidebar",
+   "inputs": {
+    "random": "d",
+    "href": "https://go.backcom.io/exness?utm_source=web-vi&utm_medium=blog_post_ad&utm_campaign=broker-exness",
+    "trackId": "blog_post_ad",
+    "locale": "vi"
+   },
+   "expected": {
+    "href": "https://go.backcom.io/exness?utm_source=web-vi&utm_medium=blog_post_ad&utm_campaign=broker-exness&utm_content=ad-d",
+    "image": "/ads/exness/d-vi.webp",
+    "dataTrackId": "blog_post_ad_d"
+   },
+   "evidence": [
+    "L",
+    "file:src/1lx-8m-cmp77l.pretty.js:758-792"
+   ],
+   "check": ""
+  },
+  {
+   "id": "embeds.inventory.en_access-broker-sites-with-1-1-1-1-app",
+   "feature": "embeds.inventory",
+   "page": "/en/access-broker-sites-with-1-1-1-1-app",
+   "inputs": {},
+   "expected": {
+    "bodyFlags": {
+     "bcBlogBody": "1",
+     "bcBlogCta": "0",
+     "bcBlogChecker": "0",
+     "bcBlogTcx": "1"
+    },
+    "cta": 0,
+    "checker": 0,
+    "checkerLocked": 0,
+    "faqItems": 0,
+    "faqOpen": 0,
+    "tables": 3,
+    "blockquotes": 0,
+    "iframes": 0,
+    "tcx": [
+     "8:Top Trusted Forex Brokers 2026"
+    ],
+    "wpButtons": 0,
+    "tocLinks": 37,
+    "readMinutes": 13,
+    "ratingWidgets": 3,
+    "relatedCards": 3,
+    "jsonLdTypes": [
+     "Organization",
+     "WebSite",
+     "ImageObject",
+     "BreadcrumbList",
+     "WebPage",
+     "Person",
+     "BlogPosting"
+    ]
+   },
+   "evidence": [
+    "AI",
+    "file:ev/live-articles/en_access-broker-sites-with-1-1-1-1-app.json"
+   ],
+   "check": "Count blocks on the rebuilt page."
+  },
+  {
+   "id": "embeds.inventory.en_exness-review",
+   "feature": "embeds.inventory",
+   "page": "/en/exness-review",
+   "inputs": {},
+   "expected": {
+    "bodyFlags": {
+     "bcBlogBody": "1",
+     "bcBlogCta": "1",
+     "bcBlogChecker": "0",
+     "bcBlogTcx": "1"
+    },
+    "cta": 1,
+    "checker": 0,
+    "checkerLocked": 0,
+    "faqItems": 6,
+    "faqOpen": 1,
+    "tables": 2,
+    "blockquotes": 3,
+    "iframes": 0,
+    "tcx": [
+     "8:Top Trusted Forex Brokers 2026"
+    ],
+    "wpButtons": 0,
+    "tocLinks": 48,
+    "readMinutes": 13,
+    "ratingWidgets": 3,
+    "relatedCards": 3,
+    "jsonLdTypes": [
+     "Organization",
+     "WebSite",
+     "ImageObject",
+     "BreadcrumbList",
+     "WebPage",
+     "Person",
+     "BlogPosting",
+     "FAQPage"
+    ]
+   },
+   "evidence": [
+    "AI",
+    "file:ev/live-articles/en_exness-review.json"
+   ],
+   "check": "Count blocks on the rebuilt page."
+  },
+  {
+   "id": "embeds.inventory.en_exness-trading-fees",
+   "feature": "embeds.inventory",
+   "page": "/en/exness-trading-fees",
+   "inputs": {},
+   "expected": {
+    "bodyFlags": {
+     "bcBlogBody": "1",
+     "bcBlogCta": "0",
+     "bcBlogChecker": "1",
+     "bcBlogTcx": "1"
+    },
+    "cta": 0,
+    "checker": 1,
+    "checkerLocked": 1,
+    "faqItems": 5,
+    "faqOpen": 1,
+    "tables": 3,
+    "blockquotes": 6,
+    "iframes": 0,
+    "tcx": [
+     "8:Top Trusted Forex Brokers 2026"
+    ],
+    "wpButtons": 0,
+    "tocLinks": 38,
+    "readMinutes": 19,
+    "ratingWidgets": 3,
+    "relatedCards": 3,
+    "jsonLdTypes": [
+     "Organization",
+     "WebSite",
+     "ImageObject",
+     "BreadcrumbList",
+     "WebPage",
+     "Person",
+     "BlogPosting",
+     "FAQPage"
+    ]
+   },
+   "evidence": [
+    "AI",
+    "file:ev/live-articles/en_exness-trading-fees.json"
+   ],
+   "check": "Count blocks on the rebuilt page."
+  },
+  {
+   "id": "embeds.inventory.en_ftmo-review-rules-fees-payouts",
+   "feature": "embeds.inventory",
+   "page": "/en/ftmo-review-rules-fees-payouts",
+   "inputs": {},
+   "expected": {
+    "bodyFlags": {
+     "bcBlogBody": "1",
+     "bcBlogCta": "0",
+     "bcBlogChecker": "0",
+     "bcBlogTcx": "1"
+    },
+    "cta": 0,
+    "checker": 0,
+    "checkerLocked": 0,
+    "faqItems": 4,
+    "faqOpen": 1,
+    "tables": 5,
+    "blockquotes": 2,
+    "iframes": 0,
+    "tcx": [
+     "8:Top Trusted Forex Brokers 2026"
+    ],
+    "wpButtons": 0,
+    "tocLinks": 17,
+    "readMinutes": 14,
+    "ratingWidgets": 0,
+    "relatedCards": 3,
+    "jsonLdTypes": [
+     "Organization",
+     "WebSite",
+     "ImageObject",
+     "BreadcrumbList",
+     "WebPage",
+     "Person",
+     "BlogPosting",
+     "FAQPage"
+    ]
+   },
+   "evidence": [
+    "AI",
+    "file:ev/live-articles/en_ftmo-review-rules-fees-payouts.json"
+   ],
+   "check": "Count blocks on the rebuilt page."
+  },
+  {
+   "id": "embeds.inventory.vi_atr-la-gi-cach-tinh-average-true-range",
+   "feature": "embeds.inventory",
+   "page": "/vi/atr-la-gi-cach-tinh-average-true-range",
+   "inputs": {},
+   "expected": {
+    "bodyFlags": {
+     "bcBlogBody": "1",
+     "bcBlogCta": "0",
+     "bcBlogChecker": "0",
+     "bcBlogTcx": "1"
+    },
+    "cta": 0,
+    "checker": 0,
+    "checkerLocked": 0,
+    "faqItems": 4,
+    "faqOpen": 1,
+    "tables": 1,
+    "blockquotes": 5,
+    "iframes": 0,
+    "tcx": [
+     "8:Top sàn Forex uy tín 2026"
+    ],
+    "wpButtons": 0,
+    "tocLinks": 18,
+    "readMinutes": 14,
+    "ratingWidgets": 0,
+    "relatedCards": 3,
+    "jsonLdTypes": [
+     "Organization",
+     "WebSite",
+     "ImageObject",
+     "BreadcrumbList",
+     "WebPage",
+     "Organization",
+     "Person",
+     "BlogPosting",
+     "FAQPage"
+    ]
+   },
+   "evidence": [
+    "AI",
+    "file:ev/live-articles/vi_atr-la-gi-cach-tinh-average-true-range.json"
+   ],
+   "check": "Count blocks on the rebuilt page."
+  },
+  {
+   "id": "embeds.inventory.vi_backcom-1-lot-btc-exness",
+   "feature": "embeds.inventory",
+   "page": "/vi/backcom-1-lot-btc-exness",
+   "inputs": {},
+   "expected": {
+    "bodyFlags": {
+     "bcBlogBody": "1",
+     "bcBlogCta": "1",
+     "bcBlogChecker": "0",
+     "bcBlogTcx": "1"
+    },
+    "cta": 1,
+    "checker": 0,
+    "checkerLocked": 0,
+    "faqItems": 4,
+    "faqOpen": 1,
+    "tables": 2,
+    "blockquotes": 2,
+    "iframes": 1,
+    "tcx": [
+     "8:Top sàn Forex uy tín 2026"
+    ],
+    "wpButtons": 0,
+    "tocLinks": 21,
+    "readMinutes": 5,
+    "ratingWidgets": 3,
+    "relatedCards": 3,
+    "jsonLdTypes": [
+     "Organization",
+     "WebSite",
+     "ImageObject",
+     "BreadcrumbList",
+     "WebPage",
+     "Person",
+     "BlogPosting",
+     "VideoObject",
+     "FAQPage"
+    ]
+   },
+   "evidence": [
+    "AI",
+    "file:ev/live-articles/vi_backcom-1-lot-btc-exness.json"
+   ],
+   "check": "Count blocks on the rebuilt page."
+  },
+  {
+   "id": "embeds.inventory.vi_bot-grid-la-gi-cach-cai-bot-luoi",
+   "feature": "embeds.inventory",
+   "page": "/vi/bot-grid-la-gi-cach-cai-bot-luoi",
+   "inputs": {},
+   "expected": {
+    "bodyFlags": {
+     "bcBlogBody": "1",
+     "bcBlogCta": "0",
+     "bcBlogChecker": "0",
+     "bcBlogTcx": "1"
+    },
+    "cta": 0,
+    "checker": 0,
+    "checkerLocked": 0,
+    "faqItems": 5,
+    "faqOpen": 1,
+    "tables": 4,
+    "blockquotes": 2,
+    "iframes": 0,
+    "tcx": [
+     "8:Top sàn Forex uy tín 2026"
+    ],
+    "wpButtons": 0,
+    "tocLinks": 20,
+    "readMinutes": 13,
+    "ratingWidgets": 3,
+    "relatedCards": 3,
+    "jsonLdTypes": [
+     "Organization",
+     "WebSite",
+     "ImageObject",
+     "BreadcrumbList",
+     "WebPage",
+     "Person",
+     "BlogPosting",
+     "FAQPage"
+    ]
+   },
+   "evidence": [
+    "AI",
+    "file:ev/live-articles/vi_bot-grid-la-gi-cach-cai-bot-luoi.json"
+   ],
+   "check": "Count blocks on the rebuilt page."
+  },
+  {
+   "id": "embeds.inventory.vi_cach-chuyen-ib-doi-tac-exness-de-nhan-hoan-phi",
+   "feature": "embeds.inventory",
+   "page": "/vi/cach-chuyen-ib-doi-tac-exness-de-nhan-hoan-phi",
+   "inputs": {},
+   "expected": {
+    "bodyFlags": {
+     "bcBlogBody": "1",
+     "bcBlogCta": "0",
+     "bcBlogChecker": "1",
+     "bcBlogTcx": "1"
+    },
+    "cta": 0,
+    "checker": 1,
+    "checkerLocked": 0,
+    "faqItems": 0,
+    "faqOpen": 0,
+    "tables": 0,
+    "blockquotes": 0,
+    "iframes": 1,
+    "tcx": [
+     "8:Top sàn Forex uy tín 2026"
+    ],
+    "wpButtons": 0,
+    "tocLinks": 22,
+    "readMinutes": 19,
+    "ratingWidgets": 3,
+    "relatedCards": 3,
+    "jsonLdTypes": [
+     "Organization",
+     "WebSite",
+     "ImageObject",
+     "BreadcrumbList",
+     "WebPage",
+     "Person",
+     "BlogPosting"
+    ]
+   },
+   "evidence": [
+    "AI",
+    "file:ev/live-articles/vi_cach-chuyen-ib-doi-tac-exness-de-nhan-hoan-phi.json"
+   ],
+   "check": "Count blocks on the rebuilt page."
+  },
+  {
+   "id": "embeds.inventory.vi_gdp-la-gi-gdp-my-anh-huong-thi-truong",
+   "feature": "embeds.inventory",
+   "page": "/vi/gdp-la-gi-gdp-my-anh-huong-thi-truong",
+   "inputs": {},
+   "expected": {
+    "bodyFlags": {
+     "bcBlogBody": "1",
+     "bcBlogCta": "0",
+     "bcBlogChecker": "0",
+     "bcBlogTcx": "1"
+    },
+    "cta": 0,
+    "checker": 0,
+    "checkerLocked": 0,
+    "faqItems": 5,
+    "faqOpen": 1,
+    "tables": 2,
+    "blockquotes": 6,
+    "iframes": 0,
+    "tcx": [
+     "8:Top sàn Forex uy tín 2026"
+    ],
+    "wpButtons": 0,
+    "tocLinks": 20,
+    "readMinutes": 14,
+    "ratingWidgets": 3,
+    "relatedCards": 3,
+    "jsonLdTypes": [
+     "Organization",
+     "WebSite",
+     "ImageObject",
+     "BreadcrumbList",
+     "WebPage",
+     "Person",
+     "BlogPosting",
+     "FAQPage"
+    ]
+   },
+   "evidence": [
+    "AI",
+    "file:ev/live-articles/vi_gdp-la-gi-gdp-my-anh-huong-thi-truong.json"
+   ],
+   "check": "Count blocks on the rebuilt page."
+  },
+  {
+   "id": "embeds.inventory.vi_hoan-phi-ic-markets-muc-hoan-moi-lot",
+   "feature": "embeds.inventory",
+   "page": "/vi/hoan-phi-ic-markets-muc-hoan-moi-lot",
+   "inputs": {},
+   "expected": {
+    "bodyFlags": {
+     "bcBlogBody": "1",
+     "bcBlogCta": "0",
+     "bcBlogChecker": "0",
+     "bcBlogTcx": "1"
+    },
+    "cta": 0,
+    "checker": 0,
+    "checkerLocked": 0,
+    "faqItems": 5,
+    "faqOpen": 1,
+    "tables": 3,
+    "blockquotes": 4,
+    "iframes": 0,
+    "tcx": [
+     "8:Top sàn Forex uy tín 2026"
+    ],
+    "wpButtons": 0,
+    "tocLinks": 15,
+    "readMinutes": 13,
+    "ratingWidgets": 3,
+    "relatedCards": 3,
+    "jsonLdTypes": [
+     "Organization",
+     "WebSite",
+     "ImageObject",
+     "BreadcrumbList",
+     "WebPage",
+     "Person",
+     "BlogPosting",
+     "FAQPage"
+    ]
+   },
+   "evidence": [
+    "AI",
+    "file:ev/live-articles/vi_hoan-phi-ic-markets-muc-hoan-moi-lot.json"
+   ],
+   "check": "Count blocks on the rebuilt page."
+  },
+  {
+   "id": "embeds.inventory.vi_may-tinh-hoan-phi-forex-tinh-tien-hoan-moi-lot",
+   "feature": "embeds.inventory",
+   "page": "/vi/may-tinh-hoan-phi-forex-tinh-tien-hoan-moi-lot",
+   "inputs": {},
+   "expected": {
+    "bodyFlags": {
+     "bcBlogBody": "1",
+     "bcBlogCta": "0",
+     "bcBlogChecker": "0",
+     "bcBlogTcx": "1"
+    },
+    "cta": 0,
+    "checker": 0,
+    "checkerLocked": 0,
+    "faqItems": 4,
+    "faqOpen": 1,
+    "tables": 3,
+    "blockquotes": 4,
+    "iframes": 0,
+    "tcx": [
+     "8:Top sàn Forex uy tín 2026"
+    ],
+    "wpButtons": 0,
+    "tocLinks": 16,
+    "readMinutes": 13,
+    "ratingWidgets": 0,
+    "relatedCards": 3,
+    "jsonLdTypes": [
+     "Organization",
+     "WebSite",
+     "ImageObject",
+     "BreadcrumbList",
+     "WebPage",
+     "Person",
+     "BlogPosting",
+     "FAQPage"
+    ]
+   },
+   "evidence": [
+    "AI",
+    "file:ev/live-articles/vi_may-tinh-hoan-phi-forex-tinh-tien-hoan-moi-lot.json"
+   ],
+   "check": "Count blocks on the rebuilt page."
+  },
+  {
+   "id": "embeds.inventory.vi_nhoi-lenh-la-gi-duong-am",
+   "feature": "embeds.inventory",
+   "page": "/vi/nhoi-lenh-la-gi-duong-am",
+   "inputs": {},
+   "expected": {
+    "bodyFlags": {
+     "bcBlogBody": "1",
+     "bcBlogCta": "0",
+     "bcBlogChecker": "0",
+     "bcBlogTcx": "1"
+    },
+    "cta": 0,
+    "checker": 0,
+    "checkerLocked": 0,
+    "faqItems": 4,
+    "faqOpen": 1,
+    "tables": 2,
+    "blockquotes": 2,
+    "iframes": 0,
+    "tcx": [
+     "8:Top sàn Forex uy tín 2026"
+    ],
+    "wpButtons": 0,
+    "tocLinks": 16,
+    "readMinutes": 14,
+    "ratingWidgets": 0,
+    "relatedCards": 3,
+    "jsonLdTypes": [
+     "Organization",
+     "WebSite",
+     "ImageObject",
+     "BreadcrumbList",
+     "WebPage",
+     "Person",
+     "BlogPosting",
+     "FAQPage"
+    ]
+   },
+   "evidence": [
+    "AI",
+    "file:ev/live-articles/vi_nhoi-lenh-la-gi-duong-am.json"
+   ],
+   "check": "Count blocks on the rebuilt page."
+  },
+  {
+   "id": "embeds.inventory.vi_san-forex-spread-thap-chi-phi-giao-dich",
+   "feature": "embeds.inventory",
+   "page": "/vi/san-forex-spread-thap-chi-phi-giao-dich",
+   "inputs": {},
+   "expected": {
+    "bodyFlags": {
+     "bcBlogBody": "1",
+     "bcBlogCta": "6",
+     "bcBlogChecker": "0",
+     "bcBlogTcx": "1"
+    },
+    "cta": 6,
+    "checker": 0,
+    "checkerLocked": 0,
+    "faqItems": 6,
+    "faqOpen": 1,
+    "tables": 1,
+    "blockquotes": 0,
+    "iframes": 0,
+    "tcx": [
+     "8:Top sàn Forex uy tín 2026"
+    ],
+    "wpButtons": 1,
+    "tocLinks": 24,
+    "readMinutes": 15,
+    "ratingWidgets": 3,
+    "relatedCards": 3,
+    "jsonLdTypes": [
+     "Organization",
+     "WebSite",
+     "ImageObject",
+     "BreadcrumbList",
+     "WebPage",
+     "Person",
+     "BlogPosting",
+     "FAQPage"
+    ]
+   },
+   "evidence": [
+    "AI",
+    "file:ev/live-articles/vi_san-forex-spread-thap-chi-phi-giao-dich.json"
+   ],
+   "check": "Count blocks on the rebuilt page."
+  },
+  {
+   "id": "embeds.inventory.vi_scaling-plan-la-gi-tang-von-quy",
+   "feature": "embeds.inventory",
+   "page": "/vi/scaling-plan-la-gi-tang-von-quy",
+   "inputs": {},
+   "expected": {
+    "bodyFlags": {
+     "bcBlogBody": "1",
+     "bcBlogCta": "0",
+     "bcBlogChecker": "0",
+     "bcBlogTcx": "1"
+    },
+    "cta": 0,
+    "checker": 0,
+    "checkerLocked": 0,
+    "faqItems": 5,
+    "faqOpen": 1,
+    "tables": 4,
+    "blockquotes": 5,
+    "iframes": 0,
+    "tcx": [
+     "8:Top sàn Forex uy tín 2026"
+    ],
+    "wpButtons": 0,
+    "tocLinks": 19,
+    "readMinutes": 12,
+    "ratingWidgets": 3,
+    "relatedCards": 3,
+    "jsonLdTypes": [
+     "Organization",
+     "WebSite",
+     "ImageObject",
+     "BreadcrumbList",
+     "WebPage",
+     "Person",
+     "BlogPosting",
+     "FAQPage"
+    ]
+   },
+   "evidence": [
+    "AI",
+    "file:ev/live-articles/vi_scaling-plan-la-gi-tang-von-quy.json"
+   ],
+   "check": "Count blocks on the rebuilt page."
+  },
+  {
+   "id": "embeds.inventory.vi_slippage-crypto-la-gi-cach-giam",
+   "feature": "embeds.inventory",
+   "page": "/vi/slippage-crypto-la-gi-cach-giam",
+   "inputs": {},
+   "expected": {
+    "bodyFlags": {
+     "bcBlogBody": "1",
+     "bcBlogCta": "0",
+     "bcBlogChecker": "0",
+     "bcBlogTcx": "1"
+    },
+    "cta": 0,
+    "checker": 0,
+    "checkerLocked": 0,
+    "faqItems": 5,
+    "faqOpen": 1,
+    "tables": 2,
+    "blockquotes": 2,
+    "iframes": 0,
+    "tcx": [
+     "8:Top sàn Forex uy tín 2026"
+    ],
+    "wpButtons": 0,
+    "tocLinks": 20,
+    "readMinutes": 12,
+    "ratingWidgets": 0,
+    "relatedCards": 3,
+    "jsonLdTypes": [
+     "Organization",
+     "WebSite",
+     "ImageObject",
+     "BreadcrumbList",
+     "WebPage",
+     "Person",
+     "BlogPosting",
+     "FAQPage"
+    ]
+   },
+   "evidence": [
+    "AI",
+    "file:ev/live-articles/vi_slippage-crypto-la-gi-cach-giam.json"
+   ],
+   "check": "Count blocks on the rebuilt page."
+  },
+  {
+   "id": "embeds.inventory.vi_so-sanh-san-exness-va-xm",
+   "feature": "embeds.inventory",
+   "page": "/vi/so-sanh-san-exness-va-xm",
+   "inputs": {},
+   "expected": {
+    "bodyFlags": {
+     "bcBlogBody": "1",
+     "bcBlogCta": "2",
+     "bcBlogChecker": "0",
+     "bcBlogTcx": "1"
+    },
+    "cta": 2,
+    "checker": 0,
+    "checkerLocked": 0,
+    "faqItems": 4,
+    "faqOpen": 1,
+    "tables": 5,
+    "blockquotes": 1,
+    "iframes": 0,
+    "tcx": [
+     "8:Top sàn Forex uy tín 2026"
+    ],
+    "wpButtons": 0,
+    "tocLinks": 19,
+    "readMinutes": 4,
+    "ratingWidgets": 3,
+    "relatedCards": 3,
+    "jsonLdTypes": [
+     "Organization",
+     "WebSite",
+     "ImageObject",
+     "BreadcrumbList",
+     "WebPage",
+     "Person",
+     "BlogPosting",
+     "FAQPage"
+    ]
+   },
+   "evidence": [
+    "AI",
+    "file:ev/live-articles/vi_so-sanh-san-exness-va-xm.json"
+   ],
+   "check": "Count blocks on the rebuilt page."
+  },
+  {
+   "id": "related.rule.gdp",
+   "feature": "related.rule",
+   "page": "/vi/gdp-la-gi-gdp-my-anh-huong-thi-truong",
+   "inputs": {},
+   "expected": {
+    "related": [
+     "/vi/cach-vuot-challenge-quy",
+     "/vi/quy-cap-von-uy-tin",
+     "/vi/vps-forex-la-gi-cach-dung-vps-mt5"
+    ]
+   },
+   "evidence": [
+    "file:ev/live-articles/strings-vi-gdp.json"
+   ],
+   "check": "From post JSON `related`."
+  },
+  {
+   "id": "related.rule.en-average-entry",
+   "feature": "related.rule",
+   "page": "/en/average-entry-price-crypto-futures-formula",
+   "inputs": {},
+   "expected": {
+    "related": [
+     "/en/okx-funding-rate-schedule-formula",
+     "/en/sideways-market-forex-spot-range-trade",
+     "/en/how-to-calculate-roe-futures-crypto"
+    ]
+   },
+   "evidence": [
+    "file:ev/static-related.json"
+   ],
+   "check": "Cache snapshot."
+  },
+  {
+   "id": "responsive.article.390",
+   "feature": "responsive.article",
+   "page": "/vi/gdp-la-gi-gdp-my-anh-huong-thi-truong",
+   "inputs": {
+    "viewport": 390
+   },
+   "expected": {
+    "leftToc": false,
+    "mobileTocBar": true,
+    "rightSidebar": false,
+    "carouselButtons": false,
+    "horizontalScroll": false
+   },
+   "evidence": [
+    "file:ev/live-articles/"
+   ],
+   "check": "Visibility of components at width."
+  },
+  {
+   "id": "responsive.article.768",
+   "feature": "responsive.article",
+   "page": "/vi/gdp-la-gi-gdp-my-anh-huong-thi-truong",
+   "inputs": {
+    "viewport": 768
+   },
+   "expected": {
+    "leftToc": false,
+    "mobileTocBar": true,
+    "rightSidebar": false,
+    "carouselButtons": true,
+    "horizontalScroll": false
+   },
+   "evidence": [
+    "file:ev/live-articles/"
+   ],
+   "check": "Visibility of components at width."
+  },
+  {
+   "id": "responsive.article.1024",
+   "feature": "responsive.article",
+   "page": "/vi/gdp-la-gi-gdp-my-anh-huong-thi-truong",
+   "inputs": {
+    "viewport": 1024
+   },
+   "expected": {
+    "leftToc": false,
+    "mobileTocBar": true,
+    "rightSidebar": false,
+    "horizontalScroll": false
+   },
+   "evidence": [
+    "file:ev/live-articles/"
+   ],
+   "check": "Visibility of components at width."
+  },
+  {
+   "id": "responsive.article.1025",
+   "feature": "responsive.article",
+   "page": "/vi/gdp-la-gi-gdp-my-anh-huong-thi-truong",
+   "inputs": {
+    "viewport": 1025
+   },
+   "expected": {
+    "leftToc": true,
+    "mobileTocBar": false,
+    "rightSidebar": false,
+    "horizontalScroll": false
+   },
+   "evidence": [
+    "file:ev/live-articles/"
+   ],
+   "check": "Visibility of components at width."
+  },
+  {
+   "id": "responsive.article.1280",
+   "feature": "responsive.article",
+   "page": "/vi/gdp-la-gi-gdp-my-anh-huong-thi-truong",
+   "inputs": {
+    "viewport": 1280
+   },
+   "expected": {
+    "leftToc": true,
+    "mobileTocBar": false,
+    "rightSidebar": true,
+    "horizontalScroll": false
+   },
+   "evidence": [
+    "file:ev/live-articles/"
+   ],
+   "check": "Visibility of components at width."
+  }
+ ]
+}

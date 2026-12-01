@@ -1,0 +1,167 @@
+{
+ "slug": "hedging-in-forex-locked-trade-cost",
+ "lang": "en",
+ "url": "/en/hedging-in-forex-locked-trade-cost",
+ "title": "What Is Hedging In Forex? Locking Trades, Real Costs And Risks To Know",
+ "seoTitle": "What Is Hedging In Forex? How Much Does Locking Cost?",
+ "description": "Hedging in forex means opening an opposite trade to freeze P/L. See what spread, two-way swap and margin cost, MT5 hedging accounts and prop firm rules.",
+ "excerpt": "A locked trade keeps floating P/L still but does not erase the loss, while both legs keep paying…",
+ "category": "strategies",
+ "categoryName": "Trading Strategies",
+ "categories": [
+  "strategies",
+  "forex"
+ ],
+ "tags": [
+  "Forex"
+ ],
+ "author": "bermouth",
+ "reviewer": "",
+ "published": "2026-11-20",
+ "updated": "2026-11-20",
+ "publishedAt": "2026-11-20T00:00:00+00:00",
+ "updatedAt": "2026-11-20T05:58:23+00:00",
+ "readingMinutes": 13,
+ "cover": "/assets/img/posts/media/2026/11/hedging-in-forex-locked-trade-cost-thumbnail.webp",
+ "coverAlt": "What is hedging in forex: locking trades, the real costs and the risks to know",
+ "coverCard": "/assets/img/posts/media/2026/11/hedging-in-forex-locked-trade-cost-thumbnail-card.webp",
+ "summaryLabel": "Summary",
+ "summary": "Hedging in forex means opening an extra position to offset the price risk of one you already hold, most often by locking a trade with an opposite order of the same size. The floating P/L almost stops moving, but the loss does not disappear, and both legs keep paying spread and swap and may tie up margin.",
+ "toc": [
+  {
+   "id": "what_is_hedging_in_forex_direct_hedges_and_hedging_with_correlated_pairs",
+   "text": "What Is Hedging In Forex? Direct Hedges And Hedging With Correlated Pairs",
+   "level": 2
+  },
+  {
+   "id": "what_is_a_hedge_trade_and_how_is_it_different_from_cutting_a_loss",
+   "text": "What Is A Hedge Trade And How Is It Different From Cutting A Loss?",
+   "level": 3
+  },
+  {
+   "id": "how_does_locking_a_trade_work_in_forex_an_example_of_frozen_pl",
+   "text": "How Does Locking A Trade Work In Forex? An Example Of Frozen P/L",
+   "level": 2
+  },
+  {
+   "id": "how_to_unwind_a_hedge_close_the_pair_or_one_leg_at_a_time",
+   "text": "How To Unwind A Hedge: Close The Pair Or One Leg At A Time",
+   "level": 3
+  },
+  {
+   "id": "the_real_cost_of_hedging_double_spread_two-way_swap_and_hedged_margin",
+   "text": "The Real Cost Of Hedging: Double Spread, Two-Way Swap And Hedged Margin",
+   "level": 2
+  },
+  {
+   "id": "six_swap_days_of_locking_how_much_more_than_cutting_the_loss",
+   "text": "Six Swap Days Of Locking: How Much More Than Cutting The Loss?",
+   "level": 3
+  },
+  {
+   "id": "hedged_margin_depends_on_the_brokers_settings",
+   "text": "Hedged Margin Depends On The Broker's Settings",
+   "level": 3
+  },
+  {
+   "id": "can_rebates_offset_the_cost_of_a_locked_trade",
+   "text": "Can Rebates Offset The Cost Of A Locked Trade?",
+   "level": 3
+  },
+  {
+   "id": "hedging_vs_netting_accounts_on_mt5_how_to_check_and_place_a_hedge",
+   "text": "Hedging Vs Netting Accounts On MT5: How To Check And Place A Hedge",
+   "level": 2
+  },
+  {
+   "id": "how_to_tell_if_you_have_a_hedging_account_on_mt5",
+   "text": "How To Tell If You Have A Hedging Account On MT5",
+   "level": 3
+  },
+  {
+   "id": "placing_a_hedge_and_closing_it_with_close_by",
+   "text": "Placing A Hedge And Closing It With Close By",
+   "level": 3
+  },
+  {
+   "id": "fifo_and_the_nfa_rule_why_some_brokers_do_not_allow_locking",
+   "text": "FIFO And The NFA Rule: Why Some Brokers Do Not Allow Locking",
+   "level": 3
+  },
+  {
+   "id": "do_prop_firms_allow_hedging_prop_firm_hedging_rules_within_and_across_accounts",
+   "text": "Do Prop Firms Allow Hedging? Prop Firm Hedging Rules Within And Across Accounts",
+   "level": 2
+  },
+  {
+   "id": "frequently_asked_questions_faq_about_hedging_in_forex",
+   "text": "Frequently Asked Questions (FAQ) About Hedging In Forex",
+   "level": 2
+  },
+  {
+   "id": "should_you_lock_a_losing_trade",
+   "text": "Should You Lock A Losing Trade?",
+   "level": 3
+  },
+  {
+   "id": "does_a_locked_trade_pay_overnight_swap",
+   "text": "Does A Locked Trade Pay Overnight Swap?",
+   "level": 3
+  },
+  {
+   "id": "does_locking_a_trade_prevent_a_margin_call",
+   "text": "Does Locking A Trade Prevent A Margin Call?",
+   "level": 3
+  },
+  {
+   "id": "conclusion",
+   "text": "Conclusion",
+   "level": 2
+  }
+ ],
+ "html": "<p>A 1 lot EURUSD Buy is 400 USD in the red, so the trader opens a 1 lot Sell to \"lock\" the position and wait for a recovery. This is the most common form of <strong>hedging in forex</strong>, often called <strong>locking a trade</strong>. The floating P/L almost stops moving, but the loss does not disappear.</p>\n<p>In this article, BackComTrader explains what a <strong>hedge trade</strong> is, puts a dollar figure on the cost with hypothetical examples, shows how to recognise a <strong>hedging account</strong> on MT5 and summarises the <strong>prop firm hedging</strong> rules of several funded-account firms.</p>\n<h2 id=\"what_is_hedging_in_forex_direct_hedges_and_hedging_with_correlated_pairs\">What Is Hedging In Forex? Direct Hedges And Hedging With Correlated Pairs</h2>\n<figure><img src=\"/assets/img/posts/media/2026/11/hedging-in-forex-three-types-of-hedge.webp\" alt=\"What is hedging in forex: a full hedge, a partial hedge and a hedge with correlated pairs such as EURUSD and USDCHF\" width=\"1920\" height=\"1080\" loading=\"lazy\" decoding=\"async\"><figcaption>What Is Hedging In Forex? Direct Hedges And Hedging With Correlated Pairs</figcaption></figure>\n<p><strong>Hedging in forex</strong> means opening an extra position to offset the price risk of a position you already hold. A Buy and a Sell on the same pair with the same volume form a locked pair, one of three common types of hedge:</p>\n<ul><li><strong>Full hedge:</strong> a Buy and a Sell of the same symbol and size on one account, so price moves on the two legs almost cancel out.</li><li><strong>Partial hedge:</strong> a 1 lot Buy against a 0.5 lot Sell still leaves the difference exposed to price.</li><li><strong>Correlated-pair hedge:</strong> positions on two pairs whose prices are related, so the offset is only approximate. Calculated from ECB reference rates between Oct 1, 2025 and Oct 16, 2026, the daily correlation of EURUSD and USDCHF was <strong>−0.84</strong>, but it ranged from −0.93 to −0.59 on a 60-session rolling window, so the pair's P/L does not stand still.</li></ul>\n<h3 id=\"what_is_a_hedge_trade_and_how_is_it_different_from_cutting_a_loss\">What Is A Hedge Trade And How Is It Different From Cutting A Loss?</h3>\n<p>There are two ways to handle a losing position, and their outcomes and costs differ:</p>\n<ul><li><strong>Cutting the loss:</strong> you close the position, realise the loss, release the margin and stop paying swap on that trade.</li><li><strong>Opening a hedge trade:</strong> you keep both positions and postpone the decision to close, while swap and margin requirements keep running.</li></ul>\n<p>Setting the stop and position size before you enter, as in a <a href=\"/en/forex-money-management-1-percent-rule-lot-size\">forex money management plan</a>, gives you a ready answer when price moves against you.</p>\n<h2 id=\"how_does_locking_a_trade_work_in_forex_an_example_of_frozen_pl\">How Does Locking A Trade Work In Forex? An Example Of Frozen P/L</h2>\n<figure><img src=\"/assets/img/posts/media/2026/11/locking-a-trade-forex-frozen-pl-example.webp\" alt=\"Locking a trade in forex: a 1 lot EURUSD Buy down 400 USD is locked with a 1 lot Sell, the total stays at −416 USD and drops to −500 USD when the spread widens\" width=\"1920\" height=\"1080\" loading=\"lazy\" decoding=\"async\"><figcaption>How Does Locking A Trade Work In Forex? An Example Of Frozen P/L</figcaption></figure>\n<p><strong>Locking a trade</strong> means holding a Buy and a Sell on the same symbol with the same volume in an account that allows hedging. The combined P/L stays almost \"frozen\" until one leg is closed, while swap and margin still apply.</p>\n<p>Assume a hedging account on MT5 trading EURUSD, where 1 lot is 100,000 EUR and each pip is worth 10 USD. The hypothetical example uses a <strong>fixed 1.6 pip spread</strong>, or 16 USD per lot, and no commission.</p>\n<div data-block=\"table\"><table><thead><tr><th>Step</th><th>Bid / Ask</th><th>Floating P/L</th></tr></thead><tbody><tr><td>Open a 1 lot Buy</td><td>Ask 1.10000</td><td>−16 USD from the opening spread</td></tr><tr><td>Price falls 40 pips</td><td>Bid 1.09600</td><td>Buy −400 USD</td></tr><tr><td>Open a 1 lot Sell to lock</td><td>Bid 1.09600 / Ask 1.09616</td><td>Total −416 USD</td></tr><tr><td>Price moves to 1.08000, 1.09000, 1.10500 or 1.12000</td><td>Spread still 1.6 pips</td><td>Total still −416 USD</td></tr><tr><td>Spread widens to 10 pips</td><td>Bid 1.09600 / Ask 1.09700</td><td>Total temporarily −500 USD</td></tr></tbody></table>\n</div>\n<p>When both legs have the same volume, the combined result is:</p>\n<blockquote><p><strong>Locked pair P/L = (Sell open price − Buy open price) × 100,000 × Lots − Current spread</strong></p>\n</blockquote>\n<p>The gap between the two opening prices creates a 400 USD loss, and the 16 USD spread takes it to −416 USD. When the spread widens to 10 pips, the floating total drops to −500 USD, so the P/L is only \"frozen\" while the spread stays the same.</p>\n<h3 id=\"how_to_unwind_a_hedge_close_the_pair_or_one_leg_at_a_time\">How To Unwind A Hedge: Close The Pair Or One Leg At A Time</h3>\n<p>A locked pair only postpones the decision, so eventually you must choose how to unwind it:</p>\n<ul><li><strong>Close the whole pair:</strong> you realise the locked result plus the costs incurred. Close By on MT5 can save one spread compared with closing each leg separately.</li><li><strong>Close one leg:</strong> the remaining position takes the full price move again, so one-way risk returns.</li></ul>\n<p>If the Bid falls to 1.09300, closing the Sell at the Ask of 1.09316 books <strong>+284 USD</strong> while the Buy shows −700 USD, so the total is still −416 USD before swap. After that, the total becomes −16 USD if the Bid recovers to 1.09700, stays at −416 USD at 1.09300, or falls to <strong>−716 USD</strong> at 1.09000.</p>\n<h2 id=\"the_real_cost_of_hedging_double_spread_two-way_swap_and_hedged_margin\">The Real Cost Of Hedging: Double Spread, Two-Way Swap And Hedged Margin</h2>\n<figure><img src=\"/assets/img/posts/media/2026/11/hedging-cost-vs-cutting-loss-swap.webp\" alt=\"Cost of hedging in forex over 6 swap days: cutting the loss at once −400.00 USD, locking then Close By −444.40 USD, locking then closing separately −460.40 USD\" width=\"1920\" height=\"1080\" loading=\"lazy\" decoding=\"async\"><figcaption>The Real Cost Of Hedging: Double Spread, Two-Way Swap And Hedged Margin</figcaption></figure>\n<p>Hedging costs come from both positions existing at once, so count four items: spread on both legs, commission if the account charges per lot, swap on both sides, and the hedged margin that is recalculated when one leg is closed.</p>\n<h3 id=\"six_swap_days_of_locking_how_much_more_than_cutting_the_loss\">Six Swap Days Of Locking: How Much More Than Cutting The Loss?</h3>\n<p>Assume Swap Long is −9.5 points and Swap Short is +2.1 points per night, with 1 point on 1 lot worth 1 USD. As our guide to <a href=\"/en/swap-in-forex-overnight-fee\">swap in forex</a> explains, each leg is charged separately, so the net swap per night of a locked pair is the sum of both legs:</p>\n<blockquote><p><strong>Net nightly swap of a locked pair = Buy swap + Sell swap</strong></p>\n</blockquote>\n<p>That gives −9.50 + 2.10 = <strong>−7.40 USD per night</strong>. Locking from Monday to Friday, before the swap cut-off, creates 1 + 1 + 3 + 1 = 6 swap days, for a total of <strong>−44.40 USD</strong>. If Swap Short were also negative, at a hypothetical −1.0 point, the six days would cost −63.00 USD.</p>\n<div data-block=\"table\"><table><thead><tr><th>Approach At The Same Bid Of 1.09600</th><th>Price P/L</th><th>6-Day Swap</th><th>Result</th></tr></thead><tbody><tr><td>Cut the loss when you would have locked</td><td>−400.00 USD</td><td>0 USD</td><td>−400.00 USD</td></tr><tr><td>Lock, then unwind with Close By</td><td>−400.00 USD</td><td>−44.40 USD</td><td>−444.40 USD</td></tr><tr><td>Lock, then close both legs separately</td><td>−416.00 USD</td><td>−44.40 USD</td><td>−460.40 USD</td></tr></tbody></table>\n</div>\n<p><strong>Hypothetical figures: EURUSD 1 lot, 1.6 pip spread, Swap Long −9.5 and Swap Short +2.1 points, not any broker's rates and not a broker ranking.</strong></p>\n<p>The 16 USD gap between Close By and closing separately is exactly one spread here: a benefit of how you close the pair, not a refunded loss.</p>\n<p>Locking for six swap days does not make the 400 USD loss smaller: the total cost rises by <strong>44.40–60.40 USD</strong> compared with cutting the loss at once, even before both swaps turn negative.</p>\n<h3 id=\"hedged_margin_depends_on_the_brokers_settings\">Hedged Margin Depends On The Broker's Settings</h3>\n<p>According to the <a href=\"https://www.metatrader5.com/en/terminal/help/trading_advanced/margin_forex#hedging\">MetaTrader 5 margin calculation documentation</a>, the broker sets the margin for opposite positions through the <strong>Hedged margin</strong> field in the Specification. For a 1 lot Buy and a 1 lot Sell on EURUSD at 1:500 and these prices, four settings give different results:</p>\n<ul><li><strong>Hedged = 100,000:</strong> margin for the pair is about <strong>219.60 USD</strong>, close to the margin of a single Buy.</li><li><strong>Hedged = 50,000:</strong> margin for the pair falls to about <strong>109.80 USD</strong>.</li><li><strong>Hedged = 0:</strong> the offsetting volume carries no margin at all.</li><li><strong>Larger leg:</strong> the system charges the margin of the bigger leg, about 220 USD in this example.</li></ul>\n<p>Check the single-Buy figure with <a href=\"/en/how-to-calculate-margin-forex-xauusd\">how to calculate margin</a>. Whatever the setting, closing one leg brings back the full margin requirement for the position that remains.</p>\n<h3 id=\"can_rebates_offset_the_cost_of_a_locked_trade\">Can Rebates Offset The Cost Of A Locked Trade?</h3>\n<p>A locking trade adds volume, but it also costs another 16 USD in spread. Assume a <strong>hypothetical</strong> rebate of 8 USD per lot, calculated the way a <a href=\"/en/what-is-forex-rebate-how-to-calculate-cashback-per-lot\">forex rebate per lot</a> works and not tied to any broker:</p>\n<ul><li><strong>Cut the loss at once:</strong> the 1 lot Buy earns 8 USD, so the result is −400 + 8 = <strong>−392 USD</strong>.</li><li><strong>Lock, then close separately:</strong> 2 lots earn 16 USD, so −460.40 + 16 = <strong>−444.40 USD</strong>, which is 52.40 USD worse than cutting the loss.</li><li><strong>Lock, then use Close By:</strong> the result before rebates is −444.40 USD. Some brokers exclude Close By trades from rebate calculations, so check the partner terms: this case <strong>may not earn a rebate</strong> at all.</li></ul>\n<p>Ask the rebate provider how locked trades are counted before holding a pair, and never open two-way positions just to add rebate volume.</p>\n<h2 id=\"hedging_vs_netting_accounts_on_mt5_how_to_check_and_place_a_hedge\">Hedging Vs Netting Accounts On MT5: How To Check And Place A Hedge</h2>\n<figure><img src=\"/assets/img/posts/media/2026/11/hedging-account-vs-netting-mt5.webp\" alt=\"A hedging account on MT5 holds a Buy and a Sell on the same symbol, while a netting account combines them into one position\" width=\"1920\" height=\"1080\" loading=\"lazy\" decoding=\"async\"><figcaption>Hedging Vs Netting Accounts On MT5: How To Check And Place A Hedge</figcaption></figure>\n<p><strong>A hedging account</strong> can hold a Buy and a Sell on the same symbol, while a netting account only keeps one combined position. According to MetaTrader 5, the broker sets this mode for each account. On a netting account holding a 1 lot Buy, a 0.5 lot Sell leaves a 0.5 lot Buy, a 1 lot Sell closes the position and a 1.5 lot Sell reverses it into a 0.5 lot Sell.</p>\n<p>Source: <a href=\"https://www.metatrader5.com/en/terminal/help/trading/general_concept#position_type\">how MetaTrader 5 accounts for positions</a>. MT4 only uses hedging, while MT5 supports both, as explained in our comparison of <a href=\"/en/mt4-vs-mt5-differences\">MT4 vs MT5</a>.</p>\n<div data-block=\"table\"><table><thead><tr><th>Criterion</th><th>Hedging</th><th>Netting</th></tr></thead><tbody><tr><td>Positions per symbol</td><td>Several, including opposite directions</td><td>One combined position</td></tr><tr><td>An opposite order</td><td>Opens a new position</td><td>Reduces, closes or reverses the position</td></tr><tr><td>Close By</td><td>Available</td><td>Not available</td></tr><tr><td>Margin on opposite positions</td><td>Set by the Hedged margin field</td><td>Not applicable</td></tr><tr><td>FIFO when enabled by the broker</td><td>Can apply</td><td>Not applicable</td></tr></tbody></table>\n</div>\n<p><strong>Source: MetaTrader 5 help, checked on Oct 19, 2026.</strong></p>\n<h3 id=\"how_to_tell_if_you_have_a_hedging_account_on_mt5\">How To Tell If You Have A Hedging Account On MT5</h3>\n<p>The account mode decides whether an opposite order creates a locked pair or changes the existing position. Check three signs, or ask your broker about the live account:</p>\n<ul><li><strong>Demo:</strong> tick \"Use hedge in trading\" when opening the account to choose hedging.</li><li><strong>Desktop:</strong> the mode appears in the title bar and in the Journal tab on MT5.</li><li><strong>Indirect signs:</strong> having Close By suggests hedging, while a Sell that reduces your Buy suggests netting.</li></ul>\n<h3 id=\"placing_a_hedge_and_closing_it_with_close_by\">Placing A Hedge And Closing It With Close By</h3>\n<p>MT5 has no \"hedge\" button, so on a hedging account the process has four steps:</p>\n<ul><li><strong>Check the mode:</strong> confirm the account can hold two positions on one symbol, because on netting the next order changes the existing one.</li><li><strong>Open the opposite order:</strong> choose New Order and open a Sell with the same symbol and volume as your Buy.</li><li><strong>Choose Close By to close the pair:</strong> in the Trade tab, open the close window and select \"Close By\" in the Type field.</li><li><strong>Select the opposite position and click Close:</strong> MT5 closes the pair and records the combined P/L in the history.</li></ul>\n<p>Close By uses the opening prices of the two positions to offset them and is only available on hedging accounts. See the <a href=\"https://www.metatrader5.com/en/terminal/help/trading/performing_deals#closeby\">MetaTrader 5 guide to Close By</a>.</p>\n<h3 id=\"fifo_and_the_nfa_rule_why_some_brokers_do_not_allow_locking\">FIFO And The NFA Rule: Why Some Brokers Do Not Allow Locking</h3>\n<p><a href=\"https://www.nfa.futures.org/rulebooksql/rules.aspx?RuleID=RULE%202-43&amp;Section=4\">NFA Compliance Rule 2-43(b)</a>, effective from May 15, 2009, requires NFA Forex Dealer Members to offset opposite positions in customer accounts on a <strong>FIFO</strong> basis, meaning the oldest position is closed first. It applies to US dealers within the NFA's scope and is not a ban on hedging everywhere. MT5 help also notes that a broker can enable FIFO closing on a hedging account, and the platform shows an error if you close positions in the wrong order.</p>\n<h2 id=\"do_prop_firms_allow_hedging_prop_firm_hedging_rules_within_and_across_accounts\">Do Prop Firms Allow Hedging? Prop Firm Hedging Rules Within And Across Accounts</h2>\n<p><strong>Prop firm hedging</strong> here means the trading rules of funded-account firms, not the activity of hedge funds. Some firms allow a Buy and a Sell within one account but ban opposite positions across several accounts, while FundingPips puts \"hedging\" on its list of prohibited strategies.</p>\n<div data-block=\"table\"><table><thead><tr><th>Firm</th><th>Hedging Within One Account</th><th>Hedging Across Accounts</th><th>Note</th></tr></thead><tbody><tr><td>Blueberry Funded</td><td>Allowed on all plans</td><td>Banned, including your own accounts</td><td>Serious breach, profits can be lost</td></tr><tr><td>E8 Markets</td><td>Allowed within one account</td><td>Banned, even for the same trader</td><td>Hedges that dodge Best Day can see profits combined</td></tr><tr><td>FTMO (US version)</td><td>Allowed on one account</td><td>Banned between linked accounts or other providers</td><td>Hedging to get around profit rules is banned</td></tr><tr><td>FundedNext</td><td>Allowed within the same account</td><td>Banned</td><td>High-risk hedging behaviour may be reviewed</td></tr><tr><td>FundingPips</td><td>\"Hedging\" is on the prohibited list</td><td>Opposite account trading banned</td><td>Ask support about your specific case</td></tr></tbody></table>\n</div>\n<p><strong>Official sources checked on Oct 19, 2026, FTMO US version. Listed alphabetically, not a ranking.</strong></p>\n<ul><li><strong>Across your own accounts:</strong> Blueberry and E8 both ban hedging between accounts held by the same trader, and Blueberry treats it as a breach even when it is unintentional.</li><li><strong>Hedging to get around rules:</strong> FTMO US bans using opposite positions to get around the Best Day Rule or a <a href=\"/en/prop-firm-consistency-rule-guide\">prop firm consistency rule</a>, while E8 can combine profits that were split across days with a hedge.</li></ul>\n<p><strong>Warning:</strong> opening opposite positions between a funded account and an account at another broker or firm can breach cross-account terms and get your profits cancelled. Before buying a challenge, read the firm's current FAQ and its list of accepted countries.</p>\n<h2 id=\"frequently_asked_questions_faq_about_hedging_in_forex\">Frequently Asked Questions (FAQ) About Hedging In Forex</h2>\n<div data-block=\"faq\"><details open><summary><h3 id=\"should_you_lock_a_losing_trade\">Should You Lock A Losing Trade?</h3>\n</summary><div data-role=\"answer\"><p><strong>Locking a trade</strong> does not make the loss smaller: in the hypothetical example, holding the pair for six swap days and then closing it cost 44.40–60.40 USD more than cutting the loss straight away. It is better to decide the volume and the stop level before you enter.</p>\n</div>\n</details>\n<details><summary><h3 id=\"does_a_locked_trade_pay_overnight_swap\">Does A Locked Trade Pay Overnight Swap?</h3>\n</summary><div data-role=\"answer\"><p>Yes. Both the Buy and the Sell pay swap at the rate for their own direction. With −9.5 and +2.1 points, the Wednesday night swap is −22.20 USD. Holding for 28 days adds up to −207.20 USD, or −294 USD if the short swap is also negative at −1.0 point, so check both swap rates in the Specification before holding a locked pair overnight.</p>\n</div>\n</details>\n<details><summary><h3 id=\"does_locking_a_trade_prevent_a_margin_call\">Does Locking A Trade Prevent A Margin Call?</h3>\n</summary><div data-role=\"answer\"><p>No. The opposite order still needs enough free margin and can be rejected. The margin required for the pair depends on the broker, while a widening spread and swap keep reducing equity. With a hypothetical 1,000 USD balance, equity after locking is 584 USD, then 500 USD when the spread widens to 10 pips.</p>\n</div>\n</details>\n</div>\n<h2 id=\"conclusion\">Conclusion</h2>\n<p><strong>Hedging in forex</strong> offsets price movement, but <strong>locking a trade</strong> does not erase the loss. Knowing what a <strong>hedge trade</strong> is comes first. Before acting on a losing position, you also need to:</p>\n<ul><li>Check whether the account uses hedging or netting before opening a new order.</li><li>Work out the net swap of both legs before holding the pair overnight.</li><li>Look at the Hedged margin and your free margin so you can afford to unwind.</li><li>Read the current prop firm rules if you trade a funded account.</li></ul>\n<p>Rebates only cover part of your trading costs, and you can check each broker's rate in the <a href=\"/en/broker\">forex rebate table per lot</a>. BackComTrader is an independent introducing broker (IB/affiliate) of these brokers; rebates are paid from the commission the broker pays BackComTrader — see the <a href=\"/en/risk-disclaimer\">risk disclaimer</a>.</p>\n<blockquote><p><strong>Disclaimer:</strong> This content is compiled for information only and is not investment advice or a trading recommendation. The prices, spreads, swaps, margin and rebate rates in the examples are hypothetical. Broker terms and prop firm rules can change by entity, plan and date. Leveraged forex and CFD trading can cost you all of your capital.</p>\n</blockquote>\n<aside data-block=\"top-brokers\" aria-label=\"Top Trusted Forex Brokers 2026\"><p data-role=\"badge\">★ Recommended</p>\n<p data-role=\"title\">Top Trusted Forex Brokers 2026</p>\n<ul><li><a href=\"https://go.backcom.io/exness\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/01/exness.webp\" alt=\"Exness\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Exness</strong><span data-role=\"rating\">4.9</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://go.backcom.io/xm\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/12/xm.webp\" alt=\"XM\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>XM</strong><span data-role=\"rating\">4.8</span><span data-role=\"label\">90% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://go.backcom.io/hfm\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/05/hfm.webp\" alt=\"HFM\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>HFM</strong><span data-role=\"rating\">4.7</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://go.backcom.io/vantage\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/03/idQAXq_VIl_logos.webp\" alt=\"Vantage\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Vantage</strong><span data-role=\"rating\">4.6</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://ic.com/?camp=95095\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/08/ICMarkets.webp\" alt=\"IC Markets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>IC Markets</strong><span data-role=\"rating\">4.6</span><span data-role=\"label\">$4 / lot Rebate</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://vtm.pro/la5-com/vi/0kpZyuRX\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/04/vtmarkets.webp\" alt=\"VTMarkets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>VTMarkets</strong><span data-role=\"rating\">4.5</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://go.backcom.io/ecmarkets\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/04/ec-markets.webp\" alt=\"ECMarkets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>ECMarkets</strong><span data-role=\"rating\">4.4</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://ultgo.com/la-com/ENGLISH/BX0KiiF3\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/12/ultima.webp\" alt=\"Ultima\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Ultima</strong><span data-role=\"rating\">4.4</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li></ul>\n</aside>",
+ "faq": [
+  {
+   "q": "Should You Lock A Losing Trade?",
+   "a": "Locking a trade does not make the loss smaller: in the hypothetical example, holding the pair for six swap days and then closing it cost 44.40–60.40 USD more than cutting the loss straight away. It is better to decide the volume and the stop level before you enter."
+  },
+  {
+   "q": "Does A Locked Trade Pay Overnight Swap?",
+   "a": "Yes. Both the Buy and the Sell pay swap at the rate for their own direction. With −9.5 and +2.1 points, the Wednesday night swap is −22.20 USD. Holding for 28 days adds up to −207.20 USD, or −294 USD if the short swap is also negative at −1.0 point, so check both swap rates in the Specification before holding a locked pair overnight."
+  },
+  {
+   "q": "Does Locking A Trade Prevent A Margin Call?",
+   "a": "No. The opposite order still needs enough free margin and can be rejected. The margin required for the pair depends on the broker, while a widening spread and swap keep reducing equity. With a hypothetical 1,000 USD balance, equity after locking is 584 USD, then 500 USD when the spread widens to 10 pips."
+  }
+ ],
+ "related": [
+  "swing-trading-forex-holding-costs",
+  "pyramiding-in-forex-vs-averaging-down",
+  "what-is-scalping-strategies"
+ ],
+ "alternates": {
+  "vi": "/vi/hedging-trong-forex-khoa-lenh",
+  "en": "/en/hedging-in-forex-locked-trade-cost"
+ },
+ "blocks": [
+  "faq",
+  "table",
+  "top-brokers"
+ ],
+ "source": "https://backcom.io/en/hedging-in-forex-locked-trade-cost",
+ "listReadingMinutes": 14,
+ "images": [
+  "/assets/img/posts/media/2026/11/hedging-in-forex-three-types-of-hedge.webp",
+  "/assets/img/posts/media/2026/11/locking-a-trade-forex-frozen-pl-example.webp",
+  "/assets/img/posts/media/2026/11/hedging-cost-vs-cutting-loss-swap.webp",
+  "/assets/img/posts/media/2026/11/hedging-account-vs-netting-mt5.webp",
+  "/assets/img/posts/uploads/2026/01/exness.webp",
+  "/assets/img/posts/uploads/2025/12/xm.webp",
+  "/assets/img/posts/uploads/2025/05/hfm.webp",
+  "/assets/img/posts/uploads/2026/03/idQAXq_VIl_logos.webp",
+  "/assets/img/posts/uploads/2026/08/ICMarkets.webp",
+  "/assets/img/posts/uploads/2026/04/vtmarkets.webp",
+  "/assets/img/posts/uploads/2026/04/ec-markets.webp",
+  "/assets/img/posts/uploads/2025/12/ultima.webp"
+ ]
+}

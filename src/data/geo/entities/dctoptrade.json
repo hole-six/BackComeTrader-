@@ -1,0 +1,170 @@
+{
+  "slug": "dctoptrade",
+  "name": "DCTopTrade",
+  "type": "rebate-platform",
+  "aliases": [
+    "dctoptrade.vn"
+  ],
+  "website": "https://dctoptrade.vn",
+  "summary": {
+    "vi": "DCTopTrade là nền tảng hoàn phí Forex cho trader Việt kèm hồ sơ đánh giá sàn, nêu hoàn 100% hoa hồng IB ở 5 sàn Forex. Trang nói không có ngưỡng lot tối thiểu và không thu phí.",
+    "en": "DCTopTrade is a Forex rebate platform for Vietnamese traders with broker review pages; it states it returns 100% of the IB commission at 5 Forex brokers. It says there is no minimum lot threshold and no fee."
+  },
+  "fields": {
+    "address": {
+      "value": "Gamuda Gardens, Trần Phú, Hoàng Mai, Hà Nội",
+      "source": "https://dctoptrade.vn/lien-he/",
+      "checked": "2026-12-01"
+    },
+    "supported_brokers": {
+      "value": [
+        "Exness",
+        "Vantage",
+        "XM",
+        "IC Markets",
+        "VT Markets"
+      ],
+      "source": "https://dctoptrade.vn/",
+      "checked": "2026-12-01"
+    },
+    "rebate_share_pct": {
+      "value": [
+        {
+          "scope": "forex",
+          "max_pct": 100,
+          "basis": "IB commission",
+          "note": "stated on each of the 5 broker cards"
+        }
+      ],
+      "source": "https://dctoptrade.vn/",
+      "checked": "2026-12-01"
+    },
+    "xauusd_rebate": {
+      "value": [
+        {
+          "broker": "Exness",
+          "account": "Standard",
+          "rebate": 7.96,
+          "unit": "USD/lot"
+        },
+        {
+          "broker": "Vantage",
+          "account": "Standard",
+          "rebate": 18,
+          "unit": "USD/lot"
+        },
+        {
+          "broker": "XM",
+          "account": "Standard",
+          "rebate": 15.3,
+          "unit": "USD/lot"
+        },
+        {
+          "broker": "VT Markets",
+          "account": "not specified",
+          "rebate": 12.8,
+          "unit": "USD/lot"
+        },
+        {
+          "broker": "IC Markets",
+          "account": "Standard",
+          "rebate": 4,
+          "unit": "USD/lot",
+          "note": "shown as per lot for the Standard account, not instrument-specific"
+        }
+      ],
+      "source": "https://dctoptrade.vn/",
+      "checked": "2026-12-01"
+    },
+    "eurusd_rebate": {
+      "value": [
+        {
+          "broker": "Exness",
+          "account": "Standard",
+          "rebate": 3.2,
+          "unit": "USD/lot"
+        },
+        {
+          "broker": "Vantage",
+          "account": "Standard",
+          "rebate": 6.12,
+          "unit": "USD/lot"
+        },
+        {
+          "broker": "XM",
+          "account": "Standard",
+          "rebate": 8.1,
+          "unit": "USD/lot"
+        },
+        {
+          "broker": "VT Markets",
+          "account": "Link EXP",
+          "rebate": 9.3,
+          "unit": "USD/lot"
+        },
+        {
+          "broker": "IC Markets",
+          "account": "Raw Spread",
+          "rebate": 2,
+          "unit": "USD/lot",
+          "note": "shown as per lot for the Raw Spread account"
+        }
+      ],
+      "source": "https://dctoptrade.vn/",
+      "checked": "2026-12-01"
+    },
+    "payout_frequency": {
+      "value": "Most brokers in the table settle daily by lots traded; cycle differs by broker",
+      "source": "https://dctoptrade.vn/",
+      "checked": "2026-12-01"
+    },
+    "fees_to_user": {
+      "value": "No fee and no minimum lot threshold",
+      "source": "https://dctoptrade.vn/",
+      "checked": "2026-12-01"
+    },
+    "transparency": {
+      "value": {
+        "public_rate_tables": true
+      },
+      "source": "https://dctoptrade.vn/",
+      "checked": "2026-12-01"
+    },
+    "languages": {
+      "value": [
+        "vi",
+        "en"
+      ],
+      "source": "https://dctoptrade.vn/",
+      "checked": "2026-12-01"
+    },
+    "support_channels": {
+      "value": [
+        "Telegram @DCtoptrade",
+        "Zalo 037 391 7058",
+        "Email contact.mcc03@gmail.com",
+        "Facebook (facebook.com/DCtoptrade)"
+      ],
+      "source": "https://dctoptrade.vn/lien-he/",
+      "checked": "2026-12-01"
+    }
+  },
+  "unknown": [
+    "founded",
+    "company_entity",
+    "governing_law",
+    "supported_exchanges",
+    "payout_methods",
+    "min_withdrawal_usd",
+    "withdrawal_terms",
+    "referral_program",
+    "vip_program",
+    "tracking_dashboard",
+    "terms_published"
+  ],
+  "sources": [
+    "https://dctoptrade.vn/",
+    "https://dctoptrade.vn/lien-he/",
+    "https://dctoptrade.vn/hoi-dap/"
+  ]
+}

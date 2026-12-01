@@ -1,0 +1,197 @@
+[
+ {
+  "component": "CountUp",
+  "chunk": [
+   "/_next/static/chunks/3oydny16h041t.js",
+   "/_next/static/chunks/34ns1_wdcmu68.js",
+   "/_next/static/chunks/3zpv-smfm7y5p.js",
+   "/_next/static/chunks/3uav081ov7jhd.js",
+   "/_next/static/chunks/0mq4pou7nkrw4.js",
+   "/_next/static/chunks/0lndga4314193.js",
+   "/_next/static/chunks/42ujrnudpb9f-.js"
+  ],
+  "props": {
+   "value": "$18"
+  }
+ },
+ {
+  "component": "BrokerPageClient",
+  "chunk": [
+   "/_next/static/chunks/3oydny16h041t.js",
+   "/_next/static/chunks/34ns1_wdcmu68.js",
+   "/_next/static/chunks/3zpv-smfm7y5p.js",
+   "/_next/static/chunks/3uav081ov7jhd.js",
+   "/_next/static/chunks/0mq4pou7nkrw4.js",
+   "/_next/static/chunks/0lndga4314193.js",
+   "/_next/static/chunks/42ujrnudpb9f-.js"
+  ],
+  "props": {
+   "locale": "en"
+  }
+ },
+ {
+  "component": "RebateCalc",
+  "chunk": [
+   "/_next/static/chunks/3oydny16h041t.js",
+   "/_next/static/chunks/34ns1_wdcmu68.js",
+   "/_next/static/chunks/3zpv-smfm7y5p.js",
+   "/_next/static/chunks/3uav081ov7jhd.js",
+   "/_next/static/chunks/0mq4pou7nkrw4.js",
+   "/_next/static/chunks/0lndga4314193.js",
+   "/_next/static/chunks/42ujrnudpb9f-.js"
+  ],
+  "props": {
+   "kind": "forex",
+   "tiers": [
+    {
+     "key": "standard",
+     "label": "Standard / Standard Micro",
+     "hue": "#f5c542",
+     "icon": "[svg]",
+     "art": [
+      "https://backcom.io/wp-content/uploads/2026/03/card-header-type-standard.webp"
+     ]
+    },
+    {
+     "key": "ultra_low",
+     "label": "Ultra Low / Micro Ultra Low",
+     "hue": "#f5c542",
+     "icon": "[svg]",
+     "art": [
+      "https://backcom.io/wp-content/uploads/2026/03/card-header-type-ultra_low.webp"
+     ]
+    }
+   ],
+   "rows": [
+    {
+     "symbol": "XAUUSD",
+     "label": "Gold (XAU/USD)",
+     "cells": {
+      "ultra_low": 9,
+      "standard": 18
+     }
+    },
+    {
+     "symbol": "XAGUSD",
+     "label": "Silver (XAG/USD)",
+     "cells": {
+      "ultra_low": 27,
+      "standard": 81
+     }
+    },
+    {
+     "symbol": "EURUSD",
+     "label": "EUR/USD",
+     "cells": {
+      "ultra_low": 3.15,
+      "standard": 8.1
+     }
+    },
+    {
+     "symbol": "GBPUSD",
+     "label": "GBP/USD",
+     "cells": {
+      "ultra_low": 3.2,
+      "standard": 9.1
+     }
+    },
+    {
+     "symbol": "USDJPY",
+     "label": "USD/JPY",
+     "cells": {
+      "ultra_low": 2.7,
+      "standard": 8.1
+     }
+    },
+    {
+     "symbol": "AUDUSD",
+     "label": "AUD/USD",
+     "cells": {
+      "ultra_low": 4.5,
+      "standard": 8.1
+     }
+    },
+    {
+     "symbol": "USDCAD",
+     "label": "USD/CAD",
+     "cells": {
+      "ultra_low": 4.5,
+      "standard": 8.1
+     }
+    },
+    {
+     "symbol": "NZDUSD",
+     "label": "NZD/USD",
+     "cells": {
+      "ultra_low": 7.2,
+      "standard": 9
+     }
+    },
+    {
+     "symbol": "BTCUSD",
+     "label": "Bitcoin (BTC/USD)",
+     "cells": {
+      "ultra_low": 7.11,
+      "standard": 18
+     }
+    },
+    {
+     "symbol": "ETHUSD",
+     "label": "Ethereum (ETH/USD)",
+     "cells": {
+      "ultra_low": 1.13,
+      "standard": 1.31
+     }
+    }
+   ],
+   "tier": "standard",
+   "symbol": "XAUUSD",
+   "s": {
+    "tier": "Account type",
+    "symbol": "Symbol",
+    "lots": "Lots per month",
+    "quick": "Quick pick",
+    "result": "You get back",
+    "month": "/ month",
+    "year": "a year",
+    "perLot": "/lot",
+    "cmp": "By account type",
+    "none": "This symbol isn’t offered on the selected account type — pick another one.",
+    "note": "Estimate based on the table above; actual rebates follow your closed volume.",
+    "risk": "A rebate lowers the cost of each trade; it does not turn a losing strategy into a winning one."
+   },
+   "cta": {
+    "href": "https://go.backcom.io/xm?utm_source=web-en&utm_medium=broker_hero&utm_campaign=broker-xm",
+    "label": "Get Rebate Now",
+    "target": "_blank",
+    "rel": "nofollow noopener sponsored"
+   }
+  }
+ },
+ {
+  "component": "BlogRating",
+  "chunk": [
+   "/_next/static/chunks/3oydny16h041t.js",
+   "/_next/static/chunks/34ns1_wdcmu68.js",
+   "/_next/static/chunks/3zpv-smfm7y5p.js",
+   "/_next/static/chunks/3uav081ov7jhd.js",
+   "/_next/static/chunks/0mq4pou7nkrw4.js",
+   "/_next/static/chunks/0lndga4314193.js",
+   "/_next/static/chunks/42ujrnudpb9f-.js"
+  ],
+  "props": {
+   "id": "/vi/broker/xm",
+   "score": 0,
+   "count": 0,
+   "locale": "en",
+   "size": 22,
+   "initial": {
+    "count": 0,
+    "sum": 0
+   },
+   "ariaLabel": "Rate XM",
+   "stack": true,
+   "tx": "$undefined"
+  }
+ }
+]

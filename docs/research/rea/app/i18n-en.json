@@ -1,0 +1,443 @@
+{
+ "common": {
+  "navigation": {
+   "home": "Home",
+   "features": "Features",
+   "pricing": "Pricing",
+   "contact": "Contact",
+   "overview": "Overview",
+   "exchanges": "Exchanges",
+   "campaigns": "Campaigns",
+   "rewards": "Rewards",
+   "notifications": "Notifications",
+   "settings": "Settings"
+  },
+  "buttons": {
+   "getStarted": "Get Started",
+   "learnMore": "Learn More",
+   "signUp": "Sign Up",
+   "signIn": "Sign In",
+   "cancel": "Cancel"
+  },
+  "language": "Language",
+  "languages": {
+   "en": "English",
+   "vi": "Vietnamese"
+  },
+  "copy": "Copy",
+  "copied": "Copied",
+  "error": "Error",
+  "save": "Save",
+  "cancel": "Cancel",
+  "close": "Close",
+  "confirm": "Confirm",
+  "back": "Back",
+  "next": "Next",
+  "submit": "Submit",
+  "delete": "Delete",
+  "edit": "Edit",
+  "view": "View",
+  "search": "Search",
+  "filter": "Filter",
+  "sort": "Sort",
+  "refresh": "Refresh",
+  "more": "More",
+  "less": "Less",
+  "all": "All",
+  "none": "None",
+  "other": "Other",
+  "yes": "Yes",
+  "no": "No",
+  "errors": {
+   "something_went_wrong": "Something went wrong. Please try again.",
+   "failed_to_load": "Failed to load data. Please try again.",
+   "failed_to_update": "Failed to update. Please try again.",
+   "network_error": "Network error. Please check your connection."
+  },
+  "success": {
+   "notifications_marked_read": "All notifications marked as read",
+   "general": "Success"
+  },
+  "time": {
+   "unknown": "Unknown time"
+  },
+  "status": {
+   "active": "Active",
+   "inactive": "Inactive",
+   "pending": "Pending",
+   "completed": "Completed",
+   "failed": "Failed",
+   "cancelled": "Cancelled"
+  },
+  "loading": {
+   "countries": "Loading countries...",
+   "general": "Loading..."
+  },
+  "select": {
+   "country": "Select country"
+  },
+  "telegram": {
+   "page_title": "Telegram Login",
+   "page_description": "Login with Telegram",
+   "title": "Telegram Login",
+   "subtitle": "Verify your account through Telegram",
+   "processing": "Processing...",
+   "success": "Success!",
+   "error": "An error occurred",
+   "missing_data": "Missing authentication data from Telegram",
+   "login_success": "Login successful! Redirecting...",
+   "login_failed": "Login failed",
+   "login_error": "An error occurred during login",
+   "no_data": "No authentication data found from Telegram",
+   "registration_required": "Registration required! Redirecting to sign up...",
+   "login_with_email": "Login with email",
+   "close_window": "Close window",
+   "registration_notice": "Telegram Registration: Your Telegram account (ID: {{id}}) will be linked to this account.",
+   "info_loaded": "Telegram information loaded! Please complete your registration."
+  },
+  "telegram_link": {
+   "title": "Link Telegram Account",
+   "description": "Sign in from Telegram in one tap and get account security alerts.",
+   "benefits_title": "Benefits of linking:",
+   "quick_login": "One-tap login via Telegram",
+   "benefit_1": "Security alerts on Telegram",
+   "benefit_2": "Check-in & price prediction rewards",
+   "link_button": "Link Now",
+   "success": "Telegram account linked successfully!",
+   "later": "Maybe later"
+  },
+  "claimed": "Claimed",
+  "claim": "Claim",
+  "claiming": "Claiming...",
+  "start": "Start",
+  "pending": "Pending",
+  "points": "Points",
+  "join_group": "Join Group",
+  "two_factor": {
+   "title": "Two-Factor Authentication",
+   "description": "Please enter the verification code from your authenticator app to continue.",
+   "code_label": "Verification code",
+   "code_required": "Please enter the 6-digit code",
+   "verify": "Verify",
+   "verifying": "Verifying...",
+   "recovery_label": "Recovery code",
+   "use_recovery": "Use a recovery code",
+   "use_app": "Use your authenticator app code",
+   "recovery_hint": "10 letters and numbers, case-sensitive. Each code works only once.",
+   "recovery_required": "Please enter the full 10-character recovery code"
+  },
+  "email_gate": {
+   "title": "Verify your email",
+   "subtitle": "One last step to protect your account and unlock check-ins and rewards.",
+   "hint": "Enter the 6-digit code we sent to",
+   "placeholder": "6-digit code",
+   "submit": "Verify",
+   "resend": "Resend code",
+   "resend_in": "Resend in {{s}}s",
+   "sent": "A new code has been sent.",
+   "verified": "Email verified.",
+   "invalid": "The code is invalid or has expired.",
+   "send_failed": "Could not send the code. Please try again.",
+   "logout": "Use a different account"
+  }
+ },
+ "auth/login": {
+  "meta": {
+   "title": "Sign In",
+   "description": "Sign in to your Backcom account."
+  },
+  "title": "Sign In",
+  "subtitle": "Welcome back! Please enter your details",
+  "description": "Manage your crypto rewards",
+  "intro": {
+   "title": "Trade Smarter",
+   "subtitle": "Earn Bigger",
+   "description": "Join thousands of traders getting cashback on every trade",
+   "partners": "Partners of Top Trading Exchanges"
+  },
+  "form": {
+   "email": {
+    "label": "Email address",
+    "placeholder": "Enter your email address"
+   },
+   "password": {
+    "label": "Password",
+    "placeholder": "Enter your password"
+   },
+   "country": {
+    "label": "Country",
+    "placeholder": "Select your country"
+   },
+   "remember": "Remember me",
+   "forgot_password": "Forgot password?",
+   "submit": "Sign in",
+   "submitting": "Signing in..."
+  },
+  "divider": "Or continue with",
+  "social": {
+   "google": "Continue with Google",
+   "github": "Continue with GitHub"
+  },
+  "footer": {
+   "no_account": "Don't have an account?",
+   "sign_up": "Sign up now",
+   "terms": "By signing in, you agree to our",
+   "terms_link": "Terms of Service",
+   "and": "and",
+   "privacy_link": "Privacy Policy"
+  },
+  "errors": {
+   "invalid_credentials": "Invalid email or password",
+   "email_required": "Email is required",
+   "email_invalid": "Please enter a valid email address",
+   "password_required": "Password is required",
+   "password_min": "Password must be at least 6 characters",
+   "login_failed": "Invalid email or password",
+   "network_error": "Network error. Please check your connection",
+   "email_not_verified": "Your email address is not verified",
+   "invalid_verification_code": "Invalid verification code",
+   "verification_error": "An error occurred during verification"
+  },
+  "success": {
+   "login": "Successfully signed in!",
+   "redirect": "Redirecting...",
+   "login_successful": "Login successful!"
+  },
+  "actions": {
+   "verify_now": "Verify now",
+   "back": "Back"
+  },
+  "forgot_password": {
+   "title": "Reset your password",
+   "description": "Enter your email address and we'll send you a link to reset your password.",
+   "send": "Send reset link",
+   "sending": "Sending...",
+   "success": "Password reset email sent",
+   "error": "Failed to send password reset email",
+   "check_email": "Check your email",
+   "success_message": "We've sent you a password reset link. Please check your inbox.",
+   "back_to_login": "Back to sign in",
+   "resend": "Resend Link",
+   "resend_in": "Resend In {{time}}",
+   "spam_tip": "No email after a minute or two? Check your Spam or Promotions folder. If you resend, only the link in the newest email will work.",
+   "not_found": "No Backcom.io account uses this email. Check the spelling, or sign in with Google if you registered with Google."
+  },
+  "google": {
+   "or": "or",
+   "continue": "Continue with Google",
+   "title": "Signing In With Google",
+   "signing_in": "Signing you in…",
+   "failed": "Google sign-in failed. Please try again.",
+   "back": "Back to sign in",
+   "err_admin": "Admin accounts must sign in with email, password and 2FA.",
+   "err_suspended": "This account is suspended.",
+   "err_unverified": "Your Google email address is not verified.",
+   "err_cancelled": "Google sign-in was cancelled.",
+   "err_throttled": "Too many attempts. Please wait a minute and try again."
+  }
+ },
+ "auth/reset-password": {
+  "meta": {
+   "title": "Reset Password"
+  },
+  "title": "Reset your password",
+  "subtitle": "Choose a new password for your account",
+  "form": {
+   "password": {
+    "label": "New password",
+    "placeholder": "At least 8 characters"
+   },
+   "confirm_password": {
+    "label": "Confirm new password",
+    "placeholder": "Re-enter your new password"
+   },
+   "submit": "Reset password",
+   "submitting": "Resetting..."
+  },
+  "footer": {
+   "remember": "Remember your password?",
+   "sign_in": "Sign in"
+  },
+  "errors": {
+   "password_required": "Password is required",
+   "password_min": "Password must be at least 8 characters",
+   "confirm_required": "Please confirm your password",
+   "passwords_not_match": "Passwords do not match",
+   "invalid_token": "Invalid or missing reset token. Please request a new link.",
+   "failed": "Failed to reset password."
+  },
+  "success": {
+   "done": "Password reset successful!",
+   "redirect": "Redirecting to sign in..."
+  }
+ },
+ "auth/forgot-password": {
+  "title": "Forgot Password",
+  "subtitle": "Enter your email address and we'll send you a reset link",
+  "form": {
+   "email": {
+    "label": "Email address",
+    "placeholder": "Enter your email address"
+   },
+   "submit": "Send Reset Link",
+   "submitting": "Sending..."
+  },
+  "footer": {
+   "remember": "Remember your password?",
+   "back_to_login": "Back to sign in"
+  },
+  "errors": {
+   "email_required": "Email is required",
+   "email_invalid": "Please enter a valid email address",
+   "email_not_found": "No account found with this email address",
+   "send_failed": "Failed to send reset email. Please try again.",
+   "network_error": "Network error. Please check your connection."
+  },
+  "success": {
+   "email_sent": "Reset link sent!",
+   "check_inbox": "Please check your inbox for the password reset link",
+   "redirect": "Redirecting to sign in..."
+  }
+ },
+ "auth/register": {
+  "meta": {
+   "title": "Sign Up",
+   "description": "Create a new Backcom account."
+  },
+  "title": "Sign Up",
+  "subtitle": "Welcome! Please enter your details",
+  "intro": {
+   "title": "Trade more.",
+   "subtitle": "Pay less.",
+   "description": "You pay the exchange every day and get nothing back. With Backcom.io, every trade pays you back.",
+   "badge_count": "10K+",
+   "badge_label": "traders trust Backcom",
+   "partners": "Partner of top exchanges"
+  },
+  "form": {
+   "first_name": {
+    "label": "First name",
+    "placeholder": "Enter your first name"
+   },
+   "last_name": {
+    "label": "Last name",
+    "placeholder": "Enter your last name"
+   },
+   "country": {
+    "label": "Country",
+    "placeholder": "Select your country",
+    "loading": "Loading countries...",
+    "search_placeholder": "Search for a country",
+    "no_results": "No countries found"
+   },
+   "email": {
+    "label": "Email address",
+    "placeholder": "Enter your email address",
+    "note": "Please use a valid email address. OTP verification via email will be required for withdrawals."
+   },
+   "phone": {
+    "label": "Phone Number",
+    "placeholder": "912 345 678"
+   },
+   "telegram_username": {
+    "label": "Telegram Username",
+    "placeholder": "username"
+   },
+   "optional": "Optional",
+   "telegram_notice": "Telegram: ID {{telegramId}} will be linked.",
+   "password": {
+    "label": "Password",
+    "placeholder": "Enter your password",
+    "title": "Set Your Password",
+    "subtitle": "Create a secure password for your account",
+    "requirements": "Password requirements",
+    "rules": {
+     "min": "8+ characters",
+     "upper": "Uppercase letter",
+     "lower": "Lowercase letter",
+     "number": "Number"
+    }
+   },
+   "next": "Continue",
+   "confirm_password": {
+    "label": "Confirm password",
+    "placeholder": "Re-enter your password"
+   },
+   "referral_code": {
+    "label": "Referral Code",
+    "placeholder": "Enter referral code",
+    "optional": "Optional"
+   },
+   "terms": "I agree to the Terms of Service and Privacy Policy",
+   "newsletter": "Subscribe to our newsletter",
+   "submit": "Create account",
+   "submitting": "Creating account...",
+   "forgot_password": "Forgot password?"
+  },
+  "divider": "Or sign up with",
+  "social": {
+   "google": "Sign up with Google",
+   "github": "Sign up with GitHub"
+  },
+  "footer": {
+   "have_account": "Already have an account?",
+   "sign_in": "Sign in now"
+  },
+  "actions": {
+   "back": "Back"
+  },
+  "errors": {
+   "first_name_required": "First name is required",
+   "last_name_required": "Last name is required",
+   "email_required": "Email is required",
+   "email_invalid": "Please enter a valid email address",
+   "email_exists": "Email already exists",
+   "password_required": "Password is required",
+   "password_min": "Password must be at least 8 characters",
+   "password_weak": "Password must contain uppercase, lowercase, number and special character",
+   "confirm_password_required": "Please confirm your password",
+   "passwords_not_match": "Passwords do not match",
+   "password_must_match": "Passwords must match",
+   "password_min_6": "Password must be at least 6 characters",
+   "password_uppercase": "Password must contain at least one uppercase letter",
+   "password_lowercase": "Password must contain at least one lowercase letter",
+   "password_number": "Password must contain at least one number",
+   "terms_required": "You must agree to the terms and conditions",
+   "registration_failed": "Registration failed. Please try again.",
+   "network_error": "Network error. Please check your connection.",
+   "email_pending_verification": "This email is registered but not verified",
+   "terms_required_message": "You must agree to the Terms of Service and Privacy Policy",
+   "country_detection_failed": "Unable to determine your country. Please try again.",
+   "registration_failed_generic": "Registration failed",
+   "connection_error": "Failed to connect to server. Please try again.",
+   "registration_success": "Registration successful! Welcome to Backcom!",
+   "registration_success_verify": "Registration successful! Please verify your email.",
+   "phone_required": "Please enter your phone number.",
+   "phone_invalid": "This phone number is not valid. Check the country code and the number.",
+   "phone_taken": "This phone number is already used by another Backcom account."
+  },
+  "confirm": {
+   "resend_verification": "This email is registered but not verified. Would you like to resend the verification email?"
+  },
+  "success": {
+   "registration": "Account created successfully!",
+   "verification_sent": "Verification email has been sent to your inbox",
+   "redirect": "Redirecting to sign in..."
+  },
+  "forgot_password": {
+   "title": "Reset your password",
+   "description": "Enter your email address and we'll send you a link to reset your password.",
+   "send": "Send reset link",
+   "sending": "Sending...",
+   "success": "Password reset email sent",
+   "error": "Failed to send password reset email",
+   "check_email": "Check your email",
+   "success_message": "We've sent you a password reset link. Please check your inbox.",
+   "back_to_login": "Back to sign in"
+  },
+  "google": {
+   "continue": "Sign up with Google",
+   "or": "or sign up with email"
+  }
+ }
+}

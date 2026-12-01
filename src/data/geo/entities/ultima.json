@@ -1,0 +1,280 @@
+{
+  "slug": "ultima",
+  "name": "Ultima Markets",
+  "type": "broker",
+  "aliases": [
+    "Ultima",
+    "Ultima Markets (Mauritius) Ltd"
+  ],
+  "website": "https://www.ultimamarkets.com",
+  "summary": {
+    "vi": "Ultima Markets là nhà môi giới CFD thành lập năm 2016; website quốc tế thuộc Ultima Markets (Mauritius) Ltd (FSC Mauritius, giấy phép GB 23201593), nạp tối thiểu $50 và đòn bẩy tối đa 1:2000. Backcom.io hoàn 100% hoa hồng IB, trả hằng ngày.",
+    "en": "Ultima Markets is a CFD broker established in 2016; the international site belongs to Ultima Markets (Mauritius) Ltd (Mauritius FSC licence GB 23201593), with a $50 minimum deposit and leverage up to 1:2000. Backcom.io passes on 100% of the IB commission, paid daily."
+  },
+  "fields": {
+    "founded": {
+      "value": 2016,
+      "source": "https://www.ultimamarkets.com/about-us/",
+      "checked": "2026-12-01",
+      "note": "Page text: \"Established since 2016\""
+    },
+    "regulators": {
+      "value": [
+        {
+          "name": "FSC",
+          "country": "Mauritius",
+          "entity": "Ultima Markets (Mauritius) Ltd",
+          "license": "GB 23201593",
+          "register_check": {
+            "register": null,
+            "result": "not checked on the regulator register"
+          }
+        },
+        {
+          "name": "FSCA",
+          "country": "South Africa",
+          "entity": "Ultima Markets (Pty) Ltd",
+          "license": "FSP 52497",
+          "note": "Intermediary only",
+          "register_check": {
+            "register": null,
+            "result": "not checked on the regulator register"
+          }
+        }
+      ],
+      "source": "https://www.ultimamarkets.com/about-us/",
+      "checked": "2026-12-01",
+      "note": "Ultima Markets UK Ltd (FCA) runs a separate UK site and \"expects to begin onboarding UK clients ... in 2026\"; the CySEC list shows \"Huaprime EU Ltd (ex Ultima Markets Cyprus Limited)\""
+    },
+    "min_deposit_usd": {
+      "value": 50,
+      "source": "https://www.ultimamarkets.com/account-types/",
+      "checked": "2026-12-01",
+      "note": "Ultimate account needs a cumulative $1,000 deposit to activate"
+    },
+    "max_leverage": {
+      "value": "1:2000",
+      "source": "https://www.ultimamarkets.com/account-types/",
+      "checked": "2026-12-01"
+    },
+    "platforms": {
+      "value": [
+        "MT4",
+        "MT5",
+        "WebTrader",
+        "Mobile apps"
+      ],
+      "source": "https://www.ultimamarkets.com/account-types/",
+      "checked": "2026-12-01",
+      "note": "MT4 only on Standard and ECN accounts; other accounts MT5"
+    },
+    "account_types": {
+      "value": [
+        {
+          "name": "Standard",
+          "min_deposit_usd": 50,
+          "spread_from_pips": 1,
+          "commission_per_lot_side_usd": 0,
+          "max_leverage": "1:2000"
+        },
+        {
+          "name": "ECN",
+          "min_deposit_usd": 50,
+          "spread_from_pips": 0,
+          "commission": "5 USD",
+          "max_leverage": "1:2000",
+          "note": "Per-side or round-turn not stated in the comparison row"
+        },
+        {
+          "name": "Standard Cent",
+          "min_deposit_usd": 50,
+          "spread_from_pips": 1,
+          "commission": "0 USC",
+          "max_leverage": "1:2000"
+        },
+        {
+          "name": "ECN Cent",
+          "min_deposit_usd": 50,
+          "spread_from_pips": 0,
+          "commission": "5 USC",
+          "max_leverage": "1:2000"
+        },
+        {
+          "name": "Ultimate",
+          "min_deposit_usd": 50,
+          "spread_from_pips": 0.8,
+          "commission_per_lot_side_usd": 0,
+          "max_leverage": "1:2000",
+          "note": "MT5 only; swap-free; 0% stop-out"
+        }
+      ],
+      "source": "https://www.ultimamarkets.com/account-types/",
+      "checked": "2026-12-01"
+    },
+    "deposit_methods": {
+      "value": [
+        {
+          "method": "International bank transfer / wire",
+          "min": "50 units of account currency",
+          "time": "2-5 working days",
+          "fee": "Intermediary bank fee & transfer fee"
+        },
+        {
+          "method": "BTC",
+          "min": "50 units of account currency",
+          "time": "1 hour",
+          "fee": "Free"
+        },
+        {
+          "method": "USDT",
+          "min": "50 units of account currency",
+          "time": "1 hour",
+          "fee": "Free"
+        },
+        {
+          "method": "Local bank transfer VND/USD",
+          "min_usd": 50,
+          "max": "300,000,000 VND",
+          "time": "1 hour",
+          "fee": "Free"
+        },
+        {
+          "method": "Local bank transfer THB/USD, MYR/USD, IDR/USD, RMB",
+          "note": "Listed with their own minimums"
+        }
+      ],
+      "source": "https://www.ultimamarkets.com/deposits-withdrawals/",
+      "checked": "2026-12-01",
+      "note": "The about page also mentions credit card and UnionPay"
+    },
+    "withdrawal_methods": {
+      "value": [
+        {
+          "method": "BTC",
+          "min_usd": 40,
+          "time": "0-2 working days",
+          "fee": "Free"
+        },
+        {
+          "method": "USDT",
+          "min_usd": 40,
+          "time": "0-2 working days",
+          "fee": "Free"
+        },
+        {
+          "method": "International bank transfer / wire",
+          "fee": "First monthly wire withdrawal free; $20 for each subsequent one"
+        }
+      ],
+      "source": "https://www.ultimamarkets.com/deposits-withdrawals/",
+      "checked": "2026-12-01"
+    },
+    "vietnam_access": {
+      "value": "ultimamarkets.com lists a VND/USD local deposit method (min 50 USD, max 300,000,000 VND, 1 hour) and offers a Vietnamese site (https://www.ultimamarkets.com/vn/).",
+      "source": "https://www.ultimamarkets.com/deposits-withdrawals/",
+      "checked": "2026-12-01"
+    },
+    "backcom_referral_code": {
+      "value": "BX0KiiF3",
+      "source": "https://backcom.io/vi/broker/ultima",
+      "checked": "2026-12-01",
+      "note": "Code shown for the Markup 2 link; Markup 1 and No Markup links are also offered"
+    },
+    "backcom_ib_share_pct": {
+      "value": 100,
+      "source": "https://backcom.io/vi/broker/ultima",
+      "checked": "2026-12-01"
+    },
+    "backcom_rebate": {
+      "value": [
+        {
+          "account": "Markup 2 link (spread +2 pips)",
+          "product": "XAUUSD",
+          "rebate": 22.4,
+          "unit": "USD/lot",
+          "basis": "fixed"
+        },
+        {
+          "account": "Markup 1 link",
+          "product": "XAUUSD",
+          "rebate": 14.4,
+          "unit": "USD/lot",
+          "basis": "fixed"
+        },
+        {
+          "account": "No Markup link",
+          "product": "XAUUSD",
+          "rebate": 6.4,
+          "unit": "USD/lot",
+          "basis": "fixed"
+        },
+        {
+          "account": "Markup 2 link (spread +2 pips)",
+          "product": "Forex (all pairs)",
+          "rebate": 22.4,
+          "unit": "USD/lot",
+          "basis": "fixed"
+        },
+        {
+          "account": "Markup 1 link",
+          "product": "Forex (all pairs)",
+          "rebate": 14.4,
+          "unit": "USD/lot",
+          "basis": "fixed"
+        },
+        {
+          "account": "No Markup link",
+          "product": "Forex (all pairs)",
+          "rebate": 6.4,
+          "unit": "USD/lot",
+          "basis": "fixed"
+        }
+      ],
+      "source": "https://backcom.io/vi/broker/ultima",
+      "checked": "2026-12-01",
+      "note": "VI and EN tables identical."
+    },
+    "backcom_rebate_basis": {
+      "value": "Fixed USD per lot by link; 100% of the IB commission; markup links add spread",
+      "source": "https://backcom.io/en/broker/ultima",
+      "checked": "2026-12-01"
+    },
+    "backcom_rates_effective": {
+      "value": "2026-10-01",
+      "source": "https://backcom.io/vi/broker/ultima",
+      "checked": "2026-12-01"
+    },
+    "rebate_payout": {
+      "value": "daily",
+      "source": "https://backcom.io/vi/broker/ultima",
+      "checked": "2026-12-01"
+    },
+    "rebate_exclusions": {
+      "value": [
+        "Trades placed before the account was linked to Backcom.io",
+        "Trades that Ultima excludes from partner commission under its own terms",
+        "Account types or instruments without a rate in the Backcom.io rebate table"
+      ],
+      "source": "https://backcom.io/en/broker/ultima",
+      "checked": "2026-12-01"
+    },
+    "backcom_traders_joined": {
+      "value": "100+",
+      "source": "https://backcom.io/en/broker/ultima",
+      "checked": "2026-12-01"
+    }
+  },
+  "unknown": [
+    "headquarters",
+    "rebate_payout_method",
+    "rebate_min_payout_usd"
+  ],
+  "sources": [
+    "https://backcom.io/en/broker/ultima",
+    "https://www.ultimamarkets.com/",
+    "https://www.ultimamarkets.com/about-us/",
+    "https://www.ultimamarkets.com/account-types/",
+    "https://www.ultimamarkets.com/deposits-withdrawals/",
+    "https://backcom.io/vi/broker/ultima"
+  ]
+}

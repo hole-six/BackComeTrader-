@@ -1,0 +1,175 @@
+{
+ "slug": "macd-indicator-explained-how-to-read-macd",
+ "lang": "en",
+ "url": "/en/macd-indicator-explained-how-to-read-macd",
+ "title": "MACD Indicator Explained: How To Read The MACD Line, Histogram And Divergence",
+ "seoTitle": "MACD Indicator Explained: 12 26 9, Histogram, Divergence",
+ "description": "MACD indicator explained: what is MACD, the 12 26 9 settings, how to read the signal line, MACD histogram and MACD divergence, with worked examples.",
+ "excerpt": "A plain-English guide to MACD: how the two EMAs, signal line and histogram are built, how to read…",
+ "category": "technical-analysis",
+ "categoryName": "Technical Analysis",
+ "categories": [
+  "technical-analysis",
+  "forex",
+  "crypto"
+ ],
+ "tags": [
+  "Forex",
+  "Crypto"
+ ],
+ "author": "jack",
+ "reviewer": "",
+ "published": "2026-11-03",
+ "updated": "2026-11-13",
+ "publishedAt": "2026-11-03T00:00:00+00:00",
+ "updatedAt": "2026-11-13T02:32:09+00:00",
+ "readingMinutes": 15,
+ "cover": "/assets/img/posts/media/2026/11/macd-indicator-explained-thumbnail.webp",
+ "coverAlt": "MACD indicator explained: glass momentum gauge with two crossing MACD waves on a black stone pedestal",
+ "coverCard": "/assets/img/posts/media/2026/11/macd-indicator-explained-thumbnail-card.webp",
+ "summaryLabel": "Summary",
+ "summary": "MACD is a momentum indicator measuring the gap between a 12-period and a 26-period EMA of the close, with a 9-period signal line and a histogram of the distance between them. It confirms moves that have already happened rather than predicting price, so crossovers and divergence are easy to misread in sideways markets.",
+ "toc": [
+  {
+   "id": "what_is_macd_a_momentum_indicator_built_from_two_emas",
+   "text": "What Is MACD? A Momentum Indicator Built From Two EMAs",
+   "level": 2
+  },
+  {
+   "id": "how_the_macd_12_26_9_settings_are_calculated",
+   "text": "How The MACD 12 26 9 Settings Are Calculated",
+   "level": 2
+  },
+  {
+   "id": "a_real_macd_calculation_on_gold",
+   "text": "A Real MACD Calculation On Gold",
+   "level": 3
+  },
+  {
+   "id": "how_to_read_the_macd_line_signal_line_and_zero_line",
+   "text": "How To Read The MACD Line: Signal Line And Zero Line",
+   "level": 2
+  },
+  {
+   "id": "signal-line_crossover",
+   "text": "Signal-Line Crossover",
+   "level": 3
+  },
+  {
+   "id": "zero-line_crossover",
+   "text": "Zero-Line Crossover",
+   "level": 3
+  },
+  {
+   "id": "what_the_macd_histogram_tells_you",
+   "text": "What The MACD Histogram Tells You",
+   "level": 2
+  },
+  {
+   "id": "macd_divergence_an_early_signal_that_is_easy_to_misread",
+   "text": "MACD Divergence: An Early Signal That Is Easy To Misread",
+   "level": 2
+  },
+  {
+   "id": "real_examples_one_that_worked_and_one_that_failed",
+   "text": "Real Examples: One That Worked And One That Failed",
+   "level": 3
+  },
+  {
+   "id": "how_to_use_macd_on_mt5_step_by_step",
+   "text": "How To Use MACD On MT5 Step By Step",
+   "level": 2
+  },
+  {
+   "id": "limits_of_macd_and_4_common_mistakes",
+   "text": "Limits Of MACD And 4 Common Mistakes",
+   "level": 2
+  },
+  {
+   "id": "macd_signals_and_trading_costs",
+   "text": "MACD Signals And Trading Costs",
+   "level": 2
+  },
+  {
+   "id": "frequently_asked_questions_faq_about_macd",
+   "text": "Frequently Asked Questions (FAQ) About MACD",
+   "level": 2
+  },
+  {
+   "id": "can_macd_predict_a_reversal_in_advance",
+   "text": "Can MACD Predict A Reversal In Advance?",
+   "level": 3
+  },
+  {
+   "id": "which_timeframe_works_best_for_macd",
+   "text": "Which Timeframe Works Best For MACD?",
+   "level": 3
+  },
+  {
+   "id": "is_a_color_change_in_the_macd_histogram_a_buy_or_sell_signal",
+   "text": "Is A Color Change In The MACD Histogram A Buy Or Sell Signal?",
+   "level": 3
+  },
+  {
+   "id": "should_you_change_the_macd_12_26_9_settings",
+   "text": "Should You Change The MACD 12 26 9 Settings?",
+   "level": 3
+  },
+  {
+   "id": "conclusion_macd_indicator_explained_and_how_to_use_it_to_read_momentum",
+   "text": "Conclusion: MACD Indicator Explained And How To Use It To Read Momentum",
+   "level": 2
+  }
+ ],
+ "html": "<p>Many traders open a chart, see two lines crossing above a row of rising and falling bars, and enter a trade only because \"MACD just crossed up\". A <strong>MACD indicator explained</strong> in one sentence sounds simple, but without knowing how those lines are built, it is easy to misread the signal, especially when price moves sideways.</p>\n<p>In this article, BackComTrader will cover what traders most often ask about this indicator:</p>\n<ul><li><strong>What is MACD</strong> and how the <strong>MACD 12 26 9 settings</strong> are calculated, with a worked example on real gold prices.</li><li>How to read signal-line and zero-line crossovers.</li><li>What the <strong>MACD histogram</strong> shows and why it turns before the lines cross.</li><li><strong>MACD divergence</strong>, an early signal that is easy to misread, and the limits that make the indicator lag.</li></ul>\n<h2 id=\"what_is_macd_a_momentum_indicator_built_from_two_emas\">What Is MACD? A Momentum Indicator Built From Two EMAs</h2>\n<p><strong>What is MACD?</strong> MACD (Moving Average Convergence Divergence) is a momentum indicator that measures the gap between two exponential moving averages (EMAs) of the closing price. The gap widens when price moves quickly in one direction and narrows when the move slows down.</p>\n<p>The key point is that MACD does not predict price. According to <a href=\"https://www.luxalgo.com/library/concept/macd.md\">LuxAlgo's concept library</a>, every component is built from lagged EMAs, so the indicator confirms a move that has already happened rather than warning about it in advance. Gerald Appel created it, although secondary sources do not agree on the exact year.</p>\n<p>A MACD panel on the chart has three parts:</p>\n<ol><li><strong>The MACD line:</strong> the difference between a fast EMA and a slow EMA.</li><li><strong>The signal line:</strong> a smoothed EMA of the MACD line itself, which moves more slowly.</li><li><strong>The histogram:</strong> bars showing the distance between the MACD line and the signal line.</li></ol>\n<p>You should therefore treat MACD as a view of how fast a trend is moving, not as a machine that issues buy and sell orders.</p>\n<h2 id=\"how_the_macd_12_26_9_settings_are_calculated\">How The MACD 12 26 9 Settings Are Calculated</h2>\n<p><strong>The MACD 12 26 9 settings</strong> are the default parameters: a 12-period EMA, a 26-period EMA and a 9-period EMA. The first number is the fast line, the second is the slow line, and the third is the length of the signal line.</p>\n<p>The full calculation has three lines:</p>\n<blockquote><p><strong>MACD line = EMA(12) of closing price − EMA(26) of closing price</strong></p>\n</blockquote>\n<blockquote><p><strong>Signal line = EMA(9) of (EMA(12) − EMA(26))</strong></p>\n</blockquote>\n<blockquote><p><strong>Histogram = MACD line − Signal line</strong></p>\n</blockquote>\n<p>Per <a href=\"https://www.luxalgo.com/library/concept/macd.md\">LuxAlgo</a>, 12, 26 and 9 are conventional defaults inherited from daily charts, not constants optimized for every market. Shorter periods make the indicator faster but add false signals.</p>\n<h3 id=\"a_real_macd_calculation_on_gold\">A Real MACD Calculation On Gold</h3>\n<p>Each EMA uses a smoothing factor of 2 divided by (periods plus 1): the 12-period EMA uses 2 ÷ 13 ≈ 0.154, the 26-period EMA uses 2 ÷ 27 ≈ 0.074, and the 9-period EMA uses 2 ÷ 10 = 0.2.</p>\n<p>Take COMEX gold futures (GC) on the daily chart, where the August 31, 2026 session closed at 4,481.50:</p>\n<figure><img src=\"/assets/img/posts/media/2026/11/macd-12-26-9-calculation-gold-chart.webp\" alt=\"MACD indicator explained: MACD 12 26 9 calculated on a real gold chart, Aug 31, 2026 MACD 104.67 and histogram −6.24\" width=\"1920\" height=\"1080\" loading=\"lazy\" decoding=\"async\"><figcaption>How MACD 12, 26, 9 Is Calculated On Gold, August 31, 2026</figcaption></figure>\n<ul><li><strong>MACD line:</strong> the 12-period EMA is 4,546.73 and the 26-period EMA is 4,442.06, so MACD = 4,546.73 − 4,442.06 = <strong>104.67</strong>.</li><li><strong>Signal line:</strong> the 9-period EMA of the MACD line stands at <strong>110.91</strong>.</li><li><strong>Histogram:</strong> 104.67 − 110.91 = <strong>−6.24</strong>, negative because the MACD line has just dropped below the signal line. In the previous session MACD was still 119.68, above the signal line at 112.47, so this is the session where the two lines crossed.</li></ul>\n<p><strong>Data: GC=F daily candles from Yahoo Finance, retrieved on 3 November 2026 and calculated with standard EMAs. These are past prices used to show the calculation, not a trade recommendation. XAUUSD quotes at your broker differ slightly from futures, so the MACD on your own chart will not match exactly.</strong></p>\n<p>MACD values are measured in price units, so 104.67 on gold cannot be compared directly with 0.018 on EUR/USD in the example further down.</p>\n<h2 id=\"how_to_read_the_macd_line_signal_line_and_zero_line\">How To Read The MACD Line: Signal Line And Zero Line</h2>\n<p><strong>Reading the MACD line</strong> comes down to two kinds of crossover: the MACD line crossing the signal line, and the MACD line crossing zero. They differ in speed and in lag.</p>\n<h3 id=\"signal-line_crossover\">Signal-Line Crossover</h3>\n<p>When the MACD line crosses above the signal line, many traders read it as upward momentum returning. A cross below reads as downward momentum. According to <a href=\"https://www.investing.com/academy/analysis/macd-definition-uses\">Investing.com Academy</a>, a crossover that agrees with the prevailing trend is generally treated as stronger confirmation.</p>\n<p>However, a crossover only shows that momentum has turned relative to recent bars. It is not a standalone entry. LuxAlgo warns that raw crossovers whipsaw badly in a trading range, which is why many rules add a trend filter.</p>\n<figure><img src=\"/assets/img/posts/media/2026/11/macd-signal-line-crossover-gold-chart.webp\" alt=\"How to read MACD: four signal-line crossovers on a daily gold chart from July to October 2026\" width=\"1920\" height=\"1080\" loading=\"lazy\" decoding=\"async\"><figcaption>MACD Signal-Line Crossovers On Daily Gold</figcaption></figure>\n<p><strong>Real example on daily gold:</strong> the chart marks four crossovers between July and October 2026.</p>\n<ol><li><strong>July 6, cross up at 4,167.5:</strong> MACD was still below zero. Ten sessions later price was 3.64% lower, and −4.91% at its worst, so the signal first looked wrong. Price only rose afterwards: by the cross down on August 31 it was 7.53% higher.</li><li><strong>August 31, cross down at 4,481.5:</strong> MACD was high at 104.67. Ten sessions later price was 3.32% lower.</li><li><strong>October 16, cross up at 4,181.1:</strong> the two lines were running almost on top of each other below zero.</li><li><strong>October 22, cross down at 4,060.4:</strong> only 4 sessions after signal 3 and 2.89% lower. This is the whipsaw LuxAlgo warns about.</li></ol>\n<p>Over the latest two years of this data, daily gold produced 34 signal-line crossovers. Of the 33 with a full 10 sessions to measure, price moved in the signal's direction in 16, just under half. That is why a crossover should not be your only reason to enter.</p>\n<h3 id=\"zero-line_crossover\">Zero-Line Crossover</h3>\n<p>A MACD line above zero means the 12-period EMA is above the 26-period EMA. Below zero means the opposite. A zero-line cross is therefore the same event as the two EMAs crossing.</p>\n<p>This is the slowest MACD signal because it appears only after a trend has already travelled some distance. In return, it is less noisy than the signal-line cross.</p>\n<figure><img src=\"/assets/img/posts/media/2026/11/macd-zero-line-crossover-gold-chart.webp\" alt=\"MACD zero-line crossovers on daily gold: above zero on Aug 6, 2026 at 4,299.6 and below zero on Sep 17, 2026 at 4,399.7\" width=\"1920\" height=\"1080\" loading=\"lazy\" decoding=\"async\"><figcaption>MACD Zero-Line Crossovers On Daily Gold</figcaption></figure>\n<p><strong>Real example on daily gold:</strong> MACD crossed above zero on August 6 at 4,299.6, exactly where the 12-period EMA moved above the 26-period EMA on the chart. Compared with the signal-line cross of July 6, it came 23 sessions later and 132.1 USD higher, and that gap is the lag. Ten sessions later price was 6.32% higher. On September 17 MACD fell below zero at 4,399.7, and ten sessions later price was 4.49% lower.</p>\n<p>Both moves went the right way, but that is not always the case: over two years of data, daily gold had 9 zero-line crosses and price moved in the signal's direction after 10 sessions in only 3. Zero-line crosses are far fewer than the 34 signal-line crosses, but fewer does not mean more accurate.</p>\n<div data-block=\"table\"><table><thead><tr><th>Signal</th><th>Condition</th><th>Speed</th><th>What to watch</th></tr></thead><tbody><tr><td><strong>Signal-line cross</strong></td><td>MACD crosses its 9-period EMA</td><td>Fast</td><td>Many false signals in sideways markets</td></tr><tr><td><strong>Zero-line cross</strong></td><td>MACD changes sign, EMA 12 crosses EMA 26</td><td>Slow</td><td>Often late in a fast move</td></tr><tr><td><strong>Divergence</strong></td><td>Price and MACD make mismatched highs or lows</td><td>Early</td><td>Needs confirmation and can last a long time</td></tr></tbody></table>\n</div>\n<p><strong>Reference for reading MACD signals as at 2 November 2026, based on descriptions from LuxAlgo and Investing.com. Each signal has its own limits, so traders should test them on the pair and timeframe they actually trade.</strong></p>\n<h2 id=\"what_the_macd_histogram_tells_you\">What The MACD Histogram Tells You</h2>\n<p><strong>The MACD histogram</strong> is a series of bars measuring the distance between the MACD line and the signal line. Bars sit above zero when the MACD line is above the signal line, and below zero when it is below.</p>\n<p>The histogram crosses zero at exactly the moment the two lines cross, as LuxAlgo describes. What it adds is the slope of the convergence. When the bars shrink toward zero, the gap between the lines is closing and a crossover may be near.</p>\n<p>Traders usually read the histogram in three ways:</p>\n<ul><li><strong>Bars growing:</strong> momentum in the current direction is strengthening.</li><li><strong>Bars shrinking without changing sign:</strong> the move is losing energy, which may be a moment to review a stop loss or take partial profit.</li><li><strong>Bars changing sign:</strong> the lines have just crossed, equivalent to a signal-line crossover.</li></ul>\n<figure><img src=\"/assets/img/posts/media/2026/11/macd-histogram-gold-chart.webp\" alt=\"MACD histogram on daily gold, August 2026: bar peak +50.1, shrinks to +27.7, lower peak +35.6, then flips to −6.2\" width=\"1920\" height=\"1080\" loading=\"lazy\" decoding=\"async\"><figcaption>How The MACD Histogram Shifted On Gold, August 2026</figcaption></figure>\n<p><strong>Real example on daily gold, August 2026:</strong></p>\n<ol><li><strong>August 11:</strong> the bars peaked at +50.1.</li><li><strong>August 18:</strong> the bars shrank to +27.7 but price did not fall, and gold went on to reach 4,755.0 on August 25. Shrinking bars were an early warning that did not play out this time.</li><li><strong>August 24:</strong> the bars made a lower peak at +35.6 even though price was higher, so momentum had weakened compared with earlier in the month.</li><li><strong>August 31:</strong> after 5 straight sessions of shrinking, the bars flipped to −6.2, on the same session MACD crossed down. Price closed 4.60% below August 24.</li></ol>\n<p>One caution: tall bars do not mean price will keep going. According to Investing.com, an extreme histogram reading often signals that momentum is slowing, after which the curve tends to revert toward its mean. The histogram adds information about speed, but it does not replace analysis of price structure.</p>\n<h2 id=\"macd_divergence_an_early_signal_that_is_easy_to_misread\">MACD Divergence: An Early Signal That Is Easy To Misread</h2>\n<p><strong>MACD divergence</strong> appears when price and the indicator tell different stories. LuxAlgo describes it as price making a new extreme while the MACD line or histogram makes a lesser one.</p>\n<p>There are two basic forms:</p>\n<ol><li><strong>Bullish divergence:</strong> price makes a lower low while MACD makes a higher low. Selling pressure may be fading and an upward reversal is possible.</li><li><strong>Bearish divergence:</strong> price makes a higher high while MACD makes a lower high. Buying pressure may be fading and a downward reversal is possible.</li></ol>\n<p>This signal comes earlier than a crossover, but it is also the easiest to misread. Price can diverge several times and still continue the trend, especially when momentum is strong. Both sources above stress that divergence needs further confirmation before you act.</p>\n<p>A careful routine for traders looks like this:</p>\n<ol><li><strong>Mark two clear highs or two clear lows</strong> on the same timeframe, rather than connecting small swings.</li><li><strong>Compare the price extremes with the MACD extremes</strong> at exactly those two moments.</li><li><strong>Wait for confirmation from price structure</strong>, such as a break of the nearest support or resistance zone.</li><li><strong>Place the invalidation point</strong> beyond the last price high or low.</li></ol>\n<h3 id=\"real_examples_one_that_worked_and_one_that_failed\">Real Examples: One That Worked And One That Failed</h3>\n<figure><img src=\"/assets/img/posts/media/2026/11/bullish-macd-divergence-gold-h4.webp\" alt=\"Bullish MACD divergence on gold H4: price lows 3,975.7 to 3,955.4 while MACD rises from −59.8 to −24.8\" width=\"1920\" height=\"1080\" loading=\"lazy\" decoding=\"async\"><figcaption>Bullish MACD Divergence On Gold H4</figcaption></figure>\n<p><strong>Bullish divergence on gold H4:</strong> on June 24, 2026 (16:00 UTC) price made a low of 3,975.7 with MACD at −59.8. On June 30 (00:00 UTC) price made a lower low of 3,955.4 while MACD was only at −24.8. Once the low was confirmed by 5 bars, price moved up, and 10 bars later it closed at 4,141.4, which was 3.05% higher.</p>\n<figure><img src=\"/assets/img/posts/media/2026/11/failed-bearish-macd-divergence-eurusd.webp\" alt=\"Failed bearish MACD divergence on EUR/USD D1: highs 1.1575 to 1.1635, MACD 0.018 to 0.007, yet price kept rising\" width=\"1920\" height=\"1080\" loading=\"lazy\" decoding=\"async\"><figcaption>A Bearish MACD Divergence That Failed On EUR/USD D1</figcaption></figure>\n<p><strong>Bearish divergence on EUR/USD D1:</strong> on April 21, 2025 price made a high of 1.1575 with MACD at 0.018. On June 12, 2025 price made a higher high of 1.1635 with MACD at only 0.007, a very clear bearish divergence. But price did not fall: 10 sessions after the high was confirmed (June 19) it was 2.25% higher, and on July 1 it closed at 1.1809.</p>\n<p>Applying the same rule (swing points with 5 bars on each side, two extremes no more than 60 bars apart) to gold H4 over the latest two years gives 37 divergences, and price moved in the expected direction after 10 bars in only 14 of them. So divergence is a reason to look closer, not a reason to enter.</p>\n<p><strong>Data: Yahoo Finance (GC=F, EURUSD=X), retrieved on 3 November 2026 and self-calculated. Past results do not guarantee future results.</strong></p>\n<h2 id=\"how_to_use_macd_on_mt5_step_by_step\">How To Use MACD On MT5 Step By Step</h2>\n<p><strong>Using MACD</strong> on MetaTrader 5 has two parts: adding the indicator to the chart, and deciding the filters you will use to read it. The second part matters much more than the first.</p>\n<p>To add the indicator:</p>\n<ol><li>Open the chart of the pair you want to follow in MT5.</li><li>Go to <strong>Insert</strong>, choose <strong>Indicators</strong>, then <strong>Oscillators</strong>, and select <strong>MACD</strong>.</li><li>Keep the defaults Fast EMA 12, Slow EMA 26, MACD SMA 9 and set <strong>Apply to: Close</strong>.</li><li>Confirm, and the indicator appears in a sub-window below the price chart.</li></ol>\n<p><strong>Note:</strong> the built-in MACD on MT5 draws the MACD line itself as bars, and its signal line is a 9-period SMA, so the bars cross zero when the EMA 12 crosses the EMA 26 rather than showing MACD minus signal line as above (as described by the mql5.com community). If you are unsure how the two platforms differ, see <a href=\"/en/mt4-vs-mt5-differences\">MT4 vs MT5 differences</a>.</p>\n<p>After adding it, you should fix a clear reading rule before trading:</p>\n<ul><li><strong>Take only crossovers that agree with the larger trend:</strong> for example, only consider buys when price is above the 200 EMA.</li><li><strong>Ignore crossovers near the zero line when price is flat:</strong> this zone holds the most noise.</li><li><strong>Combine with price zones:</strong> a signal at support or resistance is more reliable than one in empty space.</li><li><strong>Test on a demo account and historical data:</strong> the default settings do not guarantee results.</li></ul>\n<h2 id=\"limits_of_macd_and_4_common_mistakes\">Limits Of MACD And 4 Common Mistakes</h2>\n<p><strong>MACD</strong> has three main limits: it lags because it is built from EMAs, it gives false signals when price moves sideways, and its values cannot be compared across instruments. Investing.com also stresses that it cannot forecast every reversal.</p>\n<p>Four mistakes traders often make with MACD:</p>\n<ul><li><strong>Entering the moment the lines cross:</strong> a crossover is only a necessary condition. Without a larger trend and a price zone, signals often fail.</li><li><strong>Using MACD in a flat market:</strong> constant crossovers produce a string of small losing trades while costs add up.</li><li><strong>Reading MACD as overbought or oversold:</strong> MACD has no fixed bounds like RSI, so \"high\" or \"low\" only means something against the instrument's own history.</li><li><strong>Optimizing settings until they fit the past:</strong> a parameter set that looks perfect on old data usually degrades when the market changes regime.</li></ul>\n<p>A common answer is to use MACD to gauge trend speed while basing entries on price structure and risk management. Before you click, you should size the trade with a <a href=\"/en/tools/position-size-calculator\">position size calculator</a> and keep a journal of every signal to see which ones actually worked.</p>\n<h2 id=\"macd_signals_and_trading_costs\">MACD Signals And Trading Costs</h2>\n<p><strong>MACD signals</strong> on small timeframes appear frequently, so trading costs become a factor you should not ignore. Every order pays the spread, and many accounts also charge commission.</p>\n<p>A crossover strategy can produce dozens of trades a week, so even a small spread difference adds up. Part of that cost can be offset by a rebate paid on closed lots. A rebate does not make a wrong trade right and does not cover losing trades.</p>\n<p>BackComTrader is an independent introducing broker (IB/affiliate) of its partner brokers; rebates are paid from the commission the broker pays BackComTrader, see the <a href=\"/en/risk-disclaimer\">risk disclaimer</a>. You can check current conditions and rebate levels on the list of <a href=\"/en/broker\">partner brokers</a>.</p>\n<h2 id=\"frequently_asked_questions_faq_about_macd\">Frequently Asked Questions (FAQ) About MACD</h2>\n<div data-block=\"faq\"><details open><summary><h3 id=\"can_macd_predict_a_reversal_in_advance\">Can MACD Predict A Reversal In Advance?</h3>\n</summary><div data-role=\"answer\"><p>Not reliably. <strong>MACD</strong> is built from EMAs, so it lags price, and Investing.com states that it cannot forecast every reversal. Divergence gives an earlier signal than a crossover but still needs confirmation from price structure. You should treat MACD as supporting evidence, not the only reason to enter.</p>\n</div>\n</details>\n<details><summary><h3 id=\"which_timeframe_works_best_for_macd\">Which Timeframe Works Best For MACD?</h3>\n</summary><div data-role=\"answer\"><p>There is no single best timeframe. The <strong>12, 26, 9</strong> settings were inherited from daily charts, and smaller timeframes tend to produce more false signals. You can test the same rule on H1, H4 and D1 with historical data, then choose the timeframe that matches how often you can watch the chart.</p>\n</div>\n</details>\n<details><summary><h3 id=\"is_a_color_change_in_the_macd_histogram_a_buy_or_sell_signal\">Is A Color Change In The MACD Histogram A Buy Or Sell Signal?</h3>\n</summary><div data-role=\"answer\"><p>Not by itself. The <strong>MACD histogram</strong> changes sign exactly when the MACD line crosses the signal line, so it is just another view of the same crossover. Shrinking bars show a slowing move, but they are not a reversal order. Wait for further confirmation before acting.</p>\n</div>\n</details>\n<details><summary><h3 id=\"should_you_change_the_macd_12_26_9_settings\">Should You Change The MACD 12 26 9 Settings?</h3>\n</summary><div data-role=\"answer\"><p>You can, but carefully. Shorter periods make the indicator faster and add false signals, while longer periods make it slower and less noisy. Test any change on a demo account and historical data, and avoid tuning the settings to fit one period only.</p>\n</div>\n</details>\n</div>\n<h2 id=\"conclusion_macd_indicator_explained_and_how_to_use_it_to_read_momentum\">Conclusion: MACD Indicator Explained And How To Use It To Read Momentum</h2>\n<p>Understanding the <strong>MACD indicator</strong> comes down to three points: the MACD line is the difference between two EMAs, the signal line and histogram only clarify how fast that difference is changing, and every signal lags because it is built from past prices. Traders need to look at the larger trend, price zones and risk management together instead of waiting only for two lines to cross.</p>\n<p>The next step is to add MACD 12, 26, 9 to a demo chart, record crossovers and divergences for a few weeks, and compare them with what price actually did. Once the rules are clear, you can size the trade with the <a href=\"/en/tools/position-size-calculator\">position size calculator</a> before risking real money, or browse more <a href=\"/en/blog/knowledge\">forex knowledge articles</a>.</p>\n<blockquote><p><strong>Disclaimer:</strong> This content is compiled by BackComTrader for information only and is not investment advice or a trading recommendation. Trading forex and CFDs is leveraged, carries high risk and can result in the loss of all capital. The numeric examples use past prices, technical indicators do not guarantee results, and you should verify everything yourself before placing a trade.</p>\n</blockquote>\n<aside data-block=\"top-brokers\" aria-label=\"Top Trusted Forex Brokers 2026\"><p data-role=\"badge\">★ Recommended</p>\n<p data-role=\"title\">Top Trusted Forex Brokers 2026</p>\n<ul><li><a href=\"https://go.backcom.io/exness\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/01/exness.webp\" alt=\"Exness\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Exness</strong><span data-role=\"rating\">4.9</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://go.backcom.io/xm\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/12/xm.webp\" alt=\"XM\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>XM</strong><span data-role=\"rating\">4.8</span><span data-role=\"label\">90% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://go.backcom.io/hfm\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/05/hfm.webp\" alt=\"HFM\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>HFM</strong><span data-role=\"rating\">4.7</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://go.backcom.io/vantage\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/03/idQAXq_VIl_logos.webp\" alt=\"Vantage\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Vantage</strong><span data-role=\"rating\">4.6</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://ic.com/?camp=95095\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/08/ICMarkets.webp\" alt=\"IC Markets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>IC Markets</strong><span data-role=\"rating\">4.6</span><span data-role=\"label\">$4 / lot Rebate</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://vtm.pro/la5-com/vi/0kpZyuRX\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/04/vtmarkets.webp\" alt=\"VTMarkets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>VTMarkets</strong><span data-role=\"rating\">4.5</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://go.backcom.io/ecmarkets\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/04/ec-markets.webp\" alt=\"ECMarkets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>ECMarkets</strong><span data-role=\"rating\">4.4</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://ultgo.com/la-com/ENGLISH/BX0KiiF3\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/12/ultima.webp\" alt=\"Ultima\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Ultima</strong><span data-role=\"rating\">4.4</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li></ul>\n</aside>",
+ "faq": [
+  {
+   "q": "Can MACD Predict A Reversal In Advance?",
+   "a": "Not reliably. MACD is built from EMAs, so it lags price, and Investing.com states that it cannot forecast every reversal. Divergence gives an earlier signal than a crossover but still needs confirmation from price structure. You should treat MACD as supporting evidence, not the only reason to enter."
+  },
+  {
+   "q": "Which Timeframe Works Best For MACD?",
+   "a": "There is no single best timeframe. The 12, 26, 9 settings were inherited from daily charts, and smaller timeframes tend to produce more false signals. You can test the same rule on H1, H4 and D1 with historical data, then choose the timeframe that matches how often you can watch the chart."
+  },
+  {
+   "q": "Is A Color Change In The MACD Histogram A Buy Or Sell Signal?",
+   "a": "Not by itself. The MACD histogram changes sign exactly when the MACD line crosses the signal line, so it is just another view of the same crossover. Shrinking bars show a slowing move, but they are not a reversal order. Wait for further confirmation before acting."
+  },
+  {
+   "q": "Should You Change The MACD 12 26 9 Settings?",
+   "a": "You can, but carefully. Shorter periods make the indicator faster and add false signals, while longer periods make it slower and less noisy. Test any change on a demo account and historical data, and avoid tuning the settings to fit one period only."
+  }
+ ],
+ "related": [
+  "support-and-resistance-identify-zones",
+  "rsi-indicator-how-to-use-rsi",
+  "price-gap-forex-weekend-gap"
+ ],
+ "alternates": {
+  "vi": "/vi/macd-la-gi-cach-doc-macd",
+  "en": "/en/macd-indicator-explained-how-to-read-macd"
+ },
+ "blocks": [
+  "faq",
+  "table",
+  "top-brokers"
+ ],
+ "source": "https://backcom.io/en/macd-indicator-explained-how-to-read-macd",
+ "listReadingMinutes": 15,
+ "images": [
+  "/assets/img/posts/media/2026/11/macd-12-26-9-calculation-gold-chart.webp",
+  "/assets/img/posts/media/2026/11/macd-signal-line-crossover-gold-chart.webp",
+  "/assets/img/posts/media/2026/11/macd-zero-line-crossover-gold-chart.webp",
+  "/assets/img/posts/media/2026/11/macd-histogram-gold-chart.webp",
+  "/assets/img/posts/media/2026/11/bullish-macd-divergence-gold-h4.webp",
+  "/assets/img/posts/media/2026/11/failed-bearish-macd-divergence-eurusd.webp",
+  "/assets/img/posts/uploads/2026/01/exness.webp",
+  "/assets/img/posts/uploads/2025/12/xm.webp",
+  "/assets/img/posts/uploads/2025/05/hfm.webp",
+  "/assets/img/posts/uploads/2026/03/idQAXq_VIl_logos.webp",
+  "/assets/img/posts/uploads/2026/08/ICMarkets.webp",
+  "/assets/img/posts/uploads/2026/04/vtmarkets.webp",
+  "/assets/img/posts/uploads/2026/04/ec-markets.webp",
+  "/assets/img/posts/uploads/2025/12/ultima.webp"
+ ]
+}

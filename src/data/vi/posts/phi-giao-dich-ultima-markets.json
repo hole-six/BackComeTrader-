@@ -1,0 +1,209 @@
+{
+ "slug": "phi-giao-dich-ultima-markets",
+ "lang": "vi",
+ "url": "/vi/phi-giao-dich-ultima-markets",
+ "title": "Phí Giao Dịch Ultima Markets 2026: Spread, Commission & Swap",
+ "seoTitle": "Phí Giao Dịch Ultima Markets 2026: Spread, Commission & Swap",
+ "description": "Phí giao dịch Ultima Markets 2026: bảng spread theo từng tài khoản Standard/ECN, cách tính commission, phí qua đêm và mẹo giảm tổng chi phí khi giao dịch.",
+ "excerpt": "Phí giao dịch Ultima Markets 2026: bảng spread theo từng tài khoản Standard/ECN, cách tính commission, phí qua…",
+ "category": "danh-gia-san",
+ "categoryName": "Đánh Giá Sàn",
+ "categories": [
+  "danh-gia-san",
+  "forex"
+ ],
+ "tags": [
+  "Forex"
+ ],
+ "author": "bermouth",
+ "reviewer": "",
+ "published": "2026-09-10",
+ "updated": "2026-09-10",
+ "publishedAt": "2026-09-10T09:43:38+00:00",
+ "updatedAt": "2026-09-10T09:43:38+00:00",
+ "readingMinutes": 14,
+ "cover": "/assets/img/posts/uploads/2026/09/Thumbnail_Phi-Giao-Dich-Ultima-Markets-2026-768x432.webp",
+ "coverAlt": "Phí Giao Dịch Ultima Markets 2026: Spread, Commission & Swap",
+ "coverCard": "/assets/img/posts/uploads/2026/09/Thumbnail_Phi-Giao-Dich-Ultima-Markets-2026-300x169.webp",
+ "summaryLabel": "Tóm tắt",
+ "summary": "Phí giao dịch Ultima Markets 2026: bảng spread theo từng tài khoản Standard/ECN, cách tính commission, phí qua đêm và mẹo giảm tổng chi phí khi giao dịch.",
+ "toc": [
+  {
+   "id": "tong-quan",
+   "text": "Tổng Quan Phí Giao Dịch Trên Sàn Ultima Markets",
+   "level": 2
+  },
+  {
+   "id": "loai-tai-khoan",
+   "text": "Các Loại Tài Khoản Ultima Markets Và Cấu Trúc Phí Từng Loại",
+   "level": 2
+  },
+  {
+   "id": "tai_khoan_swap-free_co_thuc_su_mien_phi_qua_dem",
+   "text": "Tài Khoản Swap-Free Có Thực Sự Miễn Phí Qua Đêm?",
+   "level": 3
+  },
+  {
+   "id": "tai_khoan_nao_re_nhat_cho_phong_cach_cua_ban",
+   "text": "Tài Khoản Nào Rẻ Nhất Cho Phong Cách Của Bạn?",
+   "level": 3
+  },
+  {
+   "id": "spread",
+   "text": "Spread Ultima Markets Thực Tế Là Bao Nhiêu?",
+   "level": 2
+  },
+  {
+   "id": "cach_tu_do_spread_thuc_te_truoc_khi_nap_tien",
+   "text": "Cách Tự Đo Spread Thực Tế Trước Khi Nạp Tiền",
+   "level": 3
+  },
+  {
+   "id": "commission",
+   "text": "Commission Trên Tài Khoản ECN: Cách Tính Và Ví Dụ",
+   "level": 2
+  },
+  {
+   "id": "vi_du_so_sanh_1_lot_eurusd",
+   "text": "Ví Dụ So Sánh 1 Lot EUR/USD",
+   "level": 3
+  },
+  {
+   "id": "phi-qua-dem",
+   "text": "Phí Qua Đêm (Swap): Tính Khi Nào Và Cách Giảm",
+   "level": 2
+  },
+  {
+   "id": "phi_qua_dem_tinh_luc_may_gio",
+   "text": "Phí Qua Đêm Tính Lúc Mấy Giờ?",
+   "level": 3
+  },
+  {
+   "id": "cach_xem_phi_swap_tren_mt4mt5",
+   "text": "Cách Xem Phí Swap Trên MT4/MT5",
+   "level": 3
+  },
+  {
+   "id": "3_cach_giam_phi_qua_dem",
+   "text": "3 Cách Giảm Phí Qua Đêm",
+   "level": 3
+  },
+  {
+   "id": "tong_chi_phi_thuc_te_va_cach_giam_phi_giao_dich_ultima_markets",
+   "text": "Tổng Chi Phí Thực Tế Và Cách Giảm Phí Giao Dịch Ultima Markets",
+   "level": 2
+  },
+  {
+   "id": "chon_dung_tai_khoan_theo_tan_suat_giao_dich",
+   "text": "Chọn Đúng Tài Khoản Theo Tần Suất Giao Dịch",
+   "level": 3
+  },
+  {
+   "id": "giam_chi_phi_bang_cach_kiem_soat_thoi_diem_giao_dich",
+   "text": "Giảm Chi Phí Bằng Cách Kiểm Soát Thời Điểm Giao Dịch",
+   "level": 3
+  },
+  {
+   "id": "hoan_phi_giup_giam_chi_phi_tren_moi_lot",
+   "text": "Hoàn Phí Giúp Giảm Chi Phí Trên Mỗi Lot",
+   "level": 3
+  },
+  {
+   "id": "so_sanh_chi_phi_voi_cac_broker_khac",
+   "text": "So Sánh Chi Phí Với Các Broker Khác",
+   "level": 3
+  },
+  {
+   "id": "cau_hoi_thuong_gap_ve_phi_ultima_markets_faq",
+   "text": "Câu Hỏi Thường Gặp Về Phí Ultima Markets (FAQ)",
+   "level": 2
+  },
+  {
+   "id": "ultima_markets_co_phi_nap_rut_tien_khong",
+   "text": "Ultima Markets Có Phí Nạp Rút Tiền Không?",
+   "level": 3
+  },
+  {
+   "id": "phi_qua_dem_ultima_markets_tinh_luc_may_gio_viet_nam",
+   "text": "Phí Qua Đêm Ultima Markets Tính Lúc Mấy Giờ Việt Nam?",
+   "level": 3
+  },
+  {
+   "id": "tai_khoan_cent_cua_ultima_markets_co_cau_truc_phi_khac_khong",
+   "text": "Tài Khoản Cent Của Ultima Markets Có Cấu Trúc Phí Khác Không?",
+   "level": 3
+  },
+  {
+   "id": "spread_ultima_markets_co_co_dinh_khong",
+   "text": "Spread Ultima Markets Có Cố Định Không?",
+   "level": 3
+  },
+  {
+   "id": "tai_khoan_ecn_hay_standard_co_chi_phi_thap_hon",
+   "text": "Tài Khoản ECN Hay Standard Có Chi Phí Thấp Hơn?",
+   "level": 3
+  },
+  {
+   "id": "ket_luan",
+   "text": "Kết Luận",
+   "level": 2
+  }
+ ],
+ "html": "<p>Spread quảng cáo thấp chưa đồng nghĩa với tổng chi phí thấp. Khi đánh giá <strong>phí giao dịch Ultima Markets</strong>, trader cần cộng đồng thời <strong>spread Ultima Markets</strong>, commission và <strong>phí qua đêm</strong> theo từng loại tài khoản.</p>\n<p>Bài viết này tổng hợp bảng phí theo từng <strong>tài khoản Ultima Markets</strong>, cách tính commission, cách kiểm tra swap ngay trên MT4/MT5 và hai đòn bẩy giúp giảm tổng chi phí trên mỗi lot.</p>\n<p><em>Cập nhật: Tháng 9/2026</em></p>\n<h2 id=\"tong-quan\">Tổng Quan Phí Giao Dịch Trên Sàn Ultima Markets</h2>\n<p><strong>Phí giao dịch Ultima Markets</strong> đến từ 4 nhóm chính. Spread và commission ảnh hưởng trực tiếp đến từng lệnh, còn swap chỉ phát sinh khi giữ vị thế qua đêm.</p>\n<figure><div data-block=\"table\"><table><thead><tr><th>Loại phí</th><th>Mức tham khảo</th><th>Đặc điểm</th></tr></thead><tbody><tr><td><strong>Spread</strong></td><td>Từ <strong>1.0 pip</strong> (Standard) · từ <strong>0.0 pip</strong> (ECN)</td><td>Thả nổi, giãn theo thanh khoản và tin tức</td></tr><tr><td><strong>Commission</strong></td><td><strong>0 USD</strong> (Standard) · <strong>5 USD/lot</strong> round-turn (ECN)</td><td>ECN đổi spread thấp lấy commission</td></tr><tr><td><strong>Phí qua đêm</strong></td><td>Tùy sản phẩm và chiều Buy/Sell</td><td>Phát sinh khi giữ lệnh qua rollover</td></tr><tr><td><strong>Phí nạp/rút</strong></td><td>Theo công bố của sàn: không thu</td><td>Ngân hàng hoặc cổng thanh toán vẫn có thể tính phí</td></tr></tbody></table>\n</div>\n<figcaption>Bảng tổng hợp 4 nhóm phí giao dịch Ultima Markets</figcaption></figure>\n<p>Điểm dễ hiểu nhầm nhất là mức &#8220;từ 0.0 pip&#8221;. Đây chỉ là <strong>mức thấp nhất có thể xuất hiện</strong>, không phải spread cố định. Khi thanh khoản giảm hoặc có tin kinh tế lớn, spread thực tế cao hơn đáng kể.</p>\n<p>Riêng tài khoản Swap-Free, <strong>sàn Ultima Markets</strong> không ghi nhận swap theo cơ chế thông thường nhưng có thể áp dụng <strong>phí quản lý (administrative fee)</strong> khi giữ lệnh qua đêm. &#8220;Không tính swap&#8221; vì vậy không đồng nghĩa với &#8220;miễn phí giữ lệnh&#8221;.</p>\n<h2 id=\"loai-tai-khoan\">Các Loại Tài Khoản Ultima Markets Và Cấu Trúc Phí Từng Loại</h2>\n<p><strong>Tài khoản Ultima Markets</strong> có 4 lựa chọn chính. Khác biệt nằm ở spread, commission và phạm vi sản phẩm.</p>\n<figure><div data-block=\"table\"><table><thead><tr><th>Tài khoản</th><th>Spread tối thiểu</th><th>Commission</th><th>Nạp tối thiểu</th><th>Sản phẩm</th></tr></thead><tbody><tr><td><strong>Standard</strong></td><td>Từ 1.0 pip</td><td>0 USD</td><td>50 USD</td><td>250+ Forex, chỉ số, hàng hóa, CFD cổ phiếu</td></tr><tr><td><strong>ECN</strong></td><td>Từ 0.0 pip</td><td>5 USD/lot round-turn</td><td>50 USD</td><td>250+ Forex, chỉ số, hàng hóa, CFD cổ phiếu</td></tr><tr><td><strong>Standard Cent</strong></td><td>Từ 1.0 pip</td><td>0 USC</td><td>50 USD</td><td>60+ cặp tiền và vàng</td></tr><tr><td><strong>ECN Cent</strong></td><td>Từ 0.0 pip</td><td>5 USC</td><td>50 USD</td><td>60+ cặp tiền và vàng</td></tr></tbody></table>\n</div>\n<figcaption>Bảng phí theo từng loại tài khoản Ultima Markets</figcaption></figure>\n<p>Chi tiết đầy đủ và điều kiện áp dụng có trên <a href=\"https://www.ultimamarkets.com/account-types/\" target=\"_blank\" rel=\"noopener\">trang các loại tài khoản của Ultima Markets</a>. Cả 4 tài khoản đều chạy trên MT4/MT5, WebTrader và ứng dụng di động; riêng hai tài khoản Cent chủ yếu vận hành trên MT5.</p>\n<p>Về commission ECN, mức cơ sở tương đương khoảng <strong>2,5 USD mỗi chiều cho 1 lot</strong>, tức <strong>5 USD cho một vòng mở – đóng lệnh</strong>. Với khối lượng nhỏ, phần làm tròn của nền tảng có thể khiến chi phí thực tế nhỉnh hơn đôi chút.</p>\n<h3 id=\"tai_khoan_swap-free_co_thuc_su_mien_phi_qua_dem\">Tài Khoản Swap-Free Có Thực Sự Miễn Phí Qua Đêm?</h3>\n<p>Không hẳn. Swap-Free là cơ chế áp dụng cho tài khoản đủ điều kiện, và theo thỏa thuận khách hàng của sàn, tài khoản này có thể chịu <strong>phí quản lý thay cho swap</strong> khi giữ vị thế qua đêm.</p>\n<p>Điều kiện Swap-Free cũng thay đổi theo tài khoản, sản phẩm và chính sách từng thời điểm. Trader giữ lệnh dài ngày nên đọc kỹ điều khoản thay vì chọn chỉ vì thấy cụm &#8220;không swap&#8221;.</p>\n<h3 id=\"tai_khoan_nao_re_nhat_cho_phong_cach_cua_ban\">Tài Khoản Nào Rẻ Nhất Cho Phong Cách Của Bạn?</h3>\n<p>Không có một <strong>tài khoản Ultima Markets</strong> rẻ nhất cho mọi trader. Lựa chọn nên dựa vào tần suất giao dịch:</p>\n<ol><li><strong>Người mới, ít lệnh:</strong> Standard dễ kiểm soát vì không có commission.</li><li><strong>Scalper hoặc chạy EA:</strong> ECN đáng cân nhắc nhờ spread thô từ 0.0 pip.</li><li><strong>Vốn nhỏ:</strong> Standard Cent giúp giảm quy mô vị thế mà vẫn giao dịch tiền thật.</li><li><strong>Vốn nhỏ nhưng cần spread thấp:</strong> ECN Cent kết hợp đơn vị cent với spread thô.</li></ol>\n<p>Với trader theo phong cách <a href=\"/vi/scalping-la-gi-giao-dich-luot-song\">scalping và bài toán chi phí</a>, chỉ vài phần mười pip trên mỗi lệnh cũng tạo khác biệt lớn khi số lệnh tăng cao.</p>\n<h2 id=\"spread\">Spread Ultima Markets Thực Tế Là Bao Nhiêu?</h2>\n<p><strong>Spread Ultima Markets</strong> được niêm yết từ 1.0 pip với Standard và từ 0.0 pip với ECN. Hai tài khoản Cent áp dụng cấu trúc tương tự.</p>\n<figure><img width=\"1024\" height=\"576\" src=\"/assets/img/posts/uploads/2026/09/Spread-Ultima-Market-Thuc-Te-La-Bao-Nhieu-1024x576.webp\" alt=\"Hình minh họa spread Ultima Markets theo từng loại tài khoản, giúp trader hiểu mức spread tối thiểu, spread thực tế và các yếu tố khiến chênh lệch giá thay đổi khi giao dịch.\" loading=\"lazy\" decoding=\"async\"><figcaption>Spread Ultima Markets Thực Tế Là Bao Nhiêu?</figcaption></figure>\n<p>Spread tại <strong>sàn Ultima Markets</strong> là dạng thả nổi, nên mức thực tế thay đổi theo thanh khoản từng sản phẩm, phiên giao dịch, thời điểm công bố CPI/NFP/FOMC và các giai đoạn chuyển phiên. Với scalper, chênh lệch chỉ 0.5–1 pip đã đủ ảnh hưởng đáng kể đến hiệu quả chiến lược.</p>\n<p>Vì vậy hai công thức cần phân biệt rõ:</p>\n<ul><li><strong>Chi phí Standard</strong> = spread thực tế.</li><li><strong>Chi phí ECN</strong> = spread thực tế + commission.</li></ul>\n<p>Điều này giải thích vì sao tài khoản có spread thấp nhất chưa chắc có tổng chi phí thấp nhất.</p>\n<h3 id=\"cach_tu_do_spread_thuc_te_truoc_khi_nap_tien\">Cách Tự Đo Spread Thực Tế Trước Khi Nạp Tiền</h3>\n<p>Thay vì tin vào con số quảng cáo, trader có thể tự kiểm tra trước khi dùng vốn lớn:</p>\n<ol><li>Mở tài khoản Demo hoặc Cent.</li><li>Theo dõi các sản phẩm hay giao dịch: EUR/USD, GBP/USD, USD/JPY, XAU/USD.</li><li>Ghi nhận spread ở 3 thời điểm: phiên Á, giao thoa Âu – Mỹ, và trước/sau một tin kinh tế lớn.</li><li>Nếu dùng ECN, cộng commission để ra tổng chi phí round-turn.</li></ol>\n<p>Sau đó so sánh hai tài khoản trên <strong>cùng sản phẩm, cùng khối lượng và cùng thời điểm</strong>. Spread hiển thị trên MT4/MT5 lúc vào lệnh mới là mức chi phí trader thực sự chịu.</p>\n<h2 id=\"commission\">Commission Trên Tài Khoản ECN: Cách Tính Và Ví Dụ</h2>\n<figure><img width=\"1024\" height=\"576\" src=\"/assets/img/posts/uploads/2026/09/Commision-Tren-Tai-Khoan-ECN-Cach-Tinh-Va-Vi-Du-1024x576.webp\" alt=\"Hình minh họa cách tính commission trên tài khoản ECN, giúp trader xác định phí giao dịch Ultima Markets dựa trên spread, khối lượng lệnh và mức commission thực tế.\" loading=\"lazy\" decoding=\"async\"><figcaption>Commission Trên Tài Khoản ECN: Cách Tính Và Ví Dụ</figcaption></figure>\n<p>Công thức tổng chi phí một vòng lệnh:</p>\n<blockquote><p data-align=\"center\"><strong>Tổng chi phí = (Spread × giá trị pip × số lot) + Commission</strong></p>\n</blockquote>\n<p>Cần lưu ý chiều tính commission của <strong>sàn Ultima Markets</strong>: nếu tính <strong>per side</strong> thì phải cộng cả lúc mở và lúc đóng; nếu tính <strong>round-turn</strong> thì mức niêm yết đã gồm cả hai chiều.</p>\n<h3 id=\"vi_du_so_sanh_1_lot_eurusd\">Ví Dụ So Sánh 1 Lot EUR/USD</h3>\n<p>Giả sử 1 lot EUR/USD, giá trị 1 pip khoảng 10 USD:</p>\n<figure><div data-block=\"table\"><table><thead><tr><th>Tiêu chí</th><th>Standard</th><th>ECN</th></tr></thead><tbody><tr><td>Spread ví dụ</td><td>1.0 pip</td><td>0.2 pip</td></tr><tr><td>Chi phí spread</td><td>10 USD</td><td>2 USD</td></tr><tr><td>Commission</td><td>0 USD</td><td>5 USD</td></tr><tr><td><strong>Tổng chi phí</strong></td><td><strong>10 USD</strong></td><td><strong>7 USD</strong></td></tr></tbody></table>\n</div>\n<figcaption>So sánh tổng chi phí 1 lot EUR/USD giữa Standard và ECN</figcaption></figure>\n<p>Trong ví dụ này ECN rẻ hơn <strong>3 USD/lot</strong>. Điểm hòa vốn giữa hai tài khoản nằm ở chỗ commission 5 USD tương đương khoảng <strong>0.5 pip</strong> — nếu spread Standard rộng hơn ECN trên 0.5 pip, ECN bắt đầu có lợi.</p>\n<p>ECN thường có lợi thế khi trader giao dịch tần suất cao, scalping, chạy EA hoặc vào khối lượng lớn. Ngược lại, Standard được việc ở chỗ cấu trúc đơn giản, không cần cộng thêm commission.</p>\n<h2 id=\"phi-qua-dem\">Phí Qua Đêm (Swap): Tính Khi Nào Và Cách Giảm</h2>\n<figure><img width=\"1024\" height=\"576\" src=\"/assets/img/posts/uploads/2026/09/Phi-Qua-Dem-Swap-Tinh-Khi-Nao-Va-Cach-Giam-1024x576.webp\" alt=\"Hình minh họa phí qua đêm tại Ultima Markets, thời điểm swap được tính, cơ chế triple swap và các cách giúp trader hạn chế chi phí khi giữ lệnh qua ngày.\" loading=\"lazy\" decoding=\"async\"><figcaption>Phí Qua Đêm (Swap): Tính Khi Nào Và Cách Giảm</figcaption></figure>\n<p><strong>Phí qua đêm</strong> là khoản phí hoặc khoản tín dụng phát sinh khi giữ vị thế qua thời điểm rollover. Swap có thể âm (bị trừ) hoặc dương (được cộng), khác nhau giữa chiều Buy và Sell, và thay đổi theo từng sản phẩm.</p>\n<h3 id=\"phi_qua_dem_tinh_luc_may_gio\">Phí Qua Đêm Tính Lúc Mấy Giờ?</h3>\n<p>Với Forex, Ultima Markets áp dụng mốc <strong>5:00 sáng theo giờ máy chủ</strong>. Đây là <strong>server time</strong>, không mặc định trùng 5 giờ sáng giờ Việt Nam — múi giờ máy chủ có thể lệch theo giai đoạn DST, nên cần đối chiếu trước khi quy đổi.</p>\n<p>Forex cũng áp dụng <strong>triple swap vào thứ Tư</strong> để bù chi phí tài trợ cho hai ngày cuối tuần. Một số CFD có lịch rollover riêng, cần kiểm tra thông số của chính sản phẩm đó.</p>\n<h3 id=\"cach_xem_phi_swap_tren_mt4mt5\">Cách Xem Phí Swap Trên MT4/MT5</h3>\n<p>Mỗi symbol có thông số swap riêng, không nên dùng một con số chung cho cả tài khoản. Cách kiểm tra trên cả MT4 và MT5:</p>\n<ol><li>Mở cửa sổ <strong>Market Watch</strong>.</li><li>Nhấp chuột phải vào symbol cần kiểm tra.</li><li>Chọn <strong>Specification</strong>.</li><li>Đọc <strong>Swap Long</strong> (áp dụng cho lệnh Buy) và <strong>Swap Short</strong> (lệnh Sell).</li><li>Kiểm tra thêm đơn vị tính và ngày áp dụng swap x3.</li></ol>\n<p>Nên kiểm tra lại trước mỗi giai đoạn giao dịch dài ngày, vì mức swap được điều chỉnh theo điều kiện thị trường.</p>\n<h3 id=\"3_cach_giam_phi_qua_dem\">3 Cách Giảm Phí Qua Đêm</h3>\n<ol><li><strong>Đóng lệnh trước rollover</strong> nếu chiến lược không cần giữ qua ngày — đặc biệt cân nhắc trước ngày triple swap.</li><li><strong>Kiểm tra cả Swap Long và Swap Short.</strong> Hai chiều không giống nhau; có sản phẩm một chiều chịu swap âm lớn hơn hẳn, thậm chí chiều còn lại có thể dương.</li><li><strong>Cân nhắc Swap-Free nếu đủ điều kiện</strong>, nhưng nhớ rằng cơ chế này có thể đi kèm phí quản lý thay cho swap.</li></ol>\n<p>Với swing trader giữ lệnh nhiều ngày, swap tích lũy có thể ăn mòn đáng kể lợi nhuận — nhất là khi giao dịch vàng, khối lượng lớn hoặc lệnh đi qua nhiều lần triple swap. Ngược lại, scalper đóng hết vị thế trong ngày thì swap ít quan trọng hơn spread và commission.</p>\n<h2 id=\"tong_chi_phi_thuc_te_va_cach_giam_phi_giao_dich_ultima_markets\">Tổng Chi Phí Thực Tế Và Cách Giảm Phí Giao Dịch Ultima Markets</h2>\n<p>Khi đánh giá <strong>phí giao dịch Ultima Markets</strong>, trader không nên tách riêng spread, commission hay <strong>phí qua đêm</strong>. Con số cần quan tâm nhất là <strong>tổng chi phí thực tế</strong> sau khi cộng tất cả khoản phí phát sinh theo chiến lược giao dịch.</p>\n<p>Công thức có thể hiểu đơn giản:</p>\n<blockquote><p data-align=\"center\"><strong>Tổng chi phí = Spread + Commission + Swap + Các phí phát sinh khác</strong></p>\n</blockquote>\n<p>Trong đó, mức ảnh hưởng của từng khoản sẽ khác nhau tùy phong cách giao dịch.</p>\n<figure><div data-block=\"table\"><table><thead><tr><th>Phong cách</th><th>Tần suất giao dịch</th><th>Chi phí đáng quan tâm nhất</th></tr></thead><tbody><tr><td><strong>Scalping</strong></td><td>Có thể 20+ lệnh/ngày</td><td>Spread + commission</td></tr><tr><td><strong>Day Trading</strong></td><td>Vài lệnh/ngày</td><td>Spread + commission</td></tr><tr><td><strong>Swing Trading</strong></td><td>Vài lệnh/tuần hoặc tháng</td><td>Spread + phí qua đêm</td></tr><tr><td><strong>Giữ vị thế dài ngày</strong></td><td>Ít lệnh</td><td>Swap và triple swap</td></tr></tbody></table>\n</div>\n</figure>\n<p>Ví dụ, một scalper thực hiện <strong>20 lệnh/ngày</strong> trong 20 ngày giao dịch sẽ tạo ra khoảng <strong>400 vòng lệnh/tháng</strong>. Khi đó, chỉ cần chênh lệch vài USD chi phí trên mỗi lot cũng có thể tạo ra khác biệt lớn vào cuối tháng.</p>\n<p>Ngược lại, trader chỉ thực hiện khoảng <strong>5 lệnh/tháng</strong> nhưng thường giữ vị thế qua nhiều ngày có thể không chịu nhiều commission, nhưng <strong>phí qua đêm</strong> lại trở thành yếu tố đáng chú ý hơn.</p>\n<p>Do đó, không có một cấu trúc phí nào tối ưu cho tất cả trader.</p>\n<figure><img width=\"1024\" height=\"576\" src=\"/assets/img/posts/uploads/2026/09/Cach-Giam-Phi-Giao-Dich-Ultima-Markets-1024x576.webp\" alt=\"Hình minh họa tổng phí giao dịch Ultima Markets gồm spread, commission và swap, đồng thời gợi ý các cách giúp trader tối ưu chi phí theo từng phong cách giao dịch.\" loading=\"lazy\" decoding=\"async\"><figcaption>Trader Có Rất Nhiều Cách Để Giảm Phí Giao Dịch Trên Ultima Markets</figcaption></figure>\n<h3 id=\"chon_dung_tai_khoan_theo_tan_suat_giao_dich\">Chọn Đúng Tài Khoản Theo Tần Suất Giao Dịch</h3>\n<p>Cách đầu tiên để giảm <strong>phí giao dịch Ultima Markets</strong> là lựa chọn đúng cấu trúc tài khoản.</p>\n<p><strong>Standard</strong> phù hợp hơn khi:</p>\n<ul><li>Tần suất giao dịch không cao.</li><li>Muốn cách tính phí đơn giản.</li><li>Không muốn commission riêng trên mỗi lot.</li><li>Spread từ 1.0 pip vẫn phù hợp với chiến lược.</li></ul>\n<p>Trong khi đó, <strong>ECN</strong> đáng cân nhắc khi:</p>\n<ul><li>Giao dịch nhiều lệnh.</li><li>Scalping hoặc chạy EA.</li><li>Cần spread thấp để tối ưu điểm vào/ra.</li><li>Tổng phần spread tiết kiệm được lớn hơn commission phải trả.</li></ul>\n<p>Với trader mới hoặc muốn thử nghiệm bằng vốn nhỏ, các <strong>tài khoản Ultima Markets</strong> dạng Cent có thể giúp kiểm tra chiến lược với quy mô vị thế nhỏ hơn trước khi tăng khối lượng.</p>\n<p>Đặc biệt với trader theo phong cách <a href=\"/vi/scalping-la-gi-giao-dich-luot-song\"><strong>scalping và bài toán chi phí</strong></a>, việc lựa chọn Standard hay ECN nên dựa trên tổng chi phí trên mỗi vòng lệnh thay vì chỉ nhìn mức spread quảng cáo.</p>\n<h3 id=\"giam_chi_phi_bang_cach_kiem_soat_thoi_diem_giao_dich\">Giảm Chi Phí Bằng Cách Kiểm Soát Thời Điểm Giao Dịch</h3>\n<p>Vì <strong>spread Ultima Markets</strong> là spread thả nổi, thời điểm vào lệnh cũng ảnh hưởng trực tiếp đến chi phí.</p>\n<p>Trader có thể hạn chế spread bất lợi bằng cách:</p>\n<ol><li>Ưu tiên thời điểm thị trường có thanh khoản tốt.</li><li>Thận trọng trước và sau các tin lớn như CPI, NFP hay FOMC.</li><li>Kiểm tra spread thực tế trước khi đặt lệnh.</li><li>Tránh mở vị thế chỉ vì spread quảng cáo đang ở mức “từ 0.0 pip”.</li><li>Theo dõi rollover nếu không có nhu cầu giữ lệnh qua đêm.</li></ol>\n<p>Đây là những điều chỉnh nhỏ nhưng đặc biệt quan trọng khi số lượng giao dịch tăng cao.</p>\n<h3 id=\"hoan_phi_giup_giam_chi_phi_tren_moi_lot\">Hoàn Phí Giúp Giảm Chi Phí Trên Mỗi Lot</h3>\n<p>Ngoài việc lựa chọn tài khoản phù hợp, trader còn có thể giảm chi phí bằng hình thức <strong>hoàn phí giao dịch</strong>.</p>\n<p>Cơ chế này về cơ bản giúp trader nhận lại một phần commission hoặc khoản hoa hồng phát sinh từ khối lượng giao dịch. Với người giao dịch thường xuyên, khoản hoàn tích lũy theo tháng có thể giúp giảm chi phí thực tế trên mỗi lot.</p>\n<p>BackComTrader hiện cung cấp giải pháp <a href=\"/vi/broker\"><strong>hoàn phí giao dịch Forex lên tới 100%</strong></a> cho nhiều broker.</p>\n<blockquote><p><strong>Lưu ý trước khi xuất bản:</strong> File hướng dẫn chưa xác nhận một trang hoàn phí Ultima Markets riêng đã được index trên BackComTrader. Nếu đã có landing page Ultima Markets, nên thay liên kết trang chủ phía trên bằng URL riêng của sàn để tăng sức mạnh internal link và chuyển đổi.</p>\n</blockquote>\n<h3 id=\"so_sanh_chi_phi_voi_cac_broker_khac\">So Sánh Chi Phí Với Các Broker Khác</h3>\n<p>Nếu đang cân nhắc nhiều broker, trader nên đặt chi phí Ultima Markets cạnh các sàn khác trên cùng tiêu chí:</p>\n<ul><li>Spread của cùng một sản phẩm.</li><li>Commission trên 1 lot.</li><li>Chi phí round-turn.</li><li>Phí swap khi giữ lệnh.</li><li>Điều kiện tài khoản phù hợp với chiến lược.</li></ul>\n<p>BackComTrader đã có các bài phân tích riêng về <a href=\"/vi/phi-giao-dich-vantage\"><strong>phí giao dịch Vantage</strong></a> và <a href=\"/vi/phi-giao-dich-hfm\"><strong>phí giao dịch HFM</strong></a>, trader có thể dùng để so sánh chéo trước khi lựa chọn.</p>\n<p>Tóm lại, để giảm tổng <strong>phí giao dịch Ultima Markets</strong>, nên tập trung vào hai đòn bẩy chính:</p>\n<ol><li><strong>Chọn đúng loại tài khoản</strong> theo tần suất và phong cách giao dịch.</li><li><strong>Tối ưu chi phí trên mỗi lot</strong> thông qua spread, commission, thời gian giữ lệnh và chương trình hoàn phí phù hợp.</li></ol>\n<p>Một broker có mức spread thấp chưa chắc là lựa chọn tiết kiệm nhất. Quan trọng hơn là tổng số tiền trader thực sự phải trả sau hàng chục hoặc hàng trăm giao dịch.</p>\n<h2 id=\"cau_hoi_thuong_gap_ve_phi_ultima_markets_faq\">Câu Hỏi Thường Gặp Về Phí Ultima Markets (FAQ)</h2>\n<div data-block=\"faq\"><details open><summary><h3 id=\"ultima_markets_co_phi_nap_rut_tien_khong\">Ultima Markets Có Phí Nạp Rút Tiền Không?</h3>\n</summary><div data-role=\"answer\"><p>Theo thông tin trong file hướng dẫn, <strong>sàn Ultima Markets</strong> công bố không thu phí nạp/rút trong các trường hợp tiêu chuẩn. Tuy nhiên, trader vẫn nên kiểm tra phí từ ngân hàng, cổng thanh toán hoặc đơn vị trung gian vì đây là khoản có thể phát sinh ngoài biểu phí trực tiếp của sàn.</p>\n</div>\n</details>\n<details><summary><h3 id=\"phi_qua_dem_ultima_markets_tinh_luc_may_gio_viet_nam\">Phí Qua Đêm Ultima Markets Tính Lúc Mấy Giờ Việt Nam?</h3>\n</summary><div data-role=\"answer\"><p><strong>Phí qua đêm</strong> được áp dụng khi vị thế được giữ qua thời điểm rollover của sàn. File hướng dẫn lưu ý cần đối chiếu giờ máy chủ và DST trước khi quy đổi sang giờ Việt Nam. Với Forex, ngày áp dụng triple swap cũng cần được kiểm tra trực tiếp trong thông số sản phẩm trước khi giữ lệnh dài ngày.</p>\n</div>\n</details>\n<details><summary><h3 id=\"tai_khoan_cent_cua_ultima_markets_co_cau_truc_phi_khac_khong\">Tài Khoản Cent Của Ultima Markets Có Cấu Trúc Phí Khác Không?</h3>\n</summary><div data-role=\"answer\"><p>Các <strong>tài khoản Ultima Markets</strong> dạng Cent về cơ bản giữ cấu trúc tương tự tài khoản gốc: Standard Cent sử dụng spread và không commission, còn ECN Cent kết hợp spread thấp với commission. Điểm khác biệt chính nằm ở đơn vị cent và quy mô giao dịch nhỏ hơn, phù hợp với trader muốn thử nghiệm bằng vốn thật nhưng hạn chế rủi ro.</p>\n</div>\n</details>\n<details><summary><h3 id=\"spread_ultima_markets_co_co_dinh_khong\">Spread Ultima Markets Có Cố Định Không?</h3>\n</summary><div data-role=\"answer\"><p>Không. <strong>Spread Ultima Markets</strong> được trình bày trong bài theo dạng thả nổi, vì vậy mức thực tế có thể thay đổi theo thanh khoản, thời điểm giao dịch và biến động thị trường. Mức “từ 0.0 pip” hoặc “từ 1.0 pip” chỉ là mức khởi điểm, không phải spread cố định cho mọi lệnh.</p>\n</div>\n</details>\n<details><summary><h3 id=\"tai_khoan_ecn_hay_standard_co_chi_phi_thap_hon\">Tài Khoản ECN Hay Standard Có Chi Phí Thấp Hơn?</h3>\n</summary><div data-role=\"answer\"><p>Không có câu trả lời cố định cho mọi trader. Standard đơn giản vì không tính commission, còn ECN có spread thấp hơn nhưng phát sinh commission. Để so sánh chính xác <strong>phí giao dịch Ultima Markets</strong>, trader nên cộng spread thực tế, commission và phí giữ lệnh trên cùng sản phẩm và cùng khối lượng giao dịch.</p>\n</div>\n</details>\n</div>\n<h2 id=\"ket_luan\">Kết Luận</h2>\n<p><strong>Phí giao dịch Ultima Markets</strong> không nằm ở spread quảng cáo mà là tổng của spread, commission, <strong>phí qua đêm</strong> và các khoản phát sinh theo cách sử dụng tài khoản.</p>\n<ol><li><strong>Standard</strong> hợp với người mới hoặc giao dịch thưa nhờ cấu trúc đơn giản.</li><li><strong>ECN</strong> thường rẻ hơn cho scalper, EA và khối lượng lớn, miễn là phần spread tiết kiệm được lớn hơn commission.</li><li><strong>Swap là khoản dễ quên nhất</strong>, đặc biệt với swing trader giữ lệnh nhiều ngày.</li></ol>\n<p>Thay vì hỏi &#8220;tài khoản nào spread thấp hơn&#8221;, hãy tính tổng chi phí trên một vòng lệnh hoàn chỉnh với <strong>spread Ultima Markets</strong> thực tế cộng commission — đó mới là con số quyết định.</p>\n<blockquote><p><strong>Lưu ý:</strong> Mức phí, spread, commission và chính sách swap có thể thay đổi theo thời điểm. Trader nên kiểm tra lại trực tiếp trên website và nền tảng của sàn trước khi giao dịch.</p>\n</blockquote>\n<aside data-block=\"top-brokers\" aria-label=\"Top sàn Forex uy tín 2026\"><p data-role=\"badge\">★ Đề xuất</p>\n<p data-role=\"title\">Top sàn Forex uy tín 2026</p>\n<ul><li><a href=\"https://go.backcom.io/exness\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/01/exness.webp\" alt=\"Exness\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Exness</strong><span data-role=\"rating\">4.9</span><span data-role=\"label\">100% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://go.backcom.io/xm\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/12/xm.webp\" alt=\"XM\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>XM</strong><span data-role=\"rating\">4.8</span><span data-role=\"label\">90% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://go.backcom.io/hfm\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/05/hfm.webp\" alt=\"HFM\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>HFM</strong><span data-role=\"rating\">4.7</span><span data-role=\"label\">100% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://go.backcom.io/vantage\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/03/idQAXq_VIl_logos.webp\" alt=\"Vantage\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Vantage</strong><span data-role=\"rating\">4.6</span><span data-role=\"label\">100% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://ic.com/?camp=95095\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/08/ICMarkets.webp\" alt=\"IC Markets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>IC Markets</strong><span data-role=\"rating\">4.6</span><span data-role=\"label\">Hoàn phí $4 / lot</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://vtm.pro/la5-com/vi/0kpZyuRX\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/04/vtmarkets.webp\" alt=\"VTMarkets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>VTMarkets</strong><span data-role=\"rating\">4.5</span><span data-role=\"label\">100% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://go.backcom.io/ecmarkets\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/04/ec-markets.webp\" alt=\"ECMarkets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>ECMarkets</strong><span data-role=\"rating\">4.4</span><span data-role=\"label\">100% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://ultgo.com/la-com/ENGLISH/BX0KiiF3\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/12/ultima.webp\" alt=\"Ultima\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Ultima</strong><span data-role=\"rating\">4.4</span><span data-role=\"label\">100% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li></ul>\n</aside>",
+ "faq": [
+  {
+   "q": "Ultima Markets Có Phí Nạp Rút Tiền Không?",
+   "a": "Theo thông tin trong file hướng dẫn, sàn Ultima Markets công bố không thu phí nạp/rút trong các trường hợp tiêu chuẩn. Tuy nhiên, trader vẫn nên kiểm tra phí từ ngân hàng, cổng thanh toán hoặc đơn vị trung gian vì đây là khoản có thể phát sinh ngoài biểu phí trực tiếp của sàn."
+  },
+  {
+   "q": "Phí Qua Đêm Ultima Markets Tính Lúc Mấy Giờ Việt Nam?",
+   "a": "Phí qua đêm được áp dụng khi vị thế được giữ qua thời điểm rollover của sàn. File hướng dẫn lưu ý cần đối chiếu giờ máy chủ và DST trước khi quy đổi sang giờ Việt Nam. Với Forex, ngày áp dụng triple swap cũng cần được kiểm tra trực tiếp trong thông số sản phẩm trước khi giữ lệnh dài ngày."
+  },
+  {
+   "q": "Tài Khoản Cent Của Ultima Markets Có Cấu Trúc Phí Khác Không?",
+   "a": "Các tài khoản Ultima Markets dạng Cent về cơ bản giữ cấu trúc tương tự tài khoản gốc: Standard Cent sử dụng spread và không commission, còn ECN Cent kết hợp spread thấp với commission. Điểm khác biệt chính nằm ở đơn vị cent và quy mô giao dịch nhỏ hơn, phù hợp với trader muốn thử nghiệm bằng vốn thật nhưng hạn chế rủi ro."
+  },
+  {
+   "q": "Spread Ultima Markets Có Cố Định Không?",
+   "a": "Không. Spread Ultima Markets được trình bày trong bài theo dạng thả nổi, vì vậy mức thực tế có thể thay đổi theo thanh khoản, thời điểm giao dịch và biến động thị trường. Mức “từ 0.0 pip” hoặc “từ 1.0 pip” chỉ là mức khởi điểm, không phải spread cố định cho mọi lệnh."
+  },
+  {
+   "q": "Tài Khoản ECN Hay Standard Có Chi Phí Thấp Hơn?",
+   "a": "Không có câu trả lời cố định cho mọi trader. Standard đơn giản vì không tính commission, còn ECN có spread thấp hơn nhưng phát sinh commission. Để so sánh chính xác phí giao dịch Ultima Markets, trader nên cộng spread thực tế, commission và phí giữ lệnh trên cùng sản phẩm và cùng khối lượng giao dịch."
+  }
+ ],
+ "related": [
+  "vao-cac-san-bang-1-1-1-1",
+  "the5ers-review",
+  "quan-ly-rui-ro-trade-quy"
+ ],
+ "alternates": {
+  "vi": "/vi/phi-giao-dich-ultima-markets",
+  "en": "/en/ultima-markets-fees-spread-commission-swap"
+ },
+ "blocks": [
+  "faq",
+  "table",
+  "top-brokers"
+ ],
+ "source": "https://backcom.io/vi/phi-giao-dich-ultima-markets",
+ "listReadingMinutes": 15,
+ "images": [
+  "/assets/img/posts/uploads/2026/09/Spread-Ultima-Market-Thuc-Te-La-Bao-Nhieu-1024x576.webp",
+  "/assets/img/posts/uploads/2026/09/Commision-Tren-Tai-Khoan-ECN-Cach-Tinh-Va-Vi-Du-1024x576.webp",
+  "/assets/img/posts/uploads/2026/09/Phi-Qua-Dem-Swap-Tinh-Khi-Nao-Va-Cach-Giam-1024x576.webp",
+  "/assets/img/posts/uploads/2026/09/Cach-Giam-Phi-Giao-Dich-Ultima-Markets-1024x576.webp",
+  "/assets/img/posts/uploads/2026/01/exness.webp",
+  "/assets/img/posts/uploads/2025/12/xm.webp",
+  "/assets/img/posts/uploads/2025/05/hfm.webp",
+  "/assets/img/posts/uploads/2026/03/idQAXq_VIl_logos.webp",
+  "/assets/img/posts/uploads/2026/08/ICMarkets.webp",
+  "/assets/img/posts/uploads/2026/04/vtmarkets.webp",
+  "/assets/img/posts/uploads/2026/04/ec-markets.webp",
+  "/assets/img/posts/uploads/2025/12/ultima.webp"
+ ],
+ "rating": {
+  "score": 4.7,
+  "count": 3
+ }
+}

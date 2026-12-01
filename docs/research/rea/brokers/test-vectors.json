@@ -1,0 +1,5852 @@
+{
+ "generatedAt": "2026-12-01T04:26:05.707Z",
+ "area": "brokers",
+ "site": "https://backcom.io",
+ "note": "ui-flow expectations are live observations of backcom.io on 2026-12-01; pure-function expectations come from evaluating the verbatim shipped helpers. Rates are data and may change; re-capture data/*.json before comparing rate-dependent flows.",
+ "count": 30,
+ "vectors": [
+  {
+   "id": "TV-001",
+   "kind": "pure-function",
+   "feature": "money format y() — forex calc + crypto calc headline/secondary",
+   "obligation": "BRK-45",
+   "function": "y(value)",
+   "source": "verbatim-code-eval",
+   "cases": [
+    {
+     "input": 0,
+     "expected": "$0.00"
+    },
+    {
+     "input": 0.004,
+     "expected": "$0.00"
+    },
+    {
+     "input": 0.04995,
+     "expected": "$0.05"
+    },
+    {
+     "input": 0.5,
+     "expected": "$0.50"
+    },
+    {
+     "input": 0.796,
+     "expected": "$0.80"
+    },
+    {
+     "input": 1,
+     "expected": "$1"
+    },
+    {
+     "input": 2.5,
+     "expected": "$2.5"
+    },
+    {
+     "input": 7.96,
+     "expected": "$7.96"
+    },
+    {
+     "input": 19.9,
+     "expected": "$19.9"
+    },
+    {
+     "input": 34.7,
+     "expected": "$34.7"
+    },
+    {
+     "input": 979.08,
+     "expected": "$979.08"
+    },
+    {
+     "input": 999.994,
+     "expected": "$999.99"
+    },
+    {
+     "input": 999.995,
+     "expected": "$1,000"
+    },
+    {
+     "input": 1000,
+     "expected": "$1,000"
+    },
+    {
+     "input": 1592,
+     "expected": "$1,592"
+    },
+    {
+     "input": 11749.44,
+     "expected": "$11,749"
+    },
+    {
+     "input": 9552000,
+     "expected": "$9,552,000"
+    }
+   ]
+  },
+  {
+   "id": "TV-002",
+   "kind": "pure-function",
+   "feature": "number format w() — lots display",
+   "obligation": "BRK-45",
+   "function": "w(lots)",
+   "source": "verbatim-code-eval",
+   "cases": [
+    {
+     "input": 0,
+     "expected": "0"
+    },
+    {
+     "input": 0.5,
+     "expected": "0.5"
+    },
+    {
+     "input": 2.5,
+     "expected": "2.5"
+    },
+    {
+     "input": 10,
+     "expected": "10"
+    },
+    {
+     "input": 123,
+     "expected": "123"
+    },
+    {
+     "input": 1000,
+     "expected": "1,000"
+    },
+    {
+     "input": 100000,
+     "expected": "100,000"
+    },
+    {
+     "input": 1.005,
+     "expected": "1.01"
+    },
+    {
+     "input": 2.345,
+     "expected": "2.35"
+    }
+   ]
+  },
+  {
+   "id": "TV-003",
+   "kind": "pure-function",
+   "feature": "money format x() — hub per-lot cells",
+   "obligation": "BRK-45",
+   "function": "x(amount)",
+   "source": "verbatim-code-eval",
+   "cases": [
+    {
+     "input": 7.96,
+     "expected": "$7.96"
+    },
+    {
+     "input": 18,
+     "expected": "$18"
+    },
+    {
+     "input": 18.4,
+     "expected": "$18.4"
+    },
+    {
+     "input": 22.4,
+     "expected": "$22.4"
+    },
+    {
+     "input": 0.0796,
+     "expected": "$0.08"
+    },
+    {
+     "input": 12.8,
+     "expected": "$12.8"
+    },
+    {
+     "input": 38,
+     "expected": "$38"
+    },
+    {
+     "input": 1.005,
+     "expected": "$1"
+    },
+    {
+     "input": 4,
+     "expected": "$4"
+    }
+   ]
+  },
+  {
+   "id": "TV-004",
+   "kind": "pure-function",
+   "feature": "money format p() — hub calculators",
+   "obligation": "BRK-45",
+   "function": "p(amount)",
+   "source": "verbatim-code-eval",
+   "cases": [
+    {
+     "input": 0,
+     "expected": "$0"
+    },
+    {
+     "input": 1,
+     "expected": "$1"
+    },
+    {
+     "input": 2.5,
+     "expected": "$2.5"
+    },
+    {
+     "input": 5,
+     "expected": "$5"
+    },
+    {
+     "input": 62.5,
+     "expected": "$62.5"
+    },
+    {
+     "input": 79.6,
+     "expected": "$79.6"
+    },
+    {
+     "input": 150,
+     "expected": "$150"
+    },
+    {
+     "input": 999.99,
+     "expected": "$999.99"
+    },
+    {
+     "input": 1000,
+     "expected": "$1,000"
+    },
+    {
+     "input": 1592,
+     "expected": "$1,592"
+    },
+    {
+     "input": 25000,
+     "expected": "$25,000"
+    },
+    {
+     "input": 50000000,
+     "expected": "$50,000,000"
+    }
+   ]
+  },
+  {
+   "id": "TV-005",
+   "kind": "pure-function",
+   "feature": "clamp v(e,min,max) — non-finite falls back to min",
+   "obligation": "BRK-13",
+   "function": "v(e,min,max)",
+   "source": "verbatim-code-eval",
+   "cases": [
+    {
+     "input": [
+      123,
+      0,
+      100000
+     ],
+     "expected": 123
+    },
+    {
+     "input": [
+      -5,
+      0,
+      100000
+     ],
+     "expected": 0
+    },
+    {
+     "input": [
+      100001,
+      0,
+      100000
+     ],
+     "expected": 100000
+    },
+    {
+     "input": [
+      "NaN",
+      0,
+      100000
+     ],
+     "expected": 0
+    },
+    {
+     "input": [
+      "Infinity",
+      0,
+      100000
+     ],
+     "expected": 0
+    },
+    {
+     "input": [
+      1.5,
+      0,
+      1
+     ],
+     "expected": 1
+    },
+    {
+     "input": [
+      10000000000000,
+      0,
+      1000000000000
+     ],
+     "expected": 1000000000000
+    }
+   ],
+   "note": "inputs \"NaN\"/\"Infinity\" mean the JS values NaN/Infinity; expected for NaN and Infinity is the min (0)."
+  },
+  {
+   "id": "TV-006",
+   "kind": "pure-function",
+   "feature": "lots slider position --p",
+   "obligation": "BRK-13",
+   "function": "--p for lots",
+   "source": "verbatim-code-eval",
+   "cases": [
+    {
+     "input": 0,
+     "expected": "0%"
+    },
+    {
+     "input": 1,
+     "expected": "0%"
+    },
+    {
+     "input": 2.5,
+     "expected": "0.30060120240480964%"
+    },
+    {
+     "input": 10,
+     "expected": "1.8036072144288577%"
+    },
+    {
+     "input": 50,
+     "expected": "9.819639278557114%"
+    },
+    {
+     "input": 123,
+     "expected": "24.448897795591183%"
+    },
+    {
+     "input": 200,
+     "expected": "39.879759519038075%"
+    },
+    {
+     "input": 500,
+     "expected": "100%"
+    },
+    {
+     "input": 750,
+     "expected": "100%"
+    },
+    {
+     "input": 100000,
+     "expected": "100%"
+    }
+   ]
+  },
+  {
+   "id": "TV-007",
+   "kind": "pure-function",
+   "feature": "crypto quick-pick label",
+   "obligation": "BRK-21",
+   "function": "label(volume)",
+   "source": "verbatim-code-eval",
+   "cases": [
+    {
+     "input": 10000,
+     "expected": "$10K"
+    },
+    {
+     "input": 100000,
+     "expected": "$100K"
+    },
+    {
+     "input": 250000,
+     "expected": "$250K"
+    },
+    {
+     "input": 1000000,
+     "expected": "$1M"
+    },
+    {
+     "input": 2500000,
+     "expected": "$2.5M"
+    },
+    {
+     "input": 10000000,
+     "expected": "$10M"
+    },
+    {
+     "input": 50000000,
+     "expected": "$50M"
+    }
+   ]
+  },
+  {
+   "id": "TV-008",
+   "kind": "pure-function",
+   "feature": "payout frequency rank (compare page)",
+   "obligation": "BRK-51",
+   "function": "a(freq)",
+   "source": "verbatim-code-eval",
+   "cases": [
+    {
+     "input": "Hằng ngày",
+     "expected": 1
+    },
+    {
+     "input": "Đầu tháng",
+     "expected": 3
+    },
+    {
+     "input": "Daily",
+     "expected": 1
+    },
+    {
+     "input": "Monthly",
+     "expected": 3
+    },
+    {
+     "input": "Tức thì",
+     "expected": 0
+    },
+    {
+     "input": "Instant",
+     "expected": 0
+    },
+    {
+     "input": "Real-time",
+     "expected": 0
+    },
+    {
+     "input": "Hằng tuần",
+     "expected": 2
+    },
+    {
+     "input": "Weekly",
+     "expected": 2
+    },
+    {
+     "input": "",
+     "expected": "Infinity"
+    },
+    {
+     "input": "Thứ Hai hằng tuần",
+     "expected": 2
+    },
+    {
+     "input": "Every Monday",
+     "expected": "Infinity"
+    },
+    {
+     "input": "Vài phút sau khi lệnh đóng",
+     "expected": "Infinity"
+    }
+   ]
+  },
+  {
+   "id": "TV-009",
+   "kind": "pure-function",
+   "feature": "cadence wording u() (en)",
+   "obligation": "BRK-42",
+   "function": "u(split)",
+   "source": "verbatim-code-eval",
+   "cases": [
+    {
+     "input": {
+      "pct": 30,
+      "cadence": "weekly",
+      "day": 1
+     },
+     "expected": "every Monday"
+    },
+    {
+     "input": {
+      "pct": 20,
+      "cadence": "hourly",
+      "day": null
+     },
+     "expected": "hourly"
+    },
+    {
+     "input": {
+      "pct": 60,
+      "cadence": "instant",
+      "day": null
+     },
+     "expected": "instant"
+    },
+    {
+     "input": {
+      "pct": 20,
+      "cadence": "weekly",
+      "day": null
+     },
+     "expected": "weekly"
+    },
+    {
+     "input": {
+      "pct": 10,
+      "cadence": "monthly",
+      "day": null
+     },
+     "expected": "monthly"
+    }
+   ]
+  },
+  {
+   "id": "TV-010",
+   "kind": "pure-function",
+   "feature": "count-up easing (380 ms, easeOutCubic)",
+   "obligation": "BRK-17",
+   "function": "value(from,to,elapsedMs)",
+   "source": "verbatim-code-eval",
+   "cases": [
+    {
+     "input": [
+      79.6,
+      1592,
+      0
+     ],
+     "expected": 79.6
+    },
+    {
+     "input": [
+      79.6,
+      1592,
+      95
+     ],
+     "expected": 953.9562500000001
+    },
+    {
+     "input": [
+      79.6,
+      1592,
+      190
+     ],
+     "expected": 1402.95
+    },
+    {
+     "input": [
+      79.6,
+      1592,
+      285
+     ],
+     "expected": 1568.36875
+    },
+    {
+     "input": [
+      79.6,
+      1592,
+      380
+     ],
+     "expected": 1592
+    },
+    {
+     "input": [
+      79.6,
+      1592,
+      500
+     ],
+     "expected": 1592
+    }
+   ]
+  },
+  {
+   "id": "TV-011",
+   "kind": "formula",
+   "feature": "forex calc monthly/yearly from rate table (vi exness)",
+   "obligation": "BRK-14",
+   "source": "data/vi_broker_exness.json + verbatim y()",
+   "formula": "month = y(lots * cells[tier]); year = \"≈ \" + y(12 * lots * cells[tier])",
+   "cases": [
+    {
+     "input": {
+      "tier": "standard",
+      "symbol": "XAUUSD",
+      "lots": 10
+     },
+     "expected": {
+      "rate": 7.96,
+      "month": "$79.6",
+      "year": "≈ $955.2"
+     }
+    },
+    {
+     "input": {
+      "tier": "pro",
+      "symbol": "EURUSD",
+      "lots": 10
+     },
+     "expected": {
+      "rate": 1.49,
+      "month": "$14.9",
+      "year": "≈ $178.8"
+     }
+    },
+    {
+     "input": {
+      "tier": "raw",
+      "symbol": "EURUSD",
+      "lots": 10
+     },
+     "expected": {
+      "rate": 0.87,
+      "month": "$8.7",
+      "year": "≈ $104.4"
+     }
+    },
+    {
+     "input": {
+      "tier": "standard_cent",
+      "symbol": "XAUUSD",
+      "lots": 10
+     },
+     "expected": {
+      "rate": 0.0796,
+      "month": "$0.80",
+      "year": "≈ $9.55"
+     }
+    },
+    {
+     "input": {
+      "tier": "standard",
+      "symbol": "XAGUSD",
+      "lots": 123
+     },
+     "expected": {
+      "rate": 34,
+      "month": "$4,182",
+      "year": "≈ $50,184"
+     }
+    },
+    {
+     "input": {
+      "tier": "standard_cent",
+      "symbol": "GBPUSD",
+      "lots": 7
+     },
+     "expected": {
+      "rate": 0.039900000000000005,
+      "month": "$0.28",
+      "year": "≈ $3.35"
+     }
+    }
+   ]
+  },
+  {
+   "id": "TV-012",
+   "kind": "ui-flow",
+   "feature": "forex RebateCalc",
+   "page": "/vi/broker/exness",
+   "obligation": "BRK-13,BRK-14,BRK-16",
+   "source": "measure/observed.json#vi-exness (live, 2026-12-01T03:43:21.793Z, reducedMotion=reduce)",
+   "driver": "root=.bk4-calc; chip \"N lot\"=.bk4-chip-btn; lots=input.bk4-num (fill); range=input[type=range] (set value + input event); tier/symbol=button[role=combobox] then .bk4-menu[data-open] .bk4-opt (or .bk4-seg-btn when segmented); cmp=.bk4-cmpbar nth",
+   "initial": {
+    "tier": "Standard",
+    "symbol": "Vàng (XAU/USD)",
+    "lotsInput": "10",
+    "range": "10",
+    "rangeP": "1.8036072144288577%",
+    "bubble": "10 lot",
+    "month": "$79.6",
+    "year": "≈ $955.2 mỗi năm",
+    "formula": "10 lot × $7.96/lot · Vàng (XAU/USD)",
+    "none": null,
+    "chipsPressed": [
+     "10 lot"
+    ],
+    "cmp": [
+     {
+      "text": "Standard $79.6",
+      "pressed": true,
+      "fill": "scaleX(1)"
+     },
+     {
+      "text": "Pro $34.7",
+      "pressed": false,
+      "fill": "scaleX(0.43593)"
+     },
+     {
+      "text": "Raw Spread & Zero $30",
+      "pressed": false,
+      "fill": "scaleX(0.376884)"
+     },
+     {
+      "text": "Standard Cent $0.80",
+      "pressed": false,
+      "fill": "scaleX(0.01)"
+     }
+    ]
+   },
+   "tierOptions": [
+    {
+     "text": "Standard $7.96/lot",
+     "selected": "true",
+     "hot": true
+    },
+    {
+     "text": "Pro $3.47/lot",
+     "selected": "false",
+     "hot": false
+    },
+    {
+     "text": "Raw Spread & Zero $3/lot",
+     "selected": "false",
+     "hot": false
+    },
+    {
+     "text": "Standard Cent $0.08/lot",
+     "selected": "false",
+     "hot": false
+    }
+   ],
+   "symbolOptions": [
+    {
+     "text": "Vàng (XAU/USD) $7.96/lot",
+     "selected": "true",
+     "hot": false
+    },
+    {
+     "text": "Bạc (XAG/USD) $34/lot",
+     "selected": "false",
+     "hot": false
+    },
+    {
+     "text": "Dầu WTI (USOIL) $5.6/lot",
+     "selected": "false",
+     "hot": false
+    },
+    {
+     "text": "Dầu Brent (UKOIL) $6.8/lot",
+     "selected": "false",
+     "hot": false
+    },
+    {
+     "text": "Bitcoin (BTC/USD) $2.55/lot",
+     "selected": "false",
+     "hot": false
+    },
+    {
+     "text": "Ethereum (ETH/USD) $0.40/lot",
+     "selected": "false",
+     "hot": false
+    },
+    {
+     "text": "EUR/USD $3.2/lot",
+     "selected": "false",
+     "hot": false
+    },
+    {
+     "text": "GBP/USD $3.99/lot",
+     "selected": "false",
+     "hot": false
+    },
+    {
+     "text": "AUD/USD $3.6/lot",
+     "selected": "false",
+     "hot": false
+    },
+    {
+     "text": "USD/JPY $2.64/lot",
+     "selected": "false",
+     "hot": false
+    },
+    {
+     "text": "USD/CAD $4.48/lot",
+     "selected": "false",
+     "hot": false
+    },
+    {
+     "text": "USD/CHF $6.17/lot",
+     "selected": "false",
+     "hot": false
+    },
+    {
+     "text": "NZD/USD $5.6/lot",
+     "selected": "false",
+     "hot": false
+    }
+   ],
+   "cta": {
+    "href": "https://go.backcom.io/exness?utm_source=web-vi&utm_medium=broker_hero&utm_campaign=broker-exness",
+    "target": "_blank",
+    "rel": "nofollow noopener sponsored",
+    "text": "Nhận Hoàn Phí Ngay"
+   },
+   "steps": [
+    {
+     "input": {
+      "chip": 50
+     },
+     "expected": {
+      "tier": "Standard",
+      "symbol": "Vàng (XAU/USD)",
+      "lotsInput": "50",
+      "range": "50",
+      "rangeP": "9.819639278557114%",
+      "bubble": "50 lot",
+      "month": "$398",
+      "year": "≈ $4,776 mỗi năm",
+      "formula": "50 lot × $7.96/lot · Vàng (XAU/USD)",
+      "none": null,
+      "chipsPressed": [
+       "50 lot"
+      ],
+      "cmp": [
+       {
+        "text": "Standard $398",
+        "pressed": true,
+        "fill": "scaleX(1)"
+       },
+       {
+        "text": "Pro $173.5",
+        "pressed": false,
+        "fill": "scaleX(0.43593)"
+       },
+       {
+        "text": "Raw Spread & Zero $150",
+        "pressed": false,
+        "fill": "scaleX(0.376884)"
+       },
+       {
+        "text": "Standard Cent $3.98",
+        "pressed": false,
+        "fill": "scaleX(0.01)"
+       }
+      ]
+     }
+    },
+    {
+     "input": {
+      "chip": 200
+     },
+     "expected": {
+      "tier": "Standard",
+      "symbol": "Vàng (XAU/USD)",
+      "lotsInput": "200",
+      "range": "200",
+      "rangeP": "39.879759519038075%",
+      "bubble": "200 lot",
+      "month": "$1,592",
+      "year": "≈ $19,104 mỗi năm",
+      "formula": "200 lot × $7.96/lot · Vàng (XAU/USD)",
+      "none": null,
+      "chipsPressed": [
+       "200 lot"
+      ],
+      "cmp": [
+       {
+        "text": "Standard $1,592",
+        "pressed": true,
+        "fill": "scaleX(1)"
+       },
+       {
+        "text": "Pro $694",
+        "pressed": false,
+        "fill": "scaleX(0.43593)"
+       },
+       {
+        "text": "Raw Spread & Zero $600",
+        "pressed": false,
+        "fill": "scaleX(0.376884)"
+       },
+       {
+        "text": "Standard Cent $15.92",
+        "pressed": false,
+        "fill": "scaleX(0.01)"
+       }
+      ]
+     }
+    },
+    {
+     "input": {
+      "lots": 123
+     },
+     "expected": {
+      "tier": "Standard",
+      "symbol": "Vàng (XAU/USD)",
+      "lotsInput": "123",
+      "range": "123",
+      "rangeP": "24.448897795591183%",
+      "bubble": "123 lot",
+      "month": "$979.08",
+      "year": "≈ $11,749 mỗi năm",
+      "formula": "123 lot × $7.96/lot · Vàng (XAU/USD)",
+      "none": null,
+      "chipsPressed": [],
+      "cmp": [
+       {
+        "text": "Standard $979.08",
+        "pressed": true,
+        "fill": "scaleX(1)"
+       },
+       {
+        "text": "Pro $426.81",
+        "pressed": false,
+        "fill": "scaleX(0.43593)"
+       },
+       {
+        "text": "Raw Spread & Zero $369",
+        "pressed": false,
+        "fill": "scaleX(0.376884)"
+       },
+       {
+        "text": "Standard Cent $9.79",
+        "pressed": false,
+        "fill": "scaleX(0.01)"
+       }
+      ]
+     }
+    },
+    {
+     "input": {
+      "lots": 0
+     },
+     "expected": {
+      "tier": "Standard",
+      "symbol": "Vàng (XAU/USD)",
+      "lotsInput": "0",
+      "range": "1",
+      "rangeP": "0%",
+      "bubble": "0 lot",
+      "month": "$0.00",
+      "year": "≈ $0.00 mỗi năm",
+      "formula": "0 lot × $7.96/lot · Vàng (XAU/USD)",
+      "none": null,
+      "chipsPressed": [],
+      "cmp": [
+       {
+        "text": "Standard $0.00",
+        "pressed": true,
+        "fill": "scaleX(1)"
+       },
+       {
+        "text": "Pro $0.00",
+        "pressed": false,
+        "fill": "scaleX(0.43593)"
+       },
+       {
+        "text": "Raw Spread & Zero $0.00",
+        "pressed": false,
+        "fill": "scaleX(0.376884)"
+       },
+       {
+        "text": "Standard Cent $0.00",
+        "pressed": false,
+        "fill": "scaleX(0.01)"
+       }
+      ]
+     }
+    },
+    {
+     "input": {
+      "lots": -5
+     },
+     "expected": {
+      "tier": "Standard",
+      "symbol": "Vàng (XAU/USD)",
+      "lotsInput": "0",
+      "range": "1",
+      "rangeP": "0%",
+      "bubble": "0 lot",
+      "month": "$0.00",
+      "year": "≈ $0.00 mỗi năm",
+      "formula": "0 lot × $7.96/lot · Vàng (XAU/USD)",
+      "none": null,
+      "chipsPressed": [],
+      "cmp": [
+       {
+        "text": "Standard $0.00",
+        "pressed": true,
+        "fill": "scaleX(1)"
+       },
+       {
+        "text": "Pro $0.00",
+        "pressed": false,
+        "fill": "scaleX(0.43593)"
+       },
+       {
+        "text": "Raw Spread & Zero $0.00",
+        "pressed": false,
+        "fill": "scaleX(0.376884)"
+       },
+       {
+        "text": "Standard Cent $0.00",
+        "pressed": false,
+        "fill": "scaleX(0.01)"
+       }
+      ]
+     }
+    },
+    {
+     "input": {
+      "lots": 100001
+     },
+     "expected": {
+      "tier": "Standard",
+      "symbol": "Vàng (XAU/USD)",
+      "lotsInput": "100000",
+      "range": "500",
+      "rangeP": "100%",
+      "bubble": "100,000 lot",
+      "month": "$796,000",
+      "year": "≈ $9,552,000 mỗi năm",
+      "formula": "100,000 lot × $7.96/lot · Vàng (XAU/USD)",
+      "none": null,
+      "chipsPressed": [],
+      "cmp": [
+       {
+        "text": "Standard $796,000",
+        "pressed": true,
+        "fill": "scaleX(1)"
+       },
+       {
+        "text": "Pro $347,000",
+        "pressed": false,
+        "fill": "scaleX(0.43593)"
+       },
+       {
+        "text": "Raw Spread & Zero $300,000",
+        "pressed": false,
+        "fill": "scaleX(0.376884)"
+       },
+       {
+        "text": "Standard Cent $7,960",
+        "pressed": false,
+        "fill": "scaleX(0.01)"
+       }
+      ]
+     }
+    },
+    {
+     "input": {
+      "lots": 2.5
+     },
+     "expected": {
+      "tier": "Standard",
+      "symbol": "Vàng (XAU/USD)",
+      "lotsInput": "2.5",
+      "range": "3",
+      "rangeP": "0.30060120240480964%",
+      "bubble": "2.5 lot",
+      "month": "$19.9",
+      "year": "≈ $238.8 mỗi năm",
+      "formula": "2.5 lot × $7.96/lot · Vàng (XAU/USD)",
+      "none": null,
+      "chipsPressed": [],
+      "cmp": [
+       {
+        "text": "Standard $19.9",
+        "pressed": true,
+        "fill": "scaleX(1)"
+       },
+       {
+        "text": "Pro $8.68",
+        "pressed": false,
+        "fill": "scaleX(0.43593)"
+       },
+       {
+        "text": "Raw Spread & Zero $7.5",
+        "pressed": false,
+        "fill": "scaleX(0.376884)"
+       },
+       {
+        "text": "Standard Cent $0.20",
+        "pressed": false,
+        "fill": "scaleX(0.01)"
+       }
+      ]
+     }
+    },
+    {
+     "input": {
+      "lots": 750
+     },
+     "expected": {
+      "tier": "Standard",
+      "symbol": "Vàng (XAU/USD)",
+      "lotsInput": "750",
+      "range": "500",
+      "rangeP": "100%",
+      "bubble": "750 lot",
+      "month": "$5,970",
+      "year": "≈ $71,640 mỗi năm",
+      "formula": "750 lot × $7.96/lot · Vàng (XAU/USD)",
+      "none": null,
+      "chipsPressed": [],
+      "cmp": [
+       {
+        "text": "Standard $5,970",
+        "pressed": true,
+        "fill": "scaleX(1)"
+       },
+       {
+        "text": "Pro $2,603",
+        "pressed": false,
+        "fill": "scaleX(0.43593)"
+       },
+       {
+        "text": "Raw Spread & Zero $2,250",
+        "pressed": false,
+        "fill": "scaleX(0.376884)"
+       },
+       {
+        "text": "Standard Cent $59.7",
+        "pressed": false,
+        "fill": "scaleX(0.01)"
+       }
+      ]
+     }
+    },
+    {
+     "input": {
+      "range": 500
+     },
+     "expected": {
+      "tier": "Standard",
+      "symbol": "Vàng (XAU/USD)",
+      "lotsInput": "750",
+      "range": "500",
+      "rangeP": "100%",
+      "bubble": "750 lot",
+      "month": "$5,970",
+      "year": "≈ $71,640 mỗi năm",
+      "formula": "750 lot × $7.96/lot · Vàng (XAU/USD)",
+      "none": null,
+      "chipsPressed": [],
+      "cmp": [
+       {
+        "text": "Standard $5,970",
+        "pressed": true,
+        "fill": "scaleX(1)"
+       },
+       {
+        "text": "Pro $2,603",
+        "pressed": false,
+        "fill": "scaleX(0.43593)"
+       },
+       {
+        "text": "Raw Spread & Zero $2,250",
+        "pressed": false,
+        "fill": "scaleX(0.376884)"
+       },
+       {
+        "text": "Standard Cent $59.7",
+        "pressed": false,
+        "fill": "scaleX(0.01)"
+       }
+      ]
+     }
+    },
+    {
+     "input": {
+      "range": 1
+     },
+     "expected": {
+      "tier": "Standard",
+      "symbol": "Vàng (XAU/USD)",
+      "lotsInput": "1",
+      "range": "1",
+      "rangeP": "0%",
+      "bubble": "1 lot",
+      "month": "$7.96",
+      "year": "≈ $95.52 mỗi năm",
+      "formula": "1 lot × $7.96/lot · Vàng (XAU/USD)",
+      "none": null,
+      "chipsPressed": [],
+      "cmp": [
+       {
+        "text": "Standard $7.96",
+        "pressed": true,
+        "fill": "scaleX(1)"
+       },
+       {
+        "text": "Pro $3.47",
+        "pressed": false,
+        "fill": "scaleX(0.43593)"
+       },
+       {
+        "text": "Raw Spread & Zero $3",
+        "pressed": false,
+        "fill": "scaleX(0.376884)"
+       },
+       {
+        "text": "Standard Cent $0.08",
+        "pressed": false,
+        "fill": "scaleX(0.01)"
+       }
+      ]
+     }
+    },
+    {
+     "input": {
+      "lots": 10,
+      "tier": "Pro"
+     },
+     "expected": {
+      "tier": "Pro",
+      "symbol": "Vàng (XAU/USD)",
+      "lotsInput": "10",
+      "range": "10",
+      "rangeP": "1.8036072144288577%",
+      "bubble": "10 lot",
+      "month": "$34.7",
+      "year": "≈ $416.4 mỗi năm",
+      "formula": "10 lot × $3.47/lot · Vàng (XAU/USD)",
+      "none": null,
+      "chipsPressed": [
+       "10 lot"
+      ],
+      "cmp": [
+       {
+        "text": "Standard $79.6",
+        "pressed": false,
+        "fill": "scaleX(1)"
+       },
+       {
+        "text": "Pro $34.7",
+        "pressed": true,
+        "fill": "scaleX(0.43593)"
+       },
+       {
+        "text": "Raw Spread & Zero $30",
+        "pressed": false,
+        "fill": "scaleX(0.376884)"
+       },
+       {
+        "text": "Standard Cent $0.80",
+        "pressed": false,
+        "fill": "scaleX(0.01)"
+       }
+      ]
+     }
+    },
+    {
+     "input": {
+      "symbol": "EUR/USD"
+     },
+     "expected": {
+      "tier": "Pro",
+      "symbol": "EUR/USD",
+      "lotsInput": "10",
+      "range": "10",
+      "rangeP": "1.8036072144288577%",
+      "bubble": "10 lot",
+      "month": "$14.9",
+      "year": "≈ $178.8 mỗi năm",
+      "formula": "10 lot × $1.49/lot · EUR/USD",
+      "none": null,
+      "chipsPressed": [
+       "10 lot"
+      ],
+      "cmp": [
+       {
+        "text": "Standard $32",
+        "pressed": false,
+        "fill": "scaleX(1)"
+       },
+       {
+        "text": "Pro $14.9",
+        "pressed": true,
+        "fill": "scaleX(0.465625)"
+       },
+       {
+        "text": "Raw Spread & Zero $8.7",
+        "pressed": false,
+        "fill": "scaleX(0.271875)"
+       },
+       {
+        "text": "Standard Cent $0.32",
+        "pressed": false,
+        "fill": "scaleX(0.01)"
+       }
+      ]
+     }
+    },
+    {
+     "input": {
+      "cmp": 2
+     },
+     "expected": {
+      "tier": "Raw Spread & Zero",
+      "symbol": "EUR/USD",
+      "lotsInput": "10",
+      "range": "10",
+      "rangeP": "1.8036072144288577%",
+      "bubble": "10 lot",
+      "month": "$8.7",
+      "year": "≈ $104.4 mỗi năm",
+      "formula": "10 lot × $0.87/lot · EUR/USD",
+      "none": null,
+      "chipsPressed": [
+       "10 lot"
+      ],
+      "cmp": [
+       {
+        "text": "Standard $32",
+        "pressed": false,
+        "fill": "scaleX(1)"
+       },
+       {
+        "text": "Pro $14.9",
+        "pressed": false,
+        "fill": "scaleX(0.465625)"
+       },
+       {
+        "text": "Raw Spread & Zero $8.7",
+        "pressed": true,
+        "fill": "scaleX(0.271875)"
+       },
+       {
+        "text": "Standard Cent $0.32",
+        "pressed": false,
+        "fill": "scaleX(0.01)"
+       }
+      ]
+     }
+    },
+    {
+     "input": {
+      "tier": "Standard Cent",
+      "symbol": "Vàng"
+     },
+     "expected": {
+      "tier": "Standard Cent",
+      "symbol": "Vàng (XAU/USD)",
+      "lotsInput": "10",
+      "range": "10",
+      "rangeP": "1.8036072144288577%",
+      "bubble": "10 lot",
+      "month": "$0.80",
+      "year": "≈ $9.55 mỗi năm",
+      "formula": "10 lot × $0.08/lot · Vàng (XAU/USD)",
+      "none": null,
+      "chipsPressed": [
+       "10 lot"
+      ],
+      "cmp": [
+       {
+        "text": "Standard $79.6",
+        "pressed": false,
+        "fill": "scaleX(1)"
+       },
+       {
+        "text": "Pro $34.7",
+        "pressed": false,
+        "fill": "scaleX(0.43593)"
+       },
+       {
+        "text": "Raw Spread & Zero $30",
+        "pressed": false,
+        "fill": "scaleX(0.376884)"
+       },
+       {
+        "text": "Standard Cent $0.80",
+        "pressed": true,
+        "fill": "scaleX(0.01)"
+       }
+      ]
+     }
+    },
+    {
+     "input": {
+      "lots": 1000
+     },
+     "expected": {
+      "tier": "Standard Cent",
+      "symbol": "Vàng (XAU/USD)",
+      "lotsInput": "1000",
+      "range": "500",
+      "rangeP": "100%",
+      "bubble": "1,000 lot",
+      "month": "$79.6",
+      "year": "≈ $955.2 mỗi năm",
+      "formula": "1,000 lot × $0.08/lot · Vàng (XAU/USD)",
+      "none": null,
+      "chipsPressed": [],
+      "cmp": [
+       {
+        "text": "Standard $7,960",
+        "pressed": false,
+        "fill": "scaleX(1)"
+       },
+       {
+        "text": "Pro $3,470",
+        "pressed": false,
+        "fill": "scaleX(0.43593)"
+       },
+       {
+        "text": "Raw Spread & Zero $3,000",
+        "pressed": false,
+        "fill": "scaleX(0.376884)"
+       },
+       {
+        "text": "Standard Cent $79.6",
+        "pressed": true,
+        "fill": "scaleX(0.01)"
+       }
+      ]
+     }
+    },
+    {
+     "input": {
+      "lots": 0.5
+     },
+     "expected": {
+      "tier": "Standard Cent",
+      "symbol": "Vàng (XAU/USD)",
+      "lotsInput": "0.5",
+      "range": "1",
+      "rangeP": "0%",
+      "bubble": "0.5 lot",
+      "month": "$0.04",
+      "year": "≈ $0.48 mỗi năm",
+      "formula": "0.5 lot × $0.08/lot · Vàng (XAU/USD)",
+      "none": null,
+      "chipsPressed": [],
+      "cmp": [
+       {
+        "text": "Standard $3.98",
+        "pressed": false,
+        "fill": "scaleX(1)"
+       },
+       {
+        "text": "Pro $1.74",
+        "pressed": false,
+        "fill": "scaleX(0.43593)"
+       },
+       {
+        "text": "Raw Spread & Zero $1.5",
+        "pressed": false,
+        "fill": "scaleX(0.376884)"
+       },
+       {
+        "text": "Standard Cent $0.04",
+        "pressed": true,
+        "fill": "scaleX(0.01)"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "TV-013",
+   "kind": "ui-flow",
+   "feature": "forex RebateCalc",
+   "page": "/en/broker/xm",
+   "obligation": "BRK-11,BRK-14",
+   "source": "measure/observed.json#en-xm (live, 2026-12-01T03:54:19.423Z, reducedMotion=reduce)",
+   "driver": "root=.bk4-calc; chip \"N lot\"=.bk4-chip-btn; lots=input.bk4-num (fill); range=input[type=range] (set value + input event); tier/symbol=button[role=combobox] then .bk4-menu[data-open] .bk4-opt (or .bk4-seg-btn when segmented); cmp=.bk4-cmpbar nth",
+   "initial": {
+    "tier": "Standard / Standard Micro",
+    "symbol": "Gold (XAU/USD)",
+    "lotsInput": "10",
+    "range": "10",
+    "rangeP": "1.8036072144288577%",
+    "bubble": "10 lot",
+    "month": "$180",
+    "year": "≈ $2,160 a year",
+    "formula": "10 lot × $18/lot · Gold (XAU/USD)",
+    "none": null,
+    "chipsPressed": [
+     "10 lot"
+    ],
+    "cmp": [
+     {
+      "text": "Standard / Standard Micro $180",
+      "pressed": true,
+      "fill": "scaleX(1)"
+     },
+     {
+      "text": "Ultra Low / Micro Ultra Low $90",
+      "pressed": false,
+      "fill": "scaleX(0.5)"
+     }
+    ]
+   },
+   "tierOptions": [
+    {
+     "text": "Standard / Standard Micro $18/lot",
+     "selected": "true",
+     "hot": true
+    },
+    {
+     "text": "Ultra Low / Micro Ultra Low $9/lot",
+     "selected": "false",
+     "hot": false
+    }
+   ],
+   "symbolOptions": [
+    {
+     "text": "Gold (XAU/USD) $18/lot",
+     "selected": "true",
+     "hot": false
+    },
+    {
+     "text": "Silver (XAG/USD) $81/lot",
+     "selected": "false",
+     "hot": false
+    },
+    {
+     "text": "EUR/USD $8.1/lot",
+     "selected": "false",
+     "hot": false
+    },
+    {
+     "text": "GBP/USD $9.1/lot",
+     "selected": "false",
+     "hot": false
+    },
+    {
+     "text": "USD/JPY $8.1/lot",
+     "selected": "false",
+     "hot": false
+    },
+    {
+     "text": "AUD/USD $8.1/lot",
+     "selected": "false",
+     "hot": false
+    },
+    {
+     "text": "USD/CAD $8.1/lot",
+     "selected": "false",
+     "hot": false
+    },
+    {
+     "text": "NZD/USD $9/lot",
+     "selected": "false",
+     "hot": false
+    },
+    {
+     "text": "Bitcoin (BTC/USD) $18/lot",
+     "selected": "false",
+     "hot": false
+    },
+    {
+     "text": "Ethereum (ETH/USD) $1.31/lot",
+     "selected": "false",
+     "hot": false
+    }
+   ],
+   "cta": {
+    "href": "https://go.backcom.io/xm?utm_source=web-en&utm_medium=broker_hero&utm_campaign=broker-xm",
+    "target": "_blank",
+    "rel": "nofollow noopener sponsored",
+    "text": "Get Rebate Now"
+   },
+   "steps": [
+    {
+     "input": {
+      "chip": 50
+     },
+     "expected": {
+      "tier": "Standard / Standard Micro",
+      "symbol": "Gold (XAU/USD)",
+      "lotsInput": "50",
+      "range": "50",
+      "rangeP": "9.819639278557114%",
+      "bubble": "50 lot",
+      "month": "$900",
+      "year": "≈ $10,800 a year",
+      "formula": "50 lot × $18/lot · Gold (XAU/USD)",
+      "none": null,
+      "chipsPressed": [
+       "50 lot"
+      ],
+      "cmp": [
+       {
+        "text": "Standard / Standard Micro $900",
+        "pressed": true,
+        "fill": "scaleX(1)"
+       },
+       {
+        "text": "Ultra Low / Micro Ultra Low $450",
+        "pressed": false,
+        "fill": "scaleX(0.5)"
+       }
+      ]
+     }
+    },
+    {
+     "input": {
+      "tier": "Ultra"
+     },
+     "expected": {
+      "tier": "Ultra Low / Micro Ultra Low",
+      "symbol": "Gold (XAU/USD)",
+      "lotsInput": "50",
+      "range": "50",
+      "rangeP": "9.819639278557114%",
+      "bubble": "50 lot",
+      "month": "$450",
+      "year": "≈ $5,400 a year",
+      "formula": "50 lot × $9/lot · Gold (XAU/USD)",
+      "none": null,
+      "chipsPressed": [
+       "50 lot"
+      ],
+      "cmp": [
+       {
+        "text": "Standard / Standard Micro $900",
+        "pressed": false,
+        "fill": "scaleX(1)"
+       },
+       {
+        "text": "Ultra Low / Micro Ultra Low $450",
+        "pressed": true,
+        "fill": "scaleX(0.5)"
+       }
+      ]
+     }
+    },
+    {
+     "input": {
+      "symbol": "EUR/USD"
+     },
+     "expected": {
+      "tier": "Ultra Low / Micro Ultra Low",
+      "symbol": "EUR/USD",
+      "lotsInput": "50",
+      "range": "50",
+      "rangeP": "9.819639278557114%",
+      "bubble": "50 lot",
+      "month": "$157.5",
+      "year": "≈ $1,890 a year",
+      "formula": "50 lot × $3.15/lot · EUR/USD",
+      "none": null,
+      "chipsPressed": [
+       "50 lot"
+      ],
+      "cmp": [
+       {
+        "text": "Standard / Standard Micro $405",
+        "pressed": false,
+        "fill": "scaleX(1)"
+       },
+       {
+        "text": "Ultra Low / Micro Ultra Low $157.5",
+        "pressed": true,
+        "fill": "scaleX(0.388889)"
+       }
+      ]
+     }
+    },
+    {
+     "input": {
+      "cmp": 0
+     },
+     "expected": {
+      "tier": "Standard / Standard Micro",
+      "symbol": "EUR/USD",
+      "lotsInput": "50",
+      "range": "50",
+      "rangeP": "9.819639278557114%",
+      "bubble": "50 lot",
+      "month": "$405",
+      "year": "≈ $4,860 a year",
+      "formula": "50 lot × $8.1/lot · EUR/USD",
+      "none": null,
+      "chipsPressed": [
+       "50 lot"
+      ],
+      "cmp": [
+       {
+        "text": "Standard / Standard Micro $405",
+        "pressed": true,
+        "fill": "scaleX(1)"
+       },
+       {
+        "text": "Ultra Low / Micro Ultra Low $157.5",
+        "pressed": false,
+        "fill": "scaleX(0.388889)"
+       }
+      ]
+     }
+    },
+    {
+     "input": {
+      "lots": 7
+     },
+     "expected": {
+      "tier": "Standard / Standard Micro",
+      "symbol": "EUR/USD",
+      "lotsInput": "7",
+      "range": "7",
+      "rangeP": "1.2024048096192386%",
+      "bubble": "7 lot",
+      "month": "$56.7",
+      "year": "≈ $680.4 a year",
+      "formula": "7 lot × $8.1/lot · EUR/USD",
+      "none": null,
+      "chipsPressed": [],
+      "cmp": [
+       {
+        "text": "Standard / Standard Micro $56.7",
+        "pressed": true,
+        "fill": "scaleX(1)"
+       },
+       {
+        "text": "Ultra Low / Micro Ultra Low $22.05",
+        "pressed": false,
+        "fill": "scaleX(0.388889)"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "TV-014",
+   "kind": "ui-flow",
+   "feature": "forex RebateCalc",
+   "page": "/vi/broker/hfm",
+   "obligation": "BRK-15",
+   "source": "measure/observed.json#vi-hfm (live, 2026-12-01T03:44:43.871Z, reducedMotion=reduce)",
+   "driver": "root=.bk4-calc; chip \"N lot\"=.bk4-chip-btn; lots=input.bk4-num (fill); range=input[type=range] (set value + input event); tier/symbol=button[role=combobox] then .bk4-menu[data-open] .bk4-opt (or .bk4-seg-btn when segmented); cmp=.bk4-cmpbar nth",
+   "initial": {
+    "tier": "Link Markup 1 (spread SP43)",
+    "symbol": "Vàng (XAU/USD)",
+    "lotsInput": "10",
+    "range": "10",
+    "rangeP": "1.8036072144288577%",
+    "bubble": "10 lot",
+    "month": "$180",
+    "year": "≈ $2,160 mỗi năm",
+    "formula": "10 lot × $18/lot · Vàng (XAU/USD)",
+    "none": null,
+    "chipsPressed": [
+     "10 lot"
+    ],
+    "cmp": [
+     {
+      "text": "Link Markup 1 (spread SP43) $180",
+      "pressed": true,
+      "fill": "scaleX(1)"
+     },
+     {
+      "text": "Premium $120",
+      "pressed": false,
+      "fill": "scaleX(0.666667)"
+     },
+     {
+      "text": "Zero $56",
+      "pressed": false,
+      "fill": "scaleX(0.311111)"
+     },
+     {
+      "text": "Pro $56",
+      "pressed": false,
+      "fill": "scaleX(0.311111)"
+     }
+    ]
+   },
+   "tierOptions": [
+    {
+     "text": "Link Markup 1 (spread SP43) $18/lot",
+     "selected": "true",
+     "hot": true
+    },
+    {
+     "text": "Premium $12/lot",
+     "selected": "false",
+     "hot": false
+    },
+    {
+     "text": "Zero $5.6/lot",
+     "selected": "false",
+     "hot": false
+    },
+    {
+     "text": "Pro $5.6/lot",
+     "selected": "false",
+     "hot": false
+    }
+   ],
+   "symbolOptions": [
+    {
+     "text": "Vàng (XAU/USD) $18/lot",
+     "selected": "true",
+     "hot": false
+    },
+    {
+     "text": "Bạc (XAG/USD) —",
+     "selected": "false",
+     "hot": false
+    },
+    {
+     "text": "EUR/USD —",
+     "selected": "false",
+     "hot": false
+    },
+    {
+     "text": "GBP/USD —",
+     "selected": "false",
+     "hot": false
+    },
+    {
+     "text": "USD/JPY —",
+     "selected": "false",
+     "hot": false
+    },
+    {
+     "text": "AUD/USD —",
+     "selected": "false",
+     "hot": false
+    },
+    {
+     "text": "USD/CAD —",
+     "selected": "false",
+     "hot": false
+    },
+    {
+     "text": "Bitcoin (BTC/USD) —",
+     "selected": "false",
+     "hot": false
+    }
+   ],
+   "cta": {
+    "href": "https://go.backcom.io/hfmmarkup?utm_source=web-vi&utm_medium=broker_popup&utm_campaign=broker-hfm",
+    "target": "_blank",
+    "rel": "nofollow noopener sponsored",
+    "text": "Nhận Hoàn Phí Ngay"
+   },
+   "steps": [
+    {
+     "input": {
+      "symbol": "Bạc"
+     },
+     "expected": {
+      "tier": "Link Markup 1 (spread SP43)",
+      "symbol": "Bạc (XAG/USD)",
+      "lotsInput": "10",
+      "range": "10",
+      "rangeP": "1.8036072144288577%",
+      "bubble": "10 lot",
+      "month": null,
+      "year": null,
+      "formula": null,
+      "none": "Mã này không có ở loại tài khoản đã chọn — hãy đổi loại tài khoản khác.",
+      "chipsPressed": [
+       "10 lot"
+      ],
+      "cmp": [
+       {
+        "text": "Premium $96",
+        "pressed": false,
+        "fill": "scaleX(1)"
+       },
+       {
+        "text": "Zero $56",
+        "pressed": false,
+        "fill": "scaleX(0.583333)"
+       },
+       {
+        "text": "Pro $56",
+        "pressed": false,
+        "fill": "scaleX(0.583333)"
+       }
+      ]
+     }
+    },
+    {
+     "input": {
+      "tier": "Premium"
+     },
+     "expected": {
+      "tier": "Premium",
+      "symbol": "Bạc (XAG/USD)",
+      "lotsInput": "10",
+      "range": "10",
+      "rangeP": "1.8036072144288577%",
+      "bubble": "10 lot",
+      "month": "$96",
+      "year": "≈ $1,152 mỗi năm",
+      "formula": "10 lot × $9.6/lot · Bạc (XAG/USD)",
+      "none": null,
+      "chipsPressed": [
+       "10 lot"
+      ],
+      "cmp": [
+       {
+        "text": "Premium $96",
+        "pressed": true,
+        "fill": "scaleX(1)"
+       },
+       {
+        "text": "Zero $56",
+        "pressed": false,
+        "fill": "scaleX(0.583333)"
+       },
+       {
+        "text": "Pro $56",
+        "pressed": false,
+        "fill": "scaleX(0.583333)"
+       }
+      ]
+     }
+    },
+    {
+     "input": {
+      "chip": 200
+     },
+     "expected": {
+      "tier": "Premium",
+      "symbol": "Bạc (XAG/USD)",
+      "lotsInput": "200",
+      "range": "200",
+      "rangeP": "39.879759519038075%",
+      "bubble": "200 lot",
+      "month": "$1,920",
+      "year": "≈ $23,040 mỗi năm",
+      "formula": "200 lot × $9.6/lot · Bạc (XAG/USD)",
+      "none": null,
+      "chipsPressed": [
+       "200 lot"
+      ],
+      "cmp": [
+       {
+        "text": "Premium $1,920",
+        "pressed": true,
+        "fill": "scaleX(1)"
+       },
+       {
+        "text": "Zero $1,120",
+        "pressed": false,
+        "fill": "scaleX(0.583333)"
+       },
+       {
+        "text": "Pro $1,120",
+        "pressed": false,
+        "fill": "scaleX(0.583333)"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "TV-015",
+   "kind": "ui-flow",
+   "feature": "forex RebateCalc",
+   "page": "/vi/broker/tickmill",
+   "obligation": "BRK-11",
+   "source": "measure/observed.json#vi-tickmill (live, 2026-12-01T03:51:56.593Z, reducedMotion=reduce)",
+   "driver": "root=.bk4-calc; chip \"N lot\"=.bk4-chip-btn; lots=input.bk4-num (fill); range=input[type=range] (set value + input event); tier/symbol=button[role=combobox] then .bk4-menu[data-open] .bk4-opt (or .bk4-seg-btn when segmented); cmp=.bk4-cmpbar nth",
+   "initial": {
+    "tier": "Classic",
+    "symbol": "Vàng (XAU/USD)",
+    "lotsInput": "10",
+    "range": "10",
+    "rangeP": "1.8036072144288577%",
+    "bubble": "10 lot",
+    "month": "$160",
+    "year": "≈ $1,920 mỗi năm",
+    "formula": "10 lot × $16/lot · Vàng (XAU/USD)",
+    "none": null,
+    "chipsPressed": [
+     "10 lot"
+    ],
+    "cmp": [
+     {
+      "text": "Classic $160",
+      "pressed": true,
+      "fill": "scaleX(1)"
+     },
+     {
+      "text": "Raw $20",
+      "pressed": false,
+      "fill": "scaleX(0.125)"
+     }
+    ]
+   },
+   "tierOptions": null,
+   "symbolOptions": [
+    {
+     "text": "Vàng (XAU/USD) $16/lot",
+     "selected": "true",
+     "hot": false
+    },
+    {
+     "text": "Ngoại hối (mọi cặp) —",
+     "selected": "false",
+     "hot": false
+    }
+   ],
+   "cta": {
+    "href": "https://go.backcom.io/tickmill?utm_source=web-vi&utm_medium=broker_popup&utm_campaign=broker-tickmill",
+    "target": "_blank",
+    "rel": "nofollow noopener sponsored",
+    "text": "Nhận Hoàn Phí Ngay"
+   },
+   "steps": [
+    {
+     "input": {
+      "tier": "Raw"
+     },
+     "expected": {
+      "tier": "Raw",
+      "symbol": "Vàng (XAU/USD)",
+      "lotsInput": "10",
+      "range": "10",
+      "rangeP": "1.8036072144288577%",
+      "bubble": "10 lot",
+      "month": "$20",
+      "year": "≈ $240 mỗi năm",
+      "formula": "10 lot × $2/lot · Vàng (XAU/USD)",
+      "none": null,
+      "chipsPressed": [
+       "10 lot"
+      ],
+      "cmp": [
+       {
+        "text": "Classic $160",
+        "pressed": false,
+        "fill": "scaleX(1)"
+       },
+       {
+        "text": "Raw $20",
+        "pressed": true,
+        "fill": "scaleX(0.125)"
+       }
+      ]
+     }
+    },
+    {
+     "input": {
+      "tier": "Classic"
+     },
+     "expected": {
+      "tier": "Classic",
+      "symbol": "Vàng (XAU/USD)",
+      "lotsInput": "10",
+      "range": "10",
+      "rangeP": "1.8036072144288577%",
+      "bubble": "10 lot",
+      "month": "$160",
+      "year": "≈ $1,920 mỗi năm",
+      "formula": "10 lot × $16/lot · Vàng (XAU/USD)",
+      "none": null,
+      "chipsPressed": [
+       "10 lot"
+      ],
+      "cmp": [
+       {
+        "text": "Classic $160",
+        "pressed": true,
+        "fill": "scaleX(1)"
+       },
+       {
+        "text": "Raw $20",
+        "pressed": false,
+        "fill": "scaleX(0.125)"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "TV-016",
+   "kind": "ui-flow",
+   "feature": "forex RebateCalc",
+   "page": "/vi/broker/vtmarkets",
+   "obligation": "BRK-11,BRK-14",
+   "source": "measure/observed.json#vi-vtmarkets (live, 2026-12-01T03:52:49.828Z, reducedMotion=reduce)",
+   "driver": "root=.bk4-calc; chip \"N lot\"=.bk4-chip-btn; lots=input.bk4-num (fill); range=input[type=range] (set value + input event); tier/symbol=button[role=combobox] then .bk4-menu[data-open] .bk4-opt (or .bk4-seg-btn when segmented); cmp=.bk4-cmpbar nth",
+   "initial": {
+    "tier": "Link EXP",
+    "symbol": "Vàng (XAU/USD)",
+    "lotsInput": "10",
+    "range": "10",
+    "rangeP": "1.8036072144288577%",
+    "bubble": "10 lot",
+    "month": "$128",
+    "year": "≈ $1,536 mỗi năm",
+    "formula": "10 lot × $12.8/lot · Vàng (XAU/USD)",
+    "none": null,
+    "chipsPressed": [
+     "10 lot"
+    ],
+    "cmp": [
+     {
+      "text": "Link EXP $128",
+      "pressed": true,
+      "fill": "scaleX(1)"
+     },
+     {
+      "text": "Link MVP $108",
+      "pressed": false,
+      "fill": "scaleX(0.84375)"
+     },
+     {
+      "text": "Link STP $88",
+      "pressed": false,
+      "fill": "scaleX(0.6875)"
+     }
+    ]
+   },
+   "tierOptions": null,
+   "symbolOptions": [
+    {
+     "text": "Vàng (XAU/USD) $12.8/lot",
+     "selected": "true",
+     "hot": false
+    },
+    {
+     "text": "Bạc (XAG/USD) $64/lot",
+     "selected": "false",
+     "hot": false
+    },
+    {
+     "text": "EUR/USD $9.3/lot",
+     "selected": "false",
+     "hot": false
+    },
+    {
+     "text": "GBP/USD $10/lot",
+     "selected": "false",
+     "hot": false
+    },
+    {
+     "text": "USD/JPY $10.3/lot",
+     "selected": "false",
+     "hot": false
+    },
+    {
+     "text": "EUR/GBP $10.6/lot",
+     "selected": "false",
+     "hot": false
+    },
+    {
+     "text": "Bitcoin (BTC/USD) $6.4/lot",
+     "selected": "false",
+     "hot": false
+    },
+    {
+     "text": "Ethereum (ETH/USD) $12/lot",
+     "selected": "false",
+     "hot": false
+    },
+    {
+     "text": "Cardano (ADA/USD) $25.6/lot",
+     "selected": "false",
+     "hot": false
+    },
+    {
+     "text": "Dogecoin (DOGE/USD) $6/lot",
+     "selected": "false",
+     "hot": false
+    },
+    {
+     "text": "Dầu $12.8/lot",
+     "selected": "false",
+     "hot": false
+    }
+   ],
+   "cta": {
+    "href": "https://go.backcom.io/vtmarkets?utm_source=web-vi&utm_medium=broker_popup&utm_campaign=broker-vtmarkets",
+    "target": "_blank",
+    "rel": "nofollow noopener sponsored",
+    "text": "Nhận Hoàn Phí Ngay"
+   },
+   "steps": [
+    {
+     "input": {
+      "tier": "MVP"
+     },
+     "expected": {
+      "tier": "Link MVP",
+      "symbol": "Vàng (XAU/USD)",
+      "lotsInput": "10",
+      "range": "10",
+      "rangeP": "1.8036072144288577%",
+      "bubble": "10 lot",
+      "month": "$108",
+      "year": "≈ $1,296 mỗi năm",
+      "formula": "10 lot × $10.8/lot · Vàng (XAU/USD)",
+      "none": null,
+      "chipsPressed": [
+       "10 lot"
+      ],
+      "cmp": [
+       {
+        "text": "Link EXP $128",
+        "pressed": false,
+        "fill": "scaleX(1)"
+       },
+       {
+        "text": "Link MVP $108",
+        "pressed": true,
+        "fill": "scaleX(0.84375)"
+       },
+       {
+        "text": "Link STP $88",
+        "pressed": false,
+        "fill": "scaleX(0.6875)"
+       }
+      ]
+     }
+    },
+    {
+     "input": {
+      "lots": 33
+     },
+     "expected": {
+      "tier": "Link MVP",
+      "symbol": "Vàng (XAU/USD)",
+      "lotsInput": "33",
+      "range": "33",
+      "rangeP": "6.4128256513026045%",
+      "bubble": "33 lot",
+      "month": "$356.4",
+      "year": "≈ $4,277 mỗi năm",
+      "formula": "33 lot × $10.8/lot · Vàng (XAU/USD)",
+      "none": null,
+      "chipsPressed": [],
+      "cmp": [
+       {
+        "text": "Link EXP $422.4",
+        "pressed": false,
+        "fill": "scaleX(1)"
+       },
+       {
+        "text": "Link MVP $356.4",
+        "pressed": true,
+        "fill": "scaleX(0.84375)"
+       },
+       {
+        "text": "Link STP $290.4",
+        "pressed": false,
+        "fill": "scaleX(0.6875)"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "TV-017",
+   "kind": "ui-flow",
+   "feature": "crypto RebateCalc",
+   "page": "/en/exchange/okx",
+   "obligation": "BRK-21,BRK-22",
+   "source": "measure/observed.json#en-okx (live, 2026-12-01T03:46:18.650Z)",
+   "driver": "root=.bk4-calc; volChip=.bk4-chip-btn text \"$100K|$1M|$10M\"; rateChip text \"0.02%|0.05%|0.10%\"; volume=input.bk4-num[step=\"1000\"]; rate=input.bk4-num[step=\"0.005\"]; outputs: fees=.bk4-calc-out p:first-child span:last-child, result=.bk4-big, lines=.bk4-calc-out ul li",
+   "initial": {
+    "volume": "1000000",
+    "rate": "0.05",
+    "chips": [
+     [
+      "$100K",
+      "false"
+     ],
+     [
+      "$1M",
+      "true"
+     ],
+     [
+      "$10M",
+      "false"
+     ],
+     [
+      "0.02%",
+      "false"
+     ],
+     [
+      "0.05%",
+      "true"
+     ],
+     [
+      "0.10%",
+      "false"
+     ]
+    ],
+    "fees": "$500 / month",
+    "result": "$250",
+    "lines": [
+     "20% from OKX · hourly $100",
+     "30% from Backcom.io · every Monday $150",
+     "Per year $3,000"
+    ]
+   },
+   "steps": [
+    {
+     "input": {
+      "volChip": "$100K"
+     },
+     "expected": {
+      "volume": "100000",
+      "rate": "0.05",
+      "chips": [
+       [
+        "$100K",
+        "true"
+       ],
+       [
+        "$1M",
+        "false"
+       ],
+       [
+        "$10M",
+        "false"
+       ],
+       [
+        "0.02%",
+        "false"
+       ],
+       [
+        "0.05%",
+        "true"
+       ],
+       [
+        "0.10%",
+        "false"
+       ]
+      ],
+      "fees": "$50 / month",
+      "result": "$25",
+      "lines": [
+       "20% from OKX · hourly $10",
+       "30% from Backcom.io · every Monday $15",
+       "Per year $300"
+      ]
+     }
+    },
+    {
+     "input": {
+      "volChip": "$10M"
+     },
+     "expected": {
+      "volume": "10000000",
+      "rate": "0.05",
+      "chips": [
+       [
+        "$100K",
+        "false"
+       ],
+       [
+        "$1M",
+        "false"
+       ],
+       [
+        "$10M",
+        "true"
+       ],
+       [
+        "0.02%",
+        "false"
+       ],
+       [
+        "0.05%",
+        "true"
+       ],
+       [
+        "0.10%",
+        "false"
+       ]
+      ],
+      "fees": "$5,000 / month",
+      "result": "$2,500",
+      "lines": [
+       "20% from OKX · hourly $1,000",
+       "30% from Backcom.io · every Monday $1,500",
+       "Per year $30,000"
+      ]
+     }
+    },
+    {
+     "input": {
+      "rateChip": "0.02"
+     },
+     "expected": {
+      "volume": "10000000",
+      "rate": "0.02",
+      "chips": [
+       [
+        "$100K",
+        "false"
+       ],
+       [
+        "$1M",
+        "false"
+       ],
+       [
+        "$10M",
+        "true"
+       ],
+       [
+        "0.02%",
+        "true"
+       ],
+       [
+        "0.05%",
+        "false"
+       ],
+       [
+        "0.10%",
+        "false"
+       ]
+      ],
+      "fees": "$2,000 / month",
+      "result": "$1,000",
+      "lines": [
+       "20% from OKX · hourly $400",
+       "30% from Backcom.io · every Monday $600",
+       "Per year $12,000"
+      ]
+     }
+    },
+    {
+     "input": {
+      "rateChip": "0.10"
+     },
+     "expected": {
+      "volume": "10000000",
+      "rate": "0.1",
+      "chips": [
+       [
+        "$100K",
+        "false"
+       ],
+       [
+        "$1M",
+        "false"
+       ],
+       [
+        "$10M",
+        "true"
+       ],
+       [
+        "0.02%",
+        "false"
+       ],
+       [
+        "0.05%",
+        "false"
+       ],
+       [
+        "0.10%",
+        "true"
+       ]
+      ],
+      "fees": "$10,000 / month",
+      "result": "$5,000",
+      "lines": [
+       "20% from OKX · hourly $2,000",
+       "30% from Backcom.io · every Monday $3,000",
+       "Per year $60,000"
+      ]
+     }
+    },
+    {
+     "input": {
+      "volume": 2500000,
+      "rate": 0.04
+     },
+     "expected": {
+      "volume": "2500000",
+      "rate": "0.04",
+      "chips": [
+       [
+        "$100K",
+        "false"
+       ],
+       [
+        "$1M",
+        "false"
+       ],
+       [
+        "$10M",
+        "false"
+       ],
+       [
+        "0.02%",
+        "false"
+       ],
+       [
+        "0.05%",
+        "false"
+       ],
+       [
+        "0.10%",
+        "false"
+       ]
+      ],
+      "fees": "$1,000 / month",
+      "result": "$500",
+      "lines": [
+       "20% from OKX · hourly $200",
+       "30% from Backcom.io · every Monday $300",
+       "Per year $6,000"
+      ]
+     }
+    },
+    {
+     "input": {
+      "volume": -1
+     },
+     "expected": {
+      "volume": "0",
+      "rate": "0.04",
+      "chips": [
+       [
+        "$100K",
+        "false"
+       ],
+       [
+        "$1M",
+        "false"
+       ],
+       [
+        "$10M",
+        "false"
+       ],
+       [
+        "0.02%",
+        "false"
+       ],
+       [
+        "0.05%",
+        "false"
+       ],
+       [
+        "0.10%",
+        "false"
+       ]
+      ],
+      "fees": "$0.00 / month",
+      "result": "$0.00",
+      "lines": [
+       "20% from OKX · hourly $0.00",
+       "30% from Backcom.io · every Monday $0.00",
+       "Per year $0.00"
+      ]
+     }
+    },
+    {
+     "input": {
+      "volume": 10000000000000
+     },
+     "expected": {
+      "volume": "1000000000000",
+      "rate": "0.04",
+      "chips": [
+       [
+        "$100K",
+        "false"
+       ],
+       [
+        "$1M",
+        "false"
+       ],
+       [
+        "$10M",
+        "false"
+       ],
+       [
+        "0.02%",
+        "false"
+       ],
+       [
+        "0.05%",
+        "false"
+       ],
+       [
+        "0.10%",
+        "false"
+       ]
+      ],
+      "fees": "$400,000,000 / month",
+      "result": "$200,000,000",
+      "lines": [
+       "20% from OKX · hourly $80,000,000",
+       "30% from Backcom.io · every Monday $120,000,000",
+       "Per year $2,400,000,000"
+      ]
+     }
+    },
+    {
+     "input": {
+      "rate": 1.5
+     },
+     "expected": {
+      "volume": "1000000000000",
+      "rate": "1",
+      "chips": [
+       [
+        "$100K",
+        "false"
+       ],
+       [
+        "$1M",
+        "false"
+       ],
+       [
+        "$10M",
+        "false"
+       ],
+       [
+        "0.02%",
+        "false"
+       ],
+       [
+        "0.05%",
+        "false"
+       ],
+       [
+        "0.10%",
+        "false"
+       ]
+      ],
+      "fees": "$10,000,000,000 / month",
+      "result": "$5,000,000,000",
+      "lines": [
+       "20% from OKX · hourly $2,000,000,000",
+       "30% from Backcom.io · every Monday $3,000,000,000",
+       "Per year $60,000,000,000"
+      ]
+     }
+    },
+    {
+     "input": {
+      "rate": 0.005,
+      "volume": 999
+     },
+     "expected": {
+      "volume": "999",
+      "rate": "0.005",
+      "chips": [
+       [
+        "$100K",
+        "false"
+       ],
+       [
+        "$1M",
+        "false"
+       ],
+       [
+        "$10M",
+        "false"
+       ],
+       [
+        "0.02%",
+        "false"
+       ],
+       [
+        "0.05%",
+        "false"
+       ],
+       [
+        "0.10%",
+        "false"
+       ]
+      ],
+      "fees": "$0.05 / month",
+      "result": "$0.02",
+      "lines": [
+       "20% from OKX · hourly $0.01",
+       "30% from Backcom.io · every Monday $0.01",
+       "Per year $0.30"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "TV-018",
+   "kind": "ui-flow",
+   "feature": "crypto RebateCalc",
+   "page": "/en/exchange/binance",
+   "obligation": "BRK-21,BRK-22",
+   "source": "measure/observed.json#en-binance (live, 2026-12-01T03:46:23.238Z)",
+   "driver": "root=.bk4-calc; volChip=.bk4-chip-btn text \"$100K|$1M|$10M\"; rateChip text \"0.02%|0.05%|0.10%\"; volume=input.bk4-num[step=\"1000\"]; rate=input.bk4-num[step=\"0.005\"]; outputs: fees=.bk4-calc-out p:first-child span:last-child, result=.bk4-big, lines=.bk4-calc-out ul li",
+   "initial": {
+    "volume": "1000000",
+    "rate": "0.05",
+    "chips": [
+     [
+      "$100K",
+      "false"
+     ],
+     [
+      "$1M",
+      "true"
+     ],
+     [
+      "$10M",
+      "false"
+     ],
+     [
+      "0.02%",
+      "false"
+     ],
+     [
+      "0.05%",
+      "true"
+     ],
+     [
+      "0.10%",
+      "false"
+     ]
+    ],
+    "fees": "$500 / month",
+    "result": "$150",
+    "lines": [
+     "30% from Backcom.io · every Monday $150",
+     "Per year ≤ $1,800"
+    ]
+   },
+   "steps": [
+    {
+     "input": {
+      "volChip": "$10M"
+     },
+     "expected": {
+      "volume": "10000000",
+      "rate": "0.05",
+      "chips": [
+       [
+        "$100K",
+        "false"
+       ],
+       [
+        "$1M",
+        "false"
+       ],
+       [
+        "$10M",
+        "true"
+       ],
+       [
+        "0.02%",
+        "false"
+       ],
+       [
+        "0.05%",
+        "true"
+       ],
+       [
+        "0.10%",
+        "false"
+       ]
+      ],
+      "fees": "$5,000 / month",
+      "result": "$1,500",
+      "lines": [
+       "30% from Backcom.io · every Monday $1,500",
+       "Per year ≤ $18,000"
+      ]
+     }
+    },
+    {
+     "input": {
+      "rateChip": "0.02"
+     },
+     "expected": {
+      "volume": "10000000",
+      "rate": "0.02",
+      "chips": [
+       [
+        "$100K",
+        "false"
+       ],
+       [
+        "$1M",
+        "false"
+       ],
+       [
+        "$10M",
+        "true"
+       ],
+       [
+        "0.02%",
+        "true"
+       ],
+       [
+        "0.05%",
+        "false"
+       ],
+       [
+        "0.10%",
+        "false"
+       ]
+      ],
+      "fees": "$2,000 / month",
+      "result": "$600",
+      "lines": [
+       "30% from Backcom.io · every Monday $600",
+       "Per year ≤ $7,200"
+      ]
+     }
+    },
+    {
+     "input": {
+      "volume": 12345,
+      "rate": 0.1
+     },
+     "expected": {
+      "volume": "12345",
+      "rate": "0.1",
+      "chips": [
+       [
+        "$100K",
+        "false"
+       ],
+       [
+        "$1M",
+        "false"
+       ],
+       [
+        "$10M",
+        "false"
+       ],
+       [
+        "0.02%",
+        "false"
+       ],
+       [
+        "0.05%",
+        "false"
+       ],
+       [
+        "0.10%",
+        "true"
+       ]
+      ],
+      "fees": "$12.35 / month",
+      "result": "$3.7",
+      "lines": [
+       "30% from Backcom.io · every Monday $3.7",
+       "Per year ≤ $44.44"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "TV-019",
+   "kind": "ui-flow",
+   "feature": "crypto RebateCalc",
+   "page": "/en/exchange/bitunix",
+   "obligation": "BRK-21,BRK-22",
+   "source": "measure/observed.json#en-bitunix (live, 2026-12-01T03:46:25.820Z)",
+   "driver": "root=.bk4-calc; volChip=.bk4-chip-btn text \"$100K|$1M|$10M\"; rateChip text \"0.02%|0.05%|0.10%\"; volume=input.bk4-num[step=\"1000\"]; rate=input.bk4-num[step=\"0.005\"]; outputs: fees=.bk4-calc-out p:first-child span:last-child, result=.bk4-big, lines=.bk4-calc-out ul li",
+   "initial": {
+    "volume": "1000000",
+    "rate": "0.05",
+    "chips": [
+     [
+      "$100K",
+      "false"
+     ],
+     [
+      "$1M",
+      "true"
+     ],
+     [
+      "$10M",
+      "false"
+     ],
+     [
+      "0.02%",
+      "false"
+     ],
+     [
+      "0.05%",
+      "true"
+     ],
+     [
+      "0.10%",
+      "false"
+     ]
+    ],
+    "fees": "$500 / month",
+    "result": "$300",
+    "lines": [
+     "60% from Bitunix · instant $300",
+     "Per year $3,600"
+    ]
+   },
+   "steps": [
+    {
+     "input": {
+      "volChip": "$100K"
+     },
+     "expected": {
+      "volume": "100000",
+      "rate": "0.05",
+      "chips": [
+       [
+        "$100K",
+        "true"
+       ],
+       [
+        "$1M",
+        "false"
+       ],
+       [
+        "$10M",
+        "false"
+       ],
+       [
+        "0.02%",
+        "false"
+       ],
+       [
+        "0.05%",
+        "true"
+       ],
+       [
+        "0.10%",
+        "false"
+       ]
+      ],
+      "fees": "$50 / month",
+      "result": "$30",
+      "lines": [
+       "60% from Bitunix · instant $30",
+       "Per year $360"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "TV-020",
+   "kind": "ui-flow",
+   "feature": "FxTable hub",
+   "page": "/vi/broker",
+   "obligation": "BRK-31..BRK-39",
+   "source": "measure/observed.json#vi-broker-hub (live, 2026-12-01T03:46:48.757Z)",
+   "driver": "bar=.bkh-bar; sort chips=.bkh-chips:nth-of-type(1) button (match text); filter chips=.bkh-chips:nth-of-type(2) button; search=input.bkh-q; toggle=.bkh-toggle; select=li.bkh-row .bkh-check; compare bar=.bkh-cmpbar (.bk2-cta = Compare/Hide, last button = Clear); empty reset=.bkh-table .border-dashed button; PickCompare=button with its label; FxCalc chips inside the rounded-3xl box that has an <ol>",
+   "note": "steps whose click was intercepted in the headless run (cmpbar via .click) are omitted; see vi-broker-cmp for the compare-bar flow",
+   "initial": {
+    "count": "10 / 10 sàn",
+    "toggle": "false",
+    "groupLabels": [
+     "ĐỐI TÁC ƯU TIÊN",
+     "CÁC SÀN KHÁC"
+    ],
+    "pressed": [
+     [
+      "Đối tác ưu tiên"
+     ],
+     []
+    ],
+    "rows": [
+     "Exness",
+     "XM",
+     "HFM",
+     "Vantage",
+     "IC Markets",
+     "Tickmill",
+     "VTMarkets",
+     "ECMarkets",
+     "Ultima",
+     "TMGM"
+    ],
+    "selected": [],
+    "disabled": [],
+    "empty": null,
+    "footer": "Đang xếp: đối tác ưu tiên trước, rồi theo Điểm Backcom.io · gồm cả link markup",
+    "cmpbar": null,
+    "cmpCards": 0
+   },
+   "steps": [
+    {
+     "input": {
+      "sort": "Điểm",
+      "readFxCalc": true
+     },
+     "expected": {
+      "count": "10 / 10 sàn",
+      "toggle": "false",
+      "groupLabels": [],
+      "pressed": [
+       [
+        "Điểm Backcom.io"
+       ],
+       []
+      ],
+      "rows": [
+       "Exness",
+       "XM",
+       "IC Markets",
+       "HFM",
+       "Vantage",
+       "Tickmill",
+       "VTMarkets",
+       "ECMarkets",
+       "Ultima",
+       "TMGM"
+      ],
+      "selected": [],
+      "disabled": [],
+      "empty": null,
+      "footer": "Đang xếp theo: Điểm Backcom.io · gồm cả link markup",
+      "cmpbar": null,
+      "cmpCards": 0,
+      "fxCalc": {
+       "pressed": [
+        "10 lot"
+       ],
+       "mode": "Gồm cả link markup · bật \"Chỉ link spread thường\" ở bảng để so cùng chuẩn",
+       "rows": [
+        {
+         "text": "ECMarkets STD-PXX · +2 pips $380/tháng",
+         "bar": "100%",
+         "top": true
+        },
+        {
+         "text": "Ultima Link Markup 2 · Spread +2 pip $224/tháng",
+         "bar": "59%",
+         "top": false
+        },
+        {
+         "text": "TMGM Standard · Spread rộng hơn Classic, hoàn cao hơn $184/tháng",
+         "bar": "48%",
+         "top": false
+        },
+        {
+         "text": "HFM Link Markup 1 (spread SP43) $180/tháng",
+         "bar": "47%",
+         "top": false
+        },
+        {
+         "text": "Vantage Standard — link Backcom Cao · Spread 32–36 ≈$180/tháng",
+         "bar": "47%",
+         "top": false
+        },
+        {
+         "text": "XM Standard / Standard Micro $180/tháng",
+         "bar": "47%",
+         "top": false
+        },
+        {
+         "text": "Tickmill Classic · Spread từ 1.6 pip $160/tháng",
+         "bar": "42%",
+         "top": false
+        },
+        {
+         "text": "VTMarkets Link EXP $128/tháng",
+         "bar": "34%",
+         "top": false
+        },
+        {
+         "text": "Exness Standard · 40% spread $79.6/tháng",
+         "bar": "21%",
+         "top": false
+        },
+        {
+         "text": "IC Markets Standard $40/tháng",
+         "bar": "11%",
+         "top": false
+        }
+       ]
+      }
+     }
+    },
+    {
+     "input": {
+      "sort": "Hoàn vàng"
+     },
+     "expected": {
+      "count": "10 / 10 sàn",
+      "toggle": "false",
+      "groupLabels": [],
+      "pressed": [
+       [
+        "Hoàn vàng cao nhất"
+       ],
+       []
+      ],
+      "rows": [
+       "ECMarkets",
+       "Ultima",
+       "TMGM",
+       "XM",
+       "HFM",
+       "Vantage",
+       "Tickmill",
+       "VTMarkets",
+       "Exness",
+       "IC Markets"
+      ],
+      "selected": [],
+      "disabled": [],
+      "empty": null,
+      "footer": "Đang xếp theo: Hoàn vàng cao nhất · gồm cả link markup",
+      "cmpbar": null,
+      "cmpCards": 0
+     }
+    },
+    {
+     "input": {
+      "sort": "Nạp thấp"
+     },
+     "expected": {
+      "count": "10 / 10 sàn",
+      "toggle": "false",
+      "groupLabels": [],
+      "pressed": [
+       [
+        "Nạp thấp nhất"
+       ],
+       []
+      ],
+      "rows": [
+       "HFM",
+       "XM",
+       "Exness",
+       "Vantage",
+       "Tickmill",
+       "TMGM",
+       "IC Markets",
+       "VTMarkets",
+       "ECMarkets",
+       "Ultima"
+      ],
+      "selected": [],
+      "disabled": [],
+      "empty": null,
+      "footer": "Đang xếp theo: Nạp thấp nhất · gồm cả link markup",
+      "cmpbar": null,
+      "cmpCards": 0
+     }
+    },
+    {
+     "input": {
+      "sort": "A–Z"
+     },
+     "expected": {
+      "count": "10 / 10 sàn",
+      "toggle": "false",
+      "groupLabels": [],
+      "pressed": [
+       [
+        "A–Z"
+       ],
+       []
+      ],
+      "rows": [
+       "ECMarkets",
+       "Exness",
+       "HFM",
+       "IC Markets",
+       "Tickmill",
+       "TMGM",
+       "Ultima",
+       "Vantage",
+       "VTMarkets",
+       "XM"
+      ],
+      "selected": [],
+      "disabled": [],
+      "empty": null,
+      "footer": "Đang xếp theo: A–Z · gồm cả link markup",
+      "cmpbar": null,
+      "cmpCards": 0
+     }
+    },
+    {
+     "input": {
+      "sort": "Đối tác"
+     },
+     "expected": {
+      "count": "10 / 10 sàn",
+      "toggle": "false",
+      "groupLabels": [
+       "ĐỐI TÁC ƯU TIÊN",
+       "CÁC SÀN KHÁC"
+      ],
+      "pressed": [
+       [
+        "Đối tác ưu tiên"
+       ],
+       []
+      ],
+      "rows": [
+       "Exness",
+       "XM",
+       "HFM",
+       "Vantage",
+       "IC Markets",
+       "Tickmill",
+       "VTMarkets",
+       "ECMarkets",
+       "Ultima",
+       "TMGM"
+      ],
+      "selected": [],
+      "disabled": [],
+      "empty": null,
+      "footer": "Đang xếp: đối tác ưu tiên trước, rồi theo Điểm Backcom.io · gồm cả link markup",
+      "cmpbar": null,
+      "cmpCards": 0
+     }
+    },
+    {
+     "input": {
+      "filter": "Trả hằng ngày"
+     },
+     "expected": {
+      "count": "7 / 10 sàn",
+      "toggle": "false",
+      "groupLabels": [
+       "ĐỐI TÁC ƯU TIÊN",
+       "CÁC SÀN KHÁC"
+      ],
+      "pressed": [
+       [
+        "Đối tác ưu tiên"
+       ],
+       [
+        "Trả hằng ngày"
+       ]
+      ],
+      "rows": [
+       "Exness",
+       "XM",
+       "HFM",
+       "Vantage",
+       "VTMarkets",
+       "Ultima",
+       "TMGM"
+      ],
+      "selected": [],
+      "disabled": [],
+      "empty": null,
+      "footer": "Đang xếp: đối tác ưu tiên trước, rồi theo Điểm Backcom.io · gồm cả link markup",
+      "cmpbar": null,
+      "cmpCards": 0
+     }
+    },
+    {
+     "input": {
+      "filter": "Nạp ≤ $10"
+     },
+     "expected": {
+      "count": "3 / 10 sàn",
+      "toggle": "false",
+      "groupLabels": [
+       "ĐỐI TÁC ƯU TIÊN"
+      ],
+      "pressed": [
+       [
+        "Đối tác ưu tiên"
+       ],
+       [
+        "Trả hằng ngày",
+        "Nạp ≤ $10"
+       ]
+      ],
+      "rows": [
+       "Exness",
+       "XM",
+       "HFM"
+      ],
+      "selected": [],
+      "disabled": [],
+      "empty": null,
+      "footer": "Đang xếp: đối tác ưu tiên trước, rồi theo Điểm Backcom.io · gồm cả link markup",
+      "cmpbar": null,
+      "cmpCards": 0
+     }
+    },
+    {
+     "input": {
+      "filter": "FCA"
+     },
+     "expected": {
+      "count": "2 / 10 sàn",
+      "toggle": "false",
+      "groupLabels": [
+       "ĐỐI TÁC ƯU TIÊN"
+      ],
+      "pressed": [
+       [
+        "Đối tác ưu tiên"
+       ],
+       [
+        "Trả hằng ngày",
+        "Nạp ≤ $10",
+        "Có FCA / ASIC"
+       ]
+      ],
+      "rows": [
+       "Exness",
+       "HFM"
+      ],
+      "selected": [],
+      "disabled": [],
+      "empty": null,
+      "footer": "Đang xếp: đối tác ưu tiên trước, rồi theo Điểm Backcom.io · gồm cả link markup",
+      "cmpbar": null,
+      "cmpCards": 0
+     }
+    },
+    {
+     "input": {
+      "filter": "Trả hằng ngày"
+     },
+     "expected": {
+      "count": "2 / 10 sàn",
+      "toggle": "false",
+      "groupLabels": [
+       "ĐỐI TÁC ƯU TIÊN"
+      ],
+      "pressed": [
+       [
+        "Đối tác ưu tiên"
+       ],
+       [
+        "Nạp ≤ $10",
+        "Có FCA / ASIC"
+       ]
+      ],
+      "rows": [
+       "Exness",
+       "HFM"
+      ],
+      "selected": [],
+      "disabled": [],
+      "empty": null,
+      "footer": "Đang xếp: đối tác ưu tiên trước, rồi theo Điểm Backcom.io · gồm cả link markup",
+      "cmpbar": null,
+      "cmpCards": 0
+     }
+    },
+    {
+     "input": {
+      "filter": "Nạp ≤ $10"
+     },
+     "expected": {
+      "count": "7 / 10 sàn",
+      "toggle": "false",
+      "groupLabels": [
+       "ĐỐI TÁC ƯU TIÊN",
+       "CÁC SÀN KHÁC"
+      ],
+      "pressed": [
+       [
+        "Đối tác ưu tiên"
+       ],
+       [
+        "Có FCA / ASIC"
+       ]
+      ],
+      "rows": [
+       "Exness",
+       "HFM",
+       "Vantage",
+       "IC Markets",
+       "Tickmill",
+       "ECMarkets",
+       "TMGM"
+      ],
+      "selected": [],
+      "disabled": [],
+      "empty": null,
+      "footer": "Đang xếp: đối tác ưu tiên trước, rồi theo Điểm Backcom.io · gồm cả link markup",
+      "cmpbar": null,
+      "cmpCards": 0
+     }
+    },
+    {
+     "input": {
+      "filter": "FCA"
+     },
+     "expected": {
+      "count": "10 / 10 sàn",
+      "toggle": "false",
+      "groupLabels": [
+       "ĐỐI TÁC ƯU TIÊN",
+       "CÁC SÀN KHÁC"
+      ],
+      "pressed": [
+       [
+        "Đối tác ưu tiên"
+       ],
+       []
+      ],
+      "rows": [
+       "Exness",
+       "XM",
+       "HFM",
+       "Vantage",
+       "IC Markets",
+       "Tickmill",
+       "VTMarkets",
+       "ECMarkets",
+       "Ultima",
+       "TMGM"
+      ],
+      "selected": [],
+      "disabled": [],
+      "empty": null,
+      "footer": "Đang xếp: đối tác ưu tiên trước, rồi theo Điểm Backcom.io · gồm cả link markup",
+      "cmpbar": null,
+      "cmpCards": 0
+     }
+    },
+    {
+     "input": {
+      "q": "xm"
+     },
+     "expected": {
+      "count": "1 / 10 sàn",
+      "toggle": "false",
+      "groupLabels": [
+       "ĐỐI TÁC ƯU TIÊN"
+      ],
+      "pressed": [
+       [
+        "Đối tác ưu tiên"
+       ],
+       []
+      ],
+      "rows": [
+       "XM"
+      ],
+      "selected": [],
+      "disabled": [],
+      "empty": null,
+      "footer": "Đang xếp: đối tác ưu tiên trước, rồi theo Điểm Backcom.io · gồm cả link markup",
+      "cmpbar": null,
+      "cmpCards": 0
+     }
+    },
+    {
+     "input": {
+      "q": "ZZZ"
+     },
+     "expected": {
+      "count": "0 / 10 sàn",
+      "toggle": "false",
+      "groupLabels": [],
+      "pressed": [
+       [
+        "Đối tác ưu tiên"
+       ],
+       []
+      ],
+      "rows": [],
+      "selected": [],
+      "disabled": [],
+      "empty": "Không có sàn khớp bộ lọc.",
+      "footer": "Đang xếp: đối tác ưu tiên trước, rồi theo Điểm Backcom.io · gồm cả link markup",
+      "cmpbar": null,
+      "cmpCards": 0
+     }
+    },
+    {
+     "input": {
+      "reset": true
+     },
+     "expected": {
+      "count": "10 / 10 sàn",
+      "toggle": "false",
+      "groupLabels": [
+       "ĐỐI TÁC ƯU TIÊN",
+       "CÁC SÀN KHÁC"
+      ],
+      "pressed": [
+       [
+        "Đối tác ưu tiên"
+       ],
+       []
+      ],
+      "rows": [
+       "Exness",
+       "XM",
+       "HFM",
+       "Vantage",
+       "IC Markets",
+       "Tickmill",
+       "VTMarkets",
+       "ECMarkets",
+       "Ultima",
+       "TMGM"
+      ],
+      "selected": [],
+      "disabled": [],
+      "empty": null,
+      "footer": "Đang xếp: đối tác ưu tiên trước, rồi theo Điểm Backcom.io · gồm cả link markup",
+      "cmpbar": null,
+      "cmpCards": 0
+     }
+    },
+    {
+     "input": {
+      "toggle": true,
+      "readFxCalc": true
+     },
+     "expected": {
+      "count": "10 / 10 sàn",
+      "toggle": "true",
+      "groupLabels": [
+       "ĐỐI TÁC ƯU TIÊN",
+       "CÁC SÀN KHÁC"
+      ],
+      "pressed": [
+       [
+        "Đối tác ưu tiên"
+       ],
+       []
+      ],
+      "rows": [
+       "Exness",
+       "XM",
+       "HFM",
+       "Vantage",
+       "IC Markets",
+       "Tickmill",
+       "VTMarkets",
+       "ECMarkets",
+       "TMGM",
+       "Ultima"
+      ],
+      "selected": [],
+      "disabled": [],
+      "empty": null,
+      "footer": "Đang xếp: đối tác ưu tiên trước, rồi theo Điểm Backcom.io · chỉ link spread thường",
+      "cmpbar": null,
+      "cmpCards": 0,
+      "fxCalc": {
+       "pressed": [
+        "10 lot"
+       ],
+       "mode": "Chỉ link spread thường",
+       "rows": [
+        {
+         "text": "ECMarkets STD · Spread chuẩn $180/tháng",
+         "bar": "100%",
+         "top": true
+        },
+        {
+         "text": "XM Standard / Standard Micro $180/tháng",
+         "bar": "100%",
+         "top": false
+        },
+        {
+         "text": "Tickmill Classic · Spread từ 1.6 pip $160/tháng",
+         "bar": "89%",
+         "top": false
+        },
+        {
+         "text": "HFM Premium $120/tháng",
+         "bar": "67%",
+         "top": false
+        },
+        {
+         "text": "Vantage Standard STP (link thường) · Spread thường ≈$100/tháng",
+         "bar": "56%",
+         "top": false
+        },
+        {
+         "text": "TMGM Pro · Qua mã IB riêng, spread vàng rộng hơn Classic $80/tháng",
+         "bar": "44%",
+         "top": false
+        },
+        {
+         "text": "Exness Standard · 40% spread $79.6/tháng",
+         "bar": "44%",
+         "top": false
+        },
+        {
+         "text": "Ultima Link No Markup · Spread thường $64/tháng",
+         "bar": "36%",
+         "top": false
+        },
+        {
+         "text": "IC Markets Standard $40/tháng",
+         "bar": "22%",
+         "top": false
+        },
+        {
+         "text": "VTMarkets Chưa xác nhận Chưa xác nhận",
+         "bar": "0%",
+         "top": false
+        }
+       ]
+      }
+     }
+    },
+    {
+     "input": {
+      "fxCalcChip": 50,
+      "readFxCalc": true
+     },
+     "expected": {
+      "count": "10 / 10 sàn",
+      "toggle": "true",
+      "groupLabels": [
+       "ĐỐI TÁC ƯU TIÊN",
+       "CÁC SÀN KHÁC"
+      ],
+      "pressed": [
+       [
+        "Đối tác ưu tiên"
+       ],
+       []
+      ],
+      "rows": [
+       "Exness",
+       "XM",
+       "HFM",
+       "Vantage",
+       "IC Markets",
+       "Tickmill",
+       "VTMarkets",
+       "ECMarkets",
+       "TMGM",
+       "Ultima"
+      ],
+      "selected": [],
+      "disabled": [],
+      "empty": null,
+      "footer": "Đang xếp: đối tác ưu tiên trước, rồi theo Điểm Backcom.io · chỉ link spread thường",
+      "cmpbar": null,
+      "cmpCards": 0,
+      "fxCalc": {
+       "pressed": [
+        "50 lot"
+       ],
+       "mode": "Chỉ link spread thường",
+       "rows": [
+        {
+         "text": "ECMarkets STD · Spread chuẩn $900/tháng",
+         "bar": "100%",
+         "top": true
+        },
+        {
+         "text": "XM Standard / Standard Micro $900/tháng",
+         "bar": "100%",
+         "top": false
+        },
+        {
+         "text": "Tickmill Classic · Spread từ 1.6 pip $800/tháng",
+         "bar": "89%",
+         "top": false
+        },
+        {
+         "text": "HFM Premium $600/tháng",
+         "bar": "67%",
+         "top": false
+        },
+        {
+         "text": "Vantage Standard STP (link thường) · Spread thường ≈$500/tháng",
+         "bar": "56%",
+         "top": false
+        },
+        {
+         "text": "TMGM Pro · Qua mã IB riêng, spread vàng rộng hơn Classic $400/tháng",
+         "bar": "44%",
+         "top": false
+        },
+        {
+         "text": "Exness Standard · 40% spread $398/tháng",
+         "bar": "44%",
+         "top": false
+        },
+        {
+         "text": "Ultima Link No Markup · Spread thường $320/tháng",
+         "bar": "36%",
+         "top": false
+        },
+        {
+         "text": "IC Markets Standard $200/tháng",
+         "bar": "22%",
+         "top": false
+        },
+        {
+         "text": "VTMarkets Chưa xác nhận Chưa xác nhận",
+         "bar": "0%",
+         "top": false
+        }
+       ]
+      }
+     }
+    },
+    {
+     "input": {
+      "fxCalcChip": 200,
+      "readFxCalc": true
+     },
+     "expected": {
+      "count": "10 / 10 sàn",
+      "toggle": "true",
+      "groupLabels": [
+       "ĐỐI TÁC ƯU TIÊN",
+       "CÁC SÀN KHÁC"
+      ],
+      "pressed": [
+       [
+        "Đối tác ưu tiên"
+       ],
+       []
+      ],
+      "rows": [
+       "Exness",
+       "XM",
+       "HFM",
+       "Vantage",
+       "IC Markets",
+       "Tickmill",
+       "VTMarkets",
+       "ECMarkets",
+       "TMGM",
+       "Ultima"
+      ],
+      "selected": [],
+      "disabled": [],
+      "empty": null,
+      "footer": "Đang xếp: đối tác ưu tiên trước, rồi theo Điểm Backcom.io · chỉ link spread thường",
+      "cmpbar": null,
+      "cmpCards": 0,
+      "fxCalc": {
+       "pressed": [
+        "200 lot"
+       ],
+       "mode": "Chỉ link spread thường",
+       "rows": [
+        {
+         "text": "ECMarkets STD · Spread chuẩn $3,600/tháng",
+         "bar": "100%",
+         "top": true
+        },
+        {
+         "text": "XM Standard / Standard Micro $3,600/tháng",
+         "bar": "100%",
+         "top": false
+        },
+        {
+         "text": "Tickmill Classic · Spread từ 1.6 pip $3,200/tháng",
+         "bar": "89%",
+         "top": false
+        },
+        {
+         "text": "HFM Premium $2,400/tháng",
+         "bar": "67%",
+         "top": false
+        },
+        {
+         "text": "Vantage Standard STP (link thường) · Spread thường ≈$2,000/tháng",
+         "bar": "56%",
+         "top": false
+        },
+        {
+         "text": "TMGM Pro · Qua mã IB riêng, spread vàng rộng hơn Classic $1,600/tháng",
+         "bar": "44%",
+         "top": false
+        },
+        {
+         "text": "Exness Standard · 40% spread $1,592/tháng",
+         "bar": "44%",
+         "top": false
+        },
+        {
+         "text": "Ultima Link No Markup · Spread thường $1,280/tháng",
+         "bar": "36%",
+         "top": false
+        },
+        {
+         "text": "IC Markets Standard $800/tháng",
+         "bar": "22%",
+         "top": false
+        },
+        {
+         "text": "VTMarkets Chưa xác nhận Chưa xác nhận",
+         "bar": "0%",
+         "top": false
+        }
+       ]
+      }
+     }
+    },
+    {
+     "input": {
+      "toggle": true,
+      "readFxCalc": true
+     },
+     "expected": {
+      "count": "10 / 10 sàn",
+      "toggle": "false",
+      "groupLabels": [
+       "ĐỐI TÁC ƯU TIÊN",
+       "CÁC SÀN KHÁC"
+      ],
+      "pressed": [
+       [
+        "Đối tác ưu tiên"
+       ],
+       []
+      ],
+      "rows": [
+       "Exness",
+       "XM",
+       "HFM",
+       "Vantage",
+       "IC Markets",
+       "Tickmill",
+       "VTMarkets",
+       "ECMarkets",
+       "Ultima",
+       "TMGM"
+      ],
+      "selected": [],
+      "disabled": [],
+      "empty": null,
+      "footer": "Đang xếp: đối tác ưu tiên trước, rồi theo Điểm Backcom.io · gồm cả link markup",
+      "cmpbar": null,
+      "cmpCards": 0,
+      "fxCalc": {
+       "pressed": [
+        "200 lot"
+       ],
+       "mode": "Gồm cả link markup · bật \"Chỉ link spread thường\" ở bảng để so cùng chuẩn",
+       "rows": [
+        {
+         "text": "ECMarkets STD-PXX · +2 pips $7,600/tháng",
+         "bar": "100%",
+         "top": true
+        },
+        {
+         "text": "Ultima Link Markup 2 · Spread +2 pip $4,480/tháng",
+         "bar": "59%",
+         "top": false
+        },
+        {
+         "text": "TMGM Standard · Spread rộng hơn Classic, hoàn cao hơn $3,680/tháng",
+         "bar": "48%",
+         "top": false
+        },
+        {
+         "text": "HFM Link Markup 1 (spread SP43) $3,600/tháng",
+         "bar": "47%",
+         "top": false
+        },
+        {
+         "text": "Vantage Standard — link Backcom Cao · Spread 32–36 ≈$3,600/tháng",
+         "bar": "47%",
+         "top": false
+        },
+        {
+         "text": "XM Standard / Standard Micro $3,600/tháng",
+         "bar": "47%",
+         "top": false
+        },
+        {
+         "text": "Tickmill Classic · Spread từ 1.6 pip $3,200/tháng",
+         "bar": "42%",
+         "top": false
+        },
+        {
+         "text": "VTMarkets Link EXP $2,560/tháng",
+         "bar": "34%",
+         "top": false
+        },
+        {
+         "text": "Exness Standard · 40% spread $1,592/tháng",
+         "bar": "21%",
+         "top": false
+        },
+        {
+         "text": "IC Markets Standard $800/tháng",
+         "bar": "11%",
+         "top": false
+        }
+       ]
+      }
+     }
+    },
+    {
+     "input": {
+      "select": "Exness"
+     },
+     "expected": {
+      "count": "10 / 10 sàn",
+      "toggle": "false",
+      "groupLabels": [
+       "ĐỐI TÁC ƯU TIÊN",
+       "CÁC SÀN KHÁC"
+      ],
+      "pressed": [
+       [
+        "Đối tác ưu tiên"
+       ],
+       []
+      ],
+      "rows": [
+       "Exness",
+       "XM",
+       "HFM",
+       "Vantage",
+       "IC Markets",
+       "Tickmill",
+       "VTMarkets",
+       "ECMarkets",
+       "Ultima",
+       "TMGM"
+      ],
+      "selected": [
+       "Exness"
+      ],
+      "disabled": [],
+      "empty": null,
+      "footer": "Đang xếp: đối tác ưu tiên trước, rồi theo Điểm Backcom.io · gồm cả link markup",
+      "cmpbar": "Đã chọn: Exness So Sánh (1) Bỏ Chọn",
+      "cmpCards": 0
+     }
+    },
+    {
+     "input": {
+      "select": "XM"
+     },
+     "expected": {
+      "count": "10 / 10 sàn",
+      "toggle": "false",
+      "groupLabels": [
+       "ĐỐI TÁC ƯU TIÊN",
+       "CÁC SÀN KHÁC"
+      ],
+      "pressed": [
+       [
+        "Đối tác ưu tiên"
+       ],
+       []
+      ],
+      "rows": [
+       "Exness",
+       "XM",
+       "HFM",
+       "Vantage",
+       "IC Markets",
+       "Tickmill",
+       "VTMarkets",
+       "ECMarkets",
+       "Ultima",
+       "TMGM"
+      ],
+      "selected": [
+       "Exness",
+       "XM"
+      ],
+      "disabled": [],
+      "empty": null,
+      "footer": "Đang xếp: đối tác ưu tiên trước, rồi theo Điểm Backcom.io · gồm cả link markup",
+      "cmpbar": "Đã chọn: Exness, XM So Sánh (2) Bỏ Chọn",
+      "cmpCards": 0
+     }
+    },
+    {
+     "input": {
+      "select": "HFM"
+     },
+     "expected": {
+      "count": "10 / 10 sàn",
+      "toggle": "false",
+      "groupLabels": [
+       "ĐỐI TÁC ƯU TIÊN",
+       "CÁC SÀN KHÁC"
+      ],
+      "pressed": [
+       [
+        "Đối tác ưu tiên"
+       ],
+       []
+      ],
+      "rows": [
+       "Exness",
+       "XM",
+       "HFM",
+       "Vantage",
+       "IC Markets",
+       "Tickmill",
+       "VTMarkets",
+       "ECMarkets",
+       "Ultima",
+       "TMGM"
+      ],
+      "selected": [
+       "Exness",
+       "XM",
+       "HFM"
+      ],
+      "disabled": [
+       "Vantage",
+       "IC Markets",
+       "Tickmill",
+       "VTMarkets",
+       "ECMarkets",
+       "Ultima",
+       "TMGM"
+      ],
+      "empty": null,
+      "footer": "Đang xếp: đối tác ưu tiên trước, rồi theo Điểm Backcom.io · gồm cả link markup",
+      "cmpbar": "Đã chọn: Exness, XM, HFM So Sánh (3) Bỏ Chọn",
+      "cmpCards": 0
+     }
+    },
+    {
+     "input": {
+      "pick": "So Sánh 5 Sàn"
+     },
+     "expected": {
+      "count": "10 / 10 sàn",
+      "toggle": "false",
+      "groupLabels": [
+       "ĐỐI TÁC ƯU TIÊN",
+       "CÁC SÀN KHÁC"
+      ],
+      "pressed": [
+       [
+        "Đối tác ưu tiên"
+       ],
+       []
+      ],
+      "rows": [
+       "Exness",
+       "XM",
+       "HFM",
+       "Vantage",
+       "IC Markets",
+       "Tickmill",
+       "VTMarkets",
+       "ECMarkets",
+       "Ultima",
+       "TMGM"
+      ],
+      "selected": [
+       "Exness",
+       "Vantage",
+       "Tickmill"
+      ],
+      "disabled": [
+       "XM",
+       "HFM",
+       "IC Markets",
+       "VTMarkets",
+       "ECMarkets",
+       "Ultima",
+       "TMGM"
+      ],
+      "empty": null,
+      "footer": "Đang xếp: đối tác ưu tiên trước, rồi theo Điểm Backcom.io · gồm cả link markup",
+      "cmpbar": "Đã chọn: Exness, Vantage, Tickmill Ẩn So Sánh Bỏ Chọn",
+      "cmpCards": 3
+     }
+    }
+   ]
+  },
+  {
+   "id": "TV-021",
+   "kind": "ui-flow",
+   "feature": "FxTable hub",
+   "page": "/vi/broker",
+   "obligation": "BRK-38",
+   "source": "measure/observed.json#vi-broker-cmp (live, 2026-12-01T03:52:53.023Z)",
+   "driver": "bar=.bkh-bar; sort chips=.bkh-chips:nth-of-type(1) button (match text); filter chips=.bkh-chips:nth-of-type(2) button; search=input.bkh-q; toggle=.bkh-toggle; select=li.bkh-row .bkh-check; compare bar=.bkh-cmpbar (.bk2-cta = Compare/Hide, last button = Clear); empty reset=.bkh-table .border-dashed button; PickCompare=button with its label; FxCalc chips inside the rounded-3xl box that has an <ol>",
+   "note": "steps whose click was intercepted in the headless run (cmpbar via .click) are omitted; see vi-broker-cmp for the compare-bar flow",
+   "initial": {
+    "count": "10 / 10 sàn",
+    "toggle": "false",
+    "groupLabels": [
+     "ĐỐI TÁC ƯU TIÊN",
+     "CÁC SÀN KHÁC"
+    ],
+    "pressed": [
+     [
+      "Đối tác ưu tiên"
+     ],
+     []
+    ],
+    "rows": [
+     "Exness",
+     "XM",
+     "HFM",
+     "Vantage",
+     "IC Markets",
+     "Tickmill",
+     "VTMarkets",
+     "ECMarkets",
+     "Ultima",
+     "TMGM"
+    ],
+    "selected": [],
+    "disabled": [],
+    "empty": null,
+    "footer": "Đang xếp: đối tác ưu tiên trước, rồi theo Điểm Backcom.io · gồm cả link markup",
+    "cmpbar": null,
+    "cmpCards": 0
+   },
+   "steps": [
+    {
+     "input": {
+      "select": "Exness"
+     },
+     "expected": {
+      "count": "10 / 10 sàn",
+      "toggle": "false",
+      "groupLabels": [
+       "ĐỐI TÁC ƯU TIÊN",
+       "CÁC SÀN KHÁC"
+      ],
+      "pressed": [
+       [
+        "Đối tác ưu tiên"
+       ],
+       []
+      ],
+      "rows": [
+       "Exness",
+       "XM",
+       "HFM",
+       "Vantage",
+       "IC Markets",
+       "Tickmill",
+       "VTMarkets",
+       "ECMarkets",
+       "Ultima",
+       "TMGM"
+      ],
+      "selected": [
+       "Exness"
+      ],
+      "disabled": [],
+      "empty": null,
+      "footer": "Đang xếp: đối tác ưu tiên trước, rồi theo Điểm Backcom.io · gồm cả link markup",
+      "cmpbar": "Đã chọn: Exness So Sánh (1) Bỏ Chọn",
+      "cmpCards": 0
+     }
+    },
+    {
+     "input": {
+      "select": "TMGM"
+     },
+     "expected": {
+      "count": "10 / 10 sàn",
+      "toggle": "false",
+      "groupLabels": [
+       "ĐỐI TÁC ƯU TIÊN",
+       "CÁC SÀN KHÁC"
+      ],
+      "pressed": [
+       [
+        "Đối tác ưu tiên"
+       ],
+       []
+      ],
+      "rows": [
+       "Exness",
+       "XM",
+       "HFM",
+       "Vantage",
+       "IC Markets",
+       "Tickmill",
+       "VTMarkets",
+       "ECMarkets",
+       "Ultima",
+       "TMGM"
+      ],
+      "selected": [
+       "Exness",
+       "TMGM"
+      ],
+      "disabled": [],
+      "empty": null,
+      "footer": "Đang xếp: đối tác ưu tiên trước, rồi theo Điểm Backcom.io · gồm cả link markup",
+      "cmpbar": "Đã chọn: Exness, TMGM So Sánh (2) Bỏ Chọn",
+      "cmpCards": 0
+     }
+    },
+    {
+     "input": {
+      "openCompare": true
+     },
+     "expected": {
+      "count": "10 / 10 sàn",
+      "toggle": "false",
+      "groupLabels": [
+       "ĐỐI TÁC ƯU TIÊN",
+       "CÁC SÀN KHÁC"
+      ],
+      "pressed": [
+       [
+        "Đối tác ưu tiên"
+       ],
+       []
+      ],
+      "rows": [
+       "Exness",
+       "XM",
+       "HFM",
+       "Vantage",
+       "IC Markets",
+       "Tickmill",
+       "VTMarkets",
+       "ECMarkets",
+       "Ultima",
+       "TMGM"
+      ],
+      "selected": [
+       "Exness",
+       "TMGM"
+      ],
+      "disabled": [],
+      "empty": null,
+      "footer": "Đang xếp: đối tác ưu tiên trước, rồi theo Điểm Backcom.io · gồm cả link markup",
+      "cmpbar": "Đã chọn: Exness, TMGM Ẩn So Sánh Bỏ Chọn",
+      "cmpCards": 2
+     }
+    },
+    {
+     "input": {
+      "openCompare": true
+     },
+     "expected": {
+      "count": "10 / 10 sàn",
+      "toggle": "false",
+      "groupLabels": [
+       "ĐỐI TÁC ƯU TIÊN",
+       "CÁC SÀN KHÁC"
+      ],
+      "pressed": [
+       [
+        "Đối tác ưu tiên"
+       ],
+       []
+      ],
+      "rows": [
+       "Exness",
+       "XM",
+       "HFM",
+       "Vantage",
+       "IC Markets",
+       "Tickmill",
+       "VTMarkets",
+       "ECMarkets",
+       "Ultima",
+       "TMGM"
+      ],
+      "selected": [
+       "Exness",
+       "TMGM"
+      ],
+      "disabled": [],
+      "empty": null,
+      "footer": "Đang xếp: đối tác ưu tiên trước, rồi theo Điểm Backcom.io · gồm cả link markup",
+      "cmpbar": "Đã chọn: Exness, TMGM So Sánh (2) Bỏ Chọn",
+      "cmpCards": 0
+     }
+    },
+    {
+     "input": {
+      "clear": true
+     },
+     "expected": {
+      "count": "10 / 10 sàn",
+      "toggle": "false",
+      "groupLabels": [
+       "ĐỐI TÁC ƯU TIÊN",
+       "CÁC SÀN KHÁC"
+      ],
+      "pressed": [
+       [
+        "Đối tác ưu tiên"
+       ],
+       []
+      ],
+      "rows": [
+       "Exness",
+       "XM",
+       "HFM",
+       "Vantage",
+       "IC Markets",
+       "Tickmill",
+       "VTMarkets",
+       "ECMarkets",
+       "Ultima",
+       "TMGM"
+      ],
+      "selected": [],
+      "disabled": [],
+      "empty": null,
+      "footer": "Đang xếp: đối tác ưu tiên trước, rồi theo Điểm Backcom.io · gồm cả link markup",
+      "cmpbar": null,
+      "cmpCards": 0
+     }
+    },
+    {
+     "input": {
+      "pick": "So Sánh 2 Sàn"
+     },
+     "expected": {
+      "count": "10 / 10 sàn",
+      "toggle": "false",
+      "groupLabels": [
+       "ĐỐI TÁC ƯU TIÊN",
+       "CÁC SÀN KHÁC"
+      ],
+      "pressed": [
+       [
+        "Đối tác ưu tiên"
+       ],
+       []
+      ],
+      "rows": [
+       "Exness",
+       "XM",
+       "HFM",
+       "Vantage",
+       "IC Markets",
+       "Tickmill",
+       "VTMarkets",
+       "ECMarkets",
+       "Ultima",
+       "TMGM"
+      ],
+      "selected": [
+       "XM",
+       "ECMarkets"
+      ],
+      "disabled": [],
+      "empty": null,
+      "footer": "Đang xếp: đối tác ưu tiên trước, rồi theo Điểm Backcom.io · gồm cả link markup",
+      "cmpbar": "Đã chọn: XM, ECMarkets Ẩn So Sánh Bỏ Chọn",
+      "cmpCards": 2
+     }
+    },
+    {
+     "input": {
+      "select": "XM"
+     },
+     "expected": {
+      "count": "10 / 10 sàn",
+      "toggle": "false",
+      "groupLabels": [
+       "ĐỐI TÁC ƯU TIÊN",
+       "CÁC SÀN KHÁC"
+      ],
+      "pressed": [
+       [
+        "Đối tác ưu tiên"
+       ],
+       []
+      ],
+      "rows": [
+       "Exness",
+       "XM",
+       "HFM",
+       "Vantage",
+       "IC Markets",
+       "Tickmill",
+       "VTMarkets",
+       "ECMarkets",
+       "Ultima",
+       "TMGM"
+      ],
+      "selected": [
+       "ECMarkets"
+      ],
+      "disabled": [],
+      "empty": null,
+      "footer": "Đang xếp: đối tác ưu tiên trước, rồi theo Điểm Backcom.io · gồm cả link markup",
+      "cmpbar": "Đã chọn: ECMarkets Ẩn So Sánh Bỏ Chọn",
+      "cmpCards": 1
+     }
+    },
+    {
+     "input": {
+      "select": "ECMarkets"
+     },
+     "expected": {
+      "count": "10 / 10 sàn",
+      "toggle": "false",
+      "groupLabels": [
+       "ĐỐI TÁC ƯU TIÊN",
+       "CÁC SÀN KHÁC"
+      ],
+      "pressed": [
+       [
+        "Đối tác ưu tiên"
+       ],
+       []
+      ],
+      "rows": [
+       "Exness",
+       "XM",
+       "HFM",
+       "Vantage",
+       "IC Markets",
+       "Tickmill",
+       "VTMarkets",
+       "ECMarkets",
+       "Ultima",
+       "TMGM"
+      ],
+      "selected": [],
+      "disabled": [],
+      "empty": null,
+      "footer": "Đang xếp: đối tác ưu tiên trước, rồi theo Điểm Backcom.io · gồm cả link markup",
+      "cmpbar": null,
+      "cmpCards": 0
+     }
+    }
+   ]
+  },
+  {
+   "id": "TV-022",
+   "kind": "ui-flow",
+   "feature": "FxTable hub",
+   "page": "/en/broker",
+   "obligation": "BRK-31..BRK-33",
+   "source": "measure/observed.json#en-broker-hub (live, 2026-12-01T03:53:17.220Z)",
+   "driver": "bar=.bkh-bar; sort chips=.bkh-chips:nth-of-type(1) button (match text); filter chips=.bkh-chips:nth-of-type(2) button; search=input.bkh-q; toggle=.bkh-toggle; select=li.bkh-row .bkh-check; compare bar=.bkh-cmpbar (.bk2-cta = Compare/Hide, last button = Clear); empty reset=.bkh-table .border-dashed button; PickCompare=button with its label; FxCalc chips inside the rounded-3xl box that has an <ol>",
+   "note": "steps whose click was intercepted in the headless run (cmpbar via .click) are omitted; see vi-broker-cmp for the compare-bar flow",
+   "initial": {
+    "count": "10 of 10 brokers",
+    "toggle": "false",
+    "groupLabels": [
+     "PRIORITY PARTNERS",
+     "OTHER BROKERS"
+    ],
+    "pressed": [
+     [
+      "Priority partners"
+     ],
+     []
+    ],
+    "rows": [
+     "Exness",
+     "XM",
+     "HFM",
+     "Vantage",
+     "IC Markets",
+     "Tickmill",
+     "VTMarkets",
+     "ECMarkets",
+     "Ultima",
+     "TMGM"
+    ],
+    "selected": [],
+    "disabled": [],
+    "empty": null,
+    "footer": "Sorted by: priority partners first, then Backcom.io Score · markup links included",
+    "cmpbar": null,
+    "cmpCards": 0
+   },
+   "steps": [
+    {
+     "input": {
+      "sort": "Score"
+     },
+     "expected": {
+      "count": "10 of 10 brokers",
+      "toggle": "false",
+      "groupLabels": [],
+      "pressed": [
+       [
+        "Backcom.io Score"
+       ],
+       []
+      ],
+      "rows": [
+       "Exness",
+       "XM",
+       "IC Markets",
+       "HFM",
+       "Vantage",
+       "Tickmill",
+       "VTMarkets",
+       "ECMarkets",
+       "Ultima",
+       "TMGM"
+      ],
+      "selected": [],
+      "disabled": [],
+      "empty": null,
+      "footer": "Sorted by: Backcom.io Score · markup links included",
+      "cmpbar": null,
+      "cmpCards": 0
+     }
+    },
+    {
+     "input": {
+      "filter": "Daily"
+     },
+     "expected": {
+      "count": "7 of 10 brokers",
+      "toggle": "false",
+      "groupLabels": [],
+      "pressed": [
+       [
+        "Backcom.io Score"
+       ],
+       [
+        "Pays daily"
+       ]
+      ],
+      "rows": [
+       "Exness",
+       "XM",
+       "HFM",
+       "Vantage",
+       "VTMarkets",
+       "Ultima",
+       "TMGM"
+      ],
+      "selected": [],
+      "disabled": [],
+      "empty": null,
+      "footer": "Sorted by: Backcom.io Score · markup links included",
+      "cmpbar": null,
+      "cmpCards": 0
+     }
+    },
+    {
+     "input": {
+      "q": "ic"
+     },
+     "expected": {
+      "count": "0 of 10 brokers",
+      "toggle": "false",
+      "groupLabels": [],
+      "pressed": [
+       [
+        "Backcom.io Score"
+       ],
+       [
+        "Pays daily"
+       ]
+      ],
+      "rows": [],
+      "selected": [],
+      "disabled": [],
+      "empty": "No broker matches these filters.",
+      "footer": "Sorted by: Backcom.io Score · markup links included",
+      "cmpbar": null,
+      "cmpCards": 0
+     }
+    }
+   ]
+  },
+  {
+   "id": "TV-023",
+   "kind": "ui-flow",
+   "feature": "CxTable hub",
+   "page": "/en/exchange",
+   "obligation": "BRK-40..BRK-43,BRK-38",
+   "source": "measure/observed.json#en-exchange-hub (live, 2026-12-01T03:47:45.066Z)",
+   "driver": "bar=.bkh-bar; sort chips=.bkh-chips:nth-of-type(1) button (match text); filter chips=.bkh-chips:nth-of-type(2) button; search=input.bkh-q; toggle=.bkh-toggle; select=li.bkh-row .bkh-check; compare bar=.bkh-cmpbar (.bk2-cta = Compare/Hide, last button = Clear); empty reset=.bkh-table .border-dashed button; PickCompare=button with its label; FxCalc chips inside the rounded-3xl box that has an <ol>",
+   "note": "steps whose click was intercepted in the headless run (cmpbar via .click) are omitted; see vi-broker-cmp for the compare-bar flow",
+   "initial": {
+    "count": "9 of 9 exchanges",
+    "toggle": null,
+    "groupLabels": [],
+    "pressed": [
+     [
+      "Backcom.io Score"
+     ],
+     []
+    ],
+    "rows": [
+     "OKX",
+     "Bybit",
+     "Binance",
+     "Gate.io",
+     "Kucoin",
+     "Bitget",
+     "BingX",
+     "MEXC",
+     "Bitunix"
+    ],
+    "selected": [],
+    "disabled": [],
+    "empty": null,
+    "footer": "Sorted by: Backcom.io Score",
+    "cmpbar": null,
+    "cmpCards": 0
+   },
+   "steps": [
+    {
+     "input": {
+      "sort": "Highest"
+     },
+     "expected": {
+      "count": "9 of 9 exchanges",
+      "toggle": null,
+      "groupLabels": [],
+      "pressed": [
+       [
+        "Highest rebate"
+       ],
+       []
+      ],
+      "rows": [
+       "Gate.io",
+       "Kucoin",
+       "Bitunix",
+       "Bybit",
+       "OKX",
+       "BingX",
+       "Bitget",
+       "MEXC",
+       "Binance"
+      ],
+      "selected": [],
+      "disabled": [],
+      "empty": null,
+      "footer": "Sorted by: Highest rebate",
+      "cmpbar": null,
+      "cmpCards": 0
+     }
+    },
+    {
+     "input": {
+      "sort": "Fastest"
+     },
+     "expected": {
+      "count": "9 of 9 exchanges",
+      "toggle": null,
+      "groupLabels": [],
+      "pressed": [
+       [
+        "Fastest payout"
+       ],
+       []
+      ],
+      "rows": [
+       "Bitunix",
+       "OKX",
+       "Gate.io",
+       "Kucoin",
+       "BingX",
+       "Bitget",
+       "MEXC",
+       "Bybit",
+       "Binance"
+      ],
+      "selected": [],
+      "disabled": [],
+      "empty": null,
+      "footer": "Sorted by: Fastest payout",
+      "cmpbar": null,
+      "cmpCards": 0
+     }
+    },
+    {
+     "input": {
+      "sort": "A–Z"
+     },
+     "expected": {
+      "count": "9 of 9 exchanges",
+      "toggle": null,
+      "groupLabels": [],
+      "pressed": [
+       [
+        "A–Z"
+       ],
+       []
+      ],
+      "rows": [
+       "Binance",
+       "BingX",
+       "Bitget",
+       "Bitunix",
+       "Bybit",
+       "Gate.io",
+       "Kucoin",
+       "MEXC",
+       "OKX"
+      ],
+      "selected": [],
+      "disabled": [],
+      "empty": null,
+      "footer": "Sorted by: A–Z",
+      "cmpbar": null,
+      "cmpCards": 0
+     }
+    },
+    {
+     "input": {
+      "sort": "Score"
+     },
+     "expected": {
+      "count": "9 of 9 exchanges",
+      "toggle": null,
+      "groupLabels": [],
+      "pressed": [
+       [
+        "Backcom.io Score"
+       ],
+       []
+      ],
+      "rows": [
+       "OKX",
+       "Bybit",
+       "Binance",
+       "Gate.io",
+       "Kucoin",
+       "Bitget",
+       "BingX",
+       "MEXC",
+       "Bitunix"
+      ],
+      "selected": [],
+      "disabled": [],
+      "empty": null,
+      "footer": "Sorted by: Backcom.io Score",
+      "cmpbar": null,
+      "cmpCards": 0
+     }
+    },
+    {
+     "input": {
+      "filter": "automatically"
+     },
+     "expected": {
+      "count": "7 of 9 exchanges",
+      "toggle": null,
+      "groupLabels": [],
+      "pressed": [
+       [
+        "Backcom.io Score"
+       ],
+       [
+        "Exchange pays automatically"
+       ]
+      ],
+      "rows": [
+       "OKX",
+       "Gate.io",
+       "Kucoin",
+       "Bitget",
+       "BingX",
+       "MEXC",
+       "Bitunix"
+      ],
+      "selected": [],
+      "disabled": [],
+      "empty": null,
+      "footer": "Sorted by: Backcom.io Score",
+      "cmpbar": null,
+      "cmpCards": 0
+     }
+    },
+    {
+     "input": {
+      "filter": "Two"
+     },
+     "expected": {
+      "count": "4 of 9 exchanges",
+      "toggle": null,
+      "groupLabels": [],
+      "pressed": [
+       [
+        "Backcom.io Score"
+       ],
+       [
+        "Exchange pays automatically",
+        "Two payouts"
+       ]
+      ],
+      "rows": [
+       "OKX",
+       "Gate.io",
+       "Bitget",
+       "MEXC"
+      ],
+      "selected": [],
+      "disabled": [],
+      "empty": null,
+      "footer": "Sorted by: Backcom.io Score",
+      "cmpbar": null,
+      "cmpCards": 0
+     }
+    },
+    {
+     "input": {
+      "filter": "automatically"
+     },
+     "expected": {
+      "count": "4 of 9 exchanges",
+      "toggle": null,
+      "groupLabels": [],
+      "pressed": [
+       [
+        "Backcom.io Score"
+       ],
+       [
+        "Two payouts"
+       ]
+      ],
+      "rows": [
+       "OKX",
+       "Gate.io",
+       "Bitget",
+       "MEXC"
+      ],
+      "selected": [],
+      "disabled": [],
+      "empty": null,
+      "footer": "Sorted by: Backcom.io Score",
+      "cmpbar": null,
+      "cmpCards": 0
+     }
+    },
+    {
+     "input": {
+      "filter": "Two"
+     },
+     "expected": {
+      "count": "9 of 9 exchanges",
+      "toggle": null,
+      "groupLabels": [],
+      "pressed": [
+       [
+        "Backcom.io Score"
+       ],
+       []
+      ],
+      "rows": [
+       "OKX",
+       "Bybit",
+       "Binance",
+       "Gate.io",
+       "Kucoin",
+       "Bitget",
+       "BingX",
+       "MEXC",
+       "Bitunix"
+      ],
+      "selected": [],
+      "disabled": [],
+      "empty": null,
+      "footer": "Sorted by: Backcom.io Score",
+      "cmpbar": null,
+      "cmpCards": 0
+     }
+    },
+    {
+     "input": {
+      "filter": "Paid by"
+     },
+     "expected": {
+      "count": "6 of 9 exchanges",
+      "toggle": null,
+      "groupLabels": [],
+      "pressed": [
+       [
+        "Backcom.io Score"
+       ],
+       [
+        "Paid by Backcom.io"
+       ]
+      ],
+      "rows": [
+       "OKX",
+       "Bybit",
+       "Binance",
+       "Gate.io",
+       "Bitget",
+       "MEXC"
+      ],
+      "selected": [],
+      "disabled": [],
+      "empty": null,
+      "footer": "Sorted by: Backcom.io Score",
+      "cmpbar": null,
+      "cmpCards": 0
+     }
+    },
+    {
+     "input": {
+      "filter": "Paid by"
+     },
+     "expected": {
+      "count": "9 of 9 exchanges",
+      "toggle": null,
+      "groupLabels": [],
+      "pressed": [
+       [
+        "Backcom.io Score"
+       ],
+       []
+      ],
+      "rows": [
+       "OKX",
+       "Bybit",
+       "Binance",
+       "Gate.io",
+       "Kucoin",
+       "Bitget",
+       "BingX",
+       "MEXC",
+       "Bitunix"
+      ],
+      "selected": [],
+      "disabled": [],
+      "empty": null,
+      "footer": "Sorted by: Backcom.io Score",
+      "cmpbar": null,
+      "cmpCards": 0
+     }
+    },
+    {
+     "input": {
+      "q": "bit"
+     },
+     "expected": {
+      "count": "3 of 9 exchanges",
+      "toggle": null,
+      "groupLabels": [],
+      "pressed": [
+       [
+        "Backcom.io Score"
+       ],
+       []
+      ],
+      "rows": [
+       "Bybit",
+       "Bitget",
+       "Bitunix"
+      ],
+      "selected": [],
+      "disabled": [],
+      "empty": null,
+      "footer": "Sorted by: Backcom.io Score",
+      "cmpbar": null,
+      "cmpCards": 0
+     }
+    },
+    {
+     "input": {
+      "q": ""
+     },
+     "expected": {
+      "count": "9 of 9 exchanges",
+      "toggle": null,
+      "groupLabels": [],
+      "pressed": [
+       [
+        "Backcom.io Score"
+       ],
+       []
+      ],
+      "rows": [
+       "OKX",
+       "Bybit",
+       "Binance",
+       "Gate.io",
+       "Kucoin",
+       "Bitget",
+       "BingX",
+       "MEXC",
+       "Bitunix"
+      ],
+      "selected": [],
+      "disabled": [],
+      "empty": null,
+      "footer": "Sorted by: Backcom.io Score",
+      "cmpbar": null,
+      "cmpCards": 0
+     }
+    },
+    {
+     "input": {
+      "select": "OKX"
+     },
+     "expected": {
+      "count": "9 of 9 exchanges",
+      "toggle": null,
+      "groupLabels": [],
+      "pressed": [
+       [
+        "Backcom.io Score"
+       ],
+       []
+      ],
+      "rows": [
+       "OKX",
+       "Bybit",
+       "Binance",
+       "Gate.io",
+       "Kucoin",
+       "Bitget",
+       "BingX",
+       "MEXC",
+       "Bitunix"
+      ],
+      "selected": [
+       "OKX"
+      ],
+      "disabled": [],
+      "empty": null,
+      "footer": "Sorted by: Backcom.io Score",
+      "cmpbar": "Selected: OKX Compare (1) Clear",
+      "cmpCards": 0
+     }
+    },
+    {
+     "input": {
+      "select": "Bybit"
+     },
+     "expected": {
+      "count": "9 of 9 exchanges",
+      "toggle": null,
+      "groupLabels": [],
+      "pressed": [
+       [
+        "Backcom.io Score"
+       ],
+       []
+      ],
+      "rows": [
+       "OKX",
+       "Bybit",
+       "Binance",
+       "Gate.io",
+       "Kucoin",
+       "Bitget",
+       "BingX",
+       "MEXC",
+       "Bitunix"
+      ],
+      "selected": [
+       "OKX",
+       "Bybit"
+      ],
+      "disabled": [],
+      "empty": null,
+      "footer": "Sorted by: Backcom.io Score",
+      "cmpbar": "Selected: OKX, Bybit Compare (2) Clear",
+      "cmpCards": 0
+     }
+    },
+    {
+     "input": {
+      "pick": "Compare The 3"
+     },
+     "expected": {
+      "count": "9 of 9 exchanges",
+      "toggle": null,
+      "groupLabels": [],
+      "pressed": [
+       [
+        "Backcom.io Score"
+       ],
+       []
+      ],
+      "rows": [
+       "OKX",
+       "Bybit",
+       "Binance",
+       "Gate.io",
+       "Kucoin",
+       "Bitget",
+       "BingX",
+       "MEXC",
+       "Bitunix"
+      ],
+      "selected": [
+       "Gate.io",
+       "Kucoin",
+       "Bitunix"
+      ],
+      "disabled": [
+       "OKX",
+       "Bybit",
+       "Binance",
+       "Bitget",
+       "BingX",
+       "MEXC"
+      ],
+      "empty": null,
+      "footer": "Sorted by: Backcom.io Score",
+      "cmpbar": "Selected: Gate.io, Kucoin, Bitunix Hide Comparison Clear",
+      "cmpCards": 3
+     }
+    }
+   ]
+  },
+  {
+   "id": "TV-024",
+   "kind": "ui-flow",
+   "feature": "CxCalc (exchange hub calculator)",
+   "page": "/en/exchange",
+   "obligation": "BRK-44",
+   "source": "measure/observed.json#en-exchange-calc (live, 2026-12-01T03:48:23.025Z)",
+   "driver": "slider=#cx-vol (index 0..11, set value + input event); rate chips inside the same rounded-3xl box",
+   "initial": {
+    "slider": "6",
+    "ariaValueText": "$1,000,000/mo",
+    "out": "$1,000,000/mo",
+    "rates": [
+     [
+      "Futures · taker 0.05%",
+      "true"
+     ],
+     [
+      "Futures · maker 0.02%",
+      "false"
+     ],
+     [
+      "Spot 0.1%",
+      "false"
+     ]
+    ],
+    "dl": [
+     "Fees you pay $500/mo",
+     "You get back, best rate $300/mo 60% of fees on Bitunix, Gate.io & Kucoin",
+     "Over a year ≈ $3,600"
+    ],
+    "rows": [
+     "Bitunix $300/mo 60% of fees — $300 from Bitunix, instant",
+     "Gate.io $300/mo 60% of fees — $100 from Gate.io, daily + $200 from Backcom.io, every Monday",
+     "Kucoin $300/mo 60% of fees — $300 from Kucoin, daily",
+     "BingX $250/mo 50% of fees — $250 from BingX, daily",
+     "Bitget $250/mo 50% of fees — $100 from Bitget, daily + $150 from Backcom.io, every Monday",
+     "Bybit $250/mo 50% of fees — $250 from Backcom.io, every Monday",
+     "MEXC $250/mo 50% of fees — $100 from MEXC, daily + $150 from Backcom.io, every Monday",
+     "OKX $250/mo 50% of fees — $100 from OKX, hourly + $150 from Backcom.io, every Monday",
+     "Binance ≤ $150/mo ≤ 30% of fees — ≤ $150 from Backcom.io, every Monday"
+    ]
+   },
+   "steps": [
+    {
+     "input": {
+      "slider": 0
+     },
+     "expected": {
+      "slider": "0",
+      "ariaValueText": "$10,000/mo",
+      "out": "$10,000/mo",
+      "rates": [
+       [
+        "Futures · taker 0.05%",
+        "true"
+       ],
+       [
+        "Futures · maker 0.02%",
+        "false"
+       ],
+       [
+        "Spot 0.1%",
+        "false"
+       ]
+      ],
+      "dl": [
+       "Fees you pay $5/mo",
+       "You get back, best rate $3/mo 60% of fees on Bitunix, Gate.io & Kucoin",
+       "Over a year ≈ $36"
+      ],
+      "rows": [
+       "Bitunix $3/mo 60% of fees — $3 from Bitunix, instant",
+       "Gate.io $3/mo 60% of fees — $1 from Gate.io, daily + $2 from Backcom.io, every Monday",
+       "Kucoin $3/mo 60% of fees — $3 from Kucoin, daily",
+       "BingX $2.5/mo 50% of fees — $2.5 from BingX, daily",
+       "Bitget $2.5/mo 50% of fees — $1 from Bitget, daily + $1.5 from Backcom.io, every Monday",
+       "Bybit $2.5/mo 50% of fees — $2.5 from Backcom.io, every Monday",
+       "MEXC $2.5/mo 50% of fees — $1 from MEXC, daily + $1.5 from Backcom.io, every Monday",
+       "OKX $2.5/mo 50% of fees — $1 from OKX, hourly + $1.5 from Backcom.io, every Monday",
+       "Binance ≤ $1.5/mo ≤ 30% of fees — ≤ $1.5 from Backcom.io, every Monday"
+      ]
+     }
+    },
+    {
+     "input": {
+      "slider": 11
+     },
+     "expected": {
+      "slider": "11",
+      "ariaValueText": "$50,000,000/mo",
+      "out": "$50,000,000/mo",
+      "rates": [
+       [
+        "Futures · taker 0.05%",
+        "true"
+       ],
+       [
+        "Futures · maker 0.02%",
+        "false"
+       ],
+       [
+        "Spot 0.1%",
+        "false"
+       ]
+      ],
+      "dl": [
+       "Fees you pay $25,000/mo",
+       "You get back, best rate $15,000/mo 60% of fees on Bitunix, Gate.io & Kucoin",
+       "Over a year ≈ $180,000"
+      ],
+      "rows": [
+       "Bitunix $15,000/mo 60% of fees — $15,000 from Bitunix, instant",
+       "Gate.io $15,000/mo 60% of fees — $5,000 from Gate.io, daily + $10,000 from Backcom.io, every Monday",
+       "Kucoin $15,000/mo 60% of fees — $15,000 from Kucoin, daily",
+       "BingX $12,500/mo 50% of fees — $12,500 from BingX, daily",
+       "Bitget $12,500/mo 50% of fees — $5,000 from Bitget, daily + $7,500 from Backcom.io, every Monday",
+       "Bybit $12,500/mo 50% of fees — $12,500 from Backcom.io, every Monday",
+       "MEXC $12,500/mo 50% of fees — $5,000 from MEXC, daily + $7,500 from Backcom.io, every Monday",
+       "OKX $12,500/mo 50% of fees — $5,000 from OKX, hourly + $7,500 from Backcom.io, every Monday",
+       "Binance ≤ $7,500/mo ≤ 30% of fees — ≤ $7,500 from Backcom.io, every Monday"
+      ]
+     }
+    },
+    {
+     "input": {
+      "slider": 4
+     },
+     "expected": {
+      "slider": "4",
+      "ariaValueText": "$250,000/mo",
+      "out": "$250,000/mo",
+      "rates": [
+       [
+        "Futures · taker 0.05%",
+        "true"
+       ],
+       [
+        "Futures · maker 0.02%",
+        "false"
+       ],
+       [
+        "Spot 0.1%",
+        "false"
+       ]
+      ],
+      "dl": [
+       "Fees you pay $125/mo",
+       "You get back, best rate $75/mo 60% of fees on Bitunix, Gate.io & Kucoin",
+       "Over a year ≈ $900"
+      ],
+      "rows": [
+       "Bitunix $75/mo 60% of fees — $75 from Bitunix, instant",
+       "Gate.io $75/mo 60% of fees — $25 from Gate.io, daily + $50 from Backcom.io, every Monday",
+       "Kucoin $75/mo 60% of fees — $75 from Kucoin, daily",
+       "BingX $62.5/mo 50% of fees — $62.5 from BingX, daily",
+       "Bitget $62.5/mo 50% of fees — $25 from Bitget, daily + $37.5 from Backcom.io, every Monday",
+       "Bybit $62.5/mo 50% of fees — $62.5 from Backcom.io, every Monday",
+       "MEXC $62.5/mo 50% of fees — $25 from MEXC, daily + $37.5 from Backcom.io, every Monday",
+       "OKX $62.5/mo 50% of fees — $25 from OKX, hourly + $37.5 from Backcom.io, every Monday",
+       "Binance ≤ $37.5/mo ≤ 30% of fees — ≤ $37.5 from Backcom.io, every Monday"
+      ]
+     }
+    },
+    {
+     "input": {
+      "rate": "maker"
+     },
+     "expected": {
+      "slider": "4",
+      "ariaValueText": "$250,000/mo",
+      "out": "$250,000/mo",
+      "rates": [
+       [
+        "Futures · taker 0.05%",
+        "false"
+       ],
+       [
+        "Futures · maker 0.02%",
+        "true"
+       ],
+       [
+        "Spot 0.1%",
+        "false"
+       ]
+      ],
+      "dl": [
+       "Fees you pay $50/mo",
+       "You get back, best rate $30/mo 60% of fees on Bitunix, Gate.io & Kucoin",
+       "Over a year ≈ $360"
+      ],
+      "rows": [
+       "Bitunix $30/mo 60% of fees — $30 from Bitunix, instant",
+       "Gate.io $30/mo 60% of fees — $10 from Gate.io, daily + $20 from Backcom.io, every Monday",
+       "Kucoin $30/mo 60% of fees — $30 from Kucoin, daily",
+       "BingX $25/mo 50% of fees — $25 from BingX, daily",
+       "Bitget $25/mo 50% of fees — $10 from Bitget, daily + $15 from Backcom.io, every Monday",
+       "Bybit $25/mo 50% of fees — $25 from Backcom.io, every Monday",
+       "MEXC $25/mo 50% of fees — $10 from MEXC, daily + $15 from Backcom.io, every Monday",
+       "OKX $25/mo 50% of fees — $10 from OKX, hourly + $15 from Backcom.io, every Monday",
+       "Binance ≤ $15/mo ≤ 30% of fees — ≤ $15 from Backcom.io, every Monday"
+      ]
+     }
+    },
+    {
+     "input": {
+      "rate": "Spot"
+     },
+     "expected": {
+      "slider": "4",
+      "ariaValueText": "$250,000/mo",
+      "out": "$250,000/mo",
+      "rates": [
+       [
+        "Futures · taker 0.05%",
+        "false"
+       ],
+       [
+        "Futures · maker 0.02%",
+        "false"
+       ],
+       [
+        "Spot 0.1%",
+        "true"
+       ]
+      ],
+      "dl": [
+       "Fees you pay $250/mo",
+       "You get back, best rate $150/mo 60% of fees on Bitunix, Gate.io & Kucoin",
+       "Over a year ≈ $1,800"
+      ],
+      "rows": [
+       "Bitunix $150/mo 60% of fees — $150 from Bitunix, instant",
+       "Gate.io $150/mo 60% of fees — $50 from Gate.io, daily + $100 from Backcom.io, every Monday",
+       "Kucoin $150/mo 60% of fees — $150 from Kucoin, daily",
+       "BingX $125/mo 50% of fees — $125 from BingX, daily",
+       "Bitget $125/mo 50% of fees — $50 from Bitget, daily + $75 from Backcom.io, every Monday",
+       "Bybit $125/mo 50% of fees — $125 from Backcom.io, every Monday",
+       "MEXC $125/mo 50% of fees — $50 from MEXC, daily + $75 from Backcom.io, every Monday",
+       "OKX $125/mo 50% of fees — $50 from OKX, hourly + $75 from Backcom.io, every Monday",
+       "Binance ≤ $75/mo ≤ 30% of fees — ≤ $75 from Backcom.io, every Monday"
+      ]
+     }
+    },
+    {
+     "input": {
+      "slider": 6,
+      "rate": "taker"
+     },
+     "expected": {
+      "slider": "6",
+      "ariaValueText": "$1,000,000/mo",
+      "out": "$1,000,000/mo",
+      "rates": [
+       [
+        "Futures · taker 0.05%",
+        "true"
+       ],
+       [
+        "Futures · maker 0.02%",
+        "false"
+       ],
+       [
+        "Spot 0.1%",
+        "false"
+       ]
+      ],
+      "dl": [
+       "Fees you pay $500/mo",
+       "You get back, best rate $300/mo 60% of fees on Bitunix, Gate.io & Kucoin",
+       "Over a year ≈ $3,600"
+      ],
+      "rows": [
+       "Bitunix $300/mo 60% of fees — $300 from Bitunix, instant",
+       "Gate.io $300/mo 60% of fees — $100 from Gate.io, daily + $200 from Backcom.io, every Monday",
+       "Kucoin $300/mo 60% of fees — $300 from Kucoin, daily",
+       "BingX $250/mo 50% of fees — $250 from BingX, daily",
+       "Bitget $250/mo 50% of fees — $100 from Bitget, daily + $150 from Backcom.io, every Monday",
+       "Bybit $250/mo 50% of fees — $250 from Backcom.io, every Monday",
+       "MEXC $250/mo 50% of fees — $100 from MEXC, daily + $150 from Backcom.io, every Monday",
+       "OKX $250/mo 50% of fees — $100 from OKX, hourly + $150 from Backcom.io, every Monday",
+       "Binance ≤ $150/mo ≤ 30% of fees — ≤ $150 from Backcom.io, every Monday"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "TV-025",
+   "kind": "ui-flow",
+   "feature": "compare page table sort",
+   "page": "/vi/so-sanh-hoan-phi-cac-san",
+   "obligation": "BRK-50,BRK-51",
+   "source": "measure/observed.json#vi-compare (live, 2026-12-01T03:48:27.221Z)",
+   "driver": "table=section.bct-tool table; click thead th button whose text matches input.click; status=[role=status]",
+   "initial": {
+    "caption": "Hoàn phí tối đa mỗi lot của 8 sàn forex, sắp theo mức hoàn giảm dần.",
+    "ariaSort": [
+     "HOÀN TỐI ĐA:descending"
+    ],
+    "rows": [
+     "ECMarkets",
+     "Ultima",
+     "XM",
+     "Vantage",
+     "HFM",
+     "Exness",
+     "VTMarkets",
+     "IC Markets"
+    ]
+   },
+   "steps": [
+    {
+     "input": {
+      "click": "Hoàn tối đa"
+     },
+     "expected": {
+      "caption": "Hoàn phí tối đa mỗi lot của 8 sàn forex, đang sắp theo Hoàn tối đa, từ thấp đến cao.",
+      "status": "Đã sắp theo Hoàn tối đa, từ thấp đến cao.",
+      "ariaSort": [
+       "HOÀN TỐI ĐA:ascending"
+      ],
+      "rows": [
+       "IC Markets",
+       "VTMarkets",
+       "Exness",
+       "XM",
+       "Vantage",
+       "HFM",
+       "Ultima",
+       "ECMarkets"
+      ]
+     }
+    },
+    {
+     "input": {
+      "click": "Hoàn tối đa"
+     },
+     "expected": {
+      "caption": "Hoàn phí tối đa mỗi lot của 8 sàn forex, sắp theo mức hoàn giảm dần.",
+      "status": "Đã sắp theo Hoàn tối đa, từ cao đến thấp.",
+      "ariaSort": [
+       "HOÀN TỐI ĐA:descending"
+      ],
+      "rows": [
+       "ECMarkets",
+       "Ultima",
+       "XM",
+       "Vantage",
+       "HFM",
+       "Exness",
+       "VTMarkets",
+       "IC Markets"
+      ]
+     }
+    },
+    {
+     "input": {
+      "click": "Sàn giao dịch"
+     },
+     "expected": {
+      "caption": "Hoàn phí tối đa mỗi lot của 8 sàn forex, đang sắp theo Sàn giao dịch, từ A đến Z.",
+      "status": "Đã sắp theo Sàn giao dịch, từ A đến Z.",
+      "ariaSort": [
+       "SÀN GIAO DỊCH:ascending"
+      ],
+      "rows": [
+       "ECMarkets",
+       "Exness",
+       "HFM",
+       "IC Markets",
+       "Ultima",
+       "Vantage",
+       "VTMarkets",
+       "XM"
+      ]
+     }
+    },
+    {
+     "input": {
+      "click": "Sàn giao dịch"
+     },
+     "expected": {
+      "caption": "Hoàn phí tối đa mỗi lot của 8 sàn forex, đang sắp theo Sàn giao dịch, từ Z đến A.",
+      "status": "Đã sắp theo Sàn giao dịch, từ Z đến A.",
+      "ariaSort": [
+       "SÀN GIAO DỊCH:descending"
+      ],
+      "rows": [
+       "XM",
+       "VTMarkets",
+       "Vantage",
+       "Ultima",
+       "IC Markets",
+       "HFM",
+       "Exness",
+       "ECMarkets"
+      ]
+     }
+    },
+    {
+     "input": {
+      "click": "Loại"
+     },
+     "expected": {
+      "caption": "Hoàn phí tối đa mỗi lot của 8 sàn forex, đang sắp theo Loại, từ A đến Z.",
+      "status": "Đã sắp theo Loại, từ A đến Z.",
+      "ariaSort": [
+       "LOẠI:ascending"
+      ],
+      "rows": [
+       "ECMarkets",
+       "Ultima",
+       "Vantage",
+       "Exness",
+       "VTMarkets",
+       "IC Markets",
+       "HFM",
+       "XM"
+      ]
+     }
+    },
+    {
+     "input": {
+      "click": "Đánh giá"
+     },
+     "expected": {
+      "caption": "Hoàn phí tối đa mỗi lot của 8 sàn forex, đang sắp theo Đánh giá, từ cao đến thấp.",
+      "status": "Đã sắp theo Đánh giá, từ cao đến thấp.",
+      "ariaSort": [
+       "ĐÁNH GIÁ:descending"
+      ],
+      "rows": [
+       "Exness",
+       "IC Markets",
+       "VTMarkets",
+       "ECMarkets",
+       "Ultima",
+       "XM",
+       "HFM",
+       "Vantage"
+      ]
+     }
+    },
+    {
+     "input": {
+      "click": "Tần suất"
+     },
+     "expected": {
+      "caption": "Hoàn phí tối đa mỗi lot của 8 sàn forex, đang sắp theo Tần suất, trả thường xuyên nhất trước.",
+      "status": "Đã sắp theo Tần suất, trả thường xuyên nhất trước.",
+      "ariaSort": [
+       "TẦN SUẤT:ascending"
+      ],
+      "rows": [
+       "ECMarkets",
+       "Ultima",
+       "XM",
+       "Vantage",
+       "HFM",
+       "Exness",
+       "VTMarkets",
+       "IC Markets"
+      ]
+     }
+    },
+    {
+     "input": {
+      "click": "Tần suất"
+     },
+     "expected": {
+      "caption": "Hoàn phí tối đa mỗi lot của 8 sàn forex, đang sắp theo Tần suất, trả thưa nhất trước.",
+      "status": "Đã sắp theo Tần suất, trả thưa nhất trước.",
+      "ariaSort": [
+       "TẦN SUẤT:descending"
+      ],
+      "rows": [
+       "IC Markets",
+       "ECMarkets",
+       "Ultima",
+       "XM",
+       "Vantage",
+       "HFM",
+       "Exness",
+       "VTMarkets"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "TV-026",
+   "kind": "ui-flow",
+   "feature": "compare page table sort",
+   "page": "/en/so-sanh-hoan-phi-cac-san",
+   "obligation": "BRK-50,BRK-51",
+   "source": "measure/observed.json#en-compare (live, 2026-12-01T03:53:19.798Z)",
+   "driver": "table=section.bct-tool table; click thead th button whose text matches input.click; status=[role=status]",
+   "initial": {
+    "caption": "Maximum per-lot rebate across 8 forex brokers, highest first.",
+    "ariaSort": [
+     "MAX REBATE:descending"
+    ],
+    "rows": [
+     "ECMarkets",
+     "Ultima",
+     "XM",
+     "Vantage",
+     "HFM",
+     "Exness",
+     "VTMarkets",
+     "IC Markets"
+    ]
+   },
+   "steps": [
+    {
+     "input": {
+      "click": "Max"
+     },
+     "expected": {
+      "caption": "Maximum per-lot rebate across 8 forex brokers, sorted by Max rebate, low to high.",
+      "status": "Sorted by Max rebate, low to high.",
+      "ariaSort": [
+       "MAX REBATE:ascending"
+      ],
+      "rows": [
+       "IC Markets",
+       "VTMarkets",
+       "Exness",
+       "XM",
+       "Vantage",
+       "HFM",
+       "Ultima",
+       "ECMarkets"
+      ]
+     }
+    },
+    {
+     "input": {
+      "click": "Broker"
+     },
+     "expected": {
+      "caption": "Maximum per-lot rebate across 8 forex brokers, sorted by Broker, A to Z.",
+      "status": "Sorted by Broker, A to Z.",
+      "ariaSort": [
+       "BROKER:ascending"
+      ],
+      "rows": [
+       "ECMarkets",
+       "Exness",
+       "HFM",
+       "IC Markets",
+       "Ultima",
+       "Vantage",
+       "VTMarkets",
+       "XM"
+      ]
+     }
+    },
+    {
+     "input": {
+      "click": "Rating"
+     },
+     "expected": {
+      "caption": "Maximum per-lot rebate across 8 forex brokers, sorted by Rating, high to low.",
+      "status": "Sorted by Rating, high to low.",
+      "ariaSort": [
+       "RATING:descending"
+      ],
+      "rows": [
+       "Exness",
+       "IC Markets",
+       "VTMarkets",
+       "ECMarkets",
+       "Ultima",
+       "XM",
+       "HFM",
+       "Vantage"
+      ]
+     }
+    },
+    {
+     "input": {
+      "click": "Payout"
+     },
+     "expected": {
+      "caption": "Maximum per-lot rebate across 8 forex brokers, sorted by Payout, most frequent first.",
+      "status": "Sorted by Payout, most frequent first.",
+      "ariaSort": [
+       "PAYOUT:ascending"
+      ],
+      "rows": [
+       "ECMarkets",
+       "Ultima",
+       "XM",
+       "Vantage",
+       "HFM",
+       "Exness",
+       "VTMarkets",
+       "IC Markets"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "TV-027",
+   "kind": "ui-flow",
+   "feature": "UTM attribution partner-link rewrite",
+   "page": "/vi/broker/exness",
+   "obligation": "BRK-71",
+   "source": "measure/extras.json#attribution (live)",
+   "driver": "open page with query, wait for hydration, dispatch contextmenu on #bk2-cta a.bk2-cta and on first a[href^=\"https://app.backcom.io\"], read href; sessionStorage bc_ad_src",
+   "cases": [
+    {
+     "label": "other-campaign",
+     "query": "?utm_source=fb&utm_campaign=summer",
+     "sessionStorage_bc_ad_src": "{\"luc\":1796098054299,\"utm_source\":\"fb\",\"utm_campaign\":\"summer\"}",
+     "cta": {
+      "before": "https://go.backcom.io/exness?utm_source=web-vi&utm_medium=broker_hero&utm_campaign=broker-exness",
+      "after": "https://go.backcom.io/exness?utm_source=web-vi&utm_medium=broker_hero&utm_campaign=broker-exness"
+     },
+     "appLink": {
+      "before": "https://app.backcom.io/",
+      "after": "https://app.backcom.io/?utm_source=fb&utm_campaign=summer"
+     }
+    },
+    {
+     "label": "exness-1111",
+     "query": "?utm_source=fb&utm_medium=cpc&utm_campaign=exness-1111&fbclid=abc",
+     "sessionStorage_bc_ad_src": "{\"luc\":1796098063769,\"utm_source\":\"fb\",\"utm_medium\":\"cpc\",\"utm_campaign\":\"exness-1111\",\"fbclid\":\"abc\"}",
+     "cta": {
+      "before": "https://go.backcom.io/exness?utm_source=web-vi&utm_medium=broker_hero&utm_campaign=broker-exness",
+      "after": "https://one.toexness.com/a/backcomio/?campaign=44806"
+     },
+     "appLink": {
+      "before": "https://app.backcom.io/",
+      "after": "https://app.backcom.io/?utm_source=fb&utm_medium=cpc&utm_campaign=exness-1111"
+     }
+    },
+    {
+     "label": "secondPageNoUtm",
+     "sessionStorage_bc_ad_src": "{\"luc\":1796098063769,\"utm_source\":\"fb\",\"utm_medium\":\"cpc\",\"utm_campaign\":\"exness-1111\",\"fbclid\":\"abc\"}",
+     "cta": {
+      "before": "https://go.backcom.io/xm?utm_source=web-vi&utm_medium=broker_hero&utm_campaign=broker-xm",
+      "after": "https://go.backcom.io/xm?utm_source=web-vi&utm_medium=broker_hero&utm_campaign=broker-xm"
+     }
+    }
+   ]
+  },
+  {
+   "id": "TV-028",
+   "kind": "ui-flow",
+   "feature": "copy referral code button",
+   "page": "/vi/broker/xm",
+   "obligation": "BRK-60",
+   "source": "measure/extras.json#attribution.copyButton (live)",
+   "expected": {
+    "dataCopy": "BCGLOBAL",
+    "dataDone": "Đã sao chép",
+    "before": [
+     "Sao chép",
+     false
+    ],
+    "after200ms": [
+     "Đã sao chép",
+     true
+    ],
+    "clipboard": "BCGLOBAL",
+    "after1900ms": [
+     "Sao chép",
+     false
+    ]
+   }
+  },
+  {
+   "id": "TV-029",
+   "kind": "ui-flow",
+   "feature": "count-up animation samples (no reduced motion)",
+   "page": "/vi/broker/exness",
+   "obligation": "BRK-17",
+   "source": "measure/extras.json#countup (live)",
+   "expected": {
+    "from": "$79.6 (10 lot)",
+    "to": "$1,592 (200 lot)",
+    "samples": [
+     [
+      10,
+      "$79.6"
+     ],
+     [
+      76,
+      "$-11.73"
+     ],
+     [
+      141,
+      "$681.2"
+     ],
+     [
+      206,
+      "$1,139"
+     ],
+     [
+      280,
+      "$1,410"
+     ],
+     [
+      352,
+      "$1,561"
+     ],
+     [
+      425,
+      "$1,591"
+     ],
+     [
+      500,
+      "$1,592"
+     ]
+    ]
+   },
+   "tolerance": "timing ±1 frame; final value must equal $1,592 by ~400 ms"
+  },
+  {
+   "id": "TV-030",
+   "kind": "ui-flow",
+   "feature": "hash deep-link + mobile layout (390x844)",
+   "page": "/vi/broker/exness#da-co-tai-khoan, /vi/broker",
+   "obligation": "BRK-62,BRK-66,BRK-95",
+   "source": "measure/extras.json#hashAndMobile (live)",
+   "expected": {
+    "hashDeepLink": {
+     "bk2g1": false,
+     "bk2g2": true,
+     "scrollY": 2023,
+     "guideTop": 232
+    },
+    "mobileBarAtTop": {
+     "exists": true,
+     "hidden": false,
+     "htmlAttr": true,
+     "h": "90px"
+    },
+    "mobileBarAfterScroll": {
+     "hidden": false,
+     "htmlAttr": true,
+     "h": "90px",
+     "text": "Hoàn phí Exness $7.96/lot Nhận Hoàn Phí Ngay CFD là sản phẩm có đòn bẩy, rủi ro mất vốn cao.",
+     "readPct": [
+      "16%"
+     ]
+    },
+    "calcAt390": {
+     "gridTemplateColumns": "356px",
+     "width": 358
+    },
+    "docScrollWidthVsViewport": [
+     390,
+     390
+    ],
+    "hubAt390": {
+     "headDisplay": "none",
+     "rowLabelDisplay": "block",
+     "docW": 390
+    },
+    "hubAt1440": {
+     "headDisplay": "grid",
+     "rowLabelDisplay": "block"
+    }
+   }
+  }
+ ]
+}

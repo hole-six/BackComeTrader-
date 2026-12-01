@@ -1,0 +1,145 @@
+{
+ "slug": "what-is-a-short-squeeze-in-crypto",
+ "lang": "en",
+ "url": "/en/what-is-a-short-squeeze-in-crypto",
+ "title": "What Is A Short Squeeze In Crypto And How Does It Happen",
+ "seoTitle": "What Is A Short Squeeze In Crypto? How It Works",
+ "description": "What is a short squeeze in crypto? See how forced buybacks, leverage and funding rates fuel a crypto short squeeze, plus how to avoid getting caught.",
+ "excerpt": "A short squeeze turns a small price rise into a rush of forced buying. This guide explains the…",
+ "category": "knowledge",
+ "categoryName": "Trading Basics",
+ "categories": [
+  "knowledge",
+  "crypto"
+ ],
+ "tags": [
+  "Crypto"
+ ],
+ "author": "backcom",
+ "reviewer": "jack",
+ "published": "2026-11-18",
+ "updated": "2026-11-18",
+ "publishedAt": "2026-11-18T00:00:00+00:00",
+ "updatedAt": "2026-11-18T03:13:27+00:00",
+ "readingMinutes": 10,
+ "cover": "/assets/img/posts/media/2026/11/what-is-a-short-squeeze-in-crypto-thumbnail.webp",
+ "coverAlt": "What is a short squeeze in crypto: a compressed black spring launching a glowing lime glass cube",
+ "coverCard": "/assets/img/posts/media/2026/11/what-is-a-short-squeeze-in-crypto-thumbnail-card.webp",
+ "summaryLabel": "Summary",
+ "summary": "A short squeeze in crypto is a rapid price rise driven by short sellers forced to buy back losing positions, by choice or through liquidation, with each buy order pushing the price higher. It usually needs crowded shorts, thin liquidity and a catalyst, and leveraged perpetual futures make the effect sharper.",
+ "toc": [
+  {
+   "id": "what_is_a_short_squeeze_in_crypto",
+   "text": "What Is A Short Squeeze In Crypto?",
+   "level": 2
+  },
+  {
+   "id": "how_does_a_crypto_short_squeeze_happen_step_by_step",
+   "text": "How Does A Crypto Short Squeeze Happen Step By Step?",
+   "level": 2
+  },
+  {
+   "id": "a_worked_example_with_leverage",
+   "text": "A Worked Example With Leverage",
+   "level": 3
+  },
+  {
+   "id": "why_do_crypto_markets_squeeze_so_easily",
+   "text": "Why Do Crypto Markets Squeeze So Easily?",
+   "level": 2
+  },
+  {
+   "id": "how_does_a_funding_rate_short_squeeze_signal_work_with_open_interest",
+   "text": "How Does A Funding Rate Short Squeeze Signal Work With Open Interest?",
+   "level": 2
+  },
+  {
+   "id": "what_happened_in_a_real_short_squeeze_bitcoin_example",
+   "text": "What Happened In A Real Short Squeeze Bitcoin Example?",
+   "level": 2
+  },
+  {
+   "id": "how_to_avoid_short_squeeze_damage_as_a_trader",
+   "text": "How To Avoid Short Squeeze Damage As A Trader",
+   "level": 2
+  },
+  {
+   "id": "frequently_asked_questions_faq_about_crypto_short_squeezes",
+   "text": "Frequently Asked Questions (FAQ) About Crypto Short Squeezes",
+   "level": 2
+  },
+  {
+   "id": "is_a_short_squeeze_good_or_bad_for_bitcoin",
+   "text": "Is A Short Squeeze Good Or Bad For Bitcoin?",
+   "level": 3
+  },
+  {
+   "id": "how_long_does_a_short_squeeze_last",
+   "text": "How Long Does A Short Squeeze Last?",
+   "level": 3
+  },
+  {
+   "id": "can_you_predict_a_short_squeeze",
+   "text": "Can You Predict A Short Squeeze?",
+   "level": 3
+  },
+  {
+   "id": "is_a_short_squeeze_the_same_as_a_liquidation_cascade",
+   "text": "Is A Short Squeeze The Same As A Liquidation Cascade?",
+   "level": 3
+  },
+  {
+   "id": "conclusion_treat_crowded_shorts_as_a_risk_signal",
+   "text": "Conclusion: Treat Crowded Shorts As A Risk Signal",
+   "level": 2
+  }
+ ],
+ "html": "<p>A <strong>short squeeze</strong> is what happens when a rising price forces traders who bet on a fall to buy back their positions, and that forced buying pushes the price higher still. In crypto the effect is sharper than in most markets, because leveraged perpetual futures liquidate positions automatically and trading never stops. In this article, BackComTrader answers the question of what is a short squeeze in crypto by walking through the steps that create one, the funding rate and open interest signals traders watch, a worked leverage example and the habits that lower your risk.</p>\n<h2 id=\"what_is_a_short_squeeze_in_crypto\">What Is A Short Squeeze In Crypto?</h2>\n<p>A <strong>short squeeze in crypto</strong> is a rapid price rise driven by short sellers closing losing positions. Short sellers profit when the price falls, so a rally hurts them. When the loss grows too large, they either close the trade by buying the asset back or the exchange does it for them through liquidation. Both actions are <strong>buy orders</strong>, and buy orders lift the price.</p>\n<p>The key point is that the buying is not a choice, because a trader who thinks Bitcoin is a good long-term hold buys by preference while a squeezed short buys since the alternative is losing the whole margin. That is why squeezes can move price far more than the news that started them.</p>\n<p>Two terms help here:</p>\n<ul><li><strong>Short position:</strong> a bet that the price will fall, opened by borrowing or by selling a futures contract.</li><li><strong>Covering:</strong> buying back the position to close it. Forced covering is what the market calls \"squeezing\".</li></ul>\n<p>A <strong>long squeeze</strong> is the mirror image, where falling prices force leveraged longs to sell and that selling pushes the price lower. If you want the downside version in detail, our guide to <a href=\"/en/how-to-calculate-liquidation-price\">how crypto liquidations work</a> shows how the trigger price is calculated.</p>\n<div data-block=\"table\"><table><thead><tr><th>Item</th><th>Short Squeeze</th><th>Long Squeeze</th></tr></thead><tbody><tr><td>Who is forced out</td><td>Traders betting on a fall</td><td>Traders betting on a rise</td></tr><tr><td>Forced action</td><td>Buy back the position</td><td>Sell the position</td></tr><tr><td>Effect on price</td><td>Pushes price up</td><td>Pushes price down</td></tr><tr><td>Typical trigger</td><td>A rally into crowded shorts</td><td>A drop into crowded longs</td></tr></tbody></table>\n</div>\n<h2 id=\"how_does_a_crypto_short_squeeze_happen_step_by_step\">How Does A Crypto Short Squeeze Happen Step By Step?</h2>\n<figure><img src=\"/assets/img/posts/media/2026/11/how-does-a-crypto-short-squeeze-happen-step-by-step.webp\" alt=\"Glass dominoes falling in a chain to explain what is a short squeeze in crypto and how forced buying spreads\" width=\"1920\" height=\"1080\" loading=\"lazy\" decoding=\"async\"><figcaption>How Does A Crypto Short Squeeze Happen Step By Step?</figcaption></figure>\n<p>A <strong>crypto short squeeze</strong> usually needs three ingredients: many shorts in the same asset, thin liquidity, and a catalyst. According to <a href=\"https://www.binance.com/en/academy/articles/what-is-a-short-squeeze\">Binance Academy</a>, the catalyst can be positive news, large buying or simply a bounce after a decline. The sequence tends to run like this:</p>\n<ol><li><strong>Shorts build up.</strong> Traders open short positions, often with leverage, so the market is leaning in one direction.</li><li><strong>A catalyst lifts the price.</strong> It might be news, a large buy order or a small bounce that nobody expected.</li><li><strong>The first stop-losses and liquidations trigger.</strong> Shorts with the least margin are closed first, and each closure is a market buy.</li><li><strong>Price jumps further.</strong> Because the order book above the price is thin, each buy order moves the price more than it normally would.</li><li><strong>The next group of shorts is hit.</strong> Their liquidation prices are now in range, so the loop repeats.</li><li><strong>Buying exhausts.</strong> The squeeze ends when the shorts at risk have been cleared and no more forced buyers remain.</li></ol>\n<p>A related chain reaction happens on the way down for longs. We cover that pattern separately in our guide to <a href=\"/en/crypto-margin-call-explained\">margin calls and maintenance margin</a>.</p>\n<h3 id=\"a_worked_example_with_leverage\">A Worked Example With Leverage</h3>\n<p>Numbers make the mechanism concrete. The figures below are <strong>illustrative, not a forecast</strong>.</p>\n<p>Suppose Bitcoin trades at <strong>$100,000</strong> and a trader opens a <strong>$10,000 short</strong> with <strong>10x leverage</strong>. The margin is $1,000. A 10% rise to $110,000 would cost $1,000, wiping out that margin. Because exchanges require a maintenance margin, liquidation arrives slightly earlier, at roughly <strong>$109,000 to $109,600</strong> (about 9% to 9.6%) depending on the platform's rules. Binance Academy gives a similar rule of thumb: about 8% to 10% for a 10x short and 16% to 20% for 5x.</p>\n<p>Now imagine many traders opened similar shorts. When the price touches the first liquidation levels, the exchange buys back those positions at market, and that buying pushes the price into the next cluster of liquidation levels, and so on. The traders did not choose to buy at the top, because the margin rules chose for them.</p>\n<p><strong>Higher leverage means a closer liquidation price, so high-leverage shorts are the first fuel for a squeeze.</strong> If you are new to the mechanics, read <a href=\"/en/what-is-leverage-in-crypto-trading\">what leverage is in crypto trading</a> before you open any leveraged position.</p>\n<h2 id=\"why_do_crypto_markets_squeeze_so_easily\">Why Do Crypto Markets Squeeze So Easily?</h2>\n<figure><img src=\"/assets/img/posts/media/2026/11/why-do-crypto-markets-squeeze-so-easily.webp\" alt=\"Leverage lever, 24/7 clock with globe and thin glass order book layers showing why crypto markets squeeze so easily\" width=\"1920\" height=\"1080\" loading=\"lazy\" decoding=\"async\"><figcaption>Why Do Crypto Markets Squeeze So Easily?</figcaption></figure>\n<p>Crypto markets squeeze easily because of <strong>leverage, constant trading and uneven liquidity</strong>. Each of the three makes forced buying more likely and more violent.</p>\n<ul><li><strong>High leverage is available.</strong> Derivatives platforms offer leverage that can liquidate a position on a move of a few percent.</li><li><strong>Markets never close.</strong> Crypto trades 24 hours a day, so a squeeze can happen at any hour. <a href=\"https://www.binance.com/en/academy/articles/what-is-a-short-squeeze\">Binance Academy</a> notes that squeezes during low-liquidity weekend hours can be especially severe.</li><li><strong>Small coins have thin books.</strong> Smaller altcoins with high derivatives open interest relative to spot volume are particularly exposed.</li><li><strong>Perpetual futures dominate.</strong> These contracts have no expiry, so crowded positions can sit open for weeks. Our guide to <a href=\"/en/what-is-perpetual-futures-crypto\">perpetual futures in crypto</a> explains why.</li></ul>\n<p>Thin liquidity matters most. When few sell orders sit above the current price, each forced buy has to reach higher to find a seller. That gap between the price you expect and the price you get is called slippage, and our article on <a href=\"/en/what-is-slippage-in-crypto\">slippage in crypto</a> shows how to measure it.</p>\n<h2 id=\"how_does_a_funding_rate_short_squeeze_signal_work_with_open_interest\">How Does A Funding Rate Short Squeeze Signal Work With Open Interest?</h2>\n<figure><img src=\"/assets/img/posts/media/2026/11/how-does-a-funding-rate-short-squeeze-signal-work-with-open.webp\" alt=\"Negative funding rate gauge beside a rising open interest glass vessel as a funding rate short squeeze signal\" width=\"1920\" height=\"1080\" loading=\"lazy\" decoding=\"async\"><figcaption>How Does A Funding Rate Short Squeeze Signal Work With Open Interest?</figcaption></figure>\n<p>A <strong>funding rate short squeeze</strong> signal comes from perpetual futures, where the funding rate keeps the contract price close to the spot price. When the funding rate is negative, shorts pay longs. <a href=\"https://www.binance.com/en/support/faq/introduction-to-binance-futures-funding-rates-360033525031\">Binance's funding rate FAQ</a> explains the payment as the nominal position value multiplied by the funding rate, normally exchanged every 8 hours.</p>\n<p>Here is the cost in numbers. A trader holding a $10,000 short pays <strong>$5 per interval</strong> when the rate is -0.05%, which is <strong>$15 a day</strong> across three intervals. A deeply negative rate therefore tells you two things: many traders are short, and holding that position is getting more expensive. For the full mechanics, see our <a href=\"/en/what-is-funding-rate-guide\">funding rate guide</a>.</p>\n<p><strong>Open interest</strong> adds the second clue. It counts the total value of open contracts. Rising open interest with flat or falling prices suggests new positions are being opened, and if funding is negative at the same time, those new positions are likely shorts. Our article on <a href=\"/en/what-is-open-interest-crypto-futures\">how to read open interest</a> shows how to track it.</p>\n<div data-block=\"table\"><table><thead><tr><th>Signal</th><th>What It May Suggest</th><th>Caution</th></tr></thead><tbody><tr><td>Deeply negative funding</td><td>Shorts are crowded and paying to hold</td><td>Funding can stay negative for long periods</td></tr><tr><td>Rising open interest, flat price</td><td>New positions are being added</td><td>Could be longs or shorts</td></tr><tr><td>Long/short ratio skewed to shorts</td><td>Crowded short side</td><td>Ratios differ by data provider</td></tr></tbody></table>\n</div>\n<p><strong>No single indicator is conclusive.</strong> A crowded short side makes a squeeze possible, not certain. Many crowded trades unwind slowly with no spike at all.</p>\n<h2 id=\"what_happened_in_a_real_short_squeeze_bitcoin_example\">What Happened In A Real Short Squeeze Bitcoin Example?</h2>\n<p>A well-documented <strong>short squeeze Bitcoin</strong> episode took place in April 2021. <a href=\"https://cointelegraph.com/news/bitcoin-bulls-respond-with-a-150m-short-squeeze-above-53k-can-btc-go-higher\">Cointelegraph reported on 26 April 2021</a> that Bitcoin rose from about $47,000 to above $53,000 in a short span, a gain of roughly 12% in one day. About <strong>$150 million in short positions</strong> were liquidated within hours, and funding rates across major exchanges were low but still positive beforehand, below 0.01%, according to the data the article cited.</p>\n<p>Three lessons stand out from that event:</p>\n<ul><li><strong>The move was fast,</strong> since a 12% rise in a single day is large for an asset of Bitcoin's size.</li><li><strong>The funding signal was visible beforehand,</strong> because sub-neutral funding hinted at crowded shorts, though it did not predict the date of the spike.</li><li><strong>Figures differ by source,</strong> so liquidation totals vary between data providers and any headline number should be treated as approximate.</li></ul>\n<p>Squeezes are not limited to Bitcoin. They also hit altcoins, where thinner order books make the effect larger in percentage terms.</p>\n<h2 id=\"how_to_avoid_short_squeeze_damage_as_a_trader\">How To Avoid Short Squeeze Damage As A Trader</h2>\n<figure><img src=\"/assets/img/posts/media/2026/11/how-to-avoid-short-squeeze-damage-as-a-trader.webp\" alt=\"A glass shield blocking a shattering red block, with lower leverage and a safety margin, to avoid short squeeze damage\" width=\"1920\" height=\"1080\" loading=\"lazy\" decoding=\"async\"><figcaption>How To Avoid Short Squeeze Damage As A Trader</figcaption></figure>\n<p><strong>How to avoid short squeeze risk</strong> comes down to position sizing and leverage. You cannot predict the catalyst, but you can control how much a spike costs you.</p>\n<ol><li><strong>Use low leverage.</strong> <a href=\"https://www.binance.com/en/academy/articles/what-is-a-short-squeeze\">Binance Academy</a> calls conservative sizing and low leverage the most effective protection. Lower leverage puts your liquidation price further away.</li><li><strong>Be careful shorting a crowded trade.</strong> If funding is already deeply negative and open interest is high, the cost of being wrong rises.</li><li><strong>Do not rely only on stop-losses.</strong> In a squeeze, a stop becomes a market buy and can fill at a poor price because of slippage. Our guide to <a href=\"/en/crypto-order-types-explained\">crypto order types</a> explains the difference between stop and limit orders.</li><li><strong>Know your margin mode.</strong> Isolated margin limits the loss to one position, while cross margin can draw on your whole balance. Compare them in <a href=\"/en/cross-margin-vs-isolated-margin\">cross margin vs isolated margin</a>.</li><li><strong>Understand where losses end.</strong> Some platforms keep an insurance fund for liquidations that cannot be closed at the bankruptcy price. See <a href=\"/en/insurance-fund-in-crypto-futures-explained\">what an insurance fund is</a>.</li></ol>\n<p>If you are on the other side of the trade, the same logic applies, because holding longs into a squeeze can feel profitable while the move can reverse as quickly as it started once the forced buying stops. Take profit rules and risk limits matter for both sides.</p>\n<h2 id=\"frequently_asked_questions_faq_about_crypto_short_squeezes\">Frequently Asked Questions (FAQ) About Crypto Short Squeezes</h2>\n<div data-block=\"faq\"><details open><summary><h3 id=\"is_a_short_squeeze_good_or_bad_for_bitcoin\">Is A Short Squeeze Good Or Bad For Bitcoin?</h3>\n</summary><div data-role=\"answer\"><p>It depends on your position. For holders it can mean a sudden gain, and for short sellers it means forced losses. Because the rise is driven by forced buying rather than lasting demand, price can fall back quickly once the shorts have been cleared. Treat it as a volatility event, not a trend signal.</p>\n</div>\n</details>\n<details><summary><h3 id=\"how_long_does_a_short_squeeze_last\">How Long Does A Short Squeeze Last?</h3>\n</summary><div data-role=\"answer\"><p>There is no fixed length. Many squeezes last minutes to a few hours, ending when the shorts at risk have been liquidated and forced buying dries up. Larger ones can run for days if new catalysts keep arriving. The duration depends on liquidity, leverage and how many shorts remain open.</p>\n</div>\n</details>\n<details><summary><h3 id=\"can_you_predict_a_short_squeeze\">Can You Predict A Short Squeeze?</h3>\n</summary><div data-role=\"answer\"><p>Not reliably. Negative funding, rising open interest and skewed long/short ratios can show that shorts are crowded, but they do not tell you when a catalyst will arrive, and many crowded trades unwind without a spike. Use these signals to judge risk, not to time entries.</p>\n</div>\n</details>\n<details><summary><h3 id=\"is_a_short_squeeze_the_same_as_a_liquidation_cascade\">Is A Short Squeeze The Same As A Liquidation Cascade?</h3>\n</summary><div data-role=\"answer\"><p>They overlap but are not identical. A short squeeze describes the rise driven by shorts buying back. A liquidation cascade is the general chain reaction of forced closures on either side. A short squeeze is one kind of cascade, with shorts being forced to buy.</p>\n</div>\n</details>\n</div>\n<h2 id=\"conclusion_treat_crowded_shorts_as_a_risk_signal\">Conclusion: Treat Crowded Shorts As A Risk Signal</h2>\n<p>A short squeeze is a feedback loop: price rises, shorts are forced to buy, and the buying lifts price further. In crypto, leverage, 24/7 trading and thin order books make that loop faster. Funding rates and open interest can show when shorts are crowded, but no signal fixes the timing. The practical defence is simple: use lower leverage, size positions so a spike does not end your account, and do not rely on stop-losses alone. For a wider picture of how crypto works, start with our <a href=\"/en/what-is-crypto-beginner-guide\">beginner guide to crypto</a>.</p>\n<blockquote><p><strong>Disclaimer:</strong> This content is compiled by BackComTrader for information only and is not investment advice. Leveraged crypto trading carries a high risk of loss, including the loss of your whole margin. Figures in the examples are illustrative and not a forecast.</p>\n</blockquote>\n<aside data-block=\"top-brokers\" aria-label=\"Top Trusted Forex Brokers 2026\"><p data-role=\"badge\">★ Recommended</p>\n<p data-role=\"title\">Top Trusted Forex Brokers 2026</p>\n<ul><li><a href=\"https://go.backcom.io/exness\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/01/exness.webp\" alt=\"Exness\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Exness</strong><span data-role=\"rating\">4.9</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://go.backcom.io/xm\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/12/xm.webp\" alt=\"XM\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>XM</strong><span data-role=\"rating\">4.8</span><span data-role=\"label\">90% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://go.backcom.io/hfm\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/05/hfm.webp\" alt=\"HFM\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>HFM</strong><span data-role=\"rating\">4.7</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://go.backcom.io/vantage\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/03/idQAXq_VIl_logos.webp\" alt=\"Vantage\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Vantage</strong><span data-role=\"rating\">4.6</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://ic.com/?camp=95095\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/08/ICMarkets.webp\" alt=\"IC Markets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>IC Markets</strong><span data-role=\"rating\">4.6</span><span data-role=\"label\">$4 / lot Rebate</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://vtm.pro/la5-com/vi/0kpZyuRX\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/04/vtmarkets.webp\" alt=\"VTMarkets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>VTMarkets</strong><span data-role=\"rating\">4.5</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://go.backcom.io/ecmarkets\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/04/ec-markets.webp\" alt=\"ECMarkets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>ECMarkets</strong><span data-role=\"rating\">4.4</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://ultgo.com/la-com/ENGLISH/BX0KiiF3\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/12/ultima.webp\" alt=\"Ultima\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Ultima</strong><span data-role=\"rating\">4.4</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li></ul>\n</aside>",
+ "faq": [
+  {
+   "q": "Is A Short Squeeze Good Or Bad For Bitcoin?",
+   "a": "It depends on your position. For holders it can mean a sudden gain, and for short sellers it means forced losses. Because the rise is driven by forced buying rather than lasting demand, price can fall back quickly once the shorts have been cleared. Treat it as a volatility event, not a trend signal."
+  },
+  {
+   "q": "How Long Does A Short Squeeze Last?",
+   "a": "There is no fixed length. Many squeezes last minutes to a few hours, ending when the shorts at risk have been liquidated and forced buying dries up. Larger ones can run for days if new catalysts keep arriving. The duration depends on liquidity, leverage and how many shorts remain open."
+  },
+  {
+   "q": "Can You Predict A Short Squeeze?",
+   "a": "Not reliably. Negative funding, rising open interest and skewed long/short ratios can show that shorts are crowded, but they do not tell you when a catalyst will arrive, and many crowded trades unwind without a spike. Use these signals to judge risk, not to time entries."
+  },
+  {
+   "q": "Is A Short Squeeze The Same As A Liquidation Cascade?",
+   "a": "They overlap but are not identical. A short squeeze describes the rise driven by shorts buying back. A liquidation cascade is the general chain reaction of forced closures on either side. A short squeeze is one kind of cascade, with shorts being forced to buy."
+  }
+ ],
+ "related": [
+  "average-entry-price-crypto-futures-formula",
+  "okx-funding-rate-schedule-formula",
+  "sideways-market-forex-spot-range-trade"
+ ],
+ "alternates": {
+  "en": "/en/what-is-a-short-squeeze-in-crypto"
+ },
+ "blocks": [
+  "faq",
+  "table",
+  "top-brokers"
+ ],
+ "source": "https://backcom.io/en/what-is-a-short-squeeze-in-crypto",
+ "listReadingMinutes": 11,
+ "images": [
+  "/assets/img/posts/media/2026/11/how-does-a-crypto-short-squeeze-happen-step-by-step.webp",
+  "/assets/img/posts/media/2026/11/why-do-crypto-markets-squeeze-so-easily.webp",
+  "/assets/img/posts/media/2026/11/how-does-a-funding-rate-short-squeeze-signal-work-with-open.webp",
+  "/assets/img/posts/media/2026/11/how-to-avoid-short-squeeze-damage-as-a-trader.webp",
+  "/assets/img/posts/uploads/2026/01/exness.webp",
+  "/assets/img/posts/uploads/2025/12/xm.webp",
+  "/assets/img/posts/uploads/2025/05/hfm.webp",
+  "/assets/img/posts/uploads/2026/03/idQAXq_VIl_logos.webp",
+  "/assets/img/posts/uploads/2026/08/ICMarkets.webp",
+  "/assets/img/posts/uploads/2026/04/vtmarkets.webp",
+  "/assets/img/posts/uploads/2026/04/ec-markets.webp",
+  "/assets/img/posts/uploads/2025/12/ultima.webp"
+ ]
+}

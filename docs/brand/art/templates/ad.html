@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Blog ad</title>
+<!-- BackComTrader blog / sidebar ad (600x900, rotated a-d by assets/js/pages/blog.js). Rendered by devtools/art-banners.cjs.
+     Data: window.render({eyebrow, head, art, badge, big, sub, bullets[], cta, risk}). Text inside *…* is set in gold. -->
+<link rel="stylesheet" href="fonts.css">
+<style>
+.a{position:relative;width:100vw;height:100vh;overflow:hidden;container-type:size;font-family:"Be Vietnam Pro",system-ui,sans-serif;color:var(--paper);
+  background:radial-gradient(90cqw 60cqh at 50% 46%,rgba(255,199,44,.16),transparent 70%),linear-gradient(180deg,#0E0D0B,#0B0B0C 40%,#0B0B0C)}
+.grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px);background-size:8cqw 8cqw;-webkit-mask-image:radial-gradient(closest-side,#000,transparent);mask-image:radial-gradient(closest-side,#000,transparent)}
+.in{position:absolute;inset:7cqw 7cqw 5cqw;display:flex;flex-direction:column;align-items:center;text-align:center}
+.eb{display:flex;white-space:nowrap;align-items:center;gap:2cqw;font-weight:700;font-size:3.3cqw;letter-spacing:.08em;text-transform:uppercase;color:var(--gold-500)}
+.eb::before,.eb::after{content:"";width:6cqw;height:.5cqw;border-radius:9px;background:linear-gradient(90deg,transparent,var(--gold-500))}
+.eb::after{transform:scaleX(-1)}
+h1{margin:2.2cqw 0 0;font-weight:700;font-size:8.4cqw;line-height:1.12;letter-spacing:-.01em}
+.art{position:relative;flex:1 1 auto;width:100%;min-height:0;display:flex;align-items:center;justify-content:center}
+.art .muse{height:96%;max-width:100%;object-fit:contain;filter:drop-shadow(0 4cqw 6cqw rgba(0,0,0,.7))}
+.art .plate{width:122%;max-width:none;margin-left:6%;object-fit:contain}
+.ex{position:absolute;width:23cqw;height:23cqw;border-radius:5cqw;overflow:hidden;box-shadow:0 0 0 1cqw rgba(255,255,255,.08),0 3cqw 7cqw rgba(0,0,0,.6),0 0 8cqw rgba(255,199,44,.35)}
+.ex img{width:100%;height:100%;display:block}
+.art.p-plate .ex{left:17%;top:30%;transform:rotate(-8deg)}
+.art.p-muse .ex{right:12%;bottom:8%}
+.badge{position:absolute;right:10%;top:12%;font-weight:700;font-size:3.2cqw;line-height:1.1;text-transform:uppercase;color:#1a1300;background:linear-gradient(100deg,var(--gold-500),var(--gold-200));padding:1.6cqw 3cqw;border-radius:2cqw;transform:rotate(10deg);box-shadow:0 2cqw 5cqw rgba(0,0,0,.5)}
+.big{font-weight:700;font-size:17cqw;line-height:.95;letter-spacing:-.02em}
+.sub{margin-top:1cqw;font-weight:700;font-size:6.6cqw;line-height:1.15}
+.sub2{margin-top:1.2cqw;font-weight:500;font-size:4cqw;color:rgba(247,246,242,.85)}
+ul{list-style:none;margin:3cqw 0 0;padding:0;display:flex;flex-direction:column;gap:1.8cqw;align-items:flex-start}
+li{display:flex;align-items:center;gap:2.2cqw;font-weight:500;font-size:4.3cqw}
+li::before{content:"";flex:none;width:4.4cqw;height:4.4cqw;border-radius:50%;background:var(--gold-500) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='%23140F00' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/70% no-repeat}
+.cta{margin-top:4.5cqw;display:inline-flex;align-items:center;gap:2cqw;font-weight:700;font-size:5.4cqw;color:#1a1300;padding:2.6cqw 7cqw;border-radius:99px;background:linear-gradient(324deg,var(--gold-200) 0%,var(--gold-500) 42%);box-shadow:0 0 6cqw rgba(255,199,44,.35)}
+.risk{margin-top:3cqw;font-size:2.9cqw;color:rgba(247,246,242,.55)}
+</style>
+</head>
+<body>
+<div class="a"><div class="grid"></div><div class="in" id="in"></div></div>
+<script>
+const gold = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/\*([^*]+)\*/g, '<span class="k">$1</span>').replace(/\n/g, '<br>');
+window.render = async (d) => {
+  document.documentElement.lang = d.lang || 'vi';
+  const art = d.art === 'plate'
+    ? `<div class="art p-plate"><img class="plate" src="/assets/img/icons3d/bc-promo-plate.webp" alt=""><span class="ex"><img src="/assets/img/blog/tcx-exness.webp" alt=""></span>${d.badge ? `<span class="badge">${gold(d.badge)}</span>` : ''}</div>`
+    : `<div class="art p-muse"><img class="muse" src="/assets/img/icons3d/${d.art}.webp" alt=""><span class="ex"><img src="/assets/img/blog/tcx-exness.webp" alt=""></span>${d.badge ? `<span class="badge">${gold(d.badge)}</span>` : ''}</div>`;
+  document.getElementById('in').innerHTML =
+    `<div class="eb">${gold(d.eyebrow)}</div>` +
+    (d.head ? `<h1>${gold(d.head)}</h1>` : '') + art +
+    (d.big ? `<div class="big k">${gold(d.big)}</div>` : '') +
+    (d.sub ? `<div class="sub">${gold(d.sub)}</div>` : '') +
+    (d.sub2 ? `<div class="sub2">${gold(d.sub2)}</div>` : '') +
+    (d.bullets && d.bullets.length ? `<ul>${d.bullets.map((b) => `<li>${gold(b)}</li>`).join('')}</ul>` : '') +
+    `<div class="cta">${gold(d.cta)} <span aria-hidden="true">→</span></div><div class="risk">${gold(d.risk)}</div>`;
+  await document.fonts.ready;
+  await Promise.all([...document.images].map((i) => i.decode().catch(() => {})));
+  // fit: eyebrow on one line, each headline line on one line
+  const inner = document.getElementById('in').clientWidth;
+  const eb = document.querySelector('.eb'); let f = 3.3;
+  while (eb.scrollWidth > inner && f > 2) { f -= 0.1; eb.style.fontSize = f + 'cqw'; }
+  const h = document.querySelector('h1');
+  if (h) { const n = d.head.split('\n').length; let g = 8.4;
+    while (h.offsetHeight > n * parseFloat(getComputedStyle(h).lineHeight) * 1.1 && g > 5) { g -= 0.2; h.style.fontSize = g + 'cqw'; } }
+  return true;
+};
+</script>
+</body>
+</html>

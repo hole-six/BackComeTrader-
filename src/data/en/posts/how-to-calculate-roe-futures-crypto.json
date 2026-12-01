@@ -1,0 +1,165 @@
+{
+ "slug": "how-to-calculate-roe-futures-crypto",
+ "lang": "en",
+ "url": "/en/how-to-calculate-roe-futures-crypto",
+ "title": "How To Calculate ROE Futures Traders See: Formula And Leverage Examples",
+ "seoTitle": "How To Calculate ROE Futures: Formula And 5 Examples",
+ "description": "How to calculate ROE futures: ROE = PnL ÷ initial margin. Worked BTC examples from 2x to 100x leverage, plus fees, liquidation and ROE vs PnL.",
+ "excerpt": "ROE shows your futures profit as a percentage of the margin you posted, not of the position size.…",
+ "category": "knowledge",
+ "categoryName": "Trading Basics",
+ "categories": [
+  "knowledge",
+  "crypto"
+ ],
+ "tags": [
+  "Crypto"
+ ],
+ "author": "backcom",
+ "reviewer": "jack",
+ "published": "2026-11-28",
+ "updated": "2026-11-28",
+ "publishedAt": "2026-11-28T00:00:00+00:00",
+ "updatedAt": "2026-11-28T01:18:40+00:00",
+ "readingMinutes": 12,
+ "cover": "/assets/img/posts/media/2026/11/how-to-calculate-roe-futures-thumbnail.webp",
+ "coverAlt": "How to calculate ROE in futures: a glowing glass lever balanced on a black stone pedestal",
+ "coverCard": "/assets/img/posts/media/2026/11/how-to-calculate-roe-futures-thumbnail-card.webp",
+ "summaryLabel": "Summary",
+ "summary": "ROE in crypto futures is your unrealized or realized PnL divided by the initial margin, times 100. Because margin is only a fraction of the position, a 1% price move shows as roughly 10% ROE at 10x leverage, in both directions.",
+ "toc": [
+  {
+   "id": "1_roe_vs_pnl_futures_what_is_the_difference",
+   "text": "1. ROE Vs PnL Futures: What Is The Difference?",
+   "level": 2
+  },
+  {
+   "id": "2_how_to_calculate_roe_futures_positions_use_the_formula",
+   "text": "2. How To Calculate ROE Futures Positions Use: The Formula",
+   "level": 2
+  },
+  {
+   "id": "3_return_on_equity_crypto_futures_example_how_is_a_long_calculated",
+   "text": "3. Return On Equity Crypto Futures Example: How Is A Long Calculated?",
+   "level": 2
+  },
+  {
+   "id": "4_how_to_calculate_roe_for_a_short_position",
+   "text": "4. How To Calculate ROE For A Short Position",
+   "level": 2
+  },
+  {
+   "id": "5_roe_formula_leverage_effect_how_does_leverage_change_roe",
+   "text": "5. ROE Formula Leverage Effect: How Does Leverage Change ROE?",
+   "level": 2
+  },
+  {
+   "id": "6_how_do_fees_and_funding_change_your_roe",
+   "text": "6. How Do Fees And Funding Change Your ROE?",
+   "level": 2
+  },
+  {
+   "id": "why_fees_cost_more_roe_at_high_leverage",
+   "text": "Why Fees Cost More ROE At High Leverage",
+   "level": 3
+  },
+  {
+   "id": "7_what_price_move_do_you_need_for_a_target_roe",
+   "text": "7. What Price Move Do You Need For A Target ROE?",
+   "level": 2
+  },
+  {
+   "id": "8_why_does_liquidation_happen_before_roe_reaches_-100",
+   "text": "8. Why Does Liquidation Happen Before ROE Reaches −100%?",
+   "level": 2
+  },
+  {
+   "id": "9_how_does_roe_differ_from_the_return_on_your_whole_account",
+   "text": "9. How Does ROE Differ From The Return On Your Whole Account?",
+   "level": 2
+  },
+  {
+   "id": "10_how_can_you_build_a_simple_futures_roe_calculator",
+   "text": "10. How Can You Build A Simple Futures ROE Calculator?",
+   "level": 2
+  },
+  {
+   "id": "frequently_asked_questions_faq_about_roe_in_crypto_futures",
+   "text": "Frequently Asked Questions (FAQ) About ROE In Crypto Futures",
+   "level": 2
+  },
+  {
+   "id": "is_roe_the_same_as_roi_in_futures",
+   "text": "Is ROE The Same As ROI In Futures?",
+   "level": 3
+  },
+  {
+   "id": "does_roe_include_fees_and_funding",
+   "text": "Does ROE Include Fees And Funding?",
+   "level": 3
+  },
+  {
+   "id": "why_does_my_roe_change_when_i_change_leverage",
+   "text": "Why Does My ROE Change When I Change Leverage?",
+   "level": 3
+  },
+  {
+   "id": "can_roe_be_below_-100",
+   "text": "Can ROE Be Below −100%?",
+   "level": 3
+  },
+  {
+   "id": "conclusion_use_roe_to_measure_risk_not_just_reward",
+   "text": "Conclusion: Use ROE To Measure Risk, Not Just Reward",
+   "level": 2
+  }
+ ],
+ "html": "<p><strong>How to calculate ROE futures</strong> traders see on screen comes down to one line: divide your profit or loss by the initial margin you posted, then multiply by 100. ROE answers a different question from PnL. PnL says how many dollars you made or lost, while ROE says how big that result is compared with the capital you actually put up. In this article, BackComTrader shows the formula, worked BTC examples at several leverage levels, and the fee and liquidation effects that change the number on your screen.</p>\n<h2 id=\"1_roe_vs_pnl_futures_what_is_the_difference\">1. ROE Vs PnL Futures: What Is The Difference?</h2>\n<p><strong>ROE in crypto futures</strong> stands for return on equity, which in futures means profit measured against posted margin. It is the profit or loss of a position expressed as a percentage of the margin that backs it. Many exchanges show this figure next to an open position, often in brackets beside the PnL amount.</p>\n<p>The two numbers describe the same trade from different angles:</p>\n<ul><li><strong>PnL</strong> is an amount in USDT or coin, such as +200 USDT.</li><li><strong>ROE</strong> is a percentage of margin, such as +20%.</li></ul>\n<p>Naming varies. Binance's support pages use the term <strong>ROI</strong> for the same calculation, and OKX calls it the PnL ratio. Interface labels such as \"ROE\", \"ROI\" and \"PnL %\" usually point to the same idea: PnL divided by initial margin. Always check which label your own platform uses.</p>\n<p>If you want the dollar side first, the guide to <a href=\"/en/what-is-unrealized-pnl-crypto-futures\">unrealized PnL in crypto futures</a> explains how the profit figure is built. This article starts where that one ends and focuses on the percentage.</p>\n<h2 id=\"2_how_to_calculate_roe_futures_positions_use_the_formula\">2. How To Calculate ROE Futures Positions Use: The Formula</h2>\n<figure><img src=\"/assets/img/posts/media/2026/11/how-to-calculate-roe-futures-formula-pnl-initial-margin.webp\" alt=\"How to calculate ROE futures formula: PnL divided by initial margin gives a percentage\" width=\"1920\" height=\"1080\" loading=\"lazy\" decoding=\"async\"><figcaption>How To Calculate ROE Futures Positions Use: The Formula</figcaption></figure>\n<p>The <strong>ROE formula</strong> has two parts: the profit or loss of the position, and the initial margin that supports it.</p>\n<blockquote><p><strong>ROE (%) = PnL ÷ Initial Margin × 100</strong></p>\n</blockquote>\n<p>Both parts come from published exchange rules. Binance's <a href=\"https://www.binance.com/en/support/faq/360036498511\">futures calculator page</a> (updated 9 January 2026) gives <strong>ROI% = PnL ÷ Initial Margin</strong> and defines <strong>Initial Margin = Contract Size × Entry Price × IMR</strong>, with <strong>IMR = 1 ÷ Leverage</strong>. OKX's <a href=\"https://www.okx.com/help/futures-pnl-calculation-rules\">PnL calculation rules</a> (updated 11 August 2026) state the ratio as P&amp;L divided by initial margin for isolated and single-currency cross margin.</p>\n<p>For a USDT-margined (linear) contract the pieces are:</p>\n<ul><li><strong>Position value</strong> = quantity × entry price.</li><li><strong>Initial margin</strong> = position value ÷ leverage.</li><li><strong>Long PnL</strong> = (current price − entry price) × quantity.</li><li><strong>Short PnL</strong> = (entry price − current price) × quantity.</li></ul>\n<p>Binance's <a href=\"https://www.binance.com/en/support/faq/3a55a23768cb416fb404f06ffedde4b2\">USDⓈ-M PnL page</a> (updated 2 February 2026) calculates unrealized PnL from the <strong>mark price</strong>, with an option to switch to last price, and its PnL formula has no fee or funding term. The same page gives a fuller ROI formula that includes realised PnL, commissions and funding in the numerator. So a number shown while the trade is open and a number after you close can differ.</p>\n<h2 id=\"3_return_on_equity_crypto_futures_example_how_is_a_long_calculated\">3. Return On Equity Crypto Futures Example: How Is A Long Calculated?</h2>\n<p>The figures below are <strong>hypothetical</strong> and use round prices so the arithmetic is easy to follow. They are not a forecast and not a trade idea.</p>\n<p>Take a BTCUSDT long at 10x leverage:</p>\n<ul><li>Entry price: 100,000 USDT.</li><li>Quantity: 0.1 BTC.</li><li>Position value: 0.1 × 100,000 = <strong>10,000 USDT</strong>.</li><li>Initial margin: 10,000 ÷ 10 = <strong>1,000 USDT</strong>.</li></ul>\n<p>Now watch what happens at different mark prices:</p>\n<div data-block=\"table\"><table><thead><tr><th>Mark price</th><th>Price move</th><th>PnL (USDT)</th><th>ROE</th></tr></thead><tbody><tr><td>102,000</td><td>+2%</td><td>+200</td><td>+20%</td></tr><tr><td>101,000</td><td>+1%</td><td>+100</td><td>+10%</td></tr><tr><td>100,000</td><td>0%</td><td>0</td><td>0%</td></tr><tr><td>99,000</td><td>−1%</td><td>−100</td><td>−10%</td></tr><tr><td>98,000</td><td>−2%</td><td>−200</td><td>−20%</td></tr></tbody></table>\n</div>\n<p><strong>Illustrative figures. Fees and funding are ignored in this table.</strong></p>\n<p>At 102,000 the PnL is (102,000 − 100,000) × 0.1 = 200 USDT. Divide by the 1,000 USDT margin and the result is <strong>20%</strong>. The price moved only 2%, but ROE shows ten times that, because margin is one tenth of the position value.</p>\n<p>The same math runs in reverse. A 2% drop produces −200 USDT, which is <strong>−20% ROE</strong>. Leverage magnifies gains and losses in the same proportion.</p>\n<h2 id=\"4_how_to_calculate_roe_for_a_short_position\">4. How To Calculate ROE For A Short Position</h2>\n<p>A short profits when the price falls, so the PnL sign flips while the denominator stays the same.</p>\n<p>Take a BTCUSDT short at 10x leverage with the same size:</p>\n<ul><li>Entry price: 100,000 USDT, quantity 0.1 BTC, initial margin 1,000 USDT.</li><li>Mark price falls to 96,000.</li><li>Short PnL = (100,000 − 96,000) × 0.1 = <strong>+400 USDT</strong>.</li><li>ROE = 400 ÷ 1,000 × 100 = <strong>+40%</strong>.</li></ul>\n<p>If the price instead rises to 104,000, the short PnL is (100,000 − 104,000) × 0.1 = −400 USDT and ROE is <strong>−40%</strong>. Binance writes the direction as +1 for a long and −1 for a short in its formula. The result is the same as flipping the sign by hand.</p>\n<h2 id=\"5_roe_formula_leverage_effect_how_does_leverage_change_roe\">5. ROE Formula Leverage Effect: How Does Leverage Change ROE?</h2>\n<figure><img src=\"/assets/img/posts/media/2026/11/roe-formula-leverage-effect-margin-shrinks.webp\" alt=\"ROE formula leverage effect: the same profit sits on a shrinking margin block from 2x to 100x, so the percentage grows\" width=\"1920\" height=\"1080\" loading=\"lazy\" decoding=\"async\"><figcaption>ROE Formula Leverage Effect: How Does Leverage Change ROE?</figcaption></figure>\n<p>The <strong>ROE formula leverage</strong> link is simple algebra. Because initial margin equals position value divided by leverage, the formula for a linear contract simplifies to:</p>\n<p><strong>ROE (%) ≈ Price move (%) × Leverage</strong></p>\n<p>This is BackComTrader's own derivation from the published formulas above, not a quote from an exchange page. It holds before fees and funding, and the sign flips for a short.</p>\n<p>The table shows a <strong>+1% price move</strong> on a 10,000 USDT position at different leverage levels:</p>\n<div data-block=\"table\"><table><thead><tr><th>Leverage</th><th>Initial margin (USDT)</th><th>PnL at +1% (USDT)</th><th>ROE at +1%</th></tr></thead><tbody><tr><td>2x</td><td>5,000</td><td>+100</td><td>+2%</td></tr><tr><td>5x</td><td>2,000</td><td>+100</td><td>+5%</td></tr><tr><td>10x</td><td>1,000</td><td>+100</td><td>+10%</td></tr><tr><td>20x</td><td>500</td><td>+100</td><td>+20%</td></tr><tr><td>50x</td><td>200</td><td>+100</td><td>+50%</td></tr><tr><td>100x</td><td>100</td><td>+100</td><td>+100%</td></tr></tbody></table>\n</div>\n<p><strong>Illustrative figures for a long position. The PnL is identical in every row; only the margin behind it changes.</strong></p>\n<p>Read the table carefully. The dollar profit never changes: it is 100 USDT in every row. Leverage only shrinks the margin, so the same dollar result looks like a larger percentage. A high ROE therefore reflects a thin margin cushion as much as a good trade.</p>\n<p>The same multiplication applies to losses. At 50x, a 1% move against you shows as −50% ROE. For guidance on choosing a level, see <a href=\"/en/how-much-leverage-to-use-in-crypto\">how much leverage to use in crypto futures</a> and the primer on <a href=\"/en/what-is-leverage-in-crypto-trading\">leverage in crypto trading</a>.</p>\n<h2 id=\"6_how_do_fees_and_funding_change_your_roe\">6. How Do Fees And Funding Change Your ROE?</h2>\n<figure><img src=\"/assets/img/posts/media/2026/11/how-fees-and-funding-change-roe-futures.webp\" alt=\"Fees and funding reduce futures ROE: two clamps bite into a glowing net ROE sphere\" width=\"1920\" height=\"1080\" loading=\"lazy\" decoding=\"async\"><figcaption>How Do Fees And Funding Change Your ROE?</figcaption></figure>\n<p><strong>Fees and funding</strong> reduce ROE, and they hit harder when leverage is high. The PnL formulas published by Binance and OKX have no fee or funding term, so the live percentage can look better than what you finally keep.</p>\n<p>Use the 10x long from section 3. Assume a taker fee of 0.05% on each side, purely for illustration, because real rates depend on your tier and order type:</p>\n<ul><li>Opening fee: 10,000 × 0.05% = <strong>5.00 USDT</strong>.</li><li>Closing at 102,000: 10,200 × 0.05% = <strong>5.10 USDT</strong>.</li><li>Gross PnL: <strong>+200 USDT</strong>.</li><li>Net PnL after fees: 200 − 5.00 − 5.10 = <strong>189.90 USDT</strong>.</li><li>ROE after fees: 189.90 ÷ 1,000 = <strong>18.99%</strong>.</li></ul>\n<p>Add 2 USDT of funding paid during the hold and the net PnL becomes 187.90 USDT, an <strong>18.79%</strong> ROE. Funding can also be received, depending on the side and the rate. The <a href=\"/en/what-is-funding-rate-guide\">funding rate guide</a> explains when each side pays.</p>\n<h3 id=\"why_fees_cost_more_roe_at_high_leverage\">Why Fees Cost More ROE At High Leverage</h3>\n<p>Round-trip fees of about 0.10% of position value are a fixed cost against the position. In ROE terms they equal <strong>0.10% × leverage</strong>:</p>\n<div data-block=\"table\"><table><thead><tr><th>Leverage</th><th>Fee cost in ROE terms</th></tr></thead><tbody><tr><td>5x</td><td>about 0.5%</td></tr><tr><td>10x</td><td>about 1%</td></tr><tr><td>20x</td><td>about 2%</td></tr><tr><td>50x</td><td>about 5%</td></tr></tbody></table>\n</div>\n<p><strong>Illustrative: assumes 0.05% taker fee per side and ignores funding and slippage.</strong></p>\n<p>At 50x you start the trade roughly 5% of ROE in the hole before the price has moved in either direction. A <a href=\"/en/calculate-crypto-futures-trading-fees\">step-by-step guide to crypto futures trading fees</a> shows how to calculate the fee side from your own tier. The Binance formula for final ROI follows the same logic: it adds commissions and funding to realised PnL before dividing by margin.</p>\n<h2 id=\"7_what_price_move_do_you_need_for_a_target_roe\">7. What Price Move Do You Need For A Target ROE?</h2>\n<p>You can rearrange the formula to plan a trade before you open it:</p>\n<blockquote><p><strong>Required price move (%) = Target ROE (%) ÷ Leverage</strong></p>\n</blockquote>\n<p>Some examples, before fees:</p>\n<ul><li>A <strong>50% ROE</strong> target at 10x needs a <strong>5%</strong> move.</li><li>A <strong>50% ROE</strong> target at 25x needs a <strong>2%</strong> move.</li><li>A <strong>100% ROE</strong> target at 20x needs a <strong>5%</strong> move.</li><li>A <strong>20% ROE</strong> target at 5x needs a <strong>4%</strong> move.</li></ul>\n<p>This also works for risk. If you set a loss limit of −30% ROE at 10x, the price only has to move 3% against you to reach it. Put differently, a high leverage setting leaves very little room for normal price swings. Pair this calculation with the <a href=\"/en/crypto-position-size-calculator-guide\">position size calculator guide</a> so the dollar risk, not just the ROE target, is decided in advance.</p>\n<h2 id=\"8_why_does_liquidation_happen_before_roe_reaches_-100\">8. Why Does Liquidation Happen Before ROE Reaches −100%?</h2>\n<figure><img src=\"/assets/img/posts/media/2026/11/why-liquidation-happens-before-roe-minus-100.webp\" alt=\"Liquidation happens before ROE reaches -100%: the maintenance margin line sits above the empty margin tank\" width=\"1920\" height=\"1080\" loading=\"lazy\" decoding=\"async\"><figcaption>Why Does Liquidation Happen Before ROE Reaches −100%?</figcaption></figure>\n<p>At first glance, a −100% ROE looks like the point where all the margin is gone. On an isolated position, that is the theoretical limit. In practice, the exchange closes the position sooner.</p>\n<p>Binance's <a href=\"https://www.binance.com/en/support/faq/360033525271\">liquidation protocol page</a> (updated 16 November 2026) states that liquidation is triggered when equity falls <strong>below maintenance margin</strong>, and that it occurs when the mark price hits the position's liquidation price. Maintenance margin is a small amount the exchange keeps in reserve, so equity never gets to zero before the closing process begins. The exchange page does not describe −100% ROE as the liquidation point.</p>\n<p>Here is a simplified illustration, not a live formula. Take a 10x isolated long at 100,000 with an assumed maintenance margin of 0.5% of position value:</p>\n<blockquote><p><strong>Approximate liquidation price = Entry × (1 − 1 ÷ Leverage + Maintenance Margin Rate)</strong></p>\n</blockquote>\n<p>That gives 100,000 × (1 − 0.10 + 0.005) = <strong>90,500 USDT</strong>, a fall of 9.5%. The ROE at that price is about <strong>−95%</strong>, not −100%. Real formulas depend on the exchange, the contract and tiered maintenance rates, so use <a href=\"/en/how-to-calculate-liquidation-price\">the liquidation price guide</a> for the full method. The relationship between the starting requirement and the reserve is covered in <a href=\"/en/initial-margin-vs-maintenance-margin-crypto\">initial margin vs maintenance margin</a>.</p>\n<h2 id=\"9_how_does_roe_differ_from_the_return_on_your_whole_account\">9. How Does ROE Differ From The Return On Your Whole Account?</h2>\n<p><strong>ROE per position</strong> uses the margin of that position, not your total balance. That can make a result look far bigger than it is for your account.</p>\n<p>Suppose your futures wallet holds 5,000 USDT and you open the 10x long from section 3 with 1,000 USDT of margin. A +200 USDT PnL shows as <strong>+20% ROE</strong>. Your account, however, grew by 200 ÷ 5,000 = <strong>4%</strong>.</p>\n<p>Three other points help you read the screen correctly:</p>\n<ul><li><strong>Cross vs isolated:</strong> the margin mode changes how much collateral stands behind the position. The guide to <a href=\"/en/cross-margin-vs-isolated-margin\">cross margin vs isolated margin</a> explains the difference.</li><li><strong>Platform denominators:</strong> OKX uses initial margin for isolated and single-currency cross positions, and position-opening margin for multi-currency cross. Binance's published ROI formula divides by entry price × opened quantity ÷ leverage. OKX computes initial margin from the mark price, so the ratio can differ slightly from an example that uses the entry price. Check the help page of your own platform for the denominator it uses.</li><li><strong>Contract type:</strong> for inverse contracts, profit is counted in the coin, so dollar value moves with the coin itself. See <a href=\"/en/inverse-vs-linear-futures-crypto\">inverse vs linear futures</a> before you apply the linear formulas above.</li></ul>\n<h2 id=\"10_how_can_you_build_a_simple_futures_roe_calculator\">10. How Can You Build A Simple Futures ROE Calculator?</h2>\n<p>A spreadsheet is enough. Create these cells and the <strong>futures ROE calculator</strong> is ready:</p>\n<ol><li><strong>Entry price</strong> and <strong>exit or mark price</strong>.</li><li><strong>Quantity</strong> in coin.</li><li><strong>Leverage</strong>.</li><li><strong>Side</strong>: +1 for a long, −1 for a short.</li><li><strong>PnL</strong> = side × (exit − entry) × quantity.</li><li><strong>Initial margin</strong> = quantity × entry price ÷ leverage.</li><li><strong>Fees</strong> = (entry × quantity + exit × quantity) × fee rate, plus any funding paid.</li><li><strong>ROE</strong> = (PnL − fees) ÷ initial margin × 100.</li></ol>\n<p>Run the calculator for a range of prices before you place the order. The <a href=\"/en/crypto-futures-leverage-calculator-guide\">leverage calculator guide</a> shows a similar worksheet that also checks liquidation distance.</p>\n<h2 id=\"frequently_asked_questions_faq_about_roe_in_crypto_futures\">Frequently Asked Questions (FAQ) About ROE In Crypto Futures</h2>\n<div data-block=\"faq\"><details open><summary><h3 id=\"is_roe_the_same_as_roi_in_futures\">Is ROE The Same As ROI In Futures?</h3>\n</summary><div data-role=\"answer\"><p>On most exchange screens, yes. Both divide PnL by the initial margin of the position. Binance's pages use \"ROI\" and OKX uses \"PnL ratio\", while many interfaces and traders say \"ROE\". The label differs, but the calculation is the same unless the page states otherwise.</p>\n</div>\n</details>\n<details><summary><h3 id=\"does_roe_include_fees_and_funding\">Does ROE Include Fees And Funding?</h3>\n</summary><div data-role=\"answer\"><p>Not always. The PnL formulas published by Binance and OKX have no fee or funding term, so a live ROE may overstate the final result. Binance's updated ROI formula adds commissions and funding to realised PnL. Compare the number on your screen with your trade history after you close.</p>\n</div>\n</details>\n<details><summary><h3 id=\"why_does_my_roe_change_when_i_change_leverage\">Why Does My ROE Change When I Change Leverage?</h3>\n</summary><div data-role=\"answer\"><p>Because the denominator, initial margin, depends on leverage. Higher leverage means less margin for the same position, so the same PnL becomes a larger percentage. The dollar profit or loss does not change when only the displayed ratio moves.</p>\n</div>\n</details>\n<details><summary><h3 id=\"can_roe_be_below_-100\">Can ROE Be Below −100%?</h3>\n</summary><div data-role=\"answer\"><p>Not on a typical isolated position, because liquidation starts before the margin is fully used. Very fast markets can still produce fills worse than the liquidation price, so read your platform's liquidation rules and keep a buffer.</p>\n</div>\n</details>\n</div>\n<h2 id=\"conclusion_use_roe_to_measure_risk_not_just_reward\">Conclusion: Use ROE To Measure Risk, Not Just Reward</h2>\n<p><strong>ROE in crypto futures</strong> equals PnL divided by initial margin. In the worked example, a 2% BTC move produced a 20% ROE at 10x and a 100% ROE would need only a 1% move at 100x. The same multiplication applies to losses, and fees consume more ROE as leverage rises.</p>\n<p>Before you open a trade, calculate the ROE you would show at your stop and at your target, include fees and funding, and check how close the stop sits to liquidation. A large ROE number says little about the quality of a trade if the margin behind it is thin.</p>\n<blockquote><p><strong>Disclaimer:</strong> This content is compiled by BackComTrader for information only and is not investment advice. Crypto futures and leveraged trading carry a high risk of loss, and liquidation can wipe out your margin. The figures above are hypothetical or taken from exchange documentation and do not predict future results.</p>\n</blockquote>\n<aside data-block=\"top-brokers\" aria-label=\"Top Trusted Forex Brokers 2026\"><p data-role=\"badge\">★ Recommended</p>\n<p data-role=\"title\">Top Trusted Forex Brokers 2026</p>\n<ul><li><a href=\"https://go.backcom.io/exness\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/01/exness.webp\" alt=\"Exness\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Exness</strong><span data-role=\"rating\">4.9</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://go.backcom.io/xm\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/12/xm.webp\" alt=\"XM\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>XM</strong><span data-role=\"rating\">4.8</span><span data-role=\"label\">90% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://go.backcom.io/hfm\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/05/hfm.webp\" alt=\"HFM\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>HFM</strong><span data-role=\"rating\">4.7</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://go.backcom.io/vantage\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/03/idQAXq_VIl_logos.webp\" alt=\"Vantage\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Vantage</strong><span data-role=\"rating\">4.6</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://ic.com/?camp=95095\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/08/ICMarkets.webp\" alt=\"IC Markets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>IC Markets</strong><span data-role=\"rating\">4.6</span><span data-role=\"label\">$4 / lot Rebate</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://vtm.pro/la5-com/vi/0kpZyuRX\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/04/vtmarkets.webp\" alt=\"VTMarkets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>VTMarkets</strong><span data-role=\"rating\">4.5</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://go.backcom.io/ecmarkets\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/04/ec-markets.webp\" alt=\"ECMarkets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>ECMarkets</strong><span data-role=\"rating\">4.4</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://ultgo.com/la-com/ENGLISH/BX0KiiF3\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/12/ultima.webp\" alt=\"Ultima\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Ultima</strong><span data-role=\"rating\">4.4</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li></ul>\n</aside>",
+ "faq": [
+  {
+   "q": "Is ROE The Same As ROI In Futures?",
+   "a": "On most exchange screens, yes. Both divide PnL by the initial margin of the position. Binance's pages use \"ROI\" and OKX uses \"PnL ratio\", while many interfaces and traders say \"ROE\". The label differs, but the calculation is the same unless the page states otherwise."
+  },
+  {
+   "q": "Does ROE Include Fees And Funding?",
+   "a": "Not always. The PnL formulas published by Binance and OKX have no fee or funding term, so a live ROE may overstate the final result. Binance's updated ROI formula adds commissions and funding to realised PnL. Compare the number on your screen with your trade history after you close."
+  },
+  {
+   "q": "Why Does My ROE Change When I Change Leverage?",
+   "a": "Because the denominator, initial margin, depends on leverage. Higher leverage means less margin for the same position, so the same PnL becomes a larger percentage. The dollar profit or loss does not change when only the displayed ratio moves."
+  },
+  {
+   "q": "Can ROE Be Below −100%?",
+   "a": "Not on a typical isolated position, because liquidation starts before the margin is fully used. Very fast markets can still produce fills worse than the liquidation price, so read your platform's liquidation rules and keep a buffer."
+  }
+ ],
+ "related": [
+  "crypto-deposit-memo-tag-explained",
+  "oco-order-crypto-explained",
+  "average-entry-price-crypto-futures-formula"
+ ],
+ "alternates": {
+  "en": "/en/how-to-calculate-roe-futures-crypto"
+ },
+ "blocks": [
+  "faq",
+  "table",
+  "top-brokers"
+ ],
+ "source": "https://backcom.io/en/how-to-calculate-roe-futures-crypto",
+ "listReadingMinutes": 13,
+ "images": [
+  "/assets/img/posts/media/2026/11/how-to-calculate-roe-futures-formula-pnl-initial-margin.webp",
+  "/assets/img/posts/media/2026/11/roe-formula-leverage-effect-margin-shrinks.webp",
+  "/assets/img/posts/media/2026/11/how-fees-and-funding-change-roe-futures.webp",
+  "/assets/img/posts/media/2026/11/why-liquidation-happens-before-roe-minus-100.webp",
+  "/assets/img/posts/uploads/2026/01/exness.webp",
+  "/assets/img/posts/uploads/2025/12/xm.webp",
+  "/assets/img/posts/uploads/2025/05/hfm.webp",
+  "/assets/img/posts/uploads/2026/03/idQAXq_VIl_logos.webp",
+  "/assets/img/posts/uploads/2026/08/ICMarkets.webp",
+  "/assets/img/posts/uploads/2026/04/vtmarkets.webp",
+  "/assets/img/posts/uploads/2026/04/ec-markets.webp",
+  "/assets/img/posts/uploads/2025/12/ultima.webp"
+ ]
+}

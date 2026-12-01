@@ -1,0 +1,184 @@
+{
+ "slug": "average-entry-price-crypto-futures-formula",
+ "lang": "en",
+ "url": "/en/average-entry-price-crypto-futures-formula",
+ "title": "Average Entry Price Crypto Futures: How To Calculate It With Multiple Orders",
+ "seoTitle": "Average Entry Price Crypto Futures: 3 Examples",
+ "description": "Average entry price crypto futures explained: the weighted formula, inverse contract version, DCA examples and what closing orders change. Checked 30 Nov.",
+ "excerpt": "When you add to a futures position, the exchange blends every opening fill into one average. This guide shows the linear and inverse formulas,…",
+ "category": "knowledge",
+ "categoryName": "Trading Basics",
+ "categories": [
+  "knowledge",
+  "crypto"
+ ],
+ "tags": [
+  "Crypto"
+ ],
+ "author": "backcom",
+ "reviewer": "jack",
+ "published": "2026-11-30",
+ "updated": "2026-11-30",
+ "publishedAt": "2026-11-30T00:00:00+00:00",
+ "updatedAt": "2026-11-30T09:15:02+00:00",
+ "readingMinutes": 11,
+ "cover": "/assets/img/posts/media/2026/11/average-entry-price-crypto-futures-thumbnail.webp",
+ "coverAlt": "Average entry price crypto futures: three glass blocks of different sizes linked to one glowing average marker",
+ "coverCard": "/assets/img/posts/media/2026/11/average-entry-price-crypto-futures-thumbnail-card.webp",
+ "summaryLabel": "Summary",
+ "summary": "Average entry price in crypto futures is the size-weighted average of your opening fills: total price times quantity divided by total quantity. Inverse contracts use a harmonic version, and closing orders leave the average unchanged.",
+ "toc": [
+  {
+   "id": "1_what_is_the_average_entry_price_crypto_futures_platforms_show",
+   "text": "1. What Is The Average Entry Price Crypto Futures Platforms Show?",
+   "level": 2
+  },
+  {
+   "id": "2_how_to_calculate_average_entry_price_the_weighted_average_entry_price_formula",
+   "text": "2. How To Calculate Average Entry Price: The Weighted Average Entry Price Formula",
+   "level": 2
+  },
+  {
+   "id": "a_worked_example_with_three_buy_orders",
+   "text": "A Worked Example With Three Buy Orders",
+   "level": 3
+  },
+  {
+   "id": "why_contract_size_matters",
+   "text": "Why Contract Size Matters",
+   "level": 3
+  },
+  {
+   "id": "3_how_does_dca_average_entry_price_futures_math_work_when_you_add_on_dips",
+   "text": "3. How Does DCA Average Entry Price Futures Math Work When You Add On Dips?",
+   "level": 2
+  },
+  {
+   "id": "example_doubling_down_from_100000_to_80000",
+   "text": "Example: Doubling Down From 100,000 To 80,000",
+   "level": 3
+  },
+  {
+   "id": "4_how_to_calculate_inverse_contract_average_entry_price",
+   "text": "4. How To Calculate Inverse Contract Average Entry Price",
+   "level": 2
+  },
+  {
+   "id": "5_what_happens_to_average_entry_price_when_you_reduce_or_close_part_of_a_position",
+   "text": "5. What Happens To Average Entry Price When You Reduce Or Close Part Of A Position?",
+   "level": 2
+  },
+  {
+   "id": "a_warning_about_settlement_resets",
+   "text": "A Warning About Settlement Resets",
+   "level": 3
+  },
+  {
+   "id": "6_how_does_average_entry_price_connect_to_break-even_pnl_and_liquidation",
+   "text": "6. How Does Average Entry Price Connect To Break-Even, PnL And Liquidation?",
+   "level": 2
+  },
+  {
+   "id": "why_your_true_break-even_is_not_the_average",
+   "text": "Why Your True Break-Even Is Not The Average",
+   "level": 3
+  },
+  {
+   "id": "a_quick_checklist_before_you_add_to_a_position",
+   "text": "A Quick Checklist Before You Add To A Position",
+   "level": 3
+  },
+  {
+   "id": "7_why_does_my_calculated_average_differ_from_the_exchange",
+   "text": "7. Why Does My Calculated Average Differ From The Exchange?",
+   "level": 2
+  },
+  {
+   "id": "frequently_asked_questions_faq_about_average_entry_price_in_crypto_futures",
+   "text": "Frequently Asked Questions (FAQ) About Average Entry Price In Crypto Futures",
+   "level": 2
+  },
+  {
+   "id": "is_average_entry_price_the_same_as_break-even_price",
+   "text": "Is Average Entry Price The Same As Break-Even Price?",
+   "level": 3
+  },
+  {
+   "id": "does_closing_part_of_a_position_change_my_average_entry_price",
+   "text": "Does Closing Part Of A Position Change My Average Entry Price?",
+   "level": 3
+  },
+  {
+   "id": "how_do_i_average_down_without_raising_liquidation_risk",
+   "text": "How Do I Average Down Without Raising Liquidation Risk?",
+   "level": 3
+  },
+  {
+   "id": "is_the_formula_different_for_short_positions",
+   "text": "Is The Formula Different For Short Positions?",
+   "level": 3
+  },
+  {
+   "id": "can_i_calculate_it_in_a_spreadsheet",
+   "text": "Can I Calculate It In A Spreadsheet?",
+   "level": 3
+  },
+  {
+   "id": "conclusion_treat_the_average_as_one_input_not_the_whole_picture",
+   "text": "Conclusion: Treat The Average As One Input, Not The Whole Picture",
+   "level": 2
+  }
+ ],
+ "html": "<p>Every time you add to a futures position, the exchange blends the new fill into one number: your <strong>average entry price</strong>. That single figure drives your break-even, your unrealized profit and loss, and how close your liquidation price sits. This guide shows how to calculate <strong>average entry price crypto futures</strong> traders see when they build a position with several orders, for both USDT-margined and coin-margined contracts. It also covers what changes when you add to or reduce a position. In this article, BackComTrader uses plain worked examples with assumed prices, so you can check your own platform against the maths.</p>\n<h2 id=\"1_what_is_the_average_entry_price_crypto_futures_platforms_show\">1. What Is The Average Entry Price Crypto Futures Platforms Show?</h2>\n<p><strong>Average entry price</strong> is the volume-weighted average of the prices at which you opened the current position. If you buy once, it equals your fill price. If you buy three times at three prices, it is the single price that gives the same total cost for the same total size.</p>\n<p>The exchange needs one number because a <a href=\"/en/what-is-perpetual-futures-crypto\">perpetual futures</a> position is a single netted line per contract (in one-way mode). Profit and loss, margin and liquidation are all measured against that line, not against each separate order. If you trade in hedge mode, the long and the short each carry their own average. Our guide to <a href=\"/en/hedge-mode-vs-one-way-mode-futures\">hedge mode vs one-way mode</a> explains the difference.</p>\n<p>Two details matter before any maths:</p>\n<ul><li><strong>Only opening fills change it.</strong> Orders that add to the position move the average. Orders that reduce the position leave it where it was.</li><li><strong>Size is weighted, not counted.</strong> A large fill at one price pulls the average much further than a small fill at another price.</li></ul>\n<p>A simple average of your entry prices is therefore wrong whenever the order sizes differ. That is the most common error traders make when they check the number by hand.</p>\n<h2 id=\"2_how_to_calculate_average_entry_price_the_weighted_average_entry_price_formula\">2. How To Calculate Average Entry Price: The Weighted Average Entry Price Formula</h2>\n<figure><img src=\"/assets/img/posts/media/2026/11/weighted-average-entry-price-formula-three-orders.webp\" alt=\"Average entry price crypto futures: weighted formula with three orders merging into one average point\" width=\"1920\" height=\"1080\" loading=\"lazy\" decoding=\"async\"><figcaption>How To Calculate Average Entry Price: The Weighted Average Entry Price Formula</figcaption></figure>\n<p>The <strong>weighted average entry price formula</strong> for a linear contract (quoted and margined in USDT) is the total cost of all opening fills divided by the total quantity.</p>\n<p><strong>Average entry price = (Price₁ × Qty₁ + Price₂ × Qty₂ + … + Priceₙ × Qtyₙ) ÷ (Qty₁ + Qty₂ + … + Qtyₙ)</strong></p>\n<p>Bybit's help centre describes the same idea for USDT contracts: total contract value divided by total contract quantity, where each fill's value is its quantity times its price. See the <a href=\"https://www.bybit.com/en/help-center/article/Profit-Loss-calculations-USDT-Contract\">Bybit USDT contract P&amp;L page</a> for its own worked example.</p>\n<h3 id=\"a_worked_example_with_three_buy_orders\">A Worked Example With Three Buy Orders</h3>\n<p>The prices below are assumed for illustration, not real quotes. Suppose you open a BTCUSDT long in three steps:</p>\n<div data-block=\"table\"><table><thead><tr><th>Order</th><th>Price (USDT)</th><th>Quantity (BTC)</th><th>Value (USDT)</th></tr></thead><tbody><tr><td>1</td><td>90,000</td><td>0.50</td><td>45,000</td></tr><tr><td>2</td><td>84,000</td><td>0.30</td><td>25,200</td></tr><tr><td>3</td><td>78,000</td><td>0.20</td><td>15,600</td></tr><tr><td><strong>Total</strong></td><td>–</td><td><strong>1.00</strong></td><td><strong>85,800</strong></td></tr></tbody></table>\n</div>\n<p>The average entry price is 85,800 ÷ 1.00 = <strong>85,800 USDT</strong>. A simple average of the three prices would give 84,000, which is 1,800 too low. The gap exists because the biggest order (0.5 BTC) was filled at the highest price.</p>\n<p><strong>Illustrative numbers only. Check the real fills in your own order history before you rely on any figure.</strong></p>\n<h3 id=\"why_contract_size_matters\">Why Contract Size Matters</h3>\n<p>Some platforms show size in contracts rather than coins. One contract may equal 0.001 BTC, 1 USD or another fixed amount depending on the product. Convert every fill to the same unit before you weight it. If you mix units, the average is meaningless. Our <a href=\"/en/crypto-position-size-calculator-guide\">crypto position size calculator guide</a> uses the same units, and our guide on <a href=\"/en/calculate-crypto-futures-trading-fees\">calculating crypto futures trading fees</a> shows how contract value and notional size are derived.</p>\n<h2 id=\"3_how_does_dca_average_entry_price_futures_math_work_when_you_add_on_dips\">3. How Does DCA Average Entry Price Futures Math Work When You Add On Dips?</h2>\n<figure><img src=\"/assets/img/posts/media/2026/11/dca-average-entry-price-futures-add-on-dips.webp\" alt=\"DCA average entry price in futures: a first buy, an add-on buy at a lower price and the new average between them\" width=\"1920\" height=\"1080\" loading=\"lazy\" decoding=\"async\"><figcaption>How Does DCA Average Entry Price Futures Math Work When You Add On Dips?</figcaption></figure>\n<p>The <strong>DCA average entry price futures</strong> traders get when they add on dips works the same way as the formula above. Adding to a losing position pulls the average toward the current market price, which lowers the price you need to recover. It does not remove the loss, and it increases your exposure.</p>\n<h3 id=\"example_doubling_down_from_100000_to_80000\">Example: Doubling Down From 100,000 To 80,000</h3>\n<p>Assume you buy 1 BTC at 100,000 USDT, then buy another 1 BTC at 80,000 USDT.</p>\n<blockquote><p><strong>Average entry price = (100,000 × 1 + 80,000 × 1) ÷ 2 = 90,000 USDT</strong></p>\n</blockquote>\n<p>At a mark price of 85,000, your unrealized PnL on the 2 BTC position is (85,000 − 90,000) × 2 = <strong>−10,000 USDT</strong>. Before the second order, your single 1 BTC position at 85,000 would have shown −15,000. The loss per coin is smaller, but the position is twice as large, so a further 10% fall costs you twice as much in absolute terms.</p>\n<p>The break-even price fell from 100,000 to 90,000. That is the benefit people see. The cost is a larger position on the same margin, which moves your liquidation price closer if you added leverage rather than margin. Our article on <a href=\"/en/pyramiding-in-forex-vs-averaging-down\">pyramiding vs averaging down</a> covers the risk of that approach, and the <a href=\"/en/dca-crypto-strategy-guide\">DCA crypto strategy guide</a> explains how it differs from adding to a leveraged loser.</p>\n<h2 id=\"4_how_to_calculate_inverse_contract_average_entry_price\">4. How To Calculate Inverse Contract Average Entry Price</h2>\n<figure><img src=\"/assets/img/posts/media/2026/11/inverse-contract-average-entry-price-linear-vs-inverse.webp\" alt=\"Inverse contract average entry price: a balance scale comparing linear USDT and inverse coin-margined contracts\" width=\"1920\" height=\"1080\" loading=\"lazy\" decoding=\"async\"><figcaption>How To Calculate Inverse Contract Average Entry Price</figcaption></figure>\n<p>An <strong>inverse contract average entry price</strong> uses a different formula, because the contract is quoted in USD but margined and settled in the coin. A fill's value is measured in BTC (or another coin) as quantity ÷ price, so the average is a harmonic one.</p>\n<p><strong>Average entry price = Total contracts ÷ (Contracts₁ ÷ Price₁ + Contracts₂ ÷ Price₂ + … )</strong></p>\n<p>Bybit's <a href=\"https://www.bybit.com/en/help-center/article/Profit-Loss-calculations-Inverse-Contracts\">inverse contract P&amp;L page</a> gives an example of 1,000 contracts at 70,000 and 2,000 contracts at 75,000, with an average near 73,255.8. You can reproduce it:</p>\n<div data-block=\"table\"><table><thead><tr><th>Step</th><th>Calculation</th><th>Result</th></tr></thead><tbody><tr><td>Value of order 1</td><td>1,000 ÷ 70,000</td><td>0.0142857 BTC</td></tr><tr><td>Value of order 2</td><td>2,000 ÷ 75,000</td><td>0.0266667 BTC</td></tr><tr><td>Total value</td><td>0.0142857 + 0.0266667</td><td>0.0409524 BTC</td></tr><tr><td>Average entry price</td><td>3,000 ÷ 0.0409524</td><td><strong>73,255.8 USD</strong></td></tr></tbody></table>\n</div>\n<p>A plain weighted average using price × quantity would give 73,333.3, so the inverse formula matters. The gap looks small here, but it grows when your orders sit far apart in price. For the full contract-type differences, read <a href=\"/en/inverse-vs-linear-futures-crypto\">inverse vs linear futures</a>.</p>\n<h2 id=\"5_what_happens_to_average_entry_price_when_you_reduce_or_close_part_of_a_position\">5. What Happens To Average Entry Price When You Reduce Or Close Part Of A Position?</h2>\n<p>Reducing a position <strong>does not change the average entry price</strong> of the part that remains. The exchange turns the closed part into realized profit or loss against the current average and keeps the rest at the same average.</p>\n<p>Take the 2 BTC long above with a 90,000 average. You sell 0.5 BTC at 95,000:</p>\n<ul><li><strong>Realized PnL:</strong> (95,000 − 90,000) × 0.5 = <strong>+2,500 USDT</strong> before fees.</li><li><strong>Remaining position:</strong> 1.5 BTC, still at an average of <strong>90,000 USDT</strong>.</li></ul>\n<p>If you later add 0.5 BTC at 92,000, the new average is (90,000 × 1.5 + 92,000 × 0.5) ÷ 2.0 = <strong>90,500 USDT</strong>. Only the fresh opening fill moves it.</p>\n<p>Selling above the average and then buying back lower is a trick some traders use to lower their cost basis, but each step carries fees and funding. A <strong>reduce-only order</strong> is designed to cut a position without accidentally flipping it, which is covered in the guide to <a href=\"/en/what-is-a-reduce-only-order-crypto\">reduce-only orders</a>.</p>\n<h3 id=\"a_warning_about_settlement_resets\">A Warning About Settlement Resets</h3>\n<p>Some contracts redisplay the average at settlement. Bybit's help centre says that on its USDC perpetual and USDC futures contracts, the average entry price resets to the mark price at each session settlement, as described on its <a href=\"https://www.bybit.com/en/help-center/article/USDC-Perpetual-Session-Settlement-Mechanism\">USDC session settlement page</a>. Your own spreadsheet will then differ from the screen. Check how your contract type behaves before you compare numbers.</p>\n<h2 id=\"6_how_does_average_entry_price_connect_to_break-even_pnl_and_liquidation\">6. How Does Average Entry Price Connect To Break-Even, PnL And Liquidation?</h2>\n<p>Three things hang directly off the average: unrealized profit, the true break-even and liquidation risk.</p>\n<p><strong>Unrealized PnL (long, linear) = (Mark price − Average entry price) × Position size</strong></p>\n<p>Binance publishes the same long and short profit formulas on its <a href=\"https://www.binance.com/en/support/faq/3a55a23768cb416fb404f06ffedde4b2\">futures PnL help page</a>. The mark price, not the last traded price, is normally used for the unrealized figure, which is why the number can move even when your own chart looks calm. See <a href=\"/en/what-is-unrealized-pnl-crypto-futures\">what unrealized PnL means</a> for the full definition.</p>\n<h3 id=\"why_your_true_break-even_is_not_the_average\">Why Your True Break-Even Is Not The Average</h3>\n<p>The average entry price ignores costs. Your real break-even also includes opening and closing fees and any funding you paid or received while the position was open. As an assumption for illustration, take a 0.05% fee on each side. On the 85,800 average from section 2, one side costs about 43 USDT per BTC, so a round trip is roughly 86 USDT per BTC. The price must move that much in your favour before you are flat.</p>\n<p>Funding adds to or subtracts from this, depending on direction and rate. Our <a href=\"/en/how-to-calculate-liquidation-price\">calculation guide on liquidation price</a> shows how the average entry price feeds into the liquidation formula, and the <a href=\"/en/initial-margin-vs-maintenance-margin-crypto\">margin explainer</a> shows why a larger position needs more maintenance margin even when the average improves.</p>\n<h3 id=\"a_quick_checklist_before_you_add_to_a_position\">A Quick Checklist Before You Add To A Position</h3>\n<ol><li><strong>Recalculate the new average</strong> before you place the order, not after.</li><li><strong>Check the new liquidation price</strong> after the added size, not only the new average.</li><li><strong>Include fees and funding</strong> in your break-even estimate.</li><li><strong>Set a stop</strong> based on where your idea is wrong, not on getting back to the average. The <a href=\"/en/crypto-stop-loss-explained\">crypto stop-loss guide</a> covers placement.</li></ol>\n<h2 id=\"7_why_does_my_calculated_average_differ_from_the_exchange\">7. Why Does My Calculated Average Differ From The Exchange?</h2>\n<figure><img src=\"/assets/img/posts/media/2026/11/calculated-average-entry-price-differs-from-exchange.webp\" alt=\"Why a calculated average entry price differs from the exchange: magnifying glass over order slabs beside an uneven scale\" width=\"1920\" height=\"1080\" loading=\"lazy\" decoding=\"async\"><figcaption>Why Does My Calculated Average Differ From The Exchange?</figcaption></figure>\n<p>If your hand calculation and the platform disagree, one of these is usually the cause:</p>\n<ul><li><strong>Mixed units:</strong> you used contracts for some fills and coins for others.</li><li><strong>Closing fills included:</strong> you averaged in an order that reduced the position.</li><li><strong>Wrong formula:</strong> you used the linear formula on an inverse contract, or the reverse.</li><li><strong>Settlement reset:</strong> some contracts, such as Bybit USDC contracts, reset the average to the mark price at settlement.</li><li><strong>Partial fills:</strong> one order filled in several pieces at different prices. Use the individual fills, not the order price.</li><li><strong>Break-even display:</strong> some platforms show a break-even price that already includes fees, which is not the same as the plain average entry price.</li></ul>\n<p>The fastest check is to export your trade history, list only the opening fills since the position was last flat, and apply the formula. A <a href=\"/en/tools/position-size-calculator\">position size calculator</a> helps you plan the size before you place each order.</p>\n<h2 id=\"frequently_asked_questions_faq_about_average_entry_price_in_crypto_futures\">Frequently Asked Questions (FAQ) About Average Entry Price In Crypto Futures</h2>\n<div data-block=\"faq\"><details open><summary><h3 id=\"is_average_entry_price_the_same_as_break-even_price\">Is Average Entry Price The Same As Break-Even Price?</h3>\n</summary><div data-role=\"answer\"><p>No. The average entry price is the weighted cost of your opening fills. Break-even also includes trading fees and funding payments, so it sits slightly above the average for a long and below it for a short. On leveraged positions held for several days, funding can matter more than the fees.</p>\n</div>\n</details>\n<details><summary><h3 id=\"does_closing_part_of_a_position_change_my_average_entry_price\">Does Closing Part Of A Position Change My Average Entry Price?</h3>\n</summary><div data-role=\"answer\"><p>No. A partial close realizes profit or loss against the existing average and leaves the remaining size at that same average. Only a new opening fill in the same direction changes it. Check whether your platform resets the average at settlement, because that can make the screen differ from your own records.</p>\n</div>\n</details>\n<details><summary><h3 id=\"how_do_i_average_down_without_raising_liquidation_risk\">How Do I Average Down Without Raising Liquidation Risk?</h3>\n</summary><div data-role=\"answer\"><p>Add margin in proportion to the added size, or use lower leverage, so the extra position does not shrink your buffer. Averaging down lowers the break-even but increases exposure. Recalculate the liquidation price after every order and never add to a position purely to avoid taking a loss.</p>\n</div>\n</details>\n<details><summary><h3 id=\"is_the_formula_different_for_short_positions\">Is The Formula Different For Short Positions?</h3>\n</summary><div data-role=\"answer\"><p>The weighted average for opening fills is the same: total value divided by total quantity for a linear contract, or the harmonic version for an inverse one. Only the PnL sign flips. A short gains when the mark price falls below the average entry price and loses when it rises above it.</p>\n</div>\n</details>\n<details><summary><h3 id=\"can_i_calculate_it_in_a_spreadsheet\">Can I Calculate It In A Spreadsheet?</h3>\n</summary><div data-role=\"answer\"><p>Yes. Put price in column A and quantity in column B for each opening fill, then use =SUMPRODUCT(A:A,B:B)/SUM(B:B) for a linear contract. For an inverse contract, divide the total contracts by the sum of contracts ÷ price. Always reset the list when the position returns to zero.</p>\n</div>\n</details>\n</div>\n<h2 id=\"conclusion_treat_the_average_as_one_input_not_the_whole_picture\">Conclusion: Treat The Average As One Input, Not The Whole Picture</h2>\n<p>To calculate <strong>average entry price in crypto futures</strong>, weight each opening fill by its size: price times quantity summed, divided by total quantity, with the harmonic version for inverse contracts. Closing fills do not move it, and some platforms reset it at settlement. Use it with fees, funding and the liquidation price to judge a position. Adding size at a lower price improves your break-even but raises your exposure, so recalculate before every order.</p>\n<blockquote><p><strong>Disclaimer:</strong> This content is compiled by BackComTrader for information only and is not investment advice. All prices in the examples are assumed for illustration. Futures trading uses leverage and can result in losses greater than your initial margin. Platform rules differ and can change, so check your exchange's own documentation before you trade. Read our <a href=\"/en/risk-disclaimer\">risk disclaimer</a>.</p>\n</blockquote>\n<aside data-block=\"top-brokers\" aria-label=\"Top Trusted Forex Brokers 2026\"><p data-role=\"badge\">★ Recommended</p>\n<p data-role=\"title\">Top Trusted Forex Brokers 2026</p>\n<ul><li><a href=\"https://go.backcom.io/exness\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/01/exness.webp\" alt=\"Exness\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Exness</strong><span data-role=\"rating\">4.9</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://go.backcom.io/xm\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/12/xm.webp\" alt=\"XM\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>XM</strong><span data-role=\"rating\">4.8</span><span data-role=\"label\">90% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://go.backcom.io/hfm\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/05/hfm.webp\" alt=\"HFM\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>HFM</strong><span data-role=\"rating\">4.7</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://go.backcom.io/vantage\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/03/idQAXq_VIl_logos.webp\" alt=\"Vantage\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Vantage</strong><span data-role=\"rating\">4.6</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://ic.com/?camp=95095\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/08/ICMarkets.webp\" alt=\"IC Markets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>IC Markets</strong><span data-role=\"rating\">4.6</span><span data-role=\"label\">$4 / lot Rebate</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://vtm.pro/la5-com/vi/0kpZyuRX\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/04/vtmarkets.webp\" alt=\"VTMarkets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>VTMarkets</strong><span data-role=\"rating\">4.5</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://go.backcom.io/ecmarkets\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/04/ec-markets.webp\" alt=\"ECMarkets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>ECMarkets</strong><span data-role=\"rating\">4.4</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://ultgo.com/la-com/ENGLISH/BX0KiiF3\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/12/ultima.webp\" alt=\"Ultima\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Ultima</strong><span data-role=\"rating\">4.4</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li></ul>\n</aside>",
+ "faq": [
+  {
+   "q": "Is Average Entry Price The Same As Break-Even Price?",
+   "a": "No. The average entry price is the weighted cost of your opening fills. Break-even also includes trading fees and funding payments, so it sits slightly above the average for a long and below it for a short. On leveraged positions held for several days, funding can matter more than the fees."
+  },
+  {
+   "q": "Does Closing Part Of A Position Change My Average Entry Price?",
+   "a": "No. A partial close realizes profit or loss against the existing average and leaves the remaining size at that same average. Only a new opening fill in the same direction changes it. Check whether your platform resets the average at settlement, because that can make the screen differ from your own records."
+  },
+  {
+   "q": "How Do I Average Down Without Raising Liquidation Risk?",
+   "a": "Add margin in proportion to the added size, or use lower leverage, so the extra position does not shrink your buffer. Averaging down lowers the break-even but increases exposure. Recalculate the liquidation price after every order and never add to a position purely to avoid taking a loss."
+  },
+  {
+   "q": "Is The Formula Different For Short Positions?",
+   "a": "The weighted average for opening fills is the same: total value divided by total quantity for a linear contract, or the harmonic version for an inverse one. Only the PnL sign flips. A short gains when the mark price falls below the average entry price and loses when it rises above it."
+  },
+  {
+   "q": "Can I Calculate It In A Spreadsheet?",
+   "a": "Yes. Put price in column A and quantity in column B for each opening fill, then use =SUMPRODUCT(A:A,B:B)/SUM(B:B) for a linear contract. For an inverse contract, divide the total contracts by the sum of contracts ÷ price. Always reset the list when the position returns to zero."
+  }
+ ],
+ "related": [
+  "okx-funding-rate-schedule-formula",
+  "sideways-market-forex-spot-range-trade",
+  "how-to-calculate-roe-futures-crypto"
+ ],
+ "alternates": {
+  "en": "/en/average-entry-price-crypto-futures-formula"
+ },
+ "blocks": [
+  "faq",
+  "table",
+  "top-brokers"
+ ],
+ "source": "https://backcom.io/en/average-entry-price-crypto-futures-formula",
+ "listReadingMinutes": 12,
+ "images": [
+  "/assets/img/posts/media/2026/11/weighted-average-entry-price-formula-three-orders.webp",
+  "/assets/img/posts/media/2026/11/dca-average-entry-price-futures-add-on-dips.webp",
+  "/assets/img/posts/media/2026/11/inverse-contract-average-entry-price-linear-vs-inverse.webp",
+  "/assets/img/posts/media/2026/11/calculated-average-entry-price-differs-from-exchange.webp",
+  "/assets/img/posts/uploads/2026/01/exness.webp",
+  "/assets/img/posts/uploads/2025/12/xm.webp",
+  "/assets/img/posts/uploads/2025/05/hfm.webp",
+  "/assets/img/posts/uploads/2026/03/idQAXq_VIl_logos.webp",
+  "/assets/img/posts/uploads/2026/08/ICMarkets.webp",
+  "/assets/img/posts/uploads/2026/04/vtmarkets.webp",
+  "/assets/img/posts/uploads/2026/04/ec-markets.webp",
+  "/assets/img/posts/uploads/2025/12/ultima.webp"
+ ]
+}

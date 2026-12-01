@@ -1,0 +1,210 @@
+{
+ "title": "Candlestick Patterns Cheat Sheet: 44 Patterns | BackComTrader",
+ "description": "Interactive candlestick patterns cheat sheet: 44 candle and 9 chart patterns as flashcards, each with an example chart, entry, stop loss and target.",
+ "crumbs": [
+  {
+   "label": "Home",
+   "href": "/en"
+  },
+  {
+   "label": "Tools",
+   "href": "/en/tools"
+  },
+  {
+   "label": "Candlestick Patterns — 44 Candlestick & 9 Chart Pattern Flashcards",
+   "href": null
+  }
+ ],
+ "crumbAria": "Tools",
+ "h1": "Candlestick Patterns — 44 Candlestick & 9 Chart Pattern Flashcards",
+ "badge": "",
+ "lead": "Learn to read 44 Japanese candlestick patterns and 9 chart patterns with flashcards: example charts, entry, stop loss and take profit for each one.",
+ "howto": {
+  "label": "How To Use",
+  "href": "#how-to-use"
+ },
+ "toolAttr": "candlestick-patterns",
+ "guide": {
+  "id": "how-to-use",
+  "h2": "How To Use The Candlestick Pattern Flashcards",
+  "intro": [
+   "<p>The deck lays out 44 Japanese candlestick patterns and 9 chart patterns as flip cards: pick a group, search by name, then open any card for an example chart with entry, stop loss and take profit already drawn. One group per session, ten to fifteen minutes at a time, sticks better than scrolling through all 53.</p>"
+  ],
+  "steps": [
+   {
+    "num": "01",
+    "h3": "Pick A Pattern Group",
+    "html": "<p>Use the six buttons above the grid: <strong>All</strong>, <strong>Bullish reversal</strong>, <strong>Bearish reversal</strong>, <strong>Continuation</strong>, <strong>Indecision</strong> and <strong>Chart patterns</strong>. The number next to each label is how many cards sit in that group: 16, 16, 6, 6 and 9.</p>",
+    "img": "/anh/cong-cu/candlestick-patterns-step-1-filter-bullish-reversal-1280.webp",
+    "alt": "Candlestick deck with the Bullish reversal 16 button selected; the six group buttons are outlined as step 1 above the Hammer, Inverted Hammer and Bullish Engulfing cards",
+    "w": "1280",
+    "h": "800"
+   },
+   {
+    "num": "02",
+    "h3": "Search By Name Or Nickname",
+    "html": "<p>Type into the <strong>Search patterns…</strong> box. Standard names work (\"engulfing\", \"shooting star\"), and so do common nicknames such as \"Pinocchio bar\", \"rickshaw man\", \"M pattern\" or \"gap up\". The group filter still applies, so switch back to <strong>All</strong> if nothing shows up.</p>",
+    "img": "/anh/cong-cu/candlestick-patterns-step-2-search-pinocchio-bar-1280.webp",
+    "alt": "Search box with Pinocchio bar typed in, outlined as step 2; the grid now shows only the Bullish Pin Bar and Bearish Pin Bar cards",
+    "w": "1280",
+    "h": "800"
+   },
+   {
+    "num": "03",
+    "h3": "Read The Front Of A Card",
+    "html": "<p>Each card shows its group tag, a drawing of the pattern (chart patterns are drawn as a price line, with the neckline dashed in yellow), the English name and the Vietnamese name underneath. The three bars rate reliability from 1 to 3: a relative judgement of how well documented the pattern is, not a win rate.</p>",
+    "img": "/anh/cong-cu/candlestick-patterns-step-3-inverted-hammer-card-front-1280.webp",
+    "alt": "Inverted Hammer card outlined as step 3: Bullish reversal tag, candle drawing, English and Vietnamese names, two of three reliability bars lit",
+    "w": "1280",
+    "h": "800"
+   },
+   {
+    "num": "04",
+    "h3": "Open The Example Chart",
+    "html": "<p>Click a card (<strong>View chart &amp; guide</strong>) to open the detail view. For candlestick patterns the chart shows the trend leading in, the pattern boxed by a dashed outline and the candles that followed; chart patterns are drawn in full with their trendlines or <strong>Neckline</strong>. Directional patterns also get <strong>Entry</strong>, <strong>Stop loss</strong> and <strong>Take profit</strong> lines.</p>",
+    "img": "/anh/cong-cu/candlestick-patterns-step-4-bullish-pin-bar-example-chart-1280.webp",
+    "alt": "Bullish Pin Bar detail view, also known as Pinocchio bar, with the example chart outlined as step 4 and its entry, stop loss and take profit lines",
+    "w": "1280",
+    "h": "800"
+   },
+   {
+    "num": "05",
+    "h3": "Work Through The Trade Plan",
+    "html": "<p>Below the chart you get an <strong>Example</strong>, <strong>How to spot it</strong>, <strong>What it means</strong>, four <strong>How to trade it</strong> steps and a <strong>Watch out</strong> box on where the pattern tends to fail; cards with a common nickname add an <strong>Also known as</strong> line under the name. Close it with the × button, the Esc key or a click outside.</p>",
+    "img": "/anh/cong-cu/candlestick-patterns-step-5-bullish-pin-bar-trade-plan-1280.webp",
+    "alt": "Lower half of the Bullish Pin Bar detail view outlined as step 5: Example, How to spot it, What it means, four How to trade it steps and Watch out",
+    "w": "1280",
+    "h": "800"
+   }
+  ],
+  "tipsLabel": "Tips",
+  "tips": "<li>A pattern is a reference signal, not an order: reversal patterns need a prior trend and a clear level to react from, so check the context with <a href=\"/en/how-to-draw-trendlines-forex-guide\">trendlines</a> and wait for the next candle to close in your direction.</li><li>Measure the distance from entry to the <strong>Stop loss</strong> line on the card and run it through the <a href=\"/en/tools/position-size-calculator\">position size calculator</a>, so the lot size matches your risk per trade instead of a guess.</li><li>Every card has its own link: add #nen- plus the card code to the page address. <a href=\"/en/tools/candlestick-patterns#nen-harami-tang\">This link</a> opens Bullish Harami straight away, which is handy for sharing a single pattern with a study partner.</li>"
+ },
+ "tocTitle": "Table Of Contents",
+ "article": "<h2 id=\"what-are-japanese-candlestick-patterns\">What Are Japanese Candlestick Patterns?</h2>\n<p>Each candle compresses four prices from one time period — the <b>open</b>, <b>close</b>, <b>high</b> and <b>low</b> — into a shape you can read at a glance: the <b>body</b> spans open to close, the <b>wicks</b> show how far price travelled before turning back. A green candle closed above its open; a red one closed below. A candlestick pattern is one or a few adjacent candles forming a shape that recurs with meaning — it records <b>the tug of war between buyers and sellers</b> in that period.</p>\n<p>The method comes from 18th-century Japanese rice trading and reached Western markets through Steve Nison in 1991. Today it is the default chart language on every platform from MetaTrader to TradingView.</p>\n<p>Because every candle keeps all four prices, a <b>candlestick chart</b> tells you far more than a line chart that only joins the closes: at a glance you can see how far price travelled in the period, where it was pushed back, and which side was in control at the close.</p>\n\n<h2 id=\"how-to-read-a-candlestick-pattern-in-four-steps\">How To Read A Candlestick Pattern In Four Steps</h2>\n<p>Every card in this candle flashcard deck is read the same way: four questions, in this order. Skip one and even a textbook-looking pattern is easy to misread.</p>\n<ol>\n<li><b>The body tells you who won the period.</b> A long body means one side dominated from open to close; a very small body (Doji, Spinning Top) means buyers and sellers ended roughly level.</li>\n<li><b>The wicks tell you where price was rejected.</b> A long lower wick means price was driven down and then bought back up; a long upper wick means it was sold back down from higher levels.</li>\n<li><b>Location decides the meaning.</b> The same shape at the end of a decline and right on support deserves attention; in the middle of a sideways range it means almost nothing.</li>\n<li><b>The next candle confirms or cancels it.</b> A bullish pattern only counts once the following candle closes above the pattern high; a bearish one once it closes below the pattern low.</li>\n</ol>\n<p>Take the <b>Hammer</b>: a small body near the top shows buyers had clawed back control by the close; a lower wick at least twice the body shows sellers pushed hard and were rejected; it prints after a decline, sitting on support; and the next candle closes above the Hammer's high. All four together make it a bullish signal worth considering — without confirmation it is still just a candle with a long tail. A bullish pin bar is read with exactly the same four steps; the FAQ below covers how the two differ. For more on reading price structure, see the <a href=\"/en/blog/technical-analysis\">technical analysis guides</a>.</p>\n<figure class=\"bct-figure\"><img src=\"/anh/cong-cu/candlestick-patterns-hammer-chart-and-identification-1280.webp\" width=\"1280\" height=\"959\" alt=\"Hammer detail view in the flashcard deck: example chart with entry, stop loss and take profit lines, plus the How to spot it and What it means notes\"><figcaption>The Hammer card: a small body near the top and a long lower wick after a decline, with the stop loss just below the tip of the wick.</figcaption></figure>\n\n<h2 id=\"what-is-in-this-deck\">What Is In This Deck?</h2>\n<p>53 cards in five groups, filterable with the buttons above the tool:</p>\n<ul>\n<li><b>Bullish reversal (16)</b> — appear at the bottom of a downtrend: Hammer, Bullish Engulfing, Morning Star, Three White Soldiers.</li>\n<li><b>Bearish reversal (16)</b> — appear at the top of an uptrend: Shooting Star, Bearish Engulfing, Evening Star, Three Black Crows.</li>\n<li><b>Continuation (6)</b> — the trend pauses and resumes: Rising and Falling Three Methods, Rising and Falling Windows, Mat Hold.</li>\n<li><b>Indecision (6)</b> — the market has not decided: the Doji variants and the Spinning Top.</li>\n<li><b>Chart patterns (9)</b> — built from many candles over days or weeks: Head and Shoulders, Double Top and Bottom, Ascending and Descending Triangles, Flags, Pennant.</li>\n</ul>\n<p>Every card carries a <b>1–3 bar reliability rating</b>. It is a relative judgement based on how well the pattern is documented and how often it fails in practice — not a win probability.</p>\n\n<h2 id=\"other-names-you-will-see-for-common-patterns\">Other Names You Will See For Common Patterns</h2>\n<p>Many patterns go by more than one name depending on the book, the platform or the trading community you learned from. The table maps the names on the cards to the nicknames you are most likely to meet, and lists only names that established references use for that exact pattern. Every nickname in the last column also works in the deck's search box, and opening the card shows it on an \"Also known as\" line under the pattern name.</p>\n<figure class=\"bct-figure\"><img src=\"/anh/cong-cu/candlestick-patterns-double-top-also-known-as-m-pattern-1280.webp\" width=\"1280\" height=\"764\" alt=\"Double Top detail view with the Also known as: M pattern line under the name, and the neckline, entry, stop loss and take profit drawn on the chart\"><figcaption>Opening the Double Top card shows its nickname, M pattern, on the \"Also known as\" line right under the name.</figcaption></figure>\n<div class=\"bct-tw\"><table class=\"bct-t2\">\n<thead>\n<tr><th>Name on the card</th><th>Also called</th></tr>\n</thead>\n<tbody>\n<tr><td>Bullish / Bearish Pin Bar</td><td>Pinocchio bar — the long wick \"lies\" about where price was heading</td></tr>\n<tr><td>Long-legged Doji</td><td>Rickshaw man (strictly, a long-legged doji whose open and close sit near the middle of the range, as drawn on this card)</td></tr>\n<tr><td>Piercing Line</td><td>Piercing pattern</td></tr>\n<tr><td>Rising / Falling Window</td><td>Gap up / gap down</td></tr>\n<tr><td>Double Top / Double Bottom</td><td>M pattern / W pattern</td></tr>\n<tr><td>Head and Shoulders / Inverse Head and Shoulders</td><td>Head and shoulders top / head and shoulders bottom</td></tr>\n</tbody>\n</table></div>\n<p>Some names carry a picture worth remembering: Harami is Japanese for \"pregnant\", because the large first candle holds the small second one inside its body.</p>\n<figure class=\"bct-figure\"><img src=\"/anh/cong-cu/candlestick-patterns-bullish-harami-example-chart-1280.webp\" width=\"1280\" height=\"725\" alt=\"Bullish Harami detail view: a long red candle followed by a small green candle whose body sits inside it, boxed by a dashed outline\"><figcaption>On the Bullish Harami card the small green body sits entirely inside the long red body before it, which is where the \"pregnant\" name comes from.</figcaption></figure>\n\n<h2 id=\"why-does-the-same-pattern-work-one-day-and-fail-the-next\">Why Does The Same Pattern Work One Day And Fail The Next?</h2>\n<p>A pattern has no value on its own — only in <b>context</b>. A Hammer at the end of a downtrend, sitting on support after several days of selling, is worth a look; the same candle in the middle of a sideways range means almost nothing. Four things decide how much a pattern is worth:</p>\n<ul>\n<li><b>The prior trend</b> — a reversal pattern needs a trend to reverse; without one there is nothing to reverse.</li>\n<li><b>Location</b> — a pattern at support or resistance, a <a href=\"/en/how-to-draw-trendlines-forex-guide\">trendline</a> or a strong <a href=\"/en/fibonacci-retracement-forex-how-to-draw-levels\">Fibonacci level</a> carries far more weight than one in open space.</li>\n<li><b>Timeframe</b> — patterns on the daily and 4-hour charts are far more reliable than on 1-minute charts, where noise drowns the signal.</li>\n<li><b>Confirmation</b> — most patterns should only be traded after the next candle closes in the predicted direction. Entering one candle early to \"catch the bottom\" is the most common way to lose money with candlesticks.</li>\n</ul>\n<p class=\"bct-tip\">The \"how to trade it\" section on every card marks entry, stop-loss and target on the example chart itself — notice that the stop always sits <b>outside</b> the pattern (below the wick for bullish setups, above it for bearish ones), because once price trades through that level the pattern has failed.</p>\n\n<h2 id=\"how-to-trade-a-candlestick-pattern-properly\">How To Trade A Candlestick Pattern Properly</h2>\n<ul>\n<li><b>Enter</b> on the close of the confirmation candle, not the moment the pattern appears.</li>\n<li><b>Stop-loss</b> beyond the extreme of the pattern, plus a few pips of buffer for the spread — see <a href=\"/en/how-to-set-stop-loss-invalidation-atr\">how to set a stop loss at the invalidation point</a>.</li>\n<li><b>Target</b> the nearest support or resistance, or a minimum reward-to-risk of 1:1.5 — the best pattern in the world is not worth trading if the target is too close.</li>\n<li><b>Position size</b> from the stop distance and a fixed risk percentage of your account — use the <a href=\"/en/tools/position-size-calculator\">position size calculator</a> rather than guessing, and keep the risk per trade in line with the <a href=\"/en/forex-money-management-1-percent-rule-lot-size\">1% rule</a>.</li>\n<li><b>Stay out right before major releases</b> — an NFP or CPI print can erase any candlestick pattern; check the <a href=\"/en/tools/economic-calendar\">economic calendar</a> first.</li>\n</ul>\n\n<h2 id=\"four-common-mistakes\">Four Common Mistakes</h2>\n<ul>\n<li>Spotting patterns everywhere on the chart without asking \"what was the trend before this?\"</li>\n<li>Entering the moment the pattern forms, without waiting for confirmation.</li>\n<li>Placing the stop by dollar amount instead of by pattern structure — and getting stopped out just before price moves the right way.</li>\n<li>Memorising fifty patterns without ever testing them on your own market. Pick five to seven, log fifty occurrences of each, and keep only the ones that show a real edge for you.</li>\n</ul>\n\n<h2 id=\"candlestick-patterns-vs-chart-patterns\">Candlestick Patterns Vs Chart Patterns</h2>\n<p>Candlestick patterns (Hammer, Engulfing, Doji…) form over one to three candles and give <b>short-term</b> signals, usually for the next few candles. Chart patterns (Head and Shoulders, Double Bottom, Triangles…) form over dozens of candles and give a <b>measurable</b> price target — for example the height of a Head and Shoulders projected down from the neckline. Traders commonly use chart patterns to pick the direction and the zone, then candlestick patterns to time the exact entry.</p>\n\n<h2 id=\"how-to-actually-learn-them-with-flashcards\">How To Actually Learn Them With Flashcards</h2>\n<p>Do not try to memorise all 53 at once. Each day filter one group, open every card, describe the pattern in your own words before reading the identification notes, then open a real chart and find three examples of that pattern from the past month. After a week you will recognise them on a chart without thinking — and that is the point at which this deck has done its job.</p>",
+ "faq": {
+  "id": "cau-hoi-thuong-gap",
+  "h2": "Frequently Asked Questions",
+  "items": [
+   {
+    "q": "Which Candlestick Patterns Are The Most Reliable?",
+    "a": "Multi-candle patterns in the right context: Engulfing, Morning and Evening Star, and Three White Soldiers / Three Black Crows are the best documented. Single-candle patterns such as the Doji are signs of indecision, not entry signals."
+   },
+   {
+    "q": "Do Candlestick Patterns Work On Crypto And Stocks?",
+    "a": "Yes. Candles describe buying and selling behaviour, so they apply to any market with volume. Note that crypto trades 24/7, so its daily candle closes at 00:00 UTC, unlike forex, which closes on New York time."
+   },
+   {
+    "q": "Which Timeframe Should I Use?",
+    "a": "Start with the 4-hour and daily charts. The smaller the timeframe, the higher the false-signal rate because of noise; many intraday traders still pick the direction on H4 before dropping to H1 or M15 for the entry."
+   },
+   {
+    "q": "Do I Need Indicators As Well?",
+    "a": "Not necessarily, but volume, trendlines and support/resistance zones filter out a lot of false patterns. RSI divergence alongside a reversal pattern is a popular combination."
+   },
+   {
+    "q": "Is The Deck Updated?",
+    "a": "Yes. When a pattern is added, the counts on the filter buttons and in this guide update automatically from the tool's data."
+   },
+   {
+    "q": "What Is The Difference Between A Pin Bar And A Hammer?",
+    "a": "They look alike and many traders use the names interchangeably; the difference is in the rules. The Hammer is a Japanese candlestick pattern: a small body near the top, a lower shadow at least twice the body, and it has to appear after a decline. The pin bar is a price action term: the wick takes up at least two-thirds of the whole candle and must stick out clearly beyond the surrounding candles. A Hammer whose wick is long enough and sticks out beyond the surrounding candles is also a bullish pin bar, and a Shooting Star at a high is the bearish equivalent. Either way the trade is the same: wait for confirmation and keep the stop beyond the tip of the wick."
+   },
+   {
+    "q": "Is A Harami The Same As An Inside Bar?",
+    "a": "Not quite. A Harami only compares bodies: the second candle's body sits inside the first candle's body, and its wicks may poke outside. An inside bar is stricter about the range: the whole second candle, high and low, sits inside the high and low of the first. Plenty of inside bars are also Haramis, but not every Harami is an inside bar — and both are warnings that momentum is stalling rather than confirmed reversals."
+   }
+  ]
+ },
+ "app": {
+  "eyebrow": "BackComTrader App",
+  "title": "Track Your Rebates Every Day",
+  "text": "Every rebate is visible by broker and by day. Manage your wallet and withdrawals in one place.",
+  "cta": "Open BackComTrader App",
+  "href": "https://app.backcom.io/register"
+ },
+ "more": {
+  "title": "More Tools",
+  "items": [
+   {
+    "href": "/en/tools/forex-market-hours",
+    "label": "Forex Market Hours",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z\"></path><path d=\"M12 7v5l3 2\"></path></svg>"
+   },
+   {
+    "href": "/en/tools/position-size-calculator",
+    "label": "Position Size Calculator",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M6 3h12v18H6z\"></path><path d=\"M9 7h6\"></path><path d=\"M9 11h.01\"></path><path d=\"M12 11h.01\"></path><path d=\"M15 11h.01\"></path><path d=\"M9 14.5h.01\"></path><path d=\"M12 14.5h.01\"></path><path d=\"M15 14.5h.01\"></path><path d=\"M9 18h6\"></path></svg>"
+   },
+   {
+    "href": "/en/tools/economic-calendar",
+    "label": "Economic Calendar",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 5h16v15H4z\"></path><path d=\"M8 3v4\"></path><path d=\"M16 3v4\"></path><path d=\"M4 10h16\"></path><path d=\"M8 14h3\"></path><path d=\"M8 17h6\"></path></svg>"
+   },
+   {
+    "href": "/en/tools/fear-greed-index",
+    "label": "Fear & Greed Index",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 17a8 8 0 1 1 16 0\"></path><path d=\"M12 17l4-5\"></path><path d=\"M4 17h2\"></path><path d=\"M18 17h2\"></path></svg>"
+   },
+   {
+    "href": "/en/so-sanh-hoan-phi-cac-san",
+    "label": "Compare Broker Rebates",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 20h18\"></path><path d=\"M6 17v-6\"></path><path d=\"M11 17V6\"></path><path d=\"M16 17v-9\"></path><path d=\"M20 17v-3\"></path></svg>"
+   },
+   {
+    "href": "/en/tools/account-checker",
+    "label": "Account Checker",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 3 5 6v5c0 4.5 3 8.4 7 10 4-1.6 7-5.5 7-10V6l-7-3z\"></path><path d=\"m9 12 2 2 4-4\"></path></svg>"
+   }
+  ],
+  "all": {
+   "label": "View All Tools",
+   "href": "/en/tools"
+  }
+ },
+ "toc": {
+  "label": "Table Of Contents",
+  "items": [
+   {
+    "href": "#how-to-use",
+    "label": "How To Use The Candlestick Pattern Flashcards"
+   },
+   {
+    "href": "#what-are-japanese-candlestick-patterns",
+    "label": "What Are Japanese Candlestick Patterns?"
+   },
+   {
+    "href": "#how-to-read-a-candlestick-pattern-in-four-steps",
+    "label": "How To Read A Candlestick Pattern In Four Steps"
+   },
+   {
+    "href": "#what-is-in-this-deck",
+    "label": "What Is In This Deck?"
+   },
+   {
+    "href": "#other-names-you-will-see-for-common-patterns",
+    "label": "Other Names You Will See For Common Patterns"
+   },
+   {
+    "href": "#why-does-the-same-pattern-work-one-day-and-fail-the-next",
+    "label": "Why Does The Same Pattern Work One Day And Fail The Next?"
+   },
+   {
+    "href": "#how-to-trade-a-candlestick-pattern-properly",
+    "label": "How To Trade A Candlestick Pattern Properly"
+   },
+   {
+    "href": "#four-common-mistakes",
+    "label": "Four Common Mistakes"
+   },
+   {
+    "href": "#candlestick-patterns-vs-chart-patterns",
+    "label": "Candlestick Patterns Vs Chart Patterns"
+   },
+   {
+    "href": "#how-to-actually-learn-them-with-flashcards",
+    "label": "How To Actually Learn Them With Flashcards"
+   }
+  ]
+ }
+}

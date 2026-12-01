@@ -1,0 +1,150 @@
+{
+ "slug": "mt5-khong-ket-noi-duoc-no-connection-invalid-account",
+ "lang": "vi",
+ "url": "/vi/mt5-khong-ket-noi-duoc-no-connection-invalid-account",
+ "title": "MT5 Không Kết Nối Được Với Sàn: Lỗi No Connection, Invalid Account Và 6 Bước Kiểm Tra",
+ "seoTitle": "MT5 Không Kết Nối Được: Lỗi No Connection Và 6 Bước Kiểm Tra",
+ "description": "MT5 không kết nối được: cách phân biệt No Connection với Invalid account, rồi 6 bước kiểm tra mạng, tường lửa, tên máy chủ và proxy trên máy tính.",
+ "excerpt": "MT5 trên máy tính báo No connection hay Invalid account là hai lỗi khác nhau. Bài chỉ cách…",
+ "category": "huong-dan",
+ "categoryName": "Hướng Dẫn Sàn",
+ "categories": [
+  "huong-dan",
+  "forex"
+ ],
+ "tags": [
+  "Forex"
+ ],
+ "author": "mrdat",
+ "reviewer": "",
+ "published": "2026-11-18",
+ "updated": "2026-11-18",
+ "publishedAt": "2026-11-18T00:00:00+00:00",
+ "updatedAt": "2026-11-18T04:08:01+00:00",
+ "readingMinutes": 13,
+ "cover": "/assets/img/posts/media/2026/11/mt5-khong-ket-noi-duoc-thumbnail.webp",
+ "coverAlt": "MT5 không kết nối được: sợi cáp mạng kính xanh chanh bị đứt đôi trên bệ đá đen",
+ "coverCard": "/assets/img/posts/media/2026/11/mt5-khong-ket-noi-duoc-thumbnail-card.webp",
+ "summaryLabel": "Tóm tắt",
+ "summary": "MT5 báo No connection nghĩa là nền tảng chưa tới được máy chủ giao dịch, còn Invalid account nghĩa là đã tới máy chủ nhưng sàn từ chối thông tin đăng nhập. Trader đọc tab Journal trước, rồi kiểm lần lượt mạng, tường lửa, tên máy chủ, proxy hoặc VPN, cập nhật hay cài lại MT5, sau cùng mới hỏi hỗ trợ sàn.",
+ "toc": [
+  {
+   "id": "1_mt5_khong_ket_noi_duoc_mt5_no_connection_khac_invalid_account_the_nao",
+   "text": "1. MT5 Không Kết Nối Được: MT5 No Connection Khác Invalid Account Thế Nào?",
+   "level": 2
+  },
+  {
+   "id": "2_mt5_bao_khong_co_ket_noi_may_tinh_co_ra_duoc_internet_khong",
+   "text": "2. MT5 Báo Không Có Kết Nối: Máy Tính Có Ra Được Internet Không?",
+   "level": 2
+  },
+  {
+   "id": "3_tuong_lua_windows_hoac_phan_mem_diet_virus_co_dang_chan_mt5_khong",
+   "text": "3. Tường Lửa Windows Hoặc Phần Mềm Diệt Virus Có Đang Chặn MT5 Không?",
+   "level": 2
+  },
+  {
+   "id": "4_mt5_chon_sai_server_ten_may_chu_co_khop_voi_email_cua_san_khong",
+   "text": "4. MT5 Chọn Sai Server: Tên Máy Chủ Có Khớp Với Email Của Sàn Không?",
+   "level": 2
+  },
+  {
+   "id": "5_cai_dat_proxy_hoac_vpn_co_dang_lam_mt5_mat_ket_noi_khong",
+   "text": "5. Cài Đặt Proxy Hoặc VPN Có Đang Làm MT5 Mất Kết Nối Không?",
+   "level": 2
+  },
+  {
+   "id": "6_mt5_qua_cu_cai_dat_hong_hoac_may_bi_treo_thi_xu_ly_ra_sao",
+   "text": "6. MT5 Quá Cũ, Cài Đặt Hỏng Hoặc Máy Bị Treo Thì Xử Lý Ra Sao?",
+   "level": 2
+  },
+  {
+   "id": "7_mt5_invalid_account_khi_da_ket_noi_duoc_may_chu_kiem_tra_gi",
+   "text": "7. MT5 Invalid Account Khi Đã Kết Nối Được Máy Chủ: Kiểm Tra Gì?",
+   "level": 2
+  },
+  {
+   "id": "8_khi_nao_loi_nam_o_phia_san_va_can_gui_ho_tro_nhung_gi",
+   "text": "8. Khi Nào Lỗi Nằm Ở Phía Sàn Và Cần Gửi Hỗ Trợ Những Gì?",
+   "level": 2
+  },
+  {
+   "id": "cau_hoi_thuong_gap_ve_mt5_khong_ket_noi_duoc",
+   "text": "Câu Hỏi Thường Gặp Về MT5 Không Kết Nối Được",
+   "level": 2
+  },
+  {
+   "id": "mt5_bao_no_connection_la_do_san_hay_do_may_tinh",
+   "text": "MT5 Báo No Connection Là Do Sàn Hay Do Máy Tính?",
+   "level": 3
+  },
+  {
+   "id": "mt5_bao_invalid_account_co_phai_do_mat_mang_khong",
+   "text": "MT5 Báo Invalid Account Có Phải Do Mất Mạng Không?",
+   "level": 3
+  },
+  {
+   "id": "co_nen_tat_tuong_lua_de_mt5_ket_noi_duoc_khong",
+   "text": "Có Nên Tắt Tường Lửa Để MT5 Kết Nối Được Không?",
+   "level": 3
+  },
+  {
+   "id": "cai_lai_mt5_co_lam_mat_tai_khoan_khong",
+   "text": "Cài Lại MT5 Có Làm Mất Tài Khoản Không?",
+   "level": 3
+  },
+  {
+   "id": "ket_luan_mt5_khong_ket_noi_duoc_thi_kiem_tra_theo_thu_tu_nao",
+   "text": "Kết Luận: MT5 Không Kết Nối Được Thì Kiểm Tra Theo Thứ Tự Nào?",
+   "level": 2
+  }
+ ],
+ "html": "<p>Đang canh một vùng giá thì thanh trạng thái MT5 chuyển sang thanh đỏ và dòng chữ \"No connection\", báo giá đứng im, còn lệnh đang mở thì không sửa được. Lúc đó trader thường nghĩ ngay tới sàn sập hoặc tài khoản có vấn đề, trong khi nhiều trường hợp <strong>MT5 không kết nối được</strong> nằm ở máy tính, mạng hoặc tên máy chủ đang chọn.</p>\n<p>Bài viết này tập trung vào MT5 cài trên máy tính và cách xử lý <strong>lỗi No connection</strong> theo thứ tự từ dễ tới khó. Trong bài viết này, BackComTrader sẽ giúp trader:</p>\n<ul><li>Phân biệt No connection với Invalid account để không sửa sai chỗ.</li><li>Đi qua sáu bước kiểm tra: mạng, tường lửa, tên máy chủ, proxy hoặc VPN, cập nhật hoặc cài lại, và cuối cùng là hỗ trợ của sàn.</li><li>Biết cần gửi gì cho hỗ trợ để được xử lý nhanh.</li></ul>\n<h2 id=\"1_mt5_khong_ket_noi_duoc_mt5_no_connection_khac_invalid_account_the_nao\">1. MT5 Không Kết Nối Được: MT5 No Connection Khác Invalid Account Thế Nào?</h2>\n<figure><img src=\"/assets/img/posts/media/2026/11/mt5-no-connection-khac-invalid-account.webp\" alt=\"MT5 không kết nối được: No Connection là mất đường tới máy chủ, Invalid Account là tới được nhưng bị từ chối thông tin\" width=\"1920\" height=\"1080\" loading=\"lazy\" decoding=\"async\"><figcaption>MT5 Không Kết Nối Được: MT5 No Connection Khác Invalid Account Thế Nào?</figcaption></figure>\n<p><strong>MT5 no connection</strong> nghĩa là MT5 chưa liên lạc được với máy chủ giao dịch, còn <strong>MT5 invalid account</strong> nghĩa là MT5 đã tới được máy chủ nhưng sàn từ chối thông tin đăng nhập. Hai lỗi nghe giống nhau nhưng nguyên nhân và cách sửa hoàn toàn khác.</p>\n<p>Tab Journal trong cửa sổ Toolbox ghi lại nhật ký của MT5, còn thanh trạng thái ở góc phải dưới báo tình trạng kết nối máy chủ. MetaQuotes mô tả hai phần này tại <a href=\"https://www.metatrader5.com/en/terminal/help/startworking/interface\">trang giao diện nền tảng MT5</a>.</p>\n<p>Thông báo Invalid account nghĩa là máy chủ đã nhận yêu cầu nhưng từ chối đăng nhập, còn trạng thái No connection nghĩa là MT5 chưa tới được máy chủ. Trang quản lý tài khoản của MetaQuotes cũng ghi rõ Invalid account là lỗi do máy chủ giao dịch trả về, ví dụ khi đăng nhập vào tài khoản demo đã hết hạn, như <a href=\"https://www.metatrader5.com/en/terminal/help/start_advanced/account_manage\">trang quản lý tài khoản MT5</a> mô tả.</p>\n<p>Trader có thể mở nhật ký theo hai bước:</p>\n<ol><li><strong>Mở cửa sổ Toolbox:</strong> vào menu View và chọn Toolbox nếu cửa sổ dưới cùng chưa hiện.</li><li><strong>Chọn tab Journal:</strong> đọc vài dòng mới nhất, ngay sau lúc MT5 báo lỗi.</li></ol>\n<p>Bảng dưới đây gom các triệu chứng thường gặp để trader biết nên đọc mục nào trước.</p>\n<div data-block=\"table\"><table><thead><tr><th>Triệu chứng</th><th>Thường do</th><th>Xem mục</th></tr></thead><tbody><tr><td><strong>Thanh trạng thái báo \"No connection\" trên mọi mạng đã thử</strong></td><td>Mạng, tường lửa hoặc phần mềm diệt virus chặn MT5</td><td>2, 3</td></tr><tr><td><strong>\"No connection\" chỉ ở một máy chủ</strong></td><td>Chọn nhầm tên máy chủ</td><td>4</td></tr><tr><td><strong>Chỉ lỗi trên một mạng, mạng khác vẫn vào được</strong></td><td>Mạng đang dùng chặn kết nối hoặc có proxy</td><td>2, 5</td></tr><tr><td><strong>Đã kết nối được nhưng Journal báo Invalid account</strong></td><td>Sai số tài khoản, mật khẩu hoặc server</td><td>7</td></tr></tbody></table>\n</div>\n<p><strong>Bảng này mang tính tham khảo chung, tính đến ngày 18/11/2026. Mỗi sàn và mỗi môi trường mạng có thể hiển thị khác nhau, cần đối chiếu với thông báo thực tế trong tab Journal.</strong></p>\n<h2 id=\"2_mt5_bao_khong_co_ket_noi_may_tinh_co_ra_duoc_internet_khong\">2. MT5 Báo Không Có Kết Nối: Máy Tính Có Ra Được Internet Không?</h2>\n<figure><img src=\"/assets/img/posts/media/2026/11/mt5-bao-khong-co-ket-noi-kiem-tra-mang.webp\" alt=\"MT5 báo không có kết nối: so sánh mạng nhà với Wi-Fi điện thoại để xem đường nào tới được máy chủ\" width=\"1920\" height=\"1080\" loading=\"lazy\" decoding=\"async\"><figcaption>MT5 Báo Không Có Kết Nối: Máy Tính Có Ra Được Internet Không?</figcaption></figure>\n<p><strong>Kiểm tra mạng</strong> là bước đầu tiên và rẻ nhất, nên làm trước mọi thứ khác. Khi MT5 báo không có kết nối mà trình duyệt cũng chậm hoặc đứt, lỗi chưa hẳn nằm ở nền tảng.</p>\n<p>Trader nên thử lần lượt các việc sau:</p>\n<ol><li><strong>Mở một trang web bất kỳ:</strong> nếu trang tải chậm hoặc không tải, hãy sửa đường truyền trước.</li><li><strong>Đổi sang mạng khác:</strong> dùng điểm phát Wi-Fi từ điện thoại trong vài phút để thử.</li><li><strong>So sánh kết quả:</strong> MT5 vào được khi dùng điểm phát từ điện thoại thì lỗi nằm ở mạng cũ, không phải ở tài khoản hay sàn.</li><li><strong>Khởi động lại modem hoặc router:</strong> nhất là khi cả nhà đều chập chờn.</li></ol>\n<p>Mạng công ty, quán cà phê và ký túc xá thường có tường lửa riêng, nên cùng một máy tính có thể vào được ở nhà nhưng lỗi ở chỗ khác.</p>\n<p>Nếu sàn bị chặn ở cấp nhà mạng thì nên đọc bài <a href=\"/vi/vao-cac-san-bang-1-1-1-1\">vào các sàn bằng 1.1.1.1</a>, thay vì tự cài thêm công cụ lạ chưa rõ nguồn gốc.</p>\n<h2 id=\"3_tuong_lua_windows_hoac_phan_mem_diet_virus_co_dang_chan_mt5_khong\">3. Tường Lửa Windows Hoặc Phần Mềm Diệt Virus Có Đang Chặn MT5 Không?</h2>\n<p><strong>Tường lửa chặn MT5</strong> là nguyên nhân cần loại trừ khi phần mềm vừa cài mới hoặc máy vừa cập nhật Windows. Tường lửa có thể coi MT5 là ứng dụng lạ và cắt kết nối ra ngoài, dù trình duyệt vẫn dùng bình thường.</p>\n<p>Theo Microsoft, trader cho phép một ứng dụng đi qua tường lửa Windows theo các bước:</p>\n<ol><li><strong>Mở Windows Security:</strong> vào mục Firewall &amp; network protection.</li><li><strong>Chọn Allow an app through firewall:</strong> rồi chọn Change settings, máy có thể yêu cầu mật khẩu quản trị.</li><li><strong>Tìm MT5 trong danh sách:</strong> tick ô của ứng dụng, hoặc chọn Allow another app và nhập đường dẫn tới tệp terminal64.exe trong thư mục cài MT5.</li><li><strong>Bấm OK và mở lại MT5:</strong> đóng hẳn rồi mở lại để kiểm tra kết nối.</li></ol>\n<p>Microsoft cũng cảnh báo chỉ cho phép ứng dụng mà mình nhận ra và thật sự cần dùng. Chi tiết xem tại <a href=\"https://support.microsoft.com/en-us/windows/risks-of-allowing-apps-through-windows-firewall-654559af-3f54-3dcf-349f-71ccd90bcc5c\">trang Microsoft về rủi ro khi cho ứng dụng đi qua tường lửa</a>.</p>\n<p>Phần mềm diệt virus của hãng thứ ba hoạt động tách biệt với tường lửa Windows, nên trader cũng cần thêm thư mục cài MT5 vào danh sách ngoại lệ ở đó. Không nên tắt tường lửa vĩnh viễn chỉ để MT5 chạy được, vì như vậy mở cả máy tính ra cho mọi kết nối khác.</p>\n<h2 id=\"4_mt5_chon_sai_server_ten_may_chu_co_khop_voi_email_cua_san_khong\">4. MT5 Chọn Sai Server: Tên Máy Chủ Có Khớp Với Email Của Sàn Không?</h2>\n<figure><img src=\"/assets/img/posts/media/2026/11/mt5-chon-sai-server-doi-chieu-ten-may-chu.webp\" alt=\"MT5 chọn sai server: hai tên máy chủ chỉ lệch số cuối, cần đối chiếu với tên máy chủ trong email của sàn\" width=\"1920\" height=\"1080\" loading=\"lazy\" decoding=\"async\"><figcaption>MT5 Chọn Sai Server: Tên Máy Chủ Có Khớp Với Email Của Sàn Không?</figcaption></figure>\n<p><strong>MT5 chọn sai server</strong> là lỗi nhìn rất nhỏ nhưng đủ làm mất kết nối. Chọn đúng máy chủ nghĩa là tên server trong MT5 trùng từng ký tự với tên server mà sàn ghi trong email xác nhận, vì một sàn có thể có nhiều máy chủ cho tài khoản thật, tài khoản demo và từng loại tài khoản, tên chỉ khác nhau ở phần số cuối.</p>\n<p>Trader nên đối chiếu theo thứ tự sau:</p>\n<ol><li><strong>Mở hộp thoại đăng nhập:</strong> theo MetaQuotes, vào menu File và chọn Login to Trade Account.</li><li><strong>So tên máy chủ với email sàn:</strong> chép từng ký tự, kể cả dãy số ở cuối.</li><li><strong>Nhập tay nếu cần:</strong> MetaQuotes cho phép gõ máy chủ theo dạng tên hoặc địa chỉ kèm cổng, ngăn cách bằng dấu hai chấm.</li><li><strong>Thử lại với đúng loại tài khoản:</strong> tài khoản demo không đăng nhập được bằng máy chủ thật, và ngược lại.</li></ol>\n<p>Thông tin này nằm ở <a href=\"https://www.metatrader5.com/en/terminal/help/startworking/authorization\">trang trợ giúp đăng nhập tài khoản của MetaQuotes</a>. Trader dùng Exness có thể xem thêm bài <a href=\"/vi/khong-tim-thay-server-exness-mt5\">không tìm thấy server Exness MT5</a> nếu tên sàn không hiện trong danh sách.</p>\n<h2 id=\"5_cai_dat_proxy_hoac_vpn_co_dang_lam_mt5_mat_ket_noi_khong\">5. Cài Đặt Proxy Hoặc VPN Có Đang Làm MT5 Mất Kết Nối Không?</h2>\n<p><strong>Proxy và VPN</strong> đổi đường đi của dữ liệu, nên có thể làm MT5 không tới được máy chủ nếu cấu hình sai hoặc nếu mạng đó chặn. Đây là lý do cùng một máy tính có lúc lỗi khi đi qua VPN, lúc tắt đi thì vào được.</p>\n<p>MetaQuotes mô tả tab Server trong Tools, Options với tuỳ chọn \"Enable proxy server\" để dùng máy chủ proxy khi kết nối. Trang này cũng dặn rõ không nên đổi các tham số ở cửa sổ này nếu không có nhu cầu đặc biệt. Chi tiết nằm ở <a href=\"https://www.metatrader5.com/en/terminal/help/startworking/settings\">trang cài đặt nền tảng của MetaQuotes</a>.</p>\n<p>Trader nên kiểm tra theo hướng ngược lại, tức là tìm xem có thứ gì đang bật mà mình không cần:</p>\n<ul><li><strong>Tuỳ chọn proxy trong MT5:</strong> nếu ô Enable proxy server đang tick mà trader không dùng proxy thì có thể bỏ tick để thử lại.</li><li><strong>VPN trên máy tính:</strong> tắt VPN rồi kết nối lại để xem lỗi có biến mất không.</li><li><strong>Cài đặt proxy của Windows:</strong> nếu đây là máy công ty hoặc máy dùng chung, trader cần hỏi người quản trị mạng.</li></ul>\n<p>Với lỗi proxy mà không rõ nguyên nhân, MetaQuotes khuyên liên hệ quản trị hệ thống hoặc nhà cung cấp mạng. Trader cũng không nên dùng dịch vụ proxy lạ để vào sàn, vì rủi ro lộ thông tin đăng nhập lớn hơn lợi ích.</p>\n<h2 id=\"6_mt5_qua_cu_cai_dat_hong_hoac_may_bi_treo_thi_xu_ly_ra_sao\">6. MT5 Quá Cũ, Cài Đặt Hỏng Hoặc Máy Bị Treo Thì Xử Lý Ra Sao?</h2>\n<p><strong>Cập nhật hoặc cài lại MT5</strong> là bước cuối cùng của phần tự kiểm tra, vì nó tốn công nhất. Chỉ nên làm khi mạng, tường lửa và máy chủ đều đã loại trừ.</p>\n<p>Trader nên thử theo thứ tự từ nhẹ tới nặng:</p>\n<ol><li><strong>Đóng hẳn MT5 rồi mở lại:</strong> kiểm tra trong thanh tác vụ để chắc chắn không còn tiến trình cũ chạy ngầm.</li><li><strong>Khởi động lại máy tính:</strong> xử lý được nhiều lỗi treo kết nối do ứng dụng khác chiếm cổng.</li><li><strong>Cập nhật MT5:</strong> bản quá cũ có thể không tương thích với máy chủ mà sàn vừa nâng cấp.</li><li><strong>Tải lại bộ cài từ sàn:</strong> dùng đúng link tải trên trang chính thức của sàn, không tải từ trang trung gian.</li><li><strong>Cài ra thư mục mới:</strong> giữ nguyên bản cũ để đối chiếu, rồi đăng nhập lại bằng thông tin đúng.</li></ol>\n<p>Khi cài lại, trader cần có sẵn số tài khoản, mật khẩu giao dịch và tên máy chủ, vì cài lại không khôi phục được thông tin đăng nhập đã quên.</p>\n<p>Trader chạy EA cả ngày nên cân nhắc đặt MT5 trên VPS thay vì máy cá nhân, và có thể đọc <a href=\"/vi/cai-mt5-tren-vps\">cách cài MT5 trên VPS</a> để biết quy trình cơ bản.</p>\n<h2 id=\"7_mt5_invalid_account_khi_da_ket_noi_duoc_may_chu_kiem_tra_gi\">7. MT5 Invalid Account Khi Đã Kết Nối Được Máy Chủ: Kiểm Tra Gì?</h2>\n<p><strong>MT5 invalid account</strong> nghĩa là MT5 đã nói chuyện được với sàn nhưng thông tin đăng nhập chưa đúng, nên mọi bước về mạng ở trên không cần làm lại. Điểm cần kiểm tra chuyển sang ba ô Login, Password và Server.</p>\n<p>Trader nên rà nhanh theo các điểm sau:</p>\n<ul><li><strong>Ô Login:</strong> chỉ gồm số tài khoản giao dịch, không phải địa chỉ email.</li><li><strong>Ô Password:</strong> cần mật khẩu giao dịch (master) nếu muốn đặt lệnh, mật khẩu investor chỉ cho xem.</li><li><strong>Ô Server:</strong> phải đúng loại tài khoản, thật hoặc demo, theo email của sàn.</li><li><strong>Nền tảng:</strong> tài khoản MT4 không đăng nhập được trong MT5.</li><li><strong>Tài khoản demo hết hạn:</strong> máy chủ trả lỗi Invalid account, nên trader cần mở tài khoản demo khác.</li></ul>\n<p>Nếu đã kiểm tra đủ mà vẫn bị từ chối, trader nên đặt lại mật khẩu trong khu vực cá nhân của sàn.</p>\n<p>Muốn xem từng bước theo giao diện riêng của sàn, trader có thể tham khảo các bài đăng nhập MT4/MT5 của <a href=\"/vi/huong-dan-dang-nhap-exness-vao-mt4-mt5\">Exness</a>, <a href=\"/vi/huong-dan-dang-nhap-vantage-vao-mt4-mt5\">Vantage</a>, <a href=\"/vi/huong-dan-dang-nhap-hfm-vao-mt4-mt5-chi-tiet\">HFM</a> và <a href=\"/vi/dang-nhap-xm-vao-mt4-mt5-chi-tiet-cho-nguoi-moi\">XM</a>. Nếu chưa phân biệt được hai nền tảng, bài <a href=\"/vi/su-khac-nhau-giua-mt4-va-mt5\">sự khác nhau giữa MT4 và MT5</a> giải thích kỹ hơn.</p>\n<h2 id=\"8_khi_nao_loi_nam_o_phia_san_va_can_gui_ho_tro_nhung_gi\">8. Khi Nào Lỗi Nằm Ở Phía Sàn Và Cần Gửi Hỗ Trợ Những Gì?</h2>\n<p><strong>Liên hệ hỗ trợ sàn</strong> là bước hợp lý khi trader đã đổi mạng, mở tường lửa, kiểm tra máy chủ và cài lại mà MT5 vẫn không kết nối. Có những nguyên nhân chỉ sàn mới xem được, như tình trạng máy chủ giao dịch hoặc trạng thái tài khoản.</p>\n<p>Để hỗ trợ xử lý nhanh, trader nên gửi đủ thông tin ngay lần đầu:</p>\n<ol><li><strong>Số tài khoản:</strong> chỉ cung cấp số tài khoản và thông tin xác minh mà bộ phận hỗ trợ chính thức yêu cầu.</li><li><strong>Tên máy chủ đang chọn:</strong> chép đúng như hiển thị trong MT5.</li><li><strong>Dòng lỗi trong tab Journal:</strong> sao chép vài dòng mới nhất, gồm cả giờ ghi nhật ký.</li><li><strong>Kết quả các bước đã thử:</strong> ví dụ đã đổi mạng, đã mở tường lửa, đã đối chiếu tên máy chủ.</li><li><strong>Loại mạng đang dùng:</strong> mạng nhà, công ty hay điểm phát từ điện thoại.</li></ol>\n<p><strong>Không bao giờ gửi mật khẩu giao dịch hay mã xác thực</strong> cho bất kỳ ai qua tin nhắn. Bộ phận hỗ trợ thật không cần các thông tin này để kiểm tra kết nối.</p>\n<h2 id=\"cau_hoi_thuong_gap_ve_mt5_khong_ket_noi_duoc\">Câu Hỏi Thường Gặp Về MT5 Không Kết Nối Được</h2>\n<div data-block=\"faq\"><details open><summary><h3 id=\"mt5_bao_no_connection_la_do_san_hay_do_may_tinh\">MT5 Báo No Connection Là Do Sàn Hay Do Máy Tính?</h3>\n</summary><div data-role=\"answer\"><p>Không có một đáp án chung, nhưng lỗi thường nằm ở phía máy tính và mạng nên cần kiểm tra phía mình trước. Trader nên thử mạng khác, cho MT5 đi qua tường lửa và đối chiếu tên máy chủ trước. Nếu nhiều trader cùng sàn cùng gặp lỗi một lúc, khả năng lỗi ở phía sàn cao hơn.</p>\n</div>\n</details>\n<details><summary><h3 id=\"mt5_bao_invalid_account_co_phai_do_mat_mang_khong\">MT5 Báo Invalid Account Có Phải Do Mất Mạng Không?</h3>\n</summary><div data-role=\"answer\"><p>Không, Invalid account cho thấy MT5 đã tới được máy chủ và sàn từ chối thông tin đăng nhập. Trader nên kiểm tra số tài khoản, mật khẩu giao dịch và tên máy chủ theo email của sàn thay vì kiểm tra mạng.</p>\n</div>\n</details>\n<details><summary><h3 id=\"co_nen_tat_tuong_lua_de_mt5_ket_noi_duoc_khong\">Có Nên Tắt Tường Lửa Để MT5 Kết Nối Được Không?</h3>\n</summary><div data-role=\"answer\"><p>Không nên tắt hẳn. Trader chỉ cần cho phép tệp terminal64.exe đi qua tường lửa Windows, rồi thêm thư mục MT5 vào ngoại lệ của phần mềm diệt virus. Nếu chỉ tạm dừng để thử, hãy bật lại ngay sau khi kiểm tra xong.</p>\n</div>\n</details>\n<details><summary><h3 id=\"cai_lai_mt5_co_lam_mat_tai_khoan_khong\">Cài Lại MT5 Có Làm Mất Tài Khoản Không?</h3>\n</summary><div data-role=\"answer\"><p>Không, tài khoản nằm ở phía sàn nên cài lại MT5 không xoá được tài khoản. Trader chỉ cần chuẩn bị lại số tài khoản, mật khẩu giao dịch và tên máy chủ.</p>\n</div>\n</details>\n</div>\n<h2 id=\"ket_luan_mt5_khong_ket_noi_duoc_thi_kiem_tra_theo_thu_tu_nao\">Kết Luận: MT5 Không Kết Nối Được Thì Kiểm Tra Theo Thứ Tự Nào?</h2>\n<p>Khi <strong>MT5 không kết nối được</strong>, trader nên đi từ lỗi rẻ nhất tới lỗi tốn công nhất: đọc tab Journal để biết là No connection hay Invalid account, rồi kiểm tra mạng, tường lửa, tên máy chủ, proxy hoặc VPN, cập nhật hoặc cài lại và cuối cùng là hỗ trợ của sàn. Trader cần nhìn đồng thời ba yếu tố: đường truyền từ máy tới sàn, cấu hình tên máy chủ trong MT5 và thông tin đăng nhập đã đúng chưa.</p>\n<p>Nếu muốn so điều kiện tài khoản và mức hoàn phí của từng sàn, trader có thể xem <a href=\"/vi/broker\">danh sách sàn và điều kiện hoàn phí</a>, ví dụ <a href=\"/vi/broker/exness\">điều kiện tài khoản Exness</a>. BackComTrader là đối tác giới thiệu (IB/affiliate) độc lập của các sàn, khoản hoàn phí được trích từ hoa hồng sàn trả cho BackComTrader, chi tiết tại <a href=\"/vi/risk-disclaimer\">tuyên bố rủi ro</a>.</p>\n<blockquote><p><strong>Disclaimer:</strong> Nội dung được BackComTrader tổng hợp nhằm mục đích cung cấp thông tin và tham khảo, không phải lời khuyên đầu tư, khuyến nghị giao dịch hay tư vấn pháp lý. Giao dịch forex có rủi ro cao và có thể mất toàn bộ vốn. Giao diện nền tảng và quy định của từng sàn có thể thay đổi, trader cần đối chiếu với thông tin chính thức của sàn đang dùng.</p>\n</blockquote>\n<aside data-block=\"top-brokers\" aria-label=\"Top sàn Forex uy tín 2026\"><p data-role=\"badge\">★ Đề xuất</p>\n<p data-role=\"title\">Top sàn Forex uy tín 2026</p>\n<ul><li><a href=\"https://go.backcom.io/exness\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/01/exness.webp\" alt=\"Exness\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Exness</strong><span data-role=\"rating\">4.9</span><span data-role=\"label\">100% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://go.backcom.io/xm\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/12/xm.webp\" alt=\"XM\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>XM</strong><span data-role=\"rating\">4.8</span><span data-role=\"label\">90% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://go.backcom.io/hfm\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/05/hfm.webp\" alt=\"HFM\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>HFM</strong><span data-role=\"rating\">4.7</span><span data-role=\"label\">100% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://go.backcom.io/vantage\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/03/idQAXq_VIl_logos.webp\" alt=\"Vantage\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Vantage</strong><span data-role=\"rating\">4.6</span><span data-role=\"label\">100% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://ic.com/?camp=95095\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/08/ICMarkets.webp\" alt=\"IC Markets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>IC Markets</strong><span data-role=\"rating\">4.6</span><span data-role=\"label\">Hoàn phí $4 / lot</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://vtm.pro/la5-com/vi/0kpZyuRX\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/04/vtmarkets.webp\" alt=\"VTMarkets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>VTMarkets</strong><span data-role=\"rating\">4.5</span><span data-role=\"label\">100% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://go.backcom.io/ecmarkets\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/04/ec-markets.webp\" alt=\"ECMarkets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>ECMarkets</strong><span data-role=\"rating\">4.4</span><span data-role=\"label\">100% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://ultgo.com/la-com/ENGLISH/BX0KiiF3\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/12/ultima.webp\" alt=\"Ultima\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Ultima</strong><span data-role=\"rating\">4.4</span><span data-role=\"label\">100% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li></ul>\n</aside>",
+ "faq": [
+  {
+   "q": "MT5 Báo No Connection Là Do Sàn Hay Do Máy Tính?",
+   "a": "Không có một đáp án chung, nhưng lỗi thường nằm ở phía máy tính và mạng nên cần kiểm tra phía mình trước. Trader nên thử mạng khác, cho MT5 đi qua tường lửa và đối chiếu tên máy chủ trước. Nếu nhiều trader cùng sàn cùng gặp lỗi một lúc, khả năng lỗi ở phía sàn cao hơn."
+  },
+  {
+   "q": "MT5 Báo Invalid Account Có Phải Do Mất Mạng Không?",
+   "a": "Không, Invalid account cho thấy MT5 đã tới được máy chủ và sàn từ chối thông tin đăng nhập. Trader nên kiểm tra số tài khoản, mật khẩu giao dịch và tên máy chủ theo email của sàn thay vì kiểm tra mạng."
+  },
+  {
+   "q": "Có Nên Tắt Tường Lửa Để MT5 Kết Nối Được Không?",
+   "a": "Không nên tắt hẳn. Trader chỉ cần cho phép tệp terminal64.exe đi qua tường lửa Windows, rồi thêm thư mục MT5 vào ngoại lệ của phần mềm diệt virus. Nếu chỉ tạm dừng để thử, hãy bật lại ngay sau khi kiểm tra xong."
+  },
+  {
+   "q": "Cài Lại MT5 Có Làm Mất Tài Khoản Không?",
+   "a": "Không, tài khoản nằm ở phía sàn nên cài lại MT5 không xoá được tài khoản. Trader chỉ cần chuẩn bị lại số tài khoản, mật khẩu giao dịch và tên máy chủ."
+  }
+ ],
+ "related": [
+  "loi-khi-mo-tai-khoan-exness-cach-xu-ly",
+  "trang-web-san-forex-khong-vao-duoc-tren-may-tinh",
+  "khong-nhan-duoc-ma-xac-minh-dang-nhap-san-forex"
+ ],
+ "alternates": {
+  "vi": "/vi/mt5-khong-ket-noi-duoc-no-connection-invalid-account",
+  "en": "/en/mt5-no-connection-invalid-account-6-checks"
+ },
+ "blocks": [
+  "faq",
+  "table",
+  "top-brokers"
+ ],
+ "source": "https://backcom.io/vi/mt5-khong-ket-noi-duoc-no-connection-invalid-account",
+ "listReadingMinutes": 11,
+ "images": [
+  "/assets/img/posts/media/2026/11/mt5-no-connection-khac-invalid-account.webp",
+  "/assets/img/posts/media/2026/11/mt5-bao-khong-co-ket-noi-kiem-tra-mang.webp",
+  "/assets/img/posts/media/2026/11/mt5-chon-sai-server-doi-chieu-ten-may-chu.webp",
+  "/assets/img/posts/uploads/2026/01/exness.webp",
+  "/assets/img/posts/uploads/2025/12/xm.webp",
+  "/assets/img/posts/uploads/2025/05/hfm.webp",
+  "/assets/img/posts/uploads/2026/03/idQAXq_VIl_logos.webp",
+  "/assets/img/posts/uploads/2026/08/ICMarkets.webp",
+  "/assets/img/posts/uploads/2026/04/vtmarkets.webp",
+  "/assets/img/posts/uploads/2026/04/ec-markets.webp",
+  "/assets/img/posts/uploads/2025/12/ultima.webp"
+ ]
+}

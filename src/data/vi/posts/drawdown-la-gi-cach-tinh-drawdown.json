@@ -1,0 +1,167 @@
+{
+ "slug": "drawdown-la-gi-cach-tinh-drawdown",
+ "lang": "vi",
+ "url": "/vi/drawdown-la-gi-cach-tinh-drawdown",
+ "title": "Drawdown Là Gì? Cách Tính Mức Sụt Giảm Vốn Và Giữ Drawdown Trong Giới Hạn",
+ "seoTitle": "Drawdown Là Gì? Cách Tính Drawdown Và Giữ Trong Giới Hạn",
+ "description": "Drawdown là gì: công thức tính, max drawdown, vì sao lỗ 50% cần lãi 100% để phục hồi và cách giữ drawdown tài khoản forex trong giới hạn an toàn.",
+ "excerpt": "Giải thích drawdown theo balance và equity, công thức tính trên tài khoản $10.000, cách đọc max drawdown,…",
+ "category": "quan-ly-von",
+ "categoryName": "Quản Lý Vốn & Tâm Lý",
+ "categories": [
+  "quan-ly-von",
+  "forex"
+ ],
+ "tags": [
+  "Forex",
+  "Crypto"
+ ],
+ "author": "jack",
+ "reviewer": "",
+ "published": "2026-11-04",
+ "updated": "2026-11-03",
+ "publishedAt": "2026-11-04T00:00:00+00:00",
+ "updatedAt": "2026-11-03T18:18:10+00:00",
+ "readingMinutes": 14,
+ "cover": "/assets/img/posts/media/2026/11/drawdown-la-gi-thumbnail.webp",
+ "coverAlt": "Drawdown là gì: cầu thang kính đi xuống với mũi tên đỏ minh hoạ mức sụt giảm vốn",
+ "coverCard": "/assets/img/posts/media/2026/11/drawdown-la-gi-thumbnail-card.webp",
+ "summaryLabel": "Tóm tắt",
+ "summary": "Drawdown là mức sụt giảm của tài khoản tính từ đỉnh vốn gần nhất, nên tài khoản nạp $10.000, lên $12.500 rồi xuống $11.000 đang drawdown 12% dù vẫn lãi 10% so với vốn gốc. Đo theo equity phản ánh rủi ro thật nhanh hơn balance vì cộng cả lãi lỗ chưa chốt, và mỗi phần trăm sụt thêm lại khó phục hồi hơn phần trước.",
+ "toc": [
+  {
+   "id": "drawdown_la_gi_muc_sut_giam_tu_dinh_von_xuong_day",
+   "text": "Drawdown Là Gì? Mức Sụt Giảm Từ Đỉnh Vốn Xuống Đáy",
+   "level": 2
+  },
+  {
+   "id": "drawdown_theo_balance_va_theo_equity",
+   "text": "Drawdown Theo Balance Và Theo Equity",
+   "level": 3
+  },
+  {
+   "id": "cach_tinh_drawdown_cong_thuc_va_vi_du_tren_tai_khoan_10000",
+   "text": "Cách Tính Drawdown: Công Thức Và Ví Dụ Trên Tài Khoản $10.000",
+   "level": 2
+  },
+  {
+   "id": "drawdown_tinh_bang_tien_va_bang_phan_tram",
+   "text": "Drawdown Tính Bằng Tiền Và Bằng Phần Trăm",
+   "level": 3
+  },
+  {
+   "id": "max_drawdown_la_gi_vi_sao_trader_nhin_vao_muc_sut_giam_te_nhat",
+   "text": "Max Drawdown Là Gì? Vì Sao Trader Nhìn Vào Mức Sụt Giảm Tệ Nhất",
+   "level": 2
+  },
+  {
+   "id": "thoi_gian_drawdown_va_calmar_ratio",
+   "text": "Thời Gian Drawdown Và Calmar Ratio",
+   "level": 3
+  },
+  {
+   "id": "drawdown_tai_khoan_forex_chuoi_thua_va_rui_ro_moi_lenh_tao_ra_muc_sut_giam_the_nao",
+   "text": "Drawdown Tài Khoản Forex: Chuỗi Thua Và Rủi Ro Mỗi Lệnh Tạo Ra Mức Sụt Giảm Thế Nào",
+   "level": 2
+  },
+  {
+   "id": "ba_nguon_lam_drawdown_sau_hon_du_tinh",
+   "text": "Ba Nguồn Làm Drawdown Sâu Hơn Dự Tính",
+   "level": 3
+  },
+  {
+   "id": "phuc_hoi_sau_drawdown_vi_sao_lo_50_can_lai_100",
+   "text": "Phục Hồi Sau Drawdown: Vì Sao Lỗ 50% Cần Lãi 100%",
+   "level": 2
+  },
+  {
+   "id": "phuc_hoi_can_thoi_gian_khong_chi_can_phan_tram",
+   "text": "Phục Hồi Cần Thời Gian, Không Chỉ Cần Phần Trăm",
+   "level": 3
+  },
+  {
+   "id": "giu_drawdown_trong_gioi_han_quy_trinh_ba_moc",
+   "text": "Giữ Drawdown Trong Giới Hạn: Quy Trình Ba Mốc",
+   "level": 2
+  },
+  {
+   "id": "cau_hoi_thuong_gap_ve_drawdown",
+   "text": "Câu Hỏi Thường Gặp Về Drawdown",
+   "level": 2
+  },
+  {
+   "id": "drawdown_bao_nhieu_phan_tram_la_chap_nhan_duoc",
+   "text": "Drawdown Bao Nhiêu Phần Trăm Là Chấp Nhận Được?",
+   "level": 3
+  },
+  {
+   "id": "drawdown_co_giong_voi_lo_khong",
+   "text": "Drawdown Có Giống Với Lỗ Không?",
+   "level": 3
+  },
+  {
+   "id": "max_drawdown_thap_co_nghia_la_chien_luoc_tot_khong",
+   "text": "Max Drawdown Thấp Có Nghĩa Là Chiến Lược Tốt Không?",
+   "level": 3
+  },
+  {
+   "id": "drawdown_theo_equity_hay_balance_quan_trong_hon",
+   "text": "Drawdown Theo Equity Hay Balance Quan Trọng Hơn?",
+   "level": 3
+  },
+  {
+   "id": "ket_luan",
+   "text": "Kết Luận",
+   "level": 2
+  }
+ ],
+ "html": "<p>Tài khoản đang lãi 25% rồi bất ngờ quay về điểm xuất phát là kịch bản quen thuộc với nhiều trader, và con số mô tả đúng cú rơi đó có tên riêng. Nếu chưa nắm <strong>drawdown là gì</strong>, trader rất dễ chỉ nhìn vào lãi lỗ của từng lệnh mà bỏ qua mức sụt giảm tích lũy, thứ thực sự quyết định tài khoản còn đủ sức để giao dịch tiếp hay không.</p>\n<p>Hiểu <strong>cách tính drawdown</strong> cho phép trader đo được mình đang mất bao nhiêu so với đỉnh vốn, còn <strong>max drawdown là gì</strong> cho biết cú rơi tệ nhất lịch sử của một chiến lược sâu đến đâu. Với <strong>drawdown tài khoản forex</strong>, nhiều trader chỉ chú ý khi đã chạm gần mức cháy, trong khi toán học của việc <strong>phục hồi sau drawdown</strong> cho thấy mỗi phần trăm sụt giảm thêm đều đắt hơn phần trước.</p>\n<p>Trong bài viết này, BackComTrader sẽ đi từ định nghĩa, công thức, ví dụ số trên tài khoản $10.000 đến quy trình ba mốc để giữ drawdown trong giới hạn.</p>\n<h2 id=\"drawdown_la_gi_muc_sut_giam_tu_dinh_von_xuong_day\">Drawdown Là Gì? Mức Sụt Giảm Từ Đỉnh Vốn Xuống Đáy</h2>\n<figure><img src=\"/assets/img/posts/media/2026/11/drawdown-la-gi-muc-sut-giam-tu-dinh-von.webp\" alt=\"Drawdown là gì: mức sụt giảm vốn từ đỉnh xuống đáy minh hoạ bằng cầu thang đi xuống\" width=\"1920\" height=\"1080\" loading=\"lazy\" decoding=\"async\"><figcaption>Drawdown Là Gì? Mức Sụt Giảm Từ Đỉnh Vốn Xuống Đáy</figcaption></figure>\n<p><strong>Drawdown là gì?</strong> Drawdown là mức sụt giảm của tài khoản tính từ đỉnh vốn gần nhất xuống thời điểm đang xét, thường biểu diễn bằng phần trăm hoặc số tiền. Theo mô tả trên <a href=\"https://en.wikipedia.org/wiki/Drawdown_%28economics%29\">Wikipedia về drawdown</a>, đây là thước đo mức giảm so với đỉnh lịch sử của một biến, thường áp dụng cho lợi nhuận lũy kế hoặc vốn chủ sở hữu của một chiến lược giao dịch.</p>\n<p>Điểm cần hiểu là drawdown luôn so với đỉnh, không so với vốn nạp ban đầu. Một tài khoản nạp $10.000, lên $12.500 rồi xuống $11.000 đang có <strong>drawdown 12%</strong> dù vẫn lãi 10% so với vốn gốc.</p>\n<p>Trader thường gặp ba cách dùng chữ drawdown:</p>\n<ul><li><strong>Drawdown hiện tại:</strong> khoảng cách từ đỉnh gần nhất đến giá trị tài khoản ngay lúc này.</li><li><strong>Max drawdown:</strong> mức sụt giảm lớn nhất từ một đỉnh xuống đáy sau nó trong toàn bộ lịch sử đang xét.</li><li><strong>Drawdown tuyệt đối:</strong> mức thấp nhất so với vốn ban đầu.</li></ul>\n<h3 id=\"drawdown_theo_balance_va_theo_equity\">Drawdown Theo Balance Và Theo Equity</h3>\n<p>Balance chỉ đổi khi lệnh đóng, còn equity cộng cả lãi lỗ chưa chốt của các lệnh đang mở. Vì vậy <strong>drawdown theo equity</strong> luôn phản ánh rủi ro thật nhanh hơn, và đây cũng là thước đo mà nhiều quỹ cấp vốn sử dụng khi kiểm tra giới hạn lỗ.</p>\n<p>Một ví dụ đơn giản: balance <strong>$10.000</strong>, trader giữ lệnh mua đang âm <strong>$600</strong>. Equity lúc này là <strong>$9.400</strong>, tức drawdown equity <strong>6%</strong> dù balance chưa đổi và sổ lệnh chưa ghi một lệnh thua nào. Trader chỉ nhìn balance sẽ thấy tài khoản \"vẫn ổn\" cho đến khi lệnh bị đóng.</p>\n<h2 id=\"cach_tinh_drawdown_cong_thuc_va_vi_du_tren_tai_khoan_10000\">Cách Tính Drawdown: Công Thức Và Ví Dụ Trên Tài Khoản $10.000</h2>\n<figure><img src=\"/assets/img/posts/media/2026/11/cach-tinh-drawdown-cong-thuc-vi-du-10000.webp\" alt=\"Cách tính drawdown theo công thức (Đỉnh − Hiện tại) ÷ Đỉnh × 100, ví dụ từ $12.500 xuống $9.500 là 24%\" width=\"1920\" height=\"1080\" loading=\"lazy\" decoding=\"async\"><figcaption>Cách Tính Drawdown: Công Thức Và Ví Dụ Trên Tài Khoản $10.000</figcaption></figure>\n<p><strong>Cách tính drawdown</strong> chỉ cần hai con số là đỉnh vốn gần nhất và giá trị tài khoản hiện tại. Công thức tính theo phần trăm như sau:</p>\n<blockquote><p><strong>Drawdown (%) = (Đỉnh vốn − Giá trị hiện tại) ÷ Đỉnh vốn × 100</strong></p>\n</blockquote>\n<p>Giả sử tài khoản mở với $10.000 và đi qua các mốc sau:</p>\n<ol><li>Tài khoản lên đỉnh $12.500 sau vài tuần có lãi.</li><li>Chuỗi lệnh thua kéo equity xuống $9.500.</li><li>Drawdown lúc đáy là ($12.500 − $9.500) ÷ $12.500 × 100 = <strong>24%</strong>.</li><li>So với vốn ban đầu, tài khoản mới thiếu $500, tức <strong>drawdown tuyệt đối 5%</strong>.</li></ol>\n<p>Hai con số 24% và 5% đều đúng, nhưng trả lời hai câu hỏi khác nhau. Con số đầu cho biết trader đã mất bao nhiêu phần của thành quả đã tạo ra, con số sau cho biết vốn gốc còn nguyên hay chưa.</p>\n<h3 id=\"drawdown_tinh_bang_tien_va_bang_phan_tram\">Drawdown Tính Bằng Tiền Và Bằng Phần Trăm</h3>\n<p>Trader nên ghi cả drawdown bằng tiền lẫn phần trăm trong bảng theo dõi, vì phần trăm dễ che mất độ lớn của số tiền khi vốn tăng lên.</p>\n<div data-block=\"table\"><table><thead><tr><th>Thời điểm</th><th>Equity</th><th>Đỉnh vốn</th><th>Drawdown tiền</th><th>Drawdown %</th></tr></thead><tbody><tr><td><strong>Đỉnh đầu</strong></td><td>$12.500</td><td>$12.500</td><td>$0</td><td>0%</td></tr><tr><td><strong>Sau chuỗi thua</strong></td><td>$9.500</td><td>$12.500</td><td>$3.000</td><td>24%</td></tr><tr><td><strong>Hồi nhẹ</strong></td><td>$10.800</td><td>$12.500</td><td>$1.700</td><td>13,6%</td></tr><tr><td><strong>Lập đỉnh mới</strong></td><td>$12.800</td><td>$12.800</td><td>$0</td><td>0%</td></tr></tbody></table>\n</div>\n<p><strong>Số liệu minh họa tự tính cho mục đích giải thích, không phải kết quả giao dịch thật của bất kỳ tài khoản nào.</strong></p>\n<p>Điểm đáng chú ý là drawdown về 0% ngay khi tài khoản lập đỉnh mới, dù trước đó đã trải qua giai đoạn sụt 24%. Chính vì vậy một con số drawdown hiện tại thấp không nói gì về cú rơi đã qua, và trader cần thêm chỉ số max drawdown.</p>\n<h2 id=\"max_drawdown_la_gi_vi_sao_trader_nhin_vao_muc_sut_giam_te_nhat\">Max Drawdown Là Gì? Vì Sao Trader Nhìn Vào Mức Sụt Giảm Tệ Nhất</h2>\n<p><strong>Max drawdown là gì?</strong> Max drawdown (MDD) là mức sụt giảm lớn nhất từ một đỉnh xuống đáy sau đỉnh đó trong toàn bộ giai đoạn đang xét, và là thước đo rủi ro phổ biến nhất khi đánh giá chiến lược hay quỹ. Wikipedia mô tả MDD là mức thua lỗ từ đỉnh xuống đáy tệ nhất kể từ lúc bắt đầu.</p>\n<p>Cách đọc đúng là lấy từng đỉnh, tìm đáy thấp nhất sau nó, tính drawdown của từng cặp rồi chọn cặp lớn nhất. Hãy xem chuỗi equity sau:</p>\n<ol><li>Equity lên $11.000, đây là đỉnh thứ nhất.</li><li>Equity xuống $9.900, drawdown 10%.</li><li>Equity lên đỉnh mới $12.000.</li><li>Equity xuống $9.600, drawdown 20%.</li><li>Equity hồi lên $10.800, drawdown hiện tại 10%.</li></ol>\n<p>Max drawdown của chuỗi này là <strong>20%</strong>, không phải <strong>10%</strong> ở thời điểm cuối.</p>\n<h3 id=\"thoi_gian_drawdown_va_calmar_ratio\">Thời Gian Drawdown Và Calmar Ratio</h3>\n<p>Độ sâu chưa phải toàn bộ câu chuyện. Wikipedia cũng nêu khái niệm thời gian drawdown, tức khoảng cách giữa hai đỉnh liên tiếp, và lưu ý khoảng dài nhất không nhất thiết trùng với lúc xảy ra max drawdown. Một chiến lược sụt 15% nhưng mất tám tháng mới lập đỉnh mới có thể khó chịu hơn chiến lược sụt 25% rồi hồi trong sáu tuần.</p>\n<p>Khi muốn gộp lợi nhuận và rủi ro vào một con số, trader có thể dùng <a href=\"https://en.wikipedia.org/wiki/Calmar_ratio\">Calmar ratio</a>. Chỉ số này lấy lợi suất trung bình hằng năm trong 36 tháng gần nhất chia cho max drawdown của cùng giai đoạn; theo Wikipedia, Terry W. Young công bố lần đầu năm 1991 trên tạp chí Futures. Một chiến lược lãi trung bình 30% mỗi năm với max drawdown 15% có <strong>Calmar 2,0</strong>.</p>\n<p>Tuy nhiên, Calmar chỉ so sánh được các chiến lược cùng ngày bắt đầu và kết thúc. Max drawdown cũng chỉ phản ánh cú rơi đã xảy ra, nên trader không nên coi nó là trần rủi ro.</p>\n<h2 id=\"drawdown_tai_khoan_forex_chuoi_thua_va_rui_ro_moi_lenh_tao_ra_muc_sut_giam_the_nao\">Drawdown Tài Khoản Forex: Chuỗi Thua Và Rủi Ro Mỗi Lệnh Tạo Ra Mức Sụt Giảm Thế Nào</h2>\n<p><strong>Drawdown tài khoản forex</strong> phần lớn đến từ chuỗi lệnh thua liên tiếp cộng với mức rủi ro trên mỗi lệnh, hiếm khi đến từ một cú thua đơn lẻ. Công thức cho chuỗi thua là:</p>\n<blockquote><p><strong>Drawdown sau n lệnh thua = 1 − (1 − r)^n</strong></p>\n</blockquote>\n<p>Trong đó r là phần trăm vốn rủi ro mỗi lệnh. Vì mỗi lệnh thua cắt vào số vốn còn lại chứ không phải vốn ban đầu, drawdown tăng chậm hơn phép nhân đơn giản.</p>\n<div data-block=\"table\"><table><thead><tr><th>Rủi ro mỗi lệnh</th><th>Sau 5 lệnh thua</th><th>Sau 10 lệnh thua</th><th>Sau 20 lệnh thua</th></tr></thead><tbody><tr><td><strong>1%</strong></td><td>4,90%</td><td>9,56%</td><td>18,21%</td></tr><tr><td><strong>2%</strong></td><td>9,61%</td><td>18,29%</td><td>33,24%</td></tr><tr><td><strong>3%</strong></td><td>14,13%</td><td>26,26%</td><td>45,62%</td></tr><tr><td><strong>5%</strong></td><td>22,62%</td><td>40,13%</td><td>64,15%</td></tr></tbody></table>\n</div>\n<p><strong>Bảng tính toán thuần túy theo công thức, chưa tính spread, phí hay trượt giá.</strong></p>\n<p>Ở mức 1%, mười lệnh thua liên tiếp chỉ làm tài khoản sụt <strong>9,56%</strong>. Ở mức 5%, cùng chuỗi đó đã mất <strong>40,13%</strong>, và lúc ấy trader phải đối mặt với bài toán phục hồi rất nặng ở phần sau. Đây cũng là lý do <a href=\"/vi/quan-ly-von-forex-va-cach-tinh-lot\">quản lý vốn và quy tắc 1%</a> luôn được nhắc đầu tiên khi nói về sống sót lâu dài, và trader có thể dùng <a href=\"/vi/tools/position-size-calculator\">công cụ tính khối lượng lệnh</a> để quy mức rủi ro 1% ra số lot cụ thể.</p>\n<h3 id=\"ba_nguon_lam_drawdown_sau_hon_du_tinh\">Ba Nguồn Làm Drawdown Sâu Hơn Dự Tính</h3>\n<p>Bảng trên chỉ tính trường hợp mỗi lệnh thua đúng một lần rủi ro. Thực tế có ít nhất ba yếu tố làm con số lớn hơn:</p>\n<ul><li><strong>Lệnh không cắt đúng kế hoạch:</strong> dời stop loss hoặc bỏ stop loss khiến lệnh thua lớn hơn mức r đã định. Cách đặt cắt lỗ có hệ thống được giải thích ở bài <a href=\"/vi/stop-loss-la-gi-cach-dat-cat-lo\">stop loss là gì và cách đặt theo điểm vô hiệu hóa</a>.</li><li><strong>Nhồi lệnh khi đang âm:</strong> thêm lệnh vào vị thế thua nhân đôi rủi ro đúng lúc tài khoản yếu nhất, như phân tích ở bài <a href=\"/vi/nhoi-lenh-la-gi-duong-am\">nhồi lệnh là gì</a>.</li><li><strong>Nhiều lệnh cùng chiều trên các cặp tương quan:</strong> mở ba lệnh mua với ba cặp cùng chịu ảnh hưởng của đồng USD thực chất là một lệnh có rủi ro gấp ba.</li></ul>\n<p>Đòn bẩy cao khiến mỗi biến động nhỏ chiếm tỷ lệ lớn trong vốn. Trader nên đọc thêm về <a href=\"/vi/don-bay-trong-forex-la-gi-cach-tinh\">đòn bẩy trong forex</a> và <a href=\"/vi/cach-tinh-margin-margin-la-gi\">cách tính margin</a> để biết ngưỡng margin call nằm ở đâu.</p>\n<h2 id=\"phuc_hoi_sau_drawdown_vi_sao_lo_50_can_lai_100\">Phục Hồi Sau Drawdown: Vì Sao Lỗ 50% Cần Lãi 100%</h2>\n<figure><img src=\"/assets/img/posts/media/2026/11/phuc-hoi-sau-drawdown-lo-50-can-lai-100.webp\" alt=\"Phục hồi sau drawdown: lỗ 50% cần lãi 100%, lỗ 20% cần lãi 25%, lỗ 10% cần lãi 11,11%\" width=\"1920\" height=\"1080\" loading=\"lazy\" decoding=\"async\"><figcaption>Phục Hồi Sau Drawdown: Vì Sao Lỗ 50% Cần Lãi 100%</figcaption></figure>\n<p><strong>Phục hồi sau drawdown</strong> là phần lãi trader phải tạo ra để đưa tài khoản trở lại đỉnh vốn cũ, và con số này luôn lớn hơn mức sụt đã mất. Lý do là phần lãi được tính trên số vốn còn lại sau khi lỗ, không phải trên đỉnh cũ.</p>\n<blockquote><p><strong>Lãi cần để phục hồi (%) = Drawdown ÷ (1 − Drawdown) × 100</strong></p>\n</blockquote>\n<p>Một tài khoản $10.000 lỗ 50% còn <strong>$5.000</strong>. Muốn về $10.000, trader cần lãi $5.000 trên số vốn $5.000, tức <strong>100%</strong>. Bảng sau cho thấy độ dốc tăng nhanh thế nào:</p>\n<div data-block=\"table\"><table><thead><tr><th>Drawdown</th><th>Vốn còn lại từ $10.000</th><th>Lãi cần để về đỉnh</th></tr></thead><tbody><tr><td><strong>5%</strong></td><td>$9.500</td><td>5,26%</td></tr><tr><td><strong>10%</strong></td><td>$9.000</td><td>11,11%</td></tr><tr><td><strong>20%</strong></td><td>$8.000</td><td>25%</td></tr><tr><td><strong>30%</strong></td><td>$7.000</td><td>42,86%</td></tr><tr><td><strong>50%</strong></td><td>$5.000</td><td>100%</td></tr><tr><td><strong>75%</strong></td><td>$2.500</td><td>300%</td></tr><tr><td><strong>90%</strong></td><td>$1.000</td><td>900%</td></tr></tbody></table>\n</div>\n<p><strong>Bảng minh họa toán học, không phải dự báo kết quả giao dịch.</strong></p>\n<p>Hai điều rút ra từ bảng. Thứ nhất, đến mốc 10% lãi cần thêm chỉ nhỉnh hơn mức sụt một chút, nhưng sau mốc 30% con số này tăng rất nhanh. Thứ hai, việc cố gỡ nhanh bằng cách tăng lot thường kéo drawdown sâu thêm, vì tài khoản đang yếu lại chịu rủi ro lớn hơn.</p>\n<h3 id=\"phuc_hoi_can_thoi_gian_khong_chi_can_phan_tram\">Phục Hồi Cần Thời Gian, Không Chỉ Cần Phần Trăm</h3>\n<p>Giả sử trader duy trì kỳ vọng lãi 3% mỗi tháng. Để bù drawdown 20% cần lãi <strong>25%</strong>, tức khoảng <strong>8 tháng</strong> nếu mọi thứ diễn ra đều đặn, một giả định hiếm khi đúng. Với drawdown 50%, thời gian này kéo dài gần hai năm theo cùng nhịp.</p>\n<p>Do đó, trader nên coi việc ngăn drawdown sâu rẻ hơn nhiều so với việc chữa nó, và khi tài khoản đã sâu thì dừng sụt trước rồi mới nghĩ đến phục hồi.</p>\n<h2 id=\"giu_drawdown_trong_gioi_han_quy_trinh_ba_moc\">Giữ Drawdown Trong Giới Hạn: Quy Trình Ba Mốc</h2>\n<figure><img src=\"/assets/img/posts/media/2026/11/giu-drawdown-trong-gioi-han-quy-trinh-ba-moc.webp\" alt=\"Giữ drawdown trong giới hạn bằng ba mốc: cảnh báo 5–7%, giảm quy mô 10%, dừng 15–20%\" width=\"1920\" height=\"1080\" loading=\"lazy\" decoding=\"async\"><figcaption>Giữ Drawdown Trong Giới Hạn: Quy Trình Ba Mốc</figcaption></figure>\n<p>Giới hạn drawdown nên được đặt trước khi giao dịch, bằng con số cụ thể, không phải bằng cảm giác lúc đang thua. Một quy trình ba mốc giúp trader hành động theo kế hoạch thay vì phản ứng theo cảm xúc.</p>\n<p><strong>Mốc 1: Cảnh báo ở mức 5% đến 7%.</strong> Khi drawdown chạm mức này, trader rà lại nhật ký, xác nhận lệnh thua có đúng kế hoạch không và giữ nguyên rủi ro mỗi lệnh. Nếu thua do làm sai quy tắc, hãy dừng và sửa lỗi quy trình trước.</p>\n<p><strong>Mốc 2: Giảm quy mô ở mức 10%.</strong> Tại đây trader nên giảm rủi ro mỗi lệnh một nửa, ví dụ từ 1% xuống 0,5%, cho đến khi lập lại đỉnh nhỏ hoặc có tối thiểu 10 lệnh đúng kế hoạch. Việc này làm chậm đà sụt và giữ lại phần vốn để phục hồi.</p>\n<p><strong>Mốc 3: Dừng hẳn ở mức 15% đến 20%.</strong> Đây là mốc nghỉ giao dịch, quay lại backtest hoặc demo, và chỉ vào lại khi hiểu nguyên nhân. Con số cụ thể nên do chính trader chọn theo khẩu vị và vốn, miễn là được viết ra từ trước.</p>\n<p>Để ba mốc có tác dụng, trader nên chuẩn bị bốn việc:</p>\n<ul><li><strong>Ghi equity cuối ngày</strong> vào <a href=\"/vi/nhat-ky-giao-dich-trading-journal\">nhật ký giao dịch</a> để biết đỉnh vốn và drawdown hiện tại mà không phải đoán.</li><li><strong>Đặt stop loss</strong> cho mọi lệnh, theo các <a href=\"/vi/cac-loai-lenh-trong-forex-lenh-cho\">loại lệnh trong MT5</a> mà nền tảng hỗ trợ.</li><li><strong>Đặt giới hạn lỗ trong ngày</strong> bằng một nửa mốc cảnh báo để không dùng hết ngân sách rủi ro trong một phiên.</li><li><strong>Viết sẵn hành động</strong> cho từng mốc, vì quyết định lúc đang lỗ thường lệch nhiều so với lúc bình tĩnh.</li></ul>\n<p>Với trader dùng tài khoản quỹ cấp vốn, giới hạn không còn do mình chọn mà do quỹ đặt. Nhiều quỹ giới hạn mức sụt tổng quanh 10% vốn ban đầu, kèm giới hạn lỗ trong ngày, và có quỹ tính theo kiểu trailing. Bài <a href=\"/vi/quan-ly-rui-ro-trade-quy\">quản lý rủi ro trade quỹ</a> đối chiếu từng quỹ đến ngày 24/09/2026 và giải thích khác biệt giữa drawdown tĩnh với trailing. Cách quỹ công bố mục tiêu giao dịch có thể xem trực tiếp tại <a href=\"https://ftmo.com/en/trading-objectives/\">trang trading objectives của FTMO</a>, và nên kiểm tra lại trước khi mua challenge vì thông số có thể thay đổi. Nếu mới làm quen mô hình này, trader nên đọc <a href=\"/vi/trade-quy-la-gi-prop-trading\">trade quỹ là gì</a> trước.</p>\n<h2 id=\"cau_hoi_thuong_gap_ve_drawdown\">Câu Hỏi Thường Gặp Về Drawdown</h2>\n<div data-block=\"faq\"><details open><summary><h3 id=\"drawdown_bao_nhieu_phan_tram_la_chap_nhan_duoc\">Drawdown Bao Nhiêu Phần Trăm Là Chấp Nhận Được?</h3>\n</summary><div data-role=\"answer\"><p>Không có một con số chung cho mọi trader. Nhiều trader cá nhân đặt trần quanh 10% đến 20% vốn, vì khi sụt quá 20%, <strong>phục hồi sau drawdown</strong> đã cần lãi hơn 25%. Trader nên chọn mức mà mình thật sự bình tĩnh thực hiện kế hoạch khi chạm tới, rồi viết ra từ trước.</p>\n</div>\n</details>\n<details><summary><h3 id=\"drawdown_co_giong_voi_lo_khong\">Drawdown Có Giống Với Lỗ Không?</h3>\n</summary><div data-role=\"answer\"><p>Không. Lỗ thường chỉ khoản âm so với vốn ban đầu hoặc một lệnh cụ thể, còn drawdown đo mức giảm so với đỉnh vốn gần nhất. Tài khoản vẫn có thể đang lãi 10% so với vốn gốc nhưng drawdown 12% so với đỉnh, như ví dụ ở đầu bài.</p>\n</div>\n</details>\n<details><summary><h3 id=\"max_drawdown_thap_co_nghia_la_chien_luoc_tot_khong\">Max Drawdown Thấp Có Nghĩa Là Chiến Lược Tốt Không?</h3>\n</summary><div data-role=\"answer\"><p>Chưa chắc. <strong>Max drawdown</strong> thấp có thể đến từ giai đoạn dữ liệu ngắn hoặc thị trường dễ, và chỉ phản ánh cú rơi đã xảy ra. Trader nên xem thêm số lệnh, thời gian drawdown, Calmar ratio và kết quả trên giai đoạn thị trường xấu trước khi kết luận.</p>\n</div>\n</details>\n<details><summary><h3 id=\"drawdown_theo_equity_hay_balance_quan_trong_hon\">Drawdown Theo Equity Hay Balance Quan Trọng Hơn?</h3>\n</summary><div data-role=\"answer\"><p>Với việc kiểm soát rủi ro, equity quan trọng hơn vì nó gồm cả lãi lỗ chưa chốt của lệnh đang mở. Nhiều quỹ cấp vốn cũng kiểm tra giới hạn lỗ theo equity, nên trader cần xem điều khoản từng chương trình để biết chính xác họ dùng chỉ số nào.</p>\n</div>\n</details>\n</div>\n<h2 id=\"ket_luan\">Kết Luận</h2>\n<p><strong>Drawdown</strong> là thước đo mức sụt giảm từ đỉnh vốn, và trader cần nhìn đồng thời ba góc: độ sâu bằng công thức phần trăm, độ dài bằng thời gian quay lại đỉnh, và độ khó phục hồi bằng phép tính lãi cần thiết. Con số đáng sợ nhất trong bài là mức lỗ 50% cần lãi 100% để về lại điểm cũ.</p>\n<p>Việc nên làm gồm tính drawdown theo equity mỗi cuối ngày, đặt rủi ro mỗi lệnh đủ nhỏ để chuỗi thua dài không phá tài khoản, và viết sẵn ba mốc hành động trước khi thị trường đẩy trader vào trạng thái hoảng. Nếu đang xây nền tảng quản lý rủi ro, có thể bắt đầu từ bài <a href=\"/vi/quan-ly-von-forex-va-cach-tinh-lot\">quản lý vốn forex và quy tắc 1%</a> rồi quay lại bảng chuỗi thua ở trên để chọn mức rủi ro phù hợp.</p>\n<blockquote><p><strong>Disclaimer:</strong> Nội dung được BackComTrader tổng hợp nhằm mục đích cung cấp thông tin và tham khảo, không phải lời khuyên đầu tư, khuyến nghị giao dịch hay tư vấn tài chính. Các ví dụ số là minh họa tự tính, giao dịch forex có rủi ro mất vốn và trader cần tự chịu trách nhiệm với quyết định của mình. Xem thêm <a href=\"/vi/risk-disclaimer\">tuyên bố rủi ro</a> của BackComTrader.</p>\n</blockquote>\n<aside data-block=\"top-brokers\" aria-label=\"Top sàn Forex uy tín 2026\"><p data-role=\"badge\">★ Đề xuất</p>\n<p data-role=\"title\">Top sàn Forex uy tín 2026</p>\n<ul><li><a href=\"https://go.backcom.io/exness\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/01/exness.webp\" alt=\"Exness\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Exness</strong><span data-role=\"rating\">4.9</span><span data-role=\"label\">100% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://go.backcom.io/xm\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/12/xm.webp\" alt=\"XM\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>XM</strong><span data-role=\"rating\">4.8</span><span data-role=\"label\">90% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://go.backcom.io/hfm\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/05/hfm.webp\" alt=\"HFM\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>HFM</strong><span data-role=\"rating\">4.7</span><span data-role=\"label\">100% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://go.backcom.io/vantage\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/03/idQAXq_VIl_logos.webp\" alt=\"Vantage\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Vantage</strong><span data-role=\"rating\">4.6</span><span data-role=\"label\">100% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://ic.com/?camp=95095\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/08/ICMarkets.webp\" alt=\"IC Markets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>IC Markets</strong><span data-role=\"rating\">4.6</span><span data-role=\"label\">Hoàn phí $4 / lot</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://vtm.pro/la5-com/vi/0kpZyuRX\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/04/vtmarkets.webp\" alt=\"VTMarkets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>VTMarkets</strong><span data-role=\"rating\">4.5</span><span data-role=\"label\">100% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://go.backcom.io/ecmarkets\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/04/ec-markets.webp\" alt=\"ECMarkets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>ECMarkets</strong><span data-role=\"rating\">4.4</span><span data-role=\"label\">100% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://ultgo.com/la-com/ENGLISH/BX0KiiF3\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/12/ultima.webp\" alt=\"Ultima\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Ultima</strong><span data-role=\"rating\">4.4</span><span data-role=\"label\">100% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li></ul>\n</aside>",
+ "faq": [
+  {
+   "q": "Drawdown Bao Nhiêu Phần Trăm Là Chấp Nhận Được?",
+   "a": "Không có một con số chung cho mọi trader. Nhiều trader cá nhân đặt trần quanh 10% đến 20% vốn, vì khi sụt quá 20%, phục hồi sau drawdown đã cần lãi hơn 25%. Trader nên chọn mức mà mình thật sự bình tĩnh thực hiện kế hoạch khi chạm tới, rồi viết ra từ trước."
+  },
+  {
+   "q": "Drawdown Có Giống Với Lỗ Không?",
+   "a": "Không. Lỗ thường chỉ khoản âm so với vốn ban đầu hoặc một lệnh cụ thể, còn drawdown đo mức giảm so với đỉnh vốn gần nhất. Tài khoản vẫn có thể đang lãi 10% so với vốn gốc nhưng drawdown 12% so với đỉnh, như ví dụ ở đầu bài."
+  },
+  {
+   "q": "Max Drawdown Thấp Có Nghĩa Là Chiến Lược Tốt Không?",
+   "a": "Chưa chắc. Max drawdown thấp có thể đến từ giai đoạn dữ liệu ngắn hoặc thị trường dễ, và chỉ phản ánh cú rơi đã xảy ra. Trader nên xem thêm số lệnh, thời gian drawdown, Calmar ratio và kết quả trên giai đoạn thị trường xấu trước khi kết luận."
+  },
+  {
+   "q": "Drawdown Theo Equity Hay Balance Quan Trọng Hơn?",
+   "a": "Với việc kiểm soát rủi ro, equity quan trọng hơn vì nó gồm cả lãi lỗ chưa chốt của lệnh đang mở. Nhiều quỹ cấp vốn cũng kiểm tra giới hạn lỗ theo equity, nên trader cần xem điều khoản từng chương trình để biết chính xác họ dùng chỉ số nào."
+  }
+ ],
+ "related": [
+  "stop-loss-la-gi-cach-dat-cat-lo",
+  "nhat-ky-giao-dich-trading-journal",
+  "trailing-stop-la-gi-cach-cai-mt5"
+ ],
+ "alternates": {
+  "vi": "/vi/drawdown-la-gi-cach-tinh-drawdown",
+  "en": "/en/what-is-drawdown-in-trading-formula-recovery"
+ },
+ "blocks": [
+  "faq",
+  "table",
+  "top-brokers"
+ ],
+ "source": "https://backcom.io/vi/drawdown-la-gi-cach-tinh-drawdown",
+ "listReadingMinutes": 13,
+ "images": [
+  "/assets/img/posts/media/2026/11/drawdown-la-gi-muc-sut-giam-tu-dinh-von.webp",
+  "/assets/img/posts/media/2026/11/cach-tinh-drawdown-cong-thuc-vi-du-10000.webp",
+  "/assets/img/posts/media/2026/11/phuc-hoi-sau-drawdown-lo-50-can-lai-100.webp",
+  "/assets/img/posts/media/2026/11/giu-drawdown-trong-gioi-han-quy-trinh-ba-moc.webp",
+  "/assets/img/posts/uploads/2026/01/exness.webp",
+  "/assets/img/posts/uploads/2025/12/xm.webp",
+  "/assets/img/posts/uploads/2025/05/hfm.webp",
+  "/assets/img/posts/uploads/2026/03/idQAXq_VIl_logos.webp",
+  "/assets/img/posts/uploads/2026/08/ICMarkets.webp",
+  "/assets/img/posts/uploads/2026/04/vtmarkets.webp",
+  "/assets/img/posts/uploads/2026/04/ec-markets.webp",
+  "/assets/img/posts/uploads/2025/12/ultima.webp"
+ ]
+}

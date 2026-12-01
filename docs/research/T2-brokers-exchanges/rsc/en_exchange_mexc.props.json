@@ -1,0 +1,120 @@
+[
+ {
+  "component": "OutletBoundary",
+  "props": {}
+ },
+ {
+  "component": "ViewportBoundary",
+  "props": {}
+ },
+ {
+  "component": "MetadataBoundary",
+  "props": {}
+ },
+ {
+  "component": "SpotlightRoot",
+  "props": {}
+ },
+ {
+  "component": "ThemeToggle",
+  "props": {
+   "label": "Switch light/dark theme"
+  }
+ },
+ {
+  "component": "MenuBehaviour",
+  "props": {}
+ },
+ {
+  "component": "CountUp",
+  "props": {
+   "value": "50%"
+  }
+ },
+ {
+  "component": "BrokerPageClient",
+  "props": {
+   "locale": "en"
+  }
+ },
+ {
+  "component": "RevealRoot",
+  "props": {}
+ },
+ {
+  "component": "RebateCalc",
+  "props": {
+   "kind": "crypto",
+   "total": 50,
+   "upTo": false,
+   "split": [
+    {
+     "label": "from MEXC · daily",
+     "percent": 20,
+     "backcom": false
+    },
+    {
+     "label": "from Backcom.io · every Monday",
+     "percent": 30,
+     "backcom": true
+    }
+   ],
+   "s": {
+    "volume": "Monthly trading volume (USD)",
+    "rate": "Your average fee rate",
+    "rateHint": "Check the exact rate in your exchange fee history.",
+    "quick": "Quick pick",
+    "fees": "Fees you pay",
+    "result": "Your rebate",
+    "month": "/ month",
+    "year": "Per year",
+    "risk": "Leverage magnifies losses. A rebate lowers your cost; it doesn’t make a losing strategy profitable, so don’t trade more just to earn it."
+   }
+  }
+ },
+ {
+  "component": "TrackClicks",
+  "props": {}
+ },
+ {
+  "component": "SupportToggle",
+  "props": {
+   "label": "Contact support",
+   "closeLabel": "Close"
+  }
+ },
+ {
+  "component": "BackToTop",
+  "props": {
+   "label": "Back to top"
+  }
+ },
+ {
+  "component": "ThemeToggle",
+  "props": {
+   "label": "Switch light/dark theme",
+   "className": "absolute top-3 right-3 border border-edge sm:hidden"
+  }
+ },
+ {
+  "component": "IconMark",
+  "props": {}
+ },
+ {
+  "component": "BlogRating",
+  "props": {
+   "id": "/vi/exchange/mexc",
+   "score": 0,
+   "count": 0,
+   "locale": "en",
+   "size": 22,
+   "initial": {
+    "count": 0,
+    "sum": 0
+   },
+   "ariaLabel": "Rate MEXC",
+   "stack": true,
+   "tx": "$undefined"
+  }
+ }
+]

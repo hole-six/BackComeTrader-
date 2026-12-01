@@ -1,0 +1,220 @@
+{
+ "slug": "rsi-indicator-how-to-use-rsi",
+ "lang": "en",
+ "url": "/en/rsi-indicator-how-to-use-rsi",
+ "title": "What Is The RSI Indicator? How To Use RSI, Overbought, Oversold And Divergence",
+ "seoTitle": "RSI Indicator: How To Use RSI And 4 Common Mistakes",
+ "description": "What is the RSI indicator? The 14-period formula with an example, how to use RSI overbought and oversold levels, RSI divergence, MT5 setup and 4 mistakes.",
+ "excerpt": "Starting from Wilder's formula and a 15-close example that produces an RSI of 60, this guide shows why…",
+ "category": "technical-analysis",
+ "categoryName": "Technical Analysis",
+ "categories": [
+  "technical-analysis",
+  "forex"
+ ],
+ "tags": [
+  "Forex"
+ ],
+ "author": "bermouth",
+ "reviewer": "",
+ "published": "2026-11-20",
+ "updated": "2026-11-20",
+ "publishedAt": "2026-11-20T00:00:00+00:00",
+ "updatedAt": "2026-11-20T05:58:25+00:00",
+ "readingMinutes": 16,
+ "cover": "/assets/img/posts/media/2026/11/rsi-indicator-how-to-use-rsi-thumbnail.webp",
+ "coverAlt": "What is the RSI indicator: how to use RSI, overbought, oversold and divergence",
+ "coverCard": "/assets/img/posts/media/2026/11/rsi-indicator-how-to-use-rsi-thumbnail-card.webp",
+ "summaryLabel": "Summary",
+ "summary": "The RSI indicator is a momentum oscillator from J. Welles Wilder Jr. that compares average gains and losses of closes on a 0 to 100 scale, usually 14 periods. Readings above 70 or below 30 and divergence are only momentum warnings that need price confirmation, since RSI can stay above 70 for many candles in a strong uptrend.",
+ "toc": [
+  {
+   "id": "what_is_the_rsi_indicator_wilders_origins_and_the_14-period_rsi_formula",
+   "text": "What Is The RSI Indicator? Wilder's Origins And The 14-Period RSI Formula",
+   "level": 2
+  },
+  {
+   "id": "the_rsi_formula_and_wilders_smoothing",
+   "text": "The RSI Formula And Wilder's Smoothing",
+   "level": 3
+  },
+  {
+   "id": "example_calculating_a_14-period_rsi_from_15_closing_prices",
+   "text": "Example: Calculating A 14-Period RSI From 15 Closing Prices",
+   "level": 3
+  },
+  {
+   "id": "example_calculating_rsi_on_real_gold_prices",
+   "text": "Example: Calculating RSI On Real Gold Prices",
+   "level": 3
+  },
+  {
+   "id": "how_to_use_rsi_overbought_and_oversold_at_7030_and_the_50_line",
+   "text": "How To Use RSI: Overbought And Oversold At 70/30 And The 50 Line",
+   "level": 2
+  },
+  {
+   "id": "overbought_and_oversold_readings_are_not_sell_or_buy_orders",
+   "text": "Overbought And Oversold Readings Are Not Sell Or Buy Orders",
+   "level": 3
+  },
+  {
+   "id": "real_example_rsi_above_70_while_gold_kept_rising",
+   "text": "Real Example: RSI Above 70 While Gold Kept Rising",
+   "level": 3
+  },
+  {
+   "id": "real_example_rsi_below_30_is_not_a_buy_order_either",
+   "text": "Real Example: RSI Below 30 Is Not A Buy Order Either",
+   "level": 3
+  },
+  {
+   "id": "the_50_line_and_rsi_ranges_in_trending_markets",
+   "text": "The 50 Line And RSI Ranges In Trending Markets",
+   "level": 3
+  },
+  {
+   "id": "rsi_divergence_regular_hidden_and_how_to_confirm_it",
+   "text": "RSI Divergence: Regular, Hidden And How To Confirm It",
+   "level": 2
+  },
+  {
+   "id": "how_do_regular_and_hidden_divergence_differ",
+   "text": "How Do Regular And Hidden Divergence Differ?",
+   "level": 3
+  },
+  {
+   "id": "why_rsi_divergence_is_only_a_warning_that_needs_price_confirmation",
+   "text": "Why RSI Divergence Is Only A Warning That Needs Price Confirmation",
+   "level": 3
+  },
+  {
+   "id": "real_example_the_same_divergence_two_different_outcomes",
+   "text": "Real Example: The Same Divergence, Two Different Outcomes",
+   "level": 3
+  },
+  {
+   "id": "how_to_add_rsi_on_mt5_and_adjust_the_settings_by_timeframe",
+   "text": "How To Add RSI On MT5 And Adjust The Settings By Timeframe",
+   "level": 2
+  },
+  {
+   "id": "keep_rsi_14_or_change_the_period_by_timeframe",
+   "text": "Keep RSI 14 Or Change The Period By Timeframe?",
+   "level": 3
+  },
+  {
+   "id": "4_common_rsi_mistakes_from_picking_tops_to_ignoring_risk_management",
+   "text": "4 Common RSI Mistakes: From Picking Tops To Ignoring Risk Management",
+   "level": 2
+  },
+  {
+   "id": "picking_tops_and_bottoms_in_a_strong_trend",
+   "text": "Picking Tops And Bottoms In A Strong Trend",
+   "level": 3
+  },
+  {
+   "id": "using_rsi_on_its_own_as_a_trading_system",
+   "text": "Using RSI On Its Own As A Trading System",
+   "level": 3
+  },
+  {
+   "id": "reading_rsi_on_a_low_timeframe_and_ignoring_the_higher_one",
+   "text": "Reading RSI On A Low Timeframe And Ignoring The Higher One",
+   "level": 3
+  },
+  {
+   "id": "trading_rsi_signals_without_working_out_stop_loss_and_lot_size",
+   "text": "Trading RSI Signals Without Working Out Stop Loss And Lot Size",
+   "level": 3
+  },
+  {
+   "id": "frequently_asked_questions_faq_about_the_rsi_indicator",
+   "text": "Frequently Asked Questions (FAQ) About The RSI Indicator",
+   "level": 2
+  },
+  {
+   "id": "what_rsi_level_is_overbought_and_what_is_oversold",
+   "text": "What RSI Level Is Overbought And What Is Oversold?",
+   "level": 3
+  },
+  {
+   "id": "does_rsi_work_on_gold",
+   "text": "Does RSI Work On Gold?",
+   "level": 3
+  },
+  {
+   "id": "how_do_you_add_rsi_on_mt5_for_mobile",
+   "text": "How Do You Add RSI On MT5 For Mobile?",
+   "level": 3
+  },
+  {
+   "id": "why_is_the_rsi_value_on_mt5_different_from_other_platforms",
+   "text": "Why Is The RSI Value On MT5 Different From Other Platforms?",
+   "level": 3
+  },
+  {
+   "id": "should_you_combine_rsi_with_macd",
+   "text": "Should You Combine RSI With MACD?",
+   "level": 3
+  },
+  {
+   "id": "conclusion",
+   "text": "Conclusion",
+   "level": 2
+  }
+ ],
+ "html": "<p>On an EUR/USD or gold chart in MetaTrader 5, an RSI reading above 70 tempts many traders to expect a drop. In a strong uptrend, though, RSI can stay above 70 for many candles while price keeps climbing. Understanding <strong>what the RSI indicator is</strong> matters more than memorising the 70/30 levels: RSI measures momentum, it does not issue buy or sell orders.</p>\n<p>In this article, BackComTrader explains the 14-period formula, <strong>how to use RSI</strong> with <strong>overbought and oversold</strong> zones and the 50 line, how to read <strong>RSI divergence</strong>, the steps to set up <strong>RSI on MT5</strong> and four common mistakes, with charts and real examples on gold and EUR/USD.</p>\n<h2 id=\"what_is_the_rsi_indicator_wilders_origins_and_the_14-period_rsi_formula\">What Is The RSI Indicator? Wilder's Origins And The 14-Period RSI Formula</h2>\n<p><strong>The RSI indicator</strong> (Relative Strength Index) is a momentum indicator introduced by J. Welles Wilder Jr. in 1978 in his book <em>New Concepts in Technical Trading Systems</em>. RSI compares the average gains and average losses of closing prices, then scales the result between 0 and 100.</p>\n<p>The MT5 documentation lists RSI among the Oscillators and notes that Wilder recommended 14 periods. Source: <a href=\"https://www.metatrader5.com/en/terminal/help/indicators/oscillators/rsi\">Relative Strength Index in the MetaTrader 5 documentation</a>.</p>\n<p><strong>Note:</strong> \"14 periods\" means 14 candles of the timeframe you are viewing, so 14 hours on H1 and 14 days on D1.</p>\n<h3 id=\"the_rsi_formula_and_wilders_smoothing\">The RSI Formula And Wilder's Smoothing</h3>\n<p>RS is calculated as:</p>\n<blockquote><p><strong>RS = Average gain ÷ Average loss</strong></p>\n</blockquote>\n<p>RSI is then:</p>\n<blockquote><p><strong>RSI = 100 − 100 ÷ (1 + RS)</strong></p>\n</blockquote>\n<p>The calculation runs in three stages:</p>\n<ul><li><strong>Split the changes:</strong> compare each close with the previous one and record the gain or the size of the loss in its own column.</li><li><strong>Take the first averages:</strong> add up the 14 gains and the 14 losses separately, then divide each total by 14.</li><li><strong>Smooth the later periods:</strong> combine the previous average with the current change.</li></ul>\n<p>For a 14-period RSI, the new average gain is:</p>\n<blockquote><p><strong>New average gain = (Previous average gain × 13 + Current gain) ÷ 14</strong></p>\n</blockquote>\n<p>The average loss works the same way. StockCharts describes this as smoothing similar to an EMA, and the RSI.mq5 sample code shipped with MT5 uses the same method. If the two averages are equal, RSI is 50. If the average loss is 0, RSI is 100. See the <a href=\"https://chartschool.stockcharts.com/table-of-contents/technical-indicators-and-overlays/technical-indicators/relative-strength-index-rsi\">Relative Strength Index article on StockCharts ChartSchool</a>.</p>\n<h3 id=\"example_calculating_a_14-period_rsi_from_15_closing_prices\">Example: Calculating A 14-Period RSI From 15 Closing Prices</h3>\n<p>This example uses hypothetical prices, not market data. Fifteen closes produce 14 changes, enough for the first RSI value.</p>\n<div data-block=\"table\"><table><thead><tr><th>Price No.</th><th>Close</th><th>Gain</th><th>Loss</th></tr></thead><tbody><tr><td>1</td><td>100.0</td><td>—</td><td>—</td></tr><tr><td>2</td><td>102.0</td><td>2.0</td><td>0</td></tr><tr><td>3</td><td>101.0</td><td>0</td><td>1.0</td></tr><tr><td>4</td><td>102.5</td><td>1.5</td><td>0</td></tr><tr><td>5</td><td>102.0</td><td>0</td><td>0.5</td></tr><tr><td>6</td><td>103.0</td><td>1.0</td><td>0</td></tr><tr><td>7</td><td>101.0</td><td>0</td><td>2.0</td></tr><tr><td>8</td><td>104.0</td><td>3.0</td><td>0</td></tr><tr><td>9</td><td>102.8</td><td>0</td><td>1.2</td></tr><tr><td>10</td><td>105.1</td><td>2.3</td><td>0</td></tr><tr><td>11</td><td>103.6</td><td>0</td><td>1.5</td></tr><tr><td>12</td><td>107.6</td><td>4.0</td><td>0</td></tr><tr><td>13</td><td>105.6</td><td>0</td><td>2.0</td></tr><tr><td>14</td><td>108.6</td><td>3.0</td><td>0</td></tr><tr><td>15</td><td>105.6</td><td>0</td><td>3.0</td></tr><tr><td><strong>Total of 14 changes</strong></td><td>—</td><td>16.8</td><td>11.2</td></tr></tbody></table>\n</div>\n<p>Total gains of 16.8 and total losses of 11.2 give averages of 1.2 and 0.8, so RS = 1.5 and RSI = 60. The next two hypothetical prices give:</p>\n<ul><li><strong>Price 16 at 106.2, up 0.6:</strong> average gain = (1.2 × 13 + 0.6) ÷ 14 = 1.1571, average loss = 0.7429, RS ≈ 1.5577 and RSI ≈ 60.90.</li><li><strong>Price 17 at 105.2, down 1.0:</strong> average gain = 1.0745, average loss = 0.7612, RS ≈ 1.4115 and RSI ≈ 58.53.</li></ul>\n<p>If you used a simple average of the last 14 changes instead, price 16 would give an average gain of 1.1, an average loss of 0.8 and an RSI of about 57.89.</p>\n<h3 id=\"example_calculating_rsi_on_real_gold_prices\">Example: Calculating RSI On Real Gold Prices</h3>\n<p>After the first RSI value, each new candle only needs the two previous averages and the change on that candle. Take COMEX gold futures (GC) on the daily chart: the Sep 19, 2025 session closed at 3,705.8 with an average gain of 16.24 and an average loss of 7.01. The Sep 22, 2025 session closed at 3,775.1, a gain of 69.3:</p>\n<ul><li><strong>New average gain:</strong> (16.24 × 13 + 69.3) ÷ 14 = <strong>20.03</strong>.</li><li><strong>New average loss:</strong> (7.01 × 13 + 0) ÷ 14 = <strong>6.51</strong>, because price did not fall that session.</li><li><strong>RS and RSI:</strong> 20.03 ÷ 6.51 ≈ 3.08, so RSI ≈ 100 − 100 ÷ 4.08 ≈ <strong>75.5</strong> for that session.</li></ul>\n<p><strong>Data: GC=F daily candles from Yahoo Finance, retrieved on Nov 3, 2026, calculated with Wilder's smoothing. Past prices for illustration, not a trade recommendation. Broker XAU/USD differs slightly from the futures contract, so your RSI will not match exactly.</strong></p>\n<h2 id=\"how_to_use_rsi_overbought_and_oversold_at_7030_and_the_50_line\">How To Use RSI: Overbought And Oversold At 70/30 And The 50 Line</h2>\n<figure><img src=\"/assets/img/posts/media/2026/11/rsi-above-70-gold-kept-rising.webp\" alt=\"RSI indicator on the gold daily chart: RSI at or above 70 in 29 of 35 sessions in September and October 2025 while price rose from 3,592.2 to 4,359.4\" width=\"1920\" height=\"1080\" loading=\"lazy\" decoding=\"async\"><figcaption>RSI Above 70 For Weeks While Gold Kept Rising, D1</figcaption></figure>\n<figure><img src=\"/assets/img/posts/media/2026/11/rsi-below-30-gold-oversold-2026-2.webp\" alt=\"RSI below 30 on the gold daily chart in 2026: price was 6.29% higher 10 sessions after Mar 23 but 2.07% lower 10 sessions after 10 June\" width=\"1920\" height=\"1080\" loading=\"lazy\" decoding=\"async\"><figcaption>RSI Below 30 On Gold In 2026, D1</figcaption></figure>\n<p><strong>How to use RSI</strong> comes down to reading three levels, 70, 30 and 50, in the context of the trend. Most mistakes with RSI begin when a trader treats 70 as a sell button.</p>\n<h3 id=\"overbought_and_oversold_readings_are_not_sell_or_buy_orders\">Overbought And Oversold Readings Are Not Sell Or Buy Orders</h3>\n<p>According to StockCharts, Wilder considered RSI above 70 overbought and below 30 oversold. The MT5 documentation adds that RSI often forms tops or bottoms before price does. To see what the overbought and oversold zones mean, convert RSI back to RS with RSI ÷ (100 − RSI):</p>\n<div data-block=\"table\"><table><thead><tr><th>RSI Level</th><th>Matching RS</th><th>Meaning</th></tr></thead><tbody><tr><td>80</td><td>4.00</td><td>Average gain is 4 times the average loss</td></tr><tr><td>70</td><td>2.33</td><td>Average gain is about 2.33 times the average loss</td></tr><tr><td>60</td><td>1.50</td><td>The level from the formula example</td></tr><tr><td>50</td><td>1.00</td><td>Gains and losses are balanced</td></tr><tr><td>30</td><td>0.43</td><td>Average gain is about 43% of the average loss</td></tr><tr><td>20</td><td>0.25</td><td>Average gain is a quarter of the average loss</td></tr></tbody></table>\n</div>\n<p>There are three situations to tell apart:</p>\n<ul><li><strong>Sideways price:</strong> StockCharts notes that 70/30 tends to be more useful when price is moving within a range.</li><li><strong>Strong trend:</strong> RSI can stay overbought or oversold for many candles without price reversing.</li><li><strong>Different thresholds:</strong> 80/20 reduces the number of touches, and StockCharts notes that short-term traders sometimes pair them with a 2-period RSI.</li></ul>\n<p><strong>RSI touching 70 or 30 is a reason to look more closely, not an order to sell or buy.</strong></p>\n<h3 id=\"real_example_rsi_above_70_while_gold_kept_rising\">Real Example: RSI Above 70 While Gold Kept Rising</h3>\n<p>On Sep 2, 2025, RSI on the gold daily chart crossed above 70 at <strong>74.3</strong>, with a close of 3,592.2. In the 35 sessions from then until Oct 20, 2025, RSI was at or above 70 in <strong>29 sessions</strong>, peaking at 82.8 on Oct 8, while price rose to 4,359.4, <strong>21.36% higher</strong>. Selling the first time RSI crossed 70 would have meant standing against the whole rally.</p>\n<p>RSI only left the overbought zone for good when price actually fell: on Oct 21, 2025 gold lost <strong>5.74%</strong> and RSI dropped from 76.6 to 57.3. The signal of a change in direction came from the price drop, not from RSI already being high.</p>\n<h3 id=\"real_example_rsi_below_30_is_not_a_buy_order_either\">Real Example: RSI Below 30 Is Not A Buy Order Either</h3>\n<p>Three oversold readings on gold in 2026:</p>\n<ul><li><strong>Mar 23, 2026, RSI 27.7 at 4,407.3:</strong> 10 sessions later price was at 4,684.7, <strong>6.29% higher</strong>, although it was 2.29% lower at one point along the way.</li><li><strong>Jun 10, 2026, RSI 25.9 at 4,133.3:</strong> price bounced to 4,381.4 on Jun 17, then turned back. Ten sessions later it was at 4,047.6, <strong>2.07% lower</strong>, and 3.81% lower at the worst point.</li><li><strong>Jun 24, 2026, RSI 29.6 at 4,008.8:</strong> RSI fell below 30 again just 9 sessions after the previous reading, at a price 3.01% lower. This time price was 3.29% higher 10 sessions later.</li></ul>\n<p>Across two years of data (November 2024 to November 2026), the gold daily chart had <strong>17 entries into the 70/30 zones</strong> with a full 10 sessions of follow-up, and price moved in the reversal direction in only <strong>6</strong> of them. The zone above 70 accounted for 14 entries, of which 4 reversed. The gold H4 chart showed 52 reversals in 115 entries, and EUR/USD daily 9 in 14. Markets differ and the daily samples are small, so the numbers only show that 70/30 alone is not a trade signal.</p>\n<h3 id=\"the_50_line_and_rsi_ranges_in_trending_markets\">The 50 Line And RSI Ranges In Trending Markets</h3>\n<p>The 50 line is the centreline. RSI above 50 means the average gain is larger than the average loss, so RS is above 1. According to Constance Brown, as cited by StockCharts, the range RSI moves in also depends on the trend:</p>\n<ul><li><strong>Uptrend:</strong> RSI tends to stay between <strong>40 and 90</strong>, with 40–50 often acting as support.</li><li><strong>Downtrend:</strong> RSI tends to stay between <strong>10 and 60</strong>, with 50–60 often acting as resistance.</li></ul>\n<p>StockCharts illustrates this with the 14-day RSI of the US Dollar Index in 2009: during the downtrend, the 50–60 zone capped rebounds several times before RSI broke higher in December.</p>\n<p><strong>A real example on the gold daily chart:</strong> from Sep 10, 2026 to Oct 30, 2026, price fell 11.54% and RSI rose above 50 in only 1 of 37 sessions, peaking at 50.3 on Sep 18. Before that, a rebound on Sep 3 lifted RSI to 56.9, inside Constance Brown's 50–60 zone, before it turned lower. In the other direction, from Aug 20, 2025 to Oct 20, 2025 price rose 28.65% and RSI stayed above 50 in 42 of 43 sessions, with a low of 49.8. Both are clear trend periods chosen for illustration, not every market phase.</p>\n<h2 id=\"rsi_divergence_regular_hidden_and_how_to_confirm_it\">RSI Divergence: Regular, Hidden And How To Confirm It</h2>\n<figure><img src=\"/assets/img/posts/media/2026/11/bearish-rsi-divergence-gold-daily.webp\" alt=\"RSI divergence on the gold daily chart: the price high rose from 3,201.6 to 3,509.9 while RSI fell from 79.5 to 75.2, and price was 2.57% lower 10 sessions after confirmation\" width=\"1920\" height=\"1080\" loading=\"lazy\" decoding=\"async\"><figcaption>Bearish RSI Divergence On Gold, D1</figcaption></figure>\n<figure><img src=\"/assets/img/posts/media/2026/11/failed-rsi-divergence-eurusd-daily.webp\" alt=\"Failed RSI divergence on the EUR/USD daily chart: the price high rose from 1.1575 to 1.1635 while RSI fell from 75.8 to 66.0, yet price was 2.25% higher 10 sessions later\" width=\"1920\" height=\"1080\" loading=\"lazy\" decoding=\"async\"><figcaption>Bearish RSI Divergence That Failed On EUR/USD, D1</figcaption></figure>\n<p><strong>RSI divergence</strong> happens when price and the RSI line do not make new highs or lows in the same direction. For more cases, see our guide to <a href=\"/en/rsi-divergence-regular-vs-hidden-forex\">RSI divergence: regular vs hidden</a>.</p>\n<h3 id=\"how_do_regular_and_hidden_divergence_differ\">How Do Regular And Hidden Divergence Differ?</h3>\n<p>Compare two highs or two lows at the same points in time:</p>\n<div data-block=\"table\"><table><thead><tr><th>Divergence Type</th><th>Price</th><th>RSI</th><th>Common Reading</th></tr></thead><tbody><tr><td>Regular bearish</td><td>Higher high</td><td>Lower high</td><td>Buying momentum is fading</td></tr><tr><td>Regular bullish</td><td>Lower low</td><td>Higher low</td><td>Selling momentum is fading</td></tr><tr><td>Hidden bullish</td><td>Higher low</td><td>Lower low</td><td>The uptrend may continue</td></tr><tr><td>Hidden bearish</td><td>Lower high</td><td>Higher high</td><td>The downtrend may continue</td></tr></tbody></table>\n</div>\n<p>According to <a href=\"https://www.schwab.com/learn/story/using-chart-divergences-to-make-trading-decisions\">Charles Schwab's article on chart divergences</a>, divergence often appears before a trend reversal is confirmed. Naming conventions such as \"positive\" or \"negative\" divergence are not standardised, so identify it by the shape of the highs and lows.</p>\n<h3 id=\"why_rsi_divergence_is_only_a_warning_that_needs_price_confirmation\">Why RSI Divergence Is Only A Warning That Needs Price Confirmation</h3>\n<p><strong>RSI divergence</strong> is easy to misread in a strong trend. StockCharts shows the SPY ETF producing three bearish divergences while its uptrend carried on. You can look for confirmation through:</p>\n<ul><li><strong>Reversal candles:</strong> Charles Schwab suggests waiting for a suitable candlestick pattern, which you can look up with our <a href=\"/en/tools/candlestick-patterns\">candlestick patterns tool</a>.</li><li><strong>A break in structure:</strong> watch for price breaking support, resistance or the latest high or low in the direction the divergence suggests.</li><li><strong>Extreme context:</strong> StockCharts notes that divergence carries more weight after RSI has been overbought or oversold.</li></ul>\n<p>Divergence tells you momentum is changing, not when price will turn. Wait for price to confirm before you consider a trade.</p>\n<h3 id=\"real_example_the_same_divergence_two_different_outcomes\">Real Example: The Same Divergence, Two Different Outcomes</h3>\n<p><strong>Bearish divergence on the gold daily chart:</strong> on Apr 2, 2025 price made a high of 3,201.6 with RSI at 79.5. On Apr 22, 2025 price made a higher high at 3,509.9, but RSI reached only 75.2. The high was confirmed by five candles on Apr 29, when price closed at 3,333.6. Ten sessions later (May 13) price was at 3,247.8, <strong>2.57% lower</strong>, but it had been up to 3.44% higher in between, so a seller on confirmation still sat through a move against them.</p>\n<p><strong>Bearish divergence on the EUR/USD daily chart:</strong> on Apr 21, 2025 price made a high of 1.1575 with RSI at 75.8. On Jun 12, 2025 price made a higher high at 1.1635 with RSI at only 66.0, a wider RSI gap than in the gold example. Yet price did not fall: 10 sessions after the high was confirmed (Jun 19), it was at 1.1774, <strong>2.25% higher</strong>.</p>\n<p>Using the same rules (highs and lows with five candles on each side, and no more than 60 candles between the two extremes), two years of data gave 6 divergences on the gold daily chart with 3 correct, 38 on gold H4 with 18 correct, and 4 on EUR/USD daily with none correct. The daily samples are tiny, but they show that divergence is a reason to look harder, not to enter.</p>\n<p><strong>Data: Yahoo Finance (GC=F, EURUSD=X), retrieved on Nov 3, 2026, own calculations. Past results do not guarantee future results.</strong></p>\n<h2 id=\"how_to_add_rsi_on_mt5_and_adjust_the_settings_by_timeframe\">How To Add RSI On MT5 And Adjust The Settings By Timeframe</h2>\n<p><strong>Setting up RSI on MT5</strong> needs no external file: RSI is one of the Oscillators among the 38 indicators built into the desktop version. Follow five steps:</p>\n<ul><li><strong>Open the Navigator:</strong> press Ctrl+N, go to Indicators → Oscillators → Relative Strength Index, then double-click it or drag it onto the chart. You can also use Insert → Indicators.</li><li><strong>Set the Parameters:</strong> keep <strong>Period 14</strong> and Apply to: Close so it calculates from closing prices. Apply to offers nine options, and Style changes the line.</li><li><strong>Adjust the Levels:</strong> keep <strong>30 and 70</strong>, then click Add to include 50.</li><li><strong>Check Visualization:</strong> choose the timeframes on which RSI should appear.</li><li><strong>Save and edit:</strong> click OK. To change the settings later, open the <strong>Indicator List with Ctrl+I</strong>, select RSI and choose Properties.</li></ul>\n<p>Source: <a href=\"https://www.metatrader5.com/en/terminal/help/charts_analysis/indicators\">MetaTrader 5 guide to attaching technical indicators</a>.</p>\n<p><strong>Note:</strong> RSI on the current candle can change with the live price until the candle closes. Use closed candles when you log trades or compare two charts.</p>\n<p>MT4 also lets you add RSI through the Navigator or Insert → Indicators. Custom MT4 indicators do not run on MT5, as our <a href=\"/en/mt4-vs-mt5-differences\">MT4 vs MT5</a> comparison explains.</p>\n<h3 id=\"keep_rsi_14_or_change_the_period_by_timeframe\">Keep RSI 14 Or Change The Period By Timeframe?</h3>\n<p>Wilder recommended 14 periods, and the MT5 documentation notes that 9 and 25 are also popular. According to StockCharts, shorter periods are more sensitive and reach 70/30 more often. You can test four principles:</p>\n<ul><li><strong>Use 14 as the baseline:</strong> observe the default before changing it.</li><li><strong>Revisit the thresholds:</strong> with shorter periods, 80/20 may be worth testing.</li><li><strong>Separate by timeframe:</strong> the Visualization tab lets each RSI with a different period appear only on the timeframes you choose.</li><li><strong>Test on a demo:</strong> record results after costs in a journal before using real money.</li></ul>\n<p>A <a href=\"/en/what-is-scalping-strategies\">scalping</a> trader may want a more sensitive RSI, but trading more often also makes costs add up faster.</p>\n<h2 id=\"4_common_rsi_mistakes_from_picking_tops_to_ignoring_risk_management\">4 Common RSI Mistakes: From Picking Tops To Ignoring Risk Management</h2>\n<p><strong>Using RSI carefully</strong> means reading the indicator alongside the trend, price structure and the amount of risk you can accept.</p>\n<h3 id=\"picking_tops_and_bottoms_in_a_strong_trend\">Picking Tops And Bottoms In A Strong Trend</h3>\n<p>Selling as soon as RSI is above 70, or buying as soon as it is below 30, can put you against the trend: in the gold daily example above, RSI was at or above 70 in 29 of 35 sessions while price rose 21.36%. Treat the overbought and oversold zones as context and wait for price to confirm a change in direction.</p>\n<h3 id=\"using_rsi_on_its_own_as_a_trading_system\">Using RSI On Its Own As A Trading System</h3>\n<p>RSI is calculated only from price, so it cannot tell you whether a support zone will hold. StockCharts recommends combining indicators with other tools to reduce false signals. <strong>RSI divergence</strong> also needs checking against price highs and lows, support, resistance or candlestick patterns. Two indicators calculated from the same price and pointing the same way are not two independent pieces of evidence.</p>\n<h3 id=\"reading_rsi_on_a_low_timeframe_and_ignoring_the_higher_one\">Reading RSI On A Low Timeframe And Ignoring The Higher One</h3>\n<p>An oversold RSI on H1 may only reflect a short pullback while the D1 trend is still falling hard. StockCharts gives an example of filtering the trend with the 200-day SMA before reading an oversold RSI. Look one or two timeframes higher before judging the one you trade.</p>\n<h3 id=\"trading_rsi_signals_without_working_out_stop_loss_and_lot_size\">Trading RSI Signals Without Working Out Stop Loss And Lot Size</h3>\n<p>Suppose a <strong>1,000 USD</strong> account risks <strong>1% per trade</strong>, so the maximum loss is 10 USD under the <a href=\"/en/forex-money-management-1-percent-rule-lot-size\">1% money management rule</a>. With a 50 pip Stop Loss on EUR/USD and a <strong>hypothetical pip value</strong> of 10 USD per lot, 10 ÷ (50 × 10) = <strong>0.02 lot</strong>. You can check the result with the <a href=\"/en/tools/position-size-calculator\">position size calculator</a>.</p>\n<h2 id=\"frequently_asked_questions_faq_about_the_rsi_indicator\">Frequently Asked Questions (FAQ) About The RSI Indicator</h2>\n<div data-block=\"faq\"><details open><summary><h3 id=\"what_rsi_level_is_overbought_and_what_is_oversold\">What RSI Level Is Overbought And What Is Oversold?</h3>\n</summary><div data-role=\"answer\"><p>According to Wilder, <strong>above 70 is overbought and below 30 is oversold</strong>. The 80/20 levels reduce the number of touches, especially with a shorter RSI period. The overbought and oversold zones only describe momentum, so read them together with the trend and the 50 line.</p>\n</div>\n</details>\n<details><summary><h3 id=\"does_rsi_work_on_gold\">Does RSI Work On Gold?</h3>\n</summary><div data-role=\"answer\"><p>Yes. RSI uses the same formula for <strong>XAU/USD</strong> and <strong>EUR/USD</strong> when the input is the closing price, and each instrument's volatility affects how often it reaches 70/30. On two years of daily gold futures data, 17 entries into the 70/30 zones led to only 6 reversals after 10 sessions. No RSI setting has been shown to suit every gold chart, so test on a demo and keep your own journal.</p>\n</div>\n</details>\n<details><summary><h3 id=\"how_do_you_add_rsi_on_mt5_for_mobile\">How Do You Add RSI On MT5 For Mobile?</h3>\n</summary><div data-role=\"answer\"><p>On <strong>Android</strong>, tap Indicators in the top bar of the chart or in the circular menu, then choose Oscillators → Relative Strength Index. On <strong>iPhone</strong>, open Indicators and tap the chart window title to choose the indicator. After adding RSI on the MT5 mobile app, use the same Period and Apply to settings as on desktop.</p>\n</div>\n</details>\n<details><summary><h3 id=\"why_is_the_rsi_value_on_mt5_different_from_other_platforms\">Why Is The RSI Value On MT5 Different From Other Platforms?</h3>\n</summary><div data-role=\"answer\"><p>Differences can come from the averaging method, the length of historical data, the price feed or the candle closing time. The hypothetical example above shows two averaging methods differing by about <strong>three points</strong>. Compare the same symbol, the same timeframe and the same closed candle.</p>\n</div>\n</details>\n<details><summary><h3 id=\"should_you_combine_rsi_with_macd\">Should You Combine RSI With MACD?</h3>\n</summary><div data-role=\"answer\"><p>You can, but <strong>two indicators calculated from price</strong> are not two independent confirmations. RSI uses changes in closing prices, while MACD uses moving averages of price. Also look at price structure, support, resistance and the higher-timeframe trend, and test any combination on a demo first.</p>\n</div>\n</details>\n</div>\n<h2 id=\"conclusion\">Conclusion</h2>\n<p>Understanding <strong>what the RSI indicator is</strong> helps you treat it as a measure of momentum. When you apply <strong>how to use RSI</strong> and read <strong>RSI divergence</strong>, consider the 70, 30 and 50 levels together with the higher-timeframe trend and confirmation from price.</p>\n<p><strong>A hypothetical cost example:</strong> 20 trades a month × 0.10 lot of EUR/USD × a 1 pip spread × 10 USD per pip for 1 lot = <strong>20 USD</strong>, before commission and swap. You can compare per-lot rebates in the <a href=\"/en/broker\">forex rebate table by broker</a>. BackComTrader is an independent introducing broker (IB/affiliate) of these brokers; rebates are paid from the commission the broker pays BackComTrader — see the <a href=\"/en/risk-disclaimer\">risk disclaimer</a>.</p>\n<blockquote><p><strong>Disclaimer:</strong> This content is compiled for information only and is not investment advice or a trading recommendation. RSI and divergence do not guarantee results. The 15-price RSI calculation and the lot calculation use hypothetical figures, while the gold and EUR/USD charts use past prices.</p>\n</blockquote>\n<aside data-block=\"top-brokers\" aria-label=\"Top Trusted Forex Brokers 2026\"><p data-role=\"badge\">★ Recommended</p>\n<p data-role=\"title\">Top Trusted Forex Brokers 2026</p>\n<ul><li><a href=\"https://go.backcom.io/exness\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/01/exness.webp\" alt=\"Exness\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Exness</strong><span data-role=\"rating\">4.9</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://go.backcom.io/xm\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/12/xm.webp\" alt=\"XM\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>XM</strong><span data-role=\"rating\">4.8</span><span data-role=\"label\">90% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://go.backcom.io/hfm\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/05/hfm.webp\" alt=\"HFM\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>HFM</strong><span data-role=\"rating\">4.7</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://go.backcom.io/vantage\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/03/idQAXq_VIl_logos.webp\" alt=\"Vantage\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Vantage</strong><span data-role=\"rating\">4.6</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://ic.com/?camp=95095\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/08/ICMarkets.webp\" alt=\"IC Markets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>IC Markets</strong><span data-role=\"rating\">4.6</span><span data-role=\"label\">$4 / lot Rebate</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://vtm.pro/la5-com/vi/0kpZyuRX\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/04/vtmarkets.webp\" alt=\"VTMarkets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>VTMarkets</strong><span data-role=\"rating\">4.5</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://go.backcom.io/ecmarkets\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/04/ec-markets.webp\" alt=\"ECMarkets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>ECMarkets</strong><span data-role=\"rating\">4.4</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://ultgo.com/la-com/ENGLISH/BX0KiiF3\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/12/ultima.webp\" alt=\"Ultima\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Ultima</strong><span data-role=\"rating\">4.4</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li></ul>\n</aside>",
+ "faq": [
+  {
+   "q": "What RSI Level Is Overbought And What Is Oversold?",
+   "a": "According to Wilder, above 70 is overbought and below 30 is oversold. The 80/20 levels reduce the number of touches, especially with a shorter RSI period. The overbought and oversold zones only describe momentum, so read them together with the trend and the 50 line."
+  },
+  {
+   "q": "Does RSI Work On Gold?",
+   "a": "Yes. RSI uses the same formula for XAU/USD and EUR/USD when the input is the closing price, and each instrument's volatility affects how often it reaches 70/30. On two years of daily gold futures data, 17 entries into the 70/30 zones led to only 6 reversals after 10 sessions. No RSI setting has been shown to suit every gold chart, so test on a demo and keep your own journal."
+  },
+  {
+   "q": "How Do You Add RSI On MT5 For Mobile?",
+   "a": "On Android, tap Indicators in the top bar of the chart or in the circular menu, then choose Oscillators → Relative Strength Index. On iPhone, open Indicators and tap the chart window title to choose the indicator. After adding RSI on the MT5 mobile app, use the same Period and Apply to settings as on desktop."
+  },
+  {
+   "q": "Why Is The RSI Value On MT5 Different From Other Platforms?",
+   "a": "Differences can come from the averaging method, the length of historical data, the price feed or the candle closing time. The hypothetical example above shows two averaging methods differing by about three points. Compare the same symbol, the same timeframe and the same closed candle."
+  },
+  {
+   "q": "Should You Combine RSI With MACD?",
+   "a": "You can, but two indicators calculated from price are not two independent confirmations. RSI uses changes in closing prices, while MACD uses moving averages of price. Also look at price structure, support, resistance and the higher-timeframe trend, and test any combination on a demo first."
+  }
+ ],
+ "related": [
+  "support-and-resistance-identify-zones",
+  "price-gap-forex-weekend-gap",
+  "ichimoku-cloud-explained-how-to-read"
+ ],
+ "alternates": {
+  "vi": "/vi/chi-bao-rsi-la-gi-cach-dung",
+  "en": "/en/rsi-indicator-how-to-use-rsi"
+ },
+ "blocks": [
+  "faq",
+  "table",
+  "top-brokers"
+ ],
+ "source": "https://backcom.io/en/rsi-indicator-how-to-use-rsi",
+ "listReadingMinutes": 17,
+ "images": [
+  "/assets/img/posts/media/2026/11/rsi-above-70-gold-kept-rising.webp",
+  "/assets/img/posts/media/2026/11/rsi-below-30-gold-oversold-2026-2.webp",
+  "/assets/img/posts/media/2026/11/bearish-rsi-divergence-gold-daily.webp",
+  "/assets/img/posts/media/2026/11/failed-rsi-divergence-eurusd-daily.webp",
+  "/assets/img/posts/uploads/2026/01/exness.webp",
+  "/assets/img/posts/uploads/2025/12/xm.webp",
+  "/assets/img/posts/uploads/2025/05/hfm.webp",
+  "/assets/img/posts/uploads/2026/03/idQAXq_VIl_logos.webp",
+  "/assets/img/posts/uploads/2026/08/ICMarkets.webp",
+  "/assets/img/posts/uploads/2026/04/vtmarkets.webp",
+  "/assets/img/posts/uploads/2026/04/ec-markets.webp",
+  "/assets/img/posts/uploads/2025/12/ultima.webp"
+ ]
+}

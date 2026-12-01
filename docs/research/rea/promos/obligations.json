@@ -1,0 +1,542 @@
+[
+ {
+  "id": "PROMO-01",
+  "title": "Turbo top bar #ldtb on every promo page: markup, VI/EN copy, link to /{lang}/exness-turbo; close sets html.ldtb-off + localStorage bc_turbo_bar_until=now+7d; head script hides when stored value>now or now>2027-04-28T23:59:59Z",
+  "layer": "persistence",
+  "family": "global-bar",
+  "location": "inline <head> script + #ldtb inline script",
+  "evs": [
+   "ev_13715ad0785e7fd67d1cc96156f619ea6227689ac041b9ca74835b0ebb106b4a",
+   "ev_c2c7ac05288c3d64ae93845faec9bbea2af53870446af0c6ded93e5d3d54ab57"
+  ],
+  "cases": [
+   "positive",
+   "negative"
+  ],
+  "orig": "runtime"
+ },
+ {
+  "id": "PROMO-02",
+  "title": "Turbo top bar responsive + motion: <=860px short text and no separator; <=600px hide \"Xem Chi Tiết\"; ldtb-sweep 1.9s cubic-bezier(.16,1,.3,1) .7s; hidden under prefers-reduced-motion",
+  "layer": "application",
+  "family": "global-bar",
+  "location": "CSS 2ftkn0e7o9pl6.css",
+  "evs": [
+   "ev_b8b497ce1557b1767516b76892ff5ca3fa13daa86538f46fcac913668547e80d",
+   "ev_13715ad0785e7fd67d1cc96156f619ea6227689ac041b9ca74835b0ebb106b4a"
+  ],
+  "cases": [
+   "positive"
+  ],
+  "orig": "runtime"
+ },
+ {
+  "id": "PROMO-03",
+  "title": "Turbo tiers: <=60s +5%, <=120 +4%, <=180 +3%, <=240 +2%, <=300 +1%, >=301 none; turboTierFor null for NaN/negative/>300",
+  "layer": "application",
+  "family": "turbo-logic",
+  "location": "chunk 0a8czr9l5p4b8.js module 46519",
+  "evs": [
+   "ev_c2c7ac05288c3d64ae93845faec9bbea2af53870446af0c6ded93e5d3d54ab57",
+   "ev_0c4929b7f2237237c554f22a180fcdee4190459f0dc6832e43e7aa147ee09e13"
+  ],
+  "cases": [
+   "positive",
+   "negative",
+   "malformed"
+  ],
+  "orig": "static"
+ },
+ {
+  "id": "PROMO-04",
+  "title": "turboEstimate(lots,rate,pct): rebate=max(0,lots)*max(0,rate); bonus=rebate*max(0,pct)/100; total=rebate+bonus; usd() = \"$\"+toLocaleString(\"en-US\", 2 decimals)",
+  "layer": "application",
+  "family": "turbo-logic",
+  "location": "module 46519",
+  "evs": [
+   "ev_c2c7ac05288c3d64ae93845faec9bbea2af53870446af0c6ded93e5d3d54ab57",
+   "ev_0c4929b7f2237237c554f22a180fcdee4190459f0dc6832e43e7aa147ee09e13",
+   "ev_92465a46d4766c7d28f1ec46fbae2fd9a1050e610f93ebeb6258d625fe062862"
+  ],
+  "cases": [
+   "positive",
+   "negative"
+  ],
+  "orig": "static"
+ },
+ {
+  "id": "PROMO-05",
+  "title": "Turbo calculator UI: range #tb-lots 1..300 step 1 default 20 with output \"N lot(s)\"; account buttons std/pro/raw (aria-pressed, default std); 5 hold-tier buttons (default <=60s); outputs rebate + account badge, \"+$bonus / tháng|month\" with +pct%, total; aria-live polite",
+  "layer": "application",
+  "family": "turbo-calculator",
+  "location": "module 78273 TurboCalculator",
+  "evs": [
+   "ev_0c4929b7f2237237c554f22a180fcdee4190459f0dc6832e43e7aa147ee09e13",
+   "ev_92465a46d4766c7d28f1ec46fbae2fd9a1050e610f93ebeb6258d625fe062862",
+   "ev_c2c7ac05288c3d64ae93845faec9bbea2af53870446af0c6ded93e5d3d54ab57"
+  ],
+  "cases": [
+   "positive",
+   "negative"
+  ],
+  "orig": "runtime"
+ },
+ {
+  "id": "PROMO-06",
+  "title": "Turbo commission rates are server data {std:7.96, pro:3.47, raw:3, liveAt} from the Exness live table, refreshed every 15 min (ISR); VI liveAt \"HH:MM DD/MM/YYYY\" (VN time), EN \"HH:MM UTC, D Mon YYYY\"; no client fetch",
+  "layer": "protocol",
+  "family": "turbo-data",
+  "location": "RSC props of TurboCalculator",
+  "evs": [
+   "ev_0c4929b7f2237237c554f22a180fcdee4190459f0dc6832e43e7aa147ee09e13",
+   "ev_92465a46d4766c7d28f1ec46fbae2fd9a1050e610f93ebeb6258d625fe062862",
+   "ev_cf918a73fced8c440bcccb58f0b7574d0cc6445a9b1be0f3ee3ed0d493702017"
+  ],
+  "cases": [
+   "positive"
+  ],
+  "orig": "external"
+ },
+ {
+  "id": "PROMO-07",
+  "title": "Turbo countdown: turboPeriod soon(<2026-10-31T17:00Z)/live/ended(>2027-04-28T23:59:59Z); live month in UTC+7, first period clamped to 11/2026; target = last second of the VN month capped at program end; 1s tick; SSR placeholders \"--\"; VI/EN labels with zero-padded {m}",
+  "layer": "runtime",
+  "family": "turbo-countdown",
+  "location": "module 95999 TurboCountdown + 46519",
+  "evs": [
+   "ev_c2c7ac05288c3d64ae93845faec9bbea2af53870446af0c6ded93e5d3d54ab57",
+   "ev_0c4929b7f2237237c554f22a180fcdee4190459f0dc6832e43e7aa147ee09e13",
+   "ev_92465a46d4766c7d28f1ec46fbae2fd9a1050e610f93ebeb6258d625fe062862"
+  ],
+  "cases": [
+   "positive",
+   "negative"
+  ],
+  "orig": "runtime"
+ },
+ {
+  "id": "PROMO-08",
+  "title": "Turbo boost gauge SVG geometry and centre readout (viewBox 0 0 260 186, centre 130,124, angle 150+240*s/360, 36 segments, 37 ticks, labels 60..300, needle r78..r114, +pct% / 0% Hết Turbo, m:ss · row, 5 pills, glow opacity pct/5)",
+  "layer": "application",
+  "family": "turbo-gauge",
+  "location": "module 96880 TurboBoostGauge",
+  "evs": [
+   "ev_c2c7ac05288c3d64ae93845faec9bbea2af53870446af0c6ded93e5d3d54ab57",
+   "ev_0c4929b7f2237237c554f22a180fcdee4190459f0dc6832e43e7aa147ee09e13",
+   "ev_92465a46d4766c7d28f1ec46fbae2fd9a1050e610f93ebeb6258d625fe062862"
+  ],
+  "cases": [
+   "positive"
+  ],
+  "orig": "static"
+ },
+ {
+  "id": "PROMO-09",
+  "title": "Turbo gauge motion: IntersectionObserver .6 once -> 0(220ms) ->352(1250ms) ->343/352/345(70ms each) -> gear seconds(950ms back-ease); gear click -> 650ms to [45,90,150,210,270][i]; Nhấn Ga/Rev It replays; reduced-motion jumps; example sentence",
+  "layer": "runtime",
+  "family": "turbo-gauge",
+  "location": "module 96880",
+  "evs": [
+   "ev_0c4929b7f2237237c554f22a180fcdee4190459f0dc6832e43e7aa147ee09e13",
+   "ev_92465a46d4766c7d28f1ec46fbae2fd9a1050e610f93ebeb6258d625fe062862"
+  ],
+  "cases": [
+   "positive",
+   "cancellation"
+  ],
+  "orig": "runtime"
+ },
+ {
+  "id": "PROMO-10",
+  "title": "Turbo join tabs fresh/have: initial from location.hash (#dang-ky|#chuyen-doi-tac VI, #sign-up|#switch-partner EN), default fresh; click -> history.replaceState hash; ArrowLeft/Right toggle, Home=fresh, End=have, focus follows; roving tabindex; hashchange re-sync",
+  "layer": "application",
+  "family": "turbo-join",
+  "location": "module 75373 TurboJoin",
+  "evs": [
+   "ev_0c4929b7f2237237c554f22a180fcdee4190459f0dc6832e43e7aa147ee09e13",
+   "ev_92465a46d4766c7d28f1ec46fbae2fd9a1050e610f93ebeb6258d625fe062862",
+   "ev_b8b497ce1557b1767516b76892ff5ca3fa13daa86538f46fcac913668547e80d"
+  ],
+  "cases": [
+   "positive",
+   "negative"
+  ],
+  "orig": "runtime"
+ },
+ {
+  "id": "PROMO-11",
+  "title": "Turbo copy chips [data-copy]: delegated click; clipboard.writeText with textarea+execCommand fallback; .is-done 1600 ms, ignored while done",
+  "layer": "application",
+  "family": "turbo-join",
+  "location": "module 75373 + 9752 copyText",
+  "evs": [
+   "ev_0c4929b7f2237237c554f22a180fcdee4190459f0dc6832e43e7aa147ee09e13",
+   "ev_92465a46d4766c7d28f1ec46fbae2fd9a1050e610f93ebeb6258d625fe062862"
+  ],
+  "cases": [
+   "positive",
+   "negative"
+  ],
+  "orig": "runtime"
+ },
+ {
+  "id": "PROMO-12",
+  "title": "Turbo video modal: native dialog showModal; youtube-nocookie iframe mounted only while open; backdrop/close/Esc close; iframe unmounted on close",
+  "layer": "application",
+  "family": "turbo-join",
+  "location": "module 75373",
+  "evs": [
+   "ev_92465a46d4766c7d28f1ec46fbae2fd9a1050e610f93ebeb6258d625fe062862"
+  ],
+  "cases": [
+   "positive",
+   "teardown"
+  ],
+  "orig": "runtime"
+ },
+ {
+  "id": "PROMO-13",
+  "title": "Turbo leaderboard: hourly server data; period label; \"N tài khoản có thưởng · Cập nhật HH:MM DD/MM/YYYY\"; top-10 + details \"Xem Hạng 11–N\"; masked account, trades<=5m, lots 2dp, est reward $ 2dp, sorted by reward desc",
+  "layer": "protocol",
+  "family": "turbo-leaderboard",
+  "location": "server-rendered table",
+  "evs": [
+   "ev_0c4929b7f2237237c554f22a180fcdee4190459f0dc6832e43e7aa147ee09e13",
+   "ev_c2c7ac05288c3d64ae93845faec9bbea2af53870446af0c6ded93e5d3d54ab57"
+  ],
+  "cases": [
+   "positive"
+  ],
+  "orig": "external"
+ },
+ {
+  "id": "PROMO-14",
+  "title": "Native details accordions on promo pages: first FAQ open, independent items",
+  "layer": "application",
+  "family": "accordion",
+  "location": "server HTML",
+  "evs": [
+   "ev_a417847ed044e6619792cef16b664b6145a64865176a01075f8c9920611d5c42",
+   "ev_989b10db69fea5dd62949d741b11758e2067cf17eae04b77c35e21224abbc186",
+   "ev_9e6e555336d2eb3d771fc8c357b5946042047c698f62f67f182022b6c4b988b1",
+   "ev_6932dff4ab85d48a08756f1c7ab98149a10af7a15791dec1203cf1dd9fa4daaf"
+  ],
+  "cases": [
+   "positive"
+  ],
+  "orig": "runtime"
+ },
+ {
+  "id": "PROMO-15",
+  "title": "XM Lucky Draw countdown phases before/running/ended (2026-10-01T00:00+07:00 .. 2026-10-31T23:59:59+07:00), zero-padded cells, interval cleared on end, ended boxes opacity .45",
+  "layer": "runtime",
+  "family": "lucky-draw",
+  "location": "inline script #bc-ld-js",
+  "evs": [
+   "ev_19a18c14fa2c5656c940288a9931f6db4b717282bb0f299db6667e1ac22e21c7",
+   "ev_d2bf6cae6c6b017aaa4c1802604594e03c4fefa2e4831311ba39b50ea9fb87a9",
+   "ev_c5cc6749f48061a8f9199dbc6dd8ed6e21695949352da18c2aefbfe9c9f7e4c8"
+  ],
+  "cases": [
+   "positive",
+   "negative"
+  ],
+  "orig": "runtime"
+ },
+ {
+  "id": "PROMO-16",
+  "title": "XM Lucky Draw join tabs are CSS-only radios (#ldjoin1 default, #ldjoin2), no JS listeners",
+  "layer": "application",
+  "family": "lucky-draw",
+  "location": "CSS 0lux2klsmsnyd.css",
+  "evs": [
+   "ev_19a18c14fa2c5656c940288a9931f6db4b717282bb0f299db6667e1ac22e21c7"
+  ],
+  "cases": [
+   "positive"
+  ],
+  "orig": "runtime"
+ },
+ {
+  "id": "PROMO-17",
+  "title": "XM Lucky Draw copy BCGLOBAL: clipboard.writeText -> .is-ok 1800 ms; rejection silent; execCommand fallback only without clipboard API",
+  "layer": "application",
+  "family": "lucky-draw",
+  "location": "inline script #bc-ld-js",
+  "evs": [
+   "ev_19a18c14fa2c5656c940288a9931f6db4b717282bb0f299db6667e1ac22e21c7",
+   "ev_69287b3839e3b0cc2c97d730771661dd5001e941401b49001c4bedf329ecbbe4"
+  ],
+  "cases": [
+   "positive",
+   "negative"
+  ],
+  "orig": "runtime"
+ },
+ {
+  "id": "PROMO-18",
+  "title": "XM Lucky Draw video lightbox #ld-vbox: lazy iframe (src about:blank, data-src) never loads on source; overflow lock; data-vclose/Escape close",
+  "layer": "application",
+  "family": "lucky-draw",
+  "location": "inline script #bc-ld-js",
+  "evs": [
+   "ev_19a18c14fa2c5656c940288a9931f6db4b717282bb0f299db6667e1ac22e21c7"
+  ],
+  "cases": [
+   "positive",
+   "teardown"
+  ],
+  "orig": "runtime"
+ },
+ {
+  "id": "PROMO-19",
+  "title": "XM Lucky Draw mechanics content: 5 x $100 random draw from XM eligible list; 4 required conditions; no on-page draw/leaderboard",
+  "layer": "application",
+  "family": "lucky-draw",
+  "location": "page content",
+  "evs": [
+   "ev_19a18c14fa2c5656c940288a9931f6db4b717282bb0f299db6667e1ac22e21c7",
+   "ev_d2bf6cae6c6b017aaa4c1802604594e03c4fefa2e4831311ba39b50ea9fb87a9",
+   "ev_b1f0f59096247dbbd50a2b796cf0ae96eb66c8270e8af7c5a3e95b1503fda2b9"
+  ],
+  "cases": [
+   "positive",
+   "negative"
+  ],
+  "orig": "static"
+ },
+ {
+  "id": "PROMO-20",
+  "title": "Legacy .bc-elx content scripts executed exactly once (window.__bcElxParsed)",
+  "layer": "runtime",
+  "family": "lucky-draw",
+  "location": "chunk 0m8nmpi5wemqo.js module 23535 ElementorRuntime",
+  "evs": [
+   "ev_19a18c14fa2c5656c940288a9931f6db4b717282bb0f299db6667e1ac22e21c7"
+  ],
+  "cases": [
+   "positive"
+  ],
+  "orig": "static"
+ },
+ {
+  "id": "PROMO-21",
+  "title": "LamboEA feature tabs terminal/tracker/accounts with ArrowLeft/Right wrap + Home/End",
+  "layer": "application",
+  "family": "lamboea",
+  "location": "chunk 09jkxcbyl-5dt.js module 41968 LamboFeatures",
+  "evs": [
+   "ev_a417847ed044e6619792cef16b664b6145a64865176a01075f8c9920611d5c42",
+   "ev_34a0b58c6dc9d50327ccbfbcb14332957b2241d277dd75f568b7395c35b195a6"
+  ],
+  "cases": [
+   "positive"
+  ],
+  "orig": "runtime"
+ },
+ {
+  "id": "PROMO-22",
+  "title": "LamboEA agent 5-step vertical tablist (Arrow keys wrap, Home/End), stacked images 200ms fade, alt only on active",
+  "layer": "application",
+  "family": "lamboea",
+  "location": "module 98347 LamboAgent",
+  "evs": [
+   "ev_a417847ed044e6619792cef16b664b6145a64865176a01075f8c9920611d5c42",
+   "ev_34a0b58c6dc9d50327ccbfbcb14332957b2241d277dd75f568b7395c35b195a6"
+  ],
+  "cases": [
+   "positive"
+  ],
+  "orig": "runtime"
+ },
+ {
+  "id": "PROMO-23",
+  "title": "LamboEA hub content/data: download URL, version/size line, bot library cards with status badges, JSON-LD SoftwareApplication, support links",
+  "layer": "application",
+  "family": "lamboea",
+  "location": "server HTML",
+  "evs": [
+   "ev_a417847ed044e6619792cef16b664b6145a64865176a01075f8c9920611d5c42",
+   "ev_d5d293c7bdddc400f481e36e7bae2935dcd975c3008dfdb50ef69f8523ab6a2d"
+  ],
+  "cases": [
+   "positive"
+  ],
+  "orig": "static"
+ },
+ {
+  "id": "PROMO-24",
+  "title": "EA detail template (5 bots) with risk details, version log, requirements, other-bots list; no performance stats or charts on web",
+  "layer": "application",
+  "family": "ea-pages",
+  "location": "server HTML",
+  "evs": [
+   "ev_6932dff4ab85d48a08756f1c7ab98149a10af7a15791dec1203cf1dd9fa4daaf",
+   "ev_296edbd9b6765eda7598e64ce74557eb60ce875c76753f4f7c6633e793e65c09",
+   "ev_2b408450571e9b69059eee89f1c260e38f342269411fec616ef795384201a72c",
+   "ev_5ea10a6365aa0396d780fcb2a2861f7d7a30783154b33c3884c3e2284ceec8b0"
+  ],
+  "cases": [
+   "positive",
+   "negative"
+  ],
+  "orig": "static"
+ },
+ {
+  "id": "PROMO-25",
+  "title": "Bonus hub: stats 2/2, live cards, explainer, ended list (VI 3, EN 1)",
+  "layer": "application",
+  "family": "bonus-hub",
+  "location": "server HTML",
+  "evs": [
+   "ev_df59aa594475e7742ce86ba133687a68badc84d9ed39d65d6e203b3ffeeb90c2",
+   "ev_0047749f877965d62b1c1a9bc3cda67d8f080cfa9aa71c895780980fe302c3cc"
+  ],
+  "cases": [
+   "positive"
+  ],
+  "orig": "static"
+ },
+ {
+  "id": "PROMO-26",
+  "title": "Bonus detail template incl. ended-state banner and \"Ưu Đãi Khác\" excluding self",
+  "layer": "application",
+  "family": "bonus-detail",
+  "location": "server HTML",
+  "evs": [
+   "ev_989b10db69fea5dd62949d741b11758e2067cf17eae04b77c35e21224abbc186",
+   "ev_9e6e555336d2eb3d771fc8c357b5946042047c698f62f67f182022b6c4b988b1",
+   "ev_83297dac5bb8030623cb849e6f1503c191dc8931b829024b9a31db0a55815f1e",
+   "ev_b1f0f59096247dbbd50a2b796cf0ae96eb66c8270e8af7c5a3e95b1503fda2b9",
+   "ev_5957e38e16bca98f232dd81b2443fe5fe353085a05bc21d37938e2343faad5ac"
+  ],
+  "cases": [
+   "positive",
+   "negative"
+  ],
+  "orig": "static"
+ },
+ {
+  "id": "PROMO-27",
+  "title": "Bonus detail mobile bar #bnp-mbar (<1024px): fixed bottom CTA, html padding-bottom 104px, risk bar hidden, support bubble raised",
+  "layer": "application",
+  "family": "bonus-detail",
+  "location": "CSS 2ftkn0e7o9pl6.css",
+  "evs": [
+   "ev_17e9e27c2887718019abba3b964ac754d6c4677e4f6e77f2c7a532c47aa2c034"
+  ],
+  "cases": [
+   "positive"
+  ],
+  "orig": "runtime"
+ },
+ {
+  "id": "PROMO-28",
+  "title": "Vantage X3 registration = external Google Form link; no on-site form; VC formulas",
+  "layer": "protocol",
+  "family": "bonus-detail",
+  "location": "server HTML",
+  "evs": [
+   "ev_989b10db69fea5dd62949d741b11758e2067cf17eae04b77c35e21224abbc186",
+   "ev_17e9e27c2887718019abba3b964ac754d6c4677e4f6e77f2c7a532c47aa2c034"
+  ],
+  "cases": [
+   "positive"
+  ],
+  "orig": "static"
+ },
+ {
+  "id": "PROMO-29",
+  "title": "XM ticket cashback tables and examples (ended program)",
+  "layer": "application",
+  "family": "bonus-detail",
+  "location": "server HTML",
+  "evs": [
+   "ev_9e6e555336d2eb3d771fc8c357b5946042047c698f62f67f182022b6c4b988b1"
+  ],
+  "cases": [
+   "positive"
+  ],
+  "orig": "static"
+ },
+ {
+  "id": "PROMO-30",
+  "title": "okx-bot hero with CTA href=\"#\"",
+  "layer": "application",
+  "family": "misc",
+  "location": "server HTML",
+  "evs": [
+   "ev_ac36ecf68edf4100b0cce3bf5e5be112a40c69cff0bfaef74525f5f37b493ea2"
+  ],
+  "cases": [
+   "positive"
+  ],
+  "orig": "static"
+ },
+ {
+  "id": "PROMO-31",
+  "title": "su-kien-san (VI only): 5 event cards, absolute links, no pagination",
+  "layer": "application",
+  "family": "misc",
+  "location": "server HTML",
+  "evs": [
+   "ev_d596f03dff751c1eb920e576028d0ec000b0ebad3a91aed53553fec63c33e781"
+  ],
+  "cases": [
+   "positive"
+  ],
+  "orig": "static"
+ },
+ {
+  "id": "PROMO-32",
+  "title": "No application API on promo pages (document GETs, Cloudflare trace/challenge, GA, YouTube only)",
+  "layer": "protocol",
+  "family": "network",
+  "location": "HAR + scenario network events",
+  "evs": [
+   "ev_cf918a73fced8c440bcccb58f0b7574d0cc6445a9b1be0f3ee3ed0d493702017",
+   "ev_9eb21732ccdee646d06d87110b450acb295eefeaa69a10a914d425544eebf0b1",
+   "ev_3433244d5f146e1c47789b49bc5336d63ed85c0f037717755dad72ee26e79cab",
+   "ev_99f1605c255a58cdf84abbaa7ab801ebaf776e4c4989ee4dbcebc2074d203b44",
+   "ev_bcaf09292b8378309b582e12b8263b6baef235278582b6df4b52ae97b8ca87fb",
+   "ev_f0e7bfa21b0c776b3e1ca3235faa77eda7be61c3e5e084eacc511ff66803c5f4"
+  ],
+  "cases": [
+   "positive",
+   "negative"
+  ],
+  "orig": "external"
+ },
+ {
+  "id": "PROMO-33",
+  "title": "Dependency on T0 globals: disclaimer dialog #bcdc (bc_disc_v1, 30 days) blocks interaction until dismissed; risk bar #bc-rb (bc_riskbar_v1)",
+  "layer": "persistence",
+  "family": "global-dependency",
+  "location": "inline scripts (T0)",
+  "evs": [
+   "ev_13715ad0785e7fd67d1cc96156f619ea6227689ac041b9ca74835b0ebb106b4a",
+   "ev_0c4929b7f2237237c554f22a180fcdee4190459f0dc6832e43e7aa147ee09e13"
+  ],
+  "cases": [
+   "positive"
+  ],
+  "orig": "runtime"
+ },
+ {
+  "id": "PROMO-34",
+  "title": "Locale parity VI/EN for every EN route; EN labels for countdown, gauge, calculator, tab anchors",
+  "layer": "application",
+  "family": "i18n",
+  "location": "RSC props per locale",
+  "evs": [
+   "ev_92465a46d4766c7d28f1ec46fbae2fd9a1050e610f93ebeb6258d625fe062862",
+   "ev_d2bf6cae6c6b017aaa4c1802604594e03c4fefa2e4831311ba39b50ea9fb87a9",
+   "ev_d5d293c7bdddc400f481e36e7bae2935dcd975c3008dfdb50ef69f8523ab6a2d",
+   "ev_0047749f877965d62b1c1a9bc3cda67d8f080cfa9aa71c895780980fe302c3cc"
+  ],
+  "cases": [
+   "positive"
+  ],
+  "orig": "static"
+ }
+]

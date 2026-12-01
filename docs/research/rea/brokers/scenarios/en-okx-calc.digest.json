@@ -1,0 +1,156 @@
+{
+ "evidence_id": "ev_ac8b03066fcd32adb70f88ee91e6240cdc98cb1fb68b599eb1b9b9a0ca14b2a3",
+ "steps": [
+  {
+   "i": 0,
+   "id": "scenario_start",
+   "action": "goto_start",
+   "outcome": "completed",
+   "ms": 1330,
+   "url": "https://backcom.io/en/exchange/okx",
+   "hits": [
+    "- listitem: 20% from OKX · hourly",
+    "- listitem: 30% from Backcom.io · every Monday",
+    "- text: \"Every trade on OKX costs a fee. Sign up with the Backcom.io code and 50% of those fees comes back to you: 20% from OKX hourly + 30% from Backcom.io every Monday. Referral code: VIPBACKCOM. Rates updated\"",
+    "- button \"$1M\" [pressed]",
+    "- button \"0.05%\" [pressed]",
+    "- paragraph: Fees you pay $500 / month",
+    "- paragraph: Your rebate",
+    "- paragraph: $250 / month",
+    "- listitem: 20% from OKX · hourly $100",
+    "- listitem: 30% from Backcom.io · every Monday $150",
+    "- listitem: Per year $3,000",
+    "- paragraph: Rebate rates and payout schedule from the Backcom App."
+   ]
+  },
+  {
+   "i": 1,
+   "id": "wait-calc",
+   "action": "wait_for",
+   "outcome": "completed",
+   "ms": 151,
+   "url": "https://backcom.io/en/exchange/okx",
+   "hits": [
+    "- listitem: 20% from OKX · hourly",
+    "- listitem: 30% from Backcom.io · every Monday",
+    "- text: \"Every trade on OKX costs a fee. Sign up with the Backcom.io code and 50% of those fees comes back to you: 20% from OKX hourly + 30% from Backcom.io every Monday. Referral code: VIPBACKCOM. Rates updated\"",
+    "- button \"$1M\" [pressed]",
+    "- button \"0.05%\" [pressed]",
+    "- paragraph: Fees you pay $500 / month",
+    "- paragraph: Your rebate",
+    "- paragraph: $250 / month",
+    "- listitem: 20% from OKX · hourly $100",
+    "- listitem: 30% from Backcom.io · every Monday $150",
+    "- listitem: Per year $3,000",
+    "- paragraph: Rebate rates and payout schedule from the Backcom App."
+   ]
+  },
+  {
+   "i": 2,
+   "id": "vol-100k",
+   "action": "click",
+   "outcome": "completed",
+   "ms": 204,
+   "url": "https://backcom.io/en/exchange/okx",
+   "hits": [
+    "- listitem: 20% from OKX · hourly",
+    "- listitem: 30% from Backcom.io · every Monday",
+    "- text: \"Every trade on OKX costs a fee. Sign up with the Backcom.io code and 50% of those fees comes back to you: 20% from OKX hourly + 30% from Backcom.io every Monday. Referral code: VIPBACKCOM. Rates updated\"",
+    "- button \"$100K\" [pressed]",
+    "- button \"0.05%\" [pressed]",
+    "- paragraph: Fees you pay $500 / month",
+    "- paragraph: Your rebate",
+    "- paragraph: $250 / month",
+    "- listitem: 20% from OKX · hourly $10",
+    "- listitem: 30% from Backcom.io · every Monday $15",
+    "- listitem: Per year $3,000",
+    "- paragraph: Rebate rates and payout schedule from the Backcom App."
+   ]
+  },
+  {
+   "i": 3,
+   "id": "rate-0.04",
+   "action": "fill",
+   "outcome": "completed",
+   "ms": 52,
+   "url": "https://backcom.io/en/exchange/okx",
+   "hits": [
+    "- listitem: 20% from OKX · hourly",
+    "- listitem: 30% from Backcom.io · every Monday",
+    "- text: \"Every trade on OKX costs a fee. Sign up with the Backcom.io code and 50% of those fees comes back to you: 20% from OKX hourly + 30% from Backcom.io every Monday. Referral code: VIPBACKCOM. Rates updated\"",
+    "- button \"$100K\" [pressed]",
+    "- paragraph: Fees you pay $50 / month",
+    "- paragraph: Your rebate",
+    "- paragraph: $25 / month",
+    "- listitem: 20% from OKX · hourly $8",
+    "- listitem: 30% from Backcom.io · every Monday $12",
+    "- listitem: Per year $300",
+    "- paragraph: Rebate rates and payout schedule from the Backcom App."
+   ]
+  },
+  {
+   "i": 4,
+   "id": "vol-2.5m",
+   "action": "fill",
+   "outcome": "completed",
+   "ms": 54,
+   "url": "https://backcom.io/en/exchange/okx",
+   "hits": [
+    "- listitem: 20% from OKX · hourly",
+    "- listitem: 30% from Backcom.io · every Monday",
+    "- text: \"Every trade on OKX costs a fee. Sign up with the Backcom.io code and 50% of those fees comes back to you: 20% from OKX hourly + 30% from Backcom.io every Monday. Referral code: VIPBACKCOM. Rates updated\"",
+    "- paragraph: Fees you pay $40 / month",
+    "- paragraph: Your rebate",
+    "- paragraph: $20 / month",
+    "- listitem: 20% from OKX · hourly $200",
+    "- listitem: 30% from Backcom.io · every Monday $300",
+    "- listitem: Per year $240",
+    "- paragraph: Rebate rates and payout schedule from the Backcom App."
+   ]
+  },
+  {
+   "i": 5,
+   "id": "p4",
+   "action": "wait_for_timeout",
+   "outcome": "completed",
+   "ms": 597,
+   "url": "https://backcom.io/en/exchange/okx",
+   "hits": [
+    "- listitem: 20% from OKX · hourly",
+    "- listitem: 30% from Backcom.io · every Monday",
+    "- text: \"Every trade on OKX costs a fee. Sign up with the Backcom.io code and 50% of those fees comes back to you: 20% from OKX hourly + 30% from Backcom.io every Monday. Referral code: VIPBACKCOM. Rates updated\"",
+    "- paragraph: Fees you pay $1,000 / month",
+    "- paragraph: Your rebate",
+    "- paragraph: $500 / month",
+    "- listitem: 20% from OKX · hourly $200",
+    "- listitem: 30% from Backcom.io · every Monday $300",
+    "- listitem: Per year $6,000",
+    "- paragraph: Rebate rates and payout schedule from the Backcom App."
+   ]
+  }
+ ],
+ "network": [
+  "1x step0 GET document https://backcom.io/en/exchange/okx -> 200",
+  "1x step0 GET script https://backcom.io/_next/static/chunks/310vm2bl3xxpt.js -> 200",
+  "1x step0 GET script https://backcom.io/_next/static/chunks/2mcpr3o7h01t_.js -> 200",
+  "1x step0 GET script https://backcom.io/_next/static/chunks/06wssonxhfb4y.js -> 200",
+  "1x step0 GET script https://backcom.io/_next/static/chunks/3rmsgflx555q8.js -> 200",
+  "1x step0 GET script https://backcom.io/_next/static/chunks/turbopack-3whsdrr2fvuze.js -> 200",
+  "1x step0 GET script https://backcom.io/_next/static/chunks/3oydny16h041t.js -> 200",
+  "1x step0 GET script https://backcom.io/_next/static/chunks/34ns1_wdcmu68.js -> 200",
+  "1x step0 GET script https://backcom.io/_next/static/chunks/3zpv-smfm7y5p.js -> 200",
+  "1x step0 GET script https://backcom.io/_next/static/chunks/3uav081ov7jhd.js -> 200",
+  "1x step0 GET script https://backcom.io/_next/static/chunks/0mq4pou7nkrw4.js -> 200",
+  "1x step0 GET script https://backcom.io/_next/static/chunks/13rijh0hajla5.js -> 200",
+  "1x step0 GET script https://backcom.io/_next/static/chunks/42ujrnudpb9f-.js -> 200",
+  "1x step0 GET script https://backcom.io/_next/static/chunks/3faf37ryzdd1g.js -> 200",
+  "1x step0 GET script https://backcom.io/cdn-cgi/challenge-platform/scripts/jsd/main.js -> 302",
+  "1x step0 GET fetch https://backcom.io/api/post-rating -> 200",
+  "1x step0 GET script https://backcom.io/cdn-cgi/challenge-platform/h/g/scripts/jsd/b9d4778be3d9/main.js -> 200",
+  "1x step0 GET other https://backcom.io/wp-content/uploads/2025/05/backcom_icon.svg -> 200",
+  "1x step1 POST xhr https://backcom.io/cdn-cgi/challenge-platform/h/g/jsd/oneshot/b9d4778be3d9/0.5568220614460619:1796096117:x2mPSX-ajHUEg_WroIiurdgJBVrPgrrqEUqCtR471V4/a62f35ca3bce81c6 -> 200",
+  "1x step5 GET fetch https://backcom.io/cdn-cgi/trace -> 200",
+  "1x step5 POST ping https://www.google-analytics.com/g/collect -> 204"
+ ],
+ "networkCount": 57
+}

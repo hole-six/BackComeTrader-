@@ -1,0 +1,2578 @@
+<body .min-h-dvh bg-page antialiased>
+  <div>
+    "!--$-->"
+    "!--/$-->"
+  <script>
+    "(function(){
+var d=document.documentElement,s=null;
+try{s=localStorage.getItem('"
+  <script>
+    "(function(){window.dataLayer=window.dataLayer||[];window.gtag=window.gtag||funct"
+    "=31536000000){var g=function(b){return b===true?'granted':'denied'};
+window.gtag"
+  <script>
+    "(function(w){
+if(w.__bcGaLite)return;w.__bcGaLite=1;
+var d=w.document,n=w.naviga"
+  <script>
+    "window.dataLayer=window.dataLayer||[];window.gtag=window.gtag||function(){window"
+  <script>
+    "(function(){var I="1043666184690051";
+function L(){if(window.fbq)return;!functio"
+    "=31536000000&&o.marketing===true)L()}catch(e){}
+window.addEventListener('bc:cons"
+  <a .sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50 focus:rounded href=#main>
+    "Bỏ Qua Tới Nội Dung"
+  <script>
+    "try{var u=parseInt(localStorage.getItem('bc_turbo_bar_until')||'0',10);if(u>Date"
+  <div .ldtb ldtb--turbo id="ldtb" aria-label="Exness Turbo – Thưởng Thêm Cho Lệnh Đóng Trong 5 Phút" data-start="2026-10-01T00:00:00+07:00" data>
+    <a .ldtb-link href=/vi/exness-turbo>
+      <span .ldtb-ico aria-hidden="true">
+        <svg>
+      <span .ldtb-tag>
+        <span .ldtb-ex>
+          "Exness"
+        "Turbo"
+      <span .ldtb-sep aria-hidden="true">
+      <span .ldtb-txt>
+        "Thưởng thêm tới"
+        <b>
+          "+5% hoa hồng"
+        "cho lệnh Exness đóng trong 5 phút"
+      <span .ldtb-short>
+        <b>
+          "+5% hoa hồng"
+        "lệnh ≤ 5 phút"
+      <span .ldtb-go>
+        "Xem Chi Tiết"
+        <svg .size-[1em] shrink-0  aria-hidden="true">
+    <button .ldtb-x id="ldtbClose" aria-label="Đóng thông báo">
+      "×"
+  <script id="bc-ldtb-js">
+    "(function(){var bar=document.getElementById('ldtb');if(!bar)return;var st=Date.p"
+    <10>
+      "0?(d+L.d):'')+pad(h)+':'+pad(m)+':'+pad(s))}
+tick();if(document.getElementById('"
+    <div .bc-dc-scrim fixed inset-0 z-[100002] flex items-center justify-center p-[18px] opacity-0 o id="bcdc" aria-modal="true" aria-labelledby="bcdc-t">
+      <div .bc-glass-dialog relative w-full max-w-[430px] rounded-[26px] px-7 pt-8 pb-5 text-center>
+        <svg .bc-dc-ico mx-auto mb-3 size-[46px] rounded-[14px] p-3 text-warn aria-hidden="true">
+        <h3 .mb-3.5 text-[19px] leading-snug font-extrabold text-ink id="bcdc-t">
+          "Miễn Trừ Trách Nhiệm"
+        <p .mb-3 text-[13.5px] leading-[1.7] text-ink-3>
+          "Tất cả nội dung trên website này đều vì mục đích cung cấp thông tin và không phả"
+        <p .mb-3 text-[13.5px] leading-[1.7] text-ink-3>
+          "Tại Việt Nam, giao dịch CFD forex có các rủi ro nhất định, trong đó bao gồm rủi "
+        <button .bc-dc-ok mt-4 block w-full cursor-pointer rounded-[14px] bg-cta px-4 py-3.5 text-sm font-e id="bcdc-ok">
+          "ĐỒNG Ý"
+        <a .bc-dc-more mt-3 inline-block rounded-full px-3 py-1.5 text-xs text-ink-dim underline under href=/vi/risk-disclaimer>
+          "Đọc Thông báo Rủi ro đầy đủ"
+    <script>
+      "(function(){var K='bc_disc_v1',TTL=2592000000,p=document.getElementById('bcdc');"
+      <ttl>
+        "0})}
+function ok(){try{localStorage.setItem(K,String(Date.now()))}catch(e){}
+p.s"
+      <header .bc-header-veil sticky top-2 z-40 mx-2 mt-2 h-16 sm:mx-3 sm:top-3 sm:mt-3>
+        <div .bc-glass-bar relative mx-auto flex h-16 w-full max-w-[1280px] items-center gap-2 rounded-2>
+          <a .flex shrink-0 items-center focus-visible:outline-2 focus-visible:outline-offset-2 focus-vi href=/vi>
+            <img .bc-logo h-[22px] w-[165px] max-w-[132px] object-contain object-left min-[440px]:max-w-[150 src="/brand/logo-backcom.png" alt="Backcom.io – Nền Tảng Hoàn Phí Giao Dịch Crypto &amp; Forex">
+          <nav .hidden min-w-0 lg:block aria-label="Menu">
+            <ul .flex items-center gap-0.5 whitespace-nowrap>
+              <li>
+                <a .bc-bar-item flex h-10 items-center gap-1 rounded-lg px-3 text-sm font-medium text-ink-3 tr href=/vi>
+                  "Trang Chủ"
+              <li>
+                <details .group/sec data-bcnav="true" data-bcnav-bar="true">
+                  <summary .bc-bar-item flex h-10 items-center gap-1 rounded-lg px-3 text-sm font-medium text-ink-3 tr>
+                    "Backcom"
+                    <svg .shrink-0 text-ink-dim transition-transform group-open/sec:rotate-180 motion-reduce:transit aria-hidden="true">
+                  <div .bc-mega bc-glass-menu absolute top-[calc(100%+8px)] left-1/2 z-50 -translate-x-1/2 rounded>
+                    <div .grid grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] gap-2>
+                      <ul .grid content-start gap-1>
+                        <li data-sub="crypto">
+                          <a .bc-mi flex h-full items-center gap-3.5 rounded-xl px-3 py-2.5 focus-visible:outline-2 focu href=/vi/exchange>
+                            <span .bc-ni bc-lens grid size-10 shrink-0 place-items-center rounded-xl text-ink-3 aria-hidden="true">
+                              <svg>
+                            <span .min-w-0 flex-1>
+                              <span .flex items-center gap-2 text-small font-medium text-ink>
+                                "Crypto"
+                              <span .block text-caption text-ink-4 whitespace-normal>
+                                "Tổng hợp sàn Crypto hoàn phí"
+                            <svg .bc-mi-arrow shrink-0 aria-hidden="true">
+                        <li data-sub="forex">
+                          <a .bc-mi flex h-full items-center gap-3.5 rounded-xl px-3 py-2.5 focus-visible:outline-2 focu href=/vi/broker>
+                            <span .bc-ni bc-lens grid size-10 shrink-0 place-items-center rounded-xl text-ink-3 aria-hidden="true">
+                              <svg>
+                            <span .min-w-0 flex-1>
+                              <span .flex items-center gap-2 text-small font-medium text-ink>
+                                "Forex"
+                              <span .block text-caption text-ink-4 whitespace-normal>
+                                "Tổng hợp sàn Forex hoàn phí"
+                            <svg .bc-mi-arrow shrink-0 aria-hidden="true">
+                        <li>
+                          <a .bc-mi flex h-full items-center gap-3.5 rounded-xl px-3 py-2.5 focus-visible:outline-2 focu href=/vi/vip>
+                            <span .bc-ni bc-lens grid size-10 shrink-0 place-items-center rounded-xl text-ink-3 aria-hidden="true">
+                              <svg>
+                            <span .min-w-0 flex-1>
+                              <span .flex items-center gap-2 text-small font-medium text-ink>
+                                "VIP Program"
+                              <span .block text-caption text-ink-4 whitespace-normal>
+                                "Ưu đãi dành cho Whale / VIP"
+                            <svg .bc-mi-arrow shrink-0 aria-hidden="true">
+                        <li>
+                          <a .bc-mi flex h-full items-center gap-3.5 rounded-xl px-3 py-2.5 focus-visible:outline-2 focu href=/vi/bonus>
+                            <span .bc-ni bc-lens grid size-10 shrink-0 place-items-center rounded-xl text-ink-3 aria-hidden="true">
+                              <svg>
+                            <span .min-w-0 flex-1>
+                              <span .flex items-center gap-2 text-small font-medium text-ink>
+                                "Chương Trình Khuyến Mãi"
+                              <span .block text-caption text-ink-4 whitespace-normal>
+                                "Ưu đãi &amp; bonus từ các sàn đối tác"
+                            <svg .bc-mi-arrow shrink-0 aria-hidden="true">
+                      <div .bc-subs bc-lens rounded-xl p-2>
+                        <div .bc-sub bc-sub-forex>
+                          <p .px-2 pb-2 text-micro font-semibold tracking-[0.14em] text-ink-4 uppercase>
+                            "Forex"
+                          <ul .grid grid-cols-2 gap-1>
+                            <li>
+                              <a .bc-sub-link flex items-center gap-2 rounded-lg px-2 py-1.5 text-small text-ink-3 transitio href=/vi/broker/exness>
+                                <img .size-[22px] shrink-0 rounded-md object-cover ring-1 ring-hairline src="/brokers/sq/exness.webp" alt="">
+                                "Exness"
+                            <li>
+                              <a .bc-sub-link flex items-center gap-2 rounded-lg px-2 py-1.5 text-small text-ink-3 transitio href=/vi/broker/xm>
+                                <img .size-[22px] shrink-0 rounded-md object-cover ring-1 ring-hairline src="/brokers/sq/xm.webp" alt="">
+                                "XM"
+                            <li>
+                              <a .bc-sub-link flex items-center gap-2 rounded-lg px-2 py-1.5 text-small text-ink-3 transitio href=/vi/broker/vantage>
+                                <img .size-[22px] shrink-0 rounded-md object-cover ring-1 ring-hairline src="/brokers/sq/vantage.webp" alt="">
+                                "Vantage"
+                            <li>
+                              <a .bc-sub-link flex items-center gap-2 rounded-lg px-2 py-1.5 text-small text-ink-3 transitio href=/vi/broker/hfm>
+                                <img .size-[22px] shrink-0 rounded-md object-cover ring-1 ring-hairline src="/brokers/sq/hfm.webp" alt="">
+                                "HFM"
+                            <li>
+                              <a .bc-sub-link flex items-center gap-2 rounded-lg px-2 py-1.5 text-small text-ink-3 transitio href=/vi/broker/ecmarkets>
+                                <img .size-[22px] shrink-0 rounded-md object-cover ring-1 ring-hairline src="/brokers/sq/ecmarkets.webp" alt="">
+                                "EC Markets"
+                            <li>
+                              <a .bc-sub-link flex items-center gap-2 rounded-lg px-2 py-1.5 text-small text-ink-3 transitio href=/vi/broker/icmarkets>
+                                <img .size-[22px] shrink-0 rounded-md object-cover ring-1 ring-hairline src="/brokers/sq/icmarkets.webp" alt="">
+                                "IC Markets"
+                            <li>
+                              <a .bc-sub-link flex items-center gap-2 rounded-lg px-2 py-1.5 text-small text-ink-3 transitio href=/vi/broker/vtmarkets>
+                                <img .size-[22px] shrink-0 rounded-md object-cover ring-1 ring-hairline src="/brokers/sq/vtmarkets.webp" alt="">
+                                "VT Markets"
+                            <li>
+                              <a .bc-sub-link flex items-center gap-2 rounded-lg px-2 py-1.5 text-small text-ink-3 transitio href=/vi/broker/ultima>
+                                <img .size-[22px] shrink-0 rounded-md object-cover ring-1 ring-hairline src="/brokers/sq/ultima.webp" alt="">
+                                "Ultima Markets"
+                            <li>
+                              <a .bc-sub-link flex items-center gap-2 rounded-lg px-2 py-1.5 text-small text-ink-3 transitio href=/vi/broker/tickmill>
+                                <img .size-[22px] shrink-0 rounded-md object-cover ring-1 ring-hairline src="/brokers/sq/tickmill.webp" alt="">
+                                "Tickmill"
+                            <li>
+                              <a .bc-sub-link flex items-center gap-2 rounded-lg px-2 py-1.5 text-small text-ink-3 transitio href=/vi/broker/tmgm>
+                                <img .size-[22px] shrink-0 rounded-md object-cover ring-1 ring-hairline src="/brokers/sq/tmgm.webp" alt="">
+                                "TMGM"
+                          <a .mt-2 flex items-center gap-1 px-2 text-caption font-semibold text-accent hover:underline href=/vi/broker>
+                            "Tổng hợp sàn Forex hoàn phí"
+                            "!-- -->"
+                            <svg .size-[1em] shrink-0  aria-hidden="true">
+                        <div .bc-sub bc-sub-crypto>
+                          <p .px-2 pb-2 text-micro font-semibold tracking-[0.14em] text-ink-4 uppercase>
+                            "Crypto"
+                          <div .bc-lens mx-1 rounded-lg p-4 whitespace-normal>
+                            <span .bc-lens grid size-9 place-items-center rounded-full text-ink-3 aria-hidden="true">
+                              <svg>
+                            <p .mt-3 text-small font-semibold text-ink>
+                              "Không Khả Dụng Bằng Tiếng Việt"
+                            <p .mt-1 text-caption text-ink-4>
+                              "Nội dung sàn Crypto chỉ có ở bản tiếng Anh, dành cho người dùng ngoài Việt Nam."
+                            <a .mt-3 inline-flex h-9 items-center gap-1.5 rounded-lg bg-cta px-3 text-caption font-semibol href=/en/exchange>
+                              "Chuyển Sang Tiếng Anh"
+                              "!-- -->"
+                              <svg .size-[1em] shrink-0  aria-hidden="true">
+              <li>
+                <details .group/sec data-bcnav="true" data-bcnav-bar="true">
+                  <summary .bc-bar-item flex h-10 items-center gap-1 rounded-lg px-3 text-sm font-medium text-ink-3 tr>
+                    "Sản Phẩm"
+                    <svg .shrink-0 text-ink-dim transition-transform group-open/sec:rotate-180 motion-reduce:transit aria-hidden="true">
+                  <div .bc-mega bc-glass-menu absolute top-[calc(100%+8px)] left-1/2 z-50 -translate-x-1/2 rounded>
+                    <ul .grid gap-1.5 grid-cols-2>
+                      <li .col-span-2>
+                        <div .bc-mg bc-lens flex gap-3.5 rounded-xl px-3 py-3>
+                          <span .bc-ni bc-lens grid size-10 shrink-0 place-items-center rounded-xl text-ink-3 aria-hidden="true">
+                            <svg>
+                          <div .min-w-0 flex-1>
+                            <p .text-small font-medium text-ink>
+                              "Check Backcom"
+                            <p .text-caption text-ink-4 whitespace-normal>
+                              "Tra cứu hoàn phí Exness, XM, Vantage"
+                            <ul .mt-2 flex flex-wrap gap-1.5>
+                              <li>
+                                <a .bc-lens bc-sub-link inline-flex items-center rounded-lg px-2.5 py-1 text-caption text-ink- href=/vi/tools/kiem-tra-tai-khoan?san=exness>
+                                  "Exness"
+                              <li>
+                                <a .bc-lens bc-sub-link inline-flex items-center rounded-lg px-2.5 py-1 text-caption text-ink- href=/vi/tools/kiem-tra-tai-khoan?san=xm>
+                                  "XM"
+                              <li>
+                                <a .bc-lens bc-sub-link inline-flex items-center rounded-lg px-2.5 py-1 text-caption text-ink- href=/vi/tools/kiem-tra-tai-khoan?san=vantage>
+                                  "Vantage"
+                              <li>
+                                <a .bc-lens bc-sub-link inline-flex items-center rounded-lg px-2.5 py-1 text-caption text-ink- href=/vi/tools/kiem-tra-tai-khoan?san=hfm>
+                                  "HFM"
+                      <li .col-span-2>
+                        <div .bc-mg bc-lens flex gap-3.5 rounded-xl px-3 py-3>
+                          <span .bc-ni bc-lens grid size-10 shrink-0 place-items-center rounded-xl aria-hidden="true">
+                            <svg .[html[data-theme='light']_&amp;]:brightness-45>
+                          <div .min-w-0 flex-1>
+                            <p .text-small font-medium text-ink>
+                              "Backcom App &amp; Bot"
+                            <p .text-caption text-ink-4 whitespace-normal>
+                              "Theo dõi hoàn phí realtime, bot Telegram tự động"
+                            <ul .mt-2 flex flex-wrap gap-1.5>
+                              <li>
+                                <a .bc-lens bc-sub-link inline-flex items-center rounded-lg px-2.5 py-1 text-caption text-ink- href=https://app.backcom.io/ rel="noopener noreferrer">
+                                  "App"
+                              <li>
+                                <a .bc-lens bc-sub-link inline-flex items-center rounded-lg px-2.5 py-1 text-caption text-ink- href=https://t.me/BackcomOfficialBOt rel="noopener noreferrer">
+                                  "Bot"
+                      <li>
+                        <a .bc-mi flex h-full items-center gap-3.5 rounded-xl px-3 py-2.5 focus-visible:outline-2 focu href=/vi/copy-trading>
+                          <span .bc-ni bc-lens grid size-10 shrink-0 place-items-center rounded-xl text-ink-3 aria-hidden="true">
+                            <svg>
+                          <span .min-w-0 flex-1>
+                            <span .flex items-center gap-2 text-small font-medium text-ink>
+                              "Copy Trading"
+                              <em .rounded-md bg-accent-soft px-1.5 py-px text-micro font-semibold text-accent not-italic>
+                                "Soon"
+                            <span .block text-caption text-ink-4 whitespace-normal>
+                              "Sao chép giao dịch, vẫn nhận backcom"
+                          <svg .bc-mi-arrow shrink-0 aria-hidden="true">
+                      <li>
+                        <a .bc-mi flex h-full items-center gap-3.5 rounded-xl px-3 py-2.5 focus-visible:outline-2 focu href=/vi/lamboea>
+                          <span .bc-ni bc-lens grid size-10 shrink-0 place-items-center rounded-xl aria-hidden="true">
+                            <svg .[html[data-theme='light']_&amp;]:brightness-45>
+                          <span .min-w-0 flex-1>
+                            <span .flex items-center gap-2 text-small font-medium text-ink>
+                              "LamboEA"
+                              <em .rounded-md bg-accent-soft px-1.5 py-px text-micro font-semibold text-accent not-italic>
+                                "Mới"
+                            <span .block text-caption text-ink-4 whitespace-normal>
+                              "App MT5 cho Windows: hoàn phí, vào lệnh, bot, phanh rủi ro"
+                          <svg .bc-mi-arrow shrink-0 aria-hidden="true">
+              <li>
+                <details .group/sec data-bcnav="true" data-bcnav-bar="true">
+                  <summary .bc-bar-item flex h-10 items-center gap-1 rounded-lg px-3 text-sm font-medium text-ink-3 tr>
+                    "Công Cụ"
+                    <svg .shrink-0 text-ink-dim transition-transform group-open/sec:rotate-180 motion-reduce:transit aria-hidden="true">
+                  <div .bc-mega bc-glass-menu absolute top-[calc(100%+8px)] left-1/2 z-50 -translate-x-1/2 rounded>
+                    <ul .grid gap-1.5 grid-cols-2>
+                      <li .col-span-2>
+                        <a .bc-mi flex h-full items-center gap-3.5 rounded-xl px-3 py-2.5 focus-visible:outline-2 focu href=/vi/tools/kiem-tra-tai-khoan>
+                          <span .bc-ni bc-lens grid size-10 shrink-0 place-items-center rounded-xl text-ink-3 aria-hidden="true">
+                            <svg>
+                          <span .min-w-0 flex-1>
+                            <span .flex items-center gap-2 text-small font-medium text-ink>
+                              "Kiểm Tra Tài Khoản"
+                            <span .block text-caption text-ink-4 whitespace-normal>
+                              "Tài khoản sàn đã về Backcom.io chưa?"
+                          <svg .bc-mi-arrow shrink-0 aria-hidden="true">
+                      <li>
+                        <a .bc-mi flex h-full items-center gap-3.5 rounded-xl px-3 py-2.5 focus-visible:outline-2 focu href=/vi/tools/gio-giao-dich-forex>
+                          <span .bc-ni bc-lens grid size-10 shrink-0 place-items-center rounded-xl text-ink-3 aria-hidden="true">
+                            <svg>
+                          <span .min-w-0 flex-1>
+                            <span .flex items-center gap-2 text-small font-medium text-ink>
+                              "Giờ Giao Dịch Forex"
+                          <svg .bc-mi-arrow shrink-0 aria-hidden="true">
+                      <li>
+                        <a .bc-mi flex h-full items-center gap-3.5 rounded-xl px-3 py-2.5 focus-visible:outline-2 focu href=/vi/tools/position-size-calculator>
+                          <span .bc-ni bc-lens grid size-10 shrink-0 place-items-center rounded-xl text-ink-3 aria-hidden="true">
+                            <svg>
+                          <span .min-w-0 flex-1>
+                            <span .flex items-center gap-2 text-small font-medium text-ink>
+                              "Tính Khối Lượng Vào Lệnh"
+                          <svg .bc-mi-arrow shrink-0 aria-hidden="true">
+                      <li>
+                        <a .bc-mi flex h-full items-center gap-3.5 rounded-xl px-3 py-2.5 focus-visible:outline-2 focu href=/vi/tools/economic-calendar>
+                          <span .bc-ni bc-lens grid size-10 shrink-0 place-items-center rounded-xl text-ink-3 aria-hidden="true">
+                            <svg>
+                          <span .min-w-0 flex-1>
+                            <span .flex items-center gap-2 text-small font-medium text-ink>
+                              "Lịch Kinh Tế"
+                          <svg .bc-mi-arrow shrink-0 aria-hidden="true">
+                      <li>
+                        <a .bc-mi flex h-full items-center gap-3.5 rounded-xl px-3 py-2.5 focus-visible:outline-2 focu href=/vi/tools/candlestick-patterns>
+                          <span .bc-ni bc-lens grid size-10 shrink-0 place-items-center rounded-xl text-ink-3 aria-hidden="true">
+                            <svg>
+                          <span .min-w-0 flex-1>
+                            <span .flex items-center gap-2 text-small font-medium text-ink>
+                              "Mô Hình Nến Nhật"
+                          <svg .bc-mi-arrow shrink-0 aria-hidden="true">
+                      <li>
+                        <a .bc-mi flex h-full items-center gap-3.5 rounded-xl px-3 py-2.5 focus-visible:outline-2 focu href=/vi/tools/chi-so-so-hai-tham-lam>
+                          <span .bc-ni bc-lens grid size-10 shrink-0 place-items-center rounded-xl text-ink-3 aria-hidden="true">
+                            <svg>
+                          <span .min-w-0 flex-1>
+                            <span .flex items-center gap-2 text-small font-medium text-ink>
+                              "Chỉ Số Sợ Hãi Và Tham Lam"
+                          <svg .bc-mi-arrow shrink-0 aria-hidden="true">
+                      <li>
+                        <a .bc-mi flex h-full items-center gap-3.5 rounded-xl px-3 py-2.5 focus-visible:outline-2 focu href=/vi/so-sanh-hoan-phi-cac-san>
+                          <span .bc-ni bc-lens grid size-10 shrink-0 place-items-center rounded-xl text-ink-3 aria-hidden="true">
+                            <svg>
+                          <span .min-w-0 flex-1>
+                            <span .flex items-center gap-2 text-small font-medium text-ink>
+                              "So Sánh Hoàn Phí Các Sàn"
+                          <svg .bc-mi-arrow shrink-0 aria-hidden="true">
+              <li>
+                <a .bc-bar-item flex h-10 items-center gap-1 rounded-lg px-3 text-sm font-medium text-ink-3 tr href=/vi/blog>
+                  "Blog"
+              <li>
+                <details .group/sec data-bcnav="true" data-bcnav-bar="true">
+                  <summary .bc-bar-item flex h-10 items-center gap-1 rounded-lg px-3 text-sm font-medium text-ink-3 tr>
+                    "Liên Hệ"
+                    <svg .shrink-0 text-ink-dim transition-transform group-open/sec:rotate-180 motion-reduce:transit aria-hidden="true">
+                  <div .bc-mega bc-glass-menu absolute top-[calc(100%+8px)] left-1/2 z-50 -translate-x-1/2 rounded>
+                    <ul .grid gap-1.5 grid-cols-2>
+                      <li>
+                        <a .bc-mi flex h-full items-center gap-3.5 rounded-xl px-3 py-2.5 focus-visible:outline-2 focu href=/vi/contact-us>
+                          <span .bc-ni bc-lens grid size-10 shrink-0 place-items-center rounded-xl text-ink-3 aria-hidden="true">
+                            <svg>
+                          <span .min-w-0 flex-1>
+                            <span .flex items-center gap-2 text-small font-medium text-ink>
+                              "Liên Hệ"
+                            <span .block text-caption text-ink-4 whitespace-normal>
+                              "Kênh hỗ trợ Backcom.io"
+                          <svg .bc-mi-arrow shrink-0 aria-hidden="true">
+                      <li>
+                        <a .bc-mi flex h-full items-center gap-3.5 rounded-xl px-3 py-2.5 focus-visible:outline-2 focu href=/vi/partner>
+                          <span .bc-ni bc-lens grid size-10 shrink-0 place-items-center rounded-xl text-ink-3 aria-hidden="true">
+                            <svg>
+                          <span .min-w-0 flex-1>
+                            <span .flex items-center gap-2 text-small font-medium text-ink>
+                              "Trở Thành Đối Tác"
+                            <span .block text-caption text-ink-4 whitespace-normal>
+                              "Hợp tác cùng Backcom.io"
+                          <svg .bc-mi-arrow shrink-0 aria-hidden="true">
+          <div .ml-auto flex shrink-0 items-center gap-1.5 sm:gap-2 xl:justify-self-end>
+            <span .hidden sm:contents>
+              <button .bc-press flex h-10 w-10 shrink-0 items-center justify-center rounded-lg text-ink-3 transit aria-label="Đổi chế độ sáng/tối">
+                <svg .bc-theme-sun aria-hidden="true">
+                <svg .bc-theme-moon aria-hidden="true">
+            <details .group relative hidden min-[390px]:block data-bcnav="true">
+              <summary .flex h-9 cursor-pointer list-none items-center gap-1.5 rounded-lg border border-hairline p aria-label="Ngôn ngữ: Tiếng Việt">
+                <span .inline-block h-3 w-4 shrink-0 rounded-[2px] bg-cover bg-center ring-1 ring-hairline aria-hidden="true">
+                <span .hidden sm:inline lg:hidden xl:inline>
+                  "Tiếng Việt"
+                <svg .shrink-0 text-ink-dim transition-transform group-open:rotate-180 motion-reduce:transition- aria-hidden="true">
+              <ul .z-50 mt-1 grid grid-cols-2 gap-0.5 rounded-xl border border-hairline bg-surface-2 p-1.5 sh>
+                <li>
+                  <a .flex items-center gap-2 rounded-lg px-2.5 py-1.5 text-sm text-ink-4 transition-colors hove href=/en>
+                    <span .inline-block h-3 w-4 shrink-0 rounded-[2px] bg-cover bg-center ring-1 ring-hairline aria-hidden="true">
+                    "English"
+                <li>
+                  <a .flex items-center gap-2 rounded-lg px-2.5 py-1.5 text-sm bg-accent-soft font-medium text-a href=/vi aria-current="page">
+                    <span .inline-block h-3 w-4 shrink-0 rounded-[2px] bg-cover bg-center ring-1 ring-hairline aria-hidden="true">
+                    "Tiếng Việt"
+                <li>
+                  <a .flex items-center gap-2 rounded-lg px-2.5 py-1.5 text-sm text-ink-4 transition-colors hove href=/ko>
+                    <span .inline-block h-3 w-4 shrink-0 rounded-[2px] bg-cover bg-center ring-1 ring-hairline aria-hidden="true">
+                    "한국어"
+                <li>
+                  <a .flex items-center gap-2 rounded-lg px-2.5 py-1.5 text-sm text-ink-4 transition-colors hove href=/fr>
+                    <span .inline-block h-3 w-4 shrink-0 rounded-[2px] bg-cover bg-center ring-1 ring-hairline aria-hidden="true">
+                    "Français"
+                <li>
+                  <a .flex items-center gap-2 rounded-lg px-2.5 py-1.5 text-sm text-ink-4 transition-colors hove href=/id>
+                    <span .inline-block h-3 w-4 shrink-0 rounded-[2px] bg-cover bg-center ring-1 ring-hairline aria-hidden="true">
+                    "Bahasa Indonesia"
+                <li>
+                  <a .flex items-center gap-2 rounded-lg px-2.5 py-1.5 text-sm text-ink-4 transition-colors hove href=/th>
+                    <span .inline-block h-3 w-4 shrink-0 rounded-[2px] bg-cover bg-center ring-1 ring-hairline aria-hidden="true">
+                    "ไทย"
+                <li>
+                  <a .flex items-center gap-2 rounded-lg px-2.5 py-1.5 text-sm text-ink-4 transition-colors hove href=/ja>
+                    <span .inline-block h-3 w-4 shrink-0 rounded-[2px] bg-cover bg-center ring-1 ring-hairline aria-hidden="true">
+                    "日本語"
+                <li>
+                  <a .flex items-center gap-2 rounded-lg px-2.5 py-1.5 text-sm text-ink-4 transition-colors hove href=/ms>
+                    <span .inline-block h-3 w-4 shrink-0 rounded-[2px] bg-cover bg-center ring-1 ring-hairline aria-hidden="true">
+                    "Bahasa Melayu"
+                <li>
+                  <a .flex items-center gap-2 rounded-lg px-2.5 py-1.5 text-sm text-ink-4 transition-colors hove href=/ar>
+                    <span .inline-block h-3 w-4 shrink-0 rounded-[2px] bg-cover bg-center ring-1 ring-hairline aria-hidden="true">
+                    "العربية"
+                <li>
+                  <a .flex items-center gap-2 rounded-lg px-2.5 py-1.5 text-sm text-ink-4 transition-colors hove href=/pt>
+                    <span .inline-block h-3 w-4 shrink-0 rounded-[2px] bg-cover bg-center ring-1 ring-hairline aria-hidden="true">
+                    "Português"
+                <li>
+                  <a .flex items-center gap-2 rounded-lg px-2.5 py-1.5 text-sm text-ink-4 transition-colors hove href=/uz>
+                    <span .inline-block h-3 w-4 shrink-0 rounded-[2px] bg-cover bg-center ring-1 ring-hairline aria-hidden="true">
+                    "Oʻzbekcha"
+                <li>
+                  <a .flex items-center gap-2 rounded-lg px-2.5 py-1.5 text-sm text-ink-4 transition-colors hove href=/hi>
+                    <span .inline-block h-3 w-4 shrink-0 rounded-[2px] bg-cover bg-center ring-1 ring-hairline aria-hidden="true">
+                    "हिन्दी"
+                <li>
+                  <a .flex items-center gap-2 rounded-lg px-2.5 py-1.5 text-sm text-ink-4 transition-colors hove href=/ur>
+                    <span .inline-block h-3 w-4 shrink-0 rounded-[2px] bg-cover bg-center ring-1 ring-hairline aria-hidden="true">
+                    "اردو"
+                <li>
+                  <a .flex items-center gap-2 rounded-lg px-2.5 py-1.5 text-sm text-ink-4 transition-colors hove href=/bn>
+                    <span .inline-block h-3 w-4 shrink-0 rounded-[2px] bg-cover bg-center ring-1 ring-hairline aria-hidden="true">
+                    "বাংলা"
+                <li>
+                  <a .flex items-center gap-2 rounded-lg px-2.5 py-1.5 text-sm text-ink-4 transition-colors hove href=/am>
+                    <span .inline-block h-3 w-4 shrink-0 rounded-[2px] bg-cover bg-center ring-1 ring-hairline aria-hidden="true">
+                    "አማርኛ"
+            <a .bc-press bc-cta flex h-9 items-center justify-center rounded-xl bg-cta px-2.5 text-xs font href=https://app.backcom.io aria-label="Đăng Nhập" rel="noopener noreferrer">
+              <svg .shrink-0 min-[340px]:hidden aria-hidden="true">
+              <span .hidden min-[340px]:inline>
+                "Đăng Nhập"
+            <details .group lg:hidden data-bcnav="true">
+              <summary .flex h-10 w-10 cursor-pointer list-none items-center justify-center rounded-lg border bord aria-label="Menu">
+                <svg aria-hidden="true">
+              <div .bc-glass-menu bc-glass-menu--drawer absolute inset-x-0 top-[4.5rem] max-h-[calc(100dvh-6re>
+                <div .mx-auto w-full max-w-[1280px]>
+                  <nav .lg:hidden aria-label="Menu">
+                    <ul .flex flex-col gap-1>
+                      <li>
+                        <a .bc-sub-link flex items-center justify-between gap-2 rounded-lg px-3 py-2.5 text-[15px] fon href=/vi>
+                          "Trang Chủ"
+                      <li>
+                        <details .group/sec data-bcnav="true">
+                          <summary .bc-sub-link flex items-center justify-between gap-2 rounded-lg px-3 py-2.5 text-[15px] fon>
+                            "Backcom"
+                            <svg .shrink-0 text-ink-dim transition-transform group-open/sec:rotate-180 motion-reduce:transit aria-hidden="true">
+                          <ul .mt-0.5 mb-1 flex flex-col gap-0.5 border-l border-hairline pl-3>
+                            <li>
+                              <a .bc-sub-link block rounded-lg px-3 py-2 transition-colors focus-visible:outline-2 focus-vis href=/vi/exchange>
+                                <span .flex items-center gap-2 text-sm font-medium text-ink>
+                                  "Crypto"
+                                <span .mt-0.5 block text-xs leading-snug text-ink-dim>
+                                  "Tổng hợp sàn Crypto hoàn phí"
+                            <li>
+                              <a .bc-sub-link block rounded-lg px-3 py-2 transition-colors focus-visible:outline-2 focus-vis href=/vi/broker>
+                                <span .flex items-center gap-2 text-sm font-medium text-ink>
+                                  "Forex"
+                                <span .mt-0.5 block text-xs leading-snug text-ink-dim>
+                                  "Tổng hợp sàn Forex hoàn phí"
+                            <li>
+                              <a .bc-sub-link block rounded-lg px-3 py-2 transition-colors focus-visible:outline-2 focus-vis href=/vi/vip>
+                                <span .flex items-center gap-2 text-sm font-medium text-ink>
+                                  "VIP Program"
+                                <span .mt-0.5 block text-xs leading-snug text-ink-dim>
+                                  "Ưu đãi dành cho Whale / VIP"
+                            <li>
+                              <a .bc-sub-link block rounded-lg px-3 py-2 transition-colors focus-visible:outline-2 focus-vis href=/vi/bonus>
+                                <span .flex items-center gap-2 text-sm font-medium text-ink>
+                                  "Chương Trình Khuyến Mãi"
+                                <span .mt-0.5 block text-xs leading-snug text-ink-dim>
+                                  "Ưu đãi &amp; bonus từ các sàn đối tác"
+                      <li>
+                        <details .group/sec data-bcnav="true">
+                          <summary .bc-sub-link flex items-center justify-between gap-2 rounded-lg px-3 py-2.5 text-[15px] fon>
+                            "Sản Phẩm"
+                            <svg .shrink-0 text-ink-dim transition-transform group-open/sec:rotate-180 motion-reduce:transit aria-hidden="true">
+                          <ul .mt-0.5 mb-1 flex flex-col gap-0.5 border-l border-hairline pl-3>
+                            <li>
+                              <div .px-3 pt-2>
+                                <p .text-[11px] font-semibold tracking-wide text-ink-dim uppercase>
+                                  "Check Backcom"
+                                <p .mt-0.5 text-xs leading-snug text-ink-dim>
+                                  "Tra cứu hoàn phí Exness, XM, Vantage"
+                                <ul .mt-1 mb-1 flex flex-wrap gap-1>
+                                  <li>
+                                    <a .inline-flex items-center rounded-lg border border-hairline px-2.5 py-1 text-[13px] text-in href=/vi/tools/kiem-tra-tai-khoan?san=exness>
+                                      "Exness"
+                                  <li>
+                                    <a .inline-flex items-center rounded-lg border border-hairline px-2.5 py-1 text-[13px] text-in href=/vi/tools/kiem-tra-tai-khoan?san=xm>
+                                      "XM"
+                                  <li>
+                                    <a .inline-flex items-center rounded-lg border border-hairline px-2.5 py-1 text-[13px] text-in href=/vi/tools/kiem-tra-tai-khoan?san=vantage>
+                                      "Vantage"
+                                  <li>
+                                    <a .inline-flex items-center rounded-lg border border-hairline px-2.5 py-1 text-[13px] text-in href=/vi/tools/kiem-tra-tai-khoan?san=hfm>
+                                      "HFM"
+                            <li>
+                              <div .px-3 pt-2>
+                                <p .text-[11px] font-semibold tracking-wide text-ink-dim uppercase>
+                                  "Backcom App &amp; Bot"
+                                <p .mt-0.5 text-xs leading-snug text-ink-dim>
+                                  "Theo dõi hoàn phí realtime, bot Telegram tự động"
+                                <ul .mt-1 mb-1 flex flex-wrap gap-1>
+                                  <li>
+                                    <a .inline-flex items-center rounded-lg border border-hairline px-2.5 py-1 text-[13px] text-in href=https://app.backcom.io/ rel="noopener noreferrer">
+                                      "App"
+                                  <li>
+                                    <a .inline-flex items-center rounded-lg border border-hairline px-2.5 py-1 text-[13px] text-in href=https://t.me/BackcomOfficialBOt rel="noopener noreferrer">
+                                      "Bot"
+                            <li>
+                              <a .bc-sub-link block rounded-lg px-3 py-2 transition-colors focus-visible:outline-2 focus-vis href=/vi/copy-trading>
+                                <span .flex items-center gap-2 text-sm font-medium text-ink>
+                                  "Copy Trading"
+                                  <em .rounded bg-nav-soft px-1.5 py-px text-[10px] font-semibold text-nav not-italic>
+                                    "Soon"
+                                <span .mt-0.5 block text-xs leading-snug text-ink-dim>
+                                  "Sao chép giao dịch, vẫn nhận backcom"
+                            <li>
+                              <a .bc-sub-link block rounded-lg px-3 py-2 transition-colors focus-visible:outline-2 focus-vis href=/vi/lamboea>
+                                <span .flex items-center gap-2 text-sm font-medium text-ink>
+                                  "LamboEA"
+                                  <em .rounded bg-nav-soft px-1.5 py-px text-[10px] font-semibold text-nav not-italic>
+                                    "Mới"
+                                <span .mt-0.5 block text-xs leading-snug text-ink-dim>
+                                  "App MT5 cho Windows: hoàn phí, vào lệnh, bot, phanh rủi ro"
+                      <li>
+                        <details .group/sec data-bcnav="true">
+                          <summary .bc-sub-link flex items-center justify-between gap-2 rounded-lg px-3 py-2.5 text-[15px] fon>
+                            "Công Cụ"
+                            <svg .shrink-0 text-ink-dim transition-transform group-open/sec:rotate-180 motion-reduce:transit aria-hidden="true">
+                          <ul .mt-0.5 mb-1 flex flex-col gap-0.5 border-l border-hairline pl-3>
+                            <li>
+                              <a .bc-sub-link block rounded-lg px-3 py-2 transition-colors focus-visible:outline-2 focus-vis href=/vi/tools>
+                                <span .flex items-center gap-2 text-sm font-medium text-ink>
+                                  "Công Cụ Giao Dịch"
+                            <li>
+                              <a .bc-sub-link block rounded-lg px-3 py-2 transition-colors focus-visible:outline-2 focus-vis href=/vi/tools/kiem-tra-tai-khoan>
+                                <span .flex items-center gap-2 text-sm font-medium text-ink>
+                                  "Kiểm Tra Tài Khoản"
+                                <span .mt-0.5 block text-xs leading-snug text-ink-dim>
+                                  "Tài khoản sàn đã về Backcom.io chưa?"
+                            <li>
+                              <a .bc-sub-link block rounded-lg px-3 py-2 transition-colors focus-visible:outline-2 focus-vis href=/vi/tools/gio-giao-dich-forex>
+                                <span .flex items-center gap-2 text-sm font-medium text-ink>
+                                  "Giờ Giao Dịch Forex"
+                            <li>
+                              <a .bc-sub-link block rounded-lg px-3 py-2 transition-colors focus-visible:outline-2 focus-vis href=/vi/tools/position-size-calculator>
+                                <span .flex items-center gap-2 text-sm font-medium text-ink>
+                                  "Tính Khối Lượng Vào Lệnh"
+                            <li>
+                              <a .bc-sub-link block rounded-lg px-3 py-2 transition-colors focus-visible:outline-2 focus-vis href=/vi/tools/economic-calendar>
+                                <span .flex items-center gap-2 text-sm font-medium text-ink>
+                                  "Lịch Kinh Tế"
+                            <li>
+                              <a .bc-sub-link block rounded-lg px-3 py-2 transition-colors focus-visible:outline-2 focus-vis href=/vi/tools/candlestick-patterns>
+                                <span .flex items-center gap-2 text-sm font-medium text-ink>
+                                  "Mô Hình Nến Nhật"
+                            <li>
+                              <a .bc-sub-link block rounded-lg px-3 py-2 transition-colors focus-visible:outline-2 focus-vis href=/vi/tools/chi-so-so-hai-tham-lam>
+                                <span .flex items-center gap-2 text-sm font-medium text-ink>
+                                  "Chỉ Số Sợ Hãi Và Tham Lam"
+                            <li>
+                              <a .bc-sub-link block rounded-lg px-3 py-2 transition-colors focus-visible:outline-2 focus-vis href=/vi/so-sanh-hoan-phi-cac-san>
+                                <span .flex items-center gap-2 text-sm font-medium text-ink>
+                                  "So Sánh Hoàn Phí Các Sàn"
+                      <li>
+                        <a .bc-sub-link flex items-center justify-between gap-2 rounded-lg px-3 py-2.5 text-[15px] fon href=/vi/blog>
+                          "Blog"
+                      <li>
+                        <details .group/sec data-bcnav="true">
+                          <summary .bc-sub-link flex items-center justify-between gap-2 rounded-lg px-3 py-2.5 text-[15px] fon>
+                            "Liên Hệ"
+                            <svg .shrink-0 text-ink-dim transition-transform group-open/sec:rotate-180 motion-reduce:transit aria-hidden="true">
+                          <ul .mt-0.5 mb-1 flex flex-col gap-0.5 border-l border-hairline pl-3>
+                            <li>
+                              <a .bc-sub-link block rounded-lg px-3 py-2 transition-colors focus-visible:outline-2 focus-vis href=/vi/contact-us>
+                                <span .flex items-center gap-2 text-sm font-medium text-ink>
+                                  "Liên Hệ"
+                                <span .mt-0.5 block text-xs leading-snug text-ink-dim>
+                                  "Kênh hỗ trợ Backcom.io"
+                            <li>
+                              <a .bc-sub-link block rounded-lg px-3 py-2 transition-colors focus-visible:outline-2 focus-vis href=/vi/partner>
+                                <span .flex items-center gap-2 text-sm font-medium text-ink>
+                                  "Trở Thành Đối Tác"
+                                <span .mt-0.5 block text-xs leading-snug text-ink-dim>
+                                  "Hợp tác cùng Backcom.io"
+                <button .bc-press flex h-10 w-10 shrink-0 items-center justify-center rounded-lg text-ink-3 transit aria-label="Đổi chế độ sáng/tối">
+                  <svg .bc-theme-sun aria-hidden="true">
+                  <svg .bc-theme-moon aria-hidden="true">
+      <main .relative isolate overflow-x-clip id="main">
+        <script>
+          "{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https:"
+        <script>
+          "{"@context":"https://schema.org","@type":"Service","@id":"https://backcom.io/vi#"
+        <script>
+          "{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Quest"
+        <div .overflow-x-clip>
+          <div .fixed bottom-[calc(1.5rem+var(--bc-rb-h,0px))] left-4 right-[76px] z-[999] transition-[opa aria-hidden="true">
+            <a .bc-press flex h-12 items-center justify-center gap-2 rounded-2xl bg-cta px-5 text-small fo href=#san data-track="cta_click" data-track-id="sticky_mobile">
+              "Chọn Sàn &amp; Nhận Hoàn Phí"
+              "!-- -->"
+              <svg .size-[1em] shrink-0  aria-hidden="true">
+          <section .relative isolate -mt-20 overflow-hidden pt-20 id="bc-hero" data-loop="true">
+            <div .bc-hero-band pointer-events-none absolute inset-0 -z-10 aria-hidden="true">
+            <div .bc-hero-dots pointer-events-none absolute inset-0 -z-10 aria-hidden="true">
+            <div .pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-32 bg-gradient-to-b from-transpare aria-hidden="true">
+            <div .mx-auto grid w-full max-w-[1280px] items-center gap-12 px-4 pt-16 pb-20 sm:px-6 lg:pt-24 l>
+              <div .min-w-0>
+                <p .inline-flex items-center gap-3 max-w-full rounded-full border border-hairline bg-surface-1>
+                  <span .flex -space-x-2.5 aria-hidden="true">
+                    <span .h-7 w-7 rounded-full sm:h-8 sm:w-8 bg-surface-3 bg-cover bg-center ring-2 ring-page>
+                    <span .h-7 w-7 rounded-full sm:h-8 sm:w-8 bg-surface-3 bg-cover bg-center ring-2 ring-page>
+                    <span .h-7 w-7 rounded-full sm:h-8 sm:w-8 bg-surface-3 bg-cover bg-center ring-2 ring-page>
+                    <span .h-7 w-7 rounded-full sm:h-8 sm:w-8 bg-surface-3 bg-cover bg-center ring-2 ring-page>
+                  <span .whitespace-nowrap>
+                    <span .font-bold text-accent>
+                      "10K+"
+                    "!-- -->trader tin dùng Backcom.io"
+                <h1 .mt-6 text-h1 text-ink>
+                  <span .bc-grad-text>
+                    "Backcom Forex"
+                  <span .block>
+                    "Hoàn Phí Tự Động Cho Trader Việt"
+                <p .mt-6 max-w-[52ch] text-body leading-relaxed text-ink-4 sm:text-lead>
+                  "Hoàn tới 100% hoa hồng IB khi giao dịch Forex qua mã đối tác Backcom.io — tự độn"
+                <div .mt-9 flex flex-wrap gap-3 max-sm:flex-col>
+                  <a .flex h-12 items-center gap-2 rounded-xl bg-cta px-6 text-small font-semibold text-cta-ink  href=#san>
+                    "Khám Phá Các Sàn Hỗ Trợ"
+                    "!-- -->"
+                    <svg .size-[1em] shrink-0  aria-hidden="true">
+                  <a .flex h-12 items-center gap-2 rounded-xl border border-hairline bg-surface-2/80 px-6 text-s href=/vi/dang-ky-hoan-phi>
+                    "Đăng Ký Tư Vấn"
+                <dl .mt-10 grid max-w-[560px] grid-cols-3 divide-x divide-hairline border-t border-hairline pt->
+                  <div .flex min-w-0 flex-col-reverse justify-end gap-1 px-3 first:pl-0 last:pr-0 sm:px-4>
+                    <dt .text-micro leading-snug font-medium tracking-wide text-ink-dim uppercase sm:text-micro>
+                      "Sàn Hỗ Trợ"
+                    <dd .text-h4 font-semibold text-ink tabular-nums max-[380px]:text-title sm:text-h3>
+                      "10+"
+                  <div .flex min-w-0 flex-col-reverse justify-end gap-1 px-3 first:pl-0 last:pr-0 sm:px-4>
+                    <dt .text-micro leading-snug font-medium tracking-wide text-ink-dim uppercase sm:text-micro>
+                      "Đã Hoàn Lại"
+                    <dd .text-h4 font-semibold text-ink tabular-nums max-[380px]:text-title sm:text-h3>
+                      "$8.2M+"
+                  <div .flex min-w-0 flex-col-reverse justify-end gap-1 px-3 first:pl-0 last:pr-0 sm:px-4>
+                    <dt .text-micro leading-snug font-medium tracking-wide text-ink-dim uppercase sm:text-micro>
+                      "Khách Hàng Hài Lòng"
+                    <dd .text-h4 font-semibold text-ink tabular-nums max-[380px]:text-title sm:text-h3>
+                      "98.6%"
+              <div .min-w-0 scroll-mt-28 id="bc-calc">
+                <div .bcx relative overflow-hidden rounded-3xl border border-hairline bg-surface-1>
+                  <div .bcx-stage relative px-5 pt-6 pb-5 sm:px-7 sm:pt-7>
+                    <div .flex items-center justify-between gap-3>
+                      <p .text-body font-semibold text-ink>
+                        "Bạn Được Hoàn Bao Nhiêu?"
+                      <span .shrink-0 rounded-full border border-hairline bg-surface-2 px-2.5 py-0.5 font-mono text-mic>
+                        "$7.96/lot"
+                    <div .relative>
+                      <svg .bcx-lines pointer-events-none absolute inset-0 aria-hidden="true">
+                      <fieldset .relative mt-5 min-w-0>
+                        <legend .sr-only>
+                          "Chọn Sàn"
+                        <div .flex flex-wrap justify-center gap-x-2 gap-y-6>
+                          <button .bcx-chip flex h-9 items-center gap-2 rounded-full border pr-3.5 pl-1.5 text-caption font-m aria-pressed="true" data-chip="true">
+                            <img .size-[22px] shrink-0 rounded-full object-cover src="https://backcom.io/wp-content/uploads/2026/01/exness.jpeg" alt="">
+                            "Exness"
+                          <button .bcx-chip flex h-9 items-center gap-2 rounded-full border pr-3.5 pl-1.5 text-caption font-m aria-pressed="false" data-chip="true">
+                            <img .size-[22px] shrink-0 rounded-full object-cover src="https://backcom.io/wp-content/uploads/2025/12/xm.png" alt="">
+                            "XM"
+                          <button .bcx-chip flex h-9 items-center gap-2 rounded-full border pr-3.5 pl-1.5 text-caption font-m aria-pressed="false" data-chip="true">
+                            <img .size-[22px] shrink-0 rounded-full object-cover src="https://backcom.io/wp-content/uploads/2026/03/idQAXq_VIl_logos.jpeg" alt="">
+                            "Vantage"
+                          <button .bcx-chip flex h-9 items-center gap-2 rounded-full border pr-3.5 pl-1.5 text-caption font-m aria-pressed="false" data-chip="true">
+                            <img .size-[22px] shrink-0 rounded-full object-cover src="https://backcom.io/wp-content/uploads/2025/05/hfm.jpg" alt="">
+                            "HFM"
+                          <button .bcx-chip flex h-9 items-center gap-2 rounded-full border pr-3.5 pl-1.5 text-caption font-m aria-pressed="false" data-chip="true">
+                            <img .size-[22px] shrink-0 rounded-full object-cover src="https://backcom.io/wp-content/uploads/2026/04/ec-markets.jpeg" alt="">
+                            "ECMarkets"
+                          <button .bcx-chip flex h-9 items-center gap-2 rounded-full border pr-3.5 pl-1.5 text-caption font-m aria-pressed="false" data-chip="true">
+                            <img .size-[22px] shrink-0 rounded-full object-cover src="https://backcom.io/wp-content/uploads/2026/08/ICMarkets.png" alt="">
+                            "IC Markets"
+                          <button .bcx-chip flex h-9 items-center gap-2 rounded-full border pr-3.5 pl-1.5 text-caption font-m aria-pressed="false" data-chip="true">
+                            <img .size-[22px] shrink-0 rounded-full object-cover src="https://backcom.io/wp-content/uploads/2026/04/vtmarkets.png" alt="">
+                            "VTMarkets"
+                          <button .bcx-chip flex h-9 items-center gap-2 rounded-full border pr-3.5 pl-1.5 text-caption font-m aria-pressed="false" data-chip="true">
+                            <img .size-[22px] shrink-0 rounded-full object-cover src="https://backcom.io/wp-content/uploads/2025/12/ultima.jpeg" alt="">
+                            "Ultima"
+                          <button .bcx-chip flex h-9 items-center gap-2 rounded-full border pr-3.5 pl-1.5 text-caption font-m aria-pressed="false" data-chip="true">
+                            <img .size-[22px] shrink-0 rounded-full object-cover src="https://backcom.io/media/2026/11/tickmill-logo.webp" alt="">
+                            "Tickmill"
+                          <button .bcx-chip flex h-9 items-center gap-2 rounded-full border pr-3.5 pl-1.5 text-caption font-m aria-pressed="false" data-chip="true">
+                            <img .size-[22px] shrink-0 rounded-full object-cover src="https://backcom.io/media/2026/11/tmgm-logo.webp" alt="">
+                            "TMGM"
+                      <div .relative mt-12 flex justify-center>
+                        <span .bcx-hub relative z-[1] inline-flex h-12 items-center gap-2.5 rounded-full pr-5 pl-3 text-s>
+                          <img .relative size-7 src="/brand/backcom-icon.svg" alt="">
+                          <span .relative>
+                            "Backcom.io"
+                    <span .bcx-pay aria-hidden="true">
+                    <div .rounded-2xl border border-hairline bg-page px-4 py-4 sm:px-5>
+                      <label .flex items-center justify-between gap-3 text-caption>
+                        <span .flex items-center gap-2 font-medium text-ink-2>
+                          <span .bcx-live size-2 rounded-full bg-accent aria-hidden="true">
+                          "Số lot giao dịch / tháng"
+                        <span .font-mono font-semibold text-ink tabular-nums>
+                          "50 lot"
+                      <input .bc-range mt-2 id="bc-calc-lots">
+                      <div .mt-3 border-t border-hairline pt-3>
+                        <div .flex items-end justify-between gap-3>
+                          <div>
+                            <p .text-micro font-medium tracking-wider whitespace-nowrap text-ink-dim uppercase>
+                              "Hoàn mỗi tháng"
+                            <p .mt-1 font-display text-h2 leading-none font-semibold text-accent tabular-nums>
+                              <span>
+                                <svg .absolute aria-hidden="true">
+                                <span .inline-block origin-bottom will-change-transform aria-hidden="true">
+                                  "$398"
+                                <span .sr-only aria-live="polite">
+                                  "$398"
+                          <div .text-right>
+                            <p .text-micro tracking-wider whitespace-nowrap text-ink-dim uppercase>
+                              "Mỗi năm"
+                            <p .mt-1 text-h4 leading-none font-semibold text-ink tabular-nums>
+                              <span>
+                                <svg .absolute aria-hidden="true">
+                                <span .inline-block origin-bottom will-change-transform aria-hidden="true">
+                                  "$4.776"
+                                <span .sr-only aria-live="polite">
+                                  "$4.776"
+                        <p .mt-2.5 text-caption text-ink-dim>
+                          "Ước tính theo mức hoàn $7.96/lot. Số thực tế tùy cặp tiền và loại tài khoản."
+                  <div .border-t border-hairline px-5 py-4 sm:px-7>
+                    <a .bc-press flex h-11 items-center justify-center gap-2 rounded-xl bg-cta text-small font-sem href=https://go.backcom.io/exness?utm_source=web-vi&amp;utm_medium=home_calc&amp;utm_campaign=broker-exness data-track="broker_signup" data-track-broker="Exness" data-track-lots="50" target="_blank" rel="nofollow noopener">
+                      "Nhận ~$398/tháng với Exness"
+                      <svg .size-[1em] shrink-0  aria-hidden="true">
+          <section .mx-auto w-full max-w-[1280px] px-3 pt-16 pb-16 sm:px-6>
+            <div .relative isolate overflow-hidden rounded-[28px] border border-hairline bg-surface-1 data-rv="pop">
+              <div .bc-hero-glow pointer-events-none absolute inset-0 -z-10 opacity-60 aria-hidden="true">
+              <div .grid items-center gap-10 px-6 py-12 sm:px-10 lg:px-14 lg:py-16 xl:grid-cols-[1fr_1fr] xl:g>
+                <div .min-w-0>
+                  <h2 .text-h2 text-ink data-rv="true">
+                    "Backcom Là Gì?"
+                  <p .mt-5 max-w-[56ch] text-body leading-relaxed text-ink-4 sm:text-lead data-rv="true">
+                    "Backcom (Back Commission) là chương trình hoàn phí giao dịch Forex. Trong đó, tr"
+                  <p .mt-5 max-w-[56ch] text-body leading-relaxed text-ink-4 sm:text-lead data-rv="true">
+                    "Backcom.io là dịch vụ hoàn phí giao dịch hàng đầu thị trường, là đối tác của nhi"
+                  <div .mt-8 flex flex-wrap gap-3 max-sm:flex-col data-rv="true">
+                    <a .flex h-12 items-center gap-2 rounded-full bg-cta px-6 text-small font-semibold text-cta-in href=#san>
+                      "Khám Phá Các Sàn Hỗ Trợ"
+                      "!-- -->"
+                      <svg .size-[1em] shrink-0  aria-hidden="true">
+                    <a .flex h-12 items-center rounded-full border border-edge-soft px-6 text-small font-semibold  href=/vi/dang-ky-hoan-phi>
+                      "Đăng Ký Tư Vấn"
+                  <p .mt-6 text-small text-ink-3 data-rv="true">
+                    "Đọc thêm:"
+                    "!-- -->"
+                    <a .font-semibold text-nav underline underline-offset-4 href=/vi/backcom-la-gi-hoan-phi-giao-dich>
+                      "Backcom Là Gì Và Cách Hoàn Phí Hoạt Động"
+                  <p .mt-6 text-small text-ink-dim data-rv="true">
+                    "Miễn phí đăng ký · Hoàn trọn đời · 10+ sàn đối tác"
+                <div .min-w-0 data-rv="right">
+                  <div .relative mx-auto hidden aspect-square w-full max-w-[560px] sm:block>
+                    <div .bc-cycle-glow pointer-events-none absolute inset-[12%] rounded-full aria-hidden="true">
+                    <svg .absolute inset-0 h-full w-full overflow-visible aria-hidden="true">
+                    <div .absolute top-1/2 left-1/2 w-[44%] -translate-x-1/2 -translate-y-1/2 text-center>
+                      <p .font-display text-h2 font-semibold text-accent tabular-nums>
+                        <span>
+                          <span .sr-only>
+                            "+$398"
+                          <span aria-hidden="true">
+                            "+$398"
+                      <p .mt-1.5 text-micro leading-snug text-ink-4>
+                        "/tháng · ví dụ 50 lot Exness"
+                    <span .bc-cycle-chip absolute rounded-full px-3 py-1 text-micro font-medium whitespace-nowrap tex>
+                      "Giao dịch, trả phí"
+                    <span .bc-cycle-chip absolute rounded-full px-3 py-1 text-micro font-medium whitespace-nowrap tex>
+                      "Sàn trả hoa hồng IB"
+                    <span .bc-cycle-chip absolute rounded-full px-3 py-1 text-micro font-medium whitespace-nowrap tex>
+                      "Hoàn lại tới 100%"
+                    <div .bc-cycle-card absolute flex h-[20%] w-[46%] -translate-x-1/2 -translate-y-1/2 items-center>
+                      <span .flex h-14 w-14 shrink-0 items-center justify-center aria-hidden="true">
+                        <span .bc-c3d inline-block h-11 w-11>
+                          <svg .h-full w-full overflow-visible aria-hidden="true">
+                      <span .min-w-0>
+                        <span .block text-small font-semibold text-ink>
+                          "Sàn Giao Dịch"
+                        <span .mt-0.5 line-clamp-3 block text-micro leading-snug text-ink-4>
+                          "Giao dịch phát sinh phí (spread/commission)"
+                    <div .bc-cycle-card absolute flex h-[20%] w-[38%] -translate-x-1/2 -translate-y-1/2 items-center>
+                      <span .flex h-14 w-14 shrink-0 items-center justify-center aria-hidden="true">
+                        <span .bc-c3d inline-block h-11 w-11>
+                          <svg .h-full w-full overflow-visible aria-hidden="true">
+                      <span .min-w-0>
+                        <span .block text-small font-semibold text-ink>
+                          "Backcom.io"
+                        <span .mt-0.5 line-clamp-3 block text-micro leading-snug text-ink-4>
+                          "IB chính thức — sàn trả hoa hồng"
+                    <div .bc-cycle-card absolute flex h-[20%] w-[38%] -translate-x-1/2 -translate-y-1/2 items-center>
+                      <span .flex h-14 w-14 shrink-0 items-center justify-center aria-hidden="true">
+                        <span .block rounded-full bg-surface-3 bg-cover bg-center ring-2 ring-accent-edge h-11 w-11>
+                      <span .min-w-0>
+                        <span .block text-small font-semibold text-ink>
+                          "Bạn"
+                        <span .mt-0.5 line-clamp-3 block text-micro leading-snug text-ink-4>
+                          "Đăng ký sàn qua mã Backcom.io"
+                  <div .sm:hidden>
+                    <p .text-center>
+                      <span .font-display text-h2 font-semibold text-accent tabular-nums>
+                        <span>
+                          <span .sr-only>
+                            "+$398"
+                          <span aria-hidden="true">
+                            "+$398"
+                      <span .mt-1 block text-micro text-ink-4>
+                        "/tháng · ví dụ 50 lot Exness"
+                    <ol .mt-5>
+                      <li>
+                        <div .bc-cycle-card flex items-center gap-3 rounded-2xl p-3 ring-1 ring-accent-edge>
+                          <span .flex h-12 w-12 shrink-0 items-center justify-center aria-hidden="true">
+                            <span .block rounded-full bg-surface-3 bg-cover bg-center ring-2 ring-accent-edge h-11 w-11>
+                          <span .min-w-0>
+                            <span .block text-small font-semibold text-ink>
+                              "Bạn"
+                            <span .mt-0.5 block text-micro leading-snug text-ink-4>
+                              "Đăng ký sàn qua mã Backcom.io"
+                        <div .flex items-center gap-3 py-2 pl-[30px]>
+                          <span .bc-cycle-vline h-8 w-[2px] rounded-full aria-hidden="true">
+                          <span .bc-cycle-chip rounded-full px-3 py-1 text-micro font-medium text-ink-2>
+                            <span .mr-1 text-accent aria-hidden="true">
+                              "↓"
+                            "Giao dịch, trả phí"
+                      <li>
+                        <div .bc-cycle-card flex items-center gap-3 rounded-2xl p-3 >
+                          <span .flex h-12 w-12 shrink-0 items-center justify-center aria-hidden="true">
+                            <span .bc-c3d inline-block h-11 w-11>
+                              <svg .h-full w-full overflow-visible aria-hidden="true">
+                          <span .min-w-0>
+                            <span .block text-small font-semibold text-ink>
+                              "Sàn Giao Dịch"
+                            <span .mt-0.5 block text-micro leading-snug text-ink-4>
+                              "Giao dịch phát sinh phí (spread/commission)"
+                        <div .flex items-center gap-3 py-2 pl-[30px]>
+                          <span .bc-cycle-vline h-8 w-[2px] rounded-full aria-hidden="true">
+                          <span .bc-cycle-chip rounded-full px-3 py-1 text-micro font-medium text-ink-2>
+                            <span .mr-1 text-accent aria-hidden="true">
+                              "↓"
+                            "Sàn trả hoa hồng IB"
+                      <li>
+                        <div .bc-cycle-card flex items-center gap-3 rounded-2xl p-3 >
+                          <span .flex h-12 w-12 shrink-0 items-center justify-center aria-hidden="true">
+                            <span .bc-c3d inline-block h-11 w-11>
+                              <svg .h-full w-full overflow-visible aria-hidden="true">
+                          <span .min-w-0>
+                            <span .block text-small font-semibold text-ink>
+                              "Backcom.io"
+                            <span .mt-0.5 block text-micro leading-snug text-ink-4>
+                              "IB chính thức — sàn trả hoa hồng"
+                        <div .flex items-center gap-3 py-2 pl-[30px]>
+                          <span .bc-cycle-vline h-8 w-[2px] rounded-full aria-hidden="true">
+                          <span .bc-cycle-chip rounded-full px-3 py-1 text-micro font-medium text-ink-2>
+                            <span .mr-1 text-accent aria-hidden="true">
+                              "↓"
+                            "Hoàn lại tới 100%"
+                    <p .flex items-center gap-2 pl-[22px] text-micro font-semibold text-accent>
+                      <span .flex h-5 w-5 items-center justify-center rounded-full ring-1 ring-accent-edge aria-hidden="true">
+                        "↺"
+                      "Bạn"
+          <section .scroll-mt-24 border-y border-hairline bg-surface-1/40 id="san">
+            <div .mx-auto w-full max-w-[1280px] px-4 py-20 sm:px-6>
+              <div .flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between>
+                <div .max-w-[880px]>
+                  <h2 .text-h2 text-ink data-rv="true">
+                    "Chọn Sàn Của Bạn"
+                  <p .mt-3 max-w-[62ch] text-body leading-relaxed text-ink-4 data-rv="true">
+                    "Đăng ký sàn Forex qua mã đối tác Backcom.io để được hoàn tới 100% hoa hồng IB, t"
+                <div data-rv="true">
+                  <a .inline-flex items-center gap-1.5 text-small font-semibold text-accent hover:underline href=/vi/broker>
+                    "Tất Cả Sàn"
+                    "!-- -->"
+                    <svg .size-[1em] shrink-0  aria-hidden="true">
+              <div .mt-8 data-rv="true">
+                <div>
+                  <div .inline-flex rounded-2xl border border-hairline bg-surface-1 p-1.5 aria-label="Chọn Sàn Của Bạn">
+                    <button .bc-press flex h-10 items-center gap-2 rounded-xl px-5 text-small font-semibold transition- aria-selected="true">
+                      "Forex"
+                      <span .rounded-md px-1.5 text-micro tabular-nums bg-black/15>
+                        "10"
+                    <button .bc-press flex h-10 items-center gap-2 rounded-xl px-5 text-small font-semibold transition- aria-selected="false">
+                      "Crypto"
+                  <div .mt-8>
+                    <div .rounded-2xl border border-warn-edge bg-warn-soft p-5 text-small text-ink-3>
+                      <p .font-semibold text-warn>
+                        "Sàn Crypto Không Có Sẵn Ở Bản Tiếng Việt"
+                      <div .mt-2 leading-relaxed [&amp;_a]:text-accent [&amp;_a]:underline>
+                        <p>
+                          "Backcom.io hiện không cung cấp nội dung giới thiệu sàn crypto bằng tiếng Việt."
+                  <div .mt-8>
+                    <div .grid gap-4 lg:grid-cols-[300px_minmax(0,1fr)]>
+                      <div .xp-list -mx-4 flex gap-2 overflow-x-auto px-4 pb-1 lg:sticky lg:top-24 lg:mx-0 lg:max-h-[c aria-orientation="vertical">
+                        <button .relative flex shrink-0 items-center gap-3 rounded-2xl border px-3 py-2 text-left transitio aria-selected="true">
+                          <span .absolute top-2.5 bottom-2.5 left-0 hidden w-[3px] rounded-full bg-accent lg:block aria-hidden="true">
+                          <picture .shrink-0>
+                            <img .rounded-xl object-cover ring-1 ring-hairline src="https://backcom.io/wp-content/uploads/2026/01/exness-300x300.jpeg" alt="Exness">
+                          <span .min-w-0 flex-1>
+                            <span .flex items-center gap-1.5 text-small font-semibold whitespace-nowrap text-ink>
+                              "Exness"
+                            <span .hidden text-caption text-ink-4 lg:block>
+                              "Lên tới $34/lot"
+                          <span .hidden text-small font-bold whitespace-nowrap tabular-nums lg:block text-accent>
+                            "100%"
+                        <button .relative flex shrink-0 items-center gap-3 rounded-2xl border px-3 py-2 text-left transitio aria-selected="false">
+                          <picture .shrink-0>
+                            <img .rounded-xl object-cover ring-1 ring-hairline src="https://backcom.io/wp-content/uploads/2025/12/xm-300x300.png" alt="XM">
+                          <span .min-w-0 flex-1>
+                            <span .flex items-center gap-1.5 text-small font-semibold whitespace-nowrap text-ink>
+                              "XM"
+                            <span .hidden text-caption text-ink-4 lg:block>
+                              "Lên tới $81/lot"
+                          <span .hidden text-small font-bold whitespace-nowrap tabular-nums lg:block text-ink-2>
+                            "90%"
+                        <button .relative flex shrink-0 items-center gap-3 rounded-2xl border px-3 py-2 text-left transitio aria-selected="false">
+                          <picture .shrink-0>
+                            <img .rounded-xl object-cover ring-1 ring-hairline src="https://backcom.io/wp-content/uploads/2026/03/idQAXq_VIl_logos.webp" alt="Vantage">
+                          <span .min-w-0 flex-1>
+                            <span .flex items-center gap-1.5 text-small font-semibold whitespace-nowrap text-ink>
+                              "Vantage"
+                            <span .hidden text-caption text-ink-4 lg:block>
+                              "Lên tới $18/lot"
+                          <span .hidden text-small font-bold whitespace-nowrap tabular-nums lg:block text-ink-2>
+                            "100%"
+                        <button .relative flex shrink-0 items-center gap-3 rounded-2xl border px-3 py-2 text-left transitio aria-selected="false">
+                          <picture .shrink-0>
+                            <img .rounded-xl object-cover ring-1 ring-hairline src="https://backcom.io/wp-content/uploads/2025/05/hfm-300x300.jpg" alt="HFM">
+                          <span .min-w-0 flex-1>
+                            <span .flex items-center gap-1.5 text-small font-semibold whitespace-nowrap text-ink>
+                              "HFM"
+                            <span .hidden text-caption text-ink-4 lg:block>
+                              "Lên tới $18/lot"
+                          <span .hidden text-small font-bold whitespace-nowrap tabular-nums lg:block text-ink-2>
+                            "100%"
+                        <button .relative flex shrink-0 items-center gap-3 rounded-2xl border px-3 py-2 text-left transitio aria-selected="false">
+                          <picture .shrink-0>
+                            <img .rounded-xl object-cover ring-1 ring-hairline src="https://backcom.io/wp-content/uploads/2026/04/ec-markets-300x300.jpeg" alt="ECMarkets">
+                          <span .min-w-0 flex-1>
+                            <span .flex items-center gap-1.5 text-small font-semibold whitespace-nowrap text-ink>
+                              "ECMarkets"
+                            <span .hidden text-caption text-ink-4 lg:block>
+                              "Lên tới $38/lot"
+                          <span .hidden text-small font-bold whitespace-nowrap tabular-nums lg:block text-ink-2>
+                            "100%"
+                        <button .relative flex shrink-0 items-center gap-3 rounded-2xl border px-3 py-2 text-left transitio aria-selected="false">
+                          <picture .shrink-0>
+                            <img .rounded-xl object-cover ring-1 ring-hairline src="https://backcom.io/wp-content/uploads/2026/08/ICMarkets-300x300.png" alt="IC Markets">
+                          <span .min-w-0 flex-1>
+                            <span .flex items-center gap-1.5 text-small font-semibold whitespace-nowrap text-ink>
+                              "IC Markets"
+                            <span .hidden text-caption text-ink-4 lg:block>
+                              "Lên tới $4/lot"
+                          <span .hidden text-small font-bold whitespace-nowrap tabular-nums lg:block text-ink-2>
+                            "$4 / lot"
+                        <button .relative flex shrink-0 items-center gap-3 rounded-2xl border px-3 py-2 text-left transitio aria-selected="false">
+                          <picture .shrink-0>
+                            <img .rounded-xl object-cover ring-1 ring-hairline src="https://backcom.io/wp-content/uploads/2026/04/vtmarkets.png" alt="VTMarkets">
+                          <span .min-w-0 flex-1>
+                            <span .flex items-center gap-1.5 text-small font-semibold whitespace-nowrap text-ink>
+                              "VTMarkets"
+                            <span .hidden text-caption text-ink-4 lg:block>
+                              "Lên tới $64/lot"
+                          <span .hidden text-small font-bold whitespace-nowrap tabular-nums lg:block text-ink-2>
+                            "100%"
+                        <button .relative flex shrink-0 items-center gap-3 rounded-2xl border px-3 py-2 text-left transitio aria-selected="false">
+                          <picture .shrink-0>
+                            <img .rounded-xl object-cover ring-1 ring-hairline src="https://backcom.io/wp-content/uploads/2025/12/ultima-300x300.jpeg" alt="Ultima">
+                          <span .min-w-0 flex-1>
+                            <span .flex items-center gap-1.5 text-small font-semibold whitespace-nowrap text-ink>
+                              "Ultima"
+                            <span .hidden text-caption text-ink-4 lg:block>
+                              "Lên tới $22.4/lot"
+                          <span .hidden text-small font-bold whitespace-nowrap tabular-nums lg:block text-ink-2>
+                            "100%"
+                        <button .relative flex shrink-0 items-center gap-3 rounded-2xl border px-3 py-2 text-left transitio aria-selected="false">
+                          <picture .shrink-0>
+                            <img .rounded-xl object-cover ring-1 ring-hairline src="https://backcom.io/media/2026/11/tickmill-logo.webp" alt="Tickmill">
+                          <span .min-w-0 flex-1>
+                            <span .flex items-center gap-1.5 text-small font-semibold whitespace-nowrap text-ink>
+                              "Tickmill"
+                            <span .hidden text-caption text-ink-4 lg:block>
+                              "Lên tới $16/lot"
+                          <span .hidden text-small font-bold whitespace-nowrap tabular-nums lg:block text-ink-2>
+                            "—"
+                        <button .relative flex shrink-0 items-center gap-3 rounded-2xl border px-3 py-2 text-left transitio aria-selected="false">
+                          <picture .shrink-0>
+                            <img .rounded-xl object-cover ring-1 ring-hairline src="https://backcom.io/media/2026/11/tmgm-logo.webp" alt="TMGM">
+                          <span .min-w-0 flex-1>
+                            <span .flex items-center gap-1.5 text-small font-semibold whitespace-nowrap text-ink>
+                              "TMGM"
+                            <span .hidden text-caption text-ink-4 lg:block>
+                              "Lên tới $18.4/lot"
+                          <span .hidden text-small font-bold whitespace-nowrap tabular-nums lg:block text-ink-2>
+                            "—"
+                      <article .xp-card relative self-start overflow-hidden rounded-3xl border border-hairline bg-surface->
+                        <span .xp-glow pointer-events-none absolute inset-x-0 top-0 h-40 aria-hidden="true">
+                        <header .relative flex flex-wrap items-center gap-4>
+                          <picture .shrink-0>
+                            <img .rounded-xl object-cover ring-1 ring-hairline src="https://backcom.io/wp-content/uploads/2026/01/exness-300x300.jpeg" alt="Exness">
+                          <div .min-w-0 flex-1>
+                            <div .flex flex-wrap items-center gap-x-2.5 gap-y-1>
+                              <h3 .text-h4 text-ink>
+                                "Exness"
+                              <span .xp-priority inline-flex h-6 items-center gap-1.5 rounded-full pr-2.5 pl-1.5 text-micro fon>
+                                <svg .shrink-0 aria-hidden="true">
+                                "Đối Tác Ưu Tiên"
+                            <p .mt-0.5 text-caption text-ink-4>
+                              <span .whitespace-nowrap text-mark>
+                                "★"
+                                "!-- -->4.8"
+                              "·"
+                              <span .whitespace-nowrap>
+                                "1,250"
+                                "!-- -->+"
+                              <span .whitespace-nowrap>
+                                "Đã Tham Gia"
+                          <div .text-right>
+                            <p .font-display text-h2 leading-none font-semibold text-accent tabular-nums>
+                              "100%"
+                            <p .mt-1 text-caption text-ink-4>
+                              "hoa hồng IB"
+                        <dl .xp-kpis relative mt-5 overflow-hidden rounded-2xl border border-hairline bg-surface-2>
+                          <div .xp-kpi flex items-baseline justify-between gap-3 px-4 py-3 sm:block sm:py-3.5>
+                            <dt .text-caption text-ink-4>
+                              "Hoàn tối đa"
+                            <dd .text-right text-small font-semibold text-ink tabular-nums sm:mt-1 sm:text-left sm:text-bod>
+                              "$34/lot"
+                          <div .xp-kpi flex items-baseline justify-between gap-3 px-4 py-3 sm:block sm:py-3.5>
+                            <dt .text-caption text-ink-4>
+                              "Chu kỳ trả"
+                            <dd .text-right text-small font-semibold text-ink tabular-nums sm:mt-1 sm:text-left sm:text-bod>
+                              "Hàng ngày"
+                          <div .xp-kpi flex items-baseline justify-between gap-3 px-4 py-3 sm:block sm:py-3.5>
+                            <dt .text-caption text-ink-4>
+                              "Nhận vào"
+                            <dd .text-right text-small font-semibold text-ink tabular-nums sm:mt-1 sm:text-left sm:text-bod>
+                              "Tài khoản giao dịch"
+                        <p .relative mt-2.5 px-0.5 text-caption text-ink-4>
+                          "Nền tảng"
+                          "!-- -->:"
+                          <span .text-ink-2>
+                            "MT4 · MT5 · Web · iOS · Android"
+                        <div .mt-7>
+                          <div .flex flex-wrap items-center justify-between gap-3>
+                            <h4 .text-body font-semibold text-ink>
+                              "Hướng Dẫn Nhanh"
+                            <button .inline-flex h-9 items-center gap-2 rounded-lg px-1 text-small font-semibold text-ink-2 tra>
+                              <svg .shrink-0 aria-hidden="true">
+                              "Video hướng dẫn"
+                            <dialog .xp-dialog m-auto w-[min(880px,calc(100vw-24px))] overflow-hidden rounded-3xl border border aria-label="Hướng Dẫn Đăng Ký Tài Khoản Exness Để Nhận Backcom 100%">
+                              <div .flex items-center justify-between gap-4 px-5 py-3.5>
+                                <p .min-w-0 truncate text-small font-semibold text-ink>
+                                  "Hướng Dẫn Đăng Ký Tài Khoản Exness Để Nhận Backcom 100%"
+                                <button .grid size-8 shrink-0 place-items-center rounded-full border border-hairline text-ink-3 hov aria-label="Đóng">
+                                  <svg aria-hidden="true">
+                              <div .aspect-video w-full bg-black>
+                          <div .mt-3 grid grid-cols-2 gap-1 rounded-2xl border border-hairline bg-page p-1>
+                            <button .min-h-10 rounded-xl px-2 py-1.5 text-small leading-tight font-semibold text-balance transi aria-selected="true">
+                              "Chưa có tài khoản"
+                            <button .min-h-10 rounded-xl px-2 py-1.5 text-small leading-tight font-semibold text-balance transi aria-selected="false">
+                              "Đã có tài khoản"
+                          <div>
+                            <div .mt-5 grid gap-4>
+                              <ol>
+                                <li .relative flex gap-3.5 pb-5 last:pb-0>
+                                  <span .absolute top-8 bottom-1 left-[13px] w-px bg-hairline [li:last-child&gt;&amp;]:hidden aria-hidden="true">
+                                  <span .grid size-7 shrink-0 place-items-center rounded-full bg-accent-faint font-mono text-captio>
+                                    "1"
+                                  <div .min-w-0 flex-1 pt-0.5 text-small text-ink-2>
+                                    <span .xp-html>
+                                      "Đăng ký tài khoản Exness qua link giới thiệu của Backcom.io (Mã giới thiệu:"
+                                      <strong>
+                                        "backcomio"
+                                      ")."
+                                    <div .mt-2.5 flex flex-wrap items-end gap-x-3 gap-y-2>
+                                      <a .bc-press inline-flex h-10 items-center gap-1.5 rounded-xl bg-cta px-4 text-small font-semi href=https://go.backcom.io/exness?utm_source=web-vi&amp;utm_medium=home_picker&amp;utm_campaign=broker-exness target="_blank" rel="nofollow noopener" data-track="broker_signup" data-track-broker="Exness">
+                                        "Đăng Ký"
+                                        "!-- -->"
+                                        "!-- -->Exness"
+                                        "!-- -->"
+                                        <svg .shrink-0 aria-hidden="true">
+                                      <div .w-full max-w-[300px] sm:w-[300px]>
+                                        <p .mb-1 text-caption text-ink-4>
+                                          "Hoặc nhập mã giới thiệu khi đăng ký:"
+                                        <button .flex w-full items-center gap-2 rounded-lg border border-dashed px-2.5 py-1.5 text-left tra data-track="copy_code" data-track-code="backcomio" aria-label="Mã Giới Thiệu: backcomio">
+                                          <span .max-w-[50%] min-w-0 shrink truncate text-micro font-medium text-ink-dim>
+                                            "Mã Giới Thiệu:"
+                                          <span .min-w-0 flex-1 truncate font-mono text-right>
+                                            <span .text-micro font-semibold text-ink>
+                                              "backcomio"
+                                          <span .flex shrink-0 items-center gap-1 text-micro font-semibold text-accent>
+                                            <svg aria-hidden="true">
+                                            <span aria-live="polite">
+                                              "Sao Chép"
+                                <li .relative flex gap-3.5 pb-5 last:pb-0>
+                                  <span .absolute top-8 bottom-1 left-[13px] w-px bg-hairline [li:last-child&gt;&amp;]:hidden aria-hidden="true">
+                                  <span .grid size-7 shrink-0 place-items-center rounded-full bg-accent-faint font-mono text-captio>
+                                    "2"
+                                  <div .min-w-0 flex-1 pt-0.5 text-small text-ink-2>
+                                    <span .xp-html>
+                                      "KYC (xác minh tài khoản) bằng 1 trong 3 loại giấy tờ: CCCD, Bằng lái xe, Hộ chiế"
+                                <li .relative flex gap-3.5 pb-5 last:pb-0>
+                                  <span .absolute top-8 bottom-1 left-[13px] w-px bg-hairline [li:last-child&gt;&amp;]:hidden aria-hidden="true">
+                                  <span .grid size-7 shrink-0 place-items-center rounded-full bg-accent-faint font-mono text-captio>
+                                    "3"
+                                  <div .min-w-0 flex-1 pt-0.5 text-small text-ink-2>
+                                    <span .xp-html>
+                                      "Nạp tiền và giao dịch như bình thường — hoàn phí Exness tự động cộng thẳng vào t"
+                            <div .flex gap-2.5 rounded-xl px-3.5 py-2.5 text-caption leading-relaxed bg-surface-2 text-ink-3>
+                              <svg .mt-0.5 shrink-0 text-mark aria-hidden="true">
+                              <div .xp-html min-w-0>
+                                <strong>
+                                  "Lưu ý:"
+                                "Nếu đăng ký bằng trình duyệt, hãy mở"
+                                <strong>
+                                  "tab ẩn danh (Incognito)"
+                                "để tránh rớt link giới thiệu. Tốt nhất nên"
+                                <strong>
+                                  "ưu tiên nhập mã giới thiệu “backcomio”"
+                                "khi đăng ký."
+                          <div>
+                            <div .mt-5 flex flex-wrap gap-3>
+                              <div .w-full max-w-[440px]>
+                                <button .flex w-full items-center gap-2 rounded-lg border border-dashed px-2.5 py-1.5 text-left tra data-track="copy_code" data-track-code="backcomio" aria-label="Mã Giới Thiệu: backcomio">
+                                  <span .max-w-[50%] min-w-0 shrink truncate text-micro font-medium text-ink-dim>
+                                    "Mã Giới Thiệu:"
+                                  <span .min-w-0 flex-1 truncate font-mono text-right>
+                                    <span .text-micro font-semibold text-ink>
+                                      "backcomio"
+                                  <span .flex shrink-0 items-center gap-1 text-micro font-semibold text-accent>
+                                    <svg aria-hidden="true">
+                                    <span aria-live="polite">
+                                      "Sao Chép"
+                            <div .mt-5 grid gap-4>
+                              <p .xp-html text-small font-semibold text-ink>
+                                "Cách 1 — Khuyên dùng: tạo tài khoản mới bằng email khác"
+                              <ol>
+                                <li .relative flex gap-3.5 pb-5 last:pb-0>
+                                  <span .absolute top-8 bottom-1 left-[13px] w-px bg-hairline [li:last-child&gt;&amp;]:hidden aria-hidden="true">
+                                  <span .grid size-7 shrink-0 place-items-center rounded-full bg-accent-faint font-mono text-captio>
+                                    "1"
+                                  <div .min-w-0 flex-1 pt-0.5 text-small text-ink-2>
+                                    <span .xp-html>
+                                      "Đăng ký tài khoản Exness mới qua link giới thiệu của Backcom.io (Mã:"
+                                      <strong>
+                                        "backcomio"
+                                      ") bằng một địa chỉ email mới."
+                                <li .relative flex gap-3.5 pb-5 last:pb-0>
+                                  <span .absolute top-8 bottom-1 left-[13px] w-px bg-hairline [li:last-child&gt;&amp;]:hidden aria-hidden="true">
+                                  <span .grid size-7 shrink-0 place-items-center rounded-full bg-accent-faint font-mono text-captio>
+                                    "2"
+                                  <div .min-w-0 flex-1 pt-0.5 text-small text-ink-2>
+                                    <span .xp-html>
+                                      "KYC bằng CCCD / Bằng lái xe / Hộ chiếu. Exness cho dùng cùng số điện thoại và gi"
+                                <li .relative flex gap-3.5 pb-5 last:pb-0>
+                                  <span .absolute top-8 bottom-1 left-[13px] w-px bg-hairline [li:last-child&gt;&amp;]:hidden aria-hidden="true">
+                                  <span .grid size-7 shrink-0 place-items-center rounded-full bg-accent-faint font-mono text-captio>
+                                    "3"
+                                  <div .min-w-0 flex-1 pt-0.5 text-small text-ink-2>
+                                    <span .xp-html>
+                                      "Nạp tiền và giao dịch như bình thường."
+                              <p .xp-html text-small font-semibold text-ink>
+                                "Cách 2 — Chuyển đối tác (đổi IB) nếu không muốn tạo tài khoản mới"
+                              <ol>
+                                <li .relative flex gap-3.5 pb-5 last:pb-0>
+                                  <span .absolute top-8 bottom-1 left-[13px] w-px bg-hairline [li:last-child&gt;&amp;]:hidden aria-hidden="true">
+                                  <span .grid size-7 shrink-0 place-items-center rounded-full bg-accent-faint font-mono text-captio>
+                                    "1"
+                                  <div .min-w-0 flex-1 pt-0.5 text-small text-ink-2>
+                                    <span .xp-html>
+                                      "Đăng nhập tài khoản Exness, vào mục"
+                                      <strong>
+                                        "Hồ sơ"
+                                      "rồi chọn"
+                                      <strong>
+                                        "Chat trực tuyến"
+                                      "."
+                                <li .relative flex gap-3.5 pb-5 last:pb-0>
+                                  <span .absolute top-8 bottom-1 left-[13px] w-px bg-hairline [li:last-child&gt;&amp;]:hidden aria-hidden="true">
+                                  <span .grid size-7 shrink-0 place-items-center rounded-full bg-accent-faint font-mono text-captio>
+                                    "2"
+                                  <div .min-w-0 flex-1 pt-0.5 text-small text-ink-2>
+                                    <span .xp-html>
+                                      "Gửi câu lệnh"
+                                      <strong>
+                                        "“Đổi đối tác”"
+                                      "để yêu cầu thay đổi mã đối tác."
+                                <li .relative flex gap-3.5 pb-5 last:pb-0>
+                                  <span .absolute top-8 bottom-1 left-[13px] w-px bg-hairline [li:last-child&gt;&amp;]:hidden aria-hidden="true">
+                                  <span .grid size-7 shrink-0 place-items-center rounded-full bg-accent-faint font-mono text-captio>
+                                    "3"
+                                  <div .min-w-0 flex-1 pt-0.5 text-small text-ink-2>
+                                    <span .xp-html>
+                                      "Nhấn liên kết BOT gửi để mở bảng thay đổi đối tác; đăng nhập Exness rồi quay lại"
+                                <li .relative flex gap-3.5 pb-5 last:pb-0>
+                                  <span .absolute top-8 bottom-1 left-[13px] w-px bg-hairline [li:last-child&gt;&amp;]:hidden aria-hidden="true">
+                                  <span .grid size-7 shrink-0 place-items-center rounded-full bg-accent-faint font-mono text-captio>
+                                    "4"
+                                  <div .min-w-0 flex-1 pt-0.5 text-small text-ink-2>
+                                    <span .xp-html>
+                                      "Chọn lý do"
+                                      <strong>
+                                        "“Tín hiệu giao dịch”"
+                                      ", dán link đối tác: https://one.toexness.com/a/backcomio."
+                                <li .relative flex gap-3.5 pb-5 last:pb-0>
+                                  <span .absolute top-8 bottom-1 left-[13px] w-px bg-hairline [li:last-child&gt;&amp;]:hidden aria-hidden="true">
+                                  <span .grid size-7 shrink-0 place-items-center rounded-full bg-accent-faint font-mono text-captio>
+                                    "5"
+                                  <div .min-w-0 flex-1 pt-0.5 text-small text-ink-2>
+                                    <span .xp-html>
+                                      "Nhấn"
+                                      <strong>
+                                        "Gửi"
+                                      "và chờ Exness xem xét — thường 24–48 giờ có email kết quả. Exness có quyền chấp "
+                                <li .relative flex gap-3.5 pb-5 last:pb-0>
+                                  <span .absolute top-8 bottom-1 left-[13px] w-px bg-hairline [li:last-child&gt;&amp;]:hidden aria-hidden="true">
+                                  <span .grid size-7 shrink-0 place-items-center rounded-full bg-accent-faint font-mono text-captio>
+                                    "6"
+                                  <div .min-w-0 flex-1 pt-0.5 text-small text-ink-2>
+                                    <span .xp-html>
+                                      "Sau khi Exness duyệt, tạo tài khoản MT4/MT5 mới và giao dịch trên đó để nhận Bac"
+                          <div .mt-6 flex flex-col gap-3 border-t border-hairline pt-4 lg:flex-row lg:items-start lg:justi>
+                            <a .inline-flex shrink-0 items-center gap-1.5 text-small font-semibold whitespace-nowrap text- href=/vi/broker/exness>
+                              "Xem hướng dẫn chi tiết"
+                              "!-- -->"
+                              <svg .shrink-0 aria-hidden="true">
+                            <p .min-w-0 text-caption leading-relaxed text-ink-4 lg:max-w-[560px] lg:text-right [&amp;_b]:f>
+                              <span>
+                                <b>
+                                  "Lưu ý:"
+                                "Backcom.io là đơn vị trung gian hoàn phí (cashback) độc lập, không kêu gọi đầu t"
+                              <a .font-semibold whitespace-nowrap text-accent hover:underline href=/vi/risk-disclaimer>
+                                "Xem chi tiết"
+                                <span .sr-only>
+                                  ":"
+                                  "!-- -->Cảnh Báo Rủi Ro"
+                      <article .xp-card>
+                        <a href=/vi/broker/xm>
+                          "Xem hướng dẫn chi tiết"
+                          "!-- -->"
+                          "!-- -->XM"
+                      <article .xp-card>
+                        <a href=/vi/broker/vantage>
+                          "Xem hướng dẫn chi tiết"
+                          "!-- -->"
+                          "!-- -->Vantage"
+                      <article .xp-card>
+                        <a href=/vi/broker/hfm>
+                          "Xem hướng dẫn chi tiết"
+                          "!-- -->"
+                          "!-- -->HFM"
+                      <article .xp-card>
+                        <a href=/vi/broker/ecmarkets>
+                          "Xem hướng dẫn chi tiết"
+                          "!-- -->"
+                          "!-- -->ECMarkets"
+                      <article .xp-card>
+                        <a href=/vi/broker/icmarkets>
+                          "Xem hướng dẫn chi tiết"
+                          "!-- -->"
+                          "!-- -->IC Markets"
+                      <article .xp-card>
+                        <a href=/vi/broker/vtmarkets>
+                          "Xem hướng dẫn chi tiết"
+                          "!-- -->"
+                          "!-- -->VTMarkets"
+                      <article .xp-card>
+                        <a href=/vi/broker/ultima>
+                          "Xem hướng dẫn chi tiết"
+                          "!-- -->"
+                          "!-- -->Ultima"
+                      <article .xp-card>
+                        <a href=/vi/broker/tickmill>
+                          "Xem hướng dẫn chi tiết"
+                          "!-- -->"
+                          "!-- -->Tickmill"
+                      <article .xp-card>
+                        <a href=/vi/broker/tmgm>
+                          "Xem hướng dẫn chi tiết"
+                          "!-- -->"
+                          "!-- -->TMGM"
+          <section .mx-auto w-full max-w-[1280px] px-4 py-20 sm:px-6>
+            <div .flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between>
+              <div .max-w-[880px]>
+                <h2 .text-h2 text-ink data-rv="true">
+                  "Có Và Không Có Hoàn Phí"
+                <p .mt-3 max-w-[62ch] text-body leading-relaxed text-ink-4 data-rv="true">
+                  "Cùng một khối lượng giao dịch, trader nhận hoàn phí trả ít chi phí hơn cho mỗi l"
+            <div .cmp relative mt-8 overflow-hidden rounded-3xl border border-hairline bg-surface-1>
+              <div .pointer-events-none absolute inset-0 hidden md:grid grid-cols-2 md:grid-cols-[minmax(0,1.1 aria-hidden="true">
+                <span>
+                <span .border-x border-accent-edge bg-accent-faint>
+                <span>
+              <div .relative grid border-b border-hairline grid-cols-2 md:grid-cols-[minmax(0,1.15fr)_minmax(0 data-rv="fade">
+                <div .col-span-2 flex flex-wrap items-center justify-between gap-4 border-b border-hairline px-5>
+                  <div>
+                    <p .text-title text-ink>
+                      "So Sánh"
+                    <p .mt-0.5 text-caption text-ink-4>
+                      "Trader tích cực"
+                      "!-- --> ·"
+                      "!-- -->50"
+                      "!-- --> lot"
+                      "!-- -->/tháng"
+                  <div .inline-flex gap-1 rounded-xl bg-surface-3 p-1 aria-label="Bạn nhận lại mỗi tháng">
+                    <button .bc-press h-8 rounded-lg px-3 text-caption font-semibold whitespace-nowrap tabular-nums tra aria-checked="false">
+                      "10"
+                      "!-- --> lot"
+                    <button .bc-press h-8 rounded-lg px-3 text-caption font-semibold whitespace-nowrap tabular-nums tra aria-checked="true">
+                      "50"
+                      "!-- --> lot"
+                    <button .bc-press h-8 rounded-lg px-3 text-caption font-semibold whitespace-nowrap tabular-nums tra aria-checked="false">
+                      "200"
+                      "!-- --> lot"
+                <div .cmp-glow relative overflow-hidden px-4 py-5 text-center>
+                  <p .relative inline-flex items-center gap-2 text-title text-ink md:text-h4>
+                    <img .size-5 shrink-0 src="/brand/backcom-icon.svg" alt="">
+                    "Backcom.io"
+                  <p .relative mt-0.5 text-micro font-semibold tracking-wider text-accent uppercase>
+                    "Hoàn Phí"
+                <div .px-4 py-5 text-center>
+                  <p .text-title text-ink-3 md:text-h4>
+                    "Trực Tiếp / KOL"
+                  <p .mt-0.5 text-micro font-semibold tracking-wider text-down uppercase>
+                    "Không Hoàn Phí"
+              <ul .relative>
+                <li .grid border-b border-hairline grid-cols-2 md:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)_min data-rv="true">
+                  <div .col-span-2 px-5 pt-5 sm:px-8 md:col-span-1 md:py-5>
+                    <p .text-small font-semibold text-ink>
+                      "Hoa Hồng"
+                    <p .mt-0.5 text-caption text-ink-4>
+                      "Hoa hồng sàn trả cho mỗi lệnh đi về đâu"
+                  <div .flex items-center gap-3 px-4 py-4 md:py-5>
+                    <span .grid size-6 shrink-0 place-items-center rounded-full bg-accent-faint text-accent ring-1 ri>
+                      <svg aria-hidden="true">
+                    <span .text-small font-medium text-ink>
+                      "Đối tác chính thức, hoa hồng cao hơn"
+                  <div .flex items-center gap-3 px-4 py-4 md:py-5>
+                    <span .grid size-6 shrink-0 place-items-center rounded-full bg-surface-3 text-ink-4>
+                      <svg aria-hidden="true">
+                    <span .text-small text-ink-4>
+                      "Thành hoa hồng của KOL"
+                <li .grid border-b border-hairline grid-cols-2 md:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)_min data-rv="true">
+                  <div .col-span-2 px-5 pt-5 sm:px-8 md:col-span-1 md:py-5>
+                    <p .text-small font-semibold text-ink>
+                      "Phí Giao Dịch"
+                    <p .mt-0.5 text-caption text-ink-4>
+                      "Phần phí bạn đã trả có quay lại không"
+                  <div .flex items-center gap-3 px-4 py-4 md:py-5>
+                    <span .grid size-6 shrink-0 place-items-center rounded-full bg-accent-faint text-accent ring-1 ri>
+                      <svg aria-hidden="true">
+                    <span .text-small font-medium text-ink>
+                      "Phần lớn hoa hồng hoàn lại cho bạn"
+                  <div .flex items-center gap-3 px-4 py-4 md:py-5>
+                    <span .grid size-6 shrink-0 place-items-center rounded-full bg-surface-3 text-ink-4>
+                      <svg aria-hidden="true">
+                    <span .text-small text-ink-4>
+                      "Sàn giữ lại toàn bộ"
+                <li .grid border-b border-hairline grid-cols-2 md:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)_min data-rv="true">
+                  <div .col-span-2 px-5 pt-5 sm:px-8 md:col-span-1 md:py-5>
+                    <p .text-small font-semibold text-ink>
+                      "Hoàn Lại"
+                    <p .mt-0.5 text-caption text-ink-4>
+                      "Bạn nhận lại thế nào và trong bao lâu"
+                  <div .flex items-center gap-3 px-4 py-4 md:py-5>
+                    <span .grid size-6 shrink-0 place-items-center rounded-full bg-accent-faint text-accent ring-1 ri>
+                      <svg aria-hidden="true">
+                    <span .text-small font-medium text-ink>
+                      "Tự động, liên tục, trọn đời"
+                  <div .flex items-center gap-3 px-4 py-4 md:py-5>
+                    <span .grid size-6 shrink-0 place-items-center rounded-full bg-surface-3 text-ink-4>
+                      <svg aria-hidden="true">
+                    <span .text-small text-ink-4>
+                      "Không có cách nhận lại"
+                <li .grid border-b border-hairline grid-cols-2 md:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)_min data-rv="true">
+                  <div .col-span-2 px-5 pt-5 sm:px-8 md:col-span-1 md:py-5>
+                    <p .text-small font-semibold text-ink>
+                      "Minh Bạch"
+                    <p .mt-0.5 text-caption text-ink-4>
+                      "Bạn có theo dõi được dòng tiền không"
+                  <div .flex items-center gap-3 px-4 py-4 md:py-5>
+                    <span .grid size-6 shrink-0 place-items-center rounded-full bg-accent-faint text-accent ring-1 ri>
+                      <svg aria-hidden="true">
+                    <span .text-small font-medium text-ink>
+                      "Theo dõi realtime trên dashboard"
+                  <div .flex items-center gap-3 px-4 py-4 md:py-5>
+                    <span .grid size-6 shrink-0 place-items-center rounded-full bg-surface-3 text-ink-4>
+                      <svg aria-hidden="true">
+                    <span .text-small text-ink-4>
+                      "Không theo dõi được dòng tiền"
+                <li .grid grid-cols-2 md:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)_minmax(0,1fr)] data-rv="true">
+                  <div .col-span-2 px-5 pt-5 sm:px-8 md:col-span-1 md:py-7>
+                    <p .text-small font-semibold text-ink>
+                      "Bạn nhận lại mỗi tháng"
+                    <p .mt-0.5 text-caption text-ink-4>
+                      "Ước tính · Exness $7.96/lot"
+                  <div .px-4 py-5 text-center md:py-7 aria-live="polite">
+                    <p .font-display text-h3 font-semibold text-accent tabular-nums>
+                      "$398"
+                      <span .ml-0.5 text-small font-medium text-ink-3>
+                        "/tháng"
+                    <p .mt-1 text-caption text-ink-3 tabular-nums>
+                      "≈ $4.776 mỗi năm"
+                  <div .px-4 py-5 text-center md:py-7>
+                    <p .font-display text-h3 font-semibold text-ink-4 tabular-nums>
+                      "$0"
+                    <p .mt-1 text-caption tabular-nums text-down>
+                      "Bỏ lỡ ≈ $398 mỗi tháng"
+                <li .grid border-t border-hairline grid-cols-2 md:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)_min data-rv="true">
+                  <span .hidden md:block>
+                  <div .col-span-2 px-5 py-5 md:col-span-1 md:px-6>
+                    <a .bc-press flex h-11 w-full items-center justify-center gap-2 rounded-xl bg-cta px-5 text-sm href=#san data-track="cta_click" data-track-id="compare">
+                      "Nhận Hoàn Phí Ngay"
+                      "!-- -->"
+                      <svg .size-[1em] shrink-0  aria-hidden="true">
+                  <span .hidden md:block>
+          <section .mx-auto w-full max-w-[1280px] px-4 py-20 sm:px-6>
+            <div>
+              <h2 .text-h2 text-ink data-rv="true">
+                "3 Bước Nhận Hoàn Phí"
+            <ol .hs mt-10 grid gap-4 md:grid-cols-3 md:gap-5>
+              <li .hs-card bc-spot relative flex flex-col rounded-3xl border border-hairline bg-surface-1 p-7 data-rv="true">
+                <div .flex items-start justify-between>
+                  <span .hs-ic grid size-12 place-items-center rounded-2xl bg-surface-3 text-ink-3 ring-1 ring-hair aria-hidden="true">
+                    <svg>
+                  <span .font-mono text-caption text-ink-dim tabular-nums>
+                    "01"
+                <h3 .mt-10 text-h4 text-ink>
+                  "Đăng Ký Tài Khoản"
+                <p .mt-3 text-small text-ink-4>
+                  "Đăng ký tài khoản sàn qua mã giới thiệu của Backcom.io, hoặc chuyển đối tác để k"
+              <li .hs-card bc-spot relative flex flex-col rounded-3xl border border-hairline bg-surface-1 p-7 data-rv="true">
+                <div .flex items-start justify-between>
+                  <span .hs-ic grid size-12 place-items-center rounded-2xl bg-surface-3 text-ink-3 ring-1 ring-hair aria-hidden="true">
+                    <svg>
+                  <span .font-mono text-caption text-ink-dim tabular-nums>
+                    "02"
+                <h3 .mt-10 text-h4 text-ink>
+                  "Liên Kết UID"
+                <p .mt-3 text-small text-ink-4>
+                  "Liên kết UID sàn với Backcom App — hệ thống tự động tính &amp; thanh toán hoàn p"
+              <li .hs-card bc-spot relative flex flex-col rounded-3xl border border-hairline bg-surface-1 p-7 data-rv="true">
+                <div .flex items-start justify-between>
+                  <span .hs-ic grid size-12 place-items-center rounded-2xl bg-surface-3 text-ink-3 ring-1 ring-hair aria-hidden="true">
+                    <svg>
+                  <span .font-mono text-caption text-ink-dim tabular-nums>
+                    "03"
+                <h3 .mt-10 text-h4 text-ink>
+                  "Giao Dịch &amp; Nhận Hoàn Phí"
+                <p .mt-3 text-small text-ink-4>
+                  "Giao dịch như bình thường và nhận hoàn phí trọn đời. Mọi giao dịch đều được hoàn"
+            <p .mx-auto mt-8 flex max-w-[60ch] flex-col items-center gap-2.5 text-center text-body text-ba data-rv="fade">
+              <span .grid size-5 shrink-0 place-items-center rounded-full bg-accent-faint text-accent ring-1 ri aria-hidden="true">
+                <svg>
+              <span>
+                "Đăng ký 1 lần, nhận hoàn phí trọn đời"
+                <span .max-sm:hidden>
+                  "—"
+                <span .block sm:inline>
+                  "bắt đầu chỉ trong vài phút."
+          <section .mx-auto w-full max-w-[1280px] px-4 pt-24 pb-4 sm:px-6>
+            <div .flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between>
+              <div .max-w-[880px]>
+                <h2 .text-h2 text-ink data-rv="true">
+                  "Trải Nghiệm Hoàn Phí Minh Bạch"
+                <p .mt-3 max-w-[62ch] text-body leading-relaxed text-ink-4 data-rv="true">
+                  "Mọi khoản hoàn phí đều hiện rõ trên Backcom App — xem lại theo từng sàn, từng ng"
+            <div .sb sb-stage relative mt-8 grid overflow-hidden rounded-3xl border border-hairline lg:grid- data-rv="pop">
+              <span .sb-grid pointer-events-none absolute inset-0 aria-hidden="true">
+              <div .relative z-[1] px-6 pt-10 pb-4 sm:px-10 lg:py-14 lg:pr-0 lg:pl-12>
+                <p .flex items-center gap-2 text-micro font-semibold tracking-[0.16em] text-accent uppercase data-rv="true">
+                  <span .h-px w-6 bg-accent aria-hidden="true">
+                  "Nền tảng"
+                  "!-- -->: Web · Android · iOS"
+                <h3 .mt-4 text-h2 text-ink data-rv="true">
+                  "Backcom App"
+                <p .mt-4 max-w-[44ch] text-body leading-relaxed text-ink-3 data-rv="true">
+                  "Theo dõi hoàn phí real-time, xem phí và volume theo ngày, quản lý ví và rút hoàn"
+                <ul .mt-7 grid max-w-[480px] grid-cols-3 gap-2 data-rv="true" aria-label="Nền tảng">
+                  <li .flex min-w-0 flex-col items-center gap-1.5 rounded-xl border px-2 py-2.5 text-center sm:fl>
+                    <svg .shrink-0 text-accent aria-hidden="true">
+                    <span .min-w-0>
+                      <span .block text-small font-semibold text-ink>
+                        "Web"
+                      <span .block text-micro leading-tight font-medium whitespace-nowrap text-accent>
+                        "Dùng Ngay"
+                  <li .flex min-w-0 flex-col items-center gap-1.5 rounded-xl border px-2 py-2.5 text-center sm:fl>
+                    <img .size-5 shrink-0 object-contain src="/brand/google-play-logo.png" alt="">
+                    <span .min-w-0>
+                      <span .block text-small font-semibold text-ink>
+                        "Android"
+                      <span .block text-micro leading-tight font-medium whitespace-nowrap text-ink-4>
+                        "Sắp Ra Mắt"
+                  <li .flex min-w-0 flex-col items-center gap-1.5 rounded-xl border px-2 py-2.5 text-center sm:fl>
+                    <img .size-5 shrink-0 object-contain src="/brand/apple-logo.png" alt="">
+                    <span .min-w-0>
+                      <span .block text-small font-semibold text-ink>
+                        "iOS"
+                      <span .block text-micro leading-tight font-medium whitespace-nowrap text-ink-4>
+                        "Sắp Ra Mắt"
+                <a .bc-press mt-7 inline-flex h-12 items-center gap-2 rounded-xl bg-cta px-6 text-small font-s href=https://app.backcom.io/ data-rv="true" target="_blank" rel="noopener">
+                  "Mở Backcom App"
+                  <svg aria-hidden="true">
+              <div .sb-scene relative>
+                <img .sb-phone-img relative mx-auto block h-auto w-full max-w-[400px] lg:max-w-[450px] src="/brand/app-mockup-v2.webp" alt="Giao Diện Backcom App Trên Điện Thoại: Số Dư, Hoàn Phí Về Ví Và Rút Tiền" data-rv=">
+                <ul .sb-chips>
+                  <li .sb-chip sb-chip--a flex items-center gap-2.5 rounded-xl py-2.5 pr-4 pl-3.5 data-rv="pop">
+                    <span .sb-chip-ic grid shrink-0 place-items-center>
+                      <svg aria-hidden="true">
+                    <span .text-caption leading-tight font-semibold text-balance text-ink>
+                      "Tới 100% Hoa Hồng IB"
+                  <li .sb-chip sb-chip--b flex items-center gap-2.5 rounded-xl py-2.5 pr-4 pl-3.5 data-rv="pop">
+                    <span .sb-chip-ic grid shrink-0 place-items-center>
+                      <svg aria-hidden="true">
+                    <span .text-caption leading-tight font-semibold text-balance text-ink>
+                      "Mức Hoàn Cao Nhất"
+                  <li .sb-chip sb-chip--c flex items-center gap-2.5 rounded-xl py-2.5 pr-4 pl-3.5 data-rv="pop">
+                    <span .sb-chip-ic grid shrink-0 place-items-center>
+                      <svg aria-hidden="true">
+                    <span .text-caption leading-tight font-semibold text-balance text-ink>
+                      "Lệnh Nào Cũng Được Hoàn"
+                  <li .sb-chip sb-chip--d flex items-center gap-2.5 rounded-xl py-2.5 pr-4 pl-3.5 data-rv="pop">
+                    <span .sb-chip-ic grid shrink-0 place-items-center>
+                      <svg aria-hidden="true">
+                    <span .text-caption leading-tight font-semibold text-balance text-ink>
+                      "Theo Dõi Minh Bạch"
+          <section .mx-auto w-full max-w-[1280px] px-4 py-20 sm:px-6>
+            <div .flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between>
+              <div .max-w-[880px]>
+                <h2 .text-h2 text-ink data-rv="true">
+                  "Vì Sao Chọn Backcom.io"
+                <p .mt-3 max-w-[62ch] text-body leading-relaxed text-ink-4 data-rv="true">
+                  "Mọi thứ bạn cần để hoàn phí tối đa — minh bạch, linh hoạt và trọn đời."
+            <div .mt-8>
+              <div .wb-stats relative overflow-hidden rounded-3xl border border-hairline bg-surface-1>
+                <span .wb-stats-glow pointer-events-none absolute inset-0 aria-hidden="true">
+                <ul .relative grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4>
+                  <li .wb-stat flex gap-5 px-6 py-6 sm:flex-col sm:gap-0 sm:px-8 sm:py-8 lg:py-10  data-rv="true">
+                    <p .flex h-[1em] w-20 shrink-0 items-center font-display text-h2 leading-none font-semibold te>
+                      <span>
+                        <span .sr-only>
+                          "10+"
+                        <span aria-hidden="true">
+                          "10+"
+                    <div .min-w-0 sm:mt-4>
+                      <h3 .text-title text-ink>
+                        "Hỗ Trợ 10+ Sàn Forex"
+                      <p .mt-1.5 text-small text-ink-4>
+                        "Đối tác chính thức của các sàn Forex hàng đầu — hoàn phí ở mọi sàn bạn dùng."
+                  <li .wb-stat flex gap-5 px-6 py-6 sm:flex-col sm:gap-0 sm:px-8 sm:py-8 lg:py-10 border-hairline data-rv="true">
+                    <p .flex h-[1em] w-20 shrink-0 items-center font-display text-h2 leading-none font-semibold te>
+                      <svg .h-[0.72em] w-auto aria-hidden="true">
+                      <span .sr-only>
+                        "∞"
+                    <div .min-w-0 sm:mt-4>
+                      <h3 .text-title text-ink>
+                        "Backcom Trọn Đời"
+                      <p .mt-1.5 text-small text-ink-4>
+                        "Hoàn phí trọn đời, không yêu cầu khối lượng tối thiểu — cứ giao dịch là được hoà"
+                  <li .wb-stat flex gap-5 px-6 py-6 sm:flex-col sm:gap-0 sm:px-8 sm:py-8 lg:py-10 border-hairline data-rv="true">
+                    <p .flex h-[1em] w-20 shrink-0 items-center font-display text-h2 leading-none font-semibold te>
+                      "24/7"
+                    <div .min-w-0 sm:mt-4>
+                      <h3 .text-title text-ink>
+                        "Hỗ Trợ 24/7"
+                      <p .mt-1.5 text-small text-ink-4>
+                        "Đội ngũ hỗ trợ mọi lúc, giải đáp nhanh chóng và tận tình."
+                  <li .wb-stat flex gap-5 px-6 py-6 sm:flex-col sm:gap-0 sm:px-8 sm:py-8 lg:py-10 border-hairline data-rv="true">
+                    <p .flex h-[1em] w-20 shrink-0 items-center font-display text-h2 leading-none font-semibold te>
+                      <svg .h-[0.9em] w-auto aria-hidden="true">
+                    <div .min-w-0 sm:mt-4>
+                      <h3 .text-title text-ink>
+                        "Dữ Liệu Minh Bạch"
+                      <p .mt-1.5 text-small text-ink-4>
+                        "Toàn bộ dữ liệu hoàn phí đều được công khai — tra cứu mức hoàn và lịch sử bất cứ"
+          <section .mx-auto w-full max-w-[1280px] px-4 pb-20 sm:px-6>
+            <div .eco-card relative grid items-center gap-10 overflow-hidden rounded-3xl border border-hairl data-rv="pop" data-loop="true" data-off="">
+              <div .relative z-[1]>
+                <h2 .text-h2 text-ink data-rv="true">
+                  "Mọi Thứ Trader Cần,"
+                  <span .block>
+                    "Trong Một Hệ Sinh Thái"
+                <p .mt-5 max-w-[46ch] text-body leading-relaxed text-ink-4 data-rv="true">
+                  "Hoàn phí, công cụ, bot giao dịch, copy trade, cộng đồng và kiến thức — tất cả nố"
+                <div .mt-8 flex flex-wrap items-center gap-3 data-rv="true">
+                  <a .bc-press inline-flex h-12 items-center gap-2 rounded-full bg-cta px-6 text-small font-semi href=#san data-track="cta_click" data-track-id="ecosystem">
+                    "Bắt Đầu Với Backcom.io"
+                    "!-- -->"
+                    <svg .size-[1em] shrink-0  aria-hidden="true">
+                  <span .inline-flex h-12 items-center gap-2.5 rounded-full border border-hairline px-5 text-small >
+                    <span .eco-live size-2 rounded-full bg-accent aria-hidden="true">
+                    "10 sàn Forex đang hỗ trợ"
+              <div .eco data-rv="pop" aria-hidden="true">
+                <span .eco-ring eco-ring--out>
+                <span .eco-ring eco-ring--in>
+                <span .eco-star>
+                <span .eco-star>
+                <span .eco-star>
+                <span .eco-star>
+                <span .eco-star>
+                <span .eco-star>
+                <span .eco-star>
+                <span .eco-star>
+                <span .eco-hub>
+                  <span .eco-hub-ring>
+                  <span .bc-c3d inline-block eco-hub-c>
+                    <svg .h-full w-full overflow-visible aria-hidden="true">
+                <span .eco-spin>
+                  <span .eco-spoke>
+                    <i>
+                  <span .eco-spoke>
+                    <i>
+                  <span .eco-spoke>
+                    <i>
+                  <span .eco-spoke>
+                    <i>
+                  <span .eco-spoke>
+                    <i>
+                  <span .eco-spoke>
+                    <i>
+                  <span .eco-node>
+                    <span .eco-tile>
+                      <img .eco-3d src="/brand/eco-rebates.webp" alt="">
+                    <span .eco-name>
+                      "Hoàn Phí"
+                  <span .eco-node>
+                    <span .eco-tile>
+                      <img .eco-3d src="/brand/eco-tools.webp" alt="">
+                    <span .eco-name>
+                      "Công Cụ"
+                  <span .eco-node>
+                    <span .eco-tile>
+                      <img .eco-3d src="/brand/eco-ea.webp" alt="">
+                    <span .eco-name>
+                      "EA Bot"
+                  <span .eco-node>
+                    <span .eco-tile>
+                      <img .eco-3d src="/brand/eco-copy.webp" alt="">
+                    <span .eco-name>
+                      "Copy Trade"
+                  <span .eco-node>
+                    <span .eco-tile>
+                      <img .eco-3d src="/brand/eco-club.webp" alt="">
+                    <span .eco-name>
+                      "Private Club"
+                  <span .eco-node>
+                    <span .eco-tile>
+                      <img .eco-3d src="/brand/eco-academy.webp" alt="">
+                    <span .eco-name>
+                      "Academy"
+              <ul .sr-only>
+                <li>
+                  "Hoàn Phí"
+                <li>
+                  "Công Cụ"
+                <li>
+                  "EA Bot"
+                <li>
+                  "Copy Trade"
+                <li>
+                  "Private Club"
+                <li>
+                  "Academy"
+          <section .border-y border-hairline bg-surface-1/40>
+            <div .mx-auto w-full max-w-[1280px] px-4 py-20 sm:px-6>
+              <div .flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between>
+                <div .max-w-[760px]>
+                  <h2 .text-h2 text-ink data-rv="true">
+                    "Trader Nói Gì"
+                  <p .mt-4 max-w-[62ch] text-body text-ink-4 data-rv="true">
+                    "Hàng ngàn trader chia sẻ trải nghiệm trên Facebook, Instagram, X, TikTok…"
+                <div .inline-flex shrink-0 items-center gap-3 self-start rounded-full border border-hairline bg- data-rv="true">
+                  <span .flex -space-x-2.5>
+                    <img .size-8 rounded-full object-cover ring-2 ring-surface-1 src="https://backcom.io/wp-content/uploads/2025/08/ryan-nguyen-e1756198483823-150x150.jpg" alt="">
+                    <img .size-8 rounded-full object-cover ring-2 ring-surface-1 src="https://backcom.io/wp-content/uploads/2025/09/huyen-chau-150x150.jpg" alt="">
+                    <img .size-8 rounded-full object-cover ring-2 ring-surface-1 src="https://backcom.io/wp-content/uploads/bc-social/people/linhtran.jpg" alt="">
+                    <img .size-8 rounded-full object-cover ring-2 ring-surface-1 src="https://backcom.io/wp-content/uploads/bc-social/people/phamvy.jpg" alt="">
+                  <span .text-small>
+                    <b .font-semibold text-ink tabular-nums>
+                      "10K+"
+                    <span .text-ink-4>
+                      "Trader Đã Tham Gia"
+              <div .tw-wall mt-10 grid gap-4 md:grid-cols-2 lg:grid-cols-3 data-rv="true" data-loop="true" data-off="">
+                <div .tw-col>
+                  <div .tw-track>
+                    <figure .tw-card rounded-[22px] p-1.5>
+                      <div .tw-inner rounded-2xl p-6>
+                        <blockquote .text-small leading-[1.75] font-normal text-ink-2>
+                          "“"
+                          "!-- -->Trade futures ngày nên volume cao, phí kinh khủng. Từ ngày dùng Backcom đ"
+                          "!-- -->”"
+                        <figcaption .mt-5 flex items-center gap-3>
+                          <img .size-10 rounded-xl object-cover src="https://backcom.io/wp-content/uploads/2025/08/ryan-nguyen-e1756198483823-150x150.jpg" alt="">
+                          <span .min-w-0>
+                            <b .block text-small font-semibold text-ink>
+                              "Anh Việt"
+                            <span .block text-caption text-ink-4>
+                              "Trader Exness"
+                    <figure .tw-card rounded-[22px] p-1.5>
+                      <div .tw-inner rounded-2xl p-6>
+                        <blockquote .text-small leading-[1.75] font-normal text-ink-2>
+                          "“"
+                          "!-- -->Mới tập trade nên sợ mấy cái rối lắm, mà app dễ xài bất ngờ. Nhắn support"
+                          "!-- -->”"
+                        <figcaption .mt-5 flex items-center gap-3>
+                          <img .size-10 rounded-xl object-cover src="https://backcom.io/wp-content/uploads/bc-social/people/phamvy.jpg" alt="">
+                          <span .min-w-0>
+                            <b .block text-small font-semibold text-ink>
+                              "Phạm Vy"
+                            <span .block text-caption text-ink-4>
+                              "Newbie"
+                    <figure .tw-card rounded-[22px] p-1.5>
+                      <div .tw-inner rounded-2xl p-6>
+                        <blockquote .text-small leading-[1.75] font-normal text-ink-2>
+                          "“"
+                          "!-- -->Mỗi lần nhận hoàn phí vui như nhặt được tiền rơi á 😂 giờ mới biết mình t"
+                          "!-- -->”"
+                        <figcaption .mt-5 flex items-center gap-3>
+                          <img .size-10 rounded-xl object-cover src="https://backcom.io/wp-content/uploads/bc-social/people/ngochuyen.jpg" alt="">
+                          <span .min-w-0>
+                            <b .block text-small font-semibold text-ink>
+                              "Ngọc Huyền"
+                            <span .block text-caption text-ink-4>
+                              "Trader XM"
+                <div .tw-col>
+                  <div .tw-track>
+                    <figure .tw-card rounded-[22px] p-1.5>
+                      <div .tw-inner rounded-2xl p-6>
+                        <blockquote .text-small leading-[1.75] font-normal text-ink-2>
+                          "“"
+                          "!-- -->May mắn biết Backcom từ lúc mới vào thị trường. Nhờ hoàn phí mà tháng nào"
+                          "!-- -->”"
+                        <figcaption .mt-5 flex items-center gap-3>
+                          <img .size-10 rounded-xl object-cover src="https://backcom.io/wp-content/uploads/2025/09/huyen-chau-150x150.jpg" alt="">
+                          <span .min-w-0>
+                            <b .block text-small font-semibold text-ink>
+                              "Mr Huyền"
+                            <span .block text-caption text-ink-4>
+                              "Newbie Trader"
+                    <figure .tw-card rounded-[22px] p-1.5>
+                      <div .tw-inner rounded-2xl p-6>
+                        <blockquote .text-small leading-[1.75] font-normal text-ink-2>
+                          "“"
+                          "!-- -->Been using for 6 months, never had a single delay. Dashboard is clean, yo"
+                          "!-- -->”"
+                        <figcaption .mt-5 flex items-center gap-3>
+                          <img .size-10 rounded-xl object-cover src="https://backcom.io/wp-content/uploads/bc-social/people/davidl.jpg" alt="">
+                          <span .min-w-0>
+                            <b .block text-small font-semibold text-ink>
+                              "David L."
+                            <span .block text-caption text-ink-4>
+                              "Global User"
+                <div .tw-col>
+                  <div .tw-track>
+                    <figure .tw-card rounded-[22px] p-1.5>
+                      <div .tw-inner rounded-2xl p-6>
+                        <blockquote .text-small leading-[1.75] font-normal text-ink-2>
+                          "“"
+                          "!-- -->Mình trade lot nhỏ thôi mà vẫn được backcom đều đều, cảm giác như được gi"
+                          "!-- -->”"
+                        <figcaption .mt-5 flex items-center gap-3>
+                          <img .size-10 rounded-xl object-cover src="https://backcom.io/wp-content/uploads/bc-social/people/linhtran.jpg" alt="">
+                          <span .min-w-0>
+                            <b .block text-small font-semibold text-ink>
+                              "Linh Trần"
+                            <span .block text-caption text-ink-4>
+                              "Forex Trader"
+                    <figure .tw-card rounded-[22px] p-1.5>
+                      <div .tw-inner rounded-2xl p-6>
+                        <blockquote .text-small leading-[1.75] font-normal text-ink-2>
+                          "“"
+                          "!-- -->From Indonesia 🇮🇩 best cashback I have tried so far, payout always on t"
+                          "!-- -->”"
+                        <figcaption .mt-5 flex items-center gap-3>
+                          <img .size-10 rounded-xl object-cover src="https://backcom.io/wp-content/uploads/bc-social/people/sari.jpg" alt="">
+                          <span .min-w-0>
+                            <b .block text-small font-semibold text-ink>
+                              "Sari"
+                            <span .block text-caption text-ink-4>
+                              "Global User"
+              <div .flex flex-col items-center gap-4 mt-12>
+                <p .text-micro font-semibold tracking-[0.08em] text-ink-dim uppercase>
+                  "Đánh Giá Độc Lập"
+                <ul .flex w-full flex-col justify-center gap-3 sm:w-auto sm:flex-row>
+                  <li>
+                    <a .group flex min-h-[72px] items-center gap-3 rounded-2xl border border-hairline bg-surface-1 href=https://www.myfxbook.com/reviews/rebate-programs/backcom/3372268,1 target="_blank" rel="noopener noreferrer" data-track="cta_click" data-track-id="review_myfxbook_home">
+                      <span .flex min-w-0 flex-1 flex-col gap-1.5>
+                        <span .flex h-6 items-center>
+                          <span .inline-flex items-center gap-1.5>
+                            <img .shrink-0 rounded-[22%] src="/brand/reviews/myfxbook-icon.webp" alt="">
+                            <span .text-small font-semibold text-ink>
+                              "Myfxbook"
+                        <span .block text-caption text-ink-4 tabular-nums>
+                          "Đánh Giá Chương Trình Hoàn Phí"
+                      <svg .shrink-0 text-ink-dim transition-colors group-hover:text-ink aria-hidden="true">
+                      <span .sr-only>
+                        "!-- -->(mở tab mới)"
+                  <li>
+                    <a .group flex min-h-[72px] items-center gap-3 rounded-2xl border border-hairline bg-surface-1 href=https://www.trustpilot.com/review/backcom.io target="_blank" rel="noopener noreferrer" data-track="cta_click" data-track-id="review_trustpilot_home">
+                      <span .flex min-w-0 flex-1 flex-col gap-1.5>
+                        <span .flex h-6 items-center>
+                          <img .bc-rv-ondark shrink-0 src="/brand/reviews/trustpilot-logo-white.svg" alt="Trustpilot">
+                          <img .bc-rv-onlight shrink-0 src="/brand/reviews/trustpilot-logo-black.svg" alt="Trustpilot">
+                        <span .block text-caption text-ink-4 tabular-nums>
+                          "Viết Đánh Giá Về Backcom.io"
+                      <svg .shrink-0 text-ink-dim transition-colors group-hover:text-ink aria-hidden="true">
+                      <span .sr-only>
+                        "!-- -->(mở tab mới)"
+          <section .mx-auto w-full max-w-[1280px] px-4 py-20 sm:px-6>
+            <div .flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between>
+              <div .max-w-[880px]>
+                <h2 .text-h2 text-ink data-rv="true">
+                  "Kiến Thức &amp; Hướng Dẫn"
+                <p .mt-3 max-w-[62ch] text-body leading-relaxed text-ink-4 data-rv="true">
+                  "Cập nhật mẹo giao dịch, hướng dẫn nhận hoàn phí và tin tức thị trường mới nhất."
+              <div data-rv="true">
+                <div .flex flex-wrap gap-2 text-small font-semibold>
+                  <a .inline-flex h-10 items-center rounded-full border border-edge-soft px-4 text-ink transitio href=/vi/blog/huong-dan>
+                    "Bắt Đầu Nhận Hoàn Phí"
+                  <a .inline-flex h-10 items-center gap-1.5 rounded-full bg-cta px-4 text-cta-ink href=/vi/blog>
+                    "Tất Cả Bài Viết"
+                    "!-- -->"
+                    <svg .size-[1em] shrink-0  aria-hidden="true">
+            <div .mt-10 grid gap-5>
+              <div .grid gap-5 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]>
+                <a .group transition-colors hover:border-accent-edge focus-visible:outline-2 focus-visible:out href=/vi/sideway-la-gi-thi-truong-di-ngang-forex data-rv="left">
+                  <span .relative block overflow-hidden>
+                    <picture .contents>
+                      <img .aspect-video w-full object-cover src="https://backcom.io/media/2026/11/sideway-la-gi-thumbnail.webp" alt="Sideway Là Gì? Cách Nhận Biết Thị Trường Đi Nga>
+                  <span .flex flex-1 flex-col p-6 sm:p-7>
+                    <span .flex items-center gap-2 text-micro>
+                      <span .font-semibold tracking-wider text-accent uppercase>
+                        "Kiến Thức Cơ Bản"
+                      <span .size-1 rounded-full bg-ink-dim aria-hidden="true">
+                      <span .text-ink-dim tabular-nums>
+                        "29/11/2026"
+                    <h3 .mt-3 text-h3 text-ink transition-colors group-hover:text-accent>
+                      "Sideway Là Gì? Cách Nhận Biết Thị Trường Đi Ngang Và 3 Cách Giao Dịch Trong Fore"
+                    <p .mt-3 line-clamp-3 text-body text-ink-4>
+                      "Thị trường sideway là giai đoạn giá dao động giữa một trần và một sàn mà không t"
+                <ul .grid content-start gap-3 lg:grid-rows-4 lg:content-stretch>
+                  <li .lg:h-full data-rv="right">
+                    <a .group transition-colors hover:border-accent-edge focus-visible:outline-2 focus-visible:out href=/vi/cach-tinh-lot-xm-theo-loai-tai-khoan>
+                      <span .block w-[132px] shrink-0 overflow-hidden rounded-xl sm:w-[156px]>
+                        <picture .contents>
+                          <img .aspect-video w-full object-cover src="https://backcom.io/media/2026/11/cach-tinh-lot-xm-thumbnail.webp" alt="Cách Tính Lot XM Theo Loại Tài Khoản: Micro,>
+                      <span .min-w-0 flex-1 pr-1>
+                        <span .flex items-center gap-2 text-micro>
+                          <span .font-semibold tracking-wider text-accent uppercase>
+                            "Kiến Thức Cơ Bản"
+                          <span .size-1 rounded-full bg-ink-dim aria-hidden="true">
+                          <span .text-ink-dim tabular-nums>
+                            "28/11/2026"
+                        <h3 .mt-1.5 line-clamp-2 text-small font-semibold text-ink transition-colors group-hover:text-a>
+                          "Cách Tính Lot XM Theo Loại Tài Khoản: Micro, Standard, Ultra Low Và Ví Dụ Vàng"
+                        <p .mt-1 line-clamp-1 text-caption text-ink-4>
+                          "Một bảng quy đổi lot theo từng loại tài khoản XM, kèm công thức giá trị pip, ký "
+                  <li .lg:h-full data-rv="right">
+                    <a .group transition-colors hover:border-accent-edge focus-visible:outline-2 focus-visible:out href=/vi/san-forex-cho-scalping-tieu-chi-chon>
+                      <span .block w-[132px] shrink-0 overflow-hidden rounded-xl sm:w-[156px]>
+                        <picture .contents>
+                          <img .aspect-video w-full object-cover src="https://backcom.io/media/2026/11/san-forex-scalping-bia.webp" alt="Sàn Forex Cho Scalping: 6 Tiêu Chí Chọn Spread, >
+                      <span .min-w-0 flex-1 pr-1>
+                        <span .flex items-center gap-2 text-micro>
+                          <span .font-semibold tracking-wider text-accent uppercase>
+                            "Kiến Thức Cơ Bản"
+                          <span .size-1 rounded-full bg-ink-dim aria-hidden="true">
+                          <span .text-ink-dim tabular-nums>
+                            "28/11/2026"
+                        <h3 .mt-1.5 line-clamp-2 text-small font-semibold text-ink transition-colors group-hover:text-a>
+                          "Sàn Forex Cho Scalping: 6 Tiêu Chí Chọn Spread, Tốc Độ Khớp Lệnh Và Quy Định Lện"
+                        <p .mt-1 line-clamp-1 text-caption text-ink-4>
+                          "Scalper trả chi phí cho từng lệnh ngắn, nên chọn sàn theo tổng chi phí mỗi vòng "
+                  <li .lg:h-full data-rv="right">
+                    <a .group transition-colors hover:border-accent-edge focus-visible:outline-2 focus-visible:out href=/vi/doanh-so-ban-le-my-retail-sales-la-gi>
+                      <span .block w-[132px] shrink-0 overflow-hidden rounded-xl sm:w-[156px]>
+                        <picture .contents>
+                          <img .aspect-video w-full object-cover src="https://backcom.io/media/2026/11/ban-le-my-retail-sales-la-gi-thumbnail-2.webp" alt="Doanh Số Bán Lẻ Mỹ Là Gì? Cách>
+                      <span .min-w-0 flex-1 pr-1>
+                        <span .flex items-center gap-2 text-micro>
+                          <span .font-semibold tracking-wider text-accent uppercase>
+                            "Kiến Thức Cơ Bản"
+                          <span .size-1 rounded-full bg-ink-dim aria-hidden="true">
+                          <span .text-ink-dim tabular-nums>
+                            "27/11/2026"
+                        <h3 .mt-1.5 line-clamp-2 text-small font-semibold text-ink transition-colors group-hover:text-a>
+                          "Doanh Số Bán Lẻ Mỹ Là Gì? Cách Trade Tin Retail Sales Với USD Và Vàng"
+                        <p .mt-1 line-clamp-1 text-caption text-ink-4>
+                          "Retail sales đo chi tiêu bán lẻ của người Mỹ mỗi tháng. Bài giải thích cách đọc "
+                  <li .lg:h-full data-rv="right">
+                    <a .group transition-colors hover:border-accent-edge focus-visible:outline-2 focus-visible:out href=/vi/overfitting-ea-la-gi-backtest-dep>
+                      <span .block w-[132px] shrink-0 overflow-hidden rounded-xl sm:w-[156px]>
+                        <picture .contents>
+                          <img .aspect-video w-full object-cover src="https://backcom.io/media/2026/11/overfitting-ea-la-gi-thumbnail.webp" alt="Overfitting EA Là Gì? Cách Phát Hiện EA >
+                      <span .min-w-0 flex-1 pr-1>
+                        <span .flex items-center gap-2 text-micro>
+                          <span .font-semibold tracking-wider text-accent uppercase>
+                            "Kiến Thức Cơ Bản"
+                          <span .size-1 rounded-full bg-ink-dim aria-hidden="true">
+                          <span .text-ink-dim tabular-nums>
+                            "27/11/2026"
+                        <h3 .mt-1.5 line-clamp-2 text-small font-semibold text-ink transition-colors group-hover:text-a>
+                          "Overfitting EA Là Gì? Cách Phát Hiện EA Backtest Đẹp Nhưng Chạy Thật Thua"
+                        <p .mt-1 line-clamp-1 text-caption text-ink-4>
+                          "Overfitting EA là khi robot được tối ưu quá khớp vào dữ liệu quá khứ. Bài giải t"
+              <ul .grid gap-5 max-sm:-mx-4 max-sm:flex max-sm:snap-x max-sm:snap-mandatory max-sm:gap-3 max-s>
+                <li .max-sm:w-[80%] max-sm:shrink-0 max-sm:snap-start data-rv="true">
+                  <a .group transition-colors hover:border-accent-edge focus-visible:outline-2 focus-visible:out href=/vi/risk-of-ruin-la-gi-xac-suat-chay-tai-khoan>
+                    <picture .contents>
+                      <img .aspect-video w-full object-cover src="https://backcom.io/media/2026/11/risk-of-ruin-la-gi-thumbnail.webp" alt="Risk Of Ruin Là Gì? Công Thức Xác Suất Chá>
+                    <span .flex flex-1 flex-col p-4>
+                      <span .flex items-center gap-2 text-micro>
+                        <span .font-semibold tracking-wider text-accent uppercase>
+                          "Kiến Thức Cơ Bản"
+                        <span .size-1 rounded-full bg-ink-dim aria-hidden="true">
+                        <span .text-ink-dim tabular-nums>
+                          "27/11/2026"
+                      <h3 .mt-2 line-clamp-2 text-small font-semibold text-ink transition-colors group-hover:text-acc>
+                        "Risk Of Ruin Là Gì? Công Thức Xác Suất Cháy Tài Khoản Và Bảng Tra Theo % Rủi Ro"
+                      <p .mt-2 line-clamp-2 text-caption text-ink-4>
+                        "Risk of ruin là xác suất tài khoản chạm mức mất vốn đã định. Bài giải thích công"
+                <li .max-sm:w-[80%] max-sm:shrink-0 max-sm:snap-start data-rv="true">
+                  <a .group transition-colors hover:border-accent-edge focus-visible:outline-2 focus-visible:out href=/vi/mat-email-dang-ky-san-forex-lay-lai-tai-khoan>
+                    <picture .contents>
+                      <img .aspect-video w-full object-cover src="https://backcom.io/media/2026/11/mat-email-dang-ky-san-forex-thumbnail.webp" alt="Mất Email Đăng Ký Sàn Forex: 6 Bư>
+                    <span .flex flex-1 flex-col p-4>
+                      <span .flex items-center gap-2 text-micro>
+                        <span .font-semibold tracking-wider text-accent uppercase>
+                          "Kiến Thức Cơ Bản"
+                        <span .size-1 rounded-full bg-ink-dim aria-hidden="true">
+                        <span .text-ink-dim tabular-nums>
+                          "26/11/2026"
+                      <h3 .mt-2 line-clamp-2 text-small font-semibold text-ink transition-colors group-hover:text-acc>
+                        "Mất Email Đăng Ký Sàn Forex: 6 Bước Lấy Lại Tài Khoản Qua Hỗ Trợ Chính Chủ"
+                      <p .mt-2 line-clamp-2 text-caption text-ink-4>
+                        "Email đăng ký sàn forex không còn truy cập được vẫn có đường lấy lại tài khoản: "
+                <li .max-sm:w-[80%] max-sm:shrink-0 max-sm:snap-start data-rv="true">
+                  <a .group transition-colors hover:border-accent-edge focus-visible:outline-2 focus-visible:out href=/vi/web-san-forex-chay-cham-app-lag-mt5-treo>
+                    <picture .contents>
+                      <img .aspect-video w-full object-cover src="https://backcom.io/media/2026/11/web-san-forex-chay-cham-thumbnail.webp" alt="Web Sàn Forex Chạy Chậm, App Lag Và M>
+                    <span .flex flex-1 flex-col p-4>
+                      <span .flex items-center gap-2 text-micro>
+                        <span .font-semibold tracking-wider text-accent uppercase>
+                          "Kiến Thức Cơ Bản"
+                        <span .size-1 rounded-full bg-ink-dim aria-hidden="true">
+                        <span .text-ink-dim tabular-nums>
+                          "26/11/2026"
+                      <h3 .mt-2 line-clamp-2 text-small font-semibold text-ink transition-colors group-hover:text-acc>
+                        "Web Sàn Forex Chạy Chậm, App Lag Và MT5 Treo Khi Giao Dịch: Lỗi Mạng, Thiết Bị H"
+                      <p .mt-2 line-clamp-2 text-caption text-ink-4>
+                        "Ba phép thử nhanh để tách lỗi mạng, thiết bị và phía sàn khi web hoặc app sàn fo"
+                <li .max-sm:w-[80%] max-sm:shrink-0 max-sm:snap-start data-rv="true">
+                  <a .group transition-colors hover:border-accent-edge focus-visible:outline-2 focus-visible:out href=/vi/forex-co-phai-co-bac-khong>
+                    <picture .contents>
+                      <img .aspect-video w-full object-cover src="https://backcom.io/media/2026/11/forex-co-phai-co-bac-khong-thumbnail.webp" alt="Forex Có Phải Cờ Bạc Không? 5 Điểm>
+                    <span .flex flex-1 flex-col p-4>
+                      <span .flex items-center gap-2 text-micro>
+                        <span .font-semibold tracking-wider text-accent uppercase>
+                          "Kiến Thức Cơ Bản"
+                        <span .size-1 rounded-full bg-ink-dim aria-hidden="true">
+                        <span .text-ink-dim tabular-nums>
+                          "26/11/2026"
+                      <h3 .mt-2 line-clamp-2 text-small font-semibold text-ink transition-colors group-hover:text-acc>
+                        "Forex Có Phải Cờ Bạc Không? 5 Điểm Khác Biệt Và Rủi Ro Thật"
+                      <p .mt-2 line-clamp-2 text-caption text-ink-4>
+                        "Forex có giá thật và trader tự đặt rủi ro mỗi lệnh, nhưng chi phí, đòn bẩy và hà"
+          <section .mx-auto w-full max-w-[1280px] px-4 py-20 sm:px-6>
+            <div .grid gap-10 rounded-3xl border border-hairline px-6 py-10 sm:px-10 sm:py-14 lg:grid-cols-[>
+              <div .lg:sticky lg:top-28 lg:self-start>
+                <h2 .text-h2 text-ink data-rv="true">
+                  "Câu Hỏi Thường Gặp"
+                <p .mt-4 max-w-[46ch] text-body text-ink-4 data-rv="true">
+                  "Tìm câu trả lời bạn cần ngay tại đây."
+                <ul .mt-10 divide-y divide-hairline overflow-hidden rounded-2xl border border-hairline bg-surfa data-rv="true">
+                  <li>
+                    <a .group flex items-center gap-4 px-5 py-4 transition-colors hover:bg-surface-2 href=https://t.me/TM_Backcom target="_blank" rel="noopener">
+                      <span .grid size-10 shrink-0 place-items-center rounded-full border border-hairline bg-page text->
+                        <svg aria-hidden="true">
+                      <span .min-w-0 flex-1>
+                        <span .block text-small font-semibold text-ink>
+                          "Telegram"
+                        <span .block text-caption text-ink-4>
+                          "Hỗ trợ 24/7 — trả lời trong vài phút"
+                      <svg .text-ink-dim group-hover:text-accent aria-hidden="true">
+                  <li>
+                    <a .group flex items-center gap-4 px-5 py-4 transition-colors hover:bg-surface-2 href=https://zalo.me/0358360365 target="_blank" rel="noopener">
+                      <span .grid size-10 shrink-0 place-items-center rounded-full border border-hairline bg-page text->
+                        <svg aria-hidden="true">
+                      <span .min-w-0 flex-1>
+                        <span .block text-small font-semibold text-ink>
+                          "Zalo · 0358.360.365"
+                        <span .block text-caption text-ink-4>
+                          "Nhắn trực tiếp đội ngũ Backcom.io"
+                      <svg .text-ink-dim group-hover:text-accent aria-hidden="true">
+                  <li>
+                    <a .group flex items-center gap-4 px-5 py-4 transition-colors hover:bg-surface-2 href=mailto:support%40backcom.io rel="noopener">
+                      <span .grid size-10 shrink-0 place-items-center rounded-full border border-hairline bg-page text->
+                        <svg aria-hidden="true">
+                      <span .min-w-0 flex-1>
+                        <span .block text-small font-semibold text-ink>
+                          "support"
+                          "!-- -->@"
+                          "!-- -->backcom.io"
+                        <span .block text-caption text-ink-4>
+                          "Gửi email cho đội ngũ hỗ trợ"
+                      <svg .text-ink-dim group-hover:text-accent aria-hidden="true">
+              <div .border-t border-hairline>
+                <input .peer sr-only id="bc-faq-more">
+                <details .group border-b border-hairline  data-rv="true">
+                  <summary .flex cursor-pointer list-none items-center gap-6 py-6 [&amp;::-webkit-details-marker]:hidd>
+                    <span .w-8 shrink-0 text-caption text-ink-dim tabular-nums group-open:text-ink>
+                      "01"
+                    <span .min-w-0 flex-1 text-title text-ink>
+                      "Backcom.io Có Uy Tín Không?"
+                    <span .grid size-8 shrink-0 place-items-center rounded-full border border-hairline bg-surface-1 t aria-hidden="true">
+                      <svg .transition-transform group-open:rotate-180 motion-reduce:transition-none>
+                  <div .pb-7 pl-14 text-small sm:pr-12 leading-relaxed text-ink-3 [&amp;_a]:text-accent [&amp;_a]:>
+                    <p>
+                      "Backcom.io là một trong những dịch vụ hoàn phí Forex uy tín hàng đầu thị trường,"
+                <details .group border-b border-hairline  data-rv="true">
+                  <summary .flex cursor-pointer list-none items-center gap-6 py-6 [&amp;::-webkit-details-marker]:hidd>
+                    <span .w-8 shrink-0 text-caption text-ink-dim tabular-nums group-open:text-ink>
+                      "02"
+                    <span .min-w-0 flex-1 text-title text-ink>
+                      "Mức Hoàn Phí Tại Backcom.io Bao Nhiêu?"
+                    <span .grid size-8 shrink-0 place-items-center rounded-full border border-hairline bg-surface-1 t aria-hidden="true">
+                      <svg .transition-transform group-open:rotate-180 motion-reduce:transition-none>
+                  <div .pb-7 pl-14 text-small sm:pr-12 leading-relaxed text-ink-3 [&amp;_a]:text-accent [&amp;_a]:>
+                    <p>
+                      "Với Forex, Backcom.io hoàn tới 100% hoa hồng IB mà sàn trả cho mỗi lot, tùy sàn "
+                <details .group border-b border-hairline  data-rv="true">
+                  <summary .flex cursor-pointer list-none items-center gap-6 py-6 [&amp;::-webkit-details-marker]:hidd>
+                    <span .w-8 shrink-0 text-caption text-ink-dim tabular-nums group-open:text-ink>
+                      "03"
+                    <span .min-w-0 flex-1 text-title text-ink>
+                      "Tại Sao Nên Nhận Hoàn Phí Tại Backcom.io?"
+                    <span .grid size-8 shrink-0 place-items-center rounded-full border border-hairline bg-surface-1 t aria-hidden="true">
+                      <svg .transition-transform group-open:rotate-180 motion-reduce:transition-none>
+                  <div .pb-7 pl-14 text-small sm:pr-12 leading-relaxed text-ink-3 [&amp;_a]:text-accent [&amp;_a]:>
+                    <p>
+                      "Mỗi lot bạn giao dịch, sàn trả một khoản hoa hồng cho đối tác giới thiệu (IB). N"
+                <details .group border-b border-hairline  data-rv="true">
+                  <summary .flex cursor-pointer list-none items-center gap-6 py-6 [&amp;::-webkit-details-marker]:hidd>
+                    <span .w-8 shrink-0 text-caption text-ink-dim tabular-nums group-open:text-ink>
+                      "04"
+                    <span .min-w-0 flex-1 text-title text-ink>
+                      "Hoàn Phí (Backcom) Là Gì?"
+                    <span .grid size-8 shrink-0 place-items-center rounded-full border border-hairline bg-surface-1 t aria-hidden="true">
+                      <svg .transition-transform group-open:rotate-180 motion-reduce:transition-none>
+                  <div .pb-7 pl-14 text-small sm:pr-12 leading-relaxed text-ink-3 [&amp;_a]:text-accent [&amp;_a]:>
+                    <p>
+                      "Hoàn phí (backcom, cashback/rebate) là khoản tiền được hoàn lại cho bạn dựa trên"
+                <details .group border-b border-hairline  data-rv="true">
+                  <summary .flex cursor-pointer list-none items-center gap-6 py-6 [&amp;::-webkit-details-marker]:hidd>
+                    <span .w-8 shrink-0 text-caption text-ink-dim tabular-nums group-open:text-ink>
+                      "05"
+                    <span .min-w-0 flex-1 text-title text-ink>
+                      "Nhận Hoàn Phí Có Ảnh Hưởng Đến Spread Hay Điều Kiện Giao Dịch Không?"
+                    <span .grid size-8 shrink-0 place-items-center rounded-full border border-hairline bg-surface-1 t aria-hidden="true">
+                      <svg .transition-transform group-open:rotate-180 motion-reduce:transition-none>
+                  <div .pb-7 pl-14 text-small sm:pr-12 leading-relaxed text-ink-3 [&amp;_a]:text-accent [&amp;_a]:>
+                    <p>
+                      "Không. Hoàn phí là phần hoa hồng IB được hoàn lại — spread, đòn bẩy, tốc độ khớp"
+                <details .group border-b border-hairline  data-rv="true">
+                  <summary .flex cursor-pointer list-none items-center gap-6 py-6 [&amp;::-webkit-details-marker]:hidd>
+                    <span .w-8 shrink-0 text-caption text-ink-dim tabular-nums group-open:text-ink>
+                      "06"
+                    <span .min-w-0 flex-1 text-title text-ink>
+                      "Hoàn Phí Được Trả Vào Đâu Và Khi Nào?"
+                    <span .grid size-8 shrink-0 place-items-center rounded-full border border-hairline bg-surface-1 t aria-hidden="true">
+                      <svg .transition-transform group-open:rotate-180 motion-reduce:transition-none>
+                  <div .pb-7 pl-14 text-small sm:pr-12 leading-relaxed text-ink-3 [&amp;_a]:text-accent [&amp;_a]:>
+                    <p>
+                      "Tiền hoàn được cộng tự động vào ví Backcom theo định kỳ (nhiều sàn trả hàng ngày"
+                <details .group border-b border-hairline hidden peer-checked:block data-rv="true">
+                  <summary .flex cursor-pointer list-none items-center gap-6 py-6 [&amp;::-webkit-details-marker]:hidd>
+                    <span .w-8 shrink-0 text-caption text-ink-dim tabular-nums group-open:text-ink>
+                      "07"
+                    <span .min-w-0 flex-1 text-title text-ink>
+                      "Làm Sao Theo Dõi Số Tiền Hoàn Phí Của Tôi?"
+                    <span .grid size-8 shrink-0 place-items-center rounded-full border border-hairline bg-surface-1 t aria-hidden="true">
+                      <svg .transition-transform group-open:rotate-180 motion-reduce:transition-none>
+                  <div .pb-7 pl-14 text-small sm:pr-12 leading-relaxed text-ink-3 [&amp;_a]:text-accent [&amp;_a]:>
+                    <p>
+                      "Backcom App và dashboard thống kê hoàn phí minh bạch theo từng sàn, từng giao dị"
+                <details .group border-b border-hairline hidden peer-checked:block data-rv="true">
+                  <summary .flex cursor-pointer list-none items-center gap-6 py-6 [&amp;::-webkit-details-marker]:hidd>
+                    <span .w-8 shrink-0 text-caption text-ink-dim tabular-nums group-open:text-ink>
+                      "08"
+                    <span .min-w-0 flex-1 text-title text-ink>
+                      "Làm Thế Nào Để Nhận Được Hoàn Phí?"
+                    <span .grid size-8 shrink-0 place-items-center rounded-full border border-hairline bg-surface-1 t aria-hidden="true">
+                      <svg .transition-transform group-open:rotate-180 motion-reduce:transition-none>
+                  <div .pb-7 pl-14 text-small sm:pr-12 leading-relaxed text-ink-3 [&amp;_a]:text-accent [&amp;_a]:>
+                    <p>
+                      "Có 2 cách chính: (1) Chưa có tài khoản sàn — mở tài khoản mới qua link giới thiệ"
+                <details .group border-b border-hairline hidden peer-checked:block data-rv="true">
+                  <summary .flex cursor-pointer list-none items-center gap-6 py-6 [&amp;::-webkit-details-marker]:hidd>
+                    <span .w-8 shrink-0 text-caption text-ink-dim tabular-nums group-open:text-ink>
+                      "09"
+                    <span .min-w-0 flex-1 text-title text-ink>
+                      "Tôi Nhận Hoàn Phí Trong Bao Lâu?"
+                    <span .grid size-8 shrink-0 place-items-center rounded-full border border-hairline bg-surface-1 t aria-hidden="true">
+                      <svg .transition-transform group-open:rotate-180 motion-reduce:transition-none>
+                  <div .pb-7 pl-14 text-small sm:pr-12 leading-relaxed text-ink-3 [&amp;_a]:text-accent [&amp;_a]:>
+                    <p>
+                      "Đăng ký &amp; kích hoạt một lần là nhận hoàn phí vĩnh viễn (trọn đời) cho mọi gi"
+                <details .group border-b border-hairline hidden peer-checked:block data-rv="true">
+                  <summary .flex cursor-pointer list-none items-center gap-6 py-6 [&amp;::-webkit-details-marker]:hidd>
+                    <span .w-8 shrink-0 text-caption text-ink-dim tabular-nums group-open:text-ink>
+                      "10"
+                    <span .min-w-0 flex-1 text-title text-ink>
+                      "Tôi Có Mất Thêm Phí Gì Khi Đăng Ký Không?"
+                    <span .grid size-8 shrink-0 place-items-center rounded-full border border-hairline bg-surface-1 t aria-hidden="true">
+                      <svg .transition-transform group-open:rotate-180 motion-reduce:transition-none>
+                  <div .pb-7 pl-14 text-small sm:pr-12 leading-relaxed text-ink-3 [&amp;_a]:text-accent [&amp;_a]:>
+                    <p>
+                      "Hoàn toàn miễn phí — không phí ẩn, không điều kiện ràng buộc nào ảnh hưởng đến t"
+                <details .group border-b border-hairline hidden peer-checked:block data-rv="true">
+                  <summary .flex cursor-pointer list-none items-center gap-6 py-6 [&amp;::-webkit-details-marker]:hidd>
+                    <span .w-8 shrink-0 text-caption text-ink-dim tabular-nums group-open:text-ink>
+                      "11"
+                    <span .min-w-0 flex-1 text-title text-ink>
+                      "Backcom.io Hỗ Trợ Những Sàn Nào?"
+                    <span .grid size-8 shrink-0 place-items-center rounded-full border border-hairline bg-surface-1 t aria-hidden="true">
+                      <svg .transition-transform group-open:rotate-180 motion-reduce:transition-none>
+                  <div .pb-7 pl-14 text-small sm:pr-12 leading-relaxed text-ink-3 [&amp;_a]:text-accent [&amp;_a]:>
+                    <p>
+                      "Backcom.io hỗ trợ 10 sàn Forex: Exness, XM, Vantage, HFM, ECMarkets, IC Markets,"
+                <details .group border-b border-hairline hidden peer-checked:block data-rv="true">
+                  <summary .flex cursor-pointer list-none items-center gap-6 py-6 [&amp;::-webkit-details-marker]:hidd>
+                    <span .w-8 shrink-0 text-caption text-ink-dim tabular-nums group-open:text-ink>
+                      "12"
+                    <span .min-w-0 flex-1 text-title text-ink>
+                      "Tôi Đã Có Tài Khoản Sàn Thì Nhận Hoàn Phí Được Không?"
+                    <span .grid size-8 shrink-0 place-items-center rounded-full border border-hairline bg-surface-1 t aria-hidden="true">
+                      <svg .transition-transform group-open:rotate-180 motion-reduce:transition-none>
+                  <div .pb-7 pl-14 text-small sm:pr-12 leading-relaxed text-ink-3 [&amp;_a]:text-accent [&amp;_a]:>
+                    <p>
+                      "Được. Bạn chỉ cần chuyển đối tác/IB sang Backcom.io, hoặc mở thêm tài khoản mới "
+                <details .group border-b border-hairline hidden peer-checked:block data-rv="true">
+                  <summary .flex cursor-pointer list-none items-center gap-6 py-6 [&amp;::-webkit-details-marker]:hidd>
+                    <span .w-8 shrink-0 text-caption text-ink-dim tabular-nums group-open:text-ink>
+                      "13"
+                    <span .min-w-0 flex-1 text-title text-ink>
+                      "Có Cần Vốn Lớn Hay Khối Lượng Tối Thiểu Để Nhận Hoàn Phí Không?"
+                    <span .grid size-8 shrink-0 place-items-center rounded-full border border-hairline bg-surface-1 t aria-hidden="true">
+                      <svg .transition-transform group-open:rotate-180 motion-reduce:transition-none>
+                  <div .pb-7 pl-14 text-small sm:pr-12 leading-relaxed text-ink-3 [&amp;_a]:text-accent [&amp;_a]:>
+                    <p>
+                      "Không. Backcom.io không yêu cầu khối lượng giao dịch tối thiểu — bạn nhận hoàn p"
+                <details .group border-b border-hairline hidden peer-checked:block data-rv="true">
+                  <summary .flex cursor-pointer list-none items-center gap-6 py-6 [&amp;::-webkit-details-marker]:hidd>
+                    <span .w-8 shrink-0 text-caption text-ink-dim tabular-nums group-open:text-ink>
+                      "14"
+                    <span .min-w-0 flex-1 text-title text-ink>
+                      "Hoàn Phí Forex Được Tính Thế Nào?"
+                    <span .grid size-8 shrink-0 place-items-center rounded-full border border-hairline bg-surface-1 t aria-hidden="true">
+                      <svg .transition-transform group-open:rotate-180 motion-reduce:transition-none>
+                  <div .pb-7 pl-14 text-small sm:pr-12 leading-relaxed text-ink-3 [&amp;_a]:text-accent [&amp;_a]:>
+                    <p>
+                      "Hoàn phí Forex tính theo số lot bạn giao dịch: với mỗi lot, sàn trả hoa hồng cho"
+                <label .mt-6 inline-flex h-10 cursor-pointer items-center gap-2 rounded-full border border-hairlin>
+                  "Xem thêm 8 câu hỏi"
+                  <svg aria-hidden="true">
+          <section .mx-auto w-full max-w-[1280px] px-4 pt-4 pb-20 sm:px-6>
+            <div .pt-card relative isolate overflow-hidden rounded-3xl border border-hairline data-rv="pop" data-loop="true" data-off="">
+              <span .pt-grid pointer-events-none absolute inset-0 -z-10 aria-hidden="true">
+              <span .pt-edge pointer-events-none absolute inset-x-0 top-0 h-px aria-hidden="true">
+              <div .relative grid gap-12 px-6 py-12 sm:px-10 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:i>
+                <div>
+                  <h2 .text-h2 text-ink data-rv="true">
+                    "Hợp Tác Cùng"
+                    <span .text-accent>
+                      "Backcom.io"
+                  <p .mt-4 max-w-[52ch] text-body text-ink-3 data-rv="true">
+                    "Hợp tác cùng chúng tôi để mang giá trị thực sự đến cộng đồng trader — và cùng nh"
+                  <div .mt-8 flex flex-wrap gap-3 data-rv="true">
+                    <a .bc-press inline-flex h-12 items-center gap-2 rounded-full bg-cta px-6 text-small font-semi href=/vi/contact-us>
+                      "Liên Hệ Ngay"
+                      <svg aria-hidden="true">
+                    <a .inline-flex h-12 items-center rounded-full border border-edge-soft px-6 text-small font-se href=/vi/partner>
+                      "Chương Trình Đối Tác"
+                  <p .mt-6 text-caption text-ink-4 data-rv="true">
+                    "Hợp tác IB, KOL, cộng đồng trader và sàn giao dịch."
+                <div .relative mx-auto w-full max-w-[420px] aria-label="Thành tựu đối tác">
+                  <ol .grid gap-2.5 data-rv="right">
+                    <li .pt-achv flex items-center gap-3.5 rounded-2xl border px-4 py-3.5>
+                      <img .size-10 shrink-0 object-contain  src="/brand/users-3d.webp" alt="">
+                      <span .min-w-0 flex-1 text-small>
+                        <b .font-semibold text-ink>
+                          "10K+ trader"
+                        <span .text-ink-4>
+                          "tin dùng Backcom.io"
+                      <span .shrink-0 font-mono text-caption text-ink-dim tabular-nums>
+                    <li .pt-achv flex items-center gap-3.5 rounded-2xl border px-4 py-3.5>
+                      <img .size-10 shrink-0 object-contain  src="/brand/handshake-3d.webp" alt="">
+                      <span .min-w-0 flex-1 text-small>
+                        <b .font-semibold text-ink>
+                          "Đối tác chính thức"
+                        <span .text-ink-4>
+                          "của các sàn forex lớn"
+                      <span .shrink-0 font-mono text-caption text-ink-dim tabular-nums>
+                    <li .pt-achv flex items-center gap-3.5 rounded-2xl border px-4 py-3.5>
+                      <img .size-10 shrink-0 object-contain drop-shadow-[0_6px_12px_rgb(141_255_8/0.35)] src="/brand/trophy-3d.webp" alt="">
+                      <span .min-w-0 flex-1 text-small>
+                        <b .font-semibold text-ink>
+                          "Top Partner Exness"
+                        <span .text-ink-4>
+                          "liên tục từ 2024"
+                      <span .shrink-0 font-mono text-caption text-ink-dim tabular-nums>
+                        "2024"
+                  <div .mt-3 flex items-center justify-between rounded-2xl border border-hairline bg-page/60 px-4  data-rv="right">
+                    <span .text-ink-4>
+                      "Thành tựu đối tác"
+                    <span .inline-flex items-center gap-2 font-semibold text-ink>
+                      <span .size-2 rounded-full bg-accent aria-hidden="true">
+                      "10"
+                      "!-- -->+"
+                      "!-- -->"
+                      "!-- -->sàn đối tác"
+              <div .pt-marquee relative border-t border-hairline py-5 aria-hidden="true">
+                <div .pt-track flex w-max items-center gap-10 pr-10>
+                  <img .pt-logo w-auto max-w-none shrink-0 src="/brokers/wide/exness.svg" alt="">
+                  <img .pt-logo w-auto max-w-none shrink-0 src="/brokers/wide/xm.svg" alt="">
+                  <img .pt-logo w-auto max-w-none shrink-0 src="/brokers/wide/vantage.png" alt="">
+                  <img .pt-logo w-auto max-w-none shrink-0 src="/brokers/wide/hfm.png" alt="">
+                  <img .pt-logo w-auto max-w-none shrink-0 src="/brokers/wide/ecmarkets.png" alt="">
+                  <img .pt-logo w-auto max-w-none shrink-0 src="/brokers/wide/icmarkets.png" alt="">
+                  <img .pt-logo w-auto max-w-none shrink-0 src="/brokers/wide/vtmarkets.png" alt="">
+                  <img .pt-logo w-auto max-w-none shrink-0 src="/brokers/wide/ultima.png" alt="">
+                  <img .pt-logo w-auto max-w-none shrink-0 src="/brokers/wide/tickmill.png" alt="">
+                  <img .pt-logo w-auto max-w-none shrink-0 src="/brokers/wide/tmgm.png" alt="">
+                  <img .pt-logo w-auto max-w-none shrink-0 src="/brokers/wide/exness.svg" alt="">
+                  <img .pt-logo w-auto max-w-none shrink-0 src="/brokers/wide/xm.svg" alt="">
+                  <img .pt-logo w-auto max-w-none shrink-0 src="/brokers/wide/vantage.png" alt="">
+                  <img .pt-logo w-auto max-w-none shrink-0 src="/brokers/wide/hfm.png" alt="">
+                  <img .pt-logo w-auto max-w-none shrink-0 src="/brokers/wide/ecmarkets.png" alt="">
+                  <img .pt-logo w-auto max-w-none shrink-0 src="/brokers/wide/icmarkets.png" alt="">
+                  <img .pt-logo w-auto max-w-none shrink-0 src="/brokers/wide/vtmarkets.png" alt="">
+                  <img .pt-logo w-auto max-w-none shrink-0 src="/brokers/wide/ultima.png" alt="">
+                  <img .pt-logo w-auto max-w-none shrink-0 src="/brokers/wide/tickmill.png" alt="">
+                  <img .pt-logo w-auto max-w-none shrink-0 src="/brokers/wide/tmgm.png" alt="">
+                  <img .pt-logo w-auto max-w-none shrink-0 src="/brokers/wide/exness.svg" alt="">
+                  <img .pt-logo w-auto max-w-none shrink-0 src="/brokers/wide/xm.svg" alt="">
+                  <img .pt-logo w-auto max-w-none shrink-0 src="/brokers/wide/vantage.png" alt="">
+                  <img .pt-logo w-auto max-w-none shrink-0 src="/brokers/wide/hfm.png" alt="">
+                  <img .pt-logo w-auto max-w-none shrink-0 src="/brokers/wide/ecmarkets.png" alt="">
+                  <img .pt-logo w-auto max-w-none shrink-0 src="/brokers/wide/icmarkets.png" alt="">
+                  <img .pt-logo w-auto max-w-none shrink-0 src="/brokers/wide/vtmarkets.png" alt="">
+                  <img .pt-logo w-auto max-w-none shrink-0 src="/brokers/wide/ultima.png" alt="">
+                  <img .pt-logo w-auto max-w-none shrink-0 src="/brokers/wide/tickmill.png" alt="">
+                  <img .pt-logo w-auto max-w-none shrink-0 src="/brokers/wide/tmgm.png" alt="">
+                  <img .pt-logo w-auto max-w-none shrink-0 src="/brokers/wide/exness.svg" alt="">
+                  <img .pt-logo w-auto max-w-none shrink-0 src="/brokers/wide/xm.svg" alt="">
+                  <img .pt-logo w-auto max-w-none shrink-0 src="/brokers/wide/vantage.png" alt="">
+                  <img .pt-logo w-auto max-w-none shrink-0 src="/brokers/wide/hfm.png" alt="">
+                  <img .pt-logo w-auto max-w-none shrink-0 src="/brokers/wide/ecmarkets.png" alt="">
+                  <img .pt-logo w-auto max-w-none shrink-0 src="/brokers/wide/icmarkets.png" alt="">
+                  <img .pt-logo w-auto max-w-none shrink-0 src="/brokers/wide/vtmarkets.png" alt="">
+                  <img .pt-logo w-auto max-w-none shrink-0 src="/brokers/wide/ultima.png" alt="">
+                  <img .pt-logo w-auto max-w-none shrink-0 src="/brokers/wide/tickmill.png" alt="">
+                  <img .pt-logo w-auto max-w-none shrink-0 src="/brokers/wide/tmgm.png" alt="">
+            <nav .mt-8 flex flex-wrap gap-2 aria-label="Liên Kết Nhanh">
+              <a .rounded-lg border border-hairline px-3 py-1.5 text-micro text-ink-3 hover:border-accent-ed href=/vi/bonus>
+                "Xem Tất Cả Khuyến Mãi"
+        <section .mx-auto w-full max-w-[1280px] px-4 pb-20 sm:px-6>
+          <div .flex flex-wrap items-end justify-between gap-3>
+            <h2 .text-h2 text-ink data-rv="true">
+              "Công Cụ Giao Dịch"
+            <a .inline-flex items-center gap-1 text-small font-semibold text-accent hover:underline href=/vi/tools>
+              "Xem Thêm"
+              <span .sr-only>
+                "!-- -->Công Cụ Giao Dịch"
+              <svg .size-[1em] shrink-0  aria-hidden="true">
+          <ul .mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3>
+            <li data-rv="true">
+              <a .flex h-full items-center justify-between gap-3 rounded-2xl border border-hairline bg-surfa href=/vi/tools/gio-giao-dich-forex>
+                "Giờ Giao Dịch Forex Hôm Nay: 4 Phiên Trực Tiếp"
+                <svg .size-[1em] shrink-0 text-accent aria-hidden="true">
+            <li data-rv="true">
+              <a .flex h-full items-center justify-between gap-3 rounded-2xl border border-hairline bg-surfa href=/vi/tools/position-size-calculator>
+                "Tính Khối Lượng Vào Lệnh — Quy Tắc 1%"
+                <svg .size-[1em] shrink-0 text-accent aria-hidden="true">
+            <li data-rv="true">
+              <a .flex h-full items-center justify-between gap-3 rounded-2xl border border-hairline bg-surfa href=/vi/tools/economic-calendar>
+                "Lịch Kinh Tế Forex Hôm Nay — Giờ Việt Nam"
+                <svg .size-[1em] shrink-0 text-accent aria-hidden="true">
+            <li data-rv="true">
+              <a .flex h-full items-center justify-between gap-3 rounded-2xl border border-hairline bg-surfa href=/vi/tools/candlestick-patterns>
+                "Mô Hình Nến Nhật — Cách Đọc 44 Mẫu Nến + 9 Mô Hình Giá (Flashcard)"
+                <svg .size-[1em] shrink-0 text-accent aria-hidden="true">
+            <li data-rv="true">
+              <a .flex h-full items-center justify-between gap-3 rounded-2xl border border-hairline bg-surfa href=/vi/tools/chi-so-so-hai-tham-lam>
+                "Chỉ Số Sợ Hãi Và Tham Lam Crypto Hôm Nay"
+                <svg .size-[1em] shrink-0 text-accent aria-hidden="true">
+            <li data-rv="true">
+              <a .flex h-full items-center justify-between gap-3 rounded-2xl border border-hairline bg-surfa href=/vi/so-sanh-hoan-phi-cac-san>
+                "So Sánh Hoàn Phí Các Sàn Forex 2026 — Mức Hoàn Mỗi Lot"
+                <svg .size-[1em] shrink-0 text-accent aria-hidden="true">
+            <li data-rv="true">
+              <a .flex h-full items-center justify-between gap-3 rounded-2xl border border-hairline bg-surfa href=/vi/tools/kiem-tra-tai-khoan>
+                "Kiểm Tra Tài Khoản Đã Về Backcom.io Chưa"
+                <svg .size-[1em] shrink-0 text-accent aria-hidden="true">
+        "!--$-->"
+        "!--/$-->"
+      <footer .relative mt-20 overflow-hidden border-t border-hairline bg-page>
+        <div .bc-ambient pointer-events-none absolute inset-0 -z-0 opacity-50 aria-hidden="true">
+        <div .relative mx-auto w-full max-w-[1280px] px-4 sm:px-6>
+          <div .flex flex-col gap-6 py-12 md:flex-row md:items-center md:justify-between>
+            <div .max-w-[560px]>
+              <img .bc-logo h-7 w-[210px] src="/brand/logo-backcom.png" alt="Backcom.io – Nền Tảng Hoàn Phí Giao Dịch Crypto &amp; Forex">
+              <p .mt-4 text-small leading-relaxed text-ink-4>
+                "Backcom.io là nền tảng hoàn phí giao dịch Crypto &amp; Forex dành cho Trader. Ch"
+              <div .flex flex-wrap items-center gap-2 mt-5>
+                <span .text-caption text-ink-dim>
+                  "Đánh Giá Độc Lập"
+                  "!-- -->:"
+                <ul .flex flex-wrap gap-1.5>
+                  <li>
+                    <a .group inline-flex h-8 items-center gap-1.5 rounded-full border border-hairline bg-surface- href=https://www.myfxbook.com/reviews/rebate-programs/backcom/3372268,1 target="_blank" rel="noopener noreferrer" data-track="cta_click" data-track-id="review_myfxbook_footer">
+                      <span .inline-flex items-center gap-1.5>
+                        <img .shrink-0 rounded-[22%] src="/brand/reviews/myfxbook-icon.webp" alt="">
+                        <span .font-semibold>
+                          "Myfxbook"
+                      <span .sr-only>
+                        "!-- -->—"
+                        "!-- -->Đánh Giá Chương Trình Hoàn Phí"
+                        "!-- -->"
+                        "!-- -->(mở tab mới)"
+                  <li>
+                    <a .group inline-flex h-8 items-center gap-1.5 rounded-full border border-hairline bg-surface- href=https://www.trustpilot.com/review/backcom.io target="_blank" rel="noopener noreferrer" data-track="cta_click" data-track-id="review_trustpilot_footer">
+                      <img .bc-rv-ondark shrink-0 src="/brand/reviews/trustpilot-logo-white.svg" alt="Trustpilot">
+                      <img .bc-rv-onlight shrink-0 src="/brand/reviews/trustpilot-logo-black.svg" alt="Trustpilot">
+                      <span .sr-only>
+                        "!-- -->—"
+                        "!-- -->Viết Đánh Giá Về Backcom.io"
+                        "!-- -->"
+                        "!-- -->(mở tab mới)"
+            <a .bc-press inline-flex h-11 shrink-0 items-center gap-2 self-start rounded-full bg-cta px-5  href=/vi/dang-ky-hoan-phi data-track="cta_click" data-track-id="footer">
+              "Bắt Đầu Nhận Hoàn Phí"
+              "!-- -->"
+              <svg .size-[1em] shrink-0  aria-hidden="true">
+          <div .grid grid-cols-2 gap-x-6 gap-y-10 border-t border-hairline py-12 sm:grid-cols-3 sm:gap-x-8>
+            <nav .min-w-0 aria-labelledby="ftnav-ft-col-forex">
+              <p .text-caption font-semibold text-ink id="ftnav-ft-col-forex">
+                "Backcom Forex"
+              <ul .mt-4 flex flex-col gap-2.5>
+                <li>
+                  <a .text-small text-ink-4 transition-colors hover:text-ink focus-visible:outline-2 focus-visib href=/vi/broker/exness>
+                    "Backcom Exness"
+                <li>
+                  <a .text-small text-ink-4 transition-colors hover:text-ink focus-visible:outline-2 focus-visib href=/vi/broker/xm>
+                    "Backcom XM"
+                <li>
+                  <a .text-small text-ink-4 transition-colors hover:text-ink focus-visible:outline-2 focus-visib href=/vi/broker/vantage>
+                    "Backcom Vantage"
+                <li>
+                  <a .text-small text-ink-4 transition-colors hover:text-ink focus-visible:outline-2 focus-visib href=/vi/broker/hfm>
+                    "Backcom HFM"
+                <li>
+                  <a .text-small text-ink-4 transition-colors hover:text-ink focus-visible:outline-2 focus-visib href=/vi/broker/ecmarkets>
+                    "Backcom EC Markets"
+                <li>
+                  <a .text-small text-ink-4 transition-colors hover:text-ink focus-visible:outline-2 focus-visib href=/vi/broker/icmarkets>
+                    "Backcom IC Markets"
+                <li>
+                  <a .text-small text-ink-4 transition-colors hover:text-ink focus-visible:outline-2 focus-visib href=/vi/broker/vtmarkets>
+                    "Backcom VT Markets"
+                <li>
+                  <a .text-small text-ink-4 transition-colors hover:text-ink focus-visible:outline-2 focus-visib href=/vi/broker/ultima>
+                    "Backcom Ultima Markets"
+                <li>
+                  <a .text-small text-ink-4 transition-colors hover:text-ink focus-visible:outline-2 focus-visib href=/vi/broker/tickmill>
+                    "Backcom Tickmill"
+                <li>
+                  <a .text-small text-ink-4 transition-colors hover:text-ink focus-visible:outline-2 focus-visib href=/vi/broker/tmgm>
+                    "Backcom TMGM"
+            <nav .min-w-0 aria-labelledby="ftnav-ft-col-products">
+              <p .text-caption font-semibold text-ink id="ftnav-ft-col-products">
+                "Sản Phẩm"
+              <ul .mt-4 flex flex-col gap-2.5>
+                <li>
+                  <a .text-small text-ink-4 transition-colors hover:text-ink focus-visible:outline-2 focus-visib href=https://t.me/BackcomTradingClub rel="noopener noreferrer">
+                    "Trading Club"
+                <li>
+                  <a .text-small text-ink-4 transition-colors hover:text-ink focus-visible:outline-2 focus-visib href=https://app.backcom.io rel="noopener noreferrer">
+                    "Backcom App"
+                <li>
+                  <a .text-small text-ink-4 transition-colors hover:text-ink focus-visible:outline-2 focus-visib href=https://t.me/BackcomOfficialBot rel="noopener noreferrer">
+                    "Bot Hoàn Phí"
+                <li>
+                  <a .text-small text-ink-4 transition-colors hover:text-ink focus-visible:outline-2 focus-visib href=/vi/lamboea>
+                    "LamboEA"
+                <li>
+                  <a .text-small text-ink-4 transition-colors hover:text-ink focus-visible:outline-2 focus-visib href=/vi/chuong-trinh-gioi-thieu>
+                    "Chương Trình Giới Thiệu"
+                <li>
+                  <a .text-small text-ink-4 transition-colors hover:text-ink focus-visible:outline-2 focus-visib href=/vi/vip>
+                    "Ưu Đãi Cho VIP/Whale"
+                <li>
+                  <a .text-small text-ink-4 transition-colors hover:text-ink focus-visible:outline-2 focus-visib href=/vi/blog>
+                    "Blog/Tin Tức"
+            <nav .min-w-0 aria-labelledby="ftnav-ft-col-about">
+              <p .text-caption font-semibold text-ink id="ftnav-ft-col-about">
+                "Về Chúng Tôi"
+              <ul .mt-4 flex flex-col gap-2.5>
+                <li>
+                  <a .text-small text-ink-4 transition-colors hover:text-ink focus-visible:outline-2 focus-visib href=/vi/about-us>
+                    "Về Backcom.io"
+                <li>
+                  <a .text-small text-ink-4 transition-colors hover:text-ink focus-visible:outline-2 focus-visib href=/vi/cong-dong>
+                    "Cộng Đồng Backcom.io"
+                <li>
+                  <a .text-small text-ink-4 transition-colors hover:text-ink focus-visible:outline-2 focus-visib href=/vi/partner>
+                    "Trở Thành Đối Tác"
+                <li>
+                  <a .text-small text-ink-4 transition-colors hover:text-ink focus-visible:outline-2 focus-visib href=/vi/brand-assets>
+                    "Bộ Nhận Diện Thương Hiệu"
+                <li>
+                  <a .text-small text-ink-4 transition-colors hover:text-ink focus-visible:outline-2 focus-visib href=/vi/contact-us>
+                    "Liên Hệ"
+            <nav .min-w-0 aria-labelledby="ftnav-ft-col-legal">
+              <p .text-caption font-semibold text-ink id="ftnav-ft-col-legal">
+                "Pháp Lý"
+              <ul .mt-4 flex flex-col gap-2.5>
+                <li>
+                  <a .text-small text-ink-4 transition-colors hover:text-ink focus-visible:outline-2 focus-visib href=/vi/term-of-service>
+                    "Điều Khoản Dịch Vụ"
+                <li>
+                  <a .text-small text-ink-4 transition-colors hover:text-ink focus-visible:outline-2 focus-visib href=/vi/privacy-policy>
+                    "Chính Sách Bảo Mật"
+                <li>
+                  <a .text-small text-ink-4 transition-colors hover:text-ink focus-visible:outline-2 focus-visib href=/vi/chinh-sach-cookie>
+                    "Chính Sách Cookie"
+                <li>
+                  <a .text-small text-ink-4 transition-colors hover:text-ink focus-visible:outline-2 focus-visib href=/vi/risk-disclaimer>
+                    "Cảnh Báo Rủi Ro"
+                <li>
+                  <button .text-left text-small text-ink-4 transition-colors hover:text-ink focus-visible:outline-2 f data-cookie-settings="true">
+                    "Cài Đặt Cookie"
+            <div .col-span-2 min-w-0 sm:col-span-1>
+              <p .text-caption font-semibold text-ink>
+                "Thông Tin"
+              <ul .mt-4 flex flex-col gap-2 text-small text-ink-4>
+                <li>
+                  <a .group inline-flex items-center gap-2.5 transition-colors hover:text-ink focus-visible:outl href=https://backcom.io/vi>
+                    <span .grid size-7 shrink-0 place-items-center rounded-lg border border-hairline bg-surface-1 tex aria-hidden="true">
+                      <svg>
+                    <span>
+                      <span .sr-only>
+                        "Website:"
+                      "backcom.io"
+                <li>
+                  <a .group inline-flex items-center gap-2.5 transition-colors hover:text-ink focus-visible:outl href=mailto:support%40backcom.io>
+                    <span .grid size-7 shrink-0 place-items-center rounded-lg border border-hairline bg-surface-1 tex aria-hidden="true">
+                      <svg>
+                    <span>
+                      <span .sr-only>
+                        "Email:"
+                      "support"
+                      "!-- -->@"
+                      "!-- -->backcom.io"
+                <li>
+                  <a .group inline-flex items-center gap-2.5 transition-colors hover:text-ink focus-visible:outl href=https://zalo.me/0358360365 rel="noopener noreferrer">
+                    <span .grid size-7 shrink-0 place-items-center rounded-lg border border-hairline bg-surface-1 tex aria-hidden="true">
+                      <svg>
+                    <span>
+                      "Liên hệ qua Zalo"
+              <p .mt-6 text-caption font-semibold text-ink>
+                "Theo Dõi Backcom.io"
+              <ul .mt-3 flex flex-wrap gap-1.5>
+                <li>
+                  <a .grid size-[30px] place-items-center rounded-full bg-[#0d0f0b] ring-1 ring-hairline transit href=https://t.me/BackcomTradingClub aria-label="Telegram" rel="noopener noreferrer">
+                    <img .size-4 object-contain src="/brand/support/telegram.svg" alt="">
+                    <span .sr-only>
+                      "Telegram"
+                <li>
+                  <a .grid size-[30px] place-items-center rounded-full bg-[#0d0f0b] ring-1 ring-hairline transit href=https://www.facebook.com/backcom.io aria-label="Facebook" rel="noopener noreferrer">
+                    <img .size-4 object-contain src="/brand/support/facebook.svg" alt="">
+                    <span .sr-only>
+                      "Facebook"
+                <li>
+                  <a .grid size-[30px] place-items-center rounded-full bg-[#0d0f0b] ring-1 ring-hairline transit href=https://www.tiktok.com/@backcom.io aria-label="Tiktok" rel="noopener noreferrer">
+                    <img .size-4 object-contain src="/brand/support/tiktok.svg" alt="">
+                    <span .sr-only>
+                      "Tiktok"
+                <li>
+                  <a .grid size-[30px] place-items-center rounded-full bg-[#0d0f0b] ring-1 ring-hairline transit href=https://x.com/backcom_io aria-label="X" rel="noopener noreferrer">
+                    <img .size-4 object-contain src="/brand/support/x.svg" alt="">
+                    <span .sr-only>
+                      "X"
+                <li>
+                  <a .grid size-[30px] place-items-center rounded-full bg-[#0d0f0b] ring-1 ring-hairline transit href=https://www.youtube.com/@backcomio aria-label="Youtube" rel="noopener noreferrer">
+                    <img .size-4 object-contain src="/brand/support/youtube.svg" alt="">
+                    <span .sr-only>
+                      "Youtube"
+                <li>
+                  <a .grid size-[30px] place-items-center rounded-full bg-[#0d0f0b] ring-1 ring-hairline transit href=/vi/go/whatsapp aria-label="Whatsapp">
+                    <img .size-4 object-contain src="/brand/support/whatsapp.svg" alt="">
+                    <span .sr-only>
+                      "Whatsapp"
+          <div .border-t border-hairline py-8>
+            <h3 .inline-flex items-center gap-1.5 text-caption font-semibold text-warn>
+              <svg aria-hidden="true">
+              "Cảnh Báo Rủi Ro"
+            <p .mt-2 max-w-[110ch] text-caption leading-relaxed text-ink-dim>
+              "Giao dịch Tài Sản Mã Hóa, Forex và CFD liên quan đến rủi ro đáng kể và có thể dẫ"
+            <p .mt-2 max-w-[110ch] text-caption leading-relaxed text-ink-dim>
+              "Backcom.io là đối tác độc lập của các sàn giao dịch, không thuộc sự quản lý của "
+          <div .flex flex-col items-start justify-between gap-3 border-t border-hairline py-6 sm:flex-row >
+            <p .text-caption text-ink-dim>
+              "©2026 Backcom.io – Nền Tảng Hoàn Phí Giao Dịch Crypto &amp; Forex."
+      <div .bc-support pointer-events-none fixed right-4 bottom-[calc(1.5rem+var(--bc-rb-h,0px))] z-[1>
+        <div .bc-support-links flex flex-col items-center gap-3 id="bc-support-links">
+          <a .pointer-events-auto flex size-11 items-center justify-center overflow-hidden rounded-full  href=/vi/go/telegram aria-label="Telegram" target="_blank" rel="noopener">
+            <img .size-11 src="/brand/support/telegram.svg" alt="">
+          <a .pointer-events-auto flex size-11 items-center justify-center overflow-hidden rounded-full  href=/vi/go/zalo aria-label="Zalo" target="_blank" rel="noopener">
+            <img .size-7 src="/brand/support/zalo.svg" alt="">
+          <a .pointer-events-auto flex size-11 items-center justify-center overflow-hidden rounded-full  href=/vi/go/whatsapp aria-label="WhatsApp" target="_blank" rel="noopener">
+            <img .size-6 brightness-0 invert src="/brand/support/whatsapp.svg" alt="">
+        <button .bc-glass pointer-events-auto relative flex size-11 items-center justify-center rounded-ful aria-expanded="false" aria-controls="bc-support-links" aria-label="Liên hệ hỗ trợ">
+          <svg aria-hidden="true">
+          <span .absolute top-1.5 right-1.5 size-2.5 rounded-full bg-accent ring-2 ring-page aria-hidden="true">
+        <button .flex size-11 items-center justify-center rounded-full border border-edge bg-surface-2 text aria-label="Lên đầu trang" aria-hidden="true">
+          <svg aria-hidden="true">
+      <div .bc-glass fixed inset-x-3 bottom-3 z-[1100] mx-auto max-w-[1180px] translate-y-[calc(100%+2 id="bc-rb" aria-label="Cảnh báo rủi ro">
+        <div .flex w-full items-center gap-3 px-4 pt-3 pb-[calc(0.75rem+env(safe-area-inset-bottom,0px))>
+          <svg .mt-px shrink-0 self-start text-warn sm:mt-0 sm:self-center aria-hidden="true">
+          <p .min-w-0 flex-1 text-[12.5px] leading-snug text-ink-3 sm:text-sm sm:leading-normal>
+            <b .font-extrabold text-warn>
+              "Cảnh báo Rủi ro:"
+            "!-- -->Có rủi ro vốn. Các sản phẩm có đòn bẩy có thể không phù hợp với tất cả mọ"
+            "!-- -->"
+            "!-- -->Hãy đọc kỹ"
+            "!-- -->"
+            <a .text-accent underline underline-offset-2 transition-colors hover:text-nav focus-visible:ou href=/vi/canh-bao-rui-ro>
+              "Thông báo Rủi ro"
+            "!-- -->của chúng tôi."
+          <button .flex size-10 shrink-0 items-center justify-center rounded-lg text-ink-dim transition-color id="bc-rb-x" aria-label="Đóng cảnh báo">
+            <svg .size-4 aria-hidden="true">
+      <script>
+        "(function(){var K='bc_riskbar_v1',b=document.getElementById('bc-rb');if(!b)retur"
+      <script src="/_next/static/chunks/310vm2bl3xxpt.js" id="_R_">
+      <script>
+        "(self.__next_f=self.__next_f||[]).push([0])"
+      <script>
+        "self.__next_f.push([1,"1:\"$Sreact.fragment\"\n2:I[39756,[\"/_next/static/chunks"
+      <script>
+        "self.__next_f.push([1,"29:[\"$\",\"ul\",null,{\"className\":\"mt-4 flex flex-col"
+      <script>
+        "self.__next_f.push([1,"58:[\"$\",\"li\",\"menu-blog\",{\"children\":[\"$\",\"a\""
+      <script>
+        "self.__next_f.push([1,"67:I[27201,[\"/_next/static/chunks/3oydny16h041t.js\"],\""
+      <script>
+        "self.__next_f.push([1,"68:T73a,{\"@context\":\"https://schema.org\",\"@graph\":["
+      <script>
+        "self.__next_f.push([1,"6e:I[55355,[\"/_next/static/chunks/3oydny16h041t.js\",\"/"
+      <script>
+        "self.__next_f.push([1,"87:I[93692,[\"/_next/static/chunks/3oydny16h041t.js\",\"/"
+      <script>
+        "self.__next_f.push([1,"7a:[\"$\",\"section\",null,{\"className\":\"mx-auto w-ful"
+      <script>
+        "self.__next_f.push([1,"88:[\"$\",\"path\",null,{\"d\":\"M 298.99 101.01 A 140 14"
+      <script>
+        "self.__next_f.push([1,"c2:[\"$\",\"span\",null,{\"aria-hidden\":true,\"className"
+      <script>
+        "(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWin"
+      <iframe>
+      <next-route-announcer>

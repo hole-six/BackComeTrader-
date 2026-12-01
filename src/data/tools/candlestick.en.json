@@ -1,0 +1,1521 @@
+[
+ {
+  "slug": "bua",
+  "group": "bull",
+  "name": "Nến Búa",
+  "en": "Hammer",
+  "tin": 3,
+  "identify": "Small body at the top with a lower shadow at least twice the body. Appears after a downtrend.",
+  "meaning": "Sellers pushed price down hard but buyers dragged it back — selling pressure is drying up.",
+  "caution": "Only valid at the BOTTOM of a downtrend. Wait for the next candle to close higher as confirmation.",
+  "neck": null,
+  "candles": [
+   [
+    70,
+    78,
+    82,
+    20
+   ]
+  ]
+ },
+ {
+  "slug": "bua-nguoc",
+  "group": "bull",
+  "name": "Búa Ngược",
+  "en": "Inverted Hammer",
+  "tin": 2,
+  "identify": "Small body at the bottom with a long upper shadow, at the end of a downtrend.",
+  "meaning": "Buyers already tried to push price up hard. Even though it was rejected, this is a bottom-probing signal.",
+  "caution": "Weaker than the Hammer. You must wait for a green confirmation candle right after.",
+  "neck": null,
+  "candles": [
+   [
+    25,
+    33,
+    85,
+    20
+   ]
+  ]
+ },
+ {
+  "slug": "nhan-chim-tang",
+  "group": "bull",
+  "name": "Nhấn Chìm Tăng",
+  "en": "Bullish Engulfing",
+  "tin": 3,
+  "identify": "A large green candle that completely engulfs the body of the previous red candle.",
+  "meaning": "Buyers took over completely within a single session. One of the strongest reversal patterns.",
+  "caution": "The longer the green body, the stronger the signal. Combine with a support zone before entering.",
+  "neck": null,
+  "candles": [
+   [
+    60,
+    45,
+    63,
+    42
+   ],
+   [
+    40,
+    70,
+    73,
+    37
+   ]
+  ]
+ },
+ {
+  "slug": "xuyen-thau",
+  "group": "bull",
+  "name": "Xuyên Thấu",
+  "en": "Piercing Line",
+  "tin": 2,
+  "identify": "A green candle opens below the previous red low, then closes above the midpoint of that body.",
+  "meaning": "Buyers won back more than half of what was lost — a reversal is forming.",
+  "caution": "It must close ABOVE the midpoint of the red candle. Short of that, the pattern is void.",
+  "neck": null,
+  "candles": [
+   [
+    80,
+    45,
+    83,
+    42
+   ],
+   [
+    38,
+    65,
+    68,
+    35
+   ]
+  ]
+ },
+ {
+  "slug": "sao-mai",
+  "group": "bull",
+  "name": "Sao Mai",
+  "en": "Morning Star",
+  "tin": 3,
+  "identify": "Three candles: long red, then a small indecision candle, then a long green. The middle one is the balance point.",
+  "meaning": "The decline runs out of steam, the market hesitates, then buyers take over.",
+  "caution": "The most reliable reversal pattern. The third candle should close above the midpoint of the first.",
+  "neck": null,
+  "candles": [
+   [
+    80,
+    50,
+    83,
+    47
+   ],
+   [
+    42,
+    45,
+    48,
+    38
+   ],
+   [
+    50,
+    78,
+    81,
+    47
+   ]
+  ]
+ },
+ {
+  "slug": "ba-linh-trang",
+  "group": "bull",
+  "name": "Ba Chàng Lính Trắng",
+  "en": "Three White Soldiers",
+  "tin": 3,
+  "identify": "Three consecutive long green candles, each opening inside the previous body and closing higher.",
+  "meaning": "Sustained buying across several sessions — an uptrend is being established.",
+  "caution": "If the upper shadows grow longer, buying strength is fading — careful about entering late.",
+  "neck": null,
+  "candles": [
+   [
+    25,
+    45,
+    48,
+    22
+   ],
+   [
+    42,
+    62,
+    65,
+    39
+   ],
+   [
+    59,
+    80,
+    83,
+    56
+   ]
+  ]
+ },
+ {
+  "slug": "harami-tang",
+  "group": "bull",
+  "name": "Harami Tăng",
+  "en": "Bullish Harami",
+  "tin": 2,
+  "identify": "A small green candle sitting entirely inside the body of the previous long red candle.",
+  "meaning": "Selling momentum stalls abruptly. This is a WARNING of a reversal, not a confirmation.",
+  "caution": "Wait for another confirming candle. Better used to tighten shorts than to open longs.",
+  "neck": null,
+  "candles": [
+   [
+    75,
+    35,
+    78,
+    32
+   ],
+   [
+    45,
+    58,
+    62,
+    42
+   ]
+  ]
+ },
+ {
+  "slug": "day-nhip",
+  "group": "bull",
+  "name": "Đáy Nhíp",
+  "en": "Tweezer Bottom",
+  "tin": 2,
+  "identify": "Two consecutive candles with almost identical lows.",
+  "meaning": "The same price zone was rejected twice — support is holding firm.",
+  "caution": "Strongest when it lines up with an existing support zone or Fibonacci level.",
+  "neck": null,
+  "candles": [
+   [
+    70,
+    35,
+    73,
+    25
+   ],
+   [
+    35,
+    68,
+    71,
+    25
+   ]
+  ]
+ },
+ {
+  "slug": "doji-chuon-chuon",
+  "group": "bull",
+  "name": "Doji Chuồn Chuồn",
+  "en": "Dragonfly Doji",
+  "tin": 2,
+  "identify": "Open and close are nearly equal near the high, with a very long lower shadow.",
+  "meaning": "Sellers forced price down deep but lost all of it before the close.",
+  "caution": "At the bottom of a downtrend it is a buy signal. At a top it means the opposite — be careful.",
+  "neck": null,
+  "candles": [
+   [
+    75,
+    75,
+    78,
+    25
+   ]
+  ]
+ },
+ {
+  "slug": "nguoi-treo-co",
+  "group": "bear",
+  "name": "Người Treo Cổ",
+  "en": "Hanging Man",
+  "tin": 2,
+  "identify": "Same shape as the Hammer, but it appears at the TOP of an uptrend.",
+  "meaning": "Sellers were strong enough to drag price down deep during the session — a top warning.",
+  "caution": "Location decides everything: same shape, at a bottom it is a Hammer (bullish), at a top a Hanging Man (bearish).",
+  "neck": null,
+  "candles": [
+   [
+    78,
+    70,
+    82,
+    20
+   ]
+  ]
+ },
+ {
+  "slug": "sao-bang",
+  "group": "bear",
+  "name": "Sao Băng",
+  "en": "Shooting Star",
+  "tin": 3,
+  "identify": "Small body at the bottom, upper shadow 2–3x the body, at the top of an uptrend.",
+  "meaning": "Buyers pushed price up high then got knocked back completely — buying power is exhausted.",
+  "caution": "The longer the upper shadow, the more reliable. Place your stop above the wick.",
+  "neck": null,
+  "candles": [
+   [
+    33,
+    25,
+    85,
+    20
+   ]
+  ]
+ },
+ {
+  "slug": "nhan-chim-giam",
+  "group": "bear",
+  "name": "Nhấn Chìm Giảm",
+  "en": "Bearish Engulfing",
+  "tin": 3,
+  "identify": "A large red candle that completely engulfs the body of the previous green candle.",
+  "meaning": "Sellers took decisive control. A strong bearish reversal.",
+  "caution": "Very reliable when it appears after a long rally and at resistance.",
+  "neck": null,
+  "candles": [
+   [
+    45,
+    60,
+    63,
+    42
+   ],
+   [
+    70,
+    40,
+    73,
+    37
+   ]
+  ]
+ },
+ {
+  "slug": "may-den-che-phu",
+  "group": "bear",
+  "name": "Mây Đen Che Phủ",
+  "en": "Dark Cloud Cover",
+  "tin": 2,
+  "identify": "A red candle opens above the previous green high, then closes below the midpoint of that body.",
+  "meaning": "An euphoric open that gets sold off — a classic bull trap.",
+  "caution": "This is the \"incomplete\" version of Bearish Engulfing, so the signal is milder.",
+  "neck": null,
+  "candles": [
+   [
+    45,
+    80,
+    83,
+    42
+   ],
+   [
+    88,
+    60,
+    91,
+    57
+   ]
+  ]
+ },
+ {
+  "slug": "sao-hom",
+  "group": "bear",
+  "name": "Sao Hôm",
+  "en": "Evening Star",
+  "tin": 3,
+  "identify": "Three candles: long green, a small indecision candle at the top, then a long red.",
+  "meaning": "The rally runs dry, the market hesitates, then sellers step in.",
+  "caution": "Mirror image of the Morning Star. The third candle should eat past half of the first body.",
+  "neck": null,
+  "candles": [
+   [
+    50,
+    80,
+    83,
+    47
+   ],
+   [
+    85,
+    88,
+    92,
+    82
+   ],
+   [
+    78,
+    50,
+    81,
+    47
+   ]
+  ]
+ },
+ {
+  "slug": "ba-qua-den",
+  "group": "bear",
+  "name": "Ba Con Quạ Đen",
+  "en": "Three Black Crows",
+  "tin": 3,
+  "identify": "Three consecutive long red candles, each closing lower than the last.",
+  "meaning": "Selling pressure sustained over several sessions — a downtrend has formed.",
+  "caution": "After these three candles price has usually run far; entering late often catches a bounce.",
+  "neck": null,
+  "candles": [
+   [
+    80,
+    59,
+    83,
+    56
+   ],
+   [
+    62,
+    42,
+    65,
+    39
+   ],
+   [
+    45,
+    25,
+    48,
+    22
+   ]
+  ]
+ },
+ {
+  "slug": "harami-giam",
+  "group": "bear",
+  "name": "Harami Giảm",
+  "en": "Bearish Harami",
+  "tin": 2,
+  "identify": "A small red candle sitting entirely inside the body of the previous long green candle.",
+  "meaning": "Upward momentum suddenly stalls — an early warning, not yet a confirmed reversal.",
+  "caution": "Use it to take profit on longs. To go short, wait for a confirming candle.",
+  "neck": null,
+  "candles": [
+   [
+    35,
+    75,
+    78,
+    32
+   ],
+   [
+    58,
+    45,
+    62,
+    42
+   ]
+  ]
+ },
+ {
+  "slug": "dinh-nhip",
+  "group": "bear",
+  "name": "Đỉnh Nhíp",
+  "en": "Tweezer Top",
+  "tin": 2,
+  "identify": "Two consecutive candles with almost identical highs.",
+  "meaning": "One price zone rejected twice in a row — resistance is holding firm.",
+  "caution": "Strongest when it lines up with old resistance or an all-time high.",
+  "neck": null,
+  "candles": [
+   [
+    35,
+    70,
+    78,
+    32
+   ],
+   [
+    70,
+    37,
+    78,
+    34
+   ]
+  ]
+ },
+ {
+  "slug": "doji-bia-mo",
+  "group": "bear",
+  "name": "Doji Bia Mộ",
+  "en": "Gravestone Doji",
+  "tin": 2,
+  "identify": "Open and close are nearly equal near the low, with a very long upper shadow.",
+  "meaning": "Buyers pushed price up high then were sent all the way back to the start — a complete failure.",
+  "caution": "At the top of an uptrend it is a clear sell signal.",
+  "neck": null,
+  "candles": [
+   [
+    25,
+    25,
+    75,
+    22
+   ]
+  ]
+ },
+ {
+  "slug": "doji",
+  "group": "neutral",
+  "name": "Doji",
+  "en": "Doji",
+  "tin": 1,
+  "identify": "Open and close are almost identical, leaving a very thin body.",
+  "meaning": "Buyers and sellers are balanced. The market is hesitating, waiting on news.",
+  "caution": "A Doji by itself gives NO buy or sell signal. You must read its location and the next candle.",
+  "neck": null,
+  "candles": [
+   [
+    50,
+    50,
+    75,
+    25
+   ]
+  ]
+ },
+ {
+  "slug": "con-xoay",
+  "group": "neutral",
+  "name": "Con Xoay",
+  "en": "Spinning Top",
+  "tin": 1,
+  "identify": "A small body in the middle with long shadows on both sides.",
+  "meaning": "Price swung hard both ways but ended the session going nowhere — indecision.",
+  "caution": "Often signals the trend is stalling. Avoid opening new positions until direction is clear.",
+  "neck": null,
+  "candles": [
+   [
+    45,
+    55,
+    80,
+    20
+   ]
+  ]
+ },
+ {
+  "slug": "marubozu-tang",
+  "group": "neutral",
+  "name": "Marubozu Tăng",
+  "en": "Bullish Marubozu",
+  "tin": 3,
+  "identify": "A solid green candle with almost no shadow on either end.",
+  "meaning": "Buyers controlled the session from open to close — very strong momentum.",
+  "caution": "Usually a bullish continuation candle, and common when resistance breaks.",
+  "neck": null,
+  "candles": [
+   [
+    25,
+    80,
+    80,
+    25
+   ]
+  ]
+ },
+ {
+  "slug": "marubozu-giam",
+  "group": "neutral",
+  "name": "Marubozu Giảm",
+  "en": "Bearish Marubozu",
+  "tin": 3,
+  "identify": "A solid red candle with almost no shadow on either end.",
+  "meaning": "Sellers dominated the whole session — very strong downward momentum.",
+  "caution": "Common when price breaks support. Do not catch the falling knife right after this candle.",
+  "neck": null,
+  "candles": [
+   [
+    80,
+    25,
+    80,
+    25
+   ]
+  ]
+ },
+ {
+  "slug": "tam-phap-tang",
+  "group": "cont",
+  "name": "Tam Pháp Tăng",
+  "en": "Rising Three Methods",
+  "tin": 3,
+  "identify": "A long green candle, then 3 small pullback candles inside its range, then a long green candle breaking the high.",
+  "meaning": "A pause to gather momentum inside an uptrend, not a reversal.",
+  "caution": "The pullback candles must not break the low of the first green candle — if they do, the pattern fails.",
+  "neck": null,
+  "candles": [
+   [
+    30,
+    65,
+    68,
+    27
+   ],
+   [
+    62,
+    55,
+    64,
+    52
+   ],
+   [
+    57,
+    50,
+    59,
+    47
+   ],
+   [
+    52,
+    45,
+    54,
+    42
+   ],
+   [
+    48,
+    80,
+    83,
+    45
+   ]
+  ]
+ },
+ {
+  "slug": "tam-phap-giam",
+  "group": "cont",
+  "name": "Tam Pháp Giảm",
+  "en": "Falling Three Methods",
+  "tin": 3,
+  "identify": "A long red candle, then 3 small bounce candles inside its range, then a long red candle breaking the low.",
+  "meaning": "A technical bounce inside a downtrend, followed by more selling.",
+  "caution": "This is the classic bull trap — many people buy the dip on the three bounce candles.",
+  "neck": null,
+  "candles": [
+   [
+    70,
+    35,
+    73,
+    32
+   ],
+   [
+    38,
+    45,
+    48,
+    36
+   ],
+   [
+    43,
+    50,
+    53,
+    41
+   ],
+   [
+    48,
+    55,
+    58,
+    46
+   ],
+   [
+    52,
+    20,
+    55,
+    17
+   ]
+  ]
+ },
+ {
+  "slug": "pin-bar-tang",
+  "group": "bull",
+  "name": "Pin Bar Tăng",
+  "en": "Bullish Pin Bar",
+  "tin": 3,
+  "identify": "A very small body near the high, with a lower wick taking up at least two-thirds of the whole candle.",
+  "meaning": "Price was pushed down deep and rejected almost all of it — the area below was firmly refused.",
+  "caution": "The tail must stick out beyond the surrounding candles to count. A Pin Bar inside a tight range means almost nothing.",
+  "neck": null,
+  "candles": [
+   [
+    72,
+    76,
+    80,
+    15
+   ]
+  ]
+ },
+ {
+  "slug": "ba-nen-tang-trong",
+  "group": "bull",
+  "name": "Ba Nến Tăng Bên Trong",
+  "en": "Three Inside Up",
+  "tin": 3,
+  "identify": "A Bullish Harami plus a third candle that closes above the high of the first red candle.",
+  "meaning": "The third candle turns the Harami warning into an actual confirmation.",
+  "caution": "This is the confirmed version of a Bullish Harami, so it is considerably more reliable than the Harami alone.",
+  "neck": null,
+  "candles": [
+   [
+    75,
+    35,
+    78,
+    32
+   ],
+   [
+    45,
+    58,
+    61,
+    42
+   ],
+   [
+    56,
+    82,
+    85,
+    53
+   ]
+  ]
+ },
+ {
+  "slug": "ba-nen-tang-ngoai",
+  "group": "bull",
+  "name": "Ba Nến Tăng Bên Ngoài",
+  "en": "Three Outside Up",
+  "tin": 3,
+  "identify": "A Bullish Engulfing plus a third green candle closing even higher.",
+  "meaning": "Buying pressure did not just dominate one session, it carried into the next.",
+  "caution": "The third candle is the safer entry, at the cost of price having already moved some distance.",
+  "neck": null,
+  "candles": [
+   [
+    58,
+    45,
+    61,
+    42
+   ],
+   [
+    40,
+    68,
+    71,
+    37
+   ],
+   [
+    66,
+    88,
+    91,
+    63
+   ]
+  ]
+ },
+ {
+  "slug": "nen-da-tang",
+  "group": "bull",
+  "name": "Nến Đá Tăng",
+  "en": "Bullish Kicker",
+  "tin": 3,
+  "identify": "A red candle, then a green candle that opens with a gap above the red candle high and never fills it.",
+  "meaning": "The market reversed instantly, usually on surprise news — nobody could trade inside the gap.",
+  "caution": "One of the strongest patterns there is, but entering late often means buying the top of the spike.",
+  "neck": null,
+  "candles": [
+   [
+    55,
+    30,
+    58,
+    27
+   ],
+   [
+    62,
+    88,
+    91,
+    60
+   ]
+  ]
+ },
+ {
+  "slug": "that-lung-tang",
+  "group": "bull",
+  "name": "Thắt Lưng Tăng",
+  "en": "Bullish Belt Hold",
+  "tin": 2,
+  "identify": "A long green candle that opens right at its low (no lower wick) and rallies straight up.",
+  "meaning": "Buyers seized control from the opening second and never let go.",
+  "caution": "Meaningful after an extended decline. Inside an existing uptrend it is just a normal momentum candle.",
+  "neck": null,
+  "candles": [
+   [
+    22,
+    78,
+    82,
+    22
+   ]
+  ]
+ },
+ {
+  "slug": "em-be-bo-roi-tang",
+  "group": "bull",
+  "name": "Em Bé Bị Bỏ Rơi Tăng",
+  "en": "Bullish Abandoned Baby",
+  "tin": 3,
+  "identify": "Like a Morning Star, but the middle candle is a Doji fully separated from both neighbours by two gaps.",
+  "meaning": "A panic sell-off followed by a decisive reversal, with no overlapping price at all.",
+  "caution": "Rare in forex because the market runs 24/5 and rarely gaps. More common in stocks and in crypto over weekends.",
+  "neck": null,
+  "candles": [
+   [
+    78,
+    52,
+    81,
+    49
+   ],
+   [
+    38,
+    38,
+    41,
+    35
+   ],
+   [
+    52,
+    80,
+    83,
+    49
+   ]
+  ]
+ },
+ {
+  "slug": "chim-bo-cau",
+  "group": "bull",
+  "name": "Chim Bồ Câu",
+  "en": "Homing Pigeon",
+  "tin": 2,
+  "identify": "Two consecutive red candles, the second small and contained inside the body of the first.",
+  "meaning": "Still bearish candles, but the range has clearly contracted — selling momentum is fading.",
+  "caution": "Both candles are red so most people ignore it. This is an early signal; a green confirmation candle is mandatory.",
+  "neck": null,
+  "candles": [
+   [
+    80,
+    40,
+    83,
+    37
+   ],
+   [
+    68,
+    52,
+    71,
+    49
+   ]
+  ]
+ },
+ {
+  "slug": "pin-bar-giam",
+  "group": "bear",
+  "name": "Pin Bar Giảm",
+  "en": "Bearish Pin Bar",
+  "tin": 3,
+  "identify": "A very small body near the low, with an upper wick taking up at least two-thirds of the whole candle.",
+  "meaning": "Price was pushed up high and gave nearly all of it back — the area above was firmly refused.",
+  "caution": "The further the tail sticks out beyond neighbouring candles, the more reliable. Put the stop just above the tail.",
+  "neck": null,
+  "candles": [
+   [
+    28,
+    24,
+    85,
+    20
+   ]
+  ]
+ },
+ {
+  "slug": "ba-nen-giam-trong",
+  "group": "bear",
+  "name": "Ba Nến Giảm Bên Trong",
+  "en": "Three Inside Down",
+  "tin": 3,
+  "identify": "A Bearish Harami plus a third candle closing below the low of the first green candle.",
+  "meaning": "The third candle confirms what the Harami only warned about.",
+  "caution": "More reliable than a Bearish Harami alone. Place the stop above the first green candle high.",
+  "neck": null,
+  "candles": [
+   [
+    35,
+    75,
+    78,
+    32
+   ],
+   [
+    58,
+    45,
+    61,
+    42
+   ],
+   [
+    46,
+    22,
+    49,
+    19
+   ]
+  ]
+ },
+ {
+  "slug": "ba-nen-giam-ngoai",
+  "group": "bear",
+  "name": "Ba Nến Giảm Bên Ngoài",
+  "en": "Three Outside Down",
+  "tin": 3,
+  "identify": "A Bearish Engulfing plus a third red candle closing even lower.",
+  "meaning": "Sellers dominated and kept control into the following session.",
+  "caution": "Entering on the third candle is safer, but price has already fallen — consider sizing down.",
+  "neck": null,
+  "candles": [
+   [
+    45,
+    58,
+    61,
+    42
+   ],
+   [
+    68,
+    38,
+    71,
+    35
+   ],
+   [
+    40,
+    15,
+    43,
+    12
+   ]
+  ]
+ },
+ {
+  "slug": "nen-da-giam",
+  "group": "bear",
+  "name": "Nến Đá Giảm",
+  "en": "Bearish Kicker",
+  "tin": 3,
+  "identify": "A green candle, then a red candle opening with a gap below the green candle low that never fills.",
+  "meaning": "An instant reversal on surprise bad news — the market gave nobody a chance to exit in between.",
+  "caution": "Very strong, but very easy to enter late. If price fills the gap back in, the pattern is broken.",
+  "neck": null,
+  "candles": [
+   [
+    45,
+    70,
+    73,
+    42
+   ],
+   [
+    38,
+    12,
+    40,
+    9
+   ]
+  ]
+ },
+ {
+  "slug": "that-lung-giam",
+  "group": "bear",
+  "name": "Thắt Lưng Giảm",
+  "en": "Bearish Belt Hold",
+  "tin": 2,
+  "identify": "A long red candle that opens right at its high (no upper wick) and sells off straight down.",
+  "meaning": "Sellers controlled the session from the open all the way to the close.",
+  "caution": "Only meaningful after an extended rally or at resistance.",
+  "neck": null,
+  "candles": [
+   [
+    78,
+    22,
+    78,
+    18
+   ]
+  ]
+ },
+ {
+  "slug": "em-be-bo-roi-giam",
+  "group": "bear",
+  "name": "Em Bé Bị Bỏ Rơi Giảm",
+  "en": "Bearish Abandoned Baby",
+  "tin": 3,
+  "identify": "Like an Evening Star, but the middle candle is a Doji fully isolated by two gaps.",
+  "meaning": "Euphoria spiked price up and it collapsed immediately, with no overlapping price.",
+  "caution": "Rare in forex; more common in stocks when news breaks outside trading hours.",
+  "neck": null,
+  "candles": [
+   [
+    22,
+    48,
+    51,
+    19
+   ],
+   [
+    62,
+    62,
+    65,
+    59
+   ],
+   [
+    48,
+    20,
+    51,
+    17
+   ]
+  ]
+ },
+ {
+  "slug": "khoi-tien-cong",
+  "group": "bear",
+  "name": "Khối Tiến Công",
+  "en": "Advance Block",
+  "tin": 2,
+  "identify": "Three consecutive green candles with progressively shorter bodies and longer upper wicks.",
+  "meaning": "Still rising, but each session gets capped earlier — buying strength is running out.",
+  "caution": "Easily confused with Three White Soldiers. The difference: here the bodies SHRINK and upper wicks grow.",
+  "neck": null,
+  "candles": [
+   [
+    25,
+    50,
+    53,
+    22
+   ],
+   [
+    48,
+    65,
+    72,
+    45
+   ],
+   [
+    63,
+    72,
+    85,
+    60
+   ]
+  ]
+ },
+ {
+  "slug": "doji-chan-dai",
+  "group": "neutral",
+  "name": "Doji Chân Dài",
+  "en": "Long-legged Doji",
+  "tin": 1,
+  "identify": "Open and close nearly identical in the middle, with very long wicks on both sides.",
+  "meaning": "Violent swings both ways that ended flat — the market is completely directionless.",
+  "caution": "Often appears around major news. Wait for the next candle to break its high or low before acting.",
+  "neck": null,
+  "candles": [
+   [
+    50,
+    50,
+    88,
+    12
+   ]
+  ]
+ },
+ {
+  "slug": "nen-song-cao",
+  "group": "neutral",
+  "name": "Nến Sóng Cao",
+  "en": "High Wave",
+  "tin": 1,
+  "identify": "A small body with unusually long wicks on both sides compared to surrounding candles.",
+  "meaning": "The market is fighting hard in both directions with neither side winning.",
+  "caution": "Several High Wave candles in a row often mean the old trend is ending. Size down here.",
+  "neck": null,
+  "candles": [
+   [
+    46,
+    54,
+    90,
+    10
+   ]
+  ]
+ },
+ {
+  "slug": "khoang-trong-tang",
+  "group": "cont",
+  "name": "Khoảng Trống Tăng",
+  "en": "Rising Window",
+  "tin": 2,
+  "identify": "Two green candles with a price gap between the first high and the second low.",
+  "meaning": "Buying was strong enough that no trading happened at all inside that gap.",
+  "caution": "The gap becomes a SUPPORT zone. Price often returns to test it before continuing — that retest is the better entry.",
+  "neck": null,
+  "candles": [
+   [
+    25,
+    45,
+    48,
+    22
+   ],
+   [
+    55,
+    78,
+    81,
+    52
+   ]
+  ],
+  "dir": "long"
+ },
+ {
+  "slug": "khoang-trong-giam",
+  "group": "cont",
+  "name": "Khoảng Trống Giảm",
+  "en": "Falling Window",
+  "tin": 2,
+  "identify": "Two red candles with a price gap between the first low and the second high.",
+  "meaning": "Selling was strong enough that price jumped over an entire untraded zone.",
+  "caution": "The gap becomes a RESISTANCE zone. If price fills it and closes above, the downtrend is broken.",
+  "neck": null,
+  "candles": [
+   [
+    75,
+    55,
+    78,
+    52
+   ],
+   [
+    45,
+    22,
+    48,
+    19
+   ]
+  ],
+  "dir": "short"
+ },
+ {
+  "slug": "tasuki-tang",
+  "group": "cont",
+  "name": "Tasuki Gap Tăng",
+  "en": "Upside Tasuki Gap",
+  "tin": 2,
+  "identify": "Two green candles with an upward gap, then a red candle that pulls back but does NOT close the gap.",
+  "meaning": "Short-term profit taking while buyers keep the gap intact — the uptrend is still in place.",
+  "caution": "If the red candle fully fills the gap, the pattern is void and becomes a reversal warning instead.",
+  "neck": null,
+  "candles": [
+   [
+    22,
+    42,
+    45,
+    19
+   ],
+   [
+    52,
+    72,
+    75,
+    49
+   ],
+   [
+    66,
+    50,
+    69,
+    47
+   ]
+  ],
+  "dir": "long"
+ },
+ {
+  "slug": "mat-hold",
+  "group": "cont",
+  "name": "Mat Hold",
+  "en": "Mat Hold",
+  "tin": 3,
+  "identify": "A long green candle, a small gap, three pullback candles holding above the first body midpoint, then a long green candle breaking the high.",
+  "meaning": "A very shallow pullback inside an uptrend — buyers would not even let price come back down.",
+  "caution": "Similar to Rising Three Methods but with a much SHALLOWER pullback, which makes the continuation signal stronger.",
+  "neck": null,
+  "candles": [
+   [
+    20,
+    55,
+    58,
+    17
+   ],
+   [
+    62,
+    56,
+    65,
+    53
+   ],
+   [
+    56,
+    50,
+    58,
+    47
+   ],
+   [
+    51,
+    46,
+    53,
+    43
+   ],
+   [
+    48,
+    85,
+    88,
+    45
+   ]
+  ],
+  "dir": "long"
+ },
+ {
+  "slug": "hai-day",
+  "group": "price",
+  "name": "Hai Đáy (W)",
+  "en": "Double Bottom",
+  "tin": 3,
+  "identify": "Price makes two lows at a similar level with a bounce between them. The line across the bounce high is the neckline.",
+  "meaning": "The lows were rejected twice — sellers can no longer push price any lower.",
+  "caution": "The pattern only completes when price CLOSES above the neckline. Before that it can still become a third low.",
+  "neck": 60,
+  "path": [
+   85,
+   32,
+   60,
+   30,
+   88
+  ],
+  "lv": [
+   62,
+   23,
+   92
+  ],
+  "tl": [
+   [
+    1,
+    32,
+    3,
+    30,
+    "l"
+   ]
+  ],
+  "dir": "long"
+ },
+ {
+  "slug": "hai-dinh",
+  "group": "price",
+  "name": "Hai Đỉnh (M)",
+  "en": "Double Top",
+  "tin": 3,
+  "identify": "Price makes two highs at a similar level with a pullback between them. The low of that pullback is the neckline.",
+  "meaning": "Buyers tried to break the high twice and failed both times — buying power is spent.",
+  "caution": "Enter when price breaks the neckline. If the second high is clearly above the first, it is no longer a Double Top.",
+  "neck": 40,
+  "path": [
+   15,
+   68,
+   40,
+   70,
+   12
+  ],
+  "lv": [
+   38,
+   77,
+   8
+  ],
+  "tl": [
+   [
+    1,
+    68,
+    3,
+    70,
+    "h"
+   ]
+  ],
+  "dir": "short"
+ },
+ {
+  "slug": "vai-dau-vai",
+  "group": "price",
+  "name": "Vai Đầu Vai",
+  "en": "Head and Shoulders",
+  "tin": 3,
+  "identify": "Three peaks: a left shoulder, a higher head in the middle, then a right shoulder around the left shoulder height. The line joining the two troughs is the neckline.",
+  "meaning": "The final peak fails to reach the middle one — the uptrend has lost its higher-high structure.",
+  "caution": "The price target is roughly the head-to-neckline distance projected from the breakout. Price often comes back to retest the neckline.",
+  "neck": 38,
+  "path": [
+   15,
+   55,
+   38,
+   78,
+   38,
+   56,
+   12
+  ],
+  "lv": [
+   36,
+   68,
+   8
+  ],
+  "dir": "short"
+ },
+ {
+  "slug": "vai-dau-vai-nguoc",
+  "group": "price",
+  "name": "Vai Đầu Vai Ngược",
+  "en": "Inverse Head and Shoulders",
+  "tin": 3,
+  "identify": "Three troughs: a left shoulder, a lower head in the middle, then a right shoulder around the left shoulder level. The line joining the two peaks is the neckline.",
+  "meaning": "The final low fails to reach the middle one — the downtrend has lost its lower-low structure.",
+  "caution": "Rising volume on the neckline break is good confirmation. Without volume, false breaks are common.",
+  "neck": 62,
+  "path": [
+   85,
+   45,
+   62,
+   22,
+   62,
+   44,
+   88
+  ],
+  "lv": [
+   64,
+   40,
+   92
+  ],
+  "dir": "long"
+ },
+ {
+  "slug": "co-tang",
+  "group": "price",
+  "name": "Cờ Tăng",
+  "en": "Bull Flag",
+  "tin": 3,
+  "identify": "A steep rally (the pole), then price drifts sideways or slightly lower inside a narrow channel (the flag).",
+  "meaning": "The market is pausing to catch its breath after a strong advance, not reversing.",
+  "caution": "The flag must not retrace too deep — pulling back more than half the pole badly weakens the pattern.",
+  "neck": null,
+  "path": [
+   15,
+   72,
+   62,
+   68,
+   56,
+   62,
+   52,
+   92
+  ],
+  "xw": [
+   0.9,
+   0.55,
+   0.55,
+   0.55,
+   0.55,
+   0.55,
+   1
+  ],
+  "lv": [
+   64,
+   48,
+   96
+  ],
+  "tl": [
+   [
+    1,
+    72,
+    5,
+    62,
+    "h"
+   ],
+   [
+    2,
+    62,
+    6,
+    52,
+    "l"
+   ]
+  ],
+  "dir": "long",
+  "nature": "cont"
+ },
+ {
+  "slug": "co-giam",
+  "group": "price",
+  "name": "Cờ Giảm",
+  "en": "Bear Flag",
+  "tin": 3,
+  "identify": "A steep decline, then price bounces slightly higher inside a narrow channel tilted against the trend.",
+  "meaning": "A technical bounce that lets sellers add to positions — the downtrend is not over.",
+  "caution": "Easily mistaken for a bullish reversal. Until price breaks the flag high, the downtrend stands.",
+  "neck": null,
+  "path": [
+   85,
+   28,
+   38,
+   32,
+   44,
+   38,
+   48,
+   8
+  ],
+  "xw": [
+   0.9,
+   0.55,
+   0.55,
+   0.55,
+   0.55,
+   0.55,
+   1
+  ],
+  "lv": [
+   36,
+   52,
+   4
+  ],
+  "tl": [
+   [
+    1,
+    28,
+    5,
+    38,
+    "l"
+   ],
+   [
+    2,
+    38,
+    6,
+    48,
+    "h"
+   ]
+  ],
+  "dir": "short",
+  "nature": "cont"
+ },
+ {
+  "slug": "co-duoi-nheo",
+  "group": "price",
+  "name": "Cờ Đuôi Nheo",
+  "en": "Pennant",
+  "tin": 2,
+  "identify": "After a strong rally, the range tightens into a small converging triangle.",
+  "meaning": "Both sides balance out briefly and the range compresses before continuing in the original direction.",
+  "caution": "Unlike a Bull Flag, the range CONVERGES instead of running parallel. The longer the squeeze, the sharper the break.",
+  "neck": null,
+  "path": [
+   15,
+   78,
+   52,
+   72,
+   58,
+   68,
+   62,
+   66,
+   95
+  ],
+  "xw": [
+   0.9,
+   0.5,
+   0.5,
+   0.5,
+   0.5,
+   0.5,
+   0.5,
+   1
+  ],
+  "lv": [
+   68,
+   56,
+   98
+  ],
+  "tl": [
+   [
+    1,
+    78,
+    7,
+    66,
+    "h"
+   ],
+   [
+    2,
+    52,
+    6,
+    62,
+    "l"
+   ]
+  ],
+  "dir": "long",
+  "nature": "cont"
+ },
+ {
+  "slug": "tam-giac-tang",
+  "group": "price",
+  "name": "Tam Giác Tăng",
+  "en": "Ascending Triangle",
+  "tin": 3,
+  "identify": "A flat upper edge (firm resistance) with lows stepping progressively higher to form a rising lower edge.",
+  "meaning": "Buyers are willing to pay higher prices on each swing, squeezing price against resistance.",
+  "caution": "You want at least two touches of resistance and two rising lows. Enter on a close ABOVE the flat edge.",
+  "neck": 70,
+  "path": [
+   25,
+   70,
+   42,
+   70,
+   52,
+   70,
+   58,
+   92
+  ],
+  "xw": [
+   0.8,
+   0.7,
+   0.7,
+   0.7,
+   0.7,
+   0.7,
+   1
+  ],
+  "lv": [
+   72,
+   55,
+   96
+  ],
+  "tl": [
+   [
+    1,
+    70,
+    5,
+    70,
+    "h"
+   ],
+   [
+    2,
+    42,
+    6,
+    58,
+    "l"
+   ]
+  ],
+  "dir": "long",
+  "nature": "cont"
+ },
+ {
+  "slug": "tam-giac-giam",
+  "group": "price",
+  "name": "Tam Giác Giảm",
+  "en": "Descending Triangle",
+  "tin": 3,
+  "identify": "A flat lower edge (firm support) with highs stepping progressively lower to form a falling upper edge.",
+  "meaning": "Sellers accept lower prices on each swing, squeezing price down against support.",
+  "caution": "The more times support is tested, the more likely it breaks — the opposite of the \"strong support\" intuition.",
+  "neck": 30,
+  "path": [
+   75,
+   30,
+   58,
+   30,
+   48,
+   30,
+   42,
+   8
+  ],
+  "xw": [
+   0.8,
+   0.7,
+   0.7,
+   0.7,
+   0.7,
+   0.7,
+   1
+  ],
+  "lv": [
+   28,
+   45,
+   4
+  ],
+  "tl": [
+   [
+    1,
+    30,
+    5,
+    30,
+    "l"
+   ],
+   [
+    2,
+    58,
+    6,
+    42,
+    "h"
+   ]
+  ],
+  "dir": "short",
+  "nature": "cont"
+ }
+]

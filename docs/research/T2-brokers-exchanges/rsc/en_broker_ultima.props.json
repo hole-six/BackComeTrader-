@@ -1,0 +1,283 @@
+[
+ {
+  "component": "OutletBoundary",
+  "props": {}
+ },
+ {
+  "component": "ViewportBoundary",
+  "props": {}
+ },
+ {
+  "component": "MetadataBoundary",
+  "props": {}
+ },
+ {
+  "component": "SpotlightRoot",
+  "props": {}
+ },
+ {
+  "component": "ThemeToggle",
+  "props": {
+   "label": "Switch light/dark theme"
+  }
+ },
+ {
+  "component": "MenuBehaviour",
+  "props": {}
+ },
+ {
+  "component": "CountUp",
+  "props": {
+   "value": "$$22.4"
+  }
+ },
+ {
+  "component": "BrokerPageClient",
+  "props": {
+   "locale": "en"
+  }
+ },
+ {
+  "component": "CountUp",
+  "props": {
+   "value": "+$224"
+  }
+ },
+ {
+  "component": "TrackClicks",
+  "props": {}
+ },
+ {
+  "component": "SupportToggle",
+  "props": {
+   "label": "Contact support",
+   "closeLabel": "Close"
+  }
+ },
+ {
+  "component": "BackToTop",
+  "props": {
+   "label": "Back to top"
+  }
+ },
+ {
+  "component": "ThemeToggle",
+  "props": {
+   "label": "Switch light/dark theme",
+   "className": "absolute top-3 right-3 border border-edge sm:hidden"
+  }
+ },
+ {
+  "component": "IconMark",
+  "props": {}
+ },
+ {
+  "component": "RevealRoot",
+  "props": {}
+ },
+ {
+  "component": "RebateCalc",
+  "props": {
+   "kind": "forex",
+   "tiers": [
+    {
+     "key": "markup_2",
+     "label": "Markup 2 link",
+     "hue": "#9aa3ad",
+     "icon": [
+      "$",
+      "svg",
+      null,
+      {
+       "viewBox": "0 0 24 24",
+       "width": 20,
+       "height": 20,
+       "fill": "none",
+       "stroke": "currentColor",
+       "strokeWidth": 1.8,
+       "strokeLinecap": "round",
+       "strokeLinejoin": "round",
+       "aria-hidden": true,
+       "children": [
+        [
+         "$",
+         "rect",
+         null,
+         {
+          "x": "3.5",
+          "y": "5.5",
+          "width": "17",
+          "height": "13",
+          "rx": "2.5"
+         }
+        ],
+        [
+         "$",
+         "path",
+         null,
+         {
+          "d": "M3.5 10h17M7 15h4"
+         }
+        ]
+       ]
+      }
+     ],
+     "art": "$undefined"
+    },
+    {
+     "key": "markup_1",
+     "label": "Markup 1 link",
+     "hue": "#9aa3ad",
+     "icon": [
+      "$",
+      "svg",
+      null,
+      {
+       "viewBox": "0 0 24 24",
+       "width": 20,
+       "height": 20,
+       "fill": "none",
+       "stroke": "currentColor",
+       "strokeWidth": 1.8,
+       "strokeLinecap": "round",
+       "strokeLinejoin": "round",
+       "aria-hidden": true,
+       "children": [
+        [
+         "$",
+         "rect",
+         null,
+         {
+          "x": "3.5",
+          "y": "5.5",
+          "width": "17",
+          "height": "13",
+          "rx": "2.5"
+         }
+        ],
+        [
+         "$",
+         "path",
+         null,
+         {
+          "d": "M3.5 10h17M7 15h4"
+         }
+        ]
+       ]
+      }
+     ],
+     "art": "$undefined"
+    },
+    {
+     "key": "no_markup",
+     "label": "No Markup link",
+     "hue": "#9aa3ad",
+     "icon": [
+      "$",
+      "svg",
+      null,
+      {
+       "viewBox": "0 0 24 24",
+       "width": 20,
+       "height": 20,
+       "fill": "none",
+       "stroke": "currentColor",
+       "strokeWidth": 1.8,
+       "strokeLinecap": "round",
+       "strokeLinejoin": "round",
+       "aria-hidden": true,
+       "children": [
+        [
+         "$",
+         "rect",
+         null,
+         {
+          "x": "3.5",
+          "y": "5.5",
+          "width": "17",
+          "height": "13",
+          "rx": "2.5"
+         }
+        ],
+        [
+         "$",
+         "path",
+         null,
+         {
+          "d": "M3.5 10h17M7 15h4"
+         }
+        ]
+       ]
+      }
+     ],
+     "art": "$undefined"
+    }
+   ],
+   "rows": [
+    {
+     "symbol": "XAUUSD",
+     "label": "Gold (XAU/USD)",
+     "cells": {
+      "no_markup": 6.4,
+      "markup_1": 14.4,
+      "markup_2": 22.4
+     }
+    },
+    {
+     "symbol": "FX_ALL",
+     "label": "Forex (all pairs)",
+     "cells": {
+      "no_markup": 6.4,
+      "markup_1": 14.4,
+      "markup_2": 22.4
+     }
+    }
+   ],
+   "tier": "markup_2",
+   "symbol": "XAUUSD",
+   "s": {
+    "tier": "Account type",
+    "symbol": "Symbol",
+    "lots": "Lots per month",
+    "quick": "Quick pick",
+    "result": "You get back",
+    "month": "/ month",
+    "year": "a year",
+    "perLot": "/lot",
+    "cmp": "By account type",
+    "none": "This symbol isn’t offered on the selected account type — pick another one.",
+    "note": "Estimate based on the table above; actual rebates follow your closed volume.",
+    "risk": "A rebate lowers the cost of each trade; it does not turn a losing strategy into a winning one."
+   },
+   "cta": {
+    "href": "https://go.backcom.io/ultima2pips?utm_source=web-en&utm_medium=broker_popup&utm_campaign=broker-ultima",
+    "label": "Get Rebate Now",
+    "target": "_blank",
+    "rel": "nofollow noopener sponsored"
+   }
+  }
+ },
+ {
+  "component": "BlogRating",
+  "props": {
+   "id": "/vi/broker/ultima",
+   "score": 0,
+   "count": 0,
+   "locale": "en",
+   "size": 22,
+   "initial": {
+    "count": 0,
+    "sum": 0
+   },
+   "ariaLabel": "Rate Ultima",
+   "stack": true,
+   "tx": "$undefined"
+  }
+ },
+ {
+  "component": "CountUp",
+  "props": {
+   "value": "+$224"
+  }
+ }
+]

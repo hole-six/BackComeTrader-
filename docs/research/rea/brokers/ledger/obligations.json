@@ -1,0 +1,824 @@
+{
+ "aliases": {
+  "B-exness": "ev_b934e0f5e0b59bce5cca4ede22b17a122cbd9569db3b440151c305754b191582",
+  "B-exness2": "ev_e078b2309ef9594871a06c6789b043d4aec6b2e317e41bb837c6cd494cca73b7",
+  "B-vibroker": "ev_7542c74e4dcca230acd4c4813bfb151dcde23cb972c4c58e3deae5aabd9c2000",
+  "B-enexchange": "ev_fe62fa9edd365ab2014bcd45af70a2e356caa7b013bff5c68ba26f2c3f7d5676",
+  "B-okx": "ev_aecaec43a7bf76095d3ce46d5a0aa1d95e6328438b6d80a47bc3b22418c4d255",
+  "B-binance": "ev_a5fcd44463d63c7c68a94aec87132c60fc0feeb6be2144ac2475ecfd90e35b31",
+  "B-xm": "ev_e39a7af8e54960afcfa91129b6a1ce2ce369c901264444232a6dae0977dad7cc",
+  "B-compare": "ev_85eda1ddc3aded99662d667d3fff11026a7c2758816e8d6d31bd136270cf4426",
+  "P-vibroker": "ev_84186ce7cb13558712765721acc0c6bf8dc02338b7108f726c8c7ab3672d351e",
+  "P-enexchange": "ev_31d12ff0abc98e3c5b47668fc3235b89d58645ba47996e70659edf8823fe16ef",
+  "P-okx": "ev_4c7f2104d126f2ba1163e9190f2d2f34de96d8512b5b2a98870ae84fd2bb5812",
+  "P-binance": "ev_cb07e288a7db0a481d0ebae59dd0580ed6e2de3f6839a24ba795dca41fba4141",
+  "P-xm": "ev_c735ac2b2b30dd50cf53fdcdfd703679fbde349b960d0d6c924cfbf3946fe587",
+  "P-compare": "ev_a7307f883979e3bcc295a07792c8f03e991fab79aaac54e8780c5b02756acbe3",
+  "P-exness": "ev_5de519e8c13cdb3e95407ed76237965f885a93e73b4ea13352eb2f25f78ba5d0",
+  "L-copy": "ev_0431db964fdaeef6cebf08cafe939926a617cb9e5893db94dbec45dcce346d66",
+  "L-tab": "ev_969bcba39b8de17e46f77c72ac7d6d0ba3e7373c7c77636633d7fb67ef0f8634",
+  "L-rvform": "ev_99e9676ee2a6dda36c757d420bc37c7e0a59c599084af057c76d15dea5ad2e90",
+  "L-snext": "ev_5c3d6d3b802babd0777c1d75b6e4fa46ceb40f94d3d6afabb68fc4a277fea34c",
+  "L-strack": "ev_e700c5a2fa1ad3154e479dabdc4ff05744352e36c5fd60aac77ff88f5bcfe752",
+  "L-range": "ev_0f5012509a485f60f906b80e45c97e0fb8a2d8fda3cddbb3396db9b187825fc5",
+  "L-chip": "ev_17d57c36f364324296347812f3729f279d503af72e0eecdc8bd4a8bde8fae56a",
+  "L-more": "ev_b75d513b48c0b600ff38b680fbdb39e3b3761af945fafe6f00d036d703c852b3",
+  "L-toggle": "ev_a884fdf3772e61cf1657f252001d661664d4d1d00fa184f2e03891b55dd972aa",
+  "L-q": "ev_9b27a5d974c17d715750ad6a5605af79fa022367f850573cdd9b28bd27f9adc0",
+  "L-check": "ev_80d0637e7e9b9b702573b181bc47ec127ca1e3a97d36d99f3bc21ee1ee5a3d6b",
+  "L-cxvol": "ev_2ed4dcfca6d667d76117aeee7b6f3d17b9af5ab531907c2f6c07a2b73f897c63",
+  "L-cxchips": "ev_b2dfff0649d4162b6d628f2da49750ffb8fec70e01a4ddd09813b60132afd62d",
+  "L-cmpth": "ev_699d9d7aafa6fb10976b5c85bb180c672902696c0b58c8e035d21b5fec5a8e46",
+  "L-tocl": "ev_598c122cf9f7d80ffb82779fa3923f28bfe3991c1224cc2d1b993c7f5475d2d5",
+  "S-exness": "ev_ca1b66f942b034e9b38b653404c6a2ec84e7016cdd1921f9800c0b9bbdd64692",
+  "S-hfm": "ev_936ebd736344c6c2e04389f3bcbdd33787e99b5543da8158f8a4b8ac9c43f8c9",
+  "S-okx": "ev_ac8b03066fcd32adb70f88ee91e6240cdc98cb1fb68b599eb1b9b9a0ca14b2a3",
+  "S-vibroker": "ev_50519fa2c704d2ad0d7963dc10df7784daebf467ed47a22686b8926f4e168a08",
+  "S-enexchange": "ev_f3df3b080ebd91103dacdb66a779e5ef3ed327da464f8db60deebb32c595e8fa",
+  "S-compare": "ev_133fe24f7868afd837cff236344aea081b6f1b3718cc236cc37fa5d0b5fc8685",
+  "H-har": "ev_da3127dfe5c692f7fa074a96bac831d614e8f44a7c77e29abf24ff49a7d1b51f",
+  "C-endpoints": "ev_8498ff83dc1dd80e485d26e5c4e6d2219e11fee950a196b2a9e4663c6eb320ad",
+  "A-js": "ev_844e544d5aed7286240fd8cd4b432ef2ab0859bc5249c5776d4b669e7df4265f",
+  "T-reviews": "ev_90711eb766bc0e5e8f3d725b6e91f0cb17727a3b675bc1dd9ae72464bf080cee",
+  "T-499": "ev_56cb16ab23260e4e806831a91cee8be833f97cd313abc5024c0ece428f061317",
+  "T-fetch": "ev_ba0560f631cb8dae88b33505b10087730d7a751c182284eee5acdecb38b8853c"
+ },
+ "obligations": [
+  {
+   "id": "BRK-01",
+   "title": "Rebate rates are server-supplied data (RSC props / static HTML), not fetched by the client",
+   "layer": "application",
+   "family": "data-source",
+   "chunk_sha256": null,
+   "location": "RSC flight props of RebateCalc/FxTable/CxTable/CompareTable",
+   "evidence": [
+    "B-exness",
+    "B-vibroker",
+    "H-har",
+    "C-endpoints"
+   ],
+   "cases": [
+    "positive"
+   ]
+  },
+  {
+   "id": "BRK-02",
+   "title": "VI crypto routes: /vi/exchange is a noindex \"not available\" page, /vi/exchange/<slug> 301 -> /en/exchange/<slug>",
+   "layer": "protocol",
+   "family": "routing",
+   "chunk_sha256": null,
+   "location": "HTTP responses",
+   "evidence": [
+    "P-okx"
+   ],
+   "cases": [
+    "positive"
+   ]
+  },
+  {
+   "id": "BRK-03",
+   "title": "Each page carries its own dataset snapshot (compare page values differ from hub/detail values)",
+   "layer": "application",
+   "family": "data-source",
+   "chunk_sha256": null,
+   "location": "CompareTable rows vs FxTable rows",
+   "evidence": [
+    "P-compare",
+    "P-vibroker"
+   ],
+   "cases": [
+    "positive"
+   ]
+  },
+  {
+   "id": "BRK-10",
+   "title": "Forex RebateCalc props contract (kind, tiers, rows.cells, default tier/symbol, strings, cta)",
+   "layer": "application",
+   "family": "forex-calc",
+   "chunk_sha256": "6e507b4360dcc7543524c6e6a574eb0ea3bbc2a4aad16f4a020918114479a2ee",
+   "location": "42ujrnudpb9f-.js module 12297 RebateCalc/j",
+   "evidence": [
+    "B-exness",
+    "S-exness"
+   ],
+   "cases": [
+    "positive"
+   ]
+  },
+  {
+   "id": "BRK-11",
+   "title": "Tier selector is segmented when <=3 tiers and every label <=24 chars, else a listbox combobox",
+   "layer": "application",
+   "family": "forex-calc",
+   "chunk_sha256": "6e507b4360dcc7543524c6e6a574eb0ea3bbc2a4aad16f4a020918114479a2ee",
+   "location": "module 12297 fn j: M=e.length<=3&&e.every(label.length<=24)",
+   "evidence": [
+    "S-exness",
+    "P-xm"
+   ],
+   "cases": [
+    "positive",
+    "negative"
+   ]
+  },
+  {
+   "id": "BRK-12",
+   "title": "Option meta shows \"$rate/lot\" (or \"—\") for the current symbol/tier; tier option flagged hot when it has the max rate",
+   "layer": "application",
+   "family": "forex-calc",
+   "chunk_sha256": "6e507b4360dcc7543524c6e6a574eb0ea3bbc2a4aad16f4a020918114479a2ee",
+   "location": "module 12297 fn j opts meta/hot",
+   "evidence": [
+    "S-exness",
+    "S-hfm"
+   ],
+   "cases": [
+    "positive",
+    "negative"
+   ]
+  },
+  {
+   "id": "BRK-13",
+   "title": "Lots input: default 10, number clamp [0,100000] (non-finite -> 0), range 1..500 showing min(lots,500), --p=(min(max(lots,1),500)-1)/499, quick chips 10/50/200",
+   "layer": "application",
+   "family": "forex-calc",
+   "chunk_sha256": "6e507b4360dcc7543524c6e6a574eb0ea3bbc2a4aad16f4a020918114479a2ee",
+   "location": "module 12297 fn j/v()",
+   "evidence": [
+    "S-exness",
+    "L-range",
+    "L-chip",
+    "T-499"
+   ],
+   "cases": [
+    "positive",
+    "negative",
+    "malformed"
+   ]
+  },
+  {
+   "id": "BRK-14",
+   "title": "Monthly = lots x cells[tier][symbol]; yearly = 12 x monthly; money formatted by y(); formula line",
+   "layer": "application",
+   "family": "forex-calc",
+   "chunk_sha256": "6e507b4360dcc7543524c6e6a574eb0ea3bbc2a4aad16f4a020918114479a2ee",
+   "location": "module 12297 fn j C=u*$; y()",
+   "evidence": [
+    "S-exness"
+   ],
+   "cases": [
+    "positive"
+   ]
+  },
+  {
+   "id": "BRK-15",
+   "title": "Symbol missing for selected tier -> \"none\" message replaces the result; compare list keeps only tiers that have the symbol",
+   "layer": "application",
+   "family": "forex-calc",
+   "chunk_sha256": "6e507b4360dcc7543524c6e6a574eb0ea3bbc2a4aad16f4a020918114479a2ee",
+   "location": "module 12297 fn j void 0===$",
+   "evidence": [
+    "S-hfm"
+   ],
+   "cases": [
+    "negative"
+   ]
+  },
+  {
+   "id": "BRK-16",
+   "title": "Compare-by-tier bars: lots x rate per tier, scaleX(rate/maxRate), click selects tier",
+   "layer": "application",
+   "family": "forex-calc",
+   "chunk_sha256": "6e507b4360dcc7543524c6e6a574eb0ea3bbc2a4aad16f4a020918114479a2ee",
+   "location": "module 12297 fn j I/T",
+   "evidence": [
+    "S-exness"
+   ],
+   "cases": [
+    "positive"
+   ]
+  },
+  {
+   "id": "BRK-17",
+   "title": "Count-up animation of headline figures: 380ms easeOutCubic via rAF, instant under reduced motion; secondary lines not animated",
+   "layer": "runtime",
+   "family": "animation",
+   "chunk_sha256": "6e507b4360dcc7543524c6e6a574eb0ea3bbc2a4aad16f4a020918114479a2ee",
+   "location": "module 12297 fn N(e,t=380)",
+   "evidence": [
+    "S-okx",
+    "S-exness"
+   ],
+   "cases": [
+    "positive"
+   ]
+  },
+  {
+   "id": "BRK-18",
+   "title": "Calculator CTA anchor uses props.cta href/target/rel/label",
+   "layer": "application",
+   "family": "partner-links",
+   "chunk_sha256": "6e507b4360dcc7543524c6e6a574eb0ea3bbc2a4aad16f4a020918114479a2ee",
+   "location": "module 12297 fn j r&&a",
+   "evidence": [
+    "S-exness"
+   ],
+   "cases": [
+    "positive"
+   ]
+  },
+  {
+   "id": "BRK-19",
+   "title": "Listbox combobox keyboard model (arrows, Home/End, PageUp/Down ±10, Enter/Space, Escape, Tab, 700ms typeahead), flip-up placement, outside click closes",
+   "layer": "application",
+   "family": "forex-calc",
+   "chunk_sha256": "6e507b4360dcc7543524c6e6a574eb0ea3bbc2a4aad16f4a020918114479a2ee",
+   "location": "module 12297 fn k",
+   "evidence": [
+    "S-exness"
+   ],
+   "cases": [
+    "positive",
+    "cancellation"
+   ]
+  },
+  {
+   "id": "BRK-20",
+   "title": "Crypto RebateCalc props contract (kind crypto, total, upTo, split[], strings)",
+   "layer": "application",
+   "family": "crypto-calc",
+   "chunk_sha256": "6e507b4360dcc7543524c6e6a574eb0ea3bbc2a4aad16f4a020918114479a2ee",
+   "location": "module 12297 fn f",
+   "evidence": [
+    "S-okx",
+    "P-okx",
+    "P-binance"
+   ],
+   "cases": [
+    "positive"
+   ]
+  },
+  {
+   "id": "BRK-21",
+   "title": "Crypto inputs: volume default 1e6 clamp [0,1e12] step 1000; fee rate default 0.05 clamp [0,1] step 0.005; quick picks $100K/$1M/$10M and 0.02/0.05/0.10%",
+   "layer": "application",
+   "family": "crypto-calc",
+   "chunk_sha256": "6e507b4360dcc7543524c6e6a574eb0ea3bbc2a4aad16f4a020918114479a2ee",
+   "location": "module 12297 fn f u=[1e5,1e6,1e7] b=[.02,.05,.1]",
+   "evidence": [
+    "S-okx"
+   ],
+   "cases": [
+    "positive",
+    "negative",
+    "malformed"
+   ]
+  },
+  {
+   "id": "BRK-22",
+   "title": "Crypto formulas: fees=vol*rate/100, rebate=fees*total/100, split line=fees*pct/100, year=12*rebate with \"≤ \" when upTo",
+   "layer": "application",
+   "family": "crypto-calc",
+   "chunk_sha256": "6e507b4360dcc7543524c6e6a574eb0ea3bbc2a4aad16f4a020918114479a2ee",
+   "location": "module 12297 fn f m/x/j",
+   "evidence": [
+    "S-okx"
+   ],
+   "cases": [
+    "positive"
+   ]
+  },
+  {
+   "id": "BRK-30",
+   "title": "Forex hub FxTable props contract (rows incl. gold/goldN/max/maxN/go/goN, partner, daily, top, dep, score, lic)",
+   "layer": "application",
+   "family": "forex-hub",
+   "chunk_sha256": "6e507b4360dcc7543524c6e6a574eb0ea3bbc2a4aad16f4a020918114479a2ee",
+   "location": "module 17868 FxTable",
+   "evidence": [
+    "P-vibroker",
+    "S-vibroker"
+   ],
+   "cases": [
+    "positive"
+   ]
+  },
+  {
+   "id": "BRK-31",
+   "title": "Hub search: trimmed lower-case substring on name or slug",
+   "layer": "application",
+   "family": "forex-hub",
+   "chunk_sha256": "6e507b4360dcc7543524c6e6a574eb0ea3bbc2a4aad16f4a020918114479a2ee",
+   "location": "module 17868 FxTable/CxTable filter",
+   "evidence": [
+    "S-vibroker",
+    "L-q"
+   ],
+   "cases": [
+    "positive",
+    "negative"
+   ]
+  },
+  {
+   "id": "BRK-32",
+   "title": "Forex filters (AND, toggle): daily, deposit <= $10 (null excluded), FCA/ASIC (row.top)",
+   "layer": "application",
+   "family": "forex-hub",
+   "chunk_sha256": "6e507b4360dcc7543524c6e6a574eb0ea3bbc2a4aad16f4a020918114479a2ee",
+   "location": "module 17868 i=[\"daily\",\"dep\",\"top\"]",
+   "evidence": [
+    "S-vibroker"
+   ],
+   "cases": [
+    "positive",
+    "negative"
+   ]
+  },
+  {
+   "id": "BRK-33",
+   "title": "Forex sort comparators partner/score/gold/dep/az with verbatim tie-breaks; gold uses goldN when normal-only toggle on",
+   "layer": "application",
+   "family": "forex-hub",
+   "chunk_sha256": "6e507b4360dcc7543524c6e6a574eb0ea3bbc2a4aad16f4a020918114479a2ee",
+   "location": "module 17868 FxTable sort map",
+   "evidence": [
+    "S-vibroker"
+   ],
+   "cases": [
+    "positive"
+   ]
+  },
+  {
+   "id": "BRK-34",
+   "title": "Partner sort groups rows into \"priority partners\" and \"other brokers\" lists",
+   "layer": "application",
+   "family": "forex-hub",
+   "chunk_sha256": "6e507b4360dcc7543524c6e6a574eb0ea3bbc2a4aad16f4a020918114479a2ee",
+   "location": "module 17868 D",
+   "evidence": [
+    "S-vibroker"
+   ],
+   "cases": [
+    "positive"
+   ]
+  },
+  {
+   "id": "BRK-35",
+   "title": "Normal-spread-only toggle swaps gold/max/go -> goldN/maxN/goN and footer wording; unknown -> \"not confirmed\"",
+   "layer": "application",
+   "family": "forex-hub",
+   "chunk_sha256": "6e507b4360dcc7543524c6e6a574eb0ea3bbc2a4aad16f4a020918114479a2ee",
+   "location": "module 17868 d/m",
+   "evidence": [
+    "S-vibroker",
+    "L-toggle"
+   ],
+   "cases": [
+    "positive"
+   ]
+  },
+  {
+   "id": "BRK-36",
+   "title": "Result count \"{n} / {total}\" and empty state with reset (clears filters + query, keeps sort)",
+   "layer": "application",
+   "family": "forex-hub",
+   "chunk_sha256": "6e507b4360dcc7543524c6e6a574eb0ea3bbc2a4aad16f4a020918114479a2ee",
+   "location": "module 17868 S()",
+   "evidence": [
+    "S-vibroker"
+   ],
+   "cases": [
+    "negative"
+   ]
+  },
+  {
+   "id": "BRK-37",
+   "title": "Hub row rendering: x() money format, ≈ for estimates, CTA href ext vs relative, existing-account deep link, copy code",
+   "layer": "application",
+   "family": "forex-hub",
+   "chunk_sha256": "6e507b4360dcc7543524c6e6a574eb0ea3bbc2a4aad16f4a020918114479a2ee",
+   "location": "module 17868 z()",
+   "evidence": [
+    "S-vibroker",
+    "P-vibroker"
+   ],
+   "cases": [
+    "positive"
+   ]
+  },
+  {
+   "id": "BRK-38",
+   "title": "Compare selection: max 3, others disabled, sticky bar Compare(n)/Hide/Clear, deselect-to-0 closes, PickCompare picks first 3 and opens",
+   "layer": "application",
+   "family": "forex-hub",
+   "chunk_sha256": "6e507b4360dcc7543524c6e6a574eb0ea3bbc2a4aad16f4a020918114479a2ee",
+   "location": "module 17868 HubProvider/PickCompare/L",
+   "evidence": [
+    "S-vibroker",
+    "L-check"
+   ],
+   "cases": [
+    "positive",
+    "negative"
+   ]
+  },
+  {
+   "id": "BRK-39",
+   "title": "Hub gold calculator FxCalc: lots chips 10/50/200, amount x lots, sorted desc with unknown last, bar width max(2,round(v/top*100))%",
+   "layer": "application",
+   "family": "forex-hub",
+   "chunk_sha256": "6e507b4360dcc7543524c6e6a574eb0ea3bbc2a4aad16f4a020918114479a2ee",
+   "location": "module 17868 FxCalc",
+   "evidence": [
+    "S-vibroker"
+   ],
+   "cases": [
+    "positive",
+    "negative"
+   ]
+  },
+  {
+   "id": "BRK-40",
+   "title": "Exchange hub filters auto/two/bc and search",
+   "layer": "application",
+   "family": "crypto-hub",
+   "chunk_sha256": "6e507b4360dcc7543524c6e6a574eb0ea3bbc2a4aad16f4a020918114479a2ee",
+   "location": "module 17868 d=[\"auto\",\"two\",\"bc\"]",
+   "evidence": [
+    "S-enexchange",
+    "L-cxchips"
+   ],
+   "cases": [
+    "positive",
+    "negative"
+   ]
+  },
+  {
+   "id": "BRK-41",
+   "title": "Exchange sorts score/total/fast/az; fast = min cadence rank instant0 hourly1 daily2 weekly3 monthly4 (missing 9)",
+   "layer": "application",
+   "family": "crypto-hub",
+   "chunk_sha256": "6e507b4360dcc7543524c6e6a574eb0ea3bbc2a4aad16f4a020918114479a2ee",
+   "location": "module 17868 c/m/o",
+   "evidence": [
+    "S-enexchange"
+   ],
+   "cases": [
+    "positive"
+   ]
+  },
+  {
+   "id": "BRK-42",
+   "title": "Cadence wording: weekly+day -> \"every {day}\" (days[1]=Monday) else cad[cadence] lower-case",
+   "layer": "application",
+   "family": "crypto-hub",
+   "chunk_sha256": "6e507b4360dcc7543524c6e6a574eb0ea3bbc2a4aad16f4a020918114479a2ee",
+   "location": "module 17868 u()",
+   "evidence": [
+    "S-enexchange",
+    "S-okx"
+   ],
+   "cases": [
+    "positive"
+   ]
+  },
+  {
+   "id": "BRK-43",
+   "title": "Exchange row rendering: total% with \"up to\", split bar flex-grow, joined \"N+\", CTA \"Get {pre}{p}% Back\", guide link",
+   "layer": "application",
+   "family": "crypto-hub",
+   "chunk_sha256": "6e507b4360dcc7543524c6e6a574eb0ea3bbc2a4aad16f4a020918114479a2ee",
+   "location": "module 17868 CxTable row",
+   "evidence": [
+    "S-enexchange",
+    "P-enexchange"
+   ],
+   "cases": [
+    "positive"
+   ]
+  },
+  {
+   "id": "BRK-44",
+   "title": "CxCalc: 12-step volume slider (default $1M), fee presets taker .05/maker .02/spot .1, best share + tie names, per-exchange split amounts, year ≈12x",
+   "layer": "application",
+   "family": "crypto-hub",
+   "chunk_sha256": "6e507b4360dcc7543524c6e6a574eb0ea3bbc2a4aad16f4a020918114479a2ee",
+   "location": "module 17868 CxCalc E/I/T",
+   "evidence": [
+    "S-enexchange",
+    "L-cxvol"
+   ],
+   "cases": [
+    "positive"
+   ]
+  },
+  {
+   "id": "BRK-45",
+   "title": "Three money formatters y(), p(), x() differ and must be kept per component",
+   "layer": "application",
+   "family": "formatting",
+   "chunk_sha256": "6e507b4360dcc7543524c6e6a574eb0ea3bbc2a4aad16f4a020918114479a2ee",
+   "location": "module 12297 y/w, 17868 x/p",
+   "evidence": [
+    "S-exness",
+    "S-enexchange",
+    "S-vibroker"
+   ],
+   "cases": [
+    "positive"
+   ]
+  },
+  {
+   "id": "BRK-50",
+   "title": "Compare page table sort: default max/desc, per-key first direction, toggle, missing last, locale collator, stable, aria-sort, caption + live announcement",
+   "layer": "application",
+   "family": "compare-table",
+   "chunk_sha256": null,
+   "location": "1kz88hnlrw7z_.js module 10791",
+   "evidence": [
+    "S-compare",
+    "L-cmpth",
+    "B-compare"
+   ],
+   "cases": [
+    "positive",
+    "negative"
+   ]
+  },
+  {
+   "id": "BRK-51",
+   "title": "Payout-frequency rank parser (instant 0, daily 1, weekly 2, monthly 3, else ∞) with verbatim regexes",
+   "layer": "application",
+   "family": "compare-table",
+   "chunk_sha256": null,
+   "location": "1kz88hnlrw7z_.js fn a()",
+   "evidence": [
+    "S-compare"
+   ],
+   "cases": [
+    "positive",
+    "negative"
+   ]
+  },
+  {
+   "id": "BRK-60",
+   "title": "Copy buttons: clipboard write (execCommand fallback), label -> data-done for 1600ms with .is-done",
+   "layer": "application",
+   "family": "detail-shell",
+   "chunk_sha256": "6e507b4360dcc7543524c6e6a574eb0ea3bbc2a4aad16f4a020918114479a2ee",
+   "location": "module 8038 BrokerPageClient [data-copy]",
+   "evidence": [
+    "L-copy"
+   ],
+   "cases": [
+    "positive"
+   ]
+  },
+  {
+   "id": "BRK-61",
+   "title": "Guide tabs are CSS radios bk2g1/bk2g2; [data-tab] links check the target radio",
+   "layer": "application",
+   "family": "detail-shell",
+   "chunk_sha256": "6e507b4360dcc7543524c6e6a574eb0ea3bbc2a4aad16f4a020918114479a2ee",
+   "location": "module 8038 [data-tab]",
+   "evidence": [
+    "L-tab",
+    "S-exness"
+   ],
+   "cases": [
+    "positive"
+   ]
+  },
+  {
+   "id": "BRK-62",
+   "title": "Hash #da-co-tai-khoan / #existing-account selects the existing-account tab and scrolls to the guide",
+   "layer": "application",
+   "family": "detail-shell",
+   "chunk_sha256": "6e507b4360dcc7543524c6e6a574eb0ea3bbc2a4aad16f4a020918114479a2ee",
+   "location": "module 8038 hash",
+   "evidence": [
+    "P-exness"
+   ],
+   "cases": [
+    "positive"
+   ]
+  },
+  {
+   "id": "BRK-63",
+   "title": "Read-more (#bk2-more): short detection (+24px), auto-expand for in-panel anchors/hashchange, collapse scroll-back",
+   "layer": "application",
+   "family": "detail-shell",
+   "chunk_sha256": "6e507b4360dcc7543524c6e6a574eb0ea3bbc2a4aad16f4a020918114479a2ee",
+   "location": "module 8038 .bk2-more",
+   "evidence": [
+    "L-more"
+   ],
+   "cases": [
+    "positive"
+   ]
+  },
+  {
+   "id": "BRK-64",
+   "title": "Scroll-spy and TOC progress via IntersectionObserver (rootMargin -35% 0px -55%)",
+   "layer": "runtime",
+   "family": "detail-shell",
+   "chunk_sha256": "6e507b4360dcc7543524c6e6a574eb0ea3bbc2a4aad16f4a020918114479a2ee",
+   "location": "module 8038 data-spy",
+   "evidence": [
+    "P-exness"
+   ],
+   "cases": [
+    "positive"
+   ]
+  },
+  {
+   "id": "BRK-65",
+   "title": "Reading progress bar/percent from #bk2-body geometry",
+   "layer": "runtime",
+   "family": "detail-shell",
+   "chunk_sha256": "6e507b4360dcc7543524c6e6a574eb0ea3bbc2a4aad16f4a020918114479a2ee",
+   "location": "module 8038 data-read-fill",
+   "evidence": [
+    "P-exness"
+   ],
+   "cases": [
+    "positive"
+   ]
+  },
+  {
+   "id": "BRK-66",
+   "title": "Mobile sticky CTA bar #bk2-mbar shown only when the hero CTA aside has scrolled above the viewport; sets html[data-bk-mbar] + --bk-mbar-h",
+   "layer": "runtime",
+   "family": "responsive",
+   "chunk_sha256": "6e507b4360dcc7543524c6e6a574eb0ea3bbc2a4aad16f4a020918114479a2ee",
+   "location": "module 8038 bk2-mbar",
+   "evidence": [
+    "P-exness"
+   ],
+   "cases": [
+    "positive"
+   ]
+  },
+  {
+   "id": "BRK-67",
+   "title": "Account-type carousel: prev/next by card width+gap, mouse drag-scroll (4px threshold) with click suppression, edge states",
+   "layer": "application",
+   "family": "detail-shell",
+   "chunk_sha256": "6e507b4360dcc7543524c6e6a574eb0ea3bbc2a4aad16f4a020918114479a2ee",
+   "location": "module 8038 [data-slider]",
+   "evidence": [
+    "L-snext",
+    "L-strack"
+   ],
+   "cases": [
+    "positive"
+   ]
+  },
+  {
+   "id": "BRK-68",
+   "title": "Review form: lazy captcha, POST /api/reviews payload, 201/429/422 handling and messages",
+   "layer": "protocol",
+   "family": "api",
+   "chunk_sha256": "6e507b4360dcc7543524c6e6a574eb0ea3bbc2a4aad16f4a020918114479a2ee",
+   "location": "module 8038 .bk2-rvform submit",
+   "evidence": [
+    "L-rvform",
+    "T-reviews",
+    "T-fetch",
+    "C-endpoints"
+   ],
+   "cases": [
+    "positive",
+    "negative",
+    "malformed"
+   ]
+  },
+  {
+   "id": "BRK-69",
+   "title": "Star rating: GET /api/post-rating?path=, localStorage bc_rate_<path> + bc_voter, POST {path,stars,voter}, aggregate display",
+   "layer": "protocol",
+   "family": "api",
+   "chunk_sha256": "373694387a81c7c18022654ed8212cbe4b71e0cf0ab5b8af60e1d604f625ae6f",
+   "location": "0lndga4314193.js module 53993 BlogRating",
+   "evidence": [
+    "C-endpoints",
+    "S-exness",
+    "S-okx"
+   ],
+   "cases": [
+    "positive",
+    "negative"
+   ]
+  },
+  {
+   "id": "BRK-70",
+   "title": "Partner signup links: go.backcom.io/<slug>?utm_source=web-<lang>&utm_medium=<placement>&utm_campaign=broker-<slug>, target _blank rel nofollow noopener sponsored",
+   "layer": "protocol",
+   "family": "partner-links",
+   "chunk_sha256": null,
+   "location": "RSC props cta/go/goN",
+   "evidence": [
+    "S-exness",
+    "S-vibroker"
+   ],
+   "cases": [
+    "positive"
+   ]
+  },
+  {
+   "id": "BRK-71",
+   "title": "UTM attribution: sessionStorage bc_ad_src capture and partner/app link rewrite on click/auxclick/contextmenu",
+   "layer": "persistence",
+   "family": "partner-links",
+   "chunk_sha256": "60c7a7e475d1a54f1783cdc3572520d964bc7babe12f877915de1dc66691c095",
+   "location": "3uav081ov7jhd.js module 13409 TrackClicks",
+   "evidence": [
+    "B-exness"
+   ],
+   "cases": [
+    "positive",
+    "negative"
+   ]
+  },
+  {
+   "id": "BRK-72",
+   "title": "Click analytics events broker_signup/app_open/checker_open/consult_open/data-track to dataLayer/gtag/fbq",
+   "layer": "application",
+   "family": "analytics",
+   "chunk_sha256": "60c7a7e475d1a54f1783cdc3572520d964bc7babe12f877915de1dc66691c095",
+   "location": "module 13409 TrackClicks",
+   "evidence": [
+    "B-exness",
+    "S-exness"
+   ],
+   "cases": [
+    "positive"
+   ]
+  },
+  {
+   "id": "BRK-80",
+   "title": "API endpoints are same-origin only (no Access-Control-Allow-Origin); rebuild must self-host or degrade to server-rendered initial values",
+   "layer": "protocol",
+   "family": "api",
+   "chunk_sha256": null,
+   "location": "/api/post-rating, /api/reviews",
+   "evidence": [
+    "C-endpoints",
+    "H-har"
+   ],
+   "cases": [
+    "negative"
+   ]
+  },
+  {
+   "id": "BRK-81",
+   "title": "No network request is made by any calculator, sort, filter, search or compare interaction",
+   "layer": "protocol",
+   "family": "api",
+   "chunk_sha256": null,
+   "location": "HAR + scenarios",
+   "evidence": [
+    "H-har",
+    "S-exness",
+    "S-vibroker",
+    "S-enexchange",
+    "S-compare",
+    "S-okx"
+   ],
+   "cases": [
+    "positive"
+   ]
+  },
+  {
+   "id": "BRK-90",
+   "title": "Persistence keys (bc-theme, bc_disc_v1, bc_riskbar_v1, bc_turbo_bar_until, bc_rate_*, bc_voter, session bc_ad_src); tool state is not persisted and not in the URL",
+   "layer": "persistence",
+   "family": "persistence",
+   "chunk_sha256": null,
+   "location": "storage inventory",
+   "evidence": [
+    "P-vibroker",
+    "P-okx",
+    "S-exness"
+   ],
+   "cases": [
+    "positive"
+   ]
+  },
+  {
+   "id": "BRK-95",
+   "title": "Responsive: no horizontal scroll at 390px; calculator single column; hub header row hidden and per-cell labels shown on mobile",
+   "layer": "application",
+   "family": "responsive",
+   "chunk_sha256": null,
+   "location": "layout",
+   "evidence": [
+    "P-vibroker",
+    "P-exness"
+   ],
+   "cases": [
+    "positive"
+   ]
+  }
+ ]
+}

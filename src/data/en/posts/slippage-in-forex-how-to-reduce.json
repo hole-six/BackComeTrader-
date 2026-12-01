@@ -1,0 +1,210 @@
+{
+ "slug": "slippage-in-forex-how-to-reduce",
+ "lang": "en",
+ "url": "/en/slippage-in-forex-how-to-reduce",
+ "title": "What Is Slippage In Forex? Positive And Negative Slippage, Cost Per Lot And 6 Ways To Reduce It",
+ "seoTitle": "Slippage In Forex: What It Is And 6 Ways To Reduce It",
+ "description": "Slippage in forex explained: positive and negative slippage, why orders slip, the cost per lot next to spread and commission, and 6 ways to reduce it.",
+ "excerpt": "Orders fill away from the requested price because of latency, news, thin liquidity or gaps. This guide covers…",
+ "category": "knowledge",
+ "categoryName": "Trading Basics",
+ "categories": [
+  "knowledge",
+  "forex"
+ ],
+ "tags": [
+  "Forex"
+ ],
+ "author": "bermouth",
+ "reviewer": "",
+ "published": "2026-11-20",
+ "updated": "2026-11-20",
+ "publishedAt": "2026-11-20T00:00:00+00:00",
+ "updatedAt": "2026-11-20T14:52:47+00:00",
+ "readingMinutes": 12,
+ "cover": "/assets/img/posts/media/2026/11/slippage-in-forex-how-to-reduce-thumbnail.webp",
+ "coverAlt": "Slippage in forex: the gap between the requested price and the fill price shown on a glass price ruler",
+ "coverCard": "/assets/img/posts/media/2026/11/slippage-in-forex-how-to-reduce-thumbnail-card.webp",
+ "summaryLabel": "Summary",
+ "summary": "Slippage in forex is the difference between an order's requested price and its fill price, and it can be negative, positive or zero as price moves before execution. It differs from the spread and comes from latency, news, thin liquidity and gaps; a gold Buy requested at 4,200.30 and filled at 4,200.60 slips 0.30 USD.",
+ "toc": [
+  {
+   "id": "what_is_slippage_in_forex_requested_price_fill_price_and_slippage",
+   "text": "What Is Slippage In Forex? Requested Price, Fill Price And Slippage",
+   "level": 2
+  },
+  {
+   "id": "what_is_slippage_and_how_is_it_different_from_a_wider_spread",
+   "text": "What Is Slippage, And How Is It Different From A Wider Spread?",
+   "level": 3
+  },
+  {
+   "id": "positive_and_negative_slippage_why_fair_execution_works_both_ways",
+   "text": "Positive And Negative Slippage: Why Fair Execution Works Both Ways",
+   "level": 3
+  },
+  {
+   "id": "why_orders_slip_latency_news_liquidity_and_order_size",
+   "text": "Why Orders Slip: Latency, News, Liquidity And Order Size",
+   "level": 2
+  },
+  {
+   "id": "slippage_on_news_a_wider_spread_and_a_worse_fill_together",
+   "text": "Slippage On News: A Wider Spread And A Worse Fill Together",
+   "level": 3
+  },
+  {
+   "id": "which_orders_slip_most_execution_modes_and_order_types",
+   "text": "Which Orders Slip Most? Execution Modes And Order Types",
+   "level": 2
+  },
+  {
+   "id": "instant_execution_vs_market_execution_requote_or_slippage",
+   "text": "Instant Execution Vs Market Execution: Requote Or Slippage",
+   "level": 3
+  },
+  {
+   "id": "stop_stop_loss_and_limit_orders_under_metaquotes_rules_and_broker_policy",
+   "text": "Stop, Stop Loss And Limit Orders Under MetaQuotes Rules And Broker Policy",
+   "level": 3
+  },
+  {
+   "id": "weekend_gaps_that_fill_a_stop_loss_beyond_its_level",
+   "text": "Weekend Gaps That Fill A Stop Loss Beyond Its Level",
+   "level": 3
+  },
+  {
+   "id": "how_slippage_changes_your_real_cost_a_10-lot_gold_example",
+   "text": "How Slippage Changes Your Real Cost: A 10-Lot Gold Example",
+   "level": 2
+  },
+  {
+   "id": "how_much_slippage_wipes_out_the_rebate_on_each_lot",
+   "text": "How Much Slippage Wipes Out The Rebate On Each Lot",
+   "level": 3
+  },
+  {
+   "id": "6_ways_to_reduce_slippage_and_when_each_one_works",
+   "text": "6 Ways To Reduce Slippage And When Each One Works",
+   "level": 2
+  },
+  {
+   "id": "avoid_the_minutes_around_major_news_rollover_and_the_weekly_open",
+   "text": "Avoid The Minutes Around Major News, Rollover And The Weekly Open",
+   "level": 3
+  },
+  {
+   "id": "use_limit_orders_when_you_do_not_need_to_enter_immediately",
+   "text": "Use Limit Orders When You Do Not Need To Enter Immediately",
+   "level": 3
+  },
+  {
+   "id": "set_deviation_only_when_the_symbol_uses_instant_execution",
+   "text": "Set Deviation Only When The Symbol Uses Instant Execution",
+   "level": 3
+  },
+  {
+   "id": "use_a_vps_close_to_the_brokers_server_to_cut_latency",
+   "text": "Use A VPS Close To The Broker's Server To Cut Latency",
+   "level": 3
+  },
+  {
+   "id": "trade_liquid_hours_and_understand_your_account_type",
+   "text": "Trade Liquid Hours And Understand Your Account Type",
+   "level": 3
+  },
+  {
+   "id": "cut_volume_and_review_pending_orders_before_news_and_weekends",
+   "text": "Cut Volume And Review Pending Orders Before News And Weekends",
+   "level": 3
+  },
+  {
+   "id": "frequently_asked_questions_faq_about_slippage_in_forex",
+   "text": "Frequently Asked Questions (FAQ) About Slippage In Forex",
+   "level": 2
+  },
+  {
+   "id": "is_there_a_forex_broker_with_no_slippage",
+   "text": "Is There A Forex Broker With No Slippage?",
+   "level": 3
+  },
+  {
+   "id": "how_do_you_measure_slippage_on_mt4_and_mt5",
+   "text": "How Do You Measure Slippage On MT4 And MT5?",
+   "level": 3
+  },
+  {
+   "id": "why_does_take_profit_sometimes_fill_better_than_its_level",
+   "text": "Why Does Take Profit Sometimes Fill Better Than Its Level?",
+   "level": 3
+  },
+  {
+   "id": "is_slippage_a_fee_the_broker_charges",
+   "text": "Is Slippage A Fee The Broker Charges?",
+   "level": 3
+  },
+  {
+   "id": "is_a_requote_the_same_as_slippage",
+   "text": "Is A Requote The Same As Slippage?",
+   "level": 3
+  },
+  {
+   "id": "conclusion",
+   "text": "Conclusion",
+   "level": 2
+  }
+ ],
+ "html": "<p>A trader clicks Buy on gold while the Ask shows 4,200.30, and the order fills at 4,200.60. That gap is <strong>slippage in forex</strong> and CFD trading: the distance between the requested price and the fill price. It is not a display error, and it does not always hurt you.</p>\n<p>In this article, BackComTrader explains <strong>what slippage is</strong>, why <strong>positive and negative slippage</strong> both happen, how requotes differ, what the gap costs per lot of gold and six ways to <strong>reduce slippage</strong>.</p>\n<h2 id=\"what_is_slippage_in_forex_requested_price_fill_price_and_slippage\">What Is Slippage In Forex? Requested Price, Fill Price And Slippage</h2>\n<figure><img src=\"/assets/img/posts/media/2026/11/what-is-slippage-requested-vs-fill-price.webp\" alt=\"Slippage in forex on a gold Buy: requested at 4,200.30, filled at 4,200.60 is negative slippage of 0.30, filled at 4,200.20 is positive slippage of 0.10 USD/oz\" width=\"1920\" height=\"1080\" loading=\"lazy\" decoding=\"async\"><figcaption>What Is Slippage In Forex? Requested Price, Fill Price And Slippage</figcaption></figure>\n<p><strong>Slippage in forex</strong> is the difference between the requested price of an order and the price at which it actually fills. It can be unfavourable, favourable or zero, because price can move in the short delay between the quote and the execution.</p>\n<p>Slippage on crypto order books and DEX swaps works differently, as our guide to <a href=\"/en/what-is-slippage-in-crypto\">slippage in crypto</a> explains.</p>\n<h3 id=\"what_is_slippage_and_how_is_it_different_from_a_wider_spread\">What Is Slippage, And How Is It Different From A Wider Spread?</h3>\n<p>The NFA explains <strong>what slippage is</strong> through the time an order takes to reach the broker's system, during which the price can change. According to MetaQuotes, a Buy order is filled at the Ask and a Sell order at the Bid. Keep three things apart when you read a fill price:</p>\n<ul><li><strong>Spread:</strong> the Ask minus the Bid at one moment, explained in our guide to <a href=\"/en/what-is-forex-spread\">what forex spread is</a>.</li><li><strong>Slippage:</strong> the difference between the fill price and the requested price, known for certain only after the order fills.</li><li><strong>During news:</strong> the spread can widen before you send the order, and the fill can then move further from the price you saw.</li></ul>\n<h3 id=\"positive_and_negative_slippage_why_fair_execution_works_both_ways\">Positive And Negative Slippage: Why Fair Execution Works Both Ways</h3>\n<p><strong>Positive and negative slippage</strong> are defined by whether the fill helps or hurts the trader, and the direction depends on the order:</p>\n<div data-block=\"table\"><table><thead><tr><th>Order direction</th><th>Negative slippage (unfavourable)</th><th>Positive slippage (favourable)</th></tr></thead><tbody><tr><td>Opening a Buy, against the Ask</td><td>Filled above the requested price</td><td>Filled below the requested price</td></tr><tr><td>Opening a Sell, against the Bid</td><td>Filled below the requested price</td><td>Filled above the requested price</td></tr><tr><td>Closing a Buy with SL or TP</td><td>Filled below the set level</td><td>Filled above the set level</td></tr></tbody></table>\n</div>\n<p>In a hypothetical gold Buy requested at 4,200.30, a fill at 4,200.60 is <strong>negative slippage of 0.30 USD/oz</strong>, while a fill at 4,200.20 is <strong>positive slippage of 0.10 USD/oz</strong>.</p>\n<p>The NFA requires its forex members in the United States to apply slippage parameters the same way whichever direction the price moves. On 18 September 2013, the CFTC ordered FXDD to pay a total of <strong>$2.74 million</strong> over asymmetric slippage against customers. ESMA has also treated limits on positive slippage as an issue for best-execution obligations. Source: <a href=\"https://www.nfa.futures.org/rulebooksql/rules.aspx?Section=9&amp;RuleID=9064\">NFA Interpretive Notice 9064 on slippage in forex trading</a>. These US and EU rules do not bind every broker entity, so read the execution policy of the entity that holds your account.</p>\n<h2 id=\"why_orders_slip_latency_news_liquidity_and_order_size\">Why Orders Slip: Latency, News, Liquidity And Order Size</h2>\n<figure><img src=\"/assets/img/posts/media/2026/11/why-orders-slip-forex-causes.webp\" alt=\"Why orders slip in forex: connection latency, major news, thin liquidity and large order volume\" width=\"1920\" height=\"1080\" loading=\"lazy\" decoding=\"async\"><figcaption>Why Orders Slip: Latency, News, Liquidity And Order Size</figcaption></figure>\n<p>The root of slippage in forex is the delay between quote and execution. Four factors lengthen that delay or let price travel further within it:</p>\n<ul><li><strong>Connection latency:</strong> a slow or unstable connection, or a computer far from the broker's server, makes the order arrive later.</li><li><strong>Major news:</strong> around NFP, CPI and FOMC releases, price can move fast while the spread widens.</li><li><strong>Thin liquidity:</strong> fewer opposing orders at the visible price force the broker to find another level, often around rollover, holidays and the weekly open.</li><li><strong>Large volume:</strong> an order bigger than the volume at the best price fills across several levels, moving the average price.</li></ul>\n<h3 id=\"slippage_on_news_a_wider_spread_and_a_worse_fill_together\">Slippage On News: A Wider Spread And A Worse Fill Together</h3>\n<p>On a Buy, the Ask may already have risen because the spread widened, and the fill can then land even higher.</p>\n<p>Before trading a CPI release, use the checklist in our guide on <a href=\"/en/how-to-trade-cpi-news\">how to trade CPI news</a>.</p>\n<h2 id=\"which_orders_slip_most_execution_modes_and_order_types\">Which Orders Slip Most? Execution Modes And Order Types</h2>\n<figure><img src=\"/assets/img/posts/media/2026/11/execution-mode-requote-vs-slippage.webp\" alt=\"Execution modes and slippage: Instant Execution has Deviation and requotes, Market Execution has no Deviation field and can slip both ways\" width=\"1920\" height=\"1080\" loading=\"lazy\" decoding=\"async\"><figcaption>Which Orders Slip Most? Execution Modes And Order Types</figcaption></figure>\n<p>MetaQuotes states that MT5 has four execution modes and MT4 has three, and the broker chooses the mode for each symbol. To check it, right-click the symbol in Market Watch, choose Specification and read the Execution line.</p>\n<h3 id=\"instant_execution_vs_market_execution_requote_or_slippage\">Instant Execution Vs Market Execution: Requote Or Slippage</h3>\n<p>MetaQuotes sets out how each mode accepts a price:</p>\n<div data-block=\"table\"><table><thead><tr><th>Execution mode</th><th>How the fill works</th><th>Requote</th><th>Deviation</th><th>If the price changes as you send</th></tr></thead><tbody><tr><td>Instant Execution</td><td>At the price sent with the order</td><td>Possible</td><td>Yes</td><td>Within the limit, fills at the new price</td></tr><tr><td>Request Execution</td><td>Asks for a price, trader confirms</td><td>Quote held for a few seconds</td><td>A field in the MQL5 request</td><td>Trader accepts or declines</td></tr><tr><td>Market Execution</td><td>The broker decides the fill price</td><td>No</td><td>No field to set</td><td>Can slip in either direction</td></tr><tr><td>Exchange Execution</td><td>Against opposing orders on the exchange</td><td>No</td><td>No</td><td>Fills at the prices available</td></tr></tbody></table>\n</div>\n<p>Source: <a href=\"https://www.metatrader5.com/en/terminal/help/trading/general_concept#execution_type\">the four execution modes in the MetaTrader 5 help</a>.</p>\n<h3 id=\"stop_stop_loss_and_limit_orders_under_metaquotes_rules_and_broker_policy\">Stop, Stop Loss And Limit Orders Under MetaQuotes Rules And Broker Policy</h3>\n<ul><li><strong>Market and Stop orders:</strong> a Stop order triggers when its condition is met but is not guaranteed to fill at the set price.</li><li><strong>Stop Loss:</strong> once triggered, an SL becomes a market order and takes the next available price.</li><li><strong>Limit orders:</strong> according to MetaQuotes, a Limit fills at the set price or better but may not fill. IC Markets Global's execution policy, however, says Limit orders can get positive, negative or no slippage.</li></ul>\n<p>Source: <a href=\"https://cdn.icmarkets.com/uploads/FSA/Order_Execution_Policy_FSA.pdf\">IC Markets Global's order execution policy</a>. How to place each order is covered in our guide to <a href=\"/en/forex-order-types-mt5-guide\">forex order types in MT5</a>.</p>\n<h3 id=\"weekend_gaps_that_fill_a_stop_loss_beyond_its_level\">Weekend Gaps That Fill A Stop Loss Beyond Its Level</h3>\n<p>Suppose a trader sells <strong>0.10 lot of XAUUSD</strong> with a stop loss at <strong>4,210.00</strong>. The market closes around 4,200.00 and reopens with the Ask at <strong>4,215.00</strong>. If the position closes around 4,215.00, the slippage is <strong>5.00 USD/oz × 100 oz × 0.10 lot = $50</strong>.</p>\n<p><strong>Warning:</strong> a stop loss gives no protection against a gap if the market never trades at the stop level.</p>\n<h2 id=\"how_slippage_changes_your_real_cost_a_10-lot_gold_example\">How Slippage Changes Your Real Cost: A 10-Lot Gold Example</h2>\n<figure><img src=\"/assets/img/posts/media/2026/11/xauusd-slippage-cost-10-lot-scenarios.webp\" alt=\"Slippage cost on 10 lots of gold in a hypothetical example: $150 at the requested price, $450 with 0.30 negative slippage and $750 during news\" width=\"1920\" height=\"1080\" loading=\"lazy\" decoding=\"async\"><figcaption>How Slippage Changes Your Real Cost: A 10-Lot Gold Example</figcaption></figure>\n<p>To measure slippage in forex, convert the price gap into money. With XAUUSD at 100 oz per lot, every 0.01 USD/oz of slippage equals $1 per lot.</p>\n<blockquote><p><strong>Slippage (USD) = Fill price difference (USD/oz) × 100 oz × Lots</strong></p>\n</blockquote>\n<p>The example uses an IC Markets Raw Spread account: a <strong>$2/lot</strong> gold rebate (rebate page, 19 October 2026) and a $7/lot round-turn commission (IC Markets Global's specification sheet). Assume a Bid of 4,200.20 and an Ask of 4,200.30, a spread of 0.10 USD/oz or $10/lot. The prices, spread and slippage are all <strong>hypothetical</strong>.</p>\n<blockquote><p><strong>Cost per lot = Spread + Round-turn commission + Slippage − Rebate</strong></p>\n</blockquote>\n<div data-block=\"table\"><table><thead><tr><th>Scenario (10-lot XAUUSD Buy)</th><th>Spread</th><th>Commission</th><th>Slippage</th><th>Rebate</th><th>Net cost per lot</th><th>Total for 10 lots</th></tr></thead><tbody><tr><td>Good liquidity, filled at 4,200.30</td><td>10</td><td>7</td><td>0</td><td>−2</td><td>15</td><td>150</td></tr><tr><td>Filled at 4,200.60, negative 0.30</td><td>10</td><td>7</td><td>30</td><td>−2</td><td>45</td><td>450</td></tr><tr><td>News: spread 0.40 and negative 0.30</td><td>40</td><td>7</td><td>30</td><td>−2</td><td>75</td><td>750</td></tr><tr><td>Filled at 4,200.20, positive 0.10</td><td>10</td><td>7</td><td>−10</td><td>−2</td><td>5</td><td>50</td></tr></tbody></table>\n</div>\n<p><strong>Rebate as at 19 October 2026, rechecked on 20 November 2026, commission from IC Markets Global's metals specification sheet. Prices, spreads and slippage are hypothetical, in USD, and not used to rank brokers.</strong></p>\n<p><strong>Note:</strong> spread and slippage are already inside the fill price, and therefore inside the profit or loss shown in MT5. Use the formula to analyse costs, not to subtract them from Profit again.</p>\n<p>With 0.30 USD/oz of negative slippage, the slippage alone costs $300 across 10 lots and <strong>triples the net cost</strong> from $15 to $45 per lot.</p>\n<h3 id=\"how_much_slippage_wipes_out_the_rebate_on_each_lot\">How Much Slippage Wipes Out The Rebate On Each Lot</h3>\n<p>At the gold position size in the example, just <strong>0.02 USD/oz</strong> of negative slippage equals the entire <strong>$2/lot</strong> rebate. Slippage of 0.30 USD/oz costs <strong>$30/lot</strong>, which is <strong>15 times</strong> the rebate and more than the <strong>$17/lot</strong> of spread plus commission paid in good liquidity.</p>\n<p>Traders who <a href=\"/en/what-is-scalping-strategies\">scalp</a> should log slippage on each fill rather than lean on the rebate to estimate total cost.</p>\n<h2 id=\"6_ways_to_reduce_slippage_and_when_each_one_works\">6 Ways To Reduce Slippage And When Each One Works</h2>\n<p>Each of these six ways to <strong>reduce slippage</strong> deals with a different cause.</p>\n<h3 id=\"avoid_the_minutes_around_major_news_rollover_and_the_weekly_open\">Avoid The Minutes Around Major News, Rollover And The Weekly Open</h3>\n<p>US NFP and CPI data are usually released at <strong>12:30 UTC</strong> while the US is on daylight saving time, moving to <strong>13:30 UTC</strong> after US clocks changed on 1 November 2026. Rollover at 00:00 server time falls at 21:00 UTC on a GMT+3 server, or 22:00 UTC on a GMT+2 server.</p>\n<ul><li><strong>Works when:</strong> you choose your entry time and tend to slip around news or quiet hours.</li><li><strong>Limits:</strong> it does not protect positions or pending orders already in the market.</li></ul>\n<h3 id=\"use_limit_orders_when_you_do_not_need_to_enter_immediately\">Use Limit Orders When You Do Not Need To Enter Immediately</h3>\n<p>According to MetaQuotes, a Limit order aims to fill at the set price or better. A Stop Limit order on MT5 helps cap the price after the stop condition is triggered.</p>\n<ul><li><strong>Works when:</strong> you have a clear price zone and accept missing the trade.</li><li><strong>Limits:</strong> the order may not fill, and your stop loss can still slip.</li></ul>\n<h3 id=\"set_deviation_only_when_the_symbol_uses_instant_execution\">Set Deviation Only When The Symbol Uses Instant Execution</h3>\n<p><strong>Deviation</strong> is the maximum price difference you accept under Instant Execution. For gold quoted to two decimals, <strong>30 points = 0.30 USD/oz</strong>, while for three decimals <strong>30 points = 0.030 USD/oz</strong>. In a hypothetical two-decimal example, an adverse move of <strong>0.20 USD/oz</strong> still fills and costs an extra <strong>$20/lot</strong>, while a move of <strong>0.45 USD/oz</strong> triggers a requote.</p>\n<blockquote><p>On a symbol that uses Market Execution, adjusting Deviation does not stop slippage.</p>\n</blockquote>\n<p>The MT4 help says Deviation applies only to Instant Execution, and the MQL5 documentation shows that Market Execution requests carry no price or deviation field.</p>\n<ul><li><strong>Works when:</strong> the Specification shows Instant Execution and you accept requotes or missed trades.</li><li><strong>Limits:</strong> too small a Deviation causes requotes, while too large a value allows distant fills.</li></ul>\n<p>Source: <a href=\"https://www.metatrader5.com/en/terminal/help/trading/performing_deals#deviation\">how MetaTrader 5 handles Deviation and requotes</a>.</p>\n<h3 id=\"use_a_vps_close_to_the_brokers_server_to_cut_latency\">Use A VPS Close To The Broker's Server To Cut Latency</h3>\n<p>MetaQuotes states that a home computer connection can have latency from <strong>100 ms</strong>, while its own VPS runs at around <strong>0–5 ms</strong>. Our guide to <a href=\"/en/what-is-a-forex-vps-mt4-mt5\">what a forex VPS is</a> explains how to use one with MT5.</p>\n<ul><li><strong>Works when:</strong> you run an EA, send many orders or have an unstable home connection.</li><li><strong>Limits:</strong> a VPS only reduces connection latency. It does not create liquidity or protect against gaps.</li></ul>\n<h3 id=\"trade_liquid_hours_and_understand_your_account_type\">Trade Liquid Hours And Understand Your Account Type</h3>\n<p>The London and New York overlap runs roughly from 12:00 to 16:00 UTC while the US is on daylight saving time, or 13:00 to 17:00 UTC in winter. Raw and ECN accounts have tighter spreads plus a commission, but a tighter spread is not the same thing as less slippage. Check the Execution line and read our guide to <a href=\"/en/what-is-an-ecn-account-costs\">what an ECN account is</a>.</p>\n<ul><li><strong>Works when:</strong> the problem is a wide spread and few opposing orders outside peak hours.</li><li><strong>Limits:</strong> liquid hours still have major news, and a tight spread does not remove slippage.</li></ul>\n<h3 id=\"cut_volume_and_review_pending_orders_before_news_and_weekends\">Cut Volume And Review Pending Orders Before News And Weekends</h3>\n<p>Before major news or the weekend, review positions and pending orders, and consider a smaller lot if a trade must stay open.</p>\n<ul><li><strong>Works when:</strong> the order is large for the market, or must sit through a gap-prone period.</li><li><strong>Limits:</strong> a smaller lot reduces the dollar amount lost, not the slippage in USD/oz.</li></ul>\n<h2 id=\"frequently_asked_questions_faq_about_slippage_in_forex\">Frequently Asked Questions (FAQ) About Slippage In Forex</h2>\n<div data-block=\"faq\"><details open><summary><h3 id=\"is_there_a_forex_broker_with_no_slippage\">Is There A Forex Broker With No Slippage?</h3>\n</summary><div data-role=\"answer\"><p><strong>There is no general guarantee of that.</strong> NFA Notice 9053 only allows \"no slippage\" claims if the firm can show that every order from every customer was filled at the quoted price. Faced with a no-slippage claim, read the execution policy and check which entity it covers.</p>\n</div>\n</details>\n<details><summary><h3 id=\"how_do_you_measure_slippage_on_mt4_and_mt5\">How Do You Measure Slippage On MT4 And MT5?</h3>\n</summary><div data-role=\"answer\"><p><strong>Compare the fill price with the price you requested.</strong> The History or Account History tab shows the fill price, and the Journal helps you match the processing time. For a Buy, use the Ask as the reference, and for a Sell, the Bid. Log the difference after each trade, because the chart does not keep the exact quote you clicked on.</p>\n</div>\n</details>\n<details><summary><h3 id=\"why_does_take_profit_sometimes_fill_better_than_its_level\">Why Does Take Profit Sometimes Fill Better Than Its Level?</h3>\n</summary><div data-role=\"answer\"><p><strong>That can be positive slippage.</strong> In a hypothetical example, a one-lot EURUSD Buy with a take profit at 1.07260 fills at 1.07265 and earns an extra $5. A stop loss at 1.07260 that fills at 1.07255 loses an extra <strong>$5</strong>. Record both positive and negative slippage to judge your execution fairly.</p>\n</div>\n</details>\n<details><summary><h3 id=\"is_slippage_a_fee_the_broker_charges\">Is Slippage A Fee The Broker Charges?</h3>\n</summary><div data-role=\"answer\"><p><strong>No, it is not a separate fee line like commission.</strong> The difference is already inside the fill price and affects profit or loss directly, so fee reports understate the full cost of trading. Compare requested and fill prices yourself across account types.</p>\n</div>\n</details>\n<details><summary><h3 id=\"is_a_requote_the_same_as_slippage\">Is A Requote The Same As Slippage?</h3>\n</summary><div data-role=\"answer\"><p><strong>Not quite.</strong> A requote happens before the order fills, when the broker offers a new price for you to confirm under Instant Execution. Request Execution also has a confirmation step. Slippage means the order has already filled away from the requested price. Market Execution has no requotes, so check the Execution line to tell the two apart.</p>\n</div>\n</details>\n</div>\n<h2 id=\"conclusion\">Conclusion</h2>\n<p>Understanding <strong>slippage in forex</strong> helps you read your fills correctly: the requested price and the fill price can differ in both directions. The right fix depends on the cause: latency, news, thin liquidity or order size.</p>\n<p>When comparing costs, look up the <a href=\"/en/broker\">per-lot forex rebate rates for each broker</a> and set them next to the spread, commission and slippage you have measured. BackComTrader is an independent introducing broker (IB/affiliate) of the brokers listed; rebates are paid from the commission the brokers pay BackComTrader — see the <a href=\"/en/risk-disclaimer\">risk disclaimer</a>.</p>\n<blockquote><p><strong>Disclaimer:</strong> This content is compiled by BackComTrader for information only and is not investment advice or a trading recommendation. The prices, spreads and slippage in the examples are hypothetical. Execution modes, slippage policies and rebate rates can change by broker, entity and date. Leveraged forex and CFD trading can cause you to lose all of your capital.</p>\n</blockquote>\n<aside data-block=\"top-brokers\" aria-label=\"Top Trusted Forex Brokers 2026\"><p data-role=\"badge\">★ Recommended</p>\n<p data-role=\"title\">Top Trusted Forex Brokers 2026</p>\n<ul><li><a href=\"https://go.backcom.io/exness\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/01/exness.webp\" alt=\"Exness\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Exness</strong><span data-role=\"rating\">4.9</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://go.backcom.io/xm\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/12/xm.webp\" alt=\"XM\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>XM</strong><span data-role=\"rating\">4.8</span><span data-role=\"label\">90% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://go.backcom.io/hfm\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/05/hfm.webp\" alt=\"HFM\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>HFM</strong><span data-role=\"rating\">4.7</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://go.backcom.io/vantage\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/03/idQAXq_VIl_logos.webp\" alt=\"Vantage\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Vantage</strong><span data-role=\"rating\">4.6</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://ic.com/?camp=95095\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/08/ICMarkets.webp\" alt=\"IC Markets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>IC Markets</strong><span data-role=\"rating\">4.6</span><span data-role=\"label\">$4 / lot Rebate</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://vtm.pro/la5-com/vi/0kpZyuRX\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/04/vtmarkets.webp\" alt=\"VTMarkets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>VTMarkets</strong><span data-role=\"rating\">4.5</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://go.backcom.io/ecmarkets\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/04/ec-markets.webp\" alt=\"ECMarkets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>ECMarkets</strong><span data-role=\"rating\">4.4</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://ultgo.com/la-com/ENGLISH/BX0KiiF3\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/12/ultima.webp\" alt=\"Ultima\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Ultima</strong><span data-role=\"rating\">4.4</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li></ul>\n</aside>",
+ "faq": [
+  {
+   "q": "Is There A Forex Broker With No Slippage?",
+   "a": "There is no general guarantee of that. NFA Notice 9053 only allows \"no slippage\" claims if the firm can show that every order from every customer was filled at the quoted price. Faced with a no-slippage claim, read the execution policy and check which entity it covers."
+  },
+  {
+   "q": "How Do You Measure Slippage On MT4 And MT5?",
+   "a": "Compare the fill price with the price you requested. The History or Account History tab shows the fill price, and the Journal helps you match the processing time. For a Buy, use the Ask as the reference, and for a Sell, the Bid. Log the difference after each trade, because the chart does not keep the exact quote you clicked on."
+  },
+  {
+   "q": "Why Does Take Profit Sometimes Fill Better Than Its Level?",
+   "a": "That can be positive slippage. In a hypothetical example, a one-lot EURUSD Buy with a take profit at 1.07260 fills at 1.07265 and earns an extra $5. A stop loss at 1.07260 that fills at 1.07255 loses an extra $5. Record both positive and negative slippage to judge your execution fairly."
+  },
+  {
+   "q": "Is Slippage A Fee The Broker Charges?",
+   "a": "No, it is not a separate fee line like commission. The difference is already inside the fill price and affects profit or loss directly, so fee reports understate the full cost of trading. Compare requested and fill prices yourself across account types."
+  },
+  {
+   "q": "Is A Requote The Same As Slippage?",
+   "a": "Not quite. A requote happens before the order fills, when the broker offers a new price for you to confirm under Instant Execution. Request Execution also has a confirmation step. Slippage means the order has already filled away from the requested price. Market Execution has no requotes, so check the Execution line to tell the two apart."
+  }
+ ],
+ "related": [
+  "average-entry-price-crypto-futures-formula",
+  "okx-funding-rate-schedule-formula",
+  "sideways-market-forex-spot-range-trade"
+ ],
+ "alternates": {
+  "vi": "/vi/truot-gia-la-gi-slippage-forex",
+  "en": "/en/slippage-in-forex-how-to-reduce"
+ },
+ "blocks": [
+  "faq",
+  "table",
+  "top-brokers"
+ ],
+ "source": "https://backcom.io/en/slippage-in-forex-how-to-reduce",
+ "listReadingMinutes": 13,
+ "images": [
+  "/assets/img/posts/media/2026/11/what-is-slippage-requested-vs-fill-price.webp",
+  "/assets/img/posts/media/2026/11/why-orders-slip-forex-causes.webp",
+  "/assets/img/posts/media/2026/11/execution-mode-requote-vs-slippage.webp",
+  "/assets/img/posts/media/2026/11/xauusd-slippage-cost-10-lot-scenarios.webp",
+  "/assets/img/posts/uploads/2026/01/exness.webp",
+  "/assets/img/posts/uploads/2025/12/xm.webp",
+  "/assets/img/posts/uploads/2025/05/hfm.webp",
+  "/assets/img/posts/uploads/2026/03/idQAXq_VIl_logos.webp",
+  "/assets/img/posts/uploads/2026/08/ICMarkets.webp",
+  "/assets/img/posts/uploads/2026/04/vtmarkets.webp",
+  "/assets/img/posts/uploads/2026/04/ec-markets.webp",
+  "/assets/img/posts/uploads/2025/12/ultima.webp"
+ ]
+}

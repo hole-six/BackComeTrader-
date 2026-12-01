@@ -1,0 +1,187 @@
+[
+ {
+  "component": "CountUp",
+  "chunk": [
+   "/_next/static/chunks/3oydny16h041t.js",
+   "/_next/static/chunks/34ns1_wdcmu68.js",
+   "/_next/static/chunks/3zpv-smfm7y5p.js",
+   "/_next/static/chunks/3uav081ov7jhd.js",
+   "/_next/static/chunks/0mq4pou7nkrw4.js",
+   "/_next/static/chunks/0lndga4314193.js",
+   "/_next/static/chunks/42ujrnudpb9f-.js"
+  ],
+  "props": {
+   "value": "$18.4"
+  }
+ },
+ {
+  "component": "BrokerPageClient",
+  "chunk": [
+   "/_next/static/chunks/3oydny16h041t.js",
+   "/_next/static/chunks/34ns1_wdcmu68.js",
+   "/_next/static/chunks/3zpv-smfm7y5p.js",
+   "/_next/static/chunks/3uav081ov7jhd.js",
+   "/_next/static/chunks/0mq4pou7nkrw4.js",
+   "/_next/static/chunks/0lndga4314193.js",
+   "/_next/static/chunks/42ujrnudpb9f-.js"
+  ],
+  "props": {
+   "locale": "en"
+  }
+ },
+ {
+  "component": "RebateCalc",
+  "chunk": [
+   "/_next/static/chunks/3oydny16h041t.js",
+   "/_next/static/chunks/34ns1_wdcmu68.js",
+   "/_next/static/chunks/3zpv-smfm7y5p.js",
+   "/_next/static/chunks/3uav081ov7jhd.js",
+   "/_next/static/chunks/0mq4pou7nkrw4.js",
+   "/_next/static/chunks/0lndga4314193.js",
+   "/_next/static/chunks/42ujrnudpb9f-.js"
+  ],
+  "props": {
+   "kind": "forex",
+   "tiers": [
+    {
+     "key": "standard",
+     "label": "Standard",
+     "hue": "#8dff08",
+     "icon": "[svg]",
+     "art": "$undefined"
+    },
+    {
+     "key": "pro",
+     "label": "Pro",
+     "hue": "#4f9dff",
+     "icon": "[svg]",
+     "art": "$undefined"
+    },
+    {
+     "key": "classic",
+     "label": "Classic",
+     "hue": "#8dff08",
+     "icon": "[svg]",
+     "art": "$undefined"
+    },
+    {
+     "key": "edge",
+     "label": "Edge",
+     "hue": "#9aa3ad",
+     "icon": "[svg]",
+     "art": "$undefined"
+    }
+   ],
+   "rows": [
+    {
+     "symbol": "XAUUSD",
+     "label": "Gold (XAU/USD)",
+     "cells": {
+      "edge": 1.6,
+      "classic": 3.2,
+      "pro": 8,
+      "standard": 18.4
+     }
+    },
+    {
+     "symbol": "XAGUSD",
+     "label": "Silver (XAG/USD)",
+     "cells": {
+      "edge": 1.6,
+      "classic": 3.2,
+      "pro": 8,
+      "standard": 18.4
+     }
+    },
+    {
+     "symbol": "FX_ALL",
+     "label": "Forex (all pairs)",
+     "cells": {
+      "edge": 1.6,
+      "classic": 3.2,
+      "pro": 1.6,
+      "standard": 12
+     }
+    },
+    {
+     "symbol": "INDICES",
+     "label": "Indices",
+     "cells": {
+      "edge": 1.2,
+      "classic": 1.2,
+      "pro": 1.2,
+      "standard": 1.2
+     }
+    },
+    {
+     "symbol": "OIL",
+     "label": "Oil",
+     "cells": {
+      "edge": 1.2,
+      "classic": 1.2,
+      "pro": 1.2,
+      "standard": 1.2
+     }
+    },
+    {
+     "symbol": "CRYPTO_ALL",
+     "label": "Crypto (all symbols)",
+     "cells": {
+      "edge": 1.2,
+      "classic": 1.2,
+      "pro": 1.2,
+      "standard": 1.2
+     }
+    }
+   ],
+   "tier": "standard",
+   "symbol": "XAUUSD",
+   "s": {
+    "tier": "Account type",
+    "symbol": "Symbol",
+    "lots": "Lots per month",
+    "quick": "Quick pick",
+    "result": "You get back",
+    "month": "/ month",
+    "year": "a year",
+    "perLot": "/lot",
+    "cmp": "By account type",
+    "none": "This symbol isn’t offered on the selected account type — pick another one.",
+    "note": "Estimate based on the table above; actual rebates follow your closed volume.",
+    "risk": "A rebate lowers the cost of each trade; it does not turn a losing strategy into a winning one."
+   },
+   "cta": {
+    "href": "https://go.backcom.io/tmgm-standard?utm_source=web-en&utm_medium=broker_popup&utm_campaign=broker-tmgm",
+    "label": "Get Rebate Now",
+    "target": "_blank",
+    "rel": "nofollow noopener sponsored"
+   }
+  }
+ },
+ {
+  "component": "BlogRating",
+  "chunk": [
+   "/_next/static/chunks/3oydny16h041t.js",
+   "/_next/static/chunks/34ns1_wdcmu68.js",
+   "/_next/static/chunks/3zpv-smfm7y5p.js",
+   "/_next/static/chunks/3uav081ov7jhd.js",
+   "/_next/static/chunks/0mq4pou7nkrw4.js",
+   "/_next/static/chunks/0lndga4314193.js",
+   "/_next/static/chunks/42ujrnudpb9f-.js"
+  ],
+  "props": {
+   "id": "/vi/broker/tmgm",
+   "score": 0,
+   "count": 0,
+   "locale": "en",
+   "size": 22,
+   "initial": {
+    "count": 0,
+    "sum": 0
+   },
+   "ariaLabel": "Rate TMGM",
+   "stack": true,
+   "tx": "$undefined"
+  }
+ }
+]

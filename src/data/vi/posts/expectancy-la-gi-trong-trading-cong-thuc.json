@@ -1,0 +1,160 @@
+{
+ "slug": "expectancy-la-gi-trong-trading-cong-thuc",
+ "lang": "vi",
+ "url": "/vi/expectancy-la-gi-trong-trading-cong-thuc",
+ "title": "Expectancy Là Gì Trong Trading? Công Thức Kỳ Vọng Lợi Nhuận Từ Tỷ Lệ Thắng Và R:R",
+ "seoTitle": "Expectancy Là Gì Trong Trading? Công Thức Và Cách Tính",
+ "description": "Expectancy là gì trong trading? Công thức expectancy từ tỷ lệ thắng và risk reward, ví dụ 30 lệnh và cách tính expectancy từ nhật ký giao dịch.",
+ "excerpt": "Giải thích kỳ vọng lợi nhuận mỗi lệnh bằng ví dụ có số: công thức, bảng theo tỷ…",
+ "category": "kien-thuc",
+ "categoryName": "Kiến Thức Cơ Bản",
+ "categories": [
+  "kien-thuc",
+  "forex"
+ ],
+ "tags": [
+  "Forex"
+ ],
+ "author": "backcom",
+ "reviewer": "jack",
+ "published": "2026-11-21",
+ "updated": "2026-11-21",
+ "publishedAt": "2026-11-21T00:00:00+00:00",
+ "updatedAt": "2026-11-21T01:20:06+00:00",
+ "readingMinutes": 14,
+ "cover": "/assets/img/posts/media/2026/11/expectancy-la-gi-trong-trading-thumbnail.webp",
+ "coverAlt": "Expectancy là gì trong trading: cán cân kính xanh chanh đựng xu vàng trên bệ đá đen",
+ "coverCard": "/assets/img/posts/media/2026/11/expectancy-la-gi-trong-trading-thumbnail-card.webp",
+ "summaryLabel": "Tóm tắt",
+ "summary": "Expectancy là mức lãi hoặc lỗ trung bình mỗi lệnh của hệ thống sau nhiều lần lặp lại, bằng tỷ lệ thắng nhân lãi trung bình trừ tỷ lệ thua nhân lỗ trung bình. Hệ thống thắng 40%, lãi trung bình 150 USD, lỗ 50 USD vẫn có expectancy +30 USD mỗi lệnh, còn hệ thống thắng 65% mà lệnh thua gấp đôi lệnh thắng lại mất 2 USD mỗi lệnh.",
+ "toc": [
+  {
+   "id": "expectancy_la_gi_trong_trading_ky_vong_toan_hoc_trong_trading_noi_len_dieu_gi",
+   "text": "Expectancy Là Gì Trong Trading? Kỳ Vọng Toán Học Trong Trading Nói Lên Điều Gì?",
+   "level": 2
+  },
+  {
+   "id": "cong_thuc_expectancy_tu_ty_le_thang_va_risk_reward",
+   "text": "Công Thức Expectancy Từ Tỷ Lệ Thắng Và Risk Reward",
+   "level": 2
+  },
+  {
+   "id": "tinh_expectancy_tu_nhat_ky_giao_dich_qua_30_lenh_mau",
+   "text": "Tính Expectancy Từ Nhật Ký Giao Dịch Qua 30 Lệnh Mẫu",
+   "level": 2
+  },
+  {
+   "id": "expectancy_theo_r-multiple_vi_sao_tinh_bang_r_de_so_sanh_hon",
+   "text": "Expectancy Theo R-Multiple: Vì Sao Tính Bằng R Dễ So Sánh Hơn",
+   "level": 2
+  },
+  {
+   "id": "ty_le_thang_bao_nhieu_la_du_bang_expectancy_theo_win_rate_va_rr",
+   "text": "Tỷ Lệ Thắng Bao Nhiêu Là Đủ? Bảng Expectancy Theo Win Rate Và R:R",
+   "level": 2
+  },
+  {
+   "id": "chi_phi_giao_dich_an_vao_expectancy_nhu_the_nao",
+   "text": "Chi Phí Giao Dịch Ăn Vào Expectancy Như Thế Nào",
+   "level": 2
+  },
+  {
+   "id": "bao_nhieu_lenh_thi_expectancy_dang_tin_sai_so_cua_mau_nho",
+   "text": "Bao Nhiêu Lệnh Thì Expectancy Đáng Tin? Sai Số Của Mẫu Nhỏ",
+   "level": 2
+  },
+  {
+   "id": "4_sai_lam_thuong_gap_khi_tinh_expectancy",
+   "text": "4 Sai Lầm Thường Gặp Khi Tính Expectancy",
+   "level": 2
+  },
+  {
+   "id": "cau_hoi_thuong_gap_ve_expectancy_trong_trading",
+   "text": "Câu Hỏi Thường Gặp Về Expectancy Trong Trading",
+   "level": 2
+  },
+  {
+   "id": "expectancy_bao_nhieu_thi_goi_la_tot",
+   "text": "Expectancy Bao Nhiêu Thì Gọi Là Tốt?",
+   "level": 3
+  },
+  {
+   "id": "ty_le_thang_thap_co_sao_khong",
+   "text": "Tỷ Lệ Thắng Thấp Có Sao Không?",
+   "level": 3
+  },
+  {
+   "id": "nen_tinh_expectancy_bang_usd_hay_bang_r",
+   "text": "Nên Tính Expectancy Bằng USD Hay Bằng R?",
+   "level": 3
+  },
+  {
+   "id": "can_bao_nhieu_lenh_de_tinh_expectancy",
+   "text": "Cần Bao Nhiêu Lệnh Để Tính Expectancy?",
+   "level": 3
+  },
+  {
+   "id": "expectancy_co_thay_doi_theo_thi_truong_khong",
+   "text": "Expectancy Có Thay Đổi Theo Thị Trường Không?",
+   "level": 3
+  },
+  {
+   "id": "ket_luan_dung_expectancy_de_danh_gia_he_thong_khong_chi_nhin_ty_le_thang",
+   "text": "Kết Luận: Dùng Expectancy Để Đánh Giá Hệ Thống, Không Chỉ Nhìn Tỷ Lệ Thắng",
+   "level": 2
+  }
+ ],
+ "html": "<p>Một hệ thống thắng 65% số lệnh vẫn có thể làm tài khoản teo dần, trong khi hệ thống chỉ thắng 35% lại tăng đều qua từng tháng. <strong>Expectancy là gì trong trading</strong> chính là câu hỏi giải thích hiện tượng này: con số cho biết mỗi lệnh, tính trung bình sau nhiều lần lặp lại, kiếm thêm hay làm mất đi bao nhiêu tiền.</p>\n<p>Con số này còn gọi là <strong>kỳ vọng toán học trong trading</strong>, được tính từ tỷ lệ thắng, lãi trung bình và lỗ trung bình. Trader chỉ nhìn tỷ lệ thắng thường kết luận sai về chiến lược của mình, vì tỷ lệ thắng mới là một nửa của phép tính.</p>\n<p>Trong bài viết này, BackComTrader sẽ giải thích công thức expectancy, tính thử bằng các ví dụ có số, hướng dẫn tính từ nhật ký giao dịch và chỉ ra khi nào con số đó đáng tin.</p>\n<h2 id=\"expectancy_la_gi_trong_trading_ky_vong_toan_hoc_trong_trading_noi_len_dieu_gi\">Expectancy Là Gì Trong Trading? Kỳ Vọng Toán Học Trong Trading Nói Lên Điều Gì?</h2>\n<p><strong>Expectancy</strong> là mức lãi hoặc lỗ trung bình mà một lệnh của hệ thống giao dịch mang lại sau một số lượng lớn lệnh, tính bằng tiền hoặc bằng bội số rủi ro R. Expectancy dương nghĩa là về lâu dài mỗi lệnh có lãi, còn expectancy âm nghĩa là càng giao dịch nhiều thì càng mất tiền.</p>\n<p>Khái niệm này là ứng dụng trực tiếp của giá trị kỳ vọng trong xác suất, tức trung bình của mọi kết quả có thể xảy ra, mỗi kết quả nhân với xác suất của nó. Định nghĩa gốc có thể đọc tại <a href=\"https://vi.wikipedia.org/wiki/Gi%C3%A1_tr%E1%BB%8B_k%E1%BB%B3_v%E1%BB%8Dng\">trang giá trị kỳ vọng trên Wikipedia</a>.</p>\n<p>Điểm cần hiểu là expectancy là con số của <strong>hệ thống</strong>, không phải của một lệnh. Một lệnh đơn lẻ vẫn có thể thắng hoặc thua bất kể expectancy dương hay âm.</p>\n<p>Ba thông số làm nên expectancy:</p>\n<ul><li><strong>Tỷ lệ thắng:</strong> phần trăm số lệnh đóng có lãi trên tổng số lệnh.</li><li><strong>Lãi trung bình:</strong> tổng tiền lãi chia cho số lệnh thắng.</li><li><strong>Lỗ trung bình:</strong> tổng tiền lỗ chia cho số lệnh thua, lấy giá trị dương.</li></ul>\n<p>Thiếu một trong ba thì chưa tính được, nên chỉ khoe tỷ lệ thắng hoặc chỉ khoe risk reward chưa nói được chiến lược có lãi hay không.</p>\n<h2 id=\"cong_thuc_expectancy_tu_ty_le_thang_va_risk_reward\">Công Thức Expectancy Từ Tỷ Lệ Thắng Và Risk Reward</h2>\n<figure><img src=\"/assets/img/posts/media/2026/11/cong-thuc-expectancy-ty-le-thang-risk-reward.webp\" alt=\"Expectancy là gì trong trading, công thức từ tỷ lệ thắng và risk reward: hệ thống A thắng 40% lãi +30 USD mỗi lệnh, hệ thống B thắng 65% lỗ 2 USD mỗi lệnh\" width=\"1920\" height=\"1080\" loading=\"lazy\" decoding=\"async\"><figcaption>Công Thức Expectancy Từ Tỷ Lệ Thắng Và Risk Reward</figcaption></figure>\n<p><strong>Công thức expectancy</strong> của một lệnh trung bình là tỷ lệ thắng nhân lãi trung bình, trừ đi tỷ lệ thua nhân lỗ trung bình, trong đó tỷ lệ thua bằng 1 trừ tỷ lệ thắng.</p>\n<blockquote><p><strong>Expectancy = (Tỷ lệ thắng × Lãi trung bình) − (Tỷ lệ thua × Lỗ trung bình)</strong></p>\n</blockquote>\n<p>Hệ thống A thắng 40% số lệnh, lãi trung bình 150 USD, lỗ trung bình 50 USD. Phép tính là 0,40 × 150 = 60 và 0,60 × 50 = 30, nên expectancy bằng 60 − 30 = <strong>+30 USD mỗi lệnh</strong>. Dù trader thua tới 60% số lệnh, hệ thống vẫn có lãi vì mỗi lệnh thắng lớn gấp ba lệnh thua.</p>\n<p>Hệ thống B ngược lại: thắng 65%, lãi trung bình 40 USD, lỗ trung bình 80 USD. Ta có 0,65 × 40 = 26 và 0,35 × 80 = 28, nên expectancy bằng <strong>−2 USD mỗi lệnh</strong>. Tỷ lệ thắng cao hơn nhưng trader vẫn mất tiền, vì lệnh thua lớn gấp đôi lệnh thắng.</p>\n<div data-block=\"table\"><table><thead><tr><th>Thông số</th><th>Hệ thống A</th><th>Hệ thống B</th></tr></thead><tbody><tr><td>Tỷ lệ thắng</td><td>40%</td><td>65%</td></tr><tr><td>Lãi trung bình</td><td>150 USD</td><td>40 USD</td></tr><tr><td>Lỗ trung bình</td><td>50 USD</td><td>80 USD</td></tr><tr><td>Lãi trung bình ÷ lỗ trung bình</td><td>3,0</td><td>0,5</td></tr><tr><td>Expectancy mỗi lệnh</td><td>+30 USD</td><td>−2 USD</td></tr></tbody></table>\n</div>\n<p><strong>Số liệu chỉ mang tính minh họa phép tính, không phải kết quả của một chiến lược cụ thể.</strong></p>\n<p>Khi quy mọi lệnh về rủi ro 1R, lỗ trung bình bằng 1R còn lãi trung bình bằng RR, nên công thức rút gọn thành:</p>\n<blockquote><p><strong>Expectancy (R) = Tỷ lệ thắng × RR − Tỷ lệ thua</strong></p>\n</blockquote>\n<p>Với hệ thống A, kết quả là 0,40 × 3 − 0,60 = <strong>+0,6R</strong>. Mỗi lệnh kỳ vọng thu về 0,6 lần số tiền rủi ro, và với R bằng 50 USD thì đó đúng là 30 USD ở trên. Bài về <a href=\"/vi/risk-reward-la-gi-ty-le-thang-hoa-von\">risk reward là gì và tỷ lệ 1:2 cần thắng bao nhiêu lệnh</a> đi sâu vào phần hòa vốn, còn bài này ghép nó với tỷ lệ thắng để ra một con số duy nhất.</p>\n<h2 id=\"tinh_expectancy_tu_nhat_ky_giao_dich_qua_30_lenh_mau\">Tính Expectancy Từ Nhật Ký Giao Dịch Qua 30 Lệnh Mẫu</h2>\n<figure><img src=\"/assets/img/posts/media/2026/11/tinh-expectancy-tu-nhat-ky-giao-dich-30-lenh-mau.webp\" alt=\"Tính expectancy từ nhật ký giao dịch: 30 lệnh, 13 thắng, 17 thua, tỷ lệ thắng 43,3%, expectancy +32,3 USD mỗi lệnh\" width=\"1920\" height=\"1080\" loading=\"lazy\" decoding=\"async\"><figcaption>Tính Expectancy Từ Nhật Ký Giao Dịch Qua 30 Lệnh Mẫu</figcaption></figure>\n<p><strong>Tính expectancy từ nhật ký giao dịch</strong> cần số liệu thật của từng lệnh đã đóng, không dùng ước chừng theo cảm giác. Mẫu 12 cột ở bài <a href=\"/vi/nhat-ky-giao-dich-trading-journal\">nhật ký giao dịch</a> đã có cột kết quả mỗi lệnh, chỉ cần thêm một cột kết quả theo R nếu trader muốn tính ở bước sau.</p>\n<p>Quy trình gồm năm bước:</p>\n<ol><li><strong>Lọc lệnh cùng một chiến lược:</strong> không trộn lệnh của hai phương pháp, vì mỗi phương pháp có expectancy riêng.</li><li><strong>Ghi kết quả ròng mỗi lệnh:</strong> số đã trừ spread, hoa hồng và swap.</li><li><strong>Chia hai nhóm:</strong> lệnh có lãi và lệnh lỗ, còn lệnh hòa vốn xếp vào nhóm lỗ với giá trị bằng 0.</li><li><strong>Tính ba thông số:</strong> tỷ lệ thắng, lãi trung bình, lỗ trung bình.</li><li><strong>Áp công thức và ghi ngày tính:</strong> để so sánh với kỳ sau.</li></ol>\n<p>Giả sử 30 lệnh gần nhất của một chiến lược có 13 lệnh thắng và 17 lệnh thua. Tổng lãi nhóm thắng là 1.820 USD, tổng lỗ nhóm thua là 850 USD.</p>\n<div data-block=\"table\"><table><thead><tr><th>Chỉ số</th><th>Cách tính</th><th>Kết quả</th></tr></thead><tbody><tr><td>Tỷ lệ thắng</td><td>13 ÷ 30</td><td>43,3%</td></tr><tr><td>Lãi trung bình</td><td>1.820 ÷ 13</td><td>140 USD</td></tr><tr><td>Lỗ trung bình</td><td>850 ÷ 17</td><td>50 USD</td></tr><tr><td>Expectancy</td><td>(0,433 × 140) − (0,567 × 50)</td><td>+32,3 USD mỗi lệnh</td></tr></tbody></table>\n</div>\n<p><strong>Số liệu minh họa phép tính, nhật ký thật của trader sẽ cho kết quả khác.</strong></p>\n<p>Có một cách kiểm tra chéo nhanh hơn: expectancy bằng tổng lãi trừ tổng lỗ rồi chia cho số lệnh, tức (1.820 − 850) ÷ 30 = 32,3 USD, khớp với bảng. Nếu mỗi lệnh đang ghi bằng pip, bài <a href=\"/vi/cong-thuc-tinh-loi-nhuan-forex-moi-nhat\">công thức tính lợi nhuận forex theo pip và lot</a> giúp đổi sang tiền trước khi đưa vào nhật ký.</p>\n<h2 id=\"expectancy_theo_r-multiple_vi_sao_tinh_bang_r_de_so_sanh_hon\">Expectancy Theo R-Multiple: Vì Sao Tính Bằng R Dễ So Sánh Hơn</h2>\n<p><strong>R-multiple</strong> là kết quả của một lệnh chia cho số tiền rủi ro ban đầu của chính lệnh đó, tức khoảng cách tới stop loss quy ra tiền. Lệnh rủi ro 50 USD và đóng lãi 150 USD là +3R, lệnh đóng lỗ đúng stop loss là −1R. Cách đo này được <a href=\"https://vantharpinstitute.com/glossary/expectancy\">Van Tharp</a> phổ biến trong cộng đồng trader.</p>\n<p>Tính theo R có hai lợi thế:</p>\n<ul><li><strong>So sánh được giữa các thời kỳ và các cặp tiền:</strong> vốn tăng từ 1.000 lên 5.000 USD hay lệnh vàng với lệnh EURUSD đều quy về bội số của rủi ro.</li><li><strong>Gắn trực tiếp với quản lý vốn:</strong> trader rủi ro 1% vốn mỗi lệnh và có expectancy 0,65R thì kỳ vọng thêm khoảng 0,65% vốn cho mỗi lệnh, trước khi tính biến động.</li></ul>\n<blockquote><p><strong>Expectancy (R) = Trung bình cộng R-multiple của mọi lệnh</strong></p>\n</blockquote>\n<p>Với 30 lệnh mẫu ở trên, mỗi lệnh thắng trung bình +2,8R (140 ÷ 50) và mỗi lệnh thua −1R. Kết quả là (13 × 2,8 − 17 × 1) ÷ 30 = 19,4 ÷ 30 = <strong>+0,65R</strong>, tương ứng 32,3 USD khi R bằng 50 USD.</p>\n<p>Cách này chỉ đúng khi R ổn định giữa các lệnh. Quy tắc <a href=\"/vi/quan-ly-von-forex-va-cach-tinh-lot\">rủi ro 1% mỗi lệnh</a> và <a href=\"/vi/tools/position-size-calculator\">công cụ tính khối lượng lệnh</a> giúp giữ R cố định, còn nếu R dao động từ 0,5% tới 3% vốn thì expectancy tính ra sẽ bị méo.</p>\n<h2 id=\"ty_le_thang_bao_nhieu_la_du_bang_expectancy_theo_win_rate_va_rr\">Tỷ Lệ Thắng Bao Nhiêu Là Đủ? Bảng Expectancy Theo Win Rate Và R:R</h2>\n<figure><img src=\"/assets/img/posts/media/2026/11/bang-expectancy-theo-win-rate-va-rr.webp\" alt=\"Bảng expectancy theo win rate và R:R: tỷ lệ thắng 30% đến 60% với RR 1:1, 1:2, 1:3, ô âm đỏ, ô dương xanh chanh\" width=\"1920\" height=\"1080\" loading=\"lazy\" decoding=\"async\"><figcaption>Tỷ Lệ Thắng Bao Nhiêu Là Đủ? Bảng Expectancy Theo Win Rate Và R:R</figcaption></figure>\n<p><strong>Tỷ lệ thắng hòa vốn</strong> là mức tỷ lệ thắng mà tại đó expectancy bằng 0, và nó chỉ phụ thuộc vào RR. Với RR 1:1 cần thắng 50%, RR 1:2 cần 33,3%, RR 1:3 cần 25%.</p>\n<blockquote><p><strong>Tỷ lệ thắng hòa vốn = 1 ÷ (1 + RR)</strong></p>\n</blockquote>\n<p>Bảng dưới tính expectancy theo đơn vị R mỗi lệnh cho các cặp tỷ lệ thắng và RR phổ biến.</p>\n<div data-block=\"table\"><table><thead><tr><th>Tỷ lệ thắng</th><th>RR 1:1</th><th>RR 1:2</th><th>RR 1:3</th></tr></thead><tbody><tr><td>30%</td><td>−0,40R</td><td>−0,10R</td><td>+0,20R</td></tr><tr><td>40%</td><td>−0,20R</td><td>+0,20R</td><td>+0,60R</td></tr><tr><td>50%</td><td>0,00R</td><td>+0,50R</td><td>+1,00R</td></tr><tr><td>60%</td><td>+0,20R</td><td>+0,80R</td><td>+1,40R</td></tr></tbody></table>\n</div>\n<p><strong>Tính theo công thức tỷ lệ thắng × RR − tỷ lệ thua, chưa trừ chi phí giao dịch, mang tính minh họa phép tính.</strong></p>\n<p>Cách đọc bảng:</p>\n<ul><li><strong>Cột RR 1:1:</strong> chỉ dương khi tỷ lệ thắng vượt 50%.</li><li><strong>Hàng 30%:</strong> chỉ dương ở RR 1:3, vì mức hòa vốn của RR 1:2 là 33,3%.</li><li><strong>Hàng 40%:</strong> đổi từ −0,20R sang +0,20R khi RR tăng từ 1:1 lên 1:2.</li></ul>\n<p>Hệ quả cần nhớ là RR và tỷ lệ thắng không độc lập. Trader dời take profit xa hơn để nâng RR thường thấy giá chạm mục tiêu ít hơn, nên tỷ lệ thắng giảm theo. Vì vậy cần đo lại expectancy bằng dữ liệu thật sau mỗi lần đổi cách chốt lời.</p>\n<h2 id=\"chi_phi_giao_dich_an_vao_expectancy_nhu_the_nao\">Chi Phí Giao Dịch Ăn Vào Expectancy Như Thế Nào</h2>\n<p>Spread, hoa hồng và swap là khoản trừ cố định trên mỗi lệnh, nên chúng kéo expectancy xuống trực tiếp, bất kể lệnh đó thắng hay thua.</p>\n<blockquote><p><strong>Expectancy sau chi phí = Expectancy trước chi phí − Chi phí ròng mỗi lệnh</strong></p>\n</blockquote>\n<p>Giả sử một hệ thống scalping có expectancy trước chi phí là +10 USD mỗi lệnh. Tùy chi phí trung bình, kết quả thay đổi như sau:</p>\n<ul><li><strong>Chi phí 4 USD mỗi lệnh:</strong> expectancy còn +6 USD, chi phí nuốt 40% lợi thế.</li><li><strong>Chi phí 7 USD mỗi lệnh:</strong> expectancy còn +3 USD.</li><li><strong>Chi phí 10 USD mỗi lệnh:</strong> expectancy bằng 0, hệ thống không còn lợi thế.</li></ul>\n<p>Biên lợi thế càng mỏng thì chi phí càng quan trọng, nên hệ thống vào nhiều lệnh ngắn nhạy với chi phí hơn hệ thống giữ lệnh dài, và bài <a href=\"/vi/overtrading-la-gi-dau-hieu-cach-tranh\">overtrading là gì</a> tính cả phí vào việc đặt trần số lệnh mỗi ngày.</p>\n<p>Chương trình hoàn phí qua đối tác IB trả lại cho trader một phần hoa hồng mà sàn trả cho đối tác theo mỗi lot, nên chi phí ròng mỗi lệnh thấp hơn. Với giả định hoàn phí giảm chi phí từ 4 USD xuống 3 USD, expectancy của ví dụ trên tăng từ 6 lên 7 USD mỗi lệnh. Hoàn phí chỉ là khoản giảm chi phí, không biến hệ thống có expectancy âm thành dương, và không phải lý do để mở thêm lệnh.</p>\n<p>Mức hoàn thật của từng sàn nằm ở <a href=\"/vi/broker\">trang so sánh sàn forex</a>. BackComTrader là đối tác giới thiệu (IB/affiliate) độc lập của các sàn được liệt kê, khoản hoàn phí trích từ hoa hồng sàn trả cho đối tác, chi tiết tại <a href=\"/vi/risk-disclaimer\">tuyên bố rủi ro</a>.</p>\n<h2 id=\"bao_nhieu_lenh_thi_expectancy_dang_tin_sai_so_cua_mau_nho\">Bao Nhiêu Lệnh Thì Expectancy Đáng Tin? Sai Số Của Mẫu Nhỏ</h2>\n<figure><img src=\"/assets/img/posts/media/2026/11/bao-nhieu-lenh-thi-expectancy-dang-tin-sai-so-mau-nho.webp\" alt=\"Bao nhiêu lệnh thì expectancy đáng tin: khoảng tỷ lệ thắng thật thu hẹp từ 32%–68% (30 lệnh) còn 43%–57% (200 lệnh)\" width=\"1920\" height=\"1080\" loading=\"lazy\" decoding=\"async\"><figcaption>Bao Nhiêu Lệnh Thì Expectancy Đáng Tin? Sai Số Của Mẫu Nhỏ</figcaption></figure>\n<p>Expectancy đo từ một mẫu nên luôn có sai số, và mẫu càng nhỏ thì sai số càng lớn. Sai số chuẩn của tỷ lệ thắng tính bằng căn bậc hai của p × (1 − p) chia cho n, trong đó p là tỷ lệ thắng và n là số lệnh.</p>\n<blockquote><p><strong>Sai số chuẩn = √(p × (1 − p) ÷ n)</strong></p>\n</blockquote>\n<p>Với p bằng 50%, khoảng tin cậy 95% xấp xỉ bằng ±1,96 lần sai số chuẩn, và bảng dưới cho thấy khoảng đó thu hẹp theo số lệnh.</p>\n<div data-block=\"table\"><table><thead><tr><th>Số lệnh đã đo</th><th>Sai số chuẩn</th><th>Tỷ lệ thắng thật có thể nằm trong khoảng</th></tr></thead><tbody><tr><td>30 lệnh</td><td>9,1 điểm phần trăm</td><td>32% – 68%</td></tr><tr><td>100 lệnh</td><td>5,0 điểm phần trăm</td><td>40% – 60%</td></tr><tr><td>200 lệnh</td><td>3,5 điểm phần trăm</td><td>43% – 57%</td></tr></tbody></table>\n</div>\n<p><strong>Công thức xấp xỉ phân phối chuẩn, chỉ để minh họa độ lớn của sai số.</strong></p>\n<p>Bảng này chỉ đo tỷ lệ thắng, trong khi expectancy còn phụ thuộc độ phân tán của lãi và lỗ, nên mức +32,3 USD của 30 lệnh mẫu mới chỉ là điểm xuất phát. Muốn tin hơn, trader cần vài trăm lệnh, hoặc chạy <a href=\"/vi/backtest-la-gi-backtest-ea-mt5\">backtest trên dữ liệu đủ dài</a> rồi kiểm lại bằng tài khoản demo hoặc vốn nhỏ.</p>\n<p>Expectancy dương cũng không loại bỏ chuỗi thua. Với tỷ lệ thắng 40%, xác suất 5 lệnh liên tiếp đều thua là 0,6 mũ 5, tức khoảng 7,8%, nên sau vài trăm lệnh gặp chuỗi như vậy là chuyện bình thường. Độ sâu của chuỗi thua được đo ở bài <a href=\"/vi/drawdown-la-gi-cach-tinh-drawdown\">drawdown là gì</a>.</p>\n<h2 id=\"4_sai_lam_thuong_gap_khi_tinh_expectancy\">4 Sai Lầm Thường Gặp Khi Tính Expectancy</h2>\n<p><strong>1. Trộn nhiều chiến lược vào một phép tính</strong></p>\n<p>Lệnh theo xu hướng và lệnh đảo chiều có tỷ lệ thắng và RR khác hẳn nhau. Trộn chung sẽ ra một con số không mô tả hệ thống nào, nên mỗi setup cần một dòng expectancy riêng.</p>\n<p><strong>2. Bỏ lệnh vi phạm kế hoạch khỏi mẫu</strong></p>\n<p>Loại các lệnh vào sai kế hoạch làm expectancy đẹp lên một cách giả tạo. Cách tốt hơn là tính hai con số, một cho lệnh đúng kế hoạch và một cho toàn bộ lệnh, vì chênh lệch giữa chúng chính là chi phí của việc thiếu kỷ luật.</p>\n<p><strong>3. Để một lệnh ngoại lai kéo cả trung bình</strong></p>\n<p>Một lệnh +20R trong mẫu 40 lệnh có thể làm expectancy dương dù 39 lệnh còn lại không có lãi. Trader nên tính thêm expectancy sau khi bỏ lệnh lớn nhất, nếu kết quả xuống gần 0 thì lợi thế chưa vững.</p>\n<p><strong>4. Đổi mức rủi ro giữa các lệnh</strong></p>\n<p>Khi R lúc 0,5% lúc 3% vốn, trung bình R-multiple không còn phản ánh tiền thật. Hãy đặt stop loss theo <a href=\"/vi/stop-loss-la-gi-cach-dat-cat-lo\">điểm vô hiệu hóa của kịch bản</a> và tính lot theo rủi ro cố định.</p>\n<h2 id=\"cau_hoi_thuong_gap_ve_expectancy_trong_trading\">Câu Hỏi Thường Gặp Về Expectancy Trong Trading</h2>\n<div data-block=\"faq\"><details open><summary><h3 id=\"expectancy_bao_nhieu_thi_goi_la_tot\">Expectancy Bao Nhiêu Thì Gọi Là Tốt?</h3>\n</summary><div data-role=\"answer\"><p>Không có ngưỡng chuẩn chung, nhưng điều kiện tối thiểu là expectancy <strong>dương sau chi phí</strong> trên một mẫu đủ lớn. Biên càng mỏng thì chi phí và sai số của mẫu càng dễ biến nó thành âm.</p>\n</div>\n</details>\n<details><summary><h3 id=\"ty_le_thang_thap_co_sao_khong\">Tỷ Lệ Thắng Thấp Có Sao Không?</h3>\n</summary><div data-role=\"answer\"><p>Không, nếu RR đủ lớn. Bảng ở trên cho thấy tỷ lệ thắng 30% với RR 1:3 vẫn có expectancy +0,20R. Cái giá là chuỗi thua dài, nên trader cần chịu được mặt tâm lý đó trước khi chọn kiểu hệ thống này.</p>\n</div>\n</details>\n<details><summary><h3 id=\"nen_tinh_expectancy_bang_usd_hay_bang_r\">Nên Tính Expectancy Bằng USD Hay Bằng R?</h3>\n</summary><div data-role=\"answer\"><p>Nên dùng R để so sánh giữa các thời kỳ và các cặp tiền, dùng USD khi cần ước lượng số tiền theo kỳ. Hai cách cho cùng kết luận khi mức rủi ro mỗi lệnh ổn định.</p>\n</div>\n</details>\n<details><summary><h3 id=\"can_bao_nhieu_lenh_de_tinh_expectancy\">Cần Bao Nhiêu Lệnh Để Tính Expectancy?</h3>\n</summary><div data-role=\"answer\"><p>Không có con số cố định, nhưng 30 lệnh cho sai số tỷ lệ thắng khoảng ±18 điểm phần trăm ở mức tin cậy 95%, còn 100 lệnh giảm xuống khoảng ±10 điểm. Càng nhiều lệnh càng tốt, miễn là cùng một chiến lược.</p>\n</div>\n</details>\n<details><summary><h3 id=\"expectancy_co_thay_doi_theo_thi_truong_khong\">Expectancy Có Thay Đổi Theo Thị Trường Không?</h3>\n</summary><div data-role=\"answer\"><p>Có. Hệ thống ăn xu hướng thường yếu đi khi thị trường đi ngang, nên trader nên tính lại định kỳ, chẳng hạn mỗi 50 lệnh mới, và ghi lại ngày tính.</p>\n</div>\n</details>\n</div>\n<h2 id=\"ket_luan_dung_expectancy_de_danh_gia_he_thong_khong_chi_nhin_ty_le_thang\">Kết Luận: Dùng Expectancy Để Đánh Giá Hệ Thống, Không Chỉ Nhìn Tỷ Lệ Thắng</h2>\n<p><strong>Expectancy</strong> hữu ích khi trader nhìn đồng thời ba yếu tố: tỷ lệ thắng, lãi lỗ trung bình và chi phí giao dịch. Một con số dương trên mẫu nhỏ chưa phải bằng chứng, vì sai số mẫu có thể lớn hơn chính lợi thế đang đo.</p>\n<p>Việc cần làm ngay gồm lọc 30 lệnh gần nhất của một chiến lược, tính ba thông số, áp công thức rồi ghi lại cùng ngày tính. Sau đó tiếp tục ghi nhật ký tới vài trăm lệnh trước khi tăng rủi ro. Nếu cần nền tảng cho phần tính lot và R, hãy bắt đầu từ bài <a href=\"/vi/quan-ly-von-forex-va-cach-tinh-lot\">quản lý vốn forex và quy tắc 1%</a>.</p>\n<blockquote><p><strong>Disclaimer:</strong> Nội dung được BackComTrader tổng hợp nhằm mục đích cung cấp thông tin và tham khảo, không phải lời khuyên đầu tư, khuyến nghị giao dịch hay tư vấn tài chính. Giao dịch forex và CFD có rủi ro cao, có thể mất toàn bộ vốn, các ví dụ số trong bài chỉ để minh họa phép tính.</p>\n</blockquote>\n<aside data-block=\"top-brokers\" aria-label=\"Top sàn Forex uy tín 2026\"><p data-role=\"badge\">★ Đề xuất</p>\n<p data-role=\"title\">Top sàn Forex uy tín 2026</p>\n<ul><li><a href=\"https://go.backcom.io/exness\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/01/exness.webp\" alt=\"Exness\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Exness</strong><span data-role=\"rating\">4.9</span><span data-role=\"label\">100% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://go.backcom.io/xm\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/12/xm.webp\" alt=\"XM\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>XM</strong><span data-role=\"rating\">4.8</span><span data-role=\"label\">90% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://go.backcom.io/hfm\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/05/hfm.webp\" alt=\"HFM\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>HFM</strong><span data-role=\"rating\">4.7</span><span data-role=\"label\">100% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://go.backcom.io/vantage\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/03/idQAXq_VIl_logos.webp\" alt=\"Vantage\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Vantage</strong><span data-role=\"rating\">4.6</span><span data-role=\"label\">100% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://ic.com/?camp=95095\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/08/ICMarkets.webp\" alt=\"IC Markets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>IC Markets</strong><span data-role=\"rating\">4.6</span><span data-role=\"label\">Hoàn phí $4 / lot</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://vtm.pro/la5-com/vi/0kpZyuRX\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/04/vtmarkets.webp\" alt=\"VTMarkets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>VTMarkets</strong><span data-role=\"rating\">4.5</span><span data-role=\"label\">100% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://go.backcom.io/ecmarkets\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/04/ec-markets.webp\" alt=\"ECMarkets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>ECMarkets</strong><span data-role=\"rating\">4.4</span><span data-role=\"label\">100% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://ultgo.com/la-com/ENGLISH/BX0KiiF3\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/12/ultima.webp\" alt=\"Ultima\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Ultima</strong><span data-role=\"rating\">4.4</span><span data-role=\"label\">100% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li></ul>\n</aside>",
+ "faq": [
+  {
+   "q": "Expectancy Bao Nhiêu Thì Gọi Là Tốt?",
+   "a": "Không có ngưỡng chuẩn chung, nhưng điều kiện tối thiểu là expectancy dương sau chi phí trên một mẫu đủ lớn. Biên càng mỏng thì chi phí và sai số của mẫu càng dễ biến nó thành âm."
+  },
+  {
+   "q": "Tỷ Lệ Thắng Thấp Có Sao Không?",
+   "a": "Không, nếu RR đủ lớn. Bảng ở trên cho thấy tỷ lệ thắng 30% với RR 1:3 vẫn có expectancy +0,20R. Cái giá là chuỗi thua dài, nên trader cần chịu được mặt tâm lý đó trước khi chọn kiểu hệ thống này."
+  },
+  {
+   "q": "Nên Tính Expectancy Bằng USD Hay Bằng R?",
+   "a": "Nên dùng R để so sánh giữa các thời kỳ và các cặp tiền, dùng USD khi cần ước lượng số tiền theo kỳ. Hai cách cho cùng kết luận khi mức rủi ro mỗi lệnh ổn định."
+  },
+  {
+   "q": "Cần Bao Nhiêu Lệnh Để Tính Expectancy?",
+   "a": "Không có con số cố định, nhưng 30 lệnh cho sai số tỷ lệ thắng khoảng ±18 điểm phần trăm ở mức tin cậy 95%, còn 100 lệnh giảm xuống khoảng ±10 điểm. Càng nhiều lệnh càng tốt, miễn là cùng một chiến lược."
+  },
+  {
+   "q": "Expectancy Có Thay Đổi Theo Thị Trường Không?",
+   "a": "Có. Hệ thống ăn xu hướng thường yếu đi khi thị trường đi ngang, nên trader nên tính lại định kỳ, chẳng hạn mỗi 50 lệnh mới, và ghi lại ngày tính."
+  }
+ ],
+ "related": [
+  "sideway-la-gi-thi-truong-di-ngang-forex",
+  "cach-tinh-lot-xm-theo-loai-tai-khoan",
+  "san-forex-cho-scalping-tieu-chi-chon"
+ ],
+ "alternates": {
+  "vi": "/vi/expectancy-la-gi-trong-trading-cong-thuc",
+  "en": "/en/what-is-expectancy-in-trading-formula"
+ },
+ "blocks": [
+  "faq",
+  "table",
+  "top-brokers"
+ ],
+ "source": "https://backcom.io/vi/expectancy-la-gi-trong-trading-cong-thuc",
+ "listReadingMinutes": 12,
+ "images": [
+  "/assets/img/posts/media/2026/11/cong-thuc-expectancy-ty-le-thang-risk-reward.webp",
+  "/assets/img/posts/media/2026/11/tinh-expectancy-tu-nhat-ky-giao-dich-30-lenh-mau.webp",
+  "/assets/img/posts/media/2026/11/bang-expectancy-theo-win-rate-va-rr.webp",
+  "/assets/img/posts/media/2026/11/bao-nhieu-lenh-thi-expectancy-dang-tin-sai-so-mau-nho.webp",
+  "/assets/img/posts/uploads/2026/01/exness.webp",
+  "/assets/img/posts/uploads/2025/12/xm.webp",
+  "/assets/img/posts/uploads/2025/05/hfm.webp",
+  "/assets/img/posts/uploads/2026/03/idQAXq_VIl_logos.webp",
+  "/assets/img/posts/uploads/2026/08/ICMarkets.webp",
+  "/assets/img/posts/uploads/2026/04/vtmarkets.webp",
+  "/assets/img/posts/uploads/2026/04/ec-markets.webp",
+  "/assets/img/posts/uploads/2025/12/ultima.webp"
+ ]
+}

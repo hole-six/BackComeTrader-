@@ -1,0 +1,211 @@
+{
+ "slug": "exness-rebate-rates-calculation-payout-time",
+ "lang": "en",
+ "url": "/en/exness-rebate-rates-calculation-payout-time",
+ "title": "Exness Rebate: Rates, How It Is Calculated And When You Get Paid",
+ "seoTitle": "Exness Rebate Rates, Calculation & Payout Time | BackComTrader",
+ "description": "BackComTrader returns 100% of the Exness partner commission. See the rebate rates by account type, how the amount is calculated, and when you get paid.",
+ "excerpt": "An Exness rebate lets traders claim back part of the trading costs they incur when placing orders on…",
+ "category": "rebates",
+ "categoryName": "Rebates",
+ "categories": [
+  "rebates",
+  "forex",
+  "exness"
+ ],
+ "tags": [
+  "Forex",
+  "Exness"
+ ],
+ "author": "mrdat",
+ "reviewer": "",
+ "published": "2026-08-10",
+ "updated": "2026-08-10",
+ "publishedAt": "2026-08-10T04:32:20+00:00",
+ "updatedAt": "2026-08-10T05:21:21+00:00",
+ "readingMinutes": 17,
+ "cover": "/assets/img/posts/media/2026/11/exness-rebate-rates-calculation-payout-time-cover.webp",
+ "coverAlt": "Exness Rebates Through BackComTrader: Rebate Rates, How The Rebate Is Calculated And Daily Payout Time",
+ "coverCard": "/assets/img/posts/media/2026/11/exness-rebate-rates-calculation-payout-time-cover-card.webp",
+ "summaryLabel": "Summary",
+ "summary": "An Exness rebate lets traders claim back part of the trading costs they incur when placing orders on Exness. Through the BackComTrader programme, users receive a share of the partner commission based on account type, instrument traded and actual lot volume, whether the trade closes in profit or at a loss.",
+ "toc": [
+  {
+   "id": "what_is_an_exness_rebate",
+   "text": "What is an Exness rebate?",
+   "level": 2
+  },
+  {
+   "id": "how_much_is_the_exness_rebate_at_backcomio",
+   "text": "How much is the Exness rebate at BackComTrader?",
+   "level": 2
+  },
+  {
+   "id": "what_does_up_to_100_of_the_ib_commission_actually_mean",
+   "text": "What does up to 100% of the IB commission actually mean?",
+   "level": 3
+  },
+  {
+   "id": "rebate_rates_by_exness_account_type",
+   "text": "Rebate rates by Exness account type",
+   "level": 3
+  },
+  {
+   "id": "reference_rates_for_xauusd_and_other_instruments",
+   "text": "Reference rates for XAUUSD and other instruments",
+   "level": 3
+  },
+  {
+   "id": "how_the_exness_rebate_is_calculated",
+   "text": "How the Exness rebate is calculated",
+   "level": 2
+  },
+  {
+   "id": "formula_for_standard_standard_cent_and_pro_accounts",
+   "text": "Formula for Standard, Standard Cent and Pro accounts",
+   "level": 3
+  },
+  {
+   "id": "formula_for_raw_spread_and_zero_accounts",
+   "text": "Formula for Raw Spread and Zero accounts",
+   "level": 3
+  },
+  {
+   "id": "worked_example_rebate_on_1_lot_of_xauusd_gold",
+   "text": "Worked example: rebate on 1 lot of XAUUSD gold",
+   "level": 3
+  },
+  {
+   "id": "when_do_you_receive_your_exness_rebate",
+   "text": "When do you receive your Exness rebate?",
+   "level": 2
+  },
+  {
+   "id": "conditions_for_a_trade_to_qualify_for_a_rebate",
+   "text": "Conditions for a trade to qualify for a rebate",
+   "level": 3
+  },
+  {
+   "id": "the_daily_payout_cycle_and_why_payments_can_be_delayed",
+   "text": "The daily payout cycle and why payments can be delayed",
+   "level": 3
+  },
+  {
+   "id": "how_to_check_your_exness_rebate",
+   "text": "How to check your Exness rebate",
+   "level": 2
+  },
+  {
+   "id": "check_that_your_account_is_linked_to_the_right_partner",
+   "text": "Check that your account is linked to the right partner",
+   "level": 3
+  },
+  {
+   "id": "exness_rebates_calculator",
+   "text": "Exness Rebates Calculator",
+   "level": 3
+  },
+  {
+   "id": "check_backcomio_link",
+   "text": "Check BackComTrader link",
+   "level": 3
+  },
+  {
+   "id": "check_partner_email",
+   "text": "Check partner email",
+   "level": 3
+  },
+  {
+   "id": "trade_order_report",
+   "text": "Trade order report",
+   "level": 3
+  },
+  {
+   "id": "reconcile_your_volume_trade_history_and_rebates",
+   "text": "Reconcile your volume, trade history and rebates",
+   "level": 3
+  },
+  {
+   "id": "summary",
+   "text": "Summary",
+   "level": 2
+  },
+  {
+   "id": "frequently_asked_questions_faq",
+   "text": "Frequently asked questions (FAQ)",
+   "level": 2
+  },
+  {
+   "id": "do_losing_trades_still_qualify_for_an_exness_rebate",
+   "text": "Do losing trades still qualify for an Exness rebate?",
+   "level": 3
+  },
+  {
+   "id": "do_001_lot_trades_earn_a_rebate",
+   "text": "Do 0.01 lot trades earn a rebate?",
+   "level": 3
+  },
+  {
+   "id": "does_receiving_an_exness_rebate_widen_my_spread",
+   "text": "Does receiving an Exness rebate widen my spread?",
+   "level": 3
+  },
+  {
+   "id": "why_has_my_trade_closed_but_no_rebate_arrived",
+   "text": "Why has my trade closed but no rebate arrived?",
+   "level": 3
+  }
+ ],
+ "html": "<h2 id=\"what_is_an_exness_rebate\">What Is An Exness Rebate?</h2>\n<p>An Exness rebate is a way for traders to claim back part of the trading costs they incur when placing orders on Exness. Through the BackComTrader programme, users receive a share of the partner commission based on their account type, the instrument traded and their actual lot volume — whether the trade closes in profit or at a loss.</p>\n<figure><img width=\"1024\" height=\"576\" src=\"/assets/img/posts/uploads/2026/08/what-are-exness-rebates-1024x576.webp\" alt=\"What are Exness rebates and how traders get back part of their trading costs\" loading=\"lazy\" decoding=\"async\"></figure>\n<p>In this article, BackComTrader walks you through the rebate rates, how they are calculated and when you get paid your <a href=\"/en/broker/exness\">Exness rebate</a>, along with how to check your account link and reconcile your trading history.</p>\n<h2 id=\"how_much_is_the_exness_rebate_at_backcomio\">How Much Is The Exness Rebate At BackComTrader?</h2>\n<p>BackComTrader returns <strong>up to 100% of the IB commission</strong> as your Exness rebate, meaning the entire partner commission received from Exness is returned to the trader. The amount you actually receive is not fixed — it depends on:</p>\n<ul><li>Your Exness account type.</li><li>The instrument traded.</li><li>Lot volume.</li><li>The spread when the trade is opened and closed.</li><li>The commission rate Exness applies to each instrument.</li></ul>\n<h3 id=\"what_does_up_to_100_of_the_ib_commission_actually_mean\">What Does Up To 100% Of The IB Commission Actually Mean?</h3>\n<p>Getting up to 100% of the IB commission does not mean you get back every cent of spread or commission you paid the broker. The accurate reading is:</p>\n<blockquote><p class=\"backcom-note-block\"><strong><a href=\"/en\">BackComTrader</a> returns 100% of the partner commission that Exness pays out on your eligible trades.</strong></p>\n</blockquote>\n<p>For example, if Exness pays the partner $12 in commission on one trade, BackComTrader returns the full $12 to the trader and keeps none of it. Exness allows partners to set their rebate at up to 100% of the commission received.</p>\n<h3 id=\"rebate_rates_by_exness_account_type\">Rebate Rates By Exness Account Type</h3>\n<p>The rebate is calculated differently depending on the account type:</p>\n<ul><li><strong>Standard and Standard Cent:</strong> commission is based on the average spread of the trade.</li><li><strong>Pro:</strong> also based on the average spread, but the partner commission rate can differ from a Standard account.</li><li><strong>Raw Spread and Zero:</strong> a fixed commission per lot applies, depending on the instrument traded.</li></ul>\n<p>This is why two traders who each trade 1 lot can receive different rebates if they are on different account types.</p>\n<h3 id=\"reference_rates_for_xauusd_and_other_instruments\">Reference Rates For XAUUSD And Other Instruments</h3>\n<p>On a Standard account, the live rebate table on the <a href=\"/en/broker/exness\">BackComTrader Exness page</a> showed an XAUUSD rebate of <strong>$9.6 per gold lot</strong> on 21 November 2026 (40% of the spread, refreshed every 15 minutes). This is a live reference figure, not a fixed amount for every trade.</p>\n<p>Your actual rebate can go up or down because of:</p>\n<ol start=\"1\"><li>Gold spreads changing from moment to moment.</li><li>Trading volumes smaller or larger than 1 lot.</li><li>The account type you are trading on.</li><li>Market volatility, news events and liquidity.</li></ol>\n<p>Other instruments — forex, oil, indices, shares or crypto CFDs — carry their own rebate rates. Check each trade in the BackComTrader system rather than applying the XAUUSD rate across everything you trade.</p>\n<h2 id=\"how_the_exness_rebate_is_calculated\">How The Exness Rebate Is Calculated</h2>\n<figure><img width=\"1024\" height=\"576\" src=\"/assets/img/posts/uploads/2026/08/how-exness-rebates-are-calculated-1024x576.webp\" alt=\"How Exness rebates are calculated by account type with worked example\" loading=\"lazy\" decoding=\"async\"></figure>\n<p>Your Exness rebate is calculated from the <strong>partner commission generated by the trade</strong>, not directly from your profit or loss. So you need to establish:</p>\n<ul><li>The account type you are using.</li><li>The instrument and trading volume.</li><li>The average spread of the trade.</li><li>The commission rate Exness applies to partners.</li></ul>\n<p>BackComTrader returns 100% of the partner commission recorded on eligible trades.</p>\n<h3 id=\"formula_for_standard_standard_cent_and_pro_accounts\">Formula For Standard, Standard Cent And Pro Accounts</h3>\n<p>On Standard, Standard Cent and Pro accounts, commission is calculated from the average spread across the opening and closing of the trade:</p>\n<blockquote><p class=\"backcom-note-block\"><strong>Average spread = (Spread at open + Spread at close) ÷ 2</strong></p>\n</blockquote>\n<p>The rebate is then determined by this formula:</p>\n<blockquote><p class=\"backcom-note-block\"><strong>Rebate = Partner commission rate × Average spread × Pip value</strong></p>\n</blockquote>\n<p>Where:</p>\n<ul><li><strong>Partner commission rate:</strong> depends on the partner tier and the account type.</li><li><strong>Average spread:</strong> can shift with the market.</li><li><strong>Pip value:</strong> depends on the instrument and lot size.</li></ul>\n<p>Because spreads move constantly, the rebate on a Standard or Pro account can differ from trade to trade even when the volume is identical.</p>\n<h3 id=\"formula_for_raw_spread_and_zero_accounts\">Formula For Raw Spread And Zero Accounts</h3>\n<p>On Raw Spread and Zero accounts, Exness applies a fixed partner commission per instrument:</p>\n<blockquote><p class=\"backcom-note-block\"><strong>Rebate = Trading volume × Fixed commission per lot</strong></p>\n</blockquote>\n<p>For example:</p>\n<ul><li>Trading volume: 2 lots.</li><li>Partner commission on that instrument: $4 per lot.</li><li>Rebate at BackComTrader: 2 × 4 = <strong>$8</strong>.</li></ul>\n<p>If you close only part of a position, the system calculates commission on the volume already closed. The remainder is recorded once the trade is fully closed.</p>\n<h3 id=\"worked_example_rebate_on_1_lot_of_xauusd_gold\">Worked Example: Rebate On 1 Lot Of XAUUSD Gold</h3>\n<p>Suppose a trader trades <strong>1 lot of XAUUSD</strong> on a Standard account, using these illustrative figures:</p>\n<ol start=\"1\"><li>Average spread of the trade: 33 pips.</li><li>Value per pip: $1.</li><li>Partner commission rate: 40%.</li><li>BackComTrader returns: 100% of the commission received.</li></ol>\n<p>The calculation:</p>\n<blockquote><p class=\"backcom-note-block\"><strong>Rebate = 33 × 1 × 40% = $13.2</strong></p>\n</blockquote>\n<p>So in this example the trader receives roughly <strong>$13.2 in rebate on 1 lot of XAUUSD</strong>.</p>\n<p><em>These are illustrative figures, not a fixed rate for every trade.</em></p>\n<h2 id=\"when_do_you_receive_your_exness_rebate\">When Do You Receive Your Exness Rebate?</h2>\n<p>Exness rebates are paid <strong>daily, usually in the early morning (UTC)</strong>, straight into the trading account where the trades were closed. That said, the rebate is not credited the moment you open a trade — it is only calculated once the trade meets the conditions for being recorded.</p>\n<figure><img width=\"1024\" height=\"576\" src=\"/assets/img/posts/uploads/2026/08/when-do-you-receive-exness-rebates-1024x576.webp\" alt=\"When you receive Exness rebates and the daily payout cycle conditions\" loading=\"lazy\" decoding=\"async\"></figure>\n<h3 id=\"conditions_for_a_trade_to_qualify_for_a_rebate\">Conditions For A Trade To Qualify For A Rebate</h3>\n<p>A trade is normally eligible for a rebate when it meets the following conditions:</p>\n<ul><li>The Exness account is correctly linked to the BackComTrader partner ID.</li><li>The trade is placed on a <strong>live trading account</strong>.</li><li>The trade has been closed, in full or in part.</li><li>The instrument and volume are recorded by Exness.</li><li>The trade does not breach the terms of the partner programme.</li></ul>\n<p>Exness only pays partner commission on closed trades placed on live accounts. An open position therefore generates no rebate yet; if you close part of it, the system calculates only on the volume already closed.</p>\n<h3 id=\"the_daily_payout_cycle_and_why_payments_can_be_delayed\">The Daily Payout Cycle And Why Payments Can Be Delayed</h3>\n<p>Exness&#8217;s own rebate system credits the rebate <strong>every day, usually in the early morning (UTC)</strong>, once trades have closed and been recorded by the broker.</p>\n<p>Your rebate may update late if:</p>\n<ul><li>The trade closed right on the data cut-off.</li><li>Exness has not finished verifying the trade.</li><li>The account is not linked to the correct partner.</li><li>The broker&#8217;s or BackComTrader&#8217;s systems are updating slowly.</li></ul>\n<p>If the payout period has passed and you still have not been paid, check your account link status and trading history before contacting support.</p>\n<h2 id=\"how_to_check_your_exness_rebate\">How To Check Your Exness Rebate</h2>\n<p>Check both your <strong>account link status</strong> and your <strong>rebate history</strong> to make sure your trades are being recorded correctly.</p>\n<h3 id=\"check_that_your_account_is_linked_to_the_right_partner\">Check That Your Account Is Linked To The Right Partner</h3>\n<p>Open the <strong>BackComTrader Exness Checker</strong> tool and enter your registered Exness email to verify:</p>\n<div data-block=\"checker\" data-broker=\"exness\" data-locked=\"true\"><span id=\"exness_rebates_calculator\"></span><span id=\"check_backcomio_link\"></span><span id=\"check_partner_email\"></span><span id=\"trade_order_report\"></span><ul data-role=\"tabs\"><li>Calculator</li><li>Check BackComTrader</li><li>Check Email</li><li>Report</li></ul>\n<p><a href=\"/en/tools/account-checker?broker=exness\" data-role=\"button\">Open the account checker</a></p>\n</div>\n<ul><li>Whether your account is linked to BackComTrader.</li><li>Your rebate activation status.</li><li>Your estimated rebate by account, instrument and trading volume.</li></ul>\n<p>If your account is not linked to the correct partner, any trades placed before then may not qualify for a rebate.</p>\n<h3 id=\"reconcile_your_volume_trade_history_and_rebates\">Reconcile Your Volume, Trade History And Rebates</h3>\n<p>Once activated, you can track your trades and rebates in the BackComTrader system. When reconciling, check:</p>\n<ol start=\"1\"><li>The trades closed during the period.</li><li>The total lot volume recorded.</li><li>The account type and instruments traded.</li><li>The rebate on each individual trade.</li><li>The total rebate already paid out.</li></ol>\n<p>If the volume or rebate figures do not match, wait for the daily update cycle to finish, then contact BackComTrader to have it checked.</p>\n<h2 id=\"summary\">Summary</h2>\n<p>An Exness rebate lets traders recover part of their trading costs based on their volume and account type. At BackComTrader, users receive <strong>100% of the partner commission</strong> from eligible trades.</p>\n<p>Key points to remember:</p>\n<ul><li>The rebate rate is not fixed across all instruments.</li><li>The calculation depends on account type, spread and lot volume.</li><li>Rebates are paid daily, usually in the early morning (UTC), into your Exness trading account.</li><li>Your account must be linked to the correct partner for trades to be recorded.</li></ul>\n<p>To avoid missing out on rebates, check your account status and reconcile your trading history regularly in the BackComTrader system. </p>\n<p>If you are trading on Exness without receiving rebates, take a look at our Exness rebate programme here: <a href=\"/en/broker/exness\">https://backcom.io/broker/exness</a>. BackComTrader is an independent introducing broker (IB/affiliate) of Exness; rebates are paid from the commission the broker pays BackComTrader — see the <a href=\"/en/risk-disclaimer\">risk disclaimer</a>.</p>\n<blockquote><p><strong>Disclaimer:</strong> This content is compiled by BackComTrader for information only and is not investment advice. Trading forex and CFDs with leverage carries a high risk of loss.</p>\n</blockquote>\n<h2 id=\"frequently_asked_questions_faq\">Frequently Asked Questions (FAQ)</h2>\n<div data-block=\"faq\"><details open><summary><h3 id=\"do_losing_trades_still_qualify_for_an_exness_rebate\">Do Losing Trades Still Qualify For An Exness Rebate?</h3>\n</summary><div data-role=\"answer\"><p>Yes. The rebate is calculated from eligible trades and lot volume, independent of whether the trade ended in profit or loss.</p>\n</div>\n</details>\n<details><summary><h3 id=\"do_001_lot_trades_earn_a_rebate\">Do 0.01 Lot Trades Earn A Rebate?</h3>\n</summary><div data-role=\"answer\"><p>They can. The rebate is calculated in proportion to the 0.01 lot volume, as long as the account is linked to the correct partner and the trade is recorded by Exness.</p>\n</div>\n</details>\n<details><summary><h3 id=\"does_receiving_an_exness_rebate_widen_my_spread\">Does Receiving An Exness Rebate Widen My Spread?</h3>\n</summary><div data-role=\"answer\"><p>No. Receiving rebates through BackComTrader does not change the spread, commission, execution speed or trading conditions on your Exness account.</p>\n</div>\n</details>\n<details><summary><h3 id=\"why_has_my_trade_closed_but_no_rebate_arrived\">Why Has My Trade Closed But No Rebate Arrived?</h3>\n</summary><div data-role=\"answer\"><p>Some common reasons:</p>\n<ul><li>The trade closed right on the data cut-off.</li><li>The daily payout period has not come round yet.</li><li>The account is not correctly linked to BackComTrader.</li><li>Exness has not finished recording the trade.</li><li>Data between the broker and the system is updating slowly.</li></ul>\n<p>Check your link status and trading history. If the payout period has passed and there is still no rebate, contact BackComTrader for support.</p>\n</div>\n</details>\n</div>\n<aside data-block=\"top-brokers\" aria-label=\"Top Trusted Forex Brokers 2026\"><p data-role=\"badge\">★ Recommended</p>\n<p data-role=\"title\">Top Trusted Forex Brokers 2026</p>\n<ul><li><a href=\"https://go.backcom.io/exness\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/01/exness.webp\" alt=\"Exness\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Exness</strong><span data-role=\"rating\">4.9</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://go.backcom.io/xm\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/12/xm.webp\" alt=\"XM\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>XM</strong><span data-role=\"rating\">4.8</span><span data-role=\"label\">90% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://go.backcom.io/hfm\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/05/hfm.webp\" alt=\"HFM\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>HFM</strong><span data-role=\"rating\">4.7</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://go.backcom.io/vantage\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/03/idQAXq_VIl_logos.webp\" alt=\"Vantage\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Vantage</strong><span data-role=\"rating\">4.6</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://ic.com/?camp=95095\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/08/ICMarkets.webp\" alt=\"IC Markets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>IC Markets</strong><span data-role=\"rating\">4.6</span><span data-role=\"label\">$4 / lot Rebate</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://vtm.pro/la5-com/vi/0kpZyuRX\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/04/vtmarkets.webp\" alt=\"VTMarkets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>VTMarkets</strong><span data-role=\"rating\">4.5</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://go.backcom.io/ecmarkets\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/04/ec-markets.webp\" alt=\"ECMarkets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>ECMarkets</strong><span data-role=\"rating\">4.4</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://ultgo.com/la-com/ENGLISH/BX0KiiF3\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/12/ultima.webp\" alt=\"Ultima\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Ultima</strong><span data-role=\"rating\">4.4</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li></ul>\n</aside>",
+ "faq": [
+  {
+   "q": "Do losing trades still qualify for an Exness rebate?",
+   "a": "Yes. The rebate is calculated from eligible trades and lot volume, independent of whether the trade ended in profit or loss."
+  },
+  {
+   "q": "Do 0.01 lot trades earn a rebate?",
+   "a": "They can. The rebate is calculated in proportion to the 0.01 lot volume, as long as the account is linked to the correct partner and the trade is recorded by Exness."
+  },
+  {
+   "q": "Does receiving an Exness rebate widen my spread?",
+   "a": "No. Receiving rebates through BackComTrader does not change the spread, commission, execution speed or trading conditions on your Exness account."
+  },
+  {
+   "q": "Why has my trade closed but no rebate arrived?",
+   "a": "Some common reasons: The trade closed right on the data cut-off.; The daily payout period has not come round yet.; The account is not correctly linked to BackComTrader.; Exness has not finished recording the trade.; Data between the broker and the system is updating slowly. Check your link status and trading history. If the payout period has passed and there is still no rebate, contact BackComTrader for support."
+  }
+ ],
+ "related": [
+  "access-broker-sites-with-1-1-1-1-app",
+  "the5ers-review",
+  "prop-firm-risk-management"
+ ],
+ "alternates": {
+  "vi": "/vi/hoan-phi-exness-muc-hoan-cach-tinh-va-thoi-gian-nhan",
+  "en": "/en/exness-rebate-rates-calculation-payout-time"
+ },
+ "blocks": [
+  "checker",
+  "faq",
+  "top-brokers"
+ ],
+ "source": "https://backcom.io/en/exness-rebate-rates-calculation-payout-time",
+ "listReadingMinutes": 8,
+ "images": [
+  "/assets/img/posts/uploads/2026/08/what-are-exness-rebates-1024x576.webp",
+  "/assets/img/posts/uploads/2026/08/how-exness-rebates-are-calculated-1024x576.webp",
+  "/assets/img/posts/uploads/2026/08/when-do-you-receive-exness-rebates-1024x576.webp",
+  "/assets/img/posts/uploads/2026/01/exness.webp",
+  "/assets/img/posts/uploads/2025/12/xm.webp",
+  "/assets/img/posts/uploads/2025/05/hfm.webp",
+  "/assets/img/posts/uploads/2026/03/idQAXq_VIl_logos.webp",
+  "/assets/img/posts/uploads/2026/08/ICMarkets.webp",
+  "/assets/img/posts/uploads/2026/04/vtmarkets.webp",
+  "/assets/img/posts/uploads/2026/04/ec-markets.webp",
+  "/assets/img/posts/uploads/2025/12/ultima.webp"
+ ],
+ "rating": {
+  "score": 0,
+  "count": 0
+ }
+}

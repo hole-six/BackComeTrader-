@@ -1,0 +1,193 @@
+{
+  "slug": "fxpayback",
+  "name": "FXPayback",
+  "type": "rebate-platform",
+  "aliases": [
+    "FXPAYBACK",
+    "fxpayback.com"
+  ],
+  "website": "https://fxpayback.com",
+  "summary": {
+    "vi": "FXPayback là dịch vụ hoàn phí Forex quốc tế hoạt động như IB, nêu trả lại tới 90% hoa hồng IB, ghi có hằng ngày và rút từ 1 USD. Trang liệt kê 25 sàn Forex.",
+    "en": "FXPayback is an international Forex rebate service operating as an IB; it states it returns up to 90% of the IB commission, credited daily, withdrawable from $1. It lists 25 Forex brokers."
+  },
+  "fields": {
+    "founded": {
+      "value": 2020,
+      "source": "https://fxpayback.com/about-us/",
+      "checked": "2026-12-01"
+    },
+    "supported_brokers": {
+      "value": [
+        "AvaTrade",
+        "Axi",
+        "Blueberry Markets",
+        "Eightcap",
+        "Exness",
+        "FBS",
+        "FP Markets",
+        "FXOpen",
+        "FxPro",
+        "FXTM",
+        "GO Markets",
+        "Headway",
+        "HFM",
+        "IC Markets",
+        "InstaForex",
+        "JustMarkets",
+        "Octa",
+        "Pepperstone",
+        "RoboForex",
+        "ThinkMarkets",
+        "Tickmill",
+        "Vantage",
+        "VT Markets",
+        "XM",
+        "XS.com"
+      ],
+      "source": "https://fxpayback.com/brokers/",
+      "checked": "2026-12-01"
+    },
+    "rebate_share_pct": {
+      "value": [
+        {
+          "scope": "forex",
+          "max_pct": 90,
+          "basis": "IB commission"
+        },
+        {
+          "venue": "XM",
+          "value": "20% of spread",
+          "source": "https://fxpayback.com/"
+        },
+        {
+          "venue": "Exness",
+          "value": "30% of spread",
+          "source": "https://fxpayback.com/"
+        },
+        {
+          "venue": "IC Markets",
+          "value": "3.6 USD/lot",
+          "source": "https://fxpayback.com/"
+        },
+        {
+          "venue": "FxPro",
+          "value": "up to 40% of spread",
+          "source": "https://fxpayback.com/"
+        }
+      ],
+      "source": "https://fxpayback.com/about-us/",
+      "checked": "2026-12-01"
+    },
+    "xauusd_rebate": {
+      "value": [
+        {
+          "broker": "AvaTrade",
+          "account": "not specified",
+          "rebate": 6.3,
+          "unit": "USD/lot",
+          "note": "up to"
+        },
+        {
+          "broker": "Exness",
+          "account": "not specified",
+          "rebate": 6.48,
+          "unit": "USD/lot",
+          "note": "up to"
+        },
+        {
+          "broker": "IC Markets",
+          "account": "not specified",
+          "rebate": 3.6,
+          "unit": "USD/lot",
+          "note": "up to"
+        }
+      ],
+      "source": "https://fxpayback.com/brokers/",
+      "checked": "2026-12-01"
+    },
+    "payout_frequency": {
+      "value": "Rebates credited daily for most brokers, typically within 24 hours of the trade closing (withdrawal timing: see withdrawal_terms)",
+      "source": "https://fxpayback.com/about-us/",
+      "checked": "2026-12-01"
+    },
+    "payout_methods": {
+      "value": [
+        "local bank transfer",
+        "Skrill",
+        "crypto wallets (USDT and others)"
+      ],
+      "source": "https://fxpayback.com/about-us/",
+      "checked": "2026-12-01"
+    },
+    "min_withdrawal_usd": {
+      "value": 1,
+      "source": "https://fxpayback.com/about-us/",
+      "checked": "2026-12-01"
+    },
+    "withdrawal_terms": {
+      "value": "Terms section 8: withdrawals processed weekly (each Monday), subject to verification and broker timelines; KYC/AML documents may be requested",
+      "source": "https://fxpayback.com/terms",
+      "checked": "2026-12-01"
+    },
+    "fees_to_user": {
+      "value": "Free; no subscription or joining fee",
+      "source": "https://fxpayback.com/about-us/",
+      "checked": "2026-12-01"
+    },
+    "transparency": {
+      "value": {
+        "public_rate_tables": true,
+        "note": "rates published per broker page; several brokers show no rate on the list page"
+      },
+      "source": "https://fxpayback.com/brokers/",
+      "checked": "2026-12-01"
+    },
+    "languages": {
+      "value": [
+        "en",
+        "ar",
+        "id",
+        "pt",
+        "th"
+      ],
+      "source": "https://fxpayback.com/",
+      "checked": "2026-12-01"
+    },
+    "support_channels": {
+      "value": [
+        "WhatsApp chat",
+        "Telegram chat"
+      ],
+      "source": "https://fxpayback.com/about-us/",
+      "checked": "2026-12-01"
+    },
+    "terms_published": {
+      "value": {
+        "published": true
+      },
+      "source": "https://fxpayback.com/terms",
+      "checked": "2026-12-01"
+    },
+    "governing_law": {
+      "value": "Not named: Terms say \"the laws of the jurisdiction in which FXpayback operates\"",
+      "source": "https://fxpayback.com/terms",
+      "checked": "2026-12-01"
+    }
+  },
+  "unknown": [
+    "company_entity",
+    "address",
+    "supported_exchanges",
+    "eurusd_rebate",
+    "referral_program",
+    "vip_program",
+    "tracking_dashboard"
+  ],
+  "sources": [
+    "https://fxpayback.com/",
+    "https://fxpayback.com/about-us/",
+    "https://fxpayback.com/brokers/",
+    "https://fxpayback.com/terms"
+  ]
+}

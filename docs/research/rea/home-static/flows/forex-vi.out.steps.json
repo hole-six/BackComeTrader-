@@ -1,0 +1,105 @@
+[
+ {
+  "id": "load",
+  "do": "goto",
+  "t": 0,
+  "read": {
+   "pop": "[\"elementor-popup-modal-10794:none:\",\"elementor-popup-modal-11666:none:\",\"elementor-popup-modal-10762:none:\"]",
+   "car": "{\"settings\":\"{\\\"carousel_items\\\":[{\\\"slide_title\\\":\\\"Exness \\\",\\\"_id\\\":\\\"ba202cc\\\"},{\\\"slide_title\\\":\\\"Bybit\\\",\\\"_id\\\":\\\"bdf7856\\\"},{\\\"slide_title\\\":\\\"Binance\\\",\\\"_id\\\":\\\"9a847de\\\"},{\\\"slide_title\\\":\\\"Binance\\\",\\\"_id\\\":\\\"40538c4\\\"},{\\\"slide_title\\\":\\\"Binance\\\",\\\"_id\\\":\\\"ed8bc82\\\"},{\\\"slide_title\\\":\\\"VT\\\",\\\"_id\\\":\\\"a1aa346\\\"},{\\\"slide_title\\\":\\\"Binance\\\",\\\"_id\\\":\\\"e3b26af\\\"}],\\\"offset_sides\\\":\\\"right\\\",\\\"image_spacing_custom\\\":{\\\"unit\\\":\\\"px\\\",\\\"size\\\":30,\\\"sizes\\\":[]},\\\"slides_to_show\\\":\\\"3\\\",\\\"offset_width_mobile\\\":{\\\"unit\\\":\\\"px\\\",\\\"size\\\":50,\\\"sizes\\\":[]},\\\"image_spacing_custom_mobile\\\":{\\\"unit\\\":\\\"px\\\",\\\"size\\\":20,\\\"sizes\\\":[]},\\\"slides_to_show_tablet\\\":\\\"2\\\",\\\"slides_to_show_mobile\\\":\\\"1\\\",\\\"autoplay\\\":\\\"yes\\\",\\\"autoplay_speed\\\":5000,\\\"pause_on_hover\\\":\\\"yes\\\",\\\"pause_on_interaction\\\":\\\"yes\\\",\\\"infinite\\\":\\\"yes\\\",\\\"speed\\\":500,\\\"offset_width\\\":{\\\"unit\\\":\\\"px\\\",\\\"size\\\":80,\\\"sizes\\\":[]},\\\"offset_width_tablet\\\":{\\\"unit\\\":\\\"px\\\",\\\"size\\\":\\\"\\\",\\\"sizes\\\":[]},\\\"pagination\\\":\\\"bullets\\\",\\\"image_spacing_custom_tablet\\\":{\\\"unit\\\":\\\"px\\\",\\\"size\\\":\\\"\\\",\\\"sizes\\\":[]}}\",\"scrollLeft\":0,\"clientWidth\":1140,\"slides\":7,\"slideW\":\"333.333px\",\"gap\":\"30px\",\"bullets\":\"1000000\",\"prev\":false,\"next\":false}",
+   "main": ""
+  }
+ },
+ {
+  "id": "popup-1-open",
+  "do": "click",
+  "t": 3606,
+  "error": "locator.click: Timeout 10000ms exceeded.",
+  "read": {
+   "pop": "[\"elementor-popup-modal-10794:none:\",\"elementor-popup-modal-11666:none:\",\"elementor-popup-modal-10762:none:\"]",
+   "main": "",
+   "focus": "bc-dc-scrim fixed inset-0 z-[100002] flex items-center justify-center p-[18px] o"
+  }
+ },
+ {
+  "id": "popup-1-esc",
+  "do": "press",
+  "t": 13649,
+  "read": {
+   "pop": "[\"elementor-popup-modal-10794:none:\",\"elementor-popup-modal-11666:none:\",\"elementor-popup-modal-10762:none:\"]",
+   "main": ""
+  }
+ },
+ {
+  "id": "popup-2-open",
+  "do": "click",
+  "t": 14192,
+  "read": {
+   "pop": "[\"elementor-popup-modal-10794:none:\",\"elementor-popup-modal-11666:flex:Chọn Link Backcom ECMarkets\\n\\nECMarkets có 3 loại link với spread khác nhau cho bạn lựa chọn. Bạn có thể lựa chọn loại link phù hợp với chiến lược giao dịch của mình!\\n\\nLoại link\\n\\nSpread\\n\\nBackcom\\n\\nĐăng ký\\n\\nNo Markup\\n\\nNormal\\n\\n$18\\n\\nĐăng Ký\\n\\nMarkup 1\\n\\nSpread +1 pip\\n\\n$28\\n\\nĐăng Ký\\n\\nMarkup 2\\n\\nSpread +2 pip\\n\\n$38\\n\\nĐăng Ký\",\"elementor-popup-modal-10762:none:\"]"
+  }
+ },
+ {
+  "id": "popup-2-close-btn",
+  "do": "click",
+  "t": 14954,
+  "read": {
+   "pop": "[\"elementor-popup-modal-10794:none:\",\"elementor-popup-modal-11666:none:\",\"elementor-popup-modal-10762:none:\"]"
+  }
+ },
+ {
+  "id": "popup-3-open",
+  "do": "click",
+  "t": 15444,
+  "read": {
+   "pop": "[\"elementor-popup-modal-10794:none:\",\"elementor-popup-modal-11666:none:\",\"elementor-popup-modal-10762:flex:Chọn Link Backcom Ultima\\n\\nUltima có 3 loại link với spread khác nhau cho bạn lựa chọn. Bạn có thể lựa chọn loại link phù hợp với chiến lược giao dịch của mình!\\n\\nLoại link\\n\\nSpread\\n\\nBackcom\\n\\nĐăng ký\\n\\nNo Markup\\n\\nNormal\\n\\n$6,4\\n\\nĐăng Ký\\n\\nMarkup 1\\n\\n+1 pip\\n\\n$14.4\\n\\nĐăng Ký\\n\\nMarkup 2\\n\\n+2 pip\\n\\n$22.4\\n\\nĐăng Ký\"]"
+  }
+ },
+ {
+  "id": "popup-3-scrim",
+  "do": "eval",
+  "t": 16030,
+  "eval": true,
+  "read": {
+   "pop": "[\"elementor-popup-modal-10794:none:\",\"elementor-popup-modal-11666:none:\",\"elementor-popup-modal-10762:none:\"]"
+  }
+ },
+ {
+  "id": "carousel-next",
+  "do": "click",
+  "t": 16448,
+  "error": "locator.click: Timeout 10000ms exceeded.",
+  "read": {
+   "car": "{\"settings\":\"{\\\"carousel_items\\\":[{\\\"slide_title\\\":\\\"Exness \\\",\\\"_id\\\":\\\"ba202cc\\\"},{\\\"slide_title\\\":\\\"Bybit\\\",\\\"_id\\\":\\\"bdf7856\\\"},{\\\"slide_title\\\":\\\"Binance\\\",\\\"_id\\\":\\\"9a847de\\\"},{\\\"slide_title\\\":\\\"Binance\\\",\\\"_id\\\":\\\"40538c4\\\"},{\\\"slide_title\\\":\\\"Binance\\\",\\\"_id\\\":\\\"ed8bc82\\\"},{\\\"slide_title\\\":\\\"VT\\\",\\\"_id\\\":\\\"a1aa346\\\"},{\\\"slide_title\\\":\\\"Binance\\\",\\\"_id\\\":\\\"e3b26af\\\"}],\\\"offset_sides\\\":\\\"right\\\",\\\"image_spacing_custom\\\":{\\\"unit\\\":\\\"px\\\",\\\"size\\\":30,\\\"sizes\\\":[]},\\\"slides_to_show\\\":\\\"3\\\",\\\"offset_width_mobile\\\":{\\\"unit\\\":\\\"px\\\",\\\"size\\\":50,\\\"sizes\\\":[]},\\\"image_spacing_custom_mobile\\\":{\\\"unit\\\":\\\"px\\\",\\\"size\\\":20,\\\"sizes\\\":[]},\\\"slides_to_show_tablet\\\":\\\"2\\\",\\\"slides_to_show_mobile\\\":\\\"1\\\",\\\"autoplay\\\":\\\"yes\\\",\\\"autoplay_speed\\\":5000,\\\"pause_on_hover\\\":\\\"yes\\\",\\\"pause_on_interaction\\\":\\\"yes\\\",\\\"infinite\\\":\\\"yes\\\",\\\"speed\\\":500,\\\"offset_width\\\":{\\\"unit\\\":\\\"px\\\",\\\"size\\\":80,\\\"sizes\\\":[]},\\\"offset_width_tablet\\\":{\\\"unit\\\":\\\"px\\\",\\\"size\\\":\\\"\\\",\\\"sizes\\\":[]},\\\"pagination\\\":\\\"bullets\\\",\\\"image_spacing_custom_tablet\\\":{\\\"unit\\\":\\\"px\\\",\\\"size\\\":\\\"\\\",\\\"sizes\\\":[]}}\",\"scrollLeft\":1373,\"clientWidth\":1140,\"slides\":7,\"slideW\":\"333.333px\",\"gap\":\"30px\",\"bullets\":\"0000100\",\"prev\":false,\"next\":false}"
+  }
+ },
+ {
+  "id": "carousel-prev",
+  "do": "click",
+  "t": 26461,
+  "error": "locator.click: Timeout 10000ms exceeded.",
+  "read": {
+   "car": "{\"settings\":\"{\\\"carousel_items\\\":[{\\\"slide_title\\\":\\\"Exness \\\",\\\"_id\\\":\\\"ba202cc\\\"},{\\\"slide_title\\\":\\\"Bybit\\\",\\\"_id\\\":\\\"bdf7856\\\"},{\\\"slide_title\\\":\\\"Binance\\\",\\\"_id\\\":\\\"9a847de\\\"},{\\\"slide_title\\\":\\\"Binance\\\",\\\"_id\\\":\\\"40538c4\\\"},{\\\"slide_title\\\":\\\"Binance\\\",\\\"_id\\\":\\\"ed8bc82\\\"},{\\\"slide_title\\\":\\\"VT\\\",\\\"_id\\\":\\\"a1aa346\\\"},{\\\"slide_title\\\":\\\"Binance\\\",\\\"_id\\\":\\\"e3b26af\\\"}],\\\"offset_sides\\\":\\\"right\\\",\\\"image_spacing_custom\\\":{\\\"unit\\\":\\\"px\\\",\\\"size\\\":30,\\\"sizes\\\":[]},\\\"slides_to_show\\\":\\\"3\\\",\\\"offset_width_mobile\\\":{\\\"unit\\\":\\\"px\\\",\\\"size\\\":50,\\\"sizes\\\":[]},\\\"image_spacing_custom_mobile\\\":{\\\"unit\\\":\\\"px\\\",\\\"size\\\":20,\\\"sizes\\\":[]},\\\"slides_to_show_tablet\\\":\\\"2\\\",\\\"slides_to_show_mobile\\\":\\\"1\\\",\\\"autoplay\\\":\\\"yes\\\",\\\"autoplay_speed\\\":5000,\\\"pause_on_hover\\\":\\\"yes\\\",\\\"pause_on_interaction\\\":\\\"yes\\\",\\\"infinite\\\":\\\"yes\\\",\\\"speed\\\":500,\\\"offset_width\\\":{\\\"unit\\\":\\\"px\\\",\\\"size\\\":80,\\\"sizes\\\":[]},\\\"offset_width_tablet\\\":{\\\"unit\\\":\\\"px\\\",\\\"size\\\":\\\"\\\",\\\"sizes\\\":[]},\\\"pagination\\\":\\\"bullets\\\",\\\"image_spacing_custom_tablet\\\":{\\\"unit\\\":\\\"px\\\",\\\"size\\\":\\\"\\\",\\\"sizes\\\":[]}}\",\"scrollLeft\":1373,\"clientWidth\":1140,\"slides\":7,\"slideW\":\"333.333px\",\"gap\":\"30px\",\"bullets\":\"0000100\",\"prev\":false,\"next\":false}"
+  }
+ },
+ {
+  "id": "carousel-prev-wrap",
+  "do": "click",
+  "t": 36475,
+  "error": "locator.click: Timeout 10000ms exceeded.",
+  "read": {
+   "car": "{\"settings\":\"{\\\"carousel_items\\\":[{\\\"slide_title\\\":\\\"Exness \\\",\\\"_id\\\":\\\"ba202cc\\\"},{\\\"slide_title\\\":\\\"Bybit\\\",\\\"_id\\\":\\\"bdf7856\\\"},{\\\"slide_title\\\":\\\"Binance\\\",\\\"_id\\\":\\\"9a847de\\\"},{\\\"slide_title\\\":\\\"Binance\\\",\\\"_id\\\":\\\"40538c4\\\"},{\\\"slide_title\\\":\\\"Binance\\\",\\\"_id\\\":\\\"ed8bc82\\\"},{\\\"slide_title\\\":\\\"VT\\\",\\\"_id\\\":\\\"a1aa346\\\"},{\\\"slide_title\\\":\\\"Binance\\\",\\\"_id\\\":\\\"e3b26af\\\"}],\\\"offset_sides\\\":\\\"right\\\",\\\"image_spacing_custom\\\":{\\\"unit\\\":\\\"px\\\",\\\"size\\\":30,\\\"sizes\\\":[]},\\\"slides_to_show\\\":\\\"3\\\",\\\"offset_width_mobile\\\":{\\\"unit\\\":\\\"px\\\",\\\"size\\\":50,\\\"sizes\\\":[]},\\\"image_spacing_custom_mobile\\\":{\\\"unit\\\":\\\"px\\\",\\\"size\\\":20,\\\"sizes\\\":[]},\\\"slides_to_show_tablet\\\":\\\"2\\\",\\\"slides_to_show_mobile\\\":\\\"1\\\",\\\"autoplay\\\":\\\"yes\\\",\\\"autoplay_speed\\\":5000,\\\"pause_on_hover\\\":\\\"yes\\\",\\\"pause_on_interaction\\\":\\\"yes\\\",\\\"infinite\\\":\\\"yes\\\",\\\"speed\\\":500,\\\"offset_width\\\":{\\\"unit\\\":\\\"px\\\",\\\"size\\\":80,\\\"sizes\\\":[]},\\\"offset_width_tablet\\\":{\\\"unit\\\":\\\"px\\\",\\\"size\\\":\\\"\\\",\\\"sizes\\\":[]},\\\"pagination\\\":\\\"bullets\\\",\\\"image_spacing_custom_tablet\\\":{\\\"unit\\\":\\\"px\\\",\\\"size\\\":\\\"\\\",\\\"sizes\\\":[]}}\",\"scrollLeft\":1373,\"clientWidth\":1140,\"slides\":7,\"slideW\":\"333.333px\",\"gap\":\"30px\",\"bullets\":\"0000100\",\"prev\":false,\"next\":false}"
+  }
+ },
+ {
+  "id": "carousel-mobile",
+  "do": "viewport",
+  "t": 46495,
+  "read": {
+   "car": "{\"settings\":\"{\\\"carousel_items\\\":[{\\\"slide_title\\\":\\\"Exness \\\",\\\"_id\\\":\\\"ba202cc\\\"},{\\\"slide_title\\\":\\\"Bybit\\\",\\\"_id\\\":\\\"bdf7856\\\"},{\\\"slide_title\\\":\\\"Binance\\\",\\\"_id\\\":\\\"9a847de\\\"},{\\\"slide_title\\\":\\\"Binance\\\",\\\"_id\\\":\\\"40538c4\\\"},{\\\"slide_title\\\":\\\"Binance\\\",\\\"_id\\\":\\\"ed8bc82\\\"},{\\\"slide_title\\\":\\\"VT\\\",\\\"_id\\\":\\\"a1aa346\\\"},{\\\"slide_title\\\":\\\"Binance\\\",\\\"_id\\\":\\\"e3b26af\\\"}],\\\"offset_sides\\\":\\\"right\\\",\\\"image_spacing_custom\\\":{\\\"unit\\\":\\\"px\\\",\\\"size\\\":30,\\\"sizes\\\":[]},\\\"slides_to_show\\\":\\\"3\\\",\\\"offset_width_mobile\\\":{\\\"unit\\\":\\\"px\\\",\\\"size\\\":50,\\\"sizes\\\":[]},\\\"image_spacing_custom_mobile\\\":{\\\"unit\\\":\\\"px\\\",\\\"size\\\":20,\\\"sizes\\\":[]},\\\"slides_to_show_tablet\\\":\\\"2\\\",\\\"slides_to_show_mobile\\\":\\\"1\\\",\\\"autoplay\\\":\\\"yes\\\",\\\"autoplay_speed\\\":5000,\\\"pause_on_hover\\\":\\\"yes\\\",\\\"pause_on_interaction\\\":\\\"yes\\\",\\\"infinite\\\":\\\"yes\\\",\\\"speed\\\":500,\\\"offset_width\\\":{\\\"unit\\\":\\\"px\\\",\\\"size\\\":80,\\\"sizes\\\":[]},\\\"offset_width_tablet\\\":{\\\"unit\\\":\\\"px\\\",\\\"size\\\":\\\"\\\",\\\"sizes\\\":[]},\\\"pagination\\\":\\\"bullets\\\",\\\"image_spacing_custom_tablet\\\":{\\\"unit\\\":\\\"px\\\",\\\"size\\\":\\\"\\\",\\\"sizes\\\":[]}}\",\"scrollLeft\":1990,\"clientWidth\":370,\"slides\":7,\"slideW\":\"320px\",\"gap\":\"20px\",\"bullets\":\"0000001\",\"prev\":false,\"next\":false}"
+  }
+ },
+ {
+  "id": "desktop",
+  "do": "viewport",
+  "t": 47449
+ }
+]

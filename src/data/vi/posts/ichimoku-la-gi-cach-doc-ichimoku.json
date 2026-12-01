@@ -1,0 +1,157 @@
+{
+ "slug": "ichimoku-la-gi-cach-doc-ichimoku",
+ "lang": "vi",
+ "url": "/vi/ichimoku-la-gi-cach-doc-ichimoku",
+ "title": "Ichimoku Là Gì? Cách Đọc Mây Kumo, Tenkan Kijun Và Tín Hiệu Giao Cắt",
+ "seoTitle": "Ichimoku Là Gì? Cách Đọc Mây Kumo Và 5 Đường Ichimoku",
+ "description": "Ichimoku là gì? Cách đọc Ichimoku qua mây Kumo, Tenkan-sen và Kijun-sen giao cắt, chiến lược Ichimoku forex, kèm ví dụ số thật trên biểu đồ vàng.",
+ "excerpt": "Giải thích Ichimoku từ năm đường và công thức 9-26-52, ví dụ tính tay trên nến vàng ngày…",
+ "category": "phan-tich-ky-thuat",
+ "categoryName": "Phân Tích Kỹ Thuật",
+ "categories": [
+  "phan-tich-ky-thuat",
+  "forex"
+ ],
+ "tags": [
+  "Forex",
+  "Crypto"
+ ],
+ "author": "jack",
+ "reviewer": "",
+ "published": "2026-11-04",
+ "updated": "2026-11-04",
+ "publishedAt": "2026-11-04T00:00:00+00:00",
+ "updatedAt": "2026-11-04T09:26:00+00:00",
+ "readingMinutes": 16,
+ "cover": "/assets/img/posts/media/2026/11/ichimoku-la-gi-thumbnail.webp",
+ "coverAlt": "Ichimoku là gì: đám mây kính Kumo xanh chanh với hai sợi dây kim loại trên bệ đá đen",
+ "coverCard": "/assets/img/posts/media/2026/11/ichimoku-la-gi-thumbnail-card.webp",
+ "summaryLabel": "Tóm tắt",
+ "summary": "Ichimoku Kinko Hyo là hệ thống năm đường do Goichi Hosoda phát triển, đo xu hướng, động lượng và vùng hỗ trợ kháng cự chỉ từ giá cao, thấp và đóng cửa với chu kỳ 9-26-52. Senkou Span A và B tạo thành mây Kumo vẽ trước 26 nến, còn giao cắt Tenkan-sen và Kijun-sen không phải lúc nào cũng là tín hiệu vào lệnh.",
+ "toc": [
+  {
+   "id": "ichimoku_la_gi_he_thong_5_duong_cua_goichi_hosoda",
+   "text": "Ichimoku Là Gì? Hệ Thống 5 Đường Của Goichi Hosoda",
+   "level": 2
+  },
+  {
+   "id": "cach_tinh_5_duong_ichimoku_voi_chu_ky_9-26-52",
+   "text": "Cách Tính 5 Đường Ichimoku Với Chu Kỳ 9-26-52",
+   "level": 2
+  },
+  {
+   "id": "vi_du_tinh_tay_tren_nen_vang_ngay_30092026",
+   "text": "Ví Dụ Tính Tay Trên Nến Vàng Ngày 30/09/2026",
+   "level": 3
+  },
+  {
+   "id": "may_kumo_la_gi_va_cach_doc_may_ichimoku",
+   "text": "Mây Kumo Là Gì Và Cách Đọc Mây Ichimoku",
+   "level": 2
+  },
+  {
+   "id": "hai_lan_gia_vuot_va_roi_khoi_may_tren_vang",
+   "text": "Hai Lần Giá Vượt Và Rơi Khỏi Mây Trên Vàng",
+   "level": 3
+  },
+  {
+   "id": "tenkan_sen_kijun_sen_cach_doc_giao_cat_va_diem_yeu",
+   "text": "Tenkan Sen Kijun Sen: Cách Đọc Giao Cắt Và Điểm Yếu",
+   "level": 2
+  },
+  {
+   "id": "ty_le_dung_sai_cua_15_lan_cat_tren_vang",
+   "text": "Tỷ Lệ Đúng Sai Của 15 Lần Cắt Trên Vàng",
+   "level": 3
+  },
+  {
+   "id": "chikou_span_va_cach_doc_ichimoku_khi_ghep_5_duong",
+   "text": "Chikou Span Và Cách Đọc Ichimoku Khi Ghép 5 Đường",
+   "level": 2
+  },
+  {
+   "id": "chien_luoc_ichimoku_forex_cai_tren_mt5_khung_thoi_gian_va_gioi_han",
+   "text": "Chiến Lược Ichimoku Forex: Cài Trên MT5, Khung Thời Gian Và Giới Hạn",
+   "level": 2
+  },
+  {
+   "id": "cau_hoi_thuong_gap_ve_ichimoku",
+   "text": "Câu Hỏi Thường Gặp Về Ichimoku",
+   "level": 2
+  },
+  {
+   "id": "ichimoku_la_gi_va_co_dung_cho_forex_duoc_khong",
+   "text": "Ichimoku Là Gì Và Có Dùng Cho Forex Được Không?",
+   "level": 3
+  },
+  {
+   "id": "cai_dat_ichimoku_mac_dinh_la_gi",
+   "text": "Cài Đặt Ichimoku Mặc Định Là Gì?",
+   "level": 3
+  },
+  {
+   "id": "may_ichimoku_xanh_va_do_khac_nhau_the_nao",
+   "text": "Mây Ichimoku Xanh Và Đỏ Khác Nhau Thế Nào?",
+   "level": 3
+  },
+  {
+   "id": "tenkan_sen_cat_kijun_sen_co_dang_tin_khong",
+   "text": "Tenkan Sen Cắt Kijun Sen Có Đáng Tin Không?",
+   "level": 3
+  },
+  {
+   "id": "ket_luan_ichimoku_la_ban_do_boi_canh_khong_phai_may_phat_lenh",
+   "text": "Kết Luận: Ichimoku Là Bản Đồ Bối Cảnh, Không Phải Máy Phát Lệnh",
+   "level": 2
+  }
+ ],
+ "html": "<p>Mở biểu đồ có Ichimoku lên, nhiều trader thấy ngay một đám mây xanh đỏ cùng bốn đường chồng chéo và bỏ qua vì tưởng quá rối. Thực ra câu hỏi <strong>Ichimoku là gì</strong> có lời đáp khá gọn: đây là <strong>hệ thống năm đường</strong> cùng đo xu hướng, động lượng và vùng hỗ trợ kháng cự chỉ từ giá cao nhất, giá thấp nhất và giá đóng cửa.</p>\n<p>Phần khó nhất không nằm ở công thức mà ở chỗ trader hiểu sai <strong>cách đọc Ichimoku</strong>, nhất là mây và các lần giao cắt, rồi coi mọi đường cắt nhau là tín hiệu vào lệnh.</p>\n<p>Trong bài viết này, BackComTrader sẽ đi từng bước, kèm số thật trên biểu đồ vàng:</p>\n<ul><li>Ichimoku là gì, ai tạo ra và năm đường gồm những gì.</li><li>Cách tính từng đường với chu kỳ 9-26-52, có ví dụ tính tay ngày 30/09/2026.</li><li><strong>Mây Kumo là gì</strong> và cách đọc mây, kèm một lần đúng và một lần sai.</li><li>Tenkan-sen và Kijun-sen giao cắt báo điều gì, cùng tỷ lệ đúng sai đo trên 15 lần cắt.</li><li>Cách cài Ichimoku trên MT5 và những giới hạn cần biết.</li></ul>\n<h2 id=\"ichimoku_la_gi_he_thong_5_duong_cua_goichi_hosoda\">Ichimoku Là Gì? Hệ Thống 5 Đường Của Goichi Hosoda</h2>\n<figure><img src=\"/assets/img/posts/media/2026/11/ichimoku-la-gi-he-thong-5-duong-hosoda.webp\" alt=\"Ichimoku là gì: hệ thống 5 đường gồm Tenkan-sen, Kijun-sen, Senkou Span A, Senkou Span B và Chikou Span quanh đám mây Kumo\" width=\"1920\" height=\"1080\" loading=\"lazy\" decoding=\"async\"><figcaption>Ichimoku Là Gì? Hệ Thống 5 Đường Của Goichi Hosoda</figcaption></figure>\n<p><strong>Ichimoku là gì?</strong> <strong>Ichimoku Kinko Hyo</strong> là hệ thống chỉ báo gồm năm đường, hai trong số đó tạo thành đám mây (Kumo), dùng để xác định xu hướng, động lượng và vùng hỗ trợ kháng cự ngay trên một biểu đồ giá. Tên gọi thường được dịch là biểu đồ cân bằng nhìn một lần, vì người thiết kế muốn trader đọc được toàn cảnh mà không cần nhiều chỉ báo rời.</p>\n<p>Theo <a href=\"https://en.wikipedia.org/wiki/Ichimoku_Kink%C5%8D_Hy%C5%8D\">trang tổng hợp của Wikipedia</a>, hệ thống do nhà báo Nhật Bản Goichi Hosoda phát triển từ cuối thập niên 1930 và chỉ công bố rộng rãi vào cuối thập niên 1960. <a href=\"https://chartschool.stockcharts.com/table-of-contents/technical-indicators-and-overlays/technical-overlays/ichimoku-cloud\">Tài liệu của StockCharts</a> ghi mốc công bố là cuốn sách năm 1969. Đây là thông tin từ nguồn thứ cấp, vì chưa tìm được bản gốc của Hosoda để đối chiếu.</p>\n<p>Năm đường của Ichimoku gồm:</p>\n<ol><li><strong>Tenkan-sen (đường chuyển đổi):</strong> đường nhanh, đo nhịp ngắn hạn trong 9 nến.</li><li><strong>Kijun-sen (đường cơ sở):</strong> đường chậm hơn, đo nhịp trung hạn trong 26 nến.</li><li><strong>Senkou Span A:</strong> trung bình của Tenkan-sen và Kijun-sen, vẽ lệch ra phía trước 26 nến.</li><li><strong>Senkou Span B:</strong> trung điểm của 52 nến gần nhất, cũng vẽ lệch ra phía trước 26 nến.</li><li><strong>Chikou Span (đường trễ):</strong> giá đóng cửa hiện tại, vẽ lùi về sau 26 nến.</li></ol>\n<p>Vùng giữa Senkou Span A và B được tô màu thành <strong>mây Kumo</strong>. Điểm khác biệt lớn so với các chỉ báo như <a href=\"/vi/chi-bao-rsi-la-gi-cach-dung\">RSI</a> hay <a href=\"/vi/macd-la-gi-cach-doc-macd\">MACD</a> là Ichimoku vẽ cả phần tương lai, nên trader thấy trước mây sẽ nằm ở đâu trong 26 nến tới. Nếu mới làm quen thị trường, trader nên đọc trước bài <a href=\"/vi/forex-la-gi-huong-dan-cho-nguoi-moi\">forex là gì</a>.</p>\n<p>Ba con số <strong>9, 26 và 52</strong> có lịch sử riêng. Wikipedia giải thích 9 là khoảng một tuần rưỡi theo tuần làm việc sáu ngày thời đó, 26 là số ngày làm việc trung bình của một tháng và 52 là hai tháng, nhưng chính trang Wikipedia không dẫn nguồn cho cách giải thích ấy. Vì vậy trader nên coi bộ số này là quy ước lịch sử chứ không phải hằng số đã được kiểm chứng.</p>\n<h2 id=\"cach_tinh_5_duong_ichimoku_voi_chu_ky_9-26-52\">Cách Tính 5 Đường Ichimoku Với Chu Kỳ 9-26-52</h2>\n<figure><img src=\"/assets/img/posts/media/2026/11/ichimoku-5-duong-tenkan-kijun-senkou-chikou-2.webp\" alt=\"Cách tính Ichimoku: biểu đồ năm đường Tenkan-sen, Kijun-sen, Senkou Span A, B và Chikou Span trên giá vàng D1 ngày 30/09/2026\" width=\"1920\" height=\"1080\" loading=\"lazy\" decoding=\"async\"><figcaption>Cách Tính 5 Đường Ichimoku Với Chu Kỳ 9-26-52</figcaption></figure>\n<p><strong>Cách tính Ichimoku</strong> chỉ dùng phép tìm giá cao nhất, giá thấp nhất rồi lấy trung điểm, không có đường trung bình động hay độ lệch chuẩn nào. Nhờ vậy trader có thể tự kiểm tra từng đường bằng tay.</p>\n<p>Hai đường đầu tiên là trung điểm của biên độ giá trong một khoảng nến:</p>\n<blockquote><p><strong>Tenkan-sen = (Giá cao nhất 9 nến + Giá thấp nhất 9 nến) ÷ 2</strong></p>\n</blockquote>\n<blockquote><p><strong>Kijun-sen = (Giá cao nhất 26 nến + Giá thấp nhất 26 nến) ÷ 2</strong></p>\n</blockquote>\n<p>Hai đường mây và đường trễ được dựng từ đó:</p>\n<blockquote><p><strong>Senkou Span A = (Tenkan-sen + Kijun-sen) ÷ 2, vẽ lệch ra trước 26 nến</strong></p>\n</blockquote>\n<blockquote><p><strong>Senkou Span B = (Giá cao nhất 52 nến + Giá thấp nhất 52 nến) ÷ 2, vẽ lệch ra trước 26 nến</strong></p>\n</blockquote>\n<p><strong>Chikou Span = Giá đóng cửa hiện tại, vẽ lùi về sau 26 nến</strong></p>\n<p>Công thức này khớp với mô tả của StockCharts và Wikipedia. Số 9, 26 và 52 là độ dài khoảng nhìn lại, còn số 26 thứ hai là độ dịch của mây và đường trễ, hai việc này hay bị nhầm.</p>\n<h3 id=\"vi_du_tinh_tay_tren_nen_vang_ngay_30092026\">Ví Dụ Tính Tay Trên Nến Vàng Ngày 30/09/2026</h3>\n<p>Để thấy từng bước, trader có thể lấy nến ngày D1 của hợp đồng vàng tương lai COMEX (GC) chốt ngày 30/09/2026, giá đóng cửa 4.186,70 USD. Các con số dưới đây tính từ dữ liệu giá thật rồi đối chiếu lại bằng tay.</p>\n<div data-block=\"table\"><table><thead><tr><th>Đường</th><th>Giá cao nhất</th><th>Giá thấp nhất</th><th>Kết quả</th></tr></thead><tbody><tr><td><strong>Tenkan-sen (9 nến)</strong></td><td>4.439,80</td><td>4.143,10</td><td>4.291,45</td></tr><tr><td><strong>Kijun-sen (26 nến)</strong></td><td>4.755,00</td><td>4.143,10</td><td>4.449,05</td></tr><tr><td><strong>Senkou Span A</strong></td><td>—</td><td>—</td><td>(4.291,45 + 4.449,05) ÷ 2 = 4.370,25</td></tr><tr><td><strong>Senkou Span B (52 nến)</strong></td><td>4.755,00</td><td>3.986,50</td><td>4.370,75</td></tr></tbody></table>\n</div>\n<p><strong>Số liệu: nến ngày GC=F của Yahoo Finance, lấy ngày 04/11/2026, tự tính theo công thức Ichimoku chuẩn. Đây là giá quá khứ, không phải khuyến nghị vào lệnh.</strong></p>\n<p>Kết quả cho thấy giá đóng cửa 4.186,70 nằm dưới cả Tenkan-sen (4.291,45) lẫn Kijun-sen (4.449,05). Hai giá trị Senkou 4.370,25 và 4.370,75 sẽ được vẽ ở nến thứ 26 tính từ ngày này, tức phần mây tương lai lúc đó gần như mỏng dính vì hai đường chỉ lệch nhau 0,50 điểm.</p>\n<p>Trên biểu đồ, dòng chú giải Senkou A và Senkou B hiện 4.457,25 và 4.346,95. Đó là phần mây đang nằm đúng ở nến 30/09, được tính từ 26 nến trước, chứ không phải hai số trong bảng. Đây là chỗ trader hay đọc nhầm khi so chart với phép tính tay.</p>\n<p>Vàng trên Yahoo là hợp đồng tương lai COMEX nên giá lệch đôi chút so với XAUUSD tại sàn. Trader dùng MT5 có thể thấy số hơi khác nhưng cách tính vẫn giữ nguyên.</p>\n<h2 id=\"may_kumo_la_gi_va_cach_doc_may_ichimoku\">Mây Kumo Là Gì Và Cách Đọc Mây Ichimoku</h2>\n<figure><img src=\"/assets/img/posts/media/2026/11/gia-vuot-va-roi-khoi-may-kumo-ichimoku.webp\" alt=\"Mây Kumo là gì: giá vàng D1 vượt lên mây ngày 10/08/2026 và rơi khỏi mây ngày 28/09/2026, mẫu 8 lần đúng 4 lần\" width=\"1920\" height=\"1080\" loading=\"lazy\" decoding=\"async\"><figcaption>Mây Kumo Là Gì Và Cách Đọc Mây Ichimoku</figcaption></figure>\n<p><strong>Mây Kumo là gì?</strong> Mây Kumo là vùng nằm giữa Senkou Span A và Senkou Span B, đóng vai trò hỗ trợ khi giá ở trên mây và kháng cự khi giá ở dưới mây. Vì mây lệch ra trước 26 nến nên trader nhìn thấy vùng này trước khi giá chạm tới.</p>\n<p>Theo tài liệu của StockCharts, giá nằm trên mây là xu hướng tăng, nằm dưới mây là xu hướng giảm và nằm trong mây là trạng thái đi ngang. Khi Senkou Span A cao hơn Senkou Span B, mây thường được tô xanh (thiên tăng), ngược lại mây đỏ thiên giảm. Tài liệu này không bàn về độ dày của mây, nên các lời đồn như “mây dày thì đứng vững hơn” cần được kiểm chứng riêng.</p>\n<p>Trader thường đọc mây theo bốn dấu hiệu:</p>\n<ul><li><strong>Vị trí của giá:</strong> trên, trong hay dưới mây.</li><li><strong>Màu mây:</strong> xanh khi Span A cao hơn Span B, đỏ khi ngược lại.</li><li><strong>Điểm xoắn:</strong> chỗ hai đường Senkou đổi vị trí, nhiều trader coi đó là lúc bối cảnh có thể đổi.</li><li><strong>Độ dày của mây:</strong> nhiều trader coi mây mỏng là vùng yếu, nhưng nguồn tham khảo ở trên không bàn nội dung này.</li></ul>\n<p>Những dấu hiệu này nghe hợp lý nhưng chưa phải quy luật, vì tất cả đều trễ so với giá thực tế. Mây chỉ tóm tắt dữ liệu 26 và 52 nến trước chứ không dự báo gì mới.</p>\n<h3 id=\"hai_lan_gia_vuot_va_roi_khoi_may_tren_vang\">Hai Lần Giá Vượt Và Rơi Khỏi Mây Trên Vàng</h3>\n<p>Để thử quy tắc “đóng cửa ra khỏi mây”, phép đo quét toàn bộ nến ngày GC từ 01/06/2025 đến 03/11/2026. Quy tắc dùng là nến đóng cửa vượt biên trên hoặc rơi dưới biên dưới của mây khi nến liền trước chưa ở ngoài mây về cùng phía đó, tính cả lần giá nhảy thẳng từ dưới mây lên trên mây. Kết quả ra <strong>8 lần</strong>, và giá đi đúng hướng sau 10 nến ở <strong>4 lần</strong>.</p>\n<p>Hai ví dụ trong cùng một chart cho thấy rõ lần đúng lẫn lần sai:</p>\n<ol><li><strong>Ngày 10/08/2026, đóng cửa vượt mây:</strong> giá đóng 4.419,70 so với biên trên mây 4.405,10. Sau 10 nến, giá đóng 4.697,80, tức <strong>tăng 6,29%</strong>.</li><li><strong>Ngày 28/09/2026, đóng cửa rơi khỏi mây:</strong> giá đóng 4.168,40 so với biên dưới mây 4.276,25. Sau 10 nến, giá đóng 4.190,60, tức <strong>tăng 0,53%</strong>, ngược hướng tín hiệu giảm.</li></ol>\n<p><strong>Số liệu: nến ngày GC=F của Yahoo Finance, lấy ngày 04/11/2026, mây tính theo Ichimoku 9-26-52. Mẫu 8 lần, 4 lần đúng hướng sau 10 nến, đây là giá quá khứ, không phải khuyến nghị vào lệnh.</strong></p>\n<p>Mẫu 8 lần là quá nhỏ để rút ra quy luật. Kết quả này chỉ cho thấy tín hiệu mây không tự động có lợi thế, và trader cần các điều kiện bổ sung như vị trí đường Chikou hay đường Kijun trước khi tin vào nó.</p>\n<h2 id=\"tenkan_sen_kijun_sen_cach_doc_giao_cat_va_diem_yeu\">Tenkan Sen Kijun Sen: Cách Đọc Giao Cắt Và Điểm Yếu</h2>\n<figure><img src=\"/assets/img/posts/media/2026/11/tenkan-cat-kijun-dung-sai-gia-vang.webp\" alt=\"Tenkan-sen Kijun-sen giao cắt trên giá vàng D1: ba lần cắt ngày 23/02, 17/03 và 13/04/2026, gồm cả lần đúng và lần sai\" width=\"1920\" height=\"1080\" loading=\"lazy\" decoding=\"async\"><figcaption>Tenkan Sen Kijun Sen: Cách Đọc Giao Cắt Và Điểm Yếu</figcaption></figure>\n<p><strong>Tenkan-sen Kijun-sen giao cắt</strong> là tín hiệu kinh điển của Ichimoku, tương tự cú cắt hai đường trung bình trên các chỉ báo khác. Khi Tenkan-sen cắt lên trên Kijun-sen, trader coi đó là tín hiệu tăng, cắt xuống là tín hiệu giảm.</p>\n<p>Theo StockCharts, cú cắt hiệu lực nhất là cắt lên trong xu hướng tăng hoặc cắt xuống trong xu hướng giảm. Tín hiệu ngược chiều xu hướng chung bị xem là yếu hơn. Nguồn này cũng lưu ý cú cắt có thể hiếm khi giá đang chạy mạnh, và đề xuất việc giá cắt Kijun-sen như một tín hiệu thường xuyên hơn.</p>\n<p>Điều trader dễ bỏ sót là Tenkan-sen và Kijun-sen đều là trung điểm của biên độ giá chứ không phải trung bình, nên chúng đi ngang từng đoạn dài khi giá chưa lập đỉnh hoặc đáy mới. Cú cắt trong những đoạn này thường chỉ phản ánh nhiễu.</p>\n<h3 id=\"ty_le_dung_sai_cua_15_lan_cat_tren_vang\">Tỷ Lệ Đúng Sai Của 15 Lần Cắt Trên Vàng</h3>\n<p>Phép đo ở đây lấy toàn bộ các lần Tenkan-sen cắt Kijun-sen trên nến ngày GC từ 01/06/2025 đến 03/11/2026, không lọc theo mây hay xu hướng. Kết quả có <strong>15 lần cắt</strong>, và giá đi đúng hướng sau 10 nến ở <strong>8 lần</strong>.</p>\n<p>Khi chia theo vị trí so với mây, <strong>sáu lần cắt thuận chiều mây</strong> (cắt lên khi giá trên mây, cắt xuống khi giá dưới mây) có 4 lần đúng. Chín lần còn lại có 4 lần đúng. Chênh lệch này nhìn hấp dẫn nhưng mẫu quá nhỏ, nên không nên coi “lọc theo mây” là bí quyết.</p>\n<p>Ba lần cắt trên chart minh họa sự khác biệt giữa các tình huống:</p>\n<ol><li><strong>23/02/2026, Tenkan cắt lên Kijun khi giá trên mây:</strong> giá đóng 5.225,60. Sau 10 nến giá đóng <strong>thấp hơn 2,33%</strong>, tín hiệu sai, và trong 10 nến đó giá có lúc thấp hơn giá đóng 4,22%.</li><li><strong>17/03/2026, Tenkan cắt xuống Kijun:</strong> giá đóng 5.008,20 và vẫn trên mây. Sau 10 nến giá <strong>giảm 7,20%</strong>, tín hiệu đúng. Trong 10 nến đó giá có lúc thấp hơn giá đóng 18,13%, còn lúc ngược chiều xa nhất chỉ cao hơn 0,28%.</li><li><strong>13/04/2026, Tenkan cắt lên Kijun khi giá dưới mây:</strong> giá đóng 4.767,40. Sau 10 nến giá <strong>giảm 1,55%</strong>, tín hiệu sai, trong 10 nến đó giá có lúc thấp hơn giá đóng 2,00%, và đây cũng là kiểu cắt ngược chiều mây.</li></ol>\n<p><strong>Số liệu: nến ngày GC=F của Yahoo Finance, lấy ngày 04/11/2026, kết quả đo sau 10 nến theo giá đóng cửa. Mẫu 15 lần, 8 lần đúng hướng, đây là giá quá khứ, không phải khuyến nghị vào lệnh.</strong></p>\n<p>Vì vậy, trader nên coi cú cắt như một dấu hiệu cần xác nhận thay vì lệnh vào. Cách xác nhận phổ biến là xem giá đã đóng cửa ở đâu so với mây và Kijun-sen, rồi đặt điểm dừng lỗ theo cấu trúc giá như trong bài <a href=\"/vi/stop-loss-la-gi-cach-dat-cat-lo\">Stop Loss là gì</a>.</p>\n<h2 id=\"chikou_span_va_cach_doc_ichimoku_khi_ghep_5_duong\">Chikou Span Và Cách Đọc Ichimoku Khi Ghép 5 Đường</h2>\n<p><strong>Chikou Span</strong> là giá đóng cửa hiện tại được vẽ lùi về 26 nến, dùng để so sánh giá hôm nay với giá của 26 nến trước. Nếu đường này nằm trên giá của thời điểm đó, trader coi đà tăng còn giữ, và ngược lại.</p>\n<p>Chikou Span không dự báo gì, nó chỉ xác nhận một việc đã xảy ra. Trên chart 30/09/2026, đường Chikou (giá 4.186,70) nằm thấp hơn giá đóng cửa 26 nến trước là 4.697,80, phù hợp với việc giá nằm dưới cả hai đường Tenkan-sen và Kijun-sen.</p>\n<p>Khi ghép năm đường, trader có thể chạy qua một danh sách kiểm tra ngắn, đọc theo thứ tự từ lớn đến nhỏ:</p>\n<ol><li><strong>Giá so với mây:</strong> trên, trong hay dưới.</li><li><strong>Màu và độ xoắn của mây phía trước:</strong> cho biết bối cảnh 26 nến tới.</li><li><strong>Giá so với Kijun-sen:</strong> xác định xu hướng trung hạn.</li><li><strong>Tenkan-sen so với Kijun-sen:</strong> động lượng ngắn hạn, cú cắt nằm ở đây.</li><li><strong>Chikou Span so với giá cũ:</strong> xác nhận cuối cùng.</li></ol>\n<p>Khi cả năm mục cùng chỉ một hướng, bức tranh được gọi là đồng thuận. Nhưng đồng thuận chỉ nói rằng hệ thống đang nhất trí với nhau, chưa nói rằng giá sẽ đi tiếp. Trader vẫn phải có kế hoạch cắt lỗ riêng, đúng như nguyên tắc ở bài <a href=\"/vi/quan-ly-von-forex-va-cach-tinh-lot\">quản lý vốn forex và cách tính lot</a>.</p>\n<h2 id=\"chien_luoc_ichimoku_forex_cai_tren_mt5_khung_thoi_gian_va_gioi_han\">Chiến Lược Ichimoku Forex: Cài Trên MT5, Khung Thời Gian Và Giới Hạn</h2>\n<p><strong>Chiến lược Ichimoku forex</strong> phổ biến nhất là xác định xu hướng bằng mây và Kijun-sen trên khung lớn, rồi dùng cú cắt Tenkan-sen hoặc vùng hỗ trợ kháng cự để chọn điểm vào. Bài này không đưa ra bộ quy tắc vào lệnh cố định vì số liệu ở trên chưa chứng minh lợi thế nào.</p>\n<p>Trên MT5, Ichimoku nằm ở menu Insert, mục Indicators, nhóm Trend, tên Ichimoku Kinko Hyo, và trader nên nhập ba tham số 9, 26, 52 nếu muốn khớp với bộ chuẩn trong bài. Chỉ báo này có cả trên MT4, còn khác biệt giữa hai nền tảng được giải thích ở bài <a href=\"/vi/su-khac-nhau-giua-mt4-va-mt5\">sự khác nhau giữa MT4 và MT5</a>.</p>\n<p>Những giới hạn trader nên nhớ khi dùng Ichimoku:</p>\n<ul><li><strong>Chỉ báo trễ:</strong> mọi đường đều dựng từ dữ liệu 9, 26 hoặc 52 nến đã qua.</li><li><strong>Thị trường đi ngang:</strong> Tenkan-sen và Kijun-sen đi ngang rồi cắt nhau liên tục, sinh nhiều tín hiệu giả.</li><li><strong>Khung thời gian nhỏ:</strong> nến M1 hay M5 nhiễu hơn nhiều, bộ 9-26-52 vốn thiết kế cho biểu đồ ngày.</li><li><strong>Chưa có bộ tham số tối ưu chung:</strong> Wikipedia có nhắc các biến thể 10-30-60 và 20-60-120 cho một số thị trường, còn StockCharts chỉ nói tham số có thể chỉnh theo phong cách giao dịch. Chưa có số liệu nào ở đây kiểm chứng các lựa chọn này.</li><li><strong>Nhiều đường cùng lúc:</strong> càng nhiều đường, trader càng dễ tìm thấy “bằng chứng” cho điều mình đã muốn tin sẵn.</li></ul>\n<p>Cách thực tế hơn là bắt đầu trên khung D1 hoặc H4, ghi lại từng lần Ichimoku báo tín hiệu và kết quả sau 10 nến theo cách vừa làm ở trên. Một cuốn <a href=\"/vi/nhat-ky-giao-dich-trading-journal\">nhật ký giao dịch</a> đủ vài chục lần sẽ cho trader con số thật cho tài khoản của riêng mình. Với người giữ lệnh vài ngày, bài <a href=\"/vi/swing-trading-la-gi-giao-dich-swing\">Swing Trading là gì</a> mô tả chi phí giữ lệnh cần tính cùng.</p>\n<p>Trader đang cân nhắc chọn sàn để chạy biểu đồ có thể xem thêm trang <a href=\"/vi/broker\">so sánh sàn forex</a>. BackComTrader là đối tác giới thiệu (IB/affiliate) độc lập của các sàn này, khoản hoàn phí được trích từ hoa hồng sàn trả cho BackComTrader, chi tiết ở <a href=\"/vi/risk-disclaimer\">tuyên bố rủi ro</a>. Ichimoku cũng không thay thế việc xác định hỗ trợ và kháng cự bằng đỉnh đáy giá. Bài <a href=\"/vi/ho-tro-va-khang-cu-cach-xac-dinh\">hỗ trợ và kháng cự: 5 cách xác định đúng vùng</a> và bài <a href=\"/vi/fibonacci-la-gi-cach-ve-fibonacci\">Fibonacci retracement</a> là hai cách bổ sung phổ biến để kiểm tra lại vùng mây.</p>\n<h2 id=\"cau_hoi_thuong_gap_ve_ichimoku\">Câu Hỏi Thường Gặp Về Ichimoku</h2>\n<div data-block=\"faq\"><details open><summary><h3 id=\"ichimoku_la_gi_va_co_dung_cho_forex_duoc_khong\">Ichimoku Là Gì Và Có Dùng Cho Forex Được Không?</h3>\n</summary><div data-role=\"answer\"><p><strong>Ichimoku là gì</strong> thì câu đầu tiên cần nhớ: đây là hệ thống năm đường tính từ giá cao, thấp và đóng cửa, chạy được trên mọi thị trường có biểu đồ nến, kể cả forex và vàng. Không có bằng chứng ở bài này cho thấy Ichimoku hiệu quả hơn các chỉ báo khác. Trader nên thử trên khung ngày trước và ghi lại kết quả.</p>\n</div>\n</details>\n<details><summary><h3 id=\"cai_dat_ichimoku_mac_dinh_la_gi\">Cài Đặt Ichimoku Mặc Định Là Gì?</h3>\n</summary><div data-role=\"answer\"><p>Cài đặt mặc định là 9, 26 và 52, trong đó 9 là độ dài Tenkan-sen, 26 là độ dài Kijun-sen cùng độ dịch của mây, 52 là độ dài Senkou Span B. Đây là bộ chuẩn theo tài liệu của StockCharts, còn giá trị điền sẵn trên từng nền tảng thì trader nên tự kiểm tra trên terminal của mình. Việc đổi sang bộ khác chưa được kiểm chứng rộng rãi, nên cần thử kỹ trên dữ liệu quá khứ.</p>\n</div>\n</details>\n<details><summary><h3 id=\"may_ichimoku_xanh_va_do_khac_nhau_the_nao\">Mây Ichimoku Xanh Và Đỏ Khác Nhau Thế Nào?</h3>\n</summary><div data-role=\"answer\"><p>Mây xanh xuất hiện khi Senkou Span A cao hơn Senkou Span B, thường được hiểu là bối cảnh thiên tăng, còn mây đỏ là bối cảnh thiên giảm. Màu mây không phải tín hiệu vào lệnh. Trong mẫu 8 lần giá ra khỏi mây trên vàng ở trên, chỉ 4 lần giá đi đúng hướng sau 10 nến.</p>\n</div>\n</details>\n<details><summary><h3 id=\"tenkan_sen_cat_kijun_sen_co_dang_tin_khong\">Tenkan Sen Cắt Kijun Sen Có Đáng Tin Không?</h3>\n</summary><div data-role=\"answer\"><p>Không có câu trả lời chung. Trên vàng D1 từ 06/2025 đến 11/2026, 15 lần cắt chỉ có 8 lần giá đi đúng hướng sau 10 nến, gần như tung đồng xu. Vì vậy trader nên dùng cú cắt kèm xác nhận như vị trí giá so với mây và cấu trúc đỉnh đáy, rồi đặt điểm dừng lỗ trước khi vào lệnh.</p>\n</div>\n</details>\n</div>\n<h2 id=\"ket_luan_ichimoku_la_ban_do_boi_canh_khong_phai_may_phat_lenh\">Kết Luận: Ichimoku Là Bản Đồ Bối Cảnh, Không Phải Máy Phát Lệnh</h2>\n<p><strong>Ichimoku là gì</strong> có thể tóm lại thành ba ý: năm đường dựng từ giá cao nhất, thấp nhất và đóng cửa; mây Kumo vẽ trước 26 nến; mọi tín hiệu đều trễ vì dựa trên dữ liệu đã qua. Trader nên nhìn Ichimoku như bản đồ bối cảnh cho xu hướng, động lượng và vùng giá cần theo dõi, chứ không phải một hệ thống tự cho lệnh.</p>\n<p>Số liệu trên vàng cho thấy cả tín hiệu mây lẫn tín hiệu cắt đường đều chỉ đúng khoảng một nửa số lần. Cách làm hợp lý là tự ghi lại kết quả trên khung ngày, so với <a href=\"/vi/chi-bao-rsi-la-gi-cach-dung\">RSI</a> hoặc <a href=\"/vi/macd-la-gi-cach-doc-macd\">MACD</a>, rồi chỉ giữ lại điều kiện nào thật sự cải thiện kết quả của riêng mình.</p>\n<blockquote><p><strong>Disclaimer:</strong> Nội dung được BackComTrader tổng hợp nhằm mục đích cung cấp thông tin và tham khảo, không phải lời khuyên đầu tư, khuyến nghị giao dịch hay tư vấn tài chính. Các ví dụ dùng giá quá khứ của hợp đồng vàng tương lai COMEX, kết quả trong quá khứ không bảo đảm kết quả tương lai. Giao dịch forex và CFD có rủi ro mất vốn, trader cần tự cân nhắc.</p>\n</blockquote>\n<aside data-block=\"top-brokers\" aria-label=\"Top sàn Forex uy tín 2026\"><p data-role=\"badge\">★ Đề xuất</p>\n<p data-role=\"title\">Top sàn Forex uy tín 2026</p>\n<ul><li><a href=\"https://go.backcom.io/exness\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/01/exness.webp\" alt=\"Exness\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Exness</strong><span data-role=\"rating\">4.9</span><span data-role=\"label\">100% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://go.backcom.io/xm\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/12/xm.webp\" alt=\"XM\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>XM</strong><span data-role=\"rating\">4.8</span><span data-role=\"label\">90% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://go.backcom.io/hfm\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/05/hfm.webp\" alt=\"HFM\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>HFM</strong><span data-role=\"rating\">4.7</span><span data-role=\"label\">100% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://go.backcom.io/vantage\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/03/idQAXq_VIl_logos.webp\" alt=\"Vantage\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Vantage</strong><span data-role=\"rating\">4.6</span><span data-role=\"label\">100% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://ic.com/?camp=95095\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/08/ICMarkets.webp\" alt=\"IC Markets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>IC Markets</strong><span data-role=\"rating\">4.6</span><span data-role=\"label\">Hoàn phí $4 / lot</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://vtm.pro/la5-com/vi/0kpZyuRX\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/04/vtmarkets.webp\" alt=\"VTMarkets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>VTMarkets</strong><span data-role=\"rating\">4.5</span><span data-role=\"label\">100% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://go.backcom.io/ecmarkets\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/04/ec-markets.webp\" alt=\"ECMarkets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>ECMarkets</strong><span data-role=\"rating\">4.4</span><span data-role=\"label\">100% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://ultgo.com/la-com/ENGLISH/BX0KiiF3\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/12/ultima.webp\" alt=\"Ultima\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Ultima</strong><span data-role=\"rating\">4.4</span><span data-role=\"label\">100% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li></ul>\n</aside>",
+ "faq": [
+  {
+   "q": "Ichimoku Là Gì Và Có Dùng Cho Forex Được Không?",
+   "a": "Ichimoku là gì thì câu đầu tiên cần nhớ: đây là hệ thống năm đường tính từ giá cao, thấp và đóng cửa, chạy được trên mọi thị trường có biểu đồ nến, kể cả forex và vàng. Không có bằng chứng ở bài này cho thấy Ichimoku hiệu quả hơn các chỉ báo khác. Trader nên thử trên khung ngày trước và ghi lại kết quả."
+  },
+  {
+   "q": "Cài Đặt Ichimoku Mặc Định Là Gì?",
+   "a": "Cài đặt mặc định là 9, 26 và 52, trong đó 9 là độ dài Tenkan-sen, 26 là độ dài Kijun-sen cùng độ dịch của mây, 52 là độ dài Senkou Span B. Đây là bộ chuẩn theo tài liệu của StockCharts, còn giá trị điền sẵn trên từng nền tảng thì trader nên tự kiểm tra trên terminal của mình. Việc đổi sang bộ khác chưa được kiểm chứng rộng rãi, nên cần thử kỹ trên dữ liệu quá khứ."
+  },
+  {
+   "q": "Mây Ichimoku Xanh Và Đỏ Khác Nhau Thế Nào?",
+   "a": "Mây xanh xuất hiện khi Senkou Span A cao hơn Senkou Span B, thường được hiểu là bối cảnh thiên tăng, còn mây đỏ là bối cảnh thiên giảm. Màu mây không phải tín hiệu vào lệnh. Trong mẫu 8 lần giá ra khỏi mây trên vàng ở trên, chỉ 4 lần giá đi đúng hướng sau 10 nến."
+  },
+  {
+   "q": "Tenkan Sen Cắt Kijun Sen Có Đáng Tin Không?",
+   "a": "Không có câu trả lời chung. Trên vàng D1 từ 06/2025 đến 11/2026, 15 lần cắt chỉ có 8 lần giá đi đúng hướng sau 10 nến, gần như tung đồng xu. Vì vậy trader nên dùng cú cắt kèm xác nhận như vị trí giá so với mây và cấu trúc đỉnh đáy, rồi đặt điểm dừng lỗ trước khi vào lệnh."
+  }
+ ],
+ "related": [
+  "open-interest-la-gi-cach-doc-futures-crypto",
+  "cach-ve-trendline-duong-xu-huong",
+  "fibonacci-la-gi-cach-ve-fibonacci"
+ ],
+ "alternates": {
+  "vi": "/vi/ichimoku-la-gi-cach-doc-ichimoku",
+  "en": "/en/ichimoku-cloud-explained-how-to-read"
+ },
+ "blocks": [
+  "faq",
+  "table",
+  "top-brokers"
+ ],
+ "source": "https://backcom.io/vi/ichimoku-la-gi-cach-doc-ichimoku",
+ "listReadingMinutes": 14,
+ "images": [
+  "/assets/img/posts/media/2026/11/ichimoku-la-gi-he-thong-5-duong-hosoda.webp",
+  "/assets/img/posts/media/2026/11/ichimoku-5-duong-tenkan-kijun-senkou-chikou-2.webp",
+  "/assets/img/posts/media/2026/11/gia-vuot-va-roi-khoi-may-kumo-ichimoku.webp",
+  "/assets/img/posts/media/2026/11/tenkan-cat-kijun-dung-sai-gia-vang.webp",
+  "/assets/img/posts/uploads/2026/01/exness.webp",
+  "/assets/img/posts/uploads/2025/12/xm.webp",
+  "/assets/img/posts/uploads/2025/05/hfm.webp",
+  "/assets/img/posts/uploads/2026/03/idQAXq_VIl_logos.webp",
+  "/assets/img/posts/uploads/2026/08/ICMarkets.webp",
+  "/assets/img/posts/uploads/2026/04/vtmarkets.webp",
+  "/assets/img/posts/uploads/2026/04/ec-markets.webp",
+  "/assets/img/posts/uploads/2025/12/ultima.webp"
+ ]
+}

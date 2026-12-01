@@ -1,0 +1,188 @@
+{
+ "slug": "bot-grid-la-gi-cach-cai-bot-luoi",
+ "lang": "vi",
+ "url": "/vi/bot-grid-la-gi-cach-cai-bot-luoi",
+ "title": "Bot Grid Là Gì? Cách Cài Bot Giao Dịch Lưới Trên OKX, Binance Và Rủi Ro",
+ "seoTitle": "Bot Grid Là Gì? Cách Cài Bot Lưới Trên OKX, Binance",
+ "description": "Grid bot là gì, cách cài bot grid OKX, Binance, Bitget: chọn khoảng giá, số lưới cho bot giao dịch lưới, phí mỗi lệnh và rủi ro khi giá phá lưới.",
+ "excerpt": "Cơ chế mua thấp bán cao tự động của bot lưới trên ba sàn lớn: tham số cần…",
+ "category": "bot-cong-cu",
+ "categoryName": "Bot & Công Cụ",
+ "categories": [
+  "bot-cong-cu"
+ ],
+ "tags": [
+  "Crypto"
+ ],
+ "author": "bermouth",
+ "reviewer": "",
+ "published": "2026-10-20",
+ "updated": "2026-10-19",
+ "publishedAt": "2026-10-20T00:00:00+00:00",
+ "updatedAt": "2026-10-19T09:26:09+00:00",
+ "readingMinutes": 13,
+ "cover": "/assets/img/posts/uploads/2026/10/bot-grid-la-gi-thumbnail.webp",
+ "coverAlt": "Bot grid là gì? Cách cài bot giao dịch lưới trên OKX, Binance, Bitget và rủi ro cần biết",
+ "coverCard": "/assets/img/posts/uploads/2026/10/bot-grid-la-gi-thumbnail-768x432.webp",
+ "summaryLabel": "Tóm tắt",
+ "summary": "Cơ chế mua thấp bán cao tự động của bot lưới trên ba sàn lớn: tham số cần đặt, chi phí thật mỗi lệnh khớp và cách xử lý khi giá thoát khỏi vùng lưới.",
+ "toc": [
+  {
+   "id": "bot_grid_la_gi_co_che_cua_bot_giao_dich_luoi",
+   "text": "Bot Grid Là Gì? Cơ Chế Của Bot Giao Dịch Lưới",
+   "level": 2
+  },
+  {
+   "id": "vi_sao_bot_grid_hop_thi_truong_di_ngang",
+   "text": "Vì Sao Bot Grid Hợp Thị Trường Đi Ngang",
+   "level": 3
+  },
+  {
+   "id": "spot_grid_va_futures_grid_khac_nhau_the_nao",
+   "text": "Spot Grid Và Futures Grid Khác Nhau Thế Nào?",
+   "level": 2
+  },
+  {
+   "id": "ba_huong_futures_grid_long_short_va_neutral",
+   "text": "Ba Hướng Futures Grid: Long, Short Và Neutral",
+   "level": 3
+  },
+  {
+   "id": "cach_cai_bot_grid_tren_okx_binance_bitget_tung_buoc",
+   "text": "Cách Cài Bot Grid Trên OKX, Binance, Bitget Từng Bước",
+   "level": 2
+  },
+  {
+   "id": "cai_bot_grid_okx_set_myself_hay_ai_strategy",
+   "text": "Cài Bot Grid OKX: Set Myself Hay AI Strategy",
+   "level": 3
+  },
+  {
+   "id": "cai_bot_grid_binance_manual_ai_va_popular",
+   "text": "Cài Bot Grid Binance: Manual, AI Và Popular",
+   "level": 3
+  },
+  {
+   "id": "cai_bot_grid_tren_bitget_dieu_kien_kich_hoat_va_tpsl",
+   "text": "Cài Bot Grid Trên Bitget: Điều Kiện Kích Hoạt Và TP/SL",
+   "level": 3
+  },
+  {
+   "id": "chon_khoang_gia_so_luoi_va_von_cho_bot_grid",
+   "text": "Chọn Khoảng Giá, Số Lưới Và Vốn Cho Bot Grid",
+   "level": 2
+  },
+  {
+   "id": "phi_cua_bot_grid_vi_sao_nhieu_luoi_ton_phi_hon",
+   "text": "Phí Của Bot Grid: Vì Sao Nhiều Lưới Tốn Phí Hơn",
+   "level": 2
+  },
+  {
+   "id": "rui_ro_khi_gia_pha_khoi_luoi_va_cach_dung_bot",
+   "text": "Rủi Ro Khi Giá Phá Khỏi Lưới Và Cách Dừng Bot",
+   "level": 2
+  },
+  {
+   "id": "gia_thoat_khoi_khoang_luoi_bot_lam_gi_tren_tung_san",
+   "text": "Giá Thoát Khỏi Khoảng Lưới: Bot Làm Gì Trên Từng Sàn",
+   "level": 3
+  },
+  {
+   "id": "dung_bot_grid_ban_coin_theo_gia_thi_truong_hay_giu_lai",
+   "text": "Dừng Bot Grid: Bán Coin Theo Giá Thị Trường Hay Giữ Lại?",
+   "level": 3
+  },
+  {
+   "id": "cau_hoi_thuong_gap_ve_bot_grid",
+   "text": "Câu Hỏi Thường Gặp Về Bot Grid",
+   "level": 2
+  },
+  {
+   "id": "grid_bot_la_gi_co_khac_gi_bot_grid_khong",
+   "text": "Grid Bot Là Gì, Có Khác Gì Bot Grid Không?",
+   "level": 3
+  },
+  {
+   "id": "bot_grid_co_lai_khong_va_bi_lo_khi_nao",
+   "text": "Bot Grid Có Lãi Không Và Bị Lỗ Khi Nào?",
+   "level": 3
+  },
+  {
+   "id": "bot_grid_co_ton_phi_khong",
+   "text": "Bot Grid Có Tốn Phí Không?",
+   "level": 3
+  },
+  {
+   "id": "nen_dat_bao_nhieu_luoi_cho_mot_bot_grid",
+   "text": "Nên Đặt Bao Nhiêu Lưới Cho Một Bot Grid?",
+   "level": 3
+  },
+  {
+   "id": "gia_vuot_khoi_khoang_luoi_thi_bot_grid_lam_gi",
+   "text": "Giá Vượt Khỏi Khoảng Lưới Thì Bot Grid Làm Gì?",
+   "level": 3
+  },
+  {
+   "id": "ket_luan_bot_grid_la_cong_cu_ky_luat_khong_phai_may_in_tien",
+   "text": "Kết Luận: Bot Grid Là Công Cụ Kỷ Luật, Không Phải Máy In Tiền",
+   "level": 2
+  }
+ ],
+ "html": "<p>Thị trường đi ngang nhiều tuần khiến trader mệt mỏi vì phải canh mua thấp, bán cao bằng tay. <strong>Bot grid</strong> tự đặt và lặp lệnh trong vùng giá định trước, nhưng không tự tạo ra lợi nhuận. Muốn hiểu <strong>grid bot là gì</strong>, trader cần nhìn cả cơ chế của <strong>bot giao dịch lưới</strong>, phí mỗi lần khớp và tình huống giá phá vùng.</p>\n<p>Trong bài viết này, BackComTrader sẽ giải thích cách bot hoạt động, cách cài trên OKX, Binance, Bitget và những rủi ro cần tính trước khi bật bot.</p>\n<h2 id=\"bot_grid_la_gi_co_che_cua_bot_giao_dich_luoi\">Bot Grid Là Gì? Cơ Chế Của Bot Giao Dịch Lưới</h2>\n<figure><img width=\"1024\" height=\"576\" src=\"/assets/img/posts/uploads/2026/10/bot-grid-la-gi-co-che-luoi-1024x576.webp\" alt=\"Bot grid là gì: bot giao dịch lưới tự mua thấp, bán cao và lặp lại trong vùng giá 100 đến 400, không bảo đảm có lãi\" loading=\"lazy\" decoding=\"async\"><figcaption>Bot Grid Là Gì? Cơ Chế Của Bot Giao Dịch Lưới</figcaption></figure>\n<p><strong>Bot grid</strong> (bot giao dịch lưới) là công cụ tự đặt lệnh mua và bán tại những mức định sẵn trong khoảng giá trader chọn. Bot mua ở mức thấp rồi bán ở mức cao hơn khi giá dao động qua lại, nhưng hoạt động theo tham số này không bảo đảm có lãi.</p>\n<p>Tham khảo trực tiếp: <a href=\"https://www.okx.com/en-eu/help/whats-the-spot-grid-bot-and-how-do-i-use-it\" target=\"_blank\" rel=\"noopener noreferrer\">giải thích spot grid bot chính thức của OKX</a>.</p>\n<p>Trả lời ngắn cho câu hỏi <strong>grid bot là gì</strong>: “lưới” là khoảng giữa các mức giá đặt lệnh. OKX minh họa vùng 100–400 chia ba lưới, tạo các đoạn 100–200, 200–300 và 300–400.</p>\n<p>Một chu kỳ diễn ra như sau:</p>\n<ol><li><strong>Phân bổ vốn:</strong> Bot dùng một phần tiền cấp cho chiến lược để mua coin ban đầu, phục vụ các lệnh bán.</li><li><strong>Rải lệnh limit:</strong> Bot đặt lệnh mua dưới giá hiện tại và đặt lệnh bán trên giá hiện tại theo các mức lưới đã chọn.</li><li><strong>Đặt lệnh đối ứng:</strong> Khi lệnh mua khớp, bot đặt lệnh bán tại mức lưới trên, còn sau khi bán khớp, bot đặt lệnh mua thấp hơn.</li><li><strong>Lặp lại:</strong> Chu trình tiếp tục khi giá dao động trong vùng và chưa chạm điều kiện dừng.</li></ol>\n<p>Ví dụ của Binance đặt BTC/USDC trong khoảng 40.000–60.000 với năm lưới, tức sáu mức giá. Đó là ví dụ cơ chế, không phải vùng giá nên áp dụng. Một lệnh mua chưa tạo lãi vì còn phải tính lệnh bán đối ứng và phí hai chiều.</p>\n<h3 id=\"vi_sao_bot_grid_hop_thi_truong_di_ngang\">Vì Sao Bot Grid Hợp Thị Trường Đi Ngang</h3>\n<p>Binance cho biết giao dịch lưới phù hợp với thị trường biến động trong vùng và đi ngang (sideways), vì bot giao dịch lưới giúp thực thi kỷ luật chứ không dự đoán hướng giá.</p>\n<ul><li><strong>Giá giảm kéo dài:</strong> Bot có thể mua qua nhiều mức rồi ôm coin đang lỗ, trong khi lợi nhuận từ các vòng trước chưa chắc bù được khoản lỗ đó.</li><li><strong>Giá tăng một mạch:</strong> Bot bán dần coin nên kết quả có thể thấp hơn chỉ nắm giữ, như Bitget lưu ý.</li></ul>\n<h2 id=\"spot_grid_va_futures_grid_khac_nhau_the_nao\">Spot Grid Và Futures Grid Khác Nhau Thế Nào?</h2>\n<figure><img width=\"1024\" height=\"576\" src=\"/assets/img/posts/uploads/2026/10/spot-grid-vs-futures-grid-1024x576.webp\" alt=\"Spot grid sở hữu coin thật và không bị thanh lý, còn futures grid dùng vị thế hợp đồng có đòn bẩy nên có thể bị thanh lý\" loading=\"lazy\" decoding=\"async\"><figcaption>Spot Grid Và Futures Grid Khác Nhau Thế Nào?</figcaption></figure>\n<p><strong>Spot grid</strong> mua bán coin trên thị trường giao ngay, trong khi <strong>Futures grid</strong> giao dịch hợp đồng, cho phép chọn hướng vị thế và sử dụng đòn bẩy. Vì vậy, hai loại bot grid có rủi ro khác nhau:</p>\n<figure><div data-block=\"table\"><table><thead><tr><th data-align=\"left\">Tiêu chí</th><th data-align=\"left\">Spot grid</th><th data-align=\"left\">Futures grid</th></tr></thead><tbody><tr><td data-align=\"left\"><strong>Tài sản</strong></td><td data-align=\"left\">Coin thật và đồng định giá trong ví spot.</td><td data-align=\"left\">Vị thế hợp đồng, không đồng nghĩa sở hữu coin.</td></tr><tr><td data-align=\"left\"><strong>Đòn bẩy</strong></td><td data-align=\"left\">Không có trong bot spot thông thường.</td><td data-align=\"left\">Có thể dùng. Biến động lãi/lỗ trên ký quỹ lớn hơn.</td></tr><tr><td data-align=\"left\"><strong>Rủi ro chính</strong></td><td data-align=\"left\">Ôm coin lỗ khi giá giảm, không bị thanh lý do đòn bẩy của bot.</td><td data-align=\"left\">Có thể bị thanh lý khi ký quỹ không đủ.</td></tr><tr><td data-align=\"left\"><strong>Chi phí</strong></td><td data-align=\"left\">Phí spot mỗi lệnh khớp.</td><td data-align=\"left\">Phí futures và funding fee nếu hợp đồng áp dụng.</td></tr></tbody></table>\n</div>\n</figure>\n<p>Đòn bẩy giảm ký quỹ cần nộp nhưng khuếch đại lãi/lỗ. Bitget cảnh báo lỗ futures trong một số tình huống có thể vượt vốn ban đầu đưa vào bot.</p>\n<h3 id=\"ba_huong_futures_grid_long_short_va_neutral\">Ba Hướng Futures Grid: Long, Short Và Neutral</h3>\n<p>Theo OKX, futures grid có ba hướng:</p>\n<ul><li><strong>Long:</strong> Thiên về vị thế mua, đặt lệnh mua ở vùng thấp rồi bán khi giá hồi.</li><li><strong>Short:</strong> Thiên về vị thế bán, bán ở vùng cao rồi mua lại khi giá giảm.</li><li><strong>Neutral:</strong> Mua dưới và bán trên giá hiện tại, khởi đầu không có vị thế định hướng.</li></ul>\n<p>Binance cho biết Long và Short có thể mở vị thế ngay, còn Neutral thì không, nhưng không hướng nào bảo đảm kết quả “ăn chắc”. Trước khi chọn bot, trader nên đọc <a href=\"/vi/futures-hay-spot-cho-nguoi-dung-moi\">futures hay spot cho người dùng mới</a>, <a href=\"/vi/cach-tinh-gia-thanh-ly-futures\">cách tính giá thanh lý futures</a> và <a href=\"/vi/so-sanh-binance-va-bybit\">so sánh Binance và Bybit</a>.</p>\n<h2 id=\"cach_cai_bot_grid_tren_okx_binance_bitget_tung_buoc\">Cách Cài Bot Grid Trên OKX, Binance, Bitget Từng Bước</h2>\n<figure><img width=\"1024\" height=\"576\" src=\"/assets/img/posts/uploads/2026/10/cach-cai-bot-grid-okx-binance-bitget-1024x576.webp\" alt=\"Cách cài bot grid OKX, bot grid Binance và Bitget: chọn cặp với vùng giá, chia lưới rồi cấp vốn, theo dõi kèm TP/SL\" loading=\"lazy\" decoding=\"async\"><figcaption>Cách Cài Bot Grid Trên OKX, Binance, Bitget Từng Bước</figcaption></figure>\n<p>Các bước sau dành cho spot grid, với tên menu tùy giao diện và tham số AI từ dữ liệu lịch sử, còn trader quyết định vùng giá, số lưới và vốn.</p>\n<h3 id=\"cai_bot_grid_okx_set_myself_hay_ai_strategy\">Cài Bot Grid OKX: Set Myself Hay AI Strategy</h3>\n<p>Đường vào <strong>bot grid OKX</strong> là Trade → Trading bots → Spot grid. OKX có Set myself, AI strategy từ backtest và lựa chọn sao chép bot. Với Set myself:</p>\n<ol><li><strong>Đặt vùng:</strong> Trader chọn cặp rồi nhập lower price và upper price để xác định vùng giao dịch của bot.</li><li><strong>Chia lưới:</strong> Chọn số lưới và kiểu arithmetic hoặc geometric, rồi xem Auto fill như dữ liệu tham khảo trước khi xác nhận tham số.</li><li><strong>Cấp vốn:</strong> Trader nhập vốn cho chiến lược, kiểm tra các thông số rồi bấm Create để tạo bot.</li><li><strong>Kiểm soát thoát lệnh:</strong> Nếu cần điều kiện thoát, trader thêm TP/SL, kiểm tra mức giá rồi chọn Confirm để kích hoạt bot.</li><li><strong>Theo dõi:</strong> Trader xem lệnh đang mở và dừng chiến lược trong tab Bots khi không còn muốn bot chạy.</li></ol>\n<p>Backtest của bot grid OKX không bảo đảm vùng giá gợi ý còn phù hợp.</p>\n<h3 id=\"cai_bot_grid_binance_manual_ai_va_popular\">Cài Bot Grid Binance: Manual, AI Và Popular</h3>\n<p>Trên web, mở Trade → Trading Bots → Create Strategy, chọn cặp rồi chọn AI, Popular hoặc Manual. Với <strong>bot grid Binance</strong>, Manual gồm:</p>\n<ol><li><strong>Nhập tham số:</strong> Trader chọn kiểu arithmetic hoặc geometric, rồi nhập lower price, upper price và số lưới cho vùng giao dịch.</li><li><strong>Xem chi phí:</strong> Sau khi nhập vốn, trader xem tỷ lệ lãi mỗi lưới đã trừ phí trước khi tiếp tục tạo chiến lược.</li><li><strong>Đặt tùy chọn:</strong> Trader cân nhắc trigger price, trailing up, TP/SL và cách xử lý số coin còn lại khi dừng bot.</li><li><strong>Tạo bot:</strong> Sau khi chọn Create, trader rà soát tham số, bấm Confirm rồi kiểm tra chiến lược vừa tạo trong mục Running.</li></ol>\n<p>Trên app, trader vào Trade → Bots → Spot Grid, chọn vốn từ Spot, Funding hoặc Earn tùy tài khoản và nhớ rằng AI cùng Popular không bảo đảm hiệu quả.</p>\n<h3 id=\"cai_bot_grid_tren_bitget_dieu_kien_kich_hoat_va_tpsl\">Cài Bot Grid Trên Bitget: Điều Kiện Kích Hoạt Và TP/SL</h3>\n<p>Trên web, trader vào Trade → Explore → Bots → Spot → Spot grid, chọn cặp và dùng AI hoặc Manual. Sau đó, nhập upper/lower limit, số lưới và vốn trước khi Create.</p>\n<p>Các mục tùy chọn cần đọc gồm:</p>\n<ol><li><strong>Bắt đầu:</strong> Trader chọn cho bot chạy ngay hoặc chỉ kích hoạt khi price trigger, RSI hay BOLL đạt điều kiện đã đặt.</li><li><strong>Kết thúc:</strong> Trader có thể dừng thủ công, dùng điều kiện chỉ báo hoặc đặt TP/SL để xác định thời điểm kết thúc chiến lược.</li><li><strong>Vận hành:</strong> Trailing grid, slippage và HODL mode thay đổi cách bot đặt lệnh hoặc giữ coin trong thời gian chạy.</li><li><strong>Dừng bot:</strong> Trước khi tạo bot, trader kiểm tra Sell at termination vì tùy chọn này quyết định cách xử lý coin khi bấm Terminate trong Running bots.</li></ol>\n<p>Các bước chi tiết xem <a href=\"https://www.bitget.com/support/articles/12560603820680\" target=\"_blank\" rel=\"noopener noreferrer\">hướng dẫn tạo spot grid chính thức của Bitget</a>.</p>\n<h2 id=\"chon_khoang_gia_so_luoi_va_von_cho_bot_grid\">Chọn Khoảng Giá, Số Lưới Và Vốn Cho Bot Grid</h2>\n<p><strong>Khoảng giá:</strong> Theo OKX, bot ngừng đặt lệnh mới ngoài vùng từ lower price đến upper price, nên trader cần tính trước kịch bản giá phá biên.</p>\n<p><strong>Kiểu lưới:</strong> Tài liệu bot grid Binance minh họa hai cách chia:</p>\n<figure><div data-block=\"table\"><table><thead><tr><th data-align=\"left\">Kiểu</th><th data-align=\"left\">Khoảng giữa các mức</th><th data-align=\"left\">Ví dụ</th></tr></thead><tbody><tr><td data-align=\"left\"><strong>Arithmetic</strong></td><td data-align=\"left\">Chênh lệch giá cố định: (Upper − Lower) ÷ số lưới.</td><td data-align=\"left\">1.000 → 1.100 → 1.200</td></tr><tr><td data-align=\"left\"><strong>Geometric</strong></td><td data-align=\"left\">Tỷ lệ phần trăm cố định.</td><td data-align=\"left\">Bước 10%: 1.000 → 1.100 → 1.210</td></tr></tbody></table>\n</div>\n</figure>\n<p>Binance không cho đổi kiểu chia sau khi tạo bot, nên trader cần xem trước lãi mỗi lưới đã trừ phí.</p>\n<p><strong>Số lưới:</strong> Lưới dày có thể tăng lần khớp nhưng giảm lãi mỗi vòng, còn giới hạn sau chỉ là trần kỹ thuật:</p>\n<figure><div data-block=\"table\"><table><thead><tr><th data-align=\"left\">Sàn và sản phẩm</th><th data-align=\"center\">Số lưới công bố</th><th data-align=\"left\">Ghi chú</th></tr></thead><tbody><tr><td data-align=\"left\"><strong>Binance spot</strong></td><td data-align=\"center\">2–500</td><td data-align=\"left\">Trailing Up tối đa 170. Vượt 170 dùng cơ chế lệnh động.</td></tr><tr><td data-align=\"left\"><strong>Binance futures USDⓈ-M</strong></td><td data-align=\"center\">2–1.000</td><td data-align=\"left\">Kiểm tra theo hợp đồng.</td></tr><tr><td data-align=\"left\"><strong>Binance futures COIN-M</strong></td><td data-align=\"center\">2–169</td><td data-align=\"left\">Giới hạn khác USDⓈ-M.</td></tr><tr><td data-align=\"left\"><strong>OKX spot</strong></td><td data-align=\"center\">Tới 1.000 theo một trang trợ giúp</td><td data-align=\"left\">Các trang ghi chưa thống nhất. Xem trong app.</td></tr><tr><td data-align=\"left\"><strong>Bitget spot</strong></td><td data-align=\"center\">Chưa xác minh</td><td data-align=\"left\">Xem khi nhập cặp và vùng giá.</td></tr></tbody></table>\n</div>\n</figure>\n<p><strong>Tham khảo tài liệu sàn tại ngày 16/10/2026. Giới hạn có thể thay đổi theo sản phẩm, cặp và khu vực.</strong></p>\n<p><strong>Vốn:</strong> OKX tách vốn bot grid cho chiến lược, còn futures cần tính cả ký quỹ dự phòng (reserved margin).</p>\n<p><strong>Lưu ý:</strong> Mức vốn tối thiểu tùy cặp và số lưới, nên trader cần xem số tiền trên màn hình tạo bot.</p>\n<h2 id=\"phi_cua_bot_grid_vi_sao_nhieu_luoi_ton_phi_hon\">Phí Của Bot Grid: Vì Sao Nhiều Lưới Tốn Phí Hơn</h2>\n<p>Ba sàn không thu phí tạo bot riêng, nhưng mỗi lệnh khớp chịu phí spot hoặc futures theo cấp maker/taker, nên lưới dày khiến chi phí cộng dồn.</p>\n<figure><div data-block=\"table\"><table><thead><tr><th data-align=\"left\">Sàn</th><th data-align=\"left\">Phí gắn với bot</th></tr></thead><tbody><tr><td data-align=\"left\"><strong>OKX</strong></td><td data-align=\"left\">Không phí tạo bot. Phí giao dịch trừ khi lệnh khớp.</td></tr><tr><td data-align=\"left\"><strong>Binance</strong></td><td data-align=\"left\">Dùng biểu phí spot. Hệ thống dự trữ một phần đồng cơ sở để trả phí.</td></tr><tr><td data-align=\"left\"><strong>Bitget</strong></td><td data-align=\"left\">Mỗi lệnh spot grid khớp chịu phí spot tiêu chuẩn.</td></tr></tbody></table>\n</div>\n</figure>\n<p><strong>Tham khảo trang trợ giúp các sàn tại ngày 16/10/2026. Biểu phí có thể thay đổi, cần kiểm tra trong app.</strong></p>\n<p>Binance tính lãi một cặp mua bán ở hai mức geometric liền nhau, với “phí” tính cho mỗi phía giao dịch:</p>\n<blockquote><p data-align=\"center\"><strong>Lợi nhuận mỗi lưới (geometric) = (1 − phí) × tỷ lệ giữa hai mức lưới liền nhau − 1 − phí</strong></p>\n</blockquote>\n<p>Ví dụ chính thức lấy khoảng 400–450, năm lưới và <strong>giả định phí 0,1% mỗi lệnh</strong>. Sau khi trừ phí, lãi mỗi lưới arithmetic đạt <strong>2,07–2,29%</strong>, geometric là <strong>2,18%</strong>. Đó chỉ là lãi một cặp lệnh, không phải kết quả toàn bot.</p>\n<p>Công thức và ví dụ gốc xem tại <a href=\"https://www.binance.com/en/support/faq/binance-spot-grid-trading-parameters-688ff6ff08734848915de76a07b953dd\" target=\"_blank\" rel=\"noopener noreferrer\">trang tham số spot grid của Binance</a>.</p>\n<p>Tăng số lưới làm lãi mỗi vòng mỏng đi, nên Binance cảnh báo khi mức này thấp hơn phí maker. Đây là lý do BackComTrader tách phí thành mục riêng thay vì coi bot grid là công cụ “gần như miễn phí”.</p>\n<p>Futures grid còn có <strong>funding fee</strong>, được nhận hoặc trả tùy vị thế, còn OKX dùng reserved margin làm khoản đệm. Trader nên xem biểu phí chính thức và bài <a href=\"/en/bitget-trading-fees-explained\">phí giao dịch Bitget</a>. Mức 0,1% không mặc nhiên áp dụng cho bot grid OKX hay bot grid Binance.</p>\n<h2 id=\"rui_ro_khi_gia_pha_khoi_luoi_va_cach_dung_bot\">Rủi Ro Khi Giá Phá Khỏi Lưới Và Cách Dừng Bot</h2>\n<figure><img width=\"1024\" height=\"576\" src=\"/assets/img/posts/uploads/2026/10/rui-ro-gia-pha-luoi-dung-bot-1024x576.webp\" alt=\"Giá phá khỏi lưới: thủng đáy giữ coin lỗ, vượt trần lỡ nhịp tăng; dừng bot cần kiểm total PnL, futures grid có nguy cơ thanh lý\" loading=\"lazy\" decoding=\"async\"><figcaption>Rủi Ro Khi Giá Phá Khỏi Lưới Và Cách Dừng Bot</figcaption></figure>\n<p>Bot grid có thể báo nhiều vòng lãi trong khi coin đang giữ mất giá, vì vậy trader cần nhìn <strong>total PnL</strong>, gồm lãi/lỗ đã chốt và chưa chốt.</p>\n<h3 id=\"gia_thoat_khoi_khoang_luoi_bot_lam_gi_tren_tung_san\">Giá Thoát Khỏi Khoảng Lưới: Bot Làm Gì Trên Từng Sàn</h3>\n<p>Các sàn mô tả phản ứng như sau:</p>\n<ul><li><strong>OKX:</strong> Spot grid ngừng đặt lệnh mới theo vùng đã chọn khi giá vượt khỏi giới hạn trên hoặc dưới.</li><li><strong>Binance:</strong> Giao dịch lưới tạm ngừng và có thể tiếp tục khi giá quay lại vùng.</li><li><strong>Bitget:</strong> Bot tạm dừng giao dịch ngoài vùng và thường chỉ tiếp tục khi giá quay lại khoảng trader đã chọn.</li></ul>\n<p>Theo cơ chế, thủng đáy có thể khiến bot giữ coin lỗ chưa chốt, còn vượt trần có thể khiến bot bán hết coin và bỏ lỡ nhịp tăng tiếp. Đây là hệ quả suy ra từ cơ chế, không phải dự báo.</p>\n<p>Futures grid có thể bị thanh lý khi thiếu ký quỹ, như <a href=\"https://www.okx.com/en-us/help/futures-grid-bot-faq\" target=\"_blank\" rel=\"noopener noreferrer\">FAQ futures grid chính thức của OKX</a> giải thích. OKX khuyến nghị cân nhắc stop loss dưới lower price cho lưới Long.</p>\n<p><strong>Cảnh báo:</strong> Giá thanh lý hiển thị khi tạo bot chỉ là ước tính và có thể thay đổi. Binance cảnh báo ký quỹ có thể bị thanh lý khi biến động cực đoan, trong khi auto-add margin mặc định tắt.</p>\n<h3 id=\"dung_bot_grid_ban_coin_theo_gia_thi_truong_hay_giu_lai\">Dừng Bot Grid: Bán Coin Theo Giá Thị Trường Hay Giữ Lại?</h3>\n<p>Dừng bot sẽ hủy lệnh chờ và xử lý coin còn lại theo thiết lập đã chọn:</p>\n<ul><li><strong>OKX:</strong> Khi dừng bot, trader chọn bán số coin còn lại theo giá thị trường hoặc giữ chúng trong tài khoản.</li><li><strong>Binance:</strong> “Sell All Base Coins on Stop” bật mặc định với chiến lược mới, nên trader phải tắt tùy chọn này nếu muốn giữ coin.</li><li><strong>Bitget:</strong> Nếu bật “Sell at termination”, bot sẽ bán toàn bộ coin còn lại, còn khi tắt, số coin đó nằm trong ví Spot.</li></ul>\n<p>Lệnh thị trường có thể khớp lệch giá, còn TP/SL là điều kiện kích hoạt chứ không bảo đảm giá khớp. Trailing Down của OKX có thể cần thêm vốn, còn Bitget để trailing tắt mặc định.</p>\n<h2 id=\"cau_hoi_thuong_gap_ve_bot_grid\">Câu Hỏi Thường Gặp Về Bot Grid</h2>\n<div data-block=\"faq\"><details open><summary><h3 id=\"grid_bot_la_gi_co_khac_gi_bot_grid_khong\">Grid Bot Là Gì, Có Khác Gì Bot Grid Không?</h3>\n</summary><div data-role=\"answer\"><p><strong>Grid bot là gì?</strong> Đây là cách gọi tiếng Anh của công cụ giao dịch lưới, còn “bot grid” là cách đảo từ trader Việt thường dùng. <strong>Bot giao dịch lưới</strong> là tên tiếng Việt cho cùng cơ chế mua thấp, bán cao trong khoảng giá. Trader nên chọn theo mức rủi ro của spot hoặc futures thay vì theo tên gọi.</p>\n</div>\n</details>\n<details><summary><h3 id=\"bot_grid_co_lai_khong_va_bi_lo_khi_nao\">Bot Grid Có Lãi Không Và Bị Lỗ Khi Nào?</h3>\n</summary><div data-role=\"answer\"><p>Bot không bảo đảm lợi nhuận, vì dù hoàn thành nhiều vòng khi giá dao động trong vùng, chiến lược vẫn có thể lỗ tổng thể nếu coin đang giữ giảm mạnh. Khi giá tăng liên tục, kết quả có thể thấp hơn việc chỉ giữ coin, còn bot futures có thêm nguy cơ thanh lý vị thế. Trader nên xác định vùng giá, mức lỗ và theo dõi total PnL.</p>\n</div>\n</details>\n<details><summary><h3 id=\"bot_grid_co_ton_phi_khong\">Bot Grid Có Tốn Phí Không?</h3>\n</summary><div data-role=\"answer\"><p>Có, vì ba sàn không thu phí tạo bot riêng nhưng mỗi lệnh khớp vẫn chịu phí giao dịch thông thường, còn futures grid có thêm funding fee. Mức 0,1% mỗi lệnh trong ví dụ Binance chỉ minh họa phép tính. Trader nên xem lãi mỗi lưới <strong>đã trừ phí</strong> trước khi tạo bot.</p>\n</div>\n</details>\n<details><summary><h3 id=\"nen_dat_bao_nhieu_luoi_cho_mot_bot_grid\">Nên Đặt Bao Nhiêu Lưới Cho Một Bot Grid?</h3>\n</summary><div data-role=\"answer\"><p>Không có số lưới đúng cho mọi cặp, vì lưới dày có thể khớp thường hơn nhưng lãi mỗi vòng mỏng và phí cộng dồn, còn lưới thưa thì ngược lại. Trader nên xem cảnh báo lãi mỗi lưới dưới phí maker của Binance, rồi điều chỉnh gợi ý AI theo vùng giá và chi phí.</p>\n</div>\n</details>\n<details><summary><h3 id=\"gia_vuot_khoi_khoang_luoi_thi_bot_grid_lam_gi\">Giá Vượt Khỏi Khoảng Lưới Thì Bot Grid Làm Gì?</h3>\n</summary><div data-role=\"answer\"><p>Bot thường ngừng giao dịch theo lưới đã đặt khi giá ra ngoài vùng. OKX mô tả việc ngừng đặt lệnh mới, còn Binance và Bitget có cơ chế tạm dừng rồi tiếp tục khi giá quay về vùng đã đặt. Trader nên định trước kịch bản dừng khi giá thủng đáy hoặc vượt trần, nhất là với futures.</p>\n</div>\n</details>\n</div>\n<h2 id=\"ket_luan_bot_grid_la_cong_cu_ky_luat_khong_phai_may_in_tien\">Kết Luận: Bot Grid Là Công Cụ Kỷ Luật, Không Phải Máy In Tiền</h2>\n<p><strong>Bot grid</strong> giúp trader mua bán có kỷ luật trong vùng giá đã chọn. Trước khi bật, trader cần xét vùng giá, tổng phí và kịch bản phá lưới, vì lãi từng vòng không thay thế total PnL.</p>\n<p>Trader nên phân biệt spot với futures grid, dùng vốn phù hợp, xem lãi sau phí, đặt TP/SL và theo dõi bot giao dịch lưới.</p>\n<p>Nếu còn phân vân nên dùng thị trường nào, hãy đọc bài <a href=\"/vi/futures-hay-spot-cho-nguoi-dung-moi\">chọn futures hay spot khi mới bắt đầu</a>.</p>\n<blockquote><p><strong>Disclaimer:</strong> Nội dung được BackComTrader tổng hợp từ tài liệu trợ giúp của OKX, Binance và Bitget đến ngày 16/10/2026 để tham khảo, không phải lời khuyên đầu tư hay khuyến nghị giao dịch. Tính năng, phí và giới hạn có thể thay đổi theo khu vực, tài khoản và thời điểm. Vì bot grid không bảo đảm lợi nhuận, trader cần tự đánh giá khả năng chịu lỗ trước khi sử dụng.</p>\n</blockquote>\n<aside data-block=\"top-brokers\" aria-label=\"Top sàn Forex uy tín 2026\"><p data-role=\"badge\">★ Đề xuất</p>\n<p data-role=\"title\">Top sàn Forex uy tín 2026</p>\n<ul><li><a href=\"https://go.backcom.io/exness\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/01/exness.webp\" alt=\"Exness\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Exness</strong><span data-role=\"rating\">4.9</span><span data-role=\"label\">100% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://go.backcom.io/xm\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/12/xm.webp\" alt=\"XM\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>XM</strong><span data-role=\"rating\">4.8</span><span data-role=\"label\">90% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://go.backcom.io/hfm\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/05/hfm.webp\" alt=\"HFM\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>HFM</strong><span data-role=\"rating\">4.7</span><span data-role=\"label\">100% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://go.backcom.io/vantage\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/03/idQAXq_VIl_logos.webp\" alt=\"Vantage\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Vantage</strong><span data-role=\"rating\">4.6</span><span data-role=\"label\">100% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://ic.com/?camp=95095\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/08/ICMarkets.webp\" alt=\"IC Markets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>IC Markets</strong><span data-role=\"rating\">4.6</span><span data-role=\"label\">Hoàn phí $4 / lot</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://vtm.pro/la5-com/vi/0kpZyuRX\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/04/vtmarkets.webp\" alt=\"VTMarkets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>VTMarkets</strong><span data-role=\"rating\">4.5</span><span data-role=\"label\">100% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://go.backcom.io/ecmarkets\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/04/ec-markets.webp\" alt=\"ECMarkets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>ECMarkets</strong><span data-role=\"rating\">4.4</span><span data-role=\"label\">100% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://ultgo.com/la-com/ENGLISH/BX0KiiF3\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/12/ultima.webp\" alt=\"Ultima\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Ultima</strong><span data-role=\"rating\">4.4</span><span data-role=\"label\">100% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li></ul>\n</aside>",
+ "faq": [
+  {
+   "q": "Grid Bot Là Gì, Có Khác Gì Bot Grid Không?",
+   "a": "Grid bot là gì? Đây là cách gọi tiếng Anh của công cụ giao dịch lưới, còn “bot grid” là cách đảo từ trader Việt thường dùng. Bot giao dịch lưới là tên tiếng Việt cho cùng cơ chế mua thấp, bán cao trong khoảng giá. Trader nên chọn theo mức rủi ro của spot hoặc futures thay vì theo tên gọi."
+  },
+  {
+   "q": "Bot Grid Có Lãi Không Và Bị Lỗ Khi Nào?",
+   "a": "Bot không bảo đảm lợi nhuận, vì dù hoàn thành nhiều vòng khi giá dao động trong vùng, chiến lược vẫn có thể lỗ tổng thể nếu coin đang giữ giảm mạnh. Khi giá tăng liên tục, kết quả có thể thấp hơn việc chỉ giữ coin, còn bot futures có thêm nguy cơ thanh lý vị thế. Trader nên xác định vùng giá, mức lỗ và theo dõi total PnL."
+  },
+  {
+   "q": "Bot Grid Có Tốn Phí Không?",
+   "a": "Có, vì ba sàn không thu phí tạo bot riêng nhưng mỗi lệnh khớp vẫn chịu phí giao dịch thông thường, còn futures grid có thêm funding fee. Mức 0,1% mỗi lệnh trong ví dụ Binance chỉ minh họa phép tính. Trader nên xem lãi mỗi lưới đã trừ phí trước khi tạo bot."
+  },
+  {
+   "q": "Nên Đặt Bao Nhiêu Lưới Cho Một Bot Grid?",
+   "a": "Không có số lưới đúng cho mọi cặp, vì lưới dày có thể khớp thường hơn nhưng lãi mỗi vòng mỏng và phí cộng dồn, còn lưới thưa thì ngược lại. Trader nên xem cảnh báo lãi mỗi lưới dưới phí maker của Binance, rồi điều chỉnh gợi ý AI theo vùng giá và chi phí."
+  },
+  {
+   "q": "Giá Vượt Khỏi Khoảng Lưới Thì Bot Grid Làm Gì?",
+   "a": "Bot thường ngừng giao dịch theo lưới đã đặt khi giá ra ngoài vùng. OKX mô tả việc ngừng đặt lệnh mới, còn Binance và Bitget có cơ chế tạm dừng rồi tiếp tục khi giá quay về vùng đã đặt. Trader nên định trước kịch bản dừng khi giá thủng đáy hoặc vượt trần, nhất là với futures."
+  }
+ ],
+ "related": [
+  "copy-trade-crypto-so-sanh-san",
+  "san-forex-chay-ea-tot-nhat",
+  "ea-forex-la-gi-robot-giao-dich"
+ ],
+ "alternates": {
+  "vi": "/vi/bot-grid-la-gi-cach-cai-bot-luoi",
+  "en": "/en/grid-trading-bot-setup-risks"
+ },
+ "blocks": [
+  "faq",
+  "table",
+  "top-brokers"
+ ],
+ "source": "https://backcom.io/vi/bot-grid-la-gi-cach-cai-bot-luoi",
+ "listReadingMinutes": 13,
+ "images": [
+  "/assets/img/posts/uploads/2026/10/bot-grid-la-gi-co-che-luoi-1024x576.webp",
+  "/assets/img/posts/uploads/2026/10/spot-grid-vs-futures-grid-1024x576.webp",
+  "/assets/img/posts/uploads/2026/10/cach-cai-bot-grid-okx-binance-bitget-1024x576.webp",
+  "/assets/img/posts/uploads/2026/10/rui-ro-gia-pha-luoi-dung-bot-1024x576.webp",
+  "/assets/img/posts/uploads/2026/01/exness.webp",
+  "/assets/img/posts/uploads/2025/12/xm.webp",
+  "/assets/img/posts/uploads/2025/05/hfm.webp",
+  "/assets/img/posts/uploads/2026/03/idQAXq_VIl_logos.webp",
+  "/assets/img/posts/uploads/2026/08/ICMarkets.webp",
+  "/assets/img/posts/uploads/2026/04/vtmarkets.webp",
+  "/assets/img/posts/uploads/2026/04/ec-markets.webp",
+  "/assets/img/posts/uploads/2025/12/ultima.webp"
+ ],
+ "rating": {
+  "score": 0,
+  "count": 0
+ }
+}

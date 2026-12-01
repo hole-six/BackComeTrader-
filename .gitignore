@@ -1,0 +1,66 @@
+# build output & tooling
+dist/
+node_modules/
+devtools/node_modules/
+*.log
+
+# PRIVATE: signed-in browser sessions (Turtle, Muse, app.backcom.io) — never commit
+devtools/.login-profile/
+devtools/.profile*/
+
+# PRIVATE: network captures and REA evidence may contain session cookies/tokens or personal data
+*.har
+docs/research/rea/app/har/
+docs/research/rea/app/ev/
+docs/research/rea/app/scripts/
+docs/research/rea/app/tools/
+docs/research/**/*bundle*.json
+docs/research/**/*evidence*.json
+docs/research/**/ledger-input.json
+
+# third-party code/text captured only as behaviour evidence (Turtle, broker sites, exported JS chunks)
+docs/research/rea/turtle-apps*/src/
+docs/research/rea/turtle-apps*/drafts/
+docs/research/rea/turtle-apps*/tools/
+docs/research/**/scripts*/
+docs/research/**/modules*/
+docs/research/**/app-src/
+docs/research/**/raw/
+docs/research/**/bundles/
+docs/research/G1-entity-facts/
+docs/research/S1-seo-geo/
+
+# large duplicates
+docs/brand/muse/zip/*.zip
+
+# bulky research artefacts (reproducible by the devtools scripts; kept locally only)
+docs/research/**/shots/
+docs/research/**/local-shots/
+docs/research/**/screens/
+docs/research/**/cache/
+docs/research/**/listing/
+docs/research/**/measure/
+docs/research/rea/tools/
+docs/research/rea/app/src/
+docs/research/qa-visual/
+docs/research/QA/
+docs/research/QA2/
+docs/brand/lime-originals/
+devtools/t3/tiles/
+devtools/**/*.png
+
+# third-party / logged-in evidence: keep only the specs (ledgers, endpoints, test vectors, route maps)
+docs/research/rea/turtle-apps/**
+docs/research/rea/turtle-apps-auth/**
+docs/research/rea/app/**
+!docs/research/rea/turtle-apps/
+!docs/research/rea/turtle-apps-auth/
+!docs/research/rea/app/
+!docs/research/rea/turtle-apps*/*.md
+!docs/research/rea/turtle-apps*/test-vectors.json
+!docs/research/rea/turtle-apps*/endpoints.json
+!docs/research/rea/app/*.md
+!docs/research/rea/app/test-vectors.json
+!docs/research/rea/app/endpoints.json
+!docs/research/rea/app/routes.json
+!docs/research/rea/app/i18n-*.json

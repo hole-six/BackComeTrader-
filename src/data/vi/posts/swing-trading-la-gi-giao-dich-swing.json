@@ -1,0 +1,175 @@
+{
+ "slug": "swing-trading-la-gi-giao-dich-swing",
+ "lang": "vi",
+ "url": "/vi/swing-trading-la-gi-giao-dich-swing",
+ "title": "Swing Trading Là Gì? Cách Giao Dịch Swing Forex Và Chi Phí Giữ Lệnh",
+ "seoTitle": "Swing Trading Là Gì? Giữ Lệnh Vài Ngày Tốn Chi Phí Gì?",
+ "description": "Swing trading là gì và hợp với ai? Cách giao dịch swing forex, swing trade vàng trên H4–D1, chi phí swap, gap cuối tuần, so với scalping và day trading.",
+ "excerpt": "Swing trader giữ lệnh vài ngày trên khung H4–D1 nên khoản tốn nhất thường là swap, không phải…",
+ "category": "chien-luoc",
+ "categoryName": "Chiến Lược Giao Dịch",
+ "categories": [
+  "chien-luoc",
+  "forex"
+ ],
+ "tags": [
+  "Forex",
+  "Crypto"
+ ],
+ "author": "bermouth",
+ "reviewer": "",
+ "published": "2026-10-21",
+ "updated": "2026-10-19",
+ "publishedAt": "2026-10-21T00:00:00+00:00",
+ "updatedAt": "2026-10-19T12:35:22+00:00",
+ "readingMinutes": 12,
+ "cover": "/assets/img/posts/uploads/2026/10/swing-trading-la-gi-thumbnail.webp",
+ "coverAlt": "Swing trading là gì: cách giao dịch swing forex và chi phí giữ lệnh",
+ "coverCard": "/assets/img/posts/uploads/2026/10/swing-trading-la-gi-thumbnail-768x432.webp",
+ "summaryLabel": "Tóm tắt",
+ "summary": "Swing trader giữ lệnh vài ngày trên khung H4–D1 nên khoản tốn nhất thường là swap, không phải spread: lệnh Buy 0,10 lot vàng giả định giữ từ thứ Hai đến thứ Sáu tốn 26,00 USD, swap chiếm 92,3%. Bài so bốn phong cách giao dịch, cách tính lot khi Stop Loss rộng và rủi ro gap cuối tuần.",
+ "toc": [
+  {
+   "id": "swing_trading_la_gi_giu_lenh_vai_ngay_den_vai_tuan_tren_khung_h4-d1",
+   "text": "Swing Trading Là Gì: Giữ Lệnh Vài Ngày Đến Vài Tuần Trên Khung H4–D1",
+   "level": 2
+  },
+  {
+   "id": "swing_trading_va_day_trading_scalping_khac_o_thoi_gian_so_lenh_va_chi_phi",
+   "text": "Swing Trading Và Day Trading, Scalping: Khác Ở Thời Gian, Số Lệnh Và Chi Phí",
+   "level": 2
+  },
+  {
+   "id": "cach_giao_dich_swing_forex_xu_huong_vung_hoi_va_diem_vao_lenh",
+   "text": "Cách Giao Dịch Swing Forex: Xu Hướng, Vùng Hồi Và Điểm Vào Lệnh",
+   "level": 2
+  },
+  {
+   "id": "chi_phi_giu_lenh_cua_swing_trader_swap_gap_cuoi_tuan_va_spread_dau_phien",
+   "text": "Chi Phí Giữ Lệnh Của Swing Trader: Swap, Gap Cuối Tuần Và Spread Đầu Phiên",
+   "level": 2
+  },
+  {
+   "id": "vi_du_chi_phi_khi_swing_trade_vang_5_ngay_swap_chiem_923",
+   "text": "Ví Dụ Chi Phí Khi Swing Trade Vàng 5 Ngày: Swap Chiếm 92,3%",
+   "level": 3
+  },
+  {
+   "id": "hoan_phi_theo_lot_co_y_nghia_gi_voi_swing_trader",
+   "text": "Hoàn Phí Theo Lot Có Ý Nghĩa Gì Với Swing Trader?",
+   "level": 3
+  },
+  {
+   "id": "quan_ly_rui_ro_khi_swing_trade_vang_stop_loss_rong_lot_nho_trailing_stop",
+   "text": "Quản Lý Rủi Ro Khi Swing Trade Vàng: Stop Loss Rộng, Lot Nhỏ, Trailing Stop",
+   "level": 2
+  },
+  {
+   "id": "stop_loss_rong_thi_lot_phai_nho_vi_du_quy_tac_1",
+   "text": "Stop Loss Rộng Thì Lot Phải Nhỏ: Ví Dụ Quy Tắc 1%",
+   "level": 3
+  },
+  {
+   "id": "gap_cuoi_tuan_co_the_day_khoan_lo_vuot_1",
+   "text": "Gap Cuối Tuần Có Thể Đẩy Khoản Lỗ Vượt 1%",
+   "level": 3
+  },
+  {
+   "id": "trailing_stop_voi_lenh_swing_chi_chay_khi_mt5_dang_mo",
+   "text": "Trailing Stop Với Lệnh Swing Chỉ Chạy Khi MT5 Đang Mở",
+   "level": 3
+  },
+  {
+   "id": "cau_hoi_thuong_gap_ve_swing_trading",
+   "text": "Câu Hỏi Thường Gặp Về Swing Trading",
+   "level": 2
+  },
+  {
+   "id": "swing_trading_co_hop_voi_nguoi_di_lam_khong",
+   "text": "Swing Trading Có Hợp Với Người Đi Làm Không?",
+   "level": 3
+  },
+  {
+   "id": "swing_trader_nen_dung_khung_h4_hay_d1",
+   "text": "Swing Trader Nên Dùng Khung H4 Hay D1?",
+   "level": 3
+  },
+  {
+   "id": "co_nen_giu_lenh_swing_qua_cuoi_tuan_khong",
+   "text": "Có Nên Giữ Lệnh Swing Qua Cuối Tuần Không?",
+   "level": 3
+  },
+  {
+   "id": "trade_quy_co_duoc_giu_lenh_swing_qua_dem_qua_cuoi_tuan_khong",
+   "text": "Trade Quỹ Có Được Giữ Lệnh Swing Qua Đêm, Qua Cuối Tuần Không?",
+   "level": 3
+  },
+  {
+   "id": "hoan_phi_co_bu_duoc_phi_swap_khi_swing_trading_khong",
+   "text": "Hoàn Phí Có Bù Được Phí Swap Khi Swing Trading Không?",
+   "level": 3
+  },
+  {
+   "id": "ket_luan",
+   "text": "Kết Luận",
+   "level": 2
+  }
+ ],
+ "html": "<p>Lệnh Buy vàng giữ từ thứ Hai đến thứ Sáu có thể tốn swap gấp nhiều lần spread. Nếu giữ qua cuối tuần, Stop Loss còn có thể khớp xa mức đặt khi thị trường mở cửa bằng một khoảng gap. Hiểu <strong>swing trading là gì</strong> vì thế cũng là hiểu chi phí và rủi ro của những ngày lệnh còn mở.</p>\n<p>Trong bài viết này, BackComTrader sẽ giải thích <strong>giao dịch swing</strong> forex trên H4–D1, so sánh <strong>swing trading và day trading</strong>, tính chi phí của <strong>swing trader</strong> và quản lý rủi ro khi <strong>swing trade vàng</strong>.</p>\n<h2 id=\"swing_trading_la_gi_giu_lenh_vai_ngay_den_vai_tuan_tren_khung_h4-d1\">Swing Trading Là Gì: Giữ Lệnh Vài Ngày Đến Vài Tuần Trên Khung H4–D1</h2>\n<figure><img width=\"1024\" height=\"576\" src=\"/assets/img/posts/uploads/2026/10/swing-trading-la-gi-h4-d1-1024x576.webp\" alt=\"Swing trading là gì: xem xu hướng trên D1, tìm nhịp hồi trên H4 và giữ lệnh vài ngày đến vài tuần\" loading=\"lazy\" decoding=\"async\"><figcaption>Swing Trading Là Gì: Giữ Lệnh Vài Ngày Đến Vài Tuần Trên Khung H4–D1</figcaption></figure>\n<p><strong>Swing trading</strong> là phong cách giữ lệnh từ vài ngày đến vài tuần nhằm nắm một nhịp giá trong xu hướng lớn hơn. Swing trader thường xem xu hướng trên D1, tìm điểm vào trên H4 và chấp nhận để lệnh mở qua đêm. Vì thế, kế hoạch phải tính cả phí swap và khả năng giá tạo gap sau cuối tuần.</p>\n<p>Chữ <em>swing</em> chỉ một nhịp dao động của giá trong xu hướng lớn. StockCharts ChartSchool lấy <strong>1–5 ngày</strong> làm ví dụ cho swing trade, còn Charles Schwab mô tả lệnh kéo dài nhiều ngày, thậm chí vài tuần. Trả lời swing trading là gì vì vậy cần nhìn cả nhịp giá và thời điểm thoát lệnh.</p>\n<p>MetaTrader 5 có <strong>21 khung thời gian</strong>, từ M1 đến MN1. Khi giao dịch swing, trader thường dùng D1 để nhận diện xu hướng, rồi dùng H4 để tìm điểm vào và Stop Loss. Phong cách này có bốn đặc điểm:</p>\n<ul><li><strong>Giữ lệnh qua đêm:</strong> Lệnh có thể còn mở tại giờ chốt swap và qua lúc thị trường đóng cửa thứ Sáu.</li><li><strong>Phân tích trên H4–D1:</strong> Biểu đồ bớt nhiễu hơn khung phút, nhưng Stop Loss theo giá có thể rộng hơn.</li><li><strong>Ít lệnh:</strong> Swing trader có thể tìm vài cơ hội mỗi tuần.</li><li><strong>Theo dõi theo lịch:</strong> Trader thường kiểm tra biểu đồ vài lần mỗi ngày thay vì ngồi máy suốt phiên.</li></ul>\n<h2 id=\"swing_trading_va_day_trading_scalping_khac_o_thoi_gian_so_lenh_va_chi_phi\">Swing Trading Và Day Trading, Scalping: Khác Ở Thời Gian, Số Lệnh Và Chi Phí</h2>\n<figure><img width=\"1024\" height=\"576\" src=\"/assets/img/posts/uploads/2026/10/swing-trading-va-day-trading-scalping-1024x576.webp\" alt=\"Swing trading và day trading, scalping, position trading khác nhau về thời gian giữ lệnh, khung biểu đồ và chi phí chính\" loading=\"lazy\" decoding=\"async\"><figcaption>Swing Trading Và Day Trading, Scalping: Khác Ở Thời Gian, Số Lệnh Và Chi Phí</figcaption></figure>\n<p><strong>Swing trading và day trading</strong> khác trước hết ở giờ đóng lệnh, vì day trader thường thoát trước rollover còn swing trader giữ qua đêm. Bảng sau so sánh bốn phong cách:</p>\n<figure><div data-block=\"table\"><table><thead><tr><th data-align=\"left\">Tiêu chí</th><th data-align=\"left\">Scalping</th><th data-align=\"left\">Day trading</th><th data-align=\"left\">Swing trading</th><th data-align=\"left\">Position trading</th></tr></thead><tbody><tr><td data-align=\"left\">Thời gian giữ lệnh</td><td data-align=\"left\">Vài giây đến vài phút</td><td data-align=\"left\">Trong ngày</td><td data-align=\"left\">Vài ngày đến vài tuần</td><td data-align=\"left\">Vài tuần đến vài tháng</td></tr><tr><td data-align=\"left\">Khung biểu đồ hay dùng</td><td data-align=\"left\">M1–M15</td><td data-align=\"left\">M15–H1, xem H4 để định hướng</td><td data-align=\"left\">H4–D1</td><td data-align=\"left\">D1–W1</td></tr><tr><td data-align=\"left\">Số lệnh</td><td data-align=\"left\">Nhiều lệnh mỗi ngày</td><td data-align=\"left\">Vài lệnh mỗi ngày</td><td data-align=\"left\">Vài lệnh mỗi tuần</td><td data-align=\"left\">Rất ít (lập luận)</td></tr><tr><td data-align=\"left\">Stop Loss</td><td data-align=\"left\">Rất hẹp</td><td data-align=\"left\">Hẹp</td><td data-align=\"left\">Rộng hơn, lot nhỏ hơn</td><td data-align=\"left\">Rộng nhất (lập luận)</td></tr><tr><td data-align=\"left\">Chi phí chính</td><td data-align=\"left\">Spread, commission</td><td data-align=\"left\">Spread, commission</td><td data-align=\"left\">Swap, gap cuối tuần</td><td data-align=\"left\">Swap cộng dồn</td></tr><tr><td data-align=\"left\">Ý nghĩa hoàn phí theo lot</td><td data-align=\"left\">Lớn (lập luận)</td><td data-align=\"left\">Đáng kể (lập luận)</td><td data-align=\"left\">Nhỏ so với swap (lập luận)</td><td data-align=\"left\">Rất nhỏ (lập luận)</td></tr><tr><td data-align=\"left\">Thời gian theo dõi</td><td data-align=\"left\">Liên tục</td><td data-align=\"left\">Suốt ngày giao dịch</td><td data-align=\"left\">Vài lần mỗi ngày</td><td data-align=\"left\">Thấp</td></tr></tbody></table>\n</div>\n</figure>\n<p><strong>Bảng tổng hợp từ StockCharts ChartSchool, Charles Schwab và cơ chế chi phí, với ranh giới giữa các phong cách không cố định.</strong></p>\n<p>StockCharts lấy <strong>1–5 ngày</strong> làm ví dụ cho swing trader, <strong>1–8 tuần</strong> cho position trader và mô tả day trader dùng biểu đồ trong ngày với Stop Loss rất hẹp. Tham khảo trực tiếp: <a href=\"https://chartschool.stockcharts.com/table-of-contents/overview/arthur-hill-on-goals-style-and-strategy\" target=\"_blank\" rel=\"noopener noreferrer\">bài Arthur Hill on Goals, Style and Strategy trên StockCharts ChartSchool</a>.</p>\n<p>Ba khác biệt thực tế cần chú ý là:</p>\n<ul><li><strong>Scalping so với swing:</strong> Scalper trả spread nhiều lần, còn swing trader chịu swap mỗi đêm.</li><li><strong>Day trading so với swing:</strong> Day trader thường tránh swap và gap cuối tuần nhưng phải theo dõi sát hơn.</li><li><strong>Position trading:</strong> Swap có thể cộng dồn nhiều tuần, nên trader cần kiểm tra mức phí của mã.</li></ul>\n<p>Bài <a href=\"/vi/scalping-la-gi-giao-dich-luot-song\">scalping là gì</a> giải thích cách giao dịch trên khung ngắn.</p>\n<h2 id=\"cach_giao_dich_swing_forex_xu_huong_vung_hoi_va_diem_vao_lenh\">Cách Giao Dịch Swing Forex: Xu Hướng, Vùng Hồi Và Điểm Vào Lệnh</h2>\n<p><strong>Giao dịch swing</strong> forex bắt đầu từ xu hướng lớn rồi mới chọn điểm vào. Trader có thể triển khai thành năm bước:</p>\n<ol><li><strong>Xác định xu hướng trên D1:</strong> Đỉnh và đáy cao dần cho thấy xu hướng tăng, còn thấp dần cho thấy xu hướng giảm.</li><li><strong>Chờ nhịp hồi trên H4:</strong> Trong xu hướng tăng, quan sát giá về hỗ trợ, còn trong xu hướng giảm, quan sát giá hồi lên kháng cự.</li><li><strong>Chọn cách vào lệnh:</strong> <em>Bounce</em> là giá chạm vùng rồi quay đầu, còn <em>breakout</em> là giá vượt vùng. Lệnh Limit có thể không khớp, còn lệnh Stop có thể trượt giá.</li><li><strong>Đặt Stop Loss và mục tiêu:</strong> Với bounce, mục tiêu có thể là vùng đối diện. Với breakout, khoảng cách giữa hai vùng giúp ước lượng mục tiêu.</li><li><strong>Tính lot từ khoảng Stop Loss:</strong> Điểm dừng sau vùng H4–D1 có thể xa giá vào, nên trader cần giảm khối lượng để giữ mức rủi ro.</li></ol>\n<p>Tham khảo trực tiếp: <a href=\"https://www.schwab.com/learn/story/ins-and-outs-swing-trade\" target=\"_blank\" rel=\"noopener noreferrer\">bài The Ins and Outs of a Swing Trade của Charles Schwab</a>.</p>\n<p>Trước tin lớn hoặc cuối tuần, trader nên quyết định giữ, giảm khối lượng hay đóng lệnh.</p>\n<p><strong>Lưu ý:</strong> Đây là khung phương pháp, không phải tín hiệu giao dịch. Nhịp hồi có thể thành đảo chiều và không có tỷ lệ thắng nào được bảo đảm.</p>\n<h2 id=\"chi_phi_giu_lenh_cua_swing_trader_swap_gap_cuoi_tuan_va_spread_dau_phien\">Chi Phí Giữ Lệnh Của Swing Trader: Swap, Gap Cuối Tuần Và Spread Đầu Phiên</h2>\n<figure><img width=\"1024\" height=\"576\" src=\"/assets/img/posts/uploads/2026/10/chi-phi-swing-trader-swap-thu-tu-1024x576.webp\" alt=\"Chi phí của swing trader khi giữ Buy 0,10 lot vàng 5 ngày: swap −24,00 USD với đêm thứ Tư gấp ba, spread 2,00 USD, swap chiếm 92,3%\" loading=\"lazy\" decoding=\"async\"><figcaption>Chi Phí Giữ Lệnh Của Swing Trader: Swap, Gap Cuối Tuần Và Spread Đầu Phiên</figcaption></figure>\n<p>Với <strong>swing trader</strong>, swap có thể vượt spread khi lệnh được giữ nhiều ngày. Ba yếu tố cần tính:</p>\n<ul><li><strong>Swap:</strong> Rollover thường lúc 00:00 giờ máy chủ, khoảng 04:00 hoặc 05:00 sáng giờ Việt Nam tùy mùa. Với máy chủ theo giờ New York, tuần 26–30/10/2026 là 04:00, từ 02/11/2026 là 05:00. Forex và vàng thường tính gấp ba đêm thứ Tư do T+2. Xem cách đọc thông số trong bài <a href=\"/vi/phi-swap-la-gi-phi-qua-dem-forex\">phí swap là gì</a>.</li><li><strong>Gap cuối tuần:</strong> <a href=\"/vi/gap-gia-la-gi-gap-dau-tuan\">Giá mở cửa thứ Hai</a> có thể vượt Stop Loss và khiến lệnh khớp xa mức đặt.</li><li><strong>Spread giãn:</strong> Thanh khoản mỏng có thể làm spread tăng, còn Stop Loss của lệnh Sell được xét theo Ask dù biểu đồ thường hiện Bid.</li></ul>\n<p>Nếu Swap type là <em>point</em>, trader ước tính:</p>\n<blockquote><p data-align=\"center\"><strong>Swap = Swap (point) × Contract size × Kích thước 1 point × Số lot × Số ngày tính swap</strong></p>\n</blockquote>\n<p>Đêm thường tính 1, còn đêm thứ Tư tính 3. Lệnh mở thứ Hai và đóng thứ Sáu có hệ số 1 + 1 + 3 + 1 = 6.</p>\n<h3 id=\"vi_du_chi_phi_khi_swing_trade_vang_5_ngay_swap_chiem_923\">Ví Dụ Chi Phí Khi Swing Trade Vàng 5 Ngày: Swap Chiếm 92,3%</h3>\n<p>Giả định XAUUSD có contract size 100 oz/lot, giá hai chữ số thập phân và 1 point bằng 0,01 USD. Lệnh Buy 0,10 lot ở 4.150,00 có Swap Long −40 point/lot/ngày, spread 0,20 USD/oz, không commission. Mỗi ngày tính swap là −40 × 0,10 = −4,00 USD, còn spread là 0,20 × 100 × 0,10 = 2,00 USD.</p>\n<figure><div data-block=\"table\"><table><thead><tr><th data-align=\"left\">Mốc</th><th data-align=\"center\">Hệ số swap</th><th data-align=\"center\">Swap Buy 0,10 lot</th><th data-align=\"center\">Swap cộng dồn</th><th data-align=\"left\">Ghi chú</th></tr></thead><tbody><tr><td data-align=\"left\">Thứ Hai: vào lệnh</td><td data-align=\"center\">—</td><td data-align=\"center\">—</td><td data-align=\"center\">—</td><td data-align=\"left\">Trả spread 2,00 USD</td></tr><tr><td data-align=\"left\">Rollover đêm thứ Hai</td><td data-align=\"center\">1</td><td data-align=\"center\">−4,00 USD</td><td data-align=\"center\">−4,00 USD</td><td data-align=\"left\">04:00–05:00 giờ Việt Nam</td></tr><tr><td data-align=\"left\">Rollover đêm thứ Ba</td><td data-align=\"center\">1</td><td data-align=\"center\">−4,00 USD</td><td data-align=\"center\">−8,00 USD</td><td data-align=\"left\"></td></tr><tr><td data-align=\"left\">Rollover đêm thứ Tư</td><td data-align=\"center\">3</td><td data-align=\"center\">−12,00 USD</td><td data-align=\"center\">−20,00 USD</td><td data-align=\"left\">Triple swap do T+2</td></tr><tr><td data-align=\"left\">Rollover đêm thứ Năm</td><td data-align=\"center\">1</td><td data-align=\"center\">−4,00 USD</td><td data-align=\"center\">−24,00 USD</td><td data-align=\"left\"></td></tr><tr><td data-align=\"left\">Thứ Sáu: đóng lệnh</td><td data-align=\"center\">—</td><td data-align=\"center\">—</td><td data-align=\"center\">−24,00 USD</td><td data-align=\"left\">Tổng chi phí 26,00 USD</td></tr></tbody></table>\n</div>\n</figure>\n<p><strong>Swap, spread và giá đều giả định, không phải mức của sàn nào và không dùng để so sánh sàn.</strong></p>\n<p>Swap <strong>24,00 USD</strong> chiếm <strong>92,3%</strong> tổng chi phí <strong>26,00 USD</strong>, gấp 12 lần spread. Các kịch bản khác gồm:</p>\n<ul><li><strong>Giữ đến thứ Hai:</strong> Rollover đêm thứ Sáu đưa swap lên −28,00 USD và tổng chi phí thành 30,00 USD.</li><li><strong>Đóng trong ngày:</strong> Không qua rollover, chi phí giả định chỉ là 2,00 USD spread.</li><li><strong>Đổi sang Sell:</strong> Swap Short giả định +12 point tạo khoản cộng +7,20 USD qua sáu ngày tính swap. Khoản này có thể đổi và không phải lý do vào lệnh.</li><li><strong>Giảm xuống 0,03 lot:</strong> Giữ đến thứ Sáu tốn 7,80 USD, gồm spread 0,60 USD và swap −7,20 USD.</li></ul>\n<h3 id=\"hoan_phi_theo_lot_co_y_nghia_gi_voi_swing_trader\">Hoàn Phí Theo Lot Có Ý Nghĩa Gì Với Swing Trader?</h3>\n<p>Tiền hoàn tính theo khối lượng hợp lệ, không phụ thuộc lệnh lời hay lỗ. Xem cách tính trong bài <a href=\"/vi/rebate-forex-la-gi-cach-tinh-so-tien-hoan-theo-lot\">rebate forex tính theo lot</a>:</p>\n<blockquote><p data-align=\"center\"><strong>Rebate = Tổng số Lot hợp lệ × Mức hoàn USD/Lot</strong></p>\n</blockquote>\n<p>Swing trader vào một lệnh 0,10 lot có 0,10 lot giao dịch dù giữ một hay năm đêm. Day trader vào 25 lệnh 0,10 lot có 25 × 0,10 = 2,5 lot, nên cùng điều kiện thì khoản hoàn gấp <strong>25 lần</strong>.</p>\n<p>Từ cơ chế hoàn theo lot, <strong>có thể suy ra</strong> tiền hoàn không tăng theo số đêm, còn swap tiếp tục phát sinh. Trader cần so Swap long, Swap short trước khi giữ lệnh và tính cả spread, commission, swap lẫn khoản hoàn.</p>\n<h2 id=\"quan_ly_rui_ro_khi_swing_trade_vang_stop_loss_rong_lot_nho_trailing_stop\">Quản Lý Rủi Ro Khi Swing Trade Vàng: Stop Loss Rộng, Lot Nhỏ, Trailing Stop</h2>\n<figure><img width=\"1024\" height=\"576\" src=\"/assets/img/posts/uploads/2026/10/swing-trade-vang-gap-cuoi-tuan-1024x576.webp\" alt=\"Swing trade vàng và gap cuối tuần: Stop Loss 4.120,00 khớp ở 4.112,00, lỗ 114 USD thay vì 90 USD dự kiến\" loading=\"lazy\" decoding=\"async\"><figcaption>Quản Lý Rủi Ro Khi Swing Trade Vàng: Stop Loss Rộng, Lot Nhỏ, Trailing Stop</figcaption></figure>\n<p>Khi <strong>swing trade vàng</strong>, Stop Loss sau vùng H4–D1 có thể xa điểm vào, nên trader phải giảm lot để giữ cùng số tiền rủi ro.</p>\n<h3 id=\"stop_loss_rong_thi_lot_phai_nho_vi_du_quy_tac_1\">Stop Loss Rộng Thì Lot Phải Nhỏ: Ví Dụ Quy Tắc 1%</h3>\n<p>Quy tắc 1% giới hạn khoản lỗ dự kiến của một lệnh ở <strong>1% số dư</strong>, không phải 1% khối lượng. Bài <a href=\"/vi/quan-ly-von-forex-va-cach-tinh-lot\">quy tắc 1% và cách tính lot</a> giải thích cách áp dụng.</p>\n<p>Với hợp đồng vàng giả định 100 oz/lot, trader tính bằng khoảng cách USD/oz:</p>\n<blockquote><p data-align=\"center\"><strong>Lot = Số tiền rủi ro ÷ (Khoảng Stop Loss tính bằng USD/oz × 100)</strong></p>\n</blockquote>\n<p>Tài khoản giả định 10.000 USD có ngân sách rủi ro 1% bằng 100 USD:</p>\n<figure><div data-block=\"table\"><table><thead><tr><th data-align=\"left\">Kiểu lệnh</th><th data-align=\"center\">Khoảng SL (USD/oz)</th><th data-align=\"center\">Lot tính ra</th><th data-align=\"center\">Lot dùng (làm tròn xuống)</th><th data-align=\"center\">Lỗ nếu chạm SL</th><th data-align=\"center\">Tỷ lệ tài khoản</th></tr></thead><tbody><tr><td data-align=\"left\">Day trade vàng</td><td data-align=\"center\">8</td><td data-align=\"center\">0,125</td><td data-align=\"center\">0,12</td><td data-align=\"center\">96 USD</td><td data-align=\"center\">0,96%</td></tr><tr><td data-align=\"left\">Swing trade trên H4–D1</td><td data-align=\"center\">30</td><td data-align=\"center\">0,0333</td><td data-align=\"center\">0,03</td><td data-align=\"center\">90 USD</td><td data-align=\"center\">0,90%</td></tr></tbody></table>\n</div>\n</figure>\n<p>SL tăng từ 8 lên 30 USD/oz thì lot giảm từ <strong>0,12 xuống 0,03</strong>. Hai khoảng SL là <strong>giả định minh họa</strong>, không phải khuyến nghị đặt lệnh.</p>\n<h3 id=\"gap_cuoi_tuan_co_the_day_khoan_lo_vuot_1\">Gap Cuối Tuần Có Thể Đẩy Khoản Lỗ Vượt 1%</h3>\n<p>Giả định Buy 0,03 lot ở 4.150,00, Stop Loss 4.120,00 và mức lỗ dự kiến 90 USD, tức 0,9% tài khoản. Thứ Sáu giá đóng ở 4.128,00, nhưng sáng thứ Hai giá Bid đầu tiên là 4.112,00. Lệnh Buy đóng theo Bid, khiến lỗ (4.150 − 4.112) × 100 × 0,03 = <strong>114 USD</strong>, tức <strong>1,14%</strong>.</p>\n<p>Khoản lỗ vượt kế hoạch 24 USD, gần gấp ba swap <strong>−8,40 USD</strong> khi giữ trọn tuần. Charles Schwab lưu ý lệnh dừng trở thành lệnh thị trường khi kích hoạt, nên có thể khớp xa giá dự kiến lúc mở cửa.</p>\n<blockquote><p>Stop Loss không bảo đảm mức giá khớp sau cuối tuần, và phần lỗ vượt kế hoạch trong ví dụ này còn lớn hơn swap của tuần.</p>\n</blockquote>\n<p>Trader có thể giảm rủi ro bằng cách:</p>\n<ul><li><strong>Xem lại lệnh:</strong> Trader cần quyết định giữ, giảm khối lượng hoặc đóng trước giờ nghỉ và tin lớn.</li><li><strong>Dành khoảng chịu đựng cho gap:</strong> Lot cần phù hợp cả trường hợp giá khớp xấu hơn Stop Loss.</li><li><strong>Nhớ giờ mở cửa:</strong> Forex thường mở lại khoảng 04:00–05:00 sáng thứ Hai giờ Việt Nam.</li></ul>\n<h3 id=\"trailing_stop_voi_lenh_swing_chi_chay_khi_mt5_dang_mo\">Trailing Stop Với Lệnh Swing Chỉ Chạy Khi MT5 Đang Mở</h3>\n<p>Trailing Stop dời Stop Loss khi giá đi theo hướng có lợi, nhưng MetaTrader 5 xử lý chức năng này <strong>trong terminal</strong>. Với một vị thế, trailing được dời <strong>không quá một lần mỗi 10 giây</strong>. Tham khảo trực tiếp: <a href=\"https://www.metatrader5.com/en/terminal/help/trading/general_concept\" target=\"_blank\" rel=\"noopener noreferrer\">phần Trailing Stop trong tài liệu MetaTrader 5</a>.</p>\n<p><strong>Lưu ý:</strong> Khi MT5 tắt, trailing ngừng dời, nhưng Stop Loss đã đặt lần cuối vẫn có hiệu lực. Muốn trailing tiếp tục chạy, trader cần giữ MT5 bản máy tính kết nối, thường qua VPS.</p>\n<p>Khoảng trailing cho lệnh swing <strong>nên</strong> rộng hơn dao động thường gặp của nến H4, như giải thích trong bài <a href=\"/vi/trailing-stop-la-gi-cach-cai-mt5\">cách cài trailing stop trên MT5</a>.</p>\n<h2 id=\"cau_hoi_thuong_gap_ve_swing_trading\">Câu Hỏi Thường Gặp Về Swing Trading</h2>\n<div data-block=\"faq\"><details open><summary><h3 id=\"swing_trading_co_hop_voi_nguoi_di_lam_khong\">Swing Trading Có Hợp Với Người Đi Làm Không?</h3>\n</summary><div data-role=\"answer\"><p><strong>Thường có thể phù hợp</strong> vì trader xem biểu đồ H4–D1 vài lần mỗi ngày thay vì ngồi máy suốt phiên. Đổi lại, lệnh qua đêm chịu swap và có thể gặp gap. Nên thử kế hoạch trên tài khoản demo vài tuần và ghi <a href=\"/vi/nhat-ky-giao-dich-trading-journal\">kết quả khớp lệnh vào nhật ký</a>.</p>\n</div>\n</details>\n<details><summary><h3 id=\"swing_trader_nen_dung_khung_h4_hay_d1\">Swing Trader Nên Dùng Khung H4 Hay D1?</h3>\n</summary><div data-role=\"answer\"><p>Swing trader thường dùng <strong>cả hai</strong>: D1 xác định xu hướng, H4 chọn điểm vào và thoát. MT5 có 21 khung, nhưng đổi khung liên tục dễ khiến kế hoạch thiếu nhất quán. Nến H4 đóng theo giờ máy chủ, nên trader cần cố định lịch kiểm tra trước khi mở lệnh.</p>\n</div>\n</details>\n<details><summary><h3 id=\"co_nen_giu_lenh_swing_qua_cuoi_tuan_khong\">Có Nên Giữ Lệnh Swing Qua Cuối Tuần Không?</h3>\n</summary><div data-role=\"answer\"><p><strong>Có thể giữ qua cuối tuần</strong> nếu mức rủi ro dự tính chấp nhận được. Trên forex, Stop Loss và Take Profit được giữ khi lệnh sang ngày mới, nhưng chỉ xử lý khi thị trường mở lại. Ví dụ trên, giữ thêm khiến swap 0,10 lot tăng từ −24,00 lên −28,00 USD.</p>\n</div>\n</details>\n<details><summary><h3 id=\"trade_quy_co_duoc_giu_lenh_swing_qua_dem_qua_cuoi_tuan_khong\">Trade Quỹ Có Được Giữ Lệnh Swing Qua Đêm, Qua Cuối Tuần Không?</h3>\n</summary><div data-role=\"answer\"><p>Theo FAQ của FTMO x OANDA, hạn chế giữ lệnh qua khoảng nghỉ trên hai giờ không áp dụng ở giai đoạn Challenge, Verification hoặc tài khoản Swing. Loại tài khoản Swing đồng thời giảm đòn bẩy từ <strong>1:100 xuống 1:30</strong>. Trader cần đọc quy định trước khi mua challenge và vẫn tính swap cùng gap.</p>\n</div>\n</details>\n<details><summary><h3 id=\"hoan_phi_co_bu_duoc_phi_swap_khi_swing_trading_khong\">Hoàn Phí Có Bù Được Phí Swap Khi Swing Trading Không?</h3>\n</summary><div data-role=\"answer\"><p><strong>Có thể bù một phần</strong>, nhưng hoàn phí theo lot không tăng theo số đêm giữ lệnh. Lệnh 0,10 lot giữ một hay năm đêm vẫn có cùng khối lượng, trong khi ví dụ vàng phát sinh 24,00 USD swap. Trader nên xem Swap long, Swap short trước khi giữ lệnh.</p>\n</div>\n</details>\n</div>\n<h2 id=\"ket_luan\">Kết Luận</h2>\n<p>Nói gọn, <strong>swing trading là gì</strong>: giữ lệnh vài ngày đến vài tuần để nắm một nhịp giá trong xu hướng lớn. Khi giao dịch swing, trader cần xét xu hướng D1, Stop Loss, lot và chi phí. Đây là khác biệt thực tế khi so sánh swing trading và day trading.</p>\n<p>Trader có thể đối chiếu chi phí với <a href=\"/vi/broker\">bảng hoàn phí forex theo lot của từng sàn</a>. BackComTrader là đối tác giới thiệu (IB) của các sàn, và phần hoàn phí được trích từ hoa hồng sàn trả cho đối tác. Trader có thể xem thêm <a href=\"/vi/risk-disclaimer\">điều khoản và cảnh báo rủi ro</a>.</p>\n<blockquote><p><strong>Disclaimer:</strong> Nội dung được BackComTrader tổng hợp để tham khảo, không phải lời khuyên đầu tư hay tín hiệu giao dịch. Giá, spread, swap và gap trong các ví dụ đều giả định. Giao dịch forex và vàng có đòn bẩy có thể khiến trader mất toàn bộ vốn.</p>\n</blockquote>\n<aside data-block=\"top-brokers\" aria-label=\"Top sàn Forex uy tín 2026\"><p data-role=\"badge\">★ Đề xuất</p>\n<p data-role=\"title\">Top sàn Forex uy tín 2026</p>\n<ul><li><a href=\"https://go.backcom.io/exness\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/01/exness.webp\" alt=\"Exness\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Exness</strong><span data-role=\"rating\">4.9</span><span data-role=\"label\">100% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://go.backcom.io/xm\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/12/xm.webp\" alt=\"XM\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>XM</strong><span data-role=\"rating\">4.8</span><span data-role=\"label\">90% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://go.backcom.io/hfm\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/05/hfm.webp\" alt=\"HFM\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>HFM</strong><span data-role=\"rating\">4.7</span><span data-role=\"label\">100% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://go.backcom.io/vantage\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/03/idQAXq_VIl_logos.webp\" alt=\"Vantage\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Vantage</strong><span data-role=\"rating\">4.6</span><span data-role=\"label\">100% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://ic.com/?camp=95095\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/08/ICMarkets.webp\" alt=\"IC Markets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>IC Markets</strong><span data-role=\"rating\">4.6</span><span data-role=\"label\">Hoàn phí $4 / lot</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://vtm.pro/la5-com/vi/0kpZyuRX\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/04/vtmarkets.webp\" alt=\"VTMarkets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>VTMarkets</strong><span data-role=\"rating\">4.5</span><span data-role=\"label\">100% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://go.backcom.io/ecmarkets\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/04/ec-markets.webp\" alt=\"ECMarkets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>ECMarkets</strong><span data-role=\"rating\">4.4</span><span data-role=\"label\">100% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://ultgo.com/la-com/ENGLISH/BX0KiiF3\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/12/ultima.webp\" alt=\"Ultima\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Ultima</strong><span data-role=\"rating\">4.4</span><span data-role=\"label\">100% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li></ul>\n</aside>",
+ "faq": [
+  {
+   "q": "Swing Trading Có Hợp Với Người Đi Làm Không?",
+   "a": "Thường có thể phù hợp vì trader xem biểu đồ H4–D1 vài lần mỗi ngày thay vì ngồi máy suốt phiên. Đổi lại, lệnh qua đêm chịu swap và có thể gặp gap. Nên thử kế hoạch trên tài khoản demo vài tuần và ghi kết quả khớp lệnh vào nhật ký."
+  },
+  {
+   "q": "Swing Trader Nên Dùng Khung H4 Hay D1?",
+   "a": "Swing trader thường dùng cả hai: D1 xác định xu hướng, H4 chọn điểm vào và thoát. MT5 có 21 khung, nhưng đổi khung liên tục dễ khiến kế hoạch thiếu nhất quán. Nến H4 đóng theo giờ máy chủ, nên trader cần cố định lịch kiểm tra trước khi mở lệnh."
+  },
+  {
+   "q": "Có Nên Giữ Lệnh Swing Qua Cuối Tuần Không?",
+   "a": "Có thể giữ qua cuối tuần nếu mức rủi ro dự tính chấp nhận được. Trên forex, Stop Loss và Take Profit được giữ khi lệnh sang ngày mới, nhưng chỉ xử lý khi thị trường mở lại. Ví dụ trên, giữ thêm khiến swap 0,10 lot tăng từ −24,00 lên −28,00 USD."
+  },
+  {
+   "q": "Trade Quỹ Có Được Giữ Lệnh Swing Qua Đêm, Qua Cuối Tuần Không?",
+   "a": "Theo FAQ của FTMO x OANDA, hạn chế giữ lệnh qua khoảng nghỉ trên hai giờ không áp dụng ở giai đoạn Challenge, Verification hoặc tài khoản Swing. Loại tài khoản Swing đồng thời giảm đòn bẩy từ 1:100 xuống 1:30. Trader cần đọc quy định trước khi mua challenge và vẫn tính swap cùng gap."
+  },
+  {
+   "q": "Hoàn Phí Có Bù Được Phí Swap Khi Swing Trading Không?",
+   "a": "Có thể bù một phần, nhưng hoàn phí theo lot không tăng theo số đêm giữ lệnh. Lệnh 0,10 lot giữ một hay năm đêm vẫn có cùng khối lượng, trong khi ví dụ vàng phát sinh 24,00 USD swap. Trader nên xem Swap long, Swap short trước khi giữ lệnh."
+  }
+ ],
+ "related": [
+  "nhoi-lenh-la-gi-duong-am",
+  "hedging-trong-forex-khoa-lenh",
+  "scalping-la-gi-giao-dich-luot-song"
+ ],
+ "alternates": {
+  "vi": "/vi/swing-trading-la-gi-giao-dich-swing",
+  "en": "/en/swing-trading-forex-holding-costs"
+ },
+ "blocks": [
+  "faq",
+  "table",
+  "top-brokers"
+ ],
+ "source": "https://backcom.io/vi/swing-trading-la-gi-giao-dich-swing",
+ "listReadingMinutes": 12,
+ "images": [
+  "/assets/img/posts/uploads/2026/10/swing-trading-la-gi-h4-d1-1024x576.webp",
+  "/assets/img/posts/uploads/2026/10/swing-trading-va-day-trading-scalping-1024x576.webp",
+  "/assets/img/posts/uploads/2026/10/chi-phi-swing-trader-swap-thu-tu-1024x576.webp",
+  "/assets/img/posts/uploads/2026/10/swing-trade-vang-gap-cuoi-tuan-1024x576.webp",
+  "/assets/img/posts/uploads/2026/01/exness.webp",
+  "/assets/img/posts/uploads/2025/12/xm.webp",
+  "/assets/img/posts/uploads/2025/05/hfm.webp",
+  "/assets/img/posts/uploads/2026/03/idQAXq_VIl_logos.webp",
+  "/assets/img/posts/uploads/2026/08/ICMarkets.webp",
+  "/assets/img/posts/uploads/2026/04/vtmarkets.webp",
+  "/assets/img/posts/uploads/2026/04/ec-markets.webp",
+  "/assets/img/posts/uploads/2025/12/ultima.webp"
+ ],
+ "rating": {
+  "score": 0,
+  "count": 0
+ }
+}

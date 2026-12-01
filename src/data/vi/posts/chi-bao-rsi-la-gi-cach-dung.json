@@ -1,0 +1,230 @@
+{
+ "slug": "chi-bao-rsi-la-gi-cach-dung",
+ "lang": "vi",
+ "url": "/vi/chi-bao-rsi-la-gi-cach-dung",
+ "title": "Chỉ Báo RSI Là Gì? Cách Dùng RSI, Quá Mua Quá Bán Và Phân Kỳ",
+ "seoTitle": "Chỉ Báo RSI Là Gì? Cách Dùng RSI Và 4 Lỗi Hay Gặp",
+ "description": "Chỉ báo RSI là gì? Công thức RSI 14 kỳ có ví dụ số, cách dùng RSI quá mua quá bán 70/30, phân kỳ RSI, cách cài RSI trên MT5 và 4 lỗi hay gặp.",
+ "excerpt": "Từ công thức Wilder và ví dụ 15 giá đóng cửa ra RSI 60, bài giải thích vì…",
+ "category": "phan-tich-ky-thuat",
+ "categoryName": "Phân Tích Kỹ Thuật",
+ "categories": [
+  "phan-tich-ky-thuat",
+  "forex"
+ ],
+ "tags": [
+  "Forex",
+  "Crypto"
+ ],
+ "author": "bermouth",
+ "reviewer": "",
+ "published": "2026-10-21",
+ "updated": "2026-11-03",
+ "publishedAt": "2026-10-21T00:00:00+00:00",
+ "updatedAt": "2026-11-03T12:55:24+00:00",
+ "readingMinutes": 16,
+ "cover": "/assets/img/posts/uploads/2026/10/chi-bao-rsi-la-gi-thumbnail.webp",
+ "coverAlt": "Chỉ báo RSI là gì: cách dùng RSI, quá mua quá bán và phân kỳ",
+ "coverCard": "/assets/img/posts/uploads/2026/10/chi-bao-rsi-la-gi-thumbnail-768x432.webp",
+ "summaryLabel": "Tóm tắt",
+ "summary": "Từ công thức Wilder và ví dụ 15 giá đóng cửa ra RSI 60, bài giải thích vì sao vùng 70/30 và phân kỳ chỉ là cảnh báo động lượng cần giá xác nhận, có chart vàng và EUR/USD thật, kèm các bước thêm RSI trên MT5 qua Navigator với ba tab Parameters, Levels, Visualization.",
+ "toc": [
+  {
+   "id": "chi_bao_rsi_la_gi_nguon_goc_wilder_va_cong_thuc_rsi_14_ky",
+   "text": "Chỉ Báo RSI Là Gì: Nguồn Gốc Wilder Và Công Thức RSI 14 Kỳ",
+   "level": 2
+  },
+  {
+   "id": "cong_thuc_rsi_va_cach_lam_muot_wilder",
+   "text": "Công Thức RSI Và Cách Làm Mượt Wilder",
+   "level": 3
+  },
+  {
+   "id": "vi_du_tinh_rsi_14_ky_tu_15_gia_dong_cua",
+   "text": "Ví Dụ Tính RSI 14 Kỳ Từ 15 Giá Đóng Cửa",
+   "level": 3
+  },
+  {
+   "id": "vi_du_tinh_rsi_tren_gia_vang_thuc_te",
+   "text": "Ví Dụ Tính RSI Trên Giá Vàng Thực Tế",
+   "level": 3
+  },
+  {
+   "id": "cach_dung_rsi_vung_qua_mua_qua_ban_7030_va_moc_50",
+   "text": "Cách Dùng RSI: Vùng Quá Mua Quá Bán 70/30 Và Mốc 50",
+   "level": 2
+  },
+  {
+   "id": "rsi_qua_mua_qua_ban_khong_phai_lenh_ban_hay_mua",
+   "text": "RSI Quá Mua Quá Bán Không Phải Lệnh Bán Hay Mua",
+   "level": 3
+  },
+  {
+   "id": "vi_du_that_rsi_tren_70_ma_gia_vang_van_tang",
+   "text": "Ví Dụ Thật: RSI Trên 70 Mà Giá Vàng Vẫn Tăng",
+   "level": 3
+  },
+  {
+   "id": "vi_du_that_rsi_duoi_30_cung_khong_phai_lenh_mua",
+   "text": "Ví Dụ Thật: RSI Dưới 30 Cũng Không Phải Lệnh Mua",
+   "level": 3
+  },
+  {
+   "id": "moc_50_va_vung_rsi_khi_thi_truong_co_xu_huong",
+   "text": "Mốc 50 Và Vùng RSI Khi Thị Trường Có Xu Hướng",
+   "level": 3
+  },
+  {
+   "id": "phan_ky_rsi_phan_ky_thuong_phan_ky_an_va_cach_xac_nhan",
+   "text": "Phân Kỳ RSI: Phân Kỳ Thường, Phân Kỳ Ẩn Và Cách Xác Nhận",
+   "level": 2
+  },
+  {
+   "id": "phan_ky_thuong_va_phan_ky_an_khac_nhau_the_nao",
+   "text": "Phân Kỳ Thường Và Phân Kỳ Ẩn Khác Nhau Thế Nào?",
+   "level": 3
+  },
+  {
+   "id": "vi_sao_phan_ky_rsi_chi_la_canh_bao_can_gia_xac_nhan",
+   "text": "Vì Sao Phân Kỳ RSI Chỉ Là Cảnh Báo, Cần Giá Xác Nhận",
+   "level": 3
+  },
+  {
+   "id": "vi_du_that_cung_mot_kieu_phan_ky_hai_ket_cuc",
+   "text": "Ví Dụ Thật: Cùng Một Kiểu Phân Kỳ, Hai Kết Cục",
+   "level": 3
+  },
+  {
+   "id": "cach_cai_rsi_tren_mt5_va_chinh_thong_so_theo_khung_thoi_gian",
+   "text": "Cách Cài RSI Trên MT5 Và Chỉnh Thông Số Theo Khung Thời Gian",
+   "level": 2
+  },
+  {
+   "id": "nen_giu_rsi_14_hay_doi_ky_theo_khung_thoi_gian",
+   "text": "Nên Giữ RSI 14 Hay Đổi Kỳ Theo Khung Thời Gian?",
+   "level": 3
+  },
+  {
+   "id": "4_loi_hay_gap_khi_dung_rsi_tu_bat_dinh_den_bo_qua_quan_ly_von",
+   "text": "4 Lỗi Hay Gặp Khi Dùng RSI: Từ Bắt Đỉnh Đến Bỏ Qua Quản Lý Vốn",
+   "level": 2
+  },
+  {
+   "id": "bat_dinh_bat_day_khi_xu_huong_dang_manh",
+   "text": "Bắt Đỉnh, Bắt Đáy Khi Xu Hướng Đang Mạnh",
+   "level": 3
+  },
+  {
+   "id": "dung_rsi_mot_minh_nhu_mot_he_thong_giao_dich",
+   "text": "Dùng RSI Một Mình Như Một Hệ Thống Giao Dịch",
+   "level": 3
+  },
+  {
+   "id": "doc_rsi_khung_nho_ma_bo_qua_khung_lon",
+   "text": "Đọc RSI Khung Nhỏ Mà Bỏ Qua Khung Lớn",
+   "level": 3
+  },
+  {
+   "id": "vao_lenh_theo_rsi_khi_chua_tinh_stop_loss_va_khoi_luong",
+   "text": "Vào Lệnh Theo RSI Khi Chưa Tính Stop Loss Và Khối Lượng",
+   "level": 3
+  },
+  {
+   "id": "cau_hoi_thuong_gap_ve_chi_bao_rsi",
+   "text": "Câu Hỏi Thường Gặp Về Chỉ Báo RSI",
+   "level": 2
+  },
+  {
+   "id": "rsi_bao_nhieu_la_qua_mua_bao_nhieu_la_qua_ban",
+   "text": "RSI Bao Nhiêu Là Quá Mua, Bao Nhiêu Là Quá Bán?",
+   "level": 3
+  },
+  {
+   "id": "rsi_co_dung_duoc_cho_vang_khong",
+   "text": "RSI Có Dùng Được Cho Vàng Không?",
+   "level": 3
+  },
+  {
+   "id": "cach_cai_rsi_tren_mt5_ban_dien_thoai_the_nao",
+   "text": "Cách Cài RSI Trên MT5 Bản Điện Thoại Thế Nào?",
+   "level": 3
+  },
+  {
+   "id": "vi_sao_so_rsi_tren_mt5_khac_nen_tang_khac",
+   "text": "Vì Sao Số RSI Trên MT5 Khác Nền Tảng Khác?",
+   "level": 3
+  },
+  {
+   "id": "co_nen_ket_hop_rsi_voi_macd_khong",
+   "text": "Có Nên Kết Hợp RSI Với MACD Không?",
+   "level": 3
+  },
+  {
+   "id": "ket_luan",
+   "text": "Kết Luận",
+   "level": 2
+  }
+ ],
+ "html": "<p>Trên biểu đồ EUR/USD hoặc vàng trong MetaTrader 5, RSI vượt 70 dễ khiến trader nghĩ giá sắp giảm. Nhưng trong xu hướng tăng mạnh, RSI có thể ở trên 70 nhiều nến mà giá vẫn đi lên. Hiểu <strong>chỉ báo RSI là gì</strong> quan trọng hơn thuộc mốc 70/30: RSI đo động lượng, không phát lệnh mua bán.</p>\n<p>Trong bài viết này, BackComTrader giải thích công thức 14 kỳ, <strong>cách dùng RSI</strong> với vùng <strong>RSI quá mua quá bán</strong> và mốc 50, cách đọc <strong>phân kỳ RSI</strong>, các bước <strong>cài RSI trên MT5</strong> và bốn lỗi thường gặp, kèm chart và ví dụ thật trên giá vàng, EUR/USD.</p>\n<h2 id=\"chi_bao_rsi_la_gi_nguon_goc_wilder_va_cong_thuc_rsi_14_ky\">Chỉ Báo RSI Là Gì: Nguồn Gốc Wilder Và Công Thức RSI 14 Kỳ</h2>\n<figure><img width=\"1024\" height=\"576\" src=\"/assets/img/posts/uploads/2026/10/cong-thuc-chi-bao-rsi-1024x576.webp\" alt=\"Chỉ báo RSI là gì: công thức RSI = 100 − 100 ÷ (1 + RS) với ví dụ giả định trung bình tăng 1,2, trung bình giảm 0,8 cho RSI 60\" loading=\"lazy\" decoding=\"async\"><figcaption>Chỉ Báo RSI Là Gì: Nguồn Gốc Wilder Và Công Thức RSI 14 Kỳ</figcaption></figure>\n<p><strong>Chỉ báo RSI</strong> (Relative Strength Index, chỉ số sức mạnh tương đối) là chỉ báo động lượng do J. Welles Wilder Jr. giới thiệu năm 1978 trong cuốn <em>New Concepts in Technical Trading Systems</em>. RSI so sánh mức tăng và giảm trung bình của giá đóng cửa, rồi quy kết quả về thang 0–100.</p>\n<p>Tài liệu MT5 xếp RSI vào nhóm <em>Oscillators</em> và ghi Wilder khuyên dùng 14 kỳ. Tham khảo trực tiếp: <a href=\"https://www.metatrader5.com/en/terminal/help/indicators/oscillators/rsi\" target=\"_blank\" rel=\"noopener noreferrer\">trang Relative Strength Index trong tài liệu MetaTrader 5</a>.</p>\n<p><strong>Lưu ý:</strong> “14 kỳ” là 14 nến của khung đang xem: H1 tương ứng 14 giờ, D1 tương ứng 14 ngày.</p>\n<h3 id=\"cong_thuc_rsi_va_cach_lam_muot_wilder\">Công Thức RSI Và Cách Làm Mượt Wilder</h3>\n<p>RS được tính bằng:</p>\n<blockquote><p data-align=\"center\"><strong>RS = Trung bình tăng ÷ Trung bình giảm</strong></p>\n</blockquote>\n<p>RSI được tính bằng:</p>\n<blockquote><p data-align=\"center\"><strong>RSI = 100 − 100 ÷ (1 + RS)</strong></p>\n</blockquote>\n<p>Quy trình tính gồm:</p>\n<ol><li><strong>Tách thay đổi:</strong> So từng giá đóng cửa, ghi mức tăng hoặc độ lớn mức giảm vào cột tương ứng.</li><li><strong>Lấy trung bình đầu:</strong> Cộng riêng 14 mức tăng và 14 mức giảm, rồi chia mỗi tổng cho 14.</li><li><strong>Làm mượt các kỳ sau:</strong> Kết hợp trung bình kỳ trước với thay đổi hiện tại.</li></ol>\n<p>Với RSI 14 kỳ, trung bình tăng mới được tính bằng:</p>\n<blockquote><p data-align=\"center\"><strong>Trung bình tăng mới = (Trung bình tăng trước × 13 + Mức tăng hiện tại) ÷ 14</strong></p>\n</blockquote>\n<p>Trung bình giảm tính tương tự. StockCharts gọi đây là cách làm mượt gần với EMA. Mã mẫu RSI.mq5 đi kèm MT5 cũng dùng cách này. Nếu hai trung bình bằng nhau, RSI bằng 50. Nếu trung bình giảm bằng 0, RSI bằng 100. Tham khảo trực tiếp: <a href=\"https://chartschool.stockcharts.com/table-of-contents/technical-indicators-and-overlays/technical-indicators/relative-strength-index-rsi\" target=\"_blank\" rel=\"noopener noreferrer\">bài Relative Strength Index trên StockCharts ChartSchool</a>.</p>\n<h3 id=\"vi_du_tinh_rsi_14_ky_tu_15_gia_dong_cua\">Ví Dụ Tính RSI 14 Kỳ Từ 15 Giá Đóng Cửa</h3>\n<p>Ví dụ dùng giá giả định, không phải dữ liệu thị trường. Mười lăm giá tạo 14 thay đổi, đủ tính RSI đầu tiên.</p>\n<figure><div data-block=\"table\"><table><thead><tr><th data-align=\"center\">Giá thứ</th><th data-align=\"center\">Giá đóng cửa</th><th data-align=\"center\">Mức tăng</th><th data-align=\"center\">Mức giảm</th></tr></thead><tbody><tr><td data-align=\"center\">1</td><td data-align=\"center\">100,0</td><td data-align=\"center\">—</td><td data-align=\"center\">—</td></tr><tr><td data-align=\"center\">2</td><td data-align=\"center\">102,0</td><td data-align=\"center\">2,0</td><td data-align=\"center\">0</td></tr><tr><td data-align=\"center\">3</td><td data-align=\"center\">101,0</td><td data-align=\"center\">0</td><td data-align=\"center\">1,0</td></tr><tr><td data-align=\"center\">4</td><td data-align=\"center\">102,5</td><td data-align=\"center\">1,5</td><td data-align=\"center\">0</td></tr><tr><td data-align=\"center\">5</td><td data-align=\"center\">102,0</td><td data-align=\"center\">0</td><td data-align=\"center\">0,5</td></tr><tr><td data-align=\"center\">6</td><td data-align=\"center\">103,0</td><td data-align=\"center\">1,0</td><td data-align=\"center\">0</td></tr><tr><td data-align=\"center\">7</td><td data-align=\"center\">101,0</td><td data-align=\"center\">0</td><td data-align=\"center\">2,0</td></tr><tr><td data-align=\"center\">8</td><td data-align=\"center\">104,0</td><td data-align=\"center\">3,0</td><td data-align=\"center\">0</td></tr><tr><td data-align=\"center\">9</td><td data-align=\"center\">102,8</td><td data-align=\"center\">0</td><td data-align=\"center\">1,2</td></tr><tr><td data-align=\"center\">10</td><td data-align=\"center\">105,1</td><td data-align=\"center\">2,3</td><td data-align=\"center\">0</td></tr><tr><td data-align=\"center\">11</td><td data-align=\"center\">103,6</td><td data-align=\"center\">0</td><td data-align=\"center\">1,5</td></tr><tr><td data-align=\"center\">12</td><td data-align=\"center\">107,6</td><td data-align=\"center\">4,0</td><td data-align=\"center\">0</td></tr><tr><td data-align=\"center\">13</td><td data-align=\"center\">105,6</td><td data-align=\"center\">0</td><td data-align=\"center\">2,0</td></tr><tr><td data-align=\"center\">14</td><td data-align=\"center\">108,6</td><td data-align=\"center\">3,0</td><td data-align=\"center\">0</td></tr><tr><td data-align=\"center\">15</td><td data-align=\"center\">105,6</td><td data-align=\"center\">0</td><td data-align=\"center\">3,0</td></tr><tr><td data-align=\"center\"><strong>Tổng 14 thay đổi</strong></td><td data-align=\"center\">—</td><td data-align=\"center\">16,8</td><td data-align=\"center\">11,2</td></tr></tbody></table>\n</div>\n</figure>\n<p>Tổng tăng 16,8 và tổng giảm 11,2 cho trung bình 1,2 và 0,8. Do đó, RS = 1,5 và RSI = 60. Hai giá giả định tiếp theo cho kết quả:</p>\n<ul><li><strong>Giá thứ 16 là 106,2, tăng 0,6:</strong> Trung bình tăng = (1,2 × 13 + 0,6) ÷ 14 = 1,1571, trung bình giảm = 0,7429, RS ≈ 1,5577 và RSI ≈ 60,90.</li><li><strong>Giá thứ 17 là 105,2, giảm 1,0:</strong> Trung bình tăng = 1,0745, trung bình giảm = 0,7612, RS ≈ 1,4115 và RSI ≈ 58,53.</li></ul>\n<p>Nếu dùng trung bình cộng của 14 thay đổi gần nhất, giá thứ 16 cho trung bình tăng 1,1, trung bình giảm 0,8 và RSI ≈ 57,89.</p>\n<h3 id=\"vi_du_tinh_rsi_tren_gia_vang_thuc_te\">Ví Dụ Tính RSI Trên Giá Vàng Thực Tế</h3>\n<p>Sau RSI đầu tiên, mỗi nến mới chỉ cần hai trung bình của kỳ trước và thay đổi của nến đó. Lấy giá vàng tương lai COMEX (GC) khung ngày: phiên 19/09/2025 đóng cửa 3.705,8, trung bình tăng là 16,24 và trung bình giảm là 7,01. Phiên 22/09/2025 đóng cửa 3.775,1, tức tăng 69,3:</p>\n<figure><img src=\"/assets/img/posts/media/2026/11/rsi-cach-tinh-14-ky-gia-vang.webp\" alt=\"Chỉ báo RSI là gì: cách tính RSI 14 kỳ trên biểu đồ vàng thật, phiên 22/09/2025 RS 3,08 và RSI 75,5\" width=\"1920\" height=\"1080\" loading=\"lazy\" decoding=\"async\"><figcaption>Cách Tính RSI 14 Kỳ Trên Giá Vàng Phiên 22/09/2025</figcaption></figure>\n<ul><li><strong>Trung bình tăng mới:</strong> (16,24 × 13 + 69,3) ÷ 14 = <strong>20,03</strong>.</li><li><strong>Trung bình giảm mới:</strong> (7,01 × 13 + 0) ÷ 14 = <strong>6,51</strong>, vì phiên này giá không giảm.</li><li><strong>RS và RSI:</strong> 20,03 ÷ 6,51 ≈ 3,08, nên RSI ≈ 100 − 100 ÷ 4,08 ≈ <strong>75,5</strong>, khớp số trên biểu đồ.</li></ul>\n<p><strong>Số liệu: nến ngày GC=F của Yahoo Finance, lấy ngày 03/11/2026, tự tính theo cách làm mượt Wilder. Đây là giá quá khứ dùng để minh họa cách tính, không phải khuyến nghị vào lệnh. Giá XAU/USD tại sàn lệch một chút so với hợp đồng tương lai, nên RSI trên biểu đồ của trader sẽ không khớp tuyệt đối.</strong></p>\n<h2 id=\"cach_dung_rsi_vung_qua_mua_qua_ban_7030_va_moc_50\">Cách Dùng RSI: Vùng Quá Mua Quá Bán 70/30 Và Mốc 50</h2>\n<p><strong>Cách dùng RSI</strong> cơ bản là đọc ba mốc 70, 30 và 50 trong bối cảnh xu hướng. Sai lầm trong cách sử dụng RSI thường bắt đầu khi trader coi 70 là nút bán.</p>\n<h3 id=\"rsi_qua_mua_qua_ban_khong_phai_lenh_ban_hay_mua\">RSI Quá Mua Quá Bán Không Phải Lệnh Bán Hay Mua</h3>\n<p>Theo StockCharts, Wilder gọi RSI trên 70 là quá mua, dưới 30 là quá bán. Tài liệu MT5 ghi RSI thường tạo đỉnh hoặc đáy trước giá. Để hiểu vùng RSI quá mua quá bán, có thể quy đổi bằng RSI ÷ (100 − RSI):</p>\n<figure><div data-block=\"table\"><table><thead><tr><th data-align=\"center\">Mức RSI</th><th data-align=\"center\">RS tương ứng</th><th data-align=\"left\">Ý nghĩa</th></tr></thead><tbody><tr><td data-align=\"center\">80</td><td data-align=\"center\">4,00</td><td data-align=\"left\">Trung bình tăng gấp 4 lần trung bình giảm</td></tr><tr><td data-align=\"center\">70</td><td data-align=\"center\">2,33</td><td data-align=\"left\">Trung bình tăng gấp khoảng 2,33 lần trung bình giảm</td></tr><tr><td data-align=\"center\">60</td><td data-align=\"center\">1,50</td><td data-align=\"left\">Mức trong ví dụ công thức</td></tr><tr><td data-align=\"center\">50</td><td data-align=\"center\">1,00</td><td data-align=\"left\">Tăng và giảm cân bằng</td></tr><tr><td data-align=\"center\">30</td><td data-align=\"center\">0,43</td><td data-align=\"left\">Trung bình tăng bằng khoảng 43% trung bình giảm</td></tr><tr><td data-align=\"center\">20</td><td data-align=\"center\">0,25</td><td data-align=\"left\">Trung bình tăng bằng một phần tư trung bình giảm</td></tr></tbody></table>\n</div>\n</figure>\n<p>Trader nên phân biệt:</p>\n<ul><li><strong>Giá đi ngang:</strong> StockCharts ghi mức 70/30 thường hữu ích hơn khi giá dao động trong biên độ.</li><li><strong>Xu hướng mạnh:</strong> RSI có thể giữ vùng quá mua hoặc quá bán qua nhiều nến mà giá chưa đảo chiều.</li><li><strong>Đổi ngưỡng:</strong> Mức 80/20 giảm số lần chạm vùng. StockCharts ghi trader ngắn hạn đôi khi ghép chúng với RSI 2 kỳ.</li></ul>\n<p><strong>RSI chạm 70 hoặc 30 là lý do quan sát kỹ hơn, không phải lệnh bán hay mua.</strong></p>\n<h3 id=\"vi_du_that_rsi_tren_70_ma_gia_vang_van_tang\">Ví Dụ Thật: RSI Trên 70 Mà Giá Vàng Vẫn Tăng</h3>\n<figure><img src=\"/assets/img/posts/media/2026/11/rsi-tren-70-gia-vang-van-tang.webp\" alt=\"RSI quá mua quá bán: RSI vàng D1 từ 70 trở lên 29 trong 35 phiên tháng 9 và 10/2025 mà giá vẫn tăng từ 3.592,2 lên 4.359,4\" width=\"1920\" height=\"1080\" loading=\"lazy\" decoding=\"async\"><figcaption>RSI Trên 70 Nhiều Tuần Mà Giá Vàng Vẫn Tăng, Khung D1</figcaption></figure>\n<p>Ngày 02/09/2025, RSI của vàng khung D1 vượt 70 ở mức 74,3 khi giá đóng cửa 3.592,2. Trong 35 phiên từ đó đến 20/10/2025, có 29 phiên RSI từ 70 trở lên, cao nhất 82,8 ngày 08/10, còn giá lên 4.359,4, cao hơn 21,36%. Bán ngay lần đầu RSI vượt 70 là đứng ngược cả đoạn tăng này.</p>\n<p>RSI chỉ rời hẳn vùng quá mua khi giá thật sự giảm: phiên 21/10/2025 vàng mất 5,74%, RSI rơi từ 76,6 xuống 57,3. Dấu hiệu đổi hướng lần này đến từ cú giảm của giá, không đến từ việc RSI đã cao.</p>\n<h3 id=\"vi_du_that_rsi_duoi_30_cung_khong_phai_lenh_mua\">Ví Dụ Thật: RSI Dưới 30 Cũng Không Phải Lệnh Mua</h3>\n<figure><img src=\"/assets/img/posts/media/2026/11/rsi-duoi-30-gia-vang-2026.webp\" alt=\"RSI dưới 30 trên vàng D1 năm 2026: lần 23/03 giá cao hơn 6,29% và lần 10/06 giá thấp hơn 2,07% sau 10 phiên\" width=\"1920\" height=\"1080\" loading=\"lazy\" decoding=\"async\"><figcaption>RSI Dưới 30 Trên Giá Vàng Năm 2026, Khung D1</figcaption></figure>\n<ol><li><strong>23/03/2026, RSI 27,7 tại 4.407,3:</strong> 10 phiên sau giá ở 4.684,7, cao hơn 6,29%, dù giữa chừng có lúc thấp hơn 2,29%.</li><li><strong>10/06/2026, RSI 25,9 tại 4.133,3:</strong> giá hồi lên 4.381,4 ngày 17/06 rồi quay đầu. 10 phiên sau giá ở 4.047,6, thấp hơn 2,07%, lúc sâu nhất thấp hơn 3,81%.</li><li><strong>24/06/2026, RSI 29,6 tại 4.008,8:</strong> RSI lại xuống dưới 30 chỉ 9 phiên sau lần trước, ở mức giá thấp hơn 3,01%. Lần này 10 phiên sau giá cao hơn 3,29%.</li></ol>\n<p>Tính trên hai năm dữ liệu (11/2024 đến 11/2026), vàng khung D1 có 17 lần RSI đi vào vùng 70/30 và đủ 10 phiên theo dõi, nhưng giá chỉ đi theo hướng đảo chiều ở 6 lần. Riêng vùng trên 70 là 14 lần, đúng 4 lần. Vàng khung H4 cho 52/115 lần, EUR/USD khung D1 cho 9/14 lần. Mỗi thị trường một khác và mẫu khung D1 còn nhỏ, nên các con số này chỉ để thấy vùng 70/30 không tự nó thành lệnh.</p>\n<h3 id=\"moc_50_va_vung_rsi_khi_thi_truong_co_xu_huong\">Mốc 50 Và Vùng RSI Khi Thị Trường Có Xu Hướng</h3>\n<p>Mốc 50 là đường trung tâm. RSI trên 50 nghĩa là trung bình tăng lớn hơn trung bình giảm, tức RS lớn hơn 1. Theo Constance Brown được StockCharts dẫn, vùng dao động còn phụ thuộc xu hướng:</p>\n<ul><li><strong>Thị trường tăng:</strong> RSI thường ở khoảng <strong>40–90</strong>, với vùng 40–50 hay đóng vai hỗ trợ.</li><li><strong>Thị trường giảm:</strong> RSI thường ở khoảng <strong>10–60</strong>, với vùng 50–60 hay đóng vai kháng cự.</li></ul>\n<p>StockCharts minh họa RSI 14 ngày của US Dollar Index năm 2009: trong xu hướng giảm, vùng 50–60 nhiều lần chặn nhịp hồi trước khi RSI vượt lên vào tháng 12.</p>\n<figure><img src=\"/assets/img/posts/media/2026/11/rsi-moc-50-khi-vang-giam.webp\" alt=\"Mốc 50 của RSI trên vàng D1: từ 10/09 đến 30/10/2026 RSI chỉ 1 phiên vượt 50 khi giá giảm 11,54%\" width=\"1920\" height=\"1080\" loading=\"lazy\" decoding=\"async\"><figcaption>RSI Dưới Mốc 50 Khi Giá Vàng Giảm, Khung D1</figcaption></figure>\n<p><strong>Ví dụ thật trên vàng khung D1:</strong> từ 10/09/2026 đến 30/10/2026, giá giảm 11,54% và trong 37 phiên RSI chỉ có 1 phiên nhích qua 50, cao nhất 50,3 ngày 18/09. Trước đó, nhịp hồi ngày 03/09 đưa RSI lên 56,9, đúng vùng 50–60 mà Constance Brown mô tả, rồi RSI quay xuống. Chiều ngược lại, từ 20/08/2025 đến 20/10/2025 giá tăng 28,65% và RSI nằm trên 50 ở 42/43 phiên, thấp nhất 49,8. Đây là hai đoạn xu hướng rõ được chọn để minh họa, nên không đại diện cho mọi giai đoạn.</p>\n<h2 id=\"phan_ky_rsi_phan_ky_thuong_phan_ky_an_va_cach_xac_nhan\">Phân Kỳ RSI: Phân Kỳ Thường, Phân Kỳ Ẩn Và Cách Xác Nhận</h2>\n<figure><img width=\"1024\" height=\"576\" src=\"/assets/img/posts/uploads/2026/10/phan-ky-rsi-thuong-va-an-1024x576.webp\" alt=\"Phân kỳ RSI thường và phân kỳ ẩn: so đỉnh, đáy của giá với đỉnh, đáy của RSI, chỉ là cảnh báo cần giá xác nhận\" loading=\"lazy\" decoding=\"async\"><figcaption>Phân Kỳ RSI: Phân Kỳ Thường, Phân Kỳ Ẩn Và Cách Xác Nhận</figcaption></figure>\n<p><strong>Phân kỳ RSI</strong> là hiện tượng giá và đường RSI không tạo đỉnh hoặc đáy mới cùng hướng.</p>\n<h3 id=\"phan_ky_thuong_va_phan_ky_an_khac_nhau_the_nao\">Phân Kỳ Thường Và Phân Kỳ Ẩn Khác Nhau Thế Nào?</h3>\n<p>So hai đỉnh hoặc hai đáy cùng thời điểm:</p>\n<figure><div data-block=\"table\"><table><thead><tr><th data-align=\"left\">Loại phân kỳ</th><th data-align=\"left\">Giá</th><th data-align=\"left\">RSI</th><th data-align=\"left\">Hàm ý thường được đọc</th></tr></thead><tbody><tr><td data-align=\"left\">Phân kỳ giảm thường</td><td data-align=\"left\">Đỉnh sau cao hơn</td><td data-align=\"left\">Đỉnh sau thấp hơn</td><td data-align=\"left\">Lực tăng yếu đi</td></tr><tr><td data-align=\"left\">Phân kỳ tăng thường</td><td data-align=\"left\">Đáy sau thấp hơn</td><td data-align=\"left\">Đáy sau cao hơn</td><td data-align=\"left\">Lực giảm yếu đi</td></tr><tr><td data-align=\"left\">Phân kỳ ẩn tăng</td><td data-align=\"left\">Đáy sau cao hơn</td><td data-align=\"left\">Đáy sau thấp hơn</td><td data-align=\"left\">Xu hướng tăng có thể tiếp diễn</td></tr><tr><td data-align=\"left\">Phân kỳ ẩn giảm</td><td data-align=\"left\">Đỉnh sau thấp hơn</td><td data-align=\"left\">Đỉnh sau cao hơn</td><td data-align=\"left\">Xu hướng giảm có thể tiếp diễn</td></tr></tbody></table>\n</div>\n</figure>\n<p>Theo <a href=\"https://www.schwab.com/learn/story/using-chart-divergences-to-make-trading-decisions\" target=\"_blank\" rel=\"noopener noreferrer\">bài phân tích phân kỳ của Charles Schwab</a>, phân kỳ thường xuất hiện trước khi xu hướng đảo chiều được xác nhận. Tên “phân kỳ âm”, “phân kỳ dương” chưa thống nhất, nên trader cần nhận diện theo hình dạng đỉnh, đáy.</p>\n<h3 id=\"vi_sao_phan_ky_rsi_chi_la_canh_bao_can_gia_xac_nhan\">Vì Sao Phân Kỳ RSI Chỉ Là Cảnh Báo, Cần Giá Xác Nhận</h3>\n<p><strong>Phân kỳ RSI</strong> dễ gây hiểu nhầm trong xu hướng mạnh. StockCharts minh họa quỹ ETF SPY có ba lần phân kỳ giảm mà xu hướng tăng vẫn tiếp tục. Trader có thể tìm xác nhận bằng:</p>\n<ul><li><strong>Nến đảo chiều:</strong> Charles Schwab gợi ý chờ mẫu nến phù hợp. Trader có thể đối chiếu tại công cụ <a href=\"/vi/tools/candlestick-patterns\">mô hình nến Nhật</a>.</li><li><strong>Giá phá cấu trúc:</strong> Quan sát giá vượt hỗ trợ, kháng cự hoặc đỉnh, đáy gần nhất theo hướng phân kỳ gợi ý.</li><li><strong>Bối cảnh cực trị:</strong> StockCharts nhận xét phân kỳ đáng chú ý hơn sau khi RSI đã vào vùng quá mua hoặc quá bán.</li></ul>\n<blockquote><p>Phân kỳ RSI cho biết động lượng đang thay đổi, không cho biết lúc nào giá quay đầu. Trader cần chờ giá xác nhận trước khi cân nhắc giao dịch.</p>\n<h3 id=\"vi_du_that_cung_mot_kieu_phan_ky_hai_ket_cuc\">Ví Dụ Thật: Cùng Một Kiểu Phân Kỳ, Hai Kết Cục</h3>\n<figure><img src=\"/assets/img/posts/media/2026/11/phan-ky-giam-rsi-gia-vang.webp\" alt=\"Phân kỳ RSI giảm trên vàng D1: đỉnh giá 3.201,6 lên 3.509,9, RSI 79,5 xuống 75,2, 10 phiên sau giá thấp hơn 2,57%\" width=\"1920\" height=\"1080\" loading=\"lazy\" decoding=\"async\"><figcaption>Phân Kỳ Giảm RSI Trên Giá Vàng Khung D1</figcaption></figure>\n<p><strong>Phân kỳ giảm trên vàng khung D1:</strong> ngày 02/04/2025 giá tạo đỉnh 3.201,6 khi RSI ở 79,5. Ngày 22/04/2025 giá tạo đỉnh cao hơn 3.509,9 nhưng RSI chỉ 75,2. Đỉnh được xác nhận bằng 5 nến vào ngày 29/04, lúc giá đóng cửa 3.333,6. 10 phiên sau (13/05) giá ở 3.247,8, thấp hơn 2,57%, nhưng giữa chừng giá từng cao hơn 3,44%, nên người bán lúc xác nhận vẫn phải chịu một nhịp ngược.</p>\n<figure><img src=\"/assets/img/posts/media/2026/11/phan-ky-giam-rsi-bi-sai-eurusd.webp\" alt=\"Phân kỳ RSI giảm bị sai trên EUR/USD D1: đỉnh giá 1,1575 lên 1,1635, RSI 75,8 xuống 66,0 nhưng giá vẫn cao hơn 2,25%\" width=\"1920\" height=\"1080\" loading=\"lazy\" decoding=\"async\"><figcaption>Phân Kỳ Giảm RSI Bị Sai Trên EUR/USD Khung D1</figcaption></figure>\n<p><strong>Phân kỳ giảm trên EUR/USD khung D1:</strong> ngày 21/04/2025 giá tạo đỉnh 1,1575 với RSI 75,8. Ngày 12/06/2025 giá tạo đỉnh cao hơn 1,1635 với RSI chỉ 66,0, khoảng cách RSI còn rộng hơn ví dụ vàng. Nhưng giá không giảm: 10 phiên sau khi đỉnh được xác nhận (19/06), giá ở 1,1774, cao hơn 2,25%.</p>\n<p>Cùng quy tắc (đỉnh đáy có 5 nến mỗi bên, hai cực trị cách nhau tối đa 60 nến), hai năm dữ liệu cho vàng khung D1 6 lần phân kỳ và đúng hướng 3 lần, vàng khung H4 38 lần và đúng 18 lần, EUR/USD khung D1 4 lần và không lần nào đúng. Mẫu khung D1 rất nhỏ, nhưng đủ thấy phân kỳ là lý do để nhìn kỹ hơn, không phải lý do để vào lệnh.</p>\n<p><strong>Số liệu: Yahoo Finance (GC=F, EURUSD=X), lấy ngày 03/11/2026, tự tính. Kết quả trong quá khứ không đảm bảo cho tương lai.</strong></p>\n</blockquote>\n<h2 id=\"cach_cai_rsi_tren_mt5_va_chinh_thong_so_theo_khung_thoi_gian\">Cách Cài RSI Trên MT5 Và Chỉnh Thông Số Theo Khung Thời Gian</h2>\n<figure><img width=\"1024\" height=\"576\" src=\"/assets/img/posts/uploads/2026/10/cach-cai-rsi-tren-mt5-1024x576.webp\" alt=\"Các bước cài RSI trên MT5: Navigator, tab Parameters, Levels, Visualization và Indicator List\" loading=\"lazy\" decoding=\"async\"><figcaption>Cách Cài RSI Trên MT5 Và Chỉnh Thông Số Theo Khung Thời Gian</figcaption></figure>\n<p><strong>Cách cài RSI trên MT5</strong> không cần tải tệp ngoài: RSI thuộc nhóm Oscillators trong 38 chỉ báo tích hợp trên bản máy tính. Trader làm theo năm bước:</p>\n<ol><li><strong>Mở Navigator:</strong> Nhấn Ctrl+N, vào Indicators → Oscillators → Relative Strength Index, rồi nhấp đúp hoặc kéo lên biểu đồ. Cách khác là mở Insert → Indicators.</li><li><strong>Đặt Parameters:</strong> Giữ <strong>Period 14</strong> và Apply to: Close để tính từ giá đóng cửa. Apply to có chín lựa chọn, còn Style chỉnh nét đường.</li><li><strong>Chỉnh Levels:</strong> Giữ mức <strong>30 và 70</strong>, bấm Add để thêm 50.</li><li><strong>Kiểm tra Visualization:</strong> Chọn những khung thời gian cần hiển thị RSI.</li><li><strong>Lưu và sửa:</strong> Bấm OK. Khi cần đổi thông số, mở <strong>Indicator List bằng Ctrl+I</strong>, chọn RSI rồi vào Properties.</li></ol>\n<p>Tham khảo trực tiếp: <a href=\"https://www.metatrader5.com/en/terminal/help/charts_analysis/indicators\" target=\"_blank\" rel=\"noopener noreferrer\">hướng dẫn gắn chỉ báo kỹ thuật trong tài liệu MetaTrader 5</a>.</p>\n<p><strong>Lưu ý:</strong> RSI của nến đang chạy có thể đổi theo giá hiện tại cho đến khi nến đóng. Trader nên dùng nến đã đóng khi ghi nhật ký hoặc đối chiếu hai biểu đồ.</p>\n<p>MT4 cũng cho phép thêm RSI qua Navigator hoặc Insert → Indicators. Chỉ báo viết riêng cho MT4 không tự chạy trên MT5. Xem thêm bài <a href=\"/vi/su-khac-nhau-giua-mt4-va-mt5\">khác nhau giữa MT4 và MT5</a>.</p>\n<h3 id=\"nen_giu_rsi_14_hay_doi_ky_theo_khung_thoi_gian\">Nên Giữ RSI 14 Hay Đổi Kỳ Theo Khung Thời Gian?</h3>\n<p>Wilder khuyên dùng 14 kỳ, còn tài liệu MT5 ghi kỳ 9 và 25 cũng phổ biến. Theo StockCharts, kỳ ngắn nhạy hơn và dễ chạm 70/30 hơn. Trader có thể thử theo bốn nguyên tắc:</p>\n<ul><li><strong>Giữ 14 làm mốc:</strong> Quan sát thông số mặc định trước khi thay đổi để có cơ sở so sánh.</li><li><strong>Xem lại ngưỡng:</strong> Kỳ ngắn chạm 70/30 nhiều hơn, nên có thể thử mức 80/20.</li><li><strong>Tách theo khung:</strong> Tab Visualization cho phép mỗi RSI khác kỳ chỉ hiện ở các khung đã chọn.</li><li><strong>Thử trên demo:</strong> Ghi kết quả sau chi phí vào nhật ký trước khi dùng tiền thật.</li></ul>\n<p>Trader <a href=\"/vi/scalping-la-gi-giao-dich-luot-song\">scalping</a> có thể muốn RSI nhạy hơn, nhưng giao dịch nhiều hơn cũng làm chi phí cộng dồn nhanh.</p>\n<h2 id=\"4_loi_hay_gap_khi_dung_rsi_tu_bat_dinh_den_bo_qua_quan_ly_von\">4 Lỗi Hay Gặp Khi Dùng RSI: Từ Bắt Đỉnh Đến Bỏ Qua Quản Lý Vốn</h2>\n<p><strong>Cách dùng RSI</strong> thận trọng cần đặt chỉ báo cạnh xu hướng, cấu trúc giá và mức rủi ro trader chịu được.</p>\n<h3 id=\"bat_dinh_bat_day_khi_xu_huong_dang_manh\">Bắt Đỉnh, Bắt Đáy Khi Xu Hướng Đang Mạnh</h3>\n<p>Bán ngay khi RSI trên 70 hoặc mua khi nó dưới 30 có thể đẩy trader đi ngược xu hướng. StockCharts ghi RSI có thể duy trì vùng quá mua trong đà tăng. Ví dụ vàng khung D1 ở trên có 29 trong 35 phiên RSI từ 70 trở lên mà giá vẫn cao hơn 21,36%. Trader nên xem vùng RSI quá mua quá bán là bối cảnh, rồi chờ giá xác nhận dấu hiệu đổi hướng.</p>\n<h3 id=\"dung_rsi_mot_minh_nhu_mot_he_thong_giao_dich\">Dùng RSI Một Mình Như Một Hệ Thống Giao Dịch</h3>\n<p>RSI chỉ tính từ giá, nên không cho biết vùng hỗ trợ có giữ được hay không. StockCharts khuyên kết hợp chỉ báo với công cụ khác để giảm tín hiệu giả. <strong>Phân kỳ RSI</strong> cũng cần được đối chiếu với đỉnh, đáy của giá, hỗ trợ, kháng cự hoặc mô hình nến. Hai chỉ báo cùng tính từ giá và cùng hướng chưa phải hai bằng chứng độc lập.</p>\n<h3 id=\"doc_rsi_khung_nho_ma_bo_qua_khung_lon\">Đọc RSI Khung Nhỏ Mà Bỏ Qua Khung Lớn</h3>\n<p>RSI quá bán trên H1 có thể chỉ phản ánh nhịp hồi ngắn khi xu hướng D1 vẫn giảm mạnh. StockCharts có ví dụ lọc xu hướng bằng SMA 200 ngày trước khi đọc RSI quá bán. Trader nên nhìn khung lớn hơn một hoặc hai cấp trước khi đánh giá khung đang giao dịch.</p>\n<h3 id=\"vao_lenh_theo_rsi_khi_chua_tinh_stop_loss_va_khoi_luong\">Vào Lệnh Theo RSI Khi Chưa Tính Stop Loss Và Khối Lượng</h3>\n<p>Giả sử tài khoản <strong>1.000 USD</strong> chịu rủi ro <strong>1% mỗi lệnh</strong>, mức lỗ tối đa là 10 USD theo <a href=\"/vi/quan-ly-von-forex-va-cach-tinh-lot\">quy tắc 1% trong quản lý vốn forex</a>. Với Stop Loss 50 pip trên EUR/USD và <strong>giá trị pip giả định</strong> 10 USD cho 1 lot, 10 ÷ (50 × 10) = <strong>0,02 lot</strong>. Trader có thể kiểm lại bằng <a href=\"/vi/tools/position-size-calculator\">công cụ tính lot</a>.</p>\n<h2 id=\"cau_hoi_thuong_gap_ve_chi_bao_rsi\">Câu Hỏi Thường Gặp Về Chỉ Báo RSI</h2>\n<div data-block=\"faq\"><details open><summary><h3 id=\"rsi_bao_nhieu_la_qua_mua_bao_nhieu_la_qua_ban\">RSI Bao Nhiêu Là Quá Mua, Bao Nhiêu Là Quá Bán?</h3>\n</summary><div data-role=\"answer\"><p>Theo Wilder, <strong>trên 70 là quá mua, dưới 30 là quá bán</strong>. Mức 80/20 giúp giảm số lần chạm vùng, nhất là khi RSI có kỳ ngắn. Vùng RSI quá mua quá bán chỉ mô tả động lượng, nên trader cần đọc cùng xu hướng và mốc 50.</p>\n</div>\n</details>\n<details><summary><h3 id=\"rsi_co_dung_duoc_cho_vang_khong\">RSI Có Dùng Được Cho Vàng Không?</h3>\n</summary><div data-role=\"answer\"><p>Có. RSI dùng cùng công thức cho <strong>XAU/USD</strong> và <strong>EUR/USD</strong> khi đầu vào là giá đóng cửa. Biến động của từng mã ảnh hưởng đến tần suất chạm vùng 70/30. Trên hai năm dữ liệu vàng tương lai khung D1, 17 lần RSI đi vào vùng 70/30 chỉ có 6 lần giá đi theo hướng đảo chiều sau 10 phiên. Không có thông số RSI được xác nhận là phù hợp nhất cho mọi biểu đồ vàng. Trader nên thử trên demo và ghi nhật ký riêng.</p>\n</div>\n</details>\n<details><summary><h3 id=\"cach_cai_rsi_tren_mt5_ban_dien_thoai_the_nao\">Cách Cài RSI Trên MT5 Bản Điện Thoại Thế Nào?</h3>\n</summary><div data-role=\"answer\"><p>Trên <strong>Android</strong>, chạm Indicators ở thanh trên biểu đồ hoặc menu tròn, rồi chọn Oscillators → Relative Strength Index. Trên <strong>iPhone</strong>, mở Indicators và chạm tiêu đề vùng biểu đồ để chọn chỉ báo. Sau khi cài RSI trên MT5 điện thoại, nên đặt cùng Period và Apply to như bản máy tính.</p>\n</div>\n</details>\n<details><summary><h3 id=\"vi_sao_so_rsi_tren_mt5_khac_nen_tang_khac\">Vì Sao Số RSI Trên MT5 Khác Nền Tảng Khác?</h3>\n</summary><div data-role=\"answer\"><p>Khác biệt có thể đến từ cách lấy trung bình, độ dài dữ liệu lịch sử, nguồn giá hoặc giờ đóng nến. Ví dụ giả định ở trên cho thấy hai cách lấy trung bình lệch khoảng <strong>ba điểm</strong>. Trader nên so cùng mã, cùng khung và cùng nến đã đóng.</p>\n</div>\n</details>\n<details><summary><h3 id=\"co_nen_ket_hop_rsi_voi_macd_khong\">Có Nên Kết Hợp RSI Với MACD Không?</h3>\n</summary><div data-role=\"answer\"><p>Có thể, nhưng <strong>hai chỉ báo cùng tính từ giá</strong> chưa phải hai xác nhận độc lập. RSI dùng thay đổi giá đóng cửa, còn MACD dùng các đường trung bình của giá. Trader nên xem thêm cấu trúc giá, hỗ trợ, kháng cự và xu hướng khung lớn, rồi thử cách kết hợp trên demo trước.</p>\n</div>\n</details>\n</div>\n<h2 id=\"ket_luan\">Kết Luận</h2>\n<p>Hiểu <strong>chỉ báo RSI là gì</strong> giúp trader xem nó như thước đo động lượng. Khi áp dụng <strong>cách dùng RSI</strong> và đọc <strong>phân kỳ RSI</strong>, trader cần xét các mốc 70, 30, 50 cùng xu hướng lớn và xác nhận từ giá.</p>\n<p><strong>Ví dụ chi phí giả định</strong>, 20 lệnh mỗi tháng × 0,10 lot EUR/USD × spread 1 pip × 10 USD/pip cho 1 lot = <strong>20 USD</strong>, chưa gồm commission và swap. Trader có thể đối chiếu mức hoàn theo lot tại <a href=\"/vi/broker\">bảng hoàn phí forex của các sàn</a>. BackComTrader là đối tác giới thiệu (IB) của các sàn, phần hoàn được trích từ hoa hồng sàn trả cho BackComTrader. Xem <a href=\"/vi/risk-disclaimer\">điều khoản và cảnh báo rủi ro</a>.</p>\n<blockquote><p><strong>Disclaimer:</strong> Nội dung được BackComTrader tổng hợp để cung cấp thông tin tham khảo, không phải lời khuyên đầu tư hay khuyến nghị giao dịch. RSI và phân kỳ không bảo đảm kết quả. Phần tính RSI từ 15 giá và phép tính lot dùng số giả định, các chart vàng và EUR/USD dùng giá quá khứ.</p>\n</blockquote>\n<aside data-block=\"top-brokers\" aria-label=\"Top sàn Forex uy tín 2026\"><p data-role=\"badge\">★ Đề xuất</p>\n<p data-role=\"title\">Top sàn Forex uy tín 2026</p>\n<ul><li><a href=\"https://go.backcom.io/exness\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/01/exness.webp\" alt=\"Exness\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Exness</strong><span data-role=\"rating\">4.9</span><span data-role=\"label\">100% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://go.backcom.io/xm\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/12/xm.webp\" alt=\"XM\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>XM</strong><span data-role=\"rating\">4.8</span><span data-role=\"label\">90% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://go.backcom.io/hfm\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/05/hfm.webp\" alt=\"HFM\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>HFM</strong><span data-role=\"rating\">4.7</span><span data-role=\"label\">100% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://go.backcom.io/vantage\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/03/idQAXq_VIl_logos.webp\" alt=\"Vantage\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Vantage</strong><span data-role=\"rating\">4.6</span><span data-role=\"label\">100% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://ic.com/?camp=95095\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/08/ICMarkets.webp\" alt=\"IC Markets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>IC Markets</strong><span data-role=\"rating\">4.6</span><span data-role=\"label\">Hoàn phí $4 / lot</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://vtm.pro/la5-com/vi/0kpZyuRX\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/04/vtmarkets.webp\" alt=\"VTMarkets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>VTMarkets</strong><span data-role=\"rating\">4.5</span><span data-role=\"label\">100% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://go.backcom.io/ecmarkets\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/04/ec-markets.webp\" alt=\"ECMarkets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>ECMarkets</strong><span data-role=\"rating\">4.4</span><span data-role=\"label\">100% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://ultgo.com/la-com/ENGLISH/BX0KiiF3\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/12/ultima.webp\" alt=\"Ultima\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Ultima</strong><span data-role=\"rating\">4.4</span><span data-role=\"label\">100% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li></ul>\n</aside>",
+ "faq": [
+  {
+   "q": "RSI Bao Nhiêu Là Quá Mua, Bao Nhiêu Là Quá Bán?",
+   "a": "Theo Wilder, trên 70 là quá mua, dưới 30 là quá bán. Mức 80/20 giúp giảm số lần chạm vùng, nhất là khi RSI có kỳ ngắn. Vùng RSI quá mua quá bán chỉ mô tả động lượng, nên trader cần đọc cùng xu hướng và mốc 50."
+  },
+  {
+   "q": "RSI Có Dùng Được Cho Vàng Không?",
+   "a": "Có. RSI dùng cùng công thức cho XAU/USD và EUR/USD khi đầu vào là giá đóng cửa. Biến động của từng mã ảnh hưởng đến tần suất chạm vùng 70/30. Trên hai năm dữ liệu vàng tương lai khung D1, 17 lần RSI đi vào vùng 70/30 chỉ có 6 lần giá đi theo hướng đảo chiều sau 10 phiên. Không có thông số RSI được xác nhận là phù hợp nhất cho mọi biểu đồ vàng. Trader nên thử trên demo và ghi nhật ký riêng."
+  },
+  {
+   "q": "Cách Cài RSI Trên MT5 Bản Điện Thoại Thế Nào?",
+   "a": "Trên Android, chạm Indicators ở thanh trên biểu đồ hoặc menu tròn, rồi chọn Oscillators → Relative Strength Index. Trên iPhone, mở Indicators và chạm tiêu đề vùng biểu đồ để chọn chỉ báo. Sau khi cài RSI trên MT5 điện thoại, nên đặt cùng Period và Apply to như bản máy tính."
+  },
+  {
+   "q": "Vì Sao Số RSI Trên MT5 Khác Nền Tảng Khác?",
+   "a": "Khác biệt có thể đến từ cách lấy trung bình, độ dài dữ liệu lịch sử, nguồn giá hoặc giờ đóng nến. Ví dụ giả định ở trên cho thấy hai cách lấy trung bình lệch khoảng ba điểm. Trader nên so cùng mã, cùng khung và cùng nến đã đóng."
+  },
+  {
+   "q": "Có Nên Kết Hợp RSI Với MACD Không?",
+   "a": "Có thể, nhưng hai chỉ báo cùng tính từ giá chưa phải hai xác nhận độc lập. RSI dùng thay đổi giá đóng cửa, còn MACD dùng các đường trung bình của giá. Trader nên xem thêm cấu trúc giá, hỗ trợ, kháng cự và xu hướng khung lớn, rồi thử cách kết hợp trên demo trước."
+  }
+ ],
+ "related": [
+  "open-interest-la-gi-cach-doc-futures-crypto",
+  "ichimoku-la-gi-cach-doc-ichimoku",
+  "cach-ve-trendline-duong-xu-huong"
+ ],
+ "alternates": {
+  "vi": "/vi/chi-bao-rsi-la-gi-cach-dung",
+  "en": "/en/rsi-indicator-how-to-use-rsi"
+ },
+ "blocks": [
+  "faq",
+  "table",
+  "top-brokers"
+ ],
+ "source": "https://backcom.io/vi/chi-bao-rsi-la-gi-cach-dung",
+ "listReadingMinutes": 16,
+ "images": [
+  "/assets/img/posts/uploads/2026/10/cong-thuc-chi-bao-rsi-1024x576.webp",
+  "/assets/img/posts/media/2026/11/rsi-cach-tinh-14-ky-gia-vang.webp",
+  "/assets/img/posts/media/2026/11/rsi-tren-70-gia-vang-van-tang.webp",
+  "/assets/img/posts/media/2026/11/rsi-duoi-30-gia-vang-2026.webp",
+  "/assets/img/posts/media/2026/11/rsi-moc-50-khi-vang-giam.webp",
+  "/assets/img/posts/uploads/2026/10/phan-ky-rsi-thuong-va-an-1024x576.webp",
+  "/assets/img/posts/media/2026/11/phan-ky-giam-rsi-gia-vang.webp",
+  "/assets/img/posts/media/2026/11/phan-ky-giam-rsi-bi-sai-eurusd.webp",
+  "/assets/img/posts/uploads/2026/10/cach-cai-rsi-tren-mt5-1024x576.webp",
+  "/assets/img/posts/uploads/2026/01/exness.webp",
+  "/assets/img/posts/uploads/2025/12/xm.webp",
+  "/assets/img/posts/uploads/2025/05/hfm.webp",
+  "/assets/img/posts/uploads/2026/03/idQAXq_VIl_logos.webp",
+  "/assets/img/posts/uploads/2026/08/ICMarkets.webp",
+  "/assets/img/posts/uploads/2026/04/vtmarkets.webp",
+  "/assets/img/posts/uploads/2026/04/ec-markets.webp",
+  "/assets/img/posts/uploads/2025/12/ultima.webp"
+ ],
+ "rating": {
+  "score": 0,
+  "count": 0
+ }
+}

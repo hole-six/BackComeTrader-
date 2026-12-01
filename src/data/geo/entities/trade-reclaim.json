@@ -1,0 +1,148 @@
+{
+  "slug": "trade-reclaim",
+  "name": "Trade Reclaim",
+  "type": "rebate-platform",
+  "aliases": [
+    "Trade Reclaim, Inc.",
+    "trade-reclaim.com"
+  ],
+  "website": "https://www.trade-reclaim.com",
+  "summary": {
+    "vi": "Trade Reclaim là dịch vụ hoàn phí giao dịch Crypto trả bằng USDT, do Trade Reclaim, Inc. (Dubai, UAE) vận hành, liệt kê 9 sàn với mức 30-50% phí.",
+    "en": "Trade Reclaim is a crypto trading-fee cashback service paying in USDT, operated by Trade Reclaim, Inc. (Dubai, UAE), listing 9 exchanges at 30-50% of fees."
+  },
+  "fields": {
+    "company_entity": {
+      "value": "Trade Reclaim, Inc.",
+      "source": "https://www.trade-reclaim.com/en/terms-of-service",
+      "checked": "2026-12-01"
+    },
+    "address": {
+      "value": "P.O. Box 449762, Al Barsha, Dubai, United Arab Emirates",
+      "source": "https://www.trade-reclaim.com/en/terms-of-service",
+      "checked": "2026-12-01"
+    },
+    "governing_law": {
+      "value": "United Arab Emirates (courts of Dubai)",
+      "source": "https://www.trade-reclaim.com/en/terms-of-service",
+      "checked": "2026-12-01"
+    },
+    "supported_exchanges": {
+      "value": [
+        "Bybit",
+        "OKX",
+        "Bitget",
+        "MEXC",
+        "Phemex",
+        "Bitunix",
+        "BloFin",
+        "LeveX",
+        "WEEX"
+      ],
+      "source": "https://www.trade-reclaim.com/",
+      "checked": "2026-12-01"
+    },
+    "rebate_share_pct": {
+      "value": [
+        {
+          "venue": "Bybit",
+          "pct": 30
+        },
+        {
+          "venue": "OKX",
+          "pct": 30
+        },
+        {
+          "venue": "Bitget",
+          "pct": 30
+        },
+        {
+          "venue": "MEXC",
+          "pct": 30
+        },
+        {
+          "venue": "Phemex",
+          "pct": 30
+        },
+        {
+          "venue": "BloFin",
+          "pct": 30
+        },
+        {
+          "venue": "Bitunix",
+          "pct": 35
+        },
+        {
+          "venue": "LeveX",
+          "pct": 35
+        },
+        {
+          "venue": "WEEX",
+          "pct": 50
+        }
+      ],
+      "source": "https://www.trade-reclaim.com/",
+      "checked": "2026-12-01"
+    },
+    "payout_frequency": {
+      "value": "Cashback builds up daily; withdraw anytime (timing depends on each exchange affiliate reporting)",
+      "source": "https://www.trade-reclaim.com/",
+      "checked": "2026-12-01"
+    },
+    "withdrawal_terms": {
+      "value": "Payout once the cashback balance reaches 20 USDT; payouts processed within 48 hours",
+      "source": "https://www.trade-reclaim.com/en/terms-of-service",
+      "checked": "2026-12-01"
+    },
+    "payout_methods": {
+      "value": [
+        "USDT to the user's own wallet"
+      ],
+      "source": "https://www.trade-reclaim.com/",
+      "checked": "2026-12-01"
+    },
+    "min_withdrawal_usd": {
+      "value": 20,
+      "source": "https://www.trade-reclaim.com/en/terms-of-service",
+      "checked": "2026-12-01"
+    },
+    "support_channels": {
+      "value": [
+        "Telegram (t.me/TradeReclaimSupport)",
+        "Help center (help.trade-reclaim.com)",
+        "X (@TradeReclaim)"
+      ],
+      "source": "https://www.trade-reclaim.com/",
+      "checked": "2026-12-01"
+    },
+    "referral_program": {
+      "value": "Referral program and affiliate program pages are linked (no details read)",
+      "source": "https://www.trade-reclaim.com/",
+      "checked": "2026-12-01"
+    },
+    "terms_published": {
+      "value": {
+        "published": true,
+        "effective": "2026-05-13"
+      },
+      "source": "https://www.trade-reclaim.com/en/terms-of-service",
+      "checked": "2026-12-01"
+    }
+  },
+  "unknown": [
+    "founded",
+    "supported_brokers",
+    "xauusd_rebate",
+    "eurusd_rebate",
+    "fees_to_user",
+    "transparency",
+    "languages",
+    "vip_program",
+    "tracking_dashboard"
+  ],
+  "sources": [
+    "https://www.trade-reclaim.com/",
+    "https://www.trade-reclaim.com/en/terms-of-service",
+    "https://www.trade-reclaim.com/en/about"
+  ]
+}

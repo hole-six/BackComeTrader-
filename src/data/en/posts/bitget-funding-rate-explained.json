@@ -1,0 +1,151 @@
+{
+ "slug": "bitget-funding-rate-explained",
+ "lang": "en",
+ "url": "/en/bitget-funding-rate-explained",
+ "title": "Bitget Funding Rate: How It Is Calculated And Settled On Perpetual Futures",
+ "seoTitle": "Bitget Funding Rate: Formula, 8-Hour Times, Examples",
+ "description": "Bitget funding rate explained: 00:00, 08:00, 16:00 UTC settlement, the official formula, 2026 sampling change and worked examples. Checked 27 Nov 2026.",
+ "excerpt": "Bitget settles perpetual funding every 8 hours by default, and the payment is charged on position value, not…",
+ "category": "knowledge",
+ "categoryName": "Trading Basics",
+ "categories": [
+  "knowledge",
+  "crypto"
+ ],
+ "tags": [
+  "Crypto"
+ ],
+ "author": "backcom",
+ "reviewer": "jack",
+ "published": "2026-11-27",
+ "updated": "2026-11-27",
+ "publishedAt": "2026-11-27T00:00:00+00:00",
+ "updatedAt": "2026-11-27T04:16:02+00:00",
+ "readingMinutes": 12,
+ "cover": "/assets/img/posts/media/2026/11/bitget-funding-rate-thumbnail.webp",
+ "coverAlt": "Bitget funding rate explained with a glass clock with cycling arrows on a pedestal carrying the Bitget logo",
+ "coverCard": "/assets/img/posts/media/2026/11/bitget-funding-rate-thumbnail-card.webp",
+ "summaryLabel": "Summary",
+ "summary": "Bitget settles perpetual funding every 8 hours by default, at 00:00, 08:00 and 16:00 UTC, with 2- or 4-hour intervals on some contracts, and the fee is position value times the funding rate. A positive rate means longs pay shorts and a negative one the reverse, and only positions open at settlement pay or receive.",
+ "toc": [
+  {
+   "id": "bitget_funding_rate_at_a_glance",
+   "text": "Bitget Funding Rate At A Glance",
+   "level": 2
+  },
+  {
+   "id": "bitget_funding_fee_time_when_the_payment_happens",
+   "text": "Bitget Funding Fee Time: When The Payment Happens",
+   "level": 2
+  },
+  {
+   "id": "bitget_funding_rate_calculation_the_formula_step_by_step",
+   "text": "Bitget Funding Rate Calculation: The Formula Step By Step",
+   "level": 2
+  },
+  {
+   "id": "how_bitget_samples_the_premium_index",
+   "text": "How Bitget Samples The Premium Index",
+   "level": 3
+  },
+  {
+   "id": "worked_funding_rate_calculations",
+   "text": "Worked Funding Rate Calculations",
+   "level": 3
+  },
+  {
+   "id": "bitget_perpetual_funding_who_pays_whom_and_how_much",
+   "text": "Bitget Perpetual Funding: Who Pays Whom, And How Much",
+   "level": 2
+  },
+  {
+   "id": "bitget_funding_rate_history_where_to_read_it",
+   "text": "Bitget Funding Rate History: Where To Read It",
+   "level": 2
+  },
+  {
+   "id": "bitget_funding_rate_and_rebates_what_a_rebate_covers",
+   "text": "Bitget Funding Rate And Rebates: What A Rebate Covers",
+   "level": 2
+  },
+  {
+   "id": "frequently_asked_questions_faq_about_the_bitget_funding_rate",
+   "text": "Frequently Asked Questions (FAQ) About The Bitget Funding Rate",
+   "level": 2
+  },
+  {
+   "id": "what_time_does_bitget_charge_funding",
+   "text": "What Time Does Bitget Charge Funding?",
+   "level": 3
+  },
+  {
+   "id": "do_i_pay_funding_if_i_close_my_position_before_settlement",
+   "text": "Do I Pay Funding If I Close My Position Before Settlement?",
+   "level": 3
+  },
+  {
+   "id": "does_bitget_take_a_cut_of_the_funding_payment",
+   "text": "Does Bitget Take A Cut Of The Funding Payment?",
+   "level": 3
+  },
+  {
+   "id": "is_the_bitget_funding_rate_always_positive",
+   "text": "Is The Bitget Funding Rate Always Positive?",
+   "level": 3
+  },
+  {
+   "id": "conclusion_read_the_rate_before_you_hold_through_a_settlement",
+   "text": "Conclusion: Read The Rate Before You Hold Through A Settlement",
+   "level": 2
+  }
+ ],
+ "html": "<p>The <strong>Bitget funding rate</strong> is the periodic payment that long and short traders on a Bitget perpetual contract exchange with each other, and it decides whether holding a position overnight costs you money or pays you. The general mechanism is covered in our <a href=\"/en/what-is-funding-rate-guide\">funding rate guide</a>. This article stays on Bitget and covers the settlement times, the formula in the help center, how the premium index is sampled after the July 2026 change and where to read the live and past numbers. In this article, BackComTrader also shows what a trading-fee rebate does and does not cover.</p>\n<p>All Bitget rules below were read from the Bitget help center and the public futures funding page on <strong>27 November 2026</strong>. Bitget can change these parameters at any time, so confirm the current terms on the exchange before you trade.</p>\n<h2 id=\"bitget_funding_rate_at_a_glance\">Bitget Funding Rate At A Glance</h2>\n<p>A <strong>Bitget funding rate</strong> is a percentage applied to the position value of your open perpetual futures at fixed settlement moments. It exists to keep the perpetual price close to the index price. The table lists the settings that matter most for USDT-M perpetual contracts.</p>\n<div data-block=\"table\"><table><thead><tr><th>Item</th><th>Bitget setting</th></tr></thead><tbody><tr><td>Default settlement times</td><td>00:00, 08:00 and 16:00 UTC (every 8 hours)</td></tr><tr><td>Other intervals</td><td>2 or 4 hours on certain contracts</td></tr><tr><td>Fee formula</td><td>Funding fee = Position value × Funding rate</td></tr><tr><td>Position value</td><td>Futures position size × Mark price</td></tr><tr><td>Interest rate (I)</td><td>Fixed at 0.01% per 8-hour interval (0.03% per day)</td></tr><tr><td>Premium clamp</td><td>Plus or minus 0.05%</td></tr><tr><td>Who pays whom</td><td>Positive rate: longs pay shorts. Negative rate: shorts pay longs</td></tr><tr><td>Service fee charged by Bitget</td><td>None</td></tr></tbody></table>\n</div>\n<p><strong>Reference settings as at 27 November 2026. Bitget can adjust funding parameters, so check the live contract page before you trade.</strong></p>\n<p>Two points deserve attention. The payment goes <strong>between traders</strong> and not to Bitget, and it is charged on the full position value, not on your margin.</p>\n<h2 id=\"bitget_funding_fee_time_when_the_payment_happens\">Bitget Funding Fee Time: When The Payment Happens</h2>\n<figure><img src=\"/assets/img/posts/media/2026/11/bitget-funding-help-formula.webp\" alt=\"Bitget help center text on the funding rate: settlement every eight hours at 8:00 AM, 4:00 PM and 12:00 AM (UTC+8) and the funding rate formula with I = 0.01%\" width=\"920\" height=\"620\" loading=\"lazy\" decoding=\"async\"><figcaption>Bitget Help Center — funding settlement times and formula</figcaption></figure>\n<figure><img src=\"/assets/img/posts/media/2026/11/bitget-funding-fee-time-00-08-16-utc.webp\" alt=\"Bitget funding fee time shown as a clock split into three settlements at 00:00, 08:00 and 16:00 UTC, every 8 hours\" width=\"1920\" height=\"1080\" loading=\"lazy\" decoding=\"async\"><figcaption>Bitget Funding Fee Time: When The Payment Happens</figcaption></figure>\n<p><strong>Bitget funding fee time</strong> follows a simple default. According to the <a href=\"https://www.bitget.com/support/articles/12560603817108\">Bitget funding rate help article</a>, funding is typically settled every eight hours at 8:00 AM, 4:00 PM and 12:00 AM in UTC+8. Converted to UTC, those moments are <strong>00:00, 08:00 and 16:00 UTC</strong>.</p>\n<p>The same article states that for certain futures the settlement interval may be every two or four hours. The settlement frequency can also be adjusted by Bitget, so the interval shown on the contract page is the one that counts.</p>\n<p>The rule that catches new traders is about timing:</p>\n<ul><li><strong>You only pay or receive funding if your position is open at the settlement moment.</strong> Close it a minute before the settlement and you neither pay nor receive anything for that interval.</li><li><strong>Opening a position just before settlement</strong> makes you liable for the whole interval's payment, even though you held it for a few seconds.</li><li><strong>Your local clock differs from UTC.</strong> Convert the three times to your own time zone once and keep them handy.</li></ul>\n<p>If you are new to the contract type itself, the explainer on <a href=\"/en/what-is-perpetual-futures-crypto\">perpetual futures</a> shows why this payment exists in the first place.</p>\n<h2 id=\"bitget_funding_rate_calculation_the_formula_step_by_step\">Bitget Funding Rate Calculation: The Formula Step By Step</h2>\n<figure><img src=\"/assets/img/posts/media/2026/11/bitget-funding-rate-calculation-formula.webp\" alt=\"Bitget funding rate calculation formula: premium index (P) plus clamp(I - P, -0.05%, +0.05%) equals the funding rate, with I = 0.01%\" width=\"1920\" height=\"1080\" loading=\"lazy\" decoding=\"async\"><figcaption>Bitget Funding Rate Calculation: The Formula Step By Step</figcaption></figure>\n<p><strong>Bitget funding rate calculation</strong> has three parts: a premium index that measures how far the perpetual trades from the index price, a fixed interest rate and a final cap. The help center gives the formula as:</p>\n<blockquote><p><strong>Funding Rate (F) = clamp([P + clamp(I − P, −0.05%, 0.05%)] ÷ (8 ÷ N), min funding rate, max funding rate)</strong></p>\n</blockquote>\n<p>Here <strong>P is the average premium index, I is the interest rate and N is the funding interval in hours</strong>. For the default 8-hour interval, 8 ÷ N equals 1 and the division changes nothing. Bitget announced the version with the 8 ÷ N term and a fixed 0.01% interest rate in an <a href=\"https://www.bitget.com/support/articles/12560603838070\">official formula notice</a> published on 18 September 2025, effective 22 September 2025.</p>\n<p>The pieces work like this:</p>\n<ul><li><strong>Premium index (P):</strong> compares the order book with the index price using an impact bid and an impact ask, so a perpetual trading above the index gives a positive premium. The impact margin notional is 200 USDT multiplied by the maximum leverage of the contract.</li><li><strong>Interest rate (I):</strong> fixed at 0.01% for an 8-hour interval and set by Bitget, so it does not move with the market.</li><li><strong>Inner clamp:</strong> the term clamp(I − P, −0.05%, 0.05%) limits the interest correction to plus or minus 0.05%.</li><li><strong>Outer clamp:</strong> the final rate cannot go beyond the minimum and maximum funding rate of the contract.</li></ul>\n<p>Because the interest rate is only 0.01%, a market with no premium settles at a small positive rate. That is why a quiet market often shows a rate near <strong>0.0100%</strong>.</p>\n<h3 id=\"how_bitget_samples_the_premium_index\">How Bitget Samples The Premium Index</h3>\n<p>The averaging method changed in July 2026. In a <a href=\"https://www.bitget.com/support/articles/12560603887880\">notice published on 2 July 2026</a>, Bitget said that from <strong>10 July 2026 (UTC+8)</strong> the premium index is sampled <strong>once every 5 seconds</strong> instead of once every minute, and that samples from the previous cycle are added to the current one. The notice adds that the exact release time depends on the deployment schedule.</p>\n<p>In the help article, an 8-hour cycle holds 5,760 samples and the average is a <strong>weighted average</strong>, so samples nearer to settlement count more than older ones. A rate calculated at 04:00 UTC therefore draws on samples from 20:00 UTC the previous day to 04:00 UTC, not only from 00:00 UTC onward. For you, the practical effect is that <strong>one short price spike moves the rate less than it used to</strong>, because it is averaged with the samples around it.</p>\n<h3 id=\"worked_funding_rate_calculations\">Worked Funding Rate Calculations</h3>\n<p>To keep the arithmetic readable, the examples treat the average premium index as one number. These are illustrative inputs, not live data, and they use an 8-hour interval.</p>\n<div data-block=\"table\"><table><thead><tr><th>Premium Index (P)</th><th>I − P</th><th>After inner clamp</th><th>Funding rate (8h)</th></tr></thead><tbody><tr><td>0.00%</td><td>0.01%</td><td>0.01%</td><td><strong>0.0100%</strong></td></tr><tr><td>0.03%</td><td>−0.02%</td><td>−0.02%</td><td><strong>0.0100%</strong></td></tr><tr><td>0.10%</td><td>−0.09%</td><td>−0.05%</td><td><strong>0.0500%</strong></td></tr><tr><td>−0.08%</td><td>0.09%</td><td>0.05%</td><td><strong>−0.0300%</strong></td></tr><tr><td>0.50%</td><td>−0.49%</td><td>−0.05%</td><td><strong>0.3000%</strong> (capped, example max 0.3%)</td></tr></tbody></table>\n</div>\n<p><strong>Illustrative inputs only. Real values depend on the order book at each moment.</strong></p>\n<p>Read the rows from the top. At a 0.03% premium, the correction brings the rate back to the 0.01% baseline. At 0.10%, the correction hits the 0.05% limit and the result is 0.05%. In the fourth row, a negative premium produces a <strong>negative funding rate</strong>, so shorts pay longs. In the last row the formula would give 0.45%, but the contract's maximum of 0.3% cuts it back.</p>\n<p>For a 4-hour contract the same inputs are divided by 8 ÷ 4 = 2. A premium of 0.10% gives 0.05% ÷ 2 = <strong>0.025%</strong> per settlement, so the rate stated for one settlement is smaller when settlements are more frequent.</p>\n<h2 id=\"bitget_perpetual_funding_who_pays_whom_and_how_much\">Bitget Perpetual Funding: Who Pays Whom, And How Much</h2>\n<figure><img src=\"/assets/img/posts/media/2026/11/bitget-perpetual-funding-long-pays-short.webp\" alt=\"Bitget perpetual funding when the rate is positive: long pays short, 10,000 USDT x 0.01% = 1 USDT per settlement\" width=\"1920\" height=\"1080\" loading=\"lazy\" decoding=\"async\"><figcaption>Bitget Perpetual Funding: Who Pays Whom, And How Much</figcaption></figure>\n<p><strong>Bitget perpetual funding</strong> is a transfer between the two sides of the market. According to the help article, when the rate is positive, traders long on the perpetual pay shorts. When the rate is negative, shorts pay longs.</p>\n<blockquote><p><strong>Funding Fee = Position Value × Funding Rate</strong></p>\n</blockquote>\n<p>The help article gives a worked case: a long of 10 BTC at a mark price of 70,000 USDT has a position value of 700,000 USDT. At a funding rate of 0.01%, the fee is 700,000 × 0.0001 = <strong>70 USDT</strong> for that settlement. A smaller position shows the scale for most traders. Take <strong>10,000 USDT</strong> of position value at <strong>+0.0100%</strong>:</p>\n<ul><li><strong>Per settlement:</strong> 10,000 × 0.0001 = <strong>1 USDT</strong> paid.</li><li><strong>Per day (3 settlements):</strong> 3 USDT.</li><li><strong>Per 30 days, if the rate stayed the same:</strong> about 90 USDT.</li></ul>\n<p>The rate rarely stays still, so treat the 90 USDT as an arithmetic illustration rather than a forecast. A short position in the same market would <strong>receive</strong> the 1 USDT each interval.</p>\n<p>Leverage changes how that cost feels. At 10x leverage, the 10,000 USDT position needs about 1,000 USDT of margin, so 3 USDT a day is roughly 0.3% of your margin per day. Funding is based on position value, so <strong>the higher your leverage, the larger the share of your margin that funding consumes</strong>. To see how margin and liquidation interact, read the guides to <a href=\"/en/cross-margin-vs-isolated-margin\">cross vs isolated margin</a> and <a href=\"/en/how-to-calculate-liquidation-price\">how to calculate liquidation price</a>.</p>\n<p>One more caution comes from the help article. If the paying side is liquidated or runs short of margin in isolated mode, the receiving side may not get the full amount. You can also read funding as an annual figure: 0.01% × 3 × 365 = <strong>10.95% a year</strong> on position value, and Bitget annualises the same way: a 0.0052% rate on BTCUSDT was shown as 5.69% APR (0.0052% × 3 × 365).</p>\n<h2 id=\"bitget_funding_rate_history_where_to_read_it\">Bitget Funding Rate History: Where To Read It</h2>\n<figure><img src=\"/assets/img/posts/media/2026/11/bitget-real-time-funding-rate-table.webp\" alt=\"Bitget real-time funding rate table for USDT-M futures showing period, next update, last and next funding rate, base interest rate and maximum and minimum funding rate\" width=\"1100\" height=\"495\" loading=\"lazy\" decoding=\"async\"><figcaption>Bitget Futures — real-time funding rate table</figcaption></figure>\n<p><strong>Bitget funding rate history</strong> and the current rate are published on the exchange without an extra tool. You have three places to look:</p>\n<ol><li><strong>The futures trading screen.</strong> The current rate and a countdown to the next settlement sit next to the price of the contract.</li><li><strong>The Bitget funding rate page.</strong> The public <a href=\"https://www.bitget.com/futures/introduction/funding-rate\">real-time funding rate page</a> has two tabs, one for the real-time rate and one for the rate history of each contract.</li><li><strong>The contract details.</strong> Each contract shows its own interval, base interest rate and maximum and minimum funding rate.</li></ol>\n<p>The real-time table is worth reading column by column. On 27 November 2026 it listed an 8-hour period for BTCUSDT, ETHUSDT and XRPUSDT, a base interest rate of 0.010000% and a maximum and minimum funding rate of 0.3000% and −0.3000%. Other contracts carry different limits, so never assume one set of numbers for every symbol.</p>\n<p>History answers a more useful question than the current figure. Add up the last 30 days of settlements for the symbol you trade, multiply by your position value and you get <strong>what funding actually cost or paid</strong> in that period. A rate that looks tiny on one settlement can be significant after 90 of them. For a strategy that tries to collect this payment on purpose, see the guide to <a href=\"/en/funding-rate-arbitrage-crypto-explained\">funding rate arbitrage</a>, and for how crowded positions build up behind it, the explainer on <a href=\"/en/what-is-open-interest-crypto-futures\">open interest in crypto futures</a>.</p>\n<h2 id=\"bitget_funding_rate_and_rebates_what_a_rebate_covers\">Bitget Funding Rate And Rebates: What A Rebate Covers</h2>\n<p>A rebate on a trading fee does not reduce funding, and it helps to be clear about why. Bitget says it takes no service fee on funding, because the payment passes between traders. A fee rebate applies to the <strong>trading fees</strong> that Bitget charges, so a funding payment falls outside it.</p>\n<p>What a rebate can lower is the fee you pay each time you open or close the position. The Bitget Rebates page lists a total of <strong>50% of your trading fees</strong>, made up of 20% credited by Bitget every day and 30% paid by BackComTrader every Monday (rates updated 21 November 2026). As an illustration, if you paid 100 USDT in trading fees in a month, the listed rebate would return up to 50 USDT. Funding is a separate line on top of it.</p>\n<p>The conditions on the rebate page are short:</p>\n<ul><li><strong>Register through the link on the rebate page</strong> before your first trade.</li><li><strong>Link your account UID</strong> in the rebate app so trades are tracked.</li><li><strong>Check an existing account first.</strong> An older account may already belong to another referrer, and the page explains the options.</li></ul>\n<p>You can read the current terms on the <a href=\"/en/exchange/bitget\">Bitget Rebates page</a>. BackComTrader is an independent introducing broker (IB/affiliate) of Bitget, and rebates are paid from the commission Bitget pays it, as explained in the <a href=\"/en/risk-disclaimer\">risk disclaimer</a>. A rebate lowers the cost of trading but does not make a losing strategy profitable.</p>\n<p>For the fee side of the same exchange, the guides to <a href=\"/en/bitget-trading-fees-explained\">Bitget trading fees</a> and the <a href=\"/en/binance-vs-bitget-fees-comparison\">Binance vs Bitget fees comparison</a> go through the maker and taker tables.</p>\n<h2 id=\"frequently_asked_questions_faq_about_the_bitget_funding_rate\">Frequently Asked Questions (FAQ) About The Bitget Funding Rate</h2>\n<div data-block=\"faq\"><details open><summary><h3 id=\"what_time_does_bitget_charge_funding\">What Time Does Bitget Charge Funding?</h3>\n</summary><div data-role=\"answer\"><p>On default 8-hour contracts, funding settles at 00:00, 08:00 and 16:00 UTC, which is 8:00 AM, 4:00 PM and 12:00 AM in UTC+8. Some contracts settle every two or four hours, so check the interval on the contract you trade.</p>\n</div>\n</details>\n<details><summary><h3 id=\"do_i_pay_funding_if_i_close_my_position_before_settlement\">Do I Pay Funding If I Close My Position Before Settlement?</h3>\n</summary><div data-role=\"answer\"><p>No. You pay or receive funding only if you hold an open position at the settlement time. Closing before that moment means nothing is charged for that interval.</p>\n</div>\n</details>\n<details><summary><h3 id=\"does_bitget_take_a_cut_of_the_funding_payment\">Does Bitget Take A Cut Of The Funding Payment?</h3>\n</summary><div data-role=\"answer\"><p>According to the help center, funding is exchanged between long and short holders and Bitget charges no service fee on it. Your normal trading fees for opening and closing the position still apply.</p>\n</div>\n</details>\n<details><summary><h3 id=\"is_the_bitget_funding_rate_always_positive\">Is The Bitget Funding Rate Always Positive?</h3>\n</summary><div data-role=\"answer\"><p>No. The rate is positive when the perpetual trades above the index and negative when it trades below. With no premium at all, the fixed 0.01% interest rate leaves a small positive rate, so quiet markets often sit near 0.0100% per 8 hours.</p>\n</div>\n</details>\n</div>\n<h2 id=\"conclusion_read_the_rate_before_you_hold_through_a_settlement\">Conclusion: Read The Rate Before You Hold Through A Settlement</h2>\n<p>The <strong>Bitget funding rate</strong> is a cost or a credit that depends on the side you hold, the value of your position and the exact moment you hold it. Bitget publishes the schedule, the formula and the contract limits, so you can check every part of the number yourself. Before you hold a perpetual position past a settlement, run through three checks:</p>\n<ul><li><strong>Which side pays.</strong> A positive rate means longs pay; a negative rate means shorts pay.</li><li><strong>How often the contract settles.</strong> Look for the 8-hour, 4-hour or 2-hour interval on the contract page.</li><li><strong>What it costs in total.</strong> Multiply the position value by the rate for each settlement you expect to hold through.</li></ul>\n<p>Funding is only one part of the cost of a leveraged trade, so keep it next to your fees, your margin and your liquidation price.</p>\n<blockquote><p><strong>Disclaimer:</strong> This content is compiled by BackComTrader for information only and is not investment advice. Crypto and leveraged trading carry a high risk of loss, including the loss of your whole deposit. Funding rates, fees and rebates change, so verify the current terms before you trade.</p>\n</blockquote>\n<aside data-block=\"top-brokers\" aria-label=\"Top Trusted Forex Brokers 2026\"><p data-role=\"badge\">★ Recommended</p>\n<p data-role=\"title\">Top Trusted Forex Brokers 2026</p>\n<ul><li><a href=\"https://go.backcom.io/exness\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/01/exness.webp\" alt=\"Exness\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Exness</strong><span data-role=\"rating\">4.9</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://go.backcom.io/xm\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/12/xm.webp\" alt=\"XM\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>XM</strong><span data-role=\"rating\">4.8</span><span data-role=\"label\">90% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://go.backcom.io/hfm\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/05/hfm.webp\" alt=\"HFM\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>HFM</strong><span data-role=\"rating\">4.7</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://go.backcom.io/vantage\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/03/idQAXq_VIl_logos.webp\" alt=\"Vantage\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Vantage</strong><span data-role=\"rating\">4.6</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://ic.com/?camp=95095\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/08/ICMarkets.webp\" alt=\"IC Markets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>IC Markets</strong><span data-role=\"rating\">4.6</span><span data-role=\"label\">$4 / lot Rebate</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://vtm.pro/la5-com/vi/0kpZyuRX\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/04/vtmarkets.webp\" alt=\"VTMarkets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>VTMarkets</strong><span data-role=\"rating\">4.5</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://go.backcom.io/ecmarkets\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/04/ec-markets.webp\" alt=\"ECMarkets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>ECMarkets</strong><span data-role=\"rating\">4.4</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://ultgo.com/la-com/ENGLISH/BX0KiiF3\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/12/ultima.webp\" alt=\"Ultima\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Ultima</strong><span data-role=\"rating\">4.4</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li></ul>\n</aside>",
+ "faq": [
+  {
+   "q": "What Time Does Bitget Charge Funding?",
+   "a": "On default 8-hour contracts, funding settles at 00:00, 08:00 and 16:00 UTC, which is 8:00 AM, 4:00 PM and 12:00 AM in UTC+8. Some contracts settle every two or four hours, so check the interval on the contract you trade."
+  },
+  {
+   "q": "Do I Pay Funding If I Close My Position Before Settlement?",
+   "a": "No. You pay or receive funding only if you hold an open position at the settlement time. Closing before that moment means nothing is charged for that interval."
+  },
+  {
+   "q": "Does Bitget Take A Cut Of The Funding Payment?",
+   "a": "According to the help center, funding is exchanged between long and short holders and Bitget charges no service fee on it. Your normal trading fees for opening and closing the position still apply."
+  },
+  {
+   "q": "Is The Bitget Funding Rate Always Positive?",
+   "a": "No. The rate is positive when the perpetual trades above the index and negative when it trades below. With no premium at all, the fixed 0.01% interest rate leaves a small positive rate, so quiet markets often sit near 0.0100% per 8 hours."
+  }
+ ],
+ "related": [
+  "average-entry-price-crypto-futures-formula",
+  "okx-funding-rate-schedule-formula",
+  "sideways-market-forex-spot-range-trade"
+ ],
+ "alternates": {
+  "en": "/en/bitget-funding-rate-explained"
+ },
+ "blocks": [
+  "faq",
+  "table",
+  "top-brokers"
+ ],
+ "source": "https://backcom.io/en/bitget-funding-rate-explained",
+ "listReadingMinutes": 13,
+ "images": [
+  "/assets/img/posts/media/2026/11/bitget-funding-help-formula.webp",
+  "/assets/img/posts/media/2026/11/bitget-funding-fee-time-00-08-16-utc.webp",
+  "/assets/img/posts/media/2026/11/bitget-funding-rate-calculation-formula.webp",
+  "/assets/img/posts/media/2026/11/bitget-perpetual-funding-long-pays-short.webp",
+  "/assets/img/posts/media/2026/11/bitget-real-time-funding-rate-table.webp",
+  "/assets/img/posts/uploads/2026/01/exness.webp",
+  "/assets/img/posts/uploads/2025/12/xm.webp",
+  "/assets/img/posts/uploads/2025/05/hfm.webp",
+  "/assets/img/posts/uploads/2026/03/idQAXq_VIl_logos.webp",
+  "/assets/img/posts/uploads/2026/08/ICMarkets.webp",
+  "/assets/img/posts/uploads/2026/04/vtmarkets.webp",
+  "/assets/img/posts/uploads/2026/04/ec-markets.webp",
+  "/assets/img/posts/uploads/2025/12/ultima.webp"
+ ]
+}

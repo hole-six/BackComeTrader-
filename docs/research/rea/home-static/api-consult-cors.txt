@@ -1,0 +1,32 @@
+# CORS probe 2026-12-01 (invalid bodies only; no record created)
+## OPTIONS preflight from Origin https://example.com
+HTTP/1.1 204 No Content
+allow: OPTIONS, POST
+## POST malformed JSON from Origin https://example.com
+HTTP/1.1 400 Bad Request
+Content-Type: application/json
+X-Content-Type-Options: nosniff
+X-Content-Type-Options: nosniff
+{"success":false,"message":"badJson","data":null}
+
+## POST {} from Origin https://example.com
+HTTP/1.1 400 Bad Request
+{"success":false,"message":"badBody","data":null}
+
+## GET /cdn-cgi/trace (fields only)
+fl=1426f107
+h=backcom.io
+ip=<redacted>
+ts=1796096695.000
+visit_scheme=https
+uag=<redacted>
+colo=SIN
+sliver=none
+http=http/1.1
+loc=VN
+tls=TLSv1.3
+sni=plaintext
+warp=off
+gateway=off
+rbi=off
+kex=X25519

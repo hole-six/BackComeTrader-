@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Wordmark swap</title>
+<!-- In-article infographics carry the old "BACKCOM" logotype (usually top-left, sometimes top-right or bottom) and a
+     "www.backcom.io" credit (usually bottom-right). devtools/art-wordmark.cjs loads each image here:
+       1. find both marks with normalised cross-correlation against templates cut from a reference image
+          (coarse pass at 240 px wide over the four corner bands, refined at 960 px, 14 scales);
+       2. erase each hit with a Coons-patch fill from the pixels around its glyph box (smooth glow backgrounds);
+       3. draw the BackComTrader logo over the logotype, and "BackComTrader" in Be Vietnam Pro over the credit,
+          sized to the old box and anchored on the same side;
+       4. return the image as WebP/JPEG at the requested quality (or just the detections in scan mode). -->
+<style>
+@font-face{font-family:"Be Vietnam Pro";font-weight:500;src:url(/assets/fonts/be-vietnam-pro-500-latin.woff2) format("woff2")}
+@font-face{font-family:"Be Vietnam Pro";font-weight:600;src:url(/assets/fonts/be-vietnam-pro-600-latin.woff2) format("woff2")}
+html,body{margin:0;background:#0B0B0C}
+</style>
+</head>
+<body>
+<script>
+// Reference marks, in the 1920x1080 reference image's pixels (x, y, w, h), with a little dark margin around the glyphs.
+const REF = { url: '/docs/brand/art/templates/wordmark-ref.webp', W: 1920 };
+const MARKS = {
+  logo: { x: 64, y: 62, w: 320, h: 56 },
+  www: { x: 1564, y: 980, w: 292, h: 40 },
+};
+const AW = 960, CW = 320; // analysis widths: refine, coarse
+const SCALES = []; for (let s = 0.5; s <= 1.75; s *= 1.09) SCALES.push(s);
+const LOGO = '/assets/img/brand/logo-horizontal-on-dark.svg';
+
+const load = (src) => new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = () => rej(new Error('load ' + src)); i.src = src; });
+function canvas(w, h) { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; }
+function lumOf(c) {
+  const d = c.getContext('2d', { willReadFrequently: true }).getImageData(0, 0, c.width, c.height).data;
+  const L = new Float32Array(c.width * c.height);
+  for (let i = 0, j = 0; i < d.length; i += 4, j++) L[j] = 0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2];
+  return L;
+}
+function scaled(img, sx, sy, sw, sh, dw, dh) {
+  const c = canvas(Math.max(1, Math.round(dw)), Math.max(1, Math.round(dh)));
+  const x = c.getContext('2d', { willReadFrequently: true }); x.imageSmoothingQuality = 'high';
+  x.drawImage(img, sx, sy, sw, sh, 0, 0, c.width, c.height);
+  return c;
+}
+// zero-mean, unit-norm template
+function tpl(c) {
+  const L = lumOf(c); const n = L.length; let m = 0; for (const v of L) m += v; m /= n;
+  let ss = 0; const T = new Float32Array(n); for (let i = 0; i < n; i++) { T[i] = L[i] - m; ss += T[i] * T[i]; }
+  const k = 1 / Math.sqrt(ss || 1); for (let i = 0; i < n; i++) T[i] *= k;
+  return { T, w: c.width, h: c.height };
+}
+let TPL = null, logoImg = null;
+async function init() {
+  if (TPL) return;
+  const ref = await load(REF.url); logoImg = await load(LOGO);
+  await document.fonts.load('500 20px "Be Vietnam Pro"'); await document.fonts.load('600 20px "Be Vietnam Pro"');
+  TPL = {};
+  for (const [k, m] of Object.entries(MARKS)) {
+    TPL[k] = { coarse: [], fine: [] };
+    for (const s of SCALES) {
+      for (const [lvl, W] of [['coarse', CW], ['fine', AW]]) {
+        const f = (W / REF.W) * s;
+        TPL[k][lvl].push(tpl(scaled(ref, m.x, m.y, m.w, m.h, m.w * f, m.h * f)));
+      }
+    }
+  }
+}
+function integrals(L, w, h) {
+  const S = new Float64Array((w + 1) * (h + 1)), Q = new Float64Array((w + 1) * (h + 1));
+  for (let y = 0; y < h; y++) {
+    let rs = 0, rq = 0;
+    for (let x = 0; x < w; x++) { const v = L[y * w + x]; rs += v; rq += v * v; const i = (y + 1) * (w + 1) + x + 1; S[i] = S[i - w - 1] + rs; Q[i] = Q[i - w - 1] + rq; }
+  }
+  return { S, Q, w };
+}
+function boxSum(A, W, x, y, tw, th) { const a = y * (W + 1) + x, b = (y + th) * (W + 1) + x; return A[b + tw] - A[b] - A[a + tw] + A[a]; }
+function ncc(L, I, w, t, x, y) {
+  const n = t.w * t.h; const s = boxSum(I.S, w, x, y, t.w, t.h), q = boxSum(I.Q, w, x, y, t.w, t.h);
+  const v = q - s * s / n; if (v < n * 36) return -1; // flat window (sigma < 6 grey levels)
+  let acc = 0; const T = t.T;
+  for (let j = 0; j < t.h; j++) { const row = (y + j) * w + x, tr = j * t.w; for (let i = 0; i < t.w; i++) acc += L[row + i] * T[tr + i]; }
+  return acc / Math.sqrt(v);
+}
+function zones(w, h) {
+  const bx = Math.round(w * 0.46), by = Math.max(Math.round(h * 0.2), Math.round(w * 0.09));
+  return { TL: [0, 0, bx, by], TR: [w - bx, 0, w, by], BL: [0, h - by, bx, h], BR: [w - bx, h - by, w, h] };
+}
+function search(img) {
+  const W = img.naturalWidth, H = img.naturalHeight;
+  const cw = CW, ch = Math.round(H * CW / W), aw = AW, ah = Math.round(H * AW / W);
+  const C = scaled(img, 0, 0, W, H, cw, ch), A = scaled(img, 0, 0, W, H, aw, ah);
+  const LC = lumOf(C), LA = lumOf(A), IC = integrals(LC, cw, ch), IA = integrals(LA, aw, ah);
+  const out = [];
+  for (const k of Object.keys(MARKS)) {
+    for (const [zn, z] of Object.entries(zones(cw, ch))) {
+      // coarse: best few (scale, position) candidates in this band
+      const cand = [];
+      TPL[k].coarse.forEach((t, si) => {
+        for (let y = z[1]; y + t.h <= z[3]; y++) for (let x = z[0]; x + t.w <= z[2]; x++) {
+          const r = ncc(LC, IC, cw, t, x, y);
+          if (r > 0.35) cand.push({ r, x, y, si });
+        }
+      });
+      cand.sort((a, b) => b.r - a.r);
+      const top = []; for (const c of cand) { if (top.length >= 8) break; if (!top.some((o) => Math.abs(o.x - c.x) < 6 && Math.abs(o.y - c.y) < 4)) top.push(c); }
+      // refine at 960 px: +-1 scale step, +-6 px
+      let best = null;
+      for (const c of top) {
+        for (let si = Math.max(0, c.si - 1); si <= Math.min(SCALES.length - 1, c.si + 1); si++) {
+          const t = TPL[k].fine[si]; const cx = Math.round(c.x * aw / cw), cy = Math.round(c.y * ah / ch);
+          for (let y = Math.max(0, cy - 6); y <= Math.min(ah - t.h, cy + 6); y++) for (let x = Math.max(0, cx - 6); x <= Math.min(aw - t.w, cx + 6); x++) {
+            const r = ncc(LA, IA, aw, t, x, y);
+            if (!best || r > best.r) best = { r, x, y, si, tw: t.w, th: t.h };
+          }
+        }
+      }
+      if (best) out.push({ mark: k, zone: zn, score: +best.r.toFixed(3), scale: +SCALES[best.si].toFixed(3),
+        // back to source pixels
+        x: best.x * W / aw, y: best.y * H / ah, w: best.tw * W / aw, h: best.th * H / ah });
+    }
+  }
+  return out;
+}
+// Tight glyph box inside a matched window: pixels clearly brighter than the window's border median.
+function glyphBox(ctx, d) {
+  const x0 = Math.max(0, Math.floor(d.x)), y0 = Math.max(0, Math.floor(d.y));
+  const x1 = Math.min(ctx.canvas.width, Math.ceil(d.x + d.w)), y1 = Math.min(ctx.canvas.height, Math.ceil(d.y + d.h));
+  const w = x1 - x0, h = y1 - y0; const px = ctx.getImageData(x0, y0, w, h).data;
+  const L = (i) => 0.299 * px[i] + 0.587 * px[i + 1] + 0.114 * px[i + 2];
+  const border = []; for (let x = 0; x < w; x++) { border.push(L(x * 4), L(((h - 1) * w + x) * 4)); } for (let y = 0; y < h; y++) { border.push(L(y * w * 4), L((y * w + w - 1) * 4)); }
+  border.sort((a, b) => a - b); const bg = border[border.length >> 1];
+  let mx = 0; for (let i = 0; i < px.length; i += 4) mx = Math.max(mx, L(i));
+  const th = bg + (mx - bg) * 0.3;
+  let gx0 = w, gy0 = h, gx1 = -1, gy1 = -1; let best = [0, 0, 0], bl = -1;
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const i = (y * w + x) * 4; const l = L(i); if (l > th) { gx0 = Math.min(gx0, x); gx1 = Math.max(gx1, x); gy0 = Math.min(gy0, y); gy1 = Math.max(gy1, y); if (l > bl) { bl = l; best = [px[i], px[i + 1], px[i + 2]]; } } }
+  if (gx1 < 0) return null;
+  // a credit is light text on a dark ground, fully inside the window (text running past it is a sentence or a giant
+  // watermark), with a text-like aspect (a glowing rule is far wider than tall)
+  if (d.mark === 'www' && (bg > 140 || gy0 === 0 || gy1 === h - 1 || gx0 === 0 || gx1 === w - 1)) return null;
+  if (d.mark === 'www') { const ar = (gx1 - gx0 + 1) / (gy1 - gy0 + 1); if (ar < 6.5 || ar > 20) return null; }
+  const b = { x: x0 + gx0, y: y0 + gy0, w: gx1 - gx0 + 1, h: gy1 - gy0 + 1, color: best, bg, th: bg + (mx - bg) * 0.45 };
+  if (d.mark === 'logo') extend(ctx, b, th);
+  return b;
+}
+// The logotype sometimes comes with its "C" app icon and a divider on the left, or a ".IO" on the right. Walk the
+// column profile (bright pixels in a band around the glyph rows) outwards and take those in when they sit close by
+// and are not taller than an icon (left) or the caps (right), so a following title is never swallowed.
+function extend(ctx, b, th) {
+  const h = b.h, W = ctx.canvas.width, H = ctx.canvas.height;
+  const by0 = Math.max(0, Math.floor(b.y - h * 0.5)), by1 = Math.min(H, Math.ceil(b.y + b.h + h * 0.5));
+  const rx0 = Math.max(0, Math.floor(b.x - h * 3.2)), rx1 = Math.min(W, Math.ceil(b.x + b.w + h * 2.6));
+  const rw = rx1 - rx0, rh = by1 - by0; if (rw < 2 || rh < 2) return;
+  const px = ctx.getImageData(rx0, by0, rw, rh).data;
+  const t0 = Math.max(0, Math.floor(b.y - h * 0.3) - by0), t1 = Math.min(rh, Math.ceil(b.y + b.h + h * 0.3) - by0);
+  const col = (x, tight) => { let t = -1, bt = -1; for (let y = tight ? t0 : 0; y < (tight ? t1 : rh); y++) { const i = (y * rw + x) * 4; if (0.299 * px[i] + 0.587 * px[i + 1] + 0.114 * px[i + 2] > th) { if (t < 0) t = y; bt = y; } } return t < 0 ? null : [t + by0, bt + by0]; };
+  const walk = (dir, maxGap, maxExt, maxH, tight) => {
+    let x = dir < 0 ? b.x - 1 - rx0 : b.x + b.w - rx0, gap = 0, last = null, top = b.y, bot = b.y + b.h - 1;
+    for (let n = 0; x >= 0 && x < rw && n < maxExt; x += dir, n++) {
+      const c = col(x, tight);
+      if (!c) { if (++gap > maxGap) break; continue; }
+      const t2 = Math.min(top, c[0]), b2 = Math.max(bot, c[1]);
+      if (b2 - t2 + 1 > maxH) break; // taller than allowed: something else (title, artwork)
+      gap = 0; last = x; top = t2; bot = b2;
+    }
+    return last == null ? null : { x: last + rx0, top, bot };
+  };
+  const L = walk(-1, h * 1.5, h * 3.4, h * 2.2, true);
+  const R = walk(1, h * 0.42, h * 2.4, h * 1.12);
+  let x0 = b.x, x1 = b.x + b.w - 1, y0 = b.y, y1 = b.y + b.h - 1;
+  if (L) { x0 = L.x; y0 = Math.min(y0, L.top); y1 = Math.max(y1, L.bot); b.lext = true; }
+  if (R) { x1 = R.x; y0 = Math.min(y0, R.top); y1 = Math.max(y1, R.bot); }
+  b.textH = b.h; b.textX = b.x; b.textW = b.w;
+  Object.assign(b, { x: x0, y: y0, w: x1 - x0 + 1, h: y1 - y0 + 1 });
+}
+// Coons patch over [x,y,w,h] from a 2px ring around it.
+function erase(ctx, b, px, py, th) {
+  const W = ctx.canvas.width, H = ctx.canvas.height;
+  const x0 = Math.max(2, Math.floor(b.x - px)), y0 = Math.max(2, Math.floor(b.y - py));
+  const x1 = Math.min(W - 3, Math.ceil(b.x + b.w + px)), y1 = Math.min(H - 3, Math.ceil(b.y + b.h + py));
+  const fx = x0 - 2, fy = y0 - 2, fw = x1 - x0 + 5, fh = y1 - y0 + 5;
+  const im = ctx.getImageData(fx, fy, fw, fh); const d = im.data;
+  const P = (x, y, c) => { // average of the 2px ring sample at frame coords
+    const xx = Math.min(fw - 1, Math.max(0, x)), yy = Math.min(fh - 1, Math.max(0, y)); return d[(yy * fw + xx) * 4 + c];
+  };
+  const ring = (side, t, c) => { // side: L,R,T,B ; t = row or col
+    if (side === 'L') return (P(0, t, c) + P(1, t, c)) / 2; if (side === 'R') return (P(fw - 1, t, c) + P(fw - 2, t, c)) / 2;
+    if (side === 'T') return (P(t, 0, c) + P(t, 1, c)) / 2; return (P(t, fh - 1, c) + P(t, fh - 2, c)) / 2;
+  };
+  const iw = fw - 3, ih = fh - 3;
+  // a ring side that cuts through other glyphs (a tagline under the logo, a divider) would smear them across the
+  // patch: drop it and interpolate along the other axis only
+  const lum = (x, y) => 0.299 * P(x, y, 0) + 0.587 * P(x, y, 1) + 0.114 * P(x, y, 2);
+  let bT = false, bB = false, bL = false, bR = false;
+  for (let x = 0; x < fw; x++) { if (lum(x, 0) > th || lum(x, 1) > th) bT = true; if (lum(x, fh - 1) > th || lum(x, fh - 2) > th) bB = true; }
+  for (let y = 0; y < fh; y++) { if (lum(0, y) > th || lum(1, y) > th) bL = true; if (lum(fw - 1, y) > th || lum(fw - 2, y) > th) bR = true; }
+  const mode = (bT || bB) && !(bL && bR) ? 'H' : (bL || bR) && !(bT && bB) ? 'V' : 'C';
+  for (let y = 2; y < fh - 2; y++) for (let x = 2; x < fw - 2; x++) {
+    const u = (x - 1.5) / iw, v = (y - 1.5) / ih; const i = (y * fw + x) * 4;
+    for (let c = 0; c < 3; c++) {
+      const Lc = ring('L', y, c), Rc = ring('R', y, c), Tc = ring('T', x, c), Bc = ring('B', x, c);
+      const c00 = ring('L', 1, c), c10 = ring('R', 1, c), c01 = ring('L', fh - 2, c), c11 = ring('R', fh - 2, c);
+      const val = mode === 'H' ? (1 - u) * Lc + u * Rc : mode === 'V' ? (1 - v) * Tc + v * Bc
+        : (1 - u) * Lc + u * Rc + (1 - v) * Tc + v * Bc - ((1 - u) * (1 - v) * c00 + u * (1 - v) * c10 + (1 - u) * v * c01 + u * v * c11);
+      d[i + c] = Math.max(0, Math.min(255, val));
+    }
+  }
+  ctx.putImageData(im, fx, fy);
+  // soften the patch a touch so it does not read as a flat block
+  const blur = canvas(fw, fh); const bx = blur.getContext('2d'); bx.filter = 'blur(1.2px)'; bx.drawImage(ctx.canvas, fx, fy, fw, fh, 0, 0, fw, fh);
+  ctx.save(); ctx.beginPath(); ctx.rect(x0, y0, x1 - x0, y1 - y0); ctx.clip(); ctx.drawImage(blur, fx, fy); ctx.restore();
+  return { x0, y0, x1, y1 };
+}
+const LOGO_AR = 324.82 / 50.28;
+function draw(ctx, d, b) {
+  const right = d.zone === 'TR' || d.zone === 'BR';
+  if (d.mark === 'logo') {
+    // fit the new lockup into the old logotype box (a bit wider is fine, it is a lighter wordmark)
+    const th = b.textH || b.h;
+    let lw = Math.max(b.w, (b.textW || b.w) * 1.08), lh = lw / LOGO_AR;
+    if (lh > th * 1.7) { lh = th * 1.7; lw = lh * LOGO_AR; }
+    const cy = b.y + b.h / 2;
+    const x = right ? b.x + b.w - lw : b.x - lw * 0.01, y = cy - lh / 2;
+    ctx.drawImage(logoImg, x, y, lw, lh);
+  } else {
+    // "www.backcom.io" (ascender height = glyph box) -> "BackComTrader" in the same grey
+    const fs = b.h / 0.74; ctx.font = `500 ${fs}px "Be Vietnam Pro"`;
+    let tw = ctx.measureText('BackComTrader').width; let f2 = fs; if (tw > b.w * 1.05) { f2 = fs * b.w * 1.05 / tw; ctx.font = `500 ${f2}px "Be Vietnam Pro"`; tw = ctx.measureText('BackComTrader').width; }
+    ctx.fillStyle = `rgb(${b.color.map((v) => Math.round(v * 0.97)).join(',')})`; ctx.textBaseline = 'alphabetic';
+    ctx.fillText('BackComTrader', right ? b.x + b.w - tw : b.x, b.y + b.h);
+  }
+}
+// opts: { src, mode: 'scan'|'fix', type, q, min: {logo, www}, force: [{mark, zone}] }
+// Screenshots carry the credit as white text on a dark pill over a light page. Find that pill around a "www" hit:
+// light surroundings, one compact dark rounded box about the size of the matched window.
+function pill(ctx, d) {
+  const W = ctx.canvas.width, H = ctx.canvas.height;
+  const x0 = Math.max(0, Math.floor(d.x - d.w * 0.3)), y0 = Math.max(0, Math.floor(d.y - d.h * 0.6));
+  const x1 = Math.min(W, Math.ceil(d.x + d.w * 1.3)), y1 = Math.min(H, Math.ceil(d.y + d.h * 1.6));
+  const w = x1 - x0, h = y1 - y0; if (w < 4 || h < 4) return null;
+  const px = ctx.getImageData(x0, y0, w, h).data; const L = (i) => 0.299 * px[i] + 0.587 * px[i + 1] + 0.114 * px[i + 2];
+  const border = []; for (let x = 0; x < w; x++) border.push(L(x * 4), L(((h - 1) * w + x) * 4)); for (let y = 0; y < h; y++) border.push(L(y * w * 4), L((y * w + w - 1) * 4));
+  border.sort((a, b) => a - b); const bg = border[border.length >> 1]; if (bg < 150) return null;
+  // the dark pill: rows/columns where most pixels are dark (text inside is bright, so use a majority, not all)
+  const dark = (i) => L(i) < bg * 0.5;
+  const rowF = [], colF = new Array(w).fill(0);
+  for (let y = 0; y < h; y++) { let n = 0; for (let x = 0; x < w; x++) if (dark((y * w + x) * 4)) { n++; colF[x]++; } rowF.push(n / w); }
+  // the run of dark rows through the window centre (a toolbar or table line elsewhere in the crop is ignored)
+  const run = (arr, c, t) => { if (!(arr[c] > t)) return null; let a = c, b = c; while (a > 0 && arr[a - 1] > t) a--; while (b < arr.length - 1 && arr[b + 1] > t) b++; return [a, b]; };
+  const cy = Math.round(d.y + d.h / 2 - y0); const ry = run(rowF, cy, 0.25); if (!ry || ry[1] - ry[0] < 3) return null;
+  const py0 = ry[0], py1 = ry[1], ph = py1 - py0 + 1;
+  const colN = new Array(w).fill(0); for (let y = py0; y <= py1; y++) for (let x = 0; x < w; x++) if (dark((y * w + x) * 4)) colN[x]++;
+  const cf = colN.map((v) => v / ph); let cx = Math.round(d.x + d.w / 2 - x0);
+  // centre column may be a bright glyph stroke: smooth over a few columns
+  const cs = cf.map((v, i) => Math.max(v, cf[i - 1] || 0, cf[i + 1] || 0, cf[i - 2] || 0, cf[i + 2] || 0));
+  const rx = run(cs, cx, 0.3); if (!rx || rx[1] - rx[0] < 8) return null;
+  const pxa = rx[0], pxb = rx[1]; const pw = pxb - pxa + 1;
+  if (pw < d.w * 0.75 || pw > d.w * 1.6 || ph < d.h * 0.5 || ph > d.h * 2.6 || pxa === 0 || pxb === w - 1 || py0 === 0 || py1 === h - 1) return null;
+  let darkN = 0, tot = 0; const dk = []; let best = [255, 255, 255], bl = -1;
+  for (let y = py0; y <= py1; y++) for (let x = pxa; x <= pxb; x++) { const i = (y * w + x) * 4; tot++; if (dark(i)) { darkN++; dk.push([px[i], px[i + 1], px[i + 2]]); } const l = L(i); if (l > bl) { bl = l; best = [px[i], px[i + 1], px[i + 2]]; } }
+  if (darkN / tot < 0.55) return null;
+  dk.sort((a, b) => (a[0] + a[1] + a[2]) - (b[0] + b[1] + b[2])); const pc = dk[dk.length >> 1];
+  return { x: x0 + pxa, y: y0 + py0, w: pw, h: ph, color: pc, text: best };
+}
+function drawPill(ctx, p) {
+  ctx.fillStyle = `rgb(${p.color.join(',')})`; ctx.beginPath(); ctx.roundRect(p.x - 0.5, p.y - 0.5, p.w + 1, p.h + 1, (p.h + 1) / 2); ctx.fill();
+  let fs = p.h * 0.6; ctx.font = `500 ${fs}px "Be Vietnam Pro"`; let tw = ctx.measureText('BackComTrader').width;
+  if (tw > p.w * 0.8) { fs *= p.w * 0.8 / tw; ctx.font = `500 ${fs}px "Be Vietnam Pro"`; tw = ctx.measureText('BackComTrader').width; }
+  ctx.fillStyle = `rgb(${p.text.join(',')})`; ctx.textBaseline = 'middle'; ctx.fillText('BackComTrader', p.x + p.w / 2 - tw / 2, p.y + p.h / 2 + fs * 0.04);
+  ctx.textBaseline = 'alphabetic';
+}
+window.run = async (o) => {
+  await init();
+  const img = await load(o.src);
+  const all = search(img);
+  // thresholds from the full scan (docs/brand/art/wordmark-scan.json): logotype hits are clean from 0.6; the credit is
+  // clean from 0.64 bottom-right (its usual place) and 0.7 elsewhere, or from 0.6 when it sits in a dark pill.
+  const min = o.min || { logo: 0.6, www: 0.64, wwwOther: 0.7, wwwPill: 0.6 };
+  const c = canvas(img.naturalWidth, img.naturalHeight); const ctx = c.getContext('2d', { willReadFrequently: true }); ctx.drawImage(img, 0, 0);
+  // per mark keep the best zone; a second zone only when it is also strong (some images carry the mark twice)
+  const hits = [];
+  for (const k of Object.keys(MARKS)) {
+    const z = all.filter((d) => d.mark === k).sort((a, b) => b.score - a.score);
+    z.forEach((d, i) => {
+      let need = k === 'logo' ? min.logo : d.zone === 'BR' ? min.www : min.wwwOther;
+      if (k === 'www' && d.score >= min.wwwPill) { const p = pill(ctx, d); if (p) { d.pill = p; need = min.wwwPill; } }
+      if (d.score >= need && (i === 0 || d.score >= Math.max(need, 0.72))) hits.push(d);
+    });
+  }
+  if (o.mode === 'scan' || !hits.length) return { all: all.map(({ pill, ...r }) => r), hits: hits.map(({ pill, ...r }) => ({ ...r, pill: !!pill })), w: img.naturalWidth, h: img.naturalHeight };
+  const boxes = [];
+  for (const d of hits) { if (d.pill) { d.box = d.pill; continue; } const b = glyphBox(ctx, d); if (!b) continue; d.box = b; }
+  for (let i = hits.length - 1; i >= 0; i--) if (!hits[i].box) hits.splice(i, 1);
+  // the logotype template can also fire on the credit (and vice versa): keep the stronger of overlapping hits
+  hits.sort((a, b) => b.score - a.score);
+  for (let i = hits.length - 1; i > 0; i--) {
+    const a = hits[i].box;
+    if (hits.slice(0, i).some((h) => { const b = h.box; const ix = Math.max(0, Math.min(a.x + a.w, b.x + b.w) - Math.max(a.x, b.x)), iy = Math.max(0, Math.min(a.y + a.h, b.y + b.h) - Math.max(a.y, b.y)); return ix * iy > 0.3 * Math.min(a.w * a.h, b.w * b.h); })) hits.splice(i, 1);
+  }
+  if (!hits.length) return { all: all.map(({ pill, ...r }) => r), hits: [], w: img.naturalWidth, h: img.naturalHeight };
+  for (const d of hits) if (d.box && !d.pill) { const t = d.box.textH || d.box.h; boxes.push(erase(ctx, d.box, Math.max(2, t * 0.25), Math.max(2, t * 0.1), d.box.th)); }
+  for (const d of hits) if (d.box) { if (d.pill) drawPill(ctx, d.pill); else draw(ctx, d, d.box); }
+  const url = c.toDataURL(o.type || 'image/webp', o.q || 0.8);
+  return { all, hits: hits.map(({ box, pill, ...r }) => ({ ...r, box: box && { x: box.x, y: box.y, w: box.w, h: box.h } })), w: img.naturalWidth, h: img.naturalHeight, data: url.split(',')[1] };
+};
+window.ready = true;
+</script>
+</body>
+</html>

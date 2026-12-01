@@ -1,0 +1,174 @@
+{
+ "slug": "what-is-a-reduce-only-order-crypto",
+ "lang": "en",
+ "url": "/en/what-is-a-reduce-only-order-crypto",
+ "title": "What Is A Reduce Only Order In Crypto Futures And When To Use It",
+ "seoTitle": "What Is A Reduce Only Order? 7 Steps To Use It Right",
+ "description": "What is a reduce only order in crypto futures? Learn how it works, when to use it, how it differs from post only and close position, plus 5 mistakes.",
+ "excerpt": "A reduce only order can shrink a futures position but never enlarge or flip it. This guide covers…",
+ "category": "knowledge",
+ "categoryName": "Trading Basics",
+ "categories": [
+  "knowledge",
+  "crypto"
+ ],
+ "tags": [
+  "Crypto"
+ ],
+ "author": "backcom",
+ "reviewer": "jack",
+ "published": "2026-11-21",
+ "updated": "2026-11-20",
+ "publishedAt": "2026-11-21T00:00:00+00:00",
+ "updatedAt": "2026-11-20T18:15:53+00:00",
+ "readingMinutes": 12,
+ "cover": "/assets/img/posts/media/2026/11/what-is-a-reduce-only-order-crypto-thumbnail.webp",
+ "coverAlt": "What is a reduce only order in crypto futures: glass one-way gate that only shrinks a position block",
+ "coverCard": "/assets/img/posts/media/2026/11/what-is-a-reduce-only-order-crypto-thumbnail-card.webp",
+ "summaryLabel": "Summary",
+ "summary": "A reduce only order is a futures order flag that lets an order shrink an open position but never enlarge it or flip it, so on a long it can only sell and on a short it can only buy. Traders switch it on for stop losses and take profits placed in advance, so an exit that fires after the position has shrunk cannot open a new one.",
+ "toc": [
+  {
+   "id": "1_what_is_a_reduce_only_order_in_crypto_futures",
+   "text": "1. What Is A Reduce Only Order In Crypto Futures?",
+   "level": 2
+  },
+  {
+   "id": "reduce_only_order_meaning_in_plain_words",
+   "text": "Reduce Only Order Meaning In Plain Words",
+   "level": 3
+  },
+  {
+   "id": "2_why_do_futures_traders_need_a_reduce_only_order",
+   "text": "2. Why Do Futures Traders Need A Reduce Only Order?",
+   "level": 2
+  },
+  {
+   "id": "3_how_does_a_reduce_only_order_work_on_the_exchange",
+   "text": "3. How Does A Reduce Only Order Work On The Exchange?",
+   "level": 2
+  },
+  {
+   "id": "reduce_only_order_futures_rules_in_exchange_docs",
+   "text": "Reduce Only Order Futures Rules In Exchange Docs",
+   "level": 3
+  },
+  {
+   "id": "4_what_is_the_difference_between_reduce_only_close_position_and_post_only",
+   "text": "4. What Is The Difference Between Reduce Only, Close Position And Post Only?",
+   "level": 2
+  },
+  {
+   "id": "reduce_only_vs_close_position",
+   "text": "Reduce Only Vs Close Position",
+   "level": 3
+  },
+  {
+   "id": "post_only_vs_reduce_only",
+   "text": "Post Only Vs Reduce Only",
+   "level": 3
+  },
+  {
+   "id": "5_when_should_you_use_a_reduce_only_order",
+   "text": "5. When Should You Use A Reduce Only Order?",
+   "level": 2
+  },
+  {
+   "id": "6_what_mistakes_do_traders_make_with_reduce_only_orders",
+   "text": "6. What Mistakes Do Traders Make With Reduce Only Orders?",
+   "level": 2
+  },
+  {
+   "id": "7_how_to_place_a_reduce_only_order_step_by_step",
+   "text": "7. How To Place A Reduce Only Order Step By Step",
+   "level": 2
+  },
+  {
+   "id": "frequently_asked_questions_faq_about_reduce_only_orders",
+   "text": "Frequently Asked Questions (FAQ) About Reduce Only Orders",
+   "level": 2
+  },
+  {
+   "id": "does_a_reduce_only_order_guarantee_that_i_will_not_lose_money",
+   "text": "Does A Reduce Only Order Guarantee That I Will Not Lose Money?",
+   "level": 3
+  },
+  {
+   "id": "what_happens_to_a_reduce_only_order_if_my_position_is_already_closed",
+   "text": "What Happens To A Reduce Only Order If My Position Is Already Closed?",
+   "level": 3
+  },
+  {
+   "id": "can_i_use_reduce_only_and_post_only_together",
+   "text": "Can I Use Reduce Only And Post Only Together?",
+   "level": 3
+  },
+  {
+   "id": "does_a_reduce_only_order_work_with_take_profit_and_stop_loss_settings",
+   "text": "Does A Reduce Only Order Work With Take Profit And Stop Loss Settings?",
+   "level": 3
+  },
+  {
+   "id": "is_reduce_only_available_in_spot_trading",
+   "text": "Is Reduce Only Available In Spot Trading?",
+   "level": 3
+  },
+  {
+   "id": "conclusion_reduce_only_is_a_seatbelt_for_exit_orders",
+   "text": "Conclusion: Reduce Only Is A Seatbelt For Exit Orders",
+   "level": 2
+  }
+ ],
+ "html": "<p>A <strong>reduce only order</strong> is a futures order with one safety rule attached: it may shrink your open position, but it is never allowed to enlarge it or flip it to the other side. That single flag matters because exit orders are often placed in advance and can fire in an order you did not plan, sometimes after the position they were meant to close is already gone. In this article, BackComTrader explains what a reduce only order is in crypto futures, how it behaves on the exchange, when to switch it on, and the mistakes that still catch traders out.</p>\n<h2 id=\"1_what_is_a_reduce_only_order_in_crypto_futures\">1. What Is A Reduce Only Order In Crypto Futures?</h2>\n<figure><img src=\"/assets/img/posts/media/2026/11/what-is-a-reduce-only-order.webp\" alt=\"What is a reduce only order: a large position block shrinking to a smaller one with a glass wall blocking growth\" width=\"1920\" height=\"1080\" loading=\"lazy\" decoding=\"async\"><figcaption>What Is A Reduce Only Order In Crypto Futures?</figcaption></figure>\n<p>A <strong>reduce only order</strong> is an order that can only decrease the size of an existing position. On a long position it can only sell, and on a short position it can only buy. If filling the order would increase the position or turn it into a position on the opposite side, the exchange does not let that part through.</p>\n<p>Bybit's API documentation puts it in one line: for the reduceOnly parameter, \"true means your position can only reduce in size if this order is triggered\" (<a href=\"https://bybit-exchange.github.io/docs/v5/order/create-order\">Bybit V5 API docs</a>). OKX describes the same switch as whether an order \"can only reduce in position size\" (<a href=\"https://www.okx.com/docs-v5/en/#order-book-trading-trade-post-place-order\">OKX API docs</a>).</p>\n<h3 id=\"reduce_only_order_meaning_in_plain_words\">Reduce Only Order Meaning In Plain Words</h3>\n<p>Three points make the <strong>reduce only order meaning</strong> easier to hold in your head:</p>\n<ul><li><strong>It is a flag, not an order type.</strong> You still choose limit, market or trigger. Reduce only is a checkbox or parameter added on top.</li><li><strong>It needs an open position.</strong> With no position to reduce, the order has nothing to act on, so check how your exchange treats it.</li><li><strong>It protects direction.</strong> A sell order that would normally open a short becomes a sell order that can only close a long.</li></ul>\n<p>The flag belongs to the group of tools covered in our overview of <a href=\"/en/crypto-order-types-explained\">crypto order types</a>. It is closely related to the exit orders in the guides on <a href=\"/en/crypto-stop-loss-explained\">stop loss orders</a> and <a href=\"/en/crypto-take-profit-order-guide\">take profit orders</a>, because those are the orders where it is used most.</p>\n<h2 id=\"2_why_do_futures_traders_need_a_reduce_only_order\">2. Why Do Futures Traders Need A Reduce Only Order?</h2>\n<figure><img src=\"/assets/img/posts/media/2026/11/reduce-only-order-prevents-position-flip.webp\" alt=\"Reduce only order prevents a position flip: without the flag the exit order opens a reverse position, with it the order stops at flat\" width=\"1920\" height=\"1080\" loading=\"lazy\" decoding=\"async\"><figcaption>Why Do Futures Traders Need A Reduce Only Order?</figcaption></figure>\n<p>Futures traders use <strong>reduce only</strong> to stop an exit order from becoming an accidental entry. Without the flag, an order is just a buy or a sell, and the exchange does not know whether you meant it to close something.</p>\n<p>Here is an illustrative example with round numbers. You hold a long position of 1 BTC. You place a limit sell of 0.4 BTC as a take profit and a stop-loss sell of 1 BTC lower down. Price rises, the take profit fills, and your position drops to 0.6 BTC. Price then reverses and the stop-loss for 1 BTC triggers.</p>\n<div data-block=\"table\"><table><thead><tr><th>Scenario</th><th>Open position before stop fires</th><th>Stop sells</th><th>Result without reduce only</th><th>Result with reduce only</th></tr></thead><tbody><tr><td>Take profit filled first</td><td>0.6 BTC long</td><td>1 BTC</td><td>Position closes, then 0.4 BTC short opens</td><td>Position closes, extra 0.4 BTC is not executed</td></tr></tbody></table>\n</div>\n<p>The extra 0.4 BTC short is not what you planned. You wanted to be flat, but you ended up with a new leveraged position and a loss that is still running. This is the failure the flag was built to prevent.</p>\n<p>The same logic applies when a resting limit order stays in the book after you closed the position by hand, when several exit orders add up to more than the position, and when two orders fill within seconds before you can cancel the second.</p>\n<p>A reduce only order does not make a trade safer in terms of price. It only makes sure the order closes risk rather than adding it.</p>\n<h2 id=\"3_how_does_a_reduce_only_order_work_on_the_exchange\">3. How Does A Reduce Only Order Work On The Exchange?</h2>\n<p>A reduce only order is tied to your <strong>current position</strong>. The exchange compares the order size and direction with what you hold, then lets the order reduce the position and stops it from going further.</p>\n<h3 id=\"reduce_only_order_futures_rules_in_exchange_docs\">Reduce Only Order Futures Rules In Exchange Docs</h3>\n<p>The exact response depends on the platform, so read its documentation first. Two points are documented:</p>\n<ul><li><strong>Rejection when the size is too large.</strong> OKX states that if the order size exceeds the current position size, the entire order is rejected (<a href=\"https://www.okx.com/docs-v5/en/#order-book-trading-trade-post-place-order\">OKX API docs</a>). So a reduce only sell of 1 BTC against a 0.6 BTC position is not partly filled there; it is refused.</li><li><strong>Closing orders in long/short mode.</strong> OKX also notes that in long/short mode for futures and perpetual swaps, all closing orders apply the reduce only feature. In that mode, your order's side and position side already say that it is a close.</li></ul>\n<p>Other platforms may trim the order or cancel it when the position changes. Confirm these points on your own exchange, ideally with a small test order:</p>\n<ol><li>What happens when the order is <strong>larger than the position</strong>: rejected, trimmed or filled partly.</li><li>What happens when the position <strong>shrinks or closes</strong> while the order is still resting.</li><li>Whether the flag works in <strong>both position modes</strong> (one-way and hedge).</li><li>Whether it can be combined with the order types you use, such as limit, market or trigger.</li></ol>\n<p>A limit order with the flag can rest in the book for hours. If something else closes the position first, you may only find out what happened when you check your open orders.</p>\n<h2 id=\"4_what_is_the_difference_between_reduce_only_close_position_and_post_only\">4. What Is The Difference Between Reduce Only, Close Position And Post Only?</h2>\n<figure><img src=\"/assets/img/posts/media/2026/11/reduce-only-vs-close-position-vs-post-only.webp\" alt=\"Reduce only vs close position vs post only: three different order controls shown as a shield valve, an exit door and an order tray\" width=\"1920\" height=\"1080\" loading=\"lazy\" decoding=\"async\"><figcaption>What Is The Difference Between Reduce Only, Close Position And Post Only?</figcaption></figure>\n<p>These three terms are often mixed up, but they answer different questions. <strong>Reduce only</strong> limits what an order may do to your position. <strong>Close position</strong> is an action that exits the position. <strong>Post only</strong> controls how the order enters the order book.</p>\n<div data-block=\"table\"><table><thead><tr><th>Term</th><th>What it controls</th><th>Can it add to a position?</th><th>Typical use</th></tr></thead><tbody><tr><td>Reduce only</td><td>Size and direction of the effect on the position</td><td>No</td><td>Exit orders placed in advance</td></tr><tr><td>Close position</td><td>Exits the whole position in one action</td><td>No</td><td>Flatten a trade quickly</td></tr><tr><td>Post only</td><td>Whether the order may match immediately</td><td>Yes, unless combined with another flag</td><td>Make sure you pay the maker fee</td></tr></tbody></table>\n</div>\n<h3 id=\"reduce_only_vs_close_position\">Reduce Only Vs Close Position</h3>\n<p>A \"close position\" button usually sends a market order sized to your whole position. It is a one-off action, while <strong>reduce only vs close position</strong> comes down to this: reduce only is a rule you attach to orders that may sit in the book for a long time.</p>\n<h3 id=\"post_only_vs_reduce_only\">Post Only Vs Reduce Only</h3>\n<p><strong>Post only vs reduce only</strong> is not a choice, because the two can be used together on a limit order. A post only reduce only sell of a long position says two things: add liquidity and never open a short. That is a common way to place a take profit that is charged the lower maker fee. Our guide to <a href=\"/en/maker-vs-taker-fees-crypto\">maker vs taker fees in crypto</a> explains why the fee side adds up over many trades.</p>\n<h2 id=\"5_when_should_you_use_a_reduce_only_order\">5. When Should You Use A Reduce Only Order?</h2>\n<figure><img src=\"/assets/img/posts/media/2026/11/when-to-use-a-reduce-only-order.webp\" alt=\"When to use a reduce only order: take profit, scale out and stop loss exits as descending glass steps\" width=\"1920\" height=\"1080\" loading=\"lazy\" decoding=\"async\"><figcaption>When Should You Use A Reduce Only Order?</figcaption></figure>\n<p>You should use a reduce only order whenever the purpose of the order is to <strong>exit or trim</strong>, and especially when the order will rest in the market for some time. If the purpose is to open or add, the flag must stay off.</p>\n<p>Typical cases include:</p>\n<ul><li><strong>Take profit limit orders.</strong> You hold a long position and place a limit sell above the entry. Switching reduce only on means the sell cannot open a short if the position is closed elsewhere.</li><li><strong>Scaling out in steps.</strong> You plan to close 30% at the first target, 30% at the second and the rest at the third. Each order is reduce only, so the total never exceeds what you hold.</li><li><strong>Stop-loss orders you place by hand.</strong> If your platform's stop form has a reduce only option, enabling it prevents a stop from flipping the position after a partial exit.</li><li><strong>Bots and API orders.</strong> Automated systems can send many orders in parallel. In Bybit's API documentation the flag is described as something you \"must specify\" as true when you are about to close or reduce a position, which shows how central it is to scripted exits.</li></ul>\n<p>When it is not suitable:</p>\n<ul><li><strong>Entries and adding to a position.</strong> A reduce only order cannot open a trade.</li><li><strong>Reversing a view.</strong> If you want to close a long and open a short in one move, a reduce only order will stop at flat. You would need a separate entry order.</li><li><strong>Orders that need take profit or stop-loss attached.</strong> On Bybit's create-order page, when reduce only is true, take profit and stop loss cannot be set on that order (<a href=\"https://bybit-exchange.github.io/docs/v5/order/create-order\">Bybit V5 API docs</a>). You place the exits as their own orders instead.</li></ul>\n<p>If you manage risk with a fixed position size, the <a href=\"/en/crypto-position-size-calculator-guide\">position size calculator guide</a> helps you decide how large each exit slice should be.</p>\n<h2 id=\"6_what_mistakes_do_traders_make_with_reduce_only_orders\">6. What Mistakes Do Traders Make With Reduce Only Orders?</h2>\n<p>Most problems come from assuming the flag solves more than it does. The five mistakes below are the ones to check first.</p>\n<ol><li><strong>Assuming it protects you from losses.</strong> The flag controls direction and size, not price. A reduce only stop can still execute with slippage, and a long position can still be <a href=\"/en/how-to-calculate-liquidation-price\">liquidated</a> if margin runs out. See the guide on <a href=\"/en/what-is-slippage-in-crypto\">slippage in crypto</a> for how fast markets change fills.</li><li><strong>Forgetting resting orders.</strong> After you close a position manually, check the open orders list. A reduce only order may be cancelled by the platform, but you should not rely on that without verifying it.</li><li><strong>Sizing exit orders larger than the position.</strong> On a platform that rejects oversized orders, one wrong size can leave you with no stop at all.</li><li><strong>Mixing up position modes.</strong> Hedge mode and one-way mode treat closing orders differently on some platforms. Test the exact combination you use with a small order.</li><li><strong>Treating a rejected order as a filled one.</strong> A rejected reduce only order does not close anything. Watch the order status and keep a stop active until you see the position change.</li></ol>\n<h2 id=\"7_how_to_place_a_reduce_only_order_step_by_step\">7. How To Place A Reduce Only Order Step By Step</h2>\n<p>The wording and layout differ across exchanges, but the sequence is almost always the same. Practise on a small size before you rely on it with a large one.</p>\n<ol><li><strong>Open the futures order form</strong> and confirm the contract, margin mode and position mode.</li><li><strong>Check your position.</strong> Note the side and size, since the reduce only order must point the opposite way.</li><li><strong>Choose the order type.</strong> A limit order is common for take profit, while a trigger order is common for a stop.</li><li><strong>Enter price and quantity.</strong> Keep the quantity at or below the position size, or the slice you want to close.</li><li><strong>Tick \"Reduce Only\".</strong> On some platforms the box appears only after you pick a limit or market order. In API calls it is the reduceOnly parameter.</li><li><strong>Review the preview.</strong> The order summary should show a closing direction and no extra margin requirement.</li><li><strong>Submit and verify.</strong> Find the order in your open orders and confirm it carries the reduce only label.</li></ol>\n<p>The article on <a href=\"/en/what-is-leverage-in-crypto-trading\">leverage in crypto trading</a> lays out how leverage changes the margin you need and the risk you carry, and the explainer on <a href=\"/en/what-is-perpetual-futures-crypto\">perpetual futures</a> covers the contract itself.</p>\n<h2 id=\"frequently_asked_questions_faq_about_reduce_only_orders\">Frequently Asked Questions (FAQ) About Reduce Only Orders</h2>\n<div data-block=\"faq\"><details open><summary><h3 id=\"does_a_reduce_only_order_guarantee_that_i_will_not_lose_money\">Does A Reduce Only Order Guarantee That I Will Not Lose Money?</h3>\n</summary><div data-role=\"answer\"><p>No. <strong>Reduce only</strong> controls the direction and size of an order, not the price at which it fills. A reduce only stop-loss can still fill at a worse price in a fast market, and your position can still be liquidated if margin runs out. The flag only prevents the order from opening or enlarging a position.</p>\n</div>\n</details>\n<details><summary><h3 id=\"what_happens_to_a_reduce_only_order_if_my_position_is_already_closed\">What Happens To A Reduce Only Order If My Position Is Already Closed?</h3>\n</summary><div data-role=\"answer\"><p>It depends on the exchange. This is not covered by the documentation we cite, so you should read the platform's help pages and check your open orders after every close. Never assume a leftover order has been removed.</p>\n</div>\n</details>\n<details><summary><h3 id=\"can_i_use_reduce_only_and_post_only_together\">Can I Use Reduce Only And Post Only Together?</h3>\n</summary><div data-role=\"answer\"><p>Many platforms let you use both on a limit order, but check yours. <strong>Post only</strong> makes sure the order adds liquidity and is not filled at once as a taker. <strong>Reduce only</strong> makes sure it can only close risk. Together they suit a resting take profit. Check that your exchange supports the pair, as not every form shows both options.</p>\n</div>\n</details>\n<details><summary><h3 id=\"does_a_reduce_only_order_work_with_take_profit_and_stop_loss_settings\">Does A Reduce Only Order Work With Take Profit And Stop Loss Settings?</h3>\n</summary><div data-role=\"answer\"><p>Often not on the same order. On Bybit's create-order page, take profit and stop loss cannot be set when reduce only is true, so exits are placed as separate orders. Other platforms may handle bracket orders differently, so look at how your exchange describes it before you rely on it.</p>\n</div>\n</details>\n<details><summary><h3 id=\"is_reduce_only_available_in_spot_trading\">Is Reduce Only Available In Spot Trading?</h3>\n</summary><div data-role=\"answer\"><p>No. Spot trading has no leveraged position to reduce, and you can only sell what you already hold. Reduce only is a <strong>futures and margin</strong> concept, where an order can accidentally open a new long or short.</p>\n</div>\n</details>\n</div>\n<h2 id=\"conclusion_reduce_only_is_a_seatbelt_for_exit_orders\">Conclusion: Reduce Only Is A Seatbelt For Exit Orders</h2>\n<p>A <strong>reduce only order</strong> keeps an exit order from turning into an entry. Use it for take profit limits, scaled exits and any resting order meant to close risk, and leave it off when you want to open or add. It does not change price, slippage or liquidation risk, so keep your position size, margin and stop plan in place. Before you trust it, test on a small size how your exchange treats oversized orders and closed positions, then re-check your open orders after each fill.</p>\n<blockquote><p><strong>Disclaimer:</strong> This content is compiled by BackComTrader for information only and is not investment advice. Crypto futures carry a high risk of loss, and leveraged positions can be liquidated. Rules differ by country and by exchange, so check the product terms and your local regulations before you trade.</p>\n</blockquote>\n<aside data-block=\"top-brokers\" aria-label=\"Top Trusted Forex Brokers 2026\"><p data-role=\"badge\">★ Recommended</p>\n<p data-role=\"title\">Top Trusted Forex Brokers 2026</p>\n<ul><li><a href=\"https://go.backcom.io/exness\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/01/exness.webp\" alt=\"Exness\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Exness</strong><span data-role=\"rating\">4.9</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://go.backcom.io/xm\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/12/xm.webp\" alt=\"XM\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>XM</strong><span data-role=\"rating\">4.8</span><span data-role=\"label\">90% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://go.backcom.io/hfm\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/05/hfm.webp\" alt=\"HFM\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>HFM</strong><span data-role=\"rating\">4.7</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://go.backcom.io/vantage\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/03/idQAXq_VIl_logos.webp\" alt=\"Vantage\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Vantage</strong><span data-role=\"rating\">4.6</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://ic.com/?camp=95095\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/08/ICMarkets.webp\" alt=\"IC Markets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>IC Markets</strong><span data-role=\"rating\">4.6</span><span data-role=\"label\">$4 / lot Rebate</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://vtm.pro/la5-com/vi/0kpZyuRX\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/04/vtmarkets.webp\" alt=\"VTMarkets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>VTMarkets</strong><span data-role=\"rating\">4.5</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://go.backcom.io/ecmarkets\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/04/ec-markets.webp\" alt=\"ECMarkets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>ECMarkets</strong><span data-role=\"rating\">4.4</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://ultgo.com/la-com/ENGLISH/BX0KiiF3\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/12/ultima.webp\" alt=\"Ultima\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Ultima</strong><span data-role=\"rating\">4.4</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li></ul>\n</aside>",
+ "faq": [
+  {
+   "q": "Does A Reduce Only Order Guarantee That I Will Not Lose Money?",
+   "a": "No. Reduce only controls the direction and size of an order, not the price at which it fills. A reduce only stop-loss can still fill at a worse price in a fast market, and your position can still be liquidated if margin runs out. The flag only prevents the order from opening or enlarging a position."
+  },
+  {
+   "q": "What Happens To A Reduce Only Order If My Position Is Already Closed?",
+   "a": "It depends on the exchange. This is not covered by the documentation we cite, so you should read the platform's help pages and check your open orders after every close. Never assume a leftover order has been removed."
+  },
+  {
+   "q": "Can I Use Reduce Only And Post Only Together?",
+   "a": "Many platforms let you use both on a limit order, but check yours. Post only makes sure the order adds liquidity and is not filled at once as a taker. Reduce only makes sure it can only close risk. Together they suit a resting take profit. Check that your exchange supports the pair, as not every form shows both options."
+  },
+  {
+   "q": "Does A Reduce Only Order Work With Take Profit And Stop Loss Settings?",
+   "a": "Often not on the same order. On Bybit's create-order page, take profit and stop loss cannot be set when reduce only is true, so exits are placed as separate orders. Other platforms may handle bracket orders differently, so look at how your exchange describes it before you rely on it."
+  },
+  {
+   "q": "Is Reduce Only Available In Spot Trading?",
+   "a": "No. Spot trading has no leveraged position to reduce, and you can only sell what you already hold. Reduce only is a futures and margin concept, where an order can accidentally open a new long or short."
+  }
+ ],
+ "related": [
+  "average-entry-price-crypto-futures-formula",
+  "okx-funding-rate-schedule-formula",
+  "sideways-market-forex-spot-range-trade"
+ ],
+ "alternates": {
+  "en": "/en/what-is-a-reduce-only-order-crypto"
+ },
+ "blocks": [
+  "faq",
+  "table",
+  "top-brokers"
+ ],
+ "source": "https://backcom.io/en/what-is-a-reduce-only-order-crypto",
+ "listReadingMinutes": 12,
+ "images": [
+  "/assets/img/posts/media/2026/11/what-is-a-reduce-only-order.webp",
+  "/assets/img/posts/media/2026/11/reduce-only-order-prevents-position-flip.webp",
+  "/assets/img/posts/media/2026/11/reduce-only-vs-close-position-vs-post-only.webp",
+  "/assets/img/posts/media/2026/11/when-to-use-a-reduce-only-order.webp",
+  "/assets/img/posts/uploads/2026/01/exness.webp",
+  "/assets/img/posts/uploads/2025/12/xm.webp",
+  "/assets/img/posts/uploads/2025/05/hfm.webp",
+  "/assets/img/posts/uploads/2026/03/idQAXq_VIl_logos.webp",
+  "/assets/img/posts/uploads/2026/08/ICMarkets.webp",
+  "/assets/img/posts/uploads/2026/04/vtmarkets.webp",
+  "/assets/img/posts/uploads/2026/04/ec-markets.webp",
+  "/assets/img/posts/uploads/2025/12/ultima.webp"
+ ]
+}

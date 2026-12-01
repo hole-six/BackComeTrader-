@@ -1,0 +1,161 @@
+{
+ "slug": "lot-size-in-forex-standard-micro-guide",
+ "lang": "en",
+ "url": "/en/lot-size-in-forex-standard-micro-guide",
+ "title": "Lot Size In Forex: What Is A Lot, How Much Is 1 Lot And How To Choose Position Size",
+ "seoTitle": "Lot Size In Forex: What Is A Lot And How Much Is 1 Lot?",
+ "description": "Lot size in forex explained: what is a lot, how much is 1 lot, micro lot vs standard lot, what 0.01 lot is worth per pip and how to size a trade by risk.",
+ "excerpt": "A plain-English guide to lot size in forex: how many units standard, mini, micro and nano lots are,…",
+ "category": "knowledge",
+ "categoryName": "Trading Basics",
+ "categories": [
+  "knowledge",
+  "forex"
+ ],
+ "tags": [
+  "Forex"
+ ],
+ "author": "jack",
+ "reviewer": "",
+ "published": "2026-11-02",
+ "updated": "2026-11-22",
+ "publishedAt": "2026-11-02T00:00:00+00:00",
+ "updatedAt": "2026-11-22T06:40:50+00:00",
+ "readingMinutes": 12,
+ "cover": "/assets/img/posts/media/2026/11/lot-size-in-forex-standard-micro-guide.webp",
+ "coverAlt": "Lot size in forex explained, shown as a glowing 3D glass cargo case on a black stone base",
+ "coverCard": "/assets/img/posts/media/2026/11/lot-size-in-forex-standard-micro-guide-card.webp",
+ "summaryLabel": "Summary",
+ "summary": "A lot measures order size: a standard lot is 100,000 units of the base currency, a mini lot 10,000, a micro lot 1,000 and a nano lot 100, so on EUR/USD 1.00 lot is worth about 10 USD per pip and 0.01 lot about 0.10 USD. A lot is not the money deposited, so size positions from balance and accepted risk.",
+ "toc": [
+  {
+   "id": "what_is_a_lot_in_forex_the_unit_that_measures_an_order",
+   "text": "What Is A Lot In Forex? The Unit That Measures An Order",
+   "level": 2
+  },
+  {
+   "id": "how_much_is_1_lot_four_lot_sizes_from_standard_to_nano",
+   "text": "How Much Is 1 Lot? Four Lot Sizes From Standard To Nano",
+   "level": 2
+  },
+  {
+   "id": "does_lot_size_differ_between_brokers",
+   "text": "Does Lot Size Differ Between Brokers?",
+   "level": 3
+  },
+  {
+   "id": "micro_lot_vs_standard_lot_why_new_traders_start_small",
+   "text": "Micro Lot vs Standard Lot: Why New Traders Start Small",
+   "level": 2
+  },
+  {
+   "id": "lot_size_and_pip_value_what_is_001_lot_worth_on_eurusd_usdjpy_and_gold",
+   "text": "Lot Size And Pip Value: What Is 0.01 Lot Worth On EUR/USD, USD/JPY And Gold",
+   "level": 2
+  },
+  {
+   "id": "pip_value_changes_with_the_instrument",
+   "text": "Pip Value Changes With The Instrument",
+   "level": 3
+  },
+  {
+   "id": "margin_on_one_lot_how_leverage_changes_the_number",
+   "text": "Margin On One Lot: How Leverage Changes The Number",
+   "level": 2
+  },
+  {
+   "id": "how_to_choose_forex_lot_size_from_account_balance_and_risk",
+   "text": "How To Choose Forex Lot Size From Account Balance And Risk",
+   "level": 2
+  },
+  {
+   "id": "common_lot_size_mistakes",
+   "text": "Common Lot Size Mistakes",
+   "level": 3
+  },
+  {
+   "id": "how_lot_size_affects_costs_and_rebates",
+   "text": "How Lot Size Affects Costs And Rebates",
+   "level": 2
+  },
+  {
+   "id": "frequently_asked_questions_faq_about_lot_size_in_forex",
+   "text": "Frequently Asked Questions (FAQ) About Lot Size In Forex",
+   "level": 2
+  },
+  {
+   "id": "how_much_money_is_1_lot_in_forex",
+   "text": "How Much Money Is 1 Lot In Forex?",
+   "level": 3
+  },
+  {
+   "id": "what_is_001_lot_worth_per_pip",
+   "text": "What Is 0.01 Lot Worth Per Pip?",
+   "level": 3
+  },
+  {
+   "id": "what_lot_size_should_a_100_usd_account_use",
+   "text": "What Lot Size Should A 100 USD Account Use?",
+   "level": 3
+  },
+  {
+   "id": "is_the_micro_lot_the_smallest_lot",
+   "text": "Is The Micro Lot The Smallest Lot?",
+   "level": 3
+  },
+  {
+   "id": "conclusion_understand_lot_size_before_you_send_the_order",
+   "text": "Conclusion: Understand Lot Size Before You Send The Order",
+   "level": 2
+  }
+ ],
+ "html": "<p>Many new traders place their first order without knowing <strong>lot size in forex</strong>, type 1.00 instead of 0.01, and lose most of the account within minutes. A lot is the unit that measures how large an order is, and it decides how much money each pip of price movement adds to or removes from the account.</p>\n<p>In this article, BackComTrader walks through the questions traders search for most often:</p>\n<ul><li><strong>What is a lot in forex</strong>, and how many units is 1 lot on every broker.</li><li><strong>Micro lot vs standard lot</strong>: how mini, micro and nano lots differ.</li><li>What <strong>0.01 lot</strong> is worth per pip on EUR/USD, USD/JPY and gold.</li><li>How to choose a position size from account balance and risk, instead of from a feeling.</li></ul>\n<h2 id=\"what_is_a_lot_in_forex_the_unit_that_measures_an_order\">What Is A Lot In Forex? The Unit That Measures An Order</h2>\n<p><strong>A lot in forex</strong> is the standardized unit used to measure the size of an order, meaning how many units of the base currency a trader buys or sells. Because every platform counts size the same way, traders can compare positions across brokers.</p>\n<p>The key point is that a lot is <strong>not the money a trader puts in</strong>. It only shows how big the position is. The cash the broker actually holds as margin depends on leverage and on the price of the pair, so two traders opening the same 0.1 lot can have two different margin amounts locked.</p>\n<p>Three numbers are tied to lot size, and traders need to keep them apart:</p>\n<ol><li><strong>Position size:</strong> the number of lots in the order, for example 0.01 or 1.00.</li><li><strong>Pip value:</strong> the profit or loss when price moves one pip, directly proportional to the lots.</li><li><strong>Margin:</strong> the money the broker holds to keep the order open, set by leverage.</li></ol>\n<p>All three change together. This is why the guide on <a href=\"/en/forex-money-management-1-percent-rule-lot-size\">forex money management and lot size</a> starts the trading plan with position size.</p>\n<h2 id=\"how_much_is_1_lot_four_lot_sizes_from_standard_to_nano\">How Much Is 1 Lot? Four Lot Sizes From Standard To Nano</h2>\n<figure><img src=\"/assets/img/posts/media/2026/11/how-much-is-1-lot.webp\" alt=\"How much is 1 lot: standard lot is 100,000 units, mini 10,000, micro 1,000 and nano 100 units of the base currency\" width=\"1920\" height=\"1080\" loading=\"lazy\" decoding=\"async\"><figcaption>How Much Is 1 Lot? Four Lot Sizes From Standard To Nano</figcaption></figure>\n<p><strong>How much is 1 lot?</strong> A standard lot equals 100,000 units of the base currency of the pair being traded. On EUR/USD, opening 1 lot means buying or selling 100,000 euros, whatever the account balance is.</p>\n<p>The other lot sizes scale down from that figure. Based on <a href=\"https://www.babypips.com/learn/forex/lots-leverage-and-profit-and-loss\">BabyPips</a> and <a href=\"https://www.atfx.com/en/analysis/trading-strategies/what-is-lot-size-in-forex\">ATFX</a>, the common conversion looks like this. For one more reference, see the <a href=\"https://tradelocker.com/glossary/standard-lot/\">TradeLocker glossary entry on the standard lot</a>.</p>\n<div data-block=\"table\"><table><thead><tr><th>Lot type</th><th>Volume on MT5</th><th>Units of base currency</th><th>EUR/USD pip value (approx.)</th></tr></thead><tbody><tr><td><strong>Standard</strong></td><td>1.00</td><td>100,000</td><td>10 USD</td></tr><tr><td><strong>Mini</strong></td><td>0.10</td><td>10,000</td><td>1 USD</td></tr><tr><td><strong>Micro</strong></td><td>0.01</td><td>1,000</td><td>0.10 USD</td></tr><tr><td><strong>Nano</strong></td><td>0.001</td><td>100</td><td>0.01 USD</td></tr></tbody></table>\n</div>\n<p><strong>Lot conventions referenced on 01/11/2026. Minimum lot and lot step vary by broker and account type, so check them again before placing an order.</strong></p>\n<p>One point is worth noting: nano lots are not offered everywhere. Most platforms treat the micro lot of 0.01 as the smallest tradable size, so traders usually work with the first three rows of the table.</p>\n<p>A few notes help avoid mistakes when reading the table:</p>\n<ul><li>Volume on MT4 or MT5 is always a <strong>decimal number</strong>, so 0.10 is a mini lot and not 10 lots.</li><li>The pip value is only approximate for pairs where the <strong>quote currency is USD</strong>.</li><li>Pip value scales exactly with lots, so <strong>doubling the lot doubles the profit and the loss</strong>.</li></ul>\n<h3 id=\"does_lot_size_differ_between_brokers\">Does Lot Size Differ Between Brokers?</h3>\n<p>The 100,000-unit standard lot is an industry convention, so EUR/USD is measured the same way at any broker. What differs is the minimum lot, the lot step and the account type. Some cent accounts, for example, count volume in much smaller units, so a trader should always read the contract specification of the account in use.</p>\n<p>A quick check on MT5 is to right-click the symbol in Market Watch, choose Specification, and read the contract size, minimum volume and volume step.</p>\n<h2 id=\"micro_lot_vs_standard_lot_why_new_traders_start_small\">Micro Lot vs Standard Lot: Why New Traders Start Small</h2>\n<figure><img src=\"/assets/img/posts/media/2026/11/micro-lot-vs-standard-lot.webp\" alt=\"Micro lot vs standard lot: a 0.01 micro lot is 1,000 units while a 1.00 standard lot is 100,000 units\" width=\"1920\" height=\"1080\" loading=\"lazy\" decoding=\"async\"><figcaption>Micro Lot vs Standard Lot: Why New Traders Start Small</figcaption></figure>\n<p><strong>A micro lot</strong> is one hundredth of a standard lot, or 1,000 units of the base currency, shown as 0.01 on the trading platform. It is the smallest size most accounts allow.</p>\n<p>For a new trader, the micro lot is useful for three reasons:</p>\n<ul><li><strong>Each pip is worth about 0.10 USD</strong> on EUR/USD, so a string of bad trades does not drain the account quickly.</li><li><strong>Margin is low</strong>, which allows several practice trades on a small balance.</li><li><strong>Real orders on a real account</strong> keep emotions light enough to learn discipline.</li></ul>\n<p>However, a micro lot does not turn a weak strategy into a good one. A smaller size only shrinks the loss, while <strong>trading costs</strong> such as spread and commission still scale with each lot. Traders should treat the micro-lot stage as time to practice a process, not as a way to earn quickly on thin capital.</p>\n<p>Two common misunderstandings are worth avoiding. First, micro lots are not automatically safe, because several micro orders opened together can add up to a large <strong>total volume</strong>. Second, a bigger lot does not raise the chance of winning, it only magnifies the result in both directions.</p>\n<h2 id=\"lot_size_and_pip_value_what_is_001_lot_worth_on_eurusd_usdjpy_and_gold\">Lot Size And Pip Value: What Is 0.01 Lot Worth On EUR/USD, USD/JPY And Gold</h2>\n<p><strong>What is 0.01 lot worth?</strong> On EUR/USD, 0.01 lot equals 1,000 euros and each pip is worth about 0.10 USD. A 10-pip move in favor makes roughly 1 USD, and a 10-pip move against costs roughly 1 USD.</p>\n<p>The general formula for a single order is:</p>\n<blockquote><p><strong>Profit or loss = Pips × Pip value of 1 lot × Number of lots</strong></p>\n</blockquote>\n<p>An illustrative example: a trader buys 0.05 lot of EUR/USD and price moves 40 pips in favor. The pip value of 1 lot is 10 USD, so the profit is 40 × 10 × 0.05 = <strong>20 USD</strong>. If price moves 40 pips against the trade, the loss is also <strong>20 USD</strong>. These are assumed figures, not real trading results.</p>\n<h3 id=\"pip_value_changes_with_the_instrument\">Pip Value Changes With The Instrument</h3>\n<p>The 10 USD per pip figure only holds for pairs quoted in USD. Other instruments need a fresh calculation:</p>\n<ul><li><strong>USD/JPY:</strong> one pip is 0.01, so 1 lot is worth <strong>1,000 yen</strong> per pip. In dollars that depends on the rate, about <strong>6.67 USD</strong> when USD/JPY is at 150, from 1,000 ÷ 150. This is an assumed figure.</li><li><strong>XAUUSD (gold):</strong> at many brokers 1 lot of gold is <strong>100 ounces</strong>, so a 1 USD move in gold makes or loses 100 USD on a 1-lot order. At 0.01 lot, which is 1 ounce, a 1 USD move is worth 1 USD.</li><li><strong>Cross pairs:</strong> pip value is converted through the exchange rate, so it moves with the market.</li></ul>\n<p>Contract size can differ by broker, so traders should read the Specification on MT5 before entering a trade.</p>\n<p><strong>Pip values referenced on 01/11/2026. Exchange rates and contract specifications change by broker and time, so check again before sizing an order.</strong></p>\n<h2 id=\"margin_on_one_lot_how_leverage_changes_the_number\">Margin On One Lot: How Leverage Changes The Number</h2>\n<figure><img src=\"/assets/img/posts/media/2026/11/margin-on-one-lot.webp\" alt=\"Margin on one lot: 0.01 lot of EUR/USD at 1.0800 needs 10.80 USD margin at 1:100 leverage and 2.16 USD at 1:500\" width=\"1920\" height=\"1080\" loading=\"lazy\" decoding=\"async\"><figcaption>Margin On One Lot: How Leverage Changes The Number</figcaption></figure>\n<p><strong>Margin</strong> is the money the broker holds in the account when an order opens, and it rises with lot size. A bigger position holds more, while higher leverage holds less.</p>\n<blockquote><p><strong>Margin = (Lots × 100,000 × Price) ÷ Leverage</strong></p>\n</blockquote>\n<p>An illustrative example on EUR/USD at 1.0800:</p>\n<ul><li>0.01 lot with 1:100 leverage needs about 0.01 × 100,000 × 1.08 ÷ 100 = <strong>10.80 USD</strong>.</li><li>0.01 lot with 1:500 leverage needs only about <strong>2.16 USD</strong>.</li><li>1.00 lot with 1:100 leverage needs about <strong>1,080 USD</strong>.</li></ul>\n<p>The examples show how high leverage makes margin tiny, and that is the trap. Low margin does not make the loss smaller, because the loss is still counted on the full position. At 1:1000 leverage a 100 USD account can open 0.5 lot on only about 54 USD of margin, but a 20-pip move against it already costs 100 USD.</p>\n<p>For this reason, traders should pick lots from the loss they can accept, not from the lots their margin allows. The guides on <a href=\"/en/what-is-leverage-in-forex\">leverage in forex</a> and <a href=\"/en/how-to-calculate-margin-forex-xauusd\">how to calculate margin</a> cover this relationship in more depth.</p>\n<h2 id=\"how_to_choose_forex_lot_size_from_account_balance_and_risk\">How To Choose Forex Lot Size From Account Balance And Risk</h2>\n<figure><img src=\"/assets/img/posts/media/2026/11/how-to-choose-forex-lot-size-from-account-balance-and-risk.webp\" alt=\"Lot size in forex from risk: 1,000 USD balance, 1% risk of 10 USD and a 20-pip Stop Loss give 0.05 lot on EUR/USD\" width=\"1920\" height=\"1080\" loading=\"lazy\" decoding=\"async\"><figcaption>How To Choose Forex Lot Size From Account Balance And Risk</figcaption></figure>\n<p><strong>Lot size in forex</strong> should be calculated backwards from the amount a trader is willing to lose on one trade, and only then converted into lots. This keeps risk fixed even when the balance or the Stop Loss changes.</p>\n<blockquote><p><strong>Lots = Risk amount ÷ (Stop Loss in pips × Pip value of 1 lot)</strong></p>\n</blockquote>\n<p>The process has four steps:</p>\n<ol><li><strong>Pick the risk per trade:</strong> many traders use 1% of the account, which is a common starting point and not a rule.</li><li><strong>Set the Stop Loss in pips</strong> from market structure, not from the lot size you want.</li><li><strong>Take the pip value of 1 lot</strong> for the instrument being traded.</li><li><strong>Calculate the lots and round down</strong> to the lot step the broker allows.</li></ol>\n<p>An illustrative example for EUR/USD with 1% risk and a 20-pip Stop Loss:</p>\n<div data-block=\"table\"><table><thead><tr><th>Account balance</th><th>1% risk</th><th>Formula</th><th>Lots to open</th></tr></thead><tbody><tr><td><strong>500 USD</strong></td><td>5 USD</td><td>5 ÷ (20 × 10) = 0.025</td><td>0.02 lot (rounded down)</td></tr><tr><td><strong>1,000 USD</strong></td><td>10 USD</td><td>10 ÷ (20 × 10) = 0.05</td><td>0.05 lot</td></tr><tr><td><strong>5,000 USD</strong></td><td>50 USD</td><td>50 ÷ (20 × 10) = 0.25</td><td>0.25 lot</td></tr><tr><td><strong>10,000 USD</strong></td><td>100 USD</td><td>100 ÷ (20 × 10) = 0.50</td><td>0.50 lot</td></tr></tbody></table>\n</div>\n<p>Lot size moves with the Stop Loss. On the same 1,000 USD account, widening the Stop Loss to 40 pips cuts the size to 0.025, rounded down to 0.02. A wider stop calls for a smaller lot to keep the same risk.</p>\n<p>Traders can test balance, risk and Stop Loss combinations with the <a href=\"/en/tools/position-size-calculator\">position size calculator</a> instead of working them out by hand each time. The examples in the table only illustrate the method and are not a recommendation on balance or risk level.</p>\n<h3 id=\"common_lot_size_mistakes\">Common Lot Size Mistakes</h3>\n<p>New traders often fall into these errors when sizing an order:</p>\n<ul><li><strong>Typing 1.00 instead of 0.01</strong> by misplacing the decimal point in the volume box.</li><li><strong>Raising lots after a losing streak</strong> to win the money back, which is revenge trading rather than pyramiding (pyramiding only adds to a winning position), as the guide on <a href=\"/en/pyramiding-in-forex-vs-averaging-down\">pyramiding vs averaging down</a> explains.</li><li><strong>Using one lot size for every instrument</strong>, although gold and EUR/USD have very different pip values.</li><li><strong>Opening several small orders in the same direction</strong> and forgetting to add up the total volume.</li><li><strong>Sizing from remaining margin</strong> instead of from the loss the trader can accept.</li></ul>\n<p>To avoid these, traders can write the maximum lot size for each instrument into the trading journal and re-check the volume box before sending any order. The guide on <a href=\"/en/forex-order-types-mt5-guide\">forex order types</a> shows how to place orders on MT5 step by step.</p>\n<h2 id=\"how_lot_size_affects_costs_and_rebates\">How Lot Size Affects Costs And Rebates</h2>\n<p><strong>Trading costs</strong> at many brokers scale with lots: commission is usually a fixed amount per lot, and spread converts to money through pip value and lot size. Twice the lot means twice the cost.</p>\n<p>An illustrative example: a 1.2-pip spread on EUR/USD equals 1.2 × 10 = 12 USD for 1 lot, or about 0.12 USD for 0.01 lot. For traders who open many orders a day, total costs add up, so the guide on <a href=\"/en/what-is-forex-spread\">forex spread</a> is worth reading alongside this one.</p>\n<p>Part of that cost can be offset by a <a href=\"/en/what-is-forex-rebate-how-to-calculate-cashback-per-lot\">forex rebate</a>, a payment calculated on the lots a trader has closed. Because rebates are paid per lot, they also create a wrong incentive: raising lot size just to earn more rebate usually grows risk faster than the rebate grows.</p>\n<p>BackComTrader is an independent introducing broker (IB/affiliate) of the brokers it lists; rebates are paid from the commission the broker pays BackComTrader, see the <a href=\"/en/risk-disclaimer\">risk disclaimer</a>. Traders can review the current terms of each broker in the list of <a href=\"/en/broker\">partner brokers</a>. A rebate only offsets costs and cannot make up for losing trades.</p>\n<h2 id=\"frequently_asked_questions_faq_about_lot_size_in_forex\">Frequently Asked Questions (FAQ) About Lot Size In Forex</h2>\n<div data-block=\"faq\"><details open><summary><h3 id=\"how_much_money_is_1_lot_in_forex\">How Much Money Is 1 Lot In Forex?</h3>\n</summary><div data-role=\"answer\"><p><strong>1 lot</strong> has no fixed money value, because it is 100,000 units of the base currency. On EUR/USD, each pip of 1 lot is worth about 10 USD, and the notional value of the order is about 108,000 USD when price is at 1.0800. The margin actually held is far smaller and depends on leverage.</p>\n</div>\n</details>\n<details><summary><h3 id=\"what_is_001_lot_worth_per_pip\">What Is 0.01 Lot Worth Per Pip?</h3>\n</summary><div data-role=\"answer\"><p>On EUR/USD, <strong>0.01 lot</strong> is worth about 0.10 USD per pip, so 10 pips equal about 1 USD. On USD/JPY the figure is about 0.067 USD per pip when the rate is near 150, and on gold 0.01 lot usually equals 1 ounce. Traders should check the contract specification on MT5 before placing an order.</p>\n</div>\n</details>\n<details><summary><h3 id=\"what_lot_size_should_a_100_usd_account_use\">What Lot Size Should A 100 USD Account Use?</h3>\n</summary><div data-role=\"answer\"><p>There is no universal lot size. With 1% risk of 1 USD and a 20-pip Stop Loss on EUR/USD, the result is 1 ÷ (20 × 10) = 0.005 lot, below the 0.01 minimum at most brokers. In that case a trader should consider a cent account or a larger balance first, rather than forcing the lot size up to fit.</p>\n</div>\n</details>\n<details><summary><h3 id=\"is_the_micro_lot_the_smallest_lot\">Is The Micro Lot The Smallest Lot?</h3>\n</summary><div data-role=\"answer\"><p>Most platforms treat the 0.01 micro lot as the smallest size. Some brokers offer nano lots or cent accounts with even smaller volume. Traders need to read the minimum lot and lot step of the account they use, and not assume them from another broker.</p>\n</div>\n</details>\n</div>\n<h2 id=\"conclusion_understand_lot_size_before_you_send_the_order\">Conclusion: Understand Lot Size Before You Send The Order</h2>\n<p>Understanding <strong>lot size in forex</strong> means holding three facts together: 1 lot is 100,000 units, pip value grows with lots, and margin does not reflect the real loss. Traders need to look at volume, Stop Loss and balance together, not each alone.</p>\n<p>The next step is to check the Specification of the instrument on MT5, calculate lots from a chosen risk level, start from micro lots and record the results to adjust. To go further, traders can read the guide on <a href=\"/en/forex-money-management-1-percent-rule-lot-size\">forex money management and lot size</a> and build a full risk rule.</p>\n<blockquote><p><strong>Disclaimer:</strong> Content is compiled by BackComTrader for information and reference only and is not investment advice or a trading recommendation. Trading forex and CFDs with leverage carries high risk and you can lose all of your capital. Numeric examples in this article are assumptions, contract specifications differ by broker, and traders must verify them before placing an order.</p>\n</blockquote>\n<aside data-block=\"top-brokers\" aria-label=\"Top Trusted Forex Brokers 2026\"><p data-role=\"badge\">★ Recommended</p>\n<p data-role=\"title\">Top Trusted Forex Brokers 2026</p>\n<ul><li><a href=\"https://go.backcom.io/exness\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/01/exness.webp\" alt=\"Exness\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Exness</strong><span data-role=\"rating\">4.9</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://go.backcom.io/xm\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/12/xm.webp\" alt=\"XM\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>XM</strong><span data-role=\"rating\">4.8</span><span data-role=\"label\">90% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://go.backcom.io/hfm\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/05/hfm.webp\" alt=\"HFM\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>HFM</strong><span data-role=\"rating\">4.7</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://go.backcom.io/vantage\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/03/idQAXq_VIl_logos.webp\" alt=\"Vantage\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Vantage</strong><span data-role=\"rating\">4.6</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://ic.com/?camp=95095\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/08/ICMarkets.webp\" alt=\"IC Markets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>IC Markets</strong><span data-role=\"rating\">4.6</span><span data-role=\"label\">$4 / lot Rebate</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://vtm.pro/la5-com/vi/0kpZyuRX\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/04/vtmarkets.webp\" alt=\"VTMarkets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>VTMarkets</strong><span data-role=\"rating\">4.5</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://go.backcom.io/ecmarkets\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/04/ec-markets.webp\" alt=\"ECMarkets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>ECMarkets</strong><span data-role=\"rating\">4.4</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://ultgo.com/la-com/ENGLISH/BX0KiiF3\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/12/ultima.webp\" alt=\"Ultima\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Ultima</strong><span data-role=\"rating\">4.4</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li></ul>\n</aside>",
+ "faq": [
+  {
+   "q": "How Much Money Is 1 Lot In Forex?",
+   "a": "1 lot has no fixed money value, because it is 100,000 units of the base currency. On EUR/USD, each pip of 1 lot is worth about 10 USD, and the notional value of the order is about 108,000 USD when price is at 1.0800. The margin actually held is far smaller and depends on leverage."
+  },
+  {
+   "q": "What Is 0.01 Lot Worth Per Pip?",
+   "a": "On EUR/USD, 0.01 lot is worth about 0.10 USD per pip, so 10 pips equal about 1 USD. On USD/JPY the figure is about 0.067 USD per pip when the rate is near 150, and on gold 0.01 lot usually equals 1 ounce. Traders should check the contract specification on MT5 before placing an order."
+  },
+  {
+   "q": "What Lot Size Should A 100 USD Account Use?",
+   "a": "There is no universal lot size. With 1% risk of 1 USD and a 20-pip Stop Loss on EUR/USD, the result is 1 ÷ (20 × 10) = 0.005 lot, below the 0.01 minimum at most brokers. In that case a trader should consider a cent account or a larger balance first, rather than forcing the lot size up to fit."
+  },
+  {
+   "q": "Is The Micro Lot The Smallest Lot?",
+   "a": "Most platforms treat the 0.01 micro lot as the smallest size. Some brokers offer nano lots or cent accounts with even smaller volume. Traders need to read the minimum lot and lot step of the account they use, and not assume them from another broker."
+  }
+ ],
+ "related": [
+  "average-entry-price-crypto-futures-formula",
+  "okx-funding-rate-schedule-formula",
+  "sideways-market-forex-spot-range-trade"
+ ],
+ "alternates": {
+  "vi": "/vi/lot-la-gi-1-lot-bang-bao-nhieu",
+  "en": "/en/lot-size-in-forex-standard-micro-guide"
+ },
+ "blocks": [
+  "faq",
+  "table",
+  "top-brokers"
+ ],
+ "source": "https://backcom.io/en/lot-size-in-forex-standard-micro-guide",
+ "listReadingMinutes": 13,
+ "images": [
+  "/assets/img/posts/media/2026/11/how-much-is-1-lot.webp",
+  "/assets/img/posts/media/2026/11/micro-lot-vs-standard-lot.webp",
+  "/assets/img/posts/media/2026/11/margin-on-one-lot.webp",
+  "/assets/img/posts/media/2026/11/how-to-choose-forex-lot-size-from-account-balance-and-risk.webp",
+  "/assets/img/posts/uploads/2026/01/exness.webp",
+  "/assets/img/posts/uploads/2025/12/xm.webp",
+  "/assets/img/posts/uploads/2025/05/hfm.webp",
+  "/assets/img/posts/uploads/2026/03/idQAXq_VIl_logos.webp",
+  "/assets/img/posts/uploads/2026/08/ICMarkets.webp",
+  "/assets/img/posts/uploads/2026/04/vtmarkets.webp",
+  "/assets/img/posts/uploads/2026/04/ec-markets.webp",
+  "/assets/img/posts/uploads/2025/12/ultima.webp"
+ ]
+}

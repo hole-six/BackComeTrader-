@@ -1,0 +1,146 @@
+{
+  "slug": "tetherback",
+  "name": "TetherBack",
+  "type": "rebate-platform",
+  "aliases": [
+    "Tetherback",
+    "tetherback.com"
+  ],
+  "website": "https://tetherback.com",
+  "summary": {
+    "vi": "TetherBack là nền tảng hoàn phí giao dịch Crypto trả bằng USDT, do một công ty đăng ký tại Panama vận hành, liệt kê 8 sàn với mức 40-70% phí.",
+    "en": "TetherBack is a crypto trading-fee cashback platform paying in USDT, operated by a company incorporated in Panama, listing 8 exchanges at 40-70% of fees."
+  },
+  "fields": {
+    "company_entity": {
+      "value": "Tetherback, a company incorporated under the laws of the Republic of Panama",
+      "source": "https://tetherback.com/terms",
+      "checked": "2026-12-01"
+    },
+    "address": {
+      "value": "Via Ricardo J. Alfaro, Centro Comercial El Dorado, Piso S1, Oficina#2, Ciudad de Panama, Republic of Panama",
+      "source": "https://tetherback.com/terms",
+      "checked": "2026-12-01"
+    },
+    "governing_law": {
+      "value": "Republic of Panama (courts of Panama City)",
+      "source": "https://tetherback.com/terms",
+      "checked": "2026-12-01"
+    },
+    "supported_exchanges": {
+      "value": [
+        "Bitunix",
+        "Blofin",
+        "Bybit",
+        "MEXC",
+        "Bitget",
+        "BingX",
+        "WEEX",
+        "Aivora"
+      ],
+      "source": "https://tetherback.com/",
+      "checked": "2026-12-01"
+    },
+    "rebate_share_pct": {
+      "value": [
+        {
+          "venue": "Bitunix",
+          "pct": 60
+        },
+        {
+          "venue": "Blofin",
+          "pct": 50
+        },
+        {
+          "venue": "Bybit",
+          "pct": 40
+        },
+        {
+          "venue": "MEXC",
+          "pct": 50
+        },
+        {
+          "venue": "Bitget",
+          "pct": 40
+        },
+        {
+          "venue": "BingX",
+          "pct": 50
+        },
+        {
+          "venue": "WEEX",
+          "pct": 65
+        },
+        {
+          "venue": "Aivora",
+          "pct": 70
+        }
+      ],
+      "source": "https://tetherback.com/",
+      "checked": "2026-12-01"
+    },
+    "payout_frequency": {
+      "value": "Cashback calculated daily; part auto-credited to the exchange account, the rest claimable from the TetherBack dashboard; settlement depends on exchange rules",
+      "source": "https://tetherback.com/faq",
+      "checked": "2026-12-01"
+    },
+    "withdrawal_terms": {
+      "value": "Withdrawal requests processed after minimum thresholds and compliance checks, generally aimed within 10 business days (Terms 6.8)",
+      "source": "https://tetherback.com/terms",
+      "checked": "2026-12-01"
+    },
+    "payout_methods": {
+      "value": [
+        "USDT to the exchange account"
+      ],
+      "source": "https://tetherback.com/",
+      "checked": "2026-12-01"
+    },
+    "min_withdrawal_usd": {
+      "value": 1,
+      "source": "https://tetherback.com/faq",
+      "checked": "2026-12-01"
+    },
+    "transparency": {
+      "value": {
+        "public_rate_tables": true,
+        "note": "rate, maker and taker fee per exchange shown on homepage"
+      },
+      "source": "https://tetherback.com/",
+      "checked": "2026-12-01"
+    },
+    "support_channels": {
+      "value": [
+        "Telegram (t.me/tetherback_com)",
+        "Help center / contact page"
+      ],
+      "source": "https://tetherback.com/",
+      "checked": "2026-12-01"
+    },
+    "terms_published": {
+      "value": {
+        "published": true,
+        "effective": "2026-02-03"
+      },
+      "source": "https://tetherback.com/terms",
+      "checked": "2026-12-01"
+    }
+  },
+  "unknown": [
+    "founded",
+    "supported_brokers",
+    "xauusd_rebate",
+    "eurusd_rebate",
+    "fees_to_user",
+    "languages",
+    "referral_program",
+    "vip_program",
+    "tracking_dashboard"
+  ],
+  "sources": [
+    "https://tetherback.com/",
+    "https://tetherback.com/terms",
+    "https://tetherback.com/faq",
+    "https://tetherback.com/about-us"
+  ]
+}

@@ -1,0 +1,138 @@
+{
+ "slug": "khong-tim-thay-server-exness-mt5",
+ "lang": "vi",
+ "url": "/vi/khong-tim-thay-server-exness-mt5",
+ "title": "Không Tìm Thấy Server Exness MT5? Nguyên Nhân Và Cách Khắc Phục",
+ "seoTitle": "Không Tìm Thấy Server Exness MT5? Cách Khắc Phục",
+ "description": "Vì sao MT5 không tìm thấy server Exness và cách sửa trên cả điện thoại lẫn máy tính: chọn đúng tên server, cập nhật app, đăng nhập lại.",
+ "excerpt": "Không tìm thấy Server Exness MT5 là một lỗi khá phổ biến khi người dùng đăng nhập tài…",
+ "category": "huong-dan",
+ "categoryName": "Hướng Dẫn Sàn",
+ "categories": [
+  "huong-dan",
+  "forex",
+  "exness"
+ ],
+ "tags": [
+  "Forex",
+  "Exness"
+ ],
+ "author": "bermouth",
+ "reviewer": "",
+ "published": "2026-07-28",
+ "updated": "2026-07-29",
+ "publishedAt": "2026-07-28T11:31:33+00:00",
+ "updatedAt": "2026-07-29T07:17:50+00:00",
+ "readingMinutes": 5,
+ "cover": "/assets/img/posts/uploads/2026/07/loi-khong-tim-thay-server-exness-mt5-768x432.webp",
+ "coverAlt": "Không Tìm Thấy Server Exness MT5? Nguyên Nhân Và Cách Khắc Phục",
+ "coverCard": "/assets/img/posts/uploads/2026/07/loi-khong-tim-thay-server-exness-mt5-300x169.webp",
+ "summaryLabel": "Tóm tắt",
+ "summary": "Không tìm thấy Server Exness MT5 là một lỗi khá phổ biến khi người dùng đăng nhập tài khoản giao dịch trên điện thoại hoặc máy tính. Khi gặp tình trạng này, MT5 có thể không hiển thị tên Exness trong danh sách nhà môi giới, không tìm thấy máy chủ được cấp hoặc báo lỗi dù người dùng đã nhập đúng số tài khoản.",
+ "toc": [
+  {
+   "id": "tai_sao_ban_khong_the_tim_thay_server_exness_tren_mt5",
+   "text": "Tại Sao Bạn Không Thể Tìm Thấy Server Exness Trên MT5?",
+   "level": 2
+  },
+  {
+   "id": "cach_sua_loi_tim_server_exness_mt5_tren_dien_thoai",
+   "text": "Cách sửa lỗi tìm server Exness MT5 trên điện thoại",
+   "level": 2
+  },
+  {
+   "id": "tim_lai_server_exness_tren_mt5",
+   "text": "Tìm lại server Exness trên MT5",
+   "level": 3
+  },
+  {
+   "id": "cach_tim_server_exness_mt5_tren_may_tinh",
+   "text": "Cách tìm server Exness MT5 trên máy tính",
+   "level": 2
+  },
+  {
+   "id": "tim_server_exness_tren_mt5_may_tinh",
+   "text": "Tìm server Exness trên MT5 máy tính",
+   "level": 3
+  },
+  {
+   "id": "tong_ket",
+   "text": "Tổng kết",
+   "level": 2
+  },
+  {
+   "id": "cau_hoi_thuong_gap_faq",
+   "text": "Câu hỏi thường gặp (FAQ)",
+   "level": 2
+  },
+  {
+   "id": "ten_server_exness_mt5_xem_o_dau",
+   "text": "Tên server Exness MT5 xem ở đâu?",
+   "level": 3
+  },
+  {
+   "id": "vi_sao_mt5_bao_khong_tim_thay_server_exness",
+   "text": "Vì sao MT5 báo không tìm thấy server Exness?",
+   "level": 3
+  },
+  {
+   "id": "co_can_dung_vpn_de_tim_server_exness_khong",
+   "text": "Có cần dùng VPN để tìm server Exness không?",
+   "level": 3
+  },
+  {
+   "id": "lam_het_cac_buoc_ma_van_khong_thay_server_thi_sao",
+   "text": "Làm hết các bước mà vẫn không thấy server thì sao?",
+   "level": 3
+  }
+ ],
+ "html": "<p>Không tìm thấy server Exness trên MetaTrader 5 là một lỗi khá phổ biến khi người dùng đăng nhập tài khoản giao dịch trên điện thoại hoặc máy tính. Khi gặp tình trạng này, MT5 có thể không hiển thị tên Exness trong danh sách nhà môi giới, không tìm thấy máy chủ được cấp hoặc báo lỗi dù người dùng đã nhập đúng số tài khoản.</p>\n<p>Trong bài viết này, <strong>BackComTrader</strong> sẽ hướng dẫn bạn <strong>cách sửa lỗi không tìm thấy server Exness MT5</strong> trên cả điện thoại và máy tính. Nội dung bao gồm nguyên nhân thường gặp, cách kiểm tra chính xác tên máy chủ trong tài khoản Exness và các bước thêm server vào MT5 để đăng nhập lại.</p>\n<h2 id=\"tai_sao_ban_khong_the_tim_thay_server_exness_tren_mt5\">Tại Sao Bạn Không Thể Tìm Thấy Server Exness Trên MT5?</h2>\n<figure><img width=\"1920\" height=\"1080\" src=\"/assets/img/posts/media/2026/11/khong-tim-thay-server-exness-mt5-4-nguyen-nhan-may-chu.webp\" alt=\"Không tìm thấy server Exness trên MT5: 4 nguyên nhân gồm sai tên server, dùng tài khoản MT4 trên MT5, ứng dụng MT5 cũ và mạng không tới máy chủ sàn; kiểm tra Personal Area rồi tìm lại trong MT5\" loading=\"lazy\" decoding=\"async\"><figcaption>Tại Sao Bạn Không Thể Tìm Thấy Server Exness Trên MT5?</figcaption></figure>\n<p>Trong một số trường hợp, MT5 không tìm thấy server Exness do địa chỉ IP hoặc tuyến kết nối Internet hiện tại không thể truy cập ổn định đến máy chủ của sàn. Khi đó, dù nhập đúng tên Exness, danh sách server vẫn có thể không xuất hiện.</p>\n<p>Nếu mạng đang dùng chặn đường tới máy chủ của sàn, nhiều người chọn dùng VPN hoặc đổi DNS (ví dụ 1.1.1.1, 8.8.8.8) để kết nối lại. Hãy chọn dịch vụ uy tín, không cài ứng dụng lạ và không nhập mật khẩu giao dịch vào app hay link không chính thức. Trước đó, nên kiểm tra tên server theo các bước dưới đây.</p>\n<aside data-block=\"broker-cta\" data-broker=\"Exness\" data-code=\"backcomio\" data-copy-url=\"https://one.toexness.com/a/backcomio\"><img src=\"/assets/img/posts/uploads/2026/01/exness.webp\" alt=\"Exness\" width=\"72\" height=\"72\" loading=\"lazy\" decoding=\"async\"><p>Đăng ký tài khoản <b>Exness</b> để hưởng <b>BONUS</b> dành cho người mới và nhận hoàn tới <b>100% hoa hồng IB</b> từ BackComTrader ngay hôm nay!</p>\n<p data-role=\"code\">Mã: <code>backcomio</code></p>\n<div data-role=\"timer\" aria-label=\"Thời gian còn lại của ưu đãi hôm nay\"></div>\n<a href=\"https://one.toexness.com/a/backcomio\" target=\"_blank\" rel=\"nofollow noopener sponsored\" data-role=\"button\">Đăng Ký Tài Khoản Exness</a></aside>\n<p class=\"backcom-note-block\">Tham Khảo: <a href=\"/vi/broker/exness\">Hướng Dẫn Nhận Hoàn Tới 100% Hoa Hồng IB Trên Exness Tự Động Hằng Ngày</a></p>\n<h2 id=\"cach_sua_loi_tim_server_exness_mt5_tren_dien_thoai\">Cách Sửa Lỗi Tìm Server Exness MT5 Trên Điện Thoại</h2>\n<h3 id=\"tim_lai_server_exness_tren_mt5\">Tìm Lại Server Exness Trên MT5</h3>\n<p>Trước khi tìm, mở Personal Area của Exness và xem tên server ở cuối thẻ tài khoản giao dịch, đồng thời kiểm tra tài khoản là MT5 chứ không phải MT4. Sau đó, trên ứng dụng MT5:</p>\n<ol><li>Tắt hoàn toàn ứng dụng MT5 và mở lại.</li><li>Chọn thêm tài khoản giao dịch.</li><li>Nhập “Exness Technologies” vào ô tìm kiếm.</li><li>Chọn đúng công ty Exness và server của tài khoản.</li><li>Đăng nhập bằng số tài khoản cùng mật khẩu giao dịch.</li></ol>\n<p>Nếu server vẫn chưa xuất hiện, hãy gõ đầy đủ tên server ghi trên thẻ tài khoản, cập nhật MT5 từ kho ứng dụng chính thức, rồi đổi giữa Wi-Fi và mạng di động và tìm lại.</p>\n<h2 id=\"cach_tim_server_exness_mt5_tren_may_tinh\">Cách Tìm Server Exness MT5 Trên Máy Tính</h2>\n<h3 id=\"tim_server_exness_tren_mt5_may_tinh\">Tìm Server Exness Trên MT5 Máy Tính</h3>\n<p>Trên MT5, chọn:</p>\n<p class=\"backcom-note-block\"><strong>File → Open an Account</strong></p>\n<p>Nhập tên server ghi trong Personal Area (hoặc “Exness”) vào ô tìm kiếm, chờ danh sách máy chủ tải lại và chọn đúng server được cấp cho tài khoản của bạn.</p>\n<p>Nếu danh sách vẫn trống, bấm Scan để MT5 dò lại máy chủ, hoặc cập nhật MT5 lên bản mới từ trang chính thức của MetaQuotes rồi thử lại.</p>\n<h2 id=\"tong_ket\">Tổng Kết</h2>\n<p>Lỗi không tìm thấy server Exness MT5 thường đến từ tên server sai, dùng tài khoản MT4 trên MT5, ứng dụng MT5 cũ hoặc tuyến kết nối Internet hiện tại. Hãy kiểm tra <strong>tên server trong Personal Area</strong> trước, rồi tìm lại trong MT5 trên điện thoại hoặc máy tính.</p>\n<p>Nếu mạng vẫn chặn đường tới máy chủ của sàn, có thể cân nhắc VPN hoặc đổi DNS như đã nói ở trên, nhưng chỉ đăng nhập qua ứng dụng MT5 chính thức.</p>\n<h2 id=\"cau_hoi_thuong_gap_faq\">Câu Hỏi Thường Gặp (FAQ)</h2>\n<div data-block=\"faq\"><details open><summary><h3 id=\"ten_server_exness_mt5_xem_o_dau\">Tên Server Exness MT5 Xem Ở Đâu?</h3>\n</summary><div data-role=\"answer\"><p>Đăng nhập Personal Area của Exness và mở thẻ tài khoản giao dịch: tên server và số login MT5 nằm ở cuối thẻ. Hãy chép đúng từng ký tự, vì các server có tên gần giống nhau là các máy chủ khác nhau.</p>\n</div>\n</details>\n<details><summary><h3 id=\"vi_sao_mt5_bao_khong_tim_thay_server_exness\">Vì Sao MT5 Báo Không Tìm Thấy Server Exness?</h3>\n</summary><div data-role=\"answer\"><p>Thường do tìm sai tên server, tài khoản là MT4 nhưng đăng nhập MT5, ứng dụng MT5 đã cũ hoặc mạng không tới được máy chủ của sàn. Hãy sửa tên server và nền tảng trước, cập nhật MT5, rồi mới xét tới kết nối mạng.</p>\n</div>\n</details>\n<details><summary><h3 id=\"co_can_dung_vpn_de_tim_server_exness_khong\">Có Cần Dùng VPN Để Tìm Server Exness Không?</h3>\n</summary><div data-role=\"answer\"><p>Không phải lúc nào cũng cần. Chỉ khi mạng đang dùng chặn đường tới máy chủ của sàn, nhiều người mới dùng VPN hoặc đổi DNS. Nếu dùng, hãy chọn dịch vụ uy tín, không cài ứng dụng lạ và không nhập mật khẩu giao dịch vào app hay link không chính thức.</p>\n</div>\n</details>\n<details><summary><h3 id=\"lam_het_cac_buoc_ma_van_khong_thay_server_thi_sao\">Làm Hết Các Bước Mà Vẫn Không Thấy Server Thì Sao?</h3>\n</summary><div data-role=\"answer\"><p>Liên hệ bộ phận hỗ trợ của Exness trong Personal Area, gửi số tài khoản và tên server ghi trên thẻ tài khoản để được kiểm tra. Đồng thời kiểm tra tài khoản đang dùng đúng nền tảng MT5.</p>\n</div>\n</details>\n</div>\n<aside data-block=\"top-brokers\" aria-label=\"Top sàn Forex uy tín 2026\"><p data-role=\"badge\">★ Đề xuất</p>\n<p data-role=\"title\">Top sàn Forex uy tín 2026</p>\n<ul><li><a href=\"https://go.backcom.io/exness\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/01/exness.webp\" alt=\"Exness\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Exness</strong><span data-role=\"rating\">4.9</span><span data-role=\"label\">100% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://go.backcom.io/xm\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/12/xm.webp\" alt=\"XM\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>XM</strong><span data-role=\"rating\">4.8</span><span data-role=\"label\">90% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://go.backcom.io/hfm\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/05/hfm.webp\" alt=\"HFM\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>HFM</strong><span data-role=\"rating\">4.7</span><span data-role=\"label\">100% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://go.backcom.io/vantage\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/03/idQAXq_VIl_logos.webp\" alt=\"Vantage\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Vantage</strong><span data-role=\"rating\">4.6</span><span data-role=\"label\">100% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://ic.com/?camp=95095\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/08/ICMarkets.webp\" alt=\"IC Markets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>IC Markets</strong><span data-role=\"rating\">4.6</span><span data-role=\"label\">Hoàn phí $4 / lot</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://vtm.pro/la5-com/vi/0kpZyuRX\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/04/vtmarkets.webp\" alt=\"VTMarkets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>VTMarkets</strong><span data-role=\"rating\">4.5</span><span data-role=\"label\">100% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://go.backcom.io/ecmarkets\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/04/ec-markets.webp\" alt=\"ECMarkets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>ECMarkets</strong><span data-role=\"rating\">4.4</span><span data-role=\"label\">100% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://ultgo.com/la-com/ENGLISH/BX0KiiF3\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/12/ultima.webp\" alt=\"Ultima\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Ultima</strong><span data-role=\"rating\">4.4</span><span data-role=\"label\">100% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li></ul>\n</aside>",
+ "faq": [
+  {
+   "q": "Tên server Exness MT5 xem ở đâu?",
+   "a": "Đăng nhập Personal Area của Exness và mở thẻ tài khoản giao dịch: tên server và số login MT5 nằm ở cuối thẻ. Hãy chép đúng từng ký tự, vì các server có tên gần giống nhau là các máy chủ khác nhau."
+  },
+  {
+   "q": "Vì sao MT5 báo không tìm thấy server Exness?",
+   "a": "Thường do tìm sai tên server, tài khoản là MT4 nhưng đăng nhập MT5, ứng dụng MT5 đã cũ hoặc mạng không tới được máy chủ của sàn. Hãy sửa tên server và nền tảng trước, cập nhật MT5, rồi mới xét tới kết nối mạng."
+  },
+  {
+   "q": "Có cần dùng VPN để tìm server Exness không?",
+   "a": "Không phải lúc nào cũng cần. Chỉ khi mạng đang dùng chặn đường tới máy chủ của sàn, nhiều người mới dùng VPN hoặc đổi DNS. Nếu dùng, hãy chọn dịch vụ uy tín, không cài ứng dụng lạ và không nhập mật khẩu giao dịch vào app hay link không chính thức."
+  },
+  {
+   "q": "Làm hết các bước mà vẫn không thấy server thì sao?",
+   "a": "Liên hệ bộ phận hỗ trợ của Exness trong Personal Area, gửi số tài khoản và tên server ghi trên thẻ tài khoản để được kiểm tra. Đồng thời kiểm tra tài khoản đang dùng đúng nền tảng MT5."
+  }
+ ],
+ "related": [
+  "vao-cac-san-bang-1-1-1-1",
+  "cai-mt5-tren-vps",
+  "vps-forex-la-gi-cach-dung-vps-mt5"
+ ],
+ "alternates": {
+  "vi": "/vi/khong-tim-thay-server-exness-mt5"
+ },
+ "blocks": [
+  "broker-cta",
+  "faq",
+  "top-brokers"
+ ],
+ "source": "https://backcom.io/vi/khong-tim-thay-server-exness-mt5",
+ "listReadingMinutes": 5,
+ "images": [
+  "/assets/img/posts/media/2026/11/khong-tim-thay-server-exness-mt5-4-nguyen-nhan-may-chu.webp",
+  "/assets/img/posts/uploads/2026/01/exness.webp",
+  "/assets/img/posts/uploads/2025/12/xm.webp",
+  "/assets/img/posts/uploads/2025/05/hfm.webp",
+  "/assets/img/posts/uploads/2026/03/idQAXq_VIl_logos.webp",
+  "/assets/img/posts/uploads/2026/08/ICMarkets.webp",
+  "/assets/img/posts/uploads/2026/04/vtmarkets.webp",
+  "/assets/img/posts/uploads/2026/04/ec-markets.webp",
+  "/assets/img/posts/uploads/2025/12/ultima.webp"
+ ],
+ "rating": {
+  "score": 5,
+  "count": 1
+ }
+}

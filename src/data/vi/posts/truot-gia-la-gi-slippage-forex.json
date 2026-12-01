@@ -1,0 +1,214 @@
+{
+ "slug": "truot-gia-la-gi-slippage-forex",
+ "lang": "vi",
+ "url": "/vi/truot-gia-la-gi-slippage-forex",
+ "title": "Trượt Giá Là Gì? Slippage Trong Forex, Chi Phí Mỗi Lot Và 6 Cách Hạn Chế",
+ "seoTitle": "Trượt Giá Là Gì? Slippage Trong Forex Và 6 Cách Hạn Chế",
+ "description": "Trượt giá là gì? Hiểu slippage trong forex, trượt giá dương và âm, quy ra USD/lot cạnh spread, commission, hoàn phí và 6 cách hạn chế trượt giá.",
+ "excerpt": "Lệnh khớp lệch giá đặt vì độ trễ, tin mạnh, thanh khoản mỏng hoặc gap. Bài giải thích…",
+ "category": "kien-thuc",
+ "categoryName": "Kiến Thức Cơ Bản",
+ "categories": [
+  "kien-thuc",
+  "forex"
+ ],
+ "tags": [
+  "Forex"
+ ],
+ "author": "bermouth",
+ "reviewer": "",
+ "published": "2026-10-20",
+ "updated": "2026-10-19",
+ "publishedAt": "2026-10-20T00:00:00+00:00",
+ "updatedAt": "2026-10-19T06:04:37+00:00",
+ "readingMinutes": 13,
+ "cover": "/assets/img/posts/uploads/2026/10/truot-gia-la-gi-thumbnail.webp",
+ "coverAlt": "Trượt giá là gì: slippage trong forex, chi phí mỗi lot và 6 cách hạn chế",
+ "coverCard": "/assets/img/posts/uploads/2026/10/truot-gia-la-gi-thumbnail-768x432.webp",
+ "summaryLabel": "Tóm tắt",
+ "summary": "Lệnh khớp lệch giá đặt vì độ trễ, tin mạnh, thanh khoản mỏng hoặc gap. Bài giải thích chế độ khớp lệnh trên MT5, vì sao Deviation chỉ có tác dụng ở Instant Execution, quy trượt giá ra USD mỗi lot qua ví dụ 10 lot vàng và 6 cách hạn chế kèm điều kiện áp dụng.",
+ "toc": [
+  {
+   "id": "truot_gia_la_gi_gia_dat_gia_khop_va_slippage_trong_forex",
+   "text": "Trượt Giá Là Gì? Giá Đặt, Giá Khớp Và Slippage Trong Forex",
+   "level": 2
+  },
+  {
+   "id": "slippage_la_gi_va_khac_spread_gian_o_dau",
+   "text": "Slippage Là Gì Và Khác Spread Giãn Ở Đâu",
+   "level": 3
+  },
+  {
+   "id": "truot_gia_duong_va_am_vi_sao_hai_chieu_deu_phai_xay_ra",
+   "text": "Trượt Giá Dương Và Âm: Vì Sao Hai Chiều Đều Phải Xảy Ra",
+   "level": 3
+  },
+  {
+   "id": "vi_sao_lenh_bi_truot_gia_do_tre_tin_manh_thanh_khoan_va_khoi_luong",
+   "text": "Vì Sao Lệnh Bị Trượt Giá: Độ Trễ, Tin Mạnh, Thanh Khoản Và Khối Lượng",
+   "level": 2
+  },
+  {
+   "id": "truot_gia_khi_ra_tin_spread_gian_va_gia_khop_cung_bat_loi",
+   "text": "Trượt Giá Khi Ra Tin: Spread Giãn Và Giá Khớp Cùng Bất Lợi",
+   "level": 3
+  },
+  {
+   "id": "lenh_nao_de_bi_truot_gia_che_do_khop_lenh_va_tung_loai_lenh",
+   "text": "Lệnh Nào Dễ Bị Trượt Giá? Chế Độ Khớp Lệnh Và Từng Loại Lệnh",
+   "level": 2
+  },
+  {
+   "id": "instant_execution_va_market_execution_requote_hay_truot_gia",
+   "text": "Instant Execution Và Market Execution: Requote Hay Trượt Giá",
+   "level": 3
+  },
+  {
+   "id": "lenh_stop_stop_loss_va_limit_theo_metaquotes_va_chinh_sach_san",
+   "text": "Lệnh Stop, Stop Loss Và Limit Theo MetaQuotes Và Chính Sách Sàn",
+   "level": 3
+  },
+  {
+   "id": "gap_cuoi_tuan_khien_stop_loss_khop_vuot_muc_dat",
+   "text": "Gap Cuối Tuần Khiến Stop Loss Khớp Vượt Mức Đặt",
+   "level": 3
+  },
+  {
+   "id": "truot_gia_anh_huong_chi_phi_that_ra_sao_vi_du_10_lot_vang",
+   "text": "Trượt Giá Ảnh Hưởng Chi Phí Thật Ra Sao: Ví Dụ 10 Lot Vàng",
+   "level": 2
+  },
+  {
+   "id": "truot_bao_nhieu_thi_xoa_het_hoan_phi_moi_lot",
+   "text": "Trượt Bao Nhiêu Thì Xóa Hết Hoàn Phí Mỗi Lot",
+   "level": 3
+  },
+  {
+   "id": "6_cach_han_che_truot_gia_va_dieu_kien_de_moi_cach_co_tac_dung",
+   "text": "6 Cách Hạn Chế Trượt Giá Và Điều Kiện Để Mỗi Cách Có Tác Dụng",
+   "level": 2
+  },
+  {
+   "id": "tranh_vai_phut_quanh_tin_manh_gio_rollover_va_luc_mo_cua_tuan",
+   "text": "Tránh Vài Phút Quanh Tin Mạnh, Giờ Rollover Và Lúc Mở Cửa Tuần",
+   "level": 3
+  },
+  {
+   "id": "dung_lenh_limit_khi_khong_can_vao_lenh_ngay",
+   "text": "Dùng Lệnh Limit Khi Không Cần Vào Lệnh Ngay",
+   "level": 3
+  },
+  {
+   "id": "dat_deviation_chi_khi_ma_chay_instant_execution",
+   "text": "Đặt Deviation Chỉ Khi Mã Chạy Instant Execution",
+   "level": 3
+  },
+  {
+   "id": "dung_vps_gan_may_chu_san_de_giam_do_tre",
+   "text": "Dùng VPS Gần Máy Chủ Sàn Để Giảm Độ Trễ",
+   "level": 3
+  },
+  {
+   "id": "chon_gio_thanh_khoan_cao_va_hieu_dung_loai_tai_khoan",
+   "text": "Chọn Giờ Thanh Khoản Cao Và Hiểu Đúng Loại Tài Khoản",
+   "level": 3
+  },
+  {
+   "id": "giam_khoi_luong_va_ra_lenh_cho_truoc_tin_truoc_cuoi_tuan",
+   "text": "Giảm Khối Lượng Và Rà Lệnh Chờ Trước Tin, Trước Cuối Tuần",
+   "level": 3
+  },
+  {
+   "id": "cau_hoi_thuong_gap_ve_truot_gia",
+   "text": "Câu Hỏi Thường Gặp Về Trượt Giá",
+   "level": 2
+  },
+  {
+   "id": "co_san_forex_khong_bi_truot_gia_khong",
+   "text": "Có Sàn Forex Không Bị Trượt Giá Không?",
+   "level": 3
+  },
+  {
+   "id": "lam_sao_biet_lenh_bi_truot_bao_nhieu_tren_mt4_mt5",
+   "text": "Làm Sao Biết Lệnh Bị Trượt Bao Nhiêu Trên MT4, MT5?",
+   "level": 3
+  },
+  {
+   "id": "vi_sao_take_profit_doi_khi_khop_tot_hon_muc_dat",
+   "text": "Vì Sao Take Profit Đôi Khi Khớp Tốt Hơn Mức Đặt?",
+   "level": 3
+  },
+  {
+   "id": "truot_gia_co_phai_la_mot_khoan_phi_san_thu_khong",
+   "text": "Trượt Giá Có Phải Là Một Khoản Phí Sàn Thu Không?",
+   "level": 3
+  },
+  {
+   "id": "requote_co_phai_la_truot_gia_khong",
+   "text": "Requote Có Phải Là Trượt Giá Không?",
+   "level": 3
+  },
+  {
+   "id": "ket_luan",
+   "text": "Kết Luận",
+   "level": 2
+  }
+ ],
+ "html": "<p>Trader bấm Buy vàng khi Ask hiển thị 4.200,30 nhưng lệnh khớp ở 4.200,60. Vậy <strong>trượt giá là gì</strong> trong giao dịch forex và CFD? Đó là <strong>slippage trong forex</strong>: chênh lệch giữa giá yêu cầu và giá khớp, không phải lỗi hiển thị.</p>\n<p>Trong bài viết này, BackComTrader sẽ giải thích <strong>slippage là gì</strong>, vì sao có <strong>trượt giá dương và âm</strong>, chế độ nào dẫn đến requote, rồi quy khoản chênh ra USD mỗi lot vàng. Trader cũng sẽ thấy sáu <strong>cách hạn chế trượt giá</strong> cùng điều kiện áp dụng.</p>\n<h2 id=\"truot_gia_la_gi_gia_dat_gia_khop_va_slippage_trong_forex\">Trượt Giá Là Gì? Giá Đặt, Giá Khớp Và Slippage Trong Forex</h2>\n<figure><img width=\"1024\" height=\"576\" src=\"/assets/img/posts/uploads/2026/10/truot-gia-la-gi-gia-yeu-cau-gia-khop-1024x576.webp\" alt=\"Trượt giá là gì trong forex: lệnh Buy yêu cầu 4.200,30 khớp 4.200,60 là trượt âm 0,30, khớp 4.200,20 là trượt dương 0,10 USD/oz\" loading=\"lazy\" decoding=\"async\"><figcaption>Trượt Giá Là Gì? Giá Đặt, Giá Khớp Và Slippage Trong Forex</figcaption></figure>\n<p><strong>Trượt giá là gì</strong> trong giao dịch forex và CFD? Đó là chênh lệch giữa giá trader yêu cầu khi gửi lệnh và giá khớp thực tế. Chênh lệch có thể bất lợi, có lợi hoặc bằng không vì giá thay đổi trong khoảng trễ từ lúc báo giá đến khi khớp lệnh.</p>\n<p>Trong kinh tế, “trượt giá” còn chỉ lạm phát hoặc hệ số bù trượt giá lương hưu. Ở đây, trader chỉ cần phân biệt giá yêu cầu với giá khớp để hiểu trượt giá là gì khi giao dịch.</p>\n<h3 id=\"slippage_la_gi_va_khac_spread_gian_o_dau\">Slippage Là Gì Và Khác Spread Giãn Ở Đâu</h3>\n<p>NFA giải thích slippage là gì qua khoảng thời gian lệnh đi từ trader đến hệ thống sàn: giá ở hai thời điểm có thể khác nhau. Theo MetaQuotes, Buy khớp theo Ask, Sell khớp theo Bid. Ba khoản cần được tách riêng khi đọc giá khớp:</p>\n<ul><li><strong>Spread:</strong> Đây là khoảng Ask trừ Bid tại một thời điểm, được giải thích thêm trong bài <a href=\"/vi/spread-la-gi-trong-forex\">spread là gì trong forex</a>.</li><li><strong>Trượt giá:</strong> Đây là chênh lệch giữa giá khớp và giá yêu cầu, chỉ biết chắc sau khi lệnh được khớp.</li><li><strong>Khi ra tin:</strong> Spread có thể giãn trước lúc đặt lệnh, rồi giá khớp tiếp tục lệch khỏi Ask hoặc Bid đã thấy.</li></ul>\n<h3 id=\"truot_gia_duong_va_am_vi_sao_hai_chieu_deu_phai_xay_ra\">Trượt Giá Dương Và Âm: Vì Sao Hai Chiều Đều Phải Xảy Ra</h3>\n<p><strong>Trượt giá dương và âm</strong> được xác định theo lợi ích của trader. Chiều có lợi hoặc bất lợi thay đổi theo loại lệnh:</p>\n<figure><div data-block=\"table\"><table><thead><tr><th data-align=\"left\">Chiều lệnh</th><th data-align=\"left\">Trượt giá âm (bất lợi)</th><th data-align=\"left\">Trượt giá dương (có lợi)</th></tr></thead><tbody><tr><td data-align=\"left\">Mở Buy, so với Ask</td><td data-align=\"left\">Khớp cao hơn giá yêu cầu</td><td data-align=\"left\">Khớp thấp hơn giá yêu cầu</td></tr><tr><td data-align=\"left\">Mở Sell, so với Bid</td><td data-align=\"left\">Khớp thấp hơn giá yêu cầu</td><td data-align=\"left\">Khớp cao hơn giá yêu cầu</td></tr><tr><td data-align=\"left\">Đóng Buy bằng SL hoặc TP</td><td data-align=\"left\">Khớp thấp hơn mức đặt</td><td data-align=\"left\">Khớp cao hơn mức đặt</td></tr></tbody></table>\n</div>\n</figure>\n<p>Ví dụ giả định, Buy XAUUSD yêu cầu 4.200,30 và khớp 4.200,60 là trượt âm 0,30 USD/oz. Nếu khớp 4.200,20, lệnh được trượt dương 0,10 USD/oz.</p>\n<p>NFA yêu cầu thành viên forex tại Mỹ áp dụng tham số trượt giá như nhau dù giá đi theo hướng nào. Ngày 18/09/2013, CFTC buộc FXDD trả tổng <strong>2,74 triệu USD</strong> trong vụ trượt giá bất đối xứng với khách hàng. ESMA cũng xem việc giới hạn trượt dương là vấn đề liên quan nghĩa vụ khớp lệnh tốt nhất.</p>\n<p>Tham khảo trực tiếp: <a href=\"https://www.nfa.futures.org/rulebooksql/rules.aspx?Section=9&amp;RuleID=9064\" target=\"_blank\" rel=\"noopener noreferrer\">Interpretive Notice 9064 của NFA về trượt giá trong giao dịch forex</a>.</p>\n<p>Quy định Mỹ và EU không tự động áp cho mọi pháp nhân.</p>\n<h2 id=\"vi_sao_lenh_bi_truot_gia_do_tre_tin_manh_thanh_khoan_va_khoi_luong\">Vì Sao Lệnh Bị Trượt Giá: Độ Trễ, Tin Mạnh, Thanh Khoản Và Khối Lượng</h2>\n<figure><img width=\"1024\" height=\"576\" src=\"/assets/img/posts/uploads/2026/10/nguyen-nhan-truot-gia-forex-1024x576.webp\" alt=\"Trượt giá là gì và vì sao xảy ra: độ trễ kết nối, tin mạnh, thanh khoản thấp và khối lượng lớn\" loading=\"lazy\" decoding=\"async\"><figcaption>Vì Sao Lệnh Bị Trượt Giá: Độ Trễ, Tin Mạnh, Thanh Khoản Và Khối Lượng</figcaption></figure>\n<p>Gốc của slippage trong forex là khoảng trễ giữa lúc nhận báo giá và lúc khớp lệnh. Bốn yếu tố sau làm độ trễ dài hơn hoặc giá đi xa hơn:</p>\n<ul><li><strong>Độ trễ kết nối:</strong> Mạng chậm, chập chờn hoặc máy trader ở xa máy chủ khiến lệnh tới hệ thống muộn hơn.</li><li><strong>Tin mạnh:</strong> Quanh NFP, CPI và FOMC, giá có thể chạy nhanh cùng lúc spread giãn.</li><li><strong>Thanh khoản thấp:</strong> Ít lệnh đối ứng ở giá đang thấy làm sàn phải tìm mức khác, thường quanh rollover, ngày lễ và lúc mở cửa tuần.</li><li><strong>Khối lượng lớn:</strong> Lệnh vượt khối lượng ở giá tốt nhất có thể khớp qua nhiều mức, khiến giá bình quân lệch mức đầu tiên.</li></ul>\n<h3 id=\"truot_gia_khi_ra_tin_spread_gian_va_gia_khop_cung_bat_loi\">Trượt Giá Khi Ra Tin: Spread Giãn Và Giá Khớp Cùng Bất Lợi</h3>\n<p>Với lệnh Buy, Ask trước lúc đặt có thể đã tăng do spread giãn, rồi giá khớp còn cao hơn Ask ấy.</p>\n<p>Trader dự định giao dịch phút công bố CPI nên có checklist riêng trong bài <a href=\"/vi/huong-dan-trade-tin-cpi\">hướng dẫn trade tin CPI</a>.</p>\n<h2 id=\"lenh_nao_de_bi_truot_gia_che_do_khop_lenh_va_tung_loai_lenh\">Lệnh Nào Dễ Bị Trượt Giá? Chế Độ Khớp Lệnh Và Từng Loại Lệnh</h2>\n<figure><img width=\"1024\" height=\"576\" src=\"/assets/img/posts/uploads/2026/10/che-do-khop-lenh-va-truot-gia-1024x576.webp\" alt=\"Trượt giá là gì theo chế độ khớp lệnh: Instant Execution có Deviation và requote, Market Execution không có ô Deviation và có thể trượt hai chiều\" loading=\"lazy\" decoding=\"async\"><figcaption>Lệnh Nào Dễ Bị Trượt Giá? Chế Độ Khớp Lệnh Và Từng Loại Lệnh</figcaption></figure>\n<p>MetaQuotes cho biết MT5 có bốn chế độ, MT4 có ba và sàn chọn chế độ cho từng mã. Trader nhấp chuột phải mã trong Market Watch, chọn Specification rồi xem dòng Execution.</p>\n<h3 id=\"instant_execution_va_market_execution_requote_hay_truot_gia\">Instant Execution Và Market Execution: Requote Hay Trượt Giá</h3>\n<p>Theo MetaQuotes, điều kiện chấp nhận giá khác nhau giữa bốn chế độ:</p>\n<figure><div data-block=\"table\"><table><thead><tr><th data-align=\"left\">Chế độ khớp</th><th data-align=\"left\">Cách khớp</th><th data-align=\"left\">Requote</th><th data-align=\"left\">Deviation</th><th data-align=\"left\">Khi giá đổi lúc gửi lệnh</th></tr></thead><tbody><tr><td data-align=\"left\">Instant Execution</td><td data-align=\"left\">Theo giá gửi kèm lệnh</td><td data-align=\"left\">Có thể có</td><td data-align=\"left\">Có</td><td data-align=\"left\">Trong giới hạn thì khớp giá mới</td></tr><tr><td data-align=\"left\">Request Execution</td><td data-align=\"left\">Hỏi giá, trader xác nhận</td><td data-align=\"left\">Giá báo giữ vài giây</td><td data-align=\"left\">Có trường trong yêu cầu MQL5</td><td data-align=\"left\">Trader chấp nhận hoặc từ chối</td></tr><tr><td data-align=\"left\">Market Execution</td><td data-align=\"left\">Sàn quyết giá khớp</td><td data-align=\"left\">Không</td><td data-align=\"left\">Không có ô đặt</td><td data-align=\"left\">Có thể trượt hai chiều</td></tr><tr><td data-align=\"left\">Exchange Execution</td><td data-align=\"left\">Theo lệnh đối ứng trên sàn</td><td data-align=\"left\">Không</td><td data-align=\"left\">Không</td><td data-align=\"left\">Khớp theo giá đang có</td></tr></tbody></table>\n</div>\n</figure>\n<p>Tham khảo trực tiếp: <a href=\"https://www.metatrader5.com/en/terminal/help/trading/general_concept#execution_type\" target=\"_blank\" rel=\"noopener noreferrer\">mô tả bốn chế độ khớp lệnh trong trợ giúp MetaTrader 5</a>.</p>\n<h3 id=\"lenh_stop_stop_loss_va_limit_theo_metaquotes_va_chinh_sach_san\">Lệnh Stop, Stop Loss Và Limit Theo MetaQuotes Và Chính Sách Sàn</h3>\n<ul><li><strong>Lệnh thị trường và lệnh Stop:</strong> Stop được kích hoạt để khớp khi chạm điều kiện nhưng không bảo đảm đúng giá đặt.</li><li><strong>Stop Loss:</strong> Khi kích hoạt, SL trở thành lệnh thị trường và lấy giá có sẵn tiếp theo.</li><li><strong>Lệnh Limit:</strong> Theo MetaQuotes, Limit khớp bằng hoặc tốt hơn giá đặt nhưng có thể không khớp. Chính sách IC Markets Global lại ghi Limit có thể trượt dương, trượt âm hoặc không trượt.</li></ul>\n<p>Tham khảo trực tiếp: <a href=\"https://cdn.icmarkets.com/uploads/FSA/Order_Execution_Policy_FSA.pdf\" target=\"_blank\" rel=\"noopener noreferrer\">chính sách khớp lệnh của IC Markets Global</a>. Cách đặt từng lệnh có trong bài <a href=\"/vi/cac-loai-lenh-trong-forex-lenh-cho\">các loại lệnh trong forex</a>.</p>\n<h3 id=\"gap_cuoi_tuan_khien_stop_loss_khop_vuot_muc_dat\">Gap Cuối Tuần Khiến Stop Loss Khớp Vượt Mức Đặt</h3>\n<p>Giả sử trader Sell <strong>0,10 lot XAUUSD</strong>, đặt SL <strong>4.210,00</strong>. Thị trường đóng quanh 4.200,00 rồi mở lại với Ask <strong>4.215,00</strong>. Nếu lệnh đóng quanh 4.215,00, khoản trượt là <strong>5,00 USD/oz × 100 oz × 0,10 lot = 50 USD</strong>.</p>\n<p><strong>Cảnh báo:</strong> Stop Loss <a href=\"/vi/gap-gia-la-gi-gap-dau-tuan\">không bảo vệ trước gap</a> nếu thị trường không giao dịch ở mức SL.</p>\n<h2 id=\"truot_gia_anh_huong_chi_phi_that_ra_sao_vi_du_10_lot_vang\">Trượt Giá Ảnh Hưởng Chi Phí Thật Ra Sao: Ví Dụ 10 Lot Vàng</h2>\n<figure><img width=\"1024\" height=\"576\" src=\"/assets/img/posts/uploads/2026/10/chi-phi-truot-gia-10-lot-vang-1024x576.webp\" alt=\"Trượt giá là gì trong chi phí thật: 10 lot vàng giả định tốn 150 USD khi khớp đúng giá, 450 USD khi trượt âm 0,30 và 750 USD khi ra tin\" loading=\"lazy\" decoding=\"async\"><figcaption>Trượt Giá Ảnh Hưởng Chi Phí Thật Ra Sao: Ví Dụ 10 Lot Vàng</figcaption></figure>\n<p>Để đo tác động của slippage trong forex, trader cần quy chênh lệch thành tiền. Với XAUUSD 100 oz/lot, mỗi 0,01 USD/oz trượt tương ứng 1 USD/lot.</p>\n<blockquote><p data-align=\"center\"><strong>Trượt giá (USD) = Chênh lệch giá khớp (USD/oz) × 100 oz × Số lot</strong></p>\n</blockquote>\n<p>Lấy tài khoản IC Markets Raw Spread để minh họa: mức hoàn vàng <strong>2 USD/lot</strong> theo trang hoàn phí ngày 19/10/2026 và commission 7 USD/lot khứ hồi theo bảng thông số IC Markets Global. Giả định Bid 4.200,20, Ask 4.200,30, tức spread 0,10 USD/oz hay 10 USD/lot. Giá, spread và mức trượt đều <strong>giả định</strong>, không phải dữ liệu khớp lệnh của sàn.</p>\n<blockquote><p data-align=\"center\"><strong>Chi phí mỗi lot = Spread + Commission khứ hồi + Trượt giá − Hoàn phí</strong></p>\n</blockquote>\n<figure><div data-block=\"table\"><table><thead><tr><th data-align=\"left\">Kịch bản (10 lot XAUUSD Buy)</th><th data-align=\"center\">Spread</th><th data-align=\"center\">Commission</th><th data-align=\"center\">Trượt giá</th><th data-align=\"center\">Hoàn phí</th><th data-align=\"center\">Chi phí ròng/lot</th><th data-align=\"center\">Tổng 10 lot</th></tr></thead><tbody><tr><td data-align=\"left\">Thanh khoản tốt, khớp đúng 4.200,30</td><td data-align=\"center\">10</td><td data-align=\"center\">7</td><td data-align=\"center\">0</td><td data-align=\"center\">−2</td><td data-align=\"center\">15</td><td data-align=\"center\">150</td></tr><tr><td data-align=\"left\">Khớp 4.200,60, trượt âm 0,30</td><td data-align=\"center\">10</td><td data-align=\"center\">7</td><td data-align=\"center\">30</td><td data-align=\"center\">−2</td><td data-align=\"center\">45</td><td data-align=\"center\">450</td></tr><tr><td data-align=\"left\">Ra tin: spread 0,40 và trượt âm 0,30</td><td data-align=\"center\">40</td><td data-align=\"center\">7</td><td data-align=\"center\">30</td><td data-align=\"center\">−2</td><td data-align=\"center\">75</td><td data-align=\"center\">750</td></tr><tr><td data-align=\"left\">Khớp 4.200,20, trượt dương 0,10</td><td data-align=\"center\">10</td><td data-align=\"center\">7</td><td data-align=\"center\">−10</td><td data-align=\"center\">−2</td><td data-align=\"center\">5</td><td data-align=\"center\">50</td></tr></tbody></table>\n</div>\n</figure>\n<p><strong>Mức hoàn 2 USD/lot tham chiếu trang hoàn phí IC Markets ngày 19/10/2026. Commission tham chiếu bảng thông số kim loại của IC Markets Global. Giá, spread và mức trượt là giả định, không dùng để xếp hạng sàn.</strong></p>\n<p><strong>Lưu ý:</strong> Spread và trượt giá đã phản ánh trong giá khớp, nên cũng nằm trong lãi hoặc lỗ trên MT5. Công thức dùng để phân tích chi phí, không trừ thêm hai khoản khỏi Profit.</p>\n<ul><li><strong>Trượt âm 0,30 USD/oz:</strong> Riêng tiền trượt của 10 lot là 300 USD, khiến chi phí ròng tăng gấp 3 từ 15 lên 45 USD/lot.</li></ul>\n<h3 id=\"truot_bao_nhieu_thi_xoa_het_hoan_phi_moi_lot\">Trượt Bao Nhiêu Thì Xóa Hết Hoàn Phí Mỗi Lot</h3>\n<p>Với quy mô vàng trong ví dụ, <strong>0,02 USD/oz</strong> trượt âm đã bằng toàn bộ <strong>2 USD/lot</strong> hoàn phí. Nếu trượt 0,30 USD/oz, khoản phát sinh là <strong>30 USD/lot</strong>, gấp <strong>15 lần</strong> mức hoàn và lớn hơn spread cộng commission <strong>17 USD/lot</strong> lúc thanh khoản tốt.</p>\n<p>Trader <a href=\"/vi/scalping-la-gi-giao-dich-luot-song\">scalping</a> vào nhiều lệnh nên ghi riêng khoản trượt mỗi lần khớp, thay vì dùng mức hoàn để ước lượng tổng chi phí.</p>\n<h2 id=\"6_cach_han_che_truot_gia_va_dieu_kien_de_moi_cach_co_tac_dung\">6 Cách Hạn Chế Trượt Giá Và Điều Kiện Để Mỗi Cách Có Tác Dụng</h2>\n<p>Có sáu <strong>cách hạn chế trượt giá</strong>, mỗi cách xử lý một nguyên nhân riêng.</p>\n<h3 id=\"tranh_vai_phut_quanh_tin_manh_gio_rollover_va_luc_mo_cua_tuan\">Tránh Vài Phút Quanh Tin Mạnh, Giờ Rollover Và Lúc Mở Cửa Tuần</h3>\n<p>NFP và CPI của Mỹ thường công bố lúc <strong>19:30 giờ Việt Nam</strong> khi Mỹ dùng giờ mùa hè, chuyển thành <strong>20:30</strong> sau ngày 01/11/2026. Rollover lúc 00:00 giờ máy chủ GMT+3 tương ứng 04:00 giờ Việt Nam, hoặc 05:00 khi dùng GMT+2.</p>\n<ul><li><strong>Hiệu quả khi:</strong> Trader tự chọn giờ vào lệnh và thường trượt quanh tin hoặc giờ thanh khoản mỏng.</li><li><strong>Giới hạn:</strong> Cách này không bảo vệ vị thế và lệnh chờ đã nằm sẵn trên thị trường.</li></ul>\n<h3 id=\"dung_lenh_limit_khi_khong_can_vao_lenh_ngay\">Dùng Lệnh Limit Khi Không Cần Vào Lệnh Ngay</h3>\n<p>Theo MetaQuotes, Limit nhằm khớp bằng hoặc tốt hơn mức đặt. Stop Limit trên MT5 giúp giới hạn giá sau khi điều kiện stop được kích hoạt.</p>\n<ul><li><strong>Hiệu quả khi:</strong> Trader có vùng giá rõ và chấp nhận bỏ lỡ lệnh nếu giá không quay lại.</li><li><strong>Giới hạn:</strong> Lệnh có thể không khớp, còn Stop Loss vẫn có thể trượt.</li></ul>\n<h3 id=\"dat_deviation_chi_khi_ma_chay_instant_execution\">Đặt Deviation Chỉ Khi Mã Chạy Instant Execution</h3>\n<p><strong>Deviation</strong> là độ lệch tối đa trader chấp nhận trong Instant Execution. Với vàng báo hai chữ số thập phân, <strong>30 point = 0,30 USD/oz</strong>, còn báo ba chữ số thì <strong>30 point = 0,030 USD/oz</strong>. Trong ví dụ giả định hai chữ số, giá đổi bất lợi <strong>0,20 USD/oz</strong> vẫn khớp và tốn thêm <strong>20 USD/lot</strong>. Giá đổi <strong>0,45 USD/oz</strong> thì bị requote.</p>\n<blockquote><p>Trên mã chạy Market Execution, chỉnh Deviation không chặn được trượt giá.</p>\n</blockquote>\n<p>Trợ giúp MT4 ghi Deviation chỉ dùng ở Instant Execution. Tài liệu MQL5 cho thấy yêu cầu Market Execution không gửi trường giá và deviation.</p>\n<ul><li><strong>Hiệu quả khi:</strong> Specification ghi Instant Execution và trader chấp nhận nguy cơ requote hoặc lỡ lệnh.</li><li><strong>Giới hạn:</strong> Deviation quá nhỏ dễ gây requote, còn quá lớn cho phép khớp xa giá yêu cầu.</li></ul>\n<p>Tham khảo trực tiếp: <a href=\"https://www.metatrader5.com/en/terminal/help/trading/performing_deals#deviation\" target=\"_blank\" rel=\"noopener noreferrer\">cách MetaTrader 5 xử lý Deviation và requote</a>.</p>\n<h3 id=\"dung_vps_gan_may_chu_san_de_giam_do_tre\">Dùng VPS Gần Máy Chủ Sàn Để Giảm Độ Trễ</h3>\n<p>MetaQuotes tự công bố kết nối máy tính tại nhà có thể trễ từ <strong>100 ms</strong>, còn VPS của hãng khoảng <strong>0–5 ms</strong>. Bài <a href=\"/vi/vps-forex-la-gi-cach-dung-vps-mt5\">VPS forex là gì</a> giải thích cách dùng trên MT5.</p>\n<ul><li><strong>Hiệu quả khi:</strong> Trader chạy EA, gửi nhiều lệnh hoặc có mạng nhà không ổn định.</li><li><strong>Giới hạn:</strong> VPS chỉ giảm độ trễ kết nối, không tạo thanh khoản và không chống gap.</li></ul>\n<h3 id=\"chon_gio_thanh_khoan_cao_va_hieu_dung_loai_tai_khoan\">Chọn Giờ Thanh Khoản Cao Và Hiểu Đúng Loại Tài Khoản</h3>\n<p>Khung London chồng lấn New York vào khoảng 19:00–23:00 giờ Việt Nam khi Mỹ dùng giờ mùa hè, hoặc 20:00–00:00 vào mùa đông. Raw/ECN có spread hẹp hơn kèm commission, nhưng spread hẹp không đồng nghĩa với trượt giá ít hơn. Trader nên kiểm Execution và đọc thêm <a href=\"/vi/tai-khoan-ecn-la-gi\">tài khoản ECN là gì</a>.</p>\n<ul><li><strong>Hiệu quả khi:</strong> Vấn đề là spread rộng và ít lệnh đối ứng ngoài giờ cao điểm.</li><li><strong>Giới hạn:</strong> Giờ thanh khoản cao vẫn có tin mạnh, còn spread hẹp không xóa trượt giá.</li></ul>\n<h3 id=\"giam_khoi_luong_va_ra_lenh_cho_truoc_tin_truoc_cuoi_tuan\">Giảm Khối Lượng Và Rà Lệnh Chờ Trước Tin, Trước Cuối Tuần</h3>\n<p>Trước tin hoặc cuối tuần, trader nên rà vị thế và lệnh chờ, rồi cân nhắc giảm lot nếu buộc phải giữ lệnh.</p>\n<ul><li><strong>Hiệu quả khi:</strong> Lệnh lớn so với thanh khoản hoặc vị thế phải đi qua giai đoạn dễ có gap.</li><li><strong>Giới hạn:</strong> Giảm lot làm nhỏ số USD bị trượt, không làm giảm mức trượt USD/oz.</li></ul>\n<h2 id=\"cau_hoi_thuong_gap_ve_truot_gia\">Câu Hỏi Thường Gặp Về Trượt Giá</h2>\n<div data-block=\"faq\"><details open><summary><h3 id=\"co_san_forex_khong_bi_truot_gia_khong\">Có Sàn Forex Không Bị Trượt Giá Không?</h3>\n</summary><div data-role=\"answer\"><p><strong>Không có bảo đảm chung như vậy.</strong> NFA Notice 9053 chỉ cho phép quảng cáo “no-slippage” nếu chứng minh mọi lệnh của mọi khách đều khớp đúng giá báo. Khi thấy lời quảng cáo sàn forex không bị trượt giá, trader nên đọc chính sách khớp lệnh và phạm vi áp dụng của pháp nhân mở tài khoản.</p>\n</div>\n</details>\n<details><summary><h3 id=\"lam_sao_biet_lenh_bi_truot_bao_nhieu_tren_mt4_mt5\">Làm Sao Biết Lệnh Bị Trượt Bao Nhiêu Trên MT4, MT5?</h3>\n</summary><div data-role=\"answer\"><p><strong>Hãy so giá khớp với giá yêu cầu lúc gửi lệnh.</strong> History/Account History cho biết giá khớp, còn Journal giúp đối chiếu thời điểm xử lý. Với Buy, lấy Ask làm mốc. Với Sell, lấy Bid. Trader nên ghi chênh lệch sau mỗi lệnh, vì biểu đồ nhìn lại không lưu đúng báo giá lúc bấm.</p>\n</div>\n</details>\n<details><summary><h3 id=\"vi_sao_take_profit_doi_khi_khop_tot_hon_muc_dat\">Vì Sao Take Profit Đôi Khi Khớp Tốt Hơn Mức Đặt?</h3>\n</summary><div data-role=\"answer\"><p><strong>Đó có thể là trượt giá dương.</strong> Help Center Ultima nêu ví dụ lệnh Buy EURUSD một lot đặt TP 1,07260 nhưng khớp 1,07265, tăng thêm 5 USD. SL đặt 1,07260 mà khớp 1,07255 sẽ mất thêm <strong>5 USD</strong>. Trader nên ghi cả trượt giá dương và âm để đánh giá lệnh.</p>\n</div>\n</details>\n<details><summary><h3 id=\"truot_gia_co_phai_la_mot_khoan_phi_san_thu_khong\">Trượt Giá Có Phải Là Một Khoản Phí Sàn Thu Không?</h3>\n</summary><div data-role=\"answer\"><p><strong>Không, đây không phải dòng phí riêng như commission.</strong> Khoản chênh đã nằm trong giá khớp và tác động đến lãi hoặc lỗ. Vì vậy, báo cáo phí không thể hiện đủ chi phí giao dịch. Trader cần tự đối chiếu giá yêu cầu với giá khớp khi so các loại tài khoản.</p>\n</div>\n</details>\n<details><summary><h3 id=\"requote_co_phai_la_truot_gia_khong\">Requote Có Phải Là Trượt Giá Không?</h3>\n</summary><div data-role=\"answer\"><p><strong>Không hẳn.</strong> Requote là lúc lệnh chưa khớp và sàn đưa giá mới để trader xác nhận trong Instant Execution. Request Execution cũng có bước xác nhận giá. Trượt giá nghĩa là lệnh đã khớp lệch giá yêu cầu. Market Execution không requote, nên trader cần xem dòng Execution để phân biệt.</p>\n</div>\n</details>\n</div>\n<h2 id=\"ket_luan\">Kết Luận</h2>\n<p>Hiểu <strong>trượt giá là gì</strong> giúp trader đọc đúng slippage trong forex: giá yêu cầu và giá khớp có thể khác theo cả hai chiều. Cách hạn chế trượt giá phù hợp phụ thuộc vào nguyên nhân.</p>\n<p>Khi so chi phí, trader có thể tra <a href=\"/vi/broker\">bảng hoàn phí forex theo lot của từng sàn</a> rồi đặt cạnh spread, commission và mức trượt đã đo. BackComTrader là đối tác giới thiệu (IB) của các sàn trong bảng. Phần hoàn phí trích từ hoa hồng sàn trả cho đối tác giới thiệu, theo <a href=\"/vi/risk-disclaimer\">điều khoản và cảnh báo rủi ro</a>.</p>\n<blockquote><p><strong>Disclaimer:</strong> Nội dung được BackComTrader tổng hợp để tham khảo, không phải lời khuyên đầu tư hay khuyến nghị giao dịch. Giá, spread và mức trượt trong ví dụ là giả định. Chế độ khớp lệnh, chính sách trượt giá và mức hoàn có thể thay đổi theo sàn, pháp nhân và thời điểm. Giao dịch forex, CFD có đòn bẩy có thể khiến trader mất toàn bộ vốn.</p>\n</blockquote>\n<aside data-block=\"top-brokers\" aria-label=\"Top sàn Forex uy tín 2026\"><p data-role=\"badge\">★ Đề xuất</p>\n<p data-role=\"title\">Top sàn Forex uy tín 2026</p>\n<ul><li><a href=\"https://go.backcom.io/exness\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/01/exness.webp\" alt=\"Exness\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Exness</strong><span data-role=\"rating\">4.9</span><span data-role=\"label\">100% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://go.backcom.io/xm\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/12/xm.webp\" alt=\"XM\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>XM</strong><span data-role=\"rating\">4.8</span><span data-role=\"label\">90% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://go.backcom.io/hfm\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/05/hfm.webp\" alt=\"HFM\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>HFM</strong><span data-role=\"rating\">4.7</span><span data-role=\"label\">100% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://go.backcom.io/vantage\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/03/idQAXq_VIl_logos.webp\" alt=\"Vantage\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Vantage</strong><span data-role=\"rating\">4.6</span><span data-role=\"label\">100% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://ic.com/?camp=95095\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/08/ICMarkets.webp\" alt=\"IC Markets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>IC Markets</strong><span data-role=\"rating\">4.6</span><span data-role=\"label\">Hoàn phí $4 / lot</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://vtm.pro/la5-com/vi/0kpZyuRX\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/04/vtmarkets.webp\" alt=\"VTMarkets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>VTMarkets</strong><span data-role=\"rating\">4.5</span><span data-role=\"label\">100% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://go.backcom.io/ecmarkets\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/04/ec-markets.webp\" alt=\"ECMarkets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>ECMarkets</strong><span data-role=\"rating\">4.4</span><span data-role=\"label\">100% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://ultgo.com/la-com/ENGLISH/BX0KiiF3\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/12/ultima.webp\" alt=\"Ultima\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Ultima</strong><span data-role=\"rating\">4.4</span><span data-role=\"label\">100% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li></ul>\n</aside>",
+ "faq": [
+  {
+   "q": "Có Sàn Forex Không Bị Trượt Giá Không?",
+   "a": "Không có bảo đảm chung như vậy. NFA Notice 9053 chỉ cho phép quảng cáo “no-slippage” nếu chứng minh mọi lệnh của mọi khách đều khớp đúng giá báo. Khi thấy lời quảng cáo sàn forex không bị trượt giá, trader nên đọc chính sách khớp lệnh và phạm vi áp dụng của pháp nhân mở tài khoản."
+  },
+  {
+   "q": "Làm Sao Biết Lệnh Bị Trượt Bao Nhiêu Trên MT4, MT5?",
+   "a": "Hãy so giá khớp với giá yêu cầu lúc gửi lệnh. History/Account History cho biết giá khớp, còn Journal giúp đối chiếu thời điểm xử lý. Với Buy, lấy Ask làm mốc. Với Sell, lấy Bid. Trader nên ghi chênh lệch sau mỗi lệnh, vì biểu đồ nhìn lại không lưu đúng báo giá lúc bấm."
+  },
+  {
+   "q": "Vì Sao Take Profit Đôi Khi Khớp Tốt Hơn Mức Đặt?",
+   "a": "Đó có thể là trượt giá dương. Help Center Ultima nêu ví dụ lệnh Buy EURUSD một lot đặt TP 1,07260 nhưng khớp 1,07265, tăng thêm 5 USD. SL đặt 1,07260 mà khớp 1,07255 sẽ mất thêm 5 USD. Trader nên ghi cả trượt giá dương và âm để đánh giá lệnh."
+  },
+  {
+   "q": "Trượt Giá Có Phải Là Một Khoản Phí Sàn Thu Không?",
+   "a": "Không, đây không phải dòng phí riêng như commission. Khoản chênh đã nằm trong giá khớp và tác động đến lãi hoặc lỗ. Vì vậy, báo cáo phí không thể hiện đủ chi phí giao dịch. Trader cần tự đối chiếu giá yêu cầu với giá khớp khi so các loại tài khoản."
+  },
+  {
+   "q": "Requote Có Phải Là Trượt Giá Không?",
+   "a": "Không hẳn. Requote là lúc lệnh chưa khớp và sàn đưa giá mới để trader xác nhận trong Instant Execution. Request Execution cũng có bước xác nhận giá. Trượt giá nghĩa là lệnh đã khớp lệch giá yêu cầu. Market Execution không requote, nên trader cần xem dòng Execution để phân biệt."
+  }
+ ],
+ "related": [
+  "sideway-la-gi-thi-truong-di-ngang-forex",
+  "cach-tinh-lot-xm-theo-loai-tai-khoan",
+  "san-forex-cho-scalping-tieu-chi-chon"
+ ],
+ "alternates": {
+  "vi": "/vi/truot-gia-la-gi-slippage-forex",
+  "en": "/en/slippage-in-forex-how-to-reduce"
+ },
+ "blocks": [
+  "faq",
+  "table",
+  "top-brokers"
+ ],
+ "source": "https://backcom.io/vi/truot-gia-la-gi-slippage-forex",
+ "listReadingMinutes": 13,
+ "images": [
+  "/assets/img/posts/uploads/2026/10/truot-gia-la-gi-gia-yeu-cau-gia-khop-1024x576.webp",
+  "/assets/img/posts/uploads/2026/10/nguyen-nhan-truot-gia-forex-1024x576.webp",
+  "/assets/img/posts/uploads/2026/10/che-do-khop-lenh-va-truot-gia-1024x576.webp",
+  "/assets/img/posts/uploads/2026/10/chi-phi-truot-gia-10-lot-vang-1024x576.webp",
+  "/assets/img/posts/uploads/2026/01/exness.webp",
+  "/assets/img/posts/uploads/2025/12/xm.webp",
+  "/assets/img/posts/uploads/2025/05/hfm.webp",
+  "/assets/img/posts/uploads/2026/03/idQAXq_VIl_logos.webp",
+  "/assets/img/posts/uploads/2026/08/ICMarkets.webp",
+  "/assets/img/posts/uploads/2026/04/vtmarkets.webp",
+  "/assets/img/posts/uploads/2026/04/ec-markets.webp",
+  "/assets/img/posts/uploads/2025/12/ultima.webp"
+ ],
+ "rating": {
+  "score": 0,
+  "count": 0
+ }
+}

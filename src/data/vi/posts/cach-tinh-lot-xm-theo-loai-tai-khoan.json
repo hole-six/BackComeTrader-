@@ -1,0 +1,153 @@
+{
+ "slug": "cach-tinh-lot-xm-theo-loai-tai-khoan",
+ "lang": "vi",
+ "url": "/vi/cach-tinh-lot-xm-theo-loai-tai-khoan",
+ "title": "Cách Tính Lot XM Theo Loại Tài Khoản: Micro, Standard, Ultra Low Và Ví Dụ Vàng",
+ "seoTitle": "Cách Tính Lot XM Theo 3 Loại Tài Khoản Và Ví Dụ Vàng",
+ "description": "Cách tính lot XM theo Micro, Standard, Ultra Low: 1 lot bao nhiêu đơn vị, giá trị pip, margin theo đòn bẩy và ví dụ vàng XAUUSD tính tay đúng số.",
+ "excerpt": "Một bảng quy đổi lot theo từng loại tài khoản XM, kèm công thức giá trị pip, ký…",
+ "category": "kien-thuc",
+ "categoryName": "Kiến Thức Cơ Bản",
+ "categories": [
+  "kien-thuc",
+  "forex",
+  "xm"
+ ],
+ "tags": [
+  "Forex",
+  "XM"
+ ],
+ "author": "backcom",
+ "reviewer": "jack",
+ "published": "2026-11-28",
+ "updated": "2026-11-27",
+ "publishedAt": "2026-11-28T00:00:00+00:00",
+ "updatedAt": "2026-11-27T23:23:26+00:00",
+ "readingMinutes": 14,
+ "cover": "/assets/img/posts/media/2026/11/cach-tinh-lot-xm-thumbnail.webp",
+ "coverAlt": "Cách tính lot XM theo loại tài khoản Micro, Standard, Ultra Low, thỏi vàng 3D mang logo XM",
+ "coverCard": "/assets/img/posts/media/2026/11/cach-tinh-lot-xm-thumbnail-card.webp",
+ "summaryLabel": "Tóm tắt",
+ "summary": "Tính lot XM bắt đầu từ kích thước hợp đồng: 1 lot Standard và Ultra Low là 100.000 đơn vị, còn 1 lot Micro chỉ khoảng 1.000 đơn vị. Từ đó trader suy ra giá trị pip, ký quỹ theo đòn bẩy và lãi lỗ vàng, vì 1 lot XAUUSD là 100 ounce nên giá đi 1 USD đổi 100 USD.",
+ "toc": [
+  {
+   "id": "1_cach_tinh_lot_xm_bat_dau_tu_dau_khoi_luong_giao_dich_xm_theo_loai_tai_khoan",
+   "text": "1. Cách Tính Lot XM Bắt Đầu Từ Đâu? Khối Lượng Giao Dịch XM Theo Loại Tài Khoản",
+   "level": 2
+  },
+  {
+   "id": "2_pip_value_xm_bang_bao_nhieu_voi_tung_loai_tai_khoan_va_so_lot",
+   "text": "2. Pip Value XM Bằng Bao Nhiêu Với Từng Loại Tài Khoản Và Số Lot?",
+   "level": 2
+  },
+  {
+   "id": "3_margin_lot_xm_cach_tinh_ky_quy_theo_don_bay_gia_dinh",
+   "text": "3. Margin Lot XM: Cách Tính Ký Quỹ Theo Đòn Bẩy Giả Định",
+   "level": 2
+  },
+  {
+   "id": "4_lot_vang_xm_vi_du_xauusd_tinh_tay_tung_buoc",
+   "text": "4. Lot Vàng XM: Ví Dụ XAUUSD Tính Tay Từng Bước",
+   "level": 2
+  },
+  {
+   "id": "5_cach_chon_khoi_luong_giao_dich_xm_theo_so_tien_chap_nhan_mat",
+   "text": "5. Cách Chọn Khối Lượng Giao Dịch XM Theo Số Tiền Chấp Nhận Mất",
+   "level": 2
+  },
+  {
+   "id": "6_hoan_phi_xm_theo_lot_nhac_nhanh_de_tinh_chi_phi_that",
+   "text": "6. Hoàn Phí XM Theo Lot: Nhắc Nhanh Để Tính Chi Phí Thật",
+   "level": 2
+  },
+  {
+   "id": "cau_hoi_thuong_gap_ve_cach_tinh_lot_xm",
+   "text": "Câu Hỏi Thường Gặp Về Cách Tính Lot XM",
+   "level": 2
+  },
+  {
+   "id": "1_lot_xm_bang_bao_nhieu_don_vi",
+   "text": "1 Lot XM Bằng Bao Nhiêu Đơn Vị?",
+   "level": 3
+  },
+  {
+   "id": "xm_micro_1_lot_bang_bao_nhieu_tien_moi_pip",
+   "text": "XM Micro 1 Lot Bằng Bao Nhiêu Tiền Mỗi Pip?",
+   "level": 3
+  },
+  {
+   "id": "lot_vang_xm_001_bang_bao_nhieu_ounce",
+   "text": "Lot Vàng XM 0,01 Bằng Bao Nhiêu Ounce?",
+   "level": 3
+  },
+  {
+   "id": "tinh_margin_lot_xm_can_biet_don_bay_nao",
+   "text": "Tính Margin Lot XM Cần Biết Đòn Bẩy Nào?",
+   "level": 3
+  },
+  {
+   "id": "co_phai_doi_cong_thuc_khi_chuyen_giua_ultra_low_va_standard",
+   "text": "Có Phải Đổi Công Thức Khi Chuyển Giữa Ultra Low Và Standard?",
+   "level": 3
+  },
+  {
+   "id": "ket_luan",
+   "text": "Kết Luận",
+   "level": 2
+  }
+ ],
+ "html": "<p>Cùng bấm 1,00 lot, một lệnh trên tài khoản Standard điều khiển <strong>100.000 đơn vị</strong> tiền cơ sở, còn lệnh trên tài khoản Micro chỉ điều khiển khoảng <strong>1.000 đơn vị</strong>. Khoảng chênh gấp 100 lần này là điểm xuất phát của <strong>cách tính lot XM</strong> theo từng loại tài khoản.</p>\n<p>Từ kích thước hợp đồng, trader suy ra được <strong>pip value XM</strong>, <strong>margin lot XM</strong> và lãi lỗ của một lệnh vàng mà không cần đoán. Trong bài viết này, BackComTrader sẽ lập bảng quy đổi cho Micro, Standard và Ultra Low, tính tay ví dụ XAUUSD rồi chỉ ra cách chọn <strong>khối lượng giao dịch XM</strong> theo số tiền chấp nhận mất.</p>\n<h2 id=\"1_cach_tinh_lot_xm_bat_dau_tu_dau_khoi_luong_giao_dich_xm_theo_loai_tai_khoan\">1. Cách Tính Lot XM Bắt Đầu Từ Đâu? Khối Lượng Giao Dịch XM Theo Loại Tài Khoản</h2>\n<figure><img src=\"/assets/img/posts/media/2026/11/cach-tinh-lot-xm-bat-dau-tu-dau.webp\" alt=\"Cách tính lot XM: 1 lot Standard và Ultra Low là 100.000 đơn vị, 1 lot Micro khoảng 1.000 đơn vị\" width=\"1920\" height=\"1080\" loading=\"lazy\" decoding=\"async\"><figcaption>Cách Tính Lot XM Bắt Đầu Từ Đâu? Khối Lượng Giao Dịch XM Theo Loại Tài Khoản</figcaption></figure>\n<p><strong>Lot</strong> là đơn vị đo khối lượng của một lệnh, và <strong>cách tính lot XM</strong> bắt đầu bằng việc biết 1 lot của loại tài khoản đang dùng chứa bao nhiêu đơn vị tiền cơ sở. Theo bài <a href=\"/vi/cac-loai-tai-khoan-xm-so-sanh-chi-tiet\">các loại tài khoản XM</a>, tài khoản <strong>Standard</strong> và <strong>Ultra Low</strong> đều có lot Forex <strong>100.000 đơn vị</strong>, không thu commission và nạp tối thiểu từ <strong>$5</strong>. Tài khoản <strong>Micro</strong> nhỏ hơn nhiều: 1 lot Micro tương đương khoảng <strong>1.000 đơn vị</strong>, bằng 1/100 lot chuẩn.</p>\n<p>Bảng dưới gom các con số cần nhớ, với vàng XAUUSD lấy hợp đồng 100 ounce cho lot chuẩn.</p>\n<div data-block=\"table\"><table><thead><tr><th>Loại tài khoản</th><th>1 lot Forex bằng</th><th>Pip EURUSD của 1 lot</th><th>1 lot vàng XAUUSD</th></tr></thead><tbody><tr><td><strong>Standard</strong></td><td>100.000 đơn vị</td><td>10 USD</td><td>100 oz</td></tr><tr><td><strong>Ultra Low</strong></td><td>100.000 đơn vị</td><td>10 USD</td><td>100 oz</td></tr><tr><td><strong>Micro</strong></td><td>khoảng 1.000 đơn vị</td><td>0,10 USD</td><td>khoảng 1 oz</td></tr></tbody></table>\n</div>\n<p><strong>Tham khảo cấu hình lot tại ngày 27/11/2026 theo các trang backcom.io. Kích thước hợp đồng và lot tối thiểu có thể thay đổi theo tài khoản, cần kiểm tra lại trong Members Area trước khi đặt lệnh.</strong></p>\n<p>Hai điểm giúp đọc bảng cho đúng:</p>\n<ul><li>Số lot trên MT4 và MT5 là số thập phân, nên 0,10 là mini lot chứ không phải 10 lot.</li><li>Trang loại tài khoản ghi Micro hiện không phải lựa chọn mở mới phổ biến tại XM Việt Nam, dù bảng hoàn phí vẫn có dòng Standard Micro và Micro Ultra Low.</li></ul>\n<p>Vì vậy, trader nên mở XM Members Area để xem loại tài khoản đang khả dụng, rồi đọc Specification của từng mã trước khi tính. Bài <a href=\"/vi/lot-la-gi-1-lot-bang-bao-nhieu\">lot là gì trong forex</a> giải thích thêm các cấp mini, micro và nano.</p>\n<h2 id=\"2_pip_value_xm_bang_bao_nhieu_voi_tung_loai_tai_khoan_va_so_lot\">2. Pip Value XM Bằng Bao Nhiêu Với Từng Loại Tài Khoản Và Số Lot?</h2>\n<figure><img src=\"/assets/img/posts/media/2026/11/pip-value-xm-theo-loai-tai-khoan.webp\" alt=\"Pip value XM của EURUSD 1 lot: 10 USD mỗi pip với Standard và Ultra Low, 0,10 USD mỗi pip với Micro\" width=\"1920\" height=\"1080\" loading=\"lazy\" decoding=\"async\"><figcaption>Pip Value XM Bằng Bao Nhiêu Với Từng Loại Tài Khoản Và Số Lot?</figcaption></figure>\n<p><strong>Pip value XM</strong> là số tiền lãi hoặc lỗ khi giá đi đúng một pip, và con số này tỷ lệ thuận với số đơn vị mà lệnh điều khiển. Với cặp EURUSD, một pip là 0,0001, như bài <a href=\"https://en.wikipedia.org/wiki/Percentage_in_point\">Percentage in point trên Wikipedia</a> tổng hợp. Với cặp định giá bằng USD, công thức đơn giản là:</p>\n<blockquote><p><strong>Giá trị pip (USD) = Kích thước pip × Số đơn vị của lệnh</strong></p>\n</blockquote>\n<p>Trên tài khoản Standard hoặc Ultra Low, 1 lot EURUSD cho 0,0001 × 100.000 = <strong>10 USD</strong> mỗi pip. Trên tài khoản Micro, 1 lot chỉ cho 0,0001 × 1.000 = <strong>0,10 USD</strong> mỗi pip.</p>\n<div data-block=\"table\"><table><thead><tr><th>Số lot đặt</th><th>Standard / Ultra Low (USD mỗi pip)</th><th>Micro (USD mỗi pip)</th></tr></thead><tbody><tr><td>0,01 lot</td><td>0,10</td><td>0,001</td></tr><tr><td>0,10 lot</td><td>1</td><td>0,01</td></tr><tr><td>1,00 lot</td><td>10</td><td>0,10</td></tr><tr><td>10,00 lot</td><td>100</td><td>1</td></tr></tbody></table>\n</div>\n<p><strong>Tham khảo giá trị pip EURUSD tại ngày 27/11/2026. Lot tối thiểu và bước lot khác nhau theo tài khoản, cần kiểm tra lại trong Specification trước khi đặt lệnh.</strong></p>\n<p>Từ bảng có thể rút ra hai kết luận:</p>\n<ul><li>Standard và Ultra Low cùng kích thước hợp đồng nên cùng pip value; khác biệt giữa hai loại nằm ở spread và hoàn phí.</li><li>Cặp không định giá bằng USD phải đổi tỷ giá: 1 lot chuẩn USDJPY là 1.000 yên mỗi pip, khoảng 1.000 ÷ 150 ≈ <strong>6,67 USD</strong> nếu USDJPY ở mức giả định 150.</li></ul>\n<p>Để tính tiền cho cả lệnh, trader nhân giá trị pip với số pip giá đã chạy:</p>\n<blockquote><p><strong>Lãi hoặc lỗ = Số pip × Giá trị pip của 1 lot × Số lot</strong></p>\n</blockquote>\n<p>Ví dụ giả định: trader mua 0,05 lot EURUSD Standard và giá đi thuận chiều 40 pip, nên lãi 40 × 10 × 0,05 = <strong>20 USD</strong>. Muốn cùng kết quả trên tài khoản Micro, trader cần <strong>5 lot Micro</strong>, vì 40 × 0,10 × 5 cũng bằng 20 USD.</p>\n<h2 id=\"3_margin_lot_xm_cach_tinh_ky_quy_theo_don_bay_gia_dinh\">3. Margin Lot XM: Cách Tính Ký Quỹ Theo Đòn Bẩy Giả Định</h2>\n<figure><img src=\"/assets/img/posts/media/2026/11/margin-lot-xm-ky-quy-don-bay.webp\" alt=\"Margin lot XM: ký quỹ 1 lot EURUSD Standard là 1.080 USD ở đòn bẩy 1:100 và 216 USD ở 1:500\" width=\"1920\" height=\"1080\" loading=\"lazy\" decoding=\"async\"><figcaption>Margin Lot XM: Cách Tính Ký Quỹ Theo Đòn Bẩy Giả Định</figcaption></figure>\n<p><strong>Margin lot XM</strong> là khoản ký quỹ mà sàn giữ lại khi trader mở lệnh, tăng theo số lot và giảm khi đòn bẩy tăng. Công thức tổng quát dùng kích thước hợp đồng của loại tài khoản:</p>\n<blockquote><p><strong>Ký quỹ = (Số lot × Kích thước hợp đồng × Giá) ÷ Đòn bẩy</strong></p>\n</blockquote>\n<p>Kích thước hợp đồng là 100.000 với Standard và Ultra Low, khoảng 1.000 với Micro. Bảng dưới dùng <strong>đòn bẩy giả định 1:100 và 1:500</strong> để minh họa. XM quảng bá mức tối đa 1:1000, nhưng mức thực tế phụ thuộc loại tài khoản và sản phẩm, như bài <a href=\"/vi/don-bay-xm-toi-da-cach-doi\">đòn bẩy XM</a> đã nêu.</p>\n<div data-block=\"table\"><table><thead><tr><th>Khối lượng đặt (EURUSD, giá giả định 1,0800)</th><th>Ký quỹ với đòn bẩy giả định 1:100</th><th>Ký quỹ với đòn bẩy giả định 1:500</th></tr></thead><tbody><tr><td><strong>1,00 lot</strong> Standard / Ultra Low</td><td>1.080 USD</td><td>216 USD</td></tr><tr><td><strong>0,10 lot</strong> Standard / Ultra Low</td><td>108 USD</td><td>21,60 USD</td></tr><tr><td><strong>0,01 lot</strong> Standard / Ultra Low</td><td>10,80 USD</td><td>2,16 USD</td></tr><tr><td><strong>1,00 lot</strong> Micro</td><td>10,80 USD</td><td>2,16 USD</td></tr></tbody></table>\n</div>\n<p><strong>Tham khảo tại ngày 27/11/2026: số liệu minh họa với giá EURUSD 1,0800 và đòn bẩy giả định, không phải mức XM áp cho tài khoản nào. Cần kiểm tra lại đòn bẩy và ký quỹ thực tế trước khi mở lệnh.</strong></p>\n<p>Phép tính cho dòng đầu là 1 × 100.000 × 1,08 ÷ 100 = 1.080 USD, còn dòng cuối là 1 × 1.000 × 1,08 ÷ 100 = 10,80 USD. Như vậy 0,01 lot Standard và 1,00 lot Micro cho cùng ký quỹ, vì cùng điều khiển khoảng 1.000 đơn vị.</p>\n<p>Đòn bẩy cao làm ký quỹ nhỏ đi nhưng không làm khoản lỗ nhỏ đi. Lỗ luôn tính trên toàn bộ khối lượng lệnh. Ví dụ giả định: 0,10 lot EURUSD Standard, giá đi ngược 30 pip thì lỗ 30 × 1 = <strong>30 USD</strong>, bất kể đòn bẩy 1:100 hay 1:500. Hai bài <a href=\"/vi/cach-tinh-margin-margin-la-gi\">margin là gì và cách tính</a> và <a href=\"/vi/don-bay-trong-forex-la-gi-cach-tinh\">đòn bẩy trong forex</a> đi sâu hơn vào quan hệ này.</p>\n<h2 id=\"4_lot_vang_xm_vi_du_xauusd_tinh_tay_tung_buoc\">4. Lot Vàng XM: Ví Dụ XAUUSD Tính Tay Từng Bước</h2>\n<figure><img src=\"/assets/img/posts/media/2026/11/lot-vang-xm-vi-du-xauusd.webp\" alt=\"Lot vàng XM: ví dụ XAUUSD Buy 0,20 lot lãi 86 USD và Sell 0,05 lot lỗ 15 USD tính tay\" width=\"1920\" height=\"1080\" loading=\"lazy\" decoding=\"async\"><figcaption>Lot Vàng XM: Ví Dụ XAUUSD Tính Tay Từng Bước</figcaption></figure>\n<p><strong>Lot vàng XM</strong> trên tài khoản Standard và Ultra Low tương ứng 100 troy ounce, nên giá vàng đi 1 USD trên mỗi ounce thì 1 lot lãi hoặc lỗ <strong>100 USD</strong>. Một troy ounce bằng 31,1034768 g theo bài <a href=\"https://en.wikipedia.org/wiki/Troy_ounce\">Troy ounce trên Wikipedia</a>, nên 1 lot vàng danh nghĩa khoảng 3,11 kg. Lot Micro nhỏ hơn 100 lần, tức khoảng 1 ounce.</p>\n<p>Hai công thức đủ dùng cho mọi lệnh vàng với lot chuẩn:</p>\n<blockquote><p><strong>Lãi/lỗ (USD) = (Giá đóng − Giá mở) × 100 × Số lot</strong></p>\n</blockquote>\n<blockquote><p><strong>Giá trị 1 pip vàng (USD) = Kích thước pip × 100 × Số lot</strong></p>\n</blockquote>\n<p>Pip vàng có hai quy ước, 0,01 USD hoặc 0,1 USD cho một pip, nên bài này quy mọi thứ về khoảng giá USD mỗi ounce; chi tiết có ở bài <a href=\"/vi/cach-tinh-pip-vang-xauusd-theo-lot\">cách tính pip vàng XAUUSD theo lot</a>. Các ví dụ dưới đây dùng giá giả định 4.150,00 USD mỗi ounce:</p>\n<ol><li><strong>Lệnh Buy 0,20 lot Standard:</strong> mở 4.150,00, đóng 4.154,30, chênh 4,30 USD mỗi ounce nên lãi 4,30 × 100 × 0,20 = <strong>86 USD</strong>.</li><li><strong>Lệnh Sell 0,05 lot chạm cắt lỗ:</strong> mở 4.150,00, giá đi ngược lên 4.153,00, chênh 3,00 USD nên lỗ 3,00 × 100 × 0,05 = <strong>15 USD</strong>.</li><li><strong>Lệnh Buy 1,00 lot Micro:</strong> điều khiển khoảng 1 ounce, giá đi thuận 4,30 USD nên lãi khoảng <strong>4,30 USD</strong>, bằng 0,01 lot Standard.</li></ol>\n<p>Bảng sau cho thấy lãi lỗ và ký quỹ của lệnh vàng theo từng mức khối lượng, vẫn với giá giả định 4.150,00 USD.</p>\n<div data-block=\"table\"><table><thead><tr><th>Khối lượng</th><th>Lượng vàng</th><th>Lãi/lỗ khi giá đi 1 USD</th><th>Ký quỹ đòn bẩy giả định 1:100</th><th>Ký quỹ đòn bẩy giả định 1:500</th></tr></thead><tbody><tr><td><strong>1,00 lot</strong> Standard / Ultra Low</td><td>100 oz</td><td>100 USD</td><td>4.150 USD</td><td>830 USD</td></tr><tr><td><strong>0,10 lot</strong> Standard / Ultra Low</td><td>10 oz</td><td>10 USD</td><td>415 USD</td><td>83 USD</td></tr><tr><td><strong>0,01 lot</strong> Standard / Ultra Low (khoảng 1,00 lot Micro)</td><td>1 oz</td><td>1 USD</td><td>41,50 USD</td><td>8,30 USD</td></tr></tbody></table>\n</div>\n<p><strong>Tham khảo tại ngày 27/11/2026: số liệu minh họa với giá vàng giả định 4.150,00 USD mỗi ounce và đòn bẩy giả định, không phải mức XM áp cho tài khoản nào. Giá, spread và ký quỹ thực tế thay đổi liên tục, cần kiểm tra lại trước khi vào lệnh.</strong></p>\n<p>Cách kiểm nhanh trên MT5 trước khi áp công thức:</p>\n<ol><li>Nhấp chuột phải vào mã vàng trong Market Watch rồi chọn <strong>Specification</strong>.</li><li>Đọc <strong>Contract size</strong>: 100 nghĩa là 100 ounce mỗi lot, còn tài khoản nhỏ hơn có thể ghi số khác.</li><li>Đọc <strong>Digits</strong> để biết một point bằng 0,01 hay 0,001 USD.</li></ol>\n<h2 id=\"5_cach_chon_khoi_luong_giao_dich_xm_theo_so_tien_chap_nhan_mat\">5. Cách Chọn Khối Lượng Giao Dịch XM Theo Số Tiền Chấp Nhận Mất</h2>\n<p><strong>Khối lượng giao dịch XM</strong> nên được tính ngược từ số tiền trader chấp nhận mất trong một lệnh, rồi mới đổi ra số lot. Với vàng, công thức là:</p>\n<blockquote><p><strong>Số lot = Số tiền rủi ro ÷ (Khoảng cắt lỗ tính bằng USD mỗi ounce × Số ounce của 1 lot)</strong></p>\n</blockquote>\n<p>Quy trình bốn bước:</p>\n<ol><li><strong>Chọn mức rủi ro mỗi lệnh:</strong> nhiều trader dùng 1% vốn làm điểm xuất phát, đây không phải quy tắc bắt buộc.</li><li><strong>Xác định khoảng cắt lỗ</strong> dựa trên cấu trúc giá, không dựa trên số lot mong muốn.</li><li><strong>Lấy kích thước hợp đồng</strong> của đúng loại tài khoản: 100 ounce cho lot vàng chuẩn, khoảng 1 ounce cho lot Micro.</li><li><strong>Làm tròn xuống</strong> theo bước lot hiển thị trong Specification.</li></ol>\n<p>Ví dụ giả định cho vàng: tài khoản 1.000 USD, rủi ro 1% là 10 USD, cắt lỗ cách điểm vào 4 USD mỗi ounce. Trên Standard, số lot là 10 ÷ (4 × 100) = 0,025, làm tròn xuống <strong>0,02 lot</strong>, lỗ thực tế nếu chạm cắt lỗ là 4 × 100 × 0,02 = 8 USD. Trên Micro, số lot là 10 ÷ (4 × 1) = 2,5, làm tròn xuống <strong>2 lot Micro</strong>, lỗ cũng 8 USD.</p>\n<p>Với EURUSD, rủi ro 10 USD và cắt lỗ 20 pip cho 10 ÷ (20 × 10) = <strong>0,05 lot</strong> Standard, hay 10 ÷ (20 × 0,10) = <strong>5 lot Micro</strong>.</p>\n<p>Ba lỗi thường gặp khi chọn lot trên XM:</p>\n<ul><li>Nhập 1,00 thay vì 0,01 vì nhầm dấu thập phân trong ô khối lượng.</li><li>Chuyển từ tài khoản Micro sang Standard mà giữ nguyên số lot, làm khối lượng tăng gấp 100 lần.</li><li>Dùng một số lot cho mọi sản phẩm, trong khi vàng và EURUSD có giá trị mỗi đơn vị giá rất khác nhau.</li></ul>\n<p>Bài <a href=\"/vi/quan-ly-von-forex-va-cach-tinh-lot\">quản lý vốn forex và cách tính lot</a> trình bày quy tắc 1% đầy đủ hơn; các ví dụ ở trên chỉ minh họa phép tính, không phải khuyến nghị mức vốn hay mức rủi ro.</p>\n<h2 id=\"6_hoan_phi_xm_theo_lot_nhac_nhanh_de_tinh_chi_phi_that\">6. Hoàn Phí XM Theo Lot: Nhắc Nhanh Để Tính Chi Phí Thật</h2>\n<figure><img src=\"/assets/img/posts/media/2026/11/tinh-tien-hoan-phi-xm-theo-lot-2.webp\" alt=\"Công cụ tính tiền hoàn phí XM theo lot: 10 lot vàng Standard nhận 180 USD, Ultra Low nhận 90 USD\" width=\"910\" height=\"495\" loading=\"lazy\" decoding=\"async\"><figcaption>Trang hoàn phí XM trên site — khối tính tiền hoàn phí theo số lot</figcaption></figure>\n<figure><img src=\"/assets/img/posts/media/2026/11/bang-hoan-phi-xm-vang-xauusd-2.webp\" alt=\"Bảng hoàn phí XM theo symbol và loại tài khoản, vàng XAUUSD 18 USD mỗi lot Standard và 9 USD mỗi lot Ultra Low\" width=\"910\" height=\"545\" loading=\"lazy\" decoding=\"async\"><figcaption>Trang hoàn phí XM trên site — bảng hoàn phí vàng XAUUSD theo loại tài khoản</figcaption></figure>\n<p><strong>Hoàn phí XM</strong> tính theo số lot đã đóng, nên lot càng lớn thì cả chi phí lẫn tiền hoàn càng lớn. Theo <a href=\"/vi/broker/xm\">trang sàn XM</a>, bảng hoàn phí hiệu lực từ 01/10/2026 và cập nhật ngày 16/11/2026 ghi mức vàng XAUUSD như sau:</p>\n<ul><li><strong>18 USD mỗi lot</strong> cho tài khoản Standard và Standard Micro.</li><li><strong>9 USD mỗi lot</strong> cho tài khoản Ultra Low và Micro Ultra Low.</li></ul>\n<p>Các mức này tương ứng 90% hoa hồng IB mà XM trả cho đối tác giới thiệu. Tiền chuyển hằng ngày vào ví My Wallet khoảng 8–9h theo giờ UTC+7. Ví dụ nhanh: đóng 0,10 lot vàng Standard hoàn 0,10 × 18 = <strong>1,80 USD</strong>, đóng 10 lot hoàn <strong>180 USD</strong>, còn 10 lot Ultra Low hoàn <strong>90 USD</strong>. Với Micro, 100 lot Micro mới tương đương 1 lot chuẩn khi tính hoàn phí. Vì vậy 1 lot Micro vàng ứng với khoảng 18 ÷ 100 = <strong>0,18 USD</strong>.</p>\n<p>Lệnh giữ từ 3 phút trở xuống không được XM tính hoa hồng IB nên không có hoàn phí. Tiền hoàn chỉ giảm chi phí mỗi lệnh, không biến chiến lược thua lỗ thành có lãi, nên trader đừng tăng lot chỉ để nhận thêm hoàn phí. Trader muốn đối chiếu bảng hoàn phí theo mã giao dịch và loại tài khoản có thể vào trang sàn XM, hoặc <a href=\"https://go.backcom.io/xm?utm_source=web-vi&amp;utm_medium=article_end&amp;utm_campaign=p1153\" rel=\"sponsored nofollow\">mở tài khoản XM</a> qua link đối tác. BackComTrader là đối tác giới thiệu (IB/affiliate) độc lập của XM; khoản hoàn phí trích từ hoa hồng XM trả cho đơn vị giới thiệu, chi tiết tại <a href=\"/vi/risk-disclaimer\">tuyên bố rủi ro</a>.</p>\n<h2 id=\"cau_hoi_thuong_gap_ve_cach_tinh_lot_xm\">Câu Hỏi Thường Gặp Về Cách Tính Lot XM</h2>\n<div data-block=\"faq\"><details open><summary><h3 id=\"1_lot_xm_bang_bao_nhieu_don_vi\">1 Lot XM Bằng Bao Nhiêu Đơn Vị?</h3>\n</summary><div data-role=\"answer\"><p>Với tài khoản <strong>Standard và Ultra Low</strong>, 1 lot Forex bằng 100.000 đơn vị tiền cơ sở. Với tài khoản <strong>Micro</strong>, 1 lot chỉ khoảng 1.000 đơn vị, bằng 1/100 lot chuẩn. Trader nên đọc Specification của mã giao dịch để chắc chắn trước khi nhập số lot.</p>\n</div>\n</details>\n<details><summary><h3 id=\"xm_micro_1_lot_bang_bao_nhieu_tien_moi_pip\">XM Micro 1 Lot Bằng Bao Nhiêu Tiền Mỗi Pip?</h3>\n</summary><div data-role=\"answer\"><p>Với EURUSD, 1 lot Micro cho khoảng <strong>0,10 USD</strong> mỗi pip, tính từ 0,0001 × 1.000. Con số này bằng 0,01 lot trên tài khoản Standard. Với cặp không định giá bằng USD, trader phải đổi theo tỷ giá.</p>\n</div>\n</details>\n<details><summary><h3 id=\"lot_vang_xm_001_bang_bao_nhieu_ounce\">Lot Vàng XM 0,01 Bằng Bao Nhiêu Ounce?</h3>\n</summary><div data-role=\"answer\"><p>Trên tài khoản Standard hoặc Ultra Low với hợp đồng 100 ounce, 0,01 lot bằng <strong>1 ounce</strong>. Khi giá vàng đi 1 USD, lệnh này lãi hoặc lỗ 1 USD. Trader nên kiểm Contract size trong Specification của MT5, vì tài khoản có hợp đồng nhỏ hơn sẽ cho kết quả khác.</p>\n</div>\n</details>\n<details><summary><h3 id=\"tinh_margin_lot_xm_can_biet_don_bay_nao\">Tính Margin Lot XM Cần Biết Đòn Bẩy Nào?</h3>\n</summary><div data-role=\"answer\"><p>Cần biết <strong>đòn bẩy thực tế</strong> của đúng tài khoản và sản phẩm, vì công thức chia cho con số này. XM quảng bá mức tối đa 1:1000, nhưng mức áp dụng hiển thị trong tài khoản của trader. Các mức 1:100 và 1:500 trong bài chỉ là giả định để minh họa phép tính.</p>\n</div>\n</details>\n<details><summary><h3 id=\"co_phai_doi_cong_thuc_khi_chuyen_giua_ultra_low_va_standard\">Có Phải Đổi Công Thức Khi Chuyển Giữa Ultra Low Và Standard?</h3>\n</summary><div data-role=\"answer\"><p>Không, vì hai loại có cùng lot 100.000 đơn vị nên công thức pip value, ký quỹ và lãi lỗ giữ nguyên. Điểm khác nằm ở spread, mức hoàn phí và điều kiện bonus. Chỉ khi chuyển sang Micro, trader mới đổi kích thước hợp đồng từ 100.000 xuống khoảng 1.000.</p>\n</div>\n</details>\n</div>\n<h2 id=\"ket_luan\">Kết Luận</h2>\n<p><strong>Cách tính lot XM</strong> quy về một việc: xác định 1 lot của loại tài khoản đang dùng là bao nhiêu đơn vị, rồi suy ra pip value, ký quỹ và lãi lỗ từ con số đó. Trader cần nhìn đồng thời kích thước hợp đồng, khoảng cắt lỗ và số tiền chấp nhận mất thay vì chỉ nhìn số lot hiển thị trên ô khối lượng.</p>\n<p>Trước mỗi lệnh, trader nên đọc Specification, tính lot theo mức rủi ro đã chọn và kiểm lại ô khối lượng. Khi cần so sánh chi phí giữa các loại tài khoản, trader có thể xem <a href=\"/vi/cac-loai-tai-khoan-xm-so-sanh-chi-tiet\">bảng so sánh tài khoản XM</a>, còn mức hoàn phí theo lot nằm ở <a href=\"/vi/broker/xm\">trang sàn XM</a>.</p>\n<blockquote><p><strong>Disclaimer:</strong> Nội dung được BackComTrader tổng hợp nhằm mục đích cung cấp thông tin và tham khảo, không phải lời khuyên đầu tư hay khuyến nghị giao dịch. Giao dịch forex và CFD có đòn bẩy, rủi ro cao và có thể mất toàn bộ vốn. Giá, đòn bẩy và thông số trong ví dụ là giả định; hợp đồng, ký quỹ và mức hoàn phí có thể thay đổi theo tài khoản và thời điểm, trader cần tự kiểm tra trước khi đặt lệnh.</p>\n</blockquote>\n<aside data-block=\"top-brokers\" aria-label=\"Top sàn Forex uy tín 2026\"><p data-role=\"badge\">★ Đề xuất</p>\n<p data-role=\"title\">Top sàn Forex uy tín 2026</p>\n<ul><li><a href=\"https://go.backcom.io/exness\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/01/exness.webp\" alt=\"Exness\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Exness</strong><span data-role=\"rating\">4.9</span><span data-role=\"label\">100% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://go.backcom.io/xm\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/12/xm.webp\" alt=\"XM\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>XM</strong><span data-role=\"rating\">4.8</span><span data-role=\"label\">90% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://go.backcom.io/hfm\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/05/hfm.webp\" alt=\"HFM\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>HFM</strong><span data-role=\"rating\">4.7</span><span data-role=\"label\">100% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://go.backcom.io/vantage\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/03/idQAXq_VIl_logos.webp\" alt=\"Vantage\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Vantage</strong><span data-role=\"rating\">4.6</span><span data-role=\"label\">100% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://ic.com/?camp=95095\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/08/ICMarkets.webp\" alt=\"IC Markets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>IC Markets</strong><span data-role=\"rating\">4.6</span><span data-role=\"label\">Hoàn phí $4 / lot</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://vtm.pro/la5-com/vi/0kpZyuRX\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/04/vtmarkets.webp\" alt=\"VTMarkets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>VTMarkets</strong><span data-role=\"rating\">4.5</span><span data-role=\"label\">100% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://go.backcom.io/ecmarkets\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/04/ec-markets.webp\" alt=\"ECMarkets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>ECMarkets</strong><span data-role=\"rating\">4.4</span><span data-role=\"label\">100% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://ultgo.com/la-com/ENGLISH/BX0KiiF3\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/12/ultima.webp\" alt=\"Ultima\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Ultima</strong><span data-role=\"rating\">4.4</span><span data-role=\"label\">100% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li></ul>\n</aside>",
+ "faq": [
+  {
+   "q": "1 Lot XM Bằng Bao Nhiêu Đơn Vị?",
+   "a": "Với tài khoản Standard và Ultra Low, 1 lot Forex bằng 100.000 đơn vị tiền cơ sở. Với tài khoản Micro, 1 lot chỉ khoảng 1.000 đơn vị, bằng 1/100 lot chuẩn. Trader nên đọc Specification của mã giao dịch để chắc chắn trước khi nhập số lot."
+  },
+  {
+   "q": "XM Micro 1 Lot Bằng Bao Nhiêu Tiền Mỗi Pip?",
+   "a": "Với EURUSD, 1 lot Micro cho khoảng 0,10 USD mỗi pip, tính từ 0,0001 × 1.000. Con số này bằng 0,01 lot trên tài khoản Standard. Với cặp không định giá bằng USD, trader phải đổi theo tỷ giá."
+  },
+  {
+   "q": "Lot Vàng XM 0,01 Bằng Bao Nhiêu Ounce?",
+   "a": "Trên tài khoản Standard hoặc Ultra Low với hợp đồng 100 ounce, 0,01 lot bằng 1 ounce. Khi giá vàng đi 1 USD, lệnh này lãi hoặc lỗ 1 USD. Trader nên kiểm Contract size trong Specification của MT5, vì tài khoản có hợp đồng nhỏ hơn sẽ cho kết quả khác."
+  },
+  {
+   "q": "Tính Margin Lot XM Cần Biết Đòn Bẩy Nào?",
+   "a": "Cần biết đòn bẩy thực tế của đúng tài khoản và sản phẩm, vì công thức chia cho con số này. XM quảng bá mức tối đa 1:1000, nhưng mức áp dụng hiển thị trong tài khoản của trader. Các mức 1:100 và 1:500 trong bài chỉ là giả định để minh họa phép tính."
+  },
+  {
+   "q": "Có Phải Đổi Công Thức Khi Chuyển Giữa Ultra Low Và Standard?",
+   "a": "Không, vì hai loại có cùng lot 100.000 đơn vị nên công thức pip value, ký quỹ và lãi lỗ giữ nguyên. Điểm khác nằm ở spread, mức hoàn phí và điều kiện bonus. Chỉ khi chuyển sang Micro, trader mới đổi kích thước hợp đồng từ 100.000 xuống khoảng 1.000."
+  }
+ ],
+ "related": [
+  "sideway-la-gi-thi-truong-di-ngang-forex",
+  "san-forex-cho-scalping-tieu-chi-chon",
+  "doanh-so-ban-le-my-retail-sales-la-gi"
+ ],
+ "alternates": {
+  "vi": "/vi/cach-tinh-lot-xm-theo-loai-tai-khoan"
+ },
+ "blocks": [
+  "faq",
+  "table",
+  "top-brokers"
+ ],
+ "source": "https://backcom.io/vi/cach-tinh-lot-xm-theo-loai-tai-khoan",
+ "listReadingMinutes": 13,
+ "images": [
+  "/assets/img/posts/media/2026/11/cach-tinh-lot-xm-bat-dau-tu-dau.webp",
+  "/assets/img/posts/media/2026/11/pip-value-xm-theo-loai-tai-khoan.webp",
+  "/assets/img/posts/media/2026/11/margin-lot-xm-ky-quy-don-bay.webp",
+  "/assets/img/posts/media/2026/11/lot-vang-xm-vi-du-xauusd.webp",
+  "/assets/img/posts/media/2026/11/tinh-tien-hoan-phi-xm-theo-lot-2.webp",
+  "/assets/img/posts/media/2026/11/bang-hoan-phi-xm-vang-xauusd-2.webp",
+  "/assets/img/posts/uploads/2026/01/exness.webp",
+  "/assets/img/posts/uploads/2025/12/xm.webp",
+  "/assets/img/posts/uploads/2025/05/hfm.webp",
+  "/assets/img/posts/uploads/2026/03/idQAXq_VIl_logos.webp",
+  "/assets/img/posts/uploads/2026/08/ICMarkets.webp",
+  "/assets/img/posts/uploads/2026/04/vtmarkets.webp",
+  "/assets/img/posts/uploads/2026/04/ec-markets.webp",
+  "/assets/img/posts/uploads/2025/12/ultima.webp"
+ ]
+}

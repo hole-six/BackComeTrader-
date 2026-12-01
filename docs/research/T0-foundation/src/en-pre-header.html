@@ -1,0 +1,107 @@
+<body class="min-h-dvh bg-page antialiased"><div hidden=""><!--$--><!--/$--></div><script>(function(){
+var d=document.documentElement,s=null;
+try{s=localStorage.getItem('bc-theme')}catch(e){}
+var t=s==='light'?'light':'dark';
+d.setAttribute('data-theme',t);
+var m=document.querySelector('meta[name="theme-color"]');
+if(m)m.setAttribute('content',t==='light'?'#eff1ea':'#08090b')})();</script><script>(function(){window.dataLayer=window.dataLayer||[];window.gtag=window.gtag||function(){window.dataLayer.push(arguments)};
+window.gtag('consent','default',{analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',wait_for_update:500});
+window.gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',region:["AT","BE","BG","HR","CY","CZ","DK","EE","FI","FR","DE","GR","HU","IS","IE","IT","LV","LI","LT","LU","MT","NL","NO","PL","PT","RO","SK","SI","ES","SE","GB","CH"]});
+try{var o=JSON.parse(localStorage.getItem("bc_consent_v1")||'null');
+if(o&&o.rev===2&&typeof o.ts==='number'&&Date.now()-o.ts<=31536000000){var g=function(b){return b===true?'granted':'denied'};
+window.gtag('consent','update',{analytics_storage:g(o.analytics),ad_storage:g(o.marketing),ad_user_data:g(o.marketing),ad_personalization:g(o.marketing)})}}catch(e){}})();</script><script>(function(w){
+if(w.__bcGaLite)return;w.__bcGaLite=1;
+var d=w.document,n=w.navigator,l=w.location,I='G-8NLTVFVY00',K='_ga_'+I.slice(2),q=w.dataLayer=w.dataLayer||[],J=encodeURIComponent;
+var N=['ad_storage','analytics_storage','ad_user_data','ad_personalization'],B=l.hostname.split('.').slice(-2).join('.');
+var go=0,wt=0,C,D={},U={},R=0,X=63072e3,P=Date.now(),M={},H=0,A=0,E=0,T=0,O=0,sc=0,Z=0,Y='';
+var on=(t,e,f,o)=>t.addEventListener(e,f,o),at=(e,k)=>e.getAttribute(k),pg=()=>l.href.split('#')[0];
+var L=pg(),F=d.referrer;
+var inR=()=>R&&(C===''||R.r.indexOf(C)>=0);
+var dv=k=>R&&R.v[k]&&inR()?R.v[k]:D[k];
+var ok=k=>(U[k]||dv(k))!='denied';
+var ix=v=>v=='granted'?2:v=='denied'?1:0;
+var gl=k=>'lmnpqrtuv'[ix(dv(k))*3+ix(U[k])];
+var rc=k=>{var m=d.cookie.match('(?:^|; )'+k+'=([^;]*)');return m?m[1]:''};
+var wc=(k,v)=>{d.cookie=k+'='+v+';path=/'+(/\.[a-z]+$/i.test(B)?';domain=.'+B:'')+(X?';max-age='+X:'')};
+var ps=v=>{var p=v.replace(/%24/g,'$').split('.'),o={};
+if(p[0]=='GS2')(p[2]||'').split('$').map(x=>o[x[0]]=x.slice(1));
+else if(p[0]=='GS1')o={s:p[2],o:p[3],g:p[4],t:p[5],j:p[6],l:p[7],h:p[8]};
+o.o=+o.o;o.t=+o.t;return o.s&&o.o&&o.t?o:0};
+var ss=en=>{var t=Date.now()/1e3|0,a=ok(N[1]),s,f=0,x=0,g;
+if(a){g=rc('_ga').split('.');if(g[3])M.c=g[2]+'.'+g[3];s=ps(rc(K))||M.s;M.k=1}
+else{if(M.k)M={};s=M.s}
+if(!M.c)M.c=(1+Math.random()*2147483646|0)+'.'+t,f=1;
+if(!s)s={s:t,o:1,t:t},f=x=1;
+else if(t>s.t+1800)s.s=t,s.o++,s.g=0,s.h=0,x=1;
+if(!x&&(E>1e4||en=='page_view'))s.g=1;
+s.j=Math.max(0,(+s.j||0)-Math.max(0,t-s.t))||60;
+s.t=t;M.s=s;
+if(a)wc('_ga','GA1.1.'+M.c),wc(K,'GS2.1.s'+s.s+'$o'+s.o+'$g'+(s.g==1?1:0)+'$t'+t+'$j'+s.j+'$l'+(s.l||0)+'$h'+(s.h||0)+(s.d?'$d'+s.d:''));
+return[f,x,s]};
+var tk=()=>{var t=Date.now();if(T)A+=t-T,E+=t-T;T=!O&&d.visibilityState=='visible'&&d.hasFocus()?t:0};
+var hit=(en,e,ee)=>{tk();var r=ss(en),s=r[2],k,v,y,p=['v=2','tid='+I,'_p='+P,'gcs=G1'+(ok(N[0])?1:0)+(ok(N[1])?1:0),'gcd=13'+N.map(gl).join(3)+'5l1','npa='+(ok(N[0])&&ok(N[3])?0:1),'dma='+(inR()?1:0),'cid='+M.c,'ul='+J((n.language||'').toLowerCase()),'sr='+w.screen.width+'x'+w.screen.height,Y,'_s='+ ++H,'sid='+s.s,'sct='+s.o,'seg='+(s.g==1?1:0),'dl='+J(L),F&&'dr='+J(F),'dt='+J(d.title),'en='+J(en),r[0]&&'_fv=1&_nsi=1',r[1]&&'_ss=1',ee&&'_ee=1'];
+for(k in e)v=e[k],y=typeof v,y=='number'?p.push('epn.'+J(k)+'='+v):v!=null&&y!='object'&&y!='function'&&p.push('ep.'+J(k)+'='+J((v+'').slice(0,100)));
+A&&p.push('_et='+A);A=0;
+v='https://www.google-analytics.com/g/collect?'+p.filter(x=>x).join('&');
+try{n.sendBeacon&&n.sendBeacon(v)||w.fetch(v,{method:'POST',keepalive:true,mode:'no-cors'}).catch(()=>0)}catch(x){}};
+var pv=(b,ee)=>{var u=new URLSearchParams(l.search),t=['q','s','search','query','keyword'].map(k=>u.get(k)).find(v=>v);
+t&&hit('view_search_results',{search_term:t});
+hit('page_view',b?{navigation_type:b}:{},ee);sc=0};
+var nav=()=>{var u=pg();u!=L&&(F=L,L=u,pv())};
+var cmd=a=>{if(!a||typeof a[0]!='string')return;var c=a[0],x=a[1],y=a[2]||{},v={},k;
+if(c=='consent'){for(k in y)/^(ad|analytics)_/.test(k)&&(v[k]=y[k]);x=='default'?y.region?R={v:v,r:[].concat(y.region).map(r=>(r+'').toUpperCase())}:Object.assign(D,v):x=='update'&&Object.assign(U,v)}
+else if(c=='js')P=+x||P;
+else if(c=='config'&&x==I){if(y.cookie_expires!=null)X=+y.cookie_expires;y.send_page_view!==false&&pv(0,1)}
+else if(c=='event'&&x&&(!y.send_to||(y.send_to+'').indexOf(I)>=0))hit(x,y,1)};
+var ad=(o,k,v)=>{v&&(o[k]=v)};
+var fo=(f,o)=>(ad(o,'form_id',at(f,'id')),ad(o,'form_name',at(f,'name')),o.form_destination=new URL(at(f,'action')||'',l.href).href,o.form_length=f.elements.length,o);
+var run=()=>{if(go)return;go=1;T=A=E=0;tk();
+q.map(a=>a&&a[0]=='consent'&&cmd(a));q.map(a=>a&&a[0]!='consent'&&cmd(a));
+var p=q.push;q.push=function(){[].map.call(arguments,cmd);return p.apply(q,arguments)};
+['pushState','replaceState'].map(k=>{var f=w.history[k];w.history[k]=function(){var r=f.apply(this,arguments);setTimeout(nav,100);return r}});
+on(w,'popstate',()=>setTimeout(nav,100));
+on(w,'scroll',()=>{sc||Z||(Z=setTimeout(()=>{Z=0;!sc&&w.innerHeight+w.scrollY>=.9*d.documentElement.scrollHeight&&(sc=1,hit('scroll',{percent_scrolled:90}))},200))},{passive:true});
+on(d,'click',e=>{var a=e.target.closest&&e.target.closest('a[href]'),o={},u,m;if(!a)return;try{u=new URL(a.href)}catch(x){return}
+if(!/^https?:$/.test(u.protocol))return;
+m=u.pathname.match(/\.(pdf|xlsx?|docx?|txt|rtf|csv|exe|key|pp[st]x?|7z|pkg|rar|gz|zip|avi|mov|mp4|mpe?g|wmv|midi?|mp3|wav|wma)$/i);ad(o,'link_id',a.id);
+if(m)o.link_url=u.href,ad(o,'link_text',a.textContent.trim()),o.file_name=u.pathname,o.file_extension=m[1].toLowerCase(),hit('file_download',o);
+else if(!('.'+u.hostname).endsWith('.'+B))ad(o,'link_classes',at(a,'class')),o.link_url=u.href,o.link_domain=u.hostname,o.outbound='true',hit('click',o)},true);
+on(d,'input',e=>{var f=e.target.form;f&&!f.__bcS&&(f.__bcS=1,hit('form_start',fo(f,{})))},true);
+on(w,'submit',e=>{var f=e.target,s=e.submitter;f.elements&&!e.defaultPrevented&&hit('form_submit',fo(f,s?{form_submit_text:s.textContent.trim()}:{}))});
+nav()};
+var geo=()=>{wt=1;var t=setTimeout(()=>{C=C||'';run()},2000);
+w.fetch('/cdn-cgi/trace').then(r=>r.text()).then(x=>{go||(C=(x.match(/(?:^|\n)loc=([A-Z]{2})\b/)||[0,''])[1])}).catch(()=>{C=C||''}).then(()=>{clearTimeout(t);run()})};
+var st=()=>{q.map(a=>a&&a[0]=='consent'&&cmd(a));R&&!Object.keys(U).length?geo():run()};
+var hd=()=>{go&&(tk(),A&&hit('user_engagement',{}))};
+on(d,'visibilitychange',()=>d.visibilityState=='hidden'?hd():tk());
+on(w,'focus',tk);on(w,'blur',tk);
+on(w,'pagehide',()=>{O=1;if(!go){wt&&(C=C||'');run()}hd()});
+on(w,'pageshow',e=>{O=0;e.persisted&&go&&pv('back_forward_cache')});
+try{n.userAgentData.getHighEntropyValues(['fullVersionList','model','platformVersion']).then(h=>{Y='uafvl='+J((h.fullVersionList||[]).map(b=>J(b.brand)+';'+b.version).join('|'))+'&uamb='+(h.mobile?1:0)+'&uam='+J(h.model||'')+'&uap='+J(h.platform||'')+'&uapv='+J(h.platformVersion||'')})}catch(x){}
+var id=()=>w.requestIdleCallback?w.requestIdleCallback(st,{timeout:2e3}):setTimeout(st,1);
+d.readyState=='complete'?id():on(w,'load',id)})(window);</script><script>window.dataLayer=window.dataLayer||[];window.gtag=window.gtag||function(){window.dataLayer.push(arguments)};
+window.gtag('js',new Date());window.gtag('config',"G-8NLTVFVY00",{cookie_expires:34128000});</script><script>(function(){var I="1043666184690051";
+function L(){if(window.fbq)return;!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+window.fbq('init',I);window.fbq('track','PageView')}
+try{var o=JSON.parse(localStorage.getItem("bc_consent_v1")||'null');
+if(o&&o.rev===2&&typeof o.ts==='number'&&Date.now()-o.ts<=31536000000&&o.marketing===true)L()}catch(e){}
+window.addEventListener('bc:consent',function(e){if(e&&e.detail&&e.detail.marketing===true)L()})})();</script><a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50 focus:rounded focus:bg-cta focus:px-3 focus:py-2 focus:text-cta-ink">Skip To Content</a><script>try{var u=parseInt(localStorage.getItem('bc_turbo_bar_until')||'0',10);if(u>Date.now()||Date.now()>Date.parse('2027-04-28T23:59:59Z'))document.documentElement.classList.add('ldtb-off');}catch(e){}</script><div class="ldtb ldtb--turbo" id="ldtb" role="region" aria-label="Exness Turbo – Extra Rewards On 5-Minute Trades" data-start="2026-10-01T00:00:00+07:00" data-end="2027-04-28T23:59:59Z"><a class="ldtb-link" href="/en/exness-turbo"><span class="ldtb-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M13 3 5 13.5h6L10 21l8-10.5h-6L13 3Z"></path></svg></span><span class="ldtb-tag"><span class="ldtb-ex">Exness</span> Turbo</span><span class="ldtb-sep" aria-hidden="true"></span><span class="ldtb-txt">Up to <b>+5% extra</b> on your rebate for Exness trades closed within 5 minutes</span><span class="ldtb-short"><b>+5% extra</b> on trades ≤ 5 min</span><span class="ldtb-go">See Details<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="size-[1em] shrink-0 "><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></a><button class="ldtb-x" type="button" id="ldtbClose" aria-label="Dismiss">×</button></div><script id="bc-ldtb-js">(function(){var bar=document.getElementById('ldtb');if(!bar)return;var st=Date.parse(bar.getAttribute('data-start'));var en=Date.parse(bar.getAttribute('data-end'));var timer=null;var L={"before":"","left":"","d":""};function pad(n){return(n<10?'0':'')+n}
+function off(){document.documentElement.classList.add('ldtb-off');clearInterval(timer)}
+function tick(){var cd=document.getElementById('ldtb-cd');if(!cd)return;if(isNaN(st)||isNaN(en))return;var now=Date.now(),target,prefix;if(now<st){target=st;prefix=L.before}else if(now<=en){target=en;prefix=L.left}else{off();return}
+var t=Math.max(0,Math.floor((target-now)/1000));var d=Math.floor(t/86400),h=Math.floor(t%86400/3600),m=Math.floor(t%3600/60),s=t%60;cd.setAttribute('data-cd',prefix+(d>0?(d+L.d):'')+pad(h)+':'+pad(m)+':'+pad(s))}
+tick();if(document.getElementById('ldtb-cd'))timer=setInterval(tick,1000);document.addEventListener('click',function(e){var n=e.target&&e.target.closest?e.target.closest('#ldtbClose'):null;if(!n)return;e.preventDefault();e.stopPropagation();off();try{localStorage.setItem('bc_turbo_bar_until',String(Date.now()+7*864e5))}catch(_){}})})()</script><div id="bcdc" hidden="" role="dialog" aria-modal="true" aria-labelledby="bcdc-t" tabindex="-1" class="bc-dc-scrim fixed inset-0 z-[100002] flex items-center justify-center p-[18px] opacity-0 outline-none transition-opacity duration-200 motion-reduce:transition-none"><div class="bc-glass-dialog relative w-full max-w-[430px] rounded-[26px] px-7 pt-8 pb-5 text-center"><svg aria-hidden="true" viewBox="0 0 24 24" class="bc-dc-ico mx-auto mb-3 size-[46px] rounded-[14px] p-3 text-warn" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.46 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"></path><path d="M12 9v4M12 17h.01"></path></svg><h3 id="bcdc-t" class="mb-3.5 text-[19px] leading-snug font-extrabold text-ink">Disclaimer</h3><p class="mb-3 text-[13.5px] leading-[1.7] text-ink-3">All content on this website is for informational purposes only and does not constitute investment advice.</p><p class="mb-3 text-[13.5px] leading-[1.7] text-ink-3">Trading forex CFDs involves significant risks, including legal and regulatory risks in certain jurisdictions. Please research carefully before deciding to participate.</p><button type="button" id="bcdc-ok" class="bc-dc-ok mt-4 block w-full cursor-pointer rounded-[14px] bg-cta px-4 py-3.5 text-sm font-extrabold tracking-wide text-cta-ink transition-[filter,transform] hover:brightness-105 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus">I UNDERSTAND</button><a href="/en/risk-disclaimer" class="bc-dc-more mt-3 inline-block rounded-full px-3 py-1.5 text-xs text-ink-dim underline underline-offset-[3px] transition-colors hover:text-warn focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus">Read the full Risk Disclosure</a></div></div><script>(function(){var K='bc_disc_v1',TTL=2592000000,p=document.getElementById('bcdc');if(!p)return;
+try{if(Date.now()-(+localStorage.getItem(K)||0)<TTL)return}catch(e){}
+var prev=null;
+function items(){return [].slice.call(p.querySelectorAll('a[href],button:not([disabled])')).filter(function(n){return n.getClientRects().length>0})}
+function ok(){try{localStorage.setItem(K,String(Date.now()))}catch(e){}
+p.style.opacity='';p.style.pointerEvents='none';document.removeEventListener('keydown',key);
+setTimeout(function(){p.hidden=true;if(prev&&typeof prev.focus==='function')prev.focus()},220)}
+function key(e){if(e.key==='Escape'){ok();return}
+if(e.key!=='Tab')return;var f=items();if(!f.length)return;
+var first=f[0],last=f[f.length-1],cur=document.activeElement,inside=p.contains(cur);
+if(e.shiftKey){if(!inside||cur===first||cur===p){e.preventDefault();last.focus()}}
+else if(!inside||cur===last){e.preventDefault();first.focus()}}
+prev=document.activeElement;p.hidden=false;p.style.opacity='1';
+requestAnimationFrame(function(){setTimeout(function(){try{p.focus({preventScroll:true})}catch(e){p.focus()}},0)});
+var b=document.getElementById('bcdc-ok');if(b)b.addEventListener('click',ok);
+document.addEventListener('keydown',key)})()</script>

@@ -1,0 +1,218 @@
+{
+ "slug": "what-is-cfd-trading",
+ "lang": "en",
+ "url": "/en/what-is-cfd-trading",
+ "title": "What Is CFD Trading? How It Works, Pros, Cons And 5 Key Risks",
+ "seoTitle": "What Is CFD Trading? How It Works, Pros, Cons & 5 Risks",
+ "description": "What is CFD trading? Learn how CFDs work, leverage and margin, the 4 cost types, the 5 biggest risks, and whether CFD trading is legal in Vietnam.",
+ "excerpt": "Learn what CFD trading is, how CFDs work, their key advantages and disadvantages, and the 5 major risks…",
+ "category": "knowledge",
+ "categoryName": "Trading Basics",
+ "categories": [
+  "knowledge",
+  "forex",
+  "crypto"
+ ],
+ "tags": [
+  "Forex",
+  "Crypto"
+ ],
+ "author": "mrdat",
+ "reviewer": "",
+ "published": "2026-08-26",
+ "updated": "2026-09-10",
+ "publishedAt": "2026-08-26T05:54:50+00:00",
+ "updatedAt": "2026-09-10T04:38:15+00:00",
+ "readingMinutes": 12,
+ "cover": "/assets/img/posts/uploads/2026/08/what-is-cfd-trading-768x432.webp",
+ "coverAlt": "What Is CFD Trading? How It Works, Pros, Cons and 5 Key Risks",
+ "coverCard": "/assets/img/posts/uploads/2026/08/what-is-cfd-trading-300x169.webp",
+ "summaryLabel": "Summary",
+ "summary": "Learn what CFD trading is, how CFDs work, their key advantages and disadvantages, and the 5 major risks traders should understand before entering the market.",
+ "toc": [
+  {
+   "id": "what_is_cfd_trading_contract_for_difference_explained",
+   "text": "What Is CFD Trading? Contract for Difference Explained",
+   "level": 2
+  },
+  {
+   "id": "what_does_cfd_stand_for",
+   "text": "What Does CFD Stand For?",
+   "level": 3
+  },
+  {
+   "id": "is_cfd_trading_the_same_as_forex",
+   "text": "Is CFD Trading the Same as Forex?",
+   "level": 3
+  },
+  {
+   "id": "how_does_cfd_trading_work",
+   "text": "How Does CFD Trading Work?",
+   "level": 2
+  },
+  {
+   "id": "a_worked_buy_and_sell_example",
+   "text": "A Worked Buy and Sell Example",
+   "level": 3
+  },
+  {
+   "id": "5_key_components_of_a_cfd_order",
+   "text": "5 Key Components of a CFD Order",
+   "level": 3
+  },
+  {
+   "id": "how_leverage_and_margin_work_in_cfd_trading",
+   "text": "How Leverage and Margin Work in CFD Trading",
+   "level": 3
+  },
+  {
+   "id": "what_costs_are_involved_in_cfd_trading",
+   "text": "What Costs Are Involved in CFD Trading?",
+   "level": 3
+  },
+  {
+   "id": "cfd_trading_across_markets_the_most_common_asset_classes",
+   "text": "CFD Trading Across Markets: The Most Common Asset Classes",
+   "level": 2
+  },
+  {
+   "id": "pros_and_cons_of_cfd_trading",
+   "text": "Pros and Cons of CFD Trading",
+   "level": 2
+  },
+  {
+   "id": "5_key_advantages_of_cfds",
+   "text": "5 Key Advantages of CFDs",
+   "level": 3
+  },
+  {
+   "id": "drawbacks_to_consider_before_you_start",
+   "text": "Drawbacks to Consider Before You Start",
+   "level": 3
+  },
+  {
+   "id": "the_5_biggest_risks_in_cfd_trading",
+   "text": "The 5 Biggest Risks in CFD Trading",
+   "level": 2
+  },
+  {
+   "id": "5_basic_ways_for_new_traders_to_reduce_risk",
+   "text": "5 Basic Ways for New Traders to Reduce Risk",
+   "level": 3
+  },
+  {
+   "id": "is_cfd_trading_legal_where_you_live",
+   "text": "Is CFD Trading Legal Where You Live?",
+   "level": 2
+  },
+  {
+   "id": "local_rules_come_first",
+   "text": "Local Rules Come First",
+   "level": 3
+  },
+  {
+   "id": "cfd_vs_forex_vs_shares_a_side-by-side_comparison",
+   "text": "CFD vs Forex vs Shares: A Side-by-Side Comparison",
+   "level": 2
+  },
+  {
+   "id": "should_you_try_cfd_trading_a_straight_answer_for_beginners",
+   "text": "Should You Try CFD Trading? A Straight Answer for Beginners",
+   "level": 2
+  },
+  {
+   "id": "who_is_cfd_trading_for",
+   "text": "Who Is CFD Trading For?",
+   "level": 3
+  },
+  {
+   "id": "start_cfd_trading_with_backcomio_-_get_up_to_100_of_the_ib_commission",
+   "text": "Start CFD Trading With BackComTrader — Get Up To 100% Of The IB Commission",
+   "level": 3
+  },
+  {
+   "id": "conclusion",
+   "text": "Conclusion",
+   "level": 2
+  },
+  {
+   "id": "frequently_asked_questions",
+   "text": "Frequently Asked Questions",
+   "level": 2
+  },
+  {
+   "id": "do_you_own_the_asset_when_you_trade_a_cfd",
+   "text": "Do You Own the Asset When You Trade a CFD?",
+   "level": 3
+  },
+  {
+   "id": "is_a_cfd_the_same_as_forex",
+   "text": "Is a CFD the Same as Forex?",
+   "level": 3
+  },
+  {
+   "id": "should_beginners_try_cfd_trading",
+   "text": "Should Beginners Try CFD Trading?",
+   "level": 3
+  },
+  {
+   "id": "what_is_a_cfd_in_the_stock_market",
+   "text": "What Is a CFD in the Stock Market?",
+   "level": 3
+  },
+  {
+   "id": "how_much_capital_do_you_need_to_start",
+   "text": "How Much Capital Do You Need to Start?",
+   "level": 3
+  },
+  {
+   "id": "can_you_lose_more_than_your_deposit",
+   "text": "Can You Lose More Than Your Deposit?",
+   "level": 3
+  },
+  {
+   "id": "when_are_cfd_overnight_fees_charged",
+   "text": "When Are CFD Overnight Fees Charged?",
+   "level": 3
+  },
+  {
+   "id": "does_backcomio_make_cfd_trading_less_risky",
+   "text": "Does BackComTrader Make CFD Trading Less Risky?",
+   "level": 3
+  }
+ ],
+ "html": "<p><strong>What is CFD trading?</strong> A CFD (Contract for Difference) lets you trade on the price movement of an asset <strong>without owning the underlying asset</strong>. Call the direction correctly and you profit; call it wrong and you lose — and leverage magnifies both outcomes.</p>\n<p>CFDs can be based on Forex, gold, oil, indices, shares, crypto and many other markets depending on the broker. That flexibility is why <strong>CFD trading</strong> is popular with short-term traders, but it is not a product that suits everyone.</p>\n<p>This guide from <strong>BackComTrader</strong> explains what a CFD is, how CFD trading works, its pros and cons, and the risks you should understand before placing a live order.</p>\n<h2 id=\"what_is_cfd_trading_contract_for_difference_explained\">What Is CFD Trading? Contract For Difference Explained</h2>\n<p>A CFD is a derivative contract between a trader and a CFD provider. The two sides settle the <strong>difference in the asset&#8217;s price between opening and closing the position</strong>. Instead of buying and holding an actual share, you trade on the price movement of that share.</p>\n<p class=\"backcom-note-block\"><strong>Profit/Loss = Price difference × Position size – Trading costs</strong></p>\n<p>This is the single most important point about <strong>CFD trading</strong>: you never directly own the gold, the shares, the Bitcoin or any other underlying asset — you only trade its price movement.</p>\n<figure><img width=\"1024\" height=\"576\" src=\"/assets/img/posts/uploads/2026/08/contract-for-difference-definition-1024x576.webp\" alt=\"What is CFD trading - contract for difference concept explained\" loading=\"lazy\" decoding=\"async\"><figcaption>The CFD concept — a contract for difference</figcaption></figure>\n<h3 id=\"what_does_cfd_stand_for\">What Does CFD Stand For?</h3>\n<p>CFD stands for <strong>Contract for Difference</strong>. It is an OTC product, traded directly between the client and the broker rather than on a centralised exchange.</p>\n<p>The UK&#8217;s <a href=\"https://www.fca.org.uk/publications/policy-statements/ps19-18-restricting-contract-difference-products\" target=\"_blank\" rel=\"noopener\">FCA</a> classifies CFDs as complex, leveraged derivatives and requires providers to warn retail clients clearly about the risks.</p>\n<h3 id=\"is_cfd_trading_the_same_as_forex\">Is CFD Trading The Same As Forex?</h3>\n<p><strong>CFD trading is not the same thing as Forex.</strong></p>\n<ul><li><strong>Forex</strong> is the market where currencies such as EUR, USD, GBP and JPY are traded.</li><li><strong>A CFD</strong> is a contract structure used to trade the price movement of an asset.</li><li>Currency pairs may be offered as CFDs or as rolling spot contracts, depending on the broker and the jurisdiction.</li></ul>\n<p><strong>Forex is a market and an underlying asset; a CFD is the type of contract used to access its price movement.</strong></p>\n<h2 id=\"how_does_cfd_trading_work\">How Does CFD Trading Work?</h2>\n<p>In <strong>CFD trading</strong> you do not buy the real asset — you pick a direction: <strong>Buy/Long</strong> if you expect the price to rise, <strong>Sell/Short</strong> if you expect it to fall. The broker settles your profit or loss based on the gap between your entry and exit prices.</p>\n<h3 id=\"a_worked_buy_and_sell_example\">A Worked Buy And Sell Example</h3>\n<p>Say a share CFD is priced at <strong>100 USD</strong> and a trader opens 10 CFDs:</p>\n<ul><li><strong>Buy at 100, price rises to 105:</strong> a 5 USD difference × 10 = <strong>50 USD</strong> gross profit.</li><li><strong>Buy at 100, price falls to 95:</strong> roughly a <strong>50 USD</strong> loss.</li><li><strong>Sell at 100:</strong> the outcome reverses — a fall to 95 is a profit, a rise to 105 is a loss, both around 50 USD.</li></ul>\n<p>These figures exclude spread, commission and overnight fees. The flexibility of CFD trading is that you can trade both rising and falling markets — and that is exactly where the risk sits too.</p>\n<p>Those excluded costs matter more than beginners expect. On a 50 USD gross profit, a few dollars of spread and commission is a meaningful share of the result — and on a position held for a week, swap alone can turn a small winner into a loser. Cost is not a footnote in CFD trading; it is part of the strategy.</p>\n<h3 id=\"5_key_components_of_a_cfd_order\">5 Key Components Of A CFD Order</h3>\n<figure><img width=\"1024\" height=\"576\" src=\"/assets/img/posts/uploads/2026/08/5-key-components-of-a-cfd-order-1024x576.webp\" alt=\"5 key components that make up a CFD trading order\" loading=\"lazy\" decoding=\"async\"><figcaption>The 5 components that make up a CFD order</figcaption></figure>\n<ol start=\"1\"><li><strong>Underlying asset:</strong> Forex, gold, oil, indices, shares or crypto.</li><li><strong>Direction:</strong> Buy if you expect a rise, Sell if you expect a fall.</li><li><strong>Position size:</strong> the number of lots or contracts you open.</li><li><strong>Leverage and margin:</strong> these set how much capital is tied up holding the position.</li><li><strong>Costs:</strong> spread, commission, swap and other broker fees.</li></ol>\n<p>To see how one broker&#8217;s costs work in practice, read our breakdown of <a href=\"/en/exness-trading-fees\">Exness trading fees</a>, and <a href=\"/en/mt4-vs-mt5-differences\">the differences between MT4 and MT5</a> if you are still choosing a platform.</p>\n<h3 id=\"how_leverage_and_margin_work_in_cfd_trading\">How Leverage And Margin Work In CFD Trading</h3>\n<p>Understanding <strong>CFD trading</strong> is incomplete without understanding leverage. Leverage lets you open a position larger than your actual capital; the portion of capital locked up to hold that position is called <strong>margin</strong>.</p>\n<p class=\"backcom-note-block\"><strong>Required margin = Position value ÷ Leverage</strong></p>\n<p>For example, opening a CFD position worth <strong>10,000 USD</strong> at <strong>1:100</strong> leverage requires <strong>100 USD</strong> of margin. If the price moves just 1%, the profit or loss is 100 USD — <strong>the entire margin</strong>. That is how leverage magnifies both directions.</p>\n<p>Brokers monitor your <strong>Margin Level = Equity ÷ Margin × 100%</strong>. When it falls below the stop out threshold — typically 20–50% depending on the broker — the system automatically closes part or all of your positions to protect the balance.</p>\n<p>Many regulators also cap retail leverage — for instance 1:30 on major currency pairs, and considerably lower on crypto or share CFDs.</p>\n<h3 id=\"what_costs_are_involved_in_cfd_trading\">What Costs Are Involved In CFD Trading?</h3>\n<p>Understanding <strong>CFD trading</strong> also means knowing exactly what you are paying. Costs erode returns fastest for high-frequency traders, and a CFD order typically generates four of them:</p>\n<ol start=\"1\"><li><strong>Spread:</strong> the gap between the Bid and Ask price, paid the moment you open a position.</li><li><strong>Commission:</strong> a per-lot charge, common on Raw or Zero accounts that offer tighter spreads.</li><li><strong>Swap (overnight fee):</strong> charged when a position is held past the daily rollover; it can be positive or negative depending on direction and interest rate differentials.</li><li><strong>Other fees:</strong> currency conversion, withdrawals or inactivity charges.</li></ol>\n<p>The same instrument can cost several times more at one broker than another. Compare account structures in our guide to <a href=\"/en/xm-account-types\">XM account types</a> or the head-to-head <a href=\"/en/compare-exness-with-other-brokers\">Exness vs other brokers comparison</a> before committing capital.</p>\n<h2 id=\"cfd_trading_across_markets_the_most_common_asset_classes\">CFD Trading Across Markets: The Most Common Asset Classes</h2>\n<p>The exact catalogue depends on the broker, but these are the asset classes you will find almost everywhere:</p>\n<ul><li><strong>Forex CFDs:</strong> pairs such as EUR/USD, GBP/USD and USD/JPY — the deepest liquidity and the tightest spreads.</li><li><strong>Precious metal CFDs:</strong> gold (XAU/USD) and silver, among the most heavily traded instruments in Southeast Asia.</li><li><strong>Energy CFDs:</strong> WTI crude, Brent crude and natural gas, which move sharply on geopolitical news.</li><li><strong>Index CFDs:</strong> S&amp;P 500, Nasdaq 100, DAX — exposure to a whole basket of shares in a single order.</li><li><strong>Share CFDs:</strong> Apple, Tesla, Amazon and others, without opening a foreign brokerage account.</li><li><strong>Crypto CFDs:</strong> BTC and ETH, usually with tighter leverage caps because of their volatility.</li></ul>\n<p>Trading hours are the practical catch here: Forex CFDs run almost around the clock on weekdays, while share and index CFDs follow their home exchange sessions and energy contracts have their own rollover dates. A position left open outside liquid hours faces wider spreads and thinner books.</p>\n<p>Each group has its own trading hours, spreads and overnight charges. Gold and US indices in particular react hard to interest rate policy — see <a href=\"/en/what-is-the-fed-interest-rate-gold-usd\">what the Fed is and how its rate decisions move gold and the USD</a>. New traders are better off starting with one or two familiar markets than spreading orders thin.</p>\n<h2 id=\"pros_and_cons_of_cfd_trading\">Pros And Cons Of CFD Trading</h2>\n<figure><img width=\"1024\" height=\"576\" src=\"/assets/img/posts/uploads/2026/08/advantages-and-disadvantages-of-cfd-trading-1024x576.webp\" alt=\"Pros and cons of CFD trading compared side by side\" loading=\"lazy\" decoding=\"async\"><figcaption>The advantages and drawbacks of CFD trading</figcaption></figure>\n<p>Most of the debate around <strong>CFD trading</strong> comes down to this trade-off: CFDs are more flexible than unleveraged investing, but they carry considerably more risk.</p>\n<h3 id=\"5_key_advantages_of_cfds\">5 Key Advantages Of CFDs</h3>\n<ol start=\"1\"><li><strong>Trade in both directions:</strong> find opportunities in rising and falling markets alike.</li><li><strong>Access to many markets</strong> from a single platform.</li><li><strong>Leverage:</strong> only a fraction of the position value has to be posted as margin.</li><li><strong>Convenience:</strong> built into MT4, MT5, WebTrader and broker apps.</li><li><strong>No custody required:</strong> nothing to store, unlike physical gold, shares or crypto.</li></ol>\n<h3 id=\"drawbacks_to_consider_before_you_start\">Drawbacks To Consider Before You Start</h3>\n<p>The most distinctive drawback is that you <strong>never own the underlying asset</strong>, so share CFDs carry no shareholder rights. On top of that, leverage magnifies losses, spread/commission/swap costs accumulate over time, and the OTC structure adds broker-related risk — all analysed in detail below.</p>\n<p>The FCA requires UK-regulated CFD brokers to <a href=\"https://handbook.fca.org.uk/handbook/cobs22/cobs22s5\" target=\"_blank\" rel=\"noopener\">display the percentage of retail accounts that lose money</a>, precisely because CFDs are classified as complex, high-risk products.</p>\n<h2 id=\"the_5_biggest_risks_in_cfd_trading\">The 5 Biggest Risks In CFD Trading</h2>\n<p>Understanding <strong>CFD trading</strong> but skipping risk management is the single most common beginner mistake:</p>\n<ol start=\"1\"><li><strong>Leverage risk:</strong> a small market move produces a large change in your balance.</li><li><strong>Margin calls and stop outs:</strong> if equity drops below the threshold, the broker can demand more margin or close positions automatically.</li><li><strong>Volatility and slippage:</strong> during major news or thin liquidity, orders can fill away from the expected price.</li><li><strong>Accumulating costs:</strong> spread, commission and overnight fees weigh heavily on positions held for days.</li><li><strong>Broker risk:</strong> because CFDs are OTC, you need to check the legal entity, its licence and its client protection arrangements.</li></ol>\n<p><a href=\"https://www.esma.europa.eu/press-news/esma-news/esma-reminds-firms-their-obligations-under-cfd-product-intervention-measures\" target=\"_blank\" rel=\"noopener\">ESMA</a> reiterated in 2026 that CFDs remain subject to investor protection measures such as leverage limits, margin close-out rules and negative balance protection in the jurisdictions where they apply. <a href=\"https://www.asic.gov.au/about-asic/news-centre/news-items/read-this-before-trading-cfds\" target=\"_blank\" rel=\"noopener\">ASIC</a> publishes a similar warning for Australian retail clients.</p>\n<h3 id=\"5_basic_ways_for_new_traders_to_reduce_risk\">5 Basic Ways For New Traders To Reduce Risk</h3>\n<ol start=\"1\"><li><strong>Do not use maximum leverage</strong> simply because the broker offers it.</li><li><strong>Cap the risk on every order</strong> and use a Stop Loss.</li><li><strong>Verify the broker&#8217;s licence</strong> on the regulator&#8217;s own website.</li><li><strong>Understand spread, commission and swap in full</strong> before opening a position.</li><li><strong>Practise on a Demo account</strong> before risking real capital.</li></ol>\n<p>Be wary of platforms that guarantee profits, offer to trade on your behalf or pressure you into depositing — see the <a href=\"/en/signs-of-forex-broker-scam-how-to-avoid\">signs of a Forex broker scam and how to avoid them</a>.</p>\n<h2 id=\"is_cfd_trading_legal_where_you_live\">Is CFD Trading Legal Where You Live?</h2>\n<p>Three things need to be kept apart here: the <strong>CFD product</strong>, the <strong>foreign exchange service</strong>, and the <strong>legal standing of the provider</strong>. An FCA, ASIC or CySEC licence held abroad does not mean that broker is <strong>licensed to serve clients in every country</strong>.</p>\n<h3 id=\"local_rules_come_first\">Local Rules Come First</h3>\n<p>Many countries limit who may offer leveraged foreign exchange or CFD products to local residents, and some do not allow retail CFDs at all. Check what applies where you live <strong>before</strong> you open an account with an offshore broker.</p>\n<p>Practical takeaways for traders:</p>\n<ul><li>A licence in one country is not automatically a licence to serve clients in yours.</li><li>Recourse through your local authorities in a dispute with an offshore broker may be limited.</li><li>Treatment can differ by CFD type and underlying asset.</li><li>Seek professional advice where significant capital is involved.</li></ul>\n<p>So the question &#8220;is CFD trading legal?&#8221; has to be answered by looking at <strong>the specific product, the provider and the scope of its licence</strong> — not at the label &#8220;CFD&#8221;.</p>\n<h2 id=\"cfd_vs_forex_vs_shares_a_side-by-side_comparison\">CFD vs Forex vs Shares: A Side-By-Side Comparison</h2>\n<p>The quickest way to pin down what <strong>CFD trading</strong> really is: put it next to two more familiar alternatives.</p>\n<figure><div data-block=\"table\"><table><thead><tr><th>Criterion</th><th>CFD</th><th>Forex</th><th>Cash equities</th></tr></thead><tbody><tr><td>Nature</td><td>Derivative contract</td><td>Currency market</td><td>Share ownership</td></tr><tr><td>Asset ownership</td><td>No</td><td>Depends on structure</td><td>Yes</td></tr><tr><td>Leverage</td><td>Usually available</td><td>Usually available in retail Forex</td><td>Typically lower</td></tr><tr><td>Instruments</td><td>Forex, gold, oil, indices, shares</td><td>Currency pairs</td><td>Shares</td></tr><tr><td>Costs</td><td>Spread, commission, swap</td><td>Spread, commission, swap</td><td>Brokerage fees, taxes and levies</td></tr></tbody></table>\n</div>\n</figure>\n<p><strong>Forex and CFDs are not opposites</strong> — a retail trader may well be trading a currency pair through a CFD structure, depending on the broker and the jurisdiction.</p>\n<h2 id=\"should_you_try_cfd_trading_a_straight_answer_for_beginners\">Should You Try CFD Trading? A Straight Answer For Beginners</h2>\n<p>There is no universal answer. CFDs suit you if you understand the product, manage capital well and genuinely accept high risk; if you are looking for a safe investment vehicle, be cautious.</p>\n<h3 id=\"who_is_cfd_trading_for\">Who Is CFD Trading For?</h3>\n<ul><li>Traders who understand how Buy, Sell, margin and leverage actually work.</li><li>Those with a risk management plan who follow the market regularly.</li><li>People who want to trade price movement rather than hold long term, and who accept they may lose their trading capital.</li></ul>\n<p>CFD trading is <strong>not suitable</strong> if you are borrowing to trade, need to preserve capital absolutely, or do not yet understand how margin and stop out work.</p>\n<h3 id=\"start_cfd_trading_with_backcomio_-_get_up_to_100_of_the_ib_commission\">Start CFD Trading With BackComTrader — Get Up To 100% Of The IB Commission</h3>\n<p>Once you have decided to trade, the remaining variable you control is <strong>cost</strong>. BackComTrader pays rebates across a range of <a href=\"/en/broker\">Forex and CFD brokers</a> — depending on the broker and account type, up to <strong>100% of the IB commission BackComTrader receives</strong>.</p>\n<p>Pick a broker, link your account and trade as usual — the system reconciles volume and pays the rebate under each broker&#8217;s policy. See <a href=\"/en/broker/exness\">Exness Rebates</a>, <a href=\"/en/broker/xm\">XM Rebates</a>, <a href=\"/en/broker/vantage\">Vantage Rebates</a>, or check the <a href=\"/en/so-sanh-hoan-phi-cac-san\">broker rebate comparison table</a>. If the mechanics are new to you, start with <a href=\"/en/what-is-forex-rebate-how-to-calculate-cashback-per-lot\">what a Forex rebate is and how it is calculated per lot</a>.</p>\n<p class=\"backcom-note-block\"><strong>Note:</strong> A rebate only reduces part of your trading cost. It does not reduce market risk and does not guarantee a profit.</p>\n<h2 id=\"conclusion\">Conclusion</h2>\n<p>In short, <strong>CFD trading</strong> means using a derivative contract to trade price movement without owning the asset, in both directions, with leverage available.</p>\n<p>That same leverage is what makes CFD trading high risk. Learn margin, stop out, spread, commission and swap, and check your broker&#8217;s legal standing before you commit real money — for a beginner the priority is not the highest leverage but <strong>protecting capital and controlling risk</strong>.</p>\n<p>If you do go ahead, treat cost as the one variable fully under your control: a tighter spread, a lower commission and a rebate on every lot compound quietly in your favour over hundreds of trades.</p>\n<h2 id=\"frequently_asked_questions\">Frequently Asked Questions</h2>\n<h3 id=\"do_you_own_the_asset_when_you_trade_a_cfd\">Do You Own The Asset When You Trade A CFD?</h3>\n<p>No. The core of <strong>CFD trading</strong> is that you settle only the price difference between opening and closing the position — you never own the underlying asset.</p>\n<h3 id=\"is_a_cfd_the_same_as_forex\">Is A CFD The Same As Forex?</h3>\n<p>No. Forex is the currency market; a CFD is a type of derivative contract. Currency pairs may be offered as CFDs depending on the broker and the jurisdiction.</p>\n<h3 id=\"should_beginners_try_cfd_trading\">Should Beginners Try CFD Trading?</h3>\n<p>Only after you understand leverage, margin, costs and risk management. A Demo account is the right place to get comfortable before using live capital.</p>\n<h3 id=\"what_is_a_cfd_in_the_stock_market\">What Is A CFD In The Stock Market?</h3>\n<p>It is a contract for difference based on a share price. You gain or lose with the price but do not own the share, so there are no voting rights and dividend handling is set by the broker.</p>\n<h3 id=\"how_much_capital_do_you_need_to_start\">How Much Capital Do You Need To Start?</h3>\n<p>Many brokers allow accounts from a few tens of dollars, but a very small balance hits stop out after a single adverse move. Position size relative to your balance matters far more than the minimum deposit.</p>\n<h3 id=\"can_you_lose_more_than_your_deposit\">Can You Lose More Than Your Deposit?</h3>\n<p>It depends on the broker and the jurisdiction. In regions covered by ESMA-style rules, negative balance protection caps a retail client&#8217;s loss at the account balance. Outside those regimes it is a broker policy rather than a legal guarantee, so check the client agreement before assuming you are protected.</p>\n<h3 id=\"when_are_cfd_overnight_fees_charged\">When Are CFD Overnight Fees Charged?</h3>\n<p>Swap applies when a position is still open at the broker&#8217;s daily rollover, usually 00:00 server time. Positions held through Wednesday are typically charged triple to cover the weekend.</p>\n<h3 id=\"does_backcomio_make_cfd_trading_less_risky\">Does BackComTrader Make CFD Trading Less Risky?</h3>\n<p>No. BackComTrader returns part of your trading cost under each broker&#8217;s policy. A rebate can improve your cost base but it <strong>does not remove market risk or guarantee a profit</strong>.</p>\n<aside data-block=\"top-brokers\" aria-label=\"Top Trusted Forex Brokers 2026\"><p data-role=\"badge\">★ Recommended</p>\n<p data-role=\"title\">Top Trusted Forex Brokers 2026</p>\n<ul><li><a href=\"https://go.backcom.io/exness\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/01/exness.webp\" alt=\"Exness\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Exness</strong><span data-role=\"rating\">4.9</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://go.backcom.io/xm\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/12/xm.webp\" alt=\"XM\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>XM</strong><span data-role=\"rating\">4.8</span><span data-role=\"label\">90% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://go.backcom.io/hfm\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/05/hfm.webp\" alt=\"HFM\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>HFM</strong><span data-role=\"rating\">4.7</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://go.backcom.io/vantage\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/03/idQAXq_VIl_logos.webp\" alt=\"Vantage\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Vantage</strong><span data-role=\"rating\">4.6</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://ic.com/?camp=95095\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/08/ICMarkets.webp\" alt=\"IC Markets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>IC Markets</strong><span data-role=\"rating\">4.6</span><span data-role=\"label\">$4 / lot Rebate</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://vtm.pro/la5-com/vi/0kpZyuRX\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/04/vtmarkets.webp\" alt=\"VTMarkets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>VTMarkets</strong><span data-role=\"rating\">4.5</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://go.backcom.io/ecmarkets\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/04/ec-markets.webp\" alt=\"ECMarkets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>ECMarkets</strong><span data-role=\"rating\">4.4</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://ultgo.com/la-com/ENGLISH/BX0KiiF3\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/12/ultima.webp\" alt=\"Ultima\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Ultima</strong><span data-role=\"rating\">4.4</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li></ul>\n</aside>",
+ "faq": [],
+ "related": [
+  "access-broker-sites-with-1-1-1-1-app",
+  "the5ers-review",
+  "prop-firm-risk-management"
+ ],
+ "alternates": {
+  "vi": "/vi/cfd-la-gi-giao-dich-cfd",
+  "en": "/en/what-is-cfd-trading"
+ },
+ "blocks": [
+  "table",
+  "top-brokers"
+ ],
+ "source": "https://backcom.io/en/what-is-cfd-trading",
+ "listReadingMinutes": 13,
+ "images": [
+  "/assets/img/posts/uploads/2026/08/contract-for-difference-definition-1024x576.webp",
+  "/assets/img/posts/uploads/2026/08/5-key-components-of-a-cfd-order-1024x576.webp",
+  "/assets/img/posts/uploads/2026/08/advantages-and-disadvantages-of-cfd-trading-1024x576.webp",
+  "/assets/img/posts/uploads/2026/01/exness.webp",
+  "/assets/img/posts/uploads/2025/12/xm.webp",
+  "/assets/img/posts/uploads/2025/05/hfm.webp",
+  "/assets/img/posts/uploads/2026/03/idQAXq_VIl_logos.webp",
+  "/assets/img/posts/uploads/2026/08/ICMarkets.webp",
+  "/assets/img/posts/uploads/2026/04/vtmarkets.webp",
+  "/assets/img/posts/uploads/2026/04/ec-markets.webp",
+  "/assets/img/posts/uploads/2025/12/ultima.webp"
+ ],
+ "rating": {
+  "score": 0,
+  "count": 0
+ }
+}

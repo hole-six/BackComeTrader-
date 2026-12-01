@@ -1,0 +1,674 @@
+{
+ "date": "2026-12-01T11:07:53.297Z",
+ "port": "4355",
+ "passed": 111,
+ "total": 111,
+ "results": [
+  {
+   "id": "R-HUB-1",
+   "name": "hub is a normal page (not framed, no iframe shell)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "R-HUB-1",
+   "name": "every hub item resolves under /{lang}/library/<path> (200)",
+   "ok": true,
+   "detail": "[200,200,200,200,200,200,200,200,200,200,200,200,200]"
+  },
+  {
+   "id": "R-HUB-2",
+   "name": "header: brand link + language switch (hreflang en -> /en/library)",
+   "ok": true,
+   "detail": "{\"href\":\"/en/library?hubtheme=dark\",\"hreflang\":\"en\",\"text\":\"EN\"}"
+  },
+  {
+   "id": "R-HUB-2",
+   "name": "nav: Trang chủ · Blog · Sách · Liên hệ, current page aria-current",
+   "ok": true,
+   "detail": "[{\"t\":\"Trang chủ\",\"href\":\"/vi/library?hubtheme=dark\",\"cur\":\"page\"},{\"t\":\"Blog\",\"href\":\"/vi/blog\",\"cur\":null},{\"t\":\"Sách\",\"href\":\"/vi/library/books?hubtheme=dark\",\"cur\":null},{\"t\":\"Liên hệ\",\"href\":\"/vi/library/contact?hubtheme=dark\",\"cur\":null}]"
+  },
+  {
+   "id": "R-HUB-2",
+   "name": "featured (pinned) item: thumbnail + h2 + excerpt + date",
+   "ok": true,
+   "detail": "{\"h2\":\"Reminiscences of a Stock Operator\",\"href\":\"/vi/library/reminiscences-of-a-stock-operator?hubtheme=dark\",\"thumb\":true,\"date\":\"1 Th12 2026\",\"ex\":\"Cuộc đời được hư cấu nhẹ của Jesse Livermore qua nhân vật \\\"Larry Livingston\\\": bucket shop, đọc băng giá, khủng hoảng 1907, thao túng bông và những "
+  },
+  {
+   "id": "R-HUB-2",
+   "name": "12 cards per page with thumbnail, date (“28 Th10 2026”), title link, excerpt",
+   "ok": true,
+   "detail": "[{\"thumb\":true,\"date\":\"1 Th12 2026\",\"title\":\"Psychology of the Stock Market\",\"href\":\"/vi/library/psychology-of-the-stock-market?hubtheme=dark\",\"ex\":\"Một trong những cuốn sách đầu tiên về tâm lý thị trường: chu kỳ đầu cơ, suy luận ngược, \\\"họ\\\", nhầm hiện tại với tương lai, hoảng loạn và bùng nổ, cùn"
+  },
+  {
+   "id": "R-HUB-2",
+   "name": "excerpts are 180 characters max, “…” when cut",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "R-HUB-2",
+   "name": "pinned item excluded from the stream",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "R-HUB-2",
+   "name": "sidebar widgets in order: search, Bài nổi bật, Chủ đề, Lưu trữ",
+   "ok": true,
+   "detail": "search:Tìm bài viết…|Bài nổi bật|Chủ đề|Lưu trữ"
+  },
+  {
+   "id": "R-HUB-2",
+   "name": "“Bài nổi bật”: 8 entries with thumbnail + title, pinned item last",
+   "ok": true,
+   "detail": "[\"Psychology of the Stock Market\",\"The Psychology of Speculation\",\"Money Mania: Extraordinary Popular Delusions\",\"The Theory of Stock Exchange Speculation\",\"Sideway Là Gì? Cách Nhận Biết Thị Trường Đi Ngang Và 3 Cách Giao Dịch Trong Forex\",\"Cách Tính Lot XM Theo Loại Tài Khoản: Micro, Standard, Ultr"
+  },
+  {
+   "id": "R-HUB-2",
+   "name": "“Chủ đề”: topics with counts, sorted by count, counts sum to all items",
+   "ok": true,
+   "detail": "273 vs 273"
+  },
+  {
+   "id": "R-HUB-2",
+   "name": "“Lưu trữ”: years -> months tree, first year open, month counts sum to year",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "R-HUB-4",
+   "name": "title/url index of every item embedded in the page",
+   "ok": true,
+   "detail": "273"
+  },
+  {
+   "id": "R-HUB-3",
+   "name": "vector: page 1/10 -> links 2,10,Sau ›, no prev",
+   "ok": true,
+   "detail": "[\"2\",\"10\",\"Sau ›\"]"
+  },
+  {
+   "id": "R-HUB-3",
+   "name": "page 2/10 -> 2(cur), 3, …, 10, Sau › (observed)",
+   "ok": true,
+   "detail": "2(cur),3,…,10,Sau ›"
+  },
+  {
+   "id": "R-HUB-3",
+   "name": "page 1 pager: 1(cur) 2 … 23 Sau ›",
+   "ok": true,
+   "detail": "[{\"t\":\"1\",\"tag\":\"SPAN\",\"cur\":\"page\",\"href\":null},{\"t\":\"2\",\"tag\":\"A\",\"cur\":null,\"href\":\"/vi/library/page/2?hubtheme=dark\"},{\"t\":\"…\",\"tag\":\"SPAN\",\"cur\":null,\"href\":null},{\"t\":\"23\",\"tag\":\"A\",\"cur\":null,\"href\":\"/vi/library/page/23?hubtheme=dark\"},{\"t\":\"Sau ›\",\"tag\":\"A\",\"cur\":null,\"href\":\"/vi/library/pag"
+  },
+  {
+   "id": "R-HUB-3",
+   "name": "/page/2: title suffix “ — trang 2”, 12 cards, pager 2(cur),3,…,last,Sau ›",
+   "ok": true,
+   "detail": "{\"title\":\"Thư Viện Trading: Sách Kinh Điển & Bài Viết — trang 2 | BackComTrader\",\"cards\":12,\"feat\":false,\"pager\":[\"2\",\"3\",\"…\",\"23\",\"Sau ›\"],\"navCur\":0}"
+  },
+  {
+   "id": "R-HUB-3",
+   "name": "last page: remaining cards, pager shows only the current page",
+   "ok": true,
+   "detail": "{\"cards\":8,\"pager\":[\"23\"]}"
+  },
+  {
+   "id": "R-HUB-3",
+   "name": "no page beyond the last (404)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "R-HUB-4",
+   "name": "vector: “TOÁN” -> [\"Toán học vui\",\"Học toán\"]",
+   "ok": true,
+   "detail": "[\"Toán học vui\",\"Học toán\"]"
+  },
+  {
+   "id": "R-HUB-4",
+   "name": "vector: “toan hoc” -> []",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "id": "R-HUB-4",
+   "name": "vector: “   ” -> []",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "id": "R-HUB-4",
+   "name": "results capped at 8",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "R-HUB-4",
+   "name": "live: upper-case “LÀ” (padded) matches case-insensitively",
+   "ok": true,
+   "detail": "[[\"Sideway Là Gì? Cách Nhận Biết Thị Trường Đi Ngang Và 3 Cách Giao Dịch Trong Forex\",\"/vi/library/articles/sideway-la-gi-thi-truong-di-ngang-forex?hubtheme=dark\"],[\"Doanh Số Bán Lẻ Mỹ Là Gì? Cách Trade Tin Retail Sales Với USD Và Vàng\",\"/vi/library/articles/doanh-so-ban-le-my-retail-sales-la-gi?hub"
+  },
+  {
+   "id": "DELTA-SEARCH",
+   "name": "live: unaccented “cach” falls back to diacritic-insensitive matches (with a note)",
+   "ok": true,
+   "detail": "{\"fl\":{\"hits\":[\"Sideway Là Gì? Cách Nhận Biết Thị Trường Đi Ngang Và 3 Cách Giao Dịch Trong Forex\",\"Cách Tính Lot XM Theo Loại Tài Khoản: Micro, Standard, Ultra Low Và Ví Dụ Vàng\",\"Doanh Số Bán Lẻ Mỹ Là Gì? Cách Trade Tin Retail Sales Với USD Và Vàng\",\"Overfitting EA Là Gì? Cách Phát Hiện EA Backtes"
+  },
+  {
+   "id": "DELTA-SEARCH",
+   "name": "loose: “TOÁN” -> exact first, folded only when exact is empty",
+   "ok": true,
+   "detail": "{\"hits\":[\"Toán học vui\",\"Học toán\"],\"folded\":false}"
+  },
+  {
+   "id": "DELTA-SEARCH",
+   "name": "loose: “toan hoc” -> exact first, folded only when exact is empty",
+   "ok": true,
+   "detail": "{\"hits\":[\"Toán học vui\"],\"folded\":true}"
+  },
+  {
+   "id": "DELTA-SEARCH",
+   "name": "loose: “   ” -> exact first, folded only when exact is empty",
+   "ok": true,
+   "detail": "null"
+  },
+  {
+   "id": "R-HUB-4",
+   "name": "live: no match -> “Không thấy bài nào.”",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "R-HUB-4",
+   "name": "live: blank query clears the results",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "R-HUB-4",
+   "name": "live: common letter -> 8 results",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "R-HUB-4",
+   "name": "search makes no network request",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "R-HUB-5",
+   "name": "tag page: h1 “Chủ đề: Kiến Thức Cơ Bản”, title “Kiến Thức Cơ Bản · …”, all 62 items unpaginated",
+   "ok": true,
+   "detail": "{\"h1\":\"Chủ đề: Kiến Thức Cơ Bản\",\"title\":\"Kiến Thức Cơ Bản · Thư viện BackComTrader\",\"cards\":62,\"pager\":0}"
+  },
+  {
+   "id": "R-HUB-5",
+   "name": "book topics have tag pages too",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "R-HUB-5",
+   "name": "archive page: h1 “Lưu trữ: 2026”, all 256 items of the year unpaginated",
+   "ok": true,
+   "detail": "{\"h1\":\"Lưu trữ: 2026\",\"title\":\"Lưu trữ 2026 · Thư viện BackComTrader\",\"cards\":256,\"pager\":0}"
+  },
+  {
+   "id": "R-HUB-5",
+   "name": "month archive: h1 “Lưu trữ: Th12 2026”, 5 items",
+   "ok": true,
+   "detail": "{\"h1\":\"Lưu trữ: Th12 2026\",\"cards\":5}"
+  },
+  {
+   "id": "R-HUB-6",
+   "name": "book detail: title, date line, JSON-LD Book, 3 related cards, “Tất cả bài viết”, same header + sidebar",
+   "ok": true,
+   "detail": "{\"h1\":\"Reminiscences of a Stock Operator\",\"date\":true,\"types\":[\"Organization\",\"WebSite\",\"ItemPage\",\"BreadcrumbList\",\"Book\"],\"rel\":3,\"all\":\"/vi/library?hubtheme=dark\",\"side\":4,\"hdr\":true}"
+  },
+  {
+   "id": "R-HUB-6",
+   "name": "article page: title, date “D ThM YYYY”, JSON-LD Article (headline, description, datePublished, image), 3 related, “Tất cả bài viết”",
+   "ok": true,
+   "detail": "{\"h1\":\"Sideway Là Gì? Cách Nhận Biết Thị Trường Đi Ngang Và 3 Cách Giao Dịch Trong Forex\",\"time\":\"29 Th11 2026\",\"a\":{\"headline\":\"Sideway Là Gì? Cách Nhận Biết Thị Trường Đi Ngang Và 3 Cách Giao Dịch Trong Forex\",\"datePublished\":\"2026-11-29T00:00:00+07:00\",\"image\":true,\"desc\":true},\"rel\":3,\"all\":\"/vi"
+  },
+  {
+   "id": "R-HUB-7",
+   "name": "“Sách” nav item opens BackCom's own catalogue page (no external store link)",
+   "ok": true,
+   "detail": "{\"books\":5,\"cur\":\"Sách\",\"external\":0}"
+  },
+  {
+   "id": "R-HUB-8",
+   "name": "contact page: static text + Telegram/Zalo/WhatsApp/Email links, no form",
+   "ok": true,
+   "detail": "{\"forms\":0,\"inputs\":0,\"links\":[\"https://t.me/TM_Backcom\",\"https://zalo.me/0358360365\",\"https://wa.me/backcomio\",\"mailto:support@backcom.io\"],\"cur\":\"Liên hệ\"}"
+  },
+  {
+   "id": "R-HUB-9",
+   "name": "EN mirror: Home/Blog/Books/Contact, Featured/Topics/Archive, “Next ›” -> /en/library/page/2",
+   "ok": true,
+   "detail": "{\"nav\":[\"Home\",\"Blog\",\"Books\",\"Contact\"],\"widgets\":[\"Featured\",\"Topics\",\"Archive\"],\"next\":\"Next ›\",\"nextHref\":\"/en/library/page/2?hubtheme=dark\",\"langsw\":\"/vi/library?hubtheme=dark\",\"date\":\"1 Dec 2026\",\"ph\":\"Search posts…\",\"alt\":[\"vi=/vi/library\",\"en=/en/library\",\"x-default=/en/library\"]}"
+  },
+  {
+   "id": "R-HUB-9",
+   "name": "language switch toggles /en/library <-> /vi/library; hreflang alternates reciprocal",
+   "ok": true,
+   "detail": "[\"vi=/vi/library\",\"en=/en/library\",\"x-default=/en/library\"]"
+  },
+  {
+   "id": "R-HUB-9",
+   "name": "clicking the switch lands on the VI hub",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "JS",
+   "name": "no page errors on hub pages",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "R-THEME-1",
+   "name": "vector: query “?hubtheme=light”, stored dark -> light, stored after light",
+   "ok": true,
+   "detail": "{\"theme\":\"light\",\"stored\":\"light\"}"
+  },
+  {
+   "id": "R-THEME-1",
+   "name": "vector: query “”, stored light -> light, stored after light",
+   "ok": true,
+   "detail": "{\"theme\":\"light\",\"stored\":\"light\"}"
+  },
+  {
+   "id": "R-THEME-1",
+   "name": "vector: query “”, stored null -> dark, stored after null",
+   "ok": true,
+   "detail": "{\"theme\":\"dark\",\"stored\":null}"
+  },
+  {
+   "id": "R-THEME-1",
+   "name": "next visit without the parameter keeps the URL-chosen theme (light)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "R-THEME-1",
+   "name": "?hubtheme applied before first paint (set during parsing, no flash)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "R-THEME-1",
+   "name": "live message {type:\"hubtheme\", v} switches, saves and re-carries links",
+   "ok": true,
+   "detail": "{\"theme\":\"light\",\"stored\":\"light\",\"carried\":\"/vi/library/page/2?hubtheme=light\"}"
+  },
+  {
+   "id": "R-THEME-1",
+   "name": "pageshow (bfcache) re-applies the stored theme",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "R-THEME-2",
+   "name": "every same-origin library link carries hubtheme=<theme>; hash-only and external links untouched",
+   "ok": true,
+   "detail": "{\"lib\":82,\"carried\":82,\"hash\":0,\"ext\":0,\"other\":0}"
+  },
+  {
+   "id": "R-THEME-2",
+   "name": "vector: theme dark, “/page/2” -> “/page/2?hubtheme=dark”",
+   "ok": true,
+   "detail": "/vi/library/page/2?hubtheme=dark"
+  },
+  {
+   "id": "R-THEME-2",
+   "name": "links added later (DOM mutation) are carried too",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "R-THEME-2",
+   "name": "site theme toggle re-carries the new theme",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "R-RESP-1",
+   "name": "1440: content 1116px = 786px main + 292px sidebar, gap 38px; card thumb 186×116",
+   "ok": true,
+   "detail": "{\"cols\":\"786px 292px\",\"gap\":\"38px\",\"w\":1116,\"thumb\":[186,116]}"
+  },
+  {
+   "id": "R-RESP-1",
+   "name": "≤860: one column, gap 30px, sidebar after the content",
+   "ok": true,
+   "detail": "{\"cols\":1,\"gap\":\"30px\",\"sideAfter\":true}"
+  },
+  {
+   "id": "R-RESP-1",
+   "name": "≤600: body text 16px",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "R-RESP-1",
+   "name": "390px: no horizontal scroll, card image above text, brand 24px, content 366px",
+   "ok": true,
+   "detail": "{\"sw\":390,\"iw\":390,\"above\":true,\"content\":366,\"brand\":\"24px\",\"top\":true}"
+  },
+  {
+   "id": "R-RESP-2",
+   "name": "mobile UA: standalone (not framed, no redirect), scrolls natively",
+   "ok": true,
+   "detail": "http://127.0.0.1:4355/vi/library y=1500"
+  },
+  {
+   "id": "R-PTR-1",
+   "name": "short pull (40px) does not reload",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "R-PTR-1",
+   "name": "pull ≥72px from the top on a touch device reloads the page",
+   "ok": true,
+   "detail": "reloaded=true"
+  },
+  {
+   "id": "R-PTR-1",
+   "name": "pull is ignored when the page is not scrolled to the top",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "R-RESP-1",
+   "name": "360px: no horizontal scroll, card image above text, brand 21px",
+   "ok": true,
+   "detail": "{\"sw\":360,\"iw\":360,\"above\":true,\"content\":336,\"brand\":\"21px\",\"top\":true}"
+  },
+  {
+   "id": "R-RESP-2",
+   "name": "no frame-busting / top-level redirect script in the hub",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "VI",
+   "name": "Vietnamese BackCom summary on every /vi chapter page (77/77) + book introduction, labelled “not a translation”",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "VI",
+   "name": "no Vietnamese summary block on /en pages",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "MACKAY",
+   "name": "33 engravings (frontispiece, vignette, 31 in-text) as <figure> with captions where the source has one",
+   "ok": true,
+   "detail": "[[\"01\",\"02\"],[\"03\",\"04\",\"05\",\"06\",\"07\",\"08\",\"09\",\"10\",\"11\",\"12\",\"13\",\"14\",\"15\",\"16\",\"17\"],[\"18\",\"19\",\"20\",\"21\",\"22\",\"23\",\"24\",\"25\",\"26\",\"27\",\"28\",\"29\",\"30\",\"31\",\"32\"],[\"33\"]]"
+  },
+  {
+   "id": "MACKAY",
+   "name": "chapter-opening engravings moved to their chapters (JOHN LAW, SOUTH-SEA HOUSE, CONRAD GESNER open ch. 2/3/4)",
+   "ok": true,
+   "detail": "[\"01\",\"03\",\"18\",\"33\"]"
+  },
+  {
+   "id": "MACKAY",
+   "name": "every thumbnail + full-size file is served (66)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "MACKAY",
+   "name": "every figure image has width/height",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "ROUTES",
+   "name": "books, contact and tag routes exist in both languages",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "READER",
+   "name": "TOC drawer (T): all chapters, current marked",
+   "ok": true,
+   "detail": "{\"open\":true,\"items\":4,\"cur\":\"2\"}"
+  },
+  {
+   "id": "READER",
+   "name": "progress % + time left update while scrolling; position saved",
+   "ok": true,
+   "detail": "{\"pr\":{\"pct\":\"41%\",\"left\":\"còn 43 phút · 2 giờ 3 phút cả sách\"},\"pos\":{\"ch\":\"2\",\"url\":\"/vi/library/money-mania-madness-of-crowds/2\",\"chTitle\":\"The Mississippi Scheme\",\"chLabel\":\"Chương 2/4\",\"pi\":45,\"p\":0.4087,\"t\":1796123253967}}"
+  },
+  {
+   "id": "READER",
+   "name": "reopening the chapter resumes where the reader left off (toast + scroll)",
+   "ok": true,
+   "detail": "{\"y\":19812,\"toast\":\"Tiếp tục từ vị trí bạn đọc dởVề đầu\"}"
+  },
+  {
+   "id": "READER",
+   "name": "settings: font + size change apply and persist",
+   "ok": true,
+   "detail": "{\"theme\":\"auto\",\"font\":\"serif\",\"size\":19,\"lh\":1.75,\"width\":680,\"align\":\"left\",\"dim\":false}"
+  },
+  {
+   "id": "READER",
+   "name": "bookmark (B) saved",
+   "ok": true,
+   "detail": "[{\"id\":\"mx4lew3jzccr\",\"ch\":\"2\",\"url\":\"/vi/library/money-mania-madness-of-crowds/2\",\"chTitle\":\"The Mississippi Scheme\",\"pi\":43,\"text\":\"During this time, Law, the new Plutus, had become all at once the most important personage of the state. The ante-chambers of the regent were forsaken by the courtier"
+  },
+  {
+   "id": "READER",
+   "name": "highlight on selection (colour) saved and painted",
+   "ok": true,
+   "detail": "e personal character and caree {\"id\":\"mx4lewv6bh8h\",\"gid\":\"mx4lewv4qtm1\",\"ch\":\"2\",\"url\":\"/vi/library/money-mania-madness-of-crowds/2\",\"chTitle\":\"The Mississippi Scheme\",\"pi\":7,\"s\":2,\"e\":32,\"text\":\"e personal character and caree\",\"color\":\"green\",\"note\":\"\",\"t\":1796123259616}"
+  },
+  {
+   "id": "READER",
+   "name": "note on selection saved",
+   "ok": true,
+   "detail": "[{\"id\":\"mx4lewv6bh8h\",\"gid\":\"mx4lewv4qtm1\",\"ch\":\"2\",\"url\":\"/vi/library/money-mania-madness-of-crowds/2\",\"chTitle\":\"The Mississippi Scheme\",\"pi\":7,\"s\":2,\"e\":32,\"text\":\"e personal character and caree\",\"color\":\"green\",\"note\":\"\",\"t\":1796123259616},{\"id\":\"mx4lexri5034\",\"gid\":\"mx4lexrigiar\",\"ch\":\"2\",\"url\""
+  },
+  {
+   "id": "READER",
+   "name": "drawer tabs list bookmarks and notes",
+   "ok": true,
+   "detail": "notes=2 bm=1"
+  },
+  {
+   "id": "READER",
+   "name": "search inside the whole book (results grouped by chapter)",
+   "ok": true,
+   "detail": "[\"4\",\"4\",\"4\",\"4\",\"4\",\"4\",\"4\",\"4\"]"
+  },
+  {
+   "id": "READER",
+   "name": "hit in another chapter opens it and marks the matches",
+   "ok": true,
+   "detail": "{\"url\":\"/vi/library/money-mania-madness-of-crowds/4?q=tulip&hit=0&hubtheme=dark\",\"marks\":38,\"cur\":1}"
+  },
+  {
+   "id": "READER",
+   "name": "keyboard ← goes to the previous chapter",
+   "ok": true,
+   "detail": "{\"path\":\"/vi/library/money-mania-madness-of-crowds/3\",\"toast\":\"\",\"y\":0}"
+  },
+  {
+   "id": "READER",
+   "name": "focus mode (F) on, Esc off",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "MACKAY",
+   "name": "clicking an engraving opens the full-size image with its caption; Esc closes",
+   "ok": true,
+   "detail": "{\"open\":true,\"w\":564,\"src\":\"/assets/img/library/money-mania-madness-of-crowds/image03.webp\",\"cap\":\"JOHN LAW.\"}"
+  },
+  {
+   "id": "MACKAY",
+   "name": "all 15 engravings in ch. 2 load",
+   "ok": true,
+   "detail": "[true,true,true,true,true,true,true,true,true,true,true,true,true,true,true]"
+  },
+  {
+   "id": "READER",
+   "name": "book page shows progress, “Đọc tiếp” and the reader's bookmarks/notes",
+   "ok": true,
+   "detail": "{\"pct\":\"10%\",\"resume\":\"Đọc tiếp · Chương 2/4\",\"annots\":3}"
+  },
+  {
+   "id": "READER",
+   "name": "catalogue “Đọc tiếp” shelf lists the book being read",
+   "ok": true,
+   "detail": "{\"shown\":true,\"n\":1}"
+  },
+  {
+   "id": "READER",
+   "name": "hub card shows reading progress for a started book",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "JS",
+   "name": "no page errors in the reader",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "DELTA-SEO",
+   "name": "vi article reader: canonical = original blog URL, indexable, og:url/hreflang/Article.url follow (10-du-doan-crypto-cua-bitwise-gui-toi-2026)",
+   "ok": true,
+   "detail": "{\"status\":200,\"canon\":\"https://backcom.io/vi/10-du-doan-crypto-cua-bitwise-gui-toi-2026\",\"robots\":\"index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1\",\"ogUrl\":\"https://backcom.io/vi/10-du-doan-crypto-cua-bitwise-gui-toi-2026\",\"hlSelf\":\"https://backcom.io/vi/10-du-doan-crypt"
+  },
+  {
+   "id": "DELTA-SEO",
+   "name": "vi canonical target is a built page (/vi/10-du-doan-crypto-cua-bitwise-gui-toi-2026)",
+   "ok": true,
+   "detail": "200"
+  },
+  {
+   "id": "DELTA-SEO",
+   "name": "vi article reader: canonical = original blog URL, indexable, og:url/hreflang/Article.url follow (ib-forex-la-gi-introducing-broker)",
+   "ok": true,
+   "detail": "{\"status\":200,\"canon\":\"https://backcom.io/vi/ib-forex-la-gi-introducing-broker\",\"robots\":\"index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1\",\"ogUrl\":\"https://backcom.io/vi/ib-forex-la-gi-introducing-broker\",\"hlSelf\":\"https://backcom.io/vi/ib-forex-la-gi-introducing-broker\""
+  },
+  {
+   "id": "DELTA-SEO",
+   "name": "vi canonical target is a built page (/vi/ib-forex-la-gi-introducing-broker)",
+   "ok": true,
+   "detail": "200"
+  },
+  {
+   "id": "DELTA-SEO",
+   "name": "en article reader: canonical = original blog URL, indexable, og:url/hreflang/Article.url follow (1-step-vs-2-step-challenge)",
+   "ok": true,
+   "detail": "{\"status\":200,\"canon\":\"https://backcom.io/en/1-step-vs-2-step-challenge\",\"robots\":\"index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1\",\"ogUrl\":\"https://backcom.io/en/1-step-vs-2-step-challenge\",\"hlSelf\":\"https://backcom.io/en/1-step-vs-2-step-challenge\",\"artUrl\":\"https://ba"
+  },
+  {
+   "id": "DELTA-SEO",
+   "name": "en canonical target is a built page (/en/1-step-vs-2-step-challenge)",
+   "ok": true,
+   "detail": "200"
+  },
+  {
+   "id": "DELTA-SEO",
+   "name": "en article reader: canonical = original blog URL, indexable, og:url/hreflang/Article.url follow (how-to-trade-ppi-news-forex)",
+   "ok": true,
+   "detail": "{\"status\":200,\"canon\":\"https://backcom.io/en/how-to-trade-ppi-news-forex\",\"robots\":\"index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1\",\"ogUrl\":\"https://backcom.io/en/how-to-trade-ppi-news-forex\",\"hlSelf\":\"https://backcom.io/en/how-to-trade-ppi-news-forex\",\"artUrl\":\"https:/"
+  },
+  {
+   "id": "DELTA-SEO",
+   "name": "en canonical target is a built page (/en/how-to-trade-ppi-news-forex)",
+   "ok": true,
+   "detail": "200"
+  },
+  {
+   "id": "DELTA-SEO",
+   "name": "Book page stays indexable and self-canonical, with Book JSON-LD (/vi/library/money-mania-madness-of-crowds)",
+   "ok": true,
+   "detail": "{\"canon\":\"https://backcom.io/vi/library/money-mania-madness-of-crowds\",\"robots\":\"index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1\",\"types\":[\"Organization\",\"WebSite\",\"ItemPage\",\"BreadcrumbList\",\"Book\"]}"
+  },
+  {
+   "id": "DELTA-SEO",
+   "name": "Chapter page stays indexable and self-canonical, with Chapter JSON-LD (/en/library/money-mania-madness-of-crowds/1)",
+   "ok": true,
+   "detail": "{\"canon\":\"https://backcom.io/en/library/money-mania-madness-of-crowds/1\",\"robots\":\"index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1\",\"types\":[\"Organization\",\"WebSite\",\"WebPage\",\"BreadcrumbList\",\"Chapter\"]}"
+  },
+  {
+   "id": "DELTA-RSS",
+   "name": "hub head advertises the library and blog feeds (RSS autodiscovery)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "DELTA-RSS",
+   "name": "/vi/library/rss.xml: well-formed RSS 2.0, language vi, self link, 1–50 items with absolute library links and RFC 822 dates",
+   "ok": true,
+   "detail": "{\"status\":200,\"ct\":\"application/xml\",\"ver\":\"2.0\",\"lang\":\"vi\",\"self\":\"https://backcom.io/vi/library/rss.xml\",\"n\":50,\"links\":[\"https://backcom.io/vi/library/reminiscences-of-a-stock-operator\",\"https://backcom.io/vi/library/psychology-of-the-stock-market\"]}"
+  },
+  {
+   "id": "DELTA-RSS",
+   "name": "/vi/blog/rss.xml: well-formed RSS 2.0, language vi, self link, 1–50 items with absolute blog links and RFC 822 dates",
+   "ok": true,
+   "detail": "{\"status\":200,\"ct\":\"application/xml\",\"ver\":\"2.0\",\"lang\":\"vi\",\"self\":\"https://backcom.io/vi/blog/rss.xml\",\"n\":50,\"links\":[\"https://backcom.io/vi/sideway-la-gi-thi-truong-di-ngang-forex\",\"https://backcom.io/vi/cach-tinh-lot-xm-theo-loai-tai-khoan\"]}"
+  },
+  {
+   "id": "DELTA-RSS",
+   "name": "/vi/blog/rss.xml: first items resolve to built blog articles",
+   "ok": true,
+   "detail": "[200,200,200]"
+  },
+  {
+   "id": "DELTA-RSS",
+   "name": "/en/library/rss.xml: well-formed RSS 2.0, language en, self link, 1–50 items with absolute library links and RFC 822 dates",
+   "ok": true,
+   "detail": "{\"status\":200,\"ct\":\"application/xml\",\"ver\":\"2.0\",\"lang\":\"en\",\"self\":\"https://backcom.io/en/library/rss.xml\",\"n\":50,\"links\":[\"https://backcom.io/en/library/reminiscences-of-a-stock-operator\",\"https://backcom.io/en/library/psychology-of-the-stock-market\"]}"
+  },
+  {
+   "id": "DELTA-RSS",
+   "name": "/en/blog/rss.xml: well-formed RSS 2.0, language en, self link, 1–50 items with absolute blog links and RFC 822 dates",
+   "ok": true,
+   "detail": "{\"status\":200,\"ct\":\"application/xml\",\"ver\":\"2.0\",\"lang\":\"en\",\"self\":\"https://backcom.io/en/blog/rss.xml\",\"n\":50,\"links\":[\"https://backcom.io/en/crypto-deposit-memo-tag-explained\",\"https://backcom.io/en/average-entry-price-crypto-futures-formula\"]}"
+  },
+  {
+   "id": "DELTA-RSS",
+   "name": "/en/blog/rss.xml: first items resolve to built blog articles",
+   "ok": true,
+   "detail": "[200,200,200]"
+  },
+  {
+   "id": "R-RESP-1",
+   "name": "390px no horizontal scroll: /vi/library/money-mania-madness-of-crowds/2",
+   "ok": true,
+   "detail": "[390,390]"
+  },
+  {
+   "id": "R-RESP-1",
+   "name": "390px no horizontal scroll: /vi/library/reminiscences-of-a-stock-operator",
+   "ok": true,
+   "detail": "[390,390]"
+  },
+  {
+   "id": "R-RESP-1",
+   "name": "390px no horizontal scroll: /vi/library/contact",
+   "ok": true,
+   "detail": "[390,390]"
+  },
+  {
+   "id": "R-RESP-1",
+   "name": "390px no horizontal scroll: /en/library/books",
+   "ok": true,
+   "detail": "[390,390]"
+  }
+ ]
+}

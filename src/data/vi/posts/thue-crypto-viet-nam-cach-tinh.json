@@ -1,0 +1,163 @@
+{
+ "slug": "thue-crypto-viet-nam-cach-tinh",
+ "lang": "vi",
+ "url": "/vi/thue-crypto-viet-nam-cach-tinh",
+ "title": "Thuế Crypto Ở Việt Nam: Mức 0,1%, Cách Tính, Ai Phải Đóng Và Những Điểm Chưa Rõ",
+ "seoTitle": "Thuế Crypto Ở Việt Nam: Mức 0,1%, Cách Tính Và Ai Phải Đóng",
+ "description": "Thuế crypto (thuế tài sản mã hóa) là 0,1% mỗi lần bán qua tổ chức được cấp phép. Cách tính thuế crypto, ai phải đóng thuế crypto, mức phạt Nghị định 284.",
+ "excerpt": "Tổng hợp các văn bản về thuế tài sản mã hóa đến tháng 10/2026: ai nộp, nộp bao…",
+ "category": "kien-thuc",
+ "categoryName": "Kiến Thức Cơ Bản",
+ "categories": [
+  "kien-thuc"
+ ],
+ "tags": [
+  "Crypto"
+ ],
+ "author": "bermouth",
+ "reviewer": "",
+ "published": "2026-10-14",
+ "updated": "2026-10-14",
+ "publishedAt": "2026-10-14T00:00:00+00:00",
+ "updatedAt": "2026-10-14T16:03:37+00:00",
+ "readingMinutes": 13,
+ "cover": "/assets/img/posts/uploads/2026/10/thue-crypto-viet-nam-cach-tinh-thumbnail.webp",
+ "coverAlt": "Thuế crypto ở Việt Nam: mức 0,1% trên giá chuyển nhượng, cách tính, khấu trừ tại nguồn và mức phạt theo Nghị định 284",
+ "coverCard": "/assets/img/posts/uploads/2026/10/thue-crypto-viet-nam-cach-tinh-thumbnail-768x432.webp",
+ "summaryLabel": "Tóm tắt",
+ "summary": "Tổng hợp các văn bản về thuế tài sản mã hóa đến tháng 10/2026: ai nộp, nộp bao nhiêu, ai khấu trừ thay, mức phạt khi giao dịch ngoài tổ chức được cấp phép và những trường hợp văn bản chưa hướng dẫn.",
+ "toc": [
+  {
+   "id": "thue_crypto_o_viet_nam_khung_phap_ly_va_cac_moc_2025-2026",
+   "text": "Thuế Crypto Ở Việt Nam: Khung Pháp Lý Và Các Mốc 2025–2026",
+   "level": 2
+  },
+  {
+   "id": "thue_tai_san_ma_hoa_theo_thong_tu_322026tt-btc_ca_nhan_to_chuc_va_vat",
+   "text": "Thuế Tài Sản Mã Hóa Theo Thông Tư 32/2026/TT-BTC: Cá Nhân, Tổ Chức Và VAT",
+   "level": 2
+  },
+  {
+   "id": "cach_tinh_thue_crypto_01_vi_du_ban_100_trieu_ban_lo_va_luot_song",
+   "text": "Cách Tính Thuế Crypto 0,1%: Ví Dụ Bán 100 Triệu, Bán Lỗ Và Lướt Sóng",
+   "level": 2
+  },
+  {
+   "id": "dong_thue_crypto_o_dau_to_chuc_cung_cap_dich_vu_khau_tru_tai_nguon",
+   "text": "Đóng Thuế Crypto Ở Đâu: Tổ Chức Cung Cấp Dịch Vụ Khấu Trừ Tại Nguồn",
+   "level": 2
+  },
+  {
+   "id": "da_co_to_chuc_nao_duoc_cap_phep_chua",
+   "text": "Đã Có Tổ Chức Nào Được Cấp Phép Chưa?",
+   "level": 3
+  },
+  {
+   "id": "giao_dich_ngoai_to_chuc_duoc_cap_phep_thue_chua_ro_va_rui_ro_bi_xu_phat",
+   "text": "Giao Dịch Ngoài Tổ Chức Được Cấp Phép: Thuế Chưa Rõ Và Rủi Ro Bị Xử Phạt",
+   "level": 2
+  },
+  {
+   "id": "mua_ban_truc_tiep_giua_ca_nhan_stablecoin_va_doi_coin",
+   "text": "Mua Bán Trực Tiếp Giữa Cá Nhân, Stablecoin Và Đổi Coin",
+   "level": 3
+  },
+  {
+   "id": "airdrop_staking_va_phan_thuong_da_co_huong_dan_thue_chua",
+   "text": "Airdrop, Staking Và Phần Thưởng: Đã Có Hướng Dẫn Thuế Chưa?",
+   "level": 2
+  },
+  {
+   "id": "cau_hoi_thuong_gap_ve_thue_crypto",
+   "text": "Câu Hỏi Thường Gặp Về Thuế Crypto",
+   "level": 2
+  },
+  {
+   "id": "ban_lo_co_phai_nop_thue_crypto_khong",
+   "text": "Bán Lỗ Có Phải Nộp Thuế Crypto Không?",
+   "level": 3
+  },
+  {
+   "id": "mua_tai_san_ma_hoa_co_phai_dong_thue_crypto_khong",
+   "text": "Mua Tài Sản Mã Hóa Có Phải Đóng Thuế Crypto Không?",
+   "level": 3
+  },
+  {
+   "id": "thue_crypto_co_nguong_mien_khong",
+   "text": "Thuế Crypto Có Ngưỡng Miễn Không?",
+   "level": 3
+  },
+  {
+   "id": "quy_dinh_xu_phat_moi_co_hieu_luc_tu_ngay_nao",
+   "text": "Quy Định Xử Phạt Mới Có Hiệu Lực Từ Ngày Nào?",
+   "level": 3
+  },
+  {
+   "id": "can_luu_giay_to_gi_de_doi_chieu_thue",
+   "text": "Cần Lưu Giấy Tờ Gì Để Đối Chiếu Thuế?",
+   "level": 3
+  },
+  {
+   "id": "ket_luan",
+   "text": "Kết Luận",
+   "level": 2
+  }
+ ],
+ "html": "<p>Từ năm 2026, hoạt động mua bán tài sản mã hóa tại Việt Nam có khung thuế riêng. Trader dễ nhầm mốc <strong>27/3/2026</strong> của Thông tư 32 với mốc <strong>01/7/2026</strong> của luật thuế mới.</p>\n<p>Trong phạm vi Thông tư 32, <strong>thuế crypto</strong> của cá nhân bằng 0,1% giá chuyển nhượng từng lần. Văn bản gọi đây là <strong>thuế tài sản mã hóa</strong>.</p>\n<p>BackComTrader tổng hợp các mốc pháp lý, minh họa <strong>cách tính thuế crypto</strong>, cơ chế <strong>đóng thuế crypto</strong> và rủi ro khi giao dịch ngoài tổ chức được cấp phép.</p>\n<h2 id=\"thue_crypto_o_viet_nam_khung_phap_ly_va_cac_moc_2025-2026\">Thuế Crypto Ở Việt Nam: Khung Pháp Lý Và Các Mốc 2025–2026</h2>\n<figure><img width=\"1024\" height=\"576\" src=\"/assets/img/posts/uploads/2026/10/thue-crypto-viet-nam-khung-phap-ly-2025-2026-1024x576.webp\" alt=\"Thuế crypto ở Việt Nam: các mốc Nghị quyết 05 ngày 09/9/2025, Luật 71, Thông tư 32 ngày 27/3/2026, Thông tư 41, Luật 109 và quy định xử phạt mới ngày 01/9/2026\" loading=\"lazy\" decoding=\"async\"><figcaption>Thuế Crypto Ở Việt Nam: Khung Pháp Lý Và Các Mốc 2025–2026</figcaption></figure>\n<p><strong>Thuế crypto</strong> là nghĩa vụ thuế liên quan đến chuyển nhượng, kinh doanh tài sản mã hóa. Khung pháp lý gồm Thông tư 32/2026/TT-BTC và Luật Thuế TNCN 109/2025/QH15, với các mốc hiệu lực sau:</p>\n<figure><div data-block=\"table\"><table><thead><tr><th data-align=\"left\">Văn bản</th><th data-align=\"left\">Cơ quan ban hành</th><th data-align=\"center\">Hiệu lực</th><th data-align=\"left\">Nội dung chính liên quan</th></tr></thead><tbody><tr><td data-align=\"left\">Nghị quyết 05/2025/NQ-CP</td><td data-align=\"left\">Chính phủ</td><td data-align=\"center\">09/9/2025</td><td data-align=\"left\">Thí điểm thị trường 5 năm. Khoản 9 Điều 4 áp dụng chính sách thuế như chứng khoán cho tới khi có chính sách riêng. Khoản 2 Điều 7 đặt mốc xử lý sau 6 tháng kể từ giấy phép đầu tiên.</td></tr><tr><td data-align=\"left\">Luật Công nghiệp công nghệ số 71/2025/QH15</td><td data-align=\"left\">Quốc hội</td><td data-align=\"center\">01/01/2026</td><td data-align=\"left\">Điều 46–47 xác lập khái niệm tài sản số, tài sản mã hóa; không đặt mức thuế chuyển nhượng.</td></tr><tr><td data-align=\"left\">Thông tư 32/2026/TT-BTC</td><td data-align=\"left\">Bộ Tài chính</td><td data-align=\"center\">27/3/2026</td><td data-align=\"left\">Điều 3 quy định không chịu thuế GTGT; Điều 4–5 quy định thuế thu nhập đối với tổ chức, cá nhân.</td></tr><tr><td data-align=\"left\">Thông tư 41/2026/TT-BTC</td><td data-align=\"left\">Bộ Tài chính</td><td data-align=\"center\">06/4/2026</td><td data-align=\"left\">Quy định khấu trừ, kê khai, nộp thuế và cấp chứng từ trên thị trường thí điểm.</td></tr><tr><td data-align=\"left\">Luật Thuế TNCN 109/2025/QH15 và văn bản hướng dẫn</td><td data-align=\"left\">Quốc hội, Chính phủ</td><td data-align=\"center\">01/7/2026</td><td data-align=\"left\">Thu nhập từ chuyển nhượng tài sản số chịu thuế 0,1% trên giá chuyển nhượng.</td></tr><tr><td data-align=\"left\">Văn bản xử phạt về tài sản mã hóa</td><td data-align=\"left\">Chính phủ</td><td data-align=\"center\">01/9/2026</td><td data-align=\"left\">Quy định xử phạt vi phạm hành chính về tài sản mã hóa và thị trường tài sản mã hóa.</td></tr></tbody></table>\n</div>\n</figure>\n<p>Đối chiếu văn bản ngày 14/10/2026. Quy định trong giai đoạn thí điểm có thể được sửa đổi.</p>\n<p>Thông tư 32 có hiệu lực từ 27/3, nhưng cơ chế khấu trừ cần tổ chức được cấp phép hoạt động. Chế tài với giao dịch không qua tổ chức được cấp phép cũng gắn với mốc riêng trong Nghị quyết 05.</p>\n<p>Toàn văn <a href=\"https://vanban.chinhphu.vn/?pageid=27160&amp;docid=215249\" target=\"_blank\" rel=\"noopener noreferrer\">Nghị quyết 05/2025/NQ-CP</a> được đăng trên hệ thống văn bản của Chính phủ.</p>\n<h2 id=\"thue_tai_san_ma_hoa_theo_thong_tu_322026tt-btc_ca_nhan_to_chuc_va_vat\">Thuế Tài Sản Mã Hóa Theo Thông Tư 32/2026/TT-BTC: Cá Nhân, Tổ Chức Và VAT</h2>\n<figure><img width=\"1024\" height=\"576\" src=\"/assets/img/posts/uploads/2026/10/thue-tai-san-ma-hoa-thong-tu-32-ca-nhan-to-chuc-1024x576.webp\" alt=\"Thuế tài sản mã hóa theo Thông tư 32/2026/TT-BTC: cá nhân 0,1% giá chuyển nhượng, tổ chức Việt Nam 20% thu nhập chịu thuế, không chịu thuế GTGT\" loading=\"lazy\" decoding=\"async\"><figcaption>Thuế Tài Sản Mã Hóa Theo Thông Tư 32/2026/TT-BTC: Cá Nhân, Tổ Chức Và VAT</figcaption></figure>\n<p><strong>Thuế tài sản mã hóa</strong> theo Thông tư 32/2026/TT-BTC phụ thuộc vào chủ thể giao dịch. Thông tư có hiệu lực từ 27/3/2026 trong giai đoạn thí điểm theo Nghị quyết 05/2025/NQ-CP.</p>\n<p>Các trường hợp chính gồm:</p>\n<ol><li><strong>Cá nhân:</strong> Theo Điều 5, người chuyển nhượng qua tổ chức cung cấp dịch vụ tài sản mã hóa chịu thuế thu nhập cá nhân bằng <strong>0,1% giá chuyển nhượng từng lần</strong>. Quy định áp dụng cho cả cá nhân cư trú và không cư trú.</li><li><strong>Tổ chức thành lập tại Việt Nam:</strong> Theo khoản 1 Điều 4, thuế thu nhập doanh nghiệp thông thường là <strong>20% trên thu nhập chịu thuế</strong>. Thu nhập bằng giá bán trừ giá mua và chi phí liên quan có hóa đơn, chứng từ. Khoản 2–3 Điều 10 Luật Thuế TNDN 67/2025/QH15 quy định mức 15% hoặc 17% cho doanh nghiệp đáp ứng điều kiện tương ứng.</li><li><strong>Tổ chức thành lập theo pháp luật nước ngoài:</strong> Theo khoản 3 Điều 4, hoạt động chuyển nhượng qua tổ chức cung cấp dịch vụ chịu thuế thu nhập doanh nghiệp <strong>0,1% trên doanh thu chuyển nhượng từng lần</strong>.</li><li><strong>Thuế giá trị gia tăng:</strong> Theo Điều 3, hoạt động chuyển nhượng, kinh doanh tài sản mã hóa <strong>không chịu thuế GTGT</strong>. Quy định này không áp dụng mặc nhiên cho mọi dịch vụ liên quan.</li></ol>\n<p>Thông tư 32 không đặt ngưỡng miễn thuế cho cá nhân theo giá trị bán hoặc mức lãi.</p>\n<p>Từ <strong>01/7/2026</strong>, Luật Thuế TNCN 109/2025/QH15 đưa thu nhập từ chuyển nhượng tài sản số vào diện chịu thuế. Văn bản hướng dẫn giải thích tài sản số gồm tài sản ảo và tài sản mã hóa. Mức thuế cũng là 0,1% trên giá chuyển nhượng. Trường hợp giao dịch ngoài tổ chức cung cấp dịch vụ được bàn riêng ở phần sau.</p>\n<p>Nội dung Điều 4 và Điều 5 <a href=\"https://baochinhphu.vn/chinh-sach-thue-doi-voi-tai-san-ma-hoa-102260401165725044.htm\" target=\"_blank\" rel=\"noopener noreferrer\">Thông tư 32/2026/TT-BTC</a> được Báo Điện tử Chính phủ trích dẫn.</p>\n<h2 id=\"cach_tinh_thue_crypto_01_vi_du_ban_100_trieu_ban_lo_va_luot_song\">Cách Tính Thuế Crypto 0,1%: Ví Dụ Bán 100 Triệu, Bán Lỗ Và Lướt Sóng</h2>\n<figure><img width=\"1024\" height=\"576\" src=\"/assets/img/posts/uploads/2026/10/cach-tinh-thue-crypto-0-1-vi-du-1024x576.webp\" alt=\"Cách tính thuế crypto bằng giá chuyển nhượng nhân 0,1%: bán 100 triệu đồng nộp 100.000 đồng, bán lỗ vẫn tính trên giá bán, bán 20 lần tổng 2 triệu đồng\" loading=\"lazy\" decoding=\"async\"><figcaption>Cách Tính Thuế Crypto 0,1%: Ví Dụ Bán 100 Triệu, Bán Lỗ Và Lướt Sóng</figcaption></figure>\n<p>Theo Điều 5 Thông tư 32/2026/TT-BTC, <strong>cách tính thuế crypto</strong> của cá nhân dựa vào giá bán từng lần, kể cả khi bán lỗ.</p>\n<p>Công thức cho một lần bán là:</p>\n<blockquote><p data-align=\"center\"><strong>Thuế TNCN = Giá chuyển nhượng từng lần × 0,1%</strong></p>\n</blockquote>\n<p>Các ví dụ sau giả định giao dịch qua tổ chức cung cấp dịch vụ được cấp phép, xác định giá bán bằng Đồng Việt Nam và chưa tính phí dịch vụ:</p>\n<figure><div data-block=\"table\"><table><thead><tr><th data-align=\"left\">Tình huống giả định</th><th data-align=\"left\">Giá chuyển nhượng</th><th data-align=\"center\">Thuế 0,1%</th><th data-align=\"left\">Kết quả cần chú ý</th></tr></thead><tbody><tr><td data-align=\"left\">Bán một lần</td><td data-align=\"left\">100.000.000 đồng</td><td data-align=\"center\">100.000 đồng</td><td data-align=\"left\">Còn 99.900.000 đồng trước phí dịch vụ.</td></tr><tr><td data-align=\"left\">Mua 120 triệu, bán 100 triệu</td><td data-align=\"left\">100.000.000 đồng</td><td data-align=\"center\">100.000 đồng</td><td data-align=\"left\">Lỗ 20 triệu đồng vẫn phát sinh thuế trên giá bán.</td></tr><tr><td data-align=\"left\">Bán ba lần: 30, 50 và 20 triệu</td><td data-align=\"left\">Tổng 100.000.000 đồng</td><td data-align=\"center\">Tổng 100.000 đồng</td><td data-align=\"left\">Xác định thuế từng lần rồi cộng lại.</td></tr><tr><td data-align=\"left\">Dùng vốn 100 triệu, bán tổng cộng 20 lần trong tháng</td><td data-align=\"left\">Tổng 2.000.000.000 đồng</td><td data-align=\"center\">2.000.000 đồng</td><td data-align=\"left\">Tổng thuế bằng 2% vốn ban đầu trong giả định này.</td></tr></tbody></table>\n</div>\n</figure>\n<p>Mức “2% vốn” trong ví dụ lướt sóng là kết quả giả định, không phải thuế suất riêng. Trader nên tính chi phí thuế theo tổng giá trị bán dự kiến.</p>\n<p>Một lần bán giao ngay có thể hình dung qua <a href=\"/vi/futures-hay-spot-cho-nguoi-dung-moi\">giao dịch spot</a>. Hợp đồng futures và đổi tài sản mã hóa chưa có hướng dẫn thuế riêng đủ cụ thể.</p>\n<p>Đối với tổ chức Việt Nam, căn cứ tính là thu nhập. Giả định giá bán 1 tỷ đồng, giá mua 800 triệu đồng và chi phí có chứng từ 10 triệu đồng. Thu nhập chịu thuế là 190 triệu đồng. Nếu áp dụng mức TNDN 20% tại khoản 1 Điều 4 Thông tư 32, số thuế là <strong>38 triệu đồng</strong>. Ví dụ giả định doanh nghiệp không thuộc diện áp dụng mức 15% hoặc 17%.</p>\n<h2 id=\"dong_thue_crypto_o_dau_to_chuc_cung_cap_dich_vu_khau_tru_tai_nguon\">Đóng Thuế Crypto Ở Đâu: Tổ Chức Cung Cấp Dịch Vụ Khấu Trừ Tại Nguồn</h2>\n<p>Với giao dịch trong thị trường thí điểm, cách <strong>đóng thuế crypto</strong> của cá nhân là khấu trừ tại nguồn. Tổ chức cung cấp dịch vụ giữ lại và nộp số thuế đã khấu trừ. Trader không nộp riêng cho từng lệnh bán qua cơ chế này.</p>\n<p>Theo Thông tư 41/2026/TT-BTC, có ba mốc:</p>\n<ul><li><strong>Khi giao dịch thành công:</strong> Tổ chức khấu trừ thuế tại thời điểm xác nhận giao dịch chuyển nhượng thành công theo khoản 2 Điều 4.</li><li><strong>Theo kỳ tháng:</strong> Tổ chức kê khai số thuế đã khấu trừ, với hạn nộp hồ sơ chậm nhất ngày 20 tháng tiếp theo theo khoản 3 Điều 4.</li><li><strong>Theo năm:</strong> Tổ chức cấp chứng từ khấu trừ thuế điện tử cho người nộp thuế theo khoản 3 Điều 5.</li></ul>\n<p>Trader nên lưu lịch sử từng lần bán và chứng từ khấu trừ điện tử để đối chiếu khi cần. Toàn văn <a href=\"https://congbao.chinhphu.vn/van-ban/thong-tu-so-41-2026-tt-btc-469351.htm\" target=\"_blank\" rel=\"noopener noreferrer\">Thông tư 41/2026/TT-BTC</a> được đăng trên Công báo.</p>\n<h3 id=\"da_co_to_chuc_nao_duoc_cap_phep_chua\">Đã Có Tổ Chức Nào Được Cấp Phép Chưa?</h3>\n<p><strong>Lưu ý:</strong> Tính đến <strong>14/10/2026</strong>, chưa ghi nhận thông báo chính thức về tổ chức được cấp giấy phép. Bản tin CafeF ngày 13/10 thuật lại phát biểu của đại diện Ủy ban Chứng khoán Nhà nước trên VTV: cơ quan quản lý đã bước đầu lựa chọn <strong>5 tổ chức đăng ký</strong>. Việc được lựa chọn bước đầu không đồng nghĩa đã được cấp phép.</p>\n<p>Nghị quyết 05/2025/NQ-CP đặt các điều kiện và giới hạn sau:</p>\n<ul><li><strong>Vốn:</strong> Khoản 2 Điều 8 yêu cầu vốn điều lệ đã góp tối thiểu 10.000 tỷ đồng.</li><li><strong>Số lượng:</strong> Điều 17 giới hạn tối đa 5 tổ chức được cấp phép.</li><li><strong>Đồng tiền giao dịch:</strong> Khoản 7 Điều 4 yêu cầu giao dịch và thanh toán bằng Đồng Việt Nam.</li></ul>\n<p>Khi chưa có tổ chức được cấp phép hoạt động, cơ chế khấu trừ qua tổ chức chưa thể vận hành trên thực tế.</p>\n<h2 id=\"giao_dich_ngoai_to_chuc_duoc_cap_phep_thue_chua_ro_va_rui_ro_bi_xu_phat\">Giao Dịch Ngoài Tổ Chức Được Cấp Phép: Thuế Chưa Rõ Và Rủi Ro Bị Xử Phạt</h2>\n<figure><img width=\"1024\" height=\"576\" src=\"/assets/img/posts/uploads/2026/10/muc-phat-nghi-dinh-284-giao-dich-crypto-1024x576.webp\" alt=\"Giao dịch tài sản mã hóa ngoài tổ chức được cấp phép có thể bị xử phạt, áp dụng sau 6 tháng kể từ giấy phép đầu tiên\" loading=\"lazy\" decoding=\"async\"><figcaption>Giao Dịch Ngoài Tổ Chức Được Cấp Phép: Thuế Chưa Rõ Và Rủi Ro Bị Xử Phạt</figcaption></figure>\n<p>Với giao dịch ngoài tổ chức được cấp phép, cần tách <strong>nghĩa vụ thuế</strong> khỏi <strong>thời điểm áp dụng chế tài</strong>.</p>\n<p>Điều 5 Thông tư 32/2026/TT-BTC và Thông tư 41/2026/TT-BTC quy định cơ chế khấu trừ qua tổ chức cung cấp dịch vụ. Cơ chế này chưa xác định bên khấu trừ cho giao dịch trên nền tảng nước ngoài hoặc mua bán trực tiếp.</p>\n<p>Luật Thuế TNCN 109/2025/QH15 không đặt điều kiện “qua tổ chức cung cấp dịch vụ” cho thu nhập từ chuyển nhượng tài sản số. Luật xét thu nhập trong và ngoài lãnh thổ của cá nhân cư trú. Xem thêm <a href=\"/vi/payout-quy-cach-rut-tien-ty-le-chia\">nguyên tắc thuế với thu nhập phát sinh ngoài lãnh thổ</a>.</p>\n<p>Đến <strong>14/10/2026</strong>, chưa có hướng dẫn cụ thể về xác định giá, kê khai và nộp thuế cho các giao dịch này. Trader nên hỏi cơ quan thuế quản lý.</p>\n<p>Về xử phạt, quy định mới có hiệu lực từ <strong>01/9/2026</strong> và áp dụng cho cả tổ chức lẫn cá nhân với hai nhóm hành vi:</p>\n<ul><li>Nhà đầu tư trong nước giao dịch tài sản mã hóa không qua tổ chức được Bộ Tài chính cấp phép.</li><li>Nhà đầu tư trong nước giao dịch tài sản mã hóa chỉ được chào bán cho nhà đầu tư nước ngoài.</li></ul>\n<p>Quy định này dẫn chiếu khoản 2 Điều 7 Nghị quyết 05/2025/NQ-CP: việc xử lý bắt đầu <strong>sau 6 tháng kể từ khi tổ chức cung cấp dịch vụ đầu tiên được cấp phép</strong>. Ngày 01/9/2026 là ngày quy định có hiệu lực, không phải ngày bắt đầu tính 6 tháng. Giai đoạn chưa đến mốc xử lý không đồng nghĩa được giao dịch ngoài hệ thống lâu dài.</p>\n<h3 id=\"mua_ban_truc_tiep_giua_ca_nhan_stablecoin_va_doi_coin\">Mua Bán Trực Tiếp Giữa Cá Nhân, Stablecoin Và Đổi Coin</h3>\n<p>Thông tư 32, Thông tư 41 và các quy định nêu trên chưa có hướng dẫn thuế riêng đủ cụ thể cho ba trường hợp:</p>\n<ul><li><strong>Mua bán trực tiếp giữa cá nhân:</strong> Chưa có chỉ dẫn cụ thể về cách xác định giá và thực hiện nghĩa vụ thuế ngoài cơ chế khấu trừ qua tổ chức.</li><li><strong>Đổi tài sản:</strong> Chưa có hướng dẫn riêng cho việc đổi một tài sản mã hóa lấy tài sản mã hóa khác, kể cả stablecoin.</li><li><strong>Hợp đồng futures:</strong> Chưa có hướng dẫn riêng để áp phép tính chuyển nhượng giao ngay cho loại hợp đồng này.</li></ul>\n<p>Trader cần giữ dữ liệu giao dịch để trình bày đúng trường hợp với cơ quan thuế. Trong khuôn khổ thí điểm, khoản 7 Điều 4 Nghị quyết 05/2025/NQ-CP yêu cầu chào bán, phát hành, giao dịch và thanh toán bằng Đồng Việt Nam.</p>\n<h2 id=\"airdrop_staking_va_phan_thuong_da_co_huong_dan_thue_chua\">Airdrop, Staking Và Phần Thưởng: Đã Có Hướng Dẫn Thuế Chưa?</h2>\n<p>Thông tư 32, Thông tư 41 và Luật Thuế TNCN 109/2025/QH15 <strong>chưa có hướng dẫn</strong> phân loại khoản nhận từ airdrop, staking hoặc phần thưởng tại thời điểm nhận.</p>\n<p>BackComTrader không đưa ra mức <strong>thuế tài sản mã hóa</strong> cho khoản nhận khi văn bản chưa hướng dẫn trường hợp tương ứng. Trader nên lưu:</p>\n<ul><li><strong>Ngày nhận:</strong> Ghi thời điểm tài sản xuất hiện trong ví hoặc tài khoản.</li><li><strong>Số lượng:</strong> Ghi số đơn vị tài sản thực nhận.</li><li><strong>Địa chỉ ví:</strong> Lưu địa chỉ gửi và nhận nếu có.</li><li><strong>Mã giao dịch:</strong> Lưu mã tra cứu trên mạng lưới nếu có.</li><li><strong>Giá trị tham chiếu:</strong> Lưu nguồn giá có thể kiểm chứng tại thời điểm nhận.</li></ul>\n<p>Nếu đem bán tài sản trong phạm vi Điều 5 Thông tư 32/2026/TT-BTC, lần bán là một lần chuyển nhượng. Xem thêm <a href=\"/vi/thuat-ngu-crypto-tien-dien-tu-trong-nam-2026\">thuật ngữ airdrop, staking</a>.</p>\n<h2 id=\"cau_hoi_thuong_gap_ve_thue_crypto\">Câu Hỏi Thường Gặp Về Thuế Crypto</h2>\n<div data-block=\"faq\"><details open><summary><h3 id=\"ban_lo_co_phai_nop_thue_crypto_khong\">Bán Lỗ Có Phải Nộp Thuế Crypto Không?</h3>\n</summary><div data-role=\"answer\"><p><strong>Có</strong>, nếu cá nhân bán trong phạm vi Điều 5 Thông tư 32/2026/TT-BTC. Thuế 0,1% tính trên giá chuyển nhượng, không trừ giá mua. Ví dụ, mua 120 triệu đồng rồi bán 100 triệu đồng vẫn phát sinh <strong>100.000 đồng</strong> thuế, dù lỗ 20 triệu đồng.</p>\n</div>\n</details>\n<details><summary><h3 id=\"mua_tai_san_ma_hoa_co_phai_dong_thue_crypto_khong\">Mua Tài Sản Mã Hóa Có Phải Đóng Thuế Crypto Không?</h3>\n</summary><div data-role=\"answer\"><p>Điều 5 Thông tư 32/2026/TT-BTC đặt thuế ở hoạt động <strong>chuyển nhượng</strong>, không quy định thuế chuyển nhượng riêng cho người mua. Trader không lấy số tiền nạp hoặc giá mua để tính 0,1%. Phí dịch vụ là khoản khác với thuế thu nhập cá nhân.</p>\n</div>\n</details>\n<details><summary><h3 id=\"thue_crypto_co_nguong_mien_khong\">Thuế Crypto Có Ngưỡng Miễn Không?</h3>\n</summary><div data-role=\"answer\"><p>Thông tư 32/2026/TT-BTC và Luật Thuế TNCN 109/2025/QH15 <strong>không nêu ngưỡng miễn</strong> cho chuyển nhượng tài sản số. Trong phạm vi Điều 5 Thông tư 32, <strong>cách tính thuế crypto</strong> vẫn dùng giá chuyển nhượng của từng lần bán, kể cả với một lệnh bán nhỏ.</p>\n</div>\n</details>\n<details><summary><h3 id=\"quy_dinh_xu_phat_moi_co_hieu_luc_tu_ngay_nao\">Quy Định Xử Phạt Mới Có Hiệu Lực Từ Ngày Nào?</h3>\n</summary><div data-role=\"answer\"><p>Quy định xử phạt mới có hiệu lực từ <strong>01/9/2026</strong>, trong thời gian Nghị quyết 05/2025/NQ-CP còn hiệu lực. Riêng chế tài với giao dịch không qua tổ chức được cấp phép gắn với mốc <strong>6 tháng sau giấy phép đầu tiên</strong> tại khoản 2 Điều 7 Nghị quyết 05. Trader cần theo dõi ngày cấp phép chính thức.</p>\n</div>\n</details>\n<details><summary><h3 id=\"can_luu_giay_to_gi_de_doi_chieu_thue\">Cần Lưu Giấy Tờ Gì Để Đối Chiếu Thuế?</h3>\n</summary><div data-role=\"answer\"><p>Trader nên giữ lịch sử giao dịch, giá bán và sao kê nạp rút. Giao dịch qua tổ chức theo Thông tư 41/2026/TT-BTC cần lưu chứng từ khấu trừ điện tử theo năm. Với khoản chưa có hướng dẫn, hồ sơ nên thể hiện nguồn tài sản và thời điểm nhận.</p>\n</div>\n</details>\n</div>\n<h2 id=\"ket_luan\">Kết Luận</h2>\n<p><strong>Thuế crypto</strong> trong giai đoạn thí điểm có hai điểm về thuế: <strong>0,1% giá chuyển nhượng từng lần</strong> theo Thông tư 32 và khấu trừ qua tổ chức cung cấp dịch vụ. Chế tài với giao dịch không qua tổ chức được cấp phép gắn với mốc <strong>6 tháng sau giấy phép đầu tiên</strong>.</p>\n<p>Trader nên theo dõi công bố cấp phép của Bộ Tài chính và hỏi cơ quan thuế với khoản chưa có hướng dẫn cụ thể. Có thể đọc thêm <a href=\"/vi/blog/kien-thuc\">kiến thức trading</a> và <a href=\"/vi/risk-disclaimer\">điều khoản và cảnh báo rủi ro</a>.</p>\n<blockquote><p><strong>Disclaimer:</strong> Nội dung được BackComTrader tổng hợp từ văn bản pháp luật đến ngày 14/10/2026 để tham khảo, không phải tư vấn thuế hay pháp lý. Quy định trong giai đoạn thí điểm có thể thay đổi. Trader cần đối chiếu văn bản mới nhất và hỏi cơ quan thuế về trường hợp của mình.</p>\n</blockquote>\n<aside data-block=\"top-brokers\" aria-label=\"Top sàn Forex uy tín 2026\"><p data-role=\"badge\">★ Đề xuất</p>\n<p data-role=\"title\">Top sàn Forex uy tín 2026</p>\n<ul><li><a href=\"https://go.backcom.io/exness\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/01/exness.webp\" alt=\"Exness\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Exness</strong><span data-role=\"rating\">4.9</span><span data-role=\"label\">100% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://go.backcom.io/xm\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/12/xm.webp\" alt=\"XM\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>XM</strong><span data-role=\"rating\">4.8</span><span data-role=\"label\">90% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://go.backcom.io/hfm\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/05/hfm.webp\" alt=\"HFM\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>HFM</strong><span data-role=\"rating\">4.7</span><span data-role=\"label\">100% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://go.backcom.io/vantage\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/03/idQAXq_VIl_logos.webp\" alt=\"Vantage\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Vantage</strong><span data-role=\"rating\">4.6</span><span data-role=\"label\">100% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://ic.com/?camp=95095\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/08/ICMarkets.webp\" alt=\"IC Markets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>IC Markets</strong><span data-role=\"rating\">4.6</span><span data-role=\"label\">Hoàn phí $4 / lot</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://vtm.pro/la5-com/vi/0kpZyuRX\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/04/vtmarkets.webp\" alt=\"VTMarkets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>VTMarkets</strong><span data-role=\"rating\">4.5</span><span data-role=\"label\">100% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://go.backcom.io/ecmarkets\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/04/ec-markets.webp\" alt=\"ECMarkets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>ECMarkets</strong><span data-role=\"rating\">4.4</span><span data-role=\"label\">100% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://ultgo.com/la-com/ENGLISH/BX0KiiF3\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/12/ultima.webp\" alt=\"Ultima\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Ultima</strong><span data-role=\"rating\">4.4</span><span data-role=\"label\">100% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li></ul>\n</aside>",
+ "faq": [
+  {
+   "q": "Bán Lỗ Có Phải Nộp Thuế Crypto Không?",
+   "a": "Có, nếu cá nhân bán trong phạm vi Điều 5 Thông tư 32/2026/TT-BTC. Thuế 0,1% tính trên giá chuyển nhượng, không trừ giá mua. Ví dụ, mua 120 triệu đồng rồi bán 100 triệu đồng vẫn phát sinh 100.000 đồng thuế, dù lỗ 20 triệu đồng."
+  },
+  {
+   "q": "Mua Tài Sản Mã Hóa Có Phải Đóng Thuế Crypto Không?",
+   "a": "Điều 5 Thông tư 32/2026/TT-BTC đặt thuế ở hoạt động chuyển nhượng, không quy định thuế chuyển nhượng riêng cho người mua. Trader không lấy số tiền nạp hoặc giá mua để tính 0,1%. Phí dịch vụ là khoản khác với thuế thu nhập cá nhân."
+  },
+  {
+   "q": "Thuế Crypto Có Ngưỡng Miễn Không?",
+   "a": "Thông tư 32/2026/TT-BTC và Luật Thuế TNCN 109/2025/QH15 không nêu ngưỡng miễn cho chuyển nhượng tài sản số. Trong phạm vi Điều 5 Thông tư 32, cách tính thuế crypto vẫn dùng giá chuyển nhượng của từng lần bán, kể cả với một lệnh bán nhỏ."
+  },
+  {
+   "q": "Quy Định Xử Phạt Mới Có Hiệu Lực Từ Ngày Nào?",
+   "a": "Quy định xử phạt mới có hiệu lực từ 01/9/2026, trong thời gian Nghị quyết 05/2025/NQ-CP còn hiệu lực. Riêng chế tài với giao dịch không qua tổ chức được cấp phép gắn với mốc 6 tháng sau giấy phép đầu tiên tại khoản 2 Điều 7 Nghị quyết 05. Trader cần theo dõi ngày cấp phép chính thức."
+  },
+  {
+   "q": "Cần Lưu Giấy Tờ Gì Để Đối Chiếu Thuế?",
+   "a": "Trader nên giữ lịch sử giao dịch, giá bán và sao kê nạp rút. Giao dịch qua tổ chức theo Thông tư 41/2026/TT-BTC cần lưu chứng từ khấu trừ điện tử theo năm. Với khoản chưa có hướng dẫn, hồ sơ nên thể hiện nguồn tài sản và thời điểm nhận."
+  }
+ ],
+ "related": [
+  "sideway-la-gi-thi-truong-di-ngang-forex",
+  "cach-tinh-lot-xm-theo-loai-tai-khoan",
+  "san-forex-cho-scalping-tieu-chi-chon"
+ ],
+ "alternates": {
+  "vi": "/vi/thue-crypto-viet-nam-cach-tinh",
+  "en": "/en/crypto-tax-in-vietnam-guide"
+ },
+ "blocks": [
+  "faq",
+  "table",
+  "top-brokers"
+ ],
+ "source": "https://backcom.io/vi/thue-crypto-viet-nam-cach-tinh",
+ "listReadingMinutes": 13,
+ "images": [
+  "/assets/img/posts/uploads/2026/10/thue-crypto-viet-nam-khung-phap-ly-2025-2026-1024x576.webp",
+  "/assets/img/posts/uploads/2026/10/thue-tai-san-ma-hoa-thong-tu-32-ca-nhan-to-chuc-1024x576.webp",
+  "/assets/img/posts/uploads/2026/10/cach-tinh-thue-crypto-0-1-vi-du-1024x576.webp",
+  "/assets/img/posts/uploads/2026/10/muc-phat-nghi-dinh-284-giao-dich-crypto-1024x576.webp",
+  "/assets/img/posts/uploads/2026/01/exness.webp",
+  "/assets/img/posts/uploads/2025/12/xm.webp",
+  "/assets/img/posts/uploads/2025/05/hfm.webp",
+  "/assets/img/posts/uploads/2026/03/idQAXq_VIl_logos.webp",
+  "/assets/img/posts/uploads/2026/08/ICMarkets.webp",
+  "/assets/img/posts/uploads/2026/04/vtmarkets.webp",
+  "/assets/img/posts/uploads/2026/04/ec-markets.webp",
+  "/assets/img/posts/uploads/2025/12/ultima.webp"
+ ],
+ "rating": {
+  "score": 0,
+  "count": 0
+ }
+}

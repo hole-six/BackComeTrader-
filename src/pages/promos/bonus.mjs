@@ -1,0 +1,144 @@
+// /{lang}/bonus listing + /{lang}/bonus/<slug> detail pages. Data: src/data/promos/bonus.json (extracted from backcom.io SSR).
+import { loadData, esc, attr, icon, heroBand, crumbs, extAttrs, pageCss, pageJs, finish, seoCrumbs, period, brokerSeller } from './_shared.mjs';
+import { itemList, faqPage, promotion } from '../../lib/seo.mjs';
+
+const data = loadData('bonus.json');
+const meta = loadData('meta.json');
+
+const spotCard = (s, eager) => `<article class="bn-spot" data-spot>
+  <span class="pr-media"><img src="${attr(s.img)}" alt="" width="1024" height="576" loading="${eager ? 'eager' : 'lazy'}" decoding="async"${eager ? ' fetchpriority="high"' : ''}></span>
+  <div class="bn-spot__body">
+    <div class="bn-spot__meta">
+      <span class="bn-brand"><img class="bn-logo" src="${attr(s.logo)}" alt="" width="24" height="24" loading="lazy" decoding="async"><span><b>${esc(s.broker)}</b><span aria-hidden="true"> · </span>${esc(s.category)}</span></span>
+      ${s.badge ? `<span class="pr-badge">${esc(s.badge)}</span>` : ''}
+    </div>
+    <p class="bn-spot__headline pr-t-h2 pr-balance">${esc(s.headline)}</p>
+    <h3 class="bn-spot__title pr-t-title"><a href="${attr(s.href)}">${esc(s.title)}</a></h3>
+    <p class="bn-spot__excerpt pr-t-small pr-pretty">${esc(s.excerpt)}</p>
+    <div class="bn-spot__foot">
+      <span class="pr-btn pr-btn--cta" aria-hidden="true" data-md-skip>${esc(s.cta)} ${icon.arrow()}</span>
+      <span class="bn-until">${icon.cal()}${esc(s.until)}</span>
+    </div>
+  </div>
+</article>`;
+
+const miniCard = (e) => `<li><article class="bn-mini">
+  <span class="pr-media"><img src="${attr(e.img)}" alt="" width="1024" height="576" loading="lazy" decoding="async"></span>
+  <div class="bn-mini__body">
+    <h3><a href="${attr(e.href)}">${esc(e.title)}</a></h3>
+    <p>${esc(e.broker)}<span aria-hidden="true"> · </span>${esc(e.end)}</p>
+  </div>
+</article></li>`;
+
+const risk = (text, cls = '') => `<p class="pr-risk ${cls}"><span class="pr-risk__ic" aria-hidden="true">${icon.warn()}</span>${esc(text)}</p>`;
+
+function listing(lang) {
+  const d = data.listing[lang];
+  const sec = Object.fromEntries(d.sections.map((s) => [s.id, s]));
+  const live = sec['bnp-live'], combo = sec['bnp-combo'], ended = sec['bnp-ended'];
+  const body = `<main id="main" tabindex="-1" class="pr pr-bonus"><div class="pr-rel">
+${heroBand()}
+<div class="pr-wrap">
+  ${crumbs(d.crumbs)}
+  <header class="bn-hero">
+    <div style="min-width:0">
+      <h1 class="pr-t-h1 pr-balance">${esc(d.h1)}</h1>
+      <p class="bn-hero__lead pr-t-lead pr-pretty">${esc(d.lead)}</p>
+    </div>
+    <dl class="bn-stats">${d.stats.map((s) => `<div><dd class="pr-t-h2 pr-num">${esc(s.v)}</dd><dt class="pr-t-caption">${esc(s.l)}</dt></div>`).join('')}</dl>
+  </header>
+  <section class="bn-live" aria-labelledby="bnp-live">
+    <h2 id="bnp-live" class="pr-h2">${esc(live.h2)}</h2>
+    <div class="bn-list">${live.spots.map((s) => spotCard(s, true)).join('')}</div>
+  </section>
+  <section class="bn-block" aria-labelledby="bnp-combo">
+    <div class="pr-sec__head"><h2 id="bnp-combo" class="pr-h2">${esc(combo.h2)}</h2><a class="pr-link" href="${attr(combo.more.href)}">${esc(combo.more.text)} ${icon.arrow()}</a></div>
+    <ol class="bn-cells">${combo.cells.map((c) => `<li class="bn-cell"><span class="bn-num">${esc(c.n)}</span><h3>${esc(c.h)}</h3><p>${esc(c.p)}</p></li>`).join('')}</ol>
+  </section>
+  <section class="bn-block" aria-labelledby="bnp-ended">
+    <h2 id="bnp-ended" class="pr-h2">${esc(ended.h2)}</h2>
+    <p class="bn-sub">${esc(ended.sub)}</p>
+    <ul class="bn-ended" role="list">${ended.ended.map(miniCard).join('')}</ul>
+  </section>
+  ${risk(d.risk)}
+</div></div></main>`;
+  const url = `/${lang}/bonus`;
+  const m = meta[url] || {};
+  const promos = [...live.spots.map((s) => ({ name: s.title, url: s.href, image: s.img })), ...ended.ended.map((e) => ({ name: e.title, url: e.href, image: e.img }))];
+  return { url, page: { lang, url, title: m.title, description: m.description, body, css: pageCss, js: pageJs, bodyClass: 'page-promos page-bonus',
+    alternates: { vi: '/vi/bonus', en: '/en/bonus' } },
+  seo: { meta: m, pageType: 'CollectionPage', breadcrumbs: seoCrumbs(d.crumbs, url), schema: [itemList(promos, { url, name: d.h1 })] } };
+}
+
+function chip(c) {
+  if (c.raw.includes('bg-cta')) return `<span class="pr-badge pr-badge--lg">${esc(c.text)}</span>`;
+  if (c.raw.includes('text-accent')) return `<span class="pr-pill pr-pill--live"><span class="pr-pill__dot"></span>${esc(c.text)}</span>`;
+  if (c.raw.includes('text-ink-4')) return `<span class="pr-pill pr-pill--ended"><span class="pr-pill__dot"></span>${esc(c.text)}</span>`;
+  return `<span class="pr-pill">${esc(c.text)}</span>`;
+}
+
+function section(s) {
+  let inner = '';
+  if (s.kind === 'steps') inner = `<div class="bn-box"><ol class="pr-steps">${s.items.map((h) => `<li>${h}</li>`).join('')}</ol></div>`;
+  else if (s.kind === 'faq') inner = `<div class="pr-faq">${s.items.map((f) => `<details${f.open ? ' open' : ''}><summary><span>${esc(f.q)}</span>${icon.chevD()}</summary><div class="pr-faq__a">${f.a}</div></details>`).join('')}</div>`;
+  else inner = `<div class="pr-prose">${s.html}</div>`;
+  return `<section class="pr-sec" id="${attr(s.id)}"><h2 class="pr-h2">${esc(s.h2)}</h2>${inner}</section>`;
+}
+
+function detail(slug, lang) {
+  const d = data.details[slug][lang];
+  const ctaBtn = (c) => `<a class="pr-btn ${c.primary ? 'pr-btn--cta' : 'pr-btn--line'}${c.desktopOnly ? ' is-desk' : ''}" href="${attr(c.href)}"${extAttrs(c.href)}>${esc(c.text)}${c.primary ? ' ' + icon.arrow() : ''}</a>`;
+  const faq = d.sections.find((s) => s.kind === 'faq');
+  const body = `<main id="main" tabindex="-1" class="pr pr-bonus"><div class="pr-rel">
+${heroBand()}
+<div class="pr-wrap">
+  ${crumbs(d.crumbs)}
+  ${d.statusNote ? `<p class="bn-status" role="status"><span class="bn-status__ic" aria-hidden="true">${icon.warn()}</span>${d.statusNote.replace(/^<span><\/span>/, '')}</p>` : ''}
+  <header class="bn-dhero">
+    <div style="min-width:0">
+      <div class="bn-chips">${d.chips.map(chip).join('')}</div>
+      <h1 class="pr-t-article pr-balance">${esc(d.h1)}</h1>
+      <p class="bn-dhero__lead pr-t-lead pr-pretty">${esc(d.lead)}</p>
+      <div class="bn-ctas" data-md-skip>${d.ctas.map(ctaBtn).join('')}</div>
+      ${d.note ? `<p class="bn-note">${icon.shield()}${esc(d.note)}</p>` : ''}
+    </div>
+    <span class="pr-media"><img src="${attr(d.hero.src)}" alt="${attr(d.hero.alt)}" width="1024" height="576" loading="eager" fetchpriority="high" decoding="async"></span>
+  </header>
+  <dl class="bn-facts">${d.stats.map((s) => `<div${s.wide ? ' class="is-wide"' : ''}><dt>${esc(s.dt)}</dt><dd class="${s.accent ? 'is-accent' : ''}${s.body ? ' is-body' : ''}">${s.dd}</dd></div>`).join('')}</dl>
+  <div class="bn-layout">
+    <div class="bn-main">${d.sections.map(section).join('')}</div>
+    <aside class="bn-aside"><div class="bn-side">
+      <h2>${esc(d.aside.h)}</h2>
+      <p class="bn-side__headline pr-t-h4 pr-balance">${esc(d.aside.headline)}</p>
+      ${d.aside.cta ? `<a class="pr-btn pr-btn--cta" href="${attr(d.aside.cta.href)}"${extAttrs(d.aside.cta.href)}>${esc(d.aside.cta.text)} ${icon.arrow()}</a>` : ''}
+      <dl>${d.aside.rows.map((r) => `<div><dt>${esc(r.dt)}</dt><dd>${r.dd}</dd></div>`).join('')}</dl>
+      ${d.aside.link ? `<a class="pr-link" href="${attr(d.aside.link.href)}">${esc(d.aside.link.text)} ${icon.arrow()}</a>` : ''}
+    </div></aside>
+  </div>
+  ${d.other ? `<section class="pr-sec bn-other" id="uu-dai-khac">
+    <div class="pr-sec__head"><h2 class="pr-h2">${esc(d.other.h2)}</h2><a class="pr-link" href="${attr(d.other.more.href)}">${esc(d.other.more.text)} ${icon.arrow()}</a></div>
+    ${d.other.spots.length ? `<div class="bn-list">${d.other.spots.map((s) => spotCard(s, false)).join('')}</div>` : ''}
+    ${d.other.ended.length ? `<ul class="bn-ended bn-ended--tight" role="list">${d.other.ended.map(miniCard).join('')}</ul>` : ''}
+  </section>` : ''}
+  ${risk(d.risk, 'bn-risk-desk')}
+  ${d.mbar ? `<div class="bn-mbar" id="bnp-mbar" data-md-skip><div class="bn-mbar__row"><div class="bn-mbar__txt"><p class="bn-mbar__k">${esc(d.mbar.kicker)}</p><p class="bn-mbar__h">${esc(d.mbar.headline)}</p></div>${d.mbar.cta ? `<a class="pr-btn pr-btn--cta" href="${attr(d.mbar.cta.href)}"${extAttrs(d.mbar.cta.href)}>${esc(d.mbar.cta.text)} ${icon.arrow()}</a>` : ''}</div><p class="bn-mbar__risk">${icon.warn()}${esc(d.risk)}</p></div>` : ''}
+</div></div></main>`;
+  const url = `/${lang}/bonus/${slug}`;
+  const m = meta[url] || {};
+  const alternates = Object.fromEntries(Object.keys(data.details[slug]).map((l) => [l, `/${l}/bonus/${slug}`]));
+  // Factual offer markup: validity window and seller come from the facts the page shows (no rating, no invented numbers).
+  const fact = (re) => (d.stats.find((s) => re.test(s.dt)) || {}).dd || '';
+  const win = period(fact(/^(Thời gian|Period)$/));
+  const broker = fact(/^(Sàn|Broker)$/).replace(/<[^>]+>/g, '').trim();
+  const category = d.chips.map((c) => c.text).find((t) => !/diễn ra|kết thúc|live|ended/i.test(t));
+  const offer = promotion({ url, name: d.h1, description: m.description || d.lead, image: d.hero.src, ...win, seller: brokerSeller(broker, lang), category });
+  return { url, page: { lang, url, title: m.title, description: m.description, body, css: pageCss, js: pageJs, bodyClass: 'page-promos page-bonus-detail', alternates },
+    seo: { meta: m, pageType: 'WebPage', breadcrumbs: seoCrumbs(d.crumbs, url), schema: [offer, faq ? faqPage(faq.items, { url }) : null] } };
+}
+
+export default async (ctx) => {
+  const out = [];
+  for (const lang of ['vi', 'en']) if (data.listing[lang]) out.push(listing(lang));
+  for (const slug of Object.keys(data.details)) for (const lang of Object.keys(data.details[slug])) out.push(detail(slug, lang));
+  return out.map(({ page, seo }) => finish(ctx, page, seo));
+};

@@ -1,0 +1,226 @@
+summary:
+  evidence_id: ev_26eb2c865d9a1485aa372bbebe31237758a4799da179d530316bbb7612a7b142
+  evidence_format: 2
+  subject:
+    identity:
+      kind: unknown
+      reason: derived-from-linked-evidence
+    name: null
+    local_path: null
+  provider:
+    id: rea-analysis-view
+    name: REA analysis view projection
+    version: "1"
+  analysis_profile: null
+  predicate_type: rea.analysis-view
+  operation: inspect_analysis_view
+  parameters:
+    parent_evidence_id: ev_278607127a19417879e65e84ddf707b180116cb6efee9ac698821f6a433912c7
+    view:
+      kind: summary
+  raw_result: null
+  normalized_result:
+    kind: summary
+    view:
+      kind: summary
+    parent_evidence_id: ev_278607127a19417879e65e84ddf707b180116cb6efee9ac698821f6a433912c7
+    parent_digest: 278607127a19417879e65e84ddf707b180116cb6efee9ac698821f6a433912c7
+    view_digest: 8ed4992e4c00913cb05202d313033d40a9b7b28536f55ab99a133150e630d17e
+    artifact: null
+    coverage:
+      status: complete-within-view
+      examined: 1
+      total: 1
+      next_offset: null
+      exhausted: true
+    limitations[8]: Event sequence records provider receipt order; simultaneous browser causality is not inferred.,Network content is retained only when selected; Playwright response-body bytes are API results and are not guaranteed to match wire bytes.,Request bytes are limited to what Playwright exposes; not_exposed does not establish body absence or multipart file coverage.,Network content reads settle within 5 seconds each and the observer does not request bodies from unfinished responses.,Playwright scenario events do not expose request initiator stacks; receipt order does not prove causality.,Storage values are hashed only after declared-secret redaction.,Some selected network content was unavailable; per-transaction content states retain the reason.,Browser host platform and architecture were not observed.
+    unknowns[2]: Step states record one controlled replay; they do not establish the application's current state.,Event step references record receipt attribution; they do not prove an action caused a transaction.
+    parent_operation: capture_browser_scenario
+    summary:
+      browser:
+        mode: launch
+        process_ownership: provider-owned
+        cleanup: terminated-owned-process
+        product: Chromium
+        version: 149.0.7827.55
+      scenario:
+        start_origin: "https://backcom.io"
+        action_count: 4
+        secret_references: []
+        network_content:
+          request_body: true
+          response_body: false
+          header_values: false
+        event_families[3]: console,network,page-errors
+        limits:
+          max_events: 10000
+          max_event_allocation_bytes: 4194304
+          max_total_event_allocation_bytes: 16777216
+          max_network_transactions: 1024
+          max_network_body_bytes: 65536
+          max_network_body_allocation_bytes: 1048576
+          max_network_header_allocation_bytes: 1048576
+          max_network_metadata_allocation_bytes: 1048576
+      duration_ms: 18281
+      completeness:
+        status: incomplete
+        equality_eligible: false
+        missing_sections[1]: events
+        truncated_sections: []
+      steps[5]:
+        - step_index: 0
+          step_id: scenario_start
+          action: goto_start
+          status: completed
+          error: null
+          elapsed_ms: 1588
+          before_url:
+            url: "about:blank"
+            origin: null
+            query_parameter_names: []
+            redacted: false
+          after_url:
+            url: "https://backcom.io/en/exness-trading-fees"
+            origin: "https://backcom.io"
+            query_parameter_names: []
+            redacted: false
+          events:
+            sequence_start: 1
+            sequence_end: 154
+          sections:
+            captured[2]: url,history
+            missing: []
+            truncated: []
+          completeness: complete
+        - step_index: 1
+          step_id: settle
+          action: wait_for_timeout
+          status: completed
+          error: null
+          elapsed_ms: 3013
+          after_url:
+            url: "https://backcom.io/en/exness-trading-fees"
+            origin: "https://backcom.io"
+            query_parameter_names: []
+            redacted: false
+          events:
+            sequence_start: 155
+            sequence_end: 180
+          sections:
+            captured[2]: url,history
+            missing: []
+            truncated: []
+          completeness: complete
+        - step_index: 2
+          step_id: tcx-next
+          action: press
+          status: completed
+          error: null
+          elapsed_ms: 88
+          after_url:
+            url: "https://backcom.io/en/exness-trading-fees"
+            origin: "https://backcom.io"
+            query_parameter_names: []
+            redacted: false
+          events:
+            sequence_start: 181
+            sequence_end: 180
+          sections:
+            captured[2]: url,history
+            missing: []
+            truncated: []
+          completeness: complete
+        - step_index: 3
+          step_id: ad-info
+          action: press
+          status: completed
+          error: null
+          elapsed_ms: 58
+          after_url:
+            url: "https://backcom.io/en/exness-trading-fees"
+            origin: "https://backcom.io"
+            query_parameter_names: []
+            redacted: false
+          events:
+            sequence_start: 181
+            sequence_end: 180
+          sections:
+            captured[2]: url,history
+            missing: []
+            truncated: []
+          completeness: complete
+        - step_index: 4
+          step_id: end
+          action: wait_for_timeout
+          status: completed
+          error: null
+          elapsed_ms: 2020
+          after_url:
+            url: "https://backcom.io/en/exness-trading-fees"
+            origin: "https://backcom.io"
+            query_parameter_names: []
+            redacted: false
+          events:
+            sequence_start: 181
+            sequence_end: 236
+          sections:
+            captured[3]: url,history,storage
+            missing: []
+            truncated: []
+          completeness: complete
+      final_accessibility:
+        focus_step_index: 4
+        focus: last-step
+        step_index: null
+        accessibility:
+          state: not_requested
+      events:
+        retained: 236
+        dropped: 0
+        by_kind[4]{kind,count}:
+          network-content,59
+          request,59
+          request-finished,59
+          response,59
+        omissions:
+          by_kind: []
+          network_transactions: 0
+          network_transaction_range: null
+      network:
+        selected: true
+        transactions: 59
+        without_request: 0
+        ambiguous_transactions: 0
+        failed_transactions: 0
+        by_origin[3]{origin,transactions}:
+          "https://backcom.io",57
+          "https://secure.gravatar.com",1
+          "https://www.google-analytics.com",1
+        by_resource_type[9]{resource_type,transactions}:
+          document,1
+          fetch,2
+          font,4
+          image,26
+          other,1
+          ping,1
+          script,15
+          stylesheet,8
+          xhr,1
+        by_status_class[2]{status_class,transactions}:
+          2xx,58
+          3xx,1
+      limitation_count: 8
+  confidence: derived
+  authority: controlled-replay
+  environment:
+    id: Chromium@149.0.7827.55
+    platform: unknown
+    architecture: unknown
+    isolation: process
+  limitations[8]: Event sequence records provider receipt order; simultaneous browser causality is not inferred.,Network content is retained only when selected; Playwright response-body bytes are API results and are not guaranteed to match wire bytes.,Request bytes are limited to what Playwright exposes; not_exposed does not establish body absence or multipart file coverage.,Network content reads settle within 5 seconds each and the observer does not request bodies from unfinished responses.,Playwright scenario events do not expose request initiator stacks; receipt order does not prove causality.,Storage values are hashed only after declared-secret redaction.,Some selected network content was unavailable; per-transaction content states retain the reason.,Browser host platform and architecture were not observed.
+  relationship_coverage: null
+  locations: []
+  evidence_links[1]: ev_278607127a19417879e65e84ddf707b180116cb6efee9ac698821f6a433912c7
+evidence_bundle:
+  path: "C:\\Users\\AnhDuong\\Downloads\\BackCom\\docs\\research\\rea\\blog\\ev\\scenario-checker-article-flow.json"
+  bytes: 151535

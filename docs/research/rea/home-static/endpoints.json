@@ -1,0 +1,191 @@
+{
+ "generated": "2026-12-01",
+ "area": "home-static",
+ "evidence": {
+  "staticAnalysis": "ev_5bfa3bd72e425a7d53da4f8e4bff77db25904c5f5e0ef623339a6fff612d67f0",
+  "harCapture": "ev_47fe52bcca568620333b0fd2cb0a4e62ade6479516be2ee38b222c2e262390c6",
+  "comparison": "ev_193e7f2eed40032bbfaa0d29f9fa283eab6940606a7cff11c7f57413adbfc281",
+  "bundles": [
+   "ev_a5c1102911b51cb8635f122519a23e742c1992584adcfeeb22f75d22774e77fc",
+   "ev_53c78e6095f580176194892a4fea7d978baab86413ea6410a1dc7a0c23cc64ae",
+   "ev_a7a070530cd05c70ae14a646a74d6ec013d0cd9651a074cd4d4c0c053f14a0a8",
+   "ev_cc38bc480947e629ccdb578c601079ab729db661e905a4ee3d2a4318143e71a7",
+   "ev_a5502204e5e9b168085527f9247e8bd478240dc5abd2007ea5cf52c07f56fd0c",
+   "ev_2ccd30778a1cdb5f441455193b60edfa84e5c3c9330a2dd10e8af0879caf3d07"
+  ]
+ },
+ "endpoints": [
+  {
+   "id": "EP-CONSULT",
+   "method": "POST",
+   "url": "https://backcom.io/api/consult",
+   "usedBy": [
+    "ConsultForm (popup on every page via ConsultModal, inline on /vi/dang-ky-hoan-phi, /en/rebate-signup)",
+    "PartnerForm (/vi/partner, /en/partner)"
+   ],
+   "request": {
+    "headers": {
+     "Content-Type": "application/json"
+    },
+    "credentials": "same-origin",
+    "body": {
+     "name": "string<=80",
+     "email": "string<=191",
+     "phone": "string<=32 (6-15 digits)",
+     "telegram": "string<=64 optional",
+     "exchange": "string (option value | \"Sàn Khác\" | \"Other Exchange\" | \"Đối tác · <type>\"/\"Partner · <type>\" for partner form, sliced to 64)",
+     "website": "honeypot, must be empty",
+     "locale": "\"vi\"|\"en\"|\"ko\"",
+     "source": "\"popup\"|\"page\"",
+     "page": "location.pathname",
+     "fillMs": "integer ms since form mount"
+    }
+   },
+   "responses": [
+    {
+     "status": "200|201",
+     "meaning": "accepted",
+     "clientAction": "ConsultForm: location.assign(thanks path); PartnerForm: show success panel",
+     "observed": "navigation to /vi/dang-ky-hoan-phi-giao-dich-thanh-cong observed once (see INCIDENT in LEDGER.md)"
+    },
+    {
+     "status": 400,
+     "body": {
+      "success": false,
+      "message": "badJson",
+      "data": null
+     },
+     "when": "body is not valid JSON",
+     "observed": true
+    },
+    {
+     "status": 400,
+     "body": {
+      "success": false,
+      "message": "badBody",
+      "data": null
+     },
+     "when": "body is {} or required fields empty",
+     "observed": true
+    },
+    {
+     "status": 422,
+     "body": {
+      "success": false,
+      "message": "Thông tin đăng ký chưa hợp lệ.",
+      "errors": {
+       "email": [
+        "invalid"
+       ],
+       "phone": [
+        "invalid"
+       ],
+       "telegram": [
+        "invalid"
+       ],
+       "fillMs": [
+        "too_fast"
+       ]
+      },
+      "data": null
+     },
+     "when": "field validation failed; fillMs below server threshold (100ms rejected, ~6.7s accepted)",
+     "observed": true,
+     "notes": "exchange \"NotAnExchange\" was NOT rejected; message is localized by locale"
+    },
+    {
+     "status": 429,
+     "meaning": "rate limited",
+     "clientAction": "errors.tooMany",
+     "observed": false
+    },
+    {
+     "status": 405,
+     "when": "GET",
+     "observed": true
+    }
+   ],
+   "cors": {
+    "preflightFromForeignOrigin": "HTTP 204, allow: OPTIONS, POST, no Access-Control-Allow-Origin",
+    "postFromForeignOrigin": "no Access-Control-Allow-Origin header -> browsers block cross-origin use",
+    "implication": "A rebuilt static site on another origin/localhost cannot call this API from the browser. Needs a same-origin proxy (/api/consult) on the future server, or a documented fallback (show chat channels / mailto) until then.",
+    "evidenceFile": "api-consult-cors.txt"
+   }
+  },
+  {
+   "id": "EP-CF-TRACE",
+   "method": "GET",
+   "url": "https://backcom.io/cdn-cgi/trace",
+   "usedBy": [
+    "GA-lite inline script (geo for consent region)"
+   ],
+   "response": "text/plain key=value lines; client reads /(?:^|\\n)loc=([A-Z]{2})\\b/",
+   "timeoutMs": 2000,
+   "observed": true,
+   "rebuild": "Cloudflare-only; on non-Cloudflare hosts it 404s and the script falls back to region \"\" after the fetch fails. Optional (analytics)."
+  },
+  {
+   "id": "EP-GA",
+   "method": "POST (sendBeacon)",
+   "url": "https://www.google-analytics.com/g/collect?v=2&tid=G-8NLTVFVY00&...",
+   "usedBy": [
+    "GA-lite inline script"
+   ],
+   "observed": true,
+   "rebuild": "analytics only; keep measurement id G-8NLTVFVY00 if analytics is kept"
+  },
+  {
+   "id": "EP-FBQ",
+   "method": "GET script",
+   "url": "https://connect.facebook.net/en_US/fbevents.js",
+   "usedBy": [
+    "Meta Pixel 1043666184690051, only after marketing consent"
+   ],
+   "observed": true
+  },
+  {
+   "id": "EP-TIKTOK",
+   "method": "GET script",
+   "url": "https://www.tiktok.com/embed.js",
+   "usedBy": [
+    "/vi/cong-dong TikTokFeeds after click on load button"
+   ],
+   "observed": true
+  },
+  {
+   "id": "EP-YT",
+   "method": "iframe",
+   "url": "https://www.youtube-nocookie.com/embed/{id}?autoplay=1&rel=0",
+   "usedBy": [
+    "home broker picker video dialog (iframe mounted only when opened)"
+   ],
+   "observed": true
+  },
+  {
+   "id": "EP-GO",
+   "method": "GET (302)",
+   "url": "https://backcom.io/{vi|en}/go/{telegram|zalo|whatsapp}",
+   "targets": {
+    "telegram": "https://t.me/TM_Backcom",
+    "zalo": "https://zalo.me/0358360365",
+    "whatsapp": "https://wa.me/backcomio"
+   },
+   "usedBy": [
+    "support FAB",
+    "consult modal channels"
+   ],
+   "observed": true,
+   "rebuild": "routes not in docs/routes.json: rebuild must provide redirect pages or link directly to the targets"
+  },
+  {
+   "id": "EP-RSC-PREFETCH",
+   "method": "GET",
+   "url": "https://backcom.io/vi/tools/kiem-tra-tai-khoan?_rsc=...",
+   "usedBy": [
+    "Next.js Link prefetch on hover"
+   ],
+   "observed": true,
+   "rebuild": "framework artefact - not required in static rebuild"
+  }
+ ]
+}

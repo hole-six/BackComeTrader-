@@ -1,0 +1,467 @@
+<!DOCTYPE html><html lang="vi" class="ui-v2" data-theme="dark"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark light">
+<script>try{if(new URLSearchParams(location.search).get("uiv2")!=="0")document.documentElement.classList.add("ui-v2")}catch(_){document.documentElement.classList.add("ui-v2")}</script>
+<title>TOÁN HỌC CỦA TRADER · Turtle Trading</title>
+<meta name="description" content="Hê lô ae. Hôm trước có 1 thanh niên vào khịa tôi rằng đéo biết gì về toán mà cứ thích đi chê mấy ông làm toán. Nghe xong cũng hơi cay dái, vì dù sao tôi cũng từng là sinh viên Stan…">
+<link rel="canonical" href="https://blog.turtletrading.vn/2026/10/toan-hoc-cua-trader">
+<link rel="icon" type="image/svg+xml" href="/static/turtle.svg">
+<link rel="apple-touch-icon" href="/static/icon-180.png">
+<!-- Pull-to-refresh: vuốt xuống khi ở đỉnh trang → reload tab -->
+<script src="/static/tt-ptr.js?v=2026-07-28" defer=""></script>
+<meta property="og:title" content="TOÁN HỌC CỦA TRADER"><meta property="og:type" content="article"><meta property="og:description" content="Hê lô ae. Hôm trước có 1 thanh niên vào khịa tôi rằng đéo biết gì về toán mà cứ thích đi chê mấy ông làm toán. Nghe xong cũng hơi cay dái, vì dù sao tôi cũng từng là sinh viên Stan…"><meta property="og:image" content="/static/uploads/54490c63519d6d7a.png"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "TOÁN HỌC CỦA TRADER", "description": "Hê lô ae. Hôm trước có 1 thanh niên vào khịa tôi rằng đéo biết gì về toán mà cứ thích đi chê mấy ông làm toán. Nghe xong cũng hơi cay dái, vì dù sao tôi cũng từng là sinh viên Stan…", "mainEntityOfPage": "https://blog.turtletrading.vn/2026/10/toan-hoc-cua-trader", "author": {"@type": "Organization", "name": "Turtle Trading"}, "publisher": {"@type": "Organization", "name": "Turtle Trading"}, "datePublished": "2026-10-24T00:44:59+00:00", "image": ["/static/uploads/54490c63519d6d7a.png"]}</script>
+<link rel="alternate" type="application/rss+xml" title="Turtle Trading Blog" href="/feed.xml">
+<link rel="alternate" hreflang="vi" href="https://blog.turtletrading.vn/2026/10/toan-hoc-cua-trader"><link rel="alternate" hreflang="x-default" href="https://blog.turtletrading.vn/2026/10/toan-hoc-cua-trader"><link rel="alternate" hreflang="en" href="https://blog.turtletrading.vn/en/2026/10/the-traders-math">
+<script async="" defer="" src="https://analytics.turtletrading.vn/script.js" data-website-id="f7a0a164-1b10-4d79-80cc-06923e8f9e2c"></script>
+<script defer="" src="https://data.signals.turtletrading.vn/tt-telemetry.js"></script>
+
+<!-- ttDiag responder (hub bug-report) — FIRST so window.onerror is armed early -->
+<script>/*ttDiag*/(function(){var E=[];function p(s){try{E.push(String(s).slice(0,400));if(E.length>6)E.shift()}catch(_){}}addEventListener("error",function(e){var f=(e.filename||"").split("/").pop();p((e.message||"err")+" @"+f+":"+(e.lineno||0)+":"+(e.colno||0)+(e.error&&e.error.stack?" | "+String(e.error.stack).split("\n").slice(0,3).join(" | "):""))},true);addEventListener("unhandledrejection",function(e){var r=e.reason;p("reject: "+String((r&&(r.stack||r.message))||r||"").slice(0,300))});addEventListener("message",function(e){if(!e||!e.data||e.data.__ttDiag!==1)return;var r={__ttDiagResult:1};try{r.cv=0;r.bh=document.body?document.body.clientHeight:0;r.rs=document.readyState;r.url=location.href.slice(0,180);var ls=[];for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);try{ls.push(k+":"+(localStorage.getItem(k)||"").length)}catch(_){}}r.ls=ls.join(",").slice(0,320);r.err=E.slice(-3)}catch(x){r.dErr=String(x).slice(0,140)}try{(e.source||parent).postMessage(r,"*")}catch(_){}})})();</script>
+<script>/* __ttBoot first-paint beacon → hub reveals iframe at true first-paint (paired hub BOOT_BEACON.blog). */
+(function(){try{if(window.top===window.self)return;function go(){requestAnimationFrame(function(){requestAnimationFrame(function(){try{parent.postMessage({__ttBoot:1,tab:"blog"},"*");}catch(e){}});});}
+if(document.readyState!=="loading")go();else addEventListener("DOMContentLoaded",go);}catch(e){}})();</script>
+
+<!-- Theme sync with Turtle Hub (?hubtheme + postMessage + localStorage). Inline = no FOUC. -->
+<script>(function(){
+  function ap(v,save){var t=(v==="light"?"light":"dark");document.documentElement.dataset.theme=t;if(save){try{localStorage.tt_theme=v}catch(_){}}}
+  var sp=new URLSearchParams(location.search),q=sp.get("hubtheme"),legacy=sp.get("uiv2")==="0";var ls;try{ls=localStorage.tt_theme}catch(_){}
+  ap(q||ls||"dark", !!q);
+  window.__ttU=function(u){try{var x=new URL(u,location.href);if(x.hostname===location.hostname){x.searchParams.set("hubtheme",document.documentElement.dataset.theme);if(legacy)x.searchParams.set("uiv2","0");else x.searchParams.delete("uiv2");return x.pathname+x.search+x.hash}}catch(_){}return u};
+  addEventListener("message",function(e){var d=e.data;if(d&&d.type==="hubtheme")ap(d.v,1)});
+  addEventListener("pageshow",function(){var v;try{v=localStorage.tt_theme}catch(_){}if(v)ap(v,1)});
+  addEventListener("DOMContentLoaded",function(){
+    var th=document.documentElement.dataset.theme;
+    document.querySelectorAll('a[href]').forEach(function(a){
+      try{var u=new URL(a.getAttribute("href"),location.href);
+        if(u.hostname===location.hostname){u.searchParams.set("hubtheme",th);if(legacy)u.searchParams.set("uiv2","0");else u.searchParams.delete("uiv2");a.setAttribute("href",u.pathname+u.search+u.hash);}
+      }catch(_){}});
+  });
+})();</script>
+
+<!-- Hub bridges: top-redirect / cross-link / page-reporter (no-op when standalone) -->
+<script>
+/* Top-level visit on DESKTOP → bounce into the hub shell. Use the hub's PRETTY path
+   (/blog/<post-path>) not ?go=blog&u=<encoded>: a Telegram/in-app webview can drop or
+   mangle the encoded &u= query → hub falls back to the blog homepage. The path survives.
+   MOBILE is excluded: a cross-origin iframe gets NO independent scroll-view on its first
+   load in mobile webviews (Telegram/WKWebView) → a tall article can't be scrolled (only
+   after an intra-iframe reflow/nav). So on mobile the blog stays standalone (native scroll);
+   the hub mirrors this — it redirects /blog* → here for mobile UA (else app/blog↔blog loops). */
+(function(){try{var M=/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent),L=/^(localhost|127\.|10\.|192\.168\.)/.test(location.hostname);if(window.top===window.self&&!M&&!L){void("https://app.turtletrading.vn/blog"+location.pathname+location.search+location.hash);}}catch(e){}})();
+(function(){if(window.parent===window)return;var HUB="https://app.turtletrading.vn";var KEYS={chart:1,signals:1,phantichcoban:1,news:1,replay:1,quant:1,wiki:1,blog:1};
+document.addEventListener("click",function(e){var a=e.target&&e.target.closest&&e.target.closest("a[href]");if(!a)return;var u;try{u=new URL(a.getAttribute("href"),location.href)}catch(_){return}
+if(u.hostname===location.hostname)return;var m=u.hostname.match(/^([a-z0-9-]+)\.turtletrading\.vn$/i);if(!m){e.preventDefault();try{window.parent.postMessage({__ttOpen:true,url:a.href},HUB)}catch(_){}return;}var k=m[1].toLowerCase();
+if(!KEYS[k]){e.preventDefault();try{window.parent.postMessage({__ttOpen:true,url:a.href},HUB)}catch(_){}return;}
+e.preventDefault();try{window.parent.postMessage({__ttGo:true,key:k,url:a.href},HUB)}catch(_){}} ,true);})();
+(function(){if(window.parent===window)return;function rep(){try{window.parent.postMessage({__ttUrl:true,key:"blog",url:location.href},"https://app.turtletrading.vn")}catch(_){}}
+rep();["pushState","replaceState"].forEach(function(n){var o=history[n];if(!o)return;history[n]=function(){var r=o.apply(this,arguments);rep();return r}});addEventListener("popstate",rep);})();
+</script>
+
+<style>
+/* palette khớp y hệt vỏ hub (app.turtletrading.vn) — đen/trắng đồng bộ */
+:root{
+  --bg:#0e1116; --panel:#161b22; --card:#161b22; --panel2:#1c2230; --bd:#283041; --tx:#e6e6e6; --mut:#8b95a5;
+  --accent:#26a69a; --link:#6cb6ff; --sel:rgba(38,166,154,.22); --shadow:0 1px 3px rgba(0,0,0,.4);
+  color-scheme:dark;
+}
+html[data-theme="light"]{
+  --bg:#f6f8fa; --panel:#ffffff; --card:#ffffff; --panel2:#eef1f5; --bd:#d6dce4; --tx:#1a2129; --mut:#5b6675;
+  --accent:#0d9488; --link:#0969da; --sel:rgba(13,148,136,.16); --shadow:0 1px 4px rgba(0,0,0,.08);
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--tx);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,system-ui,sans-serif;
+  font-size:17px;line-height:1.7;-webkit-text-size-adjust:100%;transition:background .15s,color .15s}
+::selection{background:var(--sel)}
+img{max-width:100%}
+a{color:var(--link);text-decoration:none}
+a:hover{text-decoration:underline}
+
+/* header */
+header.site{border-bottom:1px solid var(--bd);background:var(--bg);position:sticky;top:0;z-index:20}
+.hwrap{max-width:1120px;margin:0 auto;padding:18px 22px 0}
+.brand{font-size:34px;font-weight:800;letter-spacing:-.02em;color:var(--tx);display:inline-flex;align-items:center;gap:10px}
+.brand:hover{text-decoration:none}
+.brand .turtle{width:40px;height:40px;display:block}
+header.site nav{display:flex;gap:26px;padding:14px 0 12px;flex-wrap:wrap}
+header.site nav a{color:var(--accent);font-weight:600;font-size:14px;letter-spacing:.06em;text-transform:uppercase}
+/* language pill sits on the brand row, hard right. flex row rather than absolute
+   positioning so it can never ride over the brand when the title wraps on narrow
+   screens; flex:none keeps it from being squeezed by the 34px brand text. */
+.htop{display:flex;align-items:center;justify-content:space-between;gap:14px}
+a.langsw{flex:none;border:1px solid var(--bd);border-radius:999px;padding:6px 13px;min-height:34px;
+  display:inline-flex;align-items:center;gap:6px;color:var(--mut);font-weight:600;font-size:13px;
+  letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;touch-action:manipulation}
+a.langsw:hover{border-color:var(--accent);color:var(--accent);text-decoration:none}
+/* Narrow screens: the brand is the only elastic thing in the row, so let it shrink
+   (min-width:0 — a flex item won't go below its content width without it) and give the
+   pill flex:none. Without this the row overflows and the pill rides off the edge. */
+@media (max-width:600px){
+  header.site nav{gap:16px}
+  .hwrap{padding:18px 16px 0}
+  .htop{gap:10px}
+  .brand{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  a.langsw{min-height:40px;padding:8px 12px;font-size:12px}
+}
+/* At 320px the 28px brand runs right up under the pill, so step it down twice. */
+@media (max-width:400px){.brand{font-size:24px}.brand .turtle{width:32px;height:32px}}
+@media (max-width:360px){.brand{font-size:21px}.brand .turtle{width:28px;height:28px}}
+
+/* layout */
+.container{max-width:1120px;margin:0 auto;padding:26px 22px 70px;display:grid;grid-template-columns:1fr 300px;gap:46px}
+main{min-width:0}
+.sidebar{min-width:0}
+@media (max-width:860px){.container{grid-template-columns:1fr;gap:30px}.sidebar{order:2}}
+
+/* featured/pinned hero */
+.featured{margin-bottom:34px;border-bottom:1px solid var(--bd);padding-bottom:30px}
+.featured .thumb{display:block;border-radius:12px;overflow:hidden;aspect-ratio:16/7;background:var(--panel);margin-bottom:16px}
+.featured .thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.featured .tag{color:var(--accent);font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.featured h2{font-size:30px;line-height:1.25;margin:8px 0 10px}
+.featured h2 a{color:var(--tx)}
+.featured .excerpt{color:var(--mut);margin:0 0 6px;font-size:16px}
+.featured .date{color:var(--mut);font-size:13px}
+
+/* post cards (index) */
+.pinned-sec{margin-bottom:18px}
+.sec-h{font-size:14px;font-weight:700;color:var(--accent);letter-spacing:.04em;text-transform:uppercase;padding:6px 0;border-bottom:2px solid var(--bd);margin-bottom:4px}
+.cards{display:flex;flex-direction:column}
+.card{display:grid;grid-template-columns:200px 1fr;gap:20px;padding:22px 0;border-bottom:1px solid var(--bd)}
+.card .thumb{display:block;border-radius:10px;overflow:hidden;aspect-ratio:16/10;background:var(--panel)}
+.card .thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.card .date{color:var(--mut);font-size:12px;text-transform:uppercase;letter-spacing:.03em}
+.card h3{margin:5px 0 6px;font-size:20px;line-height:1.3}
+.card h3 a{color:var(--tx)}
+.card .excerpt{color:var(--mut);margin:0;font-size:15px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.card.nothumb{grid-template-columns:1fr}
+@media (max-width:560px){.card{grid-template-columns:1fr;gap:10px}.card .thumb{aspect-ratio:16/8}}
+
+/* article */
+article.post .hero{border-radius:12px;overflow:hidden;margin-bottom:22px;background:var(--panel)}
+article.post .hero img{width:100%;display:block;max-height:440px;object-fit:cover}
+article.post h1{font-size:32px;line-height:1.22;margin:0 0 8px}
+article.post .meta{color:var(--mut);font-size:14px;margin-bottom:26px}
+article.post .body{font-size:18px;text-align:justify;text-justify:inter-word;-webkit-hyphens:none;hyphens:none}
+article.post .body p{margin:0 0 1.25em}
+article.post .body img{border-radius:8px;margin:1.2em auto;display:block}
+article.post .body center,article.post .body [style*="text-align:center"],article.post .body [align="center"]{text-align:center}
+article.post .body center img,article.post .body [align="center"] img{margin-left:auto;margin-right:auto}
+article.post .body h2{font-size:23px;margin:1.8em 0 .5em;line-height:1.3}
+article.post .body h3{font-size:20px;margin:1.5em 0 .4em}
+article.post .body blockquote{margin:1.4em 0;padding:.4em 1.1em;border-left:3px solid var(--accent);color:var(--mut)}
+article.post .body ul,article.post .body ol{padding-left:1.4em}
+article.post .body hr{border:0;border-top:1px solid var(--bd);margin:2em 0}
+.post-foot{margin-top:46px;padding-top:20px;border-top:1px solid var(--bd);font-size:15px}
+.related{margin-top:44px;padding-top:6px;border-top:1px solid var(--bd)}
+.related h2{font-size:19px;margin:14px 0 0}
+.related .card{padding:18px 0}
+
+/* sidebar widgets */
+.widget{margin-bottom:30px}
+.widget h4{font-size:15px;margin:0 0 14px;padding-bottom:8px;border-bottom:2px solid var(--bd);font-weight:700}
+.search{display:flex;border:1px solid var(--bd);border-radius:8px;overflow:hidden;background:var(--panel)}
+.search input{flex:1;border:0;background:transparent;color:var(--tx);padding:9px 12px;font-size:14px;outline:none}
+.search button{border:0;background:transparent;color:var(--mut);padding:0 12px;cursor:pointer}
+.pop{display:flex;gap:12px;padding:9px 0;border-bottom:1px solid var(--bd)}
+.pop:last-child{border-bottom:0}
+.pop .pthumb{width:64px;height:48px;border-radius:6px;overflow:hidden;flex:none;background:var(--panel)}
+.pop .pthumb img{width:100%;height:100%;object-fit:cover;display:block}
+.pop a{color:var(--tx);font-size:13.5px;font-weight:600;line-height:1.35;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.labels{display:flex;flex-wrap:wrap;gap:8px}
+.labels a{background:var(--panel);border:1px solid var(--bd);color:var(--mut);padding:5px 11px;border-radius:14px;font-size:13px}
+.labels a:hover{color:var(--accent);text-decoration:none;border-color:var(--accent)}
+.archive details{border-bottom:1px solid var(--bd)}
+.archive summary{cursor:pointer;padding:8px 0;font-size:14px;font-weight:600;list-style:none}
+.archive summary::-webkit-details-marker{display:none}
+.archive summary::before{content:"▸";color:var(--mut);margin-right:7px;font-size:11px}
+.archive details[open] summary::before{content:"▾"}
+.archive summary a{color:var(--tx)}
+.arch-months{display:flex;flex-direction:column;padding:0 0 8px 18px}
+.arch-m{color:var(--mut);font-size:13.5px;padding:3px 0}
+.arch-m:hover{color:var(--accent);text-decoration:none}
+
+footer.site{border-top:1px solid var(--bd);color:var(--mut);font-size:14px;padding:24px 0 40px;text-align:center}
+footer.site .disclaimer{max-width:620px;margin:0 auto 12px;font-size:13px;line-height:1.6;opacity:.85}
+.pagenav{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:34px 0 6px}
+.pagenav a{padding:7px 12px;border:1px solid var(--bd);border-radius:8px;color:var(--tx);font-size:14px;min-width:38px;text-align:center}
+.pagenav a:hover{border-color:var(--accent);text-decoration:none}
+.pagenav a.cur{background:var(--accent);color:#08110f;border-color:var(--accent);font-weight:600}
+.pagenav .dots{padding:7px 2px;color:var(--mut)}
+@media (max-width:600px){body{font-size:16px}.brand{font-size:28px}article.post h1{font-size:26px}article.post .body{font-size:17px}}
+</style>
+<link rel="stylesheet" href="/static/ui-v2.css?v=2026-08-25-blog-nav">
+<script src="/static/ui-v2.js?v=2026-08-25-blog-nav" defer=""></script>
+</head>
+<body class="blog-app">
+<header class="site"><div class="hwrap">
+  <div class="htop">
+    <a class="brand" href="/?hubtheme=dark"><img class="turtle" src="/static/turtle.svg" alt=""><span>Turtle Trading</span></a>
+    <a class="langsw" href="/en/2026/10/the-traders-math?hubtheme=dark" hreflang="en" rel="alternate" title="English"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"></path></svg>EN</a>
+  </div>
+  <nav><a href="/?hubtheme=dark"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7"></path><path d="M5 9v11h14V9M9 20v-7h6v7"></path></svg>Trang chủ</a><a href="https://wiki.turtletrading.vn/"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5V5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2Z"></path><path d="M8 7h6M8 11h7"></path></svg>My Wiki</a><a href="https://tiki.vn/giao-dich-su-bat-dinh-phuong-phap-dau-tu-thuc-chien-trong-moi-truong-day-ngau-nhien-cua-thi-truong-tai-chinh-p277514056.html"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4.5A3.5 3.5 0 0 1 7.5 1H11v18H7.5A3.5 3.5 0 0 0 4 22zM20 4.5A3.5 3.5 0 0 0 16.5 1H13v18h3.5A3.5 3.5 0 0 1 20 22z"></path></svg>Book</a><a href="/contact?hubtheme=dark"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="m3 7 9 6 9-6"></path></svg>Contact</a></nav>
+</div></header>
+<div class="container">
+  <main><article class="post"><div class="hero"><img src="/static/uploads/54490c63519d6d7a.png" alt=""></div><h1>TOÁN HỌC CỦA TRADER</h1><div class="meta">24 Th10 2026</div><div class="body"><p>Hê lô ae. Hôm trước có 1 thanh niên vào khịa tôi rằng đéo biết gì về toán mà cứ thích đi chê mấy ông làm toán. Nghe xong cũng hơi cay dái, vì dù sao tôi cũng từng là sinh viên Stanford Phố Vọng, được đào tạo bài bản về cộng trừ nhân chia, thậm chí có lúc còn giải được phương trình bậc hai x² = 1.</p>
+<p>Vậy nên hôm nay tôi quyết định flex 1 phần nhỏ kiến thức toán học mà tôi đang sử dụng trong trading, tiện thể hướng dẫn ae từ toán tiểu học cho đến những thứ đủ sức khiến các tiến sĩ toán học phải ong đầu.</p>
+<p>Ae chuẩn bị giấy bút nhé.</p>
+<hr>
+<p>Đầu tiên, để trade thì ae tưởng là chỉ cần biết cộng trừ nhân chia đơn giản. Vậy giả sử ae mua một thứ giá 100 đồng, bán được 110 đồng thì ae lãi bao nhiêu?<br>
+10% chứ đéo gì nữa, quá dễ đúng ko?</p>
+<p>Nhưng nếu giá giảm từ 100 xuống 50 thì sao? Lúc này ae lỗ 50%. Và đến đây sẽ bắt đầu rối vì muốn về bờ thì ae phải kiếm được 100%.<br>
+Vậy thì toán sẽ cho ae ngay 1 công thức tổng quát, nếu tài khoản giảm một tỷ lệ d thì mức lợi nhuận cần để hồi vốn là:</p>
+<p>G = d/(1 − d)</p>
+<p>Đây là kiến thức cấp tiểu học, nhưng rất nhiều ae trader phải cháy vài tài khoản mới học đc.</p>
+<p>Rồi sau một thời gian giao dịch, ae sẽ phát hiện một hiện tượng rất kỳ lạ: rõ ràng mình thắng nhiều hơn thua, thế đéo nào tài khoản vẫn cứ âm dần đi?</p>
+<p>Chẳng hạn, ae thắng 90% số lệnh, mỗi lần thắng được 1 đồng, nhưng 10% còn lại mỗi lần mất 10 đồng. Nếu giao dịch 100 lệnh đúng theo tỷ lệ ấy, ae thắng 90 đồng và thua 100 đồng. Thế là ae phải học đến xác suất và kỳ vọng toán học:</p>
+<p>E = pW − (1 − p)L − C</p>
+<p>Trong đó p là xác suất thắng, W là lợi nhuận trung bình khi thắng, L là mức lỗ trung bình khi thua, còn C là chi phí giao dịch trung bình.</p>
+<p>Công thức này giúp ae giải thích được tại sao có những bố suốt ngày post lệnh lãi mà vẫn cứ cháy tk như thường. Vì muốn kiếm tiền thì phải có kỳ vọng dương chứ ko chỉ nhìn tỷ lệ thắng.</p>
+<p>Nhưng khoan, trong công thức có cái xác suất p bỏ mẹ kia, thế lấy đâu ra nó?</p>
+<p>Cái này thì vẫn là quá chi đơn giản, ae có thể cho backtest 100 lệnh, thấy thắng 55 lệnh rồi kết luận chiến lược của mình có xác suất thắng 55%. Nghe rất khoa học. Nhưng nhỡ 100 lệnh ấy chỉ là một mẫu may mắn thì sao?</p>
+<p>Vậy là muốn biết con số mình quan sát đáng tin đến đâu, ae lại phải học thêm thống kê suy luận. Nếu tạm giả định các giao dịch độc lập và có cùng xác suất thắng, sai số chuẩn của tỷ lệ thắng ước lượng là:</p>
+<p>SE(p̂) ≈ √[p̂(1 − p̂)/n]</p>
+<p>Với 100 lệnh backtest và tỷ lệ thắng 55%, sai số chuẩn vào khoảng 5 điểm phần trăm, còn khoảng tin cậy 95% xấp xỉ từ 45,2% đến 64,8%.</p>
+<p>Thế là cái chiến lược mà ae vừa định mang đi gõ đầu Warren Buffett hóa ra vẫn còn khá nhiều bất định. Mẹ, vừa thắng 55 lệnh, định lập quỹ đầu tư thì lại phải quay về kiểm tra thêm sai số xem mình có phải thiên tài thật ko.</p>
+<p>Nhưng cái sai số chuẩn kia mới chỉ nhìn vào đúng 100 lệnh của ae, như thể trước đó ae chưa biết gì. Trong khi thực tế ae biết thừa là đa số ý tưởng chiến lược nghĩ ra đều đéo có edge. Muốn gộp cái hiểu biết có sẵn ấy với dữ liệu mới, ae lại cần dùng định lý Bayes:</p>
+<p>P(H|D) = P(D|H)P(H)/P(D)</p>
+<p>Trong đó H là giả thuyết, còn D là dữ liệu quan sát được.</p>
+<p>Hiểu nôm na cái công thức này là ae nghi thằng hàng xóm ăn trộm gà. Hôm đầu thấy nó đi ngang chuồng gà thì hơi nghi. Hôm sau thấy nó cầm túi lông gà đi ra, thì mức độ nghi ngờ tăng lên đáng kể. Nhưng nếu cả làng nhà nào cũng nuôi gà, đứa nào đi qua chuồng thì chả dính tí lông, nên cái túi lông gà kia cũng chẳng nói lên được bao nhiêu.</p>
+<p>Backtest cũng thế, nếu đa số chiến lược ko có edge vẫn ra backtest đẹp được, thì 55 lệnh thắng kia chưa đủ để ae tin mình là thiên tài.</p>
+<hr>
+<p>Rồi, vậy thì cứ giả sử ae đã nghiên cứu đủ nghiêm túc và tìm được một chiến lược có kỳ vọng dương thật. Câu hỏi tiếp theo sẽ là nên vào bao nhiêu tiền mỗi lệnh?</p>
+<p>Chẳng hạn, ae có 10.000 USD và chấp nhận mất tối đa 50 USD nếu một lệnh chạm stoploss. Khi đã biết giá vào lệnh và giá stoploss, khối lượng giao dịch với tài sản tuyến tính được tính rất easy:</p>
+<p>Q = R/|Pentry − Pstop|</p>
+<p>Trong đó R là số tiền chấp nhận mất, còn Q là số đơn vị tài sản, tạm bỏ qua phí và slippage.</p>
+<p>Nghe đơn giản, nhưng đến đây lại nảy ra 1 vấn đề: đặt stoploss cách giá vào lệnh bao nhiêu mới hợp lý? Nếu đặt gần quá, giá chỉ cần hắt hơi một cái đã quét mất SL. Còn đặt xa quá thì khối lượng phải giảm xuống, đến lúc ăn được có khi đéo bõ dính răng.</p>
+<p>Trước đây, nhiều ae giải quyết bài toán này bằng 1 phương pháp cổ truyền là nhìn biểu đồ, thấy chỗ nào có đỉnh đáy thì đặt SL ở đấy. Nếu bị quét thì kết luận cá mập săn SL, rồi chuyển sang chỗ khác.</p>
+<p>Nhưng nếu muốn dùng toán học cho sang, ae phải chơi công thức chứ nhỉ?<br>
+Ok, thế thì ae phải đo xem giá thường biến động mạnh đến đâu. Đây là lúc ta gặp 1 thằng gọi là volatility, hay độ biến động.</p>
+<p>Đầu tiên, ta có thể tính lợi nhuận logarithm:</p>
+<p>rₜ = ln(Pₜ/Pₜ₋₁)</p>
+<p>Sau đó dùng chuỗi lợi nhuận để tính độ lệch chuẩn:</p>
+<p>σ = √[Σ(rₜ − r̄)²/(n − 1)]</p>
+<p>Nhưng giá có những phiên nhảy gap, có những phiên high-low rất lớn mà giá đóng cửa lại gần giá mở cửa. Vậy chỉ dùng giá đóng cửa có thể bỏ sót thông tin. Để xử lý chuyện này, ae có thể dùng True Range:</p>
+<p>TR = max(H − L, |H − Cprev|, |L − Cprev|)</p>
+<p>Rồi từ đó tính ATR. Nếu thích nghiên cứu sâu hơn, ae còn có thể dùng Parkinson, Garman–Klass, Yang–Zhang…</p>
+<p>Nhưng chưa hết, nếu trade lâu ae sẽ phát hiện thị trường thường có những giai đoạn im thin thít, sau đó đột nhiên giật đùng đùng như động kinh. Những ngày biến động mạnh rất hay kéo theo những ngày biến động mạnh khác. Đây gọi là volatility clustering, hay biến động theo cụm. Muốn mô hình hóa nó, ta có thể sử dụng GARCH(1,1):</p>
+<p>σₜ² = ω + αεₜ₋₁² + βσₜ₋₁²</p>
+<p>Nhìn thì có vẻ cao siêu, nhưng ý tưởng khá giống chuyện dự báo thời tiết. Nếu hôm qua trời đang mưa bão thì hôm nay khả năng thời tiết tiếp tục bất ổn thường cao hơn so với một ngày nắng đẹp bình thường. Tất nhiên, thị trường tài chính phức tạp hơn dự báo thời tiết nhiều, vì có những cơn bão được tạo ra bởi chính những thằng đang cố dự báo nó.</p>
+<p>Rồi giả sử ae đã ước lượng được volatility khá chuẩn. Vậy nếu giữ lệnh lâu hơn thì mức biến động dự kiến tăng lên thế nào?</p>
+<p>Trong mô hình lợi nhuận độc lập và phương sai ổn định:</p>
+<p>σ(h) = σ(1)√h</p>
+<p>Hiểu nhanh là thời gian tăng 4 lần thì độ lệch chuẩn chỉ tăng 2 lần. Vì phương sai của tổng các biến ngẫu nhiên độc lập cộng được với nhau, còn độ lệch chuẩn là căn bậc hai của phương sai, easy tiếp.</p>
+<p>Nhưng √h mới chỉ nói giá cuối kỳ rộng cỡ nào, còn SL thì hay bị quét giữa chừng. Muốn biết giá đã đi qua những đâu trong khoảng đó, ae phải coi giá như một quá trình ngẫu nhiên liên tục, và đây là địa bàn của Stochastic Calculus.</p>
+<p>Chẳng hạn, ta có thằng Geometric Brownian Motion:</p>
+<p>dSₜ = μSₜdt + σSₜdWₜ</p>
+<p>Trong đó μ mô tả drift, σ là volatility, còn Wₜ là Brownian Motion. Trông thằng này hơi giống mật mã triệu hồi Satan, nhưng thực ra đây là một trong những mô hình nền tảng của toán tài chính.</p>
+<p>Và từ mô hình này, có 1 cái khá hay mà nhiều ae thích, đó là ta có thể tính được xác suất giá chạm stoploss. Quá ngon!</p>
+<p>Giả sử BTC đang ở 100.000 USD, ae đặt SL tại 95.000 USD. Nếu volatility năm là 60%, thì xác suất giá chạm stoploss trong 1 ngày, 1 tuần hay 1 tháng là bao nhiêu?</p>
+<p>Đây là lúc ta gặp First-Passage Time và Reflection Principle.</p>
+<p>Trong mô hình logarithm giá chuyển động Brownian ko drift, xác suất chạm SL trong khoảng thời gian h là:</p>
+<p>P(touch) = 2Φ[−ln(P₀/SL)/(σ√h)]</p>
+<p>Trong đó Φ là hàm phân phối tích lũy chuẩn, σ là volatility năm, còn h tính theo năm. Với BTC giao dịch 24/7, một ngày lấy bằng 1/365 năm.</p>
+<p>Với ví dụ BTC vừa rồi, xác suất chạm SL trong một ngày khoảng 10,24%. Nếu giữ một tuần, con số ấy tăng lên 53,70%. Còn giữ 30 ngày thì khoảng 76,56%. Được của nó đó chứ?</p>
+<p>Nhưng ae chú ý nhé, đây là xác suất giá từng chạm stoploss trong khoảng thời gian đó, chứ ko phải xác suất giá đóng cửa dưới SL.</p>
+<p>Tức là nó hoàn toàn có thể quét SL vào buổi sáng rồi chiều quay đầu tăng mạnh. Đây là chỗ khiến nhiều ae vừa đi ỉa xong mở chart ra thấy lệnh biến mẹ đâu mất.</p>
+<p>Nhưng ae đâu chỉ đặt SL, ae còn đặt Take Profit nữa mà? Vậy thì giá có khả năng chạm cái nào trước cái nào?</p>
+<p>Toán cũng lại giúp ae được. Vẫn trong mô hình log-price Brownian ko drift, với hai ngưỡng cố định SL &lt; P₀ &lt; TP và không giới hạn thời gian:</p>
+<p>P(TP trước SL) = ln(P₀/SL)/ln(TP/SL)</p>
+<p>Chẳng hạn, ae mua BTC ở 100.000 USD, đặt SL tại 95.000 USD và TP tại 110.000 USD thì xác suất chạm TP trước SL khoảng 35%.</p>
+<p>Đến đây ae đã có mấy công thức khá ngon để tính xác suất quét SL, chạm TP và ảnh hưởng của thời gian giữ lệnh. Cuối cùng cũng có vẻ sắp tìm được một chỗ đặt SL khoa học ko bị cá mập quét.</p>
+<p>Nhưng thị trường bảo tao đéo cho nhé.</p>
+<p>Vì những công thức vừa rồi dựa trên 1 giả định khá đẹp về quá trình giá, đặc biệt là chuyển động Brownian liên tục. Trong khi ae nào từng trade BTC chắc đều biết thị trường có những ngày đang yên lành bỗng giật một phát như rồ. Đây là lúc chúng ta gặp fat tails, hay phân phối đuôi dày.</p>
+<p>Chẳng hạn, với phân phối chuẩn, xác suất một biến động vượt quá 4 lần độ lệch chuẩn theo bất kỳ hướng nào chỉ khoảng 0,00633%. Nhưng nếu thay bằng phân phối Student-t chuẩn hóa cùng phương sai, với 5 bậc tự do, xác suất ấy tăng lên khoảng 0,3573%, gấp 56 lần!</p>
+<p>Muốn xử lý chuyện này, ae có thể dùng Student-t, Skewed Student-t, kết hợp GARCH với phần nhiễu đuôi dày hoặc những mô hình phân phối phức tạp hơn.</p>
+<p>Nhưng biết phân phối lợi nhuận cuối ngày vẫn chưa cho ae biết trong ngày giá đã chạy qua những đâu. Đặc biệt, giá còn có thể nhảy thẳng qua cả stoploss.</p>
+<p>Ví dụ ae mua BTC ở 100.000 USD, đặt stoploss tại 95.000 USD. Nhưng nếu thị trường nhảy thẳng xuống 92.000 USD, cái stoploss ấy đâu có phép thuật khiến người khác phải mua lại hàng của ae đúng giá 95.000 USD. Vậy là ae lại phải mở rộng sang Jump-Diffusion và Lévy Process.</p>
+<p>Chẳng hạn, lại để đơn giản thì một quá trình log-price có thành phần Brownian và các cú nhảy Poisson có thể viết kiểu:</p>
+<p>Xₜ = X₀ + at + σWₜ + Σᵢ₌₁ᴺ⁽ᵗ⁾Yᵢ</p>
+<p>Trong đó phần tổng cuối cùng biểu diễn những cú nhảy giá ngẫu nhiên. Nôm na, giá đang đi bộ bình thường thì thỉnh thoảng được phép nhảy mẹ từ tầng 10 xuống tầng 1.</p>
+<p>Còn nếu muốn nghiên cứu kỹ những khoản lỗ cực đoan, ae còn gặp được Extreme Value Theory.<br>
+Nhưng cái này có 1 vấn đề lớn là muốn ước lượng phần đuôi cho tử tế thì phải có dữ liệu đủ tốt về các sự kiện cực đoan. Mà khổ nỗi, sự kiện cực đoan thì vốn dĩ lại hiếm. Tức là ae đang cố dùng một đống thứ rất ít khi xảy ra trong quá khứ để tính xem những thứ rất ít khi xảy ra trong tương lai sẽ kinh khủng đến đâu.</p>
+<p>Kiểu như muốn ước lượng xác suất nhà mình bị thiên thạch đâm trúng, nhưng trong sổ thống kê của cả làng từ trước đến nay chưa có nhà nào bị cả. Thế là một số bố kết luận luôn xác suất bằng 0, rồi yên tâm kê giường ra sân ngủ.</p>
+<hr>
+<p>Đến đây thì câu chuyện stoploss vẫn chưa xong đâu nhé ae. Vì giả sử ae sử dụng đòn bẩy. Khi đó ngoài stoploss, ae còn có một mức giá khác cần quan tâm là giá thanh lý.</p>
+<p>Trong mô hình long đơn giản, bỏ qua maintenance margin, phí và các quy tắc riêng của sàn:</p>
+<p>Pliq ≈ Pentry(1 − 1/Lev)</p>
+<p>Trong đó Lev là hệ số đòn bẩy. Dùng 10x thì giá đi ngược khoảng 10% đã đủ xóa sạch số ký quỹ ban đầu. Nếu giá thanh lý nằm ngay trong khoảng dao động thông thường của tài sản, thì ae có thể bị thanh lý trước khi dự đoán dài hạn của mình kịp đúng.<br>
+Nó hơi giống chuyện ae đứng giữa đường cao tốc rồi tính xác suất bị xe tông. Tính được cũng tốt, nhưng đứng nép vào lề có vẻ là một ý tưởng đáng cân nhắc hơn.</p>
+<p>Nhưng rủi ro còn nằm ở cả tài khoản, chứ đâu chỉ một lệnh đúng ko?</p>
+<p>Thế thì giả sử ae có 100.000 USD và quyết định nếu tài khoản lỗ 10.000 USD thì phải dừng giao dịch. Vậy với chiến lược giao dịch hiện tại, xác suất tài khoản chạm giới hạn ấy là bao nhiêu?</p>
+<p>Đây là lúc ae gặp Gambler’s Ruin, Martingale Theory và First-Passage Time ở cấp độ đường vốn.</p>
+<p>Chỗ này là cục vàng của bài này, và tôi xin chia buồn cho những ae lười hoặc cay tôi phông bạt nên đéo đọc kỹ đến đây. Mấy cái công thức này chính là thứ giúp tôi cày nát mấy cái propfirm vài năm gần đây, ae mà đọc hiểu nó thì ae ngon luôn, đéo nói nhiều.</p>
+<p>Đầu tiên, giả sử đường P&amp;L tài khoản của ae được mô hình hóa bằng Brownian Motion ko có drift, tức chiến lược chẳng có lợi thế hay kỳ vọng cái quần què gì. Ae chấp nhận lỗ tối đa M đồng và đặt mục tiêu kiếm B đồng (giống mấy cái mục tiêu lợi nhuận và giới hạn DD của bọn prop đó).</p>
+<p>Vậy thì xác suất chạm mục tiêu trước khi chạm giới hạn lỗ sẽ là:</p>
+<p>P = M/(B + M)</p>
+<p>Ví dụ, ae chấp nhận mất 10.000 USD để kiếm 20.000 USD. Dù chiến lược chẳng có edge, xác suất đạt mục tiêu trước khi chạm ngưỡng lỗ vẫn là 33,3% trong mô hình này. Nghe cũng khá thơm đó nhỉ? Vì về mặt xác suất thì cứ ba ông vào chơi sẽ có khoảng một ông về đích trước, dù kỳ vọng P&amp;L vẫn bằng 0.</p>
+<p>Vậy ae đã hiểu tại sao tôi bảo ae sẽ ngon chưa. Quá đơn giản, vì bình thường, nếu ae chơi xanh chín với market thì số tiền có thể mất là M, nhưng nếu ae chơi prop, số tiền mất nhỏ hơn M rất nhiều, nó chính là phí thi, trong khi tỷ lệ chạm ngưỡng vẫn giữ nguyên. Điều đó tức là dù ae đéo có lợi thế con mẹ gì cả, chơi nguyên tung đồng xu, ae vẫn có thể kỳ vọng dương nhờ cái cấu trúc này.</p>
+<p>Rồi cái đám thắng và được payout prop lúc này có thể lên FB khoe thành tích, còn đám thua tiền lẳng lặng đi nghiên cứu thêm về tâm lý giao dịch. Nên ae nhìn lên bảng tin fb toàn thiên tài trader cũng là chuyện dễ hiểu.</p>
+<p>Ngày xưa, lúc mô hình thi quỹ còn mới thì cái này siêu ngon. Nhưng giờ thì bớt rồi, vì bọn nó bắt đầu ra thêm quy tắc bựa hơn nhằm giảm tỉ lệ mấy thằng có thể ăn may chạm ngưỡng. Ví như thêm rule hạn chế đánh tin tức, tăng phí, giãn spread, bắt đánh ngắn, đóng lệnh trong ngày, quy định lợi nhuận nhất quán, đổi cách tính drawdown, rồi chưa kể bọn nó còn có thể chơi bẩn ôm payout ko trả, cấm rút tiền…</p>
+<p>À mà, đến đây lại thú vị vì ta có thể quay về dùng toán tiếp, giả sử bọn quỹ kia thay đổi cách kiểm soát drawdown thì sao?</p>
+<p>Chẳng hạn, thay vì chỉ dừng khi tài khoản lỗ 10.000 USD so với vốn ban đầu, nó quyết định rằng cứ P&amp;L giảm 10.000 USD tính từ đỉnh lợi nhuận cao nhất thì nghỉ chơi. Đây là trailing drawdown theo một số tiền cố định.</p>
+<p>Lại với giả định Brownian Motion liên tục ko drift, xác suất đạt mức lợi nhuận B trước khi xuất hiện drawdown M là:</p>
+<p>P = e^(−B/M)</p>
+<p>Vẫn mục tiêu 20.000 USD và drawdown 10.000 USD, xác suất bây giờ chỉ còn khoảng 13,5%. Đèo mẹ, mới thay một quy tắc quản trị vốn mà xác suất đã rơi từ 33,3% xuống 13,5%, nên bọn nó rất thích chơi trò này.</p>
+<p>Thậm chí trong mô hình này, mức lợi nhuận cao nhất đạt được trước khi xuất hiện drawdown M còn có kỳ vọng:</p>
+<p>E[H] = M</p>
+<p>Điều đó nghĩa là ngay cả một chiến lược chẳng có lợi thế mẹ gì vẫn có thể tạo ra lợi nhuận rất đẹp trước khi bị drawdown. Nên chỉ nhìn đoạn đang thắng rồi kết luận người giao dịch là thiên tài thì ae hơi vội.</p>
+<p>Nhưng có ae lại thắc mắc: giao dịch bao lâu mới chạm một trong 2 ngưỡng?</p>
+<p>Nếu mô hình hóa các giao dịch độc lập, mỗi lệnh thắng hoặc thua cùng số tiền R với xác suất 50/50, và hai ngưỡng nằm đúng trên lưới bước giao dịch, thì số lệnh kỳ vọng để chạm một trong hai ngưỡng là:</p>
+<p>E[N] = BM/R²</p>
+<p>Ae nhìn cái R² ở mẫu số nhé. Giả sử chấp nhận lỗ 1.000 USD, mục tiêu kiếm 2.000 USD và mỗi lệnh thắng hoặc thua 100 USD. Theo mô hình trên, số lệnh kỳ vọng trước khi chạm ngưỡng sẽ là 200 lệnh. Nếu giảm khối lượng để mỗi lệnh chỉ thắng hoặc thua 50 USD, số lệnh kỳ vọng tăng lên 800 lệnh.</p>
+<p>Nghĩa là thay vì được thị trường vả 200 lần rồi phải nghỉ chơi, ae có thể điều chỉnh khối lượng để được vả khoảng 800 lần. Một bước tiến đáng kể của khoa học quản trị rủi ro. Hehe.</p>
+<p>Nhưng ae để ý, nếu chơi prop thì còn phải cân nhắc số lệnh này. Càng oánh lâu, phí càng bào ae nhiều, làm xác suất đớp giảm xuống nếu ko có lợi thế.</p>
+<p>Vậy nếu chiến lược của ae thực sự có kỳ vọng dương thì sao? Lúc này thì tỷ lệ đớp của ae còn ngon nữa, ae có thể đưa thêm drift μ vào phương trình P&amp;L để tính lại xác suất đạt mục tiêu luôn. Ta có:</p>
+<p>dXₜ = μdt + σE dWₜ</p>
+<p>Trong đó σE là độ biến động P&amp;L tính theo tiền. Với hai ngưỡng cố định, xác suất đạt B trước khi lỗ M trở thành:</p>
+<p>P = [1 − e^(−2μM/σE²)]/[1 − e^(−2μ(B + M)/σE²)]</p>
+<p>Còn khi μ tiến về 0, công thức quay lại M/(B + M).</p>
+<p>Nhưng ae lưu ý những công thức vừa rồi vẫn dựa trên giả định Brownian Motion. Nếu P&amp;L thực tế có fat tails, jumps, thay đổi chế độ thị trường hoặc các lệnh phụ thuộc nhau thì kết quả có thể khác đi.</p>
+<p>Vậy thì lúc này ae có thể chuyển sang dùng Monte Carlo, bootstrap hay các mô hình phức tạp hơn để tạo ra hàng nghìn, hàng triệu đường vốn, rồi đo xem bao nhiêu đường chạm giới hạn rủi ro. Ngoài đời, dân chuyên làm bước này là chính, còn mấy công thức bên trên chủ yếu để kiểm tra xem con số mô phỏng ra có hợp lý ko. Tức là sau khi viết một đống phương trình toán đẹp như vẽ tranh, ta vẫn phải nhờ máy tính gieo xúc xắc hàng triệu lần để xem tài khoản sẽ đi theo những kiểu nào.</p>
+<p>Nhưng kể cả tính được xác suất đớp và sống với fat tails/jumps rồi vẫn chưa xong đâu ae.</p>
+<p>Vì các công thức trước đó lại có 1 giả định ngầm nữa rằng ae có thể mua bán đúng mức giá dự kiến. Thực tế, nếu giao dịch đủ lớn thì chính lệnh mua bán của ae cũng có thể làm giá thay đổi.</p>
+<p>Chẳng hạn, một thằng vào chợ mua 2 mớ rau thì chẳng ai quan tâm. Nhưng nếu có ông đại gia bước vào đòi mua sạch cả chợ, giá rau chắc chắn sẽ khác. Đây là lúc chúng ta gặp toán học của thanh khoản và Market Microstructure.</p>
+<p>Điều thú vị là tác động giá của các lệnh lớn thường ko tăng tuyến tính theo khối lượng. Trong nhiều thị trường, người ta đã quan sát được một quan hệ thực nghiệm nổi tiếng:</p>
+<p>I(Q) ≈ Yσ√(Q/V)</p>
+<p>Đây gọi là Square-Root Market Impact Law. Trong phạm vi quan hệ này áp dụng, hiểu đơn giản thật nhanh là nếu khối lượng giao dịch tăng gấp 4 lần thì tác động giá trung bình chỉ tăng khoảng 2 lần, khi giữ các yếu tố khác ko đổi.</p>
+<p><span>Nhưng nếu vậy thì tại sao người ta ko chia lệnh lớn thành một đống lệnh nhỏ rồi mua dần cho đỡ tác động giá?</span></p>
+<p><span>Được chứ. Chẳng hạn, các quỹ có thể sử dụng thuật toán VWAP để chia nhỏ lệnh theo khối lượng giao dịch của thị trường, cố gắng thực hiện lệnh gần mức giá trung bình gia quyền theo khối lượng:</span></p>
+<p><span>VWAP = (P₁V₁ + P₂V₂ + … + PₙVₙ) / (V₁ + V₂ + … + Vₙ)</span></p>
+<p><span>Trong đó P là giá, còn V là khối lượng giao dịch tương ứng.</span></p>
+<p><span>Nhưng ae đừng nhầm nhé, công thức này chỉ tính giá tham chiếu, còn thuật toán VWAP là cách phân bổ lệnh để cố gắng khớp gần mức giá ấy. Và nó cũng chẳng đảm bảo ae sẽ mua bán được giá tốt nhất.</span></p>
+<p><span>Vì chia nhỏ lệnh có thể giảm tác động giá, nhưng mua càng chậm thì càng chịu rủi ro giá chạy mất trước khi khớp xong. Nên chúng ta lại phải giải bài toán tối ưu hóa thực thi lệnh, chẳng hạn trong mô hình Almgren–Chriss:</span></p>
+<p>J = E[Cost] + λVar(Cost)</p>
+<p>Một bên là chi phí giao dịch kỳ vọng, một bên là rủi ro do giá biến động trong thời gian thực thi.</p>
+<p>Cái này thì hơi giống chuyện ae đi mua 10 con lợn. Mua một phát cả đàn thì người bán biết ae đang cần hàng và có thể hét giá. Nhưng nếu cứ túc tắc mỗi tuần mua một con, biết đâu giá lợn lại tăng gấp đôi. Tuy nhiên, việc mua bán trên thị trường còn phức tạp hơn thế nữa, vì một lệnh có thể kéo theo những lệnh khác.</p>
+<p>Chẳng hạn, BTC bắt đầu giảm, một số thằng bán ra khiến giá giảm thêm, kích hoạt stoploss của thằng khác, rồi lại kích hoạt thanh lý của những thằng sử dụng đòn bẩy. Muốn mô hình hóa những sự kiện có khả năng tự kích thích như vậy, chúng ta còn có Hawkes Process.</p>
+<p>Nhưng (lại nhưng, dm) mấy công thức vừa rồi chủ yếu nghiên cứu thị trường có sổ lệnh. Nếu ae chuyển sang giao dịch trên DeFi, chẳng hạn các pool kiểu Uniswap, thì sao?</p>
+<p>Lúc này giá lại được hình thành từ lượng tài sản trong pool:</p>
+<p>x·y = k</p>
+<p>Với giá biên tương đối:</p>
+<p>P = y/x</p>
+<p>Giả sử pool có 10 BTC và 1 triệu USDC, giá ban đầu là 100.000 USDC/BTC. Nhưng nếu ae muốn mua 1 BTC từ pool này thì phải bỏ vào khoảng 111.111 USDC, chưa tính phí.<br>
+Vậy là ae tưởng mình đang mua giá 100.000, mua xong đã phải trả bình quân hơn 111.000. Mà cái pool này chẳng cần lừa đảo gì, nó chỉ thực hiện đúng phương trình toán học.</p>
+<p>Còn những người bỏ tài sản vào pool để kiếm phí giao dịch lại gặp một vấn đề khác với người trade gọi là impermanent loss:</p>
+<p>IL = 2√r/(1 + r) − 1</p>
+<p>Với r là tỷ lệ thay đổi giá tương đối giữa hai tài sản, áp dụng cho pool constant-product 50/50, bỏ qua phí.</p>
+<p>Nếu giá BTC tăng gấp đôi so với USDC, vị thế LP sẽ có giá trị thấp hơn khoảng 5,72% so với việc cứ ôm nguyên hai tài sản ban đầu. Tức là ae bỏ tiền vào pool, thu phí rất vui, đến lúc nhìn lại mới phát hiện nằm nhà ôm BTC có khi còn kiếm được nhiều hơn. Đúng là toán học rất biết cách làm ae cụt hứng.</p>
+<hr>
+<p>Rồi, đến đây giả sử ae đã hiểu volatility, thanh khoản và kiểm soát rủi ro. Nhưng như đã nói trước đó thì thị trường vẫn có thể xuất hiện những cú biến động cực lớn, khiến giá nhảy qua làm ae ko stoploss đc. Vậy thì có cách nào ae mua bảo hiểm cho những tình huống mất dạy ấy ko?</p>
+<p>Có luôn ae nhé. Cái đó gọi là quyền chọn.</p>
+<p>Nhưng bảo hiểm lại cũng phải có giá nào đó. Chẳng hạn, bảo hiểm cháy nhà ở khu vực thường xuyên hỏa hoạn sẽ khác với bảo hiểm ở nơi tương đối an toàn. Rồi thì thời hạn bảo hiểm càng dài, người bán bảo hiểm càng phải tính đến nhiều khả năng.</p>
+<p>Thế là muốn định giá quyền chọn bán, chúng ta phải học Black-Scholes:</p>
+<p>P = K·e^(−rT)·N(−d₂) − S·N(−d₁)</p>
+<p>Trong đó:<br>
+d₁ = [ln(S/K) + (r + σ²/2)T]/(σ√T)<br>
+d₂ = d₁ − σ√T</p>
+<p>Ở đây T là thời gian đến đáo hạn, S là giá tài sản cơ sở và K là giá thực hiện quyền chọn. Công thức này dùng cho quyền chọn bán kiểu châu Âu trên tài sản ko trả cổ tức, và lại “theo các giả định của mô hình.”</p>
+<p>Nhưng mua được quyền chọn rồi chưa chắc ae đã hiểu mình đang cược vào cái gì. Vì giá quyền chọn còn nhạy với thời gian, volatility và nhiều yếu tố khác, nên chúng ta lại phải nghiên cứu thêm các Greeks, bọn này thì lại có 1 đống công thức khác.</p>
+<p>Và với những thay đổi nhỏ, có thể xấp xỉ biến động giá quyền chọn bằng:</p>
+<p>ΔV ≈ Delta·ΔS + ½Gamma·(ΔS)² + Vega·Δσ + Theta·Δt</p>
+<p>Đây là lý do có những lúc ae đoán đúng hướng giá mà mua quyền chọn vẫn lỗ. Chẳng hạn, ae mua Put để cược giá giảm. Giá giảm thật đấy, nhưng giảm chậm quá, phần lãi do giá giảm còn đéo bù nổi phần giá trị quyền chọn bị thời gian bào mất. Cái này khá giống chuyện ae đoán đúng ngày trời mưa, nhưng lại mua cái ô với giá đắt gấp 10 lần bình thường. Trời mưa thật, mà bán lại cái ô vẫn lỗ.</p>
+<p>Nhưng Black-Scholes lại dựa trên mô hình volatility cố định và đường giá liên tục. Mà như chúng ta vừa nghiên cứu cả một đống vấn đề về volatility clustering, fat tails và jumps rồi, ae nhớ ko?</p>
+<p>Vậy thì ae sẽ lại muốn định giá quyền chọn trong những mô hình phức tạp hơn. Ví dụ: Heston Model cho phép phương sai của giá biến động ngẫu nhiên, Rough Volatility nghiên cứu độ gồ ghề của volatility, còn muốn thêm những cú nhảy giá thì có Merton Jump-Diffusion, Kou, Bates hoặc những mô hình Lévy khác.</p>
+<p>Khi ta thêm jumps vào, một số bài toán định giá còn phải chuyển sang Partial Integro-Differential Equation, viết tắt là PIDE.</p>
+<p>Chẳng hạn, với mô hình jump-diffusion có cường độ jump λ, phân phối kích thước log-jump f(y) và κⱼ = E[eʸ − 1], với các tham số được xác định dưới xác suất risk-neutral, phương trình định giá có thể viết:</p>
+<p>0 = Vₜ + ½σ²S²Vₛₛ + (r − λκⱼ)SVₛ − rV + λ∫[V(t,Seʸ) − V(t,S)]f(y)dy</p>
+<p>Cái phần tích phân ở cuối dùng để tính tác động của những cú nhảy giá có kích thước khác nhau.</p>
+<p>Mẹ nó. Đúng là đời đéo có gì miễn phí. Mua bảo hiểm phòng thị trường sập mà phải lôi cả đạo hàm riêng lẫn tích phân ra tính.</p>
+<p>Nhưng tới đây vẫn còn một chuyện khá thú vị.<br>
+Những công thức xác suất chạm stoploss trước đó nhằm ước lượng khả năng giá diễn biến ngoài thị trường. Còn khi định giá quyền chọn, chúng ta thường dùng một phân phối xác suất khác gọi là risk-neutral probability. Rồi người ta còn dựng cả một mặt volatility rồi dùng local vol, SABR các kiểu để khớp với giá thị trường.</p>
+<p>Vậy là xác suất ngụ ý từ giá quyền chọn có thể khác với xác suất thực tế mà ae muốn ước lượng để giao dịch, vì giá quyền chọn còn phản ánh cách thị trường định giá rủi ro. Muốn đào sâu hơn thì vẫn còn Risk-Neutral Measure, Girsanov Theorem, Martingale Pricing, Martingale Optimal Transport…</p>
+<p>Thế là đến đây thì ngay cả việc hỏi một quyền chọn đáng giá bao nhiêu cũng có thể trở thành đề tài nghiên cứu tiến sĩ.</p>
+<hr>
+<p>Nhưng tất cả chỗ vừa rồi mới chỉ nghiên cứu từng vị thế riêng lẻ thôi ae nhé. Nếu thực tế ae chạy 10 chiến lược cùng lúc, mỗi chiến lược chỉ mạo hiểm một ít tiền. Vậy cả danh mục có an toàn ko?</p>
+<p>Câu trả lời là chưa chắc. Nếu cả 10 chiến lược đều kiếm tiền khi thị trường tăng và cùng mất tiền khi thị trường giảm, thì đến lúc thị trường sập, chúng sẽ dắt tay nhau xuống hố.</p>
+<p>Đây là lúc chúng ta phải học thêm đại số tuyến tính và ma trận. Với vector tỷ trọng w và ma trận hiệp phương sai Σ, trong đó chứa cả tương quan giữa các tài sản:</p>
+<p>σp = √(wᵀΣw)</p>
+<p>Nhưng tương quan tính từ dữ liệu quá khứ có thể thay đổi. Đặc biệt trong khủng hoảng, nhiều thứ bình thường chẳng liên quan gì tới nhau lại đồng loạt chạy cùng nhau. Kiểu như 1 thằng bị công an đuổi, cả đám bạn đứng gần đấy tự nhiên cũng cắm đầu chạy.</p>
+<p>Vậy nên ngoài tương quan thông thường, chúng ta còn phải nghiên cứu thêm Tail Dependence, xem khi một tài sản rơi vào phần đuôi cực xấu thì tài sản kia có khả năng cùng rơi vào phần đuôi cực xấu hay ko.<br>
+Và nếu ae muốn đo những khoản tổn thất ấy, chúng ta lại gặp Value at Risk:</p>
+<p>VaRα = F⁻¹(α)</p>
+<p>Với F là phân phối của khoản lỗ.</p>
+<p>Nhưng VaR mới chỉ cho biết ngưỡng lỗ tại một mức phân vị. Nếu vượt qua ngưỡng ấy thì sao?<br>
+Thế là để đo mức lỗ trung bình trong phần đuôi xấu nhất, ta có Expected Shortfall:</p>
+<p>ESα = E[Z | Z ≥ VaRα]</p>
+<p>Với Z là khoản lỗ có phân phối liên tục.</p>
+<p>Giả sử, một chiến lược có VaR 99% là 100 triệu đồng. Điều đó chẳng có nghĩa là ae chỉ có thể mất tối đa 100 triệu. Vì trong 1% trường hợp xấu nhất, ae có thể mất 120 triệu, 500 triệu, hay thậm chí bay luôn cả cái nhà nếu sử dụng đòn bẩy và quản trị rủi ro như l…</p>
+<hr>
+<p>Rồi, sau một hành trình dài, cuối cùng ae đã có một hệ thống giao dịch được xây dựng từ đủ thứ toán học. Backtest đẹp, volatility đẹp, Sharpe đẹp, drawdown thấp, tương quan danh mục cũng đẹp.</p>
+<p>Liệu thế là đã có thể đem tiền thật ra giao dịch chưa? Vì nhỡ đâu tất cả những kết quả đẹp đẽ ấy chỉ là do ae đã thử hàng nghìn chiến lược rồi chọn đúng một thằng may mắn nhất thì sao?</p>
+<p>Đây là lúc chúng ta phải gặp tiếp Multiple Testing :))</p>
+<p>Giả sử ae thử 100 chiến lược độc lập, mỗi chiến lược dùng ngưỡng ý nghĩa thống kê 5%. Nếu thực tế chẳng chiến lược nào có lợi thế, xác suất tìm được ít nhất một kết quả dương tính giả là:</p>
+<p>P = 1 − (1 − α)^m</p>
+<p>Thay α = 0,05 và m = 100, ta được khoảng 99,4%.</p>
+<p>Nghĩa là dù 100 chiến lược đều chẳng có edge, ae vẫn gần như chắc chắn tìm được ít nhất một thằng trông rất thiên tài, nếu cứ thử đủ nhiều rồi chọn kết quả đẹp nhất.</p>
+<p>Điều này có thể tưởng tượng qua việc ae đem 100 con EA chẳng có lợi thế mẹ gì ra backtest, sau đó chọn con có equity đẹp nhất, đặt cho nó một cái tên rất hoành tráng rồi bán cho thiên hạ.<br>
+Khách hàng nhìn thấy đường vốn tăng đều, tưởng ae đã khám phá ra bí mật của thị trường. Trong khi công lao lớn nhất của ae là biết dùng chuột bấm nút sắp xếp cái list từ cao xuống thấp.</p>
+<p>Thế thì Sharpe Ratio cao cũng chưa chắc đáng tin. Nếu đã thử quá nhiều chiến lược rồi chọn kết quả tốt nhất, ae còn phải nghiên cứu thêm Probabilistic Sharpe Ratio, Deflated Sharpe Ratio, White’s Reality Check, Probability of Backtest Overfitting…</p>
+<p>Nói chung, ae càng giỏi tối ưu hóa, càng có khả năng tạo ra những chiến lược đẹp từ một đống rác nếu ko kiểm soát quá trình thử nghiệm của mình.</p>
+<hr>
+<p>Nhưng giả sử ae đã xử lý được overfitting, đem chiến lược sang dữ liệu chưa từng dùng để tối ưu mà kết quả vẫn ngon lành. Thế thì đã yên tâm đem tiền ra trade được chưa?</p>
+<p>Chưa đâu ae. Vì còn một thằng nữa gọi là non-stationarity, hay tính ko dừng.<br>
+Nôm na, ae dùng dữ liệu quá khứ để ước lượng xác suất thắng, volatility, tương quan và đủ thứ tham số. Nhưng ai bảo những thứ ấy phải giữ nguyên theo thời gian?</p>
+<p>Chẳng hạn, phân phối lợi nhuận ở giai đoạn này là Fₜ, nhưng sang giai đoạn khác đã thành Fₜ₊₁:</p>
+<p>Rₜ <strong><span>~</span></strong> Fₜ, với Fₜ ≠ Fₜ₊₁</p>
+<p>Thế là ae mất 10 năm nghiên cứu luật chơi, vừa tự tin mang tiền lên bàn thì phát hiện thằng chia bài đã đổi mẹ luật. Mà khổ nỗi, muốn biết nó đã đổi luật hay chưa thì ae vẫn phải quan sát dữ liệu mới. Đến lúc thu thập đủ dữ liệu để nhận ra thì biết đâu nó lại sắp đổi tiếp.</p>
+<p>Ôi thôi thôi, hay bỏ qua mẹ cái này đi ae nhé. Giả sử cuối cùng ae vẫn tìm được một chiến lược có lợi thế, câu hỏi tiếp theo sẽ là nên cược bao nhiêu để tối ưu tốc độ tăng trưởng tài khoản?</p>
+<p>Đây là lúc chúng ta trở về gặp 1 thằng mà nhiều ae biết là Kelly Criterion.<br>
+Với mô hình cược nhị phân, tỷ lệ thắng p, tỷ lệ thua q và tỷ lệ lời trên số tiền cược khi thắng là b, trong đó mỗi lần thua mất trọn phần vốn đem cược:</p>
+<p>f* = p − q/b</p>
+<p>Nhưng (dm nhưng đéo gì lắm thật) Kelly lại giả định rằng ae biết xác suất và payoff thật của trò chơi. Trong khi thực tế, tất cả bọn nó đều được ước lượng từ dữ liệu có sai số, chưa kể phân phối lợi nhuận có thể thay đổi theo thời gian. Nên ngoài đời ít thằng nào dám cược full Kelly, đa số chỉ cược một nửa, 1/4 hoặc ít hơn.</p>
+<p>Vậy nếu ta tính sai p thì phải làm sao? Nếu thị trường đổi chế độ thì sao? Nếu một sự kiện chưa từng xuất hiện trong dữ liệu bất ngờ xảy ra thì sao?</p>
+<p>Ae lại có thể tiếp tục nghiên cứu Bayesian Decision Theory, Stochastic Optimal Control và Hamilton–Jacobi–Bellman Equation để tìm một bộ quy tắc giúp quyết định: vốn tăng thì làm gì, vốn giảm thì làm gì, thị trường đổi trạng thái thì điều chỉnh ra sao.</p>
+<p>Kiểu này giống như một ông bố muốn lập phương án tối ưu cho cả đời con: lúc 5 tuổi học gì, 10 tuổi học gì, 18 tuổi thi trường nào, 25 tuổi lấy vợ hay lấy chồng. Kế hoạch rất khoa học. Nhưng đến năm 18 tuổi, đứa con bảo nó muốn đi tu.</p>
+<p>Trong trading cũng vậy. Sau khi giải được phương trình, ae vẫn có thể hỏi tiếp: nếu bản thân quá trình giá được giả định trong phương trình đã sai thì sao?</p>
+<p>Đến đây chúng ta gặp một nhánh còn đau đầu hơn, gọi là Distributionally Robust Optimization.<br>
+Thay vì giả định mình biết chính xác phân phối xác suất P, ta lại xét cả một tập những phân phối có thể xảy ra quanh phân phối ước lượng từ dữ liệu.</p>
+<p>Chẳng hạn:</p>
+<p>max[w] min[P: W(P,P̂) ≤ ε] Eₚ[U(wᵀR)]</p>
+<p>Hiểu nôm na, trước đây ae tìm cách kiếm nhiều tiền nhất nếu mô hình của mình đúng. Bây giờ ae còn muốn xem trong những mô hình khác nằm trong phạm vi cho phép, kết quả xấu nhất sẽ thế nào.</p>
+<p>Nghe rất hợp lý. Nhưng ai là người sẽ quyết định phạm vi ε ấy?</p>
+<p>Lại là ae.</p>
+<p>Nếu chọn ε quá nhỏ, ae có thể vẫn đang quá tự tin vào mô hình ban đầu. Nếu chọn quá lớn, chiến lược có thể trở nên bảo thủ đến mức chẳng muốn làm gì.<br>
+Và nếu thực tế nằm ngoài cả tập phân phối mà ae đem ra xem xét, thì phương án tối ưu của ae vẫn có thể tạch như thường.</p>
+<hr>
+<p>Đến đây chúng ta mới thấy chuyện dùng toán trong market khá buồn cười. Ban đầu ae chỉ muốn biết mua 100 đồng bán 110 đồng thì lãi bao nhiêu. Sau một hồi nghiên cứu đã phải kéo cả xác suất, thống kê, giải tích ngẫu nhiên và một đống phương trình vi tích phân vào cuộc.</p>
+<p>Mà mô hình càng muốn mô tả nhiều thứ của thị trường thì thường càng phải nhét thêm giả định và tham số. Những thứ ấy lại phải ước lượng từ dữ liệu quá khứ, trong khi những tình huống mình lo sợ nhất thì dữ liệu thường chẳng có được bao nhiêu.</p>
+<p>Thành ra ae có thể giải đúng hết và nhét thêm tiếp vào đây cả nghìn phương trình cho phông bạt, nhưng vẫn phải đưa ra quyết định trước khi biết thị trường sẽ làm gì.</p>
+<hr>
+<p>Đọc đến chỗ này thì chắc ae cũng đã phần nào hình dung được lượng kiến thức toán học đồ sộ mà tôi đang sử dụng để giao dịch rồi chứ? Hehe.</p>
+<p>Nhưng mà thôi, ae chắc cũng biết thừa hết rồi. Toàn bộ đống công thức bên trên là tôi bảo thằng AI tìm rồi nhét vào bài hộ, chứ tôi đọc có hiểu con mẹ gì đâu.</p>
+<p>Bình thường tôi trade đơn giản lắm. Cứ lấy đồng xu ra tung, sấp thì buy, ngửa thì sell. Xong đặt stoploss rồi phó mặc cho thị trường.</p>
+<p>Mấy công thức xác suất, thống kê, stochastic calculus các thứ kia chủ yếu là để nghiên cứu xem với phương pháp tung đồng xu này thì tôi có thể tung đồng được bao nhiêu lần trước khi cháy tài khoản.</p>
+<p>Khổ nỗi, sau khi nghiên cứu đến tận Kelly Criterion, tôi mới phát hiện nếu đồng xu công bằng, thắng thua 1:1 thì f* = 0. Tức là tốt nhất đéo nên cược đồng nào cả.</p>
+<p>Thế là tôi mới hỏi tiếp thằng AI 1 câu cuối rằng nếu tao vẫn muốn tung đồng xu thì có cách nào trade vẫn kiếm được tiền ko?</p>
+<p>Nó bảo với những giả định đó thì tốt nhất đừng giao dịch làm gì.</p>
+<p>Tôi tức quá chửi nó một tràng rồi đóng tab luôn.</p>
+<p>Dm, một con AI chưa từng cháy tài khoản lần nào thì lấy tư cách đéo gì mà dạy tôi trading.</p>
+<p>Đúng ko ae?</p></div><div class="related"><h2>Bài liên quan</h2><div class="cards"><div class="card"><a class="thumb" href="/2026/10/dao-duc-kinh-ky-2-lieu-dao-co-kha-dao?hubtheme=dark"><img loading="lazy" src="/static/uploads/88074df521545fe2.png" alt=""></a><div><div class="date">28 Th10 2026</div><h3><a href="/2026/10/dao-duc-kinh-ky-2-lieu-dao-co-kha-dao?hubtheme=dark">ĐẠO ĐỨC KINH KỲ 2: LIỆU ĐẠO CÓ KHẢ ĐẠO?</a></h3><p class="excerpt">Hêlô ae, như ae đều biết thì dạo này tôi đang tập trung tu tiên. Sau một thời gian nghiên cứu triết học, Phật Đạo các kiểu, tôi cảm thấy công phu đã có chút tiến bộ. Cứ đà này chắc…</p></div></div><div class="card"><a class="thumb" href="/2026/10/tat-tat-ve-ly-thuyet-tro-choi?hubtheme=dark"><img loading="lazy" src="/static/uploads/818105fc12de54e2.png" alt=""></a><div><div class="date">21 Th10 2026</div><h3><a href="/2026/10/tat-tat-ve-ly-thuyet-tro-choi?hubtheme=dark">TẤT TẬT VỀ LÝ THUYẾT TRÒ CHƠI</a></h3><p class="excerpt">Hêlô ae, nay tôi lại xin thông não ae về lý thuyết trò chơi. Một lĩnh vực mà tôi phải gọi là chuyên cmn gia.</p></div></div><div class="card"><a class="thumb" href="/2026/11/dao-duc-kinh-ky-1-tap-lam-vua-con?hubtheme=dark"><img loading="lazy" src="/static/uploads/e87dcef69297a92f.png" alt=""></a><div><div class="date">14 Th11 2026</div><h3><a href="/2026/11/dao-duc-kinh-ky-1-tap-lam-vua-con?hubtheme=dark">ĐẠO ĐỨC KINH KỲ 1: TẬP LÀM VUA... CON</a></h3><p class="excerpt">Hêlô ae. Nay tôi xin đổi chủ đề phông bạt tí, chứ suốt ngày nói mấy chuyện phàm tục, ăn uống ỉa đái thì cái mồm này bao giờ mới mọc được hoa sen. Hehe.</p></div></div></div></div><div class="post-foot"><a href="/?hubtheme=dark"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg>Tất cả bài viết</a></div></article></main>
+  <aside class="sidebar">
+<div class="widget"><div class="search">
+  <input id="q" type="search" placeholder="Tìm bài viết…" autocomplete="off" style="">
+  <button aria-label="search"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-4-4"></path></svg></button></div>
+  <div id="sres"></div></div>
+<div class="widget"><h4><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.6l6.2-.9z"></path></svg>Bài nổi bật</h4><div class="pop"><a class="pthumb" href="/2025/11/tat-tat-ve-dau-tu-tai-chinh?hubtheme=dark"><img loading="lazy" src="https://blogger.googleusercontent.com/img/a/AVvXsEhiIeaUXT0jHunO4-DJuXfH4op-0GqHHaUt7CCt_qwa1Iijp-NHUhERCoIsZqjV_nCt1L1LMCYlGiUcpV9qW7KQRx5yuZsZ1LZ47vHTVxINkXb32t4l5cfsm8NNB8GtyZ460i3rsYYLOlcwgaDgndK8jE7rrJESoBZeMemM0Kczfz3q4Av9ek2WfJFEuAat=rw" alt=""></a><a href="/2025/11/tat-tat-ve-dau-tu-tai-chinh?hubtheme=dark">TẤT TẬT VỀ ĐẦU TƯ TÀI CHÍNH!</a></div><div class="pop"><a class="pthumb" href="/2026/10/tat-tat-ve-ly-thuyet-tro-choi?hubtheme=dark"><img loading="lazy" src="/static/uploads/818105fc12de54e2.png" alt=""></a><a href="/2026/10/tat-tat-ve-ly-thuyet-tro-choi?hubtheme=dark">TẤT TẬT VỀ LÝ THUYẾT TRÒ CHƠI</a></div><div class="pop"><a class="pthumb" href="/2026/11/dao-duc-kinh-ky-1-tap-lam-vua-con?hubtheme=dark"><img loading="lazy" src="/static/uploads/e87dcef69297a92f.png" alt=""></a><a href="/2026/11/dao-duc-kinh-ky-1-tap-lam-vua-con?hubtheme=dark">ĐẠO ĐỨC KINH KỲ 1: TẬP LÀM VUA... CON</a></div><div class="pop"><a class="pthumb" href="/2026/11/dostoevsky-va-chiec-guong-cua-mot-thang-ngu?hubtheme=dark"><img loading="lazy" src="/static/uploads/fd2f540898333e4c.png" alt=""></a><a href="/2026/11/dostoevsky-va-chiec-guong-cua-mot-thang-ngu?hubtheme=dark">DOSTOEVSKY VÀ CHIẾC GƯƠNG CỦA MỘT THẰNG NGU</a></div><div class="pop"><a class="pthumb" href="/2026/10/lam-sao-biet-minh-dung?hubtheme=dark"><img loading="lazy" src="/static/uploads/c643fb05e2525176.png" alt=""></a><a href="/2026/10/lam-sao-biet-minh-dung?hubtheme=dark">LÀM SAO BIẾT MÌNH ĐÚNG?</a></div><div class="pop"><a class="pthumb" href="/2026/10/rot-cuoc-cai-gi-dang-ton-tai?hubtheme=dark"><img loading="lazy" src="/static/uploads/deeb3b1ea8c90bb6.png" alt=""></a><a href="/2026/10/rot-cuoc-cai-gi-dang-ton-tai?hubtheme=dark">RỐT CUỘC CÁI GÌ ĐANG TỒN TẠI?</a></div><div class="pop"><a class="pthumb" href="/2026/09/phat-free-khoa-hoc-lam-giau-10-toi?hubtheme=dark"><img loading="lazy" src="/static/uploads/3c5987d182186c9a.png" alt=""></a><a href="/2026/09/phat-free-khoa-hoc-lam-giau-10-toi?hubtheme=dark">PHÁT FREE KHÓA HỌC LÀM GIÀU 10 TỎI</a></div><div class="pop"><a class="pthumb" href="/2024/10/cac-cong-cu-va-uong-link-ho-tro-nha?hubtheme=dark"><img loading="lazy" src="/static/uploads/58cc24ba46078402.png" alt=""></a><a href="/2024/10/cac-cong-cu-va-uong-link-ho-tro-nha?hubtheme=dark">CÔNG CỤ MIỄN PHÍ HỖ TRỢ TRADER</a></div></div>
+<div class="widget"><h4><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 13 13 20l-9-9V4h7z"></path><circle cx="8.5" cy="8.5" r="1"></circle></svg>Chủ đề</h4><div class="labels"><a href="/tag/dau-tu-tai-chinh?hubtheme=dark">Đầu tư &amp; Tài chính <span style="opacity:.6">30</span></a><a href="/tag/xac-suat-ngau-nhien?hubtheme=dark">Xác suất &amp; Ngẫu nhiên <span style="opacity:.6">24</span></a><a href="/tag/phuong-phap-backtest?hubtheme=dark">Phương pháp &amp; Backtest <span style="opacity:.6">18</span></a><a href="/tag/vi-mo-vang?hubtheme=dark">Vĩ mô &amp; Vàng <span style="opacity:.6">16</span></a><a href="/tag/triet-hoc-dao?hubtheme=dark">Triết học &amp; Đạo <span style="opacity:.6">15</span></a><a href="/tag/ai-tri-thuc?hubtheme=dark">AI &amp; Tri thức <span style="opacity:.6">15</span></a><a href="/tag/tam-ly-ky-luat?hubtheme=dark">Tâm lý &amp; Kỷ luật <span style="opacity:.6">13</span></a><a href="/tag/chien-luoc-edge?hubtheme=dark">Chiến lược &amp; Edge <span style="opacity:.6">11</span></a><a href="/tag/crypto-blockchain?hubtheme=dark">Crypto &amp; Blockchain <span style="opacity:.6">7</span></a><a href="/tag/khac?hubtheme=dark">Khác <span style="opacity:.6">1</span></a></div></div>
+<div class="widget"><h4><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="5" rx="1"></rect><path d="M5 9v11h14V9M9 13h6"></path></svg>Lưu trữ</h4><div class="archive"><details class="arch-y" open=""><summary><a href="/archive/2026?hubtheme=dark">2026</a> <span style="opacity:.6">62</span></summary><div class="arch-months"><a href="/archive/2026/11?hubtheme=dark" class="arch-m">Th11 <span style="opacity:.6">2</span></a><a href="/archive/2026/10?hubtheme=dark" class="arch-m">Th10 <span style="opacity:.6">13</span></a><a href="/archive/2026/09?hubtheme=dark" class="arch-m">Th9 <span style="opacity:.6">7</span></a><a href="/archive/2026/08?hubtheme=dark" class="arch-m">Th8 <span style="opacity:.6">8</span></a><a href="/archive/2026/07?hubtheme=dark" class="arch-m">Th7 <span style="opacity:.6">3</span></a><a href="/archive/2026/06?hubtheme=dark" class="arch-m">Th6 <span style="opacity:.6">5</span></a><a href="/archive/2026/05?hubtheme=dark" class="arch-m">Th5 <span style="opacity:.6">3</span></a><a href="/archive/2026/04?hubtheme=dark" class="arch-m">Th4 <span style="opacity:.6">6</span></a><a href="/archive/2026/03?hubtheme=dark" class="arch-m">Th3 <span style="opacity:.6">4</span></a><a href="/archive/2026/02?hubtheme=dark" class="arch-m">Th2 <span style="opacity:.6">3</span></a><a href="/archive/2026/01?hubtheme=dark" class="arch-m">Th1 <span style="opacity:.6">8</span></a></div></details><details class="arch-y"><summary><a href="/archive/2025?hubtheme=dark">2025</a> <span style="opacity:.6">44</span></summary><div class="arch-months"><a href="/archive/2025/12?hubtheme=dark" class="arch-m">Th12 <span style="opacity:.6">7</span></a><a href="/archive/2025/11?hubtheme=dark" class="arch-m">Th11 <span style="opacity:.6">11</span></a><a href="/archive/2025/10?hubtheme=dark" class="arch-m">Th10 <span style="opacity:.6">7</span></a><a href="/archive/2025/09?hubtheme=dark" class="arch-m">Th9 <span style="opacity:.6">2</span></a><a href="/archive/2025/08?hubtheme=dark" class="arch-m">Th8 <span style="opacity:.6">6</span></a><a href="/archive/2025/07?hubtheme=dark" class="arch-m">Th7 <span style="opacity:.6">2</span></a><a href="/archive/2025/05?hubtheme=dark" class="arch-m">Th5 <span style="opacity:.6">1</span></a><a href="/archive/2025/04?hubtheme=dark" class="arch-m">Th4 <span style="opacity:.6">2</span></a><a href="/archive/2025/03?hubtheme=dark" class="arch-m">Th3 <span style="opacity:.6">1</span></a><a href="/archive/2025/01?hubtheme=dark" class="arch-m">Th1 <span style="opacity:.6">5</span></a></div></details><details class="arch-y"><summary><a href="/archive/2024?hubtheme=dark">2024</a> <span style="opacity:.6">12</span></summary><div class="arch-months"><a href="/archive/2024/12?hubtheme=dark" class="arch-m">Th12 <span style="opacity:.6">5</span></a><a href="/archive/2024/11?hubtheme=dark" class="arch-m">Th11 <span style="opacity:.6">4</span></a><a href="/archive/2024/10?hubtheme=dark" class="arch-m">Th10 <span style="opacity:.6">3</span></a></div></details></div></div>
+<script>(function(){var P=[["ĐẠO ĐỨC KINH KỲ 2: LIỆU ĐẠO CÓ KHẢ ĐẠO?", "/2026/10/dao-duc-kinh-ky-2-lieu-dao-co-kha-dao"], ["TẤT TẬT VỀ LÝ THUYẾT TRÒ CHƠI", "/2026/10/tat-tat-ve-ly-thuyet-tro-choi"], ["ĐẠO ĐỨC KINH KỲ 1: TẬP LÀM VUA... CON", "/2026/11/dao-duc-kinh-ky-1-tap-lam-vua-con"], ["DOSTOEVSKY VÀ CHIẾC GƯƠNG CỦA MỘT THẰNG NGU", "/2026/11/dostoevsky-va-chiec-guong-cua-mot-thang-ngu"], ["LÀM SAO BIẾT MÌNH ĐÚNG?", "/2026/10/lam-sao-biet-minh-dung"], ["RỐT CUỘC CÁI GÌ ĐANG TỒN TẠI?", "/2026/10/rot-cuoc-cai-gi-dang-ton-tai"], ["PHÁ CHẤP - CUỘC THI LÀM NGƯỜI", "/2026/10/pha-chap-cuoc-thi-lam-nguoi"], ["PHÁT FREE KHÓA HỌC LÀM GIÀU 10 TỎI", "/2026/09/phat-free-khoa-hoc-lam-giau-10-toi"], ["TOÁN HỌC CỦA TRADER", "/2026/10/toan-hoc-cua-trader"], ["TIỀN TỰ DO", "/2026/09/tien-tu-do"], ["HƯỚNG DẪN TRỞ THÀNH TRIẾT GIA", "/2026/10/huong-dan-tro-thanh-triet-gia"], ["NẾU TẤT CẢ ĐỀU GIÁC NGỘ, XÃ HỘI CÓ ĐI LÙI KHÔNG?", "/2026/10/neu-tat-ca-deu-giac-ngo-xa-hoi-co-di-lui-khong"], ["KHI TOÁN ĐÚNG MÀ VẪN SAI", "/2026/10/khi-toan-dung-ma-van-sai"], ["TRADER GIẢI THÍCH NOBEL HÓA HỌC 2026", "/2026/10/trader-giai-thich-nobel-hoa-hoc-2026"], ["LUẬN VỀ TRUNG LUẬN, CUỘC TRUY TÌM BẢN CHẤT THẾ GIỚI", "/2026/10/luan-ve-trung-luan"], ["MÁY LÀM MÀ MÌNH KHÔNG BIẾT NÓ LÀM GÌ?", "/2026/10/may-lam-ma-minh-khong-biet"], ["TA LÀ AI?", "/2026/10/ta-la-ai"], ["TRUSTLESS Ở CHỖ NÀO?", "/2026/09/trustless-o-cho-nao"], ["NHÀ ĐẦU TƯ CÔNG NGHỆ!", "/2026/09/nha-dau-tu-cong-nghe"], ["AI SẼ HỦY DIỆT LOÀI NGƯỜI NHƯ THẾ NÀO?", "/2026/09/ai-se-huy-diet-loai-nguoi-như-the-nao"], ["TẠI SAO LẠI CÓ THIÊN NGA ĐEN?", "/2026/09/tai-sao-lai-co-thien-nga-den"], ["LỖI PHI CÔNG", "/2026/09/loi-phi-cong"], ["CHẶT CỦI, GÁNH NƯỚC, NẤU CƠM", "/2026/08/chat-cui-ganh-nuoc-nau-com"], ["TẠI SAO BITCOIN CÓ THỂ TĂNG DÀI HẠN?", "/2026/08/tai-sao-bitcoin-co-the-tang-dai-han"], ["KỲ VỌNG LÀ ẢO GIÁC?", "/2026/08/ky-vong-la-ao-giac"], ["THẾ ĐỨNG", "/2026/08/the-dung"], ["“CÁI TÔI” NẰM Ở ĐÂU?", "/2026/08/cai-toi-nam-o-dau"], ["LÀM GÌ KHI KHÔNG THỂ BIẾT CHẮC?", "/2026/08/lam-gi-khi-khong-the-biet-chac"], ["NGẪU NHIÊN LÀ GÌ?", "/2026/08/ngau-nhien-la-gi"], ["XÁC SUẤT LÀ GÌ?", "/2026/08/xac-suat-la-gi"], ["TỪ VÔ NGÃ ĐẾN ĐẠI NGÃ DUY TÂM", "/2026/07/tu-vo-nga-den-dai-nga-duy-tam"], ["ĐỪNG CHƠI CÒ QUAY NGA MỘT MÌNH!", "/2026/07/dung-choi-co-quay-nga-mot-minh"], ["THỊ TRƯỜNG CÓ BỊ THAO TÚNG KHÔNG?", "/2026/07/thi-truong-co-bi-thao-tung-khong"], ["HUẤN LUYỆN ĐỂ AI AGENT TRADE HỘ?", "/2026/06/huan-luyen-de-ai-agent-trade-ho"], ["NGÓN TAY CHỈ TRĂNG", "/2026/06/ngon-tay-chi-trang"], ["HÃY GIẾT CON CHÓ", "/2026/06/hay-giet-con-cho"], ["TRỰC GIÁC TRONG TRADING", "/2026/06/truc-giac-trong-trading"], ["HÒN ĐÁ THỬ VÀNG", "/2026/06/hon-thu-vang"], ["LIỆU CÓ THỂ THẮNG TRONG TRADING?", "/2026/01/trading-co-phai-co-bac"], ["GIÁC NGỘ LÀ GÌ?", "/2026/05/giac-ngo-la-gi"], ["VÒNG LẶP PHẢN THÂN MỚI CỦA THỜI ĐẠI", "/2026/05/vong-lap-phan-than-moi-cua-thoi-dai"], ["AI CÓ THỰC SỰ \"BIẾT\"?", "/2026/05/ai-co-thuc-su-biet"], ["TẠI SAO QUANT GIỎI MẤY THÌ CŨNG PHẢI THẮP NHANG?", "/2026/04/tai-sao-quant-gioi-may-thi-cung-phai-thap-nhang"], ["ĐẠO PHẬT VÀ MŨI TÊN ĐỘC", "/2026/04/dao-phat-va-mui-ten-doc"], ["EDGE CỦA VÔ NGÃ", "/2026/04/edge-cua-vo-nga-trong-thuc-chien"], ["AI CÓ GIẾT THỊ TRƯỜNG KHÔNG?", "/2026/04/ai-co-giet-thi-truong-khong"], ["TRẦN KỸ NĂNG AI VÀ SKIN IN THE GAME", "/2026/04/tran-ky-nang-ai-va-skin-in-game"], ["KIẾN THỨC CHẲNG THUỘC VỀ AI CẢ!", "/2026/04/kien-thuc-chang-thuoc-ve-ai-ca"], ["ĐẠO ĐỨC KINH DƯỚI GÓC NHÌN KIẾN TRÚC HỆ THỐNG", "/2026/03/dao-duc-kinh-duoi-goc-nhin-kien-truc-he-thong"], ["NGOẠI LỆ GÃY CHÂN, VẤN ĐỀ CỦA MỌI MÔ HÌNH MÁY TÍNH", "/2026/03/ngoai-le-gay-chan-van-de-cua-moi-mo-hinh-may-tinh"], ["TRÍ TUỆ NHÂN TẠO, BLOCKCHAIN VÀ ĐÍCH ĐẾN CỦA TRUSTLESS.", "/2026/03/tri-tue-nhan-tao-blockchain-va-dich-den-cua-trustless"], ["CÓ BAO NHIÊU TIỀN THÌ TỰ DO TÀI CHÍNH?", "/2026/03/co-bao-nhieu-tien-thi-tu-do-tai-chinh"], ["CẤU TRÚC THỰC SỰ CỦA GIÀU CÓ", "/2026/02/cau-truc-thuc-su-cua-giau-co"], ["TRADING VÀ CÂU CHUYỆN BẮT CUA", "/2026/02/trading-va-cau-chuyen-bat-cua"], ["GIAO DỊCH THỰC SỰ LÀ LÀM CÁI QUÁI GÌ?", "/2026/02/giao-dich-thuc-su-la-lam-cai-quai-gi"], ["VÀNG VÀ CÂU CHUYỆN ĐẤM NHAU CỦA CÁC ANH LỚN", "/2026/01/vang-va-cau-chuyen-dam-nhau-cua-cac-anh-lon"], ["ĐẦU TƯ THỰC SỰ LÀ LÀM CÁI QUÁI GÌ?", "/2026/01/dau-tu-thuc-su-la-lam-cai-quai-gi"], ["TRUSTLESS VÀ NIỀM TIN TRONG KỶ NGUYÊN PHÂN CỰC", "/2026/01/trustless-va-niem-tin-trong-ky-nguyen-phan-cuc"], ["ẢO GIÁC TỐI ƯU", "/2026/01/ao-giac-toi-uu"], ["BÍ QUYẾT ĐỂ TRỞ THÀNH HUYỀN THOẠI TRADER!", "/2026/01/bi-quyet-de-tro-thanh-huyen-thoai-trader"], ["GIẢI MÃ TÂM LÝ GIAO DỊCH", "/2026/01/giai-ma-tam-ly-giao-dich"], ["TƯ DUY KIẾN TRÚC SƯ VÀ TƯ DUY THỢ XÂY", "/2026/01/tu-duy-kien-truc-su-va-tu-duy-tho-xay"], ["VÒNG TRÒN PHẢN THÂN CỦA NGẪU NHIÊN", "/2025/12/vong-tron-phan-than-cua-ngau-nhien"], ["ÔNG GIÀ NÔ EN VÀ KỶ NGUYÊN TIỀN RẺ", "/2025/12/ong-gia-no-en-va-ky-nguyen-tien-re"], ["CHIẾN LƯỢC THỰC SỰ ĐỂ CHIẾN THẮNG TRONG CUỘC SỐNG", "/2025/12/chien-luoc-thuc-su-de-chien-thang-trong-cuoc-song"], ["TRUSTLESS", "/2025/12/trustless"], ["PHÂN PHỐI XÁC SUẤT, EXTREMISTAN VÀ TREND-FOLLOWING", "/2025/12/phan-phoi-xac-suat-extremistan-va-trend-following"], ["CÁI BẪY CỦA SỰ TRUNG BÌNH", "/2025/12/cai-bay-cua-su-trung-binh"], ["HIỂU ĐẠO LÀ HIỂU TRADE!", "/2025/12/hieu-dao-la-hieu-trade"], ["GIẢI MÃ NGHỊCH LÝ CON TÀU THESEUS & CÁI “TÔI”", "/2025/11/giai-ma-nghich-ly-con-tau-theseus-cai-toi"], ["HÃY ĐƯA BITCOIN VÀO VIỆN BẢO TÀNG ĐỒ ĐÁ!", "/2025/11/hay-dua-bitcoin-vao-vien-bao-tang-do-da"], ["GIẢI ẢO PHẬT GIÁO!", "/2025/11/giai-ao-phat-giao"], ["HIỂU SAI VỀ VÔ NGÃ!", "/2025/11/hieu-sai-ve-vo-nga"], ["TẤT TẬT VỀ ĐẦU TƯ TÀI CHÍNH!", "/2025/11/tat-tat-ve-dau-tu-tai-chinh"], ["TRIẾT HỌC LÀM QUÁI GÌ?", "/2025/11/triet-hoc-lam-quai-gi"], ["Giải quyết nan đề quy nạp, độ chắc chắn của backtest", "/2025/11/giai-quyet-nan-de-quy-nap-do-chac-chan-cua-backtest"], ["THỰC TẠI LÀ GÌ?", "/2025/11/thuc-tai-la-gi"], ["Ảo giác Nhị Nguyên", "/2025/11/ao-giac-nhi-nguyen"], ["QUY NẠP NGÂY THƠ, CĂN BỆNH KINH NIÊN CỦA GIỚI ĐẦU TƯ!", "/2025/11/quy-nap-ngay-tho-can-benh-kinh-nien-cua-gioi-dau-tu"], ["TRADING CÓ PHẢI CỜ BẠC?", "/2025/11/trading-co-phai-co-bac"], ["TIỀN BIẾN ĐI ĐÂU KHI THỊ TRƯỜNG SỤP?", "/2025/10/tien-bien-di-dau-khi-thi-truong-sup"], ["Vì sao trading không thể dạy?", "/2025/10/vi-sao-trading-khong-day"], ["Niềm tin vào vàng thực sự là niềm tin vào cái gì?", "/2025/10/niem-tin-vao-vang-thuc-su-la-niem-tin-vao-cai-gi"], ["Trò bẩn giao dịch nội gián", "/2025/10/tro-ban-giao-dich-noi-gian"], ["CHÚNG TA CÓ THỂ SẮP CÓ THE BIG SHORT TIẾP THEO", "/2025/10/chung-ta-co-sap-co-o-big-short-tiep-theo"], ["Định danh cầu nối, hướng đi phù hợp để quản lý Crypto", "/2025/10/mong-la-sap-toi-nha-nuoc-se-trien-khai"], ["Thiên nga xám tiếp theo của thị trường tài chính", "/2025/10/thien-nga-xam-tiep-theo-cua-thi-truong-tai-chinh"], ["KHÔNG PHẢI CỨ FED HẠ LÃI SUẤT LÀ BƠM TIỀN!", "/2025/09/khong-phai-cu-fed-ha-lai-suat-la-bom-tien"], ["ĐỪNG NHẦM LẪN GIỮA KẾT QUẢ TỐT VÀ PHƯƠNG PHÁP ĐÚNG!", "/2025/09/su-nham-lan-ket-qua-giua-ket-qua-tot-va"], ["CON ĐƯỜNG TRUNG ĐẠO TRONG GIAO DỊCH!", "/2025/08/con-duong-trung-dao-trong-giao-dich"], ["Nan đề quy nạp trong backtest chiến lược giao dịch", "/2025/08/nan-de-quy-nap-trong-backtest-chien-luoc-giao-dich"], ["Tại sao dự đoán giá thị trường lại khó?", "/2025/08/tai-sao-du-doan-gia-thi-truong-lai-kho"], ["CÁCH CHỌN ĐÚNG COIN/TOKEN ĐỂ ĐẦU TƯ!", "/2025/08/cach-chon-dung-cointoken-de-dau-tu"], ["ĐẦU TƯ VÀO CRYPTO LÀ ĐẦU TƯ VÀO CÁI GÌ?", "/2025/08/dau-tu-vao-crypto-la-dau-tu-vao-cai-gi"], ["Công thức toán học đã thay đổi cuộc đời mình.", "/2025/08/cong-thuc-toan-hoc-thay-doi-cuoc-doi-minh"], ["Trade và đầu tư: Hai kiểu niềm tin đối nghịch", "/2025/07/trade-va-dau-tu-hai-kieu-niem-tin-doi-nghich"], ["Bản chất thật sự của thị trường!", "/2025/07/ban-chat-that-su-cua-thi-truong"], ["Chén thánh và rủi ro đuôi trong giao dịch!", "/2025/05/chen-thanh-va-rui-ro-duoi-trong-giao-dich"], ["Đừng dán mác Thiên Nga Đen cho mọi thứ!", "/2025/04/dung-dan-mac-thien-nga-den-cho-moi-thu"], ["Tài chính hành vi, lý thuyết triển vọng", "/2025/04/tai-chinh-hanh-vi-ly-thuyet-trien-vong"], ["Ngẫu Nhiên, Hiệu Quả và Cơ Hội Từ Xu Hướng", "/2025/03/ngau-nhien-hieu-qua-va-co-hoi-tu-xu-huong"], ["Định lý Bất Toàn trong Giao dịch phần 2: Tầm quan trọng của trực giác", "/2025/01/dinh-ly-bat-toan-trong-giao-dich-phan-2-tam-quan-trong-cua-truc-giac"], ["Đòn bẩy Forex: Lợi thế lớn mà nhiều người không biết tận dụng", "/2025/01/don-bay-forex-loi-lon-ma-nhieu-nguoi"], ["Drawdown - rào cản lớn nhất ngăn trader đến lợi nhuân!", "/2025/01/vuot-qua-drawdown-rao-can-lon-nhat-ngan"], ["Tại sao giá di chuyển?", "/2025/01/tai-sao-gia-di-chuyen"], ["Hãy từ bỏ giao dịch khi còn cơ hội!", "/2025/01/hay-tu-bo-giao-dich-khi-con-co-hoi"], ["Thị trường tài chính có phải là một trò chơi có tổng bằng 0?", "/2024/12/thi-truong-tai-chinh-co-phai-la-mot-tro-choi-co-tong-bang-0"], ["Tại Sao Nên Giao Dịch Trên Khung Thời Gian Lớn Hơn", "/2024/12/tai-sao-nen-giao-dich-tren-khung-thoi-gian-lon-hon"], ["\"Dòng tiền thông minh\" và sức mạnh của sự đơn giản.", "/2024/12/dong-tien-thong-minh-va-suc-manh-cua-su-don-gian"], ["Công cụ cho Price Action trader: Loại bỏ nến chưa đóng trên biểu đồ", "/2024/12/cong-cu-cho-price-action-trader-loai-bo-nen-chua-dong-tren-bieu-do"], ["Chu kỳ 4 năm, bitcoin sẽ đi về đâu?", "/2024/12/chu-ky-4-nam-bitcoin-se-di-ve-dau"], ["Trader và bài học từ sự ngây thơ", "/2024/11/trader-va-bai-hoc-tu-su-ngay-tho"], ["Lợi thế (Edge) và Giá trị Kỳ vọng (Expected Value) trong Giao Dịch Tài Chính", "/2024/11/loi-edge-va-gia-tri-ky-vong-expected"], ["Định lý bất toàn và mối liên hệ với giao dịch", "/2024/11/dinh-ly-bat-toan-va-moi-lien-he-voi-giao-dich"], ["Ảo Tưởng Kiểm Soát, Vai Trò Của May Mắn Trong Trading", "/2024/11/ao-tuong-kiem-soat-vai-tro-cua-may-man-trong-trading"], ["Các trường phái giao dịch và đầu tư", "/2024/10/lua-chon-truong-phai-giao-dich"], ["CÔNG CỤ MIỄN PHÍ HỖ TRỢ TRADER", "/2024/10/cac-cong-cu-va-uong-link-ho-tro-nha"], ["Đánh giá các mô hình quỹ cấp vốn hiện tại", "/2024/10/danh-gia-cac-mo-hinh-quy-cap-von-hien-tai_31"]];var q=document.getElementById("q"),r=document.getElementById("sres");
+function f(){var v=q.value.trim().toLowerCase();if(!v){r.innerHTML="";return;}
+var h=P.filter(function(x){return x[0].toLowerCase().indexOf(v)>=0}).slice(0,8)
+.map(function(x){return '<div class="pop"><a href="'+x[1]+'">'+x[0]+'</a></div>'}).join("");
+r.innerHTML=h||"<p style=\"color:var(--mut);font-size:13px;padding:8px 0\">Không thấy bài nào.</p>";}
+q.addEventListener("input",f);})();</script>
+</aside>
+</div>
+<footer class="site"><div class="wrap">
+  <p class="disclaimer">Mọi công cụ/thông tin cung cấp bởi blog này được dùng cho mục đích nghiên cứu, tham khảo cá nhân, KHÔNG phải khuyến nghị đầu tư.</p>
+  <p style="margin:0">Turtle Trading</p>
+</div></footer>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon="{&quot;version&quot;:&quot;2024.11.0&quot;,&quot;token&quot;:&quot;2d44fc1e90814bdca290fe35ca294f62&quot;,&quot;r&quot;:1,&quot;spa&quot;:2}" crossorigin="anonymous"></script>
+
+
+</body></html>

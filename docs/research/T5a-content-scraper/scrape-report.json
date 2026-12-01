@@ -1,0 +1,41 @@
+{
+ "startedAt": "2026-12-01T05:18:55.111Z",
+ "articles": 589,
+ "written": 589,
+ "skippedExisting": 0,
+ "failed": [],
+ "nonArticle": [],
+ "warnings": {},
+ "images": {
+  "total": 3471,
+  "ok": 3471,
+  "failed": [],
+  "webpSiblings": 1494,
+  "pruned": 0
+ },
+ "tocMissingIds": [],
+ "missingAlternates": [],
+ "listingPages": 239,
+ "linkRedirects": {
+  "/vi/go/telegram": "https://t.me/TM_Backcom",
+  "/en/go/telegram": "https://t.me/TM_Backcom",
+  "/en/go/whatsapp": "https://wa.me/backcomio"
+ },
+ "unresolvedInternalLinks": [
+  "/vi/phi-giao-dich-bitget-cap-nhat-moi-nhat-2026",
+  "/en/thi-truong/crypto"
+ ],
+ "counts": {
+  "vi": {
+   "routes": 268,
+   "files": 268,
+   "missing": []
+  },
+  "en": {
+   "routes": 321,
+   "files": 321,
+   "missing": []
+  }
+ },
+ "finishedAt": "2026-12-01T05:19:00.281Z"
+}

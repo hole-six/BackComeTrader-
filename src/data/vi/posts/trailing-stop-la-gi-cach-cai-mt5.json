@@ -1,0 +1,194 @@
+{
+ "slug": "trailing-stop-la-gi-cach-cai-mt5",
+ "lang": "vi",
+ "url": "/vi/trailing-stop-la-gi-cach-cai-mt5",
+ "title": "Trailing Stop Là Gì? Cách Cài Trên MT4, MT5 Và Vì Sao Cần VPS",
+ "seoTitle": "Trailing Stop Là Gì? Cách Cài Trên MT5 Và Vì Sao Cần VPS",
+ "description": "Trailing stop là gì? Cách cài trailing stop trên MT5, khác biệt với trailing stop MT4, vì sao tắt máy là lệnh dừng lỗ động ngừng dời và khi nào cần VPS.",
+ "excerpt": "Bài đối chiếu tài liệu MetaQuotes để giải thích vì sao Stop Loss nằm trên máy chủ sàn…",
+ "category": "quan-ly-von",
+ "categoryName": "Quản Lý Vốn & Tâm Lý",
+ "categories": [
+  "quan-ly-von",
+  "forex"
+ ],
+ "tags": [
+  "Forex"
+ ],
+ "author": "bermouth",
+ "reviewer": "",
+ "published": "2026-10-19",
+ "updated": "2026-10-19",
+ "publishedAt": "2026-10-19T00:00:00+00:00",
+ "updatedAt": "2026-10-19T09:31:47+00:00",
+ "readingMinutes": 13,
+ "cover": "/assets/img/posts/uploads/2026/10/trailing-stop-la-gi-thumbnail.webp",
+ "coverAlt": "Trailing stop là gì: cách cài trên MT4, MT5 và vì sao cần VPS",
+ "coverCard": "/assets/img/posts/uploads/2026/10/trailing-stop-la-gi-thumbnail-768x432.webp",
+ "summaryLabel": "Tóm tắt",
+ "summary": "Bài đối chiếu tài liệu MetaQuotes để giải thích vì sao Stop Loss nằm trên máy chủ sàn nhưng lệnh dời SL lại phát ra từ terminal, kèm ví dụ EUR/USD 0,10 lot, cách đổi pip sang point và lưu ý khi dùng EA dời SL trên tài khoản quỹ.",
+ "toc": [
+  {
+   "id": "trailing_stop_la_gi_va_khac_stop_loss_co_dinh_the_nao",
+   "text": "Trailing Stop Là Gì Và Khác Stop Loss Cố Định Thế Nào?",
+   "level": 2
+  },
+  {
+   "id": "lenh_dung_lo_dong_chay_ra_sao_khi_gia_di_co_lai",
+   "text": "Lệnh Dừng Lỗ Động Chạy Ra Sao Khi Giá Đi Có Lãi",
+   "level": 3
+  },
+  {
+   "id": "vi_du_trailing_stop_voi_eurusd_010_lot",
+   "text": "Ví Dụ Trailing Stop Với EUR/USD 0,10 Lot",
+   "level": 3
+  },
+  {
+   "id": "cach_cai_trailing_stop_tren_mt5_trong_3_buoc",
+   "text": "Cách Cài Trailing Stop Trên MT5 Trong 3 Bước",
+   "level": 2
+  },
+  {
+   "id": "trailing_stop_mt4_khac_mt5_o_dau",
+   "text": "Trailing Stop MT4 Khác MT5 Ở Đâu?",
+   "level": 3
+  },
+  {
+   "id": "trailing_stop_co_can_bat_may_khong_vi_sao_can_vps",
+   "text": "Trailing Stop Có Cần Bật Máy Không? Vì Sao Cần VPS",
+   "level": 2
+  },
+  {
+   "id": "trailing_stop_chay_trong_terminal_stop_loss_nam_tren_may_chu_san",
+   "text": "Trailing Stop Chạy Trong Terminal, Stop Loss Nằm Trên Máy Chủ Sàn",
+   "level": 3
+  },
+  {
+   "id": "vps_nao_giu_duoc_trailing_stop_vps_windows_hay_mql5_virtual_hosting",
+   "text": "VPS Nào Giữ Được Trailing Stop: VPS Windows Hay MQL5 Virtual Hosting",
+   "level": 3
+  },
+  {
+   "id": "chon_khoang_cach_trailing_stop_theo_point_atr_va_cau_truc_gia",
+   "text": "Chọn Khoảng Cách Trailing Stop Theo Point, ATR Và Cấu Trúc Giá",
+   "level": 2
+  },
+  {
+   "id": "doi_pip_sang_point_va_kiem_tra_stops_level_truoc_khi_nhap",
+   "text": "Đổi Pip Sang Point Và Kiểm Tra Stops Level Trước Khi Nhập",
+   "level": 3
+  },
+  {
+   "id": "point_co_dinh_boi_so_atr_hay_cau_truc_gia",
+   "text": "Point Cố Định, Bội Số ATR Hay Cấu Trúc Giá",
+   "level": 3
+  },
+  {
+   "id": "trailing_stop_bang_ea_va_luu_y_voi_tai_khoan_quy",
+   "text": "Trailing Stop Bằng EA Và Lưu Ý Với Tài Khoản Quỹ",
+   "level": 2
+  },
+  {
+   "id": "khi_nao_can_ea_trailing_thay_cho_menu_co_san",
+   "text": "Khi Nào Cần EA Trailing Thay Cho Menu Có Sẵn",
+   "level": 3
+  },
+  {
+   "id": "tai_khoan_quy_cong_cu_doi_stop_loss_co_the_bi_tinh_la_ea",
+   "text": "Tài Khoản Quỹ: Công Cụ Dời Stop Loss Có Thể Bị Tính Là EA",
+   "level": 3
+  },
+  {
+   "id": "cau_hoi_thuong_gap_ve_trailing_stop",
+   "text": "Câu Hỏi Thường Gặp Về Trailing Stop",
+   "level": 2
+  },
+  {
+   "id": "co_cach_dat_trailing_stop_tren_dien_thoai_khong",
+   "text": "Có Cách Đặt Trailing Stop Trên Điện Thoại Không?",
+   "level": 3
+  },
+  {
+   "id": "vi_sao_da_bat_trailing_stop_ma_stop_loss_chua_doi",
+   "text": "Vì Sao Đã Bật Trailing Stop Mà Stop Loss Chưa Dời?",
+   "level": 3
+  },
+  {
+   "id": "nen_dat_trailing_stop_bao_nhieu_point",
+   "text": "Nên Đặt Trailing Stop Bao Nhiêu Point?",
+   "level": 3
+  },
+  {
+   "id": "mo_lai_mt5_sau_khi_tat_thi_trailing_stop_co_tu_chay_tiep_khong",
+   "text": "Mở Lại MT5 Sau Khi Tắt Thì Trailing Stop Có Tự Chạy Tiếp Không?",
+   "level": 3
+  },
+  {
+   "id": "trailing_stop_tren_mt4_mt5_co_giong_lenh_trailing_stop_ben_chung_khoan_khong",
+   "text": "Trailing Stop Trên MT4, MT5 Có Giống Lệnh Trailing Stop Bên Chứng Khoán Không?",
+   "level": 3
+  },
+  {
+   "id": "ket_luan",
+   "text": "Kết Luận",
+   "level": 2
+  }
+ ],
+ "html": "<p>Một lệnh mua EUR/USD đã lãi 50 pip, nhưng trader chưa kịp dời Stop Loss thì giá quay về điểm cắt lỗ ban đầu. Khoản lãi trên màn hình thành một giao dịch thua lỗ, khiến trader tìm hiểu <strong>trailing stop là gì</strong>.</p>\n<p>Trong MT4 và MT5, trailing stop, còn gọi <strong>lệnh dừng lỗ động</strong>, tự dời Stop Loss theo giá khi lệnh có lãi. Tính năng chạy trong terminal trên máy trader, không chạy trên máy chủ sàn. Trong bài viết này, BackComTrader sẽ giải thích cơ chế qua ví dụ số, trình bày <strong>cách cài trailing stop trên MT5</strong> và khác biệt của <strong>trailing stop MT4</strong>, rồi làm rõ khi nào cần VPS.</p>\n<h2 id=\"trailing_stop_la_gi_va_khac_stop_loss_co_dinh_the_nao\">Trailing Stop Là Gì Và Khác Stop Loss Cố Định Thế Nào?</h2>\n<figure><img width=\"1024\" height=\"576\" src=\"/assets/img/posts/uploads/2026/10/trailing-stop-khac-stop-loss-co-dinh-1024x576.webp\" alt=\"Trailing stop là gì so với stop loss cố định: ví dụ giả định EUR/USD 0,10 lot, SL cố định lỗ 30 USD, trailing 300 point chốt khoảng 50 USD\" loading=\"lazy\" decoding=\"async\"><figcaption>Trailing Stop Là Gì Và Khác Stop Loss Cố Định Thế Nào?</figcaption></figure>\n<p><strong>Trailing stop</strong> (trailing stop loss) là tính năng tự dời Stop Loss theo hướng giá có lợi, giữ mức dừng cách giá hiện tại một khoảng đã chọn bằng point. Hiểu trailing stop là gì cần phân biệt với Stop Loss cố định: mức cố định chỉ thay đổi khi trader sửa tay, còn trailing tự siết theo giá có lợi.</p>\n<h3 id=\"lenh_dung_lo_dong_chay_ra_sao_khi_gia_di_co_lai\">Lệnh Dừng Lỗ Động Chạy Ra Sao Khi Giá Đi Có Lãi</h3>\n<p><strong>Giá mới đến → Lãi đạt khoảng cách đã chọn → Terminal gửi lệnh đặt SL mới lên máy chủ → Giá quay đầu thì SL giữ nguyên</strong></p>\n<ul><li><strong>Chờ đủ lãi:</strong> Khi lãi tính bằng point lớn hơn hoặc bằng khoảng cách đã chọn, terminal đặt SL mới. Lần đầu, SL thường về đúng giá mở.</li><li><strong>Giá đi tiếp:</strong> SL của lệnh mua được kéo lên, còn SL của lệnh bán được kéo xuống khi lệnh có thêm lãi.</li><li><strong>Giá quay đầu:</strong> SL giữ nguyên, kể cả khi lệnh đã có Stop Loss ban đầu.</li><li><strong>Kiểm tra Journal:</strong> Mỗi lần tự sửa SL đều được ghi vào nhật ký của terminal.</li></ul>\n<p>Stop Loss lệnh mua được kiểm tra theo Bid, lệnh bán theo Ask. Vì vậy, <a href=\"/vi/bid-ask-la-gi\">giá Bid và Ask</a> cùng spread ảnh hưởng lúc mức dừng được chạm tới.</p>\n<h3 id=\"vi_du_trailing_stop_voi_eurusd_010_lot\">Ví Dụ Trailing Stop Với EUR/USD 0,10 Lot</h3>\n<p>Ví dụ <strong>giả định</strong>: trader mua EUR/USD 0,10 lot trên tài khoản USD, với 1 pip khoảng 1 USD. Giá mở là 1,10000, SL ban đầu cách 30 pip và trailing 300 point, tức 30 pip trên giá báo 5 chữ số. Bảng dùng giá Bid và bỏ qua spread để minh họa riêng cách Stop Loss được dời theo từng báo giá.</p>\n<figure><div data-block=\"table\"><table><thead><tr><th data-align=\"center\">Diễn biến theo giá Bid</th><th data-align=\"center\">Lãi của lệnh</th><th data-align=\"center\">SL sau trailing 300 point</th><th data-align=\"left\">Trạng thái</th></tr></thead><tbody><tr><td data-align=\"center\">Mở 1,10000, SL ban đầu 1,09700</td><td data-align=\"center\">0 pip</td><td data-align=\"center\">1,09700</td><td data-align=\"left\">Chưa kích hoạt, rủi ro khoảng 30 USD</td></tr><tr><td data-align=\"center\">Bid 1,10200</td><td data-align=\"center\">+20 pip</td><td data-align=\"center\">1,09700</td><td data-align=\"left\">Chưa đủ 30 pip</td></tr><tr><td data-align=\"center\">Bid 1,10300</td><td data-align=\"center\">+30 pip</td><td data-align=\"center\">1,10000</td><td data-align=\"left\">SL về giá mở</td></tr><tr><td data-align=\"center\">Bid 1,10800</td><td data-align=\"center\">+80 pip</td><td data-align=\"center\">1,10500</td><td data-align=\"left\">SL đi theo giá</td></tr><tr><td data-align=\"center\">Bid quay về 1,10500</td><td data-align=\"center\">+50 pip</td><td data-align=\"center\">1,10500</td><td data-align=\"left\">Khớp, khoảng 50 USD trước phí</td></tr></tbody></table>\n</div>\n</figure>\n<p>Nếu giá rơi tiếp tới 1,09700, lệnh chỉ có SL cố định sẽ lỗ khoảng <strong>30 USD</strong>. Với trailing đã kích hoạt, ví dụ chốt khoảng <strong>50 USD</strong>, chênh 80 USD trước phí và trượt giá.</p>\n<p><strong>SL ở giá mở chưa phải hòa vốn sau phí</strong>, vì commission khứ hồi giả định 7 USD/lot khiến lệnh 0,10 lot tốn 0,70 USD. Khớp đúng giá mở vẫn âm 0,70 USD, chưa tính swap và trượt giá.</p>\n<h2 id=\"cach_cai_trailing_stop_tren_mt5_trong_3_buoc\">Cách Cài Trailing Stop Trên MT5 Trong 3 Bước</h2>\n<figure><img width=\"1024\" height=\"576\" src=\"/assets/img/posts/uploads/2026/10/cach-cai-trailing-stop-tren-mt5-3-buoc-1024x576.webp\" alt=\"Trailing stop là gì và cách cài trên MT5 3 bước: mở tab Trade, chuột phải vị thế chọn Trailing Stop, chọn mức hoặc Custom; 300 point bằng 30 pip\" loading=\"lazy\" decoding=\"async\"><figcaption>Cách Cài Trailing Stop Trên MT5 Trong 3 Bước</figcaption></figure>\n<p><strong>Cách cài trailing stop trên MT5</strong> được thực hiện trên bản desktop. Ba bước gồm:</p>\n<ol><li><strong>Mở tab Trade:</strong> Nhấn Ctrl+T để mở Toolbox hoặc Ctrl+F9 để vào thẳng tab Trade.</li><li><strong>Mở Trailing Stop:</strong> Chuột phải vị thế hoặc lệnh chờ, rồi chọn Trailing Stop. MT5 cho phép một mức trailing trên mỗi vị thế hoặc lệnh chờ.</li><li><strong>Chọn khoảng cách:</strong> Chọn mức có sẵn hoặc Custom (Set custom level) để nhập point. Hộp Custom ghi mức tối thiểu của mã.</li></ol>\n<p>Sau khi bật, trader nên xem Journal để kiểm tra các lần SL tự dời và mở lại menu Trailing Stop nếu muốn chọn mức khác hoặc sửa tại Custom. Muốn tắt cho một lệnh, chọn None, còn Delete All sẽ tắt trailing của mọi vị thế và lệnh chờ.</p>\n<p>Phần dễ sai của cách đặt trailing stop trên MT5 là số nhập tại Custom. <strong>Lưu ý:</strong> Menu dùng point, không phải pip, nên EUR/USD báo 5 chữ số cần <strong>300 point</strong> để trailing 30 pip. Nhập “30” chỉ bằng <strong>3 pip</strong>, dễ bị dao động bình thường chạm tới.</p>\n<h3 id=\"trailing_stop_mt4_khac_mt5_o_dau\">Trailing Stop MT4 Khác MT5 Ở Đâu?</h3>\n<p>Với trailing stop MT4, trader vào cửa sổ Terminal, tab Trade, rồi chuột phải vị thế. Các khác biệt chính là:</p>\n<figure><div data-block=\"table\"><table><thead><tr><th data-align=\"left\">Tiêu chí</th><th data-align=\"left\">Trailing stop MT4</th><th data-align=\"left\">Trailing stop MT5</th></tr></thead><tbody><tr><td data-align=\"left\">Vị trí menu</td><td data-align=\"left\">Terminal, tab Trade</td><td data-align=\"left\">Toolbox, tab Trade</td></tr><tr><td data-align=\"left\">Gắn được cho</td><td data-align=\"left\">Vị thế đang mở</td><td data-align=\"left\">Vị thế và lệnh chờ</td></tr><tr><td data-align=\"left\">Mức có sẵn</td><td data-align=\"left\">15–50 point, bước 5, và Custom</td><td data-align=\"left\">Bước 5 point và Custom, hiện mức tối thiểu</td></tr><tr><td data-align=\"left\">Nhịp xử lý</td><td data-align=\"left\">Mỗi tick</td><td data-align=\"left\">Tối đa một lần mỗi 10 giây cho một vị thế</td></tr><tr><td data-align=\"left\">Nhiều vị thế cùng mã</td><td data-align=\"left\">Chỉ lệnh mở mới nhất</td><td data-align=\"left\">Xử lý lần lượt, ưu tiên lệnh mới nhất</td></tr></tbody></table>\n</div>\n</figure>\n<p>Tham khảo trực tiếp: <a href=\"https://www.metatrader4.com/en/trading-platform/help/positions/trailing\" target=\"_blank\" rel=\"noopener noreferrer\">trang Trailing Stop trong tài liệu MetaTrader 4</a>.</p>\n<p>Tài liệu về trailing stop MT4 cũng ghi sàn có thể tắt mục này trong menu, nên trader cần hỏi sàn nếu không thấy lệnh.</p>\n<h2 id=\"trailing_stop_co_can_bat_may_khong_vi_sao_can_vps\">Trailing Stop Có Cần Bật Máy Không? Vì Sao Cần VPS</h2>\n<figure><img width=\"1024\" height=\"576\" src=\"/assets/img/posts/uploads/2026/10/trailing-stop-can-bat-may-vps-1024x576.webp\" alt=\"Trailing stop là gì về nơi chạy: stop loss nằm trên máy chủ sàn, trailing stop chạy trong terminal MT4/MT5, tắt terminal thì ngừng dời SL, VPS giữ terminal chạy\" loading=\"lazy\" decoding=\"async\"><figcaption>Trailing Stop Có Cần Bật Máy Không? Vì Sao Cần VPS</figcaption></figure>\n<p><strong>Có, trailing stop cần terminal MT4/MT5 hoạt động liên tục</strong> để dời SL khi có kết nối và nhận báo giá. Máy ngủ, mất mạng hoặc Windows khởi động lại làm việc dời SL gián đoạn, nhất là khi trader giữ lệnh qua đêm.</p>\n<p>Để terminal hoạt động khi máy cá nhân tắt, trader có thể tìm hiểu <a href=\"/vi/vps-forex-la-gi-cach-dung-vps-mt5\">VPS forex là gì</a>.</p>\n<h3 id=\"trailing_stop_chay_trong_terminal_stop_loss_nam_tren_may_chu_san\">Trailing Stop Chạy Trong Terminal, Stop Loss Nằm Trên Máy Chủ Sàn</h3>\n<p>Khi terminal tắt, <strong>mức SL đã gửi lần cuối vẫn có thể khớp</strong>, nhưng quá trình tiếp tục dời mức đó ngừng lại.</p>\n<p>Tham khảo trực tiếp: <a href=\"https://www.metatrader5.com/en/terminal/help/trading/general_concept#trailing_stop\" target=\"_blank\" rel=\"noopener noreferrer\">mục Trailing Stop trong tài liệu MetaTrader 5</a>.</p>\n<figure><div data-block=\"table\"><table><thead><tr><th data-align=\"left\">Tiêu chí</th><th data-align=\"left\">Stop Loss / Take Profit</th><th data-align=\"left\">Trailing có sẵn MT4, MT5</th><th data-align=\"left\">Trailing bằng EA</th></tr></thead><tbody><tr><td data-align=\"left\">Nơi xử lý</td><td data-align=\"left\">Máy chủ sàn</td><td data-align=\"left\">Terminal của trader</td><td data-align=\"left\">EA trong terminal gửi SL mới</td></tr><tr><td data-align=\"left\">Tắt máy hoặc terminal</td><td data-align=\"left\">Vẫn có thể khớp</td><td data-align=\"left\">Ngừng dời, còn SL cuối</td><td data-align=\"left\">Ngừng dời</td></tr><tr><td data-align=\"left\">App điện thoại, Web Terminal</td><td data-align=\"left\">Đặt và sửa được</td><td data-align=\"left\">Không có lệnh này</td><td data-align=\"left\">Không chạy EA</td></tr><tr><td data-align=\"left\">MQL5 Virtual Hosting</td><td data-align=\"left\">Vẫn ở máy chủ sàn</td><td data-align=\"left\">Không chuyển theo</td><td data-align=\"left\">Chạy sau migration nếu không cần DLL</td></tr></tbody></table>\n</div>\n</figure>\n<blockquote><p>Stop Loss nằm trên máy chủ sàn, còn trailing stop có sẵn nằm trong terminal MT4/MT5. Tắt terminal thì SL đứng yên ở mức đã dời cuối cùng.</p>\n</blockquote>\n<h3 id=\"vps_nao_giu_duoc_trailing_stop_vps_windows_hay_mql5_virtual_hosting\">VPS Nào Giữ Được Trailing Stop: VPS Windows Hay MQL5 Virtual Hosting</h3>\n<ol><li><strong>VPS Windows thuê ngoài:</strong> Trader <a href=\"/vi/cai-mt5-tren-vps\">cài MT5 trên VPS</a>, đăng nhập và bật Trailing Stop ngay trong terminal trên VPS. Thiết lập trên laptop không tự chuyển sang VPS vì trailing lưu cục bộ. Khi rời máy chủ, dùng Remote Desktop Disconnect, không Shut down.</li><li><strong>MQL5 Virtual Hosting:</strong> <a href=\"https://www.metatrader5.com/en/terminal/help/virtual_hosting/virtual_hosting_migration\" target=\"_blank\" rel=\"noopener noreferrer\">Tài liệu Migration của MetaTrader 5</a> liệt kê tài khoản, chart, EA, indicator, Signal và cài đặt email được chuyển. Script không chuyển và DLL bị cấm. Theo danh mục migration và trả lời của moderator diễn đàn MQL5, terminal ảo không mang thiết lập này theo. <strong>Chưa có câu xác nhận trực tiếp trong trang help chính thức.</strong> Muốn tự dời SL, trader cần EA trailing rồi migrate.</li></ol>\n<p>VPS Windows thuê ngoài thường có chi phí khoảng 10–30 USD/tháng, tùy nhà cung cấp và cấu hình máy chủ. MQL5 Virtual Hosting tại ngày 16/10/2026 có giá 15 USD/tháng cho gói một tháng hoặc 10 USD/tháng với gói 12 tháng. Gói dùng thử 24 giờ tự chuyển sang trả phí khi hết hạn, nên trader cần kiểm tra điều kiện thanh toán trước khi kích hoạt. Một số sàn hỗ trợ VPS theo điều kiện riêng, được nêu trong bài <a href=\"/vi/vps-forex-mien-phi-dieu-kien-dang-ky\">VPS forex miễn phí từ sàn</a>.</p>\n<h2 id=\"chon_khoang_cach_trailing_stop_theo_point_atr_va_cau_truc_gia\">Chọn Khoảng Cách Trailing Stop Theo Point, ATR Và Cấu Trúc Giá</h2>\n<figure><img width=\"1024\" height=\"576\" src=\"/assets/img/posts/uploads/2026/10/chon-khoang-cach-trailing-stop-1024x576.webp\" alt=\"Trailing stop là gì khi chọn khoảng cách: point cố định, bội số ATR hoặc cấu trúc giá, số point bằng số pip nhân 10\" loading=\"lazy\" decoding=\"async\"><figcaption>Chọn Khoảng Cách Trailing Stop Theo Point, ATR Và Cấu Trúc Giá</figcaption></figure>\n<p>Đặt lệnh dừng lỗ động quá sát dễ bị nhịp hồi đóng lệnh, còn quá rộng sẽ trả lại nhiều lãi. BackComTrader không đưa ra một khoảng cách “chuẩn” vì biến động, spread và khung thời gian của trader khác nhau. Ba cách dưới đây là phương pháp kiểm tra, không phải tín hiệu giao dịch.</p>\n<h3 id=\"doi_pip_sang_point_va_kiem_tra_stops_level_truoc_khi_nhap\">Đổi Pip Sang Point Và Kiểm Tra Stops Level Trước Khi Nhập</h3>\n<p>Với cặp tiền báo 5 chữ số như EUR/USD hoặc 3 chữ số như USD/JPY, quy đổi phổ biến là:</p>\n<blockquote><p data-align=\"center\"><strong>Số point cần nhập = Số pip × 10</strong></p>\n</blockquote>\n<ul><li><strong>Cặp tiền 5 chữ số:</strong> Một point là 0,00001, nên 30 pip bằng <strong>300 point</strong>.</li><li><strong>Vàng XAU/USD:</strong> Nếu báo 2 chữ số, 500 point bằng <strong>5,00 USD/oz</strong>, tức khoảng <strong>50 USD</strong> với 0,10 lot và hợp đồng <strong>giả định</strong> 100 oz/lot. Nếu báo 3 chữ số, 500 point chỉ bằng <strong>0,50 USD/oz</strong>.</li><li><strong>Stops level:</strong> Chuột phải mã trong Market Watch, chọn Specification. Mức này giới hạn khoảng cách đặt SL, TP hoặc lệnh chờ. Đặt quá sát có thể báo “Invalid Stops”.</li></ul>\n<h3 id=\"point_co_dinh_boi_so_atr_hay_cau_truc_gia\">Point Cố Định, Bội Số ATR Hay Cấu Trúc Giá</h3>\n<ol><li><strong>Point cố định:</strong> Dùng trực tiếp menu có sẵn, dễ theo dõi. Khoảng cách không tự giãn khi biến động tăng.</li><li><strong>Bội số ATR:</strong> Lấy ATR trên khung giao dịch nhân hệ số rồi đổi ra point. ATR đo biên độ dao động, <strong>không báo hướng</strong>. Menu trailing có sẵn giữ nguyên số point đã nhập, nên muốn bám ATR mới phải sửa tay hoặc dùng EA.</li><li><strong>Cấu trúc giá:</strong> Đặt SL dưới đáy gần nhất với lệnh mua hoặc trên đỉnh gần nhất với lệnh bán. Menu có sẵn không nhận diện các mốc này, nên cần dời tay hoặc dùng EA.</li></ol>\n<p>Khối lượng lệnh vẫn phải tính từ SL ban đầu, không phải khoảng trailing. Bài <a href=\"/vi/quan-ly-von-forex-va-cach-tinh-lot\">quy tắc 1% và cách tính lot</a> giải thích cách giới hạn rủi ro trước khi lệnh có lãi.</p>\n<h2 id=\"trailing_stop_bang_ea_va_luu_y_voi_tai_khoan_quy\">Trailing Stop Bằng EA Và Lưu Ý Với Tài Khoản Quỹ</h2>\n<p>Menu tích hợp chỉ giữ SL cách giá một số point cố định.</p>\n<h3 id=\"khi_nao_can_ea_trailing_thay_cho_menu_co_san\">Khi Nào Cần EA Trailing Thay Cho Menu Có Sẵn</h3>\n<p>EA phù hợp khi trader cần các quy tắc dời SL sau:</p>\n<ul><li><strong>Theo chỉ báo:</strong> Thư viện MQL5 có CTrailingFixedPips, CTrailingMA và CTrailingPSAR cho mức cố định, Moving Average và Parabolic SAR, còn MQL5 Wizard có bước Trailing.</li><li><strong>Chạy trên MQL5 VPS:</strong> EA trailing có thể migrate lên terminal ảo nếu không dùng DLL.</li><li><strong>Sửa SL trên máy chủ:</strong> EA gửi yêu cầu sửa SL/TP, nhưng vẫn cần terminal hoặc VPS chạy để gửi mức mới.</li><li><strong>Kiểm soát yêu cầu:</strong> EA sửa SL quá dày tạo nhiều server message, còn EA cần DLL không chạy trên MQL5 VPS.</li></ul>\n<p>Phần cài EA, Algo Trading và backtest có trong bài <a href=\"/vi/ea-forex-la-gi-robot-giao-dich\">EA forex là gì</a>.</p>\n<h3 id=\"tai_khoan_quy_cong_cu_doi_stop_loss_co_the_bi_tinh_la_ea\">Tài Khoản Quỹ: Công Cụ Dời Stop Loss Có Thể Bị Tính Là EA</h3>\n<p>Các điều khoản FundedNext công bố trong tháng 9/2026 cho thấy trader cần xét cả công cụ chỉ sửa SL:</p>\n<ul><li><strong>Từ 50.000 USD:</strong> Quỹ yêu cầu giao dịch hoàn toàn thủ công và xếp công cụ chỉ sửa SL, TP hoặc khối lượng vào nhóm EA. Tài khoản nhỏ hơn dùng EA trên MT4/MT5 cần add-on EA hoặc VPS &amp; EA.</li><li><strong>Hoạt động dày đặc:</strong> Quỹ tính hyperactivity khi đạt 200 giao dịch hoặc <strong>2.000 server message/ngày</strong>, kể cả sửa Stop Loss. Chạm ngưỡng lần thứ ba sau các cảnh báo có thể khiến tài khoản bị breach.</li><li><strong>Trailing tích hợp:</strong> Quỹ có coi tính năng sẵn trong terminal là công cụ tự động bị cấm hay không hiện <strong>chưa xác minh</strong>. Trader nên hỏi hỗ trợ và lưu câu trả lời.</li><li><strong>Số lần sửa lý thuyết:</strong> MT5 xử lý tối đa một lần mỗi 10 giây cho một vị thế, tức 360 lần/giờ. Thực tế thường thấp hơn vì SL chỉ dời khi lệnh có thêm lãi.</li></ul>\n<p>Trader cần đọc <a href=\"/vi/trade-quy-bang-ea-quy-cho-phep\">quy định EA của các quỹ</a> và rule IP, thiết bị trước khi dùng VPS. “Trailing drawdown” là sàn lỗ tài khoản tăng theo đỉnh số dư hoặc vốn, khác mức dừng của một lệnh. Bài <a href=\"/vi/quan-ly-rui-ro-trade-quy\">trailing drawdown của quỹ</a> giải thích thêm cách giới hạn này ảnh hưởng đến tài khoản quỹ.</p>\n<h2 id=\"cau_hoi_thuong_gap_ve_trailing_stop\">Câu Hỏi Thường Gặp Về Trailing Stop</h2>\n<div data-block=\"faq\"><details open><summary><h3 id=\"co_cach_dat_trailing_stop_tren_dien_thoai_khong\">Có Cách Đặt Trailing Stop Trên Điện Thoại Không?</h3>\n</summary><div data-role=\"answer\"><p><strong>Không có với trailing tích hợp:</strong> <a href=\"https://global.vantagehelpcenter.com/hc/en-us/articles/11494566830735-How-to-set-up-and-manage-trailing-stops\" target=\"_blank\" rel=\"noopener noreferrer\">Hướng dẫn trailing stop của Vantage Help Center</a> xác nhận tính năng chỉ có trên MT4/MT5 desktop. Vì vậy, cách đặt trailing stop trên điện thoại bằng app không thực hiện được. Trader có thể bật trên máy tính hoặc VPS, rồi dùng app theo dõi mức SL trên máy chủ và sửa tay khi cần.</p>\n</div>\n</details>\n<details><summary><h3 id=\"vi_sao_da_bat_trailing_stop_ma_stop_loss_chua_doi\">Vì Sao Đã Bật Trailing Stop Mà Stop Loss Chưa Dời?</h3>\n</summary><div data-role=\"answer\"><p><strong>Thường vì lệnh chưa lãi đủ khoảng cách:</strong> Mức 300 point trên cặp tiền báo 5 chữ số cần khoảng 30 pip lãi trước lần dời đầu. Terminal tắt, mất kết nối hoặc MT5 đang chờ nhịp xử lý 10 giây cũng khiến SL chưa đổi. Trader nên kiểm tra Journal để xác định lần sửa gần nhất.</p>\n</div>\n</details>\n<details><summary><h3 id=\"nen_dat_trailing_stop_bao_nhieu_point\">Nên Đặt Trailing Stop Bao Nhiêu Point?</h3>\n</summary><div data-role=\"answer\"><p><strong>Không có mức chung:</strong> Khoảng cách cần đáp ứng Stops level, đồng thời chừa chỗ cho spread và dao động thông thường của chiến lược. Trader có thể tham khảo ATR trên khung giao dịch và đổi pip sang point theo Digits của mã. Nên thử vài mức trên demo, so kết quả sau phí rồi mới dùng tiền thật.</p>\n</div>\n</details>\n<details><summary><h3 id=\"mo_lai_mt5_sau_khi_tat_thi_trailing_stop_co_tu_chay_tiep_khong\">Mở Lại MT5 Sau Khi Tắt Thì Trailing Stop Có Tự Chạy Tiếp Không?</h3>\n</summary><div data-role=\"answer\"><p><strong>Chưa xác minh</strong> việc thiết lập trailing tự khôi phục nhất quán khi terminal mở lại. Trong lúc terminal tắt, SL đứng yên ở mức cuối đã gửi lên máy chủ. Sau khi mở MT4/MT5, trader nên chuột phải từng vị thế để kiểm tra mức Trailing Stop đang được đánh dấu, rồi xem Journal khi giá tiếp tục đi theo hướng có lợi.</p>\n</div>\n</details>\n<details><summary><h3 id=\"trailing_stop_tren_mt4_mt5_co_giong_lenh_trailing_stop_ben_chung_khoan_khong\">Trailing Stop Trên MT4, MT5 Có Giống Lệnh Trailing Stop Bên Chứng Khoán Không?</h3>\n</summary><div data-role=\"answer\"><p><strong>Không hoàn toàn giống nhau:</strong> Cả hai đều dời mức dừng khi giá đi có lợi, nhưng tính năng trong bài chạy tại terminal MT4/MT5 dành cho forex và CFD. Lệnh trên hệ thống công ty chứng khoán chịu quy định xử lý riêng, có thể khác về nơi lưu và điều kiện kích hoạt. Vì vậy, trader nên đọc tài liệu của chính nơi đặt lệnh để biết mức dừng được xử lý ra sao.</p>\n</div>\n</details>\n</div>\n<h2 id=\"ket_luan\">Kết Luận</h2>\n<p>Hiểu trailing stop là gì giúp trader dùng nó như một lệnh dừng lỗ động có điều kiện. Trader nên đặt SL ban đầu theo mức rủi ro đã tính, đổi đúng pip sang point, áp dụng cách cài trailing stop trên MT5 hoặc MT4 desktop và xem Journal. Nếu cần chạy khi máy cá nhân tắt, hãy bật trailing ngay trên VPS Windows hoặc migrate EA trailing lên MQL5 VPS.</p>\n<blockquote><p><strong>Disclaimer:</strong> Nội dung được BackComTrader tổng hợp để cung cấp thông tin tham khảo, không phải lời khuyên đầu tư hay khuyến nghị giao dịch. Trailing stop không loại bỏ rủi ro thua lỗ: lệnh có thể khớp kém hơn mức SL khi giá biến động mạnh hoặc nhảy khoảng. Mọi ví dụ số đều là giả định minh họa.</p>\n</blockquote>\n<aside data-block=\"top-brokers\" aria-label=\"Top sàn Forex uy tín 2026\"><p data-role=\"badge\">★ Đề xuất</p>\n<p data-role=\"title\">Top sàn Forex uy tín 2026</p>\n<ul><li><a href=\"https://go.backcom.io/exness\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/01/exness.webp\" alt=\"Exness\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Exness</strong><span data-role=\"rating\">4.9</span><span data-role=\"label\">100% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://go.backcom.io/xm\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/12/xm.webp\" alt=\"XM\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>XM</strong><span data-role=\"rating\">4.8</span><span data-role=\"label\">90% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://go.backcom.io/hfm\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/05/hfm.webp\" alt=\"HFM\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>HFM</strong><span data-role=\"rating\">4.7</span><span data-role=\"label\">100% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://go.backcom.io/vantage\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/03/idQAXq_VIl_logos.webp\" alt=\"Vantage\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Vantage</strong><span data-role=\"rating\">4.6</span><span data-role=\"label\">100% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://ic.com/?camp=95095\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/08/ICMarkets.webp\" alt=\"IC Markets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>IC Markets</strong><span data-role=\"rating\">4.6</span><span data-role=\"label\">Hoàn phí $4 / lot</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://vtm.pro/la5-com/vi/0kpZyuRX\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/04/vtmarkets.webp\" alt=\"VTMarkets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>VTMarkets</strong><span data-role=\"rating\">4.5</span><span data-role=\"label\">100% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://go.backcom.io/ecmarkets\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/04/ec-markets.webp\" alt=\"ECMarkets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>ECMarkets</strong><span data-role=\"rating\">4.4</span><span data-role=\"label\">100% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://ultgo.com/la-com/ENGLISH/BX0KiiF3\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/12/ultima.webp\" alt=\"Ultima\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Ultima</strong><span data-role=\"rating\">4.4</span><span data-role=\"label\">100% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li></ul>\n</aside>",
+ "faq": [
+  {
+   "q": "Có Cách Đặt Trailing Stop Trên Điện Thoại Không?",
+   "a": "Không có với trailing tích hợp: Hướng dẫn trailing stop của Vantage Help Center xác nhận tính năng chỉ có trên MT4/MT5 desktop. Vì vậy, cách đặt trailing stop trên điện thoại bằng app không thực hiện được. Trader có thể bật trên máy tính hoặc VPS, rồi dùng app theo dõi mức SL trên máy chủ và sửa tay khi cần."
+  },
+  {
+   "q": "Vì Sao Đã Bật Trailing Stop Mà Stop Loss Chưa Dời?",
+   "a": "Thường vì lệnh chưa lãi đủ khoảng cách: Mức 300 point trên cặp tiền báo 5 chữ số cần khoảng 30 pip lãi trước lần dời đầu. Terminal tắt, mất kết nối hoặc MT5 đang chờ nhịp xử lý 10 giây cũng khiến SL chưa đổi. Trader nên kiểm tra Journal để xác định lần sửa gần nhất."
+  },
+  {
+   "q": "Nên Đặt Trailing Stop Bao Nhiêu Point?",
+   "a": "Không có mức chung: Khoảng cách cần đáp ứng Stops level, đồng thời chừa chỗ cho spread và dao động thông thường của chiến lược. Trader có thể tham khảo ATR trên khung giao dịch và đổi pip sang point theo Digits của mã. Nên thử vài mức trên demo, so kết quả sau phí rồi mới dùng tiền thật."
+  },
+  {
+   "q": "Mở Lại MT5 Sau Khi Tắt Thì Trailing Stop Có Tự Chạy Tiếp Không?",
+   "a": "Chưa xác minh việc thiết lập trailing tự khôi phục nhất quán khi terminal mở lại. Trong lúc terminal tắt, SL đứng yên ở mức cuối đã gửi lên máy chủ. Sau khi mở MT4/MT5, trader nên chuột phải từng vị thế để kiểm tra mức Trailing Stop đang được đánh dấu, rồi xem Journal khi giá tiếp tục đi theo hướng có lợi."
+  },
+  {
+   "q": "Trailing Stop Trên MT4, MT5 Có Giống Lệnh Trailing Stop Bên Chứng Khoán Không?",
+   "a": "Không hoàn toàn giống nhau: Cả hai đều dời mức dừng khi giá đi có lợi, nhưng tính năng trong bài chạy tại terminal MT4/MT5 dành cho forex và CFD. Lệnh trên hệ thống công ty chứng khoán chịu quy định xử lý riêng, có thể khác về nơi lưu và điều kiện kích hoạt. Vì vậy, trader nên đọc tài liệu của chính nơi đặt lệnh để biết mức dừng được xử lý ra sao."
+  }
+ ],
+ "related": [
+  "drawdown-la-gi-cach-tinh-drawdown",
+  "stop-loss-la-gi-cach-dat-cat-lo",
+  "nhat-ky-giao-dich-trading-journal"
+ ],
+ "alternates": {
+  "vi": "/vi/trailing-stop-la-gi-cach-cai-mt5",
+  "en": "/en/what-is-a-trailing-stop-mt5"
+ },
+ "blocks": [
+  "faq",
+  "table",
+  "top-brokers"
+ ],
+ "source": "https://backcom.io/vi/trailing-stop-la-gi-cach-cai-mt5",
+ "listReadingMinutes": 13,
+ "images": [
+  "/assets/img/posts/uploads/2026/10/trailing-stop-khac-stop-loss-co-dinh-1024x576.webp",
+  "/assets/img/posts/uploads/2026/10/cach-cai-trailing-stop-tren-mt5-3-buoc-1024x576.webp",
+  "/assets/img/posts/uploads/2026/10/trailing-stop-can-bat-may-vps-1024x576.webp",
+  "/assets/img/posts/uploads/2026/10/chon-khoang-cach-trailing-stop-1024x576.webp",
+  "/assets/img/posts/uploads/2026/01/exness.webp",
+  "/assets/img/posts/uploads/2025/12/xm.webp",
+  "/assets/img/posts/uploads/2025/05/hfm.webp",
+  "/assets/img/posts/uploads/2026/03/idQAXq_VIl_logos.webp",
+  "/assets/img/posts/uploads/2026/08/ICMarkets.webp",
+  "/assets/img/posts/uploads/2026/04/vtmarkets.webp",
+  "/assets/img/posts/uploads/2026/04/ec-markets.webp",
+  "/assets/img/posts/uploads/2025/12/ultima.webp"
+ ],
+ "rating": {
+  "score": 0,
+  "count": 0
+ }
+}

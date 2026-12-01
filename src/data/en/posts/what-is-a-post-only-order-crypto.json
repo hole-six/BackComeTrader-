@@ -1,0 +1,180 @@
+{
+ "slug": "what-is-a-post-only-order-crypto",
+ "lang": "en",
+ "url": "/en/what-is-a-post-only-order-crypto",
+ "title": "What Is A Post Only Order In Crypto: Maker Fees And When To Use It",
+ "seoTitle": "What Is A Post Only Order? Maker Fees Explained",
+ "description": "What is a post only order? It rests on the book as a maker or is rejected. See post only vs limit order, maker fee maths and rejection causes.",
+ "excerpt": "A post-only order is a limit order that must rest on the order book as a maker, and…",
+ "category": "knowledge",
+ "categoryName": "Trading Basics",
+ "categories": [
+  "knowledge",
+  "crypto"
+ ],
+ "tags": [
+  "Crypto"
+ ],
+ "author": "backcom",
+ "reviewer": "jack",
+ "published": "2026-11-23",
+ "updated": "2026-11-23",
+ "publishedAt": "2026-11-23T00:00:00+00:00",
+ "updatedAt": "2026-11-23T09:18:38+00:00",
+ "readingMinutes": 11,
+ "cover": "/assets/img/posts/media/2026/11/post-only-order-crypto-thumbnail.webp",
+ "coverAlt": "What is a post-only order in crypto: a glowing glass order book with one resting limit order on a polished black floor",
+ "coverCard": "/assets/img/posts/media/2026/11/post-only-order-crypto-thumbnail-card.webp",
+ "summaryLabel": "Summary",
+ "summary": "A post-only order is a limit order that must rest on the order book as a maker; if it would fill at once as a taker, the exchange rejects or cancels it. It guarantees the maker fee or no trade at all, so it suits patient entries and exits but is refused whenever its price would cross the other side of the book.",
+ "toc": [
+  {
+   "id": "what_is_a_post_only_order_in_crypto",
+   "text": "What Is A Post Only Order In Crypto?",
+   "level": 2
+  },
+  {
+   "id": "post_only_order_meaning_in_one_sentence",
+   "text": "Post Only Order Meaning In One Sentence",
+   "level": 3
+  },
+  {
+   "id": "how_does_a_post-only_order_work",
+   "text": "How Does A Post-Only Order Work?",
+   "level": 2
+  },
+  {
+   "id": "what_happens_if_the_market_moves_while_the_order_is_in_flight",
+   "text": "What Happens If The Market Moves While The Order Is In Flight?",
+   "level": 3
+  },
+  {
+   "id": "post_only_vs_limit_order_what_is_the_difference",
+   "text": "Post Only Vs Limit Order: What Is The Difference?",
+   "level": 2
+  },
+  {
+   "id": "what_is_the_post_only_maker_fee_advantage",
+   "text": "What Is The Post Only Maker Fee Advantage?",
+   "level": 2
+  },
+  {
+   "id": "post_only_maker_fee_example_with_hypothetical_rates",
+   "text": "Post Only Maker Fee Example With Hypothetical Rates",
+   "level": 3
+  },
+  {
+   "id": "does_post-only_always_save_money",
+   "text": "Does Post-Only Always Save Money?",
+   "level": 3
+  },
+  {
+   "id": "what_does_post_only_rejected_mean_and_why_does_it_happen",
+   "text": "What Does Post Only Rejected Mean, And Why Does It Happen?",
+   "level": 2
+  },
+  {
+   "id": "what_to_do_after_a_post-only_rejection",
+   "text": "What To Do After A Post-Only Rejection",
+   "level": 3
+  },
+  {
+   "id": "does_a_rejected_post-only_order_cost_a_fee",
+   "text": "Does A Rejected Post-Only Order Cost A Fee?",
+   "level": 3
+  },
+  {
+   "id": "when_should_you_use_a_post-only_order",
+   "text": "When Should You Use A Post-Only Order?",
+   "level": 2
+  },
+  {
+   "id": "when_should_you_avoid_it",
+   "text": "When Should You Avoid It?",
+   "level": 3
+  },
+  {
+   "id": "how_do_you_place_a_post-only_order_step_by_step",
+   "text": "How Do You Place A Post-Only Order Step By Step?",
+   "level": 2
+  },
+  {
+   "id": "frequently_asked_questions_faq_about_post-only_orders",
+   "text": "Frequently Asked Questions (FAQ) About Post-Only Orders",
+   "level": 2
+  },
+  {
+   "id": "is_a_post-only_order_the_same_as_a_limit_order",
+   "text": "Is A Post-Only Order The Same As A Limit Order?",
+   "level": 3
+  },
+  {
+   "id": "will_a_post-only_order_always_get_filled",
+   "text": "Will A Post-Only Order Always Get Filled?",
+   "level": 3
+  },
+  {
+   "id": "does_a_post-only_order_guarantee_a_lower_fee",
+   "text": "Does A Post-Only Order Guarantee A Lower Fee?",
+   "level": 3
+  },
+  {
+   "id": "can_i_use_post-only_on_a_stop_or_market_order",
+   "text": "Can I Use Post-Only On A Stop Or Market Order?",
+   "level": 3
+  },
+  {
+   "id": "conclusion_use_post-only_when_you_can_afford_to_wait",
+   "text": "Conclusion: Use Post-Only When You Can Afford To Wait",
+   "level": 2
+  }
+ ],
+ "html": "<p><strong>What is a post only order?</strong> It is a limit order with one extra rule: it must rest on the order book as a <strong>maker</strong>, and if it would fill immediately as a <strong>taker</strong>, the exchange rejects or cancels it instead, so you never pay taker fees by accident but also never get filled instantly. In this article, BackComTrader explains the meaning, how it differs from a normal limit order, the fee maths, why orders get rejected and when the setting is worth using.</p>\n<h2 id=\"what_is_a_post_only_order_in_crypto\">What Is A Post Only Order In Crypto?</h2>\n<figure><img src=\"/assets/img/posts/media/2026/11/what-is-a-post-only-order-in-crypto.webp\" alt=\"What is a post only order in crypto: a limit order resting on the book as a maker while a crossing order is bounced back and rejected\" width=\"1920\" height=\"1080\" loading=\"lazy\" decoding=\"async\"><figcaption>What Is A Post Only Order In Crypto?</figcaption></figure>\n<p>A <strong>post-only order</strong> is a limit order that is only allowed to <strong>add liquidity</strong> to the order book. \"Post\" means the order is posted to the book and waits there, while \"Only\" means that is the sole thing it may do, so if the price you set crosses the opposite side of the book, the order would trade at once, the exchange refuses it.</p>\n<p>Exchanges describe this in their own terms:</p>\n<ul><li><strong>Binance spot</strong> calls it LIMIT_MAKER: \"a LIMIT order that will be rejected if the order immediately matches and trades as a taker\", also known as a post-only order. See the <a href=\"https://developers.binance.com/docs/binance-spot-api-docs/rest-api/trading-endpoints\">Binance Spot API trading endpoints</a>.</li><li><strong>Bybit</strong> offers PostOnly as a time-in-force option: if the order would be filled immediately when submitted, it is cancelled. See the <a href=\"https://bybit-exchange.github.io/docs/v5/order/create-order\">Bybit V5 create order documentation</a>.</li></ul>\n<p>The wording differs (\"rejected\" or \"cancelled\"), but the result is the same, which is <strong>no taker fill</strong>, and because terminology and settings vary by platform you should read the order ticket on the exchange you use.</p>\n<h3 id=\"post_only_order_meaning_in_one_sentence\">Post Only Order Meaning In One Sentence</h3>\n<p><strong>A post-only order guarantees you are the maker or you do not trade</strong>, and that guarantee is the whole reason the option exists.</p>\n<h2 id=\"how_does_a_post-only_order_work\">How Does A Post-Only Order Work?</h2>\n<figure><img src=\"/assets/img/posts/media/2026/11/how-does-a-post-only-order-work-2.webp\" alt=\"Post-only order check against the best bid of 99,990 and best ask of 100,000: a buy at 99,990 rests on the book, a buy at 100,000 is rejected\" width=\"1920\" height=\"1080\" loading=\"lazy\" decoding=\"async\"><figcaption>How Does A Post-Only Order Work?</figcaption></figure>\n<p>A post-only order works by checking your price against the <strong>current best bid and ask</strong> at the moment it arrives. If it can rest, it is placed in the queue. If it would match, it is turned away.</p>\n<p>Take a BTC/USDT book where the best bid is 99,990 and the best ask is 100,000 (hypothetical numbers):</p>\n<div data-block=\"table\"><table><thead><tr><th>Your order</th><th>Price vs book</th><th>What happens</th></tr></thead><tbody><tr><td>Post-only buy at 99,990</td><td>Equals the best bid</td><td>Rests in the book as a maker</td></tr><tr><td>Post-only buy at 99,980</td><td>Below the best bid</td><td>Rests one level below the best bid as a maker</td></tr><tr><td>Post-only buy at 100,000</td><td>Equals the best ask</td><td>Would match instantly, so it is rejected</td></tr><tr><td>Post-only sell at 100,010</td><td>Above the best ask</td><td>Rests in the book as a maker</td></tr><tr><td>Post-only sell at 99,990</td><td>Equals the best bid</td><td>Would match instantly, so it is rejected</td></tr></tbody></table>\n</div>\n<p><strong>Hypothetical book for illustration, not a live quote.</strong></p>\n<p>Once the order rests, it behaves like any limit order: it fills when a counterparty trades against it, stays open until you cancel it, and loses queue priority if you change the price. If you want the background on limit, market and stop orders, read <a href=\"/en/crypto-order-types-explained\">crypto order types explained</a>.</p>\n<h3 id=\"what_happens_if_the_market_moves_while_the_order_is_in_flight\">What Happens If The Market Moves While The Order Is In Flight?</h3>\n<p>Prices change in milliseconds, and Bybit's documentation notes that if the matching system cannot enter the order into the book because the market price changed, the order is cancelled, so a post-only order can be valid when you click and rejected when it reaches the engine, which is normal behaviour in a fast market.</p>\n<h2 id=\"post_only_vs_limit_order_what_is_the_difference\">Post Only Vs Limit Order: What Is The Difference?</h2>\n<p><strong>Post only vs limit order</strong> comes down to one question: what happens when your price is aggressive enough to trade immediately? A plain limit order trades at the better price available and pays the <strong>taker fee</strong> on that part. A post-only order refuses to trade and is rejected.</p>\n<div data-block=\"table\"><table><thead><tr><th>Feature</th><th>Standard limit order</th><th>Post-only order</th></tr></thead><tbody><tr><td>Can fill immediately</td><td>Yes, if the price crosses the book</td><td>No, it is rejected instead</td></tr><tr><td>Fee class when it rests</td><td>Maker</td><td>Maker</td></tr><tr><td>Fee class if it would cross</td><td>Taker</td><td>No trade, so no taker fee</td></tr><tr><td>Certainty of a fill</td><td>Higher</td><td>Lower</td></tr><tr><td>Certainty of the fee class</td><td>Not guaranteed</td><td>Guaranteed maker</td></tr></tbody></table>\n</div>\n<p>The trade-off is simple, because the standard limit order protects your <strong>fill</strong> while the post-only order protects your <strong>fee class</strong>. If you want the fill at almost any cost, use a market order or a regular limit order. If you want the cheaper fee and can wait, use post-only.</p>\n<p>Some platforms call the same setting \"maker-only\" or \"maker-or-cancel\". In the documentation cited here, Binance spot rejects the order and Bybit cancels it, and neither changes your price, so you have to place the order again yourself.</p>\n<h2 id=\"what_is_the_post_only_maker_fee_advantage\">What Is The Post Only Maker Fee Advantage?</h2>\n<figure><img src=\"/assets/img/posts/media/2026/11/post-only-maker-fee-advantage.webp\" alt=\"Post only maker fee example on 10,000 USDT: maker 0.02% costs 2 USDT and taker 0.05% costs 5 USDT, a round trip of 4 versus 10 USDT\" width=\"1920\" height=\"1080\" loading=\"lazy\" decoding=\"async\"><figcaption>What Is The Post Only Maker Fee Advantage?</figcaption></figure>\n<p>The <strong>post only maker fee</strong> advantage is that your trade, if it happens, is charged the lower <strong>maker rate</strong> instead of the taker rate. On most venues the maker rate is lower than the taker rate. The exact numbers depend on the exchange, the product and your tier, so look at your own fee schedule. For the mechanics, see <a href=\"/en/maker-vs-taker-fees-crypto\">maker vs taker fees in crypto</a>.</p>\n<h3 id=\"post_only_maker_fee_example_with_hypothetical_rates\">Post Only Maker Fee Example With Hypothetical Rates</h3>\n<p>The numbers below are <strong>illustrative</strong>, not any exchange's live fees. Assume a futures account with a 0.02% maker fee and a 0.05% taker fee, trading a position worth 10,000 USDT notional.</p>\n<blockquote><p><strong>Fee = Notional Value × Fee Rate</strong></p>\n</blockquote>\n<div data-block=\"table\"><table><thead><tr><th>Action</th><th>Rate</th><th>Fee on 10,000 USDT</th></tr></thead><tbody><tr><td>Entry as maker (post-only)</td><td>0.02%</td><td>2.00 USDT</td></tr><tr><td>Entry as taker (market order)</td><td>0.05%</td><td>5.00 USDT</td></tr><tr><td>Exit as maker</td><td>0.02%</td><td>2.00 USDT</td></tr><tr><td>Exit as taker</td><td>0.05%</td><td>5.00 USDT</td></tr></tbody></table>\n</div>\n<p>A full round trip as a maker on both sides costs <strong>4 USDT</strong>, while as a taker on both sides it costs <strong>10 USDT</strong>, and the 6 USDT difference is 0.06% of the position. That sounds small, yet a trader who makes 20 round trips a week on the same size would save roughly 120 USDT in a week.</p>\n<p><strong>Illustrative figures only. Check your exchange's current fee schedule before relying on any rate.</strong></p>\n<p>For a fuller walk-through of costs, use <a href=\"/en/calculate-crypto-futures-trading-fees\">how to calculate crypto futures trading fees</a>.</p>\n<h3 id=\"does_post-only_always_save_money\">Does Post-Only Always Save Money?</h3>\n<p>No. <strong>Saving a fee is not the same as saving money.</strong> If you wait for a maker fill and the price runs away, you may miss a move worth far more than the fee gap. A 0.03% fee saving is irrelevant if the trade you wanted would have gained 1%. Post-only is a tool for <strong>cost control</strong> and does not make your entries any better.</p>\n<h2 id=\"what_does_post_only_rejected_mean_and_why_does_it_happen\">What Does Post Only Rejected Mean, And Why Does It Happen?</h2>\n<p>A <strong>post only rejected</strong> message means your order would have traded immediately, so the exchange refused it to protect the maker guarantee, which is the system working as designed. The usual causes are these:</p>\n<ul><li><strong>Your price crosses the book.</strong> A buy at or above the best ask, or a sell at or below the best bid, matches instantly.</li><li><strong>The market moved after you clicked.</strong> A fast tick can push the book through your price before the order arrives.</li><li><strong>The book is thin.</strong> In a low-liquidity market, the spread jumps around and a \"safe\" price becomes aggressive within a second. Read <a href=\"/en/what-is-liquidity-in-crypto-slippage-fees\">what liquidity means for slippage and fees</a> for why.</li><li><strong>You used a market order with post-only.</strong> Bybit's list of reject reasons includes the code EC_MarketOrderCannotBePostOnly, because a market order is by definition a taker.</li></ul>\n<p>Rejection reasons are named differently on each exchange. In Bybit's enumerations, one reason is described as \"your post only order would have executed as a taker, and so was rejected.\" See the <a href=\"https://bybit-exchange.github.io/docs/v5/enum#timeinforce\">Bybit V5 enumerations</a>.</p>\n<h3 id=\"what_to_do_after_a_post-only_rejection\">What To Do After A Post-Only Rejection</h3>\n<ol><li><strong>Refresh the book.</strong> Look at the current best bid and ask.</li><li><strong>Move the price away from the touch.</strong> For a buy, place it at or below the best bid. For a sell, at or above the best ask.</li><li><strong>Decide whether you still want the maker fee.</strong> If the fill matters more, switch to a standard limit or market order and accept the taker fee.</li></ol>\n<h3 id=\"does_a_rejected_post-only_order_cost_a_fee\">Does A Rejected Post-Only Order Cost A Fee?</h3>\n<p>A rejected order does not trade, so no trade fee arises, and Binance's futures help page confirms that a rejected post-only order is not recorded in the order history. See <a href=\"https://www.binance.com/en/support/faq/detail/360039707291\">Summary of Failed Orders in Binance Futures</a> (updated 9 November 2026). Since a rejected order never executes, there is no trade for a trading fee to apply to, and any other per-order charges would appear in your exchange's fee schedule.</p>\n<p>There is a different kind of cost for automated traders: <strong>rate limits</strong>. Kraken states that rejected post-only orders are initially accepted and then automatically cancelled, which incurs 1 point for placing and 8 points for the cancellation, 9 in total. See <a href=\"https://support.kraken.com/articles/360045239571-trading-rate-limits\">Kraken trading rate limits</a> (updated 29 October 2026). A bot that keeps sending post-only orders at an aggressive price can burn through its allowance quickly.</p>\n<h2 id=\"when_should_you_use_a_post-only_order\">When Should You Use A Post-Only Order?</h2>\n<figure><img src=\"/assets/img/posts/media/2026/11/when-to-use-a-post-only-order-2.webp\" alt=\"Balance scale weighing fee cost against fill certainty: use a post-only order when you can wait, avoid it when you must exit\" width=\"1920\" height=\"1080\" loading=\"lazy\" decoding=\"async\"><figcaption>When Should You Use A Post-Only Order?</figcaption></figure>\n<p>Use a post-only order when <strong>the fee class matters more than speed</strong>, and these are the situations where it fits best:</p>\n<ul><li><strong>Patient entries.</strong> You want to buy a dip at a chosen level and are happy to wait.</li><li><strong>Scaling into or out of a position.</strong> A ladder of resting orders at several prices, each paying the maker rate.</li><li><strong>Frequent, high-volume trading.</strong> Small fee differences add up when you place many orders.</li><li><strong>Taking profit at a target.</strong> A resting sell above the market is naturally a maker order. For setups, see <a href=\"/en/crypto-take-profit-order-guide\">crypto take profit orders</a>.</li><li><strong>Avoiding accidental market-taking.</strong> On a fast-moving screen, it stops a fat-finger price from crossing the book.</li></ul>\n<h3 id=\"when_should_you_avoid_it\">When Should You Avoid It?</h3>\n<p>Avoid post-only in the situations below, where <strong>getting filled is the priority</strong>:</p>\n<ul><li><strong>Stop-loss exits.</strong> If you must get out, a rejected order leaves you in the trade. Use a stop that triggers a market or limit order instead. See <a href=\"/en/crypto-stop-loss-explained\">crypto stop loss explained</a> and <a href=\"/en/trailing-stop-order-crypto-explained\">trailing stop orders in crypto</a>.</li><li><strong>Fast breakouts.</strong> The price may never come back to your resting level.</li><li><strong>Liquidation risk.</strong> If margin is shrinking, speed matters more than a fee discount.</li><li><strong>Closing size in thin markets.</strong> A rejection loop wastes seconds you do not have.</li></ul>\n<p>A related point: a post-only order does not remove <strong>slippage</strong> risk on your exit if you later have to switch to a market order. The two ideas work together. Read <a href=\"/en/what-is-slippage-in-crypto\">what slippage is in crypto</a> to see how the cost of immediacy shows up.</p>\n<h2 id=\"how_do_you_place_a_post-only_order_step_by_step\">How Do You Place A Post-Only Order Step By Step?</h2>\n<p>The layout differs by exchange, but the steps are nearly always the same, so use the list below as a general guide.</p>\n<ol><li><strong>Choose Limit as the order type.</strong> Post-only is not available on market orders.</li><li><strong>Enter your price and size.</strong> Set the price on the correct side of the book: below the best ask for a buy, above the best bid for a sell.</li><li><strong>Tick Post Only.</strong> On many platforms it is a checkbox under the price field, or an option in the time-in-force menu.</li><li><strong>Review the fee class.</strong> Some tickets show an estimated maker fee.</li><li><strong>Submit and check the status.</strong> It should show as open. If it shows rejected or cancelled, adjust the price and retry.</li></ol>\n<p>On API platforms the setting is a parameter: timeInForce: PostOnly on Bybit, or the LIMIT_MAKER order type on Binance spot. Test with a small size first so that you learn how your exchange labels rejections before you trade larger.</p>\n<h2 id=\"frequently_asked_questions_faq_about_post-only_orders\">Frequently Asked Questions (FAQ) About Post-Only Orders</h2>\n<div data-block=\"faq\"><details open><summary><h3 id=\"is_a_post-only_order_the_same_as_a_limit_order\">Is A Post-Only Order The Same As A Limit Order?</h3>\n</summary><div data-role=\"answer\"><p>Not quite, because a post-only order is a limit order with an added condition: it must rest on the book as a maker, whereas a standard limit order can fill immediately if its price crosses the book and a post-only order is rejected in that case.</p>\n</div>\n</details>\n<details><summary><h3 id=\"will_a_post-only_order_always_get_filled\">Will A Post-Only Order Always Get Filled?</h3>\n</summary><div data-role=\"answer\"><p>No, because it only fills if the market trades at your price and the queue ahead of you can delay it, so a post-only order protects the fee class rather than the fill, and a regular order is more reliable if you need the position.</p>\n</div>\n</details>\n<details><summary><h3 id=\"does_a_post-only_order_guarantee_a_lower_fee\">Does A Post-Only Order Guarantee A Lower Fee?</h3>\n</summary><div data-role=\"answer\"><p>It guarantees the <strong>maker</strong> fee class if the order trades, because it cannot execute as a taker. Whether that rate is actually lower depends on your exchange and tier, since fee schedules differ. Always check your own schedule.</p>\n</div>\n</details>\n<details><summary><h3 id=\"can_i_use_post-only_on_a_stop_or_market_order\">Can I Use Post-Only On A Stop Or Market Order?</h3>\n</summary><div data-role=\"answer\"><p>Usually not. Market orders are takers by design, and Bybit's reject reasons include EC_MarketOrderCannotBePostOnly. Stop orders trigger into another order, so support varies. Check the options on your order ticket.</p>\n</div>\n</details>\n</div>\n<h2 id=\"conclusion_use_post-only_when_you_can_afford_to_wait\">Conclusion: Use Post-Only When You Can Afford To Wait</h2>\n<p><strong>What is a post only order?</strong> It is a limit order that must be a maker or must not trade. That makes it a clean way to control fees, and a poor choice when getting filled is urgent. In the hypothetical example, a maker round trip cost 4 USDT against 10 USDT as a taker on a 10,000 USDT position.</p>\n<p>Match the order to the job. Use post-only for patient entries and targets, and a standard order when you must be in or out. For the next step, compare the full set of options in <a href=\"/en/crypto-order-types-explained\">crypto order types explained</a>.</p>\n<blockquote><p><strong>Disclaimer:</strong> This content is compiled by BackComTrader for information only and is not investment advice. Crypto trading carries a high risk of loss. The fee rates and prices above are illustrative and do not predict future results.</p>\n</blockquote>\n<aside data-block=\"top-brokers\" aria-label=\"Top Trusted Forex Brokers 2026\"><p data-role=\"badge\">★ Recommended</p>\n<p data-role=\"title\">Top Trusted Forex Brokers 2026</p>\n<ul><li><a href=\"https://go.backcom.io/exness\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/01/exness.webp\" alt=\"Exness\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Exness</strong><span data-role=\"rating\">4.9</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://go.backcom.io/xm\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/12/xm.webp\" alt=\"XM\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>XM</strong><span data-role=\"rating\">4.8</span><span data-role=\"label\">90% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://go.backcom.io/hfm\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/05/hfm.webp\" alt=\"HFM\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>HFM</strong><span data-role=\"rating\">4.7</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://go.backcom.io/vantage\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/03/idQAXq_VIl_logos.webp\" alt=\"Vantage\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Vantage</strong><span data-role=\"rating\">4.6</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://ic.com/?camp=95095\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/08/ICMarkets.webp\" alt=\"IC Markets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>IC Markets</strong><span data-role=\"rating\">4.6</span><span data-role=\"label\">$4 / lot Rebate</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://vtm.pro/la5-com/vi/0kpZyuRX\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/04/vtmarkets.webp\" alt=\"VTMarkets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>VTMarkets</strong><span data-role=\"rating\">4.5</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://go.backcom.io/ecmarkets\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/04/ec-markets.webp\" alt=\"ECMarkets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>ECMarkets</strong><span data-role=\"rating\">4.4</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li><li><a href=\"https://ultgo.com/la-com/ENGLISH/BX0KiiF3\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/12/ultima.webp\" alt=\"Ultima\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Ultima</strong><span data-role=\"rating\">4.4</span><span data-role=\"label\">100% IB Commission</span><span data-role=\"cta\">Register</span></a></li></ul>\n</aside>",
+ "faq": [
+  {
+   "q": "Is A Post-Only Order The Same As A Limit Order?",
+   "a": "Not quite, because a post-only order is a limit order with an added condition: it must rest on the book as a maker, whereas a standard limit order can fill immediately if its price crosses the book and a post-only order is rejected in that case."
+  },
+  {
+   "q": "Will A Post-Only Order Always Get Filled?",
+   "a": "No, because it only fills if the market trades at your price and the queue ahead of you can delay it, so a post-only order protects the fee class rather than the fill, and a regular order is more reliable if you need the position."
+  },
+  {
+   "q": "Does A Post-Only Order Guarantee A Lower Fee?",
+   "a": "It guarantees the maker fee class if the order trades, because it cannot execute as a taker. Whether that rate is actually lower depends on your exchange and tier, since fee schedules differ. Always check your own schedule."
+  },
+  {
+   "q": "Can I Use Post-Only On A Stop Or Market Order?",
+   "a": "Usually not. Market orders are takers by design, and Bybit's reject reasons include EC_MarketOrderCannotBePostOnly. Stop orders trigger into another order, so support varies. Check the options on your order ticket."
+  }
+ ],
+ "related": [
+  "average-entry-price-crypto-futures-formula",
+  "okx-funding-rate-schedule-formula",
+  "sideways-market-forex-spot-range-trade"
+ ],
+ "alternates": {
+  "en": "/en/what-is-a-post-only-order-crypto"
+ },
+ "blocks": [
+  "faq",
+  "table",
+  "top-brokers"
+ ],
+ "source": "https://backcom.io/en/what-is-a-post-only-order-crypto",
+ "listReadingMinutes": 12,
+ "images": [
+  "/assets/img/posts/media/2026/11/what-is-a-post-only-order-in-crypto.webp",
+  "/assets/img/posts/media/2026/11/how-does-a-post-only-order-work-2.webp",
+  "/assets/img/posts/media/2026/11/post-only-maker-fee-advantage.webp",
+  "/assets/img/posts/media/2026/11/when-to-use-a-post-only-order-2.webp",
+  "/assets/img/posts/uploads/2026/01/exness.webp",
+  "/assets/img/posts/uploads/2025/12/xm.webp",
+  "/assets/img/posts/uploads/2025/05/hfm.webp",
+  "/assets/img/posts/uploads/2026/03/idQAXq_VIl_logos.webp",
+  "/assets/img/posts/uploads/2026/08/ICMarkets.webp",
+  "/assets/img/posts/uploads/2026/04/vtmarkets.webp",
+  "/assets/img/posts/uploads/2026/04/ec-markets.webp",
+  "/assets/img/posts/uploads/2025/12/ultima.webp"
+ ]
+}

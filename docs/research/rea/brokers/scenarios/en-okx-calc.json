@@ -1,0 +1,126 @@
+{
+ "browser": {
+  "mode": "launch",
+  "executable_path": "C:/Users/AnhDuong/AppData/Local/ms-playwright/chromium-1228/chrome-win64/chrome.exe"
+ },
+ "start_url": {
+  "url": "https://backcom.io/en/exchange/okx"
+ },
+ "environment": {
+  "viewport": {
+   "width": 1280,
+   "height": 900,
+   "device_scale_factor": 1
+  },
+  "locale": "en-US",
+  "timezone": "Asia/Ho_Chi_Minh",
+  "color_scheme": "dark",
+  "reduced_motion": "reduce",
+  "service_workers": "block"
+ },
+ "storage": {
+  "cookies": [],
+  "local_storage": [
+   {
+    "origin": "https://backcom.io",
+    "entries": [
+     {
+      "name": "bc_disc_v1",
+      "value": {
+       "source": "literal",
+       "value": "1796097888131"
+      }
+     },
+     {
+      "name": "bc_riskbar_v1",
+      "value": {
+       "source": "literal",
+       "value": "1"
+      }
+     },
+     {
+      "name": "bc_turbo_bar_until",
+      "value": {
+       "source": "literal",
+       "value": "1798689888131"
+      }
+     }
+    ]
+   }
+  ],
+  "session_storage": []
+ },
+ "actions": [
+  {
+   "step_id": "wait-calc",
+   "action": "wait_for",
+   "locator": {
+    "kind": "css",
+    "selector": ".bk4-calc"
+   },
+   "state": "visible",
+   "timeout_ms": 90000
+  },
+  {
+   "step_id": "vol-100k",
+   "action": "click",
+   "locator": {
+    "kind": "css",
+    "selector": ".bk4-calc > div:first-child > div:nth-child(1) .bk4-chip-btn:nth-of-type(1)"
+   },
+   "timeout_ms": 20000
+  },
+  {
+   "step_id": "rate-0.04",
+   "action": "fill",
+   "locator": {
+    "kind": "css",
+    "selector": ".bk4-calc input.bk4-num[step=\"0.005\"]"
+   },
+   "value": {
+    "source": "literal",
+    "value": "0.04"
+   },
+   "timeout_ms": 20000
+  },
+  {
+   "step_id": "vol-2.5m",
+   "action": "fill",
+   "locator": {
+    "kind": "css",
+    "selector": ".bk4-calc input.bk4-num[step=\"1000\"]"
+   },
+   "value": {
+    "source": "literal",
+    "value": "2500000"
+   },
+   "timeout_ms": 20000
+  },
+  {
+   "step_id": "p4",
+   "action": "wait_for_timeout",
+   "duration_ms": 500
+  }
+ ],
+ "capture": {
+  "after_each_step": [
+   "accessibility"
+  ],
+  "at_end": [
+   "url",
+   "storage",
+   "history"
+  ],
+  "events": [
+   "console",
+   "page-errors",
+   "network"
+  ],
+  "network": {
+   "request_body": true,
+   "response_body": false,
+   "header_values": false
+  }
+ },
+ "command_timeout_ms": 180000
+}

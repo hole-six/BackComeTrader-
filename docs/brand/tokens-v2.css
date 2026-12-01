@@ -1,0 +1,362 @@
+/* =====================================================================
+   BackCom brand v2 tokens: "Gold on Graphite"
+   Drop-in replacement for /assets/css/tokens.css. Every token name from v1 is kept
+   (values change); new tokens are grouped under "NEW in v2". Dark is the default,
+   light is html[data-theme=light]. Contrast ratios are listed in docs/brand/BRAND.md.
+   Fonts: Be Vietnam Pro (text), Inter with tabular figures (numbers), JetBrains Mono (codes).
+   Inter is not yet in /assets/fonts: the re-skin must copy docs/brand/fonts/inter-var-*.woff2
+   there and add its @font-face rules (see docs/brand/fonts-v2.css).
+   ===================================================================== */
+:root {
+  color-scheme: dark;
+
+  /* ---------- Typography families ---------- */
+  --font-sans: "Be Vietnam Pro", "Be Vietnam Pro Fallback", "Be Vietnam Pro Fallback Roboto", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  /* NEW in v2: the "number voice". Use with font-variant-numeric: tabular-nums (see --num-features). */
+  --font-num: "Inter", "Be Vietnam Pro", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --num-features: "tnum" 1, "cv11" 1;          /* tabular figures + single-storey a off; apply via font-feature-settings */
+  --default-font-family: var(--font-sans);
+  --default-mono-font-family: var(--font-mono);
+
+  /* ---------- Base colors ---------- */
+  --color-black: #000;
+  --color-white: #fff;
+
+  /* ---------- NEW in v2: gold ramp (brand) ---------- */
+  --gold-50:  #FFF8E1;
+  --gold-100: #FFEFC2;
+  --gold-200: #FFDF85;
+  --gold-300: #FFD457;
+  --gold-400: #FFCB3D;
+  --gold-500: #FFC72C;   /* BackCom Gold: primary brand color */
+  --gold-600: #F2B50C;
+  --gold-700: #C99400;
+  --gold-800: #805B00;   /* gold as text on light surfaces */
+  --gold-900: #3D2C04;
+
+  /* ---------- NEW in v2: graphite ramp (neutrals, slightly warm) ---------- */
+  --graphite-0:   #070708;
+  --graphite-50:  #0B0B0C;
+  --graphite-100: #141416;
+  --graphite-200: #1B1B1F;
+  --graphite-300: #232328;
+  --graphite-400: #2C2C32;
+  --graphite-500: #34343B;
+  --graphite-600: #6E6E76;
+  --graphite-700: #8E8E93;
+  --graphite-800: #A9A8A3;
+  --graphite-900: #F7F6F2;
+
+  /* ---------- Brand (v1 names kept, remapped) ---------- */
+  --color-brand-gold: var(--gold-500);           /* NEW */
+  --color-brand-lime: var(--gold-500);           /* legacy name, now gold */
+  --color-brand-mint: var(--gold-200);           /* legacy name, now pale gold */
+  --color-brand-ink: #0B0B0C;
+  --color-exness: #ffde02;                       /* partner brand color, unchanged */
+  --color-exness-wash: #ffde0214;
+  --color-violet: #a78bfa;
+
+  /* ---------- Surfaces ---------- */
+  --color-page: #0B0B0C;
+  --color-surface-1: #141416;
+  --color-surface-2: #1B1B1F;
+  --color-surface-3: #232328;
+  --color-surface-4: #2C2C32;                    /* NEW: hover on surface-3, menus over cards */
+  --color-well: #070708;
+  --color-scrim: #000000c2;
+  --color-hairline: #26262B;
+  --color-edge-soft: #34343B;
+  --color-edge: #6E6E76;
+
+  /* ---------- Ink (text) ---------- */
+  --color-ink: #F7F6F2;
+  --color-ink-2: #E6E5E0;
+  --color-ink-3: #CFCEC8;
+  --color-ink-4: #A9A8A3;
+  --color-ink-dim: #8E8E93;
+
+  /* ---------- Accent / CTA ---------- */
+  --color-accent: #FFC72C;
+  --color-accent-hover: #FFD457;                 /* NEW */
+  --color-accent-press: #F2B50C;                 /* NEW */
+  --color-accent-edge: #8A6A12;
+  --color-accent-soft: #2A2208;
+  --color-accent-faint: #17140A;
+  --color-accent-wash: #FFC72C1f;
+  --color-accent-glow: #FFC72C33;
+  --color-on-accent: #121110;                    /* NEW: text/icons on gold fills */
+  --color-focus: #FFC72C;
+  --color-cta: #FFC72C;
+  --color-cta-hover: #FFD457;                    /* NEW */
+  --color-cta-press: #F2B50C;                    /* NEW */
+  --color-cta-ink: #121110;
+  --color-cta-edge: transparent;
+  --color-cta-disabled: #3A3320;                 /* NEW */
+  --color-cta-disabled-ink: #8E8E93;             /* NEW */
+
+  /* ---------- Nav (v1 mint, now pale gold so the site keeps one accent) ---------- */
+  --color-nav: #FFDF85;
+  --color-nav-edge: #8A6A12;
+  --color-nav-soft: #221C0B;
+
+  /* ---------- Status ---------- */
+  --color-warn: #FF9F1A;
+  --color-warn-edge: #5A3A08;
+  --color-warn-soft: #1F1606;
+  --color-alert: #FF453A;
+  --color-success: #33D17A;                      /* NEW: generic success (not price direction) */
+  --color-info: #6CB4FF;
+  --color-open: #33D17A;
+  --color-inert: #3A3A40;
+  --color-mark: #FFC72C;                         /* highlights, stars */
+  --color-rating-track: #34343B;
+
+  /* ---------- Trading semantics: price direction only ---------- */
+  --color-up: #33D17A;
+  --color-down: #FF5F57;
+  --color-up-soft: #33D17A1f;                    /* NEW: badge fill */
+  --color-down-soft: #FF5F571f;                  /* NEW */
+
+  /* ---------- Charts & gauges ---------- */
+  --color-chart-axis: #7C7C84;
+  --color-chart-label: #9A9AA0;
+  --color-chart-ink: #E6E5E0;
+  --color-chart-grid: #ffffff10;
+  --color-series-2: #8E9AAF;
+  --color-gauge-1: #FF5F57;
+  --color-gauge-2: #FF9F1A;
+  --color-gauge-3: #FFC72C;
+  --color-gauge-4: #9BD65A;
+  --color-gauge-5: #33D17A;
+
+  /* ---------- Shadow / elevation (flat system: mostly color steps) ---------- */
+  --color-shade: #000;
+  --color-shade-glow: #00000099;
+  --bc-elev-1: 0 1px 0 0 #ffffff08 inset, 0 1px 2px #0000008c;
+  --bc-elev-2: 0 1px 0 0 #ffffff0a inset, 0 16px 40px -12px #000000cc;
+  --bc-fx-ring-op: .6;
+  --shadow-focus: 0 0 0 3px #FFC72C59;           /* NEW */
+  --shadow-cta: 0 8px 24px -10px #FFC72C66;      /* NEW: only on the hero CTA */
+
+  /* ---------- Spacing (4px base) ---------- */
+  --spacing: .25rem;
+  --space-1: .25rem;  /* NEW  4 */
+  --space-2: .5rem;   /* NEW  8 */
+  --space-3: .75rem;  /* NEW 12 */
+  --space-4: 1rem;    /* NEW 16 */
+  --space-5: 1.25rem; /* NEW 20 */
+  --space-6: 1.5rem;  /* NEW 24 */
+  --space-8: 2rem;    /* NEW 32 */
+  --space-10: 2.5rem; /* NEW 40 */
+  --space-12: 3rem;   /* NEW 48 */
+  --space-16: 4rem;   /* NEW 64 */
+  --space-section: clamp(3.5rem, 2.6rem + 3.6vw, 5rem); /* NEW: 56 to 80 */
+
+  /* ---------- Layout ---------- */
+  --container-md: 28rem;
+  --container-xl: 36rem;
+  --container-2xl: 42rem;
+  --container-3xl: 48rem;
+  --container-page: 80rem;     /* NEW 1280 */
+  --container-wide: 90rem;     /* NEW 1440, product/table surfaces */
+  --header-h: 4rem;            /* NEW 64 */
+  --control-h-sm: 2rem;        /* NEW 32 */
+  --control-h: 2.5rem;         /* NEW 40 */
+  --control-h-lg: 3rem;        /* NEW 48 */
+
+  /* ---------- Radii: BackCom shape language (softer than v1, never sharp) ---------- */
+  --radius-sm: .375rem;   /*  6 tags, inline badges */
+  --radius-md: .5rem;     /*  8 inputs (sm), table chips */
+  --radius-lg: .625rem;   /* 10 buttons, inputs */
+  --radius-xl: .875rem;   /* 14 small cards, menus */
+  --radius-2xl: 1.125rem; /* 18 cards */
+  --radius-3xl: 1.5rem;   /* 24 hero panels, CTA bands */
+  --radius-pill: 999px;   /* NEW chips, segmented controls */
+
+  /* ---------- Raw type scale (v1 names) ---------- */
+  --text-xs: .75rem;      --text-xs--line-height: calc(1 / .75);
+  --text-sm: .875rem;     --text-sm--line-height: calc(1.25 / .875);
+  --text-base: 1rem;      --text-base--line-height: 1.5;
+  --text-lg: 1.125rem;    --text-lg--line-height: calc(1.75 / 1.125);
+  --text-xl: 1.25rem;     --text-xl--line-height: calc(1.75 / 1.25);
+  --text-2xl: 1.5rem;     --text-2xl--line-height: calc(2 / 1.5);
+  --text-3xl: 1.875rem;   --text-3xl--line-height: calc(2.25 / 1.875);
+  --text-4xl: 2.25rem;    --text-4xl--line-height: calc(2.5 / 2.25);
+  --text-6xl: 3.75rem;    --text-6xl--line-height: 1;
+
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+  --font-weight-extrabold: 700;  /* v2 caps weight at 700: modest weights */
+  --font-weight-black: 700;
+
+  --tracking-tight: -.02em;
+  --tracking-normal: 0em;
+  --tracking-wide: .02em;
+  --tracking-wider: .05em;
+  --tracking-widest: .1em;
+  /* Vietnamese stacks two marks above caps (Ấ, Ộ): never go below 1.12 on headings */
+  --leading-tight: 1.2;
+  --leading-snug: 1.375;
+  --leading-normal: 1.5;
+  --leading-relaxed: 1.625;
+
+  /* ---------- Semantic type roles (v1 names, sizes from the DESIGN.md hierarchy) ----------
+     display  64/40  hero h1          h1 48/32  page titles       h2 40/28  section heads
+     h3 32/24        CTA bands        h4 24     sub-sections      title 20  card titles
+     body 16 (marketing) / small 14 (dense product UI) / caption 13 / micro 12          */
+  --text-display: clamp(2.5rem, 1.6rem + 3.75vw, 4rem);
+  --text-display--line-height: 1.12;
+  --text-display--letter-spacing: -.025em;
+  --text-display--font-weight: 700;
+  --text-h1: clamp(2rem, 1.55rem + 1.9vw, 3rem);
+  --text-h1--line-height: 1.14;
+  --text-h1--letter-spacing: -.022em;
+  --text-h1--font-weight: 600;
+  --text-article: clamp(1.75rem, 1.47rem + 1.14vw, 2.5rem);
+  --text-article--line-height: 1.18;
+  --text-article--letter-spacing: -.02em;
+  --text-article--font-weight: 600;
+  --text-404: clamp(6rem, 5.16rem + 3.43vw, 8.25rem);
+  --text-404--line-height: .9;
+  --text-404--letter-spacing: -.04em;
+  --text-404--font-weight: 700;
+  --text-h2: clamp(1.75rem, 1.45rem + 1.25vw, 2.5rem);
+  --text-h2--line-height: 1.16;
+  --text-h2--letter-spacing: -.02em;
+  --text-h2--font-weight: 600;
+  --text-h3: clamp(1.5rem, 1.32rem + .75vw, 2rem);
+  --text-h3--line-height: 1.22;
+  --text-h3--letter-spacing: -.015em;
+  --text-h3--font-weight: 600;
+  --text-h4: 1.5rem;
+  --text-h4--line-height: 1.3;
+  --text-h4--letter-spacing: -.01em;
+  --text-h4--font-weight: 600;
+  --text-title: 1.25rem;
+  --text-title--line-height: 1.35;
+  --text-title--letter-spacing: -.01em;
+  --text-title--font-weight: 600;
+  --text-title-sm: 1rem;                         /* NEW title-sm 16/600 */
+  --text-title-sm--line-height: 1.4;
+  --text-lead: 1.125rem;
+  --text-lead--line-height: 1.6;
+  --text-body: 1rem;
+  --text-body--line-height: 1.625;
+  --text-small: .875rem;
+  --text-small--line-height: 1.55;
+  --text-caption: .8125rem;
+  --text-caption--line-height: 1.5;
+  --text-micro: .75rem;
+  --text-micro--line-height: 1.34;
+  --text-button: .9375rem;                       /* NEW 15/600 */
+  --text-nav: .875rem;                           /* NEW 14/500 */
+
+  /* NEW in v2: number roles (use --font-num + tabular figures) */
+  --text-num-display: clamp(2rem, 1.6rem + 1.6vw, 2.75rem);
+  --text-num-display--line-height: 1.08;
+  --text-num-display--letter-spacing: -.025em;
+  --text-num-display--font-weight: 600;
+  --text-num-lg: 1.5rem;
+  --text-num-md: 1rem;
+  --text-num-sm: .875rem;
+
+  /* ---------- Motion ---------- */
+  --ease-out: cubic-bezier(0, 0, .2, 1);
+  --ease-in-out: cubic-bezier(.4, 0, .2, 1);
+  --ease-out-expo: cubic-bezier(.16, 1, .3, 1);
+  --animate-spin: spin 1s linear infinite;
+  --animate-pulse: pulse 2s cubic-bezier(.4, 0, .6, 1) infinite;
+  --default-transition-duration: .15s;
+  --default-transition-timing-function: cubic-bezier(.4, 0, .2, 1);
+  --blur-sm: 8px;
+  --blur-md: 12px;
+  --blur-2xl: 40px;
+  --blur-3xl: 64px;
+  --aspect-video: 16 / 9;
+}
+
+html[data-theme=light] {
+  color-scheme: light;
+
+  --color-page: #F6F5F1;
+  --color-surface-1: #FFFFFF;
+  --color-surface-2: #FFFFFF;
+  --color-surface-3: #EEEDE8;
+  --color-surface-4: #E6E4DE;
+  --color-well: #ECEAE4;
+  --color-scrim: #1211108c;
+  --color-hairline: #E3E1DA;
+  --color-edge-soft: #D2D0C8;
+  --color-edge: #77756E;
+
+  --color-ink: #121110;
+  --color-ink-2: #26241F;
+  --color-ink-3: #3A3833;
+  --color-ink-4: #57554F;
+  --color-ink-dim: #6B6963;
+
+  /* gold fails as text on white (1.56:1): accent becomes deep gold, fills stay BackCom Gold */
+  --color-accent: #805B00;
+  --color-accent-hover: #6B4C00;
+  --color-accent-press: #5A4000;
+  --color-accent-edge: #C99400;
+  --color-accent-soft: #FFF1C7;
+  --color-accent-faint: #FFF8E1;
+  --color-accent-wash: #FFC72C2e;
+  --color-accent-glow: #FFC72C40;
+  --color-on-accent: #121110;
+  --color-focus: #805B00;
+  --color-cta: #FFC72C;
+  --color-cta-hover: #FFD457;
+  --color-cta-press: #F2B50C;
+  --color-cta-ink: #121110;
+  --color-cta-edge: #E0A800;
+  --color-cta-disabled: #EEE7D2;
+  --color-cta-disabled-ink: #8A877F;
+
+  --color-nav: #6E4F00;
+  --color-nav-edge: #C99400;
+  --color-nav-soft: #FFF3D1;
+
+  --color-warn: #8F5600;
+  --color-warn-edge: #E2B76A;
+  --color-warn-soft: #FFF3DC;
+  --color-alert: #B3261E;
+  --color-success: #0E7A43;
+  --color-info: #1C62B5;
+  --color-open: #0E7A43;
+  --color-inert: #A3A19A;
+  --color-mark: #805B00;
+  --color-rating-track: #D2D0C8;
+
+  --color-up: #0E7A43;
+  --color-down: #C42B2B;
+  --color-up-soft: #0E7A431a;
+  --color-down-soft: #C42B2B1a;
+
+  --color-chart-axis: #6B6963;
+  --color-chart-label: #57554F;
+  --color-chart-ink: #26241F;
+  --color-chart-grid: #1211100f;
+  --color-series-2: #46586E;
+  --color-gauge-1: #C42B2B;
+  --color-gauge-2: #9A5800;
+  --color-gauge-3: #805B00;
+  --color-gauge-4: #3F7A12;
+  --color-gauge-5: #0E7A43;
+
+  --color-shade: #57554F;
+  --color-shade-glow: #12111024;
+  --bc-elev-1: 0 1px 2px #1211100f, 0 1px 1px #1211100a;
+  --bc-elev-2: 0 2px 4px #1211100d, 0 16px 36px -14px #12111033;
+  --bc-fx-ring-op: .8;
+  --shadow-focus: 0 0 0 3px #805B0040;
+  --shadow-cta: 0 8px 20px -10px #C9940080;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --default-transition-duration: 0s; }
+}

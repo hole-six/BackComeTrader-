@@ -1,0 +1,198 @@
+{
+ "title": "Giờ Giao Dịch Forex: Phiên Nào Đang Mở? | BackComTrader",
+ "description": "Xem giờ giao dịch forex trực tiếp: đồng hồ 4 phiên Sydney, Tokyo, London, New York đang mở hay đóng, tự đổi giờ mùa hè, kèm biểu đồ giờ sôi động.",
+ "crumbs": [
+  {
+   "label": "Trang Chủ",
+   "href": "/vi"
+  },
+  {
+   "label": "Công Cụ",
+   "href": "/vi/tools"
+  },
+  {
+   "label": "Giờ Giao Dịch Forex Hôm Nay: 4 Phiên Trực Tiếp",
+   "href": null
+  }
+ ],
+ "crumbAria": "Công Cụ",
+ "h1": "Giờ Giao Dịch Forex Hôm Nay: 4 Phiên Trực Tiếp",
+ "badge": "",
+ "lead": "Thị trường forex đang mở hay đóng? Đồng hồ trực tiếp 4 phiên Sydney, Tokyo, London, New York theo giờ của bạn, đếm ngược giờ mở cửa, tự đổi giờ mùa hè.",
+ "howto": {
+  "label": "Cách Dùng",
+  "href": "#huong-dan-su-dung"
+ },
+ "toolAttr": "forex-sessions",
+ "guide": {
+  "id": "huong-dan-su-dung",
+  "h2": "Hướng Dẫn Xem Giờ Giao Dịch Forex",
+  "intro": [
+   "<p>Đồng hồ ở trên cho biết ngay lúc này phiên nào đang mở, bao lâu nữa phiên kế tiếp mở hoặc đóng, và khung trùng phiên hôm nay rơi vào mấy giờ theo múi giờ của bạn. Đọc hết một lượt mất chưa tới một phút.</p>"
+  ],
+  "steps": [
+   {
+    "num": "01",
+    "h3": "Chọn Múi Giờ Muốn Xem",
+    "html": "<p>Công cụ tự lấy múi giờ trên thiết bị của bạn; ở Việt Nam ô <strong>Múi giờ</strong> hiện một vùng GMT+7, tuỳ máy là <strong>Asia/Ho Chi Minh</strong> hay <strong>Asia/Bangkok</strong>, giờ như nhau. Muốn quy đổi cho nơi khác thì chọn vùng khác trong ô đó, và tắt công tắc <strong>24 giờ</strong> nếu bạn quen đọc giờ kiểu 2:30 PM.</p>",
+    "img": "/anh/cong-cu/gio-giao-dich-forex-chon-mui-gio-1280.webp",
+    "alt": "Ô Múi giờ đặt Asia/Ho Chi Minh (GMT+7) và công tắc 24 giờ đang bật, viền lime ở góc phải trên đồng hồ 4 phiên forex",
+    "w": "1280",
+    "h": "800"
+   },
+   {
+    "num": "02",
+    "h3": "Đọc Dải 24 Giờ Của 4 Phiên",
+    "html": "<p>Mỗi hàng màu là một phiên Sydney, Tokyo, London, New York, vẽ trên thước 0–23 giờ theo múi giờ bạn chọn; trên màn hình rộng mỗi dải ghi sẵn giờ mở – đóng. Vạch sáng có nhãn giờ là thời điểm hiện tại, phiên đang đóng hiện mờ đi, còn phiên vắt qua nửa đêm được tách thành hai đoạn.</p>",
+    "img": "/anh/cong-cu/gio-giao-dich-forex-dai-24-gio-4-phien-1280.webp",
+    "alt": "Dải 24 giờ lúc 21:30 giờ Việt Nam: London và New York sáng màu, Sydney và Tokyo mờ, phiên New York vắt qua nửa đêm tách làm hai đoạn",
+    "w": "1280",
+    "h": "800"
+   },
+   {
+    "num": "03",
+    "h3": "Xem Phiên Nào Đang Mở",
+    "html": "<p>Bốn thẻ phiên ghi <strong>Đang mở</strong> hoặc <strong>Đang đóng</strong>, giờ tại chính trung tâm đó kèm độ lệch GMT, và dòng <strong>Đóng sau</strong> hoặc <strong>Mở sau</strong> đếm ngược từng giây. Đây là cách nhanh nhất để biết thị trường forex hôm nay đã mở cửa chưa.</p>",
+    "img": "/anh/cong-cu/gio-giao-dich-forex-the-phien-dang-mo-1280.webp",
+    "alt": "Bốn thẻ phiên lúc 21:30 giờ Việt Nam: London và New York ghi Đang mở kèm Đóng sau, Sydney và Tokyo ghi Đang đóng kèm Mở sau",
+    "w": "1280",
+    "h": "800"
+   },
+   {
+    "num": "04",
+    "h3": "Canh Khung Trùng Phiên Sôi Động",
+    "html": "<p>Dải <strong>Mức sôi động trong ngày</strong> chia ngày thành 96 ô 15 phút: thanh càng cao thì khối lượng tick EURUSD trung vị càng lớn, thanh vàng là thời điểm hiện tại. Rê chuột lên một thanh để xem mức so với đỉnh và số phiên đang mở; khung London – New York (19:00 – 23:00 giờ Việt Nam, mùa đông Âu/Mỹ là 20:00 – 00:00) thường là đoạn cao nhất.</p>",
+    "img": "/anh/cong-cu/gio-giao-dich-forex-muc-soi-dong-trung-phien-1280.webp",
+    "alt": "Dải Mức sôi động trong ngày lúc 21:30 giờ Việt Nam, thanh vàng của thời điểm hiện tại nằm trong đoạn cao nhất của khung London – New York",
+    "w": "1280",
+    "h": "800"
+   },
+   {
+    "num": "05",
+    "h3": "Tra Bảng Chi Tiết Từng Trung Tâm",
+    "html": "<p><strong>Bảng Chi Tiết</strong> liệt kê 12 trung tâm: ngoài 4 phiên chính còn có Việt Nam, Hong Kong, Thượng Hải, Thâm Quyến, Mumbai, Frankfurt, Zurich và Toronto. Mỗi hàng có giờ tại đó, khung giờ làm việc theo giờ địa phương, trạng thái và cột <strong>Còn lại</strong> kèm thanh tiến độ.</p>",
+    "img": "/anh/cong-cu/gio-giao-dich-forex-bang-chi-tiet-trung-tam-1280.webp",
+    "alt": "Bảng Chi Tiết 12 trung tâm từ Việt Nam tới Toronto, mỗi hàng có giờ tại đó, khung giờ, trạng thái và cột Còn lại kèm thanh tiến độ",
+    "w": "1280",
+    "h": "800"
+   },
+   {
+    "num": "06",
+    "h3": "Kiểm Tra Cuối Tuần Và Giờ Mùa Hè",
+    "html": "<p>Từ 17:00 thứ Sáu tới 17:00 Chủ Nhật giờ New York, tức 04:00 hoặc 05:00 sáng thứ Bảy tới cùng giờ đó sáng thứ Hai giờ Việt Nam, cả bốn thẻ chuyển sang <strong>Đang đóng</strong>, dưới bảng hiện dòng báo thị trường nghỉ kèm giờ mở lại, và thẻ Sydney đếm ngược tới lúc tuần mở. Giờ mùa hè của Âu, Mỹ, Úc được tính theo ngày thật nên bạn không phải tự cộng trừ một tiếng.</p>",
+    "img": "/anh/cong-cu/gio-giao-dich-forex-thi-truong-nghi-cuoi-tuan-1280.webp",
+    "alt": "Sáng thứ Bảy, cả 12 trung tâm trong bảng ghi Đang đóng, dòng báo thị trường forex nghỉ cuối tuần, mở lại lúc 05:00 thứ Hai được viền lime",
+    "w": "1280",
+    "h": "800"
+   }
+  ],
+  "tipsLabel": "Mẹo Dùng Hiệu Quả",
+  "tips": "<li>Đồng hồ dùng chuẩn liên ngân hàng mà phần lớn sàn MT4/MT5 bám: tuần forex mở 17:00 Chủ Nhật và đóng 17:00 thứ Sáu giờ New York, tức 04:00 (mùa hè Mỹ) hoặc 05:00 (mùa đông Mỹ) sáng giờ Việt Nam. Vì vậy sáng thứ Hai phiên Sydney chỉ hiện <strong>Đang mở</strong> từ mốc đó, dù trong các tháng Úc dùng giờ mùa hè bàn giao dịch Sydney vào ca sớm hơn tới 2 tiếng; phút cụ thể của sàn bạn dùng xem trong thông số hợp đồng.</li><li>Ngày lễ ngân hàng như Giáng sinh, Tết dương lịch hay Lễ Tạ ơn không được trừ ra: phiên vẫn hiện <strong>Đang mở</strong> nhưng thanh khoản rất mỏng.</li><li>Trước khi vào lệnh trong khung trùng phiên, mở <a href=\"/vi/tools/economic-calendar\">Lịch Kinh Tế</a> để biết tin Mỹ ra lúc mấy giờ. Cần bảng giờ cố định để lưu lại thì đọc bài <a href=\"/vi/gio-giao-dich-forex-theo-gio-viet-nam\">Giờ Giao Dịch Forex Theo Giờ Việt Nam</a>.</li>"
+ },
+ "tocTitle": "",
+ "article": "<nav class=\"bct-toc\" aria-label=\"Mục lục\">\n        <span class=\"bct-toc-t\">Trong bài này</span>\n        <ol>\n          <li><a href=\"#phien-la-gi\">Phiên Giao Dịch Forex Là Gì?</a></li><li><a href=\"#mo-cua-hom-nay\">Hôm Nay Forex Có Mở Cửa Không?</a></li><li><a href=\"#gio-viet-nam\">Giờ 4 Phiên Theo Giờ Việt Nam</a></li><li><a href=\"#gio-tot-nhat\">Giờ Nào Giao Dịch Tốt Nhất?</a></li><li><a href=\"#gio-he-dong\">Giờ Mùa Hè, Giờ Mùa Đông</a></li><li><a href=\"#gio-mong\">Giờ Nào Thị Trường Mỏng Nhất?</a></li><li><a href=\"#cap-tien\">Cặp Tiền Nào Hợp Phiên Nào?</a></li><li><a href=\"#killzone\">Killzone Là Gì?</a></li><li><a href=\"#gap-cuoi-tuan\">Gap Cuối Tuần</a></li><li><a href=\"#ngay-le\">Ngày Lễ Ngân Hàng</a></li><li><a href=\"#chi-phi\">Giờ Giao Dịch Ảnh Hưởng Gì Tới Chi Phí?</a></li><li><a href=\"#faq\">Câu Hỏi Thường Gặp</a></li>        </ol>\n      </nav>\n\n      <h2 id=\"phien-la-gi\">Phiên Giao Dịch Forex Là Gì?</h2>\n      <p>Thị trường ngoại hối không có một sàn tập trung nào cả. Nó chạy liên tục 24 giờ trong 5 ngày làm việc, bằng cách chuyền tay nhau qua các trung tâm tài chính lớn: <b>Sydney</b> mở trước, rồi tới <b>Tokyo</b>, <b>London</b>, cuối cùng là <b>New York</b>. Khi New York đóng cửa thứ Sáu thì thị trường nghỉ, tới khi Sydney mở lại vào sáng thứ Hai.</p>\n      <p>\"Phiên\" ở đây là giờ làm việc của các bàn giao dịch tại trung tâm đó, không phải giờ khớp lệnh của một sàn chứng khoán. Bạn vẫn đặt được lệnh ngoài giờ phiên — chỉ là ít người mua bán hơn, nên giá đi khác đi. Theo khảo sát ba năm một lần của Ngân hàng Thanh toán Quốc tế (BIS), <b>London là trung tâm ngoại hối lớn nhất thế giới</b>, một mình chiếm khoảng một phần ba tổng khối lượng toàn cầu — đó là lý do phiên London đáng chú ý nhất trong ngày.</p>\n\n      <h2 id=\"mo-cua-hom-nay\">Thị Trường Forex Hôm Nay Có Mở Cửa Không?</h2>\n      <p>Nếu hôm nay là ngày làm việc thì có. Thị trường forex chạy liên tục <b>từ sáng sớm thứ Hai tới rạng sáng thứ Bảy theo giờ Việt Nam</b> và chỉ nghỉ vào cuối tuần. Muốn biết ngay lúc này, hãy nhìn bốn thẻ phiên ở đầu trang: thẻ ghi <b>Đang mở</b> là phiên đó đang giao dịch, còn dòng <b>Mở sau</b> hoặc <b>Đóng sau</b> đếm ngược tới lần đổi trạng thái kế tiếp. Khi cả bốn thẻ cùng ghi <b>Đang đóng</b> và dưới bảng hiện dòng báo nghỉ, thị trường đang nghỉ cuối tuần.</p>\n      <p>Bảng dưới gom các mốc mở – đóng cửa trong tuần theo giờ Việt Nam. Đồng hồ ở trên dùng đúng hai mốc tô đậm — <b>17:00 Chủ Nhật và 17:00 thứ Sáu giờ New York</b>, chuẩn của thị trường liên ngân hàng mà phần lớn sàn MT4/MT5 bám — nên mọi mốc đều tính theo giờ New York:</p>\n      <div class=\"bct-tw\">\n        <table class=\"bct-t2\">\n          <thead><tr>\n            <th>Mốc trong tuần</th>\n            <th>Giờ VN — giờ mùa hè Mỹ (giữa tháng 3 tới đầu tháng 11)</th>\n            <th>Giờ VN — giờ mùa đông Mỹ (đầu tháng 11 tới giữa tháng 3)</th>\n          </tr></thead>\n          <tbody>\n            <tr><td>Tuần forex mở, phiên Sydney bắt đầu có giá (17:00 Chủ Nhật giờ New York)</td><td>04:00 sáng thứ Hai</td><td>05:00 sáng thứ Hai</td></tr>\n            <tr><td>Vàng XAU/USD mở lại (khoảng 18:00 Chủ Nhật giờ New York)</td><td>05:00 sáng thứ Hai</td><td>06:00 sáng thứ Hai</td></tr>\n            <tr><td>Tuần forex đóng (17:00 thứ Sáu giờ New York)</td><td>04:00 sáng thứ Bảy</td><td>05:00 sáng thứ Bảy</td></tr>\n          </tbody>\n        </table>\n      </div>\n      <p>Cả ba mốc chỉ đổi theo giờ mùa hè của Mỹ — năm 2026 là Chủ Nhật 08/03 và Chủ Nhật 01/11 — không phụ thuộc giờ mùa hè của Úc. Theo giờ làm việc, bàn giao dịch Sydney vào ca lúc 07:00 sáng thứ Hai giờ Sydney; từ đầu tháng 10 tới đầu tháng 4, khi Úc dùng giờ mùa hè, mốc đó là 03:00 giờ Việt Nam, sớm hơn lúc tuần forex mở 1 – 2 tiếng và lúc đó sàn chưa có giá. Vì vậy đồng hồ ở trên chỉ tính Sydney mở từ khi tuần mở: sáng thứ Hai thẻ Sydney ghi <b>Đang đóng</b> cho tới 04:00 hoặc 05:00. Vàng còn nghỉ khoảng một tiếng mỗi ngày đúng lúc New York đóng cửa, tức 04:00 – 05:00 (cột đầu) hoặc 05:00 – 06:00 (cột sau) sáng giờ Việt Nam. Phút cụ thể khác nhau giữa các sàn, nên trước khi đặt lệnh đầu tuần hãy xem thông số hợp đồng trên MT4/MT5 của sàn bạn dùng.</p>\n      <figure class=\"bct-figure\"><img src=\"/anh/cong-cu/gio-giao-dich-forex-sang-thu-hai-truoc-gio-mo-tuan-1280.webp\" width=\"1280\" height=\"685\" alt=\"Đồng hồ 4 phiên lúc 04:30 sáng thứ Hai giờ Việt Nam: thẻ Sydney viền lime ghi Đang đóng, Mở sau 00:30:00 dù ở Sydney đã là 08:30\"><figcaption>Lúc 04:30 sáng thứ Hai 16/11/2026 giờ Việt Nam, Sydney đã 08:30 nhưng thẻ vẫn ghi Đang đóng và đếm ngược 30 phút tới lúc tuần forex mở, 05:00 giờ Việt Nam.</figcaption></figure>\n\n      <h2 id=\"gio-viet-nam\">Giờ 4 Phiên Chính Theo Giờ Việt Nam</h2>\n      <p>Việt Nam giữ nguyên <b>GMT+7 quanh năm</b>, không đổi giờ mùa hè. Nhưng châu Âu, Mỹ và Úc thì có — nên nhìn từ Việt Nam, giờ phiên xê dịch một tiếng hai lần mỗi năm. Bảng dưới là hai trạng thái phổ biến nhất:</p>\n      <div class=\"bct-tw\">\n        <table class=\"bct-t2\">\n          <thead><tr>\n            <th>Phiên</th>\n            <th>Giờ VN — mùa hè Âu/Mỹ</th>\n            <th>Giờ VN — mùa đông Âu/Mỹ</th>\n          </tr></thead>\n          <tbody>\n            <tr><td>Sydney</td><td>04:00 – 13:00</td><td>03:00 – 12:00</td></tr>\n            <tr><td>Tokyo</td><td>07:00 – 16:00</td><td>07:00 – 16:00</td></tr>\n            <tr><td>London</td><td>14:00 – 23:00</td><td>15:00 – 00:00</td></tr>\n            <tr><td>New York</td><td>19:00 – 04:00</td><td>20:00 – 05:00</td></tr>\n          </tbody>\n        </table>\n      </div>\n      <p>Hai khung trùng phiên quan trọng nhất, cũng theo giờ Việt Nam: <b>London – New York</b> rơi vào <b>19:00 – 23:00</b> (mùa đông là 20:00 – 00:00), còn <b>Tokyo – London</b> chỉ vỏn vẹn <b>14:00 – 16:00</b>. Nói cách khác, khung sôi động nhất trong ngày rơi đúng vào buổi tối ở Việt Nam.</p>\n      <p class=\"bct-tip\">⚠️ Bảng trên là <b>bản rút gọn</b>. Úc đổi giờ ngược chiều với châu Âu, và ngày đổi giờ của Âu, Mỹ, Úc lệch nhau vài tuần — trong những tuần đó lịch thật không rơi vào cột nào cả (ví dụ giữa tháng 3, khung London – New York dài tới 5 tiếng). Riêng sáng thứ Hai, phiên Sydney chỉ bắt đầu khi tuần forex mở (04:00 hoặc 05:00 giờ Việt Nam), nên mốc 03:00 ở cột sau không áp dụng cho ngày đầu tuần. <b>Dải thời gian ở đầu trang mới là số đúng</b>: nó tính theo thời điểm thật và theo đúng múi giờ bạn chọn.</p>\n      <p><b>Phiên Á là mấy giờ?</b> Phiên Á gồm Sydney và Tokyo, kéo dài từ khoảng 03:00 – 04:00 sáng tới 16:00 giờ Việt Nam. Tokyo cố định 07:00 – 16:00 quanh năm vì Nhật không đổi giờ; Sydney mở 04:00 – 13:00 từ đầu tháng 4 tới đầu tháng 10 và 03:00 – 12:00 trong phần còn lại của năm, khi Úc dùng giờ mùa hè. Tiếp theo là phiên Âu (London) mở lúc 14:00 hoặc 15:00, rồi phiên Mỹ (New York) lúc 19:00 hoặc 20:00.</p>\n      <figure class=\"bct-figure\"><img src=\"/anh/cong-cu/gio-giao-dich-forex-phien-a-sydney-tokyo-1280.webp\" width=\"1280\" height=\"685\" alt=\"Đồng hồ 4 phiên lúc 10:00 sáng thứ Tư giờ Việt Nam: Sydney 03:00 – 12:00 và Tokyo 07:00 – 16:00 đang mở, London và New York đang đóng\"><figcaption>Phiên Á lúc 10:00 sáng thứ Tư 11/11/2026 giờ Việt Nam: Sydney và Tokyo cùng mở, còn London và New York phải tới chiều tối mới vào phiên.</figcaption></figure>\n      <p>Bảng trên là phần tóm tắt cho người cần xem nhanh. Muốn đọc kỹ đặc điểm từng phiên, giờ công bố tin kinh tế Mỹ theo giờ Việt Nam và các lưu ý khi đổi giờ mùa hè, xem bài <a href=\"/vi/gio-giao-dich-forex-theo-gio-viet-nam\">Giờ giao dịch forex theo giờ Việt Nam</a>.</p>\n\n      <h2 id=\"gio-tot-nhat\">Giờ Nào Giao Dịch Tốt Nhất?</h2>\n      <p>Không phải giờ nào cũng giống nhau. Lúc <b>hai phiên mở chồng lên nhau</b>, số người mua bán tăng vọt, thanh khoản dày hơn và spread thường hẹp lại — tức chi phí mỗi lệnh của bạn giảm. Đó là lý do dải \"mức trùng phiên\" ở trên đáng để nhìn trước khi vào lệnh.</p>\n      <figure class=\"bct-figure\"><img src=\"/anh/cong-cu/gio-giao-dich-forex-trung-phien-london-new-york-1280.webp\" width=\"1280\" height=\"916\" alt=\"Dải 24 giờ lúc 20:30 giờ Việt Nam mùa hè: London 14:00 – 23:00 và New York 19:00 – 04:00 cùng mở, dải sôi động cao nhất trong khung 19:00 – 23:00\"><figcaption>Tối thứ Ba 14/07/2026, 20:30 giờ Việt Nam: London và New York cùng mở, các thanh sôi động cao nhất trong ngày dồn vào khung 19:00 – 23:00.</figcaption></figure>\n      <ul>\n        <li><b>London – New York</b> (19:00 – 23:00 giờ VN) là khung sôi động nhất trong ngày, chiếm phần lớn khối lượng của cả thị trường. Đây cũng là lúc các tin kinh tế Mỹ ra.</li>\n        <li><b>Tokyo – London</b> (14:00 – 16:00 giờ VN) là khung chuyển giao Á sang Âu, biến động bắt đầu tăng dần và biên độ phiên Á thường bị phá vỡ ở đây.</li>\n        <li><b>Sydney – Tokyo</b> (07:00 – 13:00 giờ VN) là phiên Á, thường yên ả hơn, biên độ hẹp — hợp với người giao dịch theo vùng giá.</li>\n      </ul>\n      <p>Cần nói thẳng một điều: <b>\"giờ tốt nhất\" là giờ hợp với cách bạn giao dịch</b>, không phải giờ biến động nhất. Người lướt sóng cần thanh khoản dày và spread hẹp nên chọn khung trùng phiên; người đánh theo vùng giá lại thích phiên Á lặng sóng; còn người giữ lệnh nhiều ngày thì giờ vào lệnh gần như không quan trọng.</p>\n      <p>Các tin kinh tế Mỹ lớn như <a href=\"/vi/nonfarm-la-gi-cach-doc-bang-luong-phi-nong-nghiep-my\">bảng lương phi nông nghiệp (Nonfarm)</a> hay CPI thường ra lúc 08:30 giờ New York, tức 19:30 (mùa hè Mỹ) hoặc 20:30 (mùa đông Mỹ) giờ Việt Nam — nằm gọn trong khung London – New York. Ngày giờ ra tin của từng tuần xem ở <a href=\"/vi/tools/economic-calendar\">Lịch Kinh Tế</a>.</p>\n\n      <h2 id=\"gio-he-dong\">Giờ Mùa Hè, Giờ Mùa Đông — Vì Sao Lịch Xê Dịch</h2>\n      <p>Các trung tâm tài chính vẫn mở đúng 8 giờ sáng theo giờ địa phương của họ quanh năm. Cái thay đổi là <b>khoảng cách giữa giờ của họ và giờ của bạn</b>. Châu Âu đổi sang giờ mùa hè vào Chủ nhật cuối tháng 3 và quay lại vào Chủ nhật cuối tháng 10; Mỹ đổi sớm hơn và kết thúc muộn hơn; còn <b>Úc thì ngược hẳn</b> — họ vào mùa hè khi Bắc bán cầu vào mùa đông.</p>\n      <p>Hệ quả thực tế với người Việt: phiên London và New York <b>lùi lại một tiếng</b> vào khoảng cuối tháng 10, rồi <b>tiến lên một tiếng</b> vào khoảng giữa tháng 3. Phiên Sydney thì làm điều ngược lại. Phiên Tokyo là phiên duy nhất không bao giờ đổi, vì Nhật không dùng giờ mùa hè.</p>\n\n      <h2 id=\"gio-mong\">Giờ Nào Thị Trường Mỏng Nhất?</h2>\n      <p>Thị trường forex chạy liên tục, nhưng có một quãng trong ngày gần như chỉ còn Sydney — trung tâm nhỏ nhất trong bốn cái — là đang mở: khoảng <b>04:00 – 07:00 sáng giờ Việt Nam</b>, ngay sau khi New York đóng cửa và trước khi Tokyo vào phiên. Mùa đông Âu/Mỹ quãng này ngắn hơn, chừng 05:00 – 07:00.</p>\n      <p>Trong quãng đó thanh khoản mỏng, spread giãn rộng và giá dễ giật mạnh chỉ vì một lệnh lớn. Nếu bạn đặt lệnh chờ hoặc dừng lỗ sát giá, đây là lúc dễ bị quét nhất. Nhiều người giao dịch chuyên nghiệp đơn giản là không mở lệnh mới trong khung này.</p>\n      <p>Mốc New York đóng cửa (17:00 giờ New York, tức 04:00 hoặc 05:00 sáng giờ Việt Nam) cũng là lúc phần lớn sàn chốt ngày giao dịch và tính <a href=\"/vi/phi-swap-la-gi-phi-qua-dem-forex\">phí qua đêm (swap)</a> cho lệnh còn mở. Spread thường giãn rộng nhất trong vài phút quanh mốc này.</p>\n\n      <h2 id=\"cap-tien\">Cặp Tiền Nào Hợp Với Phiên Nào?</h2>\n      <p>Một cặp tiền thường sôi động nhất khi trung tâm tài chính của chính đồng tiền đó đang mở cửa. Đây là cách ghép nhanh:</p>\n      <div class=\"bct-tw\">\n        <table class=\"bct-t2\">\n          <thead><tr>\n            <th>Phiên</th>\n            <th>Sôi động nhất</th>\n            <th>Tính chất</th>\n          </tr></thead>\n          <tbody>\n            <tr><td>Sydney / Tokyo</td><td>AUD/USD, NZD/USD, USD/JPY, AUD/JPY</td><td>Biên độ hẹp, hay đi ngang</td></tr>\n            <tr><td>London</td><td>EUR/USD, GBP/USD, EUR/GBP, XAU/USD</td><td>Biến động mạnh, hay tạo xu hướng ngày</td></tr>\n            <tr><td>New York</td><td>USD/CAD, USD/JPY, EUR/USD, XAU/USD</td><td>Nhạy với tin kinh tế Mỹ</td></tr>\n          </tbody>\n        </table>\n      </div>\n      <p>Vàng (XAU/USD) là trường hợp đặc biệt: nó gần như không nhúc nhích trong phiên Á, rồi bung ra từ khi London mở và mạnh nhất trong khung London – New York.</p>\n\n      <h2 id=\"killzone\">Killzone Là Gì Và Rơi Vào Mấy Giờ?</h2>\n      <p><b>Killzone</b> là khái niệm của trường phái ICT, chỉ những khung giờ hẹp ngay đầu phiên London và đầu phiên New York — lúc dòng tiền tổ chức đổ vào mạnh nhất và giá hay tạo ra cú đảo chiều hoặc quét thanh khoản. Chúng được định nghĩa <b>theo giờ New York</b>, nên quy về giờ Việt Nam sẽ xê dịch theo mùa:</p>\n      <ul>\n        <li><b>London Killzone</b> — 02:00 – 05:00 giờ New York, tức <b>13:00 – 16:00 giờ VN</b> vào mùa hè Mỹ và 14:00 – 17:00 vào mùa đông.</li>\n        <li><b>New York Killzone</b> — 07:00 – 10:00 giờ New York, tức <b>18:00 – 21:00 giờ VN</b> vào mùa hè Mỹ và 19:00 – 22:00 vào mùa đông.</li>\n      </ul>\n      <p>Đây là <b>quy ước của một trường phái</b>, không phải giờ do sàn công bố. Giá trị của nó nằm ở chỗ buộc bạn giao dịch trong khung thanh khoản dày thay vì vào lệnh tuỳ hứng cả ngày — chứ bản thân cái tên không làm lệnh thắng.</p>\n\n      <h2 id=\"gap-cuoi-tuan\">Gap Cuối Tuần: Vì Sao Giá Nhảy Khi Mở Cửa Thứ Hai</h2>\n      <p>Thị trường đóng cửa khi New York kết thúc phiên thứ Sáu (khoảng 04:00 – 05:00 sáng thứ Bảy giờ VN) và mở lại cùng giờ đó vào sáng thứ Hai. Trong hơn hai ngày đóng cửa, tin tức vẫn xảy ra: bầu cử, phát biểu ngân hàng trung ương, xung đột địa chính trị. Giá không thể phản ứng dần, nên nó <b>nhảy một bước</b> ngay khi mở cửa — đó là gap.</p>\n      <p>Điều này liên quan trực tiếp tới việc quản trị rủi ro: <b>dừng lỗ không bảo vệ bạn qua một cái gap</b>, vì lệnh sẽ khớp ở giá mở cửa chứ không phải giá bạn đặt. Nếu giữ lệnh qua cuối tuần, hãy giảm khối lượng cho phù hợp — hoặc đóng lệnh trước khi thị trường nghỉ.</p>\n      <p>Muốn giảm khối lượng mà vẫn giữ đúng mức rủi ro đã định, tính lại bằng công cụ <a href=\"/vi/tools/position-size-calculator\">Tính Khối Lượng Vào Lệnh</a>. Cơ chế và ví dụ của gap đầu tuần được giải thích kỹ hơn trong bài <a href=\"/vi/gap-gia-la-gi-gap-dau-tuan\">gap giá là gì</a>.</p>\n\n      <h2 id=\"ngay-le\">Ngày Lễ Ngân Hàng Làm Thị Trường Vắng Đi</h2>\n      <p>Giờ phiên trên trang này là lịch của một tuần bình thường. Khi trung tâm tài chính nghỉ lễ, phiên đó gần như không có gì: khối lượng tụt, spread giãn, và biến động mất hẳn. Vài mốc đáng nhớ: <b>Giáng sinh và Tết dương lịch</b> (gần như cả thế giới nghỉ), <b>Thứ Sáu Tuần Thánh</b> (Âu – Mỹ), <b>Lễ Tạ ơn</b> (Mỹ, thứ Năm tuần thứ tư của tháng 11), <b>Tuần lễ Vàng</b> (Nhật, đầu tháng 5) và <b>Tết Nguyên đán</b> (Trung Quốc, Hong Kong, Singapore).</p>\n\n      <h2 id=\"chi-phi\">Giờ Giao Dịch Ảnh Hưởng Gì Tới Chi Phí?</h2>\n      <p>Spread giãn rộng vào lúc thị trường mỏng — đầu phiên Á, hoặc ngay sau khi New York đóng cửa. Vào lệnh đúng lúc đó, bạn trả nhiều hơn cho cùng một giao dịch. Chọn khung giờ thanh khoản tốt là cách giảm chi phí mà không phải đổi chiến lược.</p>\n      <p>Còn một khoản nữa mà nhiều người bỏ qua: phần hoa hồng và spread bạn đã trả cho sàn. Dù giao dịch giờ nào, khoản đó vẫn <b>được hoàn lại một phần qua BackComTrader</b> — và với người giao dịch thường xuyên, cộng dồn cả năm thì nó lớn hơn phần chênh lệch spread giữa các khung giờ rất nhiều.</p>\n      <p>Muốn hiểu một lệnh tốn bao nhiêu vì spread, xem bài <a href=\"/vi/spread-la-gi-trong-forex\">spread là gì</a>; còn mức hoàn phí của từng sàn nằm ở <a href=\"/vi/so-sanh-hoan-phi-cac-san\">bảng so sánh hoàn phí các sàn</a>.</p>\n\n      <h2 id=\"faq\">Câu Hỏi Thường Gặp</h2>\n      <div class=\"bct-faq\">\n        <details class=\"bct-qa\"><summary>Thị Trường Forex Mở Và Đóng Lúc Mấy Giờ Theo Giờ Việt Nam?</summary><div>Tuần forex mở lúc 17:00 Chủ Nhật và đóng lúc 17:00 thứ Sáu theo giờ New York, tức từ 04:00 sáng thứ Hai tới 04:00 sáng thứ Bảy giờ Việt Nam khi Mỹ dùng giờ mùa hè (giữa tháng 3 tới đầu tháng 11), và từ 05:00 tới 05:00 trong phần còn lại của năm. Chênh lệch một tiếng là do giờ mùa hè của Mỹ; phiên Sydney sáng thứ Hai cũng chỉ bắt đầu có giá từ mốc mở tuần này.</div></details><details class=\"bct-qa\"><summary>Giờ Nào Giao Dịch Forex Tốt Nhất Với Người Ở Việt Nam?</summary><div>Khung 19:00 – 23:00 giờ Việt Nam, khi London và New York cùng mở, là lúc thanh khoản dày nhất và spread hẹp nhất trong ngày. Rất thuận cho người đi làm giờ hành chính. Mùa đông Âu/Mỹ khung này lùi thành 20:00 – 00:00.</div></details><details class=\"bct-qa\"><summary>Vì Sao Giờ Phiên Thay Đổi Hai Lần Mỗi Năm?</summary><div>Vì châu Âu, Mỹ và Úc đổi giờ mùa hè, còn Việt Nam thì không. Các trung tâm vẫn mở 8 giờ sáng theo giờ của họ; chỉ khoảng cách so với giờ Việt Nam là thay đổi. Công cụ ở đầu trang tự tính phần này nên bạn không cần cộng trừ tay.</div></details><details class=\"bct-qa\"><summary>Giờ Nào Nên Tránh Giao Dịch?</summary><div>Khoảng 04:00 – 07:00 sáng giờ Việt Nam, khi New York đã đóng và Tokyo chưa mở, thanh khoản mỏng nhất trong ngày: spread giãn, giá dễ giật và dừng lỗ sát giá dễ bị quét. Ngày lễ lớn của Âu, Mỹ, Nhật, Trung Quốc cũng vậy.</div></details><details class=\"bct-qa\"><summary>Phiên Á Có Đáng Giao Dịch Không?</summary><div>Có, nhưng hợp với kiểu khác. Phiên Á biên độ hẹp và thường đi ngang, nên phù hợp với chiến lược mua bán theo vùng giá hơn là đuổi theo xu hướng. Các cặp có JPY, AUD, NZD chạy tốt nhất trong khung này.</div></details><details class=\"bct-qa\"><summary>Công Cụ Này Có Tự Đổi Theo Múi Giờ Máy Tôi Không?</summary><div>Có. Mặc định công cụ lấy đúng múi giờ trên thiết bị của bạn, và bạn đổi sang múi giờ khác bất cứ lúc nào. Toàn bộ tính toán chạy ngay trên trình duyệt, kể cả phần giờ mùa hè, nên số hiển thị luôn là giờ thật tại thời điểm bạn mở trang.</div></details><details class=\"bct-qa\"><summary>Giờ Phiên Có Áp Dụng Cho Vàng Và Tiền Mã Hoá Không?</summary><div>Vàng thì có: XAU/USD gần như đứng yên trong phiên Á rồi chạy mạnh từ khi London mở. Tiền mã hoá giao dịch 24/7 nên không có giờ đóng cửa, nhưng khối lượng vẫn dày lên rõ rệt trong phiên London và New York.</div></details><details class=\"bct-qa\"><summary>Hôm Nay Thị Trường Forex Có Mở Cửa Không?</summary><div>Từ thứ Hai tới thứ Sáu thì có: thị trường chạy liên tục từ 04:00 – 05:00 sáng thứ Hai tới 04:00 – 05:00 sáng thứ Bảy giờ Việt Nam, tức từ 17:00 Chủ Nhật tới 17:00 thứ Sáu giờ New York, còn thứ Bảy và Chủ Nhật thì nghỉ. Phiên Sydney sáng thứ Hai cũng chỉ mở từ mốc đó, dù theo giờ làm việc Sydney đã vào ca từ 03:00 trong các tháng Úc dùng giờ mùa hè. Muốn biết ngay lúc này, nhìn bốn thẻ phiên ở đầu trang: thẻ ghi Đang mở là phiên đó đang giao dịch.</div></details><details class=\"bct-qa\"><summary>Phiên Á Là Mấy Giờ Theo Giờ Việt Nam?</summary><div>Phiên Á gồm Sydney và Tokyo, kéo dài từ khoảng 03:00 – 04:00 sáng tới 16:00 giờ Việt Nam. Tokyo cố định 07:00 – 16:00 quanh năm vì Nhật không đổi giờ; Sydney mở 04:00 – 13:00 từ đầu tháng 4 tới đầu tháng 10 và 03:00 – 12:00 trong phần còn lại của năm, khi Úc dùng giờ mùa hè.</div></details>      </div>",
+ "articleNested": true,
+ "app": {
+  "eyebrow": "BackComTrader App",
+  "title": "Theo Dõi Hoàn Phí Mỗi Ngày",
+  "text": "Mọi khoản hoàn phí hiện rõ theo từng sàn, từng ngày. Quản lý ví và rút hoàn phí ở cùng một nơi.",
+  "cta": "Mở BackComTrader App",
+  "href": "https://app.backcom.io/vi/register"
+ },
+ "more": {
+  "title": "Công Cụ Khác",
+  "items": [
+   {
+    "href": "/vi/tools/position-size-calculator",
+    "label": "Tính Khối Lượng Vào Lệnh",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M6 3h12v18H6z\"></path><path d=\"M9 7h6\"></path><path d=\"M9 11h.01\"></path><path d=\"M12 11h.01\"></path><path d=\"M15 11h.01\"></path><path d=\"M9 14.5h.01\"></path><path d=\"M12 14.5h.01\"></path><path d=\"M15 14.5h.01\"></path><path d=\"M9 18h6\"></path></svg>"
+   },
+   {
+    "href": "/vi/tools/economic-calendar",
+    "label": "Lịch Kinh Tế",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 5h16v15H4z\"></path><path d=\"M8 3v4\"></path><path d=\"M16 3v4\"></path><path d=\"M4 10h16\"></path><path d=\"M8 14h3\"></path><path d=\"M8 17h6\"></path></svg>"
+   },
+   {
+    "href": "/vi/tools/candlestick-patterns",
+    "label": "Mô Hình Nến Nhật",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M8 3v3\"></path><path d=\"M8 15v6\"></path><path d=\"M16 4v5\"></path><path d=\"M16 17v3\"></path><path d=\"M5 6h6v9H5z\"></path><path d=\"M13 9h6v8h-6z\"></path></svg>"
+   },
+   {
+    "href": "/vi/tools/chi-so-so-hai-tham-lam",
+    "label": "Chỉ Số Sợ Hãi Và Tham Lam",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 17a8 8 0 1 1 16 0\"></path><path d=\"M12 17l4-5\"></path><path d=\"M4 17h2\"></path><path d=\"M18 17h2\"></path></svg>"
+   },
+   {
+    "href": "/vi/so-sanh-hoan-phi-cac-san",
+    "label": "So Sánh Hoàn Phí Các Sàn",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 20h18\"></path><path d=\"M6 17v-6\"></path><path d=\"M11 17V6\"></path><path d=\"M16 17v-9\"></path><path d=\"M20 17v-3\"></path></svg>"
+   },
+   {
+    "href": "/vi/tools/kiem-tra-tai-khoan",
+    "label": "Kiểm Tra Tài Khoản",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 3 5 6v5c0 4.5 3 8.4 7 10 4-1.6 7-5.5 7-10V6l-7-3z\"></path><path d=\"m9 12 2 2 4-4\"></path></svg>"
+   }
+  ],
+  "all": {
+   "label": "Xem Tất Cả Công Cụ",
+   "href": "/vi/tools"
+  }
+ },
+ "toc": {
+  "label": "Mục Lục",
+  "items": [
+   {
+    "href": "#huong-dan-su-dung",
+    "label": "Hướng Dẫn Xem Giờ Giao Dịch Forex"
+   },
+   {
+    "href": "#phien-la-gi",
+    "label": "Phiên Giao Dịch Forex Là Gì?"
+   },
+   {
+    "href": "#mo-cua-hom-nay",
+    "label": "Thị Trường Forex Hôm Nay Có Mở Cửa Không?"
+   },
+   {
+    "href": "#gio-viet-nam",
+    "label": "Giờ 4 Phiên Chính Theo Giờ Việt Nam"
+   },
+   {
+    "href": "#gio-tot-nhat",
+    "label": "Giờ Nào Giao Dịch Tốt Nhất?"
+   },
+   {
+    "href": "#gio-he-dong",
+    "label": "Giờ Mùa Hè, Giờ Mùa Đông — Vì Sao Lịch Xê Dịch"
+   },
+   {
+    "href": "#gio-mong",
+    "label": "Giờ Nào Thị Trường Mỏng Nhất?"
+   },
+   {
+    "href": "#cap-tien",
+    "label": "Cặp Tiền Nào Hợp Với Phiên Nào?"
+   },
+   {
+    "href": "#killzone",
+    "label": "Killzone Là Gì Và Rơi Vào Mấy Giờ?"
+   },
+   {
+    "href": "#gap-cuoi-tuan",
+    "label": "Gap Cuối Tuần: Vì Sao Giá Nhảy Khi Mở Cửa Thứ Hai"
+   },
+   {
+    "href": "#ngay-le",
+    "label": "Ngày Lễ Ngân Hàng Làm Thị Trường Vắng Đi"
+   },
+   {
+    "href": "#chi-phi",
+    "label": "Giờ Giao Dịch Ảnh Hưởng Gì Tới Chi Phí?"
+   },
+   {
+    "href": "#faq",
+    "label": "Câu Hỏi Thường Gặp"
+   }
+  ]
+ }
+}

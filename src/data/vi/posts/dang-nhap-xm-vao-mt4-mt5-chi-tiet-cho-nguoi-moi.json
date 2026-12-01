@@ -1,0 +1,223 @@
+{
+ "slug": "dang-nhap-xm-vao-mt4-mt5-chi-tiet-cho-nguoi-moi",
+ "lang": "vi",
+ "url": "/vi/dang-nhap-xm-vao-mt4-mt5-chi-tiet-cho-nguoi-moi",
+ "title": "Hướng Dẫn Đăng Nhập XM Vào MT4/MT5 Chi Tiết Cho Người Mới",
+ "seoTitle": "Hướng Dẫn Đăng Nhập XM Vào MT4/MT5 Chi Tiết Cho Người Mới",
+ "description": "Bạn sẽ được hướng dẫn đăng nhập XM vào MT4/MT5 trên máy tính, điện thoại và WebTrader, đồng thời biết cách xử lý những lỗi đăng nhập phổ biến.",
+ "excerpt": "Bạn sẽ được hướng dẫn đăng nhập XM vào MT4/MT5 trên máy tính, điện thoại và WebTrader, đồng…",
+ "category": "huong-dan",
+ "categoryName": "Hướng Dẫn Sàn",
+ "categories": [
+  "huong-dan",
+  "forex",
+  "xm"
+ ],
+ "tags": [
+  "Forex",
+  "XM"
+ ],
+ "author": "mrdat",
+ "reviewer": "",
+ "published": "2026-08-12",
+ "updated": "2026-08-20",
+ "publishedAt": "2026-08-12T13:30:58+00:00",
+ "updatedAt": "2026-08-20T06:21:48+00:00",
+ "readingMinutes": 9,
+ "cover": "/assets/img/posts/uploads/2026/08/anh-1-4-768x432.webp",
+ "coverAlt": "Hướng Dẫn Đăng Nhập XM Vào MT4/MT5 Chi Tiết Cho Người Mới",
+ "coverCard": "/assets/img/posts/uploads/2026/08/anh-1-4-300x169.webp",
+ "summaryLabel": "Tóm tắt",
+ "summary": "Bạn sẽ được hướng dẫn đăng nhập XM vào MT4/MT5 trên máy tính, điện thoại và WebTrader, đồng thời biết cách xử lý những lỗi đăng nhập phổ biến.",
+ "toc": [
+  {
+   "id": "dang_nhap_xm_vao_mt4mt5_can_chuan_bi_nhung_gi",
+   "text": "Đăng nhập XM vào MT4/MT5 cần chuẩn bị những gì?",
+   "level": 2
+  },
+  {
+   "id": "xac_dinh_tai_khoan_xm_dang_su_dung_mt4_hay_mt5",
+   "text": "Xác định tài khoản XM đang sử dụng MT4 hay MT5",
+   "level": 3
+  },
+  {
+   "id": "cach_lay_id_tai_khoan_mat_khau_giao_dich_va_server_xm",
+   "text": "Cách lấy ID tài khoản, mật khẩu giao dịch và Server XM",
+   "level": 3
+  },
+  {
+   "id": "huong_dan_dang_nhap_xm_vao_mt4mt5_tren_may_tinh",
+   "text": "Hướng dẫn đăng nhập XM vào MT4/MT5 trên máy tính",
+   "level": 2
+  },
+  {
+   "id": "cach_dang_nhap_tai_khoan_xm_vao_mt4",
+   "text": "Cách đăng nhập tài khoản XM vào MT4",
+   "level": 3
+  },
+  {
+   "id": "cach_dang_nhap_tai_khoan_xm_vao_mt5",
+   "text": "Cách đăng nhập tài khoản XM vào MT5",
+   "level": 3
+  },
+  {
+   "id": "cach_chuyen_doi_giua_nhieu_tai_khoan_xm_tren_metatrader",
+   "text": "Cách chuyển đổi giữa nhiều tài khoản XM trên MetaTrader",
+   "level": 3
+  },
+  {
+   "id": "cach_dang_nhap_xm_vao_mt4mt5_tren_dien_thoai",
+   "text": "Cách đăng nhập XM vào MT4/MT5 trên điện thoại",
+   "level": 2
+  },
+  {
+   "id": "dang_nhap_xm_vao_mt4_tren_android_va_iphone",
+   "text": "Đăng nhập XM vào MT4 trên Android và iPhone",
+   "level": 3
+  },
+  {
+   "id": "dang_nhap_xm_vao_mt5_tren_android_va_iphone",
+   "text": "Đăng nhập XM vào MT5 trên Android và iPhone",
+   "level": 3
+  },
+  {
+   "id": "cach_dang_nhap_xm_mt4mt5_bang_webtrader",
+   "text": "Cách đăng nhập XM MT4/MT5 bằng WebTrader",
+   "level": 2
+  },
+  {
+   "id": "dang_nhap_xm_mt4_webtrader",
+   "text": "Đăng nhập XM MT4 WebTrader",
+   "level": 3
+  },
+  {
+   "id": "dang_nhap_xm_mt5_webtrader",
+   "text": "Đăng nhập XM MT5 WebTrader",
+   "level": 3
+  },
+  {
+   "id": "cach_kiem_tra_tai_khoan_xm_da_dang_nhap_thanh_cong",
+   "text": "Cách kiểm tra tài khoản XM đã đăng nhập thành công",
+   "level": 2
+  },
+  {
+   "id": "kiem_tra_trang_thai_ket_noi_va_thong_tin_tai_khoan",
+   "text": "Kiểm tra trạng thái kết nối và thông tin tài khoản",
+   "level": 3
+  },
+  {
+   "id": "kiem_tra_so_du_gia_thi_truong_va_kha_nang_dat_lenh",
+   "text": "Kiểm tra số dư, giá thị trường và khả năng đặt lệnh",
+   "level": 3
+  },
+  {
+   "id": "cac_loi_dang_nhap_xm_vao_mt4mt5_thuong_gap",
+   "text": "Các lỗi đăng nhập XM vào MT4/MT5 thường gặp",
+   "level": 2
+  },
+  {
+   "id": "nhap_sai_id_mat_khau_hoac_server_xm",
+   "text": "Nhập sai ID, mật khẩu hoặc Server XM",
+   "level": 3
+  },
+  {
+   "id": "chon_nham_mt4_va_mt5",
+   "text": "Chọn nhầm MT4 và MT5",
+   "level": 3
+  },
+  {
+   "id": "loi_invalid_account_hoac_no_connection",
+   "text": "Lỗi “Invalid Account” hoặc “No Connection”",
+   "level": 3
+  },
+  {
+   "id": "dung_thong_tin_nhung_van_khong_dang_nhap_duoc",
+   "text": "Đúng thông tin nhưng vẫn không đăng nhập được",
+   "level": 3
+  },
+  {
+   "id": "tong_ket",
+   "text": "Tổng kết",
+   "level": 2
+  },
+  {
+   "id": "cau_hoi_thuong_gap_faq",
+   "text": "Câu hỏi thường gặp (FAQ)",
+   "level": 2
+  },
+  {
+   "id": "tai_khoan_xm_mt4_co_dang_nhap_duoc_tren_mt5_khong",
+   "text": "Tài khoản XM MT4 có đăng nhập được trên MT5 không?",
+   "level": 3
+  },
+  {
+   "id": "quen_mat_khau_giao_dich_xm_phai_lam_sao",
+   "text": "Quên mật khẩu giao dịch XM phải làm sao?",
+   "level": 3
+  },
+  {
+   "id": "lam_sao_biet_chinh_xac_server_cua_tai_khoan_xm",
+   "text": "Làm sao biết chính xác Server của tài khoản XM?",
+   "level": 3
+  },
+  {
+   "id": "tai_khoan_demo_xm_dang_nhap_mt4mt5_nhu_the_nao",
+   "text": "Tài khoản Demo XM đăng nhập MT4/MT5 như thế nào?",
+   "level": 3
+  }
+ ],
+ "html": "<p>Sau khi mở <strong>tài khoản XM</strong>, trader cần đăng nhập tài khoản giao dịch vào MetaTrader trước khi xem biểu đồ, theo dõi số dư hoặc đặt lệnh. Với người mới, lỗi thường gặp nhất là nhập sai ID, chọn nhầm server hoặc dùng tài khoản MT4 để đăng nhập vào MT5.</p>\n<p>Trong bài viết này, bạn sẽ được hướng dẫn <strong><a href=\"/vi/broker/xm\">đăng nhập XM</a> vào MT4/MT5</strong> trên máy tính, điện thoại và WebTrader, đồng thời biết cách xử lý những lỗi đăng nhập phổ biến.</p>\n<h2 id=\"dang_nhap_xm_vao_mt4mt5_can_chuan_bi_nhung_gi\">Đăng Nhập XM Vào MT4/MT5 Cần Chuẩn Bị Những Gì?</h2>\n<p>Trước khi mở MetaTrader, bạn nên chuẩn bị đầy đủ 3 thông tin:</p>\n<figure><img width=\"1024\" height=\"576\" src=\"/assets/img/posts/uploads/2026/08/anh-2-4-1024x576.webp\" alt=\"Đăng nhập XM vào MT4/MT5 cần chuẩn bị gì?\" loading=\"lazy\" decoding=\"async\"><figcaption>Đăng nhập XM vào MT4/MT5 cần chuẩn bị gì?</figcaption></figure>\n<p>Ngoài ra, cần xác định chính xác tài khoản được tạo trên <strong>MT4 hay MT5</strong>. Đây là hai nền tảng riêng biệt và tài khoản MT5 cần được sử dụng trên nền tảng MT5 tương ứng.</p>\n<p>Nếu chưa có tài khoản XM, trader có thể đăng ký bằng thông tin trong hộp dưới đây để được nhận hoàn phí khi giao dịch:</p>\n<aside data-block=\"broker-cta\" data-broker=\"XM\" data-code=\"BCGLOBAL\" data-copy-url=\"https://go.backcom.io/xm\" data-source=\"elementor\"><img width=\"614\" height=\"614\" src=\"/assets/img/posts/uploads/2025/12/xm.webp\" alt=\"XM\" loading=\"lazy\" decoding=\"async\"><p>Đăng ký tài khoản XM để hưởng <b>BONUS </b>dành cho người mới và nhận hoàn tới <b>90% hoa hồng IB</b> từ BackComTrader ngay hôm nay!</p>\n<p data-role=\"code\">Mã: <code>BCGLOBAL</code></p>\n<div data-role=\"timer\" data-elementor-id=\"e217602\" data-evergreen-interval=\"165540\"></div>\n<a href=\"https://go.backcom.io/xm\" target=\"_blank\" rel=\"sponsored nofollow noopener\" data-role=\"button\">Đăng Ký Tài Khoản XM</a></aside>\n<h3 id=\"xac_dinh_tai_khoan_xm_dang_su_dung_mt4_hay_mt5\">Xác Định Tài Khoản XM Đang Sử Dụng MT4 Hay MT5</h3>\n<p>Khi tạo tài khoản giao dịch, trader lựa chọn nền tảng MT4 hoặc MT5. Bạn cần dùng đúng ứng dụng tương ứng với loại tài khoản đã mở.</p>\n<p>Ví dụ:</p>\n<ol start=\"1\"><li>Tài khoản được tạo trên <strong>MT4</strong> → đăng nhập bằng MT4.</li><li>Tài khoản được tạo trên <strong>MT5</strong> → đăng nhập bằng MT5.</li><li>Có nhiều tài khoản XM → kiểm tra từng tài khoản trước khi nhập thông tin vào MetaTrader.</li></ol>\n<p>Nếu nhập đúng ID và mật khẩu nhưng chọn sai nền tảng, tài khoản vẫn có thể không đăng nhập được.</p>\n<h3 id=\"cach_lay_id_tai_khoan_mat_khau_giao_dich_va_server_xm\">Cách Lấy ID Tài Khoản, Mật Khẩu Giao Dịch Và Server XM</h3>\n<p>Thông tin đăng nhập được cung cấp khi tài khoản giao dịch XM được tạo. Trader nên kiểm tra email đăng ký và thông tin tài khoản của mình.</p>\n<p>Trong đó:</p>\n<ul><li><strong>ID:</strong> mã số nhận diện tài khoản giao dịch.</li><li><strong>Password:</strong> mật khẩu dùng để đăng nhập tài khoản trên MetaTrader.</li><li><strong>Server:</strong> máy chủ mà tài khoản đang được lưu trữ.</li></ul>\n<p>Server cần được chọn chính xác, đặc biệt khi XM có nhiều máy chủ khác nhau. Trên MT4, XM cũng cho phép người dùng tìm danh sách server giao dịch trực tiếp trong nền tảng.</p>\n<p>Nếu quên mật khẩu, bạn nên thực hiện quy trình đặt lại mật khẩu thay vì thử nhập nhiều mật khẩu khác nhau.</p>\n<h2 id=\"huong_dan_dang_nhap_xm_vao_mt4mt5_tren_may_tinh\">Hướng Dẫn Đăng Nhập XM Vào MT4/MT5 Trên Máy Tính</h2>\n<p>XM hiện hỗ trợ cả MT4 và MT5 cho máy tính. Sau khi cài đặt đúng nền tảng, quá trình đăng nhập chỉ mất vài bước.</p>\n<figure><img width=\"1024\" height=\"576\" src=\"/assets/img/posts/uploads/2026/08/anh-3-3-1024x576.webp\" alt=\"Hướng dẫn đăng nhập XM vào MT4/MT5 trên máy tính\" loading=\"lazy\" decoding=\"async\"><figcaption>Hướng dẫn đăng nhập XM vào MT4/MT5 trên máy tính</figcaption></figure>\n<h3 id=\"cach_dang_nhap_tai_khoan_xm_vao_mt4\">Cách Đăng Nhập Tài Khoản XM Vào MT4</h3>\n<p>Sau khi cài XM MT4 trên máy tính:</p>\n<ol start=\"1\"><li>Mở <strong>MetaTrader 4</strong>.</li><li>Chọn <strong>File</strong> trên thanh menu.</li><li>Chọn <strong>Login to Trade Account</strong>.</li><li>Nhập <strong>Login/ID tài khoản XM</strong>.</li><li>Nhập <strong>mật khẩu giao dịch</strong>.</li><li>Chọn đúng <strong>Server XM</strong>.</li><li>Nhấn <strong>Login</strong>.</li></ol>\n<p>Sau khi kết nối thành công, MT4 sẽ bắt đầu nhận dữ liệu giá từ server và hiển thị thông tin tài khoản giao dịch.</p>\n<p><strong>Lưu ý:</strong> Không sử dụng email đăng nhập Hồ sơ XM thay cho ID tài khoản giao dịch nếu màn hình MetaTrader đang yêu cầu Login/ID.</p>\n<h3 id=\"cach_dang_nhap_tai_khoan_xm_vao_mt5\">Cách Đăng Nhập Tài Khoản XM Vào MT5</h3>\n<p>Các bước trên MT5 tương tự:</p>\n<ol start=\"1\"><li>Khởi động <strong>MetaTrader 5</strong>.</li><li>Chọn <strong>File → Login to Trade Account</strong>.</li><li>Nhập ID tài khoản MT5.</li><li>Nhập mật khẩu giao dịch.</li><li>Chọn đúng server của tài khoản.</li><li>Xác nhận đăng nhập.</li></ol>\n<p>XM quy định muốn truy cập nền tảng MT5, trader cần có tài khoản MT5 tương ứng. Vì vậy không nên lấy ID của tài khoản MT4 để thử đăng nhập trên MT5</p>\n<h3 id=\"cach_chuyen_doi_giua_nhieu_tai_khoan_xm_tren_metatrader\">Cách Chuyển Đổi Giữa Nhiều Tài Khoản XM Trên MetaTrader</h3>\n<p>Nếu sở hữu nhiều tài khoản XM, bạn không cần cài nhiều ứng dụng MetaTrader.</p>\n<p>Để chuyển tài khoản:</p>\n<ol start=\"1\"><li>Mở MetaTrader.</li><li>Chọn <strong>File → Login to Trade Account</strong>.</li><li>Nhập ID của tài khoản muốn sử dụng.</li><li>Kiểm tra lại server.</li><li>Nhập mật khẩu và đăng nhập.</li></ol>\n<p>Trước khi đặt lệnh, hãy kiểm tra lại <strong>số tài khoản, số dư và server</strong> để tránh giao dịch nhầm tài khoản.</p>\n<h2 id=\"cach_dang_nhap_xm_vao_mt4mt5_tren_dien_thoai\">Cách Đăng Nhập XM Vào MT4/MT5 Trên Điện Thoại</h2>\n<p>Trader có thể sử dụng MT4 hoặc MT5 trên Android và iPhone. XM hiện có hướng dẫn đăng nhập riêng cho cả hai hệ điều hành.</p>\n<h3 id=\"dang_nhap_xm_vao_mt4_tren_android_va_iphone\">Đăng Nhập XM Vào MT4 Trên Android Và iPhone</h3>\n<figure><img width=\"1024\" height=\"576\" src=\"/assets/img/posts/uploads/2026/08/anh-4-3-1024x576.webp\" alt=\"Cách đăng nhập XM vào MT4 trên Android và iPhone\" loading=\"lazy\" decoding=\"async\"><figcaption>Cách đăng nhập XM vào MT4 trên Android và iPhone</figcaption></figure>\n<p>XM cũng hướng dẫn người dùng tìm XM trong danh sách broker và chọn đúng server trước khi nhập thông tin tài khoản.</p>\n<h3 id=\"dang_nhap_xm_vao_mt5_tren_android_va_iphone\">Đăng Nhập XM Vào MT5 Trên Android Và iPhone</h3>\n<p>Đối với MT5, quy trình gần giống MT4:</p>\n<ol start=\"1\"><li>Mở ứng dụng <strong>MetaTrader 5</strong>.</li><li>Chọn đăng nhập tài khoản hiện có.</li><li>Tìm broker bằng từ khóa <strong>XM</strong>.</li><li>Chọn server của tài khoản.</li><li>Nhập ID MT5.</li><li>Nhập mật khẩu.</li><li>Xác nhận đăng nhập.</li></ol>\n<p>Nếu XM xuất hiện nhiều server, không nên chọn ngẫu nhiên. Hãy đối chiếu chính xác tên server với thông tin tài khoản của bạn.</p>\n<p>Các bạn có thể tham khảo video hướng dẫn chi tiết cách đăng nhập XM vào MT4/MT5 dưới đây:</p>\n<figure data-block=\"video\"><iframe title=\"Hướng Dẫn Đăng Nhập XM Vào MT4/MT5 Chi Tiết Cho Người Mới Bắt Đầu | Backcom Insight | Backcom.io\" width=\"800\" height=\"450\" src=\"https://www.youtube-nocookie.com/embed/UIduxRWujLM?feature=oembed\" allow=\"accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share\" referrerpolicy=\"strict-origin-when-cross-origin\" allowfullscreen loading=\"lazy\"></iframe></figure>\n<h2 id=\"cach_dang_nhap_xm_mt4mt5_bang_webtrader\">Cách Đăng Nhập XM MT4/MT5 Bằng WebTrader</h2>\n<p>WebTrader phù hợp khi bạn muốn truy cập tài khoản nhanh mà không cần cài MetaTrader lên máy tính.</p>\n<p>XM hiện cung cấp WebTrader cho cả MT4 và MT5, hỗ trợ tài khoản Demo và tài khoản Real.</p>\n<h3 id=\"dang_nhap_xm_mt4_webtrader\">Đăng Nhập XM MT4 WebTrader</h3>\n<p>Quy trình cơ bản:</p>\n<ol start=\"1\"><li>Truy cập <strong>XM MT4 WebTrader</strong> từ website chính thức của XM.</li><li>Chọn server tài khoản.</li><li>Nhập ID MT4.</li><li>Nhập mật khẩu giao dịch.</li><li>Xác nhận đăng nhập.</li></ol>\n<p>Sau khi kết nối, trader có thể sử dụng nền tảng trực tiếp trên trình duyệt mà không cần tải MT4.</p>\n<h3 id=\"dang_nhap_xm_mt5_webtrader\">Đăng Nhập XM MT5 WebTrader</h3>\n<p>Với tài khoản MT5:</p>\n<ol start=\"1\"><li>Mở <strong>XM MT5 WebTrader</strong>.</li><li>Chọn server tương ứng.</li><li>Nhập ID tài khoản MT5.</li><li>Nhập mật khẩu.</li><li>Tiếp tục vào giao diện giao dịch.</li></ol>\n<p>WebTrader MT5 của XM yêu cầu người dùng chọn server trước khi truy cập tài khoản.</p>\n<h2 id=\"cach_kiem_tra_tai_khoan_xm_da_dang_nhap_thanh_cong\">Cách Kiểm Tra Tài Khoản XM Đã Đăng Nhập Thành Công</h2>\n<p>Không nên chỉ nhìn vào việc MetaTrader đã mở. Sau khi đăng nhập, hãy kiểm tra thêm thông tin tài khoản và trạng thái kết nối.</p>\n<h3 id=\"kiem_tra_trang_thai_ket_noi_va_thong_tin_tai_khoan\">Kiểm Tra Trạng Thái Kết Nối Và Thông Tin Tài Khoản</h3>\n<p>Một số dấu hiệu cho thấy tài khoản đã kết nối bình thường:</p>\n<ul><li>MetaTrader nhận dữ liệu giá thị trường.</li><li>Biểu đồ cập nhật.</li><li>Thông tin tài khoản được hiển thị.</li><li>Không còn thông báo lỗi đăng nhập hoặc mất kết nối.</li></ul>\n<p>Bạn cũng nên đối chiếu <strong>ID tài khoản</strong> đang hiển thị với tài khoản XM muốn sử dụng.</p>\n<h3 id=\"kiem_tra_so_du_gia_thi_truong_va_kha_nang_dat_lenh\">Kiểm Tra Số Dư, Giá Thị Trường Và Khả Năng Đặt Lệnh</h3>\n<p>Tiếp theo, kiểm tra:</p>\n<ol start=\"1\"><li><strong>Balance:</strong> số dư tài khoản có đúng không.</li><li><strong>Equity:</strong> giá trị vốn hiện tại.</li><li><strong>Market Watch:</strong> giá sản phẩm có cập nhật không.</li><li><strong>Trade:</strong> có thể mở cửa sổ đặt lệnh bình thường hay không.</li></ol>\n<p>Nếu thông tin tài khoản xuất hiện nhưng giá không cập nhật, vấn đề có thể nằm ở kết nối mạng hoặc kết nối tới server thay vì ID và mật khẩu.</p>\n<h2 id=\"cac_loi_dang_nhap_xm_vao_mt4mt5_thuong_gap\">Các Lỗi Đăng Nhập XM Vào MT4/MT5 Thường Gặp</h2>\n<p>XM khuyến nghị khi không thể đăng nhập MT4/MT5, người dùng nên kiểm tra lại ID, mật khẩu, server, kết nối internet và có thể khởi động hoặc cài đặt lại nền tảng.</p>\n<figure><img width=\"1024\" height=\"576\" src=\"/assets/img/posts/uploads/2026/08/anh-5-1-1024x576.webp\" alt=\"Các lỗi đăng nhập XM vào MT4/MT5 thường gặp\" loading=\"lazy\" decoding=\"async\"><figcaption>Các lỗi đăng nhập XM vào MT4/MT5 thường gặp</figcaption></figure>\n<h3 id=\"nhap_sai_id_mat_khau_hoac_server_xm\">Nhập Sai ID, Mật Khẩu Hoặc Server XM</h3>\n<p>Đây là nguyên nhân phổ biến nhất.</p>\n<p>Hãy kiểm tra lần lượt:</p>\n<ul><li>ID có đúng tài khoản không?</li><li>Có nhập nhầm mật khẩu không?</li><li>Server có đúng không?</li><li>Có khoảng trắng khi sao chép thông tin không?</li></ul>\n<p>Chỉ cần sai một trong ba thông tin <strong>ID – Password – Server</strong>, quá trình kết nối có thể thất bại.</p>\n<h3 id=\"chon_nham_mt4_va_mt5\">Chọn Nhầm MT4 Và MT5</h3>\n<p>MT4 và MT5 không phải hai phiên bản đăng nhập thay thế cho nhau.</p>\n<p>Ví dụ:</p>\n<ul><li>Có tài khoản MT4 → sử dụng MT4.</li><li>Có tài khoản MT5 → sử dụng MT5.</li></ul>\n<p>Nếu đang sử dụng MT4 nhưng muốn chuyển sang MT5, cần có tài khoản MT5 phù hợp thay vì chỉ tải MT5 rồi nhập ID MT4.</p>\n<h3 id=\"loi_invalid_account_hoac_no_connection\">Lỗi “Invalid Account” Hoặc “No Connection”</h3>\n<p>Nếu xuất hiện thông báo lỗi, hãy kiểm tra theo thứ tự:</p>\n<ol start=\"1\"><li>ID tài khoản.</li><li>Mật khẩu giao dịch.</li><li>Server XM.</li><li>Kết nối internet.</li><li>Khởi động lại MetaTrader.</li></ol>\n<p>Nếu vẫn không được, thử cập nhật hoặc cài đặt lại ứng dụng từ nguồn chính thức.</p>\n<h3 id=\"dung_thong_tin_nhung_van_khong_dang_nhap_duoc\">Đúng Thông Tin Nhưng Vẫn Không Đăng Nhập Được</h3>\n<p>Trong trường hợp đã kiểm tra ID, mật khẩu và server nhưng vẫn lỗi:</p>\n<ul><li>Thử đổi mạng Wi-Fi/4G/5G.</li><li>Tắt và mở lại MetaTrader.</li><li>Kiểm tra phiên bản ứng dụng.</li><li>Cài đặt lại MT4/MT5.</li><li>Kiểm tra lại server.</li><li>Liên hệ bộ phận hỗ trợ XM nếu lỗi vẫn tiếp tục.</li></ul>\n<p>XM cũng khuyến nghị liên hệ bộ phận hỗ trợ khi các bước kiểm tra cơ bản không giải quyết được vấn đề.</p>\n<h2 id=\"tong_ket\">Tổng Kết</h2>\n<p>Để <strong>đăng nhập XM vào MT4/MT5</strong> thành công, trader chỉ cần nhớ ba thông tin quan trọng: <strong>ID tài khoản, mật khẩu giao dịch và Server XM</strong>.</p>\n<p>Quan trọng nhất là:</p>\n<ol start=\"1\"><li>Xác định tài khoản đang sử dụng MT4 hay MT5.</li><li>Chọn đúng server.</li><li>Nhập đúng ID và mật khẩu.</li><li>Kiểm tra kết nối sau khi đăng nhập.</li></ol>\n<p>Nếu gặp lỗi, hãy kiểm tra lần lượt từng yếu tố thay vì liên tục thử đăng nhập lại. Cách này giúp xác định nguyên nhân nhanh hơn và hạn chế tình trạng chọn nhầm tài khoản hoặc server.</p>\n<p>Nếu chưa có tài khoản XM, trader có thể <a href=\"https://www.xmvnwebsite.com/vn/register/profile-account?utm_source=google.com&amp;utm_content=1306342&amp;utm_medium=affiliate&amp;clickid=b6456378-3199-47f0-bd13-2afca3ff8dab\" target=\"_blank\" rel=\"noopener\">đăng ký&nbsp;tài khoản XM</a>&nbsp;qua BackComTrader để nhận&nbsp;<strong>hoàn phí 90%</strong>&nbsp;hằng ngày!</p>\n<h2 id=\"cau_hoi_thuong_gap_faq\">Câu Hỏi Thường Gặp (FAQ)</h2>\n<div data-block=\"faq\"><details open><summary><h3 id=\"tai_khoan_xm_mt4_co_dang_nhap_duoc_tren_mt5_khong\">Tài Khoản XM MT4 Có Đăng Nhập Được Trên MT5 Không?</h3>\n</summary><div data-role=\"answer\"><p>Không nên sử dụng tài khoản MT4 để đăng nhập MT5. XM yêu cầu người muốn truy cập nền tảng MT5 sử dụng tài khoản MT5 tương ứng.</p>\n</div>\n</details>\n<details><summary><h3 id=\"quen_mat_khau_giao_dich_xm_phai_lam_sao\">Quên Mật Khẩu Giao Dịch XM Phải Làm Sao?</h3>\n</summary><div data-role=\"answer\"><p>Nếu quên mật khẩu, hãy sử dụng chức năng khôi phục hoặc đặt lại mật khẩu của XM. Sau khi tạo mật khẩu mới, dùng thông tin đó để đăng nhập lại MetaTrader.</p>\n</div>\n</details>\n<details><summary><h3 id=\"lam_sao_biet_chinh_xac_server_cua_tai_khoan_xm\">Làm Sao Biết Chính Xác Server Của Tài Khoản XM?</h3>\n</summary><div data-role=\"answer\"><p>Bạn có thể kiểm tra thông tin tài khoản được XM cung cấp khi mở tài khoản. Với MT4, XM cũng hướng dẫn người dùng mở danh sách <strong>Trading Servers</strong> trong nền tảng để tìm server tương ứng.</p>\n</div>\n</details>\n<details><summary><h3 id=\"tai_khoan_demo_xm_dang_nhap_mt4mt5_nhu_the_nao\">Tài Khoản Demo XM Đăng Nhập MT4/MT5 Như Thế Nào?</h3>\n</summary><div data-role=\"answer\"><p>Cách đăng nhập tài khoản Demo tương tự tài khoản Real:</p>\n<ol start=\"1\"><li>Mở đúng MT4 hoặc MT5.</li><li>Nhập ID Demo.</li><li>Nhập mật khẩu.</li><li>Chọn đúng server Demo tương ứng.</li><li>Đăng nhập.</li></ol>\n<p>XM WebTrader hiện cũng hỗ trợ truy cập cả tài khoản Demo và Real.</p>\n</div>\n</details>\n</div>\n<aside data-block=\"top-brokers\" aria-label=\"Top sàn Forex uy tín 2026\"><p data-role=\"badge\">★ Đề xuất</p>\n<p data-role=\"title\">Top sàn Forex uy tín 2026</p>\n<ul><li><a href=\"https://go.backcom.io/exness\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/01/exness.webp\" alt=\"Exness\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Exness</strong><span data-role=\"rating\">4.9</span><span data-role=\"label\">100% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://go.backcom.io/xm\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/12/xm.webp\" alt=\"XM\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>XM</strong><span data-role=\"rating\">4.8</span><span data-role=\"label\">90% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://go.backcom.io/hfm\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/05/hfm.webp\" alt=\"HFM\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>HFM</strong><span data-role=\"rating\">4.7</span><span data-role=\"label\">100% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://go.backcom.io/vantage\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/03/idQAXq_VIl_logos.webp\" alt=\"Vantage\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Vantage</strong><span data-role=\"rating\">4.6</span><span data-role=\"label\">100% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://ic.com/?camp=95095\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/08/ICMarkets.webp\" alt=\"IC Markets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>IC Markets</strong><span data-role=\"rating\">4.6</span><span data-role=\"label\">Hoàn phí $4 / lot</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://vtm.pro/la5-com/vi/0kpZyuRX\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/04/vtmarkets.webp\" alt=\"VTMarkets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>VTMarkets</strong><span data-role=\"rating\">4.5</span><span data-role=\"label\">100% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://go.backcom.io/ecmarkets\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2026/04/ec-markets.webp\" alt=\"ECMarkets\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>ECMarkets</strong><span data-role=\"rating\">4.4</span><span data-role=\"label\">100% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li><li><a href=\"https://ultgo.com/la-com/ENGLISH/BX0KiiF3\" target=\"_blank\" rel=\"sponsored nofollow noopener\"><img src=\"/assets/img/posts/uploads/2025/12/ultima.webp\" alt=\"Ultima\" width=\"48\" height=\"48\" loading=\"lazy\" decoding=\"async\"><strong>Ultima</strong><span data-role=\"rating\">4.4</span><span data-role=\"label\">100% hoa hồng IB</span><span data-role=\"cta\">Đăng ký</span></a></li></ul>\n</aside>",
+ "faq": [
+  {
+   "q": "Tài khoản XM MT4 có đăng nhập được trên MT5 không?",
+   "a": "Không nên sử dụng tài khoản MT4 để đăng nhập MT5. XM yêu cầu người muốn truy cập nền tảng MT5 sử dụng tài khoản MT5 tương ứng."
+  },
+  {
+   "q": "Quên mật khẩu giao dịch XM phải làm sao?",
+   "a": "Nếu quên mật khẩu, hãy sử dụng chức năng khôi phục hoặc đặt lại mật khẩu của XM. Sau khi tạo mật khẩu mới, dùng thông tin đó để đăng nhập lại MetaTrader."
+  },
+  {
+   "q": "Làm sao biết chính xác Server của tài khoản XM?",
+   "a": "Bạn có thể kiểm tra thông tin tài khoản được XM cung cấp khi mở tài khoản. Với MT4, XM cũng hướng dẫn người dùng mở danh sách Trading Servers trong nền tảng để tìm server tương ứng."
+  },
+  {
+   "q": "Tài khoản Demo XM đăng nhập MT4/MT5 như thế nào?",
+   "a": "Cách đăng nhập tài khoản Demo tương tự tài khoản Real: Mở đúng MT4 hoặc MT5.; Nhập ID Demo.; Nhập mật khẩu.; Chọn đúng server Demo tương ứng.; Đăng nhập. XM WebTrader hiện cũng hỗ trợ truy cập cả tài khoản Demo và Real."
+  }
+ ],
+ "related": [
+  "vao-cac-san-bang-1-1-1-1",
+  "xm-bi-chan-truy-cap-dns-chrome",
+  "cai-mt5-tren-vps"
+ ],
+ "alternates": {
+  "vi": "/vi/dang-nhap-xm-vao-mt4-mt5-chi-tiet-cho-nguoi-moi",
+  "en": "/en/how-to-log-in-to-xm-mt4-mt5"
+ },
+ "blocks": [
+  "broker-cta",
+  "faq",
+  "top-brokers",
+  "video"
+ ],
+ "source": "https://backcom.io/vi/dang-nhap-xm-vao-mt4-mt5-chi-tiet-cho-nguoi-moi",
+ "listReadingMinutes": 10,
+ "images": [
+  "/assets/img/posts/uploads/2026/08/anh-2-4-1024x576.webp",
+  "/assets/img/posts/uploads/2025/12/xm.webp",
+  "/assets/img/posts/uploads/2026/08/anh-3-3-1024x576.webp",
+  "/assets/img/posts/uploads/2026/08/anh-4-3-1024x576.webp",
+  "/assets/img/posts/uploads/2026/08/anh-5-1-1024x576.webp",
+  "/assets/img/posts/uploads/2026/01/exness.webp",
+  "/assets/img/posts/uploads/2025/05/hfm.webp",
+  "/assets/img/posts/uploads/2026/03/idQAXq_VIl_logos.webp",
+  "/assets/img/posts/uploads/2026/08/ICMarkets.webp",
+  "/assets/img/posts/uploads/2026/04/vtmarkets.webp",
+  "/assets/img/posts/uploads/2026/04/ec-markets.webp",
+  "/assets/img/posts/uploads/2025/12/ultima.webp"
+ ],
+ "rating": {
+  "score": 0,
+  "count": 0
+ }
+}
