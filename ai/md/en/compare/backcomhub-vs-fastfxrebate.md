@@ -1,7 +1,7 @@
-<!-- Backcomhub vs FastFXRebate: data comparison | Data date 2026-12-01 | HTML: ../../../html/en/compare/backcomhub-vs-fastfxrebate.html -->
+<!-- Backcomhub vs FastFXRebate: data comparison | Data date 2026-12-02 | HTML: ../../../html/en/compare/backcomhub-vs-fastfxrebate.html -->
 # Backcomhub vs FastFXRebate
 
-Rebate platforms · Data date: 2026-12-01 · [Backcomhub](../entities/backcomhub.md) · [FastFXRebate](../entities/fastfxrebate.md)
+Rebate platforms · Data date: 2026-12-02 · [Backcomhub](../entities/backcomhub.md) · [FastFXRebate](../entities/fastfxrebate.md)
 
 | Field | Backcomhub | FastFXRebate | Leader |
 | --- | --- | --- | --- |
@@ -10,7 +10,6 @@ Rebate platforms · Data date: 2026-12-01 · [Backcomhub](../entities/backcomhub
 | Forex brokers listed | 6[^2] | 3[^5] | Backcomhub (more) |
 | Crypto exchanges listed | 6[^2] | unknown | — |
 | Maximum Forex rebate share (%) | 100 (Exness)[^4] | 100 (rebate from the broker)[^5] | — |
-| Maximum crypto rebate share (%) | 50 (Bybit)[^2] | unknown | — |
 | Payout schedule | Exness: daily at 12:00; all: site states automatic payment every day[^4][^1] | JustMarkets: daily; Tickmill: weekly; RoboForex: daily[^5] | — |
 | Payout methods | Exness internal wallet; Vietnamese bank account[^4] | credited directly to the broker trading account[^5] | — |
 | Site languages | 1 (vi)[^2] | unknown | — |

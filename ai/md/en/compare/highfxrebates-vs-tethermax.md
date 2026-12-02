@@ -1,7 +1,7 @@
-<!-- HighFxRebates vs TetherMax: data comparison | Data date 2026-12-01 | HTML: ../../../html/en/compare/highfxrebates-vs-tethermax.html -->
+<!-- HighFxRebates vs TetherMax: data comparison | Data date 2026-12-02 | HTML: ../../../html/en/compare/highfxrebates-vs-tethermax.html -->
 # HighFxRebates vs TetherMax
 
-Rebate platforms · Data date: 2026-12-01 · [HighFxRebates](../entities/highfxrebates.md) · [TetherMax](../entities/tethermax.md)
+Rebate platforms · Data date: 2026-12-02 · [HighFxRebates](../entities/highfxrebates.md) · [TetherMax](../entities/tethermax.md)
 
 | Field | HighFxRebates | TetherMax | Leader |
 | --- | --- | --- | --- |

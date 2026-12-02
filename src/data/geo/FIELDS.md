@@ -9,7 +9,7 @@ Common rule (G2): a field's `source` is one URL. When items inside an array `val
 - `address`, string, -, Địa chỉ công bố trên website / Address published on the site
 - `governing_law`, string, -, Luật áp dụng và nơi giải quyết tranh chấp theo điều khoản / Governing law and dispute venue in the terms
 - `supported_brokers`, string[], -, Các sàn Forex/CFD có chương trình hoàn phí trên trang / Forex/CFD brokers listed with a rebate program
-- `supported_exchanges`, string[], -, Các sàn Crypto có chương trình hoàn phí; `[]` chỉ khi trang nói rõ là không có / Crypto exchanges listed with a rebate program; `[]` only when the page explicitly says there are none
+- `supported_exchanges`, string[], -, Các sàn Crypto có chương trình hoàn phí; `[]` chỉ khi trang nói rõ là không có / Crypto exchanges listed with a rebate program; `[]` only when the page explicitly says there are none (or, for BackComTrader, when the owner hides every exchange: docs/DECISIONS.md "Supported brokers", 2026-12-02)
 - `rebate_share_pct`, object[], % , Tỷ lệ hoàn: `{scope|venue, max_pct|pct|value, basis}`; basis = "IB commission" (hoa hồng IB) hoặc "trading fees" (phí giao dịch) / Rebate share: `{scope|venue, max_pct|pct|value, basis}`; basis is the IB commission or the trading fee
 - `xauusd_rebate`, object[], USD/lot, Mức hoàn vàng XAU/USD theo sàn và loại tài khoản/link: `{broker, account, rebate, unit, note}` / Gold rebate per lot by broker and account/link type
 - `eurusd_rebate`, object[], USD/lot, Mức hoàn EUR/USD theo sàn và loại tài khoản: `{broker, account, rebate, unit}` / EUR/USD rebate per lot by broker and account type
@@ -25,6 +25,7 @@ Common rule (G2): a field's `source` is one URL. When items inside an array `val
 - `vip_program`, string, -, Chương trình VIP/khối lượng lớn / VIP or high-volume program
 - `tracking_dashboard`, string, -, Ứng dụng/dashboard theo dõi hoàn phí và nền tảng hỗ trợ / Rebate tracking app or dashboard and its platforms
 - `terms_published`, object, -, `{published: true, version, effective}`: có điều khoản dịch vụ công khai / Whether terms of service are published, with version and effective date
+- `social_profiles`, object[], -, Trang mạng xã hội chính thức: `{network, url}` (BackComTrader: theo quyết định chủ sở hữu 2026-12-02, cùng danh sách với src/config/brand.mjs SOCIALS) / Official social profiles `{network, url}` (BackComTrader: owner decision 2026-12-02, same list as src/config/brand.mjs SOCIALS)
 - `stated_trademark`, string, -, Tuyên bố về nhãn hiệu đã đăng ký trên trang (chưa đối chiếu cơ quan đăng ký) / Trademark registration claimed on the site (not checked against the register)
 
 ## broker and exchange keys (G1)

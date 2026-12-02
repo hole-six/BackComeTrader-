@@ -40,11 +40,47 @@ export const BRAND = Object.freeze({
     telegramGlobal: 'https://t.me/backcomtradervn',
     telegramClub: 'https://t.me/backcomtradervn',
     telegramBot: 'https://t.me/BackcomOfficialBot',
-    x: '@backcom_io',
   }),
   colors: Object.freeze({ gold: '#FFC72C', goldText: '#805B00', ink: '#121110', paper: '#F7F6F2', graphite: '#0B0B0C', tile: '#16161A' }),
   themeColor: Object.freeze({ dark: '#0B0B0C', light: '#F6F5F1' }),
 });
+
+// Official socials (owner, docs/DECISIONS.md "Socials" 2026-12-02): the ONE place for them. Footer icons, the community and
+// contact pages, the Organization sameAs (src/lib/seo.mjs) and the AI hub entity read this list. backcom.io's old
+// facebook / youtube / tiktok / x / instagram handles are not ours: they are rewritten to ours (facebook, youtube, tiktok) or unlinked
+// (x, instagram: no account of ours, so the slot is hidden) by socialsHtml(). Zalo / WhatsApp contact links stay.
+export const SOCIALS = Object.freeze([
+  Object.freeze({ key: 'facebook', label: 'Facebook', href: 'https://www.facebook.com/share/1Bhr6mVALj/', img: '/assets/img/brand/support/facebook.svg' }),
+  Object.freeze({ key: 'youtube', label: 'YouTube', href: 'https://www.youtube.com/@backcomtradervn', img: '/assets/img/brand/support/youtube.svg' }),
+  Object.freeze({ key: 'telegram', label: 'Telegram', href: 'https://t.me/backcomtradervn', img: '/assets/img/brand/support/telegram.svg' }),
+  Object.freeze({ key: 'tiktok', label: 'TikTok', href: 'https://www.tiktok.com/@backcomtrader.vn', img: '/assets/img/brand/support/tiktok.svg' }),
+]);
+export const SOCIAL = Object.freeze(Object.fromEntries(SOCIALS.map((s) => [s.key, s.href])));
+export const SAME_AS = Object.freeze(SOCIALS.map((s) => s.href));
+// old backcom.io handles -> replacement (null = no new account: hide the slot / unlink)
+const OLD_SOCIAL_SRC = String.raw`https?:\/\/(?:www\.|m\.)?(?:facebook\.com\/backcom\.?io|youtube\.com\/@backcom(?:io|global|vn|vietnam)|tiktok\.com\/@?backcom(?:\.io|vn|io)|(?:x|twitter)\.com\/backcom_?io|instagram\.com\/backcom(?:\.io|io|vn)?)\/?(?![\w.-])`;
+export const OLD_SOCIAL_RE = new RegExp(OLD_SOCIAL_SRC, 'gi');
+const OLD_SOCIAL_ONE = new RegExp(`^${OLD_SOCIAL_SRC}`, 'i');
+/** replacement for an old backcom.io social URL: our URL, null (no new account: hide/unlink), undefined (not an old handle). */
+export function socialFor(href) {
+  const h = String(href || '').trim();
+  if (!OLD_SOCIAL_ONE.test(h)) return undefined;
+  if (/facebook\.com/i.test(h)) return SOCIAL.facebook;
+  if (/youtube\.com/i.test(h)) return SOCIAL.youtube;
+  if (/tiktok\.com/i.test(h)) return SOCIAL.tiktok;
+  return null;
+}
+/** rewrite old facebook / youtube / tiktok handles to ours; unlink anchors to the old x / instagram handles. */
+export function socialsHtml(html) {
+  if (!html || !/backcom/i.test(html)) return html;
+  return String(html)
+    .replace(/<a\b([^>]*?)\bhref="([^"]*)"([^>]*)>([\s\S]*?)<\/a>/gi, (all, pre, href, post, inner) => {
+      const to = socialFor(href);
+      if (to === undefined || /<a\b/i.test(inner)) return all;
+      return to ? `<a${pre}href="${to}"${post}>${inner}</a>` : inner;
+    })
+    .replace(OLD_SOCIAL_RE, (u) => socialFor(u) || u);
+}
 
 export const { name, short, legacyName, domain } = BRAND;
 export default BRAND;
@@ -166,6 +202,7 @@ export function brandHtml(html) {
     .replaceAll('https://zalo.me/0358360365', 'https://zalo.me/0826016666')
     .replaceAll('0358.360.365', '0826016666')
     .replaceAll('0358360365', '0826016666');
+  html = socialsHtml(html);
   if (!HAS_LEGACY.test(html)) return html;
   let out = '';
   let i = 0;

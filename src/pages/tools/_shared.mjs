@@ -142,3 +142,23 @@ ${crumbs(d.crumbs, d.crumbAria)}
 export function jsonScript(id, data) {
   return `<script type="application/json" id="${id}">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>`;
 }
+
+// ---- Supported brokers (docs/DECISIONS.md "Supported brokers" 2026-12-02; switch: src/config/brokers.mjs).
+// Copy written for the full venue list is limited to the supported ones: "Exness, XM, HFM, Vantage, ECMarkets…" lists, and
+// the crypto-exchange rebate CTA on the EN fear & greed page (no exchange is offered while crypto is hidden).
+import { isSupported, kindSupported } from '../../config/brokers.mjs';
+const VENUE_NAME = String.raw`Exness|XM|Vantage|HFM|HF Markets|EC ?Markets|IC Markets|VT ?Markets|Ultima(?: Markets)?|Tickmill|TMGM|OKX|Bybit|BingX|Binance|Bitget|MEXC|Gate\.io|KuCoin|Bitunix`;
+const LIST_RE = new RegExp(String.raw`\b(?:${VENUE_NAME})(?:, (?:${VENUE_NAME})){2,}\b(?:…| and more)?`, 'g');
+export function supportedText(s, lang) {
+  if (typeof s !== 'string') return s;
+  let out = s.replace(LIST_RE, (run) => {
+    const names = run.replace(/(?:…| and more)$/, '').split(', ').filter((n) => isSupported(n));
+    return names.length < 2 ? names.join('') : `${names.slice(0, -1).join(', ')} ${lang === 'vi' ? 'và' : 'and'} ${names[names.length - 1]}`;
+  });
+  if (!kindSupported('crypto')) {
+    out = out.replace(/part of the fees you pay on a linked exchange still <b>comes back to you as a rebate through BackComTrader<\/b>\. See the <a href="\/en\/exchange">list of crypto exchanges with rebates<\/a> for the rate on each one\./,
+      'part of the fees you pay at a supported forex broker still <b>comes back to you as a rebate through BackComTrader</b>. See the <a href="/en/broker">forex broker rebate table</a> for the rate at each one.');
+  }
+  return out;
+}
+export const supportedDeep = (v, lang) => (typeof v === 'string' ? supportedText(v, lang) : Array.isArray(v) ? v.map((x) => supportedDeep(x, lang)) : v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, supportedDeep(x, lang)])) : v);

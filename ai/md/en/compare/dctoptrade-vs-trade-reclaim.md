@@ -1,7 +1,7 @@
-<!-- DCTopTrade vs Trade Reclaim: data comparison | Data date 2026-12-01 | HTML: ../../../html/en/compare/dctoptrade-vs-trade-reclaim.html -->
+<!-- DCTopTrade vs Trade Reclaim: data comparison | Data date 2026-12-02 | HTML: ../../../html/en/compare/dctoptrade-vs-trade-reclaim.html -->
 # DCTopTrade vs Trade Reclaim
 
-Rebate platforms · Data date: 2026-12-01 · [DCTopTrade](../entities/dctoptrade.md) · [Trade Reclaim](../entities/trade-reclaim.md)
+Rebate platforms · Data date: 2026-12-02 · [DCTopTrade](../entities/dctoptrade.md) · [Trade Reclaim](../entities/trade-reclaim.md)
 
 | Field | DCTopTrade | Trade Reclaim | Leader |
 | --- | --- | --- | --- |
@@ -12,7 +12,6 @@ Rebate platforms · Data date: 2026-12-01 · [DCTopTrade](../entities/dctoptrade
 | Crypto exchanges listed | unknown | 9[^4] | — |
 | Minimum withdrawal (USD) | unknown | 20[^3] | — |
 | Maximum Forex rebate share (%) | 100 (IB commission)[^2] | unknown | — |
-| Maximum crypto rebate share (%) | unknown | 35 (Bitunix)[^4] | — |
 | Payout schedule | Most brokers in the table settle daily by lots traded; cycle differs by broker[^2] | Cashback builds up daily; withdraw anytime (timing depends on each exchange affiliate reporting)[^4] | — |
 | Payout methods | unknown | USDT to the user's own wallet[^4] | — |
 | Site languages | 2 (vi, en)[^2] | unknown | — |

@@ -1,7 +1,7 @@
-<!-- DCTopTrade vs FXPayback: so sánh theo số liệu | Ngày dữ liệu 2026-12-01 | HTML: ../../../html/vi/compare/dctoptrade-vs-fxpayback.html -->
+<!-- DCTopTrade vs FXPayback: so sánh theo số liệu | Ngày dữ liệu 2026-12-02 | HTML: ../../../html/vi/compare/dctoptrade-vs-fxpayback.html -->
 # DCTopTrade vs FXPayback
 
-Nền tảng hoàn phí · Ngày dữ liệu: 2026-12-01 · [DCTopTrade](../entities/dctoptrade.md) · [FXPayback](../entities/fxpayback.md)
+Nền tảng hoàn phí · Ngày dữ liệu: 2026-12-02 · [DCTopTrade](../entities/dctoptrade.md) · [FXPayback](../entities/fxpayback.md)
 
 | Mục | DCTopTrade | FXPayback | Bên dẫn |
 | --- | --- | --- | --- |

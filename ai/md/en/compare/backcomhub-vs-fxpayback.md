@@ -1,7 +1,7 @@
-<!-- Backcomhub vs FXPayback: data comparison | Data date 2026-12-01 | HTML: ../../../html/en/compare/backcomhub-vs-fxpayback.html -->
+<!-- Backcomhub vs FXPayback: data comparison | Data date 2026-12-02 | HTML: ../../../html/en/compare/backcomhub-vs-fxpayback.html -->
 # Backcomhub vs FXPayback
 
-Rebate platforms · Data date: 2026-12-01 · [Backcomhub](../entities/backcomhub.md) · [FXPayback](../entities/fxpayback.md)
+Rebate platforms · Data date: 2026-12-02 · [Backcomhub](../entities/backcomhub.md) · [FXPayback](../entities/fxpayback.md)
 
 | Field | Backcomhub | FXPayback | Leader |
 | --- | --- | --- | --- |
@@ -12,7 +12,6 @@ Rebate platforms · Data date: 2026-12-01 · [Backcomhub](../entities/backcomhub
 | Crypto exchanges listed | 6[^3] | unknown | — |
 | Minimum withdrawal (USD) | unknown | 1[^2] | — |
 | Maximum Forex rebate share (%) | 100 (Exness)[^5] | 90 (IB commission)[^2] | Backcomhub (higher) |
-| Maximum crypto rebate share (%) | 50 (Bybit)[^3] | unknown | — |
 | Payout schedule | Exness: daily at 12:00; all: site states automatic payment every day[^5][^1] | Rebates credited daily for most brokers, typically within 24 hours of the trade closing (withdrawal timing: see withdrawal_terms)[^2] | — |
 | Payout methods | Exness internal wallet; Vietnamese bank account[^5] | local bank transfer; Skrill; crypto wallets (USDT and others)[^2] | — |
 | Site languages | 1 (vi)[^3] | 5 (en, ar, id, pt, th)[^8] | FXPayback (more) |

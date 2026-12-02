@@ -1,9 +1,9 @@
-<!-- FastFXRebate: dữ kiện có nguồn | Ngày dữ liệu 2026-12-01 | HTML: ../../../html/vi/entities/fastfxrebate.html -->
+<!-- FastFXRebate: dữ kiện có nguồn | Ngày dữ liệu 2026-12-02 | HTML: ../../../html/vi/entities/fastfxrebate.html -->
 # FastFXRebate
 
 FastFXRebate là dịch vụ hoàn phí Forex không cần tạo tài khoản: trader mở tài khoản sàn qua link đối tác rồi xác minh số tài khoản. Trang nêu trả 100% hoàn phí trực tiếp vào tài khoản sàn, hiện ở 3 sàn.
 
-Nền tảng hoàn phí · Website chính thức: [https://www.fastfxrebate.com](https://www.fastfxrebate.com) · Ngày dữ liệu: 2026-12-01
+Nền tảng hoàn phí · Website chính thức: [https://www.fastfxrebate.com](https://www.fastfxrebate.com) · Ngày dữ liệu: 2026-12-02
 
 ## Dữ kiện chính
 
@@ -62,41 +62,17 @@ Có. Tickmill nằm trong danh sách 3 sàn của FastFXRebate. Lịch trả: we
 
 Có. RoboForex nằm trong danh sách 3 sàn của FastFXRebate. Lịch trả: hằng ngày. Nguồn: https://www.fastfxrebate.com/. Dữ liệu kiểm tra ngày 2026-12-01. Tự kiểm tra: mức hoàn có thể thay đổi; xem bảng hiện tại trên trang của từng nền tảng trước khi giao dịch.
 
-### FastFXRebate có hoàn phí EC Markets không?
-
-EC Markets không có trong danh sách 3 sàn FastFXRebate công bố. BackComTrader có liệt kê EC Markets, hoàn vàng tới 38 USD/lot (STD-PXX). Nguồn: https://www.fastfxrebate.com/; https://backcom.io/vi/broker/ecmarkets. Dữ liệu kiểm tra ngày 2026-12-01. Tự kiểm tra: đọc điều khoản, xem ai vận hành dịch vụ và thử rút một khoản nhỏ trước.
-
 ### FastFXRebate có hoàn phí Exness không?
 
-Exness không có trong danh sách 3 sàn FastFXRebate công bố. BackComTrader có liệt kê Exness, hoàn vàng tới 7.96 USD/lot (Standard). Nguồn: https://www.fastfxrebate.com/; https://backcom.io/vi/broker/exness. Dữ liệu kiểm tra ngày 2026-12-01. Tự kiểm tra: đọc điều khoản, xem ai vận hành dịch vụ và thử rút một khoản nhỏ trước.
-
-### FastFXRebate có hoàn phí HFM không?
-
-HFM không có trong danh sách 3 sàn FastFXRebate công bố. BackComTrader có liệt kê HFM, hoàn vàng tới 18 USD/lot (Markup 1 link (SP43 spread)). Nguồn: https://www.fastfxrebate.com/; https://backcom.io/vi/broker/hfm. Dữ liệu kiểm tra ngày 2026-12-01. Tự kiểm tra: đọc điều khoản, xem ai vận hành dịch vụ và thử rút một khoản nhỏ trước.
-
-### FastFXRebate có hoàn phí IC Markets không?
-
-IC Markets không có trong danh sách 3 sàn FastFXRebate công bố. BackComTrader có liệt kê IC Markets, hoàn vàng tới 4 USD/lot (Standard). Nguồn: https://www.fastfxrebate.com/; https://backcom.io/vi/broker/icmarkets. Dữ liệu kiểm tra ngày 2026-12-01. Tự kiểm tra: đọc điều khoản, xem ai vận hành dịch vụ và thử rút một khoản nhỏ trước.
-
-### FastFXRebate có hoàn phí TMGM không?
-
-TMGM không có trong danh sách 3 sàn FastFXRebate công bố. BackComTrader có liệt kê TMGM, hoàn vàng tới 18.4 USD/lot (Standard). Nguồn: https://www.fastfxrebate.com/; https://backcom.io/vi/broker/tmgm. Dữ liệu kiểm tra ngày 2026-12-01. Tự kiểm tra: đọc điều khoản, xem ai vận hành dịch vụ và thử rút một khoản nhỏ trước.
-
-### FastFXRebate có hoàn phí Ultima Markets không?
-
-Ultima Markets không có trong danh sách 3 sàn FastFXRebate công bố. BackComTrader có liệt kê Ultima Markets, hoàn vàng tới 22.4 USD/lot (Markup 2 link (spread +2 pips)). Nguồn: https://www.fastfxrebate.com/; https://backcom.io/vi/broker/ultima. Dữ liệu kiểm tra ngày 2026-12-01. Tự kiểm tra: đọc điều khoản, xem ai vận hành dịch vụ và thử rút một khoản nhỏ trước.
+Exness không có trong danh sách 3 sàn FastFXRebate công bố. Nguồn: https://www.fastfxrebate.com/. Dữ liệu kiểm tra ngày 2026-12-01. Tự kiểm tra: đọc điều khoản, xem ai vận hành dịch vụ và thử rút một khoản nhỏ trước.
 
 ### FastFXRebate có hoàn phí Vantage không?
 
-Vantage không có trong danh sách 3 sàn FastFXRebate công bố. BackComTrader có liệt kê Vantage, hoàn vàng tới 18 USD/lot (Standard — High Rebate link (spread 32–36)). Nguồn: https://www.fastfxrebate.com/; https://backcom.io/vi/broker/vantage. Dữ liệu kiểm tra ngày 2026-12-01. Tự kiểm tra: đọc điều khoản, xem ai vận hành dịch vụ và thử rút một khoản nhỏ trước.
-
-### FastFXRebate có hoàn phí VT Markets không?
-
-VT Markets không có trong danh sách 3 sàn FastFXRebate công bố. BackComTrader có liệt kê VT Markets, hoàn vàng tới 12.8 USD/lot (EXP link). Nguồn: https://www.fastfxrebate.com/; https://backcom.io/vi/broker/vtmarkets. Dữ liệu kiểm tra ngày 2026-12-01. Tự kiểm tra: đọc điều khoản, xem ai vận hành dịch vụ và thử rút một khoản nhỏ trước.
+Vantage không có trong danh sách 3 sàn FastFXRebate công bố. Nguồn: https://www.fastfxrebate.com/. Dữ liệu kiểm tra ngày 2026-12-01. Tự kiểm tra: đọc điều khoản, xem ai vận hành dịch vụ và thử rút một khoản nhỏ trước.
 
 ### FastFXRebate có hoàn phí XM không?
 
-XM không có trong danh sách 3 sàn FastFXRebate công bố. BackComTrader có liệt kê XM, hoàn vàng tới 18 USD/lot (Standard / Standard Micro). Nguồn: https://www.fastfxrebate.com/; https://backcom.io/vi/broker/xm. Dữ liệu kiểm tra ngày 2026-12-01. Tự kiểm tra: đọc điều khoản, xem ai vận hành dịch vụ và thử rút một khoản nhỏ trước.
+XM không có trong danh sách 3 sàn FastFXRebate công bố. Nguồn: https://www.fastfxrebate.com/. Dữ liệu kiểm tra ngày 2026-12-01. Tự kiểm tra: đọc điều khoản, xem ai vận hành dịch vụ và thử rút một khoản nhỏ trước.
 
 ### FastFXRebate hoàn bao nhiêu phần trăm?
 

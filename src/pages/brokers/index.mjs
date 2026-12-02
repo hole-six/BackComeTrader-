@@ -6,6 +6,7 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { applySeo, stripTags, itemList, comparisonTable, rebateOffer, howTo, faqPage, article } from '../../lib/seo.mjs';
+import { isSupported, isHiddenHref, isHiddenPath, venueOf, HIDDEN } from '../../config/brokers.mjs';
 
 const IMG = '/assets/img/brokers';
 const localize = (s) => s
@@ -444,12 +445,206 @@ function compareSeo(data, url, p) {
   };
 }
 
+
+/* ---- Supported brokers (docs/DECISIONS.md "Supported brokers", owner 2026-12-02; switch: src/config/brokers.mjs).
+   Only the supported brokers are offered: hidden brokers' and every exchange's pages are not built (the module skips them,
+   build.mjs is the safety net), the hubs and the compare page keep only the supported rows (SSR markup + islands + JSON-LD),
+   and the copy that is computed from the table (counts, hero stats, quick picks, steps, FAQ answers, title/description)
+   is recomputed from the supported rows. Detail pages of the supported brokers lose their links to hidden brokers. Every
+   transform is a no-op while no row is hidden, so restoring a venue in SUPPORTED restores the verbatim page. ---- */
+const SEP_A = '<span aria-hidden="true" class="x8xjgdm">·</span>';
+// a site link that offers a hidden venue: its page / partner link (isHiddenHref), its checker page, a ?san= preset
+function hiddenLocal(href) {
+  const h = String(href || '');
+  if (isHiddenHref(h)) return true;
+  const chk = h.match(/^\/(?:vi|en)\/([\w-]+?)-checker\b/);
+  if (chk && venueOf(chk[1])) return !isSupported(chk[1]);
+  const san = h.match(/[?&](?:san|broker)=([\w-]+)/);
+  return !!(san && venueOf(san[1]) && !isSupported(san[1]));
+}
+// drop innermost <li> whose links all offer hidden venues, and "A · B · Hidden" inline link runs
+function dropHiddenItems(html) {
+  let out = html.replace(/<li\b[^>]*>((?:(?!<li\b|<\/li>)[\s\S])*)<\/li>/g, (li, inner) => {
+    const hrefs = [...inner.matchAll(/\bhref="([^"]*)"/g)].map((m) => m[1]);
+    return hrefs.length && hrefs.every(hiddenLocal) ? '' : li;
+  });
+  const A = '<a\\b[^>]*\\bhref="([^"]*)"[^>]*>[^<]*<\\/a>';
+  out = out.replace(new RegExp(`${SEP_A}(${A})`, 'g'), (m, a, href) => (hiddenLocal(href) ? '' : m));
+  out = out.replace(new RegExp(`(<span>[^<]*<\\/span>)(${A})${SEP_A}`, 'g'), (m, lead, a, href) => (hiddenLocal(href) ? lead : m));
+  return out;
+}
+const VENUE_NAME = 'Exness|XM|Vantage|HFM|HF Markets|EC ?Markets|IC Markets|VT ?Markets|Ultima(?: Markets)?|Tickmill|TMGM|OKX|Bybit|BingX|Binance|Bitget|MEXC|Gate\\.io|KuCoin|Bitunix';
+const joinNames = (names, lang) => (names.length < 2 ? names.join('') : `${names.slice(0, -1).join(', ')} ${lang === 'vi' ? 'và' : 'and'} ${names[names.length - 1]}`);
+// "Exness, XM, HFM, Vantage, IC Markets, ECMarkets" (3+ venue names in a row) -> the supported ones only
+function venueLists(text, lang) {
+  // a trailing "and more" goes too: the list is now complete
+  const re = new RegExp(`\\b(?:${VENUE_NAME})(?:(?:, | (?:và|and) )(?:${VENUE_NAME})){2,}\\b(?: and more\\b)?`, 'g');
+  return text.replace(re, (run) => joinNames(run.replace(/ and more$/, '').split(/, | (?:và|and) /).filter((n) => isSupported(n.replace(/\s+/g, ' '))), lang));
+}
+const usd2 = (n) => `$${Number(Number(n).toFixed(2))}`;
+const amtOf = (g) => (g && g !== 'unknown' ? g.amount : null);
+// <ul class="bkh-list"> rows: keep the supported ones; an emptied list goes with its group label
+function filterHubLists(html, keepSlug, slugOf) {
+  let out = '', pos = 0;
+  const openRe = /(<p class="bkh-group[^"]*">[^<]*<\/p>)?<ul class="bkh-list[^"]*"[^>]*>/g;
+  let m;
+  while ((m = openRe.exec(html))) {
+    const from = m.index + m[0].length, tok = /<ul\b|<\/ul>/g;
+    tok.lastIndex = from; let depth = 1, t2, to = -1;
+    while ((t2 = tok.exec(html))) { depth += t2[0] === '</ul>' ? -1 : 1; if (depth === 0) { to = t2.index; break; } }
+    if (to < 0) break;
+    const lis = topLis(html, from, to).map((x) => html.slice(x.start, x.end)).filter((h) => keepSlug(slugOf(h)));
+    out += html.slice(pos, m.index) + (lis.length ? m[0] + lis.join('') + '</ul>' : '');
+    pos = to + 5; openRe.lastIndex = pos;
+  }
+  return out + html.slice(pos);
+}
+const HUBL = {
+  vi: {
+    gold: 'hoàn vàng cao nhất, link spread thường', markup: 'cao nhất với link markup \\(có cộng spread\\)', daily: 'sàn trả hoàn phí hằng ngày',
+    kDep: 'Nạp ít nhất', kLic: 'Nhiều giấy phép nhất', kGold: 'Hoàn vàng cao nhất, spread thường',
+    see: (n) => `Xem ${n}`, cmp: (n) => `So Sánh ${n} Sàn`,
+    whyDep: (r, rest) => `Vì sao: nạp từ $${r.dep} theo dữ liệu App${rest.length ? `; ${rest.map((x) => `${x.name} từ $${x.dep}`).join(', ')}` : ''}.`,
+    whyLic: (n, many, lics) => `Vì sao: ${n} giấy phép${many ? ' mỗi sàn' : ''} — ${lics}.`,
+    whyGold: (a) => `Vì sao: ${a}/lot vàng — cao nhất khi bỏ các link cộng thêm spread (markup).`,
+    steps: (N, d, rest) => (d === N ? `Cả ${N} sàn đều trả hằng ngày.` : `${d}/${N} sàn trả hằng ngày${rest.length ? `; ${rest.map((r) => `${r.name} trả ${r.pay.toLowerCase()}`).join('; ')}` : ''}.`),
+    count: [/\b10 (sàn|Sàn)(?![\p{L}])/gu, (N) => `${N} $1`],
+    faqRates: (o) => `Tuỳ sàn và loại tài khoản / link. Với vàng (XAUUSD), mức hoàn hiện từ ${o.min} tới ${o.max}/lot; cao nhất là ${joinNames(o.top.map((r) => `${r.name} ${usd2(amtOf(r.gold))}/lot (${r.gold.tier})`), 'vi')}.${o.std ? ` Nếu chỉ tính link spread thường, cao nhất là ${joinNames(o.std.names, 'vi')} với ${o.std.amt}/lot.` : ''} Mức cao nhất mọi mã là ${o.any.name}: ${usd2(amtOf(o.any.max))}/lot cho ${o.any.max.label}. Bảng so sánh phía trên có mức của từng sàn.`,
+    faqRatesRe: /Tuỳ sàn và loại tài khoản \/ link\. Với vàng \(XAUUSD\)[^<]*/,
+    exRe: /, ví dụ [^<]*?\)(?=\. )/, ex: (list) => `, ví dụ ${list}`,
+    payRe: /(lịch riêng của từng sàn — )[^<]*?(?=\. Cách nhận)/, pay: (groups) => groups.map((g) => `${joinNames(g.names, 'vi')} trả ${g.pay.toLowerCase()}`).join('; '),
+    mkRe: / — [^:<]+: \$[\d.]+\/lot ở [^<]*? so với \$[\d.]+\/lot ở [^<]*?\.(?= )/, mk: (r) => ` — ${r.name}: ${usd2(amtOf(r.gold))}/lot ở ${r.gold.tier} so với ${usd2(amtOf(r.goldN))}/lot ở ${r.goldN.tier}.`,
+    title: (t, N, max) => t.replace(/Tới \$[\d.]+\/Lot/, `Tới ${max}/Lot`),
+    desc: (o) => `Bảng so sánh hoàn phí Forex ${o.N} sàn theo $/lot vàng: ${o.stdMax !== o.max ? `${o.stdMax}/lot ở link spread thường, tới ${o.max}/lot link markup` : `tới ${o.max}/lot`}. Xem lịch trả, giấy phép và tính tiền hoàn.`,
+  },
+  en: {
+    gold: 'highest gold rebate, standard-spread link', markup: 'highest on a markup link \\(adds spread\\)', daily: 'brokers pay rebates daily',
+    kDep: 'Lowest deposit', kLic: 'Most licences', kGold: 'Highest gold rebate, standard spread',
+    see: (n) => `See ${n}`, cmp: (n) => `Compare ${n} Brokers`,
+    whyDep: (r, rest) => `Why: deposits from $${r.dep} in the App data${rest.length ? `; ${rest.map((x) => `${x.name} from $${x.dep}`).join(', ')}` : ''}.`,
+    whyLic: (n, many, lics) => `Why: ${n} licences${many ? ' each' : ''} — ${lics}.`,
+    whyGold: (a) => `Why: ${a} per gold lot — the highest once links that add spread (markup) are left out.`,
+    steps: (N, d, rest) => (d === N ? `All ${N} brokers pay daily.` : `${d} of ${N} brokers pay daily${rest.length ? `; ${rest.map((r) => `${r.name} pays ${r.pay.toLowerCase()}`).join('; ')}` : ''}.`),
+    count: [/\b10 (forex brokers|brokers|Brokers)\b/g, (N) => `${N} $1`],
+    faqRates: (o) => `It depends on the broker and the account type or link. For gold (XAUUSD), rebates currently range from ${o.min} to ${o.max} per lot; the highest is ${joinNames(o.top.map((r) => `${r.name} ${usd2(amtOf(r.gold))}/lot (${r.gold.tier})`), 'en')}.${o.std ? ` Counting standard-spread links only, the highest is ${joinNames(o.std.names, 'en')} at ${o.std.amt} per lot.` : ''} The highest rate on any symbol is ${o.any.name}: ${usd2(amtOf(o.any.max))} per lot on ${o.any.max.label}. The comparison table above has the rate for every broker.`,
+    faqRatesRe: /It depends on the broker and the account type or link\. For gold \(XAUUSD\)[^<]*/,
+    exRe: /, for example [^<]*?\)(?=\. )/, ex: (list) => `, for example ${list}`,
+    payRe: /(own schedule — )[^<]*?(?=\. How you receive)/, pay: (groups) => groups.map((g) => `${joinNames(g.names, 'en')} ${g.pay.toLowerCase()}`).join('; '),
+    mkRe: / — [^:<]+: \$[\d.]+ per lot on [^<]*? versus \$[\d.]+ per lot on [^<]*?\.(?= )/, mk: (r) => ` — ${r.name}: ${usd2(amtOf(r.gold))} per lot on ${r.gold.tier} versus ${usd2(amtOf(r.goldN))} per lot on ${r.goldN.tier}.`,
+    title: (t, N, max) => t.replace(/Up To \$[\d.]+\/Lot/, `Up To ${max}/Lot`),
+    desc: (o) => `Compare forex rebates across ${joinNames(o.names, 'en')}: up to ${o.ib} of the IB commission, ${o.min}–${o.max}/lot on gold, ${o.allDaily ? 'all' : 'most'} paid daily.`,
+  },
+};
+function limitFxHub(url, p) {
+  const lang = p.lang, L = HUBL[lang] || HUBL.en, P = p.islands.FxTable[0];
+  const all = P.rows, rows = all.filter((r) => isSupported(r.slug));
+  if (rows.length === all.length) return;
+  const N = rows.length;
+  P.rows = rows;
+  let body = p.body;
+  // SSR table rows (the island re-renders the same supported rows)
+  body = filterHubLists(body, (s) => isSupported(s), (h) => (h.match(/href="\/\w+\/broker\/([\w-]+)"/) || [])[1]);
+  body = body.replace(new RegExp(`>${all.length} (/|of) ${all.length} `), `>${N} $1 ${N} `);
+  // numbers computed from the supported rows
+  const gold = (r) => amtOf(r.gold), goldN = (r) => amtOf(r.goldN === undefined ? r.gold : r.goldN);
+  const golds = rows.map(gold).filter((v) => v != null), maxG = Math.max(...golds), minG = Math.min(...golds);
+  const maxN = Math.max(...rows.map(goldN).filter((v) => v != null));
+  const stdTop = rows.filter((r) => goldN(r) === maxN);
+  const markup = rows.filter((r) => gold(r) != null && goldN(r) != null && gold(r) > goldN(r));
+  const mkMax = markup.length ? Math.max(...markup.map(gold)) : null, mkTop = markup.filter((r) => gold(r) === mkMax);
+  const daily = rows.filter((r) => r.daily);
+  // hero stats
+  body = body.replace(new RegExp(`(<dt class="xa27hoh">${L.gold}<span class="x194nqjk">)[^<]*(</span>\\s*</dt>\\s*<dd class="[^"]*">)\\$[\\d.]+`), (m, a, b) => `${a}${escH(joinNames(stdTop.map((r) => r.name), lang))}${b}${usd2(maxN)}`);
+  body = body.replace(new RegExp(`<div class="items-center x1agtenw">\\s*<dt class="xa27hoh">${L.markup}<span class="x194nqjk">[^<]*</span>\\s*</dt>\\s*<dd class="[^"]*">\\$[\\d.]+<span[^>]*>[^<]*</span>\\s*</dd>\\s*</div>`), (m) =>
+    (mkTop.length ? m.replace(/(<span class="x194nqjk">)[^<]*/, `$1${escH(joinNames(mkTop.map((r) => r.name), lang))}`).replace(/(<dd class="[^"]*">)\$[\d.]+/, (x, dd) => dd + usd2(mkMax)) : ''));
+  body = body.replace(new RegExp(`(<dt class="xa27hoh">${L.daily}</dt>\\s*<dd class="[^"]*">)\\d+/\\d+`), `$1${daily.length}/${N}`);
+  // quick picks: names, the "why" line and the action (one broker: link to it; several: compare button + PickCompare)
+  const picks = [];
+  const pickCard = (kicker, list, why) => {
+    const re = new RegExp(`(<p class="x1vbqmss">${kicker}</p></div>)<p class="(x1jl2ik7)">[\\s\\S]*?</p><p class="(x1wwz9qa)">[^<]*</p><(?:a|button)\\b[^>]*class="([^"]*)"[^>]*>[^<]*(<svg[\\s\\S]*?</svg>)</(?:a|button)>`);
+    body = body.replace(re, (m, head, pc, wc, ac, arrow) => {
+      const names = list.map((r, k) => `<span>${k ? '<span class="x8xjgdm"> · </span>' : ''}<a href="/${lang}/broker/${r.slug}" class="xqfstgj">${escH(r.name)}</a></span>`).join('');
+      let act;
+      if (list.length > 1) { const label = L.cmp(list.length); picks.push({ slugs: list.map((r) => r.slug), label }); act = `<button type="button" class="${ac}">${escH(label)}${arrow}</button>`; }
+      else act = `<a href="/${lang}/broker/${list[0].slug}" class="${ac}">${escH(L.see(list[0].name))}${arrow}</a>`;
+      return `${head}<p class="${pc}">${names}</p><p class="${wc}">${escH(why)}</p>${act}`;
+    });
+  };
+  const deps = rows.filter((r) => r.dep != null).sort((a, b) => a.dep - b.dep);
+  if (deps.length) pickCard(L.kDep, [deps[0]], L.whyDep(deps[0], deps.slice(1)));
+  const licN = Math.max(...rows.map((r) => (r.lic || []).length));
+  const licTop = rows.filter((r) => (r.lic || []).length === licN);
+  if (licN > 0) pickCard(L.kLic, licTop, L.whyLic(licN, licTop.length > 1, licTop.map((r) => r.lic.join(', ')).join(' / ')));
+  pickCard(L.kGold, stdTop, L.whyGold(usd2(maxN)));
+  p.islands.PickCompare = picks;
+  // monthly calculator (SSR list; the island re-renders the same rows)
+  body = body.replace(/(<ol class="[^"]*" aria-live="polite">)([\s\S]*?)(<\/ol>)/, (m, a, inner, z) => {
+    if (!/bkh-track/.test(inner)) return m;
+    const lis = [...inner.matchAll(/<li\b[^>]*>(?:(?!<\/li>)[\s\S])*<\/li>/g)].map((x) => x[0])
+      .filter((li) => { const n = (li.match(/<p class="xs0vp09">([^<]*)<\/p>/) || [])[1]; return !n || !venueOf(n) || isSupported(n); });
+    const val = (li) => Number(((li.match(/<p class="x1tabqbl">[^<$]*\$([\d.,]+)/) || [])[1] || '0').replace(/,/g, ''));
+    const top = lis.length ? val(lis[0]) || 1 : 1;
+    return a + lis.map((li, n) => li.replace(/<span class="is-(?:top|on)" style="width:[^"]*">/, `<span class="${n === 0 ? 'is-top' : 'is-on'}" style="width:${val(li) ? Math.max(2, Math.round(val(li) / top * 100)) : 0}%">`)).join('') + z;
+  });
+  // steps: payout schedule line
+  body = body.replace(/(<p class="x462b2m">)\d+(?:\/| of )\d+ [^<]*(<\/p>)/, (m, a, z) => a + escH(L.steps(N, daily.length, rows.filter((r) => !r.daily))) + z);
+  // FAQ answers computed from the table
+  const byGold = rows.filter((r) => gold(r) != null).sort((a, b) => gold(b) - gold(a));
+  const any = rows.filter((r) => amtOf(r.max) != null).sort((a, b) => amtOf(b.max) - amtOf(a.max))[0];
+  const stdNames = stdTop.map((r) => r.name), topNames = byGold.slice(0, 2).map((r) => r.name);
+  const o = { min: usd2(minG), max: usd2(maxG), top: byGold.slice(0, 2), any, std: maxN < maxG || stdNames.join() !== topNames.join() ? { names: stdNames, amt: usd2(maxN) } : null };
+  body = body.replace(L.faqRatesRe, () => escH(L.faqRates(o)));
+  body = body.replace(L.exRe, () => (markup.length ? escH(L.ex(joinNames(markup.map((r) => `${r.name} (${r.gold.tier})`), lang))) : ''));
+  const groups = [];
+  for (const r of rows) { const g = groups.find((x) => x.pay === r.pay); if (g) g.names.push(r.name); else groups.push({ pay: r.pay || '', names: [r.name] }); }
+  body = body.replace(L.payRe, (m, a) => a + escH(L.pay(groups)));
+  const mk = markup.slice().sort((a, b) => (gold(b) - goldN(b)) - (gold(a) - goldN(a)))[0];
+  body = body.replace(L.mkRe, () => (mk ? escH(L.mk(mk)) : '.'));
+  // counts left in the copy ("10 sàn", "10 forex brokers")
+  body = body.replace(L.count[0], L.count[1](N));
+  p.body = dropHiddenItems(body);
+  const ib = rows.map((r) => r.ib).filter((v) => /%$/.test(v || '')).sort((a, b) => parseFloat(b) - parseFloat(a))[0] || '100%';
+  p.head = { ...p.head, title: L.title(p.head.title, N, usd2(maxG)).replace(L.count[0], L.count[1](N)),
+    description: L.desc({ N, names: rows.map((r) => r.name), min: usd2(minG), max: usd2(maxG), stdMax: usd2(maxN), ib, allDaily: daily.length === N }) };
+}
+function limitCompare(url, p) {
+  const lang = p.lang, P = (p.islands.SortTable || []).find((x) => x.rows);
+  if (!P) return;
+  const slugOfRow = (r) => String(r.id || '').split('/').pop();
+  const all = P.rows, rows = all.filter((r) => isSupported(slugOfRow(r)));
+  if (rows.length === all.length) return;
+  const T = all.length, N = rows.length;
+  P.rows = rows;
+  const cnt = lang === 'vi' ? [new RegExp(`\\b${T} (sàn|Sàn)(?![\\p{L}])`, 'gu'), `${N} $1`] : [new RegExp(`\\b${T} (forex brokers|brokers|Brokers)\\b`, 'g'), `${N} $1`];
+  P.caption = P.caption.replace(cnt[0], cnt[1]);
+  let body = p.body.replace(/<tr\b[^>]*\bdata-name="[^"]*"[^>]*>[\s\S]*?<\/tr>/g, (tr) => { const s = (tr.match(/href="\/\w+\/broker\/([\w-]+)"/) || [])[1]; return s && !isSupported(s) ? '' : tr; });
+  // figures whose caption reads a hidden broker off the full table
+  const nameRe = new RegExp(`\\b(?:${VENUE_NAME})\\b`, 'g');
+  body = body.replace(/<figure\b[^>]*>(?:(?!<\/figure>)[\s\S])*<\/figure>/g, (f) => {
+    const cap = ((f.match(/<figcaption>([\s\S]*?)<\/figcaption>/) || [])[1] || '').replace(/<[^>]+>/g, '') + ' ' + [...f.matchAll(/\balt="([^"]*)"/g)].map((x) => x[1]).join(' ');
+    return (cap.match(nameRe) || []).some((n) => !isSupported(n)) ? '' : f;
+  });
+  // guide screenshots of the full table whose alt text reads a hidden broker's row
+  body = body.replace(/<img\b[^>]*\balt="([^"]*)"[^>]*>/g, (img, alt) => ((alt.match(nameRe) || []).some((n) => !isSupported(n)) ? '' : img));
+  body = venueLists(body.replace(cnt[0], cnt[1]), lang);
+  p.body = dropHiddenItems(body);
+  const max = rows.slice().sort((a, b) => b.maxnum - a.maxnum)[0], min = rows.slice().sort((a, b) => a.maxnum - b.maxnum)[0];
+  let desc = venueLists(p.head.description.replace(cnt[0], cnt[1]), lang);
+  if (lang === 'en') desc = desc.replace(/from \$[\d.]+ at [^,]+? to \$[\d.]+ at [^,]+?,/, `from ${usd2(min.maxnum)} at ${min.name} to ${usd2(max.maxnum)} at ${max.name},`);
+  p.head = { ...p.head, title: p.head.title.replace(cnt[0], cnt[1]), description: desc };
+}
+// detail pages of the supported brokers: no "other brokers" cards / "consider also" links to hidden ones
+const limitDetail = (p) => { if (HIDDEN.length) p.body = dropHiddenItems(p.body); };
 export default async function brokers(ctx) {
   ROOT = ctx.root;
   const data =JSON.parse(readFileSync(join(ctx.root, 'src/data/brokers.json'), 'utf8'));
   const out = [];
   for (const [url, p] of Object.entries(data.pages)) {
     const lang = p.lang;
+    if (isHiddenPath(url)) continue; // hidden broker / exchange page (src/config/brokers.mjs)
+    if (p.kind === 'forex') limitDetail(p);
+    else if (/so-sanh-hoan-phi-cac-san$/.test(url)) limitCompare(url, p);
+    else if (/\/broker$/.test(url) && p.islands && p.islands.FxTable) limitFxHub(url, p);
     if (p.kind === 'forex' || p.kind === 'crypto') p.body = deRateDetail(data, url, p, ctx.root);
     else if (/so-sanh-hoan-phi-cac-san$/.test(url)) p.body = deRateCompare(data, url, p);
     else if (/\/(broker|exchange)$/.test(url) && p.islands && (p.islands.FxTable || p.islands.CxTable)) p.body = deRateHub(data, url, p);
@@ -459,7 +654,7 @@ export default async function brokers(ctx) {
     if (left) console.warn(`! brokers ratings: leftover "${left[0]}" on ${url}`);
     // hreflang: vi / en only, and never towards /vi/exchange/* (301 on the source) or the noindex /vi/exchange page
     const alternates = {};
-    for (const [k, v] of Object.entries(p.head.alternates || {})) if ((k === 'vi' || k === 'en') && !/^\/vi\/exchange/.test(v)) alternates[k] = v;
+    for (const [k, v] of Object.entries(p.head.alternates || {})) if ((k === 'vi' || k === 'en') && !/^\/vi\/exchange/.test(v) && !isHiddenPath(v)) alternates[k] = v;
     alternates[lang] = url;
     const islands = Object.keys(p.islands || {}).length ? jsonScript('t2-islands', JSON.parse(localize(JSON.stringify(p.islands)))) : '';
     const body = `<main id="main" tabindex="-1" class="t2-page t2-${p.kind} ${p.mainClass}" data-kind="${p.kind}" data-lang="${lang}">${markSkip(sponsor(localize(p.body)))}</main>\n${islands}`;
@@ -484,7 +679,7 @@ export default async function brokers(ctx) {
   }
   // Vietnamese exchange detail URLs 301 to English on backcom.io; reproduce statically (noindex redirect stub with a
   // self canonical, the same pattern as the blog redirect stubs: a cross-language canonical on a /vi URL is an SEO error).
-  for (const slug of Object.keys(data.brokers).filter((s) => data.brokers[s].kind === 'crypto')) {
+  for (const slug of Object.keys(data.brokers).filter((s) => data.brokers[s].kind === 'crypto' && !isHiddenPath(`/vi/exchange/${s}`))) {
     const to = `/en/exchange/${slug}`;
     out.push({ url: `/vi/exchange/${slug}`, html: `<!doctype html><html lang="vi-VN"><head><meta charset="utf-8"><title>${data.brokers[slug].i18n.en.name}</title><meta name="description" content="${data.brokers[slug].i18n.en.name}: nội dung sàn crypto chỉ có bằng tiếng Anh, chuyển tới ${to}."><meta name="robots" content="noindex, follow"><link rel="canonical" href="https://backcom.io/vi/exchange/${slug}"><meta http-equiv="refresh" content="0;url=${to}"><script>location.replace(${JSON.stringify(to)})</script></head><body><a href="${to}">${to}</a></body></html>` });
   }

@@ -1,7 +1,7 @@
-<!-- Backcom.vn vs BackcomHub (backcomhub.net): data comparison | Data date 2026-12-01 | HTML: ../../../html/en/compare/backcom-vn-vs-backcomhub-net.html -->
+<!-- Backcom.vn vs BackcomHub (backcomhub.net): data comparison | Data date 2026-12-02 | HTML: ../../../html/en/compare/backcom-vn-vs-backcomhub-net.html -->
 # Backcom.vn vs BackcomHub (backcomhub.net)
 
-Rebate platforms · Data date: 2026-12-01 · [Backcom.vn](../entities/backcom-vn.md) · [BackcomHub (backcomhub.net)](../entities/backcomhub-net.md)
+Rebate platforms · Data date: 2026-12-02 · [Backcom.vn](../entities/backcom-vn.md) · [BackcomHub (backcomhub.net)](../entities/backcomhub-net.md)
 
 | Field | Backcom.vn | BackcomHub (backcomhub.net) | Leader |
 | --- | --- | --- | --- |

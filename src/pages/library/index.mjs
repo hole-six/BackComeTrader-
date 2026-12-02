@@ -10,6 +10,7 @@ import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { esc } from '../../layout/layout.mjs';
 import { applySeo, abs as absUrl, itemList, book as bookLd, chapter as chapterLd, article as articleLd } from '../../lib/seo.mjs';
+import { supportedPost } from '../blog/_supported.mjs';
 import { T, ICON, fmtDuration, fmtNum, fmtDate, norm, stripHtml, hubDate, excerpt, pagerItems, monthLabel } from './shared.mjs';
 
 export const PER_PAGE = 12; // cards per hub page (reference)
@@ -66,7 +67,9 @@ export function loadPosts(root, lang) {
   const posts = [];
   for (const f of readdirSync(dir)) {
     if (!f.endsWith('.json')) continue;
-    const p = readJSON(join(dir, f), null);
+    // the readers inherit the blog's supported-brokers filter (docs/DECISIONS.md "Supported brokers" 2026-12-02):
+    // hidden-venue widgets / CTAs leave post.html before anything renders it
+    const p = supportedPost(readJSON(join(dir, f), null));
     if (!p || !p.slug || !p.title) continue;
     const words = (stripHtml(p.html || '').match(/[\p{L}\p{N}]+/gu) || []).length;
     // T5a schema: category = slug ("kien-thuc"), categoryName = label ("Kiến Thức Cơ Bản"), coverCard = card thumbnail.

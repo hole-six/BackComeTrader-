@@ -1,7 +1,7 @@
-<!-- Backcomhub vs FXPayback: so sánh theo số liệu | Ngày dữ liệu 2026-12-01 | HTML: ../../../html/vi/compare/backcomhub-vs-fxpayback.html -->
+<!-- Backcomhub vs FXPayback: so sánh theo số liệu | Ngày dữ liệu 2026-12-02 | HTML: ../../../html/vi/compare/backcomhub-vs-fxpayback.html -->
 # Backcomhub vs FXPayback
 
-Nền tảng hoàn phí · Ngày dữ liệu: 2026-12-01 · [Backcomhub](../entities/backcomhub.md) · [FXPayback](../entities/fxpayback.md)
+Nền tảng hoàn phí · Ngày dữ liệu: 2026-12-02 · [Backcomhub](../entities/backcomhub.md) · [FXPayback](../entities/fxpayback.md)
 
 | Mục | Backcomhub | FXPayback | Bên dẫn |
 | --- | --- | --- | --- |

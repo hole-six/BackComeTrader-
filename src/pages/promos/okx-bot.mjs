@@ -2,11 +2,13 @@
 // Source defect fixed on purpose: the source CTA is href="#" (dead link, REA PROMO-30). backcom.io has no separate OKX bot
 // destination, so the CTA uses the OKX referral link backcom.io itself uses (home exchange cards: okx.com/join/VIPBACKCOM).
 import { loadData, esc, attr, heroBand, extAttrs, pageCss, pageJs, finish } from './_shared.mjs';
+import { isHiddenPath } from '../../config/brokers.mjs';
 
 const data = loadData('okx-bot.json');
 const meta = loadData('meta.json');
 
-export default async (ctx) => ['vi', 'en'].map((lang) => {
+// Not built while OKX is hidden (docs/DECISIONS.md "Supported brokers" 2026-12-02; switch: src/config/brokers.mjs).
+export default async (ctx) => ['vi', 'en'].filter((lang) => !isHiddenPath(`/${lang}/okx-bot`)).map((lang) => {
   const t = data[lang];
   const url = `/${lang}/okx-bot`;
   const m = meta[url] || {};

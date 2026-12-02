@@ -1,4 +1,6 @@
 // T5b-blog shared helpers: icons (verbatim from backcom.io), i18n strings, formatting, card templates.
+import { filterBrokers } from '../../config/brokers.mjs';
+import { SOCIALS } from '../../config/brand.mjs';
 // Helper module: build.mjs imports every .mjs under src/pages, so it exports a no-op default.
 export default async () => [];
 
@@ -45,6 +47,11 @@ export const I = {
   copy: (c = '') => sv('<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>', { sw: 1.8, cls: c }),
 };
 
+// "Follow us" row of the community box: our socials from src/config/brand.mjs SOCIALS (docs/DECISIONS.md "Socials",
+// 2026-12-02). backcom.io's old facebook / x / tiktok / youtube handles are not ours (X has no new account; this row has no TikTok icon).
+const SOCIAL_ICON = { facebook: 'fb', telegram: 'tg', youtube: 'yt' };
+const SOCIAL_ROW = SOCIALS.filter((so) => SOCIAL_ICON[so.key]).map((so) => [so.href, so.label, SOCIAL_ICON[so.key]]);
+
 // ---------------------------------------------------------------- i18n (verbatim source strings)
 export const S = {
   vi: {
@@ -59,7 +66,7 @@ export const S = {
     comDesc: 'Cập nhật thông tin hoàn phí giao dịch, kinh nghiệm trade, ưu đãi từ sàn và kết nối với hàng ngàn trader trên toàn thế giới.',
     comBtns: [{ href: 'https://t.me/+E1NRq9da-H5hYzA1', label: 'Forex Channel' }, { href: 'https://t.me/+mzGAQIpykOtjYmJl', label: 'Crypto Channel' }],
     follow: 'Theo dõi chúng tôi:',
-    socials: [['https://www.facebook.com/backcom.io', 'Facebook', 'fb'], ['https://t.me/+E1NRq9da-H5hYzA1', 'Telegram', 'tg'], ['https://x.com/backcom_io', 'X', 'x'], ['https://www.tiktok.com/backcomvn', 'TikTok', 'tt'], ['https://www.youtube.com/@backcomvn', 'YouTube', 'yt']],
+    socials: SOCIAL_ROW,
     brokersTitle: 'Sàn Forex Uy Tín', related: 'Bài Viết Liên Quan', seeAll: 'Xem tất cả',
     zoom: 'Xem ảnh', zoomPrev: 'Ảnh trước', zoomNext: 'Ảnh sau',
     rateLabels: ['Tệ', 'Chưa tốt', 'Ổn', 'Hay', 'Rất hay'], rateAria: 'Đánh giá bài viết', votes: 'lượt bình chọn của độc giả', noVotes: 'Chưa có bình chọn của độc giả', // real reader votes (docs/DECISIONS.md: labelled as reader votes)
@@ -80,7 +87,7 @@ export const S = {
     comDesc: 'Get the latest on trading rebates, trading tips, and broker deals — and connect with thousands of traders worldwide.',
     comBtns: [{ href: 'https://t.me/backcomtradervn', label: 'Join The Telegram Community' }],
     follow: 'Follow us:',
-    socials: [['https://www.facebook.com/backcom.io', 'Facebook', 'fb'], ['https://t.me/backcomtradervn', 'Telegram', 'tg'], ['https://x.com/backcom_io', 'X', 'x'], ['https://www.tiktok.com/@backcom.io', 'TikTok', 'tt'], ['https://www.youtube.com/@backcomglobal', 'YouTube', 'yt']],
+    socials: SOCIAL_ROW,
     brokersTitle: 'Trusted Forex Brokers', related: 'Related Posts', seeAll: 'View all',
     zoom: 'Image viewer', zoomPrev: 'Previous image', zoomNext: 'Next image',
     rateLabels: ['Poor', 'Fair', 'Good', 'Great', 'Excellent'], rateAria: 'Rate this post', votes: 'reader votes', noVotes: 'No reader votes yet',
@@ -109,14 +116,15 @@ export const AVATARS = {
 export const HEADER_AVATARS = { mrdat: '/assets/img/blog/gravatar-mrdat.png' };
 
 // Sidebar broker list + sidebar/inline ad (source: BlogPostAside / ExnessAdBanner)
-export const SIDE_BROKERS = [
+// supported brokers only (src/config/brokers.mjs, docs/DECISIONS.md "Supported brokers" 2026-12-02)
+export const SIDE_BROKERS = filterBrokers([
   { name: 'Exness', slug: 'exness', logo: '/assets/img/blog/exness.jpeg' },
   { name: 'HFM', slug: 'hfm', logo: '/assets/img/blog/hfm.jpg' },
   { name: 'XM', slug: 'xm', logo: '/assets/img/blog/xm.png' },
   { name: 'Vantage', slug: 'vantage', logo: '/assets/img/blog/vantage.webp' },
-];
+], 'slug');
 // Top brokers carousel defaults (source chunk 12912) — used when a post has the block but no data
-export const TCX = [
+const TCX_ALL = [
   { name: 'Exness', href: 'https://one.toexness.com/a/bc1000', logo: '/assets/img/blog/tcx-exness.webp', pct: '100' }, // owner's partner link (docs/DECISIONS.md)
   { name: 'XM', href: 'https://go.backcom.io/xm', logo: '/assets/img/blog/tcx-xm.webp', pct: '90' },
   { name: 'HFM', href: 'https://go.backcom.io/hfm', logo: '/assets/img/blog/tcx-hfm.webp', pct: '100' },
@@ -126,7 +134,9 @@ export const TCX = [
   { name: 'ECMarkets', href: 'https://go.backcom.io/ecmarkets', logo: '/assets/img/blog/tcx-ecmarkets.webp', pct: '100' },
   { name: 'Ultima', href: 'https://ultgo.com/la-com/ENGLISH/BX0KiiF3', logo: '/assets/img/blog/tcx-ultima.webp', pct: '100' },
 ];
-const LOGO_BY_NAME = Object.fromEntries(TCX.map((b) => [b.name.toLowerCase().replace(/\s+/g, ''), b.logo]));
+// the carousel offers supported brokers only (docs/DECISIONS.md "Supported brokers" 2026-12-02); logos stay known for all
+export const TCX = filterBrokers(TCX_ALL, 'name');
+const LOGO_BY_NAME = Object.fromEntries(TCX_ALL.map((b) => [b.name.toLowerCase().replace(/\s+/g, ''), b.logo]));
 export const tcxLogo = (name) => LOGO_BY_NAME[String(name || '').toLowerCase().replace(/\s+/g, '')] || '';
 
 // ---------------------------------------------------------------- formatting

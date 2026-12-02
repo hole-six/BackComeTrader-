@@ -1,7 +1,7 @@
-<!-- DCTopTrade vs FastFXRebate: data comparison | Data date 2026-12-01 | HTML: ../../../html/en/compare/dctoptrade-vs-fastfxrebate.html -->
+<!-- DCTopTrade vs FastFXRebate: data comparison | Data date 2026-12-02 | HTML: ../../../html/en/compare/dctoptrade-vs-fastfxrebate.html -->
 # DCTopTrade vs FastFXRebate
 
-Rebate platforms · Data date: 2026-12-01 · [DCTopTrade](../entities/dctoptrade.md) · [FastFXRebate](../entities/fastfxrebate.md)
+Rebate platforms · Data date: 2026-12-02 · [DCTopTrade](../entities/dctoptrade.md) · [FastFXRebate](../entities/fastfxrebate.md)
 
 | Field | DCTopTrade | FastFXRebate | Leader |
 | --- | --- | --- | --- |

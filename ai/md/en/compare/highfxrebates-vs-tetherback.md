@@ -1,7 +1,7 @@
-<!-- HighFxRebates vs TetherBack: data comparison | Data date 2026-12-01 | HTML: ../../../html/en/compare/highfxrebates-vs-tetherback.html -->
+<!-- HighFxRebates vs TetherBack: data comparison | Data date 2026-12-02 | HTML: ../../../html/en/compare/highfxrebates-vs-tetherback.html -->
 # HighFxRebates vs TetherBack
 
-Rebate platforms · Data date: 2026-12-01 · [HighFxRebates](../entities/highfxrebates.md) · [TetherBack](../entities/tetherback.md)
+Rebate platforms · Data date: 2026-12-02 · [HighFxRebates](../entities/highfxrebates.md) · [TetherBack](../entities/tetherback.md)
 
 | Field | HighFxRebates | TetherBack | Leader |
 | --- | --- | --- | --- |
@@ -13,7 +13,6 @@ Rebate platforms · Data date: 2026-12-01 · [HighFxRebates](../entities/highfxr
 | Crypto exchanges listed | 12[^5] | 8[^4] | HighFxRebates (more) |
 | Minimum withdrawal (USD) | unknown | 1[^6] | — |
 | Maximum Forex rebate share (%) | 90 (paid broker commission)[^7] | unknown | — |
-| Maximum crypto rebate share (%) | unknown | 60 (Bitunix)[^4] | — |
 | Payout schedule | Depends on the broker/exchange: "direct" option pays to the trading account; "HFR" option credits the HFR account daily, weekly or monthly. Withdrawal requests processed within 1-2 working days[^1] | Cashback calculated daily; part auto-credited to the exchange account, the rest claimable from the TetherBack dashboard; settlement depends on exchange rules[^6] | — |
 | Payout methods | direct to trading account (direct option); USDT; Bitcoin; USDT and Bitcoin payments appear in the public latest-withdrawals list[^1][^7] | USDT to the exchange account[^4] | — |
 | Fees to the trader | No fees to participate[^1] | unknown | — |

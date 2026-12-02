@@ -1,7 +1,7 @@
-<!-- DCTopTrade vs FXRebateClub: so sánh theo số liệu | Ngày dữ liệu 2026-12-01 | HTML: ../../../html/vi/compare/dctoptrade-vs-fxrebateclub.html -->
+<!-- DCTopTrade vs FXRebateClub: so sánh theo số liệu | Ngày dữ liệu 2026-12-02 | HTML: ../../../html/vi/compare/dctoptrade-vs-fxrebateclub.html -->
 # DCTopTrade vs FXRebateClub
 
-Nền tảng hoàn phí · Ngày dữ liệu: 2026-12-01 · [DCTopTrade](../entities/dctoptrade.md) · [FXRebateClub](../entities/fxrebateclub.md)
+Nền tảng hoàn phí · Ngày dữ liệu: 2026-12-02 · [DCTopTrade](../entities/dctoptrade.md) · [FXRebateClub](../entities/fxrebateclub.md)
 
 | Mục | DCTopTrade | FXRebateClub | Bên dẫn |
 | --- | --- | --- | --- |

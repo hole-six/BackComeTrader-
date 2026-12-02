@@ -1,7 +1,7 @@
-<!-- Trade Reclaim: questions and answers | Data date 2026-12-01 | HTML: ../../../html/en/questions/trade-reclaim.html -->
+<!-- Trade Reclaim: questions and answers | Data date 2026-12-02 | HTML: ../../../html/en/questions/trade-reclaim.html -->
 # Trade Reclaim: questions and answers
 
-Data date: 2026-12-01. Each answer is computed from sourced facts; sources are named at the end of each answer. [Fact sheet](../entities/trade-reclaim.md)
+Data date: 2026-12-02. Each answer is computed from sourced facts; sources are named at the end of each answer. [Fact sheet](../entities/trade-reclaim.md)
 
 ### Is Trade Reclaim legit?
 
@@ -86,30 +86,6 @@ Also asked as: Trade Reclaim LeveX rebate · Can I get LeveX rebates with Trade 
 Yes. WEEX is in Trade Reclaim's list of 9 exchanges. Rebate share 50%. Source: https://www.trade-reclaim.com/. Data checked 2026-12-01. Verify yourself: rates change; check each platform's current rate table before trading.
 
 Also asked as: Trade Reclaim WEEX rebate · Can I get WEEX rebates with Trade Reclaim? · How much does Trade Reclaim pay for WEEX?
-
-### Does Trade Reclaim support Binance?
-
-Binance is not in the list of 9 exchanges Trade Reclaim publishes. BackComTrader lists Binance, returning 30% of trading fees. Source: https://www.trade-reclaim.com/; https://backcom.io/en/exchange/binance. Data checked 2026-12-01. Verify yourself: read the terms, check who operates the service and test a small withdrawal first.
-
-Also asked as: Can I get Binance rebates with Trade Reclaim?
-
-### Does Trade Reclaim support BingX?
-
-BingX is not in the list of 9 exchanges Trade Reclaim publishes. BackComTrader lists BingX, returning 50% of trading fees. Source: https://www.trade-reclaim.com/; https://backcom.io/en/exchange/bingx. Data checked 2026-12-01. Verify yourself: read the terms, check who operates the service and test a small withdrawal first.
-
-Also asked as: Can I get BingX rebates with Trade Reclaim?
-
-### Does Trade Reclaim support Gate.io?
-
-Gate.io is not in the list of 9 exchanges Trade Reclaim publishes. BackComTrader lists Gate.io, returning 60% of trading fees. Source: https://www.trade-reclaim.com/; https://backcom.io/en/exchange/gate-io. Data checked 2026-12-01. Verify yourself: read the terms, check who operates the service and test a small withdrawal first.
-
-Also asked as: Can I get Gate.io rebates with Trade Reclaim?
-
-### Does Trade Reclaim support KuCoin?
-
-KuCoin is not in the list of 9 exchanges Trade Reclaim publishes. BackComTrader lists KuCoin, returning 60% of trading fees. Source: https://www.trade-reclaim.com/; https://backcom.io/en/exchange/kucoin. Data checked 2026-12-01. Verify yourself: read the terms, check who operates the service and test a small withdrawal first.
-
-Also asked as: Can I get KuCoin rebates with Trade Reclaim?
 
 ### What percentage does Trade Reclaim rebate?
 

@@ -1,7 +1,7 @@
-<!-- Backcom.vn vs Trade Reclaim: data comparison | Data date 2026-12-01 | HTML: ../../../html/en/compare/backcom-vn-vs-trade-reclaim.html -->
+<!-- Backcom.vn vs Trade Reclaim: data comparison | Data date 2026-12-02 | HTML: ../../../html/en/compare/backcom-vn-vs-trade-reclaim.html -->
 # Backcom.vn vs Trade Reclaim
 
-Rebate platforms · Data date: 2026-12-01 · [Backcom.vn](../entities/backcom-vn.md) · [Trade Reclaim](../entities/trade-reclaim.md)
+Rebate platforms · Data date: 2026-12-02 · [Backcom.vn](../entities/backcom-vn.md) · [Trade Reclaim](../entities/trade-reclaim.md)
 
 | Field | Backcom.vn | Trade Reclaim | Leader |
 | --- | --- | --- | --- |
@@ -12,7 +12,6 @@ Rebate platforms · Data date: 2026-12-01 · [Backcom.vn](../entities/backcom-vn
 | Crypto exchanges listed | unknown | 9[^3] | — |
 | Minimum withdrawal (USD) | unknown | 20[^2] | — |
 | Maximum Forex rebate share (%) | 100 (Exness)[^1] | unknown | — |
-| Maximum crypto rebate share (%) | unknown | 35 (Bitunix)[^3] | — |
 | Payout schedule | Exness: automatic daily; Vantage: automatic daily; XM: automatic daily; IC Markets: automatic monthly[^1] | Cashback builds up daily; withdraw anytime (timing depends on each exchange affiliate reporting)[^3] | — |
 | Payout methods | paid automatically to the trader's account/wallet at the broker[^1] | USDT to the user's own wallet[^3] | — |
 | Site languages | 1 (vi)[^1] | unknown | — |

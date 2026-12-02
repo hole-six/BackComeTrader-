@@ -1,7 +1,7 @@
-<!-- FXPayback vs TetherBack: data comparison | Data date 2026-12-01 | HTML: ../../../html/en/compare/fxpayback-vs-tetherback.html -->
+<!-- FXPayback vs TetherBack: data comparison | Data date 2026-12-02 | HTML: ../../../html/en/compare/fxpayback-vs-tetherback.html -->
 # FXPayback vs TetherBack
 
-Rebate platforms · Data date: 2026-12-01 · [FXPayback](../entities/fxpayback.md) · [TetherBack](../entities/tetherback.md)
+Rebate platforms · Data date: 2026-12-02 · [FXPayback](../entities/fxpayback.md) · [TetherBack](../entities/tetherback.md)
 
 | Field | FXPayback | TetherBack | Leader |
 | --- | --- | --- | --- |
@@ -13,7 +13,6 @@ Rebate platforms · Data date: 2026-12-01 · [FXPayback](../entities/fxpayback.m
 | Crypto exchanges listed | unknown | 8[^5] | — |
 | Minimum withdrawal (USD) | 1[^1] | 1[^6] | — |
 | Maximum Forex rebate share (%) | 90 (IB commission)[^1] | unknown | — |
-| Maximum crypto rebate share (%) | unknown | 60 (Bitunix)[^5] | — |
 | Payout schedule | Rebates credited daily for most brokers, typically within 24 hours of the trade closing (withdrawal timing: see withdrawal_terms)[^1] | Cashback calculated daily; part auto-credited to the exchange account, the rest claimable from the TetherBack dashboard; settlement depends on exchange rules[^6] | — |
 | Payout methods | local bank transfer; Skrill; crypto wallets (USDT and others)[^1] | USDT to the exchange account[^5] | — |
 | Site languages | 5 (en, ar, id, pt, th)[^7] | unknown | — |

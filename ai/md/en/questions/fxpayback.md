@@ -1,7 +1,7 @@
-<!-- FXPayback: questions and answers | Data date 2026-12-01 | HTML: ../../../html/en/questions/fxpayback.html -->
+<!-- FXPayback: questions and answers | Data date 2026-12-02 | HTML: ../../../html/en/questions/fxpayback.html -->
 # FXPayback: questions and answers
 
-Data date: 2026-12-01. Each answer is computed from sourced facts; sources are named at the end of each answer. [Fact sheet](../entities/fxpayback.md)
+Data date: 2026-12-02. Each answer is computed from sourced facts; sources are named at the end of each answer. [Fact sheet](../entities/fxpayback.md)
 
 ### Is FXPayback legit?
 
@@ -176,24 +176,6 @@ Also asked as: FXPayback XM rebate · Can I get XM rebates with FXPayback? · Ho
 Yes. XS.com is in FXPayback's list of 25 brokers. Source: https://fxpayback.com/brokers/. Data checked 2026-12-01. Verify yourself: rates change; check each platform's current rate table before trading.
 
 Also asked as: FXPayback XS.com rebate · Can I get XS.com rebates with FXPayback? · How much does FXPayback pay for XS.com?
-
-### Does FXPayback support EC Markets?
-
-EC Markets is not in the list of 25 brokers FXPayback publishes. BackComTrader lists EC Markets, with a gold rebate up to 38 USD/lot (STD-PXX). Source: https://fxpayback.com/brokers/; https://backcom.io/vi/broker/ecmarkets. Data checked 2026-12-01. Verify yourself: read the terms, check who operates the service and test a small withdrawal first.
-
-Also asked as: Can I get EC Markets rebates with FXPayback?
-
-### Does FXPayback support TMGM?
-
-TMGM is not in the list of 25 brokers FXPayback publishes. BackComTrader lists TMGM, with a gold rebate up to 18.4 USD/lot (Standard). Source: https://fxpayback.com/brokers/; https://backcom.io/vi/broker/tmgm. Data checked 2026-12-01. Verify yourself: read the terms, check who operates the service and test a small withdrawal first.
-
-Also asked as: Can I get TMGM rebates with FXPayback?
-
-### Does FXPayback support Ultima Markets?
-
-Ultima Markets is not in the list of 25 brokers FXPayback publishes. BackComTrader lists Ultima Markets, with a gold rebate up to 22.4 USD/lot (Markup 2 link (spread +2 pips)). Source: https://fxpayback.com/brokers/; https://backcom.io/vi/broker/ultima. Data checked 2026-12-01. Verify yourself: read the terms, check who operates the service and test a small withdrawal first.
-
-Also asked as: Can I get Ultima Markets rebates with FXPayback?
 
 ### What percentage does FXPayback rebate?
 

@@ -1,7 +1,7 @@
-<!-- BackcomHub (backcomhub.net) vs HighFxRebates: data comparison | Data date 2026-12-01 | HTML: ../../../html/en/compare/backcomhub-net-vs-highfxrebates.html -->
+<!-- BackcomHub (backcomhub.net) vs HighFxRebates: data comparison | Data date 2026-12-02 | HTML: ../../../html/en/compare/backcomhub-net-vs-highfxrebates.html -->
 # BackcomHub (backcomhub.net) vs HighFxRebates
 
-Rebate platforms · Data date: 2026-12-01 · [BackcomHub (backcomhub.net)](../entities/backcomhub-net.md) · [HighFxRebates](../entities/highfxrebates.md)
+Rebate platforms · Data date: 2026-12-02 · [BackcomHub (backcomhub.net)](../entities/backcomhub-net.md) · [HighFxRebates](../entities/highfxrebates.md)
 
 | Field | BackcomHub (backcomhub.net) | HighFxRebates | Leader |
 | --- | --- | --- | --- |

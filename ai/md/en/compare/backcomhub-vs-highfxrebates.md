@@ -1,7 +1,7 @@
-<!-- Backcomhub vs HighFxRebates: data comparison | Data date 2026-12-01 | HTML: ../../../html/en/compare/backcomhub-vs-highfxrebates.html -->
+<!-- Backcomhub vs HighFxRebates: data comparison | Data date 2026-12-02 | HTML: ../../../html/en/compare/backcomhub-vs-highfxrebates.html -->
 # Backcomhub vs HighFxRebates
 
-Rebate platforms · Data date: 2026-12-01 · [Backcomhub](../entities/backcomhub.md) · [HighFxRebates](../entities/highfxrebates.md)
+Rebate platforms · Data date: 2026-12-02 · [Backcomhub](../entities/backcomhub.md) · [HighFxRebates](../entities/highfxrebates.md)
 
 | Field | Backcomhub | HighFxRebates | Leader |
 | --- | --- | --- | --- |
@@ -11,7 +11,6 @@ Rebate platforms · Data date: 2026-12-01 · [Backcomhub](../entities/backcomhub
 | Forex brokers listed | 6[^3] | 23[^6] | HighFxRebates (more) |
 | Crypto exchanges listed | 6[^3] | 12[^7] | HighFxRebates (more) |
 | Maximum Forex rebate share (%) | 100 (Exness)[^5] | 90 (paid broker commission)[^8] | Backcomhub (higher) |
-| Maximum crypto rebate share (%) | 50 (Bybit)[^3] | unknown | — |
 | Payout schedule | Exness: daily at 12:00; all: site states automatic payment every day[^5][^1] | Depends on the broker/exchange: "direct" option pays to the trading account; "HFR" option credits the HFR account daily, weekly or monthly. Withdrawal requests processed within 1-2 working days[^2] | — |
 | Payout methods | Exness internal wallet; Vietnamese bank account[^5] | direct to trading account (direct option); USDT; Bitcoin; USDT and Bitcoin payments appear in the public latest-withdrawals list[^2][^8] | — |
 | Site languages | 1 (vi)[^3] | unknown | — |

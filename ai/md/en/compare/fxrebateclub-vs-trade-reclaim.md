@@ -1,7 +1,7 @@
-<!-- FXRebateClub vs Trade Reclaim: data comparison | Data date 2026-12-01 | HTML: ../../../html/en/compare/fxrebateclub-vs-trade-reclaim.html -->
+<!-- FXRebateClub vs Trade Reclaim: data comparison | Data date 2026-12-02 | HTML: ../../../html/en/compare/fxrebateclub-vs-trade-reclaim.html -->
 # FXRebateClub vs Trade Reclaim
 
-Rebate platforms · Data date: 2026-12-01 · [FXRebateClub](../entities/fxrebateclub.md) · [Trade Reclaim](../entities/trade-reclaim.md)
+Rebate platforms · Data date: 2026-12-02 · [FXRebateClub](../entities/fxrebateclub.md) · [Trade Reclaim](../entities/trade-reclaim.md)
 
 | Field | FXRebateClub | Trade Reclaim | Leader |
 | --- | --- | --- | --- |
@@ -13,7 +13,6 @@ Rebate platforms · Data date: 2026-12-01 · [FXRebateClub](../entities/fxrebate
 | Crypto exchanges listed | unknown | 9[^4] | — |
 | Minimum withdrawal (USD) | 10[^5] | 20[^3] | FXRebateClub (lower) |
 | Maximum Forex rebate share (%) | 90 (FXRebateClub remuneration from the broker)[^1] | unknown | — |
-| Maximum crypto rebate share (%) | unknown | 35 (Bitunix)[^4] | — |
 | Payout schedule | Monthly: brokers send records by the 15th of the following month; rebates credited by the 25th of the month after the month earned[^5] | Cashback builds up daily; withdraw anytime (timing depends on each exchange affiliate reporting)[^4] | — |
 | Payout methods | direct to trading account (where possible); Neteller; Skrill; USDT (ERC20, TRC20)[^5] | USDT to the user's own wallet[^4] | — |
 | Fees to the trader | Free of charge[^5] | unknown | — |

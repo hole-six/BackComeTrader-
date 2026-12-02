@@ -1,7 +1,7 @@
-<!-- FastFXRebate vs FXPayback: so sánh theo số liệu | Ngày dữ liệu 2026-12-01 | HTML: ../../../html/vi/compare/fastfxrebate-vs-fxpayback.html -->
+<!-- FastFXRebate vs FXPayback: so sánh theo số liệu | Ngày dữ liệu 2026-12-02 | HTML: ../../../html/vi/compare/fastfxrebate-vs-fxpayback.html -->
 # FastFXRebate vs FXPayback
 
-Nền tảng hoàn phí · Ngày dữ liệu: 2026-12-01 · [FastFXRebate](../entities/fastfxrebate.md) · [FXPayback](../entities/fxpayback.md)
+Nền tảng hoàn phí · Ngày dữ liệu: 2026-12-02 · [FastFXRebate](../entities/fastfxrebate.md) · [FXPayback](../entities/fxpayback.md)
 
 | Mục | FastFXRebate | FXPayback | Bên dẫn |
 | --- | --- | --- | --- |

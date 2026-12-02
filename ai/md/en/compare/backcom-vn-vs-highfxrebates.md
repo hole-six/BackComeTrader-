@@ -1,7 +1,7 @@
-<!-- Backcom.vn vs HighFxRebates: data comparison | Data date 2026-12-01 | HTML: ../../../html/en/compare/backcom-vn-vs-highfxrebates.html -->
+<!-- Backcom.vn vs HighFxRebates: data comparison | Data date 2026-12-02 | HTML: ../../../html/en/compare/backcom-vn-vs-highfxrebates.html -->
 # Backcom.vn vs HighFxRebates
 
-Rebate platforms · Data date: 2026-12-01 · [Backcom.vn](../entities/backcom-vn.md) · [HighFxRebates](../entities/highfxrebates.md)
+Rebate platforms · Data date: 2026-12-02 · [Backcom.vn](../entities/backcom-vn.md) · [HighFxRebates](../entities/highfxrebates.md)
 
 | Field | Backcom.vn | HighFxRebates | Leader |
 | --- | --- | --- | --- |

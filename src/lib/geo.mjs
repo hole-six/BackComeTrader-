@@ -11,15 +11,17 @@
 //      (needs build.mjs to write `.md` urls as raw files — one-word change, see INTEGRATION.md).
 
 import { ENTITY, ORIGIN } from './seo.mjs';
+import { isHiddenPath, kindSupported, SUPPORTED, VENUES } from '../config/brokers.mjs';
 export { ORIGIN };
 
 // llms.txt header. Same entity wording as seo.mjs ENTITY (and the live backcom.io llms.txt), so AI engines see one story.
 export const SITE = {
   name: ENTITY.name,
   summary: { vi: `${ENTITY.description.vi} ${ENTITY.nonCustodial.vi}`, en: `${ENTITY.description.en} ${ENTITY.nonCustodial.en}` },
+  // the supported venues come from the one switch (src/config/brokers.mjs, docs/DECISIONS.md "Supported brokers" 2026-12-02)
   about: {
-    vi: 'Mức hoàn, mã đối tác và các bước đăng ký đang hiệu lực nằm trên từng trang sàn bên dưới. Hãy dùng số trên trang sàn, không dùng số trong tiêu đề hay bài viết cũ.',
-    en: 'Current rebate rates, partner codes and signup steps live on each broker or exchange page below. Use the numbers on those pages, not figures in titles or older articles.',
+    vi: `BackComTrader hiện hỗ trợ hoàn phí cho ${SUPPORTED.length} sàn: ${SUPPORTED.map((s) => VENUES[s].name).join(', ')}. Mức hoàn, mã đối tác và các bước đăng ký đang hiệu lực nằm trên từng trang sàn bên dưới. Hãy dùng số trên trang sàn, không dùng số trong tiêu đề hay bài viết cũ.`,
+    en: `BackComTrader currently supports rebates on ${SUPPORTED.length} ${kindSupported('crypto') ? 'brokers and exchanges' : 'Forex brokers'}: ${SUPPORTED.map((s) => VENUES[s].name).join(', ')}. Current rebate rates, partner codes and signup steps live on each ${kindSupported('crypto') ? 'broker or exchange' : 'broker'} page below. Use the numbers on those pages, not figures in titles or older articles.`,
   },
 };
 const linkText = (t) => String(t).replace(/\s*[|–-]\s*(?:Backcom\.io|BackComTrader)\s*$/i, '').replace(/[\[\]]/g, '').trim();
@@ -429,7 +431,7 @@ export function buildLlmsFullTxt(opts) {
 // --robots writes robots.txt with the SPEC.md AI-crawler policy (seo.mjs robotsTxt()).
 // Both are opt-in because public/robots.txt and the system/sitemap.mjs module belong to T0 (see docs/seo/INTEGRATION.md).
 async function cli() {
-  const { readFileSync, writeFileSync, readdirSync, statSync, existsSync, mkdirSync } = await import('node:fs');
+  const { readFileSync, writeFileSync, readdirSync, statSync, existsSync, mkdirSync, rmSync } = await import('node:fs');
   const { join, dirname, relative } = await import('node:path');
   const { fileURLToPath } = await import('node:url');
   const seo = await import('./seo.mjs');
@@ -446,11 +448,16 @@ async function cli() {
   for (const f of walk(dist)) {
     const rel = '/' + relative(dist, dirname(f)).replace(/\\/g, '/');
     if (rel.startsWith('/assets') || isPaginated(rel) || (only && !rel.includes(only))) continue;
+    // supported-brokers safety net (src/config/brokers.mjs): a stale page of a hidden broker / exchange (left by a partial
+    // build) gets no twin and never reaches llms or the sitemaps; its old twin is removed
+    if (isHiddenPath(rel)) { rmSync(join(dist, twinUrl(rel, style)), { force: true }); skipped++; continue; }
     const t = twinFromHtml(readFileSync(f, 'utf8'));
     if (!t) { skipped++; continue; }
     // pages canonicalised to another URL (e.g. library article readers → blog article) must not overwrite that URL's twin
     if (t.url && t.url.replace(/\/$/, '') !== rel.replace(/\/$/, '') && rel !== '/') { skipped++; continue; }
     const path = t.url || rel;
+    if (isHiddenPath(path)) { skipped++; continue; }
+    for (const [l, h] of Object.entries(t.meta.alternates || {})) if (isHiddenPath(h)) delete t.meta.alternates[l];
     meta.set(path, { title: t.meta.title, description: t.meta.description, robots: t.meta.robots, lang: t.meta.lang, updated: t.meta.updated || t.meta.published, alternates: t.meta.alternates, image: t.meta.image });
     twins.set(path, t.md);
     const out = join(dist, twinUrl(path, style));
@@ -461,7 +468,7 @@ async function cli() {
   console.log(`geo: ${n} markdown twin(s) written, ${skipped} noindex page(s) skipped`);
   if (args.includes('--no-llms') || only) return;
   const routesFile = join(root, 'docs', 'routes.json');
-  const routes = existsSync(routesFile) ? JSON.parse(readFileSync(routesFile, 'utf8')) : [];
+  const routes = (existsSync(routesFile) ? JSON.parse(readFileSync(routesFile, 'utf8')) : []).filter((r) => !isHiddenPath(r.path));
   // Built pages that are not in routes.json (chart, library books/chapters, AI hub) are appended so they get indexed too.
   const known = new Set(routes.map((r) => r.path));
   for (const [p, m] of meta) if (!known.has(p)) routes.push({ path: p, lang: m.lang || p.split('/')[1] });

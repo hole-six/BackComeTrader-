@@ -1,7 +1,7 @@
-<!-- BackcomHub (backcomhub.net) vs FXRebateClub: so sánh theo số liệu | Ngày dữ liệu 2026-12-01 | HTML: ../../../html/vi/compare/backcomhub-net-vs-fxrebateclub.html -->
+<!-- BackcomHub (backcomhub.net) vs FXRebateClub: so sánh theo số liệu | Ngày dữ liệu 2026-12-02 | HTML: ../../../html/vi/compare/backcomhub-net-vs-fxrebateclub.html -->
 # BackcomHub (backcomhub.net) vs FXRebateClub
 
-Nền tảng hoàn phí · Ngày dữ liệu: 2026-12-01 · [BackcomHub (backcomhub.net)](../entities/backcomhub-net.md) · [FXRebateClub](../entities/fxrebateclub.md)
+Nền tảng hoàn phí · Ngày dữ liệu: 2026-12-02 · [BackcomHub (backcomhub.net)](../entities/backcomhub-net.md) · [FXRebateClub](../entities/fxrebateclub.md)
 
 | Mục | BackcomHub (backcomhub.net) | FXRebateClub | Bên dẫn |
 | --- | --- | --- | --- |

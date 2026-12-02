@@ -1,12 +1,27 @@
 // T4-tools: /vi/tools/kiem-tra-tai-khoan + /en/tools/account-checker
 import { readJSON, esc, titleCase, band, crumbs, faqHtml, jsonScript, ROUTES, alts, ICON, toolSeo } from './_shared.mjs';
 
+import { filterBrokers, isSupported, venueOf, kindSupported } from '../../config/brokers.mjs';
+
 const fx = (slug, name, input, mode = 'auto') => ({ slug, api: slug, name, kind: 'forex', mode, input });
 const cx = (slug, name, mode = 'auto') => ({ slug, api: slug, name, kind: 'crypto', mode, input: mode === 'auto' ? 'uid' : 'manual' });
-const BROKERS = [fx('exness', 'Exness', 'email'), fx('xm', 'XM', 'xm'), fx('vantage', 'Vantage', 'email'), fx('hfm', 'HFM', 'hfm'),
+const ALL_BROKERS = [fx('exness', 'Exness', 'email'), fx('xm', 'XM', 'xm'), fx('vantage', 'Vantage', 'email'), fx('hfm', 'HFM', 'hfm'),
   fx('icmarkets', 'IC Markets', 'manual', 'manual'), fx('ecmarkets', 'EC Markets', 'manual', 'manual'), fx('vtmarkets', 'VT Markets', 'manual', 'manual'),
   fx('ultima', 'Ultima Markets', 'manual', 'manual'), fx('tickmill', 'Tickmill', 'manual', 'manual'), fx('tmgm', 'TMGM', 'manual', 'manual'),
   cx('okx', 'OKX'), cx('bybit', 'Bybit'), cx('binance', 'Binance'), cx('bingx', 'BingX'), cx('mexc', 'MEXC'), cx('kucoin', 'KuCoin'), cx('bitget', 'Bitget'), cx('gate-io', 'Gate.io'), cx('bitunix', 'Bitunix', 'manual')];
+// Supported brokers only (docs/DECISIONS.md "Supported brokers" 2026-12-02; switch: src/config/brokers.mjs)
+const BROKERS = filterBrokers(ALL_BROKERS, 'slug');
+const CRYPTO = kindSupported('crypto');
+const SUP_NAMES = BROKERS.filter((b) => b.kind === 'forex').map((b) => b.name);
+// copy written for the full list ("Exness, XM, Vantage, HFM và sàn crypto", "email, UID hoặc số tài khoản") -> the supported list
+function supportedCopy(s, lang) {
+  if (typeof s !== 'string' || BROKERS.length === ALL_BROKERS.length) return s;
+  const and = lang === 'vi' ? 'và' : 'and', list = SUP_NAMES.length < 2 ? SUP_NAMES.join('') : `${SUP_NAMES.slice(0, -1).join(', ')} ${and} ${SUP_NAMES[SUP_NAMES.length - 1]}`;
+  let out = s.replace(/\bExness, XM, Vantage, HFM(?: (?:và|or|&) (?:sàn crypto|crypto exchange|Crypto))?(?= |$)/g, (m) => (lang === 'en' && / & Crypto$/.test(m) ? SUP_NAMES.join(', ').replace(/, ([^,]*)$/, ' & $1') : lang === 'en' && / or crypto exchange$/.test(m) ? list.replace(` ${and} `, ' or ') : list));
+  if (!CRYPTO) out = out.replace(/email, UID hoặc số tài khoản/g, 'email hoặc số tài khoản').replace(/email, UID or account number/g, 'email or account number');
+  return out;
+}
+const keepHowTo = (it) => { const v = venueOf(it.broker); return v ? isSupported(v) : CRYPTO || !/crypto/i.test(it.broker); };
 const LOCK = '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>';
 const SEARCH = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>';
 
@@ -15,16 +30,26 @@ function accountFeatures(lang) {
   const auto = (k) => BROKERS.filter((b) => b.kind === k && b.mode === 'auto');
   const manual = BROKERS.filter((b) => b.mode === 'manual').length;
   const fxNames = auto('forex').map((b) => b.name).join(', ');
-  return lang === 'vi'
-    ? ['Kiểm tra tài khoản sàn đã nằm dưới mã đối tác BackComTrader hay chưa', `Tự động: ${fxNames} và ${auto('crypto').length} sàn crypto`, `${manual} sàn còn lại kiểm tra qua đội hỗ trợ`, 'Không cần mật khẩu, chỉ email, số tài khoản hoặc UID']
-    : ['Checks whether a broker account sits under the BackComTrader partner code', `Automatic: ${fxNames} and ${auto('crypto').length} crypto exchanges`, `The other ${manual} brokers are checked by the support team`, 'No password needed, only the email, account number or UID'];
+  const cx = auto('crypto').length;
+  return (lang === 'vi'
+    ? ['Kiểm tra tài khoản sàn đã nằm dưới mã đối tác BackComTrader hay chưa', cx ? `Tự động: ${fxNames} và ${cx} sàn crypto` : `Tự động: ${fxNames}`, manual ? `${manual} sàn còn lại kiểm tra qua đội hỗ trợ` : '', cx ? 'Không cần mật khẩu, chỉ email, số tài khoản hoặc UID' : 'Không cần mật khẩu, chỉ email hoặc số tài khoản']
+    : ['Checks whether a broker account sits under the BackComTrader partner code', cx ? `Automatic: ${fxNames} and ${cx} crypto exchanges` : `Automatic: ${fxNames}`, manual ? `The other ${manual} brokers are checked by the support team` : '', cx ? 'No password needed, only the email, account number or UID' : 'No password needed, only the email or account number']).filter(Boolean);
 }
 
 export default async function (ctx) {
   const out = [];
   for (const lang of ctx.langs) {
-    const t = readJSON(ctx, `src/data/tools/account.${lang}.json`);
-    const d = readJSON(ctx, `src/data/tools/pages/${lang}.account.json`);
+    const t0 = readJSON(ctx, `src/data/tools/account.${lang}.json`);
+    const d0 = readJSON(ctx, `src/data/tools/pages/${lang}.account.json`);
+    const sc = (s) => supportedCopy(s, lang);
+    const t = { ...t0, seo: Object.fromEntries(Object.entries(t0.seo).map(([k, v]) => [k, sc(v)])), howTo: { ...t0.howTo, items: t0.howTo.items.filter(keepHowTo) },
+      faq: { ...t0.faq, items: t0.faq.items.map((it) => ({ ...it, a: sc(it.a) })) } };
+    const d = { ...d0, title: sc(d0.title), description: sc(d0.description), lead: sc(d0.lead) };
+    // strings only a hidden broker / exchange uses stay out of the page config
+    const form = { ...t0.form };
+    if (!BROKERS.some((b) => b.input === 'hfm')) { delete form.labelHfm; delete form.hintHfm; }
+    if (!BROKERS.some((b) => b.kind === 'crypto')) delete form.viCryptoNote;
+    t.form = form;
     const url = ROUTES.account[lang];
     const brokers = { forex: BROKERS.filter((b) => b.kind === 'forex'), crypto: BROKERS.filter((b) => b.kind === 'crypto') };
     const whereId = lang === 'vi' ? 'tim-o-dau' : 'where-to-find';
@@ -35,7 +60,7 @@ ${crumbs(d.crumbs, d.crumbAria)}
 <header class="ac-head"><div aria-hidden="true" class="tl-aurora"></div><p class="ac-badge"><span></span>${esc(t.seo.badge)}</p><h1>${esc(t.seo.h1)}</h1><p class="ac-lead">${esc(t.seo.lead)}</p></header>
 <section class="bct-tool ac-tool" data-md-skip aria-label="${esc(t.seo.menuLabel)}"><div class="ac-col" data-ac-root>
 <form novalidate aria-busy="false" class="ac-form">
- <div role="group" aria-label="${esc(t.form.forex)} / ${esc(t.form.crypto)}" class="ac-kinds">${['forex', 'crypto'].map((k) => `<button type="button" data-kind="${k}" aria-pressed="${k === 'forex'}">${esc(t.form[k])}<span>${brokers[k].length}</span></button>`).join('')}</div>
+ ${brokers.crypto.length && brokers.forex.length ? `<div role="group" aria-label="${esc(t.form.forex)} / ${esc(t.form.crypto)}" class="ac-kinds">${['forex', 'crypto'].map((k) => `<button type="button" data-kind="${k}" aria-pressed="${k === 'forex'}">${esc(t.form[k])}<span>${brokers[k].length}</span></button>`).join('')}</div>` : ''}
  <fieldset class="ac-fs"><legend>${esc(t.form.pickBroker)}</legend><div class="ac-brokers" data-ac="brokers"></div>${t.form.viCryptoNote ? `<p class="ac-vinote" data-ac="vinote" hidden>${esc(t.form.viCryptoNote)}</p>` : ''}</fieldset>
  <div class="ac-field"><label for="ac-value" data-ac="label">${esc(t.form.labelEmail.replace('{broker}', 'Exness'))}</label>
   <input id="ac-value" data-ac="value" type="email" inputmode="email" autocomplete="email" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="search" maxlength="254" placeholder="${esc(t.form.phEmail)}" aria-describedby="ac-hint">

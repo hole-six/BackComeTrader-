@@ -1,7 +1,7 @@
-<!-- Backcom.vn vs FastFXRebate: so sánh theo số liệu | Ngày dữ liệu 2026-12-01 | HTML: ../../../html/vi/compare/backcom-vn-vs-fastfxrebate.html -->
+<!-- Backcom.vn vs FastFXRebate: so sánh theo số liệu | Ngày dữ liệu 2026-12-02 | HTML: ../../../html/vi/compare/backcom-vn-vs-fastfxrebate.html -->
 # Backcom.vn vs FastFXRebate
 
-Nền tảng hoàn phí · Ngày dữ liệu: 2026-12-01 · [Backcom.vn](../entities/backcom-vn.md) · [FastFXRebate](../entities/fastfxrebate.md)
+Nền tảng hoàn phí · Ngày dữ liệu: 2026-12-02 · [Backcom.vn](../entities/backcom-vn.md) · [FastFXRebate](../entities/fastfxrebate.md)
 
 | Mục | Backcom.vn | FastFXRebate | Bên dẫn |
 | --- | --- | --- | --- |

@@ -1,7 +1,7 @@
-<!-- Backcom.vn vs DCTopTrade: data comparison | Data date 2026-12-01 | HTML: ../../../html/en/compare/backcom-vn-vs-dctoptrade.html -->
+<!-- Backcom.vn vs DCTopTrade: data comparison | Data date 2026-12-02 | HTML: ../../../html/en/compare/backcom-vn-vs-dctoptrade.html -->
 # Backcom.vn vs DCTopTrade
 
-Rebate platforms · Data date: 2026-12-01 · [Backcom.vn](../entities/backcom-vn.md) · [DCTopTrade](../entities/dctoptrade.md)
+Rebate platforms · Data date: 2026-12-02 · [Backcom.vn](../entities/backcom-vn.md) · [DCTopTrade](../entities/dctoptrade.md)
 
 | Field | Backcom.vn | DCTopTrade | Leader |
 | --- | --- | --- | --- |

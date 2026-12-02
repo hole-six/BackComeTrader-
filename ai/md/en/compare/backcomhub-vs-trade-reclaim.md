@@ -1,7 +1,7 @@
-<!-- Backcomhub vs Trade Reclaim: data comparison | Data date 2026-12-01 | HTML: ../../../html/en/compare/backcomhub-vs-trade-reclaim.html -->
+<!-- Backcomhub vs Trade Reclaim: data comparison | Data date 2026-12-02 | HTML: ../../../html/en/compare/backcomhub-vs-trade-reclaim.html -->
 # Backcomhub vs Trade Reclaim
 
-Rebate platforms · Data date: 2026-12-01 · [Backcomhub](../entities/backcomhub.md) · [Trade Reclaim](../entities/trade-reclaim.md)
+Rebate platforms · Data date: 2026-12-02 · [Backcomhub](../entities/backcomhub.md) · [Trade Reclaim](../entities/trade-reclaim.md)
 
 | Field | Backcomhub | Trade Reclaim | Leader |
 | --- | --- | --- | --- |
@@ -13,7 +13,6 @@ Rebate platforms · Data date: 2026-12-01 · [Backcomhub](../entities/backcomhub
 | Crypto exchanges listed | 6[^2] | 9[^6] | Trade Reclaim (more) |
 | Minimum withdrawal (USD) | unknown | 20[^5] | — |
 | Maximum Forex rebate share (%) | 100 (Exness)[^4] | unknown | — |
-| Maximum crypto rebate share (%) | 50 (Bybit)[^2] | 35 (Bitunix)[^6] | Backcomhub (higher) |
 | Payout schedule | Exness: daily at 12:00; all: site states automatic payment every day[^4][^1] | Cashback builds up daily; withdraw anytime (timing depends on each exchange affiliate reporting)[^6] | — |
 | Payout methods | Exness internal wallet; Vietnamese bank account[^4] | USDT to the user's own wallet[^6] | — |
 | Site languages | 1 (vi)[^2] | unknown | — |
@@ -25,7 +24,7 @@ The "Leader" column only names which side is higher or lower on that field; it i
 
 ### Backcomhub vs Trade Reclaim
 
-Disclosure items published (of six): Backcomhub 4 (founding year, address, published terms, public rate tables), Trade Reclaim 4 (operating company, address, governing law, published terms) (equal). Crypto exchanges listed: Backcomhub 6, Trade Reclaim 9; Trade Reclaim more. Maximum crypto rebate share (%): Backcomhub 50 (Bybit), Trade Reclaim 35 (Bitunix); Backcomhub higher. Source: the pages listed in the sources field. Data checked 2026-12-01. Verify yourself: read the terms, check who operates the service and test a small withdrawal first.
+Disclosure items published (of six): Backcomhub 4 (founding year, address, published terms, public rate tables), Trade Reclaim 4 (operating company, address, governing law, published terms) (equal). Crypto exchanges listed: Backcomhub 6, Trade Reclaim 9; Trade Reclaim more. Source: the pages listed in the sources field. Data checked 2026-12-01. Verify yourself: read the terms, check who operates the service and test a small withdrawal first.
 
 Also asked as: Compare Backcomhub and Trade Reclaim · Difference between Backcomhub and Trade Reclaim · Trade Reclaim vs Backcomhub · Compare Trade Reclaim and Backcomhub · Difference between Trade Reclaim and Backcomhub
 
@@ -40,24 +39,6 @@ Also asked as: Backcomhub or Trade Reclaim, which is more trustworthy? · Is Bac
 Crypto exchanges listed: Backcomhub 6, Trade Reclaim 9; Trade Reclaim more. Venues both list: Bybit, OKX, MEXC. Source: https://backcomhub.io/; https://www.trade-reclaim.com/. Data checked 2026-12-01. Verify yourself: read the terms, check who operates the service and test a small withdrawal first.
 
 Also asked as: Which supports more brokers, Backcomhub or Trade Reclaim? · Trade Reclaim vs Backcomhub supported brokers · Which supports more brokers, Trade Reclaim or Backcomhub?
-
-### Bybit cashback: Backcomhub vs Trade Reclaim
-
-Bybit fee rebate: Backcomhub 50%, Trade Reclaim 30%. Backcomhub returns 20 percentage points more. Source: https://backcomhub.io/; https://www.trade-reclaim.com/. Data checked 2026-12-01. Verify yourself: check the exchange's fee page for your region and VIP tier.
-
-Also asked as: Who gives more Bybit fee rebate, Backcomhub or Trade Reclaim? · Backcomhub or Trade Reclaim for Bybit? · Bybit cashback: Trade Reclaim vs Backcomhub · Who gives more Bybit fee rebate, Trade Reclaim or Backcomhub? · Trade Reclaim or Backcomhub for Bybit?
-
-### OKX cashback: Backcomhub vs Trade Reclaim
-
-OKX fee rebate: Backcomhub 20%, Trade Reclaim 30%. Trade Reclaim returns 10 percentage points more. Source: https://backcomhub.io/; https://www.trade-reclaim.com/. Data checked 2026-12-01. Verify yourself: check the exchange's fee page for your region and VIP tier.
-
-Also asked as: Who gives more OKX fee rebate, Backcomhub or Trade Reclaim? · Backcomhub or Trade Reclaim for OKX? · OKX cashback: Trade Reclaim vs Backcomhub · Who gives more OKX fee rebate, Trade Reclaim or Backcomhub? · Trade Reclaim or Backcomhub for OKX?
-
-### MEXC cashback: Backcomhub vs Trade Reclaim
-
-MEXC fee rebate: Backcomhub 50%, Trade Reclaim 30%. Backcomhub returns 20 percentage points more. Source: https://backcomhub.io/; https://www.trade-reclaim.com/. Data checked 2026-12-01. Verify yourself: check the exchange's fee page for your region and VIP tier.
-
-Also asked as: Who gives more MEXC fee rebate, Backcomhub or Trade Reclaim? · Backcomhub or Trade Reclaim for MEXC? · MEXC cashback: Trade Reclaim vs Backcomhub · Who gives more MEXC fee rebate, Trade Reclaim or Backcomhub? · Trade Reclaim or Backcomhub for MEXC?
 
 ### Backcomhub vs Trade Reclaim payout methods
 

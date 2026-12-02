@@ -1,7 +1,7 @@
-<!-- FXPayback vs TetherMax: data comparison | Data date 2026-12-01 | HTML: ../../../html/en/compare/fxpayback-vs-tethermax.html -->
+<!-- FXPayback vs TetherMax: data comparison | Data date 2026-12-02 | HTML: ../../../html/en/compare/fxpayback-vs-tethermax.html -->
 # FXPayback vs TetherMax
 
-Rebate platforms · Data date: 2026-12-01 · [FXPayback](../entities/fxpayback.md) · [TetherMax](../entities/tethermax.md)
+Rebate platforms · Data date: 2026-12-02 · [FXPayback](../entities/fxpayback.md) · [TetherMax](../entities/tethermax.md)
 
 | Field | FXPayback | TetherMax | Leader |
 | --- | --- | --- | --- |

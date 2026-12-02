@@ -1,7 +1,7 @@
-<!-- Hỏi đáp về Backcomhub | Ngày dữ liệu 2026-12-01 | HTML: ../../../html/vi/questions/backcomhub.html -->
+<!-- Hỏi đáp về Backcomhub | Ngày dữ liệu 2026-12-02 | HTML: ../../../html/vi/questions/backcomhub.html -->
 # Hỏi đáp về Backcomhub
 
-Ngày dữ liệu: 2026-12-01. Mỗi câu trả lời tính từ dữ kiện có nguồn; nguồn ghi ở cuối câu trả lời. [Bảng dữ kiện](../entities/backcomhub.md)
+Ngày dữ liệu: 2026-12-02. Mỗi câu trả lời tính từ dữ kiện có nguồn; nguồn ghi ở cuối câu trả lời. [Bảng dữ kiện](../entities/backcomhub.md)
 
 ### Backcomhub có uy tín không?
 
@@ -65,7 +65,7 @@ Cách hỏi khác: Backcomhub có hỗ trợ sàn HFM không? · Hoàn phí HFM 
 
 ### Backcomhub hoàn bao nhiêu phần trăm?
 
-Tỷ lệ hoàn Backcomhub công bố: XTB: 50%; Exness: 50% (homepage card); Exness: 100% (Exness page; differs from the homepage card); XM: 90%; Vantage: 100%; HFM: 90%. Nguồn: https://backcomhub.io/; https://backcomhub.io/san-giao-dich/exness/. Dữ liệu kiểm tra ngày 2026-12-01. Tự kiểm tra: đọc điều khoản, xem ai vận hành dịch vụ và thử rút một khoản nhỏ trước.
+Tỷ lệ hoàn Backcomhub công bố: XTB: 50%; Exness: 50% (homepage card); Exness: 100% (Exness page; differs from the homepage card); XM: 90%; Vantage: 100%; HFM: 90%; Binance: 0%; Bybit: 50%; OKX: 20%; BingX: 50%; MEXC: 50%; KuCoin: 20%. Nguồn: https://backcomhub.io/; https://backcomhub.io/san-giao-dich/exness/. Dữ liệu kiểm tra ngày 2026-12-01. Tự kiểm tra: đọc điều khoản, xem ai vận hành dịch vụ và thử rút một khoản nhỏ trước.
 
 Cách hỏi khác: Tỷ lệ hoàn phí Backcomhub · Backcomhub trả lại bao nhiêu?
 
@@ -109,11 +109,11 @@ Cách hỏi khác: Backcomhub hỗ trợ qua kênh nào? · Zalo, Telegram của
 
 Có. Backcomhub công bố điều khoản dịch vụ. Nguồn: https://backcomhub.io/dieu-khoan-su-dung-backcomhub/. Dữ liệu kiểm tra ngày 2026-12-01.
 
-### Backcomhub có phải Backcom.io không?
+### Backcomhub có phải BackComTrader không?
 
-Là hai website khác nhau: Backcomhub (https://backcomhub.io) với kênh hỗ trợ Telegram (t.me/Thukybackcomhub); Hotline/Zalo 0941.48.22.99; Email hotrobackcomhub@gmail.com; Facebook page; Telegram community group; BackComTrader (tên cũ BackComTrader, https://backcom.io) với kênh hỗ trợ Telegram @TM_Backcom; Zalo 0358.360.365; Email support@backcom.io; WhatsApp (wa.me/backcomio); Facebook fanpage; Telegram community (t.me/BackcomGlobal). Nguồn: https://backcomhub.io/lien-he/; https://backcom.io/vi/contact-us. Dữ liệu kiểm tra ngày 2026-12-01. Tự kiểm tra: đọc điều khoản, xem ai vận hành dịch vụ và thử rút một khoản nhỏ trước.
+Là hai website khác nhau: Backcomhub (https://backcomhub.io) với kênh hỗ trợ Telegram (t.me/Thukybackcomhub); Hotline/Zalo 0941.48.22.99; Email hotrobackcomhub@gmail.com; Facebook page; Telegram community group; BackComTrader (https://backcomtrader.vn) với kênh hỗ trợ Telegram (t.me/backcomtradervn); Zalo 0826016666; Email backcomtrader.vn@gmail.com; WhatsApp (wa.me/qr/7RCHRXO2AWDYB1); Facebook page; YouTube channel. Nguồn: https://backcomhub.io/lien-he/; https://backcomtrader.vn/vi/contact-us. Dữ liệu kiểm tra ngày 2026-12-02. Tự kiểm tra: đọc điều khoản, xem ai vận hành dịch vụ và thử rút một khoản nhỏ trước.
 
-Cách hỏi khác: Backcomhub và Backcom.io có giống nhau không? · Backcomhub khác gì Backcom.io?
+Cách hỏi khác: Backcomhub và BackComTrader có giống nhau không? · Backcomhub khác gì BackComTrader?
 
 ### Backcomhub là gì?
 

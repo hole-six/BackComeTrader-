@@ -1,7 +1,7 @@
-<!-- TetherMax: questions and answers | Data date 2026-12-01 | HTML: ../../../html/en/questions/tethermax.html -->
+<!-- TetherMax: questions and answers | Data date 2026-12-02 | HTML: ../../../html/en/questions/tethermax.html -->
 # TetherMax: questions and answers
 
-Data date: 2026-12-01. Each answer is computed from sourced facts; sources are named at the end of each answer. [Fact sheet](../entities/tethermax.md)
+Data date: 2026-12-02. Each answer is computed from sourced facts; sources are named at the end of each answer. [Fact sheet](../entities/tethermax.md)
 
 ### Is TetherMax legit?
 

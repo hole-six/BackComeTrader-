@@ -1,5 +1,5 @@
 // T4-tools: /{vi,en}/tools/position-size-calculator
-import { readJSON, toolPage, jsonScript, esc } from './_shared.mjs';
+import { readJSON, supportedDeep, toolPage, jsonScript, esc } from './_shared.mjs';
 
 const SYMS = ['EURUSD', 'GBPUSD', 'AUDUSD', 'NZDUSD', 'USDJPY', 'USDCHF', 'USDCAD', 'XAUUSD'];
 
@@ -25,7 +25,7 @@ export function lotWidget(M) {
 export default async function (ctx) {
   const out = [];
   for (const lang of ctx.langs) {
-    const d = readJSON(ctx, `src/data/tools/pages/${lang}.lotsize.json`);
+    const d = supportedDeep(readJSON(ctx, `src/data/tools/pages/${lang}.lotsize.json`), lang); // supported brokers only (src/config/brokers.mjs)
     const M = readJSON(ctx, `src/data/tools/messages.${lang}.json`).lotsize;
     out.push(toolPage(ctx, { lang, key: 'lotsize', d, tool: lotWidget(M), toolAttr: 'position-size-calculator', js: ['/assets/js/pages/tools-lotsize.js'] }));
   }

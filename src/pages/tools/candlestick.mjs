@@ -1,14 +1,14 @@
 // T4-tools: /{vi,en}/tools/candlestick-patterns
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { readJSON, toolPage, jsonScript, esc, FEATURES } from './_shared.mjs';
+import { readJSON, supportedDeep, toolPage, jsonScript, esc, FEATURES } from './_shared.mjs';
 
 export default async function (ctx) {
   await import(pathToFileURL(join(ctx.root, 'assets/js/pages/tools-candlestick.js')).href);
   const { BCCS } = globalThis;
   const out = [];
   for (const lang of ctx.langs) {
-    const d = readJSON(ctx, `src/data/tools/pages/${lang}.candlestick.json`);
+    const d = supportedDeep(readJSON(ctx, `src/data/tools/pages/${lang}.candlestick.json`), lang); // supported brokers only (src/config/brokers.mjs)
     const M = readJSON(ctx, `src/data/tools/messages.${lang}.json`).candlestick;
     const cards = readJSON(ctx, `src/data/tools/candlestick.${lang}.json`);
     const isEn = lang !== 'vi';

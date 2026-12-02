@@ -1,7 +1,7 @@
-<!-- BackcomHub (backcomhub.net): questions and answers | Data date 2026-12-01 | HTML: ../../../html/en/questions/backcomhub-net.html -->
+<!-- BackcomHub (backcomhub.net): questions and answers | Data date 2026-12-02 | HTML: ../../../html/en/questions/backcomhub-net.html -->
 # BackcomHub (backcomhub.net): questions and answers
 
-Data date: 2026-12-01. Each answer is computed from sourced facts; sources are named at the end of each answer. [Fact sheet](../entities/backcomhub-net.md)
+Data date: 2026-12-02. Each answer is computed from sourced facts; sources are named at the end of each answer. [Fact sheet](../entities/backcomhub-net.md)
 
 ### Is BackcomHub (backcomhub.net) legit?
 
@@ -51,36 +51,6 @@ Yes. VT Markets is in BackcomHub (backcomhub.net)'s list of 5 brokers. Gold XAUU
 
 Also asked as: BackcomHub (backcomhub.net) VT Markets rebate · Can I get VT Markets rebates with BackcomHub (backcomhub.net)? · How much does BackcomHub (backcomhub.net) pay for VT Markets?
 
-### Does BackcomHub (backcomhub.net) support EC Markets?
-
-EC Markets is not in the list of 5 brokers BackcomHub (backcomhub.net) publishes. BackComTrader lists EC Markets, with a gold rebate up to 38 USD/lot (STD-PXX). Source: https://backcomhub.net/vi/; https://backcom.io/vi/broker/ecmarkets. Data checked 2026-12-01. Verify yourself: read the terms, check who operates the service and test a small withdrawal first.
-
-Also asked as: Can I get EC Markets rebates with BackcomHub (backcomhub.net)?
-
-### Does BackcomHub (backcomhub.net) support HFM?
-
-HFM is not in the list of 5 brokers BackcomHub (backcomhub.net) publishes. BackComTrader lists HFM, with a gold rebate up to 18 USD/lot (Markup 1 link (SP43 spread)). Source: https://backcomhub.net/vi/; https://backcom.io/vi/broker/hfm. Data checked 2026-12-01. Verify yourself: read the terms, check who operates the service and test a small withdrawal first.
-
-Also asked as: Can I get HFM rebates with BackcomHub (backcomhub.net)?
-
-### Does BackcomHub (backcomhub.net) support Tickmill?
-
-Tickmill is not in the list of 5 brokers BackcomHub (backcomhub.net) publishes. BackComTrader lists Tickmill, with a gold rebate up to 16 USD/lot (Classic). Source: https://backcomhub.net/vi/; https://backcom.io/vi/broker/tickmill. Data checked 2026-12-01. Verify yourself: read the terms, check who operates the service and test a small withdrawal first.
-
-Also asked as: Can I get Tickmill rebates with BackcomHub (backcomhub.net)?
-
-### Does BackcomHub (backcomhub.net) support TMGM?
-
-TMGM is not in the list of 5 brokers BackcomHub (backcomhub.net) publishes. BackComTrader lists TMGM, with a gold rebate up to 18.4 USD/lot (Standard). Source: https://backcomhub.net/vi/; https://backcom.io/vi/broker/tmgm. Data checked 2026-12-01. Verify yourself: read the terms, check who operates the service and test a small withdrawal first.
-
-Also asked as: Can I get TMGM rebates with BackcomHub (backcomhub.net)?
-
-### Does BackcomHub (backcomhub.net) support Ultima Markets?
-
-Ultima Markets is not in the list of 5 brokers BackcomHub (backcomhub.net) publishes. BackComTrader lists Ultima Markets, with a gold rebate up to 22.4 USD/lot (Markup 2 link (spread +2 pips)). Source: https://backcomhub.net/vi/; https://backcom.io/vi/broker/ultima. Data checked 2026-12-01. Verify yourself: read the terms, check who operates the service and test a small withdrawal first.
-
-Also asked as: Can I get Ultima Markets rebates with BackcomHub (backcomhub.net)?
-
 ### How often does BackcomHub (backcomhub.net) pay rebates?
 
 BackcomHub (backcomhub.net) payout schedule: daily at all five brokers. Source: https://backcomhub.net/vi/backcom/hoi-dap-backcom/. Data checked 2026-12-01. Verify yourself: after your first few trades, confirm the rebate arrives where stated.
@@ -105,8 +75,8 @@ BackcomHub (backcomhub.net) support channels: Telegram (t.me/backcomhubnet). Sou
 
 Also asked as: BackcomHub (backcomhub.net) support channels · BackcomHub (backcomhub.net) Telegram · How do I contact backcomhub.net? · backcomhub.net support channels · backcomhub.net Telegram
 
-### Is BackcomHub (backcomhub.net) the same as Backcom.io?
+### Is BackcomHub (backcomhub.net) the same as BackComTrader?
 
-They are separate websites: BackcomHub (backcomhub.net) (https://backcomhub.net) with support channels Telegram (t.me/backcomhubnet); BackComTrader (formerly BackComTrader, https://backcom.io) with support channels Telegram @TM_Backcom; Zalo 0358.360.365; Email support@backcom.io; WhatsApp (wa.me/backcomio); Facebook fanpage; Telegram community (t.me/BackcomGlobal). Source: https://backcomhub.net/vi/; https://backcom.io/vi/contact-us. Data checked 2026-12-01. Verify yourself: read the terms, check who operates the service and test a small withdrawal first.
+They are separate websites: BackcomHub (backcomhub.net) (https://backcomhub.net) with support channels Telegram (t.me/backcomhubnet); BackComTrader (https://backcomtrader.vn) with support channels Telegram (t.me/backcomtradervn); Zalo 0826016666; Email backcomtrader.vn@gmail.com; WhatsApp (wa.me/qr/7RCHRXO2AWDYB1); Facebook page; YouTube channel. Source: https://backcomhub.net/vi/; https://backcomtrader.vn/vi/contact-us. Data checked 2026-12-02. Verify yourself: read the terms, check who operates the service and test a small withdrawal first.
 
-Also asked as: BackcomHub (backcomhub.net) vs Backcom.io difference · Is BackcomHub (backcomhub.net) part of Backcom.io?
+Also asked as: BackcomHub (backcomhub.net) vs BackComTrader difference · Is BackcomHub (backcomhub.net) part of BackComTrader?

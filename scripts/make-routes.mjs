@@ -3,6 +3,7 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
+import { isHiddenPath, SUPPORTED } from '../src/config/brokers.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const LANGS = ['vi', 'en'];
@@ -56,6 +57,12 @@ for (const [lang, path] of EXTRA) {
   if (!routes.some((r) => r.path === path)) routes.push({ lang, path, source: `https://backcom.io${path}`, ticket: 'T1-home-static', sitemap: false });
 }
 
-writeFileSync(join(root, 'docs/routes.json'), JSON.stringify(routes, null, 1));
-const counts = routes.reduce((m, r) => ((m[r.ticket] = (m[r.ticket] || 0) + 1), m), {});
-console.log(routes.length, 'routes', counts);
+// Supported brokers switch (docs/DECISIONS.md "Supported brokers", 2026-12-02): pages of hidden brokers / exchanges are
+// not built, so they leave routes.json; they are listed in docs/routes-hidden.json and come back when
+// src/config/brokers.mjs SUPPORTED lists their venue again.
+const hidden = routes.filter((r) => isHiddenPath(r.path));
+const kept = routes.filter((r) => !isHiddenPath(r.path));
+writeFileSync(join(root, 'docs/routes.json'), JSON.stringify(kept, null, 1));
+writeFileSync(join(root, 'docs/routes-hidden.json'), JSON.stringify({ supported: SUPPORTED, note: 'Not built while the venue is hidden (src/config/brokers.mjs).', routes: hidden }, null, 1));
+const counts = kept.reduce((m, r) => ((m[r.ticket] = (m[r.ticket] || 0) + 1), m), {});
+console.log(kept.length, 'routes', counts, '|', hidden.length, 'hidden (unsupported venues)');

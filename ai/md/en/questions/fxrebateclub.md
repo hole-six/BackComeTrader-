@@ -1,7 +1,7 @@
-<!-- FXRebateClub: questions and answers | Data date 2026-12-01 | HTML: ../../../html/en/questions/fxrebateclub.html -->
+<!-- FXRebateClub: questions and answers | Data date 2026-12-02 | HTML: ../../../html/en/questions/fxrebateclub.html -->
 # FXRebateClub: questions and answers
 
-Data date: 2026-12-01. Each answer is computed from sourced facts; sources are named at the end of each answer. [Fact sheet](../entities/fxrebateclub.md)
+Data date: 2026-12-02. Each answer is computed from sourced facts; sources are named at the end of each answer. [Fact sheet](../entities/fxrebateclub.md)
 
 ### Is FXRebateClub legit?
 
@@ -177,41 +177,11 @@ Yes. XM is in FXRebateClub's list of 26 brokers. Source: https://fxrebateclub.co
 
 Also asked as: FXRebateClub XM rebate · Can I get XM rebates with FXRebateClub? · How much does FXRebateClub pay for XM?
 
-### Does FXRebateClub support EC Markets?
-
-EC Markets is not in the list of 26 brokers FXRebateClub publishes. BackComTrader lists EC Markets, with a gold rebate up to 38 USD/lot (STD-PXX). Source: https://fxrebateclub.com/; https://backcom.io/vi/broker/ecmarkets. Data checked 2026-12-01. Verify yourself: read the terms, check who operates the service and test a small withdrawal first.
-
-Also asked as: Can I get EC Markets rebates with FXRebateClub?
-
 ### Does FXRebateClub support Exness?
 
-Exness is not in the list of 26 brokers FXRebateClub publishes. BackComTrader lists Exness, with a gold rebate up to 7.96 USD/lot (Standard). Source: https://fxrebateclub.com/; https://backcom.io/vi/broker/exness. Data checked 2026-12-01. Verify yourself: read the terms, check who operates the service and test a small withdrawal first.
+Exness is not in the list of 26 brokers FXRebateClub publishes. Source: https://fxrebateclub.com/. Data checked 2026-12-01. Verify yourself: read the terms, check who operates the service and test a small withdrawal first.
 
 Also asked as: Can I get Exness rebates with FXRebateClub?
-
-### Does FXRebateClub support IC Markets?
-
-IC Markets is not in the list of 26 brokers FXRebateClub publishes. BackComTrader lists IC Markets, with a gold rebate up to 4 USD/lot (Standard). Source: https://fxrebateclub.com/; https://backcom.io/vi/broker/icmarkets. Data checked 2026-12-01. Verify yourself: read the terms, check who operates the service and test a small withdrawal first.
-
-Also asked as: Can I get IC Markets rebates with FXRebateClub?
-
-### Does FXRebateClub support TMGM?
-
-TMGM is not in the list of 26 brokers FXRebateClub publishes. BackComTrader lists TMGM, with a gold rebate up to 18.4 USD/lot (Standard). Source: https://fxrebateclub.com/; https://backcom.io/vi/broker/tmgm. Data checked 2026-12-01. Verify yourself: read the terms, check who operates the service and test a small withdrawal first.
-
-Also asked as: Can I get TMGM rebates with FXRebateClub?
-
-### Does FXRebateClub support Ultima Markets?
-
-Ultima Markets is not in the list of 26 brokers FXRebateClub publishes. BackComTrader lists Ultima Markets, with a gold rebate up to 22.4 USD/lot (Markup 2 link (spread +2 pips)). Source: https://fxrebateclub.com/; https://backcom.io/vi/broker/ultima. Data checked 2026-12-01. Verify yourself: read the terms, check who operates the service and test a small withdrawal first.
-
-Also asked as: Can I get Ultima Markets rebates with FXRebateClub?
-
-### Does FXRebateClub support VT Markets?
-
-VT Markets is not in the list of 26 brokers FXRebateClub publishes. BackComTrader lists VT Markets, with a gold rebate up to 12.8 USD/lot (EXP link). Source: https://fxrebateclub.com/; https://backcom.io/vi/broker/vtmarkets. Data checked 2026-12-01. Verify yourself: read the terms, check who operates the service and test a small withdrawal first.
-
-Also asked as: Can I get VT Markets rebates with FXRebateClub?
 
 ### What percentage does FXRebateClub rebate?
 

@@ -1,7 +1,7 @@
-<!-- Backcomhub vs FXRebateClub: data comparison | Data date 2026-12-01 | HTML: ../../../html/en/compare/backcomhub-vs-fxrebateclub.html -->
+<!-- Backcomhub vs FXRebateClub: data comparison | Data date 2026-12-02 | HTML: ../../../html/en/compare/backcomhub-vs-fxrebateclub.html -->
 # Backcomhub vs FXRebateClub
 
-Rebate platforms · Data date: 2026-12-01 · [Backcomhub](../entities/backcomhub.md) · [FXRebateClub](../entities/fxrebateclub.md)
+Rebate platforms · Data date: 2026-12-02 · [Backcomhub](../entities/backcomhub.md) · [FXRebateClub](../entities/fxrebateclub.md)
 
 | Field | Backcomhub | FXRebateClub | Leader |
 | --- | --- | --- | --- |
@@ -11,7 +11,6 @@ Rebate platforms · Data date: 2026-12-01 · [Backcomhub](../entities/backcomhub
 | Crypto exchanges listed | 6[^3] | unknown | — |
 | Minimum withdrawal (USD) | unknown | 10[^7] | — |
 | Maximum Forex rebate share (%) | 100 (Exness)[^5] | 90 (FXRebateClub remuneration from the broker)[^2] | Backcomhub (higher) |
-| Maximum crypto rebate share (%) | 50 (Bybit)[^3] | unknown | — |
 | Payout schedule | Exness: daily at 12:00; all: site states automatic payment every day[^5][^1] | Monthly: brokers send records by the 15th of the following month; rebates credited by the 25th of the month after the month earned[^7] | — |
 | Payout methods | Exness internal wallet; Vietnamese bank account[^5] | direct to trading account (where possible); Neteller; Skrill; USDT (ERC20, TRC20)[^7] | — |
 | Site languages | 1 (vi)[^3] | unknown | — |
@@ -35,7 +34,7 @@ Also asked as: Backcomhub or FXRebateClub, which is more trustworthy? · Is Back
 
 ### Backcomhub vs FXRebateClub supported brokers
 
-Forex brokers listed: Backcomhub 6, FXRebateClub 26; FXRebateClub more. Venues both list: XM, Vantage, HFM. Source: https://backcomhub.io/; https://fxrebateclub.com/. Data checked 2026-12-01. Verify yourself: read the terms, check who operates the service and test a small withdrawal first.
+Forex brokers listed: Backcomhub 6, FXRebateClub 26; FXRebateClub more. Venues both list: XM, Vantage. Source: https://backcomhub.io/; https://fxrebateclub.com/. Data checked 2026-12-01. Verify yourself: read the terms, check who operates the service and test a small withdrawal first.
 
 Also asked as: Which supports more brokers, Backcomhub or FXRebateClub? · FXRebateClub vs Backcomhub supported brokers · Which supports more brokers, FXRebateClub or Backcomhub?
 

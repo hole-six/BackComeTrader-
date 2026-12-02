@@ -1,5 +1,8 @@
 // Header + footer data for VI/EN, extracted verbatim from backcom.io (2026-12-01). OWNER: T0-foundation.
 // Icons are the source's inline SVGs. /go/* redirect links are resolved to their real targets.
+import { isHiddenHref, isSupported, venueOf, kindSupported } from '../config/brokers.mjs';
+import { SOCIALS } from '../config/brand.mjs';
+
 export const NAV = {
  "vi": {
   "logoAlt": "Backcom.io – Nền Tảng Hoàn Phí Giao Dịch Crypto & Forex",
@@ -1461,4 +1464,47 @@ for (const lang of ['vi', 'en']) {
   if (prod && !prod.links.some((l) => l.href === `/${lang}/tools/chart`)) {
     prod.links.push(...EXTRA_TOOLS[lang].map(({ href, title }) => ({ label: title, href })));
   }
+}
+
+// ---- Supported brokers (docs/DECISIONS.md "Supported brokers", owner 2026-12-02; switch: src/config/brokers.mjs).
+// The verbatim menus above stay as captured; here every entry that offers a hidden broker / exchange is dropped: mega
+// and drawer items whose page is not built (the crypto hub), broker sub-menu links, account-check chips, footer links.
+// A sub-menu whose item is gone and a footer column left empty are removed. Reversible: edit SUPPORTED only.
+const hiddenEntry = (e) => {
+  if (!e || typeof e !== 'object') return false;
+  if (e.href && isHiddenHref(e.href)) return true;
+  const san = String(e.href || '').match(/[?&]san=([\w-]+)/);
+  if (san && venueOf(san[1]) && !isSupported(san[1])) return true;
+  const name = e.label || e.title;
+  return !!(name && venueOf(name) && !isSupported(name));
+};
+const keep = (list) => (list || []).filter((e) => !hiddenEntry(e));
+for (const lang of ['vi', 'en']) {
+  for (const b of NAV[lang].bar) {
+    if (!b.items) continue;
+    b.items = keep(b.items);
+    for (const i of b.items) if (i.chips) i.chips = keep(i.chips);
+    if (b.subs) {
+      const used = new Set(b.items.map((i) => i.sub).filter(Boolean));
+      b.subs = b.subs.filter((s) => used.has(s.key)).map((s) => ({ ...s, links: keep(s.links) }));
+      if (!b.subs.length) delete b.subs;
+    }
+  }
+  for (const s of NAV[lang].drawer) {
+    if (!s.items) continue;
+    s.items = keep(s.items);
+    for (const i of s.items) if (i.chips) i.chips = keep(i.chips);
+  }
+  const f = FOOTER[lang];
+  f.cols = f.cols.map((c) => ({ ...c, links: keep(c.links) })).filter((c) => c.links.length);
+  if (!kindSupported('crypto')) {
+    // the tagline promised crypto rebates: forex only while no exchange is supported
+    const FX = { vi: [['Crypto & Forex', 'Forex']], en: [['a trading rebate platform Crypto & Forex for traders', 'a Forex trading rebate platform for traders'], ['Crypto & Forex', 'Forex']] }[lang];
+    for (const [a, b] of FX) { f.intro = f.intro.split(a).join(b); f.copyright = f.copyright.split(a).join(b); NAV[lang].logoAlt = NAV[lang].logoAlt.split(a).join(b); }
+  }
+  // ---- Socials (docs/DECISIONS.md "Socials", 2026-12-02): our accounts from src/config/brand.mjs SOCIALS, then the
+  // WhatsApp contact link as before. backcom.io's old facebook / tiktok / x / youtube handles are not ours and go.
+  const contact = f.socials.filter((so) => /wa\.me|zalo\.me/.test(so.href));
+  const ORDER = ['telegram', 'facebook', 'youtube', 'tiktok'];
+  f.socials = [...ORDER.map((k) => SOCIALS.find((so) => so.key === k)).filter(Boolean).map((so) => ({ href: so.href, label: so.label, rel: 'noopener noreferrer', img: so.img })), ...contact];
 }

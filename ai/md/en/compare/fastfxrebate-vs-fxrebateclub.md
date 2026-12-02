@@ -1,7 +1,7 @@
-<!-- FastFXRebate vs FXRebateClub: data comparison | Data date 2026-12-01 | HTML: ../../../html/en/compare/fastfxrebate-vs-fxrebateclub.html -->
+<!-- FastFXRebate vs FXRebateClub: data comparison | Data date 2026-12-02 | HTML: ../../../html/en/compare/fastfxrebate-vs-fxrebateclub.html -->
 # FastFXRebate vs FXRebateClub
 
-Rebate platforms · Data date: 2026-12-01 · [FastFXRebate](../entities/fastfxrebate.md) · [FXRebateClub](../entities/fxrebateclub.md)
+Rebate platforms · Data date: 2026-12-02 · [FastFXRebate](../entities/fastfxrebate.md) · [FXRebateClub](../entities/fxrebateclub.md)
 
 | Field | FastFXRebate | FXRebateClub | Leader |
 | --- | --- | --- | --- |

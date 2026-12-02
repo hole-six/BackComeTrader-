@@ -1,7 +1,7 @@
 // T1 — static pages built from the source's server-rendered markup (src/data/{lang}/static/<key>.json, produced by
 // devtools/T1-twc.cjs): about, brand assets, contact, partner, community, rebate signup (+ thank-you), referral, VIP,
 // copy trading, media kit. Utility class lists were re-expressed as named st-* classes (CSS in home.css, @twc region).
-import { esc, data, meta, PAGES, img, seoPage, stepsFromHtml, linksFromHtml, brokersFromData } from './_shared.mjs';
+import { esc, data, meta, PAGES, img, seoPage, stepsFromHtml, linksFromHtml, brokersFromData, socialsStatic, hiddenVenue, isHiddenHref, isHiddenPath, SOCIAL, SOCIALS } from './_shared.mjs';
 import { consultConfig, consultChannels } from '../../layout/chrome.mjs';
 import { howTo, itemList, financialService } from '../../lib/seo.mjs';
 
@@ -10,7 +10,8 @@ const KEYS = ['about', 'brand', 'contact', 'partner', 'community', 'signup', 'si
 // /{lang}/go/{telegram,zalo,whatsapp} are local static redirect pages (chrome-routes.mjs); the remaining server redirects
 // of backcom.io (no local page) point straight at their targets.
 const GO = {
-  '/vi/go/facebook': 'https://www.facebook.com/backcom.io', '/en/go/facebook': 'https://www.facebook.com/backcom.io',
+  // our Facebook page (docs/DECISIONS.md "Socials", 2026-12-02; src/config/brand.mjs SOCIALS)
+  '/vi/go/facebook': SOCIAL.facebook, '/en/go/facebook': SOCIAL.facebook,
   '/vi/contact': '/vi/contact-us', '/en/contact': '/en/contact-us',
 };
 const ASSET = /(https?:\/\/(?:www\.)?backcom\.io)?\/(?:brand|brokers|wp-content\/uploads|media)\/[^\s"'),]+/g;
@@ -49,7 +50,23 @@ function wire(key, lang, html, ctx) {
     const c = data(ctx, lang, 'partnerform');
     if (c) html = html.replace(/<form class="([^"]*)"/, `<form class="$1" action="/api/consult" method="post" data-partner-form='${esc(JSON.stringify(c.copy))}' data-channels='${esc(JSON.stringify(consultChannels(lang)))}' data-ok="pt-form-ok"`);
   }
-  return upgrade(key, lang, html);
+  if (key === 'community') html = communitySupported(html);
+  return socialsStatic(upgrade(key, lang, html));
+}
+
+// Community page (docs/DECISIONS.md "Socials" + "Supported brokers", 2026-12-02): the "latest videos" feeds came from
+// backcom.io's old YouTube (@backcomio, @backcomvn, @backcomglobal) and TikTok (@backcom.io) accounts, which are not ours, so
+// both feed sections are hidden; a channel post that promotes a hidden exchange is dropped; the Telegram channel cards show
+// our channel's name (every Telegram link already opens t.me/backcomtradervn).
+function communitySupported(html) {
+  return html
+    .replace(/<section\b[^>]*\bid="(?:youtube|tiktok)"[^>]*>[\s\S]*?<\/section>/g, '')
+    .replace(/<li\b[^>]*>((?:(?!<li\b|<\/li>)[\s\S])*)<\/li>/g, (li, body) => {
+      if (!/href="https:\/\/t\.me\/\w+\/\d+"/.test(body)) return li;
+      const words = body.replace(/<[^>]+>/g, ' ').match(/\b[A-Z][A-Za-z.]+\b/g) || [];
+      return words.some(hiddenVenue) ? '' : li;
+    })
+    .replace(/Backcom\.io (?:Trading Club|Global)/g, 'BackComTrader');
 }
 
 // UPGRADE-GUIDE (2026-12-01): Muse 3D icons in feature/empty-state slots of 40px+ (docs/brand/muse/MAPPING.md).
@@ -75,7 +92,8 @@ function upgrade(key, lang, html) {
 }
 
 // page-type schema per INTEGRATION.md T1 table
-const COMMUNITY_RE = /^https:\/\/(t\.me|www\.tiktok\.com|www\.facebook\.com|(www\.)?youtube\.com|x\.com|zalo\.me)\/[^/]+\/?$/;
+// our socials (src/config/brand.mjs SOCIALS, docs/DECISIONS.md "Socials") plus Telegram channels / Zalo; old handles never listed
+const COMMUNITY_RE = { test: (u) => SOCIALS.some((so) => so.href === u) || /^https:\/\/(t\.me|zalo\.me)\/[^/]+\/?$/.test(u) };
 const h1Of = (html) => ((/<h1[^>]*>([\s\S]*?)<\/h1>/.exec(html) || [])[1] || '').replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
 function schemaFor(ctx, key, lang, url, html) {
   if (key === 'about') return [financialService({ lang, url: `/${lang}` })];
@@ -84,7 +102,7 @@ function schemaFor(ctx, key, lang, url, html) {
     return steps.length >= 2 ? [howTo({ url, name: h1Of(html), steps })] : [];
   }
   if (key === 'community') { const l = linksFromHtml(html, COMMUNITY_RE); return l.length ? [itemList(l, { url, name: h1Of(html) })] : []; }
-  if (key === 'copy') { const l = linksFromHtml(html, /^\/(vi|en)\/(broker|exchange)\//); return l.length ? [itemList(l, { url, name: h1Of(html) })] : []; }
+  if (key === 'copy') { const l = linksFromHtml(html, /^\/(vi|en)\/(broker|exchange)\//).filter((x) => !isHiddenHref(x.url)); return l.length ? [itemList(l, { url, name: h1Of(html) })] : []; }
   if (key === 'cryptocodes') return [itemList(brokersFromData(ctx, lang).filter((b) => b.kind === 'crypto'), { url, name: h1Of(html) })];
   return [];
 }
@@ -95,6 +113,7 @@ export default async function (ctx) {
     for (const lang of ['vi', 'en']) {
       const d = data(ctx, lang, key); if (!d) continue;
       const url = PAGES[key][lang]; const m = meta(ctx, lang, key);
+      if (isHiddenPath(url)) continue; // crypto referral codes: not built while no exchange is supported (src/config/brokers.mjs)
       let html = wire(key, lang, localize(d.html), ctx);
       if (key === 'partner') {
         const c = data(ctx, lang, 'partnerform');

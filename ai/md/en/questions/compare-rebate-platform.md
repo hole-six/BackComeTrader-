@@ -1,707 +1,191 @@
-<!-- Rebate platform comparisons: Q&A | Data date 2026-12-01 | HTML: ../../../html/en/questions/compare-rebate-platform.html -->
+<!-- Rebate platform comparisons: Q&A | Data date 2026-12-02 | HTML: ../../../html/en/questions/compare-rebate-platform.html -->
 # Rebate platform comparisons: Q&A
 
-Data date: 2026-12-01. Each answer is computed from sourced facts; sources are named at the end of each answer.
+Data date: 2026-12-02. Each answer is computed from sourced facts; sources are named at the end of each answer.
 
 ## [BackComTrader vs Backcom.vn](../compare/backcom-vs-backcom-vn.md)
 
 ### BackComTrader vs Backcom.vn
 
-Disclosure items published (of six): BackComTrader 4 (founding year, governing law, published terms, public rate tables), Backcom.vn 1 (address); BackComTrader more. Forex brokers listed: BackComTrader 10, Backcom.vn 4; BackComTrader more. Maximum Forex rebate share (%): BackComTrader 100 (IB commission), Backcom.vn 100 (Exness) (equal). Source: the pages listed in the sources field. Data checked 2026-12-01. Verify yourself: read the terms, check who operates the service and test a small withdrawal first.
+Disclosure items published (of six): BackComTrader 0 (—), Backcom.vn 1 (address); Backcom.vn more. Forex brokers listed: BackComTrader 3, Backcom.vn 4; Backcom.vn more. Source: https://backcom.vn/; https://backcomtrader.vn/vi/broker. Data checked 2026-12-02. Verify yourself: read the terms, check who operates the service and test a small withdrawal first.
 
 Also asked as: Compare BackComTrader and Backcom.vn · Difference between BackComTrader and Backcom.vn · Backcom.vn vs BackComTrader · Compare Backcom.vn and BackComTrader · Difference between Backcom.vn and BackComTrader
 
 ### Should I use BackComTrader or Backcom.vn?
 
-No overall verdict; compared on checkable transparency criteria. BackComTrader: 4 of the six disclosure items (founding year, governing law, published terms, public rate tables); not found: operating company, address. Backcom.vn: 1 of the six disclosure items (address); not found: founding year, operating company, governing law, published terms, public rate tables. Source: the pages listed in the sources field. Data checked 2026-12-01. Verify yourself: read the terms, check who operates the service and test a small withdrawal first.
+No overall verdict; compared on checkable transparency criteria. BackComTrader: 0 of the six disclosure items (none); not found: founding year, operating company, address, governing law, published terms, public rate tables. Backcom.vn: 1 of the six disclosure items (address); not found: founding year, operating company, governing law, published terms, public rate tables. Source: https://backcom.vn/. Data checked 2026-12-01. Verify yourself: read the terms, check who operates the service and test a small withdrawal first.
 
 Also asked as: BackComTrader or Backcom.vn, which is more trustworthy? · Is BackComTrader or Backcom.vn better? · BackComTrader or Backcom.vn for rebates? · Should I use Backcom.vn or BackComTrader? · Backcom.vn or BackComTrader, which is more trustworthy? · Is Backcom.vn or BackComTrader better? · Backcom.vn or BackComTrader for rebates?
 
 ### BackComTrader vs Backcom.vn supported brokers
 
-Forex brokers listed: BackComTrader 10, Backcom.vn 4; BackComTrader more. Venues both list: Exness, XM, Vantage, IC Markets. Source: https://backcom.io/vi/broker; https://backcom.vn/. Data checked 2026-12-01. Verify yourself: read the terms, check who operates the service and test a small withdrawal first.
+Forex brokers listed: BackComTrader 3, Backcom.vn 4; Backcom.vn more. Venues both list: Exness, XM, Vantage. Source: https://backcomtrader.vn/vi/broker; https://backcom.vn/. Data checked 2026-12-02. Verify yourself: read the terms, check who operates the service and test a small withdrawal first.
 
 Also asked as: Which supports more brokers, BackComTrader or Backcom.vn? · Backcom.vn vs BackComTrader supported brokers · Which supports more brokers, Backcom.vn or BackComTrader?
-
-### Exness gold rebate: BackComTrader vs Backcom.vn
-
-Gold XAUUSD rebate for Exness: BackComTrader: Standard 7.96 USD/lot; Pro 3.47 USD/lot; Raw Spread & Zero 3 USD/lot; Standard Cent 0.0796 USD/lot. Backcom.vn: Standard / Standard Cent (40% spread) 10.4 USD/lot (labelled the official Backcom.vn rate; the FAQ on the same page says about 14.4 USD/lot); Pro (25% spread) 4.55 USD/lot (the FAQ on the same page says about 5.96 USD/lot); Raw / Zero 3 USD/lot. Best rate: Backcom.vn higher by 2.44 USD/lot. Account/link types have different spreads; compare like for like. Source: https://backcom.io/vi/broker/exness; https://backcom.vn/san-giao-dich/exness/. Data checked 2026-12-01. Verify yourself: rates change; check each platform's current rate table before trading.
-
-Also asked as: Who pays more for Exness, BackComTrader or Backcom.vn? · BackComTrader or Backcom.vn for Exness rebates? · Exness gold rebate: Backcom.vn vs BackComTrader · Who pays more for Exness, Backcom.vn or BackComTrader? · Backcom.vn or BackComTrader for Exness rebates?
-
-### BackComTrader vs Backcom.vn payout methods
-
-Payout methods: BackComTrader BackComTrader wallet, withdrawable; credited to the trading account at the broker (depends on the broker); wallet withdrawal to a linked, approved exchange UID or a video-verified whitelisted on-chain wallet; part of the crypto rebate paid by the exchange itself to the exchange account (OKX, Gate.io, Bitget, MEXC, KuCoin, BingX, Bitunix), Backcom.vn paid automatically to the trader's account/wallet at the broker. Source: the pages listed in the sources field. Data checked 2026-12-01. Verify yourself: read the terms, check who operates the service and test a small withdrawal first.
-
-Also asked as: Backcom.vn vs BackComTrader payout methods
-
-### BackComTrader vs Backcom.vn languages
-
-Site languages: BackComTrader 15 (vi, en, ko, fr, id, th, ja, ms, ar, pt, uz, hi, ur, bn, am), Backcom.vn 1 (vi); BackComTrader more. Source: https://backcom.io/en; https://backcom.vn/. Data checked 2026-12-01. Verify yourself: read the terms, check who operates the service and test a small withdrawal first.
-
-Also asked as: Backcom.vn vs BackComTrader languages
-
-### BackComTrader vs Backcom.vn fees
-
-Fees to the trader: BackComTrader Free to join, Backcom.vn Free (no extra fee). Source: https://backcom.io/en; https://backcom.vn/. Data checked 2026-12-01. Verify yourself: read the terms, check who operates the service and test a small withdrawal first.
-
-Also asked as: Backcom.vn vs BackComTrader fees
-
-### BackComTrader vs Backcom.vn payout schedule
-
-Payout schedule: BackComTrader Exness: daily, around noon UTC+7; XM: daily, 8-9h UTC+7; HFM: daily, morning; Vantage: daily, 9-11h UTC+7; IC Markets: start of month; Tickmill: weekly, Monday; VT Markets: daily; EC Markets: a few minutes after the trade closes; Ultima Markets: daily; TMGM: daily, intraday; OKX: 20% hourly from OKX + 30% every Monday from BackComTrader; Bybit: every Monday from BackComTrader; Binance: every Monday from BackComTrader; Gate.io: 20% daily from Gate.io + 40% every Monday from BackComTrader; KuCoin: daily from KuCoin; Bitget: 20% daily from Bitget + 30% every Monday from BackComTrader; BingX: daily from BingX; MEXC: 20% daily from MEXC + 30% every Monday from BackComTrader; Bitunix: instant from Bitunix, Backcom.vn Exness: automatic daily; Vantage: automatic daily; XM: automatic daily; IC Markets: automatic monthly. Source: https://backcom.io/vi/broker; https://backcom.io/en/exchange; https://backcom.vn/. Data checked 2026-12-01. Verify yourself: read the terms, check who operates the service and test a small withdrawal first.
-
-Also asked as: Backcom.vn vs BackComTrader payout schedule
 
 ## [BackComTrader vs Backcomhub](../compare/backcom-vs-backcomhub.md)
 
 ### BackComTrader vs Backcomhub
 
-Disclosure items published (of six): BackComTrader 4 (founding year, governing law, published terms, public rate tables), Backcomhub 4 (founding year, address, published terms, public rate tables) (equal). Founded: BackComTrader 2024, Backcomhub 2023; Backcomhub older. Forex brokers listed: BackComTrader 10, Backcomhub 6; BackComTrader more. Crypto exchanges listed: BackComTrader 9, Backcomhub 6; BackComTrader more. Maximum Forex rebate share (%): BackComTrader 100 (IB commission), Backcomhub 100 (Exness) (equal). Maximum crypto rebate share (%): BackComTrader 60 (trading fees), Backcomhub 50 (Bybit); BackComTrader higher. Source: the pages listed in the sources field. Data checked 2026-12-01. Verify yourself: read the terms, check who operates the service and test a small withdrawal first.
+Disclosure items published (of six): BackComTrader 0 (—), Backcomhub 4 (founding year, address, published terms, public rate tables); Backcomhub more. Forex brokers listed: BackComTrader 3, Backcomhub 6; Backcomhub more. Source: the pages listed in the sources field. Data checked 2026-12-02. Verify yourself: read the terms, check who operates the service and test a small withdrawal first.
 
 Also asked as: Compare BackComTrader and Backcomhub · Difference between BackComTrader and Backcomhub · Backcomhub vs BackComTrader · Compare Backcomhub and BackComTrader · Difference between Backcomhub and BackComTrader
 
 ### Should I use BackComTrader or Backcomhub?
 
-No overall verdict; compared on checkable transparency criteria. BackComTrader: 4 of the six disclosure items (founding year, governing law, published terms, public rate tables); not found: operating company, address. Backcomhub: 4 of the six disclosure items (founding year, address, published terms, public rate tables); not found: operating company, governing law. Founded: BackComTrader 2024, Backcomhub 2023; Backcomhub older. Source: the pages listed in the sources field. Data checked 2026-12-01. Verify yourself: read the terms, check who operates the service and test a small withdrawal first.
+No overall verdict; compared on checkable transparency criteria. BackComTrader: 0 of the six disclosure items (none); not found: founding year, operating company, address, governing law, published terms, public rate tables. Backcomhub: 4 of the six disclosure items (founding year, address, published terms, public rate tables); not found: operating company, governing law. Source: the pages listed in the sources field. Data checked 2026-12-01. Verify yourself: read the terms, check who operates the service and test a small withdrawal first.
 
 Also asked as: BackComTrader or Backcomhub, which is more trustworthy? · Is BackComTrader or Backcomhub better? · BackComTrader or Backcomhub for rebates? · Should I use Backcomhub or BackComTrader? · Backcomhub or BackComTrader, which is more trustworthy? · Is Backcomhub or BackComTrader better? · Backcomhub or BackComTrader for rebates?
 
 ### BackComTrader vs Backcomhub supported brokers
 
-Forex brokers listed: BackComTrader 10, Backcomhub 6; BackComTrader more. Crypto exchanges listed: BackComTrader 9, Backcomhub 6; BackComTrader more. Venues both list: Exness, XM, HFM, Vantage, IC Markets, OKX, Bybit, Binance, KuCoin, BingX, MEXC. Source: https://backcom.io/vi/broker; https://backcomhub.io/; https://backcom.io/en/exchange. Data checked 2026-12-01. Verify yourself: read the terms, check who operates the service and test a small withdrawal first.
+Forex brokers listed: BackComTrader 3, Backcomhub 6; Backcomhub more. Venues both list: Exness, XM, Vantage. Source: https://backcomtrader.vn/vi/broker; https://backcomhub.io/. Data checked 2026-12-02. Verify yourself: read the terms, check who operates the service and test a small withdrawal first.
 
 Also asked as: Which supports more brokers, BackComTrader or Backcomhub? · Backcomhub vs BackComTrader supported brokers · Which supports more brokers, Backcomhub or BackComTrader?
-
-### Exness gold rebate: BackComTrader vs Backcomhub
-
-Gold XAUUSD rebate for Exness: BackComTrader: Standard 7.96 USD/lot; Pro 3.47 USD/lot; Raw Spread & Zero 3 USD/lot; Standard Cent 0.0796 USD/lot. Backcomhub: Standard & Cent 11.23 USD/lot; Pro 4.91 USD/lot; Raw & Zero 3 USD/lot (table dated 2026-11-09). Best rate: Backcomhub higher by 3.27 USD/lot. Account/link types have different spreads; compare like for like. Source: https://backcom.io/vi/broker/exness; https://backcomhub.io/san-giao-dich/exness/. Data checked 2026-12-01. Verify yourself: rates change; check each platform's current rate table before trading.
-
-Also asked as: Who pays more for Exness, BackComTrader or Backcomhub? · BackComTrader or Backcomhub for Exness rebates? · Exness gold rebate: Backcomhub vs BackComTrader · Who pays more for Exness, Backcomhub or BackComTrader? · Backcomhub or BackComTrader for Exness rebates?
-
-### OKX cashback: BackComTrader vs Backcomhub
-
-OKX fee rebate: BackComTrader 50%, Backcomhub 20%. BackComTrader returns 30 percentage points more. Source: https://backcom.io/en/exchange/okx; https://backcomhub.io/. Data checked 2026-12-01. Verify yourself: check the exchange's fee page for your region and VIP tier.
-
-Also asked as: Who gives more OKX fee rebate, BackComTrader or Backcomhub? · BackComTrader or Backcomhub for OKX? · OKX cashback: Backcomhub vs BackComTrader · Who gives more OKX fee rebate, Backcomhub or BackComTrader? · Backcomhub or BackComTrader for OKX?
-
-### Bybit cashback: BackComTrader vs Backcomhub
-
-Bybit fee rebate: BackComTrader 50%, Backcomhub 50%. Equal. Source: https://backcom.io/en/exchange/bybit; https://backcomhub.io/. Data checked 2026-12-01. Verify yourself: check the exchange's fee page for your region and VIP tier.
-
-Also asked as: Who gives more Bybit fee rebate, BackComTrader or Backcomhub? · BackComTrader or Backcomhub for Bybit? · Bybit cashback: Backcomhub vs BackComTrader · Who gives more Bybit fee rebate, Backcomhub or BackComTrader? · Backcomhub or BackComTrader for Bybit?
-
-### Binance cashback: BackComTrader vs Backcomhub
-
-Binance fee rebate: BackComTrader 30%, Backcomhub 0%. BackComTrader returns 30 percentage points more. Source: https://backcom.io/en/exchange/binance; https://backcomhub.io/. Data checked 2026-12-01. Verify yourself: check the exchange's fee page for your region and VIP tier.
-
-Also asked as: Who gives more Binance fee rebate, BackComTrader or Backcomhub? · BackComTrader or Backcomhub for Binance? · Binance cashback: Backcomhub vs BackComTrader · Who gives more Binance fee rebate, Backcomhub or BackComTrader? · Backcomhub or BackComTrader for Binance?
-
-### KuCoin cashback: BackComTrader vs Backcomhub
-
-KuCoin fee rebate: BackComTrader 60%, Backcomhub 20%. BackComTrader returns 40 percentage points more. Source: https://backcom.io/en/exchange/kucoin; https://backcomhub.io/. Data checked 2026-12-01. Verify yourself: check the exchange's fee page for your region and VIP tier.
-
-Also asked as: Who gives more KuCoin fee rebate, BackComTrader or Backcomhub? · BackComTrader or Backcomhub for KuCoin? · KuCoin cashback: Backcomhub vs BackComTrader · Who gives more KuCoin fee rebate, Backcomhub or BackComTrader? · Backcomhub or BackComTrader for KuCoin?
-
-### BingX cashback: BackComTrader vs Backcomhub
-
-BingX fee rebate: BackComTrader 50%, Backcomhub 50%. Equal. Source: https://backcom.io/en/exchange/bingx; https://backcomhub.io/. Data checked 2026-12-01. Verify yourself: check the exchange's fee page for your region and VIP tier.
-
-Also asked as: Who gives more BingX fee rebate, BackComTrader or Backcomhub? · BackComTrader or Backcomhub for BingX? · BingX cashback: Backcomhub vs BackComTrader · Who gives more BingX fee rebate, Backcomhub or BackComTrader? · Backcomhub or BackComTrader for BingX?
-
-### MEXC cashback: BackComTrader vs Backcomhub
-
-MEXC fee rebate: BackComTrader 50%, Backcomhub 50%. Equal. Source: https://backcom.io/en/exchange/mexc; https://backcomhub.io/. Data checked 2026-12-01. Verify yourself: check the exchange's fee page for your region and VIP tier.
-
-Also asked as: Who gives more MEXC fee rebate, BackComTrader or Backcomhub? · BackComTrader or Backcomhub for MEXC? · MEXC cashback: Backcomhub vs BackComTrader · Who gives more MEXC fee rebate, Backcomhub or BackComTrader? · Backcomhub or BackComTrader for MEXC?
-
-### Which is older, BackComTrader or Backcomhub?
-
-Founded: BackComTrader 2024, Backcomhub 2023; Backcomhub older. Source: https://backcom.io/en/about-us; https://backcomhub.io/ve-chung-toi/. Data checked 2026-12-01. Verify yourself: read the terms, check who operates the service and test a small withdrawal first.
-
-Also asked as: Which is older, Backcomhub or BackComTrader?
-
-### BackComTrader vs Backcomhub payout methods
-
-Payout methods: BackComTrader BackComTrader wallet, withdrawable; credited to the trading account at the broker (depends on the broker); wallet withdrawal to a linked, approved exchange UID or a video-verified whitelisted on-chain wallet; part of the crypto rebate paid by the exchange itself to the exchange account (OKX, Gate.io, Bitget, MEXC, KuCoin, BingX, Bitunix), Backcomhub Exness internal wallet; Vietnamese bank account. Source: the pages listed in the sources field. Data checked 2026-12-01. Verify yourself: read the terms, check who operates the service and test a small withdrawal first.
-
-Also asked as: Backcomhub vs BackComTrader payout methods
-
-### BackComTrader vs Backcomhub languages
-
-Site languages: BackComTrader 15 (vi, en, ko, fr, id, th, ja, ms, ar, pt, uz, hi, ur, bn, am), Backcomhub 1 (vi); BackComTrader more. Source: https://backcom.io/en; https://backcomhub.io/. Data checked 2026-12-01. Verify yourself: read the terms, check who operates the service and test a small withdrawal first.
-
-Also asked as: Backcomhub vs BackComTrader languages
-
-### BackComTrader vs Backcomhub fees
-
-Fees to the trader: BackComTrader Free to join, Backcomhub Site states no hidden fees and no volume requirement. Source: https://backcom.io/en; https://backcomhub.io/ve-chung-toi/. Data checked 2026-12-01. Verify yourself: read the terms, check who operates the service and test a small withdrawal first.
-
-Also asked as: Backcomhub vs BackComTrader fees
-
-### BackComTrader vs Backcomhub payout schedule
-
-Payout schedule: BackComTrader Exness: daily, around noon UTC+7; XM: daily, 8-9h UTC+7; HFM: daily, morning; Vantage: daily, 9-11h UTC+7; IC Markets: start of month; Tickmill: weekly, Monday; VT Markets: daily; EC Markets: a few minutes after the trade closes; Ultima Markets: daily; TMGM: daily, intraday; OKX: 20% hourly from OKX + 30% every Monday from BackComTrader; Bybit: every Monday from BackComTrader; Binance: every Monday from BackComTrader; Gate.io: 20% daily from Gate.io + 40% every Monday from BackComTrader; KuCoin: daily from KuCoin; Bitget: 20% daily from Bitget + 30% every Monday from BackComTrader; BingX: daily from BingX; MEXC: 20% daily from MEXC + 30% every Monday from BackComTrader; Bitunix: instant from Bitunix, Backcomhub Exness: daily at 12:00; all: site states automatic payment every day. Source: the pages listed in the sources field. Data checked 2026-12-01. Verify yourself: read the terms, check who operates the service and test a small withdrawal first.
-
-Also asked as: Backcomhub vs BackComTrader payout schedule
 
 ## [BackComTrader vs BackcomHub (backcomhub.net)](../compare/backcom-vs-backcomhub-net.md)
 
 ### BackComTrader vs BackcomHub (backcomhub.net)
 
-Disclosure items published (of six): BackComTrader 4 (founding year, governing law, published terms, public rate tables), BackcomHub (backcomhub.net) 1 (public rate tables); BackComTrader more. Forex brokers listed: BackComTrader 10, BackcomHub (backcomhub.net) 5; BackComTrader more. Source: the pages listed in the sources field. Data checked 2026-12-01. Verify yourself: read the terms, check who operates the service and test a small withdrawal first.
+Disclosure items published (of six): BackComTrader 0 (—), BackcomHub (backcomhub.net) 1 (public rate tables); BackcomHub (backcomhub.net) more. Forex brokers listed: BackComTrader 3, BackcomHub (backcomhub.net) 5; BackcomHub (backcomhub.net) more. Source: https://backcomhub.net/vi/backcom/hoi-dap-backcom/; https://backcomtrader.vn/vi/broker; https://backcomhub.net/vi/. Data checked 2026-12-02. Verify yourself: read the terms, check who operates the service and test a small withdrawal first.
 
 Also asked as: Compare BackComTrader and BackcomHub (backcomhub.net) · Difference between BackComTrader and BackcomHub (backcomhub.net) · BackcomHub (backcomhub.net) vs BackComTrader · Compare BackcomHub (backcomhub.net) and BackComTrader · Difference between BackcomHub (backcomhub.net) and BackComTrader
 
 ### Should I use BackComTrader or BackcomHub (backcomhub.net)?
 
-No overall verdict; compared on checkable transparency criteria. BackComTrader: 4 of the six disclosure items (founding year, governing law, published terms, public rate tables); not found: operating company, address. BackcomHub (backcomhub.net): 1 of the six disclosure items (public rate tables); not found: founding year, operating company, address, governing law, published terms. Source: the pages listed in the sources field. Data checked 2026-12-01. Verify yourself: read the terms, check who operates the service and test a small withdrawal first.
+No overall verdict; compared on checkable transparency criteria. BackComTrader: 0 of the six disclosure items (none); not found: founding year, operating company, address, governing law, published terms, public rate tables. BackcomHub (backcomhub.net): 1 of the six disclosure items (public rate tables); not found: founding year, operating company, address, governing law, published terms. Source: https://backcomhub.net/vi/backcom/hoi-dap-backcom/. Data checked 2026-12-01. Verify yourself: read the terms, check who operates the service and test a small withdrawal first.
 
 Also asked as: BackComTrader or BackcomHub (backcomhub.net), which is more trustworthy? · Is BackComTrader or BackcomHub (backcomhub.net) better? · BackComTrader or BackcomHub (backcomhub.net) for rebates? · Should I use BackcomHub (backcomhub.net) or BackComTrader? · BackcomHub (backcomhub.net) or BackComTrader, which is more trustworthy? · Is BackcomHub (backcomhub.net) or BackComTrader better? · BackcomHub (backcomhub.net) or BackComTrader for rebates?
 
 ### BackComTrader vs BackcomHub (backcomhub.net) supported brokers
 
-Forex brokers listed: BackComTrader 10, BackcomHub (backcomhub.net) 5; BackComTrader more. Venues both list: Exness, XM, Vantage, IC Markets, VT Markets. Source: https://backcom.io/vi/broker; https://backcomhub.net/vi/. Data checked 2026-12-01. Verify yourself: read the terms, check who operates the service and test a small withdrawal first.
+Forex brokers listed: BackComTrader 3, BackcomHub (backcomhub.net) 5; BackcomHub (backcomhub.net) more. Venues both list: Exness, XM, Vantage. Source: https://backcomtrader.vn/vi/broker; https://backcomhub.net/vi/. Data checked 2026-12-02. Verify yourself: read the terms, check who operates the service and test a small withdrawal first.
 
 Also asked as: Which supports more brokers, BackComTrader or BackcomHub (backcomhub.net)? · BackcomHub (backcomhub.net) vs BackComTrader supported brokers · Which supports more brokers, BackcomHub (backcomhub.net) or BackComTrader?
-
-### Exness gold rebate: BackComTrader vs BackcomHub (backcomhub.net)
-
-Gold XAUUSD rebate for Exness: BackComTrader: Standard 7.96 USD/lot; Pro 3.47 USD/lot; Raw Spread & Zero 3 USD/lot; Standard Cent 0.0796 USD/lot. BackcomHub (backcomhub.net): Standard & Cent 9.6 USD/lot. Best rate: BackcomHub (backcomhub.net) higher by 1.64 USD/lot. Account/link types have different spreads; compare like for like. Source: https://backcom.io/vi/broker/exness; https://backcomhub.net/vi/. Data checked 2026-12-01. Verify yourself: rates change; check each platform's current rate table before trading.
-
-Also asked as: Who pays more for Exness, BackComTrader or BackcomHub (backcomhub.net)? · BackComTrader or BackcomHub (backcomhub.net) for Exness rebates? · Exness gold rebate: BackcomHub (backcomhub.net) vs BackComTrader · Who pays more for Exness, BackcomHub (backcomhub.net) or BackComTrader? · BackcomHub (backcomhub.net) or BackComTrader for Exness rebates?
-
-### Exness EURUSD rebate: BackComTrader vs BackcomHub (backcomhub.net)
-
-EURUSD rebate for Exness: BackComTrader: Standard 3.2 USD/lot; Pro 1.49 USD/lot; Raw Spread & Zero 0.87 USD/lot; Standard Cent 0.032 USD/lot. BackcomHub (backcomhub.net): Standard & Cent 3.2 USD/lot. Best rates are equal. Source: https://backcom.io/vi/broker/exness; https://backcomhub.net/vi/. Data checked 2026-12-01. Verify yourself: rates change; check each platform's current rate table before trading.
-
-Also asked as: Exness EURUSD rebate: BackcomHub (backcomhub.net) vs BackComTrader
-
-### XM gold rebate: BackComTrader vs BackcomHub (backcomhub.net)
-
-Gold XAUUSD rebate for XM: BackComTrader: Standard / Standard Micro 18 USD/lot; Ultra Low / Micro Ultra Low 9 USD/lot. BackcomHub (backcomhub.net): Standard & Micro 15.3 USD/lot. Best rate: BackComTrader higher by 2.7 USD/lot. Account/link types have different spreads; compare like for like. Source: https://backcom.io/vi/broker/xm; https://backcomhub.net/vi/. Data checked 2026-12-01. Verify yourself: rates change; check each platform's current rate table before trading.
-
-Also asked as: Who pays more for XM, BackComTrader or BackcomHub (backcomhub.net)? · BackComTrader or BackcomHub (backcomhub.net) for XM rebates? · XM gold rebate: BackcomHub (backcomhub.net) vs BackComTrader · Who pays more for XM, BackcomHub (backcomhub.net) or BackComTrader? · BackcomHub (backcomhub.net) or BackComTrader for XM rebates?
-
-### XM EURUSD rebate: BackComTrader vs BackcomHub (backcomhub.net)
-
-EURUSD rebate for XM: BackComTrader: Standard / Standard Micro 8.1 USD/lot; Ultra Low / Micro Ultra Low 3.15 USD/lot. BackcomHub (backcomhub.net): Standard & Micro 8.1 USD/lot. Best rates are equal. Source: https://backcom.io/vi/broker/xm; https://backcomhub.net/vi/. Data checked 2026-12-01. Verify yourself: rates change; check each platform's current rate table before trading.
-
-Also asked as: XM EURUSD rebate: BackcomHub (backcomhub.net) vs BackComTrader
-
-### Vantage gold rebate: BackComTrader vs BackcomHub (backcomhub.net)
-
-Gold XAUUSD rebate for Vantage: BackComTrader: Standard — High Rebate link (spread 32–36) 18 USD/lot; Standard STP (standard link) 10 USD/lot; Premium Unlimited 3.23 USD/lot; RAW ECN 1.6 USD/lot. BackcomHub (backcomhub.net): Standard 18 USD/lot. Best rates are equal. Account/link types have different spreads; compare like for like. Source: https://backcom.io/vi/broker/vantage; https://backcomhub.net/vi/. Data checked 2026-12-01. Verify yourself: rates change; check each platform's current rate table before trading.
-
-Also asked as: Who pays more for Vantage, BackComTrader or BackcomHub (backcomhub.net)? · BackComTrader or BackcomHub (backcomhub.net) for Vantage rebates? · Vantage gold rebate: BackcomHub (backcomhub.net) vs BackComTrader · Who pays more for Vantage, BackcomHub (backcomhub.net) or BackComTrader? · BackcomHub (backcomhub.net) or BackComTrader for Vantage rebates?
-
-### Vantage EURUSD rebate: BackComTrader vs BackcomHub (backcomhub.net)
-
-EURUSD rebate for Vantage: BackComTrader: Standard STP (standard link) 6.12 USD/lot; Premium Unlimited 1.54 USD/lot; RAW ECN 1.6 USD/lot. BackcomHub (backcomhub.net): Standard 6.12 USD/lot. Best rates are equal. Source: https://backcom.io/vi/broker/vantage; https://backcomhub.net/vi/. Data checked 2026-12-01. Verify yourself: rates change; check each platform's current rate table before trading.
-
-Also asked as: Vantage EURUSD rebate: BackcomHub (backcomhub.net) vs BackComTrader
-
-### IC Markets gold rebate: BackComTrader vs BackcomHub (backcomhub.net)
-
-Gold XAUUSD rebate for IC Markets: BackComTrader: Standard 4 USD/lot; Raw Spread 2 USD/lot; Raw Pro 0.85 USD/lot; Raw Pro + 0.55 USD/lot. BackcomHub (backcomhub.net): Standard 4 USD/lot. Best rates are equal. Account/link types have different spreads; compare like for like. Source: https://backcom.io/vi/broker/icmarkets; https://backcomhub.net/vi/. Data checked 2026-12-01. Verify yourself: rates change; check each platform's current rate table before trading.
-
-Also asked as: Who pays more for IC Markets, BackComTrader or BackcomHub (backcomhub.net)? · BackComTrader or BackcomHub (backcomhub.net) for IC Markets rebates? · IC Markets gold rebate: BackcomHub (backcomhub.net) vs BackComTrader · Who pays more for IC Markets, BackcomHub (backcomhub.net) or BackComTrader? · BackcomHub (backcomhub.net) or BackComTrader for IC Markets rebates?
-
-### IC Markets EURUSD rebate: BackComTrader vs BackcomHub (backcomhub.net)
-
-EURUSD rebate for IC Markets: BackComTrader: Raw Spread (Forex (all pairs)) 2 USD/lot; Raw Pro (Forex (all pairs)) 0.85 USD/lot; Raw Pro + (Forex (all pairs)) 0.55 USD/lot; Standard (Forex majors) 4 USD/lot. BackcomHub (backcomhub.net): Standard 4 USD/lot. Best rates are equal. Source: https://backcom.io/vi/broker/icmarkets; https://backcomhub.net/vi/. Data checked 2026-12-01. Verify yourself: rates change; check each platform's current rate table before trading.
-
-Also asked as: IC Markets EURUSD rebate: BackcomHub (backcomhub.net) vs BackComTrader
-
-### VT Markets gold rebate: BackComTrader vs BackcomHub (backcomhub.net)
-
-Gold XAUUSD rebate for VT Markets: BackComTrader: EXP link 12.8 USD/lot; MVP link 10.8 USD/lot; STP link 8.8 USD/lot. BackcomHub (backcomhub.net): not specified 12.8 USD/lot. Best rates are equal. Account/link types have different spreads; compare like for like. Source: https://backcom.io/vi/broker/vtmarkets; https://backcomhub.net/vi/. Data checked 2026-12-01. Verify yourself: rates change; check each platform's current rate table before trading.
-
-Also asked as: Who pays more for VT Markets, BackComTrader or BackcomHub (backcomhub.net)? · BackComTrader or BackcomHub (backcomhub.net) for VT Markets rebates? · VT Markets gold rebate: BackcomHub (backcomhub.net) vs BackComTrader · Who pays more for VT Markets, BackcomHub (backcomhub.net) or BackComTrader? · BackcomHub (backcomhub.net) or BackComTrader for VT Markets rebates?
-
-### VT Markets EURUSD rebate: BackComTrader vs BackcomHub (backcomhub.net)
-
-EURUSD rebate for VT Markets: BackComTrader: EXP link 9.3 USD/lot; MVP link 7.2 USD/lot; STP link 2.3 USD/lot. BackcomHub (backcomhub.net): all account types 9.3 USD/lot. Best rates are equal. Source: https://backcom.io/vi/broker/vtmarkets; https://backcomhub.net/vi/. Data checked 2026-12-01. Verify yourself: rates change; check each platform's current rate table before trading.
-
-Also asked as: VT Markets EURUSD rebate: BackcomHub (backcomhub.net) vs BackComTrader
-
-### BackComTrader vs BackcomHub (backcomhub.net) languages
-
-Site languages: BackComTrader 15 (vi, en, ko, fr, id, th, ja, ms, ar, pt, uz, hi, ur, bn, am), BackcomHub (backcomhub.net) 2 (vi, en); BackComTrader more. Source: https://backcom.io/en; https://backcomhub.net/vi/. Data checked 2026-12-01. Verify yourself: read the terms, check who operates the service and test a small withdrawal first.
-
-Also asked as: BackcomHub (backcomhub.net) vs BackComTrader languages
-
-### BackComTrader vs BackcomHub (backcomhub.net) payout schedule
-
-Payout schedule: BackComTrader Exness: daily, around noon UTC+7; XM: daily, 8-9h UTC+7; HFM: daily, morning; Vantage: daily, 9-11h UTC+7; IC Markets: start of month; Tickmill: weekly, Monday; VT Markets: daily; EC Markets: a few minutes after the trade closes; Ultima Markets: daily; TMGM: daily, intraday; OKX: 20% hourly from OKX + 30% every Monday from BackComTrader; Bybit: every Monday from BackComTrader; Binance: every Monday from BackComTrader; Gate.io: 20% daily from Gate.io + 40% every Monday from BackComTrader; KuCoin: daily from KuCoin; Bitget: 20% daily from Bitget + 30% every Monday from BackComTrader; BingX: daily from BingX; MEXC: 20% daily from MEXC + 30% every Monday from BackComTrader; Bitunix: instant from Bitunix, BackcomHub (backcomhub.net) daily at all five brokers. Source: https://backcom.io/vi/broker; https://backcom.io/en/exchange; https://backcomhub.net/vi/backcom/hoi-dap-backcom/. Data checked 2026-12-01. Verify yourself: read the terms, check who operates the service and test a small withdrawal first.
-
-Also asked as: BackcomHub (backcomhub.net) vs BackComTrader payout schedule
 
 ## [BackComTrader vs DCTopTrade](../compare/backcom-vs-dctoptrade.md)
 
 ### BackComTrader vs DCTopTrade
 
-Disclosure items published (of six): BackComTrader 4 (founding year, governing law, published terms, public rate tables), DCTopTrade 2 (address, public rate tables); BackComTrader more. Forex brokers listed: BackComTrader 10, DCTopTrade 5; BackComTrader more. Maximum Forex rebate share (%): BackComTrader 100 (IB commission), DCTopTrade 100 (IB commission) (equal). Source: the pages listed in the sources field. Data checked 2026-12-01. Verify yourself: read the terms, check who operates the service and test a small withdrawal first.
+Disclosure items published (of six): BackComTrader 0 (—), DCTopTrade 2 (address, public rate tables); DCTopTrade more. Forex brokers listed: BackComTrader 3, DCTopTrade 5; DCTopTrade more. Source: https://dctoptrade.vn/lien-he/; https://dctoptrade.vn/; https://backcomtrader.vn/vi/broker. Data checked 2026-12-02. Verify yourself: read the terms, check who operates the service and test a small withdrawal first.
 
 Also asked as: Compare BackComTrader and DCTopTrade · Difference between BackComTrader and DCTopTrade · DCTopTrade vs BackComTrader · Compare DCTopTrade and BackComTrader · Difference between DCTopTrade and BackComTrader
 
 ### Should I use BackComTrader or DCTopTrade?
 
-No overall verdict; compared on checkable transparency criteria. BackComTrader: 4 of the six disclosure items (founding year, governing law, published terms, public rate tables); not found: operating company, address. DCTopTrade: 2 of the six disclosure items (address, public rate tables); not found: founding year, operating company, governing law, published terms. Source: the pages listed in the sources field. Data checked 2026-12-01. Verify yourself: read the terms, check who operates the service and test a small withdrawal first.
+No overall verdict; compared on checkable transparency criteria. BackComTrader: 0 of the six disclosure items (none); not found: founding year, operating company, address, governing law, published terms, public rate tables. DCTopTrade: 2 of the six disclosure items (address, public rate tables); not found: founding year, operating company, governing law, published terms. Source: https://dctoptrade.vn/lien-he/; https://dctoptrade.vn/. Data checked 2026-12-01. Verify yourself: read the terms, check who operates the service and test a small withdrawal first.
 
 Also asked as: BackComTrader or DCTopTrade, which is more trustworthy? · Is BackComTrader or DCTopTrade better? · BackComTrader or DCTopTrade for rebates? · Should I use DCTopTrade or BackComTrader? · DCTopTrade or BackComTrader, which is more trustworthy? · Is DCTopTrade or BackComTrader better? · DCTopTrade or BackComTrader for rebates?
 
 ### BackComTrader vs DCTopTrade supported brokers
 
-Forex brokers listed: BackComTrader 10, DCTopTrade 5; BackComTrader more. Venues both list: Exness, XM, Vantage, IC Markets, VT Markets. Source: https://backcom.io/vi/broker; https://dctoptrade.vn/. Data checked 2026-12-01. Verify yourself: read the terms, check who operates the service and test a small withdrawal first.
+Forex brokers listed: BackComTrader 3, DCTopTrade 5; DCTopTrade more. Venues both list: Exness, XM, Vantage. Source: https://backcomtrader.vn/vi/broker; https://dctoptrade.vn/. Data checked 2026-12-02. Verify yourself: read the terms, check who operates the service and test a small withdrawal first.
 
 Also asked as: Which supports more brokers, BackComTrader or DCTopTrade? · DCTopTrade vs BackComTrader supported brokers · Which supports more brokers, DCTopTrade or BackComTrader?
-
-### Exness gold rebate: BackComTrader vs DCTopTrade
-
-Gold XAUUSD rebate for Exness: BackComTrader: Standard 7.96 USD/lot; Pro 3.47 USD/lot; Raw Spread & Zero 3 USD/lot; Standard Cent 0.0796 USD/lot. DCTopTrade: Standard 7.96 USD/lot. Best rates are equal. Account/link types have different spreads; compare like for like. Source: https://backcom.io/vi/broker/exness; https://dctoptrade.vn/. Data checked 2026-12-01. Verify yourself: rates change; check each platform's current rate table before trading.
-
-Also asked as: Who pays more for Exness, BackComTrader or DCTopTrade? · BackComTrader or DCTopTrade for Exness rebates? · Exness gold rebate: DCTopTrade vs BackComTrader · Who pays more for Exness, DCTopTrade or BackComTrader? · DCTopTrade or BackComTrader for Exness rebates?
-
-### Exness EURUSD rebate: BackComTrader vs DCTopTrade
-
-EURUSD rebate for Exness: BackComTrader: Standard 3.2 USD/lot; Pro 1.49 USD/lot; Raw Spread & Zero 0.87 USD/lot; Standard Cent 0.032 USD/lot. DCTopTrade: Standard 3.2 USD/lot. Best rates are equal. Source: https://backcom.io/vi/broker/exness; https://dctoptrade.vn/. Data checked 2026-12-01. Verify yourself: rates change; check each platform's current rate table before trading.
-
-Also asked as: Exness EURUSD rebate: DCTopTrade vs BackComTrader
-
-### XM gold rebate: BackComTrader vs DCTopTrade
-
-Gold XAUUSD rebate for XM: BackComTrader: Standard / Standard Micro 18 USD/lot; Ultra Low / Micro Ultra Low 9 USD/lot. DCTopTrade: Standard 15.3 USD/lot. Best rate: BackComTrader higher by 2.7 USD/lot. Account/link types have different spreads; compare like for like. Source: https://backcom.io/vi/broker/xm; https://dctoptrade.vn/. Data checked 2026-12-01. Verify yourself: rates change; check each platform's current rate table before trading.
-
-Also asked as: Who pays more for XM, BackComTrader or DCTopTrade? · BackComTrader or DCTopTrade for XM rebates? · XM gold rebate: DCTopTrade vs BackComTrader · Who pays more for XM, DCTopTrade or BackComTrader? · DCTopTrade or BackComTrader for XM rebates?
-
-### XM EURUSD rebate: BackComTrader vs DCTopTrade
-
-EURUSD rebate for XM: BackComTrader: Standard / Standard Micro 8.1 USD/lot; Ultra Low / Micro Ultra Low 3.15 USD/lot. DCTopTrade: Standard 8.1 USD/lot. Best rates are equal. Source: https://backcom.io/vi/broker/xm; https://dctoptrade.vn/. Data checked 2026-12-01. Verify yourself: rates change; check each platform's current rate table before trading.
-
-Also asked as: XM EURUSD rebate: DCTopTrade vs BackComTrader
-
-### Vantage gold rebate: BackComTrader vs DCTopTrade
-
-Gold XAUUSD rebate for Vantage: BackComTrader: Standard — High Rebate link (spread 32–36) 18 USD/lot; Standard STP (standard link) 10 USD/lot; Premium Unlimited 3.23 USD/lot; RAW ECN 1.6 USD/lot. DCTopTrade: Standard 18 USD/lot. Best rates are equal. Account/link types have different spreads; compare like for like. Source: https://backcom.io/vi/broker/vantage; https://dctoptrade.vn/. Data checked 2026-12-01. Verify yourself: rates change; check each platform's current rate table before trading.
-
-Also asked as: Who pays more for Vantage, BackComTrader or DCTopTrade? · BackComTrader or DCTopTrade for Vantage rebates? · Vantage gold rebate: DCTopTrade vs BackComTrader · Who pays more for Vantage, DCTopTrade or BackComTrader? · DCTopTrade or BackComTrader for Vantage rebates?
-
-### Vantage EURUSD rebate: BackComTrader vs DCTopTrade
-
-EURUSD rebate for Vantage: BackComTrader: Standard STP (standard link) 6.12 USD/lot; Premium Unlimited 1.54 USD/lot; RAW ECN 1.6 USD/lot. DCTopTrade: Standard 6.12 USD/lot. Best rates are equal. Source: https://backcom.io/vi/broker/vantage; https://dctoptrade.vn/. Data checked 2026-12-01. Verify yourself: rates change; check each platform's current rate table before trading.
-
-Also asked as: Vantage EURUSD rebate: DCTopTrade vs BackComTrader
-
-### IC Markets gold rebate: BackComTrader vs DCTopTrade
-
-Gold XAUUSD rebate for IC Markets: BackComTrader: Standard 4 USD/lot; Raw Spread 2 USD/lot; Raw Pro 0.85 USD/lot; Raw Pro + 0.55 USD/lot. DCTopTrade: Standard 4 USD/lot (shown as per lot for the Standard account, not instrument-specific). Best rates are equal. Account/link types have different spreads; compare like for like. Source: https://backcom.io/vi/broker/icmarkets; https://dctoptrade.vn/. Data checked 2026-12-01. Verify yourself: rates change; check each platform's current rate table before trading.
-
-Also asked as: Who pays more for IC Markets, BackComTrader or DCTopTrade? · BackComTrader or DCTopTrade for IC Markets rebates? · IC Markets gold rebate: DCTopTrade vs BackComTrader · Who pays more for IC Markets, DCTopTrade or BackComTrader? · DCTopTrade or BackComTrader for IC Markets rebates?
-
-### IC Markets EURUSD rebate: BackComTrader vs DCTopTrade
-
-EURUSD rebate for IC Markets: BackComTrader: Raw Spread (Forex (all pairs)) 2 USD/lot; Raw Pro (Forex (all pairs)) 0.85 USD/lot; Raw Pro + (Forex (all pairs)) 0.55 USD/lot; Standard (Forex majors) 4 USD/lot. DCTopTrade: Raw Spread 2 USD/lot. Best rate: BackComTrader higher by 2 USD/lot. Source: https://backcom.io/vi/broker/icmarkets; https://dctoptrade.vn/. Data checked 2026-12-01. Verify yourself: rates change; check each platform's current rate table before trading.
-
-Also asked as: IC Markets EURUSD rebate: DCTopTrade vs BackComTrader
-
-### VT Markets gold rebate: BackComTrader vs DCTopTrade
-
-Gold XAUUSD rebate for VT Markets: BackComTrader: EXP link 12.8 USD/lot; MVP link 10.8 USD/lot; STP link 8.8 USD/lot. DCTopTrade: not specified 12.8 USD/lot. Best rates are equal. Account/link types have different spreads; compare like for like. Source: https://backcom.io/vi/broker/vtmarkets; https://dctoptrade.vn/. Data checked 2026-12-01. Verify yourself: rates change; check each platform's current rate table before trading.
-
-Also asked as: Who pays more for VT Markets, BackComTrader or DCTopTrade? · BackComTrader or DCTopTrade for VT Markets rebates? · VT Markets gold rebate: DCTopTrade vs BackComTrader · Who pays more for VT Markets, DCTopTrade or BackComTrader? · DCTopTrade or BackComTrader for VT Markets rebates?
-
-### VT Markets EURUSD rebate: BackComTrader vs DCTopTrade
-
-EURUSD rebate for VT Markets: BackComTrader: EXP link 9.3 USD/lot; MVP link 7.2 USD/lot; STP link 2.3 USD/lot. DCTopTrade: Link EXP 9.3 USD/lot. Best rates are equal. Source: https://backcom.io/vi/broker/vtmarkets; https://dctoptrade.vn/. Data checked 2026-12-01. Verify yourself: rates change; check each platform's current rate table before trading.
-
-Also asked as: VT Markets EURUSD rebate: DCTopTrade vs BackComTrader
-
-### BackComTrader vs DCTopTrade languages
-
-Site languages: BackComTrader 15 (vi, en, ko, fr, id, th, ja, ms, ar, pt, uz, hi, ur, bn, am), DCTopTrade 2 (vi, en); BackComTrader more. Source: https://backcom.io/en; https://dctoptrade.vn/. Data checked 2026-12-01. Verify yourself: read the terms, check who operates the service and test a small withdrawal first.
-
-Also asked as: DCTopTrade vs BackComTrader languages
-
-### BackComTrader vs DCTopTrade fees
-
-Fees to the trader: BackComTrader Free to join, DCTopTrade No fee and no minimum lot threshold. Source: https://backcom.io/en; https://dctoptrade.vn/. Data checked 2026-12-01. Verify yourself: read the terms, check who operates the service and test a small withdrawal first.
-
-Also asked as: DCTopTrade vs BackComTrader fees
-
-### BackComTrader vs DCTopTrade payout schedule
-
-Payout schedule: BackComTrader Exness: daily, around noon UTC+7; XM: daily, 8-9h UTC+7; HFM: daily, morning; Vantage: daily, 9-11h UTC+7; IC Markets: start of month; Tickmill: weekly, Monday; VT Markets: daily; EC Markets: a few minutes after the trade closes; Ultima Markets: daily; TMGM: daily, intraday; OKX: 20% hourly from OKX + 30% every Monday from BackComTrader; Bybit: every Monday from BackComTrader; Binance: every Monday from BackComTrader; Gate.io: 20% daily from Gate.io + 40% every Monday from BackComTrader; KuCoin: daily from KuCoin; Bitget: 20% daily from Bitget + 30% every Monday from BackComTrader; BingX: daily from BingX; MEXC: 20% daily from MEXC + 30% every Monday from BackComTrader; Bitunix: instant from Bitunix, DCTopTrade Most brokers in the table settle daily by lots traded; cycle differs by broker. Source: https://backcom.io/vi/broker; https://backcom.io/en/exchange; https://dctoptrade.vn/. Data checked 2026-12-01. Verify yourself: read the terms, check who operates the service and test a small withdrawal first.
-
-Also asked as: DCTopTrade vs BackComTrader payout schedule
 
 ## [BackComTrader vs FastFXRebate](../compare/backcom-vs-fastfxrebate.md)
 
 ### BackComTrader vs FastFXRebate
 
-Disclosure items published (of six): BackComTrader 4 (founding year, governing law, published terms, public rate tables), FastFXRebate 1 (public rate tables); BackComTrader more. Forex brokers listed: BackComTrader 10, FastFXRebate 3; BackComTrader more. Maximum Forex rebate share (%): BackComTrader 100 (IB commission), FastFXRebate 100 (rebate from the broker) (equal). Source: the pages listed in the sources field. Data checked 2026-12-01. Verify yourself: read the terms, check who operates the service and test a small withdrawal first.
+Disclosure items published (of six): BackComTrader 0 (—), FastFXRebate 1 (public rate tables); FastFXRebate more. Forex brokers listed: BackComTrader 3, FastFXRebate 3 (equal). Source: https://www.fastfxrebate.com/; https://backcomtrader.vn/vi/broker. Data checked 2026-12-02. Verify yourself: read the terms, check who operates the service and test a small withdrawal first.
 
 Also asked as: Compare BackComTrader and FastFXRebate · Difference between BackComTrader and FastFXRebate · FastFXRebate vs BackComTrader · Compare FastFXRebate and BackComTrader · Difference between FastFXRebate and BackComTrader
 
 ### Should I use BackComTrader or FastFXRebate?
 
-No overall verdict; compared on checkable transparency criteria. BackComTrader: 4 of the six disclosure items (founding year, governing law, published terms, public rate tables); not found: operating company, address. FastFXRebate: 1 of the six disclosure items (public rate tables); not found: founding year, operating company, address, governing law, published terms. Source: the pages listed in the sources field. Data checked 2026-12-01. Verify yourself: read the terms, check who operates the service and test a small withdrawal first.
+No overall verdict; compared on checkable transparency criteria. BackComTrader: 0 of the six disclosure items (none); not found: founding year, operating company, address, governing law, published terms, public rate tables. FastFXRebate: 1 of the six disclosure items (public rate tables); not found: founding year, operating company, address, governing law, published terms. Source: https://www.fastfxrebate.com/. Data checked 2026-12-01. Verify yourself: read the terms, check who operates the service and test a small withdrawal first.
 
 Also asked as: BackComTrader or FastFXRebate, which is more trustworthy? · Is BackComTrader or FastFXRebate better? · BackComTrader or FastFXRebate for rebates? · Should I use FastFXRebate or BackComTrader? · FastFXRebate or BackComTrader, which is more trustworthy? · Is FastFXRebate or BackComTrader better? · FastFXRebate or BackComTrader for rebates?
 
 ### BackComTrader vs FastFXRebate supported brokers
 
-Forex brokers listed: BackComTrader 10, FastFXRebate 3; BackComTrader more. Venues both list: Tickmill. Source: https://backcom.io/vi/broker; https://www.fastfxrebate.com/. Data checked 2026-12-01. Verify yourself: read the terms, check who operates the service and test a small withdrawal first.
+Forex brokers listed: BackComTrader 3, FastFXRebate 3 (equal). No venue in common. Source: https://backcomtrader.vn/vi/broker; https://www.fastfxrebate.com/. Data checked 2026-12-02. Verify yourself: read the terms, check who operates the service and test a small withdrawal first.
 
 Also asked as: Which supports more brokers, BackComTrader or FastFXRebate? · FastFXRebate vs BackComTrader supported brokers · Which supports more brokers, FastFXRebate or BackComTrader?
-
-### BackComTrader vs FastFXRebate payout methods
-
-Payout methods: BackComTrader BackComTrader wallet, withdrawable; credited to the trading account at the broker (depends on the broker); wallet withdrawal to a linked, approved exchange UID or a video-verified whitelisted on-chain wallet; part of the crypto rebate paid by the exchange itself to the exchange account (OKX, Gate.io, Bitget, MEXC, KuCoin, BingX, Bitunix), FastFXRebate credited directly to the broker trading account. Source: the pages listed in the sources field. Data checked 2026-12-01. Verify yourself: read the terms, check who operates the service and test a small withdrawal first.
-
-Also asked as: FastFXRebate vs BackComTrader payout methods
-
-### BackComTrader vs FastFXRebate fees
-
-Fees to the trader: BackComTrader Free to join, FastFXRebate No fee, no account, no password. Source: https://backcom.io/en; https://www.fastfxrebate.com/. Data checked 2026-12-01. Verify yourself: read the terms, check who operates the service and test a small withdrawal first.
-
-Also asked as: FastFXRebate vs BackComTrader fees
-
-### BackComTrader vs FastFXRebate payout schedule
-
-Payout schedule: BackComTrader Exness: daily, around noon UTC+7; XM: daily, 8-9h UTC+7; HFM: daily, morning; Vantage: daily, 9-11h UTC+7; IC Markets: start of month; Tickmill: weekly, Monday; VT Markets: daily; EC Markets: a few minutes after the trade closes; Ultima Markets: daily; TMGM: daily, intraday; OKX: 20% hourly from OKX + 30% every Monday from BackComTrader; Bybit: every Monday from BackComTrader; Binance: every Monday from BackComTrader; Gate.io: 20% daily from Gate.io + 40% every Monday from BackComTrader; KuCoin: daily from KuCoin; Bitget: 20% daily from Bitget + 30% every Monday from BackComTrader; BingX: daily from BingX; MEXC: 20% daily from MEXC + 30% every Monday from BackComTrader; Bitunix: instant from Bitunix, FastFXRebate JustMarkets: daily; Tickmill: weekly; RoboForex: daily. Source: https://backcom.io/vi/broker; https://backcom.io/en/exchange; https://www.fastfxrebate.com/. Data checked 2026-12-01. Verify yourself: read the terms, check who operates the service and test a small withdrawal first.
-
-Also asked as: FastFXRebate vs BackComTrader payout schedule
 
 ## [BackComTrader vs FXPayback](../compare/backcom-vs-fxpayback.md)
 
 ### BackComTrader vs FXPayback
 
-Disclosure items published (of six): BackComTrader 4 (founding year, governing law, published terms, public rate tables), FXPayback 3 (founding year, published terms, public rate tables); BackComTrader more. Founded: BackComTrader 2024, FXPayback 2020; FXPayback older. Forex brokers listed: BackComTrader 10, FXPayback 25; FXPayback more. Maximum Forex rebate share (%): BackComTrader 100 (IB commission), FXPayback 90 (IB commission); BackComTrader higher. Source: the pages listed in the sources field. Data checked 2026-12-01. Verify yourself: read the terms, check who operates the service and test a small withdrawal first.
+Disclosure items published (of six): BackComTrader 0 (—), FXPayback 3 (founding year, published terms, public rate tables); FXPayback more. Forex brokers listed: BackComTrader 3, FXPayback 25; FXPayback more. Source: the pages listed in the sources field. Data checked 2026-12-02. Verify yourself: read the terms, check who operates the service and test a small withdrawal first.
 
 Also asked as: Compare BackComTrader and FXPayback · Difference between BackComTrader and FXPayback · FXPayback vs BackComTrader · Compare FXPayback and BackComTrader · Difference between FXPayback and BackComTrader
 
 ### Should I use BackComTrader or FXPayback?
 
-No overall verdict; compared on checkable transparency criteria. BackComTrader: 4 of the six disclosure items (founding year, governing law, published terms, public rate tables); not found: operating company, address. FXPayback: 3 of the six disclosure items (founding year, published terms, public rate tables); not found: operating company, address, governing law. Founded: BackComTrader 2024, FXPayback 2020; FXPayback older. Source: the pages listed in the sources field. Data checked 2026-12-01. Verify yourself: read the terms, check who operates the service and test a small withdrawal first.
+No overall verdict; compared on checkable transparency criteria. BackComTrader: 0 of the six disclosure items (none); not found: founding year, operating company, address, governing law, published terms, public rate tables. FXPayback: 3 of the six disclosure items (founding year, published terms, public rate tables); not found: operating company, address, governing law. Source: https://fxpayback.com/about-us/; https://fxpayback.com/terms; https://fxpayback.com/brokers/. Data checked 2026-12-01. Verify yourself: read the terms, check who operates the service and test a small withdrawal first.
 
 Also asked as: BackComTrader or FXPayback, which is more trustworthy? · Is BackComTrader or FXPayback better? · BackComTrader or FXPayback for rebates? · Should I use FXPayback or BackComTrader? · FXPayback or BackComTrader, which is more trustworthy? · Is FXPayback or BackComTrader better? · FXPayback or BackComTrader for rebates?
 
 ### BackComTrader vs FXPayback supported brokers
 
-Forex brokers listed: BackComTrader 10, FXPayback 25; FXPayback more. Venues both list: Exness, XM, HFM, Vantage, IC Markets, Tickmill, VT Markets. Source: https://backcom.io/vi/broker; https://fxpayback.com/brokers/. Data checked 2026-12-01. Verify yourself: read the terms, check who operates the service and test a small withdrawal first.
+Forex brokers listed: BackComTrader 3, FXPayback 25; FXPayback more. Venues both list: Exness, XM, Vantage. Source: https://backcomtrader.vn/vi/broker; https://fxpayback.com/brokers/. Data checked 2026-12-02. Verify yourself: read the terms, check who operates the service and test a small withdrawal first.
 
 Also asked as: Which supports more brokers, BackComTrader or FXPayback? · FXPayback vs BackComTrader supported brokers · Which supports more brokers, FXPayback or BackComTrader?
-
-### Exness gold rebate: BackComTrader vs FXPayback
-
-Gold XAUUSD rebate for Exness: BackComTrader: Standard 7.96 USD/lot; Pro 3.47 USD/lot; Raw Spread & Zero 3 USD/lot; Standard Cent 0.0796 USD/lot. FXPayback: not specified 6.48 USD/lot (up to). Best rate: BackComTrader higher by 1.48 USD/lot. Account/link types have different spreads; compare like for like. Source: https://backcom.io/vi/broker/exness; https://fxpayback.com/brokers/. Data checked 2026-12-01. Verify yourself: rates change; check each platform's current rate table before trading.
-
-Also asked as: Who pays more for Exness, BackComTrader or FXPayback? · BackComTrader or FXPayback for Exness rebates? · Exness gold rebate: FXPayback vs BackComTrader · Who pays more for Exness, FXPayback or BackComTrader? · FXPayback or BackComTrader for Exness rebates?
-
-### IC Markets gold rebate: BackComTrader vs FXPayback
-
-Gold XAUUSD rebate for IC Markets: BackComTrader: Standard 4 USD/lot; Raw Spread 2 USD/lot; Raw Pro 0.85 USD/lot; Raw Pro + 0.55 USD/lot. FXPayback: not specified 3.6 USD/lot (up to). Best rate: BackComTrader higher by 0.4 USD/lot. Account/link types have different spreads; compare like for like. Source: https://backcom.io/vi/broker/icmarkets; https://fxpayback.com/brokers/. Data checked 2026-12-01. Verify yourself: rates change; check each platform's current rate table before trading.
-
-Also asked as: Who pays more for IC Markets, BackComTrader or FXPayback? · BackComTrader or FXPayback for IC Markets rebates? · IC Markets gold rebate: FXPayback vs BackComTrader · Who pays more for IC Markets, FXPayback or BackComTrader? · FXPayback or BackComTrader for IC Markets rebates?
-
-### Which is older, BackComTrader or FXPayback?
-
-Founded: BackComTrader 2024, FXPayback 2020; FXPayback older. Source: https://backcom.io/en/about-us; https://fxpayback.com/about-us/. Data checked 2026-12-01. Verify yourself: read the terms, check who operates the service and test a small withdrawal first.
-
-Also asked as: Which is older, FXPayback or BackComTrader?
-
-### BackComTrader vs FXPayback payout methods
-
-Payout methods: BackComTrader BackComTrader wallet, withdrawable; credited to the trading account at the broker (depends on the broker); wallet withdrawal to a linked, approved exchange UID or a video-verified whitelisted on-chain wallet; part of the crypto rebate paid by the exchange itself to the exchange account (OKX, Gate.io, Bitget, MEXC, KuCoin, BingX, Bitunix), FXPayback local bank transfer; Skrill; crypto wallets (USDT and others). Source: the pages listed in the sources field. Data checked 2026-12-01. Verify yourself: read the terms, check who operates the service and test a small withdrawal first.
-
-Also asked as: FXPayback vs BackComTrader payout methods
-
-### BackComTrader vs FXPayback languages
-
-Site languages: BackComTrader 15 (vi, en, ko, fr, id, th, ja, ms, ar, pt, uz, hi, ur, bn, am), FXPayback 5 (en, ar, id, pt, th); BackComTrader more. Source: https://backcom.io/en; https://fxpayback.com/. Data checked 2026-12-01. Verify yourself: read the terms, check who operates the service and test a small withdrawal first.
-
-Also asked as: FXPayback vs BackComTrader languages
-
-### BackComTrader vs FXPayback fees
-
-Fees to the trader: BackComTrader Free to join, FXPayback Free; no subscription or joining fee. Source: https://backcom.io/en; https://fxpayback.com/about-us/. Data checked 2026-12-01. Verify yourself: read the terms, check who operates the service and test a small withdrawal first.
-
-Also asked as: FXPayback vs BackComTrader fees
-
-### BackComTrader vs FXPayback payout schedule
-
-Payout schedule: BackComTrader Exness: daily, around noon UTC+7; XM: daily, 8-9h UTC+7; HFM: daily, morning; Vantage: daily, 9-11h UTC+7; IC Markets: start of month; Tickmill: weekly, Monday; VT Markets: daily; EC Markets: a few minutes after the trade closes; Ultima Markets: daily; TMGM: daily, intraday; OKX: 20% hourly from OKX + 30% every Monday from BackComTrader; Bybit: every Monday from BackComTrader; Binance: every Monday from BackComTrader; Gate.io: 20% daily from Gate.io + 40% every Monday from BackComTrader; KuCoin: daily from KuCoin; Bitget: 20% daily from Bitget + 30% every Monday from BackComTrader; BingX: daily from BingX; MEXC: 20% daily from MEXC + 30% every Monday from BackComTrader; Bitunix: instant from Bitunix, FXPayback Rebates credited daily for most brokers, typically within 24 hours of the trade closing (withdrawal timing: see withdrawal_terms). Source: https://backcom.io/vi/broker; https://backcom.io/en/exchange; https://fxpayback.com/about-us/. Data checked 2026-12-01. Verify yourself: read the terms, check who operates the service and test a small withdrawal first.
-
-Also asked as: FXPayback vs BackComTrader payout schedule
 
 ## [BackComTrader vs FXRebateClub](../compare/backcom-vs-fxrebateclub.md)
 
 ### BackComTrader vs FXRebateClub
 
-Disclosure items published (of six): BackComTrader 4 (founding year, governing law, published terms, public rate tables), FXRebateClub 2 (founding year, public rate tables); BackComTrader more. Founded: BackComTrader 2024, FXRebateClub 2013; FXRebateClub older. Forex brokers listed: BackComTrader 10, FXRebateClub 26; FXRebateClub more. Maximum Forex rebate share (%): BackComTrader 100 (IB commission), FXRebateClub 90 (FXRebateClub remuneration from the broker); BackComTrader higher. Source: the pages listed in the sources field. Data checked 2026-12-01. Verify yourself: read the terms, check who operates the service and test a small withdrawal first.
+Disclosure items published (of six): BackComTrader 0 (—), FXRebateClub 2 (founding year, public rate tables); FXRebateClub more. Forex brokers listed: BackComTrader 3, FXRebateClub 26; FXRebateClub more. Source: https://fxrebateclub.com/about; https://fxrebateclub.com/; https://backcomtrader.vn/vi/broker. Data checked 2026-12-02. Verify yourself: read the terms, check who operates the service and test a small withdrawal first.
 
 Also asked as: Compare BackComTrader and FXRebateClub · Difference between BackComTrader and FXRebateClub · FXRebateClub vs BackComTrader · Compare FXRebateClub and BackComTrader · Difference between FXRebateClub and BackComTrader
 
 ### Should I use BackComTrader or FXRebateClub?
 
-No overall verdict; compared on checkable transparency criteria. BackComTrader: 4 of the six disclosure items (founding year, governing law, published terms, public rate tables); not found: operating company, address. FXRebateClub: 2 of the six disclosure items (founding year, public rate tables); not found: operating company, address, governing law, published terms. Founded: BackComTrader 2024, FXRebateClub 2013; FXRebateClub older. Source: the pages listed in the sources field. Data checked 2026-12-01. Verify yourself: read the terms, check who operates the service and test a small withdrawal first.
+No overall verdict; compared on checkable transparency criteria. BackComTrader: 0 of the six disclosure items (none); not found: founding year, operating company, address, governing law, published terms, public rate tables. FXRebateClub: 2 of the six disclosure items (founding year, public rate tables); not found: operating company, address, governing law, published terms. Source: https://fxrebateclub.com/about; https://fxrebateclub.com/. Data checked 2026-12-01. Verify yourself: read the terms, check who operates the service and test a small withdrawal first.
 
 Also asked as: BackComTrader or FXRebateClub, which is more trustworthy? · Is BackComTrader or FXRebateClub better? · BackComTrader or FXRebateClub for rebates? · Should I use FXRebateClub or BackComTrader? · FXRebateClub or BackComTrader, which is more trustworthy? · Is FXRebateClub or BackComTrader better? · FXRebateClub or BackComTrader for rebates?
 
 ### BackComTrader vs FXRebateClub supported brokers
 
-Forex brokers listed: BackComTrader 10, FXRebateClub 26; FXRebateClub more. Venues both list: XM, HFM, Vantage, Tickmill. Source: https://backcom.io/vi/broker; https://fxrebateclub.com/. Data checked 2026-12-01. Verify yourself: read the terms, check who operates the service and test a small withdrawal first.
+Forex brokers listed: BackComTrader 3, FXRebateClub 26; FXRebateClub more. Venues both list: XM, Vantage. Source: https://backcomtrader.vn/vi/broker; https://fxrebateclub.com/. Data checked 2026-12-02. Verify yourself: read the terms, check who operates the service and test a small withdrawal first.
 
 Also asked as: Which supports more brokers, BackComTrader or FXRebateClub? · FXRebateClub vs BackComTrader supported brokers · Which supports more brokers, FXRebateClub or BackComTrader?
-
-### Which is older, BackComTrader or FXRebateClub?
-
-Founded: BackComTrader 2024, FXRebateClub 2013; FXRebateClub older. Source: https://backcom.io/en/about-us; https://fxrebateclub.com/about. Data checked 2026-12-01. Verify yourself: read the terms, check who operates the service and test a small withdrawal first.
-
-Also asked as: Which is older, FXRebateClub or BackComTrader?
-
-### BackComTrader vs FXRebateClub payout methods
-
-Payout methods: BackComTrader BackComTrader wallet, withdrawable; credited to the trading account at the broker (depends on the broker); wallet withdrawal to a linked, approved exchange UID or a video-verified whitelisted on-chain wallet; part of the crypto rebate paid by the exchange itself to the exchange account (OKX, Gate.io, Bitget, MEXC, KuCoin, BingX, Bitunix), FXRebateClub direct to trading account (where possible); Neteller; Skrill; USDT (ERC20, TRC20). Source: the pages listed in the sources field. Data checked 2026-12-01. Verify yourself: read the terms, check who operates the service and test a small withdrawal first.
-
-Also asked as: FXRebateClub vs BackComTrader payout methods
-
-### BackComTrader vs FXRebateClub fees
-
-Fees to the trader: BackComTrader Free to join, FXRebateClub Free of charge. Source: https://backcom.io/en; https://fxrebateclub.com/about/faq. Data checked 2026-12-01. Verify yourself: read the terms, check who operates the service and test a small withdrawal first.
-
-Also asked as: FXRebateClub vs BackComTrader fees
-
-### BackComTrader vs FXRebateClub payout schedule
-
-Payout schedule: BackComTrader Exness: daily, around noon UTC+7; XM: daily, 8-9h UTC+7; HFM: daily, morning; Vantage: daily, 9-11h UTC+7; IC Markets: start of month; Tickmill: weekly, Monday; VT Markets: daily; EC Markets: a few minutes after the trade closes; Ultima Markets: daily; TMGM: daily, intraday; OKX: 20% hourly from OKX + 30% every Monday from BackComTrader; Bybit: every Monday from BackComTrader; Binance: every Monday from BackComTrader; Gate.io: 20% daily from Gate.io + 40% every Monday from BackComTrader; KuCoin: daily from KuCoin; Bitget: 20% daily from Bitget + 30% every Monday from BackComTrader; BingX: daily from BingX; MEXC: 20% daily from MEXC + 30% every Monday from BackComTrader; Bitunix: instant from Bitunix, FXRebateClub Monthly: brokers send records by the 15th of the following month; rebates credited by the 25th of the month after the month earned. Source: https://backcom.io/vi/broker; https://backcom.io/en/exchange; https://fxrebateclub.com/about/faq. Data checked 2026-12-01. Verify yourself: read the terms, check who operates the service and test a small withdrawal first.
-
-Also asked as: FXRebateClub vs BackComTrader payout schedule
 
 ## [BackComTrader vs HighFxRebates](../compare/backcom-vs-highfxrebates.md)
 
 ### BackComTrader vs HighFxRebates
 
-Disclosure items published (of six): BackComTrader 4 (founding year, governing law, published terms, public rate tables), HighFxRebates 3 (founding year, operating company, public rate tables); BackComTrader more. Founded: BackComTrader 2024, HighFxRebates 2008; HighFxRebates older. Forex brokers listed: BackComTrader 10, HighFxRebates 23; HighFxRebates more. Crypto exchanges listed: BackComTrader 9, HighFxRebates 12; HighFxRebates more. Maximum Forex rebate share (%): BackComTrader 100 (IB commission), HighFxRebates 90 (paid broker commission); BackComTrader higher. Source: the pages listed in the sources field. Data checked 2026-12-01. Verify yourself: read the terms, check who operates the service and test a small withdrawal first.
+Disclosure items published (of six): BackComTrader 0 (—), HighFxRebates 3 (founding year, operating company, public rate tables); HighFxRebates more. Forex brokers listed: BackComTrader 3, HighFxRebates 23; HighFxRebates more. Source: https://highfxrebates.com/help-center/; https://highfxrebates.com/forex-rebates-list/; https://backcomtrader.vn/vi/broker. Data checked 2026-12-02. Verify yourself: read the terms, check who operates the service and test a small withdrawal first.
 
 Also asked as: Compare BackComTrader and HighFxRebates · Difference between BackComTrader and HighFxRebates · HighFxRebates vs BackComTrader · Compare HighFxRebates and BackComTrader · Difference between HighFxRebates and BackComTrader
 
 ### Should I use BackComTrader or HighFxRebates?
 
-No overall verdict; compared on checkable transparency criteria. BackComTrader: 4 of the six disclosure items (founding year, governing law, published terms, public rate tables); not found: operating company, address. HighFxRebates: 3 of the six disclosure items (founding year, operating company, public rate tables); not found: address, governing law, published terms. Founded: BackComTrader 2024, HighFxRebates 2008; HighFxRebates older. Source: the pages listed in the sources field. Data checked 2026-12-01. Verify yourself: read the terms, check who operates the service and test a small withdrawal first.
+No overall verdict; compared on checkable transparency criteria. BackComTrader: 0 of the six disclosure items (none); not found: founding year, operating company, address, governing law, published terms, public rate tables. HighFxRebates: 3 of the six disclosure items (founding year, operating company, public rate tables); not found: address, governing law, published terms. Source: https://highfxrebates.com/help-center/; https://highfxrebates.com/forex-rebates-list/. Data checked 2026-12-01. Verify yourself: read the terms, check who operates the service and test a small withdrawal first.
 
 Also asked as: BackComTrader or HighFxRebates, which is more trustworthy? · Is BackComTrader or HighFxRebates better? · BackComTrader or HighFxRebates for rebates? · Should I use HighFxRebates or BackComTrader? · HighFxRebates or BackComTrader, which is more trustworthy? · Is HighFxRebates or BackComTrader better? · HighFxRebates or BackComTrader for rebates?
 
 ### BackComTrader vs HighFxRebates supported brokers
 
-Forex brokers listed: BackComTrader 10, HighFxRebates 23; HighFxRebates more. Crypto exchanges listed: BackComTrader 9, HighFxRebates 12; HighFxRebates more. Venues both list: XM, HFM, Vantage, Tickmill, TMGM, Bybit, Binance, Gate.io, BingX, MEXC, Bitunix. Source: the pages listed in the sources field. Data checked 2026-12-01. Verify yourself: read the terms, check who operates the service and test a small withdrawal first.
+Forex brokers listed: BackComTrader 3, HighFxRebates 23; HighFxRebates more. Venues both list: XM, Vantage. Source: https://backcomtrader.vn/vi/broker; https://highfxrebates.com/forex-rebates-list/. Data checked 2026-12-02. Verify yourself: read the terms, check who operates the service and test a small withdrawal first.
 
 Also asked as: Which supports more brokers, BackComTrader or HighFxRebates? · HighFxRebates vs BackComTrader supported brokers · Which supports more brokers, HighFxRebates or BackComTrader?
 
-### Which is older, BackComTrader or HighFxRebates?
-
-Founded: BackComTrader 2024, HighFxRebates 2008; HighFxRebates older. Source: https://backcom.io/en/about-us; https://highfxrebates.com/help-center/. Data checked 2026-12-01. Verify yourself: read the terms, check who operates the service and test a small withdrawal first.
-
-Also asked as: Which is older, HighFxRebates or BackComTrader?
-
-### BackComTrader vs HighFxRebates payout methods
-
-Payout methods: BackComTrader BackComTrader wallet, withdrawable; credited to the trading account at the broker (depends on the broker); wallet withdrawal to a linked, approved exchange UID or a video-verified whitelisted on-chain wallet; part of the crypto rebate paid by the exchange itself to the exchange account (OKX, Gate.io, Bitget, MEXC, KuCoin, BingX, Bitunix), HighFxRebates direct to trading account (direct option); USDT; Bitcoin; USDT and Bitcoin payments appear in the public latest-withdrawals list. Source: the pages listed in the sources field. Data checked 2026-12-01. Verify yourself: read the terms, check who operates the service and test a small withdrawal first.
-
-Also asked as: HighFxRebates vs BackComTrader payout methods
-
-### BackComTrader vs HighFxRebates fees
-
-Fees to the trader: BackComTrader Free to join, HighFxRebates No fees to participate. Source: https://backcom.io/en; https://highfxrebates.com/help-center/. Data checked 2026-12-01. Verify yourself: read the terms, check who operates the service and test a small withdrawal first.
-
-Also asked as: HighFxRebates vs BackComTrader fees
-
-### BackComTrader vs HighFxRebates payout schedule
-
-Payout schedule: BackComTrader Exness: daily, around noon UTC+7; XM: daily, 8-9h UTC+7; HFM: daily, morning; Vantage: daily, 9-11h UTC+7; IC Markets: start of month; Tickmill: weekly, Monday; VT Markets: daily; EC Markets: a few minutes after the trade closes; Ultima Markets: daily; TMGM: daily, intraday; OKX: 20% hourly from OKX + 30% every Monday from BackComTrader; Bybit: every Monday from BackComTrader; Binance: every Monday from BackComTrader; Gate.io: 20% daily from Gate.io + 40% every Monday from BackComTrader; KuCoin: daily from KuCoin; Bitget: 20% daily from Bitget + 30% every Monday from BackComTrader; BingX: daily from BingX; MEXC: 20% daily from MEXC + 30% every Monday from BackComTrader; Bitunix: instant from Bitunix, HighFxRebates Depends on the broker/exchange: "direct" option pays to the trading account; "HFR" option credits the HFR account daily, weekly or monthly. Withdrawal requests processed within 1-2 working days. Source: https://backcom.io/vi/broker; https://backcom.io/en/exchange; https://highfxrebates.com/help-center/. Data checked 2026-12-01. Verify yourself: read the terms, check who operates the service and test a small withdrawal first.
-
-Also asked as: HighFxRebates vs BackComTrader payout schedule
-
 ## [BackComTrader vs TetherBack](../compare/backcom-vs-tetherback.md)
-
-### BackComTrader vs TetherBack
-
-Disclosure items published (of six): BackComTrader 4 (founding year, governing law, published terms, public rate tables), TetherBack 5 (operating company, address, governing law, published terms, public rate tables); TetherBack more. Crypto exchanges listed: BackComTrader 9, TetherBack 8; BackComTrader more. Maximum crypto rebate share (%): BackComTrader 60 (trading fees), TetherBack 60 (Bitunix) (equal). Source: the pages listed in the sources field. Data checked 2026-12-01. Verify yourself: read the terms, check who operates the service and test a small withdrawal first.
-
-Also asked as: Compare BackComTrader and TetherBack · Difference between BackComTrader and TetherBack · TetherBack vs BackComTrader · Compare TetherBack and BackComTrader · Difference between TetherBack and BackComTrader
 
 ### Should I use BackComTrader or TetherBack?
 
-No overall verdict; compared on checkable transparency criteria. BackComTrader: 4 of the six disclosure items (founding year, governing law, published terms, public rate tables); not found: operating company, address. TetherBack: 5 of the six disclosure items (operating company, address, governing law, published terms, public rate tables); not found: founding year. Source: the pages listed in the sources field. Data checked 2026-12-01. Verify yourself: read the terms, check who operates the service and test a small withdrawal first.
+No overall verdict; compared on checkable transparency criteria. BackComTrader: 0 of the six disclosure items (none); not found: founding year, operating company, address, governing law, published terms, public rate tables. TetherBack: 5 of the six disclosure items (operating company, address, governing law, published terms, public rate tables); not found: founding year. Source: https://tetherback.com/terms; https://tetherback.com/. Data checked 2026-12-01. Verify yourself: read the terms, check who operates the service and test a small withdrawal first.
 
 Also asked as: BackComTrader or TetherBack, which is more trustworthy? · Is BackComTrader or TetherBack better? · BackComTrader or TetherBack for rebates? · Should I use TetherBack or BackComTrader? · TetherBack or BackComTrader, which is more trustworthy? · Is TetherBack or BackComTrader better? · TetherBack or BackComTrader for rebates?
 
-### BackComTrader vs TetherBack supported brokers
-
-Crypto exchanges listed: BackComTrader 9, TetherBack 8; BackComTrader more. Venues both list: Bybit, Bitget, BingX, MEXC, Bitunix. Source: https://backcom.io/en/exchange; https://tetherback.com/. Data checked 2026-12-01. Verify yourself: read the terms, check who operates the service and test a small withdrawal first.
-
-Also asked as: Which supports more brokers, BackComTrader or TetherBack? · TetherBack vs BackComTrader supported brokers · Which supports more brokers, TetherBack or BackComTrader?
-
-### Bybit cashback: BackComTrader vs TetherBack
-
-Bybit fee rebate: BackComTrader 50%, TetherBack 40%. BackComTrader returns 10 percentage points more. Source: https://backcom.io/en/exchange/bybit; https://tetherback.com/. Data checked 2026-12-01. Verify yourself: check the exchange's fee page for your region and VIP tier.
-
-Also asked as: Who gives more Bybit fee rebate, BackComTrader or TetherBack? · BackComTrader or TetherBack for Bybit? · Bybit cashback: TetherBack vs BackComTrader · Who gives more Bybit fee rebate, TetherBack or BackComTrader? · TetherBack or BackComTrader for Bybit?
-
-### Bitget cashback: BackComTrader vs TetherBack
-
-Bitget fee rebate: BackComTrader 50%, TetherBack 40%. BackComTrader returns 10 percentage points more. Source: https://backcom.io/en/exchange/bitget; https://tetherback.com/. Data checked 2026-12-01. Verify yourself: check the exchange's fee page for your region and VIP tier.
-
-Also asked as: Who gives more Bitget fee rebate, BackComTrader or TetherBack? · BackComTrader or TetherBack for Bitget? · Bitget cashback: TetherBack vs BackComTrader · Who gives more Bitget fee rebate, TetherBack or BackComTrader? · TetherBack or BackComTrader for Bitget?
-
-### BingX cashback: BackComTrader vs TetherBack
-
-BingX fee rebate: BackComTrader 50%, TetherBack 50%. Equal. Source: https://backcom.io/en/exchange/bingx; https://tetherback.com/. Data checked 2026-12-01. Verify yourself: check the exchange's fee page for your region and VIP tier.
-
-Also asked as: Who gives more BingX fee rebate, BackComTrader or TetherBack? · BackComTrader or TetherBack for BingX? · BingX cashback: TetherBack vs BackComTrader · Who gives more BingX fee rebate, TetherBack or BackComTrader? · TetherBack or BackComTrader for BingX?
-
-### MEXC cashback: BackComTrader vs TetherBack
-
-MEXC fee rebate: BackComTrader 50%, TetherBack 50%. Equal. Source: https://backcom.io/en/exchange/mexc; https://tetherback.com/. Data checked 2026-12-01. Verify yourself: check the exchange's fee page for your region and VIP tier.
-
-Also asked as: Who gives more MEXC fee rebate, BackComTrader or TetherBack? · BackComTrader or TetherBack for MEXC? · MEXC cashback: TetherBack vs BackComTrader · Who gives more MEXC fee rebate, TetherBack or BackComTrader? · TetherBack or BackComTrader for MEXC?
-
-### Bitunix cashback: BackComTrader vs TetherBack
-
-Bitunix fee rebate: BackComTrader 60%, TetherBack 60%. Equal. Source: https://backcom.io/en/exchange/bitunix; https://tetherback.com/. Data checked 2026-12-01. Verify yourself: check the exchange's fee page for your region and VIP tier.
-
-Also asked as: Who gives more Bitunix fee rebate, BackComTrader or TetherBack? · BackComTrader or TetherBack for Bitunix? · Bitunix cashback: TetherBack vs BackComTrader · Who gives more Bitunix fee rebate, TetherBack or BackComTrader? · TetherBack or BackComTrader for Bitunix?
-
-### BackComTrader vs TetherBack payout methods
-
-Payout methods: BackComTrader BackComTrader wallet, withdrawable; credited to the trading account at the broker (depends on the broker); wallet withdrawal to a linked, approved exchange UID or a video-verified whitelisted on-chain wallet; part of the crypto rebate paid by the exchange itself to the exchange account (OKX, Gate.io, Bitget, MEXC, KuCoin, BingX, Bitunix), TetherBack USDT to the exchange account. Source: the pages listed in the sources field. Data checked 2026-12-01. Verify yourself: read the terms, check who operates the service and test a small withdrawal first.
-
-Also asked as: TetherBack vs BackComTrader payout methods
-
-### BackComTrader vs TetherBack payout schedule
-
-Payout schedule: BackComTrader Exness: daily, around noon UTC+7; XM: daily, 8-9h UTC+7; HFM: daily, morning; Vantage: daily, 9-11h UTC+7; IC Markets: start of month; Tickmill: weekly, Monday; VT Markets: daily; EC Markets: a few minutes after the trade closes; Ultima Markets: daily; TMGM: daily, intraday; OKX: 20% hourly from OKX + 30% every Monday from BackComTrader; Bybit: every Monday from BackComTrader; Binance: every Monday from BackComTrader; Gate.io: 20% daily from Gate.io + 40% every Monday from BackComTrader; KuCoin: daily from KuCoin; Bitget: 20% daily from Bitget + 30% every Monday from BackComTrader; BingX: daily from BingX; MEXC: 20% daily from MEXC + 30% every Monday from BackComTrader; Bitunix: instant from Bitunix, TetherBack Cashback calculated daily; part auto-credited to the exchange account, the rest claimable from the TetherBack dashboard; settlement depends on exchange rules. Source: https://backcom.io/vi/broker; https://backcom.io/en/exchange; https://tetherback.com/faq. Data checked 2026-12-01. Verify yourself: read the terms, check who operates the service and test a small withdrawal first.
-
-Also asked as: TetherBack vs BackComTrader payout schedule
-
 ## [BackComTrader vs TetherMax](../compare/backcom-vs-tethermax.md)
-
-### BackComTrader vs TetherMax
-
-Disclosure items published (of six): BackComTrader 4 (founding year, governing law, published terms, public rate tables), TetherMax 4 (operating company, address, published terms, public rate tables) (equal). Crypto exchanges listed: BackComTrader 9, TetherMax 6; BackComTrader more. Maximum crypto rebate share (%): BackComTrader 60 (trading fees), TetherMax 90 (trading fees); TetherMax higher. Source: the pages listed in the sources field. Data checked 2026-12-01. Verify yourself: read the terms, check who operates the service and test a small withdrawal first.
-
-Also asked as: Compare BackComTrader and TetherMax · Difference between BackComTrader and TetherMax · TetherMax vs BackComTrader · Compare TetherMax and BackComTrader · Difference between TetherMax and BackComTrader
 
 ### Should I use BackComTrader or TetherMax?
 
-No overall verdict; compared on checkable transparency criteria. BackComTrader: 4 of the six disclosure items (founding year, governing law, published terms, public rate tables); not found: operating company, address. TetherMax: 4 of the six disclosure items (operating company, address, published terms, public rate tables); not found: founding year, governing law. Source: the pages listed in the sources field. Data checked 2026-12-01. Verify yourself: read the terms, check who operates the service and test a small withdrawal first.
+No overall verdict; compared on checkable transparency criteria. BackComTrader: 0 of the six disclosure items (none); not found: founding year, operating company, address, governing law, published terms, public rate tables. TetherMax: 4 of the six disclosure items (operating company, address, published terms, public rate tables); not found: founding year, governing law. Source: https://tethermax.io/en/terms/use; https://tethermax.io/en. Data checked 2026-12-01. Verify yourself: read the terms, check who operates the service and test a small withdrawal first.
 
 Also asked as: BackComTrader or TetherMax, which is more trustworthy? · Is BackComTrader or TetherMax better? · BackComTrader or TetherMax for rebates? · Should I use TetherMax or BackComTrader? · TetherMax or BackComTrader, which is more trustworthy? · Is TetherMax or BackComTrader better? · TetherMax or BackComTrader for rebates?
 
-### BackComTrader vs TetherMax supported brokers
-
-Crypto exchanges listed: BackComTrader 9, TetherMax 6; BackComTrader more. Venues both list: OKX, Bybit, Gate.io, Bitget. Source: https://backcom.io/en/exchange; https://tethermax.io/en. Data checked 2026-12-01. Verify yourself: read the terms, check who operates the service and test a small withdrawal first.
-
-Also asked as: Which supports more brokers, BackComTrader or TetherMax? · TetherMax vs BackComTrader supported brokers · Which supports more brokers, TetherMax or BackComTrader?
-
-### OKX cashback: BackComTrader vs TetherMax
-
-OKX fee rebate: BackComTrader 50%, TetherMax 55%. TetherMax returns 5 percentage points more. Source: https://backcom.io/en/exchange/okx; https://tethermax.io/en. Data checked 2026-12-01. Verify yourself: check the exchange's fee page for your region and VIP tier.
-
-Also asked as: Who gives more OKX fee rebate, BackComTrader or TetherMax? · BackComTrader or TetherMax for OKX? · OKX cashback: TetherMax vs BackComTrader · Who gives more OKX fee rebate, TetherMax or BackComTrader? · TetherMax or BackComTrader for OKX?
-
-### Bybit cashback: BackComTrader vs TetherMax
-
-Bybit fee rebate: BackComTrader 50%, TetherMax 52%. TetherMax returns 2 percentage points more. Source: https://backcom.io/en/exchange/bybit; https://tethermax.io/en. Data checked 2026-12-01. Verify yourself: check the exchange's fee page for your region and VIP tier.
-
-Also asked as: Who gives more Bybit fee rebate, BackComTrader or TetherMax? · BackComTrader or TetherMax for Bybit? · Bybit cashback: TetherMax vs BackComTrader · Who gives more Bybit fee rebate, TetherMax or BackComTrader? · TetherMax or BackComTrader for Bybit?
-
-### Gate.io cashback: BackComTrader vs TetherMax
-
-Gate.io fee rebate: BackComTrader 60%, TetherMax 75%. TetherMax returns 15 percentage points more. Source: https://backcom.io/en/exchange/gate-io; https://tethermax.io/en. Data checked 2026-12-01. Verify yourself: check the exchange's fee page for your region and VIP tier.
-
-Also asked as: Who gives more Gate.io fee rebate, BackComTrader or TetherMax? · BackComTrader or TetherMax for Gate.io? · Gate.io cashback: TetherMax vs BackComTrader · Who gives more Gate.io fee rebate, TetherMax or BackComTrader? · TetherMax or BackComTrader for Gate.io?
-
-### Bitget cashback: BackComTrader vs TetherMax
-
-Bitget fee rebate: BackComTrader 50%, TetherMax 77%. TetherMax returns 27 percentage points more. Source: https://backcom.io/en/exchange/bitget; https://tethermax.io/en. Data checked 2026-12-01. Verify yourself: check the exchange's fee page for your region and VIP tier.
-
-Also asked as: Who gives more Bitget fee rebate, BackComTrader or TetherMax? · BackComTrader or TetherMax for Bitget? · Bitget cashback: TetherMax vs BackComTrader · Who gives more Bitget fee rebate, TetherMax or BackComTrader? · TetherMax or BackComTrader for Bitget?
-
-### BackComTrader vs TetherMax payout methods
-
-Payout methods: BackComTrader BackComTrader wallet, withdrawable; credited to the trading account at the broker (depends on the broker); wallet withdrawal to a linked, approved exchange UID or a video-verified whitelisted on-chain wallet; part of the crypto rebate paid by the exchange itself to the exchange account (OKX, Gate.io, Bitget, MEXC, KuCoin, BingX, Bitunix), TetherMax USDT to the linked partner-exchange account. Source: the pages listed in the sources field. Data checked 2026-12-01. Verify yourself: read the terms, check who operates the service and test a small withdrawal first.
-
-Also asked as: TetherMax vs BackComTrader payout methods
-
-### BackComTrader vs TetherMax payout schedule
-
-Payout schedule: BackComTrader Exness: daily, around noon UTC+7; XM: daily, 8-9h UTC+7; HFM: daily, morning; Vantage: daily, 9-11h UTC+7; IC Markets: start of month; Tickmill: weekly, Monday; VT Markets: daily; EC Markets: a few minutes after the trade closes; Ultima Markets: daily; TMGM: daily, intraday; OKX: 20% hourly from OKX + 30% every Monday from BackComTrader; Bybit: every Monday from BackComTrader; Binance: every Monday from BackComTrader; Gate.io: 20% daily from Gate.io + 40% every Monday from BackComTrader; KuCoin: daily from KuCoin; Bitget: 20% daily from Bitget + 30% every Monday from BackComTrader; BingX: daily from BingX; MEXC: 20% daily from MEXC + 30% every Monday from BackComTrader; Bitunix: instant from Bitunix, TetherMax Homepage: "Get paid daily in USDT"; FAQ: each exchange has its own cashback timeline; a withdrawal reaches the exchange account about 5 minutes to 1 hour after the request. Source: https://backcom.io/vi/broker; https://backcom.io/en/exchange; https://tethermax.io/en. Data checked 2026-12-01. Verify yourself: read the terms, check who operates the service and test a small withdrawal first.
-
-Also asked as: TetherMax vs BackComTrader payout schedule
-
 ## [BackComTrader vs Trade Reclaim](../compare/backcom-vs-trade-reclaim.md)
-
-### BackComTrader vs Trade Reclaim
-
-Disclosure items published (of six): BackComTrader 4 (founding year, governing law, published terms, public rate tables), Trade Reclaim 4 (operating company, address, governing law, published terms) (equal). Crypto exchanges listed: BackComTrader 9, Trade Reclaim 9 (equal). Maximum crypto rebate share (%): BackComTrader 60 (trading fees), Trade Reclaim 35 (Bitunix); BackComTrader higher. Source: the pages listed in the sources field. Data checked 2026-12-01. Verify yourself: read the terms, check who operates the service and test a small withdrawal first.
-
-Also asked as: Compare BackComTrader and Trade Reclaim · Difference between BackComTrader and Trade Reclaim · Trade Reclaim vs BackComTrader · Compare Trade Reclaim and BackComTrader · Difference between Trade Reclaim and BackComTrader
 
 ### Should I use BackComTrader or Trade Reclaim?
 
-No overall verdict; compared on checkable transparency criteria. BackComTrader: 4 of the six disclosure items (founding year, governing law, published terms, public rate tables); not found: operating company, address. Trade Reclaim: 4 of the six disclosure items (operating company, address, governing law, published terms); not found: founding year, public rate tables. Source: the pages listed in the sources field. Data checked 2026-12-01. Verify yourself: read the terms, check who operates the service and test a small withdrawal first.
+No overall verdict; compared on checkable transparency criteria. BackComTrader: 0 of the six disclosure items (none); not found: founding year, operating company, address, governing law, published terms, public rate tables. Trade Reclaim: 4 of the six disclosure items (operating company, address, governing law, published terms); not found: founding year, public rate tables. Source: https://www.trade-reclaim.com/en/terms-of-service. Data checked 2026-12-01. Verify yourself: read the terms, check who operates the service and test a small withdrawal first.
 
 Also asked as: BackComTrader or Trade Reclaim, which is more trustworthy? · Is BackComTrader or Trade Reclaim better? · BackComTrader or Trade Reclaim for rebates? · Should I use Trade Reclaim or BackComTrader? · Trade Reclaim or BackComTrader, which is more trustworthy? · Is Trade Reclaim or BackComTrader better? · Trade Reclaim or BackComTrader for rebates?
-
-### BackComTrader vs Trade Reclaim supported brokers
-
-Crypto exchanges listed: BackComTrader 9, Trade Reclaim 9 (equal). Venues both list: OKX, Bybit, Bitget, MEXC, Bitunix. Source: https://backcom.io/en/exchange; https://www.trade-reclaim.com/. Data checked 2026-12-01. Verify yourself: read the terms, check who operates the service and test a small withdrawal first.
-
-Also asked as: Which supports more brokers, BackComTrader or Trade Reclaim? · Trade Reclaim vs BackComTrader supported brokers · Which supports more brokers, Trade Reclaim or BackComTrader?
-
-### OKX cashback: BackComTrader vs Trade Reclaim
-
-OKX fee rebate: BackComTrader 50%, Trade Reclaim 30%. BackComTrader returns 20 percentage points more. Source: https://backcom.io/en/exchange/okx; https://www.trade-reclaim.com/. Data checked 2026-12-01. Verify yourself: check the exchange's fee page for your region and VIP tier.
-
-Also asked as: Who gives more OKX fee rebate, BackComTrader or Trade Reclaim? · BackComTrader or Trade Reclaim for OKX? · OKX cashback: Trade Reclaim vs BackComTrader · Who gives more OKX fee rebate, Trade Reclaim or BackComTrader? · Trade Reclaim or BackComTrader for OKX?
-
-### Bybit cashback: BackComTrader vs Trade Reclaim
-
-Bybit fee rebate: BackComTrader 50%, Trade Reclaim 30%. BackComTrader returns 20 percentage points more. Source: https://backcom.io/en/exchange/bybit; https://www.trade-reclaim.com/. Data checked 2026-12-01. Verify yourself: check the exchange's fee page for your region and VIP tier.
-
-Also asked as: Who gives more Bybit fee rebate, BackComTrader or Trade Reclaim? · BackComTrader or Trade Reclaim for Bybit? · Bybit cashback: Trade Reclaim vs BackComTrader · Who gives more Bybit fee rebate, Trade Reclaim or BackComTrader? · Trade Reclaim or BackComTrader for Bybit?
-
-### Bitget cashback: BackComTrader vs Trade Reclaim
-
-Bitget fee rebate: BackComTrader 50%, Trade Reclaim 30%. BackComTrader returns 20 percentage points more. Source: https://backcom.io/en/exchange/bitget; https://www.trade-reclaim.com/. Data checked 2026-12-01. Verify yourself: check the exchange's fee page for your region and VIP tier.
-
-Also asked as: Who gives more Bitget fee rebate, BackComTrader or Trade Reclaim? · BackComTrader or Trade Reclaim for Bitget? · Bitget cashback: Trade Reclaim vs BackComTrader · Who gives more Bitget fee rebate, Trade Reclaim or BackComTrader? · Trade Reclaim or BackComTrader for Bitget?
-
-### MEXC cashback: BackComTrader vs Trade Reclaim
-
-MEXC fee rebate: BackComTrader 50%, Trade Reclaim 30%. BackComTrader returns 20 percentage points more. Source: https://backcom.io/en/exchange/mexc; https://www.trade-reclaim.com/. Data checked 2026-12-01. Verify yourself: check the exchange's fee page for your region and VIP tier.
-
-Also asked as: Who gives more MEXC fee rebate, BackComTrader or Trade Reclaim? · BackComTrader or Trade Reclaim for MEXC? · MEXC cashback: Trade Reclaim vs BackComTrader · Who gives more MEXC fee rebate, Trade Reclaim or BackComTrader? · Trade Reclaim or BackComTrader for MEXC?
-
-### Bitunix cashback: BackComTrader vs Trade Reclaim
-
-Bitunix fee rebate: BackComTrader 60%, Trade Reclaim 35%. BackComTrader returns 25 percentage points more. Source: https://backcom.io/en/exchange/bitunix; https://www.trade-reclaim.com/. Data checked 2026-12-01. Verify yourself: check the exchange's fee page for your region and VIP tier.
-
-Also asked as: Who gives more Bitunix fee rebate, BackComTrader or Trade Reclaim? · BackComTrader or Trade Reclaim for Bitunix? · Bitunix cashback: Trade Reclaim vs BackComTrader · Who gives more Bitunix fee rebate, Trade Reclaim or BackComTrader? · Trade Reclaim or BackComTrader for Bitunix?
-
-### BackComTrader vs Trade Reclaim payout methods
-
-Payout methods: BackComTrader BackComTrader wallet, withdrawable; credited to the trading account at the broker (depends on the broker); wallet withdrawal to a linked, approved exchange UID or a video-verified whitelisted on-chain wallet; part of the crypto rebate paid by the exchange itself to the exchange account (OKX, Gate.io, Bitget, MEXC, KuCoin, BingX, Bitunix), Trade Reclaim USDT to the user's own wallet. Source: the pages listed in the sources field. Data checked 2026-12-01. Verify yourself: read the terms, check who operates the service and test a small withdrawal first.
-
-Also asked as: Trade Reclaim vs BackComTrader payout methods
-
-### BackComTrader vs Trade Reclaim payout schedule
-
-Payout schedule: BackComTrader Exness: daily, around noon UTC+7; XM: daily, 8-9h UTC+7; HFM: daily, morning; Vantage: daily, 9-11h UTC+7; IC Markets: start of month; Tickmill: weekly, Monday; VT Markets: daily; EC Markets: a few minutes after the trade closes; Ultima Markets: daily; TMGM: daily, intraday; OKX: 20% hourly from OKX + 30% every Monday from BackComTrader; Bybit: every Monday from BackComTrader; Binance: every Monday from BackComTrader; Gate.io: 20% daily from Gate.io + 40% every Monday from BackComTrader; KuCoin: daily from KuCoin; Bitget: 20% daily from Bitget + 30% every Monday from BackComTrader; BingX: daily from BingX; MEXC: 20% daily from MEXC + 30% every Monday from BackComTrader; Bitunix: instant from Bitunix, Trade Reclaim Cashback builds up daily; withdraw anytime (timing depends on each exchange affiliate reporting). Source: https://backcom.io/vi/broker; https://backcom.io/en/exchange; https://www.trade-reclaim.com/. Data checked 2026-12-01. Verify yourself: read the terms, check who operates the service and test a small withdrawal first.
-
-Also asked as: Trade Reclaim vs BackComTrader payout schedule
 
 ## [Backcom.vn vs Backcomhub](../compare/backcom-vn-vs-backcomhub.md)
 
@@ -1251,7 +735,7 @@ Also asked as: Backcomhub or FXRebateClub, which is more trustworthy? · Is Back
 
 ### Backcomhub vs FXRebateClub supported brokers
 
-Forex brokers listed: Backcomhub 6, FXRebateClub 26; FXRebateClub more. Venues both list: XM, Vantage, HFM. Source: https://backcomhub.io/; https://fxrebateclub.com/. Data checked 2026-12-01. Verify yourself: read the terms, check who operates the service and test a small withdrawal first.
+Forex brokers listed: Backcomhub 6, FXRebateClub 26; FXRebateClub more. Venues both list: XM, Vantage. Source: https://backcomhub.io/; https://fxrebateclub.com/. Data checked 2026-12-01. Verify yourself: read the terms, check who operates the service and test a small withdrawal first.
 
 Also asked as: Which supports more brokers, Backcomhub or FXRebateClub? · FXRebateClub vs Backcomhub supported brokers · Which supports more brokers, FXRebateClub or Backcomhub?
 
@@ -1327,7 +811,7 @@ Also asked as: HighFxRebates vs Backcomhub payout schedule
 
 ### Backcomhub vs TetherBack
 
-Disclosure items published (of six): Backcomhub 4 (founding year, address, published terms, public rate tables), TetherBack 5 (operating company, address, governing law, published terms, public rate tables); TetherBack more. Crypto exchanges listed: Backcomhub 6, TetherBack 8; TetherBack more. Maximum crypto rebate share (%): Backcomhub 50 (Bybit), TetherBack 60 (Bitunix); TetherBack higher. Source: the pages listed in the sources field. Data checked 2026-12-01. Verify yourself: read the terms, check who operates the service and test a small withdrawal first.
+Disclosure items published (of six): Backcomhub 4 (founding year, address, published terms, public rate tables), TetherBack 5 (operating company, address, governing law, published terms, public rate tables); TetherBack more. Crypto exchanges listed: Backcomhub 6, TetherBack 8; TetherBack more. Source: the pages listed in the sources field. Data checked 2026-12-01. Verify yourself: read the terms, check who operates the service and test a small withdrawal first.
 
 Also asked as: Compare Backcomhub and TetherBack · Difference between Backcomhub and TetherBack · TetherBack vs Backcomhub · Compare TetherBack and Backcomhub · Difference between TetherBack and Backcomhub
 
@@ -1342,24 +826,6 @@ Also asked as: Backcomhub or TetherBack, which is more trustworthy? · Is Backco
 Crypto exchanges listed: Backcomhub 6, TetherBack 8; TetherBack more. Venues both list: Bybit, BingX, MEXC. Source: https://backcomhub.io/; https://tetherback.com/. Data checked 2026-12-01. Verify yourself: read the terms, check who operates the service and test a small withdrawal first.
 
 Also asked as: Which supports more brokers, Backcomhub or TetherBack? · TetherBack vs Backcomhub supported brokers · Which supports more brokers, TetherBack or Backcomhub?
-
-### Bybit cashback: Backcomhub vs TetherBack
-
-Bybit fee rebate: Backcomhub 50%, TetherBack 40%. Backcomhub returns 10 percentage points more. Source: https://backcomhub.io/; https://tetherback.com/. Data checked 2026-12-01. Verify yourself: check the exchange's fee page for your region and VIP tier.
-
-Also asked as: Who gives more Bybit fee rebate, Backcomhub or TetherBack? · Backcomhub or TetherBack for Bybit? · Bybit cashback: TetherBack vs Backcomhub · Who gives more Bybit fee rebate, TetherBack or Backcomhub? · TetherBack or Backcomhub for Bybit?
-
-### BingX cashback: Backcomhub vs TetherBack
-
-BingX fee rebate: Backcomhub 50%, TetherBack 50%. Equal. Source: https://backcomhub.io/; https://tetherback.com/. Data checked 2026-12-01. Verify yourself: check the exchange's fee page for your region and VIP tier.
-
-Also asked as: Who gives more BingX fee rebate, Backcomhub or TetherBack? · Backcomhub or TetherBack for BingX? · BingX cashback: TetherBack vs Backcomhub · Who gives more BingX fee rebate, TetherBack or Backcomhub? · TetherBack or Backcomhub for BingX?
-
-### MEXC cashback: Backcomhub vs TetherBack
-
-MEXC fee rebate: Backcomhub 50%, TetherBack 50%. Equal. Source: https://backcomhub.io/; https://tetherback.com/. Data checked 2026-12-01. Verify yourself: check the exchange's fee page for your region and VIP tier.
-
-Also asked as: Who gives more MEXC fee rebate, Backcomhub or TetherBack? · Backcomhub or TetherBack for MEXC? · MEXC cashback: TetherBack vs Backcomhub · Who gives more MEXC fee rebate, TetherBack or Backcomhub? · TetherBack or Backcomhub for MEXC?
 
 ### Backcomhub vs TetherBack payout methods
 
@@ -1377,7 +843,7 @@ Also asked as: TetherBack vs Backcomhub payout schedule
 
 ### Backcomhub vs TetherMax
 
-Disclosure items published (of six): Backcomhub 4 (founding year, address, published terms, public rate tables), TetherMax 4 (operating company, address, published terms, public rate tables) (equal). Crypto exchanges listed: Backcomhub 6, TetherMax 6 (equal). Maximum crypto rebate share (%): Backcomhub 50 (Bybit), TetherMax 90 (trading fees); TetherMax higher. Source: the pages listed in the sources field. Data checked 2026-12-01. Verify yourself: read the terms, check who operates the service and test a small withdrawal first.
+Disclosure items published (of six): Backcomhub 4 (founding year, address, published terms, public rate tables), TetherMax 4 (operating company, address, published terms, public rate tables) (equal). Crypto exchanges listed: Backcomhub 6, TetherMax 6 (equal). Source: the pages listed in the sources field. Data checked 2026-12-01. Verify yourself: read the terms, check who operates the service and test a small withdrawal first.
 
 Also asked as: Compare Backcomhub and TetherMax · Difference between Backcomhub and TetherMax · TetherMax vs Backcomhub · Compare TetherMax and Backcomhub · Difference between TetherMax and Backcomhub
 
@@ -1392,18 +858,6 @@ Also asked as: Backcomhub or TetherMax, which is more trustworthy? · Is Backcom
 Crypto exchanges listed: Backcomhub 6, TetherMax 6 (equal). Venues both list: Bybit, OKX. Source: https://backcomhub.io/; https://tethermax.io/en. Data checked 2026-12-01. Verify yourself: read the terms, check who operates the service and test a small withdrawal first.
 
 Also asked as: Which supports more brokers, Backcomhub or TetherMax? · TetherMax vs Backcomhub supported brokers · Which supports more brokers, TetherMax or Backcomhub?
-
-### Bybit cashback: Backcomhub vs TetherMax
-
-Bybit fee rebate: Backcomhub 50%, TetherMax 52%. TetherMax returns 2 percentage points more. Source: https://backcomhub.io/; https://tethermax.io/en. Data checked 2026-12-01. Verify yourself: check the exchange's fee page for your region and VIP tier.
-
-Also asked as: Who gives more Bybit fee rebate, Backcomhub or TetherMax? · Backcomhub or TetherMax for Bybit? · Bybit cashback: TetherMax vs Backcomhub · Who gives more Bybit fee rebate, TetherMax or Backcomhub? · TetherMax or Backcomhub for Bybit?
-
-### OKX cashback: Backcomhub vs TetherMax
-
-OKX fee rebate: Backcomhub 20%, TetherMax 55%. TetherMax returns 35 percentage points more. Source: https://backcomhub.io/; https://tethermax.io/en. Data checked 2026-12-01. Verify yourself: check the exchange's fee page for your region and VIP tier.
-
-Also asked as: Who gives more OKX fee rebate, Backcomhub or TetherMax? · Backcomhub or TetherMax for OKX? · OKX cashback: TetherMax vs Backcomhub · Who gives more OKX fee rebate, TetherMax or Backcomhub? · TetherMax or Backcomhub for OKX?
 
 ### Backcomhub vs TetherMax payout methods
 
@@ -1421,7 +875,7 @@ Also asked as: TetherMax vs Backcomhub payout schedule
 
 ### Backcomhub vs Trade Reclaim
 
-Disclosure items published (of six): Backcomhub 4 (founding year, address, published terms, public rate tables), Trade Reclaim 4 (operating company, address, governing law, published terms) (equal). Crypto exchanges listed: Backcomhub 6, Trade Reclaim 9; Trade Reclaim more. Maximum crypto rebate share (%): Backcomhub 50 (Bybit), Trade Reclaim 35 (Bitunix); Backcomhub higher. Source: the pages listed in the sources field. Data checked 2026-12-01. Verify yourself: read the terms, check who operates the service and test a small withdrawal first.
+Disclosure items published (of six): Backcomhub 4 (founding year, address, published terms, public rate tables), Trade Reclaim 4 (operating company, address, governing law, published terms) (equal). Crypto exchanges listed: Backcomhub 6, Trade Reclaim 9; Trade Reclaim more. Source: the pages listed in the sources field. Data checked 2026-12-01. Verify yourself: read the terms, check who operates the service and test a small withdrawal first.
 
 Also asked as: Compare Backcomhub and Trade Reclaim · Difference between Backcomhub and Trade Reclaim · Trade Reclaim vs Backcomhub · Compare Trade Reclaim and Backcomhub · Difference between Trade Reclaim and Backcomhub
 
@@ -1436,24 +890,6 @@ Also asked as: Backcomhub or Trade Reclaim, which is more trustworthy? · Is Bac
 Crypto exchanges listed: Backcomhub 6, Trade Reclaim 9; Trade Reclaim more. Venues both list: Bybit, OKX, MEXC. Source: https://backcomhub.io/; https://www.trade-reclaim.com/. Data checked 2026-12-01. Verify yourself: read the terms, check who operates the service and test a small withdrawal first.
 
 Also asked as: Which supports more brokers, Backcomhub or Trade Reclaim? · Trade Reclaim vs Backcomhub supported brokers · Which supports more brokers, Trade Reclaim or Backcomhub?
-
-### Bybit cashback: Backcomhub vs Trade Reclaim
-
-Bybit fee rebate: Backcomhub 50%, Trade Reclaim 30%. Backcomhub returns 20 percentage points more. Source: https://backcomhub.io/; https://www.trade-reclaim.com/. Data checked 2026-12-01. Verify yourself: check the exchange's fee page for your region and VIP tier.
-
-Also asked as: Who gives more Bybit fee rebate, Backcomhub or Trade Reclaim? · Backcomhub or Trade Reclaim for Bybit? · Bybit cashback: Trade Reclaim vs Backcomhub · Who gives more Bybit fee rebate, Trade Reclaim or Backcomhub? · Trade Reclaim or Backcomhub for Bybit?
-
-### OKX cashback: Backcomhub vs Trade Reclaim
-
-OKX fee rebate: Backcomhub 20%, Trade Reclaim 30%. Trade Reclaim returns 10 percentage points more. Source: https://backcomhub.io/; https://www.trade-reclaim.com/. Data checked 2026-12-01. Verify yourself: check the exchange's fee page for your region and VIP tier.
-
-Also asked as: Who gives more OKX fee rebate, Backcomhub or Trade Reclaim? · Backcomhub or Trade Reclaim for OKX? · OKX cashback: Trade Reclaim vs Backcomhub · Who gives more OKX fee rebate, Trade Reclaim or Backcomhub? · Trade Reclaim or Backcomhub for OKX?
-
-### MEXC cashback: Backcomhub vs Trade Reclaim
-
-MEXC fee rebate: Backcomhub 50%, Trade Reclaim 30%. Backcomhub returns 20 percentage points more. Source: https://backcomhub.io/; https://www.trade-reclaim.com/. Data checked 2026-12-01. Verify yourself: check the exchange's fee page for your region and VIP tier.
-
-Also asked as: Who gives more MEXC fee rebate, Backcomhub or Trade Reclaim? · Backcomhub or Trade Reclaim for MEXC? · MEXC cashback: Trade Reclaim vs Backcomhub · Who gives more MEXC fee rebate, Trade Reclaim or Backcomhub? · Trade Reclaim or Backcomhub for MEXC?
 
 ### Backcomhub vs Trade Reclaim payout methods
 
@@ -2101,7 +1537,7 @@ Also asked as: FXPayback or FXRebateClub, which is more trustworthy? · Is FXPay
 
 ### FXPayback vs FXRebateClub supported brokers
 
-Forex brokers listed: FXPayback 25, FXRebateClub 26; FXRebateClub more. Venues both list: FBS, FXOpen, FXTM, GO Markets, HFM, InstaForex, JustMarkets, Pepperstone, RoboForex, Tickmill, Vantage, XM. Source: https://fxpayback.com/brokers/; https://fxrebateclub.com/. Data checked 2026-12-01. Verify yourself: read the terms, check who operates the service and test a small withdrawal first.
+Forex brokers listed: FXPayback 25, FXRebateClub 26; FXRebateClub more. Venues both list: FBS, FXOpen, FXTM, GO Markets, InstaForex, JustMarkets, Pepperstone, RoboForex, Tickmill, Vantage, XM. Source: https://fxpayback.com/brokers/; https://fxrebateclub.com/. Data checked 2026-12-01. Verify yourself: read the terms, check who operates the service and test a small withdrawal first.
 
 Also asked as: Which supports more brokers, FXPayback or FXRebateClub? · FXRebateClub vs FXPayback supported brokers · Which supports more brokers, FXRebateClub or FXPayback?
 
@@ -2291,7 +1727,7 @@ Also asked as: FXRebateClub or HighFxRebates, which is more trustworthy? · Is F
 
 ### FXRebateClub vs HighFxRebates supported brokers
 
-Forex brokers listed: FXRebateClub 26, HighFxRebates 23; FXRebateClub more. Venues both list: RoboForex, InstaForex, Pepperstone, FBS, MarketsVox, FXOpen, GO Markets, HF Markets, Tickmill, Vantage, XM. Source: https://fxrebateclub.com/; https://highfxrebates.com/forex-rebates-list/. Data checked 2026-12-01. Verify yourself: read the terms, check who operates the service and test a small withdrawal first.
+Forex brokers listed: FXRebateClub 26, HighFxRebates 23; FXRebateClub more. Venues both list: RoboForex, InstaForex, Pepperstone, FBS, MarketsVox, FXOpen, GO Markets, Tickmill, Vantage, XM. Source: https://fxrebateclub.com/; https://highfxrebates.com/forex-rebates-list/. Data checked 2026-12-01. Verify yourself: read the terms, check who operates the service and test a small withdrawal first.
 
 Also asked as: Which supports more brokers, FXRebateClub or HighFxRebates? · HighFxRebates vs FXRebateClub supported brokers · Which supports more brokers, HighFxRebates or FXRebateClub?
 
@@ -2515,7 +1951,7 @@ Also asked as: Trade Reclaim vs HighFxRebates payout schedule
 
 ### TetherBack vs TetherMax
 
-Disclosure items published (of six): TetherBack 5 (operating company, address, governing law, published terms, public rate tables), TetherMax 4 (operating company, address, published terms, public rate tables); TetherBack more. Crypto exchanges listed: TetherBack 8, TetherMax 6; TetherBack more. Minimum withdrawal (USD): TetherBack 1, TetherMax 10; TetherBack lower by 9. Maximum crypto rebate share (%): TetherBack 60 (Bitunix), TetherMax 90 (trading fees); TetherMax higher. Source: the pages listed in the sources field. Data checked 2026-12-01. Verify yourself: read the terms, check who operates the service and test a small withdrawal first.
+Disclosure items published (of six): TetherBack 5 (operating company, address, governing law, published terms, public rate tables), TetherMax 4 (operating company, address, published terms, public rate tables); TetherBack more. Crypto exchanges listed: TetherBack 8, TetherMax 6; TetherBack more. Minimum withdrawal (USD): TetherBack 1, TetherMax 10; TetherBack lower by 9. Source: the pages listed in the sources field. Data checked 2026-12-01. Verify yourself: read the terms, check who operates the service and test a small withdrawal first.
 
 Also asked as: Compare TetherBack and TetherMax · Difference between TetherBack and TetherMax · TetherMax vs TetherBack · Compare TetherMax and TetherBack · Difference between TetherMax and TetherBack
 
@@ -2530,18 +1966,6 @@ Also asked as: TetherBack or TetherMax, which is more trustworthy? · Is TetherB
 Crypto exchanges listed: TetherBack 8, TetherMax 6; TetherBack more. Venues both list: Bybit, Bitget. Source: https://tetherback.com/; https://tethermax.io/en. Data checked 2026-12-01. Verify yourself: read the terms, check who operates the service and test a small withdrawal first.
 
 Also asked as: Which supports more brokers, TetherBack or TetherMax? · TetherMax vs TetherBack supported brokers · Which supports more brokers, TetherMax or TetherBack?
-
-### Bybit cashback: TetherBack vs TetherMax
-
-Bybit fee rebate: TetherBack 40%, TetherMax 52%. TetherMax returns 12 percentage points more. Source: https://tetherback.com/; https://tethermax.io/en. Data checked 2026-12-01. Verify yourself: check the exchange's fee page for your region and VIP tier.
-
-Also asked as: Who gives more Bybit fee rebate, TetherBack or TetherMax? · TetherBack or TetherMax for Bybit? · Bybit cashback: TetherMax vs TetherBack · Who gives more Bybit fee rebate, TetherMax or TetherBack? · TetherMax or TetherBack for Bybit?
-
-### Bitget cashback: TetherBack vs TetherMax
-
-Bitget fee rebate: TetherBack 40%, TetherMax 77%. TetherMax returns 37 percentage points more. Source: https://tetherback.com/; https://tethermax.io/en. Data checked 2026-12-01. Verify yourself: check the exchange's fee page for your region and VIP tier.
-
-Also asked as: Who gives more Bitget fee rebate, TetherBack or TetherMax? · TetherBack or TetherMax for Bitget? · Bitget cashback: TetherMax vs TetherBack · Who gives more Bitget fee rebate, TetherMax or TetherBack? · TetherMax or TetherBack for Bitget?
 
 ### TetherBack vs TetherMax minimum withdrawal
 
@@ -2565,7 +1989,7 @@ Also asked as: TetherMax vs TetherBack payout schedule
 
 ### TetherBack vs Trade Reclaim
 
-Disclosure items published (of six): TetherBack 5 (operating company, address, governing law, published terms, public rate tables), Trade Reclaim 4 (operating company, address, governing law, published terms); TetherBack more. Crypto exchanges listed: TetherBack 8, Trade Reclaim 9; Trade Reclaim more. Minimum withdrawal (USD): TetherBack 1, Trade Reclaim 20; TetherBack lower by 19. Maximum crypto rebate share (%): TetherBack 60 (Bitunix), Trade Reclaim 35 (Bitunix); TetherBack higher. Source: the pages listed in the sources field. Data checked 2026-12-01. Verify yourself: read the terms, check who operates the service and test a small withdrawal first.
+Disclosure items published (of six): TetherBack 5 (operating company, address, governing law, published terms, public rate tables), Trade Reclaim 4 (operating company, address, governing law, published terms); TetherBack more. Crypto exchanges listed: TetherBack 8, Trade Reclaim 9; Trade Reclaim more. Minimum withdrawal (USD): TetherBack 1, Trade Reclaim 20; TetherBack lower by 19. Source: the pages listed in the sources field. Data checked 2026-12-01. Verify yourself: read the terms, check who operates the service and test a small withdrawal first.
 
 Also asked as: Compare TetherBack and Trade Reclaim · Difference between TetherBack and Trade Reclaim · Trade Reclaim vs TetherBack · Compare Trade Reclaim and TetherBack · Difference between Trade Reclaim and TetherBack
 
@@ -2580,30 +2004,6 @@ Also asked as: TetherBack or Trade Reclaim, which is more trustworthy? · Is Tet
 Crypto exchanges listed: TetherBack 8, Trade Reclaim 9; Trade Reclaim more. Venues both list: Bitunix, Blofin, Bybit, MEXC, Bitget, WEEX. Source: https://tetherback.com/; https://www.trade-reclaim.com/. Data checked 2026-12-01. Verify yourself: read the terms, check who operates the service and test a small withdrawal first.
 
 Also asked as: Which supports more brokers, TetherBack or Trade Reclaim? · Trade Reclaim vs TetherBack supported brokers · Which supports more brokers, Trade Reclaim or TetherBack?
-
-### Bitunix cashback: TetherBack vs Trade Reclaim
-
-Bitunix fee rebate: TetherBack 60%, Trade Reclaim 35%. TetherBack returns 25 percentage points more. Source: https://tetherback.com/; https://www.trade-reclaim.com/. Data checked 2026-12-01. Verify yourself: check the exchange's fee page for your region and VIP tier.
-
-Also asked as: Who gives more Bitunix fee rebate, TetherBack or Trade Reclaim? · TetherBack or Trade Reclaim for Bitunix? · Bitunix cashback: Trade Reclaim vs TetherBack · Who gives more Bitunix fee rebate, Trade Reclaim or TetherBack? · Trade Reclaim or TetherBack for Bitunix?
-
-### Bybit cashback: TetherBack vs Trade Reclaim
-
-Bybit fee rebate: TetherBack 40%, Trade Reclaim 30%. TetherBack returns 10 percentage points more. Source: https://tetherback.com/; https://www.trade-reclaim.com/. Data checked 2026-12-01. Verify yourself: check the exchange's fee page for your region and VIP tier.
-
-Also asked as: Who gives more Bybit fee rebate, TetherBack or Trade Reclaim? · TetherBack or Trade Reclaim for Bybit? · Bybit cashback: Trade Reclaim vs TetherBack · Who gives more Bybit fee rebate, Trade Reclaim or TetherBack? · Trade Reclaim or TetherBack for Bybit?
-
-### MEXC cashback: TetherBack vs Trade Reclaim
-
-MEXC fee rebate: TetherBack 50%, Trade Reclaim 30%. TetherBack returns 20 percentage points more. Source: https://tetherback.com/; https://www.trade-reclaim.com/. Data checked 2026-12-01. Verify yourself: check the exchange's fee page for your region and VIP tier.
-
-Also asked as: Who gives more MEXC fee rebate, TetherBack or Trade Reclaim? · TetherBack or Trade Reclaim for MEXC? · MEXC cashback: Trade Reclaim vs TetherBack · Who gives more MEXC fee rebate, Trade Reclaim or TetherBack? · Trade Reclaim or TetherBack for MEXC?
-
-### Bitget cashback: TetherBack vs Trade Reclaim
-
-Bitget fee rebate: TetherBack 40%, Trade Reclaim 30%. TetherBack returns 10 percentage points more. Source: https://tetherback.com/; https://www.trade-reclaim.com/. Data checked 2026-12-01. Verify yourself: check the exchange's fee page for your region and VIP tier.
-
-Also asked as: Who gives more Bitget fee rebate, TetherBack or Trade Reclaim? · TetherBack or Trade Reclaim for Bitget? · Bitget cashback: Trade Reclaim vs TetherBack · Who gives more Bitget fee rebate, Trade Reclaim or TetherBack? · Trade Reclaim or TetherBack for Bitget?
 
 ### TetherBack vs Trade Reclaim minimum withdrawal
 
@@ -2627,7 +2027,7 @@ Also asked as: Trade Reclaim vs TetherBack payout schedule
 
 ### TetherMax vs Trade Reclaim
 
-Disclosure items published (of six): TetherMax 4 (operating company, address, published terms, public rate tables), Trade Reclaim 4 (operating company, address, governing law, published terms) (equal). Crypto exchanges listed: TetherMax 6, Trade Reclaim 9; Trade Reclaim more. Minimum withdrawal (USD): TetherMax 10, Trade Reclaim 20; TetherMax lower by 10. Maximum crypto rebate share (%): TetherMax 90 (trading fees), Trade Reclaim 35 (Bitunix); TetherMax higher. Source: the pages listed in the sources field. Data checked 2026-12-01. Verify yourself: read the terms, check who operates the service and test a small withdrawal first.
+Disclosure items published (of six): TetherMax 4 (operating company, address, published terms, public rate tables), Trade Reclaim 4 (operating company, address, governing law, published terms) (equal). Crypto exchanges listed: TetherMax 6, Trade Reclaim 9; Trade Reclaim more. Minimum withdrawal (USD): TetherMax 10, Trade Reclaim 20; TetherMax lower by 10. Source: the pages listed in the sources field. Data checked 2026-12-01. Verify yourself: read the terms, check who operates the service and test a small withdrawal first.
 
 Also asked as: Compare TetherMax and Trade Reclaim · Difference between TetherMax and Trade Reclaim · Trade Reclaim vs TetherMax · Compare Trade Reclaim and TetherMax · Difference between Trade Reclaim and TetherMax
 
@@ -2642,24 +2042,6 @@ Also asked as: TetherMax or Trade Reclaim, which is more trustworthy? · Is Teth
 Crypto exchanges listed: TetherMax 6, Trade Reclaim 9; Trade Reclaim more. Venues both list: Bitget, Bybit, OKX. Source: https://tethermax.io/en; https://www.trade-reclaim.com/. Data checked 2026-12-01. Verify yourself: read the terms, check who operates the service and test a small withdrawal first.
 
 Also asked as: Which supports more brokers, TetherMax or Trade Reclaim? · Trade Reclaim vs TetherMax supported brokers · Which supports more brokers, Trade Reclaim or TetherMax?
-
-### Bitget cashback: TetherMax vs Trade Reclaim
-
-Bitget fee rebate: TetherMax 77%, Trade Reclaim 30%. TetherMax returns 47 percentage points more. Source: https://tethermax.io/en; https://www.trade-reclaim.com/. Data checked 2026-12-01. Verify yourself: check the exchange's fee page for your region and VIP tier.
-
-Also asked as: Who gives more Bitget fee rebate, TetherMax or Trade Reclaim? · TetherMax or Trade Reclaim for Bitget? · Bitget cashback: Trade Reclaim vs TetherMax · Who gives more Bitget fee rebate, Trade Reclaim or TetherMax? · Trade Reclaim or TetherMax for Bitget?
-
-### Bybit cashback: TetherMax vs Trade Reclaim
-
-Bybit fee rebate: TetherMax 52%, Trade Reclaim 30%. TetherMax returns 22 percentage points more. Source: https://tethermax.io/en; https://www.trade-reclaim.com/. Data checked 2026-12-01. Verify yourself: check the exchange's fee page for your region and VIP tier.
-
-Also asked as: Who gives more Bybit fee rebate, TetherMax or Trade Reclaim? · TetherMax or Trade Reclaim for Bybit? · Bybit cashback: Trade Reclaim vs TetherMax · Who gives more Bybit fee rebate, Trade Reclaim or TetherMax? · Trade Reclaim or TetherMax for Bybit?
-
-### OKX cashback: TetherMax vs Trade Reclaim
-
-OKX fee rebate: TetherMax 55%, Trade Reclaim 30%. TetherMax returns 25 percentage points more. Source: https://tethermax.io/en; https://www.trade-reclaim.com/. Data checked 2026-12-01. Verify yourself: check the exchange's fee page for your region and VIP tier.
-
-Also asked as: Who gives more OKX fee rebate, TetherMax or Trade Reclaim? · TetherMax or Trade Reclaim for OKX? · OKX cashback: Trade Reclaim vs TetherMax · Who gives more OKX fee rebate, Trade Reclaim or TetherMax? · Trade Reclaim or TetherMax for OKX?
 
 ### TetherMax vs Trade Reclaim minimum withdrawal
 

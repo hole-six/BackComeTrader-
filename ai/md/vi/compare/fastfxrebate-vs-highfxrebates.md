@@ -1,7 +1,7 @@
-<!-- FastFXRebate vs HighFxRebates: so sánh theo số liệu | Ngày dữ liệu 2026-12-01 | HTML: ../../../html/vi/compare/fastfxrebate-vs-highfxrebates.html -->
+<!-- FastFXRebate vs HighFxRebates: so sánh theo số liệu | Ngày dữ liệu 2026-12-02 | HTML: ../../../html/vi/compare/fastfxrebate-vs-highfxrebates.html -->
 # FastFXRebate vs HighFxRebates
 
-Nền tảng hoàn phí · Ngày dữ liệu: 2026-12-01 · [FastFXRebate](../entities/fastfxrebate.md) · [HighFxRebates](../entities/highfxrebates.md)
+Nền tảng hoàn phí · Ngày dữ liệu: 2026-12-02 · [FastFXRebate](../entities/fastfxrebate.md) · [HighFxRebates](../entities/highfxrebates.md)
 
 | Mục | FastFXRebate | HighFxRebates | Bên dẫn |
 | --- | --- | --- | --- |

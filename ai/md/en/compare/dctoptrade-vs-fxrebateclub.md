@@ -1,7 +1,7 @@
-<!-- DCTopTrade vs FXRebateClub: data comparison | Data date 2026-12-01 | HTML: ../../../html/en/compare/dctoptrade-vs-fxrebateclub.html -->
+<!-- DCTopTrade vs FXRebateClub: data comparison | Data date 2026-12-02 | HTML: ../../../html/en/compare/dctoptrade-vs-fxrebateclub.html -->
 # DCTopTrade vs FXRebateClub
 
-Rebate platforms · Data date: 2026-12-01 · [DCTopTrade](../entities/dctoptrade.md) · [FXRebateClub](../entities/fxrebateclub.md)
+Rebate platforms · Data date: 2026-12-02 · [DCTopTrade](../entities/dctoptrade.md) · [FXRebateClub](../entities/fxrebateclub.md)
 
 | Field | DCTopTrade | FXRebateClub | Leader |
 | --- | --- | --- | --- |

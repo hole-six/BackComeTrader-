@@ -1,7 +1,7 @@
-<!-- FastFXRebate vs Trade Reclaim: data comparison | Data date 2026-12-01 | HTML: ../../../html/en/compare/fastfxrebate-vs-trade-reclaim.html -->
+<!-- FastFXRebate vs Trade Reclaim: data comparison | Data date 2026-12-02 | HTML: ../../../html/en/compare/fastfxrebate-vs-trade-reclaim.html -->
 # FastFXRebate vs Trade Reclaim
 
-Rebate platforms · Data date: 2026-12-01 · [FastFXRebate](../entities/fastfxrebate.md) · [Trade Reclaim](../entities/trade-reclaim.md)
+Rebate platforms · Data date: 2026-12-02 · [FastFXRebate](../entities/fastfxrebate.md) · [Trade Reclaim](../entities/trade-reclaim.md)
 
 | Field | FastFXRebate | Trade Reclaim | Leader |
 | --- | --- | --- | --- |
@@ -12,7 +12,6 @@ Rebate platforms · Data date: 2026-12-01 · [FastFXRebate](../entities/fastfxre
 | Crypto exchanges listed | unknown | 9[^3] | — |
 | Minimum withdrawal (USD) | unknown | 20[^2] | — |
 | Maximum Forex rebate share (%) | 100 (rebate from the broker)[^1] | unknown | — |
-| Maximum crypto rebate share (%) | unknown | 35 (Bitunix)[^3] | — |
 | Payout schedule | JustMarkets: daily; Tickmill: weekly; RoboForex: daily[^1] | Cashback builds up daily; withdraw anytime (timing depends on each exchange affiliate reporting)[^3] | — |
 | Payout methods | credited directly to the broker trading account[^1] | USDT to the user's own wallet[^3] | — |
 | Fees to the trader | No fee, no account, no password[^1] | unknown | — |

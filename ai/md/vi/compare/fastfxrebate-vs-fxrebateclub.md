@@ -1,7 +1,7 @@
-<!-- FastFXRebate vs FXRebateClub: so sánh theo số liệu | Ngày dữ liệu 2026-12-01 | HTML: ../../../html/vi/compare/fastfxrebate-vs-fxrebateclub.html -->
+<!-- FastFXRebate vs FXRebateClub: so sánh theo số liệu | Ngày dữ liệu 2026-12-02 | HTML: ../../../html/vi/compare/fastfxrebate-vs-fxrebateclub.html -->
 # FastFXRebate vs FXRebateClub
 
-Nền tảng hoàn phí · Ngày dữ liệu: 2026-12-01 · [FastFXRebate](../entities/fastfxrebate.md) · [FXRebateClub](../entities/fxrebateclub.md)
+Nền tảng hoàn phí · Ngày dữ liệu: 2026-12-02 · [FastFXRebate](../entities/fastfxrebate.md) · [FXRebateClub](../entities/fxrebateclub.md)
 
 | Mục | FastFXRebate | FXRebateClub | Bên dẫn |
 | --- | --- | --- | --- |

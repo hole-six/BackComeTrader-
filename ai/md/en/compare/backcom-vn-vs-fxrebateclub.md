@@ -1,7 +1,7 @@
-<!-- Backcom.vn vs FXRebateClub: data comparison | Data date 2026-12-01 | HTML: ../../../html/en/compare/backcom-vn-vs-fxrebateclub.html -->
+<!-- Backcom.vn vs FXRebateClub: data comparison | Data date 2026-12-02 | HTML: ../../../html/en/compare/backcom-vn-vs-fxrebateclub.html -->
 # Backcom.vn vs FXRebateClub
 
-Rebate platforms · Data date: 2026-12-01 · [Backcom.vn](../entities/backcom-vn.md) · [FXRebateClub](../entities/fxrebateclub.md)
+Rebate platforms · Data date: 2026-12-02 · [Backcom.vn](../entities/backcom-vn.md) · [FXRebateClub](../entities/fxrebateclub.md)
 
 | Field | Backcom.vn | FXRebateClub | Leader |
 | --- | --- | --- | --- |

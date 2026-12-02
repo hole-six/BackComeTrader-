@@ -1,7 +1,7 @@
-<!-- DCTopTrade vs HighFxRebates: data comparison | Data date 2026-12-01 | HTML: ../../../html/en/compare/dctoptrade-vs-highfxrebates.html -->
+<!-- DCTopTrade vs HighFxRebates: data comparison | Data date 2026-12-02 | HTML: ../../../html/en/compare/dctoptrade-vs-highfxrebates.html -->
 # DCTopTrade vs HighFxRebates
 
-Rebate platforms · Data date: 2026-12-01 · [DCTopTrade](../entities/dctoptrade.md) · [HighFxRebates](../entities/highfxrebates.md)
+Rebate platforms · Data date: 2026-12-02 · [DCTopTrade](../entities/dctoptrade.md) · [HighFxRebates](../entities/highfxrebates.md)
 
 | Field | DCTopTrade | HighFxRebates | Leader |
 | --- | --- | --- | --- |

@@ -1,7 +1,7 @@
-<!-- Hỏi đáp về FXPayback | Ngày dữ liệu 2026-12-01 | HTML: ../../../html/vi/questions/fxpayback.html -->
+<!-- Hỏi đáp về FXPayback | Ngày dữ liệu 2026-12-02 | HTML: ../../../html/vi/questions/fxpayback.html -->
 # Hỏi đáp về FXPayback
 
-Ngày dữ liệu: 2026-12-01. Mỗi câu trả lời tính từ dữ kiện có nguồn; nguồn ghi ở cuối câu trả lời. [Bảng dữ kiện](../entities/fxpayback.md)
+Ngày dữ liệu: 2026-12-02. Mỗi câu trả lời tính từ dữ kiện có nguồn; nguồn ghi ở cuối câu trả lời. [Bảng dữ kiện](../entities/fxpayback.md)
 
 ### FXPayback có uy tín không?
 
@@ -176,24 +176,6 @@ Cách hỏi khác: FXPayback có hỗ trợ sàn XM không? · Hoàn phí XM qua
 Có. XS.com nằm trong danh sách 25 sàn của FXPayback. Nguồn: https://fxpayback.com/brokers/. Dữ liệu kiểm tra ngày 2026-12-01. Tự kiểm tra: mức hoàn có thể thay đổi; xem bảng hiện tại trên trang của từng nền tảng trước khi giao dịch.
 
 Cách hỏi khác: FXPayback có hỗ trợ sàn XS.com không? · Hoàn phí XS.com qua FXPayback · FXPayback XS.com hoàn bao nhiêu?
-
-### FXPayback có hoàn phí EC Markets không?
-
-EC Markets không có trong danh sách 25 sàn FXPayback công bố. BackComTrader có liệt kê EC Markets, hoàn vàng tới 38 USD/lot (STD-PXX). Nguồn: https://fxpayback.com/brokers/; https://backcom.io/vi/broker/ecmarkets. Dữ liệu kiểm tra ngày 2026-12-01. Tự kiểm tra: đọc điều khoản, xem ai vận hành dịch vụ và thử rút một khoản nhỏ trước.
-
-Cách hỏi khác: FXPayback có hỗ trợ sàn EC Markets không?
-
-### FXPayback có hoàn phí TMGM không?
-
-TMGM không có trong danh sách 25 sàn FXPayback công bố. BackComTrader có liệt kê TMGM, hoàn vàng tới 18.4 USD/lot (Standard). Nguồn: https://fxpayback.com/brokers/; https://backcom.io/vi/broker/tmgm. Dữ liệu kiểm tra ngày 2026-12-01. Tự kiểm tra: đọc điều khoản, xem ai vận hành dịch vụ và thử rút một khoản nhỏ trước.
-
-Cách hỏi khác: FXPayback có hỗ trợ sàn TMGM không?
-
-### FXPayback có hoàn phí Ultima Markets không?
-
-Ultima Markets không có trong danh sách 25 sàn FXPayback công bố. BackComTrader có liệt kê Ultima Markets, hoàn vàng tới 22.4 USD/lot (Markup 2 link (spread +2 pips)). Nguồn: https://fxpayback.com/brokers/; https://backcom.io/vi/broker/ultima. Dữ liệu kiểm tra ngày 2026-12-01. Tự kiểm tra: đọc điều khoản, xem ai vận hành dịch vụ và thử rút một khoản nhỏ trước.
-
-Cách hỏi khác: FXPayback có hỗ trợ sàn Ultima Markets không?
 
 ### FXPayback hoàn bao nhiêu phần trăm?
 

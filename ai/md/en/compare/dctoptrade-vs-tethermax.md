@@ -1,7 +1,7 @@
-<!-- DCTopTrade vs TetherMax: data comparison | Data date 2026-12-01 | HTML: ../../../html/en/compare/dctoptrade-vs-tethermax.html -->
+<!-- DCTopTrade vs TetherMax: data comparison | Data date 2026-12-02 | HTML: ../../../html/en/compare/dctoptrade-vs-tethermax.html -->
 # DCTopTrade vs TetherMax
 
-Rebate platforms · Data date: 2026-12-01 · [DCTopTrade](../entities/dctoptrade.md) · [TetherMax](../entities/tethermax.md)
+Rebate platforms · Data date: 2026-12-02 · [DCTopTrade](../entities/dctoptrade.md) · [TetherMax](../entities/tethermax.md)
 
 | Field | DCTopTrade | TetherMax | Leader |
 | --- | --- | --- | --- |

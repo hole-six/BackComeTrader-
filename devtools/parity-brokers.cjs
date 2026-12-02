@@ -84,6 +84,79 @@ Object.assign(LINKS, exnessOwn(LINKS));
     }
   }
 })();
+// Supported brokers (docs/DECISIONS.md "Supported brokers", owner 2026-12-02; switch: src/config/brokers.mjs SUPPORTED):
+// only Exness, XM and Vantage are offered. Pages of hidden brokers and every exchange page are not built, so their vectors
+// and page checks are skipped (printed as SKIP, not counted). The hub and compare vectors keep their flows, limited to the
+// supported rows: expected row lists, counts, group labels and the monthly-calculator bars are re-derived from brokers.json
+// for the supported rows; steps that click a hidden broker's row, or a quick-pick button the hub no longer shows (a pick
+// with a single broker becomes a link), are dropped; the selection fields (selected / disabled / compare bar / cards) are
+// re-derived by replaying the documented hub state machine (max 3 selected, others disabled at 3, pick = its brokers + open).
+const SUPB = require('../src/config/brokers.mjs');
+const pageHidden = (u) => SUPB.isHiddenPath(u);
+const skipped = [];
+const skip = (id, why) => { skipped.push(id); console.log(`SKIP  ${id}  (${why || 'page not built: docs/DECISIONS.md "Supported brokers"'})`); };
+(function supportedOverlay() {
+  const HL = {
+    vi: { picked: 'Đã chọn', compare: 'So Sánh ({n})', hide: 'Ẩn So Sánh', clear: 'Bỏ Chọn', pick: (n) => `So Sánh ${n} Sàn` },
+    en: { picked: 'Selected', compare: 'Compare ({n})', hide: 'Hide Comparison', clear: 'Clear', pick: (n) => `Compare ${n} Brokers` },
+  };
+  for (const v of TV) {
+    if (v.feature === 'FxTable hub' && !pageHidden(v.page)) {
+      const lang = v.page.split('/')[1], L = HL[lang];
+      const all = DATA.pages[v.page].islands.FxTable[0].rows;
+      const keep = all.filter((r) => SUPB.isSupported(r.slug));
+      if (keep.length === all.length) continue;
+      const names = new Set(keep.map((r) => r.name)), row = (n) => all.find((r) => r.name === n), N = keep.length;
+      const [pinL, restL] = v.initial.groupLabels;
+      // the hub's quick-pick buttons, computed over a row set: most licences, highest standard-spread gold rebate
+      const lics = (rs) => { const m = Math.max(...rs.map((r) => (r.lic || []).length)); return rs.filter((r) => (r.lic || []).length === m); };
+      const gN = (r) => { const g = r.goldN === undefined ? r.gold : r.goldN; return g && g !== 'unknown' ? g.amount : -1; };
+      const golds = (rs) => { const m = Math.max(...rs.map(gN)); return rs.filter((r) => gN(r) === m); };
+      const oldPick = (label) => { const n = Number((label.match(/\d+/) || [])[0]); return lics(all).length === n ? lics(keep) : golds(keep); };
+      let sel = [], open = false;
+      const order = (list) => keep.filter((r) => list.includes(r.name)).map((r) => r.name);
+      const fix = (e) => {
+        if (Array.isArray(e.rows)) e.rows = e.rows.filter((n) => names.has(n));
+        if (typeof e.count === 'string') e.count = e.count.replace(/^\d+ (\/|of) \d+/, (m, sep) => `${e.rows.length} ${sep} ${N}`);
+        if (Array.isArray(e.groupLabels) && e.groupLabels.length) e.groupLabels = [e.rows.some((n) => row(n).partner) && pinL, e.rows.some((n) => !row(n).partner) && restL].filter(Boolean);
+        if (e.fxCalc && Array.isArray(e.fxCalc.rows)) {
+          const rs = e.fxCalc.rows.filter((r) => keep.some((k) => r.text.startsWith(`${k.name} `)));
+          const amt = (r) => { const m = r.text.match(/\$([\d,.]+)\//); return m ? Number(m[1].replace(/,/g, '')) : null; };
+          const c = (rs[0] && amt(rs[0])) || 1;
+          e.fxCalc.rows = rs.map((r, i) => ({ ...r, bar: amt(r) == null ? '0%' : `${Math.max(2, Math.round(amt(r) / c * 100))}%`, top: i === 0 }));
+        }
+        if ('selected' in e) e.selected = (e.rows || []).filter((n) => sel.includes(n));
+        if ('disabled' in e) e.disabled = sel.length >= 3 ? (e.rows || []).filter((n) => !sel.includes(n)) : [];
+        if ('cmpbar' in e) e.cmpbar = sel.length ? `${L.picked}: ${order(sel).join(', ')} ${open ? L.hide : L.compare.replace('{n}', sel.length)} ${L.clear}` : null;
+        if ('cmpCards' in e) e.cmpCards = open && sel.length ? sel.length : 0;
+      };
+      fix(v.initial);
+      const steps = [];
+      for (const st of v.steps) {
+        const s = st.input;
+        if (s.select && !names.has(s.select)) continue; // that row is not on the page
+        if (s.pick) { const list = oldPick(s.pick); if (list.length < 2) continue; s.pick = L.pick(list.length); sel = list.slice(0, 3).map((r) => r.name); open = true; }
+        if (s.select) { sel = sel.includes(s.select) ? sel.filter((x) => x !== s.select) : sel.length >= 3 ? sel : [...sel, s.select]; if (!sel.length) open = false; }
+        if (s.openCompare) open = sel.length ? !open : false;
+        if (s.clear) { sel = []; open = false; }
+        fix(st.expected);
+        steps.push(st);
+      }
+      v.steps = steps;
+    }
+    if (v.feature === 'compare page table sort' && !pageHidden(v.page)) {
+      const P = DATA.pages[v.page].islands.SortTable.find((x) => x.rows);
+      const keep = P.rows.filter((r) => SUPB.isSupported(String(r.id).split('/').pop()));
+      if (keep.length === P.rows.length) continue;
+      const names = new Set(keep.map((r) => r.name));
+      const cnt = new RegExp(`\\b${P.rows.length} (sàn|forex brokers)`);
+      for (const e of [v.initial, ...v.steps.map((s) => s.expected)]) {
+        if (Array.isArray(e.rows)) e.rows = e.rows.filter((n) => names.has(n));
+        if (typeof e.caption === 'string') e.caption = e.caption.replace(cnt, (m, w) => `${keep.length} ${w}`);
+      }
+    }
+  }
+})();
 const JS = fs.readFileSync(path.join(ROOT, 'assets/js/pages/brokers.js'), 'utf8');
 const T = 8000;
 
@@ -365,8 +438,9 @@ function pureFns() {
 }
 
 // ---------------------------------------------------------------- page lists
-const FX_PAGES = Object.keys(DATA.pages).filter((u) => DATA.pages[u].kind === 'forex');
-const CX_PAGES = Object.keys(DATA.pages).filter((u) => DATA.pages[u].kind === 'crypto');
+// only pages that are built while the supported-brokers switch hides the others (docs/DECISIONS.md "Supported brokers" 2026-12-02)
+const FX_PAGES = Object.keys(DATA.pages).filter((u) => DATA.pages[u].kind === 'forex' && !pageHidden(u));
+const CX_PAGES = Object.keys(DATA.pages).filter((u) => DATA.pages[u].kind === 'crypto' && !pageHidden(u));
 const DETAIL = [...FX_PAGES, ...CX_PAGES];
 const SECTIONS = {
   '/vi/broker/exness': 'huong-dan hoan-phi tinh-hoan-phi tong-quan reviews dieu-kien tai-khoan dang-ky faq chi-tiet bat-dau san-khac ve-bai-danh-gia',
@@ -377,6 +451,7 @@ const SECTIONS = {
   '/en/exchange/okx': 'how-to existing-account notes calculator payout how-it-works overview guide others faq reviews about',
   '/en/exchange/binance': 'how-to existing-account calculator payout overview others faq reviews about',
 };
+for (const u of Object.keys(SECTIONS)) if (pageHidden(u)) delete SECTIONS[u]; // not built (supported brokers)
 
 // ---------------------------------------------------------------- main
 (async () => {
@@ -390,6 +465,7 @@ const SECTIONS = {
     for (const v of TV.filter((x) => x.kind === 'ui-flow' && /RebateCalc|hub|CxCalc|compare page/.test(x.feature))) {
       const id = `${v.obligation} ${v.id} ${v.feature} ${v.page}`;
       if (!want(v.id) && !want(v.obligation.split(',')[0])) continue;
+      if (pageHidden(v.page)) { skip(id); continue; }
       const fn = v.feature === 'forex RebateCalc' ? runFxVector : v.feature === 'crypto RebateCalc' ? runCxVector : v.feature.startsWith('CxCalc') ? runCxCalcVector : /hub/.test(v.feature) ? runHubVector : runCmpVector;
       const fails = await fn(page, v).catch((e) => ['ERR ' + e.message.split('\n')[0]]);
       rec(id, !fails.length, fails.length ? `${fails.length} diffs: ${fails.slice(0, 3).join(' || ')}` : `${(v.steps || []).length} steps`);
@@ -454,9 +530,10 @@ const SECTIONS = {
       const ex = r0.rows.find((r) => r.name === 'Exness');
       const okEx = ex.cta === LINKS.hub['vi:exness'].go.url && ex.existing === '/vi/broker/exness#da-co-tai-khoan';
       await page.locator('.bkh-bar .bkh-toggle').click(); await settle(page, 150);
+      const vtOn = SUPB.isSupported('vtmarkets'); // hidden broker: its row is not on the hub (docs/DECISIONS.md "Supported brokers" 2026-12-02)
       const vt = (await hubRead(page)).rows.find((r) => r.name === 'VTMarkets');
       const vtg = await page.evaluate(() => [...document.querySelectorAll('li.bkh-row')].find((li) => /VTMarkets/.test(li.innerText))?.querySelector('[data-a=gold]')?.innerText.replace(/\s+/g, ' ').trim());
-      const okVt = vt.cta === '/vi/broker/vtmarkets#chon-link' && /Chưa xác nhận/.test(vtg || '');
+      const okVt = vtOn ? !!vt && vt.cta === '/vi/broker/vtmarkets#chon-link' && /Chưa xác nhận/.test(vtg || '') : !vt;
       await page.locator('.bkh-bar .bkh-toggle').click(); await settle(page, 150);
       const code = page.locator('li.bkh-row .bkh-code').first();
       await code.click(); await settle(page, 200);
@@ -471,7 +548,8 @@ const SECTIONS = {
     }
 
     // ---- BRK-02 VI exchange routes
-    if (want('BRK-02')) {
+    if (want('BRK-02') && pageHidden('/vi/exchange')) skip('BRK-02 /vi/exchange + /vi/exchange/<slug>');
+    else if (want('BRK-02')) {
       await open(page, '/vi/exchange');
       const vi = await page.evaluate(() => ({ title: document.title, robots: document.querySelector('meta[name=robots]')?.content }));
       await page.goto(BASE + '/vi/exchange/okx', { waitUntil: 'load' }); await settle(page, 500);
@@ -536,9 +614,9 @@ const SECTIONS = {
         const m = await page.evaluate((list) => list.split(' ').filter((id) => !document.getElementById(id)), ids);
         if (m.length) missing.push(`${u}: ${m.join(',')}`);
       }
-      const vt = await (async () => { await open(page, '/vi/broker/vtmarkets', 'main'); return page.evaluate(() => ({ faq: !!document.getElementById('faq'), more: !!document.querySelector('.bk2-more'), slider: !!document.querySelector('[data-slider]'), copies: document.querySelectorAll('.bk2 [data-copy]').length })); })();
+      const vt = pageHidden('/vi/broker/vtmarkets') ? null : await (async () => { await open(page, '/vi/broker/vtmarkets', 'main'); return page.evaluate(() => ({ faq: !!document.getElementById('faq'), more: !!document.querySelector('.bk2-more'), slider: !!document.querySelector('[data-slider]'), copies: document.querySelectorAll('.bk2 [data-copy]').length })); })();
       rec('BRK-45 template sections per page type', !missing.length, missing.join(' | '));
-      rec('BRK-45 VTMarkets: no faq/carousel/read-more', !vt.faq && !vt.more && !vt.slider, J(vt));
+      if (!vt) skip('BRK-45 VTMarkets: no faq/carousel/read-more'); else rec('BRK-45 VTMarkets: no faq/carousel/read-more', !vt.faq && !vt.more && !vt.slider, J(vt));
       const noMbar = [];
       for (const u of DETAIL) { await page.goto(BASE + u, { waitUntil: 'domcontentloaded' }); if (!(await page.evaluate(() => !!document.getElementById('bk2-mbar') && !!document.querySelector('[data-read-pct]')))) noMbar.push(u); }
       rec('BRK-45 every detail page has #bk2-mbar + reading progress (29 pages)', !noMbar.length, noMbar.join(', '));
@@ -568,7 +646,7 @@ const SECTIONS = {
       await open(mp, '/vi/so-sanh-hoan-phi-cac-san', 'section.bct-tool table');
       const cmp = await mp.evaluate(() => { const t = document.querySelector('section.bct-tool table'); const ths = [...t.querySelectorAll('thead th')]; return { minW: getComputedStyle(t).minWidth, hidden: ths.filter((th) => getComputedStyle(th).display === 'none').map((th) => th.innerText.trim()), scroller: getComputedStyle(t.parentElement).overflowX, docW: document.documentElement.scrollWidth }; });
       const overflow = [];
-      for (const u of ['/en/exchange', '/en/broker/xm', '/en/exchange/okx', '/en/so-sanh-hoan-phi-cac-san']) { await mp.goto(BASE + u, { waitUntil: 'domcontentloaded' }); await settle(mp, 300); const w = await mp.evaluate(() => document.documentElement.scrollWidth); if (w > 390) overflow.push(`${u}:${w}`); }
+      for (const u of ['/en/exchange', '/en/broker/xm', '/en/exchange/okx', '/en/so-sanh-hoan-phi-cac-san'].filter((x) => !pageHidden(x))) { await mp.goto(BASE + u, { waitUntil: 'domcontentloaded' }); await settle(mp, 300); const w = await mp.evaluate(() => document.documentElement.scrollWidth); if (w > 390) overflow.push(`${u}:${w}`); }
       await mctx.close();
       rec('BRK-95 TV-030 calculator single column at 390 + no horizontal scroll', calc.cols === 1 && docW[0] <= docW[1], J({ calc, docW }));
       rec('BRK-95 TV-030 hub .bkh-head hidden at 390, row labels shown', hub.headDisplay === 'none' && hub.rowLabelDisplay === 'block' && hub.docW <= 390, J(hub));
@@ -740,7 +818,9 @@ const SECTIONS = {
       await page.reload({ waitUntil: 'domcontentloaded' }); await settle(page, 300);
       const r = hubPickOut(await hubRead(page));
       const ALLOWED = /^(bc-theme|bc_disc_v1|bc_riskbar_v1|bc_turbo_bar_until|bc_rate_.*|bc_voter)$/;
-      rec('BRK-90 hub state not persisted: URL unchanged, no new storage keys, reload = defaults', url1 === BASE + '/vi/broker' && J(keys0) === J(keys1) && keys1.every((k) => ALLOWED.test(k)) && r.count === '10 / 10 sàn' && J(r.pressed) === J([['Đối tác ưu tiên'], []]), J({ url1, keys0, keys1, count: r.count, pressed: r.pressed }));
+      // default count = every supported row (was '10 / 10 sàn'; docs/DECISIONS.md "Supported brokers" 2026-12-02)
+      const HUB_COUNT_VI = ((n) => n + ' / ' + n + ' sàn')(DATA.pages['/vi/broker'].islands.FxTable[0].rows.filter((x) => SUPB.isSupported(x.slug)).length);
+      rec('BRK-90 hub state not persisted: URL unchanged, no new storage keys, reload = defaults', url1 === BASE + '/vi/broker' && J(keys0) === J(keys1) && keys1.every((k) => ALLOWED.test(k)) && r.count === HUB_COUNT_VI && J(r.pressed) === J([['Đối tác ưu tiên'], []]), J({ url1, keys0, keys1, count: r.count, pressed: r.pressed }));
       await open(page, '/vi/broker/exness', '.bk4-calc');
       await page.locator('.bk4-calc .bk4-chip-btn').filter({ hasText: /^200 / }).first().click();
       await page.reload({ waitUntil: 'domcontentloaded' }); await settle(page, 300);
@@ -755,7 +835,7 @@ const SECTIONS = {
       const bad = { selfScore: [], brand: [], rating: [], graph: [], type: [], offer: [], hreflang: [], recip: [], desc: [], skip: [], faq: [], canon: [] };
       const file = (u) => fs.readFileSync(path.join(ROOT, 'dist', u, 'index.html'), 'utf8');
       const hrefl = {};
-      for (const u of Object.keys(DATA.pages)) {
+      for (const u of Object.keys(DATA.pages).filter((x) => !pageHidden(x))) {
         const h = file(u);
         const lds = [...h.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => m[1]);
         let g = []; try { g = JSON.parse(lds[0] || '{}')['@graph'] || []; } catch (e) { g = [{ '@type': 'PARSE-ERROR' }]; }
@@ -802,6 +882,7 @@ const SECTIONS = {
     await browser.close();
   }
   const fail = results.filter((r) => !r.pass);
+  if (skipped.length) console.log(`${skipped.length} skipped (hidden by the supported-brokers switch)`);
   console.log(`\n${results.length - fail.length}/${results.length} obligations pass${fail.length ? '; failing: ' + fail.map((f) => f.id.split(' ')[0] + (f.id.split(' ')[1] && /^TV/.test(f.id.split(' ')[1]) ? '/' + f.id.split(' ')[1] : '')).join(', ') : ''}`);
   process.exit(fail.length ? 1 : 0);
 })();

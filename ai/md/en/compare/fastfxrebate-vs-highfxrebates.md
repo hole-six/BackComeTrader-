@@ -1,7 +1,7 @@
-<!-- FastFXRebate vs HighFxRebates: data comparison | Data date 2026-12-01 | HTML: ../../../html/en/compare/fastfxrebate-vs-highfxrebates.html -->
+<!-- FastFXRebate vs HighFxRebates: data comparison | Data date 2026-12-02 | HTML: ../../../html/en/compare/fastfxrebate-vs-highfxrebates.html -->
 # FastFXRebate vs HighFxRebates
 
-Rebate platforms · Data date: 2026-12-01 · [FastFXRebate](../entities/fastfxrebate.md) · [HighFxRebates](../entities/highfxrebates.md)
+Rebate platforms · Data date: 2026-12-02 · [FastFXRebate](../entities/fastfxrebate.md) · [HighFxRebates](../entities/highfxrebates.md)
 
 | Field | FastFXRebate | HighFxRebates | Leader |
 | --- | --- | --- | --- |

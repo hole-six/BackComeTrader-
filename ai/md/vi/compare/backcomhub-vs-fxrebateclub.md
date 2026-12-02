@@ -1,7 +1,7 @@
-<!-- Backcomhub vs FXRebateClub: so sánh theo số liệu | Ngày dữ liệu 2026-12-01 | HTML: ../../../html/vi/compare/backcomhub-vs-fxrebateclub.html -->
+<!-- Backcomhub vs FXRebateClub: so sánh theo số liệu | Ngày dữ liệu 2026-12-02 | HTML: ../../../html/vi/compare/backcomhub-vs-fxrebateclub.html -->
 # Backcomhub vs FXRebateClub
 
-Nền tảng hoàn phí · Ngày dữ liệu: 2026-12-01 · [Backcomhub](../entities/backcomhub.md) · [FXRebateClub](../entities/fxrebateclub.md)
+Nền tảng hoàn phí · Ngày dữ liệu: 2026-12-02 · [Backcomhub](../entities/backcomhub.md) · [FXRebateClub](../entities/fxrebateclub.md)
 
 | Mục | Backcomhub | FXRebateClub | Bên dẫn |
 | --- | --- | --- | --- |
@@ -33,7 +33,7 @@ Cách hỏi khác: Backcomhub hay FXRebateClub uy tín hơn? · Backcomhub hay F
 
 ### Backcomhub và FXRebateClub hỗ trợ sàn nào?
 
-Số sàn Forex liệt kê: Backcomhub 6, FXRebateClub 26; FXRebateClub nhiều hơn. Sàn cả hai cùng có: XM, Vantage, HFM. Nguồn: https://backcomhub.io/; https://fxrebateclub.com/. Dữ liệu kiểm tra ngày 2026-12-01. Tự kiểm tra: đọc điều khoản, xem ai vận hành dịch vụ và thử rút một khoản nhỏ trước.
+Số sàn Forex liệt kê: Backcomhub 6, FXRebateClub 26; FXRebateClub nhiều hơn. Sàn cả hai cùng có: XM, Vantage. Nguồn: https://backcomhub.io/; https://fxrebateclub.com/. Dữ liệu kiểm tra ngày 2026-12-01. Tự kiểm tra: đọc điều khoản, xem ai vận hành dịch vụ và thử rút một khoản nhỏ trước.
 
 Cách hỏi khác: Backcomhub hay FXRebateClub nhiều sàn hơn? · FXRebateClub và Backcomhub hỗ trợ sàn nào? · FXRebateClub hay Backcomhub nhiều sàn hơn?
 

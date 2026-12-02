@@ -1,7 +1,7 @@
-<!-- Backcomhub vs DCTopTrade: data comparison | Data date 2026-12-01 | HTML: ../../../html/en/compare/backcomhub-vs-dctoptrade.html -->
+<!-- Backcomhub vs DCTopTrade: data comparison | Data date 2026-12-02 | HTML: ../../../html/en/compare/backcomhub-vs-dctoptrade.html -->
 # Backcomhub vs DCTopTrade
 
-Rebate platforms · Data date: 2026-12-01 · [Backcomhub](../entities/backcomhub.md) · [DCTopTrade](../entities/dctoptrade.md)
+Rebate platforms · Data date: 2026-12-02 · [Backcomhub](../entities/backcomhub.md) · [DCTopTrade](../entities/dctoptrade.md)
 
 | Field | Backcomhub | DCTopTrade | Leader |
 | --- | --- | --- | --- |
@@ -10,7 +10,6 @@ Rebate platforms · Data date: 2026-12-01 · [Backcomhub](../entities/backcomhub
 | Forex brokers listed | 6[^2] | 5[^6] | Backcomhub (more) |
 | Crypto exchanges listed | 6[^2] | unknown | — |
 | Maximum Forex rebate share (%) | 100 (Exness)[^4] | 100 (IB commission)[^6] | — |
-| Maximum crypto rebate share (%) | 50 (Bybit)[^2] | unknown | — |
 | Payout schedule | Exness: daily at 12:00; all: site states automatic payment every day[^4][^1] | Most brokers in the table settle daily by lots traded; cycle differs by broker[^6] | — |
 | Payout methods | Exness internal wallet; Vietnamese bank account[^4] | unknown | — |
 | Site languages | 1 (vi)[^2] | 2 (vi, en)[^6] | DCTopTrade (more) |

@@ -1,8 +1,9 @@
 // Shared helpers for T1 (home + static pages). Not a page module: default export returns no pages.
 import { readFileSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
-import { BRAND, brandHtml, brandText } from '../../config/brand.mjs';
-export { BRAND, brandHtml, brandText };
+import { BRAND, brandHtml, brandText, SOCIAL, SOCIALS, socialFor } from '../../config/brand.mjs';
+import { SUPPORTED, VENUES, isSupported, venueOf, isHiddenHref, isHiddenPath, kindSupported } from '../../config/brokers.mjs';
+export { BRAND, brandHtml, brandText, SOCIAL, SOCIALS, SUPPORTED, VENUES, isSupported, venueOf, isHiddenHref, isHiddenPath, kindSupported };
 
 export default async () => [];
 
@@ -51,11 +52,13 @@ export function data(ctx, lang, name) {
 // ---- partner count, computed from src/data/brokers.json (docs/DECISIONS.md: 19 = 10 forex brokers + 9 crypto exchanges).
 // The source copy mixes 10+ / 15+ / 19+; every partner-count phrase is rewritten from data at build time. Phrases that are
 // explicitly about forex brokers ("10+ Sàn Forex") get the forex count, every other partner phrase gets the total.
+// Supported brokers (docs/DECISIONS.md "Supported brokers", 2026-12-02): only the venues in src/config/brokers.mjs SUPPORTED
+// are counted and listed, and the count is exact ("3 sàn đối tác", not "3+").
 let COUNTS = null;
 export function partnerCounts(ctx) {
   if (COUNTS) return COUNTS;
   const b = JSON.parse(readFileSync(join(ctx.root, 'src/data/brokers.json'), 'utf8')).brokers || {};
-  const list = Object.values(b);
+  const list = Object.values(b).filter((x) => isSupported(x.slug));
   const forex = list.filter((x) => x.kind === 'forex').length;
   const crypto = list.filter((x) => x.kind === 'crypto').length;
   COUNTS = { forex, crypto, total: forex + crypto, list };
@@ -75,14 +78,109 @@ export function countText(str, ctx) {
   if (typeof str !== 'string' || !/(?:10|15|19)\+/.test(str)) return str;
   const { forex, total } = partnerCounts(ctx);
   // "10+ Sàn Forex" (forex only) -> forex count; "... forex brokers and crypto exchanges" and every other phrase -> total
-  return str.replace(COUNT_RE, (m, fx) => `${fx && !/\s(?:and|&|và)$/.test(fx) ? forex : total}+`);
+  return str.replace(COUNT_RE, (m, fx) => `${fx && !/\s(?:and|&|và)$/.test(fx) ? forex : total}`);
 }
 export function withCounts(v, ctx) {
-  if (typeof v === 'string') return countText(v, ctx);
+  if (typeof v === 'string') return supportedText(countText(v, ctx));
   if (Array.isArray(v)) return v.map((x) => withCounts(x, ctx));
   if (v && typeof v === 'object') { const o = {}; for (const [k, x] of Object.entries(v)) o[k] = withCounts(x, ctx); return o; }
   return v;
 }
+// ---- Supported brokers in captured copy (docs/DECISIONS.md "Supported brokers", 2026-12-02; switch src/config/brokers.mjs).
+// Runs over every string read from src/data/{lang}/static (data() -> withCounts), so it is reversible with SUPPORTED:
+//  - <option> of a hidden venue (signup selects) and the <optgroup> it leaves empty are dropped;
+//  - an innermost <li> that only names / shows the logo of a hidden venue, or links to a hidden page / partner link, is dropped;
+//  - a <figure> whose image is about hidden venues only (the crypto VIP bonus table) is dropped;
+//  - lists of venue names in copy keep only the supported ones ("Exness, XM, Vantage và HFM" -> "Exness, XM và Vantage");
+//  - while no exchange is supported, phrases that offer crypto rebates become forex-only.
+const VENUE_WORDS = ['Exness', 'XM', 'Vantage', 'HFM', 'HF Markets', 'HotForex', 'EC Markets', 'ECMarkets', 'IC Markets', 'VT Markets', 'VTMarkets',
+  'Ultima Markets', 'Ultima', 'Tickmill', 'TMGM', 'OKX', 'Bybit', 'BingX', 'Binance', 'Bitget', 'MEXC', 'Gate.io', 'KuCoin', 'Kucoin', 'Bitunix'];
+const NAME = `(?:${[...VENUE_WORDS].sort((a, b) => b.length - a.length).map((w) => w.replace(/\./g, '\\.')).join('|')})(?: \\((?:HotForex|HF Markets)\\))?`;
+const SEP = '(?:, (?:and |và )?| và | and | & )';
+const TAIL = '(?:…|\\.\\.\\.|,? (?:và (?:nhiều|các) (?:sàn|đối tác)[^.:<;)—]*|and (?:other|many)[^.:<;)—]*))?';
+const LIST_RE = new RegExp(`(?<![\\w/.-])${NAME}(?:${SEP}${NAME})+${TAIL}(?![\\w-])`, 'g');
+const venueName = (s) => venueOf(String(s).replace(/\s*\(.*\)\s*$/, '').trim());
+export const hiddenVenue = (s) => { const v = venueName(s); return !!v && !isSupported(v); };
+export const supportedNames = () => SUPPORTED.map((s) => VENUES[s].name);
+export const joinNames = (names, lang) => (names.length < 2 ? names.join('') : `${names.slice(0, -1).join(', ')}${lang === 'en' ? ' and ' : ' và '}${names[names.length - 1]}`);
+const txtOf = (h) => String(h).replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
+const VI_CHARS = /[ăâđêôơưạảấầẩẫậắằẳẵặẹẻẽếềểễệỉịọỏốồổỗộớờởỡợụủứừửữựỳỵỷỹ]/i;
+function cleanLists(str) {
+  return str.replace(LIST_RE, (m, off, all) => {
+    const names = m.match(new RegExp(NAME, 'g')) || [];
+    if (!names.some(hiddenVenue)) return m;
+    const keep = [...new Set(names.filter((n) => !hiddenVenue(n)).map((n) => VENUES[venueName(n)].name))];
+    if (!keep.length) return m; // nothing left to list: the figure / li / FAQ rules handle those
+    const lang = / và /.test(m) || VI_CHARS.test(all.slice(Math.max(0, off - 80), off)) ? 'vi' : 'en';
+    return joinNames(keep, lang) + (/(?:…|\.\.\.)$/.test(m) ? ',' : '');
+  });
+}
+const CRYPTO_PHRASES = [
+  [/partner brokers and exchanges/g, 'partner brokers'], [/(forex|Forex) brokers (?:and|&amp;|&) crypto exchanges/g, '$1 brokers'],
+  [/top Crypto &(?:amp;)? Forex brokers/g, 'top Forex brokers'], [/every exchange you use/g, 'every broker you use'],
+  [/Forex &(?:amp;)? Crypto Rebates/g, 'Forex Rebates'], [/\((?:crypto or forex|crypto \/ forex)\)/g, '(forex)'],
+  [/rebate bot for crypto exchanges, /g, 'rebate bot, '], [/\b(\d+) Exchanges\b/g, '$1 Brokers'], [/\bSupported Exchanges\b/g, 'Supported Brokers'], [/\bAll Exchanges\b/g, 'All Brokers'],
+];
+export function supportedText(str) {
+  if (typeof str !== 'string' || !str) return str;
+  let s = str;
+  if (/<option\b/.test(s)) {
+    s = s.replace(/<option\b[^>]*\bvalue="([^"]*)"[^>]*>[\s\S]*?<\/option>/g, (m, v) => (hiddenVenue(v) ? '' : m))
+      .replace(/<optgroup\b[^>]*>\s*<\/optgroup>/g, '');
+  }
+  if (/<figure\b/.test(s)) {
+    s = s.replace(/<figure\b[^>]*>(?:(?!<\/figure>)[\s\S])*?<img\b[^>]*\balt="([^"]*)"[^>]*>(?:(?!<\/figure>)[\s\S])*?<\/figure>/g, (m, alt) => {
+      const names = alt.match(new RegExp(NAME, 'g')) || [];
+      return names.length && names.every(hiddenVenue) ? '' : m;
+    });
+  }
+  s = cleanLists(s);
+  if (/<li\b/.test(s)) {
+    s = s.replace(/<li\b[^>]*>((?:(?!<li\b|<\/li>)[\s\S])*)<\/li>/g, (m, inner) => {
+      const t = txtOf(inner);
+      if (t && hiddenVenue(t)) return '';                                                        // <li>HFM (HotForex)</li>
+      const alt = /^\s*<img\b[^>]*\balt="([^"]*)"[^>]*>\s*$/.exec(inner);
+      if (alt && hiddenVenue(alt[1])) return '';                                                 // logo strip
+      for (const a of inner.matchAll(/<a\b[^>]*\bhref="([^"]*)"/g)) if (isHiddenHref(a[1])) return ''; // card to a hidden page / partner link
+      return m;
+    });
+  }
+  if (!kindSupported('crypto')) for (const [a, b] of CRYPTO_PHRASES) s = s.replace(a, b);
+  return s.replace(OLD_TG_HANDLES, '@backcomtradervn'); // retired Telegram handles shown as text (docs/DECISIONS.md "Telegram")
+}
+
+// ---- Socials (docs/DECISIONS.md "Socials", 2026-12-02; src/config/brand.mjs SOCIALS). For the captured static pages:
+// old backcom.io x / instagram cards and icons are dropped (no new account: the slot is hidden), old facebook /
+// youtube / tiktok cards point to our accounts (creators' TikTok channels are hidden) and show our handle, cards that now point to the same account are deduplicated, and
+// the retired Telegram handles shown as text read @backcomtradervn (the channel every Telegram link already opens).
+const OLD_TG_HANDLES = /@(?:TM_Backcom|BackcomTradingClub|BackcomGlobal)\b/g;
+export function socialsStatic(html) {
+  const firstHref = (h) => (/<a\b[^>]*\bhref="([^"]*)"/.exec(h) || [])[1];
+  const s = String(html).replace(/<ul\b[^>]*>((?:(?!<ul\b|<\/ul>)[\s\S])*)<\/ul>/g, (ul, inner) => {
+    const seen = new Set();
+    const out = inner.replace(/<li\b[^>]*>((?:(?!<li\b|<\/li>)[\s\S])*)<\/li>/g, (li, body) => {
+      const href = firstHref(body);
+      if (!href) return li;
+      // TikTok: only our account (SOCIAL.tiktok, or backcom.io's old handle rewritten to it); creators' channels are hidden
+      if (/^https?:\/\/(?:www\.)?tiktok\.com\//i.test(href) && href !== SOCIAL.tiktok && !socialFor(href)) return '';
+      const to = socialFor(href);
+      if (to === null) return '';
+      let res = li;
+      if (to) {
+        res = li.split(`href="${href}"`).join(`href="${to}"`)
+          .replace(/>@backcom\.io</g, to === SOCIAL.tiktok ? '>@backcomtrader.vn<' : '>@backcomtradervn<')
+          .replace(/>@backcom(?:io|vn|global|vietnam)</g, '>@backcomtradervn<')
+          .replace(/>(YouTube|TikTok) Backcom\.io</g, '>$1 BackComTrader<').replace(/>backcom\.io</g, '>BackComTrader<');
+      }
+      const key = firstHref(res);
+      if (key !== SOCIAL.telegram && SOCIALS.some((so) => so.href === key)) { if (seen.has(key)) return ''; seen.add(key); }
+      return res;
+    });
+    return ul.replace(inner, () => out);
+  });
+  return s.replace(OLD_TG_HANDLES, '@backcomtradervn');
+}
+
 export function meta(ctx, lang, key) {
   const m = data(ctx, lang, 'meta') || {};
   return m[key] || { title: BRAND.name, description: '' };

@@ -1,7 +1,7 @@
-<!-- HighFxRebates vs Trade Reclaim: data comparison | Data date 2026-12-01 | HTML: ../../../html/en/compare/highfxrebates-vs-trade-reclaim.html -->
+<!-- HighFxRebates vs Trade Reclaim: data comparison | Data date 2026-12-02 | HTML: ../../../html/en/compare/highfxrebates-vs-trade-reclaim.html -->
 # HighFxRebates vs Trade Reclaim
 
-Rebate platforms · Data date: 2026-12-01 · [HighFxRebates](../entities/highfxrebates.md) · [Trade Reclaim](../entities/trade-reclaim.md)
+Rebate platforms · Data date: 2026-12-02 · [HighFxRebates](../entities/highfxrebates.md) · [Trade Reclaim](../entities/trade-reclaim.md)
 
 | Field | HighFxRebates | Trade Reclaim | Leader |
 | --- | --- | --- | --- |
@@ -13,7 +13,6 @@ Rebate platforms · Data date: 2026-12-01 · [HighFxRebates](../entities/highfxr
 | Crypto exchanges listed | 12[^4] | 9[^5] | HighFxRebates (more) |
 | Minimum withdrawal (USD) | unknown | 20[^3] | — |
 | Maximum Forex rebate share (%) | 90 (paid broker commission)[^6] | unknown | — |
-| Maximum crypto rebate share (%) | unknown | 35 (Bitunix)[^5] | — |
 | Payout schedule | Depends on the broker/exchange: "direct" option pays to the trading account; "HFR" option credits the HFR account daily, weekly or monthly. Withdrawal requests processed within 1-2 working days[^1] | Cashback builds up daily; withdraw anytime (timing depends on each exchange affiliate reporting)[^5] | — |
 | Payout methods | direct to trading account (direct option); USDT; Bitcoin; USDT and Bitcoin payments appear in the public latest-withdrawals list[^1][^6] | USDT to the user's own wallet[^5] | — |
 | Fees to the trader | No fees to participate[^1] | unknown | — |

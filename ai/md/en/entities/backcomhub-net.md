@@ -1,9 +1,9 @@
-<!-- BackcomHub (backcomhub.net): sourced facts | Data date 2026-12-01 | HTML: ../../../html/en/entities/backcomhub-net.html -->
+<!-- BackcomHub (backcomhub.net): sourced facts | Data date 2026-12-02 | HTML: ../../../html/en/entities/backcomhub-net.html -->
 # BackcomHub (backcomhub.net)
 
 BackcomHub (backcomhub.net) is a Forex rebate site for Vietnamese traders, separate from backcomhub.io. It lists rebates at 5 Forex brokers, paid daily, and states it has no crypto exchange rebate program.
 
-Rebate platforms · Official website: [https://backcomhub.net](https://backcomhub.net) · Data date: 2026-12-01
+Rebate platforms · Official website: [https://backcomhub.net](https://backcomhub.net) · Data date: 2026-12-02
 
 ## Key facts
 
@@ -78,26 +78,6 @@ Yes. IC Markets is in BackcomHub (backcomhub.net)'s list of 5 brokers. Gold XAUU
 
 Yes. VT Markets is in BackcomHub (backcomhub.net)'s list of 5 brokers. Gold XAUUSD rebate: not specified 12.8 USD/lot; EURUSD: all account types 9.3 USD/lot. Source: https://backcomhub.net/vi/. Data checked 2026-12-01. Verify yourself: rates change; check each platform's current rate table before trading.
 
-### Does BackcomHub (backcomhub.net) support EC Markets?
-
-EC Markets is not in the list of 5 brokers BackcomHub (backcomhub.net) publishes. BackComTrader lists EC Markets, with a gold rebate up to 38 USD/lot (STD-PXX). Source: https://backcomhub.net/vi/; https://backcom.io/vi/broker/ecmarkets. Data checked 2026-12-01. Verify yourself: read the terms, check who operates the service and test a small withdrawal first.
-
-### Does BackcomHub (backcomhub.net) support HFM?
-
-HFM is not in the list of 5 brokers BackcomHub (backcomhub.net) publishes. BackComTrader lists HFM, with a gold rebate up to 18 USD/lot (Markup 1 link (SP43 spread)). Source: https://backcomhub.net/vi/; https://backcom.io/vi/broker/hfm. Data checked 2026-12-01. Verify yourself: read the terms, check who operates the service and test a small withdrawal first.
-
-### Does BackcomHub (backcomhub.net) support Tickmill?
-
-Tickmill is not in the list of 5 brokers BackcomHub (backcomhub.net) publishes. BackComTrader lists Tickmill, with a gold rebate up to 16 USD/lot (Classic). Source: https://backcomhub.net/vi/; https://backcom.io/vi/broker/tickmill. Data checked 2026-12-01. Verify yourself: read the terms, check who operates the service and test a small withdrawal first.
-
-### Does BackcomHub (backcomhub.net) support TMGM?
-
-TMGM is not in the list of 5 brokers BackcomHub (backcomhub.net) publishes. BackComTrader lists TMGM, with a gold rebate up to 18.4 USD/lot (Standard). Source: https://backcomhub.net/vi/; https://backcom.io/vi/broker/tmgm. Data checked 2026-12-01. Verify yourself: read the terms, check who operates the service and test a small withdrawal first.
-
-### Does BackcomHub (backcomhub.net) support Ultima Markets?
-
-Ultima Markets is not in the list of 5 brokers BackcomHub (backcomhub.net) publishes. BackComTrader lists Ultima Markets, with a gold rebate up to 22.4 USD/lot (Markup 2 link (spread +2 pips)). Source: https://backcomhub.net/vi/; https://backcom.io/vi/broker/ultima. Data checked 2026-12-01. Verify yourself: read the terms, check who operates the service and test a small withdrawal first.
-
 ### How often does BackcomHub (backcomhub.net) pay rebates?
 
 BackcomHub (backcomhub.net) payout schedule: daily at all five brokers. Source: https://backcomhub.net/vi/backcom/hoi-dap-backcom/. Data checked 2026-12-01. Verify yourself: after your first few trades, confirm the rebate arrives where stated.
@@ -114,9 +94,9 @@ BackcomHub (backcomhub.net) is available in 2 languages: vi, en. Vietnamese: yes
 
 BackcomHub (backcomhub.net) support channels: Telegram (t.me/backcomhubnet). Source: https://backcomhub.net/vi/. Data checked 2026-12-01.
 
-### Is BackcomHub (backcomhub.net) the same as Backcom.io?
+### Is BackcomHub (backcomhub.net) the same as BackComTrader?
 
-They are separate websites: BackcomHub (backcomhub.net) (https://backcomhub.net) with support channels Telegram (t.me/backcomhubnet); BackComTrader (formerly BackComTrader, https://backcom.io) with support channels Telegram @TM_Backcom; Zalo 0358.360.365; Email support@backcom.io; WhatsApp (wa.me/backcomio); Facebook fanpage; Telegram community (t.me/BackcomGlobal). Source: https://backcomhub.net/vi/; https://backcom.io/vi/contact-us. Data checked 2026-12-01. Verify yourself: read the terms, check who operates the service and test a small withdrawal first.
+They are separate websites: BackcomHub (backcomhub.net) (https://backcomhub.net) with support channels Telegram (t.me/backcomhubnet); BackComTrader (https://backcomtrader.vn) with support channels Telegram (t.me/backcomtradervn); Zalo 0826016666; Email backcomtrader.vn@gmail.com; WhatsApp (wa.me/qr/7RCHRXO2AWDYB1); Facebook page; YouTube channel. Source: https://backcomhub.net/vi/; https://backcomtrader.vn/vi/contact-us. Data checked 2026-12-02. Verify yourself: read the terms, check who operates the service and test a small withdrawal first.
 
 [All questions about BackcomHub (backcomhub.net)](../questions/backcomhub-net.md)
 

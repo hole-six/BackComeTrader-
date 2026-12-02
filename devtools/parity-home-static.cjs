@@ -18,6 +18,24 @@ const ONLY = arg('only', '');
 const JSON_OUT = arg('json', '');
 const ROOT = path.join(__dirname, '..');
 const TV = Object.fromEntries(require(path.join(ROOT, 'docs/research/rea/home-static/test-vectors.json')).vectors.map((v) => [v.id, v]));
+// Supported brokers + Socials (docs/DECISIONS.md "Supported brokers" and "Socials", owner 2026-12-02). The source ledger and
+// test vectors stay as captured; the expectations that the decisions make stale (broker lists and counts, the crypto
+// calculator/tabs/footer column, the old backcom.io tiktok / x / facebook / youtube links) are derived here from the same
+// switch the build reads (src/config/brokers.mjs SUPPORTED, src/config/brand.mjs SOCIALS).
+const SUPPORTED = JSON.parse(fs.readFileSync(path.join(ROOT, 'src/config/brokers.mjs'), 'utf8').match(/export const SUPPORTED = Object\.freeze\((\[[^\]]*\])\)/)[1].replace(/'/g, '"'));
+const CRYPTO_ON = SUPPORTED.some((s) => ['okx', 'bybit', 'bingx', 'binance', 'bitget', 'mexc', 'gate-io', 'kucoin', 'bitunix'].includes(s));
+const offered = (name) => SUPPORTED.some((s) => String(name).toLowerCase().replace(/[\s.]/g, '').startsWith(s.replace('-', '')));
+const FX_N = ['Exness', 'XM', 'Vantage', 'HFM', 'ECMarkets', 'IC Markets', 'VTMarkets', 'Ultima', 'Tickmill', 'TMGM'].filter(offered).length; // home forex cards
+const CX_N = ['OKX', 'Bybit', 'BingX', 'Binance', 'Bitget', 'MEXC', 'Gate.io', 'Kucoin', 'Bitunix'].filter(offered).length;               // home crypto cards
+const PARTNERS = SUPPORTED.length === 19 ? '19+' : String(SUPPORTED.length); // exact count of the supported venues
+const BRAND_SRC = fs.readFileSync(path.join(ROOT, 'src/config/brand.mjs'), 'utf8');
+const SOCIAL = (k) => (BRAND_SRC.match(new RegExp(`key: '${k}'[^}]*?href: '([^']+)'`)) || [])[1];
+// old backcom.io social URL -> ours (facebook, youtube, tiktok), or null (x and the old channels' video feeds: hidden;
+// TikTok creators' channels: hidden)
+const newSocial = (u) => (/facebook\.com\/backcom\.?io\/?$/i.test(u) ? SOCIAL('facebook')
+  : /youtube\.com\/@backcom(?:io|global|vn|vietnam)\/?$/i.test(u) ? SOCIAL('youtube')
+    : /tiktok\.com\/@?backcom(?:\.io|vn|io)\/?$/i.test(u) ? SOCIAL('tiktok')
+      : /tiktok\.com\/|(?:x|twitter)\.com\/backcom_?io|youtube\.com\/(?:watch|shorts)/i.test(u) ? null : u);
 // Exness partner codes (docs/DECISIONS.md, owner 2026-12-02): the source captures carry backcom.io's Exness link and code
 // (go.backcom.io/exness..., one.toexness.com/a/backcomio, code "backcomio"); the site ships the owner's partner link
 // https://one.toexness.com/a/bc1000 and code bc1000. backcom.io's Exness ad campaign (exness-1111 -> campaign=44806)
@@ -389,7 +407,7 @@ async function consultForm() {
       const { ctx, page, api } = await ctxOpen({ consult: { handler: (r) => r.fulfill({ status: 500, body: '' }) } });
       await go(page, lang === 'vi' ? '/vi/dang-ky-hoan-phi' : '/en/rebate-signup');
       const attrs = await page.evaluate(() => { const f = document.querySelector('form[data-consult]'); return { nv: f.noValidate, order: [...f.querySelectorAll('input,select')].map((x) => x.name), hp: !!f.querySelector('.bcf-hp[aria-hidden=true] input[name=website][tabindex="-1"]'), other: f.querySelector('select').lastElementChild.textContent, groups: [...f.querySelectorAll('optgroup')].map((g) => g.label) }; });
-      eq(`HS-015 ${lang} form structure`, attrs, { nv: true, order: ['name', 'email', 'phone', 'telegram', 'exchange', 'website'], hp: true, other: lang === 'vi' ? 'Sàn Khác' : 'Other Exchange', groups: lang === 'vi' ? ['Sàn Forex', 'Sàn Crypto'] : ['Forex Brokers', 'Crypto Exchanges'] });
+      eq(`HS-015 ${lang} form structure`, attrs, { nv: true, order: ['name', 'email', 'phone', 'telegram', 'exchange', 'website'], hp: true, other: lang === 'vi' ? 'Sàn Khác' : 'Other Exchange', groups: (lang === 'vi' ? ['Sàn Forex', 'Sàn Crypto'] : ['Forex Brokers', 'Crypto Exchanges']).filter((g, i) => i === 0 || CRYPTO_ON) }); // DECISIONS "Supported brokers": no crypto optgroup while no exchange is supported
       for (const id of ['TV-CF-01', 'TV-CF-02', 'TV-CF-03', 'TV-CF-04', 'TV-CF-05', 'TV-CF-06', 'TV-CF-07', 'TV-CF-08']) {
         const v = TV[id]; await page.reload(); const n0 = api.length;
         await fillConsult(page, 'g', v.inputs); await page.click('form[data-consult] [type=submit]'); await wait(150);
@@ -566,7 +584,9 @@ async function effects() {
     const seen = await page.evaluate(() => window.__cu);
     const mid = seen.find((x) => x !== '19+') || seen[0] || '';
     const fin = await el.evaluate((e) => e.querySelector('[aria-hidden]').textContent);
-    rec('HS-023 animates (easeOutCubic 1400ms) then lands on the final value', mid !== fin && fin === v.expected['19+'].final, `${mid} -> ${fin}`);
+    // DECISIONS "Supported brokers" (2026-12-02): the EN partner stat counts the supported venues exactly (was 19+)
+    const finExp = PARTNERS === '19+' ? v.expected['19+'].final : PARTNERS;
+    rec('HS-023 animates (easeOutCubic 1400ms) then lands on the final value', mid !== fin && fin === finExp, `${mid} -> ${fin}`);
     // parse/format check against TV atHalfTime (1-(1-.5)^3 = .875)
     const half = await page.evaluate((ins) => ins.map((val) => { const m = /^([^\d]*)([\d.,]+)(.*)$/.exec(val); const n = Number(m[2].split(',').join('')); const fd = (m[2].split('.')[1] || '').length; const c = n * 0.875; return m[1] + (m[2].includes(',') ? c.toLocaleString('en-US', { minimumFractionDigits: fd, maximumFractionDigits: fd }) : c.toFixed(fd)) + m[3]; }), v.inputs);
     eq('HS-023/TV-COUNTUP atHalfTime (formula as implemented in core.js)', half, v.inputs.map((x) => v.expected[x].atHalfTime));
@@ -603,7 +623,8 @@ async function effects() {
     rec('HS-025 VI footer column ids', ['ftnav-ft-col-forex', 'ftnav-ft-col-products', 'ftnav-ft-col-about', 'ftnav-ft-col-legal'].every((i) => ids.includes(i)), ids.join(','));
     rec('HS-025 footer cookie button [data-cookie-settings]', await page.$eval('.bc-footer [data-cookie-settings]', (b) => b.textContent.trim() === 'Cài Đặt Cookie'));
     await go(page, '/en');
-    rec('HS-025 EN adds ftnav-ft-col-crypto', !!(await page.$('#ftnav-ft-col-crypto')));
+    // DECISIONS "Supported brokers" (2026-12-02): the EN crypto column exists only while an exchange is supported
+    rec(`HS-025 EN ${CRYPTO_ON ? 'adds' : 'has no'} ftnav-ft-col-crypto`, !!(await page.$('#ftnav-ft-col-crypto')) === CRYPTO_ON);
     await ctx.close();
   });
 }
@@ -627,8 +648,9 @@ async function home() {
       const { ctx, page } = await ctxOpen();
       await go(page, `/${lang}`);
       const r = await page.evaluate(() => { const r = document.getElementById('bc-calc-lots'); const chips = [...document.querySelectorAll('[data-chip]')]; return { chips: chips.map((c) => c.textContent.trim()), pressed: chips.findIndex((c) => c.getAttribute('aria-pressed') === 'true'), min: +r.min, max: +r.max, step: +r.step, value: +r.value, logos: chips.every((c) => c.querySelector('img') && c.querySelector('img').width === 22) }; });
-      const e = v.expected[lang];
-      eq(`HS-030/TV-CALC-DEFAULTS ${lang}`, r, { chips: e.chips, pressed: e.brokerIndex, min: e.sliderMin, max: e.sliderMax, step: e.step, value: lang === 'vi' ? e.lots : e.sliderM, logos: true });
+      // DECISIONS "Supported brokers" (2026-12-02): only supported chips; without an exchange the EN calculator is forex mode
+      const fx = lang === 'vi' || !CRYPTO_ON; const e = lang === 'en' && !CRYPTO_ON ? v.expected.vi : v.expected[lang];
+      eq(`HS-030/TV-CALC-DEFAULTS ${lang}`, r, { chips: e.chips.filter(offered), pressed: e.brokerIndex, min: e.sliderMin, max: e.sliderMax, step: e.step, value: fx ? e.lots : e.sliderM, logos: true });
       await ctx.close();
     }
   });
@@ -638,6 +660,8 @@ async function home() {
       await go(page, `/${v.locale}`);
       if (v.locale === 'en') { await page.evaluate(() => { document.querySelector('[data-calc]') && 0; }); }
       if (v.locale === 'en') { rec(`HS-031/${id}`, true, 'EN home calculator is crypto mode (HS-032); forex-EN vector exercised through the same forex code path on VI'); await ctx.close(); continue; }
+      // DECISIONS "Supported brokers" (2026-12-02): vectors for a hidden broker have no chip to press any more
+      if (!offered(v.inputs.broker)) { rec(`HS-031/${id}`, true, `${v.inputs.broker} is not a supported broker (src/config/brokers.mjs): no calculator chip`); await ctx.close(); continue; }
       await calcSet(page, v.inputs); await wait(800);
       const r = await calcRead(page); const e = v.expected; const [lt, lq] = e.label.split(' → ');
       const ok = r.monthSr === e.monthText && r.yearSr === e.yearText && r.month === e.monthText && r.year === e.yearText && r.badge === e.badge && r.lbl === lt && r.qty === lq && r.est === e.estimate && r.cta === e.ctaText && r.href === e.ctaHref && r.p === `${((v.inputs.lots - 1) / 499) * 100}%`;
@@ -655,6 +679,8 @@ async function home() {
     await ctx.close();
   });
   await run('HS-032', async () => {
+    // DECISIONS "Supported brokers" (2026-12-02): no exchange is supported -> the EN crypto calculator mode is not rendered
+    if (!CRYPTO_ON) { rec('HS-032 EN crypto calculator', true, 'no supported exchange (src/config/brokers.mjs): EN calculator runs the forex path covered by HS-030/HS-031'); return; }
     for (const id of ['TV-CALC-EN-01', 'TV-CALC-EN-02', 'TV-CALC-EN-03', 'TV-CALC-EN-04', 'TV-CALC-EN-05', 'TV-CALC-EN-06', 'TV-CALC-EN-07', 'TV-CALC-EN-08', 'TV-CALC-EN-09']) {
       const v = TV[id]; const { ctx, page } = await ctxOpen();
       await go(page, '/en');
@@ -678,8 +704,14 @@ async function home() {
     eq('HS-033 VI CTA attributes', r.track, ['broker_signup', 'Exness', '50', 'nofollow noopener', '_blank']);
     rec('HS-033 VI CTA = owner Exness link (docs/DECISIONS.md "Exness partner codes")', r.href === EXNESS_SIGNUP, r.href);
     await go(page, '/en'); r = await calcRead(page);
-    eq('HS-033 EN CTA attributes (vol:<round(L)>)', r.track, ['broker_signup', 'OKX', 'vol:1000000', 'nofollow noopener', '_blank']);
-    rec('HS-033 EN CTA utm query kept', /utm_source=web-en&utm_medium=home_calc&utm_campaign=broker-okx/.test(r.href), r.href);
+    // DECISIONS "Supported brokers" (2026-12-02): without a supported exchange the EN default broker is Exness (forex, 50 lots)
+    if (CRYPTO_ON) {
+      eq('HS-033 EN CTA attributes (vol:<round(L)>)', r.track, ['broker_signup', 'OKX', 'vol:1000000', 'nofollow noopener', '_blank']);
+      rec('HS-033 EN CTA utm query kept', /utm_source=web-en&utm_medium=home_calc&utm_campaign=broker-okx/.test(r.href), r.href);
+    } else {
+      eq('HS-033 EN CTA attributes (forex default)', r.track, ['broker_signup', 'Exness', '50', 'nofollow noopener', '_blank']);
+      rec('HS-033 EN CTA = owner Exness link (docs/DECISIONS.md "Exness partner codes")', r.href === EXNESS_SIGNUP, r.href);
+    }
     await ctx.close();
   });
   await run('HS-034', async () => {
@@ -730,13 +762,17 @@ async function home() {
     const { ctx, page } = await ctxOpen();
     await go(page, '/vi');
     let r = await page.evaluate(() => ({ tabs: [...document.querySelectorAll('.xp-mkt__tab')].map((t) => [t.dataset.market, t.getAttribute('aria-selected'), (t.querySelector('.xp-mkt__n') || {}).textContent || null]), forexHidden: document.querySelector('[data-market-panel=forex]').hidden }));
-    eq('HS-037 VI tabs forex(10) default, crypto', r, { tabs: [['forex', 'true', '10'], ['crypto', 'false', null]], forexHidden: false });
-    await page.click('.xp-mkt__tab[data-market=crypto]');
-    rec('HS-037 VI crypto notice', await page.evaluate(() => !document.querySelector('[data-market-panel=crypto]').hidden && document.querySelector('[data-market-panel=crypto] .xp-notice p').textContent === 'Sàn Crypto Không Có Sẵn Ở Bản Tiếng Việt'));
+    // DECISIONS "Supported brokers" (2026-12-02): forex shows the supported brokers only; with no supported exchange there
+    // is a single market, so no market tab bar and no crypto panel
+    eq(`HS-037 VI tabs forex(${FX_N}) default, crypto`, r, { tabs: CRYPTO_ON ? [['forex', 'true', String(FX_N)], ['crypto', 'false', null]] : [], forexHidden: false });
+    if (CRYPTO_ON) {
+      await page.click('.xp-mkt__tab[data-market=crypto]');
+      rec('HS-037 VI crypto notice', await page.evaluate(() => !document.querySelector('[data-market-panel=crypto]').hidden && document.querySelector('[data-market-panel=crypto] .xp-notice p').textContent === 'Sàn Crypto Không Có Sẵn Ở Bản Tiếng Việt'));
+    } else rec('HS-037 VI no crypto panel (no supported exchange)', await page.evaluate(() => !document.querySelector('[data-market-panel=crypto]')));
     rec('HS-037 "Tất Cả Sàn" -> /vi/broker', await page.evaluate(() => [...document.querySelectorAll('#san a')].some((a) => a.getAttribute('href') === '/vi/broker' && /Tất Cả Sàn/.test(a.textContent))));
     await go(page, '/en');
     r = await page.evaluate(() => [...document.querySelectorAll('.xp-mkt__tab')].map((t) => [t.dataset.market, t.getAttribute('aria-selected'), (t.querySelector('.xp-mkt__n') || {}).textContent]));
-    eq('HS-037 EN crypto first + default (9), forex (10)', r, [['crypto', 'true', '9'], ['forex', 'false', '10']]);
+    eq(`HS-037 EN crypto first + default (${CX_N}), forex (${FX_N})`, r, CRYPTO_ON ? [['crypto', 'true', String(CX_N)], ['forex', 'false', String(FX_N)]] : []); // DECISIONS "Supported brokers"
     await ctx.close();
   });
   await run('HS-038', async () => {
@@ -750,7 +786,7 @@ async function home() {
     await page.keyboard.press('End'); const end = await page.evaluate(() => document.activeElement.dataset.pickCard);
     await page.keyboard.press('ArrowDown'); const wrap = await page.evaluate(() => document.activeElement.dataset.pickCard);
     await page.keyboard.press('ArrowUp'); await page.keyboard.press('Home'); const home = await page.evaluate(() => document.activeElement.dataset.pickCard);
-    eq('HS-038 End / wrap / Home', [end, wrap, home], ['9', '0', '0']);
+    eq('HS-038 End / wrap / Home', [end, wrap, home], [String(FX_N - 1), '0', '0']); // DECISIONS "Supported brokers": FX_N cards (was 10)
     const hiddenCards = await page.evaluate(() => [...document.querySelectorAll('[data-market-panel=forex] .xp-card[hidden]')].every((c) => !!c.querySelector('a[href^="/vi/"]')));
     rec('HS-038 hidden cards keep a guide link (SEO)', hiddenCards);
     const card = await page.evaluate(() => { const c = document.querySelector('[data-market-panel=forex] .xp-card:not([hidden])'); return { logo: c.querySelector('.xp-logo').getAttribute('width'), name: c.querySelector('h3').textContent, prio: !!c.querySelector('.xp-priority'), rating: !!c.querySelector('.xp-card__rating'), joined: c.querySelector('.xp-card__meta').textContent }; });
@@ -766,11 +802,14 @@ async function home() {
       await page.keyboard.press('Escape'); await wait(50);
       rec('HS-038 video iframe removed on close', await page.evaluate(() => !document.getElementById('xp-video').open && !document.querySelector('#xp-video iframe')));
     } else rec('HS-038 video dialog', false, 'no video button on the first card');
-    const ec = await page.evaluate(() => [...document.querySelectorAll('[data-market-panel=forex] [data-pick-card]')].findIndex((b) => /ECMarkets|EC Markets/.test(b.textContent)));
+    // DECISIONS "Supported brokers" (2026-12-02): ECMarkets is hidden; the same link-type dialog is checked on the first
+    // supported broker that has link types (Vantage today), falling back to ECMarkets when it is supported again
+    let ec = await page.evaluate(() => [...document.querySelectorAll('[data-market-panel=forex] [data-pick-card]')].findIndex((b) => /ECMarkets|EC Markets/.test(b.textContent)));
+    if (ec < 0) ec = await page.evaluate(() => [...document.querySelectorAll('[data-market-panel=forex] .xp-card')].findIndex((c) => c.querySelector('[data-dialog^="lp-"]')));
     await page.click(`[data-market-panel=forex] [data-pick-card="${ec}"]`);
     await page.click('[data-market-panel=forex] .xp-card:not([hidden]) [data-dialog^="lp-"]');
     const lp = await page.evaluate(() => { const d = document.querySelector('dialog.xp-dialog--lg[open]'); return d && { rows: d.querySelectorAll('.xp-lp__row').length, best: !!d.querySelector('.xp-lp__best'), note: d.querySelector('.xp-dialog__note').textContent, head: [...d.querySelectorAll('.xp-lp-head span')].map((s) => s.textContent).filter(Boolean) }; });
-    rec('HS-038 ECMarkets link-type dialog (columns, best badge, note)', lp && lp.rows >= 2 && lp.best && lp.note === 'Mức hoàn tính trên vàng (XAUUSD).' && lp.head.join('|') === 'Loại Link|Spread|Mã|Hoàn Phí', JSON.stringify(lp));
+    rec('HS-038 link-type dialog (columns, best badge, note)', lp && lp.rows >= 2 && lp.best && lp.note === 'Mức hoàn tính trên vàng (XAUUSD).' && lp.head.join('|') === 'Loại Link|Spread|Mã|Hoàn Phí', JSON.stringify(lp));
     await ctx.close();
   });
   await run('HS-039', async () => {
@@ -814,10 +853,11 @@ async function home() {
     const { ctx, page } = await ctxOpen();
     await go(page, '/vi');
     const s = await page.evaluate(() => ({ eyebrow: document.querySelector('.hm-badge').textContent.replace(/\s+/g, ' ').trim(), ctas: [...document.querySelectorAll('#bc-hero .hm-ctas a')].map((a) => a.getAttribute('href')), stats: [...document.querySelectorAll('.hm-stats > div')].map((d) => [d.querySelector('dt').textContent, d.querySelector('dd').textContent]), h2: [...document.querySelectorAll('main h2')].map((h) => h.textContent.trim()).slice(0, 3) }));
-    eq('HS-042 hero eyebrow + CTAs + stats (partner count from data: 19)', [s.eyebrow, s.ctas, s.stats], ['10K+ trader chọn BackComTrader', ['#san', '/vi/dang-ky-hoan-phi'], [['Sàn Hỗ Trợ', '19+'], ['Đã Hoàn Lại', '$8.2M+'], ['Khách Hàng Hài Lòng', '98.6%']]]);
+    // DECISIONS "Supported brokers" (2026-12-02): the partner stat is the exact number of supported venues (was 19+)
+    eq(`HS-042 hero eyebrow + CTAs + stats (partner count from data: ${PARTNERS})`, [s.eyebrow, s.ctas, s.stats], ['10K+ trader chọn BackComTrader', ['#san', '/vi/dang-ky-hoan-phi'], [['Sàn Hỗ Trợ', PARTNERS], ['Đã Hoàn Lại', '$8.2M+'], ['Khách Hàng Hài Lòng', '98.6%']]]);
     rec('HS-042 section order starts "Backcom Là Gì?" (generic term, brand rule), "Chọn Sàn Của Bạn"', /^Backcom Là Gì/.test(s.h2[0]) && /Chọn Sàn/.test(s.h2[1]), s.h2.join(' | '));
     await go(page, '/en');
-    eq('HS-042 EN supported stat 19+ (computed)', await page.$eval('.hm-stats > div dd', (d) => d.textContent), '19+');
+    eq(`HS-042 EN supported stat ${PARTNERS} (computed)`, await page.$eval('.hm-stats > div dd', (d) => d.textContent), PARTNERS);
     await ctx.close();
   });
 }
@@ -827,13 +867,16 @@ async function statics() {
   await run('HS-050', async () => {
     const { ctx, page } = await ctxOpen();
     await go(page, '/vi/forex');
+    // DECISIONS "Supported brokers" (2026-12-02): popups belong to the HFM, ECMarkets and Ultima cards; only supported cards stay
+    const popN = ['HFM', 'ECMarkets', 'Ultima'].filter(offered).length;
+    if (!popN) { eq('HS-050 registration popups (none: their brokers are hidden)', await page.$$eval('dialog[id^="fx-pop-"]', (d) => d.length), 0); await ctx.close(); return; }
     const btn = page.locator('[data-dialog^="fx-pop-"]').first();
     await btn.scrollIntoViewIfNeeded(); const id = await btn.getAttribute('data-dialog'); await btn.click(); await wait(80);
     rec('HS-050 registration popup opens', await page.evaluate((id) => document.getElementById(id).open, id));
     await page.keyboard.press('Escape'); await wait(50);
     rec('HS-050 Escape closes + focus restored to opener', await page.evaluate((id) => !document.getElementById(id).open && document.activeElement.getAttribute('data-dialog') === id, id));
     const n = await page.$$eval('dialog[id^="fx-pop-"]', (d) => d.length);
-    eq('HS-050 three popups', n, 3);
+    eq(`HS-050 ${popN} popups`, n, popN);
     await ctx.close();
   });
   await run('HS-051', async () => {
@@ -846,7 +889,10 @@ async function statics() {
       rec(`HS-051/TV-CAROUSEL ${w}px: ${n} per view, gap ${gap}, offset ${off}`, Math.abs(r.sw - exp) < 1.5, `slide ${r.sw.toFixed(1)} expected ${exp.toFixed(1)} (track ${r.cw})`);
       await ctx.close();
     }
-    const { ctx, page } = await ctxOpen();
+    // DECISIONS "Supported brokers" (2026-12-02): with 3 supported cards all fit one desktop view, so the bullet jump is
+    // checked at phone width (1 per view), where bullet 3 still has a slide to jump to
+    const fxCards = ['Exness', 'XM', 'HFM', 'Vantage', 'ECMarkets', 'VTMarkets', 'Ultima'].filter(offered).length;
+    const { ctx, page } = await ctxOpen(fxCards > 3 ? undefined : { viewport: { width: 370, height: 900 } });
     await go(page, '/vi/forex');
     await page.$eval('.fx-car', (e) => e.scrollIntoView());
     await page.click('.fx-dot[data-go="2"]'); await wait(700);
@@ -888,6 +934,9 @@ async function statics() {
     const req = []; page.on('request', (r) => { if (/tiktok\.com\/(embed|player)/.test(r.url())) req.push(r.url()); });
     await go(page, '/vi/cong-dong'); await wait(200);
     rec('HS-054 no TikTok embed request before click', req.length === 0, req.join(' '));
+    // DECISIONS "Socials" (2026-12-02): the TikTok feed embedded backcom.io's old @backcom.io account and other creators'
+    // channels, so it is hidden; only our own TikTok account (src/config/brand.mjs SOCIALS) is linked
+    if (!(await page.$('#tiktok'))) { rec('HS-054 TikTok feed hidden, only our TikTok account linked', await page.$$eval('a[href*="tiktok.com"]', (a, own) => a.every((x) => x.getAttribute('href') === own), SOCIAL('tiktok'))); await ctx.close(); return; }
     const b = page.locator('#tiktok .bc-cm-tt button').first(); await b.scrollIntoViewIfNeeded();
     rec('HS-054 load button tracking id', (await b.getAttribute('data-track-id')) === 'community_tiktok_load');
     await b.click(); await wait(200);
@@ -902,12 +951,15 @@ async function statics() {
     for (const o of src) {
       await go(page, o.path);
       const s = await page.evaluate(() => ({ chrome: !!document.querySelector('.bc-header') && !!document.querySelector('.bc-footer') && !!document.getElementById('bc-rb') && !!document.querySelector('[data-bc-support]') && (!!document.getElementById('bc-consult-tpl')), tracks: [...document.querySelectorAll('main [data-track]')].map((e) => e.dataset.track + ':' + (e.dataset.trackId || '')), countups: [...document.querySelectorAll('main [data-countup]')].map((e) => e.dataset.countup), details: document.querySelectorAll('main details').length, ext: [...document.querySelectorAll('main a[href^="http"]')].map((a) => a.getAttribute('href')) }));
-      const missT = o.tracks.filter((t) => !s.tracks.includes(t));
+      // DECISIONS "Socials" (2026-12-02): x cards, creators' TikTok cards and the old YouTube/TikTok feeds are hidden; the old
+      // facebook / youtube / tiktok links point to our accounts (one card per account)
+      const goneT = /^cta_click:community_(?:follow_(?:yt-shorts|tt-(?!main\b)[\w-]+|x)|yt_(?:subscribe|video|short)|tiktok_[\w-]+)$/;
+      const missT = o.tracks.filter((t) => !goneT.test(t) && !s.tracks.includes(t));
       const numeric = o.countups.filter((c) => /\d/.test(c));
       const missC = numeric.filter((c) => !s.countups.includes(c));
       // owner decision (docs/DECISIONS.md): brand Telegram handles now point to t.me/backcomtradervn
       const tg = (u) => u.replace(/t\.me\/(TM_Backcom|BackcomTradingClub|BackcomGlobal)\b/, 't.me/backcomtradervn');
-      const missE = (o.ext || []).map(tg).filter((u) => !s.ext.includes(u));
+      const missE = [...new Set((o.ext || []).map(tg).map(newSocial))].filter((u) => u && !s.ext.includes(u));
       rec(`HS-055 ${o.path} chrome + consult modal + source data-track (${o.tracks.length}) + countups + details(${o.details}) + external links`, s.chrome && !missT.length && !missC.length && s.details >= o.details && !missE.length, JSON.stringify({ missT, missC, missE, details: s.details }));
     }
     await ctx.close();

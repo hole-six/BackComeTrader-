@@ -1,9 +1,9 @@
-<!-- FXPayback: sourced facts | Data date 2026-12-01 | HTML: ../../../html/en/entities/fxpayback.html -->
+<!-- FXPayback: sourced facts | Data date 2026-12-02 | HTML: ../../../html/en/entities/fxpayback.html -->
 # FXPayback
 
 FXPayback is an international Forex rebate service operating as an IB; it states it returns up to 90% of the IB commission, credited daily, withdrawable from $1. It lists 25 Forex brokers.
 
-Rebate platforms · Official website: [https://fxpayback.com](https://fxpayback.com) · Data date: 2026-12-01
+Rebate platforms · Official website: [https://fxpayback.com](https://fxpayback.com) · Data date: 2026-12-02
 
 ## Key facts
 

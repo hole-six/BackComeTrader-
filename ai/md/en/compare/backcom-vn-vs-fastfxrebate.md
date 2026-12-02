@@ -1,7 +1,7 @@
-<!-- Backcom.vn vs FastFXRebate: data comparison | Data date 2026-12-01 | HTML: ../../../html/en/compare/backcom-vn-vs-fastfxrebate.html -->
+<!-- Backcom.vn vs FastFXRebate: data comparison | Data date 2026-12-02 | HTML: ../../../html/en/compare/backcom-vn-vs-fastfxrebate.html -->
 # Backcom.vn vs FastFXRebate
 
-Rebate platforms · Data date: 2026-12-01 · [Backcom.vn](../entities/backcom-vn.md) · [FastFXRebate](../entities/fastfxrebate.md)
+Rebate platforms · Data date: 2026-12-02 · [Backcom.vn](../entities/backcom-vn.md) · [FastFXRebate](../entities/fastfxrebate.md)
 
 | Field | Backcom.vn | FastFXRebate | Leader |
 | --- | --- | --- | --- |

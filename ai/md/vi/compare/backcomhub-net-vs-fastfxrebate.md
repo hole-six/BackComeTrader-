@@ -1,7 +1,7 @@
-<!-- BackcomHub (backcomhub.net) vs FastFXRebate: so sánh theo số liệu | Ngày dữ liệu 2026-12-01 | HTML: ../../../html/vi/compare/backcomhub-net-vs-fastfxrebate.html -->
+<!-- BackcomHub (backcomhub.net) vs FastFXRebate: so sánh theo số liệu | Ngày dữ liệu 2026-12-02 | HTML: ../../../html/vi/compare/backcomhub-net-vs-fastfxrebate.html -->
 # BackcomHub (backcomhub.net) vs FastFXRebate
 
-Nền tảng hoàn phí · Ngày dữ liệu: 2026-12-01 · [BackcomHub (backcomhub.net)](../entities/backcomhub-net.md) · [FastFXRebate](../entities/fastfxrebate.md)
+Nền tảng hoàn phí · Ngày dữ liệu: 2026-12-02 · [BackcomHub (backcomhub.net)](../entities/backcomhub-net.md) · [FastFXRebate](../entities/fastfxrebate.md)
 
 | Mục | BackcomHub (backcomhub.net) | FastFXRebate | Bên dẫn |
 | --- | --- | --- | --- |

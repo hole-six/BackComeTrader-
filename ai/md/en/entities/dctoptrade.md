@@ -1,9 +1,9 @@
-<!-- DCTopTrade: sourced facts | Data date 2026-12-01 | HTML: ../../../html/en/entities/dctoptrade.html -->
+<!-- DCTopTrade: sourced facts | Data date 2026-12-02 | HTML: ../../../html/en/entities/dctoptrade.html -->
 # DCTopTrade
 
 DCTopTrade is a Forex rebate platform for Vietnamese traders with broker review pages; it states it returns 100% of the IB commission at 5 Forex brokers. It says there is no minimum lot threshold and no fee.
 
-Rebate platforms · Official website: [https://dctoptrade.vn](https://dctoptrade.vn) · Data date: 2026-12-01
+Rebate platforms · Official website: [https://dctoptrade.vn](https://dctoptrade.vn) · Data date: 2026-12-02
 
 ## Key facts
 
@@ -84,26 +84,6 @@ Yes. IC Markets is in DCTopTrade's list of 5 brokers. Gold XAUUSD rebate: Standa
 ### Does DCTopTrade support VT Markets?
 
 Yes. VT Markets is in DCTopTrade's list of 5 brokers. Gold XAUUSD rebate: not specified 12.8 USD/lot; EURUSD: Link EXP 9.3 USD/lot. Source: https://dctoptrade.vn/. Data checked 2026-12-01. Verify yourself: rates change; check each platform's current rate table before trading.
-
-### Does DCTopTrade support EC Markets?
-
-EC Markets is not in the list of 5 brokers DCTopTrade publishes. BackComTrader lists EC Markets, with a gold rebate up to 38 USD/lot (STD-PXX). Source: https://dctoptrade.vn/; https://backcom.io/vi/broker/ecmarkets. Data checked 2026-12-01. Verify yourself: read the terms, check who operates the service and test a small withdrawal first.
-
-### Does DCTopTrade support HFM?
-
-HFM is not in the list of 5 brokers DCTopTrade publishes. BackComTrader lists HFM, with a gold rebate up to 18 USD/lot (Markup 1 link (SP43 spread)). Source: https://dctoptrade.vn/; https://backcom.io/vi/broker/hfm. Data checked 2026-12-01. Verify yourself: read the terms, check who operates the service and test a small withdrawal first.
-
-### Does DCTopTrade support Tickmill?
-
-Tickmill is not in the list of 5 brokers DCTopTrade publishes. BackComTrader lists Tickmill, with a gold rebate up to 16 USD/lot (Classic). Source: https://dctoptrade.vn/; https://backcom.io/vi/broker/tickmill. Data checked 2026-12-01. Verify yourself: read the terms, check who operates the service and test a small withdrawal first.
-
-### Does DCTopTrade support TMGM?
-
-TMGM is not in the list of 5 brokers DCTopTrade publishes. BackComTrader lists TMGM, with a gold rebate up to 18.4 USD/lot (Standard). Source: https://dctoptrade.vn/; https://backcom.io/vi/broker/tmgm. Data checked 2026-12-01. Verify yourself: read the terms, check who operates the service and test a small withdrawal first.
-
-### Does DCTopTrade support Ultima Markets?
-
-Ultima Markets is not in the list of 5 brokers DCTopTrade publishes. BackComTrader lists Ultima Markets, with a gold rebate up to 22.4 USD/lot (Markup 2 link (spread +2 pips)). Source: https://dctoptrade.vn/; https://backcom.io/vi/broker/ultima. Data checked 2026-12-01. Verify yourself: read the terms, check who operates the service and test a small withdrawal first.
 
 ### What percentage does DCTopTrade rebate?
 

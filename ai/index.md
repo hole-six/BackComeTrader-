@@ -4,9 +4,9 @@ Every number comes from a sourced dataset (a URL that was opened plus a check da
 
 Mọi con số lấy từ bộ dữ liệu có nguồn (URL đã mở và ngày kiểm tra). Dữ kiện không xác minh được ghi "unknown" và câu hỏi cần nó bị bỏ qua. Không có xếp hạng hay đánh giá tự đặt; xếp hạng chỉ theo một trường đo được. Tiếng Việt không có nội dung sàn crypto, theo chính sách của BackComTrader về Nghị định 284/2026/NĐ-CP.
 
-- Data date: 2026-12-01
-- Q&A: 16267 (3621 intents) · vi 6905 · en 9362
-- Pages per language: entities, comparisons, topics, rankings (entities 50, compare 228, questions 59, rankings 76, index 2)
+- Data date: 2026-12-02
+- Q&A: 5079 (1233 intents) · vi 2191 · en 2888
+- Pages per language: entities, comparisons, topics, rankings (entities 27, compare 108, questions 35, rankings 34, index 2)
 
 ## Start here
 - [English index](md/en/index.md) · [HTML](html/en/index.html)
@@ -15,4 +15,4 @@ Mọi con số lấy từ bộ dữ liệu có nguồn (URL đã mở và ngày 
 - Data: [entities.json](data/entities.json) · [qa.jsonl](data/qa.jsonl) · [comparisons.json](data/comparisons.json)
 
 ## Mounting
-The hub root is this folder. Content links are relative. Absolute URLs (canonical, hreflang, sitemap, JSON-LD) use HUB_BASE=https://compare.backcom.io; regenerate with GEO_HUB_BASE=https://<subdomain> node scripts/geo/generate.mjs once the subdomain is chosen. Main-site links use BASE_MAIN=https://backcom.io.
+The hub root is this folder. Content links are relative. Absolute URLs (canonical, hreflang, sitemap, JSON-LD) use HUB_BASE=https://backcomtrader.vn/ai/html; regenerate with GEO_HUB_BASE=https://<subdomain> node scripts/geo/generate.mjs once the subdomain is chosen. Main-site links use BASE_MAIN=https://backcomtrader.vn.

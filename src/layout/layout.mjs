@@ -20,6 +20,7 @@
 import { header, footer, overlays } from './chrome.mjs';
 import { applyRedirects } from './redirects.mjs';
 import { BRAND, brandHtml, brandText, brandTitle } from '../config/brand.mjs';
+import { stripHiddenLinks, supportedScript } from '../config/brokers.mjs';
 
 const esc = (s = '') => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
@@ -65,6 +66,7 @@ ${hasOg ? '' : `<meta property="og:image" content="${OG[lang] || OG.vi}">\n<meta
 <link rel="manifest" href="/site.webmanifest">
 <script>(function(){var d=document.documentElement,s=null;try{s=localStorage.getItem('bc-theme')}catch(e){}var t=s==='light'?'light':'dark';d.setAttribute('data-theme',t);var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',t==='light'?'${BRAND.themeColor.light}':'${BRAND.themeColor.dark}')})();</script>
 ${chrome === 'none' ? '' : CONSENT_DEFAULTS}
+${supportedScript()}
 <link rel="preload" href="/assets/fonts/be-vietnam-pro-400-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/be-vietnam-pro-600-latin.woff2" as="font" type="font/woff2" crossorigin>
 ${lang === 'vi' ? '<link rel="preload" href="/assets/fonts/be-vietnam-pro-400-vietnamese.woff2" as="font" type="font/woff2" crossorigin>\n<link rel="preload" href="/assets/fonts/be-vietnam-pro-600-vietnamese.woff2" as="font" type="font/woff2" crossorigin>\n' : ''}<link rel="stylesheet" href="/assets/css/fonts.css">
@@ -75,10 +77,10 @@ ${css.map((h) => `<link rel="stylesheet" href="${h}">`).join('\n')}
 ${brandHtml(head)}
 </head>
 <body class="${esc(bodyClass)} chrome-${chrome}">
-${brandHtml(`${chrome === 'none' ? '' : header({ lang, url, alternates, chrome })}
+${brandHtml(stripHiddenLinks(`${chrome === 'none' ? '' : header({ lang, url, alternates, chrome })}
 ${applyRedirects(body)}
 ${chrome === 'full' ? footer({ lang, url }) : ''}
-${overlays({ lang, url, chrome })}`)}
+${overlays({ lang, url, chrome })}`))}
 <script src="/assets/js/core.js" defer></script>
 ${js.map((s) => `<script src="${s}" defer></script>`).join('\n')}
 </body>

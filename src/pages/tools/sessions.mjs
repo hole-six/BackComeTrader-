@@ -1,5 +1,5 @@
 // T4-tools: /vi/tools/gio-giao-dich-forex + /en/tools/forex-market-hours
-import { readJSON, toolPage, jsonScript, esc } from './_shared.mjs';
+import { readJSON, supportedDeep, toolPage, jsonScript, esc } from './_shared.mjs';
 
 const WEEK_NOTE = {
   vi: 'Một phiên chỉ được tính là đang mở trong tuần giao dịch forex: từ 17:00 Chủ Nhật tới 17:00 thứ Sáu giờ New York — chuẩn liên ngân hàng mà phần lớn sàn MT4/MT5 bám. Vì vậy sáng thứ Hai, phiên Sydney mở cùng lúc với tuần: 07:00 giờ Sydney từ tháng 4 tới đầu tháng 10, nhưng 08:00 – 09:00 trong các tháng Úc dùng giờ mùa hè.',
@@ -24,7 +24,7 @@ export function sessionsWidget(lang, S) {
 export default async function (ctx) {
   const out = [];
   for (const lang of ctx.langs) {
-    const d = readJSON(ctx, `src/data/tools/pages/${lang}.sessions.json`);
+    const d = supportedDeep(readJSON(ctx, `src/data/tools/pages/${lang}.sessions.json`), lang); // supported brokers only (src/config/brokers.mjs)
     const S = readJSON(ctx, `src/data/tools/messages.${lang}.json`).fxsessions;
     out.push(toolPage(ctx, { lang, key: 'sessions', d, tool: sessionsWidget(lang, S), toolAttr: 'forex-sessions', js: ['/assets/js/pages/tools-fxcore.js', '/assets/js/pages/tools-sessions.js'] }));
   }

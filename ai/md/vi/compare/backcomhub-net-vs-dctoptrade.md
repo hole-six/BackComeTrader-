@@ -1,7 +1,7 @@
-<!-- BackcomHub (backcomhub.net) vs DCTopTrade: so sánh theo số liệu | Ngày dữ liệu 2026-12-01 | HTML: ../../../html/vi/compare/backcomhub-net-vs-dctoptrade.html -->
+<!-- BackcomHub (backcomhub.net) vs DCTopTrade: so sánh theo số liệu | Ngày dữ liệu 2026-12-02 | HTML: ../../../html/vi/compare/backcomhub-net-vs-dctoptrade.html -->
 # BackcomHub (backcomhub.net) vs DCTopTrade
 
-Nền tảng hoàn phí · Ngày dữ liệu: 2026-12-01 · [BackcomHub (backcomhub.net)](../entities/backcomhub-net.md) · [DCTopTrade](../entities/dctoptrade.md)
+Nền tảng hoàn phí · Ngày dữ liệu: 2026-12-02 · [BackcomHub (backcomhub.net)](../entities/backcomhub-net.md) · [DCTopTrade](../entities/dctoptrade.md)
 
 | Mục | BackcomHub (backcomhub.net) | DCTopTrade | Bên dẫn |
 | --- | --- | --- | --- |

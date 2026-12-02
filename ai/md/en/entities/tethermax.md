@@ -1,9 +1,9 @@
-<!-- TetherMax: sourced facts | Data date 2026-12-01 | HTML: ../../../html/en/entities/tethermax.html -->
+<!-- TetherMax: sourced facts | Data date 2026-12-02 | HTML: ../../../html/en/entities/tethermax.html -->
 # TetherMax
 
 TetherMax is a crypto trading-fee (futures) cashback platform paying in USDT, operated by JOO HOLDINGS LTD (British Virgin Islands). It states it is an official partner of 19+ exchanges.
 
-Rebate platforms · Official website: [https://tethermax.io](https://tethermax.io) · Data date: 2026-12-01
+Rebate platforms · Official website: [https://tethermax.io](https://tethermax.io) · Data date: 2026-12-02
 
 ## Key facts
 

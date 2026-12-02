@@ -1,7 +1,7 @@
-<!-- DCTopTrade vs HighFxRebates: so sánh theo số liệu | Ngày dữ liệu 2026-12-01 | HTML: ../../../html/vi/compare/dctoptrade-vs-highfxrebates.html -->
+<!-- DCTopTrade vs HighFxRebates: so sánh theo số liệu | Ngày dữ liệu 2026-12-02 | HTML: ../../../html/vi/compare/dctoptrade-vs-highfxrebates.html -->
 # DCTopTrade vs HighFxRebates
 
-Nền tảng hoàn phí · Ngày dữ liệu: 2026-12-01 · [DCTopTrade](../entities/dctoptrade.md) · [HighFxRebates](../entities/highfxrebates.md)
+Nền tảng hoàn phí · Ngày dữ liệu: 2026-12-02 · [DCTopTrade](../entities/dctoptrade.md) · [HighFxRebates](../entities/highfxrebates.md)
 
 | Mục | DCTopTrade | HighFxRebates | Bên dẫn |
 | --- | --- | --- | --- |

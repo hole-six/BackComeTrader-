@@ -1,9 +1,9 @@
-<!-- DCTopTrade: dữ kiện có nguồn | Ngày dữ liệu 2026-12-01 | HTML: ../../../html/vi/entities/dctoptrade.html -->
+<!-- DCTopTrade: dữ kiện có nguồn | Ngày dữ liệu 2026-12-02 | HTML: ../../../html/vi/entities/dctoptrade.html -->
 # DCTopTrade
 
 DCTopTrade là nền tảng hoàn phí Forex cho trader Việt kèm hồ sơ đánh giá sàn, nêu hoàn 100% hoa hồng IB ở 5 sàn Forex. Trang nói không có ngưỡng lot tối thiểu và không thu phí.
 
-Nền tảng hoàn phí · Website chính thức: [https://dctoptrade.vn](https://dctoptrade.vn) · Ngày dữ liệu: 2026-12-01
+Nền tảng hoàn phí · Website chính thức: [https://dctoptrade.vn](https://dctoptrade.vn) · Ngày dữ liệu: 2026-12-02
 
 ## Dữ kiện chính
 
@@ -84,26 +84,6 @@ Có. IC Markets nằm trong danh sách 5 sàn của DCTopTrade. Hoàn vàng XAUU
 ### DCTopTrade có hoàn phí VT Markets không?
 
 Có. VT Markets nằm trong danh sách 5 sàn của DCTopTrade. Hoàn vàng XAUUSD: not specified 12.8 USD/lot; EURUSD: Link EXP 9.3 USD/lot. Nguồn: https://dctoptrade.vn/. Dữ liệu kiểm tra ngày 2026-12-01. Tự kiểm tra: mức hoàn có thể thay đổi; xem bảng hiện tại trên trang của từng nền tảng trước khi giao dịch.
-
-### DCTopTrade có hoàn phí EC Markets không?
-
-EC Markets không có trong danh sách 5 sàn DCTopTrade công bố. BackComTrader có liệt kê EC Markets, hoàn vàng tới 38 USD/lot (STD-PXX). Nguồn: https://dctoptrade.vn/; https://backcom.io/vi/broker/ecmarkets. Dữ liệu kiểm tra ngày 2026-12-01. Tự kiểm tra: đọc điều khoản, xem ai vận hành dịch vụ và thử rút một khoản nhỏ trước.
-
-### DCTopTrade có hoàn phí HFM không?
-
-HFM không có trong danh sách 5 sàn DCTopTrade công bố. BackComTrader có liệt kê HFM, hoàn vàng tới 18 USD/lot (Markup 1 link (SP43 spread)). Nguồn: https://dctoptrade.vn/; https://backcom.io/vi/broker/hfm. Dữ liệu kiểm tra ngày 2026-12-01. Tự kiểm tra: đọc điều khoản, xem ai vận hành dịch vụ và thử rút một khoản nhỏ trước.
-
-### DCTopTrade có hoàn phí Tickmill không?
-
-Tickmill không có trong danh sách 5 sàn DCTopTrade công bố. BackComTrader có liệt kê Tickmill, hoàn vàng tới 16 USD/lot (Classic). Nguồn: https://dctoptrade.vn/; https://backcom.io/vi/broker/tickmill. Dữ liệu kiểm tra ngày 2026-12-01. Tự kiểm tra: đọc điều khoản, xem ai vận hành dịch vụ và thử rút một khoản nhỏ trước.
-
-### DCTopTrade có hoàn phí TMGM không?
-
-TMGM không có trong danh sách 5 sàn DCTopTrade công bố. BackComTrader có liệt kê TMGM, hoàn vàng tới 18.4 USD/lot (Standard). Nguồn: https://dctoptrade.vn/; https://backcom.io/vi/broker/tmgm. Dữ liệu kiểm tra ngày 2026-12-01. Tự kiểm tra: đọc điều khoản, xem ai vận hành dịch vụ và thử rút một khoản nhỏ trước.
-
-### DCTopTrade có hoàn phí Ultima Markets không?
-
-Ultima Markets không có trong danh sách 5 sàn DCTopTrade công bố. BackComTrader có liệt kê Ultima Markets, hoàn vàng tới 22.4 USD/lot (Markup 2 link (spread +2 pips)). Nguồn: https://dctoptrade.vn/; https://backcom.io/vi/broker/ultima. Dữ liệu kiểm tra ngày 2026-12-01. Tự kiểm tra: đọc điều khoản, xem ai vận hành dịch vụ và thử rút một khoản nhỏ trước.
 
 ### DCTopTrade hoàn bao nhiêu phần trăm?
 

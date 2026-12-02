@@ -1,6 +1,17 @@
 // /vi/su-kien-san — "Tổng Hợp Sự Kiện" (event posts roundup). Data: src/data/promos/su-kien-san.json. VI only on source.
 import { loadData, esc, attr, heroBand, pageCss, pageJs, finish } from './_shared.mjs';
 import { itemList } from '../../lib/seo.mjs';
+import { isSupported, venueOf, kindSupported } from '../../config/brokers.mjs';
+
+// Supported brokers (docs/DECISIONS.md "Supported brokers" 2026-12-02; switch: src/config/brokers.mjs): an event that names a
+// hidden broker / exchange (or any crypto exchange while none is supported, e.g. LBank) is not listed.
+const VENUE_RE = /\b(Exness|XM|Vantage|HFM|HF Markets|EC ?Markets|IC Markets|VT ?Markets|Ultima|Tickmill|TMGM|OKX|Bybit|BingX|Binance|Bitget|MEXC|Gate\.io|KuCoin|Bitunix)\b/gi;
+const OTHER_EXCHANGES = /\b(LBank|HTX|Huobi|Coinbase|Kraken|BitMart|Phemex|WEEX|CoinEx)\b/i;
+const offered = (it) => {
+  const text = `${it.title} ${it.href}`.replace(/-/g, ' ');
+  if (OTHER_EXCHANGES.test(text) && !kindSupported('crypto')) return false;
+  return (text.match(VENUE_RE) || []).every((n) => !venueOf(n) || isSupported(n));
+};
 
 const data = loadData('su-kien-san.json');
 const meta = loadData('meta.json');
@@ -8,7 +19,7 @@ const cal = '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="cur
 const arrow = '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>';
 
 export default async (ctx) => Object.keys(data).map((lang) => {
-  const t = data[lang];
+  const t = { ...data[lang], items: data[lang].items.filter(offered) };
   const url = `/${lang}/su-kien-san`;
   const m = meta[url] || {};
   const body = `<main id="main" tabindex="-1" class="pr pr-events"><div class="pr-rel">${heroBand()}

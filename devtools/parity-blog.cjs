@@ -850,7 +850,9 @@ check('blog.post.community', async ({ ctx, ctx390 }) => {
   await go(page, GDP);
   const c = await page.evaluate(() => { const s = document.querySelector('.bcp-com'); return { h: s.querySelector('h3').textContent.replace(/\s+/g, ' ').trim(), btns: [...s.querySelectorAll('.bcp-com-btn')].map((a) => [a.textContent.trim(), a.getAttribute('href')]), soc: [...s.querySelectorAll('.bcp-com-soc a')].map((a) => a.getAttribute('aria-label')), mascot: getComputedStyle(s.querySelector('.bcp-com-mascot')).cursor, app: getComputedStyle(document.querySelector('.bcp-app--inline')).display }; });
   if (c.h !== 'Tham Gia Cộng Đồng BackComTrader' || JSON.stringify(c.btns) !== JSON.stringify([['Forex Channel', 'https://t.me/+E1NRq9da-H5hYzA1'], ['Crypto Channel', 'https://t.me/+mzGAQIpykOtjYmJl']])) fails.push(JSON.stringify(c));
-  for (const s of ['Facebook', 'X', 'TikTok', 'YouTube']) if (!c.soc.includes(s)) fails.push(`social ${s} missing`);
+  // docs/DECISIONS.md "Socials" (2026-12-02): our Facebook, YouTube and Telegram; the old X / TikTok handles are not ours
+  for (const s of ['Facebook', 'YouTube', 'Telegram']) if (!c.soc.includes(s)) fails.push(`social ${s} missing`);
+  for (const s of ['X', 'TikTok']) if (c.soc.includes(s)) fails.push(`old social ${s} still shown`);
   if (c.mascot === 'zoom-in') fails.push('mascot is zoomable');
   if (c.app !== 'none') fails.push('inline app card visible at 1440');
   await page.close();
@@ -880,7 +882,7 @@ check('blog.post.sidebar', async ({ ctx }) => {
   const fails = [];
   await go(page, GDP);
   const s = await page.evaluate(() => { const a = document.querySelector('aside.bcp-side'); return { w: a.getBoundingClientRect().width, app: a.querySelector('[data-track-id="blog_post_app"]') && a.querySelector('[data-track-id="blog_post_app"]').textContent.trim(), list: [...a.querySelectorAll('.bcp-sbro li a')].map((x) => [x.querySelector('.bcp-sbro-n').textContent, x.querySelector('.bcp-sbro-r').textContent.trim(), x.href]), title: a.querySelector('.bcp-sbro-t').textContent.trim(), ad: (a.querySelector('.bcp-side-sticky a.bcx-ad') || {}).dataset, sticky: getComputedStyle(a.querySelector('.bcp-side-sticky')).position, txt: a.textContent }; });
-  if (!near(s.w, 260, 1) || s.app !== 'Mở BackComTrader App' || s.title !== 'Sàn Forex Uy Tín' || s.list.length !== 4) fails.push(JSON.stringify(s).slice(0, 300));
+  if (!near(s.w, 260, 1) || s.app !== 'Mở BackComTrader App' || s.title !== 'Sàn Forex Uy Tín' || s.list.length !== 3) // 4 -> 3: Exness, XM, Vantage only (docs/DECISIONS.md "Supported brokers" (2026-12-02)) fails.push(JSON.stringify(s).slice(0, 300));
   for (const [n, r, href] of s.list) {
     const slug = n.toLowerCase();
     if (slug === 'exness' ? href !== EXNESS_SIGNUP : !href.endsWith(`utm_source=web-vi&utm_medium=blog_post_brokers&utm_campaign=broker-${slug}`)) fails.push(`${n} href ${href}`);
@@ -1070,6 +1072,7 @@ check('blog.api.post-rating-cors', async () => {
 
 // ---------------- E. Embedded blocks
 check('blog.embed.inventory', async ({ ctx }) => {
+  const SUP = await import(pathToFileURL(path.join(ROOT, 'src/config/brokers.mjs')).href);
   const page = await ctx.newPage();
   const fails = [];
   for (const v of vec('embeds.inventory')) {
@@ -1088,7 +1091,15 @@ check('blog.embed.inventory', async ({ ctx }) => {
         relatedCards: document.querySelectorAll('.bcp-rel-grid > a').length,
       };
     });
-    const diffs = Object.keys(g).filter((k) => JSON.stringify(g[k]) !== JSON.stringify(v.expected[k])).map((k) => `${k} ${JSON.stringify(g[k])}!=${JSON.stringify(v.expected[k])}`);
+    // docs/DECISIONS.md "Supported brokers" (2026-12-02): the top-brokers carousel keeps only the supported
+    // brokers (8 -> 3 cards); the captured vectors predate the decision, so their card counts are capped here
+    const exp = { ...v.expected, tcx: (v.expected.tcx || []).map((x) => x.replace(/^(\d+):/, (m, n) => `${Math.min(Number(n), SUP.SUPPORTED.length)}:`)) };
+    // ... and the broker CTA boxes of hidden brokers (HFM, IC Markets, EC Markets) are removed from the body
+    const [, vl, vs] = v.page.split('/');
+    const src = JSON.parse(fs.readFileSync(path.join(ROOT, 'src/data', vl, 'posts', `${vs}.json`), 'utf8')).html;
+    const hiddenCta = [...src.matchAll(/<aside data-block="broker-cta"[^>]*data-broker="([^"]*)"/g)].filter((m) => SUP.venueOf(m[1]) && !SUP.isSupported(m[1])).length;
+    if (hiddenCta && typeof exp.cta === 'number') { exp.cta -= hiddenCta; exp.bodyFlags = { ...exp.bodyFlags, bcBlogCta: String(Number(exp.bodyFlags.bcBlogCta) - hiddenCta) }; }
+    const diffs = Object.keys(g).filter((k) => JSON.stringify(g[k]) !== JSON.stringify(exp[k])).map((k) => `${k} ${JSON.stringify(g[k])}!=${JSON.stringify(exp[k])}`);
     if (diffs.length) fails.push(`${v.page}: ${diffs.join('; ')}`);
   }
   await page.close();
@@ -1100,11 +1111,13 @@ check('blog.embed.tcx', async ({ ctx, browser }) => {
   const page = await ctx.newPage();
   await go(page, GDP);
   const t = await page.evaluate(() => { const a = document.querySelector('aside[data-bc-tcx="1"]'); return { cards: a.dataset.bcTcxCards, label: a.getAttribute('aria-label'), badge: a.querySelector('.bcp-tcx-badge').textContent.trim(), btns: [...a.querySelectorAll('.bcp-tcx-nav button')].map((b) => b.getAttribute('aria-label')), list: [...a.querySelectorAll('a[data-tcx-card]')].map((c) => [c.querySelector('.bcp-tcx-name').textContent, c.getAttribute('href'), c.target, c.rel, c.querySelector('.bcp-tcx-label').textContent, c.querySelector('.bcp-tcx-cta').textContent.trim()]), rating: /Điểm đánh giá/.test(a.textContent) }; });
-  const want = [['Exness', EXNESS_SIGNUP], ['XM', 'https://go.backcom.io/xm'], ['HFM', 'https://go.backcom.io/hfm'], ['Vantage', 'https://go.backcom.io/vantage'], ['IC Markets', 'https://ic.com/?camp=95095'], ['VTMarkets', 'https://vtm.pro/la5-com/vi/0kpZyuRX'], ['ECMarkets', 'https://go.backcom.io/ecmarkets'], ['Ultima', 'https://ultgo.com/la-com/ENGLISH/BX0KiiF3']];
-  if (t.cards !== '8' || t.label !== 'Top sàn Forex uy tín 2026' || t.badge !== '★ Đề xuất' || JSON.stringify(t.btns) !== '["Trước","Sau"]') fails.push(`head ${JSON.stringify(t).slice(0, 200)}`);
+  // docs/DECISIONS.md "Supported brokers" (2026-12-02): only Exness, XM and Vantage (was 8 cards: + HFM, IC Markets, VTMarkets, ECMarkets, Ultima)
+  const want = [['Exness', EXNESS_SIGNUP], ['XM', 'https://go.backcom.io/xm'], ['Vantage', 'https://go.backcom.io/vantage']];
+  if (t.list.length !== want.length) fails.push(`cards ${t.list.length} != ${want.length}`);
+  if (t.cards !== '3' || t.label !== 'Top sàn Forex uy tín 2026' || t.badge !== '★ Đề xuất' || JSON.stringify(t.btns) !== '["Trước","Sau"]') fails.push(`head ${JSON.stringify(t).slice(0, 200)}`);
   t.list.forEach((c, i) => { if (c[0] !== want[i][0] || c[1] !== want[i][1] || c[2] !== '_blank' || c[3] !== 'sponsored nofollow noopener' || !c[4] || !/^Đăng ký \(mở tab mới\)$/.test(c[5])) fails.push(`card ${i} ${JSON.stringify(c)}`); });
   if (t.list[1] && t.list[1][4] !== '90% hoa hồng IB') fails.push(`XM label ${t.list[1][4]}`);
-  if (t.list[4] && t.list[4][4] !== 'Hoàn phí $4 / lot') fails.push(`IC label ${t.list[4][4]}`);
+  // (the IC Markets '$4 / lot' card is gone with the decision above)
   if (t.rating) fails.push('self-scored "Điểm đánh giá" still shown (replaced by the rebate offer, docs/DECISIONS.md)');
   // scrollBy(dir * 2 * (cardWidth + 11)), smooth unless reduced motion
   const spy = async (p) => { await p.evaluate(() => { window.__sb = []; const o = Element.prototype.scrollBy; Element.prototype.scrollBy = function (a) { window.__sb.push(a); return o.call(this, a); }; }); };
@@ -1405,13 +1418,16 @@ check('task.search-all-posts', async ({ ctx }) => {
 });
 
 check('task.internal-links', async () => {
+  // docs/DECISIONS.md "Supported brokers" (2026-12-02): pages of hidden brokers / exchanges are not built (gone from routes.json); the article module unlinks them
+  // at render time (src/pages/blog/_supported.mjs), so the post bodies are checked after that same filter
+  const { supportedPostHtml } = await import(pathToFileURL(path.join(ROOT, 'src/pages/blog/_supported.mjs')).href);
   const routes = new Set(JSON.parse(fs.readFileSync(path.join(ROOT, 'docs/routes.json'), 'utf8')).map((r) => r.path));
   const bad = [];
   for (const lang of ['vi', 'en']) {
     const dir = path.join(ROOT, 'src/data', lang, 'posts');
     for (const f of fs.readdirSync(dir)) {
       const p = JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8'));
-      for (const m of p.html.matchAll(/href="(\/[^"#?]*)/g)) { const h = m[1].replace(/\/$/, '') || '/'; if (!h.startsWith('/assets/') && !routes.has(h) && !/^\/(vi|en)\/(blog|author)\//.test(h)) bad.push(`${lang}/${p.slug} -> ${h}`); }
+      for (const m of supportedPostHtml(p.html, lang).matchAll(/href="(\/[^"#?]*)/g)) { const h = m[1].replace(/\/$/, '') || '/'; if (!h.startsWith('/assets/') && !routes.has(h) && !/^\/(vi|en)\/(blog|author)\//.test(h)) bad.push(`${lang}/${p.slug} -> ${h}`); }
     }
   }
   return bad;

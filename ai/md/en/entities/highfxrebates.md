@@ -1,9 +1,9 @@
-<!-- HighFxRebates: sourced facts | Data date 2026-12-01 | HTML: ../../../html/en/entities/highfxrebates.html -->
+<!-- HighFxRebates: sourced facts | Data date 2026-12-02 | HTML: ../../../html/en/entities/highfxrebates.html -->
 # HighFxRebates
 
 HighFxRebates (HFR) is a Forex and crypto rebate service operated by PipRebate Ltd since 2008; piprebate.com rebranded to highfxrebates.com in August 2024.
 
-Rebate platforms · Official website: [https://highfxrebates.com](https://highfxrebates.com) · Data date: 2026-12-01
+Rebate platforms · Official website: [https://highfxrebates.com](https://highfxrebates.com) · Data date: 2026-12-02
 
 ## Key facts
 

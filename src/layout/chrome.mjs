@@ -9,6 +9,7 @@ import { readFileSync, existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { NAV, FOOTER } from './nav-data.mjs';
 import { logoSvg } from './logo.mjs';
+import { isSupported } from '../config/brokers.mjs';
 import { brandText } from '../config/brand.mjs';
 
 const ROOT = fileURLToPath(new URL('../../', import.meta.url));
@@ -237,7 +238,8 @@ export function consultFormHtml(lang, prefix = 'p', source = 'popup') {
   const c = staticData(lang, 'consult'); if (!c) return '';
   const f = c.copy.form; const L = f.labels; const P = f.placeholders; const id = (k) => `bcf-${prefix}-${k}`;
   const field = (k, type, attrs, half = false) => `<div class="bcf-item${half ? ' bcf-half' : ''}"><div class="bcf-field">${fic(FIELD_IC[k])}<label for="${id(k)}" class="bcf-label">${t(L[k])}</label><input id="${id(k)}" type="${type}" ${attrs} placeholder="${esc(P[k])}" name="${k}" value=""></div></div>`;
-  const groups = (f.exchangeGroups || []).map((g) => `<optgroup label="${esc(g.label)}">${g.options.map((o) => `<option value="${esc(o)}">${t(o)}</option>`).join('')}</optgroup>`).join('');
+  // only the supported brokers can be picked (src/config/brokers.mjs, docs/DECISIONS.md "Supported brokers" 2026-12-02)
+  const groups = (f.exchangeGroups || []).map((g) => ({ ...g, options: g.options.filter((o) => isSupported(o)) })).filter((g) => g.options.length).map((g) => `<optgroup label="${esc(g.label)}">${g.options.map((o) => `<option value="${esc(o)}">${t(o)}</option>`).join('')}</optgroup>`).join('');
   return `<form class="bcf-form" action="/api/consult" method="post" novalidate aria-busy="false" data-consult='${esc(JSON.stringify(consultConfig(lang, source)))}'><div class="bcf-grid">`
     + field('name', 'text', 'autocomplete="name" required')
     + field('email', 'email', 'autocomplete="email" inputmode="email" required')

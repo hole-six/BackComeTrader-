@@ -1,7 +1,7 @@
-<!-- Backcom.vn: questions and answers | Data date 2026-12-01 | HTML: ../../../html/en/questions/backcom-vn.html -->
+<!-- Backcom.vn: questions and answers | Data date 2026-12-02 | HTML: ../../../html/en/questions/backcom-vn.html -->
 # Backcom.vn: questions and answers
 
-Data date: 2026-12-01. Each answer is computed from sourced facts; sources are named at the end of each answer. [Fact sheet](../entities/backcom-vn.md)
+Data date: 2026-12-02. Each answer is computed from sourced facts; sources are named at the end of each answer. [Fact sheet](../entities/backcom-vn.md)
 
 ### Is Backcom.vn legit?
 
@@ -45,42 +45,6 @@ Yes. IC Markets is in Backcom.vn's list of 4 brokers. Rebate share 100%; payout:
 
 Also asked as: Backcom.vn IC Markets rebate · Can I get IC Markets rebates with Backcom.vn? · How much does Backcom.vn pay for IC Markets?
 
-### Does Backcom.vn support EC Markets?
-
-EC Markets is not in the list of 4 brokers Backcom.vn publishes. BackComTrader lists EC Markets, with a gold rebate up to 38 USD/lot (STD-PXX). Source: https://backcom.vn/; https://backcom.io/vi/broker/ecmarkets. Data checked 2026-12-01. Verify yourself: read the terms, check who operates the service and test a small withdrawal first.
-
-Also asked as: Can I get EC Markets rebates with Backcom.vn?
-
-### Does Backcom.vn support HFM?
-
-HFM is not in the list of 4 brokers Backcom.vn publishes. BackComTrader lists HFM, with a gold rebate up to 18 USD/lot (Markup 1 link (SP43 spread)). Source: https://backcom.vn/; https://backcom.io/vi/broker/hfm. Data checked 2026-12-01. Verify yourself: read the terms, check who operates the service and test a small withdrawal first.
-
-Also asked as: Can I get HFM rebates with Backcom.vn?
-
-### Does Backcom.vn support Tickmill?
-
-Tickmill is not in the list of 4 brokers Backcom.vn publishes. BackComTrader lists Tickmill, with a gold rebate up to 16 USD/lot (Classic). Source: https://backcom.vn/; https://backcom.io/vi/broker/tickmill. Data checked 2026-12-01. Verify yourself: read the terms, check who operates the service and test a small withdrawal first.
-
-Also asked as: Can I get Tickmill rebates with Backcom.vn?
-
-### Does Backcom.vn support TMGM?
-
-TMGM is not in the list of 4 brokers Backcom.vn publishes. BackComTrader lists TMGM, with a gold rebate up to 18.4 USD/lot (Standard). Source: https://backcom.vn/; https://backcom.io/vi/broker/tmgm. Data checked 2026-12-01. Verify yourself: read the terms, check who operates the service and test a small withdrawal first.
-
-Also asked as: Can I get TMGM rebates with Backcom.vn?
-
-### Does Backcom.vn support Ultima Markets?
-
-Ultima Markets is not in the list of 4 brokers Backcom.vn publishes. BackComTrader lists Ultima Markets, with a gold rebate up to 22.4 USD/lot (Markup 2 link (spread +2 pips)). Source: https://backcom.vn/; https://backcom.io/vi/broker/ultima. Data checked 2026-12-01. Verify yourself: read the terms, check who operates the service and test a small withdrawal first.
-
-Also asked as: Can I get Ultima Markets rebates with Backcom.vn?
-
-### Does Backcom.vn support VT Markets?
-
-VT Markets is not in the list of 4 brokers Backcom.vn publishes. BackComTrader lists VT Markets, with a gold rebate up to 12.8 USD/lot (EXP link). Source: https://backcom.vn/; https://backcom.io/vi/broker/vtmarkets. Data checked 2026-12-01. Verify yourself: read the terms, check who operates the service and test a small withdrawal first.
-
-Also asked as: Can I get VT Markets rebates with Backcom.vn?
-
 ### What percentage does Backcom.vn rebate?
 
 Backcom.vn published rebate shares: Exness: 100%; Vantage: 100%; XM: 90%; IC Markets: 100%. Source: https://backcom.vn/. Data checked 2026-12-01. Verify yourself: read the terms, check who operates the service and test a small withdrawal first.
@@ -121,11 +85,11 @@ Also asked as: Backcom.vn support channels · Backcom.vn Telegram
 
 Claim on the Backcom.vn site (not checked against the register): Site states the "Backcom" trademark is registered, certificate no. 646241, effective 25/06/2025 (not checked against the IP Vietnam register). Source: https://backcom.vn/. Data checked 2026-12-01.
 
-### Is Backcom.vn the same as Backcom.io?
+### Is Backcom.vn the same as BackComTrader?
 
-They are separate websites: Backcom.vn (https://backcom.vn) with support channels Telegram (t.me/BackcomAuto); Zalo / phone 0565373888; Email hi@backcom.vn; BackComTrader (formerly BackComTrader, https://backcom.io) with support channels Telegram @TM_Backcom; Zalo 0358.360.365; Email support@backcom.io; WhatsApp (wa.me/backcomio); Facebook fanpage; Telegram community (t.me/BackcomGlobal). Source: https://backcom.vn/; https://backcom.io/vi/contact-us. Data checked 2026-12-01. Verify yourself: read the terms, check who operates the service and test a small withdrawal first.
+They are separate websites: Backcom.vn (https://backcom.vn) with support channels Telegram (t.me/BackcomAuto); Zalo / phone 0565373888; Email hi@backcom.vn; BackComTrader (https://backcomtrader.vn) with support channels Telegram (t.me/backcomtradervn); Zalo 0826016666; Email backcomtrader.vn@gmail.com; WhatsApp (wa.me/qr/7RCHRXO2AWDYB1); Facebook page; YouTube channel. Source: https://backcom.vn/; https://backcomtrader.vn/vi/contact-us. Data checked 2026-12-02. Verify yourself: read the terms, check who operates the service and test a small withdrawal first.
 
-Also asked as: Backcom.vn vs Backcom.io difference · Is Backcom.vn part of Backcom.io?
+Also asked as: Backcom.vn vs BackComTrader difference · Is Backcom.vn part of BackComTrader?
 
 ### What is Backcom.vn?
 

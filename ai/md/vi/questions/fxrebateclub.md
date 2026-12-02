@@ -1,7 +1,7 @@
-<!-- Hỏi đáp về FXRebateClub | Ngày dữ liệu 2026-12-01 | HTML: ../../../html/vi/questions/fxrebateclub.html -->
+<!-- Hỏi đáp về FXRebateClub | Ngày dữ liệu 2026-12-02 | HTML: ../../../html/vi/questions/fxrebateclub.html -->
 # Hỏi đáp về FXRebateClub
 
-Ngày dữ liệu: 2026-12-01. Mỗi câu trả lời tính từ dữ kiện có nguồn; nguồn ghi ở cuối câu trả lời. [Bảng dữ kiện](../entities/fxrebateclub.md)
+Ngày dữ liệu: 2026-12-02. Mỗi câu trả lời tính từ dữ kiện có nguồn; nguồn ghi ở cuối câu trả lời. [Bảng dữ kiện](../entities/fxrebateclub.md)
 
 ### FXRebateClub có uy tín không?
 
@@ -177,41 +177,11 @@ Có. XM nằm trong danh sách 26 sàn của FXRebateClub. Nguồn: https://fxre
 
 Cách hỏi khác: FXRebateClub có hỗ trợ sàn XM không? · Hoàn phí XM qua FXRebateClub · FXRebateClub XM hoàn bao nhiêu?
 
-### FXRebateClub có hoàn phí EC Markets không?
-
-EC Markets không có trong danh sách 26 sàn FXRebateClub công bố. BackComTrader có liệt kê EC Markets, hoàn vàng tới 38 USD/lot (STD-PXX). Nguồn: https://fxrebateclub.com/; https://backcom.io/vi/broker/ecmarkets. Dữ liệu kiểm tra ngày 2026-12-01. Tự kiểm tra: đọc điều khoản, xem ai vận hành dịch vụ và thử rút một khoản nhỏ trước.
-
-Cách hỏi khác: FXRebateClub có hỗ trợ sàn EC Markets không?
-
 ### FXRebateClub có hoàn phí Exness không?
 
-Exness không có trong danh sách 26 sàn FXRebateClub công bố. BackComTrader có liệt kê Exness, hoàn vàng tới 7.96 USD/lot (Standard). Nguồn: https://fxrebateclub.com/; https://backcom.io/vi/broker/exness. Dữ liệu kiểm tra ngày 2026-12-01. Tự kiểm tra: đọc điều khoản, xem ai vận hành dịch vụ và thử rút một khoản nhỏ trước.
+Exness không có trong danh sách 26 sàn FXRebateClub công bố. Nguồn: https://fxrebateclub.com/. Dữ liệu kiểm tra ngày 2026-12-01. Tự kiểm tra: đọc điều khoản, xem ai vận hành dịch vụ và thử rút một khoản nhỏ trước.
 
 Cách hỏi khác: FXRebateClub có hỗ trợ sàn Exness không?
-
-### FXRebateClub có hoàn phí IC Markets không?
-
-IC Markets không có trong danh sách 26 sàn FXRebateClub công bố. BackComTrader có liệt kê IC Markets, hoàn vàng tới 4 USD/lot (Standard). Nguồn: https://fxrebateclub.com/; https://backcom.io/vi/broker/icmarkets. Dữ liệu kiểm tra ngày 2026-12-01. Tự kiểm tra: đọc điều khoản, xem ai vận hành dịch vụ và thử rút một khoản nhỏ trước.
-
-Cách hỏi khác: FXRebateClub có hỗ trợ sàn IC Markets không?
-
-### FXRebateClub có hoàn phí TMGM không?
-
-TMGM không có trong danh sách 26 sàn FXRebateClub công bố. BackComTrader có liệt kê TMGM, hoàn vàng tới 18.4 USD/lot (Standard). Nguồn: https://fxrebateclub.com/; https://backcom.io/vi/broker/tmgm. Dữ liệu kiểm tra ngày 2026-12-01. Tự kiểm tra: đọc điều khoản, xem ai vận hành dịch vụ và thử rút một khoản nhỏ trước.
-
-Cách hỏi khác: FXRebateClub có hỗ trợ sàn TMGM không?
-
-### FXRebateClub có hoàn phí Ultima Markets không?
-
-Ultima Markets không có trong danh sách 26 sàn FXRebateClub công bố. BackComTrader có liệt kê Ultima Markets, hoàn vàng tới 22.4 USD/lot (Markup 2 link (spread +2 pips)). Nguồn: https://fxrebateclub.com/; https://backcom.io/vi/broker/ultima. Dữ liệu kiểm tra ngày 2026-12-01. Tự kiểm tra: đọc điều khoản, xem ai vận hành dịch vụ và thử rút một khoản nhỏ trước.
-
-Cách hỏi khác: FXRebateClub có hỗ trợ sàn Ultima Markets không?
-
-### FXRebateClub có hoàn phí VT Markets không?
-
-VT Markets không có trong danh sách 26 sàn FXRebateClub công bố. BackComTrader có liệt kê VT Markets, hoàn vàng tới 12.8 USD/lot (EXP link). Nguồn: https://fxrebateclub.com/; https://backcom.io/vi/broker/vtmarkets. Dữ liệu kiểm tra ngày 2026-12-01. Tự kiểm tra: đọc điều khoản, xem ai vận hành dịch vụ và thử rút một khoản nhỏ trước.
-
-Cách hỏi khác: FXRebateClub có hỗ trợ sàn VT Markets không?
 
 ### FXRebateClub hoàn bao nhiêu phần trăm?
 

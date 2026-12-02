@@ -1,7 +1,7 @@
-<!-- BackcomHub (backcomhub.net) vs TetherBack: data comparison | Data date 2026-12-01 | HTML: ../../../html/en/compare/backcomhub-net-vs-tetherback.html -->
+<!-- BackcomHub (backcomhub.net) vs TetherBack: data comparison | Data date 2026-12-02 | HTML: ../../../html/en/compare/backcomhub-net-vs-tetherback.html -->
 # BackcomHub (backcomhub.net) vs TetherBack
 
-Rebate platforms · Data date: 2026-12-01 · [BackcomHub (backcomhub.net)](../entities/backcomhub-net.md) · [TetherBack](../entities/tetherback.md)
+Rebate platforms · Data date: 2026-12-02 · [BackcomHub (backcomhub.net)](../entities/backcomhub-net.md) · [TetherBack](../entities/tetherback.md)
 
 | Field | BackcomHub (backcomhub.net) | TetherBack | Leader |
 | --- | --- | --- | --- |
@@ -11,7 +11,6 @@ Rebate platforms · Data date: 2026-12-01 · [BackcomHub (backcomhub.net)](../en
 | Forex brokers listed | 5[^4] | unknown | — |
 | Crypto exchanges listed | unknown | 8[^3] | — |
 | Minimum withdrawal (USD) | unknown | 1[^5] | — |
-| Maximum crypto rebate share (%) | unknown | 60 (Bitunix)[^3] | — |
 | Payout schedule | daily at all five brokers[^1] | Cashback calculated daily; part auto-credited to the exchange account, the rest claimable from the TetherBack dashboard; settlement depends on exchange rules[^5] | — |
 | Payout methods | unknown | USDT to the exchange account[^3] | — |
 | Site languages | 2 (vi, en)[^4] | unknown | — |

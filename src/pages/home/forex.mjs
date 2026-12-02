@@ -1,7 +1,7 @@
 // T1 — /vi/forex (VI only; the source has no EN alternate). Legacy Elementor page on backcom.io:
 // an inline-styled SEO article + a "Danh Sách Sàn Forex" broker carousel with registration popups.
 // Data: src/data/vi/static/forex.json (devtools/T1-forexdata.cjs). Carousel behaviour = ElementorRuntime (module 23535).
-import { esc, data, meta, PAGES, img, ico, seoPage } from './_shared.mjs';
+import { esc, data, meta, PAGES, img, ico, seoPage, hiddenVenue } from './_shared.mjs';
 import { itemList } from '../../lib/seo.mjs';
 import { localize } from './static.mjs';
 
@@ -40,6 +40,10 @@ function popup(id, p) {
 
 export default async function (ctx) {
   const d = data(ctx, 'vi', 'forex'); if (!d) return [];
+  // only the supported brokers' cards and their registration popups (docs/DECISIONS.md "Supported brokers", 2026-12-02)
+  d.cards = d.cards.filter((c) => !hiddenVenue(c.name));
+  const pops = new Set(d.cards.flatMap((c) => c.links.map((l) => l.popup).filter(Boolean)).map(String));
+  d.popups = Object.fromEntries(Object.entries(d.popups || {}).filter(([id]) => pops.has(String(id))));
   const m = meta(ctx, 'vi', 'forex'); const url = PAGES.forex.vi;
   const s = d.settings;
   const body = `<main id="main" class="st-main fx-page">

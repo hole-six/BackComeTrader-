@@ -1,7 +1,7 @@
-<!-- Backcom.vn vs TetherMax: data comparison | Data date 2026-12-01 | HTML: ../../../html/en/compare/backcom-vn-vs-tethermax.html -->
+<!-- Backcom.vn vs TetherMax: data comparison | Data date 2026-12-02 | HTML: ../../../html/en/compare/backcom-vn-vs-tethermax.html -->
 # Backcom.vn vs TetherMax
 
-Rebate platforms · Data date: 2026-12-01 · [Backcom.vn](../entities/backcom-vn.md) · [TetherMax](../entities/tethermax.md)
+Rebate platforms · Data date: 2026-12-02 · [Backcom.vn](../entities/backcom-vn.md) · [TetherMax](../entities/tethermax.md)
 
 | Field | Backcom.vn | TetherMax | Leader |
 | --- | --- | --- | --- |

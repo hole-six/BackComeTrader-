@@ -1,7 +1,7 @@
-<!-- Backcom.vn vs TetherBack: data comparison | Data date 2026-12-01 | HTML: ../../../html/en/compare/backcom-vn-vs-tetherback.html -->
+<!-- Backcom.vn vs TetherBack: data comparison | Data date 2026-12-02 | HTML: ../../../html/en/compare/backcom-vn-vs-tetherback.html -->
 # Backcom.vn vs TetherBack
 
-Rebate platforms · Data date: 2026-12-01 · [Backcom.vn](../entities/backcom-vn.md) · [TetherBack](../entities/tetherback.md)
+Rebate platforms · Data date: 2026-12-02 · [Backcom.vn](../entities/backcom-vn.md) · [TetherBack](../entities/tetherback.md)
 
 | Field | Backcom.vn | TetherBack | Leader |
 | --- | --- | --- | --- |
@@ -12,7 +12,6 @@ Rebate platforms · Data date: 2026-12-01 · [Backcom.vn](../entities/backcom-vn
 | Crypto exchanges listed | unknown | 8[^3] | — |
 | Minimum withdrawal (USD) | unknown | 1[^4] | — |
 | Maximum Forex rebate share (%) | 100 (Exness)[^1] | unknown | — |
-| Maximum crypto rebate share (%) | unknown | 60 (Bitunix)[^3] | — |
 | Payout schedule | Exness: automatic daily; Vantage: automatic daily; XM: automatic daily; IC Markets: automatic monthly[^1] | Cashback calculated daily; part auto-credited to the exchange account, the rest claimable from the TetherBack dashboard; settlement depends on exchange rules[^4] | — |
 | Payout methods | paid automatically to the trader's account/wallet at the broker[^1] | USDT to the exchange account[^3] | — |
 | Site languages | 1 (vi)[^1] | unknown | — |

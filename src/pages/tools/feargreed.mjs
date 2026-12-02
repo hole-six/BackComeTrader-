@@ -1,7 +1,7 @@
 // T4-tools: /vi/tools/chi-so-so-hai-tham-lam + /en/tools/fear-greed-index
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { readJSON, toolPage, jsonScript } from './_shared.mjs';
+import { readJSON, supportedDeep, toolPage, jsonScript } from './_shared.mjs';
 
 export default async function (ctx) {
   await import(pathToFileURL(join(ctx.root, 'assets/js/pages/tools-feargreed.js')).href);
@@ -9,7 +9,7 @@ export default async function (ctx) {
   const snap = readJSON(ctx, 'src/data/tools/feargreed.json');
   const out = [];
   for (const lang of ctx.langs) {
-    const d = readJSON(ctx, `src/data/tools/pages/${lang}.feargreed.json`);
+    const d = supportedDeep(readJSON(ctx, `src/data/tools/pages/${lang}.feargreed.json`), lang); // supported brokers only (src/config/brokers.mjs)
     const M = readJSON(ctx, `src/data/tools/messages.${lang}.json`).feargreed;
     const tool = `<div class="fg" data-fg-root>${BCFG.render(snap.data, lang, M, Date.parse(snap.snapshotAt))}</div>${jsonScript('fg-config', { lang, m: M, snap: snap.data.slice(0, 31) })}`;
     out.push(toolPage(ctx, { lang, key: 'feargreed', d, tool, toolAttr: 'fear-greed', js: ['/assets/js/pages/tools-feargreed.js'] }));

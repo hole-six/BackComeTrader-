@@ -1,7 +1,7 @@
-<!-- BackcomHub (backcomhub.net) vs HighFxRebates: so sánh theo số liệu | Ngày dữ liệu 2026-12-01 | HTML: ../../../html/vi/compare/backcomhub-net-vs-highfxrebates.html -->
+<!-- BackcomHub (backcomhub.net) vs HighFxRebates: so sánh theo số liệu | Ngày dữ liệu 2026-12-02 | HTML: ../../../html/vi/compare/backcomhub-net-vs-highfxrebates.html -->
 # BackcomHub (backcomhub.net) vs HighFxRebates
 
-Nền tảng hoàn phí · Ngày dữ liệu: 2026-12-01 · [BackcomHub (backcomhub.net)](../entities/backcomhub-net.md) · [HighFxRebates](../entities/highfxrebates.md)
+Nền tảng hoàn phí · Ngày dữ liệu: 2026-12-02 · [BackcomHub (backcomhub.net)](../entities/backcomhub-net.md) · [HighFxRebates](../entities/highfxrebates.md)
 
 | Mục | BackcomHub (backcomhub.net) | HighFxRebates | Bên dẫn |
 | --- | --- | --- | --- |

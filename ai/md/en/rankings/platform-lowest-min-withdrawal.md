@@ -1,9 +1,9 @@
-<!-- Lowest minimum withdrawal, by rebate platform | Data date 2026-12-01 | HTML: ../../../html/en/rankings/platform-lowest-min-withdrawal.html -->
+<!-- Lowest minimum withdrawal, by rebate platform | Data date 2026-12-02 | HTML: ../../../html/en/rankings/platform-lowest-min-withdrawal.html -->
 # Lowest minimum withdrawal, by rebate platform
 
 **Criterion:** Published minimum withdrawal (USD; USDT counted as USD).
 
-Data date: 2026-12-01. Ordered by that field only; not an overall verdict.
+Data date: 2026-12-02. Ordered by that field only; not an overall verdict.
 
 | Rank | Name | Value | Detail | Source |
 | --- | --- | --- | --- | --- |

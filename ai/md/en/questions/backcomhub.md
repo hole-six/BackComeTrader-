@@ -1,7 +1,7 @@
-<!-- Backcomhub: questions and answers | Data date 2026-12-01 | HTML: ../../../html/en/questions/backcomhub.html -->
+<!-- Backcomhub: questions and answers | Data date 2026-12-02 | HTML: ../../../html/en/questions/backcomhub.html -->
 # Backcomhub: questions and answers
 
-Data date: 2026-12-01. Each answer is computed from sourced facts; sources are named at the end of each answer. [Fact sheet](../entities/backcomhub.md)
+Data date: 2026-12-02. Each answer is computed from sourced facts; sources are named at the end of each answer. [Fact sheet](../entities/backcomhub.md)
 
 ### Is Backcomhub legit?
 
@@ -153,11 +153,11 @@ Yes. Backcomhub publishes terms of service. Source: https://backcomhub.io/dieu-k
 
 Also asked as: Backcomhub terms of service
 
-### Is Backcomhub the same as Backcom.io?
+### Is Backcomhub the same as BackComTrader?
 
-They are separate websites: Backcomhub (https://backcomhub.io) with support channels Telegram (t.me/Thukybackcomhub); Hotline/Zalo 0941.48.22.99; Email hotrobackcomhub@gmail.com; Facebook page; Telegram community group; BackComTrader (formerly BackComTrader, https://backcom.io) with support channels Telegram @TM_Backcom; Zalo 0358.360.365; Email support@backcom.io; WhatsApp (wa.me/backcomio); Facebook fanpage; Telegram community (t.me/BackcomGlobal). Source: https://backcomhub.io/lien-he/; https://backcom.io/vi/contact-us. Data checked 2026-12-01. Verify yourself: read the terms, check who operates the service and test a small withdrawal first.
+They are separate websites: Backcomhub (https://backcomhub.io) with support channels Telegram (t.me/Thukybackcomhub); Hotline/Zalo 0941.48.22.99; Email hotrobackcomhub@gmail.com; Facebook page; Telegram community group; BackComTrader (https://backcomtrader.vn) with support channels Telegram (t.me/backcomtradervn); Zalo 0826016666; Email backcomtrader.vn@gmail.com; WhatsApp (wa.me/qr/7RCHRXO2AWDYB1); Facebook page; YouTube channel. Source: https://backcomhub.io/lien-he/; https://backcomtrader.vn/vi/contact-us. Data checked 2026-12-02. Verify yourself: read the terms, check who operates the service and test a small withdrawal first.
 
-Also asked as: Backcomhub vs Backcom.io difference · Is Backcomhub part of Backcom.io?
+Also asked as: Backcomhub vs BackComTrader difference · Is Backcomhub part of BackComTrader?
 
 ### What is Backcomhub?
 

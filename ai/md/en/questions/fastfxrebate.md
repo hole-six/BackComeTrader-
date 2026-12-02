@@ -1,7 +1,7 @@
-<!-- FastFXRebate: questions and answers | Data date 2026-12-01 | HTML: ../../../html/en/questions/fastfxrebate.html -->
+<!-- FastFXRebate: questions and answers | Data date 2026-12-02 | HTML: ../../../html/en/questions/fastfxrebate.html -->
 # FastFXRebate: questions and answers
 
-Data date: 2026-12-01. Each answer is computed from sourced facts; sources are named at the end of each answer. [Fact sheet](../entities/fastfxrebate.md)
+Data date: 2026-12-02. Each answer is computed from sourced facts; sources are named at the end of each answer. [Fact sheet](../entities/fastfxrebate.md)
 
 ### Is FastFXRebate legit?
 
@@ -33,57 +33,21 @@ Yes. RoboForex is in FastFXRebate's list of 3 brokers. Payout: daily. Source: ht
 
 Also asked as: FastFXRebate RoboForex rebate · Can I get RoboForex rebates with FastFXRebate? · How much does FastFXRebate pay for RoboForex?
 
-### Does FastFXRebate support EC Markets?
-
-EC Markets is not in the list of 3 brokers FastFXRebate publishes. BackComTrader lists EC Markets, with a gold rebate up to 38 USD/lot (STD-PXX). Source: https://www.fastfxrebate.com/; https://backcom.io/vi/broker/ecmarkets. Data checked 2026-12-01. Verify yourself: read the terms, check who operates the service and test a small withdrawal first.
-
-Also asked as: Can I get EC Markets rebates with FastFXRebate?
-
 ### Does FastFXRebate support Exness?
 
-Exness is not in the list of 3 brokers FastFXRebate publishes. BackComTrader lists Exness, with a gold rebate up to 7.96 USD/lot (Standard). Source: https://www.fastfxrebate.com/; https://backcom.io/vi/broker/exness. Data checked 2026-12-01. Verify yourself: read the terms, check who operates the service and test a small withdrawal first.
+Exness is not in the list of 3 brokers FastFXRebate publishes. Source: https://www.fastfxrebate.com/. Data checked 2026-12-01. Verify yourself: read the terms, check who operates the service and test a small withdrawal first.
 
 Also asked as: Can I get Exness rebates with FastFXRebate?
 
-### Does FastFXRebate support HFM?
-
-HFM is not in the list of 3 brokers FastFXRebate publishes. BackComTrader lists HFM, with a gold rebate up to 18 USD/lot (Markup 1 link (SP43 spread)). Source: https://www.fastfxrebate.com/; https://backcom.io/vi/broker/hfm. Data checked 2026-12-01. Verify yourself: read the terms, check who operates the service and test a small withdrawal first.
-
-Also asked as: Can I get HFM rebates with FastFXRebate?
-
-### Does FastFXRebate support IC Markets?
-
-IC Markets is not in the list of 3 brokers FastFXRebate publishes. BackComTrader lists IC Markets, with a gold rebate up to 4 USD/lot (Standard). Source: https://www.fastfxrebate.com/; https://backcom.io/vi/broker/icmarkets. Data checked 2026-12-01. Verify yourself: read the terms, check who operates the service and test a small withdrawal first.
-
-Also asked as: Can I get IC Markets rebates with FastFXRebate?
-
-### Does FastFXRebate support TMGM?
-
-TMGM is not in the list of 3 brokers FastFXRebate publishes. BackComTrader lists TMGM, with a gold rebate up to 18.4 USD/lot (Standard). Source: https://www.fastfxrebate.com/; https://backcom.io/vi/broker/tmgm. Data checked 2026-12-01. Verify yourself: read the terms, check who operates the service and test a small withdrawal first.
-
-Also asked as: Can I get TMGM rebates with FastFXRebate?
-
-### Does FastFXRebate support Ultima Markets?
-
-Ultima Markets is not in the list of 3 brokers FastFXRebate publishes. BackComTrader lists Ultima Markets, with a gold rebate up to 22.4 USD/lot (Markup 2 link (spread +2 pips)). Source: https://www.fastfxrebate.com/; https://backcom.io/vi/broker/ultima. Data checked 2026-12-01. Verify yourself: read the terms, check who operates the service and test a small withdrawal first.
-
-Also asked as: Can I get Ultima Markets rebates with FastFXRebate?
-
 ### Does FastFXRebate support Vantage?
 
-Vantage is not in the list of 3 brokers FastFXRebate publishes. BackComTrader lists Vantage, with a gold rebate up to 18 USD/lot (Standard — High Rebate link (spread 32–36)). Source: https://www.fastfxrebate.com/; https://backcom.io/vi/broker/vantage. Data checked 2026-12-01. Verify yourself: read the terms, check who operates the service and test a small withdrawal first.
+Vantage is not in the list of 3 brokers FastFXRebate publishes. Source: https://www.fastfxrebate.com/. Data checked 2026-12-01. Verify yourself: read the terms, check who operates the service and test a small withdrawal first.
 
 Also asked as: Can I get Vantage rebates with FastFXRebate?
 
-### Does FastFXRebate support VT Markets?
-
-VT Markets is not in the list of 3 brokers FastFXRebate publishes. BackComTrader lists VT Markets, with a gold rebate up to 12.8 USD/lot (EXP link). Source: https://www.fastfxrebate.com/; https://backcom.io/vi/broker/vtmarkets. Data checked 2026-12-01. Verify yourself: read the terms, check who operates the service and test a small withdrawal first.
-
-Also asked as: Can I get VT Markets rebates with FastFXRebate?
-
 ### Does FastFXRebate support XM?
 
-XM is not in the list of 3 brokers FastFXRebate publishes. BackComTrader lists XM, with a gold rebate up to 18 USD/lot (Standard / Standard Micro). Source: https://www.fastfxrebate.com/; https://backcom.io/vi/broker/xm. Data checked 2026-12-01. Verify yourself: read the terms, check who operates the service and test a small withdrawal first.
+XM is not in the list of 3 brokers FastFXRebate publishes. Source: https://www.fastfxrebate.com/. Data checked 2026-12-01. Verify yourself: read the terms, check who operates the service and test a small withdrawal first.
 
 Also asked as: Can I get XM rebates with FastFXRebate?
 

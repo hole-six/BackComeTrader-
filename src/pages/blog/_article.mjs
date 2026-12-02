@@ -1,6 +1,8 @@
 // T5b-blog: article page template (all root-level /{lang}/{slug} posts). Mirrors backcom.io BlogPost layout.
 import { esc, dec, t2h, I, S, AUTHOR_POST, AVATARS, HEADER_AVATARS, SIDE_BROKERS, TCX, tcxLogo, fmtSlash, isoTime, tocText, coverAttrs } from './_shared.mjs';
 import { excerptLong } from './_data.mjs';
+import { supportedPost } from './_supported.mjs';
+import { isHiddenHref } from '../../config/brokers.mjs';
 import { readFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -305,6 +307,8 @@ export function authorBio(blog, slug, bio) {
 
 // ---------------------------------------------------------------- page
 export function renderArticle(blog, p) {
+  // supported brokers only (docs/DECISIONS.md "Supported brokers" 2026-12-02): hidden-venue widgets / CTAs leave the body
+  p = supportedPost(p);
   const { lang, t } = blog;
   const s = S[lang];
   const url = `/${lang}/${p.slug}`;
@@ -420,7 +424,7 @@ ${related}
 
   // ---- SEO (applied in blog.mjs through src/lib/seo.mjs applySeo): BlogPosting + FAQPage, breadcrumbs, article meta.
   // External sources linked in the body become the article's citations.
-  const citations = [...new Set([...p.html.matchAll(/<a\b[^>]*?href="(https?:\/\/[^"]+)"/g)].map((m) => dec(m[1])).filter((h) => !NOT_CITATION.test(h)))].slice(0, 20);
+  const citations = [...new Set([...p.html.matchAll(/<a\b[^>]*?href="(https?:\/\/[^"]+)"/g)].map((m) => dec(m[1])).filter((h) => !NOT_CITATION.test(h) && !isHiddenHref(h)))].slice(0, 20);
   const authorObj = p.author === 'backcom' ? 'backcom' : { slug: p.author, name: auth.name || aName, image: aAvatarBox, jobTitle: auth.jobTitle || undefined, bio: auth.bio, sameAs: auth.sameAs };
   const seo = {
     type: 'article', pageType: 'WebPage', image: p.cover || undefined, imageAlt: p.coverAlt || p.title, imageWidth: p.cover ? 1920 : undefined, imageHeight: p.cover ? 1080 : undefined,

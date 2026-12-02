@@ -1,7 +1,7 @@
-<!-- Backcomhub vs TetherMax: data comparison | Data date 2026-12-01 | HTML: ../../../html/en/compare/backcomhub-vs-tethermax.html -->
+<!-- Backcomhub vs TetherMax: data comparison | Data date 2026-12-02 | HTML: ../../../html/en/compare/backcomhub-vs-tethermax.html -->
 # Backcomhub vs TetherMax
 
-Rebate platforms · Data date: 2026-12-01 · [Backcomhub](../entities/backcomhub.md) · [TetherMax](../entities/tethermax.md)
+Rebate platforms · Data date: 2026-12-02 · [Backcomhub](../entities/backcomhub.md) · [TetherMax](../entities/tethermax.md)
 
 | Field | Backcomhub | TetherMax | Leader |
 | --- | --- | --- | --- |
@@ -12,7 +12,7 @@ Rebate platforms · Data date: 2026-12-01 · [Backcomhub](../entities/backcomhub
 | Crypto exchanges listed | 6[^2] | 6[^6] | — |
 | Minimum withdrawal (USD) | unknown | 10[^5] | — |
 | Maximum Forex rebate share (%) | 100 (Exness)[^4] | unknown | — |
-| Maximum crypto rebate share (%) | 50 (Bybit)[^2] | 90 (trading fees)[^6] | TetherMax (higher) |
+| Maximum crypto rebate share (%) | unknown | 90 (trading fees)[^6] | — |
 | Payout schedule | Exness: daily at 12:00; all: site states automatic payment every day[^4][^1] | Homepage: "Get paid daily in USDT"; FAQ: each exchange has its own cashback timeline; a withdrawal reaches the exchange account about 5 minutes to 1 hour after the request[^6] | — |
 | Payout methods | Exness internal wallet; Vietnamese bank account[^4] | USDT to the linked partner-exchange account[^5] | — |
 | Site languages | 1 (vi)[^2] | unknown | — |
@@ -24,7 +24,7 @@ The "Leader" column only names which side is higher or lower on that field; it i
 
 ### Backcomhub vs TetherMax
 
-Disclosure items published (of six): Backcomhub 4 (founding year, address, published terms, public rate tables), TetherMax 4 (operating company, address, published terms, public rate tables) (equal). Crypto exchanges listed: Backcomhub 6, TetherMax 6 (equal). Maximum crypto rebate share (%): Backcomhub 50 (Bybit), TetherMax 90 (trading fees); TetherMax higher. Source: the pages listed in the sources field. Data checked 2026-12-01. Verify yourself: read the terms, check who operates the service and test a small withdrawal first.
+Disclosure items published (of six): Backcomhub 4 (founding year, address, published terms, public rate tables), TetherMax 4 (operating company, address, published terms, public rate tables) (equal). Crypto exchanges listed: Backcomhub 6, TetherMax 6 (equal). Source: the pages listed in the sources field. Data checked 2026-12-01. Verify yourself: read the terms, check who operates the service and test a small withdrawal first.
 
 Also asked as: Compare Backcomhub and TetherMax · Difference between Backcomhub and TetherMax · TetherMax vs Backcomhub · Compare TetherMax and Backcomhub · Difference between TetherMax and Backcomhub
 
@@ -39,18 +39,6 @@ Also asked as: Backcomhub or TetherMax, which is more trustworthy? · Is Backcom
 Crypto exchanges listed: Backcomhub 6, TetherMax 6 (equal). Venues both list: Bybit, OKX. Source: https://backcomhub.io/; https://tethermax.io/en. Data checked 2026-12-01. Verify yourself: read the terms, check who operates the service and test a small withdrawal first.
 
 Also asked as: Which supports more brokers, Backcomhub or TetherMax? · TetherMax vs Backcomhub supported brokers · Which supports more brokers, TetherMax or Backcomhub?
-
-### Bybit cashback: Backcomhub vs TetherMax
-
-Bybit fee rebate: Backcomhub 50%, TetherMax 52%. TetherMax returns 2 percentage points more. Source: https://backcomhub.io/; https://tethermax.io/en. Data checked 2026-12-01. Verify yourself: check the exchange's fee page for your region and VIP tier.
-
-Also asked as: Who gives more Bybit fee rebate, Backcomhub or TetherMax? · Backcomhub or TetherMax for Bybit? · Bybit cashback: TetherMax vs Backcomhub · Who gives more Bybit fee rebate, TetherMax or Backcomhub? · TetherMax or Backcomhub for Bybit?
-
-### OKX cashback: Backcomhub vs TetherMax
-
-OKX fee rebate: Backcomhub 20%, TetherMax 55%. TetherMax returns 35 percentage points more. Source: https://backcomhub.io/; https://tethermax.io/en. Data checked 2026-12-01. Verify yourself: check the exchange's fee page for your region and VIP tier.
-
-Also asked as: Who gives more OKX fee rebate, Backcomhub or TetherMax? · Backcomhub or TetherMax for OKX? · OKX cashback: TetherMax vs Backcomhub · Who gives more OKX fee rebate, TetherMax or Backcomhub? · TetherMax or Backcomhub for OKX?
 
 ### Backcomhub vs TetherMax payout methods
 

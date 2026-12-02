@@ -1,9 +1,9 @@
-<!-- FXRebateClub: dữ kiện có nguồn | Ngày dữ liệu 2026-12-01 | HTML: ../../../html/vi/entities/fxrebateclub.html -->
+<!-- FXRebateClub: dữ kiện có nguồn | Ngày dữ liệu 2026-12-02 | HTML: ../../../html/vi/entities/fxrebateclub.html -->
 # FXRebateClub
 
 FXRebateClub là dịch vụ hoàn phí Forex quốc tế thành lập năm 2013, nêu là IB của hơn 28 sàn và trả lại tới 90% phần thù lao nhận từ sàn. Hoàn phí được ghi có hằng tháng.
 
-Nền tảng hoàn phí · Website chính thức: [https://fxrebateclub.com](https://fxrebateclub.com) · Ngày dữ liệu: 2026-12-01
+Nền tảng hoàn phí · Website chính thức: [https://fxrebateclub.com](https://fxrebateclub.com) · Ngày dữ liệu: 2026-12-02
 
 ## Dữ kiện chính
 

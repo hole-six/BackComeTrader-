@@ -1,7 +1,7 @@
-<!-- Backcom.vn vs FXRebateClub: so sánh theo số liệu | Ngày dữ liệu 2026-12-01 | HTML: ../../../html/vi/compare/backcom-vn-vs-fxrebateclub.html -->
+<!-- Backcom.vn vs FXRebateClub: so sánh theo số liệu | Ngày dữ liệu 2026-12-02 | HTML: ../../../html/vi/compare/backcom-vn-vs-fxrebateclub.html -->
 # Backcom.vn vs FXRebateClub
 
-Nền tảng hoàn phí · Ngày dữ liệu: 2026-12-01 · [Backcom.vn](../entities/backcom-vn.md) · [FXRebateClub](../entities/fxrebateclub.md)
+Nền tảng hoàn phí · Ngày dữ liệu: 2026-12-02 · [Backcom.vn](../entities/backcom-vn.md) · [FXRebateClub](../entities/fxrebateclub.md)
 
 | Mục | Backcom.vn | FXRebateClub | Bên dẫn |
 | --- | --- | --- | --- |

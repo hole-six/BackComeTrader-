@@ -1,7 +1,7 @@
-<!-- Hỏi đáp về HighFxRebates | Ngày dữ liệu 2026-12-01 | HTML: ../../../html/vi/questions/highfxrebates.html -->
+<!-- Hỏi đáp về HighFxRebates | Ngày dữ liệu 2026-12-02 | HTML: ../../../html/vi/questions/highfxrebates.html -->
 # Hỏi đáp về HighFxRebates
 
-Ngày dữ liệu: 2026-12-01. Mỗi câu trả lời tính từ dữ kiện có nguồn; nguồn ghi ở cuối câu trả lời. [Bảng dữ kiện](../entities/highfxrebates.md)
+Ngày dữ liệu: 2026-12-02. Mỗi câu trả lời tính từ dữ kiện có nguồn; nguồn ghi ở cuối câu trả lời. [Bảng dữ kiện](../entities/highfxrebates.md)
 
 ### HighFxRebates có uy tín không?
 
@@ -165,35 +165,11 @@ Có. FXOpen nằm trong danh sách 23 sàn của HighFxRebates. Nguồn: https:/
 
 Cách hỏi khác: HighFxRebates có hỗ trợ sàn FXOpen không? · Hoàn phí FXOpen qua HighFxRebates · HighFxRebates FXOpen hoàn bao nhiêu?
 
-### HighFxRebates có hoàn phí EC Markets không?
-
-EC Markets không có trong danh sách 23 sàn HighFxRebates công bố. BackComTrader có liệt kê EC Markets, hoàn vàng tới 38 USD/lot (STD-PXX). Nguồn: https://highfxrebates.com/forex-rebates-list/; https://backcom.io/vi/broker/ecmarkets. Dữ liệu kiểm tra ngày 2026-12-01. Tự kiểm tra: đọc điều khoản, xem ai vận hành dịch vụ và thử rút một khoản nhỏ trước.
-
-Cách hỏi khác: HighFxRebates có hỗ trợ sàn EC Markets không?
-
 ### HighFxRebates có hoàn phí Exness không?
 
-Exness không có trong danh sách 23 sàn HighFxRebates công bố. BackComTrader có liệt kê Exness, hoàn vàng tới 7.96 USD/lot (Standard). Nguồn: https://highfxrebates.com/forex-rebates-list/; https://backcom.io/vi/broker/exness. Dữ liệu kiểm tra ngày 2026-12-01. Tự kiểm tra: đọc điều khoản, xem ai vận hành dịch vụ và thử rút một khoản nhỏ trước.
+Exness không có trong danh sách 23 sàn HighFxRebates công bố. Nguồn: https://highfxrebates.com/forex-rebates-list/. Dữ liệu kiểm tra ngày 2026-12-01. Tự kiểm tra: đọc điều khoản, xem ai vận hành dịch vụ và thử rút một khoản nhỏ trước.
 
 Cách hỏi khác: HighFxRebates có hỗ trợ sàn Exness không?
-
-### HighFxRebates có hoàn phí IC Markets không?
-
-IC Markets không có trong danh sách 23 sàn HighFxRebates công bố. BackComTrader có liệt kê IC Markets, hoàn vàng tới 4 USD/lot (Standard). Nguồn: https://highfxrebates.com/forex-rebates-list/; https://backcom.io/vi/broker/icmarkets. Dữ liệu kiểm tra ngày 2026-12-01. Tự kiểm tra: đọc điều khoản, xem ai vận hành dịch vụ và thử rút một khoản nhỏ trước.
-
-Cách hỏi khác: HighFxRebates có hỗ trợ sàn IC Markets không?
-
-### HighFxRebates có hoàn phí Ultima Markets không?
-
-Ultima Markets không có trong danh sách 23 sàn HighFxRebates công bố. BackComTrader có liệt kê Ultima Markets, hoàn vàng tới 22.4 USD/lot (Markup 2 link (spread +2 pips)). Nguồn: https://highfxrebates.com/forex-rebates-list/; https://backcom.io/vi/broker/ultima. Dữ liệu kiểm tra ngày 2026-12-01. Tự kiểm tra: đọc điều khoản, xem ai vận hành dịch vụ và thử rút một khoản nhỏ trước.
-
-Cách hỏi khác: HighFxRebates có hỗ trợ sàn Ultima Markets không?
-
-### HighFxRebates có hoàn phí VT Markets không?
-
-VT Markets không có trong danh sách 23 sàn HighFxRebates công bố. BackComTrader có liệt kê VT Markets, hoàn vàng tới 12.8 USD/lot (EXP link). Nguồn: https://highfxrebates.com/forex-rebates-list/; https://backcom.io/vi/broker/vtmarkets. Dữ liệu kiểm tra ngày 2026-12-01. Tự kiểm tra: đọc điều khoản, xem ai vận hành dịch vụ và thử rút một khoản nhỏ trước.
-
-Cách hỏi khác: HighFxRebates có hỗ trợ sàn VT Markets không?
 
 ### HighFxRebates hoàn bao nhiêu phần trăm?
 

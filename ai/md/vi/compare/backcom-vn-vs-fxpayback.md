@@ -1,7 +1,7 @@
-<!-- Backcom.vn vs FXPayback: so sánh theo số liệu | Ngày dữ liệu 2026-12-01 | HTML: ../../../html/vi/compare/backcom-vn-vs-fxpayback.html -->
+<!-- Backcom.vn vs FXPayback: so sánh theo số liệu | Ngày dữ liệu 2026-12-02 | HTML: ../../../html/vi/compare/backcom-vn-vs-fxpayback.html -->
 # Backcom.vn vs FXPayback
 
-Nền tảng hoàn phí · Ngày dữ liệu: 2026-12-01 · [Backcom.vn](../entities/backcom-vn.md) · [FXPayback](../entities/fxpayback.md)
+Nền tảng hoàn phí · Ngày dữ liệu: 2026-12-02 · [Backcom.vn](../entities/backcom-vn.md) · [FXPayback](../entities/fxpayback.md)
 
 | Mục | Backcom.vn | FXPayback | Bên dẫn |
 | --- | --- | --- | --- |

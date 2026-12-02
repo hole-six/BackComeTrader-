@@ -1,7 +1,7 @@
-<!-- FXPayback vs FXRebateClub: data comparison | Data date 2026-12-01 | HTML: ../../../html/en/compare/fxpayback-vs-fxrebateclub.html -->
+<!-- FXPayback vs FXRebateClub: data comparison | Data date 2026-12-02 | HTML: ../../../html/en/compare/fxpayback-vs-fxrebateclub.html -->
 # FXPayback vs FXRebateClub
 
-Rebate platforms · Data date: 2026-12-01 · [FXPayback](../entities/fxpayback.md) · [FXRebateClub](../entities/fxrebateclub.md)
+Rebate platforms · Data date: 2026-12-02 · [FXPayback](../entities/fxpayback.md) · [FXRebateClub](../entities/fxrebateclub.md)
 
 | Field | FXPayback | FXRebateClub | Leader |
 | --- | --- | --- | --- |
@@ -34,7 +34,7 @@ Also asked as: FXPayback or FXRebateClub, which is more trustworthy? · Is FXPay
 
 ### FXPayback vs FXRebateClub supported brokers
 
-Forex brokers listed: FXPayback 25, FXRebateClub 26; FXRebateClub more. Venues both list: FBS, FXOpen, FXTM, GO Markets, HFM, InstaForex, JustMarkets, Pepperstone, RoboForex, Tickmill, Vantage, XM. Source: https://fxpayback.com/brokers/; https://fxrebateclub.com/. Data checked 2026-12-01. Verify yourself: read the terms, check who operates the service and test a small withdrawal first.
+Forex brokers listed: FXPayback 25, FXRebateClub 26; FXRebateClub more. Venues both list: FBS, FXOpen, FXTM, GO Markets, InstaForex, JustMarkets, Pepperstone, RoboForex, Tickmill, Vantage, XM. Source: https://fxpayback.com/brokers/; https://fxrebateclub.com/. Data checked 2026-12-01. Verify yourself: read the terms, check who operates the service and test a small withdrawal first.
 
 Also asked as: Which supports more brokers, FXPayback or FXRebateClub? · FXRebateClub vs FXPayback supported brokers · Which supports more brokers, FXRebateClub or FXPayback?
 

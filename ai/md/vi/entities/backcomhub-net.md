@@ -1,9 +1,9 @@
-<!-- BackcomHub (backcomhub.net): dữ kiện có nguồn | Ngày dữ liệu 2026-12-01 | HTML: ../../../html/vi/entities/backcomhub-net.html -->
+<!-- BackcomHub (backcomhub.net): dữ kiện có nguồn | Ngày dữ liệu 2026-12-02 | HTML: ../../../html/vi/entities/backcomhub-net.html -->
 # BackcomHub (backcomhub.net)
 
 BackcomHub (backcomhub.net) là trang hoàn phí Forex cho trader Việt, khác với backcomhub.io. Trang nêu hoàn phí ở 5 sàn Forex, trả hằng ngày, và chưa có chương trình hoàn phí cho sàn Crypto.
 
-Nền tảng hoàn phí · Website chính thức: [https://backcomhub.net](https://backcomhub.net) · Ngày dữ liệu: 2026-12-01
+Nền tảng hoàn phí · Website chính thức: [https://backcomhub.net](https://backcomhub.net) · Ngày dữ liệu: 2026-12-02
 
 ## Dữ kiện chính
 
@@ -73,26 +73,6 @@ Có. IC Markets nằm trong danh sách 5 sàn của BackcomHub (backcomhub.net).
 
 Có. VT Markets nằm trong danh sách 5 sàn của BackcomHub (backcomhub.net). Hoàn vàng XAUUSD: not specified 12.8 USD/lot; EURUSD: all account types 9.3 USD/lot. Nguồn: https://backcomhub.net/vi/. Dữ liệu kiểm tra ngày 2026-12-01. Tự kiểm tra: mức hoàn có thể thay đổi; xem bảng hiện tại trên trang của từng nền tảng trước khi giao dịch.
 
-### BackcomHub (backcomhub.net) có hoàn phí EC Markets không?
-
-EC Markets không có trong danh sách 5 sàn BackcomHub (backcomhub.net) công bố. BackComTrader có liệt kê EC Markets, hoàn vàng tới 38 USD/lot (STD-PXX). Nguồn: https://backcomhub.net/vi/; https://backcom.io/vi/broker/ecmarkets. Dữ liệu kiểm tra ngày 2026-12-01. Tự kiểm tra: đọc điều khoản, xem ai vận hành dịch vụ và thử rút một khoản nhỏ trước.
-
-### BackcomHub (backcomhub.net) có hoàn phí HFM không?
-
-HFM không có trong danh sách 5 sàn BackcomHub (backcomhub.net) công bố. BackComTrader có liệt kê HFM, hoàn vàng tới 18 USD/lot (Markup 1 link (SP43 spread)). Nguồn: https://backcomhub.net/vi/; https://backcom.io/vi/broker/hfm. Dữ liệu kiểm tra ngày 2026-12-01. Tự kiểm tra: đọc điều khoản, xem ai vận hành dịch vụ và thử rút một khoản nhỏ trước.
-
-### BackcomHub (backcomhub.net) có hoàn phí Tickmill không?
-
-Tickmill không có trong danh sách 5 sàn BackcomHub (backcomhub.net) công bố. BackComTrader có liệt kê Tickmill, hoàn vàng tới 16 USD/lot (Classic). Nguồn: https://backcomhub.net/vi/; https://backcom.io/vi/broker/tickmill. Dữ liệu kiểm tra ngày 2026-12-01. Tự kiểm tra: đọc điều khoản, xem ai vận hành dịch vụ và thử rút một khoản nhỏ trước.
-
-### BackcomHub (backcomhub.net) có hoàn phí TMGM không?
-
-TMGM không có trong danh sách 5 sàn BackcomHub (backcomhub.net) công bố. BackComTrader có liệt kê TMGM, hoàn vàng tới 18.4 USD/lot (Standard). Nguồn: https://backcomhub.net/vi/; https://backcom.io/vi/broker/tmgm. Dữ liệu kiểm tra ngày 2026-12-01. Tự kiểm tra: đọc điều khoản, xem ai vận hành dịch vụ và thử rút một khoản nhỏ trước.
-
-### BackcomHub (backcomhub.net) có hoàn phí Ultima Markets không?
-
-Ultima Markets không có trong danh sách 5 sàn BackcomHub (backcomhub.net) công bố. BackComTrader có liệt kê Ultima Markets, hoàn vàng tới 22.4 USD/lot (Markup 2 link (spread +2 pips)). Nguồn: https://backcomhub.net/vi/; https://backcom.io/vi/broker/ultima. Dữ liệu kiểm tra ngày 2026-12-01. Tự kiểm tra: đọc điều khoản, xem ai vận hành dịch vụ và thử rút một khoản nhỏ trước.
-
 ### BackcomHub (backcomhub.net) trả hoàn phí khi nào?
 
 Lịch trả của BackcomHub (backcomhub.net) (theo trang): "daily at all five brokers". Nguồn: https://backcomhub.net/vi/backcom/hoi-dap-backcom/. Dữ liệu kiểm tra ngày 2026-12-01. Tự kiểm tra: sau vài lệnh đầu, xác nhận tiền hoàn đã về đúng nơi nhận.
@@ -109,9 +89,9 @@ BackcomHub (backcomhub.net) có 2 ngôn ngữ: vi, en. Tiếng Việt: có. Ngu�
 
 Kênh hỗ trợ BackcomHub (backcomhub.net) công bố: Telegram (t.me/backcomhubnet). Nguồn: https://backcomhub.net/vi/. Dữ liệu kiểm tra ngày 2026-12-01.
 
-### BackcomHub (backcomhub.net) có phải Backcom.io không?
+### BackcomHub (backcomhub.net) có phải BackComTrader không?
 
-Là hai website khác nhau: BackcomHub (backcomhub.net) (https://backcomhub.net) với kênh hỗ trợ Telegram (t.me/backcomhubnet); BackComTrader (tên cũ BackComTrader, https://backcom.io) với kênh hỗ trợ Telegram @TM_Backcom; Zalo 0358.360.365; Email support@backcom.io; WhatsApp (wa.me/backcomio); Facebook fanpage; Telegram community (t.me/BackcomGlobal). Nguồn: https://backcomhub.net/vi/; https://backcom.io/vi/contact-us. Dữ liệu kiểm tra ngày 2026-12-01. Tự kiểm tra: đọc điều khoản, xem ai vận hành dịch vụ và thử rút một khoản nhỏ trước.
+Là hai website khác nhau: BackcomHub (backcomhub.net) (https://backcomhub.net) với kênh hỗ trợ Telegram (t.me/backcomhubnet); BackComTrader (https://backcomtrader.vn) với kênh hỗ trợ Telegram (t.me/backcomtradervn); Zalo 0826016666; Email backcomtrader.vn@gmail.com; WhatsApp (wa.me/qr/7RCHRXO2AWDYB1); Facebook page; YouTube channel. Nguồn: https://backcomhub.net/vi/; https://backcomtrader.vn/vi/contact-us. Dữ liệu kiểm tra ngày 2026-12-02. Tự kiểm tra: đọc điều khoản, xem ai vận hành dịch vụ và thử rút một khoản nhỏ trước.
 
 [Tất cả câu hỏi về BackcomHub (backcomhub.net)](../questions/backcomhub-net.md)
 

@@ -1,7 +1,7 @@
-<!-- Hỏi đáp về Backcom.vn | Ngày dữ liệu 2026-12-01 | HTML: ../../../html/vi/questions/backcom-vn.html -->
+<!-- Hỏi đáp về Backcom.vn | Ngày dữ liệu 2026-12-02 | HTML: ../../../html/vi/questions/backcom-vn.html -->
 # Hỏi đáp về Backcom.vn
 
-Ngày dữ liệu: 2026-12-01. Mỗi câu trả lời tính từ dữ kiện có nguồn; nguồn ghi ở cuối câu trả lời. [Bảng dữ kiện](../entities/backcom-vn.md)
+Ngày dữ liệu: 2026-12-02. Mỗi câu trả lời tính từ dữ kiện có nguồn; nguồn ghi ở cuối câu trả lời. [Bảng dữ kiện](../entities/backcom-vn.md)
 
 ### Backcom.vn có uy tín không?
 
@@ -45,42 +45,6 @@ Có. IC Markets nằm trong danh sách 4 sàn của Backcom.vn. Tỷ lệ hoàn 
 
 Cách hỏi khác: Backcom.vn có hỗ trợ sàn IC Markets không? · Hoàn phí IC Markets qua Backcom.vn · Backcom.vn IC Markets hoàn bao nhiêu?
 
-### Backcom.vn có hoàn phí EC Markets không?
-
-EC Markets không có trong danh sách 4 sàn Backcom.vn công bố. BackComTrader có liệt kê EC Markets, hoàn vàng tới 38 USD/lot (STD-PXX). Nguồn: https://backcom.vn/; https://backcom.io/vi/broker/ecmarkets. Dữ liệu kiểm tra ngày 2026-12-01. Tự kiểm tra: đọc điều khoản, xem ai vận hành dịch vụ và thử rút một khoản nhỏ trước.
-
-Cách hỏi khác: Backcom.vn có hỗ trợ sàn EC Markets không?
-
-### Backcom.vn có hoàn phí HFM không?
-
-HFM không có trong danh sách 4 sàn Backcom.vn công bố. BackComTrader có liệt kê HFM, hoàn vàng tới 18 USD/lot (Markup 1 link (SP43 spread)). Nguồn: https://backcom.vn/; https://backcom.io/vi/broker/hfm. Dữ liệu kiểm tra ngày 2026-12-01. Tự kiểm tra: đọc điều khoản, xem ai vận hành dịch vụ và thử rút một khoản nhỏ trước.
-
-Cách hỏi khác: Backcom.vn có hỗ trợ sàn HFM không?
-
-### Backcom.vn có hoàn phí Tickmill không?
-
-Tickmill không có trong danh sách 4 sàn Backcom.vn công bố. BackComTrader có liệt kê Tickmill, hoàn vàng tới 16 USD/lot (Classic). Nguồn: https://backcom.vn/; https://backcom.io/vi/broker/tickmill. Dữ liệu kiểm tra ngày 2026-12-01. Tự kiểm tra: đọc điều khoản, xem ai vận hành dịch vụ và thử rút một khoản nhỏ trước.
-
-Cách hỏi khác: Backcom.vn có hỗ trợ sàn Tickmill không?
-
-### Backcom.vn có hoàn phí TMGM không?
-
-TMGM không có trong danh sách 4 sàn Backcom.vn công bố. BackComTrader có liệt kê TMGM, hoàn vàng tới 18.4 USD/lot (Standard). Nguồn: https://backcom.vn/; https://backcom.io/vi/broker/tmgm. Dữ liệu kiểm tra ngày 2026-12-01. Tự kiểm tra: đọc điều khoản, xem ai vận hành dịch vụ và thử rút một khoản nhỏ trước.
-
-Cách hỏi khác: Backcom.vn có hỗ trợ sàn TMGM không?
-
-### Backcom.vn có hoàn phí Ultima Markets không?
-
-Ultima Markets không có trong danh sách 4 sàn Backcom.vn công bố. BackComTrader có liệt kê Ultima Markets, hoàn vàng tới 22.4 USD/lot (Markup 2 link (spread +2 pips)). Nguồn: https://backcom.vn/; https://backcom.io/vi/broker/ultima. Dữ liệu kiểm tra ngày 2026-12-01. Tự kiểm tra: đọc điều khoản, xem ai vận hành dịch vụ và thử rút một khoản nhỏ trước.
-
-Cách hỏi khác: Backcom.vn có hỗ trợ sàn Ultima Markets không?
-
-### Backcom.vn có hoàn phí VT Markets không?
-
-VT Markets không có trong danh sách 4 sàn Backcom.vn công bố. BackComTrader có liệt kê VT Markets, hoàn vàng tới 12.8 USD/lot (EXP link). Nguồn: https://backcom.vn/; https://backcom.io/vi/broker/vtmarkets. Dữ liệu kiểm tra ngày 2026-12-01. Tự kiểm tra: đọc điều khoản, xem ai vận hành dịch vụ và thử rút một khoản nhỏ trước.
-
-Cách hỏi khác: Backcom.vn có hỗ trợ sàn VT Markets không?
-
 ### Backcom.vn hoàn bao nhiêu phần trăm?
 
 Tỷ lệ hoàn Backcom.vn công bố: Exness: 100%; Vantage: 100%; XM: 90%; IC Markets: 100%. Nguồn: https://backcom.vn/. Dữ liệu kiểm tra ngày 2026-12-01. Tự kiểm tra: đọc điều khoản, xem ai vận hành dịch vụ và thử rút một khoản nhỏ trước.
@@ -123,11 +87,11 @@ Tuyên bố trên trang Backcom.vn (chưa đối chiếu cơ quan đăng ký): S
 
 Cách hỏi khác: Nhãn hiệu Backcom của Backcom.vn
 
-### Backcom.vn có phải Backcom.io không?
+### Backcom.vn có phải BackComTrader không?
 
-Là hai website khác nhau: Backcom.vn (https://backcom.vn) với kênh hỗ trợ Telegram (t.me/BackcomAuto); Zalo / phone 0565373888; Email hi@backcom.vn; BackComTrader (tên cũ BackComTrader, https://backcom.io) với kênh hỗ trợ Telegram @TM_Backcom; Zalo 0358.360.365; Email support@backcom.io; WhatsApp (wa.me/backcomio); Facebook fanpage; Telegram community (t.me/BackcomGlobal). Nguồn: https://backcom.vn/; https://backcom.io/vi/contact-us. Dữ liệu kiểm tra ngày 2026-12-01. Tự kiểm tra: đọc điều khoản, xem ai vận hành dịch vụ và thử rút một khoản nhỏ trước.
+Là hai website khác nhau: Backcom.vn (https://backcom.vn) với kênh hỗ trợ Telegram (t.me/BackcomAuto); Zalo / phone 0565373888; Email hi@backcom.vn; BackComTrader (https://backcomtrader.vn) với kênh hỗ trợ Telegram (t.me/backcomtradervn); Zalo 0826016666; Email backcomtrader.vn@gmail.com; WhatsApp (wa.me/qr/7RCHRXO2AWDYB1); Facebook page; YouTube channel. Nguồn: https://backcom.vn/; https://backcomtrader.vn/vi/contact-us. Dữ liệu kiểm tra ngày 2026-12-02. Tự kiểm tra: đọc điều khoản, xem ai vận hành dịch vụ và thử rút một khoản nhỏ trước.
 
-Cách hỏi khác: Backcom.vn và Backcom.io có giống nhau không? · Backcom.vn khác gì Backcom.io?
+Cách hỏi khác: Backcom.vn và BackComTrader có giống nhau không? · Backcom.vn khác gì BackComTrader?
 
 ### Backcom.vn là gì?
 

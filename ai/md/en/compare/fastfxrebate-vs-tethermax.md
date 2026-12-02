@@ -1,7 +1,7 @@
-<!-- FastFXRebate vs TetherMax: data comparison | Data date 2026-12-01 | HTML: ../../../html/en/compare/fastfxrebate-vs-tethermax.html -->
+<!-- FastFXRebate vs TetherMax: data comparison | Data date 2026-12-02 | HTML: ../../../html/en/compare/fastfxrebate-vs-tethermax.html -->
 # FastFXRebate vs TetherMax
 
-Rebate platforms · Data date: 2026-12-01 · [FastFXRebate](../entities/fastfxrebate.md) · [TetherMax](../entities/tethermax.md)
+Rebate platforms · Data date: 2026-12-02 · [FastFXRebate](../entities/fastfxrebate.md) · [TetherMax](../entities/tethermax.md)
 
 | Field | FastFXRebate | TetherMax | Leader |
 | --- | --- | --- | --- |

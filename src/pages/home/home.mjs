@@ -1,7 +1,8 @@
 // T1 — Homepage /vi and /en. Data: src/data/{lang}/static/home.json (extracted from backcom.io SSR + RSC props).
 import { readdirSync, readFileSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
-import { esc, img, localizeHtml, data, meta, PAGES, ico, wh, partnerCounts, brokersFromData, BRAND, brandHtml, brandText, brandMark, brandDeep } from './_shared.mjs';
+import { esc, img, localizeHtml, data, meta, PAGES, ico, wh, partnerCounts, brokersFromData, BRAND, brandHtml, brandText, brandMark, brandDeep,
+  isSupported, isHiddenHref, venueOf, kindSupported, hiddenVenue, supportedNames, joinNames } from './_shared.mjs';
 import { applySeo, financialService, faqPage } from '../../lib/seo.mjs';
 import { HERO_V2, statIcon, stepIcon, hubSection } from './home-v2.mjs'; // home v2 identity pass (docs/research/home-v2/NOTES.md)
 
@@ -237,8 +238,23 @@ function latestPosts(ctx, lang, snapshot) {
   return snapshot.map((s) => ({ ...s, img: img(s.img) }));
 }
 
+// Home only features articles that are not about a hidden broker / exchange (docs/DECISIONS.md "Supported brokers"); the
+// articles themselves stay on the blog. Gaps are filled with the next newest posts.
+function supportedPosts(ctx, lang, list) {
+  const ok = (p) => !mentionsHidden(p.title) && !mentionsHidden(p.desc);
+  const out = list.filter(ok);
+  if (out.length >= list.length) return out;
+  const dir = join(ctx.root, 'src/data', lang, 'posts');
+  if (!existsSync(dir)) return out;
+  const have = new Set(out.map((p) => p.href));
+  const more = readdirSync(dir).filter((f) => f.endsWith('.json')).map((f) => JSON.parse(readFileSync(join(dir, f), 'utf8')))
+    .filter((p) => p.published && p.title && p.url && !have.has(p.url)).sort((a, b) => (b.published + (b.updated || '')).localeCompare(a.published + (a.updated || '')))
+    .map((p) => ({ href: p.url, img: p.cover, cat: p.category, date: p.published.split('-').reverse().join('/'), title: p.title, desc: p.description })).filter(ok);
+  return [...out, ...more].slice(0, list.length);
+}
+
 function blogSection(ctx, d, lang) {
-  const b = d.blog; const posts = latestPosts(ctx, lang, b.posts);
+  const b = d.blog; const posts = supportedPosts(ctx, lang, latestPosts(ctx, lang, b.posts));
   const meta = (p) => `<span class="bl-meta"><span class="bl-cat">${esc(p.cat)}</span><span aria-hidden="true" class="bl-dot"></span><span class="bl-date">${esc(p.date)}</span></span>`;
   const pic = (p, cls) => p.img ? `<img src="${esc(p.img)}" alt="${esc(p.title)}" width="1200" height="675" loading="lazy" decoding="async" class="${cls}">` : `<span class="${cls} bl-ph"></span>`;
   const [lead, ...rest] = posts; const side = rest.slice(0, 4); const bottom = rest.slice(4, 8);
@@ -416,7 +432,7 @@ function body(ctx, d, lang) {
           <div data-rv="right" class="pt-sum"><span>${esc(pt.foot[0])}</span><span class="pt-sum__v"><span class="pt-sum__dot"></span>${esc(pt.foot[1])}</span></div>
         </div>
       </div>
-      <div class="pt-marquee" aria-hidden="true" data-md-skip><div class="pt-track">${[0, 1, 2, 3].map(() => pt.logos.map((l) => `<img src="${esc(img(l.src))}" alt="" style="height:${l.h}px" loading="lazy" class="pt-logo">`).join('')).join('')}</div></div>
+      <div class="pt-marquee" aria-hidden="true" data-md-skip><div class="pt-track">${Array.from({ length: Math.max(4, 2 * Math.ceil(20 / Math.max(1, pt.logos.length))) }, () => 0).map(() => pt.logos.map((l) => `<img src="${esc(img(l.src))}" alt="" style="height:${l.h}px" loading="lazy" class="pt-logo">`).join('')).join('')}</div></div>
     </div>
     ${pt.quick?.length ? `<nav aria-label="${esc(pt.quickLabel || '')}" class="hm-quick">${pt.quick.map((q) => `<a href="${esc(q.href)}">${esc(q.text)}</a>`).join('')}</nav>` : ''}
   </section>
@@ -430,6 +446,64 @@ function body(ctx, d, lang) {
 </div>`;
 }
 
+// ---------- Supported brokers (docs/DECISIONS.md "Supported brokers", owner 2026-12-02; switch: src/config/brokers.mjs) ----------
+// The captured home data stays verbatim; at render time only the supported venues are offered: calculator chips, the broker
+// picker (and its market tabs), partner logos, testimonials that name a hidden venue, and the FAQ answers that list venues
+// or offer crypto rebates. Counts and venue lists in the copy are handled by data() (_shared.mjs supportedText / countText).
+const HIDDEN_NAME_RE = /\b(?:HFM|HF Markets|EC ?Markets|IC Markets|VT ?Markets|Ultima(?: Markets)?|Tickmill|TMGM|OKX|Bybit|BingX|Binance|Bitget|MEXC|Gate(?:\.io)?|KuCoin|Bitunix)\b/gi;
+const mentionsHidden = (s) => (String(s || '').match(HIDDEN_NAME_RE) || []).some(hiddenVenue);
+const offered = (b) => !hiddenVenue(b.name) && !(b.url && isHiddenHref(b.url));
+const FAQ_SUPPORT = {
+  vi: { q: /Hỗ Trợ Những Sàn Nào/i, a: (names, n) => `<p>BackComTrader hiện hỗ trợ ${n} sàn Forex: ${names} — hoàn phí tự động trên cả ${n} sàn.</p>` },
+  en: { q: /Which Brokers Does BackComTrader Support/i, a: (names, n) => `<p>BackComTrader currently supports ${n} Forex brokers: ${names} — rebates are paid automatically on all ${n}.</p>` },
+};
+// EN answers that offer crypto rebates, while no exchange is supported (null = the question is dropped)
+const FAQ_FOREX_ONLY = {
+  en: [
+    [/^Is BackComTrader Trustworthy/i, (a) => a.replace(/Forex &(?:amp;)? Crypto rebate services/, 'Forex rebate services')],
+    [/^What Rebate Rates/i, () => "<p>Up to 100% of the IB commission the broker pays per lot, depending on the broker and account type. Each broker's exact rate is in the broker list and rebate calculator on this page.</p>"],
+    [/^Why Get Rebates/i, (a, names) => `<p>On every lot you trade, the broker pays a commission to its introducing broker (IB). With BackComTrader that commission comes back to you, so your real trading cost goes down while your trading conditions stay exactly the same. Rebates are credited automatically and can be withdrawn anytime. Supports ${names} — transparent, permanent, no hidden fees.</p>`],
+    [/^What Is A Rebate/i, (a) => a.replace('a Crypto/Forex broker', 'a Forex broker')],
+    [/^Can I Get Rebates If I Already Have/i, () => '<p>Yes. Just switch your IB partner to BackComTrader, or open a new account under BackComTrader. We provide detailed guides for each broker.</p>'],
+    [/^How Do Crypto Rebates And Forex Rebates Differ/i, null],
+  ],
+  vi: [],
+};
+function supportedHome(d, lang, total) {
+  const names = joinNames(supportedNames(), lang);
+  if (d.calc?.brokers) d.calc.brokers = d.calc.brokers.filter(offered);
+  if (d.ex?.groups) {
+    d.ex.groups = d.ex.groups.map((g) => ({ ...g, cards: g.cards.filter(offered) }))
+      .filter((g) => g.cards.length || (g.market === 'forex' && kindSupported('forex')) || (g.market === 'crypto' && kindSupported('crypto')));
+    const markets = new Set(d.ex.groups.map((g) => g.market));
+    d.ex.tabs = (d.ex.tabs || []).filter((t) => markets.has(t.key));
+  }
+  // "19 brokers & exchanges supported" / "10 sàn Forex đang hỗ trợ" (eco live chip): the exact supported count
+  if (typeof d.eco?.live === 'string') {
+    d.eco.live = d.eco.live.replace(/^\d+\+?(?= )/, String(total));
+    if (!kindSupported('crypto')) d.eco.live = d.eco.live.replace(/brokers (?:&|and) exchanges/, 'brokers');
+  }
+  if (d.partner?.logos) d.partner.logos = d.partner.logos.filter((l) => !hiddenVenue(String(l.src).split('/').pop().replace(/\.\w+$/, '')));
+  if (d.tw?.cols) {
+    const keep = (f) => !mentionsHidden(f.role) && !mentionsHidden(f.quote) && (kindSupported('crypto') || !/\bcrypto\b/i.test(f.role));
+    const all = d.tw.cols.flat();
+    if (!all.every(keep)) {
+      const kept = all.filter(keep); const n = d.tw.cols.length;
+      d.tw.cols = Array.from({ length: n }, (_, c) => kept.filter((_, i) => i % n === c)).filter((c) => c.length);
+    }
+  }
+  if (d.faq?.items) {
+    const sup = FAQ_SUPPORT[lang];
+    d.faq.items = d.faq.items.map((it) => (sup && sup.q.test(it.q) ? { ...it, a: sup.a(names, total) } : it));
+    if (!kindSupported('crypto')) {
+      for (const [q, fn] of FAQ_FOREX_ONLY[lang] || []) {
+        d.faq.items = d.faq.items.flatMap((it) => (q.test(it.q) ? (fn ? [{ ...it, a: fn(it.a, names) }] : []) : [it]));
+      }
+    }
+  }
+  return d;
+}
+
 export default async function (ctx) {
   const out = [];
   const { total } = partnerCounts(ctx);
@@ -437,9 +511,11 @@ export default async function (ctx) {
     const d = data(ctx, lang, 'home');
     if (d?.hero && HERO_V2[lang]) Object.assign(d.hero, HERO_V2[lang]); // BackComTrader hero copy (home v2)
     if (!d) continue;
-    // partner count from data (docs/DECISIONS.md): the "supported exchanges" stat is the total; the "why" stat follows its title
-    if (d.hero?.stats?.[0]) d.hero.stats[0].value = `${total}+`;
-    const w0 = d.why?.stats?.[0]; if (w0 && /^\d+\+$/.test(w0.value || '')) { const n = /(\d+)\+/.exec(w0.title || '')?.[1]; if (n) { w0.value = `${n}+`; w0.sr = `${n}+`; } }
+    supportedHome(d, lang, total);
+    // partner count from data (docs/DECISIONS.md): the "supported exchanges" stat is the total; the "why" stat follows its title.
+    // Exact count of the supported venues (docs/DECISIONS.md "Supported brokers", 2026-12-02): "3", not "19+".
+    if (d.hero?.stats?.[0]) d.hero.stats[0].value = `${total}`;
+    const w0 = d.why?.stats?.[0]; if (w0 && /^\d+\+?$/.test(w0.value || '')) { const n = /(\d+)/.exec(w0.title || '')?.[1]; if (n) { w0.value = `${n}`; w0.sr = `${n}`; } }
     const m = meta(ctx, lang, 'home');
     const url = PAGES.home[lang];
     const html = ctx.renderPage({

@@ -14,7 +14,8 @@
 // @graph before </head>. seoHead() is the alternative for the `head:` argument; it skips the tags renderPage prints
 // today (LAYOUT_OWNS below), so keep LAYOUT_OWNS in sync if T0 changes layout.mjs.
 
-import { BRAND, brandText, brandTitle } from '../config/brand.mjs';
+import { BRAND, brandText, brandTitle, SAME_AS } from '../config/brand.mjs';
+import { filterBrokers, kindSupported } from '../config/brokers.mjs';
 
 export const ORIGIN = 'https://backcomtrader.vn';
 export const LANGS = ['vi', 'en'];
@@ -37,14 +38,9 @@ export const ENTITY = {
   // >=112x112, square. Swap for a 1024px tile when T0 ships one (live site: /brand/kit/backcomio-icon-tile-dark.png 1024x1024).
   logo: { url: `${ORIGIN}/assets/img/brand/icon-512.png`, width: 512, height: 512 },
   email: 'backcomtrader.vn@gmail.com',
-  twitter: '@backcom_io',
-  sameAs: [
-    'https://www.facebook.com/backcom.io',
-    'https://x.com/backcom_io',
-    'https://t.me/backcomtradervn',
-    'https://www.youtube.com/@backcomglobal',
-    'https://www.tiktok.com/@backcom.io',
-  ],
+  // no X account since the owner's socials decision (docs/DECISIONS.md "Socials", 2026-12-02): no twitter:site tag
+  twitter: undefined,
+  sameAs: [...SAME_AS], // src/config/brand.mjs SOCIALS: the owner's accounts (docs/DECISIONS.md "Socials")
   description: {
     vi: 'BackComTrader là nền tảng hoàn phí giao dịch (rebate) cho trader. Trader mở tài khoản sàn qua mã đối tác của BackComTrader và được hoàn lại một phần hoa hồng IB mà sàn trả cho đối tác.',
     en: 'BackComTrader is a trading rebate service. Traders open a broker or exchange account under the BackComTrader partner code and receive part of the IB commission back.',
@@ -53,7 +49,10 @@ export const ENTITY = {
     vi: 'BackComTrader không giữ tiền, không nhận lệnh và không quản lý tài khoản của khách.',
     en: 'BackComTrader never holds client funds, takes orders or manages accounts.',
   },
-  serviceType: { vi: 'Hoàn phí giao dịch forex và crypto (hoàn hoa hồng IB)', en: 'Forex and crypto trading fee rebates (IB commission rebates)' },
+  // crypto is named only while an exchange is supported (src/config/brokers.mjs, docs/DECISIONS.md "Supported brokers")
+  serviceType: kindSupported('crypto')
+    ? { vi: 'Hoàn phí giao dịch forex và crypto (hoàn hoa hồng IB)', en: 'Forex and crypto trading fee rebates (IB commission rebates)' }
+    : { vi: 'Hoàn phí giao dịch forex (hoàn hoa hồng IB)', en: 'Forex trading fee rebates (IB commission rebates)' },
   editorial: { vi: 'Ban Biên Tập BackComTrader', en: 'BackComTrader Editorial Team', url: { vi: '/vi/author/backcom', en: '/en/author/backcom' } },
   defaultImage: { vi: `${ORIGIN}/assets/img/brand/og-home-vi.jpg`, en: `${ORIGIN}/assets/img/brand/og-home-en.jpg`, width: 1200, height: 630 },
 };
@@ -295,6 +294,8 @@ export function breadcrumbs(url, items = [], lang) {
  */
 export function financialService(o = {}) {
   const lang = langOf(o.url, o.lang);
+  // offers list only the supported brokers (src/config/brokers.mjs), whatever the caller passes
+  if (o.brokers) o = { ...o, brokers: filterBrokers(o.brokers.filter((b) => b && (b.url || b.name)), 'url').filter((b) => filterBrokers([b], 'name').length) };
   return {
     '@type': 'FinancialService', '@id': ENTITY.serviceId, name: o.name || ENTITY.name, url: abs(o.url || `/${lang}`),
     description: o.description || `${ENTITY.description[lang]} ${ENTITY.nonCustodial[lang]}`,

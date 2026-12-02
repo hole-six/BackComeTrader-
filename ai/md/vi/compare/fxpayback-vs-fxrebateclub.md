@@ -1,7 +1,7 @@
-<!-- FXPayback vs FXRebateClub: so sánh theo số liệu | Ngày dữ liệu 2026-12-01 | HTML: ../../../html/vi/compare/fxpayback-vs-fxrebateclub.html -->
+<!-- FXPayback vs FXRebateClub: so sánh theo số liệu | Ngày dữ liệu 2026-12-02 | HTML: ../../../html/vi/compare/fxpayback-vs-fxrebateclub.html -->
 # FXPayback vs FXRebateClub
 
-Nền tảng hoàn phí · Ngày dữ liệu: 2026-12-01 · [FXPayback](../entities/fxpayback.md) · [FXRebateClub](../entities/fxrebateclub.md)
+Nền tảng hoàn phí · Ngày dữ liệu: 2026-12-02 · [FXPayback](../entities/fxpayback.md) · [FXRebateClub](../entities/fxrebateclub.md)
 
 | Mục | FXPayback | FXRebateClub | Bên dẫn |
 | --- | --- | --- | --- |
@@ -34,7 +34,7 @@ Cách hỏi khác: FXPayback hay FXRebateClub uy tín hơn? · FXPayback hay FXR
 
 ### FXPayback và FXRebateClub hỗ trợ sàn nào?
 
-Số sàn Forex liệt kê: FXPayback 25, FXRebateClub 26; FXRebateClub nhiều hơn. Sàn cả hai cùng có: FBS, FXOpen, FXTM, GO Markets, HFM, InstaForex, JustMarkets, Pepperstone, RoboForex, Tickmill, Vantage, XM. Nguồn: https://fxpayback.com/brokers/; https://fxrebateclub.com/. Dữ liệu kiểm tra ngày 2026-12-01. Tự kiểm tra: đọc điều khoản, xem ai vận hành dịch vụ và thử rút một khoản nhỏ trước.
+Số sàn Forex liệt kê: FXPayback 25, FXRebateClub 26; FXRebateClub nhiều hơn. Sàn cả hai cùng có: FBS, FXOpen, FXTM, GO Markets, InstaForex, JustMarkets, Pepperstone, RoboForex, Tickmill, Vantage, XM. Nguồn: https://fxpayback.com/brokers/; https://fxrebateclub.com/. Dữ liệu kiểm tra ngày 2026-12-01. Tự kiểm tra: đọc điều khoản, xem ai vận hành dịch vụ và thử rút một khoản nhỏ trước.
 
 Cách hỏi khác: FXPayback hay FXRebateClub nhiều sàn hơn? · FXRebateClub và FXPayback hỗ trợ sàn nào? · FXRebateClub hay FXPayback nhiều sàn hơn?
 

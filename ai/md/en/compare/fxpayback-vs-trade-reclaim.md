@@ -1,7 +1,7 @@
-<!-- FXPayback vs Trade Reclaim: data comparison | Data date 2026-12-01 | HTML: ../../../html/en/compare/fxpayback-vs-trade-reclaim.html -->
+<!-- FXPayback vs Trade Reclaim: data comparison | Data date 2026-12-02 | HTML: ../../../html/en/compare/fxpayback-vs-trade-reclaim.html -->
 # FXPayback vs Trade Reclaim
 
-Rebate platforms · Data date: 2026-12-01 · [FXPayback](../entities/fxpayback.md) · [Trade Reclaim](../entities/trade-reclaim.md)
+Rebate platforms · Data date: 2026-12-02 · [FXPayback](../entities/fxpayback.md) · [Trade Reclaim](../entities/trade-reclaim.md)
 
 | Field | FXPayback | Trade Reclaim | Leader |
 | --- | --- | --- | --- |
@@ -13,7 +13,6 @@ Rebate platforms · Data date: 2026-12-01 · [FXPayback](../entities/fxpayback.m
 | Crypto exchanges listed | unknown | 9[^5] | — |
 | Minimum withdrawal (USD) | 1[^1] | 20[^4] | FXPayback (lower) |
 | Maximum Forex rebate share (%) | 90 (IB commission)[^1] | unknown | — |
-| Maximum crypto rebate share (%) | unknown | 35 (Bitunix)[^5] | — |
 | Payout schedule | Rebates credited daily for most brokers, typically within 24 hours of the trade closing (withdrawal timing: see withdrawal_terms)[^1] | Cashback builds up daily; withdraw anytime (timing depends on each exchange affiliate reporting)[^5] | — |
 | Payout methods | local bank transfer; Skrill; crypto wallets (USDT and others)[^1] | USDT to the user's own wallet[^5] | — |
 | Site languages | 5 (en, ar, id, pt, th)[^6] | unknown | — |

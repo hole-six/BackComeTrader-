@@ -1,7 +1,7 @@
-<!-- DCTopTrade vs TetherBack: data comparison | Data date 2026-12-01 | HTML: ../../../html/en/compare/dctoptrade-vs-tetherback.html -->
+<!-- DCTopTrade vs TetherBack: data comparison | Data date 2026-12-02 | HTML: ../../../html/en/compare/dctoptrade-vs-tetherback.html -->
 # DCTopTrade vs TetherBack
 
-Rebate platforms · Data date: 2026-12-01 · [DCTopTrade](../entities/dctoptrade.md) · [TetherBack](../entities/tetherback.md)
+Rebate platforms · Data date: 2026-12-02 · [DCTopTrade](../entities/dctoptrade.md) · [TetherBack](../entities/tetherback.md)
 
 | Field | DCTopTrade | TetherBack | Leader |
 | --- | --- | --- | --- |
@@ -12,7 +12,6 @@ Rebate platforms · Data date: 2026-12-01 · [DCTopTrade](../entities/dctoptrade
 | Crypto exchanges listed | unknown | 8[^4] | — |
 | Minimum withdrawal (USD) | unknown | 1[^5] | — |
 | Maximum Forex rebate share (%) | 100 (IB commission)[^2] | unknown | — |
-| Maximum crypto rebate share (%) | unknown | 60 (Bitunix)[^4] | — |
 | Payout schedule | Most brokers in the table settle daily by lots traded; cycle differs by broker[^2] | Cashback calculated daily; part auto-credited to the exchange account, the rest claimable from the TetherBack dashboard; settlement depends on exchange rules[^5] | — |
 | Payout methods | unknown | USDT to the exchange account[^4] | — |
 | Site languages | 2 (vi, en)[^2] | unknown | — |

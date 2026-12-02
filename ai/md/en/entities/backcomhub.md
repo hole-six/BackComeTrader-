@@ -1,9 +1,9 @@
-<!-- Backcomhub: sourced facts | Data date 2026-12-01 | HTML: ../../../html/en/entities/backcomhub.html -->
+<!-- Backcomhub: sourced facts | Data date 2026-12-02 | HTML: ../../../html/en/entities/backcomhub.html -->
 # Backcomhub
 
 Backcomhub is a Vietnamese trading rebate (backcom) service for Forex and crypto traders that works as an IB of the brokers; backcomhub.com redirects to backcomhub.io. The homepage lists 6 Forex/CFD brokers and 6 crypto exchanges.
 
-Rebate platforms · Official website: [https://backcomhub.io](https://backcomhub.io) · Data date: 2026-12-01
+Rebate platforms · Official website: [https://backcomhub.io](https://backcomhub.io) · Data date: 2026-12-02
 
 ## Key facts
 

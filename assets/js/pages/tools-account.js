@@ -55,7 +55,9 @@
     if (!root) return;
     var cfg = JSON.parse(document.getElementById('ac-config').textContent);
     var t = cfg.t, L = cfg.lang, B = cfg.brokers;
-    var form = root.querySelector('form'), input = root.querySelector('[data-ac=value]'), lab = root.querySelector('[data-ac=label]'), hint = root.querySelector('[data-ac=hint]'),
+    // supported brokers only (docs/DECISIONS.md "Supported brokers"; the layout sets window.BC_SUPPORTED from src/config/brokers.mjs)
+    var SUP = window.BC_SUPPORTED || ['exness', 'xm', 'vantage'];
+    ['forex', 'crypto'].forEach(function (k) { B[k] = (B[k] || []).filter(function (b) { return SUP.indexOf(b.slug) >= 0; }); });    var form = root.querySelector('form'), input = root.querySelector('[data-ac=value]'), lab = root.querySelector('[data-ac=label]'), hint = root.querySelector('[data-ac=hint]'),
       err = root.querySelector('[data-ac=error]'), status = root.querySelector('[data-ac=status]'), submit = root.querySelector('[data-ac=submit]'), remain = root.querySelector('[data-ac=remaining]'),
       out = root.querySelector('[data-ac=result]'), grid = root.querySelector('[data-ac=brokers]'), viNote = root.querySelector('[data-ac=vinote]'), capWrap = root.querySelector('[data-ac=captcha]');
     var kind = 'forex', slug = B.forex[0].slug, phase = 'idle', gen = 0, ctrl = null, pollT = null, tickT = null, startedAt = 0, current = null, ts = null, tsWidget = null;

@@ -1,9 +1,9 @@
-<!-- HighFxRebates: dữ kiện có nguồn | Ngày dữ liệu 2026-12-01 | HTML: ../../../html/vi/entities/highfxrebates.html -->
+<!-- HighFxRebates: dữ kiện có nguồn | Ngày dữ liệu 2026-12-02 | HTML: ../../../html/vi/entities/highfxrebates.html -->
 # HighFxRebates
 
 HighFxRebates (HFR) là dịch vụ hoàn phí Forex và Crypto do PipRebate Ltd vận hành, hoạt động từ 2008; piprebate.com đổi tên thành highfxrebates.com vào tháng 8/2024.
 
-Nền tảng hoàn phí · Website chính thức: [https://highfxrebates.com](https://highfxrebates.com) · Ngày dữ liệu: 2026-12-01
+Nền tảng hoàn phí · Website chính thức: [https://highfxrebates.com](https://highfxrebates.com) · Ngày dữ liệu: 2026-12-02
 
 ## Dữ kiện chính
 

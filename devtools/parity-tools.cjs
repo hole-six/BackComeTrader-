@@ -541,33 +541,50 @@ async function account(browser) {
     return r.fulfill({ status: m.status, contentType: 'application/json', headers: m.headers || {}, body: JSON.stringify(m.body) });
   });
   const kindOf = (slug) => (['okx', 'bybit', 'binance', 'bingx', 'mexc', 'kucoin', 'bitget', 'gate-io', 'bitunix'].includes(slug) ? 'crypto' : 'forex');
+  // Supported brokers (docs/DECISIONS.md "Supported brokers" 2026-12-02; switch src/config/brokers.mjs): the checker lists only the
+  // supported brokers, so the expected broker lists are limited to them and flows that need a hidden broker are skipped (SKIP);
+  // the VI support-channel check uses the offline result of a supported broker when no manual broker is left.
+  const SUPB = require('../src/config/brokers.mjs');
+  const on = (slug) => SUPB.isSupported(slug);
+  const skipT = (id) => console.log(`SKIP  ${id}  (hidden broker: docs/DECISIONS.md "Supported brokers")`);
+  const FX_ALL = ['exness', 'xm', 'vantage', 'hfm', 'icmarkets', 'ecmarkets', 'vtmarkets', 'ultima', 'tickmill', 'tmgm'];
+  const CX_ALL = ['okx', 'bybit', 'binance', 'bingx', 'mexc', 'kucoin', 'bitget', 'gate-io', 'bitunix'];
+  const FX = FX_ALL.filter(on), CX = CX_ALL.filter(on);
   async function pick(slug) { if (kindOf(slug) === 'crypto') await page.locator('[data-kind=crypto]').click(); await page.locator(`[data-broker="${slug}"]`).click(); }
   await page.goto(url);
   // L51/L52 defaults
   const d = await page.evaluate(() => ({ kinds: [...document.querySelectorAll('[data-kind]')].map((b) => [b.dataset.kind, b.getAttribute('aria-pressed'), b.querySelector('span').textContent]), brokers: [...document.querySelectorAll('[data-broker]')].map((b) => b.dataset.broker), sel: document.querySelector('[data-broker][aria-pressed=true]').dataset.broker }));
-  check('L52 default tab Forex (10) / Crypto (9), broker Exness', eq(d.kinds, [['forex', 'true', '10'], ['crypto', 'false', '9']]) && d.sel === 'exness', JSON.stringify(d.kinds) + d.sel);
-  check('L51 forex brokers order', eq(d.brokers, ['exness', 'xm', 'vantage', 'hfm', 'icmarkets', 'ecmarkets', 'vtmarkets', 'ultima', 'tickmill', 'tmgm']), d.brokers.join(','));
-  await page.locator('[data-kind=crypto]').click();
+  // the Forex / Crypto tabs only show while both kinds have a supported broker
+  const expKinds = FX.length && CX.length ? [['forex', 'true', String(FX.length)], ['crypto', 'false', String(CX.length)]] : [];
+  check(`L52 default tab Forex (${FX.length})${CX.length ? ` / Crypto (${CX.length})` : ', no crypto tab'}, broker Exness`, eq(d.kinds, expKinds) && d.sel === 'exness', JSON.stringify(d.kinds) + d.sel);
+  check('L51 forex brokers order', eq(d.brokers, FX), d.brokers.join(','));
+  if (!CX.length) skipT('L51/L52 crypto brokers order; switching tab selects its first broker');
+  else { await page.locator('[data-kind=crypto]').click();
   const cb = await page.evaluate(() => [[...document.querySelectorAll('[data-broker]')].map((b) => b.dataset.broker), document.querySelector('[data-broker][aria-pressed=true]').dataset.broker]);
-  check('L51/L52 crypto brokers order; switching tab selects its first broker', eq(cb[0], ['okx', 'bybit', 'binance', 'bingx', 'mexc', 'kucoin', 'bitget', 'gate-io', 'bitunix']) && cb[1] === 'okx', cb.join(' | '));
+  check('L51/L52 crypto brokers order; switching tab selects its first broker', eq(cb[0], CX) && cb[1] === CX[0], cb.join(' | ')); }
   // L53 input config
   await page.goto(url);
   const cfg = {};
-  for (const s of ['exness', 'xm', 'hfm', 'okx', 'icmarkets', 'bitunix']) {
+  for (const s of ['exness', 'xm', 'hfm', 'okx', 'icmarkets', 'bitunix'].filter(on)) {
     await pick(s);
     cfg[s] = await page.evaluate(() => { const i = document.querySelector('[data-ac=value]'); return [i.type, i.inputMode, i.maxLength, i.placeholder, document.querySelector('[data-ac=label]').textContent]; });
     if (kindOf(s) === 'crypto') await page.locator('[data-kind=forex]').click();
   }
   const expCfg = { exness: ['email', 'email', 254, t.form.phEmail, t.form.labelEmail.replace('{broker}', 'Exness')], xm: ['text', 'numeric', 16, t.form.phAccount, t.form.labelXm], hfm: ['text', 'numeric', 16, t.form.phAccount, t.form.labelHfm], okx: ['text', 'numeric', 24, t.form.phUid, t.form.labelUid.replace('{broker}', 'OKX')], icmarkets: ['text', 'text', 254, t.form.phEmail, t.form.labelManual.replace('{broker}', 'IC Markets')], bitunix: ['text', 'text', 254, t.form.phUid, t.form.labelManual.replace('{broker}', 'Bitunix')] };
+  for (const k of Object.keys(expCfg)) if (!on(k)) delete expCfg[k];
   check('L53 input type/inputmode/maxLength/placeholder/label per broker type', eq(cfg, expCfg), JSON.stringify(cfg));
   const where = await page.evaluate(() => { const a = document.querySelector('[data-ac=hint] a'); return [a.getAttribute('href'), a.textContent]; });
   check('L53 hint ends with "Where do I find it?" -> #where-to-find', eq(where, ['#where-to-find', t.form.where]), where.join(','));
   // L52 input cleared unless same input type
+  // start from Exness: the L53 loop above used to end on the crypto tab (-> Exness); with the hidden brokers gone it ends on XM
+  // (docs/DECISIONS.md "Supported brokers" 2026-12-02)
+  await pick('exness');
   await page.locator('[data-ac=value]').fill('a@b.co'); await pick('vantage');
   const kept = await page.locator('[data-ac=value]').inputValue(); await pick('xm'); const cleared = await page.locator('[data-ac=value]').inputValue();
   check('L52 input kept when type unchanged (exness->vantage), cleared otherwise', kept === 'a@b.co' && cleared === '', `${kept}|${cleared}`);
   // validation vectors
   for (const [i, v] of vec('account-checker/validate').entries()) {
+    if (!on(v.input.broker)) { skipT(`TV acc-validate#${i + 1} ${v.input.broker}`); continue; }
     await page.goto(url); posts = [];
     mode = { status: 422, body: { success: false, error: 'invalid_input', errors: { captcha: ['failed'] }, data: null } };
     await pick(v.input.broker);
@@ -584,6 +601,7 @@ async function account(browser) {
   }
   // mask vectors through a manual broker (Bitunix: email or 4–20 digits)
   for (const [i, v] of vec('account-checker/mask').entries()) {
+    if (!on('bitunix')) { skipT(`TV acc-mask#${i + 1} (needs the manual broker Bitunix)`); continue; }
     await page.goto(url); await pick('bitunix');
     await page.locator('[data-ac=value]').fill(v.input); await page.locator('[data-ac=submit]').click();
     const m = await page.evaluate(() => { const r = document.querySelector('[data-ac=result] .is-mono'); return r && r.textContent; });
@@ -610,9 +628,10 @@ async function account(browser) {
   const cl = await page.evaluate(() => [document.querySelector('[data-ac=error]').hidden, document.querySelector('[data-ac=value]').getAttribute('aria-invalid'), document.querySelector('[data-ac=hint]').hidden]);
   check('L54 typing clears the error', eq(cl, [true, null, false]), cl.join(','));
   // L55 manual submit label
-  await pick('icmarkets');
+  if (!on('icmarkets')) skipT('L55 manual submit label "Ask Support To Check"');
+  else { await pick('icmarkets');
   const ml = (await page.locator('[data-ac=submit]').textContent()).trim();
-  check('L55 manual submit label "Ask Support To Check"', ml === t.form.submitManual, ml);
+  check('L55 manual submit label "Ask Support To Check"', ml === t.form.submitManual, ml); }
   // L56 checking state
   await page.goto(url); await pick('xm');
   mode = { status: 422, delay: 800, body: { success: false, errors: { captcha: ['failed'] }, data: null } };
@@ -632,10 +651,11 @@ async function account(browser) {
   check('L59 chua-ve forex: register #how-to + existing #existing-account + support (WhatsApp)', c && eq(c.links.map((l) => l[0]), ['/en/broker/xm#how-to', '/en/broker/xm#existing-account', '/en/go/whatsapp']), JSON.stringify(c && c.links));
   const steps = await page.evaluate(() => [document.querySelectorAll('.ac-guide li').length, !!document.querySelector('.ac-tip')]);
   check('L59 chua-ve shows "how to move" steps + delay tip', steps[0] > 0 && steps[1], steps.join(','));
-  await run('okx', '48291037', { status: 200, body: { success: true, data: { state: 'chua-ve', reason: 'left_ib', masked: '4829•••37' } } });
+  if (!on('okx')) skipT('L59 chua-ve left_ib: textLeftIb, no delay tip; crypto adds support');
+  else { await run('okx', '48291037', { status: 200, body: { success: true, data: { state: 'chua-ve', reason: 'left_ib', masked: '4829•••37' } } });
   c = await card();
   const tip = await page.evaluate(() => !!document.querySelector('.ac-tip'));
-  check('L59 chua-ve left_ib: textLeftIb, no delay tip; crypto adds support', c && c.text === t.result.textLeftIb && !tip && c.links.some((l) => l[0] === '/en/exchange/okx#how-to') && c.links.some((l) => l[0] === '/en/go/whatsapp'), JSON.stringify(c));
+  check('L59 chua-ve left_ib: textLeftIb, no delay tip; crypto adds support', c && c.text === t.result.textLeftIb && !tip && c.links.some((l) => l[0] === '/en/exchange/okx#how-to') && c.links.some((l) => l[0] === '/en/go/whatsapp'), JSON.stringify(c)); }
   await run('xm', '12345', { status: 200, body: { success: true, data: { state: 'chua-kiem', reason: 'busy', masked: '1234•••45' } } });
   c = await card();
   check('L59 chua-kiem busy: textBusy + support channel 1 & 2', c && c.text === t.result.textBusy.replace('{broker}', 'XM') && eq(c.links.map((l) => l[0]), ['/en/go/whatsapp', 'mailto:support%40backcom.io']), JSON.stringify(c));
@@ -662,7 +682,7 @@ async function account(browser) {
   check('L58 Stop cancels polling', posts.length === 1 && !(await card()), `posts ${posts.length}`);
   // L72 switching broker aborts in-flight
   await run('xm', '12345', { hold: true });
-  await pick('hfm');
+  await pick(on('hfm') ? 'hfm' : 'exness'); // any other broker (HFM is hidden)
   const ab = await page.evaluate(() => [document.querySelector('[data-ac=submit]').disabled, !!document.querySelector('[data-ac=result] section')]);
   check('L72 switching broker aborts in-flight request (form usable again)', eq(ab, [false, false]), ab.join(','));
   // offline fallback (no backend: 404) -> chat-channel CTA, never a fake verdict
@@ -672,11 +692,13 @@ async function account(browser) {
   await storageClean(page, 'A2 account-checker: no tool storage');
   // VI specifics
   await page.goto(`${BASE}/vi/tools/kiem-tra-tai-khoan`);
-  await page.locator('[data-kind=crypto]').click();
+  if (!CX.length) skipT('L60 VI crypto note (no crypto tab)');
+  else { await page.locator('[data-kind=crypto]').click();
   const note = await page.evaluate(() => { const n = document.querySelector('[data-ac=vinote]'); return n && !n.hidden ? n.textContent : null; });
-  check('L60 VI crypto note', note === ACC.vi.form.viCryptoNote, note);
-  await page.locator('[data-broker=bitunix]').click();
-  await page.locator('[data-ac=value]').fill('12345678'); await page.locator('[data-ac=submit]').click();
+  check('L60 VI crypto note', note === ACC.vi.form.viCryptoNote, note); }
+  if (on('bitunix')) { await page.locator('[data-broker=bitunix]').click();
+  await page.locator('[data-ac=value]').fill('12345678'); await page.locator('[data-ac=submit]').click(); }
+  else { mode = { status: 404, body: {} }; await pick('xm'); await page.locator('[data-ac=value]').fill('12345'); await page.locator('[data-ac=submit]').click(); await page.waitForTimeout(300); }
   const vl = await page.evaluate(() => [...document.querySelectorAll('[data-ac=result] a')].map((a) => a.getAttribute('href')));
   check('L59 VI support channels /vi/go/telegram + /vi/go/zalo', eq(vl, ['/vi/go/telegram', '/vi/go/zalo']), vl.join(','));
   const vw = await page.setViewportSize({ width: 375, height: 800 }).then(() => page.evaluate(() => [document.documentElement.scrollWidth, innerWidth]));

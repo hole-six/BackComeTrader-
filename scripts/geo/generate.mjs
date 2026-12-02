@@ -14,6 +14,7 @@ import { readFileSync, writeFileSync, mkdirSync, readdirSync, existsSync, rmSync
 import { dirname, join, posix } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { BRAND as SITE_BRAND, brandText } from '../../src/config/brand.mjs';
+import { isSupported, isHiddenPath, SUPPORTED } from '../../src/config/brokers.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const ENT_DIR = join(ROOT, 'src/data/geo/entities');
@@ -24,7 +25,7 @@ const TOKENS_V2 = join(ROOT, 'docs/brand/tokens-v2.css');
 /** Main site. Every link to backcom.io is built from this one constant. */
 export const BASE_MAIN = 'https://backcomtrader.vn';
 /** Hub origin (subdomain still undecided). Used only where absolute URLs are mandatory: canonical, hreflang, sitemap, JSON-LD. */
-const HUB_BASE = (process.env.GEO_HUB_BASE || 'https://compare.backcom.io').replace(/\/+$/, '');
+const HUB_BASE = (process.env.GEO_HUB_BASE || 'https://backcomtrader.vn/ai/html') /* mounted at /ai/ (scripts/geo/mount.mjs); no backcom.io host (DECISIONS 2026-12-02) */.replace(/\/+$/, '');
 /** backcom.io withholds Vietnamese crypto-exchange content (Decree 284/2026/NĐ-CP). The VI hub mirrors that policy. */
 const VI_CRYPTO = false;
 const LANGS = ['vi', 'en'];
@@ -34,8 +35,15 @@ const HUB_NAME = { vi: 'BackComTrader: dữ kiện so sánh hoàn phí', en: 'Ba
 const PARTIAL_LISTS = new Set(['tethermax', 'backcomhub']);
 
 // ---- load ------------------------------------------------------------------------------------------
-const ENTS = readdirSync(ENT_DIR).filter((f) => f.endsWith('.json'))
-  .map((f) => JSON.parse(readFileSync(join(ENT_DIR, f), 'utf8')))
+// Supported brokers switch (src/config/brokers.mjs, docs/DECISIONS.md "Supported brokers", owner 2026-12-02): a broker or
+// exchange entity carries BackComTrader's rebate table for that venue (backcom_rebate, partner code, signup page), so its
+// pages, pairs, rankings and Q&A would present it as supported. Only supported venues and the rebate platforms (BackComTrader
+// and its competitors) are loaded; the hidden venues' fact files stay in src/data/geo/entities for when they come back.
+// Competitors' own venue lists still name hidden venues: those answers are about the competitor, not BackComTrader.
+const ALL_ENTS = readdirSync(ENT_DIR).filter((f) => f.endsWith('.json'))
+  .map((f) => JSON.parse(readFileSync(join(ENT_DIR, f), 'utf8')));
+export const HIDDEN_ENTS = ALL_ENTS.filter((e) => e.type !== 'rebate-platform' && !isSupported(e.slug)).map((e) => e.slug);
+const ENTS = ALL_ENTS.filter((e) => e.type === 'rebate-platform' || isSupported(e.slug))
   .sort((a, b) => TYPES.indexOf(a.type) - TYPES.indexOf(b.type) || (a.slug === 'backcom' ? -1 : b.slug === 'backcom' ? 1 : a.name.localeCompare(b.name)));
 const E = Object.fromEntries(ENTS.map((e) => [e.slug, e]));
 const BC = E.backcom;
@@ -156,7 +164,7 @@ const names = (e) => [e.name, ...goodAliases(e)];
 const VI_TXT = {
   daily: 'hằng ngày', monthly: 'hằng tháng', 'weekly (every Monday)': 'hằng tuần (thứ Hai)', 'within minutes of order close': 'vài phút sau khi đóng lệnh',
   morning: 'buổi sáng', 'same day': 'trong ngày', 'start of each month': 'đầu mỗi tháng', 'trading account': 'tài khoản giao dịch',
-  'Backcom.io wallet': 'ví BackComTrader', 'Tickmill trading account': 'tài khoản giao dịch Tickmill', 'TMGM trading account (paid by TMGM)': 'tài khoản giao dịch TMGM (TMGM trả)',
+  'Backcom.io wallet': 'ví BackComTrader', 'BackComTrader wallet': 'ví BackComTrader', 'Tickmill trading account': 'tài khoản giao dịch Tickmill', 'TMGM trading account (paid by TMGM)': 'tài khoản giao dịch TMGM (TMGM trả)',
   'IB wallet in the EC Markets client portal': 'ví IB trong khu vực khách hàng EC Markets', 'every Monday': 'mỗi thứ Hai', hourly: 'mỗi giờ', instant: 'tức thì',
   'spot + futures': 'spot + futures',
 };
@@ -680,7 +688,8 @@ function platformSingles(lang, p) {
   const N = names(p); const nm = p.name; const each = (fn) => N.flatMap(fn);
   const isBC = p.slug === 'backcom';
 
-  intent(lang, { ...T, id: `${p.slug}-trust`, verify: 'platform' },
+  // BackComTrader's entity carries owner-confirmed facts only (DECISIONS "NO backcom.io anywhere"): no disclosure items, no record
+  if (!isBC || ['founded', 'company_entity', 'address', 'governing_law', 'terms_published', 'transparency'].some((k) => has(p, k))) intent(lang, { ...T, id: `${p.slug}-trust`, verify: 'platform' },
     L(lang, each((n) => [`${n} có uy tín không?`, `${n} có lừa đảo không?`, `${n} có đáng tin không?`, `${n} có an toàn không?`, `${n} có thật không?`]),
       each((n) => [`Is ${n} legit?`, `Is ${n} trustworthy?`, `Is ${n} a scam?`, `Is ${n} safe?`, `Can I trust ${n}?`])),
     (A) => L(lang, `Không có kết luận "uy tín" duy nhất. Đo bằng sáu mục công bố (năm thành lập, pháp nhân, địa chỉ, luật áp dụng, điều khoản, bảng mức hoàn công khai): `, `There is no single trust verdict. Measured by six published-disclosure items (founding year, operating company, address, governing law, terms, public rate tables): `) + disclosureText(lang, A, p));
@@ -752,7 +761,7 @@ function platformSingles(lang, p) {
     }
   }
   if (isBC) {
-    const mine = new Set([...(p.fields.supported_brokers.value), ...(p.fields.supported_exchanges.value)].map((n) => venueSlug(n) || nkey(n)));
+    const mine = new Set([...(p.fields.supported_brokers?.value || []), ...(p.fields.supported_exchanges?.value || [])].map((n) => venueSlug(n) || nkey(n)));
     const others = new Map();
     for (const q of byType('rebate-platform')) {
       if (q.slug === 'backcom' || !inLang(lang, q)) continue;
@@ -769,8 +778,11 @@ function platformSingles(lang, p) {
         L(lang, [`BackComTrader có hoàn phí ${o.name} không?`, `BackComTrader có hỗ trợ sàn ${o.name} không?`], [`Does BackComTrader support ${o.name}?`, `Can I get ${o.name} rebates with BackComTrader?`]),
         (A) => {
           const bk = o.key; const list = pItems(lang, p, bk);
-          const n = A.count(list.map(({ i }) => A.ref(p, bk, String(i))));
+          if (!list) skip();
           const by = o.by.map((q) => { const idx = (q.fields[bk].value).findIndex((x) => (venueSlug(x) || nkey(x)) === k); A.v(q, bk, String(idx)); return q.name; });
+          // no exchange supported (owner decision 2026-12-02): say so instead of "a list of 0 exchanges"
+          if (!list.length) { A.v(p, bk); return L(lang, `Không. BackComTrader hiện không hỗ trợ sàn ${bk === 'supported_brokers' ? 'Forex' : 'crypto'} nào. Nền tảng có liệt kê ${o.name}: ${jn(lang, by)}.`, `No. BackComTrader currently supports no ${bk === 'supported_brokers' ? 'Forex brokers' : 'crypto exchanges'}. Platforms that list ${o.name}: ${jn(lang, by)}.`); }
+          const n = A.count(list.map(({ i }) => A.ref(p, bk, String(i))));
           return L(lang, `Không. ${o.name} không có trong danh sách ${n} sàn của BackComTrader. Nền tảng có liệt kê ${o.name}: ${jn(lang, by)}.`, `No. ${o.name} is not in BackComTrader's list of ${n} ${bk === 'supported_brokers' ? 'brokers' : 'exchanges'}. Platforms that list ${o.name}: ${jn(lang, by)}.`);
         });
     }
@@ -865,11 +877,11 @@ function platformSingles(lang, p) {
   // Name disambiguation: similarly named services vs BackComTrader
   if (!isBC && /backcom/i.test(p.name + p.slug)) {
     intent(lang, { ...T, id: `${p.slug}-same-as-backcom`, verify: 'platform' },
-      L(lang, [`${nm} có phải Backcom.io không?`, `${nm} và Backcom.io có giống nhau không?`, `${nm} khác gì Backcom.io?`], [`Is ${nm} the same as Backcom.io?`, `${nm} vs Backcom.io difference`, `Is ${nm} part of Backcom.io?`]),
+      L(lang, [`${nm} có phải BackComTrader không?`, `${nm} và BackComTrader có giống nhau không?`, `${nm} khác gì BackComTrader?`], [`Is ${nm} the same as BackComTrader?`, `${nm} vs BackComTrader difference`, `Is ${nm} part of BackComTrader?`]), // DECISIONS "NO backcom.io anywhere"
       (A) => {
         const a = A.v(p, 'support_channels'); const b = A.v(BC, 'support_channels');
-        return L(lang, `Là hai website khác nhau: ${nm} (${p.website}) với kênh hỗ trợ ${a.join('; ')}; BackComTrader (tên cũ Backcom.io, ${BC.website}) với kênh hỗ trợ ${b.join('; ')}.`,
-          `They are separate websites: ${nm} (${p.website}) with support channels ${a.join('; ')}; BackComTrader (formerly Backcom.io, ${BC.website}) with support channels ${b.join('; ')}.`);
+        return L(lang, `Là hai website khác nhau: ${nm} (${p.website}) với kênh hỗ trợ ${a.join('; ')}; BackComTrader (${BC.website}) với kênh hỗ trợ ${b.join('; ')}.`,
+          `They are separate websites: ${nm} (${p.website}) with support channels ${a.join('; ')}; BackComTrader (${BC.website}) with support channels ${b.join('; ')}.`);
       });
   }
 
@@ -1515,7 +1527,7 @@ const FIELD_LABEL = {
   payout_frequency: ['Lịch trả', 'Payout schedule'], payout_methods: ['Cách nhận tiền', 'Payout methods'], min_withdrawal_usd: ['Rút tối thiểu (USD)', 'Minimum withdrawal (USD)'],
   fees_to_user: ['Phí với trader', 'Fees to the trader'], transparency: ['Minh bạch bảng hoàn', 'Rate transparency'], languages: ['Ngôn ngữ', 'Languages'], support_channels: ['Kênh hỗ trợ', 'Support channels'],
   referral_program: ['Giới thiệu bạn bè', 'Referral program'], vip_program: ['Chương trình VIP', 'VIP program'], tracking_dashboard: ['App theo dõi', 'Tracking app'],
-  terms_published: ['Điều khoản', 'Terms of service'], stated_trademark: ['Nhãn hiệu (tự công bố)', 'Trademark (stated)'], headquarters: ['Trụ sở', 'Headquarters'],
+  terms_published: ['Điều khoản', 'Terms of service'], social_profiles: ['Mạng xã hội', 'Social profiles'], stated_trademark: ['Nhãn hiệu (tự công bố)', 'Trademark (stated)'], headquarters: ['Trụ sở', 'Headquarters'],
 };
 const flabel = (lang, k) => (FIELD_LABEL[k] ? FIELD_LABEL[k][lang === 'vi' ? 0 : 1] : k);
 const TABLE_FIELDS = new Set(['regulators', 'account_types', 'deposit_methods', 'withdrawal_methods', 'xauusd_rebate', 'eurusd_rebate', 'rebate_share_pct', 'payout_frequency', 'payout_methods', 'withdrawal_terms', 'referral_program']);
@@ -1837,7 +1849,7 @@ for (const l of LANGS) {
 STATS.pages = Object.fromEntries(['entities', 'compare', 'questions', 'rankings', 'index'].map((k) => [k, plan.filter((p) => p.kind === k).length]));
 
 // llms.txt / llms-full.txt / index.md
-const llms = [`# ${HUB_NAME.en}`, '', `> Sourced facts, comparisons and Q&A about Forex brokers, crypto exchanges and trading-rebate platforms (BackComTrader and services traders compare it with). Data date ${DATA_DATE}. Every number traces to a source URL and check date; unverified facts are marked unknown.`, '',
+const llms = [`# ${HUB_NAME.en}`, '', `> Sourced facts, comparisons and Q&A about ${byType('exchange').length ? 'Forex brokers, crypto exchanges' : `the Forex brokers BackComTrader supports (${byType('broker').map((e) => e.name).join(', ')})`} and trading-rebate platforms (BackComTrader and services traders compare it with). Data date ${DATA_DATE}. Every number traces to a source URL and check date; unverified facts are marked unknown.`, '',
   'Paths are relative to this hub root. Main site: ' + BASE_MAIN + '. Vietnamese pages carry no crypto-exchange content (BackComTrader policy under Decree 284/2026/NĐ-CP).', '',
   '## Data', '- [entities.json](data/entities.json): all entities with sourced fields', `- [qa.jsonl](data/qa.jsonl): ${QA.length} question/answer records (id, lang, question, answer, entities, fields, sources, data_date, facts)`, '- [comparisons.json](data/comparisons.json): pairwise comparison rows', ''];
 for (const lang of LANGS) {
@@ -1860,4 +1872,21 @@ W('index.md', [`# ${HUB_NAME.en} / ${HUB_NAME.vi}`, '', METHOD.en, '', METHOD.vi
   '## Start here', '- [English index](md/en/index.md) · [HTML](html/en/index.html)', '- [Mục lục tiếng Việt](md/vi/index.md) · [HTML](html/vi/index.html)', '- [llms.txt](llms.txt) · [llms-full.txt](llms-full.txt)', '- Data: [entities.json](data/entities.json) · [qa.jsonl](data/qa.jsonl) · [comparisons.json](data/comparisons.json)', '',
   '## Mounting', `The hub root is this folder. Content links are relative. Absolute URLs (canonical, hreflang, sitemap, JSON-LD) use HUB_BASE=${HUB_BASE}; regenerate with GEO_HUB_BASE=https://<subdomain> node scripts/geo/generate.mjs once the subdomain is chosen. Main-site links use BASE_MAIN=${BASE_MAIN}.`, ''].join('\n'));
 
+// Supported brokers guard (docs/DECISIONS.md 2026-12-02): no hub file may link a main-site page that is not built
+// (hidden broker / exchange pages, crypto-only promos). Fails the run instead of shipping a dead link.
+{
+  const bad = [];
+  const MAIN_LINK = new RegExp(`${BASE_MAIN.replace(/[.]/g, '\\.')}(/[^\\s"'<>)\\]]*)`, 'g');
+  const scan = (dir) => {
+    for (const n of readdirSync(dir, { withFileTypes: true })) {
+      const p = join(dir, n.name);
+      if (n.isDirectory()) { scan(p); continue; }
+      if (!/\.(md|html|txt|json|jsonl|xml)$/.test(n.name)) continue;
+      for (const m of readFileSync(p, 'utf8').matchAll(MAIN_LINK)) if (isHiddenPath(m[1])) bad.push(`${p.slice(OUT.length + 1)}: ${m[1]}`);
+    }
+  };
+  scan(OUT);
+  if (bad.length) { console.error(`generate: ${bad.length} link(s) to hidden main-site pages\n${bad.slice(0, 20).join('\n')}`); process.exit(1); }
+}
+STATS.supported = SUPPORTED; STATS.hidden_entities = HIDDEN_ENTS;
 console.log(JSON.stringify(STATS, null, 1));

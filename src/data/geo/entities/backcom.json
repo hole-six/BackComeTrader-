@@ -1,353 +1,67 @@
 {
   "slug": "backcom",
-  "name": "Backcom.io",
+  "name": "BackComTrader",
   "type": "rebate-platform",
   "aliases": [
-    "BackCom",
-    "Backcom",
-    "Backcom.io"
+    "BackComTrader"
   ],
-  "website": "https://backcom.io",
+  "website": "https://backcomtrader.vn",
   "summary": {
-    "vi": "Backcom.io là nền tảng hoàn phí giao dịch Forex và Crypto: trader đăng ký sàn qua mã đối tác (IB) của Backcom.io và nhận lại tới 100% hoa hồng IB ở sàn Forex, tới 60% phí giao dịch ở sàn Crypto. Website liệt kê 10 sàn Forex và 9 sàn Crypto.",
-    "en": "Backcom.io is a Forex and crypto trading rebate platform: traders sign up with a broker through the Backcom.io partner (IB) code and get back up to 100% of the IB commission on Forex brokers and up to 60% of trading fees on crypto exchanges. The site lists 10 Forex brokers and 9 crypto exchanges."
+    "vi": "BackComTrader là nền tảng hoàn phí giao dịch Forex, thuộc sở hữu của hai nhà đồng sáng lập Nam Anh (CEO) và Hà Vi. Theo quyết định của chủ sở hữu ngày 2026-12-02, BackComTrader hiện hỗ trợ 3 sàn Forex: Exness, XM và Vantage.",
+    "en": "BackComTrader is a Forex trading rebate platform owned by its two co-founders, Nam Anh (CEO) and Hà Vi. Per the owner decision of 2026-12-02, BackComTrader currently supports 3 Forex brokers: Exness, XM and Vantage."
   },
   "fields": {
-    "founded": {
-      "value": 2024,
-      "source": "https://backcom.io/en/about-us",
-      "checked": "2026-12-01"
-    },
-    "governing_law": {
-      "value": "Vietnam (Terms of Service v2.0, section 14.3; disputes: VIAC arbitration with user consent, or a competent court)",
-      "source": "https://backcom.io/vi/term-of-service",
-      "checked": "2026-12-01"
-    },
     "supported_brokers": {
       "value": [
         "Exness",
         "XM",
-        "HFM",
-        "Vantage",
-        "IC Markets",
-        "Tickmill",
-        "VT Markets",
-        "EC Markets",
-        "Ultima Markets",
-        "TMGM"
+        "Vantage"
       ],
-      "source": "https://backcom.io/vi/broker",
-      "checked": "2026-12-01"
+      "source": "https://backcomtrader.vn/vi/broker",
+      "checked": "2026-12-02",
+      "note": "owner decision 2026-12-02 (docs/DECISIONS.md \"Supported brokers\"): BackComTrader currently supports only Exness, XM, Vantage."
     },
     "supported_exchanges": {
-      "value": [
-        "OKX",
-        "Bybit",
-        "Binance",
-        "Gate.io",
-        "KuCoin",
-        "Bitget",
-        "BingX",
-        "MEXC",
-        "Bitunix"
-      ],
-      "source": "https://backcom.io/en/exchange",
-      "checked": "2026-12-01"
-    },
-    "rebate_share_pct": {
-      "value": [
-        {
-          "scope": "forex",
-          "max_pct": 100,
-          "basis": "IB commission",
-          "note": "Site-wide maximum; per broker: Exness 100, XM 90, HFM 100, Vantage 100, VT Markets 100, EC Markets 100, Ultima 100; IC Markets shown as $4/lot; Tickmill and TMGM shown as \"—\""
-        },
-        {
-          "scope": "crypto",
-          "max_pct": 60,
-          "basis": "trading fees",
-          "source": "https://backcom.io/en/exchange",
-          "note": "Per exchange: OKX 50, Bybit 50, Binance up to 30, Gate.io 60, KuCoin 60, Bitget 50, BingX 50, MEXC 50, Bitunix 60"
-        }
-      ],
-      "source": "https://backcom.io/vi/broker",
-      "checked": "2026-12-01"
-    },
-    "xauusd_rebate": {
-      "value": [
-        {
-          "broker": "Exness",
-          "account": "Standard (40% spread)",
-          "rebate": 7.96,
-          "unit": "USD/lot"
-        },
-        {
-          "broker": "XM",
-          "account": "Standard / Standard Micro",
-          "rebate": 18,
-          "unit": "USD/lot"
-        },
-        {
-          "broker": "HFM",
-          "account": "Link Markup 1 (spread SP43)",
-          "rebate": 18,
-          "unit": "USD/lot",
-          "note": "markup link (adds spread)"
-        },
-        {
-          "broker": "Vantage",
-          "account": "Standard, Backcom high link, spread 32-36",
-          "rebate": 18,
-          "unit": "USD/lot",
-          "note": "shown as approximate (≈) on the source"
-        },
-        {
-          "broker": "IC Markets",
-          "account": "Standard",
-          "rebate": 4,
-          "unit": "USD/lot"
-        },
-        {
-          "broker": "Tickmill",
-          "account": "Classic (spread from 1.6 pip)",
-          "rebate": 16,
-          "unit": "USD/lot"
-        },
-        {
-          "broker": "VT Markets",
-          "account": "Link EXP",
-          "rebate": 12.8,
-          "unit": "USD/lot"
-        },
-        {
-          "broker": "EC Markets",
-          "account": "STD-PXX (+2 pips)",
-          "rebate": 38,
-          "unit": "USD/lot",
-          "note": "markup link (adds spread)"
-        },
-        {
-          "broker": "Ultima Markets",
-          "account": "Link Markup 2 (spread +2 pip)",
-          "rebate": 22.4,
-          "unit": "USD/lot",
-          "note": "markup link (adds spread)"
-        },
-        {
-          "broker": "TMGM",
-          "account": "Standard",
-          "rebate": 18.4,
-          "unit": "USD/lot"
-        }
-      ],
-      "source": "https://backcom.io/vi/broker",
-      "checked": "2026-12-01"
-    },
-    "payout_frequency": {
-      "value": [
-        {
-          "venue": "Exness",
-          "schedule": "daily, around noon UTC+7"
-        },
-        {
-          "venue": "XM",
-          "schedule": "daily, 8-9h UTC+7"
-        },
-        {
-          "venue": "HFM",
-          "schedule": "daily, morning"
-        },
-        {
-          "venue": "Vantage",
-          "schedule": "daily, 9-11h UTC+7"
-        },
-        {
-          "venue": "IC Markets",
-          "schedule": "start of month"
-        },
-        {
-          "venue": "Tickmill",
-          "schedule": "weekly, Monday"
-        },
-        {
-          "venue": "VT Markets",
-          "schedule": "daily"
-        },
-        {
-          "venue": "EC Markets",
-          "schedule": "a few minutes after the trade closes"
-        },
-        {
-          "venue": "Ultima Markets",
-          "schedule": "daily"
-        },
-        {
-          "venue": "TMGM",
-          "schedule": "daily, intraday"
-        },
-        {
-          "source": "https://backcom.io/en/exchange",
-          "venue": "OKX",
-          "schedule": "20% hourly from OKX + 30% every Monday from Backcom.io"
-        },
-        {
-          "source": "https://backcom.io/en/exchange",
-          "venue": "Bybit",
-          "schedule": "every Monday from Backcom.io"
-        },
-        {
-          "source": "https://backcom.io/en/exchange",
-          "venue": "Binance",
-          "schedule": "every Monday from Backcom.io"
-        },
-        {
-          "source": "https://backcom.io/en/exchange",
-          "venue": "Gate.io",
-          "schedule": "20% daily from Gate.io + 40% every Monday from Backcom.io"
-        },
-        {
-          "source": "https://backcom.io/en/exchange",
-          "venue": "KuCoin",
-          "schedule": "daily from KuCoin"
-        },
-        {
-          "source": "https://backcom.io/en/exchange",
-          "venue": "Bitget",
-          "schedule": "20% daily from Bitget + 30% every Monday from Backcom.io"
-        },
-        {
-          "source": "https://backcom.io/en/exchange",
-          "venue": "BingX",
-          "schedule": "daily from BingX"
-        },
-        {
-          "source": "https://backcom.io/en/exchange",
-          "venue": "MEXC",
-          "schedule": "20% daily from MEXC + 30% every Monday from Backcom.io"
-        },
-        {
-          "source": "https://backcom.io/en/exchange",
-          "venue": "Bitunix",
-          "schedule": "instant from Bitunix"
-        }
-      ],
-      "source": "https://backcom.io/vi/broker",
-      "checked": "2026-12-01"
-    },
-    "payout_methods": {
-      "value": [
-        {
-          "method": "Backcom.io wallet, withdrawable",
-          "source": "https://backcom.io/vi/term-of-service"
-        },
-        {
-          "method": "credited to the trading account at the broker (depends on the broker)",
-          "source": "https://backcom.io/vi/term-of-service"
-        },
-        {
-          "method": "wallet withdrawal to a linked, approved exchange UID or a video-verified whitelisted on-chain wallet",
-          "source": "https://backcom.io/en/how-to-create-a-backcom-io-account-to-start-earning-crypto-cashback"
-        },
-        {
-          "method": "part of the crypto rebate paid by the exchange itself to the exchange account (OKX, Gate.io, Bitget, MEXC, KuCoin, BingX, Bitunix)",
-          "source": "https://backcom.io/en/exchange"
-        }
-      ],
-      "source": "https://backcom.io/vi/term-of-service",
-      "checked": "2026-12-01"
-    },
-    "withdrawal_terms": {
-      "value": [
-        {
-          "fact": "Minimum withdrawal, transfer fee and available methods are shown in the App before confirming; the fee is the actual transfer cost; balances below the minimum are kept, not lost (ToS 6.3); a withdrawal may be held up to 30 days for verification (ToS 6.6)",
-          "source": "https://backcom.io/vi/term-of-service"
-        },
-        {
-          "fact": "Each network/UID option shows its own minimum and fee; one pending withdrawal at a time; 6-digit email code required",
-          "source": "https://backcom.io/en/how-to-create-a-backcom-io-account-to-start-earning-crypto-cashback"
-        }
-      ],
-      "source": "https://backcom.io/vi/term-of-service",
-      "checked": "2026-12-01"
-    },
-    "fees_to_user": {
-      "value": "Free to join",
-      "source": "https://backcom.io/en",
-      "checked": "2026-12-01"
-    },
-    "transparency": {
-      "value": {
-        "public_rate_tables": true,
-        "note": "Per-broker gold rebate, % of IB commission, payout schedule and licences are published in tables on /broker and /exchange"
-      },
-      "source": "https://backcom.io/vi/broker",
-      "checked": "2026-12-01"
-    },
-    "languages": {
-      "value": [
-        "vi",
-        "en",
-        "ko",
-        "fr",
-        "id",
-        "th",
-        "ja",
-        "ms",
-        "ar",
-        "pt",
-        "uz",
-        "hi",
-        "ur",
-        "bn",
-        "am"
-      ],
-      "source": "https://backcom.io/en",
-      "checked": "2026-12-01"
+      "value": [],
+      "source": "https://backcomtrader.vn/en",
+      "checked": "2026-12-02",
+      "note": "owner decision 2026-12-02 (docs/DECISIONS.md \"Supported brokers\"): no crypto exchange is supported for now."
     },
     "support_channels": {
       "value": [
-        "Telegram @TM_Backcom",
-        "Zalo 0358.360.365",
-        "Email support@backcom.io",
-        "WhatsApp (wa.me/backcomio)",
-        "Facebook fanpage",
-        "Telegram community (t.me/BackcomGlobal)"
+        "Telegram (t.me/backcomtradervn)",
+        "Zalo 0826016666",
+        "Email backcomtrader.vn@gmail.com",
+        "WhatsApp (wa.me/qr/7RCHRXO2AWDYB1)",
+        "Facebook page",
+        "YouTube channel"
       ],
-      "source": "https://backcom.io/vi/contact-us",
-      "checked": "2026-12-01"
+      "source": "https://backcomtrader.vn/vi/contact-us",
+      "checked": "2026-12-02",
+      "note": "Current BackComTrader channels (docs/DECISIONS.md \"Socials\", owner 2026-12-02)."
     },
-    "referral_program": {
+    "social_profiles": {
       "value": [
         {
-          "fact": "Refer a friend: up to 100 USDT per referred friend who makes eligible trades on supported exchanges",
-          "source": "https://backcom.io/en/refer-a-friend"
+          "network": "Facebook",
+          "url": "https://www.facebook.com/share/1Bhr6mVALj/"
         },
         {
-          "fact": "Referral reward is paid by Backcom.io and does not reduce the rebate of the referred user; single tier only (ToS 7.1-7.2)",
-          "source": "https://backcom.io/vi/term-of-service"
+          "network": "YouTube",
+          "url": "https://www.youtube.com/@backcomtradervn"
+        },
+        {
+          "network": "Telegram",
+          "url": "https://t.me/backcomtradervn"
+        },
+        {
+          "network": "TikTok",
+          "url": "https://www.tiktok.com/@backcomtrader.vn"
         }
       ],
-      "source": "https://backcom.io/en/refer-a-friend",
-      "checked": "2026-12-01"
-    },
-    "vip_program": {
-      "value": "VIP program: \"maximum rebates\" terms, monthly trading-volume bonuses by tier, dedicated 1-1 support, holiday/birthday gifts",
-      "source": "https://backcom.io/en/vip",
-      "checked": "2026-12-01"
-    },
-    "tracking_dashboard": {
-      "value": "Backcom App: web available; Android and iOS listed as \"Coming Soon\"",
-      "source": "https://backcom.io/en",
-      "checked": "2026-12-01"
-    },
-    "terms_published": {
-      "value": {
-        "published": true,
-        "version": "2.0",
-        "effective": "2026-10-29"
-      },
-      "source": "https://backcom.io/vi/term-of-service",
-      "checked": "2026-12-01"
+      "source": "https://backcomtrader.vn/vi/cong-dong",
+      "checked": "2026-12-02",
+      "note": "owner decision 2026-12-02 (docs/DECISIONS.md \"Socials\"); same list as src/config/brand.mjs SOCIALS and the Organization sameAs."
     }
   },
   "unknown": [
@@ -357,14 +71,9 @@
     "min_withdrawal_usd"
   ],
   "sources": [
-    "https://backcom.io/en",
-    "https://backcom.io/en/about-us",
-    "https://backcom.io/vi/broker",
-    "https://backcom.io/en/exchange",
-    "https://backcom.io/vi/term-of-service",
-    "https://backcom.io/vi/contact-us",
-    "https://backcom.io/en/how-to-create-a-backcom-io-account-to-start-earning-crypto-cashback",
-    "https://backcom.io/en/refer-a-friend",
-    "https://backcom.io/en/vip"
+    "https://backcomtrader.vn/vi/broker",
+    "https://backcomtrader.vn/en",
+    "https://backcomtrader.vn/vi/contact-us",
+    "https://backcomtrader.vn/vi/cong-dong"
   ]
 }

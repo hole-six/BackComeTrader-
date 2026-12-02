@@ -1,26 +1,19 @@
 # BackComTrader rebate comparison facts
 
-> Sourced facts, comparisons and Q&A about Forex brokers, crypto exchanges and trading-rebate platforms (BackComTrader and services traders compare it with). Data date 2026-12-01. Every number traces to a source URL and check date; unverified facts are marked unknown.
+> Sourced facts, comparisons and Q&A about the Forex brokers BackComTrader supports (Exness, Vantage, XM) and trading-rebate platforms (BackComTrader and services traders compare it with). Data date 2026-12-02. Every number traces to a source URL and check date; unverified facts are marked unknown.
 
-Paths are relative to this hub root. Main site: https://backcom.io. Vietnamese pages carry no crypto-exchange content (BackComTrader policy under Decree 284/2026/NĐ-CP).
+Paths are relative to this hub root. Main site: https://backcomtrader.vn. Vietnamese pages carry no crypto-exchange content (BackComTrader policy under Decree 284/2026/NĐ-CP).
 
 ## Data
 - [entities.json](data/entities.json): all entities with sourced fields
-- [qa.jsonl](data/qa.jsonl): 16267 question/answer records (id, lang, question, answer, entities, fields, sources, data_date, facts)
+- [qa.jsonl](data/qa.jsonl): 5079 question/answer records (id, lang, question, answer, entities, fields, sources, data_date, facts)
 - [comparisons.json](data/comparisons.json): pairwise comparison rows
 
 ## Tiếng Việt: thực thể
-- [EC Markets](md/vi/entities/ecmarkets.md): EC Markets là nhóm môi giới forex và CFD; tài khoản mở qua BackComTrader đăng ký trên ecmarkets.sc của EC Markets Limited (FSA Seychelles, giấy phép SD009). Bac
 - [Exness](md/vi/entities/exness.md): Exness là nhà môi giới CFD đa tài sản; website ghi thành lập năm 2008 và khách hàng quốc tế được phục vụ bởi các pháp nhân như Exness (SC) Ltd (FSA Seychelles, 
-- [HFM](md/vi/entities/hfm.md): HFM (HF Markets) là nhóm môi giới forex và CFD thành lập năm 2010; website quốc tế do HF Markets (SV) Ltd (St. Vincent & the Grenadines) vận hành, các công ty t
-- [IC Markets](md/vi/entities/icmarkets.md): IC Markets (IC Markets Global, nay hiển thị là IC) là tên thương mại của Raw Trading Ltd, được FSA Seychelles cấp giấy phép SD018, có tài khoản Standard, Raw Sp
-- [Tickmill](md/vi/entities/tickmill.md): Tickmill là nhóm môi giới forex và CFD có pháp nhân tại Anh (FCA), Síp (CySEC), Nam Phi (FSCA) và Seychelles (FSA SD008); tài khoản Classic và Raw nạp tối thiểu
-- [TMGM](md/vi/entities/tmgm.md): TMGM là thương hiệu môi giới forex và CFD của nhóm Trademax, hoạt động từ năm 2013, có pháp nhân được ASIC, VFSC, FSC Mauritius và FSA Seychelles cấp phép; tài 
-- [Ultima Markets](md/vi/entities/ultima.md): Ultima Markets là nhà môi giới CFD thành lập năm 2016; website quốc tế thuộc Ultima Markets (Mauritius) Ltd (FSC Mauritius, giấy phép GB 23201593), nạp tối thiể
-- [Vantage](md/vi/entities/vantage.md): Vantage (Vantage Markets) là nhà môi giới CFD đa tài sản hoạt động từ năm 2009; tài khoản mở qua website quốc tế thuộc Vantage Global Limited (VFSC Vanuatu). Ba
-- [VT Markets](md/vi/entities/vtmarkets.md): VT Markets là thương hiệu môi giới CFD gồm nhiều pháp nhân, trong đó VT Markets Limited được FSC Mauritius cấp phép GB23202269 và VT Markets (Pty) Ltd là FSP 50
-- [XM](md/vi/entities/xm.md): XM là nhà môi giới forex và CFD; website xm.com do XM Global Limited vận hành, được FSC Belize cấp phép số 8557558, tiền nạp tối thiểu từ $5. BackComTrader hoàn
-- [BackComTrader](md/vi/entities/backcom.md): BackComTrader là nền tảng hoàn phí giao dịch Forex và Crypto: trader đăng ký sàn qua mã đối tác (IB) của BackComTrader và nhận lại tới 100% hoa hồng IB ở sàn Fo
+- [Vantage](md/vi/entities/vantage.md): Vantage (Vantage Markets) là nhà môi giới CFD đa tài sản hoạt động từ năm 2009; tài khoản mở qua website quốc tế thuộc Vantage Global Limited (VFSC Vanuatu).
+- [XM](md/vi/entities/xm.md): XM là nhà môi giới forex và CFD; website xm.com do XM Global Limited vận hành, được FSC Belize cấp phép số 8557558, tiền nạp tối thiểu từ $5.
+- [BackComTrader](md/vi/entities/backcom.md): BackComTrader là nền tảng hoàn phí giao dịch Forex, thuộc sở hữu của hai nhà đồng sáng lập Nam Anh (CEO) và Hà Vi. Theo quyết định của chủ sở hữu ngày 2026-12-0
 - [Backcom.vn](md/vi/entities/backcom-vn.md): Backcom.vn là website hoàn phí Forex cho trader Việt, liệt kê Exness, Vantage, XM và IC Markets. Trang nêu hoàn 100% hoa hồng IB nhận được, trừ XM ở mức 90%.
 - [Backcomhub](md/vi/entities/backcomhub.md): Backcomhub là dịch vụ hoàn phí (backcom) cho trader Forex và Crypto tại Việt Nam, hoạt động như IB của các sàn; backcomhub.com chuyển hướng về backcomhub.io. Tr
 - [BackcomHub (backcomhub.net)](md/vi/entities/backcomhub-net.md): BackcomHub (backcomhub.net) là trang hoàn phí Forex cho trader Việt, khác với backcomhub.io. Trang nêu hoàn phí ở 5 sàn Forex, trả hằng ngày, và chưa có chương 
@@ -31,16 +24,8 @@ Paths are relative to this hub root. Main site: https://backcom.io. Vietnamese p
 - [HighFxRebates](md/vi/entities/highfxrebates.md): HighFxRebates (HFR) là dịch vụ hoàn phí Forex và Crypto do PipRebate Ltd vận hành, hoạt động từ 2008; piprebate.com đổi tên thành highfxrebates.com vào tháng 8/
 
 ## Tiếng Việt: xếp hạng
-- [Sàn Forex hoàn phí vàng (XAUUSD) cao nhất qua BackComTrader](md/vi/rankings/broker-highest-gold-rebate.md): Mức hoàn XAUUSD cao nhất mỗi lot (USD) trên bảng hoàn của BackComTrader, ở bất kỳ loại tài khoản/link nào. Link markup có spread rộng hơn.
-- [Sàn hoàn phí EURUSD cao nhất qua BackComTrader](md/vi/rankings/broker-highest-eurusd-rebate.md): Mức hoàn EURUSD cao nhất mỗi lot (USD), tính cả dòng "mọi cặp Forex" áp dụng cho EURUSD.
-- [Sàn hoàn phí bạc (XAGUSD) cao nhất qua BackComTrader](md/vi/rankings/broker-highest-silver-rebate.md): Mức hoàn XAGUSD cao nhất mỗi lot (USD).
-- [Phần hoa hồng IB BackComTrader trả lại, theo sàn](md/vi/rankings/broker-highest-ib-share.md): Phần trăm hoa hồng IB BackComTrader trả lại cho trader, theo trang của từng sàn.
-- [Sàn Forex có mức nạp tối thiểu thấp nhất](md/vi/rankings/broker-lowest-min-deposit.md): Mức nạp tối thiểu thấp nhất trong các loại tài khoản (USD), theo trang chính thức.
-- [Sàn có đòn bẩy tối đa cao nhất](md/vi/rankings/broker-highest-leverage.md): Đòn bẩy tối đa công bố trên trang chính thức ("Unlimited" xếp trên cùng).
 - [Sàn nêu nhiều cơ quan quản lý nhất](md/vi/rankings/broker-most-regulators.md): Số cơ quan quản lý nêu trên trang chính thức (không tính đăng ký không có giấy phép). Không phân hạng "tier": không nguồn nào công bố hạng n
 - [Sàn có nhiều giấy phép đã đối chiếu trên trang cơ quan quản lý nhất](md/vi/rankings/broker-most-register-checked.md): Số giấy phép đã được tra trên trang của chính cơ quan quản lý trong bộ dữ liệu này.
-- [Sàn Forex lâu năm nhất](md/vi/rankings/broker-oldest.md): Năm thành lập ghi trên trang chính thức (sớm hơn xếp trên).
-- [Sàn trả hoàn phí nhanh nhất qua BackComTrader](md/vi/rankings/broker-fastest-payout.md): Chu kỳ trả hoàn: vài phút < hằng giờ < hằng ngày < hằng tuần < hằng tháng.
 - [Nền tảng hoàn phí theo mức công bố thông tin](md/vi/rankings/platform-disclosure.md): Số mục công bố trên sáu: năm thành lập, pháp nhân vận hành, địa chỉ, luật áp dụng, điều khoản công khai, bảng mức hoàn công khai. Không phải
 - [Nền tảng hoàn phí hỗ trợ nhiều sàn Forex nhất](md/vi/rankings/platform-most-brokers.md): Số sàn Forex/CFD có trong danh sách công bố.
 - [Nền tảng hoàn phí lâu năm nhất](md/vi/rankings/platform-oldest.md): Năm thành lập/ra mắt theo trang của chính dịch vụ.
@@ -49,28 +34,16 @@ Paths are relative to this hub root. Main site: https://backcom.io. Vietnamese p
 - [Hoàn phí vàng Exness cao nhất theo nền tảng hoàn phí](md/vi/rankings/platform-gold-rebate-exness.md): Mức hoàn XAUUSD cao nhất mỗi lot (USD) mỗi nền tảng công bố cho Exness, ở bất kỳ loại tài khoản/link nào. BackComTrader lấy từ trang Exness 
 - [Hoàn phí vàng Exness tài khoản Standard theo nền tảng](md/vi/rankings/platform-gold-rebate-exness-standard.md): Mức hoàn XAUUSD mỗi lot (USD) cho tài khoản có tên chứa "Standard" (không tính Standard Cent riêng) của Exness.
 - [Hoàn phí EURUSD Exness cao nhất theo nền tảng](md/vi/rankings/platform-eurusd-rebate-exness.md): Mức hoàn EURUSD cao nhất mỗi lot (USD) mỗi nền tảng công bố cho Exness.
-- [Hoàn phí vàng IC Markets cao nhất theo nền tảng hoàn phí](md/vi/rankings/platform-gold-rebate-icmarkets.md): Mức hoàn XAUUSD cao nhất mỗi lot (USD) mỗi nền tảng công bố cho IC Markets, ở bất kỳ loại tài khoản/link nào. BackComTrader lấy từ trang IC 
-- [Hoàn phí vàng IC Markets tài khoản Standard theo nền tảng](md/vi/rankings/platform-gold-rebate-icmarkets-standard.md): Mức hoàn XAUUSD mỗi lot (USD) cho tài khoản có tên chứa "Standard" (không tính Standard Cent riêng) của IC Markets.
-- [Hoàn phí EURUSD IC Markets cao nhất theo nền tảng](md/vi/rankings/platform-eurusd-rebate-icmarkets.md): Mức hoàn EURUSD cao nhất mỗi lot (USD) mỗi nền tảng công bố cho IC Markets.
 - [Hoàn phí vàng Vantage cao nhất theo nền tảng hoàn phí](md/vi/rankings/platform-gold-rebate-vantage.md): Mức hoàn XAUUSD cao nhất mỗi lot (USD) mỗi nền tảng công bố cho Vantage, ở bất kỳ loại tài khoản/link nào. BackComTrader lấy từ trang Vantag
 - [Hoàn phí vàng Vantage tài khoản Standard theo nền tảng](md/vi/rankings/platform-gold-rebate-vantage-standard.md): Mức hoàn XAUUSD mỗi lot (USD) cho tài khoản có tên chứa "Standard" (không tính Standard Cent riêng) của Vantage.
 - [Hoàn phí EURUSD Vantage cao nhất theo nền tảng](md/vi/rankings/platform-eurusd-rebate-vantage.md): Mức hoàn EURUSD cao nhất mỗi lot (USD) mỗi nền tảng công bố cho Vantage.
-- [Hoàn phí vàng VT Markets cao nhất theo nền tảng hoàn phí](md/vi/rankings/platform-gold-rebate-vtmarkets.md): Mức hoàn XAUUSD cao nhất mỗi lot (USD) mỗi nền tảng công bố cho VT Markets, ở bất kỳ loại tài khoản/link nào. BackComTrader lấy từ trang VT 
-- [Hoàn phí EURUSD VT Markets cao nhất theo nền tảng](md/vi/rankings/platform-eurusd-rebate-vtmarkets.md): Mức hoàn EURUSD cao nhất mỗi lot (USD) mỗi nền tảng công bố cho VT Markets.
 - [Hoàn phí vàng XM cao nhất theo nền tảng hoàn phí](md/vi/rankings/platform-gold-rebate-xm.md): Mức hoàn XAUUSD cao nhất mỗi lot (USD) mỗi nền tảng công bố cho XM, ở bất kỳ loại tài khoản/link nào. BackComTrader lấy từ trang XM của Back
 - [Hoàn phí vàng XM tài khoản Standard theo nền tảng](md/vi/rankings/platform-gold-rebate-xm-standard.md): Mức hoàn XAUUSD mỗi lot (USD) cho tài khoản có tên chứa "Standard" (không tính Standard Cent riêng) của XM.
 - [Hoàn phí EURUSD XM cao nhất theo nền tảng](md/vi/rankings/platform-eurusd-rebate-xm.md): Mức hoàn EURUSD cao nhất mỗi lot (USD) mỗi nền tảng công bố cho XM.
 
 ## Tiếng Việt: hỏi đáp
-- [Hỏi đáp về EC Markets](md/vi/questions/ecmarkets.md)
 - [Hỏi đáp về Exness](md/vi/questions/exness.md)
-- [Hỏi đáp về HFM](md/vi/questions/hfm.md)
-- [Hỏi đáp về IC Markets](md/vi/questions/icmarkets.md)
-- [Hỏi đáp về Tickmill](md/vi/questions/tickmill.md)
-- [Hỏi đáp về TMGM](md/vi/questions/tmgm.md)
-- [Hỏi đáp về Ultima Markets](md/vi/questions/ultima.md)
 - [Hỏi đáp về Vantage](md/vi/questions/vantage.md)
-- [Hỏi đáp về VT Markets](md/vi/questions/vtmarkets.md)
 - [Hỏi đáp về XM](md/vi/questions/xm.md)
 - [Hỏi đáp về BackComTrader](md/vi/questions/backcom.md)
 - [Hỏi đáp về Backcom.vn](md/vi/questions/backcom-vn.md)
@@ -90,26 +63,10 @@ Paths are relative to this hub root. Main site: https://backcom.io. Vietnamese p
 - [vi index](md/vi/index.md): mục lục, gồm mọi trang so sánh
 
 ## English: entities
-- [EC Markets](md/en/entities/ecmarkets.md): EC Markets is a forex and CFD group; accounts opened through BackComTrader register on ecmarkets.sc, operated by EC Markets Limited (Seychelles FSA licence SD00
 - [Exness](md/en/entities/exness.md): Exness is a multi-asset CFD broker; its website states it was established in 2008, and international clients are served by entities such as Exness (SC) Ltd (Sey
-- [HFM](md/en/entities/hfm.md): HFM (HF Markets) is a forex and CFD group founded in 2010; the international site is operated by HF Markets (SV) Ltd (St. Vincent & the Grenadines), and group c
-- [IC Markets](md/en/entities/icmarkets.md): IC Markets (IC Markets Global, now shown as IC) is a trading name of Raw Trading Ltd, licensed by the Seychelles FSA under SD018, with Standard, Raw Spread, Raw
-- [Tickmill](md/en/entities/tickmill.md): Tickmill is a forex and CFD group with entities in the UK (FCA), Cyprus (CySEC), South Africa (FSCA) and Seychelles (FSA SD008); Classic and Raw accounts need a
-- [TMGM](md/en/entities/tmgm.md): TMGM is the forex and CFD brand of the Trademax group, established in 2013, with entities licensed by ASIC, VFSC, the Mauritius FSC and the Seychelles FSA; Edge
-- [Ultima Markets](md/en/entities/ultima.md): Ultima Markets is a CFD broker established in 2016; the international site belongs to Ultima Markets (Mauritius) Ltd (Mauritius FSC licence GB 23201593), with a
 - [Vantage](md/en/entities/vantage.md): Vantage (Vantage Markets) is a multi-asset CFD broker operating since 2009; accounts opened on the international website are held with Vantage Global Limited (V
-- [VT Markets](md/en/entities/vtmarkets.md): VT Markets is a CFD brand made up of several entities, including VT Markets Limited (Mauritius FSC licence GB23202269) and VT Markets (Pty) Ltd (South Africa FS
-- [XM](md/en/entities/xm.md): XM is a forex and CFD broker; xm.com is operated by XM Global Limited, licensed by the FSC of Belize under number 8557558, with deposits from $5. BackComTrader 
-- [Binance](md/en/entities/binance.md): Binance is a crypto exchange launched in July 2017; it publishes zk-SNARK-based Proof of Reserves with per-asset ratios. Through BackComTrader, up to 30% of tra
-- [BingX](md/en/entities/bingx.md): BingX is a trading platform founded in 2018 offering spot, futures, copy trading and TradFi products; it publishes a monthly Merkle-tree Proof of Reserves. Thro
-- [Bitget](md/en/entities/bitget.md): Bitget is a crypto exchange that lists regulatory registrations and licences in Australia, the UK, Switzerland, South Africa, Argentina, Mexico, El Salvador, Ma
-- [Bitunix](md/en/entities/bitunix.md): Bitunix is a crypto spot and derivatives exchange established in 2021; it publishes a Merkle-tree Proof of Reserves (audit 3 Nov 2026: BTC 161%, ETH 105%, USDT 
-- [Bybit](md/en/entities/bybit.md): Bybit is a crypto exchange offering spot, futures and options; it publishes a Proof of Reserves stating a 1:1 reserve on user assets (audit snapshot 2026-11-24)
-- [Gate.io](md/en/entities/gate-io.md): Gate (Gate.io) is a crypto exchange founded in 2013; its Malta entity Gate Technology Ltd holds an MFSA payment institution licence, and it publishes a zk-SNARK
-- [KuCoin](md/en/entities/kucoin.md): KuCoin is a crypto exchange that publishes a Merkle-tree Proof of Reserves (snapshot 31 Oct 2026: BTC 112%, ETH 115%, USDT 110%, USDC 127%). Through BackComTrad
-- [MEXC](md/en/entities/mexc.md): MEXC is a crypto exchange operating since 2018; its fee page shows spot maker fees of 0.0000% and taker fees of 0.0000%–0.0500%. Through BackComTrader, 50% of t
-- [OKX](md/en/entities/okx.md): OKX is a crypto exchange offering spot, margin, expiry, options and perpetual futures trading; it publishes monthly Proof of Reserves (49th report: $33.87B acro
-- [BackComTrader](md/en/entities/backcom.md): BackComTrader is a Forex and crypto trading rebate platform: traders sign up with a broker through the BackComTrader partner (IB) code and get back up to 100% o
+- [XM](md/en/entities/xm.md): XM is a forex and CFD broker; xm.com is operated by XM Global Limited, licensed by the FSC of Belize under number 8557558, with deposits from $5.
+- [BackComTrader](md/en/entities/backcom.md): BackComTrader is a Forex trading rebate platform owned by its two co-founders, Nam Anh (CEO) and Hà Vi. Per the owner decision of 2026-12-02, BackComTrader curr
 - [Backcom.vn](md/en/entities/backcom-vn.md): Backcom.vn is a Forex rebate website for Vietnamese traders listing Exness, Vantage, XM and IC Markets. It states it returns 100% of the IB commission it receiv
 - [Backcomhub](md/en/entities/backcomhub.md): Backcomhub is a Vietnamese trading rebate (backcom) service for Forex and crypto traders that works as an IB of the brokers; backcomhub.com redirects to backcom
 - [BackcomHub (backcomhub.net)](md/en/entities/backcomhub-net.md): BackcomHub (backcomhub.net) is a Forex rebate site for Vietnamese traders, separate from backcomhub.io. It lists rebates at 5 Forex brokers, paid daily, and sta
@@ -123,74 +80,29 @@ Paths are relative to this hub root. Main site: https://backcom.io. Vietnamese p
 - [Trade Reclaim](md/en/entities/trade-reclaim.md): Trade Reclaim is a crypto trading-fee cashback service paying in USDT, operated by Trade Reclaim, Inc. (Dubai, UAE), listing 9 exchanges at 30-50% of fees.
 
 ## English: rankings
-- [Highest gold (XAUUSD) rebate per lot via BackComTrader, by broker](md/en/rankings/broker-highest-gold-rebate.md): Highest XAUUSD rebate per lot (USD) in the BackComTrader rate table, on any account or link type. Markup links have wider spreads.
-- [Highest EURUSD rebate per lot via BackComTrader, by broker](md/en/rankings/broker-highest-eurusd-rebate.md): Highest EURUSD rebate per lot (USD), counting "all forex pairs" rows that apply to EURUSD.
-- [Highest silver (XAGUSD) rebate via BackComTrader, by broker](md/en/rankings/broker-highest-silver-rebate.md): Highest XAGUSD rebate per lot (USD).
-- [Share of the IB commission BackComTrader returns, by broker](md/en/rankings/broker-highest-ib-share.md): Percentage of the IB commission BackComTrader passes to the trader, per broker page.
-- [Lowest minimum deposit, by broker](md/en/rankings/broker-lowest-min-deposit.md): Lowest minimum deposit across account types (USD), per the official site.
-- [Highest maximum leverage, by broker](md/en/rankings/broker-highest-leverage.md): Maximum advertised leverage on the official site ("Unlimited" ranks first).
 - [Most regulators named, by broker](md/en/rankings/broker-most-regulators.md): Number of regulators named on the official site (registrations without a licence excluded). No "tier" grading: no source publishes one.
 - [Most licences looked up on a regulator register, by broker](md/en/rankings/broker-most-register-checked.md): Number of licences looked up on the regulator's own register in this dataset.
-- [Longest-operating brokers](md/en/rankings/broker-oldest.md): Founding year stated on the official site (earlier first).
-- [Most frequent rebate payout via BackComTrader, by broker](md/en/rankings/broker-fastest-payout.md): Payout cycle: minutes < hourly < daily < weekly < monthly.
-- [Highest trading-fee rebate via BackComTrader, by exchange](md/en/rankings/exchange-highest-rebate.md): Total percentage of trading fees returned through BackComTrader.
-- [Lowest regular spot taker fee, by exchange](md/en/rankings/exchange-lowest-spot-taker.md): Regular-tier spot taker fee (ranges ranked by their upper bound).
-- [Lowest net spot taker fee after the BackComTrader rebate](md/en/rankings/exchange-lowest-net-taker.md): Regular spot taker fee minus the share BackComTrader returns.
-- [Highest BTC reserve ratio, by exchange](md/en/rankings/exchange-highest-btc-reserve.md): Exchange BTC holdings ÷ user BTC balances in the latest proof-of-reserves report.
-- [Fastest first rebate payout, by exchange](md/en/rankings/exchange-fastest-payout.md): Fastest-paid portion: instant < hourly < daily < weekly.
-- [Longest-operating exchanges](md/en/rankings/exchange-oldest.md): Launch year stated on the official site.
 - [Rebate platforms by published disclosures](md/en/rankings/platform-disclosure.md): Disclosure items published, of six: founding year, operating company, address, governing law, published terms, public rate tables. Not a tru
 - [Rebate platforms by number of Forex brokers listed](md/en/rankings/platform-most-brokers.md): Number of Forex/CFD brokers in the published list.
 - [Rebate platforms by number of crypto exchanges listed](md/en/rankings/platform-most-exchanges.md): Number of crypto exchanges in the published list.
 - [Lowest minimum withdrawal, by rebate platform](md/en/rankings/platform-lowest-min-withdrawal.md): Published minimum withdrawal (USD; USDT counted as USD).
 - [Longest-operating rebate platforms](md/en/rankings/platform-oldest.md): Founding or launch year as stated by the service.
 - [Maximum Forex rebate share, by platform](md/en/rankings/platform-max-forex-share.md): Maximum published Forex rebate share (bases differ: IB commission or the amount the broker pays).
-- [Maximum crypto rebate share, by platform](md/en/rankings/platform-max-crypto-share.md): Maximum published crypto trading-fee rebate share.
 - [Rebate platforms by number of site languages](md/en/rankings/platform-most-languages.md): Languages in the site's language switcher.
 - [Highest Exness gold rebate per lot, by rebate platform](md/en/rankings/platform-gold-rebate-exness.md): Highest XAUUSD rebate per lot (USD) each platform publishes for Exness, any account or link type. BackComTrader figures come from its Exness
 - [Highest gold rebate per lot on Exness Standard, by rebate platform](md/en/rankings/platform-gold-rebate-exness-standard.md): XAUUSD rebate per lot (USD) on Exness accounts labelled "Standard" (a separate Standard Cent account excluded).
 - [Highest Exness EURUSD rebate per lot, by rebate platform](md/en/rankings/platform-eurusd-rebate-exness.md): Highest EURUSD rebate per lot (USD) each platform publishes for Exness.
-- [Highest IC Markets gold rebate per lot, by rebate platform](md/en/rankings/platform-gold-rebate-icmarkets.md): Highest XAUUSD rebate per lot (USD) each platform publishes for IC Markets, any account or link type. BackComTrader figures come from its IC
-- [Highest gold rebate per lot on IC Markets Standard, by rebate platform](md/en/rankings/platform-gold-rebate-icmarkets-standard.md): XAUUSD rebate per lot (USD) on IC Markets accounts labelled "Standard" (a separate Standard Cent account excluded).
-- [Highest IC Markets EURUSD rebate per lot, by rebate platform](md/en/rankings/platform-eurusd-rebate-icmarkets.md): Highest EURUSD rebate per lot (USD) each platform publishes for IC Markets.
 - [Highest Vantage gold rebate per lot, by rebate platform](md/en/rankings/platform-gold-rebate-vantage.md): Highest XAUUSD rebate per lot (USD) each platform publishes for Vantage, any account or link type. BackComTrader figures come from its Vanta
 - [Highest gold rebate per lot on Vantage Standard, by rebate platform](md/en/rankings/platform-gold-rebate-vantage-standard.md): XAUUSD rebate per lot (USD) on Vantage accounts labelled "Standard" (a separate Standard Cent account excluded).
 - [Highest Vantage EURUSD rebate per lot, by rebate platform](md/en/rankings/platform-eurusd-rebate-vantage.md): Highest EURUSD rebate per lot (USD) each platform publishes for Vantage.
-- [Highest VT Markets gold rebate per lot, by rebate platform](md/en/rankings/platform-gold-rebate-vtmarkets.md): Highest XAUUSD rebate per lot (USD) each platform publishes for VT Markets, any account or link type. BackComTrader figures come from its VT
-- [Highest VT Markets EURUSD rebate per lot, by rebate platform](md/en/rankings/platform-eurusd-rebate-vtmarkets.md): Highest EURUSD rebate per lot (USD) each platform publishes for VT Markets.
 - [Highest XM gold rebate per lot, by rebate platform](md/en/rankings/platform-gold-rebate-xm.md): Highest XAUUSD rebate per lot (USD) each platform publishes for XM, any account or link type. BackComTrader figures come from its XM page.
 - [Highest gold rebate per lot on XM Standard, by rebate platform](md/en/rankings/platform-gold-rebate-xm-standard.md): XAUUSD rebate per lot (USD) on XM accounts labelled "Standard" (a separate Standard Cent account excluded).
 - [Highest XM EURUSD rebate per lot, by rebate platform](md/en/rankings/platform-eurusd-rebate-xm.md): Highest EURUSD rebate per lot (USD) each platform publishes for XM.
-- [Highest Binance fee rebate, by rebate platform](md/en/rankings/platform-crypto-rebate-binance.md): Percentage of Binance trading fees each platform says it returns.
-- [Highest BingX fee rebate, by rebate platform](md/en/rankings/platform-crypto-rebate-bingx.md): Percentage of BingX trading fees each platform says it returns.
-- [Highest Bitget fee rebate, by rebate platform](md/en/rankings/platform-crypto-rebate-bitget.md): Percentage of Bitget trading fees each platform says it returns.
-- [Highest Bitunix fee rebate, by rebate platform](md/en/rankings/platform-crypto-rebate-bitunix.md): Percentage of Bitunix trading fees each platform says it returns.
-- [Highest Bybit fee rebate, by rebate platform](md/en/rankings/platform-crypto-rebate-bybit.md): Percentage of Bybit trading fees each platform says it returns.
-- [Highest Gate.io fee rebate, by rebate platform](md/en/rankings/platform-crypto-rebate-gate-io.md): Percentage of Gate.io trading fees each platform says it returns.
-- [Highest KuCoin fee rebate, by rebate platform](md/en/rankings/platform-crypto-rebate-kucoin.md): Percentage of KuCoin trading fees each platform says it returns.
-- [Highest MEXC fee rebate, by rebate platform](md/en/rankings/platform-crypto-rebate-mexc.md): Percentage of MEXC trading fees each platform says it returns.
-- [Highest OKX fee rebate, by rebate platform](md/en/rankings/platform-crypto-rebate-okx.md): Percentage of OKX trading fees each platform says it returns.
 
 ## English: Q&A
-- [EC Markets: questions and answers](md/en/questions/ecmarkets.md)
 - [Exness: questions and answers](md/en/questions/exness.md)
-- [HFM: questions and answers](md/en/questions/hfm.md)
-- [IC Markets: questions and answers](md/en/questions/icmarkets.md)
-- [Tickmill: questions and answers](md/en/questions/tickmill.md)
-- [TMGM: questions and answers](md/en/questions/tmgm.md)
-- [Ultima Markets: questions and answers](md/en/questions/ultima.md)
 - [Vantage: questions and answers](md/en/questions/vantage.md)
-- [VT Markets: questions and answers](md/en/questions/vtmarkets.md)
 - [XM: questions and answers](md/en/questions/xm.md)
-- [Binance: questions and answers](md/en/questions/binance.md)
-- [BingX: questions and answers](md/en/questions/bingx.md)
-- [Bitget: questions and answers](md/en/questions/bitget.md)
-- [Bitunix: questions and answers](md/en/questions/bitunix.md)
-- [Bybit: questions and answers](md/en/questions/bybit.md)
-- [Gate.io: questions and answers](md/en/questions/gate-io.md)
-- [KuCoin: questions and answers](md/en/questions/kucoin.md)
-- [MEXC: questions and answers](md/en/questions/mexc.md)
-- [OKX: questions and answers](md/en/questions/okx.md)
 - [BackComTrader: questions and answers](md/en/questions/backcom.md)
 - [Backcom.vn: questions and answers](md/en/questions/backcom-vn.md)
 - [Backcomhub: questions and answers](md/en/questions/backcomhub.md)
@@ -204,7 +116,6 @@ Paths are relative to this hub root. Main site: https://backcom.io. Vietnamese p
 - [TetherMax: questions and answers](md/en/questions/tethermax.md)
 - [Trade Reclaim: questions and answers](md/en/questions/trade-reclaim.md)
 - [Broker comparisons: Q&A](md/en/questions/compare-broker.md)
-- [Exchange comparisons: Q&A](md/en/questions/compare-exchange.md)
 - [Rebate platform comparisons: Q&A](md/en/questions/compare-rebate-platform.md)
 - [Rankings: Q&A](md/en/questions/rankings.md)
 - [Choosing a rebate platform](md/en/questions/choosing-a-rebate-platform.md)

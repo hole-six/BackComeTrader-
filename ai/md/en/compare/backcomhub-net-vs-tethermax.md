@@ -1,7 +1,7 @@
-<!-- BackcomHub (backcomhub.net) vs TetherMax: data comparison | Data date 2026-12-01 | HTML: ../../../html/en/compare/backcomhub-net-vs-tethermax.html -->
+<!-- BackcomHub (backcomhub.net) vs TetherMax: data comparison | Data date 2026-12-02 | HTML: ../../../html/en/compare/backcomhub-net-vs-tethermax.html -->
 # BackcomHub (backcomhub.net) vs TetherMax
 
-Rebate platforms · Data date: 2026-12-01 · [BackcomHub (backcomhub.net)](../entities/backcomhub-net.md) · [TetherMax](../entities/tethermax.md)
+Rebate platforms · Data date: 2026-12-02 · [BackcomHub (backcomhub.net)](../entities/backcomhub-net.md) · [TetherMax](../entities/tethermax.md)
 
 | Field | BackcomHub (backcomhub.net) | TetherMax | Leader |
 | --- | --- | --- | --- |

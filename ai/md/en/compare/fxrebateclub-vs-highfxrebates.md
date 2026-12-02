@@ -1,7 +1,7 @@
-<!-- FXRebateClub vs HighFxRebates: data comparison | Data date 2026-12-01 | HTML: ../../../html/en/compare/fxrebateclub-vs-highfxrebates.html -->
+<!-- FXRebateClub vs HighFxRebates: data comparison | Data date 2026-12-02 | HTML: ../../../html/en/compare/fxrebateclub-vs-highfxrebates.html -->
 # FXRebateClub vs HighFxRebates
 
-Rebate platforms · Data date: 2026-12-01 · [FXRebateClub](../entities/fxrebateclub.md) · [HighFxRebates](../entities/highfxrebates.md)
+Rebate platforms · Data date: 2026-12-02 · [FXRebateClub](../entities/fxrebateclub.md) · [HighFxRebates](../entities/highfxrebates.md)
 
 | Field | FXRebateClub | HighFxRebates | Leader |
 | --- | --- | --- | --- |
@@ -34,7 +34,7 @@ Also asked as: FXRebateClub or HighFxRebates, which is more trustworthy? · Is F
 
 ### FXRebateClub vs HighFxRebates supported brokers
 
-Forex brokers listed: FXRebateClub 26, HighFxRebates 23; FXRebateClub more. Venues both list: RoboForex, InstaForex, Pepperstone, FBS, MarketsVox, FXOpen, GO Markets, HF Markets, Tickmill, Vantage, XM. Source: https://fxrebateclub.com/; https://highfxrebates.com/forex-rebates-list/. Data checked 2026-12-01. Verify yourself: read the terms, check who operates the service and test a small withdrawal first.
+Forex brokers listed: FXRebateClub 26, HighFxRebates 23; FXRebateClub more. Venues both list: RoboForex, InstaForex, Pepperstone, FBS, MarketsVox, FXOpen, GO Markets, Tickmill, Vantage, XM. Source: https://fxrebateclub.com/; https://highfxrebates.com/forex-rebates-list/. Data checked 2026-12-01. Verify yourself: read the terms, check who operates the service and test a small withdrawal first.
 
 Also asked as: Which supports more brokers, FXRebateClub or HighFxRebates? · HighFxRebates vs FXRebateClub supported brokers · Which supports more brokers, HighFxRebates or FXRebateClub?
 

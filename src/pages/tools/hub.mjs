@@ -1,6 +1,9 @@
 // T4-tools: /vi/tools + /en/tools (tools hub) — includes cards for the new /{lang}/tools/chart (T6) and /{lang}/library (T7) apps.
-import { readJSON, esc, band, crumbs, jsonScript, localImg, ROUTES, alts, ICON } from './_shared.mjs';
+import { readJSON, supportedDeep, esc, band, crumbs, jsonScript, localImg, ROUTES, alts, ICON } from './_shared.mjs';
 import { applySeo, itemList, faqPage } from '../../lib/seo.mjs';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { isSupported } from '../../config/brokers.mjs';
 
 const CHART = {
   vi: { title: 'Biểu Đồ Giao Dịch', text: 'Biểu đồ nến trực tiếp cho forex, vàng và crypto: đổi khung thời gian, thêm chỉ báo và vẽ ngay trên trình duyệt.', alt: 'Biểu đồ nến giao dịch XAUUSD với các khung thời gian M15, H1, H4, D1' },
@@ -14,7 +17,16 @@ const MN = {
   vi: { clock: 'Giờ Việt Nam', sessions: 'Phiên giao dịch', news: 'Tin tác động cao kế tiếp', newsLoading: 'Đang tải lịch tin…', lot: 'Ví dụ tính lot', lotNote: '$1,000 · rủi ro 1% · cắt lỗ 20 pip EURUSD', top: 'Hoàn phí cao nhất' },
   en: { clock: 'Your time', sessions: 'Trading sessions', news: 'Next high-impact event', newsLoading: 'Loading the calendar…', lot: 'Lot size example', lotNote: '$1,000 · 1% risk · 20-pip stop on EURUSD', top: 'Highest rebate' },
 };
-const TOP = { name: 'ECMarkets', amount: '$38', symbol: 'XAUUSD' }; // SSR prop on the source (top rebate), snapshot 2026-12-01
+// "Highest rebate" card: the source's SSR prop was ECMarkets $38 XAUUSD (snapshot 2026-12-01). It is computed from the forex hub
+// table (src/data/brokers.json) among the supported brokers only (docs/DECISIONS.md "Supported brokers" 2026-12-02): the highest
+// gold (XAUUSD) rebate, exact figures before spread-based estimates, then by name.
+function topRebate(ctx) {
+  const data = JSON.parse(readFileSync(join(ctx.root, 'src/data/brokers.json'), 'utf8'));
+  const rows = ((((data.pages['/en/broker'] || {}).islands || {}).FxTable || [])[0] || {}).rows || [];
+  const top = rows.filter((r) => isSupported(r.slug) && r.gold && r.gold !== 'unknown')
+    .sort((x, y) => y.gold.amount - x.gold.amount || Number(x.gold.est) - Number(y.gold.est) || x.name.localeCompare(y.name, 'en'))[0];
+  return top ? { name: top.name, amount: '$' + Number(top.gold.amount.toFixed(2)), symbol: 'XAUUSD' } : null;
+}
 
 // Muse 3D icons (docs/brand/muse/MAPPING.md) for feature-size slots: the image-less tool card and the 5 workflow steps
 const MUSE = [['economic-calendar', 'economic-calendar'], ['gio-giao-dich-forex', 'market-hours'], ['forex-market-hours', 'market-hours'],
@@ -34,8 +46,9 @@ function card(c) {
 
 export default async function (ctx) {
   const out = [];
+  const TOP = topRebate(ctx);
   for (const lang of ctx.langs) {
-    const d = readJSON(ctx, `src/data/tools/pages/${lang}.hub.json`);
+    const d = supportedDeep(readJSON(ctx, `src/data/tools/pages/${lang}.hub.json`), lang); // supported brokers only (src/config/brokers.mjs)
     const url = ROUTES.hub[lang], m = MN[lang], L = (k) => ROUTES[k][lang];
     // + the two new utilities (T6 chart, T7 library): 9 tools instead of the source's 7
     const groups = d.groups.map((g, i) => ({ ...g, cards: g.cards.map((c) => (c.app ? c : { ...c, img: c.img ? localImg(c.img).replace(/\.jpg$/, '.webp') : '' })) }));
@@ -53,7 +66,7 @@ ${crumbs(d.crumbs, d.crumbAria)}
 <a href="${L('sessions')}" class="mn-box mn-box--first"><span class="mn-k"><span>${esc(m.sessions)}</span><span class="mn-link">${esc(sessionsLink.label)}${ICON.arrowEm}</span></span><span class="mn-sess" data-mn="sessions">${['Sydney', 'Tokyo', 'London', 'New York'].map((n) => `<span class="mn-s"><span class="mn-s-n">${n}</span><span class="mn-s-h">--:--–--:--</span><span class="mn-s-st">—</span></span>`).join('')}</span><span class="mn-next" data-mn="next">—</span></a>
 <a href="${L('econcal')}" class="mn-box"><span class="mn-k"><span>${esc(m.news)}</span><span class="mn-link">${esc(d.groups[0].cards[0].title)}${ICON.arrowEm}</span></span><span class="mn-news" data-mn="news"><span class="mn-muted">${esc(m.newsLoading)}</span></span></a>
 <div class="mn-two"><a href="${L('lotsize')}" class="mn-box mn-mini"><span class="mn-k">${esc(m.lot)}</span><span class="mn-big">0.05 lot</span><span class="mn-small">${esc(m.lotNote)}</span></a>
-<a href="/${lang}/so-sanh-hoan-phi-cac-san" class="mn-box mn-mini"><span class="mn-k">${esc(m.top)}</span><span class="mn-big">${TOP.amount}/lot</span><span class="mn-small">${TOP.name} · ${TOP.symbol}</span></a></div></div>
+${TOP ? `<a href="/${lang}/so-sanh-hoan-phi-cac-san" class="mn-box mn-mini"><span class="mn-k">${esc(m.top)}</span><span class="mn-big">${TOP.amount}/lot</span><span class="mn-small">${TOP.name} · ${TOP.symbol}</span></a>` : ''}</div></div>
 </header>
 <section class="hub-sec"><h2 id="cong-cu">${esc(d.secs[0].h2)}</h2><p class="hub-sub">${esc(d.secs[0].p)}</p><div class="hub-groups">${groups.map((g) => `<div class="hub-group"><div><h3>${esc(g.h3)}</h3><p>${esc(g.p)}</p></div><div class="hub-cards${g.cards.length === 4 ? ' hub-cards--4' : ''}">${g.cards.map((c) => (c.app
       ? `<a href="${esc(c.href)}" target="_blank" rel="noopener" class="hub-app"><span class="tl-eyebrow">${esc(c.eyebrow)}</span><span class="hub-app-t">${esc(c.title)}</span><span class="hub-app-p">${esc(c.text)}</span><span class="tl-cta hub-app-cta">${esc(c.cta)}${ICON.arrowEm}</span></a>`

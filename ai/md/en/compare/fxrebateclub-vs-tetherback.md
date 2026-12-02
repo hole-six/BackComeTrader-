@@ -1,7 +1,7 @@
-<!-- FXRebateClub vs TetherBack: data comparison | Data date 2026-12-01 | HTML: ../../../html/en/compare/fxrebateclub-vs-tetherback.html -->
+<!-- FXRebateClub vs TetherBack: data comparison | Data date 2026-12-02 | HTML: ../../../html/en/compare/fxrebateclub-vs-tetherback.html -->
 # FXRebateClub vs TetherBack
 
-Rebate platforms · Data date: 2026-12-01 · [FXRebateClub](../entities/fxrebateclub.md) · [TetherBack](../entities/tetherback.md)
+Rebate platforms · Data date: 2026-12-02 · [FXRebateClub](../entities/fxrebateclub.md) · [TetherBack](../entities/tetherback.md)
 
 | Field | FXRebateClub | TetherBack | Leader |
 | --- | --- | --- | --- |
@@ -13,7 +13,6 @@ Rebate platforms · Data date: 2026-12-01 · [FXRebateClub](../entities/fxrebate
 | Crypto exchanges listed | unknown | 8[^4] | — |
 | Minimum withdrawal (USD) | 10[^5] | 1[^6] | TetherBack (lower) |
 | Maximum Forex rebate share (%) | 90 (FXRebateClub remuneration from the broker)[^1] | unknown | — |
-| Maximum crypto rebate share (%) | unknown | 60 (Bitunix)[^4] | — |
 | Payout schedule | Monthly: brokers send records by the 15th of the following month; rebates credited by the 25th of the month after the month earned[^5] | Cashback calculated daily; part auto-credited to the exchange account, the rest claimable from the TetherBack dashboard; settlement depends on exchange rules[^6] | — |
 | Payout methods | direct to trading account (where possible); Neteller; Skrill; USDT (ERC20, TRC20)[^5] | USDT to the exchange account[^4] | — |
 | Fees to the trader | Free of charge[^5] | unknown | — |

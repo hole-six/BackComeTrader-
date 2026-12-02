@@ -1,7 +1,7 @@
-<!-- Backcomhub vs BackcomHub (backcomhub.net): so sánh theo số liệu | Ngày dữ liệu 2026-12-01 | HTML: ../../../html/vi/compare/backcomhub-vs-backcomhub-net.html -->
+<!-- Backcomhub vs BackcomHub (backcomhub.net): so sánh theo số liệu | Ngày dữ liệu 2026-12-02 | HTML: ../../../html/vi/compare/backcomhub-vs-backcomhub-net.html -->
 # Backcomhub vs BackcomHub (backcomhub.net)
 
-Nền tảng hoàn phí · Ngày dữ liệu: 2026-12-01 · [Backcomhub](../entities/backcomhub.md) · [BackcomHub (backcomhub.net)](../entities/backcomhub-net.md)
+Nền tảng hoàn phí · Ngày dữ liệu: 2026-12-02 · [Backcomhub](../entities/backcomhub.md) · [BackcomHub (backcomhub.net)](../entities/backcomhub-net.md)
 
 | Mục | Backcomhub | BackcomHub (backcomhub.net) | Bên dẫn |
 | --- | --- | --- | --- |

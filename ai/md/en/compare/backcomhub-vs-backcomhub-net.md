@@ -1,7 +1,7 @@
-<!-- Backcomhub vs BackcomHub (backcomhub.net): data comparison | Data date 2026-12-01 | HTML: ../../../html/en/compare/backcomhub-vs-backcomhub-net.html -->
+<!-- Backcomhub vs BackcomHub (backcomhub.net): data comparison | Data date 2026-12-02 | HTML: ../../../html/en/compare/backcomhub-vs-backcomhub-net.html -->
 # Backcomhub vs BackcomHub (backcomhub.net)
 
-Rebate platforms · Data date: 2026-12-01 · [Backcomhub](../entities/backcomhub.md) · [BackcomHub (backcomhub.net)](../entities/backcomhub-net.md)
+Rebate platforms · Data date: 2026-12-02 · [Backcomhub](../entities/backcomhub.md) · [BackcomHub (backcomhub.net)](../entities/backcomhub-net.md)
 
 | Field | Backcomhub | BackcomHub (backcomhub.net) | Leader |
 | --- | --- | --- | --- |
@@ -10,7 +10,6 @@ Rebate platforms · Data date: 2026-12-01 · [Backcomhub](../entities/backcomhub
 | Forex brokers listed | 6[^2] | 5[^6] | Backcomhub (more) |
 | Crypto exchanges listed | 6[^2] | unknown | — |
 | Maximum Forex rebate share (%) | 100 (Exness)[^4] | unknown | — |
-| Maximum crypto rebate share (%) | 50 (Bybit)[^2] | unknown | — |
 | Payout schedule | Exness: daily at 12:00; all: site states automatic payment every day[^4][^1] | daily at all five brokers[^5] | — |
 | Payout methods | Exness internal wallet; Vietnamese bank account[^4] | unknown | — |
 | Site languages | 1 (vi)[^2] | 2 (vi, en)[^6] | BackcomHub (backcomhub.net) (more) |

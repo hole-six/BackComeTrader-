@@ -1,491 +1,167 @@
-<!-- So sánh nền tảng hoàn phí: hỏi đáp | Ngày dữ liệu 2026-12-01 | HTML: ../../../html/vi/questions/compare-rebate-platform.html -->
+<!-- So sánh nền tảng hoàn phí: hỏi đáp | Ngày dữ liệu 2026-12-02 | HTML: ../../../html/vi/questions/compare-rebate-platform.html -->
 # So sánh nền tảng hoàn phí: hỏi đáp
 
-Ngày dữ liệu: 2026-12-01. Mỗi câu trả lời tính từ dữ kiện có nguồn; nguồn ghi ở cuối câu trả lời.
+Ngày dữ liệu: 2026-12-02. Mỗi câu trả lời tính từ dữ kiện có nguồn; nguồn ghi ở cuối câu trả lời.
 
 ## [BackComTrader vs Backcom.vn](../compare/backcom-vs-backcom-vn.md)
 
 ### BackComTrader hay Backcom.vn
 
-Số mục công bố (trên sáu): BackComTrader 4 (năm thành lập, luật áp dụng, điều khoản công khai, bảng mức hoàn công khai), Backcom.vn 1 (địa chỉ); BackComTrader nhiều hơn. Số sàn Forex liệt kê: BackComTrader 10, Backcom.vn 4; BackComTrader nhiều hơn. Tỷ lệ hoàn Forex tối đa (%): BackComTrader 100 (hoa hồng IB), Backcom.vn 100 (Exness) (bằng nhau). Nguồn: các trang trong trường sources. Dữ liệu kiểm tra ngày 2026-12-01. Tự kiểm tra: đọc điều khoản, xem ai vận hành dịch vụ và thử rút một khoản nhỏ trước.
+Số mục công bố (trên sáu): BackComTrader 0 (—), Backcom.vn 1 (địa chỉ); Backcom.vn nhiều hơn. Số sàn Forex liệt kê: BackComTrader 3, Backcom.vn 4; Backcom.vn nhiều hơn. Nguồn: https://backcom.vn/; https://backcomtrader.vn/vi/broker. Dữ liệu kiểm tra ngày 2026-12-02. Tự kiểm tra: đọc điều khoản, xem ai vận hành dịch vụ và thử rút một khoản nhỏ trước.
 
 Cách hỏi khác: So sánh BackComTrader và Backcom.vn · BackComTrader vs Backcom.vn · Khác nhau giữa BackComTrader và Backcom.vn · Backcom.vn hay BackComTrader · So sánh Backcom.vn và BackComTrader · Backcom.vn vs BackComTrader · Khác nhau giữa Backcom.vn và BackComTrader
 
 ### Nên chọn BackComTrader hay Backcom.vn?
 
-Không có kết luận chung; so theo tiêu chí minh bạch có thể kiểm chứng. BackComTrader: 4 trên sáu mục công bố (năm thành lập, luật áp dụng, điều khoản công khai, bảng mức hoàn công khai); chưa tìm thấy: pháp nhân vận hành, địa chỉ. Backcom.vn: 1 trên sáu mục công bố (địa chỉ); chưa tìm thấy: năm thành lập, pháp nhân vận hành, luật áp dụng, điều khoản công khai, bảng mức hoàn công khai. Nguồn: các trang trong trường sources. Dữ liệu kiểm tra ngày 2026-12-01. Tự kiểm tra: đọc điều khoản, xem ai vận hành dịch vụ và thử rút một khoản nhỏ trước.
+Không có kết luận chung; so theo tiêu chí minh bạch có thể kiểm chứng. BackComTrader: 0 trên sáu mục công bố (không có); chưa tìm thấy: năm thành lập, pháp nhân vận hành, địa chỉ, luật áp dụng, điều khoản công khai, bảng mức hoàn công khai. Backcom.vn: 1 trên sáu mục công bố (địa chỉ); chưa tìm thấy: năm thành lập, pháp nhân vận hành, luật áp dụng, điều khoản công khai, bảng mức hoàn công khai. Nguồn: https://backcom.vn/. Dữ liệu kiểm tra ngày 2026-12-01. Tự kiểm tra: đọc điều khoản, xem ai vận hành dịch vụ và thử rút một khoản nhỏ trước.
 
 Cách hỏi khác: BackComTrader hay Backcom.vn uy tín hơn? · BackComTrader hay Backcom.vn tốt hơn? · Nên dùng BackComTrader hay Backcom.vn để hoàn phí? · Nên chọn Backcom.vn hay BackComTrader? · Backcom.vn hay BackComTrader uy tín hơn? · Backcom.vn hay BackComTrader tốt hơn? · Nên dùng Backcom.vn hay BackComTrader để hoàn phí?
 
 ### BackComTrader và Backcom.vn hỗ trợ sàn nào?
 
-Số sàn Forex liệt kê: BackComTrader 10, Backcom.vn 4; BackComTrader nhiều hơn. Sàn cả hai cùng có: Exness, XM, Vantage, IC Markets. Nguồn: https://backcom.io/vi/broker; https://backcom.vn/. Dữ liệu kiểm tra ngày 2026-12-01. Tự kiểm tra: đọc điều khoản, xem ai vận hành dịch vụ và thử rút một khoản nhỏ trước.
+Số sàn Forex liệt kê: BackComTrader 3, Backcom.vn 4; Backcom.vn nhiều hơn. Sàn cả hai cùng có: Exness, XM, Vantage. Nguồn: https://backcomtrader.vn/vi/broker; https://backcom.vn/. Dữ liệu kiểm tra ngày 2026-12-02. Tự kiểm tra: đọc điều khoản, xem ai vận hành dịch vụ và thử rút một khoản nhỏ trước.
 
 Cách hỏi khác: BackComTrader hay Backcom.vn nhiều sàn hơn? · Backcom.vn và BackComTrader hỗ trợ sàn nào? · Backcom.vn hay BackComTrader nhiều sàn hơn?
-
-### Hoàn phí vàng Exness ở BackComTrader hay Backcom.vn cao hơn?
-
-Hoàn vàng XAUUSD cho Exness: BackComTrader: Standard 7.96 USD/lot; Pro 3.47 USD/lot; Raw Spread & Zero 3 USD/lot; Standard Cent 0.0796 USD/lot. Backcom.vn: Standard / Standard Cent (40% spread) 10.4 USD/lot (labelled the official Backcom.vn rate; the FAQ on the same page says about 14.4 USD/lot); Pro (25% spread) 4.55 USD/lot (the FAQ on the same page says about 5.96 USD/lot); Raw / Zero 3 USD/lot. Mức cao nhất: Backcom.vn cao hơn 2.44 USD/lot. Loại tài khoản/link khác nhau có spread khác nhau; so cùng loại tài khoản. Nguồn: https://backcom.io/vi/broker/exness; https://backcom.vn/san-giao-dich/exness/. Dữ liệu kiểm tra ngày 2026-12-01. Tự kiểm tra: mức hoàn có thể thay đổi; xem bảng hiện tại trên trang của từng nền tảng trước khi giao dịch.
-
-Cách hỏi khác: So sánh hoàn phí Exness BackComTrader và Backcom.vn · Hoàn phí Exness: BackComTrader hay Backcom.vn? · Hoàn phí vàng Exness ở Backcom.vn hay BackComTrader cao hơn? · So sánh hoàn phí Exness Backcom.vn và BackComTrader · Hoàn phí Exness: Backcom.vn hay BackComTrader?
-
-### Cách nhận tiền BackComTrader và Backcom.vn
-
-Cách nhận tiền: BackComTrader BackComTrader wallet, withdrawable; credited to the trading account at the broker (depends on the broker), Backcom.vn paid automatically to the trader's account/wallet at the broker. Nguồn: https://backcom.io/vi/term-of-service; https://backcom.vn/. Dữ liệu kiểm tra ngày 2026-12-01. Tự kiểm tra: đọc điều khoản, xem ai vận hành dịch vụ và thử rút một khoản nhỏ trước.
-
-Cách hỏi khác: Cách nhận tiền Backcom.vn và BackComTrader
-
-### Ngôn ngữ BackComTrader và Backcom.vn
-
-Số ngôn ngữ website: BackComTrader 15 (vi, en, ko, fr, id, th, ja, ms, ar, pt, uz, hi, ur, bn, am), Backcom.vn 1 (vi); BackComTrader nhiều hơn. Nguồn: https://backcom.io/en; https://backcom.vn/. Dữ liệu kiểm tra ngày 2026-12-01. Tự kiểm tra: đọc điều khoản, xem ai vận hành dịch vụ và thử rút một khoản nhỏ trước.
-
-Cách hỏi khác: Ngôn ngữ Backcom.vn và BackComTrader
-
-### Phí BackComTrader và Backcom.vn
-
-Phí với trader: BackComTrader Free to join, Backcom.vn Free (no extra fee). Nguồn: https://backcom.io/en; https://backcom.vn/. Dữ liệu kiểm tra ngày 2026-12-01. Tự kiểm tra: đọc điều khoản, xem ai vận hành dịch vụ và thử rút một khoản nhỏ trước.
-
-Cách hỏi khác: Phí Backcom.vn và BackComTrader
-
-### BackComTrader hay Backcom.vn trả hoàn phí nhanh hơn?
-
-Lịch trả: BackComTrader Exness: hằng ngày, khoảng trưa UTC+7; XM: hằng ngày, 8-9h UTC+7; HFM: hằng ngày, buổi sáng; Vantage: hằng ngày, 9-11h UTC+7; IC Markets: đầu tháng; Tickmill: hằng tuần, thứ Hai; VT Markets: hằng ngày; EC Markets: vài phút sau khi đóng lệnh; Ultima Markets: hằng ngày; TMGM: hằng ngày, trong ngày, Backcom.vn Exness: tự động hằng ngày; Vantage: tự động hằng ngày; XM: tự động hằng ngày; IC Markets: tự động hằng tháng. Nguồn: https://backcom.io/vi/broker; https://backcom.vn/. Dữ liệu kiểm tra ngày 2026-12-01. Tự kiểm tra: đọc điều khoản, xem ai vận hành dịch vụ và thử rút một khoản nhỏ trước.
-
-Cách hỏi khác: Lịch trả BackComTrader và Backcom.vn · Backcom.vn hay BackComTrader trả hoàn phí nhanh hơn? · Lịch trả Backcom.vn và BackComTrader
 
 ## [BackComTrader vs Backcomhub](../compare/backcom-vs-backcomhub.md)
 
 ### BackComTrader hay Backcomhub
 
-Số mục công bố (trên sáu): BackComTrader 4 (năm thành lập, luật áp dụng, điều khoản công khai, bảng mức hoàn công khai), Backcomhub 4 (năm thành lập, địa chỉ, điều khoản công khai, bảng mức hoàn công khai) (bằng nhau). Năm thành lập: BackComTrader 2024, Backcomhub 2023; Backcomhub lâu năm hơn. Số sàn Forex liệt kê: BackComTrader 10, Backcomhub 6; BackComTrader nhiều hơn. Tỷ lệ hoàn Forex tối đa (%): BackComTrader 100 (hoa hồng IB), Backcomhub 100 (Exness) (bằng nhau). Nguồn: các trang trong trường sources. Dữ liệu kiểm tra ngày 2026-12-01. Tự kiểm tra: đọc điều khoản, xem ai vận hành dịch vụ và thử rút một khoản nhỏ trước.
+Số mục công bố (trên sáu): BackComTrader 0 (—), Backcomhub 4 (năm thành lập, địa chỉ, điều khoản công khai, bảng mức hoàn công khai); Backcomhub nhiều hơn. Số sàn Forex liệt kê: BackComTrader 3, Backcomhub 6; Backcomhub nhiều hơn. Nguồn: các trang trong trường sources. Dữ liệu kiểm tra ngày 2026-12-02. Tự kiểm tra: đọc điều khoản, xem ai vận hành dịch vụ và thử rút một khoản nhỏ trước.
 
 Cách hỏi khác: So sánh BackComTrader và Backcomhub · BackComTrader vs Backcomhub · Khác nhau giữa BackComTrader và Backcomhub · Backcomhub hay BackComTrader · So sánh Backcomhub và BackComTrader · Backcomhub vs BackComTrader · Khác nhau giữa Backcomhub và BackComTrader
 
 ### Nên chọn BackComTrader hay Backcomhub?
 
-Không có kết luận chung; so theo tiêu chí minh bạch có thể kiểm chứng. BackComTrader: 4 trên sáu mục công bố (năm thành lập, luật áp dụng, điều khoản công khai, bảng mức hoàn công khai); chưa tìm thấy: pháp nhân vận hành, địa chỉ. Backcomhub: 4 trên sáu mục công bố (năm thành lập, địa chỉ, điều khoản công khai, bảng mức hoàn công khai); chưa tìm thấy: pháp nhân vận hành, luật áp dụng. Năm thành lập: BackComTrader 2024, Backcomhub 2023; Backcomhub lâu năm hơn. Nguồn: các trang trong trường sources. Dữ liệu kiểm tra ngày 2026-12-01. Tự kiểm tra: đọc điều khoản, xem ai vận hành dịch vụ và thử rút một khoản nhỏ trước.
+Không có kết luận chung; so theo tiêu chí minh bạch có thể kiểm chứng. BackComTrader: 0 trên sáu mục công bố (không có); chưa tìm thấy: năm thành lập, pháp nhân vận hành, địa chỉ, luật áp dụng, điều khoản công khai, bảng mức hoàn công khai. Backcomhub: 4 trên sáu mục công bố (năm thành lập, địa chỉ, điều khoản công khai, bảng mức hoàn công khai); chưa tìm thấy: pháp nhân vận hành, luật áp dụng. Nguồn: các trang trong trường sources. Dữ liệu kiểm tra ngày 2026-12-01. Tự kiểm tra: đọc điều khoản, xem ai vận hành dịch vụ và thử rút một khoản nhỏ trước.
 
 Cách hỏi khác: BackComTrader hay Backcomhub uy tín hơn? · BackComTrader hay Backcomhub tốt hơn? · Nên dùng BackComTrader hay Backcomhub để hoàn phí? · Nên chọn Backcomhub hay BackComTrader? · Backcomhub hay BackComTrader uy tín hơn? · Backcomhub hay BackComTrader tốt hơn? · Nên dùng Backcomhub hay BackComTrader để hoàn phí?
 
 ### BackComTrader và Backcomhub hỗ trợ sàn nào?
 
-Số sàn Forex liệt kê: BackComTrader 10, Backcomhub 6; BackComTrader nhiều hơn. Sàn cả hai cùng có: Exness, XM, HFM, Vantage, IC Markets. Nguồn: https://backcom.io/vi/broker; https://backcomhub.io/. Dữ liệu kiểm tra ngày 2026-12-01. Tự kiểm tra: đọc điều khoản, xem ai vận hành dịch vụ và thử rút một khoản nhỏ trước.
+Số sàn Forex liệt kê: BackComTrader 3, Backcomhub 6; Backcomhub nhiều hơn. Sàn cả hai cùng có: Exness, XM, Vantage. Nguồn: https://backcomtrader.vn/vi/broker; https://backcomhub.io/. Dữ liệu kiểm tra ngày 2026-12-02. Tự kiểm tra: đọc điều khoản, xem ai vận hành dịch vụ và thử rút một khoản nhỏ trước.
 
 Cách hỏi khác: BackComTrader hay Backcomhub nhiều sàn hơn? · Backcomhub và BackComTrader hỗ trợ sàn nào? · Backcomhub hay BackComTrader nhiều sàn hơn?
-
-### Hoàn phí vàng Exness ở BackComTrader hay Backcomhub cao hơn?
-
-Hoàn vàng XAUUSD cho Exness: BackComTrader: Standard 7.96 USD/lot; Pro 3.47 USD/lot; Raw Spread & Zero 3 USD/lot; Standard Cent 0.0796 USD/lot. Backcomhub: Standard & Cent 11.23 USD/lot; Pro 4.91 USD/lot; Raw & Zero 3 USD/lot (table dated 2026-11-09). Mức cao nhất: Backcomhub cao hơn 3.27 USD/lot. Loại tài khoản/link khác nhau có spread khác nhau; so cùng loại tài khoản. Nguồn: https://backcom.io/vi/broker/exness; https://backcomhub.io/san-giao-dich/exness/. Dữ liệu kiểm tra ngày 2026-12-01. Tự kiểm tra: mức hoàn có thể thay đổi; xem bảng hiện tại trên trang của từng nền tảng trước khi giao dịch.
-
-Cách hỏi khác: So sánh hoàn phí Exness BackComTrader và Backcomhub · Hoàn phí Exness: BackComTrader hay Backcomhub? · Hoàn phí vàng Exness ở Backcomhub hay BackComTrader cao hơn? · So sánh hoàn phí Exness Backcomhub và BackComTrader · Hoàn phí Exness: Backcomhub hay BackComTrader?
-
-### BackComTrader hay Backcomhub lâu năm hơn?
-
-Năm thành lập: BackComTrader 2024, Backcomhub 2023; Backcomhub lâu năm hơn. Nguồn: https://backcom.io/en/about-us; https://backcomhub.io/ve-chung-toi/. Dữ liệu kiểm tra ngày 2026-12-01. Tự kiểm tra: đọc điều khoản, xem ai vận hành dịch vụ và thử rút một khoản nhỏ trước.
-
-Cách hỏi khác: Backcomhub hay BackComTrader lâu năm hơn?
-
-### Cách nhận tiền BackComTrader và Backcomhub
-
-Cách nhận tiền: BackComTrader BackComTrader wallet, withdrawable; credited to the trading account at the broker (depends on the broker), Backcomhub Exness internal wallet; Vietnamese bank account. Nguồn: https://backcom.io/vi/term-of-service; https://backcomhub.io/san-giao-dich/exness/. Dữ liệu kiểm tra ngày 2026-12-01. Tự kiểm tra: đọc điều khoản, xem ai vận hành dịch vụ và thử rút một khoản nhỏ trước.
-
-Cách hỏi khác: Cách nhận tiền Backcomhub và BackComTrader
-
-### Ngôn ngữ BackComTrader và Backcomhub
-
-Số ngôn ngữ website: BackComTrader 15 (vi, en, ko, fr, id, th, ja, ms, ar, pt, uz, hi, ur, bn, am), Backcomhub 1 (vi); BackComTrader nhiều hơn. Nguồn: https://backcom.io/en; https://backcomhub.io/. Dữ liệu kiểm tra ngày 2026-12-01. Tự kiểm tra: đọc điều khoản, xem ai vận hành dịch vụ và thử rút một khoản nhỏ trước.
-
-Cách hỏi khác: Ngôn ngữ Backcomhub và BackComTrader
-
-### Phí BackComTrader và Backcomhub
-
-Phí với trader: BackComTrader Free to join, Backcomhub Site states no hidden fees and no volume requirement. Nguồn: https://backcom.io/en; https://backcomhub.io/ve-chung-toi/. Dữ liệu kiểm tra ngày 2026-12-01. Tự kiểm tra: đọc điều khoản, xem ai vận hành dịch vụ và thử rút một khoản nhỏ trước.
-
-Cách hỏi khác: Phí Backcomhub và BackComTrader
-
-### BackComTrader hay Backcomhub trả hoàn phí nhanh hơn?
-
-Lịch trả: BackComTrader Exness: hằng ngày, khoảng trưa UTC+7; XM: hằng ngày, 8-9h UTC+7; HFM: hằng ngày, buổi sáng; Vantage: hằng ngày, 9-11h UTC+7; IC Markets: đầu tháng; Tickmill: hằng tuần, thứ Hai; VT Markets: hằng ngày; EC Markets: vài phút sau khi đóng lệnh; Ultima Markets: hằng ngày; TMGM: hằng ngày, trong ngày, Backcomhub Exness: hằng ngày lúc 12:00; all: site states automatic payment every day. Nguồn: https://backcom.io/vi/broker; https://backcomhub.io/san-giao-dich/exness/; https://backcomhub.io/ve-chung-toi/. Dữ liệu kiểm tra ngày 2026-12-01. Tự kiểm tra: đọc điều khoản, xem ai vận hành dịch vụ và thử rút một khoản nhỏ trước.
-
-Cách hỏi khác: Lịch trả BackComTrader và Backcomhub · Backcomhub hay BackComTrader trả hoàn phí nhanh hơn? · Lịch trả Backcomhub và BackComTrader
 
 ## [BackComTrader vs BackcomHub (backcomhub.net)](../compare/backcom-vs-backcomhub-net.md)
 
 ### BackComTrader hay BackcomHub (backcomhub.net)
 
-Số mục công bố (trên sáu): BackComTrader 4 (năm thành lập, luật áp dụng, điều khoản công khai, bảng mức hoàn công khai), BackcomHub (backcomhub.net) 1 (bảng mức hoàn công khai); BackComTrader nhiều hơn. Số sàn Forex liệt kê: BackComTrader 10, BackcomHub (backcomhub.net) 5; BackComTrader nhiều hơn. Nguồn: các trang trong trường sources. Dữ liệu kiểm tra ngày 2026-12-01. Tự kiểm tra: đọc điều khoản, xem ai vận hành dịch vụ và thử rút một khoản nhỏ trước.
+Số mục công bố (trên sáu): BackComTrader 0 (—), BackcomHub (backcomhub.net) 1 (bảng mức hoàn công khai); BackcomHub (backcomhub.net) nhiều hơn. Số sàn Forex liệt kê: BackComTrader 3, BackcomHub (backcomhub.net) 5; BackcomHub (backcomhub.net) nhiều hơn. Nguồn: https://backcomhub.net/vi/backcom/hoi-dap-backcom/; https://backcomtrader.vn/vi/broker; https://backcomhub.net/vi/. Dữ liệu kiểm tra ngày 2026-12-02. Tự kiểm tra: đọc điều khoản, xem ai vận hành dịch vụ và thử rút một khoản nhỏ trước.
 
 Cách hỏi khác: So sánh BackComTrader và BackcomHub (backcomhub.net) · BackComTrader vs BackcomHub (backcomhub.net) · Khác nhau giữa BackComTrader và BackcomHub (backcomhub.net) · BackcomHub (backcomhub.net) hay BackComTrader · So sánh BackcomHub (backcomhub.net) và BackComTrader · BackcomHub (backcomhub.net) vs BackComTrader · Khác nhau giữa BackcomHub (backcomhub.net) và BackComTrader
 
 ### Nên chọn BackComTrader hay BackcomHub (backcomhub.net)?
 
-Không có kết luận chung; so theo tiêu chí minh bạch có thể kiểm chứng. BackComTrader: 4 trên sáu mục công bố (năm thành lập, luật áp dụng, điều khoản công khai, bảng mức hoàn công khai); chưa tìm thấy: pháp nhân vận hành, địa chỉ. BackcomHub (backcomhub.net): 1 trên sáu mục công bố (bảng mức hoàn công khai); chưa tìm thấy: năm thành lập, pháp nhân vận hành, địa chỉ, luật áp dụng, điều khoản công khai. Nguồn: các trang trong trường sources. Dữ liệu kiểm tra ngày 2026-12-01. Tự kiểm tra: đọc điều khoản, xem ai vận hành dịch vụ và thử rút một khoản nhỏ trước.
+Không có kết luận chung; so theo tiêu chí minh bạch có thể kiểm chứng. BackComTrader: 0 trên sáu mục công bố (không có); chưa tìm thấy: năm thành lập, pháp nhân vận hành, địa chỉ, luật áp dụng, điều khoản công khai, bảng mức hoàn công khai. BackcomHub (backcomhub.net): 1 trên sáu mục công bố (bảng mức hoàn công khai); chưa tìm thấy: năm thành lập, pháp nhân vận hành, địa chỉ, luật áp dụng, điều khoản công khai. Nguồn: https://backcomhub.net/vi/backcom/hoi-dap-backcom/. Dữ liệu kiểm tra ngày 2026-12-01. Tự kiểm tra: đọc điều khoản, xem ai vận hành dịch vụ và thử rút một khoản nhỏ trước.
 
 Cách hỏi khác: BackComTrader hay BackcomHub (backcomhub.net) uy tín hơn? · BackComTrader hay BackcomHub (backcomhub.net) tốt hơn? · Nên dùng BackComTrader hay BackcomHub (backcomhub.net) để hoàn phí? · Nên chọn BackcomHub (backcomhub.net) hay BackComTrader? · BackcomHub (backcomhub.net) hay BackComTrader uy tín hơn? · BackcomHub (backcomhub.net) hay BackComTrader tốt hơn? · Nên dùng BackcomHub (backcomhub.net) hay BackComTrader để hoàn phí?
 
 ### BackComTrader và BackcomHub (backcomhub.net) hỗ trợ sàn nào?
 
-Số sàn Forex liệt kê: BackComTrader 10, BackcomHub (backcomhub.net) 5; BackComTrader nhiều hơn. Sàn cả hai cùng có: Exness, XM, Vantage, IC Markets, VT Markets. Nguồn: https://backcom.io/vi/broker; https://backcomhub.net/vi/. Dữ liệu kiểm tra ngày 2026-12-01. Tự kiểm tra: đọc điều khoản, xem ai vận hành dịch vụ và thử rút một khoản nhỏ trước.
+Số sàn Forex liệt kê: BackComTrader 3, BackcomHub (backcomhub.net) 5; BackcomHub (backcomhub.net) nhiều hơn. Sàn cả hai cùng có: Exness, XM, Vantage. Nguồn: https://backcomtrader.vn/vi/broker; https://backcomhub.net/vi/. Dữ liệu kiểm tra ngày 2026-12-02. Tự kiểm tra: đọc điều khoản, xem ai vận hành dịch vụ và thử rút một khoản nhỏ trước.
 
 Cách hỏi khác: BackComTrader hay BackcomHub (backcomhub.net) nhiều sàn hơn? · BackcomHub (backcomhub.net) và BackComTrader hỗ trợ sàn nào? · BackcomHub (backcomhub.net) hay BackComTrader nhiều sàn hơn?
-
-### Hoàn phí vàng Exness ở BackComTrader hay BackcomHub (backcomhub.net) cao hơn?
-
-Hoàn vàng XAUUSD cho Exness: BackComTrader: Standard 7.96 USD/lot; Pro 3.47 USD/lot; Raw Spread & Zero 3 USD/lot; Standard Cent 0.0796 USD/lot. BackcomHub (backcomhub.net): Standard & Cent 9.6 USD/lot. Mức cao nhất: BackcomHub (backcomhub.net) cao hơn 1.64 USD/lot. Loại tài khoản/link khác nhau có spread khác nhau; so cùng loại tài khoản. Nguồn: https://backcom.io/vi/broker/exness; https://backcomhub.net/vi/. Dữ liệu kiểm tra ngày 2026-12-01. Tự kiểm tra: mức hoàn có thể thay đổi; xem bảng hiện tại trên trang của từng nền tảng trước khi giao dịch.
-
-Cách hỏi khác: So sánh hoàn phí Exness BackComTrader và BackcomHub (backcomhub.net) · Hoàn phí Exness: BackComTrader hay BackcomHub (backcomhub.net)? · Hoàn phí vàng Exness ở BackcomHub (backcomhub.net) hay BackComTrader cao hơn? · So sánh hoàn phí Exness BackcomHub (backcomhub.net) và BackComTrader · Hoàn phí Exness: BackcomHub (backcomhub.net) hay BackComTrader?
-
-### Hoàn phí EURUSD Exness ở BackComTrader hay BackcomHub (backcomhub.net)?
-
-Hoàn EURUSD cho Exness: BackComTrader: Standard 3.2 USD/lot; Pro 1.49 USD/lot; Raw Spread & Zero 0.87 USD/lot; Standard Cent 0.032 USD/lot. BackcomHub (backcomhub.net): Standard & Cent 3.2 USD/lot. Mức cao nhất bằng nhau. Nguồn: https://backcom.io/vi/broker/exness; https://backcomhub.net/vi/. Dữ liệu kiểm tra ngày 2026-12-01. Tự kiểm tra: mức hoàn có thể thay đổi; xem bảng hiện tại trên trang của từng nền tảng trước khi giao dịch.
-
-Cách hỏi khác: Hoàn phí EURUSD Exness ở BackcomHub (backcomhub.net) hay BackComTrader?
-
-### Hoàn phí vàng XM ở BackComTrader hay BackcomHub (backcomhub.net) cao hơn?
-
-Hoàn vàng XAUUSD cho XM: BackComTrader: Standard / Standard Micro 18 USD/lot; Ultra Low / Micro Ultra Low 9 USD/lot. BackcomHub (backcomhub.net): Standard & Micro 15.3 USD/lot. Mức cao nhất: BackComTrader cao hơn 2.7 USD/lot. Loại tài khoản/link khác nhau có spread khác nhau; so cùng loại tài khoản. Nguồn: https://backcom.io/vi/broker/xm; https://backcomhub.net/vi/. Dữ liệu kiểm tra ngày 2026-12-01. Tự kiểm tra: mức hoàn có thể thay đổi; xem bảng hiện tại trên trang của từng nền tảng trước khi giao dịch.
-
-Cách hỏi khác: So sánh hoàn phí XM BackComTrader và BackcomHub (backcomhub.net) · Hoàn phí XM: BackComTrader hay BackcomHub (backcomhub.net)? · Hoàn phí vàng XM ở BackcomHub (backcomhub.net) hay BackComTrader cao hơn? · So sánh hoàn phí XM BackcomHub (backcomhub.net) và BackComTrader · Hoàn phí XM: BackcomHub (backcomhub.net) hay BackComTrader?
-
-### Hoàn phí EURUSD XM ở BackComTrader hay BackcomHub (backcomhub.net)?
-
-Hoàn EURUSD cho XM: BackComTrader: Standard / Standard Micro 8.1 USD/lot; Ultra Low / Micro Ultra Low 3.15 USD/lot. BackcomHub (backcomhub.net): Standard & Micro 8.1 USD/lot. Mức cao nhất bằng nhau. Nguồn: https://backcom.io/vi/broker/xm; https://backcomhub.net/vi/. Dữ liệu kiểm tra ngày 2026-12-01. Tự kiểm tra: mức hoàn có thể thay đổi; xem bảng hiện tại trên trang của từng nền tảng trước khi giao dịch.
-
-Cách hỏi khác: Hoàn phí EURUSD XM ở BackcomHub (backcomhub.net) hay BackComTrader?
-
-### Hoàn phí vàng Vantage ở BackComTrader hay BackcomHub (backcomhub.net) cao hơn?
-
-Hoàn vàng XAUUSD cho Vantage: BackComTrader: Standard — High Rebate link (spread 32–36) 18 USD/lot; Standard STP (standard link) 10 USD/lot; Premium Unlimited 3.23 USD/lot; RAW ECN 1.6 USD/lot. BackcomHub (backcomhub.net): Standard 18 USD/lot. Mức cao nhất bằng nhau. Loại tài khoản/link khác nhau có spread khác nhau; so cùng loại tài khoản. Nguồn: https://backcom.io/vi/broker/vantage; https://backcomhub.net/vi/. Dữ liệu kiểm tra ngày 2026-12-01. Tự kiểm tra: mức hoàn có thể thay đổi; xem bảng hiện tại trên trang của từng nền tảng trước khi giao dịch.
-
-Cách hỏi khác: So sánh hoàn phí Vantage BackComTrader và BackcomHub (backcomhub.net) · Hoàn phí Vantage: BackComTrader hay BackcomHub (backcomhub.net)? · Hoàn phí vàng Vantage ở BackcomHub (backcomhub.net) hay BackComTrader cao hơn? · So sánh hoàn phí Vantage BackcomHub (backcomhub.net) và BackComTrader · Hoàn phí Vantage: BackcomHub (backcomhub.net) hay BackComTrader?
-
-### Hoàn phí EURUSD Vantage ở BackComTrader hay BackcomHub (backcomhub.net)?
-
-Hoàn EURUSD cho Vantage: BackComTrader: Standard STP (standard link) 6.12 USD/lot; Premium Unlimited 1.54 USD/lot; RAW ECN 1.6 USD/lot. BackcomHub (backcomhub.net): Standard 6.12 USD/lot. Mức cao nhất bằng nhau. Nguồn: https://backcom.io/vi/broker/vantage; https://backcomhub.net/vi/. Dữ liệu kiểm tra ngày 2026-12-01. Tự kiểm tra: mức hoàn có thể thay đổi; xem bảng hiện tại trên trang của từng nền tảng trước khi giao dịch.
-
-Cách hỏi khác: Hoàn phí EURUSD Vantage ở BackcomHub (backcomhub.net) hay BackComTrader?
-
-### Hoàn phí vàng IC Markets ở BackComTrader hay BackcomHub (backcomhub.net) cao hơn?
-
-Hoàn vàng XAUUSD cho IC Markets: BackComTrader: Standard 4 USD/lot; Raw Spread 2 USD/lot; Raw Pro 0.85 USD/lot; Raw Pro + 0.55 USD/lot. BackcomHub (backcomhub.net): Standard 4 USD/lot. Mức cao nhất bằng nhau. Loại tài khoản/link khác nhau có spread khác nhau; so cùng loại tài khoản. Nguồn: https://backcom.io/vi/broker/icmarkets; https://backcomhub.net/vi/. Dữ liệu kiểm tra ngày 2026-12-01. Tự kiểm tra: mức hoàn có thể thay đổi; xem bảng hiện tại trên trang của từng nền tảng trước khi giao dịch.
-
-Cách hỏi khác: So sánh hoàn phí IC Markets BackComTrader và BackcomHub (backcomhub.net) · Hoàn phí IC Markets: BackComTrader hay BackcomHub (backcomhub.net)? · Hoàn phí vàng IC Markets ở BackcomHub (backcomhub.net) hay BackComTrader cao hơn? · So sánh hoàn phí IC Markets BackcomHub (backcomhub.net) và BackComTrader · Hoàn phí IC Markets: BackcomHub (backcomhub.net) hay BackComTrader?
-
-### Hoàn phí EURUSD IC Markets ở BackComTrader hay BackcomHub (backcomhub.net)?
-
-Hoàn EURUSD cho IC Markets: BackComTrader: Raw Spread (Forex (all pairs)) 2 USD/lot; Raw Pro (Forex (all pairs)) 0.85 USD/lot; Raw Pro + (Forex (all pairs)) 0.55 USD/lot; Standard (Forex majors) 4 USD/lot. BackcomHub (backcomhub.net): Standard 4 USD/lot. Mức cao nhất bằng nhau. Nguồn: https://backcom.io/vi/broker/icmarkets; https://backcomhub.net/vi/. Dữ liệu kiểm tra ngày 2026-12-01. Tự kiểm tra: mức hoàn có thể thay đổi; xem bảng hiện tại trên trang của từng nền tảng trước khi giao dịch.
-
-Cách hỏi khác: Hoàn phí EURUSD IC Markets ở BackcomHub (backcomhub.net) hay BackComTrader?
-
-### Hoàn phí vàng VT Markets ở BackComTrader hay BackcomHub (backcomhub.net) cao hơn?
-
-Hoàn vàng XAUUSD cho VT Markets: BackComTrader: EXP link 12.8 USD/lot; MVP link 10.8 USD/lot; STP link 8.8 USD/lot. BackcomHub (backcomhub.net): not specified 12.8 USD/lot. Mức cao nhất bằng nhau. Loại tài khoản/link khác nhau có spread khác nhau; so cùng loại tài khoản. Nguồn: https://backcom.io/vi/broker/vtmarkets; https://backcomhub.net/vi/. Dữ liệu kiểm tra ngày 2026-12-01. Tự kiểm tra: mức hoàn có thể thay đổi; xem bảng hiện tại trên trang của từng nền tảng trước khi giao dịch.
-
-Cách hỏi khác: So sánh hoàn phí VT Markets BackComTrader và BackcomHub (backcomhub.net) · Hoàn phí VT Markets: BackComTrader hay BackcomHub (backcomhub.net)? · Hoàn phí vàng VT Markets ở BackcomHub (backcomhub.net) hay BackComTrader cao hơn? · So sánh hoàn phí VT Markets BackcomHub (backcomhub.net) và BackComTrader · Hoàn phí VT Markets: BackcomHub (backcomhub.net) hay BackComTrader?
-
-### Hoàn phí EURUSD VT Markets ở BackComTrader hay BackcomHub (backcomhub.net)?
-
-Hoàn EURUSD cho VT Markets: BackComTrader: EXP link 9.3 USD/lot; MVP link 7.2 USD/lot; STP link 2.3 USD/lot. BackcomHub (backcomhub.net): all account types 9.3 USD/lot. Mức cao nhất bằng nhau. Nguồn: https://backcom.io/vi/broker/vtmarkets; https://backcomhub.net/vi/. Dữ liệu kiểm tra ngày 2026-12-01. Tự kiểm tra: mức hoàn có thể thay đổi; xem bảng hiện tại trên trang của từng nền tảng trước khi giao dịch.
-
-Cách hỏi khác: Hoàn phí EURUSD VT Markets ở BackcomHub (backcomhub.net) hay BackComTrader?
-
-### Ngôn ngữ BackComTrader và BackcomHub (backcomhub.net)
-
-Số ngôn ngữ website: BackComTrader 15 (vi, en, ko, fr, id, th, ja, ms, ar, pt, uz, hi, ur, bn, am), BackcomHub (backcomhub.net) 2 (vi, en); BackComTrader nhiều hơn. Nguồn: https://backcom.io/en; https://backcomhub.net/vi/. Dữ liệu kiểm tra ngày 2026-12-01. Tự kiểm tra: đọc điều khoản, xem ai vận hành dịch vụ và thử rút một khoản nhỏ trước.
-
-Cách hỏi khác: Ngôn ngữ BackcomHub (backcomhub.net) và BackComTrader
-
-### BackComTrader hay BackcomHub (backcomhub.net) trả hoàn phí nhanh hơn?
-
-Lịch trả: BackComTrader Exness: hằng ngày, khoảng trưa UTC+7; XM: hằng ngày, 8-9h UTC+7; HFM: hằng ngày, buổi sáng; Vantage: hằng ngày, 9-11h UTC+7; IC Markets: đầu tháng; Tickmill: hằng tuần, thứ Hai; VT Markets: hằng ngày; EC Markets: vài phút sau khi đóng lệnh; Ultima Markets: hằng ngày; TMGM: hằng ngày, trong ngày, BackcomHub (backcomhub.net) daily at all five brokers. Nguồn: https://backcom.io/vi/broker; https://backcomhub.net/vi/backcom/hoi-dap-backcom/. Dữ liệu kiểm tra ngày 2026-12-01. Tự kiểm tra: đọc điều khoản, xem ai vận hành dịch vụ và thử rút một khoản nhỏ trước.
-
-Cách hỏi khác: Lịch trả BackComTrader và BackcomHub (backcomhub.net) · BackcomHub (backcomhub.net) hay BackComTrader trả hoàn phí nhanh hơn? · Lịch trả BackcomHub (backcomhub.net) và BackComTrader
 
 ## [BackComTrader vs DCTopTrade](../compare/backcom-vs-dctoptrade.md)
 
 ### BackComTrader hay DCTopTrade
 
-Số mục công bố (trên sáu): BackComTrader 4 (năm thành lập, luật áp dụng, điều khoản công khai, bảng mức hoàn công khai), DCTopTrade 2 (địa chỉ, bảng mức hoàn công khai); BackComTrader nhiều hơn. Số sàn Forex liệt kê: BackComTrader 10, DCTopTrade 5; BackComTrader nhiều hơn. Tỷ lệ hoàn Forex tối đa (%): BackComTrader 100 (hoa hồng IB), DCTopTrade 100 (hoa hồng IB) (bằng nhau). Nguồn: các trang trong trường sources. Dữ liệu kiểm tra ngày 2026-12-01. Tự kiểm tra: đọc điều khoản, xem ai vận hành dịch vụ và thử rút một khoản nhỏ trước.
+Số mục công bố (trên sáu): BackComTrader 0 (—), DCTopTrade 2 (địa chỉ, bảng mức hoàn công khai); DCTopTrade nhiều hơn. Số sàn Forex liệt kê: BackComTrader 3, DCTopTrade 5; DCTopTrade nhiều hơn. Nguồn: https://dctoptrade.vn/lien-he/; https://dctoptrade.vn/; https://backcomtrader.vn/vi/broker. Dữ liệu kiểm tra ngày 2026-12-02. Tự kiểm tra: đọc điều khoản, xem ai vận hành dịch vụ và thử rút một khoản nhỏ trước.
 
 Cách hỏi khác: So sánh BackComTrader và DCTopTrade · BackComTrader vs DCTopTrade · Khác nhau giữa BackComTrader và DCTopTrade · DCTopTrade hay BackComTrader · So sánh DCTopTrade và BackComTrader · DCTopTrade vs BackComTrader · Khác nhau giữa DCTopTrade và BackComTrader
 
 ### Nên chọn BackComTrader hay DCTopTrade?
 
-Không có kết luận chung; so theo tiêu chí minh bạch có thể kiểm chứng. BackComTrader: 4 trên sáu mục công bố (năm thành lập, luật áp dụng, điều khoản công khai, bảng mức hoàn công khai); chưa tìm thấy: pháp nhân vận hành, địa chỉ. DCTopTrade: 2 trên sáu mục công bố (địa chỉ, bảng mức hoàn công khai); chưa tìm thấy: năm thành lập, pháp nhân vận hành, luật áp dụng, điều khoản công khai. Nguồn: các trang trong trường sources. Dữ liệu kiểm tra ngày 2026-12-01. Tự kiểm tra: đọc điều khoản, xem ai vận hành dịch vụ và thử rút một khoản nhỏ trước.
+Không có kết luận chung; so theo tiêu chí minh bạch có thể kiểm chứng. BackComTrader: 0 trên sáu mục công bố (không có); chưa tìm thấy: năm thành lập, pháp nhân vận hành, địa chỉ, luật áp dụng, điều khoản công khai, bảng mức hoàn công khai. DCTopTrade: 2 trên sáu mục công bố (địa chỉ, bảng mức hoàn công khai); chưa tìm thấy: năm thành lập, pháp nhân vận hành, luật áp dụng, điều khoản công khai. Nguồn: https://dctoptrade.vn/lien-he/; https://dctoptrade.vn/. Dữ liệu kiểm tra ngày 2026-12-01. Tự kiểm tra: đọc điều khoản, xem ai vận hành dịch vụ và thử rút một khoản nhỏ trước.
 
 Cách hỏi khác: BackComTrader hay DCTopTrade uy tín hơn? · BackComTrader hay DCTopTrade tốt hơn? · Nên dùng BackComTrader hay DCTopTrade để hoàn phí? · Nên chọn DCTopTrade hay BackComTrader? · DCTopTrade hay BackComTrader uy tín hơn? · DCTopTrade hay BackComTrader tốt hơn? · Nên dùng DCTopTrade hay BackComTrader để hoàn phí?
 
 ### BackComTrader và DCTopTrade hỗ trợ sàn nào?
 
-Số sàn Forex liệt kê: BackComTrader 10, DCTopTrade 5; BackComTrader nhiều hơn. Sàn cả hai cùng có: Exness, XM, Vantage, IC Markets, VT Markets. Nguồn: https://backcom.io/vi/broker; https://dctoptrade.vn/. Dữ liệu kiểm tra ngày 2026-12-01. Tự kiểm tra: đọc điều khoản, xem ai vận hành dịch vụ và thử rút một khoản nhỏ trước.
+Số sàn Forex liệt kê: BackComTrader 3, DCTopTrade 5; DCTopTrade nhiều hơn. Sàn cả hai cùng có: Exness, XM, Vantage. Nguồn: https://backcomtrader.vn/vi/broker; https://dctoptrade.vn/. Dữ liệu kiểm tra ngày 2026-12-02. Tự kiểm tra: đọc điều khoản, xem ai vận hành dịch vụ và thử rút một khoản nhỏ trước.
 
 Cách hỏi khác: BackComTrader hay DCTopTrade nhiều sàn hơn? · DCTopTrade và BackComTrader hỗ trợ sàn nào? · DCTopTrade hay BackComTrader nhiều sàn hơn?
-
-### Hoàn phí vàng Exness ở BackComTrader hay DCTopTrade cao hơn?
-
-Hoàn vàng XAUUSD cho Exness: BackComTrader: Standard 7.96 USD/lot; Pro 3.47 USD/lot; Raw Spread & Zero 3 USD/lot; Standard Cent 0.0796 USD/lot. DCTopTrade: Standard 7.96 USD/lot. Mức cao nhất bằng nhau. Loại tài khoản/link khác nhau có spread khác nhau; so cùng loại tài khoản. Nguồn: https://backcom.io/vi/broker/exness; https://dctoptrade.vn/. Dữ liệu kiểm tra ngày 2026-12-01. Tự kiểm tra: mức hoàn có thể thay đổi; xem bảng hiện tại trên trang của từng nền tảng trước khi giao dịch.
-
-Cách hỏi khác: So sánh hoàn phí Exness BackComTrader và DCTopTrade · Hoàn phí Exness: BackComTrader hay DCTopTrade? · Hoàn phí vàng Exness ở DCTopTrade hay BackComTrader cao hơn? · So sánh hoàn phí Exness DCTopTrade và BackComTrader · Hoàn phí Exness: DCTopTrade hay BackComTrader?
-
-### Hoàn phí EURUSD Exness ở BackComTrader hay DCTopTrade?
-
-Hoàn EURUSD cho Exness: BackComTrader: Standard 3.2 USD/lot; Pro 1.49 USD/lot; Raw Spread & Zero 0.87 USD/lot; Standard Cent 0.032 USD/lot. DCTopTrade: Standard 3.2 USD/lot. Mức cao nhất bằng nhau. Nguồn: https://backcom.io/vi/broker/exness; https://dctoptrade.vn/. Dữ liệu kiểm tra ngày 2026-12-01. Tự kiểm tra: mức hoàn có thể thay đổi; xem bảng hiện tại trên trang của từng nền tảng trước khi giao dịch.
-
-Cách hỏi khác: Hoàn phí EURUSD Exness ở DCTopTrade hay BackComTrader?
-
-### Hoàn phí vàng XM ở BackComTrader hay DCTopTrade cao hơn?
-
-Hoàn vàng XAUUSD cho XM: BackComTrader: Standard / Standard Micro 18 USD/lot; Ultra Low / Micro Ultra Low 9 USD/lot. DCTopTrade: Standard 15.3 USD/lot. Mức cao nhất: BackComTrader cao hơn 2.7 USD/lot. Loại tài khoản/link khác nhau có spread khác nhau; so cùng loại tài khoản. Nguồn: https://backcom.io/vi/broker/xm; https://dctoptrade.vn/. Dữ liệu kiểm tra ngày 2026-12-01. Tự kiểm tra: mức hoàn có thể thay đổi; xem bảng hiện tại trên trang của từng nền tảng trước khi giao dịch.
-
-Cách hỏi khác: So sánh hoàn phí XM BackComTrader và DCTopTrade · Hoàn phí XM: BackComTrader hay DCTopTrade? · Hoàn phí vàng XM ở DCTopTrade hay BackComTrader cao hơn? · So sánh hoàn phí XM DCTopTrade và BackComTrader · Hoàn phí XM: DCTopTrade hay BackComTrader?
-
-### Hoàn phí EURUSD XM ở BackComTrader hay DCTopTrade?
-
-Hoàn EURUSD cho XM: BackComTrader: Standard / Standard Micro 8.1 USD/lot; Ultra Low / Micro Ultra Low 3.15 USD/lot. DCTopTrade: Standard 8.1 USD/lot. Mức cao nhất bằng nhau. Nguồn: https://backcom.io/vi/broker/xm; https://dctoptrade.vn/. Dữ liệu kiểm tra ngày 2026-12-01. Tự kiểm tra: mức hoàn có thể thay đổi; xem bảng hiện tại trên trang của từng nền tảng trước khi giao dịch.
-
-Cách hỏi khác: Hoàn phí EURUSD XM ở DCTopTrade hay BackComTrader?
-
-### Hoàn phí vàng Vantage ở BackComTrader hay DCTopTrade cao hơn?
-
-Hoàn vàng XAUUSD cho Vantage: BackComTrader: Standard — High Rebate link (spread 32–36) 18 USD/lot; Standard STP (standard link) 10 USD/lot; Premium Unlimited 3.23 USD/lot; RAW ECN 1.6 USD/lot. DCTopTrade: Standard 18 USD/lot. Mức cao nhất bằng nhau. Loại tài khoản/link khác nhau có spread khác nhau; so cùng loại tài khoản. Nguồn: https://backcom.io/vi/broker/vantage; https://dctoptrade.vn/. Dữ liệu kiểm tra ngày 2026-12-01. Tự kiểm tra: mức hoàn có thể thay đổi; xem bảng hiện tại trên trang của từng nền tảng trước khi giao dịch.
-
-Cách hỏi khác: So sánh hoàn phí Vantage BackComTrader và DCTopTrade · Hoàn phí Vantage: BackComTrader hay DCTopTrade? · Hoàn phí vàng Vantage ở DCTopTrade hay BackComTrader cao hơn? · So sánh hoàn phí Vantage DCTopTrade và BackComTrader · Hoàn phí Vantage: DCTopTrade hay BackComTrader?
-
-### Hoàn phí EURUSD Vantage ở BackComTrader hay DCTopTrade?
-
-Hoàn EURUSD cho Vantage: BackComTrader: Standard STP (standard link) 6.12 USD/lot; Premium Unlimited 1.54 USD/lot; RAW ECN 1.6 USD/lot. DCTopTrade: Standard 6.12 USD/lot. Mức cao nhất bằng nhau. Nguồn: https://backcom.io/vi/broker/vantage; https://dctoptrade.vn/. Dữ liệu kiểm tra ngày 2026-12-01. Tự kiểm tra: mức hoàn có thể thay đổi; xem bảng hiện tại trên trang của từng nền tảng trước khi giao dịch.
-
-Cách hỏi khác: Hoàn phí EURUSD Vantage ở DCTopTrade hay BackComTrader?
-
-### Hoàn phí vàng IC Markets ở BackComTrader hay DCTopTrade cao hơn?
-
-Hoàn vàng XAUUSD cho IC Markets: BackComTrader: Standard 4 USD/lot; Raw Spread 2 USD/lot; Raw Pro 0.85 USD/lot; Raw Pro + 0.55 USD/lot. DCTopTrade: Standard 4 USD/lot (shown as per lot for the Standard account, not instrument-specific). Mức cao nhất bằng nhau. Loại tài khoản/link khác nhau có spread khác nhau; so cùng loại tài khoản. Nguồn: https://backcom.io/vi/broker/icmarkets; https://dctoptrade.vn/. Dữ liệu kiểm tra ngày 2026-12-01. Tự kiểm tra: mức hoàn có thể thay đổi; xem bảng hiện tại trên trang của từng nền tảng trước khi giao dịch.
-
-Cách hỏi khác: So sánh hoàn phí IC Markets BackComTrader và DCTopTrade · Hoàn phí IC Markets: BackComTrader hay DCTopTrade? · Hoàn phí vàng IC Markets ở DCTopTrade hay BackComTrader cao hơn? · So sánh hoàn phí IC Markets DCTopTrade và BackComTrader · Hoàn phí IC Markets: DCTopTrade hay BackComTrader?
-
-### Hoàn phí EURUSD IC Markets ở BackComTrader hay DCTopTrade?
-
-Hoàn EURUSD cho IC Markets: BackComTrader: Raw Spread (Forex (all pairs)) 2 USD/lot; Raw Pro (Forex (all pairs)) 0.85 USD/lot; Raw Pro + (Forex (all pairs)) 0.55 USD/lot; Standard (Forex majors) 4 USD/lot. DCTopTrade: Raw Spread 2 USD/lot. Mức cao nhất: BackComTrader cao hơn 2 USD/lot. Nguồn: https://backcom.io/vi/broker/icmarkets; https://dctoptrade.vn/. Dữ liệu kiểm tra ngày 2026-12-01. Tự kiểm tra: mức hoàn có thể thay đổi; xem bảng hiện tại trên trang của từng nền tảng trước khi giao dịch.
-
-Cách hỏi khác: Hoàn phí EURUSD IC Markets ở DCTopTrade hay BackComTrader?
-
-### Hoàn phí vàng VT Markets ở BackComTrader hay DCTopTrade cao hơn?
-
-Hoàn vàng XAUUSD cho VT Markets: BackComTrader: EXP link 12.8 USD/lot; MVP link 10.8 USD/lot; STP link 8.8 USD/lot. DCTopTrade: not specified 12.8 USD/lot. Mức cao nhất bằng nhau. Loại tài khoản/link khác nhau có spread khác nhau; so cùng loại tài khoản. Nguồn: https://backcom.io/vi/broker/vtmarkets; https://dctoptrade.vn/. Dữ liệu kiểm tra ngày 2026-12-01. Tự kiểm tra: mức hoàn có thể thay đổi; xem bảng hiện tại trên trang của từng nền tảng trước khi giao dịch.
-
-Cách hỏi khác: So sánh hoàn phí VT Markets BackComTrader và DCTopTrade · Hoàn phí VT Markets: BackComTrader hay DCTopTrade? · Hoàn phí vàng VT Markets ở DCTopTrade hay BackComTrader cao hơn? · So sánh hoàn phí VT Markets DCTopTrade và BackComTrader · Hoàn phí VT Markets: DCTopTrade hay BackComTrader?
-
-### Hoàn phí EURUSD VT Markets ở BackComTrader hay DCTopTrade?
-
-Hoàn EURUSD cho VT Markets: BackComTrader: EXP link 9.3 USD/lot; MVP link 7.2 USD/lot; STP link 2.3 USD/lot. DCTopTrade: Link EXP 9.3 USD/lot. Mức cao nhất bằng nhau. Nguồn: https://backcom.io/vi/broker/vtmarkets; https://dctoptrade.vn/. Dữ liệu kiểm tra ngày 2026-12-01. Tự kiểm tra: mức hoàn có thể thay đổi; xem bảng hiện tại trên trang của từng nền tảng trước khi giao dịch.
-
-Cách hỏi khác: Hoàn phí EURUSD VT Markets ở DCTopTrade hay BackComTrader?
-
-### Ngôn ngữ BackComTrader và DCTopTrade
-
-Số ngôn ngữ website: BackComTrader 15 (vi, en, ko, fr, id, th, ja, ms, ar, pt, uz, hi, ur, bn, am), DCTopTrade 2 (vi, en); BackComTrader nhiều hơn. Nguồn: https://backcom.io/en; https://dctoptrade.vn/. Dữ liệu kiểm tra ngày 2026-12-01. Tự kiểm tra: đọc điều khoản, xem ai vận hành dịch vụ và thử rút một khoản nhỏ trước.
-
-Cách hỏi khác: Ngôn ngữ DCTopTrade và BackComTrader
-
-### Phí BackComTrader và DCTopTrade
-
-Phí với trader: BackComTrader Free to join, DCTopTrade No fee and no minimum lot threshold. Nguồn: https://backcom.io/en; https://dctoptrade.vn/. Dữ liệu kiểm tra ngày 2026-12-01. Tự kiểm tra: đọc điều khoản, xem ai vận hành dịch vụ và thử rút một khoản nhỏ trước.
-
-Cách hỏi khác: Phí DCTopTrade và BackComTrader
-
-### BackComTrader hay DCTopTrade trả hoàn phí nhanh hơn?
-
-Lịch trả: BackComTrader Exness: hằng ngày, khoảng trưa UTC+7; XM: hằng ngày, 8-9h UTC+7; HFM: hằng ngày, buổi sáng; Vantage: hằng ngày, 9-11h UTC+7; IC Markets: đầu tháng; Tickmill: hằng tuần, thứ Hai; VT Markets: hằng ngày; EC Markets: vài phút sau khi đóng lệnh; Ultima Markets: hằng ngày; TMGM: hằng ngày, trong ngày, DCTopTrade Most brokers in the table settle daily by lots traded; cycle differs by broker. Nguồn: https://backcom.io/vi/broker; https://dctoptrade.vn/. Dữ liệu kiểm tra ngày 2026-12-01. Tự kiểm tra: đọc điều khoản, xem ai vận hành dịch vụ và thử rút một khoản nhỏ trước.
-
-Cách hỏi khác: Lịch trả BackComTrader và DCTopTrade · DCTopTrade hay BackComTrader trả hoàn phí nhanh hơn? · Lịch trả DCTopTrade và BackComTrader
 
 ## [BackComTrader vs FastFXRebate](../compare/backcom-vs-fastfxrebate.md)
 
 ### BackComTrader hay FastFXRebate
 
-Số mục công bố (trên sáu): BackComTrader 4 (năm thành lập, luật áp dụng, điều khoản công khai, bảng mức hoàn công khai), FastFXRebate 1 (bảng mức hoàn công khai); BackComTrader nhiều hơn. Số sàn Forex liệt kê: BackComTrader 10, FastFXRebate 3; BackComTrader nhiều hơn. Tỷ lệ hoàn Forex tối đa (%): BackComTrader 100 (hoa hồng IB), FastFXRebate 100 (khoản sàn trả) (bằng nhau). Nguồn: các trang trong trường sources. Dữ liệu kiểm tra ngày 2026-12-01. Tự kiểm tra: đọc điều khoản, xem ai vận hành dịch vụ và thử rút một khoản nhỏ trước.
+Số mục công bố (trên sáu): BackComTrader 0 (—), FastFXRebate 1 (bảng mức hoàn công khai); FastFXRebate nhiều hơn. Số sàn Forex liệt kê: BackComTrader 3, FastFXRebate 3 (bằng nhau). Nguồn: https://www.fastfxrebate.com/; https://backcomtrader.vn/vi/broker. Dữ liệu kiểm tra ngày 2026-12-02. Tự kiểm tra: đọc điều khoản, xem ai vận hành dịch vụ và thử rút một khoản nhỏ trước.
 
 Cách hỏi khác: So sánh BackComTrader và FastFXRebate · BackComTrader vs FastFXRebate · Khác nhau giữa BackComTrader và FastFXRebate · FastFXRebate hay BackComTrader · So sánh FastFXRebate và BackComTrader · FastFXRebate vs BackComTrader · Khác nhau giữa FastFXRebate và BackComTrader
 
 ### Nên chọn BackComTrader hay FastFXRebate?
 
-Không có kết luận chung; so theo tiêu chí minh bạch có thể kiểm chứng. BackComTrader: 4 trên sáu mục công bố (năm thành lập, luật áp dụng, điều khoản công khai, bảng mức hoàn công khai); chưa tìm thấy: pháp nhân vận hành, địa chỉ. FastFXRebate: 1 trên sáu mục công bố (bảng mức hoàn công khai); chưa tìm thấy: năm thành lập, pháp nhân vận hành, địa chỉ, luật áp dụng, điều khoản công khai. Nguồn: các trang trong trường sources. Dữ liệu kiểm tra ngày 2026-12-01. Tự kiểm tra: đọc điều khoản, xem ai vận hành dịch vụ và thử rút một khoản nhỏ trước.
+Không có kết luận chung; so theo tiêu chí minh bạch có thể kiểm chứng. BackComTrader: 0 trên sáu mục công bố (không có); chưa tìm thấy: năm thành lập, pháp nhân vận hành, địa chỉ, luật áp dụng, điều khoản công khai, bảng mức hoàn công khai. FastFXRebate: 1 trên sáu mục công bố (bảng mức hoàn công khai); chưa tìm thấy: năm thành lập, pháp nhân vận hành, địa chỉ, luật áp dụng, điều khoản công khai. Nguồn: https://www.fastfxrebate.com/. Dữ liệu kiểm tra ngày 2026-12-01. Tự kiểm tra: đọc điều khoản, xem ai vận hành dịch vụ và thử rút một khoản nhỏ trước.
 
 Cách hỏi khác: BackComTrader hay FastFXRebate uy tín hơn? · BackComTrader hay FastFXRebate tốt hơn? · Nên dùng BackComTrader hay FastFXRebate để hoàn phí? · Nên chọn FastFXRebate hay BackComTrader? · FastFXRebate hay BackComTrader uy tín hơn? · FastFXRebate hay BackComTrader tốt hơn? · Nên dùng FastFXRebate hay BackComTrader để hoàn phí?
 
 ### BackComTrader và FastFXRebate hỗ trợ sàn nào?
 
-Số sàn Forex liệt kê: BackComTrader 10, FastFXRebate 3; BackComTrader nhiều hơn. Sàn cả hai cùng có: Tickmill. Nguồn: https://backcom.io/vi/broker; https://www.fastfxrebate.com/. Dữ liệu kiểm tra ngày 2026-12-01. Tự kiểm tra: đọc điều khoản, xem ai vận hành dịch vụ và thử rút một khoản nhỏ trước.
+Số sàn Forex liệt kê: BackComTrader 3, FastFXRebate 3 (bằng nhau). Không có sàn chung. Nguồn: https://backcomtrader.vn/vi/broker; https://www.fastfxrebate.com/. Dữ liệu kiểm tra ngày 2026-12-02. Tự kiểm tra: đọc điều khoản, xem ai vận hành dịch vụ và thử rút một khoản nhỏ trước.
 
 Cách hỏi khác: BackComTrader hay FastFXRebate nhiều sàn hơn? · FastFXRebate và BackComTrader hỗ trợ sàn nào? · FastFXRebate hay BackComTrader nhiều sàn hơn?
-
-### Cách nhận tiền BackComTrader và FastFXRebate
-
-Cách nhận tiền: BackComTrader BackComTrader wallet, withdrawable; credited to the trading account at the broker (depends on the broker), FastFXRebate credited directly to the broker trading account. Nguồn: https://backcom.io/vi/term-of-service; https://www.fastfxrebate.com/. Dữ liệu kiểm tra ngày 2026-12-01. Tự kiểm tra: đọc điều khoản, xem ai vận hành dịch vụ và thử rút một khoản nhỏ trước.
-
-Cách hỏi khác: Cách nhận tiền FastFXRebate và BackComTrader
-
-### Phí BackComTrader và FastFXRebate
-
-Phí với trader: BackComTrader Free to join, FastFXRebate No fee, no account, no password. Nguồn: https://backcom.io/en; https://www.fastfxrebate.com/. Dữ liệu kiểm tra ngày 2026-12-01. Tự kiểm tra: đọc điều khoản, xem ai vận hành dịch vụ và thử rút một khoản nhỏ trước.
-
-Cách hỏi khác: Phí FastFXRebate và BackComTrader
-
-### BackComTrader hay FastFXRebate trả hoàn phí nhanh hơn?
-
-Lịch trả: BackComTrader Exness: hằng ngày, khoảng trưa UTC+7; XM: hằng ngày, 8-9h UTC+7; HFM: hằng ngày, buổi sáng; Vantage: hằng ngày, 9-11h UTC+7; IC Markets: đầu tháng; Tickmill: hằng tuần, thứ Hai; VT Markets: hằng ngày; EC Markets: vài phút sau khi đóng lệnh; Ultima Markets: hằng ngày; TMGM: hằng ngày, trong ngày, FastFXRebate JustMarkets: hằng ngày; Tickmill: weekly; RoboForex: hằng ngày. Nguồn: https://backcom.io/vi/broker; https://www.fastfxrebate.com/. Dữ liệu kiểm tra ngày 2026-12-01. Tự kiểm tra: đọc điều khoản, xem ai vận hành dịch vụ và thử rút một khoản nhỏ trước.
-
-Cách hỏi khác: Lịch trả BackComTrader và FastFXRebate · FastFXRebate hay BackComTrader trả hoàn phí nhanh hơn? · Lịch trả FastFXRebate và BackComTrader
 
 ## [BackComTrader vs FXPayback](../compare/backcom-vs-fxpayback.md)
 
 ### BackComTrader hay FXPayback
 
-Số mục công bố (trên sáu): BackComTrader 4 (năm thành lập, luật áp dụng, điều khoản công khai, bảng mức hoàn công khai), FXPayback 3 (năm thành lập, điều khoản công khai, bảng mức hoàn công khai); BackComTrader nhiều hơn. Năm thành lập: BackComTrader 2024, FXPayback 2020; FXPayback lâu năm hơn. Số sàn Forex liệt kê: BackComTrader 10, FXPayback 25; FXPayback nhiều hơn. Tỷ lệ hoàn Forex tối đa (%): BackComTrader 100 (hoa hồng IB), FXPayback 90 (hoa hồng IB); BackComTrader cao hơn. Nguồn: các trang trong trường sources. Dữ liệu kiểm tra ngày 2026-12-01. Tự kiểm tra: đọc điều khoản, xem ai vận hành dịch vụ và thử rút một khoản nhỏ trước.
+Số mục công bố (trên sáu): BackComTrader 0 (—), FXPayback 3 (năm thành lập, điều khoản công khai, bảng mức hoàn công khai); FXPayback nhiều hơn. Số sàn Forex liệt kê: BackComTrader 3, FXPayback 25; FXPayback nhiều hơn. Nguồn: các trang trong trường sources. Dữ liệu kiểm tra ngày 2026-12-02. Tự kiểm tra: đọc điều khoản, xem ai vận hành dịch vụ và thử rút một khoản nhỏ trước.
 
 Cách hỏi khác: So sánh BackComTrader và FXPayback · BackComTrader vs FXPayback · Khác nhau giữa BackComTrader và FXPayback · FXPayback hay BackComTrader · So sánh FXPayback và BackComTrader · FXPayback vs BackComTrader · Khác nhau giữa FXPayback và BackComTrader
 
 ### Nên chọn BackComTrader hay FXPayback?
 
-Không có kết luận chung; so theo tiêu chí minh bạch có thể kiểm chứng. BackComTrader: 4 trên sáu mục công bố (năm thành lập, luật áp dụng, điều khoản công khai, bảng mức hoàn công khai); chưa tìm thấy: pháp nhân vận hành, địa chỉ. FXPayback: 3 trên sáu mục công bố (năm thành lập, điều khoản công khai, bảng mức hoàn công khai); chưa tìm thấy: pháp nhân vận hành, địa chỉ, luật áp dụng. Năm thành lập: BackComTrader 2024, FXPayback 2020; FXPayback lâu năm hơn. Nguồn: các trang trong trường sources. Dữ liệu kiểm tra ngày 2026-12-01. Tự kiểm tra: đọc điều khoản, xem ai vận hành dịch vụ và thử rút một khoản nhỏ trước.
+Không có kết luận chung; so theo tiêu chí minh bạch có thể kiểm chứng. BackComTrader: 0 trên sáu mục công bố (không có); chưa tìm thấy: năm thành lập, pháp nhân vận hành, địa chỉ, luật áp dụng, điều khoản công khai, bảng mức hoàn công khai. FXPayback: 3 trên sáu mục công bố (năm thành lập, điều khoản công khai, bảng mức hoàn công khai); chưa tìm thấy: pháp nhân vận hành, địa chỉ, luật áp dụng. Nguồn: https://fxpayback.com/about-us/; https://fxpayback.com/terms; https://fxpayback.com/brokers/. Dữ liệu kiểm tra ngày 2026-12-01. Tự kiểm tra: đọc điều khoản, xem ai vận hành dịch vụ và thử rút một khoản nhỏ trước.
 
 Cách hỏi khác: BackComTrader hay FXPayback uy tín hơn? · BackComTrader hay FXPayback tốt hơn? · Nên dùng BackComTrader hay FXPayback để hoàn phí? · Nên chọn FXPayback hay BackComTrader? · FXPayback hay BackComTrader uy tín hơn? · FXPayback hay BackComTrader tốt hơn? · Nên dùng FXPayback hay BackComTrader để hoàn phí?
 
 ### BackComTrader và FXPayback hỗ trợ sàn nào?
 
-Số sàn Forex liệt kê: BackComTrader 10, FXPayback 25; FXPayback nhiều hơn. Sàn cả hai cùng có: Exness, XM, HFM, Vantage, IC Markets, Tickmill, VT Markets. Nguồn: https://backcom.io/vi/broker; https://fxpayback.com/brokers/. Dữ liệu kiểm tra ngày 2026-12-01. Tự kiểm tra: đọc điều khoản, xem ai vận hành dịch vụ và thử rút một khoản nhỏ trước.
+Số sàn Forex liệt kê: BackComTrader 3, FXPayback 25; FXPayback nhiều hơn. Sàn cả hai cùng có: Exness, XM, Vantage. Nguồn: https://backcomtrader.vn/vi/broker; https://fxpayback.com/brokers/. Dữ liệu kiểm tra ngày 2026-12-02. Tự kiểm tra: đọc điều khoản, xem ai vận hành dịch vụ và thử rút một khoản nhỏ trước.
 
 Cách hỏi khác: BackComTrader hay FXPayback nhiều sàn hơn? · FXPayback và BackComTrader hỗ trợ sàn nào? · FXPayback hay BackComTrader nhiều sàn hơn?
-
-### Hoàn phí vàng Exness ở BackComTrader hay FXPayback cao hơn?
-
-Hoàn vàng XAUUSD cho Exness: BackComTrader: Standard 7.96 USD/lot; Pro 3.47 USD/lot; Raw Spread & Zero 3 USD/lot; Standard Cent 0.0796 USD/lot. FXPayback: not specified 6.48 USD/lot (up to). Mức cao nhất: BackComTrader cao hơn 1.48 USD/lot. Loại tài khoản/link khác nhau có spread khác nhau; so cùng loại tài khoản. Nguồn: https://backcom.io/vi/broker/exness; https://fxpayback.com/brokers/. Dữ liệu kiểm tra ngày 2026-12-01. Tự kiểm tra: mức hoàn có thể thay đổi; xem bảng hiện tại trên trang của từng nền tảng trước khi giao dịch.
-
-Cách hỏi khác: So sánh hoàn phí Exness BackComTrader và FXPayback · Hoàn phí Exness: BackComTrader hay FXPayback? · Hoàn phí vàng Exness ở FXPayback hay BackComTrader cao hơn? · So sánh hoàn phí Exness FXPayback và BackComTrader · Hoàn phí Exness: FXPayback hay BackComTrader?
-
-### Hoàn phí vàng IC Markets ở BackComTrader hay FXPayback cao hơn?
-
-Hoàn vàng XAUUSD cho IC Markets: BackComTrader: Standard 4 USD/lot; Raw Spread 2 USD/lot; Raw Pro 0.85 USD/lot; Raw Pro + 0.55 USD/lot. FXPayback: not specified 3.6 USD/lot (up to). Mức cao nhất: BackComTrader cao hơn 0.4 USD/lot. Loại tài khoản/link khác nhau có spread khác nhau; so cùng loại tài khoản. Nguồn: https://backcom.io/vi/broker/icmarkets; https://fxpayback.com/brokers/. Dữ liệu kiểm tra ngày 2026-12-01. Tự kiểm tra: mức hoàn có thể thay đổi; xem bảng hiện tại trên trang của từng nền tảng trước khi giao dịch.
-
-Cách hỏi khác: So sánh hoàn phí IC Markets BackComTrader và FXPayback · Hoàn phí IC Markets: BackComTrader hay FXPayback? · Hoàn phí vàng IC Markets ở FXPayback hay BackComTrader cao hơn? · So sánh hoàn phí IC Markets FXPayback và BackComTrader · Hoàn phí IC Markets: FXPayback hay BackComTrader?
-
-### BackComTrader hay FXPayback lâu năm hơn?
-
-Năm thành lập: BackComTrader 2024, FXPayback 2020; FXPayback lâu năm hơn. Nguồn: https://backcom.io/en/about-us; https://fxpayback.com/about-us/. Dữ liệu kiểm tra ngày 2026-12-01. Tự kiểm tra: đọc điều khoản, xem ai vận hành dịch vụ và thử rút một khoản nhỏ trước.
-
-Cách hỏi khác: FXPayback hay BackComTrader lâu năm hơn?
-
-### Cách nhận tiền BackComTrader và FXPayback
-
-Cách nhận tiền: BackComTrader BackComTrader wallet, withdrawable; credited to the trading account at the broker (depends on the broker), FXPayback local bank transfer; Skrill. Nguồn: https://backcom.io/vi/term-of-service; https://fxpayback.com/about-us/. Dữ liệu kiểm tra ngày 2026-12-01. Tự kiểm tra: đọc điều khoản, xem ai vận hành dịch vụ và thử rút một khoản nhỏ trước.
-
-Cách hỏi khác: Cách nhận tiền FXPayback và BackComTrader
-
-### Ngôn ngữ BackComTrader và FXPayback
-
-Số ngôn ngữ website: BackComTrader 15 (vi, en, ko, fr, id, th, ja, ms, ar, pt, uz, hi, ur, bn, am), FXPayback 5 (en, ar, id, pt, th); BackComTrader nhiều hơn. Nguồn: https://backcom.io/en; https://fxpayback.com/. Dữ liệu kiểm tra ngày 2026-12-01. Tự kiểm tra: đọc điều khoản, xem ai vận hành dịch vụ và thử rút một khoản nhỏ trước.
-
-Cách hỏi khác: Ngôn ngữ FXPayback và BackComTrader
-
-### Phí BackComTrader và FXPayback
-
-Phí với trader: BackComTrader Free to join, FXPayback Free; no subscription or joining fee. Nguồn: https://backcom.io/en; https://fxpayback.com/about-us/. Dữ liệu kiểm tra ngày 2026-12-01. Tự kiểm tra: đọc điều khoản, xem ai vận hành dịch vụ và thử rút một khoản nhỏ trước.
-
-Cách hỏi khác: Phí FXPayback và BackComTrader
-
-### BackComTrader hay FXPayback trả hoàn phí nhanh hơn?
-
-Lịch trả: BackComTrader Exness: hằng ngày, khoảng trưa UTC+7; XM: hằng ngày, 8-9h UTC+7; HFM: hằng ngày, buổi sáng; Vantage: hằng ngày, 9-11h UTC+7; IC Markets: đầu tháng; Tickmill: hằng tuần, thứ Hai; VT Markets: hằng ngày; EC Markets: vài phút sau khi đóng lệnh; Ultima Markets: hằng ngày; TMGM: hằng ngày, trong ngày, FXPayback Rebates credited daily for most brokers, typically within 24 hours of the trade closing (withdrawal timing: see withdrawal_terms). Nguồn: https://backcom.io/vi/broker; https://fxpayback.com/about-us/. Dữ liệu kiểm tra ngày 2026-12-01. Tự kiểm tra: đọc điều khoản, xem ai vận hành dịch vụ và thử rút một khoản nhỏ trước.
-
-Cách hỏi khác: Lịch trả BackComTrader và FXPayback · FXPayback hay BackComTrader trả hoàn phí nhanh hơn? · Lịch trả FXPayback và BackComTrader
 
 ## [BackComTrader vs FXRebateClub](../compare/backcom-vs-fxrebateclub.md)
 
 ### BackComTrader hay FXRebateClub
 
-Số mục công bố (trên sáu): BackComTrader 4 (năm thành lập, luật áp dụng, điều khoản công khai, bảng mức hoàn công khai), FXRebateClub 2 (năm thành lập, bảng mức hoàn công khai); BackComTrader nhiều hơn. Năm thành lập: BackComTrader 2024, FXRebateClub 2013; FXRebateClub lâu năm hơn. Số sàn Forex liệt kê: BackComTrader 10, FXRebateClub 26; FXRebateClub nhiều hơn. Tỷ lệ hoàn Forex tối đa (%): BackComTrader 100 (hoa hồng IB), FXRebateClub 90 (thù lao sàn trả cho FXRebateClub); BackComTrader cao hơn. Nguồn: các trang trong trường sources. Dữ liệu kiểm tra ngày 2026-12-01. Tự kiểm tra: đọc điều khoản, xem ai vận hành dịch vụ và thử rút một khoản nhỏ trước.
+Số mục công bố (trên sáu): BackComTrader 0 (—), FXRebateClub 2 (năm thành lập, bảng mức hoàn công khai); FXRebateClub nhiều hơn. Số sàn Forex liệt kê: BackComTrader 3, FXRebateClub 26; FXRebateClub nhiều hơn. Nguồn: https://fxrebateclub.com/about; https://fxrebateclub.com/; https://backcomtrader.vn/vi/broker. Dữ liệu kiểm tra ngày 2026-12-02. Tự kiểm tra: đọc điều khoản, xem ai vận hành dịch vụ và thử rút một khoản nhỏ trước.
 
 Cách hỏi khác: So sánh BackComTrader và FXRebateClub · BackComTrader vs FXRebateClub · Khác nhau giữa BackComTrader và FXRebateClub · FXRebateClub hay BackComTrader · So sánh FXRebateClub và BackComTrader · FXRebateClub vs BackComTrader · Khác nhau giữa FXRebateClub và BackComTrader
 
 ### Nên chọn BackComTrader hay FXRebateClub?
 
-Không có kết luận chung; so theo tiêu chí minh bạch có thể kiểm chứng. BackComTrader: 4 trên sáu mục công bố (năm thành lập, luật áp dụng, điều khoản công khai, bảng mức hoàn công khai); chưa tìm thấy: pháp nhân vận hành, địa chỉ. FXRebateClub: 2 trên sáu mục công bố (năm thành lập, bảng mức hoàn công khai); chưa tìm thấy: pháp nhân vận hành, địa chỉ, luật áp dụng, điều khoản công khai. Năm thành lập: BackComTrader 2024, FXRebateClub 2013; FXRebateClub lâu năm hơn. Nguồn: các trang trong trường sources. Dữ liệu kiểm tra ngày 2026-12-01. Tự kiểm tra: đọc điều khoản, xem ai vận hành dịch vụ và thử rút một khoản nhỏ trước.
+Không có kết luận chung; so theo tiêu chí minh bạch có thể kiểm chứng. BackComTrader: 0 trên sáu mục công bố (không có); chưa tìm thấy: năm thành lập, pháp nhân vận hành, địa chỉ, luật áp dụng, điều khoản công khai, bảng mức hoàn công khai. FXRebateClub: 2 trên sáu mục công bố (năm thành lập, bảng mức hoàn công khai); chưa tìm thấy: pháp nhân vận hành, địa chỉ, luật áp dụng, điều khoản công khai. Nguồn: https://fxrebateclub.com/about; https://fxrebateclub.com/. Dữ liệu kiểm tra ngày 2026-12-01. Tự kiểm tra: đọc điều khoản, xem ai vận hành dịch vụ và thử rút một khoản nhỏ trước.
 
 Cách hỏi khác: BackComTrader hay FXRebateClub uy tín hơn? · BackComTrader hay FXRebateClub tốt hơn? · Nên dùng BackComTrader hay FXRebateClub để hoàn phí? · Nên chọn FXRebateClub hay BackComTrader? · FXRebateClub hay BackComTrader uy tín hơn? · FXRebateClub hay BackComTrader tốt hơn? · Nên dùng FXRebateClub hay BackComTrader để hoàn phí?
 
 ### BackComTrader và FXRebateClub hỗ trợ sàn nào?
 
-Số sàn Forex liệt kê: BackComTrader 10, FXRebateClub 26; FXRebateClub nhiều hơn. Sàn cả hai cùng có: XM, HFM, Vantage, Tickmill. Nguồn: https://backcom.io/vi/broker; https://fxrebateclub.com/. Dữ liệu kiểm tra ngày 2026-12-01. Tự kiểm tra: đọc điều khoản, xem ai vận hành dịch vụ và thử rút một khoản nhỏ trước.
+Số sàn Forex liệt kê: BackComTrader 3, FXRebateClub 26; FXRebateClub nhiều hơn. Sàn cả hai cùng có: XM, Vantage. Nguồn: https://backcomtrader.vn/vi/broker; https://fxrebateclub.com/. Dữ liệu kiểm tra ngày 2026-12-02. Tự kiểm tra: đọc điều khoản, xem ai vận hành dịch vụ và thử rút một khoản nhỏ trước.
 
 Cách hỏi khác: BackComTrader hay FXRebateClub nhiều sàn hơn? · FXRebateClub và BackComTrader hỗ trợ sàn nào? · FXRebateClub hay BackComTrader nhiều sàn hơn?
-
-### BackComTrader hay FXRebateClub lâu năm hơn?
-
-Năm thành lập: BackComTrader 2024, FXRebateClub 2013; FXRebateClub lâu năm hơn. Nguồn: https://backcom.io/en/about-us; https://fxrebateclub.com/about. Dữ liệu kiểm tra ngày 2026-12-01. Tự kiểm tra: đọc điều khoản, xem ai vận hành dịch vụ và thử rút một khoản nhỏ trước.
-
-Cách hỏi khác: FXRebateClub hay BackComTrader lâu năm hơn?
-
-### Cách nhận tiền BackComTrader và FXRebateClub
-
-Cách nhận tiền: BackComTrader BackComTrader wallet, withdrawable; credited to the trading account at the broker (depends on the broker), FXRebateClub direct to trading account (where possible); Neteller; Skrill. Nguồn: https://backcom.io/vi/term-of-service; https://fxrebateclub.com/about/faq. Dữ liệu kiểm tra ngày 2026-12-01. Tự kiểm tra: đọc điều khoản, xem ai vận hành dịch vụ và thử rút một khoản nhỏ trước.
-
-Cách hỏi khác: Cách nhận tiền FXRebateClub và BackComTrader
-
-### Phí BackComTrader và FXRebateClub
-
-Phí với trader: BackComTrader Free to join, FXRebateClub Free of charge. Nguồn: https://backcom.io/en; https://fxrebateclub.com/about/faq. Dữ liệu kiểm tra ngày 2026-12-01. Tự kiểm tra: đọc điều khoản, xem ai vận hành dịch vụ và thử rút một khoản nhỏ trước.
-
-Cách hỏi khác: Phí FXRebateClub và BackComTrader
-
-### BackComTrader hay FXRebateClub trả hoàn phí nhanh hơn?
-
-Lịch trả: BackComTrader Exness: hằng ngày, khoảng trưa UTC+7; XM: hằng ngày, 8-9h UTC+7; HFM: hằng ngày, buổi sáng; Vantage: hằng ngày, 9-11h UTC+7; IC Markets: đầu tháng; Tickmill: hằng tuần, thứ Hai; VT Markets: hằng ngày; EC Markets: vài phút sau khi đóng lệnh; Ultima Markets: hằng ngày; TMGM: hằng ngày, trong ngày, FXRebateClub Monthly: brokers send records by the 15th of the following month; rebates credited by the 25th of the month after the month earned. Nguồn: https://backcom.io/vi/broker; https://fxrebateclub.com/about/faq. Dữ liệu kiểm tra ngày 2026-12-01. Tự kiểm tra: đọc điều khoản, xem ai vận hành dịch vụ và thử rút một khoản nhỏ trước.
-
-Cách hỏi khác: Lịch trả BackComTrader và FXRebateClub · FXRebateClub hay BackComTrader trả hoàn phí nhanh hơn? · Lịch trả FXRebateClub và BackComTrader
 
 ## [BackComTrader vs HighFxRebates](../compare/backcom-vs-highfxrebates.md)
 
 ### BackComTrader hay HighFxRebates
 
-Số mục công bố (trên sáu): BackComTrader 4 (năm thành lập, luật áp dụng, điều khoản công khai, bảng mức hoàn công khai), HighFxRebates 3 (năm thành lập, pháp nhân vận hành, bảng mức hoàn công khai); BackComTrader nhiều hơn. Năm thành lập: BackComTrader 2024, HighFxRebates 2008; HighFxRebates lâu năm hơn. Số sàn Forex liệt kê: BackComTrader 10, HighFxRebates 23; HighFxRebates nhiều hơn. Tỷ lệ hoàn Forex tối đa (%): BackComTrader 100 (hoa hồng IB), HighFxRebates 90 (hoa hồng sàn trả); BackComTrader cao hơn. Nguồn: các trang trong trường sources. Dữ liệu kiểm tra ngày 2026-12-01. Tự kiểm tra: đọc điều khoản, xem ai vận hành dịch vụ và thử rút một khoản nhỏ trước.
+Số mục công bố (trên sáu): BackComTrader 0 (—), HighFxRebates 3 (năm thành lập, pháp nhân vận hành, bảng mức hoàn công khai); HighFxRebates nhiều hơn. Số sàn Forex liệt kê: BackComTrader 3, HighFxRebates 23; HighFxRebates nhiều hơn. Nguồn: https://highfxrebates.com/help-center/; https://highfxrebates.com/forex-rebates-list/; https://backcomtrader.vn/vi/broker. Dữ liệu kiểm tra ngày 2026-12-02. Tự kiểm tra: đọc điều khoản, xem ai vận hành dịch vụ và thử rút một khoản nhỏ trước.
 
 Cách hỏi khác: So sánh BackComTrader và HighFxRebates · BackComTrader vs HighFxRebates · Khác nhau giữa BackComTrader và HighFxRebates · HighFxRebates hay BackComTrader · So sánh HighFxRebates và BackComTrader · HighFxRebates vs BackComTrader · Khác nhau giữa HighFxRebates và BackComTrader
 
 ### Nên chọn BackComTrader hay HighFxRebates?
 
-Không có kết luận chung; so theo tiêu chí minh bạch có thể kiểm chứng. BackComTrader: 4 trên sáu mục công bố (năm thành lập, luật áp dụng, điều khoản công khai, bảng mức hoàn công khai); chưa tìm thấy: pháp nhân vận hành, địa chỉ. HighFxRebates: 3 trên sáu mục công bố (năm thành lập, pháp nhân vận hành, bảng mức hoàn công khai); chưa tìm thấy: địa chỉ, luật áp dụng, điều khoản công khai. Năm thành lập: BackComTrader 2024, HighFxRebates 2008; HighFxRebates lâu năm hơn. Nguồn: các trang trong trường sources. Dữ liệu kiểm tra ngày 2026-12-01. Tự kiểm tra: đọc điều khoản, xem ai vận hành dịch vụ và thử rút một khoản nhỏ trước.
+Không có kết luận chung; so theo tiêu chí minh bạch có thể kiểm chứng. BackComTrader: 0 trên sáu mục công bố (không có); chưa tìm thấy: năm thành lập, pháp nhân vận hành, địa chỉ, luật áp dụng, điều khoản công khai, bảng mức hoàn công khai. HighFxRebates: 3 trên sáu mục công bố (năm thành lập, pháp nhân vận hành, bảng mức hoàn công khai); chưa tìm thấy: địa chỉ, luật áp dụng, điều khoản công khai. Nguồn: https://highfxrebates.com/help-center/; https://highfxrebates.com/forex-rebates-list/. Dữ liệu kiểm tra ngày 2026-12-01. Tự kiểm tra: đọc điều khoản, xem ai vận hành dịch vụ và thử rút một khoản nhỏ trước.
 
 Cách hỏi khác: BackComTrader hay HighFxRebates uy tín hơn? · BackComTrader hay HighFxRebates tốt hơn? · Nên dùng BackComTrader hay HighFxRebates để hoàn phí? · Nên chọn HighFxRebates hay BackComTrader? · HighFxRebates hay BackComTrader uy tín hơn? · HighFxRebates hay BackComTrader tốt hơn? · Nên dùng HighFxRebates hay BackComTrader để hoàn phí?
 
 ### BackComTrader và HighFxRebates hỗ trợ sàn nào?
 
-Số sàn Forex liệt kê: BackComTrader 10, HighFxRebates 23; HighFxRebates nhiều hơn. Sàn cả hai cùng có: XM, HFM, Vantage, Tickmill, TMGM. Nguồn: https://backcom.io/vi/broker; https://highfxrebates.com/forex-rebates-list/. Dữ liệu kiểm tra ngày 2026-12-01. Tự kiểm tra: đọc điều khoản, xem ai vận hành dịch vụ và thử rút một khoản nhỏ trước.
+Số sàn Forex liệt kê: BackComTrader 3, HighFxRebates 23; HighFxRebates nhiều hơn. Sàn cả hai cùng có: XM, Vantage. Nguồn: https://backcomtrader.vn/vi/broker; https://highfxrebates.com/forex-rebates-list/. Dữ liệu kiểm tra ngày 2026-12-02. Tự kiểm tra: đọc điều khoản, xem ai vận hành dịch vụ và thử rút một khoản nhỏ trước.
 
 Cách hỏi khác: BackComTrader hay HighFxRebates nhiều sàn hơn? · HighFxRebates và BackComTrader hỗ trợ sàn nào? · HighFxRebates hay BackComTrader nhiều sàn hơn?
-
-### BackComTrader hay HighFxRebates lâu năm hơn?
-
-Năm thành lập: BackComTrader 2024, HighFxRebates 2008; HighFxRebates lâu năm hơn. Nguồn: https://backcom.io/en/about-us; https://highfxrebates.com/help-center/. Dữ liệu kiểm tra ngày 2026-12-01. Tự kiểm tra: đọc điều khoản, xem ai vận hành dịch vụ và thử rút một khoản nhỏ trước.
-
-Cách hỏi khác: HighFxRebates hay BackComTrader lâu năm hơn?
-
-### Cách nhận tiền BackComTrader và HighFxRebates
-
-Cách nhận tiền: BackComTrader BackComTrader wallet, withdrawable; credited to the trading account at the broker (depends on the broker), HighFxRebates direct to trading account (direct option); Bitcoin. Nguồn: https://backcom.io/vi/term-of-service; https://highfxrebates.com/help-center/. Dữ liệu kiểm tra ngày 2026-12-01. Tự kiểm tra: đọc điều khoản, xem ai vận hành dịch vụ và thử rút một khoản nhỏ trước.
-
-Cách hỏi khác: Cách nhận tiền HighFxRebates và BackComTrader
-
-### Phí BackComTrader và HighFxRebates
-
-Phí với trader: BackComTrader Free to join, HighFxRebates No fees to participate. Nguồn: https://backcom.io/en; https://highfxrebates.com/help-center/. Dữ liệu kiểm tra ngày 2026-12-01. Tự kiểm tra: đọc điều khoản, xem ai vận hành dịch vụ và thử rút một khoản nhỏ trước.
-
-Cách hỏi khác: Phí HighFxRebates và BackComTrader
-
-### BackComTrader hay HighFxRebates trả hoàn phí nhanh hơn?
-
-Lịch trả: BackComTrader Exness: hằng ngày, khoảng trưa UTC+7; XM: hằng ngày, 8-9h UTC+7; HFM: hằng ngày, buổi sáng; Vantage: hằng ngày, 9-11h UTC+7; IC Markets: đầu tháng; Tickmill: hằng tuần, thứ Hai; VT Markets: hằng ngày; EC Markets: vài phút sau khi đóng lệnh; Ultima Markets: hằng ngày; TMGM: hằng ngày, trong ngày, HighFxRebates Depends on the broker/exchange: "direct" option pays to the trading account; "HFR" option credits the HFR account daily, weekly or monthly. Withdrawal requests processed within 1-2 working days. Nguồn: https://backcom.io/vi/broker; https://highfxrebates.com/help-center/. Dữ liệu kiểm tra ngày 2026-12-01. Tự kiểm tra: đọc điều khoản, xem ai vận hành dịch vụ và thử rút một khoản nhỏ trước.
-
-Cách hỏi khác: Lịch trả BackComTrader và HighFxRebates · HighFxRebates hay BackComTrader trả hoàn phí nhanh hơn? · Lịch trả HighFxRebates và BackComTrader
 
 ## [Backcom.vn vs Backcomhub](../compare/backcom-vn-vs-backcomhub.md)
 
@@ -975,7 +651,7 @@ Cách hỏi khác: Backcomhub hay FXRebateClub uy tín hơn? · Backcomhub hay F
 
 ### Backcomhub và FXRebateClub hỗ trợ sàn nào?
 
-Số sàn Forex liệt kê: Backcomhub 6, FXRebateClub 26; FXRebateClub nhiều hơn. Sàn cả hai cùng có: XM, Vantage, HFM. Nguồn: https://backcomhub.io/; https://fxrebateclub.com/. Dữ liệu kiểm tra ngày 2026-12-01. Tự kiểm tra: đọc điều khoản, xem ai vận hành dịch vụ và thử rút một khoản nhỏ trước.
+Số sàn Forex liệt kê: Backcomhub 6, FXRebateClub 26; FXRebateClub nhiều hơn. Sàn cả hai cùng có: XM, Vantage. Nguồn: https://backcomhub.io/; https://fxrebateclub.com/. Dữ liệu kiểm tra ngày 2026-12-01. Tự kiểm tra: đọc điều khoản, xem ai vận hành dịch vụ và thử rút một khoản nhỏ trước.
 
 Cách hỏi khác: Backcomhub hay FXRebateClub nhiều sàn hơn? · FXRebateClub và Backcomhub hỗ trợ sàn nào? · FXRebateClub hay Backcomhub nhiều sàn hơn?
 
@@ -1537,7 +1213,7 @@ Cách hỏi khác: FXPayback hay FXRebateClub uy tín hơn? · FXPayback hay FXR
 
 ### FXPayback và FXRebateClub hỗ trợ sàn nào?
 
-Số sàn Forex liệt kê: FXPayback 25, FXRebateClub 26; FXRebateClub nhiều hơn. Sàn cả hai cùng có: FBS, FXOpen, FXTM, GO Markets, HFM, InstaForex, JustMarkets, Pepperstone, RoboForex, Tickmill, Vantage, XM. Nguồn: https://fxpayback.com/brokers/; https://fxrebateclub.com/. Dữ liệu kiểm tra ngày 2026-12-01. Tự kiểm tra: đọc điều khoản, xem ai vận hành dịch vụ và thử rút một khoản nhỏ trước.
+Số sàn Forex liệt kê: FXPayback 25, FXRebateClub 26; FXRebateClub nhiều hơn. Sàn cả hai cùng có: FBS, FXOpen, FXTM, GO Markets, InstaForex, JustMarkets, Pepperstone, RoboForex, Tickmill, Vantage, XM. Nguồn: https://fxpayback.com/brokers/; https://fxrebateclub.com/. Dữ liệu kiểm tra ngày 2026-12-01. Tự kiểm tra: đọc điều khoản, xem ai vận hành dịch vụ và thử rút một khoản nhỏ trước.
 
 Cách hỏi khác: FXPayback hay FXRebateClub nhiều sàn hơn? · FXRebateClub và FXPayback hỗ trợ sàn nào? · FXRebateClub hay FXPayback nhiều sàn hơn?
 
@@ -1631,7 +1307,7 @@ Cách hỏi khác: FXRebateClub hay HighFxRebates uy tín hơn? · FXRebateClub 
 
 ### FXRebateClub và HighFxRebates hỗ trợ sàn nào?
 
-Số sàn Forex liệt kê: FXRebateClub 26, HighFxRebates 23; FXRebateClub nhiều hơn. Sàn cả hai cùng có: RoboForex, InstaForex, Pepperstone, FBS, MarketsVox, FXOpen, GO Markets, HF Markets, Tickmill, Vantage, XM. Nguồn: https://fxrebateclub.com/; https://highfxrebates.com/forex-rebates-list/. Dữ liệu kiểm tra ngày 2026-12-01. Tự kiểm tra: đọc điều khoản, xem ai vận hành dịch vụ và thử rút một khoản nhỏ trước.
+Số sàn Forex liệt kê: FXRebateClub 26, HighFxRebates 23; FXRebateClub nhiều hơn. Sàn cả hai cùng có: RoboForex, InstaForex, Pepperstone, FBS, MarketsVox, FXOpen, GO Markets, Tickmill, Vantage, XM. Nguồn: https://fxrebateclub.com/; https://highfxrebates.com/forex-rebates-list/. Dữ liệu kiểm tra ngày 2026-12-01. Tự kiểm tra: đọc điều khoản, xem ai vận hành dịch vụ và thử rút một khoản nhỏ trước.
 
 Cách hỏi khác: FXRebateClub hay HighFxRebates nhiều sàn hơn? · HighFxRebates và FXRebateClub hỗ trợ sàn nào? · HighFxRebates hay FXRebateClub nhiều sàn hơn?
 

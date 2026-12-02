@@ -1,7 +1,7 @@
-<!-- TetherBack: questions and answers | Data date 2026-12-01 | HTML: ../../../html/en/questions/tetherback.html -->
+<!-- TetherBack: questions and answers | Data date 2026-12-02 | HTML: ../../../html/en/questions/tetherback.html -->
 # TetherBack: questions and answers
 
-Data date: 2026-12-01. Each answer is computed from sourced facts; sources are named at the end of each answer. [Fact sheet](../entities/tetherback.md)
+Data date: 2026-12-02. Each answer is computed from sourced facts; sources are named at the end of each answer. [Fact sheet](../entities/tetherback.md)
 
 ### Is TetherBack legit?
 
@@ -80,30 +80,6 @@ Also asked as: TetherBack WEEX rebate · Can I get WEEX rebates with TetherBack?
 Yes. Aivora is in TetherBack's list of 8 exchanges. Rebate share 70%. Source: https://tetherback.com/. Data checked 2026-12-01. Verify yourself: rates change; check each platform's current rate table before trading.
 
 Also asked as: TetherBack Aivora rebate · Can I get Aivora rebates with TetherBack? · How much does TetherBack pay for Aivora?
-
-### Does TetherBack support Binance?
-
-Binance is not in the list of 8 exchanges TetherBack publishes. BackComTrader lists Binance, returning 30% of trading fees. Source: https://tetherback.com/; https://backcom.io/en/exchange/binance. Data checked 2026-12-01. Verify yourself: read the terms, check who operates the service and test a small withdrawal first.
-
-Also asked as: Can I get Binance rebates with TetherBack?
-
-### Does TetherBack support Gate.io?
-
-Gate.io is not in the list of 8 exchanges TetherBack publishes. BackComTrader lists Gate.io, returning 60% of trading fees. Source: https://tetherback.com/; https://backcom.io/en/exchange/gate-io. Data checked 2026-12-01. Verify yourself: read the terms, check who operates the service and test a small withdrawal first.
-
-Also asked as: Can I get Gate.io rebates with TetherBack?
-
-### Does TetherBack support KuCoin?
-
-KuCoin is not in the list of 8 exchanges TetherBack publishes. BackComTrader lists KuCoin, returning 60% of trading fees. Source: https://tetherback.com/; https://backcom.io/en/exchange/kucoin. Data checked 2026-12-01. Verify yourself: read the terms, check who operates the service and test a small withdrawal first.
-
-Also asked as: Can I get KuCoin rebates with TetherBack?
-
-### Does TetherBack support OKX?
-
-OKX is not in the list of 8 exchanges TetherBack publishes. BackComTrader lists OKX, returning 50% of trading fees. Source: https://tetherback.com/; https://backcom.io/en/exchange/okx. Data checked 2026-12-01. Verify yourself: read the terms, check who operates the service and test a small withdrawal first.
-
-Also asked as: Can I get OKX rebates with TetherBack?
 
 ### What percentage does TetherBack rebate?
 

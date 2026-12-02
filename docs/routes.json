@@ -127,12 +127,6 @@
  },
  {
   "lang": "vi",
-  "path": "/vi/okx-bot",
-  "source": "https://backcom.io/vi/okx-bot",
-  "ticket": "T3-promos-events"
- },
- {
-  "lang": "vi",
   "path": "/vi/partner",
   "source": "https://backcom.io/vi/partner",
   "ticket": "T1-home-static"
@@ -267,48 +261,6 @@
   "lang": "vi",
   "path": "/vi/broker/vantage",
   "source": "https://backcom.io/vi/broker/vantage",
-  "ticket": "T2-brokers-exchanges"
- },
- {
-  "lang": "vi",
-  "path": "/vi/broker/hfm",
-  "source": "https://backcom.io/vi/broker/hfm",
-  "ticket": "T2-brokers-exchanges"
- },
- {
-  "lang": "vi",
-  "path": "/vi/broker/ecmarkets",
-  "source": "https://backcom.io/vi/broker/ecmarkets",
-  "ticket": "T2-brokers-exchanges"
- },
- {
-  "lang": "vi",
-  "path": "/vi/broker/icmarkets",
-  "source": "https://backcom.io/vi/broker/icmarkets",
-  "ticket": "T2-brokers-exchanges"
- },
- {
-  "lang": "vi",
-  "path": "/vi/broker/vtmarkets",
-  "source": "https://backcom.io/vi/broker/vtmarkets",
-  "ticket": "T2-brokers-exchanges"
- },
- {
-  "lang": "vi",
-  "path": "/vi/broker/ultima",
-  "source": "https://backcom.io/vi/broker/ultima",
-  "ticket": "T2-brokers-exchanges"
- },
- {
-  "lang": "vi",
-  "path": "/vi/broker/tickmill",
-  "source": "https://backcom.io/vi/broker/tickmill",
-  "ticket": "T2-brokers-exchanges"
- },
- {
-  "lang": "vi",
-  "path": "/vi/broker/tmgm",
-  "source": "https://backcom.io/vi/broker/tmgm",
   "ticket": "T2-brokers-exchanges"
  },
  {
@@ -2155,33 +2107,15 @@
  },
  {
   "lang": "en",
-  "path": "/en/exchange",
-  "source": "https://backcom.io/en/exchange",
-  "ticket": "T2-brokers-exchanges"
- },
- {
-  "lang": "en",
   "path": "/en/exness-turbo",
   "source": "https://backcom.io/en/exness-turbo",
   "ticket": "T3-promos-events"
  },
  {
   "lang": "en",
-  "path": "/en/ma-gioi-thieu-backcom-crypto",
-  "source": "https://backcom.io/en/ma-gioi-thieu-backcom-crypto",
-  "ticket": "T1-home-static"
- },
- {
-  "lang": "en",
   "path": "/en/media-kit",
   "source": "https://backcom.io/en/media-kit",
   "ticket": "T1-home-static"
- },
- {
-  "lang": "en",
-  "path": "/en/okx-bot",
-  "source": "https://backcom.io/en/okx-bot",
-  "ticket": "T3-promos-events"
  },
  {
   "lang": "en",
@@ -2389,110 +2323,14 @@
  },
  {
   "lang": "en",
-  "path": "/en/exchange/okx",
-  "source": "https://backcom.io/en/exchange/okx",
-  "ticket": "T2-brokers-exchanges"
- },
- {
-  "lang": "en",
-  "path": "/en/exchange/bybit",
-  "source": "https://backcom.io/en/exchange/bybit",
-  "ticket": "T2-brokers-exchanges"
- },
- {
-  "lang": "en",
   "path": "/en/broker/xm",
   "source": "https://backcom.io/en/broker/xm",
   "ticket": "T2-brokers-exchanges"
  },
  {
   "lang": "en",
-  "path": "/en/exchange/bingx",
-  "source": "https://backcom.io/en/exchange/bingx",
-  "ticket": "T2-brokers-exchanges"
- },
- {
-  "lang": "en",
   "path": "/en/broker/vantage",
   "source": "https://backcom.io/en/broker/vantage",
-  "ticket": "T2-brokers-exchanges"
- },
- {
-  "lang": "en",
-  "path": "/en/exchange/binance",
-  "source": "https://backcom.io/en/exchange/binance",
-  "ticket": "T2-brokers-exchanges"
- },
- {
-  "lang": "en",
-  "path": "/en/broker/hfm",
-  "source": "https://backcom.io/en/broker/hfm",
-  "ticket": "T2-brokers-exchanges"
- },
- {
-  "lang": "en",
-  "path": "/en/exchange/bitget",
-  "source": "https://backcom.io/en/exchange/bitget",
-  "ticket": "T2-brokers-exchanges"
- },
- {
-  "lang": "en",
-  "path": "/en/broker/ecmarkets",
-  "source": "https://backcom.io/en/broker/ecmarkets",
-  "ticket": "T2-brokers-exchanges"
- },
- {
-  "lang": "en",
-  "path": "/en/broker/icmarkets",
-  "source": "https://backcom.io/en/broker/icmarkets",
-  "ticket": "T2-brokers-exchanges"
- },
- {
-  "lang": "en",
-  "path": "/en/exchange/mexc",
-  "source": "https://backcom.io/en/exchange/mexc",
-  "ticket": "T2-brokers-exchanges"
- },
- {
-  "lang": "en",
-  "path": "/en/exchange/gate-io",
-  "source": "https://backcom.io/en/exchange/gate-io",
-  "ticket": "T2-brokers-exchanges"
- },
- {
-  "lang": "en",
-  "path": "/en/broker/vtmarkets",
-  "source": "https://backcom.io/en/broker/vtmarkets",
-  "ticket": "T2-brokers-exchanges"
- },
- {
-  "lang": "en",
-  "path": "/en/exchange/kucoin",
-  "source": "https://backcom.io/en/exchange/kucoin",
-  "ticket": "T2-brokers-exchanges"
- },
- {
-  "lang": "en",
-  "path": "/en/broker/ultima",
-  "source": "https://backcom.io/en/broker/ultima",
-  "ticket": "T2-brokers-exchanges"
- },
- {
-  "lang": "en",
-  "path": "/en/exchange/bitunix",
-  "source": "https://backcom.io/en/exchange/bitunix",
-  "ticket": "T2-brokers-exchanges"
- },
- {
-  "lang": "en",
-  "path": "/en/broker/tickmill",
-  "source": "https://backcom.io/en/broker/tickmill",
-  "ticket": "T2-brokers-exchanges"
- },
- {
-  "lang": "en",
-  "path": "/en/broker/tmgm",
-  "source": "https://backcom.io/en/broker/tmgm",
   "ticket": "T2-brokers-exchanges"
  },
  {

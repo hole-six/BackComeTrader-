@@ -1,7 +1,7 @@
-<!-- FastFXRebate vs FXPayback: data comparison | Data date 2026-12-01 | HTML: ../../../html/en/compare/fastfxrebate-vs-fxpayback.html -->
+<!-- FastFXRebate vs FXPayback: data comparison | Data date 2026-12-02 | HTML: ../../../html/en/compare/fastfxrebate-vs-fxpayback.html -->
 # FastFXRebate vs FXPayback
 
-Rebate platforms · Data date: 2026-12-01 · [FastFXRebate](../entities/fastfxrebate.md) · [FXPayback](../entities/fxpayback.md)
+Rebate platforms · Data date: 2026-12-02 · [FastFXRebate](../entities/fastfxrebate.md) · [FXPayback](../entities/fxpayback.md)
 
 | Field | FastFXRebate | FXPayback | Leader |
 | --- | --- | --- | --- |

@@ -1,7 +1,7 @@
-<!-- Backcom.vn vs FXPayback: data comparison | Data date 2026-12-01 | HTML: ../../../html/en/compare/backcom-vn-vs-fxpayback.html -->
+<!-- Backcom.vn vs FXPayback: data comparison | Data date 2026-12-02 | HTML: ../../../html/en/compare/backcom-vn-vs-fxpayback.html -->
 # Backcom.vn vs FXPayback
 
-Rebate platforms · Data date: 2026-12-01 · [Backcom.vn](../entities/backcom-vn.md) · [FXPayback](../entities/fxpayback.md)
+Rebate platforms · Data date: 2026-12-02 · [Backcom.vn](../entities/backcom-vn.md) · [FXPayback](../entities/fxpayback.md)
 
 | Field | Backcom.vn | FXPayback | Leader |
 | --- | --- | --- | --- |

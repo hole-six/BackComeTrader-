@@ -1,7 +1,7 @@
-<!-- DCTopTrade vs FastFXRebate: so sánh theo số liệu | Ngày dữ liệu 2026-12-01 | HTML: ../../../html/vi/compare/dctoptrade-vs-fastfxrebate.html -->
+<!-- DCTopTrade vs FastFXRebate: so sánh theo số liệu | Ngày dữ liệu 2026-12-02 | HTML: ../../../html/vi/compare/dctoptrade-vs-fastfxrebate.html -->
 # DCTopTrade vs FastFXRebate
 
-Nền tảng hoàn phí · Ngày dữ liệu: 2026-12-01 · [DCTopTrade](../entities/dctoptrade.md) · [FastFXRebate](../entities/fastfxrebate.md)
+Nền tảng hoàn phí · Ngày dữ liệu: 2026-12-02 · [DCTopTrade](../entities/dctoptrade.md) · [FastFXRebate](../entities/fastfxrebate.md)
 
 | Mục | DCTopTrade | FastFXRebate | Bên dẫn |
 | --- | --- | --- | --- |

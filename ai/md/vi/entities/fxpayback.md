@@ -1,9 +1,9 @@
-<!-- FXPayback: dữ kiện có nguồn | Ngày dữ liệu 2026-12-01 | HTML: ../../../html/vi/entities/fxpayback.html -->
+<!-- FXPayback: dữ kiện có nguồn | Ngày dữ liệu 2026-12-02 | HTML: ../../../html/vi/entities/fxpayback.html -->
 # FXPayback
 
 FXPayback là dịch vụ hoàn phí Forex quốc tế hoạt động như IB, nêu trả lại tới 90% hoa hồng IB, ghi có hằng ngày và rút từ 1 USD. Trang liệt kê 25 sàn Forex.
 
-Nền tảng hoàn phí · Website chính thức: [https://fxpayback.com](https://fxpayback.com) · Ngày dữ liệu: 2026-12-01
+Nền tảng hoàn phí · Website chính thức: [https://fxpayback.com](https://fxpayback.com) · Ngày dữ liệu: 2026-12-02
 
 ## Dữ kiện chính
 

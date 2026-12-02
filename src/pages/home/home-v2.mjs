@@ -3,7 +3,7 @@
 //  - BackComTrader's own hero copy (headline, eyebrow, sub) in VI + EN, same length/structure as before;
 //  - small Muse 3D icons on the hero stat cards and the 3 step cards;
 //  - the "BackComTrader Hub" section (our own utilities: chart, library, tools, AI hub, calculator, fee comparison).
-import { esc } from './_shared.mjs';
+import { esc, kindSupported } from './_shared.mjs';
 
 export default async () => [];
 
@@ -22,7 +22,10 @@ export const HERO_V2 = {
     badgeText: 'traders choose BackComTrader',
     h1a: 'Trading Rebates', h1b: 'Paid Back On Every Lot',
     h1html: '<span class="bc-grad-text">Trading Rebates</span> <span class="hm-h1__b">Paid Back On Every Lot</span>',
-    sub: 'Open your account with a BackComTrader partner code and get up to 100% of the IB commission back on Forex and up to 60% of crypto trading fees — automatic, transparent, no expiry.',
+    // crypto fees are offered only while an exchange is supported (docs/DECISIONS.md "Supported brokers", 2026-12-02)
+    sub: kindSupported('crypto')
+      ? 'Open your account with a BackComTrader partner code and get up to 100% of the IB commission back on Forex and up to 60% of crypto trading fees — automatic, transparent, no expiry.'
+      : 'Open your account with a BackComTrader partner code and get up to 100% of the IB commission back on every Forex lot — automatic, transparent, no expiry.',
   },
 };
 

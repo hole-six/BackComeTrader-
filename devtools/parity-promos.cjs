@@ -627,7 +627,11 @@ async function bonus() {
 // ---------------------------------------------------------------- PROMO-30/31
 async function okxAndEvents() {
   if (!want('PROMO-30', 'PROMO-31')) return;
+  // Supported brokers (docs/DECISIONS.md "Supported brokers" 2026-12-02; switch src/config/brokers.mjs): /okx-bot is not built
+  // while OKX is hidden, and /vi/su-kien-san lists only the events of offered brokers (no Bybit / HFM / LBank cards).
+  const SUPB = require('../src/config/brokers.mjs');
   for (const lang of ['vi', 'en']) {
+    if (SUPB.isHiddenPath(`/${lang}/okx-bot`)) { console.log(`SKIP PROMO-30 ${lang}  (/${lang}/okx-bot not built: OKX is hidden)`); continue; }
     const p = await open(`/${lang}/okx-bot`);
     const a = await p.evaluate(() => { const x = document.querySelector('.okx__cta a'); return { href: x.getAttribute('href'), t: x.textContent.trim(), target: x.target, rel: x.rel, h1: document.querySelector('h1').innerText.replace(/\s+/g, ' ').trim() }; });
     rec('PROMO-30', lang, a.href !== '#' && /^https:\/\/(www\.)?okx\.com\//.test(a.href) && a.target === '_blank' && /noopener/.test(a.rel), `CTA "${a.t}" -> ${a.href} (source href="#" fixed), H1 "${a.h1}"`);
@@ -635,10 +639,14 @@ async function okxAndEvents() {
   }
   const p = await open('/vi/su-kien-san');
   const g = await p.evaluate(() => ({ h1: document.querySelector('h1').textContent.trim(), cards: [...document.querySelectorAll('.ev-card')].map((a) => ({ href: a.getAttribute('href'), h4: !!a.querySelector('h4'), date: (a.querySelector('.ev-date') || {}).textContent || null })), pag: document.querySelectorAll('main nav[aria-label*=agination], main .pagination').length }));
-  const datesOk = g.cards.filter((c) => c.date).length === 1 && /17\/12\/2025 - 31\/12\/2025/.test(g.cards.find((c) => c.date).date);
+  const EVT = require(path.join(ROOT, 'src/data/promos/su-kien-san.json')).vi.items;
+  const named = (t) => (t.match(/\b(Exness|XM|Vantage|HFM|IC Markets|EC ?Markets|VT ?Markets|Ultima|Tickmill|TMGM|OKX|Bybit|BingX|Binance|Bitget|MEXC|Gate\.io|KuCoin|Bitunix)\b/gi) || []);
+  const offered = EVT.filter((it) => !(/\bLBank\b/i.test(it.title) && !SUPB.kindSupported('crypto')) && named(it.title).every((n) => SUPB.isSupported(n)));
+  const lbank = offered.find((it) => /LBank/.test(it.title));
+  const datesOk = g.cards.filter((c) => c.date).length === offered.filter((it) => it.date).length && (!lbank || /17\/12\/2025 - 31\/12\/2025/.test(g.cards.find((c) => c.date).date));
   let linksOk = true;
   for (const c of g.cards) { if (/^https?:/.test(c.href)) continue; const r = await fetch(base + c.href); if (r.status !== 200) linksOk = false; }
-  rec('PROMO-31', 'cards', g.h1 === 'Tổng Hợp Sự Kiện' && g.cards.length === 5 && g.cards.every((c) => c.h4 && (/^\/vi\/[a-z0-9/-]+$/.test(c.href) || /^https:\/\/backcom\.io\/vi\/[a-z0-9-]+$/.test(c.href))) && datesOk && g.pag === 0, `5 cards, only LBank dated ${datesOk}, no pagination; links root-relative, or absolute backcom.io where the T0 redirect map points at posts that are not cloned`);
+  rec('PROMO-31', 'cards', g.h1 === 'Tổng Hợp Sự Kiện' && g.cards.length === offered.length && g.cards.every((c) => c.h4 && (/^\/vi\/[a-z0-9/-]+$/.test(c.href) || /^https:\/\/backcom\.io\/vi\/[a-z0-9-]+$/.test(c.href))) && datesOk && g.pag === 0, `${offered.length} cards (of ${EVT.length}; the rest name hidden venues), dated ok ${datesOk}, no pagination; links root-relative, or absolute backcom.io where the T0 redirect map points at posts that are not cloned`);
   rec('PROMO-31', 'links-resolve', linksOk, 'every root-relative card link resolves locally (HTTP 200)');
   await close(p);
 }

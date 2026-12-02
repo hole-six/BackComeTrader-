@@ -1,7 +1,7 @@
-<!-- FXRebateClub vs TetherMax: data comparison | Data date 2026-12-01 | HTML: ../../../html/en/compare/fxrebateclub-vs-tethermax.html -->
+<!-- FXRebateClub vs TetherMax: data comparison | Data date 2026-12-02 | HTML: ../../../html/en/compare/fxrebateclub-vs-tethermax.html -->
 # FXRebateClub vs TetherMax
 
-Rebate platforms · Data date: 2026-12-01 · [FXRebateClub](../entities/fxrebateclub.md) · [TetherMax](../entities/tethermax.md)
+Rebate platforms · Data date: 2026-12-02 · [FXRebateClub](../entities/fxrebateclub.md) · [TetherMax](../entities/tethermax.md)
 
 | Field | FXRebateClub | TetherMax | Leader |
 | --- | --- | --- | --- |

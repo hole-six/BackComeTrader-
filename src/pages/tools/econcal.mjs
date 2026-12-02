@@ -1,5 +1,5 @@
 // T4-tools: /{vi,en}/tools/economic-calendar  (+ /{lang}/tools/economic-calendar/econcal.json snapshot)
-import { readJSON, toolPage, jsonScript, esc, titleCase, ROUTES } from './_shared.mjs';
+import { readJSON, supportedDeep, toolPage, jsonScript, esc, titleCase, ROUTES } from './_shared.mjs';
 
 const CURS = ['AUD', 'CAD', 'CHF', 'CNY', 'EUR', 'GBP', 'JPY', 'NZD', 'USD'];
 const HEAD = { vi: { time: 'Giờ', cur: 'Đồng Tiền', event: 'Sự Kiện' }, en: { time: 'Time', cur: 'Currency', event: 'Event' } };
@@ -26,7 +26,7 @@ ${lang === 'vi' ? '' : '<p class="ec-tz" data-ec="tz"></p>'}
 export default async function (ctx) {
   const out = [];
   for (const lang of ctx.langs) {
-    const d = readJSON(ctx, `src/data/tools/pages/${lang}.econcal.json`);
+    const d = supportedDeep(readJSON(ctx, `src/data/tools/pages/${lang}.econcal.json`), lang); // supported brokers only (src/config/brokers.mjs)
     const I = readJSON(ctx, `src/data/tools/messages.${lang}.json`).econcal;
     const snap = readJSON(ctx, `src/data/tools/econcal.${lang}.json`);
     const snapUrl = `${ROUTES.econcal[lang]}/econcal.json`;

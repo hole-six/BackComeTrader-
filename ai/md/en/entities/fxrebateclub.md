@@ -1,9 +1,9 @@
-<!-- FXRebateClub: sourced facts | Data date 2026-12-01 | HTML: ../../../html/en/entities/fxrebateclub.html -->
+<!-- FXRebateClub: sourced facts | Data date 2026-12-02 | HTML: ../../../html/en/entities/fxrebateclub.html -->
 # FXRebateClub
 
 FXRebateClub is an international Forex rebate provider founded in 2013; it states it is an IB of over 28 brokers and pays back up to 90% of its broker remuneration. Rebates are credited monthly.
 
-Rebate platforms · Official website: [https://fxrebateclub.com](https://fxrebateclub.com) · Data date: 2026-12-01
+Rebate platforms · Official website: [https://fxrebateclub.com](https://fxrebateclub.com) · Data date: 2026-12-02
 
 ## Key facts
 

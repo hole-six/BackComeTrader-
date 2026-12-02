@@ -7,18 +7,23 @@
 //   3. record shape, sources = the facts' sources, data_date = latest check date, no "undefined"/"NaN" text;
 //   4. VI policy: no crypto-exchange facts in Vietnamese records (backcom.io policy, Decree 284/2026/NĐ-CP);
 //   5. every relative link in ai/html and ai/md resolves to a file, JSON-LD parses, each HTML page has canonical + hreflang;
-//   6. prints counts per language / type / kind and fails when the total is below 10,000.
+//   6. prints counts per language / type / kind and fails when the total is below MIN_TOTAL;
+//   7. supported brokers (src/config/brokers.mjs, docs/DECISIONS.md 2026-12-02): no record or page about a hidden broker /
+//      exchange as a BackComTrader venue, BackComTrader's supported_brokers = SUPPORTED, no link to a hidden main-site page.
 // Usage: node scripts/geo/validate.mjs   (exit code 1 on any failure)
 
 import { readFileSync, readdirSync, statSync, existsSync } from 'node:fs';
 import { dirname, join, posix } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { SUPPORTED, VENUES, HIDDEN, isHiddenPath } from '../../src/config/brokers.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const ENT_DIR = join(ROOT, 'src/data/geo/entities');
 const AI = join(ROOT, 'ai');
 const VI_CRYPTO = process.env.GEO_VI_CRYPTO === '1';
-const MIN_TOTAL = 10000;
+// Was 10,000 with 19 venues. The owner's supported-brokers decision (docs/DECISIONS.md "Supported brokers", 2026-12-02)
+// leaves 3 broker entities + the rebate platforms, about 7,000 records; the floor guards against a broken run, not a target.
+const MIN_TOTAL = 5000;
 
 const E = Object.fromEntries(readdirSync(ENT_DIR).filter((f) => f.endsWith('.json')).map((f) => { const e = JSON.parse(readFileSync(join(ENT_DIR, f), 'utf8')); return [e.slug, e]; }));
 const errors = [];
@@ -161,6 +166,25 @@ for (const f of walk(join(AI, 'md')).filter((p) => p.endsWith('.md')).concat([jo
 for (const f of ['data/entities.json', 'data/comparisons.json', 'llms.txt', 'llms-full.txt', 'index.md', 'html/sitemap.xml', 'html/robots.txt', 'html/assets/hub.css']) if (!existsSync(join(AI, f))) err(`missing ai/${f}`);
 const robots = existsSync(join(AI, 'html/robots.txt')) ? readFileSync(join(AI, 'html/robots.txt'), 'utf8') : '';
 for (const bot of ['GPTBot', 'ClaudeBot', 'PerplexityBot', 'Google-Extended', 'CCBot']) if (!new RegExp(`User-agent: ${bot}\\s+Allow: /`).test(robots)) err(`robots.txt does not allow ${bot}`);
+
+// ---- supported brokers (docs/DECISIONS.md "Supported brokers", 2026-12-02) ------------------------------
+{
+  const want = SUPPORTED.map((s) => VENUES[s].name).join('|');
+  const got = (E.backcom?.fields?.supported_brokers?.value || []).join('|');
+  if (got !== want) err(`backcom.json supported_brokers is "${got}", expected "${want}" (src/config/brokers.mjs SUPPORTED)`);
+  if ((E.backcom?.fields?.supported_exchanges?.value || []).some((n) => !SUPPORTED.some((s) => VENUES[s].name === n))) err('backcom.json supported_exchanges lists a hidden exchange');
+  const hiddenNames = HIDDEN.map((s) => VENUES[s].name.replace(/[.]/g, '\\.')).join('|');
+  const claim = new RegExp(`BackComTrader (?:lists|có liệt kê) (?:${hiddenNames})\\b|^(?:Yes|Có)\\. (?:${hiddenNames}) (?:is in|nằm trong danh sách)[^.]*BackComTrader`);
+  for (const q of QA) {
+    const hid = (q.entities || []).filter((s) => HIDDEN.includes(s));
+    if (hid.length) err(`${q.id}: record is about hidden venue(s) ${hid.join(', ')}`);
+    if (claim.test(q.answer)) err(`${q.id}: answer presents a hidden venue as BackComTrader-supported`);
+    if ((q.facts || []).some((r) => HIDDEN.includes(r.split('|')[0]))) err(`${q.id}: uses facts of a hidden venue`);
+  }
+  for (const h of HIDDEN) for (const l of ['vi', 'en']) if (existsSync(join(AI, 'md', l, 'entities', `${h}.md`))) err(`ai/md/${l}/entities/${h}.md: page for a hidden venue`);
+  const MAIN = /https:\/\/backcomtrader\.vn(\/[^\s"'<>)\]]*)/g;
+  for (const f of walk(AI).filter((p) => /\.(md|html|txt|json|jsonl|xml)$/.test(p))) for (const m of readFileSync(f, 'utf8').matchAll(MAIN)) if (isHiddenPath(m[1])) err(`${rel(f)}: links hidden main-site page ${m[1]}`);
+}
 
 // ---- counts ----------------------------------------------------------------------------------------
 const counts = {};

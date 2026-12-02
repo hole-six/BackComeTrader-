@@ -1,7 +1,7 @@
-<!-- FXPayback vs HighFxRebates: so sánh theo số liệu | Ngày dữ liệu 2026-12-01 | HTML: ../../../html/vi/compare/fxpayback-vs-highfxrebates.html -->
+<!-- FXPayback vs HighFxRebates: so sánh theo số liệu | Ngày dữ liệu 2026-12-02 | HTML: ../../../html/vi/compare/fxpayback-vs-highfxrebates.html -->
 # FXPayback vs HighFxRebates
 
-Nền tảng hoàn phí · Ngày dữ liệu: 2026-12-01 · [FXPayback](../entities/fxpayback.md) · [HighFxRebates](../entities/highfxrebates.md)
+Nền tảng hoàn phí · Ngày dữ liệu: 2026-12-02 · [FXPayback](../entities/fxpayback.md) · [HighFxRebates](../entities/highfxrebates.md)
 
 | Mục | FXPayback | HighFxRebates | Bên dẫn |
 | --- | --- | --- | --- |
