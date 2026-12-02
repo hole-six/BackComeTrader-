@@ -63,6 +63,8 @@ jobs:
         run: |
           grep -rlIE 't\.me/(TM_Backcom|BackcomTradingClub|BackcomGlobal)' dist | xargs -r sed -i -E 's#t\.me/(TM_Backcom|BackcomTradingClub|BackcomGlobal)\b#t.me/backcomtradervn#g'
           ! grep -rqIE 't\.me/(TM_Backcom|BackcomTradingClub|BackcomGlobal)' dist
+          # owner WhatsApp contact (docs/DECISIONS.md)
+          grep -rlI 'wa\.me/backcomio' dist | xargs -r sed -i 's#wa\.me/backcomio#wa.me/qr/7RCHRXO2AWDYB1#g'
 
       - name: Root redirect
         run: |
