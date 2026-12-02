@@ -12,6 +12,7 @@
  * Test hook: window.__adApiLog = [{method, url, status, demo}].
  */
 import { W, ss } from './core.js';
+import { adapt, adaptBody, VIRTUAL } from './adapt.js';
 
 const q = new URLSearchParams(location.search);
 if (q.get('demo') === '1') ss.set('ad_demo', '1');
@@ -55,6 +56,7 @@ async function viaMock(method, path, query, body) {
 /** request(method, path, {query, body, form, blob}) */
 export async function request(method, path, { query, body, form, blob } = {}) {
   if (demo && !forcedLive) return viaMock(method, path, query, body || (form ? Object.fromEntries(form) : undefined));
+  body = adaptBody(method, path, body);
   const url = BASE + path + qs(query);
   let res;
   try {
@@ -76,10 +78,15 @@ export async function request(method, path, { query, body, form, blob } = {}) {
   if (ct.includes('json')) { try { json = await res.json(); } catch (e) { json = null; } }
   const enveloped = json && typeof json === 'object' && ('success' in json || 'data' in json || 'message' in json);
   if (!enveloped && NO_BACKEND.includes(res.status) && !forcedLive) return viaMock(method, path, query, body);
+  const virt = VIRTUAL[method + ' ' + path];
+  if (virt && res.status === 404) return virt(request, query || {});
   W.__adApiLog.push({ method, url, status: res.status, demo: false });
   let message = json && json.message; let errors = (json && json.errors) || null;
   if (message && typeof message === 'object') { errors = message; message = 'validation_failed'; }
-  return { ok: res.ok && (!json || json.success !== false), status: res.status, data: json ? (json.data === undefined ? json : json.data) : null, message: message || null, errors, demo: false };
+  const okk = res.ok && (!json || json.success !== false);
+  let data = json ? (json.data === undefined ? json : json.data) : null;
+  if (okk) data = adapt(method, path, data);
+  return { ok: okk, status: res.status, data, message: message || null, errors, demo: false };
 }
 export const api = {
   get: (p, query, o = {}) => request('GET', p, { ...o, query }),
@@ -104,8 +111,31 @@ export function listOf(r, key) {
   return { rows, total, page, perPage, lastPage, raw: d };
 }
 /** Human message for a failed call (403 root admin, 409 duplicate, 422 validation, demo/offline). */
+const CODES = {
+  root_admin_only: ['Chỉ root admin được thực hiện thao tác này.', 'Only the root admin can do this.'],
+  audit_required: ['Lệnh này vượt ngưỡng kiểm toán bắt buộc — mở hồ sơ kiểm toán rồi duyệt ở đó.', 'This request is above the mandatory-audit threshold — open the audit file and approve there.'],
+  invalid_code: ['Mã không đúng hoặc đã hết hạn.', 'The code is wrong or has expired.'],
+  already_applied: ['Thao tác này đã được áp dụng (trùng request_id).', 'Already applied (duplicate request_id).'],
+  insufficient_funds: ['Số dư không đủ.', 'Insufficient balance.'],
+  watch_video_first: ['Cần xem video trước khi duyệt.', 'Watch the video before approving.'],
+  invalid_transition: ['Trạng thái hiện tại không cho phép thao tác này.', 'The current status does not allow this.'],
+  csv_import_only: ['Sàn này chưa có API — dùng Affiliate Import.', 'This broker has no API — use Affiliate Import.'],
+  store_in_env: ['Khoá API chỉ lưu trong api.env, không lưu qua admin.', 'API keys live only in api.env, not in the admin.'],
+  editor_cannot_publish: ['Biên tập viên chỉ lưu nháp.', 'Editors can only save drafts.'],
+  editor_cannot_edit_published: ['Biên tập viên không sửa được bài đã xuất bản.', 'Editors cannot edit published items.'],
+  two_factor_setup_required: ['Cần bật 2FA cho tài khoản admin trước.', 'Turn on 2FA for this admin account first.'],
+  mail_not_configured: ['Chưa cấu hình gửi mail (SMTP).', 'Mail (SMTP) is not configured.'],
+  integration_not_configured: ['Tích hợp này chưa có khoá — xem Tích Hợp & Khoá.', 'This integration has no keys yet — see Integrations & Keys.'],
+  batch_locked: ['Đợt đã khoá (đã duyệt hoặc từ chối).', 'The batch is locked (approved or rejected).'],
+  wallet_not_empty: ['Ví khách còn tiền.', 'The customer wallet is not empty.'],
+  nothing_to_import: ['Không có dòng nào để import.', 'Nothing to import.'],
+  xls_not_supported: ['File .xls cũ không hỗ trợ — lưu lại dạng .xlsx hoặc .csv.', 'Legacy .xls is not supported — save as .xlsx or .csv.'],
+  forbidden: ['Tài khoản không có quyền thao tác này.', 'Your account lacks the permission for this.'],
+};
 export function errText(r, L) {
   if (!r) return L('Action failed', 'Action failed');
+  if (r.message && CODES[r.message]) return L(...CODES[r.message]);
+  if (r.status === 404 && r.message === 'not_found' && !r.demo) return L('Tính năng này chưa có trên backend v1 (ADM-95).', 'This feature is not in backend v1 yet (ADM-95).');
   if (r.status === 403) return r.message && r.message !== 'forbidden' ? r.message : L('Chỉ root admin được thực hiện thao tác này.', 'Only the root admin can do this.');
   if (r.status === 409) return L('Thao tác này đã được áp dụng (trùng request_id).', 'Already applied (duplicate request_id).');
   if (r.status === 401) return L('Phiên đăng nhập đã hết hạn.', 'Your session has expired.');

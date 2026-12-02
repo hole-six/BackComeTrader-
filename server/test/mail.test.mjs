@@ -6,7 +6,7 @@ import { openDb } from '../lib/db.mjs';
 import { buildConfig } from '../lib/config.mjs';
 import { fakeTransport, quietLog } from './helpers.mjs';
 
-const ORIGIN = 'https://trade.wavestore.id.vn';
+const ORIGIN = 'https://backcomtrader.vn';
 const SAMPLE = {
   verify: { name: 'Ann', url: ORIGIN + '/api/auth/verify?token=abc', hours: 48 },
   welcome: { name: 'Ann', url: ORIGIN + '/app/dashboard' },

@@ -22,7 +22,7 @@ const TOKENS_V2 = join(ROOT, 'docs/brand/tokens-v2.css');
 
 // ---- configuration ---------------------------------------------------------------------------------
 /** Main site. Every link to backcom.io is built from this one constant. */
-export const BASE_MAIN = 'https://backcom.io';
+export const BASE_MAIN = 'https://backcomtrader.vn';
 /** Hub origin (subdomain still undecided). Used only where absolute URLs are mandatory: canonical, hreflang, sitemap, JSON-LD. */
 const HUB_BASE = (process.env.GEO_HUB_BASE || 'https://compare.backcom.io').replace(/\/+$/, '');
 /** backcom.io withholds Vietnamese crypto-exchange content (Decree 284/2026/NĐ-CP). The VI hub mirrors that policy. */

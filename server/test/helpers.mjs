@@ -5,7 +5,7 @@ import { generateKeyPairSync, createSign, createHash } from 'node:crypto';
 import { buildConfig } from '../lib/config.mjs';
 import { createApp } from '../app.mjs';
 
-export const ORIGIN = 'https://trade.wavestore.id.vn';
+export const ORIGIN = 'https://backcomtrader.vn';
 export const CLIENT_ID = 'test-client.apps.googleusercontent.com';
 export const quietLog = { log() {}, info() {}, warn() {}, error() {} };
 

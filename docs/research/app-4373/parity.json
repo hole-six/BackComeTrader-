@@ -1,6 +1,6 @@
 {
   "base": "http://localhost:4373",
-  "at": "2026-12-02T02:25:08.372Z",
+  "at": "2026-12-02T02:32:39.221Z",
   "passed": 7,
   "total": 7,
   "results": [
@@ -11,40 +11,40 @@
       "detail": "[]"
     },
     {
-      "id": "APP-111",
-      "name": "points history totals exclude reward_deduction (earned 1000, spent 500000)",
+      "id": "APP-114",
+      "name": "quiz score %, course progress %, not_started status, level filter",
       "pass": true,
-      "detail": "{\"rows\":[{\"type\":\"checkin\",\"points_earned\":1000,\"points_spent\":0},{\"type\":\"redeem\",\"points_earned\":0,\"points_spent\":500000}],\"earned\":1000,\"spent\":500000}"
+      "detail": "[80,50,\"not_started\",1]"
     },
     {
-      "id": "APP-19",
-      "name": "Rewards screen: 8 items (6 USDT vouchers + 2 gifts), How it works 3 steps, no errors",
+      "id": "APP-22",
+      "name": "catalogue: 2 courses, level filter (Advanced -> none), My courses tab, no errors",
       "pass": true,
-      "detail": "{\"n\":8,\"errs\":[]}"
+      "detail": "{\"cards\":2,\"adv\":0,\"mineTxt\":\"No courses match. Try another filter.\",\"errs\":[]}"
     },
     {
-      "id": "APP-110.state",
-      "name": "item states from points 650K: vouchers section then gifts: 5 USDT ok, other vouchers short, gifts out; low-stock badges \"7 left\" / \"9 left\"",
+      "id": "APP-23",
+      "name": "course page: Forex Basics outline with 14 lessons, 14 lesson quizzes, enroll/start CTA and side card",
       "pass": true,
-      "detail": "{\"st\":[\"ok\",\"short\",\"short\",\"short\",\"short\",\"short\",\"out\",\"out\"],\"low\":[\"7 left\",\"9 left\"],\"pcts\":[\"65%\",\"32.5%\",\"21.6667%\"]}"
+      "detail": "{\"lessons\":14,\"quizRows\":14}"
     },
     {
-      "id": "APP-110.filters",
-      "name": "filters USDT vouchers 6 / Gifts 2 / I can afford 1",
+      "id": "APP-24",
+      "name": "lesson reader renders the article; Mark complete toggles to Undo (POST complete demo)",
       "pass": true,
-      "detail": "{\"fv\":6,\"fg\":2,\"fa\":1}"
+      "detail": "{\"t0\":\"Mark as complete\",\"t1\":\"Mark as incomplete\",\"errs\":[]}"
     },
     {
-      "id": "APP-110.redeem",
-      "name": "cash voucher redeem needs no recipient; confirm deducts 500K (650K -> 150K)",
+      "id": "APP-25",
+      "name": "quiz: unanswered submit is blocked with a message; submit -> score % count-up, (correct/total), pass/fail card, per-question marks",
       "pass": true,
-      "detail": "{\"hasAddr\":0,\"pts\":\"Your points 150KEarn points Next: Voucher 5 USDT150K / 500K350K points to go\"}"
+      "detail": "{\"qn\":2,\"unanswered\":\"Answer every question before submitting.\",\"score\":\"50% (1/2)\",\"marks\":2,\"verdict\":\"fail\"}"
     },
     {
-      "id": "APP-111",
-      "name": "Points history tab: earned/spent totals and rows; ?tab=history kept in the URL",
+      "id": "APP-114",
+      "name": "academy data path: GET /api/user/academy/* served by the demo adapter (course, lesson, quiz)",
       "pass": true,
-      "detail": "{\"sum\":\"Points historyEarned 1.15M · spent 1MAllEarnedRedeemed\",\"rows\":9,\"url\":\"http://localhost:4373/app/rewards/shop?demo=1&tab=history\"}"
+      "detail": ""
     }
   ]
 }

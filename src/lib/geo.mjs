@@ -128,7 +128,7 @@ function hidden(n) {
 
 /**
  * Convert an HTML fragment (or full document) to GitHub-flavoured Markdown.
- * opts: { origin='https://backcom.io', base='/vi/...' (page path for relative links), absolute=true,
+ * opts: { origin='https://backcomtrader.vn', base='/vi/...' (page path for relative links), absolute=true,
  *         keepImages=true, select=(node)=>bool (pick a root, default <main> or <article> or body) }
  * Skips nav/header/footer/aside/forms/buttons/svg and any element with [data-md-skip] or [hidden].
  */

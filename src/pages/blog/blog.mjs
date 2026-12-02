@@ -34,7 +34,7 @@ function searchIndex(blog) {
 // Its canonical is its own URL (a canonical pointing at the target would shadow the real page in canonical-keyed tools).
 function redirectStub(lang, from, to) {
   return `<!doctype html><html lang="${lang === 'vi' ? 'vi-VN' : 'en'}"><head><meta charset="utf-8"><title>${lang === 'vi' ? 'Đang chuyển hướng…' : 'Redirecting…'}</title>
-<meta name="description" content=""><meta name="robots" content="noindex, follow"><link rel="canonical" href="https://backcom.io${from}">
+<meta name="description" content=""><meta name="robots" content="noindex, follow"><link rel="canonical" href="https://backcomtrader.vn${from}">
 <meta http-equiv="refresh" content="0; url=${to}"><script>location.replace(${JSON.stringify(to)} + location.hash)</script></head>
 <body><p><a href="${to}">${to}</a></p></body></html>`;
 }

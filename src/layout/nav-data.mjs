@@ -1111,13 +1111,13 @@ export const FOOTER = {
     "text": "backcom.io"
    },
    {
-    "href": "mailto:support%40backcom.io",
+    "href": "mailto:backcomtrader.vn%40gmail.com",
     "icon": "<svg viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 6h16v12H4zm0 0 8 7 8-7\"></path></svg>",
     "sr": "Email:",
-    "text": "support@backcom.io"
+    "text": "backcomtrader.vn@gmail.com"
    },
    {
-    "href": "https://zalo.me/0358360365",
+    "href": "https://zalo.me/0826016666",
     "rel": "noopener noreferrer",
     "icon": "<svg viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 4h14a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1h-7l-4 4v-4H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1Z\"></path></svg>",
     "sr": "",
@@ -1379,10 +1379,10 @@ export const FOOTER = {
     "text": "backcom.io"
    },
    {
-    "href": "mailto:support%40backcom.io",
+    "href": "mailto:backcomtrader.vn%40gmail.com",
     "icon": "<svg viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 6h16v12H4zm0 0 8 7 8-7\"></path></svg>",
     "sr": "Email:",
-    "text": "support@backcom.io"
+    "text": "backcomtrader.vn@gmail.com"
    },
    {
     "href": "https://wa.me/backcomio",

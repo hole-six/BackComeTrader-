@@ -87,7 +87,7 @@ Read from `/etc/backcomtrader/api.env` (server) or `server/.env` (dev). Real env
 | Variable | Example / default | Needed for |
 |---|---|---|
 | `PORT` | `4700` | yes |
-| `APP_ORIGIN` | `https://trade.wavestore.id.vn` (dev `http://localhost:4700`) | CSRF check, `Secure`/`__Host-` cookies, links in mails |
+| `APP_ORIGIN` | `https://backcomtrader.vn` (dev `http://localhost:4700`) | CSRF check, `Secure`/`__Host-` cookies, links in mails |
 | `SESSION_SECRET` | 64 random chars (setup generates it) | sessions, tokens, code HMACs, TOTP sealing. If missing, a random one is used per run. |
 | `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `GOOGLE_REDIRECT_URI` | see owner steps | Google sign-in |
 | `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_APP_PASSWORD`, `MAIL_FROM_NAME` | `smtp.gmail.com`, `465`, Gmail + app password | all e-mail, including OTP and root codes |
@@ -310,10 +310,10 @@ Afterwards:
 - Run `sudo /opt/node24/bin/node /var/www/backcomtrader/api/setup.mjs` (owner steps below), then
   `sudo systemctl restart backcomtrader-api`.
 - **Keep the nginx config in sync:** `bash deploy/deploy.sh --nginx` re-installs
-  `deploy/nginx-trade.wavestore.id.vn.conf`, which still contains the 501 stub. Update that file's `/api/` block
+  `deploy/nginx-backcomtrader.vn.conf`, which still contains the 501 stub. Update that file's `/api/` block
   from the snippet, or re-run `deploy-api.sh` after it.
 - **Smoke test:**
-  - `curl -s https://trade.wavestore.id.vn/api/health` should show `"version":"2.0.0"`.
+  - `curl -s https://backcomtrader.vn/api/health` should show `"version":"2.0.0"`.
   - Sign in with an `ADMIN_EMAILS` account, then open `/api/admin/me` and `/api/admin/integrations`.
   - `/api/admin/audit-log/verify` should show `ledger.ok` and `audit.ok` true.
 
@@ -327,9 +327,9 @@ Afterwards:
    - App name: `BackComTrader`. User support email: your address.
    - Audience: **External**. Contact email: your address. Accept the policy and click **Create**.
 3. Under **Branding**:
-   - App home page: `https://trade.wavestore.id.vn/vi`
-   - Privacy policy: `https://trade.wavestore.id.vn/vi/privacy-policy`
-   - Terms of service: `https://trade.wavestore.id.vn/vi/term-of-service`
+   - App home page: `https://backcomtrader.vn/vi`
+   - Privacy policy: `https://backcomtrader.vn/vi/privacy-policy`
+   - Terms of service: `https://backcomtrader.vn/vi/term-of-service`
    - Authorized domains: add `wavestore.id.vn`. Save.
    - Uploading a logo is optional, and it triggers Google's brand verification. Skip it for now if you want sign-in
      working immediately.
@@ -340,10 +340,10 @@ Afterwards:
 6. Under **Clients** (or APIs & Services → Credentials): click **Create client** (Create credentials → OAuth client
    ID), choose Application type **Web application** and name it `BackComTrader web`.
    - **Authorized JavaScript origins:**
-     - `https://trade.wavestore.id.vn`
+     - `https://backcomtrader.vn`
      - `http://localhost:4700` (local development)
    - **Authorized redirect URIs** (they must match exactly: scheme, host, port and path, with no trailing slash):
-     - `https://trade.wavestore.id.vn/api/auth/google/callback`
+     - `https://backcomtrader.vn/api/auth/google/callback`
      - `http://localhost:4700/api/auth/google/callback` (local development)
    - Click **Create**.
 7. Copy the **Client ID** (it ends in `.apps.googleusercontent.com`) and the **Client secret** (it starts with
@@ -381,7 +381,7 @@ sudo /opt/node24/bin/node /var/www/backcomtrader/api/setup.mjs
 `setup.mjs` is the same file as `server/setup.mjs` in the repo. It writes `/etc/backcomtrader/api.env` (mode 600). It
 asks for:
 
-- `APP_ORIGIN`: press Enter for `https://trade.wavestore.id.vn`.
+- `APP_ORIGIN`: press Enter for `https://backcomtrader.vn`.
 - `PORT`: Enter for `4700`.
 - `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET` from step 1. The secret input is masked.
 - `SMTP_USER` (the Gmail address) and `SMTP_APP_PASSWORD` from step 2. The input is masked and checked to be 16 letters.
@@ -409,7 +409,7 @@ sudo /opt/node24/bin/node /var/www/backcomtrader/api/mail/test.mjs you@gmail.com
   3. Read the group id (`-100…`) from `https://api.telegram.org/bot<token>/getUpdates` after posting one message in
      the group.
 - `TURNSTILE_SITE_KEY` + `TURNSTILE_SECRET_KEY`: Cloudflare dashboard → Turnstile → Add site (domain
-  `trade.wavestore.id.vn`). Set them only once the /app withdrawal form renders the widget.
+  `backcomtrader.vn`). Set them only once the /app withdrawal form renders the widget.
 - Partner API keys: see "Partner-API connectors". Create **read-only** keys on the affiliate/partner account.
   - OKX also needs the key's passphrase.
   - Restrict each key to the VPS IP `14.225.255.110` where the exchange allows it.

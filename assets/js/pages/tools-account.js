@@ -135,7 +135,7 @@
       var h = Math.floor(s / 3600), m = Math.ceil(s % 3600 / 60); if (m === 60) { h++; m = 0; }
       return m > 0 ? u(h, 'hour') + ' ' + u(m, 'minute') : u(h, 'hour');
     }
-    function support() { return L === 'vi' ? [{ ch: 'telegram', href: '/vi/go/telegram', nt: true }, { ch: 'zalo', href: '/vi/go/zalo', nt: true }] : [{ ch: 'whatsapp', href: '/' + L + '/go/whatsapp', nt: true }, { ch: 'email', href: 'mailto:' + 'support@backcom.io'.replace('@', '%40'), nt: false }]; }
+    function support() { return L === 'vi' ? [{ ch: 'telegram', href: '/vi/go/telegram', nt: true }, { ch: 'zalo', href: '/vi/go/zalo', nt: true }] : [{ ch: 'whatsapp', href: '/' + L + '/go/whatsapp', nt: true }, { ch: 'email', href: 'mailto:' + 'backcomtrader.vn@gmail.com'.replace('@', '%40'), nt: false }]; }
     function appUrl(p) { return 'https://app.backcom.io' + (L === 'vi' ? '/vi' : '') + '/' + p; }
     function brokerLink(b, which) {
       if (L === 'vi' && b.kind === 'crypto') return null;

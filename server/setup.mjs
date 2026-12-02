@@ -116,7 +116,7 @@ function printGoogle(origin) {
     `    ${o}/api/auth/google/callback`,
     ...(o !== DEV_ORIGIN ? [`    ${DEV_ORIGIN}/api/auth/google/callback   (optional, local development)`] : []),
     '  OAuth consent screen: User type External; scopes openid, email, profile (non-sensitive, no Google review needed).',
-    `  Authorized domains (consent screen > Branding): the registrable domain of ${new URL(o).hostname} (for trade.wavestore.id.vn: wavestore.id.vn).`,
+    `  Authorized domains (consent screen > Branding): the registrable domain of ${new URL(o).hostname} (for backcomtrader.vn: wavestore.id.vn).`,
     '=====================================================================================================================',
     '',
   ];
@@ -141,7 +141,7 @@ async function main() {
   stdout.write(`Config file: ${target}${existsSync(target) ? ' (existing values are offered as defaults; press Enter to keep)' : ' (new)'}\n\n`);
 
   const v = { ...current };
-  v.APP_ORIGIN = (await ask('APP_ORIGIN (public site origin, no trailing slash)', current.APP_ORIGIN || (isSystem ? 'https://trade.wavestore.id.vn' : DEV_ORIGIN), {
+  v.APP_ORIGIN = (await ask('APP_ORIGIN (public site origin, no trailing slash)', current.APP_ORIGIN || (isSystem ? 'https://backcomtrader.vn' : DEV_ORIGIN), {
     validate: (s) => { try { const u = new URL(s); return u.origin === s.replace(/\/+$/, '') ? null : 'Use scheme://host[:port] only'; } catch { return 'Not a URL'; } },
   })).replace(/\/+$/, '');
   v.PORT = await ask('PORT', current.PORT || '4700', { validate: (s) => (/^\d{2,5}$/.test(s) ? null : 'Port number') });

@@ -101,7 +101,7 @@ function detailsTable(rows) {
  */
 function layout(m) {
   const t = T[m.locale] || T.vi;
-  const origin = safeUrl(m.origin) || 'https://trade.wavestore.id.vn';
+  const origin = safeUrl(m.origin) || 'https://backcomtrader.vn';
   const p = (s) => `<p style="margin:0 0 14px;font-family:${FONT};font-size:15px;line-height:24px;color:${C.ink2};">${esc(s)}</p>`;
   const highlight = m.highlight
     ? `<p style="margin:8px 0 18px;font-family:${FONT};font-size:34px;line-height:40px;font-weight:800;color:${C.gold};">${esc(m.highlight)}</p>` : '';

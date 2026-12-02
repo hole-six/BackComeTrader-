@@ -22,11 +22,11 @@ $SSH "[ -f $ROOT/releases/$REL/index.html ] || printf '%s' '<!doctype html><meta
 
 if [ "${1:-}" = "--nginx" ]; then
   echo "→ installing nginx site"
-  $SSH "cat > /etc/nginx/sites-available/trade.wavestore.id.vn" < deploy/nginx-trade.wavestore.id.vn.conf
-  $SSH "ln -sfn /etc/nginx/sites-available/trade.wavestore.id.vn /etc/nginx/sites-enabled/trade.wavestore.id.vn"
+  $SSH "cat > /etc/nginx/sites-available/backcomtrader.vn" < deploy/nginx-backcomtrader.vn.conf
+  $SSH "ln -sfn /etc/nginx/sites-available/backcomtrader.vn /etc/nginx/sites-enabled/backcomtrader.vn"
 fi
 
 echo "→ switching release + reloading nginx"
 $SSH "ln -sfn $ROOT/releases/$REL $ROOT/current && chown -R deploy:www-data $ROOT/releases/$REL && chmod -R u+rwX,g+rX,o+rX $ROOT/releases/$REL && nginx -t && systemctl reload nginx"
 $SSH "cd $ROOT/releases && ls -1t | tail -n +4 | xargs -r rm -rf"
-echo "✓ deployed $REL → https://trade.wavestore.id.vn"
+echo "✓ deployed $REL → https://backcomtrader.vn"

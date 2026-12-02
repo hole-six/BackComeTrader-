@@ -16,7 +16,7 @@
 
 import { BRAND, brandText, brandTitle } from '../config/brand.mjs';
 
-export const ORIGIN = 'https://backcom.io';
+export const ORIGIN = 'https://backcomtrader.vn';
 export const LANGS = ['vi', 'en'];
 export const X_DEFAULT_LANG = 'en'; // backcom.io: "/" 301 -> /en, and every page's x-default points at the EN URL
 export const HTML_LANG = { vi: 'vi-VN', en: 'en' }; // must match <html lang> printed by renderPage
@@ -36,7 +36,7 @@ export const ENTITY = {
   url: ORIGIN,
   // >=112x112, square. Swap for a 1024px tile when T0 ships one (live site: /brand/kit/backcomio-icon-tile-dark.png 1024x1024).
   logo: { url: `${ORIGIN}/assets/img/brand/icon-512.png`, width: 512, height: 512 },
-  email: 'support@backcom.io',
+  email: 'backcomtrader.vn@gmail.com',
   twitter: '@backcom_io',
   sameAs: [
     'https://www.facebook.com/backcom.io',

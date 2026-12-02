@@ -22,7 +22,7 @@ function staticData(lang, name) {
   return jsonCache.get(k);
 }
 // /{lang}/go/* chat redirects (static redirect pages; 302 on the future server). EN has no Zalo in the support FAB.
-export const GO_TARGETS = { telegram: 'https://t.me/backcomtradervn', zalo: 'https://zalo.me/0358360365', whatsapp: 'https://wa.me/backcomio' };
+export const GO_TARGETS = { telegram: 'https://t.me/backcomtradervn', zalo: 'https://zalo.me/0826016666', whatsapp: 'https://wa.me/backcomio' };
 // Thank-you page after a successful consult submission (signupThanksPath in the source).
 export const THANKS = { vi: '/vi/dang-ky-hoan-phi-giao-dich-thanh-cong', en: '/en/rebate-signup-success' };
 // Short risk-warning page linked from the risk bar (noindex on the source).

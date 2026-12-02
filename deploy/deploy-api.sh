@@ -22,7 +22,7 @@ KEY="${DEPLOY_KEY:-$HOME/.ssh/backcomtrader_deploy}"
 SSH_OPTS=(-i "$KEY" -o BatchMode=yes -o ConnectTimeout=20)
 NODE_VERSION="${NODE_VERSION:-v24.15.0}"
 API_DIR=/var/www/backcomtrader/api
-SITE_CONF="${SITE_CONF:-/etc/nginx/sites-available/trade.wavestore.id.vn}"
+SITE_CONF="${SITE_CONF:-/etc/nginx/sites-available/backcomtrader.vn}"
 DO_NGINX=1
 for a in "$@"; do
   case "$a" in
@@ -89,7 +89,7 @@ if [ ! -f /etc/backcomtrader/api.env ]; then
   echo "   WARNING: /etc/backcomtrader/api.env is missing. The API starts in degraded mode (random session secret,"
   echo "   no Google, no mail). Write it with: sudo /opt/node24/bin/node /var/www/backcomtrader/api/setup.mjs"
   install -m 600 -o root -g root /dev/null /etc/backcomtrader/api.env
-  printf 'PORT=4700\nAPP_ORIGIN=https://trade.wavestore.id.vn\nDB_PATH=/var/lib/backcomtrader/app.db\n' > /etc/backcomtrader/api.env
+  printf 'PORT=4700\nAPP_ORIGIN=https://backcomtrader.vn\nDB_PATH=/var/lib/backcomtrader/app.db\n' > /etc/backcomtrader/api.env
 fi
 chown root:root /etc/backcomtrader/api.env && chmod 600 /etc/backcomtrader/api.env
 systemctl daemon-reload
@@ -137,11 +137,11 @@ else
 fi
 rm -f /tmp/bct-nginx-api.snippet.conf
 REMOTE
-  echo "   public check: $(curl -fsS https://trade.wavestore.id.vn/api/health 2>/dev/null || echo 'not reachable yet')"
+  echo "   public check: $(curl -fsS https://backcomtrader.vn/api/health 2>/dev/null || echo 'not reachable yet')"
 else
   echo "→ [5/5] nginx step skipped (--no-nginx)"
 fi
 
 echo "✓ API deployed. Next (owner): sudo /opt/node24/bin/node $API_DIR/setup.mjs, then sudo systemctl restart backcomtrader-api"
-echo "  Note: bash deploy/deploy.sh --nginx re-installs deploy/nginx-trade.wavestore.id.vn.conf; keep that file's /api/ block in"
+echo "  Note: bash deploy/deploy.sh --nginx re-installs deploy/nginx-backcomtrader.vn.conf; keep that file's /api/ block in"
 echo "  sync with deploy/nginx-api.snippet.conf, or re-run this script afterwards, or the 501 stub comes back."

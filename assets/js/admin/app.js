@@ -215,8 +215,11 @@ async function guard() {
     if (msg) msg.innerHTML = `${esc(L('Không kiểm tra được quyền admin.', 'Could not check admin access.'))} <button type="button" class="ad-link" onclick="location.reload()">${esc(L('Thử lại', 'Retry'))}</button>`;
     return null;
   }
-  const user = r.data.user || r.data;
-  if (user.role !== 'admin' && user.role !== 'editor') {
+  const user = { ...(r.data.user || r.data) };
+  const me = await api.get('/api/admin/me');
+  if (me.ok && me.data) { user.role = me.data.role || user.role; user.is_root = !!me.data.root; user.permissions = me.data.permissions || []; }
+  else if (me.status === 403) user.role = user.role === 'admin' ? 'user' : user.role;
+  if (!['admin', 'staff', 'editor'].includes(user.role)) {
     if (msg) msg.textContent = L('Tài khoản không có quyền admin — đang chuyển về App…', 'This account has no admin access — redirecting to the app…');
     location.replace(appHref('/dashboard'));
     return null;

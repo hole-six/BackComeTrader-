@@ -82,6 +82,20 @@
   - The API runs on its own Node 24 at /opt/node24, because the VPS system Node 18 belongs to other sites.
   - Every credential only the owner can obtain is listed with step-by-step instructions in docs/KEYS.md.
 
+- **Main domain (owner, 2026-12-02): https://backcomtrader.vn.**
+  - www.backcomtrader.vn and trade.wavestore.id.vn redirect 301 to it.
+  - ORIGIN in src/lib/seo.mjs, BRAND.domain, canonicals, sitemaps, the backend APP_ORIGIN, the Google OAuth origins
+    and redirect URI, and CI SITE_URL all use backcomtrader.vn.
+  - backcom.io stays the legacy source site.
+- **Chart hub bottom bar (owner, 2026-12-02):** the bottom tab bar on /tools/chart must match app.turtletrading.vn's
+  layout. It is a full-width bar under the chart: Chart · Signal · Market Structure · Phân tích · News · Training ·
+  Quant · "··· Khác" (popover: BĐS, Wiki, Blog, Bật thông báo, Cài đặt).
+  - Tabs: evenly spaced, icon + label; the active tab has a filled pill and an accent top line.
+  - It is restyled to BackComTrader gold, and is prettier, not different.
+  - It must work on every device: desktop shows full labels; tablet compacts the spacing; mobile becomes a
+    bottom-anchored bar that scrolls horizontally (or shows icons over short labels) with safe-area insets and
+    44px touch targets.
+
 ## Deferred
 - **Domain and deployment:** the user will buy the domain and set up hosting later. Do not deploy yet.
 - **Subdomain for the AI comparison hub:** the name is still open (candidates: compare., ai., hoi.). Content is built

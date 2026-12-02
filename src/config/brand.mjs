@@ -25,11 +25,11 @@ export const BRAND = Object.freeze({
   short: 'BackComTrader',         // app name (manifest short_name, application-name)
   legacyName: 'Backcom.io',       // previous visible name (schema.org alternateName, search continuity)
   legacyNames: Object.freeze(['Backcom.io']),
-  domain: 'backcom.io',           // unchanged until the new domain is bought
-  url: 'https://backcom.io',
-  origin: 'https://backcom.io',
-  email: 'support@backcom.io',
-  partnerEmail: 'support@backcom.io', // the source has no separate partner mailbox; partner requests go to support
+  domain: 'backcomtrader.vn',     // main domain since 2026-12-02 (backcom.io = legacy source site)
+  url: 'https://backcomtrader.vn',
+  origin: 'https://backcomtrader.vn',
+  email: 'backcomtrader.vn@gmail.com',
+  partnerEmail: 'backcomtrader.vn@gmail.com', // partner requests go to support
   // Partner / referral codes and handles stay exactly as registered with the brokers and networks.
   referralCode: 'backcomio',
   partnerCodes: Object.freeze({ default: 'backcom', alt: 'backcomio' }),
@@ -51,7 +51,7 @@ export default BRAND;
 
 // ---------------------------------------------------------------------------------------------------------------
 // Legacy token: "Backcom.io" / "BackCom.io" / "BACKCOM.IO" / "Backcom" / "BackCom" as a word.
-// Not matched: lower-case domain/code forms (backcom.io, backcom, backcomio), e-mails (support@backcom.io), URLs and
+// Not matched: lower-case domain/code forms (backcom.io, backcom, backcomio), e-mails, URLs and
 // paths (…/Backcom…, Backcom.io/vi), handles and compound names (TM_Backcom, BackcomGlobal, @Backcom…), file names
 // (backcom-icon.svg), all-caps BACKCOM (a print on the mascot's tee, promo stamps) and BackComTrader itself.
 export const LEGACY_RE = /(?<![\w@./:#-])(?:Backcom\.io|BackCom\.io|BACKCOM\.IO|Back[cC]om)(?![\w@/-]|\.\w)/g;
@@ -157,7 +157,16 @@ function peekAfter(html, p) {
 }
 
 export function brandHtml(html) {
-  if (!html || !HAS_LEGACY.test(html)) return html;
+  if (!html) return html;
+  // Contact details from the legacy site are retained in imported static copy.
+  // Normalize them at render time so every public page uses the active support channels.
+  html = String(html)
+    .replaceAll('support@backcom.io', BRAND.email)
+    .replaceAll('support%40backcom.io', 'backcomtrader.vn%40gmail.com')
+    .replaceAll('https://zalo.me/0358360365', 'https://zalo.me/0826016666')
+    .replaceAll('0358.360.365', '0826016666')
+    .replaceAll('0358360365', '0826016666');
+  if (!HAS_LEGACY.test(html)) return html;
   let out = '';
   let i = 0;
   let prev = ''; // visible inline text emitted since the last block boundary (the "before" context)

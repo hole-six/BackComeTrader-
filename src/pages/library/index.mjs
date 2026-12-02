@@ -360,9 +360,9 @@ function contactPage(ctx, M) {
   <p>${esc(t.hub.contactLead)}</p>
   <ul class="lib-contact">
     <li><strong>Telegram:</strong> <a href="https://t.me/backcomtradervn" rel="noopener" target="_blank">t.me/backcomtradervn</a></li>
-    <li><strong>Zalo:</strong> <a href="https://zalo.me/0358360365" rel="noopener" target="_blank">zalo.me/0358360365</a></li>
+    <li><strong>Zalo:</strong> <a href="https://zalo.me/0826016666" rel="noopener" target="_blank">zalo.me/0826016666</a></li>
     <li><strong>WhatsApp:</strong> <a href="https://wa.me/backcomio" rel="noopener" target="_blank">wa.me/backcomio</a></li>
-    <li><strong>Email:</strong> <a href="mailto:support@backcom.io">support@backcom.io</a></li>
+    <li><strong>Email:</strong> <a href="mailto:backcomtrader.vn@gmail.com">backcomtrader.vn@gmail.com</a></li>
   </ul>
   <p class="lib-muted">${esc(t.hub.contactNote)}</p>
 </div>`;

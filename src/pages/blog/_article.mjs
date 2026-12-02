@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url';
 
 export default async () => [];
 
-const ORIGIN = 'https://backcom.io';
+const ORIGIN = 'https://backcomtrader.vn';
 
 // ---------------------------------------------------------------- TOC
 function tocTree(toc) {

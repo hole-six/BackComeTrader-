@@ -35,8 +35,8 @@ export function renderPage(o) {
     css = [], js = [], bodyClass = '', chrome = 'full', alternates = {}, head = '',
   } = o;
   const alt = Object.entries(alternates)
-    .map(([l, href]) => `<link rel="alternate" hreflang="${l}" href="https://backcom.io${href}">`).join('\n');
-  const xdef = alternates.en ? `\n<link rel="alternate" hreflang="x-default" href="https://backcom.io${alternates.en}">` : '';
+    .map(([l, href]) => `<link rel="alternate" hreflang="${l}" href="https://backcomtrader.vn${href}">`).join('\n');
+  const xdef = alternates.en ? `\n<link rel="alternate" hreflang="x-default" href="https://backcomtrader.vn${alternates.en}">` : '';
   const hasOg = /property="og:image"/.test(head);
   // Brand wording rule (src/config/brand.mjs): "Backcom.io"/products -> BackComTrader, the generic word "Backcom" stays;
   // URLs, e-mails, codes, handles and channel names untouched. One site suffix in the title.
@@ -51,11 +51,11 @@ export function renderPage(o) {
 <meta name="theme-color" content="${BRAND.themeColor.dark}">
 <meta name="application-name" content="${BRAND.short}">
 <meta name="apple-mobile-web-app-title" content="${BRAND.short}">
-<link rel="canonical" href="https://backcom.io${url}">
+<link rel="canonical" href="https://backcomtrader.vn${url}">
 ${alt}${xdef}
 <meta property="og:title" content="${esc(T)}">
 <meta property="og:description" content="${esc(D)}">
-<meta property="og:url" content="https://backcom.io${url}">
+<meta property="og:url" content="https://backcomtrader.vn${url}">
 <meta property="og:site_name" content="${BRAND.name}">
 <meta property="og:locale" content="${lang === 'vi' ? 'vi_VN' : 'en_US'}">
 ${hasOg ? '' : `<meta property="og:image" content="${OG[lang] || OG.vi}">\n<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n`}<meta name="twitter:card" content="summary_large_image">

@@ -13,7 +13,7 @@ Nhãn trạng thái (giống `.env.example`):
   Điền sớm cũng không sao.
 - **[BUILD]**: giá trị công khai dùng khi build site tĩnh (GitHub Actions repository *Variable*), API không đọc.
 
-Site production: `https://trade.wavestore.id.vn`, VPS `14.225.255.110`. API chạy bằng Node 24 riêng tại
+Site production: `https://backcomtrader.vn`, VPS `14.225.255.110`. API chạy bằng Node 24 riêng tại
 `/opt/node24/bin/node`. **Không bao giờ dùng lệnh `node` của hệ thống trên VPS** (đó là Node 18 của các site khác).
 
 ---
@@ -95,9 +95,9 @@ thì route trả `503 google_not_configured`, đăng nhập e-mail/mật khẩu 
    - App name: `BackComTrader`; User support email: e-mail của bạn.
    - Audience: **External**; Contact email: e-mail của bạn → đồng ý chính sách → **Create**.
 3. **Branding** (https://console.cloud.google.com/auth/branding):
-   - App home page: `https://trade.wavestore.id.vn/vi`
-   - Privacy policy: `https://trade.wavestore.id.vn/vi/privacy-policy`
-   - Terms of service: `https://trade.wavestore.id.vn/vi/term-of-service`
+   - App home page: `https://backcomtrader.vn/vi`
+   - Privacy policy: `https://backcomtrader.vn/vi/privacy-policy`
+   - Terms of service: `https://backcomtrader.vn/vi/term-of-service`
    - Authorized domains: `wavestore.id.vn` → Save.
    - Logo: không bắt buộc; tải logo lên sẽ kích hoạt xác minh thương hiệu của Google (mất vài ngày). Bỏ qua nếu muốn chạy
      ngay.
@@ -110,17 +110,17 @@ thì route trả `503 google_not_configured`, đăng nhập e-mail/mật khẩu 
    Credentials → Create credentials → OAuth client ID):
    - Application type: **Web application**; Name: `BackComTrader web`.
    - **Authorized JavaScript origins:**
-     - `https://trade.wavestore.id.vn`
+     - `https://backcomtrader.vn`
      - `http://localhost:4700` (tuỳ chọn, cho máy dev)
    - **Authorized redirect URIs** (phải khớp tuyệt đối: scheme, host, port, path, không có `/` cuối):
-     - `https://trade.wavestore.id.vn/api/auth/google/callback`
+     - `https://backcomtrader.vn/api/auth/google/callback`
      - `http://localhost:4700/api/auth/google/callback` (tuỳ chọn, dev)
    - **Create**.
 7. Sao chép **Client ID** (đuôi `.apps.googleusercontent.com`) và **Client secret** (bắt đầu `GOCSPX-`). Console mới chỉ
    hiện secret **một lần**: bấm Download JSON và cất ở nơi an toàn (trình quản lý mật khẩu), không để trong repo.
 
 **Biến:** `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` (SECRET), `GOOGLE_REDIRECT_URI`
-(= `https://trade.wavestore.id.vn/api/auth/google/callback`; setup.mjs tự đặt theo `APP_ORIGIN`).
+(= `https://backcomtrader.vn/api/auth/google/callback`; setup.mjs tự đặt theo `APP_ORIGIN`).
 
 **Dán:** `sudo /opt/node24/bin/node /var/www/backcomtrader/api/setup.mjs` → nhập Client ID, rồi Client secret (ô che `*`).
 
@@ -128,7 +128,7 @@ thì route trả `503 google_not_configured`, đăng nhập e-mail/mật khẩu 
 
 **Kiểm tra:**
 - `curl -s http://127.0.0.1:4700/api/health` → trường google = `configured`.
-- Mở `https://trade.wavestore.id.vn/api/auth/google?next=/app/dashboard` → hiện màn chọn tài khoản Google → quay về
+- Mở `https://backcomtrader.vn/api/auth/google?next=/app/dashboard` → hiện màn chọn tài khoản Google → quay về
   /app đã đăng nhập.
 - Lỗi `redirect_uri_mismatch`: redirect URI trong client khác `GOOGLE_REDIRECT_URI` (thừa `/`, sai http/https).
   Lỗi `access_denied`/"app chưa được xác minh": app còn ở Testing và tài khoản chưa là test user → Publish app.
@@ -141,7 +141,7 @@ domain mới, chạy lại setup.mjs với `APP_ORIGIN` mới.
 Admin của app.backcom.io lưu video duyệt ví trên Google Drive. Nếu bật: trong cùng project, **APIs & Services → Library**
 → bật **Google Drive API**; Data access thêm scope `.../auth/drive.file` (scope này không cần duyệt bảo mật nặng); tạo
 một client **Web application** thứ hai tên `BackComTrader drive` với redirect URI
-`https://trade.wavestore.id.vn/api/admin/integrations/gdrive/callback`. Biến: `GDRIVE_CLIENT_ID`, `GDRIVE_CLIENT_SECRET`.
+`https://backcomtrader.vn/api/admin/integrations/gdrive/callback`. Biến: `GDRIVE_CLIENT_ID`, `GDRIVE_CLIENT_SECRET`.
 Để trống thì video lưu trên server. Đường dẫn callback chính xác sẽ được xác nhận khi tính năng ra mắt.
 
 ---
@@ -190,13 +190,13 @@ nhà cung cấp VPS chặn cổng ra 465 → mở ticket nhờ mở cổng SMTP 
 **Mở khoá:** captcha chống bot cho `POST /api/account-check` (công cụ kiểm tra tài khoản, action `account_check`),
 `POST /api/reviews` (form đánh giá sàn) và tạo nhóm sync của chart. Hiện công cụ kiểm tra tài khoản đang gắn cứng site
 key của backcom.io (`assets/js/pages/tools-account.js`), key đó chỉ chạy trên backcom.io, nên trên
-trade.wavestore.id.vn cần key riêng.
+backcomtrader.vn cần key riêng.
 
 **Không cần chuyển DNS sang Cloudflare để dùng Turnstile.** Chỉ cần một tài khoản Cloudflare miễn phí.
 
 1. Đăng ký/đăng nhập https://dash.cloudflare.com/sign-up.
 2. Menu trái → **Turnstile** (https://dash.cloudflare.com/?to=/:account/turnstile) → **Add widget**.
-3. Widget name: `BackComTrader`. **Hostname management** → Add hostnames: `trade.wavestore.id.vn` (thêm `localhost` nếu
+3. Widget name: `BackComTrader`. **Hostname management** → Add hostnames: `backcomtrader.vn` (thêm `localhost` nếu
    muốn thử ở máy dev; sau này thêm tên miền mới).
 4. Widget mode: **Managed**. Pre-clearance: **No**. → **Create**.
 5. Sao chép **Site Key** (công khai, bắt đầu `0x4AAAA...`) và **Secret Key** (bí mật).
@@ -241,7 +241,7 @@ wavestore.id.vn còn phục vụ các site khác**, đổi nameserver ảnh hư�
    Cloudflare>; real_ip_header CF-Connecting-IP;` để `X-Real-IP` gửi cho API là IP thật, nếu không giới hạn tốc độ và
    log IP sẽ sai. Báo dev làm bước này trước khi bật mây cam.
 
-Kiểm tra: `dig +short trade.wavestore.id.vn` (mây xám ra 14.225.255.110; mây cam ra IP Cloudflare), site và các site
+Kiểm tra: `dig +short backcomtrader.vn` (mây xám ra 14.225.255.110; mây cam ra IP Cloudflare), site và các site
 khác vẫn mở bình thường.
 
 ---
@@ -259,7 +259,7 @@ profile, deep link `t.me/<bot>?start=...`, Telegram Login Widget).
    `backcomtradervn_bot` nếu đã bị lấy).
 3. BotFather trả token dạng `123456789:AAH...`. **Ai có token là điều khiển được bot.**
 4. Thiết lập thêm (trong BotFather):
-   - `/setdomain` → chọn bot → `trade.wavestore.id.vn` (cần cho Telegram Login Widget).
+   - `/setdomain` → chọn bot → `backcomtrader.vn` (cần cho Telegram Login Widget).
    - `/setprivacy` → **Enable** (bot chỉ đọc lệnh trong nhóm, không đọc mọi tin nhắn).
    - `/setjoingroups` → **Disable** sau khi đã thêm bot vào nhóm vận hành (người lạ không kéo bot vào nhóm khác được).
    - `/setdescription`, `/setuserpic`: tuỳ chọn.
@@ -296,14 +296,14 @@ profile, deep link `t.me/<bot>?start=...`, Telegram Login Widget).
 
 ### 4.4 Webhook
 
-- URL: `https://trade.wavestore.id.vn/api/telegram/webhook`
+- URL: `https://backcomtrader.vn/api/telegram/webhook`
 - Header bí mật: Telegram gửi `X-Telegram-Bot-Api-Secret-Token` = `TELEGRAM_WEBHOOK_SECRET` trong mỗi lần gọi. Sinh:
   `/opt/node24/bin/node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"`.
 - Khi tính năng Telegram ra mắt, server sẽ tự đăng ký webhook. Nếu cần đăng ký tay (sau khi route đã chạy):
 
   ```bash
   read -rs -p 'Webhook secret: ' W; echo
-  curl -s "https://api.telegram.org/bot$T/setWebhook" -d url=https://trade.wavestore.id.vn/api/telegram/webhook \
+  curl -s "https://api.telegram.org/bot$T/setWebhook" -d url=https://backcomtrader.vn/api/telegram/webhook \
        -d secret_token="$W" -d drop_pending_updates=true; echo; unset W
   curl -s "https://api.telegram.org/bot$T/getWebhookInfo"; echo; unset T
   ```
@@ -462,12 +462,12 @@ báo mỗi lần chi, kiểm tra đối soát hằng tuần.
 **GA4** (Google Analytics 4):
 1. https://analytics.google.com/ → **Admin** (bánh răng) → **Create → Property** → tên `BackComTrader`, múi giờ Việt
    Nam, tiền tệ USD → Business details → Create.
-2. **Data streams → Add stream → Web** → URL `https://trade.wavestore.id.vn`, tên `BackComTrader web` → Create.
+2. **Data streams → Add stream → Web** → URL `https://backcomtrader.vn`, tên `BackComTrader web` → Create.
 3. Sao chép **Measurement ID** `G-XXXXXXXXXX`.
 
 **Meta Pixel:**
 1. https://business.facebook.com/events_manager → **Connect data sources → Web** → đặt tên `BackComTrader` →
-   Create → (website `https://trade.wavestore.id.vn`) → chọn cài thủ công.
+   Create → (website `https://backcomtrader.vn`) → chọn cài thủ công.
 2. Sao chép **Pixel ID** (dãy số 15–16 chữ số).
 
 **Biến:** `GA4_MEASUREMENT_ID`, `META_PIXEL_ID`. Đây là giá trị **công khai**: đặt ở GitHub → repo → Settings → Secrets
@@ -511,7 +511,7 @@ build vẫn chạy, bước deploy bị bỏ qua (thông báo "VPS_SSH_KEY secre
    Name `VPS_SSH_KEY`, Secret = **toàn bộ** nội dung file `~/.ssh/backcomtrader_deploy` (khoá riêng), gồm cả dòng
    `-----BEGIN OPENSSH PRIVATE KEY-----` và `-----END OPENSSH PRIVATE KEY-----`.
 5. Tuỳ chọn, tab Variables: `VPS_HOST` (mặc định `14.225.255.110`), `SITE_URL` (mặc định
-   `https://trade.wavestore.id.vn`).
+   `https://backcomtrader.vn`).
 6. Xoá bản khoá riêng trên máy nếu không cần nữa (hoặc cất vào trình quản lý mật khẩu).
 
 **Chi phí:** miễn phí (repo private có 2.000 phút Actions/tháng).
@@ -548,7 +548,7 @@ Status tags (same as `.env.example`):
   filling it early is harmless.
 - **[BUILD]**: public value used when building the static site (GitHub Actions repository *variable*); not read by the API.
 
-Production: `https://trade.wavestore.id.vn`, VPS `14.225.255.110`. The API runs on its own Node 24 at
+Production: `https://backcomtrader.vn`, VPS `14.225.255.110`. The API runs on its own Node 24 at
 `/opt/node24/bin/node`. **Never use the system `node` on the VPS** (that is Node 18 for other sites).
 
 ## Summary
@@ -623,9 +623,9 @@ route answers `503 google_not_configured`; e-mail/password login still works.
    - App name `BackComTrader`; User support email: yours.
    - Audience **External**; Contact email: yours → accept the policy → **Create**.
 3. **Branding** (https://console.cloud.google.com/auth/branding):
-   - App home page `https://trade.wavestore.id.vn/vi`
-   - Privacy policy `https://trade.wavestore.id.vn/vi/privacy-policy`
-   - Terms of service `https://trade.wavestore.id.vn/vi/term-of-service`
+   - App home page `https://backcomtrader.vn/vi`
+   - Privacy policy `https://backcomtrader.vn/vi/privacy-policy`
+   - Terms of service `https://backcomtrader.vn/vi/term-of-service`
    - Authorized domains: `wavestore.id.vn` → Save.
    - A logo is optional and triggers Google's brand verification (days). Skip it to go live immediately.
 4. **Data access** (https://console.cloud.google.com/auth/scopes) → Add or remove scopes: `openid`,
@@ -635,16 +635,16 @@ route answers `503 google_not_configured`; e-mail/password login still works.
 6. **Clients** (https://console.cloud.google.com/auth/clients) → **Create client** (old UI: APIs & Services → Credentials
    → Create credentials → OAuth client ID):
    - Application type **Web application**; Name `BackComTrader web`.
-   - **Authorized JavaScript origins:** `https://trade.wavestore.id.vn`; optionally `http://localhost:4700` (dev).
+   - **Authorized JavaScript origins:** `https://backcomtrader.vn`; optionally `http://localhost:4700` (dev).
    - **Authorized redirect URIs** (exact match: scheme, host, port, path, no trailing slash):
-     `https://trade.wavestore.id.vn/api/auth/google/callback`; optionally
+     `https://backcomtrader.vn/api/auth/google/callback`; optionally
      `http://localhost:4700/api/auth/google/callback` (dev).
    - **Create**.
 7. Copy the **Client ID** (ends `.apps.googleusercontent.com`) and **Client secret** (starts `GOCSPX-`). The new console
    shows the secret **once**: download the JSON and keep it in a password manager, never in the repo.
 
 **Variables:** `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` (SECRET), `GOOGLE_REDIRECT_URI`
-(= `https://trade.wavestore.id.vn/api/auth/google/callback`; setup.mjs derives it from `APP_ORIGIN`).
+(= `https://backcomtrader.vn/api/auth/google/callback`; setup.mjs derives it from `APP_ORIGIN`).
 
 **Paste:** `sudo /opt/node24/bin/node /var/www/backcomtrader/api/setup.mjs` → Client ID, then the secret (masked).
 
@@ -652,7 +652,7 @@ route answers `503 google_not_configured`; e-mail/password login still works.
 
 **Verify:**
 - `curl -s http://127.0.0.1:4700/api/health` → google `configured`.
-- Open `https://trade.wavestore.id.vn/api/auth/google?next=/app/dashboard` → Google account chooser → back on /app,
+- Open `https://backcomtrader.vn/api/auth/google?next=/app/dashboard` → Google account chooser → back on /app,
   signed in.
 - `redirect_uri_mismatch`: the client's redirect URI differs from `GOOGLE_REDIRECT_URI` (trailing slash, http vs https).
   `access_denied` / "app not verified": app still in Testing and the account is not a test user → Publish app.
@@ -664,7 +664,7 @@ the authorized domain, re-run setup.mjs with the new `APP_ORIGIN`.
 
 app.backcom.io's admin stores wallet-review videos in Google Drive. To enable: same project, **APIs & Services →
 Library** → enable **Google Drive API**; Data access → add `.../auth/drive.file`; create a second **Web application**
-client `BackComTrader drive` with redirect URI `https://trade.wavestore.id.vn/api/admin/integrations/gdrive/callback`.
+client `BackComTrader drive` with redirect URI `https://backcomtrader.vn/api/admin/integrations/gdrive/callback`.
 Variables `GDRIVE_CLIENT_ID`, `GDRIVE_CLIENT_SECRET`. Empty → videos stay on the server. The exact callback path is
 confirmed when the feature ships.
 
@@ -711,14 +711,14 @@ VPS host blocks outbound 465 → ask the provider to open SMTP (or try `SMTP_POR
 
 **Unlocks:** anti-bot captcha for `POST /api/account-check` (account checker, action `account_check`),
 `POST /api/reviews` (broker review form) and chart sync group creation. The account checker currently hard-codes
-backcom.io's site key (`assets/js/pages/tools-account.js`), which works only on backcom.io, so trade.wavestore.id.vn
+backcom.io's site key (`assets/js/pages/tools-account.js`), which works only on backcom.io, so backcomtrader.vn
 needs its own key.
 
 **Turnstile does not require moving DNS to Cloudflare.** A free Cloudflare account is enough.
 
 1. Sign up / sign in: https://dash.cloudflare.com/sign-up.
 2. Left menu → **Turnstile** (https://dash.cloudflare.com/?to=/:account/turnstile) → **Add widget**.
-3. Widget name `BackComTrader`. **Hostname management** → add `trade.wavestore.id.vn` (plus `localhost` for dev; add the
+3. Widget name `BackComTrader`. **Hostname management** → add `backcomtrader.vn` (plus `localhost` for dev; add the
    new domain later).
 4. Widget mode **Managed**; Pre-clearance **No** → **Create**.
 5. Copy the **Site Key** (public, starts `0x4AAAA...`) and the **Secret Key** (secret).
@@ -761,7 +761,7 @@ other sites**; changing nameservers affects all of them, and one wrong record ta
    real_ip_header CF-Connecting-IP;` so the `X-Real-IP` sent to the API is the real visitor, otherwise rate limits and
    IP logs break. Ask the developer to do this before turning the orange cloud on.
 
-Verify: `dig +short trade.wavestore.id.vn` (grey → 14.225.255.110; orange → Cloudflare IPs); this site and the other
+Verify: `dig +short backcomtrader.vn` (grey → 14.225.255.110; orange → Cloudflare IPs); this site and the other
 sites still load.
 
 ## 4. Telegram bot [PLANNED]
@@ -777,7 +777,7 @@ ops group; posts to the brand channel https://t.me/backcomtradervn; user Telegra
    `backcomtradervn_bot` if taken).
 3. BotFather replies with a token like `123456789:AAH...`. **Whoever has the token controls the bot.**
 4. In BotFather:
-   - `/setdomain` → the bot → `trade.wavestore.id.vn` (required for the Login Widget).
+   - `/setdomain` → the bot → `backcomtrader.vn` (required for the Login Widget).
    - `/setprivacy` → **Enable** (in groups the bot only sees commands).
    - `/setjoingroups` → **Disable** once the bot is in the ops group (strangers cannot add it elsewhere).
    - `/setdescription`, `/setuserpic`: optional.
@@ -813,14 +813,14 @@ ops group; posts to the brand channel https://t.me/backcomtradervn; user Telegra
 
 ### 4.4 Webhook
 
-- URL: `https://trade.wavestore.id.vn/api/telegram/webhook`
+- URL: `https://backcomtrader.vn/api/telegram/webhook`
 - Secret header: Telegram sends `X-Telegram-Bot-Api-Secret-Token` = `TELEGRAM_WEBHOOK_SECRET` on every call. Generate:
   `/opt/node24/bin/node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"`.
 - When the Telegram feature ships the server registers the webhook itself. To register by hand (once the route runs):
 
   ```bash
   read -rs -p 'Webhook secret: ' W; echo
-  curl -s "https://api.telegram.org/bot$T/setWebhook" -d url=https://trade.wavestore.id.vn/api/telegram/webhook \
+  curl -s "https://api.telegram.org/bot$T/setWebhook" -d url=https://backcomtrader.vn/api/telegram/webhook \
        -d secret_token="$W" -d drop_pending_updates=true; echo; unset W
   curl -s "https://api.telegram.org/bot$T/getWebhookInfo"; echo; unset T
   ```
@@ -976,12 +976,12 @@ exchange must refuse it.
 **GA4:**
 1. https://analytics.google.com/ → **Admin** (gear) → **Create → Property** → `BackComTrader`, Vietnam time zone, USD →
    Business details → Create.
-2. **Data streams → Add stream → Web** → URL `https://trade.wavestore.id.vn`, name `BackComTrader web` → Create.
+2. **Data streams → Add stream → Web** → URL `https://backcomtrader.vn`, name `BackComTrader web` → Create.
 3. Copy the **Measurement ID** `G-XXXXXXXXXX`.
 
 **Meta Pixel:**
 1. https://business.facebook.com/events_manager → **Connect data sources → Web** → name `BackComTrader` → Create →
-   (website `https://trade.wavestore.id.vn`) → install manually.
+   (website `https://backcomtrader.vn`) → install manually.
 2. Copy the **Pixel ID** (15–16 digits).
 
 **Variables:** `GA4_MEASUREMENT_ID`, `META_PIXEL_ID`. These are **public**: GitHub → repo → Settings → Secrets and
@@ -1022,7 +1022,7 @@ secret the build still runs and the deploy job is skipped ("VPS_SSH_KEY secret i
 4. GitHub → repo → **Settings → Secrets and variables → Actions → Secrets → New repository secret**: Name `VPS_SSH_KEY`,
    Secret = the **whole** content of `~/.ssh/backcomtrader_deploy` (the private key) including the
    `-----BEGIN OPENSSH PRIVATE KEY-----` and `-----END OPENSSH PRIVATE KEY-----` lines.
-5. Optional, Variables tab: `VPS_HOST` (default `14.225.255.110`), `SITE_URL` (default `https://trade.wavestore.id.vn`).
+5. Optional, Variables tab: `VPS_HOST` (default `14.225.255.110`), `SITE_URL` (default `https://backcomtrader.vn`).
 6. Delete the local private key if you no longer need it (or keep it in a password manager).
 
 **Cost:** free (private repos get 2,000 Actions minutes/month).

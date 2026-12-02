@@ -123,7 +123,7 @@ describe('rate limits', () => {
 
 describe('helpers', () => {
   test('safeNext only allows same-origin paths', () => {
-    const o = 'https://trade.wavestore.id.vn';
+    const o = 'https://backcomtrader.vn';
     assert.equal(safeNext('/app/dashboard?x=1#h', o), '/app/dashboard?x=1#h');
     for (const bad of ['//evil.com', 'https://evil.com/', '/\\evil', '', null, 'app', '/api/auth/me', '/\u0000x']) {
       assert.equal(safeNext(bad, o), '/app/dashboard', String(bad));
@@ -131,9 +131,9 @@ describe('helpers', () => {
   });
 
   test('checkOrigin / clientIp / parseCookies', () => {
-    const o = 'https://trade.wavestore.id.vn';
+    const o = 'https://backcomtrader.vn';
     assert.equal(checkOrigin({ headers: { origin: o } }, o), true);
-    assert.equal(checkOrigin({ headers: { origin: 'https://trade.wavestore.id.vn.evil.com' } }, o), false);
+    assert.equal(checkOrigin({ headers: { origin: 'https://backcomtrader.vn.evil.com' } }, o), false);
     assert.equal(checkOrigin({ headers: { referer: o + '/vi' } }, o), true);
     assert.equal(checkOrigin({ headers: {} }, o), false);
     assert.equal(clientIp({ socket: { remoteAddress: '127.0.0.1' }, headers: { 'x-real-ip': '1.2.3.4' } }), '1.2.3.4');
@@ -160,9 +160,9 @@ describe('helpers', () => {
     const text = Object.entries(vals).map(([k, v]) => `${k}=${quoteEnv(v)}`).join('\n') + '\n# comment\nexport E=1 # trailing\n';
     const parsed = parseEnv(text);
     assert.deepEqual(parsed, { ...vals, E: '1' });
-    const cfg = buildConfig({ APP_ORIGIN: 'https://trade.wavestore.id.vn/', SMTP_USER: 'x@gmail.com', SMTP_APP_PASSWORD: 'abcd efgh ijkl mnop', ADMIN_EMAILS: 'A@x.com, b@y.com' });
-    assert.equal(cfg.appOrigin, 'https://trade.wavestore.id.vn');
-    assert.equal(cfg.google.redirectUri, 'https://trade.wavestore.id.vn/api/auth/google/callback');
+    const cfg = buildConfig({ APP_ORIGIN: 'https://backcomtrader.vn/', SMTP_USER: 'x@gmail.com', SMTP_APP_PASSWORD: 'abcd efgh ijkl mnop', ADMIN_EMAILS: 'A@x.com, b@y.com' });
+    assert.equal(cfg.appOrigin, 'https://backcomtrader.vn');
+    assert.equal(cfg.google.redirectUri, 'https://backcomtrader.vn/api/auth/google/callback');
     assert.equal(cfg.smtp.pass, 'abcdefghijklmnop');
     assert.equal(cfg.smtp.secure, true);
     assert.equal(cfg.smtp.configured, true);

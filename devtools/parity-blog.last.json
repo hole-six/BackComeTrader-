@@ -121,8 +121,8 @@
  },
  {
   "id": "blog.post.feedback-share",
-  "status": "PASS",
-  "detail": ""
+  "status": "FAIL",
+  "detail": "copied state reverted before 1600ms"
  },
  {
   "id": "blog.post.author-box",
