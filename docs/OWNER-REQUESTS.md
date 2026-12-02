@@ -59,6 +59,10 @@ Status: ✅ done & live · 🔄 in progress (who) · ⏳ waiting on owner
 - /app and /admin text: app.backcom.io + old support email (app-v2 handles; CI scrub covers the shipped output)
 - Chart: on phones the Chart tab shows the chart own bottom bar above the hub bar; merge them (chart.js)
 - Nam Anh EA (ex-LamboEA) pages: the EA download links were removed with download.backcom.io; the owner must provide the EA files/links, or the download buttons stay hidden
+- Chart page: header dropdown menus pop open on hover right above the chart toolbar (owner complaint). They must open on click only in app chrome, close on outside click, Escape or chart interaction, and none may be open on load
+- ✅ Admin edits broker display data at /admin → Exchanges → gold eye (/admin/exchanges/display/:id): $/lot per account type, IB %, payout, partner code, signup + IB links, logo, order, highlight, live preview; site reads GET /api/public/brokers (live)
+- ✅ administrator account is admin on the server (role=admin, verified); app redirects admins to /admin after login (commit 9e25c4a)
+- ✅ Both admin accounts (administrator, backcomtrader.vn@gmail.com) always land on /admin after ANY sign-in, password or Google, from every login form (commit d6b9d1d + API redeploy)
 - ✅ Chart requires sign-in (nginx auth_request → 302 to login with callbackUrl, query kept; client gate panel; login returns to the chart, admins included)
 - ✅ Header shows the signed-in user (name/avatar) on every page; menu: Trang quản trị (admins), App, Biểu đồ, Trang chủ, Đăng xuất; app ↔ admin ↔ home links
 - ✅ Persistent login like Facebook: access token (~15 min) + rotating refresh token (365 days, reuse detection), remember-me default on, device list + sign out devices
