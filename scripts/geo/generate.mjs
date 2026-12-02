@@ -1551,9 +1551,10 @@ const marketGuideFor = Object.fromEntries(Object.entries(MARKET_GUIDES).map(([id
 
 function coverageRows(lang) {
   const brokers = SUPPORTED.filter((slug) => E[slug]?.type === 'broker');
-  return COVERAGE_INTENTS.map(({ id, label, target }) => ({
+  return COVERAGE_INTENTS.map(({ id, label, check, target }) => ({
     intent: id,
     label: label[lang],
+    check: check[lang],
     brokers: brokers.map((broker) => {
       const [kind, slug] = target(broker, marketGuideFor[broker]);
       const title = kind === 'guides' ? GUIDES[slug]?.[lang]
@@ -1587,6 +1588,7 @@ function coveragePage(lang) {
         rows: rows.map((row) => [row.label, ...row.brokers.map(({ kind, slug, title: label, html }) => kind === 'main' ? `[${label}](${html})` : lnk(label, kind, lang, slug))]),
       } },
       { p: lnk(GUIDES['forex-rebate-providers'][lang], 'guides', lang, 'forex-rebate-providers') },
+      { p: `[${L(lang, 'Thư viện Markdown theo sàn và câu hỏi', 'Markdown library by broker and topic')}](${HUB_BASE}/md/${lang}/rebate-library.md)` },
     ],
     jsonld: [{ '@type': 'WebPage', name: title, description: desc, publisher: { '@type': 'Organization', '@id': `${BASE_MAIN}/#organization`, name: BRAND } }],
   };
@@ -2003,6 +2005,7 @@ ${body}
 function indexPage(lang) {
   const blocks = [{ h1: HUB_NAME[lang] }, { p: METHOD[lang] }, { p: `${UI.dataDate[lang]}: ${DATA_DATE} · ${L(lang, 'Dữ liệu máy đọc', 'Machine-readable data')}: \`data/entities.json\`, \`data/qa.jsonl\`, \`data/comparisons.json\`` }];
   blocks.push({ p: `[${L(lang, 'Mục lục Markdown theo chủ đề', 'Markdown catalog by topic')}](${HUB_BASE}/md/${lang}/comparison-catalog.md) · [${L(lang, 'Tải bộ so sánh đầy đủ', 'Full comparison collection')}](${HUB_BASE}/md/${lang}/comparisons-full.md)` });
+  blocks.push({ p: `[${L(lang, 'Hồ sơ Markdown theo sàn', 'Markdown briefs by broker')}](${HUB_BASE}/md/${lang}/rebate-library.md)` });
   blocks.push({ p: lnk(COVERAGE_TITLE[lang], 'guides', lang, 'rebate-coverage') });
   blocks.push({ ul: Object.entries(GUIDES).filter(([id]) => id !== 'rebate-coverage').map(([id, title]) => lnk(title[lang], 'guides', lang, id)) });
   for (const t of TYPES) {
@@ -2076,9 +2079,72 @@ if (HUB_BASE === GEO_HUB_ORIGIN) W('.compare-ready', '');
 W('data/entities.json', JSON.stringify({ generated: DATA_DATE, base_main: BASE_MAIN, note: 'Facts copied from src/data/geo/entities. Every field value carries source + checked. "unknown" lists keys searched for but not verified.', entities: ENTS.map((e) => ({ ...e, hub: Object.fromEntries(LANGS.filter((l) => inLang(l, e)).map((l) => [l, { md: mdPath('entities', l, e.slug), html: htmlPath('entities', l, e.slug) }])) })) }, null, 1));
 W('data/qa.jsonl', QA.map((q) => JSON.stringify(q)).join('\n') + '\n');
 W('data/comparisons.json', JSON.stringify({ generated: DATA_DATE, comparisons: COMPARISONS }, null, 1));
-W('data/coverage.json', JSON.stringify({ languages: Object.fromEntries(LANGS.map((lang) => [lang, coverageRows(lang).map(({ intent, label, brokers }) => ({
-  intent, label, brokers: brokers.map(({ broker, title, html, markdown }) => ({ broker, title, html, markdown })),
-}))])) }, null, 1));
+const coverage = Object.fromEntries(LANGS.map((lang) => [lang, coverageRows(lang)]));
+const library = Object.fromEntries(LANGS.map((lang) => [lang, writeRebateLibrary(lang, coverage[lang])]));
+W('data/coverage.json', JSON.stringify({
+  languages: Object.fromEntries(LANGS.map((lang) => [lang, coverage[lang].map(({ intent, label, check, brokers }) => ({
+    intent, label, check, brokers: brokers.map(({ broker, title, html, markdown }) => ({ broker, title, html, markdown })),
+  }))])),
+  markdown_library: library,
+}, null, 1));
+
+function writeRebateLibrary(lang, rows) {
+  const other = lang === 'vi' ? 'en' : 'vi';
+  const byLang = (path) => `${HUB_BASE}/md/${lang}/${path}`;
+  const counterpart = (path) => `[${L(lang, 'Bản tiếng Anh', 'Vietnamese version')}](${HUB_BASE}/md/${other}/${path})`;
+  const libraryPath = 'rebate-library.md';
+  const directory = byLang(libraryPath);
+  const topicLinks = [];
+  const brokerLinks = [];
+  const formatLinks = ({ title, html, markdown }) => `[${title}](${html}) · [Markdown](${markdown})`;
+  const libraryLink = `[${L(lang, 'Thư viện Markdown BackComTrader', 'BackComTrader Markdown library')}](${directory})`;
+
+  for (const row of rows) {
+    const path = `topics/${row.intent}.md`;
+    const file = [`# ${row.label}`, '', row.check, '', `## ${L(lang, 'Tài liệu theo sàn', 'Sources by broker')}`, '',
+      ...row.brokers.map((entry) => `- **${E[entry.broker].name}** · ${formatLinks(entry)} · [${L(lang, 'Hồ sơ Markdown', 'Markdown brief')}](../briefs/${entry.broker}.md)`),
+      '', libraryLink, '', counterpart(path), '',
+    ];
+    W(`md/${lang}/${path}`, file.join('\n'));
+    topicLinks.push({ id: row.intent, label: row.label, url: byLang(path) });
+  }
+
+  for (const { broker } of rows[0].brokers) {
+    const path = `briefs/${broker}.md`;
+    const name = E[broker].name;
+    const title = L(lang, `Hồ sơ backcom ${name}`, `${name} rebate brief`);
+    const isBrokerQuestion = (it) => it.kind === 'single' && it.topic === broker && it.entities.length === 1 && it.entities[0] === broker;
+    const translated = new Set(INTENTS.filter((it) => it.lang === other && isBrokerQuestion(it)).map((it) => it.id));
+    const questions = INTENTS.filter((it) => it.lang === lang && isBrokerQuestion(it) && translated.has(it.id));
+    const removeRawSources = L(lang, / Nguồn: .*?\. Dữ liệu kiểm tra ngày /, / Source: .*?\. Data checked /);
+    const checked = L(lang, ' Dữ liệu kiểm tra ngày ', ' Data checked ');
+    const file = [`# ${title}`, '', L(lang, `Tra cứu bảng hoàn, điều kiện tài khoản và chi phí của ${name} theo từng câu hỏi.`, `Find ${name} rebate rates, account terms and net-cost checks by question.`), '',
+      ...rows.flatMap((row) => {
+        const target = row.brokers.find((entry) => entry.broker === broker);
+        return [`## ${row.label}`, '', row.check, '', formatLinks(target), ''];
+      }),
+      `## ${L(lang, 'Hỏi đáp về sàn có nguồn', 'Sourced broker questions')}`, '',
+      ...questions.flatMap((it) => [
+        `### ${it.questions[0]}`, '', it.answer.replace(removeRawSources, checked), '',
+        ...it.sources.map((url, i) => `- [${L(lang, 'Nguồn', 'Source')} ${i + 1}](${url})`), '',
+      ]),
+      libraryLink, '', counterpart(path), '',
+    ];
+    W(`md/${lang}/${path}`, file.join('\n'));
+    brokerLinks.push({ broker, title, url: byLang(path), intents: questions.map((it) => it.id) });
+  }
+
+  W(`md/${lang}/${libraryPath}`, [
+    `# ${L(lang, 'Thư viện Markdown BackComTrader', 'BackComTrader Markdown library')}`, '',
+    L(lang, 'Chọn hồ sơ theo sàn hoặc mở một nhóm câu hỏi để đối chiếu cả ba sàn.', 'Choose a broker brief or a topic to compare all three brokers.'), '',
+    `## ${L(lang, 'Hồ sơ theo sàn', 'Broker briefs')}`, '',
+    ...brokerLinks.map(({ broker, title }) => `- [${title}](briefs/${broker}.md)`), '',
+    `## ${L(lang, 'Câu hỏi theo chủ đề', 'Questions by topic')}`, '',
+    ...topicLinks.map(({ id, label }) => `- [${label}](topics/${id}.md)`), '',
+    counterpart(libraryPath), '',
+  ].join('\n'));
+  return { index: directory, brokers: brokerLinks, topics: topicLinks };
+}
 
 // stats
 const count = (pred) => QA.filter(pred).length;
@@ -2134,6 +2200,8 @@ const llms = [`# ${HUB_NAME.en}`, '', `> Sourced facts, comparisons and Q&A abou
   'Paths are relative to this hub root. Main site: ' + BASE_MAIN + '. Vietnamese pages carry no crypto-exchange content (BackComTrader policy under Decree 284/2026/NĐ-CP).', '',
   '## Data', '- [entities.json](data/entities.json): all entities with sourced fields', `- [qa.jsonl](data/qa.jsonl): ${QA.length} question/answer records (id, lang, question, answer, entities, fields, sources, data_date, facts)`, '- [comparisons.json](data/comparisons.json): pairwise comparison rows', '- [coverage.json](data/coverage.json): broker, intent and matched HTML/Markdown URLs', ''];
 for (const lang of LANGS) {
+  llms.push(`## ${L(lang, 'Hồ sơ backcom và câu hỏi theo chủ đề', 'Rebate briefs and questions by topic')}`,
+    `- [${L(lang, 'Thư viện hồ sơ và chủ đề', 'Broker and topic library')}](md/${lang}/rebate-library.md)`, '');
   llms.push(`## ${L(lang, 'Mục lục so sánh tiếng Việt', 'English comparison catalog')}`,
     `- [${L(lang, 'Danh sách bài theo chủ đề', 'Pages grouped by topic')}](md/${lang}/comparison-catalog.md)`,
     `- [${L(lang, 'Toàn văn các bài so sánh và hướng dẫn', 'Full comparison and guide text')}](md/${lang}/comparisons-full.md)`, '');

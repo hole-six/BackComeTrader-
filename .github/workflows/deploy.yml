@@ -172,7 +172,7 @@ jobs:
               page=$(curl -fsS --max-time 15 "$url") || FAIL=1
               grep -Fq "<link rel=\"canonical\" href=\"$url\">" <<< "$page" || FAIL=1
             done
-            for markdown in comparison-catalog comparisons-full; do
+            for markdown in comparison-catalog comparisons-full rebate-library; do
               curl -fsS --max-time 15 -o /dev/null "$GEO_URL/md/$lang/$markdown.md" || FAIL=1
             done
           done

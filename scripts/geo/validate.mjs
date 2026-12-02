@@ -162,6 +162,12 @@ for (const f of walk(join(AI, 'html')).filter((p) => p.endsWith('.html'))) {
     else descriptionsByText.set(description, r);
   }
   if (!/hreflang="x-default"/.test(s)) err(`${r}: no hreflang x-default`);
+  if (r.startsWith('html/vi/')) {
+    const en = r.replace(/^html\/vi\//, 'html/en/');
+    const enFile = join(AI, en);
+    if (!existsSync(enFile)) err(`${r}: no English counterpart`);
+    else if (!s.includes(`hreflang="en" href="${HUB_BASE}/${en}"`) || !readFileSync(enFile, 'utf8').includes(`hreflang="vi" href="${url}"`)) err(`${r}: missing reciprocal Vietnamese–English hreflang`);
+  }
   if (!/<main id="main">/.test(s)) err(`${r}: no <main id="main">`);
   for (const m of s.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) { try { JSON.parse(m[1]); } catch { err(`${r}: JSON-LD does not parse`); } }
   for (const m of s.matchAll(/(?:href|src)="([^"#]+)(?:#[^"]*)?"/g)) {
@@ -180,7 +186,7 @@ if (existsSync(sitemapFile)) {
 } else err('missing ai/sitemap.xml');
 const coverageFile = join(AI, 'data', 'coverage.json');
 if (existsSync(coverageFile)) {
-  const { languages } = JSON.parse(readFileSync(coverageFile, 'utf8'));
+  const { languages, markdown_library: library } = JSON.parse(readFileSync(coverageFile, 'utf8'));
   const coveredBrokers = SUPPORTED.filter((slug) => E[slug]?.type === 'broker');
   for (const lang of ['vi', 'en']) {
     const rows = languages?.[lang] ?? [];
@@ -199,6 +205,22 @@ if (existsSync(coverageFile)) {
         }
       }
     }
+    const collection = library?.[lang];
+    const expected = ['rebate-library.md', ...coveredBrokers.map((slug) => `briefs/${slug}.md`), ...COVERAGE_INTENTS.map(({ id }) => `topics/${id}.md`)];
+    const actual = collection ? [collection.index, ...collection.brokers.map(({ url }) => url), ...collection.topics.map(({ url }) => url)] : [];
+    if (actual.join() !== expected.map((path) => `${HUB_BASE}/md/${lang}/${path}`).join()) err(`coverage.json: incomplete Markdown library for ${lang}`);
+    const other = lang === 'vi' ? 'en' : 'vi';
+    for (const path of expected) {
+      const file = join(AI, 'md', lang, path);
+      const translated = `${HUB_BASE}/md/${other}/${path}`;
+      if (!existsSync(file)) err(`missing Markdown library file md/${lang}/${path}`);
+      else if (!readFileSync(file, 'utf8').includes(`(${translated})`)) err(`md/${lang}/${path}: missing counterpart link`);
+    }
+  }
+  for (const broker of coveredBrokers) {
+    const vi = library?.vi?.brokers.find((entry) => entry.broker === broker)?.intents ?? [];
+    const en = library?.en?.brokers.find((entry) => entry.broker === broker)?.intents ?? [];
+    if (!vi.length || [...vi].sort().join() !== [...en].sort().join() || new Set(vi).size !== vi.length) err(`coverage.json: missing or duplicate sourced Q&A pairs for ${broker}`);
   }
 } else err('missing ai/data/coverage.json');
 for (const f of walk(join(AI, 'md')).filter((p) => p.endsWith('.md')).concat([join(AI, 'index.md'), join(AI, 'llms.txt')])) {
