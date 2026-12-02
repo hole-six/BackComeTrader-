@@ -188,6 +188,24 @@ for (const f of walk(join(AI, 'md')).filter((p) => p.endsWith('.md')).concat([jo
   }
 }
 for (const f of ['data/entities.json', 'data/comparisons.json', 'llms.txt', 'llms-full.txt', 'index.md', 'html/sitemap.xml', 'html/robots.txt', 'html/assets/hub.css']) if (!existsSync(join(AI, f))) err(`missing ai/${f}`);
+for (const lang of ['vi', 'en']) {
+  const dir = join(AI, 'md', lang);
+  const catalog = join(dir, 'comparison-catalog.md');
+  const full = join(dir, 'comparisons-full.md');
+  if (!existsSync(catalog) || !existsSync(full)) { err(`md/${lang}: missing comparison catalog or collection`); continue; }
+  const catalogText = readFileSync(catalog, 'utf8');
+  const fullText = readFileSync(full, 'utf8');
+  for (const kind of ['compare', 'guides']) {
+    for (const file of walk(join(dir, kind)).filter((p) => p.endsWith('.md'))) {
+      const path = rel(file);
+      const htmlUrl = `${HUB_BASE}/${path.replace(/^md\//, 'html/').replace(/\.md$/, '.html')}`;
+      if (!catalogText.includes(`(${htmlUrl})`)) err(`${path}: missing HTML URL in comparison catalog`);
+      if (!fullText.includes(`Markdown: ${HUB_BASE}/${path}\n`)) err(`${path}: missing from full comparison collection`);
+    }
+  }
+  const notes = [...fullText.matchAll(/^\[\^([^\]]+)\]:/gm)].map((m) => m[1]);
+  if (notes.length !== new Set(notes).size) err(`md/${lang}/comparisons-full.md: duplicate footnote ids`);
+}
 const robots = existsSync(join(AI, 'html/robots.txt')) ? readFileSync(join(AI, 'html/robots.txt'), 'utf8') : '';
 for (const bot of ['GPTBot', 'ClaudeBot', 'PerplexityBot', 'Google-Extended', 'CCBot']) if (!new RegExp(`User-agent: ${bot}\\s+Allow: /`).test(robots)) err(`robots.txt does not allow ${bot}`);
 
