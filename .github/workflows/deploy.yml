@@ -106,12 +106,15 @@ jobs:
           mkdir -p ~/.ssh && chmod 700 ~/.ssh
           # normalise the pasted key: strip Windows CR and blank lines, ensure trailing newline
           printf '%s\n' "$VPS_SSH_KEY" | tr -d '\r' | sed -e '/^[[:space:]]*$/d' > ~/.ssh/deploy_key
+          # tolerate a paste of only the base64 body (missing BEGIN/END lines and/or line breaks): rebuild the PEM
+          if ! grep -q 'BEGIN OPENSSH PRIVATE KEY' ~/.ssh/deploy_key; then
+            BODY=$(tr -d ' \n\t' < ~/.ssh/deploy_key)
+            { echo '-----BEGIN OPENSSH PRIVATE KEY-----'; echo "$BODY" | fold -w 70; echo '-----END OPENSSH PRIVATE KEY-----'; } > ~/.ssh/deploy_key
+            echo "::notice::VPS_SSH_KEY had no BEGIN/END lines - rebuilt the key file from its body"
+          fi
           chmod 600 ~/.ssh/deploy_key
           printf '%s\n' "$KNOWN_HOST" > ~/.ssh/known_hosts
-          # shape diagnostics only (header/footer lines are not secret; the key body is never printed)
-          echo "::notice::key lines=$(wc -l < ~/.ssh/deploy_key) bytes=$(wc -c < ~/.ssh/deploy_key) first=[$(head -1 ~/.ssh/deploy_key | cut -c1-36)] last=[$(tail -1 ~/.ssh/deploy_key | cut -c1-36)]"
-          echo "first line: $(head -1 ~/.ssh/deploy_key | cut -c1-40)"
-          echo "last line:  $(tail -1 ~/.ssh/deploy_key | cut -c1-40)"
+          echo "::notice::key file lines=$(wc -l < ~/.ssh/deploy_key) bytes=$(wc -c < ~/.ssh/deploy_key) header=$(grep -c 'BEGIN OPENSSH' ~/.ssh/deploy_key)"
           echo "key fingerprint (expected SHA256:Hu7d7OJ3...ZWI):"
           ssh-keygen -lf ~/.ssh/deploy_key || { echo "::error::VPS_SSH_KEY is not a valid private key - paste the whole file including the BEGIN/END lines"; exit 1; }
           ssh -i ~/.ssh/deploy_key -o BatchMode=yes -o IdentitiesOnly=yes -o ConnectTimeout=20 "$VPS_USER@$VPS_HOST" 'echo "ssh-ok as $(whoami)"'
