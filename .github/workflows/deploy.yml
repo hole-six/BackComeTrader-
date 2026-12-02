@@ -67,6 +67,9 @@ jobs:
           grep -rlI 'wa\.me/backcomio' dist | xargs -r sed -i 's#wa\.me/backcomio#wa.me/qr/7RCHRXO2AWDYB1#g'
           # owner socials: FB / YouTube / TikTok are ours, the old X account is removed (docs/DECISIONS.md)
           grep -rlIE 'facebook.com/backcom|tiktok.com/@backcom.io|youtube.com/@backcom(io|global)|x.com/backcom_io|Website:</span>backcom.io' dist | xargs -r perl -0777 -i -p deploy/guards/socials.pl
+          # login / app links go to our /app, never app.backcom.io (docs/DECISIONS.md)
+          grep -rlI 'app.backcom.io' dist/en 2>/dev/null | xargs -r env APPBASE=/app perl -0777 -i -p deploy/guards/applinks.pl
+          grep -rlI 'app.backcom.io' dist | xargs -r env APPBASE=/vi/app perl -0777 -i -p deploy/guards/applinks.pl
           # owner email (docs/DECISIONS.md)
           grep -rlI 'support@backcom\.io' dist | xargs -r sed -i 's#support@backcom\.io#backcomtrader.vn@gmail.com#g'
           # owner Zalo / phone (docs/DECISIONS.md)
