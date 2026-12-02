@@ -35,7 +35,7 @@ Status: ✅ done & live · 🔄 in progress (who) · ⏳ waiting on owner
 
 ## Chart & library
 - ✅ Chart features parity with Turtle (logged-out + logged-in REA)
-- 🔄 Chart hub bottom tab bar like Turtle (Chart · Signal · Market Structure · Phân tích · News · Training · Quant · Khác), usable on every device. Finish Signal/Market Structure + Khác (Wiki, Cài đặt, Bật thông báo), then deploy (hub workflow)
+- ✅ Chart hub bottom tab bar like Turtle, all 8 tabs + Khác LIVE (commit 9985ee1, 88/88 live checks). Server data jobs for Phân tích (VN/US stocks), News feed, BĐS and option-chain GEX are still to build (backend)
 - ✅ Library reader + RSS
 
 ## Accounts, backend, ops
@@ -57,3 +57,4 @@ Status: ✅ done & live · 🔄 in progress (who) · ⏳ waiting on owner
 - static v3 community section labels: "Telegram" / "Mọi kênh" should read "Kênh chính thức" / "Official channels"
 - A few blog posts about hidden brokers still mention that broker code in meta or alt text
 - /app and /admin text: app.backcom.io + old support email (app-v2 handles; CI scrub covers the shipped output)
+- Chart: on phones the Chart tab shows the chart own bottom bar above the hub bar; merge them (chart.js)
