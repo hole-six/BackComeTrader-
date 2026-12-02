@@ -159,10 +159,14 @@ jobs:
       - name: Smoke test
         if: steps.chk.outputs.ok == 'true'
         run: |
-          for p in /vi /en /vi/broker /vi/tools/chart /vi/library /ai/; do
+          for p in /vi /en /vi/broker /vi/tools /vi/library /ai/; do
             code=$(curl -s -o /dev/null -w '%{http_code}' "$SITE_URL$p")
             echo "$p -> $code"; [ "$code" = "200" ] || FAIL=1
           done
+          # the chart requires sign-in (nginx auth_request): signed out it is a 302 to the login page with the callback
+          chart=$(curl -s -o /dev/null -w '%{http_code} %{redirect_url}' "$SITE_URL/vi/tools/chart?sym=XAUUSD")
+          echo "/vi/tools/chart (signed out) -> $chart"
+          case "$chart" in "302 "*"/vi/app/login?callbackUrl=%2Fvi%2Ftools%2Fchart%3Fsym%3DXAUUSD") ;; *) FAIL=1 ;; esac
           [ -z "$FAIL" ] || { echo "Smoke test failed — rolling back"; exit 1; }
 
       - name: Roll back on failure
