@@ -1,0 +1,24 @@
+# Bản đồ truy vấn BackComTrader
+
+[Tải keyword-map.csv](keyword-map.csv). Bộ này dùng cho biên tập nội dung và theo dõi tìm kiếm của BackComTrader tại Việt Nam, có cả bản tiếng Anh. Truy vấn được chọn từ sản phẩm đang hỗ trợ, câu hỏi trong GEO Hub và các cách đối chiếu người dùng có thể thực hiện. Đây là danh sách mục tiêu biên tập, chưa có số lượt tìm hoặc vị trí đo từ Search Console.
+
+| Cột | Ý nghĩa |
+| --- | --- |
+| `query`, `lang` | Truy vấn và ngôn ngữ cần theo dõi. |
+| `cluster`, `intent` | Chủ đề và mục đích tìm kiếm. |
+| `priority` | P1 ưu tiên thương hiệu và trang chính cho ba sàn. P2 mở rộng. P3 cần dữ liệu gốc. |
+| `target` | URL đích hoặc trang tham chiếu khi biên tập phần còn thiếu. |
+| `coverage` | `live` có URL đích công khai. `review-coverage` cần rà xem nội dung có trả lời đủ câu hỏi. `content-gap` cần thu thập bằng chứng hoặc xuất bản nội dung mới. |
+
+## Đo trong Search Console
+
+Vào **Hiệu suất → Kết quả tìm kiếm → Mới → Truy vấn → Tùy chỉnh (biểu thức chính quy)**. Dùng từng biểu thức sau để lấy số liệu theo nhóm.
+
+- Thương hiệu trực tiếp — `(?i)^backcom[ -]?trader(?:\.vn)?$`
+- Exness — `(?i)(exness.*(hoàn phí|backcom|rebate|cashback)|(hoàn phí|backcom|rebate|cashback).*exness)`
+- XM — `(?i)(\bxm\b.*(hoàn phí|backcom|rebate|cashback)|(hoàn phí|backcom|rebate|cashback).*\bxm\b)`
+- Vantage — `(?i)(vantage.*(hoàn phí|backcom|rebate|cashback)|(hoàn phí|backcom|rebate|cashback).*vantage)`
+
+So **trang xuất hiện**, lượt hiển thị, lượt nhấp, CTR và vị trí trung bình theo từng nhóm. Khi truy vấn đã có hiển thị nhưng Google chọn một URL khác, đối chiếu nội dung và liên kết trước khi bổ sung trang. Với các câu hỏi `content-gap`, chỉ xuất bản khi có dữ liệu đối soát, phạm vi và phương pháp rõ ràng.
+
+[Tài liệu báo cáo hiệu suất của Google](https://support.google.com/webmasters/answer/7576553?hl=vi)
