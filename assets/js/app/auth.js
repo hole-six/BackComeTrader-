@@ -126,9 +126,17 @@ function initGoogle(getRef) {
   });
 }
 
+/** Where to go after sign-in: an explicit callbackUrl wins; otherwise admins land on the admin panel, users on the dashboard. */
+async function nextUrl(user) {
+  if (q.get('callbackUrl')) return safeCallback(q.get('callbackUrl'));
+  const u = user || (await auth.me(true).catch(() => null));
+  const role = u && (u.role || (u.user && u.user.role));
+  if (role === 'admin' || role === 'staff' || role === 'editor' || (u && u.is_admin)) return /^\/en\b/.test(location.pathname) ? '/en/admin' : '/admin';
+  return safeCallback('');
+}
 async function redirectIfSignedIn() {
   const u = await auth.me();
-  if (u) location.replace(safeCallback(q.get('callbackUrl')));
+  if (u) location.replace(await nextUrl(u));
   return u;
 }
 
@@ -157,7 +165,7 @@ function initLogin() {
     const r = await auth.login(email.value.trim(), pw.value, remember.checked);
     busy(btn, false); showDemoNote();
     if (r.ok && r.data && r.data.two_factor_required) { ss.set('pending_2fa_token', r.data.temp_token); show2fa(r.data.temp_token); return; }
-    if (r.ok) { toast(m.success); location.assign(safeCallback(q.get('callbackUrl'))); return; }
+    if (r.ok) { toast(m.success); location.assign(await nextUrl(r.data && r.data.user)); return; }
     if (r.message === 'email_not_verified' || /not verified/i.test(r.message || '')) {
       alertMsg(m.unverified, 'warn', { label: m.verifyNow, run: async () => { await auth.resendVerification(email.value.trim()); location.assign(appHref('/verify-email') + '?email=' + encodeURIComponent(email.value.trim())); } });
       return;
@@ -185,7 +193,7 @@ function show2fa(temp) {
     if (rec ? !rules.RECOVERY_RE.test(v) : !rules.OTP_RE.test(v)) { setErr('code', rec ? sp.lRecReq : sp.lCodeReq); return; }
     const btn = $('button[type=submit]', f); busy(btn, true);
     const r = await auth.verify2fa(temp, v, rec); busy(btn, false);
-    if (r.ok) { ss.del('pending_2fa_token'); location.assign(safeCallback(q.get('callbackUrl'))); return; }
+    if (r.ok) { ss.del('pending_2fa_token'); location.assign(await nextUrl(r.data && r.data.user)); return; }
     setErr('code', sp.lInvalid);
   };
   mode(); input.focus();

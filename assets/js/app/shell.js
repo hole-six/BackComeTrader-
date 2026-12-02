@@ -128,6 +128,20 @@ function fillUser(u) {
   $$('[data-u-uid]').forEach((e) => { e.textContent = u && u.uid ? 'UID ' + u.uid : ''; });
 }
 function finishBoot() { H.classList.remove('ap-boot'); const s = $('[data-splash]'); if (s) s.remove(); }
+/** Admin / staff accounts get a clear way into the admin panel from anywhere in the user app. */
+function showAdminEntry(u) {
+  const role = u && (u.role || (u.user && u.user.role));
+  if (!(role === 'admin' || role === 'staff' || role === 'editor' || (u && u.is_admin)) || $('[data-admin-entry]')) return;
+  const en = /^\/en\b/.test(location.pathname) || (H.lang || '').startsWith('en');
+  const a = document.createElement('a');
+  a.href = en ? '/en/admin' : '/admin';
+  a.setAttribute('data-admin-entry', '');
+  a.textContent = (role === 'admin' ? '★ ' : '') + (en ? 'Admin panel' : 'Trang quản trị');
+  a.style.cssText = 'position:fixed;right:16px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:60;padding:10px 16px;border-radius:999px;background:linear-gradient(135deg,#FFD457,#F2B50C);color:#141416;font:700 13px/1 var(--font-sans,system-ui);box-shadow:0 8px 24px rgba(0,0,0,.35);text-decoration:none';
+  document.body.appendChild(a);
+  const role0 = $$('[data-u-tier], .ap-tier, [data-tier]');
+  role0.forEach((e) => { e.textContent = role === 'admin' ? 'Admin' : e.textContent; });
+}
 
 export const ready = new Promise((resolve) => {
   if (boot.public) { finishBoot(); resolve(null); return; }
@@ -140,6 +154,7 @@ export const ready = new Promise((resolve) => {
     if (u.email_verified_at === null && appPath() !== '/verify-email') { location.replace(appHref('/verify-email')); return; }
     currentUser = u; ls.set('user_info', JSON.stringify({ id: u.id, name: u.name, email: u.email }));
     fillUser(u); finishBoot();
+    showAdminEntry(u);
     W.BCTApp.user = u;
     W.dispatchEvent(new CustomEvent('app:user', { detail: u }));
     resolve(u);
