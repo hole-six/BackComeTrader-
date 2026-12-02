@@ -1,6 +1,13 @@
 #!/usr/bin/env node
 // BackComTrader API entry point. `node server/index.mjs` (systemd: backcomtrader-api.service).
+import net from 'node:net';
+import dns from 'node:dns';
 import { loadConfig } from './lib/config.mjs';
+
+// The VPS has no IPv6 route and api.telegram.org answers slowly from VN: Node's happy-eyeballs 250 ms per-address
+// timeout then fails with ETIMEDOUT. Connect over IPv4 only, without the per-address cutoff.
+net.setDefaultAutoSelectFamily(false);
+dns.setDefaultResultOrder('ipv4first');
 import { createApp, VERSION } from './app.mjs';
 
 const config = loadConfig();

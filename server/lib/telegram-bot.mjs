@@ -264,8 +264,9 @@ export class TelegramBot {
   chatLang(chat, user, from) {
     if (chat?.lang === 'vi' || chat?.lang === 'en') return chat.lang;
     if (user?.locale === 'en' || user?.locale === 'vi') return user.locale;
-    const lc = String(from?.language_code || '').toLowerCase();
-    return lc && !lc.startsWith('vi') ? 'en' : 'vi';
+    // Vietnamese by default (most users run Telegram in English); EN only via /lang or an EN site account.
+    void from;
+    return 'vi';
   }
 
   // ============================================================================================ sending

@@ -169,9 +169,10 @@ describe('telegram bot', () => {
       const m = await say(c);
       assert.match(m.text, /chưa liên kết tài khoản BackComTrader/, c);
     }
+    // An English Telegram client still gets Vietnamese (EN only via /lang or an EN site account)
     const en = await say('/start', 888, from(888, { language_code: 'en' }));
-    assert.match(en.text, /Welcome to the BackComTrader Bot/);
-    assert.equal(en.reply_markup.inline_keyboard[0][0].url, `${ORIGIN}/app/settings/telegram`);
+    assert.match(en.text, /Chào mừng bạn đến với BackComTrader Bot/);
+    assert.equal(en.reply_markup.inline_keyboard[0][0].url, `${ORIGIN}/vi/app/settings/telegram`);
     const sup = await say('/support');
     for (const s of ['0826.016.666', 'backcomtrader.vn@gmail.com', 't.me/backcomtradervn']) assert.ok(sup.text.includes(s), s);
     assert.doesNotMatch(JSON.stringify(tg.calls), /backcom\.io|BackcomOfficialBot/i);

@@ -79,4 +79,5 @@ brokers 73/73, promos 245/245, blog 53/53, chart 173/173, chart hub 77/77.
 - ✅ Header shows the signed-in user (name/avatar) on every page; menu: Trang quản trị (admins), App, Biểu đồ, Trang chủ, Đăng xuất; app ↔ admin ↔ home links
 - ✅ Persistent login like Facebook: access token (~15 min) + rotating refresh token (365 days, reuse detection), remember-me default on, device list + sign out devices
 - ✅ Telegram bot built and deployed (REA: docs/research/rea/telegram-bot/; server/lib/telegram-bot.mjs): link via /start token from /app Settings > Telegram, /balance /rebates /accounts /withdraw /ref /support /lang /unlink, notifications (rebate, withdrawal, account links, tickets, rewards, broadcasts) with per-type opt-out, admin alerts, /admin Integrations panel (status, Đặt webhook, Gửi thử, chat ids, broadcast), setup command. /api/health shows telegram "not_configured" until the token is set
-- ⏳ Owner: create the bot with @BotFather, then run `sudo /opt/node24/bin/node /var/www/backcomtrader/api/telegram-setup.mjs` (token + admin chat id; docs/KEYS.md §4)
+- ✅ Bot created by owner: **t.me/backcomtrader_bot** (2026-12-02)
+- ⏳ Owner: revoke the token that was pasted in chat (BotFather → /mybots → API Token → Revoke), then run `sudo /opt/node24/bin/node /var/www/backcomtrader/api/telegram-setup.mjs` (token + admin chat id; docs/KEYS.md §4)
