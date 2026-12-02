@@ -1,0 +1,47 @@
+# Owner requests: master checklist (nothing may be missed)
+
+Every request from the owner, in order. The final QA must verify each line on the LIVE site https://backcomtrader.vn.
+Status: ✅ done & live · 🔄 in progress (who) · ⏳ waiting on owner
+
+## Identity & contacts
+- ✅ Brand name **BackComTrader**; main domain **backcomtrader.vn** (www + trade.wavestore.id.vn → 301)
+- ✅ Owners **Nam Anh (co-founder & CEO)** + **Hà Vi (co-founder)**: about page, JSON-LD founder, legal operator (🔄 identity sweep, verify live)
+- ✅ Email **backcomtrader.vn@gmail.com**, which replaces support@backcom.io everywhere
+- ✅ Zalo/phone **0826016666** (0826.016.666), which replaces 0358…
+- ✅ Telegram **t.me/backcomtradervn**
+- ✅ WhatsApp **wa.me/qr/7RCHRXO2AWDYB1**
+- ✅ Facebook **facebook.com/share/1Bhr6mVALj/**, YouTube **@backcomtradervn**, TikTok **@backcomtrader.vn**; no X or Instagram
+- 🔄 **NO backcom.io anywhere** (text, links, app.backcom.io, go.backcom.io, alternateName, Trustpilot/Myfxbook of backcom.io, old testimonials naming Backcom.io, old team/channel names, old brand kit, AI-hub Backcom.io entity) (identity sweep)
+- 🔄 LamboEA renamed "Nam Anh EA" by the sweep. The owner may want another name (ask only if they raise it)
+- ⏳ Logo: keep current concept A for now; 5 "Cashback Exchange"-style concepts in docs/brand/logo-v2/ for later choice
+
+## Brokers & partner codes
+- 🔄 **Only Exness, XM, Vantage** everywhere: home, menus, footer, broker hub, compare, tools, promos, blog widgets, app, admin, AI hub (supported-brokers agent + app-v2 + layout-v3)
+- ✅ Exness rebate link **one.toexness.com/a/bc1000**, code **bc1000**
+- ✅ IB recruitment **one.toexness.com/a/doitacsan**, code **doitacsan** (partner page)
+- ⏳ XM and Vantage links/codes: owner to send
+- ⏳ Decide whether the menu "Trở thành đối tác" goes to /partner (current) or straight to the doitacsan link
+
+## Copy rules
+- ✅ Disclaimer says **"giao dịch CFD"**, not "forex" (VI + EN)
+- 🔄 Generic "Backcom" (rebate) kept only where it is the generic word
+
+## Design
+- 🔄 **Layout v3**: the whole main page re-laid out, not like backcom.io; new first screen (3-broker Rebate Terminal) (layout-v3 workflow, see docs/research/layout-v3/OWNER-FEEDBACK.md)
+  - hero without the 10-broker tree; broker picker with 3 brokers + bc1000; new comparison; new 3-steps + tools; REMOVE the app-phone section; new "Vì sao chọn" + ecosystem; new testimonials; new mega menus; new footer
+- 🔄 Broker, tools, promos, blog and static templates in v3 (layout-v3 Templates phase)
+- 🔄 User app /app redesigned to perfection, 3 brokers only (app-v2 workflow)
+- 🔄 Admin /admin shows only the 3 brokers, polished (app-v2 backend+admin)
+
+## Chart & library
+- ✅ Chart features parity with Turtle (logged-out + logged-in REA)
+- 🔄 Chart hub bottom tab bar like Turtle (Chart · Signal · Market Structure · Phân tích · News · Training · Quant · Khác), usable on every device. Finish Signal/Market Structure + Khác (Wiki, Cài đặt, Bật thông báo), then deploy (hub workflow)
+- ✅ Library reader + RSS
+
+## Accounts, backend, ops
+- ✅ Backend live (/api), Google sign-in configured, Gmail SMTP configured (test mail 250 OK)
+- ✅ Root admin **backcomtrader.vn@gmail.com** (hard-coded owner exception, verified)
+- ✅ Local admin **administrator** (no Gmail): login accepts "administrator"; the owner set the password with create-admin.mjs
+- ✅ Login button → our /app (never app.backcom.io); JS/CSS no-cache so deploys show immediately
+- ✅ GitHub repo hole-six/BackComeTrader-; CI/CD auto-deploy working (VPS_SSH_KEY repaired in CI)
+- ✅ AI comparison hub + GEO/SEO layer (subdomain name still open)
