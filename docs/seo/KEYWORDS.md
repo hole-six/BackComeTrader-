@@ -23,3 +23,9 @@ Vào **Hiệu suất → Kết quả tìm kiếm → Mới → Truy vấn → T�
 So **trang xuất hiện**, lượt hiển thị, lượt nhấp, CTR và vị trí trung bình theo từng nhóm. Với truy vấn backcom phổ thông, kiểm tra riêng URL [Backcom là gì?](https://backcomtrader.vn/vi/backcom-la-gi-hoan-phi-giao-dich). Khi truy vấn đã có hiển thị nhưng Google chọn một URL khác, đối chiếu nội dung và liên kết trước khi bổ sung trang. Với các câu hỏi `content-gap`, chỉ xuất bản khi có dữ liệu đối soát, phạm vi và phương pháp rõ ràng.
 
 [Tài liệu báo cáo hiệu suất của Google](https://support.google.com/webmasters/answer/7576553?hl=vi)
+
+## Kiểm tra độ phủ nội dung
+
+GEO Hub có [bản đồ backcom cho ba sàn](https://compare.backcomtrader.vn/html/vi/guides/rebate-coverage.html) và [dữ liệu URL theo ý định](https://compare.backcomtrader.vn/data/coverage.json). Ma trận bao gồm Exness, XM và Vantage, chín nhóm câu hỏi và hai ngôn ngữ. Mỗi ô chỉ tới một trang HTML và bản Markdown tương ứng. Dùng lại hướng dẫn chung khi phép tính hoặc quy trình giống nhau. Tách bài theo sàn khi nguồn, tài khoản hoặc kỳ trả thực sự khác.
+
+Khi mở rộng sang một sản phẩm mới, xác nhận sàn đang hỗ trợ, quy mô hợp đồng, đơn vị tính hoàn và nguồn công bố. Sau đó chọn URL chịu trách nhiệm cho nhóm câu hỏi và bổ sung vào bộ kiểm tra GEO. Độ phủ nội dung và số liệu hiển thị trong Search Console được theo dõi riêng.

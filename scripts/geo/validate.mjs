@@ -17,6 +17,7 @@ import { dirname, join, posix } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { SUPPORTED, VENUES, HIDDEN, isHiddenPath } from '../../src/config/brokers.mjs';
 import { GEO_HUB_ORIGIN } from '../../src/config/geo-hub.mjs';
+import { COVERAGE_INTENTS } from './rebate-coverage.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const ENT_DIR = join(ROOT, 'src/data/geo/entities');
@@ -177,6 +178,29 @@ if (existsSync(sitemapFile)) {
   for (const location of locations) if (!canonicalUrls.delete(location)) err(`sitemap.xml: unexpected URL ${location}`);
   for (const location of canonicalUrls) err(`sitemap.xml: missing URL ${location}`);
 } else err('missing ai/sitemap.xml');
+const coverageFile = join(AI, 'data', 'coverage.json');
+if (existsSync(coverageFile)) {
+  const { languages } = JSON.parse(readFileSync(coverageFile, 'utf8'));
+  const coveredBrokers = SUPPORTED.filter((slug) => E[slug]?.type === 'broker');
+  for (const lang of ['vi', 'en']) {
+    const rows = languages?.[lang] ?? [];
+    if (rows.map((row) => row.intent).join() !== COVERAGE_INTENTS.map(({ id }) => id).join()) err(`coverage.json: incomplete intent list for ${lang}`);
+    for (const row of rows) {
+      if (row.brokers.map(({ broker }) => broker).join() !== coveredBrokers.join()) err(`coverage.json: incomplete broker list for ${lang}/${row.intent}`);
+      for (const { broker, html, markdown } of row.brokers) {
+        if (row.intent === 'published-rates') {
+          const expected = `https://backcomtrader.vn/${lang}/broker/${broker}`;
+          if (html !== expected || markdown !== expected + '.md') err(`coverage.json: unexpected published rates URL for ${lang}/${broker}`);
+        } else {
+          for (const [url, kind] of [[html, 'html'], [markdown, 'md']]) {
+            const prefix = `${HUB_BASE}/${kind}/${lang}/`;
+            if (!url.startsWith(prefix) || !existsSync(join(AI, url.slice(HUB_BASE.length + 1)))) err(`coverage.json: missing ${kind} target ${url}`);
+          }
+        }
+      }
+    }
+  }
+} else err('missing ai/data/coverage.json');
 for (const f of walk(join(AI, 'md')).filter((p) => p.endsWith('.md')).concat([join(AI, 'index.md'), join(AI, 'llms.txt')])) {
   mdFiles++;
   const s = readFileSync(f, 'utf8'), r = rel(f);

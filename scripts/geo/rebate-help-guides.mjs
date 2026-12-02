@@ -4,8 +4,64 @@ const EXNESS_ACCOUNT_TERMS = 'https://www.exness.global/cdn/media/exnesssc/exnes
 const EXNESS_VERIFICATION = 'https://get.exness.help/hc/en-us/articles/10987002272156-Security-types';
 const XM_SUPPORT = 'https://www.xm.com/support';
 const VANTAGE_SUPPORT = 'https://www.vantagemarkets.com/en/about/contact-us/?goen=en';
+const EXNESS_GOLD_SPECS = 'https://get.exness.help/hc/en-us/articles/17854173039388-Commodities';
+const EXNESS_FOREX_SPECS = 'https://get.exness.help/hc/en-us/articles/17854278192284-Forex';
+const VANTAGE_GOLD_SPECS = 'https://www.vantagemarkets.com/en/academy/vantage-gold-xauusd-trading/';
+const PIP_VALUE_EXAMPLES = 'https://www.vantagemarkets.com/wp-content/uploads/2026/11/Lot-Size-Pip-Value-Cheat-Sheet-Vantage-Markets.pdf#page=1';
 
 export const REBATE_HELP_GUIDES = {
+  'xauusd-rebate-cost': {
+    vi: {
+      title: 'Backcom vàng XAUUSD: so chi phí thực trên Exness, XM và Vantage',
+      description: 'Cách so hoàn phí vàng XAUUSD trên Exness, XM và Vantage theo quy mô hợp đồng, spread, commission và khoản ghi có.',
+      lead: 'Bắt đầu từ cùng số ounce giao dịch và cùng mã vàng. Sau đó so chi phí spread, commission cả vòng lệnh và khoản hoàn thực nhận. Cách này giúp so Standard, Micro hoặc RAW theo cùng đơn vị.',
+      sections: [
+        ['Quy về cùng số ounce trước khi so', 'Thông số XAUUSD thường của Exness và Vantage nêu 100 ounce troy cho một lot chuẩn. Với tài khoản Cent, Micro hoặc mã vàng có hậu tố, lấy thông số hợp đồng trong tài khoản đang dùng trước khi chuyển đổi.'],
+        ['Ví dụ tính bằng USD cho cùng khối lượng', 'Giả sử một lệnh có quy mô 100 ounce, spread 0,15 USD/ounce, commission cả vòng lệnh 6 USD và khoản hoàn ghi có 4 USD. Phần chi phí trong ví dụ là 100 × 0,15 + 6 − 4 = 17 USD, trước swap, trượt giá và các phí khác. Đây là đầu vào giả định để kiểm tra phép tính.'],
+        ['Chọn đúng bảng cho Exness, XM và Vantage', 'Exness: xác nhận dòng sản phẩm và cơ sở tính spread hoặc commission. XM: đối chiếu loại tài khoản, quy mô lot và giao dịch ghi có MyWallet. Vantage: chọn đúng Standard STP, đường hoàn cao hoặc RAW ECN trước khi lấy mức hoàn để tính.'],
+      ],
+      sources: [['Thông số vàng Exness', EXNESS_GOLD_SPECS], ['Thông số vàng Vantage', VANTAGE_GOLD_SPECS], ['Mức hoàn Exness', '/vi/broker/exness'], ['Mức hoàn XM', '/vi/broker/xm'], ['Mức hoàn Vantage', '/vi/broker/vantage']],
+      related: ['exness-standard-market', 'xm-gold-market', 'vantage-gold-market', 'methodology'],
+    },
+    en: {
+      title: 'XAUUSD Rebates: Compare Gold Costs at Exness, XM and Vantage',
+      description: 'Compare gold rebate costs at Exness, XM and Vantage using matching contract sizes, spread, commission and credited amounts.',
+      lead: 'Match the same gold symbol and number of ounces. Then compare spread cost, round-turn commission and the rebate credited to each account. That keeps Standard, Micro and RAW comparisons on the same basis.',
+      sections: [
+        ['Normalize the trade quantity first', 'Exness and Vantage publish 100 troy ounces for a standard lot of regular XAUUSD. For Cent or Micro accounts and gold symbols with suffixes, check the contract specification in your account before converting.'],
+        ['A worked USD example at the same volume', 'Assume 100 ounces, a spread of USD 0.15 per ounce, USD 6 in round-turn commission and a USD 4 credited rebate. The example cost is 100 × 0.15 + 6 − 4 = USD 17 before swap, slippage and other costs. These are illustrative inputs.'],
+        ['Match the rate table at each broker', 'Exness: check the instrument and whether the rate is spread- or commission-based. XM: check account type, lot units and MyWallet history. Vantage: identify Standard STP, the higher-rebate signup route or RAW ECN before choosing a rate.'],
+      ],
+      sources: [['Exness gold specifications', EXNESS_GOLD_SPECS], ['Vantage gold specifications', VANTAGE_GOLD_SPECS], ['Exness rebate table', '/en/broker/exness'], ['XM rebate table', '/en/broker/xm'], ['Vantage rebate table', '/en/broker/vantage']],
+      related: ['exness-standard-market', 'xm-gold-market', 'vantage-gold-market', 'methodology'],
+    },
+  },
+  'eurusd-rebate-cost': {
+    vi: {
+      title: 'Backcom EURUSD: so spread và phí sau hoàn trên ba sàn',
+      description: 'Quy đổi pip EURUSD sang USD và đối chiếu spread, commission, điều kiện hoàn phí trên Exness, XM và Vantage.',
+      lead: 'Để so backcom EURUSD, hãy quy spread từ pip ra USD, cộng commission cả vòng lệnh, rồi trừ khoản hoàn. Mức hoàn cao hơn chỉ cải thiện chi phí ròng khi bù được chênh lệch chi phí gốc.',
+      sections: [
+        ['Từ pip EURUSD đổi sang USD thế nào?', 'Với hợp đồng EURUSD 100.000 EUR và pip 0,0001 USD/EUR, một pip có giá trị 10 USD trên một lot chuẩn. Với Micro hoặc Cent, hãy tính lại theo quy mô hợp đồng và khối lượng thực tế.'],
+        ['Ví dụ so hai tài khoản cùng một lot chuẩn', 'Giả sử tài khoản A có spread 1,1 pip, không commission và hoàn 3 USD: chi phí là 11 − 3 = 8 USD. Tài khoản B có spread 0,3 pip, commission cả vòng 6 USD và hoàn 2 USD: chi phí là 3 + 6 − 2 = 7 USD. Ví dụ dùng đầu vào giả định và chưa gồm phí khác.'],
+        ['Kiểm tra mức EURUSD theo từng tài khoản', 'Trên ba sàn, dùng đúng dòng EURUSD theo tài khoản và đường đăng ký. Khi bảng dùng USD/lot hay tỷ lệ spread, chuyển về cùng giá trị đã ghi có trước khi đối chiếu.'],
+      ],
+      sources: [['Thông số Forex Exness', EXNESS_FOREX_SPECS], ['Ví dụ pip và lot của Vantage', PIP_VALUE_EXAMPLES], ['Bảng EURUSD Exness', '/vi/broker/exness'], ['Bảng EURUSD XM', '/vi/broker/xm'], ['Bảng EURUSD Vantage', '/vi/broker/vantage']],
+      related: ['xauusd-rebate-cost', 'methodology', 'rebate-not-received'],
+    },
+    en: {
+      title: 'EURUSD Rebates: Match Spread and Net Trading Costs',
+      description: 'Convert EURUSD pips to USD and compare spread, round-turn commission and credited rebates at Exness, XM and Vantage.',
+      lead: 'To compare EURUSD cashback, convert spread from pips to dollars, add round-turn commission and subtract the credited rebate. A larger rebate reduces net cost only when it outweighs additional gross cost.',
+      sections: [
+        ['How do EURUSD pips convert to dollars?', 'A 100,000 EUR contract and a pip size of USD 0.0001 per EUR make one pip worth USD 10 on one standard lot. Recalculate for Micro or Cent accounts using their contract size and actual volume.'],
+        ['Compare two accounts on one standard lot', 'Assume account A has a 1.1 pip spread, no commission and a USD 3 rebate. Cost is USD 11 − 3 = 8. Account B has a 0.3 pip spread, USD 6 round-turn commission and a USD 2 rebate. Cost is USD 3 + 6 − 2 = 7. The inputs are illustrative and exclude other fees.'],
+        ['Check account-specific EURUSD rates', 'For each broker, use the EURUSD row for the account type and signup route. Convert a per-lot quote or spread-based rebate to the same credited dollar basis before comparing.'],
+      ],
+      sources: [['Exness Forex specifications', EXNESS_FOREX_SPECS], ['Vantage pip and lot examples', PIP_VALUE_EXAMPLES], ['Exness EURUSD table', '/en/broker/exness'], ['XM EURUSD table', '/en/broker/xm'], ['Vantage EURUSD table', '/en/broker/vantage']],
+      related: ['xauusd-rebate-cost', 'methodology', 'rebate-not-received'],
+    },
+  },
   'backcomtrader-official': {
     vi: {
       title: 'BackComTrader là gì? Website chính thức và ba sàn hỗ trợ',

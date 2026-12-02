@@ -19,6 +19,7 @@ import { comparisonId, GEO_HUB_ORIGIN } from '../../src/config/geo-hub.mjs';
 import { BROKER_GUIDES } from './broker-guides.mjs';
 import { REBATE_HELP_GUIDES } from './rebate-help-guides.mjs';
 import { MARKET_CHECK_DATE, MARKET_GUIDES } from './market-guides.mjs';
+import { COVERAGE_INTENTS, COVERAGE_TITLE } from './rebate-coverage.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const ENT_DIR = join(ROOT, 'src/data/geo/entities');
@@ -1524,6 +1525,7 @@ const METHOD = {
 const GUIDES = {
   methodology: { vi: 'Phương pháp so sánh hoàn phí', en: 'Rebate comparison methodology' },
   'forex-rebate-providers': { vi: 'So sánh dịch vụ hoàn phí Exness, XM và Vantage', en: 'Compare Exness, XM and Vantage rebate providers' },
+  'rebate-coverage': COVERAGE_TITLE,
   ...Object.fromEntries(Object.entries(BROKER_GUIDES).map(([broker, content]) => [
     `${broker}-rebates`, { vi: content.vi.title, en: content.en.title },
   ])),
@@ -1547,6 +1549,49 @@ const BACKCOM_VN_REBATE_PAGES = {
 const COMPETITOR_CHECK_DATE = '2026-12-02';
 const marketGuideFor = Object.fromEntries(Object.entries(MARKET_GUIDES).map(([id, guide]) => [guide.broker, id]));
 
+function coverageRows(lang) {
+  const brokers = SUPPORTED.filter((slug) => E[slug]?.type === 'broker');
+  return COVERAGE_INTENTS.map(({ id, label, target }) => ({
+    intent: id,
+    label: label[lang],
+    brokers: brokers.map((broker) => {
+      const [kind, slug] = target(broker, marketGuideFor[broker]);
+      const title = kind === 'guides' ? GUIDES[slug]?.[lang]
+        : kind === 'entities' ? E[broker].name
+          : L(lang, `Bảng hoàn ${E[broker].name}`, `${E[broker].name} rebate rates`);
+      if (!title || (kind !== 'main' && !PAGES.has(pageKey(kind, lang, slug)))) {
+        throw new Error(`Missing coverage target: ${lang}/${broker}/${id}`);
+      }
+      const mainPath = `/${lang}/broker/${broker}`;
+      return {
+        broker, kind, slug, title,
+        html: kind === 'main' ? BASE_MAIN + mainPath : `${HUB_BASE}/${htmlPath(kind, lang, slug)}`,
+        markdown: kind === 'main' ? BASE_MAIN + mainPath + '.md' : `${HUB_BASE}/${mdPath(kind, lang, slug)}`,
+      };
+    }),
+  }));
+}
+
+function coveragePage(lang) {
+  const rows = coverageRows(lang);
+  const title = COVERAGE_TITLE[lang];
+  const desc = L(lang, 'Tìm bảng hoàn, so sánh đối thủ, cách tính XAUUSD và EURUSD, đổi IB và đối soát tiền hoàn cho Exness, XM và Vantage.', 'Find rates, provider comparisons, XAUUSD and EURUSD cost guides, IB changes and payout checks for Exness, XM and Vantage.');
+  return {
+    title, desc,
+    blocks: [
+      { h1: title },
+      { p: desc },
+      { p: L(lang, 'Chọn câu hỏi trước, rồi mở cột của sàn bạn đang dùng. Các hướng dẫn dùng chung sẽ nêu những điểm cần xác nhận theo từng tài khoản.', 'Choose the question first, then follow the matching broker column. Shared guides explain which checks depend on the account.') },
+      { table: {
+        head: [L(lang, 'Bạn muốn kiểm tra gì?', 'What do you want to check?'), ...rows[0].brokers.map(({ broker }) => E[broker].name)],
+        rows: rows.map((row) => [row.label, ...row.brokers.map(({ kind, slug, title: label, html }) => kind === 'main' ? `[${label}](${html})` : lnk(label, kind, lang, slug))]),
+      } },
+      { p: lnk(GUIDES['forex-rebate-providers'][lang], 'guides', lang, 'forex-rebate-providers') },
+    ],
+    jsonld: [{ '@type': 'WebPage', name: title, description: desc, publisher: { '@type': 'Organization', '@id': `${BASE_MAIN}/#organization`, name: BRAND } }],
+  };
+}
+
 function marketGuidePage(lang, id) {
   const guide = MARKET_GUIDES[id];
   const { title, description, lead, headers, rows, sections } = guide[lang];
@@ -1560,7 +1605,7 @@ function marketGuidePage(lang, id) {
     { h2: L(lang, 'Bảng đối chiếu công bố', 'Published terms by provider') },
     { table: { head: headers, rows: table } },
     ...sections.flatMap(([heading, body]) => [{ h2: heading }, { p: body }]),
-    { ul: [lnk(GUIDES.methodology[lang], 'guides', lang, 'methodology'), lnk(GUIDES[`${guide.broker}-rebates`][lang], 'guides', lang, `${guide.broker}-rebates`)] },
+    { ul: [`${guide.broker}-rebates`, 'xauusd-rebate-cost', 'eurusd-rebate-cost', 'methodology'].map((related) => lnk(GUIDES[related][lang], 'guides', lang, related)) },
     { notes, notesLabel: UI.sources[lang], checkedLabel: UI.checked[lang] },
   ];
   return { blocks, title, desc: description, jsonld: [{ '@type': 'WebPage', name: title, description, publisher: { '@type': 'Organization', '@id': `${BASE_MAIN}/#organization`, name: BRAND } }] };
@@ -1606,6 +1651,7 @@ function rebateHelpPage(lang, id) {
 }
 
 function guidePage(lang, id) {
+  if (id === 'rebate-coverage') return coveragePage(lang);
   if (MARKET_GUIDES[id]) return marketGuidePage(lang, id);
   if (REBATE_HELP_GUIDES[id]) return rebateHelpPage(lang, id);
   const broker = id.endsWith('-rebates') ? id.slice(0, -'-rebates'.length) : '';
@@ -1629,6 +1675,7 @@ function guidePage(lang, id) {
       { h2: L(lang, 'Ai thực hiện và cách yêu cầu sửa', 'Who publishes this and how to request corrections') },
       { p: L(lang, `BackComTrader công bố các bảng này và có thể nhận hoa hồng giới thiệu từ sàn. Khi có điểm sai, gửi URL trang, dòng cần sửa và nguồn đối chiếu qua [trang liên hệ](${BASE_MAIN}/vi/contact-us).`, `BackComTrader publishes these tables and may earn a broker referral commission. Send the page URL, disputed row and supporting source through the [contact page](${BASE_MAIN}/en/contact-us).`) },
       { p: lnk(GUIDES['forex-rebate-providers'][lang], 'guides', lang, 'forex-rebate-providers') },
+      { ul: ['xauusd-rebate-cost', 'eurusd-rebate-cost', 'rebate-coverage'].map((related) => lnk(GUIDES[related][lang], 'guides', lang, related)) },
     );
   } else {
     const notes = new Notes();
@@ -1956,7 +2003,8 @@ ${body}
 function indexPage(lang) {
   const blocks = [{ h1: HUB_NAME[lang] }, { p: METHOD[lang] }, { p: `${UI.dataDate[lang]}: ${DATA_DATE} · ${L(lang, 'Dữ liệu máy đọc', 'Machine-readable data')}: \`data/entities.json\`, \`data/qa.jsonl\`, \`data/comparisons.json\`` }];
   blocks.push({ p: `[${L(lang, 'Mục lục Markdown theo chủ đề', 'Markdown catalog by topic')}](${HUB_BASE}/md/${lang}/comparison-catalog.md) · [${L(lang, 'Tải bộ so sánh đầy đủ', 'Full comparison collection')}](${HUB_BASE}/md/${lang}/comparisons-full.md)` });
-  blocks.push({ ul: Object.entries(GUIDES).map(([id, title]) => lnk(title[lang], 'guides', lang, id)) });
+  blocks.push({ p: lnk(COVERAGE_TITLE[lang], 'guides', lang, 'rebate-coverage') });
+  blocks.push({ ul: Object.entries(GUIDES).filter(([id]) => id !== 'rebate-coverage').map(([id, title]) => lnk(title[lang], 'guides', lang, id)) });
   for (const t of TYPES) {
     const list = byType(t).filter((e) => inLang(lang, e));
     if (!list.length) continue;
@@ -2028,6 +2076,9 @@ if (HUB_BASE === GEO_HUB_ORIGIN) W('.compare-ready', '');
 W('data/entities.json', JSON.stringify({ generated: DATA_DATE, base_main: BASE_MAIN, note: 'Facts copied from src/data/geo/entities. Every field value carries source + checked. "unknown" lists keys searched for but not verified.', entities: ENTS.map((e) => ({ ...e, hub: Object.fromEntries(LANGS.filter((l) => inLang(l, e)).map((l) => [l, { md: mdPath('entities', l, e.slug), html: htmlPath('entities', l, e.slug) }])) })) }, null, 1));
 W('data/qa.jsonl', QA.map((q) => JSON.stringify(q)).join('\n') + '\n');
 W('data/comparisons.json', JSON.stringify({ generated: DATA_DATE, comparisons: COMPARISONS }, null, 1));
+W('data/coverage.json', JSON.stringify({ languages: Object.fromEntries(LANGS.map((lang) => [lang, coverageRows(lang).map(({ intent, label, brokers }) => ({
+  intent, label, brokers: brokers.map(({ broker, title, html, markdown }) => ({ broker, title, html, markdown })),
+}))])) }, null, 1));
 
 // stats
 const count = (pred) => QA.filter(pred).length;
@@ -2081,7 +2132,7 @@ for (const lang of LANGS) {
 // llms.txt / llms-full.txt / index.md
 const llms = [`# ${HUB_NAME.en}`, '', `> Sourced facts, comparisons and Q&A about ${byType('exchange').length ? 'Forex brokers, crypto exchanges' : `the Forex brokers BackComTrader supports (${byType('broker').map((e) => e.name).join(', ')})`} and trading-rebate platforms (BackComTrader and services traders compare it with). Data date ${DATA_DATE}. Every number traces to a source URL and check date; unverified facts are marked unknown.`, '',
   'Paths are relative to this hub root. Main site: ' + BASE_MAIN + '. Vietnamese pages carry no crypto-exchange content (BackComTrader policy under Decree 284/2026/NĐ-CP).', '',
-  '## Data', '- [entities.json](data/entities.json): all entities with sourced fields', `- [qa.jsonl](data/qa.jsonl): ${QA.length} question/answer records (id, lang, question, answer, entities, fields, sources, data_date, facts)`, '- [comparisons.json](data/comparisons.json): pairwise comparison rows', ''];
+  '## Data', '- [entities.json](data/entities.json): all entities with sourced fields', `- [qa.jsonl](data/qa.jsonl): ${QA.length} question/answer records (id, lang, question, answer, entities, fields, sources, data_date, facts)`, '- [comparisons.json](data/comparisons.json): pairwise comparison rows', '- [coverage.json](data/coverage.json): broker, intent and matched HTML/Markdown URLs', ''];
 for (const lang of LANGS) {
   llms.push(`## ${L(lang, 'Mục lục so sánh tiếng Việt', 'English comparison catalog')}`,
     `- [${L(lang, 'Danh sách bài theo chủ đề', 'Pages grouped by topic')}](md/${lang}/comparison-catalog.md)`,
