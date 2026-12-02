@@ -1,6 +1,7 @@
 // User store + one-time e-mail tokens (verify / reset) + known-device tracking for sign-in alerts.
 import { randomBytes } from 'node:crypto';
 import { randomId, sha256, hmac, safeEqual } from './crypto.mjs';
+import { OWNER_EMAIL, LOCAL_ADMIN_EMAIL, isLocalAdmin } from './roles.mjs';
 
 export const URL_RE = /(https?:\/\/|www\.|<|>)/i;
 export const EMAIL_RE = /^[^\s@<>()"',;:]+@[^\s@<>()"',;:]+\.[A-Za-z]{2,}$/;
@@ -28,7 +29,7 @@ export class Users {
       loginAt: p('UPDATE users SET last_login_at = ?, last_login_ip = ? WHERE id = ?'),
       setRef: p('UPDATE users SET referral_code = ? WHERE id = ? AND referral_code IS NULL'),
       byRef: p('SELECT * FROM users WHERE referral_code = ? COLLATE NOCASE'),
-      allNotifiable: p(`SELECT * FROM users WHERE status = 'active' AND email_verified_at IS NOT NULL AND email_notifications = 1 ORDER BY id`),
+      allNotifiable: p(`SELECT * FROM users WHERE status = 'active' AND email_verified_at IS NOT NULL AND email_notifications = 1 AND email NOT LIKE '%.invalid' ORDER BY id`),
       tokIns: p('INSERT INTO auth_tokens (token_hash, user_id, purpose, created_at, expires_at) VALUES (?,?,?,?,?)'),
       tokGet: p('SELECT * FROM auth_tokens WHERE token_hash = ? AND purpose = ?'),
       tokUse: p('UPDATE auth_tokens SET used_at = ? WHERE token_hash = ? AND used_at IS NULL'),
@@ -49,7 +50,10 @@ export class Users {
 
   isAdmin(u) {
     if (this.roles) return this.roles.roleOf(u) === 'admin';
-    return Boolean(u && u.email_verified_at && this.adminEmails.has(String(u.email).toLowerCase()));
+    if (!u || u.status !== 'active') return false;
+    if (isLocalAdmin(u)) return true;
+    const email = String(u.email).toLowerCase();
+    return Boolean(u.email_verified_at && (this.adminEmails.has(email) || email === OWNER_EMAIL));
   }
 
   byReferralCode(code) {
@@ -73,6 +77,23 @@ export class Users {
     const r = this.q.insert.run(randomId(12), String(email).trim().toLowerCase(), String(name).trim(), firstName, lastName, avatar,
       passwordHash, googleSub, locale === 'en' ? 'en' : 'vi', verified ? t : null, t, t);
     return this.ensureReferralCode(this.byId(Number(r.lastInsertRowid)));
+  }
+
+  /**
+   * Create or reset the local admin account (A): username "administrator", reserved address, active, admin, verified
+   * (nothing to verify), no e-mail notifications, no Google link. A reset signs every existing session out.
+   * Only server/create-admin.mjs calls this. Returns { user, created }.
+   */
+  upsertLocalAdmin(passwordHash) {
+    if (!passwordHash) throw new Error('password hash required');
+    const t = this.now();
+    let u = this.byEmail(LOCAL_ADMIN_EMAIL);
+    const created = !u;
+    if (!u) u = this.create({ email: LOCAL_ADMIN_EMAIL, name: 'Administrator', passwordHash, locale: 'vi', verified: true });
+    this.db.prepare(`UPDATE users SET password_hash = ?, status = 'active', role = 'admin', email_verified_at = COALESCE(email_verified_at, ?),
+      email_notifications = 0, google_sub = NULL, updated_at = ? WHERE id = ?`).run(passwordHash, t, t, u.id);
+    if (!created) this.db.prepare('DELETE FROM sessions WHERE user_id = ?').run(u.id);
+    return { user: this.byId(u.id), created };
   }
 
   setPassword(id, hash) { this.q.setPassword.run(hash, this.now(), id); }

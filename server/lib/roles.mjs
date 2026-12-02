@@ -7,6 +7,25 @@
 //           move money (with an e-mailed code), change e-mails, impersonate and grant roles
 //   wallet reviewer: emails in WALLET_REVIEWERS (or any admin when the list is empty) may decide wallet reviews
 
+// The two hard-coded admin accounts (owner decision 2026-12-02); these are the only exceptions in code.
+//   (B) OWNER_EMAIL: the owner's Gmail. Always admin + root once verified and active, whatever ADMIN_EMAILS /
+//       ROOT_ADMIN_EMAIL say.
+//   (A) the local admin: signs in with the username LOCAL_ADMIN_USERNAME plus a password, never through Gmail. It is
+//       stored under the reserved address LOCAL_ADMIN_EMAIL (RFC 2606 .invalid: it can never receive mail, and nobody
+//       can register or be moved onto it). Admin while active; never root, so root money actions stay with (B).
+//       Created / reset only by the owner on the VPS: server/create-admin.mjs.
+export const OWNER_EMAIL = 'backcomtrader.vn@gmail.com';
+export const LOCAL_ADMIN_USERNAME = 'administrator';
+export const LOCAL_ADMIN_EMAIL = 'administrator@local.invalid';
+
+const lc = (v) => String(v ?? '').trim().toLowerCase();
+/** True for the local admin account (A). */
+export const isLocalAdmin = (u) => Boolean(u) && lc(u.email) === LOCAL_ADMIN_EMAIL;
+/** Addresses in the reserved .invalid TLD (RFC 2606): never mailed, never registrable. */
+export const isReservedEmail = (email) => /\.invalid$/.test(lc(email));
+/** Login identifier -> stored address: the username "administrator" maps to the local admin, anything else is an e-mail. */
+export const loginEmail = (id) => (lc(id) === LOCAL_ADMIN_USERNAME ? LOCAL_ADMIN_EMAIL : lc(id));
+
 export const ROLES = ['user', 'staff', 'editor', 'admin'];
 
 const STAFF = [
@@ -30,20 +49,24 @@ const GRANTS = {
 
 export class Roles {
   constructor({ adminEmails = [], rootEmail = '', walletReviewers = [] } = {}) {
-    this.adminEmails = new Set(adminEmails.map((e) => e.toLowerCase()));
+    this.adminEmails = new Set([...adminEmails.map((e) => e.toLowerCase()), OWNER_EMAIL]);
     this.rootEmail = String(rootEmail || adminEmails[0] || '').toLowerCase();
     this.walletReviewers = new Set(walletReviewers.map((e) => e.toLowerCase()));
   }
 
-  /** The role that counts: ADMIN_EMAILS (verified) win, then the stored role. Unverified accounts are plain users. */
+  /** The role that counts: the local admin, then ADMIN_EMAILS + OWNER_EMAIL (verified), then the stored role. Unverified accounts are plain users. */
   roleOf(u) {
-    if (!u || !u.email_verified_at || u.status !== 'active') return 'user';
-    if (this.adminEmails.has(String(u.email).toLowerCase())) return 'admin';
+    if (!u || u.status !== 'active') return 'user';
+    if (isLocalAdmin(u)) return 'admin'; // (A): no e-mail to verify
+    if (!u.email_verified_at) return 'user';
+    if (this.adminEmails.has(lc(u.email))) return 'admin'; // includes OWNER_EMAIL
     return ROLES.includes(u.role) ? u.role : 'user';
   }
 
   isRoot(u) {
-    return Boolean(u && this.rootEmail && u.email_verified_at && u.status === 'active' && String(u.email).toLowerCase() === this.rootEmail);
+    if (!u || u.status !== 'active' || !u.email_verified_at || isLocalAdmin(u)) return false; // (A) is never root
+    const email = lc(u.email);
+    return email === OWNER_EMAIL || Boolean(this.rootEmail && email === this.rootEmail);
   }
 
   can(u, perm) {

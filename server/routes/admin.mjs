@@ -1,5 +1,6 @@
 // Admin-only endpoints. POST /api/admin/notify: e-mail one user or every user (admin session required).
 import { ok, fail, readJson } from '../lib/http.mjs';
+import { isReservedEmail } from '../lib/roles.mjs';
 
 const ALLOWED = ['generic', 'rebate-credited', 'withdrawal-status'];
 const MAX_BROADCAST = 2000; // Gmail SMTP sends about 500-2000 mails/day; larger lists need a bulk provider.
@@ -39,7 +40,7 @@ export function registerAdminRoutes(route, app) {
       if (targets.length > MAX_BROADCAST) errors.to = ['too_many_recipients'];
     } else if (typeof b.to === 'number' || (typeof b.to === 'string' && b.to.trim())) {
       const u = typeof b.to === 'number' ? users.byId(b.to) : users.byEmail(b.to);
-      if (!u) return fail(ctx.res, 404, 'user_not_found', { to: ['not_found'] });
+      if (!u || isReservedEmail(u.email)) return fail(ctx.res, 404, 'user_not_found', { to: ['not_found'] }); // the local admin has no mailbox
       targets = [u];
     } else {
       errors.to = ['required'];

@@ -7,6 +7,7 @@ import { tx } from '../lib/db.mjs';
 import { fmt, num } from '../lib/money.mjs';
 import { DEFAULTS } from '../lib/settings.mjs';
 import { EMAIL_RE } from '../lib/users.mjs';
+import { isLocalAdmin, isReservedEmail } from '../lib/roles.mjs';
 import {
   requireAdmin, requireUser, body, assertValid, str, optStr, bool, int, idParam, pageParams, pageInfo, limit, iso, likeClause, json, MIN, DAY,
 } from '../lib/api.mjs';
@@ -247,6 +248,7 @@ export function registerAdminCoreRoutes(route, app) {
     const reason = str(b.reason);
     const e = {};
     if (!EMAIL_RE.test(email) || email.length > 191) e.email = ['invalid'];
+    else if (isReservedEmail(email) || isLocalAdmin(u)) e.email = ['reserved']; // the local admin keeps its reserved address
     else if (email === String(u.email).toLowerCase()) e.email = ['same'];
     else if (users.byEmail(email)) e.email = ['taken'];
     if (reason.length < 3) e.reason = ['min'];
@@ -559,10 +561,10 @@ export function registerAdminCoreRoutes(route, app) {
 
   // ---------------------------------------------------------------------------------------------- broadcast
   const audienceSql = {
-    all: `SELECT * FROM users WHERE status = 'active' AND email_verified_at IS NOT NULL AND email_notifications = 1`,
-    has_balance: `SELECT u.* FROM users u JOIN wallets w ON w.user_id = u.id JOIN ledger_accounts a ON a.id = w.account_id WHERE u.status = 'active' AND u.email_verified_at IS NOT NULL AND u.email_notifications = 1 AND a.balance_cents > 0`,
-    has_exchange: `SELECT u.* FROM users u WHERE u.status = 'active' AND u.email_verified_at IS NOT NULL AND u.email_notifications = 1 AND EXISTS (SELECT 1 FROM user_exchanges WHERE user_id = u.id AND status = 'approved')`,
-    no_exchange: `SELECT u.* FROM users u WHERE u.status = 'active' AND u.email_verified_at IS NOT NULL AND u.email_notifications = 1 AND NOT EXISTS (SELECT 1 FROM user_exchanges WHERE user_id = u.id) AND NOT EXISTS (SELECT 1 FROM user_forex_exchanges WHERE user_id = u.id)`,
+    all: `SELECT * FROM users WHERE status = 'active' AND email_verified_at IS NOT NULL AND email_notifications = 1 AND email NOT LIKE '%.invalid'`,
+    has_balance: `SELECT u.* FROM users u JOIN wallets w ON w.user_id = u.id JOIN ledger_accounts a ON a.id = w.account_id WHERE u.status = 'active' AND u.email_verified_at IS NOT NULL AND u.email_notifications = 1 AND u.email NOT LIKE '%.invalid' AND a.balance_cents > 0`,
+    has_exchange: `SELECT u.* FROM users u WHERE u.status = 'active' AND u.email_verified_at IS NOT NULL AND u.email_notifications = 1 AND u.email NOT LIKE '%.invalid' AND EXISTS (SELECT 1 FROM user_exchanges WHERE user_id = u.id AND status = 'approved')`,
+    no_exchange: `SELECT u.* FROM users u WHERE u.status = 'active' AND u.email_verified_at IS NOT NULL AND u.email_notifications = 1 AND u.email NOT LIKE '%.invalid' AND NOT EXISTS (SELECT 1 FROM user_exchanges WHERE user_id = u.id) AND NOT EXISTS (SELECT 1 FROM user_forex_exchanges WHERE user_id = u.id)`,
   };
   route('POST', '/api/admin/broadcast', async (ctx) => {
     const me = requireAdmin(app, ctx, 'broadcast.send');
@@ -576,7 +578,7 @@ export function registerAdminCoreRoutes(route, app) {
     if (!audienceSql[audience] && audience !== 'user_ids') e.audience = ['invalid'];
     assertValid(e);
     let targets = audience === 'user_ids'
-      ? (Array.isArray(b.user_ids) ? b.user_ids.slice(0, 5000).map((id) => users.byId(Number(id))).filter((u) => u && u.status === 'active' && u.email_verified_at) : [])
+      ? (Array.isArray(b.user_ids) ? b.user_ids.slice(0, 5000).map((id) => users.byId(Number(id))).filter((u) => u && u.status === 'active' && u.email_verified_at && !isReservedEmail(u.email)) : [])
       : P(audienceSql[audience]).all();
     if (b.locale === 'vi' || b.locale === 'en') targets = targets.filter((u) => u.locale === b.locale);
     if (b.dry_run) return ok(ctx.res, { recipients: targets.length, dry_run: true });

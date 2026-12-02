@@ -25,6 +25,9 @@ export function createSmtpTransport(smtp) {
   });
 }
 
+/** RFC 2606 reserved TLD: such addresses (the local admin account) must never reach the outbox. */
+export const isUndeliverable = (to) => /\.invalid>?$/i.test(String(to ?? '').trim());
+
 const isPermanent = (err) => {
   const code = Number(err && err.responseCode);
   return code >= 500 && code !== 535 && code !== 534; // 534/535 = auth problems: fixable config, keep retrying
@@ -74,8 +77,12 @@ export class Mailer {
     return this._transport;
   }
 
-  /** Queue a ready message. Throws MailNotConfiguredError when SMTP is not set up. Returns the outbox id. */
+  /**
+   * Queue a ready message. Throws MailNotConfiguredError when SMTP is not set up. Returns the outbox id, or null when
+   * the recipient is undeliverable by design (the reserved .invalid TLD, e.g. the local admin account): never mailed.
+   */
   enqueue({ to, subject, html, text, template = null, replyTo = null }) {
+    if (isUndeliverable(to)) return null;
     if (!this.configured) throw new MailNotConfiguredError();
     const t = this.now();
     const r = this.q.insert.run(String(to), String(subject), html, text, template, replyTo, t, t);

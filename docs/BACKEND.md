@@ -73,6 +73,7 @@ The spec is in `docs/DECISIONS.md` ("Backend v1" and "Admin panel"). The HTTP co
 | `server/integrations/*.mjs` | Partner-API adapters (`okx`, `bybit`, `gate`, `mexc`) and the registry (`index.mjs`). |
 | `server/jobs.mjs` | Scheduler: `crypto_weekly` (Monday 09:00 GMT+7), `uid_autocheck` (30 min), `cleanup` (hourly). |
 | `server/mail/` | Gold VI/EN templates (adds `uid-link-status` and `security-code`), SQLite outbox, Gmail SMTP. |
+| `server/create-admin.mjs` | Owner CLI: create or reset the local `administrator` account (hidden password prompt). |
 | `server/setup.mjs` | Interactive env writer. It keeps keys it does not ask about, so optional keys added by hand survive. |
 | `server/test/*.test.mjs` | node:test suites (`node --test server/test`). |
 | `deploy/deploy-api.sh` | One-command VPS deploy (Node 24 install, code, deps, unit, nginx swap). |
@@ -182,6 +183,22 @@ All of it is in `server/db/migrations/0002_core.sql`, following `docs/research/r
 
 - The bootstrap admins are the verified addresses in `ADMIN_EMAILS`. The root grants `staff`, `editor` or `admin` to
   others with `PUT /api/admin/users/{id} {role}`.
+- **Two hard-coded admin accounts** (owner decision 2026-12-02, `server/lib/roles.mjs`; the only exceptions in code):
+  - **Owner** `backcomtrader.vn@gmail.com` (`OWNER_EMAIL`): always admin + root once verified and active, whatever
+    `ADMIN_EMAILS` / `ROOT_ADMIN_EMAIL` say.
+  - **Local admin** (`LOCAL_ADMIN_USERNAME = 'administrator'`): signs in on `/app/login` with the username
+    `administrator` (typed in the e-mail field) and a password. It does not use Gmail: no e-mail, no verification, no
+    e-mailed codes. It is admin while active and never root, so root money actions stay with the owner.
+    - Storage: a normal `users` row under the reserved address `administrator@local.invalid` (RFC 2606 `.invalid`,
+      `LOCAL_ADMIN_EMAIL`), so no schema change is needed. `POST /api/auth/login` maps the username to it.
+    - The mailer drops every `*.invalid` recipient, broadcasts and `notify` skip it, and forgot-password and
+      verification resend ignore it. Registration rejects the username and any `.invalid` address. The root cannot
+      move an account onto the address, or move the local admin off it.
+    - Create it or reset its password on the VPS (the owner types the password twice, hidden; a reset signs out its
+      sessions; it prints only `ok: administrator account created|updated`):
+      `sudo /opt/node24/bin/node /var/www/backcomtrader/api/create-admin.mjs`.
+      It needs `sudo` because `/etc/backcomtrader/api.env` is root-only; it reads the file, then drops to the
+      database owner (`deploy`) before writing.
 - The full permission table is in `src/api/admin.md`. The server enforces every permission; the UI gate is cosmetic
   (ADM-2).
 

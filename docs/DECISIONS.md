@@ -81,6 +81,12 @@
   - Backend: the full user + admin APIs in server/ (node:sqlite; double-entry money with integer cents; audit log).
   - The API runs on its own Node 24 at /opt/node24, because the VPS system Node 18 belongs to other sites.
   - Every credential only the owner can obtain is listed with step-by-step instructions in docs/KEYS.md.
+- **Exactly two special admin accounts (owner, 2026-12-02), hard-coded in server/lib/roles.mjs.**
+  - (A) Local admin: username `administrator` + password, no e-mail, no verification, no e-mailed codes. It is
+    admin, not root. It is stored as the reserved address administrator@local.invalid and is never mailed. The owner
+    sets the password on the VPS with `sudo /opt/node24/bin/node /var/www/backcomtrader/api/create-admin.mjs`.
+  - (B) Owner backcomtrader.vn@gmail.com: always admin + root.
+  - The app login field accepts the username (login only); registration still requires a real e-mail.
 
 - **Main domain (owner, 2026-12-02): https://backcomtrader.vn.**
   - www.backcomtrader.vn and trade.wavestore.id.vn redirect 301 to it.

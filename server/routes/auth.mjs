@@ -3,6 +3,7 @@ import { HttpError, ok, fail, redirect, readJson, addCookie, serializeCookie, sa
 import { hashPassword, verifyPassword, randomId, pkcePair, seal, unseal, safeEqual } from '../lib/crypto.mjs';
 import { buildAuthUrl, exchangeCode, verifyIdToken, GoogleError } from '../lib/google.mjs';
 import { URL_RE, EMAIL_RE } from '../lib/users.mjs';
+import { isLocalAdmin, isReservedEmail, loginEmail } from '../lib/roles.mjs';
 import { fmtTime, describeUa } from '../mail/templates.mjs';
 
 const VERIFY_TTL_MS = 48 * 3600 * 1000;
@@ -78,7 +79,7 @@ export function registerAuthRoutes(route, app) {
       addCookie(ctx.res, serializeCookie(deviceCookie, deviceId, { maxAge: DEVICE_COOKIE_MAX_AGE, secure: config.secureCookies, path: '/' }));
     }
     const seen = users.recordSignIn(user.id, { deviceId, ip: ctx.ip });
-    if (!seen.firstEver && (seen.newDevice || seen.newIp)) {
+    if (!seen.firstEver && (seen.newDevice || seen.newIp) && !isLocalAdmin(user)) {
       mailer.trySend('login-alert', {
         to: user.email, locale: user.locale,
         data: { name: user.name, time: fmtTime(app.now(), user.locale), ip: ctx.ip, device: describeUa(ctx.ua), method, resetUrl: links.forgot },
@@ -181,7 +182,7 @@ export function registerAuthRoutes(route, app) {
     if (!name) errors.name = ['required'];
     else if (name.length > 80 || URL_RE.test(name)) errors.name = ['invalid'];
     if (!email) errors.email = ['required'];
-    else if (email.length > 191 || !EMAIL_RE.test(email)) errors.email = ['invalid'];
+    else if (email.length > 191 || !EMAIL_RE.test(email) || isReservedEmail(email)) errors.email = ['invalid']; // .invalid = local admin only
     const pwErr = passwordErrors(password);
     if (pwErr.length) errors.password = pwErr;
     if (b.password_confirmation !== undefined && str(b.password_confirmation) !== password) errors.password_confirmation = ['mismatch'];
@@ -229,7 +230,7 @@ export function registerAuthRoutes(route, app) {
     const b = obj(await readJson(ctx.req));
     const email = str(b.email).trim().toLowerCase();
     requireMail();
-    if (email && limiter.hit(`resend:${ctx.ip}:${email}`, 3, 60 * MIN).allowed) {
+    if (email && !isReservedEmail(email) && limiter.hit(`resend:${ctx.ip}:${email}`, 3, 60 * MIN).allowed) {
       const u = users.byEmail(email);
       if (u && !u.email_verified_at && u.password_hash && u.status === 'active') sendVerification(u);
     }
@@ -239,7 +240,8 @@ export function registerAuthRoutes(route, app) {
   // ------------------------------------------------------------------------------------------------ login
   route('POST', '/api/auth/login', async (ctx) => {
     const b = obj(await readJson(ctx.req));
-    const email = str(b.email).trim().toLowerCase();
+    // `email` is an address, or the username "administrator" for the local admin (A) (see lib/roles.mjs).
+    const email = loginEmail(str(b.email));
     const password = str(b.password);
     const errors = {};
     if (!email) errors.email = ['required'];
@@ -254,7 +256,7 @@ export function registerAuthRoutes(route, app) {
     const valid = await verifyPassword(password, user && user.password_hash ? user.password_hash : await dummyHash());
     if (!user || !user.password_hash || !valid) return fail(ctx.res, 401, 'invalid_credentials', { email: ['invalid_credentials'] });
     if (user.status !== 'active') return fail(ctx.res, 403, 'account_disabled');
-    if (!user.email_verified_at) return fail(ctx.res, 403, 'email_not_verified', null, { email: user.email });
+    if (!user.email_verified_at && !isLocalAdmin(user)) return fail(ctx.res, 403, 'email_not_verified', null, { email: user.email });
 
     limiter.reset(pairKey);
     const persistent = b.remember !== false && b.remember !== 0 && b.remember !== '0';
@@ -271,7 +273,7 @@ export function registerAuthRoutes(route, app) {
     const email = str(b.email).trim().toLowerCase();
     requireMail();
     // Always 200: never reveal whether an account exists. Silent per-IP+email throttle.
-    if (email && EMAIL_RE.test(email) && limiter.hit(`forgot:${ctx.ip}:${email}`, 3, 60 * MIN).allowed
+    if (email && EMAIL_RE.test(email) && !isReservedEmail(email) && limiter.hit(`forgot:${ctx.ip}:${email}`, 3, 60 * MIN).allowed
       && limiter.hit(`forgot-ip:${ctx.ip}`, 20, 60 * MIN).allowed) {
       const u = users.byEmail(email);
       if (u && u.status === 'active') sendReset(u);

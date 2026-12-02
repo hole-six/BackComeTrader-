@@ -15,18 +15,20 @@ const q = new URLSearchParams(location.search);
 const msgs = () => ($('[data-msgs]') || { dataset: {} }).dataset;
 
 // ------------------------------------------------------------------------------------------------ helpers
-/** callbackUrl must be a same-origin app path; anything else falls back to the dashboard. */
+/** callbackUrl must be a same-origin app or admin path; anything else falls back to the dashboard. */
 export function safeCallback(cb) {
   const v = String(cb || '');
   if (!/^\/(?!\/)/.test(v) || /\\/.test(v) || /^\/api\//.test(v)) return appHref('/dashboard');
-  if (/^\/(vi\/)?app(\/|$|\?)/.test(v)) return v;
+  if (/^\/(vi\/)?(app|admin)(\/|$|\?|#)/.test(v)) return v; // /admin: the panel's guard sends admins here to sign in
   if (/^\/dashboard/.test(v)) return appHref(v.replace(/^\/dashboard/, '') || '/dashboard'); // source-style paths
   return appHref('/dashboard');
 }
-/** Login form errors (zod schema of pages_login): email trim required + FH regex, password required. */
+/** The local admin signs in with this username instead of an e-mail (login only; see server/lib/roles.mjs). */
+export const LOCAL_ADMIN_USERNAME = 'administrator';
+/** Login form errors (zod schema of pages_login): e-mail (or the local admin username) required + FH regex, password required. */
 export function loginErrors(email, password) {
   const e = {}; const v = String(email || '').trim();
-  if (!v) e.email = 'email_required'; else if (!rules.EMAIL_RE.test(v)) e.email = 'email_invalid';
+  if (!v) e.email = 'email_required'; else if (v.toLowerCase() !== LOCAL_ADMIN_USERNAME && !rules.EMAIL_RE.test(v)) e.email = 'email_invalid';
   if (!password) e.password = 'password_required';
   return e;
 }
