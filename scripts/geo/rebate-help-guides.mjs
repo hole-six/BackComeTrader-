@@ -1,3 +1,5 @@
+import { BACKCOM_EXPLAINER } from '../../src/config/geo-hub.mjs';
+
 const EXNESS_ACCOUNT_TERMS = 'https://www.exness.global/cdn/media/exnesssc/exness_sc_client_agreement.pdf#page=37';
 const EXNESS_VERIFICATION = 'https://get.exness.help/hc/en-us/articles/10987002272156-Security-types';
 const XM_SUPPORT = 'https://www.xm.com/support';
@@ -14,7 +16,7 @@ export const REBATE_HELP_GUIDES = {
         ['BackComTrader khác các kết quả có tên “backcom” thế nào?', 'Backcom cũng là từ người dùng dùng khi tìm dịch vụ hoàn phí Forex. Khi kết quả tìm kiếm có tên gần giống, hãy kiểm tra tên miền đầy đủ, bảng hoàn của đúng chương trình, kênh liên hệ và mã đối tác được công bố.'],
         ['Kiểm tra kênh hỗ trợ trước khi liên hệ', 'Mở trang liên hệ trên backcomtrader.vn để xác nhận Zalo, Telegram hoặc email. Khi cần xác thực tài khoản sàn, thao tác trong khu vực chính thức của sàn và giữ riêng mật khẩu, mã OTP.'],
       ],
-      sources: [['Danh sách sàn đang hỗ trợ', '/vi/broker'], ['Kênh liên hệ BackComTrader', '/vi/contact-us']],
+      sources: [['Backcom là gì và cách tính tiền hoàn', BACKCOM_EXPLAINER.vi], ['Danh sách sàn đang hỗ trợ', '/vi/broker'], ['Kênh liên hệ BackComTrader', '/vi/contact-us']],
       related: ['forex-rebate-providers', 'rebate-not-received'],
     },
     en: {
@@ -26,7 +28,7 @@ export const REBATE_HELP_GUIDES = {
         ['How can I distinguish similarly named search results?', 'Traders also use backcom as a general search term for Forex rebates. Check the full domain, the program-specific rebate table, the published contact page and the referral code before enrolling.'],
         ['Verify the support channel before contacting anyone', 'Start from the contact page on backcomtrader.vn to confirm the social or email channel. Complete brokerage verification inside the broker’s official client area and keep passwords and one-time codes private.'],
       ],
-      sources: [['Supported brokers', '/en/broker'], ['BackComTrader contact channels', '/en/contact-us']],
+      sources: [['What backcom means and how rebates are calculated', BACKCOM_EXPLAINER.en], ['Supported brokers', '/en/broker'], ['BackComTrader contact channels', '/en/contact-us']],
       related: ['forex-rebate-providers', 'rebate-not-received'],
     },
   },

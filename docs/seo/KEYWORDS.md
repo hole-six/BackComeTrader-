@@ -15,10 +15,11 @@
 Vào **Hiệu suất → Kết quả tìm kiếm → Mới → Truy vấn → Tùy chỉnh (biểu thức chính quy)**. Dùng từng biểu thức sau để lấy số liệu theo nhóm.
 
 - Thương hiệu trực tiếp — `(?i)^backcom[ -]?trader(?:\.vn)?$`
+- Backcom phổ thông — `(?i)^(?:back[ -]?com|back[ -]?com forex|back[ -]?com forex là gì|back[ -]?com là gì|hoàn phí forex là gì|rebate forex là gì|what is back[ -]?com)$`
 - Exness — `(?i)(exness.*(hoàn phí|backcom|rebate|cashback)|(hoàn phí|backcom|rebate|cashback).*exness)`
 - XM — `(?i)(\bxm\b.*(hoàn phí|backcom|rebate|cashback)|(hoàn phí|backcom|rebate|cashback).*\bxm\b)`
 - Vantage — `(?i)(vantage.*(hoàn phí|backcom|rebate|cashback)|(hoàn phí|backcom|rebate|cashback).*vantage)`
 
-So **trang xuất hiện**, lượt hiển thị, lượt nhấp, CTR và vị trí trung bình theo từng nhóm. Khi truy vấn đã có hiển thị nhưng Google chọn một URL khác, đối chiếu nội dung và liên kết trước khi bổ sung trang. Với các câu hỏi `content-gap`, chỉ xuất bản khi có dữ liệu đối soát, phạm vi và phương pháp rõ ràng.
+So **trang xuất hiện**, lượt hiển thị, lượt nhấp, CTR và vị trí trung bình theo từng nhóm. Với truy vấn backcom phổ thông, kiểm tra riêng URL [Backcom là gì?](https://backcomtrader.vn/vi/backcom-la-gi-hoan-phi-giao-dich). Khi truy vấn đã có hiển thị nhưng Google chọn một URL khác, đối chiếu nội dung và liên kết trước khi bổ sung trang. Với các câu hỏi `content-gap`, chỉ xuất bản khi có dữ liệu đối soát, phạm vi và phương pháp rõ ràng.
 
 [Tài liệu báo cáo hiệu suất của Google](https://support.google.com/webmasters/answer/7576553?hl=vi)
