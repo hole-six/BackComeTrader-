@@ -95,6 +95,34 @@ export function crumbs(items, aria) {
   return `<nav aria-label="${esc(aria)}" class="tl-crumbs"><ol>${items.map((c, i) => `<li>${c.href ? `<a href="${esc(c.href)}">${esc(c.label)}</a>` : `<span aria-current="page">${esc(c.label)}</span>`}${i < items.length - 1 ? '<span aria-hidden="true" class="tl-crumb-sep">›</span>' : ''}</li>`).join('')}</ol></nav>`;
 }
 
+// ---- Layout v3 "Gold Vault" (docs/brand/LAYOUT-V3.md §12.5 / §12.6) helpers shared by the hub and every tool page ----
+// Muse 3D icon per tool route (docs/brand/muse/MAPPING.md). Decorative: the slot's heading carries the meaning.
+const MUSE_BY_HREF = [['economic-calendar', 'economic-calendar'], ['gio-giao-dich-forex', 'market-hours'], ['forex-market-hours', 'market-hours'],
+  ['position-size-calculator', 'position-size'], ['candlestick-patterns', 'candlestick'], ['so-sanh-hoan-phi', 'compare'], ['compare', 'compare'],
+  ['kiem-tra-tai-khoan', 'account-check'], ['account-checker', 'account-check'], ['chi-so-so-hai-tham-lam', 'fear-greed'], ['fear-greed', 'fear-greed'],
+  ['/tools/chart', 'chart-tool'], ['/library', 'library'], ['/app', 'app'], ['/register', 'app']];
+export const museFor = (href = '') => { const m = MUSE_BY_HREF.find(([k]) => href.includes(k)); return m ? m[1] : 'calculator'; };
+export const museImg = (name, size = 64, cls = '', eager = false) => `<img class="${cls}" src="/assets/img/icons3d/bc-ic-${name}-256.webp" alt="" width="${size}" height="${size}"${eager ? ' fetchpriority="high"' : ' loading="lazy"'} decoding="async">`;
+export const MUSE_KEY = { lotsize: 'position-size', econcal: 'economic-calendar', sessions: 'market-hours', candlestick: 'candlestick', feargreed: 'fear-greed', account: 'account-check' };
+// Section index "01 / Eyebrow" (S2)
+export const kick = (n, label) => `<p class="v3-kicker"><span class="v3-kicker__n">${String(n).padStart(2, '0')} /</span>${esc(label)}</p>`;
+const BAND_CHIPS = { vi: ['Miễn phí', 'Không cần đăng ký', 'Chạy ngay trên trình duyệt'], en: ['Free', 'No sign-up', 'Runs in your browser'] };
+const BAND_KICK = { vi: 'Công cụ BackComTrader', en: 'BackComTrader tool' };
+const CHECK = '<svg aria-hidden="true" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7"/></svg>';
+
+// Tool header band (§12.6): full-bleed band, centred crumbs, Muse medallion on a lit ring, centred H1 + lead, pill chips.
+// Replaces backcom.io's left-aligned title block. ids, H1 text and the "how to" anchor are unchanged.
+export function toolBand({ lang, key, crumbsHtml, h1, lead, howto, kicker }) {
+  return `<header class="tl3-band"><div aria-hidden="true" class="tl3-band__fx"><span class="tl3-band__ring"></span><span class="tl3-band__grid"></span></div>
+<div class="v3-wrap tl3-band__in">${crumbsHtml}
+<div class="tl3-medal" aria-hidden="true">${museImg(MUSE_KEY[key] || 'calculator', 96, 'tl3-medal__img', true)}</div>
+<p class="v3-kicker tl3-band__k"><span class="v3-kicker__n">${esc(lang === 'vi' ? 'Công cụ' : 'Tool')} /</span>${esc(kicker || BAND_KICK[lang])}</p>
+<h1 class="tl3-h1">${esc(h1)}</h1>${lead ? `<p class="tl-lead tl3-lead">${esc(lead)}</p>` : ''}
+<ul class="tl3-chips" data-md-skip>${BAND_CHIPS[lang].map((c) => `<li class="v3-chip">${CHECK}${esc(c)}</li>`).join('')}${howto ? `<li><a href="${esc(howto.href)}" class="tl-howto v3-chip">${esc(howto.label)}${ICON.down}</a></li>` : ''}</ul>
+</div></header>`;
+}
+
+// Guide = frameless numbered timeline (S4 look) inside the article column; same ids, headings, steps and images.
 function guideHtml(g) {
   if (!g) return '';
   return `<section class="bct-guide" aria-labelledby="${esc(g.id)}"><h2 id="${esc(g.id)}">${esc(g.h2)}</h2>${g.intro.map((p) => `<p>${rewriteHtml(p)}</p>`).join('')}
@@ -102,19 +130,33 @@ function guideHtml(g) {
 ${g.tips ? `<div class="bct-guide-tips"><p class="bct-guide-tips-label">${esc(g.tipsLabel)}</p><ul>${rewriteHtml(g.tips)}</ul></div>` : ''}</section>`;
 }
 
+// FAQ: rounded accordion rows with a numbered index (S7 rows); native <details> kept.
 export function faqHtml(faq, cls = '') {
   if (!faq) return '';
-  return `<section class="tl-faq ${cls}"><h2 id="${esc(faq.id || 'cau-hoi-thuong-gap')}" class="tl-faq-h">${esc(faq.h2)}</h2><div class="tl-faq-list">${faq.items.map((it) => `<details class="tl-faq-item"><summary><span class="tl-faq-plus" aria-hidden="true">+</span>${esc(it.q)}</summary><div class="tl-faq-a">${rewriteHtml(it.a)}</div></details>`).join('')}</div></section>`;
+  return `<section class="tl-faq ${cls}"><h2 id="${esc(faq.id || 'cau-hoi-thuong-gap')}" class="tl-faq-h">${esc(faq.h2)}</h2><div class="tl-faq-list">${faq.items.map((it, i) => `<details class="tl-faq-item"><summary><span class="tl-faq-n" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span><span class="tl-faq-q">${esc(it.q)}</span><span class="tl-faq-plus" aria-hidden="true">+</span></summary><div class="tl-faq-a">${rewriteHtml(it.a)}</div></details>`).join('')}</div></section>`;
 }
 
+// Sticky rail of layered panels (S9): numbered TOC pill list first, then the app panel. The related-tools list moved to the
+// bento strip under the article (relatedStrip), so the rail no longer repeats backcom.io's "other tools" list.
 export function asideHtml(d) {
-  const app = d.app ? `<div class="tl-appcard"><p class="tl-eyebrow">${esc(d.app.eyebrow)}</p><p class="tl-appcard-t">${esc(d.app.title)}</p><p class="tl-appcard-p">${esc(d.app.text)}</p><a href="${esc(d.app.href)}" target="_blank" rel="noopener" class="tl-cta tl-appcard-cta">${esc(d.app.cta)}${ICON.arrow}</a></div>` : '';
-  const more = d.more ? `<section class="tl-more"><h3><span class="tl-more-bar"></span>${esc(d.more.title)}</h3><ul>${d.more.items.map((it) => `<li><a href="${esc(it.href)}"><span aria-hidden="true" class="tl-more-ico">${it.icon}</span><span class="tl-more-l">${esc(it.label)}</span>${ICON.chev}</a></li>`).join('')}</ul><a href="${esc(d.more.all.href)}" class="tl-more-all">${esc(d.more.all.label)}${ICON.arrowSm}</a></section>` : '';
-  const toc = d.toc ? `<nav aria-label="${esc(d.toc.label)}" class="tl-toc-side"><p>${ICON.toc}${esc(d.toc.label)}</p><ol>${d.toc.items.map((t) => `<li><a href="${esc(t.href)}" data-tocl="true">${esc(t.label)}</a></li>`).join('')}</ol></nav>` : '';
-  return `<aside class="tl-aside">${app}<div class="tl-aside-sticky">${more}${toc}</div></aside>`;
+  const app = d.app ? `<div class="tl-appcard v3-panel v3-panel--gold">${museImg('app', 64, 'tl-appcard-ic')}<p class="tl-eyebrow">${esc(d.app.eyebrow)}</p><p class="tl-appcard-t">${esc(d.app.title)}</p><p class="tl-appcard-p">${esc(d.app.text)}</p><a href="${esc(d.app.href)}" target="_blank" rel="noopener" class="tl-cta tl-appcard-cta v3-btn v3-btn--gold v3-btn--block">${esc(d.app.cta)}${ICON.arrow}</a></div>` : '';
+  const toc = d.toc ? `<nav aria-label="${esc(d.toc.label)}" class="tl-toc-side v3-panel"><p>${ICON.toc}${esc(d.toc.label)}</p><ol>${d.toc.items.map((t) => `<li><a href="${esc(t.href)}" data-tocl="true">${esc(t.label)}</a></li>`).join('')}</ol></nav>` : '';
+  return `<aside class="tl-aside"><div class="tl-aside-sticky">${toc}${app}</div></aside>`;
 }
 
-// Standard tool page (calendar, sessions, lot size, candlestick, fear & greed)
+// Related tools as a bento strip of small tiles with Muse icons (§12.6 "Bento strip"), replacing the aside list.
+export function relatedStrip(d, n = 4) {
+  if (!d.more) return '';
+  return `<section class="v3-band tl3-more" aria-labelledby="tl3-more-t"><div class="v3-wrap--wide">
+<div class="v3-head tl3-more__head">${kick(n, d.more.title)}<div class="v3-head__row"><h2 id="tl3-more-t" class="v3-h2">${esc(d.more.title)}</h2><p class="v3-lead"><a href="${esc(d.more.all.href)}" class="v3-link tl-more-all">${esc(d.more.all.label)}${ICON.arrowSm}</a></p></div></div>
+<ul class="tl3-strip tl-more">${d.more.items.map((it) => `<li><a href="${esc(it.href)}" class="tl3-tile v3-panel">${museImg(museFor(it.href), 64, 'tl3-tile__ic')}<span class="tl-more-l">${esc(it.label)}</span>${ICON.chev}</a></li>`).join('')}</ul>
+</div></section>`;
+}
+
+// Standard tool page (calendar, sessions, lot size, candlestick, fear & greed): header band → full-width instrument panel
+// (control rail + result hero, laid out per tool in tools.css) → 8/4 article + sticky rail → related-tools bento strip.
+// The /app tool pages embed this page's tool by matching `<section class="bct-tool tl-tool"…</section>` directly followed by
+// `<div class="bct-below">` (src/pages/app/tools.mjs), so that class string and adjacency are kept on purpose.
 export function toolPage(ctx, { lang, key, d, tool, toolAttr, js = [], head = '', extraBelow = '', features = FEATURES[key] && FEATURES[key][lang] }) {
   const url = ROUTES[key][lang];
   const g = d.guide;
@@ -122,12 +164,12 @@ export function toolPage(ctx, { lang, key, d, tool, toolAttr, js = [], head = ''
   const article = d.articleNested
     ? `<div>${`<article class="bct-article">${rewriteHtml(d.article)}</article>`}</div>`
     : `<div>${rewriteHtml(d.article)}</div>`;
-  const body = `<main id="main" class="tl-main"><div class="tl-wrap">${band()}
-${crumbs(d.crumbs, d.crumbAria)}
-<header class="tl-head"><div aria-hidden="true" class="tl-aurora"></div><h1>${esc(d.h1)}</h1><p class="tl-lead">${esc(d.lead)}</p>${d.howto ? `<a href="${esc(d.howto.href)}" class="tl-howto" data-md-skip>${esc(d.howto.label)}${ICON.down}</a>` : ''}</header>
-<section class="bct-tool tl-tool" data-tool="${esc(toolAttr)}" data-md-skip>${tool}</section>
-<div class="bct-below"><div class="bct-article tl-minw0">${guideHtml(g)}${mobileToc}${article}${d.faq ? faqHtml(d.faq) : ''}${extraBelow}</div>${asideHtml(d)}</div>
-</div></main>`;
+  const body = `<main id="main" class="tl-main tl3 tl3--${esc(key)}">
+${toolBand({ lang, key, crumbsHtml: crumbs(d.crumbs, d.crumbAria), h1: d.h1, lead: d.lead, howto: d.howto })}
+<div class="v3-wrap--wide tl3-stage"><section class="bct-tool tl-tool" data-tool="${esc(toolAttr)}" data-md-skip>${tool}</section>
+<div class="bct-below"><div class="bct-article tl-minw0">${guideHtml(g)}${mobileToc}${article}${d.faq ? faqHtml(d.faq) : ''}${extraBelow}</div>${asideHtml(d)}</div></div>
+${relatedStrip(d)}
+</main>`;
   const html = ctx.renderPage({
     lang, url, title: d.title, description: d.description, body,
     css: ['/assets/css/pages/tools.css'],

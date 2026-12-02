@@ -345,11 +345,14 @@ async function turboJoin() {
 }
 
 // ---------------------------------------------------------------- PROMO-11 copy chips
+// Exness partner code is bc1000 / one.toexness.com/a/bc1000 (docs/DECISIONS.md "Exness partner codes", owner 2026-12-02);
+// the copy-chip behaviour checked below is unchanged, only the expected values follow the data.
+const EXNESS_CODE = 'bc1000';
 async function turboCopy() {
   if (!want('PROMO-11')) return;
   for (const [mode, label] of [['resolve', 'clipboard API'], ['reject', 'writeText rejects -> textarea fallback'], ['absent', 'no clipboard API -> textarea fallback']]) {
     const p = await open('/vi/exness-turbo', { clip: mode });
-    const btn = p.locator('#tb-panel-fresh [data-copy="backcomio"]').first();
+    const btn = p.locator('#tb-panel-fresh [data-copy="' + EXNESS_CODE + '"]').first();
     const aria = await btn.getAttribute('aria-label');
     await btn.click();
     await p.waitForTimeout(80);
@@ -360,13 +363,13 @@ async function turboCopy() {
     const st2 = await p.evaluate(() => ({ clip: window.__clip.length, exec: window.__exec.length }));
     await p.waitForTimeout(1650);
     const s2 = await btn.evaluate((b) => b.classList.contains('is-done'));
-    const path = mode === 'resolve' ? eq(st.clip, ['backcomio']) && st.exec.length === 0 : st.exec.includes('copy');
+    const path = mode === 'resolve' ? eq(st.clip, [EXNESS_CODE]) && st.exec.length === 0 : st.exec.includes('copy');
     rec('PROMO-11', `TV-053 ${mode}`, s1 && !s2 && path && st2.clip === st.clip.length && st2.exec === st.exec.length && aria === 'Sao chép: Mã giới thiệu', `${label}: .is-done ${s1} -> ${s2} after 1600ms, second click ignored, aria "${aria}"`);
     await close(p);
   }
   const p = await open('/vi/exness-turbo');
   const vals = await p.evaluate(() => [...new Set([...document.querySelectorAll('[data-copy]')].map((b) => b.dataset.copy))]);
-  rec('PROMO-11', 'values', vals.includes('backcomio') && vals.includes('https://one.toexness.com/a/backcomio'), `copy values ${vals.join(', ')}`);
+  rec('PROMO-11', 'values', vals.includes(EXNESS_CODE) && vals.includes('https://one.toexness.com/a/' + EXNESS_CODE), `copy values ${vals.join(', ')}`);
   await close(p);
 }
 
@@ -422,7 +425,8 @@ async function turboBoard() {
   await p.click('.tb-board__more summary');
   const shown = await p.evaluate(() => [...document.querySelectorAll('.tb-board details tbody tr')].every((tr) => tr.checkVisibility()));
   rec('PROMO-13', 'TV-054', shown, `expand shows ranks 11..${N}`);
-  rec('PROMO-13', 'cta', got.cta === 'https://app.backcom.io/vi/login', `connect CTA ${got.cta}`);
+  // app on our own domain (docs/DECISIONS.md "NO backcom.io anywhere"): /vi/app/login replaced app.backcom.io/vi/login
+  rec('PROMO-13', 'cta', got.cta === '/vi/app/login', `connect CTA ${got.cta}`);
   await close(p);
 }
 
@@ -738,7 +742,7 @@ async function seo() {
   const t = await (await fetch(base + '/vi/exness-turbo')).text();
   const node = JSON.parse(t.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])['@graph'].find((n) => n['@id'] && n['@id'].endsWith('#rebate'));
   const props = node ? Object.fromEntries(node.additionalProperty.map((p) => [p.name, p.value])) : {};
-  rec('SEO', 'rebate-offer', props['XAUUSD Standard'] === turboData.vi.calcProps.rates.std && props['Mã đối tác'] === 'backcomio', `factual rebate offer on Turbo: ${JSON.stringify(props)}`);
+  rec('SEO', 'rebate-offer', props['XAUUSD Standard'] === turboData.vi.calcProps.rates.std && props['Mã đối tác'] === EXNESS_CODE, `factual rebate offer on Turbo: ${JSON.stringify(props)}`);
 }
 
 function summary() {

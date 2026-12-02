@@ -1,5 +1,8 @@
 // T4-tools: /vi/tools/kiem-tra-tai-khoan + /en/tools/account-checker
-import { readJSON, esc, titleCase, band, crumbs, faqHtml, jsonScript, ROUTES, alts, ICON, toolSeo } from './_shared.mjs';
+import { readJSON, esc, titleCase, crumbs, faqHtml, jsonScript, ROUTES, alts, ICON, toolSeo, toolBand, museImg, kick } from './_shared.mjs';
+// Layout v3 (docs/brand/LAYOUT-V3.md §12.6): idle state of the result hero before the first check (presentation copy only)
+const IDLE = { vi: { t: 'Kết quả hiện ở đây', p: 'Chọn sàn, nhập email hoặc số tài khoản rồi bấm kiểm tra. Kết quả hiện ngay trong khung này.', k: ['Tìm ở đâu', 'Câu hỏi', 'Ứng dụng'] },
+  en: { t: 'Your result appears here', p: 'Pick your broker, enter the email or account number and run the check. The answer shows up right in this panel.', k: ['Where to find it', 'Questions', 'App'] } };
 
 import { filterBrokers, isSupported, venueOf, kindSupported } from '../../config/brokers.mjs';
 
@@ -55,10 +58,12 @@ export default async function (ctx) {
     const whereId = lang === 'vi' ? 'tim-o-dau' : 'where-to-find';
     const app = lang === 'vi' ? '/vi/app' : '/app'; // BackComTrader App on our own domain (old app subdomain retired)
     const faq = { id: 'cau-hoi-thuong-gap', h2: t.faq.h2, items: t.faq.items.map((it) => ({ q: titleCase(it.q), a: esc(it.a) })) };
-    const body = `<main id="main" class="tl-main"><div class="tl-wrap" data-tool="account-check">${band()}<div class="ac-col">
-${crumbs(d.crumbs, d.crumbAria)}
-<header class="ac-head"><div aria-hidden="true" class="tl-aurora"></div><p class="ac-badge"><span></span>${esc(t.seo.badge)}</p><h1>${esc(t.seo.h1)}</h1><p class="ac-lead">${esc(t.seo.lead)}</p></header>
-<section class="bct-tool ac-tool" data-md-skip aria-label="${esc(t.seo.menuLabel)}"><div class="ac-col" data-ac-root>
+    const I = IDLE[lang];
+    // v3: header band → instrument panel with the form as the control rail and the result as the hero → numbered sections
+    const body = `<main id="main" class="tl-main tl3 tl3--account">
+${toolBand({ lang, key: 'account', crumbsHtml: crumbs(d.crumbs, d.crumbAria), h1: t.seo.h1, lead: t.seo.lead, kicker: t.seo.badge })}
+<div class="v3-wrap--wide tl3-stage" data-tool="account-check">
+<section class="bct-tool ac-tool" data-md-skip aria-label="${esc(t.seo.menuLabel)}"><div class="ac-col ac3" data-ac-root>
 <form novalidate aria-busy="false" class="ac-form">
  ${brokers.crypto.length && brokers.forex.length ? `<div role="group" aria-label="${esc(t.form.forex)} / ${esc(t.form.crypto)}" class="ac-kinds">${['forex', 'crypto'].map((k) => `<button type="button" data-kind="${k}" aria-pressed="${k === 'forex'}">${esc(t.form[k])}<span>${brokers[k].length}</span></button>`).join('')}</div>` : ''}
  <fieldset class="ac-fs"><legend>${esc(t.form.pickBroker)}</legend><div class="ac-brokers" data-ac="brokers"></div>${t.form.viCryptoNote ? `<p class="ac-vinote" data-ac="vinote" hidden>${esc(t.form.viCryptoNote)}</p>` : ''}</fieldset>
@@ -70,13 +75,14 @@ ${crumbs(d.crumbs, d.crumbAria)}
  <div role="status" aria-live="polite" class="tl-sr" data-ac="status"></div>
  <p class="ac-privacy"><span class="ac-privacy-l"><span class="ac-lock">${LOCK}</span>${esc(t.form.privacy)}</span><span class="ac-remaining" data-ac="remaining" hidden></span></p>
 </form>
-<div aria-live="polite" class="ac-out" data-ac="result"></div>
+<div class="ac3-hero"><div class="ac-idle" aria-hidden="true">${museImg('account-check', 120, 'ac-idle__img')}<p class="ac-idle__t">${esc(I.t)}</p><p class="ac-idle__p">${esc(I.p)}</p></div><div aria-live="polite" class="ac-out" data-ac="result"></div></div>
 </div></section>
-<section class="ac-howto" aria-labelledby="${whereId}"><h2 id="${whereId}">${esc(t.howTo.h2)}</h2><ul>${t.howTo.items.map((it) => `<li><h3>${esc(titleCase(it.broker))}</h3><p class="ac-what">${esc(it.what)}</p><p class="ac-where">${esc(it.where)}</p></li>`).join('')}</ul></section>
-<div class="ac-faqwrap">${faqHtml(faq)}</div>
-<section class="ac-app" aria-labelledby="backcom-app" data-md-skip><div class="ac-app-grid"><div class="tl-minw0"><p class="tl-eyebrow">BackComTrader App</p><h2 id="backcom-app">${esc(t.appCta.h2)}</h2><p>${esc(t.appCta.text)}</p></div>
-<div class="ac-app-btns"><a href="${app}/register" target="_blank" rel="noopener" class="tl-cta ac-app-pri">${esc(t.appCta.register)}${ICON.arrow}</a><a href="${app}/login" target="_blank" rel="noopener" class="ac-app-sec">${esc(t.appCta.login)}</a></div></div></section>
-</div></div></main>${jsonScript('ac-config', { lang, t, brokers })}`;
+</div>
+<section class="v3-sec ac-howto" aria-labelledby="${whereId}"><div class="v3-wrap"><div class="v3-head">${kick(1, I.k[0])}<div class="v3-head__row"><h2 id="${whereId}" class="v3-h2">${esc(t.howTo.h2)}</h2></div></div><ul>${t.howTo.items.map((it) => `<li class="v3-panel"><h3>${esc(titleCase(it.broker))}</h3><p class="ac-what v3-inset">${esc(it.what)}</p><p class="ac-where">${esc(it.where)}</p></li>`).join('')}</ul></div></section>
+<section class="v3-sec v3-band ac-faqwrap"><div class="v3-wrap">${kick(2, I.k[1])}${faqHtml(faq)}</div></section>
+<section class="v3-sec ac-app3" aria-labelledby="backcom-app" data-md-skip><div class="v3-wrap"><div class="ac-app v3-panel v3-panel--gold"><div class="ac-app-grid"><div class="tl-minw0">${kick(3, I.k[2])}<p class="tl-eyebrow">BackComTrader App</p><h2 id="backcom-app">${esc(t.appCta.h2)}</h2><p>${esc(t.appCta.text)}</p></div>
+<div class="ac-app-btns"><a href="${app}/register" target="_blank" rel="noopener" class="tl-cta ac-app-pri v3-btn v3-btn--gold v3-btn--lg">${esc(t.appCta.register)}${ICON.arrow}</a><a href="${app}/login" target="_blank" rel="noopener" class="ac-app-sec v3-btn v3-btn--line v3-btn--lg">${esc(t.appCta.login)}</a></div>${museImg('app', 160, 'ac-app__img')}</div></div></div></section>
+</main>${jsonScript('ac-config', { lang, t, brokers })}`;
     const title = d.title || t.seo.title, description = d.description || t.seo.description;
     const html = ctx.renderPage({ lang, url, title, description, body, css: ['/assets/css/pages/tools.css'],
       js: ['/assets/js/pages/tools-account.js'], bodyClass: 'page-tools page-tool-account', chrome: 'full', alternates: alts('account') });

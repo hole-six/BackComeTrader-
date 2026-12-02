@@ -3,7 +3,7 @@
 // Data: src/data/vi/static/forex.json (devtools/T1-forexdata.cjs). Carousel behaviour = ElementorRuntime (module 23535).
 import { esc, data, meta, PAGES, img, ico, seoPage, hiddenVenue } from './_shared.mjs';
 import { itemList } from '../../lib/seo.mjs';
-import { localize } from './static.mjs';
+import { localize, v3Find, v3Kids, v3AddCls, v3Hero, v3Sec } from './static.mjs';
 
 const ICON = {
   copy: '<svg aria-hidden="true" viewBox="0 0 448 512" width="14" height="14" fill="currentColor"><path d="M320 448v40c0 13.255-10.745 24-24 24H24c-13.255 0-24-10.745-24-24V120c0-13.255 10.745-24 24-24h72v296c0 30.879 25.121 56 56 56h168zm0-344V0H152c-13.255 0-24 10.745-24 24v368c0 13.255 10.745 24 24 24h272c13.255 0 24-10.745 24-24V128H344c-13.2 0-24-10.8-24-24zm120.971-31.029L375.029 7.029A24 24 0 0 0 358.059 0H352v96h96v-6.059a24 24 0 0 0-7.029-16.97z"/></svg>',
@@ -46,19 +46,27 @@ export default async function (ctx) {
   d.popups = Object.fromEntries(Object.entries(d.popups || {}).filter(([id]) => pops.has(String(id))));
   const m = meta(ctx, 'vi', 'forex'); const url = PAGES.forex.vi;
   const s = d.settings;
-  const body = `<main id="main" class="st-main fx-page">
-  <div aria-hidden="true" class="bc-page-band st-band"><div class="bc-hero-band"></div><div class="bc-hero-dots"></div></div>
-  <div class="fx-seo">${localize(d.intro).replace(/ class="(?!bc-seo-page)[^"]*"/g, '')}</div>
-  <section class="fx-list" aria-labelledby="fx-list-t">
+  // Layout v3 (docs/brand/LAYOUT-V3.md §12.9, instrument-first): the article's H1 + lead become a centred display hero, the
+  // broker carousel is the full-width instrument, the rest of the article follows in a reading band (numbered heads, perk
+  // tiles, frameless step timeline). Carousel markup, settings and popups are unchanged (HS-050/HS-051).
+  const intro = localize(d.intro).replace(/ class="(?!bc-seo-page)[^"]*"/g, '');
+  const article = v3Find(intro, '.bc-seo-page');
+  const parts = article ? v3Kids(article.inner) : [];
+  const h1 = parts.find((n) => n.tag === 'h1'); const lead = parts.find((n) => n.tag === 'p');
+  const rest = parts.filter((n) => n !== h1 && n !== lead).map((n) => (n.tag === 'ol' ? v3AddCls(n.outer, 'sv3-tl sv3-tl--text') : n.tag === 'ul' && /<strong>/.test(n.outer) ? v3AddCls(n.outer, 'sv3-perks') : n.tag === 'ul' ? v3AddCls(n.outer, 'sv3-fxchips') : n.outer)).join('');
+  const list = `<section class="fx-list" aria-labelledby="fx-list-t">
     <div class="fx-list__head"><h2 id="fx-list-t">${esc(d.title)}</h2><div class="fx-list__more">${esc(d.more)}</div></div>
     <div class="fx-car" data-fx-car='${esc(JSON.stringify(s))}' role="region" aria-roledescription="carousel" aria-label="Carousel">
       <div class="fx-track" aria-live="off">${d.cards.map((c, i) => card(c, i, d.cards.length)).join('')}</div>
       <div class="fx-dots" role="tablist" data-md-skip>${d.cards.map((c, i) => `<button type="button" class="fx-dot${i === 0 ? ' is-on' : ''}" aria-label="Go to slide ${i + 1}" data-go="${i}"></button>`).join('')}</div>
     </div>
-  </section>
+  </section>`;
+  const body = h1 && lead
+    ? `<main id="main" class="st-main fx-page sv3"><div class="sv3-page">${v3Hero({ key: 'forex', h1: h1.outer, lead: lead.outer, instr: `<div class="v3-panel sv3-panel sv3-fxpanel">${list}</div>`, scene: 'bc-ic-forex' })}${v3Sec(`<div class="fx-seo sv3-read"><div class="bc-seo-page">${rest}</div></div>`, { band: true, cls: 'sv3-fxread' })}</div>
   ${Object.entries(d.popups || {}).map(([id, p]) => popup(id, p)).join('')}
-</main>`;
-  const page = ctx.renderPage({ lang: 'vi', url, title: m.title, description: m.description, body, css: ['/assets/css/pages/home.css', '/assets/css/pages/static-upgrade.css'], js: ['/assets/js/pages/home.js'], bodyClass: 'page-forex', chrome: 'full', alternates: { vi: url } });
+</main>`
+    : `<main id="main" class="st-main fx-page"><div class="fx-seo">${intro}</div>${list}${Object.entries(d.popups || {}).map(([id, p]) => popup(id, p)).join('')}</main>`;
+  const page = ctx.renderPage({ lang: 'vi', url, title: m.title, description: m.description, body, css: ['/assets/css/pages/home.css', '/assets/css/pages/static-upgrade.css', '/assets/css/pages/static-v3.css'], js: ['/assets/js/pages/home.js'], bodyClass: 'page-forex', chrome: 'full', alternates: { vi: url } });
   // itemList of the brokers shown in the carousel (their guide links), per INTEGRATION.md T1 table
   const items = d.cards.map((c) => { const g = c.links.filter((l) => l.text !== 'HOT')[1]; return { name: c.name, url: g && g.href && g.href !== '#' ? href(g.href) : url }; });
   return [{ url, html: await seoPage(ctx, page, { key: 'forex', lang: 'vi', url, m, alternates: { vi: url }, schema: [itemList(items, { url, name: d.title })] }) }];

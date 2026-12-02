@@ -4,7 +4,8 @@ import { join } from 'node:path';
 import { esc, img, localizeHtml, data, meta, PAGES, ico, wh, partnerCounts, brokersFromData, BRAND, brandHtml, brandText, brandMark, brandDeep,
   isSupported, isHiddenHref, venueOf, kindSupported, hiddenVenue, supportedNames, joinNames } from './_shared.mjs';
 import { applySeo, financialService, faqPage } from '../../lib/seo.mjs';
-import { HERO_V2, statIcon, stepIcon, hubSection } from './home-v2.mjs'; // home v2 identity pass (docs/research/home-v2/NOTES.md)
+import { HERO_V2 } from './home-v2.mjs'; // home v2 identity pass (hero copy; docs/research/home-v2/NOTES.md)
+import { homeV3Body } from './home-v3.mjs'; // layout v3 composition (docs/brand/LAYOUT-V3.md)
 
 const fmtInt = (n, lang) => '$' + Math.round(n).toLocaleString(lang === 'vi' ? 'vi-VN' : 'en-US', { maximumFractionDigits: 0 });
 
@@ -148,48 +149,6 @@ function exchangeSection(d, lang) {
 </div>`;
 }
 
-// ---------- rebate calculator (port of RebateCalc, chunk module 93692) ----------
-function calcCard(d, lang) {
-  const c = d.calc; const ui = d.calcUi;
-  const forex = c.brokers.filter((b) => b.market === 'forex' && b.perLot);
-  const crypto = c.brokers.filter((b) => b.market === 'crypto' && b.rebate > 0);
-  const mode = lang !== 'vi' && crypto.length ? 'crypto' : 'forex';
-  const list = mode === 'crypto' ? crypto : forex;
-  const B = list[0];
-  const lots = 50; const sliderC = Math.round(Math.log(100) / Math.log(2000) * 100);
-  const vol = (() => { const g = 1e4 * Math.pow(2000, sliderC / 100); const f = Math.pow(10, Math.floor(Math.log10(g)) - 1); return Math.round(g / f) * f; })();
-  const O = mode === 'crypto' ? vol * c.feeCrypto * (B.rebate / 100) : lots * B.perLot;
-  const res = lang === 'vi' ? { month: 'Hoàn mỗi tháng', year: 'Mỗi năm' } : { month: 'Rebate / month', year: 'Per year' };
-  const compact = (n) => '$' + new Intl.NumberFormat(lang === 'vi' ? 'vi-VN' : 'en-US', { notation: 'compact', maximumFractionDigits: 1 }).format(n);
-  const estF = (e) => (lang === 'vi' ? `Ước tính theo mức hoàn ${e}. Số thực tế tùy cặp tiền và loại tài khoản.` : `Estimate at ${e}. Actual amount depends on symbol and account type.`);
-  const estC = (e, t) => (lang === 'vi' ? `Ước tính: phí giao dịch ${e} × hoàn ${t}. Phí thực tế tùy sàn và loại lệnh.` : `Estimate: ${e} trading fee × ${t} rebate. Actual fees vary by exchange and order type.`);
-  const feePct = `${(100 * c.feeCrypto).toLocaleString(lang === 'vi' ? 'vi-VN' : 'en-US', { maximumFractionDigits: 3 })}%`;
-  const ctaWith = (v, n) => (lang === 'vi' ? `Nhận ~${v}/tháng với ${n}` : `Get ~${v}/month with ${n}`);
-  const cfg = { mode, lang, feeCrypto: c.feeCrypto, perLotSuffix: ui.perLot, ofFees: lang === 'vi' ? 'phí' : 'of fees', suffixForex: c.suffixForex, calcCta: ui.calcCta,
-    brokers: list.map((b) => ({ name: b.name, perLot: b.perLot, rebate: b.rebate, url: b.url })),
-    t: { estF: estF('{x}'), estC: estC('{fee}', '{r}'), cta: ctaWith('{v}', '{n}') }, feePct };
-  return `<div class="bcx" data-md-skip data-calc='${esc(JSON.stringify(cfg))}'>
-  <div class="bcx-stage">
-    <div class="bcx-top"><p class="bcx-title">${esc(d.hero.calcTitle)}</p><span class="bcx-rate" data-calc-rate>${mode === 'crypto' ? `${B.rebate}% ${cfg.ofFees}` : `$${B.perLot}${ui.perLot}`}</span></div>
-    <div class="bcx-net" data-calc-net>
-      <fieldset class="bcx-field"><legend class="sr-only">${esc(ui.calcBroker)}</legend><div class="bcx-chips">${list.map((b, i) => `<button type="button" aria-pressed="${i === 0}" data-chip="${i}" class="bcx-chip"><img src="${esc(img(b.logo))}" alt="" width="22" height="22" loading="lazy">${esc(b.name)}</button>`).join('')}</div></fieldset>
-      <div class="bcx-hubrow"><span class="bcx-hub" data-calc-hub>${brandMark(28)}${BRAND.name}</span></div>
-    </div>
-    <span aria-hidden="true" class="bcx-pay" data-calc-pay style="--pay:${Math.max(0.5, Math.min(1.6, 1.6 - 0.32 * Math.log10(1 + O))).toFixed(2)}s"></span>
-    <div class="bcx-box">
-      <label for="bc-calc-lots" class="bcx-lbl"><span class="bcx-lbl__t"><span aria-hidden="true" class="bcx-live"></span>${esc(mode === 'crypto' ? c.labelCrypto : c.labelForex)}</span><span class="bcx-lbl__v" data-calc-qty>${mode === 'crypto' ? compact(vol) : `${lots} ${esc(c.suffixForex)}`}</span></label>
-      ${mode === 'crypto'
-        ? `<input id="bc-calc-lots" type="range" min="0" max="100" step="1" value="${sliderC}" aria-valuetext="${compact(vol)}" class="bc-range" style="--p:${sliderC}%" data-calc-range>`
-        : `<input id="bc-calc-lots" type="range" min="1" max="500" step="1" value="${lots}" class="bc-range" style="--p:${((lots - 1) / 499) * 100}%" data-calc-range>`}
-      <div class="bcx-res"><div class="bcx-res__row"><div><p class="bcx-k">${esc(res.month)}</p><p class="bcx-month"><span aria-hidden="true" data-calc-month>${fmtInt(O, lang)}</span><span class="sr-only" aria-live="polite" data-calc-month-sr>${fmtInt(O, lang)}</span></p></div>
-        <div class="r"><p class="bcx-k">${esc(res.year)}</p><p class="bcx-year"><span aria-hidden="true" data-calc-year>${fmtInt(12 * O, lang)}</span><span class="sr-only" aria-live="polite" data-calc-year-sr>${fmtInt(12 * O, lang)}</span></p></div></div>
-        <p class="bcx-est" data-calc-est>${esc(mode === 'crypto' ? estC(feePct, `${B.rebate}%`) : estF(`$${B.perLot}${ui.perLot}`))}</p></div>
-    </div>
-  </div>
-  <div class="bcx-foot"><a href="${esc(B.url)}" target="_blank" rel="nofollow noopener" data-track="broker_signup" data-track-broker="${esc(B.name)}" data-track-lots="${mode === 'crypto' ? `vol:${Math.round(vol)}` : lots}" class="hm-btn hm-btn--cta hm-btn--block hm-btn--h44" data-calc-cta><span data-calc-cta-t>${esc(O > 0 ? ctaWith(fmtInt(O, lang), B.name) : ui.calcCta)}</span>${ico.arrow()}</a></div>
-</div>`;
-}
-
 // ---------- compare table (port of CompareRows, chunk module 30164) ----------
 function compare(d, lang) {
   const cmp = d.cmp; const bad = cmp.cards.find((e) => e.kind === 'bad'); const good = cmp.cards.find((e) => e.kind !== 'bad');
@@ -253,198 +212,10 @@ function supportedPosts(ctx, lang, list) {
   return [...out, ...more].slice(0, list.length);
 }
 
-function blogSection(ctx, d, lang) {
-  const b = d.blog; const posts = supportedPosts(ctx, lang, latestPosts(ctx, lang, b.posts));
-  const meta = (p) => `<span class="bl-meta"><span class="bl-cat">${esc(p.cat)}</span><span aria-hidden="true" class="bl-dot"></span><span class="bl-date">${esc(p.date)}</span></span>`;
-  const pic = (p, cls) => p.img ? `<img src="${esc(p.img)}" alt="${esc(p.title)}" width="1200" height="675" loading="lazy" decoding="async" class="${cls}">` : `<span class="${cls} bl-ph"></span>`;
-  const [lead, ...rest] = posts; const side = rest.slice(0, 4); const bottom = rest.slice(4, 8);
-  return `<section class="hm-wrap hm-sec">
-  <div class="hm-head"><div class="hm-head__txt"><h2 data-rv class="hm-h2">${esc(b.h2)}</h2><p data-rv class="hm-sub">${esc(b.sub)}</p></div>
-    <div data-rv class="bl-links">${b.links.map((l, i) => `<a href="${esc(l.href)}" class="${i === b.links.length - 1 ? 'bl-link bl-link--cta' : 'bl-link'}">${esc(l.text)}${i === b.links.length - 1 ? ico.arrow({ size: 14 }) : ''}</a>`).join('')}</div></div>
-  <div class="bl">
-    <div class="bl-top">
-      ${lead ? `<a href="${esc(lead.href)}" data-rv="left" class="bl-lead"><span class="bl-lead__img">${pic(lead, 'bl-img')}</span><span class="bl-lead__body">${meta(lead)}<h3>${esc(lead.title)}</h3><p>${esc(lead.desc)}</p></span></a>` : ''}
-      <ul class="bl-side">${side.map((p) => `<li data-rv="right"><a href="${esc(p.href)}" class="bl-row"><span class="bl-row__img">${pic(p, 'bl-img')}</span><span class="bl-row__body">${meta(p)}<h3>${esc(p.title)}</h3><p>${esc(p.desc)}</p></span></a></li>`).join('')}</ul>
-    </div>
-    <ul class="bl-grid">${bottom.map((p) => `<li data-rv><a href="${esc(p.href)}" class="bl-card"><span class="bl-card__img">${pic(p, 'bl-img')}</span><span class="bl-card__body">${meta(p)}<h3>${esc(p.title)}</h3><p>${esc(p.desc)}</p></span></a></li>`).join('')}</ul>
-  </div>
-</section>`;
-}
-
-function body(ctx, d, lang) {
-  const h = d.hero; const w = d.what; const st = d.steps; const app = d.app; const why = d.why; const eco = d.eco; const tw = d.tw; const fq = d.faq; const pt = d.partner; const tl = d.tools;
-  const cta = (a, i, pill = false) => `<a href="${esc(a.href)}" class="hm-btn ${i === 0 ? 'hm-btn--cta hm-btn--glow' : (pill ? 'hm-btn--line' : 'hm-btn--ghost')}${pill ? ' hm-btn--pill' : ''}">${esc(a.text)}${i === 0 ? ico.arrow() : ''}</a>`;
-  // qa-visual: the mobile cycle list repeats the desktop SVGs; desktop is display:none on phones and Chrome does not paint
-  // url(#id) gradients whose <defs> sit in a display:none subtree, so the mobile copies get their own ids.
-  const mobileIds = (svg) => String(svg).replace(/id="([^"]+)"/g, 'id="$1-m"').replace(/url\(#([^)]+)\)/g, 'url(#$1-m)');
-  const cycleCard = (c) => `<div class="bc-cycle-card hm-cyc-card${c.wide ? ' is-wide' : ''}${c.avatar ? ' is-you' : ''}" style="${esc(c.style)}"><span aria-hidden="true" class="hm-cyc-card__ic">${c.avatar ? `<span class="hm-cyc-av" style="background-image:url(${img(c.avatar)})"></span>` : `<span class="bc-c3d">${c.svg}</span>`}</span><span class="hm-cyc-card__txt"><span class="hm-cyc-card__t">${esc(c.title)}</span><span class="hm-cyc-card__d">${esc(c.desc)}</span></span></div>`;
-  const order = [2, 0, 1]; // mobile list: You → Broker → Backcom.io
-  const twCols = tw.cols;
-  const speeds = [26, 20, 30];
-  const tcard = (f) => `<figure class="tw-card"><div class="tw-inner"><blockquote>“${esc(f.quote)}”</blockquote><figcaption>${f.avatar ? `<img src="${esc(img(f.avatar))}" alt="" width="40" height="40" loading="lazy">` : '<span class="tw-av"></span>'}<span><b>${esc(f.name)}</b><span>${esc(f.role)}</span></span></figcaption></div></figure>`;
-  return `<div class="hm" data-home>
-  <div aria-hidden="true" class="hm-sticky" data-sticky-cta data-md-skip><a href="#san" tabindex="-1" class="hm-btn hm-btn--cta hm-btn--block hm-sticky__a">${esc(h.sticky)} ${ico.arrow()}</a></div>
-
-  <section id="bc-hero" data-loop class="hm-hero">
-    <div aria-hidden="true" class="bc-hero-band"></div><div aria-hidden="true" class="bc-hero-dots"></div><div aria-hidden="true" class="hm-hero__fade"></div>
-    <div class="hm-wrap hm-hero__grid">
-      <div class="hm-hero__copy">
-        <p class="hm-badge"><span class="hm-badge__av">${h.avatars.map((a) => `<span style="background-image:url(${img(a)})"></span>`).join('')}</span><span class="nw"><span class="hm-badge__n">${esc(h.badgeCount)}</span> ${esc(h.badgeText)}</span></p>
-        <h1 class="hm-h1">${h.h1html || `<span class="bc-grad-text">${esc(h.h1a)}</span> <span class="hm-h1__b">${esc(h.h1b)}</span>`}</h1>
-        <p class="hm-lead">${esc(h.sub)}</p>
-        <div class="hm-ctas" data-md-skip>${h.ctas.map((a, i) => cta(a, i)).join('')}</div>
-        <dl class="hm-stats">${h.stats.map((s, i) => `<div>${statIcon(i)}<dt>${esc(s.label)}</dt><dd>${esc(s.value)}</dd></div>`).join('')}</dl>
-      </div>
-      <div id="bc-calc" class="hm-hero__calc">${calcCard(d, lang)}</div>
-    </div>
-  </section>
-
-  <section class="hm-wrap hm-what-s">
-    <div data-rv="pop" class="hm-what">
-      <div aria-hidden="true" class="bc-hero-glow hm-what__glow"></div>
-      <div class="hm-what__grid">
-        <div class="hm-what__copy">
-          <h2 data-rv class="hm-h2">${esc(w.h2)}</h2>
-          ${w.p.map((p) => `<p data-rv class="hm-what__p">${esc(p)}</p>`).join('')}
-          <div data-rv class="hm-ctas hm-ctas--what" data-md-skip>${w.ctas.map((a, i) => cta(a, i, true)).join('')}</div>
-          ${w.read ? `<p data-rv class="hm-what__read">${esc(w.readLabel)} <a href="${esc(w.read.href)}">${esc(w.read.text)}</a></p>` : ''}
-          ${w.note ? `<p data-rv class="hm-what__note">${esc(w.note)}</p>` : ""}
-        </div>
-        <div data-rv="right" class="hm-what__viz">
-          <div aria-hidden="true" class="hm-cyc">
-            <div class="bc-cycle-glow hm-cyc__glow"></div>
-            ${w.cycleSvg.replace('<svg ', '<svg class="hm-cyc__svg" ')}
-            <div class="hm-cyc__center"><p class="hm-cyc__amt"><span data-countup="${esc(w.amount)}">${esc(w.amount)}</span></p><p class="hm-cyc__cap">${esc(w.caption)}</p></div>
-            ${w.chips.map((c) => `<span class="bc-cycle-chip hm-cyc-chip" style="${esc(c.style)}">${esc(c.text)}</span>`).join('')}
-            ${w.cards.map(cycleCard).join('')}
-          </div>
-          <div class="hm-cycm">
-            <p class="hm-cycm__amt"><span data-countup="${esc(w.amount)}">${esc(w.amount)}</span><span class="hm-cycm__cap">${esc(w.caption)}</span></p>
-            <ol class="hm-cycm__list">${order.map((ci, k) => { const c = w.cards[ci]; return `<li><div class="bc-cycle-card hm-cycm__card${c.avatar ? ' is-you' : ''}"><span aria-hidden="true" class="hm-cyc-card__ic">${c.avatar ? `<span class="hm-cyc-av" style="background-image:url(${img(c.avatar)})"></span>` : `<span class="bc-c3d">${mobileIds(c.svg)}</span>`}</span><span class="hm-cyc-card__txt"><span class="hm-cyc-card__t">${esc(c.title)}</span><span class="hm-cyc-card__d">${esc(c.desc)}</span></span></div>
-              <div class="hm-cycm__step"><span class="bc-cycle-vline"></span><span class="bc-cycle-chip hm-cycm__chip"><span aria-hidden="true">↓</span>${esc(w.chips[k]?.text || '')}</span></div></li>`; }).join('')}</ol>
-            <p class="hm-cycm__back"><span>↺</span>${esc(w.cards[2].title)}</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="san" class="hm-band hm-san">
-    <div class="hm-wrap hm-sec">
-      <div class="hm-head"><div class="hm-head__txt"><h2 data-rv class="hm-h2">${esc(d.ex.title)}</h2><p data-rv class="hm-sub">${esc(d.ex.sub)}</p></div>
-        <div data-rv><a href="${esc(d.exHead.allHref)}" class="hm-link">${esc(d.exHead.allText)} ${ico.arrow({ size: 14 })}</a></div></div>
-      <div data-rv class="hm-mt8">${exchangeSection(d, lang)}</div>
-    </div>
-  </section>
-
-  <section class="hm-wrap hm-sec">
-    <div class="hm-head"><div class="hm-head__txt"><h2 data-rv class="hm-h2">${esc(d.cmpHead.h2)}</h2><p data-rv class="hm-sub">${esc(d.cmpHead.sub)}</p></div></div>
-    ${compare(d, lang)}
-  </section>
-
-  <section class="hm-wrap hm-sec">
-    <h2 data-rv class="hm-h2">${esc(st.h2)}</h2>
-    <ol class="hs">${st.items.map((it, i) => `<li data-rv style="--i:${i}" class="hs-card bc-spot"><div class="hs-top"><span class="hs-ic">${stepIcon(i, it.svg)}</span><span class="hs-n">${esc(it.n)}</span></div><h3>${esc(it.title)}</h3><p>${localizeHtml(it.desc)}</p></li>`).join('')}</ol>
-    ${st.foot ? `<p data-rv="fade" class="hs-foot"><span class="hs-foot__ic">${ico.check({ size: 11 })}</span><span>${esc(st.foot[0])} <span class="hs-foot__dash">—</span> <span class="hs-foot__b">${esc(st.foot[1])}</span></span></p>` : ''}
-  </section>
-
-  ${hubSection(lang)}
-
-  <section class="hm-wrap hm-app-s">
-    <div class="hm-head"><div class="hm-head__txt"><h2 data-rv class="hm-h2">${esc(app.h2)}</h2><p data-rv class="hm-sub">${esc(app.sub)}</p></div></div>
-    <div data-rv="pop" class="sb sb-stage">
-      <span class="sb-grid"></span>
-      <div class="sb-copy">
-        <p data-rv class="sb-eyebrow"><span></span>${esc(app.eyebrow)}</p>
-        <h3 data-rv class="sb-title">${esc(app.title)}</h3>
-        <p data-rv class="sb-desc">${esc(app.desc)}</p>
-        <ul aria-label="${esc(app.platformsLabel)}" data-rv class="sb-plats">${app.platforms.map((p) => `<li class="${p.on ? 'is-on' : ''}">${p.img ? `<img src="${esc(img(p.img))}" alt="" width="20" height="20">` : p.svg}<span><span class="sb-plat__n">${esc(p.name)}</span><span class="sb-plat__s">${esc(p.status)}</span></span></li>`).join('')}</ul>
-        <a href="${esc(app.cta.href)}" data-rv target="_blank" rel="noopener" class="hm-btn hm-btn--cta sb-cta">${esc(app.cta.text)} ${ico.arrow()}</a>
-      </div>
-      <div class="sb-scene">
-        <img src="${esc(img(app.img))}" alt="${esc(app.alt)}" data-rv ${wh(ctx.root, img(app.img))} loading="lazy" class="sb-phone-img">
-        <ul class="sb-chips">${app.chips.map((c, i) => `<li data-rv="pop" style="--i:${i}" class="sb-chip sb-chip--${'abcd'[i]}"><span class="sb-chip-ic">${c.svg}</span><span class="sb-chip__t">${esc(c.text)}</span></li>`).join('')}</ul>
-      </div>
-    </div>
-  </section>
-
-  <section class="hm-wrap hm-sec">
-    <div class="hm-head"><div class="hm-head__txt"><h2 data-rv class="hm-h2">${esc(why.h2)}</h2><p data-rv class="hm-sub">${esc(why.sub)}</p></div></div>
-    <div class="wb-stats"><span class="wb-stats-glow"></span><ul class="wb-list">${why.stats.map((s) => `<li data-rv class="wb-stat"><p class="wb-val">${s.svg ? s.svg + (s.sr ? `<span class="sr-only">${esc(s.sr)}</span>` : '') : (/^\d/.test(s.value) && /\d/.test(s.value) && !s.value.includes('/') ? `<span data-countup="${esc(s.value)}">${esc(s.value)}</span>` : esc(s.value))}</p><div class="wb-txt"><h3>${esc(s.title)}</h3><p>${esc(s.desc)}</p></div></li>`).join('')}</ul></div>
-  </section>
-
-  <section class="hm-wrap hm-eco-s">
-    <div data-rv="pop" class="eco-card">
-      <div class="eco-copy">
-        <h2 data-rv class="hm-h2">${esc(eco.h2a)} <span class="hm-block">${esc(eco.h2b)}</span></h2>
-        <p data-rv class="eco-p">${esc(eco.p)}</p>
-        <div data-rv class="eco-ctas" data-md-skip><a href="${esc(eco.cta.href)}" class="hm-btn hm-btn--cta hm-btn--pill">${esc(eco.cta.text)} ${ico.arrow()}</a><span class="eco-livechip"><span class="eco-live"></span>${esc(eco.live)}</span></div>
-      </div>
-      <div data-rv="pop" class="eco" aria-hidden="true">
-        <span class="eco-ring eco-ring--out"></span><span class="eco-ring eco-ring--in"></span>
-        ${eco.stars.map((s) => `<span class="eco-star" style="${esc(s)}"></span>`).join('')}
-        <span class="eco-hub"><span class="eco-hub-ring"></span><span class="bc-c3d eco-hub-c">${eco.hubSvg}</span></span>
-        <span class="eco-spin">${eco.spokes.map((s) => `<span class="eco-spoke" style="${esc(s)}"><i></i></span>`).join('')}${eco.nodes.map((n) => `<span class="eco-node" style="${esc(n.style)}"><span class="eco-tile"><img src="${esc(img(n.img))}" alt="" width="64" height="64" class="eco-3d" loading="lazy"></span><span class="eco-name">${esc(n.name)}</span></span>`).join('')}</span>
-      </div>
-      <ul class="sr-only">${eco.nodes.map((n) => `<li>${esc(n.name)}</li>`).join('')}</ul>
-    </div>
-  </section>
-
-  <section class="hm-band">
-    <div class="hm-wrap hm-sec">
-      <div class="hm-head hm-head--tw"><div class="hm-head__txt hm-head__txt--760"><h2 data-rv class="hm-h2">${esc(tw.h2)}</h2><p data-rv class="hm-sub hm-sub--tw">${esc(tw.sub)}</p></div>
-        <div data-rv class="tw-joined"><span class="tw-joined__av">${tw.joinAvatars.map((a) => `<img src="${esc(img(a))}" alt="" width="32" height="32" loading="lazy">`).join('')}</span><span><b>${esc(tw.joinCount)}</b> <span>${esc(tw.joinLabel)}</span></span></div></div>
-      <div data-rv class="tw-wall">${twCols.map((col, ci) => `<div class="tw-col"><div class="tw-track" data-tw-speed="${speeds[ci] || 26}">${col.map(tcard).join('')}</div></div>`).join('')}</div>
-      ${tw.note ? `<p class="tw-note">${esc(tw.note)}</p>` : ""}
-      <div class="st-reviews st-reviews--home"><p class="st-reviews__label">${esc(tw.reviewsLabel)}</p><ul>${tw.reviews.map((r) => `<li><a href="${esc(r.href)}" target="_blank" rel="noopener noreferrer" class="st-review"><span class="st-review__body"><span class="st-review__brand">${/trustpilot/i.test(r.href) ? '<img src="/assets/img/home/brand/reviews/trustpilot-logo-white.svg" alt="Trustpilot" width="90" height="22" class="st-on-dark"><img src="/assets/img/home/brand/reviews/trustpilot-logo-black.svg" alt="Trustpilot" width="90" height="22" class="st-on-light">' : `<img src="/assets/img/home/brand/reviews/myfxbook-icon.webp" alt="" width="22" height="22" class="st-review__ic"><span>${esc(r.name)}</span>`}</span><span class="st-review__label">${esc(r.label)}</span></span>${ico.ext({ size: 14 })}<span class="sr-only">${esc(r.sr)}</span></a></li>`).join('')}</ul></div>
-    </div>
-  </section>
-
-  ${blogSection(ctx, d, lang)}
-
-  <section class="hm-wrap hm-sec">
-    <div class="fq">
-      <div class="fq-side">
-        <h2 data-rv class="hm-h2">${esc(fq.h2)}</h2>
-        <p data-rv class="fq-sub">${esc(fq.sub)}</p>
-        <ul data-rv class="fq-contacts">${fq.contacts.map((c) => `<li><a href="${esc(c.href)}"${c.href.startsWith('mailto:') ? '' : ' target="_blank"'} rel="noopener" class="fq-contact"><span class="fq-contact__ic">${c.svg}</span><span class="fq-contact__txt"><span class="fq-contact__t">${esc(c.title)}</span><span class="fq-contact__d">${esc(c.desc)}</span></span>${ico.ext({ size: 16, cls: 'fq-contact__arr' })}</a></li>`).join('')}</ul>
-      </div>
-      <div class="fq-list" data-faq>
-        ${fq.items.length > 6 ? '<input type="checkbox" id="bc-faq-more" class="sr-only fq-more-cb" data-md-skip>' : ''}
-        ${fq.items.map((it, i) => `<details data-rv class="fq-item"${i === 0 ? ' open' : ''}${i >= 6 ? ' data-more' : ''}><summary><span class="fq-n">${String(i + 1).padStart(2, '0')}</span><span class="fq-q">${esc(it.q)}</span><span class="fq-tg">${ico.chev()}</span></summary><div class="fq-a">${localizeHtml(it.a)}</div></details>`).join('')}
-        ${fq.items.length > 6 ? `<label for="bc-faq-more" class="fq-more" data-md-skip>${esc(fq.more)} ${ico.chev()}</label>` : ''}
-      </div>
-    </div>
-  </section>
-
-  <section class="hm-wrap hm-pt-s">
-    <div data-rv="pop" class="pt-card">
-      <span class="pt-grid"></span><span class="pt-edge"></span>
-      <div class="pt-grid2">
-        <div>
-          <h2 data-rv class="hm-h2">${esc(pt.h2a)} <span class="hm-accent">${esc(pt.h2b)}</span></h2>
-          <p data-rv class="pt-p">${esc(pt.p)}</p>
-          <div data-rv class="hm-ctas hm-ctas--pt" data-md-skip>${pt.ctas.map((a, i) => `<a href="${esc(a.href)}" class="hm-btn hm-btn--pill ${i === 0 ? 'hm-btn--cta' : 'hm-btn--line'}">${esc(a.text)}${i === 0 ? ico.arrow() : ''}</a>`).join('')}</div>
-          <p data-rv class="pt-note">${esc(pt.note)}</p>
-        </div>
-        <div aria-label="${esc(pt.achvLabel)}" class="pt-side">
-          <ol data-rv="right" class="pt-achvs">${pt.achv.map((a, i) => `<li style="margin-inline:${(pt.achv.length - 1 - i) * 12}px;opacity:${[0.44, 0.72, 1][i + 3 - pt.achv.length] ?? 1};--i:${i}" class="pt-achv"><img src="${esc(img(a.img))}" alt="" width="40" height="40" loading="lazy"${i === pt.achv.length - 1 ? ' class="pt-achv__glow"' : ''}><span class="pt-achv__t"><b>${esc(a.b)}</b> <span>${esc(a.s)}</span></span><span class="pt-achv__y">${esc(a.year)}</span></li>`).join('')}</ol>
-          <div data-rv="right" class="pt-sum"><span>${esc(pt.foot[0])}</span><span class="pt-sum__v"><span class="pt-sum__dot"></span>${esc(pt.foot[1])}</span></div>
-        </div>
-      </div>
-      <div class="pt-marquee" aria-hidden="true" data-md-skip><div class="pt-track">${Array.from({ length: Math.max(4, 2 * Math.ceil(20 / Math.max(1, pt.logos.length))) }, () => 0).map(() => pt.logos.map((l) => `<img src="${esc(img(l.src))}" alt="" style="height:${l.h}px" loading="lazy" class="pt-logo">`).join('')).join('')}</div></div>
-    </div>
-    ${pt.quick?.length ? `<nav aria-label="${esc(pt.quickLabel || '')}" class="hm-quick">${pt.quick.map((q) => `<a href="${esc(q.href)}">${esc(q.text)}</a>`).join('')}</nav>` : ''}
-  </section>
-
-  <section class="hm-wrap hm-tools-s">
-    <div class="hm-tools__head"><h2 data-rv class="hm-h2">${esc(tl.h2)}</h2><a href="${esc(tl.more.href)}" class="hm-link">${esc(tl.more.text)}<span class="sr-only"> ${esc(tl.h2)}</span>${ico.arrow({ size: 14 })}</a></div>
-    <ul class="hm-tools">${tl.items.map((t) => `<li data-rv><a href="${esc(t.href)}">${esc(t.text)}${ico.arrow({ size: 14 })}</a></li>`).join('')}</ul>
-  </section>
-
-  <dialog class="xp-dialog xp-dialog--video" id="xp-video" aria-label="" data-md-skip><div class="xp-video__head"><p data-video-title></p><button type="button" class="xp-x" data-close aria-label="${esc(TX[lang].vid.close)}">${ico.close()}</button></div><div class="xp-video__frame" data-video-frame></div></dialog>
-</div>`;
-}
+// Layout v3: the homepage body lives in home-v3.mjs; these parts keep the source behaviour (exchange picker with guides,
+// link-type dialogs and copy chips; the KOL compare rows; the supported-broker post selection; the video dialog).
+const videoDialog = (lang) => `<dialog class="xp-dialog xp-dialog--video" id="xp-video" aria-label="" data-md-skip><div class="xp-video__head"><p data-video-title></p><button type="button" class="xp-x" data-close aria-label="${esc(TX[lang].vid.close)}">${ico.close()}</button></div><div class="xp-video__frame" data-video-frame></div></dialog>`;
+const v3Parts = (lang) => ({ exchangeSection, compare, latestPosts: (c, l, p) => supportedPosts(c, l, latestPosts(c, l, p)), videoDialog: videoDialog(lang) });
 
 // ---------- Supported brokers (docs/DECISIONS.md "Supported brokers", owner 2026-12-02; switch: src/config/brokers.mjs) ----------
 // The captured home data stays verbatim; at render time only the supported venues are offered: calculator chips, the broker
@@ -520,8 +291,8 @@ export default async function (ctx) {
     const url = PAGES.home[lang];
     const html = ctx.renderPage({
       lang, url, title: m.title, description: m.description,
-      body: `<main id="main" class="hm-main">${body(ctx, d, lang)}</main>`,
-      css: ['/assets/css/pages/home.css', '/assets/css/pages/home-v2.css'], js: ['/assets/js/pages/home.js'], bodyClass: 'page-home', chrome: 'full',
+      body: `<main id="main" class="hm-main">${homeV3Body(ctx, d, lang, v3Parts(lang))}</main>`,
+      css: ['/assets/css/pages/home.css', '/assets/css/pages/home-v3.css'], js: ['/assets/js/pages/home.js', '/assets/js/pages/home-v3.js'], bodyClass: 'page-home', chrome: 'full',
       alternates: PAGES.home,
     });
     out.push({

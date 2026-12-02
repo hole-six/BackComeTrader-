@@ -644,7 +644,9 @@ async function account(browser) {
   const card = () => page.evaluate(() => { const r = document.querySelector('[data-ac=result] section'); if (!r) return null; return { state: r.dataset.state, title: r.querySelector('h2').textContent, text: r.querySelector('.ac-res-p').textContent, dl: !!r.querySelector('dl'), links: [...r.querySelectorAll('a')].map((a) => [a.getAttribute('href'), a.getAttribute('target'), a.dataset.track, a.dataset.trackState, a.dataset.trackChannel || null]), remaining: (() => { const x = document.querySelector('[data-ac=remaining]'); return x.hidden ? null : x.textContent; })(), status: document.querySelector('[data-ac=status]').textContent }; });
   await run('xm', '12345', { status: 200, body: { success: true, data: { state: 'da-ve', masked: '1234•••45', checkedAt: '2026-12-01T03:00:00Z', remaining: 4, limit: 5 } } });
   let c = await card();
-  check('L59 da-ve: title + app register/login CTAs (new tab) + remaining counter', c && c.state === 'da-ve' && c.title === t.result.title['da-ve'].replace('{broker}', 'XM') && eq(c.links.slice(0, 2).map((l) => l.slice(0, 2)), [['https://app.backcom.io/register', '_blank'], ['https://app.backcom.io/login', '_blank']]) && c.remaining === t.form.remaining.replace('{n}', 4).replace('{max}', 5), JSON.stringify(c));
+  // identity sweep (docs/DECISIONS.md "NO backcom.io anywhere" + "Socials"): the app lives on our domain (/app) and the support
+  // e-mail is backcomtrader.vn@gmail.com; the expectations follow the data, the behaviour checked is unchanged.
+  check('L59 da-ve: title + app register/login CTAs (new tab) + remaining counter', c && c.state === 'da-ve' && c.title === t.result.title['da-ve'].replace('{broker}', 'XM') && eq(c.links.slice(0, 2).map((l) => l.slice(0, 2)), [['/app/register', '_blank'], ['/app/login', '_blank']]) && c.remaining === t.form.remaining.replace('{n}', 4).replace('{max}', 5), JSON.stringify(c));
   check('L59 CTA links carry data-track="cta_click" + state', c && c.links.every((l) => l[2] === 'cta_click' && l[3] === 'da-ve'), JSON.stringify(c && c.links));
   await run('xm', '12345', { status: 200, body: { success: true, data: { state: 'chua-ve', masked: '1234•••45', checkedAt: '2026-12-01T03:00:00Z' } } });
   c = await card();
@@ -658,7 +660,7 @@ async function account(browser) {
   check('L59 chua-ve left_ib: textLeftIb, no delay tip; crypto adds support', c && c.text === t.result.textLeftIb && !tip && c.links.some((l) => l[0] === '/en/exchange/okx#how-to') && c.links.some((l) => l[0] === '/en/go/whatsapp'), JSON.stringify(c)); }
   await run('xm', '12345', { status: 200, body: { success: true, data: { state: 'chua-kiem', reason: 'busy', masked: '1234•••45' } } });
   c = await card();
-  check('L59 chua-kiem busy: textBusy + support channel 1 & 2', c && c.text === t.result.textBusy.replace('{broker}', 'XM') && eq(c.links.map((l) => l[0]), ['/en/go/whatsapp', 'mailto:support%40backcom.io']), JSON.stringify(c));
+  check('L59 chua-kiem busy: textBusy + support channel 1 & 2', c && c.text === t.result.textBusy.replace('{broker}', 'XM') && eq(c.links.map((l) => l[0]), ['/en/go/whatsapp', 'mailto:backcomtrader.vn%40gmail.com']), JSON.stringify(c));
   await run('xm', '12345', { status: 429, headers: { 'retry-after': '3600' }, body: { success: false, data: { limit: 5 } } });
   c = await card();
   check('L57 429 -> het-luot with {max} and {wait} (Retry-After seconds), dl hidden', c && c.state === 'het-luot' && c.text.includes('5') && c.text.includes('1 hour') && !c.dl, JSON.stringify(c));
@@ -792,7 +794,9 @@ async function hub(browser) {
   await page.goto(`${BASE}/vi/tools`);
   await page.waitForFunction(() => !/Đang tải/.test(document.querySelector('[data-mn=news]').textContent));
   const links = await page.evaluate(() => [...document.querySelectorAll('.hub-groups a')].map((a) => a.getAttribute('href')));
-  const exp = ['/vi/tools/economic-calendar', '/vi/tools/gio-giao-dich-forex', '/vi/tools/chi-so-so-hai-tham-lam', '/vi/tools/position-size-calculator', '/vi/tools/candlestick-patterns', '/vi/so-sanh-hoan-phi-cac-san', '/vi/tools/kiem-tra-tai-khoan', 'https://app.backcom.io/vi/register'];
+  // app CTA on our own domain (docs/DECISIONS.md "NO backcom.io anywhere"); layout v3 puts the chart + library tiles first in the
+  // bento, the source tools keep their order (filtered below).
+  const exp = ['/vi/tools/economic-calendar', '/vi/tools/gio-giao-dich-forex', '/vi/tools/chi-so-so-hai-tham-lam', '/vi/tools/position-size-calculator', '/vi/tools/candlestick-patterns', '/vi/so-sanh-hoan-phi-cac-san', '/vi/tools/kiem-tra-tai-khoan', '/vi/app/register'];
   const sourceOrder = links.filter((h) => exp.includes(h));
   check('L7 hub lists the tools in source order + app CTA (plus BackCom chart/library)', eq(sourceOrder, exp) && links.includes('/vi/tools/chart') && links.includes('/vi/library'), links.join(' '));
   const faq = await page.evaluate(() => document.querySelectorAll('.hub-faq details').length);

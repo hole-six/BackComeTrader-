@@ -23,8 +23,8 @@ export default async function (ctx) {
       const m = { title: d.title, description: d.description };
       const page = ctx.renderPage({
         lang, url, title: d.title, description: d.description,
-        body: `<main id="main" class="st-main"><div class="bc-simple bc-simple--riskwarn st-simple"><div aria-hidden="true" class="bc-page-band st-band"><div class="bc-hero-band"></div><div class="bc-hero-dots"></div></div><h1 class="bc-simple-title">${esc(d.h1)}</h1><div class="bc-simple-body">${d.html}</div></div></main>`,
-        css: ['/assets/css/pages/home.css', '/assets/css/pages/static-upgrade.css'], js: ['/assets/js/pages/home.js'], bodyClass: 'page-riskwarn', chrome: 'full',
+        body: `<main id="main" class="st-main"><div class="bc-simple bc-simple--riskwarn st-simple sv3-simple"><div aria-hidden="true" class="bc-page-band st-band"><div class="bc-hero-band"></div><div class="bc-hero-dots"></div></div><h1 class="bc-simple-title">${esc(d.h1)}</h1><div class="bc-simple-body">${d.html}</div></div></main>`,
+        css: ['/assets/css/pages/home.css', '/assets/css/pages/static-upgrade.css', '/assets/css/pages/static-v3.css'], js: ['/assets/js/pages/home.js'], bodyClass: 'page-riskwarn', chrome: 'full',
         alternates: RISK_WARNING,
       });
       out.push({ url, html: await seoPage(ctx, page, { key: 'riskwarn', lang, url, m, alternates: RISK_WARNING }) });

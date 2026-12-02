@@ -72,6 +72,18 @@ export const PARTNER_GO = Object.freeze({
   xm: Object.freeze({ name: 'XM', href: 'https://www.xm.com/' }),
   vantage: Object.freeze({ name: 'Vantage', href: 'https://www.vantagemarkets.com/' }),
 });
+export const EA_NAME = 'Nam Anh EA';
+export const CONTACT = Object.freeze({
+  phone: '0826.016.666',
+  telephone: '+84826016666',
+  zalo: 'https://zalo.me/0826016666',
+  telegram: SOCIAL.telegram,
+  whatsapp: 'https://wa.me/qr/7RCHRXO2AWDYB1',
+  facebook: SOCIAL.facebook,
+  youtube: SOCIAL.youtube,
+  tiktok: SOCIAL.tiktok,
+});
+export const renameEa = (value) => value.replace(/(?<![\w./@-])LamboEA(?![\w/-]|\.\w)/g, EA_NAME);
 // old backcom.io handles -> replacement (null = no new account: hide the slot / unlink)
 const OLD_SOCIAL_SRC = String.raw`https?:\/\/(?:www\.|m\.)?(?:facebook\.com\/backcom\.?io|youtube\.com\/@backcom(?:io|global|vn|vietnam)|tiktok\.com\/@?backcom(?:\.io|vn|io)|(?:x|twitter)\.com\/backcom_?io|instagram\.com\/backcom(?:\.io|io|vn)?)\/?(?![\w.-])`;
 export const OLD_SOCIAL_RE = new RegExp(OLD_SOCIAL_SRC, 'gi');

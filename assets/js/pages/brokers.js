@@ -452,6 +452,9 @@
       if (vals.length && vals.indexOf(txt) < 0 && vals.indexOf('$' + txt) < 0) return;
       var m = /^([^\d]*)([\d.,]+)(.*)$/.exec(txt); if (!m) return;
       var pre = m[1], raw = m[2], post = m[3], sep = LANG === 'vi' ? ['.', ','] : [',', '.'];
+      // "$7.96" on a VI page is a USD decimal, not "796" with a VI thousands dot: a separator followed by 1–2 digits is a
+      // decimal point, whatever the page language (the hero rate showed "$796" before this)
+      var dm = /^\d+([.,])\d{1,2}$/.exec(raw); if (dm) sep = [dm[1] === '.' ? ',' : '.', dm[1]];
       var v = Number(raw.split(sep[0]).join('').replace(sep[1], '.')), dec = (raw.split(sep[1])[1] || '').length, grouped = raw.indexOf(sep[0]) >= 0;
       if (!isFinite(v)) return;
       var first = true;

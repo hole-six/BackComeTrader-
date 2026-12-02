@@ -14,7 +14,9 @@ const GO = {
   '/vi/go/facebook': SOCIAL.facebook, '/en/go/facebook': SOCIAL.facebook,
   '/vi/contact': '/vi/contact-us', '/en/contact': '/en/contact-us',
 };
-const ASSET = /(https?:\/\/(?:www\.)?backcom\.io)?\/(?:brand|brokers|wp-content\/uploads|media)\/[^\s"'),]+/g;
+// (?<![\w.-]): only a URL that starts here, never the tail of an already local /assets/img/home/brand/... path (the media kit
+// download was rewritten twice to /assets/img/home/assets/img/home/brand/kit/... and 404ed)
+const ASSET = /(?<![\w.-])(https?:\/\/(?:www\.)?backcom\.io)?\/(?:brand|brokers|wp-content\/uploads|media)\/[^\s"'),]+/g;
 
 export function localize(html) {
   return html
@@ -121,8 +123,9 @@ export default async function (ctx) {
       }
       const page = ctx.renderPage({
         lang, url, title: m.title, description: m.description,
-        body: `<main id="main" class="st-main st-gen page-${key}">${html}</main>`,
-        css: ['/assets/css/pages/home.css', '/assets/css/pages/static-upgrade.css'], js: ['/assets/js/pages/home.js'], bodyClass: `page-${key}`, chrome: 'full',
+        // Layout v3 (docs/brand/LAYOUT-V3.md): v3Layout() re-composes the source markup; the schema below reads the source order
+        body: `<main id="main" class="st-main st-gen sv3 page-${key}">${v3Layout(key, lang, html, ctx)}</main>`,
+        css: ['/assets/css/pages/home.css', '/assets/css/pages/static-upgrade.css', '/assets/css/pages/static-v3.css'], js: ['/assets/js/pages/home.js'], bodyClass: `page-${key} sv3-body`, chrome: 'full',
         alternates: PAGES[key],
       });
       const schema = schemaFor(ctx, key, lang, url, html);
@@ -138,3 +141,275 @@ function partnerOk(c, lang) {
   const p = c.copy; const more = (p.okMore || []).map((e) => (typeof e === 'string' ? esc(e) : `<a href="${esc(e.href)}" class="pt-ok__a">${esc(e.text)}</a>`)).join('');
   return `<div id="pt-form-ok" tabindex="-1" role="status" class="pt-ok" hidden><span aria-hidden="true" class="pt-ok__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" width="20" height="20"><path d="m5 12 5 5 9-10"/></svg></span><p class="pt-ok__t">${esc(p.okTitle)}</p><p class="pt-ok__p">${esc(p.okText)}</p><p class="pt-ok__m">${more}</p></div>`;
 }
+
+// ====================================================================================================================
+// Layout v3 "Gold Vault" (docs/brand/LAYOUT-V3.md §12.9, docs/DECISIONS.md "Layout redesign v3", 2026-12-02).
+// The source markup above keeps every element, id, link, data-track hook, countup, form and details block; v3Layout() only
+// moves those fragments into a new composition: a centred display hero with a full-width instrument (S1), numbered section
+// heads (S2), bento grids (S3), frameless timelines (S4), spec sheets (S12), a duel (S11), two-pane FAQs (S7), split gold
+// CTAs (S8) and index lists (S10). CSS: assets/css/pages/static-v3.css (prefix sv3-). The HowTo/ItemList schema is read
+// from the source order before this runs.
+// ====================================================================================================================
+const VOID_TAG = /^(img|br|hr|input|source|meta|link|wbr|area|col|embed|param|track)$/i;
+const TAG_RE = /<([a-zA-Z][a-zA-Z0-9-]*)((?:[^>"']|"[^"]*"|'[^']*')*)>/g;
+// selector: "tag", ".a.b", "#id", "tag.a", "tag#id.a", "[attr]" (one compound, no combinators)
+function selTest(sel) {
+  const m = /^([a-z][a-z0-9-]*)?((?:[.#][\w-]+)*)(?:\[([\w-]+)(?:="([^"]*)")?\])?$/i.exec(sel);
+  if (!m) throw new Error(`v3: bad selector ${sel}`);
+  const cls = (m[2].match(/\.[\w-]+/g) || []).map((c) => c.slice(1)); const id = ((m[2].match(/#[\w-]+/) || [])[0] || '').slice(1);
+  return (tag, attrs) => {
+    if (m[1] && tag.toLowerCase() !== m[1].toLowerCase()) return false;
+    if (id && (/\sid="([^"]*)"/.exec(attrs) || [])[1] !== id) return false;
+    if (cls.length) { const have = ((/\sclass="([^"]*)"/.exec(attrs) || [])[1] || '').split(/\s+/); if (!cls.every((c) => have.includes(c))) return false; }
+    if (m[3]) { const v = new RegExp(`\\s${m[3]}(?:="([^"]*)")?(?=[\\s/>]|$)`).exec(attrs); if (!v || (m[4] !== undefined && v[1] !== m[4])) return false; }
+    return true;
+  };
+}
+function closeOf(html, m) {
+  const tag = m[1].toLowerCase(); const start = m.index; const openEnd = start + m[0].length;
+  const node = { tag, start, openEnd, open: m[0] };
+  if (VOID_TAG.test(tag) || /\/\s*$/.test(m[2])) return { ...node, closeStart: openEnd, end: openEnd, outer: m[0], inner: '' };
+  const re = new RegExp(`<(/?)${tag}(?=[\\s>/])(?:[^>"']|"[^"]*"|'[^']*')*>`, 'gi'); re.lastIndex = openEnd; let depth = 1; let x;
+  while ((x = re.exec(html))) {
+    if (x[1]) { if (--depth === 0) return { ...node, closeStart: x.index, end: x.index + x[0].length, outer: html.slice(start, x.index + x[0].length), inner: html.slice(openEnd, x.index) }; }
+    else if (!/\/>$/.test(x[0])) depth++;
+  }
+  throw new Error(`v3: unclosed <${tag}>`);
+}
+function find(html, sel, from = 0) {
+  const t = selTest(sel); const re = new RegExp(TAG_RE.source, 'g'); re.lastIndex = from; let m;
+  while ((m = re.exec(html))) if (t(m[1], m[2])) return closeOf(html, m);
+  return null;
+}
+function findAll(html, sel) { const out = []; let n; let from = 0; while ((n = find(html, sel, from))) { out.push(n); from = n.end; } return out; }
+// top-level element children of a fragment
+function kids(html) { const out = []; const re = new RegExp(TAG_RE.source, 'g'); let m; while ((m = re.exec(html))) { const n = closeOf(html, m); out.push(n); re.lastIndex = n.end; } return out; }
+const need = (n, what) => { if (!n) throw new Error(`v3: ${what} not found`); return n; };
+const take = (html, sel) => need(find(html, sel), sel).outer;
+const opt = (html, sel) => { const n = find(html, sel); return n ? n.outer : ''; };
+// add classes to the first tag of an element's outer HTML
+function addCls(outer, cls) {
+  if (!outer) return '';
+  return outer.replace(/^<([a-zA-Z][\w-]*)((?:[^>"']|"[^"]*"|'[^']*')*)>/, (m, t, a) => (/\sclass="/.test(a) ? `<${t}${a.replace(/\sclass="([^"]*)"/, (x, c) => ` class="${c} ${cls}"`)}>` : `<${t} class="${cls}"${a}>`));
+}
+// every attribute of an opening tag except class (ids, aria-label, data-*), so a rebuilt wrapper keeps its anchors
+const keepAttrs = (open) => (open.replace(/^<[\w-]+|\/?>$/g, '').match(/\s(?!class=)[\w:-]+(?:="[^"]*")?/g) || []).join('');
+const inner = (outer) => { const n = kids(outer)[0]; return n ? n.inner : ''; };
+// attributes of an element's first tag (aria-labelledby, id …) for the rebuilt wrapper
+const attrsOf = (outer) => { const m = /^<[a-zA-Z][w-]*(?:[^>"']|"[^"]*"|'[^']*')*>/.exec(outer || ''); return m ? keepAttrs(m[0]) : ''; };
+const unwrap = (outer, drop = '') => { const i = inner(outer); return drop ? i.replace(drop, '') : i; };
+
+const mus = (name, size, alt = '', cls = '', eager = false) => `<img src="/assets/img/icons3d/${name}.webp" alt="${esc(alt)}" width="${size}" height="${size}"${cls ? ` class="${cls}"` : ''}${eager ? ' fetchpriority="high"' : ' loading="lazy"'} decoding="async">`;
+const kick = (n, label) => `<p class="v3-kicker sv3-kick"><span class="v3-kicker__n">${String(n).padStart(2, '0')} /</span>${esc(label)}</p>`;
+const h2v = (outer) => addCls(outer, 'v3-h2 sv3-h2');
+const leadv = (outer) => addCls(outer, 'v3-lead sv3-lead');
+// S2 numbered head: kicker, H2 (7 cols) and lead / link (5 cols, bottom aligned)
+const head = (n, label, h2, side = '', cls = '') => `<div class="v3-head sv3-head${cls ? ' ' + cls : ''}">${kick(n, label)}<div class="v3-head__row"><div class="sv3-head__h">${h2v(h2)}</div>${side ? `<div class="sv3-head__side">${side}</div>` : ''}</div></div>`;
+const sec = (body, { attrs = '', band = false, cls = '', wide = false } = {}) => `<section class="v3-sec sv3-sec${band ? ' v3-band' : ''}${cls ? ' ' + cls : ''}"${attrs}><div class="${wide ? 'v3-wrap--wide' : 'v3-wrap'} sv3-sec__in">${body}</div></section>`;
+// S1 display hero: chips -> centred H1 -> lead -> CTA pair -> full-width instrument; a Muse scene floats behind
+function hero({ key, crumb = '', chips = '', h1, lead = '', ctas = '', after = '', instr = '', scene = '', attrs = '' }) {
+  const sc = scene ? `<div class="sv3-hero__scene" aria-hidden="true">${mus(scene, 520, '', 'sv3-hero__art', true)}${mus('bc-ic-coins-256', 180, '', 'sv3-hero__coin', true)}</div>` : '';
+  return `<section class="sv3-hero sv3-hero--${key}"${attrs}><div class="sv3-hero__bg" aria-hidden="true"></div>${sc}<div class="v3-wrap sv3-hero__copy">${crumb ? addCls(crumb, 'sv3-crumb') : ''}${chips ? `<div class="sv3-chips">${chips}</div>` : ''}${addCls(h1, 'sv3-h1')}${lead ? addCls(lead, 'sv3-hero__lead') : ''}${ctas ? `<div class="sv3-ctas">${ctas}</div>` : ''}${after}</div>${instr ? `<div class="v3-wrap--wide sv3-instr">${instr}</div>` : ''}</section>`;
+}
+const chip = (outer) => addCls(outer, 'v3-chip v3-chip--glass sv3-chip');
+const panel = (body, cls = '', attrs = '') => `<div class="v3-panel sv3-panel${cls ? ' ' + cls : ''}"${attrs}>${body}</div>`;
+// split gold CTA (S8): copy + CTAs left, art on a lit ring stage right
+const splitCta = ({ copy, art = '' }) => `<div class="v3-panel v3-panel--gold sv3-cta"><div class="sv3-cta__copy">${copy}</div>${art ? `<div class="sv3-cta__stage" aria-hidden="true"><span class="sv3-cta__ring"></span>${art}</div>` : ''}</div>`;
+// a Muse icon at the start of every <li> of a list (timeline steps)
+function stepIcons(listOuter, icons) {
+  let i = 0;
+  return listOuter.replace(/(<li\b[^>]*>)/g, (m) => (i < icons.length ? `${m}${mus(icons[i++], 72, '', 'sv3-tl__ic')}` : m));
+}
+const L = {
+  about: { story: ['Câu chuyện', 'Our story'], eco: ['Hệ sinh thái', 'Ecosystem'], how: ['Cách hoạt động', 'How it works'], journey: ['Hành trình', 'Journey'], mission: ['Sứ mệnh', 'Mission'], team: ['Đội ngũ', 'Team'] },
+  contact: { topics: ['Hỗ trợ', 'Support'], faq: ['Hỏi đáp', 'FAQ'] },
+  partner: { who: ['Dành cho ai', 'Who it is for'], get: ['Quyền lợi', 'What you get'], how: ['Quy trình', 'Process'], vs: ['So sánh', 'Compare'], form: ['Đăng ký', 'Apply'], faq: ['Hỏi đáp', 'FAQ'], code: ['Mã tuyển đối tác IB', 'IB partner code'] },
+  community: { tg: ['Telegram', 'Telegram'], all: ['Mọi kênh', 'Every channel'] },
+  referral: { how: ['Cách hoạt động', 'How it works'] },
+  vip: { benefits: ['Đặc quyền', 'Privileges'], volume: ['Thưởng volume', 'Volume bonus'] },
+};
+const lab = (lang, page, k) => L[page][k][lang === 'en' ? 1 : 0];
+
+// ---------------------------------------------------------------- about
+function v3About(html, lang) {
+  const h = take(html, 'section.st-sec-1');
+  const eco = take(html, 'section#he-sinh-thai');
+  const secs = findAll(html, 'section.st-sec-2').map((n) => n.outer);
+  const by = (id) => need(secs.find((s) => s.includes(`id="${id}"`)), id);
+  const how = by('ab-how'); const mission = by('ab-mission'); const journey = by('ab-journey'); const team = by('ab-team'); const cta = by('ab-cta');
+  const story = take(html, 'section.st-sec-3'); const partners = take(html, 'section.st-sec-4');
+  const proof = `<div class="sv3-proof">${addCls(take(h, '.bc-ab-show'), 'sv3-proof__show')}</div>${addCls(partners, 'sv3-strip')}`;
+  const top = hero({ key: 'about', crumb: take(h, 'nav'), chips: chip(take(h, 'p.st-text-1')), h1: take(h, 'h1'), lead: take(h, 'p.st-text-2'), ctas: inner(take(h, '.st-row-3')), instr: panel(proof, 'sv3-instr__panel'), scene: 'bc-spot-trophy', attrs: attrsOf(h) });
+  // 01 story: sticky gold quote left, story right (S12)
+  const sCopy = take(story, '.st-row-7'); const sH2 = take(sCopy, 'h2');
+  const s1 = sec(`<div class="sv3-split"><div class="sv3-split__a">${head(1, lab(lang, 'about', 'story'), sH2)}${addCls(take(story, 'figure'), 'v3-panel--gold sv3-quote')}</div><div class="sv3-split__b sv3-prose">${unwrap(sCopy, sH2)}</div></div>`, { attrs: attrsOf(story), cls: 'sv3-story' });
+  // 02 ecosystem bento (S3): rebates XL with its scene, app LG, academy / tools / club MD
+  const tiles = [...findAll(eco, 'a.st-btn-2'), ...findAll(eco, 'a.st-btn-3')].map((n) => n.outer);
+  const sizes = ['b-xl', 'b-lg', 'b-md', 'b-md', 'b-md'];
+  const bento = `<div class="v3-bento sv3-bento">${tiles.map((t, i) => addCls(i === 0 ? t.replace('bc-eco-rebates-256.webp', 'bc-eco-rebates.webp') : t, `sv3-tile ${sizes[i] || 'b-md'}`)).join('')}</div>`;
+  const s2 = sec(head(2, lab(lang, 'about', 'eco'), take(eco, 'h2'), leadv(take(eco, 'p.st-text-3')) + addCls(take(eco, 'a.st-link-2'), 'v3-link')) + bento, { attrs: keepAttrs(find(eco, 'section').open), cls: 'sv3-eco' });
+  // 03 how it works: frameless timeline (S4)
+  const s3 = sec(head(3, lab(lang, 'about', 'how'), take(how, 'h2'), leadv(opt(how, 'p.st-text-3'))) + stepIcons(addCls(take(how, 'ol'), 'sv3-tl'), ['bc-ic-step-register-256', 'bc-ic-payout-256', 'bc-ic-step-receive-256']), { attrs: attrsOf(how), band: true, cls: 'sv3-how' });
+  // 04 journey: year rail
+  const s4 = sec(head(4, lab(lang, 'about', 'journey'), take(journey, 'h2'), leadv(opt(journey, 'p.st-text-3'))) + addCls(take(journey, 'ol'), 'sv3-rail'), { attrs: attrsOf(journey), cls: 'sv3-journey' });
+  // 05 mission: spec sheet (S12), sticky intro + scene left, hairline index rows right
+  const mIcons = ['bc-ic-percent-256', 'bc-ic-platform-256', 'bc-ic-community-256'];
+  const mRows = kids(inner(take(mission, '.st-grid-4'))).map((n, i) => `<div class="sv3-spec__row"><span class="sv3-spec__n num">0${i + 1}</span><div class="sv3-spec__t">${n.inner}</div>${mus(mIcons[i] || mIcons[2], 64, '', 'sv3-spec__ic')}</div>`).join('');
+  const s5 = sec(`<div class="sv3-spec"><div class="sv3-spec__intro">${head(5, lab(lang, 'about', 'mission'), take(mission, 'h2'))}${mus('bc-eco-club', 360, '', 'sv3-spec__art')}</div><div class="sv3-spec__rows">${mRows}</div></div>`, { attrs: attrsOf(mission), band: true, cls: 'sv3-mission' });
+  // 06 team: roster rows (S10)
+  const s6 = sec(head(6, lab(lang, 'about', 'team'), take(team, 'h2'), leadv(opt(team, 'p.st-text-3'))) + addCls(take(team, 'ul'), 'sv3-roster'), { attrs: attrsOf(team), cls: 'sv3-team' });
+  // final split CTA (S8)
+  const card = take(cta, '.st-card-8'); const copy = take(card, '.st-row-15'); const ctaH2 = take(copy, 'h2');
+  const s7 = sec(splitCta({ copy: h2v(ctaH2) + unwrap(copy, ctaH2), art: take(card, 'img') }), { attrs: attrsOf(cta), cls: 'sv3-final' });
+  return `<div class="sv3-page bc-about">${top}${s1}${s2}${s3}${s4}${s5}${s6}${s7}</div>`;
+}
+
+// ---------------------------------------------------------------- contact
+function v3Contact(html, lang) {
+  const h = take(html, 'section.bc-ct-hero'); const ch = take(html, 'section.st-sec-7');
+  const grid = take(html, '.st-grid-16'); const faq = take(html, 'section.st-sec-8'); const follow = take(html, 'section.st-sec-9');
+  const chHead = take(ch, '.st-row-43');
+  const instr = panel(`<div class="sv3-board__head">${addCls(take(chHead, 'h2'), 'sv3-board__t')}${addCls(take(chHead, 'p'), 'sv3-board__note')}</div><div class="sv3-board__body"><div class="sv3-board__agent v3-inset">${take(h, '.bc-ct-art')}</div>${addCls(take(ch, 'ul'), 'sv3-board__list')}</div>`, 'sv3-board', keepAttrs(find(ch, 'section').open));
+  const top = hero({ key: 'contact', crumb: take(h, 'nav'), h1: take(h, 'h1'), lead: take(h, 'p.bc-ct-lead'), ctas: inner(take(h, '.bc-ct-cta')), after: addCls(take(h, 'p.bc-ct-mail'), 'sv3-hero__note'), instr, scene: 'bc-ic-contact', attrs: attrsOf(h) });
+  // 01 topics: index rows (S10) + sticky gold consult pane
+  const tSec = take(grid, 'section'); const aside = take(grid, 'aside');
+  const s1 = sec(head(1, lab(lang, 'contact', 'topics'), take(tSec, 'h2'), leadv(opt(tSec, 'p'))) + `<div class="sv3-pane"><div class="sv3-pane__main">${addCls(take(tSec, 'ul'), 'sv3-index')}</div><div class="sv3-pane__rail">${addCls(aside, 'v3-panel v3-panel--gold sv3-sticky')}</div></div>`, { attrs: attrsOf(tSec), band: true, cls: 'sv3-topics' });
+  // 02 FAQ: two-pane (S7), the follow block becomes the help pane
+  const fHead = kids(inner(faq))[0].outer;
+  const help = `<div class="v3-panel sv3-help sv3-sticky">${mus('bc-ic-faq-256', 88, '', 'sv3-help__ic')}${addCls(follow, 'sv3-help__follow')}</div>`;
+  const s2 = sec(head(2, lab(lang, 'contact', 'faq'), take(fHead, 'h2'), leadv(opt(fHead, 'p'))) + `<div class="sv3-pane"><div class="sv3-pane__main sv3-faq">${take(faq, '.st-row-21')}</div><div class="sv3-pane__rail">${help}</div></div>`, { attrs: attrsOf(faq), cls: 'sv3-faqsec' });
+  return `<div class="sv3-page bc-contact">${top}${s1}${s2}</div>`;
+}
+
+// ---------------------------------------------------------------- partner
+function v3Partner(html, lang) {
+  const h = take(html, 'section.bc-pt-hero');
+  const logos = take(html, 'section.st-sec-10');
+  const secs = findAll(html, 'section.st-sec-2').map((n) => n.outer);
+  const by = (id) => need(secs.find((s) => s.includes(`id="${id}"`)), id);
+  const who = by('pt-who'); const get = by('pt-get'); const how = by('pt-how'); const vs = by('pt-vs'); const form = by('pt-form');
+  const faq = take(html, 'section.st-sec-11'); const exch = take(html, 'section.st-sec-7');
+  const ctas = kids(inner(take(h, '.bc-pt-cta'))).map((n) => n.outer);
+  const instr = panel(`<div class="sv3-deck"><div class="sv3-deck__art v3-inset">${take(h, '.bc-pt-art')}</div><div class="sv3-deck__side"><div class="sv3-deck__code v3-inset"><p class="v3-kicker">${esc(lab(lang, 'partner', 'code'))}</p><div class="sv3-deck__btns">${ctas.slice(2).join('')}</div></div>${addCls(logos, 'sv3-deck__logos')}</div></div>`, 'sv3-instr__panel');
+  const top = hero({ key: 'partner', crumb: take(h, 'nav'), chips: chip(take(h, 'p.st-text-1')), h1: take(h, 'h1'), lead: take(h, 'p.bc-pt-lead'), ctas: ctas.slice(0, 2).join(''), after: addCls(take(h, 'ul.bc-pt-proof'), 'sv3-proofchips'), instr, scene: 'bc-spot-handshake', attrs: attrsOf(h) });
+  const s1 = sec(head(1, lab(lang, 'partner', 'who'), take(who, 'h2'), leadv(opt(who, 'p.st-text-3'))) + addCls(take(who, 'ul'), 'sv3-b4'), { attrs: attrsOf(who), cls: 'sv3-who' });
+  // 02 spec sheet: the revenue-share card sticky left, the four perks as index rows right
+  const gk = kids(inner(take(get, '.st-grid-18'))).map((n) => n.outer);
+  const s2 = sec(`<div class="sv3-spec"><div class="sv3-spec__intro">${head(2, lab(lang, 'partner', 'get'), take(get, 'h2'))}${addCls(gk[0], 'v3-panel v3-panel--gold sv3-sticky sv3-feature')}</div><div class="sv3-spec__rows sv3-spec__rows--cards">${gk.slice(1).map((c) => addCls(c, 'sv3-spec__row')).join('')}</div></div>`, { attrs: attrsOf(get), band: true, cls: 'sv3-get' });
+  const s3 = sec(head(3, lab(lang, 'partner', 'how'), take(how, 'h2')) + addCls(take(how, 'ol'), 'sv3-tl sv3-tl--4'), { attrs: attrsOf(how), cls: 'sv3-how' });
+  // 04 duel (S11): referral (dim) vs partner programme (gold), VS medallion
+  const d = kids(inner(take(vs, '.st-grid-19'))).map((n) => n.outer);
+  const s4 = sec(head(4, lab(lang, 'partner', 'vs'), take(vs, 'h2'), leadv(opt(vs, 'p.st-text-25'))) + `<div class="sv3-duel">${addCls(d[0], 'sv3-duel__a')}<span class="sv3-duel__vs" aria-hidden="true">VS</span>${addCls(d[1], 'v3-panel--gold sv3-duel__b')}</div>`, { attrs: attrsOf(vs), band: true, cls: 'sv3-vs' });
+  const s5 = sec(`<div class="v3-head sv3-head">${kick(5, lab(lang, 'partner', 'form'))}</div>${addCls(take(form, '.st-card-27'), 'v3-panel sv3-formcard')}`, { attrs: keepAttrs(find(form, 'section').open), cls: 'sv3-form' });
+  const fHead = kids(inner(faq))[0].outer;
+  const s6 = sec(head(6, lab(lang, 'partner', 'faq'), take(fHead, 'h2'), leadv(opt(fHead, 'p'))) + `<div class="sv3-pane"><div class="sv3-pane__main sv3-faq">${take(faq, '.st-row-21')}</div><div class="sv3-pane__rail"><div class="v3-panel sv3-help sv3-sticky">${mus('bc-ic-partner-256', 88, '', 'sv3-help__ic')}${addCls(exch, 'sv3-help__exch')}</div></div></div>`, { attrs: attrsOf(faq), cls: 'sv3-faqsec' });
+  return `<div class="sv3-page bc-partner">${top}${s1}${s2}${s3}${s4}${s5}${s6}</div>`;
+}
+
+// ---------------------------------------------------------------- community
+function v3Community(html, lang) {
+  const h = take(html, 'section.st-sec-12'); const c = take(h, '.st-item-4');
+  const secs = findAll(html, 'section.st-sec-7').map((n) => n.outer);
+  const tg = need(secs.find((s) => s.includes('id="cm-tg"')), 'cm-tg'); const all = need(secs.find((s) => s.includes('id="cm-all"')), 'cm-all');
+  const fin = take(html, 'section.st-sec-14');
+  const top = hero({ key: 'community', crumb: take(c, 'nav'), chips: chip(take(c, 'p.st-text-32')), h1: take(c, 'h1'), lead: take(c, 'p.st-text-24'), ctas: inner(take(c, '.st-row-52')), after: addCls(opt(c, 'p.st-text-33'), 'sv3-hero__note'), instr: addCls(take(h, '.bc-cm-tg'), 'v3-panel sv3-feed'), scene: 'bc-ic-community', attrs: attrsOf(h) });
+  const tgHead = take(tg, '.st-row-53'); const allHead = take(all, '.st-row-53');
+  const s1 = sec(head(1, lab(lang, 'community', 'tg'), take(tgHead, 'h2'), leadv(opt(tgHead, 'p'))) + addCls(take(tg, 'ul'), 'sv3-b4'), { attrs: attrsOf(tg), band: true, cls: 'sv3-tg' });
+  const s2 = sec(head(2, lab(lang, 'community', 'all'), take(allHead, 'h2'), leadv(opt(allHead, 'p'))) + addCls(take(all, 'ul'), 'sv3-index sv3-index--links'), { attrs: attrsOf(all), cls: 'sv3-all' });
+  const fk = kids(inner(fin)).map((n) => n.outer); const fH2 = take(fk[0], 'h2');
+  const s3 = sec(splitCta({ copy: h2v(fH2) + unwrap(fk[0], fH2) + addCls(fk[1], 'sv3-cta__row'), art: mus('bc-ic-telegram-bot', 300, '', 'sv3-cta__art') }), { attrs: attrsOf(fin), cls: 'sv3-final' });
+  return `<div class="sv3-page bc-cm">${top}${s1}${s2}${s3}</div>`;
+}
+
+// ---------------------------------------------------------------- brand assets
+function v3Brand(html) {
+  const h = take(html, 'section.st-sec-5'); const c = take(h, '.st-row-17'); const tocN = need(find(html, 'nav.st-box-6'), 'brand toc');
+  const labels = Object.fromEntries([...tocN.outer.matchAll(/href="#([\w-]+)"[^>]*>([\s\S]*?)<\/a>/g)].map((m) => [m[1], m[2].replace(/<[^>]+>/g, '').trim()]));
+  const top = hero({ key: 'brand', crumb: take(c, 'nav'), chips: chip(take(c, '.st-pill-5')), h1: take(c, 'h1'), lead: take(c, 'p.st-text-12'), ctas: inner(take(c, '.st-row-18')), after: addCls(opt(c, 'p.st-text-13'), 'sv3-hero__note'), instr: addCls(take(h, '.bc-ba-art'), 'v3-panel sv3-art'), attrs: attrsOf(h) });
+  const wrap = need(kids(html)[0], 'brand wrapper');
+  let n = 0; let band = false;
+  const body = kids(wrap.inner.slice(wrap.inner.indexOf(tocN.outer) + tocN.outer.length)).map((s) => {
+    if (s.tag !== 'section') return s.outer;
+    const hr = find(s.outer, '.st-row-21'); const h2 = find(s.outer, 'h2'); if (!h2) return s.outer;
+    const id = (/\sid="([^"]+)"/.exec(s.open) || [])[1];
+    n++; band = !band;
+    const side = hr ? kids(hr.inner).filter((k) => k.tag !== 'h2').map((k) => leadv(k.outer)).join('') : '';
+    const content = hr ? s.inner.replace(hr.outer, '') : s.inner.replace(h2.outer, '');
+    return sec(head(n, labels[id] || '', h2.outer, side) + content, { attrs: keepAttrs(s.open), band, cls: `sv3-ba sv3-ba--${id || 'x'}` });
+  }).join('');
+  return `<div class="sv3-page bc-ba">${top}<div class="sv3-tocbar">${addCls(tocN.outer, 'sv3-toc')}</div>${body}</div>`;
+}
+
+// ---------------------------------------------------------------- referral / VIP (WordPress-era pages)
+function v3Referral(html, lang) {
+  const h = take(html, 'section.st-box-40'); const g = take(h, '.st-grid-31'); const how = take(html, 'section.st-sec-19');
+  const top = hero({ key: 'referral', h1: take(g, 'h1'), lead: take(g, '.st-box-46'), ctas: inner(take(g, '.st-row-61')), instr: panel(take(g, '.st-card-32'), 'sv3-shot'), scene: 'bc-ic-referral' });
+  const hd = take(how, '.st-box-48');
+  // the source's lime number artwork gives way to the timeline's outlined numerals + Muse step icons
+  const steps = take(how, 'ol').replace(/(<li\b[^>]*>)\s*<img [^>]*class="st-img-36"[^>]*>/g, '$1');
+  const s1 = sec(head(1, lab(lang, 'referral', 'how'), take(hd, 'h2'), leadv(opt(hd, 'p'))) + stepIcons(addCls(steps, 'sv3-tl'), ['bc-ic-referral-256', 'bc-ic-step-register-256', 'bc-ic-coins-256']) + addCls(take(how, '.st-row-62'), 'sv3-center'), { attrs: keepAttrs(find(how, 'section').open), band: true, cls: 'sv3-how' });
+  return `<div class="sv3-page">${top}${s1}</div>`;
+}
+function v3Vip(html, lang) {
+  const h = take(html, 'section.st-box-40'); const g = take(h, '.st-grid-33');
+  const ben = take(html, 'section.st-sec-19'); const vol = take(html, 'section.st-wrap-3'); const stats = take(html, 'section.st-sec-20'); const fin = take(html, 'section.st-sec-21');
+  const instr = panel(`<div class="sv3-vault"><div class="sv3-vault__art v3-inset">${take(g, 'img.st-img-37')}</div>${addCls(stats, 'sv3-vault__stats')}</div>`, 'v3-panel--gold sv3-instr__panel');
+  const top = hero({ key: 'vip', chips: chip(take(g, '.st-pill-13')), h1: take(g, 'h1'), lead: take(g, '.st-box-50'), ctas: inner(take(g, '.st-row-61')), instr, scene: 'bc-ic-vip' });
+  const bh = take(ben, '.st-box-48');
+  const s1 = sec(head(1, lab(lang, 'vip', 'benefits'), take(bh, 'h2'), leadv(opt(bh, 'p'))) + addCls(take(ben, '.st-grid-34'), 'sv3-b4'), { attrs: keepAttrs(find(ben, 'section').open), band: true, cls: 'sv3-ben' });
+  const vb = take(vol, '.st-box-54');
+  const s2 = sec(`<div class="sv3-statement">${head(2, lab(lang, 'vip', 'volume'), take(vb, 'h2'))}${addCls(take(vb, 'p'), 'sv3-statement__p')}</div>`, { cls: 'sv3-vol' });
+  const card = take(fin, '.st-card-38');
+  const s3 = sec(splitCta({ copy: h2v(take(card, 'h2')) + addCls(take(card, '.st-row-64'), 'sv3-cta__row'), art: mus('bc-hero-vip', 420, '', 'sv3-cta__art') }), { cls: 'sv3-final' });
+  return `<div class="sv3-page">${top}${s1}${s2}${s3}</div>`;
+}
+
+// ---------------------------------------------------------------- signup + thank-you
+function v3Signup(html, lang, ctx) {
+  const g = take(html, '.st-grid-29'); const t = take(g, '.st-box-41');
+  const c = (data(ctx, lang, 'consult') || {}).copy || {};
+  const trust = (c.trust || []).map((x) => `<div class="v3-inset"><dt>${esc(x.label)}</dt><dd class="num">${esc(x.val)}</dd></div>`).join('');
+  const chans = consultChannels(lang).map((x) => `<li><a class="v3-btn v3-btn--line" href="${esc(x.href)}"${x.newTab !== false ? ' target="_blank" rel="noopener"' : ''}>${esc(x.name)}</a></li>`).join('');
+  const side = `<div class="sv3-signup__side"><div class="sv3-signup__team">${mus('bc-ic-support-256', 64, '', 'sv3-signup__ic')}<div><p class="sv3-signup__name">${esc(c.team || '')}</p><p class="sv3-signup__tag">${esc(c.tag || '')}</p></div></div>${c.intro ? `<p class="sv3-signup__intro">${esc(c.intro)}</p>` : ''}${trust ? `<dl class="sv3-signup__trust">${trust}</dl>` : ''}${c.chatTitle && chans ? `<p class="sv3-signup__chat">${esc(c.chatTitle)}</p><ul class="sv3-signup__chans">${chans}</ul>` : ''}</div>`;
+  const instr = panel(`<div class="sv3-signup">${addCls(take(g, '.st-card-31'), 'sv3-signup__form')}${side}</div>`, 'sv3-instr__panel');
+  // the source's eyebrow pill is an empty decoration: the chips carry the consult team's own tag and trust figure instead
+  const chips = [c.tag, ...(c.trust || []).slice(0, 1).map((x) => `${x.val} ${x.label}`)].filter(Boolean).map((x, i) => `<span class="v3-chip v3-chip--glass sv3-chip">${i ? '' : '<span class="v3-chip__dot"></span>'}${esc(x)}</span>`).join('');
+  const top = hero({ key: 'signup', chips, h1: take(t, 'h1'), lead: take(t, 'p'), instr, scene: 'bc-ic-rebate' });
+  return `<div class="sv3-page">${top}</div>`;
+}
+function v3SignupOk(html) {
+  const b = take(html, '.st-box-42'); const s = take(b, 'section.st-sec-15'); const duo = take(b, '.st-grid-30'); const soc = take(b, 'section.st-sec-18');
+  const sk = kids(inner(s)).map((n) => n.outer);
+  const pic = sk.find((x) => x.startsWith('<picture')) || '';
+  const h1 = take(s, 'h1'); const ctas = take(s, '.st-row-60');
+  const rest = sk.filter((x) => x !== pic && x !== h1 && x !== ctas).join('');
+  const top = hero({ key: 'signupOk', chips: pic ? `<span class="sv3-okpic">${pic}</span>` : '', h1, lead: `<div class="sv3-oktext">${rest}</div>`, ctas: inner(ctas), instr: addCls(duo, 'sv3-duo'), scene: 'bc-ic-step-receive' });
+  const s1 = sec(addCls(soc, 'v3-panel sv3-okfollow'), { band: true, cls: 'sv3-okend' });
+  return `<div class="sv3-page">${top}${s1}</div>`;
+}
+
+// ---------------------------------------------------------------- copy trading / media kit
+function v3Copy(html) {
+  const s = take(html, 'section.st-sec-22'); const t = take(s, '.st-box-55');
+  return `<div class="sv3-page">${hero({ key: 'copy', h1: take(t, 'h1'), lead: take(t, 'p'), instr: addCls(take(s, '.st-card-39'), 'v3-panel sv3-empty'), scene: 'bc-eco-copy' })}</div>`;
+}
+function v3Mediakit(html) {
+  const c = take(html, '.st-card-40');
+  return `<div class="sv3-page">${hero({ key: 'mediakit', h1: take(c, 'h1'), lead: take(c, 'p'), ctas: inner(take(c, '.st-row-65')), instr: panel(addCls(take(c, '.st-grid-36'), 'sv3-formats'), 'sv3-kit'), scene: 'bc-ic-announcement' })}</div>`;
+}
+
+const V3 = { about: v3About, contact: v3Contact, partner: v3Partner, community: v3Community, brand: v3Brand, referral: v3Referral, vip: v3Vip, signup: v3Signup, signupOk: v3SignupOk, copy: v3Copy, mediakit: v3Mediakit };
+export function v3Layout(key, lang, html, ctx) {
+  const f = V3[key]; if (!f) return html;
+  let out;
+  try { out = f(html, lang, ctx); } catch (e) { throw new Error(`v3Layout(${key}/${lang}): ${e.message}`); }
+  // safety net (other agents edit src/data): every link, id, tracking hook, countup, form field and details block of the
+  // source must survive the re-composition; if one is lost, ship the source markup and say so instead of breaking behaviour
+  const bag = (h) => [...h.matchAll(/s(href|id|data-track-id|data-countup|name|data-copy|data-cb|data-consult|data-partner-form)="([^"]*)"|<(details)/g)].map((m) => m[3] || `${m[1]}=${m[2]}`);
+  const have = bag(out); const lost = [];
+  for (const x of bag(html)) { const i = have.indexOf(x); if (i < 0) lost.push(x); else have.splice(i, 1); }
+  if (lost.length) { console.warn(`! v3Layout(${key}/${lang}) lost ${lost.length} hook(s) (${lost.slice(0, 4).join(', ')}): source layout shipped`); return html; }
+  return out;
+}
+// shared with legal.mjs / forex.mjs / chrome-routes.mjs
+export { find as v3Find, findAll as v3FindAll, kids as v3Kids, addCls as v3AddCls, kick as v3Kick, mus as v3Mus, hero as v3Hero, sec as v3Sec };

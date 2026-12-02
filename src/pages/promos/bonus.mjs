@@ -7,60 +7,67 @@ const data = loadData('bonus.json');
 const CELL_IC = ['bc-ic-promo', 'bc-ic-rebate', 'bc-ic-coins'];
 const meta = loadData('meta.json');
 
-const spotCard = (s, eager) => `<article class="bn-spot" data-spot>
-  <span class="pr-media"><img src="${attr(s.img)}" alt="" width="1024" height="576" loading="${eager ? 'eager' : 'lazy'}" decoding="async"${eager ? ' fetchpriority="high"' : ''}></span>
-  <div class="bn-spot__body">
-    <div class="bn-spot__meta">
-      <span class="bn-brand"><img class="bn-logo" src="${attr(s.logo)}" alt="" width="24" height="24" loading="lazy" decoding="async"><span><b>${esc(s.broker)}</b><span aria-hidden="true"> · </span>${esc(s.category)}</span></span>
-      ${s.badge ? `<span class="pr-badge">${esc(s.badge)}</span>` : ''}
-    </div>
+// Layout v3 "Gold Vault" (docs/brand/LAYOUT-V3.md): promo cards become event tickets. Cover on top with the broker and badge
+// as overlay chips, the copy in the middle, and a perforated stub at the bottom with the validity date and the CTA. The whole
+// ticket is one link (the title anchor is stretched). Hooks kept: .bn-spot, .bn-brand b, .bn-ended li p, .bn-cells li, .bn-stats.
+const spotCard = (s, eager) => `<article class="bn-spot ev3" data-spot>
+  <span class="pr-media ev3__media"><img src="${attr(s.img)}" alt="" width="1024" height="576" loading="${eager ? 'eager' : 'lazy'}" decoding="async"${eager ? ' fetchpriority="high"' : ''}>
+    <span class="ev3__over"><span class="bn-brand ev3__brand"><img class="bn-logo" src="${attr(s.logo)}" alt="" width="24" height="24" loading="lazy" decoding="async"><span><b>${esc(s.broker)}</b><span aria-hidden="true"> · </span>${esc(s.category)}</span></span>${s.badge ? `<span class="pr-badge">${esc(s.badge)}</span>` : ''}</span></span>
+  <div class="bn-spot__body ev3__body">
     <p class="bn-spot__headline pr-t-h2 pr-balance">${esc(s.headline)}</p>
-    <h3 class="bn-spot__title pr-t-title"><a href="${attr(s.href)}">${esc(s.title)}</a></h3>
+    <h3 class="bn-spot__title pr-t-title"><a href="${attr(s.href)}" class="ev3__link">${esc(s.title)}</a></h3>
     <p class="bn-spot__excerpt pr-t-small pr-pretty">${esc(s.excerpt)}</p>
-    <div class="bn-spot__foot">
-      <span class="pr-btn pr-btn--cta" aria-hidden="true" data-md-skip>${esc(s.cta)} ${icon.arrow()}</span>
-      <span class="bn-until">${icon.cal()}${esc(s.until)}</span>
-    </div>
+  </div>
+  <div class="bn-spot__foot ev3__stub">
+    <span class="bn-until ev3__date">${icon.cal()}${esc(s.until)}</span>
+    <span class="pr-btn pr-btn--cta ev3__cta" aria-hidden="true" data-md-skip>${esc(s.cta)} ${icon.arrow()}</span>
   </div>
 </article>`;
 
-const miniCard = (e) => `<li><article class="bn-mini">
-  <span class="pr-media"><img src="${attr(e.img)}" alt="" width="1024" height="576" loading="lazy" decoding="async"></span>
+// Ended programmes: an index list (S10) of rows with a small cover, title + broker · end date, and an arrow.
+const miniCard = (e) => `<li><article class="bn-mini ev3-row">
+  <span class="pr-media ev3-row__media"><img src="${attr(e.img)}" alt="" width="1024" height="576" loading="lazy" decoding="async"></span>
   <div class="bn-mini__body">
-    <h3><a href="${attr(e.href)}">${esc(e.title)}</a></h3>
+    <h3><a href="${attr(e.href)}" class="ev3__link">${esc(e.title)}</a></h3>
     <p>${esc(e.broker)}<span aria-hidden="true"> · </span>${esc(e.end)}</p>
   </div>
+  <span class="ev3-row__go" aria-hidden="true">${icon.arrow()}</span>
 </article></li>`;
 
 const risk = (text, cls = '') => `<p class="pr-risk ${cls}"><span class="pr-risk__ic" aria-hidden="true">${icon.warn()}</span>${esc(text)}</p>`;
+const KICK = { vi: ['Sự kiện & ưu đãi', 'Đang diễn ra', 'Cộng dồn', 'Lưu trữ'], en: ['Events & offers', 'Live now', 'Stack them', 'Archive'] };
+const kick = (n, label) => `<p class="v3-kicker"><span class="v3-kicker__n">${String(n).padStart(2, '0')} /</span>${esc(label)}</p>`;
 
 function listing(lang) {
   const d = data.listing[lang];
   const sec = Object.fromEntries(d.sections.map((s) => [s.id, s]));
   const live = sec['bnp-live'], combo = sec['bnp-combo'], ended = sec['bnp-ended'];
-  const body = `<main id="main" tabindex="-1" class="pr pr-bonus"><div class="pr-rel">
-${heroBand()}
-<div class="pr-wrap">
+  const K = KICK[lang] || KICK.en;
+  // v3: centred hero over a Muse scene with the stats as a band, ticket cards, frameless numbered explainer, ended index list
+  const body = `<main id="main" tabindex="-1" class="pr pr-bonus pr3"><div class="pr-rel">
+<section class="pr3-hero"><div class="pr3-hero__fx" aria-hidden="true">${ic3d('bc-ic-promo', 200, 'pr3-hero__a')}${ic3d('bc-ic-event', 160, 'pr3-hero__b')}</div>
+<div class="pr-wrap pr3-hero__in">
   ${crumbs(d.crumbs)}
-  <header class="bn-hero">
-    <div style="min-width:0">
-      <h1 class="pr-t-h1 pr-balance">${esc(d.h1)}</h1>
-      <p class="bn-hero__lead pr-t-lead pr-pretty">${esc(d.lead)}</p>
-    </div>
-    <dl class="bn-stats">${d.stats.map((s) => `<div><dd class="pr-t-h2 pr-num">${esc(s.v)}</dd><dt class="pr-t-caption">${esc(s.l)}</dt></div>`).join('')}</dl>
+  <header class="bn-hero pr3-head">
+    ${kick(0, K[0])}
+    <h1 class="pr-t-h1 pr-balance pr3-h1">${esc(d.h1)}</h1>
+    <p class="bn-hero__lead pr-t-lead pr-pretty">${esc(d.lead)}</p>
+    <dl class="bn-stats pr3-stats">${d.stats.map((s) => `<div><dd class="pr-t-h2 pr-num">${esc(s.v)}</dd><dt class="pr-t-caption">${esc(s.l)}</dt></div>`).join('')}</dl>
   </header>
-  <section class="bn-live" aria-labelledby="bnp-live">
-    <h2 id="bnp-live" class="pr-h2">${esc(live.h2)}</h2>
-    <div class="bn-list">${live.spots.map((s) => spotCard(s, true)).join('')}</div>
+</div></section>
+<div class="pr-wrap">
+  <section class="bn-live pr3-sec" aria-labelledby="bnp-live">
+    ${kick(1, K[1])}<h2 id="bnp-live" class="pr-h2 pr3-h2">${esc(live.h2)}</h2>
+    <div class="bn-list ev3-grid">${live.spots.map((s) => spotCard(s, true)).join('')}</div>
   </section>
-  <section class="bn-block" aria-labelledby="bnp-combo">
-    <div class="pr-sec__head"><h2 id="bnp-combo" class="pr-h2">${esc(combo.h2)}</h2><a class="pr-link" href="${attr(combo.more.href)}">${esc(combo.more.text)} ${icon.arrow()}</a></div>
-    <ol class="bn-cells">${combo.cells.map((c, i) => `<li class="bn-cell"><div class="bn-cell__head"><span class="bn-num">${esc(c.n)}</span>${ic3d(CELL_IC[i] || 'bc-ic-promo', 56, 'bn-cell__ic')}</div><h3>${esc(c.h)}</h3><p>${esc(c.p)}</p></li>`).join('')}</ol>
+  <section class="bn-block pr3-sec pr3-combo" aria-labelledby="bnp-combo">
+    ${kick(2, K[2])}<div class="pr-sec__head"><h2 id="bnp-combo" class="pr-h2 pr3-h2">${esc(combo.h2)}</h2><a class="pr-link" href="${attr(combo.more.href)}">${esc(combo.more.text)} ${icon.arrow()}</a></div>
+    <ol class="bn-cells pr3-tl">${combo.cells.map((c, i) => `<li class="bn-cell"><div class="bn-cell__head"><span class="bn-num">${esc(c.n)}</span>${ic3d(CELL_IC[i] || 'bc-ic-promo', 64, 'bn-cell__ic')}</div><h3>${esc(c.h)}</h3><p>${esc(c.p)}</p></li>`).join('')}</ol>
   </section>
-  <section class="bn-block" aria-labelledby="bnp-ended">
-    <h2 id="bnp-ended" class="pr-h2">${esc(ended.h2)}</h2>
+  <section class="bn-block pr3-sec" aria-labelledby="bnp-ended">
+    ${kick(3, K[3])}<h2 id="bnp-ended" class="pr-h2 pr3-h2">${esc(ended.h2)}</h2>
     <p class="bn-sub">${esc(ended.sub)}</p>
-    <ul class="bn-ended" role="list">${ended.ended.map(miniCard).join('')}</ul>
+    <ul class="bn-ended ev3-index" role="list">${ended.ended.map(miniCard).join('')}</ul>
   </section>
   ${risk(d.risk)}
 </div></div></main>`;
@@ -119,8 +126,8 @@ ${heroBand()}
   </div>
   ${d.other ? `<section class="pr-sec bn-other" id="uu-dai-khac">
     <div class="pr-sec__head"><h2 class="pr-h2">${esc(d.other.h2)}</h2><a class="pr-link" href="${attr(d.other.more.href)}">${esc(d.other.more.text)} ${icon.arrow()}</a></div>
-    ${d.other.spots.length ? `<div class="bn-list">${d.other.spots.map((s) => spotCard(s, false)).join('')}</div>` : ''}
-    ${d.other.ended.length ? `<ul class="bn-ended bn-ended--tight" role="list">${d.other.ended.map(miniCard).join('')}</ul>` : ''}
+    ${d.other.spots.length ? `<div class="bn-list ev3-grid">${d.other.spots.map((s) => spotCard(s, false)).join('')}</div>` : ''}
+    ${d.other.ended.length ? `<ul class="bn-ended bn-ended--tight ev3-index" role="list">${d.other.ended.map(miniCard).join('')}</ul>` : ''}
   </section>` : ''}
   ${risk(d.risk, 'bn-risk-desk')}
   ${d.mbar ? `<div class="bn-mbar" id="bnp-mbar" data-md-skip><div class="bn-mbar__row"><div class="bn-mbar__txt"><p class="bn-mbar__k">${esc(d.mbar.kicker)}</p><p class="bn-mbar__h">${esc(d.mbar.headline)}</p></div>${d.mbar.cta ? `<a class="pr-btn pr-btn--cta" href="${attr(d.mbar.cta.href)}"${extAttrs(d.mbar.cta.href)}>${esc(d.mbar.cta.text)} ${icon.arrow()}</a>` : ''}</div><p class="bn-mbar__risk">${icon.warn()}${esc(d.risk)}</p></div>` : ''}

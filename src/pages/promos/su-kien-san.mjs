@@ -1,5 +1,5 @@
 // /vi/su-kien-san — "Tổng Hợp Sự Kiện" (event posts roundup). Data: src/data/promos/su-kien-san.json. VI only on source.
-import { loadData, esc, attr, heroBand, pageCss, pageJs, finish } from './_shared.mjs';
+import { loadData, esc, attr, pageCss, pageJs, finish } from './_shared.mjs';
 import { itemList } from '../../lib/seo.mjs';
 import { isSupported, venueOf, kindSupported } from '../../config/brokers.mjs';
 
@@ -22,14 +22,17 @@ export default async (ctx) => Object.keys(data).map((lang) => {
   const t = { ...data[lang], items: data[lang].items.filter(offered) };
   const url = `/${lang}/su-kien-san`;
   const m = meta[url] || {};
-  const body = `<main id="main" tabindex="-1" class="pr pr-events"><div class="pr-rel">${heroBand()}
+  // Layout v3: centred hero over a Muse scene, then event tickets (cover, copy, perforated date stub); a single event spreads
+  // into a wide horizontal ticket. Hooks kept: .ev-card (one link per event) with its h4 and .ev-date.
+  const body = `<main id="main" tabindex="-1" class="pr pr-events pr3"><div class="pr-rel">
+<section class="pr3-hero pr3-hero--sm"><div class="pr3-hero__fx" aria-hidden="true"><img class="pr-3d pr3-hero__a" src="/assets/img/icons3d/bc-ic-event-256.webp" width="200" height="200" alt="" decoding="async"><img class="pr-3d pr3-hero__b" src="/assets/img/icons3d/bc-ic-lucky-draw-256.webp" width="160" height="160" alt="" decoding="async"></div>
+<div class="ev pr3-hero__in"><p class="v3-kicker"><span class="v3-kicker__n">${String(t.items.length).padStart(2, '0')} /</span>${lang === 'vi' ? 'Sự kiện của sàn' : 'Broker events'}</p><h1 class="pr-t-h1 ev__h1 pr3-h1">${esc(t.h1)}</h1></div></section>
 <div class="ev">
-  <h1 class="pr-t-h1 ev__h1">${esc(t.h1)}</h1>
-  <ul class="ev__grid" role="list">${t.items.map((it) => `<li><a class="ev-card" href="${attr(it.href)}">
-    <span class="ev-card__media"><img src="${attr(it.img)}" alt="${attr(it.alt)}" width="768" height="432" loading="lazy" decoding="async"></span>
-    <span class="ev-card__body"><h4>${esc(it.title)}</h4><p>${esc(it.excerpt)}</p>
-      <span class="ev-card__foot">${it.date ? `<span class="ev-date">${cal}<span>${esc(it.date)}</span></span>` : '<span></span>'}<span class="ev-card__go">${arrow}</span></span>
-    </span></a></li>`).join('')}</ul>
+  <ul class="ev__grid ev3-grid" role="list">${t.items.map((it) => `<li><a class="ev-card ev3" href="${attr(it.href)}">
+    <span class="ev-card__media ev3__media"><img src="${attr(it.img)}" alt="${attr(it.alt)}" width="768" height="432" loading="lazy" decoding="async"></span>
+    <span class="ev-card__body ev3__body"><h4>${esc(it.title)}</h4><p>${esc(it.excerpt)}</p></span>
+    <span class="ev-card__foot ev3__stub">${it.date ? `<span class="ev-date ev3__date">${cal}<span>${esc(it.date)}</span></span>` : '<span></span>'}<span class="ev-card__go ev3__go">${arrow}</span></span>
+  </a></li>`).join('')}</ul>
 </div></div></main>`;
   const page = { lang, url, title: m.title, description: m.description, body, css: pageCss, js: pageJs, bodyClass: 'page-promos page-su-kien-san', alternates: { [lang]: url } };
   return finish(ctx, page, {

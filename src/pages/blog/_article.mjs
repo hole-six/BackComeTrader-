@@ -333,12 +333,14 @@ export function renderArticle(blog, p) {
   const shareTitle = p.seoTitle ? p.seoTitle.replace(/\s*[|–-]\s*(?:BackComTrader|Backcom(?:\.io)?)\s*$/i, '') /* brand:keep */ : p.title;
   const { html: bodyHtml, tcx } = transformBody(p.html, s, lang);
 
-  // ---- header
-  const head = `<header id="bc-post-top" class="bcp-head">
-<nav aria-label="breadcrumbs" class="bcp-crumbs"><ol>
+  // ---- header: v3 "wide hero" (docs/brand/LAYOUT-V3.md §12.8): centred crumbs + category chip + reading-time chip, display
+  // title, a byline strip, then the cover as a wide plate. The cover stays inside #bc-article (image zoom gallery).
+  const cover = p.cover ? `<figure data-bc-zoom class="bcp-cover"><img ${coverAttrs(p, '(max-width:639px) calc(100vw - 2rem), (max-width:1279px) calc(100vw - 4rem), 1080px')} width="1920" height="1080" alt="${esc(p.coverAlt || p.title)}" loading="eager" fetchpriority="high" decoding="async"></figure>` : '';
+  const head = `<header id="bc-post-top" class="bcp-head"><div class="bcp-hero">
+<div class="bcp-hero-top"><nav aria-label="breadcrumbs" class="bcp-crumbs"><ol>
 <li><a href="/${lang}">${esc(s.home)}</a><span aria-hidden="true" class="bcp-dim">›</span></li>
 ${catLabel ? `<li><a class="bcp-crumb-chip" href="/${lang}/blog/${esc(cat ? cat.slug : p.category)}"><span aria-hidden="true" class="bcp-dot7" style="background:${esc(catDot)}"></span>${t2h(catLabel)}</a></li>` : ''}
-</ol></nav>
+</ol></nav><span class="bcp-hero-chip" data-md-skip>${I.clock('bcp-ic14')}${minutes} ${esc(s.minRead)}</span>${tree.length ? `<span class="bcp-hero-chip" data-md-skip>${I.list('bcp-ic14')}${tree.length} ${esc(lang === 'vi' ? 'mục' : 'sections')}</span>` : ''}</div>
 <h1 class="bcp-h1">${t2h(p.title)}</h1>
 <div class="bcp-meta">
 <div class="bcp-byline"><img src="${esc(aAvatarHead)}" alt="" width="40" height="40" class="bcp-byline-av">
@@ -347,10 +349,9 @@ ${rev ? `<p class="bcp-byline-sub">${esc(s.reviewer)} <a href="/${lang}/author/$
 <p class="bcp-byline-sub bcp-byline-date"><span>${esc(s.published)} <time datetime="${esc(isoTime(p))}">${fmtSlash(p.published)}</time></span>${p.updated && p.updated !== p.published ? `<span aria-hidden="true">·</span><span>${esc(s.updated)} <time datetime="${esc(p.updatedAt || p.updated)}">${fmtSlash(p.updated)}</time></span>` : ''}<span aria-hidden="true">·</span><span>${minutes} ${esc(s.minRead)}</span></p></div></div>
 <div class="bcp-meta-act" data-md-skip>${ratingWidget(p, s, 16, true)}${hasRating(p) ? '<span aria-hidden="true" class="bcp-vsep"></span>' : ''}${sharePill(abs, shareTitle, s)}</div>
 <div class="bcp-meta-m" data-md-skip>${ratingWidget(p, s, 20, true)}<button type="button" aria-label="${esc(s.share)}" class="bcp-sharebtn" data-share="${esc(abs)}" data-share-title="${esc(shareTitle)}" data-copied-label="${esc(s.copied)}">${I.share('bcp-ic19 bcp-ic-link')}${I.check('bcp-ic19 bcp-ic-ok')}</button><span role="status" class="sr-only"></span></div>
-</div></header>`;
+</div></div>${cover}</header>`;
 
   const summary = p.summary ? `<div class="bcp-summary"><p class="bcp-kicker">${I.summary('bcp-ic16')}${esc(p.summaryLabel || s.summary)}</p><p class="bcp-summary-t">${t2h(p.summary)}</p></div>` : '';
-  const cover = p.cover ? `<figure data-bc-zoom class="bcp-cover"><img ${coverAttrs(p, '(max-width:639px) calc(100vw - 2rem), (max-width:1024px) calc(100vw - 3rem), (max-width:1279px) calc(100vw - 21rem), 664px')} width="1920" height="1080" alt="${esc(p.coverAlt || p.title)}" loading="eager" fetchpriority="high" decoding="async"></figure>` : '';
 
   // ---- after-body blocks
   const feedback = `<section id="bc-feedback" aria-label="${esc(s.feedback)}" class="bcp-feedback" data-md-skip>
@@ -393,21 +394,25 @@ ${rev ? `<div class="bcp-abox-rev"><img src="${esc(AVATARS[rev.slug] || rev.avat
     if (!pool.length) break;
     rel.push(pool[0]);
   }
-  const related = rel.length ? `<section aria-labelledby="bc-related-title" class="bcp-rel">
-<div class="bcp-rel-head"><h2 id="bc-related-title" class="bcp-rel-h">${esc(s.related)}</h2><a href="/${lang}/blog" class="bcp-rel-all">${esc(s.seeAll)}${I.arrowR('bcp-ic16')}</a></div>
+  // v3: related posts as a snap carousel of large cover cards (prev / next in blog.js [data-rel-carousel])
+  const related = rel.length ? `<section aria-labelledby="bc-related-title" class="bcp-rel" data-rel-carousel>
+<div class="bcp-rel-head"><div><p class="v3-kicker"><span class="v3-kicker__n">${lang === 'vi' ? 'Đọc tiếp' : 'Keep reading'} /</span>${esc(catLabel ? dec(catLabel) : s.related)}</p><h2 id="bc-related-title" class="bcp-rel-h">${esc(s.related)}</h2></div>
+<div class="bcp-rel-ctl"><button type="button" class="bcp-rel-btn" data-rel-prev aria-label="${esc(s.prev)}">${I.prev('bcp-ic18')}</button><button type="button" class="bcp-rel-btn" data-rel-next aria-label="${esc(s.next)}">${I.next('bcp-ic18')}</button><a href="/${lang}/blog" class="bcp-rel-all">${esc(s.seeAll)}${I.arrowR('bcp-ic16')}</a></div></div>
 <div class="bcp-rel-grid">${rel.map((q) => relCard(blog, q, s)).join('')}</div></section>` : '';
 
-  const body = `<main id="main" tabindex="-1" class="bcp-main">
+  // v3 reading layout: #bc-article holds the wide hero, then the 3-column reading grid (TOC rail | column | rail); the
+  // mobile TOC chip floats (sticky) over the column. Reading progress, zoom and the TOC spy still key on #bc-article.
+  const body = `<main id="main" tabindex="-1" class="bcp-main bcp-v3">
 <div class="bcp-wrap">
-<div aria-hidden="true" class="bc-page-band bcx-band"><div class="bc-hero-band"></div><div class="bc-hero-dots"></div></div>
+<div aria-hidden="true" class="bcp-hero-bg"><span class="bcp-hero-glow"></span><span class="bcp-hero-dots"></span></div>
 <div aria-hidden="true" class="bcp-progress"><div data-read-bar class="bcp-progress-bar"></div></div>
+<article id="bc-article" class="bcp-article" data-read-minutes="${minutes}">
+${head}
 ${tocMobile(tree, s, minutes)}
 <div class="bcp-grid${tree.length ? '' : ' bcp-grid--notoc'}">
 ${tocDesktop(tree, s)}
-<article id="bc-article" class="bcp-article" data-read-minutes="${minutes}">
-${head}
+<div class="bcp-col">
 ${summary}
-${cover}
 <div data-bc-blog-body="1" data-bc-blog-cta="${(bodyHtml.match(/data-bc-blog="cta"/g) || []).length}" data-bc-blog-checker="${/data-bc-blog="checker"/.test(bodyHtml) ? 1 : 0}" data-bc-blog-tcx="${tcx ? 1 : 0}"><div class="bct-article">${bodyHtml}</div>${tcx}</div>
 <dialog aria-label="${esc(s.zoom)}" class="bcz" data-md-skip data-zoom data-close-label="${esc(s.close)}" data-prev-label="${esc(s.zoomPrev)}" data-next-label="${esc(s.zoomNext)}"></dialog>
 ${feedback}
@@ -415,9 +420,10 @@ ${authorBox}
 ${disc}
 ${community}
 ${app(' bcp-app--inline')}
-</article>
+</div>
 ${side}
 </div>
+</article>
 ${related}
 </div>
 </main>`;

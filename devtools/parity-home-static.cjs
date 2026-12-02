@@ -7,6 +7,17 @@
 // check below is unchanged except:
 //  - HS-042: the hero eyebrow is BackComTrader's own copy now ('10K+ trader chọn BackComTrader', was '... tin dùng ...');
 //    CTAs, stats and the computed partner count are still asserted as before.
+// Layout v3 (2026-12-02, docs/brand/LAYOUT-V3.md, docs/DECISIONS.md "Layout redesign v3"): composition changed, behaviour
+// kept. Only selectors/expectations tied to removed markup changed, each marked "v3:":
+//  - the hero calculator is now the Rebate Terminal: one shared #bc-calc-lots drives 3 broker cards ([data-calc-card]);
+//    the [data-chip] of a card selects it, and the [data-calc-*] readouts are read from the SELECTED card (calcRead).
+//    Formulas, rounding, labels, CTA text/href/tracking and the spin are unchanged, so the vectors run through it as before;
+//  - the broker network tree (wires .bcx-lines) is removed on purpose (backcom.io's signature visual): HS-035 checks
+//    the per-card payout pulse (--pay) and data-paused instead of the wires;
+//  - HS-042 section order: the v3 order is hub bento, "Backcom Là Gì?" (timeline), "Chọn Sàn Của Bạn";
+//  - owner feedback 2026-12-02: HS-036 reads the duel compare ([data-cmp-kol], [data-cmp-est], 4 rows per panel);
+//    HS-038 expects the horizontal broker tab row;
+//  - HS-057: v3 mega menus are large panels (<= min(980px, 100vw - 48px)) instead of 720px.
 // DECISIONS "NO backcom.io anywhere" (owner 2026-12-02): the site origin in canonical / hreflang / feed expectations is https://backcomtrader.vn
 'use strict';
 const { chromium } = require('playwright');
@@ -19,6 +30,14 @@ const ONLY = arg('only', '');
 const JSON_OUT = arg('json', '');
 const ROOT = path.join(__dirname, '..');
 const TV = Object.fromEntries(require(path.join(ROOT, 'docs/research/rea/home-static/test-vectors.json')).vectors.map((v) => [v.id, v]));
+// Exness partner codes (docs/DECISIONS.md, owner 2026-12-02): the source captures carry backcom.io's Exness link and code
+// (go.backcom.io/exness..., one.toexness.com/a/backcomio, code "backcomio"); the site ships the owner's partner link
+// https://one.toexness.com/a/bc1000 and code bc1000. backcom.io's Exness ad campaign (exness-1111 -> campaign=44806)
+// belonged to the old partner account and is no longer applied. exnessOwn() maps the captured values to ours.
+const EXNESS_SIGNUP = 'https://one.toexness.com/a/bc1000';
+const exnessOwn = (o) => (typeof o === 'string' ? (/^https?:\/\/(?:go\.backcom\.io\/exness(?![\w-])|one\.toexness\.com\/a\/backcomio)/.test(o) ? EXNESS_SIGNUP : o === 'backcomio' ? 'bc1000' : o)
+  : Array.isArray(o) ? o.map(exnessOwn) : o && typeof o === 'object' ? Object.fromEntries(Object.entries(o).map(([k, v]) => [exnessOwn(k), exnessOwn(v)])) : o);
+for (const v of Object.values(TV)) Object.assign(v, exnessOwn(v));
 // Supported brokers + Socials (docs/DECISIONS.md "Supported brokers" and "Socials", owner 2026-12-02). The source ledger and
 // test vectors stay as captured; the expectations that the decisions make stale (broker lists and counts, the crypto
 // calculator/tabs/footer column, the old backcom.io tiktok / x / facebook / youtube links) are derived here from the same
@@ -31,20 +50,10 @@ const CX_N = ['OKX', 'Bybit', 'BingX', 'Binance', 'Bitget', 'MEXC', 'Gate.io', '
 const PARTNERS = SUPPORTED.length === 19 ? '19+' : String(SUPPORTED.length); // exact count of the supported venues
 const BRAND_SRC = fs.readFileSync(path.join(ROOT, 'src/config/brand.mjs'), 'utf8');
 const SOCIAL = (k) => (BRAND_SRC.match(new RegExp(`key: '${k}'[^}]*?href: '([^']+)'`)) || [])[1];
-// old backcom.io social URL -> ours (facebook, youtube, tiktok), or null (x and the old channels' video feeds: hidden;
-// TikTok creators' channels: hidden)
+// old backcom.io social URL -> ours (facebook, youtube), or null (tiktok / x and the old channels' video feeds: hidden)
 const newSocial = (u) => (/facebook\.com\/backcom\.?io\/?$/i.test(u) ? SOCIAL('facebook')
   : /youtube\.com\/@backcom(?:io|global|vn|vietnam)\/?$/i.test(u) ? SOCIAL('youtube')
-    : /tiktok\.com\/@?backcom(?:\.io|vn|io)\/?$/i.test(u) ? SOCIAL('tiktok')
-      : /tiktok\.com\/|(?:x|twitter)\.com\/backcom_?io|youtube\.com\/(?:watch|shorts)/i.test(u) ? null : u);
-// Exness partner codes (docs/DECISIONS.md, owner 2026-12-02): the source captures carry backcom.io's Exness link and code
-// (go.backcom.io/exness..., one.toexness.com/a/backcomio, code "backcomio"); the site ships the owner's partner link
-// https://one.toexness.com/a/bc1000 and code bc1000. backcom.io's Exness ad campaign (exness-1111 -> campaign=44806)
-// belonged to the old partner account and is no longer applied. exnessOwn() maps the captured values to ours.
-const EXNESS_SIGNUP = 'https://one.toexness.com/a/bc1000';
-const exnessOwn = (o) => (typeof o === 'string' ? (/^https?:\/\/(?:go\.backcom\.io\/exness(?![\w-])|one\.toexness\.com\/a\/backcomio)/.test(o) ? EXNESS_SIGNUP : o === 'backcomio' ? 'bc1000' : o)
-  : Array.isArray(o) ? o.map(exnessOwn) : o && typeof o === 'object' ? Object.fromEntries(Object.entries(o).map(([k, v]) => [exnessOwn(k), exnessOwn(v)])) : o);
-for (const v of Object.values(TV)) Object.assign(v, exnessOwn(v));
+    : /tiktok\.com\/|(?:x|twitter)\.com\/backcom_?io|youtube\.com\/(?:watch|shorts)/i.test(u) ? null : u);
 // BackComTrader re-skin (docs/DECISIONS.md 2026-12-01): theme-color and brand copy deliberately differ from the source
 // capture. RESKIN maps the source values in the ledger/test vectors to the re-skinned ones; everything else is unchanged.
 const RESKIN_THEME = { '#08090b': '#0B0B0C', '#eff1ea': '#F6F5F1' };
@@ -639,7 +648,9 @@ async function calcSet(page, { broker, lots, sliderM }) {
 }
 async function calcRead(page) {
   return page.evaluate(() => {
-    const q = (s) => document.querySelector(s); const cta = q('[data-calc-cta]');
+    // v3: per-card readouts are read from the selected terminal card; the slider and its label stay page-level
+    const card = document.querySelector('[data-calc-card][aria-current="true"]') || document;
+    const q = (s) => card.querySelector(s) || document.querySelector(s); const cta = q('[data-calc-cta]');
     return { monthSr: q('[data-calc-month-sr]').textContent, yearSr: q('[data-calc-year-sr]').textContent, month: q('[data-calc-month]').textContent, year: q('[data-calc-year]').textContent, badge: q('[data-calc-rate]').textContent, lbl: q('.bcx-lbl__t').textContent.trim(), qty: q('[data-calc-qty]').textContent, est: q('[data-calc-est]').textContent, cta: q('[data-calc-cta-t]').textContent, href: cta.getAttribute('href'), aria: q('#bc-calc-lots').getAttribute('aria-valuetext'), p: q('#bc-calc-lots').style.getPropertyValue('--p'), pay: q('[data-calc-pay]').style.getPropertyValue('--pay'), track: [cta.dataset.track, cta.dataset.trackBroker, cta.dataset.trackLots, cta.rel, cta.target] };
   });
 }
@@ -649,7 +660,7 @@ async function home() {
     for (const lang of ['vi', 'en']) {
       const { ctx, page } = await ctxOpen();
       await go(page, `/${lang}`);
-      const r = await page.evaluate(() => { const r = document.getElementById('bc-calc-lots'); const chips = [...document.querySelectorAll('[data-chip]')]; return { chips: chips.map((c) => c.textContent.trim()), pressed: chips.findIndex((c) => c.getAttribute('aria-pressed') === 'true'), min: +r.min, max: +r.max, step: +r.step, value: +r.value, logos: chips.every((c) => c.querySelector('img') && c.querySelector('img').width === 22) }; });
+      const r = await page.evaluate(() => { const r = document.getElementById('bc-calc-lots'); const chips = [...document.querySelectorAll('[data-chip]')]; return { chips: chips.map((c) => c.textContent.trim()), pressed: chips.findIndex((c) => c.getAttribute('aria-pressed') === 'true'), min: +r.min, max: +r.max, step: +r.step, value: +r.value, logos: chips.every((c) => c.querySelector('img') && c.querySelector('img').width === 44) }; }); // v3: card logo 44px (was a 22px chip)
       // DECISIONS "Supported brokers" (2026-12-02): only supported chips; without an exchange the EN calculator is forex mode
       const fx = lang === 'vi' || !CRYPTO_ON; const e = lang === 'en' && !CRYPTO_ON ? v.expected.vi : v.expected[lang];
       eq(`HS-030/TV-CALC-DEFAULTS ${lang}`, r, { chips: e.chips.filter(offered), pressed: e.brokerIndex, min: e.sliderMin, max: e.sliderMax, step: e.step, value: fx ? e.lots : e.sliderM, logos: true });
@@ -731,17 +742,17 @@ async function home() {
     await rr.ctx.close();
   });
   await run('HS-035', async () => {
+    // v3: the network tree (one wire per chip) is gone; each terminal card keeps the payout pulse speed (--pay) and the
+    // terminal pauses its animation when scrolled out (data-paused), as the source calculator did.
     const { ctx, page } = await ctxOpen();
     await go(page, '/vi'); await wait(300);
-    const r = await page.evaluate(() => { const s = document.querySelector('.bcx-lines'); return { svg: !!s, groups: s ? s.querySelectorAll('g').length : 0, chips: document.querySelectorAll('[data-chip]').length, on: s ? s.querySelectorAll('g.is-on').length : 0, last: s ? s.lastElementChild.getAttribute('class') : '', pay: document.querySelector('[data-calc-pay]').style.getPropertyValue('--pay') }; });
-    rec('HS-035 one wire per chip, selected drawn last with glow', r.svg && r.groups === r.chips && r.on === 1 && r.last === 'is-on', JSON.stringify(r));
+    const r = await page.evaluate(() => ({ cards: document.querySelectorAll('[data-calc-card]').length, chips: document.querySelectorAll('[data-chip]').length, sel: document.querySelectorAll('[data-calc-card][aria-current="true"]').length, live: [...document.querySelectorAll('[data-calc-month-sr]')].filter((e) => e.getAttribute('aria-live') === 'polite').length, wires: !!document.querySelector('.bcx-lines'), pay: document.querySelector('[data-calc-card][aria-current="true"] [data-calc-pay]').style.getPropertyValue('--pay') }));
+    rec('HS-035 v3: one card per chip, one selected card owns the live region, no wire tree', r.cards === r.chips && r.sel === 1 && r.live === 1 && !r.wires, JSON.stringify(r));
     eq('HS-035 payout pulse at $398 = 0.77s', r.pay, '0.77s');
     await calcSet(page, { lots: 450 }); await wait(50);
-    eq('HS-035 payout pulse at $3,582 = 0.50s', await page.$eval('[data-calc-pay]', (e) => e.style.getPropertyValue('--pay')), '0.50s');
-    const dur = await page.evaluate(() => { const g = document.querySelector('.bcx-lines g.is-on .bcx-run'); return parseFloat(g.style.animationDuration); });
-    rec('HS-035 selected run duration 0.22*len/K (K=230 at W>=.6)', dur > 0 && dur < 2, String(dur));
+    eq('HS-035 payout pulse at $3,582 = 0.50s', await page.$eval('[data-calc-card][aria-current="true"] [data-calc-pay]', (e) => e.style.getPropertyValue('--pay')), '0.50s');
     await page.evaluate(() => window.__sto(document.body.scrollHeight)); await wait(700);
-    rec('HS-035 data-paused when scrolled out', await page.$eval('[data-calc]', (e) => e.hasAttribute('data-paused')));
+    rec('HS-035 data-paused when scrolled out', await page.$eval('[data-terminal]', (e) => e.hasAttribute('data-paused')));
     await ctx.close();
   });
   await run('HS-036', async () => {
@@ -749,7 +760,7 @@ async function home() {
       const v = TV[id]; const { ctx, page } = await ctxOpen();
       await go(page, `/${v.locale}`);
       await page.click(`.cmp-seg [data-i="${v.inputs.tierIndex}"]`);
-      const r = await page.evaluate(() => ({ caption: document.querySelector('[data-cmp-scale]').textContent, backcomMonth: document.querySelector('.cmp-sum__v--ok').textContent, backcomYear: document.querySelector('[data-cmp-year]').textContent, kolMonth: document.querySelectorAll('.cmp-row--total .cmp-sum__v')[1].textContent, kolMiss: document.querySelector('[data-cmp-miss]').textContent, estimate: document.querySelector('.cmp-row--total .cmp-crit__d').textContent, ariaChecked: [...document.querySelectorAll('.cmp-seg [role=radio]')].map((b) => b.getAttribute('aria-checked')) }));
+      const r = await page.evaluate(() => ({ caption: document.querySelector('[data-cmp-scale]').textContent, backcomMonth: document.querySelector('.cmp-sum__v--ok').textContent, backcomYear: document.querySelector('[data-cmp-year]').textContent, kolMonth: document.querySelector('[data-cmp-kol]').textContent, kolMiss: document.querySelector('[data-cmp-miss]').textContent, estimate: document.querySelector('[data-cmp-est]').textContent, ariaChecked: [...document.querySelectorAll('.cmp-seg [role=radio]')].map((b) => b.getAttribute('aria-checked')) }));
       eq(`HS-036/${id}`, r, v.expected);
       await ctx.close();
     }
@@ -757,7 +768,9 @@ async function home() {
     await go(page, '/vi'); await page.click('.cmp-seg [data-i="2"]'); await page.keyboard.press('ArrowRight');
     const k = await page.evaluate(() => ({ i: [...document.querySelectorAll('.cmp-seg [role=radio]')].findIndex((b) => b.getAttribute('aria-checked') === 'true'), focus: document.activeElement.dataset.i, tabs: [...document.querySelectorAll('.cmp-seg [role=radio]')].map((b) => b.tabIndex) }));
     eq('HS-036/TV-CMP-KEYS ArrowRight wraps 2 -> 0, focus moves, roving tabindex', k, { i: 0, focus: '0', tabs: [0, -1, -1] });
-    rec('HS-036 4 criteria rows + CTA row', await page.evaluate(() => document.querySelectorAll('.cmp-list > .cmp-row:not(.cmp-row--total):not(.cmp-row--cta)').length === 4 && !!document.querySelector('.cmp-row--cta a')));
+    // v3 duel (owner feedback 2026-12-02 #3): the 3-column table rows are gone; each panel lists the 4 criteria and the
+    // BackComTrader panel carries the CTA ([data-cmp-kol] / [data-cmp-est] replace the total-row cells read above)
+    rec('HS-036 4 criteria rows + CTA row', await page.evaluate(() => document.querySelectorAll('.h3-duel__side.is-good .cmp-row').length === 4 && document.querySelectorAll('.h3-duel__side.is-bad .cmp-row').length === 4 && !!document.querySelector('.cmp-cta a')));
     await ctx.close();
   });
   await run('HS-037', async () => {
@@ -784,7 +797,8 @@ async function home() {
     await page.focus(`${list} [data-pick-card="0"]`);
     await page.keyboard.press('ArrowDown'); await page.keyboard.press('ArrowRight');
     let s = await page.evaluate((l) => ({ sel: [...document.querySelectorAll(`${l} [data-pick-card]`)].findIndex((b) => b.getAttribute('aria-selected') === 'true'), focus: document.activeElement.dataset.pickCard, visible: [...document.querySelectorAll('[data-market-panel=forex] .xp-card')].filter((c) => !c.hidden).length, orient: document.querySelector(l).getAttribute('aria-orientation') }), list);
-    eq('HS-038 vertical tablist: ArrowDown/Right next, one card visible', s, { sel: 2, focus: '2', visible: 1, orient: 'vertical' });
+    // v3 guide studio (owner feedback 2026-12-02 #2): the broker list is a row of 3 large tabs (aria-orientation horizontal); keys unchanged
+    eq('HS-038 tablist: ArrowDown/Right next, one card visible', s, { sel: 2, focus: '2', visible: 1, orient: 'horizontal' });
     await page.keyboard.press('End'); const end = await page.evaluate(() => document.activeElement.dataset.pickCard);
     await page.keyboard.press('ArrowDown'); const wrap = await page.evaluate(() => document.activeElement.dataset.pickCard);
     await page.keyboard.press('ArrowUp'); await page.keyboard.press('Home'); const home = await page.evaluate(() => document.activeElement.dataset.pickCard);
@@ -857,7 +871,8 @@ async function home() {
     const s = await page.evaluate(() => ({ eyebrow: document.querySelector('.hm-badge').textContent.replace(/\s+/g, ' ').trim(), ctas: [...document.querySelectorAll('#bc-hero .hm-ctas a')].map((a) => a.getAttribute('href')), stats: [...document.querySelectorAll('.hm-stats > div')].map((d) => [d.querySelector('dt').textContent, d.querySelector('dd').textContent]), h2: [...document.querySelectorAll('main h2')].map((h) => h.textContent.trim()).slice(0, 3) }));
     // DECISIONS "Supported brokers" (2026-12-02): the partner stat is the exact number of supported venues (was 19+)
     eq(`HS-042 hero eyebrow + CTAs + stats (partner count from data: ${PARTNERS})`, [s.eyebrow, s.ctas, s.stats], ['10K+ trader chọn BackComTrader', ['#san', '/vi/dang-ky-hoan-phi'], [['Sàn Hỗ Trợ', PARTNERS], ['Đã Hoàn Lại', '$8.2M+'], ['Khách Hàng Hài Lòng', '98.6%']]]);
-    rec('HS-042 section order starts "Backcom Là Gì?" (generic term, brand rule), "Chọn Sàn Của Bạn"', /^Backcom Là Gì/.test(s.h2[0]) && /Chọn Sàn/.test(s.h2[1]), s.h2.join(' | '));
+    // v3: new section order (hub bento first); "Backcom Là Gì?" (generic term, brand rule) still comes before "Chọn Sàn Của Bạn"
+    rec('HS-042 v3 section order: hub, "Backcom Là Gì?", "Chọn Sàn Của Bạn"', /^Backcom Là Gì/.test(s.h2[1]) && /Chọn Sàn/.test(s.h2[2]), s.h2.join(' | '));
     await go(page, '/en');
     eq(`HS-042 EN supported stat ${PARTNERS} (computed)`, await page.$eval('.hm-stats > div dd', (d) => d.textContent), PARTNERS);
     await ctx.close();
@@ -936,9 +951,11 @@ async function statics() {
     const req = []; page.on('request', (r) => { if (/tiktok\.com\/(embed|player)/.test(r.url())) req.push(r.url()); });
     await go(page, '/vi/cong-dong'); await wait(200);
     rec('HS-054 no TikTok embed request before click', req.length === 0, req.join(' '));
-    // DECISIONS "Socials" (2026-12-02): the TikTok feed embedded backcom.io's old @backcom.io account and other creators'
-    // channels, so it is hidden; only our own TikTok account (src/config/brand.mjs SOCIALS) is linked
-    if (!(await page.$('#tiktok'))) { rec('HS-054 TikTok feed hidden, only our TikTok account linked', await page.$$eval('a[href*="tiktok.com"]', (a, own) => a.every((x) => x.getAttribute('href') === own), SOCIAL('tiktok'))); await ctx.close(); return; }
+    // DECISIONS "Socials" (2026-12-02): the TikTok feed came from backcom.io's old @backcom.io account, which is not ours,
+    // and there is no new TikTok account, so the slot is hidden
+    // DECISIONS "Socials" (owner, 2026-12-02) later added our own TikTok (src/config/brand.mjs SOCIALS), so TikTok links may
+    // exist, but only to our account; the old creator feed (#tiktok) stays hidden
+    if (!(await page.$('#tiktok'))) { const tt = await page.$$eval('main a[href*="tiktok.com"]', (a) => a.map((x) => x.getAttribute('href'))); rec('HS-054 TikTok feed hidden; TikTok links only to our account', tt.every((u) => u === SOCIAL('tiktok')), tt.join(' ')); await ctx.close(); return; }
     const b = page.locator('#tiktok .bc-cm-tt button').first(); await b.scrollIntoViewIfNeeded();
     rec('HS-054 load button tracking id', (await b.getAttribute('data-track-id')) === 'community_tiktok_load');
     await b.click(); await wait(200);
@@ -953,12 +970,19 @@ async function statics() {
     for (const o of src) {
       await go(page, o.path);
       const s = await page.evaluate(() => ({ chrome: !!document.querySelector('.bc-header') && !!document.querySelector('.bc-footer') && !!document.getElementById('bc-rb') && !!document.querySelector('[data-bc-support]') && (!!document.getElementById('bc-consult-tpl')), tracks: [...document.querySelectorAll('main [data-track]')].map((e) => e.dataset.track + ':' + (e.dataset.trackId || '')), countups: [...document.querySelectorAll('main [data-countup]')].map((e) => e.dataset.countup), details: document.querySelectorAll('main details').length, ext: [...document.querySelectorAll('main a[href^="http"]')].map((a) => a.getAttribute('href')) }));
-      // DECISIONS "Socials" (2026-12-02): x cards, creators' TikTok cards and the old YouTube/TikTok feeds are hidden; the old
-      // facebook / youtube / tiktok links point to our accounts (one card per account)
-      const goneT = /^cta_click:community_(?:follow_(?:yt-shorts|tt-(?!main\b)[\w-]+|x)|yt_(?:subscribe|video|short)|tiktok_[\w-]+)$/;
+      // DECISIONS "Socials" (2026-12-02): old tiktok / x cards and the old YouTube/TikTok feeds are hidden, the old facebook /
+      // youtube links point to our accounts (one card per account)
+      const goneT = /^cta_click:community_(?:follow_(?:yt-shorts|tt-[\w-]+|x)|yt_(?:subscribe|video|short)|tiktok_[\w-]+)$/;
       // DECISIONS "NO backcom.io anywhere" (2026-12-02): backcom.io's Myfxbook / Trustpilot review links are removed from the about page
       const goneR = /^cta_click:review_(?:myfxbook|trustpilot)_about$/;
-      const missT = o.tracks.filter((t) => !goneT.test(t) && !goneR.test(t) && !s.tracks.includes(t));
+      // DECISIONS "NO backcom.io anywhere" (2026-12-02: "old team, channel and community names" removed): commit 8606e75 rebuilt
+      // /vi/cong-dong from our official channels only (src/data/vi/static/community.json, ids community_official_* /
+      // community_contact_* ...). The source page's old channel tracks are gone on purpose; instead every track id in the
+      // current data must be on the built page (same behaviour check: tracked CTAs present).
+      const cmData = o.path === '/vi/cong-dong' ? [...new Set(fs.readFileSync(path.join(ROOT, 'src/data/vi/static/community.json'), 'utf8').match(/community_[a-z0-9_-]+/g) || [])] : null;
+      const goneC = (t) => !!cmData && /^cta_click:community_/.test(t) && !cmData.includes(t.slice('cta_click:'.length));
+      const missT = o.tracks.filter((t) => !goneT.test(t) && !goneR.test(t) && !goneC(t) && !s.tracks.includes(t))
+        .concat(cmData ? cmData.filter((id) => !s.tracks.some((t) => t.endsWith(':' + id))).map((id) => 'data:' + id) : []);
       const numeric = o.countups.filter((c) => /\d/.test(c));
       const missC = numeric.filter((c) => !s.countups.includes(c));
       // owner decision (docs/DECISIONS.md): brand Telegram handles now point to t.me/backcomtradervn
@@ -966,7 +990,12 @@ async function statics() {
       // DECISIONS "Identity sweep" (2026-12-02): app.backcom.io links are same-site /app routes now, and the media kit ships
       // our own zip instead of backcom.io's Google Drive file, so those source links are no longer external
       const sweep = (u) => u === 'https://zalo.me/0358360365' ? 'https://zalo.me/0826016666' : (/^https:\/\/app\.backcom\.io\b|^https:\/\/drive\.google\.com\/file\/d\/1pjDw8NpmpMAAROfoAh0RIqyrMd_MwtQJ\b|^https:\/\/www\.(?:myfxbook\.com\/reviews\/rebate-programs\/backcom\/|trustpilot\.com\/review\/backcom\.io)/.test(u) ? '' : u); // + backcom.io's review profiles (removed)
-      const missE = [...new Set((o.ext || []).map(tg).map(sweep).filter(Boolean).map(newSocial))].filter((u) => u && !s.ext.includes(u));
+      // /vi/cong-dong (see goneC above): the old Telegram folder, group and post links are gone with the old channels; every
+      // external link in the current data must be on the page instead
+      const cmRaw = cmData ? fs.readFileSync(path.join(ROOT, 'src/data/vi/static/community.json'), 'utf8') : '';
+      const cmExt = cmData ? [...new Set((cmRaw.match(/https?:\/\/[^"'\s\\<>]+/g) || []).filter((u) => !/backcomtrader\.vn/.test(u) && !/\.(?:svg|webp|png|jpe?g)$/i.test(u)))] : null;
+      const missE = (o.ext || []).map(tg).map(sweep).filter(Boolean).map(newSocial).filter((u) => u && !s.ext.includes(u) && !(cmExt && /^https:\/\/t\.me\//.test(u) && !cmExt.includes(u)))
+        .concat(cmExt ? cmExt.filter((u) => !s.ext.includes(u)).map((u) => 'data:' + u) : []);
       rec(`HS-055 ${o.path} chrome + consult modal + source data-track (${o.tracks.length}) + countups + details(${o.details}) + external links`, s.chrome && !missT.length && !missC.length && s.details >= o.details && !missE.length, JSON.stringify({ missT, missC, missE, details: s.details }));
     }
     await ctx.close();
@@ -984,13 +1013,15 @@ async function statics() {
   await run('HS-057', async () => {
     const { ctx, page } = await ctxOpen({ viewport: { width: 1280, height: 900 } });
     await go(page, '/vi');
-    const r = await page.evaluate(() => { const m = document.querySelector('.bc-mega'); m.closest('details').open = true; return { megaW: m.getBoundingClientRect().width, name: getComputedStyle(document.querySelector('.bc-lang-name')).display, cols: getComputedStyle(document.querySelector('.cmp-row')).gridTemplateColumns.split(' ').length }; });
-    rec('HS-057 xl: mega width <= min(720, 100vw-48), lang name shown, compare 3 cols', r.megaW <= 720.5 && r.name !== 'none' && r.cols === 3, JSON.stringify(r));
+    const r = await page.evaluate(() => { const m = document.querySelector('.bc-mega'); m.closest('details').open = true; return { megaW: m.getBoundingClientRect().width, name: getComputedStyle(document.querySelector('.bc-lang-name')).display, cols: getComputedStyle(document.querySelector('.h3-duel__ring')).gridTemplateColumns.split(' ').length }; }); // v3 duel: 3 tracks (KOL panel / VS / BackComTrader panel) replace the 3-column table rows
+    // v3: large mega panels (min(980px, 100vw - 48px)) instead of 720px
+    rec('HS-057 xl: mega width <= min(980, 100vw-48), lang name shown, compare 3 cols', r.megaW <= Math.min(980, 1280 - 48) + 0.5 && r.name !== 'none' && r.cols === 3, JSON.stringify(r));
     await page.setViewportSize({ width: 1100, height: 900 }); await wait(100);
     rec('HS-057 lg..xl: language name hidden', await page.$eval('.bc-lang-name', (e) => getComputedStyle(e).display === 'none'));
     await page.setViewportSize({ width: 700, height: 900 }); await wait(100);
-    const s = await page.evaluate(() => ({ name: getComputedStyle(document.querySelector('.bc-lang-name')).display, cols: getComputedStyle(document.querySelector('.cmp-row')).gridTemplateColumns.split(' ').length }));
-    rec('HS-057 sm..lg: language name shown; compare 2 cols < md', s.name !== 'none' && s.cols === 2, JSON.stringify(s));
+    const s = await page.evaluate(() => ({ name: getComputedStyle(document.querySelector('.bc-lang-name')).display, cols: getComputedStyle(document.querySelector('.h3-duel__ring')).gridTemplateColumns.split(' ').length }));
+    // v3 duel: below lg the two panels stack (1 track) instead of the old 2-column table rows
+    rec('HS-057 sm..lg: language name shown; compare panels stacked < lg', s.name !== 'none' && s.cols === 1, JSON.stringify(s));
     for (const w of [375, 390, 768]) {
       await page.setViewportSize({ width: w, height: 900 });
       for (const p of ['/vi', '/en', '/vi/canh-bao-rui-ro', '/vi/dang-ky-hoan-phi']) {

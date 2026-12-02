@@ -7,6 +7,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { applySeo, stripTags, itemList, comparisonTable, rebateOffer, howTo, faqPage, article } from '../../lib/seo.mjs';
 import { isSupported, isHiddenHref, isHiddenPath, venueOf, HIDDEN } from '../../config/brokers.mjs';
+import { hubV3, detailV3, compareV3 } from './v3-layout.mjs';
 
 const IMG = '/assets/img/brokers';
 const localize = (s) => s
@@ -648,6 +649,10 @@ export default async function brokers(ctx) {
     if (p.kind === 'forex' || p.kind === 'crypto') p.body = deRateDetail(data, url, p, ctx.root);
     else if (/so-sanh-hoan-phi-cac-san$/.test(url)) p.body = deRateCompare(data, url, p);
     else if (/\/(broker|exchange)$/.test(url) && p.islands && (p.islands.FxTable || p.islands.CxTable)) p.body = deRateHub(data, url, p);
+    // Layout v3 (docs/brand/LAYOUT-V3.md §12.2–12.4): composition only, every behaviour hook is moved whole (v3-layout.mjs)
+    if (p.kind === 'forex') p.body = detailV3(p.body, { lang });
+    else if (/so-sanh-hoan-phi-cac-san$/.test(url)) p.body = compareV3(p.body, { lang, rows: (p.islands.SortTable || []).find((x) => x.rows).rows, brokers: data.brokers, licOf: (slug) => licOf(data, slug, lang) });
+    else if (/\/broker$/.test(url) && p.islands && p.islands.FxTable) p.body = hubV3(p.body, { lang, rows: p.islands.FxTable[0].rows });
     // safety net: no self-score left outside real visitor input (peek-rating votes, review form, approved reviews)
     const rest = p.body.replace(/<div role="radiogroup"[^>]*class="peek-rating"[\s\S]*?<span class="x1prcki6"/g, '').replace(/<form class="bk2-rvform[\s\S]*?<\/form>/g, '').replace(/<ul class="x10feb99">[\s\S]*?<\/ul>/g, '');
     const left = rest.match(/★|>\/5<|Điểm (?:BackComTrader|Backcom\.io|Backcom)|(?:BackComTrader|Backcom\.io|Backcom) Score|data-score=|bk4-bar/);
@@ -660,8 +665,8 @@ export default async function brokers(ctx) {
     const body = `<main id="main" tabindex="-1" class="t2-page t2-${p.kind} ${p.mainClass}" data-kind="${p.kind}" data-lang="${lang}">${markSkip(sponsor(localize(p.body)))}</main>\n${islands}`;
     const html = ctx.renderPage({
       lang, url, title: p.head.title, description: p.head.description, body, alternates,
-      css: ['/assets/css/pages/brokers.css', '/assets/css/pages/brokers-upgrade.css'], js: ['/assets/js/pages/brokers.js'],
-      bodyClass: `page-broker page-${p.kind}`, chrome: 'full',
+      css: ['/assets/css/pages/brokers.css', '/assets/css/pages/brokers-upgrade.css', '/assets/css/pages/brokers-v3.css'], js: ['/assets/js/pages/brokers.js'],
+      bodyClass: `page-broker page-${p.kind} bkv3`, chrome: 'full',
     });
     const noindex = url === '/vi/exchange'; // BRK-02: 200 + noindex,follow on the source
     const seo = noindex ? { pageType: 'WebPage', schema: [] }

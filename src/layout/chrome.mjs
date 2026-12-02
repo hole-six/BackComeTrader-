@@ -2,15 +2,19 @@
 // Markup mirrors backcom.io's rendered DOM (Next.js) with Tailwind utility soup re-expressed as semantic
 // classes defined in /assets/css/components.css. Behaviour lives in /assets/js/core.js.
 //
-// header({ lang, url, alternates, chrome })  chrome: 'full' (promo bar + glass header) | 'app' (slim header)
+// header({ lang, url, alternates, chrome })  chrome: 'full' (v3: utility row with rate ticker + promo, three header islands,
+//                                             large mega panels, mobile bottom sheet) | 'app' (slim header)
+// Layout v3 (docs/brand/LAYOUT-V3.md §9-10): behaviour hooks unchanged (details[data-bcnav], data-bcnav-bar, data-bc-drawer,
+// .bc-nav, .bc-dr-list, .bc-hd-theme, .bc-lang*, #ldtb, footer ftnav-* ids, data-cookie-settings).
 // footer({ lang, url })                       full site footer
 // overlays({ lang, url, chrome })             floating support buttons, risk bar, cookie consent mount (+ disclaimer)
 import { readFileSync, existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { NAV, FOOTER } from './nav-data.mjs';
 import { logoSvg } from './logo.mjs';
+import { SUPPORTED } from '../config/brokers.mjs';
 import { isSupported } from '../config/brokers.mjs';
-import { brandText } from '../config/brand.mjs';
+import { brandText, CONTACT } from '../config/brand.mjs';
 
 const ROOT = fileURLToPath(new URL('../../', import.meta.url));
 const jsonCache = new Map();
@@ -23,7 +27,7 @@ function staticData(lang, name) {
   return jsonCache.get(k);
 }
 // /{lang}/go/* chat redirects (static redirect pages; 302 on the future server). EN has no Zalo in the support FAB.
-export const GO_TARGETS = { telegram: 'https://t.me/backcomtradervn', zalo: 'https://zalo.me/0826016666', whatsapp: 'https://wa.me/backcomio' };
+export const GO_TARGETS = { telegram: CONTACT.telegram, zalo: CONTACT.zalo, whatsapp: CONTACT.whatsapp };
 // Thank-you page after a successful consult submission (signupThanksPath in the source).
 export const THANKS = { vi: '/vi/dang-ky-hoan-phi-giao-dich-thanh-cong', en: '/en/rebate-signup-success' };
 // Short risk-warning page linked from the risk bar (noindex on the source).
@@ -119,18 +123,21 @@ function megaSubs(subs) {
   return `<div class="bc-subs bc-lens">${subs.map((s) => `<div class="bc-sub bc-sub-${s.key}"><p class="bc-sub-head">${t(s.heading)}</p>${s.links.length ? `<ul class="bc-sub-grid">${s.links.map((l) => `<li><a class="bc-sub-link" href="${esc(l.href)}"><img src="${esc(l.img)}" alt="" width="22" height="22" loading="lazy" decoding="async">${t(l.label)}</a></li>`).join('')}</ul>` : ''}${s.all ? `<a class="bc-sub-all" href="${esc(s.all.href)}">${t(s.all.label)} ${ARROW}</a>` : ''}${s.notice ? `<div class="bc-sub-notice bc-lens"><span class="bc-sub-notice-ic bc-lens" aria-hidden="true">${s.notice.icon}</span><p class="bc-sub-notice-t">${t(s.notice.title)}</p><p class="bc-sub-notice-d">${t(s.notice.text)}</p><a class="bc-sub-notice-cta" href="${esc(s.notice.cta.href)}">${t(s.notice.cta.label)} ${ARROW}</a></div>` : ''}</div>`).join('')}</div>`;
 }
 
-function desktopNav(n, lang, url) {
+function desktopNav(n, lang, url, v3 = false) {
+  let mi = 0;
   const li = n.bar.map((b) => {
     if (b.type === 'link') return `<li><a href="${esc(b.href)}" class="bc-bar-item"${cur(b.href, url)}>${t(b.label)}</a></li>`;
     const list = `<ul class="bc-mega-list${b.cols === 2 ? ' is-2col' : ''}${b.subs ? ' is-stack' : ''}">${b.items.map((i) => megaItem(i, lang, url)).join('')}</ul>`;
-    const inner = b.subs ? `<div class="bc-mega-split">${list}${megaSubs(b.subs)}</div>` : list;
-    return `<li><details data-bcnav data-bcnav-bar class="bc-sec"><summary class="bc-bar-item">${t(b.label)}${CHEV}</summary><div class="bc-mega bc-glass-menu">${inner}</div></details></li>`;
+    const base = b.subs ? `<div class="bc-mega-split">${list}${megaSubs(b.subs)}</div>` : list;
+    const feat = v3 ? (V3[lang] || V3.vi).feat[mi++] : null;
+    const inner = feat ? `<div class="bc-mega3">${base}${megaFeat(feat)}</div>` : base;
+    return `<li><details data-bcnav data-bcnav-bar class="bc-sec"><summary class="bc-bar-item${v3 && b.items.some((i) => i.href && i.href.split('?')[0] === url) ? ' is-here' : ''}">${t(b.label)}${CHEV}</summary><div class="bc-mega bc-glass-menu">${inner}</div></details></li>`;
   }).join('');
   return `<nav aria-label="${esc(n.menuLabel)}" class="bc-nav"><ul class="bc-nav-list">${li}</ul></nav>`;
 }
 
 // ---------- mobile drawer ----------
-function drawerNav(n, lang, url) {
+function drawerNav(n, lang, url, v3 = false, alternates = {}) {
   const li = n.drawer.map((s) => {
     if (s.type === 'link') return `<li><a href="${esc(s.href)}" class="bc-sub-link bc-dr-item"${cur(s.href, url)}>${t(s.label)}</a></li>`;
     const items = s.items.map((i) => {
@@ -140,6 +147,12 @@ function drawerNav(n, lang, url) {
     }).join('');
     return `<li><details data-bcnav class="bc-sec"><summary class="bc-sub-link bc-dr-item">${t(s.label)}${CHEV}</summary><ul class="bc-dr-sub">${items}</ul></details></li>`;
   }).join('');
+  if (v3) {
+    const v = V3[lang] || V3.vi; const other = lang === 'vi' ? 'en' : 'vi';
+    const langLink = !Object.keys(alternates).length || alternates[other] ? `<a class="bc-sheet-lang" hreflang="${other}" lang="${other}" data-bc-lang-link="${other}" href="${esc(langHref(other, alternates))}">${flag(other)}${other.toUpperCase()}</a>` : '';
+    const quick = brokerTicker(lang).map((b) => `<a href="${esc(b.href)}"><img src="${esc(b.logo)}" alt="" width="36" height="36" loading="lazy" decoding="async"><b>${t(b.name)}</b><span>${b.est ? '≈' : ''}${money(b.amount)}/lot</span></a>`).join('');
+    return `<details data-bcnav data-bc-drawer class="bc-burger"><summary aria-label="${esc(n.menuLabel)}" class="bc-burger-btn">${BURGER}</summary><div class="bc-glass-menu bc-glass-menu--drawer bc-drawer"><span class="bc-sheet-grip" aria-hidden="true"></span><div class="bc-drawer-in">${quick ? `<div class="bc-sheet-quick">${quick}</div>` : ''}<nav aria-label="${esc(n.menuLabel)}"><ul class="bc-dr-list">${li}</ul></nav></div><div class="bc-sheet-foot"><a class="bc-sheet-cta" href="${esc(v.ctaHref)}">${t(v.cta)} ${ARROW}</a><a class="bc-sheet-login" href="${esc(n.login.href)}">${t(n.login.label)}</a>${langLink}${themeBtn(lang, ' bc-drawer-theme')}</div></div></details>`;
+  }
   return `<details data-bcnav data-bc-drawer class="bc-burger"><summary aria-label="${esc(n.menuLabel)}" class="bc-burger-btn">${BURGER}</summary><div class="bc-glass-menu bc-glass-menu--drawer bc-drawer"><div class="bc-drawer-in"><nav aria-label="${esc(n.menuLabel)}"><ul class="bc-dr-list">${li}</ul></nav></div>${themeBtn(lang, ' bc-drawer-theme')}</div></details>`;
 }
 
@@ -157,6 +170,40 @@ function disclaimer(lang) {
 <script>try{if(Date.now()-(+localStorage.getItem('bc_disc_v1')||0)>=2592000000)document.getElementById('bcdc').hidden=false}catch(e){}</script>`;
 }
 
+// ---------- v3 chrome data (docs/brand/LAYOUT-V3.md §9-10) ----------
+// Rate ticker + bottom-sheet quick grid: the supported brokers' XAUUSD rebate from src/data/brokers.json (hub.gold).
+let BROKER_HUB = null;
+function brokerTicker(lang) {
+  if (!BROKER_HUB) { const f = `${ROOT}src/data/brokers.json`; BROKER_HUB = existsSync(f) ? (JSON.parse(readFileSync(f, 'utf8')).brokers || {}) : {}; }
+  return SUPPORTED.map((slug) => {
+    const h = BROKER_HUB[slug]?.hub?.[lang] || BROKER_HUB[slug]?.hub?.vi; if (!h) return null;
+    return { slug, name: h.name, logo: h.logo, amount: h.gold?.amount, est: !!h.gold?.est, href: `/${lang}/broker/${slug}` };
+  }).filter(Boolean);
+}
+const V3 = {
+  vi: { tick: 'Mức hoàn vàng', cta: 'Nhận Hoàn Phí', ctaHref: '/vi/dang-ky-hoan-phi', line: ['Mỗi lot đều', 'quay về ví bạn'], contact: 'Liên Hệ', contactHref: '/vi/contact-us', ib: 'Đối tác IB chính thức của Exness · XM · Vantage', ibK: 'Đối tác IB chính thức',
+    feat: [
+      { k: 'Rebate Terminal', t: 'Bạn được hoàn bao nhiêu?', d: 'Kéo số lot một lần, xem mức hoàn của Exness, XM và Vantage cùng lúc.', href: '/vi#bc-calc', img: 'bc-hero-home', go: 'Tính ngay' },
+      { k: 'BackComTrader App', t: 'Theo dõi hoàn phí mỗi ngày', d: 'Phí, volume và hoàn phí theo từng sàn, rút về ví ở cùng một nơi.', href: '/vi/app', img: 'bc-hero-app', go: 'Mở App' },
+      { k: 'Mới', t: 'Biểu đồ BackComTrader', d: 'Nến, chỉ báo, công cụ vẽ cùng các tab Signal, News, Training và Quant.', href: '/vi/tools/chart', img: 'bc-hero-chart', go: 'Mở biểu đồ' },
+      { k: 'Cộng đồng', t: 'Telegram BackComTrader', d: 'Hỏi đáp, cập nhật mức hoàn và sự kiện sàn mỗi ngày.', href: 'https://t.me/backcomtradervn', img: 'bc-spot-users', go: 'Tham gia' },
+    ],
+    soc: { Facebook: 'BackComTrader', YouTube: '@backcomtradervn', Telegram: 't.me/backcomtradervn' } },
+  en: { tick: 'Gold rebate', cta: 'Get Rebates', ctaHref: '/en/rebate-signup', line: ['Every lot', 'pays you back'], contact: 'Contact', contactHref: '/en/contact-us', ib: 'Official IB partner of Exness · XM · Vantage', ibK: 'Official IB partner',
+    feat: [
+      { k: 'Rebate Terminal', t: 'How much do you get back?', d: 'Drag your lots once and see the Exness, XM and Vantage rebates side by side.', href: '/en#bc-calc', img: 'bc-hero-home', go: 'Calculate' },
+      { k: 'BackComTrader App', t: 'Track rebates every day', d: 'Fees, volume and rebates by broker, withdrawals in one place.', href: '/app', img: 'bc-hero-app', go: 'Open the App' },
+      { k: 'New', t: 'BackComTrader chart', d: 'Candles, indicators and drawing tools plus Signal, News, Training and Quant tabs.', href: '/en/tools/chart', img: 'bc-hero-chart', go: 'Open the chart' },
+      { k: 'Community', t: 'BackComTrader on Telegram', d: 'Q&A, rebate updates and broker events every day.', href: 'https://t.me/backcomtradervn', img: 'bc-spot-users', go: 'Join' },
+    ],
+    soc: { Facebook: 'BackComTrader', YouTube: '@backcomtradervn', Telegram: 't.me/backcomtradervn' } },
+};
+const money = (v) => (v == null ? '' : `${v}`);
+function megaFeat(f) {
+  const ext = /^https?:/.test(f.href);
+  return `<a class="bc-mega-feat" href="${esc(f.href)}"${ext ? ' target="_blank" rel="noopener noreferrer"' : ''}><img src="/assets/img/icons3d/${f.img}.webp" alt="" width="480" height="320" loading="lazy" decoding="async"><span class="bc-mega-feat-k">${t(f.k)}</span><span class="bc-mega-feat-t">${t(f.t)}</span><span class="bc-mega-feat-d">${t(f.d)}</span><span class="bc-mega-feat-go">${t(f.go)} ${ARROW}</span></a>`;
+}
+
 export function header({ lang = 'vi', url = '', alternates = {}, chrome = 'full' } = {}) {
   const n = NAV[lang] || NAV.vi; const s = STR[lang] || STR.vi;
   // BackComTrader lockup (concept A + wordmark), inline so the wordmark follows currentColor and the light theme gets the gold tile
@@ -169,28 +216,43 @@ export function header({ lang = 'vi', url = '', alternates = {}, chrome = 'full'
 <header class="bc-header bc-header--app" data-chrome="app"><div class="bc-app-bar">${logo}${desktopNav(n, lang, url)}<div class="bc-hd-actions"><span class="bc-hd-theme">${themeBtn(lang)}</span>${langSwitcher(lang, alternates, url)}${drawerNav(n, lang, url)}</div></div></header>
 ${disclaimer(lang)}`;
   }
+  const v3 = V3[lang] || V3.vi;
+  const tick = brokerTicker(lang).map((b) => `<li><a href="${esc(b.href)}"><b>${t(b.name)}</b> <span class="num">${b.est ? '≈' : ''}${money(b.amount)}/lot</span></a></li>`).join('');
   return `${skip}
-${promoBar(lang)}
+<div class="bc-hd3-util" data-md-skip><div class="bc-hd3-util-in"><p class="bc-hd3-tick"><span class="bc-hd3-live" aria-hidden="true"></span>${t(v3.tick)}</p><ul class="bc-hd3-tick-list">${tick}</ul>${promoBar(lang)}</div></div>
 ${disclaimer(lang)}
-<header class="bc-header bc-header-veil" data-chrome="full"><div class="bc-glass-bar">${logo}${desktopNav(n, lang, url)}<div class="bc-hd-actions"><span class="bc-hd-theme">${themeBtn(lang)}</span>${langSwitcher(lang, alternates, url)}${login}${drawerNav(n, lang, url)}</div></div></header>`;
+<header class="bc-header bc-hd3" data-chrome="full"><div class="bc-hd3-main">${logo.replace('class="bc-logo-link"', 'class="bc-logo-link bc-hd3-glass"')}<div class="bc-hd3-pill bc-hd3-glass">${desktopNav(n, lang, url, true)}</div><div class="bc-hd-actions bc-hd3-actions bc-hd3-glass"><span class="bc-hd-theme">${themeBtn(lang)}</span>${langSwitcher(lang, alternates, url)}${login}<a class="bc-hd3-cta" href="${esc(v3.ctaHref)}"><span class="bc-hd3-cta-t">${t(v3.cta)}</span>${ARROW}</a>${drawerNav(n, lang, url, true, alternates)}</div></div></header>`;
 }
 
 // ---------- footer ----------
 export function footer({ lang = 'vi', url = '' } = {}) {
   const f = FOOTER[lang] || FOOTER.vi; const s = STR[lang] || STR.vi;
-  const reviews = f.reviews.map((r) => r.label
+  // DECISIONS "NO backcom.io anywhere": the old site's Myfxbook / Trustpilot review pages are not linked
+  const reviews = (f.reviews || []).filter((r) => !/backcom\.io|\/backcom\//i.test(r.href)).map((r) => r.label
     ? `<li><a class="bc-ft-review" href="${esc(r.href)}" target="_blank" rel="noopener noreferrer" data-track="cta_click" data-track-id="${esc(r.track)}"><span class="bc-ft-review-in"><img src="/assets/img/brand/reviews/myfxbook-icon.webp" alt="" width="16" height="16" class="bc-ft-review-ic" loading="lazy">${t(r.label)}</span><span class="sr-only">${t(r.sr)}</span></a></li>`
     : `<li><a class="bc-ft-review" href="${esc(r.href)}" target="_blank" rel="noopener noreferrer" data-track="cta_click" data-track-id="${esc(r.track)}"><img class="bc-rv-ondark" src="/assets/img/brand/reviews/trustpilot-logo-white.svg" alt="Trustpilot" width="61" height="15" loading="lazy"><img class="bc-rv-onlight" src="/assets/img/brand/reviews/trustpilot-logo-black.svg" alt="Trustpilot" width="61" height="15" loading="lazy"><span class="sr-only">${t(r.sr)}</span></a></li>`).join('');
   const cols = f.cols.map((c) => `<nav class="bc-ft-col" aria-labelledby="${c.id}"><p class="bc-ft-h" id="${c.id}">${t(c.title)}</p><ul class="bc-ft-links">${c.links.map((l) => l.button
     ? `<li><button type="button" class="bc-ft-link" data-cookie-settings>${t(l.label)}</button></li>`
     : `<li><a class="bc-ft-link" href="${esc(l.href)}"${relAttr(l)}${cur(l.href, url)}>${t(l.label)}</a></li>`).join('')}</ul></nav>`).join('');
-  const info = f.infoLinks.map((i) => `<li><a class="bc-ft-info" href="${esc(i.href)}"${relAttr(i)}><span class="bc-ft-info-ic" aria-hidden="true">${i.icon || ''}</span><span>${i.sr ? `<span class="sr-only">${t(i.sr)}</span>` : ''}${t(i.text)}</span></a></li>`).join('');
+  const infoLinks = [...f.infoLinks, {
+    href: `tel:${CONTACT.telephone}`,
+    text: CONTACT.phone,
+    sr: lang === 'vi' ? 'Điện thoại: ' : 'Phone: ',
+    icon: '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 4h4l2 5-2 2a11 11 0 0 0 4 4l2-2 5 2v4a1 1 0 0 1-1 1C10 20 4 14 4 5a1 1 0 0 1 1-1z"/></svg>',
+  }];
+  const info = infoLinks.map((i) => `<li><a class="bc-ft-info" href="${esc(i.href)}"${relAttr(i)}><span class="bc-ft-info-ic" aria-hidden="true">${i.icon || ''}</span><span>${i.sr ? `<span class="sr-only">${t(i.sr)}</span>` : ''}${t(i.text)}</span></a></li>`).join('');
   const socials = f.socials.map((so) => `<li><a class="bc-ft-social" href="${esc(so.href)}" aria-label="${esc(so.label)}"${relAttr(so)}><img src="${esc(so.img)}" alt="" width="16" height="16" loading="lazy"><span class="sr-only">${t(so.label)}</span></a></li>`).join('');
-  return `<footer class="bc-footer"><div class="bc-ambient" aria-hidden="true"></div><div class="bc-ft-in">
-<div class="bc-ft-top"><div class="bc-ft-brand">${logoSvg(brandText(NAV[lang].logoAlt), 'bc-ft-logo')}<p class="bc-ft-intro">${t(f.intro)}</p><div class="bc-ft-reviews"><span class="bc-ft-reviews-l">${t(f.reviewsLabel)}</span><ul>${reviews}</ul></div></div><a class="bc-press bc-cta bc-btn bc-btn--cta bc-ft-cta" href="${esc(f.cta.href)}" data-track="cta_click" data-track-id="footer">${t(f.cta.label)} ${ARROW}</a></div>
-<div class="bc-ft-grid${f.cols.length > 4 ? ' is-6' : ''}">${cols}<div class="bc-ft-col bc-ft-info-col"><p class="bc-ft-h">${t(f.infoTitle)}</p><ul class="bc-ft-infos">${info}</ul><p class="bc-ft-h bc-ft-follow">${t(f.followTitle)}</p><ul class="bc-ft-socials">${socials}</ul></div></div>
-<div class="bc-ft-risk"><h3 class="bc-ft-risk-h">${f.riskIcon ? f.riskIcon.replace(/ class="[^"]*"/, ' class="bc-ft-risk-ic"') : ''}${t(f.riskTitle)}</h3>${f.riskPs.map((p) => `<p class="bc-ft-risk-p">${p}</p>`).join('')}</div>
-<div class="bc-ft-bottom"><p class="bc-ft-copy">${t(f.copyright)}</p></div>
+  const v3 = V3[lang] || V3.vi;
+  const SOC = ['Facebook', 'YouTube', 'Telegram'];
+  const socTiles = SOC.map((k) => f.socials.find((so) => so.label.toLowerCase() === k.toLowerCase())).filter(Boolean)
+    .map((so) => `<li><a class="v3-panel bc-ft3-soc" href="${esc(so.href)}"${relAttr({ ...so, target: '_blank' })}><span class="bc-ft3-soc-ic"><img src="${esc(so.img)}" alt="" width="26" height="26" loading="lazy"></span><span><b>${t(so.label)}</b><span>${t(v3.soc[so.label] || '')}</span></span>${ARROW}</a></li>`).join('');
+  const others = f.socials.filter((so) => !SOC.some((k) => k.toLowerCase() === so.label.toLowerCase()));
+  return `<footer class="bc-footer bc-ft3"><div class="bc-ft3-in">
+<div class="v3-panel v3-panel--gold bc-ft3-brand"><svg class="bc-ft3-arcs" viewBox="0 0 200 200" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M100 20a80 80 0 1 1-56.6 23.4"/><path d="M36 40l7.4 3.4L40 51"/><path d="M100 50a50 50 0 1 1-35.4 14.6"/><path d="M58 62l6.6 2.6L62 71"/><path d="M100 80a20 20 0 1 1-14.1 5.9"/></svg><div>${logoSvg(brandText(NAV[lang].logoAlt), 'bc-ft-logo bc-ft3-logo')}<p class="bc-ft3-line">${t(v3.line[0])} <span class="v3-gold">${t(v3.line[1])}</span></p><p class="bc-ft3-intro">${t(f.intro)}</p></div><div class="bc-ft3-ctas"><a class="v3-btn v3-btn--gold v3-btn--lg bc-ft-cta" href="${esc(f.cta.href)}" data-track="cta_click" data-track-id="footer">${t(f.cta.label)} ${ARROW}</a><a class="v3-btn v3-btn--line v3-btn--lg" href="${esc(v3.contactHref)}">${t(v3.contact)}</a></div></div>
+<ul class="bc-ft3-social" aria-label="${esc(f.followTitle)}">${socTiles}</ul>
+<div class="bc-ft3-grid">${cols}<div class="v3-panel bc-ft3-info"><p class="bc-ft-h">${t(f.infoTitle)}</p><ul class="bc-ft-infos">${info}</ul>${others.length ? `<p class="bc-ft-h bc-ft-follow">${t(f.followTitle)}</p><ul class="bc-ft-socials">${others.map((so) => `<li><a class="bc-ft-social" href="${esc(so.href)}" aria-label="${esc(so.label)}"${relAttr(so)}><img src="${esc(so.img)}" alt="" width="16" height="16" loading="lazy"><span class="sr-only">${t(so.label)}</span></a></li>`).join('')}</ul>` : ''}</div></div>
+<div class="bc-ft3-strip"><div class="bc-ft3-trust">${reviews ? `<span class="bc-ft-reviews-l">${t(f.reviewsLabel)}</span><ul>${reviews}</ul>` : `<span class="bc-ft-reviews-l">${t(v3.ibK)}</span><ul class="bc-ft3-ib">${brokerTicker(lang).map((b) => `<li><a href="${esc(b.href)}">${b.logo ? `<img src="${esc(b.logo)}" alt="" width="18" height="18" loading="lazy">` : ''}${t(b.name)}</a></li>`).join('')}</ul>`}</div><div class="bc-ft3-risk"><h3 class="bc-ft-risk-h">${f.riskIcon ? f.riskIcon.replace(/ class="[^"]*"/, ' class="bc-ft-risk-ic"') : ''}${t(f.riskTitle)}</h3>${f.riskPs.map((p) => `<p class="bc-ft-risk-p">${p}</p>`).join('')}</div></div>
+<div class="bc-ft3-bottom"><p class="bc-ft-copy">${t(f.copyright)}</p><p>${t(v3.ib)}</p></div>
 </div></footer>`;
 }
 

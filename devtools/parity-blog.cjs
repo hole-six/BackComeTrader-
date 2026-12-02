@@ -285,18 +285,23 @@ check('blog.list.index-layout', async ({ ctx }) => {
   if (t.sug.join() !== '/vi/blog?q=1.1.1.1,/vi/blog?q=Trade%20qu%E1%BB%B9,/vi/blog?q=VPS,/vi/blog?q=MT5') fails.push(`suggestions ${t.sug}`);
   for (const s of ['Mới Cập Nhật', 'Bài Viết Mới Nhất', 'Khám Phá Theo Chủ Đề']) if (!t.h2.includes(s)) fails.push(`missing "${s}"`);
   if (t.topics !== 10) fails.push(`${t.topics} topic cards`);
-  const lv = vec('layout.listing').find((v) => v.page === '/vi/blog').expected.cardWidths;
-  const w = await page.evaluate(() => ({ feat: document.querySelector('.bcb-feat').getBoundingClientRect().width, rows: [...document.querySelectorAll('.bcb-row')].map((r) => r.getBoundingClientRect().width), grid: [...document.querySelectorAll('[data-grid] .bcx-card')].map((r) => r.getBoundingClientRect().width) }));
+  // Layout v3 (docs/brand/LAYOUT-V3.md §12.7, 2026-12-02) replaced backcom.io's geometry (722px lead card + 404px side list +
+  // 418/272px 6-col grid, vector layout.listing.cardWidths): the lead story spans the wrap, the 3 picks share it in thirds,
+  // the feed shows two half-width cards then full-width index rows. Same cards and counts, new widths derived from the layout.
+  const w = await page.evaluate(() => ({ wrap: document.querySelector('[data-blog-list]').getBoundingClientRect().width, main: document.querySelector('[data-grid]').getBoundingClientRect().width, gap: parseFloat(getComputedStyle(document.querySelector('[data-grid]')).columnGap) || 0, rgap: parseFloat(getComputedStyle(document.querySelector('.bcb-rows')).columnGap) || 0, feat: document.querySelector('.bcb-feat').getBoundingClientRect().width, rows: [...document.querySelectorAll('.bcb-row')].map((r) => r.getBoundingClientRect().width), grid: [...document.querySelectorAll('[data-grid] .bcx-card')].map((r) => r.getBoundingClientRect().width) }));
   const tol = 24;
+  const lv = { featured: w.wrap, rows: w.rows.map(() => (w.wrap - 2 * w.rgap) / 3), latest: w.grid.map((_, i) => (i < 2 ? (w.main - w.gap) / 2 : w.main)) };
+  if (w.rows.length !== 3 || w.grid.length !== 5) fails.push(`page 1 shows ${w.rows.length} picks / ${w.grid.length} feed cards`);
   if (!near(w.feat, lv.featured, tol)) fails.push(`featured ${w.feat.toFixed(0)} != ${lv.featured}`);
   w.rows.forEach((x, i) => { if (!near(x, lv.rows[i], tol)) fails.push(`row ${i} ${x.toFixed(0)} != ${lv.rows[i]}`); });
   w.grid.forEach((x, i) => { if (!near(x, lv.latest[i], tol)) fails.push(`latest ${i} ${x.toFixed(0)} != ${lv.latest[i]}`); });
   await go(page, '/en/blog');
   if (await page.$('.bcb-suggest')) fails.push('EN shows suggestion chips');
   await go(page, '/vi/blog?pg=2'); await page.waitForTimeout(400);
-  const p2 = await page.evaluate(() => ({ title: document.querySelector('[data-list-title]').textContent.trim(), w: [...document.querySelectorAll('[data-grid] .bcx-card')].map((r) => Math.round(r.getBoundingClientRect().width)) }));
+  const p2 = await page.evaluate(() => ({ title: document.querySelector('[data-list-title]').textContent.trim(), main: document.querySelector('[data-grid]').getBoundingClientRect().width, gap: parseFloat(getComputedStyle(document.querySelector('[data-grid]')).columnGap) || 0, w: [...document.querySelectorAll('[data-grid] .bcx-card')].map((r) => Math.round(r.getBoundingClientRect().width)) }));
   if (p2.title !== 'Tất Cả Bài Viết') fails.push(`page 2 title "${p2.title}"`);
-  if (p2.w.length !== 9 || p2.w.some((x) => !near(x, 272, tol))) fails.push(`page 2 widths ${p2.w}`);
+  // Layout v3: was 9 x 272px (3-up grid); now 2 half-width cards + 7 full-width index rows
+  if (p2.w.length !== 9 || p2.w.some((x, i) => !near(x, i < 2 ? (p2.main - p2.gap) / 2 : p2.main, tol))) fails.push(`page 2 widths ${p2.w}`);
   await page.close();
   return fails;
 });
@@ -1363,10 +1368,12 @@ check('blog.resp.breakpoints', async ({ browser }) => {
     const ctx = await newCtx(browser, { viewport: { width: v.inputs.viewport, height: 900 } });
     const page = await ctx.newPage(); await go(page, GDP);
     const vis = (s) => `(()=>{const e=document.querySelector('${s}');if(!e)return false;const r=e.getBoundingClientRect();return getComputedStyle(e).display!=='none'&&r.width>0&&r.height>0})()`;
-    const g = await page.evaluate(`({leftToc:${vis('.bcp-toc-col')},mobileTocBar:${vis('[data-tocbar]')},rightSidebar:${vis('aside.bcp-side')},carouselButtons:${vis('aside[data-bc-tcx] [data-next]')},horizontalScroll:document.documentElement.scrollWidth>innerWidth,leftW:document.querySelector('.bcp-toc-col').getBoundingClientRect().width,sideW:document.querySelector('aside.bcp-side').getBoundingClientRect().width,artW:document.querySelector('#bc-article').getBoundingClientRect().width})`);
+    const g = await page.evaluate(`({leftToc:${vis('.bcp-toc-col')},mobileTocBar:${vis('[data-tocbar]')},rightSidebar:${vis('aside.bcp-side')},carouselButtons:${vis('aside[data-bc-tcx] [data-next]')},horizontalScroll:document.documentElement.scrollWidth>innerWidth,leftW:document.querySelector('.bcp-toc-col').getBoundingClientRect().width,sideW:document.querySelector('aside.bcp-side').getBoundingClientRect().width,artW:document.querySelector('.bcp-col').getBoundingClientRect().width})`);
     for (const k of Object.keys(v.expected)) if (g[k] !== v.expected[k]) fails.push(`${v.inputs.viewport}px ${k}=${g[k]}`);
     if (g.leftToc && !near(g.leftW, 228, 1)) fails.push(`${v.inputs.viewport}px left TOC ${g.leftW}`);
-    if (v.inputs.viewport === 1280 && (!near(g.sideW, 260, 1) || !near(g.artW, 664, 2))) fails.push(`1280px side ${g.sideW} article ${g.artW}`);
+    // Layout v3 (docs/brand/LAYOUT-V3.md §12.8, 2026-12-02): #bc-article now also holds the wide hero, so the reading column
+    // is measured on .bcp-col; 1280px = 1216px wrap - 228px TOC - 260px rail - 2 x 48px gaps = 632px (backcom.io: 664px, 40px gaps)
+    if (v.inputs.viewport === 1280 && (!near(g.sideW, 260, 1) || !near(g.artW, 632, 2))) fails.push(`1280px side ${g.sideW} article ${g.artW}`);
     await ctx.close();
   }
   return fails;

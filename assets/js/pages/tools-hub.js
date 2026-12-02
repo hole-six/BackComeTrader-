@@ -58,3 +58,43 @@
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 })();
+
+/* Layout v3 (docs/brand/LAYOUT-V3.md §12.5): tool-switcher tabs over the market-now panes (ARIA tabs, arrow keys / Home / End),
+   hero scene parallax (pointer + scroll, transform only; off for reduced motion and coarse pointers) and the 5-step timeline rail
+   that fills gold when it enters the viewport. Pure presentation: the market-now script above keeps writing every pane. */
+(function () {
+  'use strict';
+  var reduce = function () { return window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches; };
+  function tabs(root) {
+    var list = [].slice.call(root.querySelectorAll('[role=tab]'));
+    var panes = list.map(function (t) { return document.getElementById(t.getAttribute('aria-controls')); });
+    function sel(i, focus) {
+      list.forEach(function (t, j) { var on = j === i; t.setAttribute('aria-selected', String(on)); t.tabIndex = on ? 0 : -1; if (panes[j]) { if (on) panes[j].removeAttribute('data-pane-off'); else panes[j].setAttribute('data-pane-off', ''); } });
+      if (focus) list[i].focus();
+    }
+    list.forEach(function (t, i) {
+      t.addEventListener('click', function () { sel(i, false); });
+      t.addEventListener('keydown', function (e) {
+        var n = list.length, k = e.key, j = k === 'ArrowRight' ? (i + 1) % n : k === 'ArrowLeft' ? (i - 1 + n) % n : k === 'Home' ? 0 : k === 'End' ? n - 1 : -1;
+        if (j < 0) return; e.preventDefault(); sel(j, true);
+      });
+    });
+  }
+  function parallax() {
+    var scene = document.querySelector('[data-v3-parallax]');
+    if (!scene || reduce() || (window.matchMedia && matchMedia('(pointer: coarse)').matches)) return;
+    var imgs = [].slice.call(scene.querySelectorAll('img')), px = 0, py = 0, raf = 0;
+    function paint() { raf = 0; var sy = Math.min(window.scrollY, 900) * 0.08; imgs.forEach(function (im, i) { var dpt = [1, 0.6, 0.35][i] || 0.3; im.style.transform = 'translate3d(' + (px * 12 * dpt).toFixed(1) + 'px,' + (py * 12 * dpt - sy * dpt).toFixed(1) + 'px,0)'; }); }
+    function ask() { if (!raf) raf = requestAnimationFrame(paint); }
+    window.addEventListener('pointermove', function (e) { px = e.clientX / innerWidth - 0.5; py = e.clientY / innerHeight - 0.5; ask(); }, { passive: true });
+    window.addEventListener('scroll', ask, { passive: true });
+  }
+  function timeline() {
+    var tl = document.querySelector('[data-hub-tl]'); if (!tl) return;
+    if (!('IntersectionObserver' in window) || reduce()) { tl.classList.add('is-on'); return; }
+    var io = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { tl.classList.add('is-on'); io.disconnect(); } }, { threshold: 0.35 });
+    io.observe(tl);
+  }
+  function init() { var r = document.querySelector('[data-hub-switch]'); if (r) tabs(r); parallax(); timeline(); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+})();
