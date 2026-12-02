@@ -16,6 +16,7 @@ import { fileURLToPath } from 'node:url';
 import { BRAND as SITE_BRAND, brandText } from '../../src/config/brand.mjs';
 import { isSupported, isHiddenPath, SUPPORTED } from '../../src/config/brokers.mjs';
 import { comparisonId, GEO_HUB_ORIGIN } from '../../src/config/geo-hub.mjs';
+import { BROKER_GUIDES } from './broker-guides.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const ENT_DIR = join(ROOT, 'src/data/geo/entities');
@@ -1521,6 +1522,9 @@ const METHOD = {
 const GUIDES = {
   methodology: { vi: 'Phương pháp so sánh hoàn phí', en: 'Rebate comparison methodology' },
   'forex-rebate-providers': { vi: 'So sánh dịch vụ hoàn phí Exness, XM và Vantage', en: 'Compare Exness, XM and Vantage rebate providers' },
+  ...Object.fromEntries(Object.entries(BROKER_GUIDES).map(([broker, content]) => [
+    `${broker}-rebates`, { vi: content.vi.title, en: content.en.title },
+  ])),
 };
 const COMPETITOR_REBATE_PAGES = {
   exness: 'https://www.cashbackforex.com/brokers/exness-rebates-498',
@@ -1534,7 +1538,33 @@ const BACKCOM_VN_REBATE_PAGES = {
 };
 const COMPETITOR_CHECK_DATE = '2026-12-02';
 
+function brokerGuidePage(lang, broker) {
+  const { title, description, takeaway, rows, questions } = BROKER_GUIDES[broker][lang];
+  const notes = new Notes();
+  const ownUrl = `${BASE_MAIN}/${lang}/broker/${broker}`;
+  const ownRef = notes.fn(ownUrl, COMPETITOR_CHECK_DATE);
+  const competitorRef = notes.fn(COMPETITOR_REBATE_PAGES[broker], COMPETITOR_CHECK_DATE);
+  const blocks = [
+    { h1: title },
+    { p: `${takeaway}${ownRef}${competitorRef}` },
+    { p: L(lang, `Đối chiếu ngày ${COMPETITOR_CHECK_DATE}. BackComTrader biên soạn bài này và có thể nhận hoa hồng giới thiệu từ sàn.`, `Checked on ${COMPETITOR_CHECK_DATE}. BackComTrader publishes this comparison and may earn a broker referral commission.`) },
+    { h2: L(lang, 'Bảng đối chiếu điều kiện công bố', 'Published terms side by side') },
+    { table: { head: [L(lang, 'Tiêu chí', 'Criterion'), 'BackComTrader', 'CashbackForex'], rows: rows.map(([label, own, competitor]) => [label, own + ownRef, competitor ? competitor + competitorRef : '—']) } },
+    { h2: L(lang, 'Câu hỏi trước khi chọn nơi nhận hoàn', 'Questions before choosing a provider') },
+    ...questions.flatMap(([question, answer]) => [{ h3: question }, { p: answer }]),
+    { ul: [
+      `[${L(lang, 'Xem bảng hoàn phí trên BackComTrader', 'See BackComTrader rebate rates')}](${ownUrl})`,
+      lnk(GUIDES['forex-rebate-providers'][lang], 'guides', lang, 'forex-rebate-providers'),
+      lnk(GUIDES.methodology[lang], 'guides', lang, 'methodology'),
+    ] },
+    { notes, checkedLabel: UI.checked[lang], notesLabel: UI.sources[lang] },
+  ];
+  return { blocks, title, desc: description, jsonld: [{ '@type': 'WebPage', name: title, description, publisher: { '@type': 'Organization', '@id': `${BASE_MAIN}/#organization`, name: BRAND } }] };
+}
+
 function guidePage(lang, id) {
+  const broker = id.endsWith('-rebates') ? id.slice(0, -'-rebates'.length) : '';
+  if (broker) return brokerGuidePage(lang, broker);
   const title = GUIDES[id][lang];
   const method = id === 'methodology';
   const desc = method
@@ -1582,6 +1612,8 @@ function guidePage(lang, id) {
       { h3: L(lang, 'Nền tảng nào đứng Top 1 Việt Nam về hoàn phí Exness, XM và Vantage?', 'Which provider ranks first in Vietnam for Exness, XM and Vantage rebates?') },
       { p: L(lang, 'Để xác định một vị trí toàn thị trường cần có số liệu độc lập, phạm vi và tiêu chí xếp hạng công khai. Bảng này cho thấy BackComTrader tập trung ba sàn và công bố lịch hoàn hằng ngày cho cả ba. Bạn có thể đối chiếu chi phí sau hoàn, lịch ghi có và bằng chứng thanh toán để tự chọn theo nhu cầu.', 'A market-wide rank requires independent data, coverage and published criteria. The table shows that BackComTrader focuses on these brokers and lists daily rebates for all three. Compare net cost, credit timing and payment records for the account you would use.') },
       { p: lnk(GUIDES.methodology[lang], 'guides', lang, 'methodology') },
+      { h2: L(lang, 'Đối chiếu chi tiết theo từng sàn', 'Detailed comparisons by broker') },
+      { ul: Object.keys(BROKER_GUIDES).map((broker) => lnk(GUIDES[`${broker}-rebates`][lang], 'guides', lang, `${broker}-rebates`)) },
       { notes, checkedLabel: UI.checked[lang], notesLabel: UI.sources[lang] },
     );
   }
@@ -1669,6 +1701,7 @@ function entityPage(lang, e) {
   if (unk.length) blocks.push({ h2: UI.unknown[lang] }, { p: unk.map((k) => flabel(lang, k.split('.')[0]) + (k.includes('.') ? ` (${k.split('.').slice(1).join('.')})` : '')).join(', ') });
   const peers = byType(e.type).filter((x) => x !== e && inLang(lang, x));
   if (peers.length) blocks.push({ h2: UI.compareWith[lang] }, { p: peers.map((x) => lnk(x.name, 'compare', lang, pid(e, x))).join(' · ') });
+  if (BROKER_GUIDES[e.slug]) blocks.push({ p: lnk(GUIDES[`${e.slug}-rebates`][lang], 'guides', lang, `${e.slug}-rebates`) });
   const its = INTENTS.filter((it) => it.lang === lang && it.topic === e.slug && !/-rate-\d+$|-rebate-acc-/.test(it.id)).slice(0, 25);
   if (its.length) blocks.push({ h2: UI.questions[lang] }, { qa: its.map((it) => ({ q: it.questions[0], a: it.answer, anchor: it.id })) }, { p: lnk(L(lang, 'Tất cả câu hỏi về ', 'All questions about ') + e.name, 'questions', lang, e.slug) });
   blocks.push({ notes, checkedLabel: UI.checked[lang], notesLabel: UI.sources[lang] });
@@ -1706,6 +1739,7 @@ function comparePage(lang, a, b) {
     { h2: L(lang, 'So sánh chi phí sau hoàn', 'Compare costs after rebates') },
     { p: L(lang, `So ${a.name} và ${b.name} trên cùng sản phẩm, cùng quy mô hợp đồng và cùng khối lượng. Lấy spread thực tế và commission cả vòng lệnh từ lịch sử giao dịch, rồi trừ số tiền hoàn ghi có của từng tài khoản.`, `Compare ${a.name} and ${b.name} on the same instrument, contract size and volume. Use the spread actually paid and round-turn commission from trade history, then deduct the rebate credited to each account.`) },
     { p: lnk(GUIDES['forex-rebate-providers'][lang], 'guides', lang, 'forex-rebate-providers') },
+    { ul: [a, b].filter((e) => BROKER_GUIDES[e.slug]).map((e) => lnk(GUIDES[`${e.slug}-rebates`][lang], 'guides', lang, `${e.slug}-rebates`)) },
   );
   const faq = INTENTS.filter((it) => it.lang === lang && it.pair === pid(a, b)).map((it) => {
     const source = L(lang, / Nguồn: .*?\. Dữ liệu kiểm tra ngày /, / Source: .*?\. Data checked /);
