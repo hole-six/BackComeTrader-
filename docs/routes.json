@@ -4394,5 +4394,789 @@
   "source": "https://backcom.io/en/go/whatsapp",
   "ticket": "T1-home-static",
   "sitemap": false
+ },
+ {
+  "lang": "vi",
+  "path": "/vi/app",
+  "source": "https://app.backcom.io/vi",
+  "ticket": "APP",
+  "sitemap": false
+ },
+ {
+  "lang": "vi",
+  "path": "/vi/app/login",
+  "source": "https://app.backcom.io/vi/login",
+  "ticket": "APP",
+  "sitemap": false
+ },
+ {
+  "lang": "vi",
+  "path": "/vi/app/register",
+  "source": "https://app.backcom.io/vi/register",
+  "ticket": "APP",
+  "sitemap": false
+ },
+ {
+  "lang": "vi",
+  "path": "/vi/app/forgot-password",
+  "source": "https://app.backcom.io/vi/forgot-password",
+  "ticket": "APP",
+  "sitemap": false
+ },
+ {
+  "lang": "vi",
+  "path": "/vi/app/reset-password",
+  "source": "https://app.backcom.io/vi/auth/reset-password",
+  "ticket": "APP",
+  "sitemap": false
+ },
+ {
+  "lang": "vi",
+  "path": "/vi/app/verify-email",
+  "source": "https://app.backcom.io/vi/auth/verify-email",
+  "ticket": "APP",
+  "sitemap": false
+ },
+ {
+  "lang": "vi",
+  "path": "/vi/app/complete-profile",
+  "source": "https://app.backcom.io/vi/auth/complete-profile",
+  "ticket": "APP",
+  "sitemap": false
+ },
+ {
+  "lang": "vi",
+  "path": "/vi/app/auth/google",
+  "source": "https://app.backcom.io/vi/auth/google",
+  "ticket": "APP",
+  "sitemap": false
+ },
+ {
+  "lang": "vi",
+  "path": "/vi/app/logout",
+  "source": "https://app.backcom.io/vi/auth/logout",
+  "ticket": "APP",
+  "sitemap": false
+ },
+ {
+  "lang": "vi",
+  "path": "/vi/app/dashboard",
+  "source": "https://app.backcom.io/vi/dashboard",
+  "ticket": "APP",
+  "sitemap": false
+ },
+ {
+  "lang": "vi",
+  "path": "/vi/app/rebates/crypto",
+  "source": "https://app.backcom.io/vi/dashboard/exchanges",
+  "ticket": "APP",
+  "sitemap": false
+ },
+ {
+  "lang": "vi",
+  "path": "/vi/app/rebates/forex",
+  "source": "https://app.backcom.io/vi/dashboard/forex-exchanges",
+  "ticket": "APP",
+  "sitemap": false
+ },
+ {
+  "lang": "vi",
+  "path": "/vi/app/rebates/connect",
+  "source": "https://app.backcom.io/vi/dashboard/exchanges/connect",
+  "ticket": "APP",
+  "sitemap": false
+ },
+ {
+  "lang": "vi",
+  "path": "/vi/app/rebates/transactions",
+  "source": "https://app.backcom.io/vi/dashboard/transactions",
+  "ticket": "APP",
+  "sitemap": false
+ },
+ {
+  "lang": "vi",
+  "path": "/vi/app/rebates/withdraw",
+  "source": "https://app.backcom.io/vi/dashboard/withdraw",
+  "ticket": "APP",
+  "sitemap": false
+ },
+ {
+  "lang": "vi",
+  "path": "/vi/app/exness-turbo",
+  "source": "https://app.backcom.io/vi/dashboard/exness-turbo",
+  "ticket": "APP",
+  "sitemap": false
+ },
+ {
+  "lang": "vi",
+  "path": "/vi/app/rewards/tasks",
+  "source": "https://app.backcom.io/vi/dashboard/tasks",
+  "ticket": "APP",
+  "sitemap": false
+ },
+ {
+  "lang": "vi",
+  "path": "/vi/app/rewards/shop",
+  "source": "https://app.backcom.io/vi/dashboard/rewards",
+  "ticket": "APP",
+  "sitemap": false
+ },
+ {
+  "lang": "vi",
+  "path": "/vi/app/referral",
+  "source": "https://app.backcom.io/vi/dashboard/referral",
+  "ticket": "APP",
+  "sitemap": false
+ },
+ {
+  "lang": "vi",
+  "path": "/vi/app/academy",
+  "source": "https://app.backcom.io/vi/dashboard/academy",
+  "ticket": "APP",
+  "sitemap": false
+ },
+ {
+  "lang": "vi",
+  "path": "/vi/app/tools",
+  "source": "https://app.backcom.io/vi/dashboard/tools",
+  "ticket": "APP",
+  "sitemap": false
+ },
+ {
+  "lang": "vi",
+  "path": "/vi/app/tools/position-size-calculator",
+  "source": "https://app.backcom.io/vi/dashboard/tools/position-size-calculator",
+  "ticket": "APP",
+  "sitemap": false
+ },
+ {
+  "lang": "vi",
+  "path": "/vi/app/tools/rebate-comparison",
+  "source": "https://app.backcom.io/vi/dashboard/tools/rebate-comparison",
+  "ticket": "APP",
+  "sitemap": false
+ },
+ {
+  "lang": "vi",
+  "path": "/vi/app/tools/economic-calendar",
+  "source": "https://app.backcom.io/vi/dashboard/tools/economic-calendar",
+  "ticket": "APP",
+  "sitemap": false
+ },
+ {
+  "lang": "vi",
+  "path": "/vi/app/tools/fear-greed-index",
+  "source": "https://app.backcom.io/vi/dashboard/tools/fear-greed-index",
+  "ticket": "APP",
+  "sitemap": false
+ },
+ {
+  "lang": "vi",
+  "path": "/vi/app/tools/forex-market-hours",
+  "source": "https://app.backcom.io/vi/dashboard/tools/forex-market-hours",
+  "ticket": "APP",
+  "sitemap": false
+ },
+ {
+  "lang": "vi",
+  "path": "/vi/app/tools/candlestick-patterns",
+  "source": "https://app.backcom.io/vi/dashboard/tools/candlestick-patterns",
+  "ticket": "APP",
+  "sitemap": false
+ },
+ {
+  "lang": "vi",
+  "path": "/vi/app/support",
+  "source": "https://app.backcom.io/vi/dashboard/support",
+  "ticket": "APP",
+  "sitemap": false
+ },
+ {
+  "lang": "vi",
+  "path": "/vi/app/support/new",
+  "source": "https://app.backcom.io/vi/dashboard/support/create",
+  "ticket": "APP",
+  "sitemap": false
+ },
+ {
+  "lang": "vi",
+  "path": "/vi/app/settings",
+  "source": "https://app.backcom.io/vi/dashboard/settings",
+  "ticket": "APP",
+  "sitemap": false
+ },
+ {
+  "lang": "vi",
+  "path": "/vi/app/settings/profile",
+  "source": "https://app.backcom.io/vi/dashboard/settings/profile",
+  "ticket": "APP",
+  "sitemap": false
+ },
+ {
+  "lang": "vi",
+  "path": "/vi/app/settings/security",
+  "source": "https://app.backcom.io/vi/dashboard/settings/security",
+  "ticket": "APP",
+  "sitemap": false
+ },
+ {
+  "lang": "vi",
+  "path": "/vi/app/settings/wallets",
+  "source": "https://app.backcom.io/vi/dashboard/settings/wallets",
+  "ticket": "APP",
+  "sitemap": false
+ },
+ {
+  "lang": "vi",
+  "path": "/vi/app/settings/emails",
+  "source": "https://app.backcom.io/vi/dashboard/settings/emails",
+  "ticket": "APP",
+  "sitemap": false
+ },
+ {
+  "lang": "vi",
+  "path": "/vi/app/settings/telegram",
+  "source": "https://app.backcom.io/vi/dashboard/settings/telegram",
+  "ticket": "APP",
+  "sitemap": false
+ },
+ {
+  "lang": "vi",
+  "path": "/vi/app/notifications",
+  "source": "https://app.backcom.io/vi/dashboard/notifications",
+  "ticket": "APP",
+  "sitemap": false
+ },
+ {
+  "lang": "vi",
+  "path": "/vi/app/docs",
+  "source": "https://app.backcom.io/vi/dashboard/docs",
+  "ticket": "APP",
+  "sitemap": false
+ },
+ {
+  "lang": "vi",
+  "path": "/vi/app/docs/exchanges",
+  "source": "https://app.backcom.io/vi/dashboard/docs/exchanges",
+  "ticket": "APP",
+  "sitemap": false
+ },
+ {
+  "lang": "vi",
+  "path": "/vi/app/docs/start",
+  "source": "https://app.backcom.io/vi/dashboard/docs/start",
+  "ticket": "APP",
+  "sitemap": false
+ },
+ {
+  "lang": "vi",
+  "path": "/vi/app/docs/rebates",
+  "source": "https://app.backcom.io/vi/dashboard/docs/rebates",
+  "ticket": "APP",
+  "sitemap": false
+ },
+ {
+  "lang": "vi",
+  "path": "/vi/app/docs/connect",
+  "source": "https://app.backcom.io/vi/dashboard/docs/connect",
+  "ticket": "APP",
+  "sitemap": false
+ },
+ {
+  "lang": "vi",
+  "path": "/vi/app/docs/forex",
+  "source": "https://app.backcom.io/vi/dashboard/docs/forex",
+  "ticket": "APP",
+  "sitemap": false
+ },
+ {
+  "lang": "vi",
+  "path": "/vi/app/docs/balance",
+  "source": "https://app.backcom.io/vi/dashboard/docs/balance",
+  "ticket": "APP",
+  "sitemap": false
+ },
+ {
+  "lang": "vi",
+  "path": "/vi/app/docs/withdraw",
+  "source": "https://app.backcom.io/vi/dashboard/docs/withdraw",
+  "ticket": "APP",
+  "sitemap": false
+ },
+ {
+  "lang": "vi",
+  "path": "/vi/app/docs/wallets",
+  "source": "https://app.backcom.io/vi/dashboard/docs/wallets",
+  "ticket": "APP",
+  "sitemap": false
+ },
+ {
+  "lang": "vi",
+  "path": "/vi/app/docs/security",
+  "source": "https://app.backcom.io/vi/dashboard/docs/security",
+  "ticket": "APP",
+  "sitemap": false
+ },
+ {
+  "lang": "vi",
+  "path": "/vi/app/docs/telegram",
+  "source": "https://app.backcom.io/vi/dashboard/docs/telegram",
+  "ticket": "APP",
+  "sitemap": false
+ },
+ {
+  "lang": "vi",
+  "path": "/vi/app/docs/referral",
+  "source": "https://app.backcom.io/vi/dashboard/docs/referral",
+  "ticket": "APP",
+  "sitemap": false
+ },
+ {
+  "lang": "vi",
+  "path": "/vi/app/docs/rewards",
+  "source": "https://app.backcom.io/vi/dashboard/docs/rewards",
+  "ticket": "APP",
+  "sitemap": false
+ },
+ {
+  "lang": "vi",
+  "path": "/vi/app/docs/faq",
+  "source": "https://app.backcom.io/vi/dashboard/docs/faq",
+  "ticket": "APP",
+  "sitemap": false
+ },
+ {
+  "lang": "vi",
+  "path": "/vi/app/docs/support",
+  "source": "https://app.backcom.io/vi/dashboard/docs/support",
+  "ticket": "APP",
+  "sitemap": false
+ },
+ {
+  "lang": "vi",
+  "path": "/vi/app/docs/exchanges/exness",
+  "source": "https://app.backcom.io/vi/dashboard/docs/exchanges/exness",
+  "ticket": "APP",
+  "sitemap": false
+ },
+ {
+  "lang": "vi",
+  "path": "/vi/app/docs/exchanges/xm",
+  "source": "https://app.backcom.io/vi/dashboard/docs/exchanges/xm",
+  "ticket": "APP",
+  "sitemap": false
+ },
+ {
+  "lang": "vi",
+  "path": "/vi/app/docs/exchanges/vantage",
+  "source": "https://app.backcom.io/vi/dashboard/docs/exchanges/vantage",
+  "ticket": "APP",
+  "sitemap": false
+ },
+ {
+  "lang": "vi",
+  "path": "/vi/app/install",
+  "source": "https://app.backcom.io/vi/dashboard/install-app",
+  "ticket": "APP",
+  "sitemap": false
+ },
+ {
+  "lang": "vi",
+  "path": "/vi/app/404",
+  "source": "https://app.backcom.io/vi/dashboard/404",
+  "ticket": "APP",
+  "sitemap": false
+ },
+ {
+  "lang": "en",
+  "path": "/app",
+  "source": "https://app.backcom.io/",
+  "ticket": "APP",
+  "sitemap": false
+ },
+ {
+  "lang": "en",
+  "path": "/app/login",
+  "source": "https://app.backcom.io/login",
+  "ticket": "APP",
+  "sitemap": false
+ },
+ {
+  "lang": "en",
+  "path": "/app/register",
+  "source": "https://app.backcom.io/register",
+  "ticket": "APP",
+  "sitemap": false
+ },
+ {
+  "lang": "en",
+  "path": "/app/forgot-password",
+  "source": "https://app.backcom.io/forgot-password",
+  "ticket": "APP",
+  "sitemap": false
+ },
+ {
+  "lang": "en",
+  "path": "/app/reset-password",
+  "source": "https://app.backcom.io/auth/reset-password",
+  "ticket": "APP",
+  "sitemap": false
+ },
+ {
+  "lang": "en",
+  "path": "/app/verify-email",
+  "source": "https://app.backcom.io/auth/verify-email",
+  "ticket": "APP",
+  "sitemap": false
+ },
+ {
+  "lang": "en",
+  "path": "/app/complete-profile",
+  "source": "https://app.backcom.io/auth/complete-profile",
+  "ticket": "APP",
+  "sitemap": false
+ },
+ {
+  "lang": "en",
+  "path": "/app/auth/google",
+  "source": "https://app.backcom.io/auth/google",
+  "ticket": "APP",
+  "sitemap": false
+ },
+ {
+  "lang": "en",
+  "path": "/app/logout",
+  "source": "https://app.backcom.io/auth/logout",
+  "ticket": "APP",
+  "sitemap": false
+ },
+ {
+  "lang": "en",
+  "path": "/app/dashboard",
+  "source": "https://app.backcom.io/dashboard",
+  "ticket": "APP",
+  "sitemap": false
+ },
+ {
+  "lang": "en",
+  "path": "/app/rebates/crypto",
+  "source": "https://app.backcom.io/dashboard/exchanges",
+  "ticket": "APP",
+  "sitemap": false
+ },
+ {
+  "lang": "en",
+  "path": "/app/rebates/forex",
+  "source": "https://app.backcom.io/dashboard/forex-exchanges",
+  "ticket": "APP",
+  "sitemap": false
+ },
+ {
+  "lang": "en",
+  "path": "/app/rebates/connect",
+  "source": "https://app.backcom.io/dashboard/exchanges/connect",
+  "ticket": "APP",
+  "sitemap": false
+ },
+ {
+  "lang": "en",
+  "path": "/app/rebates/transactions",
+  "source": "https://app.backcom.io/dashboard/transactions",
+  "ticket": "APP",
+  "sitemap": false
+ },
+ {
+  "lang": "en",
+  "path": "/app/rebates/withdraw",
+  "source": "https://app.backcom.io/dashboard/withdraw",
+  "ticket": "APP",
+  "sitemap": false
+ },
+ {
+  "lang": "en",
+  "path": "/app/exness-turbo",
+  "source": "https://app.backcom.io/dashboard/exness-turbo",
+  "ticket": "APP",
+  "sitemap": false
+ },
+ {
+  "lang": "en",
+  "path": "/app/rewards/tasks",
+  "source": "https://app.backcom.io/dashboard/tasks",
+  "ticket": "APP",
+  "sitemap": false
+ },
+ {
+  "lang": "en",
+  "path": "/app/rewards/shop",
+  "source": "https://app.backcom.io/dashboard/rewards",
+  "ticket": "APP",
+  "sitemap": false
+ },
+ {
+  "lang": "en",
+  "path": "/app/referral",
+  "source": "https://app.backcom.io/dashboard/referral",
+  "ticket": "APP",
+  "sitemap": false
+ },
+ {
+  "lang": "en",
+  "path": "/app/academy",
+  "source": "https://app.backcom.io/dashboard/academy",
+  "ticket": "APP",
+  "sitemap": false
+ },
+ {
+  "lang": "en",
+  "path": "/app/tools",
+  "source": "https://app.backcom.io/dashboard/tools",
+  "ticket": "APP",
+  "sitemap": false
+ },
+ {
+  "lang": "en",
+  "path": "/app/tools/position-size-calculator",
+  "source": "https://app.backcom.io/dashboard/tools/position-size-calculator",
+  "ticket": "APP",
+  "sitemap": false
+ },
+ {
+  "lang": "en",
+  "path": "/app/tools/rebate-comparison",
+  "source": "https://app.backcom.io/dashboard/tools/rebate-comparison",
+  "ticket": "APP",
+  "sitemap": false
+ },
+ {
+  "lang": "en",
+  "path": "/app/tools/economic-calendar",
+  "source": "https://app.backcom.io/dashboard/tools/economic-calendar",
+  "ticket": "APP",
+  "sitemap": false
+ },
+ {
+  "lang": "en",
+  "path": "/app/tools/fear-greed-index",
+  "source": "https://app.backcom.io/dashboard/tools/fear-greed-index",
+  "ticket": "APP",
+  "sitemap": false
+ },
+ {
+  "lang": "en",
+  "path": "/app/tools/forex-market-hours",
+  "source": "https://app.backcom.io/dashboard/tools/forex-market-hours",
+  "ticket": "APP",
+  "sitemap": false
+ },
+ {
+  "lang": "en",
+  "path": "/app/tools/candlestick-patterns",
+  "source": "https://app.backcom.io/dashboard/tools/candlestick-patterns",
+  "ticket": "APP",
+  "sitemap": false
+ },
+ {
+  "lang": "en",
+  "path": "/app/support",
+  "source": "https://app.backcom.io/dashboard/support",
+  "ticket": "APP",
+  "sitemap": false
+ },
+ {
+  "lang": "en",
+  "path": "/app/support/new",
+  "source": "https://app.backcom.io/dashboard/support/create",
+  "ticket": "APP",
+  "sitemap": false
+ },
+ {
+  "lang": "en",
+  "path": "/app/settings",
+  "source": "https://app.backcom.io/dashboard/settings",
+  "ticket": "APP",
+  "sitemap": false
+ },
+ {
+  "lang": "en",
+  "path": "/app/settings/profile",
+  "source": "https://app.backcom.io/dashboard/settings/profile",
+  "ticket": "APP",
+  "sitemap": false
+ },
+ {
+  "lang": "en",
+  "path": "/app/settings/security",
+  "source": "https://app.backcom.io/dashboard/settings/security",
+  "ticket": "APP",
+  "sitemap": false
+ },
+ {
+  "lang": "en",
+  "path": "/app/settings/wallets",
+  "source": "https://app.backcom.io/dashboard/settings/wallets",
+  "ticket": "APP",
+  "sitemap": false
+ },
+ {
+  "lang": "en",
+  "path": "/app/settings/emails",
+  "source": "https://app.backcom.io/dashboard/settings/emails",
+  "ticket": "APP",
+  "sitemap": false
+ },
+ {
+  "lang": "en",
+  "path": "/app/settings/telegram",
+  "source": "https://app.backcom.io/dashboard/settings/telegram",
+  "ticket": "APP",
+  "sitemap": false
+ },
+ {
+  "lang": "en",
+  "path": "/app/notifications",
+  "source": "https://app.backcom.io/dashboard/notifications",
+  "ticket": "APP",
+  "sitemap": false
+ },
+ {
+  "lang": "en",
+  "path": "/app/docs",
+  "source": "https://app.backcom.io/dashboard/docs",
+  "ticket": "APP",
+  "sitemap": false
+ },
+ {
+  "lang": "en",
+  "path": "/app/docs/exchanges",
+  "source": "https://app.backcom.io/dashboard/docs/exchanges",
+  "ticket": "APP",
+  "sitemap": false
+ },
+ {
+  "lang": "en",
+  "path": "/app/docs/start",
+  "source": "https://app.backcom.io/dashboard/docs/start",
+  "ticket": "APP",
+  "sitemap": false
+ },
+ {
+  "lang": "en",
+  "path": "/app/docs/rebates",
+  "source": "https://app.backcom.io/dashboard/docs/rebates",
+  "ticket": "APP",
+  "sitemap": false
+ },
+ {
+  "lang": "en",
+  "path": "/app/docs/connect",
+  "source": "https://app.backcom.io/dashboard/docs/connect",
+  "ticket": "APP",
+  "sitemap": false
+ },
+ {
+  "lang": "en",
+  "path": "/app/docs/forex",
+  "source": "https://app.backcom.io/dashboard/docs/forex",
+  "ticket": "APP",
+  "sitemap": false
+ },
+ {
+  "lang": "en",
+  "path": "/app/docs/balance",
+  "source": "https://app.backcom.io/dashboard/docs/balance",
+  "ticket": "APP",
+  "sitemap": false
+ },
+ {
+  "lang": "en",
+  "path": "/app/docs/withdraw",
+  "source": "https://app.backcom.io/dashboard/docs/withdraw",
+  "ticket": "APP",
+  "sitemap": false
+ },
+ {
+  "lang": "en",
+  "path": "/app/docs/wallets",
+  "source": "https://app.backcom.io/dashboard/docs/wallets",
+  "ticket": "APP",
+  "sitemap": false
+ },
+ {
+  "lang": "en",
+  "path": "/app/docs/security",
+  "source": "https://app.backcom.io/dashboard/docs/security",
+  "ticket": "APP",
+  "sitemap": false
+ },
+ {
+  "lang": "en",
+  "path": "/app/docs/telegram",
+  "source": "https://app.backcom.io/dashboard/docs/telegram",
+  "ticket": "APP",
+  "sitemap": false
+ },
+ {
+  "lang": "en",
+  "path": "/app/docs/referral",
+  "source": "https://app.backcom.io/dashboard/docs/referral",
+  "ticket": "APP",
+  "sitemap": false
+ },
+ {
+  "lang": "en",
+  "path": "/app/docs/rewards",
+  "source": "https://app.backcom.io/dashboard/docs/rewards",
+  "ticket": "APP",
+  "sitemap": false
+ },
+ {
+  "lang": "en",
+  "path": "/app/docs/faq",
+  "source": "https://app.backcom.io/dashboard/docs/faq",
+  "ticket": "APP",
+  "sitemap": false
+ },
+ {
+  "lang": "en",
+  "path": "/app/docs/support",
+  "source": "https://app.backcom.io/dashboard/docs/support",
+  "ticket": "APP",
+  "sitemap": false
+ },
+ {
+  "lang": "en",
+  "path": "/app/docs/exchanges/exness",
+  "source": "https://app.backcom.io/dashboard/docs/exchanges/exness",
+  "ticket": "APP",
+  "sitemap": false
+ },
+ {
+  "lang": "en",
+  "path": "/app/docs/exchanges/xm",
+  "source": "https://app.backcom.io/dashboard/docs/exchanges/xm",
+  "ticket": "APP",
+  "sitemap": false
+ },
+ {
+  "lang": "en",
+  "path": "/app/docs/exchanges/vantage",
+  "source": "https://app.backcom.io/dashboard/docs/exchanges/vantage",
+  "ticket": "APP",
+  "sitemap": false
+ },
+ {
+  "lang": "en",
+  "path": "/app/install",
+  "source": "https://app.backcom.io/dashboard/install-app",
+  "ticket": "APP",
+  "sitemap": false
+ },
+ {
+  "lang": "en",
+  "path": "/app/404",
+  "source": "https://app.backcom.io/dashboard/404",
+  "ticket": "APP",
+  "sitemap": false
  }
 ]

@@ -24,7 +24,10 @@ import { stripHiddenLinks, supportedScript } from '../config/brokers.mjs';
 
 const esc = (s = '') => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
-const OG = { vi: 'https://backcom.io/assets/img/brand/og-home-vi.jpg', en: 'https://backcom.io/assets/img/brand/og-home-en.jpg' };
+// owner's Meta Pixel id (docs/KEYS.md): set META_PIXEL_ID at build time; core.js loads nothing without it
+const PIXEL = /^\d{6,20}$/.test(process.env.META_PIXEL_ID || '') ? process.env.META_PIXEL_ID : '';
+// default share image: our own asset on the main domain (docs/DECISIONS.md "NO backcom.io anywhere")
+const OG = { vi: `${BRAND.origin}/assets/img/brand/og-home-vi.jpg`, en: `${BRAND.origin}/assets/img/brand/og-home-en.jpg` };
 
 // Google consent mode defaults, applied before any tag (source inline script #1). Only queues into dataLayer:
 // no third-party request is made by this snippet. A valid stored bc_consent_v1 choice is re-applied as an update.
@@ -60,7 +63,8 @@ ${alt}${xdef}
 <meta property="og:site_name" content="${BRAND.name}">
 <meta property="og:locale" content="${lang === 'vi' ? 'vi_VN' : 'en_US'}">
 ${hasOg ? '' : `<meta property="og:image" content="${OG[lang] || OG.vi}">\n<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n`}<meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="/assets/img/brand/favicon.svg" type="image/svg+xml" sizes="any">
+${PIXEL ? `<meta name="bc-meta-pixel" content="${PIXEL}">
+` : ''}<link rel="icon" href="/assets/img/brand/favicon.svg" type="image/svg+xml" sizes="any">
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="apple-touch-icon" href="/assets/img/brand/apple-icon.png" sizes="180x180">
 <link rel="manifest" href="/site.webmanifest">

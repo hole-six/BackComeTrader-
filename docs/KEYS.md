@@ -138,7 +138,7 @@ domain mới, chạy lại setup.mjs với `APP_ORIGIN` mới.
 
 ### 1.6 (Sau này, tuỳ chọn) Google Drive cho video duyệt ví [PLANNED]
 
-Admin của app.backcom.io lưu video duyệt ví trên Google Drive. Nếu bật: trong cùng project, **APIs & Services → Library**
+Admin lưu video duyệt ví trên Google Drive. Nếu bật: trong cùng project, **APIs & Services → Library**
 → bật **Google Drive API**; Data access thêm scope `.../auth/drive.file` (scope này không cần duyệt bảo mật nặng); tạo
 một client **Web application** thứ hai tên `BackComTrader drive` với redirect URI
 `https://backcomtrader.vn/api/admin/integrations/gdrive/callback`. Biến: `GDRIVE_CLIENT_ID`, `GDRIVE_CLIENT_SECRET`.
@@ -188,9 +188,8 @@ nhà cung cấp VPS chặn cổng ra 465 → mở ticket nhờ mở cổng SMTP 
 ## 3. Cloudflare Turnstile (captcha) [PLANNED]
 
 **Mở khoá:** captcha chống bot cho `POST /api/account-check` (công cụ kiểm tra tài khoản, action `account_check`),
-`POST /api/reviews` (form đánh giá sàn) và tạo nhóm sync của chart. Hiện công cụ kiểm tra tài khoản đang gắn cứng site
-key của backcom.io (`assets/js/pages/tools-account.js`), key đó chỉ chạy trên backcom.io, nên trên
-backcomtrader.vn cần key riêng.
+`POST /api/reviews` (form đánh giá sàn) và tạo nhóm sync của chart. Site key cũ trong `assets/js/pages/tools-account.js` không
+thuộc về chúng ta và không chạy trên backcomtrader.vn, nên cần key riêng.
 
 **Không cần chuyển DNS sang Cloudflare để dùng Turnstile.** Chỉ cần một tài khoản Cloudflare miễn phí.
 
@@ -263,8 +262,8 @@ profile, deep link `t.me/<bot>?start=...`, Telegram Login Widget).
    - `/setprivacy` → **Enable** (bot chỉ đọc lệnh trong nhóm, không đọc mọi tin nhắn).
    - `/setjoingroups` → **Disable** sau khi đã thêm bot vào nhóm vận hành (người lạ không kéo bot vào nhóm khác được).
    - `/setdescription`, `/setuserpic`: tuỳ chọn.
-5. Bot cũ `t.me/BackcomOfficialBot`: nếu bạn quản lý bot này và backcom.io **không còn** dùng nó thì có thể dùng token
-   của nó. Một bot chỉ có **một** webhook, nên nếu backcom.io vẫn dùng thì phải tạo bot mới như trên.
+5. Không dùng lại bot cũ của trang nguồn: nó không phải của chúng ta (đã gỡ khỏi menu và footer). Một bot chỉ có **một**
+   webhook, nên luôn tạo bot mới như trên.
 
 ### 4.2 Bot làm admin kênh t.me/backcomtradervn + lấy ID kênh
 
@@ -357,7 +356,7 @@ biến sẽ theo mẫu `<SAN>_PARTNER_API_KEY` / `_SECRET`.
 
 ### 5.3 Định dạng file nhập (Affiliate Import)
 
-Giống trang Affiliate Import của admin app.backcom.io: chọn **sàn** và khoảng **Import Time From / To** trên form, tải
+Trang Affiliate Import của admin: chọn **sàn** và khoảng **Import Time From / To** trên form, tải
 lên **.xlsx, .xls hoặc .csv, tối đa 10 MB**, bấm Preview rồi Import (xác nhận bằng mã 6 số gửi e-mail, chỉ root admin).
 Một dòng = một tài khoản/UID trong kỳ đó. Kỳ trùng với kỳ đã nhập của cùng UID bị báo "Duplicate Period".
 
@@ -473,9 +472,9 @@ báo mỗi lần chi, kiểm tra đối soát hằng tuần.
 **Biến:** `GA4_MEASUREMENT_ID`, `META_PIXEL_ID`. Đây là giá trị **công khai**: đặt ở GitHub → repo → Settings → Secrets
 and variables → Actions → tab **Variables** → New repository variable. Không cần đặt trên server.
 
-Lưu ý hiện trạng: GA4 chưa được gắn vào trang; Meta Pixel trong `assets/js/core.js` đang gắn cứng pixel của backcom.io
-(`1043666184690051`) và chỉ tải sau khi khách đồng ý cookie "marketing". Dev cần đổi để đọc `META_PIXEL_ID` /
-`GA4_MEASUREMENT_ID` khi build. Cả hai chỉ chạy sau khi khách đồng ý trên thanh cookie.
+Lưu ý hiện trạng: GA4 chưa được gắn vào trang; pixel cũ (không phải của chúng ta) đã được gỡ khỏi
+`assets/js/core.js`; Meta Pixel chỉ tải khi trang có `<meta name="bc-meta-pixel" content="<ID>">` và khách đồng ý cookie "marketing". Thẻ meta được build tự thêm khi có biến
+`META_PIXEL_ID` (GA4 `GA4_MEASUREMENT_ID` vẫn cần dev gắn). Cả hai chỉ chạy sau khi khách đồng ý trên thanh cookie.
 
 **Chi phí:** miễn phí.
 **Kiểm tra:** GA4 → Reports → **Realtime** (mở site, đồng ý analytics); Meta: tiện ích Chrome **Meta Pixel Helper** hoặc
@@ -662,7 +661,7 @@ the authorized domain, re-run setup.mjs with the new `APP_ORIGIN`.
 
 ### 1.6 (Later, optional) Google Drive for wallet-review videos [PLANNED]
 
-app.backcom.io's admin stores wallet-review videos in Google Drive. To enable: same project, **APIs & Services →
+The admin stores wallet-review videos in Google Drive. To enable: same project, **APIs & Services →
 Library** → enable **Google Drive API**; Data access → add `.../auth/drive.file`; create a second **Web application**
 client `BackComTrader drive` with redirect URI `https://backcomtrader.vn/api/admin/integrations/gdrive/callback`.
 Variables `GDRIVE_CLIENT_ID`, `GDRIVE_CLIENT_SECRET`. Empty → videos stay on the server. The exact callback path is
@@ -710,9 +709,8 @@ VPS host blocks outbound 465 → ask the provider to open SMTP (or try `SMTP_POR
 ## 3. Cloudflare Turnstile (captcha) [PLANNED]
 
 **Unlocks:** anti-bot captcha for `POST /api/account-check` (account checker, action `account_check`),
-`POST /api/reviews` (broker review form) and chart sync group creation. The account checker currently hard-codes
-backcom.io's site key (`assets/js/pages/tools-account.js`), which works only on backcom.io, so backcomtrader.vn
-needs its own key.
+`POST /api/reviews` (broker review form) and chart sync group creation. The old site key in
+`assets/js/pages/tools-account.js` is not ours and does not work on backcomtrader.vn, so it needs its own key.
 
 **Turnstile does not require moving DNS to Cloudflare.** A free Cloudflare account is enough.
 
@@ -781,8 +779,8 @@ ops group; posts to the brand channel https://t.me/backcomtradervn; user Telegra
    - `/setprivacy` → **Enable** (in groups the bot only sees commands).
    - `/setjoingroups` → **Disable** once the bot is in the ops group (strangers cannot add it elsewhere).
    - `/setdescription`, `/setuserpic`: optional.
-5. Old bot `t.me/BackcomOfficialBot`: if you control it and backcom.io **no longer** uses it, you may reuse its token. A
-   bot has only **one** webhook, so if backcom.io still uses it, create a new bot as above.
+5. Do not reuse the source site's old bot: it is not ours (removed from the menu and footer). A bot has only **one**
+   webhook, so always create a new bot as above.
 
 ### 4.2 Bot as admin of t.me/backcomtradervn + channel id
 
@@ -872,7 +870,7 @@ follow `<BROKER>_PARTNER_API_KEY` / `_SECRET`.
 
 ### 5.3 Import file format (Affiliate Import)
 
-Same as app.backcom.io's admin Affiliate Import: pick the **broker/exchange** and **Import Time From / To** in the form,
+Admin Affiliate Import: pick the **broker/exchange** and **Import Time From / To** in the form,
 upload **.xlsx, .xls or .csv, max 10 MB**, Preview, then Import (confirmed with a 6-digit e-mail code; root admins only).
 One row = one account/UID for that period. A period that overlaps one already imported for the same UID is reported as
 "Duplicate Period".
@@ -987,9 +985,9 @@ exchange must refuse it.
 **Variables:** `GA4_MEASUREMENT_ID`, `META_PIXEL_ID`. These are **public**: GitHub → repo → Settings → Secrets and
 variables → Actions → **Variables** tab → New repository variable. Nothing goes on the server.
 
-Current state: GA4 is not wired into the pages; the Meta Pixel in `assets/js/core.js` hard-codes backcom.io's pixel
-(`1043666184690051`) and loads only after "marketing" cookie consent. The front-end must be changed to read
-`META_PIXEL_ID` / `GA4_MEASUREMENT_ID` at build time. Both run only after the visitor consents in the cookie bar.
+Current state: GA4 is not wired into the pages; the old pixel (not ours) was removed from
+`assets/js/core.js`; the Meta Pixel loads only when the page carries `<meta name="bc-meta-pixel" content="<ID>">` and the visitor gave "marketing" consent. The build adds that meta tag when
+`META_PIXEL_ID` is set (GA4 `GA4_MEASUREMENT_ID` still needs wiring). Both run only after the visitor consents in the cookie bar.
 
 **Cost:** free.
 **Verify:** GA4 → Reports → **Realtime** (open the site, accept analytics); Meta: the **Meta Pixel Helper** Chrome
@@ -1152,5 +1150,52 @@ User-Agent (free).
 - **Verify:** `/data/analysis/vn-stocks.json` returns rows → Phân tích → Cổ phiếu shows "N mã" instead of the licence
   notice; `/data/bds/summary.json` exists → Khác → BĐS colours the province map; `/data/analysis/us-stocks.json` →
   Cổ phiếu Mỹ lists stocks with the DCF card.
+- **Per-symbol and per-district pages (same keys, no new ones):** `SEC_USER_AGENT` also feeds
+  `/data/analysis/us/<SYM>.json` (US stock page charts); the VN licence also feeds `/data/analysis/vn/<SYM>.json`
+  (VN ticker page: 15-year charts, valuation, ratios); `/data/analysis/vn-ohlc/<SYM>.json` (5-year technical chart)
+  needs a ToS check of the daily-price source; the real-estate licence also feeds `/data/bds/district/<slug>.json`
+  (quarterly district chart; a second source for the dashed comparison line needs its own licence). Verify: a VN
+  screener row click opens `a_v=ticker-<SYM>` with charts instead of the licence notice.
 - **Cost:** SEC, FRED, World Bank, RSS and Kalshi are free. VN fundamentals/intraday and real-estate data are paid
   licences (ask each vendor; public-display rights cost more than internal use).
+
+## Chart hub Signal / Market Structure data [PLANNED]
+
+**VI:** Tab Signal và Market Structure trên `/tools/chart` hôm nay chạy hoàn toàn bằng dữ liệu công khai không cần khoá
+(Hyperliquid, Binance, Bybit, OKX, Coinbase, Deribit, alternative.me) và bộ máy tín hiệu, GEX, vùng thanh lý của chính
+BackComTrader chạy trong trình duyệt. Big Tape, footprint, thanh lý đã xảy ra và CVD trực tiếp chỉ có dữ liệu từ lúc mở
+trang cho tới khi máy chủ có bộ thu giao dịch. GEX cho SPY/QQQ/GLD/SLV/USO, cổ phiếu Việt Nam/VN30F1M, cổ phiếu Mỹ và
+sổ vị thế OANDA cần nguồn dữ liệu có khoá; khi chưa có, trang hiện thông báo trung thực thay vì số liệu.
+
+**EN:** The Signal and Market Structure tabs on `/tools/chart` run entirely on keyless public data today (Hyperliquid,
+Binance, Bybit, OKX, Coinbase, Deribit, alternative.me) with BackComTrader's own signal, GEX and liquidation-zone engines
+in the browser. Big Tape, footprint, realized liquidations and live CVD only cover the time since the page was opened
+until the server runs the trade collector. GEX for SPY/QQQ/GLD/SLV/USO, Vietnamese stocks/VN30F1M, US stocks and the
+OANDA position book need keyed data; until then the pages show an honest notice instead of numbers.
+
+- **Variables:**
+  - `HUB_COLLECTOR_ENABLED=1` — turns on the trade + liquidation collector (public WebSockets, no key; needs disk for
+    30 days of history under `/data/hub`).
+  - `OPTIONS_FEED_PROVIDER` (`cboe` | `polygon` | `tradier`) + `OPTIONS_FEED_API_KEY` — option chains for SPY, QQQ, GLD,
+    SLV, USO (crypto GEX uses Deribit, no key).
+  - `VN_DATA_PROVIDER` + `VN_DATA_API_KEY` — VN stock and VN30F1M daily bars for the board (same vendor as the Analysis
+    tab's section above can be reused).
+  - `US_EOD_PROVIDER` + `US_EOD_API_KEY` — US stock daily bars for the board's US table.
+  - Optional: `FRED_API_KEY` (the CSV used by default needs no key), `OANDA_API_TOKEN` (retail position book for gold,
+    silver and FX in the positioning card).
+- **How to get them:**
+  - Options: Cboe DataShop / LiveVol, Polygon.io (Options plan) or Tradier (brokerage account → API access); check the
+    plan allows **public display** of derived numbers (we show GEX levels, not raw quotes).
+  - VN data: FiinGroup, VietstockFinance or SSI FastConnect (see "Chart hub Analysis / News / Real-estate data").
+  - US EOD: Polygon.io, Tiingo or EODHD → Dashboard → API key (free tiers are rate-limited; check redistribution terms).
+  - OANDA: oanda.com → My Account → Manage API Access → Generate token. FRED: fredaccount.stlouisfed.org → API Keys.
+  - CFTC COT needs no key, only a real User-Agent on the server request (plain clients get 403).
+- **Paste safely:** `node server/setup.mjs` on the VPS (or `sudo` edit `/etc/backcomtrader/api.env`), never in git.
+- **Code waiting for them:** `server/integrations/hub-market.mjs` (stub; `status()` lists what is missing, `gexCrypto()`
+  and `signalEntry()` already work keyless with the shared browser cores). The jobs still have to be added to
+  `server/jobs.mjs`; they write the files listed in `src/api/hub.md` "Signal + Market Structure".
+- **Verify:** `/data/hub/signals/bundle.json` exists → the Signal board's VN30F1M row shows a side instead of the server
+  notice; `/data/hub/gex/SPY/today.json` exists → Market Structure → SPY shows GEX levels; with the collector on, Big
+  Tape lists trades older than the page load.
+- **Cost:** collector, Deribit, CFTC and FRED are free (VPS disk/bandwidth only). Option chains and VN/US EOD data are
+  paid plans (roughly USD 30–200/month depending on vendor and display rights).

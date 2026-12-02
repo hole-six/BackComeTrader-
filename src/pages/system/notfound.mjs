@@ -22,7 +22,7 @@ const T = {
     partnersH: 'Sàn Đối Tác', partnersP: 'Mức hoàn tối đa mỗi lot, theo dữ liệu Backcom.io.', upTo: 'Hoàn tới',
     mostH: 'Mục Được Xem Nhiều Nhất',
     most: [['/vi/broker', I.chart, 'Sàn Forex', 'Hoàn phí mọi sàn đối tác'], ['/vi/tools', I.calc, 'Công Cụ', 'Lịch kinh tế, tính lot, mô hình nến'], ['/vi/blog', I.doc, 'Blog', 'Hướng dẫn, đánh giá sàn, kiến thức'], ['/vi/app/register', I.phone, 'Backcom App', 'Theo dõi hoàn phí mỗi ngày']],
-    help: 'Vẫn chưa thấy thứ bạn cần? Nhắn đội hỗ trợ:', helpLinks: [['https://zalo.me/0826016666', 'Zalo 0826016666'], ['https://t.me/backcomtradervn', 'Telegram'], ['https://wa.me/backcomio', 'WhatsApp']], home: 'Về Trang Chủ',
+    help: 'Vẫn chưa thấy thứ bạn cần? Nhắn đội hỗ trợ:', helpLinks: [['https://zalo.me/0826016666', 'Zalo 0826016666'], ['https://t.me/backcomtradervn', 'Telegram'], ['https://wa.me/qr/7RCHRXO2AWDYB1', 'WhatsApp']], home: 'Về Trang Chủ',
   },
   en: {
     title: 'Page Not Found | BackComTrader', chip: 'No page at', alt: 'A broken return loop: this page was not found',
@@ -33,7 +33,7 @@ const T = {
     partnersH: 'Partner Brokers', partnersP: 'Maximum rebate per lot, from Backcom.io data.', upTo: 'Up to',
     mostH: 'Most Visited',
     most: [['/en/broker', I.chart, 'Forex Brokers', 'Rebates on every partner broker'], ['/en/tools', I.calc, 'Tools', 'Economic calendar, lot size, candlestick patterns'], ['/en/blog', I.doc, 'Blog', 'Guides, broker reviews, trading knowledge'], ['/app/register', I.phone, 'Backcom App', 'Track your rebates every day']],
-    help: 'Still can’t find it? Message our support team:', helpLinks: [['https://t.me/backcomtradervn', 'Telegram'], ['https://wa.me/backcomio', 'WhatsApp'], ['mailto:support%40backcom.io', 'Email']], home: 'Back To Home',
+    help: 'Still can’t find it? Message our support team:', helpLinks: [['https://t.me/backcomtradervn', 'Telegram'], ['https://wa.me/qr/7RCHRXO2AWDYB1', 'WhatsApp'], ['mailto:support%40backcom.io', 'Email']], home: 'Back To Home',
   },
 };
 

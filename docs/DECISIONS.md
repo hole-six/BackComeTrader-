@@ -116,6 +116,7 @@
   - Facebook https://www.facebook.com/share/1Bhr6mVALj/
   - YouTube https://www.youtube.com/@backcomtradervn
   - Telegram https://t.me/backcomtradervn
+  - TikTok https://www.tiktok.com/@backcomtrader.vn (owner, 2026-12-02; in src/config/brand.mjs SOCIALS)
   - Email: backcomtrader.vn@gmail.com, replacing support@backcom.io everywhere. It is also the intended Gmail SMTP_USER for notifications (owner supplies the App Password via server/setup.mjs) and an ADMIN_EMAILS entry.
   - Zalo / phone (owner, Nam Anh): 0826016666 (zalo.me/0826016666, shown as 0826.016.666), replacing 0358360365 everywhere incl. /{lang}/go/zalo
   - WhatsApp (owner as contact) https://wa.me/qr/7RCHRXO2AWDYB1, replacing wa.me/backcomio everywhere incl. /{lang}/go/whatsapp
@@ -163,6 +164,18 @@
   - Resume later with Workflow resumeFromRunId wf_1f8ed95d-a9d. Drop its "home polish v3" step, because layout-v3
     owns the homepage.
   - Until it resumes, unfinished tabs must show the shell's placeholder, not a broken module.
+
+- **NO backcom.io anywhere (owner, 2026-12-02), supersedes every earlier "keep backcom.io where factual / legacy"
+  rule.** The public site, the app, the admin and the AI hub must contain nothing that refers to backcom.io or its
+  identity. Everything must relate only to BackComTrader and its owners.
+  - Remove "Backcom.io" and "backcom.io" text, links (backcom.io, app.backcom.io, go.backcom.io), alternateName
+    "Backcom.io" in JSON-LD, and the "Backcom.io wallet / rebate table" wording.
+  - Remove backcom.io's Trustpilot and Myfxbook review links, testimonials that name Backcom, old team, channel and
+    community names, and the old brand-kit files.
+  - AI hub: delete the Backcom.io entity facts and every Q&A or comparison that mentions Backcom.io. BackComTrader's
+    own entity uses only owner-confirmed facts (3 brokers, contacts, owners).
+  - The generic word "Backcom" (meaning rebate) may stay in VI copy where it is the generic term.
+  - Source research files under docs/research are internal and not shipped, so they may keep their references.
 
 - **Accounts across the site (owner, 2026-12-02):**
   - **The trading chart requires sign-in** (/vi/tools/chart, /en/tools/chart, every hub tab). nginx `auth_request`

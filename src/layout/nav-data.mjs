@@ -10,7 +10,7 @@ export const NAV = {
   "langLabel": "Ngôn ngữ: Tiếng Việt",
   "login": {
    "label": "Đăng Nhập",
-   "href": "https://app.backcom.io"
+   "href": "/vi/app/login"
   },
   "menuLabel": "Menu",
   "bar": [
@@ -169,17 +169,12 @@ export const NAV = {
      {
       "kind": "mg",
       "icon": "<svg viewBox=\"0 0 64 64\" width=\"22\" height=\"22\" aria-hidden=\"true\"><g fill=\"none\" stroke=\"var(--color-accent)\" stroke-width=\"9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M17.5 10.5V54\"></path><path stroke-linecap=\"butt\" d=\"M20.34 44.79A14 14 0 1 0 37.38 26.54\"></path></g><path fill=\"var(--color-accent)\" stroke=\"var(--color-accent)\" stroke-width=\"2\" stroke-linejoin=\"round\" d=\"M39.07 17.69L27.46 24.07L34.71 35.15Z\"></path></svg>",
-      "title": "Backcom App & Bot",
-      "desc": "Theo dõi hoàn phí realtime, bot Telegram tự động",
+      "title": "Backcom App",
+      "desc": "Theo dõi hoàn phí realtime trên web",
       "chips": [
        {
         "label": "App",
-        "href": "https://app.backcom.io/",
-        "rel": "noopener noreferrer"
-       },
-       {
-        "label": "Bot",
-        "href": "https://t.me/BackcomOfficialBOt",
+        "href": "/vi/app",
         "rel": "noopener noreferrer"
        }
       ],
@@ -197,7 +192,7 @@ export const NAV = {
       "kind": "mi",
       "href": "/vi/lamboea",
       "icon": "<svg viewBox=\"0 0 690.9 762\" width=\"20\" height=\"22\"><defs><linearGradient id=\"bc-ni-lambo\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0.18\" stop-color=\"var(--color-accent)\"></stop><stop offset=\"0.85\" stop-color=\"var(--color-nav)\"></stop></linearGradient></defs><g fill=\"url(#bc-ni-lambo)\"><path d=\"M178.9 0L396.9 0L690.9 313Q593.9 411.5 508.9 480L477.9 448L517.9 352Z\"></path><path d=\"M84 257L269.9 257L484.9 486Q440.4 533 313.9 632L293.9 607L330.9 517Z\"></path><path d=\"M0 476L132.9 476L283.9 633Q222.4 688.5 118.9 762L163.9 651Z\"></path></g></svg>",
-      "title": "LamboEA",
+      "title": "Nam Anh EA",
       "badge": "Mới",
       "desc": "App MT5 cho Windows: hoàn phí, vào lệnh, bot, phanh rủi ro"
      }
@@ -350,17 +345,12 @@ export const NAV = {
      },
      {
       "kind": "group",
-      "title": "Backcom App & Bot",
-      "desc": "Theo dõi hoàn phí realtime, bot Telegram tự động",
+      "title": "Backcom App",
+      "desc": "Theo dõi hoàn phí realtime trên web",
       "chips": [
        {
         "label": "App",
-        "href": "https://app.backcom.io/",
-        "rel": "noopener noreferrer"
-       },
-       {
-        "label": "Bot",
-        "href": "https://t.me/BackcomOfficialBOt",
+        "href": "/vi/app",
         "rel": "noopener noreferrer"
        }
       ]
@@ -375,7 +365,7 @@ export const NAV = {
      {
       "kind": "link",
       "href": "/vi/lamboea",
-      "title": "LamboEA",
+      "title": "Nam Anh EA",
       "badge": "Mới",
       "desc": "App MT5 cho Windows: hoàn phí, vào lệnh, bot, phanh rủi ro"
      }
@@ -459,7 +449,7 @@ export const NAV = {
   "langLabel": "Language: English",
   "login": {
    "label": "Log In",
-   "href": "https://app.backcom.io"
+   "href": "/app/login"
   },
   "menuLabel": "Menu",
   "bar": [
@@ -659,17 +649,12 @@ export const NAV = {
      {
       "kind": "mg",
       "icon": "<svg viewBox=\"0 0 64 64\" width=\"22\" height=\"22\" aria-hidden=\"true\"><g fill=\"none\" stroke=\"var(--color-accent)\" stroke-width=\"9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M17.5 10.5V54\"></path><path stroke-linecap=\"butt\" d=\"M20.34 44.79A14 14 0 1 0 37.38 26.54\"></path></g><path fill=\"var(--color-accent)\" stroke=\"var(--color-accent)\" stroke-width=\"2\" stroke-linejoin=\"round\" d=\"M39.07 17.69L27.46 24.07L34.71 35.15Z\"></path></svg>",
-      "title": "Backcom App & Bot",
-      "desc": "Track rebates in real time, automated Telegram bot",
+      "title": "Backcom App",
+      "desc": "Track rebates in real time on the web",
       "chips": [
        {
         "label": "App",
-        "href": "https://app.backcom.io/",
-        "rel": "noopener noreferrer"
-       },
-       {
-        "label": "Bot",
-        "href": "https://t.me/BackcomOfficialBOt",
+        "href": "/app",
         "rel": "noopener noreferrer"
        }
       ],
@@ -687,7 +672,7 @@ export const NAV = {
       "kind": "mi",
       "href": "/en/lamboea",
       "icon": "<svg viewBox=\"0 0 690.9 762\" width=\"20\" height=\"22\"><defs><linearGradient id=\"bc-ni-lambo\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0.18\" stop-color=\"var(--color-accent)\"></stop><stop offset=\"0.85\" stop-color=\"var(--color-nav)\"></stop></linearGradient></defs><g fill=\"url(#bc-ni-lambo)\"><path d=\"M178.9 0L396.9 0L690.9 313Q593.9 411.5 508.9 480L477.9 448L517.9 352Z\"></path><path d=\"M84 257L269.9 257L484.9 486Q440.4 533 313.9 632L293.9 607L330.9 517Z\"></path><path d=\"M0 476L132.9 476L283.9 633Q222.4 688.5 118.9 762L163.9 651Z\"></path></g></svg>",
-      "title": "LamboEA",
+      "title": "Nam Anh EA",
       "badge": "New",
       "desc": "MT5 app for Windows: rebates, trading, bots, risk brakes"
      }
@@ -840,17 +825,12 @@ export const NAV = {
      },
      {
       "kind": "group",
-      "title": "Backcom App & Bot",
-      "desc": "Track rebates in real time, automated Telegram bot",
+      "title": "Backcom App",
+      "desc": "Track rebates in real time on the web",
       "chips": [
        {
         "label": "App",
-        "href": "https://app.backcom.io/",
-        "rel": "noopener noreferrer"
-       },
-       {
-        "label": "Bot",
-        "href": "https://t.me/BackcomOfficialBOt",
+        "href": "/app",
         "rel": "noopener noreferrer"
        }
       ]
@@ -865,7 +845,7 @@ export const NAV = {
      {
       "kind": "link",
       "href": "/en/lamboea",
-      "title": "LamboEA",
+      "title": "Nam Anh EA",
       "badge": "New",
       "desc": "MT5 app for Windows: rebates, trading, bots, risk brakes"
      }
@@ -1012,16 +992,11 @@ export const FOOTER = {
      },
      {
       "label": "Backcom App",
-      "href": "https://app.backcom.io",
+      "href": "/vi/app",
       "rel": "noopener noreferrer"
      },
      {
-      "label": "Bot Hoàn Phí",
-      "href": "https://t.me/BackcomOfficialBot",
-      "rel": "noopener noreferrer"
-     },
-     {
-      "label": "LamboEA",
+      "label": "Nam Anh EA",
       "href": "/vi/lamboea"
      },
      {
@@ -1146,7 +1121,7 @@ export const FOOTER = {
     "img": "/assets/img/brand/support/youtube.svg"
    },
    {
-    "href": "https://wa.me/backcomio",
+    "href": "https://wa.me/qr/7RCHRXO2AWDYB1",
     "label": "Whatsapp",
     "img": "/assets/img/brand/support/whatsapp.svg"
    }
@@ -1267,16 +1242,11 @@ export const FOOTER = {
      },
      {
       "label": "Backcom App",
-      "href": "https://app.backcom.io",
+      "href": "/app",
       "rel": "noopener noreferrer"
      },
      {
-      "label": "Rebate Bot",
-      "href": "https://t.me/BackcomOfficialBot",
-      "rel": "noopener noreferrer"
-     },
-     {
-      "label": "LamboEA",
+      "label": "Nam Anh EA",
       "href": "/en/lamboea"
      },
      {
@@ -1362,7 +1332,7 @@ export const FOOTER = {
     "text": "backcomtrader.vn@gmail.com"
    },
    {
-    "href": "https://wa.me/backcomio",
+    "href": "https://wa.me/qr/7RCHRXO2AWDYB1",
     "rel": "noopener",
     "icon": "<svg viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 20l1.3-4A8.5 8.5 0 1 1 8.4 19L4 20Zm5-11.5c0 3.6 2.9 6.5 6.5 6.5l1-1.6-2-1-1 .8a4.6 4.6 0 0 1-2.7-2.7l.8-1-1-2L9 8.5Z\"></path></svg>",
     "sr": "",
@@ -1401,7 +1371,7 @@ export const FOOTER = {
     "img": "/assets/img/brand/support/youtube.svg"
    },
    {
-    "href": "https://wa.me/backcomio",
+    "href": "https://wa.me/qr/7RCHRXO2AWDYB1",
     "label": "Whatsapp",
     "img": "/assets/img/brand/support/whatsapp.svg"
    }

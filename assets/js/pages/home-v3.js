@@ -77,7 +77,7 @@
     }
     function update(anim) {
       qty.textContent = lots + ' ' + cfg.suffixForex;
-      range.style.setProperty('--p', ((lots - 1) / 499 * 100) + '%');
+      range.style.setProperty('--p', ((lots - 1) / 499 * 100) + '%'); range.style.setProperty('--pn', String((lots - 1) / 499)); // --pn: thumb-aligned fill (home-v3.css)
       presets.forEach(function (p) { p.setAttribute('aria-pressed', String(+p.getAttribute('data-preset') === lots)); });
       cards.forEach(function (c) { paint(c, anim); });
     }

@@ -64,7 +64,7 @@ export const S = {
     disc: 'Giao dịch Tài Sản Mã Hóa, Forex và CFD liên quan đến rủi ro đáng kể và có thể dẫn đến mất vốn đầu tư của bạn. Bạn không nên đầu tư nhiều hơn số tiền bạn có thể để mất và nên đảm bảo rằng bạn hiểu đầy đủ các rủi ro liên quan. Giao dịch các sản phẩm đòn bẩy có thể không phù hợp cho tất cả các nhà đầu tư. Trước khi giao dịch, vui lòng xem xét mức độ kinh nghiệm, mục tiêu đầu tư của bạn và tìm kiếm tư vấn tài chính độc lập nếu cần thiết. Vui lòng đọc tài liệu pháp lý của chúng tôi và đảm bảo rằng bạn hiểu đầy đủ các rủi ro trước khi bạn đưa ra bất kỳ quyết định giao dịch nào.',
     comTitle: 'Tham Gia Cộng Đồng', comAccent: 'BackComTrader', comTail: '',
     comDesc: 'Cập nhật thông tin hoàn phí giao dịch, kinh nghiệm trade, ưu đãi từ sàn và kết nối với hàng ngàn trader trên toàn thế giới.',
-    comBtns: [{ href: 'https://t.me/+E1NRq9da-H5hYzA1', label: 'Forex Channel' }, { href: 'https://t.me/+mzGAQIpykOtjYmJl', label: 'Crypto Channel' }],
+    comBtns: [{ href: 'https://t.me/backcomtradervn', label: 'Tham Gia Kênh Telegram' }], // owner's channel only (DECISIONS "Socials")
     follow: 'Theo dõi chúng tôi:',
     socials: SOCIAL_ROW,
     brokersTitle: 'Sàn Forex Uy Tín', related: 'Bài Viết Liên Quan', seeAll: 'Xem tất cả',
@@ -123,12 +123,13 @@ export const SIDE_BROKERS = filterBrokers([
   { name: 'XM', slug: 'xm', logo: '/assets/img/blog/xm.png' },
   { name: 'Vantage', slug: 'vantage', logo: '/assets/img/blog/vantage.webp' },
 ], 'slug');
-// Top brokers carousel defaults (source chunk 12912) — used when a post has the block but no data
+// Top brokers carousel defaults (source chunk 12912) — used when a post has the block but no data. XM / Vantage go through
+// our /{lang}/go/<broker> pages (PARTNER_GO in src/config/brand.mjs; _article.mjs swaps /vi/ for the page language).
 const TCX_ALL = [
   { name: 'Exness', href: 'https://one.toexness.com/a/bc1000', logo: '/assets/img/blog/tcx-exness.webp', pct: '100' }, // owner's partner link (docs/DECISIONS.md)
-  { name: 'XM', href: 'https://go.backcom.io/xm', logo: '/assets/img/blog/tcx-xm.webp', pct: '90' },
+  { name: 'XM', href: '/vi/go/xm', logo: '/assets/img/blog/tcx-xm.webp', pct: '90' },
   { name: 'HFM', href: 'https://go.backcom.io/hfm', logo: '/assets/img/blog/tcx-hfm.webp', pct: '100' },
-  { name: 'Vantage', href: 'https://go.backcom.io/vantage', logo: '/assets/img/blog/vantage.webp', pct: '100' },
+  { name: 'Vantage', href: '/vi/go/vantage', logo: '/assets/img/blog/vantage.webp', pct: '100' },
   { name: 'IC Markets', href: 'https://ic.com/?camp=95095', logo: '/assets/img/blog/tcx-icmarkets.webp', lot: '4' },
   { name: 'VTMarkets', href: 'https://vtm.pro/la5-com/vi/0kpZyuRX', logo: '/assets/img/blog/tcx-vtmarkets.webp', pct: '100' },
   { name: 'ECMarkets', href: 'https://go.backcom.io/ecmarkets', logo: '/assets/img/blog/tcx-ecmarkets.webp', pct: '100' },

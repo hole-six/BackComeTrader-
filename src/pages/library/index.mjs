@@ -364,7 +364,7 @@ function contactPage(ctx, M) {
   <ul class="lib-contact">
     <li><strong>Telegram:</strong> <a href="https://t.me/backcomtradervn" rel="noopener" target="_blank">t.me/backcomtradervn</a></li>
     <li><strong>Zalo:</strong> <a href="https://zalo.me/0826016666" rel="noopener" target="_blank">zalo.me/0826016666</a></li>
-    <li><strong>WhatsApp:</strong> <a href="https://wa.me/backcomio" rel="noopener" target="_blank">wa.me/backcomio</a></li>
+    <li><strong>WhatsApp:</strong> <a href="https://wa.me/qr/7RCHRXO2AWDYB1" rel="noopener" target="_blank">wa.me/qr/7RCHRXO2AWDYB1</a></li>
     <li><strong>Email:</strong> <a href="mailto:backcomtrader.vn@gmail.com">backcomtrader.vn@gmail.com</a></li>
   </ul>
   <p class="lib-muted">${esc(t.hub.contactNote)}</p>

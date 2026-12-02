@@ -99,7 +99,7 @@ function renderTcx(inner, s, lang) {
       cta: dec((b.match(/data-role="cta">([\s\S]*?)</) || [])[1] || s.tcxCta),
     };
   });
-  if (!cards.length) cards = TCX.map((c) => ({ ...c, label: c.lot ? (lang === 'vi' ? `Hoàn phí $${c.lot} / lot` : `$${c.lot} / lot rebate`) : (lang === 'vi' ? `${c.pct}% hoa hồng IB` : `${c.pct}% IB Commission`), cta: s.tcxCta }));
+  if (!cards.length) cards = TCX.map((c) => ({ ...c, href: c.href.replace(/^\/vi\/go\//, `/${lang}/go/`), label: c.lot ? (lang === 'vi' ? `Hoàn phí $${c.lot} / lot` : `$${c.lot} / lot rebate`) : (lang === 'vi' ? `${c.pct}% hoa hồng IB` : `${c.pct}% IB Commission`), cta: s.tcxCta }));
   const ttl = title ? dec(title) : s.tcxTitle;
   const cardHtml = cards.map((c) => `<a data-tcx-card href="${esc(c.href)}" target="_blank" rel="sponsored nofollow noopener" class="bcp-tcx-card">
 <span class="bcp-tcx-logo"><img src="${esc(c.logo)}" alt="${esc(c.name)}" width="48" height="48" loading="lazy" decoding="async"></span>

@@ -224,7 +224,7 @@ const L = {
   about: { story: ['Câu chuyện', 'Our story'], eco: ['Hệ sinh thái', 'Ecosystem'], how: ['Cách hoạt động', 'How it works'], journey: ['Hành trình', 'Journey'], mission: ['Sứ mệnh', 'Mission'], team: ['Đội ngũ', 'Team'] },
   contact: { topics: ['Hỗ trợ', 'Support'], faq: ['Hỏi đáp', 'FAQ'] },
   partner: { who: ['Dành cho ai', 'Who it is for'], get: ['Quyền lợi', 'What you get'], how: ['Quy trình', 'Process'], vs: ['So sánh', 'Compare'], form: ['Đăng ký', 'Apply'], faq: ['Hỏi đáp', 'FAQ'], code: ['Mã tuyển đối tác IB', 'IB partner code'] },
-  community: { tg: ['Telegram', 'Telegram'], all: ['Mọi kênh', 'Every channel'] },
+  community: { tg: ['Kênh chính thức', 'Official channels'], all: ['Video', 'Videos'] },
   referral: { how: ['Cách hoạt động', 'How it works'] },
   vip: { benefits: ['Đặc quyền', 'Privileges'], volume: ['Thưởng volume', 'Volume bonus'] },
 };

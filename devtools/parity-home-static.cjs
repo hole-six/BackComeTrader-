@@ -35,7 +35,9 @@ const TV = Object.fromEntries(require(path.join(ROOT, 'docs/research/rea/home-st
 // https://one.toexness.com/a/bc1000 and code bc1000. backcom.io's Exness ad campaign (exness-1111 -> campaign=44806)
 // belonged to the old partner account and is no longer applied. exnessOwn() maps the captured values to ours.
 const EXNESS_SIGNUP = 'https://one.toexness.com/a/bc1000';
-const exnessOwn = (o) => (typeof o === 'string' ? (/^https?:\/\/(?:go\.backcom\.io\/exness(?![\w-])|one\.toexness\.com\/a\/backcomio)/.test(o) ? EXNESS_SIGNUP : o === 'backcomio' ? 'bc1000' : o)
+// XM / Vantage (DECISIONS "NO backcom.io anywhere"): go.backcom.io/xm|vantage[-cao] links are our /{lang}/go/<broker> pages now.
+const goOwn = (o) => o.replace(/^https?:\/\/go\.backcom\.io\/(xm|vantage)(?:-cao)?(?![\w-])(?:\?[^\s"]*)?$/, (m, b) => `/${/utm_source=web-en/.test(m) ? 'en' : 'vi'}/go/${b}`);
+const exnessOwn = (o) => (typeof o === 'string' ? (/^https?:\/\/(?:go\.backcom\.io\/exness(?![\w-])|one\.toexness\.com\/a\/backcomio)/.test(o) ? EXNESS_SIGNUP : o === 'backcomio' ? 'bc1000' : goOwn(o))
   : Array.isArray(o) ? o.map(exnessOwn) : o && typeof o === 'object' ? Object.fromEntries(Object.entries(o).map(([k, v]) => [exnessOwn(k), exnessOwn(v)])) : o);
 for (const v of Object.values(TV)) Object.assign(v, exnessOwn(v));
 // Supported brokers + Socials (docs/DECISIONS.md "Supported brokers" and "Socials", owner 2026-12-02). The source ledger and
@@ -212,12 +214,15 @@ async function chrome() {
     ({ ctx, page } = await ctxOpen({ seed: { bc_consent_v1: JSON.stringify({ rev: 2, ts: Date.now(), analytics: true, marketing: true }) } }));
     await go(page, '/vi');
     const q = await page.evaluate(() => window.fbq && window.fbq.queue.map((a) => [a[0], a[1]]));
-    eq('HS-005 Meta Pixel init 1043666184690051 + PageView with stored marketing consent', q, [['init', '1043666184690051'], ['track', 'PageView']]);
+    // DECISIONS "NO backcom.io anywhere": the source's pixel id (1043666184690051) is not ours; no pixel loads until the
+    // owner's META_PIXEL_ID is built into <meta name="bc-meta-pixel"> (docs/KEYS.md), so consent alone must not init one
+    const pid = await page.evaluate(() => (document.querySelector('meta[name="bc-meta-pixel"]') || {}).content || '');
+    eq('HS-005 Meta Pixel: owner id + PageView with stored marketing consent (none without an owner id)', q, pid ? [['init', pid], ['track', 'PageView']] : undefined);
     rec('HS-005 stored consent re-applied as gtag update', await page.evaluate(() => window.dataLayer.some((a) => a[0] === 'consent' && a[1] === 'update' && a[2].ad_storage === 'granted')));
     await ctx.close();
     ({ ctx, page } = await ctxOpen({ seed: { bc_consent_v1: null } }));
     await go(page, '/vi'); await page.click('.bc-ck-bar [data-ck=accept]');
-    rec('HS-005 pixel loads on later bc:consent marketing=true', await page.evaluate(() => !!window.fbq && window.fbq.queue.some((a) => a[0] === 'init')));
+    rec('HS-005 pixel loads on later bc:consent marketing=true (only with an owner pixel id)', await page.evaluate(() => { const has = !!document.querySelector('meta[name="bc-meta-pixel"]'); return has ? !!window.fbq && window.fbq.queue.some((a) => a[0] === 'init') : !window.fbq; }));
     await ctx.close();
   });
   rec('HS-006 GA4-lite tracker (optional) — not shipped in the static clone (product decision; never blocks page logic)', true, 'N/A optional');
@@ -496,7 +501,8 @@ async function consultForm() {
     for (const [p, h1] of [['/vi/dang-ky-hoan-phi-giao-dich-thanh-cong', 'Cảm Ơn Bạn!'], ['/en/rebate-signup-success', null]]) {
       await go(page, p);
       const r = await page.evaluate(() => ({ robots: document.querySelector('meta[name=robots]').content, h1: document.querySelector('h1').textContent.trim(), bot: !!document.querySelector('a[href="https://t.me/BackcomOfficialBot"]'), home: !!document.querySelector('main a[href="/vi"], main a[href="/en"]') }));
-      rec(`HS-018 ${p}`, /noindex/.test(r.robots) && /follow/.test(r.robots) && (!h1 || r.h1 === h1) && r.bot && r.home, JSON.stringify(r));
+      // owner (OWNER-REQUESTS final audit): the old BackcomOfficialBot is not ours, so the thank-you page no longer links it
+      rec(`HS-018 ${p}`, /noindex/.test(r.robots) && /follow/.test(r.robots) && (!h1 || r.h1 === h1) && !r.bot && r.home, JSON.stringify(r));
     }
     await ctx.close();
   });
@@ -989,7 +995,8 @@ async function statics() {
       const tg = (u) => u.replace(/t\.me\/(TM_Backcom|BackcomTradingClub|BackcomGlobal)\b/, 't.me/backcomtradervn');
       // DECISIONS "Identity sweep" (2026-12-02): app.backcom.io links are same-site /app routes now, and the media kit ships
       // our own zip instead of backcom.io's Google Drive file, so those source links are no longer external
-      const sweep = (u) => u === 'https://zalo.me/0358360365' ? 'https://zalo.me/0826016666' : (/^https:\/\/app\.backcom\.io\b|^https:\/\/drive\.google\.com\/file\/d\/1pjDw8NpmpMAAROfoAh0RIqyrMd_MwtQJ\b|^https:\/\/www\.(?:myfxbook\.com\/reviews\/rebate-programs\/backcom\/|trustpilot\.com\/review\/backcom\.io)/.test(u) ? '' : u); // + backcom.io's review profiles (removed)
+      // + the old BackcomOfficialBot and the old site's Telegram group invite (not ours; the group CTA opens t.me/backcomtradervn)
+      const sweep = (u) => u === 'https://zalo.me/0358360365' ? 'https://zalo.me/0826016666' : /^https:\/\/t\.me\/(?:BackcomOfficialBo[tT]\b|\+T-E94mdWyrBiNDA1\b)/.test(u) ? '' : (/^https:\/\/app\.backcom\.io\b|^https:\/\/drive\.google\.com\/file\/d\/1pjDw8NpmpMAAROfoAh0RIqyrMd_MwtQJ\b|^https:\/\/www\.(?:myfxbook\.com\/reviews\/rebate-programs\/backcom\/|trustpilot\.com\/review\/backcom\.io)/.test(u) ? '' : u); // + backcom.io's review profiles (removed)
       // /vi/cong-dong (see goneC above): the old Telegram folder, group and post links are gone with the old channels; every
       // external link in the current data must be on the page instead
       const cmRaw = cmData ? fs.readFileSync(path.join(ROOT, 'src/data/vi/static/community.json'), 'utf8') : '';

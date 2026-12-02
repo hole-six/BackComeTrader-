@@ -94,14 +94,24 @@ Not changed on purpose:
   (link code bc1000). Keep accepting the old `backcomio` rows only as history if any were imported. IB-recruitment
   sub-partners come through doitacsan and are not rebate clients.
 
-## Pending owner (XM and Vantage; unchanged until the owner sends ours)
+## Pending owner (XM and Vantage): PENDING OWNER, partner links and codes not received yet
 
-| Broker | Where | Current (old site) value |
+**Status 2026-12-02:** no backcom.io link is left for XM or Vantage. Every XM / Vantage signup CTA goes through our own
+redirect pages **/{lang}/go/xm** and **/{lang}/go/vantage**, which open the official broker sites WITHOUT any referral
+(PARTNER_GO in src/config/brand.mjs: https://www.xm.com/ and https://www.vantagemarkets.com/). In src/data/brokers.json
+the 74 XM / Vantage go.backcom.io links (xm, vantage, vantage-cao: hero, content, calculator, hub table) were replaced by
+those pages; in posts, promos and home copy the CI scrub (scrubLegacy) rewrites them the same way at deploy time.
+
+**The owner must send:** (1) the XM partner / referral link and the code to show users; (2) the Vantage partner link
+(plus the higher-tier "cao" link if it differs) and code; (3) the Vantage IB number for the "move my account under IB"
+copy. Then change PARTNER_GO.xm / PARTNER_GO.vantage in src/config/brand.mjs and the code chips listed below.
+
+| Broker | Where | Current value (old site's unless marked done) |
 |---|---|---|
-| XM | signup links everywhere (≈664 refs) | `https://go.backcom.io/xm` (+ utm) |
+| XM | signup links everywhere (≈664 refs) | done: `/{lang}/go/xm` (brokers.json in source; posts / promos via the CI scrub) |
 | XM | code shown / copy chips (brokers.json, home.json, posts, promos/bonus.json, xm-lucky-draw) | `BCGLOBAL` |
 | XM | XM Partners links in posts | `https://partners.xm.com/vn`, `/vn/paymentplans` |
-| Vantage | signup links | `https://go.backcom.io/vantage` (≈645 refs), `https://go.backcom.io/vantage-cao` (≈31 refs) |
+| Vantage | signup links (≈676 refs, incl. vantage-cao) | done: `/{lang}/go/vantage` (brokers.json in source; posts / promos via the CI scrub) |
 | Vantage | link codes / tiers | `supervip` ("link Backcom Cao"), `standard` |
 | Vantage | direct affiliate link | `https://www.vantagemarkets.com/vi/?affid=MzIzNjkzNjE=&invitecode=standard` |
 | Vantage | "move my account under IB …" copy text (home.json change-partner steps) | IB `32366813`, `32369361` |

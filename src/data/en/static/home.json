@@ -788,7 +788,7 @@
     "market": "forex",
     "rebate": 100,
     "perLot": 18,
-    "url": "https://go.backcom.io/xm?utm_source=web-en&utm_medium=home_calc&utm_campaign=broker-xm",
+    "url": "/en/go/xm",
     "logo": "https://backcom.io/wp-content/uploads/2025/12/xm.png"
    },
    {
@@ -796,7 +796,7 @@
     "market": "forex",
     "rebate": 100,
     "perLot": 18,
-    "url": "https://go.backcom.io/vantage?utm_source=web-en&utm_medium=home_calc&utm_campaign=broker-vantage",
+    "url": "/en/go/vantage",
     "logo": "https://backcom.io/wp-content/uploads/2026/03/idQAXq_VIl_logos.jpeg"
    },
    {
@@ -1859,7 +1859,7 @@
       "priority": true,
       "code": {
        "code": "BCGLOBAL",
-       "url": "https://go.backcom.io/xm",
+       "url": "/en/go/xm",
        "label": "Referral Code:"
       },
       "code2": null,
@@ -1897,7 +1897,7 @@
       "cta": [
        {
         "text": "+ Sign Up",
-        "href": "https://go.backcom.io/xm?utm_source=web-en&utm_medium=home_picker&utm_campaign=broker-xm",
+        "href": "/en/go/xm",
         "primary": true
        },
        {
@@ -1999,7 +1999,7 @@
       "cta": [
        {
         "text": "+ Sign Up",
-        "href": "https://go.backcom.io/vantage?utm_source=web-en&utm_medium=home_picker&utm_campaign=broker-vantage",
+        "href": "/en/go/vantage",
         "primary": true
        },
        {
@@ -2055,7 +2055,7 @@
         "key": "standard",
         "label": "Standard",
         "spread": "Normal",
-        "url": "https://go.backcom.io/vantage?utm_source=web-en&utm_medium=home_popup&utm_campaign=broker-vantage",
+        "url": "/en/go/vantage",
         "code": "standard",
         "perLot": "$10/lot",
         "best": false,
@@ -2065,7 +2065,7 @@
         "key": "high_rebate",
         "label": "High Rebate",
         "spread": "32-36",
-        "url": "https://go.backcom.io/vantage-cao?utm_source=web-en&utm_medium=home_popup&utm_campaign=broker-vantage",
+        "url": "/en/go/vantage",
         "code": "supervip",
         "perLot": "$18/lot",
         "best": true,

@@ -18,7 +18,7 @@ const kick = (n, t) => `<p class="v3-kicker"><span class="v3-kicker__n num">${St
 const T = {
   vi: {
     chips: ['Trả hoàn phí hằng ngày', 'Đối tác IB chính thức'],
-    h1a: 'Hoàn Phí Forex', h1b: 'Mỗi Lot Đều Quay Về Ví Bạn',
+    h1a: 'Hiểu Giao Dịch.', h1b: 'Rõ Chi Phí.', tag: 'Kiến thức trading / Backcom minh bạch', // owner slogan 2026-12-02
     lead: 'Mở tài khoản qua mã đối tác BackComTrader và nhận lại tới 100% hoa hồng IB trên từng lot — tự động, minh bạch, không giới hạn thời gian.',
     term: { sub: 'Exness · XM · Vantage — cùng một khối lượng, ba mức hoàn', acct: 'Loại tài khoản', code: 'Mã đối tác', month: 'Hoàn mỗi tháng', year: 'Mỗi năm', presets: 'Chọn nhanh số lot', pick: 'Chọn', foot: 'Mức hoàn tính trên vàng (XAUUSD), theo bảng hoàn của từng sàn. Số thực tế tùy cặp tiền và loại tài khoản.', ofIb: 'hoa hồng IB' },
     ticker: 'Mức hoàn hiện tại', turbo: 'Exness Turbo: +5% hoa hồng lệnh ≤ 5 phút',
@@ -43,7 +43,7 @@ const T = {
   },
   en: {
     chips: ['Rebates paid daily', 'Official IB partner'],
-    h1a: 'Trading Rebates', h1b: 'Paid Back On Every Lot',
+    h1a: 'Understand Your Trades.', h1b: 'Know Your Costs.', tag: 'Trading knowledge / Transparent rebates', // owner slogan 2026-12-02
     lead: 'Open your account with a BackComTrader partner code and get up to 100% of the IB commission back on every lot — automatic, transparent, no expiry.',
     term: { sub: 'Exness · XM · Vantage — one volume, three rebates', acct: 'Account type', code: 'Partner code', month: 'Rebate / month', year: 'Per year', presets: 'Quick lot presets', pick: 'Select', foot: 'Rebates are quoted on gold (XAUUSD) from each broker’s rebate table. Actual amount depends on symbol and account type.', ofIb: 'of IB commission' },
     ticker: 'Current rebates', turbo: 'Exness Turbo: +5% on trades ≤ 5 min',
@@ -143,7 +143,7 @@ function terminal(ctx, d, lang, list) {
       <div class="bct-title"><p class="bct-title__t"><span aria-hidden="true" class="bct-live"></span>${esc(d.hero.calcTitle)}</p><p class="bct-title__s">${esc(t.sub)}</p></div>
       <div class="bct-ctrl">
         <label for="bc-calc-lots" class="bcx-lbl bct-lbl"><span class="bcx-lbl__t">${esc(c.labelForex)}</span><span class="bcx-lbl__v num" data-calc-qty>${lots} ${esc(c.suffixForex)}</span></label>
-        <input id="bc-calc-lots" type="range" min="1" max="500" step="1" value="${lots}" class="bc-range bct-range" style="--p:${((lots - 1) / 499) * 100}%" data-calc-range>
+        <input id="bc-calc-lots" type="range" min="1" max="500" step="1" value="${lots}" class="bc-range bct-range" style="--p:${((lots - 1) / 499) * 100}%;--pn:${(lots - 1) / 499}" data-calc-range>
         <div class="bct-presets" role="group" aria-label="${esc(t.presets)}">${presets.map((v) => `<button type="button" data-preset="${v}" aria-pressed="${v === lots}">${v}</button>`).join('')}</div>
       </div>
     </div>
@@ -437,7 +437,7 @@ function hero(ctx, d, lang, list) {
         <li class="hm-badge v3-chip v3-chip--glass"><span class="hm-badge__av">${h.avatars.map((a) => `<span style="background-image:url(${img(a)})"></span>`).join('')}</span><span class="nw"><span class="hm-badge__n">${esc(h.badgeCount)}</span> ${esc(h.badgeText)}</span></li>
         ${t.chips.map((c) => `<li class="v3-chip v3-chip--glass"><span class="v3-chip__dot" aria-hidden="true"></span>${esc(c)}</li>`).join('')}
       </ul>
-      <h1 class="h3-h1"><span class="v3-gold">${esc(t.h1a)}</span> <span class="h3-h1__b">${esc(t.h1b)}</span></h1>
+      <h1 class="h3-h1"><span class="v3-gold">${esc(t.h1a)}</span> <span class="h3-h1__b">${esc(t.h1b)}</span></h1>${t.tag ? `<p class="h3-tag">${esc(t.tag)}</p>` : ''}
       <p class="h3-lead">${esc(t.lead)}</p>
       <div class="hm-ctas h3-ctas" data-md-skip>${h.ctas.map(cta).join('')}</div>
     </div>

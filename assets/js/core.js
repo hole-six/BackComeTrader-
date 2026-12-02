@@ -20,6 +20,7 @@
  *   data-cookie-settings                      opens the cookie preferences panel (also #cookie-settings / #cai-dat-cookie)
  *   data-bc-theme-toggle                      toggles light/dark (persists localStorage 'bc-theme')
  *   details[data-bcnav]                       closes on outside click / Escape; data-bcnav-bar opens on hover (fine pointer)
+ *                                             (slim app header, header[data-chrome="app"]: click only, closes on leave/scroll)
  *
  * JS API: window.BC = { toast(msg, {type:'ok'|'error'|'warn', ms}), copy(text) -> Promise<bool>, lang,
  *                       theme(), setTheme('light'|'dark'), consent() -> {analytics, marketing}|null }
@@ -69,6 +70,7 @@
     var a = d.activeElement, n = (a && a.closest && a.closest('details[data-bcnav]')) || open[open.length - 1];
     var s = n && n.querySelector('summary'); if (s) s.focus();
   });
+  // capture phase: the chart canvas / toolbar / hub may stop propagation, the menus must still close
   d.addEventListener('pointerdown', function (e) {
     var t = e.target;
     openNavs().forEach(function (o) {
@@ -76,7 +78,20 @@
       var p = o.parentElement && o.parentElement.closest('details[data-bcnav][open]');
       if (!(p && p.contains(t))) o.open = false;
     });
-  });
+  }, true);
+  // Slim app header (chart / library, header[data-chrome="app"]): it sits right above the chart toolbar, so its menus
+  // open on click / tap only (never on hover) and close on outside click, Escape, the pointer leaving the menu, scroll
+  // or wheel outside the menu, and on load / bfcache restore (no menu may be open when the page appears).
+  function inApp(el) { return !!(el && el.closest && el.closest('header[data-chrome="app"]')); }
+  function appNavs() { return openNavs().filter(inApp); }
+  function closeAppNavs(e) {
+    var t = e && e.target;
+    appNavs().forEach(function (o) { if (!(t instanceof Node && o.contains(t))) o.open = false; });
+  }
+  d.addEventListener('scroll', closeAppNavs, true);
+  d.addEventListener('wheel', closeAppNavs, { capture: true, passive: true });
+  w.addEventListener('pageshow', function () { closeAppNavs(); });
+  if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', function () { closeAppNavs(); }); else closeAppNavs();
   d.addEventListener('toggle', function (e) {
     var t = e.target;
     if (!(t instanceof HTMLDetailsElement) || !t.open) return;
@@ -97,7 +112,8 @@
     }
     if (!fine.matches) return;
     var o = e.target.closest('details[data-bcnav-bar]');
-    if (o) { clearTimeout(hoverT); if (!o.open) o.open = true; }
+    if (o && !inApp(o)) { clearTimeout(hoverT); if (!o.open) o.open = true; } // app header: click only
+    else if (o) clearTimeout(hoverT); // back inside an open app menu: keep it open
   });
   d.addEventListener('focusin', function (e) {
     var sub = e.target.closest && e.target.closest('[data-sub]'), mega = sub && sub.closest('.bc-mega');
@@ -105,10 +121,13 @@
   });
   d.addEventListener('mouseout', function (e) {
     if (!fine.matches || !(e.target instanceof Element)) return;
-    var o = e.target.closest('details[data-bcnav-bar]'); if (!o) return;
+    var app = inApp(e.target);
+    var o = e.target.closest(app ? 'details[data-bcnav]' : 'details[data-bcnav-bar]'); if (!o || (app && !o.open)) return;
+    if (app && o.hasAttribute('data-bc-drawer')) return; // mobile drawer: closes by tap / Escape only
     var r = e.relatedTarget; if (r instanceof Node && o.contains(r)) return;
     clearTimeout(hoverT);
-    hoverT = setTimeout(function () { if (!o.matches(':hover') && !o.contains(d.activeElement)) o.open = false; }, 180);
+    // app header: leaving the opened menu closes it even though its summary still has focus from the click
+    hoverT = setTimeout(function () { if (!o.matches(':hover') && (app || !o.contains(d.activeElement))) o.open = false; }, app ? 250 : 180);
   });
   // close the drawer after choosing a same-page anchor
   d.addEventListener('click', function (e) {
@@ -467,10 +486,13 @@
   /* ---------------- Meta Pixel, only after marketing consent (source inline script #17) ---------------- */
   // The fbq queue is created exactly as the source does; the fbevents.js network request is skipped on local/dev hosts
   // so test runs never reach Meta (product decision until the production domain exists).
+  // DECISIONS "NO backcom.io anywhere": the old site's pixel id is not ours, so nothing loads until the owner's own
+  // META_PIXEL_ID is published as <meta name="bc-meta-pixel" content="…"> (docs/KEYS.md, analytics section).
   (function () {
-    var ID = '1043666184690051', PROD = !/^(localhost|127\.|0\.0\.0\.0|\[::1\]|$)/.test(location.hostname);
+    var pm = d.querySelector('meta[name="bc-meta-pixel"]');
+    var ID = (pm && /^\d{6,20}$/.test(pm.content || '') && pm.content) || '', PROD = !/^(localhost|127\.|0\.0\.0\.0|\[::1\]|$)/.test(location.hostname);
     function load() {
-      if (w.fbq) return;
+      if (!ID || w.fbq) return;
       var n = w.fbq = function () { n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments); };
       if (!w._fbq) w._fbq = n; n.push = n; n.loaded = true; n.version = '2.0'; n.queue = [];
       if (PROD) { var t = d.createElement('script'); t.async = true; t.src = 'https://connect.facebook.net/en_US/fbevents.js'; var s0 = d.getElementsByTagName('script')[0]; s0.parentNode.insertBefore(t, s0); }
@@ -534,6 +556,9 @@
       if (isEx(u)) return { name: 'broker_signup', params: { broker: 'exness', link_url: u.href } };
       if (GO_RE.test(u.hostname) || u.searchParams.has('camp')) return { name: 'broker_signup', params: { broker: u.hostname === 'go.backcom.io' ? u.pathname.replace(/^\/+|\/+$/g, '') : u.hostname.replace(/^www\./, ''), link_url: u.href } };
       if (u.hostname === 'app.backcom.io') return { name: 'app_open', params: { link_url: u.href } };
+      // our own signup redirect pages /{lang}/go/<broker> (PARTNER_GO in src/config/brand.mjs)
+      var gm = (u.hostname === location.hostname || u.hostname === 'localhost' || u.hostname === '127.0.0.1') && u.pathname.match(/^\/(?:vi|en)\/go\/(exness|xm|vantage)\/?$/);
+      if (gm) return { name: 'broker_signup', params: { broker: gm[1], link_url: u.href } };
       var same = u.hostname === location.hostname || u.hostname === 'localhost' || u.hostname === '127.0.0.1';
       if (same && /-checker\/?$/.test(u.pathname)) return { name: 'checker_open', params: { checker: u.pathname.split('/').filter(Boolean).pop() || '' } };
       if (same && /\/(dang-ky-hoan-phi|rebate-signup|register-rebate|contact|lien-he)\/?$/.test(u.pathname)) return { name: 'consult_open', params: { link_url: u.pathname } };

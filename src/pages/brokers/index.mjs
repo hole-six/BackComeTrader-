@@ -30,8 +30,20 @@ function markSkip(html) {
   }).replace(/<label\b([^>]*\bfor="bk2g[12]"[^>]*)>/g, '<label$1 data-md-skip>');
 }
 // SPEC §4: affiliate / partner signup links carry rel="sponsored nofollow" (a few in-article source links lack "sponsored").
-const sponsor = (html) => html.replace(/<a\b[^>]*href="https:\/\/(?:go\.backcom\.io|one\.toexness\.com)\/[^"]*"[^>]*>/g, (a) =>
+// Our own /{lang}/go/<broker> redirect pages (PARTNER_GO in src/config/brand.mjs) count as signup links too.
+const sponsor = (html) => html.replace(/<a\b[^>]*href="(?:https:\/\/(?:go\.backcom\.io|one\.toexness\.com)\/|\/(?:vi|en)\/go\/(?:exness|xm|vantage)\b)[^"]*"[^>]*>/g, (a) =>
   /\brel="[^"]*\bsponsored\b/.test(a) ? a : /\brel="/.test(a) ? a.replace(/\brel="([^"]*)"/, (m, r) => `rel="${r} sponsored"`) : a.replace(/>$/, ' rel="nofollow noopener sponsored">'));
+// DECISIONS "NO backcom.io anywhere": the broker pages' "Video Guide" block (#videos, VI #video) links backcom.io's own YouTube
+// tutorials (titled "… | Backcom.io", channel @backcomio, signing up with its referral links), so it is dropped until the
+// owner publishes BackComTrader videos. Removes the balanced <div id="video(s)">…</div> and any in-page link to it.
+function dropLegacyVideos(html) {
+  const start = html.search(/<div\b[^>]*\bid="videos?"[^>]*>/);
+  if (start < 0) return html;
+  const tag = /<(\/?)div\b[^>]*>/g; tag.lastIndex = start; let depth = 0, m;
+  while ((m = tag.exec(html))) { depth += m[1] ? -1 : 1; if (!depth) break; }
+  if (!m) return html;
+  return (html.slice(0, start) + html.slice(tag.lastIndex)).replace(/<li\b[^>]*>\s*<a\b[^>]*href="#videos?"[^>]*>[\s\S]*?<\/a>\s*<\/li>/g, '').replace(/<a\b[^>]*href="#videos?"[^>]*>[\s\S]*?<\/a>/g, '');
+}
 // visible FAQ = every <details> Q&A rendered in <main> (only questions that are on the page go into faqPage)
 function visibleFaq(html) {
   const out = [];
@@ -650,7 +662,7 @@ export default async function brokers(ctx) {
     else if (/so-sanh-hoan-phi-cac-san$/.test(url)) p.body = deRateCompare(data, url, p);
     else if (/\/(broker|exchange)$/.test(url) && p.islands && (p.islands.FxTable || p.islands.CxTable)) p.body = deRateHub(data, url, p);
     // Layout v3 (docs/brand/LAYOUT-V3.md §12.2–12.4): composition only, every behaviour hook is moved whole (v3-layout.mjs)
-    if (p.kind === 'forex') p.body = detailV3(p.body, { lang });
+    if (p.kind === 'forex') p.body = detailV3(dropLegacyVideos(p.body), { lang });
     else if (/so-sanh-hoan-phi-cac-san$/.test(url)) p.body = compareV3(p.body, { lang, rows: (p.islands.SortTable || []).find((x) => x.rows).rows, brokers: data.brokers, licOf: (slug) => licOf(data, slug, lang) });
     else if (/\/broker$/.test(url) && p.islands && p.islands.FxTable) p.body = hubV3(p.body, { lang, rows: p.islands.FxTable[0].rows });
     // safety net: no self-score left outside real visitor input (peek-rating votes, review form, approved reviews)

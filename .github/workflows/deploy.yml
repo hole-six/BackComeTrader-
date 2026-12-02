@@ -43,6 +43,9 @@ jobs:
 
       - name: Build site
         run: node build.mjs
+        env:
+          # owner's Meta Pixel id (public value, docs/KEYS.md); empty = no pixel loads
+          META_PIXEL_ID: ${{ vars.META_PIXEL_ID }}
 
       - name: GEO post-build (Markdown twins, llms.txt, sitemaps, robots)
         run: node src/lib/geo.mjs dist --sitemaps --robots

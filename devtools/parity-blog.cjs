@@ -858,7 +858,7 @@ check('blog.post.community', async ({ ctx, ctx390 }) => {
   const page = await ctx.newPage();
   await go(page, GDP);
   const c = await page.evaluate(() => { const s = document.querySelector('.bcp-com'); return { h: s.querySelector('h3').textContent.replace(/\s+/g, ' ').trim(), btns: [...s.querySelectorAll('.bcp-com-btn')].map((a) => [a.textContent.trim(), a.getAttribute('href')]), soc: [...s.querySelectorAll('.bcp-com-soc a')].map((a) => a.getAttribute('aria-label')), mascot: getComputedStyle(s.querySelector('.bcp-com-mascot')).cursor, app: getComputedStyle(document.querySelector('.bcp-app--inline')).display }; });
-  if (c.h !== 'Tham Gia Cộng Đồng BackComTrader' || JSON.stringify(c.btns) !== JSON.stringify([['Forex Channel', 'https://t.me/+E1NRq9da-H5hYzA1'], ['Crypto Channel', 'https://t.me/+mzGAQIpykOtjYmJl']])) fails.push(JSON.stringify(c));
+  if (c.h !== 'Tham Gia Cộng Đồng BackComTrader' || JSON.stringify(c.btns) !== JSON.stringify([['Tham Gia Kênh Telegram', 'https://t.me/backcomtradervn']])) fails.push(JSON.stringify(c)); // DECISIONS "Socials": the old site's invite channels are not ours
   // docs/DECISIONS.md "Socials" (2026-12-02): our Facebook, YouTube and Telegram; the old X / TikTok handles are not ours
   for (const s of ['Facebook', 'YouTube', 'Telegram']) if (!c.soc.includes(s)) fails.push(`social ${s} missing`);
   for (const s of ['X', 'TikTok']) if (c.soc.includes(s)) fails.push(`old social ${s} still shown`);

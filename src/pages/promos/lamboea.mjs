@@ -2,6 +2,9 @@
 // Interactive: feature tabs (LamboFeatures) + 5-step Agent stepper (LamboAgent) — vanilla ports in promos.js.
 import { loadData, esc, attr, icon, ic3d, heroBand, crumbs, pageCss, pageJs, finish, seoCrumbs } from './_shared.mjs';
 import { itemList, faqPage, softwareApplication } from '../../lib/seo.mjs';
+import { EA_NAME } from '../../config/brand.mjs';
+
+const brandLockup = `<span class="lb-lockup"><img src="/assets/img/brand/logo-mark.svg" alt="" width="18" height="18"><span>${esc(EA_NAME)}</span></span>`;
 
 const data = loadData('lamboea.json');
 const meta = loadData('meta.json');
@@ -29,7 +32,15 @@ const checkList = (items, cls = '') => `<ul class="lb-checks ${cls}">${items.map
 const eyebrow = (e) => `<p class="tb-eyebrow"><span class="tb-eyebrow__n">${esc(e.n)}</span><span class="tb-eyebrow__rule" aria-hidden="true"></span>${esc(e.t)}</p>`;
 const pill = (p) => p ? `<span class="lb-pill lb-pill--${p.kind}"><span class="lb-pill__dot"></span>${esc(p.text)}</span>` : '';
 const shotImg = (s, alt, sizes, eager, cls = '') => `<img class="${cls}" src="${attr(s.src)}"${s.srcSet ? ` srcset="${attr(s.srcSet)}" sizes="${attr(sizes)}"` : ''} width="${s.width}" height="${s.height}" alt="${attr(alt)}" decoding="async"${eager ? ' fetchpriority="high"' : ' loading="lazy"'}>`;
-const dlCta = (c, cls = '', id = '') => `<a class="tb-cta lb-dl ${cls}" href="${attr(c.href)}" data-track="cta_click"${id ? ` data-track-id="${id}"` : ''}>${ic(P.download, 'lb-dl__ic', 2.2)}${esc(c.text)}</a>`;
+const publishedDownload = process.env.NAM_ANH_EA_DOWNLOAD_URL;
+if (publishedDownload && new URL(publishedDownload).protocol !== 'https:') {
+  throw new Error('NAM_ANH_EA_DOWNLOAD_URL must use HTTPS.');
+}
+const dlCta = (c, lang, cls = '', id = '') => {
+  const label = publishedDownload ? c.text : lang === 'vi' ? 'Hỏi về bản Windows' : 'Ask about the Windows build';
+  const trackId = publishedDownload && id ? id : 'nam_anh_ea_contact';
+  return `<a class="tb-cta lb-dl ${cls}" href="${attr(publishedDownload || `/${lang}/contact-us`)}" data-track="cta_click" data-track-id="${trackId}">${ic(publishedDownload ? P.download : P.arrowDown, 'lb-dl__ic', 2.2)}${esc(label)}</a>`;
+};
 const riskBox = (r, id) => `<aside class="lb-riskbox" aria-labelledby="${id}"><h2 id="${id}">${ic(P.warn)}${esc(r.h)}</h2>${r.ps.map((p) => `<p>${esc(p)}</p>`).join('')}</aside>`;
 const homeShot = (lang) => ({ src: `/assets/img/promos/lamboea/lamboea-home-${lang}-1440.webp`, srcSet: `/assets/img/promos/lamboea/lamboea-home-${lang}-960.webp 960w, /assets/img/promos/lamboea/lamboea-home-${lang}-1440.webp 1440w`, width: 1440, height: 900 });
 const guardShot = (lang) => ({ src: `/assets/img/promos/lamboea/lamboea-risk-guard-${lang}-1440.webp`, srcSet: `/assets/img/promos/lamboea/lamboea-risk-guard-${lang}-960.webp 960w, /assets/img/promos/lamboea/lamboea-risk-guard-${lang}-1440.webp 1440w`, width: 1440, height: 900 });
@@ -42,11 +53,11 @@ ${heroBand()}
 <section class="lb-hero">
   <div class="lb-hero__main">
     ${crumbs(t.crumbs, 'slash', t.navLabel).replace('pr-crumbs pr-crumbs--slash', 'pr-crumbs pr-crumbs--slash tb-crumbs')}
-    <div class="lb-tags"><span class="lb-lockup"><img src="/assets/img/promos/lamboea/lamboea-lockup.svg" alt="LamboEA" width="6199" height="1050"></span><p class="lb-lux"><span class="lb-lux__ic"><svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor" aria-hidden="true"><path d="${attr(t.luxIcon)}"/></svg></span><span class="lb-lux__t">${esc(t.lux)}</span></p></div>
+    <div class="lb-tags">${brandLockup}<p class="lb-lux"><span class="lb-lux__ic"><svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor" aria-hidden="true"><path d="${attr(t.luxIcon)}"/></svg></span><span class="lb-lux__t">${esc(t.lux)}</span></p></div>
     <h1 id="lb-h1" class="lb-h1 pr-t-h1">${esc(t.h1.a)}<span class="lb-accent">${esc(t.h1.b)}</span> ${esc(t.h1.c)}</h1>
     <p class="lb-lead">${esc(t.lead)}</p>
     ${checkList(t.points, 'lb-checks--hero')}
-    <div class="lb-ctas" data-md-skip>${dlCta(t.ctas[0], 'tb-cta--lg', 'lamboea_download_hero')}<a class="tb-cta-ghost lb-ghost" href="${attr(t.ctas[1].href)}">${esc(t.ctas[1].text)}</a></div>
+    <div class="lb-ctas" data-md-skip>${dlCta(t.ctas[0], lang, 'tb-cta--lg', 'lamboea_download_hero')}<a class="tb-cta-ghost lb-ghost" href="${attr(t.ctas[1].href)}">${esc(t.ctas[1].text)}</a></div>
     <p class="lb-meta">${esc(t.meta)}</p>
     <p class="lb-smart">${ic('M12 3l7.5 3v5.2c0 4.6-3.1 8.3-7.5 9.8-4.4-1.5-7.5-5.2-7.5-9.8V6L12 3ZM12 8.5v4M12 15.5h.01', 'lb-smart__ic')}<span>${esc(t.smartscreen)}</span></p>
   </div>
@@ -102,7 +113,7 @@ ${heroBand()}
 <section class="tb-sec" id="bat-dau" aria-labelledby="lb-steps">
   ${eyebrow(t.start.eyebrow)}
   <h2 id="lb-steps" class="tb-h2 pr-t-h2">${esc(t.start.h2)}</h2>
-  <ol class="tb-how">${t.start.steps.map((s, i) => `<li class="${s.hi ? 'is-hi' : ''}">${i < t.start.steps.length - 1 ? `<span class="tb-how__arrow" aria-hidden="true">${icon.arrow({ size: 14 })}</span>` : ''}<span class="tb-how__n">${esc(s.n)}</span><h3 class="pr-t-title">${esc(s.h)}</h3><p>${esc(s.p)}</p>${s.cta ? dlCta(s.cta, 'lb-dl--sm', 'lamboea_download_steps') : ''}</li>`).join('')}</ol>
+  <ol class="tb-how">${t.start.steps.map((s, i) => `<li class="${s.hi ? 'is-hi' : ''}">${i < t.start.steps.length - 1 ? `<span class="tb-how__arrow" aria-hidden="true">${icon.arrow({ size: 14 })}</span>` : ''}<span class="tb-how__n">${esc(s.n)}</span><h3 class="pr-t-title">${esc(s.h)}</h3><p>${esc(s.p)}</p>${s.cta ? dlCta(s.cta, lang, 'lb-dl--sm', 'lamboea_download_steps') : ''}</li>`).join('')}</ol>
   <div class="lb-agent" data-lb-agent>
     <div class="lb-agent__head"><h3 class="pr-t-h4">${esc(t.agent.title)}</h3><p>${esc(t.agent.sub)}</p></div>
     <div class="lb-agent__list" role="tablist" aria-label="${attr(t.agent.title)}" aria-orientation="vertical">${t.agent.steps.map((s, i) => `<button id="lb-step-${i}" type="button" role="tab" class="lb-astep${i === 0 ? ' is-on' : ''}" aria-selected="${i === 0}" aria-controls="lb-agent-shot" tabindex="${i === 0 ? 0 : -1}" data-step="${i}"><span class="lb-astep__n">${i + 1}</span><span class="lb-astep__t">${esc(s)}</span></button>`).join('')}</div>
@@ -137,8 +148,8 @@ ${heroBand()}
 
 <section class="tb-sec" aria-labelledby="lb-band">
   <div class="tb-band">
-    <div class="tb-band__txt"><span class="lb-lockup"><img src="/assets/img/promos/lamboea/lamboea-lockup.svg" alt="LamboEA" width="6199" height="1050"></span><h2 id="lb-band" class="pr-t-h3">${esc(t.band.h2)}</h2><p>${esc(t.band.p)}</p></div>
-    <div class="lb-band__cta" data-md-skip>${dlCta(t.band.cta, 'tb-cta--lg', 'lamboea_download_band')}<p>${esc(t.band.meta)}</p></div>
+    <div class="tb-band__txt">${brandLockup}<h2 id="lb-band" class="pr-t-h3">${esc(t.band.h2)}</h2><p>${esc(t.band.p)}</p></div>
+    <div class="lb-band__cta" data-md-skip>${dlCta(t.band.cta, lang, 'tb-cta--lg', 'lamboea_download_band')}<p>${esc(t.band.meta)}</p></div>
   </div>
 </section>
 ${riskBox(t.risk, 'lb-risk')}
@@ -150,7 +161,7 @@ ${riskBox(t.risk, 'lb-risk')}
     seo: { meta: m, pageType: 'CollectionPage', breadcrumbs: seoCrumbs(t.crumbs, url), schema: [itemList(bots, { url, name: t.bots.h2 }), faqPage(t.faq.items, { url })] } };
 }
 
-function botCard(c, slug) {
+function botCard(c, slug, lang) {
   let inner = '';
   if (c.log) inner = `<ol class="lbb-log">${c.log.map((l) => `<li><span class="lbb-log__v">${esc(l.v)}</span><span class="lbb-log__t">${esc(l.t)}${l.date ? `<span class="lbb-log__d">${esc(l.date)}</span>` : ''}</span></li>`).join('')}</ol>`;
   else if (c.items) inner = `<ul class="lbb-items">${c.items.map((it) => {
@@ -159,20 +170,20 @@ function botCard(c, slug) {
     return `<li>${it.d ? `<details><summary>${head}${ic(P.plus, 'lbb-items__plus')}</summary><p>${esc(it.d)}</p></details>` : head}</li>`;
   }).join('')}</ul>`;
   else if (c.level) inner = `<span class="lbb-level is-${c.level.cls}">${c.level.icon ? ic(c.level.icon) : ''}${esc(c.level.text)}</span>${c.ps.map((p) => `<p class="lbb-p${p.strong ? ' is-strong' : ''}">${esc(p.t)}</p>`).join('')}`;
-  else inner = `${c.ps.map((p, i) => `<p class="${p.boxed ? 'lbb-boxed' : (c.cta ? 'lbb-small' : 'lbb-body')}${i && !p.boxed ? ' lbb-mt' : ''}">${esc(p.t)}</p>`).join('')}${c.cta ? dlCta(c.cta, 'lb-dl--sm lbb-install', `lamboea_download_bot_${slug}_install`) : ''}`;
+  else inner = `${c.ps.map((p, i) => `<p class="${p.boxed ? 'lbb-boxed' : (c.cta ? 'lbb-small' : 'lbb-body')}${i && !p.boxed ? ' lbb-mt' : ''}">${esc(p.t)}</p>`).join('')}${c.cta ? dlCta(c.cta, lang, 'lb-dl--sm lbb-install', `lamboea_download_bot_${slug}_install`) : ''}`;
   return `<section class="lbb-card" aria-labelledby="${attr(c.id)}"><h2 id="${attr(c.id)}" class="pr-t-title">${esc(c.h2)}</h2><div class="lbb-card__body">${inner}</div></section>`;
 }
 
 function bot(slug, lang) {
   const b = data.bots[slug][lang];
-  const col = (list) => list.map((c) => c.mobile ? `<div class="lbb-mobile">${botCard(c, slug)}</div>` : c.desktop ? `<div class="lbb-desktop">${botCard(c, slug)}</div>` : botCard(c, slug)).join('');
+  const col = (list) => list.map((c) => c.mobile ? `<div class="lbb-mobile">${botCard(c, slug, lang)}</div>` : c.desktop ? `<div class="lbb-desktop">${botCard(c, slug, lang)}</div>` : botCard(c, slug, lang)).join('');
   const body = `<main id="main" tabindex="-1" class="pr pr-lamboea"><div class="pr-wrap lb">
 ${heroBand()}
 <section class="lbb-hero">
   ${crumbs(b.crumbs, 'slash', b.navLabel).replace('pr-crumbs pr-crumbs--slash', 'pr-crumbs pr-crumbs--slash tb-crumbs')}
   <div class="lbb-head">
     <div class="lbb-id"><span class="lbb-logo"><img src="${attr(b.logo)}" alt="" width="64" height="64"></span><div style="min-width:0"><div class="lbb-title"><h1 id="lbb-h1" class="pr-t-h1">${esc(b.h1)}</h1>${pill(b.pill)}</div><p class="lbb-tag">${esc(b.tagline)}</p></div></div>
-    <div class="lbb-ctas" data-md-skip>${b.ctas.map((c) => c.primary ? dlCta(c, 'tb-cta--lg', `lamboea_download_bot_${slug}`) : `<a class="tb-cta-ghost lb-ghost" href="${attr(c.href)}">${esc(c.text)}</a>`).join('')}</div>
+    <div class="lbb-ctas" data-md-skip>${b.ctas.map((c) => c.primary ? dlCta(c, lang, 'tb-cta--lg', `lamboea_download_bot_${slug}`) : `<a class="tb-cta-ghost lb-ghost" href="${attr(c.href)}">${esc(c.text)}</a>`).join('')}</div>
   </div>
   <dl class="lbb-facts">${b.facts.map((f) => `<div><dt>${esc(f.dt)}</dt><dd>${esc(f.dd)}</dd></div>`).join('')}</dl>
   ${b.note ? `<p class="lb-note lbb-note">${ic(b.note.icon || P.info, 'lb-note__ic lb-note__ic--info')}<span>${esc(b.note.text)}</span></p>` : ''}

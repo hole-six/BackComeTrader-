@@ -131,6 +131,22 @@ body:has(.ch-app.is-embed) .hub-bar { display: none; }
   .hub-pop-i[data-mobile-only] { display: flex; }
   body.page-chart .hub-shell .ch-mnav { padding-bottom: 0; }
 }
+/* phones, Chart tab: ONE bottom bar (the hub bar). The chart's own action bar (.ch-mnav: watchlist, indicators, draw,
+   alerts, rebate) moves up as a slim row right under the chart toolbar, so its actions stay one tap away. */
+@media (max-width: 820px) {
+  body.page-chart .hub-shell .ch-top { order: -2; }
+  body.page-chart .hub-shell .ch-mnav {
+    order: -1; display: flex; height: 40px; padding: 0 4px; gap: 2px; overflow-x: auto; scrollbar-width: none;
+    border-top: 0; border-bottom: 1px solid var(--color-hairline);
+  }
+  body.page-chart .hub-shell .ch-mnav::-webkit-scrollbar { display: none; }
+  body.page-chart .hub-shell .ch-mnav > * { flex: 1 0 auto; flex-direction: row; gap: 6px; min-height: 40px; padding: 0 8px; font-size: 12px; }
+  body.page-chart .hub-shell .ch-mnav .ic { width: 16px; height: 16px; }
+  body.page-chart .hub-shell .ch-app.tools-open .ch-mnav [data-m=draw]::before,
+  body.page-chart .hub-shell .ch-app.sheet-open .ch-mnav [data-m=wl]::before { top: auto; bottom: 0; border-radius: 2px 2px 0 0; }
+  /* the floating drawing bar no longer has to clear a bottom action bar */
+  body.page-chart .hub-shell .ch-app.tools-open .ch-tools { bottom: calc(26px + 8px); }
+}
 
 /* ---------- overlays: Cài đặt, Hướng dẫn, Thông báo (full-screen, one stack, Back closes the top) ---------- */
 .hub-ov { position: fixed; inset: 0; z-index: 100; display: flex; flex-direction: column; background: var(--color-page); color: var(--color-ink); font-family: var(--font-sans); font-size: 14px; -webkit-font-smoothing: antialiased; animation: hub-ov-in .18s var(--ease-out, ease); }

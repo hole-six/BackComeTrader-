@@ -662,7 +662,7 @@
     "market": "forex",
     "rebate": 100,
     "perLot": 18,
-    "url": "https://go.backcom.io/xm?utm_source=web-vi&utm_medium=home_calc&utm_campaign=broker-xm",
+    "url": "/vi/go/xm",
     "logo": "https://backcom.io/wp-content/uploads/2025/12/xm.png"
    },
    {
@@ -670,7 +670,7 @@
     "market": "forex",
     "rebate": 100,
     "perLot": 18,
-    "url": "https://go.backcom.io/vantage?utm_source=web-vi&utm_medium=home_calc&utm_campaign=broker-vantage",
+    "url": "/vi/go/vantage",
     "logo": "https://backcom.io/wp-content/uploads/2026/03/idQAXq_VIl_logos.jpeg"
    },
    {
@@ -915,7 +915,7 @@
       "priority": true,
       "code": {
        "code": "BCGLOBAL",
-       "url": "https://go.backcom.io/xm",
+       "url": "/vi/go/xm",
        "label": "Mã Giới Thiệu:"
       },
       "code2": null,
@@ -953,7 +953,7 @@
       "cta": [
        {
         "text": "+ Đăng Ký",
-        "href": "https://go.backcom.io/xm?utm_source=web-vi&utm_medium=home_picker&utm_campaign=broker-xm",
+        "href": "/vi/go/xm",
         "primary": true
        },
        {
@@ -1055,7 +1055,7 @@
       "cta": [
        {
         "text": "+ Đăng Ký",
-        "href": "https://go.backcom.io/vantage?utm_source=web-vi&utm_medium=home_picker&utm_campaign=broker-vantage",
+        "href": "/vi/go/vantage",
         "primary": true
        },
        {
@@ -1111,7 +1111,7 @@
         "key": "standard",
         "label": "Standard",
         "spread": "Normal",
-        "url": "https://go.backcom.io/vantage?utm_source=web-vi&utm_medium=home_popup&utm_campaign=broker-vantage",
+        "url": "/vi/go/vantage",
         "code": "standard",
         "perLot": "$10/lot",
         "best": false,
@@ -1121,7 +1121,7 @@
         "key": "high_rebate",
         "label": "Backcom Cao",
         "spread": "32-36",
-        "url": "https://go.backcom.io/vantage-cao?utm_source=web-vi&utm_medium=home_popup&utm_campaign=broker-vantage",
+        "url": "/vi/go/vantage",
         "code": "supervip",
         "perLot": "$18/lot",
         "best": true,

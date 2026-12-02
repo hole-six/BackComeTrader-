@@ -29,7 +29,10 @@ const DATA = JSON.parse(fs.readFileSync(path.join(ROOT, 'src/data/brokers.json')
 // https://one.toexness.com/a/bc1000 and code bc1000. backcom.io's Exness ad campaign (exness-1111 -> campaign=44806)
 // belonged to the old partner account and is no longer applied. exnessOwn() maps the captured values to ours.
 const EXNESS_SIGNUP = 'https://one.toexness.com/a/bc1000';
-const exnessOwn = (o) => (typeof o === 'string' ? (/^https?:\/\/(?:go\.backcom\.io\/exness(?![\w-])|one\.toexness\.com\/a\/backcomio)/.test(o) ? EXNESS_SIGNUP : o === 'backcomio' ? 'bc1000' : o)
+// XM / Vantage (DECISIONS "NO backcom.io anywhere"): go.backcom.io/xm|vantage[-cao] links are our /{lang}/go/<broker> pages now
+// (PARTNER_GO in src/config/brand.mjs; the owner's XM / Vantage partner links are still pending, docs/PARTNER-CODES.md).
+const goOwn = (o) => o.replace(/^https?:\/\/go\.backcom\.io\/(xm|vantage)(?:-cao)?(?![\w-])(?:\?[^\s"]*)?$/, (m, b) => `/${/utm_source=web-en/.test(m) ? 'en' : 'vi'}/go/${b}`);
+const exnessOwn = (o) => (typeof o === 'string' ? (/^https?:\/\/(?:go\.backcom\.io\/exness(?![\w-])|one\.toexness\.com\/a\/backcomio)/.test(o) ? EXNESS_SIGNUP : o === 'backcomio' ? 'bc1000' : goOwn(o))
   : Array.isArray(o) ? o.map(exnessOwn) : o && typeof o === 'object' ? Object.fromEntries(Object.entries(o).map(([k, v]) => [exnessOwn(k), exnessOwn(v)])) : o);
 for (const v of TV) Object.assign(v, exnessOwn(v));
 Object.assign(LINKS, exnessOwn(LINKS));
@@ -763,7 +766,7 @@ for (const u of Object.keys(SECTIONS)) if (pageHidden(u)) delete SECTIONS[u]; //
       for (const u of DETAIL) {
         const k = u.slice(1).replace(/\//g, '_');
         await page.goto(BASE + u, { waitUntil: 'domcontentloaded' });
-        const info = await page.evaluate(() => ({ hrefs: [...document.querySelectorAll('main a[href*="go.backcom.io"], main a[href*="one.toexness.com"]')].map((a) => [a.getAttribute('href'), a.getAttribute('rel') || '']), copies: [...document.querySelectorAll('main [data-copy]')].map((e) => e.dataset.copy) }));
+        const info = await page.evaluate(() => ({ hrefs: [...document.querySelectorAll('main a[href*="go.backcom.io"], main a[href*="one.toexness.com"], main a[href^="/vi/go/"], main a[href^="/en/go/"]')].map((a) => [a.getAttribute('href'), a.getAttribute('rel') || '']), copies: [...document.querySelectorAll('main [data-copy]')].map((e) => e.dataset.copy) }));
         if (LINKS.detailCta[k] && !info.hrefs.some(([h]) => h === LINKS.detailCta[k])) bad.push(`${u}: missing ${LINKS.detailCta[k]}`);
         const relBad = info.hrefs.filter(([, r]) => !/sponsored/.test(r) || !/nofollow/.test(r));
         if (relBad.length) bad.push(`${u}: rel ${relBad[0][1]} on ${relBad[0][0]}`);

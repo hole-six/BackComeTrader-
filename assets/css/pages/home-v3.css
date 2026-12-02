@@ -546,3 +546,10 @@ html[data-theme=light] .h3-final__img, html[data-theme=light] .h3-final__coin { 
 .h3-feed__mark { flex: 0 0 auto; width: 34px; height: 34px; display: grid; place-items: center; border-radius: 12px; background: var(--color-well); border: 1px solid var(--color-hairline); }
 .h3-feed__mark svg { width: 22px !important; height: 22px !important; }
 .h3-spot__text { font-size: clamp(1.5rem, 1rem + 1.5vw, 2.2rem); }
+
+/* owner slogan tagline under the hero h1 (2026-12-02) */
+.h3-tag { margin: 14px auto 0; font-size: clamp(13px, 1.4vw, 16px); font-weight: 600; letter-spacing: .04em; color: var(--color-ink-3); text-transform: none; }
+
+/* lot slider: the gold fill ends under the thumb centre (WebKit). The thumb (22 px) travels 100% - 22px, so the fill is
+   11px + (100% - 22px) x fraction; home-v3.js keeps --pn (0..1) in step with --p. Firefox draws ::-moz-range-progress. */
+html[data-theme] .bct-range.bc-range::-webkit-slider-runnable-track { background-size: calc(11px + (100% - 22px) * var(--pn, 0)) 100%, auto; }

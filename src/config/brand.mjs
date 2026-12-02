@@ -121,7 +121,8 @@ export default BRAND;
 //   name) -> BackComTrader; any other "backcom.io" text -> backcomtrader.vn. The generic word "Backcom" is untouched.
 // Asset file names that contain "backcom.io" are not renamed here (none are shipped).
 const LEGACY_DOMAIN = /backcom\.io/i;
-const URL_TAIL = String.raw`[^"'\s<>)\\]*`;
+// stops at HTML-escaped quotes too (&quot; &#34; &#39;), so URLs inside JSON data attributes are not over-matched
+const URL_TAIL = String.raw`(?:(?!&quot;|&#34;|&#39;|&apos;)[^"'\s<>)\\])*`;
 const APP_SUB = { register: 'register', login: 'login', dashboard: 'dashboard', 'dashboard/referral': 'referral', 'dashboard/academy': 'academy' };
 export function scrubLegacy(s, lang = 'vi') {
   if (s == null || !LEGACY_DOMAIN.test(s)) return s;
@@ -155,7 +156,7 @@ export function scrubLegacy(s, lang = 'vi') {
 // paths (…/Backcom…, Backcom.io/vi), handles and compound names (TM_Backcom, BackcomGlobal, @Backcom…), file names
 // (backcom-icon.svg), all-caps BACKCOM (a print on the mascot's tee, promo stamps) and BackComTrader itself.
 export const LEGACY_RE = /(?<![\w@./:#-])(?:Backcom\.io|BackCom\.io|BACKCOM\.IO|Back[cC]om)(?![\w@/-]|\.\w)/g;
-const HAS_LEGACY = /Back[cC]om|BACKCOM\.IO/;
+const HAS_LEGACY = /Back[cC]om|BACKCOM\.IO|LamboEA/;
 
 // Verbatim third-party / channel names (real accounts): never renamed.
 const KEEP_RE = /Back[cC]om(?:\.io)?\s+(?:Trading\s+Club|Global)\b|Back[cC]om\s+Việt\s+Nam|(?:YouTube|TikTok|Facebook|Telegram|Zalo|Twitter)\s+Back[cC]om\.io\b/g;
@@ -210,7 +211,7 @@ export function brandDecision(s, i, tok, ctxBefore = '', ctxAfter = '') {
 /** Rename brand mentions in plain text. ctx = { before, after }: visible text around s (brandHtml passes it). */
 export function brandText(s, ctx) {
   if (s == null) return s;
-  const str = String(s);
+  const str = renameEa(String(s));
   if (!HAS_LEGACY.test(str)) return str;
   const b = ctx?.before || '', a = ctx?.after || '';
   return str.replace(LEGACY_RE, (tok, i) => (brandDecision(str, i, tok, b, a) === 'brand' ? BRAND.name : tok));
@@ -262,10 +263,10 @@ export function brandHtml(html) {
   // Normalize them at render time so every public page uses the active support channels.
   html = String(html)
     .replaceAll('support@backcom.io', BRAND.email)
-    .replaceAll('support%40backcom.io', 'backcomtrader.vn%40gmail.com')
-    .replaceAll('https://zalo.me/0358360365', 'https://zalo.me/0826016666')
-    .replaceAll('0358.360.365', '0826016666')
-    .replaceAll('0358360365', '0826016666');
+    .replaceAll('support%40backcom.io', BRAND.email.replace('@', '%40'))
+    .replaceAll('https://zalo.me/0358360365', CONTACT.zalo)
+    .replaceAll('0358.360.365', CONTACT.phone)
+    .replaceAll('0358360365', CONTACT.telephone.replace('+84', '0'));
   html = socialsHtml(html);
   if (!HAS_LEGACY.test(html)) return html;
   let out = '';

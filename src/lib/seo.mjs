@@ -14,7 +14,7 @@
 // @graph before </head>. seoHead() is the alternative for the `head:` argument; it skips the tags renderPage prints
 // today (LAYOUT_OWNS below), so keep LAYOUT_OWNS in sync if T0 changes layout.mjs.
 
-import { BRAND, brandText, brandTitle, SAME_AS, FOUNDERS } from '../config/brand.mjs';
+import { BRAND, CONTACT, brandText, brandTitle, SAME_AS, FOUNDERS } from '../config/brand.mjs';
 import { filterBrokers, kindSupported } from '../config/brokers.mjs';
 
 export const ORIGIN = 'https://backcomtrader.vn';
@@ -241,7 +241,7 @@ export function organization(lang = 'vi') {
     sameAs: ENTITY.sameAs,
     // owners (docs/DECISIONS.md "Owners"): the two co-founders, roles only
     founder: FOUNDERS.map((f) => ({ '@type': 'Person', name: f.name, jobTitle: f.role[lang] || f.role.en })),
-    contactPoint: [{ '@type': 'ContactPoint', email: ENTITY.email, contactType: 'customer support', availableLanguage: ['Vietnamese', 'English'] }],
+    contactPoint: [{ '@type': 'ContactPoint', email: ENTITY.email, telephone: CONTACT.telephone, contactType: 'customer support', availableLanguage: ['Vietnamese', 'English'] }],
   };
 }
 

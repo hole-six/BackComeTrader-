@@ -3,7 +3,9 @@
 // Only paths that are NOT local routes belong here.
 // /{vi,en}/go/{telegram,zalo,whatsapp} are local static redirect pages now (src/pages/home/chrome-routes.mjs), so links keep
 // the /go/* path like the source; only /go/facebook (no local page) is rewritten to its target here.
-const GO = { facebook: 'https://www.facebook.com/backcom.io' };
+import { CONTACT } from '../config/brand.mjs';
+
+const GO = { facebook: CONTACT.facebook };
 const EXACT = {
   // 301 legacy slugs
   '/en/okx': '/en/exchange/okx', '/en/bybit': '/en/exchange/bybit', '/en/binance': '/en/exchange/binance',
