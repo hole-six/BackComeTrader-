@@ -96,6 +96,32 @@
     bottom-anchored bar that scrolls horizontally (or shows icons over short labels) with safe-area insets and
     44px touch targets.
 
+- **Supported brokers (owner, 2026-12-02, temporary): only Exness, XM and Vantage.**
+  - Every BackComTrader offering surface lists only these 3: home, nav and mega menus, footer, broker hub, compare
+    page, calculators, signup and consult forms, promos, tools, /app connect flows, admin seeds, the AI hub's
+    BackComTrader entity (supported_brokers) and JSON-LD.
+  - All other forex brokers and every crypto exchange are hidden: no links to them, their pages are not built, and
+    they are removed from sitemaps and llms.
+  - General information articles (blog posts that mention other brokers) may stay, but any widget or CTA in them
+    that offers BackComTrader rebates for a hidden broker must be removed or limited to the 3.
+  - Implement this with ONE switch, `src/config/brokers.mjs` → `SUPPORTED = ['exness','xm','vantage']`, so it is
+    reversible.
+- **Socials (owner, 2026-12-02):**
+  - Facebook https://www.facebook.com/share/1Bhr6mVALj/
+  - YouTube https://www.youtube.com/@backcomtradervn
+  - Telegram https://t.me/backcomtradervn
+  - WhatsApp (owner as contact) https://wa.me/qr/7RCHRXO2AWDYB1, replacing wa.me/backcomio everywhere incl. /{lang}/go/whatsapp
+  - These replace the old Backcom social links in the footer, the community/contact pages, the support FAB where
+    relevant, and the Organization sameAs.
+
+- **Layout redesign v3 (owner, 2026-12-02), supersedes "refine, don't redesign" for page LAYOUTS.** The owner says the
+  site still looks the same as backcom.io. Pages need clearly different layouts and composition, above all the FIRST
+  SCREEN (hero). Spec: docs/brand/LAYOUT-V3.md.
+  - Kept: functions and behaviour, data, the gold BackComTrader tokens, the Muse icons and the copy facts.
+  - Changed: composition, section order, grids, component shapes, header and footer structure.
+  - The "home polish v3" step of the chart-hub workflow must NOT touch the homepage once the v3 home exists. It only
+    adds hub links to it.
+
 ## Deferred
 - **Domain and deployment:** the user will buy the domain and set up hosting later. Do not deploy yet.
 - **Subdomain for the AI comparison hub:** the name is still open (candidates: compare., ai., hoi.). Content is built
