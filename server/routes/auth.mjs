@@ -166,7 +166,10 @@ export function registerAuthRoutes(route, app) {
     }
     signIn(ctx, user, { persistent: st.r !== 0, method: 'google' });
     if (created) mailer.trySend('welcome', { to: user.email, locale: user.locale, data: { name: user.name, url: links.dashboard } });
-    redirect(ctx.res, safeNext(st.next, origin));
+    // owner rule: admin accounts always land on the admin panel after Google sign-in (an /admin deep link is kept)
+    const nextUrl = safeNext(st.next, origin);
+    const isAdm = app.roles ? ['admin', 'staff', 'editor'].includes(app.roles.roleOf(user)) : users.isAdmin(user);
+    redirect(ctx.res, isAdm && !/^\/(en\/)?admin(\/|$|\?|#)/.test(nextUrl) ? (st.l === 'en' ? '/en/admin' : '/admin') : nextUrl);
   });
 
   // ------------------------------------------------------------------------------------------------ register

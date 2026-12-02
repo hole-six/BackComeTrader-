@@ -128,11 +128,18 @@ function initGoogle(getRef) {
 
 /** Where to go after sign-in: an explicit callbackUrl wins; otherwise admins land on the admin panel, users on the dashboard. */
 async function nextUrl(user) {
-  if (q.get('callbackUrl')) return safeCallback(q.get('callbackUrl'));
-  const u = user || (await auth.me(true).catch(() => null));
+  // owner rule: the admin accounts (administrator, backcomtrader.vn@gmail.com, any admin) ALWAYS land on the admin panel,
+  // from every login form, whatever callbackUrl says (an /admin deep link is kept).
+  let u = user && (user.role || (user.user && user.user.role)) ? user : null;
+  if (!u) u = await auth.me(true).catch(() => null);
   const role = u && (u.role || (u.user && u.user.role));
-  if (role === 'admin' || role === 'staff' || role === 'editor' || (u && u.is_admin)) return /^\/en\b/.test(location.pathname) ? '/en/admin' : '/admin';
-  return safeCallback('');
+  const isAdmin = role === 'admin' || role === 'staff' || role === 'editor' || (u && (u.is_admin || u.root));
+  const cb = q.get('callbackUrl');
+  if (isAdmin) {
+    if (cb && /^\/(en\/)?admin(\/|$|\?|#)/.test(cb)) return cb;
+    return /^\/(en|app)\b/.test(location.pathname) && !/^\/vi\//.test(location.pathname) && document.documentElement.lang.startsWith('en') ? '/en/admin' : '/admin';
+  }
+  return safeCallback(cb || '');
 }
 async function redirectIfSignedIn() {
   const u = await auth.me();
