@@ -110,6 +110,7 @@
   - Facebook https://www.facebook.com/share/1Bhr6mVALj/
   - YouTube https://www.youtube.com/@backcomtradervn
   - Telegram https://t.me/backcomtradervn
+  - Zalo / phone (owner, Nam Anh): 0826016666 (zalo.me/0826016666, shown as 0826.016.666), replacing 0358360365 everywhere incl. /{lang}/go/zalo
   - WhatsApp (owner as contact) https://wa.me/qr/7RCHRXO2AWDYB1, replacing wa.me/backcomio everywhere incl. /{lang}/go/whatsapp
   - These replace the old Backcom social links in the footer, the community/contact pages, the support FAB where
     relevant, and the Organization sameAs.
