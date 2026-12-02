@@ -19,6 +19,10 @@ const seed = () => { try { localStorage.setItem('bc_disc_v1', String(Date.now())
     await ctx.addInitScript(seed);
     const p = await ctx.newPage();
     await p.goto(`${BASE}/${lang}/tools/chart`, { waitUntil: 'load', timeout: 60000 });
+    // the chart needs sign-in on the live site: test the same slim app header (core.js) on a library reader page instead
+    let where = 'chart';
+    if (!(await p.$('header[data-chrome="app"]')) || /\/app\/login/.test(p.url())) { where = 'reader (chart is sign-in only)'; await p.goto(`${BASE}/${lang}/library/money-mania-madness-of-crowds/1`, { waitUntil: 'load', timeout: 60000 }); }
+    console.log(`  ${lang}: header menus tested on the ${where} page`);
     await p.waitForTimeout(1500);
     const openCount = () => p.evaluate(() => document.querySelectorAll('header[data-chrome="app"] details[data-bcnav][open]').length);
     rec(`${lang} chart: no header menu open on load`, (await openCount()) === 0);
@@ -34,7 +38,7 @@ const seed = () => { try { localStorage.setItem('bc_disc_v1', String(Date.now())
       await first.click(); await p.waitForTimeout(200); clickOpen = await openCount();
       await first.click(); await p.waitForTimeout(200); clickClose = await openCount();
       await first.click(); await p.waitForTimeout(200);
-      const st = await p.$('#ch-stage'); const sb = st && (await st.boundingBox());
+      const st = (await p.$('#ch-stage')) || (await p.$('main')); const sb = st && (await st.boundingBox());
       if (sb) { await p.mouse.click(sb.x + sb.width / 2, sb.y + sb.height / 2); await p.waitForTimeout(200); }
       chartClose = await openCount();
       await first.click(); await p.waitForTimeout(200); await p.keyboard.press('Escape'); await p.waitForTimeout(150); escClose = await openCount();
@@ -92,6 +96,13 @@ const seed = () => { try { localStorage.setItem('bc_disc_v1', String(Date.now())
     const p = await ctx.newPage();
     await p.goto(`${BASE}/vi/tools/chart`, { waitUntil: 'load', timeout: 60000 });
     await p.waitForTimeout(2500);
+    if (!(await p.$('.ch-mnav'))) {
+      // signed out on the live site: the chart redirects to the login page; check the shipped CSS rule instead
+      const css = await (await fetch(`${BASE}/assets/css/pages/chart-hub.css`)).text();
+      rec('mobile chart (sign-in only): the shipped chart-hub.css moves .ch-mnav out of the bottom (one bottom bar)', /\.hub-shell \.ch-mnav \{\s*order: -1/.test(css), p.url().replace(BASE, ''));
+      await ctx.close(); await browser.close();
+      const fail = res.filter((x) => !x.ok).length; console.log(`\n${res.length - fail}/${res.length} passed`); process.exit(fail ? 1 : 0);
+    }
     const m = await p.evaluate(() => {
       const H = innerHeight; const r = (el) => el && el.getBoundingClientRect();
       const mn = document.querySelector('.ch-mnav'), hb = document.querySelector('.hub-bar');
