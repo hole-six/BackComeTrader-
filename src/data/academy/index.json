@@ -1,0 +1,570 @@
+{
+ "generated": "scripts/academy/build-data.mjs",
+ "source": "owner academy capture (docs/research/rea/academy, owner rights)",
+ "courses": [
+  {
+   "id": "391d598c-c2e4-4f49-8936-b816dda6bcf3",
+   "slug": "lo-trinh-cfd-co-ban",
+   "kind": "tabs",
+   "title": "Lộ trình CFD cơ bản",
+   "desc": "20 bài cho người mới, từ an toàn và nền tảng đến mở tài khoản, đặt lệnh Buy/Sell trên MT5 và kế hoạch giao dịch.",
+   "cover": "/assets/img/academy/cover-391d598c-c2e4-4f49-8936-b816dda6bcf3.webp",
+   "chapters": [
+    "An toàn",
+    "Nền tảng",
+    "Tài khoản & MT5",
+    "Rủi ro",
+    "Phân tích",
+    "Chiến lược",
+    "Ôn tập"
+   ],
+   "lessons": [
+    {
+     "id": "9d557dd0-89cd-52bf-8361-87b828ff0d40",
+     "n": 1,
+     "slug": "kiem-tra-san-va-chong-lua-dao",
+     "title": "Kiểm tra sàn và chống lừa đảo",
+     "chapter": "An toàn",
+     "tag": "An toàn",
+     "summary": "Tra sàn trên WikiFX và website cơ quan cấp phép, nhận biết sàn giả, app giả và các chiêu lừa phổ biến.",
+     "meta": "3 câu hỏi",
+     "questions": 3
+    },
+    {
+     "id": "fdad55ba-a55c-5933-bd2d-779bf704f0a6",
+     "n": 2,
+     "slug": "thi-truong-cfd-la-gi",
+     "title": "Thị trường CFD là gì",
+     "chapter": "Nền tảng",
+     "tag": "Nền tảng",
+     "summary": "CFD qua ví dụ đời thường, Buy và Sell khi giá lên xuống, sản phẩm giao dịch được và giờ mở cửa theo giờ Việt Nam.",
+     "meta": "3 câu hỏi",
+     "questions": 3
+    },
+    {
+     "id": "156dc781-f0df-52eb-9085-4b773586a4f6",
+     "n": 3,
+     "slug": "cap-tien-va-thuat-ngu",
+     "title": "Cặp tiền và thuật ngữ",
+     "chapter": "Nền tảng",
+     "tag": "Nền tảng",
+     "summary": "Tiền cơ sở, tiền định giá, giá Bid/Ask, spread, commission, swap và tên mã có hậu tố trên Exness.",
+     "meta": "3 câu hỏi",
+     "questions": 3
+    },
+    {
+     "id": "66338856-436d-5020-a5e5-8b0da009186c",
+     "n": 4,
+     "slug": "cac-loai-lenh",
+     "title": "Các loại lệnh",
+     "chapter": "Nền tảng",
+     "tag": "Nền tảng",
+     "summary": "Lệnh thị trường, Stop Loss, Take Profit, bốn loại lệnh chờ, trượt giá và gap giá.",
+     "meta": "3 câu hỏi",
+     "questions": 3
+    },
+    {
+     "id": "a68d6eae-ae11-5952-bc29-348ab773e72c",
+     "n": 5,
+     "slug": "chon-san-va-hieu-tai-khoan-exness",
+     "title": "Chọn sàn và hiểu tài khoản Exness",
+     "chapter": "Tài khoản & MT5",
+     "tag": "Tài khoản & MT5",
+     "summary": "Tiêu chí chọn sàn, các công ty con của Exness, so sánh loại tài khoản, Demo và Real, hai lớp tài khoản.",
+     "meta": "3 câu hỏi",
+     "questions": 3
+    },
+    {
+     "id": "c794baf1-c112-59d1-aa32-b03cfda93b44",
+     "n": 6,
+     "slug": "tao-va-xac-minh-tai-khoan-tren-app-exness-dien-thoai",
+     "title": "Tạo và xác minh tài khoản trên app Exness (điện thoại)",
+     "chapter": "Tài khoản & MT5",
+     "tag": "Tài khoản & MT5",
+     "summary": "Tải đúng app Exness, đăng ký bằng điện thoại, chụp CCCD xác minh danh tính, bật bảo mật và đi một vòng app.",
+     "meta": "3 câu hỏi",
+     "questions": 3
+    },
+    {
+     "id": "97469abd-efe6-51fa-ac66-11796bb4c292",
+     "n": 7,
+     "slug": "tao-tai-khoan-giao-dich-mt5",
+     "title": "Tạo tài khoản giao dịch MT5",
+     "chapter": "Tài khoản & MT5",
+     "tag": "Tài khoản & MT5",
+     "summary": "Mở tài khoản Demo Standard trên MT5, chọn đòn bẩy và số dư hợp lý, ghi lại số tài khoản, mật khẩu và server.",
+     "meta": "3 câu hỏi",
+     "questions": 3
+    },
+    {
+     "id": "b97ddf11-ffe9-555d-8f25-b5293fb5cc94",
+     "n": 8,
+     "slug": "nap-va-rut-tien",
+     "title": "Nạp và rút tiền",
+     "chapter": "Tài khoản & MT5",
+     "tag": "Tài khoản & MT5",
+     "summary": "Các phương thức nạp tiền, trình tự nạp và rút, quy tắc rút về nguồn nạp, lỗi thường gặp và số tiền nên nạp lần đầu.",
+     "meta": "3 câu hỏi",
+     "questions": 3
+    },
+    {
+     "id": "fb77bc1c-164a-5f7e-a649-c248c6e23042",
+     "n": 9,
+     "slug": "cai-dat-va-dang-nhap-mt5",
+     "title": "Cài đặt và đăng nhập MT5",
+     "chapter": "Tài khoản & MT5",
+     "tag": "Tài khoản & MT5",
+     "summary": "Tải MT5 chính hãng, đăng nhập trên Android, iPhone và máy tính, kiểm tra kết nối và sửa lỗi đăng nhập.",
+     "meta": "3 câu hỏi",
+     "questions": 3
+    },
+    {
+     "id": "5fa13e16-a128-5851-a9ac-82fc8fe9abfb",
+     "n": 10,
+     "slug": "lam-quen-giao-dien-mt5",
+     "title": "Làm quen giao diện MT5",
+     "chapter": "Tài khoản & MT5",
+     "tag": "Tài khoản & MT5",
+     "summary": "Các mục của MT5 trên điện thoại và các vùng trên máy tính, thêm mã, mở biểu đồ, vẽ đường và đọc các con số tài khoản.",
+     "meta": "3 câu hỏi",
+     "questions": 3
+    },
+    {
+     "id": "fb7c47ec-2874-5982-91ed-872a59144ad6",
+     "n": 11,
+     "slug": "lenh-buy-sell-dau-tien-tren-demo",
+     "title": "Lệnh Buy/Sell đầu tiên (trên Demo)",
+     "chapter": "Tài khoản & MT5",
+     "tag": "Tài khoản & MT5",
+     "summary": "Đặt lệnh Buy và Sell 0,01 lot có SL, TP trên Demo; sửa, đóng lệnh; đặt và hủy lệnh chờ; xem lại History.",
+     "meta": "3 câu hỏi",
+     "questions": 3
+    },
+    {
+     "id": "70a068b2-84c3-55c6-a441-f60b7ff206f0",
+     "n": 12,
+     "slug": "pip-lot-don-bay-va-ky-quy",
+     "title": "Pip, lot, đòn bẩy và ký quỹ",
+     "chapter": "Rủi ro",
+     "tag": "Rủi ro",
+     "summary": "Tính giá trị pip, khối lượng lot, ký quỹ; hiểu đòn bẩy, margin call và stop out 0% của Exness.",
+     "meta": "3 câu hỏi",
+     "questions": 3
+    },
+    {
+     "id": "f592d520-57cc-50ea-b786-ce1ee025cd1e",
+     "n": 13,
+     "slug": "quan-ly-von",
+     "title": "Quản lý vốn",
+     "chapter": "Rủi ro",
+     "tag": "Rủi ro",
+     "summary": "Vì sao chỉ rủi ro 1–2% mỗi lệnh (nguồn và mô phỏng), cách tính lot từ Stop Loss, R:R và giới hạn lỗ.",
+     "meta": "3 câu hỏi",
+     "questions": 3
+    },
+    {
+     "id": "a87fc009-61a9-547e-929b-fcb9dcbda7a5",
+     "n": 14,
+     "slug": "doc-bieu-do-va-cau-truc-gia",
+     "title": "Đọc biểu đồ và cấu trúc giá",
+     "chapter": "Phân tích",
+     "tag": "Phân tích",
+     "summary": "Nến Nhật, phối hợp khung thời gian, xu hướng tăng, giảm, đi ngang và vùng hỗ trợ, kháng cự.",
+     "meta": "3 câu hỏi",
+     "questions": 3
+    },
+    {
+     "id": "1cbc3503-af9e-516f-bf33-bf7fd34ad3f5",
+     "n": 15,
+     "slug": "chi-bao-co-ban",
+     "title": "Chỉ báo cơ bản",
+     "chapter": "Phân tích",
+     "tag": "Phân tích",
+     "summary": "Thêm MA, RSI, MACD vào MT5, cách đọc từng chỉ báo và giới hạn của chúng.",
+     "meta": "3 câu hỏi",
+     "questions": 3
+    },
+    {
+     "id": "b917f524-14f6-521b-bb4c-f30dfa71c784",
+     "n": 16,
+     "slug": "lai-suat-va-tin-kinh-te",
+     "title": "Lãi suất và tin kinh tế",
+     "chapter": "Phân tích",
+     "tag": "Phân tích",
+     "summary": "Chuỗi phản ứng khi ra tin, lịch họp Fed và ECB, tính chất của CPI, NFP, PCE… và cách đọc lịch kinh tế.",
+     "meta": "3 câu hỏi",
+     "questions": 3
+    },
+    {
+     "id": "6c5b3532-6657-528a-8faf-86e51d32e365",
+     "n": 17,
+     "slug": "phong-cach-va-ke-hoach-giao-dich",
+     "title": "Phong cách và kế hoạch giao dịch",
+     "chapter": "Chiến lược",
+     "tag": "Chiến lược",
+     "summary": "Chọn scalping, day trading hay swing theo thời gian của bạn; viết quy tắc cụ thể và kế hoạch một trang.",
+     "meta": "3 câu hỏi",
+     "questions": 3
+    },
+    {
+     "id": "5da7cc30-0715-5ac2-ad17-ee8f3b25f278",
+     "n": 18,
+     "slug": "backtest-va-tai-khoan-mo-phong",
+     "title": "Backtest và tài khoản mô phỏng",
+     "chapter": "Chiến lược",
+     "tag": "Chiến lược",
+     "summary": "Backtest thủ công trên MT5, lộ trình 30 ngày trên Demo và tiêu chí cân nhắc chuyển sang tiền thật.",
+     "meta": "3 câu hỏi",
+     "questions": 3
+    },
+    {
+     "id": "757f4f85-64c3-5ba0-a0d8-0bc348e07762",
+     "n": 19,
+     "slug": "tam-ly-va-nhat-ky-giao-dich",
+     "title": "Tâm lý và nhật ký giao dịch",
+     "chapter": "Chiến lược",
+     "tag": "Chiến lược",
+     "summary": "Nhận biết FOMO, gỡ lỗ, giao dịch quá nhiều, gồng lỗ; mẫu nhật ký và cách đánh giá lại hằng tuần.",
+     "meta": "3 câu hỏi",
+     "questions": 3
+    },
+    {
+     "id": "7e4218b4-2bee-5550-ac86-d02ebd7af3e2",
+     "n": 20,
+     "slug": "loi-nguoi-moi-hay-mac-va-cau-hoi-thuong-gap",
+     "title": "Lỗi người mới hay mắc và câu hỏi thường gặp",
+     "chapter": "Ôn tập",
+     "tag": "Ôn tập",
+     "summary": "Ôn lại cả lộ trình qua 10 lỗi phổ biến nhất của người mới và các câu hỏi thường gặp.",
+     "meta": "3 câu hỏi",
+     "questions": 3
+    }
+   ]
+  },
+  {
+   "id": "6ab09e99-1860-4d49-8677-76c032c3ebb2",
+   "slug": "lo-trinh-cfd-trung-cap",
+   "kind": "article",
+   "title": "Lộ trình CFD trung cấp",
+   "desc": "26 bài theo 3 giai đoạn: Rare SnR, Secret of 411 phần 1 và Secret of 411 phần 2. Có ví dụ biểu đồ và câu hỏi tự kiểm tra trong mỗi bài.",
+   "cover": "/assets/img/academy/cover-6ab09e99-1860-4d49-8677-76c032c3ebb2.webp",
+   "chapters": [
+    "Giai đoạn 1 · Rare SnR",
+    "Giai đoạn 2 · Secret of 411 · Phần 1",
+    "Giai đoạn 3 · Secret of 411 · Phần 2"
+   ],
+   "lessons": [
+    {
+     "id": "cdd6827c-5610-4852-8b47-4b46c2913457",
+     "n": 1,
+     "slug": "snr-co-ban",
+     "title": "SnR cơ bản",
+     "chapter": "Giai đoạn 1 · Rare SnR",
+     "tag": "Rare SnR",
+     "summary": "Hiểu hỗ trợ, kháng cự và kẻ mức SnR từ giá đóng nến 1 sang giá mở nến 2.",
+     "meta": "5 phút",
+     "questions": 3
+    },
+    {
+     "id": "a15e1a9b-f861-4152-8717-14d6929ec12b",
+     "n": 2,
+     "slug": "ba-loai-snr",
+     "title": "Ba loại SnR",
+     "chapter": "Giai đoạn 1 · Rare SnR",
+     "tag": "Rare SnR",
+     "summary": "Nhận diện Classic SnR, Gap SnR và Doji SnR trên biểu đồ nến.",
+     "meta": "5 phút",
+     "questions": 3
+    },
+    {
+     "id": "950ac51e-c0a4-419c-81c8-ef307fbb42c4",
+     "n": 3,
+     "slug": "dao-vai-snr-sbr-va-rbs",
+     "title": "Đảo vai SnR: SBR và RBS",
+     "chapter": "Giai đoạn 1 · Rare SnR",
+     "tag": "Rare SnR",
+     "summary": "Hiểu SBR, RBS và vì sao mức Fresh dùng được ngay từ lần chạm đầu tiên.",
+     "meta": "5 phút",
+     "questions": 3
+    },
+    {
+     "id": "7dff1e0c-3d5c-4388-824d-707641cb6e23",
+     "n": 4,
+     "slug": "khi-gia-pha-hoac-giu-snr",
+     "title": "Khi giá phá hoặc giữ SnR",
+     "chapter": "Giai đoạn 1 · Rare SnR",
+     "tag": "Rare SnR",
+     "summary": "Phân biệt kịch bản phá vỡ (flip) và kịch bản giữ mức (reversal).",
+     "meta": "5 phút",
+     "questions": 3
+    },
+    {
+     "id": "eae6b507-8f36-4ac9-8eef-86c708e11f17",
+     "n": 5,
+     "slug": "flip-the-snr-va-flipzone",
+     "title": "Flip the SnR và Flipzone",
+     "chapter": "Giai đoạn 1 · Rare SnR",
+     "tag": "Rare SnR",
+     "summary": "Hiểu Flipzone và cách hai nến động lực đối lập tạo ra vùng đảo vai.",
+     "meta": "5 phút",
+     "questions": 3
+    },
+    {
+     "id": "0a1da2bf-326c-46c8-8002-4819458d238b",
+     "n": 6,
+     "slug": "gap-snr-tu-htf-xuong-ltf",
+     "title": "Gap SnR từ HTF xuống LTF",
+     "chapter": "Giai đoạn 1 · Rare SnR",
+     "tag": "Rare SnR",
+     "summary": "Chuyển Gap SnR từ khung lớn xuống khung nhỏ, đánh dấu UL, LL và điểm vào.",
+     "meta": "5 phút",
+     "questions": 3
+    },
+    {
+     "id": "49b0c906-a422-4c2a-8b7a-9fdf27ad58da",
+     "n": 7,
+     "slug": "doji-snr-va-tinh-chinh-1h",
+     "title": "Doji SnR và tinh chỉnh 1H",
+     "chapter": "Giai đoạn 1 · Rare SnR",
+     "tag": "Rare SnR",
+     "summary": "Nhận diện Doji SnR và dùng nó để tìm điểm vào ở khung 1H.",
+     "meta": "5 phút",
+     "questions": 3
+    },
+    {
+     "id": "d4594c25-bf9c-43de-8c89-8138b0fb908a",
+     "n": 8,
+     "slug": "hidden-gap-va-internal-gap",
+     "title": "Hidden Gap và Internal Gap",
+     "chapter": "Giai đoạn 1 · Rare SnR",
+     "tag": "Rare SnR",
+     "summary": "Tinh chỉnh nến động lực xuống khung nhỏ để tìm Internal Gap.",
+     "meta": "5 phút",
+     "questions": 3
+    },
+    {
+     "id": "8e2eb857-0150-4ee8-871f-b16f2898b18f",
+     "n": 9,
+     "slug": "cau-chuyen-da-khung-thoi-gian",
+     "title": "Câu chuyện đa khung thời gian",
+     "chapter": "Giai đoạn 1 · Rare SnR",
+     "tag": "Rare SnR",
+     "summary": "Ghép Gap SnR, nến đảo vai và Flipzone thành một câu chuyện đa khung.",
+     "meta": "5 phút",
+     "questions": 3
+    },
+    {
+     "id": "cb37ede6-8bda-4f27-88f8-69eda56e3ca8",
+     "n": 10,
+     "slug": "scalping-r-r-va-moi-thi-truong",
+     "title": "Scalping, R:R và mọi thị trường",
+     "chapter": "Giai đoạn 1 · Rare SnR",
+     "tag": "Rare SnR",
+     "summary": "Áp dụng Flipped SnR để scalping, đọc tỷ lệ R:R và luyện tập bằng backtest.",
+     "meta": "5 phút",
+     "questions": 3
+    },
+    {
+     "id": "28af53e4-2018-49f2-8234-861909ec9b7c",
+     "n": 11,
+     "slug": "breakout-pullback-entry",
+     "title": "Breakout, Pullback, Entry",
+     "chapter": "Giai đoạn 2 · Secret of 411 · Phần 1",
+     "tag": "Secret of 411 · Phần 1",
+     "summary": "Ghi nhớ quy trình Breakout → Pullback → Entry và tiêu chuẩn phá đủ 2 điểm.",
+     "meta": "5 phút",
+     "questions": 3
+    },
+    {
+     "id": "4bd5126a-1d53-4de5-829d-5a5087c955b5",
+     "n": 12,
+     "slug": "vung-fresh-va-non-fresh",
+     "title": "Vùng Fresh và Non-Fresh",
+     "chapter": "Giai đoạn 2 · Secret of 411 · Phần 1",
+     "tag": "Secret of 411 · Phần 1",
+     "summary": "Phân biệt vùng Fresh và Non-Fresh để không vào lệnh ở vùng đã dùng.",
+     "meta": "5 phút",
+     "questions": 3
+    },
+    {
+     "id": "e580325d-c612-4bdb-89b1-94d02dabebc1",
+     "n": 13,
+     "slug": "muc-gia-quan-trong-isl-va-hsl",
+     "title": "Mức giá quan trọng: ISL và HSL",
+     "chapter": "Giai đoạn 2 · Secret of 411 · Phần 1",
+     "tag": "Secret of 411 · Phần 1",
+     "summary": "Xác định ISL, HSL và hiểu vì sao vùng SnR phụ thuộc vào hai mức này.",
+     "meta": "5 phút",
+     "questions": 3
+    },
+    {
+     "id": "a4b71653-8277-420b-8086-17c7dcf7f96a",
+     "n": 14,
+     "slug": "engulfing-co-ban-va-cach-danh-dau-vung",
+     "title": "Engulfing cơ bản và cách đánh dấu vùng",
+     "chapter": "Giai đoạn 2 · Secret of 411 · Phần 1",
+     "tag": "Secret of 411 · Phần 1",
+     "summary": "Chọn đúng cây nến để đánh dấu vùng Engulfing, quên màu nến đi.",
+     "meta": "5 phút",
+     "questions": 3
+    },
+    {
+     "id": "921871cc-0bec-45c6-8964-633a2b0c4ebf",
+     "n": 15,
+     "slug": "nam-loai-engulfing",
+     "title": "Năm loại Engulfing",
+     "chapter": "Giai đoạn 2 · Secret of 411 · Phần 1",
+     "tag": "Secret of 411 · Phần 1",
+     "summary": "Nhận diện 5 loại Engulfing tác giả dùng hằng ngày, loại nào cũng phải có ISL và HSL.",
+     "meta": "5 phút",
+     "questions": 3
+    },
+    {
+     "id": "2c967252-bb79-4583-8db9-eb6f44d82ffa",
+     "n": 16,
+     "slug": "hanh-dong-gia-dao-chieu-va-tiep-dien",
+     "title": "Hành động giá: đảo chiều và tiếp diễn",
+     "chapter": "Giai đoạn 2 · Secret of 411 · Phần 1",
+     "tag": "Secret of 411 · Phần 1",
+     "summary": "Đọc thị trường đang sideway, tiếp diễn hay đảo chiều.",
+     "meta": "5 phút",
+     "questions": 3
+    },
+    {
+     "id": "6539e11a-9f3c-4af8-8d21-2ac09ac529a7",
+     "n": 17,
+     "slug": "da-khung-thoi-gian-mtf",
+     "title": "Đa khung thời gian (MTF)",
+     "chapter": "Giai đoạn 2 · Secret of 411 · Phần 1",
+     "tag": "Secret of 411 · Phần 1",
+     "summary": "Dùng đa khung thời gian để xác nhận breakout và chọn khung theo phong cách giao dịch.",
+     "meta": "5 phút",
+     "questions": 3
+    },
+    {
+     "id": "8170983d-4600-47a3-84ef-5a8b2a4af91f",
+     "n": 18,
+     "slug": "vung-can-chot-loi-va-cat-lo-theo-khung",
+     "title": "Vùng cản, chốt lời và cắt lỗ theo khung",
+     "chapter": "Giai đoạn 2 · Secret of 411 · Phần 1",
+     "tag": "Secret of 411 · Phần 1",
+     "summary": "Đặt chốt lời và cắt lỗ theo bảng khung thời gian của 411.",
+     "meta": "5 phút",
+     "questions": 3
+    },
+    {
+     "id": "d9df5a55-a479-4812-8468-b18a59d47efa",
+     "n": 19,
+     "slug": "miss-deep-accurate",
+     "title": "Miss, Deep, Accurate",
+     "chapter": "Giai đoạn 2 · Secret of 411 · Phần 1",
+     "tag": "Secret of 411 · Phần 1",
+     "summary": "Biết cặp tiền của bạn thường hồi giá kiểu nào để đặt lệnh hợp lý.",
+     "meta": "5 phút",
+     "questions": 3
+    },
+    {
+     "id": "e501db62-b66a-4a95-8165-6bc336f262f9",
+     "n": 20,
+     "slug": "ke-trendline-dung-cach",
+     "title": "Kẻ Trendline đúng cách",
+     "chapter": "Giai đoạn 3 · Secret of 411 · Phần 2",
+     "tag": "Secret of 411 · Phần 2",
+     "summary": "Thiết lập công cụ và kẻ trendline bằng phương pháp Hooking.",
+     "meta": "5 phút",
+     "questions": 3
+    },
+    {
+     "id": "c558a900-be99-4826-8a62-e3faf9ce9e6c",
+     "n": 21,
+     "slug": "hop-luu-va-goc-trendline",
+     "title": "Hợp lưu và góc Trendline",
+     "chapter": "Giai đoạn 3 · Secret of 411 · Phần 2",
+     "tag": "Secret of 411 · Phần 2",
+     "summary": "Kết hợp SnR với trendline và nhận biết hai kiểu góc của đường.",
+     "meta": "5 phút",
+     "questions": 3
+    },
+    {
+     "id": "176cc4c5-882c-4eb1-84a4-08ee3064beb4",
+     "n": 22,
+     "slug": "trendline-loai-1-2-va-3",
+     "title": "Trendline loại 1, 2 và 3",
+     "chapter": "Giai đoạn 3 · Secret of 411 · Phần 2",
+     "tag": "Secret of 411 · Phần 2",
+     "summary": "Nhận diện ba loại trendline đầu tiên và điểm vào của từng loại.",
+     "meta": "5 phút",
+     "questions": 3
+    },
+    {
+     "id": "289ad9a8-7760-4fa0-8492-ae0cb2481433",
+     "n": 23,
+     "slug": "trendline-qm-666-va-xr",
+     "title": "Trendline QM, 666 và XR",
+     "chapter": "Giai đoạn 3 · Secret of 411 · Phần 2",
+     "tag": "Secret of 411 · Phần 2",
+     "summary": "Nhận diện trendline QM, 666 và cấu trúc XR.",
+     "meta": "5 phút",
+     "questions": 3
+    },
+    {
+     "id": "f905517b-c8cf-4492-89c6-bde7be7629a9",
+     "n": 24,
+     "slug": "xr-boom-point",
+     "title": "XR Boom Point",
+     "chapter": "Giai đoạn 3 · Secret of 411 · Phần 2",
+     "tag": "Secret of 411 · Phần 2",
+     "summary": "Ghép hai trendline để tìm Boom Point, bí quyết tác giả dùng hằng ngày.",
+     "meta": "5 phút",
+     "questions": 3
+    },
+    {
+     "id": "f51b2775-319e-4297-86cb-328439d3e8a1",
+     "n": 25,
+     "slug": "tam-ly-giao-dich",
+     "title": "Tâm lý giao dịch",
+     "chapter": "Giai đoạn 3 · Secret of 411 · Phần 2",
+     "tag": "Secret of 411 · Phần 2",
+     "summary": "Hiểu phần tâm lý và hệ thống, phần còn lại sau phân tích kỹ thuật.",
+     "meta": "5 phút",
+     "questions": 3
+    },
+    {
+     "id": "0388a905-54aa-442d-8a2f-014732a9edbc",
+     "n": 26,
+     "slug": "kiem-soat-cam-xuc",
+     "title": "Kiểm soát cảm xúc",
+     "chapter": "Giai đoạn 3 · Secret of 411 · Phần 2",
+     "tag": "Secret of 411 · Phần 2",
+     "summary": "Làm mới bản thân để giữ bình tĩnh, nguồn sức mạnh của trader.",
+     "meta": "5 phút",
+     "questions": 3
+    }
+   ]
+  },
+  {
+   "id": "63e2fa1a-5797-54e5-b20f-742336fb82aa",
+   "slug": "cac-vung-tim-entry-sell-trong-xu-huong-giam",
+   "kind": "gallery",
+   "title": "Các vùng tìm entry sell trong xu hướng giảm",
+   "desc": "Phân biệt vùng giá và tín hiệu xác nhận trong xu hướng giảm; tìm hiểu Price Action, SMC/ICT, công cụ kỹ thuật và quy trình hợp lưu qua 9 hình minh họa tương tác.",
+   "cover": "/assets/img/academy/cover-63e2fa1a-5797-54e5-b20f-742336fb82aa.webp",
+   "chapters": [
+    "Vùng giá và xác nhận entry Sell"
+   ],
+   "lessons": [
+    {
+     "id": "b2172e95-f931-528d-9b28-02af7af01296",
+     "n": 1,
+     "slug": "cac-vung-tim-entry-sell-trong-xu-huong-giam",
+     "title": "Các vùng tìm entry sell trong xu hướng giảm",
+     "chapter": "Vùng giá và xác nhận entry Sell",
+     "tag": "Price Action & SMC",
+     "summary": "Phân biệt vùng giá và tín hiệu xác nhận trong xu hướng giảm; tìm hiểu Price Action, SMC/ICT, công cụ kỹ thuật và quy trình hợp lưu qua 9 hình minh họa tương tác.",
+     "meta": "25 phút",
+     "questions": 0
+    }
+   ]
+  }
+ ]
+}

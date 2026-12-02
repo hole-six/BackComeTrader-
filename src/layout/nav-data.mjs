@@ -1392,9 +1392,11 @@ const A = 'stroke="var(--color-accent)"';
 const AF = 'fill="color-mix(in srgb, var(--color-accent) 22%, transparent)"';
 export const ICON_CHART = `<svg viewBox="0 0 24 24" width="22" height="22"><path d="M4.5 4h15A1.5 1.5 0 0 1 21 5.5v13a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 18.5v-13A1.5 1.5 0 0 1 4.5 4Z" ${S} stroke="currentColor"></path><path d="M6.5 15.5 10 11.5l3 2.5 4.5-5.5" ${S} ${A}></path><circle cx="17.5" cy="8.5" r="1.4" ${AF} ${A} stroke-width="1.6"></circle></svg>`;
 export const ICON_LIBRARY = `<svg viewBox="0 0 24 24" width="22" height="22"><path d="M12 6.5C10.3 5.2 7.9 4.5 4 4.5v13c3.9 0 6.3.7 8 2 1.7-1.3 4.1-2 8-2v-13c-3.9 0-6.3.7-8 2Z" ${S} stroke="currentColor"></path><path d="M12 6.5c1.7-1.3 4.1-2 8-2v13c-3.9 0-6.3.7-8 2v-13Z" ${AF} ${S} ${A}></path></svg>`;
+// Học viện (Academy): free CFD courses inside the signed-in app (src/pages/app/hoc-vien.mjs); logged-out visitors get the app login.
+export const ICON_ACADEMY = `<svg viewBox="0 0 24 24" width="22" height="22"><path d="m2.5 9 9.5-4.5L21.5 9 12 13.5z" ${S} stroke="currentColor"></path><path d="M6.5 11v5c1.6 1.6 3.4 2.4 5.5 2.4s3.9-.8 5.5-2.4v-5" ${AF} ${S} ${A}></path><path d="M21.5 9v5.5" ${S} ${A}></path></svg>`;
 const EXTRA_TOOLS = {
-  vi: [{ kind: 'mi', href: '/vi/tools/chart', icon: ICON_CHART, title: 'Biểu Đồ Giao Dịch', isNew: true }, { kind: 'mi', href: '/vi/library', icon: ICON_LIBRARY, title: 'Thư Viện', isNew: true }],
-  en: [{ kind: 'mi', href: '/en/tools/chart', icon: ICON_CHART, title: 'Trading Chart', isNew: true }, { kind: 'mi', href: '/en/library', icon: ICON_LIBRARY, title: 'Library', isNew: true }],
+  vi: [{ kind: 'mi', href: '/vi/tools/chart', icon: ICON_CHART, title: 'Biểu Đồ Giao Dịch', isNew: true }, { kind: 'mi', href: '/vi/library', icon: ICON_LIBRARY, title: 'Thư Viện', isNew: true }, { kind: 'mi', href: '/vi/app/hoc-vien', icon: ICON_ACADEMY, title: 'Học Viện', isNew: true }],
+  en: [{ kind: 'mi', href: '/en/tools/chart', icon: ICON_CHART, title: 'Trading Chart', isNew: true }, { kind: 'mi', href: '/en/library', icon: ICON_LIBRARY, title: 'Library', isNew: true }, { kind: 'mi', href: '/app/hoc-vien', icon: ICON_ACADEMY, title: 'Academy', isNew: true }],
 };
 for (const lang of ['vi', 'en']) {
   const toolsBar = NAV[lang].bar.find((b) => b.items && b.items.some((i) => /\/tools\//.test(i.href || '')));

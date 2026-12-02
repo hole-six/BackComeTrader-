@@ -202,6 +202,19 @@
   relay under the same ids. Gaps: XAUUSD/XAGUSD spot stay on Hyperliquid (Yahoo has no spot metals); cocoa (FUT:CC) has
   daily bars only; Yahoo keeps 1-minute bars for 30 days and 5–30-minute bars for 60 days.
 
+- **Academy / Học viện (owner, 2026-12-02):** the owner's three free CFD courses (captured from their own
+  lab.tradingmientrung.com/app/hoc-tap; owner confirmed the rights) live inside the signed-in app at /vi/app/hoc-vien
+  (EN /app/hoc-vien, same Vietnamese content with English chrome and a "This course is in Vietnamese" notice), noindex
+  like all of /app; logged-out visitors get the app's login redirect. Content is committed data (src/data/academy/*.json)
+  made once by scripts/academy/build-data.mjs: sanitised to semantic HTML, old brand -> BackComTrader, no link to the old
+  site, the old site's Exness signup line -> our /{lang}/go/exness, watermark/app chrome dropped. The capture (raw/) stays
+  gitignored. The lesson images carried a baked-in "Tradingmientrung / lab.tradingmientrung.com" watermark: removed by
+  scripts/academy/dewatermark.cjs (alpha-blend inversion of the measured stamp + fill pass; the two dark text cards are
+  redrawn); a few narrow images keep faint fragments, clean originals from the owner's CMS would replace them. Course 1
+  "Kiểm tra nhanh" had no answer key in the capture: the key was written from each lesson's own text and "Tự kiểm tra"
+  answers (C1_KEYS in build-data.mjs). Progress (completed lessons, quiz answers) is localStorage only, per user id
+  ("bct_academy_v1:<id>"); no server change. The sidebar "Học Viện" item now points here (the older demo /app/academy
+  pages are still built but no longer linked); the public Tools menu, drawer and footer link to it.
 ## Deferred
 - **Domain and deployment:** the user will buy the domain and set up hosting later. Do not deploy yet.
 - **Subdomain for the AI comparison hub:** the name is still open (candidates: compare., ai., hoi.). Content is built

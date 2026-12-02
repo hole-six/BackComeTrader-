@@ -109,7 +109,7 @@ function langSwitcher(lang, alternates, url) {
 // Muse 3D gold icons for the mega-menu feature tiles (docs/brand/muse/MAPPING.md); items without a match keep their SVG glyph.
 const MUSE_NAV = [[/\/exchange$/, 'crypto'], [/\/broker$/, 'forex'], [/\/vip$/, 'vip'], [/\/bonus$/, 'promo'], [/\/copy-trading$/, 'copy-trade'], [/\/lamboea$/, 'ea-bot'],
   [/kiem-tra-tai-khoan$/, 'account-check'], [/gio-giao-dich-forex$/, 'market-hours'], [/position-size-calculator$/, 'position-size'], [/economic-calendar$/, 'economic-calendar'],
-  [/candlestick-patterns$/, 'candlestick'], [/chi-so-so-hai-tham-lam$/, 'fear-greed'], [/so-sanh-hoan-phi-cac-san$/, 'compare'], [/\/tools\/chart$/, 'chart-tool'], [/\/library$/, 'library'],
+  [/candlestick-patterns$/, 'candlestick'], [/chi-so-so-hai-tham-lam$/, 'fear-greed'], [/so-sanh-hoan-phi-cac-san$/, 'compare'], [/\/tools\/chart$/, 'chart-tool'], [/\/library$/, 'library'], [/\/app\/hoc-vien$/, 'academy'],
   [/\/contact-us$/, 'contact'], [/\/partner$/, 'partner']];
 const MUSE_NAV_MG = [[/^Check /, 'account-check'], [/App\b/, 'app']]; // 'mg' groups have no href: match on the title
 const navIcon = (i) => {
@@ -147,7 +147,7 @@ function drawerNav(n, lang, url, v3 = false, alternates = {}) {
     if (s.type === 'link') return `<li><a href="${esc(s.href)}" class="bc-sub-link bc-dr-item"${cur(s.href, url)}>${t(s.label)}</a></li>`;
     const items = s.items.map((i) => {
       if (i.kind === 'group') return `<li><div class="bc-dr-group"><p class="bc-dr-group-t">${t(i.title)}</p><p class="bc-dr-group-d">${t(i.desc)}</p><ul class="bc-dr-chips">${i.chips.map((c) => `<li><a class="bc-dr-chip" href="${esc(c.href)}"${relAttr(c)}>${t(c.label)}</a></li>`).join('')}</ul></div></li>`;
-      const isNew = /\/(tools\/chart|library)$/.test(i.href || '');
+      const isNew = /\/(tools\/chart|library|app\/hoc-vien)$/.test(i.href || '');
       return `<li><a href="${esc(i.href)}" class="bc-sub-link bc-dr-link"${relAttr(i)}${cur(i.href, url)}><span class="bc-dr-link-t">${t(i.title)}${badge(i.badge || (isNew ? STR[lang].newBadge : ''))}</span>${i.desc ? `<span class="bc-dr-link-d">${t(i.desc)}</span>` : ''}</a></li>`;
     }).join('');
     return `<li><details data-bcnav class="bc-sec"><summary class="bc-sub-link bc-dr-item">${t(s.label)}${CHEV}</summary><ul class="bc-dr-sub">${items}</ul></details></li>`;

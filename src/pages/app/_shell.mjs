@@ -583,7 +583,7 @@ export const NAV_GROUPS = [
     { key: 'referral', label: 'dashboard/navigation:referral', href: '/referral', icon: 'users' },
   ] },
   { key: 'learn', label: 'app:sec_learn', items: [
-    { key: 'academy', label: 'dashboard/navigation:academy', href: '/academy', icon: 'academy', prefix: true },
+    { key: 'academy', label: 'dashboard/navigation:academy', href: '/hoc-vien', icon: 'academy', prefix: true, match: ['/academy'] }, // Học viện (src/pages/app/hoc-vien.mjs)
     { key: 'tools', label: 'dashboard/navigation:tools', href: '/tools', icon: 'tools', prefix: true },
   ] },
   { key: 'account', label: 'app:sec_account', items: [
@@ -612,7 +612,7 @@ export const BOTTOM = [
   { label: 'app:bn_rewards', href: '/rewards/tasks', icon: 'gift', match: ['/rewards/tasks', '/rewards/shop'], badge: true },
 ];
 // Active rule: exact match, the item's own match list (detail pages, connect flow), or a prefix for sections with sub-pages.
-const PREFIX_ACTIVE = new Set(['/settings', '/docs', '/tools', '/academy', '/support']);
+const PREFIX_ACTIVE = new Set(['/settings', '/docs', '/tools', '/academy', '/hoc-vien', '/support']);
 export const isActive = (path, href, match) => {
   const p = String(href).split('?')[0];
   if (path === p) return true;
