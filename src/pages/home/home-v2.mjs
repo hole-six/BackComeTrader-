@@ -4,6 +4,7 @@
 //  - small Muse 3D icons on the hero stat cards and the 3 step cards;
 //  - the "BackComTrader Hub" section (our own utilities: chart, library, tools, AI hub, calculator, fee comparison).
 import { esc, kindSupported } from './_shared.mjs';
+import { geoHubIndex } from '../../config/geo-hub.mjs';
 
 export default async () => [];
 
@@ -48,7 +49,7 @@ const HUB = {
       { icon: 'bc-ic-calculator', title: 'Công Cụ Trader', desc: 'Khối lượng vào lệnh, giờ giao dịch, lịch kinh tế, mô hình nến.', href: '/vi/tools' },
       { icon: 'bc-ic-compare', title: 'So Sánh Hoàn Phí', desc: 'Đặt mức hoàn của các sàn cạnh nhau để chọn sàn phù hợp.', href: '/vi/so-sanh-hoan-phi-cac-san' },
       { icon: 'bc-ic-lots', title: 'Máy Tính Hoàn Phí', desc: 'Kéo số lot để xem khoản hoàn mỗi tháng và mỗi năm.', href: '#bc-calc' },
-      { icon: 'bc-ic-transparency', title: 'Trung Tâm Dữ Liệu AI', desc: 'Hỏi đáp và so sánh sàn từ dữ liệu có nguồn và ngày kiểm tra.', href: '/ai/' },
+      { icon: 'bc-ic-transparency', title: 'So sánh sàn Forex', desc: 'Hỏi đáp và so sánh sàn từ dữ liệu có nguồn và ngày kiểm tra.', href: geoHubIndex('vi') },
     ],
   },
   en: {
@@ -62,7 +63,7 @@ const HUB = {
       { icon: 'bc-ic-calculator', title: 'Trader Tools', desc: 'Position size, market hours, economic calendar, candlestick patterns.', href: '/en/tools' },
       { icon: 'bc-ic-compare', title: 'Rebate Comparison', desc: 'Broker rebates side by side, so you can pick the right one.', href: '/en/so-sanh-hoan-phi-cac-san' },
       { icon: 'bc-ic-lots', title: 'Rebate Calculator', desc: 'Drag your lots to see the rebate per month and per year.', href: '#bc-calc' },
-      { icon: 'bc-ic-transparency', title: 'AI Data Hub', desc: 'Broker Q&A and comparisons built from sourced, dated facts.', href: '/ai/' },
+      { icon: 'bc-ic-transparency', title: 'Forex Broker Comparisons', desc: 'Broker Q&A and comparisons built from sourced, dated facts.', href: geoHubIndex('en') },
     ],
   },
 };

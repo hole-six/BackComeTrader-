@@ -16,10 +16,12 @@ import { readFileSync, readdirSync, statSync, existsSync } from 'node:fs';
 import { dirname, join, posix } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { SUPPORTED, VENUES, HIDDEN, isHiddenPath } from '../../src/config/brokers.mjs';
+import { GEO_HUB_ORIGIN } from '../../src/config/geo-hub.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const ENT_DIR = join(ROOT, 'src/data/geo/entities');
 const AI = join(ROOT, 'ai');
+const HUB_BASE = (process.env.GEO_HUB_BASE || GEO_HUB_ORIGIN).replace(/\/+$/, '');
 const VI_CRYPTO = process.env.GEO_VI_CRYPTO === '1';
 // Was 10,000 with 19 venues. The owner's supported-brokers decision (docs/DECISIONS.md "Supported brokers", 2026-12-02)
 // leaves 3 broker entities + the rebate platforms, about 7,000 records; the floor guards against a broken run, not a target.
@@ -139,10 +141,25 @@ for (const q of QA) {
 function walk(dir) { return existsSync(dir) ? readdirSync(dir).flatMap((n) => { const p = join(dir, n); return statSync(p).isDirectory() ? walk(p) : [p]; }) : []; }
 const rel = (p) => p.slice(AI.length + 1).replace(/\\/g, '/');
 let htmlFiles = 0, mdFiles = 0, linksChecked = 0;
+const canonicalUrls = new Set();
+const descriptionsByText = new Map();
 for (const f of walk(join(AI, 'html')).filter((p) => p.endsWith('.html'))) {
   htmlFiles++;
   const s = readFileSync(f, 'utf8'), r = rel(f);
-  if (!/<link rel="canonical" href="https?:\/\//.test(s)) err(`${r}: no canonical`);
+  const url = `${HUB_BASE}/${r}`;
+  const canonical = s.match(/<link rel="canonical" href="([^"]+)"/)?.[1];
+  if (canonical !== url) err(`${r}: expected canonical ${url}, found ${canonical}`);
+  if (r !== 'html/index.html') canonicalUrls.add(url);
+  const descriptions = [...s.matchAll(/<meta name="description" content="([^"]+)"/g)];
+  const description = descriptions[0]?.[1] ?? '';
+  const length = description.replace(/&(?:amp|quot|lt|gt);/g, 'x').length;
+  const minimum = /^html\/(?:(?:vi|en)\/)?index\.html$/.test(r) ? 80 : 50;
+  if (descriptions.length !== 1 || length < minimum || length > 160) err(`${r}: expected one meta description (${minimum}–160 characters), found ${length} characters`);
+  if (description) {
+    const previous = descriptionsByText.get(description);
+    if (previous) err(`${r}: meta description duplicates ${previous}`);
+    else descriptionsByText.set(description, r);
+  }
   if (!/hreflang="x-default"/.test(s)) err(`${r}: no hreflang x-default`);
   if (!/<main id="main">/.test(s)) err(`${r}: no <main id="main">`);
   for (const m of s.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) { try { JSON.parse(m[1]); } catch { err(`${r}: JSON-LD does not parse`); } }
@@ -153,6 +170,13 @@ for (const f of walk(join(AI, 'html')).filter((p) => p.endsWith('.html'))) {
     if (!existsSync(join(AI, posix.normalize(posix.join(posix.dirname(r), h))))) err(`${r}: broken link ${h}`);
   }
 }
+const sitemapFile = join(AI, 'sitemap.xml');
+if (existsSync(sitemapFile)) {
+  const locations = [...readFileSync(sitemapFile, 'utf8').matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
+  if (locations.length !== new Set(locations).size) err('sitemap.xml: duplicate URLs');
+  for (const location of locations) if (!canonicalUrls.delete(location)) err(`sitemap.xml: unexpected URL ${location}`);
+  for (const location of canonicalUrls) err(`sitemap.xml: missing URL ${location}`);
+} else err('missing ai/sitemap.xml');
 for (const f of walk(join(AI, 'md')).filter((p) => p.endsWith('.md')).concat([join(AI, 'index.md'), join(AI, 'llms.txt')])) {
   mdFiles++;
   const s = readFileSync(f, 'utf8'), r = rel(f);
