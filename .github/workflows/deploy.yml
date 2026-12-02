@@ -65,6 +65,8 @@ jobs:
           ! grep -rqIE 't\.me/(TM_Backcom|BackcomTradingClub|BackcomGlobal)' dist
           # owner WhatsApp contact (docs/DECISIONS.md)
           grep -rlI 'wa\.me/backcomio' dist | xargs -r sed -i 's#wa\.me/backcomio#wa.me/qr/7RCHRXO2AWDYB1#g'
+          # owner email (docs/DECISIONS.md)
+          grep -rlI 'support@backcom\.io' dist | xargs -r sed -i 's#support@backcom\.io#backcomtrader.vn@gmail.com#g'
           # owner Zalo / phone (docs/DECISIONS.md)
           grep -rlIE '0358360365|0358\.360\.365|\+84358360365' dist | xargs -r sed -i -E 's#\+84358360365#+84826016666#g; s#0358\.360\.365#0826.016.666#g; s#0358360365#0826016666#g'
 
