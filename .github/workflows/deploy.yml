@@ -109,7 +109,7 @@ jobs:
           chmod 600 ~/.ssh/deploy_key
           printf '%s\n' "$KNOWN_HOST" > ~/.ssh/known_hosts
           # shape diagnostics only (header/footer lines are not secret; the key body is never printed)
-          echo "key lines: $(wc -l < ~/.ssh/deploy_key), bytes: $(wc -c < ~/.ssh/deploy_key)"
+          echo "::notice::key lines=$(wc -l < ~/.ssh/deploy_key) bytes=$(wc -c < ~/.ssh/deploy_key) first=[$(head -1 ~/.ssh/deploy_key | cut -c1-36)] last=[$(tail -1 ~/.ssh/deploy_key | cut -c1-36)]"
           echo "first line: $(head -1 ~/.ssh/deploy_key | cut -c1-40)"
           echo "last line:  $(tail -1 ~/.ssh/deploy_key | cut -c1-40)"
           echo "key fingerprint (expected SHA256:Hu7d7OJ3...ZWI):"
