@@ -166,7 +166,7 @@ jobs:
           GEO_URL=https://compare.backcomtrader.vn
           geo_sitemap=$(curl -fsS --max-time 15 "$GEO_URL/sitemap.xml") || FAIL=1
           for lang in vi en; do
-            for guide in methodology forex-rebate-providers exness-rebates xm-rebates vantage-rebates; do
+            for guide in methodology forex-rebate-providers exness-rebates xm-rebates vantage-rebates backcomtrader-official change-ib-existing-account rebate-not-received; do
               url="$GEO_URL/html/$lang/guides/$guide.html"
               grep -Fq "<loc>$url</loc>" <<< "$geo_sitemap" || FAIL=1
               page=$(curl -fsS --max-time 15 "$url") || FAIL=1

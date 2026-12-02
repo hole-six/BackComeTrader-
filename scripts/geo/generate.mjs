@@ -17,6 +17,7 @@ import { BRAND as SITE_BRAND, brandText } from '../../src/config/brand.mjs';
 import { isSupported, isHiddenPath, SUPPORTED } from '../../src/config/brokers.mjs';
 import { comparisonId, GEO_HUB_ORIGIN } from '../../src/config/geo-hub.mjs';
 import { BROKER_GUIDES } from './broker-guides.mjs';
+import { REBATE_HELP_GUIDES } from './rebate-help-guides.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const ENT_DIR = join(ROOT, 'src/data/geo/entities');
@@ -1525,6 +1526,9 @@ const GUIDES = {
   ...Object.fromEntries(Object.entries(BROKER_GUIDES).map(([broker, content]) => [
     `${broker}-rebates`, { vi: content.vi.title, en: content.en.title },
   ])),
+  ...Object.fromEntries(Object.entries(REBATE_HELP_GUIDES).map(([id, content]) => [
+    id, { vi: content.vi.title, en: content.en.title },
+  ])),
 };
 const COMPETITOR_REBATE_PAGES = {
   exness: 'https://www.cashbackforex.com/brokers/exness-rebates-498',
@@ -1555,14 +1559,29 @@ function brokerGuidePage(lang, broker) {
     { ul: [
       `[${L(lang, 'Xem bảng hoàn phí trên BackComTrader', 'See BackComTrader rebate rates')}](${ownUrl})`,
       lnk(GUIDES['forex-rebate-providers'][lang], 'guides', lang, 'forex-rebate-providers'),
-      lnk(GUIDES.methodology[lang], 'guides', lang, 'methodology'),
+      ...['change-ib-existing-account', 'rebate-not-received', 'methodology'].map((id) => lnk(GUIDES[id][lang], 'guides', lang, id)),
     ] },
     { notes, checkedLabel: UI.checked[lang], notesLabel: UI.sources[lang] },
   ];
   return { blocks, title, desc: description, jsonld: [{ '@type': 'WebPage', name: title, description, publisher: { '@type': 'Organization', '@id': `${BASE_MAIN}/#organization`, name: BRAND } }] };
 }
 
+function rebateHelpPage(lang, id) {
+  const { title, description, lead, sections, sources, related } = REBATE_HELP_GUIDES[id][lang];
+  const blocks = [
+    { h1: title },
+    { p: lead },
+    ...sections.flatMap(([heading, text]) => [{ h2: heading }, { p: text }]),
+    { h2: UI.sources[lang] },
+    { ul: sources.map(([label, url]) => `[${label}](${url.startsWith('/') ? BASE_MAIN + url : url})`) },
+    { h2: L(lang, 'Đọc tiếp', 'Related guides') },
+    { ul: related.map((guide) => lnk(GUIDES[guide][lang], 'guides', lang, guide)) },
+  ];
+  return { blocks, title, desc: description, jsonld: [{ '@type': 'WebPage', name: title, description, publisher: { '@type': 'Organization', '@id': `${BASE_MAIN}/#organization`, name: BRAND } }] };
+}
+
 function guidePage(lang, id) {
+  if (REBATE_HELP_GUIDES[id]) return rebateHelpPage(lang, id);
   const broker = id.endsWith('-rebates') ? id.slice(0, -'-rebates'.length) : '';
   if (broker) return brokerGuidePage(lang, broker);
   const title = GUIDES[id][lang];

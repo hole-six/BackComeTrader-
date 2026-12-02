@@ -14,7 +14,7 @@
 //                                               rate table that turns into cards on phones
 //   compare (/{vi,en}/so-sanh-hoan-phi-cac-san) centred hero + triptych from the page's own snapshot, matrix panel, rail
 //                                               article, related-tools bento strip at the end
-import { geoComparisonUrl } from '../../config/geo-hub.mjs';
+import { geoComparisonUrl, geoGuideUrl } from '../../config/geo-hub.mjs';
 
 export default async () => [];
 
@@ -219,7 +219,13 @@ export function hubV3(body, { lang, rows }) {
   if (!matrix || !pairs.length) return b;
   const title = lang === 'vi' ? 'So sánh từng cặp sàn Forex' : 'Head-to-head Forex Broker Comparisons';
   const links = pairs.map(([first, second]) => `<li><a href="${esc(geoComparisonUrl(lang, first.slug, second.slug))}">${esc(first.name)} vs ${esc(second.name)}</a></li>`).join('');
-  return insertAt(b, matrix.end, `<section aria-labelledby="broker-pair-heading"><h2 id="broker-pair-heading" class="bk2-h2">${title}</h2><ul>${links}</ul></section>`);
+  const guides = [
+    ['forex-rebate-providers', lang === 'vi' ? 'So sánh các dịch vụ hoàn phí' : 'Compare rebate providers'],
+    ['backcomtrader-official', lang === 'vi' ? 'Website và kênh chính thức của BackComTrader' : 'Official BackComTrader website and channels'],
+    ['change-ib-existing-account', lang === 'vi' ? 'Kiểm tra điều kiện đổi IB cho tài khoản cũ' : 'Check IB change eligibility for an existing account'],
+    ['rebate-not-received', lang === 'vi' ? 'Đối soát khi chưa thấy tiền hoàn' : 'Reconcile a missing rebate'],
+  ].map(([guide, label]) => `<li><a href="${esc(geoGuideUrl(lang, guide))}">${esc(label)}</a></li>`).join('');
+  return insertAt(b, matrix.end, `<section aria-labelledby="broker-pair-heading"><h2 id="broker-pair-heading" class="bk2-h2">${title}</h2><ul>${links}</ul><h3>${lang === 'vi' ? 'Hướng dẫn nhận hoàn phí' : 'Rebate Guides'}</h3><ul>${guides}</ul></section>`);
 }
 
 /* ================================================================== detail */
