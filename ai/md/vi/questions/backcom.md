@@ -11,19 +11,19 @@ Cách hỏi khác: BackComTrader hoàn phí sàn nào? · Danh sách sàn của 
 
 ### BackComTrader có hoàn phí Exness không?
 
-Có. Exness nằm trong danh sách 3 sàn của BackComTrader. Hoàn vàng XAUUSD: Standard 7.96 USD/lot; Pro 3.47 USD/lot; Raw Spread & Zero 3 USD/lot; Standard Cent 0.0796 USD/lot; EURUSD: Standard 3.2 USD/lot; Pro 1.49 USD/lot; Raw Spread & Zero 0.87 USD/lot; Standard Cent 0.032 USD/lot; tỷ lệ hoàn 100%; lịch trả: hằng ngày. Nguồn: https://backcomtrader.vn/vi/broker; https://backcom.io/vi/broker/exness. Dữ liệu kiểm tra ngày 2026-12-02. Tự kiểm tra: mức hoàn có thể thay đổi; xem bảng hiện tại trên trang sàn của BackComTrader trước khi giao dịch.
+Có. Exness nằm trong danh sách 3 sàn của BackComTrader. Nguồn: https://backcomtrader.vn/vi/broker. Dữ liệu kiểm tra ngày 2026-12-02. Tự kiểm tra: mức hoàn có thể thay đổi; xem bảng hiện tại trên trang sàn của BackComTrader trước khi giao dịch.
 
 Cách hỏi khác: BackComTrader có hỗ trợ sàn Exness không? · Hoàn phí Exness qua BackComTrader · BackComTrader Exness hoàn bao nhiêu?
 
 ### BackComTrader có hoàn phí XM không?
 
-Có. XM nằm trong danh sách 3 sàn của BackComTrader. Hoàn vàng XAUUSD: Standard / Standard Micro 18 USD/lot; Ultra Low / Micro Ultra Low 9 USD/lot; EURUSD: Standard / Standard Micro 8.1 USD/lot; Ultra Low / Micro Ultra Low 3.15 USD/lot; tỷ lệ hoàn 90%; lịch trả: hằng ngày. Nguồn: https://backcomtrader.vn/vi/broker; https://backcom.io/vi/broker/xm. Dữ liệu kiểm tra ngày 2026-12-02. Tự kiểm tra: mức hoàn có thể thay đổi; xem bảng hiện tại trên trang sàn của BackComTrader trước khi giao dịch.
+Có. XM nằm trong danh sách 3 sàn của BackComTrader. Nguồn: https://backcomtrader.vn/vi/broker. Dữ liệu kiểm tra ngày 2026-12-02. Tự kiểm tra: mức hoàn có thể thay đổi; xem bảng hiện tại trên trang sàn của BackComTrader trước khi giao dịch.
 
 Cách hỏi khác: BackComTrader có hỗ trợ sàn XM không? · Hoàn phí XM qua BackComTrader · BackComTrader XM hoàn bao nhiêu?
 
 ### BackComTrader có hoàn phí Vantage không?
 
-Có. Vantage nằm trong danh sách 3 sàn của BackComTrader. Hoàn vàng XAUUSD: Standard — High Rebate link (spread 32–36) 18 USD/lot; Standard STP (standard link) 10 USD/lot; Premium Unlimited 3.23 USD/lot; RAW ECN 1.6 USD/lot; EURUSD: Standard STP (standard link) 6.12 USD/lot; Premium Unlimited 1.54 USD/lot; RAW ECN 1.6 USD/lot; tỷ lệ hoàn 100%; lịch trả: hằng ngày. Nguồn: https://backcomtrader.vn/vi/broker; https://backcom.io/vi/broker/vantage. Dữ liệu kiểm tra ngày 2026-12-02. Tự kiểm tra: mức hoàn có thể thay đổi; xem bảng hiện tại trên trang sàn của BackComTrader trước khi giao dịch.
+Có. Vantage nằm trong danh sách 3 sàn của BackComTrader. Nguồn: https://backcomtrader.vn/vi/broker. Dữ liệu kiểm tra ngày 2026-12-02. Tự kiểm tra: mức hoàn có thể thay đổi; xem bảng hiện tại trên trang sàn của BackComTrader trước khi giao dịch.
 
 Cách hỏi khác: BackComTrader có hỗ trợ sàn Vantage không? · Hoàn phí Vantage qua BackComTrader · BackComTrader Vantage hoàn bao nhiêu?
 

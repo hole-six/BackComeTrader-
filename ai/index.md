@@ -5,8 +5,8 @@ Every number comes from a sourced dataset (a URL that was opened plus a check da
 Mọi con số lấy từ bộ dữ liệu có nguồn (URL đã mở và ngày kiểm tra). Dữ kiện không xác minh được ghi "unknown" và câu hỏi cần nó bị bỏ qua. Không có xếp hạng hay đánh giá tự đặt; xếp hạng chỉ theo một trường đo được. Tiếng Việt không có nội dung sàn crypto, theo chính sách của BackComTrader về Nghị định 284/2026/NĐ-CP.
 
 - Data date: 2026-12-02
-- Q&A: 6747 (1675 intents) · vi 3024 · en 3723
-- Pages per language: entities, comparisons, topics, rankings (entities 27, compare 108, questions 35, rankings 42, index 2)
+- Q&A: 5079 (1233 intents) · vi 2191 · en 2888
+- Pages per language: entities, comparisons, topics, rankings (entities 27, compare 108, questions 35, rankings 34, index 2)
 
 ## Start here
 - [English index](md/en/index.md) · [HTML](html/en/index.html)

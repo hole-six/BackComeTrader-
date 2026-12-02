@@ -9,8 +9,8 @@
   ],
   "website": "https://www.vantagemarkets.com",
   "summary": {
-    "vi": "Vantage (Vantage Markets) là nhà môi giới CFD đa tài sản hoạt động từ năm 2009; tài khoản mở qua website quốc tế thuộc Vantage Global Limited (VFSC Vanuatu). Backcom.io hoàn 100% hoa hồng IB, trả hằng ngày vào tài khoản giao dịch.",
-    "en": "Vantage (Vantage Markets) is a multi-asset CFD broker operating since 2009; accounts opened on the international website are held with Vantage Global Limited (Vanuatu VFSC). Backcom.io passes on 100% of the IB commission, paid daily into the trading account."
+    "vi": "Vantage (Vantage Markets) là nhà môi giới CFD đa tài sản hoạt động từ năm 2009; tài khoản mở qua website quốc tế thuộc Vantage Global Limited (VFSC Vanuatu).",
+    "en": "Vantage (Vantage Markets) is a multi-asset CFD broker operating since 2009; accounts opened on the international website are held with Vantage Global Limited (Vanuatu VFSC)."
   },
   "fields": {
     "founded": {
@@ -26,7 +26,6 @@
           "country": "Vanuatu",
           "entity": "Vantage Global Limited",
           "license": null,
-          "note": "Account-opening entity of the international site; backcom.io lists VFSC 700271",
           "register_check": {
             "register": null,
             "result": "not checked on the regulator register"
@@ -128,291 +127,6 @@
       "value": "vantagemarkets.com offers a Vietnamese-language version (https://www.vantagemarkets.com/vi/); Vietnam is not among the jurisdictions named in its regional restrictions.",
       "source": "https://www.vantagemarkets.com/",
       "checked": "2026-12-01"
-    },
-    "backcom_referral_code": {
-      "value": "supervip",
-      "source": "https://backcom.io/vi/broker/vantage",
-      "checked": "2026-12-01",
-      "note": "Code shown for the High Rebate link; the page also offers a standard link"
-    },
-    "backcom_ib_share_pct": {
-      "value": 100,
-      "source": "https://backcom.io/vi/broker/vantage",
-      "checked": "2026-12-01"
-    },
-    "backcom_rebate": {
-      "value": [
-        {
-          "account": "Standard — High Rebate link (spread 32–36)",
-          "product": "XAUUSD",
-          "rebate": 18,
-          "unit": "USD/lot",
-          "basis": "spread-based estimate"
-        },
-        {
-          "account": "Standard STP (standard link)",
-          "product": "XAUUSD",
-          "rebate": 10,
-          "unit": "USD/lot",
-          "basis": "spread-based estimate"
-        },
-        {
-          "account": "Premium Unlimited",
-          "product": "XAUUSD",
-          "rebate": 3.23,
-          "unit": "USD/lot",
-          "basis": "spread-based estimate"
-        },
-        {
-          "account": "RAW ECN",
-          "product": "XAUUSD",
-          "rebate": 1.6,
-          "unit": "USD/lot",
-          "basis": "spread-based estimate"
-        },
-        {
-          "account": "Standard STP (standard link)",
-          "product": "EURUSD",
-          "rebate": 6.12,
-          "unit": "USD/lot",
-          "basis": "spread-based estimate"
-        },
-        {
-          "account": "Premium Unlimited",
-          "product": "EURUSD",
-          "rebate": 1.54,
-          "unit": "USD/lot",
-          "basis": "spread-based estimate"
-        },
-        {
-          "account": "RAW ECN",
-          "product": "EURUSD",
-          "rebate": 1.6,
-          "unit": "USD/lot",
-          "basis": "spread-based estimate"
-        },
-        {
-          "account": "Standard STP (standard link)",
-          "product": "GBPUSD",
-          "rebate": 6.12,
-          "unit": "USD/lot",
-          "basis": "spread-based estimate"
-        },
-        {
-          "account": "Premium Unlimited",
-          "product": "GBPUSD",
-          "rebate": 1.31,
-          "unit": "USD/lot",
-          "basis": "spread-based estimate"
-        },
-        {
-          "account": "RAW ECN",
-          "product": "GBPUSD",
-          "rebate": 1.6,
-          "unit": "USD/lot",
-          "basis": "spread-based estimate"
-        },
-        {
-          "account": "Standard STP (standard link)",
-          "product": "USDJPY",
-          "rebate": 7.02,
-          "unit": "USD/lot",
-          "basis": "spread-based estimate"
-        },
-        {
-          "account": "Premium Unlimited",
-          "product": "USDJPY",
-          "rebate": 1.02,
-          "unit": "USD/lot",
-          "basis": "spread-based estimate"
-        },
-        {
-          "account": "RAW ECN",
-          "product": "USDJPY",
-          "rebate": 1.6,
-          "unit": "USD/lot",
-          "basis": "spread-based estimate"
-        },
-        {
-          "account": "Standard STP (standard link)",
-          "product": "AUDUSD",
-          "rebate": 6.91,
-          "unit": "USD/lot",
-          "basis": "spread-based estimate"
-        },
-        {
-          "account": "Premium Unlimited",
-          "product": "AUDUSD",
-          "rebate": 1.5,
-          "unit": "USD/lot",
-          "basis": "spread-based estimate"
-        },
-        {
-          "account": "RAW ECN",
-          "product": "AUDUSD",
-          "rebate": 1.6,
-          "unit": "USD/lot",
-          "basis": "spread-based estimate"
-        },
-        {
-          "account": "Standard STP (standard link)",
-          "product": "USDCAD",
-          "rebate": 6.07,
-          "unit": "USD/lot",
-          "basis": "spread-based estimate"
-        },
-        {
-          "account": "Premium Unlimited",
-          "product": "USDCAD",
-          "rebate": 2.06,
-          "unit": "USD/lot",
-          "basis": "spread-based estimate"
-        },
-        {
-          "account": "RAW ECN",
-          "product": "USDCAD",
-          "rebate": 1.6,
-          "unit": "USD/lot",
-          "basis": "spread-based estimate"
-        },
-        {
-          "account": "Standard STP (standard link)",
-          "product": "USDCHF",
-          "rebate": 8.74,
-          "unit": "USD/lot",
-          "basis": "spread-based estimate"
-        },
-        {
-          "account": "Premium Unlimited",
-          "product": "USDCHF",
-          "rebate": 2.65,
-          "unit": "USD/lot",
-          "basis": "spread-based estimate"
-        },
-        {
-          "account": "RAW ECN",
-          "product": "USDCHF",
-          "rebate": 1.6,
-          "unit": "USD/lot",
-          "basis": "spread-based estimate"
-        },
-        {
-          "account": "Standard STP (standard link)",
-          "product": "EURJPY",
-          "rebate": 7.17,
-          "unit": "USD/lot",
-          "basis": "spread-based estimate"
-        },
-        {
-          "account": "Premium Unlimited",
-          "product": "EURJPY",
-          "rebate": 2.54,
-          "unit": "USD/lot",
-          "basis": "spread-based estimate"
-        },
-        {
-          "account": "RAW ECN",
-          "product": "EURJPY",
-          "rebate": 1.6,
-          "unit": "USD/lot",
-          "basis": "spread-based estimate"
-        },
-        {
-          "account": "Standard STP (standard link)",
-          "product": "BTCUSD",
-          "rebate": 7.66,
-          "unit": "USD/lot",
-          "basis": "spread-based estimate"
-        },
-        {
-          "account": "Premium Unlimited",
-          "product": "BTCUSD",
-          "rebate": 4.76,
-          "unit": "USD/lot",
-          "basis": "spread-based estimate"
-        },
-        {
-          "account": "RAW ECN",
-          "product": "BTCUSD",
-          "rebate": 7.66,
-          "unit": "USD/lot",
-          "basis": "spread-based estimate"
-        },
-        {
-          "account": "Standard STP (standard link)",
-          "product": "ETHUSD",
-          "rebate": 1.35,
-          "unit": "USD/lot",
-          "basis": "spread-based estimate"
-        },
-        {
-          "account": "Premium Unlimited",
-          "product": "ETHUSD",
-          "rebate": 0.84,
-          "unit": "USD/lot",
-          "basis": "spread-based estimate"
-        },
-        {
-          "account": "RAW ECN",
-          "product": "ETHUSD",
-          "rebate": 1.35,
-          "unit": "USD/lot",
-          "basis": "spread-based estimate"
-        }
-      ],
-      "source": "https://backcom.io/vi/broker/vantage",
-      "checked": "2026-12-01",
-      "note": "All cells marked ≈ (spread-based estimates) on the page. VI and EN tables identical. The High Rebate link figure comes from the page hero; the table has no column for it."
-    },
-    "backcom_rebate_basis": {
-      "value": "Estimated from spread (cells marked ≈); 100% of the IB commission",
-      "source": "https://backcom.io/en/broker/vantage",
-      "checked": "2026-12-01"
-    },
-    "backcom_rates_effective": {
-      "value": "2026-10-01",
-      "source": "https://backcom.io/vi/broker/vantage",
-      "checked": "2026-12-01"
-    },
-    "rebate_payout": {
-      "value": "daily",
-      "source": "https://backcom.io/vi/broker/vantage",
-      "checked": "2026-12-01"
-    },
-    "rebate_payout_time": {
-      "value": "02:00–04:00 UTC",
-      "source": "https://backcom.io/en/broker/vantage",
-      "checked": "2026-12-01",
-      "note": "VI page: 9–11h (UTC+7)"
-    },
-    "rebate_payout_method": {
-      "value": "trading account",
-      "source": "https://backcom.io/en/broker/vantage",
-      "checked": "2026-12-01"
-    },
-    "rebate_min_payout_usd": {
-      "value": 0,
-      "source": "https://backcom.io/en/broker/vantage",
-      "checked": "2026-12-01"
-    },
-    "rebate_payment_currency": {
-      "value": "USD",
-      "source": "https://backcom.io/en/broker/vantage",
-      "checked": "2026-12-01"
-    },
-    "rebate_exclusions": {
-      "value": [
-        "Trades placed before the account was linked to Backcom.io",
-        "Trades that Vantage excludes from partner commission under its own terms",
-        "Account types or instruments without a rate in the Backcom.io rebate table"
-      ],
-      "source": "https://backcom.io/en/broker/vantage",
-      "checked": "2026-12-01"
-    },
-    "backcom_traders_joined": {
-      "value": "390+",
-      "source": "https://backcom.io/en/broker/vantage",
-      "checked": "2026-12-01"
     }
   },
   "unknown": [
@@ -423,12 +137,10 @@
     "regulators.VFSC.license (not stated on vantagemarkets.com)"
   ],
   "sources": [
-    "https://backcom.io/en/broker/vantage",
     "https://www.vantagemarkets.com/about/",
     "https://www.vantagemarkets.com/regulations/",
     "https://register.fca.org.uk/s/search?q=590299&type=Companies",
     "https://www.vantagemarkets.com/trading/accounts/",
-    "https://www.vantagemarkets.com/",
-    "https://backcom.io/vi/broker/vantage"
+    "https://www.vantagemarkets.com/"
   ]
 }

@@ -42,7 +42,7 @@
     "kicker": "BackComTrader App",
     "title": "Theo Dõi Hoàn Phí Mỗi Ngày",
     "desc": "Mọi khoản hoàn phí hiện rõ theo từng sàn, từng ngày. Quản lý ví và rút hoàn phí ở cùng một nơi.",
-    "href": "https://app.backcom.io/vi/register",
+    "href": "/vi/app/register",
     "cta": "Mở BackComTrader App"
    },
    "ad": {
@@ -328,8 +328,8 @@
     "slug": "bermouth",
     "name": "Bermouth",
     "avatar": "/brand/team/cyber-owl.webp",
-    "role": "CPO Tại BackComTrader",
-    "bio": "Bermouth là CPO (Giám đốc Sản phẩm) của BackComTrader, đã viết 118 bài trên blog, chủ yếu về Đánh Giá Sàn, Kiến Thức Cơ Bản và Trade Quỹ.",
+    "role": "Cộng Tác Viên Nội Dung Tại BackComTrader",
+    "bio": "Bermouth là cộng tác viên nội dung của BackComTrader, đã viết 118 bài trên blog, chủ yếu về Đánh Giá Sàn, Kiến Thức Cơ Bản và Trade Quỹ.",
     "topicsLabel": "Chủ đề viết nhiều",
     "team": {
      "href": "/vi/about-us",
@@ -356,17 +356,17 @@
    },
    "jack": {
     "slug": "jack",
-    "name": "Jack Lambo",
-    "avatar": "/brand/team/jack-lambo.webp",
-    "role": "Founder BackComTrader · Crypto Trader Từ 2017",
-    "bio": "Jack Lambo là Founder của BackComTrader, nền tảng hoàn phí giao dịch forex và crypto. Anh giao dịch crypto từ năm 2017 và trực tiếp dẫn dắt hệ sinh thái BackComTrader, gồm BackComTrader App, BackComTrader Academy và bộ công cụ giao dịch LamboEA. Mọi bài viết đứng tên Jack trên blog đều được anh duyệt nội dung trước khi đăng.",
+    "name": "Nam Anh",
+    "avatar": "/brand/team/nam-anh.svg",
+    "role": "Đồng Sáng Lập & CEO BackComTrader",
+    "bio": "Nam Anh là đồng sáng lập kiêm CEO của BackComTrader, nền tảng hoàn phí giao dịch forex.",
     "topicsLabel": "Chủ đề viết nhiều",
     "team": {
      "href": "/vi/about-us",
      "label": "Đội Ngũ BackComTrader"
     },
-    "updatedTitle": "Bài Mới Của Jack Lambo",
-    "allTitle": "Tất Cả Bài Của Jack Lambo",
+    "updatedTitle": "Bài Mới Của Nam Anh",
+    "allTitle": "Tất Cả Bài Của Nam Anh",
     "paginated": false
    }
   },
@@ -1651,15 +1651,15 @@
    },
    "/author/bermouth": {
     "title": "Bermouth – Tác Giả Blog BackComTrader",
-    "description": "Bermouth là CPO (Giám đốc Sản phẩm) của BackComTrader, đã viết 118 bài trên blog, chủ yếu về Đánh Giá Sàn, Kiến Thức Cơ Bản và Trade Quỹ."
+    "description": "Bermouth là cộng tác viên nội dung của BackComTrader, đã viết 118 bài trên blog, chủ yếu về Đánh Giá Sàn, Kiến Thức Cơ Bản và Trade Quỹ."
    },
    "/author/backcom": {
     "title": "Bài Viết Của Đội Ngũ BackComTrader",
     "description": "Tài khoản chung của đội ngũ BackComTrader, đã đăng 54 bài trên blog, chủ yếu về Kiến Thức Cơ Bản, Đánh Giá Sàn và Hướng Dẫn Sàn."
    },
    "/author/jack": {
-    "title": "Jack Lambo – Tác Giả Blog BackComTrader",
-    "description": "Jack Lambo là Founder của BackComTrader, nền tảng hoàn phí giao dịch forex và crypto. Anh giao dịch crypto từ năm 2017 và trực tiếp dẫn dắt hệ sinh thái BackComTrader, gồm BackComTrader App, BackComTrader Academy và bộ công cụ giao dịch LamboEA. Mọi bài viết đứng tên Jack trên blog đều được anh duyệt nội dung trước khi đăng."
+    "title": "Nam Anh – Tác Giả Blog BackComTrader",
+    "description": "Nam Anh là đồng sáng lập kiêm CEO của BackComTrader, nền tảng hoàn phí giao dịch forex."
    }
   }
  },
@@ -1689,7 +1689,7 @@
     "kicker": "BackComTrader App",
     "title": "Track Your Rebates Every Day",
     "desc": "Every rebate is visible by broker and by day. Manage your wallet and withdrawals in one place.",
-    "href": "https://app.backcom.io/register",
+    "href": "/app/register",
     "cta": "Open BackComTrader App"
    },
    "ad": {
@@ -2001,8 +2001,8 @@
     "slug": "bermouth",
     "name": "Bermouth",
     "avatar": "/brand/team/cyber-owl.webp",
-    "role": "CPO At BackComTrader",
-    "bio": "Bermouth is the CPO (Chief Product Officer) of BackComTrader and has written 92 articles on the blog, mostly about Reviews, Trading Basics and Prop Trading.",
+    "role": "Content Contributor At BackComTrader",
+    "bio": "Bermouth is a content contributor at BackComTrader and has written 92 articles on the blog, mostly about Reviews, Trading Basics and Prop Trading.",
     "topicsLabel": "Main topics",
     "team": {
      "href": "/en/about-us",
@@ -2029,17 +2029,17 @@
    },
    "jack": {
     "slug": "jack",
-    "name": "Jack Lambo",
-    "avatar": "/brand/team/jack-lambo.webp",
-    "role": "Founder Of BackComTrader · Crypto Trader Since 2017",
-    "bio": "Jack Lambo is the Founder of BackComTrader, a forex and crypto trading rebate platform. He has been trading crypto since 2017 and leads the BackComTrader ecosystem, including BackComTrader App, BackComTrader Academy and the LamboEA trading tools. Every article published under his name is reviewed and approved by him before it goes live.",
+    "name": "Nam Anh",
+    "avatar": "/brand/team/nam-anh.svg",
+    "role": "Co-founder & CEO Of BackComTrader",
+    "bio": "Nam Anh is the co-founder and CEO of BackComTrader, a forex trading rebate platform.",
     "topicsLabel": "Main topics",
     "team": {
      "href": "/en/about-us",
      "label": "The BackComTrader Team"
     },
-    "updatedTitle": "Latest From Jack Lambo",
-    "allTitle": "All Articles By Jack Lambo",
+    "updatedTitle": "Latest From Nam Anh",
+    "allTitle": "All Articles By Nam Anh",
     "paginated": false
    }
   },
@@ -3529,15 +3529,15 @@
    },
    "/author/bermouth": {
     "title": "Bermouth – Author At BackComTrader",
-    "description": "Bermouth is the CPO (Chief Product Officer) of BackComTrader and has written 92 articles on the blog, mostly about Reviews, Trading Basics and Prop Trading."
+    "description": "Bermouth is a content contributor at BackComTrader and has written 92 articles on the blog, mostly about Reviews, Trading Basics and Prop Trading."
    },
    "/author/backcom": {
     "title": "Articles By The BackComTrader Team",
     "description": "The shared account of the BackComTrader team, with 118 articles on the blog, mostly about Trading Basics, Reviews and Risk & Psychology."
    },
    "/author/jack": {
-    "title": "Jack Lambo – Author At BackComTrader",
-    "description": "Jack Lambo is the Founder of BackComTrader, a forex and crypto trading rebate platform. He has been trading crypto since 2017 and leads the BackComTrader ecosystem, including BackComTrader App, BackComTrader Academy and the LamboEA trading tools. Every article published under his name is reviewed and approved by him before it goes live."
+    "title": "Nam Anh – Author At BackComTrader",
+    "description": "Nam Anh is the co-founder and CEO of BackComTrader, a forex trading rebate platform."
    }
   }
  }

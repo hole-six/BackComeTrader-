@@ -14,7 +14,7 @@
 // @graph before </head>. seoHead() is the alternative for the `head:` argument; it skips the tags renderPage prints
 // today (LAYOUT_OWNS below), so keep LAYOUT_OWNS in sync if T0 changes layout.mjs.
 
-import { BRAND, brandText, brandTitle, SAME_AS } from '../config/brand.mjs';
+import { BRAND, brandText, brandTitle, SAME_AS, FOUNDERS } from '../config/brand.mjs';
 import { filterBrokers, kindSupported } from '../config/brokers.mjs';
 
 export const ORIGIN = 'https://backcomtrader.vn';
@@ -31,9 +31,9 @@ export const ENTITY = {
   websiteId: `${ORIGIN}/#website`,
   logoId: `${ORIGIN}/#logo`,
   serviceId: `${ORIGIN}/#rebate-service`,
-  name: BRAND.name, // BackComTrader (docs/DECISIONS.md 2026-12-01). Only the old site name is an alternateName:
-  // bare "Backcom" is also the generic VI/EN word for a rebate, so it is not claimed as a name of this entity.
-  alternateName: ['Backcom.io'],
+  name: BRAND.name, // BackComTrader (docs/DECISIONS.md 2026-12-01). No alternateName: the old site name is not used
+  // ("NO backcom.io anywhere", owner 2026-12-02), and bare "Backcom" is the generic VI/EN word for a rebate.
+  alternateName: undefined,
   url: ORIGIN,
   // >=112x112, square. Swap for a 1024px tile when T0 ships one (live site: /brand/kit/backcomio-icon-tile-dark.png 1024x1024).
   logo: { url: `${ORIGIN}/assets/img/brand/icon-512.png`, width: 512, height: 512 },
@@ -239,6 +239,8 @@ export function organization(lang = 'vi') {
     image: ref(ENTITY.logoId), email: ENTITY.email,
     description: `${ENTITY.description[lang]} ${ENTITY.nonCustodial[lang]}`,
     sameAs: ENTITY.sameAs,
+    // owners (docs/DECISIONS.md "Owners"): the two co-founders, roles only
+    founder: FOUNDERS.map((f) => ({ '@type': 'Person', name: f.name, jobTitle: f.role[lang] || f.role.en })),
     contactPoint: [{ '@type': 'ContactPoint', email: ENTITY.email, contactType: 'customer support', availableLanguage: ['Vietnamese', 'English'] }],
   };
 }

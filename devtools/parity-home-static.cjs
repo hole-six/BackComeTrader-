@@ -7,6 +7,7 @@
 // check below is unchanged except:
 //  - HS-042: the hero eyebrow is BackComTrader's own copy now ('10K+ trader chọn BackComTrader', was '... tin dùng ...');
 //    CTAs, stats and the computed partner count are still asserted as before.
+// DECISIONS "NO backcom.io anywhere" (owner 2026-12-02): the site origin in canonical / hreflang / feed expectations is https://backcomtrader.vn
 'use strict';
 const { chromium } = require('playwright');
 const path = require('path');
@@ -310,7 +311,8 @@ async function chrome() {
     eq('HS-012 VI links', await page.$$eval('#bc-support-links a', (a) => a.map((x) => [x.getAttribute('href'), x.target])), [['/vi/go/telegram', '_blank'], ['/vi/go/zalo', '_blank'], ['/vi/go/whatsapp', '_blank']]);
     rec('HS-012 toggle hidden >= 640', await page.$eval('.bc-sup-toggle', (b) => getComputedStyle(b).display === 'none'));
     await go(page, '/en');
-    eq('HS-012 EN links', await page.$$eval('#bc-support-links a', (a) => a.map((x) => x.getAttribute('href'))), ['/en/go/telegram', 'mailto:support%40backcom.io', '/en/go/whatsapp']);
+    // DECISIONS "Socials" (2026-12-02): support email is backcomtrader.vn@gmail.com (was support@backcom.io)
+    eq('HS-012 EN links', await page.$$eval('#bc-support-links a', (a) => a.map((x) => x.getAttribute('href'))), ['/en/go/telegram', 'mailto:backcomtrader.vn%40gmail.com', '/en/go/whatsapp']);
     await ctx.close();
     const m = await ctxOpen({ viewport: { width: 390, height: 844 } });
     await go(m.page, '/vi');
@@ -380,7 +382,7 @@ async function chrome() {
     rec('HS-014 modal template present on static pages', await page.evaluate(() => !!document.getElementById('bc-consult-tpl')));
     await go(page, '/en');
     await page.evaluate(() => window.BC.openConsult());
-    eq('HS-014 EN modal channels (Telegram, WhatsApp via /en/go/*, Email)', await page.evaluate(() => [...document.querySelectorAll('.bcm-chan')].map((a) => [a.getAttribute('href'), a.dataset.trackId, !!a.querySelector('img,svg')])), [['/en/go/telegram', 'consult_telegram', true], ['/en/go/whatsapp', 'consult_whatsapp', true], ['mailto:support@backcom.io', 'consult_email', true]]);
+    eq('HS-014 EN modal channels (Telegram, WhatsApp via /en/go/*, Email)', await page.evaluate(() => [...document.querySelectorAll('.bcm-chan')].map((a) => [a.getAttribute('href'), a.dataset.trackId, !!a.querySelector('img,svg')])), [['/en/go/telegram', 'consult_telegram', true], ['/en/go/whatsapp', 'consult_whatsapp', true], ['mailto:backcomtrader.vn@gmail.com', 'consult_email', true]]); // DECISIONS "Socials" (2026-12-02): new support email
     await ctx.close();
   });
 }
@@ -954,12 +956,17 @@ async function statics() {
       // DECISIONS "Socials" (2026-12-02): x cards, creators' TikTok cards and the old YouTube/TikTok feeds are hidden; the old
       // facebook / youtube / tiktok links point to our accounts (one card per account)
       const goneT = /^cta_click:community_(?:follow_(?:yt-shorts|tt-(?!main\b)[\w-]+|x)|yt_(?:subscribe|video|short)|tiktok_[\w-]+)$/;
-      const missT = o.tracks.filter((t) => !goneT.test(t) && !s.tracks.includes(t));
+      // DECISIONS "NO backcom.io anywhere" (2026-12-02): backcom.io's Myfxbook / Trustpilot review links are removed from the about page
+      const goneR = /^cta_click:review_(?:myfxbook|trustpilot)_about$/;
+      const missT = o.tracks.filter((t) => !goneT.test(t) && !goneR.test(t) && !s.tracks.includes(t));
       const numeric = o.countups.filter((c) => /\d/.test(c));
       const missC = numeric.filter((c) => !s.countups.includes(c));
       // owner decision (docs/DECISIONS.md): brand Telegram handles now point to t.me/backcomtradervn
       const tg = (u) => u.replace(/t\.me\/(TM_Backcom|BackcomTradingClub|BackcomGlobal)\b/, 't.me/backcomtradervn');
-      const missE = [...new Set((o.ext || []).map(tg).map(newSocial))].filter((u) => u && !s.ext.includes(u));
+      // DECISIONS "Identity sweep" (2026-12-02): app.backcom.io links are same-site /app routes now, and the media kit ships
+      // our own zip instead of backcom.io's Google Drive file, so those source links are no longer external
+      const sweep = (u) => u === 'https://zalo.me/0358360365' ? 'https://zalo.me/0826016666' : (/^https:\/\/app\.backcom\.io\b|^https:\/\/drive\.google\.com\/file\/d\/1pjDw8NpmpMAAROfoAh0RIqyrMd_MwtQJ\b|^https:\/\/www\.(?:myfxbook\.com\/reviews\/rebate-programs\/backcom\/|trustpilot\.com\/review\/backcom\.io)/.test(u) ? '' : u); // + backcom.io's review profiles (removed)
+      const missE = [...new Set((o.ext || []).map(tg).map(sweep).filter(Boolean).map(newSocial))].filter((u) => u && !s.ext.includes(u));
       rec(`HS-055 ${o.path} chrome + consult modal + source data-track (${o.tracks.length}) + countups + details(${o.details}) + external links`, s.chrome && !missT.length && !missC.length && s.details >= o.details && !missE.length, JSON.stringify({ missT, missC, missE, details: s.details }));
     }
     await ctx.close();
@@ -970,7 +977,7 @@ async function statics() {
     for (const [p, lang, xd] of pages) {
       await go(page, p);
       const s = await page.evaluate(() => ({ lang: document.documentElement.lang, canon: document.querySelector('link[rel=canonical]').href, alts: Object.fromEntries([...document.querySelectorAll('link[rel=alternate][hreflang]')].map((l) => [l.hreflang, new URL(l.href).pathname])), title: document.title }));
-      rec(`HS-056 ${p} lang/canonical/hreflang/x-default`, s.lang === lang && s.canon === `https://backcom.io${p}` && s.alts['x-default'] === xd && s.alts[p.split('/')[1]] === p && Object.keys(s.alts).every((k) => ['vi', 'en', 'x-default'].includes(k)) && !!s.title, JSON.stringify(s.alts));
+      rec(`HS-056 ${p} lang/canonical/hreflang/x-default`, s.lang === lang && s.canon === `https://backcomtrader.vn${p}` && s.alts['x-default'] === xd && s.alts[p.split('/')[1]] === p && Object.keys(s.alts).every((k) => ['vi', 'en', 'x-default'].includes(k)) && !!s.title, JSON.stringify(s.alts));
     }
     await ctx.close();
   });
@@ -1003,7 +1010,7 @@ async function statics() {
     for (const p of ['/en/refer-a-friend', '/en/rebate-signup', '/en/rebate-signup-success', '/vi/dang-ky-hoan-phi-giao-dich-thanh-cong', '/vi/canh-bao-rui-ro', '/en/risk-warning', '/vi/exness-turbo', '/en/exness-turbo']) {
       const r = await page.request.get(BASE + p); rec(`HS-058 route ${p}`, r.status() === 200, String(r.status()));
     }
-    for (const lang of ['vi', 'en']) for (const [k, t] of [['telegram', 'https://t.me/backcomtradervn'], ['zalo', 'https://zalo.me/0358360365'], ['whatsapp', 'https://wa.me/backcomio']]) {
+    for (const lang of ['vi', 'en']) for (const [k, t] of [['telegram', 'https://t.me/backcomtradervn'], ['zalo', 'https://zalo.me/0826016666'], ['whatsapp', 'https://wa.me/qr/7RCHRXO2AWDYB1']]) { // DECISIONS "Socials" (2026-12-02): owner Zalo + WhatsApp
       const html = await (await page.request.get(`${BASE}/${lang}/go/${k}`)).text();
       rec(`HS-058 /${lang}/go/${k} -> ${t}`, html.includes(`http-equiv="refresh" content="0; url=${t}"`) && html.includes(`location.replace("${t}")`) && /noindex/.test(html), '');
     }

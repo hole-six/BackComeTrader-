@@ -172,7 +172,7 @@
   "platformsLabel": "Platforms",
   "cta": {
    "text": "Open BackComTrader App",
-   "href": "https://app.backcom.io/"
+   "href": "/app"
   },
   "img": "/brand/app-mockup-v2.webp",
   "alt": "BackComTrader App On A Phone: Balance, Rebates To Wallet And Withdrawals",
@@ -304,18 +304,6 @@
   "cols": [
    [
     {
-     "quote": "I day-trade futures so my volume is huge and the fees were brutal. Since using BackComTrader I get 50% of fees back — I save a few hundred bucks every week. Recommend 100%!",
-     "name": "Lucas",
-     "role": "Trader Exness",
-     "avatar": "/brand/avatars/nft-01.webp"
-    },
-    {
-     "quote": "Tried a few rebate services but BackComTrader is the best. Polished and professional — I'm in it for the long run.",
-     "name": "Arjun",
-     "role": "Trader BingX",
-     "avatar": "/brand/avatars/nft-04.webp"
-    },
-    {
      "quote": "I only trade small lots but still get steady rebates — feels like a permanent discount on fees 😄",
      "name": "Emma",
      "role": "Forex Trader",
@@ -346,12 +334,6 @@
      "name": "Mateo",
      "role": "Trader OKX",
      "avatar": "/brand/avatars/nft-02.webp"
-    },
-    {
-     "quote": "Lucky I found BackComTrader right when I started trading. The rebates cover my coffee money every month, hehe!",
-     "name": "Mia",
-     "role": "Newbie Trader",
-     "avatar": "/brand/avatars/nft-05.webp"
     },
     {
      "quote": "Didn't expect much tbh but the rebates stack up fast. Withdrew straight to my OKX wallet, zero issues. Solid.",
@@ -406,21 +388,8 @@
    ]
   ],
   "note": "Names and avatars are changed to protect reviewers' privacy.",
-  "reviewsLabel": "Independent Reviews",
-  "reviews": [
-   {
-    "href": "https://www.myfxbook.com/reviews/rebate-programs/backcom/3372268,1",
-    "name": "Myfxbook",
-    "label": "Rebate Program Reviews",
-    "sr": "(opens in a new tab)"
-   },
-   {
-    "href": "https://www.trustpilot.com/review/backcom.io",
-    "name": "Trustpilot",
-    "label": "Write A Review Of BackComTrader",
-    "sr": "(opens in a new tab)"
-   }
-  ]
+  "reviewsLabel": "",
+  "reviews": []
  },
  "blog": {
   "h2": "Guides & Insights",
@@ -521,14 +490,14 @@
     "svg": "<svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M21 4 3 11l6 2 2 6 3-4 5 4 2-15ZM9 13l9-7\"></path></svg>"
    },
    {
-    "href": "https://wa.me/backcomio",
+    "href": "https://wa.me/qr/7RCHRXO2AWDYB1",
     "title": "WhatsApp",
     "desc": "Message the BackComTrader team directly",
     "svg": "<svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 5h16v11H8l-4 4V5Z\"></path></svg>"
    },
    {
     "href": "mailto:support%40backcom.io",
-    "title": "support@backcom.io",
+    "title": "backcomtrader.vn@gmail.com",
     "desc": "Email our support team",
     "svg": "<svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 6h18v12H3zm0 0 9 7 9-7\"></path></svg>"
    }
@@ -2195,7 +2164,7 @@
          "items": [
           "Open the HFM app and go to <strong>Set Partner &amp; Campaign ID</strong>.",
           "Enter Partner ID <strong>30513100</strong>. For the Markup 1 link rate, also enter Campaign ID <strong>p9o7f2ai25</strong>; leave it empty for the No Markup link. Confirm.",
-          "Open a <strong>new trading account</strong> in that wallet — only accounts opened after the partner change earn HFM Rebates. Need a check? Message BackComTrader support on WhatsApp or Telegram (@TM_Backcom)."
+          "Open a <strong>new trading account</strong> in that wallet — only accounts opened after the partner change earn HFM Rebates. Need a check? Message BackComTrader support on WhatsApp or Telegram (@backcomtradervn)."
          ]
         }
        ],

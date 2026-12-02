@@ -46,7 +46,7 @@
   "ctas": [
    {
     "text": "Xem Thưởng Của Tôi",
-    "href": "https://app.backcom.io/vi/login"
+    "href": "/vi/app/login"
    },
    {
     "text": "Mở Tài Khoản Exness",
@@ -81,7 +81,7 @@
     "text": "Chỉ tài khoản đã kết nối App BackComTrader mới được cộng thưởng vào Ví. Thấy số tài khoản của bạn mà chưa kết nối? Kết nối trước khi kỳ chốt sổ để nhận thưởng của kỳ này.",
     "cta": {
      "text": "Kết Nối App Để Nhận Thưởng",
-     "href": "https://app.backcom.io/vi/login"
+     "href": "/vi/app/login"
     }
    },
    "cols": [
@@ -364,7 +364,7 @@
    "links": [
     {
      "text": "Mở App BackComTrader",
-     "href": "https://app.backcom.io/vi/login"
+     "href": "/vi/app/login"
     },
     {
      "text": "Hỏi Qua Telegram",
@@ -535,7 +535,7 @@
     "full": "Xem Trang Exness Đầy Đủ",
     "missing": "Các bước mở tài khoản và chuyển đối tác Exness có ở trang Exness của BackComTrader."
    },
-   "appHref": "https://app.backcom.io/vi/login",
+   "appHref": "/vi/app/login",
    "brokerHref": "/vi/broker/exness"
   },
   "countdown": {
@@ -595,7 +595,7 @@
   "ctas": [
    {
     "text": "See My Rewards",
-    "href": "https://app.backcom.io/login"
+    "href": "/app/login"
    },
    {
     "text": "Open An Exness Account",
@@ -630,7 +630,7 @@
     "text": "Only accounts connected in the BackComTrader App get the reward added to their Wallet. See your account number but have not connected yet? Connect before the period closes to receive this period’s reward.",
     "cta": {
      "text": "Connect The App To Claim",
-     "href": "https://app.backcom.io/login"
+     "href": "/app/login"
     }
    },
    "cols": [
@@ -913,7 +913,7 @@
    "links": [
     {
      "text": "Open The BackComTrader App",
-     "href": "https://app.backcom.io/login"
+     "href": "/app/login"
     },
     {
      "text": "Ask On WhatsApp",
@@ -1080,7 +1080,7 @@
     "full": "See The Full Exness Page",
     "missing": "The steps to open an Exness account or change partner are on the BackComTrader Exness page."
    },
-   "appHref": "https://app.backcom.io/login",
+   "appHref": "/app/login",
    "brokerHref": "/en/broker/exness"
   },
   "countdown": {

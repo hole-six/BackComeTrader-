@@ -36,12 +36,6 @@ Số sàn Forex liệt kê: BackComTrader 3, Backcomhub 6; Backcomhub nhiều h�
 
 Cách hỏi khác: BackComTrader hay Backcomhub nhiều sàn hơn? · Backcomhub và BackComTrader hỗ trợ sàn nào? · Backcomhub hay BackComTrader nhiều sàn hơn?
 
-### Hoàn phí vàng Exness ở BackComTrader hay Backcomhub cao hơn?
-
-Hoàn vàng XAUUSD cho Exness: BackComTrader: Standard 7.96 USD/lot; Pro 3.47 USD/lot; Raw Spread & Zero 3 USD/lot; Standard Cent 0.0796 USD/lot. Backcomhub: Standard & Cent 11.23 USD/lot; Pro 4.91 USD/lot; Raw & Zero 3 USD/lot (table dated 2026-11-09). Mức cao nhất: Backcomhub cao hơn 3.27 USD/lot. Loại tài khoản/link khác nhau có spread khác nhau; so cùng loại tài khoản. Nguồn: https://backcom.io/vi/broker/exness; https://backcomhub.io/san-giao-dich/exness/. Dữ liệu kiểm tra ngày 2026-12-01. Tự kiểm tra: mức hoàn có thể thay đổi; xem bảng hiện tại trên trang của từng nền tảng trước khi giao dịch.
-
-Cách hỏi khác: So sánh hoàn phí Exness BackComTrader và Backcomhub · Hoàn phí Exness: BackComTrader hay Backcomhub? · Hoàn phí vàng Exness ở Backcomhub hay BackComTrader cao hơn? · So sánh hoàn phí Exness Backcomhub và BackComTrader · Hoàn phí Exness: Backcomhub hay BackComTrader?
-
 ## Nguồn
 
 [^1]: https://backcomhub.io/ve-chung-toi/ (kiểm tra 2026-12-01)

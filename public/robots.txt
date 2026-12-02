@@ -1,4 +1,4 @@
-# BackComTrader (backcom.io) robots.txt
+# BackComTrader (backcomtrader.vn) robots.txt
 # Markdown twins: append .md to any page URL. Index for LLMs: /llms.txt
 
 User-agent: *
@@ -32,4 +32,4 @@ Disallow: /api/
 Disallow: /styleguide
 Allow: /
 
-Sitemap: https://backcom.io/sitemap.xml
+Sitemap: https://backcomtrader.vn/sitemap.xml

@@ -109,7 +109,7 @@ export const AUTHOR_POST = {
 };
 // local copies of the author avatars (downloaded into assets/img/blog)
 export const AVATARS = {
-  backcom: '/assets/img/blog/backcom-icon.svg', jack: '/assets/img/blog/jack-lambo.webp',
+  backcom: '/assets/img/blog/backcom-icon.svg', jack: '/assets/img/blog/nam-anh.svg',
   mrdat: '/assets/img/blog/astro-panda.webp', bermouth: '/assets/img/blog/cyber-owl.webp',
 };
 // header avatar on posts (mrdat still uses the WordPress gravatar there)

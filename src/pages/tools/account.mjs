@@ -53,7 +53,7 @@ export default async function (ctx) {
     const url = ROUTES.account[lang];
     const brokers = { forex: BROKERS.filter((b) => b.kind === 'forex'), crypto: BROKERS.filter((b) => b.kind === 'crypto') };
     const whereId = lang === 'vi' ? 'tim-o-dau' : 'where-to-find';
-    const app = lang === 'vi' ? 'https://app.backcom.io/vi' : 'https://app.backcom.io';
+    const app = lang === 'vi' ? '/vi/app' : '/app'; // BackComTrader App on our own domain (old app subdomain retired)
     const faq = { id: 'cau-hoi-thuong-gap', h2: t.faq.h2, items: t.faq.items.map((it) => ({ q: titleCase(it.q), a: esc(it.a) })) };
     const body = `<main id="main" class="tl-main"><div class="tl-wrap" data-tool="account-check">${band()}<div class="ac-col">
 ${crumbs(d.crumbs, d.crumbAria)}

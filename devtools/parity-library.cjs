@@ -5,6 +5,7 @@
 // insensitive search fallback, article readers canonical to the blog article, indexable books/chapters, RSS feeds.
 // Usage (from devtools/, after `MSYS_NO_PATHCONV=1 node build.mjs --only=pages/library` and `node scripts/serve.mjs 4327`):
 //   node parity-library.cjs [port]        exit code 1 when any check fails
+// DECISIONS "NO backcom.io anywhere" (owner 2026-12-02): the site origin in canonical / hreflang / feed expectations is https://backcomtrader.vn
 const { chromium } = require('playwright');
 const fs = require('fs');
 const path = require('path');
@@ -495,7 +496,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
         const ogUrl = attr(head, /<meta property="og:url" content="([^"]+)"/);
         const hlSelf = attr(head, new RegExp(`<link rel="alternate" hreflang="${l}" href="([^"]+)"`));
         const art = ld(r.text).find((n) => n['@type'] === 'Article');
-        const want = 'https://backcom.io' + p.url;
+        const want = 'https://backcomtrader.vn' + p.url;
         check('DELTA-SEO', `${l} article reader: canonical = original blog URL, indexable, og:url/hreflang/Article.url follow (${p.slug})`,
           r.status === 200 && canon === want && !/noindex/.test(robots) && ogUrl === want && hlSelf === want && art && art.url === want && !/type="text\/markdown"/.test(head),
           JSON.stringify({ status: r.status, canon, robots, ogUrl, hlSelf, artUrl: art && art.url }));
@@ -509,7 +510,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
       const head = headOf(r.text);
       const canon = attr(head, /<link rel="canonical" href="([^"]+)"/);
       const robots = attr(head, /<meta name="robots" content="([^"]+)"/) || '';
-      check('DELTA-SEO', `${t} page stays indexable and self-canonical, with ${t} JSON-LD (${u})`, canon === 'https://backcom.io' + u && !/noindex/.test(robots) && types(r.text).includes(t), JSON.stringify({ canon, robots, types: types(r.text) }));
+      check('DELTA-SEO', `${t} page stays indexable and self-canonical, with ${t} JSON-LD (${u})`, canon === 'https://backcomtrader.vn' + u && !/noindex/.test(robots) && types(r.text).includes(t), JSON.stringify({ canon, robots, types: types(r.text) }));
     }
     const hubHead = headOf((await get('/vi/library')).text);
     check('DELTA-RSS', 'hub head advertises the library and blog feeds (RSS autodiscovery)', /<link rel="alternate" type="application\/rss\+xml" href="\/vi\/library\/rss\.xml"/.test(hubHead) && /<link rel="alternate" type="application\/rss\+xml" href="\/vi\/blog\/rss\.xml"/.test(hubHead));
@@ -527,13 +528,13 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
         return { ver: doc.documentElement.getAttribute('version'), lang: ch && ch.querySelector('language').textContent, self: ch && ch.getElementsByTagName('atom:link')[0] && ch.getElementsByTagName('atom:link')[0].getAttribute('href'), n: items.length,
           links: items.map((i) => i.querySelector('link').textContent), dates: items.map((i) => (i.querySelector('pubDate') || {}).textContent || ''), titles: items.map((i) => i.querySelector('title').textContent) };
       }, xml);
-      const okLinks = !!info.links && info.links.every((x) => x.startsWith(`https://backcom.io/${l}/`) && (kind === 'blog' ? !x.includes('/library/') : x.includes('/library/')));
+      const okLinks = !!info.links && info.links.every((x) => x.startsWith(`https://backcomtrader.vn/${l}/`) && (kind === 'blog' ? !x.includes('/library/') : x.includes('/library/')));
       const okDates = !!info.dates && info.dates.every((d) => !isNaN(Date.parse(d)));
       check('DELTA-RSS', `${u}: well-formed RSS 2.0, language ${l}, self link, 1–50 items with absolute ${kind} links and RFC 822 dates`,
-        res.status === 200 && /xml/.test(res.headers.get('content-type') || '') && !info.err && info.ver === '2.0' && info.lang === l && info.self === `https://backcom.io${u}` && info.n > 0 && info.n <= 50 && okLinks && okDates && info.titles.every(Boolean),
+        res.status === 200 && /xml/.test(res.headers.get('content-type') || '') && !info.err && info.ver === '2.0' && info.lang === l && info.self === `https://backcomtrader.vn${u}` && info.n > 0 && info.n <= 50 && okLinks && okDates && info.titles.every(Boolean),
         JSON.stringify({ status: res.status, ct: res.headers.get('content-type'), err: info.err, ver: info.ver, lang: info.lang, self: info.self, n: info.n, links: (info.links || []).slice(0, 2) }));
       if (kind === 'blog' && info.links) {
-        const lk = info.links.slice(0, 3).map((x) => x.replace('https://backcom.io', ''));
+        const lk = info.links.slice(0, 3).map((x) => x.replace('https://backcomtrader.vn', ''));
         const st = await Promise.all(lk.map((p) => get(p).then((r) => r.status)));
         check('DELTA-RSS', `${u}: first items resolve to built blog articles`, st.every((x) => x === 200), JSON.stringify(st));
       }

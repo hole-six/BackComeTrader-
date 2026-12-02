@@ -167,7 +167,7 @@ Cách hỏi khác: HighFxRebates có hỗ trợ sàn FXOpen không? · Hoàn ph�
 
 ### HighFxRebates có hoàn phí Exness không?
 
-Exness không có trong danh sách 23 sàn HighFxRebates công bố. BackComTrader có liệt kê Exness, hoàn vàng tới 7.96 USD/lot (Standard). Nguồn: https://highfxrebates.com/forex-rebates-list/; https://backcom.io/vi/broker/exness. Dữ liệu kiểm tra ngày 2026-12-01. Tự kiểm tra: đọc điều khoản, xem ai vận hành dịch vụ và thử rút một khoản nhỏ trước.
+Exness không có trong danh sách 23 sàn HighFxRebates công bố. Nguồn: https://highfxrebates.com/forex-rebates-list/. Dữ liệu kiểm tra ngày 2026-12-01. Tự kiểm tra: đọc điều khoản, xem ai vận hành dịch vụ và thử rút một khoản nhỏ trước.
 
 Cách hỏi khác: HighFxRebates có hỗ trợ sàn Exness không?
 

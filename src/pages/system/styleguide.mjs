@@ -68,8 +68,8 @@ ${demo('Forms', `
 <div style="width:100%;max-width:460px"><input class="bc-range" data-bc-range type="range" min="1" max="500" value="50" aria-label="Lots"></div>`, '.bc-input/.bc-select/.bc-textarea, .bc-input-group, .bc-switch, .bc-seg, .bc-range[data-bc-range]')}
 ${demo('Accordion / FAQ', `
 <div class="bc-faq" style="width:100%">
-<details class="bc-faq-item" data-bc-accordion-group="faq" open><summary><span class="bc-faq-num">01</span><span class="bc-faq-q">Backcom.io Có Uy Tín Không?</span>${FAQ_IC}</summary><div class="bc-faq-a"><p>Backcom.io là một trong những dịch vụ hoàn phí Forex uy tín hàng đầu thị trường.</p></div></details>
-<details class="bc-faq-item" data-bc-accordion-group="faq"><summary><span class="bc-faq-num">02</span><span class="bc-faq-q">Mức Hoàn Phí Tại Backcom.io Bao Nhiêu?</span>${FAQ_IC}</summary><div class="bc-faq-a"><p>Hoàn tới 100% hoa hồng IB.</p></div></details>
+<details class="bc-faq-item" data-bc-accordion-group="faq" open><summary><span class="bc-faq-num">01</span><span class="bc-faq-q">BackComTrader Có Uy Tín Không?</span>${FAQ_IC}</summary><div class="bc-faq-a"><p>BackComTrader là một trong những dịch vụ hoàn phí Forex uy tín hàng đầu thị trường.</p></div></details>
+<details class="bc-faq-item" data-bc-accordion-group="faq"><summary><span class="bc-faq-num">02</span><span class="bc-faq-q">Mức Hoàn Phí Tại BackComTrader Bao Nhiêu?</span>${FAQ_IC}</summary><div class="bc-faq-a"><p>Hoàn tới 100% hoa hồng IB.</p></div></details>
 </div>
 <details class="bc-acc" style="width:100%"><summary>Compact accordion ${CHEV}</summary><div class="bc-acc-body">.bc-acc for cards-style disclosure.</div></details>`, 'native details; data-bc-accordion-group keeps one open')}
 ${demo('Tabs', `

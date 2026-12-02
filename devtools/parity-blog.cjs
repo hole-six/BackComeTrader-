@@ -4,6 +4,7 @@
 //   node scripts/serve.mjs 4325            (from the project root, in another shell)
 //   node parity-blog.cjs [--only=blog.post] [--verbose]   (from devtools/)
 // Never talks to backcom.io: every non-localhost request is aborted, and the /api/* routes are mocked per test.
+// DECISIONS "NO backcom.io anywhere" (owner 2026-12-02): the site origin in canonical / hreflang / feed expectations is https://backcomtrader.vn
 'use strict';
 const { chromium } = require('playwright');
 const path = require('path');
@@ -29,7 +30,9 @@ for (const v of V) Object.assign(v, exnessOwn(v));
 const ONLY = (process.argv.find((a) => a.startsWith('--only=')) || '').slice(7);
 const VERBOSE = process.argv.includes('--verbose');
 const SEARCH_CUTOFF = '2026-10-02'; // the source search index stops here (LEDGER blog.search.algorithm)
-const ORIGIN = 'https://backcom.io';
+const ORIGIN = 'https://backcomtrader.vn';
+// DECISIONS "NO backcom.io anywhere" (owner 2026-12-02): captured vectors name backcom.io URLs; the site's are on ORIGIN
+const own = (u) => String(u).replace(/^https:\/\/backcom\.io(?=\/|$)/, ORIGIN).replace(/%2F%2Fbackcom\.io%2F/g, '%2F%2Fbackcomtrader.vn%2F');
 
 const results = [];
 function rec(id, status, detail = '') { results.push({ id, status, detail }); console.log(`${status.padEnd(6)} ${id}${detail ? '  — ' + detail : ''}`); }
@@ -90,7 +93,7 @@ check('blog.url.index-pagination', async ({ ctx }) => {
       continue;
     }
     if (e.cards != null && (await cards()) !== e.cards) fails.push(`${v.id}: cards ${await cards()} != ${e.cards}`);
-    if (e.canonical && (await canon()) !== e.canonical) fails.push(`${v.id}: canonical ${await canon()}`);
+    if (e.canonical && (await canon()) !== own(e.canonical)) fails.push(`${v.id}: canonical ${await canon()}`);
     if (e.showsPage) {
       const isP1 = await page.$('main [data-feat] a.bcb-feat');
       if ((e.showsPage === 1) !== !!isP1) fails.push(`${v.id}: shows page ${isP1 ? 1 : '>1'}`);
@@ -386,7 +389,8 @@ check('blog.list.sidebar', async ({ ctx }) => {
       const ad = a.querySelector('a.bcx-ad');
       return { txt: a.textContent.replace(/\s+/g, ' '), cta: cta && cta.getAttribute('href'), ad: ad && ad.getAttribute('data-track-id'), adHref: ad && ad.getAttribute('href'), label: !!a.querySelector('[data-adtip]'), pos: getComputedStyle(a).position, top: getComputedStyle(a).top };
     });
-    const app = lang === 'vi' ? 'https://app.backcom.io/vi/register' : 'https://app.backcom.io/register';
+    // DECISIONS "Identity sweep" (2026-12-02): the app lives on our domain, /vi/app and /app
+    const app = lang === 'vi' ? '/vi/app/register' : '/app/register';
     if (s.cta !== app) fails.push(`${lang} app CTA ${s.cta}`);
     if (lang === 'vi' && !/Theo Dõi Hoàn Phí Mỗi Ngày/.test(s.txt)) fails.push('app card text');
     if (!/^blog_archive_ad_[abcd]$/.test(s.ad || '') || s.adHref !== EXNESS_SIGNUP) fails.push(`${lang} ad ${s.ad} ${s.adHref}`);
@@ -496,7 +500,7 @@ check('blog.search.algorithm', async ({ ctx }) => {
 check('blog.list.seo', async ({ ctx }) => {
   const page = await ctx.newPage();
   const fails = [];
-  const head = () => page.evaluate(() => ({ can: (document.querySelector('link[rel=canonical]') || {}).href, hl: Object.fromEntries([...document.querySelectorAll('link[rel=alternate][hreflang]')].map((l) => [l.hreflang, l.href.replace('https://backcom.io', '')])), robots: (document.querySelector('meta[name=robots]') || {}).content, prev: !!document.querySelector('link[rel=prev],link[rel=next]') }));
+  const head = () => page.evaluate(() => ({ can: (document.querySelector('link[rel=canonical]') || {}).href, hl: Object.fromEntries([...document.querySelectorAll('link[rel=alternate][hreflang]')].map((l) => [l.hreflang, l.href.replace('https://backcomtrader.vn', '')])), robots: (document.querySelector('meta[name=robots]') || {}).content, prev: !!document.querySelector('link[rel=prev],link[rel=next]') }));
   const ROB = 'index, follow, max-video-preview:-1, max-image-preview:large, max-snippet:-1';
   const cases = [
     ['/vi/blog', '/vi/blog', { vi: '/vi/blog', en: '/en/blog', 'x-default': '/en/blog' }],
@@ -544,11 +548,11 @@ check('blog.post.header', async ({ ctx, ctx390 }) => {
   if (JSON.stringify(h.rate) !== JSON.stringify([['16px', 'flex'], ['20px', 'none']]) || !h.share) fails.push(`header ratings ${JSON.stringify(h.rate)}`);
   const s = await page.evaluate(() => ({ sum: (document.querySelector('.bcp-summary .bcp-kicker') || {}).textContent, sumUp: document.querySelector('.bcp-summary .bcp-kicker') && getComputedStyle(document.querySelector('.bcp-summary .bcp-kicker')).textTransform, cover: !!document.querySelector('figure[data-bc-zoom] img') }));
   if (!/tóm tắt/i.test(s.sum || '') || s.sumUp !== 'uppercase' || !s.cover) fails.push(`summary/cover ${JSON.stringify(s)}`);
-  // editorial-account post: "Ban Biên Tập Backcom.io" + "Người Duyệt: Jack Lambo"
+  // editorial-account post: "Ban Biên Tập BackComTrader" + "Người Duyệt: Nam Anh" (DECISIONS "Owners" 2026-12-02: the jack profile is Nam Anh)
   await go(page, EXP);
   const ed = await page.evaluate(() => document.querySelector('header#bc-post-top .bcp-byline-txt').textContent.replace(/\s+/g, ' '));
   const rv = await page.$eval('header#bc-post-top .bcp-byline-sub a[href="/vi/author/jack"]', (a) => a.textContent).catch(() => '');
-  if (!/Ban Biên Tập BackComTrader/.test(ed) || !/Người Duyệt:/.test(ed) || rv !== 'Jack Lambo') fails.push(`editorial byline "${ed}"`);
+  if (!/Ban Biên Tập BackComTrader/.test(ed) || !/Người Duyệt:/.test(ed) || rv !== 'Nam Anh') fails.push(`editorial byline "${ed}"`);
   await page.close();
   const m = await ctx390.newPage();
   await go(m, GDP);
@@ -790,7 +794,7 @@ check('blog.post.feedback-share', async ({ browser }) => {
   const v = vec('share.urls')[0];
   const sec = await page.evaluate(() => { const s = document.querySelector('section#bc-feedback'); const a = [...s.querySelectorAll('.bcp-share a')]; return { aria: s.getAttribute('aria-label'), links: a.map((x) => [x.getAttribute('aria-label'), x.href, x.target, x.rel]), copy: s.querySelector('[data-copy]').getAttribute('aria-label'), status: !!s.querySelector('[role=status].sr-only'), share: s.textContent.includes('Chia sẻ') }; });
   if (sec.aria !== 'Bài viết có hữu ích không?' || !sec.share || sec.copy !== 'Sao chép link' || !sec.status) fails.push(`section ${JSON.stringify(sec).slice(0, 200)}`);
-  const want = { Facebook: v.expected.facebook, Telegram: v.expected.telegram, X: v.expected.x };
+  const want = { Facebook: own(v.expected.facebook), Telegram: own(v.expected.telegram), X: own(v.expected.x) };
   for (const [lab, href, tgt, rel] of sec.links) if (want[lab] !== href || tgt !== '_blank' || !/noopener/.test(rel)) fails.push(`${lab}: ${href}`);
   await page.click('section#bc-feedback [data-copy]');
   await page.waitForTimeout(150);
@@ -819,12 +823,12 @@ check('blog.post.author-box', async ({ ctx }) => {
   await go(page, GDP);
   const a = await page.evaluate(() => { const b = document.querySelector('aside[aria-label="Về Tác Giả"]'); return b && { k: b.querySelector('.bcp-abox-k').textContent, up: getComputedStyle(b.querySelector('.bcp-abox-k')).textTransform, av: b.querySelector('.bcp-abox-av').getBoundingClientRect().width, name: b.querySelector('.bcp-abox-name').textContent.trim(), role: (b.querySelector('.bcp-abox-role') || {}).textContent, bio: (b.querySelector('.bcp-abox-bio') || {}).textContent, more: b.querySelector('.bcp-abox-more a').getAttribute('href') }; });
   const count = (await getJSON('/vi/blog/posts.json')).posts.filter((p) => p.au === 'bermouth').length;
-  if (!a || a.k !== 'Về Tác Giả' || a.up !== 'uppercase' || !near(a.av, 64, 1) || a.name !== 'Bermouth' || a.role !== 'CPO Tại BackComTrader' || a.more !== '/vi/author/bermouth') fails.push(JSON.stringify(a));
+  if (!a || a.k !== 'Về Tác Giả' || a.up !== 'uppercase' || !near(a.av, 64, 1) || a.name !== 'Bermouth' || a.role !== 'Cộng Tác Viên Nội Dung Tại BackComTrader' /* DECISIONS "Owners": Bermouth is a contributor, not CPO */ || a.more !== '/vi/author/bermouth') fails.push(JSON.stringify(a));
   const m = (a && a.bio || '').match(/đã viết (\d+) bài trên blog, chủ yếu về (.+)\./);
   if (!m || Number(m[1]) !== count) fails.push(`bio count ${m && m[1]} != ${count} (data)`);
   await go(page, EXP);
   const rev = await page.$eval('aside[aria-label="Về Tác Giả"] .bcp-abox-rev', (r) => ({ t: r.textContent.replace(/\s+/g, ' '), av: r.querySelector('img').getBoundingClientRect().width })).catch(() => null);
-  if (!rev || !/Người Duyệt Jack Lambo/.test(rev.t) || !near(rev.av, 40, 1)) fails.push(`reviewer block ${JSON.stringify(rev)}`);
+  if (!rev || !/Người Duyệt Nam Anh/.test(rev.t) /* DECISIONS "Owners" */ || !near(rev.av, 40, 1)) fails.push(`reviewer block ${JSON.stringify(rev)}`);
   await page.close();
   return fails;
 });

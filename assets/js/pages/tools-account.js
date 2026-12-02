@@ -138,7 +138,7 @@
       return m > 0 ? u(h, 'hour') + ' ' + u(m, 'minute') : u(h, 'hour');
     }
     function support() { return L === 'vi' ? [{ ch: 'telegram', href: '/vi/go/telegram', nt: true }, { ch: 'zalo', href: '/vi/go/zalo', nt: true }] : [{ ch: 'whatsapp', href: '/' + L + '/go/whatsapp', nt: true }, { ch: 'email', href: 'mailto:' + 'backcomtrader.vn@gmail.com'.replace('@', '%40'), nt: false }]; }
-    function appUrl(p) { return 'https://app.backcom.io' + (L === 'vi' ? '/vi' : '') + '/' + p; }
+    function appUrl(p) { return (L === 'vi' ? '/vi/app' : '/app') + '/' + p; } // BackComTrader App on our own domain (old app subdomain retired)
     function brokerLink(b, which) {
       if (L === 'vi' && b.kind === 'crypto') return null;
       var base = '/' + L + '/' + (b.kind === 'crypto' ? 'exchange' : 'broker') + '/' + b.slug;

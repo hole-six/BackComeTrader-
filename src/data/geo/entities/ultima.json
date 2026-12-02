@@ -8,8 +8,8 @@
   ],
   "website": "https://www.ultimamarkets.com",
   "summary": {
-    "vi": "Ultima Markets là nhà môi giới CFD thành lập năm 2016; website quốc tế thuộc Ultima Markets (Mauritius) Ltd (FSC Mauritius, giấy phép GB 23201593), nạp tối thiểu $50 và đòn bẩy tối đa 1:2000. Backcom.io hoàn 100% hoa hồng IB, trả hằng ngày.",
-    "en": "Ultima Markets is a CFD broker established in 2016; the international site belongs to Ultima Markets (Mauritius) Ltd (Mauritius FSC licence GB 23201593), with a $50 minimum deposit and leverage up to 1:2000. Backcom.io passes on 100% of the IB commission, paid daily."
+    "vi": "Ultima Markets là nhà môi giới CFD thành lập năm 2016; website quốc tế thuộc Ultima Markets (Mauritius) Ltd (FSC Mauritius, giấy phép GB 23201593), nạp tối thiểu $50 và đòn bẩy tối đa 1:2000.",
+    "en": "Ultima Markets is a CFD broker established in 2016; the international site belongs to Ultima Markets (Mauritius) Ltd (Mauritius FSC licence GB 23201593), with a $50 minimum deposit and leverage up to 1:2000."
   },
   "fields": {
     "founded": {
@@ -173,95 +173,6 @@
       "value": "ultimamarkets.com lists a VND/USD local deposit method (min 50 USD, max 300,000,000 VND, 1 hour) and offers a Vietnamese site (https://www.ultimamarkets.com/vn/).",
       "source": "https://www.ultimamarkets.com/deposits-withdrawals/",
       "checked": "2026-12-01"
-    },
-    "backcom_referral_code": {
-      "value": "BX0KiiF3",
-      "source": "https://backcom.io/vi/broker/ultima",
-      "checked": "2026-12-01",
-      "note": "Code shown for the Markup 2 link; Markup 1 and No Markup links are also offered"
-    },
-    "backcom_ib_share_pct": {
-      "value": 100,
-      "source": "https://backcom.io/vi/broker/ultima",
-      "checked": "2026-12-01"
-    },
-    "backcom_rebate": {
-      "value": [
-        {
-          "account": "Markup 2 link (spread +2 pips)",
-          "product": "XAUUSD",
-          "rebate": 22.4,
-          "unit": "USD/lot",
-          "basis": "fixed"
-        },
-        {
-          "account": "Markup 1 link",
-          "product": "XAUUSD",
-          "rebate": 14.4,
-          "unit": "USD/lot",
-          "basis": "fixed"
-        },
-        {
-          "account": "No Markup link",
-          "product": "XAUUSD",
-          "rebate": 6.4,
-          "unit": "USD/lot",
-          "basis": "fixed"
-        },
-        {
-          "account": "Markup 2 link (spread +2 pips)",
-          "product": "Forex (all pairs)",
-          "rebate": 22.4,
-          "unit": "USD/lot",
-          "basis": "fixed"
-        },
-        {
-          "account": "Markup 1 link",
-          "product": "Forex (all pairs)",
-          "rebate": 14.4,
-          "unit": "USD/lot",
-          "basis": "fixed"
-        },
-        {
-          "account": "No Markup link",
-          "product": "Forex (all pairs)",
-          "rebate": 6.4,
-          "unit": "USD/lot",
-          "basis": "fixed"
-        }
-      ],
-      "source": "https://backcom.io/vi/broker/ultima",
-      "checked": "2026-12-01",
-      "note": "VI and EN tables identical."
-    },
-    "backcom_rebate_basis": {
-      "value": "Fixed USD per lot by link; 100% of the IB commission; markup links add spread",
-      "source": "https://backcom.io/en/broker/ultima",
-      "checked": "2026-12-01"
-    },
-    "backcom_rates_effective": {
-      "value": "2026-10-01",
-      "source": "https://backcom.io/vi/broker/ultima",
-      "checked": "2026-12-01"
-    },
-    "rebate_payout": {
-      "value": "daily",
-      "source": "https://backcom.io/vi/broker/ultima",
-      "checked": "2026-12-01"
-    },
-    "rebate_exclusions": {
-      "value": [
-        "Trades placed before the account was linked to Backcom.io",
-        "Trades that Ultima excludes from partner commission under its own terms",
-        "Account types or instruments without a rate in the Backcom.io rebate table"
-      ],
-      "source": "https://backcom.io/en/broker/ultima",
-      "checked": "2026-12-01"
-    },
-    "backcom_traders_joined": {
-      "value": "100+",
-      "source": "https://backcom.io/en/broker/ultima",
-      "checked": "2026-12-01"
     }
   },
   "unknown": [
@@ -270,11 +181,9 @@
     "rebate_min_payout_usd"
   ],
   "sources": [
-    "https://backcom.io/en/broker/ultima",
     "https://www.ultimamarkets.com/",
     "https://www.ultimamarkets.com/about-us/",
     "https://www.ultimamarkets.com/account-types/",
-    "https://www.ultimamarkets.com/deposits-withdrawals/",
-    "https://backcom.io/vi/broker/ultima"
+    "https://www.ultimamarkets.com/deposits-withdrawals/"
   ]
 }

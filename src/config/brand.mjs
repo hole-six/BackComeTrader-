@@ -57,6 +57,21 @@ export const SOCIALS = Object.freeze([
 ]);
 export const SOCIAL = Object.freeze(Object.fromEntries(SOCIALS.map((s) => [s.key, s.href])));
 export const SAME_AS = Object.freeze(SOCIALS.map((s) => s.href));
+// Owners (docs/DECISIONS.md "Owners", 2026-12-02): BackComTrader's co-founders. Roles only: no invented bios or photos.
+// Read by the Organization JSON-LD founder (src/lib/seo.mjs) and the about page team cards.
+export const FOUNDERS = Object.freeze([
+  Object.freeze({ name: 'Nam Anh', initials: 'NA', role: { vi: 'Đồng sáng lập & CEO', en: 'Co-founder & CEO' }, avatar: '/assets/img/home/brand/team/nam-anh.svg' }),
+  Object.freeze({ name: 'Hà Vi', initials: 'HV', role: { vi: 'Đồng sáng lập', en: 'Co-founder' }, avatar: '/assets/img/home/brand/team/ha-vi.svg' }),
+]);
+// NO backcom.io anywhere (docs/DECISIONS.md, owner 2026-12-02). Broker signup links used to go through backcom.io's
+// redirector (go.backcom.io/<broker>); they now go through our own /{lang}/go/<broker> pages, which open these targets.
+// Exness uses the owner's partner link; XM and Vantage open the broker's official site until the owner sends our partner
+// links (docs/PARTNER-CODES.md "Pending owner"): change them here only.
+export const PARTNER_GO = Object.freeze({
+  exness: Object.freeze({ name: 'Exness', href: 'https://one.toexness.com/a/bc1000' }),
+  xm: Object.freeze({ name: 'XM', href: 'https://www.xm.com/' }),
+  vantage: Object.freeze({ name: 'Vantage', href: 'https://www.vantagemarkets.com/' }),
+});
 // old backcom.io handles -> replacement (null = no new account: hide the slot / unlink)
 const OLD_SOCIAL_SRC = String.raw`https?:\/\/(?:www\.|m\.)?(?:facebook\.com\/backcom\.?io|youtube\.com\/@backcom(?:io|global|vn|vietnam)|tiktok\.com\/@?backcom(?:\.io|vn|io)|(?:x|twitter)\.com\/backcom_?io|instagram\.com\/backcom(?:\.io|io|vn)?)\/?(?![\w.-])`;
 export const OLD_SOCIAL_RE = new RegExp(OLD_SOCIAL_SRC, 'gi');
@@ -84,6 +99,43 @@ export function socialsHtml(html) {
 
 export const { name, short, legacyName, domain } = BRAND;
 export default BRAND;
+
+// ---------------------------------------------------------------------------------------------------------------
+// scrubLegacy(text, lang): "NO backcom.io anywhere" (docs/DECISIONS.md, owner 2026-12-02). Final pass over every shipped
+// text file (scripts/brand/scrub-dist.mjs runs it on dist/ after the build, the GEO post-build and the AI hub mount), so
+// no page, app screen, Markdown twin, feed or hub page names backcom.io or links to it:
+//   support@ / any @backcom.io address -> BRAND.email; old social URLs -> ours; go.backcom.io/<broker> -> /{lang}/go/<broker>
+//   (PARTNER_GO); app.backcom.io/... -> /{lang}/app/...; (www.)backcom.io/... -> backcomtrader.vn/...; "Backcom.io" (the
+//   name) -> BackComTrader; any other "backcom.io" text -> backcomtrader.vn. The generic word "Backcom" is untouched.
+// Asset file names that contain "backcom.io" are not renamed here (none are shipped).
+const LEGACY_DOMAIN = /backcom\.io/i;
+const URL_TAIL = String.raw`[^"'\s<>)\\]*`;
+const APP_SUB = { register: 'register', login: 'login', dashboard: 'dashboard', 'dashboard/referral': 'referral', 'dashboard/academy': 'academy' };
+export function scrubLegacy(s, lang = 'vi') {
+  if (s == null || !LEGACY_DOMAIN.test(s)) return s;
+  const L = lang === 'en' ? 'en' : 'vi';
+  const appBase = (l) => (l === 'vi' ? '/vi/app' : '/app');
+  return String(s)
+    .replace(/[\w.+-]+(@|%40)backcom\.io\b/gi, (m, at) => BRAND.email.replace('@', at))
+    .replace(OLD_SOCIAL_RE, (u) => socialFor(u) || BRAND.url)
+    .replace(new RegExp(String.raw`https?:\/\/go\.backcom\.io\/?([\w-]*)${URL_TAIL}`, 'gi'), (m, slug) => {
+      const k = Object.keys(PARTNER_GO).find((v) => slug.toLowerCase().startsWith(v));
+      if (k === 'exness') return PARTNER_GO.exness.href;
+      return k ? `${BRAND.url}/${L}/go/${k}` : `${BRAND.url}/${L}/broker`;
+    })
+    .replace(new RegExp(String.raw`(?:https?:)?\/\/app\.backcom\.io(\/(?:vi|en)(?=[\/"'\s<>)\\?#]|$))?(\/${URL_TAIL})?`, 'gi'), (m, ls, p = '') => {
+      const l = ls ? ls.slice(1) : L;
+      const path = p.replace(/^\/+|\/+$/g, '');
+      if (!path || path.startsWith('#') || path.startsWith('?')) return BRAND.url + appBase(l) + (path.startsWith('#') ? '' : path ? '/' + path : '');
+      const key = path.split(/[?#]/)[0];
+      return BRAND.url + appBase(l) + '/' + (APP_SUB[key] || path);
+    })
+    .replace(new RegExp(String.raw`https?:\/\/(?:[\w-]+\.)*backcom\.io(?![\w-])`, 'gi'), BRAND.url)
+    .replace(/(?<![\w-])app\.backcom\.io(?![\w-])/gi, `${BRAND.domain}${appBase(L)}`)
+    .replace(/(?<![\w-])(?:www\.)?backcom\.io(?=['’]s\b)/gi, BRAND.name)
+    .replace(/(?<![\w/-])(?:Backcom\.io|BackCom\.io|BACKCOM\.IO|BackCom\.IO)(?![\w-])/g, BRAND.name)
+    .replace(/(?<![\w-])(?:www\.)?backcom\.io(?![\w-])/gi, BRAND.domain);
+}
 
 // ---------------------------------------------------------------------------------------------------------------
 // Legacy token: "Backcom.io" / "BackCom.io" / "BACKCOM.IO" / "Backcom" / "BackCom" as a word.

@@ -948,21 +948,8 @@ export const NAV = {
 export const FOOTER = {
  "vi": {
   "intro": "Backcom.io là nền tảng hoàn phí giao dịch Crypto & Forex dành cho Trader. Chúng tôi giúp nhà đầu tư có thể nhận lại một phần phí giao dịch của mình thông qua Backcom.io.",
-  "reviewsLabel": "Đánh Giá Độc Lập:",
-  "reviews": [
-   {
-    "href": "https://www.myfxbook.com/reviews/rebate-programs/backcom/3372268,1",
-    "track": "review_myfxbook_footer",
-    "sr": "— Đánh Giá Chương Trình Hoàn Phí (mở tab mới)",
-    "label": "Myfxbook"
-   },
-   {
-    "href": "https://www.trustpilot.com/review/backcom.io",
-    "track": "review_trustpilot_footer",
-    "sr": "— Viết Đánh Giá Về Backcom.io (mở tab mới)",
-    "label": ""
-   }
-  ],
+  "reviewsLabel": "", // NO backcom.io anywhere (DECISIONS 2026-12-02): backcom.io's Myfxbook / Trustpilot profiles are not ours
+  "reviews": [],
   "cta": {
    "label": "Bắt Đầu Nhận Hoàn Phí",
    "href": "/vi/dang-ky-hoan-phi"
@@ -1019,7 +1006,7 @@ export const FOOTER = {
     "title": "Sản Phẩm",
     "links": [
      {
-      "label": "Trading Club",
+      "label": "BackComTrader VN",
       "href": "https://t.me/backcomtradervn",
       "rel": "noopener noreferrer"
      },
@@ -1108,10 +1095,10 @@ export const FOOTER = {
   "followTitle": "Theo Dõi Backcom.io",
   "infoLinks": [
    {
-    "href": "https://backcom.io/vi",
+    "href": "https://backcomtrader.vn/vi",
     "icon": "<svg viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Zm-9-9h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18\"></path></svg>",
     "sr": "Website:",
-    "text": "backcom.io"
+    "text": "backcomtrader.vn"
    },
    {
     "href": "mailto:backcomtrader.vn%40gmail.com",
@@ -1174,21 +1161,8 @@ export const FOOTER = {
  },
  "en": {
   "intro": "Backcom.io is a trading rebate platform Crypto & Forex for traders. We help investors earn back part of their trading fees through Backcom.io.",
-  "reviewsLabel": "Independent Reviews:",
-  "reviews": [
-   {
-    "href": "https://www.myfxbook.com/reviews/rebate-programs/backcom/3372268,1",
-    "track": "review_myfxbook_footer",
-    "sr": "— Rebate Program Reviews (opens in a new tab)",
-    "label": "Myfxbook"
-   },
-   {
-    "href": "https://www.trustpilot.com/review/backcom.io",
-    "track": "review_trustpilot_footer",
-    "sr": "— Write A Review Of Backcom.io (opens in a new tab)",
-    "label": ""
-   }
-  ],
+  "reviewsLabel": "", // NO backcom.io anywhere (DECISIONS 2026-12-02): backcom.io's Myfxbook / Trustpilot profiles are not ours
+  "reviews": [],
   "cta": {
    "label": "Start Earning Rebates",
    "href": "/en/rebate-signup"
@@ -1287,7 +1261,7 @@ export const FOOTER = {
     "title": "Products",
     "links": [
      {
-      "label": "Trading Club",
+      "label": "BackComTrader VN",
       "href": "https://t.me/backcomtradervn",
       "rel": "noopener noreferrer"
      },
@@ -1376,10 +1350,10 @@ export const FOOTER = {
   "followTitle": "Follow Backcom.io",
   "infoLinks": [
    {
-    "href": "https://backcom.io/en",
+    "href": "https://backcomtrader.vn/en",
     "icon": "<svg viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Zm-9-9h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18\"></path></svg>",
     "sr": "Website:",
-    "text": "backcom.io"
+    "text": "backcomtrader.vn"
    },
    {
     "href": "mailto:backcomtrader.vn%40gmail.com",

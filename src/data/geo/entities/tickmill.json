@@ -8,8 +8,8 @@
   ],
   "website": "https://www.tickmill.com",
   "summary": {
-    "vi": "Tickmill là nhóm môi giới forex và CFD có pháp nhân tại Anh (FCA), Síp (CySEC), Nam Phi (FSCA) và Seychelles (FSA SD008); tài khoản Classic và Raw nạp tối thiểu $100. Backcom.io trả hoàn phí cố định theo lot vào thứ Hai hằng tuần.",
-    "en": "Tickmill is a forex and CFD group with entities in the UK (FCA), Cyprus (CySEC), South Africa (FSCA) and Seychelles (FSA SD008); Classic and Raw accounts need a $100 minimum deposit. Backcom.io pays fixed per-lot rebates every Monday."
+    "vi": "Tickmill là nhóm môi giới forex và CFD có pháp nhân tại Anh (FCA), Síp (CySEC), Nam Phi (FSCA) và Seychelles (FSA SD008); tài khoản Classic và Raw nạp tối thiểu $100.",
+    "en": "Tickmill is a forex and CFD group with entities in the UK (FCA), Cyprus (CySEC), South Africa (FSCA) and Seychelles (FSA SD008); Classic and Raw accounts need a $100 minimum deposit."
   },
   "fields": {
     "regulators": {
@@ -138,72 +138,6 @@
       "value": "tickmill.com offers a Tiếng Việt version (https://www.tickmill.com/vi); Vietnam is not among the jurisdictions named in its restriction notice.",
       "source": "https://www.tickmill.com/",
       "checked": "2026-12-01"
-    },
-    "backcom_referral_code": {
-      "value": "IB91051307_MT",
-      "source": "https://backcom.io/vi/broker/tickmill",
-      "checked": "2026-12-01"
-    },
-    "backcom_rebate": {
-      "value": [
-        {
-          "account": "Classic",
-          "product": "XAUUSD",
-          "rebate": 16,
-          "unit": "USD/lot",
-          "basis": "fixed"
-        },
-        {
-          "account": "Raw",
-          "product": "XAUUSD",
-          "rebate": 2,
-          "unit": "USD/lot",
-          "basis": "fixed"
-        },
-        {
-          "account": "Raw",
-          "product": "Forex (all pairs)",
-          "rebate": 2,
-          "unit": "USD/lot",
-          "basis": "fixed"
-        }
-      ],
-      "source": "https://backcom.io/vi/broker/tickmill",
-      "checked": "2026-12-01",
-      "note": "VI and EN tables identical. Classic forex rate shown as \"To be updated\". TradingView Raw accounts are not in the table yet."
-    },
-    "backcom_rebate_basis": {
-      "value": "Fixed USD per closed lot, forex and gold only (no IB-share percentage stated)",
-      "source": "https://backcom.io/en/broker/tickmill",
-      "checked": "2026-12-01"
-    },
-    "backcom_rates_effective": {
-      "value": "2026-11-24",
-      "source": "https://backcom.io/vi/broker/tickmill",
-      "checked": "2026-12-01"
-    },
-    "rebate_payout": {
-      "value": "weekly (every Monday)",
-      "source": "https://backcom.io/vi/broker/tickmill",
-      "checked": "2026-12-01"
-    },
-    "rebate_payout_method": {
-      "value": "Tickmill trading account",
-      "source": "https://backcom.io/en/broker/tickmill",
-      "checked": "2026-12-01"
-    },
-    "rebate_exclusions": {
-      "value": [
-        "Trades placed before the account was linked to Backcom.io",
-        "Trades that Tickmill excludes from partner commission under its own terms",
-        "Account types or instruments without a rate in the Backcom.io rebate table",
-        "Silver, other metals, oil and other commodities",
-        "Indices",
-        "Share and ETF CFDs",
-        "Crypto CFDs"
-      ],
-      "source": "https://backcom.io/en/broker/tickmill",
-      "checked": "2026-12-01"
     }
   },
   "unknown": [
@@ -215,7 +149,6 @@
     "backcom_traders_joined"
   ],
   "sources": [
-    "https://backcom.io/en/broker/tickmill",
     "https://www.tickmill.com/about/why-tickmill",
     "https://www.tickmill.com/about/licences-and-regulation",
     "https://fsaseychelles.sc/regulated-entities/capital-markets",
@@ -223,7 +156,6 @@
     "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/",
     "https://www.tickmill.com/trading/accounts-overview",
     "https://www.tickmill.com/conditions/deposit-and-withdrawal",
-    "https://www.tickmill.com/",
-    "https://backcom.io/vi/broker/tickmill"
+    "https://www.tickmill.com/"
   ]
 }

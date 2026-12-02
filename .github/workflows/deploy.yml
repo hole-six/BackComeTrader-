@@ -53,6 +53,11 @@ jobs:
           node scripts/geo/validate.mjs
           node scripts/geo/mount.mjs
 
+      - name: No backcom.io guard
+        # owner decision "NO backcom.io anywhere" (docs/DECISIONS.md, 2026-12-02): final scrub of every shipped text file
+        # (pages, app, admin, Markdown twins, llms, sitemaps, AI hub, JS/CSS); prints the residual count
+        run: node scripts/brand/scrub-dist.mjs dist
+
       - name: SEO checks
         # report-only: /app and /admin are still being built; the smoke test + rollback guard production
         continue-on-error: true

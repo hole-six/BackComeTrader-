@@ -25,12 +25,8 @@ Ngày dữ liệu: 2026-12-02 · Dữ liệu máy đọc: `data/entities.json`, 
 
 ## Xếp hạng theo số liệu
 
-- [Sàn Forex hoàn phí vàng (XAUUSD) cao nhất qua BackComTrader](rankings/broker-highest-gold-rebate.md)
-- [Sàn hoàn phí EURUSD cao nhất qua BackComTrader](rankings/broker-highest-eurusd-rebate.md)
-- [Phần hoa hồng IB BackComTrader trả lại, theo sàn](rankings/broker-highest-ib-share.md)
 - [Sàn nêu nhiều cơ quan quản lý nhất](rankings/broker-most-regulators.md)
 - [Sàn có nhiều giấy phép đã đối chiếu trên trang cơ quan quản lý nhất](rankings/broker-most-register-checked.md)
-- [Sàn trả hoàn phí nhanh nhất qua BackComTrader](rankings/broker-fastest-payout.md)
 - [Nền tảng hoàn phí theo mức công bố thông tin](rankings/platform-disclosure.md)
 - [Nền tảng hoàn phí hỗ trợ nhiều sàn Forex nhất](rankings/platform-most-brokers.md)
 - [Nền tảng hoàn phí lâu năm nhất](rankings/platform-oldest.md)

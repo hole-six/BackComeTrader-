@@ -38,12 +38,6 @@ Số sàn Forex liệt kê: BackComTrader 3, FXPayback 25; FXPayback nhiều hơ
 
 Cách hỏi khác: BackComTrader hay FXPayback nhiều sàn hơn? · FXPayback và BackComTrader hỗ trợ sàn nào? · FXPayback hay BackComTrader nhiều sàn hơn?
 
-### Hoàn phí vàng Exness ở BackComTrader hay FXPayback cao hơn?
-
-Hoàn vàng XAUUSD cho Exness: BackComTrader: Standard 7.96 USD/lot; Pro 3.47 USD/lot; Raw Spread & Zero 3 USD/lot; Standard Cent 0.0796 USD/lot. FXPayback: not specified 6.48 USD/lot (up to). Mức cao nhất: BackComTrader cao hơn 1.48 USD/lot. Loại tài khoản/link khác nhau có spread khác nhau; so cùng loại tài khoản. Nguồn: https://backcom.io/vi/broker/exness; https://fxpayback.com/brokers/. Dữ liệu kiểm tra ngày 2026-12-01. Tự kiểm tra: mức hoàn có thể thay đổi; xem bảng hiện tại trên trang của từng nền tảng trước khi giao dịch.
-
-Cách hỏi khác: So sánh hoàn phí Exness BackComTrader và FXPayback · Hoàn phí Exness: BackComTrader hay FXPayback? · Hoàn phí vàng Exness ở FXPayback hay BackComTrader cao hơn? · So sánh hoàn phí Exness FXPayback và BackComTrader · Hoàn phí Exness: FXPayback hay BackComTrader?
-
 ## Nguồn
 
 [^1]: https://fxpayback.com/about-us/ (kiểm tra 2026-12-01)

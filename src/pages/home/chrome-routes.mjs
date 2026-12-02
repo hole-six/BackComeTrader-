@@ -5,6 +5,7 @@
 // The future server should answer /go/* with a real 302 (src/api/home-static.md).
 import { data, esc, seoPage, BRAND, brandHtml } from './_shared.mjs';
 import { GO_TARGETS, RISK_WARNING } from '../../layout/chrome.mjs';
+import { PARTNER_GO } from '../../config/brand.mjs';
 
 const GO_NAME = { telegram: 'Telegram', zalo: 'Zalo', whatsapp: 'WhatsApp' };
 const GO_TXT = {
@@ -38,6 +39,21 @@ export default async function (ctx) {
       });
       const seo = await import('../../lib/seo.mjs');
       out.push({ url, html: brandHtml(seo.applySeo(page, { lang, url, title: `${lang === 'vi' ? 'Mở' : 'Open'} ${n} | ${BRAND.name}`, description: `${h} ${p}`, alternates: { vi: `/vi/go/${k}`, en: `/en/go/${k}` }, robots: 'noindex, nofollow', markdownTwin: false, replaceJsonLd: true })) });
+    }
+    // ---- /go/<broker> signup redirects (docs/DECISIONS.md "NO backcom.io anywhere", 2026-12-02): broker signup links used
+    // backcom.io's redirector; they now point here and open the target in src/config/brand.mjs PARTNER_GO
+    for (const [k, { name: n, href: target }] of Object.entries(PARTNER_GO)) {
+      const url = `/${lang}/go/${k}`;
+      const [h, p] = lang === 'vi' ? [`Đang mở trang đăng ký ${n}…`, `Nếu trình duyệt không tự chuyển, bấm vào đây để mở ${n}.`] : [`Opening the ${n} sign-up page…`, `If nothing happens, tap here to open ${n}.`];
+      const title = `${lang === 'vi' ? 'Đăng ký' : 'Sign up with'} ${n} | ${BRAND.name}`;
+      const page = ctx.renderPage({
+        lang, url, title, description: `${h} ${p}`, chrome: 'none', bodyClass: 'page-go',
+        head: `<meta http-equiv="refresh" content="0; url=${esc(target)}">
+<script>location.replace(${JSON.stringify(target)})</script>`,
+        body: `<main id="main" class="st-main" style="min-height:60vh;display:grid;place-items:center;text-align:center;padding:24px"><div><h1 style="font-size:1.25rem;margin:0 0 12px">${esc(h)}</h1><p><a href="${esc(target)}" rel="noopener sponsored nofollow" data-go-target>${esc(p)}</a></p></div></main>`,
+      });
+      const seo = await import('../../lib/seo.mjs');
+      out.push({ url, html: brandHtml(seo.applySeo(page, { lang, url, title, description: `${h} ${p}`, alternates: { vi: `/vi/go/${k}`, en: `/en/go/${k}` }, robots: 'noindex, nofollow', markdownTwin: false, replaceJsonLd: true })) });
     }
   }
   return out;

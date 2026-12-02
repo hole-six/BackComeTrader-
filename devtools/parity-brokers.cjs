@@ -4,6 +4,7 @@
 //   node parity-brokers.cjs [--base=http://localhost:4322] [--only=BRK-13,TV-012]   (from devtools/)
 // Prints PASS/FAIL per obligation id. One headless chromium, closed at the end. Never touches backcom.io:
 // every /api/* request is answered by page.route mocks or the local static server.
+// DECISIONS "NO backcom.io anywhere" (owner 2026-12-02): the site origin in canonical / hreflang / feed expectations is https://backcomtrader.vn
 const { chromium } = require('playwright');
 const fs = require('fs');
 const path = require('path');
@@ -841,7 +842,7 @@ for (const u of Object.keys(SECTIONS)) if (pageHidden(u)) delete SECTIONS[u]; //
         let g = []; try { g = JSON.parse(lds[0] || '{}')['@graph'] || []; } catch (e) { g = [{ '@type': 'PARSE-ERROR' }]; }
         const types = g.map((n) => [].concat(n['@type']).join('+'));
         const robots = (h.match(/<meta name="robots" content="([^"]*)"/) || [])[1] || '';
-        const hl = Object.fromEntries([...h.matchAll(/<link rel="alternate" hreflang="([^"]+)" href="([^"]+)"/g)].map((m) => [m[1], m[2].replace('https://backcom.io', '')]));
+        const hl = Object.fromEntries([...h.matchAll(/<link rel="alternate" hreflang="([^"]+)" href="([^"]+)"/g)].map((m) => [m[1], m[2].replace('https://backcomtrader.vn', '')]));
         hrefl[u] = hl;
         const canon = [...h.matchAll(/<link rel="canonical" href="([^"]+)"/g)].map((m) => m[1]);
         if (lds.some((t) => /"@type":"(Review|AggregateRating|Rating)"|"review"|"aggregateRating"|reviewRating|ratingValue/.test(t))) bad.rating.push(u);
@@ -851,7 +852,7 @@ for (const u of Object.keys(SECTIONS)) if (pageHidden(u)) delete SECTIONS[u]; //
         if (g.some((n) => n['@type'] === 'Brand')) bad.brand.push(u);
         if (lds.length !== 1) bad.graph.push(`${u}:${lds.length}`);
         if ((h.match(/<meta name="description"/g) || []).length !== 1) bad.desc.push(u);
-        if (canon.length !== 1 || canon[0] !== 'https://backcom.io' + u) bad.canon.push(`${u}:${canon.join(',')}`);
+        if (canon.length !== 1 || canon[0] !== 'https://backcomtrader.vn' + u) bad.canon.push(`${u}:${canon.join(',')}`);
         if (Object.keys(hl).some((k) => !['vi', 'en', 'x-default'].includes(k)) || Object.values(hl).some((v) => /^\/vi\/exchange/.test(v) && v !== u)) bad.hreflang.push(u);
         if (/noindex/.test(robots)) continue;
         const kind = DATA.pages[u].kind;

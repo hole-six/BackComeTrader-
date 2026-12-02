@@ -21,7 +21,7 @@ const TX = {
     why: { btn: 'Why the Backcom App?', title: 'Why Get Rebates Through The Backcom App?', items: [['Get your full rebate', "Many brokers don't let rebates be paid in full straight to your trading account. Backcom.io receives the commission from the broker and pays it back to you through the Backcom App."], ['Track your rebates', 'See every rebate by broker and by day — transparent, anytime.'], ['Track your trading volume', 'Follow your trading volume on each broker right in the App.']], open: 'Open Backcom App', close: 'Close' },
     riskMore: 'Risk Disclaimer', copied: 'Copied' },
 };
-const APP = 'https://app.backcom.io';
+const APP = (lang) => (lang === 'vi' ? '/vi/app' : '/app'); // BackComTrader App on our own domain (docs/DECISIONS.md "Identity sweep")
 const WHY_ICONS = ['M12 3v12m0 0-4-4m4 4 4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2', 'M4 19V9m6 10V5m6 14v-7m4 7H2', 'M3 17l5-5 4 4 8-8m0 0h-5m5 0v5'];
 
 function codeChip(code, label, ui, lang, bare = false) {
@@ -36,13 +36,13 @@ const note = (html, tone = 'warn', cls = '') => `<div class="xp-note xp-note--${
 
 function appRow(lang, show, cardId) {
   const t = TX[lang].why;
-  return `<div class="xp-app-row"><a href="${APP}" target="_blank" rel="noopener" class="xp-app-btn">${BRAND.name} App ${ico.arrow({ size: 14 })}</a>${show ? `<button type="button" class="xp-why-btn" data-dialog="why-app-${cardId}"><svg aria-hidden="true" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5v.4M12 17h.01"/></svg>${esc(t.btn)}</button>` : ''}</div>`;
+  return `<div class="xp-app-row"><a href="${APP(lang)}" class="xp-app-btn">${BRAND.name} App ${ico.arrow({ size: 14 })}</a>${show ? `<button type="button" class="xp-why-btn" data-dialog="why-app-${cardId}"><svg aria-hidden="true" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5v.4M12 17h.01"/></svg>${esc(t.btn)}</button>` : ''}</div>`;
 }
 function whyDialog(lang, cardId) {
   const t = TX[lang].why;
   return `<dialog class="xp-dialog xp-dialog--sm" id="why-app-${cardId}" aria-labelledby="why-app-${cardId}-t"><div class="xp-dialog__in"><span aria-hidden="true" class="xp-glow xp-glow--dlg"></span><div class="xp-dialog__head"><h3 id="why-app-${cardId}-t">${esc(t.title)}</h3><button type="button" class="xp-x" data-close aria-label="${esc(t.close)}">${ico.close()}</button></div>
   <ul class="xp-why">${t.items.map(([a, b], i) => `<li><span aria-hidden="true" class="xp-why__ic">${ico.svg(WHY_ICONS[i], { size: 18, sw: 1.9 })}</span><span><span class="xp-why__t">${esc(a)}</span><span class="xp-why__d">${esc(b)}</span></span></li>`).join('')}</ul>
-  <a href="${APP}" target="_blank" rel="noopener" class="hm-btn hm-btn--cta hm-btn--block xp-dialog__cta">${esc(t.open)} ${ico.arrow()}</a></div></dialog>`;
+  <a href="${APP(lang)}" class="hm-btn hm-btn--cta hm-btn--block xp-dialog__cta">${esc(t.open)} ${ico.arrow()}</a></div></dialog>`;
 }
 function blocks(list, { first = '', lang, show, cardId }) {
   const r = first ? list.findIndex((b) => 'items' in b) : -1;

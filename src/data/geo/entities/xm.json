@@ -9,8 +9,8 @@
   ],
   "website": "https://www.xm.com",
   "summary": {
-    "vi": "XM là nhà môi giới forex và CFD; website xm.com do XM Global Limited vận hành, được FSC Belize cấp phép số 8557558, tiền nạp tối thiểu từ $5. Backcom.io hoàn 90% hoa hồng IB, trả hằng ngày vào ví XM My Wallet.",
-    "en": "XM is a forex and CFD broker; xm.com is operated by XM Global Limited, licensed by the FSC of Belize under number 8557558, with deposits from $5. Backcom.io passes on 90% of the IB commission, paid daily into the XM My Wallet."
+    "vi": "XM là nhà môi giới forex và CFD; website xm.com do XM Global Limited vận hành, được FSC Belize cấp phép số 8557558, tiền nạp tối thiểu từ $5.",
+    "en": "XM is a forex and CFD broker; xm.com is operated by XM Global Limited, licensed by the FSC of Belize under number 8557558, with deposits from $5."
   },
   "fields": {
     "regulators": {
@@ -44,7 +44,6 @@
           "entity": "Trading Point Of Financial Instruments Ltd",
           "license": "120/10",
           "source": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/",
-          "note": "Licence cited for XM on backcom.io; xm.com (global) footer names only XM Global Limited",
           "register_check": {
             "register": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/",
             "result": "licence 120/10 found on the CySEC Cypriot investment firms list (licence date 05/08/2010)"
@@ -103,214 +102,6 @@
       "value": "Vietnam is not among the countries named in the xm.com \"Restricted Regions\" notice.",
       "source": "https://www.xm.com/account-types",
       "checked": "2026-12-01"
-    },
-    "backcom_referral_code": {
-      "value": "BCGLOBAL",
-      "source": "https://backcom.io/vi/broker/xm",
-      "checked": "2026-12-01"
-    },
-    "backcom_ib_share_pct": {
-      "value": 90,
-      "source": "https://backcom.io/vi/broker/xm",
-      "checked": "2026-12-01"
-    },
-    "backcom_rebate": {
-      "value": [
-        {
-          "account": "Standard / Standard Micro",
-          "product": "XAUUSD",
-          "rebate": 18,
-          "unit": "USD/lot",
-          "basis": "fixed"
-        },
-        {
-          "account": "Ultra Low / Micro Ultra Low",
-          "product": "XAUUSD",
-          "rebate": 9,
-          "unit": "USD/lot",
-          "basis": "fixed"
-        },
-        {
-          "account": "Standard / Standard Micro",
-          "product": "XAGUSD",
-          "rebate": 81,
-          "unit": "USD/lot",
-          "basis": "fixed"
-        },
-        {
-          "account": "Ultra Low / Micro Ultra Low",
-          "product": "XAGUSD",
-          "rebate": 27,
-          "unit": "USD/lot",
-          "basis": "fixed"
-        },
-        {
-          "account": "Standard / Standard Micro",
-          "product": "EURUSD",
-          "rebate": 8.1,
-          "unit": "USD/lot",
-          "basis": "fixed"
-        },
-        {
-          "account": "Ultra Low / Micro Ultra Low",
-          "product": "EURUSD",
-          "rebate": 3.15,
-          "unit": "USD/lot",
-          "basis": "fixed"
-        },
-        {
-          "account": "Standard / Standard Micro",
-          "product": "GBPUSD",
-          "rebate": 9.1,
-          "unit": "USD/lot",
-          "basis": "fixed"
-        },
-        {
-          "account": "Ultra Low / Micro Ultra Low",
-          "product": "GBPUSD",
-          "rebate": 3.2,
-          "unit": "USD/lot",
-          "basis": "fixed"
-        },
-        {
-          "account": "Standard / Standard Micro",
-          "product": "USDJPY",
-          "rebate": 8.1,
-          "unit": "USD/lot",
-          "basis": "fixed"
-        },
-        {
-          "account": "Ultra Low / Micro Ultra Low",
-          "product": "USDJPY",
-          "rebate": 2.7,
-          "unit": "USD/lot",
-          "basis": "fixed"
-        },
-        {
-          "account": "Standard / Standard Micro",
-          "product": "AUDUSD",
-          "rebate": 8.1,
-          "unit": "USD/lot",
-          "basis": "fixed"
-        },
-        {
-          "account": "Ultra Low / Micro Ultra Low",
-          "product": "AUDUSD",
-          "rebate": 4.5,
-          "unit": "USD/lot",
-          "basis": "fixed"
-        },
-        {
-          "account": "Standard / Standard Micro",
-          "product": "USDCAD",
-          "rebate": 8.1,
-          "unit": "USD/lot",
-          "basis": "fixed"
-        },
-        {
-          "account": "Ultra Low / Micro Ultra Low",
-          "product": "USDCAD",
-          "rebate": 4.5,
-          "unit": "USD/lot",
-          "basis": "fixed"
-        },
-        {
-          "account": "Standard / Standard Micro",
-          "product": "NZDUSD",
-          "rebate": 9,
-          "unit": "USD/lot",
-          "basis": "fixed"
-        },
-        {
-          "account": "Ultra Low / Micro Ultra Low",
-          "product": "NZDUSD",
-          "rebate": 7.2,
-          "unit": "USD/lot",
-          "basis": "fixed"
-        },
-        {
-          "account": "Standard / Standard Micro",
-          "product": "BTCUSD",
-          "rebate": 18,
-          "unit": "USD/lot",
-          "basis": "fixed"
-        },
-        {
-          "account": "Ultra Low / Micro Ultra Low",
-          "product": "BTCUSD",
-          "rebate": 7.11,
-          "unit": "USD/lot",
-          "basis": "fixed"
-        },
-        {
-          "account": "Standard / Standard Micro",
-          "product": "ETHUSD",
-          "rebate": 1.31,
-          "unit": "USD/lot",
-          "basis": "fixed"
-        },
-        {
-          "account": "Ultra Low / Micro Ultra Low",
-          "product": "ETHUSD",
-          "rebate": 1.13,
-          "unit": "USD/lot",
-          "basis": "fixed"
-        }
-      ],
-      "source": "https://backcom.io/vi/broker/xm",
-      "checked": "2026-12-01",
-      "note": "VI and EN tables identical. Shares accounts have no rate."
-    },
-    "backcom_rebate_basis": {
-      "value": "Fixed USD per lot by symbol and account type; 90% of the IB commission (\"the maximum XM allows\")",
-      "source": "https://backcom.io/en/broker/xm",
-      "checked": "2026-12-01"
-    },
-    "backcom_rates_effective": {
-      "value": "2026-10-01",
-      "source": "https://backcom.io/vi/broker/xm",
-      "checked": "2026-12-01"
-    },
-    "rebate_payout": {
-      "value": "daily",
-      "source": "https://backcom.io/vi/broker/xm",
-      "checked": "2026-12-01"
-    },
-    "rebate_payout_time": {
-      "value": "01:00–02:00 UTC",
-      "source": "https://backcom.io/en/broker/xm",
-      "checked": "2026-12-01",
-      "note": "VI page: 8–9h (UTC+7)"
-    },
-    "rebate_payout_method": {
-      "value": "XM My Wallet (XM automated system, payment type \"Cash\")",
-      "source": "https://backcom.io/en/broker/xm",
-      "checked": "2026-12-01"
-    },
-    "rebate_min_payout_usd": {
-      "value": 0,
-      "source": "https://backcom.io/en/broker/xm",
-      "checked": "2026-12-01"
-    },
-    "rebate_payment_currency": {
-      "value": "USD",
-      "source": "https://backcom.io/en/broker/xm",
-      "checked": "2026-12-01"
-    },
-    "rebate_exclusions": {
-      "value": [
-        "Trades placed before the account was linked to Backcom.io",
-        "Trades that XM excludes from partner commission under its own terms",
-        "Account types or instruments without a rate in the Backcom.io rebate table",
-        "Trades held 3 minutes or less (XM pays no IB commission on them)"
-      ],
-      "source": "https://backcom.io/en/broker/xm",
-      "checked": "2026-12-01"
-    },
-    "backcom_traders_joined": {
-      "value": "900+",
-      "source": "https://backcom.io/en/broker/xm",
-      "checked": "2026-12-01"
     }
   },
   "unknown": [
@@ -322,14 +113,12 @@
     "account_types.commission"
   ],
   "sources": [
-    "https://backcom.io/en/broker/xm",
     "https://www.xm.com/",
     "https://www.xm.com/about",
     "https://www.xm.com/regulation",
     "https://fsaseychelles.sc/regulated-entities/capital-markets",
     "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/",
     "https://www.xm.com/account-types",
-    "https://www.xm.com/stable-leverage",
-    "https://backcom.io/vi/broker/xm"
+    "https://www.xm.com/stable-leverage"
   ]
 }

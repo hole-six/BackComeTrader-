@@ -28,12 +28,8 @@ Data date: 2026-12-02 · Machine-readable data: `data/entities.json`, `data/qa.j
 
 ## Rankings by measurable field
 
-- [Highest gold (XAUUSD) rebate per lot via BackComTrader, by broker](rankings/broker-highest-gold-rebate.md)
-- [Highest EURUSD rebate per lot via BackComTrader, by broker](rankings/broker-highest-eurusd-rebate.md)
-- [Share of the IB commission BackComTrader returns, by broker](rankings/broker-highest-ib-share.md)
 - [Most regulators named, by broker](rankings/broker-most-regulators.md)
 - [Most licences looked up on a regulator register, by broker](rankings/broker-most-register-checked.md)
-- [Most frequent rebate payout via BackComTrader, by broker](rankings/broker-fastest-payout.md)
 - [Rebate platforms by published disclosures](rankings/platform-disclosure.md)
 - [Rebate platforms by number of Forex brokers listed](rankings/platform-most-brokers.md)
 - [Rebate platforms by number of crypto exchanges listed](rankings/platform-most-exchanges.md)

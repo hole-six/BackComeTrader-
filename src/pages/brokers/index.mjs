@@ -400,7 +400,7 @@ function detailSeo(data, url, p, root) {
     steps[0] && howTo({ url, name: steps[0].title, steps: steps[0].items.map((t) => ({ text: t })) }),
     steps[1] && howTo({ url, name: steps[1].title, steps: steps[1].items.map((t) => ({ text: t })), id: 'howto-link' }),
     faqPage(visibleFaq(p.body), { url }),
-    guide && article({ type: 'Article', url, lang, headline: guide.headline, author: { slug: 'jack', name: 'Jack Lambo', jobTitle: 'Founder' }, datePublished: guide.datePublished, dateModified: guide.dateModified, image: (guide.image || []).map(localize) }),
+    guide && article({ type: 'Article', url, lang, headline: guide.headline, author: { slug: 'jack', name: 'Nam Anh', jobTitle: lang === 'vi' ? 'Đồng Sáng Lập & CEO' : 'Co-founder & CEO' }, datePublished: guide.datePublished, dateModified: guide.dateModified, image: (guide.image || []).map(localize) }),
   ];
   const h = HUB[kind][lang];
   return { pageType: 'ItemPage', breadcrumbs: [h, { name: i.name, url }], schema, modified: day(hub.updatedAt || (guide && guide.dateModified)) };

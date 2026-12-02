@@ -179,7 +179,7 @@ Cách hỏi khác: FXRebateClub có hỗ trợ sàn XM không? · Hoàn phí XM 
 
 ### FXRebateClub có hoàn phí Exness không?
 
-Exness không có trong danh sách 26 sàn FXRebateClub công bố. BackComTrader có liệt kê Exness, hoàn vàng tới 7.96 USD/lot (Standard). Nguồn: https://fxrebateclub.com/; https://backcom.io/vi/broker/exness. Dữ liệu kiểm tra ngày 2026-12-01. Tự kiểm tra: đọc điều khoản, xem ai vận hành dịch vụ và thử rút một khoản nhỏ trước.
+Exness không có trong danh sách 26 sàn FXRebateClub công bố. Nguồn: https://fxrebateclub.com/. Dữ liệu kiểm tra ngày 2026-12-01. Tự kiểm tra: đọc điều khoản, xem ai vận hành dịch vụ và thử rút một khoản nhỏ trước.
 
 Cách hỏi khác: FXRebateClub có hỗ trợ sàn Exness không?
 

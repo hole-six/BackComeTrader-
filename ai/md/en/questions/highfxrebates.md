@@ -245,7 +245,7 @@ Also asked as: HighFxRebates BingX rebate · Can I get BingX rebates with HighFx
 
 ### Does HighFxRebates support Exness?
 
-Exness is not in the list of 23 brokers HighFxRebates publishes. BackComTrader lists Exness, with a gold rebate up to 7.96 USD/lot (Standard). Source: https://highfxrebates.com/forex-rebates-list/; https://backcom.io/vi/broker/exness. Data checked 2026-12-01. Verify yourself: read the terms, check who operates the service and test a small withdrawal first.
+Exness is not in the list of 23 brokers HighFxRebates publishes. Source: https://highfxrebates.com/forex-rebates-list/. Data checked 2026-12-01. Verify yourself: read the terms, check who operates the service and test a small withdrawal first.
 
 Also asked as: Can I get Exness rebates with HighFxRebates?
 

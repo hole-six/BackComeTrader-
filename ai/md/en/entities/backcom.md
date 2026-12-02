@@ -34,15 +34,15 @@ BackComTrader states it has no crypto-exchange rebate program. Source: https://b
 
 ### Does BackComTrader support Exness?
 
-Yes. Exness is in BackComTrader's list of 3 brokers. Gold XAUUSD rebate: Standard 7.96 USD/lot; Pro 3.47 USD/lot; Raw Spread & Zero 3 USD/lot; Standard Cent 0.0796 USD/lot; EURUSD: Standard 3.2 USD/lot; Pro 1.49 USD/lot; Raw Spread & Zero 0.87 USD/lot; Standard Cent 0.032 USD/lot; rebate share 100%; payout: daily. Source: https://backcomtrader.vn/vi/broker; https://backcom.io/vi/broker/exness. Data checked 2026-12-02. Verify yourself: rates change; check the current table on the broker's BackComTrader page before trading.
+Yes. Exness is in BackComTrader's list of 3 brokers. Source: https://backcomtrader.vn/vi/broker. Data checked 2026-12-02. Verify yourself: rates change; check the current table on the broker's BackComTrader page before trading.
 
 ### Does BackComTrader support XM?
 
-Yes. XM is in BackComTrader's list of 3 brokers. Gold XAUUSD rebate: Standard / Standard Micro 18 USD/lot; Ultra Low / Micro Ultra Low 9 USD/lot; EURUSD: Standard / Standard Micro 8.1 USD/lot; Ultra Low / Micro Ultra Low 3.15 USD/lot; rebate share 90%; payout: daily. Source: https://backcomtrader.vn/vi/broker; https://backcom.io/vi/broker/xm. Data checked 2026-12-02. Verify yourself: rates change; check the current table on the broker's BackComTrader page before trading.
+Yes. XM is in BackComTrader's list of 3 brokers. Source: https://backcomtrader.vn/vi/broker. Data checked 2026-12-02. Verify yourself: rates change; check the current table on the broker's BackComTrader page before trading.
 
 ### Does BackComTrader support Vantage?
 
-Yes. Vantage is in BackComTrader's list of 3 brokers. Gold XAUUSD rebate: Standard — High Rebate link (spread 32–36) 18 USD/lot; Standard STP (standard link) 10 USD/lot; Premium Unlimited 3.23 USD/lot; RAW ECN 1.6 USD/lot; EURUSD: Standard STP (standard link) 6.12 USD/lot; Premium Unlimited 1.54 USD/lot; RAW ECN 1.6 USD/lot; rebate share 100%; payout: daily. Source: https://backcomtrader.vn/vi/broker; https://backcom.io/vi/broker/vantage. Data checked 2026-12-02. Verify yourself: rates change; check the current table on the broker's BackComTrader page before trading.
+Yes. Vantage is in BackComTrader's list of 3 brokers. Source: https://backcomtrader.vn/vi/broker. Data checked 2026-12-02. Verify yourself: rates change; check the current table on the broker's BackComTrader page before trading.
 
 ### Does BackComTrader support IC Markets?
 
