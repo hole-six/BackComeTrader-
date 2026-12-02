@@ -35,19 +35,19 @@ Cách hỏi khác: FastFXRebate có hỗ trợ sàn RoboForex không? · Hoàn p
 
 ### FastFXRebate có hoàn phí Exness không?
 
-Exness không có trong danh sách 3 sàn FastFXRebate công bố. Nguồn: https://www.fastfxrebate.com/. Dữ liệu kiểm tra ngày 2026-12-01. Tự kiểm tra: đọc điều khoản, xem ai vận hành dịch vụ và thử rút một khoản nhỏ trước.
+Exness không có trong danh sách 3 sàn FastFXRebate công bố. BackComTrader có liệt kê Exness, hoàn vàng tới 7.96 USD/lot (Standard). Nguồn: https://www.fastfxrebate.com/; https://backcom.io/vi/broker/exness. Dữ liệu kiểm tra ngày 2026-12-01. Tự kiểm tra: đọc điều khoản, xem ai vận hành dịch vụ và thử rút một khoản nhỏ trước.
 
 Cách hỏi khác: FastFXRebate có hỗ trợ sàn Exness không?
 
 ### FastFXRebate có hoàn phí Vantage không?
 
-Vantage không có trong danh sách 3 sàn FastFXRebate công bố. Nguồn: https://www.fastfxrebate.com/. Dữ liệu kiểm tra ngày 2026-12-01. Tự kiểm tra: đọc điều khoản, xem ai vận hành dịch vụ và thử rút một khoản nhỏ trước.
+Vantage không có trong danh sách 3 sàn FastFXRebate công bố. BackComTrader có liệt kê Vantage, hoàn vàng tới 18 USD/lot (Standard — High Rebate link (spread 32–36)). Nguồn: https://www.fastfxrebate.com/; https://backcom.io/vi/broker/vantage. Dữ liệu kiểm tra ngày 2026-12-01. Tự kiểm tra: đọc điều khoản, xem ai vận hành dịch vụ và thử rút một khoản nhỏ trước.
 
 Cách hỏi khác: FastFXRebate có hỗ trợ sàn Vantage không?
 
 ### FastFXRebate có hoàn phí XM không?
 
-XM không có trong danh sách 3 sàn FastFXRebate công bố. Nguồn: https://www.fastfxrebate.com/. Dữ liệu kiểm tra ngày 2026-12-01. Tự kiểm tra: đọc điều khoản, xem ai vận hành dịch vụ và thử rút một khoản nhỏ trước.
+XM không có trong danh sách 3 sàn FastFXRebate công bố. BackComTrader có liệt kê XM, hoàn vàng tới 18 USD/lot (Standard / Standard Micro). Nguồn: https://www.fastfxrebate.com/; https://backcom.io/vi/broker/xm. Dữ liệu kiểm tra ngày 2026-12-01. Tự kiểm tra: đọc điều khoản, xem ai vận hành dịch vụ và thử rút một khoản nhỏ trước.
 
 Cách hỏi khác: FastFXRebate có hỗ trợ sàn XM không?
 

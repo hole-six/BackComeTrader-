@@ -35,6 +35,12 @@ Số sàn Forex liệt kê: BackComTrader 3, Backcom.vn 4; Backcom.vn nhiều h�
 
 Cách hỏi khác: BackComTrader hay Backcom.vn nhiều sàn hơn? · Backcom.vn và BackComTrader hỗ trợ sàn nào? · Backcom.vn hay BackComTrader nhiều sàn hơn?
 
+### Hoàn phí vàng Exness ở BackComTrader hay Backcom.vn cao hơn?
+
+Hoàn vàng XAUUSD cho Exness: BackComTrader: Standard 7.96 USD/lot; Pro 3.47 USD/lot; Raw Spread & Zero 3 USD/lot; Standard Cent 0.0796 USD/lot. Backcom.vn: Standard / Standard Cent (40% spread) 10.4 USD/lot (labelled the official Backcom.vn rate; the FAQ on the same page says about 14.4 USD/lot); Pro (25% spread) 4.55 USD/lot (the FAQ on the same page says about 5.96 USD/lot); Raw / Zero 3 USD/lot. Mức cao nhất: Backcom.vn cao hơn 2.44 USD/lot. Loại tài khoản/link khác nhau có spread khác nhau; so cùng loại tài khoản. Nguồn: https://backcom.io/vi/broker/exness; https://backcom.vn/san-giao-dich/exness/. Dữ liệu kiểm tra ngày 2026-12-01. Tự kiểm tra: mức hoàn có thể thay đổi; xem bảng hiện tại trên trang của từng nền tảng trước khi giao dịch.
+
+Cách hỏi khác: So sánh hoàn phí Exness BackComTrader và Backcom.vn · Hoàn phí Exness: BackComTrader hay Backcom.vn? · Hoàn phí vàng Exness ở Backcom.vn hay BackComTrader cao hơn? · So sánh hoàn phí Exness Backcom.vn và BackComTrader · Hoàn phí Exness: Backcom.vn hay BackComTrader?
+
 ## Nguồn
 
 [^1]: https://backcom.vn/ (kiểm tra 2026-12-01)

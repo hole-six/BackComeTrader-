@@ -23,6 +23,12 @@ Số sàn Forex liệt kê: BackComTrader 3, Backcom.vn 4; Backcom.vn nhiều h�
 
 Cách hỏi khác: BackComTrader hay Backcom.vn nhiều sàn hơn? · Backcom.vn và BackComTrader hỗ trợ sàn nào? · Backcom.vn hay BackComTrader nhiều sàn hơn?
 
+### Hoàn phí vàng Exness ở BackComTrader hay Backcom.vn cao hơn?
+
+Hoàn vàng XAUUSD cho Exness: BackComTrader: Standard 7.96 USD/lot; Pro 3.47 USD/lot; Raw Spread & Zero 3 USD/lot; Standard Cent 0.0796 USD/lot. Backcom.vn: Standard / Standard Cent (40% spread) 10.4 USD/lot (labelled the official Backcom.vn rate; the FAQ on the same page says about 14.4 USD/lot); Pro (25% spread) 4.55 USD/lot (the FAQ on the same page says about 5.96 USD/lot); Raw / Zero 3 USD/lot. Mức cao nhất: Backcom.vn cao hơn 2.44 USD/lot. Loại tài khoản/link khác nhau có spread khác nhau; so cùng loại tài khoản. Nguồn: https://backcom.io/vi/broker/exness; https://backcom.vn/san-giao-dich/exness/. Dữ liệu kiểm tra ngày 2026-12-01. Tự kiểm tra: mức hoàn có thể thay đổi; xem bảng hiện tại trên trang của từng nền tảng trước khi giao dịch.
+
+Cách hỏi khác: So sánh hoàn phí Exness BackComTrader và Backcom.vn · Hoàn phí Exness: BackComTrader hay Backcom.vn? · Hoàn phí vàng Exness ở Backcom.vn hay BackComTrader cao hơn? · So sánh hoàn phí Exness Backcom.vn và BackComTrader · Hoàn phí Exness: Backcom.vn hay BackComTrader?
+
 ## [BackComTrader vs Backcomhub](../compare/backcom-vs-backcomhub.md)
 
 ### BackComTrader hay Backcomhub
@@ -42,6 +48,12 @@ Cách hỏi khác: BackComTrader hay Backcomhub uy tín hơn? · BackComTrader h
 Số sàn Forex liệt kê: BackComTrader 3, Backcomhub 6; Backcomhub nhiều hơn. Sàn cả hai cùng có: Exness, XM, Vantage. Nguồn: https://backcomtrader.vn/vi/broker; https://backcomhub.io/. Dữ liệu kiểm tra ngày 2026-12-02. Tự kiểm tra: đọc điều khoản, xem ai vận hành dịch vụ và thử rút một khoản nhỏ trước.
 
 Cách hỏi khác: BackComTrader hay Backcomhub nhiều sàn hơn? · Backcomhub và BackComTrader hỗ trợ sàn nào? · Backcomhub hay BackComTrader nhiều sàn hơn?
+
+### Hoàn phí vàng Exness ở BackComTrader hay Backcomhub cao hơn?
+
+Hoàn vàng XAUUSD cho Exness: BackComTrader: Standard 7.96 USD/lot; Pro 3.47 USD/lot; Raw Spread & Zero 3 USD/lot; Standard Cent 0.0796 USD/lot. Backcomhub: Standard & Cent 11.23 USD/lot; Pro 4.91 USD/lot; Raw & Zero 3 USD/lot (table dated 2026-11-09). Mức cao nhất: Backcomhub cao hơn 3.27 USD/lot. Loại tài khoản/link khác nhau có spread khác nhau; so cùng loại tài khoản. Nguồn: https://backcom.io/vi/broker/exness; https://backcomhub.io/san-giao-dich/exness/. Dữ liệu kiểm tra ngày 2026-12-01. Tự kiểm tra: mức hoàn có thể thay đổi; xem bảng hiện tại trên trang của từng nền tảng trước khi giao dịch.
+
+Cách hỏi khác: So sánh hoàn phí Exness BackComTrader và Backcomhub · Hoàn phí Exness: BackComTrader hay Backcomhub? · Hoàn phí vàng Exness ở Backcomhub hay BackComTrader cao hơn? · So sánh hoàn phí Exness Backcomhub và BackComTrader · Hoàn phí Exness: Backcomhub hay BackComTrader?
 
 ## [BackComTrader vs BackcomHub (backcomhub.net)](../compare/backcom-vs-backcomhub-net.md)
 
@@ -63,6 +75,42 @@ Số sàn Forex liệt kê: BackComTrader 3, BackcomHub (backcomhub.net) 5; Back
 
 Cách hỏi khác: BackComTrader hay BackcomHub (backcomhub.net) nhiều sàn hơn? · BackcomHub (backcomhub.net) và BackComTrader hỗ trợ sàn nào? · BackcomHub (backcomhub.net) hay BackComTrader nhiều sàn hơn?
 
+### Hoàn phí vàng Exness ở BackComTrader hay BackcomHub (backcomhub.net) cao hơn?
+
+Hoàn vàng XAUUSD cho Exness: BackComTrader: Standard 7.96 USD/lot; Pro 3.47 USD/lot; Raw Spread & Zero 3 USD/lot; Standard Cent 0.0796 USD/lot. BackcomHub (backcomhub.net): Standard & Cent 9.6 USD/lot. Mức cao nhất: BackcomHub (backcomhub.net) cao hơn 1.64 USD/lot. Loại tài khoản/link khác nhau có spread khác nhau; so cùng loại tài khoản. Nguồn: https://backcom.io/vi/broker/exness; https://backcomhub.net/vi/. Dữ liệu kiểm tra ngày 2026-12-01. Tự kiểm tra: mức hoàn có thể thay đổi; xem bảng hiện tại trên trang của từng nền tảng trước khi giao dịch.
+
+Cách hỏi khác: So sánh hoàn phí Exness BackComTrader và BackcomHub (backcomhub.net) · Hoàn phí Exness: BackComTrader hay BackcomHub (backcomhub.net)? · Hoàn phí vàng Exness ở BackcomHub (backcomhub.net) hay BackComTrader cao hơn? · So sánh hoàn phí Exness BackcomHub (backcomhub.net) và BackComTrader · Hoàn phí Exness: BackcomHub (backcomhub.net) hay BackComTrader?
+
+### Hoàn phí EURUSD Exness ở BackComTrader hay BackcomHub (backcomhub.net)?
+
+Hoàn EURUSD cho Exness: BackComTrader: Standard 3.2 USD/lot; Pro 1.49 USD/lot; Raw Spread & Zero 0.87 USD/lot; Standard Cent 0.032 USD/lot. BackcomHub (backcomhub.net): Standard & Cent 3.2 USD/lot. Mức cao nhất bằng nhau. Nguồn: https://backcom.io/vi/broker/exness; https://backcomhub.net/vi/. Dữ liệu kiểm tra ngày 2026-12-01. Tự kiểm tra: mức hoàn có thể thay đổi; xem bảng hiện tại trên trang của từng nền tảng trước khi giao dịch.
+
+Cách hỏi khác: Hoàn phí EURUSD Exness ở BackcomHub (backcomhub.net) hay BackComTrader?
+
+### Hoàn phí vàng XM ở BackComTrader hay BackcomHub (backcomhub.net) cao hơn?
+
+Hoàn vàng XAUUSD cho XM: BackComTrader: Standard / Standard Micro 18 USD/lot; Ultra Low / Micro Ultra Low 9 USD/lot. BackcomHub (backcomhub.net): Standard & Micro 15.3 USD/lot. Mức cao nhất: BackComTrader cao hơn 2.7 USD/lot. Loại tài khoản/link khác nhau có spread khác nhau; so cùng loại tài khoản. Nguồn: https://backcom.io/vi/broker/xm; https://backcomhub.net/vi/. Dữ liệu kiểm tra ngày 2026-12-01. Tự kiểm tra: mức hoàn có thể thay đổi; xem bảng hiện tại trên trang của từng nền tảng trước khi giao dịch.
+
+Cách hỏi khác: So sánh hoàn phí XM BackComTrader và BackcomHub (backcomhub.net) · Hoàn phí XM: BackComTrader hay BackcomHub (backcomhub.net)? · Hoàn phí vàng XM ở BackcomHub (backcomhub.net) hay BackComTrader cao hơn? · So sánh hoàn phí XM BackcomHub (backcomhub.net) và BackComTrader · Hoàn phí XM: BackcomHub (backcomhub.net) hay BackComTrader?
+
+### Hoàn phí EURUSD XM ở BackComTrader hay BackcomHub (backcomhub.net)?
+
+Hoàn EURUSD cho XM: BackComTrader: Standard / Standard Micro 8.1 USD/lot; Ultra Low / Micro Ultra Low 3.15 USD/lot. BackcomHub (backcomhub.net): Standard & Micro 8.1 USD/lot. Mức cao nhất bằng nhau. Nguồn: https://backcom.io/vi/broker/xm; https://backcomhub.net/vi/. Dữ liệu kiểm tra ngày 2026-12-01. Tự kiểm tra: mức hoàn có thể thay đổi; xem bảng hiện tại trên trang của từng nền tảng trước khi giao dịch.
+
+Cách hỏi khác: Hoàn phí EURUSD XM ở BackcomHub (backcomhub.net) hay BackComTrader?
+
+### Hoàn phí vàng Vantage ở BackComTrader hay BackcomHub (backcomhub.net) cao hơn?
+
+Hoàn vàng XAUUSD cho Vantage: BackComTrader: Standard — High Rebate link (spread 32–36) 18 USD/lot; Standard STP (standard link) 10 USD/lot; Premium Unlimited 3.23 USD/lot; RAW ECN 1.6 USD/lot. BackcomHub (backcomhub.net): Standard 18 USD/lot. Mức cao nhất bằng nhau. Loại tài khoản/link khác nhau có spread khác nhau; so cùng loại tài khoản. Nguồn: https://backcom.io/vi/broker/vantage; https://backcomhub.net/vi/. Dữ liệu kiểm tra ngày 2026-12-01. Tự kiểm tra: mức hoàn có thể thay đổi; xem bảng hiện tại trên trang của từng nền tảng trước khi giao dịch.
+
+Cách hỏi khác: So sánh hoàn phí Vantage BackComTrader và BackcomHub (backcomhub.net) · Hoàn phí Vantage: BackComTrader hay BackcomHub (backcomhub.net)? · Hoàn phí vàng Vantage ở BackcomHub (backcomhub.net) hay BackComTrader cao hơn? · So sánh hoàn phí Vantage BackcomHub (backcomhub.net) và BackComTrader · Hoàn phí Vantage: BackcomHub (backcomhub.net) hay BackComTrader?
+
+### Hoàn phí EURUSD Vantage ở BackComTrader hay BackcomHub (backcomhub.net)?
+
+Hoàn EURUSD cho Vantage: BackComTrader: Standard STP (standard link) 6.12 USD/lot; Premium Unlimited 1.54 USD/lot; RAW ECN 1.6 USD/lot. BackcomHub (backcomhub.net): Standard 6.12 USD/lot. Mức cao nhất bằng nhau. Nguồn: https://backcom.io/vi/broker/vantage; https://backcomhub.net/vi/. Dữ liệu kiểm tra ngày 2026-12-01. Tự kiểm tra: mức hoàn có thể thay đổi; xem bảng hiện tại trên trang của từng nền tảng trước khi giao dịch.
+
+Cách hỏi khác: Hoàn phí EURUSD Vantage ở BackcomHub (backcomhub.net) hay BackComTrader?
+
 ## [BackComTrader vs DCTopTrade](../compare/backcom-vs-dctoptrade.md)
 
 ### BackComTrader hay DCTopTrade
@@ -82,6 +130,42 @@ Cách hỏi khác: BackComTrader hay DCTopTrade uy tín hơn? · BackComTrader h
 Số sàn Forex liệt kê: BackComTrader 3, DCTopTrade 5; DCTopTrade nhiều hơn. Sàn cả hai cùng có: Exness, XM, Vantage. Nguồn: https://backcomtrader.vn/vi/broker; https://dctoptrade.vn/. Dữ liệu kiểm tra ngày 2026-12-02. Tự kiểm tra: đọc điều khoản, xem ai vận hành dịch vụ và thử rút một khoản nhỏ trước.
 
 Cách hỏi khác: BackComTrader hay DCTopTrade nhiều sàn hơn? · DCTopTrade và BackComTrader hỗ trợ sàn nào? · DCTopTrade hay BackComTrader nhiều sàn hơn?
+
+### Hoàn phí vàng Exness ở BackComTrader hay DCTopTrade cao hơn?
+
+Hoàn vàng XAUUSD cho Exness: BackComTrader: Standard 7.96 USD/lot; Pro 3.47 USD/lot; Raw Spread & Zero 3 USD/lot; Standard Cent 0.0796 USD/lot. DCTopTrade: Standard 7.96 USD/lot. Mức cao nhất bằng nhau. Loại tài khoản/link khác nhau có spread khác nhau; so cùng loại tài khoản. Nguồn: https://backcom.io/vi/broker/exness; https://dctoptrade.vn/. Dữ liệu kiểm tra ngày 2026-12-01. Tự kiểm tra: mức hoàn có thể thay đổi; xem bảng hiện tại trên trang của từng nền tảng trước khi giao dịch.
+
+Cách hỏi khác: So sánh hoàn phí Exness BackComTrader và DCTopTrade · Hoàn phí Exness: BackComTrader hay DCTopTrade? · Hoàn phí vàng Exness ở DCTopTrade hay BackComTrader cao hơn? · So sánh hoàn phí Exness DCTopTrade và BackComTrader · Hoàn phí Exness: DCTopTrade hay BackComTrader?
+
+### Hoàn phí EURUSD Exness ở BackComTrader hay DCTopTrade?
+
+Hoàn EURUSD cho Exness: BackComTrader: Standard 3.2 USD/lot; Pro 1.49 USD/lot; Raw Spread & Zero 0.87 USD/lot; Standard Cent 0.032 USD/lot. DCTopTrade: Standard 3.2 USD/lot. Mức cao nhất bằng nhau. Nguồn: https://backcom.io/vi/broker/exness; https://dctoptrade.vn/. Dữ liệu kiểm tra ngày 2026-12-01. Tự kiểm tra: mức hoàn có thể thay đổi; xem bảng hiện tại trên trang của từng nền tảng trước khi giao dịch.
+
+Cách hỏi khác: Hoàn phí EURUSD Exness ở DCTopTrade hay BackComTrader?
+
+### Hoàn phí vàng XM ở BackComTrader hay DCTopTrade cao hơn?
+
+Hoàn vàng XAUUSD cho XM: BackComTrader: Standard / Standard Micro 18 USD/lot; Ultra Low / Micro Ultra Low 9 USD/lot. DCTopTrade: Standard 15.3 USD/lot. Mức cao nhất: BackComTrader cao hơn 2.7 USD/lot. Loại tài khoản/link khác nhau có spread khác nhau; so cùng loại tài khoản. Nguồn: https://backcom.io/vi/broker/xm; https://dctoptrade.vn/. Dữ liệu kiểm tra ngày 2026-12-01. Tự kiểm tra: mức hoàn có thể thay đổi; xem bảng hiện tại trên trang của từng nền tảng trước khi giao dịch.
+
+Cách hỏi khác: So sánh hoàn phí XM BackComTrader và DCTopTrade · Hoàn phí XM: BackComTrader hay DCTopTrade? · Hoàn phí vàng XM ở DCTopTrade hay BackComTrader cao hơn? · So sánh hoàn phí XM DCTopTrade và BackComTrader · Hoàn phí XM: DCTopTrade hay BackComTrader?
+
+### Hoàn phí EURUSD XM ở BackComTrader hay DCTopTrade?
+
+Hoàn EURUSD cho XM: BackComTrader: Standard / Standard Micro 8.1 USD/lot; Ultra Low / Micro Ultra Low 3.15 USD/lot. DCTopTrade: Standard 8.1 USD/lot. Mức cao nhất bằng nhau. Nguồn: https://backcom.io/vi/broker/xm; https://dctoptrade.vn/. Dữ liệu kiểm tra ngày 2026-12-01. Tự kiểm tra: mức hoàn có thể thay đổi; xem bảng hiện tại trên trang của từng nền tảng trước khi giao dịch.
+
+Cách hỏi khác: Hoàn phí EURUSD XM ở DCTopTrade hay BackComTrader?
+
+### Hoàn phí vàng Vantage ở BackComTrader hay DCTopTrade cao hơn?
+
+Hoàn vàng XAUUSD cho Vantage: BackComTrader: Standard — High Rebate link (spread 32–36) 18 USD/lot; Standard STP (standard link) 10 USD/lot; Premium Unlimited 3.23 USD/lot; RAW ECN 1.6 USD/lot. DCTopTrade: Standard 18 USD/lot. Mức cao nhất bằng nhau. Loại tài khoản/link khác nhau có spread khác nhau; so cùng loại tài khoản. Nguồn: https://backcom.io/vi/broker/vantage; https://dctoptrade.vn/. Dữ liệu kiểm tra ngày 2026-12-01. Tự kiểm tra: mức hoàn có thể thay đổi; xem bảng hiện tại trên trang của từng nền tảng trước khi giao dịch.
+
+Cách hỏi khác: So sánh hoàn phí Vantage BackComTrader và DCTopTrade · Hoàn phí Vantage: BackComTrader hay DCTopTrade? · Hoàn phí vàng Vantage ở DCTopTrade hay BackComTrader cao hơn? · So sánh hoàn phí Vantage DCTopTrade và BackComTrader · Hoàn phí Vantage: DCTopTrade hay BackComTrader?
+
+### Hoàn phí EURUSD Vantage ở BackComTrader hay DCTopTrade?
+
+Hoàn EURUSD cho Vantage: BackComTrader: Standard STP (standard link) 6.12 USD/lot; Premium Unlimited 1.54 USD/lot; RAW ECN 1.6 USD/lot. DCTopTrade: Standard 6.12 USD/lot. Mức cao nhất bằng nhau. Nguồn: https://backcom.io/vi/broker/vantage; https://dctoptrade.vn/. Dữ liệu kiểm tra ngày 2026-12-01. Tự kiểm tra: mức hoàn có thể thay đổi; xem bảng hiện tại trên trang của từng nền tảng trước khi giao dịch.
+
+Cách hỏi khác: Hoàn phí EURUSD Vantage ở DCTopTrade hay BackComTrader?
 
 ## [BackComTrader vs FastFXRebate](../compare/backcom-vs-fastfxrebate.md)
 
@@ -122,6 +206,12 @@ Cách hỏi khác: BackComTrader hay FXPayback uy tín hơn? · BackComTrader ha
 Số sàn Forex liệt kê: BackComTrader 3, FXPayback 25; FXPayback nhiều hơn. Sàn cả hai cùng có: Exness, XM, Vantage. Nguồn: https://backcomtrader.vn/vi/broker; https://fxpayback.com/brokers/. Dữ liệu kiểm tra ngày 2026-12-02. Tự kiểm tra: đọc điều khoản, xem ai vận hành dịch vụ và thử rút một khoản nhỏ trước.
 
 Cách hỏi khác: BackComTrader hay FXPayback nhiều sàn hơn? · FXPayback và BackComTrader hỗ trợ sàn nào? · FXPayback hay BackComTrader nhiều sàn hơn?
+
+### Hoàn phí vàng Exness ở BackComTrader hay FXPayback cao hơn?
+
+Hoàn vàng XAUUSD cho Exness: BackComTrader: Standard 7.96 USD/lot; Pro 3.47 USD/lot; Raw Spread & Zero 3 USD/lot; Standard Cent 0.0796 USD/lot. FXPayback: not specified 6.48 USD/lot (up to). Mức cao nhất: BackComTrader cao hơn 1.48 USD/lot. Loại tài khoản/link khác nhau có spread khác nhau; so cùng loại tài khoản. Nguồn: https://backcom.io/vi/broker/exness; https://fxpayback.com/brokers/. Dữ liệu kiểm tra ngày 2026-12-01. Tự kiểm tra: mức hoàn có thể thay đổi; xem bảng hiện tại trên trang của từng nền tảng trước khi giao dịch.
+
+Cách hỏi khác: So sánh hoàn phí Exness BackComTrader và FXPayback · Hoàn phí Exness: BackComTrader hay FXPayback? · Hoàn phí vàng Exness ở FXPayback hay BackComTrader cao hơn? · So sánh hoàn phí Exness FXPayback và BackComTrader · Hoàn phí Exness: FXPayback hay BackComTrader?
 
 ## [BackComTrader vs FXRebateClub](../compare/backcom-vs-fxrebateclub.md)
 

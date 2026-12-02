@@ -35,6 +35,12 @@ Forex brokers listed: BackComTrader 3, Backcom.vn 4; Backcom.vn more. Venues bot
 
 Also asked as: Which supports more brokers, BackComTrader or Backcom.vn? · Backcom.vn vs BackComTrader supported brokers · Which supports more brokers, Backcom.vn or BackComTrader?
 
+### Exness gold rebate: BackComTrader vs Backcom.vn
+
+Gold XAUUSD rebate for Exness: BackComTrader: Standard 7.96 USD/lot; Pro 3.47 USD/lot; Raw Spread & Zero 3 USD/lot; Standard Cent 0.0796 USD/lot. Backcom.vn: Standard / Standard Cent (40% spread) 10.4 USD/lot (labelled the official Backcom.vn rate; the FAQ on the same page says about 14.4 USD/lot); Pro (25% spread) 4.55 USD/lot (the FAQ on the same page says about 5.96 USD/lot); Raw / Zero 3 USD/lot. Best rate: Backcom.vn higher by 2.44 USD/lot. Account/link types have different spreads; compare like for like. Source: https://backcom.io/vi/broker/exness; https://backcom.vn/san-giao-dich/exness/. Data checked 2026-12-01. Verify yourself: rates change; check each platform's current rate table before trading.
+
+Also asked as: Who pays more for Exness, BackComTrader or Backcom.vn? · BackComTrader or Backcom.vn for Exness rebates? · Exness gold rebate: Backcom.vn vs BackComTrader · Who pays more for Exness, Backcom.vn or BackComTrader? · Backcom.vn or BackComTrader for Exness rebates?
+
 ## Sources
 
 [^1]: https://backcom.vn/ (checked 2026-12-01)

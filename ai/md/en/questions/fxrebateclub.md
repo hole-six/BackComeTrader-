@@ -179,7 +179,7 @@ Also asked as: FXRebateClub XM rebate · Can I get XM rebates with FXRebateClub?
 
 ### Does FXRebateClub support Exness?
 
-Exness is not in the list of 26 brokers FXRebateClub publishes. Source: https://fxrebateclub.com/. Data checked 2026-12-01. Verify yourself: read the terms, check who operates the service and test a small withdrawal first.
+Exness is not in the list of 26 brokers FXRebateClub publishes. BackComTrader lists Exness, with a gold rebate up to 7.96 USD/lot (Standard). Source: https://fxrebateclub.com/; https://backcom.io/vi/broker/exness. Data checked 2026-12-01. Verify yourself: read the terms, check who operates the service and test a small withdrawal first.
 
 Also asked as: Can I get Exness rebates with FXRebateClub?
 

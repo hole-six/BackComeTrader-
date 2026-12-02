@@ -64,15 +64,15 @@ Yes. RoboForex is in FastFXRebate's list of 3 brokers. Payout: daily. Source: ht
 
 ### Does FastFXRebate support Exness?
 
-Exness is not in the list of 3 brokers FastFXRebate publishes. Source: https://www.fastfxrebate.com/. Data checked 2026-12-01. Verify yourself: read the terms, check who operates the service and test a small withdrawal first.
+Exness is not in the list of 3 brokers FastFXRebate publishes. BackComTrader lists Exness, with a gold rebate up to 7.96 USD/lot (Standard). Source: https://www.fastfxrebate.com/; https://backcom.io/vi/broker/exness. Data checked 2026-12-01. Verify yourself: read the terms, check who operates the service and test a small withdrawal first.
 
 ### Does FastFXRebate support Vantage?
 
-Vantage is not in the list of 3 brokers FastFXRebate publishes. Source: https://www.fastfxrebate.com/. Data checked 2026-12-01. Verify yourself: read the terms, check who operates the service and test a small withdrawal first.
+Vantage is not in the list of 3 brokers FastFXRebate publishes. BackComTrader lists Vantage, with a gold rebate up to 18 USD/lot (Standard — High Rebate link (spread 32–36)). Source: https://www.fastfxrebate.com/; https://backcom.io/vi/broker/vantage. Data checked 2026-12-01. Verify yourself: read the terms, check who operates the service and test a small withdrawal first.
 
 ### Does FastFXRebate support XM?
 
-XM is not in the list of 3 brokers FastFXRebate publishes. Source: https://www.fastfxrebate.com/. Data checked 2026-12-01. Verify yourself: read the terms, check who operates the service and test a small withdrawal first.
+XM is not in the list of 3 brokers FastFXRebate publishes. BackComTrader lists XM, with a gold rebate up to 18 USD/lot (Standard / Standard Micro). Source: https://www.fastfxrebate.com/; https://backcom.io/vi/broker/xm. Data checked 2026-12-01. Verify yourself: read the terms, check who operates the service and test a small withdrawal first.
 
 ### What percentage does FastFXRebate rebate?
 

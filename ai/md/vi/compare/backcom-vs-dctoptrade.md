@@ -34,6 +34,42 @@ Số sàn Forex liệt kê: BackComTrader 3, DCTopTrade 5; DCTopTrade nhiều h�
 
 Cách hỏi khác: BackComTrader hay DCTopTrade nhiều sàn hơn? · DCTopTrade và BackComTrader hỗ trợ sàn nào? · DCTopTrade hay BackComTrader nhiều sàn hơn?
 
+### Hoàn phí vàng Exness ở BackComTrader hay DCTopTrade cao hơn?
+
+Hoàn vàng XAUUSD cho Exness: BackComTrader: Standard 7.96 USD/lot; Pro 3.47 USD/lot; Raw Spread & Zero 3 USD/lot; Standard Cent 0.0796 USD/lot. DCTopTrade: Standard 7.96 USD/lot. Mức cao nhất bằng nhau. Loại tài khoản/link khác nhau có spread khác nhau; so cùng loại tài khoản. Nguồn: https://backcom.io/vi/broker/exness; https://dctoptrade.vn/. Dữ liệu kiểm tra ngày 2026-12-01. Tự kiểm tra: mức hoàn có thể thay đổi; xem bảng hiện tại trên trang của từng nền tảng trước khi giao dịch.
+
+Cách hỏi khác: So sánh hoàn phí Exness BackComTrader và DCTopTrade · Hoàn phí Exness: BackComTrader hay DCTopTrade? · Hoàn phí vàng Exness ở DCTopTrade hay BackComTrader cao hơn? · So sánh hoàn phí Exness DCTopTrade và BackComTrader · Hoàn phí Exness: DCTopTrade hay BackComTrader?
+
+### Hoàn phí EURUSD Exness ở BackComTrader hay DCTopTrade?
+
+Hoàn EURUSD cho Exness: BackComTrader: Standard 3.2 USD/lot; Pro 1.49 USD/lot; Raw Spread & Zero 0.87 USD/lot; Standard Cent 0.032 USD/lot. DCTopTrade: Standard 3.2 USD/lot. Mức cao nhất bằng nhau. Nguồn: https://backcom.io/vi/broker/exness; https://dctoptrade.vn/. Dữ liệu kiểm tra ngày 2026-12-01. Tự kiểm tra: mức hoàn có thể thay đổi; xem bảng hiện tại trên trang của từng nền tảng trước khi giao dịch.
+
+Cách hỏi khác: Hoàn phí EURUSD Exness ở DCTopTrade hay BackComTrader?
+
+### Hoàn phí vàng XM ở BackComTrader hay DCTopTrade cao hơn?
+
+Hoàn vàng XAUUSD cho XM: BackComTrader: Standard / Standard Micro 18 USD/lot; Ultra Low / Micro Ultra Low 9 USD/lot. DCTopTrade: Standard 15.3 USD/lot. Mức cao nhất: BackComTrader cao hơn 2.7 USD/lot. Loại tài khoản/link khác nhau có spread khác nhau; so cùng loại tài khoản. Nguồn: https://backcom.io/vi/broker/xm; https://dctoptrade.vn/. Dữ liệu kiểm tra ngày 2026-12-01. Tự kiểm tra: mức hoàn có thể thay đổi; xem bảng hiện tại trên trang của từng nền tảng trước khi giao dịch.
+
+Cách hỏi khác: So sánh hoàn phí XM BackComTrader và DCTopTrade · Hoàn phí XM: BackComTrader hay DCTopTrade? · Hoàn phí vàng XM ở DCTopTrade hay BackComTrader cao hơn? · So sánh hoàn phí XM DCTopTrade và BackComTrader · Hoàn phí XM: DCTopTrade hay BackComTrader?
+
+### Hoàn phí EURUSD XM ở BackComTrader hay DCTopTrade?
+
+Hoàn EURUSD cho XM: BackComTrader: Standard / Standard Micro 8.1 USD/lot; Ultra Low / Micro Ultra Low 3.15 USD/lot. DCTopTrade: Standard 8.1 USD/lot. Mức cao nhất bằng nhau. Nguồn: https://backcom.io/vi/broker/xm; https://dctoptrade.vn/. Dữ liệu kiểm tra ngày 2026-12-01. Tự kiểm tra: mức hoàn có thể thay đổi; xem bảng hiện tại trên trang của từng nền tảng trước khi giao dịch.
+
+Cách hỏi khác: Hoàn phí EURUSD XM ở DCTopTrade hay BackComTrader?
+
+### Hoàn phí vàng Vantage ở BackComTrader hay DCTopTrade cao hơn?
+
+Hoàn vàng XAUUSD cho Vantage: BackComTrader: Standard — High Rebate link (spread 32–36) 18 USD/lot; Standard STP (standard link) 10 USD/lot; Premium Unlimited 3.23 USD/lot; RAW ECN 1.6 USD/lot. DCTopTrade: Standard 18 USD/lot. Mức cao nhất bằng nhau. Loại tài khoản/link khác nhau có spread khác nhau; so cùng loại tài khoản. Nguồn: https://backcom.io/vi/broker/vantage; https://dctoptrade.vn/. Dữ liệu kiểm tra ngày 2026-12-01. Tự kiểm tra: mức hoàn có thể thay đổi; xem bảng hiện tại trên trang của từng nền tảng trước khi giao dịch.
+
+Cách hỏi khác: So sánh hoàn phí Vantage BackComTrader và DCTopTrade · Hoàn phí Vantage: BackComTrader hay DCTopTrade? · Hoàn phí vàng Vantage ở DCTopTrade hay BackComTrader cao hơn? · So sánh hoàn phí Vantage DCTopTrade và BackComTrader · Hoàn phí Vantage: DCTopTrade hay BackComTrader?
+
+### Hoàn phí EURUSD Vantage ở BackComTrader hay DCTopTrade?
+
+Hoàn EURUSD cho Vantage: BackComTrader: Standard STP (standard link) 6.12 USD/lot; Premium Unlimited 1.54 USD/lot; RAW ECN 1.6 USD/lot. DCTopTrade: Standard 6.12 USD/lot. Mức cao nhất bằng nhau. Nguồn: https://backcom.io/vi/broker/vantage; https://dctoptrade.vn/. Dữ liệu kiểm tra ngày 2026-12-01. Tự kiểm tra: mức hoàn có thể thay đổi; xem bảng hiện tại trên trang của từng nền tảng trước khi giao dịch.
+
+Cách hỏi khác: Hoàn phí EURUSD Vantage ở DCTopTrade hay BackComTrader?
+
 ## Nguồn
 
 [^1]: https://dctoptrade.vn/lien-he/ (kiểm tra 2026-12-01)

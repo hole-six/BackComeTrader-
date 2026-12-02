@@ -12,8 +12,8 @@
    ],
    "website": "https://www.exness.com",
    "summary": {
-    "vi": "Exness là nhà môi giới CFD đa tài sản; website ghi thành lập năm 2008 và khách hàng quốc tế được phục vụ bởi các pháp nhân như Exness (SC) Ltd (FSA Seychelles, giấy phép SD025).",
-    "en": "Exness is a multi-asset CFD broker; its website states it was established in 2008, and international clients are served by entities such as Exness (SC) Ltd (Seychelles FSA licence SD025)."
+    "vi": "Exness là nhà môi giới CFD đa tài sản; website ghi thành lập năm 2008 và khách hàng quốc tế được phục vụ bởi các pháp nhân như Exness (SC) Ltd (FSA Seychelles, giấy phép SD025). BackComTrader hoàn 100% hoa hồng IB, trả hằng ngày vào tài khoản giao dịch.",
+    "en": "Exness is a multi-asset CFD broker; its website states it was established in 2008, and international clients are served by entities such as Exness (SC) Ltd (Seychelles FSA licence SD025). BackComTrader passes on 100% of the IB commission, paid daily into the trading account."
    },
    "fields": {
     "founded": {
@@ -91,6 +91,7 @@
        "entity": "Exness (Cy) Ltd",
        "license": "178/12",
        "source": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/",
+       "note": "Not named in the exness.com footer; backcom.io states this entity does not serve retail clients",
        "register_check": {
         "register": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/",
         "result": "licence 178/12 found on the CySEC Cypriot investment firms list (licence date 05/09/2012)"
@@ -102,6 +103,7 @@
        "entity": "Exness (UK) Ltd",
        "license": "730729",
        "source": "https://register.fca.org.uk/s/search?q=730729&type=Companies",
+       "note": "Not named in the exness.com footer; backcom.io states this entity does not serve retail clients",
        "register_check": {
         "register": "https://register.fca.org.uk/s/search?q=730729&type=Companies",
         "result": "reference 730729 returns \"Exness (UK) Ltd\" on the FCA register search; authorisation status not read"
@@ -121,6 +123,442 @@
      "value": "Vietnam is not among the jurisdictions named in the exness.com restriction notice (the list ends with \"and others\").",
      "source": "https://www.exness.com/about-us/",
      "checked": "2026-12-01"
+    },
+    "backcom_referral_code": {
+     "value": "backcomio",
+     "source": "https://backcom.io/vi/broker/exness",
+     "checked": "2026-12-01"
+    },
+    "backcom_ib_share_pct": {
+     "value": 100,
+     "source": "https://backcom.io/vi/broker/exness",
+     "checked": "2026-12-01"
+    },
+    "backcom_rebate": {
+     "value": [
+      {
+       "account": "Standard",
+       "product": "XAUUSD",
+       "rebate": 7.96,
+       "unit": "USD/lot",
+       "basis": "live snapshot"
+      },
+      {
+       "account": "Pro",
+       "product": "XAUUSD",
+       "rebate": 3.47,
+       "unit": "USD/lot",
+       "basis": "live snapshot"
+      },
+      {
+       "account": "Raw Spread & Zero",
+       "product": "XAUUSD",
+       "rebate": 3,
+       "unit": "USD/lot",
+       "basis": "live snapshot"
+      },
+      {
+       "account": "Standard Cent",
+       "product": "XAUUSD",
+       "rebate": 0.0796,
+       "unit": "USD/lot",
+       "basis": "live snapshot"
+      },
+      {
+       "account": "Standard",
+       "product": "XAGUSD",
+       "rebate": 34,
+       "unit": "USD/lot",
+       "basis": "live snapshot"
+      },
+      {
+       "account": "Pro",
+       "product": "XAGUSD",
+       "rebate": 15,
+       "unit": "USD/lot",
+       "basis": "live snapshot"
+      },
+      {
+       "account": "Raw Spread & Zero",
+       "product": "XAGUSD",
+       "rebate": 18.5,
+       "unit": "USD/lot",
+       "basis": "live snapshot"
+      },
+      {
+       "account": "Standard Cent",
+       "product": "XAGUSD",
+       "rebate": 0.34,
+       "unit": "USD/lot",
+       "basis": "live snapshot"
+      },
+      {
+       "account": "Standard",
+       "product": "USOIL",
+       "rebate": 5.6,
+       "unit": "USD/lot",
+       "basis": "live snapshot"
+      },
+      {
+       "account": "Pro",
+       "product": "USOIL",
+       "rebate": 2.5,
+       "unit": "USD/lot",
+       "basis": "live snapshot"
+      },
+      {
+       "account": "Raw Spread & Zero",
+       "product": "USOIL",
+       "rebate": 2.37,
+       "unit": "USD/lot",
+       "basis": "live snapshot"
+      },
+      {
+       "account": "Standard Cent",
+       "product": "USOIL",
+       "rebate": 0.056,
+       "unit": "USD/lot",
+       "basis": "live snapshot"
+      },
+      {
+       "account": "Standard",
+       "product": "UKOIL",
+       "rebate": 6.8,
+       "unit": "USD/lot",
+       "basis": "live snapshot"
+      },
+      {
+       "account": "Pro",
+       "product": "UKOIL",
+       "rebate": 3,
+       "unit": "USD/lot",
+       "basis": "live snapshot"
+      },
+      {
+       "account": "Raw Spread & Zero",
+       "product": "UKOIL",
+       "rebate": 12.51,
+       "unit": "USD/lot",
+       "basis": "live snapshot"
+      },
+      {
+       "account": "Standard Cent",
+       "product": "UKOIL",
+       "rebate": 0.068,
+       "unit": "USD/lot",
+       "basis": "live snapshot"
+      },
+      {
+       "account": "Standard",
+       "product": "BTCUSD",
+       "rebate": 2.55,
+       "unit": "USD/lot",
+       "basis": "live snapshot"
+      },
+      {
+       "account": "Pro",
+       "product": "BTCUSD",
+       "rebate": 1.12,
+       "unit": "USD/lot",
+       "basis": "live snapshot"
+      },
+      {
+       "account": "Raw Spread & Zero",
+       "product": "BTCUSD",
+       "rebate": 1.75,
+       "unit": "USD/lot",
+       "basis": "live snapshot"
+      },
+      {
+       "account": "Standard Cent",
+       "product": "BTCUSD",
+       "rebate": 0.0255,
+       "unit": "USD/lot",
+       "basis": "live snapshot"
+      },
+      {
+       "account": "Standard",
+       "product": "ETHUSD",
+       "rebate": 0.4,
+       "unit": "USD/lot",
+       "basis": "live snapshot"
+      },
+      {
+       "account": "Pro",
+       "product": "ETHUSD",
+       "rebate": 0.17,
+       "unit": "USD/lot",
+       "basis": "live snapshot"
+      },
+      {
+       "account": "Raw Spread & Zero",
+       "product": "ETHUSD",
+       "rebate": 0.12,
+       "unit": "USD/lot",
+       "basis": "live snapshot"
+      },
+      {
+       "account": "Standard Cent",
+       "product": "ETHUSD",
+       "rebate": 0.004,
+       "unit": "USD/lot",
+       "basis": "live snapshot"
+      },
+      {
+       "account": "Standard",
+       "product": "EURUSD",
+       "rebate": 3.2,
+       "unit": "USD/lot",
+       "basis": "live snapshot"
+      },
+      {
+       "account": "Pro",
+       "product": "EURUSD",
+       "rebate": 1.49,
+       "unit": "USD/lot",
+       "basis": "live snapshot"
+      },
+      {
+       "account": "Raw Spread & Zero",
+       "product": "EURUSD",
+       "rebate": 0.87,
+       "unit": "USD/lot",
+       "basis": "live snapshot"
+      },
+      {
+       "account": "Standard Cent",
+       "product": "EURUSD",
+       "rebate": 0.032,
+       "unit": "USD/lot",
+       "basis": "live snapshot"
+      },
+      {
+       "account": "Standard",
+       "product": "GBPUSD",
+       "rebate": 3.99,
+       "unit": "USD/lot",
+       "basis": "live snapshot"
+      },
+      {
+       "account": "Pro",
+       "product": "GBPUSD",
+       "rebate": 1.75,
+       "unit": "USD/lot",
+       "basis": "live snapshot"
+      },
+      {
+       "account": "Raw Spread & Zero",
+       "product": "GBPUSD",
+       "rebate": 1.12,
+       "unit": "USD/lot",
+       "basis": "live snapshot"
+      },
+      {
+       "account": "Standard Cent",
+       "product": "GBPUSD",
+       "rebate": 0.0399,
+       "unit": "USD/lot",
+       "basis": "live snapshot"
+      },
+      {
+       "account": "Standard",
+       "product": "AUDUSD",
+       "rebate": 3.6,
+       "unit": "USD/lot",
+       "basis": "live snapshot"
+      },
+      {
+       "account": "Pro",
+       "product": "AUDUSD",
+       "rebate": 1.49,
+       "unit": "USD/lot",
+       "basis": "live snapshot"
+      },
+      {
+       "account": "Raw Spread & Zero",
+       "product": "AUDUSD",
+       "rebate": 1.12,
+       "unit": "USD/lot",
+       "basis": "live snapshot"
+      },
+      {
+       "account": "Standard Cent",
+       "product": "AUDUSD",
+       "rebate": 0.036,
+       "unit": "USD/lot",
+       "basis": "live snapshot"
+      },
+      {
+       "account": "Standard",
+       "product": "USDJPY",
+       "rebate": 2.64,
+       "unit": "USD/lot",
+       "basis": "live snapshot"
+      },
+      {
+       "account": "Pro",
+       "product": "USDJPY",
+       "rebate": 1.09,
+       "unit": "USD/lot",
+       "basis": "live snapshot"
+      },
+      {
+       "account": "Raw Spread & Zero",
+       "product": "USDJPY",
+       "rebate": 0.75,
+       "unit": "USD/lot",
+       "basis": "live snapshot"
+      },
+      {
+       "account": "Standard Cent",
+       "product": "USDJPY",
+       "rebate": 0.0264,
+       "unit": "USD/lot",
+       "basis": "live snapshot"
+      },
+      {
+       "account": "Standard",
+       "product": "USDCAD",
+       "rebate": 4.48,
+       "unit": "USD/lot",
+       "basis": "live snapshot"
+      },
+      {
+       "account": "Pro",
+       "product": "USDCAD",
+       "rebate": 1.92,
+       "unit": "USD/lot",
+       "basis": "live snapshot"
+      },
+      {
+       "account": "Raw Spread & Zero",
+       "product": "USDCAD",
+       "rebate": 1.25,
+       "unit": "USD/lot",
+       "basis": "live snapshot"
+      },
+      {
+       "account": "Standard Cent",
+       "product": "USDCAD",
+       "rebate": 0.0448,
+       "unit": "USD/lot",
+       "basis": "live snapshot"
+      },
+      {
+       "account": "Standard",
+       "product": "USDCHF",
+       "rebate": 6.17,
+       "unit": "USD/lot",
+       "basis": "live snapshot"
+      },
+      {
+       "account": "Pro",
+       "product": "USDCHF",
+       "rebate": 2.67,
+       "unit": "USD/lot",
+       "basis": "live snapshot"
+      },
+      {
+       "account": "Raw Spread & Zero",
+       "product": "USDCHF",
+       "rebate": 2,
+       "unit": "USD/lot",
+       "basis": "live snapshot"
+      },
+      {
+       "account": "Standard Cent",
+       "product": "USDCHF",
+       "rebate": 0.0617,
+       "unit": "USD/lot",
+       "basis": "live snapshot"
+      },
+      {
+       "account": "Standard",
+       "product": "NZDUSD",
+       "rebate": 5.6,
+       "unit": "USD/lot",
+       "basis": "live snapshot"
+      },
+      {
+       "account": "Pro",
+       "product": "NZDUSD",
+       "rebate": 2.49,
+       "unit": "USD/lot",
+       "basis": "live snapshot"
+      },
+      {
+       "account": "Raw Spread & Zero",
+       "product": "NZDUSD",
+       "rebate": 1.75,
+       "unit": "USD/lot",
+       "basis": "live snapshot"
+      },
+      {
+       "account": "Standard Cent",
+       "product": "NZDUSD",
+       "rebate": 0.056,
+       "unit": "USD/lot",
+       "basis": "live snapshot"
+      }
+     ],
+     "source": "https://backcom.io/vi/broker/exness",
+     "checked": "2026-12-01",
+     "note": "Live table refreshed every 15 minutes; snapshot \"updated 02:10 UTC, 1 Dec 2026\" (VI page: 09:10 UTC+7). VI and EN tables identical. Instruments outside the table still earn rebates at their own rate."
+    },
+    "backcom_rebate_basis": {
+     "value": "Standard and Standard Cent: 40% of the average spread; Pro: 25%; Raw Spread and Zero: fixed amount per lot per instrument (Backcom.io is an Exness Brilliant-tier partner and passes on 100% of the IB commission)",
+     "source": "https://backcom.io/en/broker/exness",
+     "checked": "2026-12-01"
+    },
+    "backcom_rates_effective": {
+     "value": "2026-12-01",
+     "source": "https://backcom.io/vi/broker/exness",
+     "checked": "2026-12-01"
+    },
+    "rebate_payout": {
+     "value": "daily",
+     "source": "https://backcom.io/vi/broker/exness",
+     "checked": "2026-12-01"
+    },
+    "rebate_payout_time": {
+     "value": "early morning UTC",
+     "source": "https://backcom.io/en/broker/exness",
+     "checked": "2026-12-01",
+     "note": "VI page: \"Buổi trưa (UTC+7)\""
+    },
+    "rebate_payout_method": {
+     "value": "trading account (Exness rebate system, payment type \"Direct\")",
+     "source": "https://backcom.io/en/broker/exness",
+     "checked": "2026-12-01"
+    },
+    "rebate_min_payout_usd": {
+     "value": 0,
+     "source": "https://backcom.io/en/broker/exness",
+     "checked": "2026-12-01",
+     "note": "Backcom.io sets no minimum; Exness does not pay amounts below $0.01"
+    },
+    "rebate_payment_currency": {
+     "value": "USD/USC",
+     "source": "https://backcom.io/en/broker/exness",
+     "checked": "2026-12-01"
+    },
+    "rebate_exclusions": {
+     "value": [
+      "Trades placed before the account was linked to Backcom.io",
+      "Trades that Exness excludes from partner commission under its own terms",
+      "Account types or instruments without a rate in the Backcom.io rebate table",
+      "Demo accounts",
+      "Copy Trading accounts and investments",
+      "Amounts below $0.01",
+      "Clients registered under Exness Limited Jordan"
+     ],
+     "source": "https://backcom.io/en/broker/exness",
+     "checked": "2026-12-01"
+    },
+    "backcom_traders_joined": {
+     "value": "1,250+",
+     "source": "https://backcom.io/en/broker/exness",
+     "checked": "2026-12-01"
     }
    },
    "unknown": [
@@ -133,13 +571,15 @@
     "withdrawal_methods"
    ],
    "sources": [
+    "https://backcom.io/en/broker/exness",
     "https://www.exness.com/legal-documents/",
     "https://www.exness.com/accounts/",
     "https://www.exness.com/trading/",
     "https://www.exness.com/about-us/",
     "https://fsaseychelles.sc/regulated-entities/capital-markets",
     "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/",
-    "https://register.fca.org.uk/s/search?q=730729&type=Companies"
+    "https://register.fca.org.uk/s/search?q=730729&type=Companies",
+    "https://backcom.io/vi/broker/exness"
    ],
    "hub": {
     "vi": {
@@ -163,8 +603,8 @@
    ],
    "website": "https://www.vantagemarkets.com",
    "summary": {
-    "vi": "Vantage (Vantage Markets) là nhà môi giới CFD đa tài sản hoạt động từ năm 2009; tài khoản mở qua website quốc tế thuộc Vantage Global Limited (VFSC Vanuatu).",
-    "en": "Vantage (Vantage Markets) is a multi-asset CFD broker operating since 2009; accounts opened on the international website are held with Vantage Global Limited (Vanuatu VFSC)."
+    "vi": "Vantage (Vantage Markets) là nhà môi giới CFD đa tài sản hoạt động từ năm 2009; tài khoản mở qua website quốc tế thuộc Vantage Global Limited (VFSC Vanuatu). BackComTrader hoàn 100% hoa hồng IB, trả hằng ngày vào tài khoản giao dịch.",
+    "en": "Vantage (Vantage Markets) is a multi-asset CFD broker operating since 2009; accounts opened on the international website are held with Vantage Global Limited (Vanuatu VFSC). BackComTrader passes on 100% of the IB commission, paid daily into the trading account."
    },
    "fields": {
     "founded": {
@@ -180,6 +620,7 @@
        "country": "Vanuatu",
        "entity": "Vantage Global Limited",
        "license": null,
+       "note": "Account-opening entity of the international site; backcom.io lists VFSC 700271",
        "register_check": {
         "register": null,
         "result": "not checked on the regulator register"
@@ -281,6 +722,291 @@
      "value": "vantagemarkets.com offers a Vietnamese-language version (https://www.vantagemarkets.com/vi/); Vietnam is not among the jurisdictions named in its regional restrictions.",
      "source": "https://www.vantagemarkets.com/",
      "checked": "2026-12-01"
+    },
+    "backcom_referral_code": {
+     "value": "supervip",
+     "source": "https://backcom.io/vi/broker/vantage",
+     "checked": "2026-12-01",
+     "note": "Code shown for the High Rebate link; the page also offers a standard link"
+    },
+    "backcom_ib_share_pct": {
+     "value": 100,
+     "source": "https://backcom.io/vi/broker/vantage",
+     "checked": "2026-12-01"
+    },
+    "backcom_rebate": {
+     "value": [
+      {
+       "account": "Standard — High Rebate link (spread 32–36)",
+       "product": "XAUUSD",
+       "rebate": 18,
+       "unit": "USD/lot",
+       "basis": "spread-based estimate"
+      },
+      {
+       "account": "Standard STP (standard link)",
+       "product": "XAUUSD",
+       "rebate": 10,
+       "unit": "USD/lot",
+       "basis": "spread-based estimate"
+      },
+      {
+       "account": "Premium Unlimited",
+       "product": "XAUUSD",
+       "rebate": 3.23,
+       "unit": "USD/lot",
+       "basis": "spread-based estimate"
+      },
+      {
+       "account": "RAW ECN",
+       "product": "XAUUSD",
+       "rebate": 1.6,
+       "unit": "USD/lot",
+       "basis": "spread-based estimate"
+      },
+      {
+       "account": "Standard STP (standard link)",
+       "product": "EURUSD",
+       "rebate": 6.12,
+       "unit": "USD/lot",
+       "basis": "spread-based estimate"
+      },
+      {
+       "account": "Premium Unlimited",
+       "product": "EURUSD",
+       "rebate": 1.54,
+       "unit": "USD/lot",
+       "basis": "spread-based estimate"
+      },
+      {
+       "account": "RAW ECN",
+       "product": "EURUSD",
+       "rebate": 1.6,
+       "unit": "USD/lot",
+       "basis": "spread-based estimate"
+      },
+      {
+       "account": "Standard STP (standard link)",
+       "product": "GBPUSD",
+       "rebate": 6.12,
+       "unit": "USD/lot",
+       "basis": "spread-based estimate"
+      },
+      {
+       "account": "Premium Unlimited",
+       "product": "GBPUSD",
+       "rebate": 1.31,
+       "unit": "USD/lot",
+       "basis": "spread-based estimate"
+      },
+      {
+       "account": "RAW ECN",
+       "product": "GBPUSD",
+       "rebate": 1.6,
+       "unit": "USD/lot",
+       "basis": "spread-based estimate"
+      },
+      {
+       "account": "Standard STP (standard link)",
+       "product": "USDJPY",
+       "rebate": 7.02,
+       "unit": "USD/lot",
+       "basis": "spread-based estimate"
+      },
+      {
+       "account": "Premium Unlimited",
+       "product": "USDJPY",
+       "rebate": 1.02,
+       "unit": "USD/lot",
+       "basis": "spread-based estimate"
+      },
+      {
+       "account": "RAW ECN",
+       "product": "USDJPY",
+       "rebate": 1.6,
+       "unit": "USD/lot",
+       "basis": "spread-based estimate"
+      },
+      {
+       "account": "Standard STP (standard link)",
+       "product": "AUDUSD",
+       "rebate": 6.91,
+       "unit": "USD/lot",
+       "basis": "spread-based estimate"
+      },
+      {
+       "account": "Premium Unlimited",
+       "product": "AUDUSD",
+       "rebate": 1.5,
+       "unit": "USD/lot",
+       "basis": "spread-based estimate"
+      },
+      {
+       "account": "RAW ECN",
+       "product": "AUDUSD",
+       "rebate": 1.6,
+       "unit": "USD/lot",
+       "basis": "spread-based estimate"
+      },
+      {
+       "account": "Standard STP (standard link)",
+       "product": "USDCAD",
+       "rebate": 6.07,
+       "unit": "USD/lot",
+       "basis": "spread-based estimate"
+      },
+      {
+       "account": "Premium Unlimited",
+       "product": "USDCAD",
+       "rebate": 2.06,
+       "unit": "USD/lot",
+       "basis": "spread-based estimate"
+      },
+      {
+       "account": "RAW ECN",
+       "product": "USDCAD",
+       "rebate": 1.6,
+       "unit": "USD/lot",
+       "basis": "spread-based estimate"
+      },
+      {
+       "account": "Standard STP (standard link)",
+       "product": "USDCHF",
+       "rebate": 8.74,
+       "unit": "USD/lot",
+       "basis": "spread-based estimate"
+      },
+      {
+       "account": "Premium Unlimited",
+       "product": "USDCHF",
+       "rebate": 2.65,
+       "unit": "USD/lot",
+       "basis": "spread-based estimate"
+      },
+      {
+       "account": "RAW ECN",
+       "product": "USDCHF",
+       "rebate": 1.6,
+       "unit": "USD/lot",
+       "basis": "spread-based estimate"
+      },
+      {
+       "account": "Standard STP (standard link)",
+       "product": "EURJPY",
+       "rebate": 7.17,
+       "unit": "USD/lot",
+       "basis": "spread-based estimate"
+      },
+      {
+       "account": "Premium Unlimited",
+       "product": "EURJPY",
+       "rebate": 2.54,
+       "unit": "USD/lot",
+       "basis": "spread-based estimate"
+      },
+      {
+       "account": "RAW ECN",
+       "product": "EURJPY",
+       "rebate": 1.6,
+       "unit": "USD/lot",
+       "basis": "spread-based estimate"
+      },
+      {
+       "account": "Standard STP (standard link)",
+       "product": "BTCUSD",
+       "rebate": 7.66,
+       "unit": "USD/lot",
+       "basis": "spread-based estimate"
+      },
+      {
+       "account": "Premium Unlimited",
+       "product": "BTCUSD",
+       "rebate": 4.76,
+       "unit": "USD/lot",
+       "basis": "spread-based estimate"
+      },
+      {
+       "account": "RAW ECN",
+       "product": "BTCUSD",
+       "rebate": 7.66,
+       "unit": "USD/lot",
+       "basis": "spread-based estimate"
+      },
+      {
+       "account": "Standard STP (standard link)",
+       "product": "ETHUSD",
+       "rebate": 1.35,
+       "unit": "USD/lot",
+       "basis": "spread-based estimate"
+      },
+      {
+       "account": "Premium Unlimited",
+       "product": "ETHUSD",
+       "rebate": 0.84,
+       "unit": "USD/lot",
+       "basis": "spread-based estimate"
+      },
+      {
+       "account": "RAW ECN",
+       "product": "ETHUSD",
+       "rebate": 1.35,
+       "unit": "USD/lot",
+       "basis": "spread-based estimate"
+      }
+     ],
+     "source": "https://backcom.io/vi/broker/vantage",
+     "checked": "2026-12-01",
+     "note": "All cells marked ≈ (spread-based estimates) on the page. VI and EN tables identical. The High Rebate link figure comes from the page hero; the table has no column for it."
+    },
+    "backcom_rebate_basis": {
+     "value": "Estimated from spread (cells marked ≈); 100% of the IB commission",
+     "source": "https://backcom.io/en/broker/vantage",
+     "checked": "2026-12-01"
+    },
+    "backcom_rates_effective": {
+     "value": "2026-10-01",
+     "source": "https://backcom.io/vi/broker/vantage",
+     "checked": "2026-12-01"
+    },
+    "rebate_payout": {
+     "value": "daily",
+     "source": "https://backcom.io/vi/broker/vantage",
+     "checked": "2026-12-01"
+    },
+    "rebate_payout_time": {
+     "value": "02:00–04:00 UTC",
+     "source": "https://backcom.io/en/broker/vantage",
+     "checked": "2026-12-01",
+     "note": "VI page: 9–11h (UTC+7)"
+    },
+    "rebate_payout_method": {
+     "value": "trading account",
+     "source": "https://backcom.io/en/broker/vantage",
+     "checked": "2026-12-01"
+    },
+    "rebate_min_payout_usd": {
+     "value": 0,
+     "source": "https://backcom.io/en/broker/vantage",
+     "checked": "2026-12-01"
+    },
+    "rebate_payment_currency": {
+     "value": "USD",
+     "source": "https://backcom.io/en/broker/vantage",
+     "checked": "2026-12-01"
+    },
+    "rebate_exclusions": {
+     "value": [
+      "Trades placed before the account was linked to Backcom.io",
+      "Trades that Vantage excludes from partner commission under its own terms",
+      "Account types or instruments without a rate in the Backcom.io rebate table"
+     ],
+     "source": "https://backcom.io/en/broker/vantage",
+     "checked": "2026-12-01"
+    },
+    "backcom_traders_joined": {
+     "value": "390+",
+     "source": "https://backcom.io/en/broker/vantage",
+     "checked": "2026-12-01"
     }
    },
    "unknown": [
@@ -291,11 +1017,13 @@
     "regulators.VFSC.license (not stated on vantagemarkets.com)"
    ],
    "sources": [
+    "https://backcom.io/en/broker/vantage",
     "https://www.vantagemarkets.com/about/",
     "https://www.vantagemarkets.com/regulations/",
     "https://register.fca.org.uk/s/search?q=590299&type=Companies",
     "https://www.vantagemarkets.com/trading/accounts/",
-    "https://www.vantagemarkets.com/"
+    "https://www.vantagemarkets.com/",
+    "https://backcom.io/vi/broker/vantage"
    ],
    "hub": {
     "vi": {
@@ -319,8 +1047,8 @@
    ],
    "website": "https://www.xm.com",
    "summary": {
-    "vi": "XM là nhà môi giới forex và CFD; website xm.com do XM Global Limited vận hành, được FSC Belize cấp phép số 8557558, tiền nạp tối thiểu từ $5.",
-    "en": "XM is a forex and CFD broker; xm.com is operated by XM Global Limited, licensed by the FSC of Belize under number 8557558, with deposits from $5."
+    "vi": "XM là nhà môi giới forex và CFD; website xm.com do XM Global Limited vận hành, được FSC Belize cấp phép số 8557558, tiền nạp tối thiểu từ $5. BackComTrader hoàn 90% hoa hồng IB, trả hằng ngày vào ví XM My Wallet.",
+    "en": "XM is a forex and CFD broker; xm.com is operated by XM Global Limited, licensed by the FSC of Belize under number 8557558, with deposits from $5. BackComTrader passes on 90% of the IB commission, paid daily into the XM My Wallet."
    },
    "fields": {
     "regulators": {
@@ -354,6 +1082,7 @@
        "entity": "Trading Point Of Financial Instruments Ltd",
        "license": "120/10",
        "source": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/",
+       "note": "Licence cited for XM on backcom.io; xm.com (global) footer names only XM Global Limited",
        "register_check": {
         "register": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/",
         "result": "licence 120/10 found on the CySEC Cypriot investment firms list (licence date 05/08/2010)"
@@ -412,6 +1141,214 @@
      "value": "Vietnam is not among the countries named in the xm.com \"Restricted Regions\" notice.",
      "source": "https://www.xm.com/account-types",
      "checked": "2026-12-01"
+    },
+    "backcom_referral_code": {
+     "value": "BCGLOBAL",
+     "source": "https://backcom.io/vi/broker/xm",
+     "checked": "2026-12-01"
+    },
+    "backcom_ib_share_pct": {
+     "value": 90,
+     "source": "https://backcom.io/vi/broker/xm",
+     "checked": "2026-12-01"
+    },
+    "backcom_rebate": {
+     "value": [
+      {
+       "account": "Standard / Standard Micro",
+       "product": "XAUUSD",
+       "rebate": 18,
+       "unit": "USD/lot",
+       "basis": "fixed"
+      },
+      {
+       "account": "Ultra Low / Micro Ultra Low",
+       "product": "XAUUSD",
+       "rebate": 9,
+       "unit": "USD/lot",
+       "basis": "fixed"
+      },
+      {
+       "account": "Standard / Standard Micro",
+       "product": "XAGUSD",
+       "rebate": 81,
+       "unit": "USD/lot",
+       "basis": "fixed"
+      },
+      {
+       "account": "Ultra Low / Micro Ultra Low",
+       "product": "XAGUSD",
+       "rebate": 27,
+       "unit": "USD/lot",
+       "basis": "fixed"
+      },
+      {
+       "account": "Standard / Standard Micro",
+       "product": "EURUSD",
+       "rebate": 8.1,
+       "unit": "USD/lot",
+       "basis": "fixed"
+      },
+      {
+       "account": "Ultra Low / Micro Ultra Low",
+       "product": "EURUSD",
+       "rebate": 3.15,
+       "unit": "USD/lot",
+       "basis": "fixed"
+      },
+      {
+       "account": "Standard / Standard Micro",
+       "product": "GBPUSD",
+       "rebate": 9.1,
+       "unit": "USD/lot",
+       "basis": "fixed"
+      },
+      {
+       "account": "Ultra Low / Micro Ultra Low",
+       "product": "GBPUSD",
+       "rebate": 3.2,
+       "unit": "USD/lot",
+       "basis": "fixed"
+      },
+      {
+       "account": "Standard / Standard Micro",
+       "product": "USDJPY",
+       "rebate": 8.1,
+       "unit": "USD/lot",
+       "basis": "fixed"
+      },
+      {
+       "account": "Ultra Low / Micro Ultra Low",
+       "product": "USDJPY",
+       "rebate": 2.7,
+       "unit": "USD/lot",
+       "basis": "fixed"
+      },
+      {
+       "account": "Standard / Standard Micro",
+       "product": "AUDUSD",
+       "rebate": 8.1,
+       "unit": "USD/lot",
+       "basis": "fixed"
+      },
+      {
+       "account": "Ultra Low / Micro Ultra Low",
+       "product": "AUDUSD",
+       "rebate": 4.5,
+       "unit": "USD/lot",
+       "basis": "fixed"
+      },
+      {
+       "account": "Standard / Standard Micro",
+       "product": "USDCAD",
+       "rebate": 8.1,
+       "unit": "USD/lot",
+       "basis": "fixed"
+      },
+      {
+       "account": "Ultra Low / Micro Ultra Low",
+       "product": "USDCAD",
+       "rebate": 4.5,
+       "unit": "USD/lot",
+       "basis": "fixed"
+      },
+      {
+       "account": "Standard / Standard Micro",
+       "product": "NZDUSD",
+       "rebate": 9,
+       "unit": "USD/lot",
+       "basis": "fixed"
+      },
+      {
+       "account": "Ultra Low / Micro Ultra Low",
+       "product": "NZDUSD",
+       "rebate": 7.2,
+       "unit": "USD/lot",
+       "basis": "fixed"
+      },
+      {
+       "account": "Standard / Standard Micro",
+       "product": "BTCUSD",
+       "rebate": 18,
+       "unit": "USD/lot",
+       "basis": "fixed"
+      },
+      {
+       "account": "Ultra Low / Micro Ultra Low",
+       "product": "BTCUSD",
+       "rebate": 7.11,
+       "unit": "USD/lot",
+       "basis": "fixed"
+      },
+      {
+       "account": "Standard / Standard Micro",
+       "product": "ETHUSD",
+       "rebate": 1.31,
+       "unit": "USD/lot",
+       "basis": "fixed"
+      },
+      {
+       "account": "Ultra Low / Micro Ultra Low",
+       "product": "ETHUSD",
+       "rebate": 1.13,
+       "unit": "USD/lot",
+       "basis": "fixed"
+      }
+     ],
+     "source": "https://backcom.io/vi/broker/xm",
+     "checked": "2026-12-01",
+     "note": "VI and EN tables identical. Shares accounts have no rate."
+    },
+    "backcom_rebate_basis": {
+     "value": "Fixed USD per lot by symbol and account type; 90% of the IB commission (\"the maximum XM allows\")",
+     "source": "https://backcom.io/en/broker/xm",
+     "checked": "2026-12-01"
+    },
+    "backcom_rates_effective": {
+     "value": "2026-10-01",
+     "source": "https://backcom.io/vi/broker/xm",
+     "checked": "2026-12-01"
+    },
+    "rebate_payout": {
+     "value": "daily",
+     "source": "https://backcom.io/vi/broker/xm",
+     "checked": "2026-12-01"
+    },
+    "rebate_payout_time": {
+     "value": "01:00–02:00 UTC",
+     "source": "https://backcom.io/en/broker/xm",
+     "checked": "2026-12-01",
+     "note": "VI page: 8–9h (UTC+7)"
+    },
+    "rebate_payout_method": {
+     "value": "XM My Wallet (XM automated system, payment type \"Cash\")",
+     "source": "https://backcom.io/en/broker/xm",
+     "checked": "2026-12-01"
+    },
+    "rebate_min_payout_usd": {
+     "value": 0,
+     "source": "https://backcom.io/en/broker/xm",
+     "checked": "2026-12-01"
+    },
+    "rebate_payment_currency": {
+     "value": "USD",
+     "source": "https://backcom.io/en/broker/xm",
+     "checked": "2026-12-01"
+    },
+    "rebate_exclusions": {
+     "value": [
+      "Trades placed before the account was linked to Backcom.io",
+      "Trades that XM excludes from partner commission under its own terms",
+      "Account types or instruments without a rate in the Backcom.io rebate table",
+      "Trades held 3 minutes or less (XM pays no IB commission on them)"
+     ],
+     "source": "https://backcom.io/en/broker/xm",
+     "checked": "2026-12-01"
+    },
+    "backcom_traders_joined": {
+     "value": "900+",
+     "source": "https://backcom.io/en/broker/xm",
+     "checked": "2026-12-01"
     }
    },
    "unknown": [
@@ -423,13 +1360,15 @@
     "account_types.commission"
    ],
    "sources": [
+    "https://backcom.io/en/broker/xm",
     "https://www.xm.com/",
     "https://www.xm.com/about",
     "https://www.xm.com/regulation",
     "https://fsaseychelles.sc/regulated-entities/capital-markets",
     "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/",
     "https://www.xm.com/account-types",
-    "https://www.xm.com/stable-leverage"
+    "https://www.xm.com/stable-leverage",
+    "https://backcom.io/vi/broker/xm"
    ],
    "hub": {
     "vi": {

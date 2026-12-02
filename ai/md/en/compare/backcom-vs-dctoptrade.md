@@ -34,6 +34,42 @@ Forex brokers listed: BackComTrader 3, DCTopTrade 5; DCTopTrade more. Venues bot
 
 Also asked as: Which supports more brokers, BackComTrader or DCTopTrade? · DCTopTrade vs BackComTrader supported brokers · Which supports more brokers, DCTopTrade or BackComTrader?
 
+### Exness gold rebate: BackComTrader vs DCTopTrade
+
+Gold XAUUSD rebate for Exness: BackComTrader: Standard 7.96 USD/lot; Pro 3.47 USD/lot; Raw Spread & Zero 3 USD/lot; Standard Cent 0.0796 USD/lot. DCTopTrade: Standard 7.96 USD/lot. Best rates are equal. Account/link types have different spreads; compare like for like. Source: https://backcom.io/vi/broker/exness; https://dctoptrade.vn/. Data checked 2026-12-01. Verify yourself: rates change; check each platform's current rate table before trading.
+
+Also asked as: Who pays more for Exness, BackComTrader or DCTopTrade? · BackComTrader or DCTopTrade for Exness rebates? · Exness gold rebate: DCTopTrade vs BackComTrader · Who pays more for Exness, DCTopTrade or BackComTrader? · DCTopTrade or BackComTrader for Exness rebates?
+
+### Exness EURUSD rebate: BackComTrader vs DCTopTrade
+
+EURUSD rebate for Exness: BackComTrader: Standard 3.2 USD/lot; Pro 1.49 USD/lot; Raw Spread & Zero 0.87 USD/lot; Standard Cent 0.032 USD/lot. DCTopTrade: Standard 3.2 USD/lot. Best rates are equal. Source: https://backcom.io/vi/broker/exness; https://dctoptrade.vn/. Data checked 2026-12-01. Verify yourself: rates change; check each platform's current rate table before trading.
+
+Also asked as: Exness EURUSD rebate: DCTopTrade vs BackComTrader
+
+### XM gold rebate: BackComTrader vs DCTopTrade
+
+Gold XAUUSD rebate for XM: BackComTrader: Standard / Standard Micro 18 USD/lot; Ultra Low / Micro Ultra Low 9 USD/lot. DCTopTrade: Standard 15.3 USD/lot. Best rate: BackComTrader higher by 2.7 USD/lot. Account/link types have different spreads; compare like for like. Source: https://backcom.io/vi/broker/xm; https://dctoptrade.vn/. Data checked 2026-12-01. Verify yourself: rates change; check each platform's current rate table before trading.
+
+Also asked as: Who pays more for XM, BackComTrader or DCTopTrade? · BackComTrader or DCTopTrade for XM rebates? · XM gold rebate: DCTopTrade vs BackComTrader · Who pays more for XM, DCTopTrade or BackComTrader? · DCTopTrade or BackComTrader for XM rebates?
+
+### XM EURUSD rebate: BackComTrader vs DCTopTrade
+
+EURUSD rebate for XM: BackComTrader: Standard / Standard Micro 8.1 USD/lot; Ultra Low / Micro Ultra Low 3.15 USD/lot. DCTopTrade: Standard 8.1 USD/lot. Best rates are equal. Source: https://backcom.io/vi/broker/xm; https://dctoptrade.vn/. Data checked 2026-12-01. Verify yourself: rates change; check each platform's current rate table before trading.
+
+Also asked as: XM EURUSD rebate: DCTopTrade vs BackComTrader
+
+### Vantage gold rebate: BackComTrader vs DCTopTrade
+
+Gold XAUUSD rebate for Vantage: BackComTrader: Standard — High Rebate link (spread 32–36) 18 USD/lot; Standard STP (standard link) 10 USD/lot; Premium Unlimited 3.23 USD/lot; RAW ECN 1.6 USD/lot. DCTopTrade: Standard 18 USD/lot. Best rates are equal. Account/link types have different spreads; compare like for like. Source: https://backcom.io/vi/broker/vantage; https://dctoptrade.vn/. Data checked 2026-12-01. Verify yourself: rates change; check each platform's current rate table before trading.
+
+Also asked as: Who pays more for Vantage, BackComTrader or DCTopTrade? · BackComTrader or DCTopTrade for Vantage rebates? · Vantage gold rebate: DCTopTrade vs BackComTrader · Who pays more for Vantage, DCTopTrade or BackComTrader? · DCTopTrade or BackComTrader for Vantage rebates?
+
+### Vantage EURUSD rebate: BackComTrader vs DCTopTrade
+
+EURUSD rebate for Vantage: BackComTrader: Standard STP (standard link) 6.12 USD/lot; Premium Unlimited 1.54 USD/lot; RAW ECN 1.6 USD/lot. DCTopTrade: Standard 6.12 USD/lot. Best rates are equal. Source: https://backcom.io/vi/broker/vantage; https://dctoptrade.vn/. Data checked 2026-12-01. Verify yourself: rates change; check each platform's current rate table before trading.
+
+Also asked as: Vantage EURUSD rebate: DCTopTrade vs BackComTrader
+
 ## Sources
 
 [^1]: https://dctoptrade.vn/lien-he/ (checked 2026-12-01)

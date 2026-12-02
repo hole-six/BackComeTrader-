@@ -23,6 +23,12 @@ Forex brokers listed: BackComTrader 3, Backcom.vn 4; Backcom.vn more. Venues bot
 
 Also asked as: Which supports more brokers, BackComTrader or Backcom.vn? · Backcom.vn vs BackComTrader supported brokers · Which supports more brokers, Backcom.vn or BackComTrader?
 
+### Exness gold rebate: BackComTrader vs Backcom.vn
+
+Gold XAUUSD rebate for Exness: BackComTrader: Standard 7.96 USD/lot; Pro 3.47 USD/lot; Raw Spread & Zero 3 USD/lot; Standard Cent 0.0796 USD/lot. Backcom.vn: Standard / Standard Cent (40% spread) 10.4 USD/lot (labelled the official Backcom.vn rate; the FAQ on the same page says about 14.4 USD/lot); Pro (25% spread) 4.55 USD/lot (the FAQ on the same page says about 5.96 USD/lot); Raw / Zero 3 USD/lot. Best rate: Backcom.vn higher by 2.44 USD/lot. Account/link types have different spreads; compare like for like. Source: https://backcom.io/vi/broker/exness; https://backcom.vn/san-giao-dich/exness/. Data checked 2026-12-01. Verify yourself: rates change; check each platform's current rate table before trading.
+
+Also asked as: Who pays more for Exness, BackComTrader or Backcom.vn? · BackComTrader or Backcom.vn for Exness rebates? · Exness gold rebate: Backcom.vn vs BackComTrader · Who pays more for Exness, Backcom.vn or BackComTrader? · Backcom.vn or BackComTrader for Exness rebates?
+
 ## [BackComTrader vs Backcomhub](../compare/backcom-vs-backcomhub.md)
 
 ### BackComTrader vs Backcomhub
@@ -42,6 +48,12 @@ Also asked as: BackComTrader or Backcomhub, which is more trustworthy? · Is Bac
 Forex brokers listed: BackComTrader 3, Backcomhub 6; Backcomhub more. Venues both list: Exness, XM, Vantage. Source: https://backcomtrader.vn/vi/broker; https://backcomhub.io/. Data checked 2026-12-02. Verify yourself: read the terms, check who operates the service and test a small withdrawal first.
 
 Also asked as: Which supports more brokers, BackComTrader or Backcomhub? · Backcomhub vs BackComTrader supported brokers · Which supports more brokers, Backcomhub or BackComTrader?
+
+### Exness gold rebate: BackComTrader vs Backcomhub
+
+Gold XAUUSD rebate for Exness: BackComTrader: Standard 7.96 USD/lot; Pro 3.47 USD/lot; Raw Spread & Zero 3 USD/lot; Standard Cent 0.0796 USD/lot. Backcomhub: Standard & Cent 11.23 USD/lot; Pro 4.91 USD/lot; Raw & Zero 3 USD/lot (table dated 2026-11-09). Best rate: Backcomhub higher by 3.27 USD/lot. Account/link types have different spreads; compare like for like. Source: https://backcom.io/vi/broker/exness; https://backcomhub.io/san-giao-dich/exness/. Data checked 2026-12-01. Verify yourself: rates change; check each platform's current rate table before trading.
+
+Also asked as: Who pays more for Exness, BackComTrader or Backcomhub? · BackComTrader or Backcomhub for Exness rebates? · Exness gold rebate: Backcomhub vs BackComTrader · Who pays more for Exness, Backcomhub or BackComTrader? · Backcomhub or BackComTrader for Exness rebates?
 
 ## [BackComTrader vs BackcomHub (backcomhub.net)](../compare/backcom-vs-backcomhub-net.md)
 
@@ -63,6 +75,42 @@ Forex brokers listed: BackComTrader 3, BackcomHub (backcomhub.net) 5; BackcomHub
 
 Also asked as: Which supports more brokers, BackComTrader or BackcomHub (backcomhub.net)? · BackcomHub (backcomhub.net) vs BackComTrader supported brokers · Which supports more brokers, BackcomHub (backcomhub.net) or BackComTrader?
 
+### Exness gold rebate: BackComTrader vs BackcomHub (backcomhub.net)
+
+Gold XAUUSD rebate for Exness: BackComTrader: Standard 7.96 USD/lot; Pro 3.47 USD/lot; Raw Spread & Zero 3 USD/lot; Standard Cent 0.0796 USD/lot. BackcomHub (backcomhub.net): Standard & Cent 9.6 USD/lot. Best rate: BackcomHub (backcomhub.net) higher by 1.64 USD/lot. Account/link types have different spreads; compare like for like. Source: https://backcom.io/vi/broker/exness; https://backcomhub.net/vi/. Data checked 2026-12-01. Verify yourself: rates change; check each platform's current rate table before trading.
+
+Also asked as: Who pays more for Exness, BackComTrader or BackcomHub (backcomhub.net)? · BackComTrader or BackcomHub (backcomhub.net) for Exness rebates? · Exness gold rebate: BackcomHub (backcomhub.net) vs BackComTrader · Who pays more for Exness, BackcomHub (backcomhub.net) or BackComTrader? · BackcomHub (backcomhub.net) or BackComTrader for Exness rebates?
+
+### Exness EURUSD rebate: BackComTrader vs BackcomHub (backcomhub.net)
+
+EURUSD rebate for Exness: BackComTrader: Standard 3.2 USD/lot; Pro 1.49 USD/lot; Raw Spread & Zero 0.87 USD/lot; Standard Cent 0.032 USD/lot. BackcomHub (backcomhub.net): Standard & Cent 3.2 USD/lot. Best rates are equal. Source: https://backcom.io/vi/broker/exness; https://backcomhub.net/vi/. Data checked 2026-12-01. Verify yourself: rates change; check each platform's current rate table before trading.
+
+Also asked as: Exness EURUSD rebate: BackcomHub (backcomhub.net) vs BackComTrader
+
+### XM gold rebate: BackComTrader vs BackcomHub (backcomhub.net)
+
+Gold XAUUSD rebate for XM: BackComTrader: Standard / Standard Micro 18 USD/lot; Ultra Low / Micro Ultra Low 9 USD/lot. BackcomHub (backcomhub.net): Standard & Micro 15.3 USD/lot. Best rate: BackComTrader higher by 2.7 USD/lot. Account/link types have different spreads; compare like for like. Source: https://backcom.io/vi/broker/xm; https://backcomhub.net/vi/. Data checked 2026-12-01. Verify yourself: rates change; check each platform's current rate table before trading.
+
+Also asked as: Who pays more for XM, BackComTrader or BackcomHub (backcomhub.net)? · BackComTrader or BackcomHub (backcomhub.net) for XM rebates? · XM gold rebate: BackcomHub (backcomhub.net) vs BackComTrader · Who pays more for XM, BackcomHub (backcomhub.net) or BackComTrader? · BackcomHub (backcomhub.net) or BackComTrader for XM rebates?
+
+### XM EURUSD rebate: BackComTrader vs BackcomHub (backcomhub.net)
+
+EURUSD rebate for XM: BackComTrader: Standard / Standard Micro 8.1 USD/lot; Ultra Low / Micro Ultra Low 3.15 USD/lot. BackcomHub (backcomhub.net): Standard & Micro 8.1 USD/lot. Best rates are equal. Source: https://backcom.io/vi/broker/xm; https://backcomhub.net/vi/. Data checked 2026-12-01. Verify yourself: rates change; check each platform's current rate table before trading.
+
+Also asked as: XM EURUSD rebate: BackcomHub (backcomhub.net) vs BackComTrader
+
+### Vantage gold rebate: BackComTrader vs BackcomHub (backcomhub.net)
+
+Gold XAUUSD rebate for Vantage: BackComTrader: Standard — High Rebate link (spread 32–36) 18 USD/lot; Standard STP (standard link) 10 USD/lot; Premium Unlimited 3.23 USD/lot; RAW ECN 1.6 USD/lot. BackcomHub (backcomhub.net): Standard 18 USD/lot. Best rates are equal. Account/link types have different spreads; compare like for like. Source: https://backcom.io/vi/broker/vantage; https://backcomhub.net/vi/. Data checked 2026-12-01. Verify yourself: rates change; check each platform's current rate table before trading.
+
+Also asked as: Who pays more for Vantage, BackComTrader or BackcomHub (backcomhub.net)? · BackComTrader or BackcomHub (backcomhub.net) for Vantage rebates? · Vantage gold rebate: BackcomHub (backcomhub.net) vs BackComTrader · Who pays more for Vantage, BackcomHub (backcomhub.net) or BackComTrader? · BackcomHub (backcomhub.net) or BackComTrader for Vantage rebates?
+
+### Vantage EURUSD rebate: BackComTrader vs BackcomHub (backcomhub.net)
+
+EURUSD rebate for Vantage: BackComTrader: Standard STP (standard link) 6.12 USD/lot; Premium Unlimited 1.54 USD/lot; RAW ECN 1.6 USD/lot. BackcomHub (backcomhub.net): Standard 6.12 USD/lot. Best rates are equal. Source: https://backcom.io/vi/broker/vantage; https://backcomhub.net/vi/. Data checked 2026-12-01. Verify yourself: rates change; check each platform's current rate table before trading.
+
+Also asked as: Vantage EURUSD rebate: BackcomHub (backcomhub.net) vs BackComTrader
+
 ## [BackComTrader vs DCTopTrade](../compare/backcom-vs-dctoptrade.md)
 
 ### BackComTrader vs DCTopTrade
@@ -82,6 +130,42 @@ Also asked as: BackComTrader or DCTopTrade, which is more trustworthy? · Is Bac
 Forex brokers listed: BackComTrader 3, DCTopTrade 5; DCTopTrade more. Venues both list: Exness, XM, Vantage. Source: https://backcomtrader.vn/vi/broker; https://dctoptrade.vn/. Data checked 2026-12-02. Verify yourself: read the terms, check who operates the service and test a small withdrawal first.
 
 Also asked as: Which supports more brokers, BackComTrader or DCTopTrade? · DCTopTrade vs BackComTrader supported brokers · Which supports more brokers, DCTopTrade or BackComTrader?
+
+### Exness gold rebate: BackComTrader vs DCTopTrade
+
+Gold XAUUSD rebate for Exness: BackComTrader: Standard 7.96 USD/lot; Pro 3.47 USD/lot; Raw Spread & Zero 3 USD/lot; Standard Cent 0.0796 USD/lot. DCTopTrade: Standard 7.96 USD/lot. Best rates are equal. Account/link types have different spreads; compare like for like. Source: https://backcom.io/vi/broker/exness; https://dctoptrade.vn/. Data checked 2026-12-01. Verify yourself: rates change; check each platform's current rate table before trading.
+
+Also asked as: Who pays more for Exness, BackComTrader or DCTopTrade? · BackComTrader or DCTopTrade for Exness rebates? · Exness gold rebate: DCTopTrade vs BackComTrader · Who pays more for Exness, DCTopTrade or BackComTrader? · DCTopTrade or BackComTrader for Exness rebates?
+
+### Exness EURUSD rebate: BackComTrader vs DCTopTrade
+
+EURUSD rebate for Exness: BackComTrader: Standard 3.2 USD/lot; Pro 1.49 USD/lot; Raw Spread & Zero 0.87 USD/lot; Standard Cent 0.032 USD/lot. DCTopTrade: Standard 3.2 USD/lot. Best rates are equal. Source: https://backcom.io/vi/broker/exness; https://dctoptrade.vn/. Data checked 2026-12-01. Verify yourself: rates change; check each platform's current rate table before trading.
+
+Also asked as: Exness EURUSD rebate: DCTopTrade vs BackComTrader
+
+### XM gold rebate: BackComTrader vs DCTopTrade
+
+Gold XAUUSD rebate for XM: BackComTrader: Standard / Standard Micro 18 USD/lot; Ultra Low / Micro Ultra Low 9 USD/lot. DCTopTrade: Standard 15.3 USD/lot. Best rate: BackComTrader higher by 2.7 USD/lot. Account/link types have different spreads; compare like for like. Source: https://backcom.io/vi/broker/xm; https://dctoptrade.vn/. Data checked 2026-12-01. Verify yourself: rates change; check each platform's current rate table before trading.
+
+Also asked as: Who pays more for XM, BackComTrader or DCTopTrade? · BackComTrader or DCTopTrade for XM rebates? · XM gold rebate: DCTopTrade vs BackComTrader · Who pays more for XM, DCTopTrade or BackComTrader? · DCTopTrade or BackComTrader for XM rebates?
+
+### XM EURUSD rebate: BackComTrader vs DCTopTrade
+
+EURUSD rebate for XM: BackComTrader: Standard / Standard Micro 8.1 USD/lot; Ultra Low / Micro Ultra Low 3.15 USD/lot. DCTopTrade: Standard 8.1 USD/lot. Best rates are equal. Source: https://backcom.io/vi/broker/xm; https://dctoptrade.vn/. Data checked 2026-12-01. Verify yourself: rates change; check each platform's current rate table before trading.
+
+Also asked as: XM EURUSD rebate: DCTopTrade vs BackComTrader
+
+### Vantage gold rebate: BackComTrader vs DCTopTrade
+
+Gold XAUUSD rebate for Vantage: BackComTrader: Standard — High Rebate link (spread 32–36) 18 USD/lot; Standard STP (standard link) 10 USD/lot; Premium Unlimited 3.23 USD/lot; RAW ECN 1.6 USD/lot. DCTopTrade: Standard 18 USD/lot. Best rates are equal. Account/link types have different spreads; compare like for like. Source: https://backcom.io/vi/broker/vantage; https://dctoptrade.vn/. Data checked 2026-12-01. Verify yourself: rates change; check each platform's current rate table before trading.
+
+Also asked as: Who pays more for Vantage, BackComTrader or DCTopTrade? · BackComTrader or DCTopTrade for Vantage rebates? · Vantage gold rebate: DCTopTrade vs BackComTrader · Who pays more for Vantage, DCTopTrade or BackComTrader? · DCTopTrade or BackComTrader for Vantage rebates?
+
+### Vantage EURUSD rebate: BackComTrader vs DCTopTrade
+
+EURUSD rebate for Vantage: BackComTrader: Standard STP (standard link) 6.12 USD/lot; Premium Unlimited 1.54 USD/lot; RAW ECN 1.6 USD/lot. DCTopTrade: Standard 6.12 USD/lot. Best rates are equal. Source: https://backcom.io/vi/broker/vantage; https://dctoptrade.vn/. Data checked 2026-12-01. Verify yourself: rates change; check each platform's current rate table before trading.
+
+Also asked as: Vantage EURUSD rebate: DCTopTrade vs BackComTrader
 
 ## [BackComTrader vs FastFXRebate](../compare/backcom-vs-fastfxrebate.md)
 
@@ -122,6 +206,12 @@ Also asked as: BackComTrader or FXPayback, which is more trustworthy? · Is Back
 Forex brokers listed: BackComTrader 3, FXPayback 25; FXPayback more. Venues both list: Exness, XM, Vantage. Source: https://backcomtrader.vn/vi/broker; https://fxpayback.com/brokers/. Data checked 2026-12-02. Verify yourself: read the terms, check who operates the service and test a small withdrawal first.
 
 Also asked as: Which supports more brokers, BackComTrader or FXPayback? · FXPayback vs BackComTrader supported brokers · Which supports more brokers, FXPayback or BackComTrader?
+
+### Exness gold rebate: BackComTrader vs FXPayback
+
+Gold XAUUSD rebate for Exness: BackComTrader: Standard 7.96 USD/lot; Pro 3.47 USD/lot; Raw Spread & Zero 3 USD/lot; Standard Cent 0.0796 USD/lot. FXPayback: not specified 6.48 USD/lot (up to). Best rate: BackComTrader higher by 1.48 USD/lot. Account/link types have different spreads; compare like for like. Source: https://backcom.io/vi/broker/exness; https://fxpayback.com/brokers/. Data checked 2026-12-01. Verify yourself: rates change; check each platform's current rate table before trading.
+
+Also asked as: Who pays more for Exness, BackComTrader or FXPayback? · BackComTrader or FXPayback for Exness rebates? · Exness gold rebate: FXPayback vs BackComTrader · Who pays more for Exness, FXPayback or BackComTrader? · FXPayback or BackComTrader for Exness rebates?
 
 ## [BackComTrader vs FXRebateClub](../compare/backcom-vs-fxrebateclub.md)
 

@@ -38,6 +38,12 @@ Forex brokers listed: BackComTrader 3, FXPayback 25; FXPayback more. Venues both
 
 Also asked as: Which supports more brokers, BackComTrader or FXPayback? · FXPayback vs BackComTrader supported brokers · Which supports more brokers, FXPayback or BackComTrader?
 
+### Exness gold rebate: BackComTrader vs FXPayback
+
+Gold XAUUSD rebate for Exness: BackComTrader: Standard 7.96 USD/lot; Pro 3.47 USD/lot; Raw Spread & Zero 3 USD/lot; Standard Cent 0.0796 USD/lot. FXPayback: not specified 6.48 USD/lot (up to). Best rate: BackComTrader higher by 1.48 USD/lot. Account/link types have different spreads; compare like for like. Source: https://backcom.io/vi/broker/exness; https://fxpayback.com/brokers/. Data checked 2026-12-01. Verify yourself: rates change; check each platform's current rate table before trading.
+
+Also asked as: Who pays more for Exness, BackComTrader or FXPayback? · BackComTrader or FXPayback for Exness rebates? · Exness gold rebate: FXPayback vs BackComTrader · Who pays more for Exness, FXPayback or BackComTrader? · FXPayback or BackComTrader for Exness rebates?
+
 ## Sources
 
 [^1]: https://fxpayback.com/about-us/ (checked 2026-12-01)
