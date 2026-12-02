@@ -47,7 +47,9 @@ function security(lang, t) {
 <section class="ap-card st-card"><h2 class="pk-h2">${esc(s('password.title'))}</h2><p class="st-desc">${esc(s('password.description'))}</p><div class="st-pw" data-st-pw><button type="button" class="ap-btn is-sm st-mt" data-st-pw-open>${esc(s('password.button'))}</button></div></section>
 <section class="ap-card st-card"><div class="st-row"><div class="pk-minw0"><h2 class="pk-h2">${esc(s('email.title'))}</h2><p class="st-desc">${esc(s('email.description'))}</p></div><span data-st-email-status>${skel('is-h6 is-w24')}</span></div></section>
 <section class="ap-card st-card" data-st-2fa><div class="st-row"><div class="pk-minw0"><h2 class="pk-h2">${esc(s('two_factor.title'))}</h2><p class="st-desc">${esc(s('two_factor.description'))}</p></div><button type="button" class="pk-switch" role="switch" aria-checked="false" aria-label="${esc(s('two_factor.toggle'))}" data-st-2fa-toggle disabled><span></span></button></div>
-<div class="st-2fa-box" data-st-2fa-box>${skel('is-h12 is-wfull')}</div></section>`;
+<div class="st-2fa-box" data-st-2fa-box>${skel('is-h12 is-wfull')}</div></section>
+<section class="ap-card st-card" data-st-sess aria-labelledby="st-sess-h"><div class="st-row"><div class="pk-minw0"><h2 id="st-sess-h" class="pk-h2">${esc(s('sessions.title'))}</h2><p class="st-desc">${esc(s('sessions.description'))}</p></div><button type="button" class="ap-btn-ghost is-sm st-sess-all" data-st-sess-all hidden>${esc(s('sessions.revoke_all'))}</button></div>
+<div class="st-wlist" data-st-sess-list>${skel('is-h16 is-wfull')}</div></section>`;
 }
 
 function wallets(lang, t) {

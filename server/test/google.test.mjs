@@ -61,7 +61,7 @@ describe('Google OAuth (code + PKCE S256 + nonce)', () => {
     const r = await signInWithGoogle(t, c, { query: 'next=' + encodeURIComponent('/app/wallet?tab=history') });
     assert.equal(r.status, 302);
     assert.equal(r.location, '/app/wallet?tab=history');
-    assert.ok(c.jar.has('__Host-bct_sid'));
+    assert.ok(c.jar.has('__Host-bct_rt'));
     assert.ok(!c.jar.has('__Host-bct_oauth'), 'oauth cookie cleared');
     const me = await c.get('/api/auth/me');
     assert.equal(me.status, 200);
@@ -116,7 +116,7 @@ describe('Google OAuth (code + PKCE S256 + nonce)', () => {
     const code = t.google.issueCode({ challenge: p.get('code_challenge'), idToken });
     const r = await c.get(`/api/auth/google/callback?code=${code}&state=forged`);
     assert.equal(r.location, '/app/login?error=google_state');
-    assert.ok(!c.jar.has('__Host-bct_sid'));
+    assert.ok(!c.jar.has('__Host-bct_rt'));
     const r2 = await t.client().get(`/api/auth/google/callback?code=${code}&state=${p.get('state')}`);
     assert.equal(r2.location, '/app/login?error=google_state');
   });
@@ -159,9 +159,26 @@ describe('Google OAuth (code + PKCE S256 + nonce)', () => {
       const c = t.client();
       const r = await signInWithGoogle(t, c, { ...opts, claims: { sub: 'x-' + name, email: `x${Math.random()}@gmail.com`, ...(opts.claims || {}) } });
       assert.equal(r.location, `/app/login?error=${code}`);
-      assert.ok(!c.jar.has('__Host-bct_sid'));
+      assert.ok(!c.jar.has('__Host-bct_rt'));
     });
   }
+
+  test('admins land on /admin after Google sign-in, except an /admin deep link or a chart callback (owner rule)', async () => {
+    const adm = { sub: 'adm-1', email: 'admin@example.com', name: 'Ad Min' };
+    const chart = '/vi/tools/chart?sym=XAUUSD&tf=1h';
+    let r = await signInWithGoogle(t, t.client(), { claims: adm, query: 'next=' + encodeURIComponent(chart) });
+    assert.equal(r.location, chart, 'chart callback kept for admins');
+    r = await signInWithGoogle(t, t.client(), { claims: adm, query: 'next=' + encodeURIComponent('/en/tools/chart') + '&locale=en' });
+    assert.equal(r.location, '/en/tools/chart');
+    r = await signInWithGoogle(t, t.client(), { claims: adm, query: 'next=' + encodeURIComponent('/admin/users?q=1') });
+    assert.equal(r.location, '/admin/users?q=1');
+    r = await signInWithGoogle(t, t.client(), { claims: adm, query: 'next=/app/dashboard' });
+    assert.equal(r.location, '/admin', 'any other callback: admin panel');
+    r = await signInWithGoogle(t, t.client(), { claims: adm, query: 'next=' + encodeURIComponent('/vi/tools/charts-fake') });
+    assert.equal(r.location, '/admin', 'only the chart path itself is an exception');
+    r = await signInWithGoogle(t, t.client(), { claims: { sub: 'u-chart', email: 'chartuser@gmail.com' }, query: 'next=' + encodeURIComponent(chart) });
+    assert.equal(r.location, chart, 'users go to the chart too');
+  });
 
   test('JWKS is cached between sign-ins', async () => {
     const before = t.google.stats.jwks;

@@ -68,11 +68,13 @@ export function createApp({ config, mailTransport = null, now = Date.now, fetchI
     codes: deriveKey(secret, 'codes'),
     totp: deriveKey(secret, 'totp'),
     viewAs: deriveKey(secret, 'view-as'),
+    access: deriveKey(secret, 'access'),
   };
   const limiter = new RateLimiter({ now });
-  const sessions = new Sessions({ db, key: keys.session, secure: config.secureCookies, now });
+  const sessions = new Sessions({ db, key: keys.session, accessKey: keys.access, secure: config.secureCookies, now, accessTtlMs: config.accessTtlMs, log });
   const roles = new Roles({ adminEmails: config.adminEmails, rootEmail: config.rootAdminEmail, walletReviewers: config.walletReviewers || [] });
   const users = new Users({ db, tokenKey: keys.token, adminEmails: config.adminEmails, roles, now });
+  users.sessions = sessions;
   const mailer = new Mailer({ db, config, transport: mailTransport, now, log, ...(mailRetryDelays ? { retryDelays: mailRetryDelays } : {}) });
   const jwks = new Jwks({ url: config.google.jwksUrl, fetchImpl, now });
   const startedAt = now();
@@ -238,7 +240,8 @@ export function createApp({ config, mailTransport = null, now = Date.now, fetchI
       ip,
       ua: String(req.headers['user-agent'] || ''),
       session() {
-        if (session === undefined) session = sessions.resolve(req, res, cookies);
+        // access token (no DB), else transparent refresh / legacy-session migration with new cookies on this response
+        if (session === undefined) session = sessions.resolve(req, res, cookies, { ip });
         return session;
       },
       user() {

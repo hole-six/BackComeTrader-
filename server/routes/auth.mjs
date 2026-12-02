@@ -5,12 +5,18 @@ import { buildAuthUrl, exchangeCode, verifyIdToken, GoogleError } from '../lib/g
 import { URL_RE, EMAIL_RE } from '../lib/users.mjs';
 import { isLocalAdmin, isReservedEmail, loginEmail } from '../lib/roles.mjs';
 import { fmtTime, describeUa } from '../mail/templates.mjs';
+import { countryOf } from '../lib/sessions.mjs';
 
 const VERIFY_TTL_MS = 48 * 3600 * 1000;
 const RESET_TTL_MS = 60 * 60 * 1000;
 const OAUTH_TTL_MS = 10 * 60 * 1000;
 const DEVICE_COOKIE_MAX_AGE = 400 * 24 * 3600;
 const MIN = 60 * 1000;
+/** The trading chart (every hub tab lives on this page): sign-in required, and its callback is kept even for admins. */
+export const CHART_PATH_RE = /^\/(vi|en)\/tools\/chart(\/|$|\?|#)/;
+const ADMIN_PATH_RE = /^\/(en\/)?admin(\/|$|\?|#)/;
+/** After sign-in admins land on the admin panel; an /admin deep link or a chart callback is the only exception. */
+export const adminKeepsCallback = (next) => ADMIN_PATH_RE.test(String(next || '')) || CHART_PATH_RE.test(String(next || ''));
 
 // A real scrypt hash of a random password: verifying against it costs the same as a real user (no timing oracle).
 let DUMMY_HASH = null;
@@ -70,9 +76,8 @@ export function registerAuthRoutes(route, app) {
 
   /** Start a session (rotating any previous one) and send the new-sign-in alert when the device or IP is new. */
   function signIn(ctx, user, { persistent, method }) {
-    const old = sessions.resolve(ctx.req, null, ctx.cookies);
-    if (old) sessions.destroy(old.rawId);
-    sessions.create(ctx.res, user.id, { persistent, ip: ctx.ip, userAgent: ctx.ua });
+    sessions.logout(ctx.cookies, 'signin'); // rotate: the previous family of this browser ends (no fixation)
+    sessions.create(ctx.res, user.id, { persistent, ip: ctx.ip, userAgent: ctx.ua, country: countryOf(ctx.req) });
     let deviceId = /^[A-Za-z0-9_-]{20,64}$/.test(ctx.cookies[deviceCookie] || '') ? ctx.cookies[deviceCookie] : null;
     if (!deviceId) {
       deviceId = randomId(24);
@@ -166,10 +171,11 @@ export function registerAuthRoutes(route, app) {
     }
     signIn(ctx, user, { persistent: st.r !== 0, method: 'google' });
     if (created) mailer.trySend('welcome', { to: user.email, locale: user.locale, data: { name: user.name, url: links.dashboard } });
-    // owner rule: admin accounts always land on the admin panel after Google sign-in (an /admin deep link is kept)
+    // owner rule: admin accounts always land on the admin panel after Google sign-in; an /admin deep link and a chart
+    // callback (/vi|en/tools/chart, sign-in required) are kept.
     const nextUrl = safeNext(st.next, origin);
     const isAdm = app.roles ? ['admin', 'staff', 'editor'].includes(app.roles.roleOf(user)) : users.isAdmin(user);
-    redirect(ctx.res, isAdm && !/^\/(en\/)?admin(\/|$|\?|#)/.test(nextUrl) ? (st.l === 'en' ? '/en/admin' : '/admin') : nextUrl);
+    redirect(ctx.res, isAdm && !adminKeepsCallback(nextUrl) ? (st.l === 'en' ? '/en/admin' : '/admin') : nextUrl);
   });
 
   // ------------------------------------------------------------------------------------------------ register
@@ -317,9 +323,88 @@ export function registerAuthRoutes(route, app) {
   });
 
   route('POST', '/api/auth/logout', (ctx) => {
-    const s = ctx.session();
-    if (s) sessions.destroy(s.rawId);
+    sessions.logout(ctx.cookies, 'logout'); // revokes this device's token family (access + refresh die together)
     sessions.clearCookie(ctx.res);
     ok(ctx.res, null, 'logged_out');
+  });
+
+  // ------------------------------------------------------------------------------------------------ tokens
+  // nginx auth_request target for the chart pages: 204 signed in, 401 not. No body, no cookies, no rotation
+  // (a subrequest cannot hand new cookies to the browser); an expired access token with a valid refresh token
+  // still passes, and the page's own /api/auth/me call then refreshes the pair.
+  route('GET', '/api/auth/check', (ctx) => {
+    const s = sessions.peek(ctx.cookies);
+    ctx.res.writeHead(s ? 204 : 401, { 'Content-Length': 0 });
+    ctx.res.end();
+  });
+
+  // nginx error_page 401 target: 302 to the login page of the page's language, the original URL (with its query
+  // string) as callbackUrl. X-Original-URI is set by nginx; ?next= works for direct links.
+  route('GET', '/api/auth/gate', (ctx) => {
+    const raw = String(ctx.req.headers['x-original-uri'] || ctx.url.searchParams.get('next') || '');
+    const next = safeNext(raw, origin, '/vi/tools/chart').replace(/^([^?#]*?)\/index\.html(?=$|[?#])/, '$1').replace(/^([^?#]+?)\/+(?=$|[?#])/, '$1');
+    const en = /^\/en(\/|$|\?|#)/.test(next);
+    redirect(ctx.res, `${en ? '/app/login' : '/vi/app/login'}?callbackUrl=${encodeURIComponent(next)}`);
+  });
+
+  // Rotate the refresh token and issue a new access token. Clients call it once after a 401, then retry.
+  route('POST', '/api/auth/refresh', (ctx) => {
+    limited(ctx, `refresh:${ctx.ip}`, 120, MIN);
+    let s = null;
+    if (sessions.readRefresh(ctx.cookies)) s = sessions.refresh(ctx.req, ctx.res, ctx.cookies, { ip: ctx.ip });
+    else s = sessions.readAccess(ctx.cookies) || sessions.migrateLegacy(ctx.req, ctx.res, ctx.cookies, { ip: ctx.ip });
+    const user = s ? users.byId(s.user_id) : null;
+    if (!user || user.status !== 'active') {
+      if (s && s.family_id) sessions.revokeFamily(s.family_id, 'inactive');
+      sessions.clearCookie(ctx.res);
+      return fail(ctx.res, 401, 'unauthenticated');
+    }
+    ok(ctx.res, { user: users.toPublic(user) }, 'refreshed');
+  });
+
+  // ------------------------------------------------------------------------------------------------ devices
+  const sessionShape = (row, currentId) => ({
+    id: row.id,
+    device: describeUa(row.user_agent || ''),
+    user_agent: row.user_agent || '',
+    ip: row.ip || null,
+    country: row.country || null,
+    created_at: new Date(row.created_at).toISOString(),
+    last_used_at: new Date(row.last_used_at).toISOString(),
+    expires_at: new Date(row.expires_at).toISOString(),
+    persistent: Boolean(row.persistent),
+    current: row.id === currentId,
+  });
+  const requireSession = (ctx) => {
+    const s = ctx.session();
+    const user = s ? ctx.user() : null;
+    if (!user) throw new HttpError(401, 'unauthenticated');
+    return { s, user };
+  };
+
+  route('GET', '/api/auth/sessions', (ctx) => {
+    const { s, user } = requireSession(ctx);
+    const rows = sessions.list(user.id).map((r) => sessionShape(r, s.family_id));
+    rows.sort((a, b) => Number(b.current) - Number(a.current));
+    ok(ctx.res, { sessions: rows });
+  });
+
+  route('DELETE', '/api/auth/sessions/:id', (ctx) => {
+    const { s, user } = requireSession(ctx);
+    const row = sessions.get(ctx.params.id);
+    if (!row || row.user_id !== user.id || row.revoked_at) return fail(ctx.res, 404, 'not_found');
+    const revoked = sessions.revokeFamily(row.id, 'device_signout');
+    const current = row.id === s.family_id;
+    if (current) sessions.clearCookie(ctx.res);
+    ok(ctx.res, { revoked, current }, 'session_revoked');
+  });
+
+  route('POST', '/api/auth/sessions/revoke-all', async (ctx) => {
+    const { s, user } = requireSession(ctx);
+    const b = obj(await readJson(ctx.req).catch(() => ({})));
+    const all = b.include_current === true || b.include_current === 1 || b.include_current === '1';
+    const revoked = sessions.revokeAllForUser(user.id, { reason: 'signout_all', except: all ? null : s.family_id });
+    if (all) sessions.clearCookie(ctx.res);
+    ok(ctx.res, { revoked, current: all }, 'sessions_revoked');
   });
 }

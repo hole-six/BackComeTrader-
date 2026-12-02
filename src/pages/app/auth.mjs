@@ -72,7 +72,7 @@ function loginPage(lang) {
   const form = `<form class="au-form" data-login novalidate>
   <div class="au-f"><label class="ap-label" for="email">${L('form.email.label')}</label><div class="au-sugwrap"><input class="ap-input au-in" id="email" name="email" type="text" autocomplete="username" inputmode="email" autocapitalize="none" spellcheck="false" placeholder="${L('form.email.placeholder')}" aria-autocomplete="list" aria-controls="email-sug" aria-expanded="false"><button type="button" class="au-clear" data-clear="email" aria-label="Clear" hidden>${icon('x')}</button><ul class="au-sug" id="email-sug" role="listbox" hidden></ul></div>${err('email')}</div>
   ${pwField('password', 'password', t('auth/login:form.password.label'), t('auth/login:form.password.placeholder'), 'current-password')}
-  <div class="au-row"><label class="au-switch"><input type="checkbox" name="remember" data-remember><span class="au-switch-t" aria-hidden="true"></span><span>${L('form.remember')}</span></label><a href="${appUrl(lang, '/forgot-password')}" class="au-link">${L('form.forgot_password')}</a></div>
+  <div class="au-row"><label class="au-switch"><input type="checkbox" name="remember" data-remember checked><span class="au-switch-t" aria-hidden="true"></span><span>${L('form.remember')}</span></label><a href="${appUrl(lang, '/forgot-password')}" class="au-link">${L('form.forgot_password')}</a></div>
   <button type="submit" class="ap-btn au-submit" data-l-busy="${L('form.submitting')}">${esc(t('common:buttons.signIn'))}</button>
   <div class="au-or"><span>${L('google.or')}</span></div>
   ${googleBtn(t('auth/login:google.continue'))}

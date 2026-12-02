@@ -59,3 +59,6 @@ Status: ✅ done & live · 🔄 in progress (who) · ⏳ waiting on owner
 - /app and /admin text: app.backcom.io + old support email (app-v2 handles; CI scrub covers the shipped output)
 - Chart: on phones the Chart tab shows the chart own bottom bar above the hub bar; merge them (chart.js)
 - Nam Anh EA (ex-LamboEA) pages: the EA download links were removed with download.backcom.io; the owner must provide the EA files/links, or the download buttons stay hidden
+- ✅ Chart requires sign-in (nginx auth_request → 302 to login with callbackUrl, query kept; client gate panel; login returns to the chart, admins included)
+- ✅ Header shows the signed-in user (name/avatar) on every page; menu: Trang quản trị (admins), App, Biểu đồ, Trang chủ, Đăng xuất; app ↔ admin ↔ home links
+- ✅ Persistent login like Facebook: access token (~15 min) + rotating refresh token (365 days, reuse detection), remember-me default on, device list + sign out devices

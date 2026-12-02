@@ -49,7 +49,7 @@ function sidebar(lang, path) {
   return `<aside class="ad-side" id="ad-side" aria-label="${L(lang, 'Điều hướng admin', 'Admin navigation')}">
 <div class="ad-side-top"><a class="ad-logo" href="${href(lang, isSitePath(path) ? '/admin' : '/admin')}" data-nav data-logo>${logoSvg('BackComTrader')}<span class="ad-sr">BackComTrader</span></a><span class="ad-logo-tag">Admin</span><button type="button" class="ad-side-x" data-drawer-close><span class="ad-sr">Close sidebar</span>${icon('x')}</button></div>
 <nav class="ad-nav" aria-label="Admin">${groups}</nav>
-<div class="ad-side-foot"><a href="${lang === 'en' ? '/app' : '/vi/app'}">${icon('external', 's3')} ${L(lang, 'Mở App khách', 'Open user app')}</a><span>v1 · ${V.slice(0, 8)}</span></div>
+<div class="ad-side-foot"><span class="ad-side-out"><a href="${lang === 'en' ? '/app/dashboard' : '/vi/app/dashboard'}">${icon('userCircle', 's3')} BackComTrader App</a><a href="${lang === 'en' ? '/en' : '/vi'}">${icon('home', 's3')} ${L(lang, 'Trang chủ', 'Home')}</a></span><span>v1 · ${V.slice(0, 8)}</span></div>
 </aside>`;
 }
 
@@ -62,6 +62,8 @@ function topbar(lang, route) {
 <button type="button" class="ad-search" data-cmd aria-label="${L(lang, 'Tìm kiếm', 'Search')}">${icon('search')}<span>${L(lang, 'Tìm trang, khách, giao dịch…', 'Search pages, customers, transactions…')}</span><kbd class="ad-kbd">Ctrl K</kbd></button>
 <div class="ad-top-r">
 <span class="ad-demo" data-demo hidden title="${L(lang, 'Không có backend trả lời nên trang đang hiện dữ liệu demo giả rõ ràng.', 'No backend answered, so this page shows clearly fake demo data.')}">Demo<span>&nbsp;${L(lang, 'data', 'data')}</span></span>
+<a class="ad-ib ad-hide-sm" href="${lang === 'en' ? '/en' : '/vi'}" title="${L(lang, 'Trang chủ', 'Home')}" data-x-home><span class="ad-sr">${L(lang, 'Trang chủ', 'Home')}</span>${icon('home')}</a>
+<a class="ad-ib ad-hide-sm" href="${lang === 'en' ? '/app/dashboard' : '/vi/app/dashboard'}" title="BackComTrader App" data-x-app><span class="ad-sr">BackComTrader App</span>${icon('userCircle')}</a>
 <a class="ad-ib ad-hide-sm" data-lang href="${altLang === 'en' ? '/en' + placeholder(route.path) : placeholder(route.path)}" hreflang="${altLang}" title="${altLang === 'en' ? 'English' : 'Tiếng Việt'}"><span class="ad-lang">${altLang.toUpperCase()}</span></a>
 <button type="button" class="ad-ib" data-theme-toggle aria-label="${L(lang, 'Đổi giao diện sáng / tối', 'Toggle light / dark')}"><span data-th-dark>${icon('sun')}</span><span data-th-light hidden>${icon('moon')}</span></button>
 <button type="button" class="ad-ib" data-notif aria-expanded="false" aria-haspopup="true"><span class="ad-sr">Notifications</span>${icon('bell')}<span class="ad-dot" data-notif-dot hidden></span></button>

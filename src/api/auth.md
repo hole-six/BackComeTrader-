@@ -37,7 +37,9 @@ and the Google callback signs the user in directly.
 
 | Cookie (https / http dev) | Content | Attributes |
 |---|---|---|
-| `__Host-bct_sid` / `bct_sid` | session: opaque 256-bit random id + HMAC signature. SQLite stores only its SHA-256. | HttpOnly, Secure, SameSite=Lax, Path=/. Max-Age 30 days, **sliding**: renewed at most once an hour on activity. With `remember:false` it is a browser-session cookie and the server-side TTL is 1 day (also sliding). |
+| `__Host-bct_at` / `bct_at` | **access token**: `a1.<userId>.<familyId>.<issuedMs>.<expiresMs>.<persistent>` + HMAC. Verified with no DB hit (signature, expiry, and an in-memory list of families revoked in the last 15 min). | HttpOnly, Secure, SameSite=Lax, Path=/. About 15 min (`ACCESS_TOKEN_TTL_S`, default 900): Max-Age 900, or a browser-session cookie when `remember:false`. |
+| `__Host-bct_rt` / `bct_rt` | **refresh token**: `<familyId>.<256-bit secret>` + HMAC. SQLite (`auth_families`) stores only its SHA-256, one row per signed-in device (token family). | HttpOnly, Secure, SameSite=Lax, Path=/. Max-Age 365 days, **sliding** (every rotation pushes it forward). With `remember:false` ("Ghi nhớ đăng nhập" off; it defaults to on) it is a browser-session cookie and the server-side expiry is 1 day (sliding). |
+| `__Host-bct_sid` / `bct_sid` | v1 session (before 2026-12-02). Still accepted once: the next request migrates it to a token family (same persistence), deletes the old row and clears this cookie. | — |
 | `__Host-bct_oauth` / `bct_oauth` | AES-256-GCM sealed `{state, nonce, PKCE verifier, next, remember, locale}` | HttpOnly, Secure, SameSite=Lax, Max-Age 600. Cleared by the callback. |
 | `__Host-bct_dev` / `bct_dev` | random device id, used only for "new sign-in" alerts | HttpOnly, Secure, SameSite=Lax, Max-Age 400 days. |
 
@@ -88,7 +90,9 @@ This is Google's redirect target. The server:
    `azp`), `exp`/`iat` with 60 s skew, `nonce` and `email_verified`;
 4. upserts the user: by Google `sub` first, then by e-mail (linking). New Google users are created verified and get the
    welcome mail;
-5. rotates the session and redirects **302** to `next`.
+5. starts a new token family (any previous one of this browser is revoked) and redirects **302** to `next`. Admins
+   (admin, staff, editor) always land on `/admin` (`/en/admin` for EN), except when `next` is an `/admin` deep link or
+   the chart (`/vi/tools/chart…`, `/en/tools/chart…`, which requires sign-in): those are kept.
 
 Linking to an existing **unverified** password account first removes that unproven password and its sessions. This
 stops pre-registration account takeover.
@@ -167,7 +171,52 @@ Request: `{"token":"…","password":"NewPass456","password_confirmation":"NewPas
 Answers `200 {"success":true,"message":null,"data":{"user":{…}}}`, or `401 {"success":false,"message":"unauthenticated","data":null}`.
 
 ### POST /api/auth/logout
-Answers `200 {message:"logged_out"}`. It deletes the server-side session and clears the cookie, and is idempotent.
+Answers `200 {message:"logged_out"}`. It revokes this browser's token family (its access and refresh tokens stop
+working at once), clears the cookies, and is idempotent.
+
+## Sessions: access + refresh tokens
+
+- **Sign-in** (password, Google, 2FA) starts a token family and sets both cookies.
+- **Every request** first checks the access cookie (no DB hit). When it has expired but the refresh cookie is valid,
+  the server **refreshes transparently** on that response: the refresh token rotates (new secret, the row keeps the
+  current and the previous hash) and a new access token is issued. Users who keep coming back stay signed in.
+- **Rotation race:** the token rotated out less than 30 s ago still gets a new access token (no new refresh token), so
+  parallel tabs and requests do not sign each other out.
+- **Reuse = theft:** presenting any older refresh token of a live family revokes the whole family (both the thief and
+  the real user must sign in again).
+- **Revocation:** logout revokes the family; changing the password (`PUT /api/user/password`) revokes every family of
+  the user and starts a new one for the current device; a password reset, a ban or an admin action revokes them all.
+- **Clients** (`assets/js/auth-client.js`, `assets/js/app/api.js`, `assets/js/admin/api.js`, `assets/js/site-auth.js`)
+  retry once after a `401`: one shared `POST /api/auth/refresh`, then the request again.
+
+### POST /api/auth/refresh
+Rotates the refresh token and issues a new access token. `200 {message:"refreshed", data:{user}}`, or
+`401 unauthenticated` (cookies cleared) when the refresh token is missing, expired, revoked or reused. Same-origin
+POST (CSRF check). 120 per IP per minute.
+
+### GET /api/auth/check
+For nginx `auth_request` (the chart pages). `204` when the cookies carry a live session, `401` otherwise; no body.
+A live access token is checked with no DB hit. An expired access token with a valid refresh token also passes, but
+nothing is rotated or set here (a subrequest cannot pass cookies to the browser): the page's own `/api/auth/me` call
+refreshes the pair.
+
+### GET /api/auth/gate
+nginx `error_page 401` target for the chart. Reads `X-Original-URI` (set by nginx) or `?next=`, and answers
+`302 /vi/app/login?callbackUrl=<that URL, query string kept>` (EN pages: `/app/login?callbackUrl=/en/tools/chart…`).
+Anything that is not a same-origin path falls back to `/vi/tools/chart`.
+
+### GET /api/auth/sessions
+Signed-in devices (active token families), current first, then most recently used:
+`{"sessions":[{"id","device":"Chrome · Windows","user_agent","ip","country":"VN"|null,"created_at","last_used_at","expires_at","persistent","current"}]}`.
+`country` is filled only when the proxy passes `CF-IPCountry` / `X-Country-Code`.
+
+### DELETE /api/auth/sessions/:id
+"Đăng xuất thiết bị": revokes that family. `200 {data:{revoked:1, current:bool}}`; when it was the current device the
+cookies are cleared too. `404` for an unknown, revoked or foreign id.
+
+### POST /api/auth/sessions/revoke-all
+"Đăng xuất tất cả": body `{"include_current":false}` revokes every other family; `true` also signs this device out.
+`200 {data:{revoked:n, current:bool}}`.
 
 ### GET /api/health
 Answers `200 {data:{status:"ok", version, uptime_s, google:"configured"|"not_configured", mail:"configured"|"not_configured"}}`.

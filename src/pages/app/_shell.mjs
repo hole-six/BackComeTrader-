@@ -274,6 +274,7 @@ const V2 = {
     'app:nav_rebates': 'Broker Rebates', 'app:nav_tasks': 'Daily Tasks', 'app:nav_shop': 'Rewards Shop', 'app:nav_connect': 'Connect a broker',
     'app:side_title': 'Your brokers', 'app:side_text': 'Rebates on Exness, XM and Vantage, tracked in one place.', 'app:side_cta': 'Connect a broker',
     'app:menu_profile': 'Profile', 'app:menu_security': 'Security', 'app:menu_support': 'Support', 'app:menu_wallets': 'Withdrawal wallets',
+    'app:menu_home': 'Home', 'app:menu_chart': 'Chart', 'app:menu_admin': 'Admin panel',
     'app:bn_home': 'Home', 'app:bn_rebates': 'Rebates', 'app:bn_connect': 'Connect', 'app:bn_history': 'History', 'app:bn_rewards': 'Rewards',
     'app:hero_proof': 'Rebates on Exness · XM · Vantage', 'dashboard/tools:categories.sentiment': 'Sentiment', 'dashboard/support:create.subject_ph': 'e.g. My Exness rebate for last week is missing', 'dashboard/settings:nav.wallets_desc': 'Whitelisted USDT wallets', 'dashboard/transactions:wd.subtitle': 'Send your rebates in USDT to a whitelisted wallet you own', 'dashboard/transactions:v2.search': 'Search ID, broker, account, amount', 'dashboard/exchanges/connect:v2.search': 'Search brokers…', 'app:hero_partners': 'Supported brokers',
     'app:hero_text': 'You pay the broker on every trade and get nothing back. With BackComTrader, every lot pays you back.',
@@ -321,6 +322,7 @@ const V2 = {
     'app:nav_rebates': 'Hoàn Phí Sàn', 'app:nav_tasks': 'Nhiệm Vụ', 'app:nav_shop': 'Đổi Thưởng', 'app:nav_connect': 'Kết nối sàn',
     'app:side_title': 'Sàn của bạn', 'app:side_text': 'Hoàn phí Exness, XM và Vantage, theo dõi tại một nơi.', 'app:side_cta': 'Kết nối sàn',
     'app:menu_profile': 'Hồ sơ', 'app:menu_security': 'Bảo mật', 'app:menu_support': 'Hỗ trợ', 'app:menu_wallets': 'Ví rút tiền',
+    'app:menu_home': 'Trang chủ', 'app:menu_chart': 'Biểu đồ', 'app:menu_admin': 'Trang quản trị',
     'app:bn_home': 'Trang chủ', 'app:bn_rebates': 'Hoàn phí', 'app:bn_connect': 'Kết nối', 'app:bn_history': 'Lịch sử', 'app:bn_rewards': 'Thưởng',
     'app:hero_proof': 'Hoàn phí Exness · XM · Vantage', 'dashboard/tools:categories.sentiment': 'Tâm lý thị trường', 'dashboard/support:create.subject_ph': 'Ví dụ: Thiếu hoàn phí Exness tuần trước', 'dashboard/settings:nav.wallets_desc': 'Ví USDT đã whitelist', 'dashboard/transactions:wd.subtitle': 'Chuyển hoàn phí bằng USDT về ví whitelist của chính bạn', 'dashboard/transactions:v2.search': 'Tìm mã, sàn, tài khoản, số tiền', 'dashboard/exchanges/connect:v2.search': 'Tìm sàn…', 'app:hero_partners': 'Sàn được hỗ trợ',
     'app:hero_text': 'Mỗi lệnh bạn đều trả phí cho sàn mà chẳng nhận lại gì. Với BackComTrader, mỗi lot đều được hoàn.',
@@ -368,6 +370,34 @@ for (const l of LANGS) Object.assign(EXTRA[l], V2[l]);
 // Withdrawal-wallet strings the captured store lacks (the page showed raw keys): owner-neutral copy, USDT wallets only.
 const WL = {"en":{"title":"Withdrawal Wallets","description":"USDT wallets you own that withdrawals can be sent to.","addresses.title":"Your wallets","addresses.no_addresses":"No wallets yet. Add a USDT wallet below.","addresses.unknown":"Unknown network","addresses.unnamed_address":"Unnamed wallet","add_addresses.title":"Add a wallet","add_addresses.network":"Network","add_addresses.address":"Wallet address","add_addresses.address_placeholder":"Paste your USDT address","add_addresses.label":"Label","add_addresses.address_required":"Please enter a wallet address","add_addresses.label_max":"Label must be 100 characters or fewer","errors.delete_failed":"Could not remove the wallet. Please try again.","errors.email_not_verified":"Verify your email before adding a wallet.","errors.failed_to_send_otp":"Could not send the code. Please try again.","errors.otp_invalid":"Enter the 6-digit code from your email.","errors.verify_failed":"Verification failed. Please try again.","otp_sent":"We sent a 6-digit code to your email.","success":"Wallet added."},"vi":{"title":"Ví Rút Tiền","description":"Các ví USDT của chính bạn mà tiền rút có thể chuyển tới.","addresses.title":"Ví của bạn","addresses.no_addresses":"Chưa có ví nào. Thêm ví USDT ở bên dưới.","addresses.unknown":"Mạng không xác định","addresses.unnamed_address":"Ví chưa đặt tên","add_addresses.title":"Thêm ví","add_addresses.network":"Mạng","add_addresses.address":"Địa chỉ ví","add_addresses.address_placeholder":"Dán địa chỉ USDT của bạn","add_addresses.label":"Nhãn","add_addresses.address_required":"Vui lòng nhập địa chỉ ví","add_addresses.label_max":"Nhãn tối đa 100 ký tự","errors.delete_failed":"Không xoá được ví. Vui lòng thử lại.","errors.email_not_verified":"Hãy xác minh email trước khi thêm ví.","errors.failed_to_send_otp":"Không gửi được mã. Vui lòng thử lại.","errors.otp_invalid":"Nhập mã 6 số trong email của bạn.","errors.verify_failed":"Xác minh thất bại. Vui lòng thử lại.","otp_sent":"Chúng tôi đã gửi mã 6 số tới email của bạn.","success":"Đã thêm ví."}};
 for (const l of LANGS) for (const [k, v] of Object.entries(WL[l])) EXTRA[l]['dashboard/settings:whitelist.' + k] = v;
+// Settings > Security > Signed-in devices (GET/DELETE /api/auth/sessions, POST /api/auth/sessions/revoke-all).
+const SESS = {
+  en: {
+    title: 'Signed-in devices', description: 'Browsers and devices that are signed in to your account. Sign out any device you do not recognise.',
+    current: 'This device', active_now: 'Active now', last_used: 'Active {{time}}', signed_in: 'Signed in {{date}}', temporary: 'Until browser closes',
+    unknown_device: 'Unknown device', revoke: 'Sign out device', revoke_here: 'Sign out here', revoke_all: 'Sign out all other devices',
+    confirm_one_title: 'Sign out this device?', confirm_one_text: '{{device}} will need to sign in again.',
+    confirm_current_title: 'Sign out on this device?', confirm_current_text: 'You will be signed out here right away and taken to the sign-in page.',
+    confirm_all_title: 'Sign out all other devices?', confirm_all_text: 'Every other browser and device will need to sign in again. You stay signed in here.',
+    include_current: 'Also sign out this device', confirm: 'Sign out',
+    revoked: 'Device signed out', revoked_all: 'Signed out {{n}} device(s)', none_other: 'No other devices are signed in.',
+    empty: 'No signed-in devices to show.', unavailable: 'The device list is not available right now. Please try again later.',
+    failed: 'Could not sign out the device. Please try again.', retry: 'Try again',
+  },
+  vi: {
+    title: 'Thiết bị đã đăng nhập', description: 'Các trình duyệt và thiết bị đang đăng nhập vào tài khoản của bạn. Hãy đăng xuất thiết bị bạn không nhận ra.',
+    current: 'Thiết bị này', active_now: 'Đang hoạt động', last_used: 'Hoạt động {{time}}', signed_in: 'Đăng nhập lúc {{date}}', temporary: 'Đến khi đóng trình duyệt',
+    unknown_device: 'Thiết bị không xác định', revoke: 'Đăng xuất thiết bị', revoke_here: 'Đăng xuất tại đây', revoke_all: 'Đăng xuất tất cả thiết bị khác',
+    confirm_one_title: 'Đăng xuất thiết bị này?', confirm_one_text: '{{device}} sẽ phải đăng nhập lại.',
+    confirm_current_title: 'Đăng xuất trên thiết bị này?', confirm_current_text: 'Bạn sẽ bị đăng xuất ngay tại đây và chuyển tới trang đăng nhập.',
+    confirm_all_title: 'Đăng xuất tất cả thiết bị khác?', confirm_all_text: 'Mọi trình duyệt và thiết bị khác sẽ phải đăng nhập lại. Bạn vẫn giữ đăng nhập trên thiết bị này.',
+    include_current: 'Đăng xuất cả thiết bị này', confirm: 'Đăng xuất',
+    revoked: 'Đã đăng xuất thiết bị', revoked_all: 'Đã đăng xuất {{n}} thiết bị', none_other: 'Không có thiết bị nào khác đang đăng nhập.',
+    empty: 'Chưa có thiết bị nào để hiển thị.', unavailable: 'Hiện chưa xem được danh sách thiết bị. Vui lòng thử lại sau.',
+    failed: 'Không đăng xuất được thiết bị. Vui lòng thử lại.', retry: 'Thử lại',
+  },
+};
+for (const l of LANGS) for (const [k, v] of Object.entries(SESS[l])) EXTRA[l]['dashboard/settings:tabs.security.sessions.' + k] = v;
 
 function lookup(lang, key) {
   if (EXTRA[lang] && key in EXTRA[lang]) return EXTRA[lang][key];
@@ -517,7 +547,13 @@ export const RESOURCES = [
   { key: 'blog', label: 'dashboard/navigation:menu.blog', href: (lang) => `/${lang}/blog`, icon: 'blog', external: true },
   { key: 'docs', label: 'dashboard/navigation:menu.documentation', href: '/docs', icon: 'book' },
   { key: 'install', label: 'dashboard/navigation:install.menu', href: '/install', icon: 'download' },
+  // Cross-links out of the app (same tab): public site home, the chart, and the admin panel (admin/staff/editor only;
+  // rendered hidden with data-admin-link, shell.js reveals it after /me).
+  { key: 'home', label: 'app:menu_home', href: (lang) => (lang === 'vi' ? '/vi' : '/en'), icon: 'home', site: true },
+  { key: 'chart', label: 'app:menu_chart', href: (lang) => (lang === 'vi' ? '/vi/tools/chart' : '/en/tools/chart'), icon: 'chartLine', site: true },
+  { key: 'admin', label: 'app:menu_admin', href: (lang) => (lang === 'vi' ? '/admin' : '/en/admin'), icon: 'shield', site: true, adminOnly: true },
 ];
+const SITE_LINKS = Object.fromEntries(RESOURCES.filter((r) => r.site).map((r) => [r.key, r]));
 // Mobile bottom navigation: Home · Rebates · [Connect] · History · Rewards (the centre item is the raised gold action).
 export const BOTTOM = [
   { label: 'app:bn_home', href: '/dashboard', icon: 'home' },
@@ -561,6 +597,7 @@ function sidebar(lang, path, t) {
   const groups = NAV_GROUPS.map((g) => `<p class="ap-nav-sec" id="ap-sec-${g.key}"><span>${esc(t(g.label))}</span></p><ul role="list" class="ap-nav-list" aria-labelledby="ap-sec-${g.key}">${g.items.map((it) => navItem(lang, path, t, it, 'side')).join('')}</ul>`).join('');
   const res = RESOURCES.map((r) => {
     if (r.external) return `<a href="${r.href(lang)}" target="_blank" rel="noopener" class="lg-item ap-nav-item" title="${esc(t(r.label))}">${icon(r.icon, 'ap-nav-ic')}<span class="ap-nav-label">${esc(t(r.label))}</span>${icon('external', 'ap-nav-ext')}</a>`;
+    if (r.site) return `<a href="${r.href(lang)}" class="lg-item ap-nav-item" title="${esc(t(r.label))}"${r.adminOnly ? ' data-admin-link hidden' : ''}>${icon(r.icon, 'ap-nav-ic')}<span class="ap-nav-label">${esc(t(r.label))}</span></a>`;
     const on = isActive(path, r.href) || path.startsWith(r.href + '/');
     return `<a href="${appUrl(lang, r.href)}" class="lg-item ap-nav-item${on ? ' lg-item-active' : ''}"${on ? ' aria-current="page"' : ''} title="${esc(t(r.label))}">${icon(r.icon, 'ap-nav-ic')}<span class="ap-nav-label">${esc(t(r.label))}</span></a>`;
   }).join('');
@@ -590,6 +627,7 @@ function avatar(cls) { return `<span class="ap-avatar ${cls}" data-u-avatar><spa
 
 function header(lang, t) {
   const mi = (href, ic, label, extra = '') => `<a role="menuitem" href="${appUrl(lang, href)}" class="ap-menu-item"${extra}>${icon(ic)}${esc(label)}</a>`;
+  const si = (k) => { const r = SITE_LINKS[k]; return `<a role="menuitem" href="${r.href(lang)}" class="ap-menu-item"${r.adminOnly ? ' data-admin-link hidden' : ''}>${icon(r.icon)}${esc(t(r.label))}</a>`; };
   return `<header class="ap-header"><div class="ap-header-in">${ticker(t)}
 <span class="ap-demo" data-demo-badge hidden title="${esc(t('app:demo_title'))}">${esc(t('app:demo_badge'))}</span>
 ${langMenu(lang, 'ap-dd-lang', t)}${themeBtn(t)}
@@ -600,6 +638,7 @@ ${langMenu(lang, 'ap-dd-lang', t)}${themeBtn(t)}
 <div class="ap-dd ap-dd-user" data-dd><button type="button" class="lg-item ap-userbtn" aria-haspopup="menu" aria-expanded="false" data-dd-btn>${avatar('is-36')}<span class="ap-user-txt"><span class="ap-user-name" data-u-name>&nbsp;</span><span class="ap-user-mail" data-u-email>&nbsp;</span></span>${icon('chevronDown', 'ap-user-chev')}</button>
 <div class="lg-glass-menu ap-menu ap-menu-user" role="menu" hidden><div class="ap-menu-head">${avatar('is-44')}<div class="ap-menu-who"><p class="ap-user-name" data-u-name>&nbsp;</p><p class="ap-user-mail" data-u-email>&nbsp;</p><p class="ap-menu-meta"><span class="ap-menu-tier" data-u-tierchip hidden></span><span class="ap-menu-uid" data-u-uid></span></p></div></div>
 <div class="ap-menu-body">${mi('/settings/profile', 'user', t('app:menu_profile'))}${mi('/settings/security', 'shield', t('app:menu_security'))}${mi('/settings/wallets', 'wallet', t('app:menu_wallets'))}${mi('/support', 'support', t('app:menu_support'))}</div>
+<div class="ap-menu-body is-foot">${si('admin')}${si('home')}${si('chart')}</div>
 <div class="ap-menu-body is-foot">${mi('/settings', 'settings', t('dashboard/navigation:menu.settings'))}${mi('/logout', 'logout', t('dashboard/navigation:menu.sign_out'), ' data-signout').replace('class="ap-menu-item"', 'class="ap-menu-item is-danger"')}</div></div></div>
 </div></header>`;
 }
@@ -625,6 +664,7 @@ function drawer(lang, path, t) {
   const res = RESOURCES.map((r) => {
     const sq = `<span class="ap-dsq">${icon(r.icon)}</span>`;
     if (r.external) return `<li><a href="${r.href(lang)}" target="_blank" rel="noopener" class="lg-item ap-ditem">${sq}<span>${esc(t(r.label))}</span>${icon('external', 'ap-nav-ext')}</a></li>`;
+    if (r.site) return `<li${r.adminOnly ? ' data-admin-link hidden' : ''}><a href="${r.href(lang)}" class="lg-item ap-ditem">${sq}<span>${esc(t(r.label))}</span></a></li>`;
     const on = path === r.href || path.startsWith(r.href + '/');
     return `<li><a href="${appUrl(lang, r.href)}" class="lg-item ap-ditem${on ? ' lg-item-active' : ''}"${on ? ' aria-current="page"' : ''}><span class="ap-dsq${on ? ' is-on' : ''}">${icon(r.icon)}</span><span>${esc(t(r.label))}</span></a></li>`;
   }).join('');

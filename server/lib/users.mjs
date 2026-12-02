@@ -2,6 +2,7 @@
 import { randomBytes } from 'node:crypto';
 import { randomId, sha256, hmac, safeEqual } from './crypto.mjs';
 import { OWNER_EMAIL, LOCAL_ADMIN_EMAIL, isLocalAdmin } from './roles.mjs';
+import { ensureAuthSchema } from './sessions.mjs';
 
 export const URL_RE = /(https?:\/\/|www\.|<|>)/i;
 export const EMAIL_RE = /^[^\s@<>()"',;:]+@[^\s@<>()"',;:]+\.[A-Za-z]{2,}$/;
@@ -92,7 +93,15 @@ export class Users {
     if (!u) u = this.create({ email: LOCAL_ADMIN_EMAIL, name: 'Administrator', passwordHash, locale: 'vi', verified: true });
     this.db.prepare(`UPDATE users SET password_hash = ?, status = 'active', role = 'admin', email_verified_at = COALESCE(email_verified_at, ?),
       email_notifications = 0, google_sub = NULL, updated_at = ? WHERE id = ?`).run(passwordHash, t, t, u.id);
-    if (!created) this.db.prepare('DELETE FROM sessions WHERE user_id = ?').run(u.id);
+    if (!created) {
+      this.db.prepare('DELETE FROM sessions WHERE user_id = ?').run(u.id);
+      // the app wires users.sessions (in-process revocation also kills live access tokens); the CLI only has the DB
+      if (this.sessions) this.sessions.revokeAllForUser(u.id, { reason: 'password_change' });
+      else {
+        ensureAuthSchema(this.db);
+        this.db.prepare("UPDATE auth_families SET revoked_at = ?, revoke_reason = 'password_change' WHERE user_id = ? AND revoked_at IS NULL").run(t, u.id);
+      }
+    }
     return { user: this.byId(u.id), created };
   }
 

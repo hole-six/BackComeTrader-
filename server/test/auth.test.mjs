@@ -70,13 +70,14 @@ describe('email/password auth', () => {
     assert.equal(login.body.data.user.name, 'Ann Tran');
     assert.equal(login.body.data.user.role, 'user');
     assert.equal('password_hash' in login.body.data.user, false);
-    const sid = login.setCookies.find((s) => s.startsWith('__Host-bct_sid='));
+    const sid = login.setCookies.find((s) => s.startsWith('__Host-bct_rt=')); // refresh token (server/lib/sessions.mjs)
     assert.ok(sid, 'session cookie set');
     assert.match(sid, /HttpOnly/);
     assert.match(sid, /Secure/);
     assert.match(sid, /SameSite=Lax/);
     assert.match(sid, /Path=\//);
-    assert.match(sid, /Max-Age=2592000/);
+    assert.match(sid, /Max-Age=31536000/);
+    assert.ok(login.setCookies.some((s) => s.startsWith('__Host-bct_at=') && /Max-Age=900\b/.test(s)), '15-min access cookie');
 
     const me = await c.get('/api/auth/me');
     assert.equal(me.status, 200);
@@ -195,7 +196,7 @@ describe('email/password auth', () => {
   test('remember=false gives a browser-session cookie', async () => {
     const c = t.client();
     const r = await c.post('/api/auth/login', { email: 'dev@example.com', password: PW, remember: false });
-    const sid = r.setCookies.find((s) => s.startsWith('__Host-bct_sid='));
+    const sid = r.setCookies.find((s) => s.startsWith('__Host-bct_rt='));
     assert.ok(sid);
     assert.doesNotMatch(sid, /Max-Age/);
   });

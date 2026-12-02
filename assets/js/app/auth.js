@@ -13,13 +13,18 @@ const root = $('[data-auth]');
 const kind = root && root.dataset.auth;
 const q = new URLSearchParams(location.search);
 const msgs = () => ($('[data-msgs]') || { dataset: {} }).dataset;
+// sign-in / sign-up pages: drop the public header's cached signed-out answer (assets/js/site-auth.js, 60 s)
+if (root) { try { sessionStorage.removeItem('bct_me_v1'); } catch (e) { /* storage blocked */ } }
 
 // ------------------------------------------------------------------------------------------------ helpers
-/** callbackUrl must be a same-origin app or admin path; anything else falls back to the dashboard. */
+/** The trading chart (all hub tabs live on it). Its callback is honoured for everyone, admins included. */
+const CHART_RE = /^\/(vi|en)\/tools\/chart(\/|$|\?|#)/;
+/** callbackUrl must be a same-origin app, admin or chart path; anything else falls back to the dashboard. */
 export function safeCallback(cb) {
   const v = String(cb || '');
   if (!/^\/(?!\/)/.test(v) || /\\/.test(v) || /^\/api\//.test(v)) return appHref('/dashboard');
   if (/^\/(vi\/)?(app|admin)(\/|$|\?|#)/.test(v)) return v; // /admin: the panel's guard sends admins here to sign in
+  if (CHART_RE.test(v)) return v; // the chart requires sign-in: nginx sends visitors here with ?callbackUrl=/vi/tools/chart…
   if (/^\/dashboard/.test(v)) return appHref(v.replace(/^\/dashboard/, '') || '/dashboard'); // source-style paths
   return appHref('/dashboard');
 }
@@ -129,7 +134,8 @@ function initGoogle(getRef) {
 /** Where to go after sign-in: an explicit callbackUrl wins; otherwise admins land on the admin panel, users on the dashboard. */
 async function nextUrl(user) {
   // owner rule: the admin accounts (administrator, backcomtrader.vn@gmail.com, any admin) ALWAYS land on the admin panel,
-  // from every login form, whatever callbackUrl says (an /admin deep link is kept).
+  // from every login form, whatever callbackUrl says. Exceptions: an /admin deep link and a chart callback (the chart
+  // requires sign-in, so its login round-trip must come back to it for admins too).
   let u = user && (user.role || (user.user && user.user.role)) ? user : null;
   if (!u) u = await auth.me(true).catch(() => null);
   const role = u && (u.role || (u.user && u.user.role));
@@ -137,6 +143,7 @@ async function nextUrl(user) {
   const cb = q.get('callbackUrl');
   if (isAdmin) {
     if (cb && /^\/(en\/)?admin(\/|$|\?|#)/.test(cb)) return cb;
+    if (cb && CHART_RE.test(cb) && !/\\/.test(cb)) return cb;
     return /^\/(en|app)\b/.test(location.pathname) && !/^\/vi\//.test(location.pathname) && document.documentElement.lang.startsWith('en') ? '/en/admin' : '/admin';
   }
   return safeCallback(cb || '');
@@ -152,7 +159,7 @@ function initLogin() {
   initIntro(); showDemoNote();
   const form = $('[data-login]'), m = msgs();
   const email = form.elements.email, pw = form.elements.password, remember = $('[data-remember]');
-  remember.checked = ls.get('rememberMe') === 'true';
+  remember.checked = ls.get('rememberMe') !== 'false'; // "Ghi nhớ đăng nhập" defaults to ON (365-day refresh token)
   remember.addEventListener('change', () => { ls.set('rememberMe', String(remember.checked)); $('[data-google]').dataset.href = auth.googleStartUrl({ remember: remember.checked }); });
   initSuggest(email); initGoogle();
   // ?google_error (source) and ?error (backend v1) messages, ?verified=1

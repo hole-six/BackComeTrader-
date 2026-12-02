@@ -108,6 +108,8 @@ export function buildConfig(vars = {}) {
     appOrigin: origin,
     secureCookies: secure,
     sessionSecret: vars.SESSION_SECRET || '',
+    // access-token lifetime (server/lib/sessions.mjs); default 15 min. Shorten only for local tests.
+    accessTtlMs: Number(vars.ACCESS_TOKEN_TTL_S) > 0 ? Number(vars.ACCESS_TOKEN_TTL_S) * 1000 : 15 * 60 * 1000,
     google: {
       clientId: vars.GOOGLE_CLIENT_ID || '',
       clientSecret: vars.GOOGLE_CLIENT_SECRET || '',

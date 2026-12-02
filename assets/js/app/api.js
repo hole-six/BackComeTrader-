@@ -243,6 +243,19 @@ async function runMock(method, path, query, body) {
   return { ...normalise(status, env), demo: true };
 }
 
+// Sessions: 15-min access cookie + rotating refresh cookie (src/api/auth.md). One shared refresh for parallel 401s.
+const NO_REFRESH = /^\/api\/(auth\/(login|logout|refresh|register|forgot|reset|verify|check|google)|2fa\/verify)/;
+let refreshing = null;
+export function refreshSession() {
+  if (!refreshing) {
+    refreshing = fetch(API_BASE + '/api/auth/refresh', {
+      method: 'POST', credentials: API_BASE ? 'include' : 'same-origin',
+      headers: { Accept: 'application/json', 'Content-Type': 'application/json' }, body: '{}',
+    }).then((r) => r.ok, () => false).finally(() => { setTimeout(() => { refreshing = null; }, 0); });
+  }
+  return refreshing;
+}
+
 /**
  * request(method, path, {body, query, alt}) — alt: alternative paths tried in order when the first is unavailable
  * (e.g. /api/password/email then /api/auth/forgot for the BackComTrader backend v1).
@@ -264,13 +277,16 @@ export async function request(method, path, opts = {}) {
       if (mode !== 'live' && isUnavail(g)) continue;
       const full = API_BASE + p + (qstr ? (p.includes('?') ? '&' : '?') + qstr : '');
       let res, j = null;
+      const send = () => fetch(full, {
+        method,
+        credentials: API_BASE ? 'include' : 'same-origin',
+        headers: Object.assign({ Accept: 'application/json', 'X-Locale': lang }, opts.body !== undefined ? { 'Content-Type': 'application/json' } : {}),
+        body: opts.body !== undefined ? JSON.stringify(opts.body) : undefined,
+      });
       try {
-        res = await fetch(full, {
-          method,
-          credentials: API_BASE ? 'include' : 'same-origin',
-          headers: Object.assign({ Accept: 'application/json', 'X-Locale': lang }, opts.body !== undefined ? { 'Content-Type': 'application/json' } : {}),
-          body: opts.body !== undefined ? JSON.stringify(opts.body) : undefined,
-        });
+        res = await send();
+        // expired access token: refresh once (POST /api/auth/refresh rotates the refresh cookie) and retry
+        if (res.status === 401 && !NO_REFRESH.test(p) && await refreshSession()) res = await send();
       } catch (e) { if (mode !== 'live') setUnavail(g); continue; }
       try { j = await res.json(); } catch (e) { j = null; }
       const envelope = j && typeof j === 'object' && ('success' in j || 'data' in j || 'message' in j);
@@ -342,6 +358,7 @@ export const auth = {
     const r = await request('POST', '/api/auth/logout', { body: {} });
     meCache = null;
     ls.del('user_info'); ls.del(DEMO_SESSION); ss.del('pending_2fa_token');
+    try { sessionStorage.removeItem('bct_me_v1'); } catch (e) { /* site header cache (assets/js/site-auth.js) */ }
     return r;
   },
   googleStartUrl,

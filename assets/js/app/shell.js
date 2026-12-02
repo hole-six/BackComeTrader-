@@ -132,7 +132,9 @@ function finishBoot() { H.classList.remove('ap-boot'); const s = $('[data-splash
 function showAdminEntry(u) {
   const role = u && (u.role || (u.user && u.user.role));
   if (!(role === 'admin' || role === 'staff' || role === 'editor' || (u && u.is_admin)) || $('[data-admin-entry]')) return;
-  const en = /^\/en\b/.test(location.pathname) || (H.lang || '').startsWith('en');
+  // shell markup (_shell.mjs RESOURCES "admin"): sidebar, drawer and user-menu links rendered hidden for everyone else
+  $$('[data-admin-link]').forEach((e) => { e.hidden = false; });
+  const en = lang === 'en' || /^\/en\b/.test(location.pathname) || (H.lang || '').startsWith('en');
   const a = document.createElement('a');
   a.href = en ? '/en/admin' : '/admin';
   a.setAttribute('data-admin-entry', '');

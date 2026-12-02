@@ -2,7 +2,7 @@
  * OWNER: app builder 2. Ports of pages_dashboard_settings_* (ledger APP-117…APP-122; vectors APP-V200…V210).
  * Demo only until the backend exists: writes go through api.js and land in demoDb in demo mode.
  */
-import { api, t, lang, appHref, registerMock, loadMock, demoDb, fmt, ls } from './api.js';
+import { api, auth, t, lang, appHref, registerMock, loadMock, demoDb, fmt, ls } from './api.js';
 import { ready } from './shell.js';
 import { $, $$, h, ok, err, copy, modal, ICON } from './tools.js';
 
@@ -117,6 +117,31 @@ registerMock('POST', '/api/user/wallet-reviews/{id}/code', async () => ({ data: 
 registerMock('POST', '/api/user/wallet-reviews/{id}/video', async ({ params }) => { const rv = await reviews(); rv.forEach((r) => { if (String(r.id) === String(params.id)) r.status = 'pending'; }); demoDb.set('st_reviews', rv); return { message: 'Video sent', data: {} }; });
 registerMock('POST', '/api/auth/create-telegram-link-token', async () => ({ data: await md('POST /auth/create-telegram-link-token') }));
 registerMock('POST', '/api/auth/unlink-telegram', async () => { setProf({ telegram_id: null, telegram_username: null }); return { message: 'Telegram disconnected', data: {} }; });
+// Signed-in devices: demo data only for the demo session (api.js "bct_demo_session"), so a real account whose backend
+// lacks the endpoint sees the "unavailable" state instead of invented devices.
+if (ls.get('bct_demo_session') === '1') {
+  const seed = () => {
+    const now = Date.now(), ago = (ms) => new Date(now - ms).toISOString(), exp = new Date(now + 27 * 864e5).toISOString(), vi = lang === 'vi';
+    return [
+      { id: 'demo-this', device: vi ? 'Chrome trên Windows' : 'Chrome on Windows', user_agent: navigator.userAgent, ip: '113.161.42.17', country: 'VN', created_at: ago(3 * 864e5), last_used_at: ago(60e3), expires_at: exp, current: true, persistent: true },
+      { id: 'demo-iphone', device: vi ? 'Safari trên iPhone' : 'Safari on iPhone', user_agent: 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.1 Mobile/15E148 Safari/604.1', ip: '27.72.101.8', country: 'VN', created_at: ago(12 * 864e5), last_used_at: ago(5 * 36e5), expires_at: exp, current: false, persistent: true },
+      { id: 'demo-mac', device: vi ? 'Firefox trên macOS' : 'Firefox on macOS', user_agent: 'Mozilla/5.0 (Macintosh; Intel Mac OS X 14.6; rv:132.0) Gecko/20100101 Firefox/132.0', ip: '203.113.130.5', country: 'SG', created_at: ago(20 * 864e5), last_used_at: ago(4 * 864e5), expires_at: exp, current: false, persistent: false },
+    ];
+  };
+  const sessions = () => demoDb.get('st_sessions', null) || demoDb.set('st_sessions', seed());
+  registerMock('GET', '/api/auth/sessions', async () => ({ data: { sessions: sessions() } }));
+  registerMock('DELETE', '/api/auth/sessions/{id}', async ({ params }) => {
+    const all = sessions(); const hit = all.find((s) => String(s.id) === String(params.id));
+    if (!hit) return { status: 404, success: false, message: 'not_found' };
+    if (hit.current) demoDb.del('st_sessions'); else demoDb.set('st_sessions', all.filter((s) => s !== hit));
+    return { data: { revoked: 1, current: !!hit.current } };
+  });
+  registerMock('POST', '/api/auth/sessions/revoke-all', async ({ body }) => {
+    const all = sessions(); const keep = body.include_current ? [] : all.filter((s) => s.current);
+    if (body.include_current) demoDb.del('st_sessions'); else demoDb.set('st_sessions', keep);
+    return { data: { revoked: all.length - keep.length } };
+  });
+}
 
 // ============================================================================ helpers
 const ST = (k, v) => t(`dashboard/settings:${k}`, v);
@@ -225,8 +250,76 @@ function bindIdentity(box) {
   });
   return () => (wrap.dataset.idMode === 'password' ? { current_password: $('[name=identity_pw]', wrap).value } : { email_code: $('[name=identity_code]', wrap).value.trim() });
 }
+// Signed-in devices card: GET /api/auth/sessions, DELETE /api/auth/sessions/:id, POST /api/auth/sessions/revoke-all.
+const SS = (k, v) => ST(`tabs.security.sessions.${k}`, v);
+const DEV_IC = {
+  pc: '<svg class="ap-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="12" rx="1.8"/><path d="M8.5 20h7M12 16.5V20"/></svg>',
+  phone: '<svg class="ap-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6.5" y="2.5" width="11" height="19" rx="2.2"/><path d="M11 18.5h2"/></svg>',
+};
+const mobileUa = (s) => /Mobi|Android|iPhone|iPad|iPod/i.test(String(s || ''));
+const regionName = (cc) => { if (!cc) return ''; try { return new Intl.DisplayNames([lang === 'vi' ? 'vi' : 'en'], { type: 'region' }).of(String(cc).toUpperCase()) || cc; } catch (e) { return String(cc); } };
+const fullDate = (d) => { if (!d) return ''; try { return new Date(d).toLocaleString(lang === 'vi' ? 'vi-VN' : 'en-GB', { dateStyle: 'medium', timeStyle: 'short' }); } catch (e) { return String(d); } };
+function initSessions(root) {
+  const card = $('[data-st-sess]', root); if (!card) return;
+  const listEl = $('[data-st-sess-list]', card), allBtn = $('[data-st-sess-all]', card);
+  let rows = [];
+  const toLogin = async () => { try { await auth.logout(); } catch (e) {} location.replace(appHref('/login')); };
+  const rowHtml = (s) => {
+    const name = s.device || s.user_agent || SS('unknown_device');
+    const when = s.current ? SS('active_now') : SS('last_used', { time: fmt.timeAgo(s.last_used_at || s.created_at) });
+    const where = [s.ip ? `<code>${h(s.ip)}</code>` : '', s.country ? h(regionName(s.country)) : ''].filter(Boolean).join(' · ');
+    const chips = `${s.current ? `<span class="st-verified st-sess-cur">${h(SS('current'))}</span>` : ''}${s.persistent === false ? `<span class="pk-chip">${h(SS('temporary'))}</span>` : ''}`;
+    return `<li class="st-w st-sess${s.current ? ' is-current' : ''}"><span class="pk-icsq is-36${s.current ? ' is-accent' : ''}">${mobileUa(s.user_agent || s.device) ? DEV_IC.phone : DEV_IC.pc}</span><div class="pk-minw0 st-w-m"><p class="st-w-t"><span class="st-sess-name" title="${h(s.user_agent || name)}">${h(name)}</span>${chips}</p><p class="st-w-s"><span title="${h(fullDate(s.last_used_at))}">${h(when)}</span>${where ? ` · ${where}` : ''}</p>${s.created_at ? `<p class="st-w-s">${h(SS('signed_in', { date: fullDate(s.created_at) }))}</p>` : ''}</div><button type="button" class="ap-btn-ghost is-sm st-sess-out" data-sess-out="${h(s.id)}">${h(s.current ? SS('revoke_here') : SS('revoke'))}</button></li>`;
+  };
+  const draw = () => {
+    const others = rows.filter((s) => !s.current).length;
+    allBtn.hidden = !others;
+    if (!rows.length) { listEl.innerHTML = `<p class="pk-dash">${h(SS('empty'))}</p>`; return; }
+    listEl.innerHTML = `<ul class="st-wl">${rows.map(rowHtml).join('')}</ul>${others ? '' : `<p class="pk-hint st-sess-note">${h(SS('none_other'))}</p>`}`;
+  };
+  const load = async () => {
+    const r = await api.get('/api/auth/sessions');
+    const d = r.ok ? r.data : null;
+    const list = d && (Array.isArray(d.sessions) ? d.sessions : Array.isArray(d) ? d : null);
+    if (!list) { allBtn.hidden = true; listEl.innerHTML = `<div class="pk-dash">${h(SS('unavailable'))} <button type="button" class="pk-btn-text is-xs" data-sess-retry>${h(SS('retry'))}</button></div>`; return; }
+    const ts = (s) => new Date(s.last_used_at || s.created_at || 0).getTime() || 0;
+    rows = list.slice().sort((a, b) => (b.current ? 1 : 0) - (a.current ? 1 : 0) || ts(b) - ts(a));
+    draw();
+  };
+  const confirmBox = (title, text, goLabel, extra = '') => modal(`<h2 class="pk-m-t">${h(title)}</h2><p class="pk-m-d">${h(text)}</p>${extra}<p class="ap-err" data-e hidden></p><div class="pk-m-actions"><button type="button" class="ap-btn-ghost" data-pk-close>${h(ST('buttons.cancel'))}</button><button type="button" class="ap-btn is-danger" data-go>${h(goLabel)}</button></div>`, { label: title });
+  const fail = (m, cb) => { spinBtn(cb, false); const ee = $('[data-e]', m.el); ee.hidden = false; ee.textContent = SS('failed'); };
+  listEl.addEventListener('click', (e) => {
+    if (e.target.closest('[data-sess-retry]')) { load(); return; }
+    const b = e.target.closest('[data-sess-out]'); if (!b) return;
+    const s = rows.find((x) => String(x.id) === b.dataset.sessOut); if (!s) return;
+    const m = s.current
+      ? confirmBox(SS('confirm_current_title'), SS('confirm_current_text'), SS('confirm'))
+      : confirmBox(SS('confirm_one_title'), SS('confirm_one_text', { device: s.device || SS('unknown_device') }), SS('revoke'));
+    $('[data-go]', m.el).addEventListener('click', async (ev) => {
+      const cb = ev.currentTarget; spinBtn(cb, true);
+      const r = await api.del(`/api/auth/sessions/${encodeURIComponent(s.id)}`);
+      if (!r.ok) { fail(m, cb); return; }
+      m.close();
+      if (s.current || (r.data && r.data.current)) { await toLogin(); return; }
+      ok(SS('revoked')); rows = rows.filter((x) => x !== s); draw(); load();
+    });
+  });
+  allBtn.addEventListener('click', () => {
+    const m = confirmBox(SS('confirm_all_title'), SS('confirm_all_text'), SS('revoke_all'), `<label class="pk-check st-sess-inc"><input type="checkbox" data-inc><span>${h(SS('include_current'))}</span></label>`);
+    $('[data-go]', m.el).addEventListener('click', async (ev) => {
+      const cb = ev.currentTarget; const inc = $('[data-inc]', m.el).checked; spinBtn(cb, true);
+      const r = await api.post('/api/auth/sessions/revoke-all', { include_current: inc });
+      if (!r.ok) { fail(m, cb); return; }
+      m.close();
+      if (inc) { await toLogin(); return; }
+      ok(SS('revoked_all', { n: (r.data && r.data.revoked) || 0 })); load();
+    });
+  });
+  load();
+}
 async function initSecurity(root) {
   const u = USER || {};
+  initSessions(root);
   // email verification
   const es = $('[data-st-email-status]', root);
   if (u.email_verified_at) es.innerHTML = `<span class="st-verified">${ICON.check}${h(ST('tabs.security.email.verified'))}</span>`;

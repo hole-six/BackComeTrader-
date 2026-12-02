@@ -137,6 +137,22 @@
 .st-cat-d { margin-top: .125rem !important; font-size: .75rem; color: var(--ap-g400); }
 .st-cats .st-note { margin: 0 0 .5rem !important; }
 
+/* ----- security: signed-in devices */
+.st-sess-all { flex-shrink: 0; }
+.st-sess.is-current { border-color: rgb(var(--ap-p-rgb) / .35); }
+.st-sess .st-w-t { min-width: 0; }
+.st-sess-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.st-sess-cur { padding: 0 .5rem; font-size: .6875rem; }
+.st-sess-out { flex-shrink: 0; }
+.st-sess-note { margin-top: .75rem !important; text-align: center; }
+.st-sess-inc { margin-top: .75rem; padding: 0; }
+@media (max-width: 559px) {
+  .st-sess { flex-wrap: wrap; }
+  .st-sess .st-w-m { flex-basis: calc(100% - 3rem); }
+  .st-sess-out { margin-left: 3rem; }
+  [data-st-sess] > .st-row { flex-wrap: wrap; }
+}
+
 /* ----- light theme touches */
 html[data-theme=light] .st-tab.is-on { background: var(--ap-w5); }
 html[data-theme=light] .st-qr img { box-shadow: 0 0 0 1px var(--ap-line); }

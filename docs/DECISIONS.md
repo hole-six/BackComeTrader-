@@ -164,6 +164,19 @@
     owns the homepage.
   - Until it resumes, unfinished tabs must show the shell's placeholder, not a broken module.
 
+- **Accounts across the site (owner, 2026-12-02):**
+  - **The trading chart requires sign-in** (/vi/tools/chart, /en/tools/chart, every hub tab). nginx `auth_request`
+    (GET /api/auth/check) keeps the HTML from being served; visitors get a 302 to the login page with the chart URL
+    (query string kept) as `callbackUrl`. The page also has a client-side sign-in panel as a fallback.
+  - **Admins and the chart:** admins still land on /admin after any sign-in, except that an /admin deep link or a chart
+    callback is honoured (the chart's login round-trip must come back to the chart).
+  - **The header shows the signed-in user** (avatar initials + name) on every public page, the drawer, the bottom sheet
+    and the chart's slim header, with Trang quản trị (admin/staff/editor), BackComTrader App, Biểu đồ, Trang chủ and
+    Đăng xuất. /app and /admin link to each other and to Trang chủ.
+  - **Login persists like Facebook:** ~15-min signed access cookie + 365-day rotating refresh cookie stored hashed as a
+    token family; reuse revokes the family; logout revokes the family; a password change revokes all families.
+    "Ghi nhớ đăng nhập" defaults to on. Settings > Security lists the signed-in devices. Details: docs/BACKEND.md.
+
 ## Deferred
 - **Domain and deployment:** the user will buy the domain and set up hosting later. Do not deploy yet.
 - **Subdomain for the AI comparison hub:** the name is still open (candidates: compare., ai., hoi.). Content is built

@@ -15,8 +15,20 @@
 
 const JSON_HEADERS = { 'Content-Type': 'application/json', Accept: 'application/json' };
 let meCache = null; // Promise<user|null>
+// Sessions = 15-min access cookie + rotating refresh cookie (src/api/auth.md). The server refreshes transparently; after a
+// 401 the client still tries POST /api/auth/refresh once (shared by parallel calls) and retries the request.
+const NO_RETRY = /^\/api\/auth\/(login|logout|refresh|register|forgot|reset|verify|check|google)/;
+let refreshing = null;
+export function refresh() {
+  if (!refreshing) {
+    refreshing = fetch('/api/auth/refresh', { method: 'POST', credentials: 'same-origin', headers: JSON_HEADERS, body: '{}' })
+      .then((r) => r.ok, () => false)
+      .finally(() => { setTimeout(() => { refreshing = null; }, 0); });
+  }
+  return refreshing;
+}
 
-async function call(method, path, body) {
+async function call(method, path, body, retried) {
   let res;
   try {
     res = await fetch(path, {
@@ -28,6 +40,7 @@ async function call(method, path, body) {
   } catch (e) {
     return { ok: false, status: 0, message: 'network_error', data: null, errors: null, retryAfter: 0 };
   }
+  if (res.status === 401 && !retried && !NO_RETRY.test(path) && await refresh()) return call(method, path, body, true);
   let j = null;
   try { j = await res.json(); } catch (e) { j = null; }
   const offline = !j && (res.status === 404 || res.status === 501 || (res.status >= 502 && res.status <= 504));
@@ -108,4 +121,4 @@ export function readAuthRedirect(search) {
   return { error: q.get('error'), verified: q.get('verified') === '1' };
 }
 
-export default { me, providers, login, register, logout, forgotPassword, resetPassword, resendVerification, googleSignInUrl, signInWithGoogle, readAuthRedirect };
+export default { me, refresh, providers, login, register, logout, forgotPassword, resetPassword, resendVerification, googleSignInUrl, signInWithGoogle, readAuthRedirect };

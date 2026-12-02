@@ -134,8 +134,10 @@ export function registerUserRoutes(route, app) {
       throw new HttpError(422, 'validation_failed', { errors: { password: ['required'] } });
     }
     users.setPassword(u.id, await hashPassword(next));
+    // every token family of the user is revoked (stolen refresh tokens die); this device gets a fresh family
     const s = ctx.session();
-    P('DELETE FROM sessions WHERE user_id = ? AND id_hash <> ?').run(u.id, s?.id_hash || '');
+    app.sessions.revokeAllForUser(u.id, { reason: 'password_change' });
+    if (s && !ctx.viewAs) app.sessions.create(ctx.res, u.id, { persistent: s.persistent, ip: ctx.ip, userAgent: ctx.ua });
     ok(ctx.res, null, 'password_changed');
   };
   route('PUT', '/api/user/password', changePassword);

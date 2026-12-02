@@ -70,7 +70,8 @@ function openDrawer(on) {
 function openUserMenu(btn) {
   const u = state.user || {};
   const p = popover(btn, `<div class="ad-pop-h"><div class="ad-row nw"><span class="ad-av md">${esc(initial(u))}</span><div style="min-width:0"><p class="ad-b ad-trunc">${esc(userName(u))}</p><p class="ad-xs ad-muted ad-trunc">${esc(u.email || '')}</p></div></div><div class="ad-row" style="margin-top:.5rem"><span class="ad-badge t-gold nodot">${esc(u.role === 'editor' ? L('Biên tập viên', 'Editor') : 'Admin')}</span>${u.is_root || u.root_admin ? `<span class="ad-badge t-info nodot">Root admin</span>` : ''}${isDemo() ? `<span class="ad-badge t-warn nodot">Demo</span>` : ''}</div></div>
-    <a class="ad-mi" href="${appHref('/dashboard')}">${icon('userCircle')}${L('Mở App khách', 'Open user app')}</a>
+    <a class="ad-mi" href="${appHref('/dashboard')}">${icon('userCircle')}BackComTrader App</a>
+    <a class="ad-mi" href="${lang === 'en' ? '/en' : '/vi'}">${icon('home')}${L('Trang chủ', 'Home')}</a>
     <button type="button" class="ad-mi" data-m-theme>${icon(H.dataset.theme === 'light' ? 'moon' : 'sun')}${H.dataset.theme === 'light' ? L('Giao diện tối', 'Dark mode') : L('Giao diện sáng', 'Light mode')}</button>
     <a class="ad-mi" href="${esc(altLangHref())}">${icon('translate')}${lang === 'vi' ? 'English' : 'Tiếng Việt'}</a>
     <div style="height:1px;background:var(--ad-line);margin:.375rem 0"></div>
@@ -78,7 +79,7 @@ function openUserMenu(btn) {
   p.style.width = '15rem';
   p.addEventListener('click', async (e) => {
     if (e.target.closest('[data-m-theme]')) { toggleTheme(); closePopovers(); }
-    if (e.target.closest('[data-m-logout]')) { await api.post('/api/auth/logout', {}); ss.del('ad_demo_role'); location.href = appHref('/login'); }
+    if (e.target.closest('[data-m-logout]')) { await api.post('/api/auth/logout', {}); ss.del('ad_demo_role'); try { sessionStorage.removeItem('bct_me_v1'); } catch (er) { /* site header cache */ } location.href = appHref('/login'); }
   });
 }
 async function openNotif(btn) {
@@ -110,7 +111,7 @@ function openCmd() {
     const q = inp.value.trim().toLowerCase();
     const norm = (s) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd');
     const pages = links.filter((l) => !q || norm(navLabel(l.name, lang) + ' ' + (l.parent ? navLabel(l.parent, lang) : '') + ' ' + navLabel(l.group, lang) + ' ' + l.href).includes(norm(q))).slice(0, 12);
-    const acts = [{ name: H.dataset.theme === 'light' ? L('Chuyển giao diện tối', 'Switch to dark mode') : L('Chuyển giao diện sáng', 'Switch to light mode'), icon: 'sun', run: toggleTheme }, { name: lang === 'vi' ? 'Switch to English' : 'Chuyển sang Tiếng Việt', icon: 'translate', run: () => { location.href = altLangHref(); } }].filter((a) => !q || norm(a.name).includes(norm(q)));
+    const acts = [{ name: H.dataset.theme === 'light' ? L('Chuyển giao diện tối', 'Switch to dark mode') : L('Chuyển giao diện sáng', 'Switch to light mode'), icon: 'sun', run: toggleTheme }, { name: lang === 'vi' ? 'Switch to English' : 'Chuyển sang Tiếng Việt', icon: 'translate', run: () => { location.href = altLangHref(); } }, { name: L('Mở BackComTrader App', 'Open BackComTrader App'), icon: 'userCircle', run: () => { location.href = appHref('/dashboard'); } }, { name: L('Về Trang chủ', 'Go to Home'), icon: 'home', run: () => { location.href = lang === 'en' ? '/en' : '/vi'; } }].filter((a) => !q || norm(a.name).includes(norm(q)));
     items = [...pages.map((l) => ({ kind: 'page', ...l })), ...users.map((u) => ({ kind: 'user', u })), ...acts.map((a) => ({ kind: 'act', ...a }))];
     on = Math.min(on, Math.max(0, items.length - 1));
     let html = ''; let i = 0;

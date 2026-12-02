@@ -90,6 +90,7 @@ Read from `/etc/backcomtrader/api.env` (server) or `server/.env` (dev). Real env
 | `PORT` | `4700` | yes |
 | `APP_ORIGIN` | `https://backcomtrader.vn` (dev `http://localhost:4700`) | CSRF check, `Secure`/`__Host-` cookies, links in mails |
 | `SESSION_SECRET` | 64 random chars (setup generates it) | sessions, tokens, code HMACs, TOTP sealing. If missing, a random one is used per run. |
+| `ACCESS_TOKEN_TTL_S` | `900` | access-token lifetime in seconds. Leave unset in production; shorten it only in a local test. |
 | `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `GOOGLE_REDIRECT_URI` | see owner steps | Google sign-in |
 | `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_APP_PASSWORD`, `MAIL_FROM_NAME` | `smtp.gmail.com`, `465`, Gmail + app password | all e-mail, including OTP and root codes |
 | `DB_PATH` | `/var/lib/backcomtrader/app.db` | yes |
@@ -249,9 +250,26 @@ manual `POST /api/admin/affiliate-data/sync/{exchangeId}` before trusting the Mo
 
 ## Security summary
 
-- **Sessions:** 256-bit ids. The cookie carries an HMAC; the DB stores only a SHA-256 hash. The cookie is HttpOnly,
-  Secure, SameSite=Lax and `__Host-` prefixed. The 30-day expiry slides, the id rotates on login, and a password reset
-  ends every session.
+- **Sessions (access + refresh tokens, like Facebook; details in src/api/auth.md):**
+  - access cookie `__Host-bct_at`: about 15 min, HMAC-signed, checked with no DB hit;
+  - refresh cookie `__Host-bct_rt`: opaque 256-bit secret, 365 days sliding ("Ghi nhớ đăng nhập" on, the default) or a
+    browser-session cookie with a 1-day server-side expiry; stored only as a SHA-256 hash in `auth_families` (one row
+    per device = token family, created by `server/lib/sessions.mjs` itself, outside the migration chain);
+  - every use rotates it; reuse of an older token revokes the family (theft detection); a 30 s grace covers parallel
+    requests;
+  - expired access + valid refresh is refreshed transparently by the middleware (`ctx.session()`); clients also retry
+    once via `POST /api/auth/refresh`;
+  - logout revokes the family; a password change or reset, a ban or an admin action revokes all of them; revoked
+    families are also kept in memory for 15 min so their access tokens die at once;
+  - v1 sessions (`__Host-bct_sid`, table `sessions`) are migrated to a family on their next use;
+  - all cookies are HttpOnly, Secure, SameSite=Lax and `__Host-` prefixed; sign-in always starts a new family.
+- **Chart gate:** `/vi/tools/chart` and `/en/tools/chart` (every hub tab) require sign-in. nginx `auth_request` calls
+  `GET /api/auth/check` (204/401); a 401 goes to `GET /api/auth/gate`, which redirects to the login page with the
+  original URL as `callbackUrl` (block `BCT-CHART-AUTH` in deploy/nginx-backcomtrader.vn.conf). The chart page also
+  shows a sign-in panel when `/api/auth/me` says signed out (assets/js/site-auth.js). After sign-in a chart callback is
+  honoured for everyone, admins included.
+- **Devices:** `GET /api/auth/sessions`, `DELETE /api/auth/sessions/:id`, `POST /api/auth/sessions/revoke-all`
+  (app Settings > Security > "Thiết bị đã đăng nhập").
 - **CSRF:** every non-GET needs `Origin` (or `Referer`) equal to `APP_ORIGIN`. The only exemptions are bearer-token
   machine endpoints (`/api/integrations/fb-leads`). Bodies are JSON (64 KB) or bounded multipart.
 - **Rate limits:**

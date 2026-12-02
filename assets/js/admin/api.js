@@ -53,18 +53,31 @@ async function viaMock(method, path, query, body) {
   return out;
 }
 
+// One shared POST /api/auth/refresh for parallel 401s (15-min access cookie + rotating refresh cookie).
+let refreshing = null;
+export function refreshSession() {
+  if (!refreshing) {
+    refreshing = fetch(BASE + '/api/auth/refresh', { method: 'POST', credentials: 'include', headers: { Accept: 'application/json', 'Content-Type': 'application/json' }, body: '{}' })
+      .then((r) => r.ok, () => false).finally(() => { setTimeout(() => { refreshing = null; }, 0); });
+  }
+  return refreshing;
+}
+
 /** request(method, path, {query, body, form, blob}) */
 export async function request(method, path, { query, body, form, blob } = {}) {
   if (demo && !forcedLive) return viaMock(method, path, query, body || (form ? Object.fromEntries(form) : undefined));
   body = adaptBody(method, path, body);
   const url = BASE + path + qs(query);
   let res;
+  const send = () => fetch(url, {
+    method, credentials: 'include',
+    headers: form ? { Accept: 'application/json' } : { Accept: 'application/json', 'Content-Type': 'application/json' },
+    body: form || (body !== undefined && method !== 'GET' ? JSON.stringify(body) : undefined),
+  });
   try {
-    res = await fetch(url, {
-      method, credentials: 'include',
-      headers: form ? { Accept: 'application/json' } : { Accept: 'application/json', 'Content-Type': 'application/json' },
-      body: form || (body !== undefined && method !== 'GET' ? JSON.stringify(body) : undefined),
-    });
+    res = await send();
+    // expired access token: refresh once (rotates the refresh cookie, src/api/auth.md) and retry the request
+    if (res.status === 401 && !/^\/api\/auth\/(login|logout|refresh)/.test(path) && await refreshSession()) res = await send();
   } catch (e) {
     if (forcedLive) return { ok: false, status: 0, data: null, message: 'network_error', errors: null, demo: false };
     return viaMock(method, path, query, body);

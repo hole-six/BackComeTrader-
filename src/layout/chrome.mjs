@@ -89,6 +89,11 @@ function themeBtn(lang, extra = '') {
   return `<button type="button" class="bc-icon-btn bc-press bc-theme-toggle${extra}" data-bc-theme-toggle aria-label="${esc(STR[lang].theme)}" title="${esc(STR[lang].theme)}">${SUN}${MOON}</button>`;
 }
 
+// Account slot: renders the signed-out login link in a pending skeleton state; /assets/js/site-auth.js resolves it to
+// data-site-auth="out" (markup untouched) or "in" (avatar + name; variant bar = button + dropdown, list = inline drawer block).
+const ACCT_SHORT = { vi: 'Đăng nhập', en: 'Sign in' };
+const acctSlot = (inner, variant = 'bar', cls = 'bc-acct') => `<div class="${cls}" data-site-auth="pending" data-site-auth-variant="${variant}">${inner}</div>`;
+
 function langSwitcher(lang, alternates, url) {
   // LocaleSwitcher: a page without a counterpart in a locale renders that locale as disabled text (e.g. /vi/forex).
   const known = Object.keys(alternates || {}).length > 0;
@@ -151,9 +156,9 @@ function drawerNav(n, lang, url, v3 = false, alternates = {}) {
     const v = V3[lang] || V3.vi; const other = lang === 'vi' ? 'en' : 'vi';
     const langLink = !Object.keys(alternates).length || alternates[other] ? `<a class="bc-sheet-lang" hreflang="${other}" lang="${other}" data-bc-lang-link="${other}" href="${esc(langHref(other, alternates))}">${flag(other)}${other.toUpperCase()}</a>` : '';
     const quick = brokerTicker(lang).map((b) => `<a href="${esc(b.href)}" data-bl="${b.slug}"><img src="${esc(b.logo)}" alt="" width="36" height="36" loading="lazy" decoding="async" data-bl-f="logo"><b data-bl-f="name">${t(b.name)}</b><span data-bl-f="per">${b.est ? '≈' : ''}${money(b.amount)}/lot</span></a>`).join('');
-    return `<details data-bcnav data-bc-drawer class="bc-burger"><summary aria-label="${esc(n.menuLabel)}" class="bc-burger-btn">${BURGER}</summary><div class="bc-glass-menu bc-glass-menu--drawer bc-drawer"><span class="bc-sheet-grip" aria-hidden="true"></span><div class="bc-drawer-in">${quick ? `<div class="bc-sheet-quick">${quick}</div>` : ''}<nav aria-label="${esc(n.menuLabel)}"><ul class="bc-dr-list">${li}</ul></nav></div><div class="bc-sheet-foot"><a class="bc-sheet-cta" href="${esc(v.ctaHref)}">${t(v.cta)} ${ARROW}</a><a class="bc-sheet-login" href="${esc(n.login.href)}">${t(n.login.label)}</a>${langLink}${themeBtn(lang, ' bc-drawer-theme')}</div></div></details>`;
+    return `<details data-bcnav data-bc-drawer class="bc-burger"><summary aria-label="${esc(n.menuLabel)}" class="bc-burger-btn">${BURGER}</summary><div class="bc-glass-menu bc-glass-menu--drawer bc-drawer"><span class="bc-sheet-grip" aria-hidden="true"></span><div class="bc-drawer-in">${quick ? `<div class="bc-sheet-quick">${quick}</div>` : ''}<nav aria-label="${esc(n.menuLabel)}"><ul class="bc-dr-list">${li}</ul></nav></div><div class="bc-sheet-foot"><a class="bc-sheet-cta" href="${esc(v.ctaHref)}">${t(v.cta)} ${ARROW}</a>${acctSlot(`<a class="bc-sheet-login" href="${esc(n.login.href)}">${t(n.login.label)}</a>`, 'list', 'bc-acct-list')}${langLink}${themeBtn(lang, ' bc-drawer-theme')}</div></div></details>`;
   }
-  return `<details data-bcnav data-bc-drawer class="bc-burger"><summary aria-label="${esc(n.menuLabel)}" class="bc-burger-btn">${BURGER}</summary><div class="bc-glass-menu bc-glass-menu--drawer bc-drawer"><div class="bc-drawer-in"><nav aria-label="${esc(n.menuLabel)}"><ul class="bc-dr-list">${li}</ul></nav></div>${themeBtn(lang, ' bc-drawer-theme')}</div></details>`;
+  return `<details data-bcnav data-bc-drawer class="bc-burger"><summary aria-label="${esc(n.menuLabel)}" class="bc-burger-btn">${BURGER}</summary><div class="bc-glass-menu bc-glass-menu--drawer bc-drawer"><div class="bc-drawer-in"><nav aria-label="${esc(n.menuLabel)}"><ul class="bc-dr-list">${li}</ul></nav>${acctSlot(`<a class="bc-sheet-login" href="${esc(n.login.href)}">${t(ACCT_SHORT[lang] || ACCT_SHORT.vi)}</a>`, 'list', 'bc-acct-list bc-dr-acct')}</div>${themeBtn(lang, ' bc-drawer-theme')}</div></details>`;
 }
 
 // ---------- promo bar (Exness Turbo) ----------
@@ -209,12 +214,14 @@ export function header({ lang = 'vi', url = '', alternates = {}, chrome = 'full'
   const n = NAV[lang] || NAV.vi; const s = STR[lang] || STR.vi;
   // BackComTrader lockup (concept A + wordmark), inline so the wordmark follows currentColor and the light theme gets the gold tile
   const logo = `<a href="/${lang}" class="bc-logo-link">${logoSvg(brandText(n.logoAlt))}</a>`;
-  const login = `<a href="${esc(n.login.href)}" class="bc-press bc-cta bc-login" aria-label="${esc(n.login.label)}" rel="noopener noreferrer">${LOGIN_IC}<span class="bc-login-t">${t(n.login.label)}</span></a>`;
+  const login = acctSlot(`<a href="${esc(n.login.href)}" class="bc-press bc-cta bc-login" aria-label="${esc(n.login.label)}" rel="noopener noreferrer">${LOGIN_IC}<span class="bc-login-t">${t(n.login.label)}</span></a>`);
+  const short = ACCT_SHORT[lang] || ACCT_SHORT.vi;
+  const appLogin = acctSlot(`<a href="${esc(n.login.href)}" class="bc-press bc-cta bc-login" aria-label="${esc(short)}">${LOGIN_IC}<span class="bc-login-t">${t(short)}</span></a>`);
   const skip = `<a href="#main" class="bc-skip">${s.skip}</a>`;
   if (chrome === 'app') {
     // slim variant for full-screen apps (chart / library): logo, compact nav (desktop), lang + theme, drawer on mobile
     return `${skip}
-<header class="bc-header bc-header--app" data-chrome="app"><div class="bc-app-bar">${logo}${desktopNav(n, lang, url)}<div class="bc-hd-actions"><span class="bc-hd-theme">${themeBtn(lang)}</span>${langSwitcher(lang, alternates, url)}${drawerNav(n, lang, url)}</div></div></header>
+<header class="bc-header bc-header--app" data-chrome="app"><div class="bc-app-bar">${logo}${desktopNav(n, lang, url)}<div class="bc-hd-actions"><span class="bc-hd-theme">${themeBtn(lang)}</span>${langSwitcher(lang, alternates, url)}${appLogin}${drawerNav(n, lang, url)}</div></div></header>
 ${disclaimer(lang)}`;
   }
   const v3 = V3[lang] || V3.vi;

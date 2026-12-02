@@ -176,6 +176,8 @@ html[data-theme=light] .bc-logo .lg-d { display: none; } html[data-theme=light] 
 .ad-nav-a.is-active .ad-nav-cnt { background: rgb(0 0 0 / .15); color: var(--ad-p-ink); }
 .ad-side-foot { position: relative; flex: none; padding: .875rem 1.5rem; border-top: 1px solid var(--ad-line); font-size: .6875rem; color: var(--ad-dim); display: flex; align-items: center; justify-content: space-between; gap: .5rem; }
 .ad-side-foot a:hover { color: var(--ad-text); }
+.ad-side-out { display: flex; flex-direction: column; gap: .375rem; min-width: 0; }
+.ad-side-out a { display: inline-flex; align-items: center; gap: .375rem; }
 .ad-editor .ad-nav-g:not([data-group=website]) { display: none; }
 
 .ad-scrim { position: fixed; inset: 0; z-index: 45; background: rgb(0 0 0 / .8); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); opacity: 0; transition: opacity .3s; }

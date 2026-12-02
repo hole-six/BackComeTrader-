@@ -1053,3 +1053,70 @@ html:has(.bc-hd3 .bc-burger[open]) .bc-support { display: none; }
 @media (max-width: 1023.98px) { .bc-ft3-info { grid-column: 1 / -1; } }
 html:has(.bc-hd3) { scroll-padding-top: 100px; }
 .bc-hd3 .bc-bar-item.is-here { color: var(--color-ink); box-shadow: inset 0 -2px 0 var(--color-accent); }
+
+/* ============ account slot (assets/js/site-auth.js; [data-site-auth] = pending | out | in) ============
+   pending: the server-rendered login link keeps its exact box and shows as a shimmer pill (no layout shift);
+   out: untouched login link; in: avatar + name button with a role=menu dropdown (variant bar) or an inline card (list). */
+.bc-acct { position: relative; display: flex; flex-shrink: 0; align-items: center; }
+[data-site-auth=pending] > .bc-login, [data-site-auth=pending] > .bc-sheet-login { color: transparent !important; border-color: transparent !important; box-shadow: none !important; background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--color-ink) 9%, transparent), transparent) 150% 0 / 200% 100% no-repeat, color-mix(in srgb, var(--color-ink) 8%, transparent) !important; animation: bc-acct-shim 1.3s linear infinite; }
+[data-site-auth=pending] > .bc-login > *, [data-site-auth=pending] > .bc-sheet-login > * { visibility: hidden; }
+@keyframes bc-acct-shim { to { background-position: -50% 0, 0 0; } }
+@media (prefers-reduced-motion: reduce) { [data-site-auth=pending] > .bc-login, [data-site-auth=pending] > .bc-sheet-login { animation: none; } }
+.bc-acct-btn { display: inline-flex; height: 2.25rem; max-width: 13rem; align-items: center; gap: .5rem; border-radius: var(--radius-pill); border: 1px solid var(--color-edge-soft); background: transparent; padding: 0 .625rem 0 .1875rem; font-size: 13px; font-weight: 600; color: var(--color-ink-2); cursor: pointer; transition: border-color .15s, color .15s; }
+.bc-acct-btn:hover, .bc-acct.is-open .bc-acct-btn { border-color: var(--color-accent-edge); color: var(--color-ink); }
+.bc-acct-btn:focus-visible, .bc-acct-item:focus-visible, .bc-acct-link:focus-visible, .bc-gate-btn:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+.bc-acct-av { position: relative; display: grid; width: 1.75rem; height: 1.75rem; flex-shrink: 0; place-items: center; overflow: hidden; border-radius: 999px; background: var(--bc-grad-cta); color: var(--color-cta-ink); font-size: 11px; font-weight: 700; letter-spacing: .02em; line-height: 1; }
+.bc-acct-av img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.bc-acct-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bc-acct-chev { flex-shrink: 0; color: var(--color-ink-dim); transition: transform .15s; }
+.bc-acct.is-open .bc-acct-chev { transform: rotate(180deg); }
+.bc-acct-menu { position: absolute; top: calc(100% + 8px); right: 0; z-index: 70; width: max-content; min-width: 13.5rem; max-width: min(18rem, calc(100vw - 24px)); border-radius: var(--v3-r-sm); border: 1px solid var(--color-hairline); background: var(--color-surface-2); padding: .375rem; text-align: left; box-shadow: 0 25px 50px -12px color-mix(in oklab, var(--color-shade) 60%, transparent); }
+.bc-acct-menu[hidden] { display: none; }
+html[data-theme=light] .bc-acct-menu { background: var(--color-white); }
+.bc-acct-head { display: grid; gap: 2px; margin-bottom: .25rem; border-bottom: 1px solid var(--color-hairline); padding: .5rem .625rem .625rem; }
+.bc-acct-head b, .bc-acct-head span, .bc-acct-who-t span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bc-acct-head b { font-size: 14px; font-weight: 600; color: var(--color-ink); }
+.bc-acct-head span { font-size: 12px; color: var(--color-ink-4); }
+.bc-acct-item { display: flex; width: 100%; align-items: center; border: 0; border-radius: .5rem; background: none; padding: .5rem .625rem; font: inherit; font-size: 14px; line-height: 1.25rem; font-weight: 500; color: var(--color-ink-3); text-align: left; cursor: pointer; transition: color .15s, background-color .15s; }
+.bc-acct-item:hover, .bc-acct-item:focus { background: var(--color-surface-3); color: var(--color-accent); outline: none; }
+html[data-theme=light] .bc-acct-item:hover, html[data-theme=light] .bc-acct-item:focus { background: color-mix(in srgb, var(--color-ink) 6%, transparent); }
+.bc-acct-menu .bc-acct-out { margin-top: .25rem; color: var(--color-down); }
+/* v3 header: avatar + name at >=1440, avatar pill below (mirrors the login button), avatar stays visible on mobile */
+.bc-hd3 .bc-acct-btn { height: 40px; max-width: 200px; padding-left: 4px; }
+.bc-hd3 .bc-acct-av { width: 32px; height: 32px; font-size: 12px; }
+@media (max-width: 1439.98px) { .bc-hd3 .bc-acct-btn { width: 40px; padding: 0; justify-content: center; } .bc-hd3 .bc-acct-btn .bc-acct-name, .bc-hd3 .bc-acct-chev { display: none; } }
+@media (max-width: 1023.98px) { .bc-hd3 .bc-acct:not([data-site-auth=in]) { display: none; } }
+/* slim app header (chart / library reader) */
+.bc-header--app .bc-acct-av { width: 1.625rem; height: 1.625rem; }
+.bc-header--app .bc-acct-btn { max-width: 11rem; }
+@media (max-width: 767.98px) { .bc-header--app .bc-acct-btn { width: 2.25rem; padding: 0; justify-content: center; } .bc-header--app .bc-acct-btn .bc-acct-name, .bc-header--app .bc-acct-chev { display: none; } }
+/* drawer / bottom sheet: inline account card */
+.bc-acct-list { display: flex; min-width: 0; }
+.bc-sheet-foot > .bc-acct-list { flex: 1; }
+.bc-sheet-foot > .bc-acct-list[data-site-auth=in] { flex: 1 0 100%; order: -1; }
+.bc-dr-acct { margin-top: .75rem; border-top: 1px solid var(--color-hairline); padding-top: .75rem; }
+.bc-dr-acct .bc-sheet-login { display: inline-flex; flex: 1; height: 44px; align-items: center; justify-content: center; border-radius: 999px; border: 1px solid var(--color-edge-soft); font-size: 14px; font-weight: 600; color: var(--color-ink-2); }
+.bc-acct-card { display: grid; width: 100%; gap: 10px; border-radius: var(--v3-r-md); border: 1px solid var(--color-hairline); background: var(--color-well); padding: 12px; }
+.bc-acct-who { display: flex; min-width: 0; align-items: center; gap: 12px; }
+.bc-acct-who .bc-acct-av { width: 40px; height: 40px; font-size: 14px; }
+.bc-acct-who-t { display: grid; min-width: 0; }
+.bc-acct-who-t b { font-size: 15px; font-weight: 600; color: var(--color-ink); }
+.bc-acct-who-t span { font-size: 12.5px; color: var(--color-ink-4); }
+.bc-acct-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+.bc-acct-links li:last-child:nth-child(odd) { grid-column: 1 / -1; }
+.bc-acct-link { display: flex; width: 100%; min-height: 44px; align-items: center; justify-content: center; border-radius: 999px; border: 1px solid var(--color-edge-soft); background: none; padding: 0 12px; font: inherit; font-size: 14px; font-weight: 600; color: var(--color-ink-2); text-align: center; cursor: pointer; transition: border-color .15s, color .15s; }
+.bc-acct-link:hover { border-color: var(--color-accent-edge); color: var(--color-accent); }
+.bc-acct-link.bc-acct-out { color: var(--color-down); }
+/* chart sign-in gate (client fallback for the nginx gate): covers the chart below the 52px app header */
+.bc-gate { position: fixed; inset: 52px 0 0; z-index: 100; display: grid; place-items: center; overflow-y: auto; padding: 16px; background: color-mix(in srgb, var(--color-page) 74%, transparent); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+body:has(#bc-auth-gate) .bc-header--app { z-index: 101; }
+.bc-gate-box { width: min(440px, 100%); border-radius: var(--v3-r-lg); border: 1px solid var(--color-hairline); background: var(--color-surface-1); padding: 28px 22px 22px; text-align: center; box-shadow: var(--v3-shadow); }
+html[data-theme=light] .bc-gate-box { background: var(--color-white); }
+.bc-gate-t { font-size: 20px; line-height: 1.3; font-weight: 600; letter-spacing: -.01em; color: var(--color-ink); }
+.bc-gate-p { margin-top: 8px; font-size: 14px; line-height: 1.55; color: var(--color-ink-4); }
+.bc-gate-row { margin-top: 20px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.bc-gate-btn { display: inline-flex; height: 46px; align-items: center; justify-content: center; gap: 8px; border-radius: 999px; border: 1px solid var(--color-edge-soft); padding: 0 14px; font-size: 14px; font-weight: 600; white-space: nowrap; color: var(--color-ink-2); transition: border-color .15s, color .15s, filter .15s; }
+.bc-gate-btn:hover { border-color: var(--color-accent-edge); color: var(--color-accent); }
+.bc-gate-btn.is-cta { border-color: transparent; background: var(--bc-grad-cta); color: var(--color-cta-ink); }
+.bc-gate-btn.is-cta:hover { filter: brightness(1.05); color: var(--color-cta-ink); }
+.bc-gate-btn.is-google { grid-column: 1 / -1; }
