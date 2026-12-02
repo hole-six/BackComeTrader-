@@ -1,0 +1,866 @@
+[
+  {
+    "slug": "funding-rate",
+    "domain": "derivatives",
+    "tags": [
+      "crypto",
+      "derivatives",
+      "formula",
+      "cost"
+    ],
+    "tools": [
+      "structure"
+    ],
+    "read": {
+      "vi": [
+        "funding-rate-la-gi-cach-tinh"
+      ],
+      "en": [
+        "what-is-funding-rate-guide",
+        "binance-funding-rate-schedule-formula",
+        "funding-rate-arbitrage-crypto-explained"
+      ]
+    },
+    "vi": {
+      "title": "Funding rate",
+      "sum": "Khoản thanh toán định kỳ giữa long và short trên hợp đồng vĩnh cửu.",
+      "body": [
+        "$ Phí funding = giá trị vị thế × funding rate",
+        "Ví dụ vị thế long 20 000 USDT, funding +0,01% mỗi 8 giờ: trả 2 USDT mỗi kỳ, khoảng 6 USDT mỗi ngày.",
+        "- Funding dương cao kéo dài: phe long đông, dễ có cú quét long (xem [[liquidation]]).",
+        "- Funding âm sâu: phe short đông, dễ có short squeeze.",
+        "Funding là một phần [[trading-cost|chi phí]] khi giữ [[perpetual-futures]] lâu, tương tự [[swap-fee]] với forex. Kết hợp với [[open-interest]] để đọc định vị."
+      ]
+    },
+    "en": {
+      "title": "Funding rate",
+      "sum": "The periodic payment between longs and shorts on perpetual futures.",
+      "body": [
+        "$ Funding payment = position value × funding rate",
+        "Example: a 20,000 USDT long at +0.01% every 8 hours pays 2 USDT per interval, about 6 USDT a day.",
+        "- Persistently high positive funding: crowded longs, prone to a long squeeze (see [[liquidation]]).",
+        "- Deeply negative funding: crowded shorts, prone to a short squeeze.",
+        "Funding is part of the [[trading-cost|cost]] of holding [[perpetual-futures]], much like a [[swap-fee|swap]] in forex. Combine it with [[open-interest]] to read positioning."
+      ]
+    }
+  },
+  {
+    "slug": "open-interest",
+    "domain": "derivatives",
+    "tags": [
+      "crypto",
+      "derivatives"
+    ],
+    "tools": [
+      "structure"
+    ],
+    "read": {
+      "vi": [
+        "open-interest-la-gi-cach-doc-futures-crypto"
+      ],
+      "en": [
+        "what-is-open-interest-crypto-futures"
+      ]
+    },
+    "vi": {
+      "title": "Open interest (hợp đồng mở)",
+      "sum": "Tổng số hợp đồng futures đang mở; cho biết tiền mới vào hay rút ra.",
+      "body": [
+        "Open interest (OI) đếm số hợp đồng chưa đóng. Mỗi hợp đồng có một bên long và một bên short, nên OI không cho biết phe nào thắng thế.",
+        "- **Giá tăng + OI tăng:** tiền mới vào theo hướng tăng.",
+        "- **Giá tăng + OI giảm:** short đóng lệnh (short covering), đà có thể yếu.",
+        "- **Giá giảm + OI tăng:** short mới mở mạnh.",
+        "OI tăng nhanh cùng [[funding-rate]] cao là dấu hiệu đòn bẩy dồn ứ, dễ dẫn tới chuỗi [[liquidation|thanh lý]]. Xem thêm [[long-short-ratio]]."
+      ]
+    },
+    "en": {
+      "title": "Open interest",
+      "sum": "The total number of open futures contracts; it shows whether new money is entering or leaving.",
+      "body": [
+        "Open interest (OI) counts contracts that have not been closed. Every contract has a long and a short side, so OI does not tell you who is winning.",
+        "- **Price up + OI up:** new money is joining the rally.",
+        "- **Price up + OI down:** shorts are covering, the move may be weaker.",
+        "- **Price down + OI up:** new shorts are piling in.",
+        "Fast-rising OI with a high [[funding-rate]] signals a build-up of leverage, which can end in a [[liquidation]] cascade. See also the [[long-short-ratio]]."
+      ]
+    }
+  },
+  {
+    "slug": "liquidation",
+    "domain": "derivatives",
+    "tags": [
+      "crypto",
+      "derivatives",
+      "risk",
+      "liquidity"
+    ],
+    "tools": [
+      "structure"
+    ],
+    "read": {
+      "vi": [
+        "cach-tinh-gia-thanh-ly-futures"
+      ],
+      "en": [
+        "crypto-liquidation-heatmap-how-to-read",
+        "what-is-a-liquidation-cascade-crypto",
+        "what-is-a-short-squeeze-in-crypto"
+      ]
+    },
+    "vi": {
+      "title": "Thanh lý (liquidation)",
+      "sum": "Sàn tự đóng vị thế khi ký quỹ không còn đủ mức duy trì.",
+      "body": [
+        "Khi lỗ làm [[margin|ký quỹ]] rơi xuống dưới mức duy trì, sàn đóng vị thế bằng lệnh thị trường. Một loạt thanh lý cùng hướng tạo **chuỗi thanh lý**: thanh lý đẩy giá, giá chạm thêm mức thanh lý khác.",
+        "- **Long bị thanh lý** khi giá giảm; **short bị thanh lý** khi giá tăng (short squeeze).",
+        "- **Bản đồ thanh lý** ước tính nơi các mức [[liquidation-price|giá thanh lý]] dồn lại, thường là nam châm hút giá.",
+        "Tab Market Structure hiển thị các lớp thanh lý; mục Thông báo có thể báo các lệnh thanh lý lớn theo ngưỡng (cần máy chủ thông báo)."
+      ]
+    },
+    "en": {
+      "title": "Liquidation",
+      "sum": "The exchange force-closes a position when margin falls below the maintenance level.",
+      "body": [
+        "When losses push [[margin]] below the maintenance level, the exchange closes the position with a market order. Many liquidations in the same direction create a **cascade**: liquidations move price, which hits more liquidation levels.",
+        "- **Longs are liquidated** when price falls; **shorts** when price rises (a short squeeze).",
+        "- A **liquidation map** estimates where [[liquidation-price|liquidation prices]] cluster; those zones often act as magnets.",
+        "The Market Structure tab shows liquidation layers; Alerts can notify you of large liquidations above a threshold (needs the push server)."
+      ]
+    }
+  },
+  {
+    "slug": "liquidation-price",
+    "domain": "derivatives",
+    "tags": [
+      "crypto",
+      "derivatives",
+      "formula",
+      "risk"
+    ],
+    "tools": [],
+    "read": {
+      "vi": [
+        "cach-tinh-gia-thanh-ly-futures"
+      ],
+      "en": [
+        "how-to-calculate-liquidation-price",
+        "crypto-futures-leverage-calculator-guide"
+      ]
+    },
+    "vi": {
+      "title": "Giá thanh lý",
+      "sum": "Mức giá mà vị thế futures bị đóng cưỡng bức; phụ thuộc đòn bẩy và ký quỹ duy trì.",
+      "body": [
+        "Công thức gần đúng cho hợp đồng tuyến tính (USDT-M), ký quỹ cô lập:",
+        "$ Long: giá thanh lý ≈ giá vào × (1 − 1 ÷ đòn bẩy + tỷ lệ ký quỹ duy trì)",
+        "$ Short: giá thanh lý ≈ giá vào × (1 + 1 ÷ đòn bẩy − tỷ lệ ký quỹ duy trì)",
+        "Ví dụ long BTC ở 60 000, đòn bẩy 10×, ký quỹ duy trì 0,5%: ≈ 60 000 × (1 − 0,1 + 0,005) = 54 300.",
+        "Con số thật còn tùy bậc ký quỹ, phí và funding, nên luôn xem giá sàn hiển thị. [[stop-loss]] phải nằm **trước** giá thanh lý rất xa. Ký quỹ chéo dời giá thanh lý theo cả tài khoản, xem [[cross-isolated-margin]]."
+      ]
+    },
+    "en": {
+      "title": "Liquidation price",
+      "sum": "The price where a futures position is force-closed; set by leverage and maintenance margin.",
+      "body": [
+        "An approximation for linear (USDT-margined) contracts with isolated margin:",
+        "$ Long: liquidation ≈ entry × (1 − 1 ÷ leverage + maintenance margin rate)",
+        "$ Short: liquidation ≈ entry × (1 + 1 ÷ leverage − maintenance margin rate)",
+        "Example: a BTC long at 60,000 with 10× leverage and 0.5% maintenance margin ≈ 60,000 × (1 − 0.1 + 0.005) = 54,300.",
+        "The real figure also depends on margin tiers, fees and funding, so always check the price the exchange shows. Your [[stop-loss]] must sit well **before** the liquidation price. Cross margin moves the liquidation price with the whole account, see [[cross-isolated-margin]]."
+      ]
+    }
+  },
+  {
+    "slug": "cross-isolated-margin",
+    "domain": "derivatives",
+    "tags": [
+      "crypto",
+      "derivatives",
+      "risk"
+    ],
+    "tools": [],
+    "read": {
+      "vi": [
+        "cross-va-isolated-ky-quy-cheo-co-lap"
+      ],
+      "en": [
+        "cross-margin-vs-isolated-margin"
+      ]
+    },
+    "vi": {
+      "title": "Ký quỹ chéo và cô lập",
+      "sum": "Cô lập giới hạn lỗ trong ký quỹ của lệnh; chéo dùng cả số dư để chống thanh lý.",
+      "body": [
+        "- **Cô lập (isolated):** mỗi vị thế có ký quỹ riêng. Bị [[liquidation|thanh lý]] chỉ mất phần ký quỹ đó.",
+        "- **Chéo (cross):** toàn bộ số dư khả dụng làm ký quỹ chung. [[liquidation-price|Giá thanh lý]] xa hơn, nhưng một lệnh xấu có thể kéo cả tài khoản.",
+        "Người mới nên dùng cô lập cùng [[stop-loss]] rõ ràng. Ký quỹ chéo phù hợp khi có nhiều vị thế phòng hộ lẫn nhau và bạn theo dõi rủi ro tổng."
+      ]
+    },
+    "en": {
+      "title": "Cross vs isolated margin",
+      "sum": "Isolated caps the loss at the position's margin; cross uses the whole balance to avoid liquidation.",
+      "body": [
+        "- **Isolated:** each position has its own margin. A [[liquidation]] only loses that margin.",
+        "- **Cross:** all available balance is shared margin. The [[liquidation-price]] is further away, but one bad trade can drain the account.",
+        "Beginners are better off with isolated margin and a clear [[stop-loss]]. Cross margin fits several positions that hedge each other when you watch total risk."
+      ]
+    }
+  },
+  {
+    "slug": "basis",
+    "domain": "derivatives",
+    "tags": [
+      "crypto",
+      "derivatives",
+      "formula"
+    ],
+    "tools": [],
+    "read": {
+      "vi": [],
+      "en": [
+        "what-is-basis-trading-in-crypto"
+      ]
+    },
+    "vi": {
+      "title": "Basis (chênh lệch futures – spot)",
+      "sum": "Khoảng cách giữa giá futures và giá spot; dương là contango, âm là backwardation.",
+      "body": [
+        "$ Basis = giá futures − giá spot",
+        "$ Basis năm hóa ≈ basis ÷ giá spot × 365 ÷ số ngày tới đáo hạn",
+        "Basis dương (contango) là bình thường khi thị trường lạc quan; basis rất cao cho thấy đòn bẩy phe long dồn ứ. Basis âm (backwardation) thường xuất hiện khi hoảng loạn.",
+        "Giao dịch basis (mua spot, bán futures) thu chênh lệch khi hai giá hội tụ lúc đáo hạn. Với [[perpetual-futures]], chênh lệch này thể hiện qua [[funding-rate]]."
+      ]
+    },
+    "en": {
+      "title": "Basis (futures minus spot)",
+      "sum": "The gap between futures and spot prices; positive is contango, negative is backwardation.",
+      "body": [
+        "$ Basis = futures price − spot price",
+        "$ Annualised basis ≈ basis ÷ spot price × 365 ÷ days to expiry",
+        "A positive basis (contango) is normal in optimistic markets; a very high basis shows crowded leveraged longs. A negative basis (backwardation) tends to appear in panics.",
+        "A basis trade (buy spot, sell futures) earns the gap as the two prices converge at expiry. On [[perpetual-futures]] the same gap shows up as the [[funding-rate]]."
+      ]
+    }
+  },
+  {
+    "slug": "long-short-ratio",
+    "domain": "derivatives",
+    "tags": [
+      "crypto",
+      "derivatives",
+      "psychology"
+    ],
+    "tools": [
+      "structure"
+    ],
+    "read": {
+      "vi": [],
+      "en": []
+    },
+    "vi": {
+      "title": "Tỷ lệ long/short",
+      "sum": "So sánh số tài khoản (hoặc vị thế) đang long với đang short trên một sàn.",
+      "body": [
+        "Các sàn công bố tỷ lệ theo **số tài khoản** hoặc theo **khối lượng vị thế** của nhóm trader lớn. Hai thước đo có thể trái ngược nhau.",
+        "- Tỷ lệ tài khoản long rất cao thường được đọc **ngược chiều**: đám đông nghiêng một phía, phía kia có lợi khi giá quét.",
+        "- Chỉ mang tính tham khảo; kết hợp với [[funding-rate]], [[open-interest]] và [[liquidation|bản đồ thanh lý]].",
+        "Tương tự, dữ liệu COT (CFTC) cho biết định vị của các nhóm trader trên futures truyền thống như vàng và tiền tệ."
+      ]
+    },
+    "en": {
+      "title": "Long/short ratio",
+      "sum": "Compares accounts (or positions) that are long with those that are short on an exchange.",
+      "body": [
+        "Exchanges publish the ratio by **account count** or by **position size** of top traders. The two can disagree.",
+        "- A very high share of long accounts is often read **contrarian**: the crowd leans one way and the other side benefits when price sweeps.",
+        "- Treat it as context; combine it with [[funding-rate]], [[open-interest]] and the [[liquidation]] map.",
+        "Similarly, COT data (CFTC) shows how trader groups are positioned in traditional futures such as gold and currencies."
+      ]
+    }
+  },
+  {
+    "slug": "order-book",
+    "domain": "orderflow",
+    "tags": [
+      "liquidity",
+      "execution",
+      "crypto"
+    ],
+    "tools": [
+      "structure"
+    ],
+    "read": {
+      "vi": [],
+      "en": [
+        "how-to-read-a-crypto-order-book"
+      ]
+    },
+    "vi": {
+      "title": "Sổ lệnh (order book)",
+      "sum": "Danh sách lệnh mua và bán đang chờ ở từng mức giá; cho thấy độ sâu thanh khoản.",
+      "body": [
+        "Phía mua (bid) xếp từ cao xuống, phía bán (ask) từ thấp lên; khoảng giữa là [[spread]]. **Độ sâu** là tổng khối lượng trong một khoảng giá quanh giá hiện tại.",
+        "- Tường lệnh lớn có thể giữ giá tạm thời, nhưng cũng có thể bị rút đi bất cứ lúc nào (spoofing).",
+        "- Độ sâu mỏng nghĩa là lệnh lớn sẽ gây [[slippage|trượt giá]] nhiều.",
+        "Sổ lệnh chỉ cho thấy ý định; lệnh đã khớp mới là hành động, xem [[cvd]], [[footprint]] và [[whale-trades]]. Tab Market Structure hiển thị sổ lệnh tổng hợp của crypto."
+      ]
+    },
+    "en": {
+      "title": "Order book",
+      "sum": "The resting buy and sell orders at each price; it shows liquidity depth.",
+      "body": [
+        "Bids are listed from high to low, asks from low to high; the gap between them is the [[spread]]. **Depth** is the total size within a price range around the current price.",
+        "- Large walls can hold price for a while, but they can also be pulled at any moment (spoofing).",
+        "- Thin depth means a large order will suffer a lot of [[slippage]].",
+        "The book shows intent; filled trades show action, see [[cvd]], [[footprint]] and [[whale-trades]]. The Market Structure tab shows an aggregated crypto order book."
+      ]
+    }
+  },
+  {
+    "slug": "cvd",
+    "domain": "orderflow",
+    "tags": [
+      "volume",
+      "liquidity",
+      "crypto",
+      "formula"
+    ],
+    "tools": [
+      "structure",
+      "chart"
+    ],
+    "read": {
+      "vi": [],
+      "en": []
+    },
+    "vi": {
+      "title": "CVD (khối lượng chênh lệch tích lũy)",
+      "sum": "Cộng dồn khối lượng mua chủ động trừ bán chủ động; cho thấy phe nào đang đánh lệnh thị trường.",
+      "body": [
+        "Mỗi giao dịch khớp có một bên chủ động (taker). Mua chủ động khớp ở giá ask, bán chủ động khớp ở giá bid.",
+        "$ Delta nến = khối lượng mua chủ động − khối lượng bán chủ động",
+        "$ CVD = tổng cộng dồn các delta",
+        "- Giá tăng và CVD tăng: lực mua thật đẩy giá.",
+        "- Giá tạo đỉnh mới nhưng CVD không theo: [[divergence|phân kỳ]], lực mua yếu hoặc có người bán bị động hấp thụ.",
+        "Biểu đồ BackComTrader có CVD tính từ giao dịch thật cho crypto. Xem thêm [[footprint]] và [[order-book]]."
+      ]
+    },
+    "en": {
+      "title": "CVD (cumulative volume delta)",
+      "sum": "Running total of aggressive buying minus aggressive selling; shows who is hitting market orders.",
+      "body": [
+        "Every fill has an aggressor (taker). Aggressive buys fill at the ask, aggressive sells at the bid.",
+        "$ Bar delta = aggressive buy volume − aggressive sell volume",
+        "$ CVD = running sum of the deltas",
+        "- Price up with CVD up: real buying is driving price.",
+        "- Price makes a new high but CVD does not: a [[divergence]], weak buying or passive sellers absorbing it.",
+        "The BackComTrader chart has trade-based CVD for crypto. See also [[footprint]] and [[order-book]]."
+      ]
+    }
+  },
+  {
+    "slug": "footprint",
+    "domain": "orderflow",
+    "tags": [
+      "volume",
+      "liquidity"
+    ],
+    "tools": [
+      "structure"
+    ],
+    "read": {
+      "vi": [],
+      "en": []
+    },
+    "vi": {
+      "title": "Footprint",
+      "sum": "Nến chia nhỏ theo mức giá, hiện khối lượng mua và bán chủ động ở từng mức.",
+      "body": [
+        "Footprint mở bên trong mỗi nến: ở mỗi mức giá có khối lượng bán chủ động (bên trái) và mua chủ động (bên phải).",
+        "- **Mất cân bằng (imbalance):** một bên lớn hơn hẳn bên kia theo đường chéo, ví dụ gấp 3 lần.",
+        "- **Hấp thụ:** khối lượng chủ động lớn nhưng giá không đi, có lệnh bị động lớn đứng chặn.",
+        "- **POC của nến:** mức giá có khối lượng lớn nhất trong nến.",
+        "Footprint cần dữ liệu từng giao dịch, nên phù hợp với crypto; nó là phiên bản chi tiết của [[cvd]] và [[volume-profile]]."
+      ]
+    },
+    "en": {
+      "title": "Footprint",
+      "sum": "A candle split by price level, showing aggressive buy and sell volume at each level.",
+      "body": [
+        "A footprint opens up each candle: at every price it shows aggressive selling (left) and aggressive buying (right).",
+        "- **Imbalance:** one side much larger than the other on the diagonal, for example 3×.",
+        "- **Absorption:** heavy aggressive volume but price does not move, a large passive order is standing in the way.",
+        "- **Bar POC:** the price with the most volume inside the candle.",
+        "Footprints need trade-by-trade data, so they suit crypto; they are the detailed version of [[cvd]] and the [[volume-profile]]."
+      ]
+    }
+  },
+  {
+    "slug": "volume-profile",
+    "domain": "orderflow",
+    "tags": [
+      "volume",
+      "liquidity"
+    ],
+    "tools": [
+      "chart",
+      "structure"
+    ],
+    "read": {
+      "vi": [],
+      "en": []
+    },
+    "vi": {
+      "title": "Volume profile",
+      "sum": "Biểu đồ khối lượng theo mức giá; tìm POC và vùng giá trị.",
+      "body": [
+        "Khác với cột khối lượng theo thời gian, volume profile cộng khối lượng theo **mức giá** trong một khoảng chọn trước.",
+        "- **POC:** mức giá có khối lượng lớn nhất.",
+        "- **Vùng giá trị (value area):** khoảng giá chứa khoảng 70% khối lượng.",
+        "- **HVN/LVN:** nút khối lượng cao (giá hay dừng) và thấp (giá thường đi nhanh qua).",
+        "Strike quyền chọn lớn cũng có vai trò tương tự, xem [[gamma-exposure]]. Các vùng này thường trở thành [[support-resistance|hỗ trợ/kháng cự]]. Biểu đồ BackComTrader có lớp volume profile; với forex CFD khối lượng là số tick nên kém tin cậy hơn crypto."
+      ]
+    },
+    "en": {
+      "title": "Volume profile",
+      "sum": "Volume plotted by price level; find the POC and the value area.",
+      "body": [
+        "Unlike volume bars over time, a volume profile adds volume by **price level** over a chosen range.",
+        "- **POC:** the price with the most volume.",
+        "- **Value area:** the price band holding about 70% of the volume.",
+        "- **HVN/LVN:** high-volume nodes (price tends to stall) and low-volume nodes (price tends to move through quickly).",
+        "Large option strikes can play a similar role, see [[gamma-exposure]]. These zones often become [[support-resistance]]. The BackComTrader chart has a volume-profile layer; on forex CFDs volume is a tick count, so it is less reliable than on crypto."
+      ]
+    }
+  },
+  {
+    "slug": "gamma-exposure",
+    "domain": "orderflow",
+    "tags": [
+      "options",
+      "liquidity",
+      "volatility"
+    ],
+    "tools": [
+      "structure"
+    ],
+    "read": {
+      "vi": [],
+      "en": [
+        "crypto-options-vs-futures-differences"
+      ]
+    },
+    "vi": {
+      "title": "GEX (gamma exposure)",
+      "sum": "Ước tính lượng phòng hộ của bên bán quyền chọn khi giá đi; ảnh hưởng tới biến động.",
+      "body": [
+        "Nhà tạo lập bán quyền chọn thường phòng hộ delta bằng cách mua/bán tài sản gốc. Gamma cho biết lượng phòng hộ đó thay đổi bao nhiêu khi giá di chuyển.",
+        "- **GEX dương:** nhà tạo lập mua khi giá giảm, bán khi giá tăng, có xu hướng **kìm** biến động; giá hay dính quanh strike lớn.",
+        "- **GEX âm:** họ phải đuổi theo giá, **khuếch đại** biến động.",
+        "- **Gamma flip:** mức giá nơi GEX đổi dấu, thường được theo dõi như một ranh giới chế độ biến động.",
+        "GEX là mô hình ước tính dựa trên giả định về ai mua ai bán, không phải dữ liệu chắc chắn. Tab Market Structure hiển thị GEX cho crypto từ dữ liệu quyền chọn công khai."
+      ]
+    },
+    "en": {
+      "title": "GEX (gamma exposure)",
+      "sum": "An estimate of how much options dealers must hedge as price moves; it shapes volatility.",
+      "body": [
+        "Options dealers usually delta-hedge by buying or selling the underlying. Gamma tells you how much that hedge changes as price moves.",
+        "- **Positive GEX:** dealers buy dips and sell rallies, which tends to **dampen** volatility; price often pins near big strikes.",
+        "- **Negative GEX:** dealers must chase price, which **amplifies** volatility.",
+        "- **Gamma flip:** the price where GEX changes sign, watched as a volatility-regime boundary.",
+        "GEX is a model built on assumptions about who bought and who sold, not hard data. The Market Structure tab shows crypto GEX from public options data."
+      ]
+    }
+  },
+  {
+    "slug": "liquidity",
+    "domain": "orderflow",
+    "tags": [
+      "liquidity",
+      "execution",
+      "basics"
+    ],
+    "tools": [],
+    "read": {
+      "vi": [],
+      "en": [
+        "what-is-liquidity-in-crypto-slippage-fees"
+      ]
+    },
+    "vi": {
+      "title": "Thanh khoản",
+      "sum": "Khả năng mua bán khối lượng lớn mà giá ít bị xê dịch.",
+      "body": [
+        "Thị trường thanh khoản cao có [[spread]] hẹp, [[order-book|sổ lệnh]] sâu và ít [[slippage|trượt giá]]. EURUSD trong phiên London là ví dụ; một altcoin nhỏ lúc nửa đêm là ví dụ ngược lại.",
+        "Trong ngôn ngữ giao dịch, \"vùng thanh khoản\" còn chỉ nơi nhiều [[stop-loss]] và lệnh chờ tập trung, như trên đỉnh/đáy rõ ràng. Giá hay quét qua các vùng này trước khi đảo chiều, vì lệnh lớn cần đối ứng để khớp.",
+        "Thanh khoản thay đổi theo [[trading-sessions|phiên]] và quanh tin [[economic-calendar|vĩ mô]]."
+      ]
+    },
+    "en": {
+      "title": "Liquidity",
+      "sum": "The ability to trade size without moving the price much.",
+      "body": [
+        "A liquid market has a tight [[spread]], a deep [[order-book]] and little [[slippage]]. EURUSD in the London session is an example; a small altcoin at midnight is the opposite.",
+        "In trading slang, a \"liquidity zone\" is also where many [[stop-loss|stops]] and pending orders cluster, such as above clear highs or below clear lows. Price often sweeps these zones before reversing, because large orders need counterparties to fill.",
+        "Liquidity changes with the [[trading-sessions|session]] and around [[economic-calendar|macro releases]]."
+      ]
+    }
+  },
+  {
+    "slug": "whale-trades",
+    "domain": "orderflow",
+    "tags": [
+      "crypto",
+      "volume"
+    ],
+    "tools": [
+      "structure"
+    ],
+    "read": {
+      "vi": [
+        "1011-whale-la-ai",
+        "hypurrscan-hyperliquid-backcomio"
+      ],
+      "en": [
+        "hypurrscan-hyperliquid-explorer-guide"
+      ]
+    },
+    "vi": {
+      "title": "Giao dịch cá mập",
+      "sum": "Lệnh rất lớn so với thị trường, theo dõi qua băng giao dịch hoặc ví on-chain công khai.",
+      "body": [
+        "Cá mập là tài khoản giao dịch khối lượng lớn đủ để ảnh hưởng giá ngắn hạn. Cách theo dõi phổ biến:",
+        "- **Băng giao dịch lớn:** lọc các lệnh khớp có giá trị trên ngưỡng (ví dụ ≥ 250 000 USD).",
+        "- **Sàn on-chain** như Hyperliquid công khai vị thế từng ví, có thể xem qua trình khám phá.",
+        "Lệnh lớn không đồng nghĩa với lệnh đúng; cá mập cũng phòng hộ, chia lệnh và thua lỗ. Dùng như bối cảnh cùng [[cvd]] và [[liquidation|thanh lý]]. Mục Thông báo có tùy chọn báo lệnh cá mập theo ngưỡng."
+      ]
+    },
+    "en": {
+      "title": "Whale trades",
+      "sum": "Orders that are very large for the market, tracked via the trade tape or public on-chain wallets.",
+      "body": [
+        "Whales are accounts trading enough size to move price in the short term. Common ways to follow them:",
+        "- **Big-trade tape:** filter fills above a value threshold (for example ≥ 250,000 USD).",
+        "- **On-chain venues** such as Hyperliquid expose each wallet's positions, viewable through an explorer.",
+        "A big order is not a correct order; whales hedge, split orders and lose too. Use it as context with [[cvd]] and [[liquidation|liquidations]]. Alerts include an option for whale trades above a threshold."
+      ]
+    }
+  },
+  {
+    "slug": "fed-fomc",
+    "domain": "macro",
+    "tags": [
+      "macro",
+      "forex",
+      "gold"
+    ],
+    "tools": [
+      "econcal",
+      "news"
+    ],
+    "read": {
+      "vi": [
+        "fed-la-gi-lai-suat-fed-vang-usd",
+        "fomc-la-gi-lich-hop-fomc-2026"
+      ],
+      "en": [
+        "what-is-the-fed-interest-rate-gold-usd",
+        "what-is-fomc-meeting-schedule-2026"
+      ]
+    },
+    "vi": {
+      "title": "Fed và FOMC",
+      "sum": "Ngân hàng trung ương Mỹ; ủy ban FOMC họp 8 lần mỗi năm để quyết lãi suất.",
+      "body": [
+        "Fed điều hành chính sách tiền tệ Mỹ với hai mục tiêu: ổn định giá cả và tối đa việc làm. FOMC họp 8 lần mỗi năm; kết quả công bố lúc 14:00 giờ New York, sau đó là họp báo.",
+        "- Thị trường phản ứng với **chênh lệch so với kỳ vọng**, không chỉ với quyết định.",
+        "- Biểu đồ dot plot (bốn kỳ họp mỗi năm) cho thấy dự báo [[interest-rate|lãi suất]] của các thành viên.",
+        "Quyết định của Fed tác động mạnh tới [[dxy|USD]], vàng và cổ phiếu. Biến động và [[spread]] tăng mạnh quanh giờ công bố; theo dõi [[economic-calendar|lịch kinh tế]]."
+      ]
+    },
+    "en": {
+      "title": "The Fed and the FOMC",
+      "sum": "The US central bank; its FOMC meets eight times a year to set rates.",
+      "body": [
+        "The Fed runs US monetary policy with two goals: stable prices and maximum employment. The FOMC meets eight times a year; the decision is published at 14:00 New York time, followed by a press conference.",
+        "- Markets react to the **surprise versus expectations**, not just the decision.",
+        "- The dot plot (four meetings a year) shows members' [[interest-rate]] projections.",
+        "Fed decisions move the [[dxy|dollar]], gold and stocks hard. Volatility and the [[spread]] jump around the release; follow the [[economic-calendar]]."
+      ]
+    }
+  },
+  {
+    "slug": "interest-rate",
+    "domain": "macro",
+    "tags": [
+      "macro",
+      "forex"
+    ],
+    "tools": [
+      "econcal"
+    ],
+    "read": {
+      "vi": [
+        "fed-la-gi-lai-suat-fed-vang-usd",
+        "dong-tien-tru-an-an-toan-la-gi"
+      ],
+      "en": [
+        "what-is-the-fed-interest-rate-gold-usd"
+      ]
+    },
+    "vi": {
+      "title": "Lãi suất và chênh lệch lãi suất",
+      "sum": "Lãi suất cao hơn thường hút vốn vào đồng tiền đó; chênh lệch lãi suất tạo ra swap.",
+      "body": [
+        "Khi một ngân hàng trung ương tăng lãi suất (hoặc thị trường kỳ vọng tăng), đồng tiền đó thường mạnh lên vì nắm giữ nó sinh lời hơn.",
+        "- **Chênh lệch lãi suất** giữa hai đồng tiền là gốc của [[swap-fee|phí swap]] và chiến lược carry trade.",
+        "- Lãi suất thực (lãi suất danh nghĩa trừ lạm phát) tăng thường gây áp lực lên vàng, vì vàng không trả lãi.",
+        "Theo dõi lịch họp [[fed-fomc|Fed]], ECB, BoJ và dữ liệu [[cpi|lạm phát]] để đoán hướng lãi suất."
+      ]
+    },
+    "en": {
+      "title": "Interest rates and rate differentials",
+      "sum": "Higher rates usually attract capital to a currency; the rate gap creates swaps.",
+      "body": [
+        "When a central bank raises rates (or markets expect it to), that currency usually strengthens because holding it pays more.",
+        "- The **rate differential** between two currencies is the root of the [[swap-fee|swap]] and of the carry trade.",
+        "- Rising real rates (nominal rate minus inflation) tend to weigh on gold, which pays no interest.",
+        "Follow [[fed-fomc|Fed]], ECB and BoJ meetings and [[cpi|inflation]] data to anticipate rates."
+      ]
+    }
+  },
+  {
+    "slug": "cpi",
+    "domain": "macro",
+    "tags": [
+      "macro",
+      "forex",
+      "gold"
+    ],
+    "tools": [
+      "econcal",
+      "news"
+    ],
+    "read": {
+      "vi": [
+        "cpi-la-gi",
+        "cpi-my-la-gi",
+        "ppi-la-gi-chi-so-ppi-anh-huong-thi-truong-nhu-the-nao"
+      ],
+      "en": [
+        "what-is-cpi-impact-on-forex-gold-crypto",
+        "what-is-us-cpi-how-to-read-cpi-report",
+        "what-is-us-ppi-how-ppi-affects-markets"
+      ]
+    },
+    "vi": {
+      "title": "CPI (chỉ số giá tiêu dùng)",
+      "sum": "Đo lạm phát qua giá một giỏ hàng hóa; CPI Mỹ là tin gây biến động lớn hàng tháng.",
+      "body": [
+        "CPI so sánh giá một giỏ hàng tiêu dùng theo thời gian. Thị trường xem cả **CPI tổng** và **CPI lõi** (bỏ thực phẩm và năng lượng), theo tháng (MoM) và theo năm (YoY).",
+        "- CPI cao hơn dự báo: kỳ vọng [[interest-rate|lãi suất]] cao hơn, thường USD tăng, vàng và cổ phiếu chịu áp lực.",
+        "- CPI thấp hơn dự báo: thường ngược lại.",
+        "CPI Mỹ công bố lúc 8:30 sáng giờ New York, giữa tháng. Fed theo dõi kỹ [[pce]] nhưng CPI ra sớm hơn nên tác động mạnh hơn. Xem [[economic-calendar]]."
+      ]
+    },
+    "en": {
+      "title": "CPI (consumer price index)",
+      "sum": "Measures inflation through a basket of goods; US CPI is a big monthly market mover.",
+      "body": [
+        "CPI compares the price of a consumer basket over time. Markets watch **headline** and **core** CPI (excluding food and energy), month on month (MoM) and year on year (YoY).",
+        "- CPI above forecast: higher expected [[interest-rate|rates]], usually a stronger USD and pressure on gold and stocks.",
+        "- CPI below forecast: usually the opposite.",
+        "US CPI is released at 8:30 a.m. New York time, mid-month. The Fed targets [[pce]], but CPI comes out first and so moves markets more. See the [[economic-calendar]]."
+      ]
+    }
+  },
+  {
+    "slug": "nfp",
+    "domain": "macro",
+    "tags": [
+      "macro",
+      "forex",
+      "gold",
+      "volatility"
+    ],
+    "tools": [
+      "econcal"
+    ],
+    "read": {
+      "vi": [
+        "nonfarm-la-gi-cach-doc-bang-luong-phi-nong-nghiep-my"
+      ],
+      "en": [
+        "what-is-nonfarm-payrolls-how-to-read-nfp"
+      ]
+    },
+    "vi": {
+      "title": "NFP (bảng lương phi nông nghiệp Mỹ)",
+      "sum": "Số việc làm mới ngoài nông nghiệp, công bố thứ Sáu đầu tháng; tin biến động mạnh.",
+      "body": [
+        "Báo cáo việc làm Mỹ gồm số việc làm phi nông nghiệp (NFP), tỷ lệ thất nghiệp và thu nhập bình quân theo giờ. Thường công bố lúc 8:30 sáng giờ New York vào thứ Sáu đầu tiên của tháng.",
+        "- Số liệu mạnh hơn dự báo thường hỗ trợ USD qua kỳ vọng [[interest-rate|lãi suất]].",
+        "- Các tháng trước thường được điều chỉnh lại, đôi khi quan trọng ngang số mới.",
+        "Trong vài phút đầu, [[spread]] giãn và [[slippage|trượt giá]] lớn; nhiều trader đứng ngoài hoặc giảm khối lượng. Liên quan: [[fed-fomc]], [[cpi]]."
+      ]
+    },
+    "en": {
+      "title": "NFP (nonfarm payrolls)",
+      "sum": "New US jobs outside farming, released on the first Friday of the month; a big mover.",
+      "body": [
+        "The US jobs report includes nonfarm payrolls (NFP), the unemployment rate and average hourly earnings. It usually comes out at 8:30 a.m. New York time on the first Friday of the month.",
+        "- Stronger-than-forecast data tends to support the USD through [[interest-rate]] expectations.",
+        "- Earlier months are often revised, sometimes mattering as much as the new figure.",
+        "In the first minutes the [[spread]] widens and [[slippage]] is large; many traders stand aside or trade smaller. Related: [[fed-fomc]], [[cpi]]."
+      ]
+    }
+  },
+  {
+    "slug": "pce",
+    "domain": "macro",
+    "tags": [
+      "macro"
+    ],
+    "tools": [
+      "econcal"
+    ],
+    "read": {
+      "vi": [
+        "pce-la-gi-fed-uu-tien-pce-hon-cpi"
+      ],
+      "en": [
+        "what-is-pce-index-fed-prefers-over-cpi"
+      ]
+    },
+    "vi": {
+      "title": "PCE (chi tiêu tiêu dùng cá nhân)",
+      "sum": "Thước đo lạm phát Fed dùng làm mục tiêu 2%; rộng hơn và ít biến động hơn CPI.",
+      "body": [
+        "Chỉ số giá PCE bao phủ rộng hơn [[cpi]] (gồm cả chi tiêu trả hộ như bảo hiểm y tế) và điều chỉnh khi người tiêu dùng chuyển sang hàng thay thế. Mục tiêu 2% của [[fed-fomc|Fed]] tính theo PCE.",
+        "PCE ra cuối tháng, sau CPI và PPI, nên thường ít bất ngờ hơn; nhưng PCE lõi vẫn là con số Fed nhắc nhiều nhất trong các buổi họp."
+      ]
+    },
+    "en": {
+      "title": "PCE (personal consumption expenditures)",
+      "sum": "The inflation gauge behind the Fed's 2% target; broader and smoother than CPI.",
+      "body": [
+        "The PCE price index covers more than [[cpi]] (including spending paid on your behalf, such as health insurance) and adjusts as consumers switch to substitutes. The [[fed-fomc|Fed]]'s 2% target is defined on PCE.",
+        "PCE comes out late in the month, after CPI and PPI, so it surprises less often; but core PCE is still the figure the Fed cites most in its meetings."
+      ]
+    }
+  },
+  {
+    "slug": "dxy",
+    "domain": "macro",
+    "tags": [
+      "macro",
+      "forex",
+      "gold"
+    ],
+    "tools": [
+      "chart"
+    ],
+    "read": {
+      "vi": [
+        "chi-so-dxy-la-gi-usd-index"
+      ],
+      "en": []
+    },
+    "vi": {
+      "title": "DXY (chỉ số đô la Mỹ)",
+      "sum": "Đo sức mạnh USD so với rổ sáu đồng tiền, trong đó EUR chiếm khoảng 58%.",
+      "body": [
+        "DXY so USD với EUR, JPY, GBP, CAD, SEK và CHF theo trọng số cố định. Vì EUR chiếm tỷ trọng lớn nhất, DXY và EURUSD gần như chạy ngược nhau.",
+        "- DXY tăng thường gây áp lực lên vàng (định giá bằng USD) và các cặp XXXUSD.",
+        "- Động lực chính: [[interest-rate|lãi suất]] Mỹ, dữ liệu [[cpi]], [[nfp]] và tâm lý [[safe-haven|trú ẩn]].",
+        "Dùng DXY làm bối cảnh khi giao dịch vàng hoặc các cặp có USD."
+      ]
+    },
+    "en": {
+      "title": "DXY (US dollar index)",
+      "sum": "Measures the dollar against six currencies, with the euro weighing about 58%.",
+      "body": [
+        "DXY compares the USD with EUR, JPY, GBP, CAD, SEK and CHF at fixed weights. Because the euro dominates, DXY and EURUSD move almost as mirror images.",
+        "- A rising DXY tends to weigh on gold (priced in dollars) and on XXXUSD pairs.",
+        "- Main drivers: US [[interest-rate|rates]], [[cpi]] and [[nfp]] data, and [[safe-haven]] demand.",
+        "Use DXY as context when trading gold or dollar pairs."
+      ]
+    }
+  },
+  {
+    "slug": "safe-haven",
+    "domain": "macro",
+    "tags": [
+      "macro",
+      "forex",
+      "gold"
+    ],
+    "tools": [],
+    "read": {
+      "vi": [
+        "dong-tien-tru-an-an-toan-la-gi"
+      ],
+      "en": []
+    },
+    "vi": {
+      "title": "Tài sản trú ẩn",
+      "sum": "Tài sản dòng tiền tìm đến khi thị trường hoảng loạn: vàng, USD, JPY, CHF, trái phiếu Mỹ.",
+      "body": [
+        "Khi rủi ro tăng (khủng hoảng, chiến tranh, cổ phiếu bán tháo), nhà đầu tư chuyển sang tài sản được coi là an toàn. Các ví dụ thường gặp: vàng, USD, JPY, CHF và trái phiếu chính phủ Mỹ.",
+        "Quan hệ này không cố định: vàng có thể giảm cùng cổ phiếu trong giai đoạn đầu khi nhà đầu tư cần tiền mặt, và JPY phụ thuộc mạnh vào chênh lệch [[interest-rate|lãi suất]].",
+        "Theo dõi cùng [[dxy]] và [[economic-calendar|lịch sự kiện]]."
+      ]
+    },
+    "en": {
+      "title": "Safe haven",
+      "sum": "Assets money runs to in a panic: gold, the USD, JPY, CHF and US Treasuries.",
+      "body": [
+        "When risk rises (crises, wars, equity sell-offs), investors move into assets seen as safe. Typical examples: gold, the US dollar, the yen, the Swiss franc and US government bonds.",
+        "The relationship is not fixed: gold can fall with stocks early in a crisis when investors need cash, and the yen depends heavily on the [[interest-rate]] gap.",
+        "Watch it together with [[dxy]] and the [[economic-calendar]]."
+      ]
+    }
+  },
+  {
+    "slug": "economic-calendar",
+    "domain": "macro",
+    "tags": [
+      "macro",
+      "volatility"
+    ],
+    "tools": [
+      "econcal",
+      "news"
+    ],
+    "read": {
+      "vi": [
+        "gdp-la-gi-gdp-my-anh-huong-thi-truong",
+        "pmi-la-gi-chi-so-pmi-san-xuat",
+        "doanh-so-ban-le-my-retail-sales-la-gi"
+      ],
+      "en": [
+        "what-is-gdp-us-gdp-financial-markets",
+        "what-is-pmi-forex-ism-pmi-guide"
+      ]
+    },
+    "vi": {
+      "title": "Lịch kinh tế",
+      "sum": "Lịch công bố dữ liệu vĩ mô với mức tác động, dự báo và số thực tế.",
+      "body": [
+        "Mỗi sự kiện có thời gian, đồng tiền, mức tác động (thấp/trung bình/cao), số dự báo, số kỳ trước và số thực tế. Thị trường phản ứng với **chênh lệch thực tế so với dự báo**.",
+        "Tin tác động cao hay gặp: [[fed-fomc|quyết định lãi suất]], [[cpi]], [[nfp]], [[pce]], GDP, PMI, doanh số bán lẻ.",
+        "Thói quen tốt: xem lịch đầu tuần, ghi các giờ tin mạnh vào [[trading-plan]], tránh mở lệnh mới sát giờ công bố. Lịch kinh tế của BackComTrader lọc theo đồng tiền và mức tác động, và biểu đồ có thể đánh dấu tin mạnh lên giá."
+      ]
+    },
+    "en": {
+      "title": "Economic calendar",
+      "sum": "The release schedule for macro data with impact, forecast and actual figures.",
+      "body": [
+        "Each event has a time, currency, impact (low/medium/high), forecast, previous and actual figure. Markets react to the **actual-versus-forecast surprise**.",
+        "Common high-impact releases: [[fed-fomc|rate decisions]], [[cpi]], [[nfp]], [[pce]], GDP, PMI, retail sales.",
+        "A good habit: check the calendar at the start of the week, write the big release times into your [[trading-plan]], and avoid opening new trades right before a release. BackComTrader's economic calendar filters by currency and impact, and the chart can mark high-impact events on price."
+      ]
+    }
+  }
+]

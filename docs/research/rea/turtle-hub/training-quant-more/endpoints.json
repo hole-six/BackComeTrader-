@@ -249,7 +249,7 @@
    "app": "wiki",
    "purpose": "Quartz full-text index {slug:{slug,filePath,title,links[],tags[],content}} (1 053 entries, 2.4 MB)",
    "response_shape": "JSON object",
-   "source": "src/wiki_static_contentIndex.json",
+   "source": "src/wiki_contentIndex.stats.json",
    "class": "reference-private (Turtle backend or static store — never call from BackComTrader)",
    "backcomtrader_replacement": "own build-time index over our /library glossary content"
   },

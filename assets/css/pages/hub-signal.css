@@ -1,0 +1,251 @@
+/* BackComTrader chart hub — Signal tab (asset page + board). Layout per docs/research/rea/turtle-hub/signal-structure/screens.md
+   §A/§B, restyled with the gold BackComTrader tokens (dark + html[data-theme=light]). Classes are prefixed .sig-. */
+.sig-host { overflow: hidden; }
+.sig-root { --sig-amber: var(--color-gauge-3, #ffc72c); --sig-side-amber: #f0b35e; flex: 1 1 auto; display: flex; flex-direction: column; min-height: 0;
+  background: var(--color-page); color: var(--color-ink-2); font-size: 13px; font-variant-numeric: tabular-nums; }
+.sig-root button { font: inherit; color: inherit; cursor: pointer; }
+.sig-root :focus-visible, .sig-picker :focus-visible, .sig-modal :focus-visible { outline: 2px solid var(--color-focus, var(--color-accent)); outline-offset: 2px; }
+.sig-root .is-up { color: var(--color-up); } .sig-root .is-down { color: var(--color-down); } .sig-root .is-flat { color: var(--color-ink-dim); }
+.sig-empty { color: var(--color-ink-dim); font-size: 12px; margin: 8px 0; }
+.sig-dim { color: var(--color-ink-dim); font-weight: 500; }
+
+/* ---------- header (54 px) ---------- */
+.sig-head { flex: 0 0 54px; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 16px;
+  background: var(--color-surface-1); border-bottom: 1px solid var(--color-hairline); position: relative; }
+.sig-head::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 1px; background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--color-accent) 55%, transparent), transparent); }
+.sig-head-l, .sig-head-r { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.sig-back { width: 32px; height: 32px; display: grid; place-items: center; border: 0; background: transparent; border-radius: var(--radius-md); color: var(--color-ink-3); }
+.sig-back:hover { background: var(--color-surface-3); color: var(--color-ink); }
+.sig-sym { margin: 0; font-size: 16px; font-weight: 680; letter-spacing: -.01em; color: var(--color-ink); }
+.sig-live { display: inline-flex; align-items: center; gap: 6px; }
+.sig-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--color-up); box-shadow: 0 0 0 0 color-mix(in srgb, var(--color-up) 60%, transparent); animation: sig-pulse 2s ease-out infinite; }
+@keyframes sig-pulse { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--color-up) 55%, transparent); } 70% { box-shadow: 0 0 0 7px transparent; } 100% { box-shadow: 0 0 0 0 transparent; } }
+.sig-px { font-size: 14px; font-weight: 600; color: var(--color-ink); transition: color .3s; }
+.sig-px.is-up { color: var(--color-up); } .sig-px.is-down { color: var(--color-down); }
+.sig-chg { font-size: 13px; font-weight: 600; }
+.sig-note { display: inline-flex; align-items: center; gap: 6px; height: 34px; padding: 6px 9px; border-radius: 4px; font-size: 12.5px; font-weight: 560;
+  color: var(--color-warn); background: color-mix(in srgb, var(--color-warn) 8%, transparent); border: 1px solid color-mix(in srgb, var(--color-warn) 22%, transparent); }
+.sig-note:hover { background: color-mix(in srgb, var(--color-warn) 14%, transparent); }
+.sig-out, .sig-pri { display: inline-flex; align-items: center; gap: 6px; height: 34px; padding: 0 12px; border-radius: 4px; font-size: 12.5px; font-weight: 560; transition: background .16s, border-color .16s; }
+.sig-out { background: transparent; border: 1px solid var(--color-hairline); color: var(--color-ink-dim); }
+.sig-out:hover { border-color: color-mix(in srgb, var(--color-accent) 35%, var(--color-hairline)); color: var(--color-ink-2); }
+.sig-pri { border: 1px solid color-mix(in srgb, var(--color-accent) 30%, transparent); color: var(--color-accent); background: color-mix(in srgb, var(--color-accent) 13%, transparent); }
+.sig-pri:hover { background: color-mix(in srgb, var(--color-accent) 20%, transparent); }
+
+/* ---------- watchlist strip (45 px) ---------- */
+.sig-wl { flex: 0 0 45px; display: flex; align-items: center; gap: 8px; padding: 6px 20px; border-bottom: 1px solid var(--color-hairline); background: var(--color-page); overflow: hidden; }
+.sig-wl-mgr { order: 9; margin-left: auto; width: 34px; height: 32px; display: grid; place-items: center; border-radius: var(--radius-md); border: 1px solid var(--color-hairline); background: var(--color-surface-1); color: var(--color-ink-3); }
+.sig-wl-add { height: 26px; padding: 0 10px; border-radius: 6px; font-size: 12px; font-weight: 600; color: var(--color-up); background: var(--color-up-soft); border: 1px solid color-mix(in srgb, var(--color-up) 30%, transparent); white-space: nowrap; }
+.sig-wl-plus { width: 30px; height: 26px; border-radius: 6px; font-size: 18px; line-height: 1; color: var(--color-accent); background: color-mix(in srgb, var(--color-accent) 13%, transparent); border: 1px solid color-mix(in srgb, var(--color-accent) 28%, transparent); }
+.sig-pills { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; min-width: 0; }
+.sig-pills::-webkit-scrollbar { display: none; }
+.sig-pill { display: inline-flex; align-items: center; gap: 6px; height: 26px; padding: 0 10px; border-radius: 6px; font-size: 12px; text-decoration: none; color: var(--color-ink-3);
+  background: var(--color-surface-1); border: 1px solid var(--color-hairline); white-space: nowrap; }
+.sig-pill:hover { border-color: color-mix(in srgb, var(--color-accent) 35%, var(--color-hairline)); color: var(--color-ink); }
+.sig-pill.is-on { border-color: var(--color-accent); background: color-mix(in srgb, var(--color-accent) 12%, transparent); color: var(--color-ink); font-weight: 600; }
+.sig-pill-x { font-style: normal; color: var(--color-ink-dim); display: none; padding: 0 2px; }
+.sig-pill:hover .sig-pill-x { display: inline; } .sig-pill-x.is-armed { color: var(--color-down); display: inline; }
+
+/* ---------- grid: charts | 4 | sidebar ; 4 ; panel ---------- */
+.sig-grid { flex: 1 1 auto; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) 4px var(--sig-sb, 320px); grid-template-rows: minmax(0, 1fr) 4px var(--sig-ph, 140px);
+  grid-template-areas: "charts rx side" "ry ry side" "panel panel panel"; transition: grid-template-rows .2s var(--ease-out, ease-out); }
+.sig-charts { grid-area: charts; position: relative; min-height: 0; min-width: 0; background: var(--color-surface-1); }
+.sig-chart { position: absolute; inset: 0; }
+.sig-chip { position: absolute; left: 10px; top: 6px; z-index: 3; font-size: 11px; font-weight: 600; padding: 7px 10px; border-radius: 6px; color: var(--color-ink-3);
+  background: color-mix(in srgb, var(--color-surface-1) 78%, transparent); border: 1px solid var(--color-hairline); backdrop-filter: blur(6px); pointer-events: none; }
+.sig-chip b.is-uptrend { color: var(--color-up); } .sig-chip b.is-downtrend { color: var(--color-down); } .sig-chip b.is-sideways { color: var(--sig-side-amber); } .sig-chip b.is-neutral { color: var(--color-ink-dim); }
+.sig-cd { position: absolute; z-index: 3; font-size: 10px; font-weight: 600; padding: 2px 6px; border-radius: 6px; color: #fff; text-align: center; pointer-events: none;
+  background: color-mix(in srgb, var(--color-up) 92%, transparent); transition: opacity .15s; }
+.sig-cd.cd-dn { background: color-mix(in srgb, var(--color-down) 92%, transparent); } .sig-cd.is-faded { opacity: .15; }
+.sig-msg { position: absolute; inset: 0; display: grid; place-items: center; z-index: 2; color: var(--color-ink-dim); font-size: 13px; pointer-events: none; }
+.sig-msg[hidden] { display: none; }
+.sig-rx { grid-area: rx; cursor: col-resize; background: var(--color-hairline); } .sig-ry { grid-area: ry; cursor: row-resize; background: var(--color-hairline); }
+.sig-rx:hover, .sig-ry:hover, .sig-rx.is-drag, .sig-ry.is-drag { background: color-mix(in srgb, var(--color-accent) 60%, transparent); }
+
+/* ---------- sidebar ---------- */
+.sig-side { grid-area: side; min-height: 0; overflow-y: auto; padding: 12px; background: var(--color-surface-1); border-left: 1px solid var(--color-hairline); scrollbar-width: thin; }
+.sig-sec { padding: 4px 0 14px; border-bottom: 1px solid var(--color-hairline); margin-bottom: 12px; }
+.sig-sec:last-child { border-bottom: 0; }
+.sig-sec h3 { display: flex; align-items: center; gap: 8px; margin: 0 0 10px; font-size: 10.5px; font-weight: 680; letter-spacing: .06em; text-transform: uppercase; color: var(--color-ink-dim); }
+.sig-sec h3::before { content: ""; width: 10px; height: 2px; border-radius: 2px; background: var(--color-accent); flex: none; }
+.sig-sec h3 i { font-style: normal; margin-left: auto; text-transform: none; letter-spacing: 0; }
+.sig-mtf { padding: 12px; border-radius: 6px; border: 1px solid var(--color-hairline); border-left: 3px solid var(--color-ink-dim); background: var(--color-surface-2);
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--color-ink) 6%, transparent); }
+.sig-mtf.is-uptrend { border-left-color: var(--color-up); } .sig-mtf.is-downtrend { border-left-color: var(--color-down); } .sig-mtf.is-sideways { border-left-color: var(--sig-side-amber); }
+.sig-mtf-l { font-size: 13px; font-weight: 700; color: var(--color-ink); }
+.sig-mtf-l i { font-style: normal; color: var(--color-ink-dim); }
+.sig-mtf.is-uptrend .sig-mtf-l i { color: var(--color-up); } .sig-mtf.is-downtrend .sig-mtf-l i { color: var(--color-down); } .sig-mtf.is-sideways .sig-mtf-l i { color: var(--sig-side-amber); }
+.sig-mtf-d { color: var(--color-ink-dim); font-size: 12px; margin-top: 3px; }
+.sig-chips { display: flex; justify-content: center; gap: 6px; margin: 10px 0 4px; }
+.sig-chipx { font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 6px; color: var(--color-ink-dim); background: color-mix(in srgb, var(--color-ink-dim) 18%, transparent); }
+.sig-chipx.is-uptrend { color: var(--color-up); background: color-mix(in srgb, var(--color-up) 18%, transparent); }
+.sig-chipx.is-downtrend { color: var(--color-down); background: color-mix(in srgb, var(--color-down) 18%, transparent); }
+.sig-chipx.is-sideways { color: var(--sig-side-amber); background: color-mix(in srgb, var(--sig-side-amber) 18%, transparent); }
+.sig-gauge { display: block; width: 100%; max-width: 220px; margin: 2px auto 0; }
+.sig-arc { fill: none; stroke-width: 16; opacity: .45; transition: opacity .3s, stroke-width .3s; }
+.sig-arc.is-on { opacity: 1; stroke-width: 18; }
+.sig-arc.z0 { stroke: var(--color-gauge-1); } .sig-arc.z1 { stroke: color-mix(in srgb, var(--color-gauge-1) 60%, #000); } .sig-arc.z2 { stroke: var(--sig-side-amber); } .sig-arc.z3 { stroke: var(--color-gauge-4); } .sig-arc.z4 { stroke: var(--color-gauge-5); }
+.sig-needle { transition: transform .3s; } .sig-needle path, .sig-needle circle { fill: var(--color-ink); }
+.sig-gauge text { font-size: 9px; fill: var(--color-ink-dim); }
+.sig-cnt { font-size: 11px; padding: 1px 7px; border-radius: 10px; background: var(--color-surface-3); color: var(--color-ink-3); }
+.sig-thr { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
+.sig-thr span { font-size: 11.5px; font-weight: 600; color: var(--color-accent); min-width: 64px; }
+.sig-thr input { flex: 1; accent-color: var(--color-accent); }
+.sig-wrow { display: grid; grid-template-columns: auto auto auto 1fr; gap: 8px; align-items: center; height: 28px; padding: 5px 0; border-bottom: 1px solid var(--color-hairline); font-size: 12px; }
+.sig-wt { color: var(--color-ink-dim); }
+.sig-venue { font-size: 10px; font-weight: 700; padding: 1px 6px; border-radius: 10px; color: var(--color-warn); background: color-mix(in srgb, var(--color-warn) 14%, transparent); }
+.sig-wrow b.r, .sig-root .r { text-align: right; }
+.sig-meta { color: var(--color-ink-dim); font-size: 11px; margin: 6px 0 0; }
+.sig-link { display: block; margin-top: 8px; padding: 0; border: 0; background: none; font-size: 12px; color: var(--color-accent); text-align: left; }
+.sig-link:hover { text-decoration: underline; }
+.sig-badge, .sig-tbadge { font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 10px; background: color-mix(in srgb, currentColor 18%, transparent); }
+.sig-tbadge { border-radius: 4px; font-weight: 700; }
+.sig-ratio { font-size: 11px; font-weight: 700; }
+.sig-sum { margin: 0 0 8px; font-size: 12px; color: var(--color-ink-3); }
+.sig-liqc { display: block; width: 100%; height: 95px; border-radius: 6px; background: var(--color-surface-2); }
+.sig-legend { display: flex; justify-content: space-between; margin: 6px 0 0; font-size: 11px; }
+.sig-legend .is-down { color: var(--color-down); } .sig-legend .is-up { color: var(--color-up); }
+.sig-kvr { display: flex; justify-content: space-between; gap: 10px; height: 28px; align-items: center; font-size: 12px; border-bottom: 1px solid var(--color-hairline); }
+.sig-kvr span { color: var(--color-ink-dim); } .sig-kvr b { font-weight: 600; color: var(--color-ink-2); }
+.sig-kvr b.is-flip { color: var(--sig-amber); } .sig-kvr b.is-pain { color: var(--color-violet, #a78bfa); }
+.sig-root .sig-kvr b.is-up { color: var(--color-up); } .sig-root .sig-kvr b.is-down { color: var(--color-down); }
+.sig-nrow { padding: 10px 0; border-bottom: 1px solid var(--color-hairline); }
+.sig-nrow a { display: block; font-size: 13px; color: var(--color-ink-2); text-decoration: none; } .sig-nrow a:hover { color: var(--color-accent); }
+.sig-nrow span { font-size: 11px; color: var(--color-ink-dim); }
+
+/* ---------- trade panel ---------- */
+.sig-panel { grid-area: panel; min-height: 0; display: flex; flex-direction: column; background: var(--color-surface-1); border-top: 1px solid var(--color-hairline); }
+.sig-tabs { flex: 0 0 36px; display: flex; gap: 2px; padding: 0 10px; border-bottom: 1px solid var(--color-hairline); }
+.sig-tab { border: 0; border-bottom: 2px solid transparent; background: none; padding: 0 12px; font-size: 12px; font-weight: 500; color: var(--color-ink-dim); white-space: nowrap; }
+.sig-tab i { font-style: normal; color: var(--color-ink-dim); }
+.sig-tab.is-on { color: var(--color-accent); background: color-mix(in srgb, var(--color-accent) 13%, transparent); border-bottom-color: var(--color-accent); }
+.sig-pbody { flex: 1; min-height: 0; overflow: auto; }
+.sig-pane { padding: 0 6px; } .sig-pane .sig-empty { padding: 10px 8px; }
+.sig-tbl { width: 100%; border-collapse: collapse; }
+.sig-tbl th { position: sticky; top: 0; z-index: 1; text-align: left; font-size: 10.5px; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; color: var(--color-ink-dim); padding: 8px 12px;
+  background: color-mix(in srgb, var(--color-surface-1) 88%, transparent); backdrop-filter: blur(6px); white-space: nowrap; }
+.sig-tbl td { padding: 8px 12px; font-size: 13px; border-top: 1px solid var(--color-hairline); white-space: nowrap; }
+.sig-tbl tbody tr:nth-child(even) { background: color-mix(in srgb, var(--color-ink) 3%, transparent); }
+.sig-tbl tbody tr:hover { background: color-mix(in srgb, var(--color-accent) 6%, transparent); }
+.sig-side-long { color: var(--color-up); font-weight: 600; } .sig-side-short { color: var(--color-down); font-weight: 600; }
+.sig-more-h { display: block; margin: 8px auto 10px; height: 30px; padding: 0 14px; border-radius: 4px; border: 1px solid var(--color-hairline); background: var(--color-surface-2); font-size: 12.5px; color: var(--color-ink-3); }
+.sig-more-h:hover { border-color: color-mix(in srgb, var(--color-accent) 35%, var(--color-hairline)); }
+
+/* ---------- footer ---------- */
+.sig-foot { flex: 0 0 auto; min-height: 51px; display: block; padding: 16px; line-height: 1.45; text-align: center; font-size: 13px; color: var(--color-ink-dim);
+  background: var(--color-page); border-top: 1px solid var(--color-hairline); }
+.sig-foot b { color: var(--color-ink-3); }
+
+/* ---------- picker (fixed, on body) ---------- */
+.sig-picker { position: fixed; z-index: 1200; overflow: auto; padding: 10px; border-radius: var(--radius-lg); background: var(--color-surface-2); color: var(--color-ink-2);
+  border: 1px solid var(--color-hairline); box-shadow: 0 18px 50px var(--color-shade-glow, #0009), inset 0 1px 0 color-mix(in srgb, var(--color-ink) 6%, transparent); font-size: 13px; }
+.sig-picker button { font: inherit; color: inherit; cursor: pointer; }
+.sig-pk-list { margin-bottom: 8px; padding-bottom: 8px; border-bottom: 1px solid var(--color-hairline); }
+.sig-pk-row { display: flex; align-items: center; gap: 8px; height: 32px; padding: 0 6px; border-radius: 4px; }
+.sig-pk-row.is-over { background: color-mix(in srgb, var(--color-accent) 12%, transparent); }
+.sig-pk-h { cursor: grab; color: var(--color-ink-dim); touch-action: none; }
+.sig-pk-row a { flex: 1; color: var(--color-ink); text-decoration: none; font-weight: 600; }
+.sig-pk-row button { border: 0; background: none; color: var(--color-ink-dim); font-size: 16px; }
+.sig-pk-search { display: flex; align-items: center; gap: 8px; height: 36px; padding: 0 10px; border-radius: 4px; border: 1px solid var(--color-hairline); background: var(--color-surface-1); color: var(--color-ink-dim); }
+.sig-pk-search input { flex: 1; border: 0; background: none; color: var(--color-ink); font: inherit; outline: none; min-width: 0; }
+.sig-pk-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
+.sig-pk-tabs button { height: 28px; padding: 0 10px; border-radius: 6px; border: 1px solid var(--color-hairline); background: var(--color-surface-1); font-size: 12px; }
+.sig-pk-tabs button.is-on { border-color: var(--color-accent); color: var(--color-accent); background: color-mix(in srgb, var(--color-accent) 12%, transparent); }
+.sig-pk-cands { display: grid; gap: 2px; margin-top: 6px; }
+.sig-pk-cands button { display: flex; gap: 10px; align-items: baseline; text-align: left; padding: 7px 8px; border: 0; border-radius: 4px; background: none; }
+.sig-pk-cands button:hover { background: var(--color-surface-3); }
+.sig-pk-cands span { color: var(--color-ink-dim); font-size: 12px; }
+
+/* ---------- modal ---------- */
+.sig-modal { position: fixed; inset: 0; z-index: 1300; display: grid; place-items: center; padding: 16px; }
+.sig-modal-bg { position: absolute; inset: 0; background: var(--color-scrim, #000c); }
+.sig-modal-card { position: relative; width: min(620px, 100%); max-height: 86vh; overflow: auto; border-radius: var(--radius-xl); background: var(--color-surface-2); color: var(--color-ink-2);
+  border: 1px solid var(--color-hairline); box-shadow: 0 24px 70px var(--color-shade-glow, #0009); }
+.sig-modal-card header { display: flex; align-items: center; gap: 10px; padding: 14px 18px; border-bottom: 1px solid var(--color-hairline); color: var(--color-warn); position: sticky; top: 0; background: inherit; }
+.sig-modal-card h3 { flex: 1; margin: 0; font-size: 15px; color: var(--color-ink); }
+.sig-modal-card header button { width: 32px; height: 32px; border: 0; border-radius: var(--radius-md); background: none; font-size: 20px; color: var(--color-ink-3); cursor: pointer; }
+.sig-modal-body { padding: 4px 18px 18px; font-size: 13.5px; line-height: 1.6; }
+.sig-modal-body h4 { margin: 14px 0 4px; font-size: 13px; color: var(--color-ink); } .sig-modal-body ul { padding-left: 18px; }
+
+/* ================================================================== board */
+.sig-board { overflow: hidden; }
+.sig-bhead { flex: 0 0 auto; min-height: 57px; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 8px 24px; background: var(--color-surface-1); border-bottom: 1px solid var(--color-hairline); position: relative; }
+.sig-bhead::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 1px; background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--color-accent) 55%, transparent), transparent); }
+.sig-bhead h2 { margin: 0; font-size: 16px; font-weight: 680; color: var(--color-ink); }
+.sig-bhead p { margin: 2px 0 0; font-size: 12px; color: var(--color-ink-dim); }
+.sig-blinks { display: flex; gap: 6px; flex-wrap: wrap; }
+.sig-blinks button { display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 10px; border-radius: 4px; border: 1px solid var(--color-hairline); background: transparent; font-size: 12.5px; color: var(--color-ink-3); }
+.sig-blinks button:hover { color: var(--color-accent); border-color: color-mix(in srgb, var(--color-accent) 35%, var(--color-hairline)); }
+.sig-bbody { flex: 1; min-height: 0; overflow: auto; padding: 14px max(24px, calc((100% - 1144px) / 2)) 24px; }
+.sig-risklink { display: block; border: 0; background: none; padding: 0; margin: 0 0 10px; font-size: 12.5px; color: var(--color-warn); }
+.sig-risklink:hover { text-decoration: underline; }
+.sig-search { position: relative; display: block; margin-bottom: 18px; }
+.sig-search svg { position: absolute; left: 13px; top: 12px; color: var(--color-ink-dim); }
+.sig-search input { width: 100%; height: 40px; padding: 0 12px 0 38px; border-radius: 4px; border: 1px solid var(--color-hairline); background: var(--color-surface-1); color: var(--color-ink); font: inherit; font-size: 14px; }
+.sig-search input:focus { border-color: var(--color-accent); outline: none; box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-accent) 18%, transparent); }
+.sig-bsec { margin-bottom: 24px; }
+.sig-bsec h3 { display: flex; align-items: center; gap: 8px; margin: 0 0 8px; font-size: 11px; font-weight: 680; letter-spacing: .06em; text-transform: uppercase; color: var(--color-ink-dim); }
+.sig-bsec h3::before { content: ""; width: 12px; height: 2px; background: var(--color-accent); border-radius: 2px; }
+.sig-tw { overflow-x: auto; border: 1px solid var(--color-hairline); border-radius: var(--radius-lg); background: var(--color-surface-1); box-shadow: inset 0 1px 0 color-mix(in srgb, var(--color-ink) 6%, transparent); }
+.sig-btbl { width: 100%; border-collapse: collapse; min-width: 960px; }
+.sig-btbl th { font-size: 10.5px; font-weight: 600; color: var(--color-ink-dim); padding: 9px 10px; text-align: left; background: var(--color-surface-2); white-space: nowrap; cursor: pointer; user-select: none; position: sticky; top: 0; }
+.sig-btbl th.r { text-align: right; } .sig-btbl th:hover { color: var(--color-ink-2); }
+.sig-btbl th.is-asc::after { content: " ▲"; color: var(--color-accent); } .sig-btbl th.is-desc::after { content: " ▼"; color: var(--color-accent); }
+.sig-th-spark { cursor: default !important; width: 125px; }
+.sig-th-spark select { height: 24px; border-radius: 4px; border: 1px solid var(--color-hairline); background: var(--color-surface-1); color: var(--color-ink-3); font-size: 11px; }
+.sig-btbl td { padding: 10px; font-size: 13px; font-weight: 600; height: 45px; border-top: 1px solid var(--color-hairline); white-space: nowrap; }
+.sig-btbl td.r { text-align: right; } .sig-btbl td.c { text-align: center; }
+.sig-btbl tbody tr { cursor: pointer; transition: background .12s; }
+.sig-btbl tbody tr:nth-child(even) { background: color-mix(in srgb, var(--color-ink) 3%, transparent); }
+.sig-btbl tbody tr:hover { background: color-mix(in srgb, var(--color-accent) 7%, transparent); }
+.sig-tsym { display: flex; align-items: center; gap: 8px; }
+.sig-tsym span { display: flex; flex-direction: column; line-height: 1.2; }
+.sig-tsym small { font-size: 11px; font-weight: 500; color: var(--color-ink-dim); }
+.sig-star { border: 0; background: none; padding: 0 2px; font-size: 12px; color: var(--color-accent); }
+.sig-sbadge { font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 4px; border: 1px solid; }
+.sig-sbadge.is-long { color: var(--color-up); background: color-mix(in srgb, var(--color-up) 10%, transparent); border-color: color-mix(in srgb, var(--color-up) 30%, transparent); }
+.sig-sbadge.is-short { color: var(--color-down); background: color-mix(in srgb, var(--color-down) 10%, transparent); border-color: color-mix(in srgb, var(--color-down) 30%, transparent); }
+.sig-sbadge.is-flat { color: var(--color-ink-dim); background: color-mix(in srgb, var(--color-ink-dim) 10%, transparent); border-color: color-mix(in srgb, var(--color-ink-dim) 30%, transparent); }
+.sig-g { font-weight: 700; } .sig-g.is-uptrend { color: var(--color-up); } .sig-g.is-downtrend { color: var(--color-down); } .sig-g.is-sideways { color: var(--sig-side-amber); } .sig-g.is-neutral { color: var(--color-ink-dim); }
+.sig-lbl { font-size: 11.5px; } .sig-lbl.is-uptrend { color: var(--color-up); } .sig-lbl.is-downtrend { color: var(--color-down); } .sig-lbl.is-sideways { color: var(--sig-side-amber); } .sig-lbl.is-neutral { color: var(--color-ink-dim); }
+.sig-pxc { transition: color .3s; } .sig-pxc.is-up { color: var(--color-up); } .sig-pxc.is-down { color: var(--color-down); }
+.sig-spk polyline { fill: none; stroke-width: 1.5; } .sig-spk polyline.is-up { stroke: var(--color-up); } .sig-spk polyline.is-down { stroke: var(--color-down); }
+.sig-showmore { display: block; margin: 8px auto 0; height: 32px; padding: 0 16px; border-radius: 4px; border: 1px solid var(--color-hairline); background: var(--color-surface-1); font-size: 13px; color: var(--color-ink-3); }
+.sig-showmore:hover { color: var(--color-accent); border-color: color-mix(in srgb, var(--color-accent) 35%, var(--color-hairline)); }
+.sig-pending { margin: 0; padding: 14px 16px; border: 1px dashed var(--color-hairline); border-radius: var(--radius-lg); color: var(--color-ink-dim); font-size: 12.5px; }
+
+@media (prefers-reduced-motion: reduce) { .sig-dot { animation: none; } .sig-grid, .sig-arc, .sig-needle, .sig-px { transition: none; } }
+
+/* ================================================================== phone (≤ 768 px) */
+@media (max-width: 768px) {
+  .sig-host { overflow-y: auto; -webkit-overflow-scrolling: touch; }
+  .sig-root { flex: none; min-height: 100%; overflow: visible; }
+  .sig-head { flex-basis: 40px; min-height: 40px; padding: 4px 8px; gap: 6px; }
+  .sig-chg { display: none; }
+  .sig-head-l { gap: 6px; } .sig-note span, .sig-out span, .sig-pri span { display: none; }
+  .sig-note, .sig-out, .sig-pri { width: 30px; height: 30px; padding: 0; justify-content: center; }
+  .sig-head-r { gap: 4px; }
+  .sig-back { width: 44px; height: 40px; }
+  .sig-wl { padding: 0; gap: 0; overflow-x: auto; }
+  .sig-wl-mgr { order: -1; margin: 0; position: sticky; left: 0; z-index: 2; height: 44px; width: 44px; border-radius: 0; border: 0; border-right: 1px solid var(--color-hairline); }
+  .sig-wl-add, .sig-wl-plus { height: 44px; border-radius: 0; border: 0; border-right: 1px solid var(--color-hairline); }
+  .sig-wl-plus { font-size: 22px; width: 44px; }
+  .sig-pills { overflow: visible; gap: 0; }
+  .sig-pill { height: 44px; padding: 0 14px; border: 0; border-right: 1px solid var(--color-hairline); border-radius: 0; background: none; font-size: 11px; }
+  .sig-pill.is-on { box-shadow: inset 2px 0 0 var(--color-up); background: color-mix(in srgb, var(--color-accent) 8%, transparent); }
+  .sig-pill-x { display: inline; }
+  .sig-grid { display: flex; flex-direction: column; }
+  .sig-charts { height: 44vh; min-height: 260px; flex: none; }
+  .sig-rx, .sig-ry { display: none; }
+  .sig-panel { order: 2; flex: none; }
+  .sig-pbody { max-height: 60vh; }
+  .sig-tabs { overflow-x: auto; }
+  .sig-side { order: 3; overflow: visible; border-left: 0; border-top: 1px solid var(--color-hairline); }
+  .sig-foot { order: 4; min-height: 88px; }
+  .sig-root input, .sig-picker input { font-size: 16px; }
+  .sig-board .sig-bhead { flex-wrap: wrap; padding: 8px 12px; }
+  .sig-bbody { padding: 12px; overflow: visible; }
+  .sig-th-spark select { display: none; }
+  .sig-btbl { min-width: 820px; }
+  .sig-tw { mask-image: linear-gradient(90deg, #000 88%, transparent); }
+}

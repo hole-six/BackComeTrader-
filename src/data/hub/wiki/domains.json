@@ -1,0 +1,58 @@
+{
+  "note": "BackComTrader Wiki (chart hub → Khác → Wiki). Our OWN glossary content, VI + EN. Concepts live in concepts-*.json; src/pages/chart/hub-wiki.mjs validates every cross-link, blog link, tool link and book link at build time and emits /data/hub/wiki/{vi,en}.json for assets/js/pages/hub-wiki.js. Body syntax: one array item per block; '## ' heading (feeds the TOC), '- ' bullet, '$ ' formula line, anything else a paragraph. Inline: [[slug]] or [[slug|label]] wiki link, **bold**, `code`.",
+  "title": { "vi": "BackComTrader Wiki", "en": "BackComTrader Wiki" },
+  "tagline": {
+    "vi": "Từ điển trading viết ngắn, có công thức và ví dụ, liên kết thẳng tới bài viết và công cụ trên BackComTrader.",
+    "en": "A short trading glossary with formulas and examples, linked to BackComTrader articles and tools."
+  },
+  "domains": [
+    { "id": "nav", "icon": "compass", "vi": "Điều hướng", "en": "Navigation", "dvi": "Bắt đầu ở đâu và đọc theo thứ tự nào.", "den": "Where to start and what to read next." },
+    { "id": "markets", "icon": "globe", "vi": "Thị trường & sản phẩm", "en": "Markets & instruments", "dvi": "Forex, CFD, crypto spot và futures: đơn vị, đòn bẩy, ký quỹ.", "den": "Forex, CFDs, crypto spot and futures: units, leverage, margin." },
+    { "id": "costs", "icon": "coins", "vi": "Chi phí & hoàn phí", "en": "Costs & rebates", "dvi": "Spread, hoa hồng, swap và cách tính chi phí thật mỗi lot.", "den": "Spread, commission, swap and the real cost per lot." },
+    { "id": "orders", "icon": "order", "vi": "Lệnh & khớp lệnh", "en": "Orders & execution", "dvi": "Các loại lệnh, cắt lỗ, chốt lời, trượt giá và gap.", "den": "Order types, stops, targets, slippage and gaps." },
+    { "id": "risk", "icon": "shield", "vi": "Quản lý rủi ro", "en": "Risk management", "dvi": "Khối lượng lệnh, R, kỳ vọng, sụt giảm vốn và xác suất cháy tài khoản.", "den": "Position size, R, expectancy, drawdown and risk of ruin." },
+    { "id": "ta", "icon": "trend", "vi": "Phân tích kỹ thuật", "en": "Technical analysis", "dvi": "Cấu trúc giá, hỗ trợ kháng cự, nến, Fibonacci và phân kỳ.", "den": "Price structure, support and resistance, candles, Fibonacci, divergence." },
+    { "id": "indicators", "icon": "wave", "vi": "Chỉ báo", "en": "Indicators", "dvi": "Đường trung bình, RSI, MACD, ATR, Bollinger và các chỉ báo phổ biến khác.", "den": "Moving averages, RSI, MACD, ATR, Bollinger and other common indicators." },
+    { "id": "derivatives", "icon": "layers", "vi": "Phái sinh crypto", "en": "Crypto derivatives", "dvi": "Funding, open interest, thanh lý và các chỉ số định vị.", "den": "Funding, open interest, liquidations and positioning gauges." },
+    { "id": "orderflow", "icon": "flow", "vi": "Dòng lệnh & thanh khoản", "en": "Order flow & liquidity", "dvi": "Sổ lệnh, CVD, footprint, volume profile và gamma.", "den": "Order book, CVD, footprint, volume profile and gamma." },
+    { "id": "macro", "icon": "bank", "vi": "Vĩ mô", "en": "Macro", "dvi": "Fed, lãi suất, lạm phát, việc làm và đồng USD.", "den": "The Fed, rates, inflation, jobs and the US dollar." },
+    { "id": "backtest", "icon": "flask", "vi": "Backtest & kiểm định", "en": "Backtesting & validation", "dvi": "Kiểm tra chiến lược trên dữ liệu cũ mà không tự lừa mình.", "den": "Testing a strategy on past data without fooling yourself." },
+    { "id": "psychology", "icon": "brain", "vi": "Tâm lý giao dịch", "en": "Trading psychology", "dvi": "Kế hoạch, nhật ký và những lỗi hành vi hay gặp.", "den": "Plans, journals and the usual behavioural traps." }
+  ],
+  "tags": {
+    "basics": { "vi": "cơ bản", "en": "basics" },
+    "formula": { "vi": "công thức", "en": "formula" },
+    "forex": { "vi": "forex", "en": "forex" },
+    "gold": { "vi": "vàng", "en": "gold" },
+    "crypto": { "vi": "crypto", "en": "crypto" },
+    "cost": { "vi": "chi phí", "en": "cost" },
+    "execution": { "vi": "khớp lệnh", "en": "execution" },
+    "risk": { "vi": "rủi ro", "en": "risk" },
+    "trend": { "vi": "xu hướng", "en": "trend" },
+    "momentum": { "vi": "động lượng", "en": "momentum" },
+    "volatility": { "vi": "biến động", "en": "volatility" },
+    "volume": { "vi": "khối lượng", "en": "volume" },
+    "indicator": { "vi": "chỉ báo", "en": "indicator" },
+    "derivatives": { "vi": "phái sinh", "en": "derivatives" },
+    "liquidity": { "vi": "thanh khoản", "en": "liquidity" },
+    "options": { "vi": "quyền chọn", "en": "options" },
+    "macro": { "vi": "vĩ mô", "en": "macro" },
+    "statistics": { "vi": "thống kê", "en": "statistics" },
+    "psychology": { "vi": "tâm lý", "en": "psychology" },
+    "prop": { "vi": "trade quỹ", "en": "prop trading" }
+  },
+  "tools": {
+    "chart": { "hub": "chart", "vi": "Biểu đồ BackComTrader", "en": "BackComTrader chart" },
+    "training": { "hub": "training", "vi": "Training (luyện tập replay)", "en": "Training (replay practice)" },
+    "quant": { "hub": "quant", "vi": "Quant (backtest chiến lược)", "en": "Quant (strategy backtester)" },
+    "structure": { "hub": "structure", "vi": "Market Structure", "en": "Market Structure" },
+    "signal": { "hub": "signal", "vi": "Signal", "en": "Signal" },
+    "news": { "hub": "news", "vi": "News & lịch kinh tế", "en": "News & calendar" },
+    "psc": { "vi": "Máy tính khối lượng lệnh", "en": "Position size calculator", "href": { "vi": "/vi/tools/position-size-calculator", "en": "/en/tools/position-size-calculator" } },
+    "candles": { "vi": "Thư viện mô hình nến", "en": "Candlestick patterns", "href": { "vi": "/vi/tools/candlestick-patterns", "en": "/en/tools/candlestick-patterns" } },
+    "econcal": { "vi": "Lịch kinh tế", "en": "Economic calendar", "href": { "vi": "/vi/tools/economic-calendar", "en": "/en/tools/economic-calendar" } },
+    "feargreed": { "vi": "Chỉ số sợ hãi & tham lam", "en": "Fear & greed index", "href": { "vi": "/vi/tools/chi-so-so-hai-tham-lam", "en": "/en/tools/fear-greed-index" } },
+    "sessions": { "vi": "Giờ giao dịch forex", "en": "Forex market hours", "href": { "vi": "/vi/tools/gio-giao-dich-forex", "en": "/en/tools/forex-market-hours" } },
+    "rebate": { "vi": "Nhận hoàn phí (Exness, XM, Vantage)", "en": "Get rebates (Exness, XM, Vantage)", "href": { "vi": "/vi/broker", "en": "/en/broker" } }
+  }
+}

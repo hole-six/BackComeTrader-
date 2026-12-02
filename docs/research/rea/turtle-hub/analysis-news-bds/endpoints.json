@@ -1,0 +1,470 @@
+{
+ "generated": "2026-12-02",
+ "note": "Third-party reference endpoints (behaviour evidence). BackComTrader must not call any of them. observed_requests = count in ev/*-flow.har. \"ours\" = replacement, detailed in DATA.md.",
+ "compare_static_and_observed": {
+  "pcb": "ev/pcb-endpoints-compare.json — 37 static endpoint observations, 59 observed groups, 3 exact matches (/data/crypto.json, /data/prices.json, /data/macro_crypto_verdict.json); the rest are string-built URLs REA cannot resolve statically",
+  "bds": "ev/bds-endpoints-compare.json — 1 exact match (/data/bds.json)",
+  "news": "ev/news-endpoints-compare.json — 5 static observations, 27 observed groups, 2 exact matches"
+ },
+ "endpoints": [
+  {
+   "id": "EP-PCB-1",
+   "tab": "analysis",
+   "method": "GET",
+   "url": "https://phantichcoban.turtletrading.vn/data/stocks.json",
+   "view": "VN screener, compare, header search",
+   "shape": "[{s,n,e,i,mt,p,iv,disc,mc,mc_iv,pe,pb,ps,ev,roe,roic,roa,nm,dy,yd,v,de,rg,pg,fcf}] ×1518",
+   "refresh": "once per page load (daily build)",
+   "cors": "*",
+   "cache": "public, max-age=0, must-revalidate",
+   "ours": "server job → /data/analysis/vn-stocks.json (needs VN fundamentals feed)",
+   "evidence": [
+    "SRC-SCR L782",
+    "H-PCB",
+    "CMP-PCB"
+   ],
+   "observed_requests": 3
+  },
+  {
+   "id": "EP-PCB-2",
+   "tab": "analysis",
+   "method": "GET",
+   "url": "https://phantichcoban.turtletrading.vn/data/prices.json",
+   "view": "VN screener + ticker + crypto price overlay",
+   "shape": "{updated_at, stocks{SYM:{p,ch,ch_pct,vol}}, crypto{slug:{p,ch_pct}}}",
+   "refresh": "poll every 90 s; skip re-render when updated_at unchanged; badge stale after 7 days",
+   "cors": "*",
+   "cache": "public, max-age=0, must-revalidate",
+   "ours": "VN: server job (~10 min) from a VN quote source; crypto: browser → Binance/CoinGecko public",
+   "evidence": [
+    "SRC-SCR L737-L747",
+    "SRC-LP",
+    "H-PCB"
+   ],
+   "observed_requests": 15
+  },
+  {
+   "id": "EP-PCB-3",
+   "tab": "analysis",
+   "method": "GET",
+   "url": "https://data.signals.turtletrading.vn/api/stock/live.json",
+   "view": "VN bluechip fast tick (~215 symbols)",
+   "shape": "{updated_at, fetch_ms, prices{SYM:{price(×1000 VND),high,low,ref,vol}}}",
+   "refresh": "poll every 15 s with ?_=<ms> cache-bust, only Mon–Fri 09:00–15:05 ICT",
+   "cors": "*",
+   "cache": "public, max-age=15",
+   "ours": "server relay of a VN intraday source (no keyless CORS feed confirmed; VNDirect finfo returns ACAO * for daily prices only)",
+   "evidence": [
+    "SRC-SCR L761-L775",
+    "H-PCB",
+    "CMP-PCB"
+   ],
+   "observed_requests": 10
+  },
+  {
+   "id": "EP-PCB-4",
+   "tab": "analysis",
+   "method": "GET",
+   "url": "https://data.signals.turtletrading.vn/api/index-pe/summary.json",
+   "view": "Index valuation table (10-year stats baked)",
+   "shape": "{generated_at, items[{key,metric pe|cape,name,source,source_url,basis,freq daily|monthly,proxy,stats{last,last_date,first_date,n_months,mean,std,pct,mean10,std10,pct10}}]×7}",
+   "refresh": "query ?d=floor((now−12.75h)/day); backend updates daily 19:20 ICT",
+   "cors": "*",
+   "cache": "public, max-age=1800",
+   "ours": "server job daily → /data/analysis/index-pe/summary.json",
+   "evidence": [
+    "SRC-IPE L15-L18, L255",
+    "H-PCB",
+    "CMP-PCB"
+   ],
+   "observed_requests": 2
+  },
+  {
+   "id": "EP-PCB-5",
+   "tab": "analysis",
+   "method": "GET",
+   "url": "https://data.signals.turtletrading.vn/api/index-pe/<key>.json",
+   "keys": [
+    "vnindex",
+    "vn30",
+    "sp500",
+    "sp500_cape",
+    "nas100",
+    "jp225",
+    "de40"
+   ],
+   "view": "Index P/E / CAPE history chart + non-10y windows",
+   "shape": "{key,metric,name,source,basis,freq,source_url,proxy,generated_at,stats{…},data[{time YYYY-MM-DD, pe}]}",
+   "refresh": "lazy per selected row, memoised per page; same ?d= key",
+   "cors": "*",
+   "cache": "public, max-age=300..1800",
+   "ours": "server job; sources in DATA.md (multpl/Shiller for CAPE, exchange/issuer pages for others)",
+   "evidence": [
+    "SRC-IPE L91-L97",
+    "H-PCB"
+   ],
+   "observed_requests": 10
+  },
+  {
+   "id": "EP-PCB-6",
+   "tab": "analysis",
+   "method": "GET",
+   "url": "https://phantichcoban.turtletrading.vn/data/macro_vn_sentiment.json",
+   "also": [
+    "/data/macro_us_sentiment.json",
+    "/data/macro_metals_sentiment.json",
+    "/data/macro_oil_sentiment.json",
+    "/data/macro_sentiment.json",
+    "/data/macro_crypto_verdict.json"
+   ],
+   "view": "Macro verdict panel (/macro/<slug>, VN ticker strip)",
+   "shape": "{state{regime|state, confidence 0..1, verdict{call,conviction,horizon,probability,headline,base_case,why[],invalidation[],sectors[]}, summary|vi_summary, key_factors[], risks[], outlook, timestamp(s)…}}",
+   "refresh": "fetch once per page, cache no-cache; produced by an LLM job (daily/weekly/monthly)",
+   "cors": "*",
+   "cache": "public, max-age=0, must-revalidate",
+   "ours": "NOT rebuilt as LLM text (no-AI-bloat rule). Replace with a data panel from FRED/World Bank/alternative.me (see DATA.md); optional later",
+   "evidence": [
+    "SRC-MACRO",
+    "H-PCB"
+   ],
+   "observed_requests": 2
+  },
+  {
+   "id": "EP-PCB-7",
+   "tab": "analysis",
+   "method": "GET",
+   "url": "https://phantichcoban.turtletrading.vn/data/crypto.json",
+   "view": "Crypto screener, compare (crypto domain), header search",
+   "shape": "[{s,n,slug,safe_slug,i,p,mc,rev,tvl,pe,ry,mt}] ×215",
+   "refresh": "once per page load",
+   "cors": "*",
+   "cache": "public, max-age=0, must-revalidate",
+   "ours": "browser or server job from DefiLlama (fees/revenue, TVL) + CoinGecko (price, mcap) — both keyless, ACAO *",
+   "evidence": [
+    "SRC-CRY",
+    "H-PCB",
+    "CMP-PCB (matched)"
+   ],
+   "observed_requests": 3
+  },
+  {
+   "id": "EP-PCB-8",
+   "tab": "analysis",
+   "method": "GET",
+   "url": "https://phantichcoban.turtletrading.vn/data/us/screener.json",
+   "view": "US screener",
+   "shape": "{updated, sectors[11], stocks[{sym,name,sector,px,mcap,pe,pb,ps,roe,roa,gm,nm,de,dy,rg,pg,iv,disc,fcfpos,moat}] ×535}",
+   "refresh": "once per page load; fetchJson retries ×2 after 2.5 s except 404",
+   "cors": "*",
+   "cache": "public, max-age=0, must-revalidate",
+   "ours": "server job from SEC EDGAR companyfacts (keyless, needs User-Agent, no CORS) + a quote source",
+   "evidence": [
+    "SRC-US",
+    "H-PCB"
+   ],
+   "observed_requests": 1
+  },
+  {
+   "id": "EP-PCB-9",
+   "tab": "analysis",
+   "method": "GET",
+   "url": "https://data.signals.turtletrading.vn/api/stock/us/fund/<sym>.json",
+   "view": "US stock page (statements, DCF block)",
+   "shape": "{sym,asof,name,sector,industry,desc,market{px,mcap,exchange,yield,div,target1y,hi52,lo52},fy[4],inc{rev,gross,opinc,ni},bal{cash,sti,ta,std,ltd,tl,eq},cf{cfo,capex,buyback…},derived{netcash…},dcf{iv,base,g1,r,gT,method,note}…}",
+   "refresh": "once per page",
+   "cors": "*",
+   "cache": "public, max-age=300",
+   "ours": "server job (EDGAR)",
+   "evidence": [
+    "SRC-US route",
+    "H-PCB"
+   ],
+   "observed_requests": 1
+  },
+  {
+   "id": "EP-PCB-10",
+   "tab": "analysis",
+   "method": "GET",
+   "url": "https://phantichcoban.turtletrading.vn/data/us/moat/<sym>.json",
+   "view": "US stock moat block (AI text)",
+   "shape": "{sym,analyzed_at,klass,confidence,html}",
+   "refresh": "once per page",
+   "cors": "*",
+   "ours": "out of scope (AI text); show \"—\" moat column",
+   "evidence": [
+    "SRC-US route",
+    "H-PCB"
+   ],
+   "observed_requests": 1
+  },
+  {
+   "id": "EP-PCB-11",
+   "tab": "analysis",
+   "method": "GET",
+   "url": "https://phantichcoban.turtletrading.vn/data/history/<SYM>.json",
+   "view": "VN ticker 5-year technical chart",
+   "shape": "{s,u,b:[[date,o,h,l,c,v]]×~1245}",
+   "refresh": "once per page; hide section if 404 or < 30 bars",
+   "cors": "*",
+   "ours": "VNDirect finfo stock_prices (ACAO *) or server cache",
+   "evidence": [
+    "SRC-CHART",
+    "H-PCB"
+   ],
+   "observed_requests": 1
+  },
+  {
+   "id": "EP-PCB-12",
+   "tab": "analysis",
+   "method": "GET",
+   "url": "https://phantichcoban.turtletrading.vn/data/news/<ticker>.json",
+   "view": "VN ticker news panel (16 items)",
+   "shape": "{ticker, items[{title,url,preview,source,lang,ts}]}",
+   "refresh": "once per page",
+   "cors": "*",
+   "ours": "server RSS aggregation filtered by ticker/name",
+   "evidence": [
+    "SRC-NEWSP",
+    "H-PCB"
+   ],
+   "observed_requests": 1
+  },
+  {
+   "id": "EP-PCB-13",
+   "tab": "analysis",
+   "method": "GET",
+   "url": "https://news.turtletrading.vn/api/news/macro/<slug>?limit=15",
+   "also": [
+    "https://news.turtletrading.vn/api/news/vn/VN30?limit=15"
+   ],
+   "view": "Macro page news list",
+   "shape": "news items",
+   "refresh": "once per page",
+   "cors": "*",
+   "ours": "server RSS aggregation",
+   "evidence": [
+    "SRC-NEWSM (static only; not observed in this capture)"
+   ],
+   "static_only": true,
+   "observed_requests": 0
+  },
+  {
+   "id": "EP-BDS-1",
+   "tab": "bds",
+   "method": "GET",
+   "url": "https://bds.turtletrading.vn/data/bds.json",
+   "view": "District price screener",
+   "shape": "[{slug,d,r,rs,i,ck,p,cagr,span,n,y,yz,v,np,updated}] ×559",
+   "refresh": "once per page load (monthly data)",
+   "cors": "*",
+   "cache": "public, max-age=0, must-revalidate",
+   "ours": "needs a listing-price dataset (scraping batdongsan/nhatot is a ToS risk); server/static dataset only",
+   "evidence": [
+    "SRC-BDS",
+    "H-BDS",
+    "CMP-BDS (matched)"
+   ],
+   "observed_requests": 1
+  },
+  {
+   "id": "EP-BDS-2",
+   "tab": "bds",
+   "method": "GET",
+   "url": "https://bds.turtletrading.vn/data/prices.json",
+   "view": "shared live-prices module loaded on BĐS pages (no BĐS use)",
+   "refresh": "poll 90 s (inherited, wasteful)",
+   "cors": "*",
+   "ours": "do not load on BĐS pages",
+   "evidence": [
+    "H-BDS"
+   ],
+   "observed_requests": 3
+  },
+  {
+   "id": "EP-BDS-3",
+   "tab": "bds",
+   "method": "GET",
+   "url": "https://bds.turtletrading.vn/xu-huong",
+   "view": "Trend page: full time-series dataset inlined in the HTML (≈490 KB)",
+   "refresh": "static page",
+   "ours": "static JSON per region, lazy-loaded",
+   "evidence": [
+    "SRC-BDSTREND",
+    "H-BDS"
+   ],
+   "observed_requests": 1
+  },
+  {
+   "id": "EP-BDS-4",
+   "tab": "bds",
+   "method": "GET",
+   "url": "https://bds.turtletrading.vn/<prov>__<district>",
+   "view": "District page (Plotly figure JSON inlined)",
+   "ours": "static page from dataset",
+   "evidence": [
+    "H-BDS"
+   ],
+   "observed_requests": 2
+  },
+  {
+   "id": "EP-BDS-5",
+   "tab": "bds",
+   "method": "GET",
+   "url": "https://bds.turtletrading.vn/tinh-<prov>",
+   "view": "Province profile + district map (META inlined)",
+   "ours": "static page from dataset",
+   "evidence": [
+    "H-BDS"
+   ],
+   "observed_requests": 2
+  },
+  {
+   "id": "EP-NEWS-1",
+   "tab": "news",
+   "method": "GET",
+   "url": "https://news.turtletrading.vn/",
+   "view": "Home/feeds are server-rendered HTML; filters are query/path params",
+   "params": [
+    "/loai/<news|thinker|community|video|repo>",
+    "/topic/<geopolitics|markets|crypto|tech|vn-business|vn-policy|vn-society|philosophy>",
+    "/tin-nong",
+    "/du-doan",
+    "/de-xuat-doc",
+    "/lich-vi-mo",
+    "?q=",
+    "?page=",
+    "?show_all=1",
+    "tier, category, source, since(7d), urgency"
+   ],
+   "refresh": "CDN home max-age=60 s-maxage=300 SWR 1 day; feeds max-age=30",
+   "cors": "*",
+   "ours": "server RSS aggregator (static JSON regenerated every 5–15 min)",
+   "evidence": [
+    "H-NEWS",
+    "pages/news-*.json"
+   ],
+   "observed_requests": 3
+  },
+  {
+   "id": "EP-NEWS-2",
+   "tab": "news",
+   "method": "GET",
+   "url": "https://news.turtletrading.vn/api/drivers",
+   "view": "\"Market focus today\" 3–5 bullets",
+   "shape": "{drivers[{dir bullish|bearish|neutral, tag macro|crypto|stocks|geo, text}], generated_at, n_headlines, provider}",
+   "refresh": "once per page, no-store; LLM digest of 24 h headlines",
+   "cors": "*",
+   "cache": "public, max-age=300, s-maxage=600",
+   "ours": "skip (AI); optional",
+   "evidence": [
+    "SRC-DRV",
+    "H-NEWS",
+    "CMP-NEWS"
+   ],
+   "observed_requests": 1
+  },
+  {
+   "id": "EP-NEWS-3",
+   "tab": "news",
+   "method": "GET",
+   "url": "https://news.turtletrading.vn/api/news/new_count",
+   "view": "\"N tin mới\" pill",
+   "shape": "{new:number}",
+   "params": [
+    "tier",
+    "category",
+    "source",
+    "since",
+    "urgency",
+    "show_all",
+    "after (ISO first_seen of newest item at load)"
+   ],
+   "refresh": "first at 60 s, then every 60 s while visible; immediately on becoming visible",
+   "cors": "*",
+   "cache": "no-store",
+   "ours": "compare newest timestamp of our feed JSON (client-side)",
+   "evidence": [
+    "SRC-FRESH",
+    "H-NEWS"
+   ],
+   "observed_requests": 2
+  },
+  {
+   "id": "EP-NEWS-4",
+   "tab": "news",
+   "method": "GET",
+   "url": "https://news.turtletrading.vn/api/suggest",
+   "view": "Search autocomplete",
+   "shape": "{items[{source,title,url}] ≤8}",
+   "params": [
+    "q (≥2 chars, 180 ms debounce)"
+   ],
+   "cors": "*",
+   "cache": "no-store",
+   "ours": "client-side search over loaded feed JSON",
+   "evidence": [
+    "SRC-SUG",
+    "H-NEWS"
+   ],
+   "observed_requests": 1
+  },
+  {
+   "id": "EP-NEWS-5",
+   "tab": "news",
+   "method": "GET",
+   "url": "https://news.turtletrading.vn/api/summary/<slug>",
+   "view": "On-demand article summary (LLM)",
+   "shape": "{summary_vi | message}",
+   "refresh": "on click; client abort 50 s",
+   "ours": "not rebuilt (AI, copyright)",
+   "evidence": [
+    "SRC-SUM (not exercised: would trigger server compute)"
+   ],
+   "static_only": true,
+   "observed_requests": 0
+  },
+  {
+   "id": "EP-NEWS-6",
+   "tab": "news",
+   "method": "GET",
+   "url": "https://news.turtletrading.vn/api/calendar",
+   "view": "Event calendar",
+   "shape": "{count, currencies[], kinds[], events[{kind,ts,day,date,time,ccy,title,actual,forecast,previous,extra{epsForecast,lastYearEPS,session,marketCap,note}}], generated_at, source}",
+   "refresh": "reload every 90 s in a hot window, else 30 min; re-render every 60 s",
+   "cors": "*",
+   "cache": "public, max-age=300, s-maxage=600",
+   "ours": "reuse our own econ calendar (assets/js/pages/tools-econcal.js) + server job for Forex Factory weekly JSON (no CORS) / Nasdaq earnings (no CORS)",
+   "evidence": [
+    "SRC-CAL",
+    "H-NEWS"
+   ],
+   "observed_requests": 1
+  },
+  {
+   "id": "EP-NEWS-7",
+   "tab": "news",
+   "method": "GET",
+   "url": "https://news.turtletrading.vn/du-doan",
+   "view": "Prediction markets (server-rendered, 60 cards)",
+   "refresh": "CDN 120 s",
+   "ours": "browser → Polymarket Gamma API + CLOB prices-history (ACAO *); Kalshi public API returned 403 to a plain request → server",
+   "evidence": [
+    "H-NEWS",
+    "pages/news-du-doan.json"
+   ],
+   "observed_requests": 1
+  },
+  {
+   "id": "EP-NEWS-8",
+   "tab": "news",
+   "method": "GET",
+   "url": "https://news.turtletrading.vn/a/<slug>",
+   "view": "Outbound redirect to the source article (301)",
+   "ours": "link directly to the source URL",
+   "evidence": [
+    "SRC-HUBLINK"
+   ],
+   "observed_requests": 0
+  }
+ ]
+}

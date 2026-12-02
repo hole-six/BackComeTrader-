@@ -16,6 +16,9 @@
 //   /data/bds/trend/<vn|province>.json { note, as_of, series: [{ name, cat, points: [[YYYY-MM-DD, avg, min, max, n]] }] }
 //   /data/bds/province/<slug>.json    { type, tags, intro, districts: [{ slug, name, price: {...} }], sections: [{ title, body }] }
 //                                     (profile text is written by BackComTrader from GSO / provincial portals, never copied)
+//   /data/bds/district/<slug>.json    { tags, sections: [{ title, body }] (our own text), as_of, as_of_alt,
+//                                       series: [{ cat, points: [[YYYY-MM-DD, median, min, max, n]] }] (main source),
+//                                       series_alt: [{ cat, points: [[YYYY-MM-DD, median]] }] (second source, drawn dashed) }
 
 export const meta = {
   provider: 'hub-bds', name: 'Chart hub real-estate dataset import', kind: 'dataset', docs: 'src/api/hub.md',

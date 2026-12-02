@@ -1,0 +1,675 @@
+[
+  {
+    "slug": "support-resistance",
+    "domain": "ta",
+    "tags": [
+      "trend",
+      "basics"
+    ],
+    "tools": [
+      "chart"
+    ],
+    "read": {
+      "vi": [
+        "ho-tro-va-khang-cu-cach-xac-dinh"
+      ],
+      "en": [
+        "support-and-resistance-identify-zones"
+      ]
+    },
+    "vi": {
+      "title": "Hỗ trợ và kháng cự",
+      "sum": "Vùng giá nơi lực mua (hỗ trợ) hoặc lực bán (kháng cự) từng xuất hiện mạnh.",
+      "body": [
+        "**Hỗ trợ** là vùng giá từng dừng đà giảm; **kháng cự** là vùng từng chặn đà tăng. Nên coi chúng là **vùng** chứ không phải một đường mảnh.",
+        "## Cách xác định",
+        "- Đỉnh và đáy rõ ràng trên khung lớn.",
+        "- Số tròn (2 000, 2 050 với vàng), đỉnh/đáy ngày và tuần trước.",
+        "- Vùng khối lượng lớn trên [[volume-profile]], các mức [[fibonacci]], [[moving-average|đường trung bình]] dài hạn, [[trendline]] và râu [[candlestick|nến]] dài.",
+        "Khi kháng cự bị phá vỡ rõ ràng, nó thường trở thành hỗ trợ (đảo vai trò). Xem [[breakout]] và [[market-structure]]."
+      ]
+    },
+    "en": {
+      "title": "Support and resistance",
+      "sum": "Price zones where buying (support) or selling (resistance) showed up strongly before.",
+      "body": [
+        "**Support** is a zone that stopped a fall before; **resistance** is a zone that capped a rise. Treat them as **zones**, not thin lines.",
+        "## How to find them",
+        "- Clear swing highs and lows on a higher timeframe.",
+        "- Round numbers (2,000 or 2,050 on gold), the previous day's and week's high and low.",
+        "- High-volume areas on the [[volume-profile]], [[fibonacci]] levels, long [[moving-average|moving averages]], [[trendline|trendlines]] and long [[candlestick]] wicks.",
+        "Once resistance breaks cleanly it often becomes support (role reversal). See [[breakout]] and [[market-structure]]."
+      ]
+    }
+  },
+  {
+    "slug": "trendline",
+    "domain": "ta",
+    "tags": [
+      "trend"
+    ],
+    "tools": [
+      "chart"
+    ],
+    "read": {
+      "vi": [
+        "cach-ve-trendline-duong-xu-huong"
+      ],
+      "en": [
+        "how-to-draw-trendlines-forex-guide"
+      ]
+    },
+    "vi": {
+      "title": "Đường xu hướng (trendline)",
+      "sum": "Đường nối các đáy cao dần hoặc các đỉnh thấp dần để theo dõi xu hướng.",
+      "body": [
+        "Trong xu hướng tăng, nối ít nhất hai đáy cao dần; lần chạm thứ ba xác nhận đường. Xu hướng giảm thì nối các đỉnh thấp dần.",
+        "- Đường càng dốc càng dễ bị phá.",
+        "- Một lần đâm xuyên ngắn rồi quay lại không phải là phá vỡ; chờ nến đóng cửa.",
+        "Trendline mang tính chủ quan; kết hợp với [[market-structure|cấu trúc đỉnh đáy]] và [[support-resistance]] để giảm sai. Công cụ vẽ trên biểu đồ BackComTrader có trendline, kênh song song và nhiều công cụ khác."
+      ]
+    },
+    "en": {
+      "title": "Trendline",
+      "sum": "A line joining rising lows or falling highs to track a trend.",
+      "body": [
+        "In an uptrend, join at least two rising lows; a third touch confirms the line. In a downtrend, join falling highs.",
+        "- The steeper the line, the easier it breaks.",
+        "- A brief poke through that snaps back is not a break; wait for the candle close.",
+        "Trendlines are subjective; combine them with [[market-structure|swing structure]] and [[support-resistance]] to reduce mistakes. The BackComTrader chart's drawing tools include trendlines, parallel channels and more."
+      ]
+    }
+  },
+  {
+    "slug": "market-structure",
+    "domain": "ta",
+    "tags": [
+      "trend",
+      "basics"
+    ],
+    "tools": [
+      "chart",
+      "structure"
+    ],
+    "read": {
+      "vi": [
+        "phan-tich-ky-thuat-la-gi-forex",
+        "sideway-la-gi-thi-truong-di-ngang-forex"
+      ],
+      "en": []
+    },
+    "vi": {
+      "title": "Cấu trúc thị trường (đỉnh – đáy)",
+      "sum": "Đọc xu hướng qua chuỗi đỉnh và đáy: HH/HL là tăng, LH/LL là giảm.",
+      "body": [
+        "- **Xu hướng tăng:** đỉnh cao hơn (HH) và đáy cao hơn (HL).",
+        "- **Xu hướng giảm:** đỉnh thấp hơn (LH) và đáy thấp hơn (LL).",
+        "- **Đi ngang:** đỉnh và đáy nằm trong một biên độ, xem [[sideways-market]].",
+        "Khi giá phá đáy HL gần nhất trong xu hướng tăng, đó là dấu hiệu cấu trúc bị gãy, thường là nơi đặt [[stop-loss]] hợp lý. Đọc cấu trúc trên nhiều khung một lúc, xem [[multi-timeframe]].",
+        "Lưu ý: tab Market Structure của BackComTrader là một khái niệm khác, nói về dòng lệnh và định vị (GEX, thanh lý, sổ lệnh)."
+      ]
+    },
+    "en": {
+      "title": "Market structure (swings)",
+      "sum": "Reading the trend from swing highs and lows: HH/HL is up, LH/LL is down.",
+      "body": [
+        "- **Uptrend:** higher highs (HH) and higher lows (HL).",
+        "- **Downtrend:** lower highs (LH) and lower lows (LL).",
+        "- **Range:** highs and lows stay inside a band, see [[sideways-market]].",
+        "When price breaks the latest HL in an uptrend, the structure is broken, which is often a sensible place for a [[stop-loss]]. Read structure on several timeframes at once, see [[multi-timeframe]].",
+        "Note: BackComTrader's Market Structure tab is a different idea, about order flow and positioning (GEX, liquidations, order books)."
+      ]
+    }
+  },
+  {
+    "slug": "candlestick",
+    "domain": "ta",
+    "tags": [
+      "basics"
+    ],
+    "tools": [
+      "candles",
+      "chart"
+    ],
+    "read": {
+      "vi": [
+        "phan-tich-ky-thuat-la-gi-forex"
+      ],
+      "en": []
+    },
+    "vi": {
+      "title": "Nến Nhật",
+      "sum": "Mỗi nến cho biết giá mở, cao, thấp, đóng (OHLC) trong một khung thời gian.",
+      "body": [
+        "Thân nến nối giá mở và giá đóng; bóng (râu) chạm giá cao và thấp nhất. Nến tăng khi đóng trên giá mở, nến giảm khi đóng dưới.",
+        "- **Râu dài** cho thấy giá bị từ chối ở vùng đó.",
+        "- **Mô hình đảo chiều** (búa, nhấn chìm, sao mai) chỉ có ý nghĩa khi xuất hiện ở [[support-resistance|vùng giá quan trọng]].",
+        "- Chờ nến **đóng cửa** trước khi đọc tín hiệu.",
+        "Thư viện mô hình nến của BackComTrader mô tả từng mẫu và cách xác nhận. Biểu đồ cũng hỗ trợ Heikin Ashi, Renko và các kiểu nến khác."
+      ]
+    },
+    "en": {
+      "title": "Candlestick",
+      "sum": "Each candle shows the open, high, low and close (OHLC) of one period.",
+      "body": [
+        "The body joins the open and the close; the wicks reach the high and the low. A candle is bullish when it closes above its open, bearish when below.",
+        "- **Long wicks** show price was rejected at that level.",
+        "- **Reversal patterns** (hammer, engulfing, morning star) only matter at an [[support-resistance|important level]].",
+        "- Wait for the candle to **close** before reading a signal.",
+        "BackComTrader's candlestick pattern library explains each pattern and how to confirm it. The chart also offers Heikin Ashi, Renko and other bar types."
+      ]
+    }
+  },
+  {
+    "slug": "fibonacci",
+    "domain": "ta",
+    "tags": [
+      "trend"
+    ],
+    "tools": [
+      "chart"
+    ],
+    "read": {
+      "vi": [
+        "fibonacci-la-gi-cach-ve-fibonacci"
+      ],
+      "en": [
+        "fibonacci-retracement-forex-how-to-draw-levels"
+      ]
+    },
+    "vi": {
+      "title": "Fibonacci thoái lui và mở rộng",
+      "sum": "Các mức tỷ lệ 38,2%, 50%, 61,8% của một sóng, dùng tìm vùng hồi và mục tiêu.",
+      "body": [
+        "Vẽ từ đáy lên đỉnh của một sóng tăng (hoặc ngược lại với sóng giảm). Các mức thoái lui thường dùng: 23,6%, 38,2%, 50%, 61,8%, 78,6%.",
+        "$ Mức thoái lui = đỉnh − (đỉnh − đáy) × tỷ lệ",
+        "Ví dụ sóng từ 1 900 lên 2 000: mức 61,8% = 2 000 − 100 × 0,618 = 1 938,2.",
+        "Mức mở rộng (127,2%, 161,8%) gợi ý vùng [[take-profit]]. Fibonacci hiệu quả hơn khi trùng với [[support-resistance]] cũ; một mình nó không phải lý do vào lệnh."
+      ]
+    },
+    "en": {
+      "title": "Fibonacci retracement and extension",
+      "sum": "The 38.2%, 50% and 61.8% ratios of a swing, used to find pullback zones and targets.",
+      "body": [
+        "Draw from the low to the high of an up-swing (the reverse for a down-swing). Common retracement levels: 23.6%, 38.2%, 50%, 61.8%, 78.6%.",
+        "$ Retracement level = high − (high − low) × ratio",
+        "Example: a swing from 1,900 to 2,000 puts the 61.8% level at 2,000 − 100 × 0.618 = 1,938.2.",
+        "Extensions (127.2%, 161.8%) suggest [[take-profit]] zones. Fibonacci works better where it lines up with old [[support-resistance]]; on its own it is not a reason to trade."
+      ]
+    }
+  },
+  {
+    "slug": "divergence",
+    "domain": "ta",
+    "tags": [
+      "momentum",
+      "indicator"
+    ],
+    "tools": [
+      "chart"
+    ],
+    "read": {
+      "vi": [
+        "phan-ky-rsi-la-gi-phan-ky-thuong-va-an"
+      ],
+      "en": [
+        "rsi-divergence-regular-vs-hidden-forex"
+      ]
+    },
+    "vi": {
+      "title": "Phân kỳ",
+      "sum": "Giá và chỉ báo động lượng đi ngược nhau, báo hiệu đà yếu đi.",
+      "body": [
+        "- **Phân kỳ thường giảm:** giá tạo đỉnh cao hơn, [[rsi]] hoặc [[macd]] tạo đỉnh thấp hơn: đà tăng đang yếu.",
+        "- **Phân kỳ thường tăng:** giá tạo đáy thấp hơn, chỉ báo tạo đáy cao hơn.",
+        "- **Phân kỳ ẩn:** ngược lại về đỉnh/đáy, thường báo xu hướng tiếp diễn.",
+        "Phân kỳ có thể kéo dài nhiều sóng trong xu hướng mạnh; dùng nó như cảnh báo và chờ [[market-structure|cấu trúc]] gãy để xác nhận. Biểu đồ BackComTrader tự đánh dấu phân kỳ trên RSI, MACD, Stochastic, OBV và MFI. Với dòng tiền, xem phân kỳ [[cvd]]."
+      ]
+    },
+    "en": {
+      "title": "Divergence",
+      "sum": "Price and a momentum indicator move in opposite directions, a sign the move is tiring.",
+      "body": [
+        "- **Regular bearish:** price makes a higher high while [[rsi]] or [[macd]] makes a lower high: the rally is weakening.",
+        "- **Regular bullish:** price makes a lower low, the indicator a higher low.",
+        "- **Hidden divergence:** the opposite pattern, usually a sign of trend continuation.",
+        "Divergence can last several swings in a strong trend; use it as a warning and wait for the [[market-structure|structure]] to break. The BackComTrader chart marks divergences on RSI, MACD, Stochastic, OBV and MFI. For order flow, see [[cvd]] divergence."
+      ]
+    }
+  },
+  {
+    "slug": "breakout",
+    "domain": "ta",
+    "tags": [
+      "trend",
+      "volatility"
+    ],
+    "tools": [
+      "quant"
+    ],
+    "read": {
+      "vi": [],
+      "en": []
+    },
+    "vi": {
+      "title": "Phá vỡ (breakout)",
+      "sum": "Giá đóng cửa vượt khỏi vùng kháng cự hoặc hỗ trợ, có thể mở đầu một nhịp mới.",
+      "body": [
+        "Breakout là khi giá thoát khỏi [[support-resistance|vùng kháng cự/hỗ trợ]] hoặc biên độ [[sideways-market|đi ngang]]. Phá vỡ đáng tin thường có nến đóng cửa rõ ngoài vùng, khối lượng tăng và [[atr|biến động]] mở rộng.",
+        "- **Vào ngay** bằng [[stop-order]]: không lỡ nhịp nhưng dễ dính phá vỡ giả.",
+        "- **Chờ retest** vùng vừa phá: lệnh đẹp hơn nhưng có thể không quay lại.",
+        "Kênh Donchian là cách đo breakout có quy tắc rõ, dễ [[backtest]] trong tab Quant."
+      ]
+    },
+    "en": {
+      "title": "Breakout",
+      "sum": "Price closes beyond resistance or support, possibly starting a new leg.",
+      "body": [
+        "A breakout is when price escapes a [[support-resistance|resistance or support zone]] or a [[sideways-market|range]]. Reliable breakouts usually show a clear close outside the zone, rising volume and expanding [[atr|volatility]].",
+        "- **Enter at once** with a [[stop-order]]: you never miss the move but catch more false breaks.",
+        "- **Wait for a retest** of the broken zone: a better entry, but price may not come back.",
+        "The Donchian channel is a rule-based way to define breakouts and is easy to [[backtest]] in the Quant tab."
+      ]
+    }
+  },
+  {
+    "slug": "sideways-market",
+    "domain": "ta",
+    "tags": [
+      "trend",
+      "volatility"
+    ],
+    "tools": [],
+    "read": {
+      "vi": [
+        "sideway-la-gi-thi-truong-di-ngang-forex"
+      ],
+      "en": []
+    },
+    "vi": {
+      "title": "Thị trường đi ngang (sideway)",
+      "sum": "Giá dao động trong một biên độ, không tạo đỉnh/đáy mới theo một hướng.",
+      "body": [
+        "Dấu hiệu: giá chạm đi chạm lại cùng một vùng trên và dưới, [[moving-average|đường trung bình]] đi phẳng và đan vào nhau, ADX thấp.",
+        "- Chiến lược mua gần hỗ trợ, bán gần kháng cự hiệu quả hơn chiến lược theo xu hướng.",
+        "- Chỉ báo dao động như [[rsi]] và [[stochastic]] hoạt động tốt hơn.",
+        "Đi ngang kéo dài thường kết thúc bằng [[breakout]] mạnh; [[bollinger-bands|dải Bollinger]] co hẹp là gợi ý sớm."
+      ]
+    },
+    "en": {
+      "title": "Sideways market (range)",
+      "sum": "Price oscillates inside a band without making new highs or lows in one direction.",
+      "body": [
+        "Signs: price keeps touching the same upper and lower zones, [[moving-average|moving averages]] flatten and tangle, ADX is low.",
+        "- Buying near support and selling near resistance works better than trend following.",
+        "- Oscillators such as [[rsi]] and [[stochastic]] behave better.",
+        "Long ranges often end in a strong [[breakout]]; a [[bollinger-bands|Bollinger]] squeeze is an early hint."
+      ]
+    }
+  },
+  {
+    "slug": "multi-timeframe",
+    "domain": "ta",
+    "tags": [
+      "trend"
+    ],
+    "tools": [
+      "chart",
+      "signal"
+    ],
+    "read": {
+      "vi": [],
+      "en": []
+    },
+    "vi": {
+      "title": "Phân tích đa khung thời gian",
+      "sum": "Xác định xu hướng ở khung lớn, tìm điểm vào ở khung nhỏ.",
+      "body": [
+        "Quy tắc phổ biến là dùng ba khung cách nhau 4–6 lần, ví dụ D1 – H4 – H1 hoặc H4 – H1 – M15.",
+        "- **Khung lớn:** hướng chính và vùng [[support-resistance]] quan trọng.",
+        "- **Khung giữa:** [[market-structure|cấu trúc]] và setup.",
+        "- **Khung nhỏ:** điểm vào và [[stop-loss]] chặt hơn.",
+        "Giao dịch thuận xu hướng khung lớn thường có tỷ lệ thắng tốt hơn. Biểu đồ BackComTrader có thẻ MTF tổng hợp xu hướng nhiều khung cho mã đang xem."
+      ]
+    },
+    "en": {
+      "title": "Multi-timeframe analysis",
+      "sum": "Find the trend on a higher timeframe and the entry on a lower one.",
+      "body": [
+        "A common rule is three timeframes 4–6× apart, for example D1 – H4 – H1 or H4 – H1 – M15.",
+        "- **Higher:** the main direction and key [[support-resistance]].",
+        "- **Middle:** [[market-structure|structure]] and the setup.",
+        "- **Lower:** the entry and a tighter [[stop-loss]].",
+        "Trading with the higher-timeframe trend usually gives a better win rate. The BackComTrader chart has an MTF card that summarises the trend across timeframes for the symbol you are viewing."
+      ]
+    }
+  },
+  {
+    "slug": "moving-average",
+    "domain": "indicators",
+    "tags": [
+      "indicator",
+      "trend",
+      "formula"
+    ],
+    "tools": [
+      "chart"
+    ],
+    "read": {
+      "vi": [],
+      "en": []
+    },
+    "vi": {
+      "title": "Đường trung bình động (SMA, EMA)",
+      "sum": "Giá trung bình của N nến gần nhất, làm mượt giá để thấy xu hướng.",
+      "body": [
+        "$ SMA(N) = tổng giá đóng cửa N nến ÷ N",
+        "$ EMA hôm nay = giá × k + EMA hôm qua × (1 − k), với k = 2 ÷ (N + 1)",
+        "EMA phản ứng nhanh hơn SMA vì đặt trọng số lớn hơn cho giá gần.",
+        "- Giá trên MA dài (ví dụ 200) thường được coi là xu hướng tăng dài hạn.",
+        "- Giao cắt MA nhanh và chậm (ví dụ EMA 20/50) là quy tắc theo xu hướng kinh điển, dễ [[backtest]].",
+        "MA là chỉ báo trễ; trong [[sideways-market|thị trường đi ngang]] nó tạo nhiều tín hiệu giả. Liên quan: [[macd]], [[vwap]], [[ichimoku]]."
+      ]
+    },
+    "en": {
+      "title": "Moving average (SMA, EMA)",
+      "sum": "The average price of the last N bars, smoothing price to reveal the trend.",
+      "body": [
+        "$ SMA(N) = sum of the last N closes ÷ N",
+        "$ EMA today = price × k + EMA yesterday × (1 − k), where k = 2 ÷ (N + 1)",
+        "The EMA reacts faster than the SMA because it weights recent prices more.",
+        "- Price above a long MA (for example the 200) is commonly read as a long-term uptrend.",
+        "- A fast/slow MA crossover (for example EMA 20/50) is a classic trend rule and easy to [[backtest]].",
+        "MAs lag; in a [[sideways-market]] they produce many false signals. Related: [[macd]], [[vwap]], [[ichimoku]]."
+      ]
+    }
+  },
+  {
+    "slug": "rsi",
+    "domain": "indicators",
+    "tags": [
+      "indicator",
+      "momentum",
+      "formula"
+    ],
+    "tools": [
+      "chart"
+    ],
+    "read": {
+      "vi": [
+        "chi-bao-rsi-la-gi-cach-dung",
+        "phan-ky-rsi-la-gi-phan-ky-thuong-va-an"
+      ],
+      "en": [
+        "rsi-indicator-how-to-use-rsi",
+        "rsi-divergence-regular-vs-hidden-forex"
+      ]
+    },
+    "vi": {
+      "title": "RSI (chỉ số sức mạnh tương đối)",
+      "sum": "Dao động 0–100 đo tốc độ tăng/giảm; trên 70 quá mua, dưới 30 quá bán.",
+      "body": [
+        "$ RS = trung bình mức tăng ÷ trung bình mức giảm (thường 14 nến, làm mượt kiểu Wilder)",
+        "$ RSI = 100 − 100 ÷ (1 + RS)",
+        "- Trên 70: quá mua; dưới 30: quá bán. Trong xu hướng mạnh RSI có thể ở vùng này rất lâu.",
+        "- Mức 50 thường dùng làm ranh giới động lượng tăng/giảm.",
+        "- [[divergence|Phân kỳ]] RSI cảnh báo đà yếu.",
+        "RSI hợp với [[sideways-market|thị trường đi ngang]]; trong xu hướng, dùng nó để tìm điểm vào thuận chiều thay vì bắt đỉnh đáy. Có thể đặt cảnh báo RSI cắt mức trong mục Thông báo."
+      ]
+    },
+    "en": {
+      "title": "RSI (relative strength index)",
+      "sum": "A 0–100 oscillator of up versus down speed; above 70 overbought, below 30 oversold.",
+      "body": [
+        "$ RS = average gain ÷ average loss (usually 14 bars, Wilder smoothing)",
+        "$ RSI = 100 − 100 ÷ (1 + RS)",
+        "- Above 70: overbought; below 30: oversold. In strong trends RSI can stay there for a long time.",
+        "- The 50 line is often used as the bull/bear momentum divide.",
+        "- RSI [[divergence]] warns of fading momentum.",
+        "RSI suits a [[sideways-market]]; in a trend, use it to find entries with the trend rather than to pick tops and bottoms. You can set an RSI level alert under Alerts."
+      ]
+    }
+  },
+  {
+    "slug": "macd",
+    "domain": "indicators",
+    "tags": [
+      "indicator",
+      "momentum",
+      "trend",
+      "formula"
+    ],
+    "tools": [
+      "chart"
+    ],
+    "read": {
+      "vi": [
+        "macd-la-gi-cach-doc-macd"
+      ],
+      "en": [
+        "macd-indicator-explained-how-to-read-macd"
+      ]
+    },
+    "vi": {
+      "title": "MACD",
+      "sum": "Hiệu hai EMA (12, 26) và đường tín hiệu EMA 9; đo động lượng xu hướng.",
+      "body": [
+        "$ MACD = EMA(12) − EMA(26)",
+        "$ Signal = EMA(9) của MACD; Histogram = MACD − Signal",
+        "- MACD cắt lên Signal: động lượng tăng; cắt xuống: động lượng giảm.",
+        "- MACD trên 0: EMA nhanh nằm trên EMA chậm, nghiêng về xu hướng tăng.",
+        "- Histogram thu hẹp báo đà chậm lại; [[divergence|phân kỳ]] MACD là cảnh báo sớm hơn.",
+        "MACD dựa trên [[moving-average|EMA]] nên là chỉ báo trễ; kết hợp với [[market-structure]] để lọc tín hiệu."
+      ]
+    },
+    "en": {
+      "title": "MACD",
+      "sum": "The gap between two EMAs (12, 26) and its 9-period signal line; a trend-momentum gauge.",
+      "body": [
+        "$ MACD = EMA(12) − EMA(26)",
+        "$ Signal = EMA(9) of MACD; Histogram = MACD − Signal",
+        "- MACD crossing above the signal: rising momentum; crossing below: falling momentum.",
+        "- MACD above zero: the fast EMA is above the slow one, leaning bullish.",
+        "- A shrinking histogram shows the move slowing; MACD [[divergence]] is an earlier warning.",
+        "MACD is built from [[moving-average|EMAs]], so it lags; combine it with [[market-structure]] to filter signals."
+      ]
+    }
+  },
+  {
+    "slug": "atr",
+    "domain": "indicators",
+    "tags": [
+      "indicator",
+      "volatility",
+      "formula",
+      "risk"
+    ],
+    "tools": [
+      "chart",
+      "psc"
+    ],
+    "read": {
+      "vi": [
+        "atr-la-gi-cach-tinh-average-true-range"
+      ],
+      "en": [
+        "atr-indicator-explained-average-true-range"
+      ]
+    },
+    "vi": {
+      "title": "ATR (biên độ thực trung bình)",
+      "sum": "Đo biến động trung bình mỗi nến, dùng đặt stop loss và chọn khối lượng.",
+      "body": [
+        "$ True range = max(cao − thấp, |cao − đóng cửa trước|, |thấp − đóng cửa trước|)",
+        "$ ATR(14) = trung bình (làm mượt Wilder) của true range 14 nến",
+        "ATR không cho biết hướng, chỉ cho biết giá thường dao động bao xa.",
+        "- **Stop theo ATR:** đặt [[stop-loss]] cách giá vào 1,5–2 × ATR.",
+        "- **Khối lượng theo ATR:** biến động cao thì giảm khối lượng để giữ rủi ro không đổi ([[position-sizing]]).",
+        "- [[trailing-stop]] kiểu chandelier dùng bội số ATR từ đỉnh gần nhất."
+      ]
+    },
+    "en": {
+      "title": "ATR (average true range)",
+      "sum": "Average volatility per bar, used to place stops and size positions.",
+      "body": [
+        "$ True range = max(high − low, |high − previous close|, |low − previous close|)",
+        "$ ATR(14) = Wilder-smoothed average of the true range over 14 bars",
+        "ATR does not tell you direction, only how far price typically moves.",
+        "- **ATR stop:** put the [[stop-loss]] 1.5–2 × ATR from entry.",
+        "- **ATR sizing:** when volatility is high, trade smaller to keep risk constant ([[position-sizing]]).",
+        "- A chandelier-style [[trailing-stop]] trails a multiple of ATR from the latest high."
+      ]
+    }
+  },
+  {
+    "slug": "bollinger-bands",
+    "domain": "indicators",
+    "tags": [
+      "indicator",
+      "volatility",
+      "formula"
+    ],
+    "tools": [
+      "chart"
+    ],
+    "read": {
+      "vi": [],
+      "en": []
+    },
+    "vi": {
+      "title": "Dải Bollinger",
+      "sum": "Đường SMA 20 với hai dải cách ±2 độ lệch chuẩn; co hẹp báo biến động sắp tăng.",
+      "body": [
+        "$ Dải giữa = SMA(20); dải trên/dưới = SMA(20) ± 2 × độ lệch chuẩn 20 nến",
+        "- **Squeeze:** hai dải co sát nhau, biến động thấp, thường trước một [[breakout]].",
+        "- Giá **bám dải trên** trong xu hướng tăng mạnh là bình thường, không phải tín hiệu bán.",
+        "- Trong [[sideways-market|thị trường đi ngang]], chạm dải rồi quay vào trong là kiểu giao dịch hồi về trung bình.",
+        "Có thể đặt cảnh báo \"giá ra ngoài dải\" trong mục Thông báo. Liên quan: [[atr]] (một thước đo biến động khác)."
+      ]
+    },
+    "en": {
+      "title": "Bollinger Bands",
+      "sum": "A 20-period SMA with bands ±2 standard deviations away; a squeeze hints that volatility will rise.",
+      "body": [
+        "$ Middle band = SMA(20); upper/lower = SMA(20) ± 2 × the 20-bar standard deviation",
+        "- **Squeeze:** the bands pinch together, volatility is low, often ahead of a [[breakout]].",
+        "- Price **riding the upper band** in a strong uptrend is normal, not a sell signal.",
+        "- In a [[sideways-market]], a touch of a band followed by a move back inside is a mean-reversion setup.",
+        "You can set a \"price leaves the band\" alert under Alerts. Related: [[atr]] (another volatility gauge)."
+      ]
+    }
+  },
+  {
+    "slug": "stochastic",
+    "domain": "indicators",
+    "tags": [
+      "indicator",
+      "momentum",
+      "formula"
+    ],
+    "tools": [
+      "chart"
+    ],
+    "read": {
+      "vi": [
+        "stochastic-la-gi-cach-doc-stochastic"
+      ],
+      "en": []
+    },
+    "vi": {
+      "title": "Stochastic",
+      "sum": "Vị trí giá đóng cửa trong biên độ N nến gần nhất, thang 0–100.",
+      "body": [
+        "$ %K = (đóng cửa − thấp nhất N) ÷ (cao nhất N − thấp nhất N) × 100",
+        "$ %D = SMA(3) của %K",
+        "- Trên 80: quá mua; dưới 20: quá bán.",
+        "- %K cắt %D trong vùng quá mua/quá bán là tín hiệu kinh điển, hiệu quả nhất khi thị trường [[sideways-market|đi ngang]].",
+        "Giống [[rsi]], stochastic có thể ở vùng cực trị rất lâu trong xu hướng mạnh. Biểu đồ có tự đánh dấu [[divergence|phân kỳ]] Stochastic."
+      ]
+    },
+    "en": {
+      "title": "Stochastic oscillator",
+      "sum": "Where the close sits inside the last N bars' range, on a 0–100 scale.",
+      "body": [
+        "$ %K = (close − lowest low N) ÷ (highest high N − lowest low N) × 100",
+        "$ %D = SMA(3) of %K",
+        "- Above 80: overbought; below 20: oversold.",
+        "- %K crossing %D inside the extreme zones is the classic signal, best in a [[sideways-market]].",
+        "Like [[rsi]], the stochastic can stay at extremes for a long time in strong trends. The chart marks Stochastic [[divergence]] automatically."
+      ]
+    }
+  },
+  {
+    "slug": "ichimoku",
+    "domain": "indicators",
+    "tags": [
+      "indicator",
+      "trend"
+    ],
+    "tools": [
+      "chart"
+    ],
+    "read": {
+      "vi": [
+        "ichimoku-la-gi-cach-doc-ichimoku"
+      ],
+      "en": []
+    },
+    "vi": {
+      "title": "Ichimoku",
+      "sum": "Hệ thống năm đường cho xu hướng, động lượng và vùng hỗ trợ/kháng cự (mây Kumo).",
+      "body": [
+        "- **Tenkan (9):** trung điểm cao/thấp 9 nến.",
+        "- **Kijun (26):** trung điểm cao/thấp 26 nến.",
+        "- **Senkou A** = (Tenkan + Kijun) ÷ 2, dời tới 26 nến; **Senkou B** = trung điểm 52 nến, dời tới 26 nến. Hai đường tạo thành mây.",
+        "- **Chikou:** giá đóng cửa dời lùi 26 nến.",
+        "Giá trên mây và mây xanh thường được đọc là [[market-structure|xu hướng tăng]]; mây dày là [[support-resistance|vùng hỗ trợ/kháng cự]] mạnh. Tenkan cắt Kijun là tín hiệu giao cắt."
+      ]
+    },
+    "en": {
+      "title": "Ichimoku",
+      "sum": "A five-line system for trend, momentum and support/resistance (the Kumo cloud).",
+      "body": [
+        "- **Tenkan (9):** the midpoint of the 9-bar high and low.",
+        "- **Kijun (26):** the midpoint of the 26-bar high and low.",
+        "- **Senkou A** = (Tenkan + Kijun) ÷ 2, shifted 26 bars ahead; **Senkou B** = the 52-bar midpoint, shifted 26 ahead. Together they form the cloud.",
+        "- **Chikou:** the close shifted 26 bars back.",
+        "Price above a green cloud is usually read as an [[market-structure|uptrend]]; a thick cloud is strong [[support-resistance]]. Tenkan crossing Kijun is the crossover signal."
+      ]
+    }
+  },
+  {
+    "slug": "vwap",
+    "domain": "indicators",
+    "tags": [
+      "indicator",
+      "volume",
+      "formula"
+    ],
+    "tools": [
+      "chart"
+    ],
+    "read": {
+      "vi": [],
+      "en": []
+    },
+    "vi": {
+      "title": "VWAP",
+      "sum": "Giá trung bình có trọng số theo khối lượng từ đầu phiên; mốc giá 'công bằng' trong ngày.",
+      "body": [
+        "$ VWAP = Σ(giá điển hình × khối lượng) ÷ Σ khối lượng, với giá điển hình = (cao + thấp + đóng) ÷ 3",
+        "VWAP thường bắt đầu lại mỗi phiên. Giá trên VWAP nghĩa là người mua trong ngày đang có lãi trung bình, nghiêng về phe mua.",
+        "Tổ chức hay dùng VWAP làm chuẩn khớp lệnh, nên giá thường phản ứng quanh nó. Cần dữ liệu [[volume-profile|khối lượng]] đáng tin, vì vậy phù hợp nhất với crypto và cổ phiếu; với forex CFD, khối lượng chỉ là số tick của broker."
+      ]
+    },
+    "en": {
+      "title": "VWAP",
+      "sum": "The volume-weighted average price since the session start; the day's 'fair' reference price.",
+      "body": [
+        "$ VWAP = Σ(typical price × volume) ÷ Σ volume, where typical price = (high + low + close) ÷ 3",
+        "VWAP usually resets every session. Price above VWAP means the day's buyers are in profit on average, a bullish lean.",
+        "Institutions often benchmark executions to VWAP, so price tends to react around it. It needs trustworthy [[volume-profile|volume]] data, so it fits crypto and stocks best; on forex CFDs volume is just the broker's tick count."
+      ]
+    }
+  }
+]

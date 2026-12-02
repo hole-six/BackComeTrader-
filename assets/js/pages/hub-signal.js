@@ -1,0 +1,1255 @@
+/*! BackComTrader chart hub — "Signal" tab (per-asset signal page + multi-asset board).
+ *
+ * Behaviour rebuilt from docs/research/rea/turtle-hub/signal-structure/LEDGER.md (HUB-signal-structure-1…45) in the
+ * BackComTrader brand. Nothing here is copied from the reference: the signal engine, the liquidation model, the GEX
+ * model and every text are our own. Data comes only from public keyless APIs (Hyperliquid, Binance, Bybit, OKX,
+ * Deribit, Coinbase, alternative.me) through BCChartData (candles) and the BCHubMarket adapter below. Anything that needs
+ * a server is stubbed in server/integrations/hub-market.mjs (see src/api/hub.md).
+ *
+ * File layout:
+ *   1. SigCore  — pure math/formatting (UMD: module.exports in Node for devtools/parity-hub-signal-structure.cjs)
+ *   2. BCHubMarket — browser data adapter for public market endpoints (shared with hub-structure.js)
+ *   3. Signal module UI — registered with window.BCHub.register({ id: 'signal', ... })
+ */
+(function (root, factory) {
+  var CC = null;
+  if (typeof module === 'object' && module.exports && typeof require === 'function') { try { CC = require('./chart-core.js'); } catch (e) { CC = null; } }
+  else CC = root.BCChartCore || null;
+  var api = factory(CC);
+  if (typeof module === 'object' && module.exports) module.exports = api;
+  else root.BCHubSigCore = api;
+})(typeof self !== 'undefined' ? self : this, function (CC) {
+  'use strict';
+
+  // ---------------------------------------------------------------- formatting
+  var isNum = function (v) { return typeof v === 'number' && isFinite(v); };
+  var pad2 = function (n) { return (n < 10 ? '0' : '') + n; };
+  function fmtNum(v, maxDp, minDp) { return (+v).toLocaleString('en-US', { minimumFractionDigits: minDp || 0, maximumFractionDigits: maxDp }); }
+  // "$" + en-US grouping, at most 2 decimals; "—" for null/0/NaN (HUB-signal-structure-16)
+  function fmtUsdPrice(v) { return !isNum(v) || v === 0 ? '—' : '$' + fmtNum(v, 2); }
+  function signed(v, dp, suffix) { if (!isNum(v)) return '—'; var s = v.toFixed(dp); return (v > 0 ? '+' : '') + s + (suffix || ''); }
+  // USD amounts: ≥1e9 "x.xxB", ≥1e6 "x.xM", ≥1e3 "xK", else integer; sign before "$"
+  function fmtUsdShort(v) {
+    if (!isNum(v)) return '—'; var a = Math.abs(v), s = v < 0 ? '-$' : '$';
+    if (a >= 1e9) return s + (a / 1e9).toFixed(2) + 'B';
+    if (a >= 1e6) return s + (a / 1e6).toFixed(1) + 'M';
+    if (a >= 1e3) return s + Math.round(a / 1e3) + 'K';
+    return s + Math.round(a);
+  }
+  // duration: <60 s "Ns"; <60 min "Nm"; <48 h "x.xh"; <7 d "Nd Hh" (or "Nd"); else "Nd"
+  function duration(ms) {
+    if (!isNum(ms) || ms < 0) return '—';
+    var s = ms / 1000;
+    if (s < 60) return Math.floor(s) + 's';
+    if (s < 3600) return Math.floor(s / 60) + 'm';
+    var h = s / 3600;
+    if (h < 48) return h.toFixed(1) + 'h';
+    var d = Math.floor(h / 24);
+    if (h < 168) { var hh = Math.round(h - d * 24); if (hh === 24) { d++; hh = 0; } return hh ? d + 'd ' + hh + 'h' : d + 'd'; }
+    return Math.floor(h / 24) + 'd';
+  }
+  // local "YYYY-MM-DD HH:mm (UTC+h)"
+  function fmtLocal(ms, tzMin) {
+    var off = tzMin == null ? -new Date(ms).getTimezoneOffset() : tzMin;
+    var d = new Date(ms + off * 60000);
+    var oh = off / 60, os = (oh >= 0 ? '+' : '-') + (Math.abs(oh) % 1 ? Math.abs(oh).toFixed(1) : Math.abs(oh));
+    return d.getUTCFullYear() + '-' + pad2(d.getUTCMonth() + 1) + '-' + pad2(d.getUTCDate()) + ' ' + pad2(d.getUTCHours()) + ':' + pad2(d.getUTCMinutes()) + ' (UTC' + os + ')';
+  }
+  function fmtHMS(ms, tzMin) { var off = tzMin == null ? -new Date(ms).getTimezoneOffset() : tzMin; var d = new Date(ms + off * 60000); return pad2(d.getUTCHours()) + ':' + pad2(d.getUTCMinutes()) + ':' + pad2(d.getUTCSeconds()); }
+
+  // ---------------------------------------------------------------- multi-TF state (HUB-signal-structure-11/12)
+  // Same label table and gauge as the chart tool's MTF card (AUTH-127/128): codes 1 up, -1 down, 2 sideways, 0 neutral.
+  function confluence(codes) {
+    var up = 0, dn = 0, sw = 0; codes.forEach(function (x) { if (x === 1) up++; else if (x === -1) dn++; else if (x === 2) sw++; });
+    if (up === 3) return { k: 'uptrend', rule: 1 };
+    if (dn === 3) return { k: 'downtrend', rule: 2 };
+    if (up >= 2 && dn === 0) return { k: 'uptrend', rule: 3 };
+    if (dn >= 2 && up === 0) return { k: 'downtrend', rule: 4 };
+    if (sw === 3) return { k: 'sideways', rule: 5 };
+    if (up > 0 && dn > 0) return { k: 'sideways', rule: 6 };
+    return { k: 'sideways', rule: 7 };
+  }
+  function gaugeZone(codes) {
+    var up = 0, dn = 0; codes.forEach(function (x) { if (x === 1) up++; else if (x === -1) dn++; });
+    if (up === 3) return 4; if (dn === 3) return 0; if (up >= 2 && dn === 0) return 3; if (dn >= 2 && up === 0) return 1; return 2;
+  }
+  var needle = function (zone) { return 'rotate(' + ((zone - 2) * 36) + ' 100 100)'; };
+  var glyph = function (c) { return c === 1 ? '↑' : c === -1 ? '↓' : c === 2 ? '~' : '—'; };
+  var boardGlyph = function (c) { return c === 1 ? '↑' : c === -1 ? '↓' : c === 2 ? '→' : '—'; };
+  function chipsText(codes) { var L = ['1H', '4H', '1D']; return codes.map(function (c, i) { return L[i] + ' ' + glyph(c); }).join(' '); }
+  var STATE_CODE = { up: 1, down: -1, side: 2, neutral: 0 };
+  function regimeCode(bars) { if (!CC || !CC.mtfTrend) return 0; var r = CC.mtfTrend(bars); return STATE_CODE[r.state] != null ? STATE_CODE[r.state] : 0; }
+  var REGIME_KEY = { 1: 'uptrend', '-1': 'downtrend', 2: 'sideways', 0: 'neutral' };
+
+  // ---------------------------------------------------------------- BackComTrader signal engine v1 (own rules)
+  // Stop-and-reverse breakout on closed bars. Not the reference's rule (that one is not observable).
+  //   ATR = Wilder ATR(atr). Long when close > highest high of the previous `look` bars; short when close < lowest low.
+  //   Original stop x = entry ∓ stopAtr × ATR. Trailing stop ns = best close since entry ∓ trailAtr × ATR (never looser
+  //   than x). A close through ns reverses the position at that close (so every signal closes the previous one).
+  var ENGINE = { look: 24, atr: 14, stopAtr: 2, trailAtr: 3 };
+  function wilderAtr(bars, n) {
+    var out = new Array(bars.length).fill(null), tr = 0, a = null;
+    for (var i = 1; i < bars.length; i++) {
+      var b = bars[i], pc = bars[i - 1].close; var t = Math.max(b.high - b.low, Math.abs(b.high - pc), Math.abs(b.low - pc));
+      if (i <= n) { tr += t; if (i === n) { a = tr / n; out[i] = a; } } else { a = (a * (n - 1) + t) / n; out[i] = a; }
+    }
+    return out;
+  }
+  function engine(bars, opt) {
+    var o = Object.assign({}, ENGINE, opt || {}); var g = [];
+    var st = { g: g, n: -1, ne: null, nt: null, ns: null, nb: 0, p: bars.length ? bars[bars.length - 1].close : null };
+    if (!bars || bars.length < o.look + o.atr + 2) return st;
+    var atr = wilderAtr(bars, o.atr), side = -1, entry = 0, x = 0, best = 0, ns = 0, entryIdx = 0;
+    var tfMs = bars.length > 1 ? (bars[1].time - bars[0].time) * 1000 : 3600000;
+    function open(i, s) {
+      var c = bars[i].close, a = atr[i]; side = s; entry = c; entryIdx = i; best = c;
+      x = s === 1 ? c - o.stopAtr * a : c + o.stopAtr * a; ns = x;
+      g.push({ t: bars[i].time * 1000 + tfMs, s: s, p: c, x: +x.toFixed(10) });
+    }
+    for (var i = o.look; i < bars.length; i++) {
+      if (atr[i] == null) continue;
+      var hh = -Infinity, ll = Infinity; for (var j = i - o.look; j < i; j++) { if (bars[j].high > hh) hh = bars[j].high; if (bars[j].low < ll) ll = bars[j].low; }
+      var c = bars[i].close;
+      if (side === 1) { best = Math.max(best, c); ns = Math.max(x, best - o.trailAtr * atr[i]); }
+      else if (side === 0) { best = Math.min(best, c); ns = Math.min(x, best + o.trailAtr * atr[i]); }
+      if (side !== 1 && (c > hh || (side === 0 && c > ns))) open(i, 1);
+      else if (side !== 0 && (c < ll || (side === 1 && c < ns))) open(i, 0);
+    }
+    if (side >= 0) { st.n = side; st.ne = entry; st.nt = g[g.length - 1].t; st.ns = ns; st.nb = bars.length - 1 - entryIdx; }
+    return st;
+  }
+
+  // ---------------------------------------------------------------- trade panel (HUB-signal-structure-14/15)
+  function openPnl(side, entry, mark, x) {
+    if (!isNum(entry) || !isNum(mark) || (side !== 1 && side !== 0)) return { pct: null, r: null, pctText: '—', rText: '—' };
+    var sg = side === 1 ? 1 : -1; var pct = (mark - entry) / entry * 100 * sg;
+    var oneR = isNum(x) ? Math.abs(entry - x) : 0; var r = oneR ? (mark - entry) * sg / oneR : null;
+    return { pct: pct, r: r, pctText: signed(pct, 2, '%'), rText: r == null ? '—' : signed(r, 2, 'R') };
+  }
+  function pairHistory(g) {
+    var out = [];
+    for (var i = 0; i + 1 < (g || []).length; i++) {
+      var a = g[i], b = g[i + 1], sg = a.s === 1 ? 1 : -1;
+      var pct = (b.p - a.p) / a.p * 100 * sg; var oneR = isNum(a.x) ? Math.abs(a.p - a.x) : 0;
+      out.push({ side: a.s, t0: a.t, t1: b.t, entry: a.p, exit: b.p, pct: pct, r: oneR ? (b.p - a.p) * sg / oneR : null, dur: b.t - a.t });
+    }
+    return out.reverse();
+  }
+  var HIST_VISIBLE = 5;
+  function lastR(g) { if (!g || g.length < 2) return null; var h = pairHistory(g.slice(-2)); return h[0].r; }
+
+  // ---------------------------------------------------------------- header + countdown (HUB-signal-structure-9/10)
+  function livePct(price, prevClose) {
+    if (!isNum(price) || !isNum(prevClose) || !prevClose) return { text: '—', cls: 'flat', v: null };
+    var v = (price - prevClose) / prevClose * 100;
+    return { text: signed(v, 2, '%'), cls: v > 0.005 ? 'up' : v < -0.005 ? 'down' : 'flat', v: v };
+  }
+  var TF_MS = { '1h': 3600000, '4h': 14400000, '1d': 86400000 };
+  function remainTo(tfMs, now) { return tfMs - (now % tfMs); }
+  function countdown(remainMs, tf) {
+    var s = Math.max(0, Math.floor(remainMs / 1000)), h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), ss = s % 60;
+    if (tf === '1h') return pad2(Math.floor(s / 60)) + ':' + pad2(ss);
+    if (tf === '4h') return pad2(h) + ':' + pad2(m) + ':' + pad2(ss);
+    return h + 'h' + pad2(m) + 'm';
+  }
+
+  // ---------------------------------------------------------------- sidebar cards
+  var WHALE_STEPS = [1e4, 2.5e4, 5e4, 1e5, 2.5e5, 5e5, 1e6, 2e6, 5e6];
+  function whaleLabel(i) { var v = WHALE_STEPS[i]; if (v < 1e6) return '$' + (v / 1e3) + 'K'; return '$' + (v / 1e6).toFixed(v >= 1e7 ? 1 : 2) + 'M'; }
+  function venueLabel(v) { v = String(v || ''); return /_spot$/i.test(v) ? v.replace(/_spot$/i, '').toUpperCase() + '·S' : v.toUpperCase(); }
+  var MACRO_CLS = { risk_on: 'up', bullish: 'up', defensive_up: 'up', risk_off: 'down', bearish: 'down', defensive_down: 'down', neutral: 'flat' };
+  var MACRO_LABEL = { risk_on: 'Risk-On', risk_off: 'Risk-Off', neutral: 'Neutral', bullish: 'Bullish', bearish: 'Bearish', defensive_up: 'Defensive ↑', defensive_down: 'Defensive ↓' };
+  function macroBadge(state, conf, lang) {
+    if (!state) return { text: '—', cls: 'flat' };
+    var lbl = MACRO_LABEL[state] || state, word = lang === 'en' ? 'confidence' : 'tin cậy';
+    return { text: lbl + (isNum(conf) ? ' · ' + word + ' ' + Math.round(conf * 100) + '%' : ''), cls: MACRO_CLS[state] || 'flat' };
+  }
+  // Own rule-based macro regime from public inputs; each rule votes +1 (risk-on) / -1 (risk-off) / 0.
+  function macroRegime(votes) {
+    var v = votes.filter(function (x) { return x === 1 || x === -1; }); if (!v.length) return { state: 'neutral', confidence: 0 };
+    var s = v.reduce(function (a, b) { return a + b; }, 0), up = v.filter(function (x) { return x === 1; }).length, dn = v.length - up;
+    var state = s >= 2 ? 'risk_on' : s <= -2 ? 'risk_off' : 'neutral';
+    return { state: state, confidence: (state === 'risk_on' ? up : state === 'risk_off' ? dn : v.length - Math.abs(s)) / v.length };
+  }
+  function liqSummary(bins) {
+    var L = 0, S = 0; (bins || []).forEach(function (b) { L += b.long || 0; S += b.short || 0; });
+    var shortHeavy = S >= L, hi = shortHeavy ? S : L, lo = shortHeavy ? L : S;
+    var ratio = lo ? hi / lo : Infinity;
+    return { sumLong: L, sumShort: S, shortHeavy: shortHeavy, ratio: ratio, head: (shortHeavy ? '↑ ' : '↓ ') + (isFinite(ratio) ? ratio.toFixed(2) + '×' : '∞'), cls: shortHeavy ? 'up' : 'down' };
+  }
+  function liqPriceLabel(p) { return p >= 10000 ? (p / 1000).toFixed(1) + 'K' : p >= 100 ? String(Math.round(p)) : p >= 1 ? p.toFixed(2) : p.toFixed(4); }
+  function rescaleBins(bins, filePrice, livePrice) {
+    if (!isNum(livePrice) || !isNum(filePrice) || !filePrice || Math.abs(Math.log(livePrice / filePrice)) <= 0.05) return bins;
+    var k = livePrice / filePrice; return bins.map(function (b) { return Object.assign({}, b, { p: b.p * k }); });
+  }
+  function ratioSide(v) { return !isNum(v) ? '' : v > 1.05 ? 'long' : v < 0.95 ? 'short' : 'balanced'; }
+  function posLeans(row) {
+    var l = { retail: 0, whale: 0, cot: 0, fng: 0 };
+    if (isNum(row.retail)) l.retail = row.retail > 1.3 ? -1 : row.retail < 0.77 ? 1 : 0;
+    if (isNum(row.whale)) l.whale = row.whale > 1.15 ? 1 : row.whale < 0.87 ? -1 : 0;
+    if (isNum(row.cot_lean)) l.cot = row.cot_lean;
+    if (isNum(row.fng)) l.fng = row.fng >= 75 ? -1 : row.fng <= 25 ? 1 : 0;
+    var net = l.retail + l.whale + l.cot + l.fng;
+    return { leans: l, net: net, verdict: net >= 2 ? 'long' : net <= -2 ? 'short' : 'neutral' };
+  }
+  function optLevels(spot, levels) {
+    var res = null, sup = null;
+    (levels || []).forEach(function (l) {
+      if (l.side === 'call' && l.strike >= spot && (res == null || l.strike < res)) res = l.strike;
+      if (l.side === 'put' && l.strike <= spot && (sup == null || l.strike > sup)) sup = l.strike;
+    });
+    return { resistance: res, support: sup };
+  }
+
+  // ---------------------------------------------------------------- layout (HUB-signal-structure-26)
+  var LAYOUT = { sidebar: [200, 700, 320], panel: [80, 800, 140], main: [30, 78, 60], sub: [20, 80, 50] };
+  var clamp = function (v, a, b) { return Math.max(a, Math.min(b, v)); };
+  function layoutAfterDrag(sidebar, dx, panel, dy) { return { w: String(clamp(sidebar - dx, LAYOUT.sidebar[0], LAYOUT.sidebar[1])), ph: String(clamp(panel - dy, LAYOUT.panel[0], LAYOUT.panel[1])) }; }
+
+  // ---------------------------------------------------------------- watchlist (HUB-signal-structure-23/25)
+  function wlCounts(universe, wl) {
+    var set = {}; (wl || []).forEach(function (s) { set[s] = 1; });
+    var out = {}; Object.keys(universe).forEach(function (cat) { out[cat] = universe[cat].filter(function (s) { return !set[s]; }).length; });
+    return out;
+  }
+  function wlParse(raw, known) {
+    try { var a = JSON.parse(raw); if (!Array.isArray(a)) return null; return a.map(String).filter(function (s, i, arr) { return known(s) && arr.indexOf(s) === i; }); } catch (e) { return null; }
+  }
+
+  // ---------------------------------------------------------------- board (HUB-signal-structure-35…41)
+  function boardPrice(v) { if (!isNum(v) || v === 0) return '—'; var a = Math.abs(v); if (a >= 1000) return fmtNum(Math.round(v), 0); if (a >= 1) return fmtNum(v, 2); return v.toFixed(4); }
+  function rowPrice(v) { if (!isNum(v) || v === 0) return '—'; var a = Math.abs(v); return a >= 1 ? v.toFixed(2) : a >= 0.01 ? v.toFixed(4) : a >= 0.0001 ? v.toFixed(6) : v.toFixed(8); }
+  function spark(values, w, h) {
+    w = w || 72; h = h || 24; var v = (values || []).filter(isNum); if (v.length < 2) return { up: true, points: '' };
+    var mn = Math.min.apply(null, v), mx = Math.max.apply(null, v), rg = mx - mn || 1, P = 2;
+    var pts = v.map(function (y, i) { return (P + i * (w - 2 * P) / (v.length - 1)).toFixed(1) + ',' + (P + (1 - (y - mn) / rg) * (h - 2 * P)).toFixed(1); }).join(' ');
+    return { up: v[v.length - 1] >= v[0], points: pts };
+  }
+  function confColor(label) { var s = String(label || '').toLowerCase(); if (/giảm|down/.test(s)) return 'downtrend'; if (/tăng|up\b|up /.test(s) || / up$/.test(s)) return 'uptrend'; if (/ngang|sideways/.test(s)) return 'sideways'; return 'neutral'; }
+  function downsample(arr, n) { if (arr.length <= n) return arr.slice(); var out = []; for (var i = 0; i < n; i++) out.push(arr[Math.round(i * (arr.length - 1) / (n - 1))]); return out; }
+  function sortValue(text) { var s = String(text == null ? '' : text).replace(/[,$%R×]/g, '').trim(); if (!s || s === '—' || s === '·') return null; var m = s.match(/^[+-]?\d+(\.\d+)?/); return m ? parseFloat(m[0]) : s.toLowerCase(); }
+  function sortRows(rows, dir) {
+    return rows.slice().sort(function (a, b) {
+      var x = a.v, y = b.v; if (x == null && y == null) return 0; if (x == null) return 1; if (y == null) return -1;
+      if (typeof x === 'number' && typeof y === 'number') return (x - y) * dir; return String(x).localeCompare(String(y)) * dir;
+    });
+  }
+
+  // ---------------------------------------------------------------- liquidation model v1 (own, HUB-signal-structure-19 input)
+  // New open interest (ΔOI > 0, USD) is opened at the hour's typical price, split long/short by the hour's taker-buy share,
+  // and spread over leverage tiers; each tier's liquidation price gets that notional. A level is consumed the first time
+  // a later bar trades through it; ΔOI < 0 closes a pro-rata share of everything still open.
+  var LIQ_TIERS = [[5, 0.10], [10, 0.25], [25, 0.30], [50, 0.20], [100, 0.15]], LIQ_MM = 0.005;
+  function liqModel(rows, opt) {
+    // rows: [{t, oi (USD), h, l, c, buyShare}] ascending hourly
+    var o = Object.assign({ binPct: 0.0025, window: 0.28 }, opt || {}); var open = [];
+    if (!rows || rows.length < 2) return { bins: [], price: null, cols: [] };
+    var cols = [];
+    for (var i = 1; i < rows.length; i++) {
+      var r = rows[i], d = r.oi - rows[i - 1].oi;
+      for (var k = open.length - 1; k >= 0; k--) { var q = open[k]; if ((q.side === 'long' && r.l <= q.p) || (q.side === 'short' && r.h >= q.p)) open.splice(k, 1); }
+      if (d > 0) {
+        var tp = (r.h + r.l + r.c) / 3, bs = isNum(r.buyShare) ? clamp(r.buyShare, 0, 1) : 0.5;
+        LIQ_TIERS.forEach(function (tw) { var L = tw[0], w = tw[1];
+          open.push({ side: 'long', p: tp * (1 - 1 / L + LIQ_MM), v: d * bs * w, t0: r.t });
+          open.push({ side: 'short', p: tp * (1 + 1 / L - LIQ_MM), v: d * (1 - bs) * w, t0: r.t }); });
+      } else if (d < 0 && r.oi > 0) { var f = Math.max(0, 1 + d / rows[i - 1].oi); open.forEach(function (q) { q.v *= f; }); }
+      if (opt && opt.cols) cols.push({ t: r.t, open: open.map(function (q) { return [q.side === 'long' ? 0 : 1, q.p, q.v]; }) });
+    }
+    var price = rows[rows.length - 1].c, w = price * o.binPct, map = {};
+    open.forEach(function (q) {
+      if (Math.abs(q.p / price - 1) > o.window) return;
+      var key = Math.floor(q.p / w); var b = map[key] || (map[key] = { p: (key + 0.5) * w, long: 0, short: 0 }); b[q.side] += q.v;
+    });
+    var bins = Object.keys(map).map(function (k) { return map[k]; }).sort(function (a, b) { return a.p - b.p; });
+    return { bins: bins, price: price, cols: cols, binW: w };
+  }
+
+  // ---------------------------------------------------------------- options model v1 (own GEX, HUB-signal-structure-21/53)
+  var SQ2PI = Math.sqrt(2 * Math.PI);
+  function npdf(x) { return Math.exp(-0.5 * x * x) / SQ2PI; }
+  function ncdf(x) { // Abramowitz-Stegun 26.2.17
+    var t = 1 / (1 + 0.2316419 * Math.abs(x)), d = 0.3989423 * Math.exp(-x * x / 2);
+    var p = d * t * (0.3193815 + t * (-0.3565638 + t * (1.781478 + t * (-1.821256 + t * 1.330274)))); return x > 0 ? 1 - p : p;
+  }
+  var MON = { JAN: 0, FEB: 1, MAR: 2, APR: 3, MAY: 4, JUN: 5, JUL: 6, AUG: 7, SEP: 8, OCT: 9, NOV: 10, DEC: 11 };
+  function parseInstrument(name) { // BTC-27DEC26-60000-C | SOL_USDC-27DEC26-150-C (expiry 08:00 UTC)
+    var m = /^([A-Z]+)(?:_[A-Z]+)?-(\d{1,2})([A-Z]{3})(\d{2})-(\d+(?:d\d+)?)-([CP])$/.exec(name || ''); if (!m) return null;
+    return { base: m[1], expiry: Date.UTC(2000 + +m[4], MON[m[3]], +m[2], 8), strike: +m[5].replace('d', '.'), call: m[6] === 'C' };
+  }
+  function bsGreeks(S, K, T, sig) {
+    var sq = Math.sqrt(T), d1 = (Math.log(S / K) + 0.5 * sig * sig * T) / (sig * sq), d2 = d1 - sig * sq, pd = npdf(d1);
+    return { d1: d1, d2: d2, gamma: pd / (S * sig * sq), vanna: -pd * d2 / sig, charm: pd * d2 / (2 * T) };
+  }
+  var YEAR_MS = 365 * 86400000;
+  // opts: [{name, oi (contracts), iv (%), size (contract multiplier)}]; spot; now
+  function gexSnapshot(opts, spot, now, cfg) {
+    cfg = cfg || {}; var rows = [];
+    (opts || []).forEach(function (o) {
+      var p = parseInstrument(o.name); if (!p || !(o.oi > 0) || !(o.iv > 0) || p.expiry <= now) return;
+      rows.push({ K: p.strike, call: p.call, exp: p.expiry, oi: o.oi * (o.size || 1), iv: o.iv / 100 });
+    });
+    if (!rows.length || !isNum(spot)) return null;
+    var minT = 3600000 / YEAR_MS;
+    function gexAt(S) { var s = 0; rows.forEach(function (r) { var T = Math.max(minT, (r.exp - now) / YEAR_MS); var g = bsGreeks(S, r.K, T, r.iv).gamma; s += (r.call ? 1 : -1) * g * r.oi * S * S * 0.01; }); return s; }
+    var net = 0, callG = 0, putG = 0, zdte = 0, vanna = 0, charm = 0, callOi = 0, putOi = 0, byK = {};
+    rows.forEach(function (r) {
+      var T = Math.max(minT, (r.exp - now) / YEAR_MS), gk = bsGreeks(spot, r.K, T, r.iv), sg = r.call ? 1 : -1;
+      var gx = sg * gk.gamma * r.oi * spot * spot * 0.01; net += gx; if (r.call) { callG += gx; callOi += r.oi; } else { putG += gx; putOi += r.oi; }
+      if (r.exp - now <= 86400000) zdte += gx;
+      vanna += sg * gk.vanna * r.oi * spot * 0.01; charm += sg * gk.charm * r.oi * spot / 365;
+      var b = byK[r.K] || (byK[r.K] = { strike: r.K, gex: 0, call_oi: 0, put_oi: 0 }); b.gex += gx; if (r.call) b.call_oi += r.oi; else b.put_oi += r.oi;
+    });
+    var exps = rows.map(function (r) { return r.exp; }).sort(function (a, b) { return a - b; }); var near = exps[0];
+    var nearRows = rows.filter(function (r) { return r.exp === near; });
+    // ATM IV: nearest-expiry strike closest to spot (mean of its call and put)
+    var atmK = null; nearRows.forEach(function (r) { if (atmK == null || Math.abs(r.K - spot) < Math.abs(atmK - spot)) atmK = r.K; });
+    var atmRows = nearRows.filter(function (r) { return r.K === atmK; }); var atmIv = atmRows.reduce(function (a, r) { return a + r.iv; }, 0) / (atmRows.length || 1);
+    // max pain at the nearest expiry
+    var strikesNear = nearRows.map(function (r) { return r.K; }).filter(function (k, i, a) { return a.indexOf(k) === i; }).sort(function (a, b) { return a - b; });
+    var maxPain = null, best = Infinity;
+    strikesNear.forEach(function (k) { var pain = 0; nearRows.forEach(function (r) { pain += r.oi * (r.call ? Math.max(0, k - r.K) : Math.max(0, r.K - k)); }); if (pain < best) { best = pain; maxPain = k; } });
+    // gamma flip: zero crossing of the total gamma profile nearest to spot
+    var flip = null, prevS = null, prevG = null, fd = Infinity;
+    for (var i = 0; i <= 120; i++) {
+      var S = spot * (0.7 + 0.6 * i / 120), G = gexAt(S);
+      if (prevG != null && (prevG <= 0) !== (G <= 0)) { var z = prevS + (S - prevS) * (-prevG) / (G - prevG); if (Math.abs(z - spot) < fd) { fd = Math.abs(z - spot); flip = z; } }
+      prevS = S; prevG = G;
+    }
+    var hzH = Math.max(1, (near - now) / 3600000), Th = hzH * 3600000 / YEAR_MS, sd = atmIv * Math.sqrt(Th);
+    var em1 = spot * sd;
+    var profile = Object.keys(byK).map(function (k) { return { strike: +k, gex: byK[k].gex }; }).sort(function (a, b) { return a.strike - b.strike; });
+    var all = Object.keys(byK).map(function (k) { return byK[k]; });
+    var hvl = all.slice().sort(function (a, b) { return (b.call_oi + b.put_oi) - (a.call_oi + a.put_oi); })[0];
+    var levels = all.slice().sort(function (a, b) { return Math.abs(b.gex) - Math.abs(a.gex); }).slice(0, 12).map(function (b) {
+      var dist = (b.strike - spot) / spot;
+      return { strike: b.strike, gex: b.gex, side: b.gex >= 0 ? 'call' : 'put', rel: dist, call_oi: b.call_oi, put_oi: b.put_oi, dist: dist, touch_prob: touchProb(spot, b.strike, atmIv, Th) };
+    });
+    var pinBand = cfg.pinBand || 0.005, pin = null;
+    if (maxPain && sd > 0) { var lo = Math.log(maxPain * (1 - pinBand) / spot) / sd, hi = Math.log(maxPain * (1 + pinBand) / spot) / sd; pin = ncdf(hi) - ncdf(lo); }
+    return {
+      spot: spot, net_gex: net, zero_dte_gex: zdte, call_gex: callG, put_gex: putG, notional: (callOi + putOi) * spot, pc_ratio: callOi ? putOi / callOi : null,
+      vanna: vanna, charm: charm, regime: net >= 0 ? 'positive' : 'negative', signal: net >= 0 ? 'POS_GEX' : 'NEG_GEX', gamma_flip: flip, max_pain: maxPain, pin_risk: pin,
+      atm_iv: atmIv, em1: em1, em2: 2 * em1, up1: spot + em1, dn1: spot - em1, up2: spot + 2 * em1, dn2: spot - 2 * em1, horizon_h: hzH, nearest_expiry: near,
+      levels: levels, profile: profile, hvl: hvl ? hvl.strike : null, ts: now,
+    };
+  }
+  function touchProb(S, K, sig, T) { if (!(sig > 0) || !(T > 0)) return 0; var x = Math.abs(Math.log(K / S)) / (sig * Math.sqrt(T)); return Math.min(1, 2 * ncdf(-x)); }
+  function niceStep(x) { if (!(x > 0)) return 1; var e = Math.pow(10, Math.floor(Math.log10(x))), f = x / e; return (f < 1.5 ? 1 : f < 3.5 ? 2 : f < 7.5 ? 5 : 10) * e; }
+
+  return {
+    fmtNum: fmtNum, fmtUsdPrice: fmtUsdPrice, signed: signed, fmtUsdShort: fmtUsdShort, duration: duration, fmtLocal: fmtLocal, fmtHMS: fmtHMS,
+    confluence: confluence, gaugeZone: gaugeZone, needle: needle, glyph: glyph, boardGlyph: boardGlyph, chipsText: chipsText, regimeCode: regimeCode, REGIME_KEY: REGIME_KEY, STATE_CODE: STATE_CODE,
+    ENGINE: ENGINE, engine: engine, wilderAtr: wilderAtr, openPnl: openPnl, pairHistory: pairHistory, HIST_VISIBLE: HIST_VISIBLE, lastR: lastR,
+    livePct: livePct, TF_MS: TF_MS, remainTo: remainTo, countdown: countdown,
+    WHALE_STEPS: WHALE_STEPS, whaleLabel: whaleLabel, venueLabel: venueLabel, macroBadge: macroBadge, macroRegime: macroRegime,
+    liqSummary: liqSummary, liqPriceLabel: liqPriceLabel, rescaleBins: rescaleBins, ratioSide: ratioSide, posLeans: posLeans, optLevels: optLevels,
+    LAYOUT: LAYOUT, clamp: clamp, layoutAfterDrag: layoutAfterDrag, wlCounts: wlCounts, wlParse: wlParse,
+    boardPrice: boardPrice, rowPrice: rowPrice, spark: spark, confColor: confColor, downsample: downsample, sortValue: sortValue, sortRows: sortRows,
+    LIQ_TIERS: LIQ_TIERS, liqModel: liqModel, ncdf: ncdf, npdf: npdf, parseInstrument: parseInstrument, bsGreeks: bsGreeks, gexSnapshot: gexSnapshot, touchProb: touchProb, niceStep: niceStep,
+  };
+});
+
+/* ======================================================================================================================
+ * 2. BCHubMarket — browser adapter for public keyless market endpoints (CORS verified 2026-12-02, see
+ *    docs/research/rea/turtle-hub/signal-structure/DATA.md). Shared by hub-signal.js and hub-structure.js.
+ *    Candles always go through BCChartData; this adapter only covers what chart-data.js does not: trade/liquidation
+ *    streams across venues, order books, positioning ratios, funding, open interest, Deribit options, Fear & Greed.
+ *    Every request passes a token bucket (14 tokens, +2/s; user actions may overdraw) — HUB-signal-structure-63.
+ * ==================================================================================================================== */
+(function () {
+  'use strict';
+  if (typeof window === 'undefined' || window.BCHubMarket) return;
+  const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+  const bucket = { tokens: 14, cap: 14, rate: 2, at: Date.now() };
+  async function take(urgent) {
+    for (;;) {
+      const now = Date.now(); bucket.tokens = Math.min(bucket.cap, bucket.tokens + (now - bucket.at) / 1000 * bucket.rate); bucket.at = now;
+      if (bucket.tokens >= 1 || urgent) { bucket.tokens -= 1; return; }
+      await sleep(Math.ceil((1 - bucket.tokens) / bucket.rate * 1000));
+    }
+  }
+  const CACHE = new Map();
+  // GET/POST JSON. 403/429 wait 10 s before one retry; other failures retry after 0.3 s and 0.9 s.
+  async function getJSON(url, opt = {}) {
+    const key = opt.cacheKey || (opt.ttl ? url + '|' + (opt.body || '') : null);
+    if (key) { const c = CACHE.get(key); if (c && Date.now() - c.at < opt.ttl) return c.p; }
+    const run = (async () => {
+      let err;
+      for (let i = 0; i < 3; i++) {
+        await take(opt.urgent);
+        try {
+          const ctl = new AbortController(); const tm = setTimeout(() => ctl.abort(), opt.timeout || 12000);
+          if (opt.signal) opt.signal.addEventListener('abort', () => ctl.abort(), { once: true });
+          const r = await fetch(url, { method: opt.body ? 'POST' : 'GET', headers: opt.body ? { 'content-type': 'application/json' } : undefined, body: opt.body, signal: ctl.signal });
+          clearTimeout(tm);
+          if (r.ok) return await r.json();
+          err = new Error('HTTP ' + r.status); err.status = r.status;
+          if (r.status === 403 || r.status === 429) { if (i) break; await sleep(10000); continue; }
+          if (r.status === 404 || r.status === 400) break;
+        } catch (e) { err = e; if (opt.signal && opt.signal.aborted) break; }
+        await sleep(i ? 900 : 300);
+      }
+      throw err || new Error('fetch failed');
+    })();
+    if (key) { CACHE.set(key, { at: Date.now(), p: run }); run.catch(() => CACHE.delete(key)); if (CACHE.size > 300) CACHE.delete(CACHE.keys().next().value); }
+    return run;
+  }
+  const hlPost = (body, opt) => getJSON('https://api.hyperliquid.xyz/info', Object.assign({ body: JSON.stringify(body) }, opt || {}));
+  const FAPI = 'https://fapi.binance.com', SPOT = 'https://api.binance.com/api/v3', DERIBIT = 'https://www.deribit.com/api/v2/public';
+  const OKX_CT = { BTC: 0.01, ETH: 0.1, SOL: 1, HYPE: 0.1 };
+
+  // ---------- reconnecting socket (back-off 1 s doubling to 30 s; closed while the page is hidden) ----------
+  const SOCKS = new Set();
+  // close quietly: a socket still CONNECTING is closed shortly after it opens (closing it mid-handshake, or right as the
+  // venue sends its first ping, makes the browser log a console error)
+  const shut = (w) => { w.onmessage = w.onerror = w.onclose = null; if (w.readyState === 0) w.onopen = () => { setTimeout(() => { try { w.close(1000); } catch (e) { /* noop */ } }, 1500); }; else { w.onopen = null; try { w.close(1000); } catch (e) { /* noop */ } } };
+  function Sock(url, { onOpen, onMsg, ping, pingMs = 25000, raw }) {
+    let ws = null, retry = 0, pingT = 0, retryT = 0, dead = false;
+    const s = { connected: false, url };
+    function connect() {
+      if (dead || ws || document.hidden) return;
+      try { ws = new WebSocket(url); } catch (e) { return later(); }
+      ws.onopen = () => { s.connected = true; retry = 0; try { if (onOpen) onOpen(ws); } catch (e) { /* noop */ } if (ping) pingT = setInterval(() => { try { ws.send(typeof ping === 'string' ? ping : JSON.stringify(ping)); } catch (e) { /* noop */ } }, pingMs); };
+      ws.onmessage = (e) => { if (raw) return onMsg(e.data); let m; try { m = JSON.parse(e.data); } catch (er) { return; } try { onMsg(m); } catch (er) { console.error(er); } };
+      ws.onclose = () => { s.connected = false; ws = null; clearInterval(pingT); later(); };
+      ws.onerror = () => { try { ws.close(); } catch (e) { /* noop */ } };
+    }
+    function later() { if (dead || document.hidden) return; clearTimeout(retryT); retryT = setTimeout(connect, Math.min(30000, 1000 * 2 ** retry++)); }
+    s.close = () => { dead = true; clearTimeout(retryT); clearInterval(pingT); if (ws) shut(ws); ws = null; s.connected = false; SOCKS.delete(s); };
+    s.pause = () => { clearTimeout(retryT); clearInterval(pingT); if (ws) { const w = ws; ws = null; shut(w); } s.connected = false; };
+    s.resume = () => { if (dead) return; retry = 0; connect(); };
+    SOCKS.add(s); connect();
+    return s;
+  }
+  document.addEventListener('visibilitychange', () => SOCKS.forEach((s) => (document.hidden ? s.pause() : s.resume())));
+
+  // ---------- trade + liquidation streams for one asset ----------
+  // spec: { base: 'BTC', hl: 'BTC' | 'xyz:SP500', venues: ['binance_perp','binance_spot','bybit','okx','hl','coinbase_spot'] }
+  // onTrade({ ts, venue, side: 'buy'|'sell', px, sz, usd })  (taker side)
+  function trades(spec, onTrade) {
+    const b = spec.base, lo = (b + 'usdt').toLowerCase(), socks = [], health = {};
+    const H = (v) => (health[v] = health[v] || { venue: v, sock: null, last_received_at: 0, last_exchange_at: 0 });
+    const emit = (venue, side, px, sz, ts) => { const h = H(venue); h.last_received_at = Date.now(); h.last_exchange_at = ts; if (px > 0 && sz > 0) onTrade({ ts, venue, side, px, sz, usd: px * sz }); };
+    const want = (v) => spec.venues.includes(v);
+    const track = (v, s) => { socks.push(s); H(v).sock = s; };
+    if (want('binance_perp')) track('binance_perp', Sock(`wss://fstream.binance.com/ws/${lo}@aggTrade`, { onMsg: (m) => { if (m.e === 'aggTrade') emit('binance_perp', m.m ? 'sell' : 'buy', +m.p, +m.q, m.T); } }));
+    if (want('binance_spot')) track('binance_spot', Sock(`wss://stream.binance.com:9443/ws/${lo}@aggTrade`, { onMsg: (m) => { if (m.e === 'aggTrade') emit('binance_spot', m.m ? 'sell' : 'buy', +m.p, +m.q, m.T); } }));
+    if (want('bybit')) track('bybit', Sock('wss://stream.bybit.com/v5/public/linear', { ping: { op: 'ping' }, pingMs: 20000, onOpen: (ws) => ws.send(JSON.stringify({ op: 'subscribe', args: ['publicTrade.' + b + 'USDT'] })), onMsg: (m) => { if (m.topic && m.topic.indexOf('publicTrade') === 0 && Array.isArray(m.data)) m.data.forEach((t) => emit('bybit', t.S === 'Buy' ? 'buy' : 'sell', +t.p, +t.v, t.T)); } }));
+    if (want('okx')) track('okx', Sock('wss://ws.okx.com:8443/ws/v5/public', { ping: 'ping', onOpen: (ws) => ws.send(JSON.stringify({ op: 'subscribe', args: [{ channel: 'trades', instId: b + '-USDT-SWAP' }] })), onMsg: (m) => { if (m.arg && m.arg.channel === 'trades' && Array.isArray(m.data)) m.data.forEach((t) => emit('okx', t.side, +t.px, +t.sz * (OKX_CT[b] || 1), +t.ts)); } }));
+    if (want('hl')) track('hl', Sock('wss://api.hyperliquid.xyz/ws', { ping: { method: 'ping' }, pingMs: 30000, onOpen: (ws) => ws.send(JSON.stringify({ method: 'subscribe', subscription: { type: 'trades', coin: spec.hl || b } })), onMsg: (m) => { if (m.channel === 'trades' && Array.isArray(m.data)) m.data.forEach((t) => emit('hl', t.side === 'B' ? 'buy' : 'sell', +t.px, +t.sz, t.time)); } }));
+    if (want('coinbase_spot')) track('coinbase_spot', Sock('wss://ws-feed.exchange.coinbase.com', { onOpen: (ws) => ws.send(JSON.stringify({ type: 'subscribe', product_ids: [b + '-USD'], channels: ['matches'] })), onMsg: (m) => { if (m.type === 'match') emit('coinbase_spot', m.side === 'buy' ? 'sell' : 'buy', +m.price, +m.size, Date.parse(m.time)); } }));
+    return {
+      health: () => Object.values(health).map((h) => ({ venue: h.venue, connected: !!(h.sock && h.sock.connected), last_received_at: h.last_received_at, last_exchange_at: h.last_exchange_at })),
+      close: () => socks.forEach((s) => s.close()),
+    };
+  }
+  // onLiq({ ts, venue, side: 'long'|'short' (position liquidated), px, sz, usd })
+  function liquidations(spec, onLiq) {
+    const b = spec.base, lo = (b + 'usdt').toLowerCase(), socks = [];
+    const emit = (venue, side, px, sz, ts) => { if (px > 0 && sz > 0) onLiq({ ts, venue, side, px, sz, usd: px * sz }); };
+    socks.push(Sock(`wss://fstream.binance.com/ws/${lo}@forceOrder`, { onMsg: (m) => { const o = m.o; if (o) emit('binance', o.S === 'SELL' ? 'long' : 'short', +(o.ap || o.p), +(o.z || o.q), o.T); } }));
+    socks.push(Sock('wss://stream.bybit.com/v5/public/linear', { ping: { op: 'ping' }, pingMs: 20000, onOpen: (ws) => ws.send(JSON.stringify({ op: 'subscribe', args: ['allLiquidation.' + b + 'USDT'] })), onMsg: (m) => { if (m.topic && m.topic.indexOf('allLiquidation') === 0 && Array.isArray(m.data)) m.data.forEach((t) => emit('bybit', t.S === 'Buy' ? 'long' : 'short', +t.p, +t.v, t.T)); } }));
+    socks.push(Sock('wss://ws.okx.com:8443/ws/v5/public', { ping: 'ping', onOpen: (ws) => ws.send(JSON.stringify({ op: 'subscribe', args: [{ channel: 'liquidation-orders', instType: 'SWAP' }] })), onMsg: (m) => { if (m.arg && m.arg.channel === 'liquidation-orders' && Array.isArray(m.data)) m.data.forEach((d) => { if (d.instId !== b + '-USDT-SWAP') return; (d.details || []).forEach((x) => emit('okx', x.side === 'sell' ? 'long' : 'short', +x.bkPx, +x.sz * (OKX_CT[b] || 1), +x.ts)); }); } }));
+    return { close: () => socks.forEach((s) => s.close()) };
+  }
+
+  // ---------- order books (REST snapshots; caller polls every 3 s) ----------
+  async function book(kind, base, hlCoin) {
+    const sym = base + 'USDT', out = [], tradfi = /^xyz:/.test(hlCoin || '');
+    const norm = (rows) => (rows || []).map((r) => [+r[0], +r[1]]);
+    const hlBook = () => hlPost({ type: 'l2Book', coin: hlCoin || base }, { timeout: 5000 }).then((j) => out.push({ venue: 'hl_perp', ts: j.time || Date.now(), rx: Date.now(), bids: (j.levels[0] || []).map((l) => [+l.px, +l.sz]), asks: (j.levels[1] || []).map((l) => [+l.px, +l.sz]) }));
+    let jobs;
+    if (tradfi) jobs = [hlBook()];
+    else if (kind === 'spot') jobs = [
+      getJSON(`${SPOT}/depth?symbol=${sym}&limit=500`, { timeout: 5000 }).then((j) => out.push({ venue: 'binance_spot', ts: Date.now(), rx: Date.now(), bids: norm(j.bids), asks: norm(j.asks) })),
+      getJSON(`https://api.exchange.coinbase.com/products/${base}-USD/book?level=2`, { timeout: 5000 }).then((j) => out.push({ venue: 'coinbase', ts: j.time ? Date.parse(j.time) : Date.now(), rx: Date.now(), bids: norm(j.bids), asks: norm(j.asks) })),
+    ];
+    else jobs = [getJSON(`${FAPI}/fapi/v1/depth?symbol=${sym}&limit=500`, { timeout: 5000 }).then((j) => out.push({ venue: 'binance_perp', ts: j.E || Date.now(), rx: Date.now(), bids: norm(j.bids), asks: norm(j.asks) })), hlBook()];
+    await Promise.allSettled(jobs);
+    return out;
+  }
+
+  // ---------- positioning, funding, OI, F&G ----------
+  const num = (v) => (v == null || v === '' || !isFinite(+v) ? null : +v);
+  const avg = (a) => { const v = a.filter((x) => x != null); return v.length ? v.reduce((s, x) => s + x, 0) / v.length : null; };
+  async function fng() { const j = await getJSON('https://api.alternative.me/fng/?limit=1', { ttl: 600000 }); const d = j && j.data && j.data[0]; return d ? { value: +d.value, cls: d.value_classification } : null; }
+  async function positioning(base, hlCoin) {
+    const sym = base + 'USDT', o = { retailBy: {}, fundingBy: {}, whaleBy: {} }, tradfi = /^xyz:/.test(hlCoin || '');
+    const jobs = [fng().then((f) => { o.fng = f; })];
+    if (!tradfi) jobs.push(
+      getJSON(`${FAPI}/futures/data/globalLongShortAccountRatio?symbol=${sym}&period=1h&limit=1`, { ttl: 60000 }).then((j) => { o.retailBy.binance = num(j[0] && j[0].longShortRatio); }),
+      getJSON(`https://api.bybit.com/v5/market/account-ratio?category=linear&symbol=${sym}&period=1h&limit=1`, { ttl: 60000 }).then((j) => { const r = j.result && j.result.list && j.result.list[0]; if (r && +r.sellRatio) o.retailBy.bybit = +r.buyRatio / +r.sellRatio; }),
+      getJSON(`${FAPI}/futures/data/topLongShortPositionRatio?symbol=${sym}&period=1h&limit=1`, { ttl: 60000 }).then((j) => { o.whaleBy.binance = num(j[0] && j[0].longShortRatio); }),
+      getJSON(`${FAPI}/fapi/v1/premiumIndex?symbol=${sym}`, { ttl: 60000 }).then((j) => { o.fundingBy.binance = num(j.lastFundingRate); }),
+      getJSON(`https://api.bybit.com/v5/market/tickers?category=linear&symbol=${sym}`, { ttl: 60000 }).then((j) => { const r = j.result && j.result.list && j.result.list[0]; o.fundingBy.bybit = num(r && r.fundingRate); }),
+      getJSON(`https://www.okx.com/api/v5/public/funding-rate?instId=${base}-USDT-SWAP`, { ttl: 60000 }).then((j) => { o.fundingBy.okx = num(j.data && j.data[0] && j.data[0].fundingRate); }));
+    const dex = tradfi ? 'xyz' : undefined;
+    jobs.push(hlPost(dex ? { type: 'metaAndAssetCtxs', dex } : { type: 'metaAndAssetCtxs' }, { ttl: 60000 }).then(([meta, ctx]) => { const i = meta.universe.findIndex((u) => u.name === (hlCoin || base)); if (i >= 0) { const f = num(ctx[i].funding); o.fundingBy.hl = f == null ? null : f * 8; } }));
+    await Promise.allSettled(jobs);
+    o.retail = avg(Object.values(o.retailBy)); o.whale = avg(Object.values(o.whaleBy)); o.funding = avg(Object.values(o.fundingBy));
+    return o;
+  }
+  // hourly OI (USD) joined with futures klines: input rows for BCHubSigCore.liqModel
+  async function oiRows(base) {
+    const sym = base + 'USDT';
+    const [oi, kl] = await Promise.all([
+      getJSON(`${FAPI}/futures/data/openInterestHist?symbol=${sym}&period=1h&limit=500`, { ttl: 300000 }),
+      getJSON(`${FAPI}/fapi/v1/klines?symbol=${sym}&interval=1h&limit=500`, { ttl: 300000 }),
+    ]);
+    const k = new Map(kl.map((r) => [r[0], r]));
+    return oi.map((x) => { const r = k.get(x.timestamp - 3600000) || k.get(x.timestamp); return r ? { t: r[0], oi: +x.sumOpenInterestValue, h: +r[2], l: +r[3], c: +r[4], buyShare: +r[5] ? +r[9] / +r[5] : 0.5 } : null; }).filter(Boolean);
+  }
+  // Deribit options → BCHubSigCore.gexSnapshot input. SOL options are USDC-settled (SOL_USDC-…).
+  async function options(base) {
+    const cur = base === 'SOL' ? 'USDC' : base;
+    const [sum, idx, inst] = await Promise.all([
+      getJSON(`${DERIBIT}/get_book_summary_by_currency?currency=${cur}&kind=option`, { ttl: 60000, timeout: 20000 }),
+      getJSON(`${DERIBIT}/get_index_price?index_name=${base.toLowerCase()}_usd${cur === 'USDC' ? 'c' : ''}`, { ttl: 30000 }).catch(() => null),
+      cur === 'USDC' ? getJSON(`${DERIBIT}/get_instruments?currency=USDC&kind=option`, { ttl: 3600000, timeout: 20000 }).catch(() => null) : Promise.resolve(null),
+    ]);
+    const size = {}; if (inst && inst.result) inst.result.forEach((i) => { size[i.instrument_name] = i.contract_size; });
+    const rows = (sum.result || []).filter((r) => r.instrument_name.indexOf(base + '-') === 0 || r.instrument_name.indexOf(base + '_USDC-') === 0)
+      .map((r) => ({ name: r.instrument_name, oi: +r.open_interest || 0, iv: +r.mark_iv || 0, size: size[r.instrument_name] || 1, under: +r.underlying_price || 0 }));
+    const spot = (idx && idx.result && +idx.result.index_price) || (rows.find((r) => r.under) || {}).under || null;
+    return { rows, spot };
+  }
+  async function spotTickers() { return getJSON(`${SPOT}/ticker/24hr?type=MINI`, { ttl: 600000, timeout: 20000 }); }
+  async function binanceKlines(sym, iv, limit) { const rows = await getJSON(`${SPOT}/klines?symbol=${sym}&interval=${iv}&limit=${limit}`, { ttl: 900000 }); return rows.map((k) => ({ time: k[0] / 1000, open: +k[1], high: +k[2], low: +k[3], close: +k[4], volume: +k[5] })); }
+
+  window.BCHubMarket = { getJSON, hlPost, Sock, trades, liquidations, book, fng, positioning, oiRows, options, spotTickers, binanceKlines, OKX_CT, sockets: SOCKS };
+})();
+
+/* ======================================================================================================================
+ * 3. Signal module (hub tab id "signal"): per-asset signal page (?sig=<slug>) and the multi-asset board (?sig=all).
+ * ==================================================================================================================== */
+(function () {
+  'use strict';
+  if (typeof window === 'undefined' || typeof document === 'undefined' || window.BCHubSigTest) return;
+  const C = window.BCHubSigCore, M = window.BCHubMarket;
+  const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const SS = { get(k, d) { try { const v = sessionStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } }, set(k, v) { try { sessionStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* noop */ } } };
+
+  const L = {
+    vi: {
+      back: 'Về bảng tín hiệu', note: 'Lưu ý', fund: 'Phân tích cơ bản', chart: 'Mở biểu đồ', add: 'Thêm', addSym: 'Thêm vào danh sách', manage: 'Quản lý danh sách',
+      mtf: 'Trạng thái đa khung', taker: 'Lệnh taker lớn', macro: 'Trạng thái vĩ mô', liq: 'Áp lực thanh lý', pos: 'Vị thế đám đông', opt: 'Vị thế quyền chọn', news: 'Tin liên quan',
+      strongDown: 'giảm mạnh', strongUp: 'tăng mạnh', orders: 'lệnh', since: 'từ lúc mở trang', noTrades: 'Chưa có lệnh nào ≥ ngưỡng', bigTape: 'Xem Big Tape trong Market Structure →',
+      macroLink: 'Xem bảng vĩ mô →', liqLong: 'Long (dưới giá)', liqShort: 'Short (trên giá)', heavier: 'nặng hơn', liqNone: 'Chưa có dữ liệu vị thế phái sinh cho mã này', liqErr: 'Không tải được dữ liệu thanh lý',
+      crowd: 'Đám đông L/S', whale: 'Cá voi L/S', cot: 'COT', fng: 'Sợ hãi/Tham lam', long: 'long', short: 'short', balanced: 'cân bằng', cLong: 'ngược đám đông: LONG', cShort: 'ngược đám đông: SHORT', neutral: 'trung tính',
+      posLink: 'Định vị chi tiết trong Market Structure →', netGex: 'Net GEX', flip: 'Gamma flip', maxPain: 'Max Pain', res: 'Kháng cự (call)', sup: 'Hỗ trợ (put)', above: 'giá trên', below: 'giá dưới',
+      optLink: 'Mở Market Structure →', optNone: 'Chưa có dữ liệu quyền chọn công khai cho mã này', serverNeeded: 'cần máy chủ dữ liệu',
+      newsNone: 'Nguồn tin theo mã cần máy chủ tổng hợp RSS của BackComTrader.', newsMore: 'Tìm thêm tin trong tab News →', newsErr: 'Lỗi tải tin',
+      openTab: 'Lệnh đang mở', histTab: 'Lịch sử tín hiệu', side: 'Chiều', entry: 'Vào lệnh', price: 'Giá', stop: 'Dừng lỗ', pnlPct: 'Lãi/lỗ %', pnlR: 'Lãi/lỗ R', opened: 'Mở lúc', closed: 'Đóng lúc', exit: 'Thoát', hold: 'Nắm giữ',
+      noOpen: 'Không có lệnh đang mở', noHist: 'Chưa có lịch sử tín hiệu', more: 'Xem thêm', collapse: 'Thu gọn', loading: 'Đang tải…', retry: 'Không tải được nến, thử lại sau 3 giây…',
+      state: 'Trạng thái', uptrend: 'TĂNG', downtrend: 'GIẢM', sideways: 'ĐI NGANG', neutralS: 'TRUNG TÍNH',
+      foot: '<b>Lưu ý:</b> tín hiệu được tính <b>tự động</b> từ hành động giá, có thể sai, <b>không phải lời khuyên đầu tư</b>.',
+      riskT: 'Cách đọc tín hiệu', riskBody: '<p>Tín hiệu trên trang này do bộ máy của BackComTrader tính tự động từ nến 1H: khi giá đóng cửa phá đỉnh/đáy của 24 nến trước, hệ thống đảo chiều sang LONG/SHORT; dừng lỗ ban đầu cách giá vào 2×ATR(14) và dời theo giá tốt nhất (3×ATR). Mỗi tín hiệu mới đóng tín hiệu trước đó.</p><ul><li>Ưu tiên giao dịch cùng chiều với đa số khung (1H, 4H, 1D).</li><li>Đối chiếu dữ liệu cơ bản và cấu trúc thị trường (GEX, thanh lý, order book) trước khi vào lệnh.</li><li>Khối lượng theo bối cảnh: thị trường đi ngang thì giảm khối lượng.</li><li>Đặt dừng lỗ ngoài đỉnh/đáy gần nhất phía ngược lại, chốt lời tại vùng cấu trúc.</li></ul><h4>Miễn trừ trách nhiệm</h4><p>Đây là công cụ tham khảo. Kết quả quá khứ không đảm bảo tương lai. BackComTrader không chịu trách nhiệm cho quyết định giao dịch của bạn.</p>',
+      close: 'Đóng', bTitle: 'Tín hiệu — đa tài sản', bSub: 'Trạng thái LONG/SHORT, xu hướng đa khung và lãi/lỗ mở của từng tài sản, cập nhật mỗi 15 phút.',
+      bAlerts: 'Thông báo', bTape: 'Big Tape', bRadar: 'Radar perp', bStruct: 'Market Structure', bRisk: '⚠ Tín hiệu tự động, có thể sai — đọc lưu ý trước khi dùng', search: 'Tìm mã, tên…',
+      secCoin: 'Perp crypto · phái sinh VN · hàng hoá · chỉ số', secVn: 'Cổ phiếu VN thanh khoản cao (D1/W1)', secSpot: 'Coin spot Binance (D1/W1)', secUs: 'Cổ phiếu Mỹ S&P 500 + ETF (D1/W1)', secSoon: 'Sàn Việt Nam',
+      soon: 'Sắp ra mắt.', pending: 'Cần máy chủ dữ liệu thị trường của BackComTrader (chưa bật).', sym: 'Mã', unreal: 'Lãi/lỗ mở', prevR: 'R lệnh trước', prevLongR: 'R lệnh mua trước', label: 'Đa khung',
+      showMore: 'Xem thêm {n} ↓', showLess: 'Thu gọn ↑', star: 'Theo dõi', d1w1Up: 'Cả 2 khung tăng', d1w1Dn: 'Cả 2 khung giảm', d1w1Side: 'Cả 2 khung đi ngang', d1w1Mix: 'Chưa đồng pha', calc: 'đang tính…',
+      tabPerp: 'Perp', tabFut: 'Phái sinh', tabSpot: 'Spot', tabVn: 'Cổ phiếu VN', tabUs: 'Cổ phiếu Mỹ', noMatch: 'Không có mã phù hợp', allAdded: 'Đã thêm tất cả', pickSearch: 'Tìm mã…', remove: 'Bỏ', fut: 'Dữ liệu phái sinh VN cần máy chủ (chưa bật).',
+    },
+    en: {
+      back: 'Back to the signal board', note: 'Read me', fund: 'Fundamentals', chart: 'Open chart', add: 'Add', addSym: 'Add to watchlist', manage: 'Manage watchlist',
+      mtf: 'Multi-timeframe state', taker: 'Large taker trades', macro: 'Macro state', liq: 'Liquidation pressure', pos: 'Crowd positioning', opt: 'Options positioning', news: 'Related news',
+      strongDown: 'strong down', strongUp: 'strong up', orders: 'trades', since: 'since page open', noTrades: 'No trades at or above the threshold yet', bigTape: 'Open Big Tape in Market Structure →',
+      macroLink: 'Open the macro board →', liqLong: 'Long (below price)', liqShort: 'Short (above price)', heavier: 'heavier', liqNone: 'No derivatives positioning data for this symbol', liqErr: 'Could not load liquidation data',
+      crowd: 'Crowd L/S', whale: 'Whale L/S', cot: 'COT', fng: 'Fear/Greed', long: 'long', short: 'short', balanced: 'balanced', cLong: 'contrarian LONG', cShort: 'contrarian SHORT', neutral: 'neutral',
+      posLink: 'Full positioning in Market Structure →', netGex: 'Net GEX', flip: 'Gamma flip', maxPain: 'Max Pain', res: 'Resistance (call)', sup: 'Support (put)', above: 'price above', below: 'price below',
+      optLink: 'Open Market Structure →', optNone: 'No public options data for this symbol', serverNeeded: 'needs the data server',
+      newsNone: 'Per-symbol news needs the BackComTrader RSS server.', newsMore: 'Search more news in the News tab →', newsErr: 'Error loading news',
+      openTab: 'Open signal', histTab: 'Signal history', side: 'Side', entry: 'Entry', price: 'Price', stop: 'Stop', pnlPct: 'PnL %', pnlR: 'PnL R', opened: 'Opened', closed: 'Closed', exit: 'Exit', hold: 'Hold',
+      noOpen: 'No open signal', noHist: 'No signal history yet', more: 'Show more', collapse: 'Collapse', loading: 'Loading…', retry: 'Could not load candles, retrying in 3 s…',
+      state: 'State', uptrend: 'UPTREND', downtrend: 'DOWNTREND', sideways: 'SIDEWAYS', neutralS: 'NEUTRAL',
+      foot: '<b>Note:</b> signals are computed <b>automatically</b> from price action, may be wrong and are <b>not investment advice</b>.',
+      riskT: 'How to read these signals', riskBody: '<p>The signals on this page come from BackComTrader\'s own engine on 1H candles: when a close breaks the high/low of the previous 24 candles the system flips to LONG/SHORT; the initial stop sits 2×ATR(14) from entry and trails the best close (3×ATR). Every new signal closes the previous one.</p><ul><li>Prefer trades in the direction of most timeframes (1H, 4H, 1D).</li><li>Check fundamentals and market structure (GEX, liquidations, order book) before entering.</li><li>Size by context: trade smaller in sideways markets.</li><li>Put the stop beyond the nearest opposite swing and take profit at structure.</li></ul><h4>Disclaimer</h4><p>This is a reference tool. Past results do not guarantee future results. BackComTrader is not responsible for your trading decisions.</p>',
+      close: 'Close', bTitle: 'Signals — multi-asset', bSub: 'LONG/SHORT state, multi-timeframe trend and open PnL for every asset, refreshed every 15 minutes.',
+      bAlerts: 'Alerts', bTape: 'Big Tape', bRadar: 'Perp radar', bStruct: 'Market Structure', bRisk: '⚠ Automated signals that may be wrong — read the note first', search: 'Search symbol, name…',
+      secCoin: 'Crypto perps · VN futures · commodities · indices', secVn: 'Liquid VN stocks (D1/W1)', secSpot: 'Binance spot coins (D1/W1)', secUs: 'US S&P 500 + ETFs (D1/W1)', secSoon: 'Vietnamese exchanges',
+      soon: 'Coming soon.', pending: 'Needs the BackComTrader market-data server (not enabled yet).', sym: 'Symbol', unreal: 'Open PnL', prevR: 'Prev. trade R', prevLongR: 'Prev. long R', label: 'Multi-TF',
+      showMore: 'Show {n} more ↓', showLess: 'Collapse ↑', star: 'Watch', d1w1Up: 'Both timeframes up', d1w1Dn: 'Both timeframes down', d1w1Side: 'Both timeframes sideways', d1w1Mix: 'Not aligned yet', calc: 'computing…',
+      tabPerp: 'Perp', tabFut: 'Futures', tabSpot: 'Spot', tabVn: 'VN stocks', tabUs: 'US stocks', noMatch: 'No matching symbol', allAdded: 'Everything is already added', pickSearch: 'Search symbol…', remove: 'Remove', fut: 'VN futures data needs the server (not enabled yet).',
+    },
+  };
+
+  // ---------- universe ----------
+  const HLs = (coin, name) => ({ id: 'HL:' + coin, name, cat: 'crypto', provider: 'hyperliquid', ref: coin });
+  const PERPS = [
+    { slug: 'btc', label: 'BTC', name: 'Bitcoin', sym: HLs('BTC', 'Bitcoin perp'), chart: 'BTCUSDT', base: 'BTC', hl: 'BTC', opt: 'BTC', crypto: true },
+    { slug: 'gold', label: 'GOLD', name: { vi: 'Vàng', en: 'Gold' }, sym: 'XAUUSD', chart: 'XAUUSD', hl: 'xyz:GOLD', tradfi: true },
+    { slug: 'wti', label: 'WTI', name: { vi: 'Dầu WTI', en: 'WTI crude' }, sym: 'WTI', chart: 'WTI', hl: 'xyz:CL', tradfi: true },
+    { slug: 'vn30f1m', label: 'VN30F1M', name: { vi: 'HĐTL VN30 tháng gần', en: 'VN30 front-month futures' }, server: true, cat: 'fut' },
+    { slug: 'sp500', label: 'SP500', name: 'S&P 500', sym: 'US500', chart: 'US500', hl: 'xyz:SP500', tradfi: true },
+    { slug: 'eth', label: 'ETH', name: 'Ethereum', sym: HLs('ETH', 'Ethereum perp'), chart: 'ETHUSDT', base: 'ETH', hl: 'ETH', opt: 'ETH', crypto: true },
+    { slug: 'sol', label: 'SOL', name: 'Solana', sym: HLs('SOL', 'Solana perp'), chart: 'SOLUSDT', base: 'SOL', hl: 'SOL', opt: 'SOL', crypto: true },
+    { slug: 'hype', label: 'HYPE', name: 'Hyperliquid', sym: HLs('HYPE', 'Hyperliquid perp'), chart: 'xyz:HYPE', base: 'HYPE', hl: 'HYPE', crypto: true },
+    { slug: 'silver', label: 'SILVER', name: { vi: 'Bạc', en: 'Silver' }, sym: 'XAGUSD', chart: 'XAGUSD', hl: 'xyz:SILVER', tradfi: true },
+    { slug: 'us100', label: 'US100', name: 'Nasdaq-100', sym: 'NAS100', chart: 'NAS100', hl: 'xyz:XYZ100', tradfi: true },
+    { slug: 'jp225', label: 'JP225', name: 'Nikkei 225', sym: 'JP225', chart: 'JP225', hl: 'xyz:JP225', tradfi: true },
+  ];
+  PERPS.forEach((p) => { p.cat = p.cat || 'perp'; if (p.slug === 'hype') p.chart = 'HYPEUSDT'; });
+  const BY_SLUG = Object.fromEntries(PERPS.map((p) => [p.slug, p]));
+  function spotAsset(slug) {
+    const base = slug.slice(2).toUpperCase(); const ref = base + 'USDT';
+    return { slug, label: base, name: base + ' / USDT', cat: 'spot', sym: { id: ref, name: base + ' / Tether', cat: 'crypto', provider: 'binance', ref }, chart: ref, base, venues: ['binance_spot'], spot: true };
+  }
+  function assetOf(slug) { slug = String(slug || '').toLowerCase(); if (BY_SLUG[slug]) return BY_SLUG[slug]; if (/^s:[a-z0-9]{1,15}$/.test(slug)) return spotAsset(slug); return null; }
+  const spotUniverse = () => { const D = window.BCChartData; return D ? D.SYMBOLS.filter((s) => s.provider === 'binance' && /USDT$/.test(s.id) && s.cat === 'crypto').map((s) => 's:' + s.id.replace(/USDT$/, '').toLowerCase()) : []; };
+  function universe() { return { perp: PERPS.filter((p) => p.cat === 'perp').map((p) => p.slug), fut: ['vn30f1m'], spot: spotUniverse(), vn: [], us: [] }; }
+  const known = (s) => !!assetOf(s);
+
+  // ---------- data: per-asset signal state (shared cache; refreshed at each 15-min boundary) ----------
+  const STATE = {}; // slug -> { at, p: Promise<{bars1h,bars4h,bars1d,st}> }
+  function loadAsset(a, force) {
+    const hit = STATE[a.slug];
+    if (hit && !force && Date.now() - hit.at < 14 * 60000) return hit.p;
+    const D = window.BCChartData;
+    const p = (async () => {
+      if (a.server) throw Object.assign(new Error('server'), { server: true });
+      const [b1h, b1d] = await Promise.all([D.getBars(a.sym, '1h', { limit: 1500 }), D.getBars(a.sym, '1d', { limit: 400 })]);
+      const b4h = D.aggregate(b1h, 14400);
+      const closed = b1h.slice(0, -1);
+      const st = C.engine(closed);
+      st.rh = C.regimeCode(b1h); st.rf = C.regimeCode(b4h); st.rd = C.regimeCode(b1d);
+      st.c = C.confluence([st.rh, st.rf, st.rd]); st.p = b1h.length ? b1h[b1h.length - 1].close : null;
+      const dc = b1d.map((b) => b.close); st.sp = { 7: dc.slice(-7), 30: dc.slice(-30), 365: C.downsample(dc.slice(-365), 52) };
+      st.prevClose = b1d.length > 1 ? b1d[b1d.length - 2].close : null;
+      return { bars1h: b1h, bars4h: b4h, bars1d: b1d, st };
+    })();
+    STATE[a.slug] = { at: Date.now(), p };
+    p.catch(() => { if (STATE[a.slug] && STATE[a.slug].p === p) delete STATE[a.slug]; });
+    return p;
+  }
+  // spot rows on the board: D1/W1 from Binance daily/weekly klines (long-only display)
+  const SPOT_STATE = {};
+  function loadSpotRow(base) {
+    if (SPOT_STATE[base] && Date.now() - SPOT_STATE[base].at < 30 * 60000) return SPOT_STATE[base].p;
+    const p = (async () => {
+      const [d1, w1] = await Promise.all([M.binanceKlines(base + 'USDT', '1d', 400), M.binanceKlines(base + 'USDT', '1w', 200)]);
+      const st = C.engine(d1.slice(0, -1), { look: 20 }); st.rd = C.regimeCode(d1); st.rw = C.regimeCode(w1); st.p = d1.length ? d1[d1.length - 1].close : null;
+      const dc = d1.map((b) => b.close); st.sp = { 7: dc.slice(-7), 30: dc.slice(-30), 365: C.downsample(dc.slice(-365), 52) };
+      return st;
+    })();
+    SPOT_STATE[base] = { at: Date.now(), p }; p.catch(() => delete SPOT_STATE[base]);
+    return p;
+  }
+  // own rule-based macro regime (public inputs, hour cache)
+  let MACRO = null;
+  function loadMacro() {
+    const hour = Math.floor(Date.now() / 3600000);
+    if (MACRO && MACRO.hour === hour) return MACRO.p;
+    const D = window.BCChartData;
+    const code = (id) => D.getBars(id, '1d', { limit: 300 }).then((b) => C.regimeCode(b)).catch(() => 0);
+    const p = Promise.all([code('US500'), code('BTCUSDT'), code('XAUUSD'), code('EURUSD'), M.fng().catch(() => null)]).then(([spx, btc, gold, eur, f]) => {
+      const v = (c, sign) => (c === 1 ? sign : c === -1 ? -sign : 0);
+      const votes = [v(spx, 1), v(btc, 1), v(gold, -1), v(eur, 1), f ? (f.value >= 55 ? 1 : f.value <= 45 ? -1 : 0) : 0];
+      return C.macroRegime(votes);
+    });
+    MACRO = { hour, p }; p.catch(() => { MACRO = null; });
+    return p;
+  }
+
+  // ---------- module state ----------
+  let ctx = null, root = null, T = L.vi, view = null, timers = [], offs = [], mountOffs = [], chart = null, ro = null, runGen = 0;
+  const nameOf = (a) => (typeof a.name === 'object' ? a.name[ctx.lang] || a.name.en : a.name);
+  const cssv = (n) => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+  const later = (fn, ms) => { const t = setTimeout(fn, ms); timers.push(t); return t; };
+  const keyOn = (fn) => (ctx && ctx.onKey ? ctx.onKey(fn) : (document.addEventListener('keydown', fn), () => document.removeEventListener('keydown', fn)));
+  const every = (fn, ms) => { const t = setInterval(() => { if (!document.hidden) fn(); }, ms); timers.push(t); return t; };
+  function clearAll() { timers.forEach((t) => { clearTimeout(t); clearInterval(t); }); timers = []; offs.forEach((f) => { try { f(); } catch (e) { /* noop */ } }); offs = []; if (ro) { ro.disconnect(); ro = null; } if (chart) { try { chart.remove(); } catch (e) { /* noop */ } chart = null; } series = vol = markers = null; runGen++; }
+  const ICON = {
+    back: '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    warn: '<svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M12 3l10 18H2L12 3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 10v5M12 18v.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>',
+    fund: '<svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>',
+    chart: '<svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8M15 7h6v6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    list: '<svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>',
+    search: '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>',
+    bell: '<svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M6 16V11a6 6 0 0112 0v5l2 2H4l2-2zM10 20a2 2 0 004 0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>',
+    tape: '<svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><circle cx="7" cy="14" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="16" cy="9" r="5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>',
+    radar: '<svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 12l6-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>',
+    layers: '<svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5 9-5zM3 13l9 5 9-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>',
+  };
+
+  // ---------- watchlist (ctx.store "watchlist" = {order:[slug…]}; ?wl= JSON array wins) ----------
+  function wlLoad() {
+    const raw = ctx.param('wl');
+    if (raw) { const a = C.wlParse(raw, known); if (a) { ctx.store.set('watchlist', { order: a }); return a; } }
+    const s = ctx.store.get('watchlist', null); return s && Array.isArray(s.order) ? s.order.filter(known) : [];
+  }
+  function wlSave(order) { ctx.store.set('watchlist', { order }); }
+
+  // ================================================================== mount / routing
+  function mount(el, c) {
+    ctx = c; root = el; T = L[c.lang] || L.vi; root.classList.add('sig-host');
+    const v = ctx.param('sig') || ctx.store.get('last', 'btc');
+    route(v === 'all' ? 'all' : (assetOf(v) ? v : 'btc'));
+    const onPop = () => { const nv = ctx.param('sig'); if (nv && nv !== view) route(nv === 'all' ? 'all' : assetOf(nv) ? nv : 'btc'); };
+    window.addEventListener('popstate', onPop); mountOffs.push(() => window.removeEventListener('popstate', onPop));
+    if (ctx.onTheme) mountOffs.push(ctx.onTheme(() => { if (chart) applyChartTheme(); redrawLiq(); }));
+  }
+  function unmount() { clearAll(); closeOverlays(); mountOffs.forEach((f) => { try { f(); } catch (e) { /* noop */ } }); mountOffs = []; if (root) { root.innerHTML = ''; root.classList.remove('sig-host'); } view = null; }
+  function route(v) {
+    clearAll(); closeOverlays(); view = v; ctx.setParam('sig', v);
+    if (v === 'all') renderBoard(); else { ctx.store.set('last', v); renderAsset(assetOf(v)); }
+  }
+  function closeOverlays() { document.querySelectorAll('.sig-picker, .sig-modal').forEach((n) => n.remove()); }
+
+  // ================================================================== asset page
+  let A = null, data = null, live = { px: null, prev: null, lastTick: 0, dir: 0 }, series = null, vol = null, markers = null, whale = { list: [], thr: 4, sock: null }, liqData = null;
+  function renderAsset(a) {
+    A = a; data = null; live = { px: null, prev: null, lastTick: 0, dir: 0 }; whale = { list: [], thr: ctx.store.get('whale-thr', 4), sock: null }; liqData = null;
+    const sb = C.clamp(+ctx.store.get('layout-sidebar-w', C.LAYOUT.sidebar[2]) || 320, C.LAYOUT.sidebar[0], C.LAYOUT.sidebar[1]);
+    const ph = C.clamp(+ctx.store.get('panel-h-px', C.LAYOUT.panel[2]) || 140, C.LAYOUT.panel[0], C.LAYOUT.panel[1]);
+    root.innerHTML = `<div class="sig-root sig-asset" style="--sig-sb:${sb}px;--sig-ph:${ph}px">
+  <header class="sig-head">
+    <div class="sig-head-l">
+      <button type="button" class="sig-back" data-act="board" title="${esc(T.back)}" aria-label="${esc(T.back)}">${ICON.back}</button>
+      <h2 class="sig-sym">${esc(a.label)}</h2>
+      <span class="sig-live"><i class="sig-dot" aria-hidden="true"></i><b class="sig-px" data-k="px">—</b></span>
+      <span class="sig-chg is-flat" data-k="chg">—</span>
+      <button type="button" class="sig-note" data-act="risk">${ICON.warn}<span>${esc(T.note)}</span></button>
+    </div>
+    <div class="sig-head-r">
+      <button type="button" class="sig-out" data-act="fund" title="${esc(T.fund)}">${ICON.fund}<span>${esc(T.fund)}</span></button>
+      <button type="button" class="sig-pri" data-act="chart" title="${esc(T.chart)}">${ICON.chart}<span>${esc(T.chart)}</span></button>
+    </div>
+  </header>
+  <div class="sig-wl" data-k="wl"></div>
+  <div class="sig-grid">
+    <div class="sig-charts">
+      <div class="sig-chart" data-k="chart"></div>
+      <div class="sig-chip" data-k="chip">${esc(nameOf(a))} 1H · ${esc(T.state)}: <b class="is-neutral">…</b></div>
+      <div class="sig-cd" data-k="cd" hidden></div>
+      <div class="sig-msg" data-k="msg">${esc(T.loading)}</div>
+    </div>
+    <div class="sig-rx" data-rs="x" role="separator" aria-orientation="vertical"></div>
+    <aside class="sig-side" data-k="side">${sidebarHtml()}</aside>
+    <div class="sig-ry" data-rs="y" role="separator" aria-orientation="horizontal"></div>
+    <section class="sig-panel" data-k="panel">
+      <div class="sig-tabs" role="tablist">
+        <button type="button" class="sig-tab is-on" role="tab" aria-selected="true" data-pane="pos">▮ ${esc(T.openTab)} <i data-k="nOpen"></i></button>
+        <button type="button" class="sig-tab" role="tab" aria-selected="false" data-pane="hist">▤ ${esc(T.histTab)} <i data-k="nHist"></i></button>
+      </div>
+      <div class="sig-pbody"><div class="sig-pane" data-pane-b="pos"></div><div class="sig-pane" data-pane-b="hist" hidden></div></div>
+    </section>
+  </div>
+  <footer class="sig-foot">${T.foot}</footer>
+</div>`;
+    bindAsset(); renderWl(); buildChart(); boot(); startCards();
+  }
+  const q = (k) => root.querySelector(`[data-k="${k}"]`);
+  function sidebarHtml() {
+    const opts = C.WHALE_STEPS.map((_, i) => i).length - 1;
+    return `<section class="sig-sec" data-sec="mtf"><h3>${esc(T.mtf)}</h3>
+      <div class="sig-mtf is-neutral" data-k="mtf"><div class="sig-mtf-l"><i>●</i> <span data-k="mtfL">${esc(T.loading)}</span></div><div class="sig-mtf-d" data-k="mtfD"></div><div class="sig-chips" data-k="chips"></div>
+      <svg class="sig-gauge" viewBox="0 0 200 112" aria-hidden="true">${[0, 1, 2, 3, 4].map((z) => { const a0 = Math.PI * (1 - z / 5), a1 = Math.PI * (1 - (z + 1) / 5); const p = (a) => `${(100 + 80 * Math.cos(a)).toFixed(2)},${(100 - 80 * Math.sin(a)).toFixed(2)}`; return `<path class="sig-arc z${z}" d="M${p(a0)} A80 80 0 0 1 ${p(a1)}"/>`; }).join('')}<g class="sig-needle" data-k="needle" transform="rotate(0 100 100)"><path d="M97 100 L100 30 L103 100 Z"/><circle cx="100" cy="100" r="6"/></g><text x="22" y="111">${esc(T.strongDown)}</text><text x="178" y="111" text-anchor="end">${esc(T.strongUp)}</text></svg></div></section>
+    <section class="sig-sec" data-sec="whale"><h3>${esc(T.taker)} <i class="sig-cnt" data-k="wcnt">—</i></h3>
+      <label class="sig-thr"><span data-k="wthr">≥ ${C.whaleLabel(whale.thr)}</span><input type="range" min="0" max="${opts}" step="1" value="${whale.thr}" data-k="wrange" aria-label="${esc(T.taker)}"></label>
+      <div class="sig-wrows" data-k="wrows"><p class="sig-empty">${esc(T.noTrades)}</p></div><p class="sig-meta">${esc(T.since)}</p>
+      <button type="button" class="sig-link" data-act="tape">${esc(T.bigTape)}</button></section>
+    <section class="sig-sec" data-sec="macro"><h3>${esc(T.macro)} <i class="sig-badge is-flat" data-k="macro">—</i></h3><button type="button" class="sig-link" data-act="macro">${esc(T.macroLink)}</button></section>
+    <section class="sig-sec" data-sec="liq"><h3>${esc(T.liq)} <i class="sig-ratio" data-k="liqR"></i></h3><p class="sig-sum" data-k="liqS">${esc(T.loading)}</p>
+      <canvas class="sig-liqc" data-k="liqC" height="95"></canvas><p class="sig-legend"><span class="is-down">▮ ${esc(T.liqLong)}</span><span class="is-up">▮ ${esc(T.liqShort)}</span></p></section>
+    <section class="sig-sec" data-sec="pos"><h3>${esc(T.pos)} <i class="sig-tbadge is-flat" data-k="posB">—</i></h3><div class="sig-kv" data-k="posKv"></div><button type="button" class="sig-link" data-act="pos">${esc(T.posLink)}</button></section>
+    <section class="sig-sec" data-sec="opt"><h3>${esc(T.opt)} <i class="sig-tbadge is-flat" data-k="optB">—</i></h3><div class="sig-kv" data-k="optKv"></div><button type="button" class="sig-link" data-act="opt">${esc(T.optLink)}</button></section>
+    <section class="sig-sec" data-sec="news"><h3>${esc(T.news)}</h3><div class="sig-news" data-k="news"><p class="sig-empty">${esc(T.newsNone)}</p></div><button type="button" class="sig-link" data-act="news">${esc(T.newsMore)}</button></section>`;
+  }
+  function bindAsset() {
+    root.addEventListener('click', onAssetClick);
+    q('wrange').addEventListener('input', (e) => { whale.thr = +e.target.value; ctx.store.set('whale-thr', whale.thr); q('wthr').textContent = '≥ ' + C.whaleLabel(whale.thr); renderWhale(); });
+    root.querySelectorAll('[data-rs]').forEach((h) => h.addEventListener('mousedown', startResize));
+  }
+  function onAssetClick(e) {
+    const b = e.target.closest('[data-act],[data-pane],[data-wl],[data-wlx],.sig-more-h');
+    if (!b || !root.contains(b)) return;
+    if (b.dataset.pane) return switchTab(b.dataset.pane);
+    if (b.classList.contains('sig-more-h')) return toggleHist();
+    if (b.dataset.wlx != null) return wlRemoveTap(e, b.dataset.wlx);
+    if (b.dataset.wl) { e.preventDefault(); return route(b.dataset.wl); }
+    const act = b.dataset.act; const a = A;
+    if (act === 'board') route('all');
+    else if (act === 'risk') riskModal();
+    else if (act === 'chart') ctx.openChart(a.chart || (a.sym && a.sym.id), '1h');
+    else if (act === 'fund') ctx.go('analysis', { sym: a.label });
+    else if (act === 'tape') ctx.go('structure', { ms: msSym(a), mlayers: '["tape"]' });
+    else if (act === 'pos' || act === 'opt') ctx.go('structure', { ms: msSym(a) });
+    else if (act === 'macro') ctx.go('analysis', { view: 'macro' });
+    else if (act === 'news') ctx.go('news', { q: a.label });
+    else if (act === 'wladd') { const o = wlLoad(); if (!o.includes(a.slug)) { o.push(a.slug); wlSave(o); renderWl(); } }
+    else if (act === 'wlpick') openPicker(b, false);
+    else if (act === 'wlmgr') openPicker(b, true);
+  }
+  const MS_MAP = { btc: 'BTC', eth: 'ETH', sol: 'SOL', sp500: 'SPY', us100: 'QQQ', gold: 'GLD', silver: 'SLV', wti: 'USO' };
+  const msSym = (a) => MS_MAP[a.slug] || 'BTC';
+
+  // ---------- watchlist strip + picker ----------
+  let armed = null;
+  function renderWl() {
+    const box = q('wl'); if (!box) return; const order = wlLoad(); const has = order.includes(A.slug);
+    box.innerHTML = `<button type="button" class="sig-wl-mgr" data-act="wlmgr" title="${esc(T.manage)}" aria-label="${esc(T.manage)}">${ICON.list}</button>
+      ${has ? '' : `<button type="button" class="sig-wl-add" data-act="wladd">+ ${esc(T.add)} ${esc(A.label)}</button>`}
+      <button type="button" class="sig-wl-plus" data-act="wlpick" title="${esc(T.addSym)}" aria-label="${esc(T.addSym)}">+</button>
+      <div class="sig-pills">${order.map((s) => { const x = assetOf(s); return `<a href="#" class="sig-pill${s === A.slug ? ' is-on' : ''}" draggable="true" data-wl="${esc(s)}">${esc(x.label)}<i class="sig-pill-x${armed && armed.s === s ? ' is-armed' : ''}" data-wlx="${esc(s)}" aria-label="${esc(T.remove)}">×</i></a>`; }).join('')}</div>`;
+    const pills = box.querySelector('.sig-pills'); let drag = null;
+    pills.addEventListener('dragstart', (e) => { const p = e.target.closest('.sig-pill'); if (p) { drag = p.dataset.wl; e.dataTransfer.effectAllowed = 'move'; } });
+    pills.addEventListener('dragover', (e) => { if (drag) e.preventDefault(); });
+    pills.addEventListener('drop', (e) => { e.preventDefault(); const p = e.target.closest('.sig-pill'); if (!drag || !p || p.dataset.wl === drag) return; const o = wlLoad().filter((s) => s !== drag); o.splice(o.indexOf(p.dataset.wl), 0, drag); wlSave(o); drag = null; renderWl(); });
+  }
+  // mobile two-tap remove: the first tap arms (session storage, 5 s TTL) and lets the pill navigate; the second removes
+  function wlRemoveTap(e, s) {
+    e.preventDefault(); e.stopPropagation();
+    const st = SS.get('bc_hub_signal_rmArmed', null);
+    if (st && st.s === s && Date.now() - st.at < 5000) { SS.set('bc_hub_signal_rmArmed', null); armed = null; wlSave(wlLoad().filter((x) => x !== s)); renderWl(); return; }
+    if (!ctx.isMobile()) { wlSave(wlLoad().filter((x) => x !== s)); renderWl(); return; }
+    armed = { s, at: Date.now() }; SS.set('bc_hub_signal_rmArmed', armed); renderWl();
+    later(() => { armed = null; renderWl(); }, 2500);
+    if (s !== A.slug) route(s);
+  }
+  function openPicker(anchor, manage) { let offKey = null;
+    closeOverlays(); const D = window.BCChartData; if (D && D.loadUniverse) D.loadUniverse();
+    const pk = document.createElement('div'); pk.className = 'sig-picker'; pk.setAttribute('role', 'dialog'); document.body.appendChild(pk);
+    if (ctx.theme && ctx.theme() === 'light') pk.classList.add('is-light');
+    let cat = A.cat === 'spot' ? 'spot' : A.cat === 'fut' ? 'fut' : 'perp', qy = '';
+    const TABS = [['perp', T.tabPerp], ['fut', T.tabFut], ['spot', T.tabSpot], ['vn', T.tabVn], ['us', T.tabUs]];
+    function paint() {
+      const order = wlLoad(), U = universe(), cnt = C.wlCounts(U, order), set = new Set(order);
+      const tabs = TABS.filter(([k]) => cnt[k] > 0); if (!tabs.find(([k]) => k === cat) && tabs.length) cat = tabs[0][0];
+      let cands = qy ? Object.values(U).flat().filter((s) => !set.has(s) && (s.includes(qy) || assetOf(s).label.toLowerCase().includes(qy))) : (U[cat] || []).filter((s) => !set.has(s));
+      cands = cands.slice(0, 200);
+      pk.innerHTML = `${manage ? `<div class="sig-pk-list">${order.map((s, i) => `<div class="sig-pk-row" data-i="${i}"><span class="sig-pk-h" aria-hidden="true">⠿</span><a href="#" data-go="${esc(s)}">${esc(assetOf(s).label)}</a><button type="button" data-rm="${esc(s)}" aria-label="${esc(T.remove)}">×</button></div>`).join('')}</div>` : ''}
+        <label class="sig-pk-search">${ICON.search}<input type="search" value="${esc(qy)}" placeholder="${esc(T.pickSearch)}" aria-label="${esc(T.pickSearch)}"></label>
+        ${qy ? '' : `<div class="sig-pk-tabs">${tabs.map(([k, l]) => `<button type="button" class="${k === cat ? 'is-on' : ''}" data-cat="${k}">${esc(l)} (${cnt[k]})</button>`).join('')}</div>`}
+        <div class="sig-pk-cands">${cands.length ? cands.map((s) => `<button type="button" data-add="${esc(s)}"><b>${esc(assetOf(s).label)}</b><span>${esc(nameOf(assetOf(s)))}</span></button>`).join('') : `<p class="sig-empty">${esc(qy ? T.noMatch : T.allAdded)}</p>`}</div>`;
+      const inp = pk.querySelector('input'); inp.addEventListener('input', () => { qy = inp.value.trim().toLowerCase(); paint(); const i2 = pk.querySelector('input'); i2.focus(); i2.setSelectionRange(i2.value.length, i2.value.length); });
+      inp.addEventListener('keydown', (e) => { if (e.key === 'Enter') { const f = pk.querySelector('[data-add]'); if (f) f.click(); } });
+      place();
+    }
+    function place() {
+      const r = anchor.getBoundingClientRect(), W = Math.min(440, innerWidth - 16), H = Math.min(420, Math.max(r.top, innerHeight - r.bottom) - 14);
+      pk.style.width = W + 'px'; pk.style.maxHeight = H + 'px';
+      const left = Math.max(8, Math.min(innerWidth - W - 8, r.left)); const up = innerHeight - r.bottom < 300 && r.top > innerHeight - r.bottom;
+      pk.style.left = left + 'px'; pk.style.top = up ? Math.max(8, r.top - 6 - Math.min(H, pk.scrollHeight)) + 'px' : (r.bottom + 6) + 'px';
+    }
+    pk.addEventListener('click', (e) => {
+      const t = e.target.closest('button,a'); if (!t) return; e.preventDefault();
+      if (t.dataset.cat) { cat = t.dataset.cat; paint(); }
+      else if (t.dataset.add) { const o = wlLoad(); o.push(t.dataset.add); wlSave(o); close(); route(t.dataset.add); }
+      else if (t.dataset.rm) { wlSave(wlLoad().filter((s) => s !== t.dataset.rm)); paint(); renderWl(); }
+      else if (t.dataset.go) { close(); route(t.dataset.go); }
+    });
+    // pointer drag reorder in the manager list
+    pk.addEventListener('pointerdown', (e) => {
+      const h = e.target.closest('.sig-pk-h'); if (!h) return; e.preventDefault(); const row = h.parentElement; const from = +row.dataset.i;
+      const move = (ev) => { const over = document.elementFromPoint(ev.clientX, ev.clientY); const r2 = over && over.closest('.sig-pk-row'); pk.querySelectorAll('.sig-pk-row').forEach((x) => x.classList.toggle('is-over', x === r2)); };
+      const up = (ev) => { removeEventListener('pointermove', move); removeEventListener('pointerup', up); const over = document.elementFromPoint(ev.clientX, ev.clientY); const r2 = over && over.closest('.sig-pk-row'); if (r2) { const o = wlLoad(); const [m] = o.splice(from, 1); o.splice(+r2.dataset.i, 0, m); wlSave(o); paint(); renderWl(); } };
+      addEventListener('pointermove', move); addEventListener('pointerup', up);
+    });
+    const outside = (e) => { if (!pk.contains(e.target) && !anchor.contains(e.target)) close(); };
+    const key = (e) => { if (e.key === 'Escape') { close(); anchor.focus(); } };
+    const re = () => place();
+    function close() { pk.remove(); document.removeEventListener('pointerdown', outside, true); (offKey && offKey()); removeEventListener('resize', re); removeEventListener('scroll', re, true); }
+    document.addEventListener('pointerdown', outside, true); offKey = keyOn(key); addEventListener('resize', re); addEventListener('scroll', re, true);
+    offs.push(close); paint(); const i0 = pk.querySelector('input'); if (i0 && !ctx.isMobile()) i0.focus();
+  }
+
+  // ---------- 1H chart ----------
+  function themeColors() { return { bg: cssv('--color-surface-1') || '#141416', text: cssv('--color-ink-dim') || '#8e8e93', grid: cssv('--color-hairline') || '#26262b', up: cssv('--color-up') || '#33d17a', down: cssv('--color-down') || '#ff5f57', accent: cssv('--color-accent') || '#ffc72c' }; }
+  const rgba = (hex, a) => { const m = /^#?([0-9a-f]{6})/i.exec(hex || ''); if (!m) return hex; const n = parseInt(m[1], 16); return `rgba(${n >> 16},${(n >> 8) & 255},${n & 255},${a})`; };
+  const localDate = (t) => new Date(t * 1000);
+  function buildChart() {
+    const LWC = window.LightweightCharts; const box = q('chart'); if (!LWC || !box) return;
+    const P = (n) => String(n).padStart(2, '0');
+    chart = LWC.createChart(box, {
+      autoSize: true, layout: { attributionLogo: true, fontFamily: 'Inter, "Be Vietnam Pro", system-ui, sans-serif', fontSize: 11 },
+      crosshair: { mode: LWC.CrosshairMode.Normal }, rightPriceScale: { scaleMargins: { top: 0.05, bottom: 0.25 } },
+      timeScale: { timeVisible: true, secondsVisible: false, rightOffset: 6, tickMarkFormatter: (t, type) => { const d = localDate(t); return type <= 2 ? `${P(d.getDate())}/${P(d.getMonth() + 1)}` : `${P(d.getHours())}:${P(d.getMinutes())}`; } },
+      localization: { timeFormatter: (t) => { const d = localDate(t); return `${P(d.getDate())}/${P(d.getMonth() + 1)} ${P(d.getHours())}:${P(d.getMinutes())}`; }, priceFormatter: (p) => C.fmtNum(p, p >= 1000 ? 2 : p >= 1 ? 3 : 6) },
+      handleScroll: { vertTouchDrag: false }, handleScale: { axisPressedMouseMove: { price: !ctx.isMobile(), time: true } },
+    });
+    series = chart.addSeries(LWC.CandlestickSeries, { borderVisible: false, priceLineVisible: true, lastValueVisible: true });
+    vol = chart.addSeries(LWC.HistogramSeries, { priceScaleId: 'vol', priceFormat: { type: 'volume' }, lastValueVisible: false, priceLineVisible: false });
+    chart.priceScale('vol').applyOptions({ scaleMargins: { top: 0.8, bottom: 0 } });
+    markers = LWC.createSeriesMarkers ? LWC.createSeriesMarkers(series, []) : null;
+    applyChartTheme();
+    chart.subscribeCrosshairMove((p) => { const cd = q('cd'); if (!cd) return; const y = p && p.point ? p.point.y : null; const cy = parseFloat(cd.style.top) || 0; cd.classList.toggle('is-faded', y != null && Math.abs(y - cy) < 24); });
+    ro = new ResizeObserver(() => positionCountdown()); ro.observe(box);
+  }
+  function applyChartTheme() {
+    if (!chart) return; const c = themeColors();
+    chart.applyOptions({ layout: { background: { type: 'solid', color: c.bg }, textColor: c.text }, grid: { vertLines: { color: rgba(c.grid, 0.6) }, horzLines: { color: rgba(c.grid, 0.6) } }, rightPriceScale: { borderColor: c.grid }, timeScale: { borderColor: c.grid } });
+    series.applyOptions({ upColor: c.up, downColor: c.down, wickUpColor: c.up, wickDownColor: c.down });
+    if (data) paintChartData();
+  }
+  function paintChartData() {
+    if (!chart || !series || !data) return; const c = themeColors(); const b = data.bars1h;
+    series.setData(b.map((x) => ({ time: x.time, open: x.open, high: x.high, low: x.low, close: x.close })));
+    vol.setData(b.map((x) => ({ time: x.time, value: x.volume, color: rgba(x.close >= x.open ? c.up : c.down, 0.5) })));
+    if (markers) {
+      const seen = new Set(), ms = [];
+      data.st.g.forEach((s) => { const t = Math.floor((s.t - 1) / 3600000) * 3600; const k = t + ':' + s.s; if (seen.has(k)) return; seen.add(k); ms.push({ time: t, position: s.s === 1 ? 'belowBar' : 'aboveBar', color: s.s === 1 ? c.up : c.down, shape: s.s === 1 ? 'arrowUp' : 'arrowDown', text: s.s === 1 ? 'Long' : 'Short' }); });
+      markers.setMarkers(ms.sort((x, y) => x.time - y.time));
+    }
+  }
+  function fitInitial() {
+    if (!chart || !data) return; const n = data.bars1h.length; let tries = 0;
+    const apply = () => { const box = q('chart'); if (!box) return; if ((box.clientWidth < 50 || box.clientHeight < 50) && tries++ < 40) return later(apply, 100); chart.timeScale().setVisibleLogicalRange({ from: Math.max(0, n - 120), to: n + 5 }); };
+    apply();
+  }
+
+  // ---------- boot + refresh ----------
+  let rendered = false;
+  async function boot(force) {
+    const a = A, g = runGen; const msg = q('msg');
+    if (a.server) { msg.textContent = T.fut; msg.hidden = false; paintMtf(null); paintPanel(); return; }
+    try {
+      const d = await loadAsset(a, force); if (A !== a || g !== runGen || !root.isConnected) return; // hidden / re-routed meanwhile: the chart is gone
+      data = d; rendered = true; msg.hidden = true;
+      if (live.px == null) live.px = d.st.p; live.prev = d.st.prevClose;
+      paintChartData(); if (!force) fitInitial(); paintHead(); paintMtf(d.st); paintPanel(); paintChip();
+      if (!force) subscribeLive();
+    } catch (e) {
+      if (A !== a || g !== runGen) return;
+      if (!rendered) { msg.textContent = T.retry; msg.hidden = false; later(() => boot(true), 3000); }
+    }
+  }
+  function scheduleBoundary() { // next 15-minute boundary + 5 s, then every boundary
+    const now = Date.now(), next = Math.ceil((now + 1) / 900000) * 900000 + 5000;
+    later(() => { if (!document.hidden) boot(true); scheduleBoundary(); }, next - now);
+  }
+  function subscribeLive() {
+    const D = window.BCChartData; if (!D) return;
+    const off = D.subscribeBars(A.sym, '1h', (b) => {
+      if (!data || !series) return; const arr = data.bars1h, last = arr[arr.length - 1];
+      if (last && b.time < last.time) return;
+      if (last && b.time === last.time) arr[arr.length - 1] = b; else arr.push(b);
+      series.update({ time: b.time, open: b.open, high: b.high, low: b.low, close: b.close });
+      vol.update({ time: b.time, value: b.volume, color: rgba(b.close >= b.open ? themeColors().up : themeColors().down, 0.5) });
+      tick(b.close, b.close >= b.open ? 1 : -1);
+    });
+    offs.push(off);
+  }
+  function tick(px, dir) {
+    if (!(px > 0)) return; const prev = live.px; live.px = px; live.lastTick = Date.now(); live.dir = dir;
+    const el = q('px'); if (el && prev != null && px !== prev) { el.classList.remove('is-up', 'is-down'); void el.offsetWidth; el.classList.add(px > prev ? 'is-up' : 'is-down'); }
+    paintHead(); paintOpen(); positionCountdown();
+  }
+  function paintHead() {
+    const px = q('px'), chg = q('chg'); if (!px) return;
+    px.textContent = C.fmtUsdPrice(live.px);
+    const lp = C.livePct(live.px, live.prev); chg.textContent = lp.text; chg.className = 'sig-chg is-' + lp.cls;
+  }
+  function paintChip() {
+    const ch = q('chip'); if (!ch || !data) return; const k = C.REGIME_KEY[data.st.rh] || 'neutral';
+    ch.innerHTML = `${esc(nameOf(A))} 1H · ${esc(T.state)}: <b class="is-${k}">${esc(T[k === 'neutral' ? 'neutralS' : k])}</b>`;
+  }
+  function positionCountdown() {
+    const cd = q('cd'); if (!cd || !series || !chart || !data) return;
+    const fresh = Date.now() - live.lastTick < 60000;
+    const y = live.px != null ? series.priceToCoordinate(live.px) : null;
+    if (!fresh || y == null) { cd.hidden = true; return; }
+    const ps = chart.priceScale('right').width();
+    cd.hidden = false; cd.textContent = C.countdown(C.remainTo(C.TF_MS['1h'], Date.now()), '1h');
+    cd.style.top = (y + 18) + 'px'; cd.style.right = '0px'; cd.style.minWidth = Math.max(40, ps - 4) + 'px';
+    cd.classList.toggle('cd-dn', live.dir < 0);
+  }
+
+  // ---------- multi-TF card ----------
+  function paintMtf(st) {
+    const card = q('mtf'); if (!card) return;
+    if (!st) { card.className = 'sig-mtf is-neutral'; q('mtfL').textContent = '—'; q('mtfD').textContent = A.server ? T.fut : ''; q('chips').innerHTML = ''; q('needle').setAttribute('transform', 'rotate(0 100 100)'); root.querySelectorAll('.sig-arc').forEach((a) => a.classList.remove('is-on')); return; }
+    const codes = [st.rh, st.rf, st.rd], cf = C.confluence(codes), z = C.gaugeZone(codes);
+    const I = (window.BCHubSigI18n || chartI18n());
+    card.className = 'sig-mtf is-' + cf.k; q('mtfL').textContent = I['mtfL' + cf.rule] || cf.k; q('mtfD').textContent = I['mtfD' + cf.rule] || '';
+    q('chips').innerHTML = codes.map((c, i) => `<span class="sig-chipx is-${C.REGIME_KEY[c] || 'neutral'}">${['1H', '4H', '1D'][i]} ${C.glyph(c)}</span>`).join('');
+    q('needle').setAttribute('transform', C.needle(z)); root.querySelectorAll('.sig-arc').forEach((a, i) => a.classList.toggle('is-on', i === z));
+  }
+  // one label table with the chart tool's MTF card (AUTH-127): read from the chart page's i18n block
+  let I18N_CACHE = null;
+  function chartI18n() { if (I18N_CACHE) return I18N_CACHE; try { I18N_CACHE = JSON.parse(document.getElementById('ch-i18n').textContent); } catch (e) { I18N_CACHE = {}; } return I18N_CACHE; }
+
+  // ---------- trade panel ----------
+  let histOpen = false;
+  function switchTab(p) {
+    root.querySelectorAll('.sig-tab').forEach((t) => { const on = t.dataset.pane === p; t.classList.toggle('is-on', on); t.setAttribute('aria-selected', on); });
+    root.querySelectorAll('[data-pane-b]').forEach((b) => { b.hidden = b.dataset.paneB !== p; });
+  }
+  function paintPanel() { paintOpen(); paintHist(); }
+  function paintOpen() {
+    const box = root && root.querySelector('[data-pane-b="pos"]'); if (!box) return; const st = data && data.st;
+    const hasOpen = st && (st.n === 1 || st.n === 0) && st.ne != null;
+    q('nOpen').textContent = hasOpen ? '(1)' : '';
+    if (!hasOpen) { box.innerHTML = `<p class="sig-empty">${esc(T.noOpen)}</p>`; return; }
+    const g = st.g, mark = live.px != null ? live.px : st.p, pn = C.openPnl(st.n, st.ne, mark, g.length ? g[g.length - 1].x : null);
+    const cls = (v) => (v == null ? '' : v >= 0 ? 'is-up' : 'is-down');
+    box.innerHTML = `<table class="sig-tbl"><thead><tr><th>${esc(T.side)}</th><th class="r">${esc(T.entry)}</th><th class="r">${esc(T.price)}</th><th class="r">${esc(T.stop)}</th><th class="r">${esc(T.pnlPct)}</th><th class="r">${esc(T.pnlR)}</th><th>${esc(T.opened)}</th><th>${esc(T.hold)}</th></tr></thead>
+      <tbody><tr><td class="sig-side-${st.n === 1 ? 'long' : 'short'}">${st.n === 1 ? 'LONG' : 'SHORT'}</td><td class="r">${C.fmtUsdPrice(st.ne)}</td><td class="r" data-k="opx">${C.fmtUsdPrice(mark)}</td><td class="r">${C.fmtUsdPrice(st.ns)}</td><td class="r ${cls(pn.pct)}">${pn.pctText}</td><td class="r ${cls(pn.r)}">${pn.rText}</td><td>${esc(C.fmtLocal(st.nt))}</td><td>${C.duration(Date.now() - st.nt)}</td></tr></tbody></table>`;
+  }
+  function paintHist() {
+    const box = root && root.querySelector('[data-pane-b="hist"]'); if (!box) return; const h = data ? C.pairHistory(data.st.g) : [];
+    q('nHist').textContent = data ? '(' + h.length + ')' : '';
+    if (!h.length) { box.innerHTML = `<p class="sig-empty">${esc(T.noHist)}</p>`; return; }
+    const rows = histOpen ? h : h.slice(0, C.HIST_VISIBLE); const cls = (v) => (v == null ? '' : v >= 0 ? 'is-up' : 'is-down');
+    box.innerHTML = `<table class="sig-tbl"><thead><tr><th>${esc(T.side)}</th><th>${esc(T.opened)}</th><th>${esc(T.closed)}</th><th class="r">${esc(T.entry)}</th><th class="r">${esc(T.exit)}</th><th class="r">${esc(T.pnlPct)}</th><th class="r">${esc(T.pnlR)}</th><th>${esc(T.hold)}</th></tr></thead><tbody>${rows.map((r) => `<tr><td class="sig-side-${r.side === 1 ? 'long' : 'short'}">${r.side === 1 ? 'LONG' : 'SHORT'}</td><td>${esc(C.fmtLocal(r.t0))}</td><td>${esc(C.fmtLocal(r.t1))}</td><td class="r">${C.fmtUsdPrice(r.entry)}</td><td class="r">${C.fmtUsdPrice(r.exit)}</td><td class="r ${cls(r.pct)}">${C.signed(r.pct, 2, '%')}</td><td class="r ${cls(r.r)}">${r.r == null ? '—' : C.signed(r.r, 2, 'R')}</td><td>${C.duration(r.dur)}</td></tr>`).join('')}</tbody></table>
+      ${h.length > C.HIST_VISIBLE ? `<button type="button" class="sig-more-h">${histOpen ? esc(T.collapse) : esc(T.more) + ' (' + (h.length - C.HIST_VISIBLE) + ')'}</button>` : ''}`;
+  }
+  let phBefore = null;
+  function toggleHist() {
+    histOpen = !histOpen; paintHist(); const wrap = root.querySelector('.sig-asset');
+    if (ctx.isMobile()) return;
+    if (histOpen) { phBefore = parseFloat(getComputedStyle(wrap).getPropertyValue('--sig-ph')) || 140; const tbl = root.querySelector('[data-pane-b="hist"] table'); const want = (tbl ? tbl.offsetHeight : 0) + 36 + 44 + 4; wrap.style.setProperty('--sig-ph', Math.min(innerHeight * 0.6, Math.max(phBefore, want)) + 'px'); }
+    else if (phBefore != null) { wrap.style.setProperty('--sig-ph', phBefore + 'px'); phBefore = null; }
+  }
+
+  // ---------- resize handles (sidebar width, panel height), saved on mouse-up ----------
+  function startResize(e) {
+    if (ctx.isMobile()) return; e.preventDefault(); const h = e.currentTarget, kind = h.dataset.rs, wrap = root.querySelector('.sig-asset');
+    const sb0 = parseFloat(getComputedStyle(wrap).getPropertyValue('--sig-sb')) || 320, ph0 = parseFloat(getComputedStyle(wrap).getPropertyValue('--sig-ph')) || 140, x0 = e.clientX, y0 = e.clientY;
+    h.classList.add('is-drag'); document.body.style.cursor = kind === 'x' ? 'col-resize' : 'row-resize';
+    const move = (ev) => { const r = C.layoutAfterDrag(sb0, ev.clientX - x0, ph0, ev.clientY - y0); if (kind === 'x') wrap.style.setProperty('--sig-sb', r.w + 'px'); else wrap.style.setProperty('--sig-ph', r.ph + 'px'); };
+    const up = (ev) => { removeEventListener('mousemove', move); removeEventListener('mouseup', up); h.classList.remove('is-drag'); document.body.style.cursor = ''; const r = C.layoutAfterDrag(sb0, ev.clientX - x0, ph0, ev.clientY - y0); if (kind === 'x') ctx.store.set('layout-sidebar-w', r.w); else ctx.store.set('panel-h-px', r.ph); };
+    addEventListener('mousemove', move); addEventListener('mouseup', up);
+  }
+
+  // ---------- sidebar cards ----------
+  function startCards() {
+    const a = A;
+    every(() => { positionCountdown(); paintOpen(); }, 1000);
+    scheduleBoundary();
+    if (a.server) return;
+    // large taker trades: live public trade streams (since page open)
+    const venues = a.venues || (a.tradfi ? ['hl'] : ['binance_perp', 'binance_spot', 'bybit', 'okx', 'hl', 'coinbase_spot']);
+    const sock = M.trades({ base: a.base || a.label, hl: a.hl, venues }, (t) => { if (t.usd >= C.WHALE_STEPS[0]) { whale.list.push(t); if (whale.list.length > 600) whale.list.splice(0, whale.list.length - 600); whale.dirty = true; } });
+    offs.push(() => sock.close());
+    every(() => { if (whale.dirty) { whale.dirty = false; renderWhale(); } }, 1000);
+    loadMacro().then(paintMacro).catch(() => paintMacro(null));
+    const liq = () => { if (!a.crypto || !a.base) { liqData = null; q('liqS').textContent = T.liqNone; q('liqR').textContent = ''; redrawLiq(); return; } M.oiRows(a.base).then((rows) => { if (A !== a) return; const m = C.liqModel(rows); liqData = m; paintLiq(); }).catch(() => { if (A === a) { q('liqS').textContent = T.liqErr; } }); };
+    liq(); every(liq, 300000);
+    const pos = () => M.positioning(a.base || a.label, a.hl).then((p) => { if (A === a) paintPos(p); }).catch(() => {});
+    pos(); every(pos, 60000);
+    const opt = () => { if (!a.opt) return paintOpt(null); M.options(a.opt).then((o) => { if (A !== a) return; paintOpt(C.gexSnapshot(o.rows, o.spot, Date.now())); }).catch(() => paintOpt(null)); };
+    opt(); every(opt, 180000);
+    const news = () => paintNews(); news(); every(news, 600000);
+    let rz = 0; const onR = () => { clearTimeout(rz); rz = setTimeout(redrawLiq, 250); }; addEventListener('resize', onR); offs.push(() => removeEventListener('resize', onR));
+  }
+  function renderWhale() {
+    const thr = C.WHALE_STEPS[whale.thr]; const rows = whale.list.filter((t) => t.usd >= thr);
+    q('wcnt').textContent = rows.length ? rows.length + ' ' + T.orders : '—';
+    const last = rows.slice(-5).reverse(); const box = q('wrows');
+    box.innerHTML = last.length ? last.map((t) => `<div class="sig-wrow"><span class="sig-wt">${C.fmtHMS(t.ts)}</span><span class="sig-venue">${esc(C.venueLabel(t.venue))}</span><span class="${t.side === 'buy' ? 'is-up' : 'is-down'}">${t.side === 'buy' ? '▲' : '▼'}</span><b class="r ${t.side === 'buy' ? 'is-up' : 'is-down'}">${C.fmtUsdShort(t.usd)}</b></div>`).join('') : `<p class="sig-empty">${esc(T.noTrades)}</p>`;
+  }
+  function paintMacro(r) { const b = q('macro'); if (!b) return; const m = r ? C.macroBadge(r.state, r.confidence, ctx.lang) : { text: '—', cls: 'flat' }; b.textContent = m.text; b.className = 'sig-badge is-' + m.cls; }
+  function paintLiq() {
+    if (!liqData) return; const bins = C.rescaleBins(liqData.bins, liqData.price, live.px); const s = C.liqSummary(bins);
+    q('liqR').textContent = s.head; q('liqR').className = 'sig-ratio is-' + s.cls;
+    q('liqS').textContent = `${s.shortHeavy ? 'Short' : 'Long'} ${T.heavier} — Σshort ${C.fmtUsdShort(s.sumShort)} · Σlong ${C.fmtUsdShort(s.sumLong)}`;
+    redrawLiq();
+  }
+  function redrawLiq() {
+    const cv = root && q('liqC'); if (!cv) return; const dpr = window.devicePixelRatio || 1, W = cv.clientWidth || 280, H = 95;
+    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); const g = cv.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H);
+    if (!liqData || !liqData.bins.length) return;
+    const c = themeColors(), bins = C.rescaleBins(liqData.bins, liqData.price, live.px), price = live.px || liqData.price;
+    const lo = bins[0].p, hi = bins[bins.length - 1].p, X = (p) => ((p - lo) / ((hi - lo) || 1)) * (W - 8) + 4;
+    const maxBar = Math.max(...bins.map((b) => Math.max(b.long, b.short))) || 1, bw = Math.max(1, (W - 8) / bins.length * 0.8);
+    bins.forEach((b) => { const x = X(b.p); g.fillStyle = rgba(c.down, 0.55); g.fillRect(x - bw / 2, H - 14 - b.long / maxBar * H * 0.65, bw, b.long / maxBar * H * 0.65); g.fillStyle = rgba(c.up, 0.55); g.fillRect(x - bw / 2, H - 14 - b.short / maxBar * H * 0.65, bw, b.short / maxBar * H * 0.65); });
+    // cumulative lines: longs walking left from price, shorts walking right
+    const below = bins.filter((b) => b.p <= price).reverse(), above = bins.filter((b) => b.p > price);
+    const tl = below.reduce((s, b) => s + b.long, 0), ts = above.reduce((s, b) => s + b.short, 0), mx = Math.max(tl, ts) || 1;
+    const line = (arr, key, col) => { let acc = 0; g.strokeStyle = col; g.lineWidth = 1.5; g.beginPath(); g.moveTo(X(price), H - 14); arr.forEach((b) => { acc += b[key]; g.lineTo(X(b.p), H - 14 - acc / mx * (H - 14) * 0.95); }); g.stroke(); };
+    line(below, 'long', c.down); line(above, 'short', c.up);
+    g.setLineDash([3, 3]); g.strokeStyle = c.accent; g.beginPath(); g.moveTo(X(price), 0); g.lineTo(X(price), H - 12); g.stroke(); g.setLineDash([]);
+    g.fillStyle = c.text; g.font = '10px Inter, system-ui, sans-serif'; g.textBaseline = 'bottom';
+    g.textAlign = 'left'; g.fillText(C.liqPriceLabel(lo), 2, H); g.textAlign = 'right'; g.fillText(C.liqPriceLabel(hi), W - 2, H);
+    g.textAlign = 'center'; g.textBaseline = 'top'; g.fillText(C.liqPriceLabel(price), C.clamp(X(price), 22, W - 22), 1);
+  }
+  function paintPos(p) {
+    const kv = q('posKv'); if (!kv) return;
+    const side = (v) => { const s = C.ratioSide(v); return s ? T[s] : ''; };
+    const cls = (v, hiGood) => (v == null ? '' : v > 1.05 ? (hiGood ? 'is-up' : 'is-down') : v < 0.95 ? (hiGood ? 'is-down' : 'is-up') : '');
+    const fv = p.fng ? p.fng.value : null;
+    kv.innerHTML = [
+      [T.crowd, p.retail != null ? `${p.retail.toFixed(2)} · ${side(p.retail)}` : '—', cls(p.retail, false)],
+      [T.whale, p.whale != null ? `${p.whale.toFixed(2)} · ${side(p.whale)}` : '—', cls(p.whale, true)],
+      [T.cot, `— (${T.serverNeeded})`, ''],
+      [T.fng, fv != null ? `${fv} · ${p.fng.cls}` : '—', fv == null ? '' : fv >= 55 ? 'is-up' : fv <= 45 ? 'is-down' : ''],
+    ].map(([k, v, c]) => `<div class="sig-kvr"><span>${esc(k)}</span><b class="${c}">${esc(v)}</b></div>`).join('');
+    const r = C.posLeans({ retail: p.retail, whale: p.whale, cot_lean: null, fng: fv }); const b = q('posB');
+    b.textContent = r.verdict === 'long' ? T.cLong : r.verdict === 'short' ? T.cShort : T.neutral; b.className = 'sig-tbadge is-' + (r.verdict === 'long' ? 'up' : r.verdict === 'short' ? 'down' : 'flat');
+  }
+  function paintOpt(s) {
+    const kv = q('optKv'), b = q('optB'); if (!kv) return;
+    if (!s) { kv.innerHTML = `<p class="sig-empty">${esc(A.opt ? T.loading : T.optNone)}</p>`; b.textContent = '—'; b.className = 'sig-tbadge is-flat'; return; }
+    const lv = C.optLevels(s.spot, s.levels), px = live.px || s.spot;
+    b.textContent = s.signal === 'NEG_GEX' ? 'NEG γ' : 'POS γ'; b.className = 'sig-tbadge is-' + (s.regime === 'negative' ? 'down' : 'up');
+    kv.innerHTML = [
+      [T.netGex, C.fmtUsdShort(s.net_gex), s.net_gex < 0 ? 'is-down' : 'is-up'],
+      [T.flip, s.gamma_flip ? `${C.fmtNum(s.gamma_flip, 0)} · ${px >= s.gamma_flip ? T.above : T.below}` : '—', 'is-flip'],
+      [T.maxPain, s.max_pain ? C.fmtNum(s.max_pain, 2) : '—', 'is-pain'],
+      [T.res, lv.resistance ? C.fmtNum(lv.resistance, 2) : '—', 'is-up'],
+      [T.sup, lv.support ? C.fmtNum(lv.support, 2) : '—', 'is-down'],
+    ].map(([k, v, c]) => `<div class="sig-kvr"><span>${esc(k)}</span><b class="${c}">${esc(v)}</b></div>`).join('');
+  }
+  function paintNews() {
+    const box = q('news'); if (!box) return; const N = ctx.data && ctx.data.news;
+    if (!N || typeof N.forSymbol !== 'function') { box.innerHTML = `<p class="sig-empty">${esc(T.newsNone)}</p>`; return; }
+    Promise.resolve(N.forSymbol(A.label, { limit: 5, lang: ctx.lang })).then((items) => {
+      if (!items || !items.length) { box.innerHTML = `<p class="sig-empty">—</p>`; return; }
+      box.innerHTML = items.slice(0, 5).map((n) => { const d = new Date(n.ts || n.time || Date.now()); return `<div class="sig-nrow"><a href="${esc(n.url)}" target="_blank" rel="noopener">${esc(n.title)}</a><span>${esc(n.source || '')} · ${esc(d.toLocaleString(ctx.lang === 'en' ? 'en-GB' : 'vi-VN', { day: '2-digit', month: '2-digit', year: '2-digit', hour: '2-digit', minute: '2-digit' }))}</span></div>`; }).join('');
+    }).catch(() => { box.innerHTML = `<p class="sig-empty">${esc(T.newsErr)}</p>`; });
+  }
+
+  // ---------- risk note modal ----------
+  function riskModal() { let offKey = null;
+    closeOverlays(); const m = document.createElement('div'); m.className = 'sig-modal'; if (ctx.theme && ctx.theme() === 'light') m.classList.add('is-light');
+    m.innerHTML = `<div class="sig-modal-bg" data-x="1"></div><div class="sig-modal-card" role="dialog" aria-modal="true" aria-labelledby="sig-risk-t"><header>${ICON.warn}<h3 id="sig-risk-t">${esc(T.riskT)}</h3><button type="button" data-x="1" aria-label="${esc(T.close)}">×</button></header><div class="sig-modal-body">${T.riskBody}</div></div>`;
+    document.body.appendChild(m); const close = () => { m.remove(); (offKey && offKey()); };
+    const key = (e) => { if (e.key === 'Escape') close(); };
+    m.addEventListener('click', (e) => { if (e.target.closest('[data-x]')) close(); }); offKey = keyOn(key); offs.push(close);
+    m.querySelector('header button').focus();
+  }
+
+  // ================================================================== board
+  const SPARK_KEY = 'spark-range';
+  let board = null;
+  function renderBoard() {
+    A = null; const range = ctx.store.get(SPARK_KEY, '30');
+    board = { range, expand: SS.get('bc_hub_signal_expand', {}), sort: SS.get('bc_hub_signal_sort', {}), q: '', rows: { coin: [], spot: [] } };
+    const head = (cols, tb) => `<thead><tr>${cols.map((c, i) => c === 'spark' ? `<th class="sig-th-spark"><select data-range aria-label="range">${[['7', '7D'], ['30', '30D'], ['365', '1Y']].map(([v, l]) => `<option value="${v}"${v === range ? ' selected' : ''}>${l}</option>`).join('')}</select></th>` : `<th data-col="${i}" data-tb="${tb}" class="${i >= 2 && i <= 6 ? 'r' : ''}">${esc(c)}</th>`).join('')}</tr></thead>`;
+    const coinCols = [T.sym, T.state, T.price, T.entry, T.stop, T.unreal, T.prevR, '1H', '4H', '1D', T.label, 'spark'];
+    const spotCols = [T.sym, T.state, T.price, T.entry, T.stop, T.unreal, T.prevLongR, 'D1', 'W1', T.label, 'spark'];
+    root.innerHTML = `<div class="sig-root sig-board">
+  <header class="sig-bhead"><div><h2>${esc(T.bTitle)}</h2><p>${esc(T.bSub)}</p></div>
+    <nav class="sig-blinks"><button type="button" data-bl="alerts">${ICON.bell}<span>${esc(T.bAlerts)}</span></button><button type="button" data-bl="tape">${ICON.tape}<span>${esc(T.bTape)}</span></button><button type="button" data-bl="radar">${ICON.radar}<span>${esc(T.bRadar)}</span></button><button type="button" data-bl="struct">${ICON.layers}<span>${esc(T.bStruct)}</span></button></nav></header>
+  <div class="sig-bbody" data-k="bbody">
+    <button type="button" class="sig-risklink" data-act="risk">${esc(T.bRisk)}</button>
+    <label class="sig-search">${ICON.search}<input type="search" data-k="bq" placeholder="${esc(T.search)}" aria-label="${esc(T.search)}"></label>
+    <section class="sig-bsec" data-sec="coin"><h3>${esc(T.secCoin)}</h3><div class="sig-tw"><table class="sig-btbl" data-tbl="coin">${head(coinCols, 'coin')}<tbody></tbody></table></div><button type="button" class="sig-showmore" data-more="coin" hidden></button></section>
+    <section class="sig-bsec" data-sec="vn"><h3>${esc(T.secVn)}</h3><p class="sig-pending">${esc(T.pending)}</p></section>
+    <section class="sig-bsec" data-sec="spot"><h3>${esc(T.secSpot)}</h3><div class="sig-tw"><table class="sig-btbl" data-tbl="spot">${head(spotCols, 'spot')}<tbody><tr><td colspan="11" class="sig-empty">${esc(T.loading)}</td></tr></tbody></table></div><button type="button" class="sig-showmore" data-more="spot" hidden></button></section>
+    <section class="sig-bsec" data-sec="us"><h3>${esc(T.secUs)}</h3><p class="sig-pending">${esc(T.pending)}</p></section>
+    <section class="sig-bsec" data-sec="soon"><h3>${esc(T.secSoon)}</h3><p class="sig-pending">${esc(T.soon)}</p></section>
+  </div>
+  <footer class="sig-foot">${T.foot}</footer>
+</div>`;
+    const bb = q('bbody');
+    root.addEventListener('click', onBoardClick, true);
+    root.querySelectorAll('[data-range]').forEach((s) => s.addEventListener('change', () => { board.range = s.value; ctx.store.set(SPARK_KEY, s.value); root.querySelectorAll('[data-range]').forEach((x) => { x.value = s.value; }); paintTables(); }));
+    q('bq').addEventListener('input', (e) => { board.q = e.target.value.trim().toLowerCase(); paintTables(); });
+    bb.addEventListener('scroll', () => SS.set('bc_hub_signal_scroll', bb.scrollTop), { passive: true });
+    board.rows.coin = PERPS.map((a) => ({ a, st: null, err: a.server }));
+    paintTables(); loadBoard(); loadSpotBoard();
+    const now = Date.now(); later(function tickB() { loadBoard(true); later(tickB, 900000); }, Math.ceil((now + 1) / 900000) * 900000 + 5000 - now);
+    later(() => { bb.scrollTop = SS.get('bc_hub_signal_scroll', 0); }, 50);
+  }
+  async function loadBoard(force) {
+    const rows = board.rows.coin; let i = 0;
+    const work = async () => { while (i < rows.length) { const r = rows[i++]; if (r.a.server) continue; try { const d = await loadAsset(r.a, force); r.st = d.st; r.err = false; } catch (e) { r.err = true; if (!board.loaded) later(() => loadBoard(), 6000); } paintTables(); } };
+    await Promise.all([work(), work(), work()]); board.loaded = true;
+    if (!board.live) {
+      board.live = true; const D = window.BCChartData;
+      rows.forEach((r) => { if (r.a.server || !D) return; offs.push(D.subscribeBars(r.a.sym, '1h', (b) => { if (!r.st) return; const prev = r.live; r.live = b.close; r.flash = prev == null || b.close === prev ? '' : b.close > prev ? 'is-up' : 'is-down'; paintRowLive(r); })); });
+    }
+  }
+  async function loadSpotBoard() {
+    try {
+      const tk = await M.spotTickers(); if (!board || A) return;
+      const list = tk.filter((t) => /USDT$/.test(t.symbol) && !/(UP|DOWN|BULL|BEAR)USDT$/.test(t.symbol) && !/^(USDC|FDUSD|TUSD|USDP|DAI|EUR|AEUR|BUSD|USD1|XUSD)USDT$/.test(t.symbol) && +t.lastPrice > 0)
+        .sort((a, b) => +b.quoteVolume - +a.quoteVolume).slice(0, 324);
+      board.rows.spot = list.map((t) => ({ a: spotAsset('s:' + t.symbol.replace(/USDT$/, '').toLowerCase()), px: +t.lastPrice, st: null }));
+      paintTables(); fillSpotRows();
+    } catch (e) { const tb = root.querySelector('[data-tbl="spot"] tbody'); if (tb) tb.innerHTML = `<tr><td colspan="11" class="sig-empty">—</td></tr>`; }
+  }
+  let spotBusy = false;
+  async function fillSpotRows() {
+    if (spotBusy || !board) return; spotBusy = true;
+    try {
+      for (;;) {
+        const vis = visibleRows('spot').filter((r) => !r.st && !r.err && !r.pending); if (!vis.length) break;
+        await Promise.all(vis.slice(0, 3).map(async (r) => { r.pending = true; try { r.st = await loadSpotRow(r.a.base); } catch (e) { r.err = true; } r.pending = false; }));
+        if (!board || A) break; paintTables();
+      }
+    } finally { spotBusy = false; }
+  }
+  function haystack(r) { return (r.a.label + ' ' + nameOf(r.a) + ' ' + r.a.slug).toLowerCase(); }
+  function visibleRows(tb) {
+    let rows = board.rows[tb].slice();
+    const s = board.sort[tb]; if (s) rows = C.sortRows(rows.map((r) => ({ r, v: C.sortValue(cellText(tb, r, s.col)) })), s.dir).map((x) => x.r);
+    if (board.q) return rows.filter((r) => haystack(r).includes(board.q));
+    return board.expand[tb] ? rows : rows.slice(0, 5);
+  }
+  function rowCalc(tb, r) {
+    const st = r.st; if (!st) return null; const px = r.live != null ? r.live : (st.p != null ? st.p : r.px);
+    const g = st.g || [], x = g.length ? g[g.length - 1].x : null;
+    if (tb === 'coin') { const pn = C.openPnl(st.n, st.ne, px, x); return { px, side: st.n === 1 ? 'LONG' : st.n === 0 ? 'SHORT' : 'FLAT', entry: st.ne, stop: st.ns, unreal: st.n === 1 || st.n === 0 ? `${pn.pctText} (${pn.rText})` : '—', pct: pn.pct, lastR: C.lastR(g) }; }
+    const long = st.n === 1, pn = long ? C.openPnl(1, st.ne, px, x) : null;
+    let lr = null; for (let i = g.length - 2; i >= 0; i--) if (g[i].s === 1) { lr = C.lastR([g[i], g[i + 1]]); break; }
+    return { px, side: long ? 'LONG' : 'FLAT', entry: long ? st.ne : null, stop: long ? st.ns : null, unreal: long ? `${pn.pctText} (${pn.rText})` : '—', pct: pn ? pn.pct : null, lastR: lr };
+  }
+  const d1w1Label = (st) => { const a = st.rd, b = st.rw; if (a === 1 && b === 1) return T.d1w1Up; if (a === -1 && b === -1) return T.d1w1Dn; if (a === 2 && b === 2) return T.d1w1Side; return T.d1w1Mix; };
+  function cellText(tb, r, col) {
+    const k = rowCalc(tb, r), st = r.st; const fmtP = tb === 'coin' ? C.boardPrice : C.rowPrice;
+    switch (col) {
+      case 0: return r.a.label; case 1: return k ? k.side : ''; case 2: return k ? fmtP(k.px) : (r.px ? fmtP(r.px) : '');
+      case 3: return k && k.entry != null ? fmtP(k.entry) : ''; case 4: return k && k.stop != null ? fmtP(k.stop) : ''; case 5: return k && k.unreal !== '—' ? k.unreal : '';
+      case 6: return k && k.lastR != null ? C.signed(k.lastR, 2, 'R') : '';
+      default: if (!st) return '';
+        if (tb === 'coin') { if (col === 7) return String(st.rh); if (col === 8) return String(st.rf); if (col === 9) return String(st.rd); if (col === 10) return chartI18n()['mtfL' + st.c.rule] || ''; }
+        else { if (col === 7) return String(st.rd); if (col === 8) return String(st.rw); if (col === 9) return d1w1Label(st); }
+        return '';
+    }
+  }
+  function rowHtml(tb, r) {
+    const k = rowCalc(tb, r), st = r.st, a = r.a, star = wlLoad().includes(a.slug) ? '★' : '☆';
+    const fmtP = tb === 'coin' ? C.boardPrice : C.rowPrice, empty = a.server ? `<span class="sig-dim" title="${esc(T.pending)}">—</span>` : r.err ? '—' : `<span class="sig-dim">${esc(T.calc)}</span>`;
+    const g = (c) => `<span class="sig-g is-${C.REGIME_KEY[c] || 'neutral'}">${c == null ? '·' : C.boardGlyph(c)}</span>`;
+    const sp = st && st.sp ? C.spark(st.sp[board.range] || []) : null;
+    const lbl = st ? (tb === 'coin' ? chartI18n()['mtfL' + st.c.rule] || st.c.k : d1w1Label(st)) : '';
+    const lk = st ? (tb === 'coin' ? st.c.k : C.confColor(lbl)) : 'neutral';
+    const cells = tb === 'coin' && st ? [g(st.rh), g(st.rf), g(st.rd)] : tb !== 'coin' && st ? [g(st.rd), g(st.rw)] : (tb === 'coin' ? ['', '', ''] : ['', '']);
+    return `<tr data-row="${esc(a.slug)}" tabindex="0"><td class="sig-tsym"><button type="button" class="sig-star" data-star="${esc(a.slug)}" aria-label="${esc(T.star)}" aria-pressed="${star === '★'}">${star}</button><span><b>${esc(a.label)}</b><small>${esc(nameOf(a))}</small></span></td>
+      <td>${k ? `<span class="sig-sbadge is-${k.side.toLowerCase()}">${k.side}</span>` : empty}</td>
+      <td class="r" data-cell="px"><span class="sig-pxc">${k ? fmtP(k.px) : r.px ? fmtP(r.px) : '—'}</span></td><td class="r">${k && k.entry != null ? fmtP(k.entry) : '—'}</td><td class="r">${k && k.stop != null ? fmtP(k.stop) : '—'}</td>
+      <td class="r ${k && k.pct != null ? (k.pct >= 0 ? 'is-up' : 'is-down') : ''}" data-cell="un">${k ? k.unreal : '—'}</td><td class="r ${k && k.lastR != null ? (k.lastR >= 0 ? 'is-up' : 'is-down') : ''}">${k && k.lastR != null ? C.signed(k.lastR, 2, 'R') : '—'}</td>
+      ${cells.map((c) => `<td class="c">${c || '—'}</td>`).join('')}<td class="sig-lbl is-${lk}">${lbl ? '● ' + esc(lbl.toUpperCase()) : '—'}</td>
+      <td class="sig-spk">${sp && sp.points ? `<svg width="72" height="24" viewBox="0 0 72 24" aria-hidden="true"><polyline points="${sp.points}" class="${sp.up ? 'is-up' : 'is-down'}"/></svg>` : ''}</td></tr>`;
+  }
+  function paintTables() {
+    if (!board || A) return;
+    ['coin', 'spot'].forEach((tb) => {
+      const t = root.querySelector(`[data-tbl="${tb}"]`); if (!t) return; const all = board.rows[tb]; if (!all.length) return;
+      const rows = visibleRows(tb); t.querySelector('tbody').innerHTML = rows.map((r) => rowHtml(tb, r)).join('');
+      const s = board.sort[tb]; t.querySelectorAll('th[data-col]').forEach((th) => { th.classList.toggle('is-asc', !!s && +th.dataset.col === s.col && s.dir === 1); th.classList.toggle('is-desc', !!s && +th.dataset.col === s.col && s.dir === -1); });
+      const btn = root.querySelector(`[data-more="${tb}"]`); const n = all.length - 5;
+      btn.hidden = !!board.q || n <= 0; btn.textContent = board.expand[tb] ? T.showLess : T.showMore.replace('{n}', n);
+    });
+    if (board.rows.spot.length) fillSpotRows();
+  }
+  function paintRowLive(r) {
+    const tr = root.querySelector(`[data-tbl="coin"] tr[data-row="${r.a.slug}"]`); if (!tr) return; const k = rowCalc('coin', r);
+    const px = tr.querySelector('[data-cell="px"] .sig-pxc'); px.textContent = C.boardPrice(k.px); if (r.flash) { px.classList.remove('is-up', 'is-down'); void px.offsetWidth; px.classList.add(r.flash); }
+    const un = tr.querySelector('[data-cell="un"]'); un.textContent = k.unreal; un.className = 'r ' + (k.pct != null ? (k.pct >= 0 ? 'is-up' : 'is-down') : '');
+  }
+  function onBoardClick(e) {
+    const st = e.target.closest('[data-star]');
+    if (st) { e.stopPropagation(); e.preventDefault(); const s = st.dataset.star, o = wlLoad(); const i = o.indexOf(s); if (i >= 0) o.splice(i, 1); else o.push(s); wlSave(o); st.textContent = i >= 0 ? '☆' : '★'; st.setAttribute('aria-pressed', i < 0); return; }
+    const th = e.target.closest('th[data-col]');
+    if (th) { const tb = th.dataset.tb, col = +th.dataset.col, cur = board.sort[tb]; board.sort[tb] = cur && cur.col === col ? { col, dir: -cur.dir } : { col, dir: 1 }; SS.set('bc_hub_signal_sort', board.sort); paintTables(); return; }
+    const mb = e.target.closest('[data-more]');
+    if (mb) { const tb = mb.dataset.more; board.expand[tb] = !board.expand[tb]; SS.set('bc_hub_signal_expand', board.expand); paintTables(); return; }
+    const bl = e.target.closest('[data-bl]');
+    if (bl) { const k = bl.dataset.bl; if (k === 'alerts') { if (window.BCHub && window.BCHub.open) window.BCHub.open('notify'); } else if (k === 'tape') ctx.go('structure', { mlayers: '["tape"]' }); else ctx.go('structure'); return; }
+    if (e.target.closest('[data-act="risk"]')) { riskModal(); return; }
+    const tr = e.target.closest('tr[data-row]'); if (tr && !e.target.closest('select')) route(tr.dataset.row);
+  }
+
+  // test hooks for devtools/parity-hub-signal-structure.cjs (read-only state + a synthetic live tick)
+  window.BCHubSigTest = { state: () => ({ view, asset: A && A.slug, data: data && { st: data.st, n1h: data.bars1h.length }, live, whale: { n: whale.list.length, thr: whale.thr }, liq: liqData && liqData.bins.length, board: board && { q: board.q, range: board.range, expand: board.expand, sort: board.sort, coin: board.rows.coin.length, spot: board.rows.spot.length } }), tick: (px) => tick(px, 1), route: (v) => route(v), PERPS };
+
+  // keep-alive + pausable (HUB-signal-structure-28): hidden → sockets/timers stop; shown → re-render, refetch, reconnect
+  const MOD = { id: 'signal', css: true, keepAlive: true, mount, unmount, onHide() { clearAll(); closeOverlays(); }, onShow() { if (view) route(view); } };
+  if (window.BCHub && typeof window.BCHub.register === 'function') window.BCHub.register(MOD);
+  else (window.BCHubQueue = window.BCHubQueue || []).push(MOD);
+})();

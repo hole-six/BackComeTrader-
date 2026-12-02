@@ -14,10 +14,19 @@
 //        no CORS): Shiller "ie_data" (S&P 500 P/E + CAPE, monthly), Nikkei Indexes PER archive, VN-Index/VN30 P/E from a
 //        VN statistics source. Nasdaq 100 / DAX need an index-data licence (INDEX_PE_PROVIDER) or are omitted.
 //   /data/analysis/us-stocks.json            weekly: SEC EDGAR companyfacts (keyless, needs SEC_USER_AGENT) + EOD prices
+//   /data/analysis/us-index.json             reduced index (s, n, sector, p, iv, mc, pe) used when us-stocks.json is missing
+//   /data/analysis/us/<SYM>.json             weekly, same EDGAR job: { s, n, desc (our own words), years: [4], series: { rev, ni, fcf,
+//        capex, equity, buyback (raw sign; the page flips it), gm, om, nm, roe } } (USD; percentages as numbers)
 //   /data/analysis/macro.json                daily: FRED CSV series (keyless; FRED_API_KEY optional for the JSON API)
 //   /data/analysis/crypto.json               hourly (optional cache of the browser computation)
 //   /data/analysis/vn-stocks.json, vn-prices.json (90 s), vn-tick.json (15 s, VN hours only)
 //        LICENSED: VN financial statements + intraday quotes (VN_DATA_PROVIDER + VN_DATA_API_KEY, or SSI FastConnect).
+//   /data/analysis/vn/<SYM>.json             LICENSED, daily: { s, n, ex, ind, profile (our own words), p, ref, vol, hi, lo,
+//        price_ts, years: [15], partial, series: { rev, np, eps, fcf, mc, gm, icr, roe, roic, eq, sh, de, payout, dy, dso,
+//        dio, cr, at }, iv, dcfIn: { base, g1, r, gT, netcash, shares, method }, ratios: { years, rows: [[key, ...values]] } }
+//   /data/analysis/vn-ohlc/<SYM>.json        daily: { bars: [[t, o, h, l, c, v]] } 5 years (VNDirect finfo daily, server cache)
+//   /data/analysis/vn-news/<SYM>.json        10 min: { items: [{ title, url, source, ts, preview }] } (our RSS aggregator
+//        filtered by ticker or company name; titles + links only)
 
 export const meta = {
   provider: 'hub-analysis', name: 'Chart hub Analysis data jobs', kind: 'market-data', docs: 'src/api/hub.md',

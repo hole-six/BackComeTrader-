@@ -1,0 +1,2768 @@
+{
+ "generated": "2026-12-02",
+ "reference": "app.turtletrading.vn hub tabs Phân tích / News / Khác→BĐS (third party; behaviour only)",
+ "how": "observed:false vectors were computed in a scratch-only harness from exact ports of the reference functions (not kept in the project). observed:true vectors were read back from the live pages while driving them (ev/*-flow.steps.json). Numbers in observed vectors are 2026-12-02 data: check rules and formats, not the values. Evidence keys are defined in LEDGER.md.",
+ "count": 167,
+ "vectors": [
+  {
+   "id": "IPE-zone-null",
+   "area": "analysis/index-pe",
+   "fn": "zone(pct) → [class, long label, short label]",
+   "input": {
+    "pct": null
+   },
+   "expected": [
+    "mid",
+    "Chưa đủ dữ liệu",
+    "—"
+   ],
+   "evidence": "SRC-IPE L103-L108",
+   "observed": false
+  },
+  {
+   "id": "IPE-zone-0",
+   "area": "analysis/index-pe",
+   "fn": "zone(pct) → [class, long label, short label]",
+   "input": {
+    "pct": 0
+   },
+   "expected": [
+    "cheap",
+    "Rẻ so với lịch sử",
+    "Rẻ"
+   ],
+   "evidence": "SRC-IPE L103-L108",
+   "observed": false
+  },
+  {
+   "id": "IPE-zone-19.99",
+   "area": "analysis/index-pe",
+   "fn": "zone(pct) → [class, long label, short label]",
+   "input": {
+    "pct": 19.99
+   },
+   "expected": [
+    "cheap",
+    "Rẻ so với lịch sử",
+    "Rẻ"
+   ],
+   "evidence": "SRC-IPE L103-L108",
+   "observed": false
+  },
+  {
+   "id": "IPE-zone-20",
+   "area": "analysis/index-pe",
+   "fn": "zone(pct) → [class, long label, short label]",
+   "input": {
+    "pct": 20
+   },
+   "expected": [
+    "mid",
+    "Quanh mức thường",
+    "Thường"
+   ],
+   "evidence": "SRC-IPE L103-L108",
+   "observed": false
+  },
+  {
+   "id": "IPE-zone-50",
+   "area": "analysis/index-pe",
+   "fn": "zone(pct) → [class, long label, short label]",
+   "input": {
+    "pct": 50
+   },
+   "expected": [
+    "mid",
+    "Quanh mức thường",
+    "Thường"
+   ],
+   "evidence": "SRC-IPE L103-L108",
+   "observed": false
+  },
+  {
+   "id": "IPE-zone-80",
+   "area": "analysis/index-pe",
+   "fn": "zone(pct) → [class, long label, short label]",
+   "input": {
+    "pct": 80
+   },
+   "expected": [
+    "mid",
+    "Quanh mức thường",
+    "Thường"
+   ],
+   "evidence": "SRC-IPE L103-L108",
+   "observed": false
+  },
+  {
+   "id": "IPE-zone-80.01",
+   "area": "analysis/index-pe",
+   "fn": "zone(pct) → [class, long label, short label]",
+   "input": {
+    "pct": 80.01
+   },
+   "expected": [
+    "rich",
+    "Đắt so với lịch sử",
+    "Đắt"
+   ],
+   "evidence": "SRC-IPE L103-L108",
+   "observed": false
+  },
+  {
+   "id": "IPE-zone-100",
+   "area": "analysis/index-pe",
+   "fn": "zone(pct) → [class, long label, short label]",
+   "input": {
+    "pct": 100
+   },
+   "expected": [
+    "rich",
+    "Đắt so với lịch sử",
+    "Đắt"
+   ],
+   "evidence": "SRC-IPE L103-L108",
+   "observed": false
+  },
+  {
+   "id": "IPE-quantile-1",
+   "area": "analysis/index-pe",
+   "fn": "quantile(sorted,q) linear interpolation",
+   "input": {
+    "sorted": [
+     1,
+     2,
+     3,
+     4,
+     10
+    ],
+    "q": 0.99
+   },
+   "expected": 9.76,
+   "evidence": "SRC-IPE L110-L113",
+   "observed": false
+  },
+  {
+   "id": "IPE-quantile-2",
+   "area": "analysis/index-pe",
+   "fn": "quantile(sorted,q) linear interpolation",
+   "input": {
+    "sorted": [
+     5,
+     7,
+     9
+    ],
+    "q": 0.01
+   },
+   "expected": 5.04,
+   "evidence": "SRC-IPE L110-L113",
+   "observed": false
+  },
+  {
+   "id": "IPE-monthEnd",
+   "area": "analysis/index-pe",
+   "fn": "monthEnd(rows) keeps the last row of each YYYY-MM",
+   "input": {
+    "rows": [
+     {
+      "time": "2024-01-03",
+      "pe": 10
+     },
+     {
+      "time": "2024-01-31",
+      "pe": 11
+     },
+     {
+      "time": "2024-02-15",
+      "pe": 12
+     }
+    ]
+   },
+   "expected": [
+    {
+     "time": "2024-01-31",
+     "pe": 11
+    },
+    {
+     "time": "2024-02-15",
+     "pe": 12
+    }
+   ],
+   "evidence": "SRC-IPE L117-L121",
+   "observed": false
+  },
+  {
+   "id": "IPE-window-cut",
+   "area": "analysis/index-pe",
+   "fn": "windowRows(rows,\"5\") keeps time >= (last date − 5 years, UTC), inclusive",
+   "input": {
+    "rows": [
+     {
+      "time": "2019-11-30",
+      "pe": 1
+     },
+     {
+      "time": "2019-12-01",
+      "pe": 1
+     },
+     {
+      "time": "2020-06-30",
+      "pe": 1
+     },
+     {
+      "time": "2024-12-01",
+      "pe": 1
+     }
+    ],
+    "w": "5"
+   },
+   "expected": [
+    "2019-12-01",
+    "2020-06-30",
+    "2024-12-01"
+   ],
+   "evidence": "SRC-IPE L123-L129",
+   "observed": false
+  },
+  {
+   "id": "IPE-windowStats-1",
+   "area": "analysis/index-pe",
+   "fn": "windowStats(series,\"all\"): month-end mean, population σ, midrank percentile of the last positive value",
+   "input": {
+    "series": "synthetic: 36 months 2022-01..2024-12, two rows per month (day 15: 10+(i%6); day 28: same +0.5), plus a row 2024-12-30 pe=-3 that must be dropped",
+    "w": "all"
+   },
+   "expected": {
+    "last": 15.5,
+    "mean": 13,
+    "std": 1.707825,
+    "pct": 91.666667
+   },
+   "evidence": "SRC-IPE L232-L243",
+   "observed": false
+  },
+  {
+   "id": "IPE-windowStats-short",
+   "area": "analysis/index-pe",
+   "fn": "windowStats returns null with fewer than 24 month-end points",
+   "input": {
+    "months": 23
+   },
+   "expected": null,
+   "evidence": "SRC-IPE L236",
+   "observed": false
+  },
+  {
+   "id": "IPE-daykey-2026-12-02T12:44:00Z",
+   "area": "analysis/index-pe",
+   "fn": "daily cache key = floor((now − 12.75 h) / 1 day) (rolls over at 12:45 UTC = 19:45 ICT)",
+   "input": {
+    "now": "2026-12-02T12:44:00Z"
+   },
+   "expected": 20788,
+   "evidence": "SRC-IPE L16-L18",
+   "observed": false
+  },
+  {
+   "id": "IPE-daykey-2026-12-02T12:46:00Z",
+   "area": "analysis/index-pe",
+   "fn": "daily cache key = floor((now − 12.75 h) / 1 day) (rolls over at 12:45 UTC = 19:45 ICT)",
+   "input": {
+    "now": "2026-12-02T12:46:00Z"
+   },
+   "expected": 20789,
+   "evidence": "SRC-IPE L16-L18",
+   "observed": false
+  },
+  {
+   "id": "IPE-daykey-2026-12-03T00:00:00Z",
+   "area": "analysis/index-pe",
+   "fn": "daily cache key = floor((now − 12.75 h) / 1 day) (rolls over at 12:45 UTC = 19:45 ICT)",
+   "input": {
+    "now": "2026-12-03T00:00:00Z"
+   },
+   "expected": 20789,
+   "evidence": "SRC-IPE L16-L18",
+   "observed": false
+  },
+  {
+   "id": "IPE-axis-clip",
+   "area": "analysis/index-pe",
+   "fn": "y-axis: 1–99 percentile (>50 pts), widened to mean±σ, spike kept only if ≤ hi×1.15, padded 8%, floor 0",
+   "input": {
+    "values": "100 values 10..19 repeating with one spike 180 at index 60",
+    "ms": {
+     "mean": 15,
+     "std": 3
+    }
+   },
+   "expected": {
+    "lo": 9.1512,
+    "hi": 21.4588,
+    "clipped": true
+   },
+   "evidence": "SRC-IPE L153-L162",
+   "observed": false
+  },
+  {
+   "id": "IPE-axis-small",
+   "area": "analysis/index-pe",
+   "fn": "y-axis with ≤50 points uses min/max",
+   "input": {
+    "values": [
+     8,
+     9,
+     12
+    ],
+    "ms": null
+   },
+   "expected": {
+    "lo": 7.68,
+    "hi": 12.32,
+    "clipped": false
+   },
+   "evidence": "SRC-IPE L157-L161",
+   "observed": false
+  },
+  {
+   "id": "IPE-xstep-1",
+   "area": "analysis/index-pe",
+   "fn": "year tick step",
+   "input": {
+    "y0": 1881,
+    "y1": 2026,
+    "W": 1100
+   },
+   "expected": 13,
+   "evidence": "SRC-IPE L181-L183",
+   "observed": false
+  },
+  {
+   "id": "IPE-xstep-2",
+   "area": "analysis/index-pe",
+   "fn": "year tick step",
+   "input": {
+    "y0": 2017,
+    "y1": 2026,
+    "W": 320
+   },
+   "expected": 4,
+   "evidence": "SRC-IPE L181-L183",
+   "observed": false
+  },
+  {
+   "id": "IPE-chartH-320",
+   "area": "analysis/index-pe",
+   "fn": "chart height from width",
+   "input": {
+    "W": 320
+   },
+   "expected": 220,
+   "evidence": "SRC-IPE L148",
+   "observed": false
+  },
+  {
+   "id": "IPE-chartH-640",
+   "area": "analysis/index-pe",
+   "fn": "chart height from width",
+   "input": {
+    "W": 640
+   },
+   "expected": 269,
+   "evidence": "SRC-IPE L148",
+   "observed": false
+  },
+  {
+   "id": "IPE-chartH-1100",
+   "area": "analysis/index-pe",
+   "fn": "chart height from width",
+   "input": {
+    "W": 1100
+   },
+   "expected": 320,
+   "evidence": "SRC-IPE L148",
+   "observed": false
+  },
+  {
+   "id": "SCR-disc-93925-50300",
+   "area": "analysis/screener",
+   "fn": "bounded margin of safety (iv,price)",
+   "input": {
+    "iv": 93925,
+    "price": 50300
+   },
+   "expected": 46.4,
+   "evidence": "SRC-SCR L684-L689",
+   "observed": false
+  },
+  {
+   "id": "SCR-disc-2803-237000",
+   "area": "analysis/screener",
+   "fn": "bounded margin of safety (iv,price)",
+   "input": {
+    "iv": 2803,
+    "price": 237000
+   },
+   "expected": -98.8,
+   "evidence": "SRC-SCR L684-L689",
+   "observed": false
+  },
+  {
+   "id": "SCR-disc-44202-45600",
+   "area": "analysis/screener",
+   "fn": "bounded margin of safety (iv,price)",
+   "input": {
+    "iv": 44202,
+    "price": 45600
+   },
+   "expected": -3.1,
+   "evidence": "SRC-SCR L684-L689",
+   "observed": false
+  },
+  {
+   "id": "SCR-disc-0-100",
+   "area": "analysis/screener",
+   "fn": "bounded margin of safety (iv,price)",
+   "input": {
+    "iv": 0,
+    "price": 100
+   },
+   "expected": null,
+   "evidence": "SRC-SCR L684-L689",
+   "observed": false
+  },
+  {
+   "id": "SCR-disc-100-null",
+   "area": "analysis/screener",
+   "fn": "bounded margin of safety (iv,price)",
+   "input": {
+    "iv": 100,
+    "price": null
+   },
+   "expected": null,
+   "evidence": "SRC-SCR L684-L689",
+   "observed": false
+  },
+  {
+   "id": "SCR-disc-1000-1000",
+   "area": "analysis/screener",
+   "fn": "bounded margin of safety (iv,price)",
+   "input": {
+    "iv": 1000,
+    "price": 1000
+   },
+   "expected": 0,
+   "evidence": "SRC-SCR L684-L689",
+   "observed": false
+  },
+  {
+   "id": "SCR-inRange-[null,[null,null]]",
+   "area": "analysis/screener",
+   "fn": "range filter: null value passes only when no bound is set; bounds inclusive",
+   "input": {
+    "value": null,
+    "range": [
+     null,
+     null
+    ]
+   },
+   "expected": true,
+   "evidence": "SRC-SCR L278-L283",
+   "observed": false
+  },
+  {
+   "id": "SCR-inRange-[null,[5,null]]",
+   "area": "analysis/screener",
+   "fn": "range filter: null value passes only when no bound is set; bounds inclusive",
+   "input": {
+    "value": null,
+    "range": [
+     5,
+     null
+    ]
+   },
+   "expected": false,
+   "evidence": "SRC-SCR L278-L283",
+   "observed": false
+  },
+  {
+   "id": "SCR-inRange-[5,[5,10]]",
+   "area": "analysis/screener",
+   "fn": "range filter: null value passes only when no bound is set; bounds inclusive",
+   "input": {
+    "value": 5,
+    "range": [
+     5,
+     10
+    ]
+   },
+   "expected": true,
+   "evidence": "SRC-SCR L278-L283",
+   "observed": false
+  },
+  {
+   "id": "SCR-inRange-[10.01,[5,10]]",
+   "area": "analysis/screener",
+   "fn": "range filter: null value passes only when no bound is set; bounds inclusive",
+   "input": {
+    "value": 10.01,
+    "range": [
+     5,
+     10
+    ]
+   },
+   "expected": false,
+   "evidence": "SRC-SCR L278-L283",
+   "observed": false
+  },
+  {
+   "id": "SCR-inRange-[3,[null,4]]",
+   "area": "analysis/screener",
+   "fn": "range filter: null value passes only when no bound is set; bounds inclusive",
+   "input": {
+    "value": 3,
+    "range": [
+     null,
+     4
+    ]
+   },
+   "expected": true,
+   "evidence": "SRC-SCR L278-L283",
+   "observed": false
+  },
+  {
+   "id": "SCR-overlay",
+   "area": "analysis/screener",
+   "fn": "live price rescales mc, P/E, P/B, P/S from the daily baseline (idempotent); disc and mc_iv recomputed",
+   "input": {
+    "base": {
+     "_p0": 50000,
+     "_mc0": 1000,
+     "_pe0": 10,
+     "_pb0": 2,
+     "iv": 60000
+    },
+    "live": 55000
+   },
+   "expected": {
+    "p": 55000,
+    "mc": 1100,
+    "pe": 11,
+    "pb": 2.2,
+    "disc": 8.3,
+    "mc_iv": 1200
+   },
+   "evidence": "SRC-SCR L695-L716",
+   "observed": false
+  },
+  {
+   "id": "SCR-vnhours-2026-12-02T01:59:00Z",
+   "area": "analysis/screener",
+   "fn": "VN market hours Mon–Fri 09:00–15:05 ICT inclusive",
+   "input": {
+    "now": "2026-12-02T01:59:00Z"
+   },
+   "expected": false,
+   "evidence": "SRC-SCR L749-L759",
+   "observed": false
+  },
+  {
+   "id": "SCR-vnhours-2026-12-02T02:00:00Z",
+   "area": "analysis/screener",
+   "fn": "VN market hours Mon–Fri 09:00–15:05 ICT inclusive",
+   "input": {
+    "now": "2026-12-02T02:00:00Z"
+   },
+   "expected": true,
+   "evidence": "SRC-SCR L749-L759",
+   "observed": false
+  },
+  {
+   "id": "SCR-vnhours-2026-12-02T08:05:00Z",
+   "area": "analysis/screener",
+   "fn": "VN market hours Mon–Fri 09:00–15:05 ICT inclusive",
+   "input": {
+    "now": "2026-12-02T08:05:00Z"
+   },
+   "expected": true,
+   "evidence": "SRC-SCR L749-L759",
+   "observed": false
+  },
+  {
+   "id": "SCR-vnhours-2026-12-02T08:06:00Z",
+   "area": "analysis/screener",
+   "fn": "VN market hours Mon–Fri 09:00–15:05 ICT inclusive",
+   "input": {
+    "now": "2026-12-02T08:06:00Z"
+   },
+   "expected": false,
+   "evidence": "SRC-SCR L749-L759",
+   "observed": false
+  },
+  {
+   "id": "SCR-vnhours-2026-12-05T03:00:00Z",
+   "area": "analysis/screener",
+   "fn": "VN market hours Mon–Fri 09:00–15:05 ICT inclusive",
+   "input": {
+    "now": "2026-12-05T03:00:00Z"
+   },
+   "expected": false,
+   "evidence": "SRC-SCR L749-L759",
+   "observed": false
+  },
+  {
+   "id": "SCR-sort-asc",
+   "area": "analysis/screener",
+   "fn": "VN/crypto/BĐS screener sort: nulls last in both directions",
+   "input": {
+    "rows": [
+     {
+      "s": "A",
+      "pe": 5
+     },
+     {
+      "s": "B",
+      "pe": null
+     },
+     {
+      "s": "C",
+      "pe": 12
+     },
+     {
+      "s": "D",
+      "pe": 8
+     }
+    ],
+    "key": "pe",
+    "dir": "asc"
+   },
+   "expected": [
+    "A",
+    "D",
+    "C",
+    "B"
+   ],
+   "evidence": "SRC-SCR L328-L337",
+   "observed": false
+  },
+  {
+   "id": "SCR-sort-desc",
+   "area": "analysis/screener",
+   "fn": "VN/crypto/BĐS screener sort: nulls last in both directions",
+   "input": {
+    "rows": [
+     {
+      "s": "A",
+      "pe": 5
+     },
+     {
+      "s": "B",
+      "pe": null
+     },
+     {
+      "s": "C",
+      "pe": 12
+     },
+     {
+      "s": "D",
+      "pe": 8
+     }
+    ],
+    "key": "pe",
+    "dir": "desc"
+   },
+   "expected": [
+    "C",
+    "D",
+    "A",
+    "B"
+   ],
+   "evidence": "SRC-SCR L328-L337",
+   "observed": false
+  },
+  {
+   "id": "US-sort-asc-nullfirst",
+   "area": "analysis/us",
+   "fn": "US screener: null counts as −Infinity (nulls first ascending, last descending)",
+   "input": {
+    "rows": [
+     {
+      "s": "A",
+      "pe": 5
+     },
+     {
+      "s": "B",
+      "pe": null
+     },
+     {
+      "s": "C",
+      "pe": 12
+     },
+     {
+      "s": "D",
+      "pe": 8
+     }
+    ],
+    "key": "pe",
+    "asc": true
+   },
+   "expected": [
+    "B",
+    "A",
+    "D",
+    "C"
+   ],
+   "evidence": "SRC-US draw",
+   "observed": false
+  },
+  {
+   "id": "SCR-preset-cheap_quality",
+   "area": "analysis/screener",
+   "fn": "one-click strategy → filter values (every other numeric input and checkbox cleared first)",
+   "input": {
+    "preset": "cheap_quality"
+   },
+   "expected": {
+    "roe-min": 15,
+    "nm-min": 10,
+    "de-max": 1,
+    "yd-min": 5,
+    "pe-max": 20
+   },
+   "evidence": "SRC-SCR L221-L276",
+   "observed": false
+  },
+  {
+   "id": "SCR-preset-deep_value",
+   "area": "analysis/screener",
+   "fn": "one-click strategy → filter values (every other numeric input and checkbox cleared first)",
+   "input": {
+    "preset": "deep_value"
+   },
+   "expected": {
+    "pb-max": 1,
+    "pe-max": 10,
+    "de-max": 1.5
+   },
+   "evidence": "SRC-SCR L221-L276",
+   "observed": false
+  },
+  {
+   "id": "SCR-preset-garp",
+   "area": "analysis/screener",
+   "fn": "one-click strategy → filter values (every other numeric input and checkbox cleared first)",
+   "input": {
+    "preset": "garp"
+   },
+   "expected": {
+    "pg-min": 15,
+    "rg-min": 10,
+    "roe-min": 15,
+    "pe-max": 20
+   },
+   "evidence": "SRC-SCR L221-L276",
+   "observed": false
+  },
+  {
+   "id": "SCR-preset-quality",
+   "area": "analysis/screener",
+   "fn": "one-click strategy → filter values (every other numeric input and checkbox cleared first)",
+   "input": {
+    "preset": "quality"
+   },
+   "expected": {
+    "roe-min": 20,
+    "nm-min": 15,
+    "fcf-positive": true
+   },
+   "evidence": "SRC-SCR L221-L276",
+   "observed": false
+  },
+  {
+   "id": "SCR-preset-dividend",
+   "area": "analysis/screener",
+   "fn": "one-click strategy → filter values (every other numeric input and checkbox cleared first)",
+   "input": {
+    "preset": "dividend"
+   },
+   "expected": {
+    "dy-min": 5,
+    "yd-min": 5,
+    "roe-min": 10
+   },
+   "evidence": "SRC-SCR L221-L276",
+   "observed": false
+  },
+  {
+   "id": "SCR-preset-magic",
+   "area": "analysis/screener",
+   "fn": "one-click strategy → filter values (every other numeric input and checkbox cleared first)",
+   "input": {
+    "preset": "magic"
+   },
+   "expected": {
+    "roic-min": 15,
+    "ev-max": 8
+   },
+   "evidence": "SRC-SCR L221-L276",
+   "observed": false
+  },
+  {
+   "id": "SCR-preset-growth",
+   "area": "analysis/screener",
+   "fn": "one-click strategy → filter values (every other numeric input and checkbox cleared first)",
+   "input": {
+    "preset": "growth"
+   },
+   "expected": {
+    "pg-min": 25,
+    "rg-min": 15,
+    "roe-min": 15
+   },
+   "evidence": "SRC-SCR L221-L276",
+   "observed": false
+  },
+  {
+   "id": "SCR-preset-bank",
+   "area": "analysis/screener",
+   "fn": "one-click strategy → filter values (every other numeric input and checkbox cleared first)",
+   "input": {
+    "preset": "bank"
+   },
+   "expected": {
+    "roe-min": 18,
+    "pb-max": 2
+   },
+   "evidence": "SRC-SCR L221-L276",
+   "observed": false
+  },
+  {
+   "id": "US-dcf3",
+   "area": "analysis/us",
+   "fn": "three-stage DCF present value (5 y at g1, 5 y linear fade to gT, Gordon terminal at year 10)",
+   "input": {
+    "base": 100000000000,
+    "g1": 0.08,
+    "r": 0.09,
+    "gT": 0.025
+   },
+   "expected": 2150046075439,
+   "evidence": "SRC-US dcf3stage",
+   "observed": false
+  },
+  {
+   "id": "US-impliedShares",
+   "area": "analysis/us",
+   "fn": "shares = (PV + max(0, net cash)) / iv",
+   "input": {
+    "dcf": {
+     "base": 100000000000,
+     "g1": 0.08,
+     "r": 0.09,
+     "gT": 0.025,
+     "iv": 150
+    },
+    "netcash": 50000000000
+   },
+   "expected": 14666973836,
+   "evidence": "SRC-US impliedShares",
+   "observed": false
+  },
+  {
+   "id": "US-scenario-than-trong",
+   "area": "analysis/us",
+   "fn": "scenario iv = (DCF at g + max(0, net cash)) / shares",
+   "input": {
+    "dcf": {
+     "base": 100000000000,
+     "g1": 0.08,
+     "r": 0.09,
+     "gT": 0.025,
+     "iv": 150
+    },
+    "netcash": 50000000000,
+    "g": 0.05
+   },
+   "expected": 127.2734,
+   "evidence": "SRC-US valuationSection",
+   "observed": false
+  },
+  {
+   "id": "US-scenario-co-so",
+   "area": "analysis/us",
+   "fn": "scenario iv = (DCF at g + max(0, net cash)) / shares",
+   "input": {
+    "dcf": {
+     "base": 100000000000,
+     "g1": 0.08,
+     "r": 0.09,
+     "gT": 0.025,
+     "iv": 150
+    },
+    "netcash": 50000000000,
+    "g": 0.08
+   },
+   "expected": 150,
+   "evidence": "SRC-US valuationSection",
+   "observed": false
+  },
+  {
+   "id": "US-scenario-lac-quan",
+   "area": "analysis/us",
+   "fn": "scenario iv = (DCF at g + max(0, net cash)) / shares",
+   "input": {
+    "dcf": {
+     "base": 100000000000,
+     "g1": 0.08,
+     "r": 0.09,
+     "gT": 0.025,
+     "iv": 150
+    },
+    "netcash": 50000000000,
+    "g": 0.11
+   },
+   "expected": 176.6007,
+   "evidence": "SRC-US valuationSection",
+   "observed": false
+  },
+  {
+   "id": "VAL-verdict-45600-44202",
+   "area": "analysis/valuation",
+   "fn": "safe price (−30%), margin vs safe price, badge text, verdict band, warning",
+   "input": {
+    "price": 45600,
+    "iv": 44202
+   },
+   "expected": {
+    "ivSafe": 30941.4,
+    "margin": -32.1461,
+    "badge": "Trên giá an toàn -32%",
+    "band": "expensive",
+    "warn": null
+   },
+   "evidence": "SRC-US valuationSection; SRC-LP applyVerdict",
+   "observed": false
+  },
+  {
+   "id": "VAL-verdict-100-150",
+   "area": "analysis/valuation",
+   "fn": "safe price (−30%), margin vs safe price, badge text, verdict band, warning",
+   "input": {
+    "price": 100,
+    "iv": 150
+   },
+   "expected": {
+    "ivSafe": 105,
+    "margin": 5,
+    "badge": "Dưới giá an toàn +5%",
+    "band": "cheap",
+    "warn": null
+   },
+   "evidence": "SRC-US valuationSection; SRC-LP applyVerdict",
+   "observed": false
+  },
+  {
+   "id": "VAL-verdict-100-120",
+   "area": "analysis/valuation",
+   "fn": "safe price (−30%), margin vs safe price, badge text, verdict band, warning",
+   "input": {
+    "price": 100,
+    "iv": 120
+   },
+   "expected": {
+    "ivSafe": 84,
+    "margin": -16,
+    "badge": "Trên giá an toàn -16%",
+    "band": "fair",
+    "warn": null
+   },
+   "evidence": "SRC-US valuationSection; SRC-LP applyVerdict",
+   "observed": false
+  },
+  {
+   "id": "VAL-verdict-100-500",
+   "area": "analysis/valuation",
+   "fn": "safe price (−30%), margin vs safe price, badge text, verdict band, warning",
+   "input": {
+    "price": 100,
+    "iv": 500
+   },
+   "expected": {
+    "ivSafe": 350,
+    "margin": 250,
+    "badge": "Dưới giá an toàn +250%",
+    "band": "cheap",
+    "warn": "iv-abnormally-high"
+   },
+   "evidence": "SRC-US valuationSection; SRC-LP applyVerdict",
+   "observed": false
+  },
+  {
+   "id": "VAL-verdict-500-60",
+   "area": "analysis/valuation",
+   "fn": "safe price (−30%), margin vs safe price, badge text, verdict band, warning",
+   "input": {
+    "price": 500,
+    "iv": 60
+   },
+   "expected": {
+    "ivSafe": 42,
+    "margin": -91.6,
+    "badge": "Trên giá an toàn -92%",
+    "band": "expensive",
+    "warn": "price-many-times-iv"
+   },
+   "evidence": "SRC-US valuationSection; SRC-LP applyVerdict",
+   "observed": false
+  },
+  {
+   "id": "LP-fmtUSD-60324.7",
+   "area": "analysis/prices",
+   "fn": "USD price formatting tiers",
+   "input": {
+    "n": 60324.7
+   },
+   "expected": "60,325",
+   "evidence": "SRC-LP fmtUSD",
+   "observed": false
+  },
+  {
+   "id": "LP-fmtUSD-554.63",
+   "area": "analysis/prices",
+   "fn": "USD price formatting tiers",
+   "input": {
+    "n": 554.63
+   },
+   "expected": "555",
+   "evidence": "SRC-LP fmtUSD",
+   "observed": false
+  },
+  {
+   "id": "LP-fmtUSD-9.25",
+   "area": "analysis/prices",
+   "fn": "USD price formatting tiers",
+   "input": {
+    "n": 9.25
+   },
+   "expected": "9.25",
+   "evidence": "SRC-LP fmtUSD",
+   "observed": false
+  },
+  {
+   "id": "LP-fmtUSD-0.1262",
+   "area": "analysis/prices",
+   "fn": "USD price formatting tiers",
+   "input": {
+    "n": 0.1262
+   },
+   "expected": "0.1262",
+   "evidence": "SRC-LP fmtUSD",
+   "observed": false
+  },
+  {
+   "id": "LP-fmtUSD-0.0000123",
+   "area": "analysis/prices",
+   "fn": "USD price formatting tiers",
+   "input": {
+    "n": 0.0000123
+   },
+   "expected": "0.000012",
+   "evidence": "SRC-LP fmtUSD",
+   "observed": false
+  },
+  {
+   "id": "US-fmtUsd-5210000000000",
+   "area": "analysis/us",
+   "fn": "compact USD",
+   "input": {
+    "v": 5210000000000
+   },
+   "expected": "5.21T",
+   "evidence": "SRC-US fmtUsd",
+   "observed": false
+  },
+  {
+   "id": "US-fmtUsd-92600000000",
+   "area": "analysis/us",
+   "fn": "compact USD",
+   "input": {
+    "v": 92600000000
+   },
+   "expected": "92.6B",
+   "evidence": "SRC-US fmtUsd",
+   "observed": false
+  },
+  {
+   "id": "US-fmtUsd--52300000",
+   "area": "analysis/us",
+   "fn": "compact USD",
+   "input": {
+    "v": -52300000
+   },
+   "expected": "-52.3M",
+   "evidence": "SRC-US fmtUsd",
+   "observed": false
+  },
+  {
+   "id": "US-fmtUsd-1500",
+   "area": "analysis/us",
+   "fn": "compact USD",
+   "input": {
+    "v": 1500
+   },
+   "expected": "1.5K",
+   "evidence": "SRC-US fmtUsd",
+   "observed": false
+  },
+  {
+   "id": "US-fmtUsd-999",
+   "area": "analysis/us",
+   "fn": "compact USD",
+   "input": {
+    "v": 999
+   },
+   "expected": "999",
+   "evidence": "SRC-US fmtUsd",
+   "observed": false
+  },
+  {
+   "id": "SRCH-rank",
+   "area": "analysis/search",
+   "fn": "score ladder, sort by score desc then symbol, top 8",
+   "input": {
+    "q": "vnm",
+    "candidates": [
+     {
+      "s": "VNM",
+      "n": "CTCP Sữa Việt Nam"
+     },
+     {
+      "s": "AVN",
+      "n": "x"
+     },
+     {
+      "s": "VNMX",
+      "n": "y"
+     },
+     {
+      "s": "BNB",
+      "n": "BSC",
+      "slug": "binancecoin",
+      "c": 1
+     },
+     {
+      "s": "XYZ",
+      "n": "Vnm holdings"
+     }
+    ]
+   },
+   "expected": [
+    {
+     "s": "VNM",
+     "score": 100
+    },
+    {
+     "s": "VNMX",
+     "score": 80
+    },
+    {
+     "s": "XYZ",
+     "score": 50
+    }
+   ],
+   "evidence": "SRC-HS search",
+   "observed": false
+  },
+  {
+   "id": "SRCH-slug",
+   "area": "analysis/search",
+   "fn": "crypto slug prefix match scores 45",
+   "input": {
+    "q": "binance",
+    "candidate": {
+     "s": "BNB",
+     "n": "BSC",
+     "slug": "binancecoin",
+     "c": 1
+    }
+   },
+   "expected": 45,
+   "evidence": "SRC-HS search",
+   "observed": false
+  },
+  {
+   "id": "CMP-best-lower",
+   "area": "analysis/compare",
+   "fn": "best column for a lower-is-better metric (first wins on a tie)",
+   "input": {
+    "vals": [
+     15.9,
+     26.9,
+     null,
+     15.9
+    ],
+    "better": "lower"
+   },
+   "expected": 0,
+   "evidence": "SRC-CMP renderCompare",
+   "observed": false
+  },
+  {
+   "id": "CMP-best-single",
+   "area": "analysis/compare",
+   "fn": "no best cell with fewer than 2 valid values",
+   "input": {
+    "vals": [
+     3,
+     null
+    ],
+    "better": "higher"
+   },
+   "expected": -1,
+   "evidence": "SRC-CMP renderCompare",
+   "observed": false
+  },
+  {
+   "id": "CMP-yrange",
+   "area": "analysis/compare",
+   "fn": "bar chart y range [min(values,0) − 5% span, max + 18% span]",
+   "input": {
+    "y": [
+     28.3,
+     9.9
+    ]
+   },
+   "expected": [
+    -1.415,
+    33.394
+   ],
+   "evidence": "SRC-CMP renderCompare",
+   "observed": false
+  },
+  {
+   "id": "CMP-yrange-neg",
+   "area": "analysis/compare",
+   "fn": "bar chart y range with a negative value",
+   "input": {
+    "y": [
+     -5,
+     10
+    ]
+   },
+   "expected": [
+    -5.75,
+    12.7
+   ],
+   "evidence": "SRC-CMP renderCompare",
+   "observed": false
+  },
+  {
+   "id": "BDS-bucket-dat-14.9",
+   "area": "bds/map",
+   "fn": "national choropleth bucket index 0..5 (cheap→dear)",
+   "input": {
+    "v": 14.9,
+    "cat": "dat"
+   },
+   "expected": 0,
+   "evidence": "SRC-BDSMAP THRESH/bucket",
+   "observed": false
+  },
+  {
+   "id": "BDS-bucket-dat-15",
+   "area": "bds/map",
+   "fn": "national choropleth bucket index 0..5 (cheap→dear)",
+   "input": {
+    "v": 15,
+    "cat": "dat"
+   },
+   "expected": 1,
+   "evidence": "SRC-BDSMAP THRESH/bucket",
+   "observed": false
+  },
+  {
+   "id": "BDS-bucket-dat-130",
+   "area": "bds/map",
+   "fn": "national choropleth bucket index 0..5 (cheap→dear)",
+   "input": {
+    "v": 130,
+    "cat": "dat"
+   },
+   "expected": 5,
+   "evidence": "SRC-BDSMAP THRESH/bucket",
+   "observed": false
+  },
+  {
+   "id": "BDS-bucket-nha-rieng-154.1",
+   "area": "bds/map",
+   "fn": "national choropleth bucket index 0..5 (cheap→dear)",
+   "input": {
+    "v": 154.1,
+    "cat": "nha-rieng"
+   },
+   "expected": 4,
+   "evidence": "SRC-BDSMAP THRESH/bucket",
+   "observed": false
+  },
+  {
+   "id": "BDS-bucket-chung-cu-83.5",
+   "area": "bds/map",
+   "fn": "national choropleth bucket index 0..5 (cheap→dear)",
+   "input": {
+    "v": 83.5,
+    "cat": "chung-cu"
+   },
+   "expected": 4,
+   "evidence": "SRC-BDSMAP THRESH/bucket",
+   "observed": false
+  },
+  {
+   "id": "BDS-bucket-chung-cu-60.6",
+   "area": "bds/map",
+   "fn": "national choropleth bucket index 0..5 (cheap→dear)",
+   "input": {
+    "v": 60.6,
+    "cat": "chung-cu"
+   },
+   "expected": 4,
+   "evidence": "SRC-BDSMAP THRESH/bucket",
+   "observed": false
+  },
+  {
+   "id": "BDS-legend-dat",
+   "area": "bds/map",
+   "fn": "national legend labels",
+   "input": {
+    "cat": "dat"
+   },
+   "expected": [
+    "<15",
+    "15–30",
+    "30–50",
+    "50–80",
+    "80–130",
+    ">130",
+    "—"
+   ],
+   "evidence": "SRC-BDSMAP paint; OBS bds-flow home/cat-nha/cat-cc",
+   "observed": false
+  },
+  {
+   "id": "BDS-legend-nha-rieng",
+   "area": "bds/map",
+   "fn": "national legend labels",
+   "input": {
+    "cat": "nha-rieng"
+   },
+   "expected": [
+    "<20",
+    "20–40",
+    "40–70",
+    "70–110",
+    "110–170",
+    ">170",
+    "—"
+   ],
+   "evidence": "SRC-BDSMAP paint; OBS bds-flow home/cat-nha/cat-cc",
+   "observed": false
+  },
+  {
+   "id": "BDS-legend-chung-cu",
+   "area": "bds/map",
+   "fn": "national legend labels",
+   "input": {
+    "cat": "chung-cu"
+   },
+   "expected": [
+    "<18",
+    "18–28",
+    "28–42",
+    "42–60",
+    "60–85",
+    ">85",
+    "—"
+   ],
+   "evidence": "SRC-BDSMAP paint; OBS bds-flow home/cat-nha/cat-cc",
+   "observed": false
+  },
+  {
+   "id": "BDS-prov-breaks",
+   "area": "bds/province-map",
+   "fn": "per-province quantile breaks at i/6 (i=1..5), forced strictly increasing (+0.1)",
+   "input": {
+    "values": [
+     9.2,
+     12,
+     12,
+     12,
+     30.4,
+     55.5,
+     61,
+     110.2,
+     199,
+     305.3,
+     365.1,
+     400
+    ]
+   },
+   "expected": [
+    12,
+    30.4,
+    61,
+    199,
+    365.1
+   ],
+   "evidence": "SRC-BDSPROV breaksFor",
+   "observed": false
+  },
+  {
+   "id": "BDS-prov-breaks-dup",
+   "area": "bds/province-map",
+   "fn": "equal quantiles nudged by +0.1",
+   "input": {
+    "values": [
+     5,
+     5,
+     5,
+     5,
+     5,
+     5
+    ]
+   },
+   "expected": [
+    5,
+    5.1,
+    5.2,
+    5.3,
+    5.4
+   ],
+   "evidence": "SRC-BDSPROV breaksFor",
+   "observed": false
+  },
+  {
+   "id": "BDS-prov-breaks-short",
+   "area": "bds/province-map",
+   "fn": "fewer than 2 values → no scale (all districts grey)",
+   "input": {
+    "values": [
+     7
+    ]
+   },
+   "expected": null,
+   "evidence": "SRC-BDSPROV breaksFor",
+   "observed": false
+  },
+  {
+   "id": "BDS-nice-302.4",
+   "area": "bds/province-map",
+   "fn": "legend rounding (≥100 → nearest 5, ≥20 → integer, else 1 dp)",
+   "input": {
+    "v": 302.4
+   },
+   "expected": 300,
+   "evidence": "SRC-BDSPROV nice",
+   "observed": false
+  },
+  {
+   "id": "BDS-nice-56.4",
+   "area": "bds/province-map",
+   "fn": "legend rounding (≥100 → nearest 5, ≥20 → integer, else 1 dp)",
+   "input": {
+    "v": 56.4
+   },
+   "expected": 56,
+   "evidence": "SRC-BDSPROV nice",
+   "observed": false
+  },
+  {
+   "id": "BDS-nice-12.34",
+   "area": "bds/province-map",
+   "fn": "legend rounding (≥100 → nearest 5, ≥20 → integer, else 1 dp)",
+   "input": {
+    "v": 12.34
+   },
+   "expected": 12.3,
+   "evidence": "SRC-BDSPROV nice",
+   "observed": false
+  },
+  {
+   "id": "BDS-trend-span",
+   "area": "bds/trend",
+   "fn": "change-column label from the longest series span",
+   "input": {
+    "series": [
+     [
+      "2017-02-01",
+      "2026-11-01"
+     ],
+     [
+      "2020-02-01",
+      "2026-11-01"
+     ]
+    ]
+   },
+   "expected": "%10 năm",
+   "evidence": "SRC-BDSTREND draw",
+   "observed": false
+  },
+  {
+   "id": "BDS-trend-span-min",
+   "area": "bds/trend",
+   "fn": "span label minimum 1 year",
+   "input": {
+    "series": [
+     [
+      "2026-05-01",
+      "2026-11-01"
+     ]
+    ]
+   },
+   "expected": "%1 năm",
+   "evidence": "SRC-BDSTREND draw",
+   "observed": false
+  },
+  {
+   "id": "BDS-trend-ch",
+   "area": "bds/trend",
+   "fn": "first→last change % of a series (served pre-computed; the rebuild computes it)",
+   "input": {
+    "first": 28.2,
+    "last": 87
+   },
+   "expected": 208.5,
+   "evidence": "OBS pages/bds-trend.json (Hà Nội row: 87,0 · 208,5% · 28.2)",
+   "observed": false
+  },
+  {
+   "id": "BDS-yield",
+   "area": "bds/district",
+   "fn": "gross rental yield % = rent/month × 12 ÷ (price per m² × typical area); apartment 65 m², house 55 m²",
+   "input": {
+    "rentPerMonthTrVND": 19.5,
+    "pricePerM2Tr": 106.4,
+    "cat": "chung-cu",
+    "areaM2": 65
+   },
+   "expected": 3.38,
+   "evidence": "pages/bds-district.json yield note",
+   "observed": false,
+   "note": "rent input is illustrative; the formula and areas are the reference rule"
+  },
+  {
+   "id": "CAL-countdown-0",
+   "area": "news/calendar",
+   "fn": "countdown label",
+   "input": {
+    "seconds": 0
+   },
+   "expected": "",
+   "evidence": "SRC-CAL countdown; OBS news-flow cal \"còn 5h13p\"",
+   "observed": false
+  },
+  {
+   "id": "CAL-countdown-59",
+   "area": "news/calendar",
+   "fn": "countdown label",
+   "input": {
+    "seconds": 59
+   },
+   "expected": "còn 0p",
+   "evidence": "SRC-CAL countdown; OBS news-flow cal \"còn 5h13p\"",
+   "observed": false
+  },
+  {
+   "id": "CAL-countdown-61",
+   "area": "news/calendar",
+   "fn": "countdown label",
+   "input": {
+    "seconds": 61
+   },
+   "expected": "còn 1p",
+   "evidence": "SRC-CAL countdown; OBS news-flow cal \"còn 5h13p\"",
+   "observed": false
+  },
+  {
+   "id": "CAL-countdown-19980",
+   "area": "news/calendar",
+   "fn": "countdown label",
+   "input": {
+    "seconds": 19980
+   },
+   "expected": "còn 5h33p",
+   "evidence": "SRC-CAL countdown; OBS news-flow cal \"còn 5h13p\"",
+   "observed": false
+  },
+  {
+   "id": "CAL-countdown-18300",
+   "area": "news/calendar",
+   "fn": "countdown label",
+   "input": {
+    "seconds": 18300
+   },
+   "expected": "còn 5h05p",
+   "evidence": "SRC-CAL countdown; OBS news-flow cal \"còn 5h13p\"",
+   "observed": false
+  },
+  {
+   "id": "CAL-countdown-212400",
+   "area": "news/calendar",
+   "fn": "countdown label",
+   "input": {
+    "seconds": 212400
+   },
+   "expected": "còn 2d11h",
+   "evidence": "SRC-CAL countdown; OBS news-flow cal \"còn 5h13p\"",
+   "observed": false
+  },
+  {
+   "id": "CAL-countdown-259200",
+   "area": "news/calendar",
+   "fn": "countdown label",
+   "input": {
+    "seconds": 259200
+   },
+   "expected": "còn 3d",
+   "evidence": "SRC-CAL countdown; OBS news-flow cal \"còn 5h13p\"",
+   "observed": false
+  },
+  {
+   "id": "CAL-big-CPI m/m",
+   "area": "news/calendar",
+   "fn": "high-impact title test for the countdown banner",
+   "input": {
+    "title": "CPI m/m"
+   },
+   "expected": true,
+   "evidence": "SRC-CAL BIG",
+   "observed": false
+  },
+  {
+   "id": "CAL-big-Federal Funds Rate",
+   "area": "news/calendar",
+   "fn": "high-impact title test for the countdown banner",
+   "input": {
+    "title": "Federal Funds Rate"
+   },
+   "expected": false,
+   "evidence": "SRC-CAL BIG",
+   "observed": false
+  },
+  {
+   "id": "CAL-big-FOMC Statement",
+   "area": "news/calendar",
+   "fn": "high-impact title test for the countdown banner",
+   "input": {
+    "title": "FOMC Statement"
+   },
+   "expected": true,
+   "evidence": "SRC-CAL BIG",
+   "observed": false
+  },
+  {
+   "id": "CAL-big-Non-Farm Employment Change",
+   "area": "news/calendar",
+   "fn": "high-impact title test for the countdown banner",
+   "input": {
+    "title": "Non-Farm Employment Change"
+   },
+   "expected": true,
+   "evidence": "SRC-CAL BIG",
+   "observed": false
+  },
+  {
+   "id": "CAL-big-Average Hourly Earnings m/m",
+   "area": "news/calendar",
+   "fn": "high-impact title test for the countdown banner",
+   "input": {
+    "title": "Average Hourly Earnings m/m"
+   },
+   "expected": false,
+   "evidence": "SRC-CAL BIG",
+   "observed": false
+  },
+  {
+   "id": "CAL-big-Retail Sales m/m",
+   "area": "news/calendar",
+   "fn": "high-impact title test for the countdown banner",
+   "input": {
+    "title": "Retail Sales m/m"
+   },
+   "expected": false,
+   "evidence": "SRC-CAL BIG",
+   "observed": false
+  },
+  {
+   "id": "CAL-big-Core PCE Price Index m/m",
+   "area": "news/calendar",
+   "fn": "high-impact title test for the countdown banner",
+   "input": {
+    "title": "Core PCE Price Index m/m"
+   },
+   "expected": true,
+   "evidence": "SRC-CAL BIG",
+   "observed": false
+  },
+  {
+   "id": "CAL-hot--121-none",
+   "area": "news/calendar",
+   "fn": "hot window → reload every 90 s instead of 30 min",
+   "input": {
+    "event": {
+     "kind": "macro",
+     "ts": 1000000,
+     "forecast": "0.3%",
+     "actual": ""
+    },
+    "now": 999879
+   },
+   "expected": false,
+   "evidence": "SRC-CAL isHot",
+   "observed": false
+  },
+  {
+   "id": "CAL-hot--120-none",
+   "area": "news/calendar",
+   "fn": "hot window → reload every 90 s instead of 30 min",
+   "input": {
+    "event": {
+     "kind": "macro",
+     "ts": 1000000,
+     "forecast": "0.3%",
+     "actual": ""
+    },
+    "now": 999880
+   },
+   "expected": true,
+   "evidence": "SRC-CAL isHot",
+   "observed": false
+  },
+  {
+   "id": "CAL-hot-5400-none",
+   "area": "news/calendar",
+   "fn": "hot window → reload every 90 s instead of 30 min",
+   "input": {
+    "event": {
+     "kind": "macro",
+     "ts": 1000000,
+     "forecast": "0.3%",
+     "actual": ""
+    },
+    "now": 1005400
+   },
+   "expected": true,
+   "evidence": "SRC-CAL isHot",
+   "observed": false
+  },
+  {
+   "id": "CAL-hot-5401-none",
+   "area": "news/calendar",
+   "fn": "hot window → reload every 90 s instead of 30 min",
+   "input": {
+    "event": {
+     "kind": "macro",
+     "ts": 1000000,
+     "forecast": "0.3%",
+     "actual": ""
+    },
+    "now": 1005401
+   },
+   "expected": false,
+   "evidence": "SRC-CAL isHot",
+   "observed": false
+  },
+  {
+   "id": "CAL-hot-100-0.3%",
+   "area": "news/calendar",
+   "fn": "hot window → reload every 90 s instead of 30 min",
+   "input": {
+    "event": {
+     "kind": "macro",
+     "ts": 1000000,
+     "forecast": "0.3%",
+     "actual": "0.3%"
+    },
+    "now": 1000100
+   },
+   "expected": false,
+   "evidence": "SRC-CAL isHot",
+   "observed": false
+  },
+  {
+   "id": "CAL-ccy-fallback-1",
+   "area": "news/calendar",
+   "fn": "saved currency not offered → USD",
+   "input": {
+    "saved": "SEK",
+    "currencies": [
+     "USD",
+     "EUR"
+    ]
+   },
+   "expected": "USD",
+   "evidence": "SRC-CAL load",
+   "observed": false
+  },
+  {
+   "id": "CAL-ccy-fallback-2",
+   "area": "news/calendar",
+   "fn": "saved currency not offered and no USD → ALL",
+   "input": {
+    "saved": "SEK",
+    "currencies": [
+     "EUR"
+    ]
+   },
+   "expected": "ALL",
+   "evidence": "SRC-CAL load",
+   "observed": false
+  },
+  {
+   "id": "CAL-filter-macro-USD",
+   "area": "news/calendar",
+   "fn": "kind + currency filter (currency narrows only macro rows; missing kind = macro)",
+   "input": {
+    "events": [
+     {
+      "id": 1,
+      "kind": "macro",
+      "ccy": "USD"
+     },
+     {
+      "id": 2,
+      "kind": "macro",
+      "ccy": "EUR"
+     },
+     {
+      "id": 3,
+      "kind": "earnings-us",
+      "ccy": "USD"
+     },
+     {
+      "id": 4,
+      "kind": "vn-event",
+      "ccy": "VND"
+     },
+     {
+      "id": 5,
+      "ccy": "JPY"
+     }
+    ],
+    "kind": "macro",
+    "ccy": "USD"
+   },
+   "expected": [
+    1
+   ],
+   "evidence": "SRC-CAL filtered",
+   "observed": false
+  },
+  {
+   "id": "CAL-filter-ALL-USD",
+   "area": "news/calendar",
+   "fn": "kind + currency filter (currency narrows only macro rows; missing kind = macro)",
+   "input": {
+    "events": [
+     {
+      "id": 1,
+      "kind": "macro",
+      "ccy": "USD"
+     },
+     {
+      "id": 2,
+      "kind": "macro",
+      "ccy": "EUR"
+     },
+     {
+      "id": 3,
+      "kind": "earnings-us",
+      "ccy": "USD"
+     },
+     {
+      "id": 4,
+      "kind": "vn-event",
+      "ccy": "VND"
+     },
+     {
+      "id": 5,
+      "ccy": "JPY"
+     }
+    ],
+    "kind": "ALL",
+    "ccy": "USD"
+   },
+   "expected": [
+    1,
+    3,
+    4
+   ],
+   "evidence": "SRC-CAL filtered",
+   "observed": false
+  },
+  {
+   "id": "CAL-filter-ALL-ALL",
+   "area": "news/calendar",
+   "fn": "kind + currency filter (currency narrows only macro rows; missing kind = macro)",
+   "input": {
+    "events": [
+     {
+      "id": 1,
+      "kind": "macro",
+      "ccy": "USD"
+     },
+     {
+      "id": 2,
+      "kind": "macro",
+      "ccy": "EUR"
+     },
+     {
+      "id": 3,
+      "kind": "earnings-us",
+      "ccy": "USD"
+     },
+     {
+      "id": 4,
+      "kind": "vn-event",
+      "ccy": "VND"
+     },
+     {
+      "id": 5,
+      "ccy": "JPY"
+     }
+    ],
+    "kind": "ALL",
+    "ccy": "ALL"
+   },
+   "expected": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "evidence": "SRC-CAL filtered",
+   "observed": false
+  },
+  {
+   "id": "CAL-filter-earnings-us-EUR",
+   "area": "news/calendar",
+   "fn": "kind + currency filter (currency narrows only macro rows; missing kind = macro)",
+   "input": {
+    "events": [
+     {
+      "id": 1,
+      "kind": "macro",
+      "ccy": "USD"
+     },
+     {
+      "id": 2,
+      "kind": "macro",
+      "ccy": "EUR"
+     },
+     {
+      "id": 3,
+      "kind": "earnings-us",
+      "ccy": "USD"
+     },
+     {
+      "id": 4,
+      "kind": "vn-event",
+      "ccy": "VND"
+     },
+     {
+      "id": 5,
+      "ccy": "JPY"
+     }
+    ],
+    "kind": "earnings-us",
+    "ccy": "EUR"
+   },
+   "expected": [
+    3
+   ],
+   "evidence": "SRC-CAL filtered",
+   "observed": false
+  },
+  {
+   "id": "CAL-filter-macro-ALL",
+   "area": "news/calendar",
+   "fn": "kind + currency filter (currency narrows only macro rows; missing kind = macro)",
+   "input": {
+    "events": [
+     {
+      "id": 1,
+      "kind": "macro",
+      "ccy": "USD"
+     },
+     {
+      "id": 2,
+      "kind": "macro",
+      "ccy": "EUR"
+     },
+     {
+      "id": 3,
+      "kind": "earnings-us",
+      "ccy": "USD"
+     },
+     {
+      "id": 4,
+      "kind": "vn-event",
+      "ccy": "VND"
+     },
+     {
+      "id": 5,
+      "ccy": "JPY"
+     }
+    ],
+    "kind": "macro",
+    "ccy": "ALL"
+   },
+   "expected": [
+    1,
+    2,
+    5
+   ],
+   "evidence": "SRC-CAL filtered",
+   "observed": false
+  },
+  {
+   "id": "NEWS-fresh-url-home",
+   "area": "news/feed",
+   "fn": "new-items poll query mirrors the active filters (endpoint path is ours)",
+   "input": {
+    "live": {
+     "after": "2026-12-02T02:12:56Z",
+     "category": "",
+     "page": 1,
+     "q": "",
+     "show_all": false,
+     "since": "7d",
+     "source": "",
+     "tier": "",
+     "urgency": false
+    }
+   },
+   "expected": "new_count?since=7d&after=2026-12-02T02%3A12%3A56Z",
+   "evidence": "SRC-FRESH; OBS ev/news-flow.har new_count request",
+   "observed": false
+  },
+  {
+   "id": "NEWS-fresh-off-page2",
+   "area": "news/feed",
+   "fn": "no poll on page > 1",
+   "input": {
+    "live": {
+     "after": "x",
+     "page": 2
+    }
+   },
+   "expected": null,
+   "evidence": "SRC-FRESH",
+   "observed": false
+  },
+  {
+   "id": "NEWS-fresh-off-search",
+   "area": "news/feed",
+   "fn": "no poll while a search query is active",
+   "input": {
+    "live": {
+     "after": "x",
+     "q": "fed",
+     "page": 1
+    }
+   },
+   "expected": null,
+   "evidence": "SRC-FRESH",
+   "observed": false
+  },
+  {
+   "id": "LS-norm",
+   "area": "analysis/list-state",
+   "fn": "query normalisation (sorted key=value) for scroll-restore equality",
+   "input": {
+    "a": "?sort=mc_desc&q=fpt",
+    "b": "?q=fpt&sort=mc_desc"
+   },
+   "expected": true,
+   "evidence": "SRC-LS norm",
+   "observed": false
+  },
+  {
+   "id": "LS-params-url",
+   "area": "analysis/list-state",
+   "fn": "URL that carries sort wins over the saved snapshot",
+   "input": {
+    "url": "?sort=pe_asc",
+    "saved": {
+     "t": 0,
+     "q": "q=fpt&sort=mc_desc"
+    },
+    "nowMs": 1000
+   },
+   "expected": "sort=pe_asc",
+   "evidence": "SRC-LS params",
+   "observed": false
+  },
+  {
+   "id": "LS-params-saved",
+   "area": "analysis/list-state",
+   "fn": "bare URL uses a snapshot younger than 6 h",
+   "input": {
+    "url": "?hubtheme=dark",
+    "saved": {
+     "t": 0,
+     "q": "q=fpt&sort=mc_desc"
+    },
+    "nowMs": 3600000
+   },
+   "expected": "q=fpt&sort=mc_desc",
+   "evidence": "SRC-LS params",
+   "observed": false
+  },
+  {
+   "id": "LS-params-expired",
+   "area": "analysis/list-state",
+   "fn": "snapshot older than 6 h is ignored",
+   "input": {
+    "url": "?hubtheme=dark",
+    "saved": {
+     "t": 0,
+     "q": "q=fpt&sort=mc_desc"
+    },
+    "nowMs": 21600001
+   },
+   "expected": "hubtheme=dark",
+   "evidence": "SRC-LS params",
+   "observed": false
+  },
+  {
+   "id": "WL-csv-export",
+   "area": "analysis/watchlist",
+   "fn": "CSV export of all lists: UTF-8 BOM, CRLF, header watchlist,symbol, lists sorted by name, RFC-4180 quoting",
+   "input": {
+    "store": {
+     "Cổ tức, cao": [
+      "VNM",
+      "GAS"
+     ],
+     "B": [
+      "FPT"
+     ]
+    }
+   },
+   "expected": "﻿watchlist,symbol\r\nB,FPT\r\n\"Cổ tức, cao\",VNM\r\n\"Cổ tức, cao\",GAS\r\n",
+   "evidence": "SRC-WL exportCsv",
+   "observed": false
+  },
+  {
+   "id": "WL-slug",
+   "area": "analysis/watchlist",
+   "fn": "file-name slug of a list name",
+   "input": {
+    "name": "Cổ tức cao!"
+   },
+   "expected": "co-tuc-cao",
+   "evidence": "SRC-WL slugify",
+   "observed": false,
+   "note": "NFD does not decompose đ, so a name with đ loses that letter; the rebuild should map đ→d first"
+  },
+  {
+   "id": "OBS-SCR-search",
+   "area": "analysis/screener",
+   "fn": "search box filters symbol+name (case-insensitive substring) and writes q to URL",
+   "input": {
+    "q": "ngân hàng"
+   },
+   "expected": {
+    "count": "30 mã",
+    "url": "?q=ng%C3%A2n+h%C3%A0ng&sort=mc_desc&hubtheme=dark"
+   },
+   "evidence": "D-PCB step search",
+   "observed": true
+  },
+  {
+   "id": "OBS-SCR-preset",
+   "area": "analysis/screener",
+   "fn": "preset deep_value sets P/B≤1, P/E≤10, D/E≤1.5 and shows its description",
+   "input": {
+    "preset": "deep_value"
+   },
+   "expected": {
+    "count": "367 mã",
+    "desc": "P/B ≤1.0 và P/E ≤10. Phù hợp ưa rủi ro thấp, chấp nhận tăng trưởng chậm.",
+    "url": "?pe_max=10&pb_max=1&de_max=1.5&sort=mc_desc&hubtheme=dark"
+   },
+   "evidence": "D-PCB step preset",
+   "observed": true
+  },
+  {
+   "id": "OBS-SCR-sort-toggle",
+   "area": "analysis/screener",
+   "fn": "clicking the active sort header flips desc→asc; new header starts desc",
+   "input": {
+    "clicks": [
+     "pe",
+     "pe"
+    ]
+   },
+   "expected": [
+    "?pe_max=10&pb_max=1&de_max=1.5&sort=pe_desc&hubtheme=dark",
+    "?pe_max=10&pb_max=1&de_max=1.5&sort=pe_asc&hubtheme=dark"
+   ],
+   "evidence": "D-PCB steps sort-pe/sort-pe2",
+   "observed": true
+  },
+  {
+   "id": "OBS-SCR-industry",
+   "area": "analysis/screener",
+   "fn": "industry link narrows to that industry (ind param, URL-encoded)",
+   "input": {},
+   "expected": {
+    "count": "3 mã",
+    "url": "?ind=Ph%E1%BA%A7n+m%E1%BB%81m+%26+D%E1%BB%8Bch+v%E1%BB%A5+M%C3%A1y+t%C3%ADnh&pe_max=10&pb_max=1&de_max=1.5&sort=pe_asc&hubtheme=dark"
+   },
+   "evidence": "D-PCB step industry-link",
+   "observed": true
+  },
+  {
+   "id": "OBS-SCR-reset",
+   "area": "analysis/screener",
+   "fn": "reset clears every filter and returns to sort=mc_desc",
+   "input": {},
+   "expected": {
+    "count": "1.518 mã",
+    "url": "?sort=mc_desc&hubtheme=dark"
+   },
+   "evidence": "D-PCB step reset",
+   "observed": true
+  },
+  {
+   "id": "OBS-SCR-moat-disc",
+   "area": "analysis/screener",
+   "fn": "moat=wide + disc_min=20",
+   "input": {},
+   "expected": [
+    "107 mã",
+    {
+     "count": "54 mã",
+     "url": "?moat=wide&disc_min=20&sort=mc_desc&hubtheme=dark"
+    }
+   ],
+   "evidence": "D-PCB steps moat/disc",
+   "observed": true
+  },
+  {
+   "id": "OBS-SCR-wlonly-empty",
+   "area": "analysis/screener",
+   "fn": "watchlist-only with no active list → empty table message",
+   "input": {},
+   "expected": {
+    "count": "0 mã",
+    "body": "Không có mã thoả tiêu chí."
+   },
+   "evidence": "D-PCB step wl-only",
+   "observed": true
+  },
+  {
+   "id": "OBS-SCR-bulk-empty",
+   "area": "analysis/screener",
+   "fn": "bulk popover with no lists",
+   "input": {},
+   "expected": "Bulk: 54 mã đang lọc\n×\nChưa có watchlist — tạo mới bên dưới.\n+ Tạo",
+   "evidence": "D-PCB step bulkstar",
+   "observed": true
+  },
+  {
+   "id": "OBS-SRCH-vnm",
+   "area": "analysis/search",
+   "fn": "header search \"vnm\" suggestions",
+   "input": {
+    "q": "vnm"
+   },
+   "expected": [
+    "VNM CTCP Sữa Việt Nam Sản xuất thực phẩm"
+   ],
+   "evidence": "D-PCB step hdr-search",
+   "observed": true
+  },
+  {
+   "id": "OBS-IPE-table-indexval",
+   "area": "analysis/index-pe",
+   "fn": "valuation table rows (name, current, mean, ±1σ, percentile, zone) for window 10",
+   "input": {
+    "window": "10"
+   },
+   "expected": [
+    "VN-Index 10.44 15.2 12.8–17.5 1% Rẻ so với lịch sử",
+    "VN30 10.41 15.2 12.1–18.3 0% Rẻ so với lịch sử",
+    "S&P 500 23.55 25.2 21.5–28.9 40% Quanh mức thường",
+    "S&P 500 — CAPE 36.44 32.8 28.9–36.8 74% Quanh mức thường",
+    "Nasdaq 100 25.47 27.6 22.8–32.3 41% Quanh mức thường",
+    "Nikkei 225 18.62 19.4 16.2–22.6 46% Quanh mức thường",
+    "DAX (proxy: thị trường Đức)proxy 17.27 14.2 11.7–16.7 81% Đắt so với lịch sử"
+   ],
+   "evidence": "D-PCB step indexval (values are 2026-12-02 data; check structure and rules, not the numbers)",
+   "observed": true
+  },
+  {
+   "id": "OBS-IPE-table-w5",
+   "area": "analysis/index-pe",
+   "fn": "valuation table rows (name, current, mean, ±1σ, percentile, zone) for window 5",
+   "input": {
+    "window": "5"
+   },
+   "expected": [
+    "VN-Index 10.44 13.7 12.1–15.3 1% Rẻ so với lịch sử",
+    "VN30 10.41 12.9 11.4–14.4 1% Rẻ so với lịch sử",
+    "S&P 500 23.55 25.1 22.7–27.6 33% Quanh mức thường",
+    "S&P 500 — CAPE 36.44 34.3 30.2–38.5 61% Quanh mức thường",
+    "Nasdaq 100 25.47 30.1 26.0–34.1 18% Rẻ so với lịch sử",
+    "Nikkei 225 18.62 20.0 17.2–22.9 34% Quanh mức thường",
+    "DAX (proxy: thị trường Đức)proxy 17.27 14.7 11.6–17.8 66% Quanh mức thường"
+   ],
+   "evidence": "D-PCB step w5 (values are 2026-12-02 data; check structure and rules, not the numbers)",
+   "observed": true
+  },
+  {
+   "id": "OBS-IPE-table-w20",
+   "area": "analysis/index-pe",
+   "fn": "valuation table rows (name, current, mean, ±1σ, percentile, zone) for window 20",
+   "input": {
+    "window": "20"
+   },
+   "expected": [
+    "VN-Index 10.44 14.4 11.8–17.0 6% Rẻ so với lịch sử",
+    "VN30 10.41 14.9 12.2–17.6 0% Rẻ so với lịch sử",
+    "S&P 500 23.55 25.6 9.4–41.9 58% Quanh mức thường",
+    "S&P 500 — CAPE 36.44 27.9 21.7–34.0 87% Đắt so với lịch sử",
+    "Nasdaq 100 25.47 22.8 15.9–29.7 66% Quanh mức thường",
+    "Nikkei 225 18.62 21.2 8.6–33.8 44% Quanh mức thường",
+    "DAX (proxy: thị trường Đức)proxy 17.27 12.8 10.3–15.3 91% Đắt so với lịch sử"
+   ],
+   "evidence": "D-PCB step w20 (values are 2026-12-02 data; check structure and rules, not the numbers)",
+   "observed": true
+  },
+  {
+   "id": "OBS-IPE-table-wall",
+   "area": "analysis/index-pe",
+   "fn": "valuation table rows (name, current, mean, ±1σ, percentile, zone) for window all",
+   "input": {
+    "window": "all"
+   },
+   "expected": [
+    "VN-Index 10.44 14.4 11.8–17.0 6% Rẻ so với lịch sử",
+    "VN30 10.41 14.9 12.2–17.6 0% Rẻ so với lịch sử",
+    "S&P 500 23.55 16.2 7.7–24.8 89% Đắt so với lịch sử",
+    "S&P 500 — CAPE 36.44 17.4 9.9–25.0 97% Đắt so với lịch sử",
+    "Nasdaq 100 25.47 27.8 16.0–39.7 52% Quanh mức thường",
+    "Nikkei 225 18.62 21.1 9.1–33.1 43% Quanh mức thường",
+    "DAX (proxy: thị trường Đức)proxy 17.27 14.8 10.6–19.0 74% Quanh mức thường"
+   ],
+   "evidence": "D-PCB step wall (values are 2026-12-02 data; check structure and rules, not the numbers)",
+   "observed": true
+  },
+  {
+   "id": "OBS-IPE-cape",
+   "area": "analysis/index-pe",
+   "fn": "CAPE row → title without \" — P/E\", legend label CAPE, source note",
+   "input": {
+    "row": "sp500_cape"
+   },
+   "expected": {
+    "title": "S&P 500 — CAPE",
+    "legend": "CAPE\nTrung bình\n±1σ",
+    "note": "Nguồn: multpl"
+   },
+   "evidence": "D-PCB step cape",
+   "observed": true
+  },
+  {
+   "id": "OBS-IPE-clip",
+   "area": "analysis/index-pe",
+   "fn": "Nikkei all-history chart notes the clipped spike",
+   "input": {
+    "row": "jp225",
+    "window": "all"
+   },
+   "expected": {
+    "title": "Nikkei 225 — P/E",
+    "note": "Nguồn: Nikkei · trục cắt đỉnh 172.9 (24/03/2009)"
+   },
+   "evidence": "D-PCB step jp225",
+   "observed": true
+  },
+  {
+   "id": "OBS-IPE-tip",
+   "area": "analysis/index-pe",
+   "fn": "hover tooltip format dd/mm/yyyy · P/E x.xx",
+   "input": {},
+   "expected": "21/07/2015 · P/E 20.67",
+   "evidence": "D-PCB step hover",
+   "observed": true
+  },
+  {
+   "id": "OBS-IPE-mobile",
+   "area": "analysis/index-pe",
+   "fn": "≤560 px hides ±1σ column, shows short zone label",
+   "input": {
+    "width": 390
+   },
+   "expected": {
+    "hiddenSd": "none",
+    "zs": "inline"
+   },
+   "evidence": "D-PCB step mobile",
+   "observed": true
+  },
+  {
+   "id": "OBS-CRY-filter",
+   "area": "analysis/crypto",
+   "fn": "sort by revenue then P/E ≤ 30",
+   "input": {},
+   "expected": [
+    "?sort=rev_desc&hubtheme=dark",
+    {
+     "count": "149 dự án",
+     "url": "?pe_max=30&sort=rev_desc&hubtheme=dark"
+    }
+   ],
+   "evidence": "D-PCB steps crypto-*",
+   "observed": true
+  },
+  {
+   "id": "OBS-US-filter",
+   "area": "analysis/us",
+   "fn": "US screener P/E ≤ 15 count; sort by DCF ±% desc",
+   "input": {},
+   "expected": [
+    "83 mã",
+    "CMCSA"
+   ],
+   "evidence": "D-PCB steps us-*",
+   "observed": true
+  },
+  {
+   "id": "OBS-US-stock",
+   "area": "analysis/us",
+   "fn": "US stock page sections",
+   "input": {
+    "sym": "AAPL"
+   },
+   "expected": [
+    "AAPL\n— Apple Inc.",
+    "Phân tích cơ bản 4 năm",
+    "Định giá (Valuation)",
+    "Phân tích kịch bản — độ nhạy theo tăng trưởng",
+    "Dòng tiền dự phóng qua các năm",
+    "Tham số đang dùng",
+    "Phân tích tổng quan",
+    "Lợi thế cạnh tranh (moat) — 5 chiều Buffett/Pat Dorsey",
+    "Dòng tiền & vị thế",
+    "Nội bộ (Form 4)",
+    "Tổ chức (13F, theo quý)",
+    "Bán khống (FINRA, 2 tuần/kỳ) · 0.99% float",
+    "Báo cáo tài chính (4 năm, USD)",
+    "Kết quả kinh doanh",
+    "Cân đối kế toán",
+    "Dòng tiền",
+    "Chỉ số tài chính (nguồn Nasdaq)"
+   ],
+   "evidence": "D-PCB step us-stock",
+   "observed": true
+  },
+  {
+   "id": "OBS-CMP-url",
+   "area": "analysis/compare",
+   "fn": "compare picks write domain + symbols to URL; domain switch clears",
+   "input": {
+    "picks": [
+     "FPT",
+     "CMG"
+    ]
+   },
+   "expected": [
+    "?domain=stocks&symbols=FPT%2CCMG&hubtheme=dark",
+    {
+     "url": "?domain=crypto&hubtheme=dark",
+     "sel": "Chưa chọn mã nào."
+    }
+   ],
+   "evidence": "D-PCB steps cmp-*",
+   "observed": true
+  },
+  {
+   "id": "OBS-TICK-verdict",
+   "area": "analysis/ticker",
+   "fn": "VN ticker verdict sentence",
+   "input": {
+    "sym": "FPT"
+   },
+   "expected": "Giá thị trường 45,600 > Định giá nội tại 44,202 → Trên định giá nội tại\n\nQuan sát dữ liệu, không phải khuyến nghị giao dịch.",
+   "evidence": "D-PCB step ticker",
+   "observed": true
+  },
+  {
+   "id": "OBS-BDS-legends",
+   "area": "bds/map",
+   "fn": "national legend per category",
+   "input": {
+    "cats": [
+     "dat",
+     "nha-rieng",
+     "chung-cu"
+    ]
+   },
+   "expected": [
+    "<15\n15–30\n30–50\n50–80\n80–130\n>130\n—\ntr/m² (giá rao, trung vị các quận)",
+    "<20\n20–40\n40–70\n70–110\n110–170\n>170\n—\ntr/m² (giá rao, trung vị các quận)",
+    "<18\n18–28\n28–42\n42–60\n60–85\n>85\n—\ntr/m² (giá rao, trung vị các quận)"
+   ],
+   "evidence": "D-BDS steps home/cat-*",
+   "observed": true
+  },
+  {
+   "id": "OBS-BDS-tips",
+   "area": "bds/map",
+   "fn": "tooltip texts for a province without this category and without any price",
+   "input": {},
+   "expected": [
+    "Ninh Bình\nchưa có giá loại này",
+    "Lạng Sơn\nchưa có dữ liệu giá"
+   ],
+   "evidence": "D-BDS steps hover-*",
+   "observed": true
+  },
+  {
+   "id": "OBS-BDS-filters",
+   "area": "bds/screener",
+   "fn": "search, category, min price, min yield → counts + URL",
+   "input": {},
+   "expected": [
+    {
+     "count": "3 chuỗi",
+     "url": "?q=c%E1%BA%A7u+gi%E1%BA%A5y&sort=p_desc&hubtheme=dark"
+    },
+    {
+     "count": "104 chuỗi",
+     "url": "?cat=chung-cu&sort=p_desc&hubtheme=dark"
+    },
+    {
+     "count": "14 chuỗi",
+     "url": "?cat=chung-cu&p_min=100&sort=p_desc&hubtheme=dark"
+    },
+    {
+     "count": "8 chuỗi",
+     "url": "?cat=chung-cu&p_min=100&y_min=3&sort=p_desc&hubtheme=dark",
+     "rows": [
+      "Quận 1 TP.HCM Chung cư 277,2 +15,3 3,2 Thuê đỡ giá",
+      "Bình Thạnh TP.HCM Chung cư 112,5 +13,7 4,1 Cân bằng",
+      "Quận 10 TP.HCM Chung cư 106,6 +6,8 3,3 Cân bằng",
+      "Cầu Giấy Hà Nội Chung cư 106,4 +17,0 3,4 Cân bằng",
+      "Thanh Xuân Hà Nội Chung cư 106,3 +19,6 3,1 Kỳ vọng cao"
+     ]
+    }
+   ],
+   "evidence": "D-BDS steps f-*",
+   "observed": true
+  },
+  {
+   "id": "OBS-BDS-sort-reset",
+   "area": "bds/screener",
+   "fn": "sort headers start desc; reset → sort=p_desc; category link → cat=",
+   "input": {},
+   "expected": [
+    {
+     "url": "?cat=chung-cu&p_min=100&y_min=3&sort=y_desc&hubtheme=dark"
+    },
+    {
+     "url": "?cat=chung-cu&p_min=100&y_min=3&sort=cagr_desc&hubtheme=dark"
+    },
+    {
+     "count": "559 chuỗi",
+     "url": "?sort=p_desc&hubtheme=dark"
+    },
+    {
+     "count": "305 chuỗi",
+     "url": "?cat=dat&sort=p_desc&hubtheme=dark"
+    }
+   ],
+   "evidence": "D-BDS",
+   "observed": true
+  },
+  {
+   "id": "OBS-BDS-trend",
+   "area": "bds/trend",
+   "fn": "region dropdown, label with series count, table title with span",
+   "input": {},
+   "expected": [
+    {
+     "title": "🇻🇳 Toàn quốc · Chung cư — mới nhất + %9 năm",
+     "btn": "🇻🇳 Toàn quốc"
+    },
+    {
+     "opts": [
+      "🇻🇳 Toàn quốc",
+      "──── theo tỉnh ────",
+      "Hà Nội (74)",
+      "TP.HCM (93)",
+      "Đà Nẵng (30)",
+      "Hải Phòng (34)"
+     ]
+    },
+    {
+     "title": "TP.HCM · Chung cư — mới nhất + %7 năm",
+     "btn": "TP.HCM (93)",
+     "cats": [
+      "Chung cư",
+      "Nhà riêng",
+      "Đất"
+     ],
+     "tbl": "QUẬN/HUYỆN\tGIÁ MỚI NHẤT\t%7 NĂM\tĐẦU CHUỖI\nQuan 1\t277,2 tr/m²\t152%\t110 tr/m²\nBinh Thanh\t112,5 tr/m²\t130,1%\t48.9 tr/m²\nQuan 10\t106,6 tr/m²\t53,8%\t69.3 tr/m²\nQuan 5\t104,6 tr/m²\t84,5%\t56.7 tr/m²\nQuan 3\t104,4 tr/m²\t24%\t84.2 tr/m²\nQuan 4\t96,1 tr/m²\t48,1%\t64.9 tr/m²\nPhu Nhuan\t89,3 tr/m²\t53,7%\t58.1 tr/m²\nQuan 7\t80,8 tr/m²\t100%\t40.4 tr/m²\nQuan 11\t80,8 tr/m²\t101%\t40.2 tr/m²\nNha Be\t69,3 tr/m²\t105%\t33.8 tr/m²\nT"
+    },
+    {
+     "title": "TP.HCM · Đất — mới nhất + %7 năm"
+    },
+    {
+     "legendOrient": "h"
+    }
+   ],
+   "evidence": "D-BDS trend steps",
+   "observed": true
+  },
+  {
+   "id": "OBS-BDS-prov-legend",
+   "area": "bds/province-map",
+   "fn": "per-province quantile legend (Hà Nội, đất then chung cư) and tooltip",
+   "input": {},
+   "expected": [
+    {
+     "legend": "<31\n31–56\n56–110\n110–200\n200–305\n>305\n—\ntr/m² (giá rao · thang riêng theo tỉnh)"
+    },
+    {
+     "legend": "<48\n48–70\n70–87\n87–100\n100–125\n>125\n—\ntr/m² (giá rao · thang riêng theo tỉnh)"
+    },
+    {
+     "tip": "Cầu Giấy\n106.4 tr/m²"
+    }
+   ],
+   "evidence": "D-BDS province steps",
+   "observed": true
+  },
+  {
+   "id": "OBS-BDS-district",
+   "area": "bds/district",
+   "fn": "district summary table",
+   "input": {},
+   "expected": [
+    "LOẠI HÌNH\tGIÁ MỚI NHẤT\tTĂNG GIÁ (%/NĂM)\tĐẦU CHUỖI\tSỐ TIN\tLỢI SUẤT (%)\tĐỊNH GIÁ\nChung cư\t106.4 tr/m²\t+17.0% /6.5năm\t38.3 tr/m²\t997\t3.4%\t🟡 Cân bằng\nNhà riêng\t347.7 tr/m²\t+16.8% /6.2năm\t131.5 tr/m²\t804\t2.5%\t🔴 Kỳ vọng cao\nĐất\t334.6 tr/m²\t+16.1% /6.2năm\t131.7 tr/m²\t55\t—\t—"
+   ],
+   "evidence": "D-BDS step district",
+   "observed": true
+  },
+  {
+   "id": "OBS-NEWS-live",
+   "area": "news/feed",
+   "fn": "page state object on home, topic page 2 and search",
+   "input": {},
+   "expected": [
+    "{\"after\":\"2026-12-02T02:12:56.300067+00:00\",\"bust\":true,\"category\":\"\",\"page\":1,\"q\":\"\",\"show_all\":false,\"since\":\"7d\",\"source\":\"\",\"tier\":\"\",\"urgency\":false}",
+    "{\"after\":\"2026-12-02T00:59:25.500701+00:00\",\"category\":\"crypto\",\"page\":2,\"q\":\"\",\"show_all\":false,\"since\":\"7d\",\"source\":\"\",\"tier\":\"\",\"urgency\":false}",
+    "{\"after\":\"2026-12-01T22:50:45.237172+00:00\",\"category\":\"\",\"page\":1,\"q\":\"fed\",\"show_all\":false,\"since\":\"7d\",\"source\":\"\",\"tier\":\"\",\"urgency\":false}",
+    "{\"after\":\"2026-12-02T02:12:56.300067+00:00\",\"category\":\"\",\"page\":1,\"q\":\"\",\"show_all\":true,\"since\":\"7d\",\"source\":\"\",\"tier\":\"\",\"urgency\":false}"
+   ],
+   "evidence": "D-NEWS",
+   "observed": true
+  },
+  {
+   "id": "OBS-NEWS-suggest",
+   "area": "news/search",
+   "fn": "suggest items for \"bitcoin\" (8 max), ArrowDown highlights first, Esc hides",
+   "input": {
+    "q": "bitcoin"
+   },
+   "expected": {
+    "n": 8,
+    "active": "Bitcoin tăng 4% trong một giờ\nr/Bitcoin",
+    "hidden": true
+   },
+   "evidence": "D-NEWS",
+   "observed": true
+  },
+  {
+   "id": "OBS-NEWS-pager",
+   "area": "news/feed",
+   "fn": "topic feed pagination: 50 per page, \"N kết quả • trang p/P\", \"Sau →\" link",
+   "input": {},
+   "expected": [
+    {
+     "head": "761 kết quả • trang 1/16",
+     "pager": [
+      "/topic/crypto?hubtheme=dark&page=2 Sau →"
+     ]
+    },
+    "761 kết quả • trang 2/16"
+   ],
+   "evidence": "D-NEWS",
+   "observed": true
+  },
+  {
+   "id": "OBS-CAL",
+   "area": "news/calendar",
+   "fn": "defaults macro+USD (12 rows), ALL kinds (64), ALL ccy (97), earnings row format, VN event row format",
+   "input": {},
+   "expected": [
+    {
+     "cd": "⏳\nCPI m/m\n🇨🇭\nT4 02/12 14:30 · còn 5h13p",
+     "n": 12,
+     "ls": "{\"k\":null,\"c\":null}"
+    },
+    {
+     "n": 64,
+     "pills": "Mọi tiền tệ 🇺🇸 USD 🇪🇺 EUR 🇬🇧 GBP 🇯🇵 JPY 🇦🇺 AUD 🇨🇦 CAD 🇨🇭 CHF 🇳🇿 NZD 🇻🇳 VND"
+    },
+    {
+     "n": 97,
+     "ls": "{\"k\":\"ALL\",\"c\":\"ALL\"}"
+    },
+    {
+     "n": 50,
+     "pills": 0,
+     "first": "T4 02/12\n🇺🇸 USD\nBMO — Bank Of Montreal\nEPS dự báo $2.66 (năm ngoái $2.36) · Trước giờ · vốn hóa $110,520,353,000"
+    },
+    {
+     "n": 2,
+     "first": "T2 28/12\n🇻🇳 VND\nSAB — Cổ tức bằng tiền\nTrả cổ tức năm 2026 (3000 đ/cp)"
+    }
+   ],
+   "evidence": "D-NEWS cal steps",
+   "observed": true
+  },
+  {
+   "id": "OBS-PRED-tab",
+   "area": "news/predictions",
+   "fn": "merged card tabs switch panes and aria-selected",
+   "input": {},
+   "expected": [
+    "Kalshi:false",
+    "Polymarket:true"
+   ],
+   "evidence": "D-NEWS step pred-tab",
+   "observed": true
+  },
+  {
+   "id": "OBS-NEWS-mobile-nav",
+   "area": "news/layout",
+   "fn": "390 px: section nav scrolls horizontally (overflow-x auto)",
+   "input": {
+    "width": 390
+   },
+   "expected": {
+    "sw": 1001,
+    "cw": 390,
+    "sl": 0,
+    "ox": "auto"
+   },
+   "evidence": "D-NEWS step mobile-read",
+   "observed": true
+  }
+ ]
+}

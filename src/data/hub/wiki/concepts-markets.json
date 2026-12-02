@@ -1,0 +1,577 @@
+[
+  {
+    "slug": "start-here",
+    "domain": "nav",
+    "tags": [
+      "basics"
+    ],
+    "tools": [
+      "chart",
+      "training"
+    ],
+    "read": {
+      "vi": [
+        "forex-la-gi-huong-dan-cho-nguoi-moi",
+        "tien-dien-tu-la-gi-huong-dan-cho-nguoi-moi"
+      ],
+      "en": [
+        "forex-trading-for-beginners-what-is-forex",
+        "what-is-crypto-beginner-guide"
+      ]
+    },
+    "vi": {
+      "title": "Bắt đầu từ đây",
+      "sum": "Lộ trình đọc 5 bước cho người mới, từ đơn vị giao dịch tới kế hoạch và backtest.",
+      "body": [
+        "Wiki này gom các khái niệm trader gặp hằng ngày. Mỗi trang ngắn, có công thức khi cần và dẫn sang bài viết dài hơn trên BackComTrader.",
+        "## Lộ trình gợi ý",
+        "- **Bước 1 — Đơn vị:** [[forex]], [[pip]], [[lot]], [[spread]] và [[bid-ask]].",
+        "- **Bước 2 — Đòn bẩy:** [[leverage]], [[margin]], [[margin-call]] và [[liquidation]] với crypto.",
+        "- **Bước 3 — Lệnh:** [[market-order]], [[limit-order]], [[stop-loss]], [[take-profit]] và [[slippage]].",
+        "- **Bước 4 — Rủi ro:** [[position-sizing]], [[risk-reward]], [[expectancy]], [[drawdown]].",
+        "- **Bước 5 — Quy trình:** [[trading-plan]], [[trading-journal]], [[backtest]] rồi [[paper-trading]].",
+        "## Luyện tập",
+        "Mẹo tìm kiếm và sơ đồ có ở [[how-to-use-wiki]]. Đọc xong một nhóm, mở tab Training để luyện trên dữ liệu quá khứ với tài khoản ảo, hoặc tab Quant để kiểm tra một quy tắc trên nhiều năm dữ liệu."
+      ]
+    },
+    "en": {
+      "title": "Start here",
+      "sum": "A five-step reading path for beginners, from trading units to a plan and a backtest.",
+      "body": [
+        "This wiki collects the concepts traders meet every day. Each page is short, shows a formula where one helps, and links to a longer BackComTrader article.",
+        "## Suggested path",
+        "- **Step 1 — Units:** [[forex]], [[pip]], [[lot]], [[spread]] and [[bid-ask]].",
+        "- **Step 2 — Leverage:** [[leverage]], [[margin]], [[margin-call]] and, for crypto, [[liquidation]].",
+        "- **Step 3 — Orders:** [[market-order]], [[limit-order]], [[stop-loss]], [[take-profit]] and [[slippage]].",
+        "- **Step 4 — Risk:** [[position-sizing]], [[risk-reward]], [[expectancy]], [[drawdown]].",
+        "- **Step 5 — Process:** [[trading-plan]], [[trading-journal]], [[backtest]], then [[paper-trading]].",
+        "## Practise",
+        "Search and graph tips are in [[how-to-use-wiki]]. After each group, open the Training tab to practise on past data with a virtual account, or the Quant tab to test a rule over years of data."
+      ]
+    }
+  },
+  {
+    "slug": "how-to-use-wiki",
+    "domain": "nav",
+    "tags": [
+      "basics"
+    ],
+    "tools": [],
+    "read": {
+      "vi": [],
+      "en": []
+    },
+    "vi": {
+      "title": "Cách dùng wiki",
+      "sum": "Tìm kiếm, sơ đồ liên kết, liên kết ngược và chế độ đọc.",
+      "body": [
+        "## Tìm kiếm",
+        "Bấm ô Tìm kiếm hoặc nhấn `Ctrl K` (`/` cũng được). Gõ không dấu vẫn tìm ra, ví dụ \"rui ro\" khớp \"rủi ro\". Dùng phím mũi tên để chọn, Enter để mở.",
+        "## Sơ đồ và liên kết ngược",
+        "Cột phải vẽ sơ đồ các trang nối với trang đang đọc. Chấm đã xem có màu khác. Mục Liên kết ngược liệt kê những trang nhắc tới trang này, rất hữu ích để đi từ khái niệm sang ứng dụng, ví dụ từ [[atr]] sang [[stop-loss]].",
+        "## Chế độ đọc",
+        "Nút chế độ đọc ẩn hai cột bên để tập trung vào nội dung. Lựa chọn được nhớ trên thiết bị này.",
+        "Quay lại [[start-here]] nếu chưa biết đọc gì trước."
+      ]
+    },
+    "en": {
+      "title": "How to use this wiki",
+      "sum": "Search, the link graph, backlinks and reader mode.",
+      "body": [
+        "## Search",
+        "Click the search box or press `Ctrl K` (or `/`). Accents are optional in Vietnamese queries. Use the arrow keys to pick a result and Enter to open it.",
+        "## Graph and backlinks",
+        "The right column draws the pages linked to the one you are reading. Visited dots get a different colour. Backlinks list the pages that mention this one, which is handy for going from a concept to its use, for example from [[atr]] to [[stop-loss]].",
+        "## Reader mode",
+        "Reader mode hides both side columns so you can focus on the text. The choice is remembered on this device.",
+        "Go back to [[start-here]] if you are not sure what to read first."
+      ]
+    }
+  },
+  {
+    "slug": "forex",
+    "domain": "markets",
+    "tags": [
+      "basics",
+      "forex"
+    ],
+    "tools": [
+      "sessions",
+      "chart"
+    ],
+    "read": {
+      "vi": [
+        "forex-la-gi-huong-dan-cho-nguoi-moi",
+        "forex-co-hop-phap-o-viet-nam-khong"
+      ],
+      "en": [
+        "forex-trading-for-beginners-what-is-forex",
+        "is-forex-trading-legal-in-vietnam"
+      ]
+    },
+    "vi": {
+      "title": "Forex",
+      "sum": "Thị trường ngoại hối: mua một đồng tiền và bán đồng khác theo cặp.",
+      "body": [
+        "Forex là thị trường trao đổi tiền tệ. Giá luôn báo theo **cặp**: EURUSD = 1,0850 nghĩa là 1 euro đổi được 1,0850 USD. Đồng đứng trước là đồng cơ sở, đồng đứng sau là đồng định giá.",
+        "## Đặc điểm chính",
+        "- Giao dịch 24 giờ từ thứ Hai tới thứ Sáu, chia thành các [[trading-sessions|phiên]] Á, Âu, Mỹ.",
+        "- Trader cá nhân thường giao dịch qua [[cfd]] của broker, với [[leverage|đòn bẩy]] và [[margin|ký quỹ]].",
+        "- Biến động đo bằng [[pip]], khối lượng đo bằng [[lot]], chi phí chính là [[spread]], [[commission]] và [[swap-fee]].",
+        "Vàng (XAUUSD) thường được broker xếp cùng nhóm forex dù là hàng hóa. Với crypto, xem [[spot-vs-futures]] và [[stablecoin]]."
+      ]
+    },
+    "en": {
+      "title": "Forex",
+      "sum": "The foreign-exchange market: buying one currency while selling another, quoted in pairs.",
+      "body": [
+        "Forex is the currency exchange market. Prices are always quoted as a **pair**: EURUSD = 1.0850 means one euro buys 1.0850 US dollars. The first currency is the base, the second is the quote currency.",
+        "## Key traits",
+        "- It trades 24 hours a day, Monday to Friday, across the Asian, European and US [[trading-sessions|sessions]].",
+        "- Retail traders usually trade it through a broker's [[cfd|CFDs]], with [[leverage]] and [[margin]].",
+        "- Moves are measured in [[pip|pips]], size in [[lot|lots]], and the main costs are [[spread]], [[commission]] and [[swap-fee|swap]].",
+        "Gold (XAUUSD) is usually listed with forex by brokers, even though it is a commodity. For crypto, see [[spot-vs-futures]] and [[stablecoin]]."
+      ]
+    }
+  },
+  {
+    "slug": "cfd",
+    "domain": "markets",
+    "tags": [
+      "basics",
+      "forex",
+      "risk"
+    ],
+    "tools": [],
+    "read": {
+      "vi": [
+        "cfd-la-gi-giao-dich-cfd"
+      ],
+      "en": [
+        "what-is-cfd-trading"
+      ]
+    },
+    "vi": {
+      "title": "CFD (hợp đồng chênh lệch)",
+      "sum": "Hợp đồng ăn chênh lệch giá với broker, không sở hữu tài sản thật.",
+      "body": [
+        "CFD là hợp đồng giữa bạn và broker: lãi hoặc lỗ bằng chênh lệch giá từ lúc mở tới lúc đóng nhân với khối lượng. Bạn không sở hữu tài sản gốc.",
+        "- Có thể mua (long) hoặc bán (short) như nhau.",
+        "- Dùng [[leverage|đòn bẩy]]: chỉ cần [[margin|ký quỹ]] một phần giá trị lệnh.",
+        "- Giữ qua đêm thường bị tính [[swap-fee|phí swap]].",
+        "Rủi ro lớn nhất là đòn bẩy cao cộng với không có [[stop-loss]]: một biến động nhỏ cũng có thể dẫn tới [[margin-call]]."
+      ]
+    },
+    "en": {
+      "title": "CFD (contract for difference)",
+      "sum": "A contract with a broker that pays the price difference; you never own the asset.",
+      "body": [
+        "A CFD is a contract between you and the broker: the profit or loss equals the price change from open to close times the size. You never own the underlying asset.",
+        "- You can buy (long) or sell (short) equally easily.",
+        "- It uses [[leverage]]: you only post a fraction of the position value as [[margin]].",
+        "- Holding overnight usually costs a [[swap-fee|swap]].",
+        "The biggest risk is high leverage without a [[stop-loss]]: a small move can trigger a [[margin-call]]."
+      ]
+    }
+  },
+  {
+    "slug": "spot-vs-futures",
+    "domain": "markets",
+    "tags": [
+      "basics",
+      "crypto",
+      "derivatives"
+    ],
+    "tools": [],
+    "read": {
+      "vi": [
+        "futures-hay-spot-cho-nguoi-dung-moi"
+      ],
+      "en": [
+        "spot-vs-futures-trading-crypto",
+        "quarterly-futures-vs-perpetual-futures"
+      ]
+    },
+    "vi": {
+      "title": "Spot và futures",
+      "sum": "Spot là mua bán tài sản thật; futures là hợp đồng có đòn bẩy, có thể short.",
+      "body": [
+        "**Spot**: bạn trả đủ tiền và nhận coin thật. Lỗ tối đa là số tiền bỏ ra, không có thanh lý.",
+        "**Futures**: hợp đồng theo giá tài sản. Có [[leverage|đòn bẩy]], có thể short, và có [[liquidation-price|giá thanh lý]]. Hợp đồng có kỳ hạn tất toán vào ngày đáo hạn, còn [[perpetual-futures|hợp đồng vĩnh cửu]] không đáo hạn mà dùng [[funding-rate]].",
+        "Người mới nên bắt đầu ở spot hoặc dùng futures với đòn bẩy thấp và [[position-sizing|khối lượng tính theo rủi ro]]."
+      ]
+    },
+    "en": {
+      "title": "Spot vs futures",
+      "sum": "Spot buys the real asset; futures are leveraged contracts that can be shorted.",
+      "body": [
+        "**Spot**: you pay in full and receive the actual coin. The most you can lose is what you paid; there is no liquidation.",
+        "**Futures**: a contract on the asset's price. It has [[leverage]], allows shorting and carries a [[liquidation-price]]. Dated futures settle on expiry, while [[perpetual-futures]] never expire and use a [[funding-rate]] instead.",
+        "Beginners are better off on spot, or on futures with low leverage and [[position-sizing|risk-based size]]."
+      ]
+    }
+  },
+  {
+    "slug": "perpetual-futures",
+    "domain": "markets",
+    "tags": [
+      "crypto",
+      "derivatives"
+    ],
+    "tools": [
+      "structure"
+    ],
+    "read": {
+      "vi": [
+        "perpetual-futures-la-gi-cach-hoat-dong"
+      ],
+      "en": [
+        "what-is-perpetual-futures-crypto"
+      ]
+    },
+    "vi": {
+      "title": "Hợp đồng vĩnh cửu (perpetual)",
+      "sum": "Futures không đáo hạn, giữ sát giá spot nhờ funding định kỳ.",
+      "body": [
+        "Perpetual là loại futures phổ biến nhất trong crypto. Không có ngày đáo hạn, nên sàn dùng [[funding-rate]] trả định kỳ (thường 8 giờ một lần, có sàn 1 giờ) giữa phe long và phe short để kéo giá hợp đồng về gần giá spot.",
+        "- Funding dương: long trả cho short, thường khi thị trường hưng phấn.",
+        "- Funding âm: short trả cho long.",
+        "Chênh lệch giữa giá perpetual và spot chính là [[basis]]. Các chỉ số đi kèm nên theo dõi: [[open-interest]], [[long-short-ratio]] và bản đồ [[liquidation|thanh lý]]."
+      ]
+    },
+    "en": {
+      "title": "Perpetual futures",
+      "sum": "Futures with no expiry, kept close to spot by periodic funding.",
+      "body": [
+        "Perpetuals are the most traded crypto futures. They never expire, so exchanges charge a periodic [[funding-rate]] (usually every 8 hours, hourly on some venues) between longs and shorts to pull the contract price towards spot.",
+        "- Positive funding: longs pay shorts, typical in euphoric markets.",
+        "- Negative funding: shorts pay longs.",
+        "The gap between the perpetual and spot prices is the [[basis]]. Gauges worth watching alongside: [[open-interest]], the [[long-short-ratio]] and the [[liquidation]] map."
+      ]
+    }
+  },
+  {
+    "slug": "pip",
+    "domain": "markets",
+    "tags": [
+      "basics",
+      "forex",
+      "gold",
+      "formula"
+    ],
+    "tools": [
+      "psc"
+    ],
+    "read": {
+      "vi": [
+        "pip-la-gi-cach-tinh-gia-tri-pip",
+        "cach-tinh-pip-vang-xauusd-theo-lot"
+      ],
+      "en": [
+        "what-is-a-pip-in-forex",
+        "how-to-calculate-gold-pips-xauusd"
+      ]
+    },
+    "vi": {
+      "title": "Pip",
+      "sum": "Bước giá chuẩn để đo biến động: 0,0001 với hầu hết cặp tiền, 0,01 với cặp JPY.",
+      "body": [
+        "Pip là đơn vị đo biến động giá. Với EURUSD, 1 pip = 0,0001; với cặp có JPY, 1 pip = 0,01. Nhiều broker hiển thị thêm một chữ số lẻ gọi là point (1/10 pip).",
+        "## Giá trị 1 pip",
+        "$ Giá trị pip (theo đồng định giá) = kích thước pip × khối lượng hợp đồng",
+        "Ví dụ 1 [[lot]] EURUSD (100 000 EUR): 0,0001 × 100 000 = 10 USD mỗi pip.",
+        "Với vàng XAUUSD, mỗi broker quy ước khác nhau; thường 1 lot = 100 oz và biến động 0,01 USD tương ứng 1 USD, nên hãy kiểm tra quy ước của sàn trước khi tính [[position-sizing|khối lượng]]."
+      ]
+    },
+    "en": {
+      "title": "Pip",
+      "sum": "The standard price step: 0.0001 for most pairs, 0.01 for JPY pairs.",
+      "body": [
+        "A pip is the unit used to measure price moves. On EURUSD 1 pip = 0.0001; on JPY pairs 1 pip = 0.01. Many brokers show one extra decimal called a point (a tenth of a pip).",
+        "## Value of one pip",
+        "$ Pip value (in the quote currency) = pip size × contract size",
+        "Example: 1 [[lot]] of EURUSD (100,000 EUR) gives 0.0001 × 100,000 = 10 USD per pip.",
+        "Gold (XAUUSD) conventions differ by broker; commonly 1 lot = 100 oz, so a 0.01 USD move is worth 1 USD. Check your broker's contract spec before you work out [[position-sizing|position size]]."
+      ]
+    }
+  },
+  {
+    "slug": "lot",
+    "domain": "markets",
+    "tags": [
+      "basics",
+      "forex",
+      "formula"
+    ],
+    "tools": [
+      "psc"
+    ],
+    "read": {
+      "vi": [
+        "lot-la-gi-1-lot-bang-bao-nhieu",
+        "cach-tinh-lot-xm-theo-loai-tai-khoan"
+      ],
+      "en": [
+        "lot-size-in-forex-standard-micro-guide"
+      ]
+    },
+    "vi": {
+      "title": "Lot",
+      "sum": "Đơn vị khối lượng: 1 lot chuẩn = 100 000 đơn vị đồng cơ sở.",
+      "body": [
+        "Lot là đơn vị khối lượng của một lệnh forex/CFD.",
+        "- 1 lot chuẩn = 100 000 đơn vị đồng cơ sở.",
+        "- 0,1 lot (mini) = 10 000; 0,01 lot (micro) = 1 000.",
+        "- Tài khoản cent hiển thị số dư theo cent, nên 1 lot cent nhỏ hơn 100 lần.",
+        "Khối lượng quyết định giá trị mỗi [[pip]], mức [[margin|ký quỹ]] cần có và cả tiền [[rebate|hoàn phí]] (tính theo lot). Đừng chọn lot theo cảm giác: tính từ số tiền chấp nhận mất, xem [[position-sizing]]."
+      ]
+    },
+    "en": {
+      "title": "Lot",
+      "sum": "The size unit: one standard lot = 100,000 units of the base currency.",
+      "body": [
+        "A lot is the size unit of a forex or CFD order.",
+        "- 1 standard lot = 100,000 units of the base currency.",
+        "- 0.1 lot (mini) = 10,000; 0.01 lot (micro) = 1,000.",
+        "- Cent accounts show the balance in cents, so a cent lot is 100 times smaller.",
+        "Size sets the value of each [[pip]], the [[margin]] you need and also the [[rebate]] you earn (paid per lot). Do not pick lots by feel: derive them from the amount you accept to lose, see [[position-sizing]]."
+      ]
+    }
+  },
+  {
+    "slug": "bid-ask",
+    "domain": "markets",
+    "tags": [
+      "basics",
+      "execution"
+    ],
+    "tools": [],
+    "read": {
+      "vi": [
+        "bid-ask-la-gi"
+      ],
+      "en": [
+        "what-are-bid-and-ask"
+      ]
+    },
+    "vi": {
+      "title": "Giá Bid và Ask",
+      "sum": "Bid là giá bạn bán được, Ask là giá bạn phải mua; khoảng cách là spread.",
+      "body": [
+        "**Bid** là giá cao nhất người mua đang trả, cũng là giá bạn bán được ngay. **Ask** là giá thấp nhất người bán chấp nhận, cũng là giá bạn phải mua ngay.",
+        "$ Spread = Ask − Bid",
+        "Lệnh mua mở ở Ask và đóng ở Bid; lệnh bán ngược lại. Vì vậy vừa mở lệnh bạn đã âm đúng bằng [[spread]]. Trên biểu đồ, nến thường vẽ theo Bid, nên [[stop-loss]] của lệnh bán có thể bị chạm dù nến chưa chạm tới mức đó.",
+        "Trên sàn crypto, Bid và Ask là hai đầu của [[order-book|sổ lệnh]]."
+      ]
+    },
+    "en": {
+      "title": "Bid and ask",
+      "sum": "Bid is the price you can sell at, ask the price you must pay; the gap is the spread.",
+      "body": [
+        "The **bid** is the highest price a buyer is paying, so it is the price you can sell at right now. The **ask** is the lowest price a seller accepts, so it is the price you must pay to buy now.",
+        "$ Spread = Ask − Bid",
+        "A buy opens at the ask and closes at the bid; a sell does the opposite. That is why a new trade starts down by the [[spread]]. Charts are usually drawn from bid prices, so a sell's [[stop-loss]] can be hit even though the candle never touched that level.",
+        "On a crypto exchange the bid and ask are the two sides of the [[order-book]]."
+      ]
+    }
+  },
+  {
+    "slug": "leverage",
+    "domain": "markets",
+    "tags": [
+      "basics",
+      "risk",
+      "formula"
+    ],
+    "tools": [
+      "psc"
+    ],
+    "read": {
+      "vi": [
+        "don-bay-trong-forex-la-gi-cach-tinh",
+        "don-bay-futures-la-gi-vi-sao-nhieu-trader-chay-tai-khoan"
+      ],
+      "en": [
+        "what-is-leverage-in-forex",
+        "how-much-leverage-to-use-in-crypto"
+      ]
+    },
+    "vi": {
+      "title": "Đòn bẩy",
+      "sum": "Tỷ lệ giữa giá trị lệnh và tiền ký quỹ; phóng đại cả lãi lẫn lỗ.",
+      "body": [
+        "Đòn bẩy 1:100 nghĩa là ký quỹ 1 USD để mở lệnh trị giá 100 USD.",
+        "$ Ký quỹ cần = giá trị lệnh ÷ đòn bẩy",
+        "Đòn bẩy cao không làm lệnh rủi ro hơn nếu khối lượng giữ nguyên; nó chỉ giảm [[margin|ký quỹ]] bị khóa. Thứ làm cháy tài khoản là **khối lượng quá lớn so với vốn**, điều mà đòn bẩy cao cho phép làm dễ dàng.",
+        "Cách an toàn: chọn khối lượng theo [[position-sizing]], coi đòn bẩy hiệu dụng (tổng giá trị lệnh ÷ vốn) là con số cần kiểm soát. Với crypto, đòn bẩy càng cao thì [[liquidation-price|giá thanh lý]] càng gần."
+      ]
+    },
+    "en": {
+      "title": "Leverage",
+      "sum": "The ratio of position value to margin; it magnifies gains and losses alike.",
+      "body": [
+        "Leverage of 1:100 means 1 USD of margin opens a position worth 100 USD.",
+        "$ Required margin = position value ÷ leverage",
+        "High leverage does not make a trade riskier if the size stays the same; it only reduces the [[margin]] locked up. What blows accounts is **size that is too large for the balance**, which high leverage makes easy.",
+        "The safe way: choose size with [[position-sizing]] and treat effective leverage (total position value ÷ equity) as the number to control. In crypto, higher leverage moves the [[liquidation-price]] closer."
+      ]
+    }
+  },
+  {
+    "slug": "margin",
+    "domain": "markets",
+    "tags": [
+      "basics",
+      "risk",
+      "formula"
+    ],
+    "tools": [],
+    "read": {
+      "vi": [
+        "cach-tinh-margin-margin-la-gi"
+      ],
+      "en": [
+        "how-to-calculate-margin-forex-xauusd",
+        "initial-margin-vs-maintenance-margin-crypto"
+      ]
+    },
+    "vi": {
+      "title": "Ký quỹ (margin)",
+      "sum": "Khoản tiền bị giữ lại để mở và duy trì lệnh có đòn bẩy.",
+      "body": [
+        "Margin là phần vốn broker hoặc sàn giữ lại làm bảo đảm khi bạn dùng [[leverage|đòn bẩy]].",
+        "$ Margin = khối lượng × kích thước hợp đồng × giá ÷ đòn bẩy",
+        "$ Mức ký quỹ (%) = equity ÷ margin đã dùng × 100",
+        "**Equity** = số dư + lãi/lỗ đang mở. **Free margin** = equity − margin đã dùng. Khi mức ký quỹ rơi xuống ngưỡng của broker sẽ có [[margin-call]], thấp hơn nữa là stop out.",
+        "Crypto futures phân biệt ký quỹ ban đầu (để mở lệnh) và ký quỹ duy trì (dưới mức này bị [[liquidation|thanh lý]]); xem thêm [[cross-isolated-margin]]."
+      ]
+    },
+    "en": {
+      "title": "Margin",
+      "sum": "The money held back to open and keep a leveraged position.",
+      "body": [
+        "Margin is the part of your balance the broker or exchange holds as collateral when you use [[leverage]].",
+        "$ Margin = lots × contract size × price ÷ leverage",
+        "$ Margin level (%) = equity ÷ used margin × 100",
+        "**Equity** = balance + open profit or loss. **Free margin** = equity − used margin. When the margin level falls to the broker's threshold you get a [[margin-call]]; lower still comes the stop out.",
+        "Crypto futures separate initial margin (to open) from maintenance margin (below it you are [[liquidation|liquidated]]); see also [[cross-isolated-margin]]."
+      ]
+    }
+  },
+  {
+    "slug": "margin-call",
+    "domain": "markets",
+    "tags": [
+      "risk"
+    ],
+    "tools": [],
+    "read": {
+      "vi": [
+        "margin-call-la-gi-khac-stop-out"
+      ],
+      "en": [
+        "margin-call-vs-stop-out-forex",
+        "crypto-margin-call-explained"
+      ]
+    },
+    "vi": {
+      "title": "Margin call và stop out",
+      "sum": "Cảnh báo khi mức ký quỹ thấp, và việc broker tự đóng lệnh khi xuống thấp hơn nữa.",
+      "body": [
+        "**Margin call** là cảnh báo khi mức [[margin|ký quỹ]] chạm ngưỡng của broker (ví dụ 100%). **Stop out** là lúc broker tự đóng lệnh lỗ nhất để bảo vệ tài khoản (ví dụ 50% hoặc thấp hơn, tùy broker và loại tài khoản).",
+        "Ngưỡng cụ thể khác nhau giữa các sàn; luôn tra trang điều kiện giao dịch.",
+        "Nếu bạn thường xuyên gặp margin call, vấn đề nằm ở khối lượng chứ không ở đòn bẩy: dùng [[position-sizing]] và đặt [[stop-loss]] trước khi vào lệnh. Nhồi lệnh âm là con đường ngắn nhất tới stop out."
+      ]
+    },
+    "en": {
+      "title": "Margin call and stop out",
+      "sum": "A warning when the margin level is low, then forced closing when it falls further.",
+      "body": [
+        "A **margin call** is the warning you get when the [[margin]] level reaches the broker's threshold (for example 100%). A **stop out** is when the broker closes your worst position to protect the account (for example at 50% or lower, depending on broker and account type).",
+        "Exact thresholds differ between brokers; always check the trading conditions page.",
+        "If margin calls happen often, the problem is size, not leverage: use [[position-sizing]] and place a [[stop-loss]] before entering. Adding to losing trades is the fastest route to a stop out."
+      ]
+    }
+  },
+  {
+    "slug": "stablecoin",
+    "domain": "markets",
+    "tags": [
+      "crypto",
+      "basics",
+      "risk"
+    ],
+    "tools": [],
+    "read": {
+      "vi": [
+        "stablecoin-la-gi-cac-loai-rui-ro-usdt-usdc"
+      ],
+      "en": [
+        "what-is-a-stablecoin",
+        "stablecoin-depeg-risk-explained",
+        "usdt-vs-usdc-differences-risks"
+      ]
+    },
+    "vi": {
+      "title": "Stablecoin",
+      "sum": "Token neo giá theo một tài sản (thường là USD), như USDT và USDC.",
+      "body": [
+        "Stablecoin là token giữ giá ổn định quanh 1 USD (hoặc tài sản khác). Trên sàn crypto, phần lớn cặp giao dịch định giá bằng USDT hoặc USDC.",
+        "- **Thế chấp bằng tiền và trái phiếu:** USDT, USDC.",
+        "- **Thế chấp bằng crypto:** vượt mức tài sản đảm bảo.",
+        "- **Thuật toán:** rủi ro cao nhất, nhiều dự án từng mất neo.",
+        "Rủi ro chính là **mất neo** (depeg): giá lệch khỏi 1 USD khi niềm tin vào tài sản dự trữ giảm. PAXG là ví dụ token neo theo vàng."
+      ]
+    },
+    "en": {
+      "title": "Stablecoin",
+      "sum": "A token pegged to an asset, usually the US dollar, such as USDT and USDC.",
+      "body": [
+        "A stablecoin is a token that keeps its price near 1 USD (or another asset). On crypto exchanges most pairs are quoted in USDT or USDC.",
+        "- **Backed by cash and bonds:** USDT, USDC.",
+        "- **Backed by crypto:** over-collateralised.",
+        "- **Algorithmic:** the riskiest kind; several have lost their peg.",
+        "The main risk is a **depeg**: the price drifts away from 1 USD when confidence in the reserves drops. PAXG is an example of a token pegged to gold."
+      ]
+    }
+  },
+  {
+    "slug": "trading-sessions",
+    "domain": "markets",
+    "tags": [
+      "forex",
+      "basics",
+      "volatility"
+    ],
+    "tools": [
+      "sessions",
+      "chart"
+    ],
+    "read": {
+      "vi": [],
+      "en": []
+    },
+    "vi": {
+      "title": "Phiên giao dịch",
+      "sum": "Ba phiên Á, Âu, Mỹ; biến động thường lớn nhất khi phiên Âu và Mỹ chồng nhau.",
+      "body": [
+        "Thị trường forex chạy liên tục nhưng thanh khoản dồn theo giờ làm việc của các trung tâm tài chính.",
+        "- **Phiên Á** (Tokyo, Sydney): biến động thường nhỏ, hay đi ngang với cặp châu Âu.",
+        "- **Phiên Âu** (London): thanh khoản lớn nhất, hay có phá vỡ đầu phiên.",
+        "- **Phiên Mỹ** (New York): tin vĩ mô Mỹ ra trong phiên này, ví dụ [[cpi]] và [[nfp]].",
+        "Giờ mở cửa đổi theo giờ mùa hè ở Mỹ và châu Âu. Biểu đồ BackComTrader có thể vẽ các đường phiên lên giá, còn công cụ Giờ giao dịch forex hiển thị phiên đang mở theo giờ của bạn. [[spread]] thường giãn lúc chuyển ngày giao dịch (khoảng 17:00 New York)."
+      ]
+    },
+    "en": {
+      "title": "Trading sessions",
+      "sum": "The Asian, European and US sessions; volatility usually peaks when London and New York overlap.",
+      "body": [
+        "Forex trades around the clock, but liquidity follows the working hours of the financial centres.",
+        "- **Asian session** (Tokyo, Sydney): usually quieter, often ranging on European pairs.",
+        "- **European session** (London): the deepest liquidity, frequent early breakouts.",
+        "- **US session** (New York): US macro data lands here, for example [[cpi]] and [[nfp]].",
+        "Opening times shift with daylight saving in the US and Europe. The BackComTrader chart can draw session lines on price, and the Forex market hours tool shows which sessions are open in your time zone. The [[spread]] often widens at the daily rollover (around 17:00 New York)."
+      ]
+    }
+  }
+]

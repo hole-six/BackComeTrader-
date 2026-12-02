@@ -1,0 +1,233 @@
+[
+  {
+    "slug": "position-sizing", "domain": "risk", "tags": ["risk", "formula", "basics"], "tools": ["psc", "training"],
+    "read": { "vi": ["quan-ly-von-forex-va-cach-tinh-lot"], "en": ["forex-money-management-1-percent-rule-lot-size"] },
+    "vi": { "title": "Tính khối lượng lệnh", "sum": "Chọn khối lượng từ số tiền chấp nhận mất và khoảng cách tới stop loss.",
+      "body": [
+        "Quy tắc phổ biến: mỗi lệnh chỉ rủi ro 0,5–2% vốn.",
+        "$ Số tiền rủi ro = vốn × % rủi ro",
+        "$ Khối lượng (lot) = số tiền rủi ro ÷ (khoảng cách stop tính bằng pip × giá trị pip của 1 lot)",
+        "Ví dụ: vốn 5 000 USD, rủi ro 1% = 50 USD; stop 25 pip EURUSD, giá trị pip 10 USD/lot → 50 ÷ (25 × 10) = 0,2 lot.",
+        "Với crypto tính theo giá: khối lượng (coin) = số tiền rủi ro ÷ |giá vào − giá stop|. Trong tab Training, chế độ rủi ro % tự tính theo cách này.",
+        "Cách này giữ mỗi lệnh thua ở mức 1R, nền tảng để [[drawdown]] và [[risk-of-ruin]] nằm trong tầm kiểm soát."
+      ] },
+    "en": { "title": "Position sizing", "sum": "Choosing size from the amount you accept to lose and the distance to the stop.",
+      "body": [
+        "A common rule: risk only 0.5–2% of the balance per trade.",
+        "$ Risk amount = balance × risk %",
+        "$ Size (lots) = risk amount ÷ (stop distance in pips × pip value per lot)",
+        "Example: a 5,000 USD balance at 1% risk = 50 USD; a 25-pip EURUSD stop at 10 USD per pip per lot → 50 ÷ (25 × 10) = 0.2 lots.",
+        "For crypto, work in price: size (coins) = risk amount ÷ |entry − stop|. The Training tab's risk-% mode sizes orders exactly this way.",
+        "This keeps every loser at 1R, the foundation for keeping [[drawdown]] and [[risk-of-ruin]] under control."
+      ] }
+  },
+  {
+    "slug": "risk-reward", "domain": "risk", "tags": ["risk", "formula", "statistics"], "tools": [],
+    "read": { "vi": ["risk-reward-la-gi-ty-le-thang-hoa-von"], "en": ["risk-reward-ratio-forex-breakeven-win-rate"] },
+    "vi": { "title": "Tỷ lệ rủi ro/lợi nhuận (R:R)", "sum": "Lợi nhuận mục tiêu chia cho rủi ro; quyết định tỷ lệ thắng tối thiểu để hòa vốn.",
+      "body": [
+        "$ R:R = |take profit − giá vào| ÷ |giá vào − stop loss|",
+        "$ Tỷ lệ thắng hòa vốn = 1 ÷ (1 + R:R)",
+        "Ví dụ R:R 1:2 cần thắng hơn 33,3% số lệnh (chưa tính phí) để không lỗ; R:R 1:1 cần hơn 50%.",
+        "R:R cao không tự động tốt hơn: mục tiêu càng xa thì tỷ lệ chạm càng thấp. Điều quan trọng là cặp tỷ lệ thắng và R:R cho ra [[expectancy]] dương sau [[trading-cost|chi phí]]."
+      ] },
+    "en": { "title": "Risk-reward ratio (R:R)", "sum": "Target profit divided by risk; it sets the minimum win rate to break even.",
+      "body": [
+        "$ R:R = |take profit − entry| ÷ |entry − stop loss|",
+        "$ Breakeven win rate = 1 ÷ (1 + R:R)",
+        "Example: a 1:2 R:R needs to win more than 33.3% of trades (before costs) not to lose; 1:1 needs more than 50%.",
+        "A higher R:R is not automatically better: the further the target, the less often it is hit. What matters is that the win rate and R:R together give a positive [[expectancy]] after [[trading-cost|costs]]."
+      ] }
+  },
+  {
+    "slug": "r-multiple", "domain": "risk", "tags": ["risk", "statistics", "formula"], "tools": ["training"],
+    "read": { "vi": ["expectancy-la-gi-trong-trading-cong-thuc"], "en": ["what-is-expectancy-in-trading-formula"] },
+    "vi": { "title": "R-multiple", "sum": "Kết quả lệnh tính bằng bội số của rủi ro ban đầu (1R).",
+      "body": [
+        "1R là số tiền bạn sẽ mất nếu [[stop-loss]] bị chạm. Mỗi lệnh đóng được quy về R:",
+        "$ R = lãi/lỗ của lệnh ÷ rủi ro ban đầu",
+        "Lãi 150 USD với rủi ro 50 USD là +3R; lỗ đúng stop là −1R; lỗ vì trượt giá có thể là −1,2R.",
+        "Đo theo R giúp so sánh lệnh với khối lượng khác nhau và tính [[expectancy]] trung thực. Nhật ký giao dịch nên có cột R cho mọi lệnh (xem [[trading-journal]])."
+      ] },
+    "en": { "title": "R-multiple", "sum": "A trade's result expressed as a multiple of its initial risk (1R).",
+      "body": [
+        "1R is the amount you lose if the [[stop-loss]] is hit. Every closed trade can be expressed in R:",
+        "$ R = trade profit or loss ÷ initial risk",
+        "A 150 USD gain on 50 USD of risk is +3R; a clean stop-out is −1R; a stop that slipped can be −1.2R.",
+        "Measuring in R lets you compare trades of different sizes and compute an honest [[expectancy]]. Your journal should have an R column for every trade (see [[trading-journal]])."
+      ] }
+  },
+  {
+    "slug": "expectancy", "domain": "risk", "tags": ["statistics", "formula", "risk"], "tools": ["quant"],
+    "read": { "vi": ["expectancy-la-gi-trong-trading-cong-thuc"], "en": ["what-is-expectancy-in-trading-formula"] },
+    "vi": { "title": "Kỳ vọng (expectancy)", "sum": "Lãi hoặc lỗ trung bình mỗi lệnh khi lặp lại chiến lược rất nhiều lần.",
+      "body": [
+        "$ Kỳ vọng = tỷ lệ thắng × lãi TB − tỷ lệ thua × lỗ TB",
+        "$ Kỳ vọng (R) = tỷ lệ thắng × R thắng TB − (1 − tỷ lệ thắng)",
+        "Ví dụ thắng 40%, lãi TB 2,5R: 0,4 × 2,5 − 0,6 × 1 = +0,4R mỗi lệnh.",
+        "Kỳ vọng phải dương **sau** [[trading-cost|chi phí]] và cần đủ nhiều lệnh mới tin được (vài chục lệnh là quá ít). Dùng [[backtest]] và [[monte-carlo]] để xem kỳ vọng có vững không. Liên quan: [[profit-factor]], [[win-rate]]."
+      ] },
+    "en": { "title": "Expectancy", "sum": "The average profit or loss per trade when a strategy is repeated many times.",
+      "body": [
+        "$ Expectancy = win rate × average win − loss rate × average loss",
+        "$ Expectancy (R) = win rate × average winning R − (1 − win rate)",
+        "Example: a 40% win rate with an average win of 2.5R gives 0.4 × 2.5 − 0.6 × 1 = +0.4R per trade.",
+        "Expectancy must be positive **after** [[trading-cost|costs]], and it needs many trades to be trusted (a few dozen is too few). Use a [[backtest]] and a [[monte-carlo]] test to see whether it holds. Related: [[profit-factor]], [[win-rate]]."
+      ] }
+  },
+  {
+    "slug": "drawdown", "domain": "risk", "tags": ["risk", "statistics", "formula", "prop"], "tools": ["quant"],
+    "read": { "vi": ["drawdown-la-gi-cach-tinh-drawdown", "quan-ly-rui-ro-trade-quy"], "en": ["what-is-drawdown-in-trading-formula-recovery", "prop-firm-risk-management"] },
+    "vi": { "title": "Drawdown (sụt giảm vốn)", "sum": "Mức giảm từ đỉnh vốn gần nhất; max drawdown là mức giảm sâu nhất.",
+      "body": [
+        "$ Drawdown = (đỉnh equity − equity hiện tại) ÷ đỉnh equity",
+        "$ Lãi cần để hồi phục = DD ÷ (1 − DD)",
+        "Giảm 20% cần lãi 25% để về lại đỉnh; giảm 50% cần lãi 100%. Vì vậy giữ drawdown nhỏ quan trọng hơn tìm lãi lớn.",
+        "Max drawdown trong [[backtest]] thường bị đánh giá thấp so với thực tế; hãy dùng [[monte-carlo]] để xem phân phối. Trade quỹ có giới hạn drawdown ngày và tổng; vi phạm là mất tài khoản. Kiểm soát bằng [[position-sizing]] và giới hạn số lệnh thua liên tiếp."
+      ] },
+    "en": { "title": "Drawdown", "sum": "The fall from the latest equity peak; max drawdown is the deepest one.",
+      "body": [
+        "$ Drawdown = (equity peak − current equity) ÷ equity peak",
+        "$ Gain needed to recover = DD ÷ (1 − DD)",
+        "A 20% fall needs a 25% gain to get back to the peak; a 50% fall needs 100%. That is why keeping drawdown small matters more than chasing big gains.",
+        "The max drawdown in a [[backtest]] usually understates reality; use a [[monte-carlo]] test to see the distribution. Prop firms set daily and overall drawdown limits, and breaching them loses the account. Control it with [[position-sizing]] and a cap on consecutive losses."
+      ] }
+  },
+  {
+    "slug": "risk-of-ruin", "domain": "risk", "tags": ["risk", "statistics"], "tools": ["quant"],
+    "read": { "vi": ["risk-of-ruin-la-gi-xac-suat-chay-tai-khoan"], "en": ["risk-of-ruin-trading-formula-probability-table"] },
+    "vi": { "title": "Rủi ro cháy tài khoản (risk of ruin)", "sum": "Xác suất vốn giảm tới mức không thể tiếp tục giao dịch.",
+      "body": [
+        "Risk of ruin phụ thuộc ba thứ: [[win-rate|tỷ lệ thắng]], [[risk-reward]] và phần trăm vốn rủi ro mỗi lệnh. Cùng một chiến lược, rủi ro 1% mỗi lệnh có xác suất cháy gần bằng 0, còn 10% mỗi lệnh có thể rất cao.",
+        "Chuỗi thua liên tiếp chắc chắn sẽ đến. Với tỷ lệ thắng 40%, xác suất thua 10 lệnh liền là 0,6^10 ≈ 0,6%, nghĩa là sau vài nghìn lệnh gần như chắc chắn gặp.",
+        "Cách giảm: hạ % rủi ro mỗi lệnh ([[position-sizing]]), cắt khối lượng khi [[drawdown]] sâu, và chỉ giao dịch chiến lược có [[expectancy]] dương. [[kelly-criterion]] cho mức trần lý thuyết."
+      ] },
+    "en": { "title": "Risk of ruin", "sum": "The probability of losing so much that you can no longer trade.",
+      "body": [
+        "Risk of ruin depends on three things: [[win-rate]], [[risk-reward]] and the percentage of equity risked per trade. With the same strategy, 1% risk per trade gives a near-zero chance of ruin, while 10% per trade can make it very high.",
+        "Losing streaks will come. At a 40% win rate, the chance of 10 losses in a row is 0.6^10 ≈ 0.6%, which over a few thousand trades is close to certain.",
+        "To reduce it: lower the risk % per trade ([[position-sizing]]), cut size during deep [[drawdown]], and only trade strategies with positive [[expectancy]]. The [[kelly-criterion]] gives a theoretical ceiling."
+      ] }
+  },
+  {
+    "slug": "kelly-criterion", "domain": "risk", "tags": ["risk", "statistics", "formula"], "tools": [],
+    "read": { "vi": [], "en": [] },
+    "vi": { "title": "Tiêu chí Kelly", "sum": "Công thức cho phần vốn tối ưu mỗi lệnh về lý thuyết; thực tế nên dùng một phần nhỏ.",
+      "body": [
+        "$ f* = W − (1 − W) ÷ B",
+        "Trong đó W là [[win-rate|tỷ lệ thắng]], B là tỷ lệ lãi TB ÷ lỗ TB. Ví dụ W = 0,5, B = 2: f* = 0,5 − 0,5 ÷ 2 = 25% vốn.",
+        "Kelly đầy đủ giả định bạn biết chính xác W và B, điều không bao giờ đúng; ước lượng sai một chút cũng gây [[drawdown]] rất sâu. Trader thường dùng 1/4 tới 1/2 Kelly, hoặc đơn giản giữ rủi ro 0,5–2% mỗi lệnh theo [[position-sizing]]. Nếu f* âm, chiến lược không có [[expectancy]] dương."
+      ] },
+    "en": { "title": "Kelly criterion", "sum": "A formula for the theoretically optimal fraction of equity per trade; in practice use a small part of it.",
+      "body": [
+        "$ f* = W − (1 − W) ÷ B",
+        "Here W is the [[win-rate]] and B is average win ÷ average loss. Example: W = 0.5, B = 2 gives f* = 0.5 − 0.5 ÷ 2 = 25% of equity.",
+        "Full Kelly assumes you know W and B exactly, which is never true; a small estimation error causes very deep [[drawdown]]. Traders often use a quarter to half Kelly, or simply keep risk at 0.5–2% per trade with [[position-sizing]]. A negative f* means the strategy has no positive [[expectancy]]."
+      ] }
+  },
+  {
+    "slug": "trading-plan", "domain": "psychology", "tags": ["psychology", "risk", "basics"], "tools": [],
+    "read": { "vi": ["consistency-rule-la-gi-trade-quy"], "en": [] },
+    "vi": { "title": "Kế hoạch giao dịch", "sum": "Bộ quy tắc viết sẵn: thị trường nào, khi nào vào, thoát, khối lượng bao nhiêu.",
+      "body": [
+        "Kế hoạch giao dịch trả lời trước mọi câu hỏi bạn sẽ phải quyết trong lúc căng thẳng.",
+        "- **Thị trường và khung giờ:** cặp nào, [[trading-sessions|phiên]] nào.",
+        "- **Điều kiện vào lệnh:** cụ thể tới mức người khác đọc cũng làm theo được.",
+        "- **Thoát lệnh:** [[stop-loss]], [[take-profit]], khi nào dời stop.",
+        "- **Rủi ro:** % mỗi lệnh ([[position-sizing]]), giới hạn lỗ ngày, số lệnh tối đa.",
+        "- **Lịch tin:** tránh hoặc giảm khối lượng quanh [[economic-calendar|tin mạnh]].",
+        "Một kế hoạch chỉ có giá trị khi đã [[backtest]] và được ghi lại trong [[trading-journal]]."
+      ] },
+    "en": { "title": "Trading plan", "sum": "Written rules: which market, when to enter and exit, and how much size.",
+      "body": [
+        "A trading plan answers in advance every question you would otherwise decide under stress.",
+        "- **Market and hours:** which pairs, which [[trading-sessions|sessions]].",
+        "- **Entry conditions:** specific enough that someone else could follow them.",
+        "- **Exits:** [[stop-loss]], [[take-profit]], when to move the stop.",
+        "- **Risk:** % per trade ([[position-sizing]]), daily loss limit, maximum number of trades.",
+        "- **News:** avoid or reduce size around [[economic-calendar|high-impact releases]].",
+        "A plan only has value once it has been [[backtest|backtested]] and is tracked in a [[trading-journal]]."
+      ] }
+  },
+  {
+    "slug": "trading-journal", "domain": "psychology", "tags": ["psychology", "statistics"], "tools": ["training"],
+    "read": { "vi": [], "en": [] },
+    "vi": { "title": "Nhật ký giao dịch", "sum": "Ghi lại mọi lệnh và lý do, để đo kỳ vọng thật và nhận ra lỗi lặp lại.",
+      "body": [
+        "Mỗi lệnh nên ghi: thời gian, thị trường, chiều, giá vào, [[stop-loss]], [[take-profit]], khối lượng, kết quả theo [[r-multiple|R]], lý do vào lệnh, ảnh chụp biểu đồ và cảm xúc lúc đó.",
+        "Sau 30–50 lệnh, nhật ký cho thấy: [[expectancy]] thật, khung giờ hoặc mẫu hình nào hiệu quả, và lỗi như [[overtrading]] hay [[revenge-trading]] xuất hiện khi nào.",
+        "Tab Training lưu danh sách lệnh đã đóng và bảng thống kê sau mỗi phiên luyện tập, một cách nhanh để tập thói quen ghi chép."
+      ] },
+    "en": { "title": "Trading journal", "sum": "A record of every trade and its reason, to measure real expectancy and spot repeated mistakes.",
+      "body": [
+        "Log for each trade: time, market, direction, entry, [[stop-loss]], [[take-profit]], size, result in [[r-multiple|R]], the reason for entering, a chart screenshot and how you felt.",
+        "After 30–50 trades the journal shows your real [[expectancy]], which hours or setups work, and when mistakes such as [[overtrading]] or [[revenge-trading]] appear.",
+        "The Training tab keeps a list of closed trades and a stats table after every practice session, a quick way to build the habit."
+      ] }
+  },
+  {
+    "slug": "overtrading", "domain": "psychology", "tags": ["psychology", "cost"], "tools": [],
+    "read": { "vi": ["overtrading-la-gi-dau-hieu-cach-tranh"], "en": [] },
+    "vi": { "title": "Overtrading", "sum": "Giao dịch quá nhiều hoặc quá lớn so với kế hoạch, thường do buồn chán hoặc muốn gỡ.",
+      "body": [
+        "Dấu hiệu: vào lệnh không đúng điều kiện trong [[trading-plan]], tăng khối lượng sau chuỗi thắng, giao dịch cả những giờ thanh khoản kém.",
+        "Hậu quả trực tiếp là [[trading-cost|chi phí]] tăng và [[expectancy]] giảm, vì các lệnh thêm vào thường có chất lượng thấp.",
+        "Cách hạn chế: đặt số lệnh tối đa mỗi ngày, giới hạn lỗ ngày, và dừng sau 2–3 lệnh thua liên tiếp. Xem thêm [[revenge-trading]] và [[fomo]]."
+      ] },
+    "en": { "title": "Overtrading", "sum": "Trading more often or larger than the plan allows, usually out of boredom or to win back losses.",
+      "body": [
+        "Signs: entering without your [[trading-plan]]'s conditions, raising size after a winning streak, trading through illiquid hours.",
+        "The direct result is higher [[trading-cost|costs]] and lower [[expectancy]], because the extra trades are usually low quality.",
+        "To limit it: set a maximum number of trades per day, a daily loss limit, and stop after 2–3 losses in a row. See also [[revenge-trading]] and [[fomo]]."
+      ] }
+  },
+  {
+    "slug": "revenge-trading", "domain": "psychology", "tags": ["psychology", "risk"], "tools": [],
+    "read": { "vi": ["revenge-trading-la-gi-cach-dung-lai", "nhoi-lenh-la-gi-duong-am"], "en": ["revenge-trading-signs-how-to-stop"] },
+    "vi": { "title": "Trade trả thù (revenge trading)", "sum": "Vào lệnh ngay sau khi thua để gỡ lại, thường với khối lượng lớn hơn.",
+      "body": [
+        "Sau một lệnh thua, cảm giác bất công khiến ta muốn lấy lại ngay. Lệnh trả thù thường bỏ qua điều kiện vào lệnh, nới [[stop-loss]] hoặc nhân đôi khối lượng.",
+        "Nó biến một lệnh thua bình thường (−1R) thành một ngày thua lớn và đẩy [[drawdown]] lên nhanh.",
+        "Cách dừng: quy tắc bắt buộc nghỉ sau một số lệnh thua, giới hạn lỗ ngày, và đọc lại [[trading-journal]] trước khi vào lệnh tiếp. Liên quan: [[loss-aversion]], [[overtrading]]."
+      ] },
+    "en": { "title": "Revenge trading", "sum": "Jumping back in right after a loss to win it back, often with bigger size.",
+      "body": [
+        "After a loss, the sense of unfairness makes us want it back immediately. Revenge trades usually skip the entry rules, widen the [[stop-loss]] or double the size.",
+        "It turns a normal −1R loss into a big losing day and pushes [[drawdown]] up fast.",
+        "To stop it: a mandatory break after a set number of losses, a daily loss limit, and rereading your [[trading-journal]] before the next trade. Related: [[loss-aversion]], [[overtrading]]."
+      ] }
+  },
+  {
+    "slug": "fomo", "domain": "psychology", "tags": ["psychology"], "tools": ["feargreed"],
+    "read": { "vi": [], "en": [] },
+    "vi": { "title": "FOMO", "sum": "Sợ bỏ lỡ: đuổi theo giá đã chạy xa, vào lệnh không có điểm cắt lỗ hợp lý.",
+      "body": [
+        "FOMO (fear of missing out) xuất hiện khi giá tăng mạnh và mọi người đều nói về nó. Lệnh FOMO thường vào ở đỉnh của một cú [[breakout]], với [[stop-loss]] quá xa hoặc không có.",
+        "Dấu hiệu thị trường hưng phấn: [[funding-rate]] dương cao, [[open-interest]] tăng nhanh, chỉ số sợ hãi & tham lam ở vùng tham lam cực độ.",
+        "Cách xử lý: chỉ vào lệnh theo [[trading-plan]]; nếu lỡ, chờ nhịp hồi về [[support-resistance|vùng hỗ trợ]] hoặc bỏ qua. Luôn có cơ hội khác."
+      ] },
+    "en": { "title": "FOMO", "sum": "Fear of missing out: chasing a move that has already run, without a sensible stop.",
+      "body": [
+        "FOMO (fear of missing out) shows up when price rallies hard and everyone is talking about it. FOMO trades tend to enter at the top of a [[breakout]], with a [[stop-loss]] that is too far away or missing.",
+        "Signs of a euphoric market: high positive [[funding-rate]], fast-rising [[open-interest]], and the fear & greed index in extreme greed.",
+        "What to do: enter only by your [[trading-plan]]; if you missed it, wait for a pullback to [[support-resistance|support]] or let it go. There is always another trade."
+      ] }
+  },
+  {
+    "slug": "loss-aversion", "domain": "psychology", "tags": ["psychology"], "tools": [],
+    "read": { "vi": [], "en": [] },
+    "books": ["the-psychology-of-speculation", "psychology-of-the-stock-market"],
+    "vi": { "title": "Ngại lỗ (loss aversion)", "sum": "Nỗi đau khi mất lớn hơn niềm vui khi được cùng số tiền, khiến ta gồng lỗ và chốt lãi sớm.",
+      "body": [
+        "Nghiên cứu hành vi cho thấy khoản lỗ gây cảm giác mạnh hơn khoản lãi cùng cỡ. Trong trading, điều này dẫn tới hai lỗi kinh điển: **gồng lỗ** (dời hoặc bỏ [[stop-loss]] với hy vọng giá quay lại) và **chốt lãi quá sớm** (sợ mất phần đã có).",
+        "Kết quả là lỗ TB lớn, lãi TB nhỏ, kéo [[expectancy]] xuống âm dù tỷ lệ thắng cao.",
+        "Cách khắc phục: đặt stop và [[take-profit]] trước khi vào, đo kết quả theo [[r-multiple|R]], và để quy tắc thoát lệnh, không phải cảm xúc, quyết định. Các sách tâm lý đầu cơ trong Thư viện BackComTrader bàn kỹ về chủ đề này."
+      ] },
+    "en": { "title": "Loss aversion", "sum": "Losses hurt more than equal gains please, so we hold losers and cut winners early.",
+      "body": [
+        "Behavioural research shows a loss feels stronger than a gain of the same size. In trading this leads to two classic mistakes: **holding losers** (moving or removing the [[stop-loss]] hoping price comes back) and **taking profit too early** (fear of giving back what you have).",
+        "The result is a large average loss and a small average win, dragging [[expectancy]] negative even with a high win rate.",
+        "The fix: set the stop and [[take-profit]] before entering, measure results in [[r-multiple|R]], and let exit rules, not feelings, decide. The speculation-psychology books in the BackComTrader Library cover this in depth."
+      ] }
+  }
+]

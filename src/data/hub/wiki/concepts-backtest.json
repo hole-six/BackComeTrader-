@@ -1,0 +1,170 @@
+[
+  {
+    "slug": "backtest", "domain": "backtest", "tags": ["statistics", "basics"], "tools": ["quant", "training"],
+    "read": { "vi": ["backtest-la-gi-backtest-ea-mt5"], "en": ["how-to-backtest-an-ea-in-mt5"] },
+    "vi": { "title": "Backtest", "sum": "Chạy quy tắc giao dịch trên dữ liệu quá khứ để ước lượng hiệu quả trước khi dùng tiền thật.",
+      "body": [
+        "Backtest cần quy tắc **rõ ràng tới mức máy làm được**: điều kiện vào, [[stop-loss]], [[take-profit]], khối lượng.",
+        "## Để kết quả trung thực",
+        "- Cộng đủ [[trading-cost|chi phí]]: spread, hoa hồng, funding/swap và [[slippage|trượt giá]].",
+        "- Lệnh vào ở giá mở nến **kế tiếp**, không dùng thông tin của nến chưa đóng (look-ahead bias).",
+        "- Khi SL và TP cùng nằm trong một nến, giả định trường hợp xấu hoặc xem dữ liệu khung nhỏ hơn.",
+        "- Đủ nhiều lệnh và nhiều giai đoạn thị trường.",
+        "Sau đó kiểm tra độ vững bằng [[walk-forward]], [[monte-carlo]] và cảnh giác [[overfitting]]. Tab Quant chạy backtest ngay trong trình duyệt; tab Training cho phép luyện thủ công trên cùng dữ liệu."
+      ] },
+    "en": { "title": "Backtest", "sum": "Running trading rules over past data to estimate performance before risking money.",
+      "body": [
+        "A backtest needs rules **precise enough for a machine**: entry conditions, [[stop-loss]], [[take-profit]], size.",
+        "## For honest results",
+        "- Include every [[trading-cost|cost]]: spread, commission, funding/swap and [[slippage]].",
+        "- Fill at the **next** bar's open; never use information from a bar that has not closed (look-ahead bias).",
+        "- When SL and TP both fall inside one bar, assume the worse case or check lower-timeframe data.",
+        "- Use enough trades and several market regimes.",
+        "Then test robustness with [[walk-forward]] and [[monte-carlo]] runs, and watch out for [[overfitting]]. The Quant tab runs backtests in your browser; the Training tab lets you practise by hand on the same data."
+      ] }
+  },
+  {
+    "slug": "overfitting", "domain": "backtest", "tags": ["statistics", "risk"], "tools": ["quant"],
+    "read": { "vi": ["overfitting-ea-la-gi-backtest-dep"], "en": ["ea-overfitting-signs-forward-testing"] },
+    "vi": { "title": "Overfitting (quá khớp)", "sum": "Chiến lược được tinh chỉnh quá sát dữ liệu cũ nên đẹp trong backtest nhưng thất bại khi chạy thật.",
+      "body": [
+        "Càng nhiều tham số và càng nhiều lần thử, càng dễ tìm ra một bộ số trông tuyệt vời chỉ vì may mắn.",
+        "## Dấu hiệu",
+        "- Đường vốn quá mượt, [[sharpe-ratio]] cao bất thường.",
+        "- Đổi tham số một chút là kết quả sụp.",
+        "- Hiệu quả tốt trong mẫu nhưng kém ngoài mẫu.",
+        "## Cách giảm",
+        "Ít tham số, quy tắc có lý do kinh tế, chia dữ liệu trong mẫu/ngoài mẫu, [[walk-forward]], kiểm tra độ nhạy tham số và [[monte-carlo]]. Cuối cùng là [[paper-trading|chạy thử]] trước khi dùng tiền thật."
+      ] },
+    "en": { "title": "Overfitting", "sum": "A strategy tuned so closely to past data that it shines in the backtest and fails live.",
+      "body": [
+        "The more parameters and the more attempts, the easier it is to find a set of numbers that looks great purely by luck.",
+        "## Signs",
+        "- An equity curve that is too smooth, an unusually high [[sharpe-ratio]].",
+        "- Results collapse when a parameter changes slightly.",
+        "- Good in-sample results, poor out-of-sample.",
+        "## How to reduce it",
+        "Few parameters, rules with an economic reason, an in-sample/out-of-sample split, [[walk-forward]] testing, parameter-sensitivity checks and [[monte-carlo]] runs. Finally, [[paper-trading]] before real money."
+      ] }
+  },
+  {
+    "slug": "walk-forward", "domain": "backtest", "tags": ["statistics"], "tools": ["quant"],
+    "read": { "vi": [], "en": [] },
+    "vi": { "title": "Walk-forward", "sum": "Tối ưu trên một đoạn dữ liệu, kiểm tra trên đoạn kế tiếp, rồi trượt cửa sổ và lặp lại.",
+      "body": [
+        "Walk-forward chia lịch sử thành nhiều cặp **trong mẫu** (tối ưu tham số) và **ngoài mẫu** (chạy với tham số đã chọn). Ghép các đoạn ngoài mẫu lại cho ra một đường vốn gần với cách bạn thực sự dùng chiến lược.",
+        "Chỉ số hay dùng là **hiệu suất walk-forward** = lợi nhuận ngoài mẫu (năm hóa) ÷ lợi nhuận trong mẫu (năm hóa). Tỷ lệ quá thấp gợi ý [[overfitting]].",
+        "Tab Quant có các bài kiểm tra trong mẫu/ngoài mẫu và walk-forward cùng [[monte-carlo]]."
+      ] },
+    "en": { "title": "Walk-forward analysis", "sum": "Optimise on one slice of data, test on the next, then slide the window and repeat.",
+      "body": [
+        "Walk-forward splits history into several **in-sample** (optimise parameters) and **out-of-sample** (run with the chosen parameters) pairs. Stitching the out-of-sample slices together gives an equity curve close to how you would really use the strategy.",
+        "A common score is **walk-forward efficiency** = annualised out-of-sample return ÷ annualised in-sample return. A very low ratio suggests [[overfitting]].",
+        "The Quant tab includes in-sample/out-of-sample and walk-forward tests alongside [[monte-carlo]] runs."
+      ] }
+  },
+  {
+    "slug": "monte-carlo", "domain": "backtest", "tags": ["statistics", "risk"], "tools": ["quant"],
+    "read": { "vi": [], "en": [] },
+    "vi": { "title": "Mô phỏng Monte Carlo", "sum": "Xáo trộn hoặc lấy mẫu lại chuỗi lệnh hàng nghìn lần để xem dải kết quả có thể xảy ra.",
+      "body": [
+        "Một backtest chỉ là **một** thứ tự lệnh. Monte Carlo lấy mẫu lại (có hoặc không hoàn lại) các lệnh đó hàng nghìn lần để tạo nhiều đường vốn khả dĩ.",
+        "- Xem phân vị 5% của [[drawdown]] tối đa thay vì chỉ con số của backtest gốc.",
+        "- Ước tính xác suất chạm mức lỗ không chấp nhận được, gần với [[risk-of-ruin]].",
+        "Monte Carlo không sửa được một chiến lược [[overfitting|quá khớp]]: nếu các lệnh gốc đã thiên lệch, mọi mẫu cũng thiên lệch theo."
+      ] },
+    "en": { "title": "Monte Carlo simulation", "sum": "Shuffling or resampling the trade list thousands of times to see the range of possible outcomes.",
+      "body": [
+        "A backtest is just **one** ordering of trades. Monte Carlo resamples those trades (with or without replacement) thousands of times to build many plausible equity curves.",
+        "- Look at the 5th-percentile maximum [[drawdown]] rather than the original backtest's figure alone.",
+        "- Estimate the chance of hitting an unacceptable loss, close to [[risk-of-ruin]].",
+        "Monte Carlo cannot fix an [[overfitting|overfitted]] strategy: if the original trades are biased, every resample is biased too."
+      ] }
+  },
+  {
+    "slug": "sharpe-ratio", "domain": "backtest", "tags": ["statistics", "formula"], "tools": ["quant"],
+    "read": { "vi": [], "en": [] },
+    "vi": { "title": "Sharpe ratio", "sum": "Lợi nhuận vượt lãi suất phi rủi ro chia cho độ lệch chuẩn lợi nhuận, năm hóa.",
+      "body": [
+        "$ Sharpe = (lợi nhuận TB mỗi kỳ − lãi suất phi rủi ro mỗi kỳ) ÷ độ lệch chuẩn mỗi kỳ × √(số kỳ mỗi năm)",
+        "Ví dụ lợi nhuận ngày TB 0,05%, độ lệch chuẩn 1% (bỏ qua lãi suất phi rủi ro): 0,05 ÷ 1 × √252 ≈ 0,79.",
+        "- Trên 1 là tốt với chiến lược thật; trên 3 trong backtest thường là dấu hiệu [[overfitting]] hoặc thiếu [[trading-cost|chi phí]].",
+        "- Sharpe phạt cả biến động có lợi; [[sortino-ratio]] chỉ phạt biến động giảm.",
+        "Cách năm hóa phải khớp tần suất dữ liệu (√252 cho ngày giao dịch, √365 cho crypto chạy cả tuần)."
+      ] },
+    "en": { "title": "Sharpe ratio", "sum": "Return above the risk-free rate divided by the standard deviation of returns, annualised.",
+      "body": [
+        "$ Sharpe = (mean return per period − risk-free rate per period) ÷ standard deviation per period × √(periods per year)",
+        "Example: a 0.05% mean daily return with 1% daily standard deviation (ignoring the risk-free rate) gives 0.05 ÷ 1 × √252 ≈ 0.79.",
+        "- Above 1 is good for a live strategy; above 3 in a backtest often signals [[overfitting]] or missing [[trading-cost|costs]].",
+        "- Sharpe penalises upside volatility too; the [[sortino-ratio]] only penalises the downside.",
+        "Annualisation must match the data frequency (√252 for trading days, √365 for crypto that trades all week)."
+      ] }
+  },
+  {
+    "slug": "sortino-ratio", "domain": "backtest", "tags": ["statistics", "formula"], "tools": ["quant"],
+    "read": { "vi": [], "en": [] },
+    "vi": { "title": "Sortino ratio", "sum": "Giống Sharpe nhưng chỉ dùng biến động giảm ở mẫu số.",
+      "body": [
+        "$ Sortino = lợi nhuận TB vượt mục tiêu ÷ độ lệch giảm × √(số kỳ mỗi năm)",
+        "$ Độ lệch giảm = √(trung bình của min(0, lợi nhuận − mục tiêu)²)",
+        "Sortino không phạt những kỳ tăng mạnh, nên hợp với chiến lược có lợi nhuận lệch phải như theo xu hướng. Đọc cùng [[sharpe-ratio]], [[drawdown]] tối đa và tỷ lệ Calmar (lợi nhuận năm ÷ max drawdown)."
+      ] },
+    "en": { "title": "Sortino ratio", "sum": "Like Sharpe, but only downside volatility goes in the denominator.",
+      "body": [
+        "$ Sortino = mean excess return over the target ÷ downside deviation × √(periods per year)",
+        "$ Downside deviation = √(mean of min(0, return − target)²)",
+        "Sortino does not penalise strong up periods, so it suits right-skewed strategies such as trend following. Read it alongside the [[sharpe-ratio]], maximum [[drawdown]] and the Calmar ratio (annual return ÷ max drawdown)."
+      ] }
+  },
+  {
+    "slug": "profit-factor", "domain": "backtest", "tags": ["statistics", "formula"], "tools": ["quant", "training"],
+    "read": { "vi": ["expectancy-la-gi-trong-trading-cong-thuc"], "en": ["what-is-expectancy-in-trading-formula"] },
+    "vi": { "title": "Profit factor", "sum": "Tổng lãi của lệnh thắng chia tổng lỗ của lệnh thua.",
+      "body": [
+        "$ Profit factor = tổng lãi gộp ÷ |tổng lỗ gộp|",
+        "- Dưới 1: thua lỗ; 1–1,3: mỏng, dễ bị chi phí ăn hết; 1,5–2: tốt; trên 3: kiểm tra lại [[overfitting]] hoặc số lệnh quá ít.",
+        "Profit factor và [[expectancy]] cùng nói về lợi thế nhưng theo hai cách: PF là tỷ lệ, kỳ vọng là số tiền (hoặc R) trung bình mỗi lệnh. Luôn tính sau [[trading-cost|chi phí]]."
+      ] },
+    "en": { "title": "Profit factor", "sum": "Gross profit of the winners divided by gross loss of the losers.",
+      "body": [
+        "$ Profit factor = gross profit ÷ |gross loss|",
+        "- Below 1: losing; 1–1.3: thin, easily eaten by costs; 1.5–2: good; above 3: check for [[overfitting]] or too few trades.",
+        "Profit factor and [[expectancy]] both describe the edge in different ways: PF is a ratio, expectancy is the average amount (or R) per trade. Always compute them after [[trading-cost|costs]]."
+      ] }
+  },
+  {
+    "slug": "win-rate", "domain": "backtest", "tags": ["statistics"], "tools": [],
+    "read": { "vi": ["risk-reward-la-gi-ty-le-thang-hoa-von"], "en": ["risk-reward-ratio-forex-breakeven-win-rate"] },
+    "vi": { "title": "Tỷ lệ thắng", "sum": "Phần trăm số lệnh có lãi; chỉ có ý nghĩa khi đọc cùng tỷ lệ R:R.",
+      "body": [
+        "$ Tỷ lệ thắng = số lệnh thắng ÷ tổng số lệnh",
+        "Tỷ lệ thắng 80% vẫn có thể lỗ nếu lỗ TB gấp 5 lần lãi TB; 35% vẫn có thể lãi lớn với [[risk-reward]] 1:3.",
+        "Với số lệnh nhỏ, tỷ lệ thắng dao động rất mạnh: 20 lệnh với tỷ lệ thật 50% có thể cho kết quả từ khoảng 30% tới 70%. Cần nhiều lệnh trước khi kết luận, và luôn tính [[expectancy]]."
+      ] },
+    "en": { "title": "Win rate", "sum": "The share of trades that make money; it only means something next to the R:R.",
+      "body": [
+        "$ Win rate = winning trades ÷ total trades",
+        "An 80% win rate can still lose if the average loss is five times the average win; 35% can still make good money with a 1:3 [[risk-reward]].",
+        "With few trades the win rate swings widely: 20 trades from a true 50% strategy can show anything from about 30% to 70%. Collect many trades before drawing conclusions, and always compute [[expectancy]]."
+      ] }
+  },
+  {
+    "slug": "paper-trading", "domain": "backtest", "tags": ["basics", "psychology"], "tools": ["training"],
+    "read": { "vi": [], "en": [] },
+    "vi": { "title": "Giao dịch thử (paper trading)", "sum": "Giao dịch bằng tài khoản ảo để kiểm tra quy tắc và luyện kỷ luật mà không mất tiền.",
+      "body": [
+        "Paper trading là bước giữa [[backtest]] và tiền thật. Nó kiểm tra những thứ backtest bỏ sót: bạn có thực sự làm đúng quy tắc trong thời gian thực không, và [[slippage|khớp lệnh]] thực tế ra sao.",
+        "- **Replay:** tua lại dữ liệu cũ từng nến, giấu tương lai, luyện nhanh hàng chục setup mỗi giờ.",
+        "- **Demo live:** giao dịch giá thật với tiền ảo.",
+        "Hạn chế: không có áp lực tâm lý thật, nên khi chuyển sang tiền thật hãy bắt đầu khối lượng nhỏ. Tab Training của BackComTrader có cả hai chế độ, kèm thống kê sau mỗi phiên và [[trading-journal|danh sách lệnh]]."
+      ] },
+    "en": { "title": "Paper trading", "sum": "Trading a virtual account to test rules and build discipline without losing money.",
+      "body": [
+        "Paper trading sits between a [[backtest]] and real money. It checks what a backtest misses: whether you actually follow the rules in real time, and how [[slippage|fills]] really look.",
+        "- **Replay:** step through past data bar by bar with the future hidden, practising dozens of setups an hour.",
+        "- **Demo live:** trade real prices with virtual money.",
+        "The limit: there is no real psychological pressure, so start small when you switch to real money. BackComTrader's Training tab has both modes, with stats after every session and a [[trading-journal|trade list]]."
+      ] }
+  }
+]

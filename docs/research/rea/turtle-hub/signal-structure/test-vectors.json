@@ -1,0 +1,1549 @@
+{
+ "generated": "2026-12-02T02:43:03.560Z",
+ "note": "Rules re-expressed from LEDGER.md; \"observed\" values come from the live sessions (signal-session-driver.json, structure-session-driver.json, structure-session2-driver.json, screenshots). matchesObserved=false would mean the re-expression is wrong.",
+ "count": 65,
+ "vectors": [
+  {
+   "id": "SIG-V-gauge-1",
+   "rule": "HUB-signal-structure gauge zone + needle",
+   "input": {
+    "rh": 2,
+    "rf": 2,
+    "rd": -1
+   },
+   "expected": {
+    "zone": 2,
+    "needle": "rotate(0 100 100)"
+   },
+   "observed": {
+    "zone": 2,
+    "needle": "rotate(0 100 100)"
+   },
+   "matchesObserved": true
+  },
+  {
+   "id": "SIG-V-gauge-2",
+   "rule": "HUB-signal-structure gauge zone + needle",
+   "input": {
+    "rh": 1,
+    "rf": 1,
+    "rd": 1
+   },
+   "expected": {
+    "zone": 4,
+    "needle": "rotate(72 100 100)"
+   }
+  },
+  {
+   "id": "SIG-V-gauge-3",
+   "rule": "HUB-signal-structure gauge zone + needle",
+   "input": {
+    "rh": -1,
+    "rf": -1,
+    "rd": -1
+   },
+   "expected": {
+    "zone": 0,
+    "needle": "rotate(-72 100 100)"
+   }
+  },
+  {
+   "id": "SIG-V-gauge-4",
+   "rule": "HUB-signal-structure gauge zone + needle",
+   "input": {
+    "rh": 1,
+    "rf": 1,
+    "rd": 2
+   },
+   "expected": {
+    "zone": 3,
+    "needle": "rotate(36 100 100)"
+   }
+  },
+  {
+   "id": "SIG-V-gauge-5",
+   "rule": "HUB-signal-structure gauge zone + needle",
+   "input": {
+    "rh": -1,
+    "rf": 2,
+    "rd": -1
+   },
+   "expected": {
+    "zone": 1,
+    "needle": "rotate(-36 100 100)"
+   }
+  },
+  {
+   "id": "SIG-V-gauge-6",
+   "rule": "HUB-signal-structure gauge zone + needle",
+   "input": {
+    "rh": 1,
+    "rf": -1,
+    "rd": 2
+   },
+   "expected": {
+    "zone": 2,
+    "needle": "rotate(0 100 100)"
+   }
+  },
+  {
+   "id": "SIG-V-gauge-7",
+   "rule": "HUB-signal-structure gauge zone + needle",
+   "input": {
+    "rh": 0,
+    "rf": 0,
+    "rd": 0
+   },
+   "expected": {
+    "zone": 2,
+    "needle": "rotate(0 100 100)"
+   }
+  },
+  {
+   "id": "SIG-V-gauge-8",
+   "rule": "HUB-signal-structure gauge zone + needle",
+   "input": {
+    "rh": 1,
+    "rf": 1,
+    "rd": -1
+   },
+   "expected": {
+    "zone": 2,
+    "needle": "rotate(0 100 100)"
+   }
+  },
+  {
+   "id": "SIG-V-chips",
+   "rule": "per-TF chips",
+   "input": {
+    "rh": 2,
+    "rf": 2,
+    "rd": -1
+   },
+   "expected": "1H ~ 4H ~ 1D ↓",
+   "observed": "1H ~ 4H ~ 1D ↓",
+   "matchesObserved": true
+  },
+  {
+   "id": "SIG-V-openpos-1",
+   "rule": "open position PnL % and R (screenshot nav-Signal.png)",
+   "input": {
+    "side": "short",
+    "entry": 60050,
+    "mark": 59744,
+    "originalStop": 61495
+   },
+   "expected": {
+    "pct": "+0.51%",
+    "r": "+0.21R"
+   },
+   "observed": {
+    "pct": "+0.51%",
+    "r": "+0.21R"
+   },
+   "matchesObserved": true
+  },
+  {
+   "id": "SIG-V-openpos-2",
+   "rule": "board unrealized cell (signal-session board text)",
+   "input": {
+    "side": "short",
+    "entry": 60050,
+    "price": 59713,
+    "originalStop": 61495
+   },
+   "expected": "+0.56% (+0.23R)",
+   "observed": "+0.56% (+0.23R)",
+   "matchesObserved": true
+  },
+  {
+   "id": "SIG-V-openpos-3",
+   "rule": "board unrealized, long",
+   "input": {
+    "side": "long",
+    "entry": 84.41,
+    "price": 86.54,
+    "originalStop": 82.72
+   },
+   "expected": "+2.52% (+1.26R)",
+   "observed": "+2.52% (+1.26R)",
+   "matchesObserved": true
+  },
+  {
+   "id": "SIG-V-hist-1",
+   "rule": "history row pct (flip pairing)",
+   "input": {
+    "side": 1,
+    "entryPrice": 60134,
+    "exitPrice": 59794
+   },
+   "expected": "-0.57%",
+   "observed": "-0.57%",
+   "matchesObserved": true
+  },
+  {
+   "id": "SIG-V-hist-2",
+   "rule": "history row pct, short",
+   "input": {
+    "side": 0,
+    "entryPrice": 58637,
+    "exitPrice": 60134
+   },
+   "expected": "-2.55%",
+   "observed": "-2.55%",
+   "matchesObserved": true
+  },
+  {
+   "id": "SIG-V-hist-pairing",
+   "rule": "n signals → n−1 closed trades, newest first, 5 visible",
+   "input": {
+    "signals": 183
+   },
+   "expected": {
+    "closed": 182,
+    "visible": 5,
+    "moreLabelCount": 177
+   },
+   "observed": {
+    "closed": 182,
+    "visible": 5,
+    "moreLabelCount": 177
+   },
+   "matchesObserved": true
+  },
+  {
+   "id": "SIG-V-duration",
+   "rule": "duration format",
+   "input": [
+    45000,
+    300000,
+    73080000,
+    180000000,
+    259200000,
+    777600000
+   ],
+   "expected": [
+    "45s",
+    "5m",
+    "20.3h",
+    "2d 2h",
+    "3d",
+    "9d"
+   ]
+  },
+  {
+   "id": "SIG-V-whale-ladder",
+   "rule": "whale threshold slider labels (index 0..8)",
+   "input": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+   ],
+   "expected": [
+    "$10K",
+    "$25K",
+    "$50K",
+    "$100K",
+    "$250K",
+    "$500K",
+    "$1.00M",
+    "$2.00M",
+    "$5.00M"
+   ],
+   "observed": [
+    "$10K",
+    "$25K",
+    "$50K",
+    "$100K",
+    "$250K",
+    "$500K",
+    "$1.00M",
+    "$2.00M",
+    "$5.00M"
+   ],
+   "matchesObserved": true
+  },
+  {
+   "id": "SIG-V-whale-venue",
+   "rule": "venue label",
+   "input": [
+    "binance_spot",
+    "okx",
+    "bybit_spot",
+    "hl"
+   ],
+   "expected": [
+    "BINANCE·S",
+    "OKX",
+    "BYBIT·S",
+    "HL"
+   ]
+  },
+  {
+   "id": "SIG-V-countdown",
+   "rule": "pane countdown formats",
+   "input": [
+    {
+     "remainMs": 712000,
+     "tf": "1h"
+    },
+    {
+     "remainMs": 7912000,
+     "tf": "4h"
+    },
+    {
+     "remainMs": 79912000,
+     "tf": "1d"
+    }
+   ],
+   "expected": [
+    "11:52",
+    "02:11:52",
+    "22h11m"
+   ]
+  },
+  {
+   "id": "SIG-V-livepct",
+   "rule": "% vs previous daily close",
+   "input": [
+    {
+     "price": 59744,
+     "prevClose": 59672.4
+    },
+    {
+     "price": 100,
+     "prevClose": 100.004
+    }
+   ],
+   "expected": [
+    {
+     "text": "+0.12%",
+     "cls": "up"
+    },
+    {
+     "text": "-0.00%",
+     "cls": "flat"
+    }
+   ]
+  },
+  {
+   "id": "SIG-V-macro",
+   "rule": "macro badge (reference labels; BackComTrader writes its own wording)",
+   "input": {
+    "state": "risk_off",
+    "confidence": 0.66
+   },
+   "expected": "Risk-Off · tin cậy 66%",
+   "observed": "Risk-Off · tin cậy 66%",
+   "matchesObserved": true
+  },
+  {
+   "id": "SIG-V-liqratio",
+   "rule": "liquidation pressure ratio",
+   "input": [
+    {
+     "sumShort": 5380000000,
+     "sumLong": 2380000000
+    },
+    {
+     "sumShort": 100000000,
+     "sumLong": 300000000
+    },
+    {
+     "sumShort": 50000000,
+     "sumLong": 0
+    }
+   ],
+   "expected": [
+    "↑ 2.26×",
+    "↓ 3.00×",
+    "↑ ∞"
+   ],
+   "observedFirst": "↑ 2.26×"
+  },
+  {
+   "id": "SIG-V-poscard",
+   "rule": "positioning card contrarian verdict",
+   "input": {
+    "retail": 2.46,
+    "whale": 2.044,
+    "cot_lean": -1,
+    "fng": 12
+   },
+   "expected": "trung tính",
+   "observed": "trung tính",
+   "matchesObserved": true
+  },
+  {
+   "id": "SIG-V-poscard-2",
+   "rule": "positioning card contrarian verdict (synthetic)",
+   "input": {
+    "retail": 0.7,
+    "whale": 1.3,
+    "cot_lean": 0,
+    "fng": 20
+   },
+   "expected": "contrarian LONG"
+  },
+  {
+   "id": "SIG-V-optcard",
+   "rule": "options card nearest call ≥ spot / put ≤ spot",
+   "input": {
+    "spot": 59744,
+    "levels": [
+     {
+      "strike": 60000,
+      "side": "put"
+     },
+     {
+      "strike": 58000,
+      "side": "put"
+     },
+     {
+      "strike": 64000,
+      "side": "call"
+     },
+     {
+      "strike": 65000,
+      "side": "call"
+     },
+     {
+      "strike": 56000,
+      "side": "put"
+     }
+    ]
+   },
+   "expected": {
+    "resistance": 64000,
+    "support": 58000
+   }
+  },
+  {
+   "id": "SIG-V-optcard-usd",
+   "rule": "options card USD format",
+   "input": [
+    -61800000,
+    1234000000,
+    45600,
+    12
+   ],
+   "expected": [
+    "-$61.8M",
+    "$1.23B",
+    "$46K",
+    "$12"
+   ],
+   "observedFirst": "-$61.8M"
+  },
+  {
+   "id": "SIG-V-layout",
+   "rule": "resize persistence after dragging sidebar 120px left and panel 80px up from defaults 320/140",
+   "input": {
+    "sidebar": 320,
+    "dx": -120,
+    "panel": 140,
+    "dy": -80
+   },
+   "expected": {
+    "w": "440",
+    "ph": "220"
+   },
+   "observed": {
+    "w": "440",
+    "ph": "220"
+   },
+   "matchesObserved": true
+  },
+  {
+   "id": "SIG-V-wl-tabs",
+   "rule": "watchlist picker tabs (counts are universe sizes minus items already in the list)",
+   "input": {
+    "watchlist": []
+   },
+   "expected": [
+    "Perp (10)",
+    "Phái sinh (1)",
+    "Spot (347)",
+    "Cổ phiếu (209)",
+    "Cổ phiếu (562)"
+   ],
+   "observed": [
+    "Perp (10)",
+    "Phái sinh (1)",
+    "Spot (347)",
+    "Cổ phiếu (209)",
+    "Cổ phiếu (562)"
+   ],
+   "matchesObserved": true
+  },
+  {
+   "id": "BOARD-V-price",
+   "rule": "coin table price format",
+   "input": [
+    59713.4,
+    86.54,
+    0.94812,
+    0
+   ],
+   "expected": [
+    "59,713",
+    "86.54",
+    "0.9481",
+    "—"
+   ]
+  },
+  {
+   "id": "BOARD-V-rowprice",
+   "rule": "stock/spot table price precision",
+   "input": [
+    816.734,
+    0.9481,
+    0.000123,
+    0.00000456
+   ],
+   "expected": [
+    "816.73",
+    "0.9481",
+    "0.000123",
+    "0.00000456"
+   ]
+  },
+  {
+   "id": "BOARD-V-lastR",
+   "rule": "\"R of previous trade\" = last closed pair",
+   "input": [
+    {
+     "s": 1,
+     "p": 100,
+     "x": 95
+    },
+    {
+     "s": 0,
+     "p": 104,
+     "x": 108
+    }
+   ],
+   "expected": "+0.80R"
+  },
+  {
+   "id": "BOARD-V-spark",
+   "rule": "sparkline polyline",
+   "input": [
+    10,
+    12,
+    11,
+    15
+   ],
+   "expected": {
+    "up": true,
+    "points": "2.0,22.0 24.7,14.0 47.3,18.0 70.0,2.0"
+   }
+  },
+  {
+   "id": "BOARD-V-confcolor",
+   "rule": "stock confluence colour from label keywords (reference keywords; BackComTrader maps its own codes)",
+   "input": [
+    "Cả 3 khung đồng pha giảm",
+    "Cả 2 khung đồng pha tăng",
+    "Chuyển pha"
+   ],
+   "expected": [
+    "downtrend",
+    "uptrend",
+    "neutral"
+   ]
+  },
+  {
+   "id": "MS-V-ladder",
+   "rule": "money ladder size + slider bounds",
+   "input": {
+    "tapeDefault": {
+     "BTC": 5000000,
+     "ETH": 2000000,
+     "SOL": 200000,
+     "SLV": 100000
+    }
+   },
+   "expected": {
+    "length": 51,
+    "BTC": [
+     13,
+     47,
+     27
+    ],
+    "ETH": [
+     9,
+     43,
+     23
+    ],
+    "SOL": [
+     0,
+     33,
+     13
+    ],
+    "liqFlow": [
+     3,
+     37
+    ]
+   },
+   "observed": {
+    "length": 51,
+    "BTC": [
+     13,
+     47,
+     27
+    ],
+    "ETH": [
+     9,
+     43,
+     23
+    ],
+    "SOL": [
+     0,
+     33,
+     13
+    ],
+    "liqFlow": [
+     3,
+     37
+    ]
+   },
+   "matchesObserved": true
+  },
+  {
+   "id": "MS-V-tape-labels",
+   "rule": "tape slider index → label",
+   "input": [
+    13,
+    16,
+    19,
+    22,
+    25,
+    28,
+    31,
+    34,
+    37,
+    40,
+    43,
+    46
+   ],
+   "expected": [
+    "Tape ≥$200k",
+    "Tape ≥$400k",
+    "Tape ≥$800k",
+    "Tape ≥$1.5M",
+    "Tape ≥$3.0M",
+    "Tape ≥$6.0M",
+    "Tape ≥$12.0M",
+    "Tape ≥$25.0M",
+    "Tape ≥$50.0M",
+    "Tape ≥$100.0M",
+    "Tape ≥$200.0M",
+    "Tape ≥$400.0M"
+   ],
+   "observed": [
+    "Tape ≥$200k",
+    "Tape ≥$400k",
+    "Tape ≥$800k",
+    "Tape ≥$1.5M",
+    "Tape ≥$3.0M",
+    "Tape ≥$6.0M",
+    "Tape ≥$12.0M",
+    "Tape ≥$25.0M",
+    "Tape ≥$50.0M",
+    "Tape ≥$100.0M",
+    "Tape ≥$200.0M",
+    "Tape ≥$400.0M"
+   ],
+   "matchesObserved": true
+  },
+  {
+   "id": "MS-V-liqflow-labels",
+   "rule": "liq flow slider index → label",
+   "input": [
+    3,
+    8,
+    13,
+    37
+   ],
+   "expected": [
+    "Liq Flow ≥$20k",
+    "Liq Flow ≥$60k",
+    "Liq Flow ≥$200k",
+    "Liq Flow ≥$50.0M"
+   ],
+   "observed": [
+    "Liq Flow ≥$20k",
+    "Liq Flow ≥$60k",
+    "Liq Flow ≥$200k",
+    "Liq Flow ≥$50.0M"
+   ],
+   "matchesObserved": true
+  },
+  {
+   "id": "MS-V-imb-default",
+   "rule": "imbalance filter default = 20% of tape default, snapped to ladder",
+   "input": {
+    "BTC": 5000000
+   },
+   "expected": "Imb ≥$1.0M",
+   "observed": "Imb ≥$1.0M",
+   "matchesObserved": true
+  },
+  {
+   "id": "MS-V-candle-window",
+   "rule": "candle history window (bars) and first fetch",
+   "input": [
+    "1m",
+    "5m",
+    "15m",
+    "30m",
+    "1h",
+    "4h",
+    "1d"
+   ],
+   "expected": [
+    {
+     "full": 5000,
+     "first": 1500
+    },
+    {
+     "full": 5000,
+     "first": 1500
+    },
+    {
+     "full": 2880,
+     "first": 1500
+    },
+    {
+     "full": 1440,
+     "first": 1440
+    },
+    {
+     "full": 720,
+     "first": 720
+    },
+    {
+     "full": 500,
+     "first": 500
+    },
+    {
+     "full": 500,
+     "first": 500
+    }
+   ]
+  },
+  {
+   "id": "MS-V-countdown",
+   "rule": "structure countdown badge",
+   "input": [
+    42,
+    482,
+    7322,
+    90000
+   ],
+   "expected": [
+    "0:42",
+    "8:02",
+    "2h 2m",
+    "1d 1h"
+   ],
+   "observedSecond": "8:02"
+  },
+  {
+   "id": "MS-V-liveregime",
+   "rule": "live spot vs gamma flip badge",
+   "input": [
+    {
+     "spot": 59657,
+     "flip": 62907
+    },
+    {
+     "spot": 7394,
+     "flip": 7377
+    }
+   ],
+   "expected": [
+    "▼ dưới flip",
+    "▲ trên flip"
+   ],
+   "observed": [
+    "▼ dưới flip",
+    "▲ trên flip"
+   ],
+   "matchesObserved": true
+  },
+  {
+   "id": "MS-V-levelwidth",
+   "rule": "GEX level line width",
+   "input": {
+    "gex": [
+     -34300000,
+     -19000000,
+     3000000,
+     7000000
+    ],
+    "max": 34300000
+   },
+   "expected": [
+    4,
+    3,
+    1,
+    2
+   ]
+  },
+  {
+   "id": "MS-V-badgetext",
+   "rule": "left badge text colour by luminance",
+   "input": [
+    [
+     38,
+     166,
+     154
+    ],
+    [
+     239,
+     83,
+     80
+    ],
+    [
+     245,
+     179,
+     1
+    ],
+    [
+     168,
+     85,
+     247
+    ],
+    [
+     56,
+     189,
+     248
+    ],
+    [
+     125,
+     143,
+     163
+    ]
+   ],
+   "expected": [
+    "white",
+    "white",
+    "dark",
+    "white",
+    "dark",
+    "white"
+   ]
+  },
+  {
+   "id": "MS-V-touchcolor",
+   "rule": "touch probability colour",
+   "input": [
+    0.67,
+    0.31,
+    0.02
+   ],
+   "expected": [
+    "#26a69a",
+    "#f5b301",
+    "#7d8fa3"
+   ]
+  },
+  {
+   "id": "MS-V-horizon",
+   "rule": "touch horizon label",
+   "input": [
+    23.4,
+    48
+   ],
+   "expected": [
+    "~23.4h",
+    "~2d"
+   ],
+   "observedFirst": "~23.4h"
+  },
+  {
+   "id": "MS-V-dist",
+   "rule": "strike distance from live spot",
+   "input": {
+    "spot": 59785,
+    "strikes": [
+     60000,
+     58000,
+     64000
+    ]
+   },
+   "expected": [
+    "+0.36%",
+    "-2.99%",
+    "+7.05%"
+   ],
+   "observed": [
+    "+0.36%",
+    "-2.99%",
+    "+7.05%"
+   ],
+   "matchesObserved": true
+  },
+  {
+   "id": "MS-V-profileband",
+   "rule": "GEX profile strike band",
+   "input": {
+    "spot": 60000,
+    "strikes": [
+     25000,
+     30000,
+     60000,
+     96000,
+     97000
+    ]
+   },
+   "expected": [
+    30000,
+    60000,
+    96000
+   ]
+  },
+  {
+   "id": "MS-V-cvdbucket",
+   "rule": "cumulative CVD points → TF OHLC with chained opens",
+   "input": {
+    "tfSec": 900,
+    "points": [
+     {
+      "t": 0,
+      "c": 1
+     },
+     {
+      "t": 300,
+      "c": 3
+     },
+     {
+      "t": 600,
+      "c": 2
+     },
+     {
+      "t": 900,
+      "c": 4
+     },
+     {
+      "t": 1200,
+      "c": 0
+     },
+     {
+      "t": 1800,
+      "c": 5
+     }
+    ]
+   },
+   "expected": [
+    {
+     "time": 0,
+     "open": 1,
+     "high": 3,
+     "low": 1,
+     "close": 2
+    },
+    {
+     "time": 900,
+     "open": 2,
+     "high": 4,
+     "low": 0,
+     "close": 0
+    },
+    {
+     "time": 1800,
+     "open": 0,
+     "high": 5,
+     "low": 0,
+     "close": 5
+    }
+   ]
+  },
+  {
+   "id": "MS-V-levelbehavior",
+   "rule": "level interaction classes",
+   "input": [
+    {
+     "candle": {
+      "t": 0,
+      "high": 101,
+      "low": 99,
+      "close": 100.5
+     },
+     "prevClose": 99.5,
+     "level": 100,
+     "tol": 0.08,
+     "trades": [],
+     "minUsd": 500000,
+     "tfSec": 900
+    },
+    {
+     "candle": {
+      "t": 0,
+      "high": 100.5,
+      "low": 99,
+      "close": 99.6
+     },
+     "prevClose": 99.5,
+     "level": 100,
+     "tol": 0.08,
+     "trades": [
+      {
+       "ts": 10,
+       "px": 100.02,
+       "usd": 600000,
+       "side": "buy"
+      }
+     ],
+     "minUsd": 500000,
+     "tfSec": 900
+    },
+    {
+     "candle": {
+      "t": 0,
+      "high": 100.5,
+      "low": 99,
+      "close": 99.6
+     },
+     "prevClose": 99.5,
+     "level": 100,
+     "tol": 0.08,
+     "trades": [],
+     "minUsd": 500000,
+     "tfSec": 900
+    },
+    {
+     "candle": {
+      "t": 0,
+      "high": 99.95,
+      "low": 99,
+      "close": 99.6
+     },
+     "prevClose": 99.5,
+     "level": 100,
+     "tol": 0.08,
+     "trades": [],
+     "minUsd": 500000,
+     "tfSec": 900
+    }
+   ],
+   "expected": [
+    "break",
+    "heavy_flow_held",
+    "fakeout",
+    "respect"
+   ]
+  },
+  {
+   "id": "MS-V-wallhist",
+   "rule": "GEX history change events (strike enters/leaves top list only when the next snapshot agrees; wall moves likewise; newest snapshot applies at once)",
+   "input": [
+    [
+     1,
+     100,
+     98,
+     95,
+     -5,
+     [
+      [
+       100,
+       5
+      ],
+      [
+       90,
+       -3
+      ],
+      [
+       110,
+       2
+      ]
+     ]
+    ],
+    [
+     2,
+     100,
+     98,
+     95,
+     -5,
+     [
+      [
+       100,
+       5
+      ],
+      [
+       90,
+       -3
+      ],
+      [
+       120,
+       8
+      ]
+     ]
+    ],
+    [
+     3,
+     100,
+     98,
+     95,
+     -5,
+     [
+      [
+       100,
+       5
+      ],
+      [
+       90,
+       -3
+      ],
+      [
+       120,
+       8
+      ]
+     ]
+    ],
+    [
+     4,
+     100,
+     98,
+     95,
+     -5,
+     [
+      [
+       100,
+       5
+      ],
+      [
+       80,
+       -9
+      ],
+      [
+       120,
+       8
+      ]
+     ]
+    ]
+   ],
+   "expected": [
+    [
+     "add",
+     2,
+     120
+    ],
+    [
+     "del",
+     2,
+     110
+    ],
+    [
+     "cw",
+     2,
+     100,
+     120
+    ],
+    [
+     "add",
+     4,
+     80
+    ],
+    [
+     "del",
+     4,
+     90
+    ],
+    [
+     "pw",
+     4,
+     90,
+     80
+    ]
+   ]
+  },
+  {
+   "id": "MS-V-wallhist-observed",
+   "rule": "GEX history header after enabling (3-day window)",
+   "input": {
+    "days": 3
+   },
+   "expected": "format \"<N> thay đổi · từ <dd-MM HH:mm>\"",
+   "observedSample": "148 thay đổi · từ 29-11 09:05"
+  },
+  {
+   "id": "MS-V-axisratio",
+   "rule": "stock proxy axis ratio and display (real vs ETF)",
+   "input": {
+    "lastCloses": [
+     7390,
+     7395,
+     7397
+    ],
+    "etfSpot": 739,
+    "strike": 740
+   },
+   "expected": {
+    "ratio": 10.0054,
+    "strikeOnRealAxis": 7404,
+    "candleOnEtfAxis": 739.3
+   }
+  },
+  {
+   "id": "MS-V-regime-pos",
+   "rule": "regime strip marker positions (%) and colours",
+   "input": {
+    "funding": 0.00369,
+    "retail": 2.45,
+    "whale": 2.04,
+    "fng": 12
+   },
+   "expected": {
+    "funding": [
+     97,
+     "green"
+    ],
+    "retail": [
+     82.32,
+     "green"
+    ],
+    "whale": [
+     75.71,
+     "green"
+    ],
+    "fng": [
+     12,
+     "red"
+    ]
+   },
+   "observedFunding": "left:97%"
+  },
+  {
+   "id": "MS-V-regime-verdict",
+   "rule": "regime strip verdict net",
+   "input": {
+    "funding": 0.00369,
+    "retail": 2.45,
+    "whale": 2.04,
+    "cotLean": -1,
+    "fng": 12
+   },
+   "expected": "net -1",
+   "observed": "net -1",
+   "matchesObserved": true
+  },
+  {
+   "id": "MS-V-liqzone-color",
+   "rule": "liq zone colour ramp",
+   "input": {
+    "max": 100,
+    "values": [
+     0.5,
+     5,
+     30,
+     64,
+     100
+    ]
+   },
+   "expected": [
+    null,
+    "blue@0.270",
+    "amber@0.458",
+    "red@0.604",
+    "red@0.720"
+   ]
+  },
+  {
+   "id": "MS-V-liqflow-radius",
+   "rule": "liq flow bubble radius",
+   "input": [
+    20000,
+    200000,
+    2000000,
+    20000000,
+    2000000000
+   ],
+   "expected": [
+    3,
+    9,
+    15,
+    21,
+    26
+   ]
+  },
+  {
+   "id": "MS-V-tape-radius",
+   "rule": "big tape bubble radius",
+   "input": {
+    "floor": 5000000,
+    "usd": [
+     5000000,
+     11200000,
+     50000000,
+     1000000000
+    ]
+   },
+   "expected": [
+    6,
+    8.98,
+    18.974,
+    30
+   ]
+  },
+  {
+   "id": "MS-V-imb-radius",
+   "rule": "imbalance bubble radius",
+   "input": {
+    "imbMin": 1000000,
+    "usd": [
+     1000000,
+     4000000,
+     100000000
+    ]
+   },
+   "expected": [
+    5,
+    10,
+    26
+   ]
+  },
+  {
+   "id": "MS-V-valuearea",
+   "rule": "70% value area expansion around POC (ties go up)",
+   "input": {
+    "volsLowToHigh": [
+     1,
+     2,
+     8,
+     10,
+     6,
+     1,
+     1
+    ],
+    "poc": 3
+   },
+   "expected": [
+    2,
+    4
+   ]
+  },
+  {
+   "id": "MS-V-lvn",
+   "rule": "liquidity void bins",
+   "input": [
+    10,
+    2,
+    1,
+    12,
+    3,
+    3,
+    20
+   ],
+   "expected": [
+    false,
+    true,
+    true,
+    false,
+    true,
+    true,
+    false
+   ]
+  },
+  {
+   "id": "MS-V-stack",
+   "rule": "stacked imbalance runs (≥3 consecutive ≥3× cells)",
+   "input": [
+    [
+     9,
+     1
+    ],
+    [
+     6,
+     2
+    ],
+    [
+     12,
+     3
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     0,
+     5
+    ],
+    [
+     1,
+     4
+    ],
+    [
+     1,
+     9
+    ],
+    [
+     2,
+     7
+    ]
+   ],
+   "expected": [
+    [
+     2,
+     3,
+     1
+    ],
+    [
+     7,
+     4,
+     -1
+    ]
+   ]
+  },
+  {
+   "id": "MS-V-pivots",
+   "rule": "confirmed pivots (strict, look 2/2 for brevity; reference uses 5/5)",
+   "input": [
+    1,
+    2,
+    5,
+    2,
+    1,
+    3,
+    6,
+    3,
+    1
+   ],
+   "expected": {
+    "hi": [
+     2,
+     6
+    ],
+    "lo": [
+     4
+    ]
+   }
+  },
+  {
+   "id": "MS-V-bookfresh",
+   "rule": "book snapshot freshness",
+   "input": [
+    {
+     "ageSec": 3,
+     "maxAgeSec": 15
+    },
+    {
+     "ageSec": 20,
+     "maxAgeSec": 15
+    },
+    {
+     "ageSec": -9
+    }
+   ],
+   "expected": [
+    "fresh",
+    "stale (not drawn)",
+    "future_timestamp (invalid)"
+   ]
+  },
+  {
+   "id": "MS-V-depthbucket",
+   "rule": "client-side REST depth bucketing (fallback path)",
+   "input": {
+    "sym": "BTC",
+    "bids": [
+     [
+      59649.9,
+      1
+     ],
+     [
+      59601,
+      2
+     ],
+     [
+      59600,
+      0.5
+     ]
+    ]
+   },
+   "expected": {
+    "59600": 3.5
+   }
+  },
+  {
+   "id": "MS-V-fphealth",
+   "rule": "footprint button health label",
+   "input": {
+    "now": 1000,
+    "sources": [
+     {
+      "connected": true,
+      "last_received_at": 995,
+      "last_exchange_at": 994
+     },
+     {
+      "connected": true,
+      "last_received_at": 970,
+      "last_exchange_at": 969
+     },
+     {
+      "connected": false,
+      "last_received_at": 999,
+      "last_exchange_at": 999
+     }
+    ]
+   },
+   "expected": "Footprint · 1/3",
+   "observedLive": "Footprint · 8/8"
+  },
+  {
+   "id": "MS-V-mobile",
+   "rule": "mobile stacking at 390×844 (observed)",
+   "input": {
+    "width": 390
+   },
+   "expected": "header → chart (82dvh) → column GEX profile/Regime/Big Tape → column Strike/Level/Net dollar (chart = 82dvh of the frame height)",
+   "observedSample": {
+    "docH": 2500,
+    "header": {
+     "y": 0,
+     "h": 166,
+     "w": 390
+    },
+    "chart": {
+     "y": 166,
+     "h": 649,
+     "w": 390
+    },
+    "colPos": {
+     "y": 816,
+     "h": 809,
+     "w": 390
+    },
+    "right": {
+     "y": 1625,
+     "h": 854,
+     "w": 390
+    },
+    "gexProfile": {
+     "y": 850,
+     "h": 230,
+     "w": 390
+    },
+    "tapeFlow": {
+     "y": 1356,
+     "h": 240,
+     "w": 390
+    },
+    "stats": {
+     "y": 130,
+     "h": 28,
+     "w": 773
+    }
+   }
+  }
+ ]
+}

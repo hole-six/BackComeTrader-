@@ -150,7 +150,7 @@ synthetic fixtures). Stubs: `server/integrations/hub-analysis.mjs`, `hub-news.mj
 
 ### Client behaviour already shipped (no backend)
 
-- **URL state** (kept per tab by the shell): Analysis `a_v` (vn | crypto | us | compare | pe | macro-<vn30|us500|crypto|gold|wti>),
+- **URL state** (kept per tab by the shell): Analysis `a_v` (vn | crypto | us | compare | pe | macro-<vn30|us500|crypto|gold|wti> | ticker-<SYM>),
   VN screener `s_*` (q, ind, <metric>_min/_max, fcf, wl, wl_name, ex, moat, disc_min/max, sort), crypto `c_*`, compare
   `cmp_domain` + `cmp_symbols`; News `n_s` (home | hot | news | analysis | community | video | repo | pred | picks | cal),
   `n_topic`, `n_q`, `n_page`, `n_src`, `n_all`; Real estate `b_v` (map | trend | prov-<slug> | dist-<slug>), `b_r`
@@ -175,18 +175,65 @@ synthetic fixtures). Stubs: `server/integrations/hub-analysis.mjs`, `hub-news.mj
 |---|---|---|---|
 | `/data/analysis/index-pe/summary.json` `{items:[{key, metric pe\|cape, name, source, source_url, basis, proxy, stats{last, last_date, first_date, n_months, mean10, std10, pct10}}]}` | daily after 19:20 ICT, fetched with `?d=<dayKey>` | Shiller ie_data (S&P 500 P/E, CAPE), Nikkei PER archive, VN-Index/VN30 P/E | keyless, server |
 | `/data/analysis/index-pe/<key>.json` `{…header, data:[{time:"YYYY-MM-DD", pe}]}` | daily | as above | keyless, server |
-| `/data/analysis/us-stocks.json` `{updated, rows:[{s, n, sector, moat, p, iv, mc, pe, pb, roe, roa, nm, gm, dy, de, rg, pg, fcf3, dcfIn{base, g1, r, gT, netcash, shares?, method}}]}` | weekly (prices daily) | SEC EDGAR companyfacts + EOD prices | keyless, needs `SEC_USER_AGENT` |
+| `/data/analysis/us-stocks.json` `{updated, rows:[{s, n, sector, moat, p, ps, iv, mc, pe, pb, roe, roa, nm, gm, dy, de, rg, pg, fcf3, dcfIn{base, g1, r, gT, netcash, shares?, method}}]}` | weekly (prices daily) | SEC EDGAR companyfacts + EOD prices | keyless, needs `SEC_USER_AGENT` |
+| `/data/analysis/us-index.json` `{updated, rows:[{s, n, sector, p, iv, mc, pe}]}` (reduced index, used when the full file is missing; no moat filter) | weekly | as above | keyless, needs `SEC_USER_AGENT` |
+| `/data/analysis/us/<SYM>.json` `{s, n, desc, years[4], series{rev, ni, fcf, capex, equity, buyback, gm, om, nm, roe}}` (stock page cards; fetched with 2 retries 2.5 s apart, never on 404) | weekly | SEC EDGAR companyfacts | keyless, needs `SEC_USER_AGENT` |
 | `/data/analysis/macro.json` `{series:[{name, vi, en, value, date, source, for:[slugs]}]}` | daily | FRED CSV | keyless, server |
 | `/data/analysis/crypto.json` `{rows:[{s, n, slug, cat, p, mc, rev, tvl, pe, ry, moat}]}` (M$) | hourly, optional | DefiLlama + CoinGecko cache | keyless |
 | `/data/analysis/vn-stocks.json` `[{s, n, ex, ind, moat, p, iv, mc, pe, pb, ps, ev, roe, roic, roa, nm, dy, yd, vol, de, rg, pg, fcf}]` | per day | VN financial statements | **licensed** |
 | `/data/analysis/vn-prices.json` `{updated_at, prices:{SYM: p}}` | 90 s | VN quotes | **licensed** |
 | `/data/analysis/vn-tick.json` `{t, prices:{SYM: p_in_thousands}}` | 15 s, Mon–Fri 09:00–15:05 ICT | VN intraday | **licensed** |
+| `/data/analysis/vn/<SYM>.json` `{s, n, ex, ind, profile, p, ref, vol, hi, lo, price_ts, years[15], partial, series{rev, np, eps, fcf, mc, gm, icr, roe, roic, eq, sh, de, payout, dy, dso, dio, cr, at}, iv, dcfIn{base, g1, r, gT, netcash, shares, method}, ratios{years, rows[[key, …]]}}` (VN ticker page `a_v=ticker-<SYM>`) | daily | VN financial statements | **licensed** |
+| `/data/analysis/vn-ohlc/<SYM>.json` `{bars:[[t, o, h, l, c, v]]}` 5 years | daily | VNDirect finfo daily (server cache) | check ToS |
+| `/data/analysis/vn-news/<SYM>.json` `{items:[{title, url, source, ts, preview}]}` | 10 min | our RSS aggregator filtered by ticker / company | keyless, server |
 | `/data/news/feed.json` `{items:[{title, url, source, ts, tier, topic}]}` | 10 min | outlet RSS/Atom, YouTube RSS, Reddit RSS (titles + links only) | keyless, server |
 | `/data/news/earnings.json` `{events:[{ts, title, eps_forecast, eps_last, session, mcap}]}` | 15 min | Nasdaq earnings calendar | keyless, server |
 | `/data/news/vn-events.json` `{events:[{ts, title, note}]}` | daily | VN corporate actions | check licence |
 | `/data/news/kalshi.json` `{markets:[{question, category, outcomes:[{label, p, d}], vol24, end, url, key?}]}` | 2 min | Kalshi public API | server (403 to plain requests) |
 | `/data/news/picks.json` `{items:[{title, url, source, tag, note}]}` | manual | editors | no AI |
 | `/data/bds/summary.json`, `districts.json`, `trend/regions.json`, `trend/<vn\|province>.json`, `province/<slug>.json` (shapes in `server/integrations/hub-bds.mjs`) | monthly | listing-price + rent dataset | **licensed** |
+| `/data/bds/district/<slug>.json` `{tags, sections[{title, body}], as_of, as_of_alt, series[{cat, points[[date, median, min, max, n]]}], series_alt[{cat, points[[date, median]]}]}` (district chart: quarterly resample, dashed second source; our own description text) | monthly | listing-price dataset + a second source | **licensed** |
 
 Out of scope by default (AI text): macro verdicts, "market focus" digest (replaced by a deterministic top-clusters card),
 AI reading picks, article summaries, moat analysis (moat column shows "—").
+
+## Signal + Market Structure (module `signal-structure`) — HUB-signal-structure-1…85
+
+Owner files: `assets/js/pages/hub-signal.js`, `hub-structure.js`, `assets/css/pages/hub-signal.css`, `hub-structure.css`,
+parity `devtools/parity-hub-signal-structure.cjs` (65 vectors + browser checks with deterministic fixtures for every
+public API). Stub: `server/integrations/hub-market.mjs`. Keys: `docs/KEYS.md` "Chart hub Signal / Market Structure data".
+Ledger: `docs/research/rea/turtle-hub/signal-structure/LEDGER.md` + `DATA.md`.
+
+### Client behaviour already shipped (no backend)
+
+- **URL state** (kept per tab by the shell): Signal `sig` (`all` = board, or an asset slug such as `btc`, `gold`, `eth`);
+  Market Structure `ms` (BTC | ETH | SOL | SPY | QQQ | GLD | SLV | USO), `mtf` (1m…1d), `mlayers`.
+- **Per-device keys** (ctx.store): `bc_hub_signal_{watchlist, last, whale-thr, layout-sidebar-w, panel-h-px, spark-range}`,
+  `bc_hub_structure_{sym, tf, layers, axis,
+  showlv, showvpvr, showwh, whdays, cvddiv, fplens, deltavol, liqmin, tapemin_<SYM>, imbmin_<SYM>, gexhist_<SYM>}`;
+  sessionStorage keeps the board's expanded tables and sort.
+- **Browser, keyless (CORS open):** Hyperliquid info + WS (candles, live prices, trades, HIP-3 proxies for gold, silver,
+  oil, S&P 500, Nasdaq 100, Nikkei), Binance spot + futures (klines with taker volume, aggTrade, forceOrder, depth,
+  openInterestHist, account and top-trader long/short ratios, funding), Bybit v5 (trades, liquidations, ratios, funding),
+  OKX (trades, liquidation orders, funding), Coinbase book + matches, Deribit `get_book_summary_by_currency` (options),
+  alternative.me Fear & Greed.
+- Our own engines run client-side (the same UMD cores `BCHubSigCore` / `BCHubMsCore` load in Node for the server):
+  signal engine `bct-sar-v1` (24-bar breakout, stop-and-reverse, 2×ATR(14) initial stop, 3×ATR trailing), per-TF regime
+  and confluence label, open PnL + R, history pairing, Black-Scholes GEX snapshot (net/call/put GEX, flip, max pain,
+  ±1σ/±2σ, HVL, 12 levels, touch %), liquidation-zone model on open-interest history, level behaviour, footprint lenses,
+  CVD divergence, money-ladder sliders, regime strip and verdict, rule-based macro badge (no LLM). GEX history is
+  recorded in localStorage while the page is open.
+- Layers that need history (Big Tape, footprint, realized liquidations, live CVD) show data **since page open** until the
+  collector below exists; the page says so.
+
+### Static JSON our server writes (missing file → client path or honest empty state, never invented numbers)
+
+| File | Cadence | Source | Kind |
+|---|---|---|---|
+| `/data/hub/signals/bundle.json` `{u, engine, coins:{<id>:{g:[{t,s,p,x}], rh, rf, rd, c, p, sp:{7,30,365}}}}` | 15 min (perps, Binance spot D1/W1); daily for VN/US stocks | our engine over public candles | keyless (VN/US stocks: **licensed** EOD) |
+| `/data/hub/tape/<coin>/recent.json`, `footprint/<coin>/<tf>/<day>.json`, `cvd/<coin>.json`, `liq/<coin>/<day>.json` | continuous, 30-day retention | trade + liquidation collector (public WebSockets) | keyless, server |
+| `/data/hub/gex/<sym>/today.json` + `gex/<sym>/<day>.json` | 1–3 min | Deribit (BTC/ETH/SOL); SPY/QQQ/GLD/SLV/USO need an option chain feed | keyless / **key** |
+| `/data/hub/positioning/grid.json`, `cot/<sym>.json` | 60 s / weekly | venue ratios + funding, CFTC COT (needs a User-Agent), optional OANDA book | keyless (OANDA: key) |
+| `/data/hub/macro/state.json` | hourly | FRED CSV + World Bank, rule-based votes | keyless |
+
+Exact shapes: `SHAPES` in `server/integrations/hub-market.mjs`. Signal-flip push alerts also need `hub-push.mjs`.

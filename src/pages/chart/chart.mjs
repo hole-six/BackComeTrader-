@@ -2,6 +2,7 @@
 // Shell HTML only; everything interactive lives in assets/js/pages/chart*.js on top of vendored lightweight-charts 5.2.
 import { applySeo, softwareApplication } from '../../lib/seo.mjs';
 import { EXTRA } from './_extra-i18n.mjs';
+import { hubBar, hubHost } from './_hub.mjs';
 
 const TOOL_VI = {
   cursor: 'Con trỏ', tline: 'Đường xu hướng', ray: 'Tia', extline: 'Đường kéo dài', hray: 'Tia ngang', hline: 'Đường ngang', vline: 'Đường dọc', crossline: 'Đường chữ thập',
@@ -186,6 +187,7 @@ function body(lang) {
   const t = I18N[lang];
   const broker = `/${lang}/broker`;
   return `${sprite}
+<div class="hub-shell" id="hub-shell">
 <main class="ch-app" id="main" data-lang="${lang}" data-broker="${broker}" data-brand="BackComTrader">
   <h1 class="ch-sr">${esc(t.h1)}</h1>
   <p class="ch-sr" id="ch-about">${esc(t.about)}</p>
@@ -281,6 +283,9 @@ function body(lang) {
   <div class="ch-toast" id="ch-toast" role="status" hidden></div>
   <noscript><p class="ch-nojs">JavaScript is required for the chart.</p></noscript>
 </main>
+${hubHost(lang)}
+</div>
+${hubBar(lang)}
 <script type="application/json" id="ch-i18n">${JSON.stringify(t).replace(/</g, '\\u003c')}</script>`;
 }
 
@@ -290,8 +295,8 @@ export default async function (ctx) {
     const url = alternates[lang]; const t = I18N[lang];
     const html = ctx.renderPage({
       lang, url, title: t.title, description: t.description,
-      body: body(lang), css: ['/assets/css/pages/chart.css'],
-      js: ['/assets/vendor/lightweight-charts/lightweight-charts.standalone.production.js', '/assets/js/pages/chart-core.js', '/assets/js/pages/chart-data.js',
+      body: body(lang), css: ['/assets/css/pages/chart.css', '/assets/css/pages/chart-hub.css'],
+      js: ['/assets/vendor/lightweight-charts/lightweight-charts.standalone.production.js', '/assets/js/pages/chart-hub.js', '/assets/js/pages/chart-core.js', '/assets/js/pages/chart-data.js',
         '/assets/js/pages/chart-indicators.js', '/assets/js/pages/chart-pine.js', '/assets/js/pages/chart-drawings.js', '/assets/js/pages/chart-layers.js', '/assets/js/pages/chart-pane.js', '/assets/js/pages/chart.js'],
       bodyClass: 'page-chart', chrome: 'app', alternates,
       head: '<link rel="preconnect" href="https://api.hyperliquid.xyz" crossorigin><link rel="preconnect" href="https://api.binance.com" crossorigin>',

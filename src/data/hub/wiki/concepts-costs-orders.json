@@ -1,0 +1,252 @@
+[
+  {
+    "slug": "spread", "domain": "costs", "tags": ["cost", "forex", "basics"], "tools": ["rebate"],
+    "read": { "vi": ["spread-la-gi-trong-forex", "spread-vang-exness-xauusd-theo-tai-khoan"], "en": ["what-is-forex-spread", "exness-gold-spread-by-account-type"] },
+    "vi": { "title": "Spread", "sum": "Chênh lệch giữa giá Ask và Bid, chi phí bạn trả ngay khi mở lệnh.",
+      "body": [
+        "Spread là khoảng cách giữa [[bid-ask|giá Ask và Bid]], tính bằng [[pip]] hoặc point.",
+        "$ Chi phí spread = spread (pip) × giá trị pip × số lot",
+        "Ví dụ spread EURUSD 1,2 pip, 1 lot: 1,2 × 10 = 12 USD mỗi lệnh.",
+        "- **Spread thả nổi** giãn rộng khi tin mạnh, đầu phiên Á hoặc lúc chuyển ngày.",
+        "- Tài khoản **raw/ECN** có spread rất thấp nhưng thu thêm [[commission]].",
+        "So sánh sàn phải dùng [[trading-cost|chi phí thật mỗi lot]], không chỉ nhìn spread quảng cáo."
+      ] },
+    "en": { "title": "Spread", "sum": "The gap between ask and bid, the cost you pay the moment you open a trade.",
+      "body": [
+        "The spread is the distance between the [[bid-ask|ask and the bid]], measured in [[pip|pips]] or points.",
+        "$ Spread cost = spread (pips) × pip value × lots",
+        "Example: a 1.2-pip EURUSD spread on 1 lot costs 1.2 × 10 = 12 USD per trade.",
+        "- **Floating spreads** widen around big news, at the Asian open and at rollover.",
+        "- **Raw/ECN** accounts have tiny spreads but charge a [[commission]].",
+        "Compare brokers by the [[trading-cost|real cost per lot]], not the advertised spread alone."
+      ] }
+  },
+  {
+    "slug": "commission", "domain": "costs", "tags": ["cost", "forex"], "tools": [],
+    "read": { "vi": ["raw-spread-vs-standard-account-cost"], "en": ["raw-spread-vs-standard-account-real-cost", "calculate-crypto-futures-trading-fees"] },
+    "vi": { "title": "Hoa hồng (commission)", "sum": "Phí cố định mỗi lot (forex) hoặc phần trăm giá trị lệnh (crypto: maker/taker).",
+      "body": [
+        "Forex: tài khoản raw/[[ecn-account|ECN]] thường thu hoa hồng tính theo lot, ví dụ 3,5 USD mỗi chiều (7 USD khứ hồi) mỗi lot.",
+        "Crypto: phí tính theo phần trăm giá trị lệnh. **Maker** (lệnh [[limit-order|limit]] nằm chờ trên sổ) thường rẻ hơn **taker** (lệnh khớp ngay).",
+        "$ Phí crypto = giá trị lệnh × tỷ lệ phí (tính cả lúc mở và lúc đóng)",
+        "Ví dụ lệnh 10 000 USDT, phí taker 0,05%: 5 USDT mỗi chiều, 10 USDT khứ hồi. Với lệnh nhiều đòn bẩy, phí tính trên giá trị lệnh chứ không trên ký quỹ."
+      ] },
+    "en": { "title": "Commission", "sum": "A fixed fee per lot (forex) or a percentage of position value (crypto maker/taker).",
+      "body": [
+        "Forex: raw/[[ecn-account|ECN]] accounts usually charge commission per lot, for example 3.5 USD per side (7 USD round turn) per lot.",
+        "Crypto: fees are a percentage of position value. **Maker** orders ([[limit-order|limits]] resting on the book) usually pay less than **taker** orders (filled immediately).",
+        "$ Crypto fee = position value × fee rate (charged on entry and on exit)",
+        "Example: a 10,000 USDT position at a 0.05% taker fee costs 5 USDT per side, 10 USDT round turn. With leverage the fee applies to the position value, not to the margin."
+      ] }
+  },
+  {
+    "slug": "swap-fee", "domain": "costs", "tags": ["cost", "forex"], "tools": [],
+    "read": { "vi": ["phi-swap-la-gi-phi-qua-dem-forex", "tai-khoan-mien-swap-vantage-phi-qua-dem"], "en": ["swap-in-forex-overnight-fee", "vantage-swap-free-account-admin-fee"] },
+    "vi": { "title": "Phí swap (phí qua đêm)", "sum": "Tiền lãi trả hoặc nhận khi giữ lệnh forex/CFD qua thời điểm chuyển ngày.",
+      "body": [
+        "Swap phản ánh chênh lệch lãi suất giữa hai đồng tiền cộng phần phí của broker. Nó được tính khi lệnh còn mở lúc chuyển ngày giao dịch.",
+        "- Swap có thể âm hoặc dương tùy chiều lệnh.",
+        "- Nhiều broker tính **swap ba lần** vào một ngày trong tuần (thường thứ Tư) để bù cuối tuần.",
+        "- Tài khoản **miễn swap** thường có điều kiện hoặc phí thay thế.",
+        "Với [[perpetual-futures]] crypto, khoản tương đương là [[funding-rate]]. Swing trader nên cộng swap vào [[trading-cost|chi phí]] khi tính [[expectancy|kỳ vọng]]."
+      ] },
+    "en": { "title": "Swap (overnight fee)", "sum": "Interest paid or earned for holding a forex/CFD position through the daily rollover.",
+      "body": [
+        "A swap reflects the interest-rate difference between the two currencies plus the broker's markup. It is charged when a position is still open at the daily rollover.",
+        "- A swap can be negative or positive depending on direction.",
+        "- Many brokers charge a **triple swap** on one weekday (often Wednesday) to cover the weekend.",
+        "- **Swap-free** accounts usually come with conditions or a replacement fee.",
+        "For crypto [[perpetual-futures]] the equivalent is the [[funding-rate]]. Swing traders should add swaps to the [[trading-cost|cost]] when estimating [[expectancy]]."
+      ] }
+  },
+  {
+    "slug": "rebate", "domain": "costs", "tags": ["cost", "forex"], "tools": ["rebate"],
+    "read": { "vi": ["backcom-la-gi-hoan-phi-giao-dich", "rebate-forex-la-gi-cach-tinh-so-tien-hoan-theo-lot", "hoan-phi-co-lam-tang-spread-khong"], "en": ["what-is-forex-rebate-how-to-calculate-cashback-per-lot", "does-a-rebate-increase-spread-3-checks", "is-forex-rebate-worth-it-calculation"] },
+    "vi": { "title": "Hoàn phí (rebate / backcom)", "sum": "Khoản tiền trả lại cho trader theo mỗi lot đã giao dịch, làm giảm chi phí thật.",
+      "body": [
+        "Khi bạn mở tài khoản qua một đối tác giới thiệu, broker trả cho đối tác một phần phí giao dịch. Dịch vụ hoàn phí chuyển lại phần lớn khoản đó cho bạn, tính theo [[lot]].",
+        "$ Tiền hoàn = số lot × mức hoàn mỗi lot",
+        "$ Chi phí ròng mỗi lot = chi phí spread + hoa hồng − tiền hoàn",
+        "Hoàn phí không thay đổi [[spread]] hay khớp lệnh của tài khoản; bạn có thể kiểm tra bằng cách so cùng loại tài khoản mở trực tiếp. BackComTrader hiện hỗ trợ Exness, XM và Vantage.",
+        "Hoàn phí giúp ích nhiều nhất cho người giao dịch khối lượng lớn như scalper, nhưng không biến một chiến lược có [[expectancy|kỳ vọng]] âm thành có lãi."
+      ] },
+    "en": { "title": "Rebate (cashback)", "sum": "Money paid back to the trader for every lot traded, lowering the real cost.",
+      "body": [
+        "When you open an account through an introducing partner, the broker pays that partner part of your trading fees. A rebate service passes most of it back to you, per [[lot]].",
+        "$ Rebate = lots × rebate per lot",
+        "$ Net cost per lot = spread cost + commission − rebate",
+        "A rebate does not change the account's [[spread]] or execution; you can check by comparing the same account type opened directly. BackComTrader currently supports Exness, XM and Vantage.",
+        "Rebates matter most for high-volume traders such as scalpers, but they never turn a strategy with negative [[expectancy]] into a winner."
+      ] }
+  },
+  {
+    "slug": "ecn-account", "domain": "costs", "tags": ["cost", "forex", "execution"], "tools": [],
+    "read": { "vi": ["tai-khoan-ecn-la-gi"], "en": ["what-is-an-ecn-account-costs"] },
+    "vi": { "title": "Tài khoản ECN / raw spread", "sum": "Spread sát thị trường, thu hoa hồng riêng; khác tài khoản standard gộp phí vào spread.",
+      "body": [
+        "Tài khoản **standard** gộp phí vào [[spread]], không thu [[commission]]. Tài khoản **ECN/raw** cho spread sát giá liên ngân hàng và thu hoa hồng theo lot.",
+        "Cách so sánh đúng: quy đổi cả hai về chi phí mỗi lot khứ hồi ([[trading-cost]]).",
+        "Raw thường lợi hơn khi bạn giao dịch nhiều và cần spread ổn định, ví dụ scalping; standard đơn giản hơn với người giao dịch ít."
+      ] },
+    "en": { "title": "ECN / raw spread account", "sum": "Near-market spreads plus a separate commission, unlike standard accounts that build fees into the spread.",
+      "body": [
+        "A **standard** account builds its fee into the [[spread]] and charges no [[commission]]. An **ECN/raw** account offers spreads close to the interbank price and charges commission per lot.",
+        "The right comparison: convert both to a round-turn cost per lot ([[trading-cost]]).",
+        "Raw usually wins when you trade often and need tight, steady spreads, for example when scalping; standard is simpler for occasional traders."
+      ] }
+  },
+  {
+    "slug": "trading-cost", "domain": "costs", "tags": ["cost", "formula"], "tools": ["rebate"],
+    "read": { "vi": ["cach-so-sanh-chi-phi-giao-dich-giua-cac-san-forex", "cong-thuc-tinh-loi-nhuan-forex-moi-nhat"], "en": ["how-to-compare-forex-broker-costs", "how-to-calculate-profit-in-forex"] },
+    "vi": { "title": "Chi phí thật mỗi lot", "sum": "Gộp spread, hoa hồng, swap và trượt giá, trừ hoàn phí, để so sánh sàn công bằng.",
+      "body": [
+        "$ Chi phí mỗi lot = spread × giá trị pip + hoa hồng khứ hồi + swap (nếu giữ qua đêm) + trượt giá trung bình − hoàn phí",
+        "Ví dụ: spread 0,2 pip (2 USD) + hoa hồng 7 USD − hoàn 3 USD = 6 USD mỗi lot EURUSD.",
+        "Chi phí ảnh hưởng mạnh nhất tới chiến lược có mục tiêu nhỏ. Lệnh nhắm 5 pip mà tốn 1 pip chi phí thì đã mất 20% lợi nhuận kỳ vọng. Đưa chi phí vào [[backtest]] và [[expectancy]], đừng để bằng 0.",
+        "Xem thêm [[spread]], [[commission]], [[swap-fee]], [[slippage]] và [[rebate]]."
+      ] },
+    "en": { "title": "Real cost per lot", "sum": "Spread, commission, swap and slippage minus rebate, for a fair broker comparison.",
+      "body": [
+        "$ Cost per lot = spread × pip value + round-turn commission + swap (if held overnight) + average slippage − rebate",
+        "Example: a 0.2-pip spread (2 USD) + 7 USD commission − 3 USD rebate = 6 USD per lot of EURUSD.",
+        "Costs hurt most when targets are small. A trade aiming for 5 pips that costs 1 pip has already lost 20% of its expected profit. Put costs into your [[backtest]] and [[expectancy]]; never leave them at zero.",
+        "See also [[spread]], [[commission]], [[swap-fee]], [[slippage]] and [[rebate]]."
+      ] }
+  },
+  {
+    "slug": "market-order", "domain": "orders", "tags": ["execution", "basics"], "tools": ["training"],
+    "read": { "vi": ["cac-loai-lenh-trong-forex-lenh-cho"], "en": ["forex-order-types-mt5-guide", "crypto-order-types-explained"] },
+    "vi": { "title": "Lệnh thị trường", "sum": "Khớp ngay ở giá tốt nhất hiện có; chắc chắn khớp nhưng không chắc giá.",
+      "body": [
+        "Lệnh thị trường mua ở giá Ask hoặc bán ở giá Bid ngay lập tức. Ưu điểm là chắc chắn được khớp; nhược điểm là giá khớp có thể khác giá bạn thấy, gọi là [[slippage|trượt giá]], nhất là khi tin mạnh hoặc thanh khoản mỏng.",
+        "Trên sàn crypto, lệnh thị trường là lệnh **taker** nên chịu phí cao hơn lệnh [[limit-order|limit]].",
+        "Trong tab Training, lệnh thị trường khớp ở giá đóng cửa của nến hiện tại cộng trượt giá giả lập, nên kết quả gần với thực tế hơn."
+      ] },
+    "en": { "title": "Market order", "sum": "Fills immediately at the best available price; certain to fill, not certain of price.",
+      "body": [
+        "A market order buys at the ask or sells at the bid right away. Its strength is a guaranteed fill; its weakness is that the fill can differ from the price you saw, called [[slippage]], especially around big news or in thin markets.",
+        "On a crypto exchange a market order is a **taker** order, so it pays a higher fee than a [[limit-order]].",
+        "In the Training tab, market orders fill at the current bar's close plus simulated slippage, so results stay close to reality."
+      ] }
+  },
+  {
+    "slug": "limit-order", "domain": "orders", "tags": ["execution", "basics"], "tools": [],
+    "read": { "vi": ["cac-loai-lenh-trong-forex-lenh-cho"], "en": ["crypto-order-types-explained", "what-is-a-post-only-order-crypto"] },
+    "vi": { "title": "Lệnh giới hạn (limit)", "sum": "Mua dưới giá hiện tại hoặc bán trên giá hiện tại; chắc giá nhưng có thể không khớp.",
+      "body": [
+        "**Buy limit** đặt dưới giá hiện tại, **sell limit** đặt trên giá hiện tại. Lệnh chỉ khớp ở giá bạn đặt hoặc tốt hơn.",
+        "- Ưu điểm: không bị [[slippage|trượt giá]] bất lợi; trên crypto thường được tính phí maker thấp hơn.",
+        "- Nhược điểm: giá có thể không quay lại, bạn lỡ lệnh.",
+        "Dùng limit khi bạn muốn vào ở vùng [[support-resistance|hỗ trợ/kháng cự]] đã tính trước. Ngược lại với [[stop-order]], dùng để vào theo hướng phá vỡ."
+      ] },
+    "en": { "title": "Limit order", "sum": "Buy below or sell above the current price; certain of price, not certain to fill.",
+      "body": [
+        "A **buy limit** sits below the current price and a **sell limit** above it. It only fills at your price or better.",
+        "- Strength: no adverse [[slippage]]; on crypto it usually earns the lower maker fee.",
+        "- Weakness: price may never come back and you miss the trade.",
+        "Use a limit when you want to enter at a [[support-resistance|support or resistance]] zone you planned. Its opposite is the [[stop-order]], used to enter in the direction of a breakout."
+      ] }
+  },
+  {
+    "slug": "stop-order", "domain": "orders", "tags": ["execution"], "tools": [],
+    "read": { "vi": ["cac-loai-lenh-trong-forex-lenh-cho"], "en": ["forex-order-types-mt5-guide"] },
+    "vi": { "title": "Lệnh dừng (stop)", "sum": "Mua trên giá hiện tại hoặc bán dưới giá hiện tại; dùng cho phá vỡ và cắt lỗ.",
+      "body": [
+        "**Buy stop** đặt trên giá hiện tại, **sell stop** đặt dưới. Khi giá chạm mức kích hoạt, lệnh trở thành [[market-order|lệnh thị trường]] nên có thể bị [[slippage|trượt giá]].",
+        "Hai cách dùng chính: vào lệnh theo [[breakout|phá vỡ]], và thoát lệnh khi sai, chính là [[stop-loss]].",
+        "Biến thể **stop-limit** chỉ khớp trong giới hạn giá bạn đặt: tránh trượt giá nhưng có thể không khớp khi giá nhảy qua."
+      ] },
+    "en": { "title": "Stop order", "sum": "Buy above or sell below the current price; used for breakouts and stop losses.",
+      "body": [
+        "A **buy stop** sits above the current price and a **sell stop** below it. When the trigger is touched it becomes a [[market-order]], so it can suffer [[slippage]].",
+        "Two main uses: entering on a [[breakout]], and exiting when wrong, which is exactly a [[stop-loss]].",
+        "The **stop-limit** variant only fills within your price limit: no slippage, but it may not fill if price jumps past it."
+      ] }
+  },
+  {
+    "slug": "stop-loss", "domain": "orders", "tags": ["risk", "execution", "basics"], "tools": ["psc", "training"],
+    "read": { "vi": ["stop-loss-la-gi-cach-dat-cat-lo"], "en": ["how-to-set-stop-loss-invalidation-atr", "crypto-stop-loss-explained"] },
+    "vi": { "title": "Cắt lỗ (stop loss)", "sum": "Mức giá thoát lệnh khi ý tưởng sai; là đầu vào để tính khối lượng.",
+      "body": [
+        "Stop loss là lệnh đóng vị thế khi giá đi ngược tới mức bạn chọn trước. Nó biến một khoản lỗ không biết trước thành con số cố định, gọi là **1R** (xem [[r-multiple]]).",
+        "## Đặt ở đâu",
+        "- **Điểm vô hiệu hóa:** nơi cấu trúc giá chứng minh bạn sai, ví dụ dưới đáy gần nhất của một [[market-structure|xu hướng tăng]].",
+        "- **Theo biến động:** cách giá vào 1,5–2 lần [[atr]] để không bị nhiễu quét.",
+        "Đặt stop trước, rồi mới tính khối lượng bằng [[position-sizing]]; đừng làm ngược lại. Stop có thể bị [[slippage|trượt]] khi có [[price-gap|gap]]."
+      ] },
+    "en": { "title": "Stop loss", "sum": "The price that exits a trade when the idea is wrong; the input for position size.",
+      "body": [
+        "A stop loss closes the position when price moves against you to a level chosen in advance. It turns an unknown loss into a fixed amount, called **1R** (see [[r-multiple]]).",
+        "## Where to place it",
+        "- **Invalidation point:** where the price structure proves you wrong, for example below the last low of a [[market-structure|rising trend]].",
+        "- **By volatility:** 1.5–2× [[atr]] from entry, so normal noise does not take you out.",
+        "Place the stop first, then derive size with [[position-sizing]]; never the other way round. A stop can [[slippage|slip]] through a [[price-gap]]."
+      ] }
+  },
+  {
+    "slug": "take-profit", "domain": "orders", "tags": ["execution", "basics"], "tools": [],
+    "read": { "vi": ["cac-loai-lenh-trong-forex-lenh-cho"], "en": ["crypto-take-profit-order-guide", "oco-order-crypto-explained"] },
+    "vi": { "title": "Chốt lời (take profit)", "sum": "Mức giá tự đóng lệnh có lãi; cùng với stop loss tạo ra tỷ lệ R:R.",
+      "body": [
+        "Take profit là lệnh [[limit-order|limit]] đóng vị thế ở mức lãi đặt trước. Khoảng cách tới TP so với khoảng cách tới [[stop-loss]] cho ra [[risk-reward]].",
+        "Cách chọn mức: [[support-resistance|kháng cự/hỗ trợ]] kế tiếp, mức [[fibonacci]] mở rộng, hoặc bội số [[atr]]. Có thể chốt một phần rồi dời stop về hòa vốn, hoặc dùng [[trailing-stop]] để giữ phần còn lại.",
+        "Trên sàn crypto, cặp TP và SL cùng lúc thường đặt bằng lệnh OCO (một lệnh khớp thì lệnh kia tự hủy)."
+      ] },
+    "en": { "title": "Take profit", "sum": "The price that closes a winning trade; with the stop it defines R:R.",
+      "body": [
+        "A take profit is a [[limit-order]] that closes the position at a planned gain. Its distance compared with the [[stop-loss]] distance gives the [[risk-reward]].",
+        "Ways to choose it: the next [[support-resistance|resistance or support]], a [[fibonacci]] extension, or a multiple of [[atr]]. You can take partial profit and move the stop to breakeven, or let a [[trailing-stop]] run the rest.",
+        "On crypto exchanges a TP and SL pair is usually placed as an OCO order (when one fills, the other is cancelled)."
+      ] }
+  },
+  {
+    "slug": "trailing-stop", "domain": "orders", "tags": ["execution", "trend"], "tools": [],
+    "read": { "vi": ["trailing-stop-la-gi-cach-cai-mt5"], "en": ["what-is-a-trailing-stop-mt5", "trailing-stop-order-crypto-explained"] },
+    "vi": { "title": "Trailing stop", "sum": "Cắt lỗ tự dời theo giá khi lệnh có lãi, giữ khoảng cách cố định.",
+      "body": [
+        "Trailing stop đi theo giá ở một khoảng cách cố định (pip, phần trăm hoặc bội số [[atr]]) và không bao giờ lùi lại. Nó giúp giữ lệnh trong [[market-structure|xu hướng]] mà vẫn khóa lãi.",
+        "- Khoảng cách quá hẹp: bị quét sớm bởi nhiễu.",
+        "- Quá rộng: trả lại nhiều lãi trước khi thoát.",
+        "Trên MT4/MT5, trailing stop chạy trên terminal nên cần máy luôn bật (VPS). Trên sàn crypto, lệnh trailing chạy phía sàn với tham số callback rate."
+      ] },
+    "en": { "title": "Trailing stop", "sum": "A stop that follows price at a fixed distance as the trade moves into profit.",
+      "body": [
+        "A trailing stop follows price at a fixed distance (pips, percent or a multiple of [[atr]]) and never moves back. It keeps you in a [[market-structure|trend]] while locking in gains.",
+        "- Too tight: noise takes you out early.",
+        "- Too wide: you give back a lot before exiting.",
+        "On MT4/MT5 the trailing stop runs in the terminal, so the machine must stay on (a VPS). On crypto exchanges trailing orders run on the exchange with a callback-rate parameter."
+      ] }
+  },
+  {
+    "slug": "slippage", "domain": "orders", "tags": ["execution", "cost", "liquidity"], "tools": ["training"],
+    "read": { "vi": ["truot-gia-la-gi-slippage-forex", "slippage-crypto-la-gi-cach-giam"], "en": ["what-is-slippage-in-crypto", "what-is-liquidity-in-crypto-slippage-fees"] },
+    "vi": { "title": "Trượt giá (slippage)", "sum": "Chênh lệch giữa giá bạn muốn và giá thực khớp, thường do thanh khoản mỏng.",
+      "body": [
+        "Trượt giá xảy ra khi lệnh thị trường hoặc lệnh stop khớp ở giá khác giá kích hoạt. Nguyên nhân: biến động nhanh, tin mạnh, [[liquidity|thanh khoản]] mỏng hoặc lệnh quá lớn so với độ sâu [[order-book|sổ lệnh]].",
+        "$ Trượt giá (bps) = |giá khớp − giá mong muốn| ÷ giá mong muốn × 10 000",
+        "Giảm trượt giá: tránh vào lệnh sát giờ tin, dùng [[limit-order]] khi có thể, chia nhỏ lệnh lớn. Trong [[backtest]], hãy cộng một mức trượt giá giả định (ví dụ 1–2 bps) thay vì để bằng 0."
+      ] },
+    "en": { "title": "Slippage", "sum": "The difference between the price you wanted and the price you got, usually from thin liquidity.",
+      "body": [
+        "Slippage happens when a market or stop order fills at a different price from its trigger. Causes: fast moves, big news, thin [[liquidity]], or an order that is large compared with [[order-book]] depth.",
+        "$ Slippage (bps) = |fill price − intended price| ÷ intended price × 10,000",
+        "To reduce it: avoid entering right at news time, use a [[limit-order]] when possible, split large orders. In a [[backtest]], add an assumed slippage (for example 1–2 bps) instead of zero."
+      ] }
+  },
+  {
+    "slug": "price-gap", "domain": "orders", "tags": ["execution", "risk"], "tools": [],
+    "read": { "vi": ["gap-gia-la-gi-gap-dau-tuan"], "en": [] },
+    "vi": { "title": "Gap giá", "sum": "Khoảng trống giữa giá đóng cửa và giá mở cửa kế tiếp, hay gặp đầu tuần.",
+      "body": [
+        "Gap xuất hiện khi giá mở cửa cách xa giá đóng cửa trước, thường sau cuối tuần hoặc sau tin lớn ngoài giờ.",
+        "Khi giá nhảy qua [[stop-loss]], lệnh được khớp ở giá mở cửa, có thể xấu hơn nhiều so với mức stop. Đây là [[slippage]] không thể tránh bằng lệnh stop thường.",
+        "Cách phòng: giảm khối lượng hoặc đóng lệnh trước cuối tuần nếu có rủi ro sự kiện. Trong backtest nghiêm túc, lệnh stop bị gap phải thoát ở giá mở cửa chứ không phải ở mức stop."
+      ] },
+    "en": { "title": "Price gap", "sum": "An empty space between one close and the next open, common at the weekly open.",
+      "body": [
+        "A gap appears when the opening price is far from the previous close, usually after a weekend or big off-hours news.",
+        "When price jumps over a [[stop-loss]], the order fills at the open, which can be much worse than the stop level. This is [[slippage]] that an ordinary stop cannot avoid.",
+        "To protect yourself: cut size or close before the weekend when event risk is high. In a serious backtest, a gapped stop exits at the open, not at the stop level."
+      ] }
+  }
+]

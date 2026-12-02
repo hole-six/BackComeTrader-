@@ -1,0 +1,3142 @@
+{
+ "generated": "2026-12-02T02:44:56.846Z",
+ "scope": "Turtle hub tabs Signal (signals.turtletrading.vn/chart/<sym>, board /) and Market Structure (signals.turtletrading.vn/gex/). Third-party reference: document behaviour only; BackComTrader must never call these hosts.",
+ "rea_compare": {
+  "signal": {
+   "evidence": "ev_6b1de83819b70efc89b38ed89860170ffbdbd566959528a02121f623dfee0cf4",
+   "summary": {
+    "matched": 4,
+    "matches": 4,
+    "not_observed_in_capture": 0,
+    "observed_groups": 23,
+    "observed_unknown": 0,
+    "observed_without_static_match": 19,
+    "static_network_endpoint_observations": 19,
+    "unknown": 15
+   }
+  },
+  "structure": {
+   "evidence": "ev_9d0e8d0ebd1f198add45d8d590c0b93f76a01f67b84ab854f2368e1239bbc479",
+   "summary": {
+    "matched": 1,
+    "matches": 1,
+    "not_observed_in_capture": 0,
+    "observed_groups": 53,
+    "observed_unknown": 0,
+    "observed_without_static_match": 52,
+    "static_network_endpoint_observations": 14,
+    "unknown": 13
+   }
+  },
+  "note": "Most reference URLs are built with template literals (DATA_SIGNALS + path), so REA reports them as unknown static targets; this table reconciles them by hand against the observed groups."
+ },
+ "endpoints": [
+  {
+   "id": "bundle",
+   "method": "GET",
+   "url": "https://data.signals.turtletrading.vn/api/bundle.json",
+   "views": [
+    "signal-asset",
+    "signal-board"
+   ],
+   "cadence": "boot + every 15-min boundary +5 s (asset); board same, 6 s retry until first load",
+   "purpose": "per-asset signal state: signals g[], position n/ne/nt/ns, regimes rh/rf/rd, confluence c, price p, sparklines sp",
+   "static_source": "CE1169-1247, SIG-5, BD196-218",
+   "observed": {
+    "count": 4,
+    "status": 200,
+    "cache_control": "public, max-age=300",
+    "cors": "*",
+    "bytes": 103972,
+    "evidence": "signal-session-responses.json",
+    "sample_url": "https://data.signals.turtletrading.vn/api/bundle.json?h=29936267",
+    "shape": {
+     "u": "number",
+     "coins": {
+      "BTC": {
+       "g": [
+        "len=183",
+        {
+         "t": "number",
+         "s": "number",
+         "p": "number",
+         "x": "null"
+        }
+       ],
+       "n": "number",
+       "ne": "number",
+       "nt": "number",
+       "ns": "number",
+       "nb": "number",
+       "rh": "number",
+       "rf": "number",
+       "rd": "number",
+       "c": {
+        "l": "string",
+        "d": "string",
+        "k": "string"
+       },
+       "p": "number",
+       "sp": {
+        "7": [
+         "len=60",
+         "number"
+        ],
+        "30": [
+         "len=48",
+         "number"
+        ],
+        "365": [
+         "len=52",
+         "number"
+        ]
+       }
+      },
+      "ETH": {
+       "g": [
+        "len=178",
+        {
+         "t": "number",
+         "s": "number",
+         "p": "number",
+         "x": "null"
+        }
+       ],
+       "n": "number",
+       "ne": "number",
+       "nt": "number",
+       "ns": "number",
+       "nb": "number",
+       "rh": "number",
+       "rf": "number",
+       "rd": "number",
+       "c": {
+        "l": "string",
+        "d": "string",
+        "k": "string"
+       },
+       "p": "number",
+       "sp": {
+        "7": [
+         "len=60",
+         "number"
+        ],
+        "30": [
+         "len=48",
+         "number"
+        ],
+        "365": [
+         "len=52",
+         "number"
+        ]
+       }
+      },
+      "SOL": {
+       "g": [
+        "len=187",
+        {
+         "t": "number",
+         "s": "number",
+         "p": "number",
+         "x": "null"
+        }
+       ],
+       "n": "number",
+       "ne": "number",
+       "nt": "number",
+       "ns": "number",
+       "nb": "number",
+       "rh": "number",
+       "rf": "number",
+       "rd": "number",
+       "c": {
+        "l": "string",
+        "d": "string",
+        "k": "string"
+       },
+       "p": "number",
+       "sp": {
+        "7": [
+         "len=60",
+         "number"
+        ],
+        "30": [
+         "len=48",
+         "number"
+        ],
+        "365": [
+         "len=52",
+         "number"
+        ]
+       }
+      },
+      "HYPE": {
+       "g": [
+        "len=177",
+        {
+         "t": "number",
+         "s": "number",
+         "p": "number",
+         "x": "number"
+        }
+       ],
+       "n": "number",
+       "ne": "number",
+       "nt": "number",
+       "ns": "number",
+       "nb": "number",
+       "rh": "number",
+       "rf": "number",
+       "rd": "number",
+       "c": {
+        "l": "string",
+        "d": "string",
+        "k": "string"
+       },
+       "p": "number",
+       "sp": {
+        "7": [
+         "len=60",
+         "number"
+        ],
+        "30": [
+         "len=48",
+         "number"
+        ],
+        "365": [
+         "len=52",
+         "number"
+        ]
+       }
+      },
+      "xyz:GOLD": {
+       "g": [
+        "len=182",
+        {
+         "t": "number",
+         "s": "number",
+         "p": "number",
+         "x": "null"
+        }
+       ],
+       "n": "number",
+       "ne": "number",
+       "nt": "number",
+       "ns": "number",
+       "nb": "number",
+       "rh": "number",
+       "rf": "number",
+       "rd": "number",
+       "c": {
+        "l": "string",
+        "d": "string",
+        "k": "string"
+       },
+       "p": "number",
+       "sp": {
+        "7": [
+         "len=60",
+         "number"
+        ],
+        "30": [
+         "len=48",
+         "number"
+        ],
+        "365": [
+         "len=52",
+         "number"
+        ]
+       }
+      },
+      "xyz:CL": {
+       "g": [
+        "len=197",
+        {
+         "t": "number",
+         "s": "number",
+         "p": "number",
+         "x": "number"
+        }
+       ],
+       "n": "number",
+       "ne": "number",
+       "nt": "number",
+       "ns": "number",
+       "nb": "number",
+       "rh": "number",
+       "rf": "number",
+       "rd": "number",
+       "c": {
+        "l": "string",
+        "d": "string",
+        "k": "string"
+       },
+       "p": "number",
+       "sp": {
+        "7": [
+         "len=60",
+         "number"
+        ],
+        "30": [
+         "len=48",
+         "number"
+        ],
+        "365": [
+         "len=52",
+         "number"
+        ]
+       }
+      },
+      "xyz:SP500": {
+       "g": [
+        "len=229",
+        {
+         "t": "number",
+         "s": "number",
+         "p": "number",
+         "x": "null"
+        }
+       ],
+       "n": "number",
+       "ne": "number",
+       "nt": "number",
+       "ns": "number",
+       "nb": "number",
+       "rh": "number",
+       "rf": "number",
+       "rd": "number",
+       "c": {
+        "l": "string",
+        "d": "string",
+        "k": "string"
+       },
+       "p": "number",
+       "sp": {
+        "7": [
+         "len=60",
+         "number"
+        ],
+        "30": [
+         "len=48",
+         "number"
+        ],
+        "365": [
+         "len=52",
+         "number"
+        ]
+       }
+      },
+      "xyz:SILVER": {
+       "g": [
+        "len=214",
+        {
+         "t": "number",
+         "s": "number",
+         "p": "number",
+         "x": "number"
+        }
+       ],
+       "n": "number",
+       "ne": "number",
+       "nt": "number",
+       "ns": "number",
+       "nb": "number",
+       "rh": "number",
+       "rf": "number",
+       "rd": "number",
+       "c": {
+        "l": "string",
+        "d": "string",
+        "k": "string"
+       },
+       "p": "number",
+       "sp": {
+        "7": [
+         "len=60",
+         "number"
+        ],
+        "30": [
+         "len=48",
+         "number"
+        ],
+        "365": [
+         "len=52",
+         "number"
+        ]
+       }
+      },
+      "xyz:XYZ100": {
+       "g": [
+        "len=186",
+        {
+         "t": "number",
+         "s": "number",
+         "p": "number",
+         "x": "number"
+        }
+       ],
+       "n": "number",
+       "ne": "number",
+       "nt": "number",
+       "ns": "number",
+       "nb": "number",
+       "rh": "number",
+       "rf": "number",
+       "rd": "number",
+       "c": {
+        "l": "string",
+        "d": "string",
+        "k": "string"
+       },
+       "p": "number",
+       "sp": {
+        "7": [
+         "len=60",
+         "number"
+        ],
+        "30": [
+         "len=48",
+         "number"
+        ],
+        "365": [
+         "len=52",
+         "number"
+        ]
+       }
+      },
+      "xyz:JP225": {
+       "g": [
+        "len=165",
+        {
+         "t": "number",
+         "s": "number",
+         "p": "number",
+         "x": "number"
+        }
+       ],
+       "n": "number",
+       "ne": "number",
+       "nt": "number",
+       "ns": "number",
+       "nb": "number",
+       "rh": "number",
+       "rf": "number",
+       "rd": "number",
+       "c": {
+        "l": "string",
+        "d": "string",
+        "k": "string"
+       },
+       "p": "number",
+       "sp": {
+        "7": [
+         "len=60",
+         "number"
+        ],
+        "30": [
+         "len=48",
+         "number"
+        ],
+        "365": [
+         "len=52",
+         "number"
+        ]
+       }
+      }
+     }
+    }
+   },
+   "rea_compare": [
+    "signal: matched (GET https://data.signals.turtletrading.vn/api/bundle.json)",
+    "structure: observed-without-static-match (GET https://data.signals.turtletrading.vn/api/bundle.json)"
+   ],
+   "backcomtrader_source": "OWN server cron (BackComTrader signal engine over public candles) → /api/signals/bundle.json; or client-side engine for crypto only"
+  },
+  {
+   "id": "derivative",
+   "method": "GET",
+   "url": "https://data.signals.turtletrading.vn/api/derivative/vn30f1m.json",
+   "views": [
+    "signal-board",
+    "signal-derivative"
+   ],
+   "cadence": "with bundle",
+   "purpose": "VN30F1M signal engine output incl. params {sp,sr,pl,pr,sw,ap,po} and 15m/1h/1d bars",
+   "static_source": "BD105-139, BD196",
+   "observed": {
+    "count": 1,
+    "status": 200,
+    "cache_control": "public, max-age=300",
+    "cors": "*",
+    "bytes": 460767,
+    "evidence": "signal-session-responses.json",
+    "sample_url": "https://data.signals.turtletrading.vn/api/derivative/vn30f1m.json",
+    "shape": {
+     "valid": "boolean",
+     "symbol": "string",
+     "asset_type": "string",
+     "meta": {
+      "name": "string",
+      "exchange": "string",
+      "underlying": "string",
+      "tick_size": "number",
+      "multiplier": "number"
+     },
+     "generated_at": "string",
+     "signals": [
+      "len=19",
+      {
+       "t": "number",
+       "side": "string",
+       "price": "number",
+       "originalStop": "number",
+       "idx": "number"
+      }
+     ],
+     "state": {
+      "raw": "string",
+      "display": "string",
+      "entry_price": "number",
+      "entry_time": "number",
+      "exit_stop": "number",
+      "original_stop": "number",
+      "bars_in_trade": "number",
+      "current_pivot_high": "number",
+      "current_pivot_low": "number",
+      "current_entry_long": "number",
+      "current_entry_short": "number",
+      "sma_last": "number",
+      "atr_last": "number",
+      "last_close": "number",
+      "last_time": "number"
+     },
+     "params": {
+      "sp": "number",
+      "sr": "number",
+      "pl": "number",
+      "pr": "number",
+      "sw": "number",
+      "ap": "number",
+      "po": "number"
+     },
+     "15m": {
+      "bars": [
+       "len=2000",
+       {
+        "time": "number",
+        "open": "number",
+        "high": "number",
+        "low": "number",
+        "close": "number",
+        "volume": "number"
+       }
+      ],
+      "regime": "string"
+     },
+     "1h": {
+      "bars": [
+       "len=1500",
+       {
+        "time": "number",
+        "open": "number",
+        "high": "number",
+        "low": "number",
+        "close": "number",
+        "volume": "number"
+       }
+      ],
+      "regime": "string"
+     },
+     "1d": {
+      "bars": [
+       "len=1500",
+       {
+        "time": "string",
+        "open": "number",
+        "high": "number",
+        "low": "number",
+        "close": "number",
+        "volume": "number"
+       }
+      ],
+      "regime": "string"
+     },
+     "confluence": {
+      "label": "string",
+      "color": "string",
+      "detail": "string"
+     },
+     "news": [
+      "len=0"
+     ]
+    }
+   },
+   "rea_compare": [
+    "signal: observed-without-static-match (GET https://data.signals.turtletrading.vn/api/derivative/vn30f1m.json)"
+   ],
+   "backcomtrader_source": "OWN server (VN futures bars from a Vietnamese public source, e.g. exchange/broker public chart APIs, cached server-side)"
+  },
+  {
+   "id": "stocks-summary",
+   "method": "GET",
+   "url": "https://signals.turtletrading.vn/data/stocks-summary.json|https://data.signals.turtletrading.vn/api/stock/stocks-summary.json",
+   "views": [
+    "signal-board"
+   ],
+   "cadence": "once per load",
+   "purpose": "VN stock D1/W1 signal summary rows",
+   "static_source": "BD391-401",
+   "observed": {
+    "count": 2,
+    "status": 200,
+    "cache_control": "public, max-age=300",
+    "cors": "*",
+    "bytes": 238110,
+    "evidence": "signal-session-responses.json",
+    "sample_url": "https://data.signals.turtletrading.vn/api/stock/stocks-summary.json",
+    "shape": {
+     "generated_at": "string",
+     "n_total": "number",
+     "stocks": [
+      "len=208",
+      {
+       "symbol": "string",
+       "exchange": "string",
+       "industry": "string",
+       "name": "string",
+       "avg_value_bn_vnd": "number",
+       "n_days": "number",
+       "state": "string",
+       "entry": "number",
+       "entry_time": "string",
+       "exit_stop": "number",
+       "original_stop": "null",
+       "last_close": "number",
+       "last_close_time": "string",
+       "completed_long_count": "number",
+       "last_long_pnl_R": "number",
+       "unreal_pnl_pct": "null",
+       "unreal_pnl_R": "null",
+       "regime_d1": "string",
+       "regime_w1": "string",
+       "confluence": "string",
+       "sp": {
+        "7": [
+         "len=25",
+         "number"
+        ],
+        "30": [
+         "len=48",
+         "number"
+        ],
+        "365": [
+         "len=52",
+         "number"
+        ]
+       }
+      }
+     ]
+    }
+   },
+   "rea_compare": [
+    "signal: observed-without-static-match (GET https://data.signals.turtletrading.vn/api/stock/stocks-summary.json)",
+    "structure: observed-without-static-match (GET https://data.signals.turtletrading.vn/api/stock/stocks-summary.json)"
+   ],
+   "backcomtrader_source": "OWN server cron (VN EOD bars, Vietnamese public source)"
+  },
+  {
+   "id": "us-stocks-summary",
+   "method": "GET",
+   "url": "https://data.signals.turtletrading.vn/api/stock/us-stocks-summary.json",
+   "views": [
+    "signal-board"
+   ],
+   "cadence": "once per load",
+   "purpose": "US stock D1/W1 signal summary rows (562)",
+   "static_source": "BD442-455",
+   "observed": {
+    "count": 1,
+    "status": 200,
+    "cache_control": "public, max-age=300",
+    "cors": "*",
+    "bytes": 574131,
+    "evidence": "signal-session-responses.json",
+    "sample_url": "https://data.signals.turtletrading.vn/api/stock/us-stocks-summary.json",
+    "shape": [
+     "len=562",
+     {
+      "symbol": "string",
+      "market": "string",
+      "state": "string",
+      "entry": "number",
+      "entry_time": "string",
+      "exit_stop": "number",
+      "original_stop": "number",
+      "last_close": "number",
+      "last_close_time": "string",
+      "completed_long_count": "number",
+      "last_long_pnl_R": "number",
+      "unreal_pnl_pct": "number",
+      "unreal_pnl_R": "number",
+      "regime_d1": "string",
+      "regime_w1": "string",
+      "confluence": "string",
+      "sp": {
+       "7": [
+        "len=7",
+        "number"
+       ],
+       "30": [
+        "len=30",
+        "number"
+       ],
+       "365": [
+        "len=52",
+        "number"
+       ]
+      }
+     }
+    ]
+   },
+   "rea_compare": [
+    "signal: matched (GET https://data.signals.turtletrading.vn/api/stock/us-stocks-summary.json)"
+   ],
+   "backcomtrader_source": "OWN server cron (US EOD bars; keyless options such as Stooq CSV need a server, no CORS)"
+  },
+  {
+   "id": "spot-summary",
+   "method": "GET",
+   "url": "https://data.signals.turtletrading.vn/api/stock/spot-summary.json",
+   "views": [
+    "signal-board"
+   ],
+   "cadence": "once per load",
+   "purpose": "Binance spot coin D1/W1 summary rows",
+   "static_source": "BD491-502",
+   "observed": {
+    "count": 1,
+    "status": 200,
+    "cache_control": "public, max-age=300",
+    "cors": "*",
+    "bytes": 328689,
+    "evidence": "signal-session-responses.json",
+    "sample_url": "https://data.signals.turtletrading.vn/api/stock/spot-summary.json",
+    "shape": [
+     "len=324",
+     {
+      "symbol": "string",
+      "market": "string",
+      "state": "string",
+      "entry": "number",
+      "entry_time": "string",
+      "exit_stop": "number",
+      "original_stop": "null",
+      "last_close": "number",
+      "last_close_time": "string",
+      "completed_long_count": "number",
+      "last_long_pnl_R": "number",
+      "unreal_pnl_pct": "null",
+      "unreal_pnl_R": "null",
+      "regime_d1": "string",
+      "regime_w1": "string",
+      "confluence": "string",
+      "vol_usd": "number",
+      "sp": {
+       "7": [
+        "len=7",
+        "number"
+       ],
+       "30": [
+        "len=30",
+        "number"
+       ],
+       "365": [
+        "len=52",
+        "number"
+       ]
+      }
+     }
+    ]
+   },
+   "rea_compare": [
+    "signal: matched (GET https://data.signals.turtletrading.vn/api/stock/spot-summary.json)"
+   ],
+   "backcomtrader_source": "client-side possible (Binance public klines, CORS *) or OWN server cron"
+  },
+  {
+   "id": "hl-info",
+   "method": "POST",
+   "url": "https://api.hyperliquid.xyz/info",
+   "views": [
+    "signal-asset",
+    "structure"
+   ],
+   "cadence": "boot (3 TFs × 1500 bars); structure: boot + lazy history + last 2 bars every 15 s",
+   "purpose": "candleSnapshot {coin, interval, startTime, endTime}; also meta",
+   "static_source": "CE869-885, SIG-5, MS132-139",
+   "observed": {
+    "count": 45,
+    "status": 200,
+    "cache_control": "",
+    "cors": "*",
+    "bytes": 17693,
+    "evidence": "signal-session-responses.json",
+    "sample_url": "https://api.hyperliquid.xyz/info",
+    "shape": {
+     "universe": [
+      "len=235",
+      {
+       "szDecimals": "number",
+       "name": "string",
+       "maxLeverage": "number",
+       "marginTableId": "number"
+      }
+     ],
+     "marginTables": [
+      "len=7",
+      [
+       "len=2",
+       "number"
+      ]
+     ],
+     "collateralToken": "number"
+    }
+   },
+   "rea_compare": [
+    "signal: matched (POST https://api.hyperliquid.xyz/info)",
+    "structure: matched (POST https://api.hyperliquid.xyz/info)"
+   ],
+   "backcomtrader_source": "PUBLIC keyless: Hyperliquid info API (CORS *) — same call from BackComTrader is allowed (not Turtle)"
+  },
+  {
+   "id": "hl-ws",
+   "method": "WS",
+   "url": "wss://api.hyperliquid.xyz/ws",
+   "views": [
+    "signal-asset",
+    "signal-board",
+    "structure"
+   ],
+   "cadence": "persistent; reconnect backoff",
+   "purpose": "subscribe trades, candle(1h,4h,1d) [asset]; trades for 11 coins [board]; candle + allMids (+xyz dex) [structure]",
+   "static_source": "CE1265-1294, BD279-305, MS249-285",
+   "observed": null,
+   "rea_compare": [
+    "signal: observed-without-static-match (GET wss://api.hyperliquid.xyz/ws)",
+    "structure: observed-without-static-match (GET wss://api.hyperliquid.xyz/ws)"
+   ],
+   "backcomtrader_source": "PUBLIC keyless: Hyperliquid WebSocket"
+  },
+  {
+   "id": "whale-recent",
+   "method": "GET",
+   "url": "https://data.signals.turtletrading.vn/api/whale/{coin}/recent.json",
+   "views": [
+    "signal-asset",
+    "structure"
+   ],
+   "cadence": "asset: 15 s; structure: 10 s (cache-buster per 15 s / 10 s)",
+   "purpose": "last ~200 large taker trades across venues {ts,venue,side,px,sz,usd}, floor_usd, floors{perp,spot}",
+   "static_source": "SIG-22, MS1234-1245",
+   "observed": {
+    "count": 78,
+    "status": 200,
+    "cache_control": "public, max-age=30",
+    "cors": "*",
+    "bytes": 18955,
+    "evidence": "signal-session-responses.json",
+    "sample_url": "https://data.signals.turtletrading.vn/api/whale/btc/recent.json?t=119745072",
+    "shape": {
+     "coin": "string",
+     "floor_usd": "number",
+     "floors": {
+      "perp": "number",
+      "spot": "number"
+     },
+     "trades": [
+      "len=200",
+      {
+       "ts": "number",
+       "venue": "string",
+       "side": "string",
+       "px": "number",
+       "sz": "number",
+       "usd": "number"
+      }
+     ],
+     "generated_at": "number"
+    }
+   },
+   "rea_compare": [
+    "signal: observed-without-static-match (GET https://data.signals.turtletrading.vn/api/whale/btc/recent.json)",
+    "structure: observed-without-static-match (GET https://data.signals.turtletrading.vn/api/whale/sp500/recent.json)",
+    "structure: observed-without-static-match (GET https://data.signals.turtletrading.vn/api/whale/gold/recent.json)",
+    "structure: observed-without-static-match (GET https://data.signals.turtletrading.vn/api/whale/btc/recent.json)",
+    "structure: observed-without-static-match (GET https://data.signals.turtletrading.vn/api/whale/eth/recent.json)"
+   ],
+   "backcomtrader_source": "PUBLIC keyless trade streams (Binance spot+futures aggTrade, OKX trades, Bybit publicTrade, Hyperliquid trades) — live in browser; history needs OWN server collector"
+  },
+  {
+   "id": "whale-bigtape",
+   "method": "GET",
+   "url": "https://data.signals.turtletrading.vn/api/whale/{coin}/bigtape.json",
+   "views": [
+    "structure"
+   ],
+   "cadence": "lazy (viewport older than recent) ; 5-min bucket; 60 s resync if loaded",
+   "purpose": "multi-week ≥$500k prints (~700 KB gz)",
+   "static_source": "MS1190-1216",
+   "observed": {
+    "count": 12,
+    "status": 200,
+    "cache_control": "public, max-age=30",
+    "cors": "*",
+    "bytes": 5124403,
+    "evidence": "structure-session-responses.json",
+    "sample_url": "https://data.signals.turtletrading.vn/api/whale/btc/bigtape.json?t=5987254",
+    "shape": {
+     "coin": "string",
+     "floor_usd": "number",
+     "trades": [
+      "len=55692",
+      {
+       "ts": "number",
+       "venue": "string",
+       "side": "string",
+       "px": "number",
+       "sz": "number",
+       "usd": "number"
+      }
+     ],
+     "generated_at": "number"
+    }
+   },
+   "rea_compare": [
+    "structure: observed-without-static-match (GET https://data.signals.turtletrading.vn/api/whale/sp500/bigtape.json)",
+    "structure: observed-without-static-match (GET https://data.signals.turtletrading.vn/api/whale/btc/bigtape.json)",
+    "structure: observed-without-static-match (GET https://data.signals.turtletrading.vn/api/whale/gold/bigtape.json)"
+   ],
+   "backcomtrader_source": "OWN server collector (persist public trade streams)"
+  },
+  {
+   "id": "whale-bigtape-recent",
+   "method": "GET",
+   "url": "https://data.signals.turtletrading.vn/api/whale/{coin}/bigtape_recent.json",
+   "views": [
+    "structure"
+   ],
+   "cadence": "boot; 5-min bucket",
+   "purpose": "last ~3 days ≥ floor prints",
+   "static_source": "MS1217-1232",
+   "observed": {
+    "count": 12,
+    "status": 200,
+    "cache_control": "public, max-age=30",
+    "cors": "*",
+    "bytes": 451346,
+    "evidence": "structure-session-responses.json",
+    "sample_url": "https://data.signals.turtletrading.vn/api/whale/btc/bigtape_recent.json?t=5987254",
+    "shape": {
+     "coin": "string",
+     "floor_usd": "number",
+     "trades": [
+      "len=4909",
+      {
+       "ts": "number",
+       "venue": "string",
+       "side": "string",
+       "px": "number",
+       "sz": "number",
+       "usd": "number"
+      }
+     ],
+     "generated_at": "number"
+    }
+   },
+   "rea_compare": [
+    "structure: observed-without-static-match (GET https://data.signals.turtletrading.vn/api/whale/sp500/bigtape_recent.json)",
+    "structure: observed-without-static-match (GET https://data.signals.turtletrading.vn/api/whale/gold/bigtape_recent.json)",
+    "structure: observed-without-static-match (GET https://data.signals.turtletrading.vn/api/whale/eth/bigtape_recent.json)",
+    "structure: observed-without-static-match (GET https://data.signals.turtletrading.vn/api/whale/btc/bigtape_recent.json)"
+   ],
+   "backcomtrader_source": "OWN server collector"
+  },
+  {
+   "id": "gex-today",
+   "method": "GET",
+   "url": "https://data.signals.turtletrading.vn/api/gex/{sym}/today.json",
+   "views": [
+    "signal-asset",
+    "structure"
+   ],
+   "cadence": "asset card 180 s (bucket 180 s); structure 45 s (bucket 45 s)",
+   "purpose": "options positioning snapshot: spot, net/0DTE/call/put GEX, P/C, vanna, charm, regime, gex_sig, flip, max pain, pin, ATM IV, σ bands, levels[12], profile[], netdollar[], hvl, touch horizon",
+   "static_source": "SIG-24, MS1605-1634",
+   "observed": {
+    "count": 25,
+    "status": 200,
+    "cache_control": "public, max-age=30",
+    "cors": "*",
+    "bytes": 11196,
+    "evidence": "signal-session-responses.json",
+    "sample_url": "https://data.signals.turtletrading.vn/api/gex/btc/today.json?t=9978756",
+    "shape": {
+     "spot": "number",
+     "net_gex": "number",
+     "net_gex_0dte": "number",
+     "call_gex": "number",
+     "put_gex": "number",
+     "gex_notional": "number",
+     "pc_ratio": "number",
+     "vanna": "number",
+     "charm": "number",
+     "regime": "string",
+     "gex_sig": "string",
+     "gamma_flip": "number",
+     "max_pain": "number",
+     "pin_risk": "number",
+     "atm_iv": "number",
+     "em1": "number",
+     "em2": "number",
+     "em_up1": "number",
+     "em_dn1": "number",
+     "em_up2": "number",
+     "em_dn2": "number",
+     "touch_horizon_h": "number",
+     "nearest_expiry": "string",
+     "levels": [
+      "len=12",
+      {
+       "strike": "number",
+       "gex": "number",
+       "side": "string",
+       "rel": "string",
+       "call_oi": "number",
+       "put_oi": "number",
+       "dist": "number",
+       "touch_prob": "number"
+      }
+     ],
+     "profile": [
+      "len=92",
+      {
+       "strike": "number",
+       "gex": "number"
+      }
+     ],
+     "sym": "string",
+     "ts": "number",
+     "netdollar": [
+      "len=89",
+      {
+       "price": "number",
+       "buy": "number",
+       "sell": "number",
+       "net": "number"
+      }
+     ],
+     "nd_bucket": "number",
+     "hvl": "number"
+    }
+   },
+   "rea_compare": [
+    "signal: observed-without-static-match (GET https://data.signals.turtletrading.vn/api/gex/btc/today.json)",
+    "structure: observed-without-static-match (GET https://data.signals.turtletrading.vn/api/gex/btc/today.json)",
+    "structure: observed-without-static-match (GET https://data.signals.turtletrading.vn/api/gex/spy/today.json)",
+    "structure: observed-without-static-match (GET https://data.signals.turtletrading.vn/api/gex/eth/today.json)",
+    "structure: observed-without-static-match (GET https://data.signals.turtletrading.vn/api/gex/gld/today.json)"
+   ],
+   "backcomtrader_source": "crypto: PUBLIC keyless Deribit options data (instruments, OI, mark IV) + OWN GEX computation (server cron recommended); SPY/QQQ/GLD/SLV/USO: needs options chain feed (paid or delayed CBOE quotes via server)"
+  },
+  {
+   "id": "gex-day",
+   "method": "GET",
+   "url": "https://data.signals.turtletrading.vn/api/gex/{sym}/{YYYY-MM-DD}.json",
+   "views": [
+    "structure"
+   ],
+   "cadence": "GEX History only; serial newest→oldest; today ?t= per 3-min bucket; closed days immutable",
+   "purpose": "snaps [[ts, spot, flip, maxPain, netGex, [[strike,gex]×12]]]",
+   "static_source": "MS1532-1566",
+   "observed": {
+    "count": 16,
+    "status": 200,
+    "cache_control": "public, max-age=31536000, immutable",
+    "cors": "*",
+    "bytes": 10831,
+    "evidence": "structure-session-responses.json",
+    "sample_url": "https://data.signals.turtletrading.vn/api/gex/btc/2026-12-02.json?t=9978760",
+    "shape": {
+     "v": "number",
+     "sym": "string",
+     "date": "string",
+     "snaps": [
+      "len=39",
+      [
+       "len=6",
+       "number"
+      ]
+     ]
+    }
+   },
+   "rea_compare": [
+    "structure: observed-without-static-match (GET https://data.signals.turtletrading.vn/api/gex/btc/2026-12-01.json)",
+    "structure: observed-without-static-match (GET https://data.signals.turtletrading.vn/api/gex/btc/2026-11-29.json)",
+    "structure: observed-without-static-match (GET https://data.signals.turtletrading.vn/api/gex/btc/2026-12-02.json)",
+    "structure: observed-without-static-match (GET https://data.signals.turtletrading.vn/api/gex/btc/2026-11-30.json)"
+   ],
+   "backcomtrader_source": "OWN server (append each GEX snapshot; keep 30 days)"
+  },
+  {
+   "id": "liqheatmap",
+   "method": "GET",
+   "url": "https://data.signals.turtletrading.vn/api/liqheatmap/{sym}.json",
+   "views": [
+    "signal-asset",
+    "structure"
+   ],
+   "cadence": "asset: on load, refetch 5 min (hour bucket); structure: on toggle",
+   "purpose": "modelled liquidation levels: price_bins, time_axis(720 h), long/short intensity matrices, snapshot long/short, current_price, candles",
+   "static_source": "SIG-23, MS729-732",
+   "observed": {
+    "count": 3,
+    "status": 200,
+    "cache_control": "public, max-age=1800",
+    "cors": "*",
+    "bytes": 1846185,
+    "evidence": "signal-session-responses.json",
+    "sample_url": "https://data.signals.turtletrading.vn/api/liqheatmap/btc.json?h=997875",
+    "shape": {
+     "symbol": "string",
+     "interval": "string",
+     "updated_at": "number",
+     "current_price": "number",
+     "lookback_hours": "number",
+     "rows_loaded": "number",
+     "tier_counts": {
+      "h1": "number",
+      "h2": "number",
+      "h3": "number"
+     },
+     "price_bins": [
+      "len=483",
+      "number"
+     ],
+     "time_axis": [
+      "len=720",
+      "number"
+     ],
+     "long_intensity": [
+      "len=483",
+      [
+       "len=720",
+       "number"
+      ]
+     ],
+     "short_intensity": [
+      "len=483",
+      [
+       "len=720",
+       "number"
+      ]
+     ],
+     "max_intensity": "number",
+     "snapshot": {
+      "long": [
+       "len=483",
+       "number"
+      ],
+      "short": [
+       "len=483",
+       "number"
+      ]
+     },
+     "candles": [
+      "len=720",
+      [
+       "len=5",
+       "number"
+      ]
+     ]
+    }
+   },
+   "rea_compare": [
+    "signal: observed-without-static-match (GET https://data.signals.turtletrading.vn/api/liqheatmap/btc.json)",
+    "structure: observed-without-static-match (GET https://data.signals.turtletrading.vn/api/liqheatmap/btc.json)"
+   ],
+   "backcomtrader_source": "OWN server model (public OI + leverage-tier assumptions from Binance/Bybit/OKX/HL public APIs); no keyless ready-made source"
+  },
+  {
+   "id": "liqheatmap-emp-hist",
+   "method": "GET",
+   "url": "https://data.signals.turtletrading.vn/api/liqheatmap_emp/{sym}_hist.json",
+   "views": [
+    "structure"
+   ],
+   "cadence": "on toggle; 2-min bucket",
+   "purpose": "empirical HL liquidation levels per hourly column",
+   "static_source": "MS733-740",
+   "observed": {
+    "count": 1,
+    "status": 200,
+    "cache_control": "public, max-age=1800",
+    "cors": null,
+    "bytes": null,
+    "evidence": "structure-session2-driver.json",
+    "sample_url": "https://data.signals.turtletrading.vn/api/liqheatmap_emp/btc_hist.json?t=14968141",
+    "shape": null
+   },
+   "rea_compare": [
+    "not in the API-only HAR (static-only or exercised in session 2)"
+   ],
+   "backcomtrader_source": "OWN server (Hyperliquid public positions/liquidation data accumulated)"
+  },
+  {
+   "id": "liqheatmap-emp-realized",
+   "method": "GET",
+   "url": "https://data.signals.turtletrading.vn/api/liqheatmap_emp/{sym}_realized.json",
+   "views": [
+    "structure"
+   ],
+   "cadence": "with Liq Flow; 1-min bucket",
+   "purpose": "HL realized (inferred) liquidations bins {ts,p,long,short,n}, rep_until",
+   "static_source": "MS756-762",
+   "observed": {
+    "count": 2,
+    "status": 200,
+    "cache_control": "public, max-age=1800",
+    "cors": null,
+    "bytes": null,
+    "evidence": "structure-session2-driver.json",
+    "sample_url": "https://data.signals.turtletrading.vn/api/liqheatmap_emp/btc_realized.json?t=29936283",
+    "shape": null
+   },
+   "rea_compare": [
+    "not in the API-only HAR (static-only or exercised in session 2)"
+   ],
+   "backcomtrader_source": "OWN server"
+  },
+  {
+   "id": "liq-bigliq",
+   "method": "GET",
+   "url": "https://data.signals.turtletrading.vn/api/liq/{sym}/bigliq.json",
+   "views": [
+    "structure"
+   ],
+   "cadence": "with Liq Flow; 30 s bucket; 60 s refresh",
+   "purpose": "realized liquidation prints ≥ $20k (multi-venue)",
+   "static_source": "MS741-748",
+   "observed": {
+    "count": 1,
+    "status": 200,
+    "cache_control": "public, max-age=30",
+    "cors": null,
+    "bytes": null,
+    "evidence": "structure-session2-driver.json",
+    "sample_url": "https://data.signals.turtletrading.vn/api/liq/btc/bigliq.json?t=59872567",
+    "shape": null
+   },
+   "rea_compare": [
+    "not in the API-only HAR (static-only or exercised in session 2)"
+   ],
+   "backcomtrader_source": "PUBLIC keyless liquidation streams (Binance !forceOrder@arr, Bybit allLiquidation, OKX liquidation-orders) — live in browser; history needs OWN collector"
+  },
+  {
+   "id": "liq-aggliq",
+   "method": "GET",
+   "url": "https://data.signals.turtletrading.vn/api/liq/{sym}/aggliq.json",
+   "views": [
+    "structure"
+   ],
+   "cadence": "with Liq Flow; 30 s bucket; 60 s refresh",
+   "purpose": "realized liquidations Σ per (time, price) bin",
+   "static_source": "MS749-755",
+   "observed": {
+    "count": 2,
+    "status": 200,
+    "cache_control": "public, max-age=30",
+    "cors": null,
+    "bytes": null,
+    "evidence": "structure-session2-driver.json",
+    "sample_url": "https://data.signals.turtletrading.vn/api/liq/btc/aggliq.json?t=59872567",
+    "shape": null
+   },
+   "rea_compare": [
+    "not in the API-only HAR (static-only or exercised in session 2)"
+   ],
+   "backcomtrader_source": "OWN collector (same streams)"
+  },
+  {
+   "id": "cga-liqagg",
+   "method": "GET",
+   "url": "https://data.signals.turtletrading.vn/api/cga/{sym}/liqagg.json",
+   "views": [
+    "structure"
+   ],
+   "cadence": "always (crypto); 60 s",
+   "purpose": "cross-exchange liquidation volume bars {t,long,short}",
+   "static_source": "MS763-784",
+   "observed": {
+    "count": 13,
+    "status": 200,
+    "cache_control": "public, max-age=30",
+    "cors": "*",
+    "bytes": 61698,
+    "evidence": "structure-session-responses.json",
+    "sample_url": "https://data.signals.turtletrading.vn/api/cga/btc/liqagg.json?t=29936273",
+    "shape": {
+     "coin": "string",
+     "interval": "string",
+     "days": "number",
+     "bars": [
+      "len=1282",
+      {
+       "t": "number",
+       "long": "number",
+       "short": "number"
+      }
+     ],
+     "generated_at": "number"
+    }
+   },
+   "rea_compare": [
+    "structure: observed-without-static-match (GET https://data.signals.turtletrading.vn/api/cga/btc/liqagg.json)",
+    "structure: observed-without-static-match (GET https://data.signals.turtletrading.vn/api/cga/eth/liqagg.json)"
+   ],
+   "backcomtrader_source": "OWN collector from the public liquidation streams (Coinalyze-style aggregate needs a key → avoid)"
+  },
+  {
+   "id": "cga-pos",
+   "method": "GET",
+   "url": "https://data.signals.turtletrading.vn/api/cga/{sym}/pos.json",
+   "views": [
+    "structure"
+   ],
+   "cadence": "60 s",
+   "purpose": "OI by exchange, OI change 24h, funding by exchange + avg, L/S tiers retail/whale/taker by exchange, F&G",
+   "static_source": "MS785-788",
+   "observed": {
+    "count": 20,
+    "status": 200,
+    "cache_control": "public, max-age=30",
+    "cors": "*",
+    "bytes": 500,
+    "evidence": "structure-session-responses.json",
+    "sample_url": "https://data.signals.turtletrading.vn/api/cga/btc/pos.json?t=29936273",
+    "shape": {
+     "coin": "string",
+     "generated_at": "number",
+     "oi_usd": "number",
+     "oi_by_ex": {
+      "hl": "number",
+      "bybit": "number",
+      "okx": "number",
+      "binance": "number"
+     },
+     "oi_chg_24h": "number",
+     "funding": {
+      "hl": "number",
+      "bybit": "number",
+      "okx": "number",
+      "binance": "number",
+      "avg": "number"
+     },
+     "lsr": "number",
+     "tiers": {
+      "retail": "number",
+      "retail_by_ex": {
+       "binance": "number",
+       "okx": "number",
+       "bybit": "number"
+      },
+      "whale": "number",
+      "whale_by_ex": {
+       "binance": "number",
+       "okx": "number"
+      },
+      "taker": "number",
+      "taker_by_ex": {
+       "binance": "number",
+       "okx": "number"
+      }
+     },
+     "fng": {
+      "value": "number",
+      "cls": "string"
+     }
+    }
+   },
+   "rea_compare": [
+    "structure: observed-without-static-match (GET https://data.signals.turtletrading.vn/api/cga/spy/pos.json)",
+    "structure: observed-without-static-match (GET https://data.signals.turtletrading.vn/api/cga/btc/pos.json)",
+    "structure: observed-without-static-match (GET https://data.signals.turtletrading.vn/api/cga/gld/pos.json)",
+    "structure: observed-without-static-match (GET https://data.signals.turtletrading.vn/api/cga/eth/pos.json)"
+   ],
+   "backcomtrader_source": "PUBLIC keyless: Binance futures data (globalLongShortAccountRatio, topLongShortPositionRatio, takerlongshortRatio, premiumIndex, openInterest), Bybit account-ratio + tickers, OKX rubik + funding, HL metaAndAssetCtxs; F&G alternative.me — mostly CORS-open; OWN server cache recommended"
+  },
+  {
+   "id": "positioning-grid",
+   "method": "GET",
+   "url": "https://data.signals.turtletrading.vn/api/positioning/grid.json",
+   "views": [
+    "signal-asset"
+   ],
+   "cadence": "60 s",
+   "purpose": "cross-asset rows {sym, retail, whale, funding, cot, cot_z, cot_ratio, cot_state, cot_lean, cot_net, fng, fng_cls}",
+   "static_source": "SIG-25",
+   "observed": {
+    "count": 1,
+    "status": 200,
+    "cache_control": "public, max-age=60",
+    "cors": "*",
+    "bytes": 3067,
+    "evidence": "signal-session-responses.json",
+    "sample_url": "https://data.signals.turtletrading.vn/api/positioning/grid.json?t=29936268",
+    "shape": {
+     "generated_at": "number",
+     "rows": [
+      "len=13",
+      {
+       "sym": "string",
+       "cls": "string",
+       "retail": "number",
+       "retail_src": "string",
+       "whale": "number",
+       "funding": "number",
+       "cot": "number",
+       "cot_z": "number",
+       "cot_ratio": "number",
+       "cot_state": "string",
+       "cot_lean": "number",
+       "cot_net": "number",
+       "cot_date": "string",
+       "fng": "number",
+       "fng_cls": "string"
+      }
+     ]
+    }
+   },
+   "rea_compare": [
+    "signal: observed-without-static-match (GET https://data.signals.turtletrading.vn/api/positioning/grid.json)"
+   ],
+   "backcomtrader_source": "OWN server aggregate of the cga-pos sources + CFTC COT + alternative.me"
+  },
+  {
+   "id": "cot",
+   "method": "GET",
+   "url": "https://data.signals.turtletrading.vn/api/cot/{sym}.json",
+   "views": [
+    "structure"
+   ],
+   "cadence": "hour bucket",
+   "purpose": "CFTC COT summary: spec net/long/short/chg, cot_index, z, ratio, state, lean, 26-week hist",
+   "static_source": "MS831-834",
+   "observed": {
+    "count": 10,
+    "status": 200,
+    "cache_control": "public, max-age=1800",
+    "cors": "*",
+    "bytes": 878,
+    "evidence": "structure-session-responses.json",
+    "sample_url": "https://data.signals.turtletrading.vn/api/cot/btc.json?t=498937",
+    "shape": {
+     "sym": "string",
+     "market": "string",
+     "report_date": "string",
+     "spec_net": "number",
+     "spec_long": "number",
+     "spec_short": "number",
+     "spec_chg": "number",
+     "other_net": "number",
+     "other_label": "string",
+     "oi": "number",
+     "cot_index": "number",
+     "cot_z": "number",
+     "cot_ratio": "number",
+     "cot_state": "string",
+     "cot_lean": "number",
+     "n_weeks": "number",
+     "hist": [
+      "len=26",
+      [
+       "len=2",
+       "string"
+      ]
+     ],
+     "generated_at": "number"
+    }
+   },
+   "rea_compare": [
+    "structure: observed-without-static-match (GET https://data.signals.turtletrading.vn/api/cot/eth.json)",
+    "structure: observed-without-static-match (GET https://data.signals.turtletrading.vn/api/cot/btc.json)",
+    "structure: observed-without-static-match (GET https://data.signals.turtletrading.vn/api/cot/gld.json)",
+    "structure: observed-without-static-match (GET https://data.signals.turtletrading.vn/api/cot/spy.json)"
+   ],
+   "backcomtrader_source": "PUBLIC keyless: CFTC Public Reporting (Socrata) weekly COT; compute index/z ourselves (server cron weekly)"
+  },
+  {
+   "id": "sentiment",
+   "method": "GET",
+   "url": "https://data.signals.turtletrading.vn/api/sentiment/{sym}.json",
+   "views": [
+    "structure"
+   ],
+   "cadence": "10-min bucket (GLD/SLV/FX only)",
+   "purpose": "OANDA positionBook retail long/short %",
+   "static_source": "MS835-840",
+   "observed": {
+    "count": 2,
+    "status": 200,
+    "cache_control": "public, max-age=600",
+    "cors": "*",
+    "bytes": 196,
+    "evidence": "structure-session-responses.json",
+    "sample_url": "https://data.signals.turtletrading.vn/api/sentiment/gld.json?t=2993627",
+    "shape": {
+     "sym": "string",
+     "instrument": "string",
+     "quote": "string",
+     "long_pct": "number",
+     "short_pct": "number",
+     "ratio": "number",
+     "price": "number",
+     "book_time": "string",
+     "source": "string",
+     "generated_at": "number"
+    }
+   },
+   "rea_compare": [
+    "structure: observed-without-static-match (GET https://data.signals.turtletrading.vn/api/sentiment/gld.json)"
+   ],
+   "backcomtrader_source": "needs OANDA API key → OWN server with a key, or omit (show \"—\")"
+  },
+  {
+   "id": "footprint-today",
+   "method": "GET",
+   "url": "https://data.signals.turtletrading.vn/api/footprint/{slug}/{tf}/today.json",
+   "views": [
+    "structure"
+   ],
+   "cadence": "4 s while Footprint on (mobile 1m: every 12 s)",
+   "purpose": "bars {t, vp:{price:[buy,sell]}, source_volume, quality}, bucket, tf_sec",
+   "static_source": "MS1055-1086",
+   "observed": {
+    "count": 6,
+    "status": 200,
+    "cache_control": "public, max-age=60",
+    "cors": "*",
+    "bytes": 13260,
+    "evidence": "structure-session-responses.json",
+    "sample_url": "https://data.signals.turtletrading.vn/api/footprint/btc/15m/today.json?t=449044128",
+    "shape": {
+     "bucket": "number",
+     "tf_sec": "number",
+     "tf_label": "string",
+     "bars": [
+      "len=8",
+      {
+       "t": "number",
+       "vp": {
+        "59650.0": [
+         "len=2",
+         "number"
+        ],
+        "59675.0": [
+         "len=2",
+         "number"
+        ],
+        "59700.0": [
+         "len=2",
+         "number"
+        ],
+        "59725.0": [
+         "len=2",
+         "number"
+        ],
+        "59750.0": [
+         "len=2",
+         "number"
+        ],
+        "59775.0": [
+         "len=2",
+         "number"
+        ],
+        "59800.0": [
+         "len=2",
+         "number"
+        ],
+        "59825.0": [
+         "len=2",
+         "number"
+        ],
+        "59850.0": [
+         "len=2",
+         "number"
+        ]
+       },
+       "source_volume": {
+        "binance_perp": [
+         "len=2",
+         "number"
+        ],
+        "okx_spot": [
+         "len=2",
+         "number"
+        ],
+        "okx_perp": [
+         "len=2",
+         "number"
+        ],
+        "bitget_perp": [
+         "len=2",
+         "number"
+        ],
+        "bybit_perp": [
+         "len=2",
+         "number"
+        ],
+        "binance_spot": [
+         "len=2",
+         "number"
+        ],
+        "bybit_spot": [
+         "len=2",
+         "number"
+        ],
+        "hl_perp": [
+         "len=2",
+         "number"
+        ]
+       },
+       "partial": "boolean",
+       "quality_schema": "number",
+       "created_at": "number",
+       "o": "number",
+       "h": "number",
+       "l": "number",
+       "c": "number",
+       "first_trade_at": "number",
+       "last_trade_at": "number",
+       "completed": "boolean",
+       "finalized_at": "number",
+       "quality_at_close": {
+        "scope": "string",
+        "collection_started_at": "number",
+        "stale_sources": [
+         "len=0"
+        ],
+        "late_dropped_for_tf_cumulative": "number"
+       }
+      }
+     ],
+     "quality": {
+      "generated_at": "number",
+      "collection_started_at": "number",
+      "sources": {
+       "hl_perp": {
+        "connected": "boolean",
+        "connected_since": "number",
+        "last_received_at": "number",
+        "last_exchange_at": "number",
+        "accepted": "number",
+        "rejected": {
+         "before_collection": "number",
+         "duplicate": "number",
+         "outside_dedup_window": "number"
+        },
+        "gap_generation": "number",
+        "last_rejection": "string",
+        "last_disconnect_at": "number",
+        "stale": "boolean",
+        "age_sec": "number"
+       },
+       "binance_spot": {
+        "connected": "boolean",
+        "connected_since": "number",
+        "last_received_at": "number",
+        "last_exchange_at": "number",
+        "accepted": "number",
+        "rejected": {
+         "duplicate": "number"
+        },
+        "gap_generation": "number",
+        "last_disconnect_at": "number",
+        "last_rejection": "string",
+        "stale": "boolean",
+        "age_sec": "number"
+       },
+       "binance_perp": {
+        "connected": "boolean",
+        "connected_since": "number",
+        "last_received_at": "number",
+        "last_exchange_at": "number",
+        "accepted": "number",
+        "rejected": {},
+        "gap_generation": "number",
+        "last_disconnect_at": "number",
+        "stale": "boolean",
+        "age_sec": "number"
+       },
+       "okx_spot": {
+        "connected": "boolean",
+        "connected_since": "number",
+        "last_received_at": "number",
+        "last_exchange_at": "number",
+        "accepted": "number",
+        "rejected": {},
+        "gap_generation": "number",
+        "last_disconnect_at": "number",
+        "stale": "boolean",
+        "age_sec": "number"
+       },
+       "okx_perp": {
+        "connected": "boolean",
+        "connected_since": "number",
+        "last_received_at": "number",
+        "last_exchange_at": "number",
+        "accepted": "number",
+        "rejected": {},
+        "gap_generation": "number",
+        "last_disconnect_at": "number",
+        "stale": "boolean",
+        "age_sec": "number"
+       },
+       "bybit_spot": {
+        "connected": "boolean",
+        "connected_since": "number",
+        "last_received_at": "number",
+        "last_exchange_at": "number",
+        "accepted": "number",
+        "rejected": {},
+        "gap_generation": "number",
+        "last_disconnect_at": "number",
+        "stale": "boolean",
+        "age_sec": "number"
+       },
+       "bybit_perp": {
+        "connected": "boolean",
+        "connected_since": "number",
+        "last_received_at": "number",
+        "last_exchange_at": "number",
+        "accepted": "number",
+        "rejected": {},
+        "gap_generation": "number",
+        "last_disconnect_at": "number",
+        "stale": "boolean",
+        "age_sec": "number"
+       },
+       "bitget_perp": {
+        "connected": "boolean",
+        "connected_since": "number",
+        "last_received_at": "number",
+        "last_exchange_at": "number",
+        "accepted": "number",
+        "rejected": {
+         "before_collection": "number",
+         "duplicate": "number"
+        },
+        "gap_generation": "number",
+        "last_rejection": "string",
+        "last_disconnect_at": "number",
+        "stale": "boolean",
+        "age_sec": "number"
+       }
+      },
+      "late_dropped_for_tf": "number",
+      "scope": "string",
+      "quantity_unit": "string",
+      "coverage": "string",
+      "price_axis": "string",
+      "dedup_max_ids_per_stream": "number",
+      "dedup_max_age_sec": "number"
+     }
+    }
+   },
+   "rea_compare": [
+    "structure: observed-without-static-match (GET https://data.signals.turtletrading.vn/api/footprint/btc/15m/today.json)"
+   ],
+   "backcomtrader_source": "PUBLIC trade streams aggregated per price bucket — live in browser from page open; history needs OWN collector"
+  },
+  {
+   "id": "footprint-day",
+   "method": "GET",
+   "url": "https://data.signals.turtletrading.vn/api/footprint/{slug}/{tf}/{YYYY-MM-DD}.json",
+   "views": [
+    "structure"
+   ],
+   "cadence": "lazy on scroll-left",
+   "purpose": "one UTC day of footprint bars",
+   "static_source": "MS1021-1038",
+   "observed": {
+    "count": 2,
+    "status": 200,
+    "cache_control": "public, max-age=31536000, immutable",
+    "cors": "*",
+    "bytes": 143090,
+    "evidence": "structure-session-responses.json",
+    "sample_url": "https://data.signals.turtletrading.vn/api/footprint/btc/15m/2026-12-01.json",
+    "shape": {
+     "bucket": "number",
+     "tf_sec": "number",
+     "tf_label": "string",
+     "bars": [
+      "len=96",
+      {
+       "t": "number",
+       "vp": {
+        "59575.0": [
+         "len=2",
+         "number"
+        ],
+        "59600.0": [
+         "len=2",
+         "number"
+        ],
+        "59625.0": [
+         "len=2",
+         "number"
+        ],
+        "59550.0": [
+         "len=2",
+         "number"
+        ],
+        "59525.0": [
+         "len=2",
+         "number"
+        ],
+        "59500.0": [
+         "len=2",
+         "number"
+        ],
+        "59475.0": [
+         "len=2",
+         "number"
+        ],
+        "59450.0": [
+         "len=2",
+         "number"
+        ],
+        "59425.0": [
+         "len=2",
+         "number"
+        ],
+        "59400.0": [
+         "len=2",
+         "number"
+        ],
+        "59375.0": [
+         "len=2",
+         "number"
+        ],
+        "59350.0": [
+         "len=2",
+         "number"
+        ],
+        "59325.0": [
+         "len=2",
+         "number"
+        ]
+       },
+       "source_volume": {
+        "okx_perp": [
+         "len=2",
+         "number"
+        ],
+        "okx_spot": [
+         "len=2",
+         "number"
+        ],
+        "bybit_perp": [
+         "len=2",
+         "number"
+        ],
+        "binance_perp": [
+         "len=2",
+         "number"
+        ],
+        "bybit_spot": [
+         "len=2",
+         "number"
+        ],
+        "binance_spot": [
+         "len=2",
+         "number"
+        ],
+        "bitget_perp": [
+         "len=2",
+         "number"
+        ],
+        "hl_perp": [
+         "len=2",
+         "number"
+        ]
+       },
+       "partial": "boolean",
+       "quality_schema": "number",
+       "created_at": "number",
+       "o": "number",
+       "h": "number",
+       "l": "number",
+       "c": "number",
+       "first_trade_at": "number",
+       "last_trade_at": "number",
+       "completed": "boolean",
+       "finalized_at": "number",
+       "quality_at_close": {
+        "scope": "string",
+        "collection_started_at": "number",
+        "stale_sources": [
+         "len=0"
+        ],
+        "late_dropped_for_tf_cumulative": "number"
+       }
+      }
+     ],
+     "quality": {
+      "generated_at": "number",
+      "collection_started_at": "number",
+      "sources": {
+       "hl_perp": {
+        "connected": "boolean",
+        "connected_since": "number",
+        "last_received_at": "number",
+        "last_exchange_at": "number",
+        "accepted": "number",
+        "rejected": {
+         "before_collection": "number",
+         "duplicate": "number",
+         "outside_dedup_window": "number"
+        },
+        "gap_generation": "number",
+        "last_rejection": "string",
+        "last_disconnect_at": "number",
+        "stale": "boolean",
+        "age_sec": "number"
+       },
+       "binance_spot": {
+        "connected": "boolean",
+        "connected_since": "number",
+        "last_received_at": "number",
+        "last_exchange_at": "number",
+        "accepted": "number",
+        "rejected": {
+         "duplicate": "number"
+        },
+        "gap_generation": "number",
+        "last_disconnect_at": "number",
+        "last_rejection": "string",
+        "stale": "boolean",
+        "age_sec": "number"
+       },
+       "binance_perp": {
+        "connected": "boolean",
+        "connected_since": "number",
+        "last_received_at": "number",
+        "last_exchange_at": "number",
+        "accepted": "number",
+        "rejected": {},
+        "gap_generation": "number",
+        "last_disconnect_at": "number",
+        "stale": "boolean",
+        "age_sec": "number"
+       },
+       "okx_spot": {
+        "connected": "boolean",
+        "connected_since": "number",
+        "last_received_at": "number",
+        "last_exchange_at": "number",
+        "accepted": "number",
+        "rejected": {},
+        "gap_generation": "number",
+        "last_disconnect_at": "number",
+        "stale": "boolean",
+        "age_sec": "number"
+       },
+       "okx_perp": {
+        "connected": "boolean",
+        "connected_since": "number",
+        "last_received_at": "number",
+        "last_exchange_at": "number",
+        "accepted": "number",
+        "rejected": {},
+        "gap_generation": "number",
+        "last_disconnect_at": "number",
+        "stale": "boolean",
+        "age_sec": "number"
+       },
+       "bybit_spot": {
+        "connected": "boolean",
+        "connected_since": "number",
+        "last_received_at": "number",
+        "last_exchange_at": "number",
+        "accepted": "number",
+        "rejected": {},
+        "gap_generation": "number",
+        "last_disconnect_at": "number",
+        "stale": "boolean",
+        "age_sec": "number"
+       },
+       "bybit_perp": {
+        "connected": "boolean",
+        "connected_since": "number",
+        "last_received_at": "number",
+        "last_exchange_at": "number",
+        "accepted": "number",
+        "rejected": {},
+        "gap_generation": "number",
+        "last_disconnect_at": "number",
+        "stale": "boolean",
+        "age_sec": "number"
+       },
+       "bitget_perp": {
+        "connected": "boolean",
+        "connected_since": "number",
+        "last_received_at": "number",
+        "last_exchange_at": "number",
+        "accepted": "number",
+        "rejected": {
+         "before_collection": "number",
+         "duplicate": "number"
+        },
+        "gap_generation": "number",
+        "last_rejection": "string",
+        "last_disconnect_at": "number",
+        "stale": "boolean",
+        "age_sec": "number"
+       }
+      },
+      "late_dropped_for_tf": "number",
+      "scope": "string",
+      "quantity_unit": "string",
+      "coverage": "string",
+      "price_axis": "string",
+      "dedup_max_ids_per_stream": "number",
+      "dedup_max_age_sec": "number"
+     }
+    }
+   },
+   "rea_compare": [
+    "structure: observed-without-static-match (GET https://data.signals.turtletrading.vn/api/footprint/btc/15m/2026-12-01.json)",
+    "structure: observed-without-static-match (GET https://data.signals.turtletrading.vn/api/footprint/btc/15m/2026-11-30.json)"
+   ],
+   "backcomtrader_source": "OWN collector"
+  },
+  {
+   "id": "footprint-dates",
+   "method": "GET",
+   "url": "https://data.signals.turtletrading.vn/api/footprint/{slug}/{tf}/_dates.json",
+   "views": [
+    "structure"
+   ],
+   "cadence": "every 5 min / UTC rollover",
+   "purpose": "available days (30)",
+   "static_source": "MS1067-1075",
+   "observed": {
+    "count": 1,
+    "status": 200,
+    "cache_control": "public, max-age=60",
+    "cors": "*",
+    "bytes": 417,
+    "evidence": "structure-session-responses.json",
+    "sample_url": "https://data.signals.turtletrading.vn/api/footprint/btc/15m/_dates.json?t=5987255",
+    "shape": {
+     "dates": [
+      "len=30",
+      "string"
+     ],
+     "ts": "number"
+    }
+   },
+   "rea_compare": [
+    "structure: observed-without-static-match (GET https://data.signals.turtletrading.vn/api/footprint/btc/15m/_dates.json)"
+   ],
+   "backcomtrader_source": "OWN collector"
+  },
+  {
+   "id": "cvd-bundle",
+   "method": "GET",
+   "url": "https://data.signals.turtletrading.vn/api/cvd/{slug}/bundle.json",
+   "views": [
+    "structure"
+   ],
+   "cadence": "60 s; 5-min bucket",
+   "purpose": "cumulative delta points {t,c} 30 d @ 300 s ($M)",
+   "static_source": "MS371-401",
+   "observed": {
+    "count": 1,
+    "status": 200,
+    "cache_control": "public, max-age=30",
+    "cors": "*",
+    "bytes": 270477,
+    "evidence": "structure-session-responses.json",
+    "sample_url": "https://data.signals.turtletrading.vn/api/cvd/btc/bundle.json?t=5987255",
+    "shape": {
+     "symbol": "string",
+     "unit": "string",
+     "step": "number",
+     "rows": [
+      "len=8640",
+      {
+       "t": "number",
+       "c": "number"
+      }
+     ],
+     "generated_at": "number"
+    }
+   },
+   "rea_compare": [
+    "structure: observed-without-static-match (GET https://data.signals.turtletrading.vn/api/cvd/btc/bundle.json)"
+   ],
+   "backcomtrader_source": "OWN collector (aggTrade taker side sums); live-only CVD possible in browser"
+  },
+  {
+   "id": "cvd-bundle-1m",
+   "method": "GET",
+   "url": "https://data.signals.turtletrading.vn/api/cvd/{slug}/bundle-1m.json",
+   "views": [
+    "structure"
+   ],
+   "cadence": "60 s; 1-min bucket (tf=1m)",
+   "purpose": "cumulative delta 3 d @ 60 s",
+   "static_source": "MS378-381",
+   "observed": null,
+   "rea_compare": [
+    "not in the API-only HAR (static-only or exercised in session 2)"
+   ],
+   "backcomtrader_source": "OWN collector"
+  },
+  {
+   "id": "book-latest",
+   "method": "GET",
+   "url": "https://data.signals.turtletrading.vn/api/book/{slug}/latest.json",
+   "views": [
+    "structure"
+   ],
+   "cadence": "3 s while OB Spot on",
+   "purpose": "aggregated spot L2 (Binance spot + Coinbase) with per-source freshness",
+   "static_source": "MS1157-1174",
+   "observed": {
+    "count": 5,
+    "status": 200,
+    "cache_control": "public, max-age=3",
+    "cors": "*",
+    "bytes": 30967,
+    "evidence": "structure-session-responses.json",
+    "sample_url": "https://data.signals.turtletrading.vn/api/book/btc/latest.json?t=598725515",
+    "shape": {
+     "schema_version": "number",
+     "ts": "number",
+     "market": "string",
+     "sources": {
+      "binance_spot": {
+       "exchange": "string",
+       "market": "string",
+       "coverage": "string",
+       "depth_complete": "boolean",
+       "quantity_unit": "string",
+       "connected": "boolean",
+       "ready": "boolean",
+       "resync": "boolean",
+       "stale": "boolean",
+       "crossed": "boolean",
+       "generation": "number",
+       "seq": "number",
+       "last_exchange_ts": "number",
+       "last_received_ts": "number",
+       "age_sec": "number",
+       "exchange_age_sec": "number",
+       "stale_after_sec": "number",
+       "bids": [
+        "len=20",
+        [
+         "len=2",
+         "number"
+        ]
+       ],
+       "asks": [
+        "len=20",
+        [
+         "len=2",
+         "number"
+        ]
+       ],
+       "bb": "number",
+       "ba": "number"
+      },
+      "coinbase": {
+       "exchange": "string",
+       "market": "string",
+       "coverage": "string",
+       "depth_complete": "boolean",
+       "quantity_unit": "string",
+       "connected": "boolean",
+       "ready": "boolean",
+       "resync": "boolean",
+       "stale": "boolean",
+       "crossed": "boolean",
+       "generation": "number",
+       "seq": "null",
+       "last_exchange_ts": "number",
+       "last_received_ts": "number",
+       "age_sec": "number",
+       "exchange_age_sec": "number",
+       "stale_after_sec": "number",
+       "bids": [
+        "len=20",
+        [
+         "len=2",
+         "number"
+        ]
+       ],
+       "asks": [
+        "len=20",
+        [
+         "len=2",
+         "number"
+        ]
+       ],
+       "bb": "number",
+       "ba": "number"
+      }
+     },
+     "venues": [
+      "len=2",
+      "string"
+     ],
+     "quantity_unit": "string",
+     "b": {
+      "18200.0": "number",
+      "18250.0": "number",
+      "18300.0": "number",
+      "18350.0": "number",
+      "18400.0": "number",
+      "18450.0": "number",
+      "18500.0": "number",
+      "18550.0": "number",
+      "18600.0": "number",
+      "18650.0": "number",
+      "18700.0": "number",
+      "18750.0": "number",
+      "18800.0": "number",
+      "18850.0": "number",
+      "18900.0": "number",
+      "18950.0": "number",
+      "19000.0": "number",
+      "19100.0": "number",
+      "19200.0": "number",
+      "19250.0": "number",
+      "19300.0": "number",
+      "19350.0": "number",
+      "19400.0": "number",
+      "19450.0": "number",
+      "19500.0": "number",
+      "19600.0": "number",
+      "19650.0": "number",
+      "19700.0": "number",
+      "19750.0": "number",
+      "19800.0": "number",
+      "19850.0": "number",
+      "19900.0": "number",
+      "19950.0": "number",
+      "20000.0": "number",
+      "20050.0": "number",
+      "20100.0": "number",
+      "20150.0": "number",
+      "20200.0": "number",
+      "20250.0": "number",
+      "20300.0": "number",
+      "20350.0": "number",
+      "20400.0": "number",
+      "20450.0": "number",
+      "20500.0": "number",
+      "20550.0": "number",
+      "20600.0": "number",
+      "20700.0": "number",
+      "20750.0": "number",
+      "20800.0": "number",
+      "20850.0": "number",
+      "20900.0": "number",
+      "21000.0": "number",
+      "21050.0": "number",
+      "21100.0": "number",
+      "21150.0": "number",
+      "21200.0": "number",
+      "21250.0": "number",
+      "21300.0": "number",
+      "21400.0": "number",
+      "21450.0": "number",
+      "…": "814 keys"
+     },
+     "a": {
+      "59600.0": "number",
+      "59650.0": "number",
+      "59700.0": "number",
+      "59750.0": "number",
+      "59800.0": "number",
+      "59850.0": "number",
+      "59900.0": "number",
+      "59950.0": "number",
+      "60000.0": "number",
+      "60050.0": "number",
+      "60100.0": "number",
+      "60150.0": "number",
+      "60200.0": "number",
+      "60250.0": "number",
+      "60300.0": "number",
+      "60350.0": "number",
+      "60400.0": "number",
+      "60450.0": "number",
+      "60500.0": "number",
+      "60550.0": "number",
+      "60600.0": "number",
+      "60650.0": "number",
+      "60700.0": "number",
+      "60750.0": "number",
+      "60800.0": "number",
+      "60850.0": "number",
+      "60900.0": "number",
+      "60950.0": "number",
+      "61000.0": "number",
+      "61050.0": "number",
+      "61100.0": "number",
+      "61150.0": "number",
+      "61200.0": "number",
+      "61250.0": "number",
+      "61300.0": "number",
+      "61350.0": "number",
+      "61400.0": "number",
+      "61450.0": "number",
+      "61500.0": "number",
+      "61550.0": "number",
+      "61600.0": "number",
+      "61650.0": "number",
+      "61700.0": "number",
+      "61750.0": "number",
+      "61800.0": "number",
+      "61850.0": "number",
+      "61900.0": "number",
+      "61950.0": "number",
+      "62000.0": "number",
+      "62050.0": "number",
+      "62100.0": "number",
+      "62150.0": "number",
+      "62200.0": "number",
+      "62250.0": "number",
+      "62300.0": "number",
+      "62350.0": "number",
+      "62400.0": "number",
+      "62450.0": "number",
+      "62500.0": "number",
+      "62550.0": "number",
+      "…": "833 keys"
+     },
+     "mid": "number",
+     "bb": "number",
+     "ba": "number",
+     "bucket": "number",
+     "range_pct": [
+      "len=2",
+      "number"
+     ],
+     "health": {
+      "status": "string",
+      "included_sources": [
+       "len=2",
+       "string"
+      ],
+      "expected_sources": [
+       "len=2",
+       "string"
+      ]
+     },
+     "coverage": "string"
+    }
+   },
+   "rea_compare": [
+    "structure: observed-without-static-match (GET https://data.signals.turtletrading.vn/api/book/btc/latest.json)"
+   ],
+   "backcomtrader_source": "PUBLIC keyless: Binance spot depth REST/WS, Coinbase level2 WS (client-side aggregation feasible)"
+  },
+  {
+   "id": "book-perp",
+   "method": "GET",
+   "url": "https://data.signals.turtletrading.vn/api/book/{slug}/perp_latest.json",
+   "views": [
+    "structure"
+   ],
+   "cadence": "3 s while OB Perp on",
+   "purpose": "aggregated perp L2 (Binance perp + HL)",
+   "static_source": "MS1258-1274",
+   "observed": {
+    "count": 3,
+    "status": 200,
+    "cache_control": "public, max-age=3",
+    "cors": "*",
+    "bytes": 15989,
+    "evidence": "structure-session-responses.json",
+    "sample_url": "https://data.signals.turtletrading.vn/api/book/btc/perp_latest.json?t=598725517",
+    "shape": {
+     "schema_version": "number",
+     "ts": "number",
+     "market": "string",
+     "sources": {
+      "binance_perp": {
+       "exchange": "string",
+       "market": "string",
+       "coverage": "string",
+       "depth_complete": "boolean",
+       "quantity_unit": "string",
+       "connected": "boolean",
+       "ready": "boolean",
+       "resync": "boolean",
+       "stale": "boolean",
+       "crossed": "boolean",
+       "generation": "number",
+       "seq": "number",
+       "last_exchange_ts": "number",
+       "last_received_ts": "number",
+       "age_sec": "number",
+       "exchange_age_sec": "number",
+       "stale_after_sec": "number",
+       "bids": [
+        "len=20",
+        [
+         "len=2",
+         "number"
+        ]
+       ],
+       "asks": [
+        "len=20",
+        [
+         "len=2",
+         "number"
+        ]
+       ],
+       "bb": "number",
+       "ba": "number"
+      },
+      "hl_perp": {
+       "exchange": "string",
+       "market": "string",
+       "coverage": "string",
+       "depth_complete": "boolean",
+       "quantity_unit": "string",
+       "connected": "boolean",
+       "ready": "boolean",
+       "resync": "boolean",
+       "stale": "boolean",
+       "crossed": "boolean",
+       "generation": "number",
+       "seq": "null",
+       "last_exchange_ts": "number",
+       "last_received_ts": "number",
+       "age_sec": "number",
+       "exchange_age_sec": "number",
+       "stale_after_sec": "number",
+       "bids": [
+        "len=20",
+        [
+         "len=2",
+         "number"
+        ]
+       ],
+       "asks": [
+        "len=20",
+        [
+         "len=2",
+         "number"
+        ]
+       ],
+       "bb": "number",
+       "ba": "number"
+      }
+     },
+     "venues": [
+      "len=2",
+      "string"
+     ],
+     "quantity_unit": "string",
+     "b": {
+      "18000.0": "number",
+      "19000.0": "number",
+      "19300.0": "number",
+      "20000.0": "number",
+      "22350.0": "number",
+      "23300.0": "number",
+      "24000.0": "number",
+      "27000.0": "number",
+      "27200.0": "number",
+      "27300.0": "number",
+      "27500.0": "number",
+      "28000.0": "number",
+      "29650.0": "number",
+      "29750.0": "number",
+      "29800.0": "number",
+      "29850.0": "number",
+      "29900.0": "number",
+      "29950.0": "number",
+      "30000.0": "number",
+      "30050.0": "number",
+      "30100.0": "number",
+      "30150.0": "number",
+      "30200.0": "number",
+      "30250.0": "number",
+      "30300.0": "number",
+      "30350.0": "number",
+      "30400.0": "number",
+      "30500.0": "number",
+      "31000.0": "number",
+      "31300.0": "number",
+      "31350.0": "number",
+      "32000.0": "number",
+      "32800.0": "number",
+      "33300.0": "number",
+      "34000.0": "number",
+      "34800.0": "number",
+      "34950.0": "number",
+      "35000.0": "number",
+      "35300.0": "number",
+      "35550.0": "number",
+      "35800.0": "number",
+      "36200.0": "number",
+      "36300.0": "number",
+      "36500.0": "number",
+      "38000.0": "number",
+      "38550.0": "number",
+      "38750.0": "number",
+      "38800.0": "number",
+      "39000.0": "number",
+      "39300.0": "number",
+      "39500.0": "number",
+      "39750.0": "number",
+      "40000.0": "number",
+      "40200.0": "number",
+      "40400.0": "number",
+      "40500.0": "number",
+      "40600.0": "number",
+      "40650.0": "number",
+      "40750.0": "number",
+      "41000.0": "number",
+      "…": "381 keys"
+     },
+     "a": {
+      "59650.0": "number",
+      "59700.0": "number",
+      "59750.0": "number",
+      "59800.0": "number",
+      "59850.0": "number",
+      "59900.0": "number",
+      "59950.0": "number",
+      "60000.0": "number",
+      "60050.0": "number",
+      "60100.0": "number",
+      "60150.0": "number",
+      "60200.0": "number",
+      "60250.0": "number",
+      "60300.0": "number",
+      "60350.0": "number",
+      "60400.0": "number",
+      "60450.0": "number",
+      "60500.0": "number",
+      "60550.0": "number",
+      "60600.0": "number",
+      "60650.0": "number",
+      "60700.0": "number",
+      "60750.0": "number",
+      "60800.0": "number",
+      "60850.0": "number",
+      "60900.0": "number",
+      "60950.0": "number",
+      "61000.0": "number",
+      "61050.0": "number",
+      "61100.0": "number",
+      "61150.0": "number",
+      "61200.0": "number",
+      "61250.0": "number",
+      "61300.0": "number",
+      "61350.0": "number",
+      "61400.0": "number",
+      "61450.0": "number",
+      "61500.0": "number",
+      "61550.0": "number",
+      "61600.0": "number",
+      "61650.0": "number",
+      "61700.0": "number",
+      "61750.0": "number",
+      "61800.0": "number",
+      "61850.0": "number",
+      "61900.0": "number",
+      "61950.0": "number",
+      "62000.0": "number",
+      "62050.0": "number",
+      "62100.0": "number",
+      "62150.0": "number",
+      "62200.0": "number",
+      "62250.0": "number",
+      "62300.0": "number",
+      "62350.0": "number",
+      "62400.0": "number",
+      "62450.0": "number",
+      "62500.0": "number",
+      "62550.0": "number",
+      "62600.0": "number",
+      "…": "439 keys"
+     },
+     "mid": "number",
+     "bb": "number",
+     "ba": "number",
+     "bucket": "number",
+     "range_pct": [
+      "len=2",
+      "number"
+     ],
+     "health": {
+      "status": "string",
+      "included_sources": [
+       "len=2",
+       "string"
+      ],
+      "expected_sources": [
+       "len=2",
+       "string"
+      ]
+     },
+     "coverage": "string"
+    }
+   },
+   "rea_compare": [
+    "structure: observed-without-static-match (GET https://data.signals.turtletrading.vn/api/book/btc/perp_latest.json)"
+   ],
+   "backcomtrader_source": "PUBLIC keyless: Binance futures depth (CORS *), Hyperliquid l2Book"
+  },
+  {
+   "id": "papertrade-latest",
+   "method": "GET",
+   "url": "https://data.signals.turtletrading.vn/api/papertrade/latest.json",
+   "views": [
+    "structure"
+   ],
+   "cadence": "60 s (BTC/ETH)",
+   "purpose": "third-party venue liquidation map + house exposure",
+   "static_source": "PT225-264",
+   "observed": {
+    "count": 11,
+    "status": 200,
+    "cache_control": "public, max-age=30",
+    "cors": "*",
+    "bytes": 144546,
+    "evidence": "structure-session-responses.json",
+    "sample_url": "https://data.signals.turtletrading.vn/api/papertrade/latest.json?t=29936273",
+    "shape": {
+     "schema_version": "number",
+     "source": "string",
+     "scope": "string",
+     "generated_at": "string",
+     "sources": {
+      "current": {
+       "request_started_at": "string",
+       "received_at": "string",
+       "last_success_at": "string",
+       "source_time": "string",
+       "error": "null",
+       "price_time": "null",
+       "mark_price": "null",
+       "position_count": "null",
+       "source_block": "null",
+       "range_pct": "null",
+       "history_generation": "string",
+       "history_revision": "string",
+       "status": "string",
+       "age_seconds": "number",
+       "source_age_seconds": "number",
+       "price_age_seconds": "null",
+       "stale": "boolean",
+       "next_attempt_at": "null"
+      },
+      "btc_delta": {
+       "request_started_at": "string",
+       "received_at": "string",
+       "last_success_at": "string",
+       "source_time": "string",
+       "error": "null",
+       "price_time": "string",
+       "mark_price": "number",
+       "position_count": "number",
+       "source_block": "null",
+       "range_pct": "null",
+       "history_generation": "null",
+       "history_revision": "null",
+       "status": "string",
+       "age_seconds": "number",
+       "source_age_seconds": "number",
+       "price_age_seconds": "number",
+       "stale": "boolean",
+       "next_attempt_at": "null"
+      },
+      "eth_delta": {
+       "request_started_at": "string",
+       "received_at": "string",
+       "last_success_at": "string",
+       "source_time": "string",
+       "error": "null",
+       "price_time": "string",
+       "mark_price": "number",
+       "position_count": "number",
+       "source_block": "null",
+       "range_pct": "null",
+       "history_generation": "null",
+       "history_revision": "null",
+       "status": "string",
+       "age_seconds": "number",
+       "source_age_seconds": "number",
+       "price_age_seconds": "number",
+       "stale": "boolean",
+       "next_attempt_at": "null"
+      },
+      "btc_liquidation": {
+       "request_started_at": "string",
+       "received_at": "string",
+       "last_success_at": "string",
+       "source_time": "string",
+       "error": "null",
+       "price_time": "string",
+       "mark_price": "null",
+       "position_count": "null",
+       "source_block": "string",
+       "range_pct": "number",
+       "history_generation": "null",
+       "history_revision": "null",
+       "status": "string",
+       "age_seconds": "number",
+       "source_age_seconds": "number",
+       "price_age_seconds": "number",
+       "stale": "boolean",
+       "next_attempt_at": "null"
+      },
+      "eth_liquidation": {
+       "request_started_at": "string",
+       "received_at": "string",
+       "last_success_at": "string",
+       "source_time": "string",
+       "error": "null",
+       "price_time": "string",
+       "mark_price": "null",
+       "position_count": "null",
+       "source_block": "string",
+       "range_pct": "number",
+       "history_generation": "null",
+       "history_revision": "null",
+       "status": "string",
+       "age_seconds": "number",
+       "source_age_seconds": "number",
+       "price_age_seconds": "number",
+       "stale": "boolean",
+       "next_attempt_at": "null"
+      },
+      "btc_liquidation_fine": {
+       "request_started_at": "string",
+       "received_at": "string",
+       "last_success_at": "string",
+       "source_time": "string",
+       "error": "null",
+       "price_time": "string",
+       "mark_price": "null",
+       "position_count": "null",
+       "source_block": "string",
+       "range_pct": "number",
+       "history_generation": "null",
+       "history_revision": "null",
+       "status": "string",
+       "age_seconds": "number",
+       "source_age_seconds": "number",
+       "price_age_seconds": "number",
+       "stale": "boolean",
+       "next_attempt_at": "null"
+      },
+      "eth_liquidation_fine": {
+       "request_started_at": "string",
+       "received_at": "string",
+       "last_success_at": "string",
+       "source_time": "string",
+       "error": "null",
+       "price_time": "string",
+       "mark_price": "null",
+       "position_count": "null",
+       "source_block": "string",
+       "range_pct": "number",
+       "history_generation": "null",
+       "history_revision": "null",
+       "status": "string",
+       "age_seconds": "number",
+       "source_age_seconds": "number",
+       "price_age_seconds": "number",
+       "stale": "boolean",
+       "next_attempt_at": "null"
+      }
+     },
+     "symbols": {
+      "BTC": {
+       "trader_long_usd": "number",
+       "trader_short_usd": "number",
+       "trader_net_usd": "number",
+       "trader_long_share": "number",
+       "trader_long_short_ratio": "number",
+       "house_curve": [
+        "len=401",
+        {
+         "move_pct": "number",
+         "pnl_usd": "number"
+        }
+       ],
+       "liquidation_bins": [
+        "len=150",
+        {
+         "price_lower": "number",
+         "price_upper": "number",
+         "component_0_usd": "number",
+         "component_1_usd": "number",
+         "component_0_count": "number",
+         "component_1_count": "number",
+         "total_usd": "number",
+         "total_count": "number"
+        }
+       ],
+       "liquidation_bins_fine": [
+        "len=150",
+        {
+         "price_lower": "number",
+         "price_upper": "number",
+         "component_0_usd": "number",
+         "component_1_usd": "number",
+         "component_0_count": "number",
+         "component_1_count": "number",
+         "total_usd": "number",
+         "total_count": "number"
+        }
+       ]
+      },
+      "ETH": {
+       "trader_long_usd": "number",
+       "trader_short_usd": "number",
+       "trader_net_usd": "number",
+       "trader_long_share": "number",
+       "trader_long_short_ratio": "number",
+       "house_curve": [
+        "len=401",
+        {
+         "move_pct": "number",
+         "pnl_usd": "number"
+        }
+       ],
+       "liquidation_bins": [
+        "len=150",
+        {
+         "price_lower": "number",
+         "price_upper": "number",
+         "component_0_usd": "number",
+         "component_1_usd": "number",
+         "component_0_count": "number",
+         "component_1_count": "number",
+         "total_usd": "number",
+         "total_count": "number"
+        }
+       ],
+       "liquidation_bins_fine": [
+        "len=150",
+        {
+         "price_lower": "number",
+         "price_upper": "number",
+         "component_0_usd": "number",
+         "component_1_usd": "number",
+         "component_0_count": "number",
+         "component_1_count": "number",
+         "total_usd": "number",
+         "total_count": "number"
+        }
+       ]
+      }
+     },
+     "house": {
+      "lp_balance_usd": "number",
+      "open_pnl_usd": "number",
+      "trader_open_pnl_usd": "number",
+      "house_open_pnl_usd": "number",
+      "queue_debt_usd": "number",
+      "funds_usd": "number"
+     }
+    }
+   },
+   "rea_compare": [
+    "structure: observed-without-static-match (GET https://data.signals.turtletrading.vn/api/papertrade/latest.json)"
+   ],
+   "backcomtrader_source": "OUT OF SCOPE (third-party venue data)"
+  },
+  {
+   "id": "papertrade-liq-day",
+   "method": "GET",
+   "url": "https://data.signals.turtletrading.vn/api/papertrade/liquidation/{sym}/{day}.json",
+   "views": [
+    "structure"
+   ],
+   "cadence": "Papertrade layer only",
+   "purpose": "per-minute liquidation profile frames",
+   "static_source": "PT337-370",
+   "observed": {
+    "count": 4,
+    "status": 200,
+    "cache_control": "public, max-age=30",
+    "cors": null,
+    "bytes": null,
+    "evidence": "structure-session2-driver.json",
+    "sample_url": "https://data.signals.turtletrading.vn/api/papertrade/liquidation/btc/_dates.json?t=29936283",
+    "shape": null
+   },
+   "rea_compare": [
+    "not in the API-only HAR (static-only or exercised in session 2)"
+   ],
+   "backcomtrader_source": "OUT OF SCOPE"
+  },
+  {
+   "id": "macro-sentiment",
+   "method": "GET",
+   "url": "https://phantichcoban.turtletrading.vn/data/macro_sentiment.json",
+   "views": [
+    "signal-asset"
+   ],
+   "cadence": "on load (hour bucket)",
+   "purpose": "LLM macro regime state {state, confidence, …}",
+   "static_source": "SIG-21",
+   "observed": {
+    "count": 1,
+    "status": 200,
+    "cache_control": "public, max-age=0, must-revalidate",
+    "cors": "*",
+    "bytes": 18986,
+    "evidence": "signal-session-responses.json",
+    "sample_url": "https://phantichcoban.turtletrading.vn/data/macro_sentiment.json?h=498937",
+    "shape": {
+     "state": {
+      "state": "string",
+      "confidence": "number",
+      "summary": "string",
+      "dissent": "string",
+      "agreement": "string",
+      "black_swan": "string",
+      "analysts": [
+       "len=1",
+       "string"
+      ],
+      "analyst_details": [
+       "len=1",
+       {
+        "name": "string",
+        "r1_state": "string",
+        "r1_confidence": "number",
+        "r1_reasoning": "string",
+        "r1_yearly": "string",
+        "r1_quarterly": "string",
+        "r1_black_swan": "string",
+        "r1_factors": [
+         "len=3",
+         "string"
+        ],
+        "r1_social_divergence": "string",
+        "r2_state": "string",
+        "r2_changed": "boolean",
+        "r2_reasoning": "string",
+        "r2_agreements": "string",
+        "r2_disagreements": "string"
+       }
+      ],
+      "fear_greed": {
+       "value": "number",
+       "classification": "string",
+       "avg_7d": "number",
+       "trend": "string"
+      },
+      "x_posts": "string",
+      "onchain": "string",
+      "timestamp": "number",
+      "news_used": "number",
+      "vi_summary": "string",
+      "vi_dissent": "string",
+      "vi_black_swan": "string",
+      "vi_assumptions": [
+       "len=4",
+       "string"
+      ],
+      "vi_triggers": [
+       "len=4",
+       "string"
+      ],
+      "disagreement": "number",
+      "disagreement_range": "number",
+      "disagreement_entropy": "number",
+      "assumptions": [
+       "len=4",
+       "string"
+      ],
+      "invalidation_triggers": [
+       "len=4",
+       {
+        "trigger": "string",
+        "observable_by": "string",
+        "timeframe_days": "number",
+        "logged_at": "number"
+       }
+      ]
+     },
+     "memory": [
+      "len=7",
+      {
+       "date": "string",
+       "state": "string",
+       "confidence": "number",
+       "summary": "string",
+       "key_factors": [
+        "len=3",
+        "string"
+       ],
+       "headlines_count": "number",
+       "black_swan": "string"
+      }
+     ]
+    }
+   },
+   "rea_compare": [
+    "signal: observed-without-static-match (GET https://phantichcoban.turtletrading.vn/data/macro_sentiment.json)"
+   ],
+   "backcomtrader_source": "OWN rule-based macro regime from FRED/World Bank (server, FRED needs key or CSV via server) + alternative.me; no LLM"
+  },
+  {
+   "id": "news",
+   "method": "GET",
+   "url": "https://news.turtletrading.vn/api/news/{kind}/{slug}?aliases=&limit=5",
+   "views": [
+    "signal-asset"
+   ],
+   "cadence": "on load + 10 min",
+   "purpose": "related headlines {title, title_vi, url, published, source_name}",
+   "static_source": "CE1460-1496",
+   "observed": {
+    "count": 1,
+    "status": 200,
+    "cache_control": "public, max-age=300, s-maxage=600",
+    "cors": "*",
+    "bytes": 2149,
+    "evidence": "signal-session-responses.json",
+    "sample_url": "https://news.turtletrading.vn/api/news/crypto/btc?aliases=BTC%2CBitcoin&limit=5",
+    "shape": {
+     "aliases_used": [
+      "len=2",
+      "string"
+     ],
+     "count": "number",
+     "generated_at": "string",
+     "items": [
+      "len=5",
+      {
+       "category": "string",
+       "content_tier": "string",
+       "first_seen": "string",
+       "published": "string",
+       "source": "string",
+       "source_type": "string",
+       "title": "string",
+       "title_vi": "null",
+       "urgency": "number",
+       "url": "string"
+      }
+     ],
+     "slug": "string"
+    }
+   },
+   "rea_compare": [
+    "signal: observed-without-static-match (GET https://news.turtletrading.vn/api/news/crypto/btc)"
+   ],
+   "backcomtrader_source": "OWN server RSS aggregator (CoinDesk, Cointelegraph, The Block, Reuters markets; VnExpress Kinh doanh, CafeF, VietnamBiz) — RSS has no CORS"
+  },
+  {
+   "id": "rest-depth-binance",
+   "method": "GET",
+   "url": "https://fapi.binance.com/fapi/v1/depth?symbol={S}&limit=1000",
+   "views": [
+    "structure (fallback path, unused by default)"
+   ],
+   "cadence": "about 8 s when used",
+   "purpose": "far-level REST depth",
+   "static_source": "MS1134-1148",
+   "observed": null,
+   "rea_compare": [
+    "not in the API-only HAR (static-only or exercised in session 2)"
+   ],
+   "backcomtrader_source": "PUBLIC keyless (CORS *)"
+  },
+  {
+   "id": "rest-depth-bybit",
+   "method": "GET",
+   "url": "https://api.bybit.com/v5/market/orderbook?category=linear&symbol={S}&limit=500",
+   "views": [
+    "structure (fallback path)"
+   ],
+   "cadence": "when used",
+   "purpose": "far-level depth",
+   "static_source": "MS1137",
+   "observed": null,
+   "rea_compare": [
+    "not in the API-only HAR (static-only or exercised in session 2)"
+   ],
+   "backcomtrader_source": "PUBLIC keyless"
+  },
+  {
+   "id": "rest-depth-okx",
+   "method": "GET",
+   "url": "https://www.okx.com/api/v5/market/books?instId={S}-USDT-SWAP&sz=400",
+   "views": [
+    "structure (fallback path)"
+   ],
+   "cadence": "when used",
+   "purpose": "far-level depth (×ctVal)",
+   "static_source": "MS1139",
+   "observed": null,
+   "rea_compare": [
+    "not in the API-only HAR (static-only or exercised in session 2)"
+   ],
+   "backcomtrader_source": "PUBLIC keyless"
+  },
+  {
+   "id": "data-ws-crypto",
+   "method": "WS",
+   "url": "wss://data.signals.turtletrading.vn/ws/crypto",
+   "views": [
+    "hub chart tab (not these views)"
+   ],
+   "cadence": "hub-level",
+   "purpose": "crypto mids relay (hub)",
+   "static_source": "n/a",
+   "observed": null,
+   "rea_compare": [
+    "signal: observed-without-static-match (GET wss://data.signals.turtletrading.vn/ws/crypto)",
+    "structure: observed-without-static-match (GET wss://data.signals.turtletrading.vn/ws/crypto)"
+   ],
+   "backcomtrader_source": "not needed"
+  },
+  {
+   "id": "data-ws-fx",
+   "method": "WS",
+   "url": "wss://data.signals.turtletrading.vn/ws/fx",
+   "views": [
+    "hub chart tab (not these views)"
+   ],
+   "cadence": "hub-level",
+   "purpose": "FX tick relay (hub)",
+   "static_source": "n/a",
+   "observed": null,
+   "rea_compare": [
+    "signal: observed-without-static-match (GET wss://data.signals.turtletrading.vn/ws/fx)",
+    "structure: observed-without-static-match (GET wss://data.signals.turtletrading.vn/ws/fx)"
+   ],
+   "backcomtrader_source": "not needed"
+  }
+ ]
+}
