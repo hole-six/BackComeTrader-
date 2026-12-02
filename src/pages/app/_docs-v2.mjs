@@ -134,4 +134,91 @@ export const FOLDERS = {
 /** crypto-only copy: blocks / list items / steps / FAQ items matching this are dropped while crypto is hidden. */
 export const CRYPTO_RE = /crypto|\bokx\b|bybit|binance|bitget|bingx|mexc|kucoin|gate\.io|bitunix|\bUID\b|exchange uid|spot|futures|sàn crypto|\bhfm\b|hotforex|ic markets|ec ?markets|vt ?markets|ultima|tickmill|tmgm/i; // + hidden forex brokers
 
+// The in-app "Telegram" article for OUR bot (server/lib/telegram-bot.mjs). It replaces the captured article, which
+// describes the old site's bot, Mini App login, check-in and price predictions (docs/research/rea/telegram-bot/LEDGER.md).
+// The bot's @username is set on the server (TELEGRAM_BOT_USERNAME), so the article sends users to Settings → Telegram,
+// whose button opens the right bot.
+export const TELEGRAM_DOC = {
+  en: {
+    id: 'telegram', title: 'Telegram',
+    lead: 'Link Telegram to get rebate, withdrawal and account updates from the BackComTrader bot, and check your balance with one command.',
+    blocks: [
+      { t: 'p', x: 'Open [Telegram settings](/dashboard/settings/telegram) (Settings → Telegram).' },
+      { t: 'note', tone: 'warn', x: '**Only open the bot from the button in Settings → Telegram.** BackComTrader never messages you first, never asks for your password, e-mail OTP, 2FA or recovery codes, and never charges a fee to "unlock" rebates. The bot never moves money.' },
+      { t: 'h', x: 'Link Your Account' },
+      { t: 'steps', start: 1, items: [
+        { h: 'Tap "Link Telegram"', x: 'In [Settings → Telegram](/dashboard/settings/telegram), tap **Link Telegram**. A one-time link code is created; it works once, for 10 minutes.' },
+        { h: 'Open the bot and tap Start', x: 'Tap **Open Telegram**. The BackComTrader bot opens with the code attached; tap **Start**. The bot confirms with your masked e-mail.' },
+        { h: 'Done', x: 'The Settings page switches to **Connected** by itself. Choose which notifications you want with the switches.' },
+      ] },
+      { t: 'h', x: 'Commands' },
+      { t: 'list', items: [
+        '**/balance**: available, withdrawing and withdrawn amounts (USDT).',
+        '**/rebates**: rebates of the last 7 and 30 days for Exness, XM and Vantage.',
+        '**/accounts**: your broker accounts and their review status.',
+        '**/withdraw**: your latest withdrawal requests and their status.',
+        '**/ref**: your referral code, link and rewards.',
+        '**/support**: Zalo, e-mail and Telegram contacts.',
+        '**/lang**: Vietnamese or English. **/unlink**: unlink Telegram. **/help**: all commands.',
+      ] },
+      { t: 'h', x: 'Notifications' },
+      { t: 'list', items: [
+        'Rebate credited to your wallet.',
+        'Withdrawal received, approved, completed or rejected.',
+        'Broker account or withdrawal wallet approved or rejected.',
+        'Replies to your support tickets and reward redemption updates.',
+        'News and announcements from BackComTrader (you can switch these off).',
+      ] },
+      { t: 'note', tone: 'info', x: 'E-mail stays the main channel for security codes. Withdrawals are made only in the app and confirmed with an e-mail OTP.' },
+      { t: 'h', x: 'Unlink' },
+      { t: 'p', x: 'Tap **Unlink** in [Settings → Telegram](/dashboard/settings/telegram) and enter your password, or send **/unlink** to the bot. You can link again at any time with a new code.' },
+      { t: 'faq', items: [
+        { q: 'The bot says the code is invalid or expired.', a: 'Each code works once, for 10 minutes, and a new code cancels the old one. Go back to Settings → Telegram and tap **Link Telegram** again.' },
+        { q: 'I stopped getting messages.', a: 'If you blocked the bot, open it and tap **Start** (or send /start). Also check the notification switches in Settings → Telegram.' },
+        { q: 'Can I link one Telegram to two accounts?', a: 'No. One Telegram account links to one BackComTrader account; linking it to another account moves it.' },
+      ] },
+    ],
+  },
+  vi: {
+    id: 'telegram', title: 'Telegram',
+    lead: 'Liên kết Telegram để nhận thông báo hoàn phí, rút tiền và tài khoản từ bot BackComTrader, và xem số dư chỉ bằng một lệnh.',
+    blocks: [
+      { t: 'p', x: 'Mở trang [Cài đặt Telegram](/dashboard/settings/telegram) (Cài Đặt → Telegram).' },
+      { t: 'note', tone: 'warn', x: '**Chỉ mở bot từ nút trong Cài Đặt → Telegram.** BackComTrader không bao giờ nhắn riêng trước, không hỏi mật khẩu, mã OTP email, mã 2FA hay mã khôi phục, và không đòi phí để "mở khoá" hoàn phí. Bot không bao giờ chuyển tiền.' },
+      { t: 'h', x: 'Liên Kết Tài Khoản' },
+      { t: 'steps', start: 1, items: [
+        { h: 'Bấm "Liên kết Telegram"', x: 'Trong [Cài Đặt → Telegram](/dashboard/settings/telegram), bấm **Liên kết Telegram**. Hệ thống tạo một mã liên kết dùng một lần trong 10 phút.' },
+        { h: 'Mở bot và bấm Start', x: 'Bấm **Mở Telegram**. Bot BackComTrader mở sẵn mã; bấm **Start**. Bot xác nhận kèm email đã che bớt của bạn.' },
+        { h: 'Xong', x: 'Trang Cài Đặt tự chuyển sang **Đã kết nối**. Chọn loại thông báo muốn nhận bằng các công tắc.' },
+      ] },
+      { t: 'h', x: 'Các Lệnh' },
+      { t: 'list', items: [
+        '**/balance**: số dư có thể rút, đang rút và đã rút (USDT).',
+        '**/rebates**: hoàn phí 7 và 30 ngày gần nhất theo Exness, XM, Vantage.',
+        '**/accounts**: tài khoản sàn và trạng thái duyệt.',
+        '**/withdraw**: các lệnh rút gần nhất và trạng thái.',
+        '**/ref**: mã giới thiệu, link và thưởng.',
+        '**/support**: liên hệ Zalo, email, Telegram.',
+        '**/lang**: tiếng Việt hoặc tiếng Anh. **/unlink**: hủy liên kết. **/help**: mọi lệnh.',
+      ] },
+      { t: 'h', x: 'Thông Báo' },
+      { t: 'list', items: [
+        'Hoàn phí được cộng vào ví.',
+        'Yêu cầu rút tiền đã nhận, được duyệt, hoàn tất hoặc bị từ chối.',
+        'Tài khoản sàn hoặc ví rút tiền được duyệt hay bị từ chối.',
+        'Phản hồi ticket hỗ trợ và cập nhật đổi thưởng.',
+        'Tin tức và thông báo chung từ BackComTrader (có thể tắt).',
+      ] },
+      { t: 'note', tone: 'info', x: 'Email vẫn là kênh chính cho mã bảo mật. Rút tiền chỉ thực hiện trong App và xác nhận bằng mã OTP qua email.' },
+      { t: 'h', x: 'Hủy Liên Kết' },
+      { t: 'p', x: 'Bấm **Hủy liên kết** trong [Cài Đặt → Telegram](/dashboard/settings/telegram) và nhập mật khẩu, hoặc gửi **/unlink** cho bot. Bạn có thể liên kết lại bất cứ lúc nào bằng mã mới.' },
+      { t: 'faq', items: [
+        { q: 'Bot báo mã không hợp lệ hoặc đã hết hạn.', a: 'Mỗi mã dùng một lần trong 10 phút, mã mới huỷ mã cũ. Quay lại Cài Đặt → Telegram và bấm **Liên kết Telegram** lần nữa.' },
+        { q: 'Tôi không nhận được tin nữa.', a: 'Nếu bạn đã chặn bot, mở bot và bấm **Start** (hoặc gửi /start). Kiểm tra thêm các công tắc thông báo trong Cài Đặt → Telegram.' },
+        { q: 'Một Telegram liên kết hai tài khoản được không?', a: 'Không. Một tài khoản Telegram chỉ liên kết với một tài khoản BackComTrader; liên kết sang tài khoản khác sẽ chuyển liên kết.' },
+      ] },
+    ],
+  },
+};
+
 export default async () => [];

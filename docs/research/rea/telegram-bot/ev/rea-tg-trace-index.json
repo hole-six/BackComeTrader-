@@ -1,0 +1,108 @@
+{
+ "application_evidence_id": "ev_7dfff35ce231296541d94ecb2c5fbd2e605407c59d4593c92660c9ba12f1244a",
+ "analysis_bundle": "ev/rea-tg-app-analysis.json",
+ "traces": [
+  {
+   "seed": "BackcomOfficialBot",
+   "evidence_id": "ev_3d6c35e61c807685b78cdba84be536e46e509f3aca45bbee2bfec826e2cf3c8a",
+   "status": "no-match",
+   "matched": 0,
+   "nodes": 0,
+   "paths": 0,
+   "semantic_matches": 0,
+   "seed_locations": []
+  },
+  {
+   "seed": "create-telegram-link-token",
+   "evidence_id": "ev_ab3a28d239583596fc7a7c54b00d3dfff0904e888d267d7cad621a0025781248",
+   "status": "partial",
+   "matched": 2,
+   "nodes": 74,
+   "paths": 21,
+   "semantic_matches": null,
+   "seed_locations": [
+    "?"
+   ]
+  },
+  {
+   "seed": "link-telegram-with-token",
+   "evidence_id": "ev_df441307317036e8706e24f40452c0fb056cd586f62cd82a0b48e3cfbb933e84",
+   "status": "partial",
+   "matched": 2,
+   "nodes": 74,
+   "paths": 21,
+   "semantic_matches": null,
+   "seed_locations": [
+    "?"
+   ]
+  },
+  {
+   "seed": "startapp",
+   "evidence_id": "ev_8d3c19cf82db33c0fc8769c236f63ef95c14e48bbbb6112693d4ba9ed40b3ebd",
+   "status": "partial",
+   "matched": 1,
+   "nodes": 32,
+   "paths": 15,
+   "semantic_matches": null,
+   "seed_locations": [
+    "?"
+   ]
+  },
+  {
+   "seed": "telegram-login",
+   "evidence_id": "ev_b5865e9e94dd6081c396fd2bbeafb87212423cbb4c075cc731ff393c1b3338cf",
+   "status": "partial",
+   "matched": 2,
+   "nodes": 74,
+   "paths": 21,
+   "semantic_matches": null,
+   "seed_locations": [
+    "?"
+   ]
+  },
+  {
+   "seed": "Telegram not linked",
+   "evidence_id": "ev_b176af963f123f66f32899ea8e51aa6869b7d0c7d0e969e92135f56f6dc6c81c",
+   "status": "no-match",
+   "matched": 0,
+   "nodes": 0,
+   "paths": 0,
+   "semantic_matches": 0,
+   "seed_locations": []
+  },
+  {
+   "seed": "telegram_user",
+   "evidence_id": "ev_751af2d1fe48e0cc5f50fbf89c201bd2ee9addaa84b584e0af627c666d05fab3",
+   "status": "partial",
+   "matched": 2,
+   "nodes": 83,
+   "paths": 18,
+   "semantic_matches": null,
+   "seed_locations": [
+    "?"
+   ]
+  },
+  {
+   "seed": "tg_link_prompt_snooze_until",
+   "evidence_id": "ev_409347753bf00c191b38bcbe783da2732bdc8b3820b999fe76c014f7a6c62d57",
+   "status": "no-match",
+   "matched": 0,
+   "nodes": 0,
+   "paths": 0,
+   "semantic_matches": 0,
+   "seed_locations": []
+  },
+  {
+   "seed": "unlink-telegram",
+   "evidence_id": "ev_4e6f958d46e4a62461588c194fbbffaa6a988d7fc37001da2e38da2daf8d2f6d",
+   "status": "partial",
+   "matched": 2,
+   "nodes": 74,
+   "paths": 21,
+   "semantic_matches": null,
+   "seed_locations": [
+    "?"
+   ]
+  }
+ ]
+}

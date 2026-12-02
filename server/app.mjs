@@ -29,6 +29,8 @@ import { Codes } from './lib/codes.mjs';
 import { Storage } from './lib/storage.mjs';
 import { Notifier } from './lib/notify.mjs';
 import { Telegram, Turnstile } from './lib/telegram.mjs';
+import { TelegramBot } from './lib/telegram-bot.mjs';
+import { registerTelegramRoutes } from './routes/telegram.mjs';
 import { seedExchanges, hideUnsupported, seedDisplay } from './lib/seed.mjs';
 import { createVenues } from './lib/supported.mjs';
 import { Money } from './services/money.mjs';
@@ -79,7 +81,10 @@ export function createApp({ config, mailTransport = null, now = Date.now, fetchI
   const jwks = new Jwks({ url: config.google.jwksUrl, fetchImpl, now });
   const startedAt = now();
 
-  const telegram = new Telegram({ token: config.telegram?.botToken, chatId: config.telegram?.adminChatId, fetchImpl });
+  const tgc = config.telegram || {};
+  const telegram = new Telegram({
+    token: tgc.botToken, username: tgc.botUsername, adminChatId: tgc.adminChatId, webhookSecret: tgc.webhookSecret, apiBase: tgc.apiBase, fetchImpl, log,
+  });
   const app = {
     version: VERSION, config, db, keys, limiter, sessions, users, mailer, jwks, now, fetchImpl, log, roles, telegram,
     settings: new Settings({ db, now }),
@@ -93,7 +98,15 @@ export function createApp({ config, mailTransport = null, now = Date.now, fetchI
   };
   app.integrations = createIntegrations({ env: config.env || {}, fetchImpl, now, venues: app.venues });
   app.csrfExempt = new Set();
+  // Machine webhooks that authenticate themselves (Telegram: secret path + X-Telegram-Bot-Api-Secret-Token header).
+  app.csrfExemptPrefixes = ['/api/telegram/webhook'];
   app.notifier = new Notifier({ db, mailer, telegram, now, log });
+  app.bot = new TelegramBot(app);
+  app.notifier.bot = app.bot;
+  // permanently failed mail -> admin Telegram alert (at most 10 an hour)
+  mailer.onFailed = (row, msg) => {
+    if (limiter.hit('tg-alert:mail', 10, 3600_000).allowed) app.notifier.admin(`Mail #${row.id} gửi thất bại (${row.template || 'mail'} → ${String(row.to_addr).replace(/^(.{2})[^@]*/, '$1***')}): ${String(msg).slice(0, 200)}`);
+  };
   app.money = new Money(app);
   app.affiliate = new Affiliate(app);
   app.rewards = new Rewards(app);
@@ -145,6 +158,7 @@ export function createApp({ config, mailTransport = null, now = Date.now, fetchI
       uptime_s: Math.round((now() - startedAt) / 1000),
       google: config.google.configured ? 'configured' : 'not_configured',
       mail: mailer.configured ? 'configured' : 'not_configured',
+      telegram: telegram.configured ? 'configured' : 'not_configured',
     },
   }));
   registerAuthRoutes(route, app);
@@ -157,6 +171,7 @@ export function createApp({ config, mailTransport = null, now = Date.now, fetchI
   registerAdminFinanceRoutes(route, app);
   registerAdminContentRoutes(route, app);
   registerAdminOpsRoutes(route, app);
+  registerTelegramRoutes(route, app);
   app.jobs = new Jobs(app);
 
   async function serveStatic(req, res, pathname) {
@@ -222,7 +237,8 @@ export function createApp({ config, mailTransport = null, now = Date.now, fetchI
     }
     // CSRF: every state-changing request must come from our own origin. No CORS headers are ever sent.
     // Machine endpoints that carry their own bearer token (app.csrfExempt) skip the Origin check.
-    if (method !== 'GET' && !app.csrfExempt.has(path) && !checkOrigin(req, config.appOrigin)) return fail(res, 403, 'bad_origin');
+    if (method !== 'GET' && !app.csrfExempt.has(path) && !app.csrfExemptPrefixes.some((p) => path === p || path.startsWith(p + '/'))
+      && !checkOrigin(req, config.appOrigin)) return fail(res, 403, 'bad_origin');
 
     const cookies = parseCookies(req.headers.cookie);
     let session; // resolved lazily, once
@@ -284,6 +300,7 @@ export function createApp({ config, mailTransport = null, now = Date.now, fetchI
 
   async function close() {
     clearInterval(sweeper);
+    app.bot?.stopPolling();
     app.jobs?.stop();
     limiter.close();
     await mailer.stop();

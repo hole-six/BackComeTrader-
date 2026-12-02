@@ -25,7 +25,7 @@ Site production: `https://backcomtrader.vn`, VPS `14.225.255.110`. API chạy b�
 | 1 | Google OAuth client | Đăng nhập bằng Google ở /app | `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `GOOGLE_REDIRECT_URI` | Nên có ngay [v1] | Miễn phí |
 | 2 | Gmail App Password | Mọi e-mail: xác minh, quên mật khẩu, lead tư vấn, thông báo | `SMTP_USER`, `SMTP_APP_PASSWORD` | Nên có ngay [v1] | Miễn phí (~500 người nhận/ngày) |
 | 3 | Cloudflare Turnstile | Captcha cho kiểm tra tài khoản, đánh giá sàn, tạo nhóm sync chart | `TURNSTILE_SITE_KEY`, `TURNSTILE_SECRET_KEY` | Khi các tính năng đó chạy [PLANNED] | Miễn phí |
-| 4 | Telegram bot | Thông báo vào nhóm vận hành, đăng kênh t.me/backcomtradervn, liên kết Telegram cho user | `TELEGRAM_BOT_TOKEN`, `TELEGRAM_BOT_USERNAME`, `TELEGRAM_CHANNEL_ID`, `TELEGRAM_ADMIN_CHAT_ID`, `TELEGRAM_WEBHOOK_SECRET` | [PLANNED] | Miễn phí |
+| 4 | Telegram bot | Khách liên kết Telegram, lệnh /balance /rebates..., thông báo hoàn phí/rút tiền, cảnh báo admin | `TELEGRAM_BOT_TOKEN`, `TELEGRAM_ADMIN_CHAT_ID` (`TELEGRAM_BOT_USERNAME`, `TELEGRAM_WEBHOOK_SECRET` do lệnh cài đặt tự điền) | Khi muốn dùng bot [v1] | Miễn phí |
 | 5 | Cổng IB/partner các sàn forex | Đồng bộ/nhập hoa hồng để hoàn phí cho khách | `EXNESS_PARTNER_API_KEY`, `EXNESS_PARTNER_API_SECRET` (các sàn khác: nhập file) | [PLANNED] | Miễn phí |
 | 6 | Affiliate API các sàn crypto | Đồng bộ UID được mời + hoa hồng | `OKX_AFF_*`, `BYBIT_AFF_*`, `BINANCE_AFF_*`, `BITGET_AFF_*`, `BINGX_AFF_*`, `MEXC_AFF_*`, `GATE_AFF_*`, `KUCOIN_AFF_*` | [PLANNED] | Miễn phí |
 | 7 | Phương thức chi trả rút tiền | Chi trả rút tiền cho khách | `PAYOUT_MODE` (+ `PAYOUT_*` nếu tự động) | [PLANNED] | Phí mạng/sàn |
@@ -55,7 +55,7 @@ Không cần đi lấy ở đâu (server tự tạo hoặc chủ site tự quy�
 
    Chạy lại bao nhiêu lần cũng được: nhấn Enter để giữ giá trị cũ. `--print-google` chỉ in các giá trị cần nhập vào
    Google Console. `--rotate-secret` đổi `SESSION_SECRET` (mọi người bị đăng xuất).
-3. **Biến [PLANNED] (Turnstile, Telegram, API sàn...)**: setup.mjs chưa hỏi các biến này. Thêm bằng một trong hai cách:
+3. **Telegram** có lệnh cài đặt riêng (mục 4.4: `telegram-setup.mjs`). **Biến [PLANNED] (Turnstile, API sàn...)**: setup.mjs chưa hỏi các biến này. Thêm bằng một trong hai cách:
    - Mở file bằng trình soạn thảo trên server: `sudo nano /etc/backcomtrader/api.env`, thêm dòng `TEN_BIEN=giatri`,
      lưu (Ctrl+O, Enter, Ctrl+X).
    - Hoặc gõ ẩn để secret không lọt vào lịch sử shell (thay `TEN_BIEN`):
@@ -245,76 +245,83 @@ khác vẫn mở bình thường.
 
 ---
 
-## 4. Telegram bot [PLANNED]
+## 4. Telegram bot [v1: đã có trong code, chỉ cần token]
 
-**Mở khoá:** bot gửi thông báo (user mới, kết nối sàn, yêu cầu rút tiền, lead tư vấn, cảnh báo hệ thống) vào nhóm vận
-hành; đăng bài lên kênh thương hiệu https://t.me/backcomtradervn; liên kết Telegram cho user (`telegram_id` trong
-profile, deep link `t.me/<bot>?start=...`, Telegram Login Widget).
+**Mở khoá:** bot Telegram riêng của BackComTrader:
+- **Khách liên kết Telegram** trong /app → Cài đặt → Telegram → "Liên kết Telegram" (mở `t.me/<bot>?start=<mã>`, mã dùng
+  một lần trong 10 phút). Settings hiện trạng thái, các công tắc thông báo và nút "Hủy liên kết".
+- **Lệnh** (tiếng Việt, hoặc tiếng Anh theo ngôn ngữ khách / `/lang`): `/start`, `/help`, `/balance` (có thể rút, đang
+  rút, đã rút), `/rebates` (7 và 30 ngày theo Exness, XM, Vantage), `/accounts`, `/withdraw` (trạng thái, không thao
+  tác tiền), `/ref`, `/support`, `/lang`, `/unlink`, và `/id` (hiện chat id). Có menu nút bấm và giới hạn tốc độ.
+- **Thông báo cho khách đã liên kết** (khách tự tắt từng loại): hoàn phí được cộng, trạng thái rút tiền, duyệt/từ chối
+  tài khoản sàn và ví, phản hồi ticket, cập nhật đổi thưởng, thông báo chung của admin.
+- **Cảnh báo admin** vào `TELEGRAM_ADMIN_CHAT_ID`: lead tư vấn mới, yêu cầu rút tiền mới, yêu cầu liên kết UID/tài khoản
+  mới, ticket mới, ví chờ xác minh, tác vụ nền lỗi, mail gửi thất bại.
+- Chưa có token: mọi thứ khác vẫn chạy, `/api/health` báo `telegram: "not_configured"`, nút liên kết trong App báo "đang
+  được thiết lập", lời nhắc liên kết trên dashboard không hiện.
 
-### 4.1 Tạo bot và lấy token
+### 4.1 Tạo bot với @BotFather (trên điện thoại hoặc máy tính)
 
-1. Mở Telegram → chat với **@BotFather** (https://t.me/BotFather, có dấu tích xanh).
-2. Gửi `/newbot` → tên hiển thị: `BackComTrader` → username phải kết thúc bằng `bot`, ví dụ `BackComTraderBot` (hoặc
-   `backcomtradervn_bot` nếu đã bị lấy).
-3. BotFather trả token dạng `123456789:AAH...`. **Ai có token là điều khiển được bot.**
-4. Thiết lập thêm (trong BotFather):
-   - `/setdomain` → chọn bot → `backcomtrader.vn` (cần cho Telegram Login Widget).
-   - `/setprivacy` → **Enable** (bot chỉ đọc lệnh trong nhóm, không đọc mọi tin nhắn).
-   - `/setjoingroups` → **Disable** sau khi đã thêm bot vào nhóm vận hành (người lạ không kéo bot vào nhóm khác được).
-   - `/setdescription`, `/setuserpic`: tuỳ chọn.
-5. Không dùng lại bot cũ của trang nguồn: nó không phải của chúng ta (đã gỡ khỏi menu và footer). Một bot chỉ có **một**
-   webhook, nên luôn tạo bot mới như trên.
+1. Mở Telegram → tìm **@BotFather** (có dấu tích xanh) → **Start**.
+2. Gửi `/newbot`.
+   - Tên hiển thị: `BackComTrader`.
+   - Username (phải kết thúc bằng `bot`): ví dụ `backcomtrader_bot`; nếu đã có người lấy thì thử `backcomtradervn_bot`.
+3. BotFather trả **token** dạng `123456789:AAH...`. Giữ kín: ai có token là điều khiển được bot. Không gửi token qua
+   chat, không dán vào đâu ngoài lệnh cài đặt ở bước 4.4.
+4. Tuỳ chọn trong BotFather: `/setuserpic` (logo BackComTrader). Mô tả và menu lệnh do lệnh cài đặt tự đặt (VI + EN).
+5. Không dùng lại bot của trang cũ: nó không phải của chúng ta. Luôn dùng bot mới tạo ở trên.
 
-### 4.2 Bot làm admin kênh t.me/backcomtradervn + lấy ID kênh
+### 4.2 Chat nhận cảnh báo admin (lấy chat id)
 
-1. Mở kênh @backcomtradervn → tên kênh → **Edit / Quản lý kênh → Administrators → Add Admin** → tìm username bot.
-2. Chỉ bật **Post messages** (Đăng tin). Tắt mọi quyền khác (sửa/xoá tin người khác, thêm admin, mời người dùng...).
-   → Save.
-3. Lấy ID số (dạng `-100...`), gõ token ẩn:
+Chọn một trong hai:
+- **Chat riêng của bạn:** nhắn bất kỳ tin nào cho bot (ví dụ `/start`).
+- **Nhóm vận hành** (nên dùng nếu nhiều người cùng xem): tạo nhóm "BCT Ops", thêm bot vào nhóm, gửi `/id` trong nhóm.
 
-   ```bash
-   read -rs -p 'Bot token: ' T; echo
-   curl -s "https://api.telegram.org/bot$T/getChat?chat_id=@backcomtradervn"; echo
-   ```
+Lấy chat id bằng một trong ba cách (không cần gõ lệnh curl):
+1. Ngay trong lệnh cài đặt (bước 4.4): khi được hỏi `TELEGRAM_ADMIN_CHAT_ID`, nhắn bot trước rồi nhấn Enter; lệnh liệt kê
+   các chat đã nhắn để bạn chọn.
+2. Sau khi bot chạy: gửi `/id` cho bot (trong chat riêng hoặc trong nhóm), bot trả `Chat ID: -100...`.
+3. Trong /admin → **Tích Hợp & Khoá** → ô **Telegram Bot** → **Lấy chat id**: danh sách các chat vừa nhắn bot, có nút
+   chép id.
 
-   `"id":-100xxxxxxxxxx` là ID kênh. Có thể để `TELEGRAM_CHANNEL_ID=@backcomtradervn` (kênh công khai), nhưng ID số
-   vẫn đúng kể cả khi đổi username kênh, nên ưu tiên ID số.
+Nhiều chat thì ngăn cách bằng dấu phẩy, ví dụ `TELEGRAM_ADMIN_CHAT_ID=123456789,-1001234567890`.
 
-### 4.3 Nhóm vận hành riêng (admin chat)
+### 4.3 (Tuỳ chọn) Bot làm admin kênh t.me/backcomtradervn
 
-1. Tạo nhóm Telegram riêng (ví dụ "BCT Ops"), thêm bot vào, gửi một tin bất kỳ có nhắc bot, ví dụ `/start@BackComTraderBot`.
-   Nếu dùng Topics (chủ đề) thì bật Topics trong cài đặt nhóm, mỗi chủ đề có `message_thread_id` riêng; admin của app
-   gốc định tuyến theo chủ đề: new_users, connections, payouts, referral, tx_review, affiliate_import, consult, tickets.
-2. Lấy chat ID (chỉ chạy được khi **chưa** đặt webhook):
+Chỉ cần nếu sau này muốn bot đăng bài lên kênh. Mở kênh → **Quản lý kênh → Administrators → Add Admin** → chọn bot →
+chỉ bật **Post messages**, tắt mọi quyền khác → Save. Bản hiện tại chưa tự đăng lên kênh.
 
-   ```bash
-   curl -s "https://api.telegram.org/bot$T/getUpdates"; echo     # tìm "chat":{"id":-100...,"type":"supergroup"}
-   ```
+### 4.4 Chạy lệnh cài đặt trên server
 
-3. Cho bot làm admin nhóm nếu cần ghim tin/xoá tin rác; nếu chỉ gửi thông báo thì là thành viên là đủ.
+SSH vào VPS rồi chạy:
 
-### 4.4 Webhook
+```bash
+sudo /opt/node24/bin/node /var/www/backcomtrader/api/telegram-setup.mjs
+```
 
-- URL: `https://backcomtrader.vn/api/telegram/webhook`
-- Header bí mật: Telegram gửi `X-Telegram-Bot-Api-Secret-Token` = `TELEGRAM_WEBHOOK_SECRET` trong mỗi lần gọi. Sinh:
-  `/opt/node24/bin/node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"`.
-- Khi tính năng Telegram ra mắt, server sẽ tự đăng ký webhook. Nếu cần đăng ký tay (sau khi route đã chạy):
+Lệnh sẽ:
+1. hỏi `TELEGRAM_BOT_TOKEN` (gõ ẩn, hiện dấu `*`; lần sau nhấn Enter để giữ token cũ) và kiểm tra với Telegram (`getMe`),
+   tự điền `TELEGRAM_BOT_USERNAME`;
+2. tự sinh `TELEGRAM_WEBHOOK_SECRET` (giữ nguyên ở các lần chạy sau);
+3. hỏi `TELEGRAM_ADMIN_CHAT_ID` (xem 4.2; gõ `skip` để bỏ qua, điền sau cũng được);
+4. ghi vào `/etc/backcomtrader/api.env` (mode 600, các biến khác giữ nguyên), khởi động lại `backcomtrader-api`;
+5. đăng ký webhook `https://backcomtrader.vn/api/telegram/webhook/<đường dẫn bí mật>` kèm secret header, đặt menu lệnh
+   và mô tả bot (VI + EN).
 
-  ```bash
-  read -rs -p 'Webhook secret: ' W; echo
-  curl -s "https://api.telegram.org/bot$T/setWebhook" -d url=https://backcomtrader.vn/api/telegram/webhook \
-       -d secret_token="$W" -d drop_pending_updates=true; echo; unset W
-  curl -s "https://api.telegram.org/bot$T/getWebhookInfo"; echo; unset T
-  ```
+Token và secret **không bao giờ** được in ra. Chạy lại bao nhiêu lần cũng được (ví dụ để thêm chat id sau).
 
-**Biến:** `TELEGRAM_BOT_TOKEN` (SECRET), `TELEGRAM_BOT_USERNAME` (không có @, công khai), `TELEGRAM_CHANNEL_ID`
-(`-100...` hoặc `@backcomtradervn`), `TELEGRAM_ADMIN_CHAT_ID` (`-100...`), `TELEGRAM_WEBHOOK_SECRET` (SECRET).
+**Biến:** `TELEGRAM_BOT_TOKEN` (SECRET), `TELEGRAM_BOT_USERNAME` (không có @), `TELEGRAM_WEBHOOK_SECRET` (SECRET, tự
+sinh), `TELEGRAM_ADMIN_CHAT_ID` (một hoặc nhiều id, phẩy ngăn cách). Tuỳ chọn khi phát triển trên máy: `TELEGRAM_MODE=polling`
+(bot tự hỏi Telegram, không cần webhook công khai). **Chi phí:** miễn phí.
 
-**Dán:** mục 0, bước 3. **Chi phí:** miễn phí.
+### 4.5 Kiểm tra
 
-**Kiểm tra:** `getMe` trả đúng username; gửi thử vào nhóm vận hành:
-`curl -s "https://api.telegram.org/bot$T/sendMessage" -d chat_id=<ADMIN_CHAT_ID> -d text=test` → tin tới nhóm.
-`getWebhookInfo` không có `last_error_message`. Lộ token → BotFather `/revoke` → dán token mới.
+1. `curl -s https://backcomtrader.vn/api/health` → `"telegram":"configured"`.
+2. /admin → **Tích Hợp & Khoá** → ô **Telegram Bot**: Token "Đã có", tên bot `@...`, Webhook "Đã đặt". Bấm **Gửi thử** →
+   tin "Tin thử từ BackComTrader" tới chat admin. Nếu Webhook chưa đặt, bấm **Đặt webhook**.
+3. Đăng nhập /app bằng tài khoản của bạn → **Cài đặt → Telegram → Liên kết Telegram** → **Mở Telegram** → **Start**.
+   Trang tự chuyển sang "Đã kết nối". Gõ `/balance` trong bot.
+4. Lộ token: BotFather → `/revoke` → chọn bot → chạy lại lệnh ở 4.4 với token mới.
 
 ---
 
@@ -557,7 +564,7 @@ Production: `https://backcomtrader.vn`, VPS `14.225.255.110`. The API runs on it
 | 1 | Google OAuth client | "Sign in with Google" on /app | `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `GOOGLE_REDIRECT_URI` | Now [v1] | Free |
 | 2 | Gmail App Password | All e-mail: verify, reset, consult leads, notices | `SMTP_USER`, `SMTP_APP_PASSWORD` | Now [v1] | Free (~500 recipients/day) |
 | 3 | Cloudflare Turnstile | Captcha for account checker, broker reviews, chart sync groups | `TURNSTILE_SITE_KEY`, `TURNSTILE_SECRET_KEY` | When those ship [PLANNED] | Free |
-| 4 | Telegram bot | Ops notifications, posts to t.me/backcomtradervn, user Telegram linking | `TELEGRAM_BOT_TOKEN`, `TELEGRAM_BOT_USERNAME`, `TELEGRAM_CHANNEL_ID`, `TELEGRAM_ADMIN_CHAT_ID`, `TELEGRAM_WEBHOOK_SECRET` | [PLANNED] | Free |
+| 4 | Telegram bot | Customer Telegram linking, /balance /rebates... commands, rebate/withdrawal notifications, admin alerts | `TELEGRAM_BOT_TOKEN`, `TELEGRAM_ADMIN_CHAT_ID` (`TELEGRAM_BOT_USERNAME`, `TELEGRAM_WEBHOOK_SECRET` filled by the setup command) | When you want the bot [v1] | Free |
 | 5 | Forex broker IB portals | Commission sync/import for rebates | `EXNESS_PARTNER_API_KEY`, `EXNESS_PARTNER_API_SECRET` (others: file import) | [PLANNED] | Free |
 | 6 | Crypto affiliate APIs | Invitee UIDs + commissions sync | `OKX_AFF_*`, `BYBIT_AFF_*`, `BINANCE_AFF_*`, `BITGET_AFF_*`, `BINGX_AFF_*`, `MEXC_AFF_*`, `GATE_AFF_*`, `KUCOIN_AFF_*` | [PLANNED] | Free |
 | 7 | Payout method | Paying out withdrawals | `PAYOUT_MODE` (+ `PAYOUT_*` if automatic) | [PLANNED] | Network/exchange fees |
@@ -585,7 +592,7 @@ Nothing to obtain (generated or owner's choice): `SESSION_SECRET` (setup.mjs gen
 
    Re-run it any time; press Enter to keep a value. `--print-google` only prints the Google Console values.
    `--rotate-secret` replaces `SESSION_SECRET` (signs everyone out).
-3. **[PLANNED] variables (Turnstile, Telegram, exchange APIs...)**: setup.mjs does not ask for these yet. Add them with:
+3. **Telegram** has its own setup command (section 4.4: `telegram-setup.mjs`). **[PLANNED] variables (Turnstile, exchange APIs...)**: setup.mjs does not ask for these yet. Add them with:
    - an editor on the server: `sudo nano /etc/backcomtrader/api.env`, add `NAME=value`, save (Ctrl+O, Enter, Ctrl+X); or
    - a hidden prompt, so the secret never reaches your shell history (replace `NAME`):
 
@@ -762,75 +769,87 @@ other sites**; changing nameservers affects all of them, and one wrong record ta
 Verify: `dig +short backcomtrader.vn` (grey → 14.225.255.110; orange → Cloudflare IPs); this site and the other
 sites still load.
 
-## 4. Telegram bot [PLANNED]
+## 4. Telegram bot [v1: in the code, needs only the token]
 
-**Unlocks:** bot notifications (new users, exchange connections, withdrawal requests, consult leads, system alerts) in an
-ops group; posts to the brand channel https://t.me/backcomtradervn; user Telegram linking (`telegram_id` in the profile,
-`t.me/<bot>?start=...` deep links, Telegram Login Widget).
+**Unlocks:** BackComTrader's own Telegram bot:
+- **Customers link Telegram** in /app → Settings → Telegram → "Link Telegram" (opens `t.me/<bot>?start=<code>`; the code
+  works once, for 10 minutes). Settings shows the status, notification switches and an "Unlink" button.
+- **Commands** (Vietnamese, or English by the customer's locale / `/lang`): `/start`, `/help`, `/balance` (available,
+  withdrawing, withdrawn), `/rebates` (7 and 30 days for Exness, XM, Vantage), `/accounts`, `/withdraw` (status only, no
+  money actions), `/ref`, `/support`, `/lang`, `/unlink`, plus `/id` (shows the chat id). Inline button menu and rate
+  limiting.
+- **Notifications to linked customers** (each type can be switched off): rebate credited, withdrawal status, broker
+  account and wallet approved/rejected, ticket replies, reward redemption updates, admin announcements.
+- **Admin alerts** to `TELEGRAM_ADMIN_CHAT_ID`: new consult lead, new withdrawal request, new UID/account link request,
+  new ticket, wallet review waiting, failed background job, failed mail.
+- Without a token everything else keeps working: `/api/health` reports `telegram: "not_configured"`, the App's link
+  button says the bot is being set up, and the dashboard link prompt stays hidden.
 
-### 4.1 Create the bot and get the token
+### 4.1 Create the bot with @BotFather (phone or desktop)
 
-1. In Telegram open **@BotFather** (https://t.me/BotFather, blue check).
-2. `/newbot` → display name `BackComTrader` → username ending in `bot`, e.g. `BackComTraderBot` (or
-   `backcomtradervn_bot` if taken).
-3. BotFather replies with a token like `123456789:AAH...`. **Whoever has the token controls the bot.**
-4. In BotFather:
-   - `/setdomain` → the bot → `backcomtrader.vn` (required for the Login Widget).
-   - `/setprivacy` → **Enable** (in groups the bot only sees commands).
-   - `/setjoingroups` → **Disable** once the bot is in the ops group (strangers cannot add it elsewhere).
-   - `/setdescription`, `/setuserpic`: optional.
-5. Do not reuse the source site's old bot: it is not ours (removed from the menu and footer). A bot has only **one**
-   webhook, so always create a new bot as above.
+1. In Telegram open **@BotFather** (blue check) → **Start**.
+2. Send `/newbot`.
+   - Display name: `BackComTrader`.
+   - Username (must end in `bot`): e.g. `backcomtrader_bot`; if taken, try `backcomtradervn_bot`.
+3. BotFather replies with the **token** `123456789:AAH...`. Keep it secret: whoever has it controls the bot. Do not send
+   it in a chat; paste it only into the setup command in 4.4.
+4. Optional in BotFather: `/setuserpic` (BackComTrader logo). The setup command sets the description and command menu
+   (VI + EN) itself.
+5. Do not reuse the old site's bot: it is not ours. Always use the new bot above.
 
-### 4.2 Bot as admin of t.me/backcomtradervn + channel id
+### 4.2 The admin alert chat (find the chat id)
 
-1. Open @backcomtradervn → channel name → **Edit / Manage channel → Administrators → Add Admin** → search the bot.
-2. Enable **Post messages** only; everything else off. → Save.
-3. Get the numeric id (`-100...`), typing the token hidden:
+Pick one:
+- **Your private chat:** send the bot any message (e.g. `/start`).
+- **An ops group** (better when several people watch): create "BCT Ops", add the bot, send `/id` in the group.
 
-   ```bash
-   read -rs -p 'Bot token: ' T; echo
-   curl -s "https://api.telegram.org/bot$T/getChat?chat_id=@backcomtradervn"; echo
-   ```
+Find the chat id in any of three ways (no curl needed):
+1. Inside the setup command (4.4): when it asks for `TELEGRAM_ADMIN_CHAT_ID`, message the bot first, then press Enter; it
+   lists the chats that messaged the bot so you can pick.
+2. Once the bot runs: send `/id` to the bot (private chat or group); it answers `Chat ID: -100...`.
+3. /admin → **Integrations & Keys** → **Telegram Bot** → **Find a chat id**: the chats that recently messaged the bot,
+   with a copy button.
 
-   `"id":-100xxxxxxxxxx` is the channel id. `TELEGRAM_CHANNEL_ID=@backcomtradervn` also works for a public channel, but
-   the numeric id survives a username change, so prefer it.
+Several chats: comma-separated, e.g. `TELEGRAM_ADMIN_CHAT_ID=123456789,-1001234567890`.
 
-### 4.3 Private ops group (admin chat)
+### 4.3 (Optional) Bot as admin of the t.me/backcomtradervn channel
 
-1. Create a private group (e.g. "BCT Ops"), add the bot, send a message that mentions it, e.g.
-   `/start@BackComTraderBot`. With Topics enabled, each topic has its own `message_thread_id`; the source admin routes by
-   topic: new_users, connections, payouts, referral, tx_review, affiliate_import, consult, tickets.
-2. Get the chat id (works only while **no** webhook is set):
+Only needed if the bot should post to the channel later. Channel → **Manage channel → Administrators → Add Admin** →
+pick the bot → enable only **Post messages** → Save. The current version does not post to the channel yet.
 
-   ```bash
-   curl -s "https://api.telegram.org/bot$T/getUpdates"; echo     # look for "chat":{"id":-100...,"type":"supergroup"}
-   ```
+### 4.4 Run the setup command on the server
 
-3. Make the bot a group admin only if it must pin or delete; plain member is enough for notifications.
+SSH to the VPS and run:
 
-### 4.4 Webhook
+```bash
+sudo /opt/node24/bin/node /var/www/backcomtrader/api/telegram-setup.mjs
+```
 
-- URL: `https://backcomtrader.vn/api/telegram/webhook`
-- Secret header: Telegram sends `X-Telegram-Bot-Api-Secret-Token` = `TELEGRAM_WEBHOOK_SECRET` on every call. Generate:
-  `/opt/node24/bin/node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"`.
-- When the Telegram feature ships the server registers the webhook itself. To register by hand (once the route runs):
+It:
+1. asks for `TELEGRAM_BOT_TOKEN` (hidden input shown as `*`; Enter keeps the current token on later runs), checks it with
+   Telegram (`getMe`) and fills `TELEGRAM_BOT_USERNAME`;
+2. generates `TELEGRAM_WEBHOOK_SECRET` (kept on later runs);
+3. asks for `TELEGRAM_ADMIN_CHAT_ID` (see 4.2; type `skip` to leave it for later);
+4. writes `/etc/backcomtrader/api.env` (mode 600, other keys untouched) and restarts `backcomtrader-api`;
+5. registers the webhook `https://backcomtrader.vn/api/telegram/webhook/<secret path>` with the secret header, and sets
+   the command menu and bot description (VI + EN).
 
-  ```bash
-  read -rs -p 'Webhook secret: ' W; echo
-  curl -s "https://api.telegram.org/bot$T/setWebhook" -d url=https://backcomtrader.vn/api/telegram/webhook \
-       -d secret_token="$W" -d drop_pending_updates=true; echo; unset W
-  curl -s "https://api.telegram.org/bot$T/getWebhookInfo"; echo; unset T
-  ```
+The token and the secret are **never** printed. Re-run it any time (for example to add a chat id later).
 
-**Variables:** `TELEGRAM_BOT_TOKEN` (SECRET), `TELEGRAM_BOT_USERNAME` (no @, public), `TELEGRAM_CHANNEL_ID`
-(`-100...` or `@backcomtradervn`), `TELEGRAM_ADMIN_CHAT_ID` (`-100...`), `TELEGRAM_WEBHOOK_SECRET` (SECRET).
+**Variables:** `TELEGRAM_BOT_TOKEN` (SECRET), `TELEGRAM_BOT_USERNAME` (no @), `TELEGRAM_WEBHOOK_SECRET` (SECRET,
+generated), `TELEGRAM_ADMIN_CHAT_ID` (one or more ids, comma-separated). Local development only: `TELEGRAM_MODE=polling`
+(the API long-polls Telegram, no public webhook needed). **Cost:** free.
 
-**Paste:** section 0, step 3. **Cost:** free.
+### 4.5 Check
 
-**Verify:** `getMe` returns the right username; test message:
-`curl -s "https://api.telegram.org/bot$T/sendMessage" -d chat_id=<ADMIN_CHAT_ID> -d text=test` → it arrives.
-`getWebhookInfo` shows no `last_error_message`. Leaked token → BotFather `/revoke` → paste the new token.
+1. `curl -s https://backcomtrader.vn/api/health` → `"telegram":"configured"`.
+2. /admin → **Integrations & Keys** → **Telegram Bot**: token "Set", bot `@...`, webhook "Set". Click **Send test** → a
+   "Tin thử từ BackComTrader" message reaches the admin chat. If the webhook is not set, click **Set webhook**.
+3. Sign in to /app with your account → **Settings → Telegram → Link Telegram** → **Open Telegram** → **Start**. The page
+   switches to "Connected" by itself. Type `/balance` in the bot.
+4. Token leaked: BotFather → `/revoke` → pick the bot → re-run 4.4 with the new token.
+
+---
 
 ## 5. Forex broker IB / partner portals [PLANNED]
 

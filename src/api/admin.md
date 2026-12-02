@@ -57,6 +57,11 @@ With `ADMIN_REQUIRE_2FA=true`, every staff, editor and admin account must have T
 | GET / PUT / DELETE | `/api/admin/settings` | settings.read / write | GET → `[{key, value, default, updated_at, updated_by}]`. PUT `{key, value}`. DELETE `{key}` resets to the default. Changes take effect within 30 s. |
 | GET | `/api/admin/integrations` | integrations.read | `{core: [{id, name, configured, keys: [{key, set}]}], exchanges: [{id, exchange, name, kind, mode: api\|csv_import, capabilities, docs, configured, keys}]}`. Key values are never returned. |
 | POST | `/api/admin/integrations/{provider}/check-uid` | links.decide | `{uid}` → the partner API's answer (`linked`, volumes…) |
+| GET | `/api/admin/telegram` | integrations.read | `{configured, token_set, bot_username, webhook_secret_set, admin_chat_set, admin_chats, mode, webhook: {set, matches, pending_update_count, last_error_date, last_error_message} | null, webhook_url (path masked), webhook_set_at, last_update_at, linked_users, recent_chats: [{chat_id, type, title, linked, blocked, is_admin_chat, last_seen_at}]}`. The token and secret are never returned. |
+| POST | `/api/admin/telegram/webhook` | settings.write | setWebhook (secret path + `secret_token`) + setMyCommands (VI, EN). 503 `telegram_not_configured`, 422 `telegram_webhook_secret_missing`, 502 `telegram_error`. Audited. |
+| POST | `/api/admin/telegram/test` | settings.write | Test message to every `TELEGRAM_ADMIN_CHAT_ID` → `{results: [{chat_id, ok, error?}]}`. 422 `telegram_admin_chat_missing`. 5/min. Audited. |
+| POST | `/api/admin/telegram/broadcast` | broadcast.send | `{text ≤3500, locale?: vi|en, dry_run?}` → `{recipients}` (dry run) or 202 `{id, queued}`. Linked users with `announcement` on; also an in-app notification. 5/hour. |
+| POST | `/api/telegram/webhook/{secret path}` | Telegram | 401 unless the path and `X-Telegram-Bot-Api-Secret-Token` match `TELEGRAM_WEBHOOK_SECRET`. Exempt from the Origin check. |
 | POST | `/api/admin/uploads` | any content perm | multipart `file` (PNG/JPEG/WebP/GIF ≤5 MB, checked by magic bytes) + `folder` → `{path, url, mime, size}` |
 
 Setting keys and their defaults (`server/lib/settings.mjs`):

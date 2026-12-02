@@ -60,6 +60,7 @@ export function registerConsultRoutes(route, app) {
     const r = insert.run(v.name, v.email, v.phone, v.telegram || null, v.exchange || null, v.locale, v.source, v.page || null,
       Math.round(v.fillMs), ctx.ip, String(ctx.ua || '').slice(0, 300), t);
     const id = Number(r.lastInsertRowid);
+    app.notifier?.admin(`Lead tư vấn mới #${id}: ${v.name} · ${v.phone}${v.exchange ? ' · ' + v.exchange : ''}${v.telegram ? ' · TG ' + v.telegram : ''} (${v.source === 'popup' ? 'popup' : v.page || 'form'})`);
     if (config.adminEmails.length && mailer.configured) {
       for (const to of config.adminEmails) {
         mailer.trySend('consult-lead', {

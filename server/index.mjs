@@ -8,11 +8,14 @@ const app = createApp({ config });
 
 app.mailer.start();
 if (config.jobs) app.jobs.start();
+if (config.telegram.mode === 'polling') app.bot.startPolling(); // dev fallback: no public webhook URL needed
 app.server.listen(config.port, config.host, () => {
   const ok = (b) => (b ? 'configured' : 'NOT CONFIGURED (503)');
   console.log(`[api] BackComTrader API v${VERSION} on http://${config.host}:${config.port}`);
   console.log(`[api] origin ${config.appOrigin} | env ${config.envFile} (${config.envFileStatus}) | db ${config.dbPath}`);
   console.log(`[api] google: ${ok(config.google.configured)} | mail: ${ok(app.mailer.configured)} | admins: ${config.adminEmails.length} | root: ${config.rootAdminEmail || 'none'} | jobs: ${config.jobs ? 'on' : 'off'}`);
+  const tg = config.telegram;
+  console.log(`[api] telegram: ${tg.botToken ? `@${tg.botUsername || '?'} (${tg.mode}${tg.webhookSecret || tg.mode !== 'webhook' ? '' : ', no webhook secret'})` : 'NOT CONFIGURED'} | admin chats: ${app.telegram.adminChatIds.length}`);
   if (config.staticDir) console.log(`[api] dev static files from ${config.staticDir}`);
 });
 

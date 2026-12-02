@@ -551,7 +551,7 @@ export function registerAdminFinanceRoutes(route, app) {
     codes.consume(me.id, 'affiliate_import', r.fields.email_code, { bound: pv.bound });
     const result = affiliate.import({ exchangeId: r.exchangeId, sheet: r.sheet, from: r.from, to: r.to, fileData: r.file.data, filename: r.file.filename, actor: me });
     log(ctx, me, 'affiliate.import', 'affiliate_import', result.import_id, { exchange_id: r.exchangeId, period: `${r.from}~${r.to}`, imported: result.imported, credited: result.wallet_credited, duplicate_period: result.duplicate_period, failed: result.failed });
-    notifier.admin(`Affiliate import #${result.import_id}: ${result.imported} rows, ${result.wallet_credited} USDT credited to ${result.users_credited} users`);
+    notifier.admin(`Nhập báo cáo hoa hồng #${result.import_id}: ${result.imported} dòng, cộng ${result.wallet_credited} USDT cho ${result.users_credited} khách`);
     ok(ctx.res, result, 'imported');
   });
   route('GET', '/api/admin/affiliate/imports', (ctx) => {

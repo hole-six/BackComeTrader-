@@ -204,6 +204,21 @@ wallet_verified, wallet_rejected, reward, referral_reward, announcement`.
 - **Rates:** the defaults are in setting `rewards.referral`; a per-user override is set by an admin.
 - **Referral code:** sign-up takes `referral_code` (or `ref`) on `POST /api/auth/register`.
 
+## Telegram (server/lib/telegram-bot.mjs)
+
+The old site linked through a Telegram Mini App (`?startapp=`); ours uses the bot's `/start <token>`
+(docs/research/rea/telegram-bot/LEDGER.md TG-3/TG-4).
+
+| Method | Path | Request | `data` |
+|---|---|---|---|
+| POST | `/api/auth/create-telegram-link-token` | — | `{token, bot_url: "https://t.me/<bot>?start=<token>", bot_username, expires_in: 600, expires_at}`. One-time, 10 minutes; a new token cancels the older one. 503 `telegram_not_configured`; 429 after 10 per 10 min; 403 under view-as. |
+| POST | `/api/auth/unlink-telegram` | `{password}` (required when the account has a password) | `{}`, message `Telegram disconnected`. 422 `password: required|invalid`. The bot tells the chat it was unlinked. |
+| GET | `/api/user/telegram` | — | `{configured, bot_username, bot_url, linked, telegram_id, telegram_username, linked_at, blocked, categories: [{key: rebate|withdraw|account|ticket|reward|announcement, enabled}]}` |
+| PUT | `/api/user/telegram` | `{categories: [{key, enabled}]}` | Same as GET. Off = no Telegram message for that category (the in-app row is still written). |
+
+The profile's `telegram_id` / `telegram_username` are set when the bot links the chat. The app polls `GET /api/user/telegram`
+every 3 s while the link dialog is open.
+
 ## Support tickets
 
 | Method | Path | Request | `data` |
@@ -232,7 +247,7 @@ wallet_verified, wallet_rejected, reward, referral_reward, announcement`.
 These answer with an explicit status so the app can show its fallback:
 
 - Academy (`/api/user/academy/*`, 404).
-- Telegram login and link (`/api/auth/telegram*`, 404).
+- Telegram login and the Mini App (`/api/auth/telegram-login`, `/api/auth/link-telegram-with-token`, 404). Linking uses the bot instead (below).
 - Exness Turbo (`not_enabled`).
 - Vantage check (`unavailable`).
 - API-key auto connections (`422 auto_connect_unavailable`).

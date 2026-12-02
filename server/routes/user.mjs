@@ -334,7 +334,7 @@ export function registerUserRoutes(route, app) {
     if (!duplicate) {
       notifier.user(u, 'withdraw_pending', u.locale === 'en' ? `Withdrawal of ${fmt(d.amount_cents)} USDT received and pending review.` : `Đã nhận yêu cầu rút ${fmt(d.amount_cents)} USDT, đang chờ duyệt.`,
         { link: '/app/wallet', mail: { template: 'withdrawal-status', data: { amount: num(d.amount_cents), currency: 'USDT', status: 'pending', network: d.network, address: d.address, url: origin + '/app/wallet' } }, force: true });
-      notifier.admin(`New withdrawal #${transaction.id}: ${fmt(d.amount_cents)} USDT by ${u.email} via ${d.network}`);
+      notifier.admin(`Yêu cầu rút tiền mới #${transaction.id}: ${fmt(d.amount_cents)} USDT · ${u.email} · ${d.network}`);
     }
     ok(ctx.res, txShape(P(`${TXQ} WHERE t.id = ?`).get(transaction.id)), 'withdraw_created', 201);
   });
@@ -488,7 +488,7 @@ export function registerUserRoutes(route, app) {
       P(`UPDATE wallet_reviews SET status = 'pending', video_path = ?, video_seconds = ?, video_size = ?, ticket_id = ?, updated_at = ? WHERE id = ?`).run(saved.path, seconds, f.data.length, tid, t, r.id);
       return tid;
     });
-    notifier.admin(`Wallet review #${r.id} waiting: ${u.email} ${r.network}`);
+    notifier.admin(`Ví chờ xác minh #${r.id}: ${u.email} · ${r.network}`);
     ok(ctx.res, { ...reviewShape(P('SELECT * FROM wallet_reviews WHERE id = ?').get(r.id)), ticket_id: ticketId }, 'uploaded');
   });
 
@@ -543,7 +543,7 @@ export function registerUserRoutes(route, app) {
     const t = app.now();
     const id = Number(P(`INSERT INTO user_exchanges (user_id, exchange_id, uid, connection_type, status, wallet_address, created_at, updated_at) VALUES (?,?,?,'manual','pending',?,?,?)`)
       .run(u.id, ex.id, uid, optStr(b.wallet_address), t, t).lastInsertRowid);
-    notifier.admin(`New UID link: ${ex.name} ${uid} by ${u.email}`);
+    notifier.admin(`Yêu cầu liên kết UID mới: ${ex.name} ${uid} · ${u.email}`);
     kickAutocheck(id, ex.slug, uid);
     ok(ctx.res, userExchangeShape(P(`${UE_JOIN} WHERE ue.id = ?`).get(id)), 'created', 201);
   });
@@ -658,7 +658,7 @@ export function registerUserRoutes(route, app) {
     const t = app.now();
     const id = Number(P(`INSERT INTO user_forex_exchanges (user_id, exchange_id, uid, account_number, connection_data, created_at, updated_at) VALUES (?,?,?,?,?,?,?)`)
       .run(u.id, ex.id, uid, clean.mt5_account || clean.mt4_account || clean.account || null, JSON.stringify(clean), t, t).lastInsertRowid);
-    notifier.admin(`New forex account: ${ex.name} ${uid} by ${u.email}`);
+    notifier.admin(`Yêu cầu liên kết tài khoản ${ex.name} mới: ${uid} · ${u.email}`);
     // without SMTP the link stays pending with no code, and the admin checks it in the broker's partner area
     const codeSent = byEmail && mailer.configured;
     if (codeSent) sendCode(u, 'fx_email', { bound: { fx: id }, minutes: 10, to: clean.email, action: u.locale === 'en' ? 'confirm your forex account' : 'xác nhận tài khoản forex', summary: `${ex.name} ${uid}` });
@@ -829,7 +829,7 @@ export function registerUserRoutes(route, app) {
       P(`INSERT INTO ticket_contents (ticket_id, author, author_id, content, created_at) VALUES (?,'customer',?,?,?)`).run(tid, u.id, content, t);
       return tid;
     });
-    notifier.admin(`New ticket #${id} (${category}) from ${u.email}: ${subject}`);
+    notifier.admin(`Ticket hỗ trợ mới #${id} (${category}) · ${u.email}: ${subject}`);
     ok(ctx.res, ticketShape(P('SELECT * FROM tickets WHERE id = ?').get(id), P('SELECT * FROM ticket_contents WHERE ticket_id = ? ORDER BY id').all(id)), 'created', 201);
   });
   const myTicket = (ctx, u) => {

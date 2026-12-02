@@ -117,6 +117,9 @@ registerMock('POST', '/api/user/wallet-reviews/{id}/code', async () => ({ data: 
 registerMock('POST', '/api/user/wallet-reviews/{id}/video', async ({ params }) => { const rv = await reviews(); rv.forEach((r) => { if (String(r.id) === String(params.id)) r.status = 'pending'; }); demoDb.set('st_reviews', rv); return { message: 'Video sent', data: {} }; });
 registerMock('POST', '/api/auth/create-telegram-link-token', async () => ({ data: await md('POST /auth/create-telegram-link-token') }));
 registerMock('POST', '/api/auth/unlink-telegram', async () => { setProf({ telegram_id: null, telegram_username: null }); return { message: 'Telegram disconnected', data: {} }; });
+const tgDemo = () => { const p = prof(); return { configured: true, bot_username: 'backcomtrader_bot', bot_url: 'https://t.me/backcomtrader_bot', linked: !!p.telegram_id, telegram_id: p.telegram_id || null, telegram_username: p.telegram_username || null, blocked: false, categories: demoDb.get('st_tg_cats', null) || ['rebate', 'withdraw', 'account', 'ticket', 'reward', 'announcement'].map((key) => ({ key, enabled: true })) }; };
+registerMock('GET', '/api/user/telegram', async () => ({ data: tgDemo() }));
+registerMock('PUT', '/api/user/telegram', async ({ body }) => { if (body && Array.isArray(body.categories)) demoDb.set('st_tg_cats', body.categories); return { data: tgDemo() }; });
 // Signed-in devices: demo data only for the demo session (api.js "bct_demo_session"), so a real account whose backend
 // lacks the endpoint sees the "unavailable" state instead of invented devices.
 if (ls.get('bct_demo_session') === '1') {
@@ -538,37 +541,75 @@ async function initWallets(root) {
 }
 
 // ============================================================================ Telegram
+// Our bot (server/lib/telegram-bot.mjs): POST /api/auth/create-telegram-link-token -> {token, bot_url} -> open
+// t.me/<bot>?start=<token> -> the bot links the chat. While the modal is open the page polls GET /api/user/telegram (the
+// source page did not poll, TG-13; this saves the reload). Linked: status, per-category toggles, "Hủy liên kết".
+const TG_CATS = ['rebate', 'withdraw', 'account', 'ticket', 'reward', 'announcement'];
 function initTelegram(root) {
   const body = $('[data-st-tg-body]', root);
   const G = (k) => ST(`tabs.notifications.telegram.${k}`);
-  const benefits = lang === 'vi' ? ['Đăng nhập một chạm qua Telegram', 'Cảnh báo bảo mật trên Telegram', 'Thưởng điểm danh & dự đoán giá'] : ['One-tap login via Telegram', 'Security alerts on Telegram', 'Check-in & price prediction rewards'];
-  const draw = () => {
+  const C = (k) => ST(`tg.${k}`);
+  const SEND = '<svg class="ap-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 3 10 14M21 3l-6.5 18-4.5-7-7-4.5z"/></svg>';
+  let st = null;
+  let poll = 0;
+  const load = async () => {
+    const r = await api.get('/api/user/telegram');
     const u = USER || {};
-    if (u.telegram_id) {
-      body.innerHTML = `<div class="st-tg-on"><span class="st-verified">${ICON.check}${h(G('status.connected'))}</span>${u.telegram_username ? `<span class="st-tg-user">@${h(u.telegram_username)}</span>` : ''}</div><button type="button" class="ap-btn-ghost is-sm st-mt" data-unlink>${h(G('status.disconnect'))}</button>`;
+    st = r.ok && r.data ? r.data : { configured: true, linked: !!u.telegram_id, telegram_username: u.telegram_username, categories: TG_CATS.map((key) => ({ key, enabled: true })) };
+    return st;
+  };
+  const draw = () => {
+    if (st.linked) {
+      body.innerHTML = `<div class="st-tg-on"><span class="st-verified">${ICON.check}${h(G('status.connected'))}</span>${st.telegram_username ? `<span class="st-tg-user">@${h(st.telegram_username)}</span>` : ''}${st.bot_url ? `<a class="ap-btn-ghost is-sm" href="${h(st.bot_url)}" target="_blank" rel="noopener">${SEND}${h(C('open_bot'))}</a>` : ''}</div>`
+        + (st.blocked ? `<p class="st-note st-mt">${h(C('blocked'))}</p>` : '')
+        + `<p class="st-tg-h st-mt">${h(C('prefs'))}</p><div data-tg-cats>${(st.categories || []).map((c) => `<div class="st-cat"><div class="pk-minw0"><p class="st-cat-t">${h(C('cat.' + c.key))}</p></div><button type="button" class="pk-switch" role="switch" aria-checked="${c.enabled}" aria-label="${h(C('cat.' + c.key))}" data-tg-cat="${h(c.key)}"><span></span></button></div>`).join('')}</div>`
+        + `<button type="button" class="ap-btn-ghost is-sm st-mt" data-unlink>${h(G('status.disconnect'))}</button>`;
+      $$('[data-tg-cat]', body).forEach((b) => sw(b, b.getAttribute('aria-checked') === 'true'));
     } else {
-      body.innerHTML = `<div class="st-tg-box"><p class="st-tg-h">${h(lang === 'vi' ? 'Lợi ích khi liên kết:' : 'Benefits of linking:')}</p><ul>${benefits.map((b) => `<li>${ICON.check}${h(b)}</li>`).join('')}</ul></div><button type="button" class="ap-btn is-sm st-mt" data-connect><svg class="ap-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 3 10 14M21 3l-6.5 18-4.5-7-7-4.5z"/></svg>${h(G('status.connect'))}</button>`;
+      body.innerHTML = `<div class="st-tg-box"><p class="st-tg-h">${h(C('benefits'))}</p><ul>${['b1', 'b2', 'b3'].map((b) => `<li>${ICON.check}${h(C(b))}</li>`).join('')}</ul></div>`
+        + (st.configured === false ? `<p class="st-note st-mt">${h(C('not_configured'))}</p>` : '')
+        + `<button type="button" class="ap-btn is-sm st-mt" data-connect${st.configured === false ? ' disabled' : ''}>${SEND}${h(G('status.connect'))}</button>`;
     }
   };
+  const stopPoll = () => { clearInterval(poll); poll = 0; };
   body.addEventListener('click', async (e) => {
     const c = e.target.closest('[data-connect]');
-    if (c) {
+    if (c && !c.disabled) {
       spinBtn(c, true, ST('modals.telegram.linking'));
       const r = await api.post('/api/auth/create-telegram-link-token');
       spinBtn(c, false);
-      if (!r.ok || !r.data) { err(G('toast.token_failed')); return; }
-      const url = r.data.bot_url || `https://t.me/BackcomOfficialBot?start=${encodeURIComponent(r.data.token || '')}`;
-      const m = modal(`<h2 class="pk-m-t">${h(ST('modals.telegram.heading'))}</h2><p class="pk-m-d">${h(ST('modals.telegram.description'))}</p><div class="pk-m-actions"><a class="ap-btn" href="${h(url)}" target="_blank" rel="noopener">${h(ST('modals.telegram.link'))}</a></div>`, { label: ST('modals.telegram.title') });
-      void m;
+      if (!r.ok || !r.data || !r.data.bot_url) { err(r.status === 503 ? C('not_configured') : G('toast.token_failed')); return; }
+      const until = Date.now() + (Number(r.data.expires_in) || 600) * 1000;
+      const m = modal(`<h2 class="pk-m-t">${h(ST('modals.telegram.heading'))}</h2><p class="pk-m-d">${h(ST('modals.telegram.description'))}</p><div class="pk-m-actions"><a class="ap-btn" href="${h(r.data.bot_url)}" target="_blank" rel="noopener">${SEND}${h(ST('modals.telegram.link'))}</a></div><p class="st-note st-mt" data-tg-wait>${h(ST('modals.telegram.waiting'))}</p>`, { label: ST('modals.telegram.title'), onClose: stopPoll });
+      stopPoll();
+      poll = setInterval(async () => {
+        if (document.hidden) return;
+        if (Date.now() > until) { stopPoll(); const w = $('[data-tg-wait]', m.el); if (w) w.textContent = ST('modals.telegram.expired'); return; }
+        const s2 = await load();
+        if (s2.linked) { stopPoll(); USER = { ...USER, telegram_id: s2.telegram_id || 'linked', telegram_username: s2.telegram_username }; m.close(); ok(G('toast.linked')); draw(); }
+      }, 3000);
+      return;
+    }
+    const sb = e.target.closest('[data-tg-cat]');
+    if (sb) {
+      const cats = st.categories.map((x) => (x.key === sb.dataset.tgCat ? { ...x, enabled: !x.enabled } : x));
+      const prev = st; st = { ...st, categories: cats }; draw();
+      const r = await api.put('/api/user/telegram', { categories: cats });
+      if (r.ok && r.data) { st = r.data; draw(); } else { st = prev; draw(); err(G('toast.link_error')); }
+      return;
     }
     const u = e.target.closest('[data-unlink]');
     if (u) {
       const D2 = (k) => G(`disconnect.confirm.${k}`);
-      const m = modal(`<h2 class="pk-m-t">${h(D2('title'))}</h2><p class="pk-m-d">${h(D2('message'))}</p><label class="pk-field"><span class="ap-label">${h(G('disconnect.password'))}</span><input class="ap-input" type="password" name="pw" autocomplete="current-password"></label><div class="pk-m-actions"><button type="button" class="ap-btn-ghost" data-pk-close>${h(ST('buttons.cancel'))}</button><button type="button" class="ap-btn is-danger" data-go>${h(D2('button'))}</button></div>`, { label: D2('title') });
-      $('[data-go]', m.el).addEventListener('click', async () => { const r = await api.post('/api/auth/unlink-telegram', { password: $('[name=pw]', m.el).value }); if (r.ok) { ok(G('toast.disconnected')); USER = { ...USER, telegram_id: null, telegram_username: null }; m.close(); draw(); } else err(G('toast.disconnect_failed')); });
+      const pw = (USER || {}).has_password !== false;
+      const m = modal(`<h2 class="pk-m-t">${h(D2('title'))}</h2><p class="pk-m-d">${h(D2('message'))}</p>${pw ? `<label class="pk-field"><span class="ap-label">${h(G('disconnect.password'))}</span><input class="ap-input" type="password" name="pw" autocomplete="current-password"></label>` : ''}<div class="pk-m-actions"><button type="button" class="ap-btn-ghost" data-pk-close>${h(ST('buttons.cancel'))}</button><button type="button" class="ap-btn is-danger" data-go>${h(D2('button'))}</button></div>`, { label: D2('title') });
+      $('[data-go]', m.el).addEventListener('click', async () => {
+        const r = await api.post('/api/auth/unlink-telegram', pw ? { password: $('[name=pw]', m.el).value } : {});
+        if (r.ok) { ok(G('toast.disconnected')); USER = { ...USER, telegram_id: null, telegram_username: null }; m.close(); st = { ...st, linked: false, telegram_username: null }; draw(); } else err(G('toast.disconnect_failed'));
+      });
     }
   });
-  draw();
+  load().then(draw);
 }
 
 // ============================================================================ Emails

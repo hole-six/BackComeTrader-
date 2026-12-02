@@ -137,6 +137,7 @@ export class Mailer {
             this.q.failed.run(msg, row.id);
             stats.failed++;
             this.log.error?.(`[mail] #${row.id} to ${row.to_addr} failed permanently: ${msg}`);
+            try { this.onFailed?.(row, msg); } catch { /* alert hook must not break delivery */ }
           } else {
             this.q.retry.run(this.now() + delay, msg, row.id);
             stats.retried++;

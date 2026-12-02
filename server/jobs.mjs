@@ -76,6 +76,7 @@ export class Jobs {
     } catch (e) {
       db.prepare('UPDATE job_runs SET finished_at = ?, ok = 0, error = ? WHERE id = ?').run(this.app.now(), String(e.message).slice(0, 1000), id);
       this.app.log.error?.(`[jobs] ${key} failed:`, e.message);
+      this.app.notifier?.admin(`Tác vụ nền ${key} lỗi: ${String(e.message).slice(0, 300)}`);
       return { ok: false, error: e.message };
     } finally {
       this.running.delete(key);
@@ -130,7 +131,7 @@ export class Jobs {
         const stored = this.app.affiliate.storeApiRows(ex, rows, { from, to });
         const batch = this.app.affiliate.buildBatch(ex.id, { from, to });
         out.push({ exchange: ex.slug, ...stored, skipped: skipped?.length || 0, batch_id: batch.id });
-        this.app.notifier.admin(`Crypto batch ${ex.name} ${from}~${to}: ${batch.users} users, ${batch.backcom_cents / 100} USDT pending approval`);
+        this.app.notifier.admin(`Lô crypto ${ex.name} ${from}~${to}: ${batch.users} khách, ${batch.backcom_cents / 100} USDT chờ duyệt`);
       } catch (e) {
         out.push({ exchange: ex.slug, error: e.message });
       }

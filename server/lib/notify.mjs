@@ -1,5 +1,6 @@
 // User notifications: an in-app row (the bell, GET /api/user/notifications), an optional e-mail through the outbox,
-// and optional Telegram pings to the admin chat. All channels are best-effort; the in-app row is the record.
+// a Telegram message to a linked user (server/lib/telegram-bot.mjs, per-category opt-out) and Telegram alerts to the
+// admin chats. All channels are best-effort; the in-app row is the record.
 const TITLES = {
   transaction_approved: { vi: 'Giao dịch đã được duyệt', en: 'Transaction approved' },
   transaction_rejected: { vi: 'Giao dịch bị từ chối', en: 'Transaction rejected' },
@@ -45,14 +46,16 @@ export class Notifier {
   /** In-app + e-mail (only when the user keeps e-mail notifications on, or `force` for security/money mails). */
   user(user, type, message, { link, exchangeId, mail, force = false } = {}) {
     this.inApp(user, type, message, { link, exchangeId });
+    try { this.bot?.notifyUser(user, type, message, { link }); } catch (e) { this.log.warn?.('[telegram]', e.message); }
     if (mail && (force || user.email_notifications)) {
       this.mailer.trySend(mail.template, { to: user.email, locale: user.locale, data: { name: user.name, ...mail.data } });
     }
   }
 
-  /** Telegram ping to the admin chat (TELEGRAM_BOT_TOKEN + TELEGRAM_ADMIN_CHAT_ID). Fire and forget. */
+  /** Telegram alert to the admin chats (TELEGRAM_BOT_TOKEN + TELEGRAM_ADMIN_CHAT_ID, comma-separated). Fire and forget. */
   admin(text) {
-    if (!this.telegram?.configured) return;
+    if (this.bot) return this.bot.adminAlert(text);
+    if (!this.telegram?.adminConfigured) return;
     this.telegram.send(text).catch((e) => this.log.warn?.('[telegram]', e.message));
   }
 }

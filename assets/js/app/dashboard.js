@@ -397,6 +397,12 @@ function maybeTelegramPrompt(u) {
   const snooze = Number(ls.get('tg_link_prompt_snooze_until') || 0);
   if (snooze > Date.now()) return;
   if (W.__bctNoTgPrompt || new URLSearchParams(location.search).has('notg')) return;
+  // BackComTrader: prompt only while our bot is configured (GET /api/user/telegram -> configured), so nobody is sent to a
+  // bot that does not exist yet. Same 3-day snooze as the source (TG-21/TG-22).
+  if (isDemo()) { openTgPrompt(); return; }
+  api.get('/api/user/telegram').then((r) => { if (r.ok && r.data && r.data.configured && !r.data.linked) openTgPrompt(); });
+}
+function openTgPrompt() {
   setTimeout(() => {
     const { scrim, close } = openModal($('[data-tg-dialog]'));
     $('[data-tg-close]', scrim).addEventListener('click', close);

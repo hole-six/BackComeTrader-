@@ -47,7 +47,7 @@ export function createIntegrations({ env = {}, fetchImpl = globalThis.fetch, now
           { id: 'google_oauth', name: 'Google OAuth (sign-in)', configured: Boolean(config.google.configured), keys: keys(['GOOGLE_CLIENT_ID', 'GOOGLE_CLIENT_SECRET']) },
           { id: 'gmail_smtp', name: 'Gmail SMTP (transactional mail)', configured: Boolean(mailer?.configured), keys: keys(['SMTP_USER', 'SMTP_APP_PASSWORD']) },
           { id: 'turnstile', name: 'Cloudflare Turnstile (bot check)', configured: Boolean(config.turnstile.secret), keys: keys(['TURNSTILE_SITE_KEY', 'TURNSTILE_SECRET_KEY']) },
-          { id: 'telegram', name: 'Telegram bot (admin alerts, event checks)', configured: Boolean(config.telegram.botToken && config.telegram.adminChatId), keys: keys(['TELEGRAM_BOT_TOKEN', 'TELEGRAM_ADMIN_CHAT_ID']) },
+          { id: 'telegram', name: 'Telegram bot (user linking, notifications, admin alerts)', configured: Boolean(config.telegram?.botToken && config.telegram?.botUsername), keys: keys(['TELEGRAM_BOT_TOKEN', 'TELEGRAM_BOT_USERNAME', 'TELEGRAM_WEBHOOK_SECRET', 'TELEGRAM_ADMIN_CHAT_ID']) },
           { id: 'fb_leads', name: 'Facebook-group lead ingest (Chrome extension)', configured: Boolean(config.fbLeadsToken), keys: keys(['FB_LEADS_INGEST_TOKEN']) },
         ],
         exchanges: [

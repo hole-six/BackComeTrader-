@@ -399,6 +399,55 @@ const SESS = {
 };
 for (const l of LANGS) for (const [k, v] of Object.entries(SESS[l])) EXTRA[l]['dashboard/settings:tabs.security.sessions.' + k] = v;
 
+// Telegram (our bot, server/lib/telegram-bot.mjs): link with t.me/<bot>?start=<token>, no Mini App and no Telegram login,
+// so the source's "Mini App" / "one-tap login" copy is replaced. docs/research/rea/telegram-bot/LEDGER.md (TG-3, TG-23).
+const TG = {
+  en: {
+    'common:telegram_link.description': 'Get rebate, withdrawal and account updates on Telegram, and check your balance with one command.',
+    'common:telegram_link.quick_login': 'Instant rebate and withdrawal alerts', 'common:telegram_link.benefit_1': 'Broker account approvals and support replies',
+    'common:telegram_link.benefit_2': '/balance, /rebates and /ref right in the chat', 'common:telegram_link.link_button': 'Link now',
+    'dashboard/settings:nav.telegram_desc': 'Link Telegram to get notifications from the BackComTrader bot',
+    'dashboard/settings:tabs.notifications.telegram.description': 'Link Telegram to get rebate, withdrawal and account notifications from the BackComTrader bot.',
+    'dashboard/settings:modals.telegram.title': 'Link Telegram', 'dashboard/settings:modals.telegram.heading': 'Open the bot to finish',
+    'dashboard/settings:modals.telegram.description': 'Tap the button to open the BackComTrader bot in Telegram, then tap Start. The link code works once, for 10 minutes.',
+    'dashboard/settings:modals.telegram.link': 'Open Telegram', 'dashboard/settings:modals.telegram.waiting': 'Waiting for Telegram… this page updates by itself.',
+    'dashboard/settings:modals.telegram.expired': 'The link code expired. Close this window and tap "Link Telegram" again.',
+    'dashboard/settings:tg.benefits': 'Benefits of linking:', 'dashboard/settings:tg.b1': 'Instant rebate and withdrawal alerts',
+    'dashboard/settings:tg.b2': 'Broker account approvals and support replies', 'dashboard/settings:tg.b3': 'Balance, rebates and referral stats with /balance, /rebates, /ref',
+    'dashboard/settings:tg.not_configured': 'The BackComTrader Telegram bot is being set up. Please check back soon.',
+    'dashboard/settings:tg.prefs': 'Notifications on Telegram', 'dashboard/settings:tg.saved': 'Saved',
+    'dashboard/settings:tg.blocked': 'Telegram reports that the bot is blocked. Open the bot and tap Start (or /start) to receive notifications again.',
+    'dashboard/settings:tg.open_bot': 'Open the bot', 'dashboard/settings:tg.cat.rebate': 'Rebates credited',
+    'dashboard/settings:tg.cat.withdraw': 'Withdrawal status', 'dashboard/settings:tg.cat.account': 'Broker account and wallet reviews',
+    'dashboard/settings:tg.cat.ticket': 'Support replies', 'dashboard/settings:tg.cat.reward': 'Rewards', 'dashboard/settings:tg.cat.announcement': 'News and announcements',
+    'app:ns_telegram_d': 'Instant rebate and withdrawal alerts on Telegram.',
+  },
+  vi: {
+    'common:telegram_link.description': 'Nhận thông báo hoàn phí, rút tiền và tài khoản ngay trên Telegram, xem số dư chỉ bằng một lệnh.',
+    'common:telegram_link.quick_login': 'Báo hoàn phí và rút tiền tức thì', 'common:telegram_link.benefit_1': 'Báo duyệt tài khoản sàn và phản hồi hỗ trợ',
+    'common:telegram_link.benefit_2': 'Lệnh /balance, /rebates, /ref ngay trong chat', 'common:telegram_link.link_button': 'Liên kết ngay',
+    'dashboard/settings:nav.telegram_desc': 'Liên kết Telegram để nhận thông báo từ bot BackComTrader',
+    'dashboard/settings:tabs.notifications.telegram.description': 'Liên kết Telegram để nhận thông báo hoàn phí, rút tiền và tài khoản từ bot BackComTrader.',
+    'dashboard/settings:modals.telegram.title': 'Liên kết Telegram', 'dashboard/settings:modals.telegram.heading': 'Mở bot để hoàn tất',
+    'dashboard/settings:modals.telegram.description': 'Bấm nút bên dưới để mở bot BackComTrader trong Telegram, rồi bấm Start. Mã liên kết dùng một lần trong 10 phút.',
+    'dashboard/settings:modals.telegram.link': 'Mở Telegram', 'dashboard/settings:modals.telegram.waiting': 'Đang chờ Telegram… trang sẽ tự cập nhật.',
+    'dashboard/settings:modals.telegram.expired': 'Mã liên kết đã hết hạn. Đóng cửa sổ này và bấm "Liên kết Telegram" lần nữa.',
+    'dashboard/settings:tabs.notifications.telegram.status.connect': 'Liên kết Telegram', 'dashboard/settings:tabs.notifications.telegram.status.disconnect': 'Hủy liên kết',
+    'dashboard/settings:tabs.notifications.telegram.disconnect.confirm.button': 'Hủy liên kết', 'dashboard/settings:tabs.notifications.telegram.disconnect.confirm.title': 'Hủy liên kết Telegram?',
+    'dashboard/settings:tabs.notifications.telegram.toast.disconnected': 'Đã hủy liên kết Telegram',
+    'dashboard/settings:tg.benefits': 'Lợi ích khi liên kết:', 'dashboard/settings:tg.b1': 'Báo hoàn phí và rút tiền tức thì',
+    'dashboard/settings:tg.b2': 'Báo duyệt tài khoản sàn và phản hồi hỗ trợ', 'dashboard/settings:tg.b3': 'Xem số dư, hoàn phí, giới thiệu bằng /balance, /rebates, /ref',
+    'dashboard/settings:tg.not_configured': 'Bot Telegram BackComTrader đang được thiết lập. Vui lòng quay lại sau.',
+    'dashboard/settings:tg.prefs': 'Thông báo qua Telegram', 'dashboard/settings:tg.saved': 'Đã lưu',
+    'dashboard/settings:tg.blocked': 'Telegram báo bot đang bị chặn. Mở bot và bấm Start (hoặc /start) để nhận thông báo lại.',
+    'dashboard/settings:tg.open_bot': 'Mở bot', 'dashboard/settings:tg.cat.rebate': 'Hoàn phí được cộng',
+    'dashboard/settings:tg.cat.withdraw': 'Trạng thái rút tiền', 'dashboard/settings:tg.cat.account': 'Duyệt tài khoản sàn và ví',
+    'dashboard/settings:tg.cat.ticket': 'Phản hồi hỗ trợ', 'dashboard/settings:tg.cat.reward': 'Đổi thưởng', 'dashboard/settings:tg.cat.announcement': 'Tin tức và thông báo chung',
+    'app:ns_telegram_d': 'Nhận báo hoàn phí và rút tiền tức thì qua Telegram.',
+  },
+};
+for (const l of LANGS) Object.assign(EXTRA[l], TG[l]);
+
 function lookup(lang, key) {
   if (EXTRA[lang] && key in EXTRA[lang]) return EXTRA[lang][key];
   const i = key.indexOf(':');

@@ -136,7 +136,16 @@ export function buildConfig(vars = {}) {
     walletReviewers: list(vars.WALLET_REVIEWERS),
     adminRequire2fa: vars.ADMIN_REQUIRE_2FA === 'true',
     uploadDir: vars.UPLOAD_DIR || '',
-    telegram: { botToken: vars.TELEGRAM_BOT_TOKEN || '', adminChatId: vars.TELEGRAM_ADMIN_CHAT_ID || '' },
+    // Telegram bot (server/lib/telegram.mjs, telegram-bot.mjs). mode: webhook (production) | polling (dev fallback,
+    // TELEGRAM_MODE=polling: getUpdates long-polling, no public URL needed) | off.
+    telegram: {
+      botToken: String(vars.TELEGRAM_BOT_TOKEN || '').trim(),
+      botUsername: String(vars.TELEGRAM_BOT_USERNAME || '').trim().replace(/^@/, ''),
+      adminChatId: vars.TELEGRAM_ADMIN_CHAT_ID || '',
+      webhookSecret: String(vars.TELEGRAM_WEBHOOK_SECRET || '').trim(),
+      mode: ['webhook', 'polling', 'off'].includes(vars.TELEGRAM_MODE) ? vars.TELEGRAM_MODE : 'webhook',
+      apiBase: vars.TELEGRAM_API_BASE || 'https://api.telegram.org',
+    },
     turnstile: { siteKey: vars.TURNSTILE_SITE_KEY || '', secret: vars.TURNSTILE_SECRET_KEY || '' },
     fbLeadsToken: vars.FB_LEADS_INGEST_TOKEN || '',
     jobs: vars.JOBS ? vars.JOBS !== 'false' : true,

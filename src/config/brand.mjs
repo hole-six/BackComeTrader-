@@ -39,7 +39,7 @@ export const BRAND = Object.freeze({
     telegramSupport: 'https://t.me/backcomtradervn',
     telegramGlobal: 'https://t.me/backcomtradervn',
     telegramClub: 'https://t.me/backcomtradervn',
-    telegramBot: 'https://t.me/BackcomOfficialBot',
+    telegramBot: null, // our bot's username lives on the server (TELEGRAM_BOT_USERNAME); /app reads bot_url from the API
   }),
   colors: Object.freeze({ gold: '#FFC72C', goldText: '#805B00', ink: '#121110', paper: '#F7F6F2', graphite: '#0B0B0C', tile: '#16161A' }),
   themeColor: Object.freeze({ dark: '#0B0B0C', light: '#F6F5F1' }),

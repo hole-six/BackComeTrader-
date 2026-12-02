@@ -111,10 +111,74 @@ async function loadIntegrations() {
     { key: 'smtp', name: 'Gmail SMTP (App Password)', desc: L('Email xác minh, đặt lại mật khẩu, thông báo.', 'Verification, password reset and notification e-mails.'), configured: d.mail === 'configured', env: [{ name: 'SMTP_USER', set: d.mail === 'configured' }, { name: 'SMTP_APP_PASSWORD', set: d.mail === 'configured' }], doc: ['smtp', 'gmail'] },
   ];
 }
+// ------------------------------------------------------------------------------------------------ Telegram bot panel
+// GET /api/admin/telegram (status), POST .../webhook ("Đặt webhook"), .../test ("Gửi thử"), .../broadcast (composer).
+// Recent chats = the "lấy chat id" helper: whoever messaged the bot (or ran /id in a group) is listed with its id.
+async function tgPanel(ctx, box) {
+  const r = await api.get('/api/admin/telegram'); if (!ctx.alive() || !box) return;
+  if (!r.ok || !r.data) { box.innerHTML = ''; return; }
+  const d = r.data;
+  const yes = (b, okL = L('Đã có', 'Set'), noL = L('Chưa có', 'Missing')) => badge(b ? 'configured' : 'missing', b ? okL : noL, b ? 'success' : 'warn');
+  const wh = d.webhook || {};
+  const whState = !d.token_set ? badge('missing', L('Chưa có token', 'No token'), 'muted') : wh.error ? badge('err', L('Không đọc được', 'Unreadable'), 'danger') : wh.matches ? badge('ok', L('Đã đặt', 'Set'), 'success') : wh.set ? badge('warn', L('Sai địa chỉ', 'Wrong URL'), 'warn') : badge('warn', L('Chưa đặt', 'Not set'), 'warn');
+  const row = (k, v) => `<div class="ad-row nw" style="justify-content:space-between;gap:1rem;padding:.375rem 0;border-bottom:1px solid var(--ad-line)"><span class="ad-sm ad-muted">${k}</span><span class="ad-sm" style="text-align:right">${v}</span></div>`;
+  const chats = (d.recent_chats || []).map((c) => `<li><span class="ad-notif-ic">${icon(c.type === 'private' ? 'user' : 'userGroup', 's4')}</span><div style="flex:1;min-width:0"><p class="ad-sm ad-trunc" style="color:var(--ad-text)">${esc(c.title || c.type)}</p><p class="ad-xs ad-muted"><code>${esc(c.chat_id)}</code> · ${esc(c.type)}${c.linked ? ' · ' + L('đã liên kết khách', 'linked customer') : ''}${c.is_admin_chat ? ' · ' + L('nhận cảnh báo admin', 'admin alerts') : ''}${c.blocked ? ' · ' + L('đã chặn bot', 'blocked the bot') : ''}</p></div>${copyBtn(c.chat_id)}<span class="ad-xs ad-dim ad-nowrap">${rel(c.last_seen_at)}</span></li>`).join('');
+  box.innerHTML = `<div class="ad-grid ad-g-2-1" style="align-items:start">${card({
+    title: `${icon('send')} Telegram Bot`, sub: L('Liên kết tài khoản khách, thông báo hoàn phí/rút tiền, cảnh báo admin. Token chỉ nằm trong /etc/backcomtrader/api.env.', 'Customer linking, rebate/withdrawal notifications, admin alerts. The token lives only in /etc/backcomtrader/api.env.'),
+    actions: `<button type="button" class="ad-btn-2 is-sm" data-tg-webhook${d.token_set ? '' : ' disabled'}>${icon('refresh')}${L('Đặt webhook', 'Set webhook')}</button><button type="button" class="ad-btn is-sm" data-tg-test${d.token_set && d.admin_chat_set ? '' : ' disabled'}>${icon('send')}${L('Gửi thử', 'Send test')}</button>`,
+    body: row(L('Token bot (TELEGRAM_BOT_TOKEN)', 'Bot token (TELEGRAM_BOT_TOKEN)'), yes(d.token_set))
+      + row(L('Tên bot', 'Bot username'), d.bot_username ? `<a class="ad-link" href="https://t.me/${esc(d.bot_username)}" target="_blank" rel="noopener">@${esc(d.bot_username)}</a>` : yes(false))
+      + row('Webhook', `${whState}${wh.pending_update_count ? ` <span class="ad-xs ad-muted">${fmt.num(wh.pending_update_count)} ${L('chờ', 'pending')}</span>` : ''}${wh.last_error_message ? `<br><span class="ad-xs ad-err">${esc(wh.last_error_message)}</span>` : ''}${wh.error ? `<br><span class="ad-xs ad-err">${esc(wh.error)}</span>` : ''}`)
+      + row(L('Cập nhật cuối từ Telegram', 'Last update from Telegram'), d.last_update_at ? `<span title="${dateTime(d.last_update_at)}">${rel(d.last_update_at)}</span>` : '<span class="ad-muted">—</span>')
+      + row(L('Chat nhận cảnh báo admin', 'Admin alert chats'), d.admin_chat_set ? fmt.num(d.admin_chats) : yes(false))
+      + row(L('Khách đã liên kết', 'Linked customers'), fmt.num(d.linked_users))
+      + (d.token_set ? '' : `<div class="ad-note" style="margin-top:.75rem">${icon('info')}<p class="ad-xs">${L('Tạo bot với @BotFather rồi chạy trên VPS: sudo /opt/node24/bin/node /var/www/backcomtrader/api/telegram-setup.mjs (xem Hướng Dẫn Lấy Khoá, mục Telegram).', 'Create the bot with @BotFather, then run on the VPS: sudo /opt/node24/bin/node /var/www/backcomtrader/api/telegram-setup.mjs (see the Key setup guide, Telegram).')}</p></div>`),
+  })}${card({
+    title: L('Lấy chat id', 'Find a chat id'), sub: L('Nhắn một tin cho bot (hoặc gõ /id trong nhóm có bot), bấm Kiểm tra lại, rồi chép id vào TELEGRAM_ADMIN_CHAT_ID.', 'Send the bot a message (or /id in a group with the bot), click Re-check, then copy the id into TELEGRAM_ADMIN_CHAT_ID.'),
+    body: chats ? `<ul class="ad-list">${chats}</ul>` : empty(L('Chưa có chat nào nhắn bot.', 'No chat has messaged the bot yet.'), 'send'),
+  })}</div>${d.token_set ? card({
+    title: L('Gửi thông báo qua Telegram', 'Telegram broadcast'), sub: L('Gửi tới khách đã liên kết Telegram và đang bật "Tin tức và thông báo chung". Không gửi tới khách đã tắt.', 'Goes to customers who linked Telegram and keep "News and announcements" on. Customers who opted out are skipped.'), attrs: 'style="margin-top:1rem"',
+    body: `<div class="ad-fgrid"><div class="ad-field" style="grid-column:1/-1"><label class="ad-label" for="tg-bc">${L('Nội dung', 'Message')}<span class="req">*</span></label><textarea id="tg-bc" class="ad-textarea" rows="4" maxlength="3500" data-tg-text></textarea></div><div class="ad-field"><label class="ad-label" for="tg-bl">${L('Ngôn ngữ', 'Language')}</label><select id="tg-bl" class="ad-select" data-tg-loc><option value="">${L('Mọi khách', 'Everyone')}</option><option value="vi">Tiếng Việt</option><option value="en">English</option></select></div></div><div class="ad-factions"><button type="button" class="ad-btn" data-tg-send>${icon('send')}${L('Gửi', 'Send')}</button></div>`,
+  }) : ''}`;
+}
+async function tgAction(ctx, el, e) {
+  const box = $('[data-tg]', el);
+  if (e.target.closest('[data-tg-webhook]')) {
+    const b = e.target.closest('[data-tg-webhook]'); b.disabled = true;
+    const r = await api.post('/api/admin/telegram/webhook', {}); b.disabled = false;
+    if (!r.ok) return toastErr(r);
+    toast(L('Đã đặt webhook và menu lệnh (VI/EN)', 'Webhook and command menu (VI/EN) set')); tgPanel(ctx, box);
+    return true;
+  }
+  if (e.target.closest('[data-tg-test]')) {
+    const b = e.target.closest('[data-tg-test]'); b.disabled = true;
+    const r = await api.post('/api/admin/telegram/test', {}); b.disabled = false;
+    if (!r.ok) return toastErr(r);
+    const res = (r.data && r.data.results) || [];
+    toast(L(`Đã gửi tới ${res.filter((x) => x.ok).length}/${res.length} chat`, `Sent to ${res.filter((x) => x.ok).length}/${res.length} chats`));
+    return true;
+  }
+  if (e.target.closest('[data-tg-send]')) {
+    const text = ($('[data-tg-text]', box).value || '').trim(); const locale = $('[data-tg-loc]', box).value || undefined;
+    if (!text) return toast(L('Nhập nội dung', 'Enter a message'), 'err');
+    const dr = await api.post('/api/admin/telegram/broadcast', { text, locale, dry_run: true });
+    if (!dr.ok) return toastErr(dr);
+    const n = dr.data ? dr.data.recipients : 0;
+    if (!n) return toast(L('Chưa có khách nào nhận được (chưa liên kết hoặc đã tắt).', 'Nobody to send to (not linked or opted out).'), 'err');
+    const okk = await confirm({ title: L(`Gửi tới ${n} khách qua Telegram?`, `Send to ${n} customers on Telegram?`), desc: L('Tin đi ngay, không thu hồi được. Khách cũng thấy trong chuông thông báo của App.', 'Messages go out at once and cannot be recalled. Customers also see it in the App bell.'), confirmLabel: L('Gửi', 'Send'), ic: 'send' });
+    if (!okk) return true;
+    const r = await api.post('/api/admin/telegram/broadcast', { text, locale });
+    if (!r.ok) return toastErr(r);
+    toast(L(`Đã xếp hàng ${r.data && r.data.queued} tin`, `${r.data && r.data.queued} messages queued`)); $('[data-tg-text]', box).value = '';
+    return true;
+  }
+  return false;
+}
 export async function integrations(ctx) {
   const { el } = ctx;
-  el.innerHTML = `${pageHeader({ title: L('Tích Hợp & Khoá', 'Integrations & Keys'), desc: L('Trạng thái từng tích hợp và khoá trong /etc/backcomtrader/api.env. Khoá bí mật không bao giờ hiện ở đây — chỉ biết đã có hay còn thiếu. Bấm "Cách lấy" để xem hướng dẫn từng bước.', 'The status of each integration and key in /etc/backcomtrader/api.env. Secrets are never shown here — only whether they are set. Click "How to get it" for step-by-step instructions.'), actions: `<a class="ad-btn-2 is-sm" href="${adminHref('/admin/integrations/keys')}" data-nav>${icon('doc')}${L('Hướng Dẫn Lấy Khoá', 'Key setup guide')}</a><button type="button" class="ad-btn-2 is-sm" data-refresh>${icon('refresh')}${L('Kiểm tra lại', 'Re-check')}</button>` })}<div data-b>${loading(6)}</div>`;
+  el.innerHTML = `${pageHeader({ title: L('Tích Hợp & Khoá', 'Integrations & Keys'), desc: L('Trạng thái từng tích hợp và khoá trong /etc/backcomtrader/api.env. Khoá bí mật không bao giờ hiện ở đây — chỉ biết đã có hay còn thiếu. Bấm "Cách lấy" để xem hướng dẫn từng bước.', 'The status of each integration and key in /etc/backcomtrader/api.env. Secrets are never shown here — only whether they are set. Click "How to get it" for step-by-step instructions.'), actions: `<a class="ad-btn-2 is-sm" href="${adminHref('/admin/integrations/keys')}" data-nav>${icon('doc')}${L('Hướng Dẫn Lấy Khoá', 'Key setup guide')}</a><button type="button" class="ad-btn-2 is-sm" data-refresh>${icon('refresh')}${L('Kiểm tra lại', 'Re-check')}</button>` })}<div data-tg style="margin-bottom:1rem"></div><div data-b>${loading(6)}</div>`;
   const draw = async () => {
+    tgPanel(ctx, $('[data-tg]', el));
     const rows = await loadIntegrations(); if (!ctx.alive()) return;
     const b = $('[data-b]', el);
     if (!rows) { b.innerHTML = `<div class="ad-card">${errorBox(L('Không đọc được trạng thái tích hợp.', 'Could not read the integration status.'))}</div>`; return; }
@@ -123,7 +187,7 @@ export async function integrations(ctx) {
     <div class="ad-grid ad-g3">${rows.map((x) => `<article class="ad-card ad-integ ad-spot ${x.configured ? 'ok' : 'miss'}"><div class="ad-integ-h"><span class="ad-integ-ic">${icon(IC[x.key] || 'key')}</span><div style="min-width:0;flex:1"><h3 class="ad-b ad-trunc" style="color:var(--ad-text)">${esc(x.name)}</h3>${x.configured ? badge('configured', L('Đã cấu hình', 'Configured')) : badge('missing', L('Còn thiếu', 'Missing'))}</div></div><p class="ad-sm ad-muted">${esc(x.desc || '')}</p><div>${(x.env || []).map((e) => `<div class="ad-env ${e.set ? 'ok' : 'miss'}">${icon(e.set ? 'checkCircle' : 'xCircle')}<span>${esc(e.name)}</span></div>`).join('')}</div>${x.used_by && x.used_by.length ? `<p class="ad-xs ad-dim">${L('Dùng cho', 'Used by')}: ${x.used_by.map(esc).join(', ')}</p>` : ''}<a class="ad-btn-2 is-sm" style="align-self:flex-start;margin-top:auto" href="${adminHref('/admin/integrations/keys?k=' + encodeURIComponent(x.key))}" data-nav>${icon('doc')}${x.configured ? L('Xem hướng dẫn', 'View guide') : L('Cách lấy', 'How to get it')}</a></article>`).join('')}</div>
     <div class="ad-note gold">${icon('lock')}<p class="ad-sm">${L('Đổi khoá: SSH vào VPS, sửa /etc/backcomtrader/api.env (hoặc chạy node server/setup.mjs) rồi systemctl restart backcomtrader-api. API chạy bằng Node 24 riêng tại /opt/node24/bin/node.', 'To change a key: SSH to the VPS, edit /etc/backcomtrader/api.env (or run node server/setup.mjs), then systemctl restart backcomtrader-api. The API runs on its own Node 24 at /opt/node24/bin/node.')}</p></div></div>`;
   };
-  el.addEventListener('click', (e) => { if (e.target.closest('[data-refresh]')) draw(); });
+  el.addEventListener('click', (e) => { if (e.target.closest('[data-refresh]')) draw(); else tgAction(ctx, el, e); });
   draw();
 }
 export async function keysDoc(ctx) {

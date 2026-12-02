@@ -32,12 +32,14 @@ The spec is in `docs/DECISIONS.md` ("Backend v1" and "Admin panel"). The HTTP co
 - **Seed:** on first start, the exchange catalogue (19 exchanges and brokers, their partner codes and rebate rules) is
   loaded from `server/db/seed/exchanges.json`. That file is generated from the site's `src/data/brokers.json` with
   `node server/db/seed/build.mjs`. The seed runs only while the `exchanges` table is empty, so admin edits stick.
-- **It degrades cleanly.** With no Google, SMTP or partner keys, the server still starts and serves everything that
-  does not need them:
+- **It degrades cleanly.** With no Google, SMTP, Telegram or partner keys, the server still starts and serves everything
+  that does not need them:
   - Google routes answer `503 google_not_configured`.
   - Anything that must send a code or mail (register, forgot, withdraw OTP, root money codes, broadcast) answers
     `503 mail_not_configured`.
   - Partner-API features answer `422 integration_not_configured`, and imports fall back to CSV.
+  - Telegram linking answers `503 telegram_not_configured`; `/api/health` reports `telegram: "not_configured"`; the
+    webhook answers 401.
 
 ## Folder map
 
@@ -58,7 +60,9 @@ The spec is in `docs/DECISIONS.md` ("Backend v1" and "Admin panel"). The HTTP co
 | `server/lib/settings.mjs` | Key/value settings with defaults (withdraw limits, networks, audit, rewards…), 30 s cache. |
 | `server/lib/tabular.mjs` | CSV reader, XLSX reader (ZIP + SpreadsheetML) and writer. |
 | `server/lib/multipart.mjs`, `storage.mjs` | Upload parsing; files on disk with magic-byte type checks. |
-| `server/lib/notify.mjs`, `telegram.mjs` | In-app notifications + e-mail; Telegram admin alerts; Cloudflare Turnstile check. |
+| `server/lib/notify.mjs`, `telegram.mjs` | In-app notifications + e-mail + Telegram mirror; Bot API client (paced sends, admin alerts); Cloudflare Turnstile check. |
+| `server/lib/telegram-bot.mjs`, `server/routes/telegram.mjs` | The Telegram bot: link tokens, `/start <token>`, commands, menu, rate limit, notifications, admin alerts, webhook + long polling; user and admin endpoints. |
+| `server/telegram-setup.mjs` | Owner CLI: bot token (hidden), getMe, webhook secret, admin chat id, setWebhook + setMyCommands. |
 | `server/lib/api.mjs`, `shapes.mjs` | Route helpers (guards, pagination, validation) and the shared JSON shapes. |
 | `server/lib/{config,crypto,http,sessions,users,google,ratelimit}.mjs` | Backend v1 (config, crypto, HTTP, sessions, users, Google, limiter). |
 | `server/services/money.mjs` | Credits, admin debits and the withdrawal state machine. |
@@ -104,7 +108,7 @@ Read from `/etc/backcomtrader/api.env` (server) or `server/.env` (dev). Real env
 | `WALLET_REVIEWERS` | empty (any admin) | Who may decide on-chain wallet reviews |
 | `ADMIN_REQUIRE_2FA` | `false` | `true` makes TOTP mandatory for staff, editor and admin accounts |
 | `UPLOAD_DIR` | `<db dir>/uploads` | Where uploads (images, proofs, review videos) are stored |
-| `TELEGRAM_BOT_TOKEN`, `TELEGRAM_ADMIN_CHAT_ID` | empty | Admin alerts (new withdrawals, links, tickets, imports); checks for `is_check` events |
+| `TELEGRAM_BOT_TOKEN`, `TELEGRAM_BOT_USERNAME`, `TELEGRAM_WEBHOOK_SECRET`, `TELEGRAM_ADMIN_CHAT_ID` | empty | The Telegram bot (below): user linking, commands, notifications; admin alerts to one or more chat ids; checks for `is_check` events. Written by `server/telegram-setup.mjs`. `TELEGRAM_MODE=polling` for local dev. |
 | `TURNSTILE_SITE_KEY`, `TURNSTILE_SECRET_KEY` | empty | When the secret is set, withdrawal requests need a Turnstile token |
 | `FB_LEADS_INGEST_TOKEN` | empty | Bearer token for `POST /api/integrations/fb-leads` (Chrome extension) |
 | `JOBS` | `true` | `false` disables the scheduler |
@@ -247,6 +251,26 @@ manual `POST /api/admin/affiliate-data/sync/{exchangeId}` before trusting the Mo
    `rebate_rules` per exchange when the real commission share differs.
 4. **Credit:** each account and period posts once (`aff:` idempotency key), updates the link's totals, and sends the
    `rebate-credited` e-mail and a notification.
+
+## Telegram bot
+
+Spec and source behaviour: docs/research/rea/telegram-bot/LEDGER.md. Owner steps: docs/KEYS.md §4.
+
+- **Linking:** `POST /api/auth/create-telegram-link-token` stores sha256 of a 32-char one-time token (10 min; a new one
+  cancels the older) and returns `t.me/<bot>?start=<token>`. The bot's `/start <token>` links that private chat:
+  `users.telegram_id/telegram_username/telegram_linked_at` + `telegram_chats.user_id`. One Telegram account belongs to one
+  user (linking elsewhere moves it). Unlink: `POST /api/auth/unlink-telegram {password}` or the bot's `/unlink`.
+- **Commands:** /start /help /balance /rebates /accounts /withdraw /ref /support /lang /unlink (+ /id). VI by default, EN
+  by the user's locale or /lang. Inline menu. 20 actions per chat per minute. Groups: only /id, /help, /start.
+  Read-only: no money moves from Telegram.
+- **Notifications:** `Notifier.user()` mirrors every in-app notification to the linked chat when its category is on
+  (`users.telegram_prefs`: rebate, withdraw, account, ticket, reward, announcement). A 403 from Telegram marks the chat
+  blocked until the user talks to the bot again.
+- **Admin alerts:** `Notifier.admin()` → every `TELEGRAM_ADMIN_CHAT_ID`: consult leads, withdrawals, UID/forex links,
+  tickets, wallet reviews, affiliate imports, crypto batches, failed jobs, permanently failed mail (10/hour).
+- **Transport:** webhook `POST /api/telegram/webhook/<sha256(secret) prefix>` with the `X-Telegram-Bot-Api-Secret-Token`
+  check (401 otherwise, Origin check exempt), or long polling with `TELEGRAM_MODE=polling`. Sends are paced (~25/s)
+  with one retry on 429. Tables: `telegram_chats`, `telegram_link_tokens`, `telegram_meta` (migration 0005).
 
 ## Security summary
 

@@ -7,7 +7,7 @@
 import { appPage, both, appBrand, PARTNERS } from './_shell.mjs';
 import { T, esc, icon, readJSON, muse, KIT_CSS, KIT_JS, link } from './tools-kit.mjs';
 import { isSupported, kindSupported } from '../../config/brokers.mjs';
-import { SECTIONS, FOLDERS, CRYPTO_RE } from './_docs-v2.mjs';
+import { SECTIONS, FOLDERS, CRYPTO_RE, TELEGRAM_DOC } from './_docs-v2.mjs';
 
 const SRC = { en: readJSON('docs/research/rea/app/i18n-en.json')['dashboard/docs'], vi: readJSON('docs/research/rea/app/i18n-vi.json')['dashboard/docs'] };
 // App v2 (docs/DECISIONS.md "Supported brokers"): while no crypto venue is supported, Quick Start / How Rebates Work /
@@ -31,6 +31,11 @@ if (!kindSupported('crypto')) {
     });
     D0.folders = (D0.folders || []).map((f) => (FOLDERS[l][f.id] ? { ...f, desc: FOLDERS[l][f.id] } : f));
   }
+}
+// Telegram: the article for our bot (server/lib/telegram-bot.mjs) in every mode; the captured one describes the old site's bot.
+for (const l of ['en', 'vi']) {
+  const D0 = SRC[l]; if (!D0) continue;
+  D0.sections = (Array.isArray(D0.sections) ? D0.sections : Object.values(D0.sections || {})).map((s) => (s.id === 'telegram' ? TELEGRAM_DOC[l] : s));
 }
 const BROKERS = readJSON('src/data/brokers.json').brokers;
 const FOLDER_IC = { start: 'bolt', rebates: 'arrows', exchanges: 'layers', wallet: 'wallet', account: 'shield', rewards: 'gift', help: 'support' };
