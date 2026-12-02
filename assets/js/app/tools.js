@@ -209,7 +209,7 @@ async function fillLive(el, kind) {
     } else if (kind === 'rates' || kind === 'guides') {
       const r = await fetch(`${appHref('/docs')}/guides.json`, { credentials: 'same-origin' });
       const g = r.ok ? await r.json() : [];
-      if (kind === 'rates') body.innerHTML = ['crypto', 'forex'].map((k) => `<p class="dc-live-sub">${h(L(k === 'crypto' ? 'crypto_group' : 'forex_group'))}</p>${table([L('exchange'), L('total')], g.filter((x) => x.kind === k).map((x) => [`<a href="${h(x.href)}">${h(x.name)}</a>`, h(x.rate)]))}`).join('');
+      if (kind === 'rates') body.innerHTML = ['crypto', 'forex'].filter((k) => g.some((x) => x.kind === k)).map((k) => `<p class="dc-live-sub">${h(L(k === 'crypto' ? 'crypto_group' : 'forex_group'))}</p>${table([L('exchange'), L('total')], g.filter((x) => x.kind === k).map((x) => [`<a href="${h(x.href)}">${h(x.name)}</a>`, h(x.rate)]))}`).join('');
       else body.innerHTML = `<div class="dc-gcards is-sm">${g.map((x) => `<a class="ap-card dc-gcard" href="${h(x.href)}"><img src="${h(x.logo)}" alt="" width="28" height="28" loading="lazy"><span class="dc-gname">${h(x.name)}</span><span class="dc-grate">${h(x.rate)}</span></a>`).join('')}</div>`;
     } else body.innerHTML = '';
   } catch (e) { body.innerHTML = ''; }
@@ -253,7 +253,7 @@ function initInstall(root) {
       });
     } else if (dev.inApp) {
       status.innerHTML = `<p class="in-txt">${h(N('inapp_warn'))}</p><button type="button" class="ap-btn-ghost" data-in-copy>${ICON.copy}${h(N('copy_link'))}</button>`;
-      $('[data-in-copy]', status).addEventListener('click', async (e) => { if (await copy(location.href)) { e.currentTarget.lastChild.textContent = N('copied'); setTimeout(() => render(), 2000); } });
+      $('[data-in-copy]', status).addEventListener('click', async (e) => { const b = e.currentTarget; if (await copy(location.href)) { b.lastChild.textContent = N('copied'); setTimeout(() => render(), 2000); } });
     } else if (dev.ios) {
       status.innerHTML = `<p class="in-txt">${h(N('ios_status'))}</p><button type="button" class="ap-btn" data-in-how>${h(N('how_to'))}</button>`;
       $('[data-in-how]', status).addEventListener('click', () => { const c = cards.ios; if (c) c.scrollIntoView({ behavior: 'smooth', block: 'start' }); });

@@ -49,11 +49,13 @@ const TICKER = {
 
 export function registerPublicRoutes(route, app) {
   const { db } = app;
+  // Only offered venues (server/lib/supported.mjs: Exness, XM, Vantage) that are also active ever leave this API.
+  const OFFERED = `status = 'active' AND ${app.venues.sql('slug')}`;
   const exById = (id) => db.prepare('SELECT * FROM exchanges WHERE id = ?').get(id);
 
   const listExchanges = (ctx, extra = '') => {
     const q = ctx.url.searchParams;
-    const where = [`status = 'active'`];
+    const where = [OFFERED];
     const args = [];
     if (q.get('broker_type') === 'crypto' || q.get('broker_type') === 'forex') { where.push('broker_type = ?'); args.push(q.get('broker_type')); }
     if (extra) where.push(extra);
@@ -65,16 +67,16 @@ export function registerPublicRoutes(route, app) {
   route('GET', '/api/exchanges', (ctx) => listExchanges(ctx));
   route('GET', '/api/exchanges/available', (ctx) => listExchanges(ctx, 'allow_connect = 1'));
   route('GET', '/api/exchanges/count', (ctx) => ok(ctx.res, db.prepare(`SELECT COUNT(*) AS total, SUM(broker_type = 'crypto') AS crypto, SUM(broker_type = 'forex') AS forex
-    FROM exchanges WHERE status = 'active'`).get()));
+    FROM exchanges WHERE ${OFFERED}`).get()));
   route('GET', '/api/exchanges/:id', (ctx) => {
     const k = ctx.params.id;
-    const e = db.prepare(`SELECT * FROM exchanges WHERE (id = ? OR slug = ?) AND status = 'active'`).get(Number(k) || -1, k);
+    const e = db.prepare(`SELECT * FROM exchanges WHERE (id = ? OR slug = ?) AND ${OFFERED}`).get(Number(k) || -1, k);
     if (!e) return fail(ctx.res, 404, 'not_found');
     ok(ctx.res, exchangeShape(e));
   });
 
   route('GET', '/api/public/exchange-guides', (ctx) => {
-    const rows = db.prepare(`SELECT * FROM exchanges WHERE status = 'active' ORDER BY order_id`).all();
+    const rows = db.prepare(`SELECT * FROM exchanges WHERE ${OFFERED} ORDER BY order_id`).all();
     ok(ctx.res, rows.map((e) => ({ slug: e.slug, name: e.name, kind: e.broker_type, logo: e.logo, tutorial_url: e.tutorial_url, uuid_guide_url: e.uuid_guide_url, ref_code: e.ref_code, signup: e.auto_link })));
   });
 
@@ -82,7 +84,14 @@ export function registerPublicRoutes(route, app) {
     const ex = int(ctx.url.searchParams.get('exchange_id'));
     const rows = ex ? db.prepare('SELECT * FROM campaigns WHERE exchange_id = ? ORDER BY created_at DESC LIMIT 100').all(ex)
       : db.prepare('SELECT * FROM campaigns ORDER BY created_at DESC LIMIT 100').all();
-    ok(ctx.res, { campaigns: rows.map((c) => campaignShape(c, c.exchange_id ? exById(c.exchange_id) : null)) });
+    // campaigns of a hidden venue are not offered either (BackComTrader's own campaigns have no exchange)
+    const out = [];
+    for (const c of rows) {
+      const e = c.exchange_id ? exById(c.exchange_id) : null;
+      if (c.exchange_id && !app.venues.offered(e)) continue;
+      out.push(campaignShape(c, e));
+    }
+    ok(ctx.res, { campaigns: out });
   });
 
   route('GET', '/api/countries', (ctx) => ok(ctx.res, countries()));

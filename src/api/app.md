@@ -111,3 +111,20 @@ pending. Tier: missing/`Basic` → Silver, `Pro`, `Elite` shown upper-cased (Pla
 Gold 3 % at 1M, Silver 0 %).
 
 <!-- Builders 2 and 3: append your sections below this line (one "## <Area> (builder N)" heading each). -->
+
+## App v2 changes (2026-12-02): supported brokers only
+
+No endpoint, request or response shape changed. What the front-end reads differs while `src/config/brokers.mjs` supports
+no crypto venue (docs/DECISIONS.md "Supported brokers": Exness, XM, Vantage):
+
+- `/app/dashboard` no longer calls `GET /api/user/user-exchanges` (crypto list). Balance, KPIs and activity still come
+  from `GET /api/user/transactions/summary` + `GET /api/user/dashboard/stats`; the broker cards and "Next steps" use
+  `GET /api/user/user-forex-exchanges` (matched to `exchange.slug` or `exchange.name`) and the profile
+  (`email_verified_at`, `telegram_id`, `two_factor_enabled`). The "Crypto Volume" KPI is replaced by "Lots Traded"
+  (Σ `trading_lots`); `stats.total_volume` is no longer shown.
+- `/app/rebates/connect` lists only venues in `window.BC_SUPPORTED` from `GET /api/exchanges`; `?type=crypto` falls back
+  to `forex`. Partner links and codes shown are the owner's (`#ap-boot` → `partners`: Exness `bc1000` +
+  `https://one.toexness.com/a/bc1000`; XM and Vantage pending owner, see docs/PARTNER-CODES.md).
+- `/app/rebates/withdraw` and Settings → Withdrawal wallets offer exchange-UID networks (`*_internal_transfer`) only while
+  their exchange is supported, so today only the on-chain USDT networks (`tron`, `bsc`) are offered.
+- `/app/rebates/crypto` and `/app/rebates/crypto/detail` are static redirects to `/app/rebates/forex`.

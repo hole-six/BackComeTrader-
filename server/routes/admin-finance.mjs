@@ -14,6 +14,7 @@ import {
 } from '../lib/api.mjs';
 import { txShape, userExchangeShape, forexShape, TX_JOIN, UE_JOIN, FX_JOIN } from '../lib/shapes.mjs';
 import { maskEmail } from './user.mjs';
+import { effectiveNetworks } from '../lib/settings.mjs';
 
 export const LINK_TRANSITIONS = { pending: ['approved', 'rejected'], approved: ['inactive', 'rejected'], inactive: ['approved'], rejected: ['approved'] };
 const SEVERITY = { high: 30, medium: 12, low: 4 };
@@ -342,7 +343,7 @@ export function registerAdminFinanceRoutes(route, app) {
       note: ex.length ? null : 'Set treasury balances with PUT /api/admin/settings {key:"treasury.balances", value:{exchanges:[{exchange, balance}], updated_at}}',
     });
   });
-  route('GET', '/api/admin/networks', (ctx) => { requireAdmin(app, ctx, 'transactions.read'); ok(ctx.res, settings.get('withdraw.networks')); });
+  route('GET', '/api/admin/networks', (ctx) => { requireAdmin(app, ctx, 'transactions.read'); ok(ctx.res, effectiveNetworks(settings, app.venues)); });
 
   // ============================================================================================== UID links (crypto)
   route('GET', '/api/admin/user-exchanges', (ctx) => {
@@ -378,6 +379,7 @@ export function registerAdminFinanceRoutes(route, app) {
     if (!['approved', 'rejected', 'inactive'].includes(b.status)) throw new HttpError(422, 'validation_failed', { errors: { status: ['invalid'] } });
     if (b.status === 'rejected' && (!reason || reason.length > 1000)) throw new HttpError(422, 'validation_failed', { errors: { reject_reason: ['required'] } });
     if (!(LINK_TRANSITIONS[r.status] || []).includes(b.status)) throw new HttpError(409, 'invalid_transition', { data: { from: r.status, to: b.status } });
+    if (b.status === 'approved' && !app.venues.has({ slug: r.ex_slug })) throw new HttpError(409, 'venue_hidden', { errors: { exchange_id: ['venue_hidden'] } });
     if (b.status === 'approved' && P(`SELECT 1 FROM user_exchanges WHERE exchange_id = ? AND uid = ? AND status = 'approved' AND id <> ?`).get(r.exchange_id, r.uid, r.id)) {
       throw new HttpError(409, 'uid_taken');
     }
@@ -458,8 +460,20 @@ export function registerAdminFinanceRoutes(route, app) {
     if (!['approved', 'rejected', 'inactive'].includes(b.status)) throw new HttpError(422, 'validation_failed', { errors: { status: ['invalid'] } });
     if (b.status === 'rejected' && (!reason || reason.length > 1000)) throw new HttpError(422, 'validation_failed', { errors: { reject_reason: ['required'] } });
     if (!(LINK_TRANSITIONS[r.status] || []).includes(b.status)) throw new HttpError(409, 'invalid_transition', { data: { from: r.status, to: b.status } });
+    if (b.status === 'approved' && !app.venues.has({ slug: r.ex_slug })) throw new HttpError(409, 'venue_hidden', { errors: { exchange_id: ['venue_hidden'] } });
+    // optional on approval: the MT account / client UID the admin found in the broker's partner area (e-mail-identified
+    // links have none yet), so affiliate imports can match it
+    const acct = b.status === 'approved' ? str(b.account_number) : '';
+    if (acct && !/^[A-Za-z0-9_-]{4,32}$/.test(acct)) throw new HttpError(422, 'validation_failed', { errors: { account_number: ['invalid'] } });
+    if (acct && P(`SELECT 1 FROM user_forex_exchanges WHERE exchange_id = ? AND id <> ? AND status IN ('pending','approved') AND (uid = ? OR account_number = ?)`).get(r.exchange_id, id, acct, acct)) {
+      throw new HttpError(409, 'fx_account_taken', { errors: { account_number: ['taken'] } });
+    }
+    if (acct) {
+      const cd = { ...(json(r.connection_data, {}) || {}), account: acct };
+      P('UPDATE user_forex_exchanges SET account_number = ?, connection_data = ? WHERE id = ?').run(acct, JSON.stringify(cd), id);
+    }
     P('UPDATE user_forex_exchanges SET status = ?, reject_reason = ?, decided_by = ?, decided_at = ?, updated_at = ? WHERE id = ?').run(b.status, b.status === 'rejected' ? reason : null, me.id, app.now(), app.now(), id);
-    log(ctx, me, `forex.${b.status}`, 'user_forex_exchange', id, { uid: r.uid, reason: reason || null });
+    log(ctx, me, `forex.${b.status}`, 'user_forex_exchange', id, { uid: r.uid, reason: reason || null, ...(acct ? { account_number: acct } : {}) });
     const u = users.byId(r.user_id);
     if (u && b.status !== 'inactive') {
       notifier.user(u, b.status === 'approved' ? 'forex_approved' : 'forex_rejected', `${r.ex_name} ${r.uid}${b.status === 'rejected' ? ': ' + reason : ''}`, {
@@ -590,6 +604,7 @@ export function registerAdminFinanceRoutes(route, app) {
     const me = requireAdmin(app, ctx, 'payouts.build');
     const ex = P('SELECT * FROM exchanges WHERE id = ?').get(idParam(ctx, 'exchangeId'));
     if (!ex) return fail(ctx.res, 404, 'not_found');
+    if (!app.venues.has(ex)) return fail(ctx.res, 409, 'venue_hidden', { exchange_id: ['venue_hidden'] });
     const a = app.integrations.forExchange(ex.slug);
     if (!a || !a.fetchCommissions) return fail(ctx.res, 422, a ? 'commissions_not_supported' : 'integration_not_configured', null, { href: '/admin/affiliate-import' });
     const b = String(ctx.req.headers['content-type'] || '').startsWith('application/json') ? await body(ctx) : {};

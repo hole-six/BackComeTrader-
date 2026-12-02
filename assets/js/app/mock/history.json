@@ -1,5 +1,5 @@
 {
- "_note": "DEMO DATA ONLY. Made-up wallet ledger (rebates, rewards, one completed and one rejected withdrawal). Shape: GET /api/user/transactions/summary. summary is computed from the rows.",
+ "_note": "DEMO DATA ONLY. Wallet ledger for the 3 supported brokers (Exness, XM, Vantage). Shape: GET /api/user/transactions/summary.",
  "summary": {
   "by_type": [],
   "withdraw": {
@@ -10,7 +10,7 @@
    "current": "512.40",
    "total_earned": 812.4
   },
-  "total_volume": 2450000
+  "total_volume": 0
  },
  "transactions": [
   {
@@ -22,11 +22,13 @@
    "created_at": "@-1d",
    "updated_at": "@-0d",
    "exchange": {
-    "name": "OKX",
-    "logo": "/assets/img/brand/brokers/okx.webp"
+    "name": "Exness",
+    "logo": "/assets/img/brand/brokers/exness.webp",
+    "id": 21,
+    "slug": "exness"
    },
    "user_exchange": {
-    "uuid": "DEMO-OKX-01"
+    "uuid": "DEMO-55501"
    },
    "note": "Rebate @-9d:date ~ @-3d:date",
    "detail": null
@@ -66,14 +68,16 @@
    "created_at": "@-5d",
    "updated_at": "@-4d",
    "exchange": {
-    "name": "Bybit",
-    "logo": "/assets/img/brand/brokers/bybit.webp"
+    "name": "XM",
+    "logo": "/assets/img/brand/brokers/xm.webp",
+    "id": 22,
+    "slug": "xm"
    },
    "user_exchange": {
-    "uuid": "DEMO-BYB-02"
+    "uuid": "DEMO-77310"
    },
    "note": "Rebate @-12d:date ~ @-6d:date",
-   "detail": "{\"reason\":\"Demo: UID was not under the partner link for this period.\"}"
+   "detail": "{\"reason\":\"Demo: the account was not under the partner link for this period.\"}"
   },
   {
    "id": 505,
@@ -84,11 +88,13 @@
    "created_at": "@-8d",
    "updated_at": "@-7d",
    "exchange": {
-    "name": "OKX",
-    "logo": "/assets/img/brand/brokers/okx.webp"
+    "name": "Exness",
+    "logo": "/assets/img/brand/brokers/exness.webp",
+    "id": 21,
+    "slug": "exness"
    },
    "user_exchange": {
-    "uuid": "DEMO-OKX-01"
+    "uuid": "DEMO-55501"
    },
    "note": "Rebate @-16d:date ~ @-10d:date",
    "detail": null
@@ -116,11 +122,13 @@
    "created_at": "@-15d",
    "updated_at": "@-14d",
    "exchange": {
-    "name": "OKX",
-    "logo": "/assets/img/brand/brokers/okx.webp"
+    "name": "Exness",
+    "logo": "/assets/img/brand/brokers/exness.webp",
+    "id": 21,
+    "slug": "exness"
    },
    "user_exchange": {
-    "uuid": "DEMO-OKX-01"
+    "uuid": "DEMO-55501"
    },
    "note": "Rebate @-23d:date ~ @-17d:date",
    "detail": null
@@ -134,11 +142,13 @@
    "created_at": "@-22d",
    "updated_at": "@-21d",
    "exchange": {
-    "name": "Bitget",
-    "logo": "/assets/img/brand/brokers/bitget.webp"
+    "name": "Vantage",
+    "logo": "/assets/img/brand/brokers/vantage.webp",
+    "id": 23,
+    "slug": "vantage"
    },
    "user_exchange": {
-    "uuid": "DEMO-BTG-03"
+    "uuid": "DEMO-90021"
    },
    "note": "Rebate @-30d:date ~ @-24d:date",
    "detail": null
@@ -165,11 +175,13 @@
    "created_at": "@-29d",
    "updated_at": "@-28d",
    "exchange": {
-    "name": "OKX",
-    "logo": "/assets/img/brand/brokers/okx.webp"
+    "name": "Exness",
+    "logo": "/assets/img/brand/brokers/exness.webp",
+    "id": 21,
+    "slug": "exness"
    },
    "user_exchange": {
-    "uuid": "DEMO-OKX-01"
+    "uuid": "DEMO-55501"
    },
    "note": "Rebate @-37d:date ~ @-31d:date",
    "detail": null
@@ -183,11 +195,13 @@
    "created_at": "@-33d",
    "updated_at": "@-32d",
    "exchange": {
-    "name": "Bitget",
-    "logo": "/assets/img/brand/brokers/bitget.webp"
+    "name": "Vantage",
+    "logo": "/assets/img/brand/brokers/vantage.webp",
+    "id": 23,
+    "slug": "vantage"
    },
    "user_exchange": {
-    "uuid": "DEMO-BTG-03"
+    "uuid": "DEMO-90021"
    },
    "note": "Rebate @-44d:date ~ @-38d:date",
    "detail": null
@@ -214,11 +228,13 @@
    "created_at": "@-43d",
    "updated_at": "@-42d",
    "exchange": {
-    "name": "OKX",
-    "logo": "/assets/img/brand/brokers/okx.webp"
+    "name": "Exness",
+    "logo": "/assets/img/brand/brokers/exness.webp",
+    "id": 21,
+    "slug": "exness"
    },
    "user_exchange": {
-    "uuid": "DEMO-OKX-01"
+    "uuid": "DEMO-55501"
    },
    "note": "Rebate @-51d:date ~ @-45d:date",
    "detail": null
@@ -245,11 +261,13 @@
    "created_at": "@-50d",
    "updated_at": "@-49d",
    "exchange": {
-    "name": "OKX",
-    "logo": "/assets/img/brand/brokers/okx.webp"
+    "name": "Exness",
+    "logo": "/assets/img/brand/brokers/exness.webp",
+    "id": 21,
+    "slug": "exness"
    },
    "user_exchange": {
-    "uuid": "DEMO-OKX-01"
+    "uuid": "DEMO-55501"
    },
    "note": "Rebate @-58d:date ~ @-52d:date",
    "detail": null
@@ -263,11 +281,13 @@
    "created_at": "@-57d",
    "updated_at": "@-56d",
    "exchange": {
-    "name": "Bitget",
-    "logo": "/assets/img/brand/brokers/bitget.webp"
+    "name": "Vantage",
+    "logo": "/assets/img/brand/brokers/vantage.webp",
+    "id": 23,
+    "slug": "vantage"
    },
    "user_exchange": {
-    "uuid": "DEMO-BTG-03"
+    "uuid": "DEMO-90021"
    },
    "note": "Rebate @-65d:date ~ @-59d:date",
    "detail": null
@@ -281,11 +301,13 @@
    "created_at": "@-64d",
    "updated_at": "@-63d",
    "exchange": {
-    "name": "OKX",
-    "logo": "/assets/img/brand/brokers/okx.webp"
+    "name": "Exness",
+    "logo": "/assets/img/brand/brokers/exness.webp",
+    "id": 21,
+    "slug": "exness"
    },
    "user_exchange": {
-    "uuid": "DEMO-OKX-01"
+    "uuid": "DEMO-55501"
    },
    "note": "Rebate @-72d:date ~ @-66d:date",
    "detail": null
@@ -312,11 +334,13 @@
    "created_at": "@-71d",
    "updated_at": "@-70d",
    "exchange": {
-    "name": "OKX",
-    "logo": "/assets/img/brand/brokers/okx.webp"
+    "name": "Exness",
+    "logo": "/assets/img/brand/brokers/exness.webp",
+    "id": 21,
+    "slug": "exness"
    },
    "user_exchange": {
-    "uuid": "DEMO-OKX-01"
+    "uuid": "DEMO-55501"
    },
    "note": "Rebate @-79d:date ~ @-73d:date",
    "detail": null
@@ -330,11 +354,13 @@
    "created_at": "@-85d",
    "updated_at": "@-84d",
    "exchange": {
-    "name": "Bitget",
-    "logo": "/assets/img/brand/brokers/bitget.webp"
+    "name": "Vantage",
+    "logo": "/assets/img/brand/brokers/vantage.webp",
+    "id": 23,
+    "slug": "vantage"
    },
    "user_exchange": {
-    "uuid": "DEMO-BTG-03"
+    "uuid": "DEMO-90021"
    },
    "note": "Rebate @-93d:date ~ @-87d:date",
    "detail": null
@@ -348,11 +374,13 @@
    "created_at": "@-78d",
    "updated_at": "@-77d",
    "exchange": {
-    "name": "OKX",
-    "logo": "/assets/img/brand/brokers/okx.webp"
+    "name": "Exness",
+    "logo": "/assets/img/brand/brokers/exness.webp",
+    "id": 21,
+    "slug": "exness"
    },
    "user_exchange": {
-    "uuid": "DEMO-OKX-01"
+    "uuid": "DEMO-55501"
    },
    "note": "Rebate @-86d:date ~ @-80d:date",
    "detail": null

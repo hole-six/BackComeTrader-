@@ -2,7 +2,10 @@
 import { appPage, both } from './_shell.mjs';
 import { T, esc, icon, pageHead, skel, KIT_CSS, KIT_JS, refCodeCard } from './tools-kit.mjs';
 
-const ELIGIBLE = ['OKX', 'Bybit', 'BingX', 'Bitget', 'KuCoin'];
+import { SUPPORTED, VENUES } from '../../config/brokers.mjs';
+
+// Eligible venues = the supported brokers (docs/DECISIONS.md "Supported brokers": Exness, XM, Vantage).
+const ELIGIBLE = SUPPORTED.map((s) => (VENUES[s] ? VENUES[s].name : s));
 
 function body(lang) {
   const t = T(lang);

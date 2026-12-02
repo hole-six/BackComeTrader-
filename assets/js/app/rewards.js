@@ -1,5 +1,5 @@
 /* BackComTrader /app — Reward Hub runtime: Tasks (/rewards/tasks) and Rewards shop (/rewards/shop). OWNER: app builder 2.
- * Exact ports of app.backcom.io pages_dashboard_tasks / pages_dashboard_rewards logic (ledger APP-107…APP-111,
+ * Exact ports of the source app pages_dashboard_tasks / pages_dashboard_rewards logic (ledger APP-107…APP-111,
  * vectors APP-V118…V148, V268, V269). Data only through api.js; demo handlers below are backed by mock/rewards.json
  * and keep demo writes (check-in, claims, redemptions) in demoDb (localStorage, bct_demo_rw_*).
  */
@@ -243,6 +243,8 @@ function renderCheckin(root, cfg, status) {
 
 // exchange display data for volume groups (names as the source, logos from our broker assets)
 const EXN = {
+  // supported brokers first (docs/DECISIONS.md "Supported brokers": Exness, XM, Vantage)
+  exness: ['Exness', '/assets/img/brand/brokers/exness.webp'], xm: ['XM', '/assets/img/brand/brokers/xm.webp'], vantage: ['Vantage', '/assets/img/brand/brokers/vantage.webp'],
   okx: ['OKX', '/assets/img/brokers/wp-content/uploads/2025/06/okx-logo.png'], bybit: ['Bybit', '/assets/img/brokers/wp-content/uploads/2025/07/bybit-logo-white-1-1024x1024.png'],
   binance: ['Binance', '/assets/img/brokers/wp-content/uploads/2025/06/binance-square.png'], bingx: ['BingX', '/assets/img/brokers/wp-content/uploads/2025/09/bingx.png'],
   bitget: ['Bitget', '/assets/img/brokers/wp-content/uploads/2025/09/bitget.png'], mexc: ['MEXC', '/assets/img/brokers/wp-content/uploads/2025/09/mexc-square.png'],
@@ -260,7 +262,7 @@ function renderTasks(root, items, { onClaim }) {
     const pct = target ? Math.min(100, g.current / target * 100) : 100;
     const headR = g.claimable.length > 1
       ? `<button type="button" class="ap-btn is-sm" data-claim-all="${h(g.ex)}">${h(TK('v2.claim_all', { pts: ptsShort(g.pts) }))}</button>`
-      : g.notConnected ? `<a class="ap-btn-ghost is-sm" href="${appHref('/rebates/connect')}?type=crypto">${h(TK('v2.cta_connect'))}</a>` : '';
+      : g.notConnected ? `<a class="ap-btn-ghost is-sm" href="${appHref('/rebates/connect')}?type=forex&amp;exchange=${encodeURIComponent(g.ex)}">${h(TK('v2.cta_connect'))}</a>` : '';
     return `<article class="rw-vcard${g.claimable.length ? ' is-hot' : ''}"><header class="rw-vhead"><span class="ap-logo-tile is-36">${logo ? `<img src="${logo}" alt="" loading="lazy">` : h(name[0])}</span><div class="pk-minw0"><p class="rw-vname">${h(name)}</p><p class="rw-vsub">${g.notConnected ? h(TK('v2.vol_not_connected')) : `${h(TK('v2.vol_current'))} <b>${h(usdShort(1e6 * g.current))}</b>`}</p></div>${headR}</header>
 ${g.next && !g.notConnected ? `<div class="rw-vprog"><div class="rw-vprog-l"><span>${h(TK('v2.vol_next', { target: `$${target}M` }))}</span><span>${h(TK('v2.vol_left', { left: usdShort(1e6 * Math.max(0, target - g.current)) }))}</span></div><div class="pk-bar is-sm"><span style="width:${Math.max(2, pct)}%"></span></div></div>` : ''}
 <ul class="rw-levels">${g.list.map((x) => {

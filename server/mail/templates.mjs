@@ -11,7 +11,10 @@ const C = {
   gold: '#FFC72C', goldEdge: '#8A6A12', onGold: '#121110', up: '#3DDC97', down: '#FF6B6B',
 };
 const FONT = "'Be Vietnam Pro','Segoe UI',Roboto,Helvetica,Arial,sans-serif";
+// BackComTrader contacts (docs/DECISIONS.md "Socials"); the brokers it offers: Exness, XM, Vantage (server/lib/supported.mjs).
 const TELEGRAM = 'https://t.me/backcomtradervn';
+const EMAIL = 'backcomtrader.vn@gmail.com';
+const ZALO = 'https://zalo.me/0826016666';
 
 export const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const safeUrl = (u) => (/^https?:\/\//i.test(String(u || '')) ? String(u) : '');
@@ -48,7 +51,8 @@ const T = {
     support: 'Cần hỗ trợ? Nhắn chúng tôi qua Telegram',
     ignore: 'Nếu bạn không thực hiện yêu cầu này, hãy bỏ qua email.',
     linkHint: 'Nếu nút không hoạt động, sao chép liên kết sau vào trình duyệt:',
-    rights: 'BackComTrader. Hoàn phí giao dịch Forex & Crypto.',
+    rights: 'BackComTrader. Hoàn phí giao dịch Forex: Exness, XM, Vantage.',
+    contact: 'Email',
   },
   en: {
     hello: (n) => (n ? `Hi ${n},` : 'Hi,'),
@@ -56,7 +60,8 @@ const T = {
     support: 'Need help? Message us on Telegram',
     ignore: 'If you did not make this request, you can ignore this email.',
     linkHint: 'If the button does not work, copy this link into your browser:',
-    rights: 'BackComTrader. Forex & crypto trading rebates.',
+    rights: 'BackComTrader. Forex trading rebates: Exness, XM, Vantage.',
+    contact: 'Email',
   },
 };
 
@@ -141,7 +146,7 @@ function layout(m) {
       ${m.note ? `<p style="margin:22px 0 0;padding-top:18px;border-top:1px solid ${C.edge};font-family:${FONT};font-size:13px;line-height:20px;color:${C.ink3};">${esc(m.note)}</p>` : ''}
     </td></tr>
     <tr><td style="padding:22px 8px 0;font-family:${FONT};font-size:12px;line-height:19px;color:${C.ink3};text-align:center;">
-      ${esc(t.support)}: <a href="${TELEGRAM}" style="color:${C.gold};text-decoration:none;">t.me/backcomtradervn</a><br>
+      ${esc(t.support)}: <a href="${TELEGRAM}" style="color:${C.gold};text-decoration:none;">t.me/backcomtradervn</a> · Zalo <a href="${ZALO}" style="color:${C.gold};text-decoration:none;">0826.016.666</a> · ${esc(t.contact)} <a href="mailto:${EMAIL}" style="color:${C.gold};text-decoration:none;">${EMAIL}</a><br>
       ${esc(t.footer)}<br>
       &copy; ${new Date().getFullYear()} ${esc(t.rights)} · <a href="${esc(origin)}" style="color:${C.ink3};">${esc(origin.replace(/^https?:\/\//, ''))}</a>
     </td></tr>
@@ -160,7 +165,7 @@ function layout(m) {
   if (btnUrl) lines.push(`${m.button.label}: ${btnUrl}`, '');
   for (const s of m.after || []) lines.push(s, '');
   if (m.note) lines.push(m.note, '');
-  lines.push('--', `${t.support}: ${TELEGRAM}`, t.footer, origin);
+  lines.push('--', `${t.support}: ${TELEGRAM} · Zalo 0826.016.666 · ${t.contact} ${EMAIL}`, t.footer, origin);
   return { html, text: lines.join('\n') };
 }
 
@@ -189,8 +194,8 @@ const BUILD = {
     title: 'Tài khoản đã sẵn sàng',
     preheader: 'Bắt đầu nhận hoàn phí cho mỗi lệnh giao dịch.',
     paras: [
-      'Chào mừng bạn đến với BackComTrader. Từ giờ bạn có thể liên kết tài khoản sàn, theo dõi khối lượng giao dịch và nhận hoàn phí (backcom) định kỳ.',
-      'Bước tiếp theo: mở bảng điều khiển, chọn sàn bạn đang giao dịch và liên kết UID.',
+      'Chào mừng bạn đến với BackComTrader. Từ giờ bạn có thể liên kết tài khoản Exness, XM, Vantage, theo dõi khối lượng giao dịch và nhận hoàn phí (backcom) định kỳ.',
+      'Bước tiếp theo: mở bảng điều khiển, chọn sàn bạn đang giao dịch (Exness, XM hoặc Vantage) và liên kết tài khoản giao dịch.',
     ],
     button: { label: 'Mở bảng điều khiển', url: d.url },
   } : {
@@ -198,8 +203,8 @@ const BUILD = {
     title: 'Your account is ready',
     preheader: 'Start earning a rebate on every trade.',
     paras: [
-      'Welcome to BackComTrader. You can now link your broker and exchange accounts, track your trading volume and receive regular rebates.',
-      'Next step: open your dashboard, pick the broker or exchange you trade on and link your UID.',
+      'Welcome to BackComTrader. You can now link your Exness, XM and Vantage accounts, track your trading volume and receive regular rebates.',
+      'Next step: open your dashboard, pick the broker you trade on (Exness, XM or Vantage) and link your trading account.',
     ],
     button: { label: 'Open dashboard', url: d.url },
   }),
@@ -256,7 +261,7 @@ const BUILD = {
     preheader: `${fmtMoney(d.amount, d.currency)} was added to your BackComTrader wallet.`,
     highlight: '+' + fmtMoney(d.amount, d.currency),
     paras: ['A new trading rebate was added to your wallet.'],
-    details: [['Broker / exchange', d.broker], ['Period', d.period], ['Volume', d.volume], ['Current balance', d.balance != null ? fmtMoney(d.balance, d.currency) : '']],
+    details: [['Broker', d.broker], ['Period', d.period], ['Volume', d.volume], ['Current balance', d.balance != null ? fmtMoney(d.balance, d.currency) : '']],
     button: { label: 'View wallet', url: d.url },
   }),
 

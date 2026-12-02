@@ -28,17 +28,18 @@ export const CSV_ONLY = {
   tmgm: { name: 'TMGM', kind: 'forex', env: ['TMGM_PARTNER_API_KEY'], note: 'IB portal report export.' },
 };
 
-export function createIntegrations({ env = {}, fetchImpl = globalThis.fetch, now = Date.now } = {}) {
+export function createIntegrations({ env = {}, fetchImpl = globalThis.fetch, now = Date.now, venues: venues0 = null } = {}) {
   const adapters = new Map(ADAPTERS.map((m) => [m.meta.exchange, m.create({ env, fetchImpl, now })]));
   return {
     adapters,
     /** Adapter for an exchange slug (or null). */
     forExchange(slug) {
+      if (venues0 && !venues0.has(slug)) return null; // hidden venue: no partner-API calls
       const a = adapters.get(slug);
       return a && a.configured ? a : null;
     },
-    /** GET /api/admin/integrations payload: which keys are set (never the values). */
-    status(config, mailer) {
+    /** GET /api/admin/integrations payload: which keys are set (never the values). Only offered venues are listed. */
+    status(config, mailer, venues = null) {
       const has = (k) => Boolean(String(env[k] || '').trim());
       const keys = (list) => list.map((k) => ({ key: k, set: has(k) }));
       return {
@@ -58,7 +59,7 @@ export function createIntegrations({ env = {}, fetchImpl = globalThis.fetch, now
             id: slug, exchange: slug, name: p.name, kind: p.kind, mode: 'csv_import', capabilities: ['csv_import'], note: p.note,
             configured: p.env.every(has), keys: keys(p.env),
           })),
-        ],
+        ].filter((x) => !venues || venues.has(x.exchange)),
       };
     },
   };

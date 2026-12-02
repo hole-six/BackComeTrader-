@@ -1,5 +1,5 @@
 /* BackComTrader app — money flows: shared components + Crypto/Forex Rebates and detail pages. OWNER: app builder 3.
-   Rebuild of app.backcom.io's Tailwind classes (pretty/2733, 2840, 5940, pages_dashboard_exchanges*) as semantic m-* classes.
+   Rebuild of the source app's Tailwind classes (pretty/2733, 2840, 5940, pages_dashboard_exchanges*) as semantic m-* classes.
    Colours only from tokens (assets/css/tokens.css); white/x% overlays are expressed as ink mixes so light theme and the
    ?skin=source switch follow automatically. Prefix m- avoids collisions with the shell (ap-*) and other builders. */
 .m-root {

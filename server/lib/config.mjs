@@ -3,6 +3,7 @@
 import { readFileSync, existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join, isAbsolute } from 'node:path';
+import { parseSupported } from './supported.mjs';
 
 export const SERVER_DIR = dirname(dirname(fileURLToPath(import.meta.url)));
 export const SYSTEM_ENV_FILE = '/etc/backcomtrader/api.env';
@@ -138,6 +139,8 @@ export function buildConfig(vars = {}) {
     fbLeadsToken: vars.FB_LEADS_INGEST_TOKEN || '',
     jobs: vars.JOBS ? vars.JOBS !== 'false' : true,
     rateLimitPerMin: Number(vars.API_RATE_LIMIT_PER_MIN || 600),
+    // offered brokers / exchanges (server/lib/supported.mjs; default exness, xm, vantage)
+    supportedVenues: parseSupported(vars.SUPPORTED_VENUES),
     // raw variables, read by server/integrations/* for optional partner-API keys
     env: vars,
   };

@@ -1,5 +1,5 @@
 /* BackComTrader app — public auth pages (login, register, forgot/reset, verify, complete profile, callbacks).
-   OWNER: app builder 1. Geometry from the app.backcom.io auth screens (REA screens/auth-*), gold re-tone. */
+   OWNER: app builder 1. Geometry from the the source app auth screens (REA screens/auth-*), gold re-tone. */
 body.au-page { min-height: 100vh; background: #070708; overflow-x: hidden; }
 html[data-theme=light] body.au-page { background: #F2F1EC; }
 .au-bg { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; background: radial-gradient(120% 70% at 50% -10%, rgb(var(--ap-p-rgb) / .0), transparent); }

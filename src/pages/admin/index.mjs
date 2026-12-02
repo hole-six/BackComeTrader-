@@ -1,6 +1,6 @@
 // BackComTrader admin panel (/admin VI, /en/admin EN). OWNER: admin-ui.
 // One static HTML shell per route and language (assets/js/admin/routes.js: 85 routes incl. BackComTrader additions).
-// The shell = app.backcom.io admin layout (REA docs/research/rea/admin/screens.md §0): fixed w-72 sidebar with the 7
+// The shell = the original admin layout (REA docs/research/rea/admin/screens.md §0): fixed w-72 sidebar with the 7
 // collapsible groups, sticky h-16 top bar (burger, search, notifications, user pill with the gold VIP chip), main
 // py-10. The page body is rendered client-side by assets/js/admin/app.js (router) from the admin API or DEMO data,
 // so no account data is ever baked into the build. Dynamic segments are emitted as "_" placeholders
@@ -12,11 +12,15 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { logoSvg } from '../../layout/logo.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
-const { NAV, ROUTES, navLabel, isSitePath } = await import(pathToFileURL(join(ROOT, 'assets/js/admin/routes.js')).href);
+const { navFor, ROUTES, navLabel, isSitePath } = await import(pathToFileURL(join(ROOT, 'assets/js/admin/routes.js')).href);
+// Supported brokers (docs/DECISIONS.md): the ONE switch. The sidebar drops crypto-only links while no crypto venue is
+// offered, and the page sets window.BC_SUPPORTED for assets/js/admin/venues.js.
+const { kindSupported, supportedScript } = await import(pathToFileURL(join(ROOT, 'src/config/brokers.mjs')).href);
+const NAV = navFor({ crypto: kindSupported('crypto') });
 const { icon } = await import(pathToFileURL(join(ROOT, 'assets/js/admin/icons.js')).href);
 
 const esc = (s = '') => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-const V = '20261202a';
+const V = '20261202b';
 const href = (lang, p) => (lang === 'en' ? '/en' : '') + p;
 const placeholder = (p) => p.replace(/:(\w+)/g, '_');
 const L = (lang, vi, en) => (lang === 'en' ? en : vi);
@@ -90,7 +94,9 @@ function md(src) {
   return out.join('\n');
 }
 const KEYS_MD = join(ROOT, 'docs', 'KEYS.md');
-const keysHtml = existsSync(KEYS_MD) ? md(readFileSync(KEYS_MD, 'utf8')) : '';
+// "NO backcom.io anywhere" (docs/DECISIONS.md): the guide's notes about leftovers of the old site name it neutrally.
+const neutral = (s) => s.replace(/(của|và|cho) backcom\.io\b/gi, '$1 site cũ').replace(/backcom\.io's/gi, "the old site's").replace(/(?:https?:\/\/)?(?:[\w-]+\.)?backcom\.io\b/gi, 'the old site');
+const keysHtml = existsSync(KEYS_MD) ? md(neutral(readFileSync(KEYS_MD, 'utf8'))) : '';
 
 function page(lang, route) {
   const url = href(lang, placeholder(route.path));
@@ -115,6 +121,7 @@ function page(lang, route) {
 <link rel="stylesheet" href="/assets/css/admin/admin.css?v=${V}">
 <link rel="modulepreload" href="/assets/js/admin/app.js?v=${V}">
 ${HEAD_BOOT}
+${supportedScript()}
 <noscript><style>.ad-checking .ad-gate{display:none}.ad-checking .ad-shell{visibility:visible}</style></noscript>
 </head>
 <body class="ad-body">

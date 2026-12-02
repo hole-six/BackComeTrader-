@@ -38,7 +38,9 @@ describe('rebate platform', () => {
   const ids = {};
 
   before(async () => {
-    t = await startApp({ google: false });
+    // The rebate engine is tested with every known venue offered (SUPPORTED_VENUES=all: the switch is reversible);
+    // the default 3-broker catalogue is covered by supported.test.mjs.
+    t = await startApp({ google: false, env: { SUPPORTED_VENUES: 'all' } });
     for (const e of ['admin@example.com', 'boss@example.com', 'alice@example.com', 'staff@example.com', 'editor@example.com']) await verified(t, e);
     root = await login(t, 'admin@example.com');
     boss = await login(t, 'boss@example.com');
@@ -56,7 +58,10 @@ describe('rebate platform', () => {
     const r = await root.get(`/api/admin/exchanges/${okxId}`);
     assert.equal(r.status, 200);
     assert.equal(r.body.data.rules.backcom_pct, 30);
-    assert.equal(r.body.data.partner_codes[0].code, 'VIPBACKCOM');
+    // hidden-by-default venues carry no partner code of the old site
+    assert.equal(r.body.data.partner_codes.length, 0);
+    const exness = (await alice.get('/api/exchanges?paginate=false')).body.data.find((e) => e.slug === 'exness');
+    assert.equal((await root.get(`/api/admin/exchanges/${exness.id}`)).body.data.partner_codes[0].code, 'bc1000');
     assert.equal((await alice.get('/api/exchanges?paginate=false')).body.data.length, 19);
   });
 

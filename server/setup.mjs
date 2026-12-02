@@ -116,7 +116,7 @@ function printGoogle(origin) {
     `    ${o}/api/auth/google/callback`,
     ...(o !== DEV_ORIGIN ? [`    ${DEV_ORIGIN}/api/auth/google/callback   (optional, local development)`] : []),
     '  OAuth consent screen: User type External; scopes openid, email, profile (non-sensitive, no Google review needed).',
-    `  Authorized domains (consent screen > Branding): the registrable domain of ${new URL(o).hostname} (for backcomtrader.vn: wavestore.id.vn).`,
+    `  Authorized domains (consent screen > Branding): the registrable domain of ${new URL(o).hostname} (for backcomtrader.vn: backcomtrader.vn).`,
     '=====================================================================================================================',
     '',
   ];

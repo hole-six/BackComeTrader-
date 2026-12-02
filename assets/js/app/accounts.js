@@ -1,11 +1,25 @@
-// BackComTrader app — Connect Exchanges / Connect Brokers (/app/rebates/connect?type=crypto|forex, source
-// /dashboard/exchanges/connect). OWNER: app builder 3. Ledger APP-12, APP-91…APP-94; vectors "connect".
+// BackComTrader app — Connect a broker (/app/rebates/connect?type=forex; ?type=crypto only while a crypto venue is
+// supported). OWNER: app UI v2. Ledger APP-12, APP-91…APP-94; vectors "connect".
+// Supported brokers (docs/DECISIONS.md, owner 2026-12-02): the picker lists only window.BC_SUPPORTED (Exness, XM, Vantage);
+// the crypto tab disappears while no crypto venue is supported, and a hidden ?exchange= falls back to the picker.
+// Partner links/codes come from #ap-boot partners (src/pages/app/_shell.mjs PARTNERS: Exness bc1000; XM, Vantage pending owner).
 // Picker (Crypto/Forex tabs, search, HOT, status), guide panel (rate split, video, docs link, fee table), 3-step flows:
 //   crypto  : register via partner link/code -> find UID -> POST /user/user-exchanges {exchange_id, cashback_type:'auto', uid}
 //   forex   : email -> POST /user/user-forex-exchanges {exchange_id, connection_data:{email}} -> 6-digit code (Vantage polling)
 //   IB      : XM (account only) / HFM (wallet id + account) + email -> instant approval
 // No star ratings / 24h volume / trader counts are shown (BackComTrader rule: no unverifiable stats).
 import { ROOT, PAGE, LANG, LOCALE, esc, t, appHref, $, $$, get, post, api, icon, ytLogo, exLogo, toast, modal, copyText, whenReady, codeForm, bindCodeForm, forexRef } from './rebates.js';
+import { boot } from './api.js';
+
+const SUPPORTED = (window.BC_SUPPORTED && window.BC_SUPPORTED.length ? window.BC_SUPPORTED : ['exness', 'xm', 'vantage']).map(String);
+const CRYPTO_SLUGS = ['okx', 'bybit', 'bingx', 'binance', 'bitget', 'mexc', 'gate-io', 'kucoin', 'bitunix', 'blofin', 'lbank'];
+const CRYPTO_ON = SUPPORTED.some((x) => CRYPTO_SLUGS.includes(x));
+const PARTNERS = (boot && boot.partners) || {};
+const slugKey = (e) => String(e.slug || e.name || '').toLowerCase().replace(/\s+markets?$/, '').replace(/[^a-z0-9-]/g, '');
+/** true when the venue is offered (src/config/brokers.mjs switch, mirrored in window.BC_SUPPORTED). */
+export const venueOn = (e) => SUPPORTED.includes(slugKey(e));
+/** owner partner link + code override (docs/PARTNER-CODES.md). */
+export function withPartner(e) { const p = PARTNERS[slugKey(e)]; return p ? { ...e, auto_link: p.href, ref_code: p.code, register_url: p.href, pendingOwner: !!p.pending } : e; }
 
 const HOT = ['okx', 'bybit', 'bitget', 'binance'];
 const IB = { hfm: { field: 'wallet_id' }, xm: { field: 'client_id', byAccount: true } };
@@ -19,7 +33,11 @@ const VN_ONLY = /vietnam|zalo|0358|\+84|\bVND\b|Backcom (?:Exness|XM|Vantage|HFM
 const C = (k, v) => t(k, v, 'dashboard/exchanges/connect');
 const norm = (e) => String(e || '').toLowerCase().replace(/[^a-z0-9]/g, '');
 const totalRate = (e) => Number(e.auto_rate || 0) + Number(e.manual_rate || 0);
-const docsHref = (e) => appHref(`/docs/exchanges/${e.slug || e.id}`);
+// Per-venue guides exist only for supported venues (src/config/brokers.mjs, docs.mjs writes /docs/guides.json); other
+// venues link to the general "Connecting" article instead of a guide page that is not built.
+let GUIDES = null;
+fetch(`${appHref('/docs')}/guides.json`, { credentials: 'same-origin' }).then((r) => (r.ok ? r.json() : [])).then((l) => { GUIDES = new Set(l.map((x) => String(x.slug))); }).catch(() => { GUIDES = new Set(); });
+const docsHref = (e) => { const s = String(e.slug || e.id); return appHref(GUIDES && GUIDES.has(s) ? `/docs/exchanges/${s}` : '/docs/connect'); };
 const ytId = (u) => { if (!u) return null; const m = u.trim().match(/^https?:\/\/(?:(?:www|m)\.)?(?:youtube\.com\/(?:watch\?(?:.*&)?v=|shorts\/|embed\/)|youtu\.be\/)([\w-]{11})/i); return m ? m[1] : null; };
 const feePct = (e, d = 3) => `${Number(e).toLocaleString(LOCALE, { maximumFractionDigits: d })}%`;
 const mapEx = (e) => ({ id: String(e.id ?? ''), name: e.name ?? '', slug: e.slug ?? null, logo: e.logo ?? '', auto_link: e.auto_link ?? '', ref_code: e.ref_code ?? '', order_id: Number(e.order_id ?? 0) || 999, broker_type: e.broker_type ?? 'crypto', allow_connect: Number(e.allow_connect ?? 1) === 1 || e.allow_connect === true, auto_rate: Number(e.auto_rate ?? 0), manual_rate: Number(e.manual_rate ?? 0), tutorialUrl: e.tutorialUrl ?? null, uuidGuideUrl: e.uuidGuideUrl ?? null, description: e.description ?? '', detail: e.detail ?? null, spot_maker_fee: e.spot_maker_fee, spot_taker_fee: e.spot_taker_fee, future_maker_fee: e.future_maker_fee, future_taker_fee: e.future_taker_fee, connection_fields: e.connection_fields ?? null });
@@ -44,7 +62,7 @@ export function validateIb(cfg, label, uid, account, email, exName) {
 async function connectPage() {
   const body = $('[data-m-body]', ROOT);
   const q = new URLSearchParams(location.search);
-  const st = { loading: true, list: [], userEx: [], userFx: [], guides: {}, kind: q.get('type') === 'forex' ? 'forex' : 'crypto', sel: null, search: '', done: null, profileEmail: '' };
+  const st = { loading: true, list: [], userEx: [], userFx: [], guides: {}, kind: q.get('type') === 'forex' || !CRYPTO_ON ? 'forex' : 'crypto', sel: null, search: '', done: null, profileEmail: '' };
   const loadFx = async () => { const r = await get('/user/user-forex-exchanges'); if (r.success && Array.isArray(r.data)) st.userFx = r.data; };
   const loadEx = async () => { const r = await get('/user/user-exchanges'); if (r.success && r.data) st.userEx = Array.isArray(r.data.data) ? r.data.data : []; };
   const inKind = (k) => st.list.filter((e) => (e.broker_type === 'forex') === (k === 'forex'));
@@ -55,10 +73,10 @@ async function connectPage() {
   const maxLabel = (e) => { const g = st.guides[norm(e.slug)]; return e.broker_type === 'forex' && g?.max_rebate ? g.max_rebate.replace(/\s*\/\s*/g, '/') : totalRate(e) > 0 ? `${totalRate(e)}%` : '—'; };
   const setKind = (k) => { if (k === st.kind) return; st.kind = k; st.done = null; st.search = ''; const L = inKind(k); const f = L.find((e) => e.allow_connect) ?? L[0]; st.sel = f ? f.id : null; const u = new URL(location.href); u.search = `?type=${k}`; history.replaceState(null, '', u); render(); };
 
-  const head = () => { const fx = st.kind === 'forex'; return `<header class="m-dhead m-chead"><div class="m-dhead__l"><a href="${appHref('/rebates/crypto')}" class="m-back" aria-label="${esc(C('navigation.back'))}">${icon('left', 'm-ic m-ic--4')}</a><div class="m-min0"><h1 class="m-dh1">${esc(fx ? C('v2.fx_title') : C('v2.title'))}</h1><p class="m-csub">${esc(fx ? C('v2.fx_subtitle') : C('v2.subtitle'))}</p></div></div><a href="${appHref(fx ? '/docs/forex' : '/docs/connect')}" class="m-btn m-btn--ghost m-btn--sm">${icon('book', 'm-ic m-ic--4 is-accent')}${esc(C('v2.how_it_works', 'How it works'))}</a></header>`; };
+  const head = () => { const fx = st.kind === 'forex'; return `<header class="m-dhead m-chead"><div class="m-dhead__l"><a href="${appHref(CRYPTO_ON && !fx ? '/rebates/crypto' : '/rebates/forex')}" class="m-back" aria-label="${esc(C('navigation.back'))}">${icon('left', 'm-ic m-ic--4')}</a><div class="m-min0"><h1 class="m-dh1">${esc(fx ? C('v2.fx_title') : C('v2.title'))}</h1><p class="m-csub">${esc(fx ? C('v2.fx_subtitle') : C('v2.subtitle'))}</p></div></div><a href="${appHref(fx ? '/docs/forex' : '/docs/connect')}" class="m-btn m-btn--ghost m-btn--sm">${icon('book', 'm-ic m-ic--4 is-accent')}${esc(C('v2.how_it_works', 'How it works'))}</a></header>`; };
   const picker = () => {
     const L = inKind(st.kind); const s = st.search.trim().toLowerCase(); const F = s ? L.filter((e) => e.name.toLowerCase().includes(s)) : L;
-    return `<aside class="m-pick"><div class="m-kind" role="tablist">${['crypto', 'forex'].map((k) => `<button type="button" role="tab" aria-selected="${st.kind === k}" data-kind="${k}" class="${st.kind === k ? 'is-on' : ''}"><span>${k === 'crypto' ? 'Crypto' : 'Forex'}</span><span class="m-kind__n">${inKind(k).length}</span></button>`).join('')}</div>
+    return `<aside class="m-pick">${CRYPTO_ON ? '' : `<p class="m-pick__cap"><span>${esc(t('app:hero_partners'))}</span><b>${L.length}</b></p>`}<div class="m-kind" role="tablist"${CRYPTO_ON ? '' : ' hidden'}>${(CRYPTO_ON ? ['crypto', 'forex'] : ['forex']).map((k) => `<button type="button" role="tab" aria-selected="${st.kind === k}" data-kind="${k}" class="${st.kind === k ? 'is-on' : ''}"><span>${k === 'crypto' ? 'Crypto' : 'Forex'}</span><span class="m-kind__n">${inKind(k).length}</span></button>`).join('')}</div>
       <label class="m-pick__search">${icon('search', 'm-ic m-ic--4')}<input type="search" name="exsearch" value="${esc(st.search)}" placeholder="${esc(C('v2.search', 'Search exchanges…'))}" class="m-input m-input--lg"></label>
       <ul class="m-pick__list">${F.map((e) => { const x = status(e), on = e.id === st.sel, hot = HOT.includes(String(e.slug)); const sub = e.allow_connect ? (x?.status === 'approved' ? C('v2.connected', 'Connected') : x?.status === 'pending' ? C('v2.pending', 'Pending review') : C('v2.rebate_up_to', 'Rebate up to')) : e.broker_type === 'forex' ? C('v2.fx_no_stats_badge') : C('uid.locked.badge');
         return `<li><button type="button" class="m-exitem${on ? ' is-on' : ''}${e.allow_connect ? '' : ' is-locked'}" data-ex="${esc(e.id)}" aria-pressed="${on}">${on ? '<span class="m-exitem__bar"></span>' : ''}${exLogo(e.logo, e.name, 36)}<span class="m-exitem__txt"><span class="m-exitem__name"><span class="m-trunc">${esc(e.name)}</span>${hot ? icon('flame', 'm-ic m-ic--35 m-hot') : ''}</span><span class="m-exitem__sub">${esc(sub)}</span></span><span class="m-exitem__rate">${esc(maxLabel(e))}</span>${x?.status === 'approved' ? icon('check', 'm-ic m-ic--4 m-exitem__ok') : ''}</button></li>`; }).join('')}${!F.length ? `<li class="m-pick__empty">${esc(C('select_exchange.empty', { type: st.kind === 'forex' ? 'Forex' : 'Crypto' }))}</li>` : ''}</ul></aside>`;
@@ -108,7 +126,7 @@ async function connectPage() {
     if (eL) {
       let inner;
       if (g.allow_connect) {
-        const s1 = fx.have === 'new' ? `<p class="m-step__d m-mt3">${esc(C('v2.fx_s1_text', { exchange: g.name }))}</p>${regRow(g, eS, ek)}` : `<div class="m-s1ex"><p class="m-step__d">${esc(C('v2.fx_existing_intro', { exchange: g.name }))}</p><div class="m-exguide">${esc(C('v2.fx_existing_fallback', { exchange: g.name }))}</div><p class="m-step__x">${esc(C('v2.fx_existing_help'))} <a href="mailto:backcomtrader.vn@gmail.com" class="m-inl">backcomtrader.vn@gmail.com</a></p><div class="m-s1ex__f"><span>${esc(C('v2.fx_existing_next'))}</span><a href="${docsHref(g)}#existing" class="m-step__link">${esc(C('v2.fx_existing_full'))}${icon('right', 'm-ic m-ic--35')}</a></div></div>`;
+        const s1 = fx.have === 'new' ? `<p class="m-step__d m-mt3">${esc(C('v2.fx_s1_text', { exchange: g.name }))}</p>${regRow(g, eS, ek)}${pendingNote(g)}` : `<div class="m-s1ex"><p class="m-step__d">${esc(C('v2.fx_existing_intro', { exchange: g.name }))}</p>${existingGuide(g)}<p class="m-step__x">${esc(C('v2.fx_existing_help'))} <a href="mailto:backcomtrader.vn@gmail.com" class="m-inl">backcomtrader.vn@gmail.com</a></p><div class="m-s1ex__f"><span>${esc(C('v2.fx_existing_next'))}</span><a href="${docsHref(g)}#existing" class="m-step__link">${esc(C('v2.fx_existing_full'))}${icon('right', 'm-ic m-ic--35')}</a></div></div>`;
         let s2;
         if (ib) {
           const fld = (k, val, ph, label) => `<label class="m-fld"><span>${esc(label)}</span><input name="${k}" inputmode="numeric" autocomplete="off" maxlength="12" value="${esc(val)}" placeholder="${esc(ph)}" aria-invalid="${fx.errField === k}" class="m-input m-input--lg m-input--mono"></label>`;
@@ -126,7 +144,12 @@ async function connectPage() {
     }
     return `<div class="m-panel">${hero}${linked}${card}</div>`;
   };
-  const donePanel = (e) => `<div class="m-done"><div class="m-done__ic">${icon('check', 'm-ic')}</div><h2 class="m-done__t">${esc(C('v2.done_title', { exchange: e.name }))}</h2><p class="m-done__d">${esc(C('v2.done_text', { exchange: e.name }))}</p><div class="m-done__f"><a href="${appHref('/rebates/crypto')}" class="m-btn m-btn--lg">${icon('grid', 'm-ic m-ic--4')}${esc(C('v2.view_accounts'))}</a><button type="button" class="m-btn m-btn--outline m-btn--lg" data-another>${esc(C('v2.connect_another'))}</button></div></div>`;
+  const existingGuide = (g) => {
+    if (slugKey(g) === 'exness') { const p = PARTNERS.exness || {}; const link = esc(p.href || ''), code = esc(p.code || ''); return `<div class="ap-xguide" id="existing"><b>${esc(t('app:ex_change_title'))}</b><ol><li>${esc(t('app:ex_change_1'))}</li><li>${esc(t('app:ex_change_2', { link: '§L', code: '§C' })).replace('§L', `<code>${link}</code>`).replace('§C', `<code>${code}</code>`)}</li><li>${esc(t('app:ex_change_3'))}</li></ol><p>${esc(t('app:ex_change_alt'))}</p></div>`; }
+    return `<div class="m-exguide">${esc(C('v2.fx_existing_fallback', { exchange: g.name }))}</div>${pendingNote(g)}`;
+  };
+  const pendingNote = (g) => (g.pendingOwner ? `<p class="ap-pending-note">${icon('info', 'm-ic m-ic--4')}<span>${esc(t('app:pending_owner_note', { exchange: g.name }))}</span></p>` : '');
+  const donePanel = (e) => `<div class="m-done"><div class="m-done__ic">${icon('check', 'm-ic')}</div><h2 class="m-done__t">${esc(C('v2.done_title', { exchange: e.name }))}</h2><p class="m-done__d">${esc(C('v2.done_text', { exchange: e.name }))}</p><div class="m-done__f"><a href="${appHref(CRYPTO_ON ? '/rebates/crypto' : '/rebates/forex')}" class="m-btn m-btn--lg">${icon('grid', 'm-ic m-ic--4')}${esc(C('v2.view_accounts'))}</a><button type="button" class="m-btn m-btn--outline m-btn--lg" data-another>${esc(C('v2.connect_another'))}</button></div></div>`;
   function render() {
     document.title = `${st.kind === 'forex' ? C('v2.fx_title') : C('v2.title')} - BackComTrader`;
     let h = head();
@@ -134,7 +157,7 @@ async function connectPage() {
     else { const e = st.list.find((x) => x.id === st.sel) ?? null; h += `<div class="m-cgrid">${picker()}<section id="ex-detail" class="m-cdetail">${e ? (st.done ? donePanel(st.done) : e.broker_type === 'forex' ? forexPanel(e) : cryptoPanel(e)) : ''}</section></div>`; }
     const f = document.activeElement; const fName = f && f.name; const pos = f && 'selectionStart' in f ? f.selectionStart : null;
     body.innerHTML = h;
-    if (fName) { const n = body.querySelector(`[name="${fName}"]`); if (n) { n.focus(); try { if (pos != null) n.setSelectionRange(pos, pos); } catch { /* email inputs */ } } }
+    if (fName) { const n = body.querySelector(`[name="${fName}"]`); if (n) { n.focus(); try { if (pos != null) n.setSelectionRange(pos, pos); else if (n.value) { const v = n.value; n.value = ''; n.value = v; } } catch { /* email inputs */ } } } // type=email has no selection API: re-setting the value puts the caret at the end (else typing came out reversed)
     const cw = $('[data-codewrap]', body); if (cw) bindCodeForm(cw, cw.dataset.codewrap, { hint: C('v2.fx_code_hint'), placeholder: C('v2.fx_code_ph'), submit: C('v2.fx_verify'), resend: C('v2.fx_resend'), resendIn: (s) => C('v2.fx_resend_in', { s }), sent: C('v2.fx_sent') }, () => { toast(C('v2.fx_verified')); fx.verified = true; fx.pendingId = null; loadFx().then(render); });
   }
   // ---------------------------------------------------------------- events
@@ -160,7 +183,7 @@ async function connectPage() {
     if (n === 'email' && ev.target.closest('[data-ibform]')) { fx.ibEmail = ev.target.value; fx.ibEmailTouched = true; fx.err = ''; fx.errField = ''; render(); return; }
     if (n === 'uid' && ev.target.closest('[data-uidform]') && ev.target.dataset.touched) uidMsg(ev.target);
   });
-  body.addEventListener('focusout', (ev) => { if (ev.target.name === 'fxemail') { fx.touched = true; render(); } if (ev.target.name === 'uid' && ev.target.closest('[data-uidform]')) { ev.target.dataset.touched = '1'; uidMsg(ev.target); } });
+  body.addEventListener('focusout', (ev) => { if (ev.target.name === 'fxemail') { fx.touched = true; if (fx.emailVal.length > 0 && !EMAIL_CONNECT.test(fx.emailVal.trim())) render(); /* re-render only to show the error: rebuilding the form on mousedown swallowed the first click on Send code */ } if (ev.target.name === 'uid' && ev.target.closest('[data-uidform]')) { ev.target.dataset.touched = '1'; uidMsg(ev.target); } });
   const uidMsg = (inp) => { const e = st.list.find((x) => x.id === st.sel); const m = validateUid(e, inp.value); const p = $('#connect-uid-msg', body); p.textContent = m || ''; p.hidden = !m; inp.setAttribute('aria-invalid', String(!!m)); return m; };
   body.addEventListener('submit', async (ev) => {
     ev.preventDefault(); const e = st.list.find((x) => x.id === st.sel); if (!e) return;
@@ -193,7 +216,7 @@ async function connectPage() {
   async function connectEmail(e, email) {
     fx.busy = true; fx.err = ''; render();
     const r = await post('/user/user-forex-exchanges', { exchange_id: Number(e.id), connection_data: { email } }); fx.busy = false;
-    if (r.success) { if (r.data?.id) { fx.pendingId = Number(r.data.id); fx.pendingEmail = email; } fx.vantage = null; fx.adding = false; await loadFx(); render(); return; }
+    if (r.success) { if (r.data?.id && r.data.email_verification_required !== false) { fx.pendingId = Number(r.data.id); fx.pendingEmail = email; } else fx.verified = true; fx.vantage = null; fx.adding = false; await loadFx(); render(); return; }
     const a = r.errors ? Object.values(r.errors).flat().map(String)[0] : '';
     if (a === 'fx_vantage_syncing') { fx.vantage = email; render(); pollVantage(e, email); return; }
     fx.vantage = null; fx.err = /^fx_/.test(a) ? C(`v2.${a}`, { exchange: e.name }) : a || r.message || C('errors.connect_failed'); render();
@@ -213,14 +236,15 @@ async function connectPage() {
   }
   // ---------------------------------------------------------------- load
   render();
-  const [ex] = await Promise.all([get('/exchanges', { paginate: 'false' }), loadEx(), loadFx(), get('/user/profile').then((r) => { if (r.success && r.data) { st.profileEmail = r.data.email || ''; if (!fx.ibEmail) fx.ibEmail = st.profileEmail; } })]);
-  const lst = (ex.success && Array.isArray(ex.data) ? ex.data : []).map(mapEx).sort((a, b) => (a.broker_type === 'forex' && b.broker_type === 'forex' ? 0 : Number(b.allow_connect) - Number(a.allow_connect)) || a.order_id - b.order_id);
+  const [ex] = await Promise.all([get('/exchanges', { paginate: 'false' }), CRYPTO_ON ? loadEx() : null, loadFx(), get('/user/profile').then((r) => { if (r.success && r.data) { st.profileEmail = r.data.email || ''; if (!fx.ibEmail) fx.ibEmail = st.profileEmail; } })]);
+  const lst = (ex.success && Array.isArray(ex.data) ? ex.data : []).map(mapEx).filter(venueOn).map(withPartner).sort((a, b) => (a.broker_type === 'forex' && b.broker_type === 'forex' ? 0 : Number(b.allow_connect) - Number(a.allow_connect)) || a.order_id - b.order_id);
   if (!ex.success) toast(C('errors.fetch_failed'), 'error');
   st.list = lst;
   let pre = String(q.get('exchange_id') || q.get('id') || q.get('exchange') || ''); try { pre = pre || localStorage.getItem('pendingExchangeConnect') || ''; localStorage.removeItem('pendingExchangeConnect'); } catch { /* storage blocked */ }
   const s = lst.find((e) => e.id === pre || e.slug === pre); if (s) st.kind = s.broker_type === 'forex' ? 'forex' : 'crypto';
+  if (q.get('type') === 'crypto' && !CRYPTO_ON) { const u = new URL(location.href); u.searchParams.set('type', 'forex'); history.replaceState(null, '', u); }
   const L = inKind(st.kind); const o = s ?? L.find((e) => e.allow_connect) ?? L[0]; if (o) st.sel = o.id;
-  const g = await get('/public/exchange-guides', { lang: LANG === 'en' ? 'en' : 'vi' }); if (g.success && Array.isArray(g.data)) for (const l of g.data) st.guides[norm(l.slug)] = l;
+  const g = await get('/public/exchange-guides', { lang: LANG === 'en' ? 'en' : 'vi' }); if (g.success && Array.isArray(g.data)) for (const l of g.data) if (venueOn(l)) st.guides[norm(l.slug)] = withPartner(l);
   st.loading = false; render();
 }
 /** Sanitiser for exchange detail HTML (allow-list of tags, no attributes except safe hrefs). */

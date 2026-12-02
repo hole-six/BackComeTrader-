@@ -2,6 +2,7 @@
 // Support, Settings, Documentation and Install App. Checks the REA ledger obligations
 // (docs/research/rea/app/LEDGER.md APP-18, 19, 21…41, 43…47, 107…124, 136) and the test vectors in
 // docs/research/rea/app/test-vectors.json that belong to this part, in DEMO mode (no backend).
+// App v2 (2026-12-02): crypto venues are gone from tasks and referral (docs/DECISIONS.md 'Supported brokers').
 //
 //   MSYS_NO_PATHCONV=1 node build.mjs --only=src/pages/app && node scripts/serve.mjs 4373 &
 //   node devtools/parity-app-4373.cjs [--base=http://localhost:4373] [--only=APP-110]
@@ -172,7 +173,8 @@ const count = (page, sel) => page.$$eval(sel, (l) => l.length).catch(() => 0);
     let claimed = false;
     if (claimAll) { await claimAll.click(); claimed = await waitFor(page, () => /781K/.test(document.querySelector('[data-rw-points]').textContent), null, 40000); }
     const after2 = await page.evaluate(() => document.querySelector('[data-rw-points]').textContent);
-    check('APP-109', 'tasks grouped per exchange (OKX claimable first, Bybit connect CTA); Claim all adds the points', groups.length >= 2 && /OKX/.test(groups[0]) && claimed && /781K/.test(after2), { groups, claimed, after2 });
+    // docs/DECISIONS.md 'Supported brokers' (owner 2026-12-02): volume tasks are per supported broker (Exness, XM) instead of OKX / Bybit.
+    check('APP-109', 'tasks grouped per broker (Exness claimable first, XM connect CTA); Claim all adds the points', groups.length >= 2 && /Exness/.test(groups[0]) && /XM/.test(groups[1]) && claimed && /781K/.test(after2), { groups, claimed, after2 });
     await page.close();
   });
 
@@ -213,7 +215,8 @@ const count = (page, sel) => page.$$eval(sel, (l) => l.length).catch(() => 0);
     const page = await open(c2, '/app/referral');
     await waitFor(page, () => document.querySelectorAll('[data-rf-list] .rf-friend, [data-rf-list] li').length >= 4 && /DEMO/.test((document.querySelector('[data-ref-code]') || {}).textContent || ''));
     const code = await txt(page, '[data-ref-code]'); const link = await txt(page, '[data-ref-link]');
-    check('APP-21', 'Referral screen renders with code card, claim card, KPIs, friends, How it works and eligible exchanges', (await txt(page, 'h1')) === 'Referral Program' && page.__errs.length === 0 && /OKX.*Bybit.*BingX.*Bitget.*KuCoin/.test(await page.evaluate(() => document.body.textContent.replace(/\s+/g, ' '))), page.__errs);
+    // docs/DECISIONS.md 'Supported brokers' (owner 2026-12-02): the eligible venues are Exness, XM and Vantage, no crypto exchange.
+    check('APP-21', 'Referral screen renders with code card, claim card, KPIs, friends, How it works and eligible brokers (Exness, XM, Vantage)', (await txt(page, 'h1')) === 'Referral Program' && page.__errs.length === 0 && !/OKX|Bybit|BingX|Bitget|KuCoin/.test(await page.evaluate(() => document.body.textContent)) && /Exness.*XM.*Vantage/.test(await page.evaluate(() => document.body.textContent.replace(/\s+/g, ' '))), page.__errs);
     const kpis = await page.$$eval('[data-kpi]', (l) => l.map((e) => e.textContent.replace(/\s+/g, ' ').trim()));
     check('APP-113.code', 'code DEMO2026 and link /app/register?referral_code=DEMO2026&skipIntro=true', code === 'DEMO2026' && /\/app\/register\?referral_code=DEMO2026&skipIntro=true$/.test(link), { code, link });
     check('APP-113.kpi', 'KPIs: 4 friends (3 already earning), $16.4M volume, 130.00 USDT total', kpis.some((k) => /^4\b/.test(k)) && kpis.some((k) => /\$16\.4M/.test(k)) && kpis.some((k) => /130\.00 USDT/.test(k)), kpis);
@@ -356,7 +359,7 @@ const count = (page, sel) => page.$$eval(sel, (l) => l.length).catch(() => 0);
     const e2 = await txt(p, '[data-err=first_name]');
     await p.fill('[name=first_name]', 'Linh'); await p.click('[data-st-save]');
     const saved = await waitFor(p, () => /Linh/.test(document.querySelector('[data-u-name], .ap-user-name, .ap-um-name') ? document.querySelector('[data-u-name], .ap-user-name, .ap-um-name').textContent : '') || !!document.querySelector('.ap-toast.is-ok, .pk-toast.is-ok, [data-toast="ok"]'));
-    check('APP-118', 'Save Changes validates with the name rule (reserved, digits) then PUT /api/user/profile (demo) succeeds', /Backcom|reserved|dùng/i.test(e1) && /digit|số/i.test(e2) && saved, { e1, e2, saved });
+    check('APP-118', 'Save Changes validates with the name rule (reserved, digits) then PUT /api/user/profile (demo) succeeds', /Backcom|reserved|dùng/i.test(e1) && /number|digit|số/i.test(e2) && saved, { e1, e2, saved });
     await p.click('[data-st-avatar-lib]'); await waitFor(p, () => document.querySelectorAll('.st-lib-b').length > 4);
     const libN = await count(p, '.st-lib-b');
     await p.click('.st-lib-b'); await p.click('[data-use]');
@@ -367,9 +370,14 @@ const count = (page, sel) => page.$$eval(sel, (l) => l.length).catch(() => 0);
     const s = await open(c2, '/app/settings/security');
     await waitFor(s, () => !document.querySelector('[data-st-2fa-toggle]').disabled);
     check('APP-120.status', 'security: Verified chip, 2FA disabled status card', /Verified/.test(await txt(s, '[data-st-email-status]')) && /Disabled/.test(await txt(s, '[data-st-2fa-box]')), await txt(s, '[data-st-2fa-box]'));
-    await s.click('[data-st-pw-open]'); await waitFor(s, () => document.querySelector('[name=identity_pw]'));
+    await s.click('[data-st-pw-open]'); await waitFor(s, () => document.querySelector('[name=identity_pw]')); await s.waitForTimeout(500);
     const pwForm = await s.$('[name=identity_pw]');
-    const pw = async (id, a, b) => { await s.fill('[name=identity_pw]', id); await s.fill('[name=password], [name=new_password]', a); await s.fill('[name=password_confirmation], [name=confirm]', b); await s.click('[data-st-pw] [type=submit], [data-pw-save], .pk-m-actions .ap-btn'); await s.waitForTimeout(250); return s.evaluate(() => [...document.querySelectorAll('.ap-err')].filter((e) => !e.hidden && e.textContent.trim()).map((e) => e.textContent.trim()).join(' | ')); };
+    const pw = async (id, a, b) => {
+      await s.fill('[data-pwf] [name=identity_pw]', id); await s.fill('[data-pwf] [name=password]', a); await s.fill('[data-pwf] [name=confirm]', b);
+      const vals = await s.$$eval('[data-pwf] input', (l) => l.filter((i) => i.offsetParent).map((i) => i.value.length));
+      await s.click('[data-pwf] [type=submit]'); await s.waitForTimeout(300);
+      return s.evaluate((vals) => { const e = document.querySelector('[data-pwf] [data-pw-err]'); return (e && !e.hidden ? e.textContent.trim() : '') + (vals.includes(0) ? ` (empty field ${vals})` : ''); }, vals);
+    };
     let pwr = [];
     try { pwr = [await pw('Current1', 'short', 'short'), await pw('Current1', 'Longpass1', 'Longpass2')]; } catch (e) { pwr = [String(e)]; }
     check('APP-120.password', 'change password: min 8 and mismatch errors (identity by password or email code)', !!pwForm && /8/.test(pwr[0] || '') && /match/i.test(pwr[1] || ''), pwr);
@@ -394,7 +402,7 @@ const count = (page, sel) => page.$$eval(sel, (l) => l.length).catch(() => 0);
     const oe = otp ? await w.evaluate(() => (document.querySelector('.pk-modal [data-e]:not([hidden])') || {}).textContent || '') : '';
     if (otp) { await w.fill('.pk-modal [name=otp]', '123456'); await w.click('.pk-modal [data-go]'); }
     const added = await waitFor(w, () => /My TRON/.test((document.querySelector('[data-st-wlist]') || {}).textContent || ''), null, 10000);
-    check('APP-121', 'wallets: networks list, address required, label <= 100, 6-digit OTP confirm then the address is listed', nets > 0 && /required/i.test(ae) && /100/.test(le) && otp && /6|OTP|code/i.test(oe) && added, { nets, ae, le, otp, oe, added });
+    check('APP-121', 'wallets: networks list, address required, label <= 100, 6-digit OTP confirm then the address is listed', nets > 0 && /enter|required/i.test(ae) && /100/.test(le) && otp && /6|OTP|code/i.test(oe) && added, { nets, ae, le, otp, oe, added });
     check('APP-39', 'Withdrawal Wallets screen (count chip, empty/list, add form, Withdraw shortcut)', (await count(w, '[data-st-wcount]')) === 1 && (await count(w, 'a[href$="/app/rebates/withdraw"]')) > 0 && w.__errs.length === 0, w.__errs);
     await w.close();
     // emails
@@ -436,12 +444,15 @@ const count = (page, sel) => page.$$eval(sel, (l) => l.length).catch(() => 0);
     check('APP-123.live', 'withdraw article embeds live figures (network minimums from GET /api/user/networks)', live, await txt(wp, '[data-dc-live], .dc-live'));
     await wp.close();
     const ex = await open(ctx, '/app/docs/exchanges');
-    const guides = await count(ex, 'a[href*="/app/docs/exchanges/"]');
-    check('APP-45', 'exchange guides index lists 19 guides', guides >= 19, guides);
+    // Supported-venues switch (docs/DECISIONS.md 2026-12-02, src/config/brokers.mjs): only Exness, XM and Vantage guides.
+    const slugs = await ex.$$eval('a[href*="/app/docs/exchanges/"]', (l) => [...new Set(l.map((a) => a.getAttribute('href').split('/').pop()))].sort());
+    check('APP-45', 'exchange guides index lists the supported venues only (exness, vantage, xm)', JSON.stringify(slugs) === JSON.stringify(['exness', 'vantage', 'xm']), slugs);
     await ex.close();
-    const ok = await open(ctx, '/app/docs/exchanges/okx');
-    check('APP-46', 'OKX guide renders', /OKX/.test(await txt(ok, 'h1')) && ok.__errs.length === 0, await txt(ok, 'h1'));
+    const ok = await open(ctx, '/app/docs/exchanges/exness');
+    check('APP-46', 'Exness guide renders', /Exness/.test(await txt(ok, 'h1')) && ok.__errs.length === 0, await txt(ok, 'h1'));
     await ok.close();
+    const hid = await ctx.request.get(BASE + '/app/docs/exchanges/okx');
+    check('APP-46.hidden', 'guide of a hidden venue (OKX) is not built', hid.status() === 404, hid.status());
   });
 
   // ======================================================================================= Install App (PWA)
@@ -461,7 +472,7 @@ const count = (page, sel) => page.$$eval(sel, (l) => l.length).catch(() => 0);
     await page.click('[data-in-next]'); await page.waitForTimeout(150);
     const step2 = await page.$$eval('[data-in-step]', (l) => l.findIndex((e) => !e.hidden));
     const host = await txt(page, '[data-in-host]');
-    check('APP-124.steps', 'iPhone 4-step guide: Next/Back move the step; copy names this app host (not app.backcom.io)', step2 === 1 && /localhost:4373\/app/.test(host) && !(await page.evaluate(() => document.querySelector('[data-in]').textContent.includes('app.backcom.io'))), { step2, host });
+    check('APP-124.steps', 'iPhone 4-step guide: Next/Back move the step; copy names this app host (not app.backcom.io)', step2 === 1 && host.includes(new URL(BASE).host + '/app') && !(await page.evaluate(() => document.querySelector('[data-in]').textContent.includes('app.backcom.io'))), { step2, host });
     await page.close();
     const mob = await newCtx(browser, { w: 390, h: 844, mobile: true, ua: 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.1 Mobile/15E148 Safari/604.1' });
     const mp = await open(mob, '/app/install');
@@ -478,11 +489,11 @@ const count = (page, sel) => page.$$eval(sel, (l) => l.length).catch(() => 0);
   });
 
   // ======================================================================================= i18n, theme, responsive
-  const ALL = ['/rewards/tasks', '/rewards/shop', '/referral', '/academy', '/academy/forex-basics', '/academy/forex-basics/what-is-forex', '/academy/forex-basics/quiz/1', '/tools', '/tools/position-size-calculator', '/tools/rebate-comparison', '/tools/economic-calendar', '/tools/fear-greed-index', '/tools/forex-market-hours', '/tools/candlestick-patterns', '/support', '/support/new', '/support/1042', '/settings/profile', '/settings/security', '/settings/wallets', '/settings/telegram', '/settings/emails', '/docs', '/docs/start', '/docs/exchanges', '/docs/exchanges/okx', '/install'];
+  const ALL = ['/rewards/tasks', '/rewards/shop', '/referral', '/academy', '/academy/forex-basics', '/academy/forex-basics/what-is-forex', '/academy/forex-basics/quiz/1', '/tools', '/tools/position-size-calculator', '/tools/rebate-comparison', '/tools/economic-calendar', '/tools/fear-greed-index', '/tools/forex-market-hours', '/tools/candlestick-patterns', '/support', '/support/new', '/support/1042', '/settings/profile', '/settings/security', '/settings/wallets', '/settings/telegram', '/settings/emails', '/docs', '/docs/start', '/docs/exchanges', '/docs/exchanges/exness', '/install'];
   if (want('APP-66') || !ONLY) {
     const vi = { '/rewards/tasks': /Trung tâm|Thưởng|Phần thưởng/i, '/referral': /Giới thiệu/i, '/settings/profile': /Hồ sơ/i, '/support': /Hỗ trợ/i, '/docs': /Tài liệu|Hướng dẫn/i, '/install': /Cài/i, '/academy': /Học viện|Academy/i, '/tools': /Công cụ/i };
     const bad = [];
-    for (const [p, re] of Object.entries(vi)) { const pg = await open(ctx, '/vi/app' + p); await pg.waitForTimeout(400); const h = await txt(pg, 'h1'); const lang = await pg.$eval('html', (e) => e.lang); if (!re.test(h) || lang !== 'vi' || pg.__errs.length) bad.push({ p, h, lang, errs: pg.__errs }); await pg.close(); }
+    for (const [p, re] of Object.entries(vi)) { const pg = await open(ctx, '/vi/app' + p); await pg.waitForTimeout(400); const h = await txt(pg, 'h1'); const lang = await pg.$eval('html', (e) => e.lang); if (!re.test(h) || !/^vi/.test(lang) || pg.__errs.length) bad.push({ p, h, lang, errs: pg.__errs }); await pg.close(); }
     check('APP-66', 'VI copies under /vi/app/... render Vietnamese headings (html lang=vi), no errors', bad.length === 0, bad);
   }
   if (want('APP-68') || !ONLY) {

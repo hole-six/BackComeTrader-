@@ -3,6 +3,7 @@
  * mock.js speaks it natively). Our server (src/api/admin.md) returns money as decimals ("512.40" in objects, numbers
  * in aggregates) and a few different keys. Each adapter maps one live answer to the UI shape; unknown fields pass
  * through. Virtual endpoints compose a UI-only endpoint from real ones when the server has no such route. */
+import { filterVenues } from './venues.js';
 const c = (v) => { if (v === null || v === undefined || v === '') return 0; const n = typeof v === 'number' ? v : parseFloat(String(v).replace(/[$,\s]/g, '')); return Number.isFinite(n) ? Math.round(n * 100) : 0; };
 const arr = (x) => (Array.isArray(x) ? x : x && typeof x === 'object' ? Object.entries(x).map(([k, v]) => (typeof v === 'object' ? { key: k, ...v } : { key: k, count: v })) : []);
 const sev = (s) => ({ high: 'high', medium: 'medium', low: 'low', h: 'high', m: 'medium', l: 'low' }[String(s || '').toLowerCase()] || 'low');
@@ -83,7 +84,7 @@ const A = {
   'GET /api/admin/user-forex-exchanges': listMap('user_forex_exchanges', (x) => ({ ...x, rebate: x.rebate ?? x.rebate_earned, lots: x.lots ?? x.trading_lots, volume: x.volume ?? x.trading_volume, last_sync_at: x.last_sync_at || x.last_synced_at })),
   'GET /api/admin/referrals/user/:id/details': (d) => { const s = d.summary || {}; return { ...d, summary: { total_referred: s.total_referred ?? s.total_referred_users ?? 0, total_volume: s.total_volume || 0, total_reward_cents: c(s.total_reward), claimed_cents: c(s.claimed_reward), pending_cents: c(s.pending_reward) }, config: { ...(d.config || {}), is_default: d.config ? !d.config.custom : true }, referred: arr(d.referred || d.referred_users).map((u) => ({ ...u, joined_at: u.joined_at || u.created_at, volume: u.volume ?? u.trading_volume ?? 0, reward_cents: c(u.reward) })) }; },
   'GET /api/admin/wallet-reviews': (d) => { const items = d.reviews || d.items || []; const counts = {}; items.forEach((r) => { counts[r.status] = (counts[r.status] || 0) + 1; }); return { ...d, counts: d.counts || counts, drive: d.drive || { connected: !!(d.gdrive && d.gdrive.connected), configured: !!(d.gdrive && d.gdrive.connected), email: d.gdrive && d.gdrive.email, storage: d.gdrive && d.gdrive.storage }, reviews: items.map((r) => ({ ...r, user: uLite(r.user), video: r.video ? { seconds: r.video.seconds, mb: r.video.mb ?? r.video.size_mb } : null, uids: r.uids || r.approved_uids || [], shared_count: r.shared_count ?? r.shared_with_accounts ?? 0 })) }; },
-  'GET /api/admin/crypto-payouts': (d) => ({ exchanges: d.exchanges || ['Binance', 'OKX', 'Bybit', 'Bitget', 'MEXC'], batches: (Array.isArray(d) ? d : d.batches || []).map(batch) }),
+  'GET /api/admin/crypto-payouts': (d) => ({ exchanges: d.exchanges || filterVenues(['Binance', 'OKX', 'Bybit', 'Bitget', 'MEXC']), batches: (Array.isArray(d) ? d : d.batches || []).map(batch) }),
   'GET /api/admin/crypto-payouts/:id': (d) => batch(d),
   'POST /api/admin/crypto-payouts/:id': (d) => batch(d),
   'POST /api/admin/crypto-payouts': (d) => batch(d),

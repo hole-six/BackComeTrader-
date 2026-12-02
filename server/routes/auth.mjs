@@ -112,7 +112,7 @@ export function registerAuthRoutes(route, app) {
     redirect(ctx.res, buildAuthUrl(config.google, { state, nonce, challenge, locale }));
   }
   route('GET', '/api/auth/google', googleStart);
-  route('GET', '/api/auth/google/start', googleStart); // app.backcom.io's path (?locale=&remember=&ref=)
+  route('GET', '/api/auth/google/start', googleStart); // the source app's path (?locale=&remember=&ref=)
 
   route('GET', '/api/auth/google/callback', async (ctx) => {
     if (!config.google.configured) return fail(ctx.res, 503, 'google_not_configured');
@@ -223,7 +223,9 @@ export function registerAuthRoutes(route, app) {
     }
     if (wantsJson) return ok(ctx.res, { user: users.toPublic(user) }, 'email_verified');
     const signedIn = sessions.resolve(ctx.req, ctx.res, ctx.cookies);
-    redirect(ctx.res, signedIn && signedIn.user_id === user.id ? '/app/dashboard?verified=1' : '/app/login?verified=1');
+    // the app's own scheme: EN at /app, VI at /vi/app (the verify mail is sent in the user's locale)
+    const base = user.locale === 'en' ? '/app' : '/vi/app';
+    redirect(ctx.res, signedIn && signedIn.user_id === user.id ? `${base}/dashboard?verified=1` : `${base}/login?verified=1`);
   });
 
   route('POST', '/api/auth/verify/resend', async (ctx) => {

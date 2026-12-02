@@ -1,7 +1,8 @@
-/* BackComTrader /app/dashboard runtime (ES module). OWNER: app builder 1.
- * Ports pages_dashboard + chunk 5940 of app.backcom.io (REA ledger APP-69…APP-81). Pure functions are exported for the
- * parity suite (devtools/parity-app-4371.cjs): monthBuckets, monthLabel, aggregate, yTick, kpis, accountRows,
- * activityDate, forexRef, niceTicks.
+/* BackComTrader /app/dashboard runtime (ES module). OWNER: app UI v2.
+ * Dashboard logic (REA ledger APP-69…APP-81) on the v2 bento: balance hero, rebate trend chart, KPIs, the 3 supported
+ * broker cards (Exness, XM, Vantage: docs/DECISIONS.md "Supported brokers"), recent activity, next steps and For you.
+ * Pure functions are exported for the parity suite (devtools/parity-app-4371.cjs): monthBuckets, monthLabel, aggregate,
+ * yTick, kpis, accountRows, brokerRows, nextSteps, activityDate, forexRef, niceTicks.
  */
 import { api, auth, t, lang, fmt, ls, appHref, isDemo } from './api.js';
 import { ready, toast } from './shell.js';
@@ -63,7 +64,12 @@ export function niceTicks(max, count = 5) {
   return Array.from({ length: count }, (_, i) => i * step);
 }
 /** Forex account reference shown in My Accounts. */
-export const forexRef = (cd) => { const c = cd || {}; return String(c.client_uid ?? c.mt5_account ?? c.mt4_account ?? c.account ?? c.email ?? ''); };
+export const forexRef = (cd) => { const c = cd || {}; return String(c.client_uid ?? c.mt5_account ?? c.mt4_account ?? c.account ?? c.account_id ?? c.email ?? ''); };
+// Crypto venues: hidden while none is in window.BC_SUPPORTED (src/config/brokers.mjs), so the crypto endpoints are skipped.
+const CRYPTO_SLUGS = ['okx', 'bybit', 'bingx', 'binance', 'bitget', 'mexc', 'gate-io', 'kucoin', 'bitunix'];
+export const SUPPORTED = (W.BC_SUPPORTED && W.BC_SUPPORTED.length ? W.BC_SUPPORTED : ['exness', 'xm', 'vantage']).map(String);
+export const cryptoOn = () => SUPPORTED.some((s) => CRYPTO_SLUGS.includes(s));
+const slugOf = (name) => String(name || '').toLowerCase().replace(/\s+markets?$/, '').replace(/[^a-z0-9-]/g, '');
 /** Dashboard KPI + balance values (APP-72/73). stats values accept {value} objects or plain numbers. */
 export function kpis(summary, stats, forex, crypto) {
   const v = (x) => (x && typeof x === 'object' ? num(x.value) : num(x));
@@ -77,6 +83,28 @@ export function kpis(summary, stats, forex, crypto) {
     available, withdrawn: Number((summary && summary.withdraw && summary.withdraw.completed) || 0), withdrawing: Number((summary && summary.withdraw && summary.withdraw.pending) || 0),
     earned, pending, volume, forexRebate: fx.rebate, lots: fx.lots, activeCrypto: vc, activeForex: vf,
   };
+}
+/** Broker cards (v2): one row per supported broker with its linked forex accounts, best status, earned and lots. */
+export function brokerRows(forex, supported = SUPPORTED) {
+  const rank = { verified: 3, pending: 2, rejected: 1, inactive: 0 };
+  return supported.filter((s) => !CRYPTO_SLUGS.includes(s)).map((slug) => {
+    const acc = (forex || []).filter((e) => slugOf(e.exchange && (e.exchange.slug || e.exchange.name)) === slug);
+    const best = acc.map((e) => fmt.statusGroup(e.status)).sort((a, b) => rank[b] - rank[a])[0] || 'none';
+    return { slug, accounts: acc, status: best, earned: acc.reduce((a, e) => a + num(e.rebate_earned), 0), lots: acc.reduce((a, e) => a + num(e.trading_lots), 0), ref: acc[0] ? forexRef(acc[0].connection_data) : '', id: acc[0] && acc[0].id };
+  });
+}
+/** Next steps (v2): ordered checklist from the profile and the linked brokers; done items move to the end. */
+export function nextSteps(u, forex, supported = SUPPORTED) {
+  const user = u || {}; const brokers = supported.filter((s) => !CRYPTO_SLUGS.includes(s)).length;
+  const linked = new Set((forex || []).filter((e) => fmt.statusGroup(e.status) !== 'rejected').map((e) => slugOf(e.exchange && (e.exchange.slug || e.exchange.name)))).size;
+  const list = [
+    { key: 'verify', ic: 'mail', done: user.email_verified_at != null },
+    linked ? { key: 'more', ic: 'plus', done: linked >= brokers, n: linked, hrefKey: 'connect' } : { key: 'connect', ic: 'plus', done: false },
+    { key: 'telegram', ic: 'send', done: !!user.telegram_id },
+    { key: 'twofa', ic: 'shield', done: !!user.two_factor_enabled },
+    { key: 'refer', ic: 'users', done: false },
+  ];
+  return [...list.filter((x) => !x.done), ...list.filter((x) => x.done)];
 }
 /** My Accounts rows: crypto + forex, sorted by earned desc, top 5. */
 export function accountRows(crypto, forex) {
@@ -205,7 +233,7 @@ function drawChart() {
   $('[data-legend]', chartRoot).innerHTML = agg.series.length && !empty ? agg.series.map((s) => `<li><span style="background:${s.color}"></span>${esc(s.name)}</li>`).join('') : '';
   const plot = $('[data-plot]', chartRoot);
   if (empty) { plot.innerHTML = $('[data-empty]', chartRoot).innerHTML; return; }
-  const W0 = Math.max(200, Math.round(plot.clientWidth || 600)), H0 = 220;
+  const W0 = Math.max(200, Math.round(plot.clientWidth || 600)), H0 = Math.max(180, Math.round(plot.clientHeight || 220));
   const m = { t: 4, r: 4, b: 24, l: 48 };
   const pw = W0 - m.l - m.r, ph = H0 - m.t - m.b;
   const maxV = Math.max(0, ...agg.rows.map((r) => agg.series.reduce((a, s) => a + Number(r[s.key] || 0), 0)));
@@ -246,21 +274,60 @@ $$('[data-period]', chartRoot).forEach((b) => b.addEventListener('click', () => 
 if (W.ResizeObserver) { let rw = 0; new ResizeObserver((e) => { const w = Math.round(e[0].contentRect.width); if (w !== rw) { rw = w; if (chart.data && !chart.loading) drawChart(); } }).observe($('[data-plot]', chartRoot)); }
 W.addEventListener('bc:theme', () => { if (chart.data) drawChart(); });
 
-// ------------------------------------------------------------------------------------------- accounts + activity
-function renderAccounts(crypto, forex) {
-  const body = $('[data-acc-body]'); const rows = accountRows(crypto, forex);
-  const cnt = $('[data-acc-count]');
-  if (!rows.length) { body.innerHTML = $('[data-acc-empty]').innerHTML; cnt.hidden = true; return; }
-  cnt.hidden = false; cnt.textContent = cnt.dataset.tpl.replace('{c}', (crypto || []).length).replace('{f}', (forex || []).length);
-  body.innerHTML = `<ul class="da-list">${rows.map((r) => {
-    const g = fmt.statusGroup(r.status);
-    const chip = g === 'verified' ? '' : `<span class="ap-chip is-${g} da-chip">${esc(body.dataset['st' + g[0].toUpperCase() + g.slice(1)])}</span>`;
-    return `<li><a href="${r.kind === 'crypto' ? body.dataset.hrefCrypto : body.dataset.hrefForex}" class="da-row">${logoTile(r.name, r.logo)}<div class="da-mid"><div class="da-nm"><p>${esc(r.name)}</p><span class="da-kind">${esc(r.kind === 'crypto' ? body.dataset.lCrypto : body.dataset.lForex)}</span></div><p class="da-ref">${esc(r.ref)}</p></div><div class="da-r"><p class="da-amt">$${money(r.earned)}</p>${chip}</div></a></li>`;
-  }).join('')}</ul>${$('[data-acc-foot]').innerHTML}`;
+// ------------------------------------------------------------------------------------------- broker cards + activity + next steps
+const SVG = (p) => `<svg class="ap-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
+const IC = {
+  mail: '<rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="m4 7 8 6 8-6"/>',
+  plus: '<path d="M12 5v14M5 12h14"/>',
+  send: '<path d="M21 3 10 14M21 3l-6.5 18-4.5-7-7-4.5z"/>',
+  shield: '<path d="M12 3.5 4.5 6.5v5.2c0 4.4 3.2 7.8 7.5 8.8 4.3-1 7.5-4.4 7.5-8.8V6.5z"/><path d="m8.8 12 2.2 2.2 4.2-4.4"/>',
+  users: '<circle cx="9" cy="8" r="3"/><path d="M3.5 19.5c.5-3.2 2.7-5 5.5-5s5 1.8 5.5 5"/><circle cx="17" cy="9" r="2.4"/><path d="M15.6 14.6c2.4-.3 4.4 1.1 4.9 4.4"/>',
+  check: '<path d="m5 12.5 4.5 4.5L19 7.5"/>',
+};
+function renderBrokers(forex) {
+  const box = $('[data-brokers]'); if (!box) return; const L = box.dataset;
+  for (const r of brokerRows(forex)) {
+    const card = $(`[data-broker="${r.slug}"]`, box); if (!card) continue;
+    const st = r.status === 'verified' ? ['verified', L.lConnected] : r.status === 'pending' ? ['pending', L.lPending] : r.status === 'rejected' ? ['rejected', L.lRejected] : ['inactive', L.lNone];
+    card.dataset.status = r.status;
+    $('[data-st]', card).innerHTML = `<span class="ap-chip is-${st[0]}">${esc(st[1])}</span>`;
+    $('[data-ref]', card).textContent = r.accounts.length ? `${r.ref}${r.accounts.length > 1 ? ' · ' + L.lAccounts.replace('{n}', r.accounts.length) : ''}` : '—';
+    $('[data-earned]', card).textContent = '$' + money(r.earned);
+    $('[data-lots]', card).textContent = money(r.lots);
+    const main = $('[data-main]', card);
+    if (r.status === 'verified' || r.status === 'pending') { main.textContent = main.dataset.lView; main.href = r.id != null && r.status === 'verified' ? appHref('/rebates/forex/detail') + '?id=' + encodeURIComponent(r.id) : main.dataset.hrefView; }
+    else main.textContent = main.dataset.lConnect;
+  }
 }
-function renderActivity(items) {
+function bindCodeCopy() {
+  $$('[data-copy-code]').forEach((b) => b.addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(b.dataset.copyCode); } catch (e) { return; }
+    toast(b.dataset.lCopied); b.classList.add('is-copied'); setTimeout(() => b.classList.remove('is-copied'), 1400);
+  }));
+}
+function renderSteps(u, forex) {
+  const box = $('[data-steps]'); if (!box) return;
+  const L = $('.dns-i18n', box).dataset; const tpl = $('[data-step-tpl]', box); const list = $('[data-steps-list]', box);
+  const steps = nextSteps(u, forex); const todo = steps.filter((x) => !x.done).length;
+  list.innerHTML = '';
+  for (const s of steps) {
+    const li = tpl.content.firstElementChild.cloneNode(true); const a = $('.dns-a', li);
+    if (s.done) li.classList.add('is-done');
+    a.href = L['href' + (s.hrefKey || s.key)[0].toUpperCase() + (s.hrefKey || s.key).slice(1)];
+    $('.dns-ic', li).innerHTML = SVG(s.done ? IC.check : IC[s.ic] || IC.plus);
+    $('.dns-t', li).textContent = L[s.key];
+    $('.dns-d', li).textContent = (L[s.key + 'D'] || '').replace('{n}', s.n || 0);
+    if (s.done) a.setAttribute('aria-label', `${L[s.key]} ✓`);
+    list.appendChild(li);
+  }
+  const prog = $('[data-steps-prog]', box); prog.hidden = false; prog.textContent = `${steps.length - todo}/${steps.length}`;
+  prog.style.setProperty('--p', `${Math.round(((steps.length - todo) / steps.length) * 100)}%`);
+  if (!todo) list.insertAdjacentHTML('afterbegin', `<li class="dns-all">${esc(L.done)}</li>`);
+}
+function renderActivity(items, failed) {
   const body = $('[data-act-body]'); const ds = body.dataset;
-  if (!items.length) { body.innerHTML = `<p class="dact-empty">${esc(ds.empty)}</p>`; return; }
+  if (failed) { body.innerHTML = `<div class="ap-state is-error"><img src="/assets/img/icons3d/bc-ic-risk-256.webp" alt="" width="84" height="84" loading="lazy"><p class="ap-state-t">${esc(ds.lError)}</p><button type="button" class="ap-btn-ghost is-sm" data-retry>${esc(ds.lRetry)}</button></div>`; $('[data-retry]', body).addEventListener('click', () => location.reload()); return; }
+  if (!items.length) { body.innerHTML = `<div class="ap-state dact-state"><img src="/assets/img/icons3d/bc-empty-state.webp" alt="" width="84" height="84" loading="lazy"><p class="ap-state-t dact-empty">${esc(ds.empty)}</p><p class="ap-state-d">${esc(ds.emptyD)}</p></div>`; return; }
   body.innerHTML = `<ul class="dact-list">${items.map((e) => {
     const wd = e.type === 'withdraw', ref = String(e.type) === 'referral_reward';
     const st = STATUS[e.status] || STATUS.pending;
@@ -358,6 +425,7 @@ function verifyBanner(u) {
 
 // ------------------------------------------------------------------------------------------- boot
 initCarousel();
+bindCodeCopy();
 ready.then(async (u) => {
   if (!u) return;
   renderWelcome(u);
@@ -366,23 +434,26 @@ ready.then(async (u) => {
   if (!u.telegram_id) api.get('/api/user/profile').then((r) => { const p = r.ok && r.data ? r.data.user || r.data : null; verifyBanner(p ? { ...u, email_verified_at: p.email_verified_at === undefined ? u.email_verified_at : p.email_verified_at, email: p.email || u.email } : u); });
   maybeTelegramPrompt(u);
   loadChart('6m');
-  // Promise.all(summary, stats) → balance + KPIs + recent activity; allSettled(crypto, forex) → accounts
+  // Promise.all(summary, stats) → balance + KPIs + recent activity; allSettled(forex[, crypto]) → broker cards + next steps.
+  // The crypto list (GET /user/user-exchanges) is only read while a crypto venue is supported (src/config/brokers.mjs).
   const [sumR, statR] = await Promise.all([api.get('/api/user/transactions/summary'), api.get('/api/user/dashboard/stats')]);
   if (!sumR.ok || !statR.ok) toast(t('dashboard:toast.loading_error'), { type: 'error' });
   const summary = sumR.ok && sumR.data ? sumR.data.summary : null;
   const txs = sumR.ok && sumR.data && sumR.data.transactions ? sumR.data.transactions.data || [] : [];
   const stats = statR.ok ? statR.data : null;
-  const [cR, fR] = await Promise.allSettled([api.get('/api/user/user-exchanges'), api.get('/api/user/user-forex-exchanges')]);
-  const crypto = cR.status === 'fulfilled' && cR.value.ok && cR.value.data ? (cR.value.data.data || cR.value.data || []) : [];
+  const [fR, cR] = await Promise.allSettled([api.get('/api/user/user-forex-exchanges'), cryptoOn() ? api.get('/api/user/user-exchanges') : Promise.resolve(null)]);
   const forex = fR.status === 'fulfilled' && fR.value.ok && Array.isArray(fR.value.data) ? fR.value.data : [];
+  const crypto = cR.status === 'fulfilled' && cR.value && cR.value.ok && cR.value.data ? (cR.value.data.data || cR.value.data || []) : [];
   const k = kpis(summary, stats, forex, crypto);
   renderBalance(k);
+  const linked = brokerRows(forex).filter((r) => r.status === 'verified').length;
   setKpi('earned', null, k.pending > 0 ? t('dashboard:home.kpi.pending', { amount: '$' + money(k.pending) }) : t('dashboard:home.kpi.earned_hint'), k.earned);
   setKpi('forex', null, t('dashboard:home.kpi.forex_hint'), k.forexRebate);
-  setKpi('volume', fmt.volume(k.volume), t('dashboard:home.kpi.volume_hint', { lots: money(k.lots) }));
-  setKpi('accounts', String(k.activeCrypto + k.activeForex), t('dashboard:home.kpi.accounts_hint', { crypto: k.activeCrypto, forex: k.activeForex }));
-  renderActivity(txs.slice(0, 7));
-  renderAccounts(Array.isArray(crypto) ? crypto : [], forex);
+  setKpi('lots', money(k.lots), t('app:kpi_lots_hint'));
+  setKpi('accounts', String(k.activeCrypto + k.activeForex), t('app:kpi_accounts_hint', { n: linked }));
+  renderActivity(txs.slice(0, 7), !sumR.ok);
+  renderBrokers(forex);
+  renderSteps(u, forex);
   const camp = await api.get('/api/campaigns');
   const list = camp.ok && camp.data && Array.isArray(camp.data.campaigns) ? camp.data.campaigns : [];
   renderCampaigns(list.filter((c) => c.tag === 'Backcom' || c.exchange_name === 'Backcom').sort((a, b) => new Date(b.created_at || b.start_date) - new Date(a.created_at || a.start_date)));

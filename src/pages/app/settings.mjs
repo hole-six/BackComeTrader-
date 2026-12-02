@@ -55,7 +55,7 @@ function wallets(lang, t) {
   return `${head(w('title') === 'Whitelist Addresses' ? t('dashboard/settings:nav.wallets') : t('dashboard/settings:nav.wallets'), w('description'), `<a class="ap-btn-ghost st-head-btn" href="${link(lang, '/rebates/withdraw')}">${icon('arrowUpRight')}${esc(t('dashboard/navigation:withdraw'))}</a>`)}
 <section class="ap-card st-card"><div class="st-row"><h2 class="pk-h2">${esc(w('addresses.title'))}</h2><span class="pk-chip is-count" data-st-wcount>${esc(t('dashboard/settings:wallets_count', { n: 0 }))}</span></div><div class="st-wlist" data-st-wlist>${skel('is-h16 is-wfull')}</div></section>
 <form class="ap-card st-card" data-st-wadd novalidate><h2 class="pk-h2">${esc(w('add_addresses.title'))}</h2>
-<p class="st-note">${esc(t('dashboard/settings:whitelist.uid_only_hint'))} <a href="${link(lang, '/rebates/connect?type=crypto')}">${esc(t('dashboard/settings:whitelist.uid_only_link'))}</a></p>
+<p class="st-note">${esc(t('app:wallet_note'))}</p>
 <div class="st-wrow"><label class="pk-field st-wnet"><span class="ap-label">${esc(w('add_addresses.network'))}</span><span class="pk-select"><select class="ap-input" name="chain" data-st-net></select>${icon('chevronDown')}</span></label>
 <label class="pk-field st-waddr"><span class="ap-label">${esc(w('add_addresses.address'))}</span><input class="ap-input" name="address" placeholder="${esc(w('add_addresses.address_placeholder'))}" autocomplete="off"><span class="ap-err" data-err="address"></span></label>
 <label class="pk-field st-wlabel"><span class="ap-label">${esc(w('add_addresses.label'))}</span><input class="ap-input" name="label" placeholder="${esc(w('addresses.unnamed_address'))}" autocomplete="off"><span class="ap-err" data-err="label"></span></label></div>

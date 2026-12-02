@@ -13,7 +13,7 @@ export const TOOLS = [
   { slug: 'economic-calendar', cat: 'forex', ic: 'calendar', muse: 'bc-ic-economic-calendar', mod: 'econcal', js: ['/assets/js/pages/tools-econcal.js'], pub: { vi: '/vi/tools/economic-calendar', en: '/en/tools/economic-calendar' } },
   { slug: 'position-size-calculator', cat: 'forex', ic: 'scale', muse: 'bc-ic-position-size', mod: 'lotsize', js: ['/assets/js/pages/tools-lotsize.js'], pub: { vi: '/vi/tools/position-size-calculator', en: '/en/tools/position-size-calculator' } },
   { slug: 'candlestick-patterns', cat: 'reference', ic: 'bars', muse: 'bc-ic-candlestick', mod: 'candlestick', js: ['/assets/js/pages/tools-candlestick.js'], pub: { vi: '/vi/tools/candlestick-patterns', en: '/en/tools/candlestick-patterns' } },
-  { slug: 'fear-greed-index', cat: 'crypto', ic: 'bolt', muse: 'bc-ic-fear-greed', mod: 'feargreed', js: ['/assets/js/pages/tools-feargreed.js'], pub: { vi: '/vi/tools/chi-so-so-hai-tham-lam', en: '/en/tools/fear-greed-index' } },
+  { slug: 'fear-greed-index', cat: 'sentiment', ic: 'bolt', muse: 'bc-ic-fear-greed', mod: 'feargreed', js: ['/assets/js/pages/tools-feargreed.js'], pub: { vi: '/vi/tools/chi-so-so-hai-tham-lam', en: '/en/tools/fear-greed-index' } },
 ];
 const COMPARE = { slug: 'rebate-comparison', cat: 'forex', ic: 'compare', muse: 'bc-ic-compare', pub: { vi: '/vi/so-sanh-hoan-phi-cac-san', en: '/en/so-sanh-hoan-phi-cac-san' } };
 const EXTRA = {

@@ -11,6 +11,7 @@ import { tx } from '../lib/db.mjs';
 import { HttpError } from '../lib/http.mjs';
 import { fmt } from '../lib/money.mjs';
 import { LedgerError } from '../lib/ledger.mjs';
+import { effectiveNetworks } from '../lib/settings.mjs';
 
 export const WITHDRAW_TRANSITIONS = { pending: ['approved', 'rejected'], approved: ['completed'], completed: [], rejected: [] };
 
@@ -102,7 +103,7 @@ export class Money {
   /** Validate a withdraw request against settings `withdraw.*`. Returns {network, feeCents}. */
   checkWithdraw(user, { amountCents, network, address }) {
     const s = this.app.settings;
-    const networks = s.get('withdraw.networks') || {};
+    const networks = effectiveNetworks(s, this.app.venues);
     const limits = s.get('withdraw.limits') || {};
     const errors = {};
     const net = networks[network];

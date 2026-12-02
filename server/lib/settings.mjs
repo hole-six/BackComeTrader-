@@ -72,3 +72,18 @@ export class Settings {
     }));
   }
 }
+
+/**
+ * withdraw.networks as users see them: an internal-transfer method tied to an exchange (Binance/OKX/Bybit/... UID) is
+ * 'inactive' while that exchange is not offered (server/lib/supported.mjs), whatever the stored setting says, and is
+ * flagged `venue_hidden` so the admin can tell why. On-chain networks (TRC20, BEP20) are unaffected.
+ */
+export function effectiveNetworks(settings, venues) {
+  const n = settings.get('withdraw.networks') || {};
+  const out = {};
+  for (const [code, v] of Object.entries(n)) {
+    const hidden = Boolean(v && v.exchange) && venues && !venues.has(v.exchange);
+    out[code] = hidden ? { ...v, status: 'inactive', venue_hidden: true } : v;
+  }
+  return out;
+}

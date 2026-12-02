@@ -1,4 +1,4 @@
-// Row -> JSON shapes shared by the user and admin APIs (same field names as app.backcom.io).
+// Row -> JSON shapes shared by the user and admin APIs (same field names as the source app).
 import { iso, json } from './api.mjs';
 import { fmt, num } from './money.mjs';
 
@@ -66,11 +66,14 @@ export function userExchangeShape(r, { admin = false } = {}) {
   return out;
 }
 
-export function forexShape(r, { admin = false } = {}) {
+export function forexShape(r, { admin = false, codeSent = null } = {}) {
+  // e-mail-identified link (uid = broker account e-mail): the app asks for the 6-digit code until it is verified
+  const byEmail = String(r.uid ?? '').includes('@');
   const out = {
     id: r.id, user_id: r.user_id, uid: r.uid, account_number: r.account_number, status: r.status, reject_reason: r.reject_reason,
     rebate_earned: num(r.rebate_earned_cents), trading_lots: r.trading_lots, trading_volume: r.trading_volume,
     connection_data: json(r.connection_data, {}), email_verified: Boolean(r.email_verified_at),
+    email_verification_required: codeSent ?? (byEmail && !r.email_verified_at && r.status === 'pending'),
     exchange: { id: r.exchange_id, name: r.ex_name ?? null, logo: r.ex_logo ?? null, slug: r.ex_slug ?? null },
     pending: { included: false, amount: 0 },
     last_sync_at: iso(r.last_sync_at), created_at: iso(r.created_at), updated_at: iso(r.updated_at),

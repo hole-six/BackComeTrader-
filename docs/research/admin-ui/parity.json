@@ -2,10 +2,10 @@
  "summary": {
   "suite": "parity-admin",
   "base": "http://localhost:4402",
-  "at": "2026-12-02T03:54:35.555Z",
-  "seconds": 244,
-  "checks": 83,
-  "passed": 83,
+  "at": "2026-12-02T06:51:33.048Z",
+  "seconds": 196,
+  "checks": 85,
+  "passed": 85,
   "failed": 0,
   "server_side": 15
  },
@@ -24,9 +24,9 @@
   },
   {
    "id": "ADM-5.a",
-   "name": "Sidebar carries the 45 source links (+4 BackComTrader additions) in 7 groups",
+   "name": "Sidebar carries the 45 source links (+4 BackComTrader additions, -2 crypto-only while crypto is off) in 7 groups",
    "pass": true,
-   "detail": "links=49"
+   "detail": "links=47"
   },
   {
    "id": "ADM-5.b",
@@ -79,7 +79,7 @@
   },
   {
    "id": "ADM-67.a",
-   "name": "Control center: 5 pending-task cards linking to their queues",
+   "name": "Control center: 3 pending-task cards linking to their queues (the 2 crypto cards hidden while crypto is off)",
    "pass": true,
    "detail": ""
   },
@@ -109,7 +109,7 @@
   },
   {
    "id": "ADM-66.b",
-   "name": "Jobs table, worker log, exchange API health, forex config and the Binance session card",
+   "name": "Jobs table, worker log and forex config; the crypto API health and Binance session cards are hidden while crypto is off",
    "pass": true,
    "detail": ""
   },
@@ -174,6 +174,18 @@
    "detail": ""
   },
   {
+   "id": "SB-1.user-exchanges",
+   "name": "/admin/user-exchanges shows the disabled-feature notice while no crypto venue is offered",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "id": "SB-1.crypto-payouts",
+   "name": "/admin/crypto-payouts shows the disabled-feature notice while no crypto venue is offered",
+   "pass": true,
+   "detail": ""
+  },
+  {
    "id": "ADM-3",
    "name": "Money actions show the root-admin e-mail-code step",
    "pass": true,
@@ -183,7 +195,7 @@
    "id": "ADM-39.a",
    "name": "Wallet adjust: adjust-code then PUT /wallets/{id} with the code; balance updates",
    "pass": true,
-   "detail": "{\"before\":\"ai.ngo12@demo.invalid\\nVí 29.37\",\"after\":\"ai.ngo12@demo.invalid\\nVí 41.71\"}"
+   "detail": "{\"before\":\"i.ngo12@demo.invalid\\nVí 938.74\",\"after\":\"i.ngo12@demo.invalid\\nVí 951.08\"}"
   },
   {
    "id": "ADM-7.a",
@@ -418,7 +430,7 @@
   },
   {
    "id": "ADM-65",
-   "name": "Settings: PUT {key, value} then \"Về mặc định\" (confirm) DELETEs {key}; groups nav",
+   "name": "Settings: PUT {key, value} then \"Về mặc định\" (confirm) DELETEs {key}; groups nav (5 groups: the crypto-rebates group is hidden while crypto is off)",
    "pass": true,
    "detail": ""
   },
@@ -438,7 +450,7 @@
    "id": "X-integrations",
    "name": "Integrations & Keys: configured / missing per integration with env names; \"How to get it\" opens docs/KEYS.md at the matching section",
    "pass": true,
-   "detail": "{\"cards\":11,\"miss\":7,\"href\":\"/admin/integrations/keys?k=google_oauth\",\"hit\":1}"
+   "detail": "{\"cards\":9,\"miss\":5,\"href\":\"/admin/integrations/keys?k=google_oauth\",\"hit\":1}"
   },
   {
    "id": "X-audit",
@@ -504,7 +516,7 @@
    "id": "X-live.a",
    "name": "Live mode: dashboard renders the server answer (decimals → cents: 150.50 USDT pending, 12.34 cashback), no Demo badge",
    "pass": true,
-   "detail": "{\"badge\":false,\"t\":\"Trung Tâm Điều Hành\\n\\n3 việc đang chờ xử lý.\\n\\nCập nhật 10:53\\nLàm mới\\n2\\nLệnh rút chờ duyệt\\n150.50 USDT · cũ nhất 1 ngày trước\\n0\\nĐợt hoàn phí crypto chờ duyệt\\n—\\n1\\nKết nối sàn crypto chờ duyệt\\ncũ nhất 1 ngày trước\\n0\\nKết nối forex chờ duyệt\\n—\\n0\\nJob lỗi trong 24 giờ\\nxem System Status\\nCashback cộng hôm nay\\n12.34USDT\\n▲ 100%\\n0 khoản · so với hôm qua (0.00)\\nRút đã chi hôm nay\\n100.00USDT\\n▲ 100%\\n1 lệnh rút mớ\"}"
+   "detail": "{\"badge\":false,\"t\":\"Trung Tâm Điều Hành\\n\\n3 việc đang chờ xử lý.\\n\\nCập nhật 13:50\\nLàm mới\\n2\\nLệnh rút chờ duyệt\\n150.50 USDT · cũ nhất 1 ngày trước\\n0\\nKết nối forex chờ duyệt\\n—\\n0\\nJob lỗi trong 24 giờ\\nxem System Status\\nCashback cộng hôm nay\\n12.34USDT\\n▲ 100%\\n0 khoản · so với hôm qua (0.00)\\nRút đã chi hôm nay\\n100.00USDT\\n▲ 100%\\n1 lệnh rút mới tạo hôm nay\\nKhách mới hôm nay\\n3\\n▲ 200%\\n5 khách đã đăng nhập hôm nay\\nKết nối sàn mới \"}"
   },
   {
    "id": "X-live.b",
@@ -516,7 +528,7 @@
    "id": "X-live.c",
    "name": "Live mode: a v1-missing feature shows the \"chưa có trên backend v1\" notice instead of fake data",
    "pass": true,
-   "detail": "Link Rút Gọn\n\nMọi link go.backcom (link ref sàn, link trong bài, trang bio) và click đến từ đâu. Đã lọc bot, mỗi trình duyệt tối đa 3 click/link/ngày.\n\nHôm nay\n7 ngày\n14 ngày\n30 ngày\n90 ngày\nTạo Link\nTất Cả Link\nClick Từ Đâu\nĐăng Ký App\nGắn Với Sàn\n\nTính năng này chưa có trên backend v1 (ADM-95).\n\nR"
+   "detail": "Link Rút Gọn\n\nMọi link backcomtrader.vn/go (link ref sàn, link trong bài, trang bio) và click đến từ đâu. Đã lọc bot, mỗi trình duyệt tối đa 3 click/link/ngày.\n\nHôm nay\n7 ngày\n14 ngày\n30 ngày\n90 ngày\nTạo Link\nTất Cả Link\nClick Từ Đâu\nĐăng Ký App\nGắn Với Sàn\n\nTính năng này chưa có trên backend v1 (AD"
   },
   {
    "id": "X-live.d",

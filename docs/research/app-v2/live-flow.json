@@ -1,0 +1,134 @@
+{
+  "at": "2026-12-02T06:49:43.652Z",
+  "base": "http://localhost:4473",
+  "passed": 21,
+  "failed": 0,
+  "results": [
+    {
+      "id": "REG-1",
+      "name": "Customer registers in /vi/app/register against the real API; the verify mail reaches the mail catcher",
+      "pass": true,
+      "detail": "{\"status\":201,\"msg\":null,\"token\":true}"
+    },
+    {
+      "id": "REG-2",
+      "name": "Opening the mailed link verifies the e-mail (users.email_verified_at set) and lands in the app",
+      "pass": true,
+      "detail": "{\"landed\":\"/vi/app/login\",\"verified\":1796194099965}"
+    },
+    {
+      "id": "REG-3",
+      "name": "Customer signs in through /vi/app/login (session cookie)",
+      "pass": true,
+      "detail": "{\"status\":200,\"landed\":\"/vi/app/dashboard\"}"
+    },
+    {
+      "id": "REG-4",
+      "name": "/vi/app/dashboard renders for the signed-in customer (no redirect to login)",
+      "pass": true,
+      "detail": "/vi/app/dashboard"
+    },
+    {
+      "id": "FX-0",
+      "name": "The connect picker lists only Exness, XM, Vantage from the live /api/exchanges",
+      "pass": true,
+      "detail": "[\"Exness\",\"XM\",\"Vantage\"]"
+    },
+    {
+      "id": "FX-1",
+      "name": "Customer requests an Exness link with the Exness account e-mail in /vi/app/rebates/connect (partner code bc1000, change-partner guide with one.toexness.com/a/bc1000)",
+      "pass": true,
+      "detail": "{\"status\":201,\"msg\":\"created\",\"link\":{\"id\":1,\"uid\":\"lan.exness@example.test\",\"status\":\"pending\",\"slug\":\"exness\"}}"
+    },
+    {
+      "id": "FX-2",
+      "name": "The code goes to the Exness account e-mail; typing it in the app verifies the link (still pending for the admin)",
+      "pass": true,
+      "detail": "{\"code\":true,\"codeUi\":1,\"verify\":200,\"verified\":1796194137726,\"ui\":\"Kết Nối Sàn Forex Mở tài khoản qua BackComTrader, xác minh bạn là chủ tài khoản sàn và nhận hoàn phí cho mỗi lot giao dịch. Cách hoạt động SÀN ĐƯỢC HỖ TRỢ 3 Exn\"}"
+    },
+    {
+      "id": "ADM-0",
+      "name": "Admin (ADMIN_EMAILS) verifies by mail and signs in through the app login",
+      "pass": true,
+      "detail": "{\"token\":true,\"api\":200,\"ui\":200}"
+    },
+    {
+      "id": "ADM-1",
+      "name": "The pending Exness link is listed in /admin/user-forex-exchanges",
+      "pass": true,
+      "detail": "L Lan Tran trader@example.test UID Exness lan.exness@example.test · email đã xác minh Rebate: 0.00 · Volume: 0 · Lots: 0 Last Sync: — Pending 13:48 02/12/2026 "
+    },
+    {
+      "id": "ADM-2",
+      "name": "Admin approves it from the UI (dialog shows \"email verified\") and records MT5 81234567 from the partner area",
+      "pass": true,
+      "detail": "{\"status\":200,\"msg\":\"updated\",\"row\":{\"status\":\"approved\",\"account_number\":\"81234567\"},\"dialog\":\"Duyệt kết nối forex? Exness · lan.exness@example.test · email đã xác minh Số tài khoản MT / Client UID (khu vực đối tác, tuỳ chọn) Huỷ Approve\"}"
+    },
+    {
+      "id": "IMP-1",
+      "name": "Preview of the Exness report: the linked MT5 account matches, the unknown one does not",
+      "pass": true,
+      "detail": "{\"status\":200,\"totals\":{\"rows\":2,\"valid\":1,\"will_update\":1,\"issues\":1,\"volume\":0,\"cashback\":62.5,\"cashback_cents\":6250,\"fee_profit_cents\":6750},\"row\":{\"status\":\"valid\",\"cashback\":62.5}}"
+    },
+    {
+      "id": "IMP-2",
+      "name": "Import with the mailed root code credits the customer wallet",
+      "pass": true,
+      "detail": "{\"code\":200,\"import\":200,\"imported\":1,\"credited\":62.5,\"balance\":\"62.50\",\"rules\":\"{\\\"kind\\\":\\\"forex\\\",\\\"ib_share_pct\\\":100,\\\"unit\\\":\\\"USD/lot\\\",\\\"cadence\\\":\\\"daily\\\"}\"}"
+    },
+    {
+      "id": "IMP-3",
+      "name": "The customer dashboard shows the credited balance from the live API",
+      "pass": true,
+      "detail": "L Chào buổi chiều Lan Tran Silver UID AV0pH_0bzEFc52Hm SỐ DƯ KHẢ DỤNG $62.50 Đã rút $0.00 Đang rút $0.00 Rút Tiền Lịch Sử Kết nối sàn Rút Tiền Lịch Sử Nhận Thưởng Giới Thiệu Exness Turbo Hoàn Phí Theo"
+    },
+    {
+      "id": "WD-1",
+      "name": "Customer adds a TRC20 withdrawal wallet in /vi/app/settings/wallets and confirms the mailed OTP",
+      "pass": true,
+      "detail": "{\"chains\":[\"tron\",\"bsc\"],\"add\":201,\"msg\":\"otp_sent\",\"verify\":200,\"vmsg\":\"verified\",\"row\":{\"network\":\"tron\",\"address\":\"TQn9Y2khEsLJW1ChVWFMSMeRDow5KcbLSE\"}}"
+    },
+    {
+      "id": "WD-2",
+      "name": "Customer requests a 30 USDT withdrawal (TRC20) in /vi/app/rebates/withdraw and confirms the mailed OTP (pending)",
+      "pass": true,
+      "detail": "{\"summary\":\"TÓM TẮT Số tiền rút $30.00 Phí mạng −$2.50 Mạng TRON (TRC20) Đến TQn9Y2kh…KcbLSE Bạn nhận $27.50 Phí có thể chênh nhẹ tạ\",\"draft\":200,\"msg\":\"otp_sent\",\"verify\":201,\"vmsg\":\"withdraw_created\",\"tx\":{\"id\":2,\"status\":\"pending\"},\"ui\":\"Rút Tiền Chuyển hoàn phí bằng USDT về ví whitelist của chính bạn Lịch Sử Bạn đang có một lệnh rút chờ duyệt $30.00 đang \"}"
+    },
+    {
+      "id": "WD-3",
+      "name": "The withdrawal is listed in /admin/requests",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "WD-4",
+      "name": "Admin approves the payout with a TxID; transaction approved and the wallet debited",
+      "pass": true,
+      "detail": "{\"status\":200,\"msg\":\"updated\",\"row\":{\"status\":\"approved\",\"onchain_transaction_id\":\"0xlive1a235842809\"},\"balance\":\"32.50\"}"
+    },
+    {
+      "id": "WD-5",
+      "name": "The customer got the verify, rebate-credited and withdrawal-status e-mails",
+      "pass": true,
+      "detail": "[\"verify\",\"welcome\",\"login-alert\",\"uid-link-status\",\"rebate-credited\",\"security-code\",\"security-code\",\"withdrawal-status\",\"withdrawal-status\"]"
+    },
+    {
+      "id": "OPS-1",
+      "name": "Audit hash chain intact and the double-entry ledger balances",
+      "pass": true,
+      "detail": "{\"audit\":{\"ok\":true,\"rows\":4,\"brokenAt\":null},\"ledger\":{\"ok\":true,\"total\":0,\"unbalanced\":[],\"drift\":[]}}"
+    },
+    {
+      "id": "OPS-2",
+      "name": "No demo data was used (live API only)",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "id": "JS",
+      "name": "No JavaScript errors in the app or admin pages during the flow",
+      "pass": true,
+      "detail": "[]"
+    }
+  ]
+}

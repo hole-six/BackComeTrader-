@@ -23,7 +23,7 @@ async function login(t, email) {
 describe('admin ops endpoints (admin UI integration)', () => {
   let t, admin, user, exId;
   before(async () => {
-    t = await startApp({ google: false, env: { FB_LEADS_INGEST_TOKEN: 'fb-token-123' } });
+    t = await startApp({ google: false, env: { FB_LEADS_INGEST_TOKEN: 'fb-token-123', SUPPORTED_VENUES: 'exness,xm,vantage,form-exchange' } });
     await verified(t, 'admin@example.com');
     await verified(t, 'trader@example.com');
     admin = await login(t, 'admin@example.com');

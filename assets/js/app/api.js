@@ -1,6 +1,6 @@
 /* BackComTrader app — the ONLY data access layer (ES module). OWNER: app builder 1.
  *
- * It calls the same endpoints as app.backcom.io (docs/research/rea/app/endpoints.json, contract src/api/app.md), prefixed
+ * It calls the same endpoints as the source app (docs/research/rea/app/endpoints.json, contract src/api/app.md), prefixed
  * by a configurable API_BASE (<meta name="bct-api-base">, or window.BCT_API_BASE; default '' = same origin). When no
  * backend answers (network error, 404/405/501/502/503/504 without the JSON envelope, or 404 "not_found"), the call is
  * served by DEMO mode: handlers registered with registerMock(), backed by /assets/js/app/mock/*.json — realistic but
@@ -87,8 +87,9 @@ export function timeAgo(date, l = lang, now = Date.now()) {
   if (d < 30) return vi ? `${d} ngày trước` : `${d} day${d > 1 ? 's' : ''} ago`;
   return vi ? `${mo} tháng trước` : `${mo} month${mo > 1 ? 's' : ''} ago`;
 }
-/** Storage URL normaliser v(url) (pretty/5940): app(-v2).backcom.io|localhost /storage/... -> relative. */
-const STORAGE_RE = /^https?:\/\/(?:app(?:-v2)?\.backcom\.io|localhost(?::\d+)?|127\.0\.0\.1(?::\d+)?)(\/storage\/.*)$/;
+/** Storage URL normaliser v(url) (pretty/5940): the source app host|localhost /storage/... -> relative. */
+// any app(-v2).<domain> host (the legacy storage host included) or our own domain / localhost
+const STORAGE_RE = /^https?:\/\/(?:app(?:-v2)?\.[\w-]+\.[a-z]{2,}|(?:www\.)?backcomtrader\.vn|localhost(?::\d+)?|127\.0\.0\.1(?::\d+)?)(\/storage\/.*)$/;
 export function assetUrl(u) {
   if (!u) return null;
   const m = String(u).match(STORAGE_RE);

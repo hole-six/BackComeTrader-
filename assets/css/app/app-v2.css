@@ -1,0 +1,106 @@
+/* BackComTrader app v2 polish layer (owner 2026-12-02). Loaded LAST on every /app page (src/pages/app/_shell.mjs), after
+   the page styles, so every screen shares one set of page heads, surfaces, forms, tables, chips and states in the gold
+   system (docs/brand/LAYOUT-V3.md "Gold Vault"). Only presentation: no layout hook or behaviour changes here. */
+
+/* ------------------------------------------------------------------ page heads */
+:is(.m-h1, .pk-h1, .m-dh1, .m-th1, .nf-h1) { font-size: clamp(1.375rem, 1.05rem + 1.1vw, 1.75rem); line-height: 1.2; font-weight: 800; letter-spacing: -.022em; color: var(--ap-text); }
+.ac-h1:not(.is-lesson), .dc-hero-h { letter-spacing: -.022em; font-weight: 800; }
+:is(.m-sub, .pk-sub, .m-csub, .m-tsub) { font-size: .875rem; line-height: 1.35rem; color: var(--ap-g400); }
+:is(.m-head, .pk-head) { padding-bottom: .125rem; }
+.m-count { border-color: rgb(var(--ap-p-rgb) / .3); background: rgb(var(--ap-p-rgb) / .1); color: var(--ap-pt); font-weight: 700; }
+
+/* ------------------------------------------------------------------ surfaces */
+:is(.m-kpi, .m-card, .m-hero, .m-stepcard, .m-about, .m-txlist, .m-chartcard, .m-tcard, .m-infobox, .m-table, .rw-item, .rw-vcard, .nf-box, .st-2fa-st, .sp-reply, .m-fees, .m-connlist) {
+  border-radius: 18px; border-color: var(--ap-line); }
+:is(.m-kpi, .m-card, .m-hero, .m-stepcard, .m-about, .m-txlist, .m-chartcard, .m-tcard, .m-infobox, .m-table, .rw-item, .rw-vcard, .nf-box) {
+  background: var(--ap-card); box-shadow: var(--ap-shadow-card); }
+:is(.m-kpi, .m-card, .rw-item, .rw-vcard):hover { border-color: rgb(var(--ap-p-rgb) / .3); }
+.m-kpi { padding: 1rem 1.125rem; }
+.m-kpi__ico { border-radius: 9px; }
+.m-kpi__val { font-family: var(--ap-font-num); font-weight: 800; letter-spacing: -.02em; }
+.m-hero { background: radial-gradient(60% 90% at 100% 0, rgb(var(--ap-p-rgb) / .1), transparent 60%), var(--ap-card); }
+.pk-hero { border-radius: 20px; }
+.ap-card { border-radius: var(--ap-r-card); }
+
+/* ------------------------------------------------------------------ buttons inside the money pages */
+:is(.m-root, .m-modal) .m-btn { border-radius: 12px; font-weight: 700; background-image: var(--ap-grad); color: var(--ap-p-ink) !important; box-shadow: inset 0 1px 0 rgb(255 255 255 / .4), 0 8px 20px -12px rgb(var(--ap-p-rgb) / .7); }
+:is(.m-root, .m-modal) :is(.m-btn--ghost, .m-btn--outline) { background-image: none; border-radius: 12px; border-color: var(--ap-line-strong); color: var(--ap-text) !important; box-shadow: none; font-weight: 600; }
+:is(.m-root, .m-modal) :is(.m-btn--ghost, .m-btn--outline):hover { border-color: rgb(var(--ap-p-rgb) / .45); }
+:is(.m-root, .m-modal) .m-btn--danger { background-image: none; }
+html[data-theme=light] :is(.m-root, .m-modal) :is(.m-btn--ghost, .m-btn--outline) { background: #fff; }
+
+/* ------------------------------------------------------------------ forms */
+:is(.m-root, .m-modal) .m-input, :is(.m-root, .m-modal) .m-select { height: 2.625rem; border-radius: 12px; border-color: var(--ap-line-strong); background-color: var(--ap-w4); transition: border-color .15s, box-shadow .15s; }
+:is(.m-root, .m-modal) .m-input--lg { height: 2.875rem; }
+:is(.m-root, .m-modal) .m-input:focus, :is(.m-root, .m-modal) .m-select:focus { border-color: rgb(var(--ap-p-rgb) / .7); box-shadow: 0 0 0 4px rgb(var(--ap-p-rgb) / .14); }
+html[data-theme=light] :is(.m-root, .m-modal) :is(.m-input, .m-select) { background-color: #fff; border-color: rgb(18 17 16 / .18); }
+html[data-theme=light] :is(.m-root, .m-modal) :is(.m-input, .m-select):focus { border-color: #B98A00; box-shadow: 0 0 0 4px rgb(255 199 44 / .25); }
+.m-otp__s { border-radius: 12px; }
+.m-ferr, .m-formerr { font-weight: 500; }
+
+/* ------------------------------------------------------------------ tabs + chips */
+.m-tabsbar { border-bottom-color: var(--ap-line); }
+.m-tab { font-weight: 600; }
+.m-tab.is-active { color: var(--ap-text); }
+.m-tab__n { background: rgb(var(--ap-p-rgb) / .12); color: var(--ap-pt); }
+.m-chip { border-radius: 12px; }
+:is(.m-pill, .ap-chip) { letter-spacing: .01em; }
+.pk-tab[aria-selected=true], .pk-tab.is-on { box-shadow: inset 0 0 0 1px rgb(var(--ap-p-rgb) / .25); }
+
+/* ------------------------------------------------------------------ tables */
+.m-thead { background: var(--ap-w3); font-size: 10.5px; letter-spacing: .1em; color: var(--ap-g500); }
+html[data-theme=light] .m-thead { background: #FAF9F5; }
+.m-trow { transition: background .15s; }
+.m-trow:hover { background: rgb(var(--ap-p-rgb) / .04); }
+.m-tbody > li + li { border-top-color: var(--ap-line-5); }
+
+/* ------------------------------------------------------------------ empty + error + loading states (Muse art) */
+.m-empty { border-radius: 18px; border-color: var(--ap-line-strong); background: radial-gradient(60% 80% at 50% 0, rgb(var(--ap-p-rgb) / .06), transparent 70%); padding: 2.5rem 1.25rem; }
+.m-empty__ico.is-art { width: 92px; height: 92px; background: none; margin-bottom: .5rem; }
+.m-empty__ico.is-art img { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 14px 20px rgb(0 0 0 / .35)); }
+html[data-theme=light] .m-empty__ico.is-art img { filter: drop-shadow(0 12px 16px rgb(36 28 6 / .18)); }
+.m-empty__t { font-weight: 700; }
+:is(.pk-dash, .sp-empty, .m-notfound) { border-radius: 18px; border-color: var(--ap-line-strong); }
+.m-sk, .pk-skel { border-radius: 12px; }
+
+/* ------------------------------------------------------------------ connect flow: broker picker + guide panels */
+.m-pick__list { gap: .375rem; }
+.m-exitem { border-radius: 14px; }
+.m-exitem.is-on { box-shadow: inset 0 0 0 1px rgb(var(--ap-p-rgb) / .35); background: rgb(var(--ap-p-rgb) / .07); }
+.m-exitem .m-exlogo, .m-exitem img { border-radius: 10px; }
+.m-refcode { border-radius: 12px; }
+.ap-xguide { margin-top: .875rem; border-radius: 14px; border: 1px solid rgb(var(--ap-p-rgb) / .25); background: linear-gradient(160deg, rgb(var(--ap-p-rgb) / .08), transparent 70%); padding: .875rem 1rem; font-size: .8125rem; line-height: 1.35rem; color: var(--ap-g300); }
+.ap-xguide b { color: var(--ap-text); }
+.ap-xguide ol { margin: .5rem 0 0; padding-left: 1.125rem; display: grid; gap: .375rem; }
+.ap-xguide code { font-family: var(--font-mono); font-size: .78rem; color: var(--ap-pt); background: rgb(var(--ap-p-rgb) / .1); border-radius: 6px; padding: 0 .3rem; word-break: break-all; }
+.ap-xguide p { margin: .5rem 0 0 !important; color: var(--ap-g400); }
+.ap-pending-note { margin-top: .625rem; display: flex; gap: .5rem; align-items: flex-start; border-radius: 12px; border: 1px dashed var(--ap-line-strong); padding: .625rem .75rem; font-size: .75rem; line-height: 1.15rem; color: var(--ap-g400); }
+
+/* ------------------------------------------------------------------ settings / support / rewards details */
+.st-tab { border-radius: 12px; }
+.st-tab.is-on, .st-tab[aria-current=page] { box-shadow: inset 0 0 0 1px rgb(var(--ap-p-rgb) / .25); }
+.sp-bubble { border-radius: 16px; }
+.rw-day { border-radius: 14px; }
+
+/* ------------------------------------------------------------------ 390 px: tighter page gutters, comfortable touch targets */
+@media (max-width: 479px) {
+  :is(.m-root) { padding-left: .25rem; padding-right: .25rem; }
+  :is(.m-root, .m-modal) .m-btn { min-height: 2.75rem; }
+  .ap-btn, .ap-btn-ghost { min-height: 2.75rem; }
+  .ap-btn.is-sm, .ap-btn-ghost.is-sm { min-height: 2.5rem; }
+}
+
+/* connect picker caption (forex-only: the Crypto/Forex tabs are hidden while crypto is not supported) */
+.m-pick__cap { display: flex; align-items: center; justify-content: space-between; margin: 0 .125rem .75rem; font-size: 10.5px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--ap-g500); }
+.m-pick__cap b { min-width: 1.5rem; text-align: center; border-radius: 9999px; padding: .0625rem .5rem; font-size: 11px; letter-spacing: 0; color: var(--ap-pt); background: rgb(var(--ap-p-rgb) / .12); }
+.m-exitem__txt { min-width: 4.5rem; }
+.m-exitem__rate { max-width: 8.5rem; white-space: normal; text-align: right; line-height: 1.15; }
+
+/* connect: broker hero stacks on phones so the rate never squeezes the broker name (390 px) */
+.m-hero__pct--fx { font-size: clamp(1.5rem, 1.1rem + 1.6vw, 2.25rem); }
+@media (max-width: 639px) {
+  .m-hero__top { flex-direction: column; gap: .875rem; }
+  .m-hero__rate { text-align: left; }
+  .m-hero__pct { font-size: 1.75rem; }
+  .m-exitem__rate { font-size: .8125rem; }
+}

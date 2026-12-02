@@ -45,8 +45,12 @@ function serve() {
 
 // ------------------------------------------------------------------------------------------------ helpers
 const pageErrors = [];
-async function newPage(browser, { w = 1440, h = 900, theme = 'dark', role = 'admin', fresh = true, live = false } = {}) {
+// crypto: true pins window.BC_SUPPORTED to a list with crypto venues (the page head's assignment is ignored), as if
+// src/config/brokers.mjs SUPPORTED listed them again; it keeps the crypto-only screens testable while they are switched off.
+const CRYPTO_SUPPORTED = ['exness', 'xm', 'vantage', 'binance', 'okx', 'bybit', 'bitget', 'bingx', 'mexc', 'gate-io', 'kucoin', 'bitunix'];
+async function newPage(browser, { w = 1440, h = 900, theme = 'dark', role = 'admin', fresh = true, live = false, crypto = false } = {}) {
   const ctx = await browser.newContext({ viewport: { width: w, height: h }, timezoneId: 'Asia/Ho_Chi_Minh', acceptDownloads: true });
+  if (crypto) await ctx.addInitScript((list) => { Object.defineProperty(window, 'BC_SUPPORTED', { get: () => list.slice(), set: () => {}, configurable: true }); }, CRYPTO_SUPPORTED);
   await ctx.addInitScript(({ theme, role, fresh, live }) => {
     try {
       if (fresh && !sessionStorage.getItem('__t')) { localStorage.clear(); sessionStorage.clear(); sessionStorage.setItem('__t', '1'); }
@@ -84,7 +88,9 @@ async function shellAndRoles(browser) {
     await go(page, '/admin');
     const src = await page.evaluate(() => { const hrefs = [...document.querySelectorAll('.ad-nav a[data-href]')].map((a) => a.dataset.href); return { n: hrefs.length, hrefs }; });
     const added = ['/admin/leads', '/admin/broadcast', '/admin/integrations', '/admin/audit-log'];
-    check('ADM-5.a', 'Sidebar carries the 45 source links (+4 BackComTrader additions) in 7 groups', src.n === 49 && added.every((h) => src.hrefs.includes(h)), `links=${src.n}`);
+    // Supported brokers (docs/DECISIONS.md): the 2 crypto-only links (Kết nối sàn › Crypto, Chi trả Crypto) are dropped
+    const cryptoLinks = ['/admin/user-exchanges', '/admin/crypto-payouts'];
+    check('ADM-5.a', 'Sidebar carries the 45 source links (+4 BackComTrader additions, -2 crypto-only while crypto is off) in 7 groups', src.n === 47 && added.every((h) => src.hrefs.includes(h)) && !cryptoLinks.some((h) => src.hrefs.includes(h)), `links=${src.n}`);
     await page.click('[data-nav-g="marketing"]');
     const stored = await page.evaluate(() => localStorage.getItem('admin-nav-open-v1'));
     check('ADM-5.b', 'Group collapse persists in localStorage admin-nav-open-v1', /"marketing":false/.test(stored || ''), stored);
@@ -124,7 +130,7 @@ async function dashboardAndSystem(browser) {
   if (want('ADM-67')) {
     await go(page, '/admin');
     const t = await text(page);
-    check('ADM-67.a', 'Control center: 5 pending-task cards linking to their queues', (await page.locator('.ad-task').count()) === 5 && /Lệnh rút chờ duyệt/.test(t) && /Job lỗi trong 24 giờ/.test(t));
+    check('ADM-67.a', 'Control center: 3 pending-task cards linking to their queues (the 2 crypto cards hidden while crypto is off)', (await page.locator('.ad-task').count()) === 3 && /Lệnh rút chờ duyệt/.test(t) && /Job lỗi trong 24 giờ/.test(t) && !/crypto chờ duyệt/.test(t));
     check('ADM-67.b', 'Today KPIs compare with yesterday (4 cards with a delta)', (await page.locator('.ad-kpi .ad-delta').count()) >= 4 && /so với hôm qua/.test(t));
     check('ADM-67.c', 'Charts and widgets: 30-day flow, cashback by exchange, latest feed, all-time, monthly, GA, forex IB', ['Dòng tiền 30 ngày', 'Cashback theo sàn · 30 ngày', 'Mới nhất', 'Từ trước tới nay', 'Volume & cashback theo tháng', 'Khách đang xem web', 'Forex · cả IB · 30 ngày'].every((s) => t.includes(s)));
     const log = await apiLog(page);
@@ -136,7 +142,7 @@ async function dashboardAndSystem(browser) {
     const n = (await apiLog(page)).filter((l) => l.includes('/api/admin/system/live')).length;
     check('ADM-66.a', 'System status polls /system/live every 3 s', n >= 2, `live calls=${n}`);
     const t = await text(page);
-    check('ADM-66.b', 'Jobs table, worker log, exchange API health, forex config and the Binance session card', ['Job & lịch chạy', 'Nhật ký worker', 'Kết nối API sàn Crypto', 'Kết nối Forex', 'Phiên đăng nhập'].every((s) => t.includes(s)));
+    check('ADM-66.b', 'Jobs table, worker log and forex config; the crypto API health and Binance session cards are hidden while crypto is off', ['Job & lịch chạy', 'Nhật ký worker', 'Kết nối Forex'].every((s) => t.includes(s)) && !['Kết nối API sàn Crypto', 'Phiên đăng nhập'].some((s) => t.includes(s)));
     await page.click('[data-alarm-toggle]');
     check('ADM-66.c', 'Sound alarm state persists in localStorage bc.sysAlarm', /"on":false/.test(await page.evaluate(() => localStorage.getItem('bc.sysAlarm'))));
     await page.locator('[data-job-run]').first().click(); await page.locator('dialog[open] [data-ok]').click(); await settle(page, 700);
@@ -185,7 +191,16 @@ async function customers(browser) {
     await d.locator('[data-fill]').first().click(); await d.locator('[data-submit]').click(); await settle(page, 900);
     check('ADM-14', 'Ban needs a reason ≥3 chars (5 presets) and the row then shows the ban line', short && /Khoá:/.test(await text(page)));
   }
+  if (want('SB-1')) {
+    for (const p of ['/admin/user-exchanges', '/admin/crypto-payouts']) {
+      await go(page, p);
+      const off = await page.locator('[data-feature-off]').count();
+      check(`SB-1.${p.split('/').pop()}`, `${p} shows the disabled-feature notice while no crypto venue is offered`, off === 1 && /Exness, XM, Vantage/.test(await text(page)) && (await page.locator('[data-table]').count()) === 0);
+    }
+  }
+  const cp = await newPage(browser, { crypto: true });
   if (want('ADM-3') || want('ADM-39')) {
+    const page = cp.page;
     await go(page, '/admin/user-exchanges');
     await page.click('[data-dt-tab="approved"]'); await settle(page, 700);
     const row = page.locator('[data-table] tbody tr').filter({ has: page.locator('[data-act="adjust"]:not([disabled])') }).first();
@@ -205,6 +220,7 @@ async function customers(browser) {
     check('ADM-7.b', 'A wrong 6-digit code is refused (422)', bad === 422, bad);
   }
   if (want('ADM-20') || want('ADM-21') || want('ADM-22')) {
+    const page = cp.page;
     await go(page, '/admin/user-exchanges');
     check('ADM-20', 'Crypto links list opens on pending (status=pending) with user_exchanges + pagination', (await apiLog(page)).some((l) => /\/api\/admin\/user-exchanges\?page=1&per_page=15&status=pending/.test(l)) && /Showing 1 to/.test(await text(page)));
     await page.locator('[data-act="reject"]').first().click(); await settle(page, 300);
@@ -219,6 +235,7 @@ async function customers(browser) {
     if (await rate.count()) { await rate.click(); d = await dialog(page); await d.locator('[name=spot_rate]').fill('42'); await d.locator('[data-submit]').click(); await settle(page, 700); }
     check('ADM-22', 'Per-link Binance rebate override (Spot / Futures %, empty = default) PUTs the link', (await apiLog(page)).some((l) => /PUT \/api\/admin\/user-exchanges\/\d+/.test(l)));
   }
+  await cp.ctx.close();
   if (want('ADM-23')) {
     await go(page, '/admin/user-forex-exchanges');
     check('ADM-23', 'Forex links: view / approve / reject / sync / history / delete actions and Bulk Sync', (await page.locator('[data-act="history"]').count()) > 0 && (await page.locator('[data-act="sync"]').count()) > 0 && (await page.locator('[data-act="view"]').count()) > 0 && (await page.locator('[data-bulk-sync]').count()) === 1);
@@ -307,6 +324,8 @@ async function finance(browser) {
     check('ADM-40', 'Wallet review: "Duyệt ví" disabled until the video was watched and all 4 checks are ticked', dis0 && !dis1 && (await page.locator('[data-chk]').count()) === 4, { dis0, dis1 });
   }
   if (want('ADM-25') || want('ADM-7')) {
+    const cp = await newPage(browser, { crypto: true });
+    const page = cp.page;
     await go(page, '/admin/crypto-payouts');
     await page.locator('[data-table] tbody tr').filter({ hasText: 'Chờ duyệt' }).first().click(); await page.waitForFunction(() => document.querySelector('[data-cp="approve"]'), null, { timeout: 8000 }).catch(() => {});
     await page.click('[data-cp="approve"]'); const d = await dialog(page);
@@ -314,6 +333,7 @@ async function finance(browser) {
     const hint = await d.locator('[data-otp-sent]').innerText();
     await d.locator('[name=email_code]').fill('246810'); await d.locator('[data-go]').click(); await settle(page, 1000);
     check('ADM-25', 'Crypto batch: approve-code mailed (10 min), then approve with email_code; batch becomes "Đã cộng tiền"', /hiệu lực 10 phút/.test(hint) && (await apiLog(page)).some((l) => /POST \/api\/admin\/crypto-payouts\/\d+\/approve-code/.test(l)) && /Đã cộng tiền/.test(await page.locator('[data-detail]').innerText()));
+    await cp.ctx.close();
   }
   if (want('ADM-26')) {
     await go(page, '/admin/exness-turbo'); await settle(page, 800);
@@ -384,7 +404,7 @@ async function rewardsContent(browser) {
     await sec.locator('[name=max_per_request]').fill('3000'); await sec.locator('[data-save]').click(); await settle(page, 800);
     const put = (await apiLog(page)).includes('PUT /api/admin/settings');
     await page.locator('[data-key="withdraw.limits"] [data-reset]').click(); await page.locator('dialog[open] [data-ok]').click(); await settle(page, 800);
-    check('ADM-65', 'Settings: PUT {key, value} then "Về mặc định" (confirm) DELETEs {key}; groups nav', put && (await apiLog(page)).includes('DELETE /api/admin/settings') && (await page.locator('[data-g]').count()) === 6);
+    check('ADM-65', 'Settings: PUT {key, value} then "Về mặc định" (confirm) DELETEs {key}; groups nav (5 groups: the crypto-rebates group is hidden while crypto is off)', put && (await apiLog(page)).includes('DELETE /api/admin/settings') && (await page.locator('[data-g]').count()) === 5 && !(await page.locator('[data-g="crypto"]').count()));
   }
   await ctx.close();
 }

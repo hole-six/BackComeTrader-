@@ -4,16 +4,22 @@ import { $, $$, esc, L, adminHref, date, dateTime } from '../core.js';
 import { api, listOf, errText } from '../api.js';
 import { icon, pageHeader, badge, tag, toast, toastErr, formDialog, confirm, tabsHtml, fieldsHtml, readFields, wireFields, showErrors, exLogo, empty, errorBox, loading, card } from '../ui.js';
 import { listPage, formPage, del, autoSlug } from './_kit.js';
+import { venueOf, isSupportedVenue, cryptoOn, supportedNames } from '../venues.js';
+
+// Supported brokers (docs/DECISIONS.md): the website lists only the offered venues, so the CMS does too. Rows that name a
+// hidden venue are not shown; rows that name no venue at all are kept.
+const offeredRow = (key) => (x) => { const v = venueOf(x && x[key]); return !v || isSupportedVenue(v); };
+const MARKET_OPTS = () => (cryptoOn() ? [['forex', 'Forex'], ['crypto', 'Crypto']] : [['forex', 'Forex']]);
 
 const isEditor = (ctx) => ctx.user && ctx.user.role === 'editor';
 const stOpts = (ctx) => (isEditor(ctx) ? [['draft', 'Draft']] : [['draft', 'Draft'], ['published', 'Published']]);
 const editorNote = (ctx) => (isEditor(ctx) ? `<div class="ad-note gold">${icon('pencil')}<p>${L('Bạn đang ở vai trò biên tập viên: chỉ lưu nháp và sửa phần chữ. Admin chính sẽ xuất bản.', 'You are an editor: you can save drafts and edit text. The main admin publishes.')}</p></div>` : '');
-const siteBase = 'https://trade.wavestore.id.vn';
+const siteBase = 'https://backcomtrader.vn';
 
 export async function siteExchanges(ctx) {
-  const table = listPage(ctx, { title: L('Sàn & Hoàn Phí', 'Exchanges & Rebates'), desc: L('Hồ sơ sàn hiển thị trên website: hoàn phí, thanh toán, bảng phí và video.', 'Exchange profiles shown on the website: rebate, payment, rate table and videos.'), actions: isEditor(ctx) ? '' : `<button type="button" class="ad-btn is-sm" data-new>${icon('plus')}${L('Thêm sàn lên website', 'Add an exchange to the website')}</button>`, api: '/api/admin/site/exchanges', key: 'exchanges',
+  const table = listPage(ctx, { title: L('Sàn & Hoàn Phí', 'Exchanges & Rebates'), desc: L(`Hồ sơ sàn hiển thị trên website: hoàn phí, thanh toán, bảng phí và video. Website hiện chỉ hiển thị ${supportedNames().join(', ')}.`, `Exchange profiles shown on the website: rebate, payment, rate table and videos. The website currently shows only ${supportedNames().join(', ')}.`), rowFilter: offeredRow('name'), actions: isEditor(ctx) ? '' : `<button type="button" class="ad-btn is-sm" data-new>${icon('plus')}${L('Thêm sàn lên website', 'Add an exchange to the website')}</button>`, api: '/api/admin/site/exchanges', key: 'exchanges',
     top: () => editorNote(ctx),
-    table: { id: 'site-ex', exportName: 'site-exchanges', search: { placeholder: L('Tìm sàn…', 'Search exchanges…') }, filters: [{ key: 'market', label: L('Thị trường', 'Market'), options: [['', L('Mọi thị trường', 'All markets')], ['forex', 'Forex'], ['crypto', 'Crypto']] }],
+    table: { id: 'site-ex', exportName: 'site-exchanges', search: { placeholder: L('Tìm sàn…', 'Search exchanges…') }, filters: [{ key: 'market', label: L('Thị trường', 'Market'), options: [['', L('Mọi thị trường', 'All markets')], ...MARKET_OPTS()] }],
       columns: [
         { key: 'name', label: L('Sàn', 'Exchange'), nohide: true, render: (x) => `<div class="ad-cell-ex">${exLogo(x.name)}<div><b>${esc(x.name)}</b><br>${badge(x.status)}</div></div>` },
         { key: 'market', label: L('Thị trường', 'Market'), render: (x) => tag(x.market === 'forex' ? 'Forex' : 'Crypto') },
@@ -24,7 +30,7 @@ export async function siteExchanges(ctx) {
       ], rowClick: (x) => ctx.nav('/admin/site/exchanges/' + x.id) } });
   ctx.el.addEventListener('click', async (e) => {
     if (!e.target.closest('[data-new]')) return;
-    const r = await api.get('/api/admin/exchanges/filter'); const exs = r.ok ? listOf(r).rows : [];
+    const r = await api.get('/api/admin/exchanges/filter'); const exs = r.ok ? listOf(r).rows.filter((x) => isSupportedVenue(x)) : [];
     const v = await formDialog({ title: L('Thêm sàn lên website', 'Add an exchange to the website'), desc: L('Tạo hồ sơ nháp từ một sàn trong App.', 'Creates a draft profile from an app exchange.'), size: 'sm', grid: false, fields: [{ name: 'exchange_id', label: L('Sàn trong App', 'App exchange'), type: 'select', required: true, options: [['', '—'], ...exs.map((x) => [x.id, `${x.name} (${x.broker_type})`])] }], submitLabel: L('Tạo nháp', 'Create draft'), onSubmit: (x) => { const ex = exs.find((y) => String(y.id) === String(x.exchange_id)); return api.post('/api/admin/site/exchanges', { exchange_id: +x.exchange_id, name: ex.name, market: ex.broker_type, status: 'draft', rebate_title: '', rebate_max: '', payment: '', rate_cells: 0, videos: 0, slug: ex.name.toLowerCase().replace(/[^a-z0-9]+/g, '-') }); } });
     if (v) { toast(L('Đã tạo hồ sơ nháp', 'Draft profile created')); table.reload(); }
   });
@@ -36,7 +42,7 @@ export async function siteExchangeEdit(ctx) {
   if (!r.ok) { el.innerHTML = pageHeader({ title: L('Hồ Sơ Sàn', 'Exchange profile'), crumb }) + `<div class="ad-card">${errorBox(errText(r, L), false)}</div>`; return; }
   const x = r.data; let tab = 'general'; let dirty = false; const vals = { ...x };
   const TABS = {
-    general: [{ name: 'name', label: L('Tên sàn', 'Name'), required: true }, { name: 'slug', label: 'Slug', readonly: ed }, { name: 'market', label: L('Thị trường', 'Market'), type: 'select', options: [['forex', 'Forex'], ['crypto', 'Crypto']], disabled: ed }, { name: 'status', label: 'Status', type: 'select', options: stOpts(ctx) }, { name: 'tagline', label: L('Khẩu hiệu', 'Tagline'), span: 2 }],
+    general: [{ name: 'name', label: L('Tên sàn', 'Name'), required: true }, { name: 'slug', label: 'Slug', readonly: ed }, { name: 'market', label: L('Thị trường', 'Market'), type: 'select', options: MARKET_OPTS(), disabled: ed }, { name: 'status', label: 'Status', type: 'select', options: stOpts(ctx) }, { name: 'tagline', label: L('Khẩu hiệu', 'Tagline'), span: 2 }],
     desc: [{ name: 'intro', label: L('Giới thiệu', 'Introduction'), type: 'textarea', rows: 6, span: 2 }, { name: 'pros', label: L('Ưu điểm (mỗi dòng một ý)', 'Pros (one per line)'), type: 'textarea', rows: 4 }, { name: 'cons', label: L('Nhược điểm', 'Cons'), type: 'textarea', rows: 4 }],
     guide: [{ name: 'guide', label: L('Hướng dẫn mở tài khoản & lấy UID', 'How to open an account & find the UID'), type: 'textarea', rows: 10, span: 2 }],
     seo: [{ name: 'seo_title', label: 'SEO title', maxLen: 70, span: 2 }, { name: 'seo_description', label: 'Meta description', type: 'textarea', maxLen: 160, rows: 2, span: 2 }, { name: 'faq', label: 'FAQ (JSON [{q,a}])', type: 'json', rows: 6, span: 2 }],
@@ -59,7 +65,7 @@ export async function siteExchangeEdit(ctx) {
 }
 function crudDialogPage(ctx, o) {
   const edit = async (row) => { const v = await formDialog({ title: row ? o.editTitle : o.newTitle, fields: o.fields(row), values: row || o.defaults || {}, size: o.size || '', top: o.top ? o.top(row) : '', onSubmit: (x) => { if (o.validate) { const msg = o.validate(x); if (msg) return { ok: false, message: msg }; } const body = isEditor(ctx) && x.status === 'published' ? { ...x, status: 'draft' } : x; return row ? api.put(`${o.api}/${row.id}`, body) : api.post(o.api, body); } }); if (v) { toast(L('Đã lưu', 'Saved')); table.reload(); } };
-  const table = listPage(ctx, { title: o.title, desc: o.desc, actions: `<button type="button" class="ad-btn is-sm" data-new>${icon('plus')}${esc(o.newTitle)}</button>`, api: o.api, key: o.key, top: () => editorNote(ctx),
+  const table = listPage(ctx, { title: o.title, desc: o.desc, actions: `<button type="button" class="ad-btn is-sm" data-new>${icon('plus')}${esc(o.newTitle)}</button>`, api: o.api, key: o.key, top: () => editorNote(ctx), rowFilter: o.rowFilter || offeredRow('exchange'),
     table: { ...o.table, columns: [...o.table.columns, { key: 'actions', label: '', cls: 'c-act', nohide: true, render: () => `<div class="ad-acts"><button type="button" class="ad-act" data-act="edit">${icon('pencil')}</button>${isEditor(ctx) ? '' : `<button type="button" class="ad-act err" data-act="del">${icon('trash')}</button>`}</div>` }], onAction: { edit: (x) => edit(x), del: (x) => del(`${o.api}/${x.id}`, x[o.labelKey || 'title'] || x.name, () => table.reload()) }, rowClick: (x) => edit(x) } });
   ctx.el.addEventListener('click', (e) => { if (e.target.closest('[data-new]')) edit(null); });
   return table;
@@ -77,7 +83,7 @@ export async function siteAccountTypes(ctx) {
     table: { id: 'site-acc', exportName: 'account-types', search: { placeholder: L('Tìm…', 'Search…') }, columns: [{ key: 'name', label: L('Loại tài khoản', 'Account type'), render: (a) => `<b>${esc(a.name)}</b>` }, { key: 'exchange', label: L('Sàn', 'Exchange'), render: (a) => `<span class="ad-row nw">${exLogo(a.exchange, null, 'sm')}${esc(a.exchange)}</span>` }, { key: 'min_deposit', label: L('Nạp tối thiểu', 'Min deposit') }, { key: 'spread', label: 'Spread' }, { key: 'leverage', label: L('Đòn bẩy', 'Leverage') }, { key: 'rebate', label: L('Hoàn phí', 'Rebate'), render: (a) => `${esc(a.rebate)} <span class="ad-xs ad-muted">/ ${L('trần', 'cap')} ${esc(a.rebate_cap)}</span>` }, { key: 'status', label: 'Status', render: (a) => badge(a.status) }] } });
 }
 export async function siteBonuses(ctx) {
-  const table = listPage(ctx, { title: 'Bonus', desc: L('Khuyến mãi của sàn hiển thị trên website.', 'Exchange promotions shown on the website.'), actions: `<a class="ad-btn is-sm" href="${adminHref('/admin/site/bonuses/new')}" data-nav>${icon('plus')}${L('Bonus Mới', 'New bonus')}</a>`, api: '/api/admin/site/bonuses', key: 'bonuses', top: () => editorNote(ctx),
+  const table = listPage(ctx, { title: 'Bonus', desc: L('Khuyến mãi của sàn hiển thị trên website.', 'Exchange promotions shown on the website.'), rowFilter: offeredRow('exchange'), actions: `<a class="ad-btn is-sm" href="${adminHref('/admin/site/bonuses/new')}" data-nav>${icon('plus')}${L('Bonus Mới', 'New bonus')}</a>`, api: '/api/admin/site/bonuses', key: 'bonuses', top: () => editorNote(ctx),
     table: { id: 'site-bonus', exportName: 'bonuses', search: { placeholder: L('Tìm bonus…', 'Search bonuses…') }, columns: [{ key: 'title', label: 'Bonus', nohide: true, render: (b) => `<b style="color:var(--ad-text)">${esc(b.title)}</b><br><span class="ad-xs ad-muted">${esc(b.exchange)}</span>` }, { key: 'time', label: L('Thời gian', 'Period'), render: (b) => `<span class="ad-xs ad-nowrap">${date(b.start)} → ${date(b.end)}</span>` }, { key: 'visible', label: L('Hiển thị', 'Visible'), render: (b) => badge(b.visible ? 'active' : 'inactive', b.visible ? L('Hiện', 'Shown') : L('Ẩn', 'Hidden')) }, { key: 'home', label: L('Trang chủ', 'Home page'), render: (b) => (b.home ? icon('star', 's4') : '—') }, { key: 'status', label: 'Status', render: (b) => badge(b.status) }, { key: 'actions', label: '', cls: 'c-act', render: () => `<div class="ad-acts"><button type="button" class="ad-act" data-act="edit">${icon('pencil')}</button>${isEditor(ctx) ? '' : `<button type="button" class="ad-act err" data-act="del">${icon('trash')}</button>`}</div>` }],
       rowClick: (b) => ctx.nav('/admin/site/bonuses/' + b.id), onAction: { edit: (b) => ctx.nav('/admin/site/bonuses/' + b.id), del: (b) => del(`/api/admin/site/bonuses/${b.id}`, b.title, () => table.reload()) } } });
 }
@@ -89,7 +95,7 @@ export async function siteBonusForm(ctx) {
     save: (v) => { if (isEditor(ctx) && v.status === 'published') v.status = 'draft'; return id ? api.put(`/api/admin/site/bonuses/${id}`, v) : api.post('/api/admin/site/bonuses', v); }, onSaved: () => ctx.nav('/admin/site/bonuses') });
 }
 export async function siteReviews(ctx) {
-  const table = listPage(ctx, { title: L('Đánh Giá', 'Reviews'), desc: L('Duyệt đánh giá của người đọc trước khi hiện trên website (tối đa 1 link mỗi bài).', 'Moderate reader reviews before they appear on the website (max 1 link each).'), api: '/api/admin/site/reviews', key: 'reviews', top: () => editorNote(ctx),
+  const table = listPage(ctx, { title: L('Đánh Giá', 'Reviews'), rowFilter: offeredRow('exchange'), desc: L('Duyệt đánh giá của người đọc trước khi hiện trên website (tối đa 1 link mỗi bài).', 'Moderate reader reviews before they appear on the website (max 1 link each).'), api: '/api/admin/site/reviews', key: 'reviews', top: () => editorNote(ctx),
     table: { id: 'site-reviews', exportName: 'reviews', selectable: true, tabs: { key: 'status', items: [['', L('Tất cả', 'All')], ['pending', L('Chờ duyệt', 'Pending')], ['published', L('Đã hiện', 'Published')], ['rejected', L('Từ chối', 'Rejected')]], value: 'pending' }, search: { placeholder: L('Tìm theo tác giả, nội dung…', 'Search author, text…') },
       bulk: isEditor(ctx) ? [] : [{ label: L('Hiện', 'Publish'), icon: 'check', tone: 'ok', run: (ids) => bulk(ids, 'published') }, { label: L('Từ chối', 'Reject'), icon: 'x', tone: 'danger', run: (ids) => bulk(ids, 'rejected') }],
       columns: [{ key: 'author', label: L('Tác giả', 'Author'), render: (r) => `<b>${esc(r.author)}</b>${r.verified ? ` <span class="ad-badge t-success nodot">${L('Đã xác minh', 'Verified')}</span>` : ''}<br><span class="ad-xs ad-muted">${esc(r.exchange)} · ${date(r.created_at)}</span>` }, { key: 'body', label: L('Nội dung', 'Text'), render: (r) => `<span class="ad-sm">${esc(r.body)}</span>` }, { key: 'ratings', label: L('Điểm', 'Ratings'), render: (r) => `<span class="ad-num ad-xs">${(r.ratings || []).join(' · ')}</span>` }, { key: 'status', label: 'Status', render: (r) => badge(r.status) }, { key: 'actions', label: '', cls: 'c-act', render: () => `<button type="button" class="ad-act" data-act="edit">${icon('pencil')}</button>` }],

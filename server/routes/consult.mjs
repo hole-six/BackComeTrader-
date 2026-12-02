@@ -1,4 +1,4 @@
-// POST /api/consult: backcom.io's consult / rebate-signup / partner form endpoint (contract: src/api/home-static.md).
+// POST /api/consult: the source site's consult / rebate-signup / partner form endpoint (contract: src/api/home-static.md).
 // Same request and response shapes as the source; the lead is stored in SQLite and e-mailed to ADMIN_EMAILS.
 import { fail, sendJson, readJson } from '../lib/http.mjs';
 import { URL_RE, EMAIL_RE } from '../lib/users.mjs';

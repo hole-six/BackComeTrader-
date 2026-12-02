@@ -1,4 +1,4 @@
-// /api/2fa/*: optional TOTP two-factor sign-in (RFC 6238), same paths as app.backcom.io.
+// /api/2fa/*: optional TOTP two-factor sign-in (RFC 6238), same paths as the source app.
 //   status -> setup {password|email_code} -> enable {code} (returns 10 recovery codes, shown once) -> disable {code|recovery_code}
 //   verify {temp_token, code|recovery_code}: the second login step after POST /api/auth/login answered two_factor_required.
 // The secret is AES-GCM sealed in users.two_factor_secret; recovery codes are stored as hashes only.

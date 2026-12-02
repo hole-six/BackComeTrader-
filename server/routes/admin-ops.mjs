@@ -154,9 +154,9 @@ export function registerAdminOpsRoutes(route, app) {
     const day = (ms) => new Date(ms + 7 * 3_600_000).toISOString().slice(0, 10);
     const from = day(t - 30 * DAY), prevFrom = day(t - 60 * DAY);
     const rows = P(`SELECT e.name, a.period_to AS d, SUM(a.fee_profit_cents) AS c, SUM(a.lots) AS lots, COUNT(*) AS accts FROM affiliate_data a JOIN exchanges e ON e.id = a.exchange_id
-      WHERE e.broker_type = 'forex' AND a.period_to >= ? GROUP BY e.id, a.period_to ORDER BY a.period_to`).all(from);
+      WHERE e.broker_type = 'forex' AND ${app.venues.sql('e.slug')} AND a.period_to >= ? GROUP BY e.id, a.period_to ORDER BY a.period_to`).all(from);
     const prev = P(`SELECT COALESCE(SUM(a.fee_profit_cents),0) AS c, COALESCE(SUM(a.lots),0) AS lots FROM affiliate_data a JOIN exchanges e ON e.id = a.exchange_id
-      WHERE e.broker_type = 'forex' AND a.period_to >= ? AND a.period_to < ?`).get(prevFrom, from);
+      WHERE e.broker_type = 'forex' AND ${app.venues.sql('e.slug')} AND a.period_to >= ? AND a.period_to < ?`).get(prevFrom, from);
     const brokers = new Map();
     const series = new Map();
     for (const r of rows) {
@@ -230,10 +230,10 @@ export function registerAdminOpsRoutes(route, app) {
     const failedMail = P(`SELECT template, created_at, last_error FROM mail_outbox WHERE status = 'failed' ORDER BY id DESC LIMIT 1`).get();
     const failedLast = failedJob ? { job: failedJob.job, at: iso(failedJob.started_at), error: failedJob.error }
       : failedMail ? { job: 'mail:' + (failedMail.template || 'message'), at: iso(failedMail.created_at), error: failedMail.last_error } : null;
-    const integ = app.integrations.status(app.config, app.mailer);
+    const integ = app.integrations.status(app.config, app.mailer, app.venues);
     const exStatus = new Map((integ.exchanges || []).map((x) => [x.exchange, x]));
     const exchanges = P(`SELECT e.id, e.name, e.slug, e.status, (SELECT COUNT(DISTINCT user_id) FROM user_exchanges WHERE exchange_id = e.id AND status = 'approved') AS users
-      FROM exchanges e WHERE e.broker_type = 'crypto' AND e.status = 'active' ORDER BY e.order_id, e.id`).all().map((e) => {
+      FROM exchanges e WHERE e.broker_type = 'crypto' AND e.status = 'active' AND ${app.venues.sql('e.slug')} ORDER BY e.order_id, e.id`).all().map((e) => {
       const st = exStatus.get(e.slug);
       const last = P(`SELECT status, period_from, period_to FROM crypto_payouts WHERE exchange_id = ? ORDER BY id DESC LIMIT 1`).get(e.id);
       const configured = Boolean(st && st.configured);
@@ -245,7 +245,7 @@ export function registerAdminOpsRoutes(route, app) {
       };
     });
     const forex = P(`SELECT e.id, e.name, (SELECT MAX(created_at) FROM affiliate_imports WHERE exchange_id = e.id) AS last FROM exchanges e
-      WHERE e.broker_type = 'forex' AND e.status = 'active' ORDER BY e.order_id, e.id`).all()
+      WHERE e.broker_type = 'forex' AND e.status = 'active' AND ${app.venues.sql('e.slug')} ORDER BY e.order_id, e.id`).all()
       .map((e) => ({ name: e.name, configured: false, check: 'unsupported', last_sync: iso(e.last) }));
     const ledgerOk = app.ledger.check().ok;
     const dbMs = p.dbMs();

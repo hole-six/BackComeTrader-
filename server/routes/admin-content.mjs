@@ -36,7 +36,12 @@ export function registerAdminContentRoutes(route, app) {
   const t = () => app.now();
 
   // ============================================================================================== exchanges / brokers
-  const exAdmin = (e) => ({ ...exchangeShape(e, { admin: true }), rules: parseRules(e),
+  // Supported brokers (server/lib/supported.mjs): admin lists show only the offered venues unless ?include_hidden=1;
+  // a hidden venue keeps its row and history but cannot be switched back on from the admin (409 venue_hidden).
+  const venues = app.venues;
+  const showHidden = (q) => ['1', 'true'].includes(String(q.get('include_hidden') || ''));
+  const hiddenErr = () => new HttpError(409, 'venue_hidden', { errors: { status: ['venue_hidden'] } });
+  const exAdmin = (e) => ({ ...exchangeShape(e, { admin: true }), rules: parseRules(e), supported: venues.has(e), hidden: !venues.has(e),
     partner_codes: P('SELECT * FROM partner_codes WHERE exchange_id = ? ORDER BY is_default DESC, id').all(e.id).map(pcShape),
     connections: P(`SELECT COUNT(*) AS n FROM user_exchanges WHERE exchange_id = ? AND status = 'approved'`).get(e.id).n + P(`SELECT COUNT(*) AS n FROM user_forex_exchanges WHERE exchange_id = ? AND status = 'approved'`).get(e.id).n });
   const pcShape = (c) => ({ id: c.id, exchange_id: c.exchange_id, code: c.code, label: c.label, link: c.link, tier: c.tier, is_default: Boolean(c.is_default), status: c.status, created_at: iso(c.created_at) });
@@ -44,12 +49,13 @@ export function registerAdminContentRoutes(route, app) {
   route('GET', '/api/admin/brokers', (ctx) => { requireAdmin(app, ctx, 'exchanges.read'); ok(ctx.res, P('SELECT * FROM brokers ORDER BY name').all().map((b) => ({ ...b, is_master: Boolean(b.is_master) }))); });
   route('GET', '/api/admin/exchanges/filter', (ctx) => {
     requireAdmin(app, ctx, 'exchanges.read');
-    ok(ctx.res, P('SELECT id, name, slug, logo, broker_type, status FROM exchanges ORDER BY order_id, name').all());
+    const all = showHidden(ctx.url.searchParams);
+    ok(ctx.res, P(`SELECT id, name, slug, logo, broker_type, status FROM exchanges ${all ? '' : `WHERE ${venues.sql('slug')}`} ORDER BY order_id, name`).all());
   });
   route('GET', '/api/admin/exchanges', (ctx) => {
     requireAdmin(app, ctx, 'exchanges.read');
     const q = ctx.url.searchParams;
-    const where = [];
+    const where = showHidden(q) ? [] : [venues.sql('slug')];
     const args = [];
     if (['active', 'inactive'].includes(q.get('status'))) { where.push('status = ?'); args.push(q.get('status')); }
     if (['crypto', 'forex'].includes(q.get('broker_type'))) { where.push('broker_type = ?'); args.push(q.get('broker_type')); }
@@ -106,6 +112,7 @@ export function registerAdminContentRoutes(route, app) {
     const { e, f } = exFields(b, null);
     if (!e.slug && P('SELECT 1 FROM exchanges WHERE slug = ?').get(f.slug)) e.slug = ['taken'];
     assertValid(e);
+    if (!venues.has(f.slug)) { f.status = 'inactive'; f.allow_connect = 0; } // a draft until the venue is supported
     const keys = Object.keys(f);
     const id = Number(P(`INSERT INTO exchanges (${keys.join(', ')}, created_at, updated_at) VALUES (${keys.map(() => '?').join(', ')}, ?, ?)`).run(...keys.map((k) => f[k]), t(), t()).lastInsertRowid);
     log(ctx, me, 'exchange.create', 'exchange', id, f);
@@ -118,6 +125,10 @@ export function registerAdminContentRoutes(route, app) {
     const { e, f } = exFields(b, ex);
     if (f.slug && f.slug !== ex.slug && P('SELECT 1 FROM exchanges WHERE slug = ? AND id <> ?').get(f.slug, ex.id)) e.slug = ['taken'];
     assertValid(e);
+    if (!venues.has(f.slug || ex.slug)) {
+      if (f.status === 'active' || f.allow_connect === 1) throw hiddenErr();
+      f.status = 'inactive'; f.allow_connect = 0;
+    }
     const keys = Object.keys(f);
     if (keys.length) P(`UPDATE exchanges SET ${keys.map((k) => `${k} = ?`).join(', ')}, updated_at = ? WHERE id = ?`).run(...keys.map((k) => f[k]), t(), ex.id);
     log(ctx, me, 'exchange.update', 'exchange', ex.id, Object.fromEntries(keys.map((k) => [k, [ex[k] ?? null, f[k]]])));
@@ -129,6 +140,7 @@ export function registerAdminContentRoutes(route, app) {
     const ex = getEx(ctx);
     const b = await body(ctx);
     if (!['active', 'inactive'].includes(b.status)) throw new HttpError(422, 'validation_failed', { errors: { status: ['invalid'] } });
+    if (b.status === 'active' && !venues.has(ex)) throw hiddenErr();
     P('UPDATE exchanges SET status = ?, updated_at = ? WHERE id = ?').run(b.status, t(), ex.id);
     log(ctx, me, 'exchange.status', 'exchange', ex.id, { status: b.status });
     ok(ctx.res, exAdmin(P('SELECT * FROM exchanges WHERE id = ?').get(ex.id)));
@@ -450,7 +462,7 @@ export function registerAdminContentRoutes(route, app) {
   const cmpFields = (b, existing) => {
     const e = {};
     const f = {};
-    if (!existing || 'exchange_id' in b) { const id = int(b.exchange_id); if (!id || !P('SELECT 1 FROM exchanges WHERE id = ?').get(id)) e.exchange_id = ['invalid']; else f.exchange_id = id; }
+    if (!existing || 'exchange_id' in b) { const id = int(b.exchange_id); const x = id ? P('SELECT slug FROM exchanges WHERE id = ?').get(id) : null; if (!x) e.exchange_id = ['invalid']; else if (!venues.has(x)) e.exchange_id = ['venue_hidden']; else f.exchange_id = id; }
     if (!existing || 'title' in b) { const v = str(b.title); if (!v || v.length > 255) e.title = ['required']; else f.title = v; }
     if ('title_vi' in b) { const v = optStr(b.title_vi); if (v && v.length > 255) e.title_vi = ['max']; else f.title_vi = v; }
     if (!existing || 'link_to_post' in b) { const v = str(b.link_to_post); if (!v || v.length > 500 || !url(v)) e.link_to_post = ['required']; else f.link_to_post = v; }

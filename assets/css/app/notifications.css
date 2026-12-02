@@ -1,0 +1,36 @@
+/* BackComTrader app — Notifications page (APP-42) and in-app 404 (APP-48). OWNER: app-verify. Tokens from app.css. */
+
+/* ------------------------------------------------------------------ notifications */
+.nf { display: flex; flex-direction: column; gap: 1.5rem; }
+.nf-head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 1rem; }
+.nf-head-l { min-width: 0; flex: 1 1 16rem; }
+.nf-h1 { font-size: 1.25rem; line-height: 1.75rem; font-weight: 700; color: var(--ap-text); letter-spacing: -.01em; }
+@media (min-width: 1024px) { .nf-h1 { font-size: 1.5rem; line-height: 2rem; } }
+.nf-sub { margin-top: .25rem !important; font-size: .875rem; line-height: 1.25rem; color: var(--ap-g400); }
+.nf-all { flex-shrink: 0; margin-top: .5rem; }
+.nf-all .ap-ic { width: 14px; height: 14px; }
+.nf-all:disabled { opacity: .5; cursor: not-allowed; }
+.nf-box { border-radius: 1rem; border: 1px solid var(--ap-line); background: var(--ap-w3); overflow: hidden; }
+.nf-box.is-empty { border-style: dashed; background: transparent; }
+.nf-loading { padding: 3rem 1rem; text-align: center; font-size: .875rem; color: var(--ap-g400); }
+.nf-list > .ap-nitem + .ap-nitem { border-top: 1px solid var(--ap-line); }
+.nf-list .ap-nitem { padding: 1rem 1.25rem; }
+.nf-list .ap-nbody { display: flex; min-width: 0; flex: 1; flex-direction: column; gap: .125rem; }
+.nf-empty { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1rem; padding: 3.5rem 1rem; text-align: center; }
+.nf-empty-ic { display: flex; width: 3rem; height: 3rem; align-items: center; justify-content: center; border-radius: .75rem; background: var(--ap-w5); color: var(--ap-g300); }
+.nf-empty-ic svg { width: 22px; height: 22px; }
+.nf-empty-t { font-size: .875rem; font-weight: 600; color: var(--ap-text); }
+
+/* ------------------------------------------------------------------ in-app 404 */
+.nf-404 { position: relative; display: flex; min-height: calc(100vh - 12rem); flex-direction: column; align-items: center; justify-content: center; padding: 3rem 1rem; text-align: center; isolation: isolate; }
+.nf-404-glow { position: absolute; inset: 0; z-index: -1; pointer-events: none; background:
+  radial-gradient(28rem 22rem at 35% 35%, rgb(var(--ap-p-rgb) / .16), transparent 70%),
+  radial-gradient(24rem 20rem at 62% 30%, rgb(var(--ap-p-rgb) / .10), transparent 70%); filter: blur(8px); }
+.nf-404-code { font-size: 6rem; line-height: 1; font-weight: 800; color: var(--ap-text); }
+@media (min-width: 768px) { .nf-404-code { font-size: 8rem; } }
+.nf-404-t { margin-top: 1.5rem !important; font-size: 1.5rem; line-height: 2rem; font-weight: 700; color: var(--ap-text); }
+@media (min-width: 768px) { .nf-404-t { font-size: 1.875rem; line-height: 2.25rem; } }
+.nf-404-d { margin-top: 1rem !important; max-width: 32rem; font-size: 1rem; line-height: 1.5rem; color: var(--ap-g300); }
+.nf-404-act { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem; margin-top: 2.5rem; }
+.nf-404-act .ap-btn, .nf-404-act .ap-btn-ghost { height: 2.875rem; padding: 0 1.75rem; }
+.nf-404-ghost { color: var(--ap-text); border-color: rgb(var(--ap-p-rgb) / .35); }

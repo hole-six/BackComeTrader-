@@ -1,4 +1,4 @@
-// The site's rebate rules (backcom.io broker/exchange pages, src/data/brokers.json) turned into one calculation.
+// The site's rebate rules (the source site's broker/exchange pages, src/data/brokers.json) turned into one calculation.
 //
 // Crypto exchanges (rebate on trading fees, "Total X% = exchange pays E% + BackComTrader pays B%"):
 //   fee        = the account's trading fees for the period. Taken from the report (acc_fee) when present, otherwise

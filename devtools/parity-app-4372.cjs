@@ -7,6 +7,9 @@
 //   MSYS_NO_PATHCONV=1 node build.mjs --only=src/pages/app && node scripts/serve.mjs 4372 &
 //   node devtools/parity-app-4372.cjs [--base=http://localhost:4372] [--only=APP-10]
 // Writes docs/research/app-money/parity.json. Exit code 1 when any check fails.
+// App v2 (2026-12-02): obligations of the deleted crypto features (Crypto Rebates list/detail, Connect Exchanges, Binance
+// UID, exchange-UID withdrawals) are removed, each with a comment citing docs/DECISIONS.md "Supported brokers". The pure
+// crypto helpers stay covered by their vectors (they remain in the code behind the src/config/brokers.mjs switch).
 const { chromium } = require('playwright');
 const fs = require('fs');
 const path = require('path');
@@ -147,67 +150,26 @@ const hasCall = (log, m, re) => log.some((l) => l.startsWith(m + ' ') && re.test
     check('APP-V232..233', 'turbo trade timestamp ICT EN/VI', deq(r.ts, E([232, 233])), r.ts);
     check('APP-V234..238', 'turbo holding-time tier %', deq(r.tier, E([234, 235, 236, 237, 238])), r.tier);
     // live observations reproduced by the demo data
-    const nets = r.mocks.wd.networks; const exp266 = V(266).expected;
-    const line = (n) => `${n.name} fee ${n.fee} min ${n.min_amount}`;
-    const uidNames = Object.keys(nets).filter((k) => /internal/.test(k)).map((k) => nets[k].name.replace(/ UID$/, ''));
-    const ok266 = ['tron', 'bsc', 'aptos', 'solana'].every((k) => nets[k] && line(nets[k]) === exp266[k]) && exp266.uid === `${uidNames.join('/')} UID fee 0 min 10` && Object.keys(nets).filter((k) => /internal/.test(k)).every((k) => nets[k].fee === 0 && nets[k].min_amount === 10);
-    check('APP-V266', 'networks (mock = live GET /api/user/networks: names, fees, minimums, order)', ok266, { exp266, uidNames });
+    // docs/DECISIONS.md "Supported brokers" (owner 2026-12-02): only Exness, XM and Vantage; every crypto exchange is hidden.
+    // Payout networks = USDT on-chain networks the backend supports (server/lib/settings.mjs: TRON TRC20, BSC BEP20); the
+    // exchange-UID transfers and the source-only Aptos/Solana chains of vector APP-V266 are gone.
+    const nets = r.mocks.wd.networks; const exp266 = V(266).expected; const line = (n) => `${n.name} fee ${n.fee} min ${n.min_amount}`;
+    check('APP-V266', 'networks (mock = backend GET /api/user/networks: TRC20 + BEP20 names, fees, minimums; no exchange UID)', deq(Object.keys(nets), ['tron', 'bsc']) && line(nets.tron) === exp266.tron && line(nets.bsc) === exp266.bsc, nets);
     const P = r.mocks.turbo.program; const exp270 = V(270).expected;
     check('APP-V270', 'Exness Turbo program config (mock = live)', deq({ start: P.start, end: P.end, tiers: P.tiers, min_payout: P.min_payout, pay_by_day: P.pay_by_day }, exp270), P);
     check('APP-V.errors', 'no page errors on vector page', page.__errs.length === 0, page.__errs);
     await ctx.close();
   }
 
-  // ------------------------------------------------------------------------------------------ Crypto Rebates (APP-10, 83..86, V264)
-  if (want('APP-10', 'APP-83', 'APP-84', 'APP-85', 'APP-86', 'APP-V264')) {
+  // ------------------------------------------------------------------------------------------ Crypto Rebates (APP-10, 11, 83..87, V264)
+  // docs/DECISIONS.md "Supported brokers" (owner 2026-12-02): only Exness, XM and Vantage; every crypto exchange is hidden.
+  // The Crypto Rebates list, its detail page and their KPIs/filters/reconnect obligations are removed: /app/rebates/crypto
+  // and /app/rebates/crypto/detail are kept only as redirects to the broker rebates list, so old links keep working.
+  if (want('APP-10', 'APP-11')) {
     const ctx = await ctxOf(browser);
-    const page = await open(ctx, '/app/rebates/crypto');
-    const log = await apiLog(page);
-    const s = await page.evaluate(() => {
-      const T = (e) => (e ? e.textContent.replace(/\s+/g, ' ').trim() : null);
-      const kpis = [...document.querySelectorAll('.m-kpi')].map((k) => ({ val: T(k.querySelector('.m-kpi__val')), sub: T(k.querySelector('.m-kpi__hint')) }));
-      return { title: document.title, h1: T(document.querySelector('h1')), count: T(document.querySelector('.m-count, .m-head__row span')), sub: T(document.querySelector('.m-sub')), kpis, tabs: [...document.querySelectorAll('[data-tabs] .m-tab')].map(T), chips: [...document.querySelectorAll('.m-chip')].map(T), rows: [...document.querySelectorAll('.m-tbody > li')].map(T), cta: T(document.querySelector('.m-head .m-btn')) };
-    });
-    check('APP-10', 'Crypto Rebates: title, H1, GET /api/user/user-exchanges', /^Crypto Rebates/.test(s.title) && s.h1 === 'Crypto Rebates' && hasCall(log, 'GET', /^\/api\/user\/user-exchanges$/), { title: s.title, h1: s.h1, log });
-    check('APP-86.head', 'header "Crypto Rebates · 3" + subtitle + Connect Exchanges CTA', s.count === '3' && s.sub === 'Link your exchange UIDs and track your rebates' && /Connect Exchanges/.test(s.cta || ''), s);
-    const e264 = V(264).expected;
-    const kv = s.kpis.map((k) => k.val);
-    check('APP-V264', 'crypto header totals + pending line ($420.00 / $300.00 / $120.00 / $2.6M, "1 accounts · $120.0K awaiting settlement")', deq(kv, [e264.totalRebates, e264.exchangeSide, e264.backcomSide, e264.volume]) && s.kpis[3].sub === e264.pendingLine, s.kpis);
-    check('APP-84.chips', 'per-exchange chips sorted by earned desc ("OKX · 1" first)', /^All Exchanges ?3/.test(s.chips[0] || '') && /^OKX/.test(s.chips[1] || ''), s.chips);
-    check('APP-86.tabs', 'status tabs with counts All/Active/Pending/Rejected', deq(s.tabs, ['All Exchanges3', 'Active1', 'Pending1', 'Rejected1']) || deq(s.tabs.map((x) => x.replace(/\s/g, '')), ['AllExchanges3', 'Active1', 'Pending1', 'Rejected1']), s.tabs);
-    check('APP-85.rows', 'rows: status pills, rate badge, auto+manual split, pending settlement, Reconnect on rejected', s.rows.length === 3 && /OKX.*Active.*50%.*40% \+ 10%.*\$420\.00.*\$300\.00 \+\$120\.00.*\$120\.0K volume/.test(s.rows[0]) && /Pending/.test(s.rows[1]) && /Rejected.*Reconnect/.test(s.rows[2]), s.rows);
-    // filters: tab Pending, search, sort
-    await page.click('[data-tabs] [data-tab="pending"]'); await page.waitForTimeout(150);
-    const pend = await page.$$eval('.m-tbody > li', (l) => l.map((x) => x.textContent.replace(/\s+/g, ' ').trim()));
-    await page.click('[data-tabs] [data-tab="all"]'); await page.waitForTimeout(100);
-    await page.fill('input[name="q"]', 'btg'); await page.waitForTimeout(250);
-    const srch = await page.$$eval('.m-tbody > li', (l) => l.map((x) => x.textContent.replace(/\s+/g, ' ').trim()));
-    await page.fill('input[name="q"]', 'bybit'); await page.waitForTimeout(250);
-    const srch2 = await page.$$eval('.m-tbody > li', (l) => l.length);
-    await page.fill('input[name="q"]', ''); await page.waitForTimeout(250);
-    await page.click('[data-sort="name"]').catch(() => {}); await page.waitForTimeout(150);
-    const byName = await page.$$eval('.m-tbody > li .m-trow__name, .m-tbody > li b, .m-tbody > li strong', (l) => l.map((x) => x.textContent.trim()).filter(Boolean));
-    check('APP-86.filter', 'tab Pending -> 1 row; search matches UID and exchange name (case-insensitive)', pend.length === 1 && /Bybit/.test(pend[0]) && srch.length === 1 && /Bitget/.test(srch[0]) && srch2 === 1, { pend, srch, srch2 });
-    check('APP-86.sort', 'sortable columns incl. name (aria-sort toggles)', (await page.$$('[data-sort]')).length >= 5 && (await page.$eval('[data-sort="name"]', (b) => b.getAttribute('aria-sort')).catch(() => null)) !== 'none', byName.slice(0, 6));
-    // reconnect modal on rejected (write is demo-simulated)
-    await page.click('[data-reconnect]'); await page.waitForTimeout(250);
-    const rc = await page.evaluate(() => !!document.querySelector('.m-modal #m-rc-uid'));
-    check('APP-85.reconnect', 'Rejected -> Reconnect opens UID modal', rc, rc);
-    check('APP-10.errors', 'no page errors', page.__errs.length === 0, page.__errs);
-    await ctx.close();
-  }
-
-  // ------------------------------------------------------------------------------------------ Crypto detail (APP-11, 87)
-  if (want('APP-11', 'APP-87')) {
-    const ctx = await ctxOf(browser);
-    let page = await open(ctx, '/app/rebates/crypto/detail?id=11', { wait: 900 });
-    const log = await apiLog(page);
-    const d = await page.evaluate(() => ({ h1: document.querySelector('h1')?.textContent.replace(/\s+/g, ' ').trim(), text: document.querySelector('[data-m-body]').innerText }));
-    check('APP-87', 'detail: H1 "OKX · Rebate Details", GET /api/user/user-exchanges/11/history, daily history', /OKX.*Rebate Details/.test(d.h1 || '') && hasCall(log, 'GET', /^\/api\/user\/user-exchanges\/11\/history/) && /\$/.test(d.text), { h1: d.h1, log });
-    await page.close();
-    page = await open(ctx, '/app/rebates/crypto/detail?id=1', { wait: 900 });
-    const nf = await page.evaluate(() => ({ h1: document.querySelector('h1')?.textContent.replace(/\s+/g, ' ').trim(), text: document.querySelector('[data-m-body]').innerText }));
-    check('APP-11', 'missing connection -> "… · Rebate Details" + "Connection not found."', /Rebate Details/.test(nf.h1 || '') && /Connection not found\./.test(nf.text), nf.h1);
+    const got = {};
+    for (const p of ['/app/rebates/crypto', '/app/rebates/crypto/detail?id=11', '/vi/app/rebates/crypto']) { const pg = await open(ctx, p, { ready: false, wait: 1200 }); got[p] = new URL(pg.url()).pathname; await pg.close(); }
+    check('APP-10', 'crypto rebates entry points redirect to the broker (forex) rebates list', got['/app/rebates/crypto'] === '/app/rebates/forex' && got['/app/rebates/crypto/detail?id=11'] === '/app/rebates/forex' && got['/vi/app/rebates/crypto'] === '/vi/app/rebates/forex', got);
     await ctx.close();
   }
 
@@ -246,54 +208,54 @@ const hasCall = (log, m, re) => log.some((l) => l.startsWith(m + ' ') && re.test
   }
 
   // ------------------------------------------------------------------------------------------ Connect (APP-12, 91..94)
+  // docs/DECISIONS.md "Supported brokers" (owner 2026-12-02): only Exness, XM and Vantage; every crypto exchange is hidden.
+  // Connect = the 3 brokers only: no Crypto tab, no Binance UID / crypto UID submit (APP-91.order, APP-93.uid, APP-93.submit
+  // removed). Exness shows the owner's partner link + code bc1000 and the change-partner steps ("Exness partner codes").
   if (want('APP-12', 'APP-91', 'APP-92', 'APP-93', 'APP-94')) {
     const ctx = await ctxOf(browser);
-    const page = await open(ctx, '/app/rebates/connect?type=crypto', { wait: 800 });
+    let page = await open(ctx, '/app/rebates/connect?type=crypto', { wait: 800 });
     const log = await apiLog(page);
-    const c = await page.evaluate(() => { const T = (e) => (e ? e.textContent.replace(/\s+/g, ' ').trim() : null); return { title: document.title, h1: T(document.querySelector('h1')), kinds: [...document.querySelectorAll('[data-kind]')].map(T), list: [...document.querySelectorAll('.m-exitem .m-exitem__name')].map(T), text: document.querySelector('[data-m-body]').innerText }; });
-    check('APP-12', 'Connect: title, H1, GETs exchanges + guides + linked accounts', /^Connect a Crypto Exchange/.test(c.title) && c.h1 === 'Connect a Crypto Exchange' && ['/api/exchanges', '/api/public/exchange-guides', '/api/user/user-exchanges', '/api/user/user-forex-exchanges'].every((p) => log.some((l) => l.includes(p))), { title: c.title, log });
-    check('APP-91', 'picker tabs Crypto 11 / Forex 8; crypto order as observed', deq(c.kinds, ['Crypto11', 'Forex8']) || deq(c.kinds, ['Crypto 11', 'Forex 8']), { kinds: c.kinds, list: c.list });
-    check('APP-91.order', 'order OKX, Bybit, Binance, BingX, MEXC, Kucoin, Bitget, Bitunix, Blofin, LBank, Gate.io', deq(c.list, ['OKX', 'Bybit', 'Binance', 'BingX', 'MEXC', 'Kucoin', 'Bitget', 'Bitunix', 'Blofin', 'LBank', 'Gate.io']), c.list);
-    check('APP-92', 'guide panel: register link, referral code, UID guide, fee table', /Referral code/.test(c.text) && /Register OKX/.test(c.text) && /How to find UID/.test(c.text) && /Spot/.test(c.text) && /Futures/.test(c.text), c.text.slice(0, 300));
-    // Binance: digits only
-    await page.click('.m-exitem[data-ex="6"]'); await page.waitForTimeout(400);
-    await page.click('[data-uidform] button[type=submit]'); await page.waitForTimeout(200);
-    const req = await txt(page, '#connect-uid-msg');
-    await page.fill('#connect-uid', 'abc123'); await page.click('[data-uidform] button[type=submit]'); await page.waitForTimeout(200);
-    const bad = await txt(page, '#connect-uid-msg');
-    const ph = await page.getAttribute('#connect-uid', 'placeholder');
-    check('APP-93.uid', 'UID required; Binance /^\\d+$/; placeholder "Enter your Binance UID"', !!req && !!bad && req !== bad && /Binance/.test(ph || ''), { req, bad, ph });
-    await page.fill('#connect-uid', '123456789'); await page.click('[data-uidform] button[type=submit]'); await page.waitForTimeout(900);
-    const done = await page.evaluate(() => ({ text: document.querySelector('[data-m-body]').innerText, posts: (window.__bctApiLog || []).filter((e) => e.method === 'POST').map((e) => e.url) }));
-    const doneP = await page.evaluate(() => document.querySelector('.m-done')?.innerText || null);
-    check('APP-93.submit', 'valid UID -> POST /api/user/user-exchanges (demo) -> success panel', done.posts.some((u) => /\/api\/user\/user-exchanges$/.test(u)) && !!doneP, { posts: done.posts, doneP });
-    // Forex IB flow (HFM: wallet id + account + email)
-    await page.click('[data-kind="forex"]'); await page.waitForTimeout(400);
-    const fxList = await page.$$eval('.m-exitem .m-exitem__name', (l) => l.map((x) => x.textContent.trim()));
-    await page.click('.m-exitem[data-ex="24"]'); await page.waitForTimeout(400);
+    const c = await page.evaluate(() => { const T = (e) => (e ? e.textContent.replace(/\s+/g, ' ').trim() : null); return { url: location.search, title: document.title, h1: T(document.querySelector('h1')), kinds: [...document.querySelectorAll('[data-kind]')].filter((b) => b.offsetParent !== null).map(T), list: [...document.querySelectorAll('.m-exitem .m-exitem__name')].map(T) }; });
+    check('APP-12', 'Connect: forex title/H1 (?type=crypto falls back to forex), GETs exchanges + guides + broker accounts, no crypto list', /^Connect a Forex Broker/.test(c.title) && c.h1 === 'Connect a Forex Broker' && /type=forex/.test(c.url) && ['/api/exchanges', '/api/public/exchange-guides', '/api/user/user-forex-exchanges'].every((p) => log.some((l) => l.includes(p))) && !log.some((l) => /user-exchanges(\?|$)/.test(l)), { c, log });
+    check('APP-91', 'picker lists only Exness, XM, Vantage (no Crypto tab)', deq(c.list, ['Exness', 'XM', 'Vantage']) && c.kinds.length === 0, c);
+    await page.close();
+    // Exness guide panel: owner link + code, change-partner steps for an existing account
+    page = await open(ctx, '/app/rebates/connect?type=forex&exchange=exness', { wait: 900 });
+    await page.click('[data-fxadd]').catch(() => {}); await page.waitForTimeout(300);
+    const g1 = await page.evaluate(() => ({ text: document.querySelector('[data-m-body]').innerText, reg: [...document.querySelectorAll('.m-regrow a')].map((a) => a.getAttribute('href')), code: (document.querySelector('[data-copycode]') || {}).dataset?.copycode }));
+    await page.click('[data-have="existing"]').catch(() => {}); await page.waitForTimeout(300);
+    const g2 = await page.evaluate(() => (document.querySelector('.ap-xguide') || {}).innerText || '');
+    check('APP-92', 'Exness panel: register link one.toexness.com/a/bc1000, partner code bc1000, change-partner steps with the link', deq(g1.reg, ['https://one.toexness.com/a/bc1000']) && g1.code === 'bc1000' && /one\.toexness\.com\/a\/bc1000/.test(g2) && /bc1000/.test(g2) && /(Change partner|change partner)/i.test(g2), { g1: { reg: g1.reg, code: g1.code }, g2 });
+    await page.close();
+    // XM / Vantage: pending-owner partner links (official sites) with the note
+    page = await open(ctx, '/app/rebates/connect?type=forex&exchange=vantage', { wait: 900 });
+    await page.click('[data-fxadd]').catch(() => {}); await page.waitForTimeout(300);
+    const v = await page.evaluate(() => ({ reg: [...document.querySelectorAll('.m-regrow a')].map((a) => a.getAttribute('href')), note: !!document.querySelector('.ap-pending-note') }));
+    check('APP-92.pending', 'Vantage: official site link (partner link pending owner, docs/PARTNER-CODES.md) + pending note', deq(v.reg, ['https://www.vantagemarkets.com/']) && v.note, v);
+    await page.close();
+    // Forex IB flow (XM: account number + email), like a user typing
+    page = await open(ctx, '/app/rebates/connect?type=forex&exchange=xm', { wait: 900 });
+    await page.click('[data-fxadd]').catch(() => {}); await page.waitForTimeout(300);
     const hasIb = await page.$('[data-ibform]');
     let ib = null;
     if (hasIb) {
-      // keyboard typing like a user: every keystroke re-renders the panel and restores focus/caret
       const typeIn = async (n, v) => { await page.click(`[data-ibform] [name="${n}"]`); await page.keyboard.press('Control+A'); await page.keyboard.press('Backspace'); if (v) await page.keyboard.type(v, { delay: 5 }); await page.waitForTimeout(80); };
       const val = (n) => page.$eval(`[data-ibform] [name="${n}"]`, (i) => i.value);
       const dis = () => page.$eval('[data-ibform] button[type=submit]', (b) => b.disabled);
       const errOf = () => page.evaluate(() => { const f = document.querySelector('[data-ibform]'); return f ? ([...f.querySelectorAll('[role=alert]')].find((x) => !x.hidden && x.textContent.trim())?.textContent.trim() || '') : ''; });
       ib = {};
-      await typeIn('uid', 'ab12'); ib.strip = await val('uid'); ib.ml = await page.$eval('[data-ibform] [name="uid"]', (i) => i.maxLength);
-      await typeIn('account', '123456'); await typeIn('email', 'x@y.c'); ib.dis3 = await dis();
-      await typeIn('uid', '12345'); ib.dis5 = await dis();
+      await typeIn('account', 'ab12'); ib.strip = await val('account'); ib.ml = await page.$eval('[data-ibform] [name="account"]', (i) => i.maxLength);
+      await typeIn('email', 'x@y.c'); ib.dis2 = await dis();
+      await typeIn('account', '123456'); ib.dis6 = await dis();
       await page.$eval('[data-ibform] button[type=submit]', (b) => b.click()); await page.waitForTimeout(300); ib.emailErr = await errOf();
       await typeIn('email', ''); ib.disBlank = await dis();
       await typeIn('email', 'demo.trader@example.com');
       await page.$eval('[data-ibform] button[type=submit]', (b) => b.click()); await page.waitForTimeout(1200);
       ib.post = await page.evaluate(() => (window.__bctApiLog || []).filter((e) => e.method === 'POST').map((e) => e.url));
-      // the other client messages (uid/account format, blank email) are only reachable through validateIb itself
       ib.msgs = await page.evaluate(async () => { const A = await import('/assets/js/app/accounts.js'); const cfg = { field: 'wallet_id' }; return [A.validateIb(cfg, 'Wallet ID', '123', '123456', 'a@b.co', 'HFM'), A.validateIb(cfg, 'Wallet ID', '12345', '12', 'a@b.co', 'HFM'), A.validateIb(cfg, 'Wallet ID', '12345', '123456', ' ', 'HFM'), A.validateIb(cfg, 'Wallet ID', '12345', '123456', 'x@y.c', 'HFM'), A.validateIb({ byAccount: true }, '', '', '123456', 'a@b.co', 'XM')]; });
     }
-    check('APP-91.forex', 'forex tab lists the 8 brokers (connectable first)', fxList.length === 8 && fxList[0] === 'Exness', fxList);
     const m = ib && ib.msgs;
-    check('APP-93.ib', 'IB flow (HFM): digits only, max 12, submit disabled until 4+ digits and an email, bad email message, POST on valid; validateIb field/message order', !!ib && ib.strip === '12' && ib.ml === 12 && ib.dis3 && !ib.dis5 && !!ib.emailErr && ib.disBlank && ib.post.some((u) => /\/api\/user\/user-forex-exchanges$/.test(u)) && deq(m.map((x) => x && x.field), ['uid', 'account', 'email', 'email', null]) && new Set(m.slice(0, 4).map((x) => x.message)).size === 4 && m[3].message === ib.emailErr, ib);
+    check('APP-93.ib', 'IB flow (XM): digits only, max 12, submit disabled until 4+ digits and an email, bad email message, POST on valid; validateIb field/message order', !!ib && ib.strip === '12' && ib.ml === 12 && ib.dis2 && !ib.dis6 && !!ib.emailErr && ib.disBlank && ib.post.some((u) => /\/api\/user\/user-forex-exchanges$/.test(u)) && deq(m.map((x) => x && x.field), ['uid', 'account', 'email', 'email', null]) && new Set(m.slice(0, 4).map((x) => x.message)).size === 4 && m[3].message === ib.emailErr, ib);
     const src = fs.readFileSync(path.join(ROOT, 'assets', 'js', 'app', 'accounts.js'), 'utf8');
     check('APP-94', 'Vantage email check polling: every 10 s up to 360 s, found/not_found/left_ib/unavailable', /vantage-check/.test(src) && /1e4|10000|10_000/.test(src) && /36e4|360000|360/.test(src) && ['not_found', 'left_ib', 'fx_broker_unavailable'].every((k) => src.includes(k)), 'static');
     check('APP-12.errors', 'no page errors', page.__errs.length === 0, page.__errs);
@@ -348,7 +310,9 @@ const hasCall = (log, m, re) => log.some((l) => l.startsWith(m + ' ') && re.test
     const log = await apiLog(page);
     const w = await page.evaluate(() => { const T = (e) => (e ? e.textContent.replace(/\s+/g, ' ').trim() : null); return { title: document.title, h1: T(document.querySelector('h1')), groups: [...document.querySelectorAll('.m-wgroup')].map(T), chains: [...document.querySelectorAll('[data-chain]')].map((b) => T(b)), text: document.querySelector('[data-m-body]').innerText }; });
     check('APP-16', 'Withdraw: title, H1, GET summary(type=withdraw, per_page=5) + networks + whitelist', /^Withdraw/.test(w.title) && w.h1 === 'Withdraw' && hasCall(log, 'GET', /transactions\/summary\?.*type=withdraw/) && hasCall(log, 'GET', /^\/api\/user\/networks/) && hasCall(log, 'GET', /^\/api\/user\/whitelist-addresses/), { title: w.title, log });
-    check('APP-102.groups', 'network groups BLOCKCHAIN + EXCHANGE UID TRANSFER; "Fee $x · Min $y" / "No fee · Min $y"', w.groups.length === 2 && /blockchain/i.test(w.groups[0]) && /exchange uid/i.test(w.groups[1]) && w.chains.length === 12 && /Fee \$2\.5 · Min \$10/.test(w.chains[0]) && w.chains.slice(4).every((x) => /No fee · Min \$10/.test(x)), w.chains.slice(0, 5));
+    // docs/DECISIONS.md "Supported brokers" (owner 2026-12-02): only Exness, XM and Vantage; every crypto exchange is hidden. Exchange-UID transfers are hidden; USDT
+    // to the user's own wallet stays (TRC20 + BEP20, the networks the backend supports).
+    check('APP-102.groups', 'one BLOCKCHAIN group (TRC20, BEP20), "Fee $x · Min $y"; no exchange-UID group', w.groups.length === 1 && /blockchain/i.test(w.groups[0]) && w.chains.length === 2 && /Fee \$2\.5 · Min \$10/.test(w.chains[0]) && /Fee \$1 · Min \$10/.test(w.chains[1]) && !/UID/.test(w.text), w.chains);
     // chips
     await page.click('[data-pct="25"]'); await page.waitForTimeout(150);
     const c25 = await page.inputValue('#withdraw-amount');
@@ -407,10 +371,11 @@ const hasCall = (log, m, re) => log.some((l) => l.startsWith(m + ' ') && re.test
   // ------------------------------------------------------------------------------------------ VI pages + titles
   if (want('APP-i18n')) {
     const ctx = await ctxOf(browser);
-    const exp = { '/vi/app/rebates/crypto': /Hoàn Phí Crypto/, '/vi/app/rebates/transactions': /Lịch Sử Giao Dịch/, '/vi/app/rebates/withdraw': /Rút Tiền/, '/vi/app/rebates/connect?type=crypto': /Kết Nối Sàn Crypto/, '/vi/app/exness-turbo': /Exness Turbo/, '/vi/app/rebates/forex': /Forex/ };
+    // docs/DECISIONS.md "Supported brokers" (owner 2026-12-02): only Exness, XM and Vantage; every crypto exchange is hidden. (the crypto list and Connect Exchanges titles are gone)
+    const exp = { '/vi/app/rebates/transactions': /Lịch Sử Giao Dịch/, '/vi/app/rebates/withdraw': /Rút Tiền/, '/vi/app/rebates/connect?type=forex': /Forex/, '/vi/app/exness-turbo': /Exness Turbo/, '/vi/app/rebates/forex': /Forex/ };
     const got = {};
     for (const [p, re] of Object.entries(exp)) { const pg = await open(ctx, p, { wait: 600 }); got[p] = { title: await pg.title(), h1: await txt(pg, 'h1'), lang: await pg.evaluate(() => document.documentElement.lang), errs: pg.__errs }; got[p].ok = re.test(got[p].title) && got[p].lang.startsWith('vi') && !got[p].errs.length; await pg.close(); }
-    check('APP-i18n', 'VI pages: VI titles (Hoàn Phí Crypto, Lịch Sử Giao Dịch, Rút Tiền, Kết Nối Sàn Crypto…), lang=vi, no errors', Object.values(got).every((x) => x.ok), got);
+    check('APP-i18n', 'VI pages: VI titles (Lịch Sử Giao Dịch, Rút Tiền, Kết Nối Sàn Forex…), lang=vi, no errors', Object.values(got).every((x) => x.ok), got);
     const pg = await open(ctx, '/vi/app/exness-turbo', { wait: 800 });
     const ts = await pg.$$eval('.m-dtable tbody td:first-child', (l) => l.slice(0, 2).map((x) => x.textContent.trim()));
     check('APP-106.vi', 'VI trade time "dd/MM HH:mm:ss" (02/12 order)', ts.length && ts.every((x) => /^(0[1-9]|[12]\d|3[01])\/(0[1-9]|1[0-2]) \d\d:\d\d:\d\d$/.test(x)) && ts[0].endsWith('/12 ' + ts[0].slice(6)), ts);
@@ -419,7 +384,8 @@ const hasCall = (log, m, re) => log.some((l) => l.startsWith(m + ' ') && re.test
 
   // ------------------------------------------------------------------------------------------ responsive 390 + themes (APP-136)
   if (want('APP-136', 'APP-theme')) {
-    const pages = ['/app/rebates/crypto', '/app/rebates/forex', '/app/rebates/crypto/detail?id=11', '/app/rebates/forex/detail?id=7', '/app/rebates/connect?type=crypto', '/app/rebates/connect?type=forex', '/app/rebates/transactions', '/app/rebates/withdraw', '/app/exness-turbo'];
+    // docs/DECISIONS.md "Supported brokers" (owner 2026-12-02): only Exness, XM and Vantage; every crypto exchange is hidden. (crypto pages are redirects now)
+    const pages = ['/app/rebates/forex', '/app/rebates/forex/detail?id=7', '/app/rebates/forex/detail?id=8', '/app/rebates/connect?type=forex', '/app/rebates/connect?type=forex&exchange=exness', '/app/rebates/transactions', '/app/rebates/withdraw', '/app/exness-turbo'];
     for (const theme of ['dark', 'light']) {
       const ctx = await ctxOf(browser, { w: 390, h: 844, theme });
       const bad = [];
@@ -431,25 +397,26 @@ const hasCall = (log, m, re) => log.some((l) => l.startsWith(m + ' ') && re.test
         if (o.sw > o.cw || o.wide.length || pg.__errs.length) bad.push({ p, ...o, errs: pg.__errs });
         await pg.close();
       }
-      check(`APP-136.${theme}`, `390 px (${theme}): no horizontal scroll / overflowing elements on 9 money pages`, bad.length === 0, bad);
+      check(`APP-136.${theme}`, `390 px (${theme}): no horizontal scroll / overflowing elements on 8 money pages`, bad.length === 0, bad);
       check(`APP-theme.${theme}`, `${theme} theme applied (ink colour ${theme === 'dark' ? 'light' : 'dark'})`, bgs.every((c) => { const m = c.match(/\d+/g).map(Number); const l = (m[0] + m[1] + m[2]) / 3; return theme === 'dark' ? l > 150 : l < 110; }), bgs.slice(0, 2));
       await ctx.close();
     }
   }
 
   // ------------------------------------------------------------------------------------------ live backend (no demo fallback)
+  // docs/DECISIONS.md "Supported brokers" (owner 2026-12-02): only Exness, XM and Vantage; every crypto exchange is hidden. The live check uses the broker (forex) list instead of the crypto list.
   if (want('APP-live')) {
     const ctx = await ctxOf(browser, { live: true });
     const ok = (data) => ({ status: 200, contentType: 'application/json', body: JSON.stringify({ success: true, message: 'Success.', data }) });
     await ctx.route(/\/api\//, (r) => {
       const u = new URL(r.request().url());
       if (u.pathname === '/api/user/profile') return r.fulfill(ok({ id: 1, uid: 'LIVE01', name: 'Live User', email: 'live@example.com', email_verified_at: '2026-01-01', tier: 'Basic' }));
-      if (u.pathname === '/api/user/user-exchanges') return r.fulfill(ok({ data: [{ id: 77, uid: '55667788', status: 'approved', trading_volume: 1500000, total_exchange_cashback_amount: '10.00', total_backcom_cashback_amount: '5.00', exchange: { name: 'LiveEx', auto_rate: 30, manual_rate: 10 } }], total_volume: 1500000 }));
+      if (u.pathname === '/api/user/user-forex-exchanges') return r.fulfill(ok([{ id: 77, status: 'approved', rebate_earned: 15, trading_lots: 3.5, connection_data: { mt5_account: '55667788' }, exchange: { id: 21, name: 'LiveExness' }, created_at: '2026-11-01T00:00:00Z' }]));
       return r.fulfill(ok([]));
     });
-    const page = await open(ctx, '/app/rebates/crypto', { demo: false, wait: 1200 });
-    const s = await page.evaluate(() => ({ text: document.querySelector('[data-m-body]').innerText, demo: (window.__bctApiLog || []).filter((e) => e.demo).length }));
-    check('APP-live', 'live API answer rendered (LiveEx $15.00, $1.5M) with no demo calls', /LiveEx/.test(s.text) && /\$15\.00/.test(s.text) && /\$1\.5M/.test(s.text) && s.demo === 0, { demo: s.demo, t: s.text.slice(0, 200) });
+    const page = await open(ctx, '/app/rebates/forex', { demo: false, wait: 1200 });
+    const s2 = await page.evaluate(() => ({ text: document.querySelector('[data-m-body]').innerText, demo: (window.__bctApiLog || []).filter((e) => e.demo).length }));
+    check('APP-live', 'live API answer rendered (LiveExness $15.00, 3.50 lots) with no demo calls', /LiveExness/.test(s2.text) && /\$15\.00/.test(s2.text) && /3\.50/.test(s2.text) && s2.demo === 0, { demo: s2.demo, t: s2.text.slice(0, 200) });
     await ctx.close();
   }
 

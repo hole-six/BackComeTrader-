@@ -51,8 +51,12 @@ export function registerAdminCoreRoutes(route, app) {
   // ---------------------------------------------------------------------------------------------- me / dashboard
   route('GET', '/api/admin/me', (ctx) => {
     const u = requireAdmin(app, ctx, 'admin.access');
-    ok(ctx.res, { user: users.toPublic(u), role: roles.roleOf(u), root: roles.isRoot(u), permissions: roles.permissions(u) });
+    ok(ctx.res, { user: users.toPublic(u), role: roles.roleOf(u), root: roles.isRoot(u), permissions: roles.permissions(u), features: venueFeatures() });
   });
+  // Supported brokers (server/lib/supported.mjs): the admin UI lists only these venues and hides crypto-only screens
+  // (crypto payout batches, Binance rate overrides, UID-transfer networks) while `crypto` is false.
+  const venueFeatures = () => ({ supported: app.venues.list, crypto: app.venues.kindSupported('crypto'), forex: app.venues.kindSupported('forex') });
+  route('GET', '/api/admin/features', (ctx) => { requireAdmin(app, ctx, 'admin.access'); ok(ctx.res, venueFeatures()); });
 
   route('GET', '/api/admin/dashboard/home', (ctx) => {
     requireAdmin(app, ctx, 'dashboard.read');
@@ -350,7 +354,7 @@ export function registerAdminCoreRoutes(route, app) {
   // ---------------------------------------------------------------------------------------------- integrations, audit, system
   route('GET', '/api/admin/integrations', (ctx) => {
     requireAdmin(app, ctx, 'integrations.read');
-    ok(ctx.res, app.integrations.status(app.config, mailer));
+    ok(ctx.res, app.integrations.status(app.config, mailer, app.venues));
   });
   route('POST', '/api/admin/integrations/:provider/check-uid', async (ctx) => {
     requireAdmin(app, ctx, 'links.decide');

@@ -38,6 +38,10 @@ export function kpi({ label, value, sub = '', ic = '', tone: tn = '', delta = nu
 export function card({ title = '', sub = '', body = '', actions = '', cls = '', bodyCls = '', foot = '', attrs = '' }) {
   return `<section class="ad-card ${cls}" ${attrs}>${title || actions ? `<header class="ad-card-h"><div><h2 class="ad-card-t">${title}</h2>${sub ? `<p class="ad-card-s">${sub}</p>` : ''}</div>${actions ? `<div class="ad-row">${actions}</div>` : ''}</header>` : ''}<div class="ad-card-b ${bodyCls}">${body}</div>${foot ? `<div class="ad-card-f">${foot}</div>` : ''}</section>`;
 }
+/** Disabled-feature notice (Supported brokers, docs/DECISIONS.md): a crypto-only screen while no crypto venue is offered. */
+export function featureOff({ title, what = '', names = 'Exness, XM, Vantage', back = '' } = {}) {
+  return `${pageHeader({ title })}<section class="ad-card"><div class="ad-state" data-feature-off>${icon('lock')}<p class="ad-state-t">${esc(L('Tính năng đang tắt', 'Feature disabled'))}</p><p style="max-width:34rem">${esc(L(`BackComTrader hiện chỉ hỗ trợ ${names}. ${what || 'Màn hình này chỉ dùng cho sàn crypto'} nên đang tắt; dữ liệu cũ vẫn được giữ nguyên.`, `BackComTrader currently supports only ${names}. ${what || 'This screen is for crypto exchanges only'}, so it is turned off; existing data is kept.`))}</p>${back}</div></section>`;
+}
 export const empty = (text = L('No data found', 'No data found'), ic = 'inbox', extra = '') => `<div class="ad-state">${icon(ic)}<p>${esc(text)}</p>${extra}</div>`;
 export const errorBox = (msg, retry = true) => `<div class="ad-state err">${icon('xCircle')}<p>${esc(msg || L('Không tải được dữ liệu', 'Could not load data'))}</p>${retry ? `<button type="button" class="ad-btn-2 is-sm" data-retry>${icon('refresh')} ${L('Retry', 'Retry')}</button>` : ''}</div>`;
 export const loading = (n = 3) => `<div class="ad-stack g3" aria-busy="true">${Array.from({ length: n }, (_, i) => `<span class="ad-sk-line ${i === 0 ? 'w40 h6' : i % 2 ? 'w80' : 'w60'}"></span>`).join('')}</div>`;

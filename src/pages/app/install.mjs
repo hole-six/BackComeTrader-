@@ -13,7 +13,7 @@ const card = (key, title, badge, inner) => `<section class="ap-card in-card" dat
 function body(lang) {
   const t = T(lang);
   // The source copy names its own host (app.backcom.io); show this app's real host instead (filled by tools.js [data-in-host]).
-  const N = (k, v) => t(`dashboard/navigation:install.${k}`, v).split('app.backcom.io').join('HOSTTOKEN');
+  const N = (k, v) => t(`dashboard/navigation:install.${k}`, v).split('app.backcom.io').join('HOSTTOKEN').split('backcomtrader.vn/app').join('HOSTTOKEN');
   const badge = N('this_device');
   const ios = [1, 2, 3, 4].map((n) => ({ t: N(`ios_s${n}_t`), d: N(`ios_s${n}_d`), img: N(`img${n}`) }));
   const stepper = `<div class="in-ios" data-in-steps>
@@ -36,7 +36,7 @@ ${card('android', 'Android', badge, steps([1, 2, 3].map((n) => ({ t: N(`and_s${n
 
 export default async (ctx) => {
   const base = readJSON('public/app-manifest.webmanifest');
-  const vi = { ...base, id: '/vi/app/', lang: 'vi', name: 'BackComTrader App', description: 'BackComTrader: hoàn phí Forex & Crypto, thưởng và rút tiền trong một ứng dụng.', start_url: '/vi/app/dashboard?source=pwa', scope: '/vi/app/', shortcuts: [{ name: 'Tổng quan', url: '/vi/app/dashboard?source=pwa' }, { name: 'Rút tiền', url: '/vi/app/rebates/withdraw?source=pwa' }, { name: 'Trung tâm thưởng', url: '/vi/app/rewards/tasks?source=pwa' }] };
+  const vi = { ...base, id: '/vi/app/', lang: 'vi', name: 'BackComTrader App', description: 'BackComTrader: hoàn phí Exness, XM, Vantage, thưởng và rút tiền trong một ứng dụng.', start_url: '/vi/app/dashboard?source=pwa', scope: '/vi/app/', shortcuts: [{ name: 'Tổng quan', url: '/vi/app/dashboard?source=pwa' }, { name: 'Rút tiền', url: '/vi/app/rebates/withdraw?source=pwa' }, { name: 'Trung tâm thưởng', url: '/vi/app/rewards/tasks?source=pwa' }] };
   return [
     ...both((lang) => appPage(ctx, { wrap: false, lang, path: '/install', title: T(lang)('dashboard/navigation:install.page_title'), body: body(lang), css: [KIT_CSS], modules: [KIT_JS], head: `<link rel="manifest" href="${lang === 'vi' ? '/vi/app/manifest.json' : '/app-manifest.webmanifest'}" data-app-manifest>` })),
     { url: '/vi/app/manifest.json', html: JSON.stringify(vi, null, 2) },

@@ -36,7 +36,7 @@ describe('payouts, reviews, uploads, catalogue', () => {
   const mexcCalls = [];
 
   before(async () => {
-    t = await startApp({ google: false, env: { FB_LEADS_INGEST_TOKEN: 'ingest-secret-123' } });
+    t = await startApp({ google: false, env: { FB_LEADS_INGEST_TOKEN: 'ingest-secret-123', SUPPORTED_VENUES: 'all' } });
     for (const e of ['admin@example.com', 'boss@example.com', 'alice@example.com']) await verified(t, e);
     root = await login(t, 'admin@example.com');
     boss = await login(t, 'boss@example.com');

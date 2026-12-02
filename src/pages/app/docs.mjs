@@ -4,29 +4,55 @@
 // Exchange guides are built from our own broker data (src/data/brokers.json, 19 partners) + the guide templates.
 // Source screenshots inside articles carry the old lime UI, so they are not shipped: each figure keeps its caption
 // in a framed placeholder until the screenshots are re-shot from this app (docs/DECISIONS.md, raster artwork rule).
-import { appPage, both } from './_shell.mjs';
+import { appPage, both, appBrand, PARTNERS } from './_shell.mjs';
 import { T, esc, icon, readJSON, muse, KIT_CSS, KIT_JS, link } from './tools-kit.mjs';
-import { brandText } from '../../config/brand.mjs';
+import { isSupported, kindSupported } from '../../config/brokers.mjs';
+import { SECTIONS, FOLDERS, CRYPTO_RE } from './_docs-v2.mjs';
 
 const SRC = { en: readJSON('docs/research/rea/app/i18n-en.json')['dashboard/docs'], vi: readJSON('docs/research/rea/app/i18n-vi.json')['dashboard/docs'] };
+// App v2 (docs/DECISIONS.md "Supported brokers"): while no crypto venue is supported, Quick Start / How Rebates Work /
+// Connecting use the forex-broker articles of _docs-v2.mjs, the folder blurbs follow, and every other article drops its
+// crypto-only blocks and list / step / FAQ items. The source text stays in docs/research (internal, not shipped).
+if (!kindSupported('crypto')) {
+  const off = (x) => CRYPTO_RE.test(typeof x === 'string' ? x : JSON.stringify(x));
+  for (const l of ['en', 'vi']) {
+    const D0 = SRC[l]; if (!D0) continue;
+    const secs = Object.values(D0.sections || {});
+    D0.sections = secs.map((s) => {
+      if (SECTIONS[l][s.id]) return SECTIONS[l][s.id];
+      const blocks = [];
+      for (const b of s.blocks || []) {
+        if (b.t === 'list' || b.t === 'steps' || b.t === 'faq') { const items = b.items.filter((it) => !off(it)); if (items.length) blocks.push({ ...b, items }); continue; }
+        if (b.t === 'live' || !off(b)) blocks.push(b);
+      }
+      // a heading left with nothing under it before the next heading is dropped too
+      const clean = blocks.filter((b, i) => b.t !== 'h' || (blocks[i + 1] && blocks[i + 1].t !== 'h'));
+      return { ...s, lead: s.lead && off(s.lead) ? '' : s.lead, blocks: clean };
+    });
+    D0.folders = (D0.folders || []).map((f) => (FOLDERS[l][f.id] ? { ...f, desc: FOLDERS[l][f.id] } : f));
+  }
+}
 const BROKERS = readJSON('src/data/brokers.json').brokers;
 const FOLDER_IC = { start: 'bolt', rebates: 'arrows', exchanges: 'layers', wallet: 'wallet', account: 'shield', rewards: 'gift', help: 'support' };
 const CSS = [KIT_CSS];
 const JS = [KIT_JS];
-const NS = ['dashboard/docs'];
+const NS = []; // the client strings docs pages need come from #pk-i18n (strings() below), not the whole source namespace
 
 const D = (lang) => SRC[lang] || SRC.en;
 const interp = (s, v = {}) => String(s ?? '').replace(/\{\{\s*(\w+)\s*\}\}/g, (m, k) => (k in v ? v[k] : m));
-const tx = (s) => brandText(String(s ?? ''));
+const tx = (s) => appBrand(String(s ?? '')); // app rule: every standalone "Backcom" is the company (_shell.mjs)
 
 // Inline markdown used by the docs blocks: **bold**, *em*, [text](/dashboard/...) links (mapped to /app routes).
 const ROUTE_MAP = [
-  [/^\/dashboard\/exchanges\/connect/, '/rebates/connect'], [/^\/dashboard\/exchanges(?=$|[?#])/, '/rebates/crypto'], [/^\/dashboard\/exchanges\//, '/rebates/crypto/'],
+  [/^\/dashboard\/exchanges\/connect/, '/rebates/connect'], [/^\/dashboard\/exchanges(?=$|[?#])/, kindSupported('crypto') ? '/rebates/crypto' : '/rebates/forex'], [/^\/dashboard\/exchanges\//, kindSupported('crypto') ? '/rebates/crypto/' : '/rebates/forex/'],
   [/^\/dashboard\/forex-exchanges/, '/rebates/forex'], [/^\/dashboard\/transactions/, '/rebates/transactions'], [/^\/dashboard\/withdraw/, '/rebates/withdraw'],
   [/^\/dashboard\/tasks/, '/rewards/tasks'], [/^\/dashboard\/rewards/, '/rewards/shop'], [/^\/dashboard\/campaigns/, '/events'],
   [/^\/dashboard\/support\/create/, '/support/new'], [/^\/dashboard\/install-app/, '/install'], [/^\/dashboard(?=\/|$)/, ''],
 ];
 export function mapHref(lang, href) {
+  // source public auth pages (/login, /register, /forgot-password, /auth/<step>) live under the app prefix here
+  const au = href.match(/^\/(?:auth\/)?(login|register|forgot-password|reset-password|verify-email|complete-profile)(?=$|[?#])(.*)$/);
+  if (au) return link(lang, '/' + au[1]) + au[2];
   if (!href.startsWith('/dashboard')) return href;
   const [p, q = ''] = href.split(/(?=[?#])/);
   for (const [re, to] of ROUTE_MAP) if (re.test(p)) return link(lang, (p.replace(re, to) || '/dashboard')) + q;
@@ -126,7 +152,8 @@ ${crumbs(lang, [{ x: tx(f.title), href: link(lang, `/docs/${f.items[0]}`) }, { x
 
 // ---------------------------------------------------------------- exchange guides
 function guideList() {
-  return Object.values(BROKERS).map((b) => {
+  // Supported-venues switch (docs/DECISIONS.md, src/config/brokers.mjs): guides of hidden venues are not built or linked.
+  return Object.values(BROKERS).filter((b) => isSupported(b.slug)).map((b) => {
     const e = b.i18n.en || b.i18n.vi; const v = b.i18n.vi || e;
     const rate = (o) => { const m = String((o.offer || [])[2] || '').match(/(up to |≈ )?(\$?[\d.]+(?:%|\/lot)?)/); return m ? m[2].replace(/(\$[\d.]+)\$[\d.]+/, '$1') : ''; };
     return { slug: b.slug, kind: b.kind, name: e.name, logo: e.logo, signup: { en: e.signup, vi: v.signup }, code: e.code, rate: rate(e), offer: { en: e.offer || [], vi: v.offer || [] }, prosCons: { en: e.prosCons, vi: v.prosCons }, url: { en: e.url, vi: v.url } };
@@ -137,7 +164,7 @@ function guidesIndex(lang) {
   const t = T(lang);
   const g = guideList();
   const live = D(lang).live;
-  const grp = (kind, title) => `<section class="dc-ggroup"><h2 class="pk-h2">${esc(title)}</h2><div class="dc-gcards">${g.filter((x) => x.kind === kind).map((x) => `<a class="ap-card dc-gcard" href="${link(lang, `/docs/exchanges/${x.slug}`)}"><img src="${esc(x.logo)}" alt="" width="36" height="36" loading="lazy"><span class="dc-gname">${esc(x.name)}</span><span class="dc-grate">${esc(x.rate)}</span></a>`).join('')}</div></section>`;
+  const grp = (kind, title) => !g.some((x) => x.kind === kind) ? '' : `<section class="dc-ggroup"><h2 class="pk-h2">${esc(title)}</h2><div class="dc-gcards">${g.filter((x) => x.kind === kind).map((x) => `<a class="ap-card dc-gcard" href="${link(lang, `/docs/exchanges/${x.slug}`)}"><img src="${esc(x.logo)}" alt="" width="36" height="36" loading="lazy"><span class="dc-gname">${esc(x.name)}</span><span class="dc-grate">${esc(x.rate)}</span></a>`).join('')}</div></section>`;
   const title = D(lang).exchange_guide.breadcrumb;
   return `<div class="ap-page dc dc-wrap" data-dc="guides">
 ${crumbs(lang, [{ x: tx(title) }])}
@@ -149,6 +176,8 @@ ${grp('crypto', live.crypto_group)}${grp('forex', live.forex_group)}
 function guidePage(lang, x) {
   const t = T(lang);
   const G = x.kind === 'forex' ? { ...D(lang).exchange_guide, ...D(lang).forex_guide } : D(lang).exchange_guide;
+  // owner partner links + codes (docs/PARTNER-CODES.md; Exness bc1000, XM / Vantage pending owner) override the site data
+  if (PARTNERS[x.slug]) x = { ...x, code: PARTNERS[x.slug].code };
   const v = { exchange: x.name, code: x.code, total: x.rate.replace('%', ''), label: x.slug === 'hfm' ? 'Wallet ID' : x.slug === 'xm' ? 'Client ID' : '' };
   const idFlow = (x.slug === 'hfm' || x.slug === 'xm') ? D(lang).forex_guide.id_flow : null;
   const S = idFlow ? { ...G, ...idFlow, uid_steps: idFlow.uid_steps.map((s) => s.replace('{{where}}', idFlow.where[x.slug])) } : G;
@@ -173,7 +202,7 @@ ${crumbs(lang, [{ x: tx(D(lang).exchange_guide.breadcrumb), href: link(lang, '/d
 <a class="ap-btn is-sm" href="${connectHref}">${esc(tx(interp(G.cta_connect || D(lang).exchange_guide.cta_connect, v)))}${icon('arrowRight')}</a></section>
 ${h(tx(interp(S.register_title || G.register_title, v)))}${steps(S.register_steps || G.register_steps)}
 <div class="dc-note is-info">${icon('checkCircle')}<p>${esc(tx(G.wp_incognito || D(lang).exchange_guide.wp_incognito))}</p></div>
-<div class="dc-reg"><a class="ap-btn-ghost is-sm" href="${esc(x.signup[lang])}" target="_blank" rel="noopener sponsored">${esc(tx(interp(D(lang).exchange_guide.open_register, v)))}${icon('external')}</a><span class="dc-refcode">${esc(D(lang).exchange_guide.ref_code)} <code>${esc(x.code)}</code></span></div>
+<div class="dc-reg"><a class="ap-btn-ghost is-sm" href="${esc((PARTNERS[x.slug] || {}).href || x.signup[lang])}" target="_blank" rel="noopener sponsored">${esc(tx(interp(D(lang).exchange_guide.open_register, v)))}${icon('external')}</a><span class="dc-refcode">${esc(D(lang).exchange_guide.ref_code)} <code>${esc(x.code)}</code></span></div>
 ${h(tx(interp(S.existing_title || G.existing_title, v)))}<p class="dc-p">${esc(tx(interp(S.existing_text || G.existing_text, v)))}</p><ul class="dc-list">${(S.existing_options || G.existing_options).map((o) => `<li>${esc(tx(interp(o, v)))}</li>`).join('')}</ul>
 <div class="dc-note is-warn">${icon('alert')}<p>${esc(tx(interp(S.existing_warn || G.existing_warn, v)))}</p></div>
 ${uid}
@@ -188,7 +217,7 @@ ${h(G.faq_title)}<div class="dc-faq">${faqItems}</div>
 
 export default async (ctx) => {
   const out = [];
-  const strings = (lang) => { const o = { 'dashboard/docs:no_results': tx(D(lang).no_results) }; for (const [k, v] of Object.entries(D(lang).folders_ui)) o[`dashboard/docs:folders_ui.${k}`] = tx(v); for (const [k, v] of Object.entries(D(lang).live)) o[`dashboard/docs:live.${k}`] = tx(v); return `<script type="application/json" id="pk-i18n">${JSON.stringify(o).replace(/</g, '\\u003c')}</script>`; };
+  const strings = (lang) => { const o = { 'dashboard/docs:no_results': tx(D(lang).no_results) }; for (const [k, v] of Object.entries(D(lang).folders_ui)) o[`dashboard/docs:folders_ui.${k}`] = tx(v); for (const [k, v] of Object.entries(D(lang).live)) o[`dashboard/docs:live.${k}`] = tx(v); if (!kindSupported('crypto')) for (const k of Object.keys(o)) if (CRYPTO_RE.test(o[k])) delete o[k]; return `<script type="application/json" id="pk-i18n">${JSON.stringify(o).replace(/</g, '\\u003c')}</script>`; };
   const page = (lang, path, title, body) => appPage(ctx, { wrap: false, lang, path, title, body: body + strings(lang), css: CSS, modules: JS, i18n: NS, bodyClass: 'dc-page' });
   out.push(...both((lang) => page(lang, '/docs', T(lang)('dashboard/docs:title'), indexBody(lang))));
   for (const s of SRC.en.sections) out.push(...both((lang) => page(lang, `/docs/${s.id}`, `${tx(sectionById(lang, s.id).title)} | ${T(lang)('dashboard/docs:title')}`, articleBody(lang, s.id))));

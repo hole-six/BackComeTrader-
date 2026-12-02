@@ -1,5 +1,5 @@
 {
- "_note": "DEMO DATA ONLY. Withdrawal networks as published by the app (fees/minimums) and clearly fake whitelisted wallets. Shapes: GET /api/user/networks, GET /api/user/whitelist-addresses.",
+ "_note": "DEMO DATA ONLY. USDT payout networks the backend supports (server/lib/settings.mjs withdraw.networks: TRON TRC20, BSC BEP20). Exchange-UID transfers only make sense for crypto exchanges and are hidden (docs/DECISIONS.md \"Supported brokers\"). Shapes: GET /api/user/networks, GET /api/user/whitelist-addresses.",
  "networks": {
   "tron": {
    "name": "TRON (TRC20)",
@@ -18,96 +18,6 @@
    "image": "mchain:bsc",
    "status": "active",
    "image_url": null
-  },
-  "aptos": {
-   "name": "Aptos Chain",
-   "chain": "APT",
-   "min_amount": 10,
-   "fee": 0.5,
-   "image": "mchain:aptos",
-   "status": "active",
-   "image_url": null
-  },
-  "solana": {
-   "name": "Solana Chain",
-   "chain": "SOL",
-   "min_amount": 10,
-   "fee": 0.5,
-   "image": "mchain:solana",
-   "status": "active",
-   "image_url": null
-  },
-  "bybit_internal_transfer": {
-   "name": "Bybit UID",
-   "chain": "Internal Transfer",
-   "min_amount": 10,
-   "fee": 0,
-   "image": "/assets/img/brand/brokers/bybit.webp",
-   "status": "active",
-   "image_url": null
-  },
-  "binance_internal_transfer": {
-   "name": "Binance UID",
-   "chain": "Internal Transfer",
-   "min_amount": 10,
-   "fee": 0,
-   "image": "/assets/img/brand/brokers/binance.webp",
-   "status": "active",
-   "image_url": null
-  },
-  "okx_internal_transfer": {
-   "name": "OKX UID",
-   "chain": "Internal Transfer",
-   "min_amount": 10,
-   "fee": 0,
-   "image": "/assets/img/brand/brokers/okx.webp",
-   "status": "active",
-   "image_url": null
-  },
-  "mexc_internal_transfer": {
-   "name": "MEXC UID",
-   "chain": "Internal Transfer",
-   "min_amount": 10,
-   "fee": 0,
-   "image": "/assets/img/brand/brokers/mexc.webp",
-   "status": "active",
-   "image_url": null
-  },
-  "bingx_internal_transfer": {
-   "name": "BingX UID",
-   "chain": "Internal Transfer",
-   "min_amount": 10,
-   "fee": 0,
-   "image": "/assets/img/brand/brokers/bingx.webp",
-   "status": "active",
-   "image_url": null
-  },
-  "bitget_internal_transfer": {
-   "name": "Bitget UID",
-   "chain": "Internal Transfer",
-   "min_amount": 10,
-   "fee": 0,
-   "image": "/assets/img/brand/brokers/bitget.webp",
-   "status": "active",
-   "image_url": null
-  },
-  "gateio_internal_transfer": {
-   "name": "Gate.io UID",
-   "chain": "Internal Transfer",
-   "min_amount": 10,
-   "fee": 0,
-   "image": "/assets/img/brand/brokers/gate-io.webp",
-   "status": "active",
-   "image_url": null
-  },
-  "kucoin_internal_transfer": {
-   "name": "KuCoin UID",
-   "chain": "Internal Transfer",
-   "min_amount": 10,
-   "fee": 0,
-   "image": "/assets/img/brand/brokers/kucoin.webp",
-   "status": "active",
-   "image_url": null
   }
  },
  "whitelist": [
@@ -123,13 +33,6 @@
    "address": "0xDEMO000000000000000000000000000000000002",
    "network": "bsc",
    "label": "Demo BEP20 wallet",
-   "is_active": true
-  },
-  {
-   "id": 903,
-   "address": "DEMO-OKX-01",
-   "network": "internal_transfer_okx",
-   "label": "OKX (demo)",
    "is_active": true
   }
  ]

@@ -2,13 +2,17 @@
  * Shared by the build (src/pages/admin/index.mjs renders one HTML shell per route and language) and the client router
  * (assets/js/admin/app.js). Pure data, no DOM.
  *
- * Source: app.backcom.io admin (REA docs/research/rea/admin): 73 routes from the build manifest, 7 nav groups / 45 links
+ * Source: the original admin (REA docs/research/rea/admin): 73 routes from the build manifest, 7 nav groups / 45 links
  * (screens.md §0, LEDGER ADM-5). BackComTrader additions are flagged `added: true` (Leads inbox, Email broadcast,
  * Integrations & Keys, Audit log, Integrations key guide).
  *
  * Paths are VI paths (/admin/...). EN pages live under /en/admin/... (same tail). Dynamic segments are `:name`; the
  * build emits them with the placeholder `_` (/admin/requests/_/index.html) and the router reads the real value from the
  * URL (needs the SPA fallback in docs/research/admin-ui/nginx-admin.conf), or from `?id=` on the placeholder page.
+ *
+ * Supported brokers (docs/DECISIONS.md): items and routes flagged `crypto: true` are crypto-only. While no crypto venue
+ * is offered (src/config/brokers.mjs SUPPORTED = Exness, XM, Vantage) the sidebar and palette drop them (navFor) and the
+ * router shows a disabled-feature notice instead of the screen (assets/js/admin/app.js).
  */
 
 export const NAV = [
@@ -22,7 +26,7 @@ export const NAV = [
     { name: 'Đăng Ký Tư Vấn', href: '/admin/consult', icon: 'chat' },
     { name: 'Khách Nhóm Facebook', href: '/admin/fb-leads', icon: 'userGroup' },
     { name: 'Kết Nối Sàn', icon: 'link', children: [
-      { name: 'Crypto', href: '/admin/user-exchanges' },
+      { name: 'Crypto', href: '/admin/user-exchanges', crypto: true },
       { name: 'Forex', href: '/admin/user-forex-exchanges' },
     ] },
     { name: 'Giới Thiệu', href: '/admin/referrals', icon: 'share' },
@@ -32,7 +36,7 @@ export const NAV = [
     { name: 'Yêu Cầu Rút Tiền', href: '/admin/requests', icon: 'banknotes' },
     { name: 'Duyệt Ví', href: '/admin/wallet-reviews', icon: 'shieldCheck' },
     { name: 'Giao Dịch', href: '/admin/transactions', icon: 'arrows' },
-    { name: 'Chi Trả Crypto', href: '/admin/crypto-payouts', icon: 'coins' },
+    { name: 'Chi Trả Crypto', href: '/admin/crypto-payouts', icon: 'coins', crypto: true },
     { name: 'Exness Turbo', href: '/admin/exness-turbo', icon: 'bolt' },
     { name: 'Dữ Liệu Affiliate', icon: 'table', children: [
       { name: 'Nhập File', href: '/admin/affiliate-import' },
@@ -91,6 +95,12 @@ export const NAV = [
   ] },
 ];
 
+/** NAV without the crypto-only entries when crypto is off (a parent left with one child keeps it as a sub-link). */
+export function navFor({ crypto = true } = {}) {
+  if (crypto) return NAV;
+  return NAV.map((g) => ({ ...g, items: g.items.filter((it) => !it.crypto).map((it) => (it.children ? { ...it, children: it.children.filter((c) => !c.crypto) } : it)).filter((it) => !it.children || it.children.length) }));
+}
+
 /** Editor role: only /admin/site/* (ADM-1). */
 export const EDITOR_HOME = '/admin/site/exchanges';
 export const isSitePath = (p) => p === '/admin/site' || p.startsWith('/admin/site/');
@@ -106,7 +116,7 @@ export const ROUTES = [
   { path: '/admin/leads', screen: 'leads', mod: 'extra', title: 'Hộp Thư Lead', added: true },
   { path: '/admin/consult', screen: 'consult', mod: 'customers', title: 'Đăng Ký Tư Vấn' },
   { path: '/admin/fb-leads', screen: 'fbLeads', mod: 'customers', title: 'Khách Nhóm Facebook' },
-  { path: '/admin/user-exchanges', screen: 'userExchanges', mod: 'customers', title: 'Kết Nối Sàn Crypto' },
+  { path: '/admin/user-exchanges', screen: 'userExchanges', mod: 'customers', title: 'Kết Nối Sàn Crypto', crypto: true },
   { path: '/admin/user-forex-exchanges', screen: 'forexExchanges', mod: 'customers', title: 'Forex User Exchanges' },
   { path: '/admin/referrals', screen: 'referrals', mod: 'customers', title: 'Referrals Management' },
   { path: '/admin/referrals/:userId', screen: 'referralDetail', mod: 'customers', title: 'Referral Details' },
@@ -117,7 +127,7 @@ export const ROUTES = [
   { path: '/admin/requests/:id', screen: 'requestAudit', mod: 'finance', title: 'Kiểm Toán Yêu Cầu Rút' },
   { path: '/admin/wallet-reviews', screen: 'walletReviews', mod: 'finance', title: 'Duyệt Ví On-Chain' },
   { path: '/admin/transactions', screen: 'transactions', mod: 'finance', title: 'Giao Dịch' },
-  { path: '/admin/crypto-payouts', screen: 'cryptoPayouts', mod: 'finance', title: 'Duyệt Hoàn Phí Crypto' },
+  { path: '/admin/crypto-payouts', screen: 'cryptoPayouts', mod: 'finance', title: 'Duyệt Hoàn Phí Crypto', crypto: true },
   { path: '/admin/exness-turbo', screen: 'exnessTurbo', mod: 'finance', title: 'Exness Turbo' },
   { path: '/admin/affiliate-import', screen: 'affiliateImport', mod: 'finance', title: 'Affiliate Import' },
   { path: '/admin/affiliate-data', screen: 'affiliateData', mod: 'finance', title: 'Affiliate Data' },
@@ -215,9 +225,9 @@ export function activeChild(path, children) {
   return best;
 }
 /** Flat list of nav links (for the command palette). */
-export function navLinks() {
+export function navLinks(opts) {
   const out = [];
-  for (const g of NAV) for (const it of g.items) {
+  for (const g of navFor(opts)) for (const it of g.items) {
     if (it.children) for (const c of it.children) out.push({ group: g.title, parent: it.name, name: c.name, href: c.href, icon: it.icon });
     else out.push({ group: g.title, name: it.name, href: it.href, icon: it.icon, added: it.added });
   }

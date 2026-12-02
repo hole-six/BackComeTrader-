@@ -1,5 +1,5 @@
 /* BackComTrader admin panel (/admin). OWNER: admin-ui.
-   Layout = app.backcom.io admin shell 1:1 (REA docs/research/rea/admin/screens.md §0): fixed w-72 sidebar with collapsible
+   Layout = the original admin shell 1:1 (REA docs/research/rea/admin/screens.md §0): fixed w-72 sidebar with collapsible
    uppercase groups, sticky h-16 top bar, main py-10 px-4/6/8, rounded-lg white/5 tables, md badges, 15/20-row pagination.
    Colour = BackComTrader gold on graphite (tokens.css). html[data-skin=source] (?skin=source) restores the source lime
    palette for side-by-side checks; html[data-theme=light] is the light theme. Every colour below is an --ad-* token. */

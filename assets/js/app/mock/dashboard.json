@@ -1,5 +1,5 @@
 {
- "_note": "DEMO DATA ONLY. Made-up numbers matching the REA mock states (test vectors APP-V260..V263). Shapes: GET /api/user/transactions/summary, /dashboard/stats, /dashboard/cashback-chart, /user-exchanges, /user-forex-exchanges, /campaigns.",
+ "_note": "DEMO DATA ONLY. Made-up numbers for the 3 supported brokers (Exness, XM, Vantage; docs/DECISIONS.md \"Supported brokers\"). Shapes: GET /api/user/transactions/summary, /dashboard/stats, /dashboard/cashback-chart, /user-exchanges, /user-forex-exchanges, /campaigns.",
  "summary": {
   "by_type": [],
   "withdraw": {
@@ -10,11 +10,11 @@
    "current": "512.40",
    "total_earned": 812.4
   },
-  "total_volume": 2450000
+  "total_volume": 0
  },
  "stats": {
   "total_volume": {
-   "value": 2450000,
+   "value": 0,
    "change": 0
   },
   "total_cashback": {
@@ -26,8 +26,8 @@
    "change": 0
   },
   "connected_exchanges": {
-   "value": 3,
-   "total": 19
+   "value": 2,
+   "total": 3
   }
  },
  "transactions": [
@@ -39,8 +39,8 @@
    "status": "completed",
    "created_at": "@-1d",
    "exchange": {
-    "name": "OKX",
-    "logo": "/assets/img/home/brokers/sq/okx.webp"
+    "name": "Exness",
+    "logo": "/assets/img/brand/brokers/exness.webp"
    },
    "note": "Weekly rebate (demo)",
    "detail": null
@@ -75,8 +75,8 @@
    "status": "rejected",
    "created_at": "@-5d",
    "exchange": {
-    "name": "Bybit",
-    "logo": "/assets/img/home/brokers/sq/bybit.webp"
+    "name": "XM",
+    "logo": "/assets/img/brand/brokers/xm.webp"
    },
    "note": "Weekly rebate (demo)",
    "detail": null
@@ -89,8 +89,8 @@
    "status": "completed",
    "created_at": "@-8d",
    "exchange": {
-    "name": "OKX",
-    "logo": "/assets/img/home/brokers/sq/okx.webp"
+    "name": "Exness",
+    "logo": "/assets/img/brand/brokers/exness.webp"
    },
    "note": "Weekly rebate (demo)",
    "detail": null
@@ -114,8 +114,8 @@
    "status": "completed",
    "created_at": "@-15d",
    "exchange": {
-    "name": "OKX",
-    "logo": "/assets/img/home/brokers/sq/okx.webp"
+    "name": "Exness",
+    "logo": "/assets/img/brand/brokers/exness.webp"
    },
    "note": "Weekly rebate (demo)",
    "detail": null
@@ -128,82 +128,15 @@
    "status": "completed",
    "created_at": "@-22d",
    "exchange": {
-    "name": "Bitget",
-    "logo": "/assets/img/home/brokers/sq/bitget.webp"
+    "name": "Vantage",
+    "logo": "/assets/img/brand/brokers/vantage.webp"
    },
    "note": "Weekly rebate (demo)",
    "detail": null
   }
  ],
- "exchanges_total_volume": 2450000,
- "exchanges": [
-  {
-   "id": 11,
-   "uid": "DEMO-OKX-01",
-   "status": "approved",
-   "total_exchange_cashback_amount": "300.00",
-   "total_backcom_cashback_amount": "120.00",
-   "trading_volume": 2100000,
-   "exchange": {
-    "id": 3,
-    "name": "OKX",
-    "logo": "/assets/img/home/brokers/sq/okx.webp",
-    "auto_rate": 40,
-    "manual_rate": 10
-   },
-   "pending": {
-    "volume": 120000,
-    "rebate": null,
-    "since": "@-6d:date",
-    "auto_paid": false
-   },
-   "reject_reason": null
-  },
-  {
-   "id": 12,
-   "uid": "DEMO-BYB-02",
-   "status": "pending",
-   "total_exchange_cashback_amount": "0",
-   "total_backcom_cashback_amount": "0",
-   "trading_volume": 350000,
-   "exchange": {
-    "id": 4,
-    "name": "Bybit",
-    "logo": "/assets/img/home/brokers/sq/bybit.webp",
-    "auto_rate": 30,
-    "manual_rate": 10
-   },
-   "pending": {
-    "volume": 0,
-    "rebate": null,
-    "since": null,
-    "auto_paid": false
-   },
-   "reject_reason": null
-  },
-  {
-   "id": 13,
-   "uid": "DEMO-BTG-03",
-   "status": "rejected",
-   "total_exchange_cashback_amount": "0",
-   "total_backcom_cashback_amount": "0",
-   "trading_volume": 0,
-   "exchange": {
-    "id": 5,
-    "name": "Bitget",
-    "logo": "/assets/img/home/brokers/sq/bitget.webp",
-    "auto_rate": 30,
-    "manual_rate": 10
-   },
-   "pending": {
-    "volume": 0,
-    "rebate": null,
-    "since": null,
-    "auto_paid": false
-   },
-   "reject_reason": "Demo reason: UID not under the partner link"
-  }
- ],
+ "exchanges_total_volume": 0,
+ "exchanges": [],
  "forex": [
   {
    "id": 7,
@@ -216,7 +149,44 @@
    "exchange": {
     "id": 21,
     "name": "Exness",
-    "logo": "/assets/img/home/brokers/sq/exness.webp"
+    "logo": "/assets/img/brand/brokers/exness.webp"
+   },
+   "pending": {
+    "included": false,
+    "amount": 0
+   }
+  },
+  {
+   "id": 8,
+   "status": "approved",
+   "rebate_earned": 61.2,
+   "trading_lots": 8.4,
+   "connection_data": {
+    "account_id": "DEMO-77310",
+    "email": "demo.trader@example.com"
+   },
+   "exchange": {
+    "id": 22,
+    "name": "XM",
+    "logo": "/assets/img/brand/brokers/xm.webp"
+   },
+   "pending": {
+    "included": false,
+    "amount": 0
+   }
+  },
+  {
+   "id": 9,
+   "status": "pending",
+   "rebate_earned": 0,
+   "trading_lots": 0,
+   "connection_data": {
+    "email": "demo.trader@example.com"
+   },
+   "exchange": {
+    "id": 23,
+    "name": "Vantage",
+    "logo": "/assets/img/brand/brokers/vantage.webp"
    },
    "pending": {
     "included": false,
@@ -230,24 +200,16 @@
    "total": 40,
    "exchanges": [
     {
-     "name": "OKX",
-     "value": 20
+     "name": "Exness",
+     "value": 22
     },
     {
-     "name": "Bybit",
-     "value": 10
+     "name": "XM",
+     "value": 12
     },
     {
-     "name": "Bitget",
-     "value": 5
-    },
-    {
-     "name": "BingX",
-     "value": 3
-    },
-    {
-     "name": "KuCoin",
-     "value": 2
+     "name": "Vantage",
+     "value": 6
     }
    ]
   },
@@ -256,24 +218,16 @@
    "total": 63,
    "exchanges": [
     {
-     "name": "OKX",
-     "value": 30
+     "name": "Exness",
+     "value": 35
     },
     {
-     "name": "Bybit",
-     "value": 18
+     "name": "XM",
+     "value": 19
     },
     {
-     "name": "Bitget",
-     "value": 8
-    },
-    {
-     "name": "BingX",
-     "value": 4
-    },
-    {
-     "name": "KuCoin",
-     "value": 3
+     "name": "Vantage",
+     "value": 9
     }
    ]
   },
@@ -282,24 +236,16 @@
    "total": 86,
    "exchanges": [
     {
-     "name": "OKX",
-     "value": 41
+     "name": "Exness",
+     "value": 47
     },
     {
-     "name": "Bybit",
-     "value": 24
+     "name": "XM",
+     "value": 26
     },
     {
-     "name": "Bitget",
-     "value": 11
-    },
-    {
-     "name": "BingX",
-     "value": 6
-    },
-    {
-     "name": "KuCoin",
-     "value": 4
+     "name": "Vantage",
+     "value": 13
     }
    ]
   },
@@ -308,24 +254,16 @@
    "total": 109,
    "exchanges": [
     {
-     "name": "OKX",
-     "value": 52
+     "name": "Exness",
+     "value": 60
     },
     {
-     "name": "Bybit",
-     "value": 31
+     "name": "XM",
+     "value": 33
     },
     {
-     "name": "Bitget",
-     "value": 14
-    },
-    {
-     "name": "BingX",
-     "value": 7
-    },
-    {
-     "name": "KuCoin",
-     "value": 5
+     "name": "Vantage",
+     "value": 16
     }
    ]
   },
@@ -334,24 +272,16 @@
    "total": 132,
    "exchanges": [
     {
-     "name": "OKX",
-     "value": 63
+     "name": "Exness",
+     "value": 73
     },
     {
-     "name": "Bybit",
-     "value": 37
+     "name": "XM",
+     "value": 40
     },
     {
-     "name": "Bitget",
-     "value": 17
-    },
-    {
-     "name": "BingX",
-     "value": 9
-    },
-    {
-     "name": "KuCoin",
-     "value": 6
+     "name": "Vantage",
+     "value": 19
     }
    ]
   },
@@ -360,24 +290,16 @@
    "total": 155,
    "exchanges": [
     {
-     "name": "OKX",
-     "value": 74
+     "name": "Exness",
+     "value": 85
     },
     {
-     "name": "Bybit",
-     "value": 44
+     "name": "XM",
+     "value": 47
     },
     {
-     "name": "Bitget",
-     "value": 20
-    },
-    {
-     "name": "BingX",
-     "value": 10
-    },
-    {
-     "name": "KuCoin",
-     "value": 7
+     "name": "Vantage",
+     "value": 23
     }
    ]
   }
@@ -395,8 +317,8 @@
    "link_to_post": "/app/referral",
    "description": "Invite your friends to trade with rebates and earn rewards on their volume.",
    "description_vi": "Giới thiệu bạn bè giao dịch có hoàn phí và nhận thưởng theo khối lượng của họ.",
-   "content": "<p>Invite friends with your referral link. For every 1M USDT of a friend's trading volume you receive 10 USDT, up to 10M volume per friend (demo copy).</p>",
-   "content_vi": "<p>Mời bạn bè bằng link giới thiệu. Cứ mỗi 1M USDT khối lượng của bạn bè, bạn nhận 10 USDT, tối đa 10M khối lượng mỗi người (nội dung demo).</p>",
+   "content": "<p>Invite friends with your referral link. For every 1M USD of a friend's trading volume on Exness, XM or Vantage you receive 10 USDT, up to 10M volume per friend (demo copy).</p>",
+   "content_vi": "<p>Mời bạn bè bằng link giới thiệu. Cứ mỗi 1M USD khối lượng giao dịch của bạn bè trên Exness, XM hoặc Vantage, bạn nhận 10 USDT, tối đa 10M khối lượng mỗi người (nội dung demo).</p>",
    "start_date": "2026-01-01",
    "end_date": "2026-12-31",
    "created_at": "@-40d"

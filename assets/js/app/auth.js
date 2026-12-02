@@ -1,5 +1,5 @@
 /* BackComTrader app — auth pages runtime (ES module). OWNER: app builder 1.
- * Ports app.backcom.io pages_login / pages_register / forgot / reset / verify-email / complete-profile / auth/google /
+ * Ports the source app pages_login / pages_register / forgot / reset / verify-email / complete-profile / auth/google /
  * auth/logout (REA ledger APP-126…APP-130). All network calls go through api.js (demo fallback included).
  * Pure helpers exported for the parity suite: safeCallback, phoneRule, loginErrors.
  */

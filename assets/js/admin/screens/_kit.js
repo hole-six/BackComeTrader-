@@ -11,7 +11,10 @@ export function listPage(ctx, o) {
   const fetch = o.table.fetch || (async (s) => {
     const r = await api.get(o.api, { page: s.page, per_page: s.perPage, search: s.q || undefined, sort_by: s.sort || undefined, sort_direction: s.sort ? s.dir : undefined, ...(o.tabKey && s.tab !== undefined ? { [o.tabKey]: s.tab } : {}), ...Object.fromEntries(Object.entries(s.filters).filter(([, v]) => v !== '')), ...(o.mapQuery ? o.mapQuery(s) : {}) });
     if (!r.ok) return { error: errText(r, L) };
-    const l = listOf(r, o.key); return { rows: l.rows, total: l.total, lastPage: l.lastPage, page: l.page };
+    const l = listOf(r, o.key);
+    // o.rowFilter: drop rows client-side (Supported brokers: venues BackComTrader does not offer)
+    if (o.rowFilter) { const rows = l.rows.filter(o.rowFilter); return { rows, total: l.total - (l.rows.length - rows.length), lastPage: l.lastPage, page: l.page }; }
+    return { rows: l.rows, total: l.total, lastPage: l.lastPage, page: l.page };
   });
   return new DataTable($('[data-table]', el), { ...o.table, fetch });
 }

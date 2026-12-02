@@ -58,7 +58,7 @@ export function sendJson(res, status, body, headers = {}) {
   res.end(data);
 }
 
-/** The response envelope used by app.backcom.io and backcom.io: {success, message, data[, errors]}. */
+/** The response envelope used by the source app and site: {success, message, data[, errors]}. */
 export const ok = (res, data = null, message = null, status = 200) => sendJson(res, status, { success: true, message, data });
 export const fail = (res, status, message, errors, data = null, headers = {}) =>
   sendJson(res, status, errors ? { success: false, message, errors, data } : { success: false, message, data }, headers);

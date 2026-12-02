@@ -1,6 +1,6 @@
 // /api/user/* (and the few /api/transactions/*, /api/exchanges/* user calls): profile, wallet, rebate history,
 // withdrawals (e-mail OTP), whitelist addresses, wallet reviews, UID links (crypto + forex), notifications, rewards,
-// check-in, events, referral, tickets, settings. Same paths and response shapes as app.backcom.io (api-user.json).
+// check-in, events, referral, tickets, settings. Same paths and response shapes as the source app (api-user.json).
 import { createHash } from 'node:crypto';
 import { ok, fail } from '../lib/http.mjs';
 import { HttpError } from '../lib/http.mjs';
@@ -16,6 +16,7 @@ import {
 import { txShape, userExchangeShape, forexShape, exchangeShape, UE_JOIN, FX_JOIN } from '../lib/shapes.mjs';
 import { URL_RE } from '../lib/users.mjs';
 import { passwordErrors } from './auth.mjs';
+import { effectiveNetworks } from '../lib/settings.mjs';
 
 const UID_RE = /^[A-Za-z0-9_.@-]{3,64}$/;
 const ADDRESS_RE = /^[A-Za-z0-9:_-]{3,128}$/;
@@ -29,12 +30,19 @@ export function registerUserRoutes(route, app) {
   const { db, users, ledger, money, rewards, notifier, mailer, codes, settings } = app;
   const origin = app.config.appOrigin;
   const P = (s) => db.prepare(s);
+  const venues = app.venues;
+  const OFFERED = `status = 'active' AND ${venues.sql('slug')}`;
+  /** 409 venue_hidden: BackComTrader does not offer this broker / exchange now (server/lib/supported.mjs). */
+  const assertOffered = (ex) => {
+    if (ex && !venues.has(ex)) throw new HttpError(409, 'venue_hidden', { errors: { exchange_id: ['venue_hidden'] } });
+  };
 
   const requireMail = () => { if (!mailer.configured) throw new HttpError(503, 'mail_not_configured'); };
-  const sendCode = (user, purpose, { bound, minutes = 10, action, summary }) => {
+  /** to: another inbox the user must prove they own (the broker account e-mail of an e-mail-identified forex link). */
+  const sendCode = (user, purpose, { bound, minutes = 10, action, summary, to = user.email }) => {
     requireMail();
-    const code = codes.issue(user.id, purpose, { bound, ttlMs: minutes * MIN, sentTo: user.email });
-    mailer.send('security-code', { to: user.email, locale: user.locale, data: { name: user.name, code, minutes, action, summary } });
+    const code = codes.issue(user.id, purpose, { bound, ttlMs: minutes * MIN, sentTo: to });
+    mailer.send('security-code', { to, locale: user.locale, data: { name: user.name, code, minutes, action, summary } });
     return code;
   };
   const totpOk = (user, code) => {
@@ -157,7 +165,7 @@ export function registerUserRoutes(route, app) {
     const cbPrev = P(`SELECT COALESCE(SUM(amount_cents),0) AS c FROM transactions WHERE user_id = ? AND type = 'cashback' AND created_at <= ?`).get(u.id, t30).c;
     const pend = P(`SELECT COALESCE(SUM(cashback_cents),0) AS c FROM affiliate_data WHERE user_id = ? AND credited = 0`).get(u.id).c;
     const linked = P(`SELECT (SELECT COUNT(*) FROM user_exchanges WHERE user_id = ? AND status = 'approved') + (SELECT COUNT(*) FROM user_forex_exchanges WHERE user_id = ? AND status = 'approved') AS n`).get(u.id, u.id).n;
-    const total = P(`SELECT COUNT(*) AS n FROM exchanges WHERE status = 'active'`).get().n;
+    const total = P(`SELECT COUNT(*) AS n FROM exchanges WHERE ${OFFERED}`).get().n;
     ok(ctx.res, {
       total_volume: { value: Math.round(vol * 100) / 100, change: 0 },
       total_cashback: { value: num(cb), change: cbPrev > 0 ? Math.round(((cb - cbPrev) / cbPrev) * 10000) / 100 : 0 },
@@ -268,7 +276,7 @@ export function registerUserRoutes(route, app) {
 
   // ---------------------------------------------------------------------------------------------- networks
   const networks = () => {
-    const n = settings.get('withdraw.networks') || {};
+    const n = effectiveNetworks(settings, venues);
     const out = {};
     for (const [code, v] of Object.entries(n)) out[code] = { ...v, image_url: v.image ? `${origin}/${String(v.image).replace(/^\//, '')}` : null };
     return out;
@@ -291,7 +299,7 @@ export function registerUserRoutes(route, app) {
     let address = str(detail.address || b.address);
     const wlId = int(b.whitelist_address_id);
     const amountCents = toCents(b.amount);
-    const net = (settings.get('withdraw.networks') || {})[network];
+    const net = effectiveNetworks(settings, venues)[network];
     if (wlId) {
       const wl = P('SELECT * FROM whitelist_addresses WHERE id = ? AND user_id = ?').get(wlId, u.id);
       if (!wl || !wl.verified_at) throw new HttpError(422, 'validation_failed', { errors: { whitelist_address_id: ['invalid'] } });
@@ -521,6 +529,7 @@ export function registerUserRoutes(route, app) {
     limit(app, `ue:${u.id}`, 20, 60 * MIN);
     const e = {};
     const ex = P('SELECT * FROM exchanges WHERE id = ?').get(int(b.exchange_id));
+    assertOffered(ex);
     const uid = str(b.uid);
     if (!ex || ex.status !== 'active' || !ex.allow_connect) e.exchange_id = ['invalid'];
     else if (ex.broker_type !== 'crypto') e.exchange_id = ['use_forex_endpoint'];
@@ -541,6 +550,7 @@ export function registerUserRoutes(route, app) {
     const r = myLink(ctx, u);
     const b = await body(ctx);
     if (!['rejected', 'inactive'].includes(r.status)) throw new HttpError(409, 'invalid_transition', { data: { from: r.status, to: 'pending' } });
+    assertOffered({ slug: r.ex_slug });
     const uid = str(b.uid) || r.uid;
     if (!UID_RE.test(uid)) throw new HttpError(422, 'validation_failed', { errors: { uid: ['invalid'] } });
     if (P(`SELECT 1 FROM user_exchanges WHERE exchange_id = ? AND uid = ? AND status IN ('pending','approved') AND id <> ?`).get(r.exchange_id, uid, r.id)) {
@@ -555,6 +565,7 @@ export function registerUserRoutes(route, app) {
     const r = myLink(ctx, u);
     const b = await body(ctx);
     if (r.status !== 'pending') throw new HttpError(409, 'not_editable');
+    assertOffered({ slug: r.ex_slug });
     const uid = str(b.uid) || r.uid;
     if (!UID_RE.test(uid)) throw new HttpError(422, 'validation_failed', { errors: { uid: ['invalid'] } });
     P('UPDATE user_exchanges SET uid = ?, wallet_address = COALESCE(?, wallet_address), updated_at = ? WHERE id = ?').run(uid, optStr(b.wallet_address), app.now(), r.id);
@@ -594,7 +605,7 @@ export function registerUserRoutes(route, app) {
   route('GET', '/api/user/exchanges', (ctx) => {
     const u = requireUser(ctx);
     const links = P('SELECT exchange_id, status FROM user_exchanges WHERE user_id = ? UNION ALL SELECT exchange_id, status FROM user_forex_exchanges WHERE user_id = ?').all(u.id, u.id);
-    const rows = P(`SELECT * FROM exchanges WHERE status = 'active' ORDER BY order_id`).all();
+    const rows = P(`SELECT * FROM exchanges WHERE ${OFFERED} ORDER BY order_id`).all();
     ok(ctx.res, rows.map((e) => ({ ...exchangeShape(e), connections: links.filter((l) => l.exchange_id === e.id).map((l) => l.status) })));
   });
 
@@ -605,7 +616,7 @@ export function registerUserRoutes(route, app) {
   });
   route('GET', '/api/user/user-forex-exchanges/available-exchanges', (ctx) => {
     requireUser(ctx);
-    ok(ctx.res, P(`SELECT * FROM exchanges WHERE status = 'active' AND broker_type = 'forex' AND allow_connect = 1 ORDER BY order_id`).all().map((e) => exchangeShape(e)));
+    ok(ctx.res, P(`SELECT * FROM exchanges WHERE ${OFFERED} AND broker_type = 'forex' AND allow_connect = 1 ORDER BY order_id`).all().map((e) => exchangeShape(e)));
   });
   route('GET', '/api/user/user-forex-exchanges/vantage-check', (ctx) => {
     requireUser(ctx);
@@ -622,16 +633,23 @@ export function registerUserRoutes(route, app) {
     const b = await body(ctx);
     limit(app, `fx:${u.id}`, 20, 60 * MIN);
     const ex = P('SELECT * FROM exchanges WHERE id = ?').get(int(b.exchange_id));
+    assertOffered(ex);
     const cd = b.connection_data && typeof b.connection_data === 'object' && !Array.isArray(b.connection_data) ? b.connection_data : {};
     const clean = {};
     for (const [k, v] of Object.entries(cd).slice(0, 10)) if (/^[a-z0-9_]{1,40}$/.test(k) && (typeof v === 'string' || typeof v === 'number')) clean[k] = String(v).trim().slice(0, 120);
     const key = FX_KEYS.find((k) => clean[k]);
     const e = {};
     if (!ex || ex.status !== 'active' || ex.broker_type !== 'forex' || !ex.allow_connect) e.exchange_id = ['invalid'];
-    if (!key || !UID_RE.test(clean[key])) e['connection_data'] = ['invalid'];
-    if (clean.email && !/^[^\s@]+@[^\s@]+\.[A-Za-z]{2,}$/.test(clean.email)) e['connection_data.email'] = ['invalid'];
+    const emailOk = Boolean(clean.email) && /^[^\s@]+@[^\s@]+\.[A-Za-z]{2,}$/.test(clean.email);
+    // E-mail-identified link: the app's Exness / Vantage flow sends only {email}, like the source. The broker account
+    // e-mail is the link's uid until the admin records the MT account / client UID on approval (affiliate imports match
+    // uid OR account_number). A 6-digit code goes to that e-mail to prove the customer owns it.
+    const byEmail = !key && emailOk;
+    if (byEmail) clean.email = clean.email.toLowerCase();
+    if (!byEmail && (!key || !UID_RE.test(clean[key]))) e['connection_data'] = ['invalid'];
+    if (clean.email && !emailOk) e['connection_data.email'] = ['invalid'];
     assertValid(e);
-    const uid = clean[key];
+    const uid = byEmail ? clean.email : clean[key];
     if (P(`SELECT 1 FROM user_forex_exchanges WHERE exchange_id = ? AND uid = ? AND status IN ('pending','approved')`).get(ex.id, uid)) {
       throw new HttpError(409, 'fx_account_taken', { errors: { connection_data: ['taken'] } });
     }
@@ -639,7 +657,10 @@ export function registerUserRoutes(route, app) {
     const id = Number(P(`INSERT INTO user_forex_exchanges (user_id, exchange_id, uid, account_number, connection_data, created_at, updated_at) VALUES (?,?,?,?,?,?,?)`)
       .run(u.id, ex.id, uid, clean.mt5_account || clean.mt4_account || clean.account || null, JSON.stringify(clean), t, t).lastInsertRowid);
     notifier.admin(`New forex account: ${ex.name} ${uid} by ${u.email}`);
-    ok(ctx.res, forexShape(P(`${FX_JOIN} WHERE f.id = ?`).get(id)), 'created', 201);
+    // without SMTP the link stays pending with no code, and the admin checks it in the broker's partner area
+    const codeSent = byEmail && mailer.configured;
+    if (codeSent) sendCode(u, 'fx_email', { bound: { fx: id }, minutes: 10, to: clean.email, action: u.locale === 'en' ? 'confirm your forex account' : 'xác nhận tài khoản forex', summary: `${ex.name} ${uid}` });
+    ok(ctx.res, forexShape(P(`${FX_JOIN} WHERE f.id = ?`).get(id), { codeSent }), 'created', 201);
   });
   route('GET', '/api/user/user-forex-exchanges/:id', (ctx) => ok(ctx.res, forexShape(myFx(ctx, requireUser(ctx)))));
   route('PUT', '/api/user/user-forex-exchanges/:id', async (ctx) => {
@@ -647,6 +668,7 @@ export function registerUserRoutes(route, app) {
     const r = myFx(ctx, u);
     const b = await body(ctx);
     if (!['pending', 'rejected'].includes(r.status)) throw new HttpError(409, 'not_editable');
+    assertOffered({ slug: r.ex_slug });
     const cd = b.connection_data && typeof b.connection_data === 'object' ? b.connection_data : {};
     const merged = { ...(json(r.connection_data, {}) || {}) };
     for (const [k, v] of Object.entries(cd).slice(0, 10)) if (/^[a-z0-9_]{1,40}$/.test(k) && (typeof v === 'string' || typeof v === 'number')) merged[k] = String(v).trim().slice(0, 120);
@@ -672,8 +694,9 @@ export function registerUserRoutes(route, app) {
     const u = requireUser(ctx);
     const r = myFx(ctx, u);
     limit(app, `fx-mail:${u.id}`, 1, 60_000);
-    sendCode(u, 'fx_email', { bound: { fx: r.id }, minutes: 10, action: u.locale === 'en' ? 'confirm your forex account' : 'xác nhận tài khoản forex', summary: `${r.ex_name} ${r.uid}` });
-    ok(ctx.res, { email: maskEmail(u.email) }, 'otp_sent');
+    const to = String(r.uid).includes('@') ? r.uid : u.email;
+    sendCode(u, 'fx_email', { bound: { fx: r.id }, minutes: 10, to, action: u.locale === 'en' ? 'confirm your forex account' : 'xác nhận tài khoản forex', summary: `${r.ex_name} ${r.uid}` });
+    ok(ctx.res, { email: maskEmail(to) }, 'otp_sent');
   });
   route('POST', '/api/user/user-forex-exchanges/:id/verify-email', async (ctx) => {
     const u = requireUser(ctx);

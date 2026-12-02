@@ -4,8 +4,12 @@
  * Mutations live in memory and sessionStorage ("ad_demo_db") for the tab. Money is integer cents (*_cents).
  * Root-admin email codes in demo: the code is always 246810 (shown in the code-sent hint).
  * Shapes follow docs/research/rea/admin/api-admin.json; additions (notifications, audit-log, integrations, leads,
- * broadcasts) are documented in docs/research/admin-ui/API-CONTRACT.md. */
+ * broadcasts) are documented in docs/research/admin-ui/API-CONTRACT.md.
+ * Supported brokers (docs/DECISIONS.md): like the live API, the demo offers only the venues in window.BC_SUPPORTED
+ * (Exness, XM, Vantage). Other venues keep an inactive, hidden catalogue row; no demo link, payout, campaign or CMS row
+ * names them, and crypto-only data (UID links, weekly batches, Binance sessions) is empty while crypto is off. */
 import { ss, W } from './core.js';
+import { isSupportedVenue, cryptoOn } from './venues.js';
 
 const DEMO_CODE = '246810';
 let seed = 20261202;
@@ -24,7 +28,10 @@ const FIRST = ['An', 'Bình', 'Chi', 'Dũng', 'Giang', 'Hà', 'Hải', 'Hùng', 
 const ascii = (s) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D').toLowerCase();
 const CRYPTO = ['Binance', 'OKX', 'Bybit', 'Bitget', 'MEXC', 'Gate.io', 'KuCoin', 'BingX', 'Bitunix'];
 const FOREX = ['Exness', 'HFM', 'XM', 'Vantage', 'IC Markets', 'Tickmill', 'TMGM', 'VT Markets', 'EC Markets', 'Ultima'];
-const NETS = [['TRC20', 'USDT · Tron (TRC20)'], ['BEP20', 'USDT · BNB Chain (BEP20)'], ['ERC20', 'USDT · Ethereum (ERC20)'], ['SOL', 'USDT · Solana'], ['BINANCE_UID', 'Binance Pay (UID)']];
+const CRYPTO_ON = CRYPTO.filter(isSupportedVenue);
+const FOREX_ON = FOREX.filter(isSupportedVenue);
+const VENUES_ON = [...FOREX_ON, ...CRYPTO_ON];
+const NETS = [['TRC20', 'USDT · Tron (TRC20)'], ['BEP20', 'USDT · BNB Chain (BEP20)'], ['ERC20', 'USDT · Ethereum (ERC20)'], ['SOL', 'USDT · Solana'], ['BINANCE_UID', 'Binance Pay (UID)']].filter(([c]) => c !== 'BINANCE_UID' || isSupportedVenue('binance'));
 const addr = (net) => (net === 'TRC20' ? 'TDEMO' + hex(28).toUpperCase().slice(0, 29) : net === 'SOL' ? 'DEMO' + hex(36) : net === 'BINANCE_UID' ? digits(9) : '0xDE' + hex(36));
 
 // ------------------------------------------------------------------------------------------------ build the DB
@@ -33,14 +40,15 @@ function build() {
   const nextId = (k, start) => { db.seq[k] = (db.seq[k] || start) + 1; return db.seq[k]; };
   // exchanges
   db.exchanges = [...CRYPTO.map((n, i) => ({ id: i + 1, name: n, broker_type: 'crypto' })), ...FOREX.map((n, i) => ({ id: 20 + i, name: n, broker_type: 'forex' }))].map((e) => ({
-    ...e, status: e.name === 'Bitunix' || e.name === 'Ultima' ? 'inactive' : 'active', allow_connect: true, broker_id: e.broker_type === 'crypto' ? 1 : 2, broker: e.broker_type === 'crypto' ? 'Crypto Exchanges' : 'Forex Brokers',
+    ...e, status: isSupportedVenue(e.name) ? 'active' : 'inactive', hidden: !isSupportedVenue(e.name), supported: isSupportedVenue(e.name), allow_connect: isSupportedVenue(e.name), broker_id: e.broker_type === 'crypto' ? 1 : 2, broker: e.broker_type === 'crypto' ? 'Crypto Exchanges' : 'Forex Brokers',
     auto_cashback_rate: e.broker_type === 'crypto' ? ri(20, 45) : null, auto_profit_rate: e.broker_type === 'crypto' ? ri(5, 15) : null, manual_cashback_rate: ri(30, 60), manual_profit_rate: ri(5, 20),
     payout_mode: e.name === 'BingX' ? 'auto' : e.broker_type === 'crypto' ? (e.name === 'KuCoin' ? 'import' : 'approve') : 'api', description: `Demo exchange profile for ${e.name}.`, created_at: ago(300 + e.id), updated_at: ago(ri(1, 60)),
     api_health: wpick([['ok', 8], ['warn', 1], ['error', 1]]), late_close: e.name === 'MEXC',
   }));
   const exById = (id) => db.exchanges.find((e) => e.id === id);
-  const crypto = db.exchanges.filter((e) => e.broker_type === 'crypto');
-  const forex = db.exchanges.filter((e) => e.broker_type === 'forex');
+  const crypto = db.exchanges.filter((e) => e.broker_type === 'crypto' && e.supported);
+  const forex = db.exchanges.filter((e) => e.broker_type === 'forex' && e.supported);
+  const offered = [...forex, ...crypto];
   // users
   db.users = [];
   for (let i = 0; i < 148; i++) {
@@ -55,7 +63,7 @@ function build() {
       telegram_username: rnd() < 0.5 ? 'demo_' + ascii(fn) + id % 50 : null, telegram_id: null, zalo: rnd() < 0.35 ? '09' + digits(8) : null, facebook: rnd() < 0.2 ? 'https://facebook.com/demo.' + id : null,
       phone: rnd() < 0.6 ? '+849' + digits(8) : null, gender: pick(['male', 'female', 'other']), birth: null, address: null,
       created_at: ago(age), updated_at: ago(Math.max(0, age - ri(0, 10))), last_login_at: rnd() < 0.9 ? ago(Math.floor(Math.pow(rnd(), 2) * Math.min(age, 90))) : null, last_login_ip: `203.0.113.${ri(1, 254)}`,
-      referral_code: 'DEMO' + digits(5), referred_by: null, signup: { method: wpick([['google', 55], ['email', 35], ['telegram', 10]]), landing: pick(['/vi', '/vi/broker/exness', '/vi/khuyen-mai', '/en', '/vi/tools/chart', '/vi/blog/hoan-phi-la-gi']), first: { source: pick(['google / organic', 'facebook / social', 'telegram', 'tiktok / bio', 'direct']), at: ago(age + 1) }, last: { source: pick(['google / organic', 'direct', 'go.backcom / broker_exness']), at: ago(age) } },
+      referral_code: 'DEMO' + digits(5), referred_by: null, signup: { method: wpick([['google', 55], ['email', 35], ['telegram', 10]]), landing: pick(['/vi', '/vi/broker/exness', '/vi/khuyen-mai', '/en', '/vi/tools/chart', '/vi/blog/hoan-phi-la-gi']), first: { source: pick(['google / organic', 'facebook / social', 'telegram', 'tiktok / bio', 'direct']), at: ago(age + 1) }, last: { source: pick(['google / organic', 'direct', 'backcomtrader.vn/go / broker_exness']), at: ago(age) } },
       ban: null, ban_history: [], wallet_balance_cents: 0, trading_volume: 0, total_backcom_cashback_amount_cents: 0, total_exchange_cashback_amount_cents: 0,
       exchanges_count: 0, approved_exchanges_count: 0, forex_connections: 0,
     };
@@ -72,7 +80,7 @@ function build() {
   const walletOf = (uid) => db.wallets.find((w) => w.user_id === uid);
   // crypto links
   db.user_exchanges = [];
-  for (let i = 0; i < 168; i++) {
+  for (let i = 0; i < (crypto.length ? 168 : 0); i++) {
     const u = pick(db.users.slice(2)); const ex = pick(crypto);
     const st = i < 14 ? 'pending' : wpick([['approved', 80], ['rejected', 8], ['inactive', 6], ['pending', 2]]);
     const created = i < 14 ? ago(ri(0, 6), 20) : ago(ri(3, 380));
@@ -93,7 +101,8 @@ function build() {
   // transactions
   db.transactions = [];
   const addTx = (t) => { const id = nextId('tx', 90000); const tx = { id, note: null, detail: null, onchain_transaction_id: null, network: null, whitelist_address: null, exchange_id: null, user_exchange_id: null, period: null, updated_at: t.created_at, ...t }; db.transactions.push(tx); return tx; };
-  const approvedLinks = db.user_exchanges.filter((x) => x.status === 'approved');
+  // credits come from approved crypto UID links and approved forex accounts (only offered venues have any)
+  const approvedLinks = [...db.user_exchanges.filter((x) => x.status === 'approved'), ...db.forex.filter((x) => x.status === 'approved').map((f) => ({ id: null, user_id: f.user_id, exchange_id: f.exchange_id }))];
   for (let i = 0; i < 520; i++) {
     const link = pick(approvedLinks); const dAgo = Math.floor(Math.pow(rnd(), 1.3) * 360);
     const amt = Math.round(Math.pow(rnd(), 2.2) * 30000) + 150;
@@ -108,7 +117,7 @@ function build() {
   db.whitelist = [];
   const rich = db.wallets.filter((w) => w.balance_cents > 2000);
   for (let i = 0; i < 96; i++) {
-    const w = pick(rich); const u = uById(w.user_id); const net = wpick([['TRC20', 50], ['BEP20', 30], ['ERC20', 8], ['SOL', 6], ['BINANCE_UID', 6]]);
+    const w = pick(rich); const u = uById(w.user_id); const net = wpick([['TRC20', 50], ['BEP20', 30], ['ERC20', 8], ['SOL', 6], ['BINANCE_UID', 6]].filter(([c]) => NETS.some((n) => n[0] === c)));
     let wl = db.whitelist.find((x) => x.user_id === u.id && x.network === net);
     if (!wl) { wl = { id: nextId('wl', 300), user_id: u.id, network: net, address: addr(net), created_at: ago(ri(5, 200)), verified: true }; db.whitelist.push(wl); }
     const pending = i < 13;
@@ -128,15 +137,15 @@ function build() {
   db.adjust_requests = new Set();
   // consult + fb leads
   db.consult = Array.from({ length: 46 }, (_, i) => { const fn = pick(FIRST), ln = pick(LAST); const st = i < 9 ? 'new' : wpick([['contacted', 40], ['done', 45], ['spam', 8], ['new', 7]]); const u = rnd() < 0.3 ? pick(db.users.slice(2)) : null;
-    return { id: 3001 + i, name: `Demo ${ln} ${fn}`, phone: '09' + digits(8), email: rnd() < 0.6 ? `${ascii(fn)}${i}@demo.invalid` : null, telegram: rnd() < 0.4 ? '@demo_' + ascii(fn) + i : null, exchange: pick(['Exness', 'Binance', 'OKX', 'Bybit', 'XM', 'Chưa chọn']), page: pick(['/vi', '/vi/broker/exness', '/vi/khuyen-mai/exness-turbo', '/en/broker/xm', '/vi/blog/hoan-phi-la-gi']),
+    return { id: 3001 + i, name: `Demo ${ln} ${fn}`, phone: '09' + digits(8), email: rnd() < 0.6 ? `${ascii(fn)}${i}@demo.invalid` : null, telegram: rnd() < 0.4 ? '@demo_' + ascii(fn) + i : null, exchange: pick([...VENUES_ON, 'Chưa chọn']), page: pick(['/vi', '/vi/broker/exness', '/vi/khuyen-mai/exness-turbo', '/en/broker/xm', '/vi/blog/hoan-phi-la-gi']),
       status: st, note: st === 'contacted' && rnd() < 0.5 ? 'Đã gọi, hẹn gửi hướng dẫn mở tài khoản Exness qua Zalo.' : null, handled_by: st !== 'new' ? 'root@demo.invalid' : null, user_id: u ? u.id : null, ip_hash: hex(10), source: pick(['google / organic', 'facebook / cpc', 'direct', 'tiktok / bio', 'telegram']), country: wpick([['VN', 85], ['TH', 5], ['US', 5], ['SG', 5]]), created_at: i < 9 ? ago(ri(0, 3), 20) : ago(ri(3, 120)) }; });
-  const GROUPS = ['Demo Cộng Đồng Trader Exness VN', 'Demo Hội Hoàn Phí Crypto', 'Demo Forex Việt Nam 2026'];
+  const GROUPS = ['Demo Cộng Đồng Trader Exness VN', 'Demo Hội Trader Vàng XM', 'Demo Forex Việt Nam 2026'];
   db.fb_leads = Array.from({ length: 34 }, (_, i) => { const fn = pick(FIRST), ln = pick(LAST); const u = rnd() < 0.2 ? pick(db.users.slice(2)) : null;
-    return { id: 4001 + i, name: `Demo ${ln} ${fn}`, phone: '09' + digits(8), answers: pick(['Đang trade Exness được 1 năm, muốn hoàn phí.', 'Mới bắt đầu, cần tư vấn sàn.', 'Trade crypto Binance futures.', 'Muốn tham gia nhóm học.']), group: pick(GROUPS),
+    return { id: 4001 + i, name: `Demo ${ln} ${fn}`, phone: '09' + digits(8), answers: pick(['Đang trade Exness được 1 năm, muốn hoàn phí.', 'Mới bắt đầu, cần tư vấn sàn.', 'Đang trade vàng trên XM, muốn chuyển IB.', 'Muốn tham gia nhóm học.']), group: pick(GROUPS),
       status: i < 8 ? 'new' : wpick([['contacted', 40], ['no_answer', 20], ['done', 30], ['spam', 10]]), note: null, handled_by: null, user_id: u ? u.id : null, first_seen_at: i < 8 ? ago(ri(0, 2)) : ago(ri(2, 60)), created_at: ago(ri(0, 60)) }; });
   // tickets
   db.tickets = Array.from({ length: 31 }, (_, i) => { const u = pick(db.users.slice(2)); const cat = wpick([['general', 3], ['account', 2], ['withdraw', 3], ['rebate', 3], ['wallet_verify', 2]]); const st = i < 7 ? 'open' : wpick([['pending', 3], ['closed', 6], ['open', 1]]);
-    const subj = { general: 'Hỏi về cách tính hoàn phí', account: 'Không đăng nhập được bằng Google', withdraw: 'Lệnh rút chưa về ví', rebate: 'Tuần này chưa thấy hoàn phí OKX', wallet_verify: 'Xác minh ví on-chain' }[cat];
+    const subj = { general: 'Hỏi về cách tính hoàn phí', account: 'Không đăng nhập được bằng Google', withdraw: 'Lệnh rút chưa về ví', rebate: 'Tuần này chưa thấy hoàn phí Exness', wallet_verify: 'Xác minh ví on-chain' }[cat];
     const created = i < 7 ? ago(ri(0, 3)) : ago(ri(3, 90));
     const msgs = [{ id: 1, author: 'customer', name: u.name, content: `${subj}. Mình là khách demo, nhờ BackComTrader kiểm tra giúp.`, created_at: created }];
     if (cat === 'wallet_verify') msgs.unshift({ id: 0, author: 'system', name: 'Hệ thống', content: 'Khách đã gửi video xác minh ví. Ticket này được tạo tự động.', created_at: created });
@@ -151,7 +160,7 @@ function build() {
   // crypto payout batches
   db.crypto_payouts = [];
   const weeks = [1, 2, 3, 4, 5];
-  for (const w of weeks) for (const exn of ['Binance', 'OKX', 'Bybit', 'Bitget', 'BingX']) {
+  for (const w of weeks) for (const exn of ['Binance', 'OKX', 'Bybit', 'Bitget', 'BingX'].filter((n) => CRYPTO_ON.includes(n))) {
     if (w > 3 && exn === 'Bitget') continue;
     const ex = crypto.find((e) => e.name === exn);
     const end = new Date(NOW - (w * 7 - 6) * DAY); const start = new Date(end.getTime() - 6 * DAY);
@@ -172,26 +181,26 @@ function build() {
   db.inventory = Array.from({ length: 14 }, (_, i) => { const cash = i % 3 === 0; const n = cash ? `Voucher ${[5, 10, 20, 50, 100][i % 5]} USDT` : ['Áo thun BackComTrader', 'Mũ lưỡi trai vàng', 'Bình giữ nhiệt', 'Sổ tay trader', 'Móc khoá logo', 'Balo laptop', 'Áo hoodie', 'Lót chuột lớn', 'Ly sứ'][i % 9];
     return { id: 201 + i, type: cash ? 'cash' : 'swag', name: n, en_name: null, slug: ascii(n).replace(/[^a-z0-9]+/g, '-'), point: cash ? [500, 1000, 2000, 5000, 10000][i % 5] : ri(3, 40) * 100, unit: cash ? 'cash' : pick(['pcs', 'set']), stock: i % 7 === 6 ? 0 : ri(3, 200), cash_amount_cents: cash ? [500, 1000, 2000, 5000, 10000][i % 5] : null, limit_per_user: pick([0, 1, 2, 5]), status: i % 6 === 5 ? 'inactive' : 'active', countries: ['VN'], description: null, created_at: ago(ri(30, 300)) }; });
   db.reward_histories = Array.from({ length: 46 }, (_, i) => { const it = pick(db.inventory); const u = pick(db.users.slice(2)); return { id: 1201 + i, user_id: u.id, item_id: it.id, type: it.type, item_name: it.name, point: it.point, quantity: 1, status: i < 8 ? 'Pending' : wpick([['Delivery', 3], ['Complete', 7], ['Pending', 1]]), note: i % 6 === 1 ? 'Giao qua GHN demo' : null, created_at: ago(ri(0, 120)) }; });
-  db.campaigns = Array.from({ length: 9 }, (_, i) => { const ex = pick(crypto.concat(forex.slice(0, 3))); const tagv = pick(['ongoing', 'ended', 'coming_soon', 'exclusive']); return { id: 301 + i, exchange_id: ex.id, title: `${ex.name} ${pick(['Trading Competition', 'Deposit Bonus', 'Fee Rebate Week', 'New User Bonus'])} (demo)`, title_vi: null, description: 'Demo campaign description.', description_vi: null, link_to_post: 'https://trade.wavestore.id.vn/vi/khuyen-mai', tag: tagv, thumbnail: null, start_date: ago(ri(-20, 40)), end_date: new Date(NOW + ri(-5, 60) * DAY).toISOString(), created_at: ago(ri(10, 90)) }; });
+  db.campaigns = Array.from({ length: 9 }, (_, i) => { const ex = pick(offered); const tagv = pick(['ongoing', 'ended', 'coming_soon', 'exclusive']); return { id: 301 + i, exchange_id: ex.id, title: `${ex.name} ${pick(['Trading Competition', 'Deposit Bonus', 'Fee Rebate Week', 'New User Bonus'])} (demo)`, title_vi: null, description: 'Demo campaign description.', description_vi: null, link_to_post: 'https://backcomtrader.vn/vi/khuyen-mai', tag: tagv, thumbnail: null, start_date: ago(ri(-20, 40)), end_date: new Date(NOW + ri(-5, 60) * DAY).toISOString(), created_at: ago(ri(10, 90)) }; });
   db.referral_config = {};
   // content
   db.categories = ['Kiến thức', 'Hướng dẫn', 'Tin tức', 'Khuyến mãi', 'Phân tích'].map((n, i) => ({ id: 11 + i, name: n, slug: ascii(n).replace(/[^a-z0-9]+/g, '-'), description: null, is_active: i !== 4, order: i, created_at: ago(200 - i) }));
-  db.posts = Array.from({ length: 13 }, (_, i) => { const c = pick(db.categories); const t = ['Hoàn phí là gì? Hướng dẫn cho người mới', 'Cách kết nối UID Binance', 'Exness Turbo tháng 11 có gì mới', 'So sánh phí giao dịch 5 sàn crypto', 'Rút tiền về ví TRC20 an toàn', 'Bảo mật tài khoản với 2FA', 'Lịch kinh tế tuần này', 'Chiến lược quản lý vốn', 'Hướng dẫn xác minh ví on-chain', 'Cập nhật chính sách hoàn phí OKX', 'Top sai lầm khi trade futures', 'Phí qua đêm forex là gì', 'Mời bạn bè nhận thưởng'][i];
+  db.posts = Array.from({ length: 13 }, (_, i) => { const c = pick(db.categories); const t = ['Hoàn phí là gì? Hướng dẫn cho người mới', 'Cách kết nối tài khoản XM', 'Exness Turbo tháng 11 có gì mới', 'So sánh phí giao dịch Exness, XM, Vantage', 'Rút tiền về ví TRC20 an toàn', 'Bảo mật tài khoản với 2FA', 'Lịch kinh tế tuần này', 'Chiến lược quản lý vốn', 'Hướng dẫn xác minh ví on-chain', 'Cập nhật chính sách hoàn phí OKX', 'Top sai lầm khi trade futures', 'Phí qua đêm forex là gì', 'Mời bạn bè nhận thưởng'][i];
     return { id: 401 + i, title: t + ' (demo)', slug: ascii(t).replace(/[^a-z0-9]+/g, '-'), excerpt: 'Bài viết demo.', content: '<p>Nội dung demo.</p>', category_id: c.id, is_published: i % 4 !== 3, author_name: 'Demo Editor', thumbnail: null, created_at: ago(ri(1, 200)) }; });
   db.academy_categories = ['Nhập môn', 'Phân tích kỹ thuật', 'Quản lý vốn', 'Crypto'].map((n, i) => ({ id: 21 + i, name: ['Getting started', 'Technical analysis', 'Risk management', 'Crypto'][i], name_vi: n, slug: ascii(n).replace(/[^a-z0-9]+/g, '-'), description: null, description_vi: null, order: i, is_active: true }));
   db.courses = Array.from({ length: 7 }, (_, i) => ({ id: 501 + i, title: ['Forex 101', 'Reading candlesticks', 'Position sizing', 'Crypto futures basics', 'Support & resistance', 'Trading psychology', 'Using the rebate app'][i], title_vi: ['Forex nhập môn', 'Đọc nến Nhật', 'Tính khối lượng lệnh', 'Futures crypto cơ bản', 'Hỗ trợ & kháng cự', 'Tâm lý giao dịch', 'Dùng app hoàn phí'][i], slug: 'course-' + (i + 1), category_id: 21 + (i % 4), level: pick(['beginner', 'intermediate', 'advanced']), status: i === 6 ? 'coming_soon' : i === 5 ? 'draft' : 'published', access: i % 3 === 0 ? 'members' : 'public', locale: 'vi', order: i, duration_minutes: ri(20, 180), lessons: ri(3, 12), quizzes: ri(0, 3), created_at: ago(ri(20, 200)) }));
   db.lessons = {}; db.quizzes = {};
   // site CMS
-  db.site_exchanges = db.exchanges.map((e, i) => ({ id: 601 + i, exchange_id: e.id, name: e.name, market: e.broker_type, rebate_title: e.broker_type === 'forex' ? `Hoàn đến ${ri(50, 95)}% spread` : `Hoàn ${ri(20, 50)}% phí`, rebate_max: e.broker_type === 'forex' ? `$${ri(5, 16)}/lot` : `${ri(30, 60)}%`, payment: e.broker_type === 'forex' ? 'Hằng ngày' : 'Thứ Hai hằng tuần', rate_cells: ri(2, 8), videos: ri(0, 4), status: e.status === 'active' ? 'published' : 'draft', slug: ascii(e.name).replace(/[^a-z0-9]+/g, '-'), app_link: true, updated_at: ago(ri(1, 60)) }));
-  db.site_videos = Array.from({ length: 12 }, (_, i) => ({ id: 701 + i, exchange: pick(CRYPTO.concat(FOREX)), youtube: 'https://www.youtube.com/watch?v=demo' + hex(5), region: pick(['vn', 'global']), title: pick(['Hướng dẫn mở tài khoản', 'Cách lấy UID', 'Cách nạp tiền', 'Rút tiền về ví']) + ' (demo)', order: i, status: i % 5 === 4 ? 'draft' : 'published' }));
-  db.site_account_types = Array.from({ length: 12 }, (_, i) => { const ex = pick(FOREX); return { id: 801 + i, name: pick(['Standard', 'Pro', 'Raw Spread', 'Zero', 'ECN', 'Cent']), exchange: ex, min_deposit: pick(['$10', '$100', '$200', '$500']), spread: pick(['từ 0.0', 'từ 0.2', 'từ 1.0']), leverage: pick(['1:2000', '1:1000', '1:500', 'Không giới hạn']), rebate: `$${ri(2, 12)}/lot`, rebate_cap: `$${ri(8, 16)}/lot`, status: i % 6 === 5 ? 'draft' : 'published' }; });
-  db.site_bonuses = Array.from({ length: 8 }, (_, i) => ({ id: 901 + i, title: pick(['Bonus nạp 100%', 'Thưởng 30$ không cần nạp', 'Hoàn tiền thua lỗ', 'Lucky draw tháng']) + ' (demo)', exchange: pick(FOREX.concat(CRYPTO)), start: ago(ri(1, 30)), end: new Date(NOW + ri(5, 60) * DAY).toISOString(), visible: i % 4 !== 3, home: i < 3, status: i % 4 === 3 ? 'draft' : 'published', body: '' }));
-  db.site_reviews = Array.from({ length: 22 }, (_, i) => ({ id: 1001 + i, author: `Demo ${pick(LAST)} ${pick(FIRST)}`, exchange: pick(FOREX.concat(CRYPTO)), body: pick(['Hoàn phí về đều mỗi tuần, hỗ trợ nhanh.', 'Rút tiền hơi chậm lúc đầu nhưng ổn.', 'App dễ dùng, giao diện đẹp.', 'Nên có thêm sàn mới.']), ratings: [ri(3, 5), ri(3, 5), ri(3, 5), ri(3, 5)], verified: rnd() < 0.5, status: i < 5 ? 'pending' : wpick([['published', 8], ['rejected', 2]]), created_at: ago(ri(0, 60)) }));
+  db.site_exchanges = offered.map((e, i) => ({ id: 601 + i, exchange_id: e.id, name: e.name, market: e.broker_type, rebate_title: e.broker_type === 'forex' ? `Hoàn đến ${ri(50, 95)}% spread` : `Hoàn ${ri(20, 50)}% phí`, rebate_max: e.broker_type === 'forex' ? `$${ri(5, 16)}/lot` : `${ri(30, 60)}%`, payment: e.broker_type === 'forex' ? 'Hằng ngày' : 'Thứ Hai hằng tuần', rate_cells: ri(2, 8), videos: ri(0, 4), status: e.status === 'active' ? 'published' : 'draft', slug: ascii(e.name).replace(/[^a-z0-9]+/g, '-'), app_link: true, updated_at: ago(ri(1, 60)) }));
+  db.site_videos = Array.from({ length: 12 }, (_, i) => ({ id: 701 + i, exchange: pick(VENUES_ON), youtube: 'https://www.youtube.com/watch?v=demo' + hex(5), region: pick(['vn', 'global']), title: pick(['Hướng dẫn mở tài khoản', 'Cách lấy UID', 'Cách nạp tiền', 'Rút tiền về ví']) + ' (demo)', order: i, status: i % 5 === 4 ? 'draft' : 'published' }));
+  db.site_account_types = Array.from({ length: 12 }, (_, i) => { const ex = pick(FOREX_ON); return { id: 801 + i, name: pick(['Standard', 'Pro', 'Raw Spread', 'Zero', 'ECN', 'Cent']), exchange: ex, min_deposit: pick(['$10', '$100', '$200', '$500']), spread: pick(['từ 0.0', 'từ 0.2', 'từ 1.0']), leverage: pick(['1:2000', '1:1000', '1:500', 'Không giới hạn']), rebate: `$${ri(2, 12)}/lot`, rebate_cap: `$${ri(8, 16)}/lot`, status: i % 6 === 5 ? 'draft' : 'published' }; });
+  db.site_bonuses = Array.from({ length: 8 }, (_, i) => ({ id: 901 + i, title: pick(['Bonus nạp 100%', 'Thưởng 30$ không cần nạp', 'Hoàn tiền thua lỗ', 'Lucky draw tháng']) + ' (demo)', exchange: pick(VENUES_ON), start: ago(ri(1, 30)), end: new Date(NOW + ri(5, 60) * DAY).toISOString(), visible: i % 4 !== 3, home: i < 3, status: i % 4 === 3 ? 'draft' : 'published', body: '' }));
+  db.site_reviews = Array.from({ length: 22 }, (_, i) => ({ id: 1001 + i, author: `Demo ${pick(LAST)} ${pick(FIRST)}`, exchange: pick(VENUES_ON), body: pick(['Hoàn phí về đều mỗi tuần, hỗ trợ nhanh.', 'Rút tiền hơi chậm lúc đầu nhưng ổn.', 'App dễ dùng, giao diện đẹp.', 'Nên có thêm sàn mới.']), ratings: [ri(3, 5), ri(3, 5), ri(3, 5), ri(3, 5)], verified: rnd() < 0.5, status: i < 5 ? 'pending' : wpick([['published', 8], ['rejected', 2]]), created_at: ago(ri(0, 60)) }));
   db.site_categories = ['Kiến thức', 'Sàn forex', 'Sàn crypto', 'Khuyến mãi', 'Công cụ', 'Tin tức'].map((n, i) => ({ id: 1101 + i, locale: 'vi', name: n, slug: ascii(n).replace(/[^a-z0-9]+/g, '-'), posts: ri(2, 40), order: i }));
-  db.site_posts = Array.from({ length: 14 }, (_, i) => ({ id: 1201 + i, locale: i % 3 === 2 ? 'en' : 'vi', title: pick(['Đánh giá sàn Exness 2026', 'Hướng dẫn hoàn phí Binance', 'Top 5 sàn spread thấp', 'Khuyến mãi tháng 12', 'Cách dùng máy tính khối lượng']) + ' (demo)', category_id: 1101 + (i % 6), status: i % 4 === 3 ? 'draft' : 'published', author: 'Demo Editor', updated_at: ago(ri(0, 90)), translation_of: null }));
+  db.site_posts = Array.from({ length: 14 }, (_, i) => ({ id: 1201 + i, locale: i % 3 === 2 ? 'en' : 'vi', title: pick(['Đánh giá sàn Exness 2026', 'Hướng dẫn hoàn phí Vantage', 'Top 5 sàn spread thấp', 'Khuyến mãi tháng 12', 'Cách dùng máy tính khối lượng']) + ' (demo)', category_id: 1101 + (i % 6), status: i % 4 === 3 ? 'draft' : 'published', author: 'Demo Editor', updated_at: ago(ri(0, 90)), translation_of: null }));
   db.site_media = Array.from({ length: 16 }, (_, i) => ({ id: 1301 + i, file: `demo-image-${i + 1}.webp`, alt_vi: `Ảnh demo ${i + 1}`, alt_en: `Demo image ${i + 1}`, source_url: null, size_kb: ri(40, 900), width: 1200, height: 675, created_at: ago(ri(0, 120)) }));
   // marketing + links
-  const usedSlugs = new Set(); db.short_links = Array.from({ length: 18 }, (_, i) => { const base = ['exness', 'binance', 'okx', 'bybit', 'xm', 'hfm', 'turbo', 'bio-tiktok', 'telegram', 'app'][i % 10]; const s = usedSlugs.has(base) ? base + '-' + i : base; usedSlugs.add(s); return { slug: s, target: `https://trade.wavestore.id.vn/vi/broker/${s.split('-')[0]}?utm_source=go`, code: 302, active: i % 9 !== 8, clicks: ri(20, 4000), prev: ri(20, 4000), uniques: ri(10, 2500), attributed: ri(5, 1500), top_source: pick(['post', 'bio', 'broker', 'telegram', 'home']), total: ri(500, 40000), created_at: ago(ri(10, 300)) }; });
+  const usedSlugs = new Set(); db.short_links = Array.from({ length: 18 }, (_, i) => { const base = ['exness', 'xm', 'vantage', 'turbo', 'bio-tiktok', 'telegram', 'app', 'exness-ib', 'xm-gold', 'vantage-raw'][i % 10]; const s = usedSlugs.has(base) ? base + '-' + i : base; usedSlugs.add(s); const head = s.split('-')[0]; return { slug: s, target: ['exness', 'xm', 'vantage'].includes(head) ? `https://backcomtrader.vn/vi/broker/${head}?utm_source=go` : `https://backcomtrader.vn/vi/${head === 'turbo' ? 'exness-turbo' : head === 'app' ? 'app' : 'lien-he'}?utm_source=go`, code: 302, active: i % 9 !== 8, clicks: ri(20, 4000), prev: ri(20, 4000), uniques: ri(10, 2500), attributed: ri(5, 1500), top_source: pick(['post', 'bio', 'broker', 'telegram', 'home']), total: ri(500, 40000), created_at: ago(ri(10, 300)) }; });
   db.bio = ['tiktok-main', 'tiktok-forex', 'instagram', 'youtube'].map((s, i) => ({ slug: s, channel: ['TikTok BackComTrader', 'TikTok Forex Tips', 'Instagram', 'YouTube'][i], url: `https://www.tiktok.com/@demo_${s}`, views: ri(1000, 30000), uniques: ri(500, 15000), clicks: ri(100, 5000), ref_clicks: ri(50, 2000), top_button: pick(['Mở tài khoản Exness', 'Nhóm Telegram', 'App hoàn phí']), active: i !== 3 }));
   db.segments = [['Tất cả khách', 'system', 0], ['Khách mới 30 ngày', 'system', 0], ['Có số dư > 10 USDT', 'dynamic', 2], ['Trader Exness', 'dynamic', 1], ['Danh sách VIP', 'static', 0], ['Ngủ đông 60 ngày', 'dynamic', 1]].map(([n, k, r], i) => ({ id: 1401 + i, name: n, kind: k, rules_count: r, count: ri(20, 140), updated_at: ago(ri(0, 30)) }));
   db.documents = ['Báo cáo tuần', 'Chào mừng #1', 'Chào mừng #2', 'Lịch kinh tế', 'Hoàn phí đầu tiên', 'Tiền chờ rút'].map((n, i) => ({ id: 1501 + i, name: n, kind: 'template', subject: `${n} — BackComTrader`, updated_at: ago(ri(0, 60)), blocks: 6 }));
@@ -206,7 +215,7 @@ function build() {
   for (let i = 0; i < 84; i++) { const [a, t] = pick(acts); const id = ri(1000, 9999); db.audit.push({ id: 20001 + i, action: a, summary: t.replace('{id}', id), actor: pick(['root@demo.invalid', 'ops@demo.invalid', 'editor@demo.invalid']), target: a.split('.')[0] + ':' + id, ip: `198.51.100.${ri(1, 254)}`, meta: { demo: true }, created_at: ago(Math.floor(Math.pow(rnd(), 1.5) * 60)) }); }
   db.audit.sort((a, b) => b.created_at.localeCompare(a.created_at));
   db.broadcasts = [{ id: 1, subject: 'Hoàn phí tuần 47 đã về ví (demo)', to: 'all', queued: 128, created_at: ago(3), by: 'root@demo.invalid' }, { id: 2, subject: 'Bảo trì hệ thống 02:00 (demo)', to: 'all', queued: 131, created_at: ago(12), by: 'ops@demo.invalid' }];
-  db.jobs = [['crypto_payout_weekly', 'Tổng kết hoàn phí crypto tuần', 'Thứ Hai 09:00'], ['crypto_payout_late', 'Tổng kết sàn đóng trễ', 'Thứ Hai 10:00'], ['forex_sync', 'Đồng bộ forex', 'mỗi 30 phút'], ['exness_turbo_scan', 'Quét Exness Turbo', 'mỗi giờ'], ['exchange_health', 'Kiểm tra API sàn', 'mỗi phút'], ['mail_weekly_report', 'Email báo cáo tuần', 'Chủ Nhật 20:00'], ['mail_queue', 'Hàng đợi email', 'liên tục'], ['wallet_video_cleanup', 'Xoá video ví hết hạn', 'hằng ngày 03:00'], ['session_check', 'Kiểm tra phiên Binance', 'mỗi 15 phút'], ['backup_db', 'Sao lưu cơ sở dữ liệu', 'hằng ngày 02:30']].map(([k, n, s], i) => ({ key: k, name: n, schedule: s, next_at: new Date(NOW + ri(1, 600) * 60e3).toISOString(), last_at: ago(0, 2), last_status: i === 4 ? 'failed' : 'ok', runs_24h: ri(1, 1440), fails_24h: i === 4 ? 2 : 0, enabled: i !== 7, running: false }));
+  db.jobs = [...(CRYPTO_ON.length ? [['crypto_payout_weekly', 'Tổng kết hoàn phí crypto tuần', 'Thứ Hai 09:00'], ['crypto_payout_late', 'Tổng kết sàn đóng trễ', 'Thứ Hai 10:00']] : []), ['forex_sync', 'Đồng bộ forex', 'mỗi 30 phút'], ['exness_turbo_scan', 'Quét Exness Turbo', 'mỗi giờ'], ['exchange_health', 'Kiểm tra API sàn', 'mỗi phút'], ['mail_weekly_report', 'Email báo cáo tuần', 'Chủ Nhật 20:00'], ['mail_queue', 'Hàng đợi email', 'liên tục'], ['wallet_video_cleanup', 'Xoá video ví hết hạn', 'hằng ngày 03:00'], ...(CRYPTO_ON.length ? [['session_check', 'Kiểm tra phiên Binance', 'mỗi 15 phút']] : []), ['backup_db', 'Sao lưu cơ sở dữ liệu', 'hằng ngày 02:30']].map(([k, n, s], i) => ({ key: k, name: n, schedule: s, next_at: new Date(NOW + ri(1, 600) * 60e3).toISOString(), last_at: ago(0, 2), last_status: i === 4 ? 'failed' : 'ok', runs_24h: ri(1, 1440), fails_24h: i === 4 ? 2 : 0, enabled: i !== 7, running: false }));
   return db;
 }
 function settingsDefaults() {
@@ -223,21 +232,23 @@ function settingsDefaults() {
     s('telegram.routing', 'telegram', 'Định tuyến Telegram', { main_chat: '-100demo', community_group: '-100demo2', topics: { new_users: 2, connections: 3, payouts: 4, consult: 5, tickets: 6 } }, { main_chat: '', community_group: '', topics: {} }, 'Nhóm và topic nhận thông báo.'),
     s('system.alerts', 'system', 'Ngưỡng cảnh báo', { cpu_warn: 70, cpu_error: 90, ram_warn: 75, ram_error: 90, disk_warn: 80, disk_error: 92, db_slow_ms: 200 }, { cpu_warn: 70, cpu_error: 90, ram_warn: 75, ram_error: 90, disk_warn: 80, disk_error: 92, db_slow_ms: 200 }, 'Phần trăm CPU / RAM / đĩa và độ trễ DB.'),
     s('general', 'general', 'Thông tin chung', { app_name: 'BackComTrader', default_locale: 'vi', mail_from_name: 'BackComTrader', mail_from: 'no-reply@demo.invalid' }, { app_name: 'BackComTrader', default_locale: 'vi', mail_from_name: 'BackComTrader', mail_from: '' }, ''),
-  ];
+  ].filter((x) => x.group !== 'crypto' || CRYPTO_ON.length); // crypto payout modes only while a crypto venue is offered
 }
 
 // ------------------------------------------------------------------------------------------------ persistence
 let DB;
+// v2: demo data follows the supported-brokers switch (older saved demo DBs still listed every venue)
+const DB_KEY = 'ad_demo_db_v2:' + (W.BC_SUPPORTED || []).join(',');
 function load() {
   if (DB) return DB;
-  const saved = ss.get('ad_demo_db');
+  const saved = ss.get(DB_KEY);
   if (saved) { try { DB = JSON.parse(saved); DB.adjust_requests = new Set(DB.adjust_requests || []); return DB; } catch (e) {} }
   DB = build();
   return DB;
 }
 let saveT;
-function save() { clearTimeout(saveT); saveT = setTimeout(() => { try { ss.set('ad_demo_db', JSON.stringify({ ...DB, adjust_requests: [...DB.adjust_requests] })); } catch (e) {} }, 200); }
-W.__adDemoReset = () => { ss.del('ad_demo_db'); DB = null; };
+function save() { clearTimeout(saveT); saveT = setTimeout(() => { try { ss.set(DB_KEY, JSON.stringify({ ...DB, adjust_requests: [...DB.adjust_requests] })); } catch (e) {} }, 200); }
+W.__adDemoReset = () => { ss.del(DB_KEY); DB = null; };
 
 // ------------------------------------------------------------------------------------------------ helpers
 const ok = (data, message = 'ok') => ({ status: 200, data, message });
@@ -286,7 +297,7 @@ on('GET', '/api/admin/notifications', () => {
   const items = [];
   if (pw.length) items.push({ title: `${pw.length} lệnh rút chờ duyệt`, text: `${(sum(pw, 'amount_cents') / -100).toLocaleString('en-US', { minimumFractionDigits: 2 })} USDT`, href: '/admin/requests', icon: 'banknotes', tone: 'warn' });
   if (pb) items.push({ title: `${pb} đợt hoàn phí crypto chờ duyệt`, text: 'Duyệt & cộng ví (cần mã root)', href: '/admin/crypto-payouts', icon: 'coins' });
-  if (pc + pf) items.push({ title: `${pc + pf} kết nối sàn chờ duyệt`, text: `${pc} crypto · ${pf} forex`, href: '/admin/user-exchanges', icon: 'link', tone: 'info' });
+  if (pc + pf) items.push({ title: `${pc + pf} kết nối sàn chờ duyệt`, text: cryptoOn() ? `${pc} crypto · ${pf} forex` : `${pf} forex`, href: cryptoOn() ? '/admin/user-exchanges' : '/admin/user-forex-exchanges', icon: 'link', tone: 'info' });
   if (wr) items.push({ title: `${wr} ví chờ duyệt video`, text: 'Duyệt Ví On-Chain', href: '/admin/wallet-reviews', icon: 'shieldCheck' });
   if (tk) items.push({ title: `${tk} ticket chờ trả lời`, text: 'Ticket Hỗ Trợ', href: '/admin/tickets', icon: 'lifebuoy', tone: 'info' });
   if (cl) items.push({ title: `${cl} lead mới`, text: 'Hộp Thư Lead', href: '/admin/leads', icon: 'inbox' });
@@ -323,7 +334,7 @@ on('GET', '/api/admin/dashboard/home', () => {
   });
 });
 on('GET', '/api/admin/dashboard/forex', () => {
-  const brokers = FOREX.slice(0, 5).map((n) => ({ name: n, rebate_cents: ri(20000, 900000), lots: ri(80, 2400), trades: ri(300, 9000), per_lot: ri(200, 1200), peak_accounts: ri(3, 60), last_sync: ago(0, 2) }));
+  const brokers = FOREX_ON.map((n) => ({ name: n, rebate_cents: ri(20000, 900000), lots: ri(80, 2400), trades: ri(300, 9000), per_lot: ri(200, 1200), peak_accounts: ri(3, 60), last_sync: ago(0, 2) }));
   const series = Array.from({ length: 30 }, (_, i) => { const by = {}; brokers.forEach((b) => { by[b.name] = Math.round(b.rebate_cents / 30 * (0.4 + rnd() * 1.2)); }); return { date: dayKey(new Date(NOW - (29 - i) * DAY).toISOString()), by }; });
   return ok({ totals: { rebate_cents: sum(brokers, 'rebate_cents'), rebate_delta: 12.4, lots: sum(brokers, 'lots'), lots_delta: -3.1, connections: DB.forex.filter((x) => x.status === 'approved').length, pending: DB.forex.filter((x) => x.status === 'pending').length, linked_share: 0.62 }, series, brokers, top: DB.users.slice(5, 11).map((u) => ({ name: u.name, email: u.email, lots: ri(20, 400), rebate_cents: ri(5000, 90000) })) });
 });
@@ -331,14 +342,14 @@ on('GET', '/api/admin/analytics/ga', ({ q }) => (q.part === 'week'
   ? ok({ users: 4821, sessions: 7302, new_users: 3110, sources: [['google / organic', 2810], ['direct', 1490], ['facebook / social', 820], ['tiktok / bio', 610], ['telegram', 380]].map(([s, n]) => ({ source: s, sessions: n })), countries: [['VN', 4100], ['TH', 160], ['US', 140], ['SG', 90]].map(([c, n]) => ({ country: c, users: n })) })
   : ok({ active_users: ri(18, 64), per_minute: Array.from({ length: 30 }, () => ri(0, 9)), countries: [['VN', ri(14, 40)], ['TH', ri(0, 4)], ['US', ri(0, 3)]].map(([c, n]) => ({ country: c, users: n })) })));
 on('GET', '/api/admin/system', ({ q }) => (q.light ? ok({ status: { ok: 12, warn: 1, err: 1 }, ram_pct: 61, disk_pct: 48, load: 0.62, queue: 3, errors_24h: 2, pending: 18, sessions_disconnected: 1 }) : ok({
-  server: { disk_pct: 48, disk_free_gb: 41, uptime_s: 1834200, node: 'v24.15.0', build: '2026.12.02-demo' }, db: { ok: true, ms: 3, engine: 'SQLite (node:sqlite) · SELECT 1' }, redis: { configured: false }, queue: { waiting: 3, stuck: 0, failed_last: { job: 'exchange_health', at: ago(0, 3), error: 'OKX API timeout (demo)' } },
-  exchanges: CRYPTO.map((n) => { const e = DB.exchanges.find((x) => x.name === n); const last = DB.crypto_payouts.find((b) => b.exchange === n); return { name: n, status: e.status, api: e.api_health, daily: e.name !== 'KuCoin', mode: e.payout_mode, last_batch: last ? { status: last.status, period: last.period_end } : null, users: DB.user_exchanges.filter((x) => x.exchange_id === e.id && x.status === 'approved').length }; }),
-  forex: FOREX.map((n, i) => ({ name: n, configured: i < 5, check: i < 5 ? (i === 3 ? 'warn' : 'ok') : 'unsupported', last_sync: i < 5 ? ago(0, 1) : null })),
-  sessions: [{ exchange: 'Binance', state: 'expired', logged_in_at: ago(9), last_ok_at: ago(1), expires_at: ago(0, 1), last_error: 'Session expired (demo)' }],
+  server: { disk_pct: 48, disk_free_gb: 41, uptime_s: 1834200, node: 'v24.15.0', build: '2026.12.02-demo' }, db: { ok: true, ms: 3, engine: 'SQLite (node:sqlite) · SELECT 1' }, redis: { configured: false }, queue: { waiting: 3, stuck: 0, failed_last: { job: 'exchange_health', at: ago(0, 3), error: 'Exness report fetch timeout (demo)' } },
+  exchanges: CRYPTO_ON.map((n) => { const e = DB.exchanges.find((x) => x.name === n); const last = DB.crypto_payouts.find((b) => b.exchange === n); return { name: n, status: e.status, api: e.api_health, daily: e.name !== 'KuCoin', mode: e.payout_mode, last_batch: last ? { status: last.status, period: last.period_end } : null, users: DB.user_exchanges.filter((x) => x.exchange_id === e.id && x.status === 'approved').length }; }),
+  forex: FOREX_ON.map((n, i) => ({ name: n, configured: i < 5, check: i < 5 ? (i === 3 ? 'warn' : 'ok') : 'unsupported', last_sync: i < 5 ? ago(0, 1) : null })),
+  sessions: CRYPTO_ON.includes('Binance') ? [{ exchange: 'Binance', state: 'expired', logged_in_at: ago(9), last_ok_at: ago(1), expires_at: ago(0, 1), last_error: 'Session expired (demo)' }] : [],
 })));
 on('GET', '/api/admin/system/live', () => ok({ cpu: ri(8, 46), cores: 4, load: +(rnd() * 1.4).toFixed(2), ram_pct: ri(55, 68), ram_app_mb: ri(180, 260), net_in: ri(20, 900) * 1024, net_out: ri(20, 600) * 1024, db_ms: ri(1, 9), queue: { waiting: ri(0, 6), stuck: 0, disk_pct: 48 }, at: new Date().toISOString() }));
 on('GET', '/api/admin/system/history', ({ q }) => { const n = 60; return ok({ range: q.range || '1h', points: Array.from({ length: n }, (_, i) => ({ t: new Date(NOW - (n - i) * 60e3).toISOString(), cpu: ri(5, 50), ram: ri(55, 70), db_ms: ri(1, 12) })) }); });
-on('GET', '/api/admin/system/jobs', () => ok({ jobs: DB.jobs, logs: Array.from({ length: 40 }, (_, i) => ({ at: new Date(NOW - i * 97e3).toISOString(), level: i % 13 === 3 ? 'error' : i % 7 === 2 ? 'warn' : 'info', job: pick(DB.jobs).key, msg: i % 13 === 3 ? 'OKX API timeout after 10000 ms (demo)' : i % 7 === 2 ? 'Retrying in 30 s (demo)' : pick(['done in 1.2 s', 'synced 42 accounts', 'queue empty', 'built batch 0 rows']) })) }));
+on('GET', '/api/admin/system/jobs', () => ok({ jobs: DB.jobs, logs: Array.from({ length: 40 }, (_, i) => ({ at: new Date(NOW - i * 97e3).toISOString(), level: i % 13 === 3 ? 'error' : i % 7 === 2 ? 'warn' : 'info', job: pick(DB.jobs).key, msg: i % 13 === 3 ? 'Exness report fetch timeout after 10000 ms (demo)' : i % 7 === 2 ? 'Retrying in 30 s (demo)' : pick(['done in 1.2 s', 'synced 42 accounts', 'queue empty', 'built batch 0 rows']) })) }));
 on('POST', '/api/admin/system/jobs', ({ b }) => { const j = DB.jobs.find((x) => x.key === b.key); if (!j) return fail(404, 'not_found'); if (b.action === 'enable') j.enabled = true; if (b.action === 'disable') j.enabled = false; if (b.action === 'run') { j.last_at = new Date().toISOString(); j.runs_24h++; j.last_status = 'ok'; } audit('system.job.' + b.action, `${b.action} ${j.key}`, 'job:' + j.key); save(); return ok(j); });
 
 // users
@@ -489,7 +500,7 @@ on('GET', '/api/admin/payout-audit/{id}', ({ p }) => {
     monthly: Object.values(months).sort((a, b) => a.month.localeCompare(b.month)).slice(-12),
     linked: { whitelist: DB.whitelist.filter((w) => w.user_id === u.id).map((w) => ({ ...w, this: w.address === t.whitelist_address })), same_address: [...new Set(sameAddr)].map((id) => userLite(U(id))), same_withdraw_address: [], same_ip: others((o) => o.last_login_ip === u.last_login_ip), same_uid: [] }, built_at: new Date().toISOString() });
 });
-on('GET', '/api/admin/proof-of-reserve', () => { const owed = sum(DB.wallets, 'balance_cents'); const parts = [['Binance', 0.55], ['OKX', 0.2], ['Bybit', 0.15], ['Ví nóng TRC20', 0.1]]; const total = Math.round(owed * 1.34); return ok({ exchanges: parts.map(([n, f]) => ({ name: n, balance_cents: Math.round(total * f) })), total_cents: total, owed_cents: owed, coverage: +(total / Math.max(1, owed)).toFixed(2), updated_at: ago(0, 1) }); });
+on('GET', '/api/admin/proof-of-reserve', () => { const owed = sum(DB.wallets, 'balance_cents'); const parts = CRYPTO_ON.length ? [['Binance', 0.55], ['OKX', 0.2], ['Bybit', 0.15], ['Ví nóng TRC20', 0.1]].filter(([n]) => !CRYPTO.includes(n) || CRYPTO_ON.includes(n)) : [['Ví nóng TRC20', 0.6], ['Ví nóng BEP20', 0.25], ['Ví lạnh', 0.15]]; const total = Math.round(owed * 1.34); return ok({ exchanges: parts.map(([n, f]) => ({ name: n, balance_cents: Math.round(total * f) })), total_cents: total, owed_cents: owed, coverage: +(total / Math.max(1, owed)).toFixed(2), updated_at: ago(0, 1) }); });
 on('GET', '/api/admin/networks', () => ok(NETS.map(([code, label]) => ({ code, label }))));
 on('GET', '/api/admin/brokers', () => ok([{ id: 1, name: 'Crypto Exchanges' }, { id: 2, name: 'Forex Brokers' }]));
 
@@ -500,7 +511,7 @@ on('POST', '/api/admin/wallet-reviews/{id}/decide', ({ p, b }) => { const r = DB
 on('POST', '/api/admin/integrations/gdrive/connect', () => ok({ url: '#demo-gdrive-oauth' }));
 
 // crypto payouts
-on('GET', '/api/admin/crypto-payouts', () => ok({ batches: DB.crypto_payouts.map(({ rows, ...b }) => b).sort((a, b) => b.period_end.localeCompare(a.period_end) || a.exchange.localeCompare(b.exchange)), exchanges: ['Binance', 'OKX', 'Bybit', 'Bitget', 'MEXC'] }));
+on('GET', '/api/admin/crypto-payouts', () => ok({ batches: DB.crypto_payouts.map(({ rows, ...b }) => b).sort((a, b) => b.period_end.localeCompare(a.period_end) || a.exchange.localeCompare(b.exchange)), exchanges: ['Binance', 'OKX', 'Bybit', 'Bitget', 'MEXC'].filter((n) => CRYPTO_ON.includes(n)) }));
 on('GET', '/api/admin/crypto-payouts/{id}', ({ p }) => { const b = DB.crypto_payouts.find((x) => x.id === +p.id); return b ? ok({ ...b, rows: b.rows.map(withUser) }) : fail(404, 'not_found'); });
 on('POST', '/api/admin/crypto-payouts', ({ b }) => { const ex = DB.exchanges.find((e) => e.name === b.exchange); const end = new Date(NOW - ((new Date().getDay() + 6) % 7 + 1) * DAY); const ps = new Date(end.getTime() - 6 * DAY).toISOString().slice(0, 10); if (DB.crypto_payouts.some((x) => x.exchange === b.exchange && x.period_start === ps)) return fail(422, 'Đợt tuần trước của sàn này đã có.'); const rows = DB.user_exchanges.filter((x) => x.exchange_id === ex.id && x.status === 'approved').slice(0, 8).map((x) => { const comm = ri(300, 9000); const fee = comm * 100 / 40; return { user_id: x.user_id, uid: x.uid, volume: comm * 150, commission_cents: comm, fee_cents: Math.round(fee), exchange_cents: Math.round(fee * 0.2), backcom_cents: Math.round(fee * 0.3), status: 'credited' }; }); const nb = { id: (DB.seq.cp = (DB.seq.cp || 400) + 1), exchange: ex.name, exchange_id: ex.id, period_start: ps, period_end: end.toISOString().slice(0, 10), status: 'pending', users: rows.length, volume: sum(rows, 'volume'), commission_cents: sum(rows, 'commission_cents'), backcom_cents: sum(rows, 'backcom_cents'), exchange_pct: 20, backcom_pct: 30, divisor: 40, mode: ex.payout_mode, built_at: new Date().toISOString(), processed_at: null, rows }; DB.crypto_payouts.push(nb); audit('crypto_payout.build', `Tổng kết tuần trước ${ex.name}`, 'crypto_payout:' + nb.id); save(); return ok(nb); });
 on('POST', '/api/admin/crypto-payouts/{id}/approve-code', () => ok({ email: 'root@demo.invalid', demo_code: DEMO_CODE }));
@@ -526,7 +537,10 @@ on('GET', '/api/admin/affiliate-data/{id}', ({ p }) => { const u = U(p.id); cons
 on('POST', '/api/admin/affiliate-data/sync/{id}', () => ok({ queued: true }, 'Sync started'));
 on('POST', '/api/admin/affiliate/preview-excel', ({ b }) => {
   if (!b.exchange_id) return fail(422, 'validation_failed', { exchange_id: ['Exchange is required'] });
-  const links = DB.user_exchanges.filter((x) => x.exchange_id === +b.exchange_id || true).slice(0, 26);
+  // forex broker (or no crypto links while crypto is off): preview the MT accounts linked to that broker
+  const ex = EX(+b.exchange_id);
+  const fx = DB.forex.filter((x) => x.exchange_id === +b.exchange_id).map((x) => ({ ...x, uid: x.account_number }));
+  const links = ((ex && ex.broker_type === 'forex') || !DB.user_exchanges.length ? (fx.length ? fx : DB.forex.map((x) => ({ ...x, uid: x.account_number }))) : DB.user_exchanges).slice(0, 26);
   const rows = links.map((x, i) => { const fee = i % 9 === 7 ? 0 : ri(100, 30000); const st = i % 11 === 5 ? 'not_found' : i % 9 === 4 ? 'duplicate_period' : fee ? 'will_update' : 'no_cashback'; return { row: i + 2, uid: x.uid, fee_profit: (fee / 100).toFixed(2), volume: fee * 120, status: st, user: st === 'not_found' ? null : userLite(U(x.user_id)), fee_change: (fee / 100).toFixed(2), wallet_amount_cents: st === 'will_update' ? Math.round(fee * 0.6) : 0, cashback_cents: st === 'will_update' ? Math.round(fee * 0.6) : 0, duplicate: st === 'duplicate_period' ? { current_total: '12.40', new_total: '18.20', found_in: 'Import #77' } : null }; });
   return ok({ summary: { total: rows.length, valid: rows.filter((r) => r.status !== 'not_found').length, will_update: rows.filter((r) => r.status === 'will_update').length, issues: rows.filter((r) => ['not_found', 'duplicate_period'].includes(r.status)).length, volume: sum(rows, 'volume'), cashback_cents: sum(rows, 'cashback_cents') }, rows });
 });
@@ -534,8 +548,8 @@ on('POST', '/api/admin/affiliate/import-code', () => ok({ email: 'root@demo.inva
 on('POST', '/api/admin/affiliate/import-excel', ({ b }) => (b.email_code !== DEMO_CODE ? fail(422, 'invalid_code', { email_code: ['Mã không đúng (demo: 246810)'] }) : (audit('affiliate.import', 'Import affiliate data', 'affiliate'), save(), ok({ imported: 19, duplicate: 2, skipped: 3, failed: 2, wallet_credited_cents: 84210, users_credited: 17, not_imported: [{ user: 'Demo Lê An', wallet_added: '0.00', existing: '2026-11-17 → 2026-11-23', found_on: 'Import #77' }, { user: 'Demo Trần Bình', wallet_added: '0.00', existing: '2026-11-17 → 2026-11-23', found_on: 'Import #77' }] }))));
 
 // exchanges catalogue
-on('GET', '/api/admin/exchanges', ({ q }) => { let rows = DB.exchanges; if (q.search) rows = rows.filter((e) => textHit(e, q.search, ['name'])); if (q.status) rows = rows.filter((e) => e.status === q.status); if (q.broker_type) rows = rows.filter((e) => e.broker_type === q.broker_type); if (q.broker_id) rows = rows.filter((e) => e.broker_id === +q.broker_id); return paginate(sortRows(rows, q, 'id'), q, 'exchanges'); });
-on('GET', '/api/admin/exchanges/filter', () => ok({ exchanges: DB.exchanges.map(exLite) }));
+on('GET', '/api/admin/exchanges', ({ q }) => { let rows = q.include_hidden ? DB.exchanges : DB.exchanges.filter((e) => e.supported); if (q.search) rows = rows.filter((e) => textHit(e, q.search, ['name'])); if (q.status) rows = rows.filter((e) => e.status === q.status); if (q.broker_type) rows = rows.filter((e) => e.broker_type === q.broker_type); if (q.broker_id) rows = rows.filter((e) => e.broker_id === +q.broker_id); return paginate(sortRows(rows, q, 'id'), q, 'exchanges'); });
+on('GET', '/api/admin/exchanges/filter', ({ q }) => ok({ exchanges: (q && q.include_hidden ? DB.exchanges : DB.exchanges.filter((e) => e.supported)).map(exLite) }));
 on('GET', '/api/admin/exchanges/{id}', ({ p }) => { const e = EX(p.id); return e ? ok(e) : fail(404, 'not_found'); });
 on('POST', '/api/admin/exchanges', ({ b }) => { if (!b.name) return fail(422, 'validation_failed', { name: ['The name field is required.'] }); const e = { ...b, id: Math.max(...DB.exchanges.map((x) => x.id)) + 1, created_at: new Date().toISOString() }; DB.exchanges.push(e); audit('exchange.create', `Thêm sàn ${e.name}`, 'exchange:' + e.id); save(); return ok(e, 'Exchange created successfully'); });
 on('PUT', '/api/admin/exchanges/{id}', ({ p, b }) => { const e = EX(p.id); Object.assign(e, b, { updated_at: new Date().toISOString() }); audit('exchange.update', `Sửa sàn ${e.name}`, 'exchange:' + e.id); save(); return ok(e, 'Exchange updated successfully'); });
@@ -606,9 +620,9 @@ on('GET', '/api/admin/marketing/suppressions', () => ok({ suppressions: DB.suppr
 on('POST', '/api/admin/marketing/suppressions', ({ b }) => { (b.emails || []).forEach((e) => DB.suppressions.unshift({ email: e, reason: b.reason, created_at: new Date().toISOString() })); save(); return ok(null, 'Added'); });
 on('DELETE', '/api/admin/marketing/suppressions', ({ b }) => { DB.suppressions = DB.suppressions.filter((s) => s.email !== b.email); save(); return ok(null, 'Removed'); });
 on('GET', '/api/admin/marketing/performance', () => ok({ campaigns: DB.mk_perf }));
-on('GET', '/api/admin/marketing/performance/campaign', ({ q }) => ok({ kind: q.kind, period: q.period, hourly: Array.from({ length: 48 }, (_, i) => ({ h: i, opens: Math.max(0, Math.round(60 * Math.exp(-i / 8) + ri(-3, 3))), clicks: Math.max(0, Math.round(12 * Math.exp(-i / 8) + ri(-1, 1))) })), links: [['https://trade.wavestore.id.vn/vi/app', 120], ['https://t.me/backcomtradervn', 64], ['https://trade.wavestore.id.vn/vi/broker/exness', 41]].map(([url, clicks]) => ({ url, clicks })), recipients: DB.users.slice(3, 23).map((u) => ({ email: u.email, name: u.name, source: 'app', status: pick(['delivered', 'opened', 'clicked', 'bounced']), sent_at: ago(2), opened_at: rnd() < 0.5 ? ago(1) : null, clicked_at: rnd() < 0.2 ? ago(1) : null })) }));
+on('GET', '/api/admin/marketing/performance/campaign', ({ q }) => ok({ kind: q.kind, period: q.period, hourly: Array.from({ length: 48 }, (_, i) => ({ h: i, opens: Math.max(0, Math.round(60 * Math.exp(-i / 8) + ri(-3, 3))), clicks: Math.max(0, Math.round(12 * Math.exp(-i / 8) + ri(-1, 1))) })), links: [['https://backcomtrader.vn/vi/app', 120], ['https://t.me/backcomtradervn', 64], ['https://backcomtrader.vn/vi/broker/exness', 41]].map(([url, clicks]) => ({ url, clicks })), recipients: DB.users.slice(3, 23).map((u) => ({ email: u.email, name: u.name, source: 'app', status: pick(['delivered', 'opened', 'clicked', 'bounced']), sent_at: ago(2), opened_at: rnd() < 0.5 ? ago(1) : null, clicked_at: rnd() < 0.2 ? ago(1) : null })) }));
 on('POST', '/api/admin/marketing/preview', () => ok({ sent: true }, 'Đã gửi mail test'));
-on('GET', '/api/admin/marketing/sources', () => ok({ sources: ['Exness', 'HFM', 'XM', 'Vantage'].map((s) => ({ source: s, contacts: ri(50, 900), synced_at: ago(ri(0, 5)) })) }));
+on('GET', '/api/admin/marketing/sources', () => ok({ sources: FOREX_ON.map((s) => ({ source: s, contacts: ri(50, 900), synced_at: ago(ri(0, 5)) })) }));
 
 // tickets
 const tkOut = (t) => ({ ...t, user: userLite(U(t.user_id)), wallet_review: t.wallet_review_id ? (DB.wallet_reviews.find((w) => w.id === t.wallet_review_id) || null) : null });
@@ -649,8 +663,8 @@ const INTEGRATIONS = [
   { key: 'telegram', name: 'Telegram Bot', desc: 'Báo lead, lệnh rút, ticket về nhóm Workspace.', configured: false, env: [{ name: 'TELEGRAM_BOT_TOKEN', set: false }, { name: 'TELEGRAM_CHAT_ID', set: false }], doc: ['telegram'], used_by: ['consult', 'payouts'] },
   { key: 'gdrive', name: 'Google Drive (video duyệt ví)', desc: 'Lưu video xác minh ví on-chain.', configured: false, env: [{ name: 'GDRIVE_CLIENT_ID', set: false }, { name: 'GDRIVE_CLIENT_SECRET', set: false }], doc: ['google drive'], used_by: ['/admin/wallet-reviews'] },
   { key: 'ga4', name: 'Google Analytics 4', desc: 'Khách đang xem web và báo cáo 7 ngày trên Dashboard.', configured: false, env: [{ name: 'GA4_PROPERTY_ID', set: false }, { name: 'GA_SERVICE_ACCOUNT_FILE', set: false }], doc: ['ga4'], used_by: ['/admin'] },
-  { key: 'binance', name: 'Binance Broker API', desc: 'Kiểm UID và số liệu hoàn phí hằng ngày.', configured: false, env: [{ name: 'BINANCE_API_KEY', set: false }, { name: 'BINANCE_API_SECRET', set: false }], doc: ['crypto'], used_by: ['crypto payouts'] },
-  { key: 'okx', name: 'OKX Affiliate API', desc: 'Số liệu hoa hồng OKX.', configured: false, env: [{ name: 'OKX_API_KEY', set: false }, { name: 'OKX_API_SECRET', set: false }, { name: 'OKX_PASSPHRASE', set: false }], doc: ['crypto'], used_by: ['crypto payouts'] },
+  ...(isSupportedVenue('binance') ? [{ key: 'binance', name: 'Binance Broker API', desc: 'Kiểm UID và số liệu hoàn phí hằng ngày.', configured: false, env: [{ name: 'BINANCE_API_KEY', set: false }, { name: 'BINANCE_API_SECRET', set: false }], doc: ['crypto'], used_by: ['crypto payouts'] }] : []),
+  ...(isSupportedVenue('okx') ? [{ key: 'okx', name: 'OKX Affiliate API', desc: 'Số liệu hoa hồng OKX.', configured: false, env: [{ name: 'OKX_API_KEY', set: false }, { name: 'OKX_API_SECRET', set: false }, { name: 'OKX_PASSPHRASE', set: false }], doc: ['crypto'], used_by: ['crypto payouts'] }] : []),
   { key: 'exness', name: 'Exness Partner API', desc: 'Đồng bộ tài khoản forex và Exness Turbo.', configured: false, env: [{ name: 'EXNESS_PARTNER_TOKEN', set: false }], doc: ['exness'], used_by: ['forex', 'exness-turbo'] },
   { key: 'wallet_reviewers', name: 'Người duyệt ví', desc: 'Danh sách email được mở trang Duyệt Ví.', configured: true, env: [{ name: 'WALLET_REVIEWERS', set: true }], doc: ['google drive', 'tóm tắt', 'summary'], used_by: ['/admin/wallet-reviews'] },
 ];

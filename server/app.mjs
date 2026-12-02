@@ -29,7 +29,8 @@ import { Codes } from './lib/codes.mjs';
 import { Storage } from './lib/storage.mjs';
 import { Notifier } from './lib/notify.mjs';
 import { Telegram, Turnstile } from './lib/telegram.mjs';
-import { seedExchanges } from './lib/seed.mjs';
+import { seedExchanges, hideUnsupported } from './lib/seed.mjs';
+import { createVenues } from './lib/supported.mjs';
 import { Money } from './services/money.mjs';
 import { Affiliate } from './services/affiliate.mjs';
 import { Rewards } from './services/rewards.mjs';
@@ -85,14 +86,17 @@ export function createApp({ config, mailTransport = null, now = Date.now, fetchI
     codes: new Codes({ db, key: keys.codes, now }),
     storage: new Storage({ db, dir: config.uploadDir, now }),
     turnstile: new Turnstile({ secret: config.turnstile?.secret, siteKey: config.turnstile?.siteKey, fetchImpl }),
-    integrations: createIntegrations({ env: config.env || {}, fetchImpl, now }),
+    venues: createVenues(config.supportedVenues),
+    integrations: null,
   };
+  app.integrations = createIntegrations({ env: config.env || {}, fetchImpl, now, venues: app.venues });
   app.csrfExempt = new Set();
   app.notifier = new Notifier({ db, mailer, telegram, now, log });
   app.money = new Money(app);
   app.affiliate = new Affiliate(app);
   app.rewards = new Rewards(app);
-  seedExchanges(db, { now });
+  seedExchanges(db, { now, venues: app.venues });
+  hideUnsupported(db, { now, venues: app.venues });
 
   const routes = new Map(); // exact path -> {METHOD: handler}
   const patterns = []; // [{path, re, keys, methods}] for paths with :params (and a trailing *rest)

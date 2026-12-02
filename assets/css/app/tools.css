@@ -1,5 +1,5 @@
 /* BackComTrader /app — programs kit (pk-*) + Tools (at-*), Documentation (dc-*) and Install App (in-*). OWNER: app builder 2.
-   Loaded by every builder-2 page after app.css. Geometry = app.backcom.io's Tailwind classes (read from the REA chunks);
+   Loaded by every builder-2 page after app.css. Geometry = the source app's Tailwind classes (read from the REA chunks);
    colour only through the shared --ap-* tokens of app.css, so ?skin=source and the light theme follow automatically. */
 
 /* ------------------------------------------------------------------ kit: type + layout */
@@ -193,13 +193,16 @@ html[data-theme=light] .pk-hero { background: linear-gradient(135deg, rgb(var(--
 @media (max-width: 639px) { .at-launch { flex-direction: column; align-items: flex-start; } }
 
 /* ------------------------------------------------------------------ Documentation (APP-43…46, APP-123) */
-.dc-wrap { max-width: 1100px; }
-.dc-hero { overflow: hidden; padding: 2rem; }
-@media (min-width: 1024px) { .dc-hero { padding: 2.25rem 2rem 2.25rem; } }
+.dc-wrap { max-width: 1200px; }
+.ap-page.dc:not(.dc-wrap) { max-width: 1100px; }
+.dc-hero { overflow: hidden; padding: 1.75rem 1.25rem; } /* source: px-5 py-7 sm:px-8 sm:py-9 */
+@media (min-width: 640px) { .dc-hero { padding: 2.25rem 2rem; } }
 .dc-hero-glow { position: absolute; left: 30%; top: -5rem; width: 26rem; height: 10rem; border-radius: 9999px; background: rgb(var(--ap-p-rgb) / .18); filter: blur(64px); pointer-events: none; }
 .dc-hero > :not(.dc-hero-glow) { position: relative; }
-.dc-hero-h { font-size: 1.875rem; line-height: 2.25rem; font-weight: 700; color: var(--ap-text); letter-spacing: -.02em; }
-.dc-hero-s { margin-top: .5rem !important; font-size: .9375rem; color: var(--ap-g400); }
+.dc-hero-h { font-size: 1.5rem; line-height: 2rem; font-weight: 700; color: var(--ap-text); letter-spacing: -.02em; }
+.dc-hero-s { margin-top: .375rem !important; max-width: 42rem; font-size: .875rem; line-height: 1.25rem; color: var(--ap-g400); } /* source: text-2xl lg:text-3xl / text-sm sm:text-[15px] */
+@media (min-width: 640px) { .dc-hero-s { font-size: .9375rem; line-height: 1.5rem; } }
+@media (min-width: 1024px) { .dc-hero-h { font-size: 1.875rem; line-height: 2.25rem; } }
 .dc-search { margin-top: 1.5rem; max-width: 36rem; height: 3rem; }
 .dc-results { position: relative; margin-top: .5rem; max-width: 36rem; border-radius: .75rem; border: 1px solid var(--ap-line); background: var(--ap-raised); padding: .5rem; box-shadow: 0 20px 40px -20px rgb(0 0 0 / .6); }
 .dc-res-h, .dc-res-none { padding: .375rem .5rem; font-size: .75rem; color: var(--ap-g500); }

@@ -28,7 +28,20 @@
 import { readFileSync, readdirSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { brandText } from '../../config/brand.mjs';
+import { brandText, PARTNER_GO, BRAND } from '../../config/brand.mjs';
+import { kindSupported } from '../../config/brokers.mjs';
+
+const CRYPTO_ON = kindSupported('crypto');
+const CRYPTO_STR = /\bcrypto|\bokx\b|bybit|binance|bitget|bingx|mexc|kucoin|gate\.io|bitunix|blofin|lbank|exchange uids?\b|uid sàn|\bhfm\b|hotforex|ic markets|ec ?markets|vt ?markets|ultima|tickmill|tmgm/i;
+
+// Inside the app every standalone "Backcom" names the company or its product (the app, its balance, its team, its link
+// and referral code), never the generic word for a rebate, so the app goes one step past the site-wide brandText
+// heuristic (docs/DECISIONS.md brand wording rule). Lower-case domains (backcom.io) and handles (@BackcomOfficialBot)
+// are not matched. APP_BRAND_KEEP lists keys that must keep the legacy word (the reserved-name rule quotes it).
+const APP_BRAND_KEEP = new Set(['name:reserved']);
+// NO backcom.io anywhere (docs/DECISIONS.md, owner 2026-12-02): the source copy's own host and demo addresses become ours.
+const noLegacy = (b) => b.replace(/demo@backcom\.io/gi, 'demo@example.com').replace(/\b(?:https?:\/\/)?app(?:-v2)?\.backcom\.io\b/gi, 'backcomtrader.vn/app').replace(/\b(?:https?:\/\/)?(?:www\.|go\.)?backcom\.io\b/gi, 'backcomtrader.vn');
+export const appBrand = (s, key) => { const b = brandText(s); return APP_BRAND_KEEP.has(key) || typeof b !== 'string' ? b : noLegacy(b.replace(/\bBackcom\b(?!Trader)/g, 'BackComTrader')); };
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
 const I18N_DIR = join(ROOT, 'docs', 'research', 'rea', 'app');
@@ -37,7 +50,15 @@ export const esc = (s = '') => String(s).replace(/&/g, '&amp;').replace(/</g, '&
 export const LANGS = ['en', 'vi'];
 export const both = (fn) => LANGS.map((l) => fn(l));
 export const appUrl = (lang, path = '') => (lang === 'vi' ? '/vi/app' : '/app') + (path === '/' ? '' : path);
-export const VERSION = '1';
+export const VERSION = '2';
+// Partner links + codes shown in the app (docs/DECISIONS.md "Exness partner codes", docs/PARTNER-CODES.md). Exness = the
+// owner's rebate link and code bc1000. XM and Vantage: pending owner, so the official site (src/config/brand.mjs PARTNER_GO)
+// and the current codes stay until the owner sends ours. The client reads them from #ap-boot (boot.partners).
+export const PARTNERS = Object.freeze({
+  exness: { name: 'Exness', href: PARTNER_GO.exness.href, code: BRAND.referralCode, pending: false },
+  xm: { name: 'XM', href: PARTNER_GO.xm.href, code: 'BCGLOBAL', pending: true },
+  vantage: { name: 'Vantage', href: PARTNER_GO.vantage.href, code: 'supervip', pending: true },
+});
 
 // ---------------------------------------------------------------------------------------------------------------------
 // i18n: the captured next-i18next stores (28 namespaces) + BackComTrader overrides/additions.
@@ -76,8 +97,8 @@ const EXTRA = {
     'app:time_ago_now': 'just now',
     'app:banner_ref_1': 'Refer friends',
     'app:banner_ref_2': 'Earn up to $100 per referral',
-    'app:banner_okx_1': 'OKX fee rebate',
-    'app:banner_okx_2': 'Get trading fees back on every trade',
+    'app:banner_turbo_1': 'Exness Turbo',
+    'app:banner_turbo_2': 'Up to 5% extra on trades held 5 minutes or less',
     'app:campaign_close': 'Close',
     'app:campaign_join': 'Join',
     'auth/register:title': 'Sign Up',
@@ -173,8 +194,8 @@ const EXTRA = {
     'app:time_ago_now': 'vừa xong',
     'app:banner_ref_1': 'Giới thiệu bạn bè',
     'app:banner_ref_2': 'Nhận tới $100 mỗi lượt giới thiệu',
-    'app:banner_okx_1': 'Hoàn phí OKX',
-    'app:banner_okx_2': 'Nhận lại phí giao dịch trên mọi lệnh',
+    'app:banner_turbo_1': 'Exness Turbo',
+    'app:banner_turbo_2': 'Thêm tới 5% cho lệnh giữ từ 5 phút trở xuống',
     'app:campaign_close': 'Đóng',
     'app:campaign_join': 'Tham gia',
     'auth/register:title': 'Đăng ký',
@@ -245,6 +266,109 @@ const EXTRA = {
   },
 };
 
+// App v2 (owner 2026-12-02): grouped sidebar, forex-broker scope (docs/DECISIONS.md "Supported brokers": Exness, XM,
+// Vantage only), bento dashboard, broker cards and next steps. Crypto-only strings of the source are no longer used.
+const V2 = {
+  en: {
+    'app:sec_overview': 'Overview', 'app:sec_rebates': 'Rebates', 'app:sec_rewards': 'Rewards', 'app:sec_learn': 'Learn & tools', 'app:sec_account': 'Account',
+    'app:nav_rebates': 'Broker Rebates', 'app:nav_tasks': 'Daily Tasks', 'app:nav_shop': 'Rewards Shop', 'app:nav_connect': 'Connect a broker',
+    'app:side_title': 'Your brokers', 'app:side_text': 'Rebates on Exness, XM and Vantage, tracked in one place.', 'app:side_cta': 'Connect a broker',
+    'app:menu_profile': 'Profile', 'app:menu_security': 'Security', 'app:menu_support': 'Support', 'app:menu_wallets': 'Withdrawal wallets',
+    'app:bn_home': 'Home', 'app:bn_rebates': 'Rebates', 'app:bn_connect': 'Connect', 'app:bn_history': 'History', 'app:bn_rewards': 'Rewards',
+    'app:hero_proof': 'Rebates on Exness · XM · Vantage', 'dashboard/tools:categories.sentiment': 'Sentiment', 'dashboard/support:create.subject_ph': 'e.g. My Exness rebate for last week is missing', 'dashboard/settings:nav.wallets_desc': 'Whitelisted USDT wallets', 'dashboard/transactions:wd.subtitle': 'Send your rebates in USDT to a whitelisted wallet you own', 'dashboard/transactions:v2.search': 'Search ID, broker, account, amount', 'dashboard/exchanges/connect:v2.search': 'Search brokers…', 'app:hero_partners': 'Supported brokers',
+    'app:hero_text': 'You pay the broker on every trade and get nothing back. With BackComTrader, every lot pays you back.',
+    'app:brk_title': 'Your brokers', 'app:brk_sub': 'Exness, XM and Vantage: status, rebates and quick actions', 'app:brk_connected': 'Connected', 'app:brk_pending': 'Pending review',
+    'app:brk_rejected': 'Rejected', 'app:brk_none': 'Not connected', 'app:brk_earned': 'Rebates earned', 'app:brk_lots': 'Lots traded', 'app:brk_accounts': '{{n}} account(s)',
+    'app:brk_view': 'View rebates', 'app:brk_connect': 'Connect', 'app:brk_open': 'Open account', 'app:brk_code': 'Partner code', 'app:brk_turbo': 'Exness Turbo',
+    'app:brk_copy': 'Copy partner code', 'app:brk_copied': 'Partner code copied', 'app:brk_pending_owner': 'Official site (partner link coming soon)',
+    'app:ns_title': 'Next steps', 'app:ns_sub': 'Finish these to get the most out of your rebates', 'app:ns_done': 'All set: you are earning rebates on every trade.',
+    'app:ns_verify': 'Verify your email', 'app:ns_verify_d': 'Needed for withdrawals and security alerts.',
+    'app:ns_connect': 'Connect your first broker', 'app:ns_connect_d': 'Exness, XM or Vantage: rebates start with your next trade.',
+    'app:ns_more': 'Connect another broker', 'app:ns_more_d': '{{n}} of 3 supported brokers connected.',
+    'app:ns_telegram': 'Link Telegram', 'app:ns_telegram_d': 'One-tap login and instant rebate alerts.',
+    'app:ns_wallet': 'Add a USDT payout wallet', 'app:ns_wallet_d': 'TRC20 or BEP20 address for withdrawals.',
+    'app:ns_2fa': 'Turn on two-factor authentication', 'app:ns_2fa_d': 'Protect your balance with an authenticator app.',
+    'app:ns_refer': 'Invite a friend', 'app:ns_refer_d': 'Earn USDT on your friends’ trading volume.',
+    'app:kpi_lots': 'Lots Traded', 'app:kpi_lots_hint': 'Across Exness, XM and Vantage', 'app:kpi_accounts_hint': '{{n}} of 3 brokers connected',
+    'app:qa_connect': 'Connect broker', 'app:qa_turbo': 'Exness Turbo',
+    'app:acc_title': 'Accounts', 'app:fy_title': 'For you', 'app:retry': 'Try again', 'app:load_error': 'We could not load this section.',
+    'app:empty_activity_d': 'Rebates, rewards and withdrawals will appear here.', 'app:chart_legend': 'By broker',
+    'app:balance_sub': 'Available to withdraw', 'app:support_title': 'Need help?', 'app:support_text': 'Telegram, Zalo or email: we answer every day.',
+    'app:ex_change_title': 'Already have an Exness account? Change your partner', 'app:ex_change_1': 'Open Exness live chat (Personal Area → Support) and ask to "Change partner".',
+    'app:ex_change_2': 'When the form asks for the partner link, paste {{link}} (partner code {{code}}).', 'app:ex_change_3': 'Wait for the confirmation email from Exness, then connect the account here with the same email.',
+    'app:ex_change_alt': 'Or open a new Exness account through the link above.',
+    'app:pending_owner_note': 'Our {{exchange}} partner link is coming soon. Until then the button opens the official {{exchange}} website; contact support to link an account.',
+    'app:wd_usdt_hint': 'Withdrawals are paid in USDT to a wallet you own and have verified (TRC20 or BEP20).',
+    'app:wallet_note': 'Add a USDT wallet you own (TRON TRC20 or BSC BEP20). After adding it, record a short video to verify it: you can withdraw to it once it is approved.',
+    'dashboard:home.chart.subtitle': 'Rebates from Exness, XM and Vantage, by month',
+    'dashboard:home.chart.empty_hint': 'Connect Exness, XM or Vantage and trade to start earning rebates.',
+    'dashboard:home.accounts.view_forex': 'All broker rebates',
+    'dashboard/referral:v2.subtitle': 'Invite friends. Every 1M USD they trade on Exness, XM or Vantage pays you {{rate}} USDT, up to {{max}} USDT per friend.',
+    'dashboard/referral:v2.step1_d': 'Send it to friends who trade forex.',
+    'dashboard/referral:v2.step2_d': 'They register with your code and connect Exness, XM or Vantage.',
+    'dashboard/referral:v2.step3_d': 'Each full 1M USD they trade = {{rate}} USDT for you, up to {{max}} USDT per friend.',
+    'dashboard/referral:v2.eligible': 'Eligible brokers', 'dashboard/referral:v2.kpi_volume_hint': 'On Exness, XM and Vantage',
+    'dashboard/referral:v2.below_min': 'Rewards start at {{min}} USD volume', 'dashboard/referral:v2.claim_none': 'No new rewards yet. Rewards unlock at each full 1M USD of volume.',
+    'dashboard/referral:v2.empty_desc': 'Share your code. Rewards start once they reach {{min}} USD of volume.',
+    'dashboard/referral:faq.a1': 'Share your referral code with friends. When they sign up and trade on Exness, XM or Vantage, you earn rewards based on their trading volume.',
+    'dashboard/referral:faq.a3': 'Eligible brokers: Exness, XM and Vantage.', 'dashboard/referral:faq.q3': 'Which brokers are eligible?',
+    'dashboard/referral:rule_3': 'Earn 10 USDT for every 1M USD trading volume on Exness, XM or Vantage', 'dashboard/referral:rule_5': 'Eligible brokers: Exness, XM, Vantage',
+    'dashboard/tasks:v2.cta_connect': 'Connect broker', 'dashboard/tasks:v2.r_first': 'Needs an approved broker account with trading volume.',
+    'dashboard/tasks:v2.r_need_ex': 'Needs {{need}} approved brokers with volume. You have {{have}}.', 'dashboard/tasks:v2.vol_not_connected': 'No approved account on this broker yet.',
+  },
+  vi: {
+    'app:sec_overview': 'Tổng quan', 'app:sec_rebates': 'Hoàn phí', 'app:sec_rewards': 'Phần thưởng', 'app:sec_learn': 'Học & công cụ', 'app:sec_account': 'Tài khoản',
+    'app:nav_rebates': 'Hoàn Phí Sàn', 'app:nav_tasks': 'Nhiệm Vụ', 'app:nav_shop': 'Đổi Thưởng', 'app:nav_connect': 'Kết nối sàn',
+    'app:side_title': 'Sàn của bạn', 'app:side_text': 'Hoàn phí Exness, XM và Vantage, theo dõi tại một nơi.', 'app:side_cta': 'Kết nối sàn',
+    'app:menu_profile': 'Hồ sơ', 'app:menu_security': 'Bảo mật', 'app:menu_support': 'Hỗ trợ', 'app:menu_wallets': 'Ví rút tiền',
+    'app:bn_home': 'Trang chủ', 'app:bn_rebates': 'Hoàn phí', 'app:bn_connect': 'Kết nối', 'app:bn_history': 'Lịch sử', 'app:bn_rewards': 'Thưởng',
+    'app:hero_proof': 'Hoàn phí Exness · XM · Vantage', 'dashboard/tools:categories.sentiment': 'Tâm lý thị trường', 'dashboard/support:create.subject_ph': 'Ví dụ: Thiếu hoàn phí Exness tuần trước', 'dashboard/settings:nav.wallets_desc': 'Ví USDT đã whitelist', 'dashboard/transactions:wd.subtitle': 'Chuyển hoàn phí bằng USDT về ví whitelist của chính bạn', 'dashboard/transactions:v2.search': 'Tìm mã, sàn, tài khoản, số tiền', 'dashboard/exchanges/connect:v2.search': 'Tìm sàn…', 'app:hero_partners': 'Sàn được hỗ trợ',
+    'app:hero_text': 'Mỗi lệnh bạn đều trả phí cho sàn mà chẳng nhận lại gì. Với BackComTrader, mỗi lot đều được hoàn.',
+    'app:brk_title': 'Sàn của bạn', 'app:brk_sub': 'Exness, XM và Vantage: trạng thái, hoàn phí và thao tác nhanh', 'app:brk_connected': 'Đã kết nối', 'app:brk_pending': 'Đang duyệt',
+    'app:brk_rejected': 'Bị từ chối', 'app:brk_none': 'Chưa kết nối', 'app:brk_earned': 'Đã hoàn', 'app:brk_lots': 'Số lot', 'app:brk_accounts': '{{n}} tài khoản',
+    'app:brk_view': 'Xem hoàn phí', 'app:brk_connect': 'Kết nối', 'app:brk_open': 'Mở tài khoản', 'app:brk_code': 'Mã đối tác', 'app:brk_turbo': 'Exness Turbo',
+    'app:brk_copy': 'Sao chép mã đối tác', 'app:brk_copied': 'Đã sao chép mã đối tác', 'app:brk_pending_owner': 'Trang chính thức (link đối tác sắp có)',
+    'app:ns_title': 'Bước tiếp theo', 'app:ns_sub': 'Hoàn tất để nhận hoàn phí tốt nhất', 'app:ns_done': 'Đã xong: bạn đang nhận hoàn phí trên mọi lệnh.',
+    'app:ns_verify': 'Xác minh email', 'app:ns_verify_d': 'Cần để rút tiền và nhận cảnh báo bảo mật.',
+    'app:ns_connect': 'Kết nối sàn đầu tiên', 'app:ns_connect_d': 'Exness, XM hoặc Vantage: hoàn phí bắt đầu từ lệnh tiếp theo.',
+    'app:ns_more': 'Kết nối thêm sàn', 'app:ns_more_d': 'Đã kết nối {{n}}/3 sàn được hỗ trợ.',
+    'app:ns_telegram': 'Liên kết Telegram', 'app:ns_telegram_d': 'Đăng nhập một chạm và nhận thông báo hoàn phí ngay.',
+    'app:ns_wallet': 'Thêm ví nhận USDT', 'app:ns_wallet_d': 'Địa chỉ TRC20 hoặc BEP20 để rút tiền.',
+    'app:ns_2fa': 'Bật xác thực hai lớp', 'app:ns_2fa_d': 'Bảo vệ số dư bằng ứng dụng xác thực.',
+    'app:ns_refer': 'Mời bạn bè', 'app:ns_refer_d': 'Nhận USDT theo khối lượng giao dịch của bạn bè.',
+    'app:kpi_lots': 'Số Lot Đã Giao Dịch', 'app:kpi_lots_hint': 'Tổng Exness, XM và Vantage', 'app:kpi_accounts_hint': 'Đã kết nối {{n}}/3 sàn',
+    'app:qa_connect': 'Kết nối sàn', 'app:qa_turbo': 'Exness Turbo',
+    'app:acc_title': 'Tài khoản', 'app:fy_title': 'Dành cho bạn', 'app:retry': 'Thử lại', 'app:load_error': 'Không tải được mục này.',
+    'app:empty_activity_d': 'Hoàn phí, phần thưởng và lệnh rút sẽ hiện ở đây.', 'app:chart_legend': 'Theo sàn',
+    'app:balance_sub': 'Có thể rút', 'app:support_title': 'Cần hỗ trợ?', 'app:support_text': 'Telegram, Zalo hoặc email: chúng tôi trả lời mỗi ngày.',
+    'app:ex_change_title': 'Đã có tài khoản Exness? Đổi đối tác', 'app:ex_change_1': 'Mở live chat Exness (Khu vực cá nhân → Hỗ trợ) và yêu cầu "Đổi đối tác".',
+    'app:ex_change_2': 'Khi biểu mẫu hỏi link đối tác, dán {{link}} (mã đối tác {{code}}).', 'app:ex_change_3': 'Chờ Exness xác nhận qua email, rồi quay lại đây kết nối tài khoản bằng chính email đó.',
+    'app:ex_change_alt': 'Hoặc mở tài khoản Exness mới qua link ở trên.',
+    'app:pending_owner_note': 'Link đối tác {{exchange}} của chúng tôi sắp có. Trong lúc chờ, nút sẽ mở trang chính thức của {{exchange}}; liên hệ hỗ trợ để liên kết tài khoản.',
+    'app:wd_usdt_hint': 'Rút tiền bằng USDT về ví của chính bạn đã được xác minh (TRC20 hoặc BEP20).',
+    'app:wallet_note': 'Thêm ví USDT của chính bạn (TRON TRC20 hoặc BSC BEP20). Sau khi thêm, quay một video ngắn để xác minh: bạn rút được về ví này khi ví được duyệt.',
+    'dashboard:home.chart.subtitle': 'Hoàn phí từ Exness, XM và Vantage theo tháng',
+    'dashboard:home.chart.empty_hint': 'Kết nối Exness, XM hoặc Vantage và giao dịch để bắt đầu nhận hoàn phí.',
+    'dashboard:home.accounts.view_forex': 'Xem hoàn phí sàn',
+    'dashboard/referral:v2.subtitle': 'Mời bạn bè. Cứ mỗi 1M USD bạn bè giao dịch trên Exness, XM hoặc Vantage, bạn nhận {{rate}} USDT, tối đa {{max}} USDT mỗi người.',
+    'dashboard/referral:v2.step1_d': 'Gửi cho bạn bè đang giao dịch forex.',
+    'dashboard/referral:v2.step2_d': 'Bạn bè đăng ký bằng mã của bạn và kết nối Exness, XM hoặc Vantage.',
+    'dashboard/referral:v2.step3_d': 'Mỗi 1M USD bạn bè giao dịch = {{rate}} USDT cho bạn, tối đa {{max}} USDT mỗi người.',
+    'dashboard/referral:v2.eligible': 'Sàn áp dụng', 'dashboard/referral:v2.kpi_volume_hint': 'Trên Exness, XM và Vantage',
+    'dashboard/referral:v2.below_min': 'Thưởng bắt đầu từ {{min}} USD khối lượng', 'dashboard/referral:v2.claim_none': 'Chưa có thưởng mới. Thưởng mở theo mỗi 1M USD khối lượng.',
+    'dashboard/referral:v2.empty_desc': 'Chia sẻ mã của bạn. Thưởng bắt đầu khi bạn bè đạt {{min}} USD khối lượng.',
+    'dashboard/referral:faq.a1': 'Chia sẻ mã giới thiệu với bạn bè. Khi họ đăng ký và giao dịch trên Exness, XM hoặc Vantage, bạn nhận thưởng theo khối lượng giao dịch của họ.',
+    'dashboard/referral:faq.a3': 'Sàn áp dụng: Exness, XM và Vantage.', 'dashboard/referral:faq.q3': 'Sàn nào được áp dụng?',
+    'dashboard/referral:rule_3': 'Nhận 10 USDT cho mỗi 1M USD khối lượng trên Exness, XM hoặc Vantage', 'dashboard/referral:rule_5': 'Sàn áp dụng: Exness, XM, Vantage',
+    'dashboard/tasks:v2.cta_connect': 'Kết nối sàn', 'dashboard/tasks:v2.r_first': 'Cần một tài khoản sàn đã duyệt có khối lượng giao dịch.',
+    'dashboard/tasks:v2.r_need_ex': 'Cần {{need}} sàn đã duyệt có khối lượng. Bạn đang có {{have}}.', 'dashboard/tasks:v2.vol_not_connected': 'Chưa có tài khoản được duyệt trên sàn này.',
+  },
+};
+for (const l of LANGS) Object.assign(EXTRA[l], V2[l]);
+// Withdrawal-wallet strings the captured store lacks (the page showed raw keys): owner-neutral copy, USDT wallets only.
+const WL = {"en":{"title":"Withdrawal Wallets","description":"USDT wallets you own that withdrawals can be sent to.","addresses.title":"Your wallets","addresses.no_addresses":"No wallets yet. Add a USDT wallet below.","addresses.unknown":"Unknown network","addresses.unnamed_address":"Unnamed wallet","add_addresses.title":"Add a wallet","add_addresses.network":"Network","add_addresses.address":"Wallet address","add_addresses.address_placeholder":"Paste your USDT address","add_addresses.label":"Label","add_addresses.address_required":"Please enter a wallet address","add_addresses.label_max":"Label must be 100 characters or fewer","errors.delete_failed":"Could not remove the wallet. Please try again.","errors.email_not_verified":"Verify your email before adding a wallet.","errors.failed_to_send_otp":"Could not send the code. Please try again.","errors.otp_invalid":"Enter the 6-digit code from your email.","errors.verify_failed":"Verification failed. Please try again.","otp_sent":"We sent a 6-digit code to your email.","success":"Wallet added."},"vi":{"title":"Ví Rút Tiền","description":"Các ví USDT của chính bạn mà tiền rút có thể chuyển tới.","addresses.title":"Ví của bạn","addresses.no_addresses":"Chưa có ví nào. Thêm ví USDT ở bên dưới.","addresses.unknown":"Mạng không xác định","addresses.unnamed_address":"Ví chưa đặt tên","add_addresses.title":"Thêm ví","add_addresses.network":"Mạng","add_addresses.address":"Địa chỉ ví","add_addresses.address_placeholder":"Dán địa chỉ USDT của bạn","add_addresses.label":"Nhãn","add_addresses.address_required":"Vui lòng nhập địa chỉ ví","add_addresses.label_max":"Nhãn tối đa 100 ký tự","errors.delete_failed":"Không xoá được ví. Vui lòng thử lại.","errors.email_not_verified":"Hãy xác minh email trước khi thêm ví.","errors.failed_to_send_otp":"Không gửi được mã. Vui lòng thử lại.","errors.otp_invalid":"Nhập mã 6 số trong email của bạn.","errors.verify_failed":"Xác minh thất bại. Vui lòng thử lại.","otp_sent":"Chúng tôi đã gửi mã 6 số tới email của bạn.","success":"Đã thêm ví."}};
+for (const l of LANGS) for (const [k, v] of Object.entries(WL[l])) EXTRA[l]['dashboard/settings:whitelist.' + k] = v;
+
 function lookup(lang, key) {
   if (EXTRA[lang] && key in EXTRA[lang]) return EXTRA[lang][key];
   const i = key.indexOf(':');
@@ -262,7 +386,7 @@ export function T(lang) {
     let s = lookup(lang, key);
     if (s === undefined) s = lookup('en', key);
     if (s === undefined) return key;
-    return brandText(interp(s, vars));
+    return appBrand(interp(s, vars), key);
   };
 }
 
@@ -273,7 +397,7 @@ export function dict(lang, namespaces = []) {
     for (const [k, v] of Object.entries(o || {})) {
       const key = prefix + k;
       if (v && typeof v === 'object') flat(key + '.', v);
-      else if (typeof v === 'string') out[key] = brandText(v);
+      else if (typeof v === 'string') out[key] = appBrand(v, key);
     }
   };
   for (const ns of namespaces) {
@@ -283,9 +407,12 @@ export function dict(lang, namespaces = []) {
   for (const src of [EXTRA.en, EXTRA[lang]]) {
     for (const [k, v] of Object.entries(src)) {
       const ns = k.slice(0, k.indexOf(':'));
-      if (ns === 'app' || ns === 'name' || namespaces.includes(ns)) out[k] = brandText(v);
+      if (ns === 'app' || ns === 'name' || namespaces.includes(ns)) out[k] = appBrand(v, k);
     }
   }
+  // Supported brokers (docs/DECISIONS.md): while no crypto venue is supported, crypto-only source strings are not shipped
+  // in the page dictionary (no screen uses them; the app's own "app:" strings, e.g. the Binance market-data label, stay).
+  if (!CRYPTO_ON) for (const k of Object.keys(out)) if (!k.startsWith('app:') && CRYPTO_STR.test(out[k])) delete out[k];
   return out;
 }
 
@@ -357,70 +484,90 @@ export function icon(name, cls = '', attrs = '') {
 }
 
 // ---------------------------------------------------------------------------------------------------------------------
-// Navigation (APP-53, APP-54, APP-56). Paths are app paths (no /app prefix).
+// Navigation v2 (APP-53, APP-54, APP-56; app v2 redesign 2026-12-02). Paths are app paths (no /app prefix).
+// Grouped sidebar: Overview · Rebates · Rewards · Learn & tools · Account, then Resources. Only forex-broker features
+// (docs/DECISIONS.md "Supported brokers": Exness, XM, Vantage); the crypto list and exchange-connect entries are gone.
 // ---------------------------------------------------------------------------------------------------------------------
-export const NAV = [
-  { key: 'dashboard', label: 'dashboard/navigation:dashboard', href: '/dashboard', icon: 'home' },
-  { key: 'rebates', label: 'dashboard/navigation:exchanges', icon: 'rebate', sub: [
-    { label: 'dashboard/navigation:crypto_list', href: '/rebates/crypto', icon: 'bitcoin' },
-    { label: 'dashboard/navigation:forex_exchanges', href: '/rebates/forex', icon: 'chartLine' },
-    { label: 'dashboard/navigation:transactions', href: '/rebates/transactions', icon: 'arrows' },
-    { label: 'dashboard/navigation:withdraw', href: '/rebates/withdraw', icon: 'download' },
+export const NAV_GROUPS = [
+  { key: 'overview', label: 'app:sec_overview', items: [
+    { key: 'dashboard', label: 'dashboard/navigation:dashboard', href: '/dashboard', icon: 'home' },
   ] },
-  { key: 'turbo', label: 'dashboard/navigation:exness_turbo', href: '/exness-turbo', icon: 'bolt', highlight: 'exness', badge: { text: 'dashboard/navigation:badge_new', cls: 'lg-exness-badge' } },
-  { key: 'rewards', label: 'dashboard/navigation:reward_hub', icon: 'gift', badge: { icon: 'flame', cls: 'ap-flame' }, sub: [
-    { label: 'dashboard/navigation:tasks', href: '/rewards/tasks', icon: 'list' },
-    { label: 'dashboard/navigation:rewards', href: '/rewards/shop', icon: 'gift' },
+  { key: 'rebates', label: 'app:sec_rebates', items: [
+    { key: 'rebates', label: 'app:nav_rebates', href: '/rebates/forex', icon: 'rebate', match: ['/rebates/forex', '/rebates/connect'] },
+    { key: 'transactions', label: 'dashboard/navigation:transactions', href: '/rebates/transactions', icon: 'arrows' },
+    { key: 'withdraw', label: 'dashboard/navigation:withdraw', href: '/rebates/withdraw', icon: 'wallet' },
+    { key: 'turbo', label: 'dashboard/navigation:exness_turbo', href: '/exness-turbo', icon: 'bolt', highlight: 'exness', badge: { text: 'dashboard/navigation:badge_new', cls: 'lg-exness-badge' } },
   ] },
-  { key: 'referral', label: 'dashboard/navigation:referral', href: '/referral', icon: 'users' },
-  { key: 'academy', label: 'dashboard/navigation:academy', href: '/academy', icon: 'academy' },
-  { key: 'tools', label: 'dashboard/navigation:tools', href: '/tools', icon: 'tools' },
-  { key: 'support', label: 'dashboard/navigation:support', href: '/support', icon: 'support' },
-  { key: 'settings', label: 'dashboard/navigation:settings', href: '/settings', icon: 'settings' },
+  { key: 'rewards', label: 'app:sec_rewards', items: [
+    { key: 'tasks', label: 'app:nav_tasks', href: '/rewards/tasks', icon: 'gift', flame: true },
+    { key: 'shop', label: 'app:nav_shop', href: '/rewards/shop', icon: 'ticket' },
+    { key: 'referral', label: 'dashboard/navigation:referral', href: '/referral', icon: 'users' },
+  ] },
+  { key: 'learn', label: 'app:sec_learn', items: [
+    { key: 'academy', label: 'dashboard/navigation:academy', href: '/academy', icon: 'academy', prefix: true },
+    { key: 'tools', label: 'dashboard/navigation:tools', href: '/tools', icon: 'tools', prefix: true },
+  ] },
+  { key: 'account', label: 'app:sec_account', items: [
+    { key: 'support', label: 'dashboard/navigation:support', href: '/support', icon: 'support', prefix: true },
+    { key: 'settings', label: 'dashboard/navigation:settings', href: '/settings', icon: 'settings', prefix: true },
+  ] },
 ];
+export const NAV = NAV_GROUPS.flatMap((g) => g.items);
 export const RESOURCES = [
   { key: 'blog', label: 'dashboard/navigation:menu.blog', href: (lang) => `/${lang}/blog`, icon: 'blog', external: true },
   { key: 'docs', label: 'dashboard/navigation:menu.documentation', href: '/docs', icon: 'book' },
   { key: 'install', label: 'dashboard/navigation:install.menu', href: '/install', icon: 'download' },
 ];
+// Mobile bottom navigation: Home · Rebates · [Connect] · History · Rewards (the centre item is the raised gold action).
 export const BOTTOM = [
-  { label: 'dashboard/navigation:exchanges', href: '/rebates/crypto', icon: 'rebate' },
-  { label: 'dashboard/navigation:transactions', href: '/rebates/transactions', icon: 'arrows' },
-  { label: 'dashboard/navigation:dashboard', href: '/dashboard', icon: 'logo' },
-  { label: 'dashboard/navigation:reward_hub', href: '/rewards/tasks', icon: 'gift', badge: true },
-  { label: 'dashboard/navigation:settings', href: '/settings', icon: 'settings' },
+  { label: 'app:bn_home', href: '/dashboard', icon: 'home' },
+  { label: 'app:bn_rebates', href: '/rebates/forex', icon: 'rebate', match: ['/rebates/forex'] },
+  { label: 'app:bn_connect', href: '/rebates/connect?type=forex', icon: 'plus', fab: true, match: ['/rebates/connect'] },
+  { label: 'app:bn_history', href: '/rebates/transactions', icon: 'history' },
+  { label: 'app:bn_rewards', href: '/rewards/tasks', icon: 'gift', match: ['/rewards/tasks', '/rewards/shop'], badge: true },
 ];
-// Active rule eH(href) (APP-53): exact match, or prefix match for settings/docs/tools only.
-const PREFIX_ACTIVE = new Set(['/settings', '/docs', '/tools']);
-export const isActive = (path, href) => path === href || (PREFIX_ACTIVE.has(href) && path.startsWith(href + '/'));
+// Active rule: exact match, the item's own match list (detail pages, connect flow), or a prefix for sections with sub-pages.
+const PREFIX_ACTIVE = new Set(['/settings', '/docs', '/tools', '/academy', '/support']);
+export const isActive = (path, href, match) => {
+  const p = String(href).split('?')[0];
+  if (path === p) return true;
+  if (match && match.some((m) => path === m || path.startsWith(m + '/'))) return true;
+  return PREFIX_ACTIVE.has(p) && path.startsWith(p + '/');
+};
 
 const LOGO_DARK = '/assets/img/brand/logo-horizontal-on-dark.svg';
 const LOGO_LIGHT = '/assets/img/brand/logo-horizontal-on-light.svg';
 const LOGO_MARK = '/assets/img/brand/logo-mark.svg';
 const FLAG = (code) => `/assets/img/brand/lang/${code === 'vi' ? 'vi' : 'en'}.svg`;
 const LANG_NAMES = { en: 'English', vi: 'Tiếng Việt' };
+const BROKER_LOGOS = [['exness', 'Exness'], ['xm', 'XM'], ['vantage', 'Vantage']];
+
+function navItem(lang, path, t, it, kind) {
+  const on = isActive(path, it.href, it.match);
+  const ex = it.highlight === 'exness';
+  const base = kind === 'drawer' ? 'lg-item ap-ditem' : 'lg-item ap-nav-item';
+  const cls = ex ? `lg-item-exness${on ? ' is-on' : ''}` : on ? 'lg-item-active' : '';
+  const badge = it.badge && !it.badge.icon ? `<span class="ap-nav-badge ${it.badge.cls}">${esc(t(it.badge.text))}</span>` : '';
+  const flame = it.flame ? `<span class="ap-nav-badge is-icon ap-flame" aria-hidden="true">${icon('flame')}</span>` : '';
+  const ic = kind === 'drawer' ? `<span class="ap-dsq${on ? ' is-on' : ''}${ex ? ' lg-exness-chip' : ''}">${icon(it.icon)}</span>` : icon(it.icon, 'ap-nav-ic');
+  return `<li><a href="${appUrl(lang, it.href)}" class="${base} ${cls}"${on ? ' aria-current="page"' : ''}${kind === 'drawer' ? '' : ` title="${esc(t(it.label))}"`}>${ic}<span class="ap-nav-label${ex ? ' lg-exness-text' : ''}">${esc(t(it.label))}</span>${flame}${badge}</a></li>`;
+}
+
+function sideCard(lang, t) {
+  return `<a href="${appUrl(lang, '/rebates/connect?type=forex')}" class="ap-side-card"><span class="ap-side-logos" aria-hidden="true">${BROKER_LOGOS.map(([s]) => `<img src="/assets/img/brand/brokers/${s}.webp" alt="" width="26" height="26" loading="lazy" decoding="async">`).join('')}</span><span class="ap-side-t">${esc(t('app:side_title'))}</span><span class="ap-side-d">${esc(t('app:side_text'))}</span><span class="ap-side-cta">${esc(t('app:side_cta'))}${icon('arrowRight')}</span></a>`;
+}
 
 function sidebar(lang, path, t) {
-  const items = NAV.map((it) => {
-    if (it.sub) {
-      const on = it.sub.some((s) => s.href === path);
-      const badge = it.badge ? (it.badge.icon ? `<span class="ap-nav-badge is-icon ${it.badge.cls}">${icon(it.badge.icon)}</span>` : '') : '';
-      return `<li class="ap-nav-group${on ? ' is-open' : ''}" data-group="${it.key}"><button type="button" class="lg-item ap-nav-item${on ? ' is-current' : ''}" aria-expanded="${on}" data-group-toggle="${it.key}" title="${esc(t(it.label))}">${icon(it.icon, 'ap-nav-ic')}<span class="ap-nav-label">${esc(t(it.label))}</span>${badge}${icon('chevronDown', 'ap-nav-chev')}</button>`
-        + `<ul class="ap-nav-sub"${on ? '' : ' hidden'}>${it.sub.map((s) => `<li><a href="${appUrl(lang, s.href)}" class="lg-item lg-sub ap-nav-subitem${s.href === path ? ' lg-item-active' : ''}"${s.href === path ? ' aria-current="page"' : ''}>${icon(s.icon, 'ap-nav-ic-sm')}<span class="ap-nav-label">${esc(t(s.label))}</span></a></li>`).join('')}</ul></li>`;
-    }
-    const on = isActive(path, it.href);
-    const cls = it.highlight === 'exness' ? `lg-item-exness${on ? ' is-on' : ''}` : on ? 'lg-item-active' : '';
-    const badge = it.badge && !it.badge.icon ? `<span class="ap-nav-badge ${it.badge.cls}">${esc(t(it.badge.text))}</span>` : '';
-    return `<li><a href="${appUrl(lang, it.href)}" class="lg-item ap-nav-item ${cls}"${on ? ' aria-current="page"' : ''} title="${esc(t(it.label))}">${icon(it.icon, 'ap-nav-ic')}<span class="ap-nav-label${it.highlight === 'exness' ? ' lg-exness-text' : ''}">${esc(t(it.label))}</span>${badge}</a></li>`;
-  }).join('');
+  const groups = NAV_GROUPS.map((g) => `<p class="ap-nav-sec" id="ap-sec-${g.key}"><span>${esc(t(g.label))}</span></p><ul role="list" class="ap-nav-list" aria-labelledby="ap-sec-${g.key}">${g.items.map((it) => navItem(lang, path, t, it, 'side')).join('')}</ul>`).join('');
   const res = RESOURCES.map((r) => {
     if (r.external) return `<a href="${r.href(lang)}" target="_blank" rel="noopener" class="lg-item ap-nav-item" title="${esc(t(r.label))}">${icon(r.icon, 'ap-nav-ic')}<span class="ap-nav-label">${esc(t(r.label))}</span>${icon('external', 'ap-nav-ext')}</a>`;
     const on = isActive(path, r.href) || path.startsWith(r.href + '/');
     return `<a href="${appUrl(lang, r.href)}" class="lg-item ap-nav-item${on ? ' lg-item-active' : ''}"${on ? ' aria-current="page"' : ''} title="${esc(t(r.label))}">${icon(r.icon, 'ap-nav-ic')}<span class="ap-nav-label">${esc(t(r.label))}</span></a>`;
   }).join('');
-  return `<aside class="ap-aside" aria-label="${esc(t('app:menu'))}"><div class="lg-glass keep-dark ap-aside-in">
-<div class="ap-brand"><a href="${appUrl(lang, '/dashboard')}" class="ap-brand-link" aria-label="BackComTrader"><img class="ap-logo-full" src="${LOGO_DARK}" alt="BackComTrader" width="130" height="20"><img class="ap-logo-mark" src="${LOGO_MARK}" alt="BackComTrader" width="28" height="28"></a></div>
-<nav class="ap-nav"><ul role="list" class="ap-nav-list">${items}</ul>
+  return `<aside class="ap-aside" aria-label="${esc(t('app:menu'))}"><div class="keep-dark ap-aside-in">
+<div class="ap-brand"><a href="${appUrl(lang, '/dashboard')}" class="ap-brand-link" aria-label="BackComTrader"><img class="ap-logo-full" src="${LOGO_DARK}" alt="BackComTrader" width="138" height="21"><img class="ap-logo-mark" src="${LOGO_MARK}" alt="BackComTrader" width="28" height="28"></a></div>
+<nav class="ap-nav" aria-label="${esc(t('app:menu'))}">${groups}
+${sideCard(lang, t)}
 <div class="ap-res"><div class="ap-res-title"><span>${esc(t('dashboard/navigation:menu.resources'))}</span></div>${res}
 <div class="ap-ver" title="${esc(t('app:version_title'))}"><span class="ap-ver-full">App V2</span><span class="ap-ver-short">V2</span></div>
 <button type="button" class="lg-item ap-nav-item ap-collapse" data-collapse aria-pressed="false">${icon('chevronLeft', 'ap-nav-ic ap-collapse-l')}${icon('chevronRight', 'ap-nav-ic ap-collapse-r')}<span class="ap-nav-label">${esc(t('dashboard/navigation:menu.collapse'))}</span></button></div></nav></div></aside>`;
@@ -442,60 +589,49 @@ function ticker(t) {
 function avatar(cls) { return `<span class="ap-avatar ${cls}" data-u-avatar><span data-u-initial>U</span></span>`; }
 
 function header(lang, t) {
-  return `<header class="lg-glass ap-header"><div class="ap-header-in">${ticker(t)}
+  const mi = (href, ic, label, extra = '') => `<a role="menuitem" href="${appUrl(lang, href)}" class="ap-menu-item"${extra}>${icon(ic)}${esc(label)}</a>`;
+  return `<header class="ap-header"><div class="ap-header-in">${ticker(t)}
 <span class="ap-demo" data-demo-badge hidden title="${esc(t('app:demo_title'))}">${esc(t('app:demo_badge'))}</span>
 ${langMenu(lang, 'ap-dd-lang', t)}${themeBtn(t)}
 <div class="ap-dd ap-dd-bell" data-dd data-bell><button type="button" class="lg-item ap-bell" aria-label="${esc(t('dashboard/navigation:notifications.title'))}" aria-haspopup="dialog" aria-expanded="false" data-dd-btn>${icon('bell')}<span class="ap-badge" data-bell-badge hidden></span></button>
 <div class="ap-notif" role="dialog" aria-label="${esc(t('dashboard/navigation:notifications.title'))}" hidden><div class="ap-notif-head"><div class="ap-notif-ttl"><span>${esc(t('dashboard/navigation:notifications.title'))}</span><span class="ap-notif-count" data-notif-count hidden data-tpl="${esc(t('dashboard/navigation:notifications.unread_count', { count: '{n}' }))}"></span></div><button type="button" class="ap-notif-all" data-notif-readall hidden>${esc(t('dashboard/navigation:notifications.mark_all_read'))}</button></div>
 <div class="ap-notif-list" data-notif-list data-empty="${esc(t('dashboard/navigation:notifications.empty'))}"><div class="ap-notif-skel"><i></i><i></i><i></i></div></div>
 <div class="ap-notif-foot"><a href="${appUrl(lang, '/notifications')}" class="ap-notif-view">${esc(t('dashboard/navigation:notifications.view_all'))}${icon('arrowRight')}</a></div></div></div>
-<div class="ap-dd ap-dd-user" data-dd><button type="button" class="lg-item ap-userbtn" aria-haspopup="menu" aria-expanded="false" data-dd-btn>${avatar('is-36')}<span class="ap-user-txt"><span class="ap-user-name" data-u-name>&nbsp;</span><span class="ap-user-mail" data-u-email>&nbsp;</span></span></button>
-<div class="lg-glass-menu ap-menu ap-menu-user" role="menu" hidden><div class="ap-menu-head">${avatar('is-40')}<div class="ap-menu-who"><p class="ap-user-name" data-u-name>&nbsp;</p><p class="ap-user-mail" data-u-email>&nbsp;</p></div></div>
-<div class="ap-menu-body"><a role="menuitem" href="${appUrl(lang, '/settings')}" class="ap-menu-item">${icon('settings')}${esc(t('dashboard/navigation:menu.settings'))}</a><a role="menuitem" href="${appUrl(lang, '/logout')}" class="ap-menu-item is-danger" data-signout>${icon('logout')}${esc(t('dashboard/navigation:menu.sign_out'))}</a></div></div></div>
+<div class="ap-dd ap-dd-user" data-dd><button type="button" class="lg-item ap-userbtn" aria-haspopup="menu" aria-expanded="false" data-dd-btn>${avatar('is-36')}<span class="ap-user-txt"><span class="ap-user-name" data-u-name>&nbsp;</span><span class="ap-user-mail" data-u-email>&nbsp;</span></span>${icon('chevronDown', 'ap-user-chev')}</button>
+<div class="lg-glass-menu ap-menu ap-menu-user" role="menu" hidden><div class="ap-menu-head">${avatar('is-44')}<div class="ap-menu-who"><p class="ap-user-name" data-u-name>&nbsp;</p><p class="ap-user-mail" data-u-email>&nbsp;</p><p class="ap-menu-meta"><span class="ap-menu-tier" data-u-tierchip hidden></span><span class="ap-menu-uid" data-u-uid></span></p></div></div>
+<div class="ap-menu-body">${mi('/settings/profile', 'user', t('app:menu_profile'))}${mi('/settings/security', 'shield', t('app:menu_security'))}${mi('/settings/wallets', 'wallet', t('app:menu_wallets'))}${mi('/support', 'support', t('app:menu_support'))}</div>
+<div class="ap-menu-body is-foot">${mi('/settings', 'settings', t('dashboard/navigation:menu.settings'))}${mi('/logout', 'logout', t('dashboard/navigation:menu.sign_out'), ' data-signout').replace('class="ap-menu-item"', 'class="ap-menu-item is-danger"')}</div></div></div>
 </div></header>`;
 }
 
 function mobileTop(lang, t) {
   const opts = LANGS.map((c) => `<button type="button" role="menuitemradio" aria-checked="${c === lang}" class="ap-menu-item is-sm${c === lang ? ' is-on' : ''}" data-lang="${c}"><img src="${FLAG(c)}" alt="" class="ap-flag is-16" width="16" height="16">${LANG_NAMES[c]}</button>`).join('');
-  const dots = [4, 10, 16].flatMap((y) => [4, 10, 16].map((x) => `<circle cx="${x}" cy="${y}" r="2"/>`)).join('');
   return `<div class="ap-mtop" data-mtop><div class="ap-mtop-in"><a href="${appUrl(lang, '/dashboard')}" class="ap-mtop-logo" aria-label="BackComTrader"><img class="ap-logo-d" src="${LOGO_DARK}" alt="BackComTrader" width="118" height="18"><img class="ap-logo-l" src="${LOGO_LIGHT}" alt="BackComTrader" width="118" height="18"></a>
 <div class="ap-mtop-r"><span class="ap-demo is-sm" data-demo-badge hidden title="${esc(t('app:demo_title'))}">Demo</span><div class="ap-dd" data-dd><button type="button" class="ap-mlang" aria-haspopup="menu" aria-expanded="false" data-dd-btn aria-label="${esc(t('app:language'))}"><img src="${FLAG(lang)}" alt="" class="ap-flag is-18" width="18" height="18"><span>${lang.toUpperCase()}</span></button><div class="lg-glass-menu ap-menu ap-menu-mlang" role="menu" hidden>${opts}</div></div>
 ${themeBtn(t)}<a href="${appUrl(lang, '/notifications')}" class="ap-msq" aria-label="${esc(t('dashboard/navigation:notifications.title'))}">${icon('bell')}<span class="ap-badge" data-bell-badge hidden></span></a>
-<button type="button" class="ap-msq" data-drawer-open aria-label="${esc(t('app:menu'))}" aria-expanded="false" aria-controls="ap-drawer"><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true" class="ap-dots">${dots}</svg></button></div></div></div>`;
+<button type="button" class="ap-msq ap-mav" data-drawer-open aria-label="${esc(t('app:menu'))}" aria-expanded="false" aria-controls="ap-drawer">${avatar('is-28')}</button></div></div></div>`;
 }
 
 function bottomBar(lang, path, t) {
-  return `<div class="lg-glass keep-dark ap-bnav"><nav class="ap-bnav-in" aria-label="${esc(t('app:menu'))}">${BOTTOM.map((b) => {
-    const on = isActive(path, b.href);
-    const ic = b.icon === 'logo' ? `<img src="${LOGO_MARK}" alt="" class="ap-bnav-logo" width="20" height="20">` : icon(b.icon, 'ap-bnav-ic');
-    return `<a href="${appUrl(lang, b.href)}" class="ap-bnav-item${on ? ' is-on' : ''}"${on ? ' aria-current="page"' : ''}>${on ? '<span class="ap-bnav-pill" aria-hidden="true"></span>' : ''}<span class="ap-bnav-icw">${on ? '<span class="ap-bnav-glow" aria-hidden="true"></span>' : ''}${ic}${b.badge ? `<span class="ap-bnav-flame" aria-hidden="true">${icon('flame')}</span>` : ''}</span><span class="ap-bnav-l">${esc(t(b.label))}</span></a>`;
+  return `<div class="keep-dark ap-bnav"><nav class="ap-bnav-in" aria-label="${esc(t('app:menu'))}">${BOTTOM.map((b) => {
+    const on = isActive(path, b.href, b.match);
+    const ic = icon(b.icon, 'ap-bnav-ic');
+    return `<a href="${appUrl(lang, b.href)}" class="ap-bnav-item${b.fab ? ' is-fab' : ''}${on ? ' is-on' : ''}"${on ? ' aria-current="page"' : ''}><span class="ap-bnav-icw">${ic}${b.badge ? `<span class="ap-bnav-flame" aria-hidden="true">${icon('flame')}</span>` : ''}</span><span class="ap-bnav-l">${esc(t(b.label))}</span></a>`;
   }).join('')}</nav></div>`;
 }
 
 function drawer(lang, path, t) {
-  const sq = (on, inner) => `<span class="ap-dsq${on ? ' is-on' : ''}">${inner}</span>`;
-  const items = NAV.map((it) => {
-    if (it.sub) {
-      const on = it.sub.some((s) => s.href === path);
-      const badge = it.badge && it.badge.icon ? `<span class="ap-nav-badge is-icon ${it.badge.cls}">${icon(it.badge.icon)}</span>` : '';
-      return `<li class="ap-nav-group${on ? ' is-open' : ''}" data-group="${it.key}"><button type="button" class="lg-item ap-ditem${on ? ' is-current' : ''}" aria-expanded="${on}" data-group-toggle="${it.key}">${sq(on, icon(it.icon))}<span class="ap-nav-label">${esc(t(it.label))}</span>${badge}${icon('chevronDown', 'ap-nav-chev')}</button>`
-        + `<ul class="ap-dsub"${on ? '' : ' hidden'}>${it.sub.map((s) => `<li><a href="${appUrl(lang, s.href)}" class="lg-item lg-sub ap-dsubitem${s.href === path ? ' lg-item-active' : ''}"${s.href === path ? ' aria-current="page"' : ''}>${icon(s.icon, 'ap-nav-ic-sm')}<span>${esc(t(s.label))}</span></a></li>`).join('')}</ul></li>`;
-    }
-    const on = isActive(path, it.href);
-    const ex = it.highlight === 'exness';
-    const cls = ex ? `lg-item-exness${on ? ' is-on' : ''}` : on ? 'lg-item-active' : '';
-    const badge = it.badge && !it.badge.icon ? `<span class="ap-nav-badge ${it.badge.cls}">${esc(t(it.badge.text))}</span>` : '';
-    return `<li><a href="${appUrl(lang, it.href)}" class="lg-item ap-ditem ${cls}"${on ? ' aria-current="page"' : ''}>${ex ? `<span class="ap-dsq lg-exness-chip">${icon(it.icon)}</span>` : sq(on, icon(it.icon))}<span class="ap-nav-label${ex ? ' lg-exness-text' : ''}">${esc(t(it.label))}</span>${badge}</a></li>`;
-  }).join('');
+  const groups = NAV_GROUPS.map((g) => `<p class="ap-dres">${esc(t(g.label))}</p><ul class="ap-dlist">${g.items.map((it) => navItem(lang, path, t, it, 'drawer')).join('')}</ul>`).join('');
   const res = RESOURCES.map((r) => {
-    if (r.external) return `<li><a href="${r.href(lang)}" target="_blank" rel="noopener" class="lg-item ap-ditem">${sq(false, icon(r.icon))}<span>${esc(t(r.label))}</span>${icon('external', 'ap-nav-ext')}</a></li>`;
+    const sq = `<span class="ap-dsq">${icon(r.icon)}</span>`;
+    if (r.external) return `<li><a href="${r.href(lang)}" target="_blank" rel="noopener" class="lg-item ap-ditem">${sq}<span>${esc(t(r.label))}</span>${icon('external', 'ap-nav-ext')}</a></li>`;
     const on = path === r.href || path.startsWith(r.href + '/');
-    return `<li><a href="${appUrl(lang, r.href)}" class="lg-item ap-ditem${on ? ' lg-item-active' : ''}"${on ? ' aria-current="page"' : ''}>${sq(on, icon(r.icon))}<span>${esc(t(r.label))}</span></a></li>`;
+    return `<li><a href="${appUrl(lang, r.href)}" class="lg-item ap-ditem${on ? ' lg-item-active' : ''}"${on ? ' aria-current="page"' : ''}><span class="ap-dsq${on ? ' is-on' : ''}">${icon(r.icon)}</span><span>${esc(t(r.label))}</span></a></li>`;
   }).join('');
   return `<div class="ap-drawer-scrim" data-drawer-scrim hidden></div><div id="ap-drawer" class="keep-dark ap-drawer" role="dialog" aria-modal="true" aria-label="${esc(t('app:menu'))}" hidden><div class="ap-drawer-in">
 <div class="ap-drawer-top"><img src="${LOGO_DARK}" alt="BackComTrader" width="124" height="19" class="ap-drawer-logo"><button type="button" class="ap-drawer-x" data-drawer-close aria-label="${esc(t('common:close'))}">${icon('x')}</button></div>
 <a href="${appUrl(lang, '/settings')}" class="ap-dprof">${avatar('is-44')}<span class="ap-dprof-txt"><span class="ap-dprof-row"><span class="ap-dprof-name" data-u-name>&nbsp;</span><span class="ap-dprof-tier" data-u-tierchip hidden></span></span><span class="ap-dprof-mail" data-u-email>&nbsp;</span></span>${icon('chevronRight', 'ap-dprof-chev')}</a>
-<nav class="ap-dnav" aria-label="${esc(t('app:menu'))}"><ul class="ap-dlist">${items}</ul><p class="ap-dres">${esc(t('dashboard/navigation:menu.resources'))}</p><ul class="ap-dlist">${res}</ul></nav>
+<nav class="ap-dnav" aria-label="${esc(t('app:menu'))}">${groups}<p class="ap-dres">${esc(t('dashboard/navigation:menu.resources'))}</p><ul class="ap-dlist">${res}</ul></nav>
 <div class="ap-dver" title="${esc(t('app:version_title'))}">App V2</div>
 <div class="ap-dfoot"><div class="ap-dlang" role="group" aria-label="${esc(t('app:language'))}">${LANGS.map((c) => `<button type="button" data-lang="${c}" aria-pressed="${c === lang}" class="${c === lang ? 'is-on' : ''}"><img src="${FLAG(c)}" alt="" class="ap-flag is-16" width="16" height="16">${c.toUpperCase()}</button>`).join('')}</div>${themeBtn(t)}<a href="${appUrl(lang, '/logout')}" class="ap-dout" data-signout>${icon('logout')}${esc(t('dashboard/navigation:menu.sign_out'))}</a></div>
 </div></div>`;
@@ -528,14 +664,16 @@ function doc(ctx, { lang, path, title, description = '', body, css = [], modules
   const url = appUrl(lang, path);
   const alternates = { en: appUrl('en', path), vi: appUrl('vi', path) };
   const namespaces = Array.from(new Set(['common', 'dashboard/navigation', ...i18n]));
-  const boot = { lang, path, prefix: appUrl(lang, ''), alt: alternates, public: !!publicPage, v: VERSION };
+  const boot = { lang, path, prefix: appUrl(lang, ''), alt: alternates, public: !!publicPage, v: VERSION, partners: PARTNERS, support: { email: BRAND.email, telegram: BRAND.handles.telegramSupport } };
   const mods = ['/assets/js/app/shell.js', ...modules].map((m) => `<script type="module" src="${m}?v=${VERSION}"></script>`).join('\n');
   const html = ctx.renderPage({
     lang, url, title, description, chrome: 'none', alternates,
     bodyClass: `ap ${bodyClass}`.trim(),
-    css: ['/assets/css/app/app.css?v=' + VERSION, ...css.map((c) => c + (c.includes('?') ? '' : '?v=' + VERSION))],
+    // app-v2.css is the v2 polish layer: loaded after the page styles so every screen shares the same surfaces, forms, tables and states.
+    css: ['/assets/css/app/app.css?v=' + VERSION, ...css.map((c) => c + (c.includes('?') ? '' : '?v=' + VERSION)), '/assets/css/app/app-v2.css?v=' + VERSION],
     js: [],
-    head: `${apiMeta()}\n${importMap()}\n<meta name="robots" content="noindex, nofollow">\n${HEAD_BOOT}\n${head}`,
+    // own og:image (absolute, our domain) so the layout never falls back to a legacy default image URL
+    head: `${apiMeta()}\n${importMap()}\n<meta name="robots" content="noindex, nofollow">\n<meta property="og:image" content="${BRAND.origin}/assets/img/brand/og-home-${lang === 'vi' ? 'vi' : 'en'}.jpg">\n${HEAD_BOOT}\n${head}`,
     body: `${body}
 <script type="application/json" id="ap-boot">${JSON.stringify(boot).replace(/</g, '\\u003c')}</script>
 <script type="application/json" id="ap-i18n">${JSON.stringify(dict(lang, namespaces)).replace(/</g, '\\u003c')}</script>
@@ -552,7 +690,7 @@ export function appPage(ctx, o) {
   const inner = wrap ? `<div class="ap-page">${body}</div>` : body;
   const shellHtml = `<a href="#main" class="ap-skip">${esc(t('app:skip'))}</a>${splash(t)}
 <div class="ap-root" data-app-root>
-<div class="ap-bg" aria-hidden="true"></div><div class="ap-bg-dim" aria-hidden="true"></div><div class="lg-ambient lg-grain ap-ambient" aria-hidden="true"></div>
+<div class="ap-bg" aria-hidden="true"></div><div class="ap-ambient" aria-hidden="true"></div>
 ${sidebar(lang, path, t)}
 ${header(lang, t)}
 ${mobileTop(lang, t)}

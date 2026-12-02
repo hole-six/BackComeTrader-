@@ -1,6 +1,7 @@
 /* BackComTrader additions: Leads inbox, Email broadcast, Integrations & Keys (+ key guide from docs/KEYS.md), Audit log,
  * 404. API contracts in docs/research/admin-ui/API-CONTRACT.md. OWNER: admin-ui. */
 import { $, $$, esc, L, fmt, adminHref, rel, dateTime, date, flag, userName, lang } from '../core.js';
+import { cryptoOn } from '../venues.js';
 import { api, listOf, errText, isDemo } from '../api.js';
 import { icon, pageHeader, card, kpi, badge, tag, toast, toastErr, confirm, formDialog, openDialog, DataTable, tabsHtml, fieldsHtml, readFields, wireFields, showErrors, empty, errorBox, loading, copyBtn } from '../ui.js';
 
@@ -166,7 +167,7 @@ export async function keysDoc(ctx) {
 export async function auditLog(ctx) {
   const { el } = ctx; const adv = { date_from: '', date_to: '' };
   el.innerHTML = `${pageHeader({ title: L('Nhật Ký Admin', 'Audit Log'), desc: L('Mọi thao tác của admin: duyệt / từ chối tiền, sửa cài đặt, khoá nick, xem như khách, gửi email… Không sửa hay xoá được.', 'Every admin action: approving / rejecting money, settings changes, bans, view-as, e-mail sends… Entries cannot be edited or deleted.') })}<div data-t></div>`;
-  const ACT = [['', L('Mọi thao tác', 'All actions')], ['transaction', L('Giao dịch / rút tiền', 'Transactions / withdrawals')], ['wallet', L('Ví', 'Wallets')], ['user_exchange', L('Kết nối sàn', 'Exchange links')], ['crypto_payout', L('Hoàn phí crypto', 'Crypto rebates')], ['user', L('Khách hàng', 'Customers')], ['settings', L('Cài đặt', 'Settings')], ['broadcast', 'Email'], ['system', L('Hệ thống', 'System')], ['auth', L('Đăng nhập', 'Sign-in')]];
+  const ACT = [['', L('Mọi thao tác', 'All actions')], ['transaction', L('Giao dịch / rút tiền', 'Transactions / withdrawals')], ['wallet', L('Ví', 'Wallets')], ['user_exchange', L('Kết nối sàn', 'Exchange links')], ...(cryptoOn() ? [['crypto_payout', L('Hoàn phí crypto', 'Crypto rebates')]] : []), ['user', L('Khách hàng', 'Customers')], ['settings', L('Cài đặt', 'Settings')], ['broadcast', 'Email'], ['system', L('Hệ thống', 'System')], ['auth', L('Đăng nhập', 'Sign-in')]];
   let actors = [];
   const table = new DataTable($('[data-t]', el), {
     id: 'audit', exportName: 'audit-log', perPage: 25, search: { placeholder: L('Tìm nội dung, đối tượng, người làm…', 'Search summary, target, actor…') },

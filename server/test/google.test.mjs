@@ -49,7 +49,7 @@ describe('Google OAuth (code + PKCE S256 + nonce)', () => {
     assert.doesNotMatch(Buffer.from(c.jar.get('__Host-bct_oauth'), 'base64url').toString('latin1'), /"v":/);
   });
 
-  test('app.backcom.io path /api/auth/google/start also works', async () => {
+  test('the source app path /api/auth/google/start also works', async () => {
     const r = await t.client().get('/api/auth/google/start?locale=vi&remember=1');
     assert.equal(r.status, 302);
     assert.match(r.location, /^https:\/\/accounts\.google\.com\//);

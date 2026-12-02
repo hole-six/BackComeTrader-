@@ -9,7 +9,8 @@
 import { $, $$, D, W, esc, L, lang, adminHref, adminPath, appHref, ls, ss, initial, userName } from './core.js';
 import { api, isDemo, listOf } from './api.js';
 import { matchRoute, navActive, activeChild, navLinks, navLabel, isSitePath, EDITOR_HOME, NAV, ROUTES } from './routes.js';
-import { icon, popover, closePopovers, toast, errorBox, openDialog } from './ui.js';
+import { icon, popover, closePopovers, toast, errorBox, openDialog, featureOff } from './ui.js';
+import { cryptoOn, supportedNames } from './venues.js';
 
 const H = D.documentElement;
 const state = { user: null, cleanup: [], seq: 0, counts: {} };
@@ -99,7 +100,7 @@ async function refreshCounts() {
 // ------------------------------------------------------------------------------------------------ command palette
 function openCmd() {
   if ($('.ad-cmd[open]')) return;
-  const links = navLinks().filter((l) => state.user && (state.user.role !== 'editor' || isSitePath(l.href)));
+  const links = navLinks({ crypto: cryptoOn() }).filter((l) => state.user && (state.user.role !== 'editor' || isSitePath(l.href)));
   const d = openDialog({ title: '', size: 'ad-cmd', body: '' });
   d.el.classList.add('ad-cmd');
   d.el.innerHTML = `<div class="ad-cmd-in">${icon('search')}<input type="text" placeholder="${L('Tìm trang, khách (email / tên)…', 'Search pages, customers (email / name)…')}" aria-label="${L('Tìm kiếm', 'Search')}" autocomplete="off"><kbd class="ad-kbd">Esc</kbd></div><div class="ad-cmd-l" role="listbox"></div>`;
@@ -182,6 +183,13 @@ async function render() {
   el.innerHTML = `<div class="ad-stack" aria-busy="true"><span class="ad-sk-line h8 w40"></span><span class="ad-sk-line w60"></span><span class="ad-sk-line h8" style="height:7rem"></span><span class="ad-sk-line h8" style="height:14rem"></span></div>`;
   W.scrollTo(0, 0);
   D.title = `${navLabel(route.title, lang)} - BackComTrader Admin`;
+  // crypto-only screen while no crypto venue is offered (Supported brokers): notice instead of the screen
+  if (route.crypto && !cryptoOn()) {
+    el.innerHTML = featureOff({ title: navLabel(route.title, lang), names: supportedNames().join(', '), back: `<a class="ad-btn-2 is-sm" href="${esc(adminHref(route.path === '/admin/user-exchanges' ? '/admin/user-forex-exchanges' : '/admin/affiliate-import'))}" data-nav>${esc(route.path === '/admin/user-exchanges' ? L('Mở kết nối Forex', 'Open forex links') : L('Mở nhập file affiliate', 'Open affiliate import'))}</a>` });
+    W.__adRendered = { screen: route.screen, path, at: Date.now(), disabled: true };
+    W.dispatchEvent(new CustomEvent('ad:rendered', { detail: { screen: route.screen, path, disabled: true } }));
+    return;
+  }
   let mod;
   try { mod = await import(`./screens/${route.mod}.js`); } catch (e) { el.innerHTML = errorBox(L('Không tải được màn hình này.', 'Could not load this screen.') + ' ' + (e && e.message || '')); console.error(e); return; }
   if (my !== state.seq) return;
@@ -218,7 +226,7 @@ async function guard() {
   }
   const user = { ...(r.data.user || r.data) };
   const me = await api.get('/api/admin/me');
-  if (me.ok && me.data) { user.role = me.data.role || user.role; user.is_root = !!me.data.root; user.permissions = me.data.permissions || []; }
+  if (me.ok && me.data) { user.role = me.data.role || user.role; user.is_root = !!me.data.root; user.permissions = me.data.permissions || []; if (me.data.features) W.BC_FEATURES = me.data.features; }
   else if (me.status === 403) user.role = user.role === 'admin' ? 'user' : user.role;
   if (!['admin', 'staff', 'editor'].includes(user.role)) {
     if (msg) msg.textContent = L('Tài khoản không có quyền admin — đang chuyển về App…', 'This account has no admin access — redirecting to the app…');

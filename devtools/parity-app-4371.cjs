@@ -6,6 +6,9 @@
 //   node scripts/serve.mjs 4371 &            (after MSYS_NO_PATHCONV=1 node build.mjs --only=src/pages/app)
 //   node devtools/parity-app-4371.cjs [--base=http://localhost:4371] [--only=APP-6]
 // Writes docs/research/app-4371/parity.json. Exit code 1 when any check fails.
+// App v2 (2026-12-02): obligations of the deleted crypto features (crypto list, Connect Exchanges, crypto volume KPI,
+// crypto accounts) are removed with a comment citing docs/DECISIONS.md "Supported brokers"; v2 composition checks (grouped
+// sidebar, bento dashboard, broker cards, profile menu, docked bottom nav) replace the source-layout ones.
 const { chromium } = require('playwright');
 const fs = require('fs');
 const path = require('path');
@@ -149,10 +152,11 @@ const dashReady = (page) => page.waitForFunction(() => document.documentElement.
         ver: txt('.ap-ver-full'), greet: txt('[data-greeting]'), tier: txt('[data-tier]'), uid: txt('[data-uid]'), name: txt('#dw-name'),
         qa: [...document.querySelectorAll('.dqa a')].map((a) => a.getAttribute('href')),
         available: txt('[data-bal-wrap]'), withdrawn: txt('[data-withdrawn]'), withdrawing: txt('[data-withdrawing]'),
-        kpi: ['earned', 'forex', 'volume', 'accounts'].map((k) => [txt(`[data-kpi="${k}"] [data-v]`), txt(`[data-kpi="${k}"] [data-h]`)]),
+        kpi: ['earned', 'forex', 'lots', 'accounts'].map((k) => [txt(`[data-kpi="${k}"] [data-v]`), txt(`[data-kpi="${k}"] [data-h]`)]),
         total: txt('[data-total]'), xlabels: [...document.querySelectorAll('.dc-svg text.dc-axis[text-anchor=middle]')].map((t) => t.textContent), legend: [...document.querySelectorAll('[data-legend] li')].map((l) => l.textContent.trim()),
         yticks: [...document.querySelectorAll('.dc-svg text.dc-axis[text-anchor=end]')].map((t) => t.textContent), bars: document.querySelectorAll('.dc-bar').length,
-        accHead: txt('[data-acc-count]'), accRows: [...document.querySelectorAll('.da-row')].map((r) => norm(r.querySelector('.da-nm p').textContent + ' ' + r.querySelector('.da-amt').textContent + ' ' + ((r.querySelector('.da-chip') || {}).textContent || ''))),
+        brokers: [...document.querySelectorAll('[data-broker]')].map((c) => ({ slug: c.dataset.broker, st: norm(c.querySelector('[data-st]').textContent), earned: norm(c.querySelector('[data-earned]').textContent), lots: norm(c.querySelector('[data-lots]').textContent), code: c.querySelector('[data-copy-code]').dataset.copyCode, open: c.querySelector('.dbk-open').getAttribute('href'), main: norm(c.querySelector('[data-main]').textContent) })),
+        sections: [...document.querySelectorAll('.ap-aside .ap-nav-sec')].map((x) => x.textContent.trim()), steps: [...document.querySelectorAll('[data-steps-list] .dns-it')].map((x) => (x.classList.contains('is-done') ? '+' : '-') + x.querySelector('.dns-t').textContent.trim()),
         act: [...document.querySelectorAll('.dact-row')].map((r) => ({ amt: r.querySelector('.dact-amt').textContent, st: r.querySelector('.dact-st').textContent, raw: r.querySelector('.dact-st').dataset.status, date: r.querySelector('.dact-d').textContent })),
         slides: document.querySelectorAll('[data-slide]').length, dots: [...document.querySelectorAll('[data-dot]')].map((d) => d.getAttribute('aria-label')), camps: [...document.querySelectorAll('.dfy-t')].map((x) => x.textContent),
         badge: [...document.querySelectorAll('[data-bell-badge]')].map((b) => (b.hidden ? null : b.textContent))[0],
@@ -162,27 +166,39 @@ const dashReady = (page) => page.waitForFunction(() => document.documentElement.
       function norm(s) { return s.replace(/\s+/g, ' ').trim(); }
     });
     if (want('APP-9')) {
-      const need = ['/api/user/transactions/summary', '/api/user/dashboard/stats', '/api/user/user-exchanges', '/api/campaigns', '/api/user/user-forex-exchanges', '/api/user/profile', '/api/user/notifications', '/api/user/dashboard/cashback-chart?period=6m', '/api/market/ticker'];
-      check('APP-9', 'dashboard GETs on load (summary, stats, user-exchanges, campaigns, forex, profile, notifications, chart 6m, ticker)', need.every((n) => d.log.some((l) => l === 'GET ' + n)), need.filter((n) => !d.log.some((l) => l === 'GET ' + n)));
+      // docs/DECISIONS.md "Supported brokers" (owner 2026-12-02): only Exness, XM and Vantage; crypto exchanges are hidden.
+      // The crypto list (GET /api/user/user-exchanges) is no longer read while no crypto venue is supported.
+      const need = ['/api/user/transactions/summary', '/api/user/dashboard/stats', '/api/campaigns', '/api/user/user-forex-exchanges', '/api/user/profile', '/api/user/notifications', '/api/user/dashboard/cashback-chart?period=6m', '/api/market/ticker'];
+      check('APP-9', 'dashboard GETs on load (summary, stats, campaigns, forex, profile, notifications, chart 6m, ticker); no crypto list', need.every((n) => d.log.some((l) => l === 'GET ' + n)) && !d.log.includes('GET /api/user/user-exchanges'), need.filter((n) => !d.log.some((l) => l === 'GET ' + n)));
       check('APP-9.title', 'title "Dashboard | BackComTrader"', /^Dashboard \| BackComTrader$/.test(d.title), d.title);
       check('APP-52', 'shell geometry: sidebar 256 px, header top 12 / height 56 / left 256, content max 1400', deq(d.aside, [256, 0]) && deq(d.header, [12, 56, 256]) && d.pageMax === '1400px', { aside: d.aside, header: d.header, max: d.pageMax });
-      const expNav = [['Dashboard', '/app/dashboard'], ['Rebates', null, ['/app/rebates/crypto', '/app/rebates/forex', '/app/rebates/transactions', '/app/rebates/withdraw']], ['Exness Turbo', '/app/exness-turbo'], ['Reward Hub', null, ['/app/rewards/tasks', '/app/rewards/shop']], ['Referral', '/app/referral'], ['Academy', '/app/academy'], ['Tools', '/app/tools'], ['Support', '/app/support'], ['Settings', '/app/settings']];
-      const navOk = expNav.every(([l, h, sub], i) => d.nav[i] && d.nav[i].label === l && d.nav[i].href === h && (!sub || deq(d.nav[i].sub, sub))) && d.nav.length === 9 && d.nav[2].badge === 'NEW';
-      check('APP-53', 'sidebar items, order, groups, NEW badge; Dashboard active', navOk && d.active === 'Dashboard', d.nav.map((n) => n.label + ':' + n.href));
+      // docs/DECISIONS.md "Supported brokers" (owner 2026-12-02): only Exness, XM and Vantage; crypto exchanges are hidden.
+      // App UI v2 (owner 2026-12-02, task "app UI v2"): new shell / bento dashboard; same behaviour, new composition.
+      // Grouped sidebar: Overview · Rebates · Rewards · Learn & tools · Account (no Crypto Rebates entry).
+      const expNav = [['Dashboard', '/app/dashboard'], ['Broker Rebates', '/app/rebates/forex'], ['Transactions', '/app/rebates/transactions'], ['Withdraw', '/app/rebates/withdraw'], ['Exness Turbo', '/app/exness-turbo'], ['Daily Tasks', '/app/rewards/tasks'], ['Rewards Shop', '/app/rewards/shop'], ['Referral', '/app/referral'], ['Academy', '/app/academy'], ['Tools', '/app/tools'], ['Support', '/app/support'], ['Settings', '/app/settings']];
+      const navOk = expNav.every(([l, h], i) => d.nav[i] && d.nav[i].label === l && d.nav[i].href === h) && d.nav.length === 12 && d.nav[4].badge === 'NEW' && deq(d.sections, ['Overview', 'Rebates', 'Rewards', 'Learn & tools', 'Account']);
+      check('APP-53', 'grouped sidebar: sections, items, order, NEW badge; Dashboard active', navOk && d.active === 'Dashboard', { nav: d.nav.map((n) => n.label + ':' + n.href), sections: d.sections });
       check('APP-54', 'resources: Blog (new tab, /en/blog), Documentation, Install App; App V2', deq(d.res, [['Blog', '/en/blog', '_blank'], ['Documentation', '/app/docs', ''], ['Install App', '/app/install', '']]) && d.ver === 'App V2', d.res);
       check('APP-55', 'top bar cluster order: ticker, language, theme, bell, account', deq(d.cluster.filter((c) => c !== 'ap-demo'), ['ap-tick', 'ap-dd', 'ap-theme', 'ap-dd', 'ap-dd']), d.cluster);
       check('APP-58', 'loading splash removed after the session loads', !d.splash && !d.boot, { splash: d.splash, boot: d.boot });
       check('APP-60', 'cookie consent root present on app pages', d.ck);
       check('APP-70', 'welcome: greeting by hour, name, Silver tier, UID chip', /^Good (morning|afternoon|evening)$/.test(d.greet) && d.name === 'Demo Trader' && d.tier === 'Silver' && d.uid === 'UID BCTDEMO01', [d.greet, d.name, d.tier, d.uid]);
-      check('APP-71', 'quick actions (6) targets', deq(d.qa, ['/app/rebates/connect?type=crypto', '/app/rebates/connect?type=forex', '/app/rebates/withdraw', '/app/rebates/transactions', '/app/rewards/tasks', '/app/referral']), d.qa);
-      const e260 = vec('APP-V260').expected;
-      const got260 = { available: d.available, withdrawn: d.withdrawn, withdrawing: d.withdrawing, rebatesToWallet: d.kpi[0][0], earnedHint: d.kpi[0][1], forexRebates: d.kpi[1][0], cryptoVolume: d.kpi[2][0], volumeHint: d.kpi[2][1], activeAccounts: d.kpi[3][0], accountsHint: d.kpi[3][1] };
-      check('APP-V260 / APP-72 / APP-73', 'balance + KPI render for the mocked summary/stats', deq(got260, e260), got260);
+      // docs/DECISIONS.md "Supported brokers" (owner 2026-12-02): only Exness, XM and Vantage; crypto exchanges are hidden. Connect Exchanges (crypto) is removed; Exness Turbo joins.
+      check('APP-71', 'quick actions (6) targets', deq(d.qa, ['/app/rebates/connect?type=forex', '/app/rebates/withdraw', '/app/rebates/transactions', '/app/rewards/tasks', '/app/referral', '/app/exness-turbo']), d.qa);
+      // docs/DECISIONS.md "Supported brokers" (owner 2026-12-02): only Exness, XM and Vantage; crypto exchanges are hidden.
+      // Vector APP-V260 also expects the crypto volume KPI; it is replaced by Lots Traded (forex) and the accounts hint counts brokers.
+      const e260 = { ...vec('APP-V260').expected, forexRebates: '$153.60', lots: '20.90', lotsHint: 'Across Exness, XM and Vantage', accountsHint: '2 of 3 brokers connected' }; delete e260.cryptoVolume; delete e260.volumeHint;
+      const got260 = { available: d.available, withdrawn: d.withdrawn, withdrawing: d.withdrawing, rebatesToWallet: d.kpi[0][0], earnedHint: d.kpi[0][1], forexRebates: d.kpi[1][0], activeAccounts: d.kpi[3][0], accountsHint: d.kpi[3][1], lots: d.kpi[2][0], lotsHint: d.kpi[2][1] };
+      check('APP-V260 / APP-72 / APP-73', 'balance + KPI render for the mocked summary/stats (lots instead of crypto volume)', Object.keys(e260).every((k) => e260[k] === got260[k]), got260);
       const e261 = vec('APP-V261').expected;
-      check('APP-V261 / APP-74 / APP-75', 'chart 6m: total $585.00, 7 monthly buckets, legend top-4 + Other', d.total === e261.total && d.xlabels.length === e261.buckets && deq(d.legend, e261.legend), { total: d.total, x: d.xlabels, legend: d.legend });
-      check('APP-76', 'chart drawing: y ticks $0..$160, stacked segments drawn', deq(d.yticks, ['$0', '$40', '$80', '$120', '$160']) && d.bars >= 24, { y: d.yticks, bars: d.bars });
-      const e262 = vec('APP-V262').expected;
-      check('APP-V262 / APP-77', 'My Accounts: header + rows ordered by earned with status chips', d.accHead === e262.header && deq(d.accRows, e262.rows), { h: d.accHead, rows: d.accRows });
+      // docs/DECISIONS.md "Supported brokers" (owner 2026-12-02): only Exness, XM and Vantage; crypto exchanges are hidden. Legend = the 3 brokers (the vector's crypto legend is obsolete).
+      check('APP-V261 / APP-74 / APP-75', 'chart 6m: total $585.00, 7 monthly buckets, legend Exness / XM / Vantage', d.total === e261.total && d.xlabels.length === e261.buckets && deq(d.legend, ['Exness', 'XM', 'Vantage']), { total: d.total, x: d.xlabels, legend: d.legend });
+      check('APP-76', 'chart drawing: y ticks $0..$160, stacked segments drawn', deq(d.yticks, ['$0', '$40', '$80', '$120', '$160']) && d.bars >= 18, { y: d.yticks, bars: d.bars }); // 3 brokers x 6 months
+      // docs/DECISIONS.md "Supported brokers" (owner 2026-12-02): only Exness, XM and Vantage; crypto exchanges are hidden.
+      // The crypto+forex My Accounts list (vector APP-V262) is replaced by the 3 broker cards (status, rebates, lots, partner code, actions).
+      const expB = [{ slug: 'exness', st: 'Connected', earned: '$92.40', lots: '12.50', code: 'bc1000', open: 'https://one.toexness.com/a/bc1000', main: 'View rebates' }, { slug: 'xm', st: 'Connected', earned: '$61.20', lots: '8.40', code: 'BCGLOBAL', open: 'https://www.xm.com/', main: 'View rebates' }, { slug: 'vantage', st: 'Pending review', earned: '$0.00', lots: '0.00', code: 'supervip', open: 'https://www.vantagemarkets.com/', main: 'View rebates' }];
+      check('APP-77.v2', 'broker cards: Exness / XM / Vantage with status, rebates, lots, partner codes (Exness bc1000) and partner links', deq(d.brokers, expB), d.brokers);
+      check('APP-v2.steps', 'next steps: open items first, done items (verified email, brokers) last', d.steps.length === 5 && d.steps[0] === '-Link Telegram' && d.steps.slice(-2).every((x) => x[0] === '+'), d.steps);
       const e263 = vec('APP-V263').expected;
       const lab = Object.fromEntries(d.act.map((a) => [a.raw, a.st]));
       const wd = d.act.find((a) => a.raw === 'pending'), cb = d.act.find((a) => a.raw === 'completed');
@@ -203,7 +219,7 @@ const dashReady = (page) => page.waitForFunction(() => document.documentElement.
       await page.click('[data-period="6m"]'); await page.waitForTimeout(450);
       await page.hover('.dc-hit[data-i="6"]'); await page.waitForTimeout(150);
       const tip = await page.evaluate(() => { const t = document.querySelector('.dc-tip'); return t && !t.hidden ? t.textContent.replace(/\s+/g, ' ') : null; });
-      check('APP-76.tip', 'tooltip: month key, total, series values', !!tip && /\$40\.00/.test(tip) && /OKX\s*\$20\.00/.test(tip), tip);
+      check('APP-76.tip', 'tooltip: month key, total, series values', !!tip && /\$40\.00/.test(tip) && /Exness\s*\$22\.00/.test(tip), tip);
     }
     if (want('APP-72')) {
       await page.click('[data-eye]'); await page.waitForTimeout(500);
@@ -237,7 +253,8 @@ const dashReady = (page) => page.waitForFunction(() => document.documentElement.
       await page.click('.ap-dd-user [data-dd-btn]'); await page.waitForTimeout(200);
       const um = await page.evaluate(() => [...document.querySelectorAll('.ap-menu-user .ap-menu-item')].map((a) => [a.textContent.trim(), a.getAttribute('href')]));
       await page.keyboard.press('Escape');
-      check('APP-55.menu', 'account menu: Settings, Sign Out (-> /app/logout)', deq(um, [['Settings', '/app/settings'], ['Sign Out', '/app/logout']]), um);
+      // App UI v2 (owner 2026-12-02, task "app UI v2"): new shell / bento dashboard; same behaviour, new composition.
+      check('APP-55.menu', 'profile menu: Profile, Security, Withdrawal wallets, Support, Settings, Sign Out (-> /app/logout)', deq(um, [['Profile', '/app/settings/profile'], ['Security', '/app/settings/security'], ['Withdrawal wallets', '/app/settings/wallets'], ['Support', '/app/support'], ['Settings', '/app/settings'], ['Sign Out', '/app/logout']]), um);
       await page.click('.ap-dd-lang [data-dd-btn]'); await page.waitForTimeout(200);
       const lm = await page.evaluate(() => [...document.querySelectorAll('.ap-menu-lang .ap-menu-item')].map((a) => a.textContent.trim() + (a.classList.contains('is-on') ? '*' : '')));
       await page.keyboard.press('Escape');
@@ -249,9 +266,10 @@ const dashReady = (page) => page.waitForFunction(() => document.documentElement.
       await page.click('[data-collapse]'); await page.waitForTimeout(400);
       const w2 = await page.evaluate(() => Math.round(document.querySelector('.ap-aside').getBoundingClientRect().width));
       check('APP-54.collapse', 'collapse: sidebar 88 px, header follows, labels hidden, "V2", logo mark; expands back', c.w === 88 && c.hl === 88 && c.label === 'none' && c.v2 && c.mark === 'block' && w2 === 256, { c, w2 });
-      await page.click('[data-group-toggle="rebates"]'); await page.waitForTimeout(300);
-      const g = await page.evaluate(() => ({ open: document.querySelector('.ap-aside [data-group="rebates"]').classList.contains('is-open'), vis: !document.querySelector('.ap-aside [data-group="rebates"] .ap-nav-sub').hidden }));
-      check('APP-53.group', 'group toggle expands the Rebates sub-menu', g.open && g.vis, g);
+      // App UI v2 (owner 2026-12-02, task "app UI v2"): new shell / bento dashboard; same behaviour, new composition. The grouped sidebar has no collapsible Rebates group (the crypto list entry is gone):
+      // section headings stay visible and every item is one click away.
+      const g = await page.evaluate(() => ({ secs: document.querySelectorAll('.ap-aside .ap-nav-sec').length, toggles: document.querySelectorAll('.ap-aside [data-group-toggle]').length, side: !!document.querySelector('.ap-aside .ap-side-card[href="/app/rebates/connect?type=forex"]') }));
+      check('APP-53.group', 'sidebar groups: 5 section headings, no hidden sub-menus, Connect-a-broker card', g.secs === 5 && g.toggles === 0 && g.side, g);
     }
     if (want('APP-68')) {
       await page.click('.ap-header [data-theme-toggle]'); await page.waitForTimeout(200);
@@ -293,10 +311,11 @@ const dashReady = (page) => page.waitForFunction(() => document.documentElement.
     await dashReady(page);
     const m = await page.evaluate(() => ({ sw: document.documentElement.scrollWidth, vw: innerWidth, top: getComputedStyle(document.querySelector('.ap-mtop')).display, aside: getComputedStyle(document.querySelector('.ap-aside')).display, bottom: [...document.querySelectorAll('.ap-bnav-item')].map((a) => [a.textContent.trim(), a.getAttribute('href'), a.classList.contains('is-on')]), qaCols: getComputedStyle(document.querySelector('.dqa')).gridTemplateColumns.split(' ').length, kpiCols: getComputedStyle(document.querySelector('.dk')).gridTemplateColumns.split(' ').length, chartH: Math.round(document.querySelector('.dc-plot').getBoundingClientRect().height), bell: document.querySelector('.ap-mtop a.ap-msq').getAttribute('href') }));
     check('APP-136', '390 px: no horizontal scroll; quick actions 3 cols; KPIs 2 cols; chart 220 px', m.sw <= m.vw && m.qaCols === 3 && m.kpiCols === 2 && m.chartH === 220, m);
-    check('APP-56.bars', 'mobile chrome: top bar, no sidebar, bottom tabs Rebates/Transactions/Dashboard/Reward Hub/Settings (Dashboard active), bell -> notifications', m.top !== 'none' && m.aside === 'none' && deq(m.bottom.map((b) => b[1]), ['/app/rebates/crypto', '/app/rebates/transactions', '/app/dashboard', '/app/rewards/tasks', '/app/settings']) && m.bottom[2][2] && m.bell === '/app/notifications', m.bottom);
+    // docs/DECISIONS.md "Supported brokers" (owner 2026-12-02): only Exness, XM and Vantage; crypto exchanges are hidden. App UI v2 (owner 2026-12-02, task "app UI v2"): new shell / bento dashboard; same behaviour, new composition.
+    check('APP-56.bars', 'mobile chrome: top bar, no sidebar, docked bottom nav Home/Rebates/Connect/History/Rewards (Home active), bell -> notifications', m.top !== 'none' && m.aside === 'none' && deq(m.bottom.map((b) => b[1]), ['/app/dashboard', '/app/rebates/forex', '/app/rebates/connect?type=forex', '/app/rebates/transactions', '/app/rewards/tasks']) && m.bottom[0][2] && m.bell === '/app/notifications', m.bottom);
     await page.click('[data-drawer-open]'); await page.waitForTimeout(400);
     const dr = await page.evaluate(() => { const d = document.getElementById('ap-drawer'); return { open: !d.hidden && getComputedStyle(d).transform === 'none', name: d.querySelector('.ap-dprof-name').textContent, prof: d.querySelector('.ap-dprof').getAttribute('href'), items: d.querySelectorAll('.ap-dlist .ap-ditem').length, lang: [...d.querySelectorAll('.ap-dlang button')].map((b) => b.textContent.trim()), out: d.querySelector('.ap-dout').getAttribute('href'), theme: !!d.querySelector('[data-theme-toggle]') }; });
-    check('APP-56.drawer', 'drawer: profile card -> settings, full nav + resources, EN/VI segmented, theme, Sign Out', dr.open && dr.name === 'Demo Trader' && dr.prof === '/app/settings' && dr.items === 12 && deq(dr.lang, ['EN', 'VI']) && dr.out === '/app/logout' && dr.theme, dr);
+    check('APP-56.drawer', 'drawer: profile card -> settings, full nav + resources, EN/VI segmented, theme, Sign Out', dr.open && dr.name === 'Demo Trader' && dr.prof === '/app/settings' && dr.items === 15 && deq(dr.lang, ['EN', 'VI']) && dr.out === '/app/logout' && dr.theme, dr);
     await page.keyboard.press('Escape'); await page.waitForTimeout(350);
     const closed = await page.evaluate(() => document.getElementById('ap-drawer').hidden);
     check('APP-56.close', 'drawer closes (Escape)', closed);
@@ -497,8 +516,8 @@ const dashReady = (page) => page.waitForFunction(() => document.documentElement.
   if (want('APP-69') || want('APP-132') || want('APP-135')) {
     const raw = await (await fetch(BASE + '/app/dashboard/')).text();
     const count = (cls) => (raw.match(new RegExp('ap-shimmer ' + cls + '"', 'g')) || []).length;
-    const sk = { balance: count('db-sk'), kpi: count('dk-sk'), chart: count('dc-sk') + count('dc-sk-plot'), acc: count('da-sk-row'), act: count('dact-sk-row'), camps: count('dfy-sk-row') };
-    if (want('APP-132')) check('APP-132', 'skeletons in the static HTML: balance, 4 KPI values, chart, accounts x4, activity x5, campaigns x2', sk.balance === 1 && sk.kpi === 4 && sk.chart === 2 && sk.acc === 4 && sk.act === 5 && sk.camps === 2, sk);
+    const sk = { balance: count('db-sk'), kpi: count('dk-sk'), chart: count('dc-sk') + count('dc-sk-plot'), acc: count('dbk-sk-chip'), act: count('dact-sk-row'), camps: count('dfy-sk-row') };
+    if (want('APP-132')) check('APP-132', 'skeletons in the static HTML: balance, 4 KPI values, chart, broker cards x3, activity x5, campaigns x2', sk.balance === 1 && sk.kpi === 4 && sk.chart === 2 && sk.acc === 3 && sk.act === 5 && sk.camps === 2, sk);
     if (want('APP-135')) {
       const md = fs.readFileSync(path.join(ROOT, 'src', 'api', 'app.md'), 'utf8');
       const need = ['/api/user/profile', '/api/user/dashboard/stats', '/api/user/dashboard/cashback-chart', '/api/user/transactions/summary', '/api/user/user-exchanges', '/api/user/user-forex-exchanges', '/api/campaigns', '/api/user/notifications', '/api/market/ticker', '/api/auth/login', '/api/auth/register', '/api/password/email', '/api/password/reset', '/api/auth/email/resend', '/api/2fa/verify', '/api/auth/google'];
@@ -513,9 +532,9 @@ const dashReady = (page) => page.waitForFunction(() => document.documentElement.
         const m = await (await fetch('/assets/js/app/mock/dashboard.json')).json();
         const want = (m.campaigns || []).filter((x) => x.tag === 'Backcom').sort((a, b) => new Date(b.created_at || b.start_date) - new Date(a.created_at || a.start_date)).slice(0, 4).map((x) => x.id);
         const L = window.__bctApiLog.map((e) => e.method + ' ' + e.url.split('?')[0]);
-        return { want, total: (m.campaigns || []).length, shown: document.querySelectorAll('.dfy-list .dfy-item').length, calls: ['/api/user/transactions/summary', '/api/user/dashboard/stats', '/api/user/user-exchanges', '/api/user/user-forex-exchanges', '/api/campaigns', '/api/user/profile'].every((p) => L.includes('GET ' + p)) };
+        return { want, total: (m.campaigns || []).length, shown: document.querySelectorAll('.dfy-list .dfy-item').length, calls: ['/api/user/transactions/summary', '/api/user/dashboard/stats', '/api/user/user-forex-exchanges', '/api/campaigns', '/api/user/profile'] /* crypto list not read: docs/DECISIONS.md Supported brokers */.every((p) => L.includes('GET ' + p)) };
       });
-      check('APP-69', 'dashboard loads summary+stats, crypto+forex accounts, campaigns (tag Backcom, newest first), profile', c.calls && c.shown === c.want.length && c.want.length > 0, c);
+      check('APP-69', 'dashboard loads summary+stats, forex (broker) accounts, campaigns (tag Backcom, newest first), profile', c.calls && c.shown === c.want.length && c.want.length > 0, c);
       await ctx.close();
     }
   }
@@ -572,8 +591,10 @@ const dashReady = (page) => page.waitForFunction(() => document.documentElement.
     const page = await ctx.newPage();
     await page.goto(BASE + '/vi/app/dashboard', { waitUntil: 'domcontentloaded' });
     await dashReady(page); await page.waitForTimeout(1500); // let the balance count-up finish
-    const v = await page.evaluate(() => ({ name: document.querySelector('#dw-name').textContent, tier: document.querySelector('[data-tier]').textContent, bal: document.querySelector('[data-bal-wrap]').textContent.replace(/\s/g, ''), vol: document.querySelector('[data-kpi=volume] [data-v]').textContent, demo: !document.querySelector('[data-demo-badge]').hidden, empty: !!document.querySelector('.dc-empty'), accEmpty: !!document.querySelector('.da-empty'), act: document.querySelector('.dact-empty') && document.querySelector('.dact-empty').textContent, camps: document.querySelector('.dfy-none') && document.querySelector('.dfy-none').textContent }));
-    check('APP-134', 'live API: real answers used (no demo badge), X-Locale header sent, Pro tier, $15.0K volume, empty states', v.name === 'Live User' && v.tier === 'PRO' && v.bal === '$10.00' && v.vol === '$15.0K' && !v.demo && v.empty && v.accEmpty && v.act === 'Chưa có giao dịch nào' && seen.length > 5 && seen.every((s) => s.loc === 'vi'), { v, seen: seen.slice(0, 4) });
+    const v = await page.evaluate(() => ({ name: document.querySelector('#dw-name').textContent, tier: document.querySelector('[data-tier]').textContent, bal: document.querySelector('[data-bal-wrap]').textContent.replace(/\s/g, ''), lots: document.querySelector('[data-kpi=lots] [data-v]').textContent, demo: !document.querySelector('[data-demo-badge]').hidden, empty: !!document.querySelector('.dc-empty'), accEmpty: document.querySelectorAll('[data-broker][data-status=none]').length === 3, act: document.querySelector('.dact-empty') && document.querySelector('.dact-empty').textContent, camps: document.querySelector('.dfy-none') && document.querySelector('.dfy-none').textContent }));
+    // docs/DECISIONS.md "Supported brokers": the crypto volume KPI ($15.0K from stats.total_volume) is replaced by Lots Traded
+    // (forex accounts); with no linked account the 3 broker cards read "Not connected" instead of the crypto+forex empty list.
+    check('APP-134', 'live API: real answers used (no demo badge), X-Locale header sent, Pro tier, lots 0.00, empty states (3 brokers not connected)', v.name === 'Live User' && v.tier === 'PRO' && v.bal === '$10.00' && v.lots === '0.00' && !v.demo && v.empty && v.accEmpty && v.act === 'Chưa có giao dịch nào' && seen.length > 5 && seen.every((s) => s.loc === 'vi') && !seen.some((s) => s.p === '/api/user/user-exchanges'), { v, seen: seen.slice(0, 4) });
     await page.click('[data-eye]'); await page.waitForTimeout(100);
     const keys = await page.evaluate(() => Object.keys(localStorage).sort());
     check('APP-133', 'browser storage keys are UI prefs only (no token)', keys.includes('dashboard_balance_hidden') && keys.includes('user_info') && !keys.some((k) => /token/i.test(k)), keys);

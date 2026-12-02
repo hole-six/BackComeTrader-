@@ -5,6 +5,8 @@
 //                   the answer on the link (admins still decide; the answer is shown in the queue).
 //   cleanup         hourly: expire unconfirmed withdraw drafts and stale wallet reviews.
 // Runs are logged in job_runs; jobs can be disabled from /api/admin/system/jobs (setting system.jobs).
+// Supported brokers (server/lib/supported.mjs): crypto_weekly is crypto-only, so it is not scheduled at all while no crypto
+// venue is offered (default: Exness, XM, Vantage are forex). uid_autocheck and the API sync skip hidden venues.
 import { iso } from './lib/api.mjs';
 
 const VN = 7 * 3_600_000;
@@ -23,12 +25,13 @@ export class Jobs {
     this.app = app;
     this.timer = null;
     this.running = new Set();
+    const crypto = !app.venues || app.venues.kindSupported('crypto');
     this.defs = {
-      crypto_weekly: { name: 'Crypto weekly payout', schedule: 'Mon 09:00 (VN)', desc: 'Monday 09:00 (VN): sync partner-API commission for last week and build crypto payout batches', due: (t, last) => {
+      ...(crypto ? { crypto_weekly: { name: 'Crypto weekly payout', schedule: 'Mon 09:00 (VN)', desc: 'Monday 09:00 (VN): sync partner-API commission for last week and build crypto payout batches', due: (t, last) => {
         const d = new Date(t + VN);
         const [h, m] = String(app.settings.get('crypto.payout').monday_time || '09:00').split(':').map(Number);
         return d.getUTCDay() === 1 && (d.getUTCHours() > h || (d.getUTCHours() === h && d.getUTCMinutes() >= m)) && (!last || t - last > 20 * 3_600_000);
-      }, run: () => this.cryptoWeekly() },
+      }, run: () => this.cryptoWeekly() } } : {}),
       uid_autocheck: { name: 'UID auto-check', schedule: 'every 30 min', desc: 'Every 30 min: check pending UID links against partner APIs', due: (t, last) => !last || t - last >= 30 * 60_000, run: () => this.uidAutocheck() },
       cleanup: { name: 'Cleanup', schedule: 'hourly', desc: 'Hourly: expire old withdraw drafts and abandoned wallet reviews', due: (t, last) => !last || t - last >= 3_600_000, run: () => this.cleanup() },
     };
@@ -118,7 +121,7 @@ export class Jobs {
   async cryptoWeekly() {
     const { from, to } = lastWeekVn(this.app.now());
     const out = [];
-    const exchanges = this.app.db.prepare(`SELECT * FROM exchanges WHERE broker_type = 'crypto' AND status = 'active'`).all();
+    const exchanges = this.app.db.prepare(`SELECT * FROM exchanges WHERE broker_type = 'crypto' AND status = 'active'`).all().filter((e) => !this.app.venues || this.app.venues.has(e));
     for (const ex of exchanges) {
       const a = this.app.integrations.forExchange(ex.slug);
       if (!a || !a.fetchCommissions) continue;
@@ -138,7 +141,7 @@ export class Jobs {
   async uidAutocheck() {
     const db = this.app.db;
     const rows = db.prepare(`SELECT ue.id, ue.uid, e.slug FROM user_exchanges ue JOIN exchanges e ON e.id = ue.exchange_id
-      WHERE ue.status = 'pending' AND (ue.auto_check IS NULL) ORDER BY ue.id LIMIT 50`).all();
+      WHERE ue.status = 'pending' AND (ue.auto_check IS NULL) ORDER BY ue.id LIMIT 50`).all().filter((r) => !this.app.venues || this.app.venues.has(r.slug));
     let checked = 0;
     for (const r of rows) {
       const a = this.app.integrations.forExchange(r.slug);

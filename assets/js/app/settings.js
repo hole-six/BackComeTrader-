@@ -352,7 +352,8 @@ function drawQr(el, text) {
 
 // ============================================================================ Withdrawal wallets
 async function initWallets(root) {
-  const W = (k, v) => ST(`whitelist.${k}`, v);
+  // keys live under whitelist.* or (validation/OTP copy) tabs.whitelist.*
+  const W = (k, v) => { const a = ST(`whitelist.${k}`, v); return a.includes('whitelist.') ? ST(`tabs.whitelist.${k}`, v) : a; };
   const form = $('[data-st-wadd]', root), sel = form.chain, listEl = $('[data-st-wlist]', root), count = $('[data-st-wcount]', root);
   let nets = {}, wallets = [], revs = [], limits = { max_mb: 60, max_seconds: 120 };
   const load = async () => {
@@ -360,7 +361,9 @@ async function initWallets(root) {
     nets = (n.ok && n.data) || {}; wallets = (w.ok && Array.isArray(w.data) ? w.data : []); revs = (r.ok && Array.isArray(r.data) ? r.data : []);
     if (r.raw && r.raw.limits) limits = r.raw.limits;
     if (!sel.options.length) {
-      const act = Object.entries(nets).filter(([, x]) => x.status === 'active');
+      // exchange-UID networks only while their exchange is supported (docs/DECISIONS.md "Supported brokers"): USDT on-chain stays
+      const sup = (window.BC_SUPPORTED && window.BC_SUPPORTED.length ? window.BC_SUPPORTED : ['exness', 'xm', 'vantage']).map(String);
+      const act = Object.entries(nets).filter(([k, x]) => x.status === 'active' && (!isInternal(k) || sup.includes(normNet(k).replace(/_internal_transfer$/, '').replace(/^gateio$/, 'gate-io'))));
       const grp = (arr, label) => arr.length ? `<optgroup label="${h(label)}">${arr.map(([k, x]) => `<option value="${h(k)}">${h(x.name)}</option>`).join('')}</optgroup>` : '';
       sel.innerHTML = grp(act.filter(([k]) => !isInternal(k)), 'On-chain') + grp(act.filter(([k]) => isInternal(k)), 'Exchange UID');
     }
@@ -382,7 +385,7 @@ async function initWallets(root) {
     const d = e.target.closest('[data-del]');
     if (d) {
       const m = modal(`<h2 class="pk-m-t">${h(ST('delete_title'))}</h2><p class="pk-m-d">${h(ST('delete_confirm'))}</p><p class="ap-err" data-e hidden></p><div class="pk-m-actions"><button type="button" class="ap-btn-ghost" data-pk-close>${h(ST('buttons.cancel'))}</button><button type="button" class="ap-btn is-danger" data-go>${h(t('common:delete'))}</button></div>`, { label: ST('delete_title') });
-      $('[data-go]', m.el).addEventListener('click', async (ev) => { spinBtn(ev.currentTarget, true); const r = await api.del(`/api/user/whitelist-addresses/${d.dataset.del}`); if (r.ok) { m.close(); await load(); } else { const ee = $('[data-e]', m.el); ee.hidden = false; ee.textContent = W('errors.delete_failed'); spinBtn(ev.currentTarget, false); } });
+      $('[data-go]', m.el).addEventListener('click', async (ev) => { const cb = ev.currentTarget; spinBtn(cb, true); const r = await api.del(`/api/user/whitelist-addresses/${d.dataset.del}`); if (r.ok) { m.close(); await load(); } else { const ee = $('[data-e]', m.el); ee.hidden = false; ee.textContent = W('errors.delete_failed'); spinBtn(cb, false); } });
     }
     const v = e.target.closest('[data-verify]'); if (v) verifyWallet(v.dataset.verify);
   });
@@ -430,9 +433,9 @@ async function initWallets(root) {
     $('[data-go]', m.el).addEventListener('click', async (ev) => {
       const v = $('[name=otp]', m.el).value.trim(); const ee = $('[data-e]', m.el);
       if (!otpOk(v)) { ee.hidden = false; ee.textContent = W('errors.otp_invalid'); return; }
-      spinBtn(ev.currentTarget, true, O('verifying'));
+      const cb = ev.currentTarget; spinBtn(cb, true, O('verifying'));
       const rr = await api.post('/api/user/whitelist-addresses/verify-otp', { otp: v });
-      spinBtn(ev.currentTarget, false);
+      spinBtn(cb, false);
       if (rr.ok) { ok(W('success')); m.close(); form.reset(); touched.address = touched.label = false; fieldErr(form, 'address', ''); await load(); }
       else { ee.hidden = false; ee.textContent = typeof rr.message === 'string' ? rr.message : W('errors.verify_failed'); }
     });

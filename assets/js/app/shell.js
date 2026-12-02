@@ -1,5 +1,5 @@
 /* BackComTrader app shell runtime (ES module). OWNER: app builder 1.
- * Ports app.backcom.io DashboardLayout behaviour (REA ledger APP-52…APP-68): auth guard + email gate, loading splash,
+ * App shell behaviour (REA ledger APP-52…APP-68; v2 shell 2026-12-02): auth guard + email gate, loading splash,
  * sidebar groups + collapse, drawer, dropdown menus, language switch (keeps route + query), theme (localStorage
  * "theme"), live ticker (REST snapshot + Binance spot/futures WebSockets), notifications polling (60 s) and the demo badge.
  *
@@ -125,6 +125,7 @@ function fillUser(u) {
     else e.innerHTML = `<span data-u-initial>${escH(fmt.initial(u))}</span>`;
   });
   $$('[data-u-tierchip]').forEach((e) => { if (u && u.tier) { e.textContent = u.tier; e.hidden = false; } });
+  $$('[data-u-uid]').forEach((e) => { e.textContent = u && u.uid ? 'UID ' + u.uid : ''; });
 }
 function finishBoot() { H.classList.remove('ap-boot'); const s = $('[data-splash]'); if (s) s.remove(); }
 

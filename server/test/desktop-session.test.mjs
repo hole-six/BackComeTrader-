@@ -26,6 +26,11 @@ test('desktop sessions use BackComTrader login, 2FA, and owner-scoped Forex data
   const connection = (account) => ({ exchange_id: exchange.id, connection_data: { mt5_account: account } });
   assert.equal((await owner.post('/api/user/user-forex-exchanges', connection('880021'))).status, 201);
   assert.equal((await other.post('/api/user/user-forex-exchanges', connection('880022'))).status, 201);
+  const credit = (address, amountCents) => testApp.app.money.credit(testApp.app.users.byEmail(address), {
+    type: 'cashback', amountCents, idemKey: 'desktop-fixture:' + address, source: 'file_import',
+  });
+  credit(email, 1234);
+  credit('other-fixture@example.com', 9999);
 
   const setup = await owner.post('/api/2fa/setup', { password });
   const secret = setup.body.data.secret;
@@ -35,7 +40,11 @@ test('desktop sessions use BackComTrader login, 2FA, and owner-scoped Forex data
     origin: ORIGIN,
     lang: () => 'en',
     brokerKey: (value) => value.toLowerCase(),
-    fetchImpl: (url, options) => fetch(testApp.base + new URL(url).pathname, options),
+    now: () => testApp.clock.t,
+    fetchImpl: (url, options) => {
+      const path = new URL(url);
+      return fetch(testApp.base + path.pathname + path.search, options);
+    },
   });
   assert.equal((await desktop.login({ email, password: 'wrong' })).ok, false);
   assert.equal((await desktop.login({ email, password })).code, 'code_required');
@@ -47,7 +56,9 @@ test('desktop sessions use BackComTrader login, 2FA, and owner-scoped Forex data
   const overview = await desktop.overview();
   assert(overview.ok);
   assert.deepEqual(overview.data.accounts.map(({ broker, login, status }) => [broker, login, status]), [['xm', '880021', 'pending']]);
-  assert.equal(overview.data.rebate.monthTotal, null);
+  assert.equal(overview.data.rebate.currency, 'USDT');
+  assert.equal(overview.data.rebate.monthTotal, 12.34);
+  assert.deepEqual(overview.data.rebate.daily, [{ date: '2026-12-01', amount: 12.34 }]);
   await desktop.logout();
   assert.equal(desktop.status().user, null);
   assert.equal((await desktop.overview()).ok, false);

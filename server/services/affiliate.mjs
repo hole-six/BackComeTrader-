@@ -98,9 +98,12 @@ export class Affiliate {
     };
   }
 
+  /** The exchange row for an import, batch build or batch approval: 409 venue_hidden when it is not offered
+   *  (server/lib/supported.mjs). Rows already imported and credited for a hidden venue stay untouched. */
   exchange(id) {
     const e = this.q.ex.get(id);
     if (!e) throw new HttpError(422, 'validation_failed', { errors: { exchange_id: ['invalid'] } });
+    if (this.app.venues && !this.app.venues.has(e)) throw new HttpError(409, 'venue_hidden', { errors: { exchange_id: ['venue_hidden'] } });
     return e;
   }
 

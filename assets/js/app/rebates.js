@@ -56,7 +56,7 @@ export const volumeCompact = (e) => { const a = Math.abs(e); return a >= 1e9 ? `
 /** Crypto card volume h(x) (APP-V14..V17). */
 export const volumeShort = (e) => e >= 1e9 ? `${(e / 1e9).toFixed(1)}B` : e >= 1e6 ? `${(e / 1e6).toFixed(1)}M` : e >= 1e3 ? `${(e / 1e3).toFixed(1)}K` : Number(e || 0).toFixed(0);
 /** Storage URL normaliser v() (APP-V43..V48). */
-export const storageUrl = (e) => { if (!e) return null; const m = e.match(/^https?:\/\/(?:app(?:-v2)?\.backcom\.io|localhost(?::\d+)?|127\.0\.0\.1(?::\d+)?)(\/storage\/.+)$/i); return m ? m[1] : e.startsWith('/') ? e : e.startsWith('http') ? e : `/${e}`; };
+export const storageUrl = (e) => { if (!e) return null; const m = e.match(/^https?:\/\/(?:app(?:-v2)?\.[\w-]+\.[a-z]{2,}|(?:www\.)?backcomtrader\.vn|localhost(?::\d+)?|127\.0\.0\.1(?::\d+)?)(\/storage\/.+)$/i); return m ? m[1] : e.startsWith('/') ? e : e.startsWith('http') ? e : `/${e}`; };
 /** Spot/futures split label xI(). */
 export const splitLabel = (s) => { const a = +(s.spot.ex + s.spot.bc).toFixed(2), b = +(s.futures.ex + s.futures.bc).toFixed(2); return a === b ? `${a}%` : `${Math.min(a, b)}–${Math.max(a, b)}%`; };
 export const pct = (e) => `${Number((e || 0).toFixed(2))}%`;
@@ -170,7 +170,9 @@ export function countUp(el, dur = 1000) {
 /** Page header sv(). */
 export const pageHead = ({ title, desc, count, action = '' }) => `<div class="m-head"><div class="m-head__main"><div class="m-head__row"><h1 class="m-h1">${esc(title)}</h1>${typeof count === 'number' ? `<span class="m-count">${count}</span>` : ''}</div><p class="m-sub">${esc(desc)}</p></div>${action}</div>`;
 /** Empty state ao(). */
-export const emptyState = ({ ic = 'bitcoin', title, desc = '', action = '' }) => `<div class="m-empty"><div class="m-empty__ico">${icon(ic, 'm-ic m-ic--6')}</div><p class="m-empty__t">${esc(title)}</p>${desc ? `<p class="m-empty__d">${esc(desc)}</p>` : ''}${action ? `<div class="m-empty__a">${action}</div>` : ''}</div>`;
+// v2 empty states carry a Muse 3D illustration (docs/brand/muse/MAPPING.md) instead of a small glyph.
+const EMPTY_ART = { bitcoin: 'bc-ic-brokers-256', candles: 'bc-ic-brokers-256', clock: 'bc-empty-state', bolt: 'bc-ic-instant-256', wallet: 'bc-ic-payout-256' };
+export const emptyState = ({ ic = 'candles', title, desc = '', action = '' }) => `<div class="m-empty"><div class="m-empty__ico${EMPTY_ART[ic] ? ' is-art' : ''}">${EMPTY_ART[ic] ? `<img src="/assets/img/icons3d/${EMPTY_ART[ic]}.webp" alt="" width="92" height="92" loading="lazy" decoding="async">` : icon(ic, 'm-ic m-ic--6')}</div><p class="m-empty__t">${esc(title)}</p>${desc ? `<p class="m-empty__d">${esc(desc)}</p>` : ''}${action ? `<div class="m-empty__a">${action}</div>` : ''}</div>`;
 export const btnPrimary = (label, attrs = '', ic = 'plus') => `<button type="button" class="m-btn" ${attrs}>${ic ? icon(ic, 'm-ic m-ic--5') : ''}${esc(label)}</button>`;
 /** List skeleton x5(). */
 export function listSkeleton(view = 'table', n = 3) {
@@ -508,7 +510,7 @@ async function cryptoPage() {
     const tv = r.volume + (r.pending?.volume ?? 0);
     const p = r.pending && !r.pending.autoPaid ? r.pending : null;
     const rate = rateTip(r, 'bottom').replace('@@CHILD@@', `<span class="m-ratebox"><span class="m-ratebox__k">${esc(t('card.rate_label'))}</span><span class="m-ratebox__v">${v ? splitLabel(v) : `${+((r.autoRate || 0) + (r.manualRate || 0)).toFixed(2)}%`}</span></span>`);
-    const cells = [{ k: t('card.volume_short'), v: `$${volumeShort(tv)}` }, { k: r.name, v: `$${CZ(r.exchangeCashback)}`, sub: v ? `${f(v.spot.ex)} spot` : f(r.autoRate) }, { k: 'Backcom', v: `$${CZ(r.backcomCashback)}`, sub: v ? `${+v.spot.bc.toFixed(2)}/${f(v.futures.bc)}` : f(r.manualRate) }];
+    const cells = [{ k: t('card.volume_short'), v: `$${volumeShort(tv)}` }, { k: r.name, v: `$${CZ(r.exchangeCashback)}`, sub: v ? `${f(v.spot.ex)} spot` : f(r.autoRate) }, { k: 'BackComTrader', v: `$${CZ(r.backcomCashback)}`, sub: v ? `${+v.spot.bc.toFixed(2)}/${f(v.futures.bc)}` : f(r.manualRate) }];
     return `<article class="m-card${s === 'rejected' ? ' is-rejected' : ''}"><div class="m-card__top"><div class="m-card__id">${exLogo(r.logo, r.name)}<div class="m-min0"><h3 class="m-card__name">${esc(r.name)}</h3>${uidCopy(r.uid)}</div></div>${statusPill(s, t(`status.${s}`), 'm-shrink0')}</div>
       <div class="m-card__mid"><div class="m-min0"><p class="m-card__lbl">${esc(t('card.total_cashback.label'))}</p><p class="m-card__big${c > 0 && s !== 'rejected' ? ' is-accent' : ''}">$${CZ(c)}</p></div>${rate}</div>
       <dl class="m-card__dl">${cells.map((e) => `<div><dt>${esc(e.k)}${e.sub ? `<span> · ${esc(e.sub)}</span>` : ''}</dt><dd>${esc(e.v)}</dd></div>`).join('')}</dl>

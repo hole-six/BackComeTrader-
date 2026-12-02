@@ -1,5 +1,5 @@
 /* BackComTrader /app — Settings (source /dashboard/settings/**). OWNER: app builder 2.
-   Layout = app.backcom.io: a 240px "SETTINGS" tab rail on lg+, a horizontal scroll tab bar under lg,
+   Layout = the source app: a 240px "SETTINGS" tab rail on lg+, a horizontal scroll tab bar under lg,
    cards stacked in the right column. Colour only through the shared --ap-* tokens (gold skin, ?skin=source, light). */
 
 .st { display: flex; flex-direction: column; gap: 1rem; }

@@ -1,4 +1,4 @@
--- 0002: the rebate platform data model (app.backcom.io user + admin side, docs/research/rea/admin/data-model.md).
+-- 0002: the rebate platform data model (the source app user + admin side, docs/research/rea/admin/data-model.md).
 -- Conventions: times are Unix ms (INTEGER); money is INTEGER cents of USDT (2 decimals); volumes are REAL USD;
 -- points are INTEGER; enums are the exact source values; JSON columns hold TEXT.
 

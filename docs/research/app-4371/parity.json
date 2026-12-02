@@ -1,8 +1,8 @@
 {
- "generated": "2026-12-02T01:47:55.419Z",
- "base": "http://localhost:4371",
- "total": 108,
- "passed": 108,
+ "generated": "2026-12-02T06:46:58.492Z",
+ "base": "http://localhost:4471",
+ "total": 109,
+ "passed": 109,
  "failed": 0,
  "results": [
   {
@@ -187,7 +187,7 @@
   },
   {
    "id": "APP-9",
-   "name": "dashboard GETs on load (summary, stats, user-exchanges, campaigns, forex, profile, notifications, chart 6m, ticker)",
+   "name": "dashboard GETs on load (summary, stats, campaigns, forex, profile, notifications, chart 6m, ticker); no crypto list",
    "pass": true,
    "detail": "[]"
   },
@@ -205,9 +205,9 @@
   },
   {
    "id": "APP-53",
-   "name": "sidebar items, order, groups, NEW badge; Dashboard active",
+   "name": "grouped sidebar: sections, items, order, NEW badge; Dashboard active",
    "pass": true,
-   "detail": "[\"Dashboard:/app/dashboard\",\"Rebates:null\",\"Exness Turbo:/app/exness-turbo\",\"Reward Hub:null\",\"Referral:/app/referral\",\"Academy:/app/academy\",\"Tools:/app/tools\",\"Support:/app/support\",\"Settings:/app/settings\"]"
+   "detail": "{\"nav\":[\"Dashboard:/app/dashboard\",\"Broker Rebates:/app/rebates/forex\",\"Transactions:/app/rebates/transactions\",\"Withdraw:/app/rebates/withdraw\",\"Exness Turbo:/app/exness-turbo\",\"Daily Tasks:/app/rewards/tasks\",\"Rewards Shop:/app/rewards/shop\",\"Referral:/app/referral\",\"Academy:/app/academy\",\"Tools:/app/tools\",\"Support:/app/support\",\"Settings:/app/settings\"],\"sections\":[\"Overview\",\"Rebates\",\"Rewards\",\"Learn & tools\",\"Account\"]}"
   },
   {
    "id": "APP-54",
@@ -237,37 +237,43 @@
    "id": "APP-70",
    "name": "welcome: greeting by hour, name, Silver tier, UID chip",
    "pass": true,
-   "detail": "[\"Good morning\",\"Demo Trader\",\"Silver\",\"UID BCTDEMO01\"]"
+   "detail": "[\"Good afternoon\",\"Demo Trader\",\"Silver\",\"UID BCTDEMO01\"]"
   },
   {
    "id": "APP-71",
    "name": "quick actions (6) targets",
    "pass": true,
-   "detail": "[\"/app/rebates/connect?type=crypto\",\"/app/rebates/connect?type=forex\",\"/app/rebates/withdraw\",\"/app/rebates/transactions\",\"/app/rewards/tasks\",\"/app/referral\"]"
+   "detail": "[\"/app/rebates/connect?type=forex\",\"/app/rebates/withdraw\",\"/app/rebates/transactions\",\"/app/rewards/tasks\",\"/app/referral\",\"/app/exness-turbo\"]"
   },
   {
    "id": "APP-V260 / APP-72 / APP-73",
-   "name": "balance + KPI render for the mocked summary/stats",
+   "name": "balance + KPI render for the mocked summary/stats (lots instead of crypto volume)",
    "pass": true,
-   "detail": "{\"available\":\"$512.40\",\"withdrawn\":\"$300.00\",\"withdrawing\":\"$100.00\",\"rebatesToWallet\":\"$812.40\",\"earnedHint\":\"$37.50 cashback pending\",\"forexRebates\":\"$92.40\",\"cryptoVolume\":\"$2.5M\",\"volumeHint\":\"12.50 forex lots traded\",\"activeAccounts\":\"2\",\"accountsHint\":\"1 crypto · 1 forex\"}"
+   "detail": "{\"available\":\"$512.40\",\"withdrawn\":\"$300.00\",\"withdrawing\":\"$100.00\",\"rebatesToWallet\":\"$812.40\",\"earnedHint\":\"$37.50 cashback pending\",\"forexRebates\":\"$153.60\",\"activeAccounts\":\"2\",\"accountsHint\":\"2 of 3 brokers connected\",\"lots\":\"20.90\",\"lotsHint\":\"Across Exness, XM and Vantage\"}"
   },
   {
    "id": "APP-V261 / APP-74 / APP-75",
-   "name": "chart 6m: total $585.00, 7 monthly buckets, legend top-4 + Other",
+   "name": "chart 6m: total $585.00, 7 monthly buckets, legend Exness / XM / Vantage",
    "pass": true,
-   "detail": "{\"total\":\"$585.00\",\"x\":[\"Jun\",\"Jul\",\"Aug\",\"Sep\",\"Oct\",\"Nov\",\"Dec\"],\"legend\":[\"OKX\",\"Bybit\",\"Bitget\",\"BingX\",\"Other\"]}"
+   "detail": "{\"total\":\"$585.00\",\"x\":[\"Jun\",\"Jul\",\"Aug\",\"Sep\",\"Oct\",\"Nov\",\"Dec\"],\"legend\":[\"Exness\",\"XM\",\"Vantage\"]}"
   },
   {
    "id": "APP-76",
    "name": "chart drawing: y ticks $0..$160, stacked segments drawn",
    "pass": true,
-   "detail": "{\"y\":[\"$0\",\"$40\",\"$80\",\"$120\",\"$160\"],\"bars\":30}"
+   "detail": "{\"y\":[\"$0\",\"$40\",\"$80\",\"$120\",\"$160\"],\"bars\":18}"
   },
   {
-   "id": "APP-V262 / APP-77",
-   "name": "My Accounts: header + rows ordered by earned with status chips",
+   "id": "APP-77.v2",
+   "name": "broker cards: Exness / XM / Vantage with status, rebates, lots, partner codes (Exness bc1000) and partner links",
    "pass": true,
-   "detail": "{\"h\":\"3 Crypto · 1 Forex\",\"rows\":[\"OKX $420.00\",\"Exness $92.40\",\"Bybit $0.00 Pending\",\"Bitget $0.00 Rejected\"]}"
+   "detail": "[{\"slug\":\"exness\",\"st\":\"Connected\",\"earned\":\"$92.40\",\"lots\":\"12.50\",\"code\":\"bc1000\",\"open\":\"https://one.toexness.com/a/bc1000\",\"main\":\"View rebates\"},{\"slug\":\"xm\",\"st\":\"Connected\",\"earned\":\"$61.20\",\"lots\":\"8.40\",\"code\":\"BCGLOBAL\",\"open\":\"https://www.xm.com/\",\"main\":\"View rebates\"},{\"slug\":\"vantage\",\"st\":\"Pending review\",\"earned\":\"$0.00\",\"lots\":\"0.00\",\"code\":\"supervip\",\"open\":\"https://www.vantagemarkets.com/\",\"main\":\"View rebates\"}]"
+  },
+  {
+   "id": "APP-v2.steps",
+   "name": "next steps: open items first, done items (verified email, brokers) last",
+   "pass": true,
+   "detail": "[\"-Link Telegram\",\"-Turn on two-factor authentication\",\"-Invite a friend\",\"+Verify your email\",\"+Connect another broker\"]"
   },
   {
    "id": "APP-V263 / APP-78",
@@ -279,7 +285,7 @@
    "id": "APP-78.date",
    "name": "activity date \"Yesterday, HH:MM\" / \"Mon DD, HH:MM\"",
    "pass": true,
-   "detail": "[\"Yesterday, 08:46\",\"Nov 30, 08:46\"]"
+   "detail": "[\"Yesterday, 13:46\",\"Nov 30, 13:46\"]"
   },
   {
    "id": "APP-79",
@@ -315,7 +321,7 @@
    "id": "APP-76.tip",
    "name": "tooltip: month key, total, series values",
    "pass": true,
-   "detail": "Dec 2026$40.00OKX$20.00Bybit$10.00Bitget$5.00BingX$3.00Other$2.00"
+   "detail": "Dec 2026$40.00Exness$22.00XM$12.00Vantage$6.00"
   },
   {
    "id": "APP-72",
@@ -343,9 +349,9 @@
   },
   {
    "id": "APP-55.menu",
-   "name": "account menu: Settings, Sign Out (-> /app/logout)",
+   "name": "profile menu: Profile, Security, Withdrawal wallets, Support, Settings, Sign Out (-> /app/logout)",
    "pass": true,
-   "detail": "[[\"Settings\",\"/app/settings\"],[\"Sign Out\",\"/app/logout\"]]"
+   "detail": "[[\"Profile\",\"/app/settings/profile\"],[\"Security\",\"/app/settings/security\"],[\"Withdrawal wallets\",\"/app/settings/wallets\"],[\"Support\",\"/app/support\"],[\"Settings\",\"/app/settings\"],[\"Sign Out\",\"/app/logout\"]]"
   },
   {
    "id": "APP-67.menu",
@@ -361,9 +367,9 @@
   },
   {
    "id": "APP-53.group",
-   "name": "group toggle expands the Rebates sub-menu",
+   "name": "sidebar groups: 5 section headings, no hidden sub-menus, Connect-a-broker card",
    "pass": true,
-   "detail": "{\"open\":true,\"vis\":true}"
+   "detail": "{\"secs\":5,\"toggles\":0,\"side\":true}"
   },
   {
    "id": "APP-68",
@@ -381,7 +387,7 @@
    "id": "APP-63",
    "name": "ticker: marquee with duplicated aria-hidden copy, duration var, \"<label> · 24h change: ±x.xx%\" titles, region label",
    "pass": true,
-   "detail": "{\"n\":22,\"hidden\":\"true\",\"dur\":\"63s\",\"title\":\"XAU/USD · 24h change: -0.53%\",\"pill\":\"Connecting…\",\"region\":\"Market prices\"}"
+   "detail": "{\"n\":22,\"hidden\":\"true\",\"dur\":\"64s\",\"title\":\"XAU/USD · 24h change: -0.79%\",\"pill\":\"Connecting…\",\"region\":\"Market prices\"}"
   },
   {
    "id": "APP-9.errors",
@@ -399,19 +405,19 @@
    "id": "APP-136",
    "name": "390 px: no horizontal scroll; quick actions 3 cols; KPIs 2 cols; chart 220 px",
    "pass": true,
-   "detail": "{\"sw\":390,\"vw\":390,\"top\":\"block\",\"aside\":\"none\",\"bottom\":[[\"Rebates\",\"/app/rebates/crypto\",false],[\"Transactions\",\"/app/rebates/transactions\",false],[\"Dashboard\",\"/app/dashboard\",true],[\"Reward Hub\",\"/app/rewards/tasks\",false],[\"Settings\",\"/app/settings\",false]],\"qaCols\":3,\"kpiCols\":2,\"chartH\":220,\"bell\":\"/app/notifications\"}"
+   "detail": "{\"sw\":390,\"vw\":390,\"top\":\"block\",\"aside\":\"none\",\"bottom\":[[\"Home\",\"/app/dashboard\",true],[\"Rebates\",\"/app/rebates/forex\",false],[\"Connect\",\"/app/rebates/connect?type=forex\",false],[\"History\",\"/app/rebates/transactions\",false],[\"Rewards\",\"/app/rewards/tasks\",false]],\"qaCols\":3,\"kpiCols\":2,\"chartH\":220,\"bell\":\"/app/notifications\"}"
   },
   {
    "id": "APP-56.bars",
-   "name": "mobile chrome: top bar, no sidebar, bottom tabs Rebates/Transactions/Dashboard/Reward Hub/Settings (Dashboard active), bell -> notifications",
+   "name": "mobile chrome: top bar, no sidebar, docked bottom nav Home/Rebates/Connect/History/Rewards (Home active), bell -> notifications",
    "pass": true,
-   "detail": "[[\"Rebates\",\"/app/rebates/crypto\",false],[\"Transactions\",\"/app/rebates/transactions\",false],[\"Dashboard\",\"/app/dashboard\",true],[\"Reward Hub\",\"/app/rewards/tasks\",false],[\"Settings\",\"/app/settings\",false]]"
+   "detail": "[[\"Home\",\"/app/dashboard\",true],[\"Rebates\",\"/app/rebates/forex\",false],[\"Connect\",\"/app/rebates/connect?type=forex\",false],[\"History\",\"/app/rebates/transactions\",false],[\"Rewards\",\"/app/rewards/tasks\",false]]"
   },
   {
    "id": "APP-56.drawer",
    "name": "drawer: profile card -> settings, full nav + resources, EN/VI segmented, theme, Sign Out",
    "pass": true,
-   "detail": "{\"open\":true,\"name\":\"Demo Trader\",\"prof\":\"/app/settings\",\"items\":12,\"lang\":[\"EN\",\"VI\"],\"out\":\"/app/logout\",\"theme\":true}"
+   "detail": "{\"open\":true,\"name\":\"Demo Trader\",\"prof\":\"/app/settings\",\"items\":15,\"lang\":[\"EN\",\"VI\"],\"out\":\"/app/logout\",\"theme\":true}"
   },
   {
    "id": "APP-56.close",
@@ -459,31 +465,31 @@
    "id": "APP-V273 / APP-57",
    "name": "signed-out /app/dashboard -> /app/login?callbackUrl=%2Fapp%2Fdashboard…",
    "pass": true,
-   "detail": "http://localhost:4371/app/login?callbackUrl=%2Fapp%2Fdashboard%3Fdemo%3D1"
+   "detail": "http://localhost:4471/app/login?callbackUrl=%2Fapp%2Fdashboard%3Fdemo%3D1"
   },
   {
    "id": "APP-51",
    "name": "/app redirects to /app/login when signed out",
    "pass": true,
-   "detail": "http://localhost:4371/app/login"
+   "detail": "http://localhost:4471/app/login"
   },
   {
    "id": "APP-57.gate",
    "name": "signed-in user with email_verified_at = null is sent to /app/verify-email",
    "pass": true,
-   "detail": "http://localhost:4371/app/verify-email"
+   "detail": "http://localhost:4471/app/verify-email"
   },
   {
    "id": "APP-51.in",
    "name": "/app redirects to /app/dashboard when signed in",
    "pass": true,
-   "detail": "http://localhost:4371/app/dashboard"
+   "detail": "http://localhost:4471/app/dashboard"
   },
   {
    "id": "APP-8 / APP-130",
    "name": "/app/logout: POST /api/auth/logout, clears the session + user_info, -> /app/login",
    "pass": true,
-   "detail": "{\"url\":\"http://localhost:4371/app/login\",\"s\":[null,null,false]}"
+   "detail": "{\"url\":\"http://localhost:4471/app/login\",\"s\":[null,null,false]}"
   },
   {
    "id": "APP-1",
@@ -525,7 +531,7 @@
    "id": "APP-126.2fa",
    "name": "2FA step: temp token kept, 6-digit rule, recovery sanitiser, verify -> dashboard",
    "pass": true,
-   "detail": "{\"tf\":{\"vis\":true,\"tok\":\"demo-temp-token\"},\"e1\":\"Please enter the 6-digit code\",\"san\":\"abc12\",\"url\":\"http://localhost:4371/app/dashboard\"}"
+   "detail": "{\"tf\":{\"vis\":true,\"tok\":\"demo-temp-token\"},\"e1\":\"Please enter the 6-digit code\",\"san\":\"abc12\",\"url\":\"http://localhost:4471/app/dashboard\"}"
   },
   {
    "id": "APP-126.unverified",
@@ -537,13 +543,13 @@
    "id": "APP-126.callback",
    "name": "successful sign-in returns to callbackUrl (/app/referral)",
    "pass": true,
-   "detail": "http://localhost:4371/app/referral"
+   "detail": "http://localhost:4471/app/referral"
   },
   {
    "id": "APP-126.signedin",
    "name": "signed-in visitor of /app/login is sent to /app/dashboard",
    "pass": true,
-   "detail": "http://localhost:4371/app/dashboard"
+   "detail": "http://localhost:4471/app/dashboard"
   },
   {
    "id": "APP-126.google_error",
@@ -555,7 +561,7 @@
    "id": "APP-7 / APP-129.demo",
    "name": "Google button in demo mode goes through /app/auth/google and signs in the demo user",
    "pass": true,
-   "detail": "http://localhost:4371/app/dashboard"
+   "detail": "http://localhost:4471/app/dashboard"
   },
   {
    "id": "APP-2",
@@ -579,7 +585,7 @@
    "id": "APP-127.submit",
    "name": "register posts /api/auth/register and lands on the app (demo)",
    "pass": true,
-   "detail": "http://localhost:4371/app/dashboard"
+   "detail": "http://localhost:4471/app/dashboard"
   },
   {
    "id": "APP-3 / APP-128",
@@ -591,13 +597,13 @@
    "id": "APP-4 / APP-128",
    "name": "reset: missing token message, required/min 8/match rules, success -> /app/login after ~2 s",
    "pass": true,
-   "detail": "{\"noTok\":\"Invalid or missing reset token. Please request a new link.\",\"er\":[\"Password is required\",\"Please confirm your password\"],\"er2\":[\"Password must be at least 8 characters\",\"Passwords do not match\"],\"dt\":3091}"
+   "detail": "{\"noTok\":\"Invalid or missing reset token. Please request a new link.\",\"er\":[\"Password is required\",\"Please confirm your password\"],\"er2\":[\"Password must be at least 8 characters\",\"Passwords do not match\"],\"dt\":2401}"
   },
   {
    "id": "APP-80",
    "name": "Telegram link prompt (no telegram_id): 3 benefits, Link Now -> /app/settings/telegram, Maybe later snoozes 3 days",
    "pass": true,
-   "detail": "{\"t\":{\"t\":\"Link Telegram Account\",\"items\":3,\"link\":\"/app/settings/telegram\"},\"sn\":1796435258798}"
+   "detail": "{\"t\":{\"t\":\"Link Telegram Account\",\"items\":3,\"link\":\"/app/settings/telegram\"},\"sn\":1796453210438}"
   },
   {
    "id": "APP-60.bar",
@@ -609,19 +615,19 @@
    "id": "APP-5",
    "name": "verify email: shows the address, sends a code, digits only, 6-digit rule, success -> dashboard",
    "pass": true,
-   "detail": "{\"v\":{\"email\":\"demo@example.com\",\"sent\":true,\"resend\":true},\"bad\":{\"val\":\"12\",\"err\":\"The code is invalid or has expired.\"},\"url\":\"http://localhost:4371/app/dashboard\"}"
+   "detail": "{\"v\":{\"email\":\"demo@example.com\",\"sent\":true,\"resend\":true},\"bad\":{\"val\":\"12\",\"err\":\"The code is invalid or has expired.\"},\"url\":\"http://localhost:4471/app/dashboard\"}"
   },
   {
    "id": "APP-6",
    "name": "complete profile: required names, reserved-name rule, country, birth (format + past), gender; PUT /api/user/profile -> dashboard",
    "pass": true,
-   "detail": "{\"e1\":{\"firstName\":\"First name is required\",\"lastName\":\"Name cannot include Backcom, Admin, Support…\",\"country\":\"Please select your country\",\"birth\":\"Please enter a valid date\",\"gender\":\"Please select your gender\"},\"e2\":\"Please enter a valid date\",\"put\":true,\"url\":\"http://localhost:4371/app/dashboard\"}"
+   "detail": "{\"e1\":{\"firstName\":\"First name is required\",\"lastName\":\"Name cannot include Backcom, Admin, Support…\",\"country\":\"Please select your country\",\"birth\":\"Please enter a valid date\",\"gender\":\"Please select your gender\"},\"e2\":\"Please enter a valid date\",\"put\":true,\"url\":\"http://localhost:4471/app/dashboard\"}"
   },
   {
    "id": "APP-132",
-   "name": "skeletons in the static HTML: balance, 4 KPI values, chart, accounts x4, activity x5, campaigns x2",
+   "name": "skeletons in the static HTML: balance, 4 KPI values, chart, broker cards x3, activity x5, campaigns x2",
    "pass": true,
-   "detail": "{\"balance\":1,\"kpi\":4,\"chart\":2,\"acc\":4,\"act\":5,\"camps\":2}"
+   "detail": "{\"balance\":1,\"kpi\":4,\"chart\":2,\"acc\":3,\"act\":5,\"camps\":2}"
   },
   {
    "id": "APP-135",
@@ -631,7 +637,7 @@
   },
   {
    "id": "APP-69",
-   "name": "dashboard loads summary+stats, crypto+forex accounts, campaigns (tag Backcom, newest first), profile",
+   "name": "dashboard loads summary+stats, forex (broker) accounts, campaigns (tag Backcom, newest first), profile",
    "pass": true,
    "detail": "{\"want\":[1,2],\"total\":2,\"shown\":2,\"calls\":true}"
   },
@@ -639,13 +645,13 @@
    "id": "APP-81",
    "name": "email verification banner (profile.email_verified_at null): Resend -> POST /auth/email/resend {email}, 60 s cooldown key, \"Resend in Ns\", dismiss",
    "pass": true,
-   "detail": "{\"b0\":{\"shown\":true,\"label\":\"Resend verification email\"},\"b1\":{\"label\":\"Resend in 60s\",\"dis\":true,\"until\":1796176128670},\"post\":{\"p\":\"/api/auth/email/resend\",\"body\":{\"email\":\"banner@example.com\"}},\"gone\":true}"
+   "detail": "{\"b0\":{\"shown\":true,\"label\":\"Resend verification email\"},\"b1\":{\"label\":\"Resend in 60s\",\"dis\":true,\"until\":1796194075954},\"post\":{\"p\":\"/api/auth/email/resend\",\"body\":{\"email\":\"banner@example.com\"}},\"gone\":true}"
   },
   {
    "id": "APP-134",
-   "name": "live API: real answers used (no demo badge), X-Locale header sent, Pro tier, $15.0K volume, empty states",
+   "name": "live API: real answers used (no demo badge), X-Locale header sent, Pro tier, lots 0.00, empty states (3 brokers not connected)",
    "pass": true,
-   "detail": "{\"v\":{\"name\":\"Live User\",\"tier\":\"PRO\",\"bal\":\"$10.00\",\"vol\":\"$15.0K\",\"demo\":false,\"empty\":true,\"accEmpty\":true,\"act\":\"Chưa có giao dịch nào\",\"camps\":\"Hiện chưa có chiến dịch nào\"},\"seen\":[{\"m\":\"GET\",\"p\":\"/api/user/profile\",\"loc\":\"vi\"},{\"m\":\"GET\",\"p\":\"/api/market/ticker\",\"loc\":\"vi\"},{\"m\":\"GET\",\"p\":\"/api/user/notifications\",\"loc\":\"vi\"},{\"m\":\"GET\",\"p\":\"/api/user/dashboard/cashback-chart?period=6m\",\"loc\":\"vi\"}]}"
+   "detail": "{\"v\":{\"name\":\"Live User\",\"tier\":\"PRO\",\"bal\":\"$10.00\",\"lots\":\"0.00\",\"demo\":false,\"empty\":true,\"accEmpty\":true,\"act\":\"Chưa có giao dịch nào\",\"camps\":\"Hiện chưa có chiến dịch nào\"},\"seen\":[{\"m\":\"GET\",\"p\":\"/api/user/profile\",\"loc\":\"vi\"},{\"m\":\"GET\",\"p\":\"/api/market/ticker\",\"loc\":\"vi\"},{\"m\":\"GET\",\"p\":\"/api/user/notifications\",\"loc\":\"vi\"},{\"m\":\"GET\",\"p\":\"/api/user/dashboard/cashback-chart?period=6m\",\"loc\":\"vi\"}]}"
   },
   {
    "id": "APP-133",

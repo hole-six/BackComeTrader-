@@ -1,11 +1,14 @@
 /* Finance: withdrawals queue + audit (ADM-30..36), wallet reviews (ADM-40), transactions (ADM-37/38), crypto rebate
  * batches (ADM-25), Exness Turbo (ADM-26), affiliate import / data (ADM-27/28). OWNER: admin-ui. */
 import { $, $$, esc, L, fmt, cents, adminHref, ls, rel, date, dateTime, shortAddr, userName, initial, countryName, flag, download } from '../core.js';
+import { isSupportedVenue, cryptoOn, supportedNames } from '../venues.js';
 import { api, listOf, errText } from '../api.js';
 import { icon, pageHeader, card, kpi, badge, tag, empty, errorBox, toast, toastErr, confirm, openDialog, formDialog, otpDialog, otpBlock, wireOtp, fieldsHtml, readFields, wireFields, DataTable, tabsHtml, chipsHtml, selectHtml, userCell, exCell, exLogo, copyBtn, bars, sparkBars, donut, ring, hbars, legend, loading } from '../ui.js';
 
 const WD_ST = { pending: L('Chờ duyệt', 'Pending'), approved: L('Đã duyệt', 'Approved'), completed: L('Hoàn tất', 'Completed'), rejected: L('Từ chối', 'Rejected') };
 const NET = { TRC20: 'TRC20', BEP20: 'BEP20', ERC20: 'ERC20', SOL: 'Solana', BINANCE_UID: 'Binance Pay' };
+// UID-transfer networks tied to an exchange BackComTrader does not offer are not listed (the API marks them venue_hidden)
+const netOffered = (n) => !n.venue_hidden && !(n.exchange && !isSupportedVenue(n.exchange)) && !(/^binance/i.test(n.code || '') && !isSupportedVenue('binance'));
 const amt = (t) => Math.abs(cents(t, 'amount'));
 const riskPill = (r) => (r ? `<span class="ad-risk ${r.level}" data-tip="${esc(r.flags.slice(0, 4).map((f) => f.text).join('<br>') || L('Không có cờ', 'No flags'))}">${r.score} ${r.level === 'high' ? L('cao', 'high') : r.level === 'medium' ? L('TB', 'med') : L('thấp', 'low')}</span>` : '<span class="ad-risk none">—</span>');
 
@@ -27,7 +30,7 @@ export async function requests(ctx) {
   <div class="ad-stack"><div class="ad-grid ad-g4" data-kpis>${'<div class="ad-card pad">' + loading(3) + '</div>'}</div><div data-por></div>
   <div class="ad-split"><div data-table></div><aside class="ad-side-panel ad-card" data-qv><div class="ad-qv-empty">${icon('eye', 's6')}<p class="ad-b" style="margin-top:.5rem;color:var(--ad-text-2)">${L('Chọn một lệnh để xem nhanh', 'Pick a request for a quick look')}</p><p class="ad-xs" style="margin-top:.25rem">${L('Điểm rủi ro, đối soát ví, nguồn cashback và lịch sử rút của khách hiện ở đây.', 'Risk score, wallet reconciliation, cashback sources and the customer\'s withdrawal history show here.')}</p></div></aside></div></div>`;
   const risk = {}; let counts = {};
-  const netR = await api.get('/api/admin/networks'); const nets = netR.ok ? listOf(netR).rows : [];
+  const netR = await api.get('/api/admin/networks'); const nets = (netR.ok ? listOf(netR).rows : []).filter(netOffered);
   nets.forEach((n) => { if (n.code && !NET[n.code] && n.label) NET[n.code] = n.label; }); // live network keys (tron, bsc, *_internal_transfer) -> their names
   const table = new DataTable($('[data-table]', el), {
     id: 'requests', exportName: 'payout-requests', perPage: 15,
@@ -392,7 +395,7 @@ export async function affiliateImport(ctx) {
   const { el } = ctx;
   const exs = await exOptions();
   const fields = [{ name: 'file', label: L('File dữ liệu', 'Data file'), type: 'file', accept: '.xlsx,.xls,.csv', hint: '.xlsx, .xls, .csv up to 10MB', span: 2, required: true, validate: (f) => (f && f.size > 10 * 1048576 ? L('File tối đa 10MB', 'Max file size is 10MB') : f && !/\.(xlsx|xls|csv)$/i.test(f.name) ? L('Chỉ nhận .xlsx, .xls, .csv', 'Only .xlsx, .xls, .csv') : null) }, { name: 'exchange_id', label: 'Exchange', type: 'select', required: true, options: [['', L('Chọn sàn', 'Select an exchange')], ...exs.map((x) => [x.id, x.name])] }, { name: '_q', type: 'html', html: `<div class="ad-field"><span class="ad-label">Quick Select</span><div class="ad-row"><button type="button" class="ad-chip" data-qs="week">Last Week</button><button type="button" class="ad-chip" data-qs="month">Last Month</button></div></div>` }, { name: 'import_time_from', label: 'Import Time From', type: 'date', required: true }, { name: 'import_time_to', label: 'Import Time To', type: 'date', required: true, validate: (v, a) => (v && a.import_time_from && a.import_time_from >= v ? L('"From" phải trước "To"', '"From" must be before "To"') : null) }];
-  el.innerHTML = `${pageHeader({ title: 'Affiliate Import', desc: L('Import affiliate data from Excel/CSV files for exchanges', 'Import affiliate data from Excel/CSV files for exchanges') })}<div class="ad-stack"><section class="ad-fsec"><h3>${L('1. Chọn file & kỳ', '1. File & period')}</h3><form class="ad-fgrid" novalidate data-form>${fieldsHtml(fields)}</form><div class="ad-factions" style="padding:0 1.25rem 1.25rem"><button type="button" class="ad-btn" data-preview>${icon('eye')}Preview Data</button></div></section><div data-preview-box></div><div data-result></div></div>`;
+  el.innerHTML = `${pageHeader({ title: 'Affiliate Import', desc: L(`Nhập file báo cáo hoa hồng (Excel/CSV) của ${supportedNames().join(', ')} để cộng hoàn phí vào ví khách.`, `Import commission reports (Excel/CSV) from ${supportedNames().join(', ')} to credit customer rebates.`) })}<div class="ad-stack"><section class="ad-fsec"><h3>${L('1. Chọn file & kỳ', '1. File & period')}</h3><form class="ad-fgrid" novalidate data-form>${fieldsHtml(fields)}</form><div class="ad-factions" style="padding:0 1.25rem 1.25rem"><button type="button" class="ad-btn" data-preview>${icon('eye')}Preview Data</button></div></section><div data-preview-box></div><div data-result></div></div>`;
   const form = $('[data-form]', el); wireFields(form);
   let preview = null; let formVals = null;
   el.addEventListener('click', async (e) => {
@@ -437,7 +440,8 @@ export async function affiliateImport(ctx) {
     toast(L('Import xong', 'Import finished'));
   };
 }
-const exOptions = async (type) => { const r = await api.get('/api/admin/exchanges/filter'); return r.ok ? listOf(r).rows.filter((e) => !type || e.broker_type === type) : []; };
+// venue pickers (affiliate import / data): only the offered brokers; crypto venues only while crypto is offered
+const exOptions = async (type) => { const r = await api.get('/api/admin/exchanges/filter'); return r.ok ? listOf(r).rows.filter((e) => (!type || e.broker_type === type) && isSupportedVenue(e) && (e.broker_type !== 'crypto' || cryptoOn())) : []; };
 
 // ================================================================================================ /admin/affiliate-data
 export async function affiliateData(ctx) {

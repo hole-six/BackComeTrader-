@@ -100,7 +100,7 @@ export class Users {
   markVerified(id) { const t = this.now(); this.q.verify.run(t, t, id); }
   linkGoogle(id, { sub, picture, name }) { const t = this.now(); this.q.linkGoogle.run(sub, picture || null, name || '', t, t, id); }
 
-  /** Public shape returned to the browser (a subset of app.backcom.io's /api/user/profile). */
+  /** Public shape returned to the browser (a subset of the source app's /api/user/profile). */
   toPublic(u) {
     if (!u) return null;
     return {

@@ -1,10 +1,12 @@
 /* Rewards: campaigns (ADM-54), events (ADM-50), inventory (ADM-51), reward histories (ADM-52). OWNER: admin-ui. */
 import { $, $$, esc, L, fmt, cents, adminHref, date, dateTime, userName } from '../core.js';
+import { isSupportedVenue } from '../venues.js';
 import { api, listOf, errText } from '../api.js';
 import { icon, pageHeader, card, kpi, badge, tag, empty, errorBox, toast, toastErr, confirm, openDialog, formDialog, fieldsHtml, readFields, wireFields, DataTable, tabsHtml, selectHtml, exLogo, loading } from '../ui.js';
 import { listPage, formPage, detailPage, statsPage, del, autoSlug, yesNo } from './_kit.js';
 
-const exOptions = async () => { const r = await api.get('/api/admin/exchanges/filter'); return r.ok ? listOf(r).rows : []; };
+// campaigns can only target an offered broker (Supported brokers; the API answers venue_hidden otherwise)
+const exOptions = async () => { const r = await api.get('/api/admin/exchanges/filter'); return r.ok ? listOf(r).rows.filter((x) => isSupportedVenue(x)) : []; };
 const TAGS = [['ongoing', 'On going'], ['ended', 'Ended'], ['coming_soon', 'Coming soon'], ['exclusive', 'Exclusive']];
 const phase = (e) => { const n = Date.now(); const s = e.start_date ? new Date(e.start_date) : null; const x = e.end_date ? new Date(e.end_date) : null; if ((s && isNaN(s)) || (x && isNaN(x))) return ['error', L('Ngày lỗi', 'Invalid date'), 'danger']; if (s && n < s) return ['upcoming', L('Sắp diễn ra', 'Upcoming'), 'warn']; if (x && n > x) return ['ended', L('Đã kết thúc', 'Ended'), 'muted']; return ['ongoing', L('Đang diễn ra', 'Ongoing'), 'success']; };
 

@@ -56,13 +56,13 @@ describe('email/password auth', () => {
     const link = linkFrom(verifyMail, '/api/auth/verify?token=');
     const v = await c.get(link.replace(ORIGIN, ''));
     assert.equal(v.status, 302);
-    assert.equal(v.location, '/app/login?verified=1');
+    assert.equal(v.location, '/vi/app/login?verified=1', 'a VI user lands on the VI app');
     const welcome = (await t.mails()).at(-1);
     assert.match(welcome.subject, /Chào mừng/);
 
     // Second click (mail scanners pre-open links) still counts as verified.
     const again = await c.get(link.replace(ORIGIN, ''));
-    assert.equal(again.location, '/app/login?verified=1');
+    assert.equal(again.location, '/vi/app/login?verified=1');
 
     const login = await c.post('/api/auth/login', { email: 'ANN@example.com', password: PW });
     assert.equal(login.status, 200);

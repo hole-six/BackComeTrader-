@@ -1,8 +1,8 @@
 {
-  "base": "http://localhost:4373",
-  "at": "2026-12-02T02:32:39.221Z",
-  "passed": 7,
-  "total": 7,
+  "base": "http://localhost:4471",
+  "at": "2026-12-02T06:48:16.667Z",
+  "passed": 144,
+  "total": 144,
   "results": [
     {
       "id": "APP-V.load",
@@ -11,10 +11,562 @@
       "detail": "[]"
     },
     {
+      "id": "APP-V18",
+      "name": "points compact h(x) {\"x\":0}",
+      "pass": true,
+      "detail": "{\"got\":\"0\",\"expected\":\"0\"}"
+    },
+    {
+      "id": "APP-V19",
+      "name": "points compact h(x) {\"x\":500}",
+      "pass": true,
+      "detail": "{\"got\":\"500\",\"expected\":\"500\"}"
+    },
+    {
+      "id": "APP-V20",
+      "name": "points compact h(x) {\"x\":1000}",
+      "pass": true,
+      "detail": "{\"got\":\"1K\",\"expected\":\"1K\"}"
+    },
+    {
+      "id": "APP-V21",
+      "name": "points compact h(x) {\"x\":1500}",
+      "pass": true,
+      "detail": "{\"got\":\"1.5K\",\"expected\":\"1.5K\"}"
+    },
+    {
+      "id": "APP-V22",
+      "name": "points compact h(x) {\"x\":10000}",
+      "pass": true,
+      "detail": "{\"got\":\"10K\",\"expected\":\"10K\"}"
+    },
+    {
+      "id": "APP-V23",
+      "name": "points compact h(x) {\"x\":500000}",
+      "pass": true,
+      "detail": "{\"got\":\"500K\",\"expected\":\"500K\"}"
+    },
+    {
+      "id": "APP-V24",
+      "name": "points compact h(x) {\"x\":1250000}",
+      "pass": true,
+      "detail": "{\"got\":\"1.3M\",\"expected\":\"1.3M\"}"
+    },
+    {
+      "id": "APP-V25",
+      "name": "points compact h(x) {\"x\":10000000}",
+      "pass": true,
+      "detail": "{\"got\":\"10M\",\"expected\":\"10M\"}"
+    },
+    {
+      "id": "APP-V33",
+      "name": "support ticket relative time {\"date\":\"2026-12-01T11:59:30Z\",\"lang\":\"en\"}",
+      "pass": true,
+      "detail": "{\"got\":\"just now\",\"expected\":\"just now\"}"
+    },
+    {
+      "id": "APP-V34",
+      "name": "support ticket relative time {\"date\":\"2026-12-01T11:00:00Z\",\"lang\":\"vi\"}",
+      "pass": true,
+      "detail": "{\"got\":\"1 giờ trước\",\"expected\":\"1 giờ trước\"}"
+    },
+    {
+      "id": "APP-V35",
+      "name": "support ticket relative time {\"date\":\"2026-11-20T12:00:00Z\",\"lang\":\"en\"}",
+      "pass": true,
+      "detail": "{\"got\":\"11d ago\",\"expected\":\"11d ago\"}"
+    },
+    {
+      "id": "APP-V111",
+      "name": "per-friend milestones/reward/left (10 USDT per 1M, max 10M, min 1M) {\"volume\":0}",
+      "pass": true,
+      "detail": "{\"got\":{\"milestones\":0,\"reward\":0,\"maxed\":false,\"left\":1000000,\"partialPct\":0},\"expected\":{\"milestones\":0,\"reward\":0,\"maxed\":false,\"left\":1000000,\"partialPct\":0}}"
+    },
+    {
+      "id": "APP-V112",
+      "name": "per-friend milestones/reward/left (10 USDT per 1M, max 10M, min 1M) {\"volume\":999999}",
+      "pass": true,
+      "detail": "{\"got\":{\"milestones\":0,\"reward\":0,\"maxed\":false,\"left\":1,\"partialPct\":99.9999},\"expected\":{\"milestones\":0,\"reward\":0,\"maxed\":false,\"left\":1,\"partialPct\":99.9999}}"
+    },
+    {
+      "id": "APP-V113",
+      "name": "per-friend milestones/reward/left (10 USDT per 1M, max 10M, min 1M) {\"volume\":1000000}",
+      "pass": true,
+      "detail": "{\"got\":{\"milestones\":1,\"reward\":10,\"maxed\":false,\"left\":1000000,\"partialPct\":0},\"expected\":{\"milestones\":1,\"reward\":10,\"maxed\":false,\"left\":1000000,\"partialPct\":0}}"
+    },
+    {
+      "id": "APP-V114",
+      "name": "per-friend milestones/reward/left (10 USDT per 1M, max 10M, min 1M) {\"volume\":2500000}",
+      "pass": true,
+      "detail": "{\"got\":{\"milestones\":2,\"reward\":20,\"maxed\":false,\"left\":500000,\"partialPct\":50},\"expected\":{\"milestones\":2,\"reward\":20,\"maxed\":false,\"left\":500000,\"partialPct\":50}}"
+    },
+    {
+      "id": "APP-V115",
+      "name": "per-friend milestones/reward/left (10 USDT per 1M, max 10M, min 1M) {\"volume\":9999999}",
+      "pass": true,
+      "detail": "{\"got\":{\"milestones\":9,\"reward\":90,\"maxed\":false,\"left\":1,\"partialPct\":99.9999},\"expected\":{\"milestones\":9,\"reward\":90,\"maxed\":false,\"left\":1,\"partialPct\":99.9999}}"
+    },
+    {
+      "id": "APP-V116",
+      "name": "per-friend milestones/reward/left (10 USDT per 1M, max 10M, min 1M) {\"volume\":10000000}",
+      "pass": true,
+      "detail": "{\"got\":{\"milestones\":10,\"reward\":100,\"maxed\":true,\"left\":0,\"partialPct\":0},\"expected\":{\"milestones\":10,\"reward\":100,\"maxed\":true,\"left\":0,\"partialPct\":0}}"
+    },
+    {
+      "id": "APP-V117",
+      "name": "per-friend milestones/reward/left (10 USDT per 1M, max 10M, min 1M) {\"volume\":25000000}",
+      "pass": true,
+      "detail": "{\"got\":{\"milestones\":10,\"reward\":100,\"maxed\":true,\"left\":0,\"partialPct\":0},\"expected\":{\"milestones\":10,\"reward\":100,\"maxed\":true,\"left\":0,\"partialPct\":0}}"
+    },
+    {
+      "id": "APP-V118",
+      "name": "check-in state (max 7, now 2026-12-01T12:00Z) {\"status\":{\"streak\":0,\"last_checkin\":null}}",
+      "pass": true,
+      "detail": "{\"got\":{\"doneToday\":false,\"current\":1,\"done\":0},\"expected\":{\"doneToday\":false,\"current\":1,\"done\":0}}"
+    },
+    {
+      "id": "APP-V119",
+      "name": "check-in state (max 7, now 2026-12-01T12:00Z) {\"status\":{\"streak\":3,\"last_checkin\":\"2026-11-30\"}}",
+      "pass": true,
+      "detail": "{\"got\":{\"doneToday\":false,\"current\":4,\"done\":3},\"expected\":{\"doneToday\":false,\"current\":4,\"done\":3}}"
+    },
+    {
+      "id": "APP-V120",
+      "name": "check-in state (max 7, now 2026-12-01T12:00Z) {\"status\":{\"streak\":7,\"last_checkin\":\"2026-11-30\"}}",
+      "pass": true,
+      "detail": "{\"got\":{\"doneToday\":false,\"current\":1,\"done\":0},\"expected\":{\"doneToday\":false,\"current\":1,\"done\":0}}"
+    },
+    {
+      "id": "APP-V121",
+      "name": "check-in state (max 7, now 2026-12-01T12:00Z) {\"status\":{\"streak\":4,\"last_checkin\":\"2026-12-01\"}}",
+      "pass": true,
+      "detail": "{\"got\":{\"doneToday\":true,\"current\":4,\"done\":4},\"expected\":{\"doneToday\":true,\"current\":4,\"done\":4}}"
+    },
+    {
+      "id": "APP-V122",
+      "name": "check-in state (max 7, now 2026-12-01T12:00Z) {\"status\":{\"streak\":5,\"last_checkin\":\"2026-11-28\"}}",
+      "pass": true,
+      "detail": "{\"got\":{\"doneToday\":false,\"current\":1,\"done\":0},\"expected\":{\"doneToday\":false,\"current\":1,\"done\":0}}"
+    },
+    {
+      "id": "APP-V123",
+      "name": "points for day d (config map) {\"day\":1,\"config\":{\"1\":1000,\"2\":2000,\"3\":3000,\"4\":4000,\"5\":5000,\"6\":60",
+      "pass": true,
+      "detail": "{\"got\":1000,\"expected\":1000}"
+    },
+    {
+      "id": "APP-V124",
+      "name": "points for day d (config map) {\"day\":6,\"config\":{\"1\":1000,\"2\":2000,\"3\":3000,\"4\":4000,\"5\":5000,\"6\":60",
+      "pass": true,
+      "detail": "{\"got\":6000,\"expected\":6000}"
+    },
+    {
+      "id": "APP-V125",
+      "name": "points for day d (config map) {\"day\":7,\"config\":{\"1\":1000,\"2\":2000,\"3\":3000,\"4\":4000,\"5\":5000,\"6\":60",
+      "pass": true,
+      "detail": "{\"got\":10000,\"expected\":10000}"
+    },
+    {
+      "id": "APP-V126",
+      "name": "points for day (array config) {\"day\":2,\"config\":[100,200]}",
+      "pass": true,
+      "detail": "{\"got\":200,\"expected\":200}"
+    },
+    {
+      "id": "APP-V127",
+      "name": "countdown to next 00:00 UTC {\"now\":\"2026-12-01T12:00:00Z\"}",
+      "pass": true,
+      "detail": "{\"got\":\"12:00:00\",\"expected\":\"12:00:00\"}"
+    },
+    {
+      "id": "APP-V128",
+      "name": "task kind from event.type {\"type\":\"okx_1m_volume\"}",
+      "pass": true,
+      "detail": "{\"got\":{\"kind\":\"volume\",\"exchange\":\"okx\",\"level\":1},\"expected\":{\"kind\":\"volume\",\"exchange\":\"okx\",\"level\":1}}"
+    },
+    {
+      "id": "APP-V129",
+      "name": "task kind from event.type {\"type\":\"bybit_2.5m_volume\"}",
+      "pass": true,
+      "detail": "{\"got\":{\"kind\":\"volume\",\"exchange\":\"bybit\",\"level\":2.5},\"expected\":{\"kind\":\"volume\",\"exchange\":\"bybit\",\"level\":2.5}}"
+    },
+    {
+      "id": "APP-V130",
+      "name": "task kind from event.type {\"type\":\"social\"}",
+      "pass": true,
+      "detail": "{\"got\":{\"kind\":\"social\"},\"expected\":{\"kind\":\"social\"}}"
+    },
+    {
+      "id": "APP-V131",
+      "name": "task kind from event.type {\"type\":\"join_telegram_group\"}",
+      "pass": true,
+      "detail": "{\"got\":{\"kind\":\"special\"},\"expected\":{\"kind\":\"special\"}}"
+    },
+    {
+      "id": "APP-V132",
+      "name": "unclaimable reason -> i18n key {\"reason\":\"Telegram not linked\"}",
+      "pass": true,
+      "detail": "{\"got\":\"v2.r_tg_link\",\"expected\":\"v2.r_tg_link\"}"
+    },
+    {
+      "id": "APP-V133",
+      "name": "unclaimable reason -> i18n key {\"reason\":\"Please join our Telegram group\"}",
+      "pass": true,
+      "detail": "{\"got\":\"v2.r_tg_join\",\"expected\":\"v2.r_tg_join\"}"
+    },
+    {
+      "id": "APP-V134",
+      "name": "unclaimable reason -> i18n key {\"reason\":\"No approved exchange found\"}",
+      "pass": true,
+      "detail": "{\"got\":\"v2.r_first\",\"expected\":\"v2.r_first\"}"
+    },
+    {
+      "id": "APP-V135",
+      "name": "unclaimable reason -> i18n key {\"reason\":\"Need 2 approved exchanges with volume, have 1\"}",
+      "pass": true,
+      "detail": "{\"got\":\"v2.r_need_ex{need:2,have:1}\",\"expected\":\"v2.r_need_ex{need:2,have:1}\"}"
+    },
+    {
+      "id": "APP-V136",
+      "name": "unclaimable reason -> i18n key {\"reason\":\"\"}",
+      "pass": true,
+      "detail": "{\"got\":null,\"expected\":null}"
+    },
+    {
+      "id": "APP-V137",
+      "name": "reward item state v(item, points) {\"item\":{\"remaining_stock\":0,\"point\":1,\"limit_per_user\":0},\"points\":10",
+      "pass": true,
+      "detail": "{\"got\":\"out\",\"expected\":\"out\"}"
+    },
+    {
+      "id": "APP-V138",
+      "name": "reward item state v(item, points) {\"item\":{\"remaining_stock\":5,\"point\":1,\"limit_per_user\":1,\"user_remain",
+      "pass": true,
+      "detail": "{\"got\":\"limit\",\"expected\":\"limit\"}"
+    },
+    {
+      "id": "APP-V139",
+      "name": "reward item state v(item, points) {\"item\":{\"remaining_stock\":5,\"point\":500000,\"limit_per_user\":0},\"point",
+      "pass": true,
+      "detail": "{\"got\":\"short\",\"expected\":\"short\"}"
+    },
+    {
+      "id": "APP-V140",
+      "name": "reward item state v(item, points) {\"item\":{\"remaining_stock\":5,\"point\":500000,\"limit_per_user\":0},\"point",
+      "pass": true,
+      "detail": "{\"got\":\"ok\",\"expected\":\"ok\"}"
+    },
+    {
+      "id": "APP-V141",
+      "name": "progress bar % = min(100,max(2,p/c*100)) {\"points\":0,\"cost\":500000}",
+      "pass": true,
+      "detail": "{\"got\":2,\"expected\":2}"
+    },
+    {
+      "id": "APP-V142",
+      "name": "progress bar % = min(100,max(2,p/c*100)) {\"points\":250000,\"cost\":500000}",
+      "pass": true,
+      "detail": "{\"got\":50,\"expected\":50}"
+    },
+    {
+      "id": "APP-V143",
+      "name": "progress bar % = min(100,max(2,p/c*100)) {\"points\":900000,\"cost\":500000}",
+      "pass": true,
+      "detail": "{\"got\":100,\"expected\":100}"
+    },
+    {
+      "id": "APP-V144",
+      "name": "reward display name {\"item\":{\"type\":\"cash\",\"cash_amount\":5,\"name\":\"X\",\"en_name\":\"Y\"},\"lang",
+      "pass": true,
+      "detail": "{\"got\":\"Voucher 5 USDT\",\"expected\":\"Voucher 5 USDT\"}"
+    },
+    {
+      "id": "APP-V145",
+      "name": "reward display name (gift, vi/en) {\"item\":{\"type\":\"swag\",\"name\":\"Áo Thun Backcom\",\"en_name\":\"Backcom Tsh",
+      "pass": true,
+      "detail": "{\"got\":[\"Áo Thun Backcom\",\"Backcom Tshirt\"],\"expected\":[\"Áo Thun Backcom\",\"Backcom Tshirt\"]}"
+    },
+    {
+      "id": "APP-V146",
+      "name": "redeem recipientInfo rule {\"isCash\":true,\"recipientInfo\":\"\"}",
+      "pass": true,
+      "detail": "{\"got\":true,\"expected\":true}"
+    },
+    {
+      "id": "APP-V147",
+      "name": "redeem recipientInfo rule {\"isCash\":false,\"recipientInfo\":\"short\"}",
+      "pass": true,
+      "detail": "{\"got\":false,\"expected\":false}"
+    },
+    {
+      "id": "APP-V148",
+      "name": "redeem recipientInfo rule {\"isCash\":false,\"recipientInfo\":\"12 Some Street, HCMC\"}",
+      "pass": true,
+      "detail": "{\"got\":true,\"expected\":true}"
+    },
+    {
+      "id": "APP-V200",
+      "name": "name rule GC (first/last name) {\"name\":\"Hoa\"}",
+      "pass": true,
+      "detail": "{\"got\":null,\"expected\":null}"
+    },
+    {
+      "id": "APP-V201",
+      "name": "name rule GC (first/last name) {\"name\":\"  Jane   Doe \"}",
+      "pass": true,
+      "detail": "{\"got\":null,\"expected\":null}"
+    },
+    {
+      "id": "APP-V202",
+      "name": "name rule GC (first/last name) {\"name\":\"jane@x.com\"}",
+      "pass": true,
+      "detail": "{\"got\":\"email\",\"expected\":\"email\"}"
+    },
+    {
+      "id": "APP-V203",
+      "name": "name rule GC (first/last name) {\"name\":\"www.site.com\"}",
+      "pass": true,
+      "detail": "{\"got\":\"link\",\"expected\":\"link\"}"
+    },
+    {
+      "id": "APP-V204",
+      "name": "name rule GC (first/last name) {\"name\":\"Ann<b>\"}",
+      "pass": true,
+      "detail": "{\"got\":\"symbols\",\"expected\":\"symbols\"}"
+    },
+    {
+      "id": "APP-V205",
+      "name": "name rule GC (first/last name) {\"name\":\"Ann 12345\"}",
+      "pass": true,
+      "detail": "{\"got\":\"digits\",\"expected\":\"digits\"}"
+    },
+    {
+      "id": "APP-V206",
+      "name": "name rule GC (first/last name) {\"name\":\"12\"}",
+      "pass": true,
+      "detail": "{\"got\":\"no_letter\",\"expected\":\"no_letter\"}"
+    },
+    {
+      "id": "APP-V207",
+      "name": "name rule GC (first/last name) {\"name\":\"Backcom Support\"}",
+      "pass": true,
+      "detail": "{\"got\":\"reserved\",\"expected\":\"reserved\"}"
+    },
+    {
+      "id": "APP-V208",
+      "name": "name rule GC (first/last name) {\"name\":\"Hỗ trợ khách hàng\"}",
+      "pass": true,
+      "detail": "{\"got\":\"reserved\",\"expected\":\"reserved\"}"
+    },
+    {
+      "id": "APP-V209",
+      "name": "name rule GC (first/last name) {\"name\":\"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\"}",
+      "pass": true,
+      "detail": "{\"got\":\"too_long\",\"expected\":\"too_long\"}"
+    },
+    {
+      "id": "APP-V210",
+      "name": "name rule GC (first/last name) {\"name\":\"Nguyễn Văn A\"}",
+      "pass": true,
+      "detail": "{\"got\":null,\"expected\":null}"
+    },
+    {
+      "id": "APP-V226",
+      "name": "create ticket enabled when subject>=3 && content>=5 {\"subject\":\"Hi\",\"content\":\"Hello\"}",
+      "pass": true,
+      "detail": "{\"got\":false,\"expected\":false}"
+    },
+    {
+      "id": "APP-V227",
+      "name": "create ticket enabled when subject>=3 && content>=5 {\"subject\":\"Hey\",\"content\":\"Hello\"}",
+      "pass": true,
+      "detail": "{\"got\":true,\"expected\":true}"
+    },
+    {
+      "id": "APP-V228",
+      "name": "create ticket enabled when subject>=3 && content>=5 {\"subject\":\"Hey\",\"content\":\"Hell\"}",
+      "pass": true,
+      "detail": "{\"got\":false,\"expected\":false}"
+    },
+    {
+      "id": "APP-V229",
+      "name": "quiz pass {\"score\":80,\"pass_score\":80}",
+      "pass": true,
+      "detail": "{\"got\":true,\"expected\":true}"
+    },
+    {
+      "id": "APP-V230",
+      "name": "quiz pass {\"score\":79,\"pass_score\":80}",
+      "pass": true,
+      "detail": "{\"got\":false,\"expected\":false}"
+    },
+    {
+      "id": "APP-V268",
+      "name": "demo check-in config = live config (max 7, 1K…6K, 10K)",
+      "pass": true,
+      "detail": "{\"max_streak\":7,\"points_per_day\":{\"1\":1000,\"2\":2000,\"3\":3000,\"4\":4000,\"5\":5000,\"6\":6000,\"7\":10000}}"
+    },
+    {
+      "id": "APP-V269",
+      "name": "demo inventory = live costs and cash amounts (8 items, order kept; gift names are demo)",
+      "pass": true,
+      "detail": "[[500000,5],[1000000,10],[1000000,null],[2000000,20],[3000000,30],[5000000,50],[5000000,null],[10000000,100]]"
+    },
+    {
+      "id": "APP-V271",
+      "name": "demo referral config = live config (10 USDT / 1M, max 10M, min 1M)",
+      "pass": true,
+      "detail": "{\"referral_reward_per_million\":10,\"referral_max_volume_millions\":10,\"min_volume\":1000000}"
+    },
+    {
+      "id": "APP-V268.labels",
+      "name": "day tiles show 1K 2K 3K 4K 5K 6K 10K",
+      "pass": true,
+      "detail": "[\"1K\",\"2K\",\"3K\",\"4K\",\"5K\",\"6K\",\"10K\"]"
+    },
+    {
+      "id": "APP-119",
+      "name": "name rule: \"backcomtrader\" reserved, unchanged value accepted, zero-width stripped, VI reserved",
+      "pass": true,
+      "detail": "[\"reserved\",null,null,\"reserved\"]"
+    },
+    {
+      "id": "APP-120",
+      "name": "security rules: required / min 8 / mismatch, OTP 6 digits, recovery >= 6 sanitised to 10 alnum",
+      "pass": true,
+      "detail": "[\"required\",\"min_length\",\"mismatch\",null,false,true,true,false,\"abcdef1234\"]"
+    },
+    {
+      "id": "APP-121",
+      "name": "wallet rules: address required, label <= 100, internal-transfer detection + normalisation, address shorten",
+      "pass": true,
+      "detail": "[{\"address\":\"address_required\"},{\"label\":\"label_max\"},null,true,true,false,\"okx_internal_transfer\",\"TQn9Y2kh…KcbLSE\"]"
+    },
+    {
+      "id": "APP-112",
+      "name": "segment bar (2 full, 3rd 50 %), friends sort Most volume / Newest, search by uid",
+      "pass": true,
+      "detail": "[100,100,50,0,0,\"Bob\",\"Ann\",\"Ann\",\"Bob\",\"Bob\"]"
+    },
+    {
+      "id": "APP-111",
+      "name": "points history totals exclude reward_deduction (earned 1000, spent 500000)",
+      "pass": true,
+      "detail": "{\"rows\":[{\"type\":\"checkin\",\"points_earned\":1000,\"points_spent\":0},{\"type\":\"redeem\",\"points_earned\":0,\"points_spent\":500000}],\"earned\":1000,\"spent\":500000}"
+    },
+    {
+      "id": "APP-109",
+      "name": "volume tasks grouped by exchange: current = max \"have X.XM\", next target, claimable sum, claimable group first, connect CTA",
+      "pass": true,
+      "detail": "[[\"okx\",80000,2.4,false,5],[\"bybit\",0,0,true,1]]"
+    },
+    {
       "id": "APP-114",
       "name": "quiz score %, course progress %, not_started status, level filter",
       "pass": true,
       "detail": "[80,50,\"not_started\",1]"
+    },
+    {
+      "id": "APP-116",
+      "name": "ticket id must be digits; relative time VI/EN",
+      "pass": true,
+      "detail": "[true,false,\"1 ngày trước\",\"5m ago\"]"
+    },
+    {
+      "id": "APP-18",
+      "name": "Tasks screen renders (h1, points card, check-in, tasks) with demo badge and no errors",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "id": "APP-107",
+      "name": "points balance 650K and next reward \"Voucher 10 USDT\" with progress \"650K / 1M\" + Redeem link",
+      "pass": true,
+      "detail": "{\"pts\":\"Your points 605.38KRedeem Next: Voucher 10 USDT650K / 1M350K points to go · 1 reward ready to redeem\",\"next\":\"Next: Voucher 10 USDT650K / 1M350K points to go · 1 reward ready to redeem\"}"
+    },
+    {
+      "id": "APP-108.hint",
+      "name": "reset hint shows local time of 00:00 UTC (07:00 AM in ICT) and the restart rule",
+      "pass": true,
+      "detail": "Days reset at 00:00 UTC (07:00 AM your time). Missing a day restarts from day 1."
+    },
+    {
+      "id": "APP-108",
+      "name": "7 day tiles; Check in +1K moves to done-today with a live HH:MM:SS countdown and +1K points",
+      "pass": true,
+      "detail": "{\"tiles\":7,\"before\":\"\\n\\nYour points\\n616.42KRedeem\\nNext: Voucher 10 USDT650K / 1M350K points to go · 1 reward ready to redeem\\n\",\"after\":\"\\n\\nYour points\\n651KRedeem\\nNext: Voucher 10 USDT651K / 1M349K points to go · 1 reward ready to redeem\\n\",\"cd\":\"Next check-in in 17:13:39\"}"
+    },
+    {
+      "id": "APP-109",
+      "name": "tasks grouped per broker (Exness claimable first, XM connect CTA); Claim all adds the points",
+      "pass": true,
+      "detail": "{\"groups\":[\"Exness\",\"XM\",\"Vantage\"],\"claimed\":true,\"after2\":\"\\n\\nYour points\\n781KRedeem\\nNext: Voucher 10 USDT781K / 1M219K points to go · 1 reward ready to redeem\\n\"}"
+    },
+    {
+      "id": "APP-19",
+      "name": "Rewards screen: 8 items (6 USDT vouchers + 2 gifts), How it works 3 steps, no errors",
+      "pass": true,
+      "detail": "{\"n\":8,\"errs\":[]}"
+    },
+    {
+      "id": "APP-110.state",
+      "name": "item states from points 650K: vouchers section then gifts: 5 USDT ok, other vouchers short, gifts out; low-stock badges \"7 left\" / \"9 left\"",
+      "pass": true,
+      "detail": "{\"st\":[\"ok\",\"short\",\"short\",\"short\",\"short\",\"short\",\"out\",\"out\"],\"low\":[\"7 left\",\"9 left\"],\"pcts\":[\"65%\",\"32.5%\",\"21.6667%\"]}"
+    },
+    {
+      "id": "APP-110.filters",
+      "name": "filters USDT vouchers 6 / Gifts 2 / I can afford 1",
+      "pass": true,
+      "detail": "{\"fv\":6,\"fg\":2,\"fa\":1}"
+    },
+    {
+      "id": "APP-110.redeem",
+      "name": "cash voucher redeem needs no recipient; confirm deducts 500K (650K -> 150K)",
+      "pass": true,
+      "detail": "{\"hasAddr\":0,\"pts\":\"Your points 150KEarn points Next: Voucher 5 USDT150K / 500K350K points to go\"}"
+    },
+    {
+      "id": "APP-111",
+      "name": "Points history tab: earned/spent totals and rows; ?tab=history kept in the URL",
+      "pass": true,
+      "detail": "{\"sum\":\"Points historyEarned 1.15M · spent 1MAllEarnedRedeemed\",\"rows\":9,\"url\":\"http://localhost:4471/app/rewards/shop?demo=1&tab=history\"}"
+    },
+    {
+      "id": "APP-21",
+      "name": "Referral screen renders with code card, claim card, KPIs, friends, How it works and eligible brokers (Exness, XM, Vantage)",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "id": "APP-113.code",
+      "name": "code DEMO2026 and link /app/register?referral_code=DEMO2026&skipIntro=true",
+      "pass": true,
+      "detail": "{\"code\":\"DEMO2026\",\"link\":\"http://localhost:4471/app/register?referral_code=DEMO2026&skipIntro=true\"}"
+    },
+    {
+      "id": "APP-113.kpi",
+      "name": "KPIs: 4 friends (3 already earning), $16.4M volume, 130.00 USDT total",
+      "pass": true,
+      "detail": "[\"4\",\"$16.4M\",\"130.00 USDT\"]"
+    },
+    {
+      "id": "APP-112",
+      "name": "each friend has a 10-segment milestone bar; 12M friend is \"Maxed out\"; < 1M shows the 1M start rule",
+      "pass": true,
+      "detail": "{\"segs\":[40,10,10,10,10],\"firstMax\":true}"
+    },
+    {
+      "id": "APP-112.list",
+      "name": "search by name narrows to 1 friend; Newest puts the latest join (Friend D) first",
+      "pass": true,
+      "detail": "{\"one\":1,\"firstNewest\":\"DDemo Friend DUID D1002005 · Joined 11/2\"}"
+    },
+    {
+      "id": "APP-113",
+      "name": "Claim 30.00 USDT -> claimed so far 130.00, button disabled \"Nothing to claim yet\"",
+      "pass": true,
+      "detail": "{\"b0\":\"Claim 30.00 USDT\",\"claimed\":true,\"claimedTxt\":\"Claimed so far: 130.00 USDT\"}"
     },
     {
       "id": "APP-22",
@@ -45,6 +597,276 @@
       "name": "academy data path: GET /api/user/academy/* served by the demo adapter (course, lesson, quiz)",
       "pass": true,
       "detail": ""
+    },
+    {
+      "id": "APP-26",
+      "name": "tools index lists 5 tools (Market Hours, Economic Calendar, Position Size, Candlestick, Fear & Greed); Rebate Comparison not listed",
+      "pass": true,
+      "detail": "[\"Forex Market Hours\",\"Economic Calendar\",\"Position Size Calculator\",\"Candlestick Patterns\",\"Fear & Greed Index\",\"Trading Chart\",\"Account Checker\"]"
+    },
+    {
+      "id": "APP-115.links",
+      "name": "index links our existing site tools / chart app (\"More from BackComTrader\")",
+      "pass": true,
+      "detail": "[\"/en/tools/chart\",\"/en/tools/account-checker\"]"
+    },
+    {
+      "id": "APP-27",
+      "name": "in-app tool /app/tools/position-size-calculator renders inside the app shell (reuses the public tool module)",
+      "pass": true,
+      "detail": "{\"h1\":\"Position Size Calculator\",\"errs\":[],\"det\":\"lots 0.20\"}"
+    },
+    {
+      "id": "APP-28",
+      "name": "in-app tool /app/tools/rebate-comparison renders inside the app shell (reuses the public tool module)",
+      "pass": true,
+      "detail": "{\"h1\":\"Compare Broker Rebates\",\"errs\":[],\"det\":\"\"}"
+    },
+    {
+      "id": "APP-29",
+      "name": "in-app tool /app/tools/economic-calendar renders inside the app shell (reuses the public tool module)",
+      "pass": true,
+      "detail": "{\"h1\":\"Economic Calendar\",\"errs\":[],\"det\":\"\"}"
+    },
+    {
+      "id": "APP-30",
+      "name": "in-app tool /app/tools/fear-greed-index renders inside the app shell (reuses the public tool module)",
+      "pass": true,
+      "detail": "{\"h1\":\"Fear & Greed Index\",\"errs\":[],\"det\":\"\"}"
+    },
+    {
+      "id": "APP-31",
+      "name": "in-app tool /app/tools/forex-market-hours renders inside the app shell (reuses the public tool module)",
+      "pass": true,
+      "detail": "{\"h1\":\"Forex Market Hours\",\"errs\":[],\"det\":\"\"}"
+    },
+    {
+      "id": "APP-32",
+      "name": "in-app tool /app/tools/candlestick-patterns renders inside the app shell (reuses the public tool module)",
+      "pass": true,
+      "detail": "{\"h1\":\"Candlestick Patterns\",\"errs\":[],\"det\":2}"
+    },
+    {
+      "id": "APP-33",
+      "name": "ticket list: 2 demo tickets with category, #id, relative time, unread \"New reply\" and status chips",
+      "pass": true,
+      "detail": "[\"Exness rebate for last week (demo)Rebates#1042·21h agoNew replyWaiting for you\",\"How do I add a USDT (TRC20) wallet? (demo)Withdrawal#1031·11d agoResolved\"]"
+    },
+    {
+      "id": "APP-34",
+      "name": "create: submit disabled until subject >= 3 and message >= 5 (trimmed); category default general",
+      "pass": true,
+      "detail": "{\"d0\":true,\"d1\":true,\"d2\":true,\"d3\":false}"
+    },
+    {
+      "id": "APP-116.create",
+      "name": "POST /api/user/tickets (demo) then opens the new ticket thread",
+      "pass": true,
+      "detail": "{\"url\":\"http://localhost:4471/app/support/_ticket?id=2001\",\"title\":\"Support\"}"
+    },
+    {
+      "id": "APP-35",
+      "name": "ticket thread: reply appears (POST /tickets/{id}/contents in demo); close button present",
+      "pass": true,
+      "detail": "{\"replied\":true}"
+    },
+    {
+      "id": "APP-116.notfound",
+      "name": "unknown ticket id -> \"Ticket not found.\"",
+      "pass": true,
+      "detail": "Ticket not found."
+    },
+    {
+      "id": "APP-36",
+      "name": "/app/settings renders the Profile tab, title \"Profile · Settings\"",
+      "pass": true,
+      "detail": "Profile · Settings"
+    },
+    {
+      "id": "APP-117",
+      "name": "tab list: Profile, Security, Withdrawal Wallets, Telegram, Email, Cookie Settings (with descriptions)",
+      "pass": true,
+      "detail": "[\"Profile\",\"Security\",\"Withdrawal Wallets\",\"Telegram\",\"Email\",\"Cookie Settings\"]"
+    },
+    {
+      "id": "APP-37",
+      "name": "profile: referral card, avatar (library/upload), first/last name, read-only email, country list",
+      "pass": true,
+      "detail": "{\"email\":[true,\"demo@example.com\"],\"nCountries\":250}"
+    },
+    {
+      "id": "APP-118",
+      "name": "Save Changes validates with the name rule (reserved, digits) then PUT /api/user/profile (demo) succeeds",
+      "pass": true,
+      "detail": "{\"e1\":\"Name cannot include Backcom, Admin, Support…\",\"e2\":\"Name cannot contain a long number\",\"saved\":true}"
+    },
+    {
+      "id": "APP-118.avatar",
+      "name": "avatar library: pick + save updates the avatar (POST /api/user/avatar demo)",
+      "pass": true,
+      "detail": "{\"libN\":10,\"avOk\":true}"
+    },
+    {
+      "id": "APP-120.status",
+      "name": "security: Verified chip, 2FA disabled status card",
+      "pass": true,
+      "detail": "DisabledWe recommend enabling two-factor authentication for additional security."
+    },
+    {
+      "id": "APP-120.password",
+      "name": "change password: min 8 and mismatch errors (identity by password or email code)",
+      "pass": true,
+      "detail": "[\"New password must be at least 8 characters.\",\"Password confirmation does not match.\"]"
+    },
+    {
+      "id": "APP-120.2fa",
+      "name": "2FA enable wizard step 1: QR + manual key (POST /api/2fa/setup demo)",
+      "pass": true,
+      "detail": "{\"wiz\":true,\"secret\":\"DEMO DEMO DEMO DEMO\"}"
+    },
+    {
+      "id": "APP-121",
+      "name": "wallets: networks list, address required, label <= 100, 6-digit OTP confirm then the address is listed",
+      "pass": true,
+      "detail": "{\"nets\":2,\"ae\":\"Please enter a wallet address\",\"le\":\"Label must be 100 characters or fewer\",\"otp\":true,\"oe\":\"Enter the 6-digit code from your email.\",\"added\":true}"
+    },
+    {
+      "id": "APP-39",
+      "name": "Withdrawal Wallets screen (count chip, empty/list, add form, Withdraw shortcut)",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "id": "APP-122.email",
+      "name": "email prefs: master switch + Weekly Rebate Report / Promotions & Events; master off disables the types",
+      "pass": true,
+      "detail": "{\"cats\":[\"Weekly Rebate Report\",\"Promotions & Events\"],\"offState\":[\"false\",true]}"
+    },
+    {
+      "id": "APP-40",
+      "name": "Email screen renders with the security note",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "id": "APP-122.telegram",
+      "name": "Telegram tab: benefits (one-tap login, security alerts, check-in rewards) + Connect",
+      "pass": true,
+      "detail": "Benefits of linking:One-tap login via TelegramSecurity alerts on TelegramCheck-in & price prediction rewardsConnect"
+    },
+    {
+      "id": "APP-41",
+      "name": "Telegram screen renders without errors",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "id": "APP-38",
+      "name": "Security screen renders (password, email verification, 2FA cards)",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "id": "APP-43",
+      "name": "docs index: hero + search + 7 folders (Getting Started … Help)",
+      "pass": true,
+      "detail": "[\"Getting Started\",\"Rebates & Connecting\",\"Exchange Guides\",\"Wallet & Withdrawals\",\"Account & Security\",\"Rewards & Referrals\",\"Help\"]"
+    },
+    {
+      "id": "APP-123.search",
+      "name": "docs search finds articles (\"withdraw\")",
+      "pass": true,
+      "detail": "8"
+    },
+    {
+      "id": "APP-44",
+      "name": "all 13 topic articles render (start … support)",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "id": "APP-123.live",
+      "name": "withdraw article embeds live figures (network minimums from GET /api/user/networks)",
+      "pass": true,
+      "detail": "Live dataNetworkFeeMinimumBSC (BEP20)1 USDT10 USDTTRON (TRC20)2.5 USDT10 USDT"
+    },
+    {
+      "id": "APP-45",
+      "name": "exchange guides index lists the supported venues only (exness, vantage, xm)",
+      "pass": true,
+      "detail": "[\"exness\",\"vantage\",\"xm\"]"
+    },
+    {
+      "id": "APP-46",
+      "name": "Exness guide renders",
+      "pass": true,
+      "detail": "How to Get Exness Forex Rebates"
+    },
+    {
+      "id": "APP-46.hidden",
+      "name": "guide of a hidden venue (OKX) is not built",
+      "pass": true,
+      "detail": "404"
+    },
+    {
+      "id": "APP-47",
+      "name": "Install screen: device \"Computer · Open in the browser\", \"This Device\" badge on the desktop guide",
+      "pass": true,
+      "detail": "{\"dev\":\"Computer·Open in the browser\",\"badge\":true}"
+    },
+    {
+      "id": "APP-124.manifest",
+      "name": "ships its own manifest (scope /app/, standalone, start_url /app/dashboard) with reachable icons",
+      "pass": true,
+      "detail": "{\"mf\":[\"/app-manifest.webmanifest\",\"/app-manifest.webmanifest\"],\"icons\":[200,200,200,200],\"scope\":\"/app/\"}"
+    },
+    {
+      "id": "APP-124.sw",
+      "name": "service worker /app-sw.js served and registered for /app/",
+      "pass": true,
+      "detail": "{\"sw\":200,\"reg\":true}"
+    },
+    {
+      "id": "APP-124.steps",
+      "name": "iPhone 4-step guide: Next/Back move the step; copy names this app host (not app.backcom.io)",
+      "pass": true,
+      "detail": "{\"step2\":1,\"host\":\"localhost:4471/app\"}"
+    },
+    {
+      "id": "APP-124.ios",
+      "name": "on iPhone: device \"iPhone\", iOS guide first with the \"This Device\" badge",
+      "pass": true,
+      "detail": "{\"order\":[\"ios\",\"android\",\"desktop\"],\"ib\":true}"
+    },
+    {
+      "id": "APP-124.vi",
+      "name": "VI install page uses /vi/app/manifest.json (scope /vi/app/, lang vi)",
+      "pass": true,
+      "detail": "{\"vmf\":[\"/vi/app/manifest.json\",\"/vi/app/manifest.json\"],\"scope\":\"/vi/app/\"}"
+    },
+    {
+      "id": "APP-66",
+      "name": "VI copies under /vi/app/... render Vietnamese headings (html lang=vi), no errors",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "id": "APP-68",
+      "name": "light theme applies on every part page (html[data-theme=light])",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "id": "APP-136",
+      "name": "390 px: no horizontal scroll and no page errors on 27 pages",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "id": "APP-131.demo",
+      "name": "demo mode shows the \"Demo data\" badge (no backend answering)",
+      "pass": true,
+      "detail": "2"
     }
   ]
 }

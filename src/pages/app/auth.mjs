@@ -7,7 +7,8 @@ import { authPage, both, T, icon, esc, appUrl } from './_shell.mjs';
 const LOGO = '/assets/img/brand/logo-horizontal-on-dark.svg';
 const LOGO_L = '/assets/img/brand/logo-horizontal-on-light.svg';
 const FLAG = (c) => `/assets/img/brand/lang/${c}.svg`;
-const PARTNERS = ['exness.svg', 'xm.svg', 'vantage.png', 'hfm.png', 'icmarkets.png', 'tmgm.png', 'vtmarkets.png', 'tickmill.png'];
+// Supported brokers only (docs/DECISIONS.md "Supported brokers": Exness, XM, Vantage; src/config/brokers.mjs).
+const PARTNERS = ['exness.svg', 'xm.svg', 'vantage.png'];
 const NS = ['auth/login', 'auth/forgot-password', 'auth/reset-password', 'auth/complete-profile', 'auth/register', 'auth/verify', 'auth/complete', 'auth/logout', 'auth/2fa', 'auth/demo'];
 
 // Countries offered for phone / country (dial code, national-number length range used by the client phone rule).
@@ -49,7 +50,7 @@ function intro(lang, t, kind) {
 }
 
 const top = (lang, t, back = false) => `<header class="au-top">${back ? `<button type="button" class="au-back" data-intro-back hidden>${icon('arrowRight', 'au-back-ic')}${esc(t('auth/register:actions.back'))}</button>` : '<span></span>'}${langDd(lang, t)}</header>`;
-const brand = () => `<a href="/" class="au-logo" aria-label="BackComTrader"><img src="${LOGO}" alt="BackComTrader" width="150" height="23" class="au-logo-d"><img src="${LOGO_L}" alt="BackComTrader" width="150" height="23" class="au-logo-l"></a>`;
+const brand = (lang) => `<a href="${appUrl(lang, "/")}" class="au-logo" aria-label="BackComTrader"><img src="${LOGO}" alt="BackComTrader" width="150" height="23" class="au-logo-d"><img src="${LOGO_L}" alt="BackComTrader" width="150" height="23" class="au-logo-l"></a>`;
 const bg = '<div class="au-bg" aria-hidden="true"><i></i><i></i><i></i></div>';
 const err = (name) => `<p class="ap-err" data-err="${name}" hidden></p>`;
 const alertBox = '<div class="au-alert" data-alert hidden role="alert"><span class="au-alert-ic"></span><p data-alert-text></p><button type="button" class="au-alert-act" data-alert-act hidden></button></div>';
@@ -79,7 +80,7 @@ function loginPage(lang) {
   <span data-msgs data-email-required="${L('errors.email_required')}" data-email-invalid="${L('errors.email_invalid')}" data-password-required="${L('errors.password_required')}" data-invalid="${L('errors.invalid_credentials')}" data-unverified="${L('errors.email_not_verified')}" data-verify-now="${L('actions.verify_now')}" data-network="${L('errors.network_error')}" data-g-admin="${L('google.err_admin')}" data-g-cancelled="${L('google.err_cancelled')}" data-g-suspended="${L('google.err_suspended')}" data-g-throttled="${L('google.err_throttled')}" data-g-unverified="${L('google.err_unverified')}" data-g-failed="${L('google.failed')}" data-success="${L('success.login_successful')}" hidden></span>
 </form>`;
   return `${bg}${top(lang, t, true)}<main id="main" class="au-wrap"><div class="au-card is-split" data-auth="login">
-<section class="au-side">${intro(lang, t, 'login')}<div class="au-panel" data-panel>${brand()}<div data-step-login><h1 class="au-title">${L('title')}</h1><p class="au-sub">${L('subtitle')}</p>${alertBox}${demoNote(t)}${form}</div>${twofa}</div></section>
+<section class="au-side">${intro(lang, t, 'login')}<div class="au-panel" data-panel>${brand(lang)}<div data-step-login><h1 class="au-title">${L('title')}</h1><p class="au-sub">${L('subtitle')}</p>${alertBox}${demoNote(t)}${form}</div>${twofa}</div></section>
 ${hero(t)}</div></main>`;
 }
 
@@ -110,14 +111,14 @@ function registerPage(lang) {
   <span data-msgs data-first-required="${R('errors.first_name_required')}" data-last-required="${R('errors.last_name_required')}" data-email-required="${R('errors.email_required')}" data-email-invalid="${R('errors.email_invalid')}" data-phone-required="${R('errors.phone_required')}" data-phone-invalid="${R('errors.phone_invalid')}" data-pw-min="${R('errors.password_min')}" data-pw-upper="${R('errors.password_uppercase')}" data-pw-lower="${R('errors.password_lowercase')}" data-pw-number="${R('errors.password_number')}" data-confirm-required="${R('errors.confirm_password_required')}" data-mismatch="${R('errors.passwords_not_match')}" data-terms="${R('errors.terms_required_message')}" data-failed="${R('errors.registration_failed_generic')}" data-ok="${R('errors.registration_success_verify')}" ${['email', 'link', 'symbols', 'digits', 'no_letter', 'reserved', 'too_long'].map((k) => `data-name-${k.replace('_', '-')}="${esc(t('name:' + k))}"`).join(' ')} hidden></span>
 </form>`;
   return `${bg}${top(lang, t, true)}<main id="main" class="au-wrap"><div class="au-card is-split" data-auth="register">
-<section class="au-side">${intro(lang, t, 'register')}<div class="au-panel" data-panel>${brand()}<h1 class="au-title">${R('title')}</h1><p class="au-sub">${R('subtitle')}</p>${alertBox}${demoNote(t)}
+<section class="au-side">${intro(lang, t, 'register')}<div class="au-panel" data-panel>${brand(lang)}<h1 class="au-title">${R('title')}</h1><p class="au-sub">${R('subtitle')}</p>${alertBox}${demoNote(t)}
 ${googleBtn(t('auth/register:google.continue'))}<div class="au-or is-text"><span>${R('google.or')}</span></div>${form}</div></section>
 ${hero(t)}</div></main>`;
 }
 
 function simpleCard(lang, kind, inner) {
   const t = T(lang);
-  return `${bg}${top(lang, t)}<main id="main" class="au-wrap"><div class="au-card is-single" data-auth="${kind}"><div class="au-panel">${brand()}${inner}</div></div></main>`;
+  return `${bg}${top(lang, t)}<main id="main" class="au-wrap"><div class="au-card is-single" data-auth="${kind}"><div class="au-panel">${brand(lang)}${inner}</div></div></main>`;
 }
 
 function forgotPage(lang) {
