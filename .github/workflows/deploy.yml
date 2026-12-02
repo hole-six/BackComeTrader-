@@ -108,6 +108,10 @@ jobs:
           printf '%s\n' "$VPS_SSH_KEY" | tr -d '\r' | sed -e '/^[[:space:]]*$/d' > ~/.ssh/deploy_key
           chmod 600 ~/.ssh/deploy_key
           printf '%s\n' "$KNOWN_HOST" > ~/.ssh/known_hosts
+          # shape diagnostics only (header/footer lines are not secret; the key body is never printed)
+          echo "key lines: $(wc -l < ~/.ssh/deploy_key), bytes: $(wc -c < ~/.ssh/deploy_key)"
+          echo "first line: $(head -1 ~/.ssh/deploy_key | cut -c1-40)"
+          echo "last line:  $(tail -1 ~/.ssh/deploy_key | cut -c1-40)"
           echo "key fingerprint (expected SHA256:Hu7d7OJ3...ZWI):"
           ssh-keygen -lf ~/.ssh/deploy_key || { echo "::error::VPS_SSH_KEY is not a valid private key - paste the whole file including the BEGIN/END lines"; exit 1; }
           ssh -i ~/.ssh/deploy_key -o BatchMode=yes -o IdentitiesOnly=yes -o ConnectTimeout=20 "$VPS_USER@$VPS_HOST" 'echo "ssh-ok as $(whoami)"'
