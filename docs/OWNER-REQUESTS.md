@@ -48,5 +48,12 @@ Status: ✅ done & live · 🔄 in progress (who) · ⏳ waiting on owner
 
 ## Waiting on owner (raised 2026-12-02)
 - ⏳ XM and Vantage signup currently open xm.com / vantagemarkets.com WITHOUT referral (go.backcom.io removed). Owner must send the XM + Vantage partner links/codes, which go in PARTNER_GO in src/config/brand.mjs
-- ⏳ Stats that are backcom.io's history ("10K+ trader", "$8.2M+ đã hoàn", "98.6% hài lòng", "1,250+ đã tham gia"): keep, replace or remove?
-- ⏳ Community page: the "Lambo Club" channel card and the old channels' post feed: remove or replace with ours?
+- ✅ Stats (10K+, $8.2M+, 98.6%, 1,250+): owner said leave them as they are (2026-12-02)
+- ✅ Community page: owner channels only (Telegram, Facebook, TikTok, YouTube, Zalo, WhatsApp); Lambo Club + old feed removed (live)
+
+## Final-audit residuals to fix
+- EN community meta title/description still says "Telegram, YouTube & X" (src/data/en/static/meta.json)
+- Header/footer still link the old BackcomOfficialBot and /vi/lamboea; decide: hide the bot link (not ours), keep the EA page under its new name
+- static v3 community section labels: "Telegram" / "Mọi kênh" should read "Kênh chính thức" / "Official channels"
+- A few blog posts about hidden brokers still mention that broker code in meta or alt text
+- /app and /admin text: app.backcom.io + old support email (app-v2 handles; CI scrub covers the shipped output)
