@@ -38,6 +38,13 @@ case "$NODE_VERSION" in v24.*) ;; *) echo "NODE_VERSION must be a v24.x release 
 
 ssh_run() { ssh "${SSH_OPTS[@]}" "$HOST" "$@"; }
 
+# API_DEPLOY_GUARD: never ship uncommitted or stale server code (several agents share this tree). FORCE=1 overrides.
+if [ "${FORCE:-0}" != 1 ]; then
+  git fetch -q origin main 2>/dev/null || true
+  if ! git diff --quiet HEAD -- server || [ -n "$(git ls-files --others --exclude-standard server)" ]; then echo "✗ server/ has uncommitted changes: commit them first (or FORCE=1)"; exit 1; fi
+  if [ "$(git rev-parse HEAD)" != "$(git rev-parse origin/main 2>/dev/null)" ] && ! git merge-base --is-ancestor origin/main HEAD 2>/dev/null; then echo "✗ HEAD is behind origin/main: pull first so you do not roll back others (or FORCE=1)"; exit 1; fi
+fi
+
 echo "→ [1/5] Node $NODE_VERSION in /opt/node24 (only if missing)"
 ssh_run "NODE_VERSION='$NODE_VERSION' bash -s" <<'REMOTE'
 set -euo pipefail
