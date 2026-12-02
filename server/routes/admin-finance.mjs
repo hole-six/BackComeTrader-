@@ -171,10 +171,12 @@ export function registerAdminFinanceRoutes(route, app) {
     const since = app.now() - days * DAY;
     const totals = Object.fromEntries(P(`SELECT type, COALESCE(SUM(amount_cents),0) AS c FROM transactions WHERE created_at >= ? AND status <> 'rejected' GROUP BY type`).all(since).map((r) => [r.type, num(r.c)]));
     const statuses = Object.fromEntries(P(`SELECT status, COUNT(*) AS n FROM transactions WHERE created_at >= ? GROUP BY status`).all(since).map((r) => [r.status, r.n]));
+    const counts = Object.fromEntries(P(`SELECT type, COUNT(*) AS n FROM transactions WHERE created_at >= ? AND status <> 'rejected' GROUP BY type`).all(since).map((r) => [r.type, r.n]));
     ok(ctx.res, {
       range, totals: { cashback: totals.cashback || 0, withdraw: totals.withdraw || 0, referral_reward: totals.referral_reward || 0, deposit: totals.deposit || 0 }, status_counts: statuses,
-      by_exchange: P(`SELECT e.id, e.name, e.logo, COALESCE(SUM(t.amount_cents),0) AS c FROM transactions t JOIN exchanges e ON e.id = t.exchange_id WHERE t.created_at >= ? AND t.type = 'cashback' GROUP BY e.id ORDER BY c DESC`).all(since).map((r) => ({ id: r.id, name: r.name, logo: r.logo, amount: num(r.c) })),
-      top_users: P(`SELECT u.name AS username, u.email, COALESCE(SUM(t.amount_cents),0) AS c FROM transactions t JOIN users u ON u.id = t.user_id WHERE t.created_at >= ? AND t.type = 'cashback' GROUP BY u.id ORDER BY c DESC LIMIT 10`).all(since).map((r) => ({ username: r.username, email: r.email, amount: num(r.c) })),
+      counts: { cashback: counts.cashback || 0, withdraw: counts.withdraw || 0, referral_reward: counts.referral_reward || 0, deposit: counts.deposit || 0 },
+      by_exchange: P(`SELECT e.id, e.name, e.logo, COALESCE(SUM(t.amount_cents),0) AS c, COUNT(*) AS n FROM transactions t JOIN exchanges e ON e.id = t.exchange_id WHERE t.created_at >= ? AND t.type = 'cashback' GROUP BY e.id ORDER BY c DESC`).all(since).map((r) => ({ id: r.id, name: r.name, logo: r.logo, amount: num(r.c), count: r.n })),
+      top_users: P(`SELECT u.id, u.name AS username, u.email, COALESCE(SUM(t.amount_cents),0) AS c FROM transactions t JOIN users u ON u.id = t.user_id WHERE t.created_at >= ? AND t.type = 'cashback' GROUP BY u.id ORDER BY c DESC LIMIT 10`).all(since).map((r) => ({ id: r.id, username: r.username, name: r.username, email: r.email, amount: num(r.c) })),
       daily: P(`SELECT strftime('%Y-%m-%d', created_at / 1000, 'unixepoch', '+7 hours') AS date, COALESCE(SUM(CASE WHEN direction = 1 THEN amount_cents END),0) AS i,
         COALESCE(SUM(CASE WHEN direction = -1 AND status <> 'rejected' THEN amount_cents END),0) AS o FROM transactions WHERE created_at >= ? GROUP BY date ORDER BY date`).all(since).map((r) => ({ date: r.date, in: num(r.i), out: num(r.o) })),
     });
@@ -361,7 +363,10 @@ export function registerAdminFinanceRoutes(route, app) {
     const w = where.length ? 'WHERE ' + where.join(' AND ') : '';
     const total = P(`SELECT COUNT(*) AS n FROM user_exchanges ue JOIN exchanges e ON e.id = ue.exchange_id JOIN users u ON u.id = ue.user_id ${w}`).get(...args).n;
     const rows = P(`${UE_JOIN} ${w} ORDER BY ue.created_at ${dir}, ue.id ${dir} LIMIT ? OFFSET ?`).all(...args, perPage, offset);
-    ok(ctx.res, { user_exchanges: rows.map((r) => userExchangeShape(r, { admin: true })), pagination: pageInfo(total, page, perPage, rows.length) });
+    // The customer's wallet (or null) on each row: the queue's "Credit / debit" action needs its id.
+    const walletQ = P(`SELECT w.id, a.balance_cents AS b, h.balance_cents AS hold FROM wallets w JOIN ledger_accounts a ON a.id = w.account_id JOIN ledger_accounts h ON h.id = w.hold_account_id WHERE w.user_id = ?`);
+    const walletOf = (uid) => { const w = walletQ.get(uid); return w ? { id: w.id, balance: fmt(w.b), hold: fmt(w.hold), balance_cents: w.b } : null; };
+    ok(ctx.res, { user_exchanges: rows.map((r) => ({ ...userExchangeShape(r, { admin: true }), wallet: walletOf(r.user_id) })), pagination: pageInfo(total, page, perPage, rows.length) });
   });
   route('PATCH', '/api/admin/user-exchanges/:id/status', async (ctx) => {
     const me = requireAdmin(app, ctx, 'links.decide');

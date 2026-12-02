@@ -1,0 +1,617 @@
+{
+ "summary": {
+  "suite": "parity-admin",
+  "base": "http://localhost:4402",
+  "at": "2026-12-02T03:54:35.555Z",
+  "seconds": 244,
+  "checks": 83,
+  "passed": 83,
+  "failed": 0,
+  "server_side": 15
+ },
+ "results": [
+  {
+   "id": "ADM-1.a",
+   "name": "Full-screen spinner gate is in the static shell and armed before auth (html.ad-checking + #ad-gate .ad-spin)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "id": "ADM-1.b",
+   "name": "Admin role: gate removed and the full sidebar (7 source groups + Website) is visible",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "id": "ADM-5.a",
+   "name": "Sidebar carries the 45 source links (+4 BackComTrader additions) in 7 groups",
+   "pass": true,
+   "detail": "links=49"
+  },
+  {
+   "id": "ADM-5.b",
+   "name": "Group collapse persists in localStorage admin-nav-open-v1",
+   "pass": true,
+   "detail": "{\"marketing\":false}"
+  },
+  {
+   "id": "ADM-5.c",
+   "name": "Active link = longest matching prefix (/admin/events/statistics, not /admin/events); its group is forced open",
+   "pass": true,
+   "detail": "[\"/admin/events/statistics\"]"
+  },
+  {
+   "id": "ADM-6",
+   "name": "Title \"{title} - BackComTrader Admin\" and the gold VIP chip in the user pill",
+   "pass": true,
+   "detail": "Khách Hàng - BackComTrader Admin"
+  },
+  {
+   "id": "ADM-1.c",
+   "name": "Editor: non-site paths redirect to /admin/site/exchanges and the sidebar shows only Website",
+   "pass": true,
+   "detail": "{\"p\":\"/admin/site/exchanges\",\"groups\":[\"website\"]}"
+  },
+  {
+   "id": "ADM-62.a",
+   "name": "Editor saves drafts only: the status select offers only Draft",
+   "pass": true,
+   "detail": "[\"Draft\"]"
+  },
+  {
+   "id": "ADM-1.d",
+   "name": "A non-admin role is sent to the user app dashboard",
+   "pass": true,
+   "detail": "http://localhost:4402/vi/app/dashboard"
+  },
+  {
+   "id": "ADM-1.e",
+   "name": "No session: redirect to the app login with callbackUrl",
+   "pass": true,
+   "detail": "http://localhost:4402/vi/app/login?callbackUrl=%2Fadmin%2Frequests"
+  },
+  {
+   "id": "ADM-2",
+   "name": "Server enforces the same roles",
+   "pass": null,
+   "status": "server",
+   "detail": "server routes (src/api/admin.md: requireAdmin + permissions); UI maps 403 codes to messages in api.js errText"
+  },
+  {
+   "id": "ADM-67.a",
+   "name": "Control center: 5 pending-task cards linking to their queues",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "id": "ADM-67.b",
+   "name": "Today KPIs compare with yesterday (4 cards with a delta)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "id": "ADM-67.c",
+   "name": "Charts and widgets: 30-day flow, cashback by exchange, latest feed, all-time, monthly, GA, forex IB",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "id": "ADM-67.d",
+   "name": "Loads dashboard/home, dashboard/forex, analytics/ga and system?light=1",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "id": "ADM-66.a",
+   "name": "System status polls /system/live every 3 s",
+   "pass": true,
+   "detail": "live calls=2"
+  },
+  {
+   "id": "ADM-66.b",
+   "name": "Jobs table, worker log, exchange API health, forex config and the Binance session card",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "id": "ADM-66.c",
+   "name": "Sound alarm state persists in localStorage bc.sysAlarm",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "id": "ADM-66.d",
+   "name": "Run a job now (confirm) posts {key, action:\"run\"}",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "id": "ADM-10.a",
+   "name": "Users list defaults: per_page=20, sort newest (created_at desc), search by email",
+   "pass": true,
+   "detail": "[\"GET /api/admin/users?page=1&per_page=20&sort_by=created_at&sort_direction=desc\"]"
+  },
+  {
+   "id": "ADM-10.b",
+   "name": "Segment chips and the search-by select map to segment= and name= params",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "id": "ADM-11",
+   "name": "Rows show the aggregates: exchanges, volume, cashback, wallet balance, activity",
+   "pass": true,
+   "detail": "KHÁCH\tQUỐC GIA\tSÀN\tVOLUME\n\tCASHBACK\tSỐ DƯ VÍ\tHOẠT ĐỘNG\tLIÊN HỆ\t\n"
+  },
+  {
+   "id": "ADM-12",
+   "name": "Overview cards: totals, activity, wallets, verification, funnel, countries, top customers",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "id": "ADM-16",
+   "name": "User detail shows the Signup Source block",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "id": "ADM-13",
+   "name": "Edit user validates fields (zalo must be a phone number)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "id": "ADM-15",
+   "name": "Change e-mail: new address must differ from the current one; reason presets",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "id": "ADM-14",
+   "name": "Ban needs a reason ≥3 chars (5 presets) and the row then shows the ban line",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "id": "ADM-3",
+   "name": "Money actions show the root-admin e-mail-code step",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "id": "ADM-39.a",
+   "name": "Wallet adjust: adjust-code then PUT /wallets/{id} with the code; balance updates",
+   "pass": true,
+   "detail": "{\"before\":\"ai.ngo12@demo.invalid\\nVí 29.37\",\"after\":\"ai.ngo12@demo.invalid\\nVí 41.71\"}"
+  },
+  {
+   "id": "ADM-7.a",
+   "name": "Idempotent request_id: a replayed wallet adjustment answers 409",
+   "pass": true,
+   "detail": "[200,409]"
+  },
+  {
+   "id": "ADM-7.b",
+   "name": "A wrong 6-digit code is refused (422)",
+   "pass": true,
+   "detail": "422"
+  },
+  {
+   "id": "ADM-20",
+   "name": "Crypto links list opens on pending (status=pending) with user_exchanges + pagination",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "id": "ADM-21.a",
+   "name": "Reject a UID link needs a reason (shown to the user) and PATCHes status=rejected",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "id": "ADM-21.b",
+   "name": "Approve a UID link (confirm \"Approve exchange\")",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "id": "ADM-22",
+   "name": "Per-link Binance rebate override (Spot / Futures %, empty = default) PUTs the link",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "id": "ADM-23",
+   "name": "Forex links: view / approve / reject / sync / history / delete actions and Bulk Sync",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "id": "ADM-17",
+   "name": "Consult leads: status tabs, contacted / done / spam / back-to-new, internal note, IP hash tooltip",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "id": "ADM-18",
+   "name": "FB leads ingest from the Chrome extension",
+   "pass": null,
+   "status": "server",
+   "detail": "POST /api/integrations/fb-leads (Bearer FB_LEADS_INGEST_TOKEN), src/api/admin.md; UI list at /admin/fb-leads"
+  },
+  {
+   "id": "ADM-19",
+   "name": "Ticket reply with \"close\" (Ctrl+Enter, \"Gửi & đóng\") closes the ticket",
+   "pass": true,
+   "detail": "Gửi & đóng"
+  },
+  {
+   "id": "ADM-53",
+   "name": "Referral details: per-user config {reward_per_million, max_volume_millions} saved",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "id": "ADM-8",
+   "name": "View-as (root) opens a new tab with the read-only session URL",
+   "pass": true,
+   "detail": "http://localhost:4402/vi/app/dashboard?demo=1&view_as=1111"
+  },
+  {
+   "id": "ADM-32",
+   "name": "Withdrawal queue: type=withdraw, status=pending, per_page=15; risk scored via POST payout-audit/risk; KPIs from payout-audit/overview",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "id": "ADM-36",
+   "name": "Proof of Reserve card with coverage",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "id": "ADM-31",
+   "name": "Approve needs the on-chain transaction id (1–255)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "id": "ADM-30",
+   "name": "State machine: approve/reject only on pending rows (none on the Approved tab)",
+   "pass": true,
+   "detail": "approve buttons on approved tab=0"
+  },
+  {
+   "id": "ADM-32.b",
+   "name": "Quick view: risk ring, ledger mini, cashback by exchange, recent withdrawals",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "id": "ADM-33",
+   "name": "Audit file: request, risk verdict, ledger reconciliation, monthly flow, cashback by exchange, credits, withdrawals, linked accounts; score rule +30/+12/+4 (max 100)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "id": "ADM-34",
+   "name": "Mandatory audit: above the threshold approval is refused outside the audit page, allowed from it (demo server rule)",
+   "pass": true,
+   "detail": "[403,200]"
+  },
+  {
+   "id": "ADM-35",
+   "name": "Withdraw limits / networks enforced on the user withdraw",
+   "pass": null,
+   "status": "server",
+   "detail": "settings withdraw.limits / withdraw.networks edited at /admin/settings; enforcement in server/services/money.mjs"
+  },
+  {
+   "id": "ADM-37.a",
+   "name": "Overview range persists in localStorage bc.adminTxRange",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "id": "ADM-37.b",
+   "name": "Bulk bar \"Đã chọn n giao dịch\" with approve all / reject all",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "id": "ADM-38",
+   "name": "Monthly report export validates End ≥ Start before calling export-monthly-report",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "id": "ADM-40",
+   "name": "Wallet review: \"Duyệt ví\" disabled until the video was watched and all 4 checks are ticked",
+   "pass": true,
+   "detail": "{\"dis0\":true,\"dis1\":false}"
+  },
+  {
+   "id": "ADM-25",
+   "name": "Crypto batch: approve-code mailed (10 min), then approve with email_code; batch becomes \"Đã cộng tiền\"",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "id": "ADM-26",
+   "name": "Exness Turbo: lock disabled until 1 day after period end; locked period offers reopen / pay (root code) and hold / release rows",
+   "pass": true,
+   "detail": "{\"lockDisabled\":true}"
+  },
+  {
+   "id": "ADM-27",
+   "name": "Affiliate import: file + exchange required, From < To, preview → root code → import result",
+   "pass": true,
+   "detail": "{\"req\":true,\"order\":true}"
+  },
+  {
+   "id": "ADM-28",
+   "name": "Affiliate data requires an exchange (\"Select an exchange to view its affiliate data.\")",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "id": "ADM-50",
+   "name": "Events: slug auto-generated from the title; bulk Activate / Deactivate posts {event_ids, status}",
+   "pass": true,
+   "detail": "parity-event-dac-biet"
+  },
+  {
+   "id": "ADM-51",
+   "name": "Inventory form: cash items need Cash Amount (USDT); limit 0 = no limit",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "id": "ADM-52",
+   "name": "Reward histories inline edit PATCHes {status: Pending|Delivery|Complete, note}",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "id": "ADM-54",
+   "name": "Campaign modal: EN + VI fields with fallback note, 2 MB thumbnail, tag enum",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "id": "ADM-55",
+   "name": "Check-in / Telegram rewards config",
+   "pass": null,
+   "status": "server",
+   "detail": "settings rewards.checkin / rewards.telegram at /admin/settings (Thưởng)"
+  },
+  {
+   "id": "ADM-60",
+   "name": "App blog posts / categories CRUD screens (list + create/edit forms)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "id": "ADM-61",
+   "name": "Academy courses with reorder, categories dialog, course form",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "id": "ADM-62.b",
+   "name": "Website CMS exchange profile: tabs Thông tin chung · Mô tả · Hướng dẫn · SEO & FAQ · Tiền & Link and \" Lưu hồ sơ\"",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "id": "ADM-63",
+   "name": "Short links: tabs Tất Cả Link / Click Từ Đâu / Đăng Ký App / Gắn Với Sàn, KPIs, link table",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "id": "ADM-64",
+   "name": "E-mail marketing automations grouped Định Kỳ / Theo Hành Vi with live toggles",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "id": "ADM-65",
+   "name": "Settings: PUT {key, value} then \"Về mặc định\" (confirm) DELETEs {key}; groups nav",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "id": "X-leads",
+   "name": "Leads inbox: consult + Facebook leads in one table, KPIs, quick status from the detail dialog",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "id": "X-broadcast",
+   "name": "Email broadcast: validation, dry-run recipient count, confirm, POST /api/admin/broadcast, history",
+   "pass": true,
+   "detail": "Gửi tới 90 khách?"
+  },
+  {
+   "id": "X-integrations",
+   "name": "Integrations & Keys: configured / missing per integration with env names; \"How to get it\" opens docs/KEYS.md at the matching section",
+   "pass": true,
+   "detail": "{\"cards\":11,\"miss\":7,\"href\":\"/admin/integrations/keys?k=google_oauth\",\"hit\":1}"
+  },
+  {
+   "id": "X-audit",
+   "name": "Audit log: filterable, read-only list of admin actions",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "id": "X-table",
+   "name": "Data table: column chooser (persisted), CSV export, sortable headers, pagination \"Page n of m\"",
+   "pass": true,
+   "detail": "{\"hidden\":true,\"stored\":\"[\\\"country\\\"]\",\"file\":\"customers-2026-12-02.csv\"}"
+  },
+  {
+   "id": "X-cmd",
+   "name": "Header search = command palette (Ctrl+K): pages + customers, Enter navigates",
+   "pass": true,
+   "detail": "{\"items\":6,\"url\":\"http://localhost:4402/admin/wallet-reviews\"}"
+  },
+  {
+   "id": "X-money",
+   "name": "Money is handled as integer cents (format, parse, decimal→cents without float drift)",
+   "pass": true,
+   "detail": "[\"1,234.56\",\"-0.05\",123450,10,51240,29,7]"
+  },
+  {
+   "id": "X-demo",
+   "name": "DEMO mode: clearly fake data (@demo.invalid) and a visible \"Demo data\" badge",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "id": "ADM-94",
+   "name": "EN pages are translated (/en/admin/requests: \"Approval queue\", \"Paid in 30 days\")",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "id": "ADM-96",
+   "name": "Brand: no \"Backcom.io\" company text in the admin; BackComTrader logo",
+   "pass": true,
+   "detail": "[]"
+  },
+  {
+   "id": "ADM-74",
+   "name": "Envelope + pagination drive the footer \"Showing x to y of z results\"",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "id": "X-responsive",
+   "name": "Phone width 390: no horizontal page scroll; sidebar becomes a drawer",
+   "pass": true,
+   "detail": "[]"
+  },
+  {
+   "id": "X-theme",
+   "name": "Dark / light toggle (persisted \"theme\"); ?skin=source restores the source lime for parity",
+   "pass": true,
+   "detail": "{\"th\":[\"light\",\"light\",\"rgb(245, 244, 239)\"],\"skin\":[\"source\",\"#8DFF08\"]}"
+  },
+  {
+   "id": "X-live.a",
+   "name": "Live mode: dashboard renders the server answer (decimals → cents: 150.50 USDT pending, 12.34 cashback), no Demo badge",
+   "pass": true,
+   "detail": "{\"badge\":false,\"t\":\"Trung Tâm Điều Hành\\n\\n3 việc đang chờ xử lý.\\n\\nCập nhật 10:53\\nLàm mới\\n2\\nLệnh rút chờ duyệt\\n150.50 USDT · cũ nhất 1 ngày trước\\n0\\nĐợt hoàn phí crypto chờ duyệt\\n—\\n1\\nKết nối sàn crypto chờ duyệt\\ncũ nhất 1 ngày trước\\n0\\nKết nối forex chờ duyệt\\n—\\n0\\nJob lỗi trong 24 giờ\\nxem System Status\\nCashback cộng hôm nay\\n12.34USDT\\n▲ 100%\\n0 khoản · so với hôm qua (0.00)\\nRút đã chi hôm nay\\n100.00USDT\\n▲ 100%\\n1 lệnh rút mớ\"}"
+  },
+  {
+   "id": "X-live.b",
+   "name": "Live mode: users list + overview adapt (wallet \"12.50\", funnel labels, top customer 45.60)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "id": "X-live.c",
+   "name": "Live mode: a v1-missing feature shows the \"chưa có trên backend v1\" notice instead of fake data",
+   "pass": true,
+   "detail": "Link Rút Gọn\n\nMọi link go.backcom (link ref sàn, link trong bài, trang bio) và click đến từ đâu. Đã lọc bot, mỗi trình duyệt tối đa 3 click/link/ngày.\n\nHôm nay\n7 ngày\n14 ngày\n30 ngày\n90 ngày\nTạo Link\nTất Cả Link\nClick Từ Đâu\nĐăng Ký App\nGắn Với Sàn\n\nTính năng này chưa có trên backend v1 (ADM-95).\n\nR"
+  },
+  {
+   "id": "X-live.d",
+   "name": "Live mode: bell / sidebar counts fall back to dashboard/home pending (virtual notifications)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "id": "X-shots",
+   "name": "Screenshots at 1440 and 390, dark and light (56 files in docs/research/admin-ui/shots)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "id": "ADM-4",
+   "name": "Wallet reviewers are an env allow-list, WALLET_REVIEWERS.",
+   "pass": null,
+   "status": "server",
+   "detail": "server-side or documentation; see src/api/admin.md"
+  },
+  {
+   "id": "ADM-24",
+   "name": "Exchange catalogue CRUD with the full field set (rates auto/manual × rate/profit, fees, AP",
+   "pass": null,
+   "status": "server",
+   "detail": "server-side or documentation; see src/api/admin.md"
+  },
+  {
+   "id": "ADM-70",
+   "name": "Implement the user catalog in api-user.json: 134 endpoints = 113 from ../app/endpoints.jso",
+   "pass": null,
+   "status": "server",
+   "detail": "user-side API (backend; src/api/user.md)"
+  },
+  {
+   "id": "ADM-71",
+   "name": "The user withdraw flow is POST /api/user/transactions (type withdraw) plus OTP verify/rese",
+   "pass": null,
+   "status": "server",
+   "detail": "user-side API (backend; src/api/user.md)"
+  },
+  {
+   "id": "ADM-72",
+   "name": "Whitelist addresses (OTP-verified, batch) and on-chain wallet reviews (code, video upload)",
+   "pass": null,
+   "status": "server",
+   "detail": "user-side API (backend; src/api/user.md)"
+  },
+  {
+   "id": "ADM-73",
+   "name": "Redeem (POST /api/user/redemption/redeem) creates a Pending reward history. Event claim → ",
+   "pass": null,
+   "status": "server",
+   "detail": "user-side API (backend; src/api/user.md)"
+  },
+  {
+   "id": "ADM-75",
+   "name": "Our auth stays per src/api/auth.md (cookie session, Google PKCE). The source's Bearer-toke",
+   "pass": null,
+   "status": "server",
+   "detail": "user-side API (backend; src/api/user.md)"
+  },
+  {
+   "id": "ADM-90",
+   "name": "No admin screenshots exist; the layout in screens.md is code-derived. A 1:1 visual check n",
+   "pass": null,
+   "status": "server",
+   "detail": "gap / owner input (LEDGER status G)"
+  },
+  {
+   "id": "ADM-91",
+   "name": "Response shapes for admin endpoints are inferred from the fields the UI reads. Nothing was",
+   "pass": null,
+   "status": "server",
+   "detail": "server-side or documentation; see src/api/admin.md"
+  },
+  {
+   "id": "ADM-93",
+   "name": "trace-javascript-semantics on the admin-services evidence (forward influence): semantics/a",
+   "pass": null,
+   "status": "server",
+   "detail": "server-side or documentation; see src/api/admin.md"
+  },
+  {
+   "id": "ADM-95",
+   "name": "The source admin depends on infrastructure we do not have: MariaDB/Redis queue, Google Dri",
+   "pass": null,
+   "status": "server",
+   "detail": "server-side or documentation; see src/api/admin.md"
+  },
+  {
+   "id": "X-errors",
+   "name": "No JavaScript errors on any visited page",
+   "pass": true,
+   "detail": "[]"
+  }
+ ]
+}

@@ -24,13 +24,13 @@ export class Jobs {
     this.timer = null;
     this.running = new Set();
     this.defs = {
-      crypto_weekly: { desc: 'Monday 09:00 (VN): sync partner-API commission for last week and build crypto payout batches', due: (t, last) => {
+      crypto_weekly: { name: 'Crypto weekly payout', schedule: 'Mon 09:00 (VN)', desc: 'Monday 09:00 (VN): sync partner-API commission for last week and build crypto payout batches', due: (t, last) => {
         const d = new Date(t + VN);
         const [h, m] = String(app.settings.get('crypto.payout').monday_time || '09:00').split(':').map(Number);
         return d.getUTCDay() === 1 && (d.getUTCHours() > h || (d.getUTCHours() === h && d.getUTCMinutes() >= m)) && (!last || t - last > 20 * 3_600_000);
       }, run: () => this.cryptoWeekly() },
-      uid_autocheck: { desc: 'Every 30 min: check pending UID links against partner APIs', due: (t, last) => !last || t - last >= 30 * 60_000, run: () => this.uidAutocheck() },
-      cleanup: { desc: 'Hourly: expire old withdraw drafts and abandoned wallet reviews', due: (t, last) => !last || t - last >= 3_600_000, run: () => this.cleanup() },
+      uid_autocheck: { name: 'UID auto-check', schedule: 'every 30 min', desc: 'Every 30 min: check pending UID links against partner APIs', due: (t, last) => !last || t - last >= 30 * 60_000, run: () => this.uidAutocheck() },
+      cleanup: { name: 'Cleanup', schedule: 'hourly', desc: 'Hourly: expire old withdraw drafts and abandoned wallet reviews', due: (t, last) => !last || t - last >= 3_600_000, run: () => this.cleanup() },
     };
   }
 
@@ -79,17 +79,38 @@ export class Jobs {
     }
   }
 
+  /** Next time the job is due (ms), for the admin countdown. */
+  nextAt(key, lastAt) {
+    const t = this.app.now();
+    if (key === 'uid_autocheck') return lastAt ? Math.max(t, lastAt + 30 * 60_000) : t + 60_000;
+    if (key === 'cleanup') return lastAt ? Math.max(t, lastAt + 3_600_000) : t + 60_000;
+    if (key === 'crypto_weekly') {
+      const [h, m] = String(this.app.settings.get('crypto.payout').monday_time || '09:00').split(':').map(Number);
+      const d = new Date(t + VN);
+      const dow = (d.getUTCDay() + 6) % 7;
+      let next = Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate() - dow, h, m) - VN;
+      if (next <= t) next += 7 * 86_400_000;
+      return next;
+    }
+    return null;
+  }
+
   list() {
     const db = this.app.db;
     const since = this.app.now() - 86_400_000;
     return Object.entries(this.defs).map(([key, d]) => {
       const last = this.lastRun(key);
+      const errors24 = db.prepare('SELECT COUNT(*) AS n FROM job_runs WHERE job = ? AND started_at > ? AND ok = 0').get(key, since).n;
       return {
         key, job: key, desc: d.desc, enabled: this.enabled(key),
         last_run: last ? { at: iso(last.started_at), ok: last.ok === 1, error: last.error } : null,
         runs_24h: db.prepare('SELECT COUNT(*) AS n FROM job_runs WHERE job = ? AND started_at > ?').get(key, since).n,
-        errors_24h: db.prepare('SELECT COUNT(*) AS n FROM job_runs WHERE job = ? AND started_at > ? AND ok = 0').get(key, since).n,
+        errors_24h: errors24,
         queued: this.running.has(key),
+        // UI fields (/admin/system): label, schedule text, next due time, last status
+        name: d.name || key, schedule: d.schedule || '', next_at: iso(this.nextAt(key, last?.started_at)),
+        last_status: last ? (last.ok === 1 ? 'ok' : last.ok === 0 ? 'failed' : 'running') : null, last_at: iso(last?.started_at), fails_24h: errors24,
+        running: this.running.has(key),
       };
     });
   }

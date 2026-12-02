@@ -241,7 +241,9 @@ html[data-theme=light] .bc-logo .lg-d { display: none; } html[data-theme=light] 
 .ad-ph-crumb:hover { color: var(--ad-pt); }
 .ad-ph-t { font-size: 1.5rem; font-weight: 600; letter-spacing: -.025em; line-height: 2rem; color: var(--ad-text); display: flex; align-items: center; gap: .625rem; flex-wrap: wrap; }
 .ad-ph-d { margin-top: .25rem; font-size: .875rem; color: var(--ad-muted); max-width: 52rem; text-wrap: pretty; }
-.ad-ph-a { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
+.ad-ph-a { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; min-width: 0; max-width: 100%; }
+.ad-ph-a > * { max-width: 100%; min-width: 0; }
+.ad-ph-a > span { display: block; }
 .ad-sec-t { font-size: 1rem; font-weight: 600; letter-spacing: -.01em; }
 .ad-sec-d { font-size: .8125rem; color: var(--ad-muted); margin-top: .125rem; }
 .ad-sk-line { display: block; height: .875rem; border-radius: .375rem; background: linear-gradient(90deg, var(--ad-card-2) 25%, var(--ad-line-2) 37%, var(--ad-card-2) 63%); background-size: 400% 100%; animation: ad-shimmer 1.4s ease infinite; }

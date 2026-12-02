@@ -54,7 +54,7 @@ function topbar(lang, route) {
   const altLang = lang === 'en' ? 'vi' : 'en';
   return `<header class="ad-top">
 <button type="button" class="ad-burger" data-drawer-open aria-controls="ad-side"><span class="ad-sr">Open sidebar</span>${icon('menu', 's6')}</button>
-<div class="ad-crumb">${group ? `<span>${esc(navLabel(group.title, lang))}</span>${icon('chevronRight')}` : ''}<b data-crumb>${esc(navLabel(route.title, lang))}</b></div>
+<div class="ad-crumb"><span data-crumb-g>${group ? esc(navLabel(group.title, lang)) : ''}</span>${icon('chevronRight')}<b data-crumb>${esc(navLabel(route.title, lang))}</b></div>
 <button type="button" class="ad-search" data-cmd aria-label="${L(lang, 'Tìm kiếm', 'Search')}">${icon('search')}<span>${L(lang, 'Tìm trang, khách, giao dịch…', 'Search pages, customers, transactions…')}</span><kbd class="ad-kbd">Ctrl K</kbd></button>
 <div class="ad-top-r">
 <span class="ad-demo" data-demo hidden title="${L(lang, 'Không có backend trả lời nên trang đang hiện dữ liệu demo giả rõ ràng.', 'No backend answered, so this page shows clearly fake demo data.')}">Demo<span>&nbsp;${L(lang, 'data', 'data')}</span></span>

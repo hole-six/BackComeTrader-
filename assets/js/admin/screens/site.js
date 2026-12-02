@@ -54,7 +54,7 @@ export async function siteExchangeEdit(ctx) {
     const t = e.target.closest('[data-t]'); if (t) { if (!collect()) return; tab = t.dataset.t; paint(); return; }
     if (e.target.closest('[data-save]')) { if (!collect()) return; const body = { ...vals }; if (ed) { ['rebate_title', 'rebate_max', 'payment', 'ref_link', 'promo_code', 'slug', 'market'].forEach((k) => delete body[k]); if (body.status === 'published') body.status = 'draft'; } const r2 = await api.put(`/api/admin/site/exchanges/${x.id}`, body); if (!r2.ok) { if (r2.errors) showErrors(el, r2.errors); return toastErr(r2); } dirty = false; toast(L('Đã lưu hồ sơ', 'Profile saved')); paint(); }
   });
-  window.addEventListener('beforeunload', (e) => { if (dirty) { e.preventDefault(); e.returnValue = ''; } });
+  const bu = (e) => { if (dirty) { e.preventDefault(); e.returnValue = ''; } }; window.addEventListener('beforeunload', bu); ctx.onCleanup(() => window.removeEventListener('beforeunload', bu));
   paint();
 }
 function crudDialogPage(ctx, o) {

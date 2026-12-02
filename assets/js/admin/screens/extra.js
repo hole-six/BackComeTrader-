@@ -79,10 +79,13 @@ export async function broadcast(ctx) {
   form.addEventListener('input', preview);
   form.addEventListener('change', (e) => { if (e.target.name === 'to_mode') { st.to = e.target.value; if (st.to !== 'one') st.template = 'generic'; render(vals()); } if (e.target.name === 'template') { st.template = e.target.value; render(vals()); } });
   const body = (v, to) => { const b = { to, template: st.template, locale: v.locale || undefined };
-    delete v.in_app; if (st.template === 'generic') Object.assign(b, { subject: v.subject, body: v.body, title: v.title || undefined, ctaLabel: v.ctaLabel || undefined, ctaUrl: v.ctaUrl || undefined }); else b.data = Object.fromEntries(Object.entries(v).filter(([k]) => !['to', 'to_mode', 'template', 'locale'].includes(k) && v[k] !== '' && v[k] !== null)); return b; };
+    v = { ...v }; delete v.in_app; if (st.template === 'generic') Object.assign(b, { subject: v.subject, body: v.body, title: v.title || undefined, ctaLabel: v.ctaLabel || undefined, ctaUrl: v.ctaUrl || undefined }); else b.data = Object.fromEntries(Object.entries(v).filter(([k]) => !['to', 'to_mode', 'template', 'locale'].includes(k) && v[k] !== '' && v[k] !== null)); return b; };
   const send = async (test) => {
     const { values, ok } = readFields(form, F()); if (!ok) return;
-    const to = test ? (ctx.user && ctx.user.email) : st.to === 'all' ? 'all' : /^\d+$/.test(values.to) ? +values.to : values.to;
+    const group = !test && st.to !== 'one';
+    const to = test ? (ctx.user && ctx.user.email) : group ? st.to : /^\d+$/.test(values.to) ? +values.to : values.to;
+    let count = null;
+    if (group) { const dr = await api.post('/api/admin/broadcast', { subject: values.subject, body: values.body, audience: to, locale: values.locale || undefined, ctaUrl: values.ctaUrl || undefined, ctaLabel: values.ctaLabel || undefined, in_app: !!values.in_app, dry_run: true }); if (dr.ok && dr.data) count = dr.data.recipients ?? dr.data.queued ?? null; }
     if (!test) { const okk = await confirm({ title: group ? L(`Gửi tới ${count ?? '?'} khách?`, `Send to ${count ?? '?'} customers?`) : L(`Gửi tới ${esc(to)}?`, `Send to ${esc(to)}?`), desc: group ? L('Mail đi ngay, không thu hồi được. Kiểm tra lại bản xem trước.', 'Mails go out immediately and cannot be recalled. Check the preview.') : '', confirmLabel: L('Gửi', 'Send'), ic: 'send' }); if (!okk) return; }
     const b = $(test ? '[data-test]' : '[data-send]', el); b.disabled = true;
     const r = group ? await api.post('/api/admin/broadcast', { subject: values.subject, body: values.body, audience: to, locale: values.locale || undefined, ctaUrl: values.ctaUrl || undefined, ctaLabel: values.ctaLabel || undefined, in_app: !!values.in_app }) : await api.post('/api/admin/notify', body(values, to)); b.disabled = false;
@@ -130,14 +133,32 @@ export async function keysDoc(ctx) {
   if (!html) html = `<h1>${L('Hướng dẫn lấy khoá', 'Key setup guide')}</h1><p>${L('docs/KEYS.md chưa có trong bản build này. Dưới đây là danh sách khoá backend cần; mỗi khoá đặt trong /etc/backcomtrader/api.env.', 'docs/KEYS.md is not in this build yet. Below is the list of keys the backend needs; each goes in /etc/backcomtrader/api.env.')}</p>` + rows.map((x) => `<h2 id="${esc(x.key)}">${esc(x.name)}</h2><p>${esc(x.desc || '')}</p><ul>${(x.env || []).map((e) => `<li><code>${esc(e.name)}</code> — ${e.set ? L('đã có', 'set') : L('còn thiếu', 'missing')}</li>`).join('')}</ul>`).join('');
   el.innerHTML = `${pageHeader({ title: L('Hướng Dẫn Lấy Khoá', 'Key Setup Guide'), desc: L('Nguồn: docs/KEYS.md. Từng bước lấy mọi khoá chỉ chủ sở hữu mới lấy được.', 'Source: docs/KEYS.md. Step by step for every credential only the owner can obtain.'), crumb: { href: adminHref('/admin/integrations'), label: L('Tích Hợp & Khoá', 'Integrations & Keys') } })}<div class="ad-grid" style="grid-template-columns:minmax(0,1fr) 16rem;align-items:start" data-g><article class="ad-card pad ad-doc" data-doc>${html}</article><nav class="ad-card pad" style="position:sticky;top:5rem" aria-label="${L('Mục lục', 'Contents')}"><p class="ad-nav-gh">${L('Mục lục', 'Contents')}</p><div data-toc class="ad-stack g2"></div></nav></div>`;
   if (matchMedia('(max-width: 1023px)').matches) { $('[data-g]', el).style.gridTemplateColumns = 'minmax(0,1fr)'; $('nav', $('[data-g]', el)).style.position = 'static'; }
-  const hs = $$('[data-doc] h2, [data-doc] h3', el);
-  hs.forEach((h, i) => { if (!h.id) h.id = 'k-' + i; });
-  $('[data-toc]', el).innerHTML = hs.filter((h) => h.tagName === 'H2').map((h) => `<a class="ad-link ad-sm" href="#${esc(h.id)}">${esc(h.textContent)}</a>`).join('') || `<span class="ad-xs ad-muted">—</span>`;
-  $$('[data-doc] a[href^="#"], [data-toc] a', el).forEach((a) => a.addEventListener('click', (e) => { const t = document.getElementById(a.getAttribute('href').slice(1)); if (t) { e.preventDefault(); t.scrollIntoView({ behavior: 'smooth', block: 'start' }); } }));
+  const doc = $('[data-doc]', el);
+  // docs/KEYS.md is bilingual: the VI half, then '# English'. Show the half for this page's language (toggle to switch).
+  const enH = $$('h1', doc).find((h) => /^english$/i.test(h.textContent.trim()));
+  let showHalf = null;
+  if (enH) {
+    const kids = [...doc.children]; const at = kids.indexOf(enH);
+    const viBox = document.createElement('div'); const enBox = document.createElement('div');
+    kids.forEach((n, i) => { if (i < at) viBox.appendChild(n); else if (i > at) enBox.appendChild(n); });
+    enH.remove();
+    doc.innerHTML = '<div class="ad-row" style="margin-bottom:1rem"><button type="button" class="ad-chip" data-lang-doc="vi">Tiếng Việt</button><button type="button" class="ad-chip" data-lang-doc="en">English</button></div>';
+    viBox.dataset.half = 'vi'; enBox.dataset.half = 'en'; doc.append(viBox, enBox);
+    showHalf = (l) => { viBox.hidden = l !== 'vi'; enBox.hidden = l !== 'en'; $$('[data-lang-doc]', doc).forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.langDoc === l))); toc(); };
+    doc.addEventListener('click', (e) => { const x = e.target.closest('[data-lang-doc]'); if (x) showHalf(x.dataset.langDoc); });
+  }
+  const visibleHs = () => $$('[data-doc] h2, [data-doc] h3', el).filter((h) => !h.closest('[hidden]'));
+  $$('[data-doc] h2, [data-doc] h3', el).forEach((h, i) => { const half = h.closest('[data-half]'); h.id = (half ? half.dataset.half + '-' : '') + (h.id || 'k-' + i); });
+  function toc() { $('[data-toc]', el).innerHTML = visibleHs().filter((h) => h.tagName === 'H2').map((h) => '<a class="ad-link ad-sm" href="#' + esc(h.id) + '">' + esc(h.textContent) + '</a>').join('') || '<span class="ad-xs ad-muted">—</span>'; }
+  el.addEventListener('click', (e) => { const a2 = e.target.closest('[data-toc] a, [data-doc] a[href^="#"]'); if (!a2) return; const id = a2.getAttribute('href').slice(1); const t = document.getElementById(id) || visibleHs().find((h) => h.id.endsWith('-' + id)); if (t) { e.preventDefault(); t.scrollIntoView({ behavior: 'smooth', block: 'start' }); } });
+  if (showHalf) showHalf(lang); else toc();
   if (k) {
-    const it = rows.find((x) => x.key === k); const kw = [k, ...((it && it.doc) || []), ...((it && it.env) || []).map((e) => e.name)].map((s) => String(s).toLowerCase());
-    const hit = hs.find((h) => kw.some((w) => h.id.toLowerCase().includes(w.replace(/_/g, '-')) || h.textContent.toLowerCase().includes(w.replace(/_/g, ' ')) || h.textContent.toLowerCase().includes(w)));
-    if (hit) { setTimeout(() => hit.scrollIntoView({ behavior: 'smooth', block: 'start' }), 120); hit.style.boxShadow = 'inset 3px 0 0 var(--ad-p)'; hit.style.paddingLeft = '.75rem'; }
+    const it = rows.find((x) => x.key === k);
+    const kw = [...((it && it.doc) || []), ...((it && it.env) || []).map((e2) => e2.name), k.replace(/^ex_/, '')].filter(Boolean).map((x) => String(x).toLowerCase());
+    let hit = null;
+    for (const w of kw) { hit = visibleHs().find((h) => h.textContent.toLowerCase().includes(w) || h.textContent.toLowerCase().includes(w.replace(/_/g, ' '))); if (hit) break; }
+    if (!hit) hit = visibleHs().find((h) => /tóm tắt|summary/i.test(h.textContent));
+    if (hit) { hit.dataset.keyHit = '1'; setTimeout(() => hit.scrollIntoView({ behavior: 'smooth', block: 'start' }), 120); hit.style.boxShadow = 'inset 3px 0 0 var(--ad-p)'; hit.style.paddingLeft = '.75rem'; }
   }
 }
 

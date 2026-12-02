@@ -1042,3 +1042,115 @@ for every page.
 | `sudo: a password is required` | The sudoers line from step 3 is missing | Add it with `visudo -f /etc/sudoers.d/deploy` |
 | `Connection timed out` | Firewall/SSH port changed, VPS down | Check `ufw status`, port 22, the VPS provider |
 | Smoke test fails, then automatic rollback | The new release lacks a page or nginx failed | Read the Smoke test log; the site is already back on the previous release |
+
+## Chart hub notifications (Web Push for "Khác → Bật thông báo") [PLANNED]
+
+**VI:** Mở khoá thông báo đẩy của thanh tab trên `/tools/chart` (tín hiệu, giá, chỉ báo, thanh lý, cá mập, sự kiện) khi
+đã đóng trang. Hôm nay trình duyệt đã lưu lựa chọn trên máy (`bc_hub_notif_v1`); nút Lưu báo "máy chủ thông báo đẩy
+chưa được bật" cho tới khi có khoá và backend.
+
+**EN:** Unlocks the chart hub's push notifications on `/tools/chart` (signals, price, indicators, liquidations,
+whales, events) while the page is closed. Today the browser keeps the choices on the device (`bc_hub_notif_v1`); Save
+reports "the push server is not enabled yet" until the keys and the backend exist.
+
+- **Variables:** `VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY`, `VAPID_SUBJECT` (already reserved in `.env.example`; one key
+  pair serves both the chart alerts in `src/api/chart.md` §1 and the hub in `src/api/hub.md` §1).
+- **How to get them (free, nothing to buy):** on any machine with Node, run `npx web-push generate-vapid-keys` and copy
+  the two lines. `VAPID_SUBJECT` is `mailto:<the owner's support address>` or `https://backcomtrader.vn`.
+- **Paste safely:** run `node server/setup.mjs` on the VPS (or edit `/etc/backcomtrader/api.env` with `sudo`), never in
+  git. The public key is not secret (the browser receives it); the private key is.
+- **Code waiting for them:** `server/integrations/hub-push.mjs` (stub; `status()` lists what is missing). A route,
+  the service worker `/sw-hub.js` and the alert engines still have to be built (see `src/api/hub.md` §1).
+- **Verify:** `GET /api/hub/push/vapid` returns the public key; in the chart page, Khác → Bật thông báo → tick a symbol →
+  Lưu shows "Đã lưu. Thông báo đã bật." and the row turns into "Thông báo".
+- **Cost:** free (browser push services do not charge).
+
+## Chart hub feedback and device sync ("Khác → Cài đặt") [PLANNED]
+
+**VI:** "Báo lỗi / Góp ý" trên `/tools/chart` gửi phản hồi về nhóm vận hành. Hôm nay chưa có máy chủ: trình duyệt sao
+chép nội dung và mở Telegram https://t.me/backcomtradervn để người dùng dán vào. "Sync thiết bị" đã chạy không cần máy
+chủ bằng mã cài đặt (sao chép trên máy này, dán ở máy kia); nhóm đồng bộ tự động là phần backend làm sau, không cần khoá.
+
+**EN:** "Report a bug / feedback" on `/tools/chart` sends feedback to the ops team. Until the route exists the browser
+copies the message and opens https://t.me/backcomtradervn so the user can paste it. "Sync devices" already works
+without a server through a settings code (copy here, paste there); automatic sync groups are later backend work and need
+no key.
+
+- **Variables:** `TELEGRAM_BOT_TOKEN`, `TELEGRAM_ADMIN_CHAT_ID` (the same bot and ops chat as §4 Telegram bot; nothing new
+  to create).
+- **How to get them:** follow §4.1 (BotFather token) and the ops-group chat id step of §4.
+- **Paste safely:** `node server/setup.mjs` on the VPS (or `sudo` edit `/etc/backcomtrader/api.env`), never in git.
+- **Code waiting for them:** `server/integrations/hub-report.mjs` (stub; `normalizeReport()` + `relayText()` are ready, a
+  `POST /api/hub/report` route with a rate limit still has to be added). Sync: `server/integrations/hub-sync.mjs` (needs a
+  route and a table, no key). Contract: `src/api/hub.md` "Khác: Wiki, settings, device sync, feedback, notify module".
+- **Verify:** Khác → Cài đặt → Báo lỗi / Góp ý → write 10+ characters → Gửi shows "Đã gửi. Cảm ơn bạn!" and the message
+  arrives in the ops chat.
+- **Cost:** free.
+
+## Chart hub Training/Quant feed (FX, gold, indices intraday) [PLANNED]
+
+**VI:** Tab Training (luyện giao dịch phát lại nến + Demo Live) và Quant (backtest) trên `/tools/chart` hôm nay chạy
+crypto bằng dữ liệu công khai Binance (không cần khoá) và XAUUSD bằng giá thay thế PAXG/USDT. Muốn có Forex, vàng giao
+ngay, dầu, chỉ số (S&P 500, Nasdaq, DAX, Nikkei) theo nến 5 phút nhiều năm và Demo Live cho các mã đó thì cần một nguồn
+dữ liệu có bản quyền.
+
+**EN:** The Training (bar replay + Demo Live) and Quant (backtester) tabs on `/tools/chart` run crypto on Binance public
+data (no key) and XAUUSD through the PAXG/USDT proxy today. Forex, spot gold, oil and indices at 5-minute bars over many
+years, and Demo Live for them, need a licensed data feed.
+
+- **Variables:** `REPLAY_FEED_PROVIDER` (`oanda` or `twelvedata`), then either `OANDA_API_TOKEN` + `OANDA_ENV`
+  (`practice` or `live`) or `TWELVEDATA_API_KEY`.
+- **How to get them:** OANDA: open a free practice account at oanda.com → My Account → Manage API Access → Generate
+  token (check OANDA's terms allow showing their prices on a public site; a practice token is fine for testing only).
+  Twelve Data: sign up at twelvedata.com → Dashboard → API Keys (the free tier is rate-limited; a paid plan with
+  redistribution rights is needed for public display).
+- **Paste safely:** `node server/setup.mjs` on the VPS (or `sudo` edit `/etc/backcomtrader/api.env`), never in git.
+- **Code waiting for them:** `server/integrations/hub-replay-feed.mjs` (stub; `status()` lists what is missing,
+  `normalizeBarsQuery()` is ready). Routes and the browser provider still have to be built (`src/api/hub.md` "Training +
+  Quant").
+- **Verify:** `GET /api/hub/replay/bars?sym=EURUSD&tf=5m&limit=10` returns 10 rows; Training's symbol list then shows
+  EURUSD without the "needs a licensed feed" label.
+- **Cost:** OANDA practice is free; Twelve Data from about USD 29/month (check the plan that allows redistribution).
+
+## Chart hub Analysis / News / Real-estate data [PLANNED]
+
+**VI:** Các tab Phân tích, News và Khác → BĐS trên `/tools/chart` hôm nay chạy bằng dữ liệu công khai không cần khoá
+(crypto: DefiLlama + CoinGecko; tin: MarketWatch RSS, GitHub; dự đoán: Polymarket; lịch vĩ mô: lịch kinh tế của chúng
+tôi; vĩ mô: World Bank, Fear & Greed). Cổ phiếu Việt Nam (báo cáo tài chính, giá trong phiên) và giá rao bất động sản
+cần nguồn dữ liệu có giấy phép; khi chưa có, trang hiện thông báo trung thực thay vì số liệu. Cổ phiếu Mỹ chỉ cần khai
+báo một User-Agent cho SEC (miễn phí).
+
+**EN:** The Analysis, News and More → Real-estate tabs on `/tools/chart` run on keyless public data today (crypto:
+DefiLlama + CoinGecko; news: MarketWatch RSS, GitHub; predictions: Polymarket; macro calendar: our economic calendar;
+macro: World Bank, Fear & Greed). Vietnamese stocks (financial statements, intraday prices) and real-estate asking
+prices need licensed data; until then the pages show an honest notice instead of numbers. US stocks only need an SEC
+User-Agent (free).
+
+- **Variables:**
+  - `SEC_USER_AGENT` — required for US stocks (SEC EDGAR asks every client to identify itself), e.g.
+    `BackComTrader data job <ops e-mail>`. Not a secret, but keep it in the env file.
+  - `VN_DATA_PROVIDER` (`fiingroup` | `vietstock` | `ssi`) + `VN_DATA_API_KEY`, or for SSI FastConnect
+    `SSI_CONSUMER_ID` + `SSI_CONSUMER_SECRET` — VN screener, live prices (90 s) and the fast tick (15 s in VN hours).
+  - `BDS_DATASET_PROVIDER`, `BDS_DATASET_URL`, `BDS_DATASET_TOKEN` — licensed real-estate export (asking prices + rents
+    per district and type, monthly).
+  - Optional: `FRED_API_KEY` (FRED JSON API; the CSV used by default needs no key), `INDEX_PE_PROVIDER` +
+    `INDEX_PE_API_KEY` (Nasdaq 100 / DAX P/E; without them those two rows are omitted), `NEWS_USER_AGENT` (identifies our
+    RSS fetcher), `KALSHI_API_KEY_ID` + `KALSHI_PRIVATE_KEY_PEM` (only if Kalshi keeps refusing anonymous reads).
+- **How to get them:**
+  - SEC: nothing to sign up for; write a User-Agent with a real contact address (sec.gov "Accessing EDGAR Data").
+  - VN data: contact FiinGroup (FiinPro-X API), VietstockFinance or SSI (FastConnect Data at iboard.ssi.com.vn →
+    API service registration) and ask for a licence that allows **public display** on a website; they send the key or
+    consumer id/secret.
+  - Real estate: a data licence from a listing portal or research firm (e.g. batdongsan.com.vn market data, DKRA, Savills,
+    CBRE) that allows public display; ask for a monthly CSV/JSON export URL and token. Do not scrape portals.
+  - FRED: fredaccount.stlouisfed.org → API Keys (free). Kalshi: kalshi.com → Account → API keys (free).
+  - Index P/E: an index-data vendor licence (e.g. Nasdaq Data Link, Deutsche Börse/STOXX data) — optional.
+- **Paste safely:** `node server/setup.mjs` on the VPS (or `sudo` edit `/etc/backcomtrader/api.env`), never in git.
+- **Code waiting for them:** `server/integrations/hub-analysis.mjs`, `hub-news.mjs`, `hub-bds.mjs` (stubs; `status()`
+  lists what is missing per job; shape validators and formulas are ready). The jobs still have to be built and added to
+  `server/jobs.mjs`; they write the static files listed in `src/api/hub.md` "Analysis, News, Real estate".
+- **Verify:** `/data/analysis/vn-stocks.json` returns rows → Phân tích → Cổ phiếu shows "N mã" instead of the licence
+  notice; `/data/bds/summary.json` exists → Khác → BĐS colours the province map; `/data/analysis/us-stocks.json` →
+  Cổ phiếu Mỹ lists stocks with the DCF card.
+- **Cost:** SEC, FRED, World Bank, RSS and Kalshi are free. VN fundamentals/intraday and real-estate data are paid
+  licences (ask each vendor; public-display rights cost more than internal use).

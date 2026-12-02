@@ -1,0 +1,192 @@
+# Chart hub (`/{lang}/tools/chart`, bottom tab bar): API contracts for the future backend
+
+The hub is static today: the shell (`assets/js/pages/chart-hub.js`) and every module (`assets/js/pages/hub-<id>.js`)
+run in the browser on public keyless data (`chart-data.js`, `hub-data.js`). Anything that needs a server or a key is
+listed here as a contract, with a documented stub under `server/integrations/`. Routes live under `/api/hub/`, return
+JSON (UTF-8) and send no CORS headers (same origin only). Module builders: add your own section below (one `##` per
+module), and re-read this file before editing because several people edit it.
+
+Behaviour reference: `docs/research/rea/turtle-hub/*/LEDGER.md` (HUB-*), a third-party app. We reproduce behaviour
+only; we never call its endpoints and never copy its code, text or assets.
+
+---
+
+## 1. Hub shell: notifications ("Khác → Bật thông báo") — KHC-3…KHC-6
+
+Stub: `server/integrations/hub-push.mjs` (`normalizePrefs()` validates the body exactly as the client builds it;
+every other call throws `NotConfigured` → answer `501 { error: "not_configured", message }`). Keys: `docs/KEYS.md`
+"Chart hub notifications".
+
+### Client behaviour already shipped
+
+- Khác row by state: unsupported (no service worker / PushManager / Notification) → hidden; permission denied →
+  "Thông báo bị chặn" (click explains how to unblock for our host); a push subscription exists → "Thông báo";
+  otherwise "Bật thông báo". Rechecked at boot and when the modal opens.
+- Modal tabs: Tín hiệu · Giá · Chỉ báo · Thanh lý · Cá mập · Sự kiện · Lịch sử. Choices are kept in
+  `localStorage.bc_hub_notif_v1` = `{signal:[sym], liq:{coin:minUsd}, whale:{coin:minUsd}, price_alerts:[{coin, level,
+  dir:"above"|"below", note, rule_key}], indicator_alerts:[{coin, tf, kind, dir:"up"|"down"|"both", params}], mtf,
+  repeat:0..2, more:{calendar, radar, gex, calendarCcy:[ccy]}}`. Legacy reads: `coins` → `signal`; a liq/whale array →
+  `{coin: 250000}`; invalid rules are dropped on load.
+- Save: nothing selected → `POST /api/hub/push/unsubscribe`; otherwise permission is requested ("Bạn chưa cấp quyền
+  thông báo." if refused), then `POST /api/hub/push/subscribe`. Non-2xx → "Không lưu được: <message>"; the choices
+  stay on the device.
+
+### Endpoints
+
+| Method | Path | Body | Response |
+|---|---|---|---|
+| GET | `/api/hub/push/vapid` | – | `{ publicKey }` (same key as `/api/chart/push/vapid`) |
+| POST | `/api/hub/push/subscribe` | `{ device, subscription: PushSubscriptionJSON, lang, prefs, price_alerts, indicator_alerts }` | `201 { device }` |
+| POST | `/api/hub/push/unsubscribe` | `{ device }` | `204` |
+| GET | `/api/hub/push/history?device=&limit=50` | – | `{ items: [{ t: ms, title, body, url }] }` |
+
+`device` and `subscription` are added by the client once the service worker exists (today it sends the three data
+fields only). `prefs` carries a type key only when that tab has a selection: `signal: [sym]`, `liq` / `whale:
+{coin: minUsd}` with minUsd ∈ {100000, 250000, 500000, 1000000, 2000000, 5000000}, `calendar: [ccy] | null` (null = all
+currencies), `radar: null`, `gex: null` (present = on), always with `mtf: bool, repeat: 0..2`. Vector:
+`docs/research/rea/turtle-hub/training-quant-more/test-vectors.json` H-2.
+
+### Engines (server jobs, our own data only)
+
+- Price alerts: same engine as `src/api/chart.md` §1 (`up` = above, `down` = below), keyed by chart symbol.
+- Indicator alerts: evaluated on closed candles of `tf`; kinds `rsi_level, rsi_wma, price_ema, ema_ema, macd_signal,
+  price_band`; `dir` up / down / both.
+- Signal: our own signal engine (see the Signal module's section); `mtf: true` drops signals against the higher
+  timeframe.
+- Liquidations / whales: per coin above the threshold. Calendar: about 1 h before high-impact events (our econ
+  calendar), optional currency filter. Radar (leverage overload) and GEX gamma flip come from the Market Structure jobs.
+- Repeat 1–2: re-send after about 1 min, then about 3 min, until the notification is opened.
+- Service worker `/sw-hub.js`: shows the push, stores per-device history (IndexedDB, never synced) for the Lịch sử tab,
+  focuses or opens `/{lang}/tools/chart?tab=<tab>` on click.
+
+---
+
+## Khác: Wiki, settings, device sync, feedback, notify module (module `more-wiki-settings`)
+
+Owner files: `assets/js/pages/hub-wiki.js`, `hub-settings.js`, `hub-notify.js`, `assets/css/pages/hub-more.css`,
+content `src/data/hub/wiki/*`, generator `src/pages/chart/hub-wiki.mjs`, parity `devtools/parity-hub-more.cjs`.
+Behaviour reference: `docs/research/rea/turtle-hub/training-quant-more/LEDGER.md` KHC-3…KHC-9, WIKI-1, WIKI-2, BLOG-1.
+
+### Wiki (no backend)
+
+- Static JSON built with the chart pages: `GET /data/hub/wiki/{vi,en}.json` =
+  `{ v:1, lang, title, tagline, domains:[{id, icon, t, s, n}], tagNames:{tag: label}, tags:{tag: count},
+  tools:{key:{t, hub|null, h|null}}, pages:{slug:{d, t, s, tags, b:[block], l:[slug], bl:[slug], r:[{h,t}], k:[{h,t}], o:[tool], w}} }`
+  (`l` links, `bl` backlinks, `r` our blog posts, `k` our library books, `w` word count). Our own content only; the build
+  fails on any broken wiki link, missing translation, unknown/hidden blog post, tool or book.
+- Deep link: `/{lang}/tools/chart?tab=wiki&w=<slug>` (`w=tag:<id>` tag page, `w=d:<domain>` domain page).
+- Per-device state (ctx.store): `bc_hub_wiki_visited`, `bc_hub_wiki_tree`, `bc_hub_wiki_reader`.
+
+### Settings / Sync / Feedback
+
+| Method | Path | Body | Response | Stub |
+|---|---|---|---|---|
+| POST | `/api/hub/report` | `{ kind: "bug"\|"idea", message: 10..4000, contact?: ≤120, context: { url, tab, lang, vw, vh, theme, ua } }` | `201 {}`; `400 { error }`; `429` | `server/integrations/hub-report.mjs` (`normalizeReport`, `relayText`) |
+| POST | `/api/hub/sync/group` | – | `{ group, code }` | `server/integrations/hub-sync.mjs` |
+| POST | `/api/hub/sync/join` | `{ code }` | `{ group }` | 〃 |
+| GET | `/api/hub/sync?group=` | – | `{ t, k: {key: value} }` | 〃 (`normalizeSnapshot`) |
+| PUT | `/api/hub/sync` | `{ group, t, k }` | `204` (last writer wins by `t`) | 〃 |
+| POST | `/api/hub/sync/leave` | `{ group }` | `204` | 〃 |
+
+- Client today: the feedback form falls back to copying the text and opening https://t.me/backcomtradervn on any non-2xx;
+  Sync works offline with a settings code `BCT1.<base64 JSON {v:1,t,k}>` over the allow-list `bc-theme,
+  bc_hub_settings_fab_hidden, bc_hub_notif_v1, bc_hub_tab, bc_chart_v1, bc_chart_alerts_v1, bc_hub_wiki_reader,
+  bc_hub_wiki_tree`. The server snapshot uses the same allow-list and validation.
+- Settings keys: `bc-theme` (light|dark, H-4), `bc_hub_settings_fab_hidden` ("1" = floating MTF button hidden;
+  inverted like the reference's AI-button switch, H-5), `bc_hub_settings_report_contact`.
+
+### Notify module (`hub-notify.js`)
+
+Same endpoints and store as §1. Differences from the shell's built-in modal, so the shell can delegate to it: `prefs`
+follows H-2 exactly (`radar: null` / `gex: null` when on, `calendar: [ccy] | null`), the Events tab includes the
+leverage-overload radar, symbol lists come from `BCChartData.SYMBOLS`, and the subscription path is complete:
+`GET /api/hub/push/vapid` → `navigator.serviceWorker.register('/sw-hub.js', {scope: '/'})` → `pushManager.subscribe` →
+`POST /api/hub/push/subscribe { device, subscription, lang, prefs, price_alerts, indicator_alerts }`, first enable →
+`POST /api/hub/push/test { device, lang }` (add this route; it sends one "alerts are on" push). Device id:
+`localStorage.bc_hub_notif_device`. History: IndexedDB `bc-hub-push` / store `hist` rows `{ t, title, body, url }` written
+by `/sw-hub.js`, plus the legacy `localStorage.bc_hub_notif_hist`.
+
+---
+
+## Training + Quant (module `training-quant`) — TRN-1…38, QNT-1…23
+
+Owner files: `assets/js/pages/hub-training.js`, `hub-quant.js`, `assets/css/pages/hub-training.css`, `hub-quant.css`,
+parity `devtools/parity-hub-training-quant.cjs`. Stub: `server/integrations/hub-replay-feed.mjs`. Keys: `docs/KEYS.md`
+"Chart hub Training/Quant feed".
+
+### Client behaviour already shipped (no backend)
+
+- Training replays Binance public 5m klines (1m when a pane timeframe is not a multiple of 5) for BTC, ETH, SOL, BNB,
+  XRP, DOGE and XAUUSD via the PAXG/USDT proxy; Demo Live streams Binance public candles. Paper account $10,000, fills,
+  fees, SL/TP, pendings, risk sizing, stats, saved sessions (IndexedDB `bc-hub-training/sessions`) all run in the browser.
+  Per-device keys (ctx.store): `bc_hub_training_{autosave, live-account-v1, costs, custom-tfs-v1, layout, col-frac,
+  three-col-frac, htf-row-h, mobile-htf-layout-v1, mobile-htf-split-height-v1, mobile-htf-rows-height-v1, barstyle,
+  sessionlines, chart-prefs, zoom-main, range-<sym>}`.
+- Quant backtests in the browser on Binance / Hyperliquid klines; "Lịch sử" funding reads Binance futures
+  `GET https://fapi.binance.com/fapi/v1/fundingRate` (keyless, CORS open) for BTC/ETH/SOL, or `BCHubData.fundingHistory(ref,
+  fromSec, toSec) → [[sec, rate]]` when hub-data.js provides it. Keys: `bc_hub_quant_{strategy, strats, history,
+  last-named-slot, editor-width, execution-costs, toolbar, pending-import, first-<sym>}`. History is pruned to ~5 MB.
+- Apply to Chart opens `/{lang}/tools/chart#strat=<urlencoded base64(UTF-8 code)>`; the chart's code runner
+  (`chart-pine.js` `codeFromHash` + `runProgram`) runs the same `onInit/onBar` file.
+
+### Needs a server + a licensed feed (not keyless)
+
+| Need | Planned route | Notes |
+|---|---|---|
+| FX / metals / indices 5m history for Replay and Quant | `GET /api/hub/replay/manifest`, `GET /api/hub/replay/bars?sym=&tf=5m&end=<sec>&limit=1000` → `[[t,o,h,l,c,v]]` ascending, `t < end` | Vendor: OANDA v20 or Twelve Data; cache per symbol/month on disk. FX buckets ≥ 1h anchor to 17:00 New York (TRN-6, already in `BCTrainCore.bucketStart(t, tf, fx=true)`). |
+| Demo Live for FX / gold / indices | `GET /api/hub/replay/live?sym=` (SSE, forming 5m candle) | Same vendor stream. Until then Demo Live is crypto only and gold uses the PAXG proxy. |
+| VN30F1M / VN stocks daily (optional) | same `bars` route | Public VN APIs are keyless but unofficial: owner must clear ToS before we cache them. |
+| Order-flow footprints for Quant (optional) | build job → `/data/hub/orderflow/<sym>-<yyyy-mm>.json` | From Binance `data.binance.vision` aggTrades zips (keyless, heavy). The selector stays on "no footprint" until then. |
+
+When the feed exists, register it in the browser with `BCChartData.registerProvider('feed', …)` and add its symbols to the
+Training `SYMS` list / Quant datalist; no other module change is needed.
+
+## Analysis, News, Real estate (module `analysis-news-bds`) — HUB-analysis-news-bds-1…100
+
+Owner files: `assets/js/pages/hub-analysis.js`, `hub-news.js`, `hub-bds.js`, `assets/css/pages/hub-analysis.css`,
+`hub-news.css`, `hub-bds.css`, parity `devtools/parity-hub-analysis-news-bds.cjs` (132 computed vectors + UI checks with
+synthetic fixtures). Stubs: `server/integrations/hub-analysis.mjs`, `hub-news.mjs`, `hub-bds.mjs`. Keys: `docs/KEYS.md`
+"Chart hub Analysis / News / Real-estate data". Ledger: `docs/research/rea/turtle-hub/analysis-news-bds/LEDGER.md`.
+
+### Client behaviour already shipped (no backend)
+
+- **URL state** (kept per tab by the shell): Analysis `a_v` (vn | crypto | us | compare | pe | macro-<vn30|us500|crypto|gold|wti>),
+  VN screener `s_*` (q, ind, <metric>_min/_max, fcf, wl, wl_name, ex, moat, disc_min/max, sort), crypto `c_*`, compare
+  `cmp_domain` + `cmp_symbols`; News `n_s` (home | hot | news | analysis | community | video | repo | pred | picks | cal),
+  `n_topic`, `n_q`, `n_page`, `n_src`, `n_all`; Real estate `b_v` (map | trend | prov-<slug> | dist-<slug>), `b_r`
+  (trend region), screener `b_s_*`.
+- **Per-device keys** (ctx.store): `bc_hub_analysis_{view, watchlists.v1}`, `bc_hub_news_{cal_kind, cal_ccy}`;
+  sessionStorage `bct.ls:vn`, `bct.ls:crypto` (list snapshot, 6 h), `bct.news.repos` (10 min).
+- **Browser, keyless (CORS open):** DefiLlama `lite/protocols2` + `overview/fees?dataType=dailyRevenue|dailyHoldersRevenue`,
+  CoinGecko `simple/price`, alternative.me Fear & Greed, World Bank indicators, MarketWatch RSS, GitHub search API,
+  Polymarket Gamma + CLOB `prices-history`, our econ-calendar snapshot `/{lang}/tools/economic-calendar/econcal.json`,
+  quotes via `BCChartData.getQuotes`. When `window.BCHubData` exposes `json(url, {signal})` / `text(url, {signal, fresh})`
+  the modules use it instead of a plain fetch.
+- Every formula runs client-side: index P/E month-end statistics (population σ, midrank percentile, zones 20/80, axis
+  clipping, daily key rolling at 12:45 UTC), screener null rules, presets, bounded margin of safety, live overlay from the
+  daily baseline, 3-stage DCF + scenarios + verdict (MOS 30 %), watchlists + RFC-4180 CSV, compare best cell + bar
+  charts, header search score ladder, news topic rules + hot clustering (≥ 2 sources / 6 h), new-items poll (60 s),
+  calendar filters, countdown and hot cadence (30 min / 90 s), prediction merge by normalised question, BĐS buckets,
+  per-province quantile breaks, trend span label and gross yield.
+
+### Static JSON our server writes (missing file → honest empty state, never invented numbers)
+
+| File | Cadence | Source | Kind |
+|---|---|---|---|
+| `/data/analysis/index-pe/summary.json` `{items:[{key, metric pe\|cape, name, source, source_url, basis, proxy, stats{last, last_date, first_date, n_months, mean10, std10, pct10}}]}` | daily after 19:20 ICT, fetched with `?d=<dayKey>` | Shiller ie_data (S&P 500 P/E, CAPE), Nikkei PER archive, VN-Index/VN30 P/E | keyless, server |
+| `/data/analysis/index-pe/<key>.json` `{…header, data:[{time:"YYYY-MM-DD", pe}]}` | daily | as above | keyless, server |
+| `/data/analysis/us-stocks.json` `{updated, rows:[{s, n, sector, moat, p, iv, mc, pe, pb, roe, roa, nm, gm, dy, de, rg, pg, fcf3, dcfIn{base, g1, r, gT, netcash, shares?, method}}]}` | weekly (prices daily) | SEC EDGAR companyfacts + EOD prices | keyless, needs `SEC_USER_AGENT` |
+| `/data/analysis/macro.json` `{series:[{name, vi, en, value, date, source, for:[slugs]}]}` | daily | FRED CSV | keyless, server |
+| `/data/analysis/crypto.json` `{rows:[{s, n, slug, cat, p, mc, rev, tvl, pe, ry, moat}]}` (M$) | hourly, optional | DefiLlama + CoinGecko cache | keyless |
+| `/data/analysis/vn-stocks.json` `[{s, n, ex, ind, moat, p, iv, mc, pe, pb, ps, ev, roe, roic, roa, nm, dy, yd, vol, de, rg, pg, fcf}]` | per day | VN financial statements | **licensed** |
+| `/data/analysis/vn-prices.json` `{updated_at, prices:{SYM: p}}` | 90 s | VN quotes | **licensed** |
+| `/data/analysis/vn-tick.json` `{t, prices:{SYM: p_in_thousands}}` | 15 s, Mon–Fri 09:00–15:05 ICT | VN intraday | **licensed** |
+| `/data/news/feed.json` `{items:[{title, url, source, ts, tier, topic}]}` | 10 min | outlet RSS/Atom, YouTube RSS, Reddit RSS (titles + links only) | keyless, server |
+| `/data/news/earnings.json` `{events:[{ts, title, eps_forecast, eps_last, session, mcap}]}` | 15 min | Nasdaq earnings calendar | keyless, server |
+| `/data/news/vn-events.json` `{events:[{ts, title, note}]}` | daily | VN corporate actions | check licence |
+| `/data/news/kalshi.json` `{markets:[{question, category, outcomes:[{label, p, d}], vol24, end, url, key?}]}` | 2 min | Kalshi public API | server (403 to plain requests) |
+| `/data/news/picks.json` `{items:[{title, url, source, tag, note}]}` | manual | editors | no AI |
+| `/data/bds/summary.json`, `districts.json`, `trend/regions.json`, `trend/<vn\|province>.json`, `province/<slug>.json` (shapes in `server/integrations/hub-bds.mjs`) | monthly | listing-price + rent dataset | **licensed** |
+
+Out of scope by default (AI text): macro verdicts, "market focus" digest (replaced by a deterministic top-clusters card),
+AI reading picks, article summaries, moat analysis (moat column shows "—").

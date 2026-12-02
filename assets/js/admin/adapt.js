@@ -8,12 +8,22 @@ const arr = (x) => (Array.isArray(x) ? x : x && typeof x === 'object' ? Object.e
 const sev = (s) => ({ high: 'high', medium: 'medium', low: 'low', h: 'high', m: 'medium', l: 'low' }[String(s || '').toLowerCase()] || 'low');
 const flagOf = (f) => (typeof f === 'string' ? { level: 'low', text: f } : { level: sev(f.severity || f.level), code: f.code, text: [f.title || f.text || f.code, f.detail].filter(Boolean).join(' — ') });
 const stripAdmin = (h) => (h ? String(h) : '/admin');
-function parseDetail(t) { if (t.whitelist_address || !t.detail) return t; try { const d = typeof t.detail === 'string' ? JSON.parse(t.detail) : t.detail; return { ...t, network: t.network || d.network, whitelist_address: d.address || d.whitelist_address }; } catch (e) { return t; } }
-const tx = (t) => parseDetail({ ...t, username: t.username || (t.user && (t.user.name || t.user.username)), email: t.email || (t.user && t.user.email), user_exchange_id: t.user_exchange_id || t.user_exchange_uuid });
+function parseDetail(t) { if (!t.whitelist_address && t.address) t = { ...t, whitelist_address: t.address }; if (t.whitelist_address || !t.detail) return t; try { const d = typeof t.detail === 'string' ? JSON.parse(t.detail) : t.detail; return { ...t, network: t.network || d.network, whitelist_address: d.address || d.whitelist_address }; } catch (e) { return t; } }
+// Live rows: amount is unsigned with direction 'debit'|'credit' (the UI shows debits as negative); whitelist_address
+// is an object {id, network, address} in lists and a plain address in the audit file.
+const tx = (t) => {
+  const deb = t.direction === 'debit' || t.direction === -1;
+  const wl = t.whitelist_address && typeof t.whitelist_address === 'object' ? t.whitelist_address.address : t.whitelist_address;
+  const amount = deb && t.amount != null && !String(t.amount).trim().startsWith('-') ? '-' + String(t.amount).trim() : t.amount;
+  return parseDetail({ ...t, amount, whitelist_address: wl, username: t.username || (t.user && (t.user.name || t.user.username)), email: t.email || (t.user && t.user.email), user_exchange_id: t.user_exchange_id || t.user_exchange_uuid });
+};
 const listMap = (key, fn) => (d) => { if (Array.isArray(d)) return { [key]: d.map(fn) }; const rows = d[key] || d.items || d.data || []; return { ...d, [key]: rows.map(fn) }; };
 const uLite = (u) => (u ? { ...u, name: u.name || [u.first_name, u.last_name].filter(Boolean).join(' ') } : u);
 
 const A = {
+  // job list (array) -> {jobs, logs}; the log (?part=logs, rows with msg) passes through as an array
+  'GET /api/admin/system/jobs': (d) => (Array.isArray(d) && !(d[0] && 'msg' in d[0]) ? { jobs: d, logs: [] } : d),
+  'POST /api/admin/system/jobs': (d) => (Array.isArray(d) ? { jobs: d, logs: [] } : d),
   'GET /api/admin/dashboard/home': (d) => {
     const P = d.pending || {}; const T = d.today || {};
     const kv = (x) => (x && typeof x === 'object' ? x : { value: x });
@@ -21,7 +31,7 @@ const A = {
     return {
       ...d,
       pending: { ...P, withdrawals: { ...(P.withdrawals || {}), total_cents: c((P.withdrawals || {}).total) }, crypto_batches: { exchanges: [], ...(P.crypto_batches || {}), total_cents: c((P.crypto_batches || {}).total) }, crypto_connections: P.crypto_connections || { count: 0 }, forex_connections: P.forex_connections || { count: 0 }, failed_jobs_24h: P.failed_jobs_24h || 0 },
-      today: { cashback: { value_cents: c(cb.value), prev_cents: c(cb.prev), count: cb.count ?? 0 }, paid_out: { value_cents: c(po.value), prev_cents: c(po.prev), requests: po.requests || 0 }, new_users: { value: nu.value || 0, prev: nu.prev || 0, logged_in: nu.logged_in || 0 }, new_connections: { value: nc.value || 0, prev: nc.prev || 0 } },
+      today: { cashback: { value_cents: c(cb.value), prev_cents: c(cb.prev ?? T.cashback_prev), count: cb.count ?? T.cashback_count ?? 0 }, paid_out: { value_cents: c(po.value), prev_cents: c(po.prev), requests: po.requests || 0 }, new_users: { value: nu.value || 0, prev: nu.prev || 0, logged_in: nu.logged_in || 0 }, new_connections: { value: nc.value || 0, prev: nc.prev || 0 } },
       flow_30d: (d.flow_30d || []).map((r) => ({ date: r.date, in_cents: c(r.in), out_cents: c(r.out) })),
       by_exchange: (d.by_exchange || []).map((r) => ({ ...r, cashback_cents: c(r.cashback) })),
       recent: (d.recent || []).map((r) => ({ ...r, text: r.text || (r.kind === 'new_user' ? `${r.name || r.email}` : r.kind === 'transaction' ? `${r.type} ${r.amount} USDT` : `${r.exchange || ''} UID ${r.uid || ''}`), sub: r.sub || r.email || (r.user && r.user.email) || '', amount_cents: r.amount !== undefined ? c(r.amount) * (r.direction === 'debit' ? -1 : 1) : r.amount_cents, href: r.href || (r.kind === 'new_user' ? '/admin/users?q=' + encodeURIComponent(r.email || '') : r.kind === 'transaction' ? '/admin/transactions' : '/admin/user-exchanges') })),
@@ -43,8 +53,8 @@ const A = {
   'PATCH /api/admin/transactions/:id/status': (d) => tx(d),
   'GET /api/admin/transactions/overview': (d) => {
     const t = d.totals || {}; const sc = d.status_counts || {};
-    return { ...d, totals: { cashback_cents: c(t.cashback && t.cashback.total !== undefined ? t.cashback.total : t.cashback), withdraw_cents: Math.abs(c(t.withdraw && t.withdraw.total !== undefined ? t.withdraw.total : t.withdraw)), referral_reward_cents: c(t.referral_reward && t.referral_reward.total !== undefined ? t.referral_reward.total : t.referral_reward), deposit_cents: c(t.deposit && t.deposit.total !== undefined ? t.deposit.total : t.deposit), counts: { cashback: (t.cashback && t.cashback.count) || sc.cashback || 0, withdraw: (t.withdraw && t.withdraw.count) || 0, referral_reward: (t.referral_reward && t.referral_reward.count) || 0, deposit: (t.deposit && t.deposit.count) || 0 } },
-      top_exchanges: arr(d.by_exchange || d.top_exchanges).map((x) => ({ id: x.id || x.exchange_id, name: x.name || x.exchange, cashback_cents: c(x.cashback ?? x.total), count: x.count || 0 })), top_users: arr(d.top_users).map((x) => ({ ...x, amount_cents: c(x.amount ?? x.total) })), series: arr(d.daily || d.series).map((x) => ({ date: x.date, in_cents: c(x.in ?? x.credit), out_cents: Math.abs(c(x.out ?? x.debit)) })) };
+    return { ...d, totals: { cashback_cents: c(t.cashback && t.cashback.total !== undefined ? t.cashback.total : t.cashback), withdraw_cents: Math.abs(c(t.withdraw && t.withdraw.total !== undefined ? t.withdraw.total : t.withdraw)), referral_reward_cents: c(t.referral_reward && t.referral_reward.total !== undefined ? t.referral_reward.total : t.referral_reward), deposit_cents: c(t.deposit && t.deposit.total !== undefined ? t.deposit.total : t.deposit), counts: { cashback: (t.cashback && t.cashback.count) || (d.counts || {}).cashback || 0, withdraw: (t.withdraw && t.withdraw.count) || (d.counts || {}).withdraw || 0, referral_reward: (t.referral_reward && t.referral_reward.count) || (d.counts || {}).referral_reward || 0, deposit: (t.deposit && t.deposit.count) || (d.counts || {}).deposit || 0 } },
+      top_exchanges: arr(d.by_exchange || d.top_exchanges).map((x) => ({ id: x.id || x.exchange_id, name: x.name || x.exchange, cashback_cents: c(x.cashback ?? x.total ?? x.amount), count: x.count || 0 })), top_users: arr(d.top_users).map((x) => ({ ...x, name: x.name || x.username || x.email, amount_cents: c(x.amount ?? x.total) })), series: arr(d.daily || d.series).map((x) => ({ date: x.date, in_cents: c(x.in ?? x.credit), out_cents: Math.abs(c(x.out ?? x.debit)) })) };
   },
   'GET /api/admin/payout-audit/overview': (d) => {
     const p = d.pending || {}; const rl = p.risk_levels || {}; const paid = d.paid || {};
@@ -56,11 +66,15 @@ const A = {
   'GET /api/admin/payout-audit/:id': (d) => {
     const lg = d.ledger || {}; const L = d.linked || {};
     const cb = Array.isArray(d.cashback) ? { rows: d.cashback } : d.cashback || {};
-    const byEx = arr(cb.by_exchange || d.by_exchange).map((x) => ({ exchange: x.exchange || x.name, count: x.count || 0, fee_cents: c(x.fee ?? x.fees), cashback_cents: c(x.cashback ?? x.total), volume: x.volume || 0 }));
-    return { ...d, request: tx(d.request || {}), user: uLite(d.user), risk: { score: (d.risk || {}).score || 0, level: sev((d.risk || {}).level), flags: ((d.risk || {}).flags || []).map(flagOf) },
+    const exName = (e) => (e && typeof e === 'object' ? e.name || e.slug : e);
+    const det = (x) => { try { return typeof x.detail === 'string' ? JSON.parse(x.detail) : x.detail || {}; } catch (e) { return {}; } };
+    const byEx = arr(cb.by_exchange || d.by_exchange).map((x) => ({ exchange: exName(x.exchange) || x.name, count: x.count || 0, fee_cents: c(x.fee ?? x.fees), cashback_cents: c(x.cashback ?? x.total ?? x.amount), volume: x.volume || 0 }));
+    const wd = d.withdrawals && !Array.isArray(d.withdrawals) && typeof d.withdrawals === 'object' ? d.withdrawals.rows || [] : d.withdrawals;
+    const au = d.user || {};
+    return { ...d, request: tx(d.request || {}), user: { ...uLite(au), email_verified_at: au.email_verified_at ?? (au.email_verified ? au.created_at || true : null), two_factor_enabled: au.two_factor_enabled ?? !!au.two_factor, exchanges_count: au.exchanges_count ?? (Array.isArray(d.connections) ? d.connections.length : 0) }, risk: { score: (d.risk || {}).score || 0, level: sev((d.risk || {}).level), flags: ((d.risk || {}).flags || []).map(flagOf) },
       ledger: { cashback_cents: c(lg.cashback), deposit_cents: c(lg.deposits), referral_cents: c(lg.referral), rewards_cents: c(lg.rewards), withdraw_cents: Math.abs(c(lg.withdrawals)) + Math.abs(c(lg.deducts)), book_cents: c(lg.expected), wallet_cents: c(lg.wallet_balance) + c(lg.hold), wallets: 1, diff_cents: c(lg.diff), tolerance_cents: c(lg.tolerance) || 1 },
-      by_exchange: byEx, credits: arr(cb.rows || d.credits).map((x) => ({ date: x.date || x.created_at, source: x.source || x.type, exchange: x.exchange, uid: x.uid, period: x.period, fee_cents: c(x.fee), amount_cents: c(x.amount), other_user: x.other_user })),
-      withdrawals: arr(d.withdrawals).map((w) => ({ id: w.id, date: w.date || w.created_at, amount_cents: Math.abs(c(w.amount)), status: w.status, network: w.network, address: w.address || w.whitelist_address })),
+      by_exchange: byEx, credits: arr(cb.rows || d.credits).map((x) => { const dt = det(x); return { date: x.date || x.created_at, source: x.source || x.type, exchange: exName(x.exchange), uid: x.uid || dt.uid || x.user_exchange_uuid || '', period: x.period || dt.period, fee_cents: c(dt.fee ?? x.fee), amount_cents: c(x.amount), other_user: x.other_user }; }),
+      withdrawals: arr(wd).map((w) => ({ id: w.id, date: w.date || w.created_at, amount_cents: Math.abs(c(w.amount)), status: w.status, network: w.network, address: w.address || w.whitelist_address })),
       monthly: arr(d.monthly).map((m) => ({ month: m.month, in_cents: c(m.in), out_cents: Math.abs(c(m.out)) })),
       linked: { whitelist: arr(d.addresses).map((a) => ({ ...a, this: a.this ?? a.address === (d.request || {}).whitelist_address })), same_address: arr(L.address_shared_users).map(uLite), same_withdraw_address: arr(L.address_withdraw_users).map(uLite), same_ip: arr(L.same_ip_users).map(uLite), same_uid: arr(L.shared_exchange_uids).map(uLite) }, built_at: d.generated_at || d.built_at };
   },
@@ -93,7 +107,8 @@ const A = {
   'PUT /api/admin/tickets/:id': (t) => ticket(t),
   'GET /api/admin/tickets': listMap('tickets', (t) => ({ ...t, last_message: t.last_message || (t.last_content ? { content: t.last_content } : null), updated_at: t.updated_at || t.created_at })),
   'GET /api/admin/exchanges': (d) => listMap('exchanges', exch)(d),
-  'GET /api/admin/exchanges/:id': (d) => exch(d),
+  // also matches /api/admin/exchanges/filter (an array): map each row, never spread an array into an object
+  'GET /api/admin/exchanges/:id': (d) => (Array.isArray(d) ? d.map(exch) : exch(d)),
   'GET /api/admin/affiliate-data': (d) => listMap('inviters', (x) => ({ ...(x.inviter || {}), ...x, id: (x.inviter && x.inviter.id) || x.id, name: (x.inviter && x.inviter.name) || x.name, email: (x.inviter && x.inviter.email) || x.email, referral_code: (x.inviter && x.inviter.referral_code) || x.referral_code, total_cashback_cents: c(x.total_cashback), total_acc_fee_cents: c(x.total_acc_fee) }))(d),
   'GET /api/admin/affiliate-data/:id': (d) => ({ ...d, summary: { ...(d.summary || {}), total_cashback_cents: c((d.summary || {}).total_cashback), total_acc_fee_cents: c((d.summary || {}).total_acc_fee) }, user_exchanges: arr(d.user_exchanges).map((u) => ({ ...u, acc_fee_cents: c(u.acc_fee), count: u.count ?? u.affiliate_data_count })) }),
   'POST /api/admin/affiliate/preview-excel': (d) => { const t = d.totals || d.summary || {}; return { ...d, summary: { total: t.rows ?? t.total ?? 0, valid: t.valid || 0, will_update: t.will_update || 0, issues: t.issues || 0, volume: t.volume || 0, cashback_cents: c(t.cashback) }, rows: (d.rows || []).map((r) => ({ ...r, volume: r.volume ?? r.trading_volume, status: { valid: 'will_update', no_user: 'not_found', zero: 'no_cashback', invalid: 'not_found' }[r.status] || r.status, wallet_amount_cents: c(r.wallet_amount), cashback_cents: c(r.cashback) })) }; },

@@ -1,6 +1,6 @@
 # API contract: admin endpoints (`/api/admin/*`)
 
-Served by `server/routes/admin-core.mjs`, `admin-finance.mjs`, `admin-content.mjs` and `admin.mjs` (notify). Paths
+Served by `server/routes/admin-core.mjs`, `admin-finance.mjs`, `admin-content.mjs`, `admin-ops.mjs` (notifications, leads inbox, system live/history, forex card) and `admin.mjs` (notify). Paths
 follow app.backcom.io's admin services (REA: `docs/research/rea/admin/api-admin.json`, `state-machines.md`,
 `LEDGER.md` ADM-1…96). The source's response shapes are inferred from what its UI reads (ADM-91). The shapes below are
 the ones this server returns, and the /admin front-end should code against them.
@@ -45,8 +45,13 @@ With `ADMIN_REQUIRE_2FA=true`, every staff, editor and admin account must have T
 | Method | Path | Perm | Notes |
 |---|---|---|---|
 | GET | `/api/admin/dashboard/home` | dashboard.read | `{pending: {withdrawals, crypto_batches, crypto_connections, forex_connections, failed_jobs_24h}, today: {cashback, paid_out: {value, prev, requests}, new_users: {value, prev, logged_in}, new_connections}, flow_30d: [{date, in, out}], by_exchange: [{exchange, logo, cashback, users}], recent: [...], lifetime: {...}, monthly: [{month, volume, cashback}]}` |
-| GET | `/api/admin/system` | system.read | `{server: {node, uptime, rss_mb, heap_mb}, db: {ok, ms}, redis: null, queue: {waiting, failed_24h, last_error}, jobs, ledger}` |
-| GET / POST | `/api/admin/system/jobs` | system.read / settings.write | GET `?part=logs&job=` gives the run log. POST `{key: crypto_weekly\|uid_autocheck\|cleanup, action: run\|enable\|disable}`. |
+| GET | `/api/admin/system` | system.read | `{server: {node, uptime, uptime_s, rss_mb, heap_mb, disk_pct, disk_free_gb, build}, db: {ok, ms, engine}, redis: {configured: false, ok: false}, queue: {waiting, failed_24h, last_error, stuck, failed_last}, jobs, ledger, exchanges: [{name, slug, status, api: ok\|off\|none, daily, mode, last_batch, users}], forex: [{name, configured, check, last_sync}], sessions: [], status: {ok, warn, err}, ram_pct, disk_pct, load, queue_waiting, errors_24h, pending, sessions_disconnected}` (the UI fields come from `server/routes/admin-ops.mjs`) |
+| GET | `/api/admin/system/live` | system.read | `{at, cpu, load, cores, ram_pct, ram_app_mb, net_in: null, net_out: null, db_ms, queue: {waiting, stuck, disk_pct}}`, polled every 3 s by /admin/system |
+| GET | `/api/admin/system/history` | system.read | `?range=5m\|1h\|24h\|7d` → `{range, points: [{t, cpu, ram}]}` from in-memory samples (one a minute, since the last restart) |
+| GET | `/api/admin/notifications` | dashboard.read | Header bell + sidebar counts: `{items: [{title, text, href, icon, tone, count}], counts: {"/admin/requests": n, …}, total}` over pending withdrawals, crypto batches, crypto/forex links, wallet reviews, open tickets, new leads, undelivered rewards and failed jobs |
+| GET | `/api/admin/dashboard/forex` | dashboard.read | Forex IB card from imported broker reports (30 days): `{brokers: [{name, rebate_cents, lots, peak_accounts, last_sync}], series: [{date, by: {broker: cents}}], totals: {rebate_cents, rebate, rebate_delta, lots, lots_delta}, top}` |
+| GET | `/api/admin/analytics/ga` | dashboard.read | `{error: "not_configured"}` (GA4 is not in v1; the dashboard shows its setup card) |
+| GET / POST | `/api/admin/system/jobs` | system.read / settings.write | GET `?part=logs&job=` gives the run log. Each job also has `name, schedule, next_at, last_status, last_at, fails_24h, running` for the UI. POST `{key: crypto_weekly\|uid_autocheck\|cleanup, action: run\|enable\|disable}`. |
 | GET | `/api/admin/audit-log` | audit.read | `?target_type&target_id&actor_id&action&page` → `{items: [{id, actor_id, actor_email, action, target_type, target_id, payload, ip, created_at, prev_hash, hash}], pagination}` |
 | GET | `/api/admin/audit-log/verify` | audit.read | `{audit: {ok, rows, brokenAt}, ledger: {ok, total, unbalanced, drift}}` |
 | GET / PUT / DELETE | `/api/admin/settings` | settings.read / write | GET → `[{key, value, default, updated_at, updated_by}]`. PUT `{key, value}`. DELETE `{key}` resets to the default. Changes take effect within 30 s. |
@@ -101,8 +106,8 @@ ban: {reason, at}|null, created_at, updated_at, last_login_at, last_login_ip}`.
 
 | Method | Path | Perm | Notes |
 |---|---|---|---|
-| GET | `/api/admin/transactions` | transactions.read | `?type&status&exchange_id&user_id&network&source&username\|search&address&date_from&date_to&sort_by=created_at\|amount\|status&sort_order&page&per_page` → `{transactions: [Transaction + user {id, name, username, email}, user_exchange_uuid, audited_at, decided_by, decided_at, idem_key], pagination}` |
-| GET | `/api/admin/transactions/overview` | transactions.read | `?range=7d\|30d\|90d\|12m\|all` → `{totals: {cashback, withdraw, referral_reward, deposit}, status_counts, by_exchange, top_users, daily}` |
+| GET | `/api/admin/transactions` | transactions.read | `?type&status&exchange_id&user_id&network&source&username\|search&address&date_from&date_to&sort_by=created_at\|amount\|status&sort_order&page&per_page` → `{transactions: [Transaction + user {id, name, username, email}, user_exchange_uuid, audited_at, decided_by, decided_at, idem_key], pagination}`. `amount` is unsigned; `direction` (`credit`\|`debit`) gives the sign. `whitelist_address` is `{id, network, address}`. |
+| GET | `/api/admin/transactions/overview` | transactions.read | `?range=7d\|30d\|90d\|12m\|all` → `{totals: {cashback, withdraw, referral_reward, deposit}, counts: {cashback, withdraw, referral_reward, deposit}, status_counts, by_exchange: [{id, name, logo, amount, count}], top_users: [{id, name, username, email, amount}], daily}` |
 | PATCH | `/api/admin/transactions/{id}/status` | withdrawals.decide | `{status: approved\|rejected\|completed, onchain_transaction_id (1–255, required to approve), note ≤1000 (reject reason shown to the user)}` |
 | GET | `/api/admin/transactions/export-monthly-report` | transactions.read | `?start_date&end_date` → `.xlsx` attachment (one row per transaction) |
 
@@ -141,7 +146,7 @@ more is `medium`.
 
 | Method | Path | Perm | Notes |
 |---|---|---|---|
-| GET | `/api/admin/user-exchanges` | links.read | `?status&user_id&exchange_id&created_from&created_to&search&sort_direction&page&per_page` → `{user_exchanges: [UserExchange + user, auto_check, decided_by, decided_at], pagination}`. `auto_check` is the partner API's answer when an adapter is configured. |
+| GET | `/api/admin/user-exchanges` | links.read | `?status&user_id&exchange_id&created_from&created_to&search&sort_direction&page&per_page` → `{user_exchanges: [UserExchange + user, wallet: {id, balance, hold, balance_cents} or null, auto_check, decided_by, decided_at], pagination}`. `auto_check` is the partner API's answer when an adapter is configured. |
 | PATCH | `/api/admin/user-exchanges/{id}/status` | links.decide | `{status: approved\|rejected\|inactive, reject_reason (1–1000, required to reject; shown to the user)}`. Transitions: pending→approved\|rejected, approved→inactive\|rejected, inactive→approved, rejected→approved; the user's reconnect moves rejected→pending. The user gets a `uid-link-status` e-mail and a notification. |
 | PUT | `/api/admin/user-exchanges/{id}` | links.decide | `{spot_rate, futures_rate}` (0–100 or null = default). This is the per-link rebate override (the source's "% hoàn Binance"). |
 | DELETE | `/api/admin/user-exchanges/{id}` | links.decide | Deleted, or `deactivated` when the link has transactions or affiliate rows |
@@ -224,7 +229,7 @@ Videos are stored under `UPLOAD_DIR`, not in Google Drive (the source used Drive
 |---|---|---|---|
 | GET | `/api/admin/brokers` · `/api/admin/exchanges/filter` | exchanges.read | Master brokers · `[{id, name, slug, logo, broker_type, status}]` |
 | GET | `/api/admin/exchanges` | exchanges.read | `?paginate=false&status&broker_type&broker_id&search&sort_by&sort_direction` → `[ExchangeAdmin]` or `{exchanges, pagination}` |
-| GET / POST / PUT / DELETE | `/api/admin/exchanges[/{id\|slug}]` | exchanges.write | Fields: `name*, slug, status, broker_type*, allow_connect, broker_id, order_id, description, detail, tutorial_url, uuid_guide_url, website, logo, auto_rate, auto_profit, manual_rate, manual_profit, spot/future maker/taker fees (0–100), rating (0–5), volume_24h, active_trader, auto_link, manual_link, ref_code, connection_fields[], api_config{}, rebate_rules{kind, total_pct, exchange_pct, backcom_pct, commission_pct, ib_share_pct, per_lot_usd, mode}`. `api_key/secret` in a body → 422 `store_in_env` (secrets live only in the env file). DELETE deactivates an exchange that has history. Multipart with `logo` is accepted. |
+| GET / POST / PUT / DELETE | `/api/admin/exchanges[/{id\|slug}]` | exchanges.write | Fields: `name*, slug, status, broker_type*, allow_connect, broker_id, order_id, description, detail, tutorial_url, uuid_guide_url, website, logo, auto_rate, auto_profit, manual_rate, manual_profit, spot/future maker/taker fees (0–100), rating (0–5), volume_24h, active_trader, auto_link, manual_link, ref_code, connection_fields[], api_config{}, rebate_rules{kind, total_pct, exchange_pct, backcom_pct, commission_pct, ib_share_pct, per_lot_usd, mode}`. A `null` or empty number field is ignored (forms send blanks as null). `api_key/secret` in a body → 422 `store_in_env` (secrets live only in the env file). DELETE deactivates an exchange that has history. Multipart with `logo` is accepted. |
 | PATCH | `/api/admin/exchanges/{id}/status` | exchanges.write | `{status}` |
 | GET / POST | `/api/admin/exchanges/{id}/partner-codes` | exchanges.read / write | `{code, link, label, tier, is_default, status}`. The default code becomes the exchange's `ref_code` / `auto_link`. |
 | PUT / DELETE | `/api/admin/partner-codes/{id}` | exchanges.write | |
@@ -245,6 +250,7 @@ Videos are stored under `UPLOAD_DIR`, not in Google Drive (the source used Drive
 
 | Method | Path | Perm | Notes |
 |---|---|---|---|
+| GET | `/api/admin/leads` | consult.read | One inbox over both tables: `?status&source=consult\|fb&search&page&per_page(20)` → `{leads: [{id, source_kind: consult\|fb, name, phone, email, telegram, message, page, user_id, status, note, handled_by, created_at}], counts, pagination}`. Updates still go to `PATCH /api/admin/consult/{id}` or `/fb-leads/{id}`. |
 | GET | `/api/admin/consult` | consult.read | `?status=new\|contacted\|done\|spam&q&page` → `{items: [{id, name, phone, email, telegram, zalo, exchange, source, page, locale, country, ip_hash10, app_user_id, status, note, handled_by, created_at}], counts, pagination}` |
 | PATCH | `/api/admin/consult/{id}` | consult.write | `{status?, note?}`. Records `handled_by`. |
 | GET / PATCH | `/api/admin/fb-leads[/{id}]` | consult.read / write | Same, plus `group`, `answers` and the `groups` list |
@@ -266,7 +272,7 @@ These depend on infrastructure we do not have (ADM-95):
 - The website CMS (`/api/admin/site/*`).
 - Academy admin.
 - GA4 analytics.
-- System history and the Binance web session.
+- The Binance web session (`sessions` is always `[]`).
 - Exness Turbo.
 - Google Drive for review videos.
 

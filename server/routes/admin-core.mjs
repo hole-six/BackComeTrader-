@@ -91,6 +91,8 @@ export function registerAdminCoreRoutes(route, app) {
       },
       today: {
         cashback: num(cashToday),
+        cashback_count: P(`SELECT COUNT(*) AS n FROM transactions WHERE type = 'cashback' AND created_at >= ?`).get(dayStart).n,
+        cashback_prev: num(sumBetween(`SELECT COALESCE(SUM(amount_cents),0) AS v FROM transactions WHERE type = 'cashback' AND created_at >= ? AND created_at < ?`, dayStart - DAY, dayStart)),
         paid_out: { value: num(pt.v), prev: num(py.v), requests: pt.n },
         new_users: { value: nu(dayStart, t + 1), prev: nu(dayStart - DAY, dayStart), logged_in: P('SELECT COUNT(*) AS n FROM users WHERE last_login_at >= ?').get(dayStart).n },
         new_connections: P('SELECT COUNT(*) AS n FROM user_exchanges WHERE created_at >= ?').get(dayStart).n + P('SELECT COUNT(*) AS n FROM user_forex_exchanges WHERE created_at >= ?').get(dayStart).n,
@@ -382,10 +384,13 @@ export function registerAdminCoreRoutes(route, app) {
     const dbMs = Math.round((performance.now() - t0) * 100) / 100;
     const mem = process.memoryUsage();
     const q = P(`SELECT SUM(status = 'queued') AS waiting, SUM(status = 'failed' AND created_at > ?) AS failed_24h FROM mail_outbox`).get(app.now() - DAY);
+    // The base snapshot (src/api/admin.md) plus the /admin UI's fields from admin-ops.mjs (disk, status strip, exchange tables).
+    const x = app.systemExtras ? app.systemExtras() : {};
     ok(ctx.res, {
-      server: { node: process.version, uptime: Math.round(process.uptime()), rss_mb: Math.round(mem.rss / 1048576), heap_mb: Math.round(mem.heapUsed / 1048576), pid: process.pid },
-      db: { ok: true, ms: dbMs }, redis: null,
-      queue: { waiting: q.waiting || 0, running: 0, failed_24h: q.failed_24h || 0, last_error: P(`SELECT last_error FROM mail_outbox WHERE last_error IS NOT NULL ORDER BY id DESC LIMIT 1`).get()?.last_error || null },
+      ...x,
+      server: { node: process.version, uptime: Math.round(process.uptime()), rss_mb: Math.round(mem.rss / 1048576), heap_mb: Math.round(mem.heapUsed / 1048576), pid: process.pid, ...(x.server || {}) },
+      db: { ok: true, ms: dbMs, ...(x.db || {}) }, redis: x.redis || null,
+      queue: { waiting: q.waiting || 0, running: 0, failed_24h: q.failed_24h || 0, last_error: P(`SELECT last_error FROM mail_outbox WHERE last_error IS NOT NULL ORDER BY id DESC LIMIT 1`).get()?.last_error || null, ...(x.queue || {}) },
       jobs: app.jobs ? app.jobs.list() : [],
       ledger: app.ledger.check().ok,
     });

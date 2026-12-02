@@ -174,6 +174,7 @@ async function render() {
   if (u && u.role === 'editor' && !isSitePath(path)) { nav(EDITOR_HOME, { replace: true }); return; }
   paintNav(path.replace(/\/_$/, ''));
   const crumb = $('[data-crumb]'); if (crumb) crumb.textContent = navLabel(route.title, lang);
+  const cg = $('[data-crumb-g]'); if (cg) { const base = path.replace(/\/_$/, ''); let g = null, best = 0; for (const grp of NAV) for (const it of grp.items) for (const h of it.children ? it.children.map((x) => x.href) : [it.href]) if (h && navActive(base, h) && h.length > best) { best = h.length; g = grp; } cg.textContent = g ? navLabel(g.title, lang) : ''; }
   const langA = $('[data-lang]'); if (langA) langA.setAttribute('href', altLangHref());
   const el = $('#ad-page');
   el.dataset.screen = route.screen;

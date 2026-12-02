@@ -31,13 +31,26 @@ export async function exchangeForm(ctx) {
   const id = ctx.params.id; const br = await api.get('/api/admin/brokers'); const brokers = br.ok ? listOf(br).rows : [];
   const pct = (name, label) => ({ name, label, type: 'number', min: 0, max: 100, hint: '%' });
   await formPage(ctx, { title: id ? 'Edit Exchange' : 'Add Exchange', crumb: { href: adminHref('/admin/exchanges'), label: 'Exchanges' }, submitLabel: id ? 'Save Changes' : 'Add Exchange',
-    load: id ? () => api.get(`/api/admin/exchanges/${id}`) : async () => ({ status: 'active', broker_type: 'crypto', allow_connect: true, payout_mode: 'approve' }),
+    // Rebate rules (server/lib/rebates.mjs) are edited as rr_* fields and sent back as one rebate_rules object, so an
+    // exchange created here credits wallets on affiliate import (without them backcom_pct would be 0 = nothing credited).
+    load: id ? async () => { const r = await api.get(`/api/admin/exchanges/${id}`); if (r.ok && r.data) { const R = r.data.rules || {}; r.data = { ...r.data, payout_mode: R.mode || r.data.payout_mode || (r.data.broker_type === 'forex' ? 'import' : 'approve'), rr_backcom_pct: R.backcom_pct, rr_exchange_pct: R.exchange_pct, rr_commission_pct: R.commission_pct, rr_ib_share_pct: R.ib_share_pct, rr_per_lot_usd: R.per_lot_usd }; } return r; }
+      : async () => ({ status: 'active', broker_type: 'crypto', allow_connect: true, payout_mode: 'approve', rr_backcom_pct: 100, rr_exchange_pct: 0, rr_commission_pct: 100, rr_ib_share_pct: 100 }),
     sections: [
       { title: L('Thông tin sàn', 'Exchange'), fields: [{ name: 'name', label: 'Name', required: true, maxLen: 255 }, { name: 'broker_id', label: 'Broker', type: 'select', options: [['', '—'], ...brokers.map((b) => [b.id, b.name])] }, { name: 'broker_type', label: 'Broker Type', type: 'select', options: [['crypto', 'Crypto'], ['forex', 'Forex']] }, { name: 'status', label: 'Status', type: 'select', options: [['active', 'Active'], ['inactive', 'Inactive']] }, { name: 'allow_connect', label: L('Cho phép khách kết nối', 'Allow customers to connect'), type: 'switch' }, { name: 'logo', label: 'Logo URL', type: 'url' }, { name: 'description', label: 'Description', type: 'textarea', maxLen: 5000, rows: 3, span: 2 }] },
       { title: L('Tỷ lệ hoàn', 'Rates'), fields: [pct('auto_cashback_rate', 'Auto Cashback'), pct('auto_profit_rate', 'Auto Profit'), pct('manual_cashback_rate', 'Manual Cashback'), pct('manual_profit_rate', 'Manual Profit'), { name: 'payout_mode', label: L('Chế độ chi trả', 'Payout mode'), type: 'select', options: [['approve', L('API · duyệt rồi cộng ví', 'API · approve then credit')], ['auto', L('API · tự ghi (sàn tự hoàn)', 'API · record only (exchange pays)')], ['import', L('Import tay', 'Manual import')], ['api', 'Forex API']] }] },
+      { title: L('Quy tắc hoàn phí', 'Rebate rules'), fields: [pct('rr_backcom_pct', L('Crypto · % BackComTrader trả khách', 'Crypto · % BackComTrader pays')), pct('rr_exchange_pct', L('Crypto · % sàn tự hoàn', 'Crypto · % the exchange pays')), pct('rr_commission_pct', L('Crypto · hoa hồng sàn trả ta (% phí)', 'Crypto · our commission (% of fees)')), pct('rr_ib_share_pct', L('Forex · % hoa hồng IB trả khách', 'Forex · % of IB commission paid')), { name: 'rr_per_lot_usd', label: L('Forex · USD / lot (tuỳ chọn)', 'Forex · USD per lot (optional)'), type: 'number', min: 0, max: 1000 }] },
       { title: L('Kết nối', 'Connection'), fields: [{ name: 'referral_link', label: L('Link giới thiệu', 'Referral link'), type: 'url', span: 2 }, { name: 'connection_fields', label: 'connection_fields (JSON)', type: 'json', rows: 4, span: 2, hint: L('Các ô khách phải điền khi kết nối, ví dụ [{"key":"uid","label":"UID"}]', 'Fields customers fill when linking, e.g. [{"key":"uid","label":"UID"}]') }] },
     ],
-    transform: (v) => ({ ...v, connection_fields: v.connection_fields || [] }),
+    transform: (v) => {
+      const o = { ...v, connection_fields: v.connection_fields || [] };
+      const n = (k) => (o[k] === '' || o[k] === null || o[k] === undefined || !Number.isFinite(Number(o[k])) ? null : Number(o[k]));
+      const forex = o.broker_type === 'forex';
+      const rules = forex ? { kind: 'forex', ib_share_pct: n('rr_ib_share_pct') ?? 100, per_lot_usd: n('rr_per_lot_usd') } : { kind: 'crypto', backcom_pct: n('rr_backcom_pct') ?? 0, exchange_pct: n('rr_exchange_pct') ?? 0, commission_pct: n('rr_commission_pct') || 100 };
+      if (['approve', 'auto', 'import'].includes(o.payout_mode)) rules.mode = o.payout_mode;
+      if (!forex) rules.total_pct = rules.backcom_pct + rules.exchange_pct;
+      for (const k of Object.keys(o)) if (k.startsWith('rr_')) delete o[k];
+      return { ...o, rebate_rules: rules };
+    },
     save: (v) => (id ? api.put(`/api/admin/exchanges/${id}`, v) : api.post('/api/admin/exchanges', v)), onSaved: () => ctx.nav('/admin/exchanges') });
 }
 

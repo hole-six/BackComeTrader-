@@ -82,7 +82,8 @@ export function registerAdminContentRoutes(route, app) {
     if (!existing || 'broker_type' in b) { if (!['crypto', 'forex'].includes(b.broker_type)) e.broker_type = ['invalid']; else f.broker_type = b.broker_type; }
     if ('allow_connect' in b) f.allow_connect = bool(b.allow_connect) ? 1 : 0;
     if ('broker_id' in b) f.broker_id = int(b.broker_id);
-    for (const k of EX_NUM) if (k in b) { const v = numOr(b[k], NaN); if (!Number.isFinite(v) || v < 0 || (k.endsWith('_fee') && v > 100) || (k === 'rating' && v > 5)) e[k] = ['invalid']; else f[k] = v; }
+    // An empty number field (null / '') leaves the column unchanged: forms send null for blank inputs.
+    for (const k of EX_NUM) if (k in b && b[k] !== null && b[k] !== '') { const v = numOr(b[k], NaN); if (!Number.isFinite(v) || v < 0 || (k.endsWith('_fee') && v > 100) || (k === 'rating' && v > 5)) e[k] = ['invalid']; else f[k] = v; }
     for (const [k, max] of Object.entries(EX_TXT)) if (k in b) { const v = optStr(b[k]); if (v && (v.length > max || (/(url|link|logo|website)/.test(k) && !url(v)))) e[k] = ['invalid']; else f[k] = v; }
     if ('connection_fields' in b) { const v = typeof b.connection_fields === 'string' ? json(b.connection_fields, null) : b.connection_fields; if (v !== null && !Array.isArray(v)) e.connection_fields = ['invalid']; else f.connection_fields = v ? JSON.stringify(v) : null; }
     if ('api_config' in b) { const v = typeof b.api_config === 'string' ? json(b.api_config, null) : b.api_config; f.api_config = v ? JSON.stringify(v) : null; }

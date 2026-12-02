@@ -71,8 +71,31 @@ function resolveDbPath(p) {
   return join(dirname(SERVER_DIR), p);
 }
 
+/**
+ * docs/KEYS.md and .env.example name the partner keys *_AFF_API_* (and ROOT_ADMIN_EMAILS); the adapters in
+ * server/integrations read *_AFFILIATE_API_* / *_PARTNER_API_* / *_BROKER_API_* (and ROOT_ADMIN_EMAIL). Both spellings
+ * work: an alias fills the adapter's name only when that name is not set itself.
+ */
+export const ENV_ALIASES = {
+  OKX_AFF_API_KEY: 'OKX_AFFILIATE_API_KEY', OKX_AFF_API_SECRET: 'OKX_AFFILIATE_API_SECRET', OKX_AFF_API_PASSPHRASE: 'OKX_AFFILIATE_API_PASSPHRASE',
+  BYBIT_AFF_API_KEY: 'BYBIT_AFFILIATE_API_KEY', BYBIT_AFF_API_SECRET: 'BYBIT_AFFILIATE_API_SECRET',
+  MEXC_AFF_API_KEY: 'MEXC_AFFILIATE_API_KEY', MEXC_AFF_API_SECRET: 'MEXC_AFFILIATE_API_SECRET',
+  GATE_AFF_API_KEY: 'GATE_PARTNER_API_KEY', GATE_AFF_API_SECRET: 'GATE_PARTNER_API_SECRET',
+  BINANCE_AFF_API_KEY: 'BINANCE_BROKER_API_KEY', BINANCE_AFF_API_SECRET: 'BINANCE_BROKER_API_SECRET',
+  BITGET_AFF_API_KEY: 'BITGET_PARTNER_API_KEY', BITGET_AFF_API_SECRET: 'BITGET_PARTNER_API_SECRET', BITGET_AFF_API_PASSPHRASE: 'BITGET_PARTNER_API_PASSPHRASE',
+  BINGX_AFF_API_KEY: 'BINGX_PARTNER_API_KEY', BINGX_AFF_API_SECRET: 'BINGX_PARTNER_API_SECRET',
+  KUCOIN_AFF_API_KEY: 'KUCOIN_PARTNER_API_KEY', KUCOIN_AFF_API_SECRET: 'KUCOIN_PARTNER_API_SECRET', KUCOIN_AFF_API_PASSPHRASE: 'KUCOIN_PARTNER_API_PASSPHRASE',
+};
+export function applyEnvAliases(vars = {}) {
+  const out = { ...vars };
+  for (const [from, to] of Object.entries(ENV_ALIASES)) if (out[from] && !out[to]) out[to] = out[from];
+  if (out.ROOT_ADMIN_EMAILS && !out.ROOT_ADMIN_EMAIL) out.ROOT_ADMIN_EMAIL = list(out.ROOT_ADMIN_EMAILS)[0] || '';
+  return out;
+}
+
 /** Build the typed config object from raw variables. Never throws for missing optional features. */
 export function buildConfig(vars = {}) {
+  vars = applyEnvAliases(vars);
   const appOrigin = String(vars.APP_ORIGIN || 'http://localhost:4700').replace(/\/+$/, '');
   let origin;
   try { origin = new URL(appOrigin).origin; } catch { origin = 'http://localhost:4700'; }

@@ -124,6 +124,40 @@
   - The "home polish v3" step of the chart-hub workflow must NOT touch the homepage once the v3 home exists. It only
     adds hub links to it.
 
+- **Owners (owner, 2026-12-02):** BackComTrader is owned by **Anh Nam Anh** and **Chị Hà Vi** (EN: Nam Anh and Hà Vi,
+  co-founders and owners).
+  - Replace the old backcom.io founder persona "Jack Lambo (CEO & Founder)" wherever it presents the company's
+    founder or owner: about page team, Organization JSON-LD founder, author/editorial profile, legal operator
+    wording.
+  - Nam Anh = co-founder & CEO; Hà Vi = co-founder.
+  - Do not invent bios, photos or credentials. Use initials avatars or brand art and neutral role lines.
+  - The old blog writer profiles (Datji, Bermouth) may stay as contributors.
+- **Identity sweep (owner: "chỗ nào chưa sửa thì sửa đi cả"):** every visible leftover of the old site's identity
+  must be replaced with BackComTrader's:
+  - old domains and app links (app.backcom.io → /app, www.backcom.io), old contact or social handles, old team names;
+  - "Backcom.io Trading Club"-style channel names that are not ours;
+  - brand-asset downloads that ship the old logo;
+  - the media kit.
+  - Facts in src/data/geo about Backcom.io stay factual.
+
+- **Exness partner codes (owner, 2026-12-02):**
+  - Rebate signup ("Link backcom full 100% tự động"): https://one.toexness.com/a/bc1000. Partner code shown to users:
+    **bc1000**. It replaces one.toexness.com/a/backcomio and every Exness partner code or ID of the old site in
+    signup CTAs, calculators, broker page, guides and "change partner" instructions, blog CTAs, the app connect flow
+    and admin seeds.
+  - IB partner recruitment ("Mã tuyển đối tác IB"): https://one.toexness.com/a/doitacsan, code **doitacsan**. Used on
+    the partner/IB program page and the "become a partner" CTAs.
+  - XM and Vantage codes and links are still the old site's until the owner sends ours. Track them in
+    docs/PARTNER-CODES.md as "pending owner".
+
+- **Chart hub work PAUSED (owner, 2026-12-02).** Status when paused:
+  - Done: the REA of all Turtle hub tabs; the hub shell with the bottom tab bar; the Phân tích, News and BĐS
+    modules; the Training and Quant modules.
+  - Interrupted: the Signal + Market Structure modules and the Khác (Wiki / settings / notifications) modules.
+  - Resume later with Workflow resumeFromRunId wf_1f8ed95d-a9d. Drop its "home polish v3" step, because layout-v3
+    owns the homepage.
+  - Until it resumes, unfinished tabs must show the shell's placeholder, not a broken module.
+
 ## Deferred
 - **Domain and deployment:** the user will buy the domain and set up hosting later. Do not deploy yet.
 - **Subdomain for the AI comparison hub:** the name is still open (candidates: compare., ai., hoi.). Content is built

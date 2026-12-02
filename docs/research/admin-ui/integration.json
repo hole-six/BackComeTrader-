@@ -1,0 +1,313 @@
+{
+  "at": "2026-12-02T03:49:34.606Z",
+  "base": "http://localhost:4409",
+  "node": "v24.15.0",
+  "passed": 49,
+  "failed": 0,
+  "known": 1,
+  "mails_sent_to_sink": 16,
+  "results": [
+    {
+      "id": "AUTH-1",
+      "name": "Admin signs up with e-mail + password; the verify link arrives by mail and verifies",
+      "pass": true,
+      "detail": "{\"register\":201,\"token\":true,\"verify\":200}"
+    },
+    {
+      "id": "AUTH-2",
+      "name": "Signed out: /admin/requests redirects to the app login with callbackUrl",
+      "pass": true,
+      "detail": "http://localhost:4409/vi/app/login?callbackUrl=%2Fadmin%2Frequests"
+    },
+    {
+      "id": "AUTH-3",
+      "name": "The app login form signs the admin in against the real API (session cookie set)",
+      "pass": true,
+      "detail": "{\"status\":200,\"landed\":\"/vi/app/dashboard\"}"
+    },
+    {
+      "id": "AUTH-3b",
+      "name": "After login the admin returns to callbackUrl (/admin/requests)",
+      "pass": null,
+      "status": "known",
+      "owner": "app (assets/js/app/auth.js)",
+      "detail": "/vi/app/dashboard (assets/js/app/auth.js safeCallback() only accepts /app paths; patch in INTEGRATION.md)"
+    },
+    {
+      "id": "AUTH-4",
+      "name": "Same cookie opens /admin (no second login): live mode, root admin",
+      "pass": true,
+      "detail": "{\"rendered\":true,\"demo\":false,\"user\":\"admin@example.test\",\"root\":true}"
+    },
+    {
+      "id": "AUTH-5",
+      "name": "Admin API session for the checks below",
+      "pass": true,
+      "detail": "200"
+    },
+    {
+      "id": "DASH-1",
+      "name": "Dashboard renders from /api/admin/dashboard/home (no screen error)",
+      "pass": true,
+      "detail": "Trung Tâm Điều Hành\n\nKhông có việc nào đang chờ.\n\nCập nhật 10:47\nLàm mới\n0\nLệnh rút chờ duyệt\nKhông có lệnh chờ\n0\nĐợt ho"
+    },
+    {
+      "id": "DASH-2",
+      "name": "System status renders live tiles, server card and job table",
+      "pass": true,
+      "detail": "Trạng Thái Hệ Thống\n\nCPU, RAM, mạng, cơ sở dữ liệu cập nhật 3 giây/lần, có cảnh báo âm thanh. Kết nối sàn kiểm tra mỗi p"
+    },
+    {
+      "id": "EX-1",
+      "name": "Admin creates \"Integ Exchange\" (crypto) from /admin/exchanges/add",
+      "pass": true,
+      "detail": "{\"status\":201,\"id\":20,\"slug\":\"integ-exchange\",\"msg\":\"created\"}"
+    },
+    {
+      "id": "EX-2",
+      "name": "The form saves rebate rules (backcom 80 %, commission 100 %) so imports can credit wallets",
+      "pass": true,
+      "detail": "{\"kind\":\"crypto\",\"backcom_pct\":80,\"exchange_pct\":0,\"commission_pct\":100,\"mode\":\"approve\",\"total_pct\":80}"
+    },
+    {
+      "id": "EX-3",
+      "name": "The new exchange shows in the exchange list",
+      "pass": true,
+      "detail": "/admin/exchanges"
+    },
+    {
+      "id": "USER-1",
+      "name": "A customer signs up, verifies by mail and signs in (API used by /app)",
+      "pass": true,
+      "detail": "{\"register\":201,\"token\":true,\"verify\":200,\"login\":200}"
+    },
+    {
+      "id": "USER-2",
+      "name": "The customer appears in /admin/users",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "UID-1",
+      "name": "The customer links UID 88001234 on Integ Exchange (pending)",
+      "pass": true,
+      "detail": "{\"status\":201,\"id\":1}"
+    },
+    {
+      "id": "UID-2",
+      "name": "The pending link is listed in /admin/user-exchanges (Chờ duyệt tab)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "UID-3",
+      "name": "Admin approves the link from the UI; the DB row is approved and attributed",
+      "pass": true,
+      "detail": "{\"status\":200,\"row\":{\"status\":\"approved\",\"decided_by\":1}}"
+    },
+    {
+      "id": "UID-4",
+      "name": "The customer gets an in-app notification about the approval",
+      "pass": true,
+      "detail": "200"
+    },
+    {
+      "id": "AFF-1",
+      "name": "Preview reads the CSV: 1 valid row for the linked UID, 1 unknown UID, total row ignored",
+      "pass": true,
+      "detail": "{\"rows\":2,\"valid\":1,\"will_update\":1,\"issues\":1,\"volume\":126000,\"cashback\":50,\"cashback_cents\":5000,\"fee_profit_cents\":6000}"
+    },
+    {
+      "id": "AFF-2",
+      "name": "Rebate math: trading fees 62.50 x backcom 80 % = 50.00 (within the 50.00 commission, not capped)",
+      "pass": true,
+      "detail": "{\"cashback\":50,\"capped\":false,\"fee\":62.5}"
+    },
+    {
+      "id": "AFF-3",
+      "name": "Root code for the import is mailed to the root admin (bound to the preview)",
+      "pass": true,
+      "detail": "{\"status\":200,\"msg\":\"code_sent\",\"sent_to\":\"ad***@example.test\"}"
+    },
+    {
+      "id": "AFF-4",
+      "name": "Import credits the wallet: 1 imported, 50.00 USDT to 1 user",
+      "pass": true,
+      "detail": "{\"imported\":1,\"credited\":50,\"failed\":0}"
+    },
+    {
+      "id": "AFF-5",
+      "name": "The customer wallet shows 50.00 USDT",
+      "pass": true,
+      "detail": "{\"balance\":\"50.00\"}"
+    },
+    {
+      "id": "AFF-6",
+      "name": "Re-importing the same file/period: preview marks duplicate_period and no new code is issued (no double credit)",
+      "pass": true,
+      "detail": "{\"row\":\"duplicate_period\",\"code\":422,\"msg\":\"nothing_to_import\"}"
+    },
+    {
+      "id": "WAL-1",
+      "name": "The approved link row shows the customer wallet and an enabled \"Credit / debit\" action",
+      "pass": true,
+      "detail": "I Integ Trader trader@example.test Ví 50.00 IN Integ Exchange Thủ công 88001234 — Đã duyệt Kết nối 02/12/2026 Hoàn gần nhất 02/12/2026 Cộng "
+    },
+    {
+      "id": "WAL-2",
+      "name": "Root admin credits +5.00 with the mailed code (bound to wallet + amount); wallet = 55.00",
+      "pass": true,
+      "detail": "{\"code\":200,\"put\":200,\"msg\":\"adjusted\",\"balance\":\"55.00\"}"
+    },
+    {
+      "id": "WD-1",
+      "name": "The customer whitelists a TRC20 address with the e-mailed OTP",
+      "pass": true,
+      "detail": "{\"add\":201,\"verify\":200}"
+    },
+    {
+      "id": "WD-2",
+      "name": "The customer requests a 30.00 USDT withdrawal and confirms it with the OTP (pending, held)",
+      "pass": true,
+      "detail": "{\"draft\":200,\"verify\":201,\"id\":3}"
+    },
+    {
+      "id": "WD-3",
+      "name": "The request is in /admin/requests (pending)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "WD-4",
+      "name": "Admin approves the payout with a TxID; the transaction is approved",
+      "pass": true,
+      "detail": "{\"status\":200,\"msg\":\"updated\",\"row\":{\"status\":\"approved\",\"onchain_transaction_id\":\"0xintegtx1a234dded38\",\"decided_by\":1}}"
+    },
+    {
+      "id": "WD-5",
+      "name": "Wallet after payout: 25.00 available (55 - 30), nothing on hold",
+      "pass": true,
+      "detail": "{\"balance\":\"25.00\"}"
+    },
+    {
+      "id": "RW-1",
+      "name": "Admin creates a swag reward (1,000 points, stock 5) from /admin/inventory/create",
+      "pass": true,
+      "detail": "{\"status\":201,\"msg\":\"created\"}"
+    },
+    {
+      "id": "RW-2",
+      "name": "The customer checks in (+1,000 points) and redeems the item",
+      "pass": true,
+      "detail": "{\"checkin\":200,\"redeem\":201,\"msg\":\"redeemed\"}"
+    },
+    {
+      "id": "RW-3",
+      "name": "The redemption shows in /admin/reward-histories (Pending)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "RW-4",
+      "name": "Admin marks it Complete with a note",
+      "pass": true,
+      "detail": "{\"status\":200,\"row\":{\"status\":\"Complete\",\"note\":\"Shipped by integ test\"}}"
+    },
+    {
+      "id": "LEAD-1",
+      "name": "A consult form lead and a Facebook-group lead arrive",
+      "pass": true,
+      "detail": "{\"consult\":201,\"msg\":\"Đăng ký thành công.\",\"fb\":201}"
+    },
+    {
+      "id": "LEAD-2",
+      "name": "Both show in the Leads inbox (server /api/admin/leads)",
+      "pass": true,
+      "detail": "[\"/api/admin/leads?status=contacted&per_page=1 200\",\"/api/admin/leads?status=done&per_page=1 200\"]"
+    },
+    {
+      "id": "LEAD-3",
+      "name": "Admin marks the consult lead Contacted from the inbox",
+      "pass": true,
+      "detail": "{\"status\":\"contacted\",\"handled_by\":1}"
+    },
+    {
+      "id": "BC-1",
+      "name": "Dry run counts the recipients (verified, subscribed customers)",
+      "pass": true,
+      "detail": "{\"status\":200,\"data\":{\"recipients\":2,\"dry_run\":true},\"dialog\":\"Gửi tới 2 khách?\"}"
+    },
+    {
+      "id": "BC-2",
+      "name": "Send queues one e-mail per recipient through the outbox (SMTP sink receives them)",
+      "pass": true,
+      "detail": "{\"status\":202,\"queued\":{\"id\":1,\"queued\":2},\"mails\":[\"admin@example.test:sent\",\"trader@example.test:sent\"]}"
+    },
+    {
+      "id": "BC-3",
+      "name": "Send history lists the broadcast",
+      "pass": true,
+      "detail": "Lượt gửi gần đây\n\nInteg broadcast\n\nTất cả khách · admin@example.test\n\n2\nvừa xong"
+    },
+    {
+      "id": "OPS-1",
+      "name": "Header bell endpoint answers from the server (/api/admin/notifications)",
+      "pass": true,
+      "detail": "{\"/admin/leads\":1}"
+    },
+    {
+      "id": "OPS-2",
+      "name": "Every admin write is in the audit log (exchange, link, import, withdrawal, reward, lead, broadcast)",
+      "pass": true,
+      "detail": "exchange.create, link.approved, root_code.issue, affiliate.import, wallet.credit, withdraw.approved, reward_item.create, reward_history.update, consult.update, broadcast.send"
+    },
+    {
+      "id": "OPS-3",
+      "name": "Audit hash chain intact and the double-entry ledger balances",
+      "pass": true,
+      "detail": "{\"audit\":{\"ok\":true,\"rows\":11,\"brokenAt\":null},\"ledger\":{\"ok\":true,\"total\":0,\"unbalanced\":[],\"drift\":[]}}"
+    },
+    {
+      "id": "SWEEP-1",
+      "name": "All 66 admin screens render against the live backend without a screen error",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "id": "SWEEP-3",
+      "name": "No screen prints NaN / undefined / [object Object] / Invalid Date from a live answer",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "id": "SWEEP-2",
+      "name": "Outside the v1-missing modules no screen falls back to demo data",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "id": "OPS-4",
+      "name": "No call fell back to demo data during the walk",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "id": "OPS-5",
+      "name": "The English admin (/en/admin) runs on the same session and live data",
+      "pass": true,
+      "detail": "Transactions"
+    },
+    {
+      "id": "AUTH-6",
+      "name": "Logging out from /admin ends the shared session (/api/auth/me = 401, back on the app login)",
+      "pass": true,
+      "detail": "{\"me\":401,\"url\":\"http://localhost:4409/app/login\"}"
+    },
+    {
+      "id": "JS",
+      "name": "No JavaScript errors in the admin or app pages during the walk",
+      "pass": true,
+      "detail": "[]"
+    }
+  ]
+}

@@ -20,6 +20,7 @@ import { registerTwoFactorRoutes } from './routes/twofa.mjs';
 import { registerAdminCoreRoutes } from './routes/admin-core.mjs';
 import { registerAdminFinanceRoutes } from './routes/admin-finance.mjs';
 import { registerAdminContentRoutes } from './routes/admin-content.mjs';
+import { registerAdminOpsRoutes } from './routes/admin-ops.mjs';
 import { Roles } from './lib/roles.mjs';
 import { Settings } from './lib/settings.mjs';
 import { Ledger } from './lib/ledger.mjs';
@@ -77,7 +78,7 @@ export function createApp({ config, mailTransport = null, now = Date.now, fetchI
 
   const telegram = new Telegram({ token: config.telegram?.botToken, chatId: config.telegram?.adminChatId, fetchImpl });
   const app = {
-    config, db, keys, limiter, sessions, users, mailer, jwks, now, fetchImpl, log, roles, telegram,
+    version: VERSION, config, db, keys, limiter, sessions, users, mailer, jwks, now, fetchImpl, log, roles, telegram,
     settings: new Settings({ db, now }),
     ledger: new Ledger({ db, now }),
     audit: new Audit({ db, now }),
@@ -148,6 +149,7 @@ export function createApp({ config, mailTransport = null, now = Date.now, fetchI
   registerAdminCoreRoutes(route, app);
   registerAdminFinanceRoutes(route, app);
   registerAdminContentRoutes(route, app);
+  registerAdminOpsRoutes(route, app);
   app.jobs = new Jobs(app);
 
   async function serveStatic(req, res, pathname) {
@@ -164,6 +166,16 @@ export function createApp({ config, mailTransport = null, now = Date.now, fetchI
           return res.end(req.method === 'HEAD' ? undefined : body);
         }
       } catch { /* try next */ }
+    }
+    // SPA deep links (/admin/requests/123, /en/admin/...): fall back to the admin shell, as the nginx snippet does
+    // (docs/research/admin-ui/nginx-admin.conf). Dev-only: in production nginx serves dist/.
+    const spa = /^\/(en\/)?admin(\/|$)/.exec(rel);
+    if (spa) {
+      try {
+        const body = await readFile(join(root, spa[1] ? 'en' : '', 'admin', 'index.html'));
+        res.writeHead(200, { 'Content-Type': MIME['.html'], 'Content-Length': body.length });
+        return res.end(req.method === 'HEAD' ? undefined : body);
+      } catch { /* fall through to 404 */ }
     }
     try {
       const body = await readFile(join(root, '404.html'));

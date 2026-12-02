@@ -64,8 +64,8 @@ The partner form does the same with its `errFailed` text. 400/429/500 keep the e
 
 ## /{lang}/go/{channel}
 
-Source: HTTP 302. Targets: `telegram` -> `https://t.me/TM_Backcom`, `zalo` -> `https://zalo.me/0358360365`,
-`whatsapp` -> `https://wa.me/backcomio` (the same for `vi` and `en`). The server phase should answer a real 302 and drop the
+Source: HTTP 302. Targets: `telegram` -> `https://t.me/TM_Backcom`, `zalo` -> `https://zalo.me/0826016666`,
+`whatsapp` -> `https://wa.me/qr/7RCHRXO2AWDYB1` (the same for `vi` and `en`). The server phase should answer a real 302 and drop the
 static pages. `/go/facebook` (-> `https://www.facebook.com/backcom.io`) has no local page; `src/layout/redirects.mjs` rewrites it.
 
 ## Not network APIs, but state the server phase must keep compatible
