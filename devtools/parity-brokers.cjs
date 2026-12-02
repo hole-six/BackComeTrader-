@@ -195,6 +195,10 @@ function guard(ctx) {
     if (/^data:|^blob:/.test(u)) return;
     if (/backcom\.io\/api|^https?:\/\/(www\.)?backcom\.io\//.test(u)) net.offOrigin.push(u);
     if (u.startsWith(BASE + '/api/')) net.apiCalls.push(`${r.method()} ${u.slice(BASE.length)}`);
+    // Live broker data (owner 2026-12-02 "Admin must be able to edit these numbers and what is displayed"): every page load
+    // reads GET /api/public/brokers once (assets/js/broker-live.js) to swap in the admin-edited rates and codes. It is a
+    // page-load read, not a request caused by an interaction, so BRK-81 does not count it.
+    if (phase === 'interact' && r.method() === 'GET' && /\/api\/public\/brokers$/.test(u)) return;
     if (phase === 'interact' && !(r.method() === 'POST' && /\/api\/(reviews|post-rating)$/.test(u)) && !(r.method() === 'GET' && /\/api\/post-rating\?path=/.test(u)) &&!/\.(css|js|svg|png|jpe?g|webp|avif|gif|woff2?|ico|mp4)(\?|$)/.test(u) && r.resourceType() !== 'document') net.interaction.push(`${r.method()} ${u}`);
   });
 }

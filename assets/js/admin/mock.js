@@ -550,11 +550,84 @@ on('POST', '/api/admin/affiliate/import-excel', ({ b }) => (b.email_code !== DEM
 // exchanges catalogue
 on('GET', '/api/admin/exchanges', ({ q }) => { let rows = q.include_hidden ? DB.exchanges : DB.exchanges.filter((e) => e.supported); if (q.search) rows = rows.filter((e) => textHit(e, q.search, ['name'])); if (q.status) rows = rows.filter((e) => e.status === q.status); if (q.broker_type) rows = rows.filter((e) => e.broker_type === q.broker_type); if (q.broker_id) rows = rows.filter((e) => e.broker_id === +q.broker_id); return paginate(sortRows(rows, q, 'id'), q, 'exchanges'); });
 on('GET', '/api/admin/exchanges/filter', ({ q }) => ok({ exchanges: (q && q.include_hidden ? DB.exchanges : DB.exchanges.filter((e) => e.supported)).map(exLite) }));
-on('GET', '/api/admin/exchanges/{id}', ({ p }) => { const e = EX(p.id); return e ? ok(e) : fail(404, 'not_found'); });
+on('GET', '/api/admin/exchanges/{id}', ({ p }) => { const e = EX(p.id); return e ? ok({ ...e, slug: exSlug(e), display: dispOut(e) }) : fail(404, 'not_found'); });
 on('POST', '/api/admin/exchanges', ({ b }) => { if (!b.name) return fail(422, 'validation_failed', { name: ['The name field is required.'] }); const e = { ...b, id: Math.max(...DB.exchanges.map((x) => x.id)) + 1, created_at: new Date().toISOString() }; DB.exchanges.push(e); audit('exchange.create', `Thêm sàn ${e.name}`, 'exchange:' + e.id); save(); return ok(e, 'Exchange created successfully'); });
 on('PUT', '/api/admin/exchanges/{id}', ({ p, b }) => { const e = EX(p.id); Object.assign(e, b, { updated_at: new Date().toISOString() }); audit('exchange.update', `Sửa sàn ${e.name}`, 'exchange:' + e.id); save(); return ok(e, 'Exchange updated successfully'); });
 on('PATCH', '/api/admin/exchanges/{id}/status', ({ p, b }) => { const e = EX(p.id); e.status = b.status; save(); return ok(e); });
 on('DELETE', '/api/admin/exchanges/{id}', ({ p }) => { DB.exchanges = DB.exchanges.filter((e) => e.id !== +p.id); save(); return ok(null, 'Exchange deleted'); });
+// website display fields (homepage Rebate Terminal), same shape and rules as server/lib/broker-display.mjs adminDisplay()
+// and displayFields(). Answers by id (Exness 20, XM 22, Vantage 23) or slug; edits stay in the demo DB for the tab.
+const DISPLAY_SEED = {
+  exness: { sort: 1, highlight: true, ib_share_pct: 100, payout_cadence: 'daily', payout_time: 'Buổi trưa (UTC+7)', payout_time_en: 'Around noon (UTC+7)', partner_code: 'bc1000', signup_url: 'https://one.toexness.com/a/bc1000', ib_code: 'doitacsan', ib_url: 'https://one.toexness.com/a/doitacsan',
+    account_types: [{ key: 'standard', name: 'Standard', name_en: null, per_lot_usd: 7.96, note: '40% spread', note_en: '40% of spread', default: true }, { key: 'pro', name: 'Pro', name_en: null, per_lot_usd: 3.47, note: '', note_en: '', default: false }, { key: 'raw_zero', name: 'Raw Spread & Zero', name_en: null, per_lot_usd: 3, note: '', note_en: '', default: false }, { key: 'standard_cent', name: 'Standard Cent', name_en: null, per_lot_usd: 0.0796, note: '', note_en: '', default: false }] },
+  xm: { sort: 2, highlight: false, ib_share_pct: 90, payout_cadence: 'daily', payout_time: '8–9h (UTC+7)', payout_time_en: '8–9 am (UTC+7)', partner_code: 'BCGLOBAL', signup_url: 'https://www.xm.com/', ib_code: null, ib_url: null,
+    account_types: [{ key: 'standard', name: 'Standard / Standard Micro', name_en: null, per_lot_usd: 18, note: '', note_en: '', default: true }, { key: 'ultra_low', name: 'Ultra Low / Micro Ultra Low', name_en: null, per_lot_usd: 9, note: '', note_en: '', default: false }] },
+  vantage: { sort: 3, highlight: false, ib_share_pct: 100, payout_cadence: 'daily', payout_time: '9–11h (UTC+7)', payout_time_en: '9–11 am (UTC+7)', partner_code: 'supervip', signup_url: 'https://www.vantagemarkets.com/', ib_code: null, ib_url: null,
+    account_types: [{ key: 'standard_high', name: 'Standard — link Backcom Cao', name_en: 'Standard — High Rebate link', per_lot_usd: 18, note: 'Spread 32–36', note_en: 'Spread 32–36', default: true }, { key: 'standard_stp', name: 'Standard STP (link thường)', name_en: 'Standard STP (regular link)', per_lot_usd: 10, note: '', note_en: '', default: false }, { key: 'premium_unlimited', name: 'Premium Unlimited', name_en: null, per_lot_usd: 3.23, note: '', note_en: '', default: false }, { key: 'raw_ecn', name: 'RAW ECN', name_en: null, per_lot_usd: 1.6, note: '', note_en: '', default: false }] },
+};
+const exSlug = (e) => String(e.slug || e.name || '').toLowerCase().replace(/\.io$/, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const exByKey = (k) => EX(k) || DB.exchanges.find((e) => exSlug(e) === String(k).toLowerCase());
+function dispOf(e) {
+  DB.display = DB.display || {};
+  const slug = exSlug(e);
+  if (!DB.display[slug]) { const s = DISPLAY_SEED[slug] || { sort: e.id, highlight: false, ib_share_pct: null, payout_cadence: null, payout_time: null, payout_time_en: null, partner_code: null, signup_url: null, ib_code: null, ib_url: null, account_types: [] }; DB.display[slug] = { ...JSON.parse(JSON.stringify(s)), aliases: { codes: [], links: [], ib_codes: [], ib_links: [] }, updated_at: null }; }
+  return DB.display[slug];
+}
+function dispOut(e) {
+  const d = dispOf(e); const types = d.account_types || []; const def = types.find((t) => t.default) || types[0] || null;
+  return { id: e.id, slug: exSlug(e), name: e.name, kind: e.broker_type, logo: e.logo || null, sort: d.sort ?? e.id, highlight: !!d.highlight, active: e.status === 'active', status: e.status, allow_connect: !!e.allow_connect,
+    ib_share_pct: d.ib_share_pct ?? null, payout_cadence: d.payout_cadence || null, payout_time: d.payout_time || null, payout_time_en: d.payout_time_en || null, partner_code: d.partner_code || null, signup_url: d.signup_url || null, ib_code: d.ib_code || null, ib_url: d.ib_url || null,
+    per_lot_usd: def ? def.per_lot_usd : null, account_types: types.map((t) => ({ ...t })), replaces: { codes: d.aliases.codes.filter((x) => x !== d.partner_code), links: d.aliases.links.filter((x) => x !== d.signup_url), ib_codes: d.aliases.ib_codes.filter((x) => x !== d.ib_code), ib_links: d.aliases.ib_links.filter((x) => x !== d.ib_url) }, aliases: d.aliases, updated_at: d.updated_at };
+}
+on('GET', '/api/admin/exchanges/{id}/display', ({ p }) => { const e = exByKey(p.id); return e ? ok(dispOut(e)) : fail(404, 'not_found'); });
+on('PUT', '/api/admin/exchanges/{id}/display', ({ p, b }) => {
+  const e = exByKey(p.id); if (!e) return fail(404, 'not_found');
+  const d = dispOf(e); const err = {}; const has = (k) => Object.prototype.hasOwnProperty.call(b, k);
+  const s = (v) => (v === null || v === undefined ? '' : String(v).trim()); const opt = (v) => s(v) || null;
+  const linkOk = (v) => /^https?:\/\/[^\s"'<>]+$/i.test(v) || /^\/(?!\/)[^\s"'<>]*$/.test(v); const codeOk = (v) => /^[A-Za-z0-9_.-]{2,64}$/.test(v);
+  const next = {}; const row = {};
+  if (has('name')) { const v = s(b.name); if (!v || v.length > 100) err.name = ['required']; else row.name = v; }
+  if (has('logo')) { const v = opt(b.logo); if (v && (v.length > 500 || !linkOk(v))) err.logo = ['invalid']; else row.logo = v; }
+  if (has('active')) row.status = b.active === true || b.active === 'true' || b.active === 1 ? 'active' : 'inactive';
+  if (has('sort') && b.sort !== null && b.sort !== '') { const v = Number(b.sort); if (!Number.isInteger(v) || v < 0 || v > 100000) err.sort = ['invalid']; else next.sort = v; }
+  if (has('highlight')) next.highlight = b.highlight === true || b.highlight === 'true' || b.highlight === 1;
+  if (has('ib_share_pct')) { if (b.ib_share_pct === null || b.ib_share_pct === '') next.ib_share_pct = null; else { const v = Number(b.ib_share_pct); if (!Number.isFinite(v) || v < 0 || v > 100) err.ib_share_pct = ['invalid']; else next.ib_share_pct = v; } }
+  if (has('payout_cadence')) { const v = opt(b.payout_cadence); if (v && !['daily', 'weekly', 'monthly'].includes(v)) err.payout_cadence = ['invalid']; else next.payout_cadence = v; }
+  for (const k of ['payout_time', 'payout_time_en']) if (has(k)) { const v = opt(b[k]); if (v && v.length > 80) err[k] = ['invalid']; else next[k] = v; }
+  for (const k of ['partner_code', 'ib_code']) if (has(k)) { const v = opt(b[k]); if (v && !codeOk(v)) err[k] = ['invalid']; else next[k] = v; }
+  for (const k of ['signup_url', 'ib_url']) if (has(k)) { const v = opt(b[k]); if (v && (v.length > 500 || !linkOk(v))) err[k] = ['invalid']; else next[k] = v; }
+  if (has('account_types')) {
+    const list = b.account_types;
+    if (!Array.isArray(list)) err.account_types = ['invalid'];
+    else if (list.length > 12) err.account_types = ['too_many'];
+    else {
+      const keys = new Set();
+      const out = list.map((t, i) => {
+        const name = s(t && t.name); if (!name || name.length > 80) err[`account_types.${i}.name`] = ['required'];
+        const per = typeof t.per_lot_usd === 'number' ? t.per_lot_usd : Number(s(t.per_lot_usd).replace(',', '.'));
+        if (s(t.per_lot_usd) === '' || !Number.isFinite(per) || per < 0 || per > 1000) err[`account_types.${i}.per_lot_usd`] = ['invalid'];
+        if (s(t.note).length > 160 || s(t.note_en).length > 160) err[`account_types.${i}.note`] = ['invalid'];
+        const base = (s(t.key).toLowerCase() || ascii(name).replace(/[^a-z0-9]+/g, '_').replace(/^_+|_+$/g, '') || 'type').slice(0, 40); let k = base; let n = 2; while (keys.has(k)) k = `${base.slice(0, 36)}_${n++}`; keys.add(k);
+        return { key: k, name, name_en: opt(t.name_en), per_lot_usd: Number.isFinite(per) ? Math.round(per * 10000) / 10000 : 0, note: s(t.note), note_en: s(t.note_en), default: t.default === true };
+      });
+      const di = out.findIndex((t) => t.default); out.forEach((t, i) => { t.default = di < 0 ? i === 0 : i === di; });
+      next.account_types = out;
+    }
+  }
+  if (Object.keys(err).length) return fail(422, 'validation_failed', err);
+  if (row.status === 'active' && !isSupportedVenue(e.name)) return fail(409, 'venue_hidden', { status: ['venue_hidden'] });
+  const changedKeys = [...Object.keys(row).filter((k) => String(e[k] ?? '') !== String(row[k] ?? '')), ...Object.keys(next).filter((k) => JSON.stringify(d[k] ?? null) !== JSON.stringify(next[k] ?? null))];
+  if (!changedKeys.length) return ok(dispOut(e), 'unchanged');
+  const add = (list, v) => { if (v && !list.includes(v)) list.push(v); while (list.length > 10) list.shift(); };
+  if ('partner_code' in next && next.partner_code !== d.partner_code) add(d.aliases.codes, d.partner_code);
+  if ('signup_url' in next && next.signup_url !== d.signup_url) add(d.aliases.links, d.signup_url);
+  if ('ib_code' in next && next.ib_code !== d.ib_code) add(d.aliases.ib_codes, d.ib_code);
+  if ('ib_url' in next && next.ib_url !== d.ib_url) add(d.aliases.ib_links, d.ib_url);
+  Object.assign(e, row, { updated_at: new Date().toISOString() }); Object.assign(d, next, { updated_at: new Date().toISOString() });
+  if ('partner_code' in next) e.ref_code = next.partner_code; if ('signup_url' in next) e.referral_link = next.signup_url;
+  audit('exchange.display', `Sửa hiển thị website ${e.name}: ${changedKeys.join(', ')}`, 'exchange:' + e.id); save();
+  return ok(dispOut(e), 'updated');
+});
 
 // user exchanges (crypto) + forex
 const uxOut = (x) => ({ ...x, user: userLite(U(x.user_id)), exchange: exLite(EX(x.exchange_id)) });

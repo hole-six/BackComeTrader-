@@ -72,6 +72,10 @@ const HUB_TABS = [['chart', 'Chart'], ['signal', 'Signal'], ['structure', 'Marke
 const ARROW = (s = 16) => ico.arrow({ size: s });
 
 // ---------- data: the 3 supported brokers with their account types (XAUUSD rebate per lot from src/data/brokers.json) ----------
+// These are the build-time values. assets/js/broker-live.js replaces them with the admin-edited ones from
+// GET /api/public/brokers (same markup, no layout shift): the terminal through its own hooks ([data-calc-card], option
+// data-per, then the 'brokers:live' event re-runs the maths in home-v3.js), the other sections through data-bl="<slug>"
+// scopes + data-bl-f fields (per, tier, ib); partner codes and signup links are swapped by value everywhere.
 let BROKERS = null;
 function brokerRecords(ctx) { return BROKERS || (BROKERS = JSON.parse(readFileSync(join(ctx.root, 'src/data/brokers.json'), 'utf8')).brokers || {}); }
 export function terminalBrokers(ctx, d, lang) {
@@ -192,10 +196,10 @@ function how(d, lang, list) {
   const icons = ['bc-ic-step-register', 'bc-ic-step-link', 'bc-ic-step-receive'];
   const cta = (a, i) => `<a href="${esc(a.href)}" class="v3-btn ${i === 0 ? 'v3-btn--gold' : 'v3-btn--line'}">${esc(a.text)}${i === 0 ? ARROW() : ''}</a>`;
   const b = list[0]; const lots = 50;
-  const slip = b ? `<aside class="h3-slip" data-rv="rise" aria-label="${esc(t.rx)}">
+  const slip = b ? `<aside class="h3-slip" data-rv="rise" aria-label="${esc(t.rx)}" data-bl="${esc(b.slug)}">
         <span class="h3-slip__glow" aria-hidden="true"></span>
         <div class="h3-slip__top">${muse('bc-ic-coins', 64, 'h3-slip__img')}<div><p class="h3-slip__k">${esc(t.rx)}</p><p class="h3-slip__who">${b.logo ? `<img src="${esc(b.logo)}" alt="" width="20" height="20" loading="lazy">` : ''}${esc(b.name)}</p></div></div>
-        <dl class="h3-slip__rows"><div><dt>${esc(t.vol)}</dt><dd class="num">${lots} lot</dd></div><div><dt>${esc(t.rate)}</dt><dd class="num">$${b.perLot}${esc(ui.perLot)}</dd></div></dl>
+        <dl class="h3-slip__rows"><div><dt>${esc(t.vol)}</dt><dd class="num">${lots} lot</dd></div><div><dt>${esc(t.rate)}</dt><dd class="num" data-bl-f="per">$${b.perLot}${esc(ui.perLot)}</dd></div></dl>
         <div class="h3-slip__total"><p class="h3-slip__k">${esc(t.youGet)}</p><p class="h3-slip__amt num"><span data-countup="${esc(w.amount)}">${esc(w.amount)}</span></p><p class="h3-slip__cap">${esc(w.caption)}</p></div>
         <p class="h3-slip__foot"><span class="h3-slip__dot" aria-hidden="true"></span>${esc(t.paid)}</p>
       </aside>` : '';
@@ -223,10 +227,10 @@ function san(d, lang, list, exchangeSection) {
     const hi = (c.rows || []).find((e) => e.hi)?.val; const tier = b.tiers.find((x) => x.key === b.tier);
     const primary = (c.cta || []).find((e) => e.primary)?.href || b.url;
     const rows = [[t.max, hi && hi.replace(/^[^$\d≈~]*?(?=[$\d≈~])/, '')], [t.pay, f.payout], [t.to, f.method], [t.plat, (f.platforms || []).join(' · ')], [t.min, f.minimum]].filter((r) => r[1]);
-    return `<li class="v3-panel h3-plan${isF ? ' v3-panel--gold is-featured' : ''}" data-rv="rise" style="--i:${i}">
+    return `<li class="v3-panel h3-plan${isF ? ' v3-panel--gold is-featured' : ''}" data-rv="rise" style="--i:${i}" data-bl="${esc(b.slug)}">
       ${isF && c.priority ? `<p class="h3-plan__badge">${esc(t.featured)}</p>` : ''}
-      <div class="h3-plan__head">${b.logo ? `<img src="${esc(b.logo)}" alt="${esc(b.name)}" width="56" height="56" loading="lazy" decoding="async" class="h3-plan__logo">` : ''}<div><h3 class="h3-plan__name">${esc(b.name)}</h3>${c.cashback?.val ? `<p class="h3-plan__sub">${esc(c.cashback.val)} ${esc(T[lang].term.ofIb)}</p>` : ''}</div></div>
-      <div class="v3-inset h3-plan__price"><p class="h3-plan__k">${esc(t.price)}</p><p class="h3-plan__v num">$${b.perLot}<span>${esc(ui.perLot)}</span></p>${tier ? `<p class="h3-plan__tier">${esc(tier.label)}</p>` : ''}</div>
+      <div class="h3-plan__head">${b.logo ? `<img src="${esc(b.logo)}" alt="${esc(b.name)}" width="56" height="56" loading="lazy" decoding="async" class="h3-plan__logo">` : ''}<div><h3 class="h3-plan__name">${esc(b.name)}</h3>${c.cashback?.val ? `<p class="h3-plan__sub" data-bl-f="ib">${esc(c.cashback.val)} ${esc(T[lang].term.ofIb)}</p>` : ''}</div></div>
+      <div class="v3-inset h3-plan__price"><p class="h3-plan__k">${esc(t.price)}</p><p class="h3-plan__v num" data-bl-f="per">$${b.perLot}<span>${esc(ui.perLot)}</span></p>${tier ? `<p class="h3-plan__tier" data-bl-f="tier">${esc(tier.label)}</p>` : ''}</div>
       <dl class="h3-plan__rows">${rows.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
       ${b.code ? codeChip(b.code, T[lang].term.code, ui, copied) : ''}
       <a href="${esc(primary)}" target="_blank" rel="nofollow noopener" class="v3-btn ${isF ? 'v3-btn--gold' : 'v3-btn--line'} v3-btn--block">${esc(t.sign)} ${esc(b.name)} ${ARROW()}</a>
@@ -387,7 +391,7 @@ function faqSection(d, lang) {
 // CTAs, on a lit stage with the Muse wallet (every lot returns to your wallet).
 function finalCta(ctx, d, lang, list) {
   const pt = d.partner; const t = T[lang].cta; const ui = d.calcUi;
-  const pick = (b) => `<li><a href="${esc(b.url)}" target="_blank" rel="nofollow noopener" data-track="broker_signup" data-track-broker="${esc(b.name)}" data-track-id="home_final" class="h3-final__pick">${b.logo ? `<img src="${esc(b.logo)}" alt="" width="40" height="40" loading="lazy">` : ''}<span><b>${esc(b.name)}</b><span class="num">$${b.perLot}${esc(ui.perLot)}</span></span>${ARROW(16)}</a></li>`;
+  const pick = (b) => `<li><a href="${esc(b.url)}" target="_blank" rel="nofollow noopener" data-track="broker_signup" data-track-broker="${esc(b.name)}" data-track-id="home_final" class="h3-final__pick" data-bl="${esc(b.slug)}">${b.logo ? `<img src="${esc(b.logo)}" alt="" width="40" height="40" loading="lazy">` : ''}<span><b>${esc(b.name)}</b><span class="num" data-bl-f="per">$${b.perLot}${esc(ui.perLot)}</span></span>${ARROW(16)}</a></li>`;
   return `<section class="v3-sec h3-final" aria-labelledby="h3-final-t">
     <div class="v3-wrap--wide">
       <div class="v3-panel v3-panel--gold h3-final__panel" data-rv="rise">
@@ -419,7 +423,7 @@ function hero(ctx, d, lang, list) {
   const h = d.hero; const t = T[lang];
   const cta = (a, i) => `<a href="${esc(a.href)}" class="v3-btn ${i === 0 ? 'v3-btn--gold v3-btn--lg' : 'v3-btn--glass v3-btn--lg'}">${esc(a.text)}${i === 0 ? ARROW() : ''}</a>`;
   const ui = d.calcUi;
-  const tick = [...list.map((b) => { const tier = b.tiers.find((x) => x.key === b.tier); return `<li><b>${esc(b.name)}</b>${tier ? ` <span>${esc(tier.label)}</span>` : ''} <span class="num v3-up">$${b.perLot}${esc(ui.perLot)}</span></li>`; }),
+  const tick = [...list.map((b) => { const tier = b.tiers.find((x) => x.key === b.tier); return `<li data-bl="${esc(b.slug)}"><b>${esc(b.name)}</b>${tier ? ` <span data-bl-f="tier">${esc(tier.label)}</span>` : ''} <span class="num v3-up" data-bl-f="per">$${b.perLot}${esc(ui.perLot)}</span></li>`; }),
     ...h.stats.slice(1).map((s) => `<li><span class="num">${esc(s.value)}</span> <span>${esc(s.label)}</span></li>`)];
   return `<section id="bc-hero" data-loop class="h3-hero">
     <div class="h3-scene" aria-hidden="true" data-v3-parallax>

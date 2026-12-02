@@ -8,6 +8,7 @@ import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import { tx } from './db.mjs';
 import { createVenues } from './supported.mjs';
+import { backfillDisplay } from './broker-display.mjs';
 
 export const SEED_FILE = join(dirname(dirname(fileURLToPath(import.meta.url))), 'db', 'seed', 'exchanges.json');
 
@@ -48,4 +49,14 @@ export function hideUnsupported(db, { now = Date.now, venues = createVenues() } 
   const n = db.prepare(`UPDATE exchanges SET status = 'inactive', allow_connect = 0, updated_at = ? WHERE ${off} AND (status <> 'inactive' OR allow_connect <> 0)`).run(now()).changes;
   db.prepare(`UPDATE partner_codes SET status = 'inactive', is_default = 0, updated_at = ? WHERE status <> 'inactive' AND exchange_id IN (SELECT id FROM exchanges WHERE ${off})`).run(now());
   return Number(n);
+}
+
+/**
+ * Every start: rows without display fields yet (migration 0004 added them empty) get them from the seed file's "display"
+ * objects (built from src/data/brokers.json). Rows an admin has saved keep their values (lib/broker-display.mjs).
+ */
+export function seedDisplay(db, { now = Date.now, file = SEED_FILE } = {}) {
+  let data;
+  try { data = JSON.parse(readFileSync(file, 'utf8')); } catch { return 0; }
+  return backfillDisplay(db, data, { now });
 }

@@ -131,6 +131,7 @@ After that, the admin decides (`src/api/admin.md`):
 | GET | `/api/exchanges` | `?paginate=false&broker_type` | `[Exchange]` (active ones) |
 | GET | `/api/exchanges/available` · `/api/exchanges/count` · `/api/exchanges/{id\|slug}` | — | `[Exchange]` · `{total, crypto, forex}` · Exchange |
 | GET | `/api/public/exchange-guides` | — | `[{slug, name, kind, logo, tutorial_url, uuid_guide_url, ref_code, signup}]` |
+| GET | `/api/public/brokers` | — (no auth) | `{brokers: [{slug, name, kind, logo, sort, highlight, ib_share_pct, payout_cadence, payout_time, payout_time_en, partner_code, signup_url, ib_code, ib_url, per_lot_usd, account_types: [{key, name, name_en, per_lot_usd, note, note_en, default}], replaces: {codes, links, ib_codes, ib_links}, updated_at}], updated_at}`. Active offered brokers in admin order. `Cache-Control: public, max-age=60, stale-while-revalidate=300` + weak `ETag` (304 on `If-None-Match`); cached in memory until an admin edit. Read by `assets/js/broker-live.js` (site) and the /app connect flow. |
 | GET | `/api/user/exchanges` | — | `[Exchange + connections: [status…]]` |
 | GET | `/api/user/user-exchanges` | — | `{data: [UserExchange], total_volume}` |
 | POST | `/api/user/user-exchanges` | `{exchange_id, uid, wallet_address?}` (crypto exchanges) | `201` UserExchange `pending`. Errors: 409 `uid_taken`; 422 `exchange_id: use_forex_endpoint`. |

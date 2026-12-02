@@ -8,6 +8,7 @@ import {
   requireAdmin, body, assertValid, str, optStr, bool, int, numOr, idParam, pageParams, pageInfo, iso, likeClause, toMs, slugify, SLUG_RE, json, dateStr, DAY,
 } from '../lib/api.mjs';
 import { exchangeShape } from '../lib/shapes.mjs';
+import { displayFields, adminDisplay } from '../lib/broker-display.mjs';
 import { campaignShape, postShape, EVENT_TYPES } from './public.mjs';
 
 const CAMPAIGN_TAGS = ['On going', 'Ended', 'Coming soon', 'Exclusive', 'Backcom'];
@@ -32,7 +33,11 @@ async function formBody(app, ctx, me, fileFields = ['thumbnail', 'thumbnail_vi',
 export function registerAdminContentRoutes(route, app) {
   const { db, audit } = app;
   const P = (s) => db.prepare(s);
-  const log = (ctx, actor, action, targetType, targetId, payload) => audit.log(actor, action, { targetType, targetId, payload, ip: ctx.ip });
+  // every exchange / partner-code write is audited here, and also refreshes GET /api/public/brokers (routes/public.mjs)
+  const log = (ctx, actor, action, targetType, targetId, payload) => {
+    if (targetType === 'exchange' || targetType === 'partner_code') app.publicBrokers?.bust();
+    return audit.log(actor, action, { targetType, targetId, payload, ip: ctx.ip });
+  };
   const t = () => app.now();
 
   // ============================================================================================== exchanges / brokers
@@ -43,7 +48,8 @@ export function registerAdminContentRoutes(route, app) {
   const hiddenErr = () => new HttpError(409, 'venue_hidden', { errors: { status: ['venue_hidden'] } });
   const exAdmin = (e) => ({ ...exchangeShape(e, { admin: true }), rules: parseRules(e), supported: venues.has(e), hidden: !venues.has(e),
     partner_codes: P('SELECT * FROM partner_codes WHERE exchange_id = ? ORDER BY is_default DESC, id').all(e.id).map(pcShape),
-    connections: P(`SELECT COUNT(*) AS n FROM user_exchanges WHERE exchange_id = ? AND status = 'approved'`).get(e.id).n + P(`SELECT COUNT(*) AS n FROM user_forex_exchanges WHERE exchange_id = ? AND status = 'approved'`).get(e.id).n });
+    connections: P(`SELECT COUNT(*) AS n FROM user_exchanges WHERE exchange_id = ? AND status = 'approved'`).get(e.id).n + P(`SELECT COUNT(*) AS n FROM user_forex_exchanges WHERE exchange_id = ? AND status = 'approved'`).get(e.id).n,
+    display: adminDisplay(e) });
   const pcShape = (c) => ({ id: c.id, exchange_id: c.exchange_id, code: c.code, label: c.label, link: c.link, tier: c.tier, is_default: Boolean(c.is_default), status: c.status, created_at: iso(c.created_at) });
 
   route('GET', '/api/admin/brokers', (ctx) => { requireAdmin(app, ctx, 'exchanges.read'); ok(ctx.res, P('SELECT * FROM brokers ORDER BY name').all().map((b) => ({ ...b, is_master: Boolean(b.is_master) }))); });
@@ -77,6 +83,7 @@ export function registerAdminContentRoutes(route, app) {
   };
   route('GET', '/api/admin/exchanges/:id', (ctx) => { requireAdmin(app, ctx, 'exchanges.read'); ok(ctx.res, exAdmin(getEx(ctx))); });
 
+  const DISPLAY_ONLY = ['ib_share_pct', 'payout_cadence', 'payout_time', 'payout_time_en', 'ib_code', 'ib_url', 'account_types', 'highlight', 'partner_code', 'signup_url'];
   const EX_NUM = ['auto_rate', 'auto_profit', 'manual_rate', 'manual_profit', 'spot_maker_fee', 'spot_taker_fee', 'future_maker_fee', 'future_taker_fee', 'rating', 'volume_24h', 'active_trader', 'order_id'];
   const EX_TXT = { description: 5000, detail: 5000, tutorial_url: 500, uuid_guide_url: 500, website: 500, auto_link: 500, manual_link: 500, ref_code: 100, logo: 500 };
   function exFields(b, existing) {
@@ -123,6 +130,9 @@ export function registerAdminContentRoutes(route, app) {
     const ex = getEx(ctx);
     const b = await formBody(app, ctx, me);
     const { e, f } = exFields(b, ex);
+    // display fields (lib/broker-display.mjs) may ride along with a catalogue update
+    const dsp = displayFields(Object.fromEntries(DISPLAY_ONLY.filter((k) => k in b).map((k) => [k, b[k]])), ex);
+    Object.assign(e, dsp.e); Object.assign(f, dsp.f);
     if (f.slug && f.slug !== ex.slug && P('SELECT 1 FROM exchanges WHERE slug = ? AND id <> ?').get(f.slug, ex.id)) e.slug = ['taken'];
     assertValid(e);
     if (!venues.has(f.slug || ex.slug)) {
@@ -131,10 +141,31 @@ export function registerAdminContentRoutes(route, app) {
     }
     const keys = Object.keys(f);
     if (keys.length) P(`UPDATE exchanges SET ${keys.map((k) => `${k} = ?`).join(', ')}, updated_at = ? WHERE id = ?`).run(...keys.map((k) => f[k]), t(), ex.id);
+    if ('ref_code' in dsp.f || 'auto_link' in dsp.f) syncPartnerFromDisplay(ex.id);
     log(ctx, me, 'exchange.update', 'exchange', ex.id, Object.fromEntries(keys.map((k) => [k, [ex[k] ?? null, f[k]]])));
     ok(ctx.res, exAdmin(P('SELECT * FROM exchanges WHERE id = ?').get(ex.id)), 'updated');
   };
   route('PUT', '/api/admin/exchanges/:id', updateEx);
+
+  // ---- display fields (owner: "Admin must be able to edit these numbers and what is displayed"): the homepage Rebate
+  // Terminal, the broker pages, the footer chips and the /app connect flow read them from GET /api/public/brokers.
+  // Same permission as the catalogue (exchanges.read / exchanges.write); every save is one audited 'exchange.display'
+  // row with [before, after] per changed column, and the public endpoint answers the new values on the next request.
+  route('GET', '/api/admin/exchanges/:id/display', (ctx) => { requireAdmin(app, ctx, 'exchanges.read'); ok(ctx.res, adminDisplay(getEx(ctx))); });
+  route('PUT', '/api/admin/exchanges/:id/display', async (ctx) => {
+    const me = requireAdmin(app, ctx, 'exchanges.write');
+    const ex = getEx(ctx);
+    const b = await body(ctx, 64 * 1024);
+    const { e, f } = displayFields(b, ex);
+    assertValid(e);
+    if (f.status === 'active' && !venues.has(ex)) throw hiddenErr();
+    const keys = Object.keys(f).filter((k) => k === 'display_aliases' || String(ex[k] ?? '') !== String(f[k] ?? ''));
+    if (!keys.length) return ok(ctx.res, adminDisplay(ex), 'unchanged');
+    P(`UPDATE exchanges SET ${keys.map((k) => `${k} = ?`).join(', ')}, updated_at = ? WHERE id = ?`).run(...keys.map((k) => f[k]), t(), ex.id);
+    if (keys.includes('ref_code') || keys.includes('auto_link')) syncPartnerFromDisplay(ex.id);
+    log(ctx, me, 'exchange.display', 'exchange', ex.id, Object.fromEntries(keys.filter((k) => k !== 'display_aliases').map((k) => [k, [ex[k] ?? null, f[k]]])));
+    ok(ctx.res, adminDisplay(P('SELECT * FROM exchanges WHERE id = ?').get(ex.id)), 'updated');
+  });
   route('PATCH', '/api/admin/exchanges/:id/status', async (ctx) => {
     const me = requireAdmin(app, ctx, 'exchanges.write');
     const ex = getEx(ctx);
@@ -175,6 +206,16 @@ export function registerAdminContentRoutes(route, app) {
   const syncDefault = (exId) => {
     const d = P('SELECT * FROM partner_codes WHERE exchange_id = ? AND is_default = 1 ORDER BY id LIMIT 1').get(exId);
     if (d) P('UPDATE exchanges SET ref_code = ?, auto_link = COALESCE(?, auto_link), updated_at = ? WHERE id = ?').run(d.code, d.link, t(), exId);
+  };
+  // the partner code / signup link edited on the display form becomes the exchange's default partner_codes row (the
+  // previous default stays active as a non-default row, so its links keep resolving)
+  const syncPartnerFromDisplay = (exId) => {
+    const ex = P('SELECT id, ref_code, auto_link FROM exchanges WHERE id = ?').get(exId);
+    if (!ex || !ex.ref_code) return;
+    const row = P('SELECT * FROM partner_codes WHERE exchange_id = ? AND code = ?').get(exId, ex.ref_code);
+    P('UPDATE partner_codes SET is_default = 0 WHERE exchange_id = ?').run(exId);
+    if (row) P(`UPDATE partner_codes SET is_default = 1, status = 'active', link = ?, updated_at = ? WHERE id = ?`).run(ex.auto_link || null, t(), row.id);
+    else P(`INSERT INTO partner_codes (exchange_id, code, label, link, is_default, status, created_at, updated_at) VALUES (?,?,?,?,1,'active',?,?)`).run(exId, ex.ref_code, 'admin', ex.auto_link || null, t(), t());
   };
   route('POST', '/api/admin/exchanges/:id/partner-codes', async (ctx) => {
     const me = requireAdmin(app, ctx, 'exchanges.write');

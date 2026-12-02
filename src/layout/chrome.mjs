@@ -150,7 +150,7 @@ function drawerNav(n, lang, url, v3 = false, alternates = {}) {
   if (v3) {
     const v = V3[lang] || V3.vi; const other = lang === 'vi' ? 'en' : 'vi';
     const langLink = !Object.keys(alternates).length || alternates[other] ? `<a class="bc-sheet-lang" hreflang="${other}" lang="${other}" data-bc-lang-link="${other}" href="${esc(langHref(other, alternates))}">${flag(other)}${other.toUpperCase()}</a>` : '';
-    const quick = brokerTicker(lang).map((b) => `<a href="${esc(b.href)}"><img src="${esc(b.logo)}" alt="" width="36" height="36" loading="lazy" decoding="async"><b>${t(b.name)}</b><span>${b.est ? '≈' : ''}${money(b.amount)}/lot</span></a>`).join('');
+    const quick = brokerTicker(lang).map((b) => `<a href="${esc(b.href)}" data-bl="${b.slug}"><img src="${esc(b.logo)}" alt="" width="36" height="36" loading="lazy" decoding="async" data-bl-f="logo"><b data-bl-f="name">${t(b.name)}</b><span data-bl-f="per">${b.est ? '≈' : ''}${money(b.amount)}/lot</span></a>`).join('');
     return `<details data-bcnav data-bc-drawer class="bc-burger"><summary aria-label="${esc(n.menuLabel)}" class="bc-burger-btn">${BURGER}</summary><div class="bc-glass-menu bc-glass-menu--drawer bc-drawer"><span class="bc-sheet-grip" aria-hidden="true"></span><div class="bc-drawer-in">${quick ? `<div class="bc-sheet-quick">${quick}</div>` : ''}<nav aria-label="${esc(n.menuLabel)}"><ul class="bc-dr-list">${li}</ul></nav></div><div class="bc-sheet-foot"><a class="bc-sheet-cta" href="${esc(v.ctaHref)}">${t(v.cta)} ${ARROW}</a><a class="bc-sheet-login" href="${esc(n.login.href)}">${t(n.login.label)}</a>${langLink}${themeBtn(lang, ' bc-drawer-theme')}</div></div></details>`;
   }
   return `<details data-bcnav data-bc-drawer class="bc-burger"><summary aria-label="${esc(n.menuLabel)}" class="bc-burger-btn">${BURGER}</summary><div class="bc-glass-menu bc-glass-menu--drawer bc-drawer"><div class="bc-drawer-in"><nav aria-label="${esc(n.menuLabel)}"><ul class="bc-dr-list">${li}</ul></nav></div>${themeBtn(lang, ' bc-drawer-theme')}</div></details>`;
@@ -172,6 +172,7 @@ function disclaimer(lang) {
 
 // ---------- v3 chrome data (docs/brand/LAYOUT-V3.md §9-10) ----------
 // Rate ticker + bottom-sheet quick grid: the supported brokers' XAUUSD rebate from src/data/brokers.json (hub.gold).
+// data-bl / data-bl-f: assets/js/broker-live.js swaps in the admin-edited values from GET /api/public/brokers.
 let BROKER_HUB = null;
 function brokerTicker(lang) {
   if (!BROKER_HUB) { const f = `${ROOT}src/data/brokers.json`; BROKER_HUB = existsSync(f) ? (JSON.parse(readFileSync(f, 'utf8')).brokers || {}) : {}; }
@@ -217,7 +218,7 @@ export function header({ lang = 'vi', url = '', alternates = {}, chrome = 'full'
 ${disclaimer(lang)}`;
   }
   const v3 = V3[lang] || V3.vi;
-  const tick = brokerTicker(lang).map((b) => `<li><a href="${esc(b.href)}"><b>${t(b.name)}</b> <span class="num">${b.est ? '≈' : ''}${money(b.amount)}/lot</span></a></li>`).join('');
+  const tick = brokerTicker(lang).map((b) => `<li><a href="${esc(b.href)}" data-bl="${b.slug}"><b data-bl-f="name">${t(b.name)}</b> <span class="num" data-bl-f="per">${b.est ? '≈' : ''}${money(b.amount)}/lot</span></a></li>`).join('');
   return `${skip}
 <div class="bc-hd3-util" data-md-skip><div class="bc-hd3-util-in"><p class="bc-hd3-tick"><span class="bc-hd3-live" aria-hidden="true"></span>${t(v3.tick)}</p><ul class="bc-hd3-tick-list">${tick}</ul>${promoBar(lang)}</div></div>
 ${disclaimer(lang)}
@@ -251,7 +252,7 @@ export function footer({ lang = 'vi', url = '' } = {}) {
 <div class="v3-panel v3-panel--gold bc-ft3-brand"><svg class="bc-ft3-arcs" viewBox="0 0 200 200" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M100 20a80 80 0 1 1-56.6 23.4"/><path d="M36 40l7.4 3.4L40 51"/><path d="M100 50a50 50 0 1 1-35.4 14.6"/><path d="M58 62l6.6 2.6L62 71"/><path d="M100 80a20 20 0 1 1-14.1 5.9"/></svg><div>${logoSvg(brandText(NAV[lang].logoAlt), 'bc-ft-logo bc-ft3-logo')}<p class="bc-ft3-line">${t(v3.line[0])} <span class="v3-gold">${t(v3.line[1])}</span></p><p class="bc-ft3-intro">${t(f.intro)}</p></div><div class="bc-ft3-ctas"><a class="v3-btn v3-btn--gold v3-btn--lg bc-ft-cta" href="${esc(f.cta.href)}" data-track="cta_click" data-track-id="footer">${t(f.cta.label)} ${ARROW}</a><a class="v3-btn v3-btn--line v3-btn--lg" href="${esc(v3.contactHref)}">${t(v3.contact)}</a></div></div>
 <ul class="bc-ft3-social" aria-label="${esc(f.followTitle)}">${socTiles}</ul>
 <div class="bc-ft3-grid">${cols}<div class="v3-panel bc-ft3-info"><p class="bc-ft-h">${t(f.infoTitle)}</p><ul class="bc-ft-infos">${info}</ul>${others.length ? `<p class="bc-ft-h bc-ft-follow">${t(f.followTitle)}</p><ul class="bc-ft-socials">${others.map((so) => `<li><a class="bc-ft-social" href="${esc(so.href)}" aria-label="${esc(so.label)}"${relAttr(so)}><img src="${esc(so.img)}" alt="" width="16" height="16" loading="lazy"><span class="sr-only">${t(so.label)}</span></a></li>`).join('')}</ul>` : ''}</div></div>
-<div class="bc-ft3-strip"><div class="bc-ft3-trust">${reviews ? `<span class="bc-ft-reviews-l">${t(f.reviewsLabel)}</span><ul>${reviews}</ul>` : `<span class="bc-ft-reviews-l">${t(v3.ibK)}</span><ul class="bc-ft3-ib">${brokerTicker(lang).map((b) => `<li><a href="${esc(b.href)}">${b.logo ? `<img src="${esc(b.logo)}" alt="" width="18" height="18" loading="lazy">` : ''}${t(b.name)}</a></li>`).join('')}</ul>`}</div><div class="bc-ft3-risk"><h3 class="bc-ft-risk-h">${f.riskIcon ? f.riskIcon.replace(/ class="[^"]*"/, ' class="bc-ft-risk-ic"') : ''}${t(f.riskTitle)}</h3>${f.riskPs.map((p) => `<p class="bc-ft-risk-p">${p}</p>`).join('')}</div></div>
+<div class="bc-ft3-strip"><div class="bc-ft3-trust">${reviews ? `<span class="bc-ft-reviews-l">${t(f.reviewsLabel)}</span><ul>${reviews}</ul>` : `<span class="bc-ft-reviews-l">${t(v3.ibK)}</span><ul class="bc-ft3-ib">${brokerTicker(lang).map((b) => `<li><a href="${esc(b.href)}" data-bl="${b.slug}">${b.logo ? `<img src="${esc(b.logo)}" alt="" width="18" height="18" loading="lazy" data-bl-f="logo">` : ''}${t(b.name)}</a></li>`).join('')}</ul>`}</div><div class="bc-ft3-risk"><h3 class="bc-ft-risk-h">${f.riskIcon ? f.riskIcon.replace(/ class="[^"]*"/, ' class="bc-ft-risk-ic"') : ''}${t(f.riskTitle)}</h3>${f.riskPs.map((p) => `<p class="bc-ft-risk-p">${p}</p>`).join('')}</div></div>
 <div class="bc-ft3-bottom"><p class="bc-ft-copy">${t(f.copyright)}</p><p>${t(v3.ib)}</p></div>
 </div></footer>`;
 }

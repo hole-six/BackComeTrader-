@@ -14,6 +14,8 @@
 //                                               rate table that turns into cards on phones
 //   compare (/{vi,en}/so-sanh-hoan-phi-cac-san) centred hero + triptych from the page's own snapshot, matrix panel, rail
 //                                               article, related-tools bento strip at the end
+import { geoComparisonUrl } from '../../config/geo-hub.mjs';
+
 export default async () => [];
 
 const esc = (s) => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -100,12 +102,16 @@ function triOrder(list, key = (x) => x.slug) {
   const rest = list.filter((x, i) => i !== f);
   return [[rest[0], false], [list[f], true], ...rest.slice(1).map((x) => [x, false])];
 }
-function plan({ name, logo, href, cta, ctaHref, kind, price, priceK, tier, rows, code, featured }, t, i) {
-  return `<li class="bkv-plan${featured ? ' is-featured' : ''}" style="--i:${i}">
+// Live broker data (assets/js/broker-live.js reads GET /api/public/brokers): data-bl="<slug>" scopes the card and data-bl-f
+// marks the values an admin can change (per = gold $/lot, tier = its account type, ib, pay); codes and signup links are
+// swapped by value. `live` is off where the price is not the gold rate (compare page: max rate).
+function plan({ name, logo, href, cta, ctaHref, kind, price, priceK, tier, rows, code, featured, slug, live }, t, i) {
+  const f = (k) => (slug ? ` data-bl-f="${k}"` : '');
+  return `<li class="bkv-plan${featured ? ' is-featured' : ''}" style="--i:${i}"${slug ? ` data-bl="${esc(slug)}"` : ''}>
     ${featured ? `<p class="bkv-plan__badge">${esc(t.featured)}</p>` : ''}
     <div class="bkv-plan__head">${logo ? `<img src="${esc(logo)}" alt="" width="56" height="56" loading="lazy" decoding="async" class="bkv-plan__logo">` : ''}<div class="bkv-plan__id"><p class="bkv-plan__name"><a href="${esc(href)}">${esc(name)}</a></p>${kind ? `<p class="bkv-plan__type">${esc(kind)}</p>` : ''}</div></div>
-    <div class="bkv-plan__price"><p class="bkv-plan__k">${esc(priceK)}</p><p class="bkv-plan__v num">${price}<span>${esc(t.perLot)}</span></p>${tier ? `<p class="bkv-plan__tier">${esc(tier)}</p>` : ''}</div>
-    <dl class="bkv-plan__rows">${rows.filter((r) => r[1]).map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
+    <div class="bkv-plan__price"><p class="bkv-plan__k">${esc(priceK)}</p><p class="bkv-plan__v num"${live ? f('per') : ''}>${price}<span>${esc(t.perLot)}</span></p>${tier ? `<p class="bkv-plan__tier"${live ? f('tier') : ''}>${esc(tier)}</p>` : ''}</div>
+    <dl class="bkv-plan__rows">${rows.filter((r) => r[1]).map(([k, v, lf]) => `<div><dt>${esc(k)}</dt><dd${lf ? f(lf) : ''}>${esc(v)}</dd></div>`).join('')}</dl>
     ${code ? copyChip(code, t) : ''}
     ${ctaHref ? `<a href="${esc(ctaHref)}" target="_blank" rel="nofollow noopener sponsored" class="v3-btn ${featured ? 'v3-btn--gold' : 'v3-btn--line'} v3-btn--block bkv-plan__cta">${esc(cta)} ${ARROW()}</a>` : ''}
     <a href="${esc(href)}" class="bkv-plan__more">${esc(t.more)} ${ARROW(14)}</a>
@@ -145,8 +151,8 @@ export function hubV3(body, { lang, rows }) {
   const cols = triOrder(rows).map(([r, featured], i) => plan({
     name: r.name, logo: r.logo, href: `/${lang}/broker/${r.slug}`, kind: r.type,
     price: `${amt(r.gold) != null ? `${r.gold.est ? '≈ ' : ''}${usd(r.gold.amount)}` : '—'}`, priceK: t.goldK, tier: r.gold && r.gold.tier,
-    rows: [[t.maxK, amt(r.max) != null ? `${usd(r.max.amount)}${t.perLot}${r.max.label ? ` · ${r.max.label}` : ''}` : ''], [t.ib, r.ib], [t.pay, [r.pay, r.payT].filter(Boolean).join(' · ')], [t.lic, (r.lic || []).join(' · ')], [t.dep, r.dep != null ? `$${r.dep}` : '']],
-    code: r.go && r.go.code, ctaHref: r.go && r.go.ext ? r.go.url : null, cta: t.cta(r.name), featured,
+    rows: [[t.maxK, amt(r.max) != null ? `${usd(r.max.amount)}${t.perLot}${r.max.label ? ` · ${r.max.label}` : ''}` : ''], [t.ib, r.ib, 'ib'], [t.pay, [r.pay, r.payT].filter(Boolean).join(' · '), 'pay'], [t.lic, (r.lic || []).join(' · ')], [t.dep, r.dep != null ? `$${r.dep}` : '']],
+    code: r.go && r.go.code, ctaHref: r.go && r.go.ext ? r.go.url : null, cta: t.cta(r.name), featured, slug: r.slug, live: true,
   }, t, i)).join('');
 
   const hero = `<section class="bkv-hero" aria-labelledby="bkv-h1">
@@ -207,7 +213,13 @@ export function hubV3(body, { lang, rows }) {
       if (key) items.push({ start: m.index + m[0].length, n: ++n, label: th.k[key] });
     }
   }
-  return kickSections(b, items);
+  b = kickSections(b, items);
+  const matrix = find(b, `<section id="${lang === 'vi' ? 'bang' : 'table'}"`);
+  const pairs = rows.flatMap((first, index) => rows.slice(index + 1).map((second) => [first, second]));
+  if (!matrix || !pairs.length) return b;
+  const title = lang === 'vi' ? 'So sánh từng cặp sàn Forex' : 'Head-to-head Forex Broker Comparisons';
+  const links = pairs.map(([first, second]) => `<li><a href="${esc(geoComparisonUrl(lang, first.slug, second.slug))}">${esc(first.name)} vs ${esc(second.name)}</a></li>`).join('');
+  return insertAt(b, matrix.end, `<section aria-labelledby="broker-pair-heading"><h2 id="broker-pair-heading" class="bk2-h2">${title}</h2><ul>${links}</ul></section>`);
 }
 
 /* ================================================================== detail */
@@ -286,8 +298,8 @@ export function compareV3(body, { lang, rows, brokers, licOf }) {
     const lic = licOf(slug);
     return plan({
       name: r.name, logo, href: `/${lang}/broker/${slug}`, kind: r.type, price: usd(r.maxnum), priceK: t.maxK, tier: '',
-      rows: [[t.freq, r.freq], [t.lic, lic.join(' · ')], [t.plat, cellText(tr, 5)]],
-      code: bi.code, ctaHref: bi.signup, cta: t.cta(r.name), featured,
+      rows: [[t.freq, r.freq, 'pay'], [t.lic, lic.join(' · ')], [t.plat, cellText(tr, 5)]],
+      code: bi.code, ctaHref: bi.signup, cta: t.cta(r.name), featured, slug, live: false,
     }, t, i);
   }).join('');
   const hero = `<section class="bkv-hero bkv-hero--cmp" aria-labelledby="bkv-h1">

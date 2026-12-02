@@ -1,5 +1,5 @@
 /* Configuration: exchange catalogue (ADM-24) and settings (ADM-65). OWNER: admin-ui. */
-import { $, $$, esc, L, adminHref, dateTime, date } from '../core.js';
+import { $, $$, esc, L, lang, adminHref, dateTime, date } from '../core.js';
 import { api, listOf, errText } from '../api.js';
 import { cryptoOn, supportedNames } from '../venues.js';
 
@@ -20,7 +20,7 @@ export async function exchanges(ctx) {
         { key: 'status', label: 'Status', sort: true, render: (e) => `<button type="button" data-act="toggle" title="${L('Bấm để đổi trạng thái', 'Click to toggle')}">${badge(e.status)}</button>` },
         { key: 'auto_cashback_rate', label: 'Auto Cashback', cls: 'c-num', render: (e) => (e.auto_cashback_rate == null ? '—' : e.auto_cashback_rate + '%') }, { key: 'auto_profit_rate', label: 'Auto Profit', cls: 'c-num', render: (e) => (e.auto_profit_rate == null ? '—' : e.auto_profit_rate + '%') },
         { key: 'manual_cashback_rate', label: 'Manual Cashback', cls: 'c-num', render: (e) => (e.manual_cashback_rate == null ? '—' : e.manual_cashback_rate + '%') }, { key: 'manual_profit_rate', label: 'Manual Profit', cls: 'c-num', render: (e) => (e.manual_profit_rate == null ? '—' : e.manual_profit_rate + '%') },
-        { key: 'actions', label: 'Actions', cls: 'c-act', nohide: true, render: (e) => `<div class="ad-acts"><a class="ad-act" href="${adminHref('/admin/exchanges/edit/' + e.id)}" data-nav title="Edit">${icon('pencil')}</a><button type="button" class="ad-act err" data-act="del" title="Delete">${icon('trash')}</button></div>` },
+        { key: 'actions', label: 'Actions', cls: 'c-act', nohide: true, render: (e) => `<div class="ad-acts"><a class="ad-act gold" href="${adminHref('/admin/exchanges/display/' + e.id)}" data-nav data-display-link title="${L('Hiển thị trên website ($/lot, mã đối tác, link)', 'Shown on the website ($/lot, partner code, links)')}" aria-label="${L('Hiển thị trên website', 'Shown on the website')}">${icon('eye')}</a><a class="ad-act" href="${adminHref('/admin/exchanges/edit/' + e.id)}" data-nav title="Edit">${icon('pencil')}</a><button type="button" class="ad-act err" data-act="del" title="Delete">${icon('trash')}</button></div>` },
       ],
       onAction: {
         toggle: async (e, b, t) => { const to = e.status === 'active' ? 'inactive' : 'active'; if (!(await confirm({ title: L(`Đổi ${e.name} sang ${to}?`, `Set ${e.name} to ${to}?`), desc: to === 'inactive' ? L('Khách sẽ không kết nối mới được với sàn này.', 'Customers will not be able to link this exchange.') : '', tone: to === 'inactive' ? 'danger' : 'ok', confirmLabel: L('Đổi trạng thái', 'Change status'), run: () => api.patch(`/api/admin/exchanges/${e.id}/status`, { status: to }) }))) return; toast(L('Đã đổi trạng thái', 'Status changed')); t.reload(); },
@@ -35,7 +35,11 @@ export async function exchanges(ctx) {
 export async function exchangeForm(ctx) {
   const id = ctx.params.id; const br = await api.get('/api/admin/brokers'); const brokers = br.ok ? listOf(br).rows : [];
   const pct = (name, label) => ({ name, label, type: 'number', min: 0, max: 100, hint: '%' });
+  const dispHref = id ? adminHref('/admin/exchanges/display/' + id) : '';
   await formPage(ctx, { title: id ? 'Edit Exchange' : 'Add Exchange', crumb: { href: adminHref('/admin/exchanges'), label: 'Exchanges' }, submitLabel: id ? 'Save Changes' : 'Add Exchange',
+    // the website display (homepage Rebate Terminal: $/lot, account types, partner code, signup link) has its own editor
+    desc: id ? `${L('Số $/lot, loại tài khoản, mã đối tác và link đăng ký mà khách thấy trên website được sửa ở', 'The $/lot, account types, partner code and signup link customers see on the website are edited in')} <a class="ad-link" href="${dispHref}" data-nav>${L('Hiển thị trên website', 'Shown on the website')}</a>.` : '',
+    actions: id ? `<a class="ad-btn is-sm" href="${dispHref}" data-nav data-display-link>${icon('eye')}${L('Hiển thị trên website', 'Shown on the website')}</a>` : '',
     // Rebate rules (server/lib/rebates.mjs) are edited as rr_* fields and sent back as one rebate_rules object, so an
     // exchange created here credits wallets on affiliate import (without them backcom_pct would be 0 = nothing credited).
     load: id ? async () => { const r = await api.get(`/api/admin/exchanges/${id}`); if (r.ok && r.data) { const R = r.data.rules || {}; r.data = { ...r.data, payout_mode: R.mode || r.data.payout_mode || (r.data.broker_type === 'forex' ? 'import' : 'approve'), rr_backcom_pct: R.backcom_pct, rr_exchange_pct: R.exchange_pct, rr_commission_pct: R.commission_pct, rr_ib_share_pct: R.ib_share_pct, rr_per_lot_usd: R.per_lot_usd }; } return r; }
@@ -57,6 +61,205 @@ export async function exchangeForm(ctx) {
       return { ...o, rebate_rules: rules };
     },
     save: (v) => (id ? api.put(`/api/admin/exchanges/${id}`, v) : api.post('/api/admin/exchanges', v)), onSaved: () => ctx.nav('/admin/exchanges') });
+}
+
+// ================================================================================================ /admin/exchanges/display/:id
+// Owner: "Admin must be able to edit these numbers and what is displayed." Edits what the homepage Rebate Terminal, the
+// broker pages and the app read from GET /api/public/brokers, through GET/PUT /api/admin/exchanges/:id/display
+// (server/lib/broker-display.mjs). The live preview copies the homepage terminal card (src/pages/home/home-v3.mjs
+// terminal(): 50 lots, month = round(50 × $/lot), year = 12 × month).
+const CADENCES = () => [['daily', L('Hàng ngày', 'Daily')], ['weekly', L('Hàng tuần', 'Weekly')], ['monthly', L('Hàng tháng', 'Monthly')]];
+const MAX_TYPES = 12;
+const PV_LOTS = 50;
+const CODE_RE = /^[A-Za-z0-9_.-]{2,64}$/;
+const linkOk = (v) => !v || /^https?:\/\/[^\s"'<>]+$/i.test(v) || /^\/(?!\/)[^\s"'<>]*$/.test(v);
+const LINK_MSG = () => L('Link phải bắt đầu bằng https:// hoặc là đường dẫn trong site bắt đầu bằng /', 'Use an https:// link or a site path starting with /');
+const CODE_MSG = () => L('2–64 ký tự: chữ, số, _ . -', '2–64 characters: letters, digits, _ . -');
+const numOf = (v) => { const n = typeof v === 'number' ? v : Number(String(v ?? '').trim().replace(',', '.')); return String(v ?? '').trim() === '' || !Number.isFinite(n) ? null : n; };
+const intFmt = (n) => Math.round(n).toLocaleString(lang === 'vi' ? 'vi-VN' : 'en-US', { maximumFractionDigits: 0 });
+const perFmt = (n) => '$' + (n === null ? '0' : String(Math.round(n * 10000) / 10000));
+const BROKER_LOGOS = ['exness', 'xm', 'vantage', 'hfm', 'icmarkets', 'tickmill', 'tmgm', 'vtmarkets', 'ecmarkets', 'ultima'];
+const logoOf = (logo, slug) => logo || (BROKER_LOGOS.includes(slug) ? `/assets/img/brand/brokers/${slug}.webp` : '');
+/** server 422 codes -> readable messages, keyed like the form ('account_types.N.field' stays as is: rows use it as data-field) */
+function displayErrors(errors) {
+  const out = {};
+  for (const [k, v] of Object.entries(errors || {})) {
+    const code = Array.isArray(v) ? v[0] : v;
+    const f = k.split('.').pop();
+    out[k] = code === 'too_many' ? L(`Tối đa ${MAX_TYPES} loại tài khoản`, `At most ${MAX_TYPES} account types`)
+      : code === 'venue_hidden' ? L('Sàn này nằm ngoài danh sách được hỗ trợ nên không bật hiển thị được', 'This venue is outside the supported list and cannot be shown')
+      : ['signup_url', 'ib_url', 'logo'].includes(k) ? LINK_MSG()
+      : ['partner_code', 'ib_code'].includes(k) ? CODE_MSG()
+      : f === 'per_lot_usd' ? L('Số từ 0 đến 1000', 'A number from 0 to 1000')
+      : f === 'name' && k.startsWith('account_types') ? L('Bắt buộc, tối đa 80 ký tự', 'Required, at most 80 characters')
+      : code === 'required' ? L('Bắt buộc', 'Required') : L('Không hợp lệ', 'Invalid') + (typeof code === 'string' && !['invalid'].includes(code) ? ` (${code})` : '');
+  }
+  return out;
+}
+
+export async function exchangeDisplay(ctx) {
+  const { el, params } = ctx; const id = params.id;
+  const crumb = { href: adminHref('/admin/exchanges'), label: 'Exchanges' };
+  const TITLE = L('Hiển thị trên website', 'Shown on the website');
+  el.innerHTML = `${pageHeader({ title: TITLE, crumb })}<div class="ad-card pad">${loading(8)}</div>`;
+  const r = await api.get(`/api/admin/exchanges/${encodeURIComponent(id)}/display`);
+  if (!ctx.alive()) return;
+  if (!r.ok || !r.data) { el.innerHTML = pageHeader({ title: TITLE, crumb }) + `<div class="ad-card">${errorBox(errText(r, L), false)}</div>`; return; }
+  let data = r.data; let dirty = false; let pvIdx = -1; let saving = false;
+
+  const F = [
+    { name: 'name', label: L('Tên sàn hiển thị', 'Display name'), required: true, maxLen: 100 },
+    { name: 'sort', label: L('Thứ tự hiển thị', 'Sort order'), type: 'number', int: true, min: 0, max: 100000, hint: L('Số nhỏ đứng trước', 'Lower numbers come first') },
+    { name: 'logo', label: 'Logo URL', span: 2, maxLen: 500, placeholder: '/assets/img/brand/brokers/exness.webp', hint: L('Link https:// hoặc đường dẫn trong site. Để trống = logo mặc định của sàn.', 'An https:// link or a site path. Empty = the broker’s default logo.'), validate: (v) => (linkOk(v) ? null : LINK_MSG()) },
+    { name: 'active', label: L('Hiện sàn này trên website', 'Show this broker on the website'), type: 'switch', hint: L('Tắt = ẩn khỏi trang chủ, trang sàn và App', 'Off = hidden from the homepage, broker pages and the app') },
+    { name: 'highlight', label: L('Nổi bật', 'Highlight'), type: 'switch', hint: L('Gắn nhãn “Nổi bật” trên thẻ sàn', 'Adds a “Featured” label on the broker card') },
+    { name: 'ib_share_pct', label: L('% hoa hồng IB trả khách', '% of IB commission paid to customers'), type: 'number', min: 0, max: 100, placeholder: '100', hint: L('0–100. Hiện là “100% hoa hồng IB”.', '0–100. Shown as “100% of IB commission”.') },
+    { name: 'payout_cadence', label: L('Chu kỳ trả hoàn', 'Payout cadence'), type: 'select', options: [['', '—'], ...CADENCES()] },
+    { name: 'payout_time', label: L('Giờ trả (Tiếng Việt)', 'Payout time (Vietnamese)'), maxLen: 80, placeholder: 'Buổi trưa (UTC+7)' },
+    { name: 'payout_time_en', label: L('Giờ trả (Tiếng Anh)', 'Payout time (English)'), maxLen: 80, placeholder: 'Around noon (UTC+7)' },
+    { name: 'partner_code', label: L('Mã đối tác (khách nhập khi mở tài khoản)', 'Partner code (customers enter it when signing up)'), maxLen: 64, placeholder: 'bc1000', pattern: [CODE_RE, CODE_MSG()] },
+    { name: 'signup_url', label: L('Link đăng ký (nút vàng)', 'Signup link (gold button)'), maxLen: 500, placeholder: 'https://…', validate: (v) => (linkOk(v) ? null : LINK_MSG()) },
+    { name: 'ib_code', label: L('Mã tuyển IB', 'IB recruitment code'), maxLen: 64, pattern: [CODE_RE, CODE_MSG()] },
+    { name: 'ib_url', label: L('Link tuyển IB', 'IB recruitment link'), maxLen: 500, placeholder: 'https://…', validate: (v) => (linkOk(v) ? null : LINK_MSG()) },
+  ];
+  const pick = (...ks) => F.filter((f) => ks.includes(f.name));
+  const valuesOf = (d) => ({ ...d, sort: d.sort ?? '', ib_share_pct: d.ib_share_pct ?? '', payout_cadence: d.payout_cadence || '' });
+
+  const cell = (i, k, label, v, o = {}) => { const fid = `at-${i}-${k}`; return `<div class="ad-field ad-atype-${k}" data-field="account_types.${i}.${k}"><label class="ad-label" for="${fid}">${esc(label)}${o.req ? '<span class="req">*</span>' : ''}</label>${o.num ? `<div class="ad-inwrap"><span class="ad-atype-pre">$</span><input id="${fid}" class="ad-input ad-num" data-k="${k}" type="number" min="0" max="1000" step="any" inputmode="decimal" value="${esc(v ?? '')}" placeholder="0"></div>` : `<input id="${fid}" class="ad-input" data-k="${k}" value="${esc(v ?? '')}"${o.max ? ` maxlength="${o.max}"` : ''}${o.ph ? ` placeholder="${esc(o.ph)}"` : ''}>`}<p class="ad-err"></p></div>`; };
+  const rowHtml = (t, i, n) => `<div class="ad-atype${t.default ? ' is-def' : ''}" data-row="${i}"><input type="hidden" data-k="key" value="${esc(t.key || '')}">
+    <div class="ad-atype-h"><span class="ad-atype-no">${i + 1}</span><label class="ad-atype-def"><input type="radio" name="at_default" value="${i}"${t.default ? ' checked' : ''}><span>${L('Mức chính', 'Headline')}</span><em>${L('hiện trên badge $/lot', 'shown on the $/lot badge')}</em></label>
+      <div class="ad-acts"><button type="button" class="ad-act" data-mv="-1"${i === 0 ? ' disabled' : ''} title="${L('Lên', 'Move up')}" aria-label="${L('Lên', 'Move up')}">${icon('arrowUp')}</button><button type="button" class="ad-act" data-mv="1"${i === n - 1 ? ' disabled' : ''} title="${L('Xuống', 'Move down')}" aria-label="${L('Xuống', 'Move down')}">${icon('arrowDown')}</button><button type="button" class="ad-act err" data-rm${n <= 1 ? ' disabled' : ''} title="${L('Xoá loại này', 'Remove this type')}" aria-label="${L('Xoá loại này', 'Remove this type')}">${icon('trash')}</button></div></div>
+    <div class="ad-atype-g">${cell(i, 'name', L('Tên loại (VI)', 'Name (VI)'), t.name, { req: true, max: 80, ph: 'Standard' })}${cell(i, 'name_en', L('Tên loại (EN)', 'Name (EN)'), t.name_en, { max: 80, ph: L('Trống = giống VI', 'Empty = same as VI') })}${cell(i, 'per_lot_usd', '$/lot', t.per_lot_usd, { num: true, req: true })}${cell(i, 'note', L('Ghi chú (VI)', 'Note (VI)'), t.note, { max: 160 })}${cell(i, 'note_en', L('Ghi chú (EN)', 'Note (EN)'), t.note_en, { max: 160 })}</div></div>`;
+  const typesHtml = (types) => `${types.length ? types.map((t, i) => rowHtml(t, i, types.length)).join('') : `<p class="ad-xs ad-muted">${L('Chưa có loại tài khoản nào.', 'No account types yet.')}</p>`}`;
+  const sec = (title, sub, body, attrs = '') => `<section class="ad-fsec" ${attrs}><h3>${esc(title)}${sub ? `<span class="ad-bdisp-sub">${esc(sub)}</span>` : ''}</h3>${body}</section>`;
+
+  const paint = () => {
+    const v = valuesOf(data); const types = (data.account_types || []).map((t) => ({ ...t }));
+    if (!types.length) types.push({ name: '', name_en: '', per_lot_usd: '', note: '', note_en: '', default: true });
+    pvIdx = -1;
+    el.innerHTML = `${pageHeader({ title: `${data.name} · ${TITLE}`, crumb,
+      badge: ` <span class="ad-badge ${data.active ? 't-success' : 't-muted'}">${data.active ? L('Đang hiện', 'Live') : L('Đang ẩn', 'Hidden')}</span> <span class="ad-badge t-warn nodot" data-dirty ${dirty ? '' : 'hidden'}>${L('Chưa lưu', 'Unsaved')}</span>`,
+      desc: L('Những gì khách thấy ở khung “Bạn Được Hoàn Bao Nhiêu?” trên trang chủ, trang sàn và App. Lưu là website đổi ngay; mỗi lần lưu được ghi vào nhật ký admin.', 'What customers see in the homepage “How much do you get back?” terminal, the broker pages and the app. Saving updates the website right away; every save is written to the admin audit log.'),
+      actions: `<button type="button" class="ad-btn-2 is-sm ad-bdisp-jump" data-jump>${icon('eye')}${L('Xem trước', 'Preview')}</button><a class="ad-btn-2 is-sm" href="${adminHref('/admin/exchanges/edit/' + data.id)}" data-nav>${icon('cog')}${L('Cấu hình sàn', 'Exchange settings')}</a><button type="button" class="ad-btn is-sm" data-save>${icon('check')}${L('Lưu hiển thị', 'Save display')}</button>` })}
+    <div class="ad-bdisp" id="display">
+      <form class="ad-form ad-bdisp-form" novalidate data-df>
+        ${sec(L('Thông tin chung', 'General'), '', `<div class="ad-fgrid">${fieldsHtml(pick('name', 'sort', 'logo', 'active', 'highlight'), v)}</div>`)}
+        ${sec(L('Hoàn phí & chi trả', 'Rebate & payout'), L('Dòng “100% hoa hồng IB · Hàng ngày”', 'The “100% of IB commission · Daily” line'), `<div class="ad-fgrid">${fieldsHtml(pick('ib_share_pct', 'payout_cadence', 'payout_time', 'payout_time_en'), v)}</div>`)}
+        ${sec(L('Mã đối tác & link', 'Partner code & links'), L('Chip mã đối tác và nút vàng', 'Partner-code chip and gold button'), `<div class="ad-fgrid">${fieldsHtml(pick('partner_code', 'signup_url', 'ib_code', 'ib_url'), v)}</div>`)}
+        ${sec(L('Loại tài khoản & $/lot', 'Account types & $/lot'), L(`Tối đa ${MAX_TYPES} loại · “Mức chính” là số trên badge`, `Up to ${MAX_TYPES} types · “Headline” is the badge number`), `<div class="ad-fbody"><div class="ad-field" data-field="account_types"><div class="ad-atypes" data-types>${typesHtml(types)}</div><p class="ad-err"></p></div><button type="button" class="ad-btn-2 is-sm ad-atype-add" data-add${types.length >= MAX_TYPES ? ' disabled' : ''}>${icon('plus')}${L('Thêm loại tài khoản', 'Add account type')}</button></div>`)}
+        <div class="ad-factions"><span class="ad-xs ad-muted ad-bdisp-upd">${data.updated_at ? L(`Cập nhật ${dateTime(data.updated_at)}`, `Updated ${dateTime(data.updated_at)}`) : ''}</span><button type="button" class="ad-btn-2" data-undo>${L('Huỷ thay đổi', 'Discard changes')}</button><button type="button" class="ad-btn" data-save>${icon('check')}${L('Lưu hiển thị', 'Save display')}</button></div>
+      </form>
+      <aside class="ad-bprev-col" aria-label="${L('Xem trước', 'Preview')}"><div class="ad-bprev-stick" data-pv></div></aside>
+    </div>`;
+    const form = $('[data-df]', el); wireFields(form);
+    // logo: thumbnail next to the URL input
+    const li = $('[name="logo"]', form); const box = document.createElement('div'); box.className = 'ad-bdisp-logo'; li.parentNode.insertBefore(box, li); box.insertAdjacentHTML('afterbegin', '<span class="ad-bdisp-thumb" data-thumb></span>'); box.appendChild(li);
+    form.addEventListener('input', changed); form.addEventListener('change', changed);
+    $('[data-pv]', el).addEventListener('error', (e) => { if (e.target.tagName === 'IMG') e.target.closest('[data-logo]')?.classList.add('is-ph'); }, true);
+    $('[data-thumb]', el).addEventListener('error', (e) => { if (e.target.tagName === 'IMG') e.target.parentNode.classList.add('is-ph'); }, true);
+    preview();
+  };
+  const form = () => $('[data-df]', el);
+  const readTypes = () => $$('[data-row]', form()).map((row) => { const g = (k) => { const x = $(`[data-k="${k}"]`, row); return x ? x.value.trim() : ''; }; return { key: g('key'), name: g('name'), name_en: g('name_en'), per_lot_usd: g('per_lot_usd'), note: g('note'), note_en: g('note_en'), default: !!$('[name="at_default"]', row).checked }; });
+  const snap = () => { const f = form(); const g = (n) => { const x = $(`[name="${n}"]`, f); return !x ? '' : x.type === 'checkbox' ? x.checked : x.value.trim(); }; return { name: g('name'), logo: g('logo'), active: g('active'), highlight: g('highlight'), ib_share_pct: numOf(g('ib_share_pct')), payout_cadence: g('payout_cadence'), payout_time: g('payout_time'), payout_time_en: g('payout_time_en'), partner_code: g('partner_code'), signup_url: g('signup_url'), ib_code: g('ib_code'), ib_url: g('ib_url'), types: readTypes() }; };
+  const markDirty = () => { if (!dirty) { dirty = true; const d = $('[data-dirty]', el); if (d) d.hidden = false; } };
+  function changed(e) {
+    if (e && e.target && e.target.closest('[data-pv]')) return;
+    if (e && e.target && e.target.name === 'at_default') { $$('[data-row]', form()).forEach((r) => r.classList.toggle('is-def', $('[name="at_default"]', r).checked)); pvIdx = -1; }
+    markDirty(); preview();
+  }
+  // structural changes to the repeater: re-render the rows from the current inputs
+  const repaintTypes = (types) => {
+    if (!types.some((t) => t.default) && types.length) types[0].default = true;
+    $('[data-types]', el).innerHTML = typesHtml(types);
+    const add = $('[data-add]', el); if (add) add.disabled = types.length >= MAX_TYPES;
+    pvIdx = -1; markDirty(); preview();
+  };
+
+  const preview = () => {
+    const s = snap(); const slug = data.slug || '';
+    const types = s.types.map((t) => ({ ...t, per: numOf(t.per_lot_usd), label: (lang === 'en' && t.name_en) || t.name || L('(chưa đặt tên)', '(unnamed)') }));
+    const defI = Math.max(0, types.findIndex((t) => t.default));
+    const cur = types[pvIdx >= 0 && pvIdx < types.length ? pvIdx : defI] || null; const curI = cur ? types.indexOf(cur) : -1;
+    const per = cur ? cur.per : null; const month = Math.round(PV_LOTS * (per || 0)); const name = s.name || data.name || '—';
+    const cad = (CADENCES().find(([k]) => k === s.payout_cadence) || [])[1];
+    const meta = [s.ib_share_pct !== null ? `${String(s.ib_share_pct)}% ${L('hoa hồng IB', 'of IB commission')}` : '', cad || ''].filter(Boolean).join(' · ');
+    const note = cur ? (lang === 'en' && cur.note_en) || cur.note : '';
+    const logo = logoOf(s.logo, slug); const thumb = $('[data-thumb]', el);
+    if (thumb) { thumb.classList.remove('is-ph'); thumb.innerHTML = logo ? `<img src="${esc(logo)}" alt="" width="32" height="32">` : ''; thumb.dataset.ini = name.slice(0, 2).toUpperCase(); if (!logo) thumb.classList.add('is-ph'); }
+    const href = s.signup_url || '#';
+    const time = (lang === 'en' && s.payout_time_en) || s.payout_time;
+    const kv = [[L('Giờ trả', 'Payout time'), time], [L('Mã tuyển IB', 'IB code'), s.ib_code], [L('Link tuyển IB', 'IB link'), s.ib_url], [L('Link đăng ký', 'Signup link'), s.signup_url]].filter(([, x]) => x);
+    $('[data-pv]', el).innerHTML = `<div class="ad-bprev-bar"><span class="ad-bprev-live" aria-hidden="true"></span><span class="ad-bprev-bar-t">${L('Xem trước trực tiếp', 'Live preview')}</span><span class="ad-bprev-bar-s">${L('Trang chủ · Bạn Được Hoàn Bao Nhiêu?', 'Homepage · How much do you get back?')}</span></div>
+      ${s.active ? '' : `<div class="ad-note warn ad-bprev-offnote">${icon('eye')}<p><b>${L('Đang ẩn', 'Hidden')}</b> — ${L('khách không thấy sàn này trên website cho đến khi bật lại “Hiện sàn này trên website”.', 'customers do not see this broker until “Show this broker on the website” is on again.')}</p></div>`}
+      <article class="ad-bprev${s.active ? '' : ' is-off'}${s.highlight ? ' is-hl' : ''}" data-preview>
+        ${s.highlight ? `<span class="ad-bprev-flag">${icon('star')}${L('Nổi bật', 'Featured')}</span>` : ''}${s.active ? '' : `<span class="ad-bprev-off">${L('Đang ẩn', 'Hidden')}</span>`}
+        <header class="ad-bprev-head"><span class="ad-bprev-logo${logo ? '' : ' is-ph'}" data-logo data-ini="${esc(name.slice(0, 2).toUpperCase())}">${logo ? `<img src="${esc(logo)}" alt="" width="44" height="44">` : ''}</span><span class="ad-bprev-name">${esc(name)}</span><span class="ad-bprev-rate" data-pv-rate>${esc(perFmt(per))}/lot</span></header>
+        ${meta ? `<p class="ad-bprev-meta" data-pv-meta>${esc(meta)}</p>` : ''}
+        <label class="ad-bprev-acct"><span class="ad-bprev-k">${L('Loại tài khoản', 'Account type')}</span><span class="ad-bprev-sel"><select data-pv-acct aria-label="${L('Loại tài khoản', 'Account type')} ${esc(name)}">${types.map((t, i) => `<option value="${i}"${i === curI ? ' selected' : ''}>${esc(t.label)} · ${esc(perFmt(t.per))}</option>`).join('')}</select>${icon('chevronDown')}</span></label>
+        <div class="ad-bprev-res"><div><p class="ad-bprev-k">${L('Hoàn mỗi tháng', 'Rebate / month')}</p><p class="ad-bprev-month" data-pv-month>$${intFmt(month)}</p></div><div class="r"><p class="ad-bprev-k">${L('Mỗi năm', 'Per year')}</p><p class="ad-bprev-year" data-pv-year>$${intFmt(12 * month)}</p></div></div>
+        <p class="ad-bprev-est">${esc(L(`Ước tính ${PV_LOTS} lot/tháng theo mức hoàn ${perFmt(per)}/lot.`, `Estimate for ${PV_LOTS} lots/month at ${perFmt(per)}/lot.`))}${note ? ` <span class="ad-bprev-note">${esc(note)}</span>` : ''}</p>
+        ${s.partner_code ? `<button type="button" class="ad-bprev-code" data-copy="${esc(s.partner_code)}" title="${L('Sao chép', 'Copy')}"><span class="lbl">${L('Mã đối tác', 'Partner code')}</span><span class="val">${esc(s.partner_code)}</span>${icon('copy')}</button>` : ''}
+        <a class="ad-bprev-cta${s.signup_url ? '' : ' is-empty'}" href="${esc(href)}" target="_blank" rel="nofollow noopener" data-pv-cta><span>${esc(L(`Nhận ~$${intFmt(month)}/tháng với ${name}`, `Get ~$${intFmt(month)}/month with ${name}`))}</span>${icon('chevronRight')}</a>
+        ${s.signup_url ? '' : `<p class="ad-bprev-warn">${L('Chưa có link đăng ký — nút vàng sẽ không dẫn đi đâu.', 'No signup link yet — the gold button goes nowhere.')}</p>`}
+      </article>
+      ${kv.length ? `<dl class="ad-bprev-kv">${kv.map(([k, x]) => `<div><dt>${esc(k)}</dt><dd class="ad-trunc" title="${esc(x)}">${esc(x)}</dd></div>`).join('')}</dl>` : ''}
+      <p class="ad-bprev-foot">${L(`Số trong thẻ là ước tính cho ${PV_LOTS} lot/tháng, cùng công thức với trang chủ (lot × $/lot của loại đang chọn). Đổi loại tài khoản ở đây chỉ để xem thử, không đổi “Mức chính”.`, `The card shows an estimate for ${PV_LOTS} lots/month, the same formula as the homepage (lots × $/lot of the chosen type). Changing the account type here is preview-only and does not change the headline.`)}</p>`;
+  };
+
+  const validateTypes = (types) => {
+    const e = {};
+    if (types.length > MAX_TYPES) e.account_types = L(`Tối đa ${MAX_TYPES} loại tài khoản`, `At most ${MAX_TYPES} account types`);
+    types.forEach((t, i) => {
+      if (!t.name || t.name.length > 80) e[`account_types.${i}.name`] = L('Bắt buộc, tối đa 80 ký tự', 'Required, at most 80 characters');
+      if (t.name_en.length > 80) e[`account_types.${i}.name_en`] = L('Tối đa 80 ký tự', 'At most 80 characters');
+      const n = numOf(t.per_lot_usd); if (n === null || n < 0 || n > 1000) e[`account_types.${i}.per_lot_usd`] = L('Số từ 0 đến 1000', 'A number from 0 to 1000');
+      if (t.note.length > 160) e[`account_types.${i}.note`] = L('Tối đa 160 ký tự', 'At most 160 characters');
+      if (t.note_en.length > 160) e[`account_types.${i}.note_en`] = L('Tối đa 160 ký tự', 'At most 160 characters');
+    });
+    return e;
+  };
+  const setSaving = (on) => { saving = on; $$('[data-save]', el).forEach((b) => { b.disabled = on; if (on) { b.dataset.html = b.innerHTML; b.innerHTML = `<span class="ad-spin sm"></span> ${L('Đang lưu…', 'Saving...')}`; } else if (b.dataset.html) b.innerHTML = b.dataset.html; }); };
+  const save = async () => {
+    if (saving) return;
+    const f = form(); const { values, errors } = readFields(f, F); const types = readTypes();
+    const all = { ...errors, ...validateTypes(types) };
+    showErrors(f, all);
+    if (Object.keys(all).length) { toast(L('Kiểm tra lại các ô báo đỏ', 'Check the fields marked in red'), 'err'); return; }
+    const opt = (x) => (x === '' || x === undefined ? null : x);
+    const body = { name: values.name, logo: opt(values.logo), active: values.active, highlight: values.highlight, sort: values.sort, ib_share_pct: values.ib_share_pct, payout_cadence: opt(values.payout_cadence), payout_time: opt(values.payout_time), payout_time_en: opt(values.payout_time_en), partner_code: opt(values.partner_code), signup_url: opt(values.signup_url), ib_code: opt(values.ib_code), ib_url: opt(values.ib_url),
+      account_types: types.map((t) => ({ ...(t.key ? { key: t.key } : {}), name: t.name, name_en: t.name_en || null, per_lot_usd: numOf(t.per_lot_usd), note: t.note, note_en: t.note_en, default: t.default })) };
+    if (body.sort === null) delete body.sort;
+    setSaving(true);
+    const res = await api.put(`/api/admin/exchanges/${encodeURIComponent(data.id ?? id)}/display`, body);
+    if (!ctx.alive()) return;
+    setSaving(false);
+    if (!res.ok) {
+      if (res.errors) showErrors(f, displayErrors(res.errors));
+      return toast(res.message === 'venue_hidden' ? displayErrors({ x: 'venue_hidden' }).x : res.status === 422 ? L('Có ô chưa hợp lệ — xem các ô báo đỏ', 'Some fields are invalid — see the fields marked in red') : errText(res, L), 'err');
+    }
+    data = res.data || data; dirty = false; paint();
+    toast(res.message === 'unchanged' ? L('Không có gì thay đổi', 'Nothing changed') : L('Đã lưu — website hiển thị số mới ngay', 'Saved — the website shows the new values right away'));
+  };
+
+  // #ad-page is shared by every screen: the handlers are removed when the router leaves this screen
+  const onClick = async (e) => {
+    if (!ctx.alive()) return;
+    if (e.target.closest('[data-save]')) { save(); return; }
+    if (e.target.closest('[data-jump]')) { $('[data-pv]', el)?.scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
+    if (e.target.closest('[data-undo]')) { if (dirty && !(await confirm({ title: L('Huỷ thay đổi?', 'Discard changes?'), desc: L('Các ô đã sửa sẽ trở về giá trị đang lưu.', 'Edited fields go back to the saved values.'), tone: 'danger', confirmLabel: L('Huỷ thay đổi', 'Discard') }))) return; dirty = false; paint(); return; }
+    if (e.target.closest('[data-add]')) { const t = readTypes(); if (t.length >= MAX_TYPES) return; t.push({ key: '', name: '', name_en: '', per_lot_usd: '', note: '', note_en: '', default: !t.length }); repaintTypes(t); const rows = $$('[data-row]', el); const last = rows[rows.length - 1]; if (last) $('[data-k="name"]', last).focus(); return; }
+    const row = e.target.closest('[data-row]'); if (!row) return; const i = +row.dataset.row;
+    const mv = e.target.closest('[data-mv]'); if (mv && !mv.disabled) { const t = readTypes(); const j = i + +mv.dataset.mv; if (j < 0 || j >= t.length) return; [t[i], t[j]] = [t[j], t[i]]; repaintTypes(t); const b = $(`[data-row="${j}"] [data-mv="${mv.dataset.mv}"]`, el); (b && !b.disabled ? b : $(`[data-row="${j}"] [data-k="name"]`, el)).focus(); return; }
+    if (e.target.closest('[data-rm]')) { const t = readTypes(); if (t.length <= 1) return; const gone = t.splice(i, 1)[0]; if (gone.default && t.length) t[0].default = true; repaintTypes(t); }
+  };
+  // preview-only account-type select: updates the badge and the numbers, never the saved headline
+  const onChange = (e) => { const s = e.target.closest('[data-pv-acct]'); if (!s || !ctx.alive()) return; pvIdx = +s.value; preview(); const n = $('[data-pv-acct]', el); if (n) n.focus(); };
+  el.addEventListener('click', onClick); el.addEventListener('change', onChange);
+  ctx.onCleanup(() => { el.removeEventListener('click', onClick); el.removeEventListener('change', onChange); });
+  const bu = (e) => { if (dirty) { e.preventDefault(); e.returnValue = ''; } }; window.addEventListener('beforeunload', bu); ctx.onCleanup(() => window.removeEventListener('beforeunload', bu));
+  paint();
+  if (location.hash === '#display') $('#display', el)?.scrollIntoView({ block: 'start' });
 }
 
 // ================================================================================================ /admin/settings

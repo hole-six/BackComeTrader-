@@ -29,7 +29,7 @@ import { Codes } from './lib/codes.mjs';
 import { Storage } from './lib/storage.mjs';
 import { Notifier } from './lib/notify.mjs';
 import { Telegram, Turnstile } from './lib/telegram.mjs';
-import { seedExchanges, hideUnsupported } from './lib/seed.mjs';
+import { seedExchanges, hideUnsupported, seedDisplay } from './lib/seed.mjs';
 import { createVenues } from './lib/supported.mjs';
 import { Money } from './services/money.mjs';
 import { Affiliate } from './services/affiliate.mjs';
@@ -97,6 +97,7 @@ export function createApp({ config, mailTransport = null, now = Date.now, fetchI
   app.rewards = new Rewards(app);
   seedExchanges(db, { now, venues: app.venues });
   hideUnsupported(db, { now, venues: app.venues });
+  seedDisplay(db, { now }); // broker display fields (migration 0004) for rows that have none yet
 
   const routes = new Map(); // exact path -> {METHOD: handler}
   const patterns = []; // [{path, re, keys, methods}] for paths with :params (and a trailing *rest)

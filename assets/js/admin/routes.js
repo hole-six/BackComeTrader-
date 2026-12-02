@@ -188,6 +188,7 @@ export const ROUTES = [
   { path: '/admin/exchanges', screen: 'exchanges', mod: 'config', title: 'Exchanges' },
   { path: '/admin/exchanges/add', screen: 'exchangeForm', mod: 'config', title: 'Add Exchange' },
   { path: '/admin/exchanges/edit/:id', screen: 'exchangeForm', mod: 'config', title: 'Edit Exchange' },
+  { path: '/admin/exchanges/display/:id', screen: 'exchangeDisplay', mod: 'config', title: 'Hiển Thị Trên Website', added: true },
   { path: '/admin/settings', screen: 'settings', mod: 'config', title: 'Cài Đặt' },
   { path: '/admin/integrations', screen: 'integrations', mod: 'extra', title: 'Tích Hợp & Khoá', added: true },
   { path: '/admin/integrations/keys', screen: 'keysDoc', mod: 'extra', title: 'Hướng Dẫn Lấy Khoá', added: true },
@@ -253,6 +254,6 @@ export const EN = {
   'Kiểm Toán Yêu Cầu Rút': 'Withdrawal Audit', 'Duyệt Ví On-Chain': 'On-Chain Wallet Reviews', 'Duyệt Hoàn Phí Crypto': 'Crypto Rebate Approval',
   'Trình Soạn Email': 'Email Editor', 'Xem Trước Email': 'Email Preview', 'Danh Mục Academy': 'Academy Categories',
   'Tạo Khoá Học': 'Create Course', 'Sửa Khoá Học': 'Edit Course', 'Hồ Sơ Sàn': 'Exchange Profile', 'Bonus Mới': 'New Bonus',
-  'Sửa Bonus': 'Edit Bonus', 'Bài Viết Mới': 'New Post', 'Sửa Bài Viết': 'Edit Post', 'Hướng Dẫn Lấy Khoá': 'Key Setup Guide',
+  'Sửa Bonus': 'Edit Bonus', 'Hiển Thị Trên Website': 'Shown on the Website', 'Bài Viết Mới': 'New Post', 'Sửa Bài Viết': 'Edit Post', 'Hướng Dẫn Lấy Khoá': 'Key Setup Guide',
 };
 export const navLabel = (s, lang) => (lang === 'en' ? EN[s] || s : s);

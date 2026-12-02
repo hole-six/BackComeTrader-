@@ -3,6 +3,8 @@
 import { ok, fail } from '../lib/http.mjs';
 import { exchangeShape } from '../lib/shapes.mjs';
 import { iso, int, pageParams, pageInfo, likeClause } from '../lib/api.mjs';
+import { publicBroker } from '../lib/broker-display.mjs';
+import { createHash } from 'node:crypto';
 
 export const EVENT_TYPES = { checkin: 'Check-in', social: 'Social Media', referral: 'Referral', custom: 'Custom Event' };
 
@@ -73,6 +75,34 @@ export function registerPublicRoutes(route, app) {
     const e = db.prepare(`SELECT * FROM exchanges WHERE (id = ? OR slug = ?) AND ${OFFERED}`).get(Number(k) || -1, k);
     if (!e) return fail(ctx.res, 404, 'not_found');
     ok(ctx.res, exchangeShape(e));
+  });
+
+  // ---------------------------------------------------------------------------------------------- broker display data
+  // GET /api/public/brokers: what the site and the app show per broker ($/lot per account type, IB %, payout, partner code
+  // + signup link, IB recruitment code + link). Active, offered brokers only, in admin sort order. The body is built once
+  // and cached in memory until an admin edit busts it (app.publicBrokers.bust(), called by every exchange write) or 30 s
+  // pass (a direct database edit). Browsers may keep it 60 s and revalidate with the weak ETag (304 when unchanged).
+  const pb = { body: null, etag: null, at: 0 };
+  app.publicBrokers = {
+    bust() { pb.body = null; },
+    build() {
+      const rows = db.prepare(`SELECT * FROM exchanges WHERE ${OFFERED} ORDER BY order_id, name`).all();
+      const data = { brokers: rows.map(publicBroker), updated_at: iso(rows.reduce((m, r) => Math.max(m, Number(r.updated_at) || 0), 0)) };
+      const body = JSON.stringify({ success: true, message: null, data });
+      return { body, etag: `W/"${createHash('sha256').update(body).digest('base64url').slice(0, 27)}"` };
+    },
+  };
+  route('GET', '/api/public/brokers', (ctx) => {
+    const t = Date.now();
+    if (!pb.body || t - pb.at > 30_000) Object.assign(pb, app.publicBrokers.build(), { at: t });
+    const headers = { 'Cache-Control': 'public, max-age=60, stale-while-revalidate=300', ETag: pb.etag, Vary: 'Accept-Encoding' };
+    const inm = String(ctx.req.headers['if-none-match'] || '');
+    if (inm && inm.split(',').map((x) => x.trim().replace(/^W\//, '')).includes(pb.etag.replace(/^W\//, ''))) {
+      ctx.res.writeHead(304, headers);
+      return ctx.res.end();
+    }
+    ctx.res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8', 'Content-Length': Buffer.byteLength(pb.body), ...headers });
+    ctx.res.end(ctx.req.method === 'HEAD' ? undefined : pb.body);
   });
 
   route('GET', '/api/public/exchange-guides', (ctx) => {

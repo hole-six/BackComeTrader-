@@ -2,7 +2,8 @@
 // supported). OWNER: app UI v2. Ledger APP-12, APP-91…APP-94; vectors "connect".
 // Supported brokers (docs/DECISIONS.md, owner 2026-12-02): the picker lists only window.BC_SUPPORTED (Exness, XM, Vantage);
 // the crypto tab disappears while no crypto venue is supported, and a hidden ?exchange= falls back to the picker.
-// Partner links/codes come from #ap-boot partners (src/pages/app/_shell.mjs PARTNERS: Exness bc1000; XM, Vantage pending owner).
+// Partner links/codes come from #ap-boot partners (src/pages/app/_shell.mjs PARTNERS: Exness bc1000; XM, Vantage pending owner),
+// replaced by the admin-edited ones from GET /api/public/brokers when it answers (same endpoint as the site).
 // Picker (Crypto/Forex tabs, search, HOT, status), guide panel (rate split, video, docs link, fee table), 3-step flows:
 //   crypto  : register via partner link/code -> find UID -> POST /user/user-exchanges {exchange_id, cashback_type:'auto', uid}
 //   forex   : email -> POST /user/user-forex-exchanges {exchange_id, connection_data:{email}} -> 6-digit code (Vantage polling)
@@ -14,7 +15,12 @@ import { boot } from './api.js';
 const SUPPORTED = (window.BC_SUPPORTED && window.BC_SUPPORTED.length ? window.BC_SUPPORTED : ['exness', 'xm', 'vantage']).map(String);
 const CRYPTO_SLUGS = ['okx', 'bybit', 'bingx', 'binance', 'bitget', 'mexc', 'gate-io', 'kucoin', 'bitunix', 'blofin', 'lbank'];
 const CRYPTO_ON = SUPPORTED.some((x) => CRYPTO_SLUGS.includes(x));
-const PARTNERS = (boot && boot.partners) || {};
+// build-time partners, overridden by the admin-edited ones from GET /api/public/brokers (livePartners, before the list renders)
+const PARTNERS = { ...((boot && boot.partners) || {}) };
+function livePartners(r) {
+  const list = r && r.success && r.data && Array.isArray(r.data.brokers) ? r.data.brokers : [];
+  for (const b of list) { if (!b || !b.slug) continue; const p = PARTNERS[b.slug] || {}; PARTNERS[b.slug] = { ...p, name: b.name || p.name, href: b.signup_url || p.href, code: b.partner_code || p.code }; }
+}
 const slugKey = (e) => String(e.slug || e.name || '').toLowerCase().replace(/\s+markets?$/, '').replace(/[^a-z0-9-]/g, '');
 /** true when the venue is offered (src/config/brokers.mjs switch, mirrored in window.BC_SUPPORTED). */
 export const venueOn = (e) => SUPPORTED.includes(slugKey(e));
@@ -236,7 +242,7 @@ async function connectPage() {
   }
   // ---------------------------------------------------------------- load
   render();
-  const [ex] = await Promise.all([get('/exchanges', { paginate: 'false' }), CRYPTO_ON ? loadEx() : null, loadFx(), get('/user/profile').then((r) => { if (r.success && r.data) { st.profileEmail = r.data.email || ''; if (!fx.ibEmail) fx.ibEmail = st.profileEmail; } })]);
+  const [ex] = await Promise.all([get('/exchanges', { paginate: 'false' }), get('/public/brokers').then(livePartners, () => {}), CRYPTO_ON ? loadEx() : null, loadFx(), get('/user/profile').then((r) => { if (r.success && r.data) { st.profileEmail = r.data.email || ''; if (!fx.ibEmail) fx.ibEmail = st.profileEmail; } })]);
   const lst = (ex.success && Array.isArray(ex.data) ? ex.data : []).map(mapEx).filter(venueOn).map(withPartner).sort((a, b) => (a.broker_type === 'forex' && b.broker_type === 'forex' ? 0 : Number(b.allow_connect) - Number(a.allow_connect)) || a.order_id - b.order_id);
   if (!ex.success) toast(C('errors.fetch_failed'), 'error');
   st.list = lst;

@@ -83,7 +83,7 @@ ${chrome === 'full' ? footer({ lang, url }) : ''}
 ${overlays({ lang, url, chrome })}`))}
 <script src="/assets/js/core.js" defer></script>
 ${js.map((s) => `<script src="${s}" defer></script>`).join('\n')}
-</body>
+${chrome === 'full' ? '<script src="/assets/js/broker-live.js" defer></script>\n' : ''}</body>
 </html>`;
 }
 

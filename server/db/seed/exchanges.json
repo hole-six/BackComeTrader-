@@ -33,7 +33,68 @@
      "label": "web-en",
      "is_default": true
     }
-   ]
+   ],
+   "display": {
+    "ib_share_pct": 100,
+    "payout_cadence": "daily",
+    "payout_time": "Buổi trưa (UTC+7)",
+    "payout_time_en": "Early morning UTC",
+    "ib_code": "doitacsan",
+    "ib_url": "https://one.toexness.com/a/doitacsan",
+    "account_types": [
+     {
+      "key": "standard",
+      "name": "Standard",
+      "name_en": "Standard",
+      "per_lot_usd": 7.96,
+      "note": "40% spread",
+      "note_en": "40% of spread",
+      "default": true
+     },
+     {
+      "key": "pro",
+      "name": "Pro",
+      "name_en": "Pro",
+      "per_lot_usd": 3.47,
+      "note": "",
+      "note_en": "",
+      "default": false
+     },
+     {
+      "key": "raw",
+      "name": "Raw Spread & Zero",
+      "name_en": "Raw Spread & Zero",
+      "per_lot_usd": 3,
+      "note": "",
+      "note_en": "",
+      "default": false
+     },
+     {
+      "key": "standard_cent",
+      "name": "Standard Cent",
+      "name_en": "Standard Cent",
+      "per_lot_usd": 0.0796,
+      "note": "",
+      "note_en": "",
+      "default": false
+     }
+    ],
+    "highlight": false,
+    "aliases": {
+     "codes": [
+      "bc1000"
+     ],
+     "links": [
+      "https://one.toexness.com/a/bc1000"
+     ],
+     "ib_codes": [
+      "doitacsan"
+     ],
+     "ib_links": [
+      "https://one.toexness.com/a/doitacsan"
+     ]
+    }
+   }
   },
   {
    "slug": "xm",
@@ -61,7 +122,46 @@
      "label": "web-en",
      "is_default": true
     }
-   ]
+   ],
+   "display": {
+    "ib_share_pct": 90,
+    "payout_cadence": "daily",
+    "payout_time": "8–9h (UTC+7)",
+    "payout_time_en": "01:00–02:00 UTC",
+    "ib_code": null,
+    "ib_url": null,
+    "account_types": [
+     {
+      "key": "standard",
+      "name": "Standard / Standard Micro",
+      "name_en": "Standard / Standard Micro",
+      "per_lot_usd": 18,
+      "note": "",
+      "note_en": "",
+      "default": true
+     },
+     {
+      "key": "ultra_low",
+      "name": "Ultra Low / Micro Ultra Low",
+      "name_en": "Ultra Low / Micro Ultra Low",
+      "per_lot_usd": 9,
+      "note": "",
+      "note_en": "",
+      "default": false
+     }
+    ],
+    "highlight": false,
+    "aliases": {
+     "codes": [
+      "BCGLOBAL"
+     ],
+     "links": [
+      "https://www.xm.com/"
+     ],
+     "ib_codes": [],
+     "ib_links": []
+    }
+   }
   },
   {
    "slug": "vantage",
@@ -89,7 +189,64 @@
      "label": "web-en",
      "is_default": true
     }
-   ]
+   ],
+   "display": {
+    "ib_share_pct": 100,
+    "payout_cadence": "daily",
+    "payout_time": "9–11h (UTC+7)",
+    "payout_time_en": "02:00–04:00 UTC",
+    "ib_code": null,
+    "ib_url": null,
+    "account_types": [
+     {
+      "key": "supervip",
+      "name": "Standard — link Backcom Cao",
+      "name_en": "Standard — High Rebate link",
+      "per_lot_usd": 18,
+      "note": "Spread 32–36",
+      "note_en": "Spread 32–36",
+      "default": true
+     },
+     {
+      "key": "standard",
+      "name": "Standard STP (link thường)",
+      "name_en": "Standard STP (standard link)",
+      "per_lot_usd": 10,
+      "note": "",
+      "note_en": "",
+      "default": false
+     },
+     {
+      "key": "premium",
+      "name": "Premium Unlimited",
+      "name_en": "Premium Unlimited",
+      "per_lot_usd": 3.23,
+      "note": "",
+      "note_en": "",
+      "default": false
+     },
+     {
+      "key": "raw",
+      "name": "RAW ECN",
+      "name_en": "RAW ECN",
+      "per_lot_usd": 1.6,
+      "note": "",
+      "note_en": "",
+      "default": false
+     }
+    ],
+    "highlight": false,
+    "aliases": {
+     "codes": [
+      "supervip"
+     ],
+     "links": [
+      "https://www.vantagemarkets.com/"
+     ],
+     "ib_codes": [],
+     "ib_links": []
+    }
+   }
   },
   {
    "slug": "hfm",
@@ -110,7 +267,8 @@
     "unit": "USD/lot",
     "cadence": "daily"
    },
-   "partner_codes": []
+   "partner_codes": [],
+   "display": null
   },
   {
    "slug": "ecmarkets",
@@ -131,7 +289,8 @@
     "unit": "USD/lot",
     "cadence": "instant"
    },
-   "partner_codes": []
+   "partner_codes": [],
+   "display": null
   },
   {
    "slug": "icmarkets",
@@ -153,7 +312,8 @@
     "unit": "USD/lot",
     "cadence": "monthly"
    },
-   "partner_codes": []
+   "partner_codes": [],
+   "display": null
   },
   {
    "slug": "vtmarkets",
@@ -174,7 +334,8 @@
     "unit": "USD/lot",
     "cadence": "daily"
    },
-   "partner_codes": []
+   "partner_codes": [],
+   "display": null
   },
   {
    "slug": "ultima",
@@ -195,7 +356,8 @@
     "unit": "USD/lot",
     "cadence": "daily"
    },
-   "partner_codes": []
+   "partner_codes": [],
+   "display": null
   },
   {
    "slug": "tickmill",
@@ -216,7 +378,8 @@
     "unit": "USD/lot",
     "cadence": "weekly"
    },
-   "partner_codes": []
+   "partner_codes": [],
+   "display": null
   },
   {
    "slug": "tmgm",
@@ -237,7 +400,8 @@
     "unit": "USD/lot",
     "cadence": "daily"
    },
-   "partner_codes": []
+   "partner_codes": [],
+   "display": null
   },
   {
    "slug": "okx",
@@ -262,7 +426,8 @@
     "mode": "approve",
     "up_to": false
    },
-   "partner_codes": []
+   "partner_codes": [],
+   "display": null
   },
   {
    "slug": "bybit",
@@ -287,7 +452,8 @@
     "mode": "approve",
     "up_to": false
    },
-   "partner_codes": []
+   "partner_codes": [],
+   "display": null
   },
   {
    "slug": "bingx",
@@ -312,7 +478,8 @@
     "mode": "auto",
     "up_to": false
    },
-   "partner_codes": []
+   "partner_codes": [],
+   "display": null
   },
   {
    "slug": "binance",
@@ -337,7 +504,8 @@
     "mode": "approve",
     "up_to": true
    },
-   "partner_codes": []
+   "partner_codes": [],
+   "display": null
   },
   {
    "slug": "bitget",
@@ -362,7 +530,8 @@
     "mode": "approve",
     "up_to": false
    },
-   "partner_codes": []
+   "partner_codes": [],
+   "display": null
   },
   {
    "slug": "mexc",
@@ -387,7 +556,8 @@
     "mode": "approve",
     "up_to": false
    },
-   "partner_codes": []
+   "partner_codes": [],
+   "display": null
   },
   {
    "slug": "gate-io",
@@ -412,7 +582,8 @@
     "mode": "approve",
     "up_to": false
    },
-   "partner_codes": []
+   "partner_codes": [],
+   "display": null
   },
   {
    "slug": "kucoin",
@@ -437,7 +608,8 @@
     "mode": "auto",
     "up_to": false
    },
-   "partner_codes": []
+   "partner_codes": [],
+   "display": null
   },
   {
    "slug": "bitunix",
@@ -462,7 +634,8 @@
     "mode": "auto",
     "up_to": false
    },
-   "partner_codes": []
+   "partner_codes": [],
+   "display": null
   }
  ]
 }

@@ -100,6 +100,15 @@
       }, 120);
     }, { passive: true });
     if ('IntersectionObserver' in w) new IntersectionObserver(function (es) { root.toggleAttribute('data-paused', !es[0].isIntersecting); }).observe(root);
+    // live broker data (assets/js/broker-live.js): it has rewritten the account-type options (data-per) and names from
+    // GET /api/public/brokers; re-read them and re-run the maths so the slider uses the admin-edited $/lot.
+    root.addEventListener('brokers:live', function () {
+      cards.forEach(function (c) {
+        var o = c.acct && c.acct.options[c.acct.selectedIndex]; if (o) c.per = +o.getAttribute('data-per');
+        var nm = $('.bct-name', c.el); if (nm && nm.textContent) c.b.name = nm.textContent;
+      });
+      update();
+    });
     update(false);
   }
 
