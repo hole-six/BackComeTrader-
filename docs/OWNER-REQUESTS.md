@@ -27,9 +27,9 @@ Status: ✅ done & live · 🔄 in progress (who) · ⏳ waiting on owner
 - 🔄 Generic "Backcom" (rebate) kept only where it is the generic word
 
 ## Design
-- 🔄 **Layout v3**: the whole main page re-laid out, not like backcom.io; new first screen (3-broker Rebate Terminal) (layout-v3 workflow, see docs/research/layout-v3/OWNER-FEEDBACK.md)
+- ✅ **Layout v3 "Gold Vault"** LIVE (commit 9f474bf): new home (Rebate Terminal 3 brokers, guide studio, duel comparison, timeline steps, spec-sheet "Vì sao chọn", spotlight testimonials, app section removed), v3 header/mega menus/footer
   - hero without the 10-broker tree; broker picker with 3 brokers + bc1000; new comparison; new 3-steps + tools; REMOVE the app-phone section; new "Vì sao chọn" + ecosystem; new testimonials; new mega menus; new footer
-- 🔄 Broker, tools, promos, blog and static templates in v3 (layout-v3 Templates phase)
+- ✅ Broker, tools, promos, blog and static templates in v3 (live; parity: home 281/281, brokers 73/73, tools 301/301, blog 53/53, library 111/111)
 - 🔄 User app /app redesigned to perfection, 3 brokers only (app-v2 workflow)
 - 🔄 Admin /admin shows only the 3 brokers, polished (app-v2 backend+admin)
 
@@ -58,3 +58,4 @@ Status: ✅ done & live · 🔄 in progress (who) · ⏳ waiting on owner
 - A few blog posts about hidden brokers still mention that broker code in meta or alt text
 - /app and /admin text: app.backcom.io + old support email (app-v2 handles; CI scrub covers the shipped output)
 - Chart: on phones the Chart tab shows the chart own bottom bar above the hub bar; merge them (chart.js)
+- Nam Anh EA (ex-LamboEA) pages: the EA download links were removed with download.backcom.io; the owner must provide the EA files/links, or the download buttons stay hidden
