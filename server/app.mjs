@@ -31,6 +31,7 @@ import { Notifier } from './lib/notify.mjs';
 import { Telegram, Turnstile } from './lib/telegram.mjs';
 import { TelegramBot } from './lib/telegram-bot.mjs';
 import { registerTelegramRoutes } from './routes/telegram.mjs';
+import { registerMarketRoutes } from './routes/market.mjs';
 import { seedExchanges, hideUnsupported, seedDisplay } from './lib/seed.mjs';
 import { createVenues } from './lib/supported.mjs';
 import { Money } from './services/money.mjs';
@@ -172,6 +173,7 @@ export function createApp({ config, mailTransport = null, now = Date.now, fetchI
   registerAdminContentRoutes(route, app);
   registerAdminOpsRoutes(route, app);
   registerTelegramRoutes(route, app);
+  registerMarketRoutes(route, app);
   app.jobs = new Jobs(app);
 
   async function serveStatic(req, res, pathname) {
