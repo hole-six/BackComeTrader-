@@ -1124,7 +1124,10 @@ check('blog.embed.tcx', async ({ ctx, browser }) => {
   const want = [['Exness', EXNESS_SIGNUP], ['XM', 'https://go.backcom.io/xm'], ['Vantage', 'https://go.backcom.io/vantage']];
   if (t.list.length !== want.length) fails.push(`cards ${t.list.length} != ${want.length}`);
   if (t.cards !== '3' || t.label !== 'Top sàn Forex uy tín 2026' || t.badge !== '★ Đề xuất' || JSON.stringify(t.btns) !== '["Trước","Sau"]') fails.push(`head ${JSON.stringify(t).slice(0, 200)}`);
-  t.list.forEach((c, i) => { if (c[0] !== want[i][0] || c[1] !== want[i][1] || c[2] !== '_blank' || c[3] !== 'sponsored nofollow noopener' || !c[4] || !/^Đăng ký \(mở tab mới\)$/.test(c[5])) fails.push(`card ${i} ${JSON.stringify(c)}`); });
+  // XM / Vantage (DECISIONS "NO backcom.io anywhere"): go.backcom.io/<b> in post data becomes our /vi/go/<b> page (source
+  // defaults, or the CI scrub on the deployed build, which may write it absolute on backcomtrader.vn)
+  const okHref = (h, w) => h === w || (/go\.backcom\.io\/(xm|vantage)$/.test(w) && new RegExp(`^(?:https://backcomtrader\\.vn|${BASE.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})?/vi/go/${w.split('/').pop()}$`).test(h));
+  t.list.forEach((c, i) => { if (c[0] !== want[i][0] || !okHref(c[1], want[i][1]) || c[2] !== '_blank' || c[3] !== 'sponsored nofollow noopener' || !c[4] || !/^Đăng ký \(mở tab mới\)$/.test(c[5])) fails.push(`card ${i} ${JSON.stringify(c)}`); });
   if (t.list[1] && t.list[1][4] !== '90% hoa hồng IB') fails.push(`XM label ${t.list[1][4]}`);
   // (the IC Markets '$4 / lot' card is gone with the decision above)
   if (t.rating) fails.push('self-scored "Điểm đánh giá" still shown (replaced by the rebate offer, docs/DECISIONS.md)');
