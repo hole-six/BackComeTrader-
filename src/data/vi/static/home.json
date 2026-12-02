@@ -685,7 +685,7 @@
     "market": "forex",
     "rebate": 100,
     "perLot": 7.96,
-    "url": "https://go.backcom.io/exness?utm_source=web-vi&utm_medium=home_calc&utm_campaign=broker-exness",
+    "url": "https://one.toexness.com/a/bc1000",
     "logo": "https://backcom.io/wp-content/uploads/2026/01/exness.jpeg"
    },
    {
@@ -826,8 +826,8 @@
       "hot": true,
       "priority": true,
       "code": {
-       "code": "backcomio",
-       "url": "https://one.toexness.com/a/backcomio",
+       "code": "bc1000",
+       "url": "https://one.toexness.com/a/bc1000",
        "label": "Mã Giới Thiệu:"
       },
       "code2": null,
@@ -865,7 +865,7 @@
       "cta": [
        {
         "text": "+ Đăng Ký",
-        "href": "https://go.backcom.io/exness?utm_source=web-vi&utm_medium=home_picker&utm_campaign=broker-exness",
+        "href": "https://one.toexness.com/a/bc1000",
         "primary": true
        },
        {
@@ -889,7 +889,7 @@
         {
          "kind": "ol",
          "items": [
-          "Đăng ký tài khoản Exness qua link giới thiệu của BackComTrader (Mã giới thiệu: <strong>backcomio</strong>).",
+          "Đăng ký tài khoản Exness qua link giới thiệu của BackComTrader (Mã giới thiệu: <strong>bc1000</strong>).",
           "KYC (xác minh tài khoản) bằng 1 trong 3 loại giấy tờ: CCCD, Bằng lái xe, Hộ chiếu (Passport).",
           "Nạp tiền và giao dịch như bình thường — hoàn phí Exness tự động cộng thẳng vào tài khoản giao dịch."
          ]
@@ -903,7 +903,7 @@
         {
          "kind": "ol",
          "items": [
-          "Đăng ký tài khoản Exness mới qua link giới thiệu của BackComTrader (Mã: <strong>backcomio</strong>) bằng một địa chỉ email mới.",
+          "Đăng ký tài khoản Exness mới qua link giới thiệu của BackComTrader (Mã: <strong>bc1000</strong>) bằng một địa chỉ email mới.",
           "KYC bằng CCCD / Bằng lái xe / Hộ chiếu. Exness cho dùng cùng số điện thoại và giấy tờ xác minh cho nhiều tài khoản Exness (mỗi tài khoản một email riêng) — nên chỉ cần email mới là nhận được hoàn phí.",
           "Nạp tiền và giao dịch như bình thường."
          ]
@@ -918,15 +918,15 @@
           "Đăng nhập tài khoản Exness, vào mục <strong>Hồ sơ</strong> rồi chọn <strong>Chat trực tuyến</strong>.",
           "Gửi câu lệnh <strong>“Đổi đối tác”</strong> để yêu cầu thay đổi mã đối tác.",
           "Nhấn liên kết BOT gửi để mở bảng thay đổi đối tác; đăng nhập Exness rồi quay lại nhấn liên kết một lần nữa.",
-          "Chọn lý do <strong>“Tín hiệu giao dịch”</strong>, dán link đối tác: https://one.toexness.com/a/backcomio.",
+          "Chọn lý do <strong>“Tín hiệu giao dịch”</strong>, dán link đối tác: https://one.toexness.com/a/bc1000.",
           "Nhấn <strong>Gửi</strong> và chờ Exness xem xét — thường 24–48 giờ có email kết quả. Exness có quyền chấp nhận hoặc từ chối yêu cầu đổi đối tác.",
           "Sau khi Exness duyệt, tạo tài khoản MT4/MT5 mới và giao dịch trên đó để nhận Backcom."
          ]
         }
        ],
-       "note": "<strong>Lưu ý:</strong> Nếu đăng ký bằng trình duyệt, hãy mở <strong>tab ẩn danh (Incognito)</strong> để tránh rớt link giới thiệu. Tốt nhất nên <strong>ưu tiên nhập mã giới thiệu “backcomio”</strong> khi đăng ký.",
+       "note": "<strong>Lưu ý:</strong> Nếu đăng ký bằng trình duyệt, hãy mở <strong>tab ẩn danh (Incognito)</strong> để tránh rớt link giới thiệu. Tốt nhất nên <strong>ưu tiên nhập mã giới thiệu “bc1000”</strong> khi đăng ký.",
        "haveCodes": [
-        "backcomio"
+        "bc1000"
        ],
        "openNew": null
       },

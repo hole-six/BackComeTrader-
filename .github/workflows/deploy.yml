@@ -65,10 +65,14 @@ jobs:
           ! grep -rqIE 't\.me/(TM_Backcom|BackcomTradingClub|BackcomGlobal)' dist
           # owner WhatsApp contact (docs/DECISIONS.md)
           grep -rlI 'wa\.me/backcomio' dist | xargs -r sed -i 's#wa\.me/backcomio#wa.me/qr/7RCHRXO2AWDYB1#g'
+          # owner socials: FB / YouTube / TikTok are ours, the old X account is removed (docs/DECISIONS.md)
+          grep -rlIE 'facebook.com/backcom|tiktok.com/@backcom.io|youtube.com/@backcom(io|global)|x.com/backcom_io|Website:</span>backcom.io' dist | xargs -r perl -0777 -i -p deploy/guards/socials.pl
           # owner email (docs/DECISIONS.md)
           grep -rlI 'support@backcom\.io' dist | xargs -r sed -i 's#support@backcom\.io#backcomtrader.vn@gmail.com#g'
           # owner Zalo / phone (docs/DECISIONS.md)
           grep -rlIE '0358360365|0358\.360\.365|\+84358360365' dist | xargs -r sed -i -E 's#\+84358360365#+84826016666#g; s#0358\.360\.365#0826.016.666#g; s#0358360365#0826016666#g'
+          # owner Exness partner link (docs/DECISIONS.md "Exness partner codes"): one.toexness.com/a/bc1000
+          grep -rlI 'one\.toexness\.com/a/backcomio' dist | xargs -r sed -i 's#one\.toexness\.com/a/backcomio\b#one.toexness.com/a/bc1000#g'
 
       - name: Root redirect
         run: |

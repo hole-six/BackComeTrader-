@@ -811,7 +811,7 @@
     "market": "forex",
     "rebate": 100,
     "perLot": 7.96,
-    "url": "https://go.backcom.io/exness?utm_source=web-en&utm_medium=home_calc&utm_campaign=broker-exness",
+    "url": "https://one.toexness.com/a/bc1000",
     "logo": "https://backcom.io/wp-content/uploads/2026/01/exness.jpeg"
    },
    {
@@ -1770,8 +1770,8 @@
       "hot": true,
       "priority": true,
       "code": {
-       "code": "backcomio",
-       "url": "https://one.toexness.com/a/backcomio",
+       "code": "bc1000",
+       "url": "https://one.toexness.com/a/bc1000",
        "label": "Referral Code:"
       },
       "code2": null,
@@ -1809,7 +1809,7 @@
       "cta": [
        {
         "text": "+ Sign Up",
-        "href": "https://go.backcom.io/exness?utm_source=web-en&utm_medium=home_picker&utm_campaign=broker-exness",
+        "href": "https://one.toexness.com/a/bc1000",
         "primary": true
        },
        {
@@ -1833,7 +1833,7 @@
         {
          "kind": "ol",
          "items": [
-          "Register your Exness account through BackComTrader’s referral link (referral code: <strong>backcomio</strong>).",
+          "Register your Exness account through BackComTrader’s referral link (referral code: <strong>bc1000</strong>).",
           "Complete KYC (account verification) with one of three documents: national ID card, driver’s license, or passport.",
           "Deposit and trade as usual — your Exness rebates are credited automatically, straight into your trading account."
          ]
@@ -1847,7 +1847,7 @@
         {
          "kind": "ol",
          "items": [
-          "Register a new Exness account through BackComTrader’s referral link (code: <strong>backcomio</strong>) using a new email address.",
+          "Register a new Exness account through BackComTrader’s referral link (code: <strong>bc1000</strong>) using a new email address.",
           "Complete KYC with your national ID card / driver’s license / passport. Exness lets you use the same phone number and verification documents for multiple Exness accounts (one email each) — so a new email is all you need to start earning rebates.",
           "Deposit and trade as usual."
          ]
@@ -1862,15 +1862,15 @@
           "Log in to your Exness account, go to <strong>Profile</strong>, then choose <strong>Live Chat</strong>.",
           "Send the command <strong>“Change partner”</strong> to request a partner-code change.",
           "Click the link the BOT sends to open the partner-change panel; log in to Exness, then return and click the link once more.",
-          "Choose the reason <strong>“Trading signals”</strong> and paste the partner link: https://one.toexness.com/a/backcomio.",
+          "Choose the reason <strong>“Trading signals”</strong> and paste the partner link: https://one.toexness.com/a/bc1000.",
           "Click <strong>Send</strong> and wait for Exness to review it — the result email usually arrives within 24–48 hours. Exness may approve or decline a partner change.",
           "Once Exness approves, open a new MT4/MT5 account and trade on it to earn Backcom."
          ]
         }
        ],
-       "note": "<strong>Note:</strong> If you sign up via a browser, open an <strong>Incognito tab</strong> so the referral link is not lost. Ideally, <strong>enter the referral code “backcomio”</strong> when you sign up.",
+       "note": "<strong>Note:</strong> If you sign up via a browser, open an <strong>Incognito tab</strong> so the referral link is not lost. Ideally, <strong>enter the referral code “bc1000”</strong> when you sign up.",
        "haveCodes": [
-        "backcomio"
+        "bc1000"
        ],
        "openNew": null
       },
