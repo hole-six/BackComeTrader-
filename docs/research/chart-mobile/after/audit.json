@@ -1,0 +1,4772 @@
+{
+ "se": {
+  "name": "iPhone SE",
+  "viewport": {
+   "width": 375,
+   "height": 667
+  },
+  "errors": [],
+  "chart": {
+   "vw": 375,
+   "vh": 667,
+   "scrollW": 375,
+   "scrollH": 667,
+   "bodyScrollW": 375,
+   "chrome": {
+    "header": 52,
+    "top": 48,
+    "mnav": 40,
+    "chips": 48,
+    "status": 0,
+    "hub": 55
+   },
+   "stage": {
+    "top": 188,
+    "h": 424,
+    "w": 375
+   },
+   "topScroll": [
+    675,
+    375
+   ],
+   "over": [],
+   "overN": 0,
+   "small": [
+    ".bc-logo-link<a> 122×20",
+    ".bc-acct-btn<button>QMQA Mobile 36×36",
+    ".bc-burger-btn<summary> 36×36",
+    ".bc-sub-link.bc-dr-item<a>Trang Chủ 24×69",
+    ".bc-sub-link.bc-dr-item<summary>Backcom 24×47",
+    ".bc-sub-link.bc-dr-link<a>ForexTổng hợp sàn  24×137",
+    ".bc-sub-link.bc-dr-link<a>VIP ProgramƯu đãi  24×174",
+    ".bc-sub-link.bc-dr-link<a>Chương Trình Khuyế 24×247",
+    ".bc-sub-link.bc-dr-item<summary>Sản Phẩm 24×69",
+    ".bc-dr-chip<a>Exness 66×30",
+    ".bc-dr-chip<a>XM 42×30",
+    ".bc-dr-chip<a>Vantage 76×30",
+    ".bc-sub-link.bc-dr-item<summary>Công Cụ 24×69",
+    ".bc-sub-link.bc-dr-link<a>Công Cụ Giao Dịch 24×96",
+    ".bc-sub-link.bc-dr-link<a>Kiểm Tra Tài Khoản 24×214",
+    ".bc-sub-link.bc-dr-link<a>Giờ Giao Dịch Fore 24×96",
+    ".bc-sub-link.bc-dr-item<a>Blog 24×47",
+    ".bc-sub-link.bc-dr-item<summary>Liên Hệ 24×69",
+    ".bc-sub-link.bc-dr-link<a>Liên HệKênh hỗ trợ 24×124",
+    ".bc-sub-link.bc-dr-link<a>Trở Thành Đối TácH 24×164",
+    ".bc-acct-link<a>BackComTrader App 26×44",
+    ".bc-acct-link<a>Biểu đồ 26×44",
+    ".bc-acct-link<a>Trang chủ 26×44",
+    ".bc-acct-link.bc-acct-out<button>Đăng xuất 26×44",
+    ".bc-icon-btn.bc-press<button> 36×36",
+    "#tv-attr-logo<a> 35×19",
+    ".ch-lsym<button>XAUUSD 71×40"
+   ],
+   "smallN": 27,
+   "tiny": [
+    ".bc-acct-ini<span>QM 11px"
+   ],
+   "tinyN": 1
+  },
+  "dpr": {
+   "css": 300,
+   "px": 300,
+   "dpr": 2
+  },
+  "touchAction": {
+   "stage": "none",
+   "canvas": "auto",
+   "userSelect": "none",
+   "viewport": "width=device-width, initial-scale=1, viewport-fit=cover"
+  },
+  "search": {
+   "box": [
+    0,
+    0,
+    375,
+    667
+   ],
+   "close": "44×44",
+   "scrollW": 375,
+   "probe": {
+    "vw": 375,
+    "vh": 667,
+    "scrollW": 375,
+    "scrollH": 667,
+    "bodyScrollW": 375,
+    "chrome": {
+     "header": 52,
+     "top": 48,
+     "mnav": 40,
+     "chips": 48,
+     "status": 0,
+     "hub": 55
+    },
+    "stage": {
+     "top": 188,
+     "h": 424,
+     "w": 375
+    },
+    "topScroll": [
+     675,
+     375
+    ],
+    "over": [],
+    "overN": 0,
+    "small": [],
+    "smallN": 0,
+    "tiny": [],
+    "tinyN": 0
+   }
+  },
+  "indicators": {
+   "box": [
+    0,
+    0,
+    375,
+    667
+   ],
+   "close": "44×44",
+   "scrollW": 375,
+   "probe": {
+    "vw": 375,
+    "vh": 667,
+    "scrollW": 375,
+    "scrollH": 667,
+    "bodyScrollW": 375,
+    "chrome": {
+     "header": 52,
+     "top": 48,
+     "mnav": 40,
+     "chips": 48,
+     "status": 0,
+     "hub": 55
+    },
+    "stage": {
+     "top": 188,
+     "h": 424,
+     "w": 375
+    },
+    "topScroll": [
+     675,
+     375
+    ],
+    "over": [],
+    "overN": 0,
+    "small": [],
+    "smallN": 0,
+    "tiny": [],
+    "tinyN": 0
+   }
+  },
+  "settings": {
+   "box": [
+    0,
+    0,
+    375,
+    667
+   ],
+   "close": "44×44",
+   "scrollW": 375,
+   "probe": {
+    "vw": 375,
+    "vh": 667,
+    "scrollW": 375,
+    "scrollH": 667,
+    "bodyScrollW": 375,
+    "chrome": {
+     "header": 52,
+     "top": 48,
+     "mnav": 40,
+     "chips": 48,
+     "status": 0,
+     "hub": 55
+    },
+    "stage": {
+     "top": 188,
+     "h": 424,
+     "w": 375
+    },
+    "topScroll": [
+     675,
+     375
+    ],
+    "over": [],
+    "overN": 0,
+    "small": [
+     "#cs-bgsite<input> 22×42"
+    ],
+    "smallN": 1,
+    "tiny": [],
+    "tinyN": 0
+   }
+  },
+  "alerts": {
+   "box": [
+    0,
+    0,
+    375,
+    667
+   ],
+   "close": "44×44",
+   "scrollW": 375,
+   "probe": {
+    "vw": 375,
+    "vh": 667,
+    "scrollW": 375,
+    "scrollH": 667,
+    "bodyScrollW": 375,
+    "chrome": {
+     "header": 52,
+     "top": 48,
+     "mnav": 40,
+     "chips": 48,
+     "status": 0,
+     "hub": 55
+    },
+    "stage": {
+     "top": 188,
+     "h": 424,
+     "w": 375
+    },
+    "topScroll": [
+     675,
+     375
+    ],
+    "over": [],
+    "overN": 0,
+    "small": [
+     "#ch-al-rep<input> 22×42",
+     ".ch-btn.ch-btn-ghost<button>Thử âm thanh & thô 339×22"
+    ],
+    "smallN": 2,
+    "tiny": [],
+    "tinyN": 0
+   }
+  },
+  "layout": {
+   "box": [
+    0,
+    271,
+    375,
+    396
+   ],
+   "close": null,
+   "scrollW": 375,
+   "probe": {
+    "vw": 375,
+    "vh": 667,
+    "scrollW": 375,
+    "scrollH": 667,
+    "bodyScrollW": 375,
+    "chrome": {
+     "header": 52,
+     "top": 48,
+     "mnav": 40,
+     "chips": 48,
+     "status": 0,
+     "hub": 55
+    },
+    "stage": {
+     "top": 188,
+     "h": 424,
+     "w": 375
+    },
+    "topScroll": [
+     675,
+     375
+    ],
+    "over": [],
+    "overN": 0,
+    "small": [
+     "<input> 22×22"
+    ],
+    "smallN": 5,
+    "tiny": [],
+    "tinyN": 0
+   }
+  },
+  "watchlist": {
+   "box": [
+    0,
+    120,
+    375,
+    547
+   ],
+   "close": "40×40",
+   "scrollW": 375,
+   "probe": {
+    "vw": 375,
+    "vh": 667,
+    "scrollW": 375,
+    "scrollH": 667,
+    "bodyScrollW": 375,
+    "chrome": {
+     "header": 52,
+     "top": 48,
+     "mnav": 40,
+     "chips": 48,
+     "status": 0,
+     "hub": 55
+    },
+    "stage": {
+     "top": 188,
+     "h": 424,
+     "w": 375
+    },
+    "topScroll": [
+     675,
+     375
+    ],
+    "over": [],
+    "overN": 0,
+    "small": [],
+    "smallN": 0,
+    "tiny": [],
+    "tinyN": 0
+   }
+  },
+  "draw": {
+   "box": [
+    0,
+    52,
+    375,
+    560
+   ],
+   "close": "40×40",
+   "scrollW": 375,
+   "probe": {
+    "vw": 375,
+    "vh": 667,
+    "scrollW": 375,
+    "scrollH": 667,
+    "bodyScrollW": 375,
+    "chrome": {
+     "header": 52,
+     "top": 48,
+     "mnav": 40,
+     "chips": 48,
+     "status": 0,
+     "hub": 55
+    },
+    "stage": {
+     "top": 188,
+     "h": 424,
+     "w": 375
+    },
+    "topScroll": [
+     675,
+     375
+    ],
+    "over": [],
+    "overN": 0,
+    "small": [
+     ".ch-rg-more<button> 18×18",
+     "#tv-attr-logo<a> 35×19",
+     ".ch-lsym<button>XAUUSD 71×40"
+    ],
+    "smallN": 10,
+    "tiny": [],
+    "tinyN": 0
+   }
+  },
+  "hub-signal": {
+   "vw": 375,
+   "vh": 667,
+   "scrollW": 375,
+   "scrollH": 667,
+   "bodyScrollW": 375,
+   "chrome": {
+    "header": 52,
+    "top": 0,
+    "mnav": 0,
+    "chips": 0,
+    "status": 0,
+    "hub": 55
+   },
+   "stage": {
+    "top": 188,
+    "h": 424,
+    "w": 375
+   },
+   "topScroll": [
+    675,
+    375
+   ],
+   "over": [],
+   "overN": 0,
+   "small": [
+    "#tv-attr-logo<a> 35×19"
+   ],
+   "smallN": 1,
+   "tiny": [
+    ".sig-cd<div>34:19 11.5px"
+   ],
+   "tinyN": 1,
+   "docScrollW": 375
+  },
+  "hub-structure": {
+   "vw": 375,
+   "vh": 667,
+   "scrollW": 375,
+   "scrollH": 667,
+   "bodyScrollW": 375,
+   "chrome": {
+    "header": 52,
+    "top": 0,
+    "mnav": 0,
+    "chips": 0,
+    "status": 0,
+    "hub": 55
+   },
+   "stage": {
+    "top": 188,
+    "h": 424,
+    "w": 375
+   },
+   "topScroll": [
+    675,
+    375
+   ],
+   "over": [
+    ".ms-focus<button> [-60..-30]",
+    "<svg> [-53..-37]",
+    "<path> [-50..-40]",
+    ".ms-fit<button>Fit [-60..-10]"
+   ],
+   "overN": 4,
+   "small": [
+    "<input> 120×24",
+    "<input> 13×13"
+   ],
+   "smallN": 4,
+   "tiny": [
+    ".ms-cd<div>4:16 9px"
+   ],
+   "tinyN": 1,
+   "docScrollW": 375
+  },
+  "hub-analysis": {
+   "vw": 375,
+   "vh": 667,
+   "scrollW": 375,
+   "scrollH": 667,
+   "bodyScrollW": 375,
+   "chrome": {
+    "header": 52,
+    "top": 0,
+    "mnav": 0,
+    "chips": 0,
+    "status": 0,
+    "hub": 55
+   },
+   "stage": {
+    "top": 188,
+    "h": 424,
+    "w": 375
+   },
+   "topScroll": [
+    675,
+    375
+   ],
+   "over": [],
+   "overN": 0,
+   "small": [],
+   "smallN": 0,
+   "tiny": [],
+   "tinyN": 0,
+   "docScrollW": 375
+  },
+  "hub-news": {
+   "vw": 375,
+   "vh": 667,
+   "scrollW": 375,
+   "scrollH": 667,
+   "bodyScrollW": 375,
+   "chrome": {
+    "header": 52,
+    "top": 0,
+    "mnav": 0,
+    "chips": 0,
+    "status": 0,
+    "hub": 55
+   },
+   "stage": {
+    "top": 188,
+    "h": 424,
+    "w": 375
+   },
+   "topScroll": [
+    675,
+    375
+   ],
+   "over": [],
+   "overN": 0,
+   "small": [
+    "<a>Thị trường → 89×18",
+    "<a>MarketWatch 79×18",
+    ".nw-ttl<a>Economic calendar: 317×39",
+    ".nw-ttl<a>To win the pizza w 317×39"
+   ],
+   "smallN": 7,
+   "tiny": [],
+   "tinyN": 0,
+   "docScrollW": 375
+  },
+  "hub-training": {
+   "vw": 375,
+   "vh": 667,
+   "scrollW": 375,
+   "scrollH": 667,
+   "bodyScrollW": 375,
+   "chrome": {
+    "header": 52,
+    "top": 0,
+    "mnav": 0,
+    "chips": 0,
+    "status": 0,
+    "hub": 55
+   },
+   "stage": {
+    "top": 188,
+    "h": 424,
+    "w": 375
+   },
+   "topScroll": [
+    675,
+    375
+   ],
+   "over": [],
+   "overN": 0,
+   "small": [
+    "#tv-attr-logo<a> 35×19",
+    "<button>Vốn gốc 71×36",
+    "<button>Vốn hiện tại 91×36"
+   ],
+   "smallN": 3,
+   "tiny": [],
+   "tinyN": 0,
+   "docScrollW": 375
+  },
+  "hub-quant": {
+   "vw": 375,
+   "vh": 667,
+   "scrollW": 375,
+   "scrollH": 667,
+   "bodyScrollW": 375,
+   "chrome": {
+    "header": 52,
+    "top": 0,
+    "mnav": 0,
+    "chips": 0,
+    "status": 0,
+    "hub": 55
+   },
+   "stage": {
+    "top": 188,
+    "h": 424,
+    "w": 375
+   },
+   "topScroll": [
+    675,
+    375
+   ],
+   "over": [],
+   "overN": 0,
+   "small": [
+    "#qnt-stepbar<input> 13×13",
+    "#tv-attr-logo<a> 35×19"
+   ],
+   "smallN": 3,
+   "tiny": [],
+   "tinyN": 0,
+   "docScrollW": 375
+  },
+  "hub-bds": {
+   "vw": 375,
+   "vh": 667,
+   "scrollW": 375,
+   "scrollH": 667,
+   "bodyScrollW": 375,
+   "chrome": {
+    "header": 52,
+    "top": 0,
+    "mnav": 0,
+    "chips": 0,
+    "status": 0,
+    "hub": 55
+   },
+   "stage": {
+    "top": 188,
+    "h": 424,
+    "w": 375
+   },
+   "topScroll": [
+    675,
+    375
+   ],
+   "over": [],
+   "overN": 0,
+   "small": [],
+   "smallN": 0,
+   "tiny": [
+    "<text>LCu 9px",
+    "<text>LCa 9px",
+    "<text>TQ 9px",
+    "<text>CB 9px",
+    "<text>ĐB 9px",
+    "<text>SL 9px",
+    "<text>PT 9px",
+    "<text>TN 9px",
+    "<text>LS 9px",
+    "<text>HN 9px",
+    "<text>BN 9px",
+    "<text>QNi 9px",
+    "<text>NB 9px",
+    "<text>HY 9px",
+    "<text>HP 9px",
+    "<text>TH 9px",
+    "<text>NA 9px",
+    "<text>HT 9px",
+    "<text>QT 9px",
+    "<text>Huế 9px",
+    "<text>ĐN 9px",
+    "<text>Q.Đ. Hoàng Sa 9.5px",
+    "<text>(Việt Nam) 9.5px"
+   ],
+   "tinyN": 23,
+   "docScrollW": 375
+  },
+  "hub-wiki": {
+   "vw": 375,
+   "vh": 667,
+   "scrollW": 375,
+   "scrollH": 667,
+   "bodyScrollW": 375,
+   "chrome": {
+    "header": 52,
+    "top": 0,
+    "mnav": 0,
+    "chips": 0,
+    "status": 0,
+    "hub": 55
+   },
+   "stage": {
+    "top": 188,
+    "h": 424,
+    "w": 375
+   },
+   "topScroll": [
+    675,
+    375
+   ],
+   "over": [],
+   "overN": 0,
+   "small": [
+    ".hw-mtitle<a>BackComTrader Wiki 259×23"
+   ],
+   "smallN": 1,
+   "tiny": [],
+   "tinyN": 0,
+   "docScrollW": 375
+  },
+  "hub-more": {
+   "vw": 375,
+   "vh": 667,
+   "scrollW": 375,
+   "scrollH": 667,
+   "bodyScrollW": 375,
+   "chrome": {
+    "header": 52,
+    "top": 48,
+    "mnav": 40,
+    "chips": 48,
+    "status": 0,
+    "hub": 55
+   },
+   "stage": {
+    "top": 188,
+    "h": 424,
+    "w": 375
+   },
+   "topScroll": [
+    675,
+    375
+   ],
+   "over": [],
+   "overN": 0,
+   "small": [],
+   "smallN": 0,
+   "tiny": [],
+   "tinyN": 0
+  },
+  "ov-settings": {
+   "vw": 375,
+   "vh": 667,
+   "scrollW": 375,
+   "scrollH": 667,
+   "bodyScrollW": 375,
+   "chrome": {
+    "header": 52,
+    "top": 48,
+    "mnav": 40,
+    "chips": 48,
+    "status": 0,
+    "hub": 55
+   },
+   "stage": {
+    "top": 188,
+    "h": 424,
+    "w": 375
+   },
+   "topScroll": [
+    675,
+    375
+   ],
+   "over": [],
+   "overN": 0,
+   "small": [
+    "#hub-theme-sw.hub-sw<button> 46×27"
+   ],
+   "smallN": 1,
+   "tiny": [],
+   "tinyN": 0
+  },
+  "ov-notify": {
+   "missing": ".hub-ov:not([hidden])"
+  }
+ },
+ "i14": {
+  "name": "iPhone 14",
+  "viewport": {
+   "width": 390,
+   "height": 844
+  },
+  "errors": [],
+  "chart": {
+   "vw": 390,
+   "vh": 844,
+   "scrollW": 390,
+   "scrollH": 844,
+   "bodyScrollW": 390,
+   "chrome": {
+    "header": 52,
+    "top": 48,
+    "mnav": 40,
+    "chips": 48,
+    "status": 0,
+    "hub": 55
+   },
+   "stage": {
+    "top": 188,
+    "h": 601,
+    "w": 390
+   },
+   "topScroll": [
+    675,
+    390
+   ],
+   "over": [],
+   "overN": 0,
+   "small": [
+    ".bc-logo-link<a> 122×20",
+    ".bc-lang-sum<summary>Tiếng Việt 53×32",
+    ".bc-lang-opt<a>English 150×32",
+    ".bc-lang-opt.is-current<a>Tiếng Việt 150×32",
+    ".bc-acct-btn<button>QMQA Mobile 36×36",
+    ".bc-burger-btn<summary> 36×36",
+    ".bc-sub-link.bc-dr-item<a>Trang Chủ 24×69",
+    ".bc-sub-link.bc-dr-item<summary>Backcom 24×47",
+    ".bc-sub-link.bc-dr-link<a>ForexTổng hợp sàn  24×137",
+    ".bc-sub-link.bc-dr-link<a>VIP ProgramƯu đãi  24×174",
+    ".bc-sub-link.bc-dr-link<a>Chương Trình Khuyế 24×247",
+    ".bc-sub-link.bc-dr-item<summary>Sản Phẩm 24×69",
+    ".bc-dr-chip<a>Exness 66×30",
+    ".bc-dr-chip<a>XM 42×30",
+    ".bc-dr-chip<a>Vantage 76×30",
+    ".bc-dr-chip<a>App 49×30",
+    ".bc-sub-link.bc-dr-link<a>Copy TradingSoonSa 24×174",
+    ".bc-sub-link.bc-dr-item<summary>Công Cụ 24×69",
+    ".bc-sub-link.bc-dr-link<a>Công Cụ Giao Dịch 24×96",
+    ".bc-sub-link.bc-dr-link<a>Kiểm Tra Tài Khoản 24×214",
+    ".bc-sub-link.bc-dr-link<a>Giờ Giao Dịch Fore 24×96",
+    ".bc-sub-link.bc-dr-link<a>Tính Khối Lượng Và 24×116",
+    ".bc-sub-link.bc-dr-item<a>Blog 24×47",
+    ".bc-sub-link.bc-dr-item<summary>Liên Hệ 24×69",
+    ".bc-sub-link.bc-dr-link<a>Liên HệKênh hỗ trợ 24×124",
+    ".bc-sub-link.bc-dr-link<a>Trở Thành Đối TácH 24×164",
+    ".bc-acct-link<a>BackComTrader App 26×44",
+    ".bc-acct-link<a>Biểu đồ 26×44",
+    ".bc-acct-link<a>Trang chủ 26×44",
+    ".bc-acct-link.bc-acct-out<button>Đăng xuất 26×44",
+    ".bc-icon-btn.bc-press<button> 36×36",
+    "#tv-attr-logo<a> 35×19",
+    ".ch-lsym<button>XAUUSD 71×40"
+   ],
+   "smallN": 33,
+   "tiny": [
+    ".bc-acct-ini<span>QM 11px",
+    ".bc-badge-new<em>Soon 10px"
+   ],
+   "tinyN": 2
+  },
+  "dpr": {
+   "css": 316,
+   "px": 316,
+   "dpr": 3
+  },
+  "touchAction": {
+   "stage": "none",
+   "canvas": "auto",
+   "userSelect": "none",
+   "viewport": "width=device-width, initial-scale=1, viewport-fit=cover"
+  },
+  "search": {
+   "box": [
+    0,
+    0,
+    390,
+    844
+   ],
+   "close": "44×44",
+   "scrollW": 390,
+   "probe": {
+    "vw": 390,
+    "vh": 844,
+    "scrollW": 390,
+    "scrollH": 844,
+    "bodyScrollW": 390,
+    "chrome": {
+     "header": 52,
+     "top": 48,
+     "mnav": 40,
+     "chips": 48,
+     "status": 0,
+     "hub": 55
+    },
+    "stage": {
+     "top": 188,
+     "h": 601,
+     "w": 390
+    },
+    "topScroll": [
+     675,
+     390
+    ],
+    "over": [],
+    "overN": 0,
+    "small": [],
+    "smallN": 0,
+    "tiny": [],
+    "tinyN": 0
+   }
+  },
+  "indicators": {
+   "box": [
+    0,
+    0,
+    390,
+    844
+   ],
+   "close": "44×44",
+   "scrollW": 390,
+   "probe": {
+    "vw": 390,
+    "vh": 844,
+    "scrollW": 390,
+    "scrollH": 844,
+    "bodyScrollW": 390,
+    "chrome": {
+     "header": 52,
+     "top": 48,
+     "mnav": 40,
+     "chips": 48,
+     "status": 0,
+     "hub": 55
+    },
+    "stage": {
+     "top": 188,
+     "h": 601,
+     "w": 390
+    },
+    "topScroll": [
+     675,
+     390
+    ],
+    "over": [],
+    "overN": 0,
+    "small": [],
+    "smallN": 0,
+    "tiny": [],
+    "tinyN": 0
+   }
+  },
+  "settings": {
+   "box": [
+    0,
+    0,
+    390,
+    844
+   ],
+   "close": "44×44",
+   "scrollW": 390,
+   "probe": {
+    "vw": 390,
+    "vh": 844,
+    "scrollW": 390,
+    "scrollH": 844,
+    "bodyScrollW": 390,
+    "chrome": {
+     "header": 52,
+     "top": 48,
+     "mnav": 40,
+     "chips": 48,
+     "status": 0,
+     "hub": 55
+    },
+    "stage": {
+     "top": 188,
+     "h": 601,
+     "w": 390
+    },
+    "topScroll": [
+     675,
+     390
+    ],
+    "over": [],
+    "overN": 0,
+    "small": [
+     "#cs-bgsite<input> 22×42"
+    ],
+    "smallN": 1,
+    "tiny": [],
+    "tinyN": 0
+   }
+  },
+  "alerts": {
+   "box": [
+    0,
+    0,
+    390,
+    844
+   ],
+   "close": "44×44",
+   "scrollW": 390,
+   "probe": {
+    "vw": 390,
+    "vh": 844,
+    "scrollW": 390,
+    "scrollH": 844,
+    "bodyScrollW": 390,
+    "chrome": {
+     "header": 52,
+     "top": 48,
+     "mnav": 40,
+     "chips": 48,
+     "status": 0,
+     "hub": 55
+    },
+    "stage": {
+     "top": 188,
+     "h": 601,
+     "w": 390
+    },
+    "topScroll": [
+     675,
+     390
+    ],
+    "over": [],
+    "overN": 0,
+    "small": [
+     "#ch-al-rep<input> 22×42"
+    ],
+    "smallN": 1,
+    "tiny": [],
+    "tinyN": 0
+   }
+  },
+  "layout": {
+   "box": [
+    0,
+    448,
+    390,
+    396
+   ],
+   "close": null,
+   "scrollW": 390,
+   "probe": {
+    "vw": 390,
+    "vh": 844,
+    "scrollW": 390,
+    "scrollH": 844,
+    "bodyScrollW": 390,
+    "chrome": {
+     "header": 52,
+     "top": 48,
+     "mnav": 40,
+     "chips": 48,
+     "status": 0,
+     "hub": 55
+    },
+    "stage": {
+     "top": 188,
+     "h": 601,
+     "w": 390
+    },
+    "topScroll": [
+     675,
+     390
+    ],
+    "over": [],
+    "overN": 0,
+    "small": [
+     "<input> 22×22"
+    ],
+    "smallN": 5,
+    "tiny": [],
+    "tinyN": 0
+   }
+  },
+  "watchlist": {
+   "box": [
+    0,
+    152,
+    390,
+    692
+   ],
+   "close": "40×40",
+   "scrollW": 390,
+   "probe": {
+    "vw": 390,
+    "vh": 844,
+    "scrollW": 390,
+    "scrollH": 844,
+    "bodyScrollW": 390,
+    "chrome": {
+     "header": 52,
+     "top": 48,
+     "mnav": 40,
+     "chips": 48,
+     "status": 0,
+     "hub": 55
+    },
+    "stage": {
+     "top": 188,
+     "h": 601,
+     "w": 390
+    },
+    "topScroll": [
+     675,
+     390
+    ],
+    "over": [],
+    "overN": 0,
+    "small": [],
+    "smallN": 0,
+    "tiny": [],
+    "tinyN": 0
+   }
+  },
+  "draw": {
+   "box": [
+    0,
+    52,
+    390,
+    737
+   ],
+   "close": "40×40",
+   "scrollW": 390,
+   "probe": {
+    "vw": 390,
+    "vh": 844,
+    "scrollW": 390,
+    "scrollH": 844,
+    "bodyScrollW": 390,
+    "chrome": {
+     "header": 52,
+     "top": 48,
+     "mnav": 40,
+     "chips": 48,
+     "status": 0,
+     "hub": 55
+    },
+    "stage": {
+     "top": 188,
+     "h": 601,
+     "w": 390
+    },
+    "topScroll": [
+     675,
+     390
+    ],
+    "over": [],
+    "overN": 0,
+    "small": [
+     ".ch-rg-more<button> 18×18",
+     "#tv-attr-logo<a> 35×19",
+     ".ch-lsym<button>XAUUSD 71×40"
+    ],
+    "smallN": 10,
+    "tiny": [],
+    "tinyN": 0
+   }
+  },
+  "hub-signal": {
+   "vw": 390,
+   "vh": 844,
+   "scrollW": 390,
+   "scrollH": 844,
+   "bodyScrollW": 390,
+   "chrome": {
+    "header": 52,
+    "top": 0,
+    "mnav": 0,
+    "chips": 0,
+    "status": 0,
+    "hub": 55
+   },
+   "stage": {
+    "top": 188,
+    "h": 601,
+    "w": 390
+   },
+   "topScroll": [
+    675,
+    390
+   ],
+   "over": [],
+   "overN": 0,
+   "small": [
+    "#tv-attr-logo<a> 35×19"
+   ],
+   "smallN": 1,
+   "tiny": [
+    ".sig-cd<div>33:35 11.5px"
+   ],
+   "tinyN": 1,
+   "docScrollW": 390
+  },
+  "hub-structure": {
+   "vw": 390,
+   "vh": 844,
+   "scrollW": 390,
+   "scrollH": 844,
+   "bodyScrollW": 390,
+   "chrome": {
+    "header": 52,
+    "top": 0,
+    "mnav": 0,
+    "chips": 0,
+    "status": 0,
+    "hub": 55
+   },
+   "stage": {
+    "top": 188,
+    "h": 601,
+    "w": 390
+   },
+   "topScroll": [
+    675,
+    390
+   ],
+   "over": [
+    ".ms-focus<button> [-60..-30]",
+    "<svg> [-53..-37]",
+    "<path> [-50..-40]",
+    ".ms-fit<button>Fit [-60..-10]"
+   ],
+   "overN": 4,
+   "small": [
+    "<input> 120×24",
+    "<input> 13×13"
+   ],
+   "smallN": 4,
+   "tiny": [
+    ".ms-cd<div>3:32 9px"
+   ],
+   "tinyN": 1,
+   "docScrollW": 390
+  },
+  "hub-analysis": {
+   "vw": 390,
+   "vh": 844,
+   "scrollW": 390,
+   "scrollH": 844,
+   "bodyScrollW": 390,
+   "chrome": {
+    "header": 52,
+    "top": 0,
+    "mnav": 0,
+    "chips": 0,
+    "status": 0,
+    "hub": 55
+   },
+   "stage": {
+    "top": 188,
+    "h": 601,
+    "w": 390
+   },
+   "topScroll": [
+    675,
+    390
+   ],
+   "over": [],
+   "overN": 0,
+   "small": [
+    "<a>HYPE 29×16",
+    ".an-ind<a>Derivatives 66×15",
+    "<a>LINK 29×16",
+    ".an-ind<a>Services 50×15",
+    "<a>NEAR 29×16",
+    ".an-ind<a>Bridge 39×15",
+    "<a>UNI 22×16",
+    ".an-ind<a>Dexs 28×15",
+    "<a>XAUT 29×16",
+    ".an-ind<a>RWA 27×15",
+    "<a>SUI 22×16",
+    ".an-ind<a>Canonical Bridge 101×15",
+    "<a>BTW 22×16",
+    ".an-ind<a>Basis Trading 78×15",
+    "<a>RAIN 29×16",
+    ".an-ind<a>Prediction Market 104×15",
+    "<a>AAVE 29×16",
+    ".an-ind<a>Lending 47×15",
+    "<a>ENA 22×16",
+    "<a>ONDO 29×16",
+    "<a>JST 22×16",
+    ".an-ind<a>Liquid Staking 84×15",
+    "<a>VVV 22×16",
+    ".an-ind<a>Farm 30×15",
+    "<a>SKY 22×16",
+    ".an-ind<a>CDP 26×15"
+   ],
+   "smallN": 28,
+   "tiny": [],
+   "tinyN": 0,
+   "docScrollW": 390
+  },
+  "hub-news": {
+   "vw": 390,
+   "vh": 844,
+   "scrollW": 390,
+   "scrollH": 844,
+   "bodyScrollW": 390,
+   "chrome": {
+    "header": 52,
+    "top": 0,
+    "mnav": 0,
+    "chips": 0,
+    "status": 0,
+    "hub": 55
+   },
+   "stage": {
+    "top": 188,
+    "h": 601,
+    "w": 390
+   },
+   "topScroll": [
+    675,
+    390
+   ],
+   "over": [],
+   "overN": 0,
+   "small": [
+    "<a>Thị trường → 89×18",
+    "<a>MarketWatch 79×18",
+    ".nw-ttl<a>Economic calendar: 332×39",
+    ".nw-ttl<a>To win the pizza w 332×39"
+   ],
+   "smallN": 8,
+   "tiny": [],
+   "tinyN": 0,
+   "docScrollW": 390
+  },
+  "hub-training": {
+   "vw": 390,
+   "vh": 844,
+   "scrollW": 390,
+   "scrollH": 844,
+   "bodyScrollW": 390,
+   "chrome": {
+    "header": 52,
+    "top": 0,
+    "mnav": 0,
+    "chips": 0,
+    "status": 0,
+    "hub": 55
+   },
+   "stage": {
+    "top": 188,
+    "h": 601,
+    "w": 390
+   },
+   "topScroll": [
+    675,
+    390
+   ],
+   "over": [],
+   "overN": 0,
+   "small": [
+    "#tv-attr-logo<a> 35×19",
+    "<button>Vốn gốc 71×36",
+    "<button>Vốn hiện tại 91×36",
+    "<button>⚙ 24×24",
+    "<button>✕ 24×24"
+   ],
+   "smallN": 5,
+   "tiny": [],
+   "tinyN": 0,
+   "docScrollW": 390
+  },
+  "hub-quant": {
+   "vw": 390,
+   "vh": 844,
+   "scrollW": 390,
+   "scrollH": 844,
+   "bodyScrollW": 390,
+   "chrome": {
+    "header": 52,
+    "top": 0,
+    "mnav": 0,
+    "chips": 0,
+    "status": 0,
+    "hub": 55
+   },
+   "stage": {
+    "top": 188,
+    "h": 601,
+    "w": 390
+   },
+   "topScroll": [
+    675,
+    390
+   ],
+   "over": [],
+   "overN": 0,
+   "small": [
+    "#qnt-stepbar<input> 13×13",
+    "#tv-attr-logo<a> 35×19"
+   ],
+   "smallN": 3,
+   "tiny": [],
+   "tinyN": 0,
+   "docScrollW": 390
+  },
+  "hub-bds": {
+   "vw": 390,
+   "vh": 844,
+   "scrollW": 390,
+   "scrollH": 844,
+   "bodyScrollW": 390,
+   "chrome": {
+    "header": 52,
+    "top": 0,
+    "mnav": 0,
+    "chips": 0,
+    "status": 0,
+    "hub": 55
+   },
+   "stage": {
+    "top": 188,
+    "h": 601,
+    "w": 390
+   },
+   "topScroll": [
+    675,
+    390
+   ],
+   "over": [],
+   "overN": 0,
+   "small": [],
+   "smallN": 0,
+   "tiny": [
+    "<text>LCu 9px",
+    "<text>LCa 9px",
+    "<text>TQ 9px",
+    "<text>CB 9px",
+    "<text>ĐB 9px",
+    "<text>SL 9px",
+    "<text>PT 9px",
+    "<text>TN 9px",
+    "<text>LS 9px",
+    "<text>HN 9px",
+    "<text>BN 9px",
+    "<text>QNi 9px",
+    "<text>NB 9px",
+    "<text>HY 9px",
+    "<text>HP 9px",
+    "<text>TH 9px",
+    "<text>NA 9px",
+    "<text>HT 9px",
+    "<text>QT 9px",
+    "<text>Huế 9px",
+    "<text>ĐN 9px",
+    "<text>QNg 9px",
+    "<text>GL 9px",
+    "<text>ĐL 9px",
+    "<text>LĐ 9px",
+    "<text>KH 9px",
+    "<text>Q.Đ. Hoàng Sa 9.5px",
+    "<text>(Việt Nam) 9.5px"
+   ],
+   "tinyN": 28,
+   "docScrollW": 390
+  },
+  "hub-wiki": {
+   "vw": 390,
+   "vh": 844,
+   "scrollW": 390,
+   "scrollH": 844,
+   "bodyScrollW": 390,
+   "chrome": {
+    "header": 52,
+    "top": 0,
+    "mnav": 0,
+    "chips": 0,
+    "status": 0,
+    "hub": 55
+   },
+   "stage": {
+    "top": 188,
+    "h": 601,
+    "w": 390
+   },
+   "topScroll": [
+    675,
+    390
+   ],
+   "over": [],
+   "overN": 0,
+   "small": [
+    ".hw-mtitle<a>BackComTrader Wiki 274×23"
+   ],
+   "smallN": 1,
+   "tiny": [],
+   "tinyN": 0,
+   "docScrollW": 390
+  },
+  "hub-more": {
+   "vw": 390,
+   "vh": 844,
+   "scrollW": 390,
+   "scrollH": 844,
+   "bodyScrollW": 390,
+   "chrome": {
+    "header": 52,
+    "top": 48,
+    "mnav": 40,
+    "chips": 48,
+    "status": 0,
+    "hub": 55
+   },
+   "stage": {
+    "top": 188,
+    "h": 601,
+    "w": 390
+   },
+   "topScroll": [
+    675,
+    390
+   ],
+   "over": [],
+   "overN": 0,
+   "small": [],
+   "smallN": 0,
+   "tiny": [],
+   "tinyN": 0
+  },
+  "ov-settings": {
+   "vw": 390,
+   "vh": 844,
+   "scrollW": 390,
+   "scrollH": 844,
+   "bodyScrollW": 390,
+   "chrome": {
+    "header": 52,
+    "top": 48,
+    "mnav": 40,
+    "chips": 48,
+    "status": 0,
+    "hub": 55
+   },
+   "stage": {
+    "top": 188,
+    "h": 601,
+    "w": 390
+   },
+   "topScroll": [
+    675,
+    390
+   ],
+   "over": [],
+   "overN": 0,
+   "small": [
+    "#hub-theme-sw.hub-sw<button> 46×27"
+   ],
+   "smallN": 1,
+   "tiny": [],
+   "tinyN": 0
+  },
+  "ov-notify": {
+   "missing": ".hub-ov:not([hidden])"
+  }
+ },
+ "max": {
+  "name": "iPhone 14 Pro Max",
+  "viewport": {
+   "width": 430,
+   "height": 932
+  },
+  "errors": [],
+  "chart": {
+   "vw": 430,
+   "vh": 932,
+   "scrollW": 430,
+   "scrollH": 932,
+   "bodyScrollW": 430,
+   "chrome": {
+    "header": 52,
+    "top": 48,
+    "mnav": 40,
+    "chips": 48,
+    "status": 0,
+    "hub": 55
+   },
+   "stage": {
+    "top": 188,
+    "h": 689,
+    "w": 430
+   },
+   "topScroll": [
+    675,
+    430
+   ],
+   "over": [],
+   "overN": 0,
+   "small": [
+    ".bc-logo-link<a> 122×20",
+    ".bc-lang-sum<summary>Tiếng Việt 53×32",
+    ".bc-lang-opt<a>English 150×32",
+    ".bc-lang-opt.is-current<a>Tiếng Việt 150×32",
+    ".bc-acct-btn<button>QMQA Mobile 36×36",
+    ".bc-burger-btn<summary> 36×36",
+    ".bc-sub-link.bc-dr-item<a>Trang Chủ 24×69",
+    ".bc-sub-link.bc-dr-item<summary>Backcom 24×47",
+    ".bc-sub-link.bc-dr-link<a>ForexTổng hợp sàn  24×137",
+    ".bc-sub-link.bc-dr-link<a>VIP ProgramƯu đãi  24×174",
+    ".bc-sub-link.bc-dr-link<a>Chương Trình Khuyế 24×247",
+    ".bc-sub-link.bc-dr-item<summary>Sản Phẩm 24×69",
+    ".bc-dr-chip<a>Exness 66×30",
+    ".bc-dr-chip<a>XM 42×30",
+    ".bc-dr-chip<a>Vantage 76×30",
+    ".bc-dr-chip<a>App 49×30",
+    ".bc-sub-link.bc-dr-link<a>Copy TradingSoonSa 24×174",
+    ".bc-sub-link.bc-dr-link<a>Nam Anh EAMớiApp M 24×276",
+    ".bc-sub-link.bc-dr-item<summary>Công Cụ 24×69",
+    ".bc-sub-link.bc-dr-link<a>Công Cụ Giao Dịch 24×96",
+    ".bc-sub-link.bc-dr-link<a>Kiểm Tra Tài Khoản 24×214",
+    ".bc-sub-link.bc-dr-link<a>Giờ Giao Dịch Fore 24×96",
+    ".bc-sub-link.bc-dr-link<a>Tính Khối Lượng Và 24×116",
+    ".bc-sub-link.bc-dr-link<a>Lịch Kinh Tế 24×76",
+    ".bc-sub-link.bc-dr-item<a>Blog 24×47",
+    ".bc-sub-link.bc-dr-item<summary>Liên Hệ 24×69",
+    ".bc-sub-link.bc-dr-link<a>Liên HệKênh hỗ trợ 24×124",
+    ".bc-sub-link.bc-dr-link<a>Trở Thành Đối TácH 24×164",
+    ".bc-acct-link<a>BackComTrader App 26×44",
+    ".bc-acct-link<a>Biểu đồ 26×44",
+    ".bc-acct-link<a>Trang chủ 26×44",
+    ".bc-acct-link.bc-acct-out<button>Đăng xuất 26×44",
+    ".bc-icon-btn.bc-press<button> 36×36",
+    "#tv-attr-logo<a> 35×19",
+    ".ch-lsym<button>XAUUSD 71×40"
+   ],
+   "smallN": 35,
+   "tiny": [
+    ".bc-acct-ini<span>QM 11px",
+    ".bc-badge-new<em>Soon 10px",
+    ".bc-badge-new<em>Mới 10px"
+   ],
+   "tinyN": 3
+  },
+  "dpr": {
+   "css": 356,
+   "px": 356,
+   "dpr": 3
+  },
+  "touchAction": {
+   "stage": "none",
+   "canvas": "auto",
+   "userSelect": "none",
+   "viewport": "width=device-width, initial-scale=1, viewport-fit=cover"
+  },
+  "search": {
+   "box": [
+    0,
+    0,
+    430,
+    932
+   ],
+   "close": "44×44",
+   "scrollW": 430,
+   "probe": {
+    "vw": 430,
+    "vh": 932,
+    "scrollW": 430,
+    "scrollH": 932,
+    "bodyScrollW": 430,
+    "chrome": {
+     "header": 52,
+     "top": 48,
+     "mnav": 40,
+     "chips": 48,
+     "status": 0,
+     "hub": 55
+    },
+    "stage": {
+     "top": 188,
+     "h": 689,
+     "w": 430
+    },
+    "topScroll": [
+     675,
+     430
+    ],
+    "over": [],
+    "overN": 0,
+    "small": [],
+    "smallN": 0,
+    "tiny": [],
+    "tinyN": 0
+   }
+  },
+  "indicators": {
+   "box": [
+    0,
+    0,
+    430,
+    932
+   ],
+   "close": "44×44",
+   "scrollW": 430,
+   "probe": {
+    "vw": 430,
+    "vh": 932,
+    "scrollW": 430,
+    "scrollH": 932,
+    "bodyScrollW": 430,
+    "chrome": {
+     "header": 52,
+     "top": 48,
+     "mnav": 40,
+     "chips": 48,
+     "status": 0,
+     "hub": 55
+    },
+    "stage": {
+     "top": 188,
+     "h": 689,
+     "w": 430
+    },
+    "topScroll": [
+     675,
+     430
+    ],
+    "over": [],
+    "overN": 0,
+    "small": [],
+    "smallN": 0,
+    "tiny": [],
+    "tinyN": 0
+   }
+  },
+  "settings": {
+   "box": [
+    0,
+    0,
+    430,
+    932
+   ],
+   "close": "44×44",
+   "scrollW": 430,
+   "probe": {
+    "vw": 430,
+    "vh": 932,
+    "scrollW": 430,
+    "scrollH": 932,
+    "bodyScrollW": 430,
+    "chrome": {
+     "header": 52,
+     "top": 48,
+     "mnav": 40,
+     "chips": 48,
+     "status": 0,
+     "hub": 55
+    },
+    "stage": {
+     "top": 188,
+     "h": 689,
+     "w": 430
+    },
+    "topScroll": [
+     675,
+     430
+    ],
+    "over": [],
+    "overN": 0,
+    "small": [
+     "#cs-bgsite<input> 22×42"
+    ],
+    "smallN": 1,
+    "tiny": [],
+    "tinyN": 0
+   }
+  },
+  "alerts": {
+   "box": [
+    0,
+    0,
+    430,
+    932
+   ],
+   "close": "44×44",
+   "scrollW": 430,
+   "probe": {
+    "vw": 430,
+    "vh": 932,
+    "scrollW": 430,
+    "scrollH": 932,
+    "bodyScrollW": 430,
+    "chrome": {
+     "header": 52,
+     "top": 48,
+     "mnav": 40,
+     "chips": 48,
+     "status": 0,
+     "hub": 55
+    },
+    "stage": {
+     "top": 188,
+     "h": 689,
+     "w": 430
+    },
+    "topScroll": [
+     675,
+     430
+    ],
+    "over": [],
+    "overN": 0,
+    "small": [
+     "#ch-al-rep<input> 22×42"
+    ],
+    "smallN": 1,
+    "tiny": [],
+    "tinyN": 0
+   }
+  },
+  "layout": {
+   "box": [
+    0,
+    536,
+    430,
+    396
+   ],
+   "close": null,
+   "scrollW": 430,
+   "probe": {
+    "vw": 430,
+    "vh": 932,
+    "scrollW": 430,
+    "scrollH": 932,
+    "bodyScrollW": 430,
+    "chrome": {
+     "header": 52,
+     "top": 48,
+     "mnav": 40,
+     "chips": 48,
+     "status": 0,
+     "hub": 55
+    },
+    "stage": {
+     "top": 188,
+     "h": 689,
+     "w": 430
+    },
+    "topScroll": [
+     675,
+     430
+    ],
+    "over": [],
+    "overN": 0,
+    "small": [
+     "<input> 22×22"
+    ],
+    "smallN": 5,
+    "tiny": [],
+    "tinyN": 0
+   }
+  },
+  "watchlist": {
+   "box": [
+    0,
+    168,
+    430,
+    764
+   ],
+   "close": "40×40",
+   "scrollW": 430,
+   "probe": {
+    "vw": 430,
+    "vh": 932,
+    "scrollW": 430,
+    "scrollH": 932,
+    "bodyScrollW": 430,
+    "chrome": {
+     "header": 52,
+     "top": 48,
+     "mnav": 40,
+     "chips": 48,
+     "status": 0,
+     "hub": 55
+    },
+    "stage": {
+     "top": 188,
+     "h": 689,
+     "w": 430
+    },
+    "topScroll": [
+     675,
+     430
+    ],
+    "over": [],
+    "overN": 0,
+    "small": [],
+    "smallN": 0,
+    "tiny": [],
+    "tinyN": 0
+   }
+  },
+  "draw": {
+   "box": [
+    0,
+    52,
+    430,
+    825
+   ],
+   "close": "40×40",
+   "scrollW": 430,
+   "probe": {
+    "vw": 430,
+    "vh": 932,
+    "scrollW": 430,
+    "scrollH": 932,
+    "bodyScrollW": 430,
+    "chrome": {
+     "header": 52,
+     "top": 48,
+     "mnav": 40,
+     "chips": 48,
+     "status": 0,
+     "hub": 55
+    },
+    "stage": {
+     "top": 188,
+     "h": 689,
+     "w": 430
+    },
+    "topScroll": [
+     675,
+     430
+    ],
+    "over": [],
+    "overN": 0,
+    "small": [
+     ".ch-rg-more<button> 18×18",
+     "#tv-attr-logo<a> 35×19",
+     ".ch-lsym<button>XAUUSD 71×40"
+    ],
+    "smallN": 10,
+    "tiny": [],
+    "tinyN": 0
+   }
+  },
+  "hub-signal": {
+   "vw": 430,
+   "vh": 932,
+   "scrollW": 430,
+   "scrollH": 932,
+   "bodyScrollW": 430,
+   "chrome": {
+    "header": 52,
+    "top": 0,
+    "mnav": 0,
+    "chips": 0,
+    "status": 0,
+    "hub": 55
+   },
+   "stage": {
+    "top": 188,
+    "h": 689,
+    "w": 430
+   },
+   "topScroll": [
+    675,
+    430
+   ],
+   "over": [],
+   "overN": 0,
+   "small": [
+    "#tv-attr-logo<a> 35×19"
+   ],
+   "smallN": 1,
+   "tiny": [
+    ".sig-cd<div>32:51 11.5px",
+    "<text>giảm mạnh 9px",
+    "<text>tăng mạnh 9px"
+   ],
+   "tinyN": 3,
+   "docScrollW": 430
+  },
+  "hub-structure": {
+   "vw": 430,
+   "vh": 932,
+   "scrollW": 430,
+   "scrollH": 932,
+   "bodyScrollW": 430,
+   "chrome": {
+    "header": 52,
+    "top": 0,
+    "mnav": 0,
+    "chips": 0,
+    "status": 0,
+    "hub": 55
+   },
+   "stage": {
+    "top": 188,
+    "h": 689,
+    "w": 430
+   },
+   "topScroll": [
+    675,
+    430
+   ],
+   "over": [
+    ".ms-focus<button> [-60..-30]",
+    "<svg> [-53..-37]",
+    "<path> [-50..-40]",
+    ".ms-fit<button>Fit [-60..-10]"
+   ],
+   "overN": 4,
+   "small": [
+    "<input> 120×24",
+    "<input> 13×13"
+   ],
+   "smallN": 4,
+   "tiny": [
+    ".ms-cd.cd-dn<div>2:48 9px"
+   ],
+   "tinyN": 1,
+   "docScrollW": 430
+  },
+  "hub-analysis": {
+   "vw": 430,
+   "vh": 932,
+   "scrollW": 430,
+   "scrollH": 932,
+   "bodyScrollW": 430,
+   "chrome": {
+    "header": 52,
+    "top": 0,
+    "mnav": 0,
+    "chips": 0,
+    "status": 0,
+    "hub": 55
+   },
+   "stage": {
+    "top": 188,
+    "h": 689,
+    "w": 430
+   },
+   "topScroll": [
+    675,
+    430
+   ],
+   "over": [],
+   "overN": 0,
+   "small": [
+    "<a>HYPE 29×16",
+    ".an-ind<a>Derivatives 66×15",
+    "<a>LINK 29×16",
+    ".an-ind<a>Services 50×15",
+    "<a>NEAR 29×16",
+    ".an-ind<a>Bridge 39×15",
+    "<a>UNI 22×16",
+    ".an-ind<a>Dexs 28×15",
+    "<a>XAUT 29×16",
+    ".an-ind<a>RWA 27×15",
+    "<a>SUI 22×16",
+    ".an-ind<a>Canonical Bridge 101×15",
+    "<a>BTW 22×16",
+    ".an-ind<a>Basis Trading 78×15",
+    "<a>RAIN 29×16",
+    ".an-ind<a>Prediction Market 104×15",
+    "<a>AAVE 29×16",
+    ".an-ind<a>Lending 47×15",
+    "<a>ENA 22×16",
+    "<a>ONDO 29×16",
+    "<a>JST 22×16",
+    ".an-ind<a>Liquid Staking 84×15",
+    "<a>VVV 22×16",
+    ".an-ind<a>Farm 30×15",
+    "<a>SKY 22×16",
+    ".an-ind<a>CDP 26×15",
+    "<a>MORPHO 43×16",
+    "<a>PUMP 29×16",
+    ".an-ind<a>Launchpad 66×15",
+    "<a>ARB 22×16",
+    ".an-ind<a>Foundation 67×15"
+   ],
+   "smallN": 34,
+   "tiny": [],
+   "tinyN": 0,
+   "docScrollW": 430
+  },
+  "hub-news": {
+   "vw": 430,
+   "vh": 932,
+   "scrollW": 430,
+   "scrollH": 932,
+   "bodyScrollW": 430,
+   "chrome": {
+    "header": 52,
+    "top": 0,
+    "mnav": 0,
+    "chips": 0,
+    "status": 0,
+    "hub": 55
+   },
+   "stage": {
+    "top": 188,
+    "h": 689,
+    "w": 430
+   },
+   "topScroll": [
+    675,
+    430
+   ],
+   "over": [],
+   "overN": 0,
+   "small": [
+    "<a>Thị trường → 89×18",
+    ".nw-ttl<a>Remembering Warren 372×39",
+    "<a>MarketWatch 79×18",
+    ".nw-ttl<a>Economic calendar: 372×39",
+    ".nw-ttl<a>‘It was 8 years of 372×39",
+    ".nw-ttl<a>To win the pizza w 372×39",
+    ".nw-ttl<a>I used air miles t 372×39",
+    "<a>Công nghệ → 93×18"
+   ],
+   "smallN": 13,
+   "tiny": [],
+   "tinyN": 0,
+   "docScrollW": 430
+  },
+  "hub-training": {
+   "vw": 430,
+   "vh": 932,
+   "scrollW": 430,
+   "scrollH": 932,
+   "bodyScrollW": 430,
+   "chrome": {
+    "header": 52,
+    "top": 0,
+    "mnav": 0,
+    "chips": 0,
+    "status": 0,
+    "hub": 55
+   },
+   "stage": {
+    "top": 188,
+    "h": 689,
+    "w": 430
+   },
+   "topScroll": [
+    675,
+    430
+   ],
+   "over": [],
+   "overN": 0,
+   "small": [
+    "#tv-attr-logo<a> 35×19",
+    "<button>Vốn gốc 71×36",
+    "<button>Vốn hiện tại 91×36",
+    "<button>⚙ 24×24",
+    "<button>✕ 24×24"
+   ],
+   "smallN": 7,
+   "tiny": [],
+   "tinyN": 0,
+   "docScrollW": 430
+  },
+  "hub-quant": {
+   "vw": 430,
+   "vh": 932,
+   "scrollW": 430,
+   "scrollH": 932,
+   "bodyScrollW": 430,
+   "chrome": {
+    "header": 52,
+    "top": 0,
+    "mnav": 0,
+    "chips": 0,
+    "status": 0,
+    "hub": 55
+   },
+   "stage": {
+    "top": 188,
+    "h": 689,
+    "w": 430
+   },
+   "topScroll": [
+    675,
+    430
+   ],
+   "over": [],
+   "overN": 0,
+   "small": [
+    "#qnt-stepbar<input> 13×13",
+    "#tv-attr-logo<a> 35×19"
+   ],
+   "smallN": 3,
+   "tiny": [],
+   "tinyN": 0,
+   "docScrollW": 430
+  },
+  "hub-bds": {
+   "vw": 430,
+   "vh": 932,
+   "scrollW": 430,
+   "scrollH": 932,
+   "bodyScrollW": 430,
+   "chrome": {
+    "header": 52,
+    "top": 0,
+    "mnav": 0,
+    "chips": 0,
+    "status": 0,
+    "hub": 55
+   },
+   "stage": {
+    "top": 188,
+    "h": 689,
+    "w": 430
+   },
+   "topScroll": [
+    675,
+    430
+   ],
+   "over": [],
+   "overN": 0,
+   "small": [],
+   "smallN": 0,
+   "tiny": [
+    "<text>LCu 9px",
+    "<text>LCa 9px",
+    "<text>TQ 9px",
+    "<text>CB 9px",
+    "<text>ĐB 9px",
+    "<text>SL 9px",
+    "<text>PT 9px",
+    "<text>TN 9px",
+    "<text>LS 9px",
+    "<text>HN 9px",
+    "<text>BN 9px",
+    "<text>QNi 9px",
+    "<text>NB 9px",
+    "<text>HY 9px",
+    "<text>HP 9px",
+    "<text>TH 9px",
+    "<text>NA 9px",
+    "<text>HT 9px",
+    "<text>QT 9px",
+    "<text>Huế 9px",
+    "<text>ĐN 9px",
+    "<text>QNg 9px",
+    "<text>GL 9px",
+    "<text>ĐL 9px",
+    "<text>LĐ 9px",
+    "<text>KH 9px",
+    "<text>TNi 9px",
+    "<text>HCM 9px",
+    "<text>ĐNa 9px",
+    "<text>Q.Đ. Hoàng Sa 9.5px"
+   ],
+   "tinyN": 33,
+   "docScrollW": 430
+  },
+  "hub-wiki": {
+   "vw": 430,
+   "vh": 932,
+   "scrollW": 430,
+   "scrollH": 932,
+   "bodyScrollW": 430,
+   "chrome": {
+    "header": 52,
+    "top": 0,
+    "mnav": 0,
+    "chips": 0,
+    "status": 0,
+    "hub": 55
+   },
+   "stage": {
+    "top": 188,
+    "h": 689,
+    "w": 430
+   },
+   "topScroll": [
+    675,
+    430
+   ],
+   "over": [],
+   "overN": 0,
+   "small": [
+    ".hw-mtitle<a>BackComTrader Wiki 314×23"
+   ],
+   "smallN": 1,
+   "tiny": [],
+   "tinyN": 0,
+   "docScrollW": 430
+  },
+  "hub-more": {
+   "vw": 430,
+   "vh": 932,
+   "scrollW": 430,
+   "scrollH": 932,
+   "bodyScrollW": 430,
+   "chrome": {
+    "header": 52,
+    "top": 48,
+    "mnav": 40,
+    "chips": 48,
+    "status": 0,
+    "hub": 55
+   },
+   "stage": {
+    "top": 188,
+    "h": 689,
+    "w": 430
+   },
+   "topScroll": [
+    675,
+    430
+   ],
+   "over": [],
+   "overN": 0,
+   "small": [],
+   "smallN": 0,
+   "tiny": [],
+   "tinyN": 0
+  },
+  "ov-settings": {
+   "vw": 430,
+   "vh": 932,
+   "scrollW": 430,
+   "scrollH": 932,
+   "bodyScrollW": 430,
+   "chrome": {
+    "header": 52,
+    "top": 48,
+    "mnav": 40,
+    "chips": 48,
+    "status": 0,
+    "hub": 55
+   },
+   "stage": {
+    "top": 188,
+    "h": 689,
+    "w": 430
+   },
+   "topScroll": [
+    675,
+    430
+   ],
+   "over": [],
+   "overN": 0,
+   "small": [
+    "#hub-theme-sw.hub-sw<button> 46×27"
+   ],
+   "smallN": 1,
+   "tiny": [],
+   "tinyN": 0
+  },
+  "ov-notify": {
+   "missing": ".hub-ov:not([hidden])"
+  }
+ },
+ "s20": {
+  "name": "Galaxy S20",
+  "viewport": {
+   "width": 360,
+   "height": 800
+  },
+  "errors": [],
+  "chart": {
+   "vw": 360,
+   "vh": 800,
+   "scrollW": 360,
+   "scrollH": 800,
+   "bodyScrollW": 360,
+   "chrome": {
+    "header": 52,
+    "top": 48,
+    "mnav": 40,
+    "chips": 48,
+    "status": 0,
+    "hub": 55
+   },
+   "stage": {
+    "top": 188,
+    "h": 557,
+    "w": 360
+   },
+   "topScroll": [
+    675,
+    360
+   ],
+   "over": [],
+   "overN": 0,
+   "small": [
+    ".bc-logo-link<a> 122×20",
+    ".bc-acct-btn<button>QMQA Mobile 36×36",
+    ".bc-burger-btn<summary> 36×36",
+    ".bc-sub-link.bc-dr-item<a>Trang Chủ 24×69",
+    ".bc-sub-link.bc-dr-item<summary>Backcom 24×47",
+    ".bc-sub-link.bc-dr-link<a>ForexTổng hợp sàn  24×137",
+    ".bc-sub-link.bc-dr-link<a>VIP ProgramƯu đãi  24×174",
+    ".bc-sub-link.bc-dr-link<a>Chương Trình Khuyế 24×247",
+    ".bc-sub-link.bc-dr-item<summary>Sản Phẩm 24×69",
+    ".bc-dr-chip<a>Exness 66×30",
+    ".bc-dr-chip<a>XM 42×30",
+    ".bc-dr-chip<a>Vantage 76×30",
+    ".bc-dr-chip<a>App 49×30",
+    ".bc-sub-link.bc-dr-link<a>Copy TradingSoonSa 24×174",
+    ".bc-sub-link.bc-dr-item<summary>Công Cụ 24×69",
+    ".bc-sub-link.bc-dr-link<a>Công Cụ Giao Dịch 24×96",
+    ".bc-sub-link.bc-dr-link<a>Kiểm Tra Tài Khoản 24×214",
+    ".bc-sub-link.bc-dr-link<a>Giờ Giao Dịch Fore 24×96",
+    ".bc-sub-link.bc-dr-link<a>Tính Khối Lượng Và 24×116",
+    ".bc-sub-link.bc-dr-item<a>Blog 24×47",
+    ".bc-sub-link.bc-dr-item<summary>Liên Hệ 24×69",
+    ".bc-sub-link.bc-dr-link<a>Liên HệKênh hỗ trợ 24×124",
+    ".bc-sub-link.bc-dr-link<a>Trở Thành Đối TácH 24×164",
+    ".bc-acct-link<a>BackComTrader App 26×44",
+    ".bc-acct-link<a>Biểu đồ 26×44",
+    ".bc-acct-link<a>Trang chủ 26×44",
+    ".bc-acct-link.bc-acct-out<button>Đăng xuất 26×44",
+    ".bc-icon-btn.bc-press<button> 36×36",
+    "#tv-attr-logo<a> 35×19",
+    ".ch-lsym<button>XAUUSD 71×40"
+   ],
+   "smallN": 30,
+   "tiny": [
+    ".bc-acct-ini<span>QM 11px",
+    ".bc-badge-new<em>Soon 10px"
+   ],
+   "tinyN": 2
+  },
+  "dpr": {
+   "css": 286,
+   "px": 286,
+   "dpr": 3
+  },
+  "touchAction": {
+   "stage": "none",
+   "canvas": "auto",
+   "userSelect": "none",
+   "viewport": "width=device-width, initial-scale=1, viewport-fit=cover"
+  },
+  "search": {
+   "box": [
+    0,
+    0,
+    360,
+    800
+   ],
+   "close": "44×44",
+   "scrollW": 360,
+   "probe": {
+    "vw": 360,
+    "vh": 800,
+    "scrollW": 360,
+    "scrollH": 800,
+    "bodyScrollW": 360,
+    "chrome": {
+     "header": 52,
+     "top": 48,
+     "mnav": 40,
+     "chips": 48,
+     "status": 0,
+     "hub": 55
+    },
+    "stage": {
+     "top": 188,
+     "h": 557,
+     "w": 360
+    },
+    "topScroll": [
+     675,
+     360
+    ],
+    "over": [],
+    "overN": 0,
+    "small": [],
+    "smallN": 0,
+    "tiny": [],
+    "tinyN": 0
+   }
+  },
+  "indicators": {
+   "box": [
+    0,
+    0,
+    360,
+    800
+   ],
+   "close": "44×44",
+   "scrollW": 360,
+   "probe": {
+    "vw": 360,
+    "vh": 800,
+    "scrollW": 360,
+    "scrollH": 800,
+    "bodyScrollW": 360,
+    "chrome": {
+     "header": 52,
+     "top": 48,
+     "mnav": 40,
+     "chips": 48,
+     "status": 0,
+     "hub": 55
+    },
+    "stage": {
+     "top": 188,
+     "h": 557,
+     "w": 360
+    },
+    "topScroll": [
+     675,
+     360
+    ],
+    "over": [],
+    "overN": 0,
+    "small": [],
+    "smallN": 0,
+    "tiny": [],
+    "tinyN": 0
+   }
+  },
+  "settings": {
+   "box": [
+    0,
+    0,
+    360,
+    800
+   ],
+   "close": "44×44",
+   "scrollW": 360,
+   "probe": {
+    "vw": 360,
+    "vh": 800,
+    "scrollW": 360,
+    "scrollH": 800,
+    "bodyScrollW": 360,
+    "chrome": {
+     "header": 52,
+     "top": 48,
+     "mnav": 40,
+     "chips": 48,
+     "status": 0,
+     "hub": 55
+    },
+    "stage": {
+     "top": 188,
+     "h": 557,
+     "w": 360
+    },
+    "topScroll": [
+     675,
+     360
+    ],
+    "over": [],
+    "overN": 0,
+    "small": [
+     "#cs-bgsite<input> 22×42"
+    ],
+    "smallN": 1,
+    "tiny": [],
+    "tinyN": 0
+   }
+  },
+  "alerts": {
+   "box": [
+    0,
+    0,
+    360,
+    800
+   ],
+   "close": "44×44",
+   "scrollW": 360,
+   "probe": {
+    "vw": 360,
+    "vh": 800,
+    "scrollW": 360,
+    "scrollH": 800,
+    "bodyScrollW": 360,
+    "chrome": {
+     "header": 52,
+     "top": 48,
+     "mnav": 40,
+     "chips": 48,
+     "status": 0,
+     "hub": 55
+    },
+    "stage": {
+     "top": 188,
+     "h": 557,
+     "w": 360
+    },
+    "topScroll": [
+     675,
+     360
+    ],
+    "over": [],
+    "overN": 0,
+    "small": [
+     "#ch-al-rep<input> 22×42"
+    ],
+    "smallN": 1,
+    "tiny": [],
+    "tinyN": 0
+   }
+  },
+  "layout": {
+   "box": [
+    0,
+    404,
+    360,
+    396
+   ],
+   "close": null,
+   "scrollW": 360,
+   "probe": {
+    "vw": 360,
+    "vh": 800,
+    "scrollW": 360,
+    "scrollH": 800,
+    "bodyScrollW": 360,
+    "chrome": {
+     "header": 52,
+     "top": 48,
+     "mnav": 40,
+     "chips": 48,
+     "status": 0,
+     "hub": 55
+    },
+    "stage": {
+     "top": 188,
+     "h": 557,
+     "w": 360
+    },
+    "topScroll": [
+     675,
+     360
+    ],
+    "over": [],
+    "overN": 0,
+    "small": [
+     "<input> 22×22"
+    ],
+    "smallN": 5,
+    "tiny": [],
+    "tinyN": 0
+   }
+  },
+  "watchlist": {
+   "box": [
+    0,
+    144,
+    360,
+    656
+   ],
+   "close": "40×40",
+   "scrollW": 360,
+   "probe": {
+    "vw": 360,
+    "vh": 800,
+    "scrollW": 360,
+    "scrollH": 800,
+    "bodyScrollW": 360,
+    "chrome": {
+     "header": 52,
+     "top": 48,
+     "mnav": 40,
+     "chips": 48,
+     "status": 0,
+     "hub": 55
+    },
+    "stage": {
+     "top": 188,
+     "h": 557,
+     "w": 360
+    },
+    "topScroll": [
+     675,
+     360
+    ],
+    "over": [],
+    "overN": 0,
+    "small": [],
+    "smallN": 0,
+    "tiny": [],
+    "tinyN": 0
+   }
+  },
+  "draw": {
+   "box": [
+    0,
+    52,
+    360,
+    693
+   ],
+   "close": "40×40",
+   "scrollW": 360,
+   "probe": {
+    "vw": 360,
+    "vh": 800,
+    "scrollW": 360,
+    "scrollH": 800,
+    "bodyScrollW": 360,
+    "chrome": {
+     "header": 52,
+     "top": 48,
+     "mnav": 40,
+     "chips": 48,
+     "status": 0,
+     "hub": 55
+    },
+    "stage": {
+     "top": 188,
+     "h": 557,
+     "w": 360
+    },
+    "topScroll": [
+     675,
+     360
+    ],
+    "over": [],
+    "overN": 0,
+    "small": [
+     ".ch-rg-more<button> 18×18",
+     "#tv-attr-logo<a> 35×19",
+     ".ch-lsym<button>XAUUSD 71×40"
+    ],
+    "smallN": 10,
+    "tiny": [],
+    "tinyN": 0
+   }
+  },
+  "hub-signal": {
+   "vw": 360,
+   "vh": 800,
+   "scrollW": 360,
+   "scrollH": 800,
+   "bodyScrollW": 360,
+   "chrome": {
+    "header": 52,
+    "top": 0,
+    "mnav": 0,
+    "chips": 0,
+    "status": 0,
+    "hub": 55
+   },
+   "stage": {
+    "top": 188,
+    "h": 557,
+    "w": 360
+   },
+   "topScroll": [
+    675,
+    360
+   ],
+   "over": [],
+   "overN": 0,
+   "small": [
+    "#tv-attr-logo<a> 35×19"
+   ],
+   "smallN": 1,
+   "tiny": [
+    ".sig-cd<div>32:07 11.5px"
+   ],
+   "tinyN": 1,
+   "docScrollW": 360
+  },
+  "hub-structure": {
+   "vw": 360,
+   "vh": 800,
+   "scrollW": 360,
+   "scrollH": 800,
+   "bodyScrollW": 360,
+   "chrome": {
+    "header": 52,
+    "top": 0,
+    "mnav": 0,
+    "chips": 0,
+    "status": 0,
+    "hub": 55
+   },
+   "stage": {
+    "top": 188,
+    "h": 557,
+    "w": 360
+   },
+   "topScroll": [
+    675,
+    360
+   ],
+   "over": [
+    ".ms-focus<button> [-60..-30]",
+    "<svg> [-53..-37]",
+    "<path> [-50..-40]",
+    ".ms-fit<button>Fit [-60..-10]"
+   ],
+   "overN": 4,
+   "small": [
+    "<input> 120×24",
+    "<input> 13×13"
+   ],
+   "smallN": 4,
+   "tiny": [],
+   "tinyN": 0,
+   "docScrollW": 360
+  },
+  "hub-analysis": {
+   "vw": 360,
+   "vh": 800,
+   "scrollW": 360,
+   "scrollH": 800,
+   "bodyScrollW": 360,
+   "chrome": {
+    "header": 52,
+    "top": 0,
+    "mnav": 0,
+    "chips": 0,
+    "status": 0,
+    "hub": 55
+   },
+   "stage": {
+    "top": 188,
+    "h": 557,
+    "w": 360
+   },
+   "topScroll": [
+    675,
+    360
+   ],
+   "over": [],
+   "overN": 0,
+   "small": [
+    "<a>HYPE 29×16",
+    ".an-ind<a>Derivatives 66×15",
+    "<a>LINK 29×16",
+    ".an-ind<a>Services 50×15",
+    "<a>NEAR 29×16",
+    ".an-ind<a>Bridge 39×15",
+    "<a>UNI 22×16",
+    ".an-ind<a>Dexs 28×15",
+    "<a>XAUT 29×16",
+    ".an-ind<a>RWA 27×15",
+    "<a>SUI 22×16",
+    ".an-ind<a>Canonical Bridge 101×15",
+    "<a>BTW 22×16",
+    ".an-ind<a>Basis Trading 78×15",
+    "<a>RAIN 29×16",
+    ".an-ind<a>Prediction Market 104×15",
+    "<a>AAVE 29×16",
+    ".an-ind<a>Lending 47×15",
+    "<a>ENA 22×16",
+    "<a>ONDO 29×16",
+    "<a>JST 22×16",
+    ".an-ind<a>Liquid Staking 84×15"
+   ],
+   "smallN": 24,
+   "tiny": [],
+   "tinyN": 0,
+   "docScrollW": 360
+  },
+  "hub-news": {
+   "vw": 360,
+   "vh": 800,
+   "scrollW": 360,
+   "scrollH": 800,
+   "bodyScrollW": 360,
+   "chrome": {
+    "header": 52,
+    "top": 0,
+    "mnav": 0,
+    "chips": 0,
+    "status": 0,
+    "hub": 55
+   },
+   "stage": {
+    "top": 188,
+    "h": 557,
+    "w": 360
+   },
+   "topScroll": [
+    675,
+    360
+   ],
+   "over": [],
+   "overN": 0,
+   "small": [
+    "<a>Thị trường → 89×18",
+    "<a>MarketWatch 79×18",
+    ".nw-ttl<a>Economic calendar: 302×39",
+    ".nw-ttl<a>To win the pizza w 302×39"
+   ],
+   "smallN": 8,
+   "tiny": [],
+   "tinyN": 0,
+   "docScrollW": 360
+  },
+  "hub-training": {
+   "vw": 360,
+   "vh": 800,
+   "scrollW": 360,
+   "scrollH": 800,
+   "bodyScrollW": 360,
+   "chrome": {
+    "header": 52,
+    "top": 0,
+    "mnav": 0,
+    "chips": 0,
+    "status": 0,
+    "hub": 55
+   },
+   "stage": {
+    "top": 188,
+    "h": 557,
+    "w": 360
+   },
+   "topScroll": [
+    675,
+    360
+   ],
+   "over": [],
+   "overN": 0,
+   "small": [
+    "#tv-attr-logo<a> 35×19",
+    "<button>Vốn gốc 71×36",
+    "<button>Vốn hiện tại 91×36"
+   ],
+   "smallN": 3,
+   "tiny": [],
+   "tinyN": 0,
+   "docScrollW": 360
+  },
+  "hub-quant": {
+   "vw": 360,
+   "vh": 800,
+   "scrollW": 360,
+   "scrollH": 800,
+   "bodyScrollW": 360,
+   "chrome": {
+    "header": 52,
+    "top": 0,
+    "mnav": 0,
+    "chips": 0,
+    "status": 0,
+    "hub": 55
+   },
+   "stage": {
+    "top": 188,
+    "h": 557,
+    "w": 360
+   },
+   "topScroll": [
+    675,
+    360
+   ],
+   "over": [],
+   "overN": 0,
+   "small": [
+    "#qnt-stepbar<input> 13×13",
+    "#tv-attr-logo<a> 35×19"
+   ],
+   "smallN": 3,
+   "tiny": [],
+   "tinyN": 0,
+   "docScrollW": 360
+  },
+  "hub-bds": {
+   "vw": 360,
+   "vh": 800,
+   "scrollW": 360,
+   "scrollH": 800,
+   "bodyScrollW": 360,
+   "chrome": {
+    "header": 52,
+    "top": 0,
+    "mnav": 0,
+    "chips": 0,
+    "status": 0,
+    "hub": 55
+   },
+   "stage": {
+    "top": 188,
+    "h": 557,
+    "w": 360
+   },
+   "topScroll": [
+    675,
+    360
+   ],
+   "over": [],
+   "overN": 0,
+   "small": [],
+   "smallN": 0,
+   "tiny": [
+    "<text>LCu 9px",
+    "<text>LCa 9px",
+    "<text>TQ 9px",
+    "<text>CB 9px",
+    "<text>ĐB 9px",
+    "<text>SL 9px",
+    "<text>PT 9px",
+    "<text>TN 9px",
+    "<text>LS 9px",
+    "<text>HN 9px",
+    "<text>BN 9px",
+    "<text>QNi 9px",
+    "<text>NB 9px",
+    "<text>HY 9px",
+    "<text>HP 9px",
+    "<text>TH 9px",
+    "<text>NA 9px",
+    "<text>HT 9px",
+    "<text>QT 9px",
+    "<text>Huế 9px",
+    "<text>ĐN 9px",
+    "<text>QNg 9px",
+    "<text>GL 9px",
+    "<text>ĐL 9px",
+    "<text>LĐ 9px",
+    "<text>KH 9px",
+    "<text>Q.Đ. Hoàng Sa 9.5px",
+    "<text>(Việt Nam) 9.5px"
+   ],
+   "tinyN": 28,
+   "docScrollW": 360
+  },
+  "hub-wiki": {
+   "vw": 360,
+   "vh": 800,
+   "scrollW": 360,
+   "scrollH": 800,
+   "bodyScrollW": 360,
+   "chrome": {
+    "header": 52,
+    "top": 0,
+    "mnav": 0,
+    "chips": 0,
+    "status": 0,
+    "hub": 55
+   },
+   "stage": {
+    "top": 188,
+    "h": 557,
+    "w": 360
+   },
+   "topScroll": [
+    675,
+    360
+   ],
+   "over": [],
+   "overN": 0,
+   "small": [
+    ".hw-mtitle<a>BackComTrader Wiki 244×23"
+   ],
+   "smallN": 1,
+   "tiny": [],
+   "tinyN": 0,
+   "docScrollW": 360
+  },
+  "hub-more": {
+   "vw": 360,
+   "vh": 800,
+   "scrollW": 360,
+   "scrollH": 800,
+   "bodyScrollW": 360,
+   "chrome": {
+    "header": 52,
+    "top": 48,
+    "mnav": 40,
+    "chips": 48,
+    "status": 0,
+    "hub": 55
+   },
+   "stage": {
+    "top": 188,
+    "h": 557,
+    "w": 360
+   },
+   "topScroll": [
+    675,
+    360
+   ],
+   "over": [],
+   "overN": 0,
+   "small": [],
+   "smallN": 0,
+   "tiny": [],
+   "tinyN": 0
+  },
+  "ov-settings": {
+   "vw": 360,
+   "vh": 800,
+   "scrollW": 360,
+   "scrollH": 800,
+   "bodyScrollW": 360,
+   "chrome": {
+    "header": 52,
+    "top": 48,
+    "mnav": 40,
+    "chips": 48,
+    "status": 0,
+    "hub": 55
+   },
+   "stage": {
+    "top": 188,
+    "h": 557,
+    "w": 360
+   },
+   "topScroll": [
+    675,
+    360
+   ],
+   "over": [],
+   "overN": 0,
+   "small": [
+    "#hub-theme-sw.hub-sw<button> 46×27"
+   ],
+   "smallN": 1,
+   "tiny": [],
+   "tinyN": 0
+  },
+  "ov-notify": {
+   "missing": ".hub-ov:not([hidden])"
+  }
+ },
+ "land": {
+  "name": "Landscape phone",
+  "viewport": {
+   "width": 844,
+   "height": 390
+  },
+  "errors": [],
+  "chart": {
+   "vw": 844,
+   "vh": 390,
+   "scrollW": 844,
+   "scrollH": 390,
+   "bodyScrollW": 844,
+   "chrome": {
+    "header": 0,
+    "top": 44,
+    "mnav": 44,
+    "chips": 0,
+    "status": 0,
+    "hub": 43
+   },
+   "stage": {
+    "top": 44,
+    "h": 303,
+    "w": 844
+   },
+   "topScroll": [
+    675,
+    607
+   ],
+   "over": [],
+   "overN": 0,
+   "small": [
+    "#tv-attr-logo<a> 35×19",
+    ".ch-lsym<button>XAUUSD 71×40"
+   ],
+   "smallN": 2,
+   "tiny": [],
+   "tinyN": 0
+  },
+  "dpr": {
+   "css": 770,
+   "px": 770,
+   "dpr": 3
+  },
+  "touchAction": {
+   "stage": "none",
+   "canvas": "auto",
+   "userSelect": "none",
+   "viewport": "width=device-width, initial-scale=1, viewport-fit=cover"
+  },
+  "search": {
+   "box": [
+    0,
+    0,
+    844,
+    390
+   ],
+   "close": "44×44",
+   "scrollW": 844,
+   "probe": {
+    "vw": 844,
+    "vh": 390,
+    "scrollW": 844,
+    "scrollH": 390,
+    "bodyScrollW": 844,
+    "chrome": {
+     "header": 0,
+     "top": 44,
+     "mnav": 44,
+     "chips": 0,
+     "status": 0,
+     "hub": 43
+    },
+    "stage": {
+     "top": 44,
+     "h": 303,
+     "w": 844
+    },
+    "topScroll": [
+     675,
+     607
+    ],
+    "over": [],
+    "overN": 0,
+    "small": [],
+    "smallN": 0,
+    "tiny": [],
+    "tinyN": 0
+   }
+  },
+  "indicators": {
+   "box": [
+    0,
+    0,
+    844,
+    390
+   ],
+   "close": "44×44",
+   "scrollW": 844,
+   "probe": {
+    "vw": 844,
+    "vh": 390,
+    "scrollW": 844,
+    "scrollH": 390,
+    "bodyScrollW": 844,
+    "chrome": {
+     "header": 0,
+     "top": 44,
+     "mnav": 44,
+     "chips": 0,
+     "status": 0,
+     "hub": 43
+    },
+    "stage": {
+     "top": 44,
+     "h": 303,
+     "w": 844
+    },
+    "topScroll": [
+     675,
+     607
+    ],
+    "over": [],
+    "overN": 0,
+    "small": [],
+    "smallN": 0,
+    "tiny": [],
+    "tinyN": 0
+   }
+  },
+  "settings": {
+   "box": [
+    0,
+    0,
+    844,
+    390
+   ],
+   "close": "44×44",
+   "scrollW": 844,
+   "probe": {
+    "vw": 844,
+    "vh": 390,
+    "scrollW": 844,
+    "scrollH": 390,
+    "bodyScrollW": 844,
+    "chrome": {
+     "header": 0,
+     "top": 44,
+     "mnav": 44,
+     "chips": 0,
+     "status": 0,
+     "hub": 43
+    },
+    "stage": {
+     "top": 44,
+     "h": 303,
+     "w": 844
+    },
+    "topScroll": [
+     675,
+     607
+    ],
+    "over": [],
+    "overN": 0,
+    "small": [
+     "#cs-bgsite<input> 22×42"
+    ],
+    "smallN": 1,
+    "tiny": [],
+    "tinyN": 0
+   }
+  },
+  "alerts": {
+   "box": [
+    0,
+    0,
+    844,
+    390
+   ],
+   "close": "44×44",
+   "scrollW": 844,
+   "probe": {
+    "vw": 844,
+    "vh": 390,
+    "scrollW": 844,
+    "scrollH": 390,
+    "bodyScrollW": 844,
+    "chrome": {
+     "header": 0,
+     "top": 44,
+     "mnav": 44,
+     "chips": 0,
+     "status": 0,
+     "hub": 43
+    },
+    "stage": {
+     "top": 44,
+     "h": 303,
+     "w": 844
+    },
+    "topScroll": [
+     675,
+     607
+    ],
+    "over": [],
+    "overN": 0,
+    "small": [
+     "#ch-al-rep<input> 22×42"
+    ],
+    "smallN": 1,
+    "tiny": [],
+    "tinyN": 0
+   }
+  },
+  "layout": {
+   "box": [
+    404,
+    31,
+    440,
+    359
+   ],
+   "close": null,
+   "scrollW": 844,
+   "probe": {
+    "vw": 844,
+    "vh": 390,
+    "scrollW": 844,
+    "scrollH": 390,
+    "bodyScrollW": 844,
+    "chrome": {
+     "header": 0,
+     "top": 44,
+     "mnav": 44,
+     "chips": 0,
+     "status": 0,
+     "hub": 43
+    },
+    "stage": {
+     "top": 44,
+     "h": 303,
+     "w": 844
+    },
+    "topScroll": [
+     675,
+     607
+    ],
+    "over": [],
+    "overN": 0,
+    "small": [
+     "<input> 22×22"
+    ],
+    "smallN": 5,
+    "tiny": [],
+    "tinyN": 0
+   }
+  },
+  "watchlist": {
+   "box": [
+    464,
+    0,
+    380,
+    390
+   ],
+   "close": "40×40",
+   "scrollW": 844,
+   "probe": {
+    "vw": 844,
+    "vh": 390,
+    "scrollW": 844,
+    "scrollH": 390,
+    "bodyScrollW": 844,
+    "chrome": {
+     "header": 0,
+     "top": 44,
+     "mnav": 44,
+     "chips": 0,
+     "status": 0,
+     "hub": 43
+    },
+    "stage": {
+     "top": 44,
+     "h": 303,
+     "w": 844
+    },
+    "topScroll": [
+     675,
+     607
+    ],
+    "over": [],
+    "overN": 0,
+    "small": [],
+    "smallN": 0,
+    "tiny": [],
+    "tinyN": 0
+   }
+  },
+  "draw": {
+   "box": [
+    0,
+    0,
+    844,
+    347
+   ],
+   "close": "40×40",
+   "scrollW": 844,
+   "probe": {
+    "vw": 844,
+    "vh": 390,
+    "scrollW": 844,
+    "scrollH": 390,
+    "bodyScrollW": 844,
+    "chrome": {
+     "header": 0,
+     "top": 44,
+     "mnav": 44,
+     "chips": 0,
+     "status": 0,
+     "hub": 43
+    },
+    "stage": {
+     "top": 44,
+     "h": 303,
+     "w": 844
+    },
+    "topScroll": [
+     675,
+     607
+    ],
+    "over": [],
+    "overN": 0,
+    "small": [
+     ".ch-rg-more<button> 18×18",
+     "#tv-attr-logo<a> 35×19",
+     ".ch-lsym<button>XAUUSD 71×40"
+    ],
+    "smallN": 10,
+    "tiny": [],
+    "tinyN": 0
+   }
+  },
+  "hub-signal": {
+   "vw": 844,
+   "vh": 390,
+   "scrollW": 844,
+   "scrollH": 390,
+   "bodyScrollW": 844,
+   "chrome": {
+    "header": 0,
+    "top": 0,
+    "mnav": 0,
+    "chips": 0,
+    "status": 0,
+    "hub": 43
+   },
+   "stage": {
+    "top": 44,
+    "h": 303,
+    "w": 844
+   },
+   "topScroll": [
+    675,
+    607
+   ],
+   "over": [],
+   "overN": 0,
+   "small": [
+    ".sig-back<button> 32×32",
+    ".sig-note<button>Lưu ý 75×34",
+    ".sig-out<button>Phân tích cơ bản 153×34",
+    ".sig-pri<button>Mở biểu đồ 117×34",
+    ".sig-wl-mgr<button> 34×32",
+    ".sig-wl-add<button>+ Thêm BTC 97×26",
+    ".sig-wl-plus<button>+ 30×26",
+    "#tv-attr-logo<a> 35×19",
+    ".sig-tab.is-on<button>▮ Lệnh đang mở (1) 149×35",
+    ".sig-tab<button>▤ Lịch sử tín hiệu 164×35"
+   ],
+   "smallN": 10,
+   "tiny": [
+    ".sig-chip<div>Bitcoin 1H · Trạng 11px",
+    ".is-sideways<b>ĐI NGANG 11px",
+    ".sig-cd.cd-dn<div>31:23 10px"
+   ],
+   "tinyN": 3,
+   "docScrollW": 844
+  },
+  "hub-structure": {
+   "vw": 844,
+   "vh": 390,
+   "scrollW": 844,
+   "scrollH": 390,
+   "bodyScrollW": 844,
+   "chrome": {
+    "header": 0,
+    "top": 0,
+    "mnav": 0,
+    "chips": 0,
+    "status": 0,
+    "hub": 43
+   },
+   "stage": {
+    "top": 44,
+    "h": 303,
+    "w": 844
+   },
+   "topScroll": [
+    675,
+    607
+   ],
+   "over": [],
+   "overN": 0,
+   "small": [
+    ".ms-ddb<button>BTC ▾ 58×36",
+    ".ms-ddb<button>15m ▾ 58×36",
+    ".ms-sq<button> 32×36",
+    ".ms-lay<button>Footprint 71×36",
+    ".ms-lay<button>CVD 43×36",
+    ".ms-lay.is-on<button>Big Tape 67×36",
+    ".ms-lay<button>OB Spot 65×36",
+    ".ms-lay<button>OB Perp 64×36",
+    ".ms-lay.ms-liqbtn<button>Liq ▾ 47×36",
+    "<input> 120×24",
+    "<input> 13×13",
+    ".ms-focus<button> 30×32"
+   ],
+   "smallN": 14,
+   "tiny": [
+    "<span>Tape ≥$5.0M 11.5px",
+    "<label>GEX lv 11px",
+    "<label>Vol 11px",
+    "<label>GEX History 11px",
+    "<i>Spot 9.5px",
+    "<i>Net GEX 9.5px",
+    "<i>0DTE 9.5px",
+    "<i>Call GEX 9.5px",
+    "<i>Put GEX 9.5px",
+    "<i>P/C 9.5px",
+    "<i>Flip 9.5px",
+    "<i>Max Pain 9.5px",
+    "<i>Pin 9.5px",
+    "<i>ATM IV 9.5px",
+    "<i>1σ 9.5px",
+    "<i>Vanna 9.5px",
+    "<i>Charm 9.5px",
+    "<span>93,000 10px",
+    "<span>92,000 10px",
+    "<span>91,000 10px",
+    "<span>90,000 10px",
+    "<span>89,000 10px",
+    "<span>88,000 10px",
+    "<span>87,000 10px",
+    "<span>86,000 10px",
+    "<span>85,000 10px",
+    "<span>84,000 10px",
+    "<span>83,000 10px",
+    "<span>82,000 10px",
+    "<span>81,000 10px"
+   ],
+   "tinyN": 39,
+   "docScrollW": 844
+  },
+  "hub-analysis": {
+   "vw": 844,
+   "vh": 390,
+   "scrollW": 844,
+   "scrollH": 390,
+   "bodyScrollW": 844,
+   "chrome": {
+    "header": 0,
+    "top": 0,
+    "mnav": 0,
+    "chips": 0,
+    "status": 0,
+    "hub": 43
+   },
+   "stage": {
+    "top": 44,
+    "h": 303,
+    "w": 844
+   },
+   "topScroll": [
+    675,
+    607
+   ],
+   "over": [],
+   "overN": 0,
+   "small": [
+    "<input> 309×36",
+    ".an-btn.an-btn-block<button>Xóa bộ lọc 256×34",
+    "<input> 256×34",
+    "<a>HYPE 30×17",
+    ".an-ind<a>Derivatives 66×15",
+    "<a>LINK 30×17",
+    ".an-ind<a>Services 50×15",
+    "<a>NEAR 30×17",
+    ".an-ind<a>Bridge 39×15",
+    "<a>UNI 23×17",
+    ".an-ind<a>Dexs 28×15",
+    "<a>XAUT 30×17",
+    ".an-ind<a>RWA 27×15"
+   ],
+   "smallN": 13,
+   "tiny": [
+    ".an-car<i>▾ 10px",
+    "<h4>Tìm dự án 11px",
+    "<h4>Loại 11px",
+    "<th>Symbol 11px",
+    "<th>Tên 11px",
+    "<th>Loại 11px",
+    ".r<th>Giá ($) 11px",
+    ".r.on<th>Vốn hóa (M$) ▼ 11px",
+    "<i>▼ 11px",
+    ".r<th>Doanh thu 1 năm (M 11px",
+    ".r<th>TVL (M$) 11px",
+    ".r<th>P/E 11px",
+    ".r<th>Lợi suất thực (%) 11px",
+    "<th>Moat 11px"
+   ],
+   "tinyN": 14,
+   "docScrollW": 844
+  },
+  "hub-news": {
+   "vw": 844,
+   "vh": 390,
+   "scrollW": 844,
+   "scrollH": 390,
+   "bodyScrollW": 844,
+   "chrome": {
+    "header": 0,
+    "top": 0,
+    "mnav": 0,
+    "chips": 0,
+    "status": 0,
+    "hub": 43
+   },
+   "stage": {
+    "top": 44,
+    "h": 303,
+    "w": 844
+   },
+   "topScroll": [
+    675,
+    607
+   ],
+   "over": [],
+   "overN": 0,
+   "small": [
+    "<input> 520×39",
+    "<a>Thị trường → 89×18",
+    ".nw-ttl<a>Remembering Warren 721×20",
+    "<a>MarketWatch 76×17",
+    ".nw-ttl<a>Economic calendar: 563×20",
+    ".nw-ttl<a>‘It was 8 years of 682×20"
+   ],
+   "smallN": 8,
+   "tiny": [
+    ".nw-tier.nw-t-news<span>Tin tức 10px",
+    ".nw-meta<p>MarketWatch · 7 ph 11.5px",
+    "<a>MarketWatch 11.5px",
+    ".nw-meta<p>MarketWatch · 9 ph 11.5px",
+    ".nw-meta<p>MarketWatch · 13 p 11.5px"
+   ],
+   "tinyN": 9,
+   "docScrollW": 844
+  },
+  "hub-training": {
+   "vw": 844,
+   "vh": 390,
+   "scrollW": 844,
+   "scrollH": 390,
+   "bodyScrollW": 844,
+   "chrome": {
+    "header": 0,
+    "top": 0,
+    "mnav": 0,
+    "chips": 0,
+    "status": 0,
+    "hub": 43
+   },
+   "stage": {
+    "top": 44,
+    "h": 303,
+    "w": 844
+   },
+   "topScroll": [
+    675,
+    607
+   ],
+   "over": [],
+   "overN": 0,
+   "small": [
+    ".trn-btn<button>▯ Lệnh 68×32",
+    ".trn-btn.trn-sq<button>? 32×32",
+    "#trn-sym.trn-sel<select>BTCETHSOLBNBXRPDOG 92×32",
+    "#trn-tf.trn-sel<select>1m3m5m15m30m1h4h6h 70×32",
+    "#trn-htf.trn-sel<select>HTF OffHTF 15mHTF  92×32",
+    "#trn-htf2.trn-sel<select>HTF2 OffHTF2 15mHT 92×32",
+    "#trn-layout.trn-sel.trn-hide-m<select>▤ 2 dòng▥ 2 cột▥ 3 100×32",
+    ".trn-btn<button>⛶ Y 44×32",
+    "#trn-bars.trn-sel<select>🕯️ Nến📊 Heikin📈 92×32",
+    ".trn-btn<button>Phiên 56×32",
+    ".trn-btn.trn-play<button>▶ Play 86×32",
+    ".trn-btn<button>Step 51×32",
+    "#trn-speed.trn-sel<select>1×2×3×5×20×100×500 64×32",
+    ".trn-btn.trn-live-btn<button>📡 Demo Live 107×32",
+    ".trn-btn.trn-sq<button>⚙ 32×32",
+    "#trn-date<input> 188×32",
+    ".trn-btn<button>Jump 54×32",
+    ".trn-btn<button>Random 73×32",
+    ".trn-btn<button>Stop 52×32",
+    "<button>↖ 32×32",
+    "<button>╱ 32×32",
+    "<button>↗ 32×32",
+    "<button>─ 32×32",
+    "<button>⟶ 32×32",
+    "<button>▭ 32×32",
+    "<button>Fib 32×32",
+    "<button>▲ 32×32",
+    "<button>▼ 32×32",
+    "<button>T 32×32",
+    "#tv-attr-logo<a> 35×19",
+    "<summary>Đặt lệnh 296×39",
+    "<button>Market 95×30",
+    "<button>Limit 95×30",
+    "<button>Stop 95×30",
+    "#trn-size<input> 208×32",
+    "#trn-sl<input> 208×32",
+    "#trn-tp<input> 208×32",
+    "<button>Vốn gốc 63×23",
+    "<button>Vốn hiện tại 81×23",
+    "<button>0.3% 46×28"
+   ],
+   "smallN": 47,
+   "tiny": [
+    "<summary>Đặt lệnh 11px",
+    "<span>Tự tính khối lượng 11.5px",
+    "<button>Vốn gốc 11px",
+    "<button>Vốn hiện tại 11px",
+    "<button>0.3% 11.5px",
+    "<button>0.5% 11.5px",
+    "<button>0.7% 11.5px",
+    "<button>1% 11.5px",
+    "<button>2% 11.5px",
+    "<button>3% 11.5px"
+   ],
+   "tinyN": 10,
+   "docScrollW": 844
+  },
+  "hub-quant": {
+   "vw": 844,
+   "vh": 390,
+   "scrollW": 844,
+   "scrollH": 390,
+   "bodyScrollW": 844,
+   "chrome": {
+    "header": 0,
+    "top": 0,
+    "mnav": 0,
+    "chips": 0,
+    "status": 0,
+    "hub": 43
+   },
+   "stage": {
+    "top": 44,
+    "h": 303,
+    "w": 844
+   },
+   "topScroll": [
+    675,
+    607
+   ],
+   "over": [],
+   "overN": 0,
+   "small": [
+    ".is-on<button>Backtester 91×26",
+    "<button>📖 Docs 74×26",
+    "<button>↗ Luyện tay (Train 156×26",
+    "#qnt-sym<input> 150×30",
+    "#qnt-of<select>Không dùng footpri 286×30",
+    "#qnt-tf<select>5m15m30m1h2h4h6h8h 61×30",
+    "#qnt-from<input> 143×30",
+    "#qnt-to<input> 143×30",
+    ".qnt-btn<button>⇥ Latest 78×30",
+    "#qnt-range.qnt-sel<select>Range…YTD1 năm2 nă 83×30",
+    "#qnt-cash<input> 84×30",
+    "#qnt-slip<input> 84×30",
+    "#qnt-fee<input> 84×30",
+    "#qnt-fmode<select>Lịch sử (nếu có)Mứ 173×30",
+    "#qnt-fund<input> 84×30",
+    ".qnt-link<button>0,01% / vòng 77×18",
+    "#qnt-risk<input> 84×30",
+    ".qnt-btn<button>Sweep 66×30",
+    ".qnt-btn<button>Matrix 64×30",
+    ".qnt-btn<button>Stats 57×30",
+    ".qnt-btn<button>Market Lab 94×30",
+    ".qnt-btn<button>History 68×30",
+    ".qnt-btn<button>Import .js 82×30",
+    ".qnt-btn<button>↺ Reset 72×30",
+    "#qnt-strat<select>✎ (bản nháp hiện t 203×30",
+    ".qnt-ib<button>💾 30×30",
+    ".qnt-ib<button>⧉ 30×30",
+    ".qnt-ib<button>🕘 30×30",
+    ".qnt-ib<button>🗑 30×30",
+    ".qnt-ib<button>⟲ 30×30",
+    ".qnt-ib<button>↶ 30×30",
+    ".qnt-ib<button>↷ 30×30",
+    ".qnt-btn<button>≡ Format 80×30",
+    ".qnt-btn<button></> Compile 99×30",
+    ".qnt-btn.qnt-run<button>▶ Run 84×30",
+    ".qnt-btn<button>📈 Apply to Chart 135×30",
+    ".qnt-btn<button>⚙ Debug 78×30",
+    "#qnt-stepbar<input> 13×13"
+   ],
+   "smallN": 38,
+   "tiny": [
+    ".qnt-f<label>Symbol XAUUSD · Hy 11.5px",
+    ".qnt-f<label>Order flow Không d 11.5px",
+    ".qnt-f<label>TF 5m15m30m1h2h4h6 11.5px",
+    ".qnt-f<label>From 11.5px",
+    ".qnt-f<label>To 11.5px",
+    ".qnt-f<label>Initial $ 11.5px",
+    ".qnt-f<label>Slip(%) 11.5px",
+    ".qnt-f<label>Fee(%) 11.5px",
+    ".qnt-f<label>Swap/Funding Lịch  11.5px",
+    ".qnt-f<label>Funding(%/8h) 11.5px",
+    ".qnt-f<label>Risk(%) 11.5px",
+    ".qnt-f<label>Strategy ✎ (bản nh 11.5px"
+   ],
+   "tinyN": 12,
+   "docScrollW": 844
+  },
+  "hub-bds": {
+   "vw": 844,
+   "vh": 390,
+   "scrollW": 844,
+   "scrollH": 390,
+   "bodyScrollW": 844,
+   "chrome": {
+    "header": 0,
+    "top": 0,
+    "mnav": 0,
+    "chips": 0,
+    "status": 0,
+    "hub": 43
+   },
+   "stage": {
+    "top": 44,
+    "h": 303,
+    "w": 844
+   },
+   "topScroll": [
+    675,
+    607
+   ],
+   "over": [],
+   "overN": 0,
+   "small": [],
+   "smallN": 0,
+   "tiny": [
+    "<text>LCu 9px",
+    "<text>LCa 9px",
+    "<text>TQ 9px",
+    "<text>CB 9px",
+    "<text>ĐB 9px",
+    "<text>SL 9px",
+    "<text>PT 9px",
+    "<text>TN 9px",
+    "<text>LS 9px",
+    "<text>HN 9px",
+    "<text>BN 9px",
+    "<text>QNi 9px",
+    "<text>NB 9px",
+    "<text>HY 9px",
+    "<text>HP 9px",
+    ".bd-foot<p>Giá rao bán (giá c 11px"
+   ],
+   "tinyN": 16,
+   "docScrollW": 844
+  },
+  "hub-wiki": {
+   "vw": 844,
+   "vh": 390,
+   "scrollW": 844,
+   "scrollH": 390,
+   "bodyScrollW": 844,
+   "chrome": {
+    "header": 0,
+    "top": 0,
+    "mnav": 0,
+    "chips": 0,
+    "status": 0,
+    "hub": 43
+   },
+   "stage": {
+    "top": 44,
+    "h": 303,
+    "w": 844
+   },
+   "topScroll": [
+    675,
+    607
+   ],
+   "over": [],
+   "overN": 0,
+   "small": [
+    ".hw-ibtn<button> 36×36",
+    "<summary>Điều hướng2 211×34",
+    "<a>Bắt đầu từ đây 187×28",
+    "<a>Cách dùng wiki 187×28",
+    "<summary>Thị trường & sản p 211×34",
+    "<a>Đòn bẩy 187×28",
+    "<summary>Chi phí & hoàn phí 211×34",
+    "<a>Chi phí thật mỗi l 187×28",
+    "<summary>Lệnh & khớp lệnh8 211×34"
+   ],
+   "smallN": 10,
+   "tiny": [
+    "<kbd>Ctrl K 11px",
+    ".hw-h3<h3>Nội dung 11px",
+    ".hw-eyebrow<p>Kiến thức 11px",
+    ".hw-sec<h2>Điều hướng 11px"
+   ],
+   "tinyN": 5,
+   "docScrollW": 844
+  },
+  "hub-more": {
+   "vw": 844,
+   "vh": 390,
+   "scrollW": 844,
+   "scrollH": 390,
+   "bodyScrollW": 844,
+   "chrome": {
+    "header": 0,
+    "top": 0,
+    "mnav": 0,
+    "chips": 0,
+    "status": 0,
+    "hub": 43
+   },
+   "stage": {
+    "top": 44,
+    "h": 303,
+    "w": 844
+   },
+   "topScroll": [
+    675,
+    607
+   ],
+   "over": [],
+   "overN": 0,
+   "small": [],
+   "smallN": 0,
+   "tiny": [
+    ".hub-pop-h<div>Công cụ khác 10.5px"
+   ],
+   "tinyN": 1
+  },
+  "ov-settings": {
+   "vw": 844,
+   "vh": 390,
+   "scrollW": 844,
+   "scrollH": 390,
+   "bodyScrollW": 844,
+   "chrome": {
+    "header": 0,
+    "top": 0,
+    "mnav": 0,
+    "chips": 0,
+    "status": 0,
+    "hub": 43
+   },
+   "stage": {
+    "top": 44,
+    "h": 303,
+    "w": 844
+   },
+   "topScroll": [
+    675,
+    607
+   ],
+   "over": [],
+   "overN": 0,
+   "small": [
+    "#hub-theme-sw.hub-sw<button> 46×27"
+   ],
+   "smallN": 1,
+   "tiny": [
+    ".hub-sec<h3>Giao diện 11px",
+    ".hub-sec<h3>Khác 11px"
+   ],
+   "tinyN": 2
+  },
+  "ov-notify": {
+   "missing": ".hub-ov:not([hidden])"
+  }
+ },
+ "tab": {
+  "name": "Tablet",
+  "viewport": {
+   "width": 768,
+   "height": 1024
+  },
+  "errors": [],
+  "chart": {
+   "vw": 768,
+   "vh": 1024,
+   "scrollW": 768,
+   "scrollH": 1024,
+   "bodyScrollW": 768,
+   "chrome": {
+    "header": 52,
+    "top": 48,
+    "mnav": 40,
+    "chips": 48,
+    "status": 0,
+    "hub": 55
+   },
+   "stage": {
+    "top": 188,
+    "h": 781,
+    "w": 768
+   },
+   "topScroll": [
+    768,
+    768
+   ],
+   "over": [
+    ".bc-glass-menu.bc-glass-menu--drawer<div>Trang ChủBackcomFo [724..774]"
+   ],
+   "overN": 1,
+   "small": [
+    ".bc-logo-link<a> 134×22",
+    ".bc-icon-btn.bc-press<button> 36×36",
+    ".bc-lang-sum<summary>Tiếng Việt 119×32",
+    ".bc-lang-opt<a>English 150×32",
+    ".bc-lang-opt.is-current<a>Tiếng Việt 150×32",
+    ".bc-acct-btn<button>QMQA Mobile 136×36",
+    ".bc-burger-btn<summary> 36×36",
+    ".bc-sub-link.bc-dr-item<a>Trang Chủ 24×69",
+    ".bc-sub-link.bc-dr-item<summary>Backcom 24×47",
+    ".bc-sub-link.bc-dr-link<a>ForexTổng hợp sàn  24×137",
+    ".bc-sub-link.bc-dr-link<a>VIP ProgramƯu đãi  24×174",
+    ".bc-sub-link.bc-dr-link<a>Chương Trình Khuyế 24×247",
+    ".bc-sub-link.bc-dr-item<summary>Sản Phẩm 24×69",
+    ".bc-dr-chip<a>Exness 66×30",
+    ".bc-dr-chip<a>XM 42×30",
+    ".bc-dr-chip<a>Vantage 76×30",
+    ".bc-dr-chip<a>App 49×30",
+    ".bc-sub-link.bc-dr-link<a>Copy TradingSoonSa 24×174",
+    ".bc-sub-link.bc-dr-link<a>Nam Anh EAMớiApp M 24×276",
+    ".bc-sub-link.bc-dr-item<summary>Công Cụ 24×69",
+    ".bc-sub-link.bc-dr-link<a>Công Cụ Giao Dịch 24×96",
+    ".bc-sub-link.bc-dr-link<a>Kiểm Tra Tài Khoản 24×214",
+    ".bc-sub-link.bc-dr-link<a>Giờ Giao Dịch Fore 24×96",
+    ".bc-sub-link.bc-dr-link<a>Tính Khối Lượng Và 24×116",
+    ".bc-sub-link.bc-dr-link<a>Lịch Kinh Tế 24×76",
+    ".bc-sub-link.bc-dr-link<a>Mô Hình Nến Nhật 24×96",
+    ".bc-sub-link.bc-dr-item<a>Blog 24×47",
+    ".bc-sub-link.bc-dr-item<summary>Liên Hệ 24×69",
+    ".bc-sub-link.bc-dr-link<a>Liên HệKênh hỗ trợ 24×124",
+    ".bc-sub-link.bc-dr-link<a>Trở Thành Đối TácH 24×164",
+    ".bc-acct-link<a>BackComTrader App 26×44",
+    ".bc-acct-link<a>Biểu đồ 26×44",
+    ".bc-acct-link<a>Trang chủ 26×44",
+    ".bc-acct-link.bc-acct-out<button>Đăng xuất 26×44",
+    "#tv-attr-logo<a> 35×19",
+    ".ch-lsym<button>XAUUSD 71×40"
+   ],
+   "smallN": 36,
+   "tiny": [
+    ".bc-acct-ini<span>QM 11px",
+    ".bc-badge-new<em>Soon 10px",
+    ".bc-badge-new<em>Mới 10px"
+   ],
+   "tinyN": 3
+  },
+  "dpr": {
+   "css": 694,
+   "px": 694,
+   "dpr": 2
+  },
+  "touchAction": {
+   "stage": "none",
+   "canvas": "auto",
+   "userSelect": "none",
+   "viewport": "width=device-width, initial-scale=1, viewport-fit=cover"
+  },
+  "search": {
+   "box": [
+    0,
+    0,
+    768,
+    1024
+   ],
+   "close": "44×44",
+   "scrollW": 768,
+   "probe": {
+    "vw": 768,
+    "vh": 1024,
+    "scrollW": 768,
+    "scrollH": 1024,
+    "bodyScrollW": 768,
+    "chrome": {
+     "header": 52,
+     "top": 48,
+     "mnav": 40,
+     "chips": 48,
+     "status": 0,
+     "hub": 55
+    },
+    "stage": {
+     "top": 188,
+     "h": 781,
+     "w": 768
+    },
+    "topScroll": [
+     768,
+     768
+    ],
+    "over": [],
+    "overN": 0,
+    "small": [],
+    "smallN": 0,
+    "tiny": [],
+    "tinyN": 0
+   }
+  },
+  "indicators": {
+   "box": [
+    0,
+    0,
+    768,
+    1024
+   ],
+   "close": "44×44",
+   "scrollW": 768,
+   "probe": {
+    "vw": 768,
+    "vh": 1024,
+    "scrollW": 768,
+    "scrollH": 1024,
+    "bodyScrollW": 768,
+    "chrome": {
+     "header": 52,
+     "top": 48,
+     "mnav": 40,
+     "chips": 48,
+     "status": 0,
+     "hub": 55
+    },
+    "stage": {
+     "top": 188,
+     "h": 781,
+     "w": 768
+    },
+    "topScroll": [
+     768,
+     768
+    ],
+    "over": [],
+    "overN": 0,
+    "small": [],
+    "smallN": 0,
+    "tiny": [],
+    "tinyN": 0
+   }
+  },
+  "settings": {
+   "box": [
+    0,
+    0,
+    768,
+    1024
+   ],
+   "close": "44×44",
+   "scrollW": 768,
+   "probe": {
+    "vw": 768,
+    "vh": 1024,
+    "scrollW": 768,
+    "scrollH": 1024,
+    "bodyScrollW": 768,
+    "chrome": {
+     "header": 52,
+     "top": 48,
+     "mnav": 40,
+     "chips": 48,
+     "status": 0,
+     "hub": 55
+    },
+    "stage": {
+     "top": 188,
+     "h": 781,
+     "w": 768
+    },
+    "topScroll": [
+     768,
+     768
+    ],
+    "over": [],
+    "overN": 0,
+    "small": [
+     "#cs-bgsite<input> 22×42"
+    ],
+    "smallN": 1,
+    "tiny": [],
+    "tinyN": 0
+   }
+  },
+  "alerts": {
+   "box": [
+    0,
+    0,
+    768,
+    1024
+   ],
+   "close": "44×44",
+   "scrollW": 768,
+   "probe": {
+    "vw": 768,
+    "vh": 1024,
+    "scrollW": 768,
+    "scrollH": 1024,
+    "bodyScrollW": 768,
+    "chrome": {
+     "header": 52,
+     "top": 48,
+     "mnav": 40,
+     "chips": 48,
+     "status": 0,
+     "hub": 55
+    },
+    "stage": {
+     "top": 188,
+     "h": 781,
+     "w": 768
+    },
+    "topScroll": [
+     768,
+     768
+    ],
+    "over": [],
+    "overN": 0,
+    "small": [
+     "#ch-al-rep<input> 22×42"
+    ],
+    "smallN": 1,
+    "tiny": [],
+    "tinyN": 0
+   }
+  },
+  "layout": {
+   "box": [
+    0,
+    628,
+    768,
+    396
+   ],
+   "close": null,
+   "scrollW": 768,
+   "probe": {
+    "vw": 768,
+    "vh": 1024,
+    "scrollW": 768,
+    "scrollH": 1024,
+    "bodyScrollW": 768,
+    "chrome": {
+     "header": 52,
+     "top": 48,
+     "mnav": 40,
+     "chips": 48,
+     "status": 0,
+     "hub": 55
+    },
+    "stage": {
+     "top": 188,
+     "h": 781,
+     "w": 768
+    },
+    "topScroll": [
+     768,
+     768
+    ],
+    "over": [],
+    "overN": 0,
+    "small": [
+     "<input> 22×22"
+    ],
+    "smallN": 5,
+    "tiny": [],
+    "tinyN": 0
+   }
+  },
+  "watchlist": {
+   "box": [
+    0,
+    184,
+    768,
+    840
+   ],
+   "close": "40×40",
+   "scrollW": 768,
+   "probe": {
+    "vw": 768,
+    "vh": 1024,
+    "scrollW": 768,
+    "scrollH": 1024,
+    "bodyScrollW": 768,
+    "chrome": {
+     "header": 52,
+     "top": 48,
+     "mnav": 40,
+     "chips": 48,
+     "status": 0,
+     "hub": 55
+    },
+    "stage": {
+     "top": 188,
+     "h": 781,
+     "w": 768
+    },
+    "topScroll": [
+     768,
+     768
+    ],
+    "over": [],
+    "overN": 0,
+    "small": [
+     "#ch-mtf-toggle.ch-mtf-toggle<button>MTF 53×32"
+    ],
+    "smallN": 1,
+    "tiny": [],
+    "tinyN": 0
+   }
+  },
+  "draw": {
+   "box": [
+    0,
+    52,
+    768,
+    917
+   ],
+   "close": "40×40",
+   "scrollW": 768,
+   "probe": {
+    "vw": 768,
+    "vh": 1024,
+    "scrollW": 768,
+    "scrollH": 1024,
+    "bodyScrollW": 768,
+    "chrome": {
+     "header": 52,
+     "top": 48,
+     "mnav": 40,
+     "chips": 48,
+     "status": 0,
+     "hub": 55
+    },
+    "stage": {
+     "top": 188,
+     "h": 781,
+     "w": 768
+    },
+    "topScroll": [
+     768,
+     768
+    ],
+    "over": [],
+    "overN": 0,
+    "small": [
+     ".ch-rg-more<button> 18×18",
+     "#tv-attr-logo<a> 35×19",
+     ".ch-lsym<button>XAUUSD 71×40"
+    ],
+    "smallN": 10,
+    "tiny": [],
+    "tinyN": 0
+   }
+  },
+  "hub-signal": {
+   "vw": 768,
+   "vh": 1024,
+   "scrollW": 768,
+   "scrollH": 1024,
+   "bodyScrollW": 768,
+   "chrome": {
+    "header": 52,
+    "top": 0,
+    "mnav": 0,
+    "chips": 0,
+    "status": 0,
+    "hub": 55
+   },
+   "stage": {
+    "top": 188,
+    "h": 781,
+    "w": 768
+   },
+   "topScroll": [
+    768,
+    768
+   ],
+   "over": [],
+   "overN": 0,
+   "small": [
+    "#tv-attr-logo<a> 35×19"
+   ],
+   "smallN": 1,
+   "tiny": [
+    ".sig-cd.cd-dn<div>30:39 11.5px",
+    "<text>giảm mạnh 9px",
+    "<text>tăng mạnh 9px"
+   ],
+   "tinyN": 3,
+   "docScrollW": 768
+  },
+  "hub-structure": {
+   "vw": 768,
+   "vh": 1024,
+   "scrollW": 768,
+   "scrollH": 1024,
+   "bodyScrollW": 768,
+   "chrome": {
+    "header": 52,
+    "top": 0,
+    "mnav": 0,
+    "chips": 0,
+    "status": 0,
+    "hub": 55
+   },
+   "stage": {
+    "top": 188,
+    "h": 781,
+    "w": 768
+   },
+   "topScroll": [
+    768,
+    768
+   ],
+   "over": [
+    ".ms-focus<button> [-60..-30]",
+    "<svg> [-53..-37]",
+    "<path> [-50..-40]",
+    ".ms-fit<button>Fit [-60..-10]"
+   ],
+   "overN": 4,
+   "small": [
+    "<input> 120×24",
+    "<input> 13×13",
+    "#tv-attr-logo<a> 35×19"
+   ],
+   "smallN": 5,
+   "tiny": [
+    ".ms-cd.cd-dn<div>0:35 9px"
+   ],
+   "tinyN": 1,
+   "docScrollW": 768
+  },
+  "hub-analysis": {
+   "vw": 768,
+   "vh": 1024,
+   "scrollW": 768,
+   "scrollH": 1024,
+   "bodyScrollW": 768,
+   "chrome": {
+    "header": 52,
+    "top": 0,
+    "mnav": 0,
+    "chips": 0,
+    "status": 0,
+    "hub": 55
+   },
+   "stage": {
+    "top": 188,
+    "h": 781,
+    "w": 768
+   },
+   "topScroll": [
+    768,
+    768
+   ],
+   "over": [],
+   "overN": 0,
+   "small": [
+    "<a>HYPE 29×16",
+    ".an-ind<a>Derivatives 66×15",
+    "<a>LINK 29×16",
+    ".an-ind<a>Services 50×15",
+    "<a>NEAR 29×16",
+    ".an-ind<a>Bridge 39×15",
+    "<a>UNI 22×16",
+    ".an-ind<a>Dexs 28×15",
+    "<a>XAUT 29×16",
+    ".an-ind<a>RWA 27×15",
+    "<a>SUI 22×16",
+    ".an-ind<a>Canonical Bridge 101×15",
+    "<a>BTW 22×16",
+    ".an-ind<a>Basis Trading 78×15",
+    "<a>RAIN 29×16",
+    ".an-ind<a>Prediction Market 104×15",
+    "<a>AAVE 29×16",
+    ".an-ind<a>Lending 47×15",
+    "<a>ENA 22×16",
+    "<a>ONDO 29×16",
+    "<a>JST 22×16",
+    ".an-ind<a>Liquid Staking 84×15",
+    "<a>VVV 22×16",
+    ".an-ind<a>Farm 30×15",
+    "<a>SKY 22×16",
+    ".an-ind<a>CDP 26×15",
+    "<a>MORPHO 43×16",
+    "<a>PUMP 29×16",
+    ".an-ind<a>Launchpad 66×15",
+    "<a>ARB 22×16",
+    ".an-ind<a>Foundation 67×15",
+    "<a>JUP 22×16",
+    "<a>RENDER 43×16",
+    ".an-ind<a>DePIN 36×15",
+    "<a>LIT 22×16",
+    "<a>CAKE 29×16",
+    "<a>ETHFI 36×16",
+    "<a>DRV 22×16",
+    ".an-ind<a>Options 47×15",
+    "<a>ZRO 22×16"
+   ],
+   "smallN": 48,
+   "tiny": [],
+   "tinyN": 0,
+   "docScrollW": 768
+  },
+  "hub-news": {
+   "vw": 768,
+   "vh": 1024,
+   "scrollW": 768,
+   "scrollH": 1024,
+   "bodyScrollW": 768,
+   "chrome": {
+    "header": 52,
+    "top": 0,
+    "mnav": 0,
+    "chips": 0,
+    "status": 0,
+    "hub": 55
+   },
+   "stage": {
+    "top": 188,
+    "h": 781,
+    "w": 768
+   },
+   "topScroll": [
+    768,
+    768
+   ],
+   "over": [],
+   "overN": 0,
+   "small": [
+    "<a>Thị trường → 89×18",
+    ".nw-ttl<a>Remembering Warren 694×39",
+    "<a>MarketWatch 79×18",
+    ".nw-ttl<a>Economic calendar: 563×20",
+    ".nw-ttl<a>‘It was 8 years of 682×20",
+    ".nw-ttl<a>To win the pizza w 509×20",
+    ".nw-ttl<a>I used air miles t 694×39",
+    "<a>Công nghệ → 93×18",
+    ".nw-ttl<a>Why Warren Buffett 694×39",
+    ".nw-ttl<a>Is the AI trade br 694×39"
+   ],
+   "smallN": 16,
+   "tiny": [],
+   "tinyN": 0,
+   "docScrollW": 768
+  },
+  "hub-training": {
+   "vw": 768,
+   "vh": 1024,
+   "scrollW": 768,
+   "scrollH": 1024,
+   "bodyScrollW": 768,
+   "chrome": {
+    "header": 52,
+    "top": 0,
+    "mnav": 0,
+    "chips": 0,
+    "status": 0,
+    "hub": 55
+   },
+   "stage": {
+    "top": 188,
+    "h": 781,
+    "w": 768
+   },
+   "topScroll": [
+    768,
+    768
+   ],
+   "over": [],
+   "overN": 0,
+   "small": [
+    "#tv-attr-logo<a> 35×19",
+    "<button>Vốn gốc 71×36",
+    "<button>Vốn hiện tại 91×36",
+    "<button>⚙ 24×24",
+    "<button>✕ 24×24"
+   ],
+   "smallN": 7,
+   "tiny": [],
+   "tinyN": 0,
+   "docScrollW": 768
+  },
+  "hub-quant": {
+   "vw": 768,
+   "vh": 1024,
+   "scrollW": 768,
+   "scrollH": 1024,
+   "bodyScrollW": 768,
+   "chrome": {
+    "header": 52,
+    "top": 0,
+    "mnav": 0,
+    "chips": 0,
+    "status": 0,
+    "hub": 55
+   },
+   "stage": {
+    "top": 188,
+    "h": 781,
+    "w": 768
+   },
+   "topScroll": [
+    768,
+    768
+   ],
+   "over": [],
+   "overN": 0,
+   "small": [
+    "#qnt-stepbar<input> 13×13",
+    "#tv-attr-logo<a> 35×19"
+   ],
+   "smallN": 3,
+   "tiny": [],
+   "tinyN": 0,
+   "docScrollW": 768
+  },
+  "hub-bds": {
+   "vw": 768,
+   "vh": 1024,
+   "scrollW": 768,
+   "scrollH": 1024,
+   "bodyScrollW": 768,
+   "chrome": {
+    "header": 52,
+    "top": 0,
+    "mnav": 0,
+    "chips": 0,
+    "status": 0,
+    "hub": 55
+   },
+   "stage": {
+    "top": 188,
+    "h": 781,
+    "w": 768
+   },
+   "topScroll": [
+    768,
+    768
+   ],
+   "over": [],
+   "overN": 0,
+   "small": [],
+   "smallN": 0,
+   "tiny": [
+    "<text>LCu 9px",
+    "<text>LCa 9px",
+    "<text>TQ 9px",
+    "<text>CB 9px",
+    "<text>ĐB 9px",
+    "<text>SL 9px",
+    "<text>PT 9px",
+    "<text>TN 9px",
+    "<text>LS 9px",
+    "<text>HN 9px",
+    "<text>BN 9px",
+    "<text>QNi 9px",
+    "<text>NB 9px",
+    "<text>HY 9px",
+    "<text>HP 9px",
+    "<text>TH 9px",
+    "<text>NA 9px",
+    "<text>HT 9px",
+    "<text>QT 9px",
+    "<text>Huế 9px",
+    "<text>ĐN 9px",
+    "<text>QNg 9px",
+    "<text>GL 9px",
+    "<text>ĐL 9px",
+    "<text>LĐ 9px",
+    "<text>KH 9px",
+    "<text>TNi 9px",
+    "<text>HCM 9px",
+    "<text>ĐNa 9px",
+    "<text>AG 9px"
+   ],
+   "tinyN": 38,
+   "docScrollW": 768
+  },
+  "hub-wiki": {
+   "vw": 768,
+   "vh": 1024,
+   "scrollW": 768,
+   "scrollH": 1024,
+   "bodyScrollW": 768,
+   "chrome": {
+    "header": 52,
+    "top": 0,
+    "mnav": 0,
+    "chips": 0,
+    "status": 0,
+    "hub": 55
+   },
+   "stage": {
+    "top": 188,
+    "h": 781,
+    "w": 768
+   },
+   "topScroll": [
+    768,
+    768
+   ],
+   "over": [],
+   "overN": 0,
+   "small": [
+    ".hw-mtitle<a>BackComTrader Wiki 652×23"
+   ],
+   "smallN": 1,
+   "tiny": [],
+   "tinyN": 0,
+   "docScrollW": 768
+  },
+  "hub-more": {
+   "vw": 768,
+   "vh": 1024,
+   "scrollW": 768,
+   "scrollH": 1024,
+   "bodyScrollW": 768,
+   "chrome": {
+    "header": 52,
+    "top": 48,
+    "mnav": 40,
+    "chips": 48,
+    "status": 0,
+    "hub": 55
+   },
+   "stage": {
+    "top": 188,
+    "h": 781,
+    "w": 768
+   },
+   "topScroll": [
+    768,
+    768
+   ],
+   "over": [],
+   "overN": 0,
+   "small": [],
+   "smallN": 0,
+   "tiny": [],
+   "tinyN": 0
+  },
+  "ov-settings": {
+   "vw": 768,
+   "vh": 1024,
+   "scrollW": 768,
+   "scrollH": 1024,
+   "bodyScrollW": 768,
+   "chrome": {
+    "header": 52,
+    "top": 48,
+    "mnav": 40,
+    "chips": 48,
+    "status": 0,
+    "hub": 55
+   },
+   "stage": {
+    "top": 188,
+    "h": 781,
+    "w": 768
+   },
+   "topScroll": [
+    768,
+    768
+   ],
+   "over": [],
+   "overN": 0,
+   "small": [
+    "#hub-theme-sw.hub-sw<button> 46×27"
+   ],
+   "smallN": 1,
+   "tiny": [],
+   "tinyN": 0
+  },
+  "ov-notify": {
+   "missing": ".hub-ov:not([hidden])"
+  }
+ }
+}

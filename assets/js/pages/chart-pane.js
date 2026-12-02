@@ -41,7 +41,7 @@
       return {
         autoSize: true,
         layout: {
-          background: { type: LWC.ColorType.Solid, color: TH.bg }, textColor: TH.text, fontFamily: TH.font, fontSize: 11, attributionLogo: i === 0,
+          background: { type: LWC.ColorType.Solid, color: TH.bg }, textColor: TH.text, fontFamily: TH.font, fontSize: ctx.isMobile() ? 12 : 11, attributionLogo: i === 0,
           panes: { separatorColor: TH.hair, separatorHoverColor: rgba(TH.accent, 0.25), enableResize: true },
         },
         grid: { vertLines: { color: TH.grid, visible: s.gridV !== false }, horzLines: { color: TH.grid, visible: s.gridH !== false } },

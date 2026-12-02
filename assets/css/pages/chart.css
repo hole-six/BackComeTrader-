@@ -297,7 +297,7 @@ body.page-chart > header, body.page-chart > .site-header { flex: none; }
   .ch-rebate span { display: none; }
   .ch-rebate { padding: 0 9px; }
 }
-@media (max-width: 820px) {
+@media (max-width: 820px), (max-height: 520px) and (pointer: coarse) {
   .ch-top { height: 44px; gap: 0; padding: 0 4px; overflow-x: auto; scrollbar-width: none; }
   .ch-top::-webkit-scrollbar { display: none; }
   .ch-sym { padding: 0 6px; font-size: 14px; flex: none; }
@@ -546,7 +546,7 @@ body.page-chart > header, body.page-chart > .site-header { flex: none; }
 .ch-app.is-embed .ch-side, .ch-app.is-embed .ch-rhandle, .ch-app.is-embed .ch-sym, .ch-app.is-embed .ch-mtf-fab, .ch-app.is-embed #ch-wl-toggle { display: none !important; }
 .ch-app.is-embed .ch-body { grid-template-columns: 46px minmax(0, 1fr); }
 
-@media (max-width: 820px) {
+@media (max-width: 820px), (max-height: 520px) and (pointer: coarse) {
   .ch-rhandle { display: none; }
   .ch-body { grid-template-columns: minmax(0, 1fr) !important; }
   .ch-wl-chips { display: flex; flex: none; height: 44px; align-items: center; gap: 6px; padding: 0 8px; overflow-x: auto; scrollbar-width: none; background: var(--color-surface-1); border-bottom: 1px solid var(--color-hairline); }
@@ -658,7 +658,7 @@ body.page-chart > header, body.page-chart > .site-header { flex: none; }
 .ch-mtf-fab[data-k="uptrend"] { border-color: var(--color-up); }
 .ch-mtf-fab[data-k="downtrend"] { border-color: var(--color-down); }
 .ch-mtf-fab[data-k="sideways"] { border-color: var(--color-warn); }
-@media (max-width: 820px) { .ch-dlg-box.is-cc { width: 100%; } .ch-app.mtf-sheet .ch-mtf-gauge { max-width: 240px; } .ch-app.mtf-sheet .ch-mtf-label { font-size: 15px; } .ch-app.mtf-sheet .ch-mtf-detail { font-size: 13px; } }
+@media (max-width: 820px), (max-height: 520px) and (pointer: coarse) { .ch-dlg-box.is-cc { width: 100%; } .ch-app.mtf-sheet .ch-mtf-gauge { max-width: 240px; } .ch-app.mtf-sheet .ch-mtf-label { font-size: 15px; } .ch-app.mtf-sheet .ch-mtf-detail { font-size: 13px; } }
 
 /* ===================== refine pass (docs/brand/UPGRADE-GUIDE.md, 2026-12-01): pro-terminal finish =====================
    Appended overrides only: same layout, same behaviour. Numbers use the number face (Inter + tabular figures),
@@ -716,7 +716,7 @@ body.page-chart > header, body.page-chart > .site-header { flex: none; }
 .ch-dtb, .ch-favbar { border-radius: var(--radius-xl); box-shadow: var(--ch-hi), 0 12px 30px -12px var(--color-shade-glow); }
 /* short desktop screens: compact the MTF gauge so the watchlist and rebate card are not squeezed */
 @media (min-width: 821px) and (max-height: 960px) { .ch-mtf-gauge { max-width: 132px; } .ch-mtf { padding-top: 8px; padding-bottom: 8px; } .ch-info { padding-top: 10px; padding-bottom: 10px; } }
-@media (max-width: 820px) {
+@media (max-width: 820px), (max-height: 520px) and (pointer: coarse) {
   .ch-tfs { margin-left: 2px; padding: 2px; }
   .ch-dlg-box::before { left: 24px; right: 24px; }
   /* bottom nav: active tab gets a short gold bar on its top edge */
@@ -724,3 +724,157 @@ body.page-chart > header, body.page-chart > .site-header { flex: none; }
   .ch-app.tools-open .ch-mnav [data-m=draw]::before, .ch-app.sheet-open .ch-mnav [data-m=wl]::before { content: ""; position: absolute; top: 0; left: 50%; width: 22px; height: 2px; margin-left: -11px; border-radius: 0 0 2px 2px; background: var(--color-accent); }
 }
 @media (prefers-reduced-motion: reduce) { .ch-menu { animation: none; } .ch-rebate-card:hover { transform: none; } }
+
+/* ===================== phones: native feel (docs/research/chart-mobile/REPORT.md, 2026-12-02) =====================
+   Touch: no tap flash, no 300 ms delay, no text selection / callout on chart chrome. Horizontal strips scroll with a
+   fade on the side that has more (JS sets data-ovf). Phones = ≤820 px wide OR landscape phones (≤520 px tall + touch). */
+.ch-app, .hub-bar, .hub-pop { -webkit-tap-highlight-color: transparent; }
+.ch-app :is(button, a, label, select, summary), .hub-bar button, .hub-pop :is(a, button) { touch-action: manipulation; }
+.ch-stage, .ch-top, .ch-mnav, .ch-wl-chips, .ch-status, .ch-legend, .ch-tools, .ch-favbar, .ch-wl, .hub-bar { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+[data-ovf="r"] { -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 32px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 32px), transparent); }
+[data-ovf="l"] { -webkit-mask-image: linear-gradient(90deg, transparent, #000 32px); mask-image: linear-gradient(90deg, transparent, #000 32px); }
+[data-ovf="lr"] { -webkit-mask-image: linear-gradient(90deg, transparent, #000 32px, #000 calc(100% - 32px), transparent); mask-image: linear-gradient(90deg, transparent, #000 32px, #000 calc(100% - 32px), transparent); }
+body.page-chart > header { padding-top: env(safe-area-inset-top); padding-left: env(safe-area-inset-left); padding-right: env(safe-area-inset-right); }
+@keyframes ch-sheet-up { from { transform: translateY(24px); opacity: .4; } }
+
+@media (max-width: 820px), (max-height: 520px) and (pointer: coarse) {
+  .ch-app { padding-left: env(safe-area-inset-left); padding-right: env(safe-area-inset-right); }
+  /* #main is isolated (base.css), so its fixed sheets sit under the sticky site header (z 40) unless main is lifted while one is open */
+  .ch-app:is(.dlg-open, .sheet-open, .mtf-sheet), .ch-app:has(> .ch-menu:not([hidden])) { z-index: 45; }
+  /* toolbar: one row of 40 px targets that scrolls sideways (never wraps) */
+  .ch-top { height: 48px; padding: 0 4px; overscroll-behavior-x: contain; scroll-padding: 0 32px; }
+  .ch-sym { height: 40px; }
+  .ch-tfs { padding: 0; gap: 0; background: transparent; box-shadow: none; }
+  .ch-pill { height: 40px; min-width: 40px; padding: 0 6px; font-size: 13.5px; }
+  .ch-btn { height: 40px; min-width: 40px; justify-content: center; }
+  .ch-icon, .ch-icon-sm { width: 40px; height: 40px; }
+  .ch-icon-sm .ic { width: 18px; height: 18px; }
+  /* watchlist chips */
+  .ch-wl-chips { height: 48px; overscroll-behavior-x: contain; }
+  .ch-wchip { height: 40px; padding: 0 12px; font-size: 13px; }
+  .ch-wchip-add { width: 40px; padding: 0; }
+  .ch-wchip .ch-wlc { font-size: 12px; }
+  /* the status bar is desktop chrome: source sits in the legend badge, time zone in Settings */
+  .ch-status { display: none; }
+  /* legend: readable figures, 40 px hit areas on its icon buttons (visual stays small) */
+  .ch-legend { left: 8px; }
+  .ch-lhead { font-size: 13px; }
+  .ch-lsrc, .ch-ltype { font-size: 12px; }
+  .ch-ohlc, .ch-lv, .ch-lyr-v { font-size: 12px; }
+  .ch-lact button, .ch-lhead-act button { position: relative; width: 30px; height: 30px; }
+  .ch-lact button::after, .ch-lhead-act button::after { content: ""; position: absolute; inset: -5px -1px; }
+  .ch-lsym { position: relative; }
+  .ch-lsym::after { content: ""; position: absolute; inset: -9px -4px; }
+  .ch-countdown { font-size: 12px; line-height: 17px; }
+  .ch-mtf-fab { height: 30px; font-size: 12px; }
+  .ch-mtf-fab::after { content: ""; position: absolute; inset: -5px -2px; }
+  .ch-golive { width: 40px; height: 40px; }
+  /* the floating favourites bar collides with the time axis on a phone; the Vẽ row opens the full tool strip */
+  .ch-favbar { display: none !important; }
+  .ch-app.tools-open .ch-tools { bottom: 12px; padding: 4px; gap: 2px; overscroll-behavior-x: contain; }
+  .ch-app.tools-open .ch-tool, .ch-app.tools-open .ch-rg .ch-tool { width: 44px; height: 44px; }
+  .ch-app.tools-open .ch-rg-more { width: 18px; height: 18px; right: 0; bottom: 0; }
+  /* drop-down menus become bottom sheets (JS still sets top/left for desktop) */
+  .ch-menu:not(.ch-ctx):not(.ch-fly) {
+    left: 0 !important; right: 0; top: auto !important; bottom: 0; width: auto !important; min-width: 0; max-height: min(78dvh, 640px);
+    padding: 8px max(8px, env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom)) max(8px, env(safe-area-inset-left));
+    border-radius: var(--radius-2xl) var(--radius-2xl) 0 0; border-bottom: 0; overscroll-behavior: contain; animation: ch-sheet-up .22s var(--ease-out-expo);
+    box-shadow: 0 0 0 100vmax color-mix(in srgb, var(--color-shade, #000) 45%, transparent), 0 -20px 50px -20px var(--color-shade-glow);
+  }
+  .ch-menu:not(.ch-ctx):not(.ch-fly)::before { content: ""; display: block; width: 40px; height: 4px; margin: 0 auto 6px; border-radius: 4px; background: var(--color-edge-soft); }
+  .ch-mi, .ch-fly-pick { min-height: 44px; font-size: 14px; }
+  .ch-mi-main { height: 44px; }
+  .ch-star { width: 40px; height: 40px; }
+  .ch-mh { font-size: 12px; }
+  .ch-ctx, .ch-fly { max-width: calc(100vw - 12px); }
+  .ch-tf-add input, .ch-tf-add select { height: 40px; }
+  .ch-tf-add .ch-btn { height: 40px; }
+  .ch-check input, .ch-field-check input { width: 22px; height: 22px; }
+  /* layout: phones pick 1–4 stacked panes */
+  .ch-mob-pick { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; padding: 4px 6px 10px; }
+  .ch-mob-opt { display: grid; justify-items: center; gap: 4px; padding: 10px 4px 8px; min-height: 64px; border-radius: var(--radius-lg); border: 1px solid var(--color-hairline); color: var(--color-ink-3); font-weight: 600; }
+  .ch-mob-opt .ch-tpl-ic { width: 34px; height: 24px; }
+  .ch-mob-opt.is-on { color: var(--color-accent); border-color: var(--color-accent-edge); background: var(--color-accent-soft); }
+  /* dialogs: full-screen sheets with a sticky header and a 44 px close button; prompts / confirms stay bottom sheets */
+  .ch-modal { padding: 0; align-items: stretch; }
+  .ch-dlg-box, .ch-dlg-box.is-ind, .ch-dlg-box.is-set, .ch-dlg-box.is-search, .ch-dlg-box.is-cc, .ch-dlg-box.ch-set-box {
+    width: 100%; height: 100%; max-height: none; border: 0; border-radius: 0;
+    padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); animation: ch-sheet-up .22s var(--ease-out-expo);
+  }
+  .ch-dlg-box.is-sm { height: auto; max-height: 88dvh; margin-top: auto; border-radius: var(--radius-2xl) var(--radius-2xl) 0 0; padding-bottom: env(safe-area-inset-bottom); }
+  .ch-dlg-box::before { left: 0; right: 0; }
+  .ch-dlg-head { position: sticky; top: 0; z-index: 2; min-height: 56px; padding: 6px 6px 6px 16px; background: var(--color-surface-1); border-bottom: 1px solid var(--color-hairline); }
+  .ch-dlg-head [data-close] { width: 44px; height: 44px; }
+  .ch-dlg-head [data-close] .ic { width: 20px; height: 20px; }
+  .ch-dlg-box > .ch-dlg-form, .ch-dlg-box > .ch-slist, .ch-dlg-box > .ch-ilist, .ch-dlg-box > .ch-keys, .ch-dlg-box > .ch-ind-cols { flex: 1 1 auto; min-height: 0; max-height: none; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
+  .ch-dlg-box.is-ind .ch-ilist { max-height: none; }
+  .ch-dlg-form { padding-top: 12px; }
+  .ch-dlg-form > .ch-dlg-foot:last-child { position: sticky; bottom: -18px; margin-bottom: -18px; padding: 10px 0 18px; background: var(--color-surface-1); }
+  .ch-dlg-foot .ch-btn { height: 44px; padding: 0 14px; }
+  .ch-dlg-foot { flex-wrap: wrap; }
+  .ch-tabs { overflow-x: auto; scrollbar-width: none; padding: 0 8px; }
+  .ch-tabs::-webkit-scrollbar { display: none; }
+  .ch-tab { flex: none; height: 44px; white-space: nowrap; font-size: 14px; }
+  .ch-search-in { height: 46px; margin: 10px 12px 0; }
+  .ch-chips { padding: 10px 12px; }
+  .ch-chip { position: relative; height: 34px; padding: 0 13px; font-size: 13px; }
+  .ch-chip::after { content: ""; position: absolute; inset: -4px -3px; }
+  .ch-slist, .ch-ilist { padding: 0 6px calc(12px + env(safe-area-inset-bottom)); }
+  .ch-sitem { grid-template-columns: 58px minmax(0, 1fr) 40px; min-height: 52px; }
+  .ch-src-tag { font-size: 12px; padding: 3px 6px; }
+  .ch-icat-t small { font-size: 12px; }
+  .ch-cc-entry { min-height: 44px; }
+  .ch-sitem b { font-size: 14px; }
+  .ch-sitem .ch-sname { font-size: 12.5px; }
+  .ch-iitem, .ch-icat-t { min-height: 46px; font-size: 14px; }
+  .ch-icat-t { font-size: 12.5px; }
+  .ch-inote, .ch-sprov, .ch-al small, .ch-al-log li, .ch-cc-small, .ch-info-note { font-size: 12px; }
+  .ch-field { grid-template-columns: minmax(0, 1fr) minmax(120px, 46%); font-size: 14px; min-height: 44px; }
+  .ch-field-check, .ch-field:has(> input[type=checkbox]:first-child) { grid-template-columns: auto minmax(0, 1fr); }
+  .ch-field-style { grid-template-columns: 1fr 48px 84px; }
+  .ch-field input[type=color] { width: 48px; height: 40px; }
+  .ch-presets { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); }
+  .ch-preset { min-height: 48px; font-size: 13px; }
+  .ch-al { min-height: 52px; font-size: 13.5px; }
+  .ch-wlm-pick { height: 44px; }
+  .ch-wlm-row { grid-template-columns: 32px 1fr 32px 40px; min-height: 44px; }
+  /* inputs at 16 px: iOS zooms the page into any smaller field on focus */
+  .ch-app :is(input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]), select, textarea), .ch-wl-pick { font-size: 16px !important; }
+  .ch-field :is(input, select) { min-height: 42px; }
+  /* watchlist bottom sheet */
+  .ch-side, .ch-app.side-closed .ch-side { padding-bottom: env(safe-area-inset-bottom); max-height: 82dvh; }
+  .ch-side-head { min-height: 56px; }
+  .ch-app:not(.sheet-open):not(.mtf-sheet) .ch-side { visibility: hidden; transition: transform .28s var(--ease-out-expo), visibility 0s .28s; } /* closed sheet leaves the tab order */
+  .ch-wl-pick { height: 40px; }
+  .ch-wl-cols { font-size: 12px; }
+  .ch-wl-cols, .ch-wli { grid-template-columns: minmax(0, 1fr) 96px 70px 40px; }
+  .ch-wli { min-height: 56px; padding-top: 6px; padding-bottom: 6px; }
+  .ch-wls b { font-size: 14px; }
+  .ch-wls small, .ch-wlc { font-size: 12px; }
+  .ch-wlp { font-size: 13.5px; }
+  .ch-wlx { width: 40px; height: 40px; margin: 0; }
+  .ch-wlx .ic { width: 15px; height: 15px; }
+  .ch-wlsec-t { min-height: 40px; font-size: 12px; }
+  .ch-info { font-size: 13px; }
+  .ch-cat, .ch-mtf-status, .ch-mtf-note, .ch-mtf-row b, .ch-mtf-st, .ch-mtf-v, .ch-mtf-toggle, .ch-mtf-detail, .ch-rebate-card small { font-size: 12px; }
+  .ch-mtf-toggle { height: 32px; padding: 0 12px; }
+  .ch-toast { max-width: calc(100vw - 32px); text-align: center; }
+}
+
+/* landscape phone: the chart gets the height — no site header, toolbar + action row share one 44 px row */
+@media (max-height: 520px) and (pointer: coarse) {
+  body.page-chart > header { display: none; }
+  body.page-chart .hub-shell .ch-app { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto auto minmax(0, 1fr); }
+  body.page-chart .hub-shell .ch-app > .ch-top { grid-row: 1; grid-column: 1; height: 44px; }
+  body.page-chart .hub-shell .ch-app > .ch-mnav { grid-row: 1; grid-column: 2; height: 44px; border-left: 1px solid var(--color-hairline); max-width: 46vw; }
+  body.page-chart .hub-shell .ch-app > .ch-mnav span { display: none; }
+  body.page-chart .hub-shell .ch-app > .ch-mnav > * { min-width: 44px; padding: 0 10px; }
+  body.page-chart .hub-shell .ch-app > .ch-wl-chips { display: none; }
+  body.page-chart .hub-shell .ch-app > .ch-body { grid-row: 3; grid-column: 1 / -1; }
+  .ch-top .ch-btn, .ch-top .ch-icon, .ch-top .ch-pill, .ch-top .ch-sym { height: 40px; }
+  .ch-side, .ch-app.side-closed .ch-side { left: auto; width: min(380px, 60vw); max-height: 100dvh; top: 0; border-radius: var(--radius-2xl) 0 0 var(--radius-2xl); transform: translateX(105%); }
+  .ch-app.sheet-open .ch-side, .ch-app.mtf-sheet .ch-side { transform: none; }
+  .ch-menu:not(.ch-ctx):not(.ch-fly) { left: auto !important; width: min(440px, 70vw) !important; max-height: 92dvh; border-radius: var(--radius-2xl) 0 0 0; }
+  .ch-dlg-box.is-sm { width: min(520px, 100%); margin-left: auto; margin-right: auto; }
+  .ch-dlg-head { min-height: 48px; }
+}

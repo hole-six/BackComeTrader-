@@ -1,0 +1,7377 @@
+{
+ "se": {
+  "name": "iPhone SE",
+  "viewport": {
+   "width": 375,
+   "height": 667
+  },
+  "errors": [],
+  "chart": {
+   "vw": 375,
+   "vh": 667,
+   "scrollW": 375,
+   "scrollH": 667,
+   "bodyScrollW": 375,
+   "chrome": {
+    "header": 52,
+    "top": 44,
+    "mnav": 40,
+    "chips": 44,
+    "status": 26,
+    "hub": 55
+   },
+   "stage": {
+    "top": 180,
+    "h": 406,
+    "w": 375
+   },
+   "topScroll": [
+    608,
+    375
+   ],
+   "over": [],
+   "overN": 0,
+   "small": [
+    ".bc-logo-link<a> 122×20",
+    ".bc-acct-btn<button>QMQA Mobile 36×36",
+    ".bc-burger-btn<summary> 36×36",
+    ".bc-sub-link.bc-dr-item<a>Trang Chủ 24×69",
+    ".bc-sub-link.bc-dr-item<summary>Backcom 24×47",
+    ".bc-sub-link.bc-dr-link<a>ForexTổng hợp sàn  24×137",
+    ".bc-sub-link.bc-dr-link<a>VIP ProgramƯu đãi  24×174",
+    ".bc-sub-link.bc-dr-link<a>Chương Trình Khuyế 24×247",
+    ".bc-sub-link.bc-dr-item<summary>Sản Phẩm 24×69",
+    ".bc-dr-chip<a>Exness 66×30",
+    ".bc-dr-chip<a>XM 42×30",
+    ".bc-dr-chip<a>Vantage 76×30",
+    ".bc-sub-link.bc-dr-item<summary>Công Cụ 24×69",
+    ".bc-sub-link.bc-dr-link<a>Công Cụ Giao Dịch 24×96",
+    ".bc-sub-link.bc-dr-link<a>Kiểm Tra Tài Khoản 24×214",
+    ".bc-sub-link.bc-dr-link<a>Giờ Giao Dịch Fore 24×96",
+    ".bc-sub-link.bc-dr-item<a>Blog 24×47",
+    ".bc-sub-link.bc-dr-item<summary>Liên Hệ 24×69",
+    ".bc-sub-link.bc-dr-link<a>Liên HệKênh hỗ trợ 24×124",
+    ".bc-sub-link.bc-dr-link<a>Trở Thành Đối TácH 24×164",
+    ".bc-acct-link<a>BackComTrader App 26×44",
+    ".bc-acct-link<a>Biểu đồ 26×44",
+    ".bc-acct-link<a>Trang chủ 26×44",
+    ".bc-acct-link.bc-acct-out<button>Đăng xuất 26×44",
+    ".bc-icon-btn.bc-press<button> 36×36",
+    "#ch-sym.ch-sym<button>XAUUSD 111×34",
+    ".ch-pill<button>5m 32×28",
+    ".ch-pill<button>15m 40×28",
+    ".ch-pill.is-on<button>1h 30×28",
+    ".ch-pill<button>4h 30×28",
+    ".ch-pill<button>1D 30×28",
+    ".ch-pill<button>1W 33×28",
+    ".ch-btn.ch-tf-more<button> 35×32",
+    ".ch-btn<button>Bố cục 55×32",
+    "#ch-ind-btn.ch-btn<button>Chỉ báo 33×32",
+    ".ch-btn<button>Nến 52×32",
+    "#ch-alert-btn.ch-btn<button>Cảnh báo giá 33×32",
+    "#ch-theme.ch-icon<button> 32×34",
+    "#ch-settings-btn.ch-icon<button> 32×34",
+    ".ch-wchip.is-on<button>XAUUSD-1.03% 121×30"
+   ],
+   "smallN": 71,
+   "tiny": [
+    ".bc-acct-ini<span>QM 11px",
+    ".ch-wlc.dn<span>-1.03% 11px",
+    ".ch-wlc.dn<span>-1.22% 11px",
+    ".ch-wlc.dn<span>-0.44% 11px",
+    ".ch-wlc.dn<span>-0.28% 11px",
+    ".ch-wlc.up<span>+0.97% 11px",
+    ".ch-wlc.up<span>+0.08% 11px",
+    ".ch-wlc.dn<span>-0.19% 11px",
+    ".ch-wlc.up<span>+4.90% 11px",
+    ".ch-wlc.up<span>+0.51% 11px",
+    ".ch-wlc.up<span>+1.05% 11px",
+    ".ch-wlc.dn<span>-0.11% 11px",
+    ".ch-wlc.dn<span>-0.46% 11px",
+    ".ch-lsrc<span>Hyperliquid 11px",
+    ".ch-lv<span>113.69 11.5px",
+    ".ch-lv<span>956.43 11.5px",
+    ".ch-countdown<div>10:43 11px",
+    "#ch-mtf-fab.ch-mtf-fab.is-live<button>MTF 11px",
+    "#ch-src.ch-src<span>Nguồn dữ liệu: Hyp 10.5px",
+    "<b>Hyperliquid · xyz: 10.5px",
+    "#ch-clock.ch-clock<button>18:49:17 UTC+7 11px",
+    "<small>UTC+7 10px",
+    ".hub-tl<span>Chart 10px",
+    ".hub-tl<span>Signal 10px",
+    ".hub-ln<span>Structure 10px",
+    ".hub-tl<span>Phân tích 10px",
+    ".hub-tl<span>News 10px",
+    ".hub-tl<span>Training 10px",
+    ".hub-tl<span>Khác 10px"
+   ],
+   "tinyN": 30
+  },
+  "dpr": {
+   "css": 306,
+   "px": 306,
+   "dpr": 2
+  },
+  "touchAction": {
+   "stage": "none",
+   "canvas": "auto",
+   "userSelect": "auto",
+   "viewport": "width=device-width, initial-scale=1"
+  },
+  "search": {
+   "box": [
+    0,
+    80,
+    375,
+    587
+   ],
+   "close": "32×28",
+   "scrollW": 375,
+   "probe": {
+    "vw": 375,
+    "vh": 667,
+    "scrollW": 375,
+    "scrollH": 667,
+    "bodyScrollW": 375,
+    "chrome": {
+     "header": 52,
+     "top": 44,
+     "mnav": 40,
+     "chips": 44,
+     "status": 26,
+     "hub": 55
+    },
+    "stage": {
+     "top": 180,
+     "h": 406,
+     "w": 375
+    },
+    "topScroll": [
+     608,
+     375
+    ],
+    "over": [],
+    "overN": 0,
+    "small": [
+     ".ch-icon.ch-icon-sm<button> 32×28",
+     ".ch-chip.is-on<button>Tất cả 65×28",
+     ".ch-chip<button>Crypto 68×28",
+     ".ch-chip<button>Forex 58×28",
+     ".ch-chip<button>Cổ phiếu 79×28",
+     ".ch-chip<button>Hàng hóa 83×28",
+     ".ch-chip<button>Chỉ số 62×28",
+     ".ch-chip<button>Vĩ mô 59×28",
+     ".ch-chip.is-on<button>Mọi nguồn 87×28",
+     ".ch-chip<button>HL 41×28",
+     ".ch-chip<button>Binance 74×28",
+     ".ch-chip<button>FX 41×28",
+     ".ch-chip<button>VN 42×28",
+     ".ch-chip<button>US 41×28",
+     ".ch-chip<button>CME 52×28",
+     "#ch-ratio.ch-chip.ch-chip-ratio<button>÷ Tỷ lệ 65×28",
+     ".ch-star.is-on<button> 26×26",
+     ".ch-star<button> 26×26"
+    ],
+    "smallN": 26,
+    "tiny": [
+     ".ch-src-tag<span>HL 10px",
+     ".ch-sname<span>Vàng / Đô la Mỹ ·  11.5px",
+     ".ch-sname<span>Bạc / Đô la Mỹ · S 11.5px",
+     ".ch-sname<span>Dầu thô WTI · WTI  11.5px",
+     ".ch-sname<span>Dầu Brent · Brent  11.5px",
+     ".ch-sname<span>Đồng · Copper 11.5px",
+     ".ch-sname<span>Khí tự nhiên · Nat 11.5px",
+     ".ch-sname<span>Euro / Đô la Mỹ ·  11.5px",
+     ".ch-sname<span>Bảng Anh / Đô la M 11.5px"
+    ],
+    "tinyN": 16
+   }
+  },
+  "indicators": {
+   "box": [
+    0,
+    288,
+    375,
+    379
+   ],
+   "close": "32×28",
+   "scrollW": 375,
+   "probe": {
+    "vw": 375,
+    "vh": 667,
+    "scrollW": 375,
+    "scrollH": 667,
+    "bodyScrollW": 375,
+    "chrome": {
+     "header": 52,
+     "top": 44,
+     "mnav": 40,
+     "chips": 44,
+     "status": 26,
+     "hub": 55
+    },
+    "stage": {
+     "top": 180,
+     "h": 406,
+     "w": 375
+    },
+    "topScroll": [
+     608,
+     375
+    ],
+    "over": [],
+    "overN": 0,
+    "small": [
+     ".ch-icon.ch-icon-sm<button> 32×28",
+     ".ch-tab.is-on<button>Chỉ báo 59×36",
+     ".ch-tab<button>Cấu trúc 63×36",
+     ".ch-tab<button>Trạng thái 70×36",
+     ".ch-tab<button>Chiến lược 71×36",
+     ".ch-tab<button>Đang bật 66×36",
+     ".ch-cc-entry<button></>Chỉ báo tự viết 353×38",
+     ".ch-icat-t<button>Xu hướng & MA (13) 353×34",
+     ".ch-icat-t<button>Dao động (15) 353×34",
+     ".ch-icat-t<button>Kênh & dải (5) 353×34",
+     ".ch-icat-t<button>Biến động (6) 353×34",
+     ".ch-icat-t<button>Khối lượng (8) 353×34"
+    ],
+    "smallN": 12,
+    "tiny": [
+     "<small>(13) 9.6px",
+     "<small>(15) 9.6px",
+     "<small>(5) 9.6px",
+     "<small>(6) 9.6px",
+     "<small>(8) 9.6px"
+    ],
+    "tinyN": 5
+   }
+  },
+  "settings": {
+   "box": [
+    0,
+    132,
+    375,
+    535
+   ],
+   "close": "32×28",
+   "scrollW": 375,
+   "probe": {
+    "vw": 375,
+    "vh": 667,
+    "scrollW": 375,
+    "scrollH": 667,
+    "bodyScrollW": 375,
+    "chrome": {
+     "header": 52,
+     "top": 44,
+     "mnav": 40,
+     "chips": 44,
+     "status": 26,
+     "hub": 55
+    },
+    "stage": {
+     "top": 180,
+     "h": 406,
+     "w": 375
+    },
+    "topScroll": [
+     608,
+     375
+    ],
+    "over": [],
+    "overN": 0,
+    "small": [
+     ".ch-icon.ch-icon-sm<button> 32×28",
+     ".ch-tab.is-on<button>🎨 Giao diện 83×36",
+     ".ch-tab<button>🕯️ Nến & màu 88×36",
+     ".ch-tab<button>📐 Thang & lưới 96×36",
+     ".ch-tab<button>⚙️ Khác 63×36",
+     ".ch-preset<button>Tối · Đơn sắc 165×38",
+     ".ch-preset<button>Sáng · Xanh/Đỏ 165×38",
+     ".ch-preset<button>Sáng · Đơn sắc 165×38",
+     ".ch-btn<button>Lưu giao diện hiện 187×32",
+     ".ch-btn<button>Đặt làm mặc định 131×32",
+     "<input> 44×30",
+     "#cs-bgsite<input> 16×16",
+     ".ch-btn<button>Đặt lại khung nhìn 132×32",
+     ".ch-btn<button>Áp cho mọi biểu đồ 141×32",
+     ".ch-btn<button>Hủy 43×32",
+     ".ch-btn.ch-btn-accent<button>Áp dụng 72×32"
+    ],
+    "smallN": 18,
+    "tiny": [],
+    "tinyN": 0
+   }
+  },
+  "alerts": {
+   "box": [
+    0,
+    80,
+    375,
+    587
+   ],
+   "close": "32×28",
+   "scrollW": 375,
+   "probe": {
+    "vw": 375,
+    "vh": 667,
+    "scrollW": 375,
+    "scrollH": 667,
+    "bodyScrollW": 375,
+    "chrome": {
+     "header": 52,
+     "top": 44,
+     "mnav": 40,
+     "chips": 44,
+     "status": 26,
+     "hub": 55
+    },
+    "stage": {
+     "top": 180,
+     "h": 406,
+     "w": 375
+    },
+    "topScroll": [
+     608,
+     375
+    ],
+    "over": [],
+    "overN": 0,
+    "small": [
+     ".ch-icon.ch-icon-sm<button> 32×28",
+     "#ch-al-sym<input> 130×36",
+     "#ch-al-cond<select>cắt quavượt lêngiả 130×36",
+     "#ch-al-price<input> 130×36",
+     "#ch-al-note<input> 130×36",
+     "#ch-al-rep<input> 16×16",
+     ".ch-btn.ch-btn-accent<button>Tạo cảnh báo 106×32"
+    ],
+    "smallN": 7,
+    "tiny": [
+     "<span>Trình duyệt đang c 11px",
+     ".ch-mh<div>Cảnh báo đã tạo (0 10.5px"
+    ],
+    "tinyN": 2
+   }
+  },
+  "layout": {
+   "box": [
+    8,
+    94,
+    359,
+    400
+   ],
+   "close": null,
+   "scrollW": 375,
+   "probe": {
+    "vw": 375,
+    "vh": 667,
+    "scrollW": 375,
+    "scrollH": 667,
+    "bodyScrollW": 375,
+    "chrome": {
+     "header": 52,
+     "top": 44,
+     "mnav": 40,
+     "chips": 44,
+     "status": 26,
+     "hub": 55
+    },
+    "stage": {
+     "top": 180,
+     "h": 406,
+     "w": 375
+    },
+    "topScroll": [
+     608,
+     375
+    ],
+    "over": [],
+    "overN": 0,
+    "small": [
+     ".ch-tpl.is-on<button> 36×28",
+     ".ch-tpl<button> 36×28",
+     "<input> 15×15"
+    ],
+    "smallN": 48,
+    "tiny": [
+     ".ch-tpl-n<span>1 11px",
+     ".ch-tpl-n<span>2 11px",
+     ".ch-tpl-n<span>3 11px",
+     ".ch-tpl-n<span>4 11px",
+     ".ch-tpl-n<span>5 11px",
+     ".ch-tpl-n<span>6 11px",
+     ".ch-tpl-n<span>7 11px",
+     ".ch-tpl-n<span>8 11px",
+     ".ch-tpl-n<span>9 11px",
+     ".ch-tpl-n<span>10 11px",
+     ".ch-tpl-n<span>12 11px",
+     ".ch-tpl-n<span>14 11px",
+     ".ch-tpl-n<span>16 11px",
+     ".ch-mh<div>Đồng bộ trong bố c 10.5px"
+    ],
+    "tinyN": 14
+   }
+  },
+  "watchlist": {
+   "box": [
+    0,
+    147,
+    375,
+    520
+   ],
+   "close": "32×28",
+   "scrollW": 375,
+   "probe": {
+    "vw": 375,
+    "vh": 667,
+    "scrollW": 375,
+    "scrollH": 667,
+    "bodyScrollW": 375,
+    "chrome": {
+     "header": 52,
+     "top": 44,
+     "mnav": 40,
+     "chips": 44,
+     "status": 26,
+     "hub": 55
+    },
+    "stage": {
+     "top": 180,
+     "h": 406,
+     "w": 375
+    },
+    "topScroll": [
+     608,
+     375
+    ],
+    "over": [],
+    "overN": 0,
+    "small": [
+     "#ch-wl-pick.ch-wl-pick<select>Danh sách 1 243×30",
+     "#ch-wl-add.ch-icon.ch-icon-sm<button> 32×28",
+     "#ch-wl-manage.ch-icon.ch-icon-sm<button> 32×28",
+     "#ch-wl-close.ch-icon.ch-icon-sm<button> 32×28",
+     ".ch-wlx<button> 20×20"
+    ],
+    "smallN": 13,
+    "tiny": [
+     "<span>Mã giao dịch 10.5px",
+     "<span>Last 10.5px",
+     "<span>% 10.5px",
+     "<small>Vàng / Đô la Mỹ 11px",
+     ".ch-wlc.dn<span>-1.03% 11.5px",
+     "<small>Bạc / Đô la Mỹ 11px",
+     ".ch-wlc.dn<span>-1.22% 11.5px",
+     "<small>Euro / Đô la Mỹ 11px",
+     ".ch-wlc.dn<span>-0.44% 11.5px",
+     "<small>Bảng Anh / Đô la M 11px",
+     ".ch-wlc.dn<span>-0.28% 11.5px",
+     "<small>Đô la Mỹ / Yên Nhậ 11px",
+     ".ch-wlc.up<span>+0.97% 11.5px",
+     "<small>Chỉ số S&P 500 11px",
+     ".ch-wlc.up<span>+0.08% 11.5px",
+     "<small>Chỉ số Nasdaq-100 11px",
+     ".ch-wlc.dn<span>-0.19% 11.5px",
+     "<small>Dầu thô WTI 11px",
+     ".ch-wlc.up<span>+4.90% 11.5px",
+     "<small>Bitcoin / Tether 11px",
+     ".ch-wlc.up<span>+0.54% 11.5px"
+    ],
+    "tinyN": 21
+   }
+  },
+  "draw": {
+   "box": [
+    0,
+    52,
+    375,
+    560
+   ],
+   "close": "32×28",
+   "scrollW": 375,
+   "probe": {
+    "vw": 375,
+    "vh": 667,
+    "scrollW": 375,
+    "scrollH": 667,
+    "bodyScrollW": 375,
+    "chrome": {
+     "header": 52,
+     "top": 44,
+     "mnav": 40,
+     "chips": 44,
+     "status": 26,
+     "hub": 55
+    },
+    "stage": {
+     "top": 180,
+     "h": 406,
+     "w": 375
+    },
+    "topScroll": [
+     608,
+     375
+    ],
+    "over": [],
+    "overN": 0,
+    "small": [
+     "#ch-sym.ch-sym<button>XAUUSD 111×34",
+     ".ch-pill<button>5m 32×28",
+     ".ch-pill<button>15m 40×28",
+     ".ch-pill.is-on<button>1h 30×28",
+     ".ch-pill<button>4h 30×28",
+     ".ch-pill<button>1D 30×28",
+     ".ch-pill<button>1W 33×28",
+     ".ch-btn.ch-tf-more<button> 35×32",
+     ".ch-btn<button>Bố cục 55×32",
+     "#ch-ind-btn.ch-btn<button>Chỉ báo 33×32",
+     ".ch-btn<button>Nến 52×32",
+     "#ch-alert-btn.ch-btn<button>Cảnh báo giá 33×32",
+     "#ch-theme.ch-icon<button> 32×34",
+     "#ch-settings-btn.ch-icon<button> 32×34",
+     ".ch-wchip.is-on<button>XAUUSD-1.03% 121×30",
+     ".ch-wchip<button>XAGUSD-1.22% 121×30",
+     ".ch-wchip<button>EURUSD-0.44% 118×30",
+     ".ch-wchip<button>GBPUSD-0.28% 120×30",
+     ".ch-wchip<button>USDJPY+0.97% 116×30",
+     ".ch-wchip<button>US500+0.08% 109×30",
+     ".ch-wchip<button>NAS100-0.19% 116×30",
+     ".ch-wchip<button>WTI+4.90% 92×30",
+     ".ch-wchip<button>BTC+0.54% 93×30",
+     ".ch-wchip<button>ETH+1.07% 92×30",
+     ".ch-wchip<button>SOL+0.10% 93×30",
+     ".ch-wchip<button>BNB-0.10% 94×30",
+     ".ch-wchip<button>XRP-0.44% 94×30",
+     ".ch-wchip.ch-wchip-add<button> 30×30",
+     ".ch-tool.is-on<button> 36×34",
+     ".ch-tool<button> 36×34",
+     ".ch-rg-more<button> 14×14",
+     "#tv-attr-logo<a> 35×19",
+     ".ch-lsym<button>XAUUSD 63×22",
+     ".p2-gear<button> 22×22",
+     ".leg-eye<button> 22×22",
+     ".leg-gear<button> 22×22",
+     ".leg-close<button> 22×22",
+     ".ch-tool.is-on<button> 32×30",
+     ".ch-tool<button> 32×30",
+     "#ch-mtf-fab.ch-mtf-fab.is-live<button>MTF 52×26"
+    ],
+    "smallN": 75,
+    "tiny": [
+     ".ch-wlc.dn<span>-1.03% 11px",
+     ".ch-wlc.dn<span>-1.22% 11px",
+     ".ch-wlc.dn<span>-0.44% 11px",
+     ".ch-wlc.dn<span>-0.28% 11px",
+     ".ch-wlc.up<span>+0.97% 11px",
+     ".ch-wlc.up<span>+0.08% 11px",
+     ".ch-wlc.dn<span>-0.19% 11px",
+     ".ch-wlc.up<span>+4.90% 11px",
+     ".ch-wlc.up<span>+0.54% 11px",
+     ".ch-wlc.up<span>+1.07% 11px",
+     ".ch-wlc.up<span>+0.10% 11px",
+     ".ch-wlc.dn<span>-0.10% 11px",
+     ".ch-lsrc<span>Hyperliquid 11px",
+     ".ch-lv<span>113.69 11.5px",
+     ".ch-lv<span>956.43 11.5px",
+     ".ch-countdown<div>10:38 11px",
+     "#ch-mtf-fab.ch-mtf-fab.is-live<button>MTF 11px",
+     "#ch-src.ch-src<span>Nguồn dữ liệu: Hyp 10.5px",
+     "<b>Hyperliquid · xyz: 10.5px",
+     "#ch-clock.ch-clock<button>18:49:22 UTC+7 11px",
+     "<small>UTC+7 10px"
+    ],
+    "tinyN": 22
+   }
+  },
+  "hub-signal": {
+   "vw": 375,
+   "vh": 667,
+   "scrollW": 375,
+   "scrollH": 667,
+   "bodyScrollW": 375,
+   "chrome": {
+    "header": 52,
+    "top": 0,
+    "mnav": 0,
+    "chips": 0,
+    "status": 0,
+    "hub": 55
+   },
+   "stage": {
+    "top": 180,
+    "h": 406,
+    "w": 375
+   },
+   "topScroll": [
+    608,
+    375
+   ],
+   "over": [],
+   "overN": 0,
+   "small": [
+    ".sig-note<button>Lưu ý 30×30",
+    ".sig-out<button>Phân tích cơ bản 30×30",
+    ".sig-pri<button>Mở biểu đồ 30×30",
+    "#tv-attr-logo<a> 35×19",
+    ".sig-tab.is-on<button>▮ Lệnh đang mở (1) 149×35",
+    ".sig-tab<button>▤ Lịch sử tín hiệu 164×35"
+   ],
+   "smallN": 6,
+   "tiny": [
+    ".sig-chip<div>Bitcoin 1H · Trạng 11px",
+    ".is-sideways<b>ĐI NGANG 11px",
+    ".sig-cd<div>10:33 10px",
+    "<h3>Trạng thái đa khun 10.5px",
+    ".sig-chipx.is-sideways<span>1H ~ 11px",
+    ".sig-chipx.is-sideways<span>4H ~ 11px",
+    ".sig-chipx.is-downtrend<span>1D ↓ 11px",
+    "<th>Chiều 10.5px",
+    ".r<th>Vào lệnh 10.5px",
+    ".r<th>Giá 10.5px",
+    ".r<th>Dừng lỗ 10.5px",
+    ".r<th>Lãi/lỗ % 10.5px",
+    ".r<th>Lãi/lỗ R 10.5px",
+    "<th>Mở lúc 10.5px",
+    "<th>Nắm giữ 10.5px"
+   ],
+   "tinyN": 15,
+   "docScrollW": 375
+  },
+  "hub-structure": {
+   "vw": 375,
+   "vh": 667,
+   "scrollW": 375,
+   "scrollH": 667,
+   "bodyScrollW": 375,
+   "chrome": {
+    "header": 52,
+    "top": 0,
+    "mnav": 0,
+    "chips": 0,
+    "status": 0,
+    "hub": 55
+   },
+   "stage": {
+    "top": 180,
+    "h": 406,
+    "w": 375
+   },
+   "topScroll": [
+    608,
+    375
+   ],
+   "over": [],
+   "overN": 0,
+   "small": [
+    ".ms-ddb<button>BTC ▾ 58×36",
+    ".ms-ddb<button>15m ▾ 58×36",
+    ".ms-sq<button> 32×36",
+    ".ms-lay<button>Footprint 71×36",
+    ".ms-lay<button>CVD 43×36",
+    ".ms-lay.is-on<button>Big Tape 67×36",
+    ".ms-lay<button>OB Spot 65×36",
+    ".ms-lay<button>OB Perp 64×36",
+    ".ms-lay.ms-liqbtn<button>Liq ▾ 47×36",
+    "<input> 120×24",
+    "<input> 13×13",
+    ".ms-focus<button> 30×32"
+   ],
+   "smallN": 14,
+   "tiny": [
+    "<span>Tape ≥$5.0M 11.5px",
+    "<label>GEX lv 11px",
+    "<label>Vol 11px",
+    "<label>GEX History 11px",
+    "<i>Spot 9.5px",
+    "<i>Net GEX 9.5px",
+    "<i>0DTE 9.5px",
+    "<i>Call GEX 9.5px",
+    "<i>Put GEX 9.5px",
+    "<i>P/C 9.5px",
+    "<i>Flip 9.5px",
+    "<i>Max Pain 9.5px",
+    "<i>Pin 9.5px",
+    "<i>ATM IV 9.5px",
+    "<i>1σ 9.5px",
+    "<i>Vanna 9.5px",
+    "<i>Charm 9.5px",
+    ".ms-cd<div>10:29 9px",
+    "<span>95,000 10px",
+    "<span>94,000 10px",
+    "<span>93,000 10px",
+    "<span>92,000 10px",
+    "<span>91,000 10px",
+    "<span>90,000 10px",
+    "<span>89,000 10px",
+    "<span>88,000 10px",
+    "<span>87,000 10px",
+    "<span>86,000 10px",
+    "<span>85,000 10px",
+    "<span>84,000 10px"
+   ],
+   "tinyN": 44,
+   "docScrollW": 375
+  },
+  "hub-analysis": {
+   "vw": 375,
+   "vh": 667,
+   "scrollW": 375,
+   "scrollH": 667,
+   "bodyScrollW": 375,
+   "chrome": {
+    "header": 52,
+    "top": 0,
+    "mnav": 0,
+    "chips": 0,
+    "status": 0,
+    "hub": 55
+   },
+   "stage": {
+    "top": 180,
+    "h": 406,
+    "w": 375
+   },
+   "topScroll": [
+    608,
+    375
+   ],
+   "over": [],
+   "overN": 0,
+   "small": [
+    "<input> 351×36",
+    ".an-btn.an-btn-block<button>Xóa bộ lọc 325×34",
+    "<input> 325×34",
+    "<a>HYPE 30×17",
+    ".an-ind<a>Derivatives 66×15",
+    "<a>LINK 30×17",
+    ".an-ind<a>Services 50×15",
+    "<a>NEAR 30×17",
+    ".an-ind<a>Bridge 39×15",
+    "<a>XAUT 30×17",
+    ".an-ind<a>RWA 27×15",
+    "<a>UNI 23×17",
+    ".an-ind<a>Dexs 28×15",
+    "<a>SUI 23×17",
+    ".an-ind<a>Canonical Bridge 101×15",
+    "<a>BTW 23×17",
+    ".an-ind<a>Basis Trading 78×15",
+    "<a>RAIN 30×17",
+    ".an-ind<a>Prediction Market 104×15"
+   ],
+   "smallN": 19,
+   "tiny": [
+    ".an-car<i>▾ 10px",
+    "<h4>Tìm dự án 11px",
+    "<h4>Loại 11px",
+    "<th>Symbol 11px",
+    "<th>Tên 11px",
+    "<th>Loại 11px",
+    ".r<th>Giá ($) 11px",
+    ".r.on<th>Vốn hóa (M$) ▼ 11px",
+    "<i>▼ 11px",
+    ".r<th>Doanh thu 1 năm (M 11px",
+    ".r<th>TVL (M$) 11px",
+    ".r<th>P/E 11px",
+    ".r<th>Lợi suất thực (%) 11px",
+    "<th>Moat 11px"
+   ],
+   "tinyN": 15,
+   "docScrollW": 375
+  },
+  "hub-news": {
+   "vw": 375,
+   "vh": 667,
+   "scrollW": 375,
+   "scrollH": 667,
+   "bodyScrollW": 375,
+   "chrome": {
+    "header": 52,
+    "top": 0,
+    "mnav": 0,
+    "chips": 0,
+    "status": 0,
+    "hub": 55
+   },
+   "stage": {
+    "top": 180,
+    "h": 406,
+    "w": 375
+   },
+   "topScroll": [
+    608,
+    375
+   ],
+   "over": [],
+   "overN": 0,
+   "small": [
+    "<input> 326×39",
+    "<a>Thị trường → 89×18",
+    "<a>MarketWatch 76×17"
+   ],
+   "smallN": 6,
+   "tiny": [
+    ".nw-tier.nw-t-news<span>Tin tức 10px",
+    ".nw-meta<p>MarketWatch · 34 p 11.5px",
+    "<a>MarketWatch 11.5px",
+    ".nw-meta<p>MarketWatch · 44 p 11.5px",
+    ".nw-meta<p>MarketWatch · 1 gi 11.5px"
+   ],
+   "tinyN": 12,
+   "docScrollW": 375
+  },
+  "hub-training": {
+   "vw": 375,
+   "vh": 667,
+   "scrollW": 375,
+   "scrollH": 667,
+   "bodyScrollW": 375,
+   "chrome": {
+    "header": 52,
+    "top": 0,
+    "mnav": 0,
+    "chips": 0,
+    "status": 0,
+    "hub": 55
+   },
+   "stage": {
+    "top": 180,
+    "h": 406,
+    "w": 375
+   },
+   "topScroll": [
+    608,
+    375
+   ],
+   "over": [],
+   "overN": 0,
+   "small": [
+    ".trn-btn<button>▯ Lệnh 62×32",
+    ".trn-btn.trn-sq<button>? 9×32",
+    "#trn-sym.trn-sel<select>BTCETHSOLBNBXRPDOG 92×32",
+    "#trn-tf.trn-sel<select>1m3m5m15m30m1h4h6h 70×32",
+    "#trn-htf.trn-sel<select>HTF OffHTF 15mHTF  92×32",
+    "#trn-htf2.trn-sel<select>HTF2 OffHTF2 15mHT 92×32",
+    "#trn-mlayout.trn-sel.trn-show-m<select>2 cột3 hàng 79×32",
+    ".trn-btn<button>⛶ Y 39×32",
+    "#trn-bars.trn-sel<select>🕯️ Nến📊 Heikin📈 92×32",
+    ".trn-btn<button>Phiên 51×32",
+    ".trn-btn.trn-play<button>▶ Play 74×32",
+    ".trn-btn<button>Step 46×32",
+    "#trn-speed.trn-sel<select>1×2×3×5×20×100×500 64×32",
+    ".trn-btn.trn-live-btn<button>📡 Demo Live 99×32",
+    ".trn-btn.trn-sq<button>⚙ 12×32",
+    "#trn-date<input> 188×32",
+    ".trn-btn<button>Jump 49×32",
+    ".trn-btn<button>Random 67×32",
+    ".trn-btn<button>Stop 46×32",
+    "#tv-attr-logo<a> 35×19",
+    "<summary>Đặt lệnh 305×39",
+    "<button>Market 98×30",
+    "<button>Limit 98×30",
+    "<button>Stop 98×30",
+    "#trn-size<input> 217×32",
+    "#trn-sl<input> 217×32",
+    "#trn-tp<input> 217×32",
+    "<button>Vốn gốc 63×23",
+    "<button>Vốn hiện tại 81×23",
+    "<button>0.3% 48×28",
+    "<button>0.5% 48×28",
+    "<button>0.7% 48×28",
+    "<button>1% 48×28",
+    "<button>2% 48×28",
+    "<button>3% 48×28",
+    ".trn-buy<button>BUY (B) 150×36",
+    ".trn-sell<button>SELL (S) 150×36",
+    ".trn-flat<button>FLAT (F) 305×36",
+    "#trn-pend-h<summary>Lệnh chờ (0) 305×39",
+    "<summary>Chỉ báo 305×39"
+   ],
+   "smallN": 54,
+   "tiny": [
+    "<summary>Đặt lệnh 11px",
+    "<span>Tự tính khối lượng 11.5px",
+    "<button>Vốn gốc 11px",
+    "<button>Vốn hiện tại 11px",
+    "<button>0.3% 11.5px",
+    "<button>0.5% 11.5px",
+    "<button>0.7% 11.5px",
+    "<button>1% 11.5px",
+    "<button>2% 11.5px",
+    "<button>3% 11.5px",
+    "<p>Không có vị thế —  11.5px",
+    "#trn-pend-h<summary>Lệnh chờ (0) 11px",
+    "<summary>Chỉ báo 11px",
+    "<span>KL $ 11px",
+    ".trn-mchip<button>500 11.5px",
+    ".trn-mchip<button>1k 11.5px",
+    ".trn-mchip<button>5k 11.5px"
+   ],
+   "tinyN": 17,
+   "docScrollW": 375
+  },
+  "hub-quant": {
+   "vw": 375,
+   "vh": 667,
+   "scrollW": 375,
+   "scrollH": 667,
+   "bodyScrollW": 375,
+   "chrome": {
+    "header": 52,
+    "top": 0,
+    "mnav": 0,
+    "chips": 0,
+    "status": 0,
+    "hub": 55
+   },
+   "stage": {
+    "top": 180,
+    "h": 406,
+    "w": 375
+   },
+   "topScroll": [
+    608,
+    375
+   ],
+   "over": [],
+   "overN": 0,
+   "small": [
+    ".is-on<button>Backtester 91×26",
+    "<button>📖 Docs 74×26",
+    "<button>↗ Luyện tay (Train 156×26",
+    "#qnt-sym<input> 150×34",
+    "#qnt-of<select>Không dùng footpri 355×34",
+    "#qnt-tf<select>5m15m30m1h2h4h6h8h 67×34",
+    "#qnt-from<input> 166×34",
+    "#qnt-to<input> 166×34",
+    ".qnt-btn<button>⇥ Latest 78×34",
+    "#qnt-range.qnt-sel<select>Range…YTD1 năm2 nă 83×30",
+    "#qnt-cash<input> 84×34",
+    "#qnt-slip<input> 84×34",
+    "#qnt-fee<input> 84×34",
+    "#qnt-fmode<select>Lịch sử (nếu có)Mứ 211×34",
+    "#qnt-fund<input> 84×34",
+    "#qnt-risk<input> 84×34",
+    ".qnt-btn<button>Sweep 66×34",
+    ".qnt-btn<button>Matrix 64×34",
+    ".qnt-btn<button>Stats 57×34",
+    ".qnt-btn<button>Market Lab 94×34",
+    ".qnt-btn<button>History 68×34",
+    ".qnt-btn<button>Import .js 82×34",
+    ".qnt-btn<button>↺ Reset 72×34",
+    "#qnt-strat<select>✎ (bản nháp hiện t 250×34",
+    ".qnt-ib<button>💾 34×34",
+    ".qnt-ib<button>⧉ 34×34",
+    ".qnt-ib<button>🕘 34×34",
+    ".qnt-ib<button>🗑 34×34",
+    ".qnt-ib<button>⟲ 34×34",
+    ".qnt-ib<button>↶ 34×34",
+    ".qnt-ib<button>↷ 34×34",
+    ".qnt-btn<button>≡ Format 80×34",
+    ".qnt-btn<button></> Compile 99×34",
+    ".qnt-btn.qnt-run<button>▶ Run 84×34",
+    ".qnt-btn<button>📈 Apply to Chart 135×34",
+    ".qnt-btn<button>⚙ Debug 78×34",
+    "#qnt-stepbar<input> 13×13",
+    "#tv-attr-logo<a> 35×19"
+   ],
+   "smallN": 39,
+   "tiny": [
+    ".qnt-f<label>Symbol XAUUSD · Hy 11.5px",
+    ".qnt-f<label>Order flow Không d 11.5px",
+    ".qnt-f<label>TF 5m15m30m1h2h4h6 11.5px",
+    ".qnt-f<label>From 11.5px",
+    ".qnt-f<label>To 11.5px",
+    ".qnt-f<label>Initial $ 11.5px",
+    ".qnt-f<label>Slip(%) 11.5px",
+    ".qnt-f<label>Fee(%) 11.5px",
+    ".qnt-f<label>Swap/Funding Lịch  11.5px",
+    ".qnt-f<label>Funding(%/8h) 11.5px",
+    ".qnt-f<label>Risk(%) 11.5px",
+    ".qnt-f<label>Strategy ✎ (bản nh 11.5px"
+   ],
+   "tinyN": 12,
+   "docScrollW": 375
+  },
+  "hub-bds": {
+   "vw": 375,
+   "vh": 667,
+   "scrollW": 375,
+   "scrollH": 667,
+   "bodyScrollW": 375,
+   "chrome": {
+    "header": 52,
+    "top": 0,
+    "mnav": 0,
+    "chips": 0,
+    "status": 0,
+    "hub": 55
+   },
+   "stage": {
+    "top": 180,
+    "h": 406,
+    "w": 375
+   },
+   "topScroll": [
+    608,
+    375
+   ],
+   "over": [],
+   "overN": 0,
+   "small": [],
+   "smallN": 0,
+   "tiny": [
+    "<text>LCu 9px",
+    "<text>LCa 9px",
+    "<text>TQ 9px",
+    "<text>CB 9px",
+    "<text>ĐB 9px",
+    "<text>SL 9px",
+    "<text>PT 9px",
+    "<text>TN 9px",
+    "<text>LS 9px",
+    "<text>HN 9px",
+    "<text>BN 9px",
+    "<text>QNi 9px",
+    "<text>NB 9px",
+    "<text>HY 9px",
+    "<text>HP 9px",
+    "<text>TH 9px",
+    "<text>NA 9px",
+    "<text>HT 9px",
+    "<text>QT 9px",
+    "<text>Huế 9px",
+    "<text>ĐN 9px",
+    "<text>Q.Đ. Hoàng Sa 9.5px",
+    "<text>(Việt Nam) 9.5px",
+    ".bd-foot<p>Giá rao bán (giá c 11px"
+   ],
+   "tinyN": 24,
+   "docScrollW": 375
+  },
+  "hub-wiki": {
+   "vw": 375,
+   "vh": 667,
+   "scrollW": 375,
+   "scrollH": 667,
+   "bodyScrollW": 375,
+   "chrome": {
+    "header": 52,
+    "top": 0,
+    "mnav": 0,
+    "chips": 0,
+    "status": 0,
+    "hub": 55
+   },
+   "stage": {
+    "top": 180,
+    "h": 406,
+    "w": 375
+   },
+   "topScroll": [
+    608,
+    375
+   ],
+   "over": [
+    "#hw-left.hw-left<aside>BackComTrader Wiki [-335..-13]",
+    ".hw-brand<a>BackComTrader Wiki [-317..-32]",
+    "<img> [-317..-289]",
+    "<span>BackComTrader Wiki [-279..-110]",
+    ".hw-sbtn<button>Tìm kiếmCtrl K [-321..-28]",
+    "<svg> [-310..-292]",
+    "<circle> [-307..-297]",
+    "<path> [-298..-295]",
+    "<span>Tìm kiếm [-284..-223]",
+    ".hw-toggles<div>89 trang [-321..-28]",
+    ".hw-ibtn<button> [-321..-277]",
+    "<svg> [-308..-290]",
+    "<circle> [-302..-296]",
+    "<path> [-307..-292]",
+    ".hw-ibtn<button> [-271..-227]",
+    "<svg> [-258..-240]",
+    "<path> [-255..-243]",
+    ".hw-count<span>89 trang [-78..-28]",
+    ".hw-tree<nav>Nội dungĐiều hướng [-321..-28]",
+    ".hw-h3<h3>Nội dung [-321..-28]",
+    ".hw-fold<details>Điều hướng2Bắt đầu [-321..-28]",
+    "<summary>Điều hướng2 [-321..-28]",
+    "<svg> [-315..-301]",
+    "<path> [-312..-305]",
+    "<span>Điều hướng [-295..-220]"
+   ],
+   "overN": 129,
+   "small": [
+    ".hw-mtitle<a>BackComTrader Wiki 259×23",
+    ".hw-brand<a>BackComTrader Wiki 286×28",
+    "<a>Bắt đầu từ đây 270×37",
+    "<a>Cách dùng wiki 270×37",
+    "<a>CFD (hợp đồng chên 270×37",
+    "<a>Đòn bẩy 270×37",
+    "<a>Forex 270×37",
+    "<a>Giá Bid và Ask 270×37",
+    "<a>Hợp đồng vĩnh cửu  270×37",
+    "<a>Ký quỹ (margin) 270×37",
+    "<a>Lot 270×37",
+    "<a>Chi phí thật mỗi l 270×37",
+    "<a>Hoa hồng (commissi 270×37",
+    "<a>Hoàn phí (rebate / 270×37",
+    "<a>Phí swap (phí qua  270×37",
+    "<a>Spread 270×37",
+    "<a>Tài khoản ECN / ra 270×37",
+    "<a>Cắt lỗ (stop loss) 270×37",
+    "<a>Chốt lời (take pro 270×37",
+    "<a>Gap giá 270×37",
+    "<a>Lệnh dừng (stop) 270×37",
+    "<a>Lệnh giới hạn (lim 270×37",
+    "<a>Drawdown (sụt giảm 270×37",
+    "<a>Kỳ vọng (expectanc 270×37",
+    "<a>R-multiple 270×37",
+    "<a>Rủi ro cháy tài kh 270×37",
+    "<a>Cấu trúc thị trườn 270×37",
+    "<a>Đường xu hướng (tr 270×37",
+    "<a>ATR (biên độ thực  270×37"
+   ],
+   "smallN": 29,
+   "tiny": [
+    ".hw-h3<h3>Nội dung 11px",
+    ".hw-eyebrow<p>Kiến thức 11px",
+    ".hw-sec<h2>Điều hướng 11px"
+   ],
+   "tinyN": 3,
+   "docScrollW": 375
+  },
+  "hub-more": {
+   "vw": 375,
+   "vh": 667,
+   "scrollW": 375,
+   "scrollH": 667,
+   "bodyScrollW": 375,
+   "chrome": {
+    "header": 52,
+    "top": 44,
+    "mnav": 40,
+    "chips": 44,
+    "status": 26,
+    "hub": 55
+   },
+   "stage": {
+    "top": 180,
+    "h": 406,
+    "w": 375
+   },
+   "topScroll": [
+    608,
+    375
+   ],
+   "over": [],
+   "overN": 0,
+   "small": [],
+   "smallN": 0,
+   "tiny": [
+    ".hub-pop-h<div>Công cụ khác 10.5px"
+   ],
+   "tinyN": 1
+  },
+  "ov-settings": {
+   "vw": 375,
+   "vh": 667,
+   "scrollW": 375,
+   "scrollH": 667,
+   "bodyScrollW": 375,
+   "chrome": {
+    "header": 52,
+    "top": 44,
+    "mnav": 40,
+    "chips": 44,
+    "status": 26,
+    "hub": 55
+   },
+   "stage": {
+    "top": 180,
+    "h": 406,
+    "w": 375
+   },
+   "topScroll": [
+    608,
+    375
+   ],
+   "over": [],
+   "overN": 0,
+   "small": [
+    "#hub-theme-sw.hub-sw<button> 46×27"
+   ],
+   "smallN": 1,
+   "tiny": [
+    ".hub-sec<h3>Giao diện 11px",
+    ".hub-sec<h3>Khác 11px"
+   ],
+   "tinyN": 2
+  },
+  "ov-notify": {
+   "missing": ".hub-ov:not([hidden])"
+  }
+ },
+ "max": {
+  "name": "iPhone 14 Pro Max",
+  "viewport": {
+   "width": 430,
+   "height": 932
+  },
+  "errors": [],
+  "chart": {
+   "vw": 430,
+   "vh": 932,
+   "scrollW": 430,
+   "scrollH": 932,
+   "bodyScrollW": 430,
+   "chrome": {
+    "header": 52,
+    "top": 44,
+    "mnav": 40,
+    "chips": 44,
+    "status": 26,
+    "hub": 55
+   },
+   "stage": {
+    "top": 180,
+    "h": 671,
+    "w": 430
+   },
+   "topScroll": [
+    608,
+    430
+   ],
+   "over": [],
+   "overN": 0,
+   "small": [
+    ".bc-logo-link<a> 122×20",
+    ".bc-lang-sum<summary>Tiếng Việt 53×32",
+    ".bc-lang-opt<a>English 150×32",
+    ".bc-lang-opt.is-current<a>Tiếng Việt 150×32",
+    ".bc-acct-btn<button>QMQA Mobile 36×36",
+    ".bc-burger-btn<summary> 36×36",
+    ".bc-sub-link.bc-dr-item<a>Trang Chủ 24×69",
+    ".bc-sub-link.bc-dr-item<summary>Backcom 24×47",
+    ".bc-sub-link.bc-dr-link<a>ForexTổng hợp sàn  24×137",
+    ".bc-sub-link.bc-dr-link<a>VIP ProgramƯu đãi  24×174",
+    ".bc-sub-link.bc-dr-link<a>Chương Trình Khuyế 24×247",
+    ".bc-sub-link.bc-dr-item<summary>Sản Phẩm 24×69",
+    ".bc-dr-chip<a>Exness 66×30",
+    ".bc-dr-chip<a>XM 42×30",
+    ".bc-dr-chip<a>Vantage 76×30",
+    ".bc-dr-chip<a>App 49×30",
+    ".bc-sub-link.bc-dr-link<a>Copy TradingSoonSa 24×174",
+    ".bc-sub-link.bc-dr-link<a>Nam Anh EAMớiApp M 24×276",
+    ".bc-sub-link.bc-dr-item<summary>Công Cụ 24×69",
+    ".bc-sub-link.bc-dr-link<a>Công Cụ Giao Dịch 24×96",
+    ".bc-sub-link.bc-dr-link<a>Kiểm Tra Tài Khoản 24×214",
+    ".bc-sub-link.bc-dr-link<a>Giờ Giao Dịch Fore 24×96",
+    ".bc-sub-link.bc-dr-link<a>Tính Khối Lượng Và 24×116",
+    ".bc-sub-link.bc-dr-link<a>Lịch Kinh Tế 24×76",
+    ".bc-sub-link.bc-dr-item<a>Blog 24×47",
+    ".bc-sub-link.bc-dr-item<summary>Liên Hệ 24×69",
+    ".bc-sub-link.bc-dr-link<a>Liên HệKênh hỗ trợ 24×124",
+    ".bc-sub-link.bc-dr-link<a>Trở Thành Đối TácH 24×164",
+    ".bc-acct-link<a>BackComTrader App 26×44",
+    ".bc-acct-link<a>Biểu đồ 26×44",
+    ".bc-acct-link<a>Trang chủ 26×44",
+    ".bc-acct-link.bc-acct-out<button>Đăng xuất 26×44",
+    ".bc-icon-btn.bc-press<button> 36×36",
+    "#ch-sym.ch-sym<button>XAUUSD 111×34",
+    ".ch-pill<button>5m 32×28",
+    ".ch-pill<button>15m 40×28",
+    ".ch-pill.is-on<button>1h 30×28",
+    ".ch-pill<button>4h 30×28",
+    ".ch-pill<button>1D 30×28",
+    ".ch-pill<button>1W 33×28"
+   ],
+   "smallN": 79,
+   "tiny": [
+    ".bc-acct-ini<span>QM 11px",
+    ".bc-badge-new<em>Soon 10px",
+    ".bc-badge-new<em>Mới 10px",
+    ".ch-wlc.dn<span>-1.02% 11px",
+    ".ch-wlc.dn<span>-1.24% 11px",
+    ".ch-wlc.dn<span>-0.45% 11px",
+    ".ch-wlc.dn<span>-0.28% 11px",
+    ".ch-wlc.up<span>+0.97% 11px",
+    ".ch-wlc.up<span>+0.09% 11px",
+    ".ch-wlc.dn<span>-0.16% 11px",
+    ".ch-wlc.up<span>+4.91% 11px",
+    ".ch-wlc.up<span>+0.52% 11px",
+    ".ch-wlc.up<span>+1.05% 11px",
+    ".ch-wlc.up<span>+0.11% 11px",
+    ".ch-wlc.dn<span>-0.10% 11px",
+    ".ch-lsrc<span>Hyperliquid 11px",
+    ".ch-lv<span>122.81 11.5px",
+    ".ch-lv<span>956.88 11.5px",
+    ".ch-countdown<div>10:00 11px",
+    "#ch-mtf-fab.ch-mtf-fab.is-live<button>MTF 11px",
+    "#ch-src.ch-src<span>Nguồn dữ liệu: Hyp 10.5px",
+    "<b>Hyperliquid · xyz: 10.5px",
+    "#ch-clock.ch-clock<button>18:50:00 UTC+7 11px",
+    "<small>UTC+7 10px",
+    ".hub-tl<span>Chart 10px",
+    ".hub-tl<span>Signal 10px",
+    ".hub-ln<span>Structure 10px",
+    ".hub-tl<span>Phân tích 10px",
+    ".hub-tl<span>News 10px",
+    ".hub-tl<span>Training 10px"
+   ],
+   "tinyN": 32
+  },
+  "dpr": {
+   "css": 362,
+   "px": 362,
+   "dpr": 3
+  },
+  "touchAction": {
+   "stage": "none",
+   "canvas": "auto",
+   "userSelect": "auto",
+   "viewport": "width=device-width, initial-scale=1"
+  },
+  "search": {
+   "box": [
+    0,
+    112,
+    430,
+    820
+   ],
+   "close": "32×28",
+   "scrollW": 430,
+   "probe": {
+    "vw": 430,
+    "vh": 932,
+    "scrollW": 430,
+    "scrollH": 932,
+    "bodyScrollW": 430,
+    "chrome": {
+     "header": 52,
+     "top": 44,
+     "mnav": 40,
+     "chips": 44,
+     "status": 26,
+     "hub": 55
+    },
+    "stage": {
+     "top": 180,
+     "h": 671,
+     "w": 430
+    },
+    "topScroll": [
+     608,
+     430
+    ],
+    "over": [],
+    "overN": 0,
+    "small": [
+     ".ch-icon.ch-icon-sm<button> 32×28",
+     ".ch-chip.is-on<button>Tất cả 65×28",
+     ".ch-chip<button>Crypto 68×28",
+     ".ch-chip<button>Forex 58×28",
+     ".ch-chip<button>Cổ phiếu 79×28",
+     ".ch-chip<button>Hàng hóa 83×28",
+     ".ch-chip<button>Chỉ số 62×28",
+     ".ch-chip<button>Vĩ mô 59×28",
+     ".ch-chip.is-on<button>Mọi nguồn 87×28",
+     ".ch-chip<button>HL 41×28",
+     ".ch-chip<button>Binance 74×28",
+     ".ch-chip<button>FX 41×28",
+     ".ch-chip<button>VN 42×28",
+     ".ch-chip<button>US 41×28",
+     ".ch-chip<button>CME 52×28",
+     "#ch-ratio.ch-chip.ch-chip-ratio<button>÷ Tỷ lệ 65×28",
+     ".ch-star.is-on<button> 26×26",
+     ".ch-star<button> 26×26"
+    ],
+    "smallN": 30,
+    "tiny": [
+     ".ch-src-tag<span>HL 10px",
+     ".ch-sname<span>Vàng / Đô la Mỹ ·  11.5px",
+     ".ch-sname<span>Bạc / Đô la Mỹ · S 11.5px",
+     ".ch-sname<span>Dầu thô WTI · WTI  11.5px",
+     ".ch-sname<span>Dầu Brent · Brent  11.5px",
+     ".ch-sname<span>Đồng · Copper 11.5px",
+     ".ch-sname<span>Khí tự nhiên · Nat 11.5px",
+     ".ch-sname<span>Euro / Đô la Mỹ ·  11.5px",
+     ".ch-sname<span>Bảng Anh / Đô la M 11.5px",
+     ".ch-sname<span>Đô la Mỹ / Yên Nhậ 11.5px",
+     ".ch-src-tag<span>FX 10px",
+     ".ch-sname<span>Đô la Úc / Đô la M 11.5px",
+     ".ch-sname<span>Đô la Mỹ / Đô la C 11.5px",
+     ".ch-sname<span>Đô la Mỹ / Franc T 11.5px",
+     ".ch-sname<span>Đô la New Zealand  11.5px"
+    ],
+    "tinyN": 26
+   }
+  },
+  "indicators": {
+   "box": [
+    0,
+    553,
+    430,
+    379
+   ],
+   "close": "32×28",
+   "scrollW": 430,
+   "probe": {
+    "vw": 430,
+    "vh": 932,
+    "scrollW": 430,
+    "scrollH": 932,
+    "bodyScrollW": 430,
+    "chrome": {
+     "header": 52,
+     "top": 44,
+     "mnav": 40,
+     "chips": 44,
+     "status": 26,
+     "hub": 55
+    },
+    "stage": {
+     "top": 180,
+     "h": 671,
+     "w": 430
+    },
+    "topScroll": [
+     608,
+     430
+    ],
+    "over": [],
+    "overN": 0,
+    "small": [
+     ".ch-icon.ch-icon-sm<button> 32×28",
+     ".ch-tab.is-on<button>Chỉ báo 68×36",
+     ".ch-tab<button>Cấu trúc 73×36",
+     ".ch-tab<button>Trạng thái 82×36",
+     ".ch-tab<button>Chiến lược 83×36",
+     ".ch-tab<button>Đang bật 77×36",
+     ".ch-cc-entry<button></>Chỉ báo tự viết 408×38",
+     ".ch-icat-t<button>Xu hướng & MA (13) 408×34",
+     ".ch-icat-t<button>Dao động (15) 408×34",
+     ".ch-icat-t<button>Kênh & dải (5) 408×34",
+     ".ch-icat-t<button>Biến động (6) 408×34",
+     ".ch-icat-t<button>Khối lượng (8) 408×34"
+    ],
+    "smallN": 12,
+    "tiny": [
+     "<small>(13) 9.6px",
+     "<small>(15) 9.6px",
+     "<small>(5) 9.6px",
+     "<small>(6) 9.6px",
+     "<small>(8) 9.6px"
+    ],
+    "tinyN": 5
+   }
+  },
+  "settings": {
+   "box": [
+    0,
+    413,
+    430,
+    519
+   ],
+   "close": "32×28",
+   "scrollW": 430,
+   "probe": {
+    "vw": 430,
+    "vh": 932,
+    "scrollW": 430,
+    "scrollH": 932,
+    "bodyScrollW": 430,
+    "chrome": {
+     "header": 52,
+     "top": 44,
+     "mnav": 40,
+     "chips": 44,
+     "status": 26,
+     "hub": 55
+    },
+    "stage": {
+     "top": 180,
+     "h": 671,
+     "w": 430
+    },
+    "topScroll": [
+     608,
+     430
+    ],
+    "over": [],
+    "overN": 0,
+    "small": [
+     ".ch-icon.ch-icon-sm<button> 32×28",
+     ".ch-tab.is-on<button>🎨 Giao diện 97×36",
+     ".ch-tab<button>🕯️ Nến & màu 103×36",
+     ".ch-tab<button>📐 Thang & lưới 113×36",
+     ".ch-tab<button>⚙️ Khác 72×36",
+     ".ch-preset<button>Theo giao diện tra 192×38",
+     ".ch-preset<button>Tối · Xanh/Đỏ 192×38",
+     ".ch-preset<button>Tối · Đơn sắc 192×38",
+     ".ch-preset<button>Sáng · Xanh/Đỏ 192×38",
+     ".ch-preset<button>Sáng · Đơn sắc 192×38",
+     ".ch-btn<button>Lưu giao diện hiện 187×32",
+     ".ch-btn<button>Đặt làm mặc định 131×32",
+     "<input> 44×30",
+     "#cs-bgsite<input> 16×16",
+     ".ch-btn<button>Đặt lại khung nhìn 132×32",
+     ".ch-btn<button>Áp cho mọi biểu đồ 141×32",
+     ".ch-btn<button>Hủy 43×32",
+     ".ch-btn.ch-btn-accent<button>Áp dụng 72×32"
+    ],
+    "smallN": 20,
+    "tiny": [],
+    "tinyN": 0
+   }
+  },
+  "alerts": {
+   "box": [
+    0,
+    262,
+    430,
+    670
+   ],
+   "close": "32×28",
+   "scrollW": 430,
+   "probe": {
+    "vw": 430,
+    "vh": 932,
+    "scrollW": 430,
+    "scrollH": 932,
+    "bodyScrollW": 430,
+    "chrome": {
+     "header": 52,
+     "top": 44,
+     "mnav": 40,
+     "chips": 44,
+     "status": 26,
+     "hub": 55
+    },
+    "stage": {
+     "top": 180,
+     "h": 671,
+     "w": 430
+    },
+    "topScroll": [
+     608,
+     430
+    ],
+    "over": [],
+    "overN": 0,
+    "small": [
+     ".ch-icon.ch-icon-sm<button> 32×28",
+     "#ch-al-sym<input> 130×36",
+     "#ch-al-cond<select>cắt quavượt lêngiả 130×36",
+     "#ch-al-price<input> 130×36",
+     "#ch-al-note<input> 130×36",
+     "#ch-al-rep<input> 16×16",
+     ".ch-btn.ch-btn-accent<button>Tạo cảnh báo 106×32",
+     ".ch-btn.ch-btn-ghost<button>Thử âm thanh & thô 392×32"
+    ],
+    "smallN": 8,
+    "tiny": [
+     "<span>Trình duyệt đang c 11px",
+     ".ch-mh<div>Cảnh báo đã tạo (0 10.5px"
+    ],
+    "tinyN": 2
+   }
+  },
+  "layout": {
+   "box": [
+    8,
+    94,
+    414,
+    559
+   ],
+   "close": null,
+   "scrollW": 430,
+   "probe": {
+    "vw": 430,
+    "vh": 932,
+    "scrollW": 430,
+    "scrollH": 932,
+    "bodyScrollW": 430,
+    "chrome": {
+     "header": 52,
+     "top": 44,
+     "mnav": 40,
+     "chips": 44,
+     "status": 26,
+     "hub": 55
+    },
+    "stage": {
+     "top": 180,
+     "h": 671,
+     "w": 430
+    },
+    "topScroll": [
+     608,
+     430
+    ],
+    "over": [],
+    "overN": 0,
+    "small": [
+     ".ch-tpl.is-on<button> 36×28",
+     ".ch-tpl<button> 36×28",
+     "<input> 15×15",
+     ".ch-chip.is-on<button>1 29×28"
+    ],
+    "smallN": 50,
+    "tiny": [
+     ".ch-tpl-n<span>1 11px",
+     ".ch-tpl-n<span>2 11px",
+     ".ch-tpl-n<span>3 11px",
+     ".ch-tpl-n<span>4 11px",
+     ".ch-tpl-n<span>5 11px",
+     ".ch-tpl-n<span>6 11px",
+     ".ch-tpl-n<span>7 11px",
+     ".ch-tpl-n<span>8 11px",
+     ".ch-tpl-n<span>9 11px",
+     ".ch-tpl-n<span>10 11px",
+     ".ch-tpl-n<span>12 11px",
+     ".ch-tpl-n<span>14 11px",
+     ".ch-tpl-n<span>16 11px",
+     ".ch-mh<div>Đồng bộ trong bố c 10.5px",
+     ".ch-mh<div>Số biểu đồ trên mo 10.5px"
+    ],
+    "tinyN": 15
+   }
+  },
+  "watchlist": {
+   "box": [
+    0,
+    205,
+    430,
+    727
+   ],
+   "close": "32×28",
+   "scrollW": 430,
+   "probe": {
+    "vw": 430,
+    "vh": 932,
+    "scrollW": 430,
+    "scrollH": 932,
+    "bodyScrollW": 430,
+    "chrome": {
+     "header": 52,
+     "top": 44,
+     "mnav": 40,
+     "chips": 44,
+     "status": 26,
+     "hub": 55
+    },
+    "stage": {
+     "top": 180,
+     "h": 671,
+     "w": 430
+    },
+    "topScroll": [
+     608,
+     430
+    ],
+    "over": [],
+    "overN": 0,
+    "small": [
+     "#ch-wl-pick.ch-wl-pick<select>Danh sách 1 298×30",
+     "#ch-wl-add.ch-icon.ch-icon-sm<button> 32×28",
+     "#ch-wl-manage.ch-icon.ch-icon-sm<button> 32×28",
+     "#ch-wl-close.ch-icon.ch-icon-sm<button> 32×28",
+     ".ch-wlx<button> 20×20"
+    ],
+    "smallN": 17,
+    "tiny": [
+     "<span>Mã giao dịch 10.5px",
+     "<span>Last 10.5px",
+     "<span>% 10.5px",
+     "<small>Vàng / Đô la Mỹ 11px",
+     ".ch-wlc.dn<span>-1.02% 11.5px",
+     "<small>Bạc / Đô la Mỹ 11px",
+     ".ch-wlc.dn<span>-1.24% 11.5px",
+     "<small>Euro / Đô la Mỹ 11px",
+     ".ch-wlc.dn<span>-0.45% 11.5px",
+     "<small>Bảng Anh / Đô la M 11px",
+     ".ch-wlc.dn<span>-0.28% 11.5px",
+     "<small>Đô la Mỹ / Yên Nhậ 11px",
+     ".ch-wlc.up<span>+0.97% 11.5px",
+     "<small>Chỉ số S&P 500 11px",
+     ".ch-wlc.up<span>+0.09% 11.5px",
+     "<small>Chỉ số Nasdaq-100 11px",
+     ".ch-wlc.dn<span>-0.16% 11.5px",
+     "<small>Dầu thô WTI 11px",
+     ".ch-wlc.up<span>+4.91% 11.5px",
+     "<small>Bitcoin / Tether 11px",
+     ".ch-wlc.up<span>+0.52% 11.5px",
+     "<small>Ethereum / Tether 11px",
+     ".ch-wlc.up<span>+1.05% 11.5px",
+     "<small>Solana / Tether 11px",
+     ".ch-wlc.up<span>+0.14% 11.5px",
+     "<small>BNB / Tether 11px",
+     ".ch-wlc.dn<span>-0.10% 11.5px",
+     "<small>XRP / Tether 11px"
+    ],
+    "tinyN": 29
+   }
+  },
+  "draw": {
+   "box": [
+    0,
+    52,
+    430,
+    825
+   ],
+   "close": "32×28",
+   "scrollW": 430,
+   "probe": {
+    "vw": 430,
+    "vh": 932,
+    "scrollW": 430,
+    "scrollH": 932,
+    "bodyScrollW": 430,
+    "chrome": {
+     "header": 52,
+     "top": 44,
+     "mnav": 40,
+     "chips": 44,
+     "status": 26,
+     "hub": 55
+    },
+    "stage": {
+     "top": 180,
+     "h": 671,
+     "w": 430
+    },
+    "topScroll": [
+     608,
+     430
+    ],
+    "over": [],
+    "overN": 0,
+    "small": [
+     "#ch-sym.ch-sym<button>XAUUSD 111×34",
+     ".ch-pill<button>5m 32×28",
+     ".ch-pill<button>15m 40×28",
+     ".ch-pill.is-on<button>1h 30×28",
+     ".ch-pill<button>4h 30×28",
+     ".ch-pill<button>1D 30×28",
+     ".ch-pill<button>1W 33×28",
+     ".ch-btn.ch-tf-more<button> 35×32",
+     ".ch-btn<button>Bố cục 55×32",
+     "#ch-ind-btn.ch-btn<button>Chỉ báo 33×32",
+     ".ch-btn<button>Nến 52×32",
+     "#ch-alert-btn.ch-btn<button>Cảnh báo giá 33×32",
+     "#ch-theme.ch-icon<button> 32×34",
+     "#ch-settings-btn.ch-icon<button> 32×34",
+     ".ch-wchip.is-on<button>XAUUSD-1.02% 121×30",
+     ".ch-wchip<button>XAGUSD-1.26% 121×30",
+     ".ch-wchip<button>EURUSD-0.45% 118×30",
+     ".ch-wchip<button>GBPUSD-0.28% 120×30",
+     ".ch-wchip<button>USDJPY+0.97% 116×30",
+     ".ch-wchip<button>US500+0.09% 109×30",
+     ".ch-wchip<button>NAS100-0.16% 116×30",
+     ".ch-wchip<button>WTI+4.91% 92×30",
+     ".ch-wchip<button>BTC+0.52% 93×30",
+     ".ch-wchip<button>ETH+1.05% 92×30",
+     ".ch-wchip<button>SOL+0.14% 93×30",
+     ".ch-wchip<button>BNB-0.10% 94×30",
+     ".ch-wchip<button>XRP-0.45% 94×30",
+     ".ch-wchip.ch-wchip-add<button> 30×30",
+     ".ch-tool.is-on<button> 36×34",
+     ".ch-tool<button> 36×34",
+     ".ch-rg-more<button> 14×14",
+     "#tv-attr-logo<a> 35×19",
+     ".ch-lsym<button>XAUUSD 63×22",
+     ".p2-gear<button> 22×22",
+     ".leg-eye<button> 22×22",
+     ".leg-gear<button> 22×22",
+     ".leg-close<button> 22×22",
+     ".ch-tool.is-on<button> 32×30",
+     ".ch-tool<button> 32×30",
+     "#ch-mtf-fab.ch-mtf-fab.is-live<button>MTF 52×26"
+    ],
+    "smallN": 75,
+    "tiny": [
+     ".ch-wlc.dn<span>-1.02% 11px",
+     ".ch-wlc.dn<span>-1.26% 11px",
+     ".ch-wlc.dn<span>-0.45% 11px",
+     ".ch-wlc.dn<span>-0.28% 11px",
+     ".ch-wlc.up<span>+0.97% 11px",
+     ".ch-wlc.up<span>+0.09% 11px",
+     ".ch-wlc.dn<span>-0.16% 11px",
+     ".ch-wlc.up<span>+4.91% 11px",
+     ".ch-wlc.up<span>+0.52% 11px",
+     ".ch-wlc.up<span>+1.05% 11px",
+     ".ch-wlc.up<span>+0.14% 11px",
+     ".ch-wlc.dn<span>-0.10% 11px",
+     ".ch-lsrc<span>Hyperliquid 11px",
+     ".ch-lv<span>122.81 11.5px",
+     ".ch-lv<span>956.88 11.5px",
+     ".ch-countdown<div>9:54 11px",
+     "#ch-mtf-fab.ch-mtf-fab.is-live<button>MTF 11px",
+     "#ch-src.ch-src<span>Nguồn dữ liệu: Hyp 10.5px",
+     "<b>Hyperliquid · xyz: 10.5px",
+     "#ch-clock.ch-clock<button>18:50:06 UTC+7 11px",
+     "<small>UTC+7 10px"
+    ],
+    "tinyN": 22
+   }
+  },
+  "hub-signal": {
+   "vw": 430,
+   "vh": 932,
+   "scrollW": 430,
+   "scrollH": 932,
+   "bodyScrollW": 430,
+   "chrome": {
+    "header": 52,
+    "top": 0,
+    "mnav": 0,
+    "chips": 0,
+    "status": 0,
+    "hub": 55
+   },
+   "stage": {
+    "top": 180,
+    "h": 671,
+    "w": 430
+   },
+   "topScroll": [
+    608,
+    430
+   ],
+   "over": [],
+   "overN": 0,
+   "small": [
+    ".sig-note<button>Lưu ý 30×30",
+    ".sig-out<button>Phân tích cơ bản 30×30",
+    ".sig-pri<button>Mở biểu đồ 30×30",
+    "#tv-attr-logo<a> 35×19",
+    ".sig-tab.is-on<button>▮ Lệnh đang mở (1) 149×35",
+    ".sig-tab<button>▤ Lịch sử tín hiệu 164×35"
+   ],
+   "smallN": 6,
+   "tiny": [
+    ".sig-chip<div>Bitcoin 1H · Trạng 11px",
+    ".is-sideways<b>ĐI NGANG 11px",
+    ".sig-cd<div>09:50 10px",
+    "<h3>Trạng thái đa khun 10.5px",
+    ".sig-chipx.is-sideways<span>1H ~ 11px",
+    ".sig-chipx.is-sideways<span>4H ~ 11px",
+    ".sig-chipx.is-downtrend<span>1D ↓ 11px",
+    "<text>giảm mạnh 9px",
+    "<text>tăng mạnh 9px",
+    "<th>Chiều 10.5px",
+    ".r<th>Vào lệnh 10.5px",
+    ".r<th>Giá 10.5px",
+    ".r<th>Dừng lỗ 10.5px",
+    ".r<th>Lãi/lỗ % 10.5px",
+    ".r<th>Lãi/lỗ R 10.5px",
+    "<th>Mở lúc 10.5px",
+    "<th>Nắm giữ 10.5px"
+   ],
+   "tinyN": 17,
+   "docScrollW": 430
+  },
+  "hub-structure": {
+   "vw": 430,
+   "vh": 932,
+   "scrollW": 430,
+   "scrollH": 932,
+   "bodyScrollW": 430,
+   "chrome": {
+    "header": 52,
+    "top": 0,
+    "mnav": 0,
+    "chips": 0,
+    "status": 0,
+    "hub": 55
+   },
+   "stage": {
+    "top": 180,
+    "h": 671,
+    "w": 430
+   },
+   "topScroll": [
+    608,
+    430
+   ],
+   "over": [],
+   "overN": 0,
+   "small": [
+    ".ms-ddb<button>BTC ▾ 58×36",
+    ".ms-ddb<button>15m ▾ 58×36",
+    ".ms-sq<button> 32×36",
+    ".ms-lay<button>Footprint 71×36",
+    ".ms-lay<button>CVD 43×36",
+    ".ms-lay.is-on<button>Big Tape 67×36",
+    ".ms-lay<button>OB Spot 65×36",
+    ".ms-lay<button>OB Perp 64×36",
+    ".ms-lay.ms-liqbtn<button>Liq ▾ 47×36",
+    "<input> 120×24",
+    "<input> 13×13",
+    ".ms-focus<button> 30×32"
+   ],
+   "smallN": 14,
+   "tiny": [
+    "<span>Tape ≥$5.0M 11.5px",
+    "<label>GEX lv 11px",
+    "<label>Vol 11px",
+    "<label>GEX History 11px",
+    "<i>Spot 9.5px",
+    "<i>Net GEX 9.5px",
+    "<i>0DTE 9.5px",
+    "<i>Call GEX 9.5px",
+    "<i>Put GEX 9.5px",
+    "<i>P/C 9.5px",
+    "<i>Flip 9.5px",
+    "<i>Max Pain 9.5px",
+    "<i>Pin 9.5px",
+    "<i>ATM IV 9.5px",
+    "<i>1σ 9.5px",
+    "<i>Vanna 9.5px",
+    "<i>Charm 9.5px",
+    ".ms-cd<div>9:46 9px",
+    "<span>96,000 10px",
+    "<span>95,000 10px",
+    "<span>94,000 10px",
+    "<span>93,000 10px",
+    "<span>92,000 10px",
+    "<span>91,000 10px",
+    "<span>90,000 10px",
+    "<span>89,000 10px",
+    "<span>88,000 10px",
+    "<span>87,000 10px",
+    "<span>86,000 10px",
+    "<span>85,000 10px"
+   ],
+   "tinyN": 47,
+   "docScrollW": 430
+  },
+  "hub-analysis": {
+   "vw": 430,
+   "vh": 932,
+   "scrollW": 430,
+   "scrollH": 932,
+   "bodyScrollW": 430,
+   "chrome": {
+    "header": 52,
+    "top": 0,
+    "mnav": 0,
+    "chips": 0,
+    "status": 0,
+    "hub": 55
+   },
+   "stage": {
+    "top": 180,
+    "h": 671,
+    "w": 430
+   },
+   "topScroll": [
+    608,
+    430
+   ],
+   "over": [],
+   "overN": 0,
+   "small": [
+    "<input> 406×36",
+    ".an-btn.an-btn-block<button>Xóa bộ lọc 380×34",
+    "<input> 380×34",
+    "<input> 187×34",
+    "<a>HYPE 30×17",
+    ".an-ind<a>Derivatives 66×15",
+    "<a>LINK 30×17",
+    ".an-ind<a>Services 50×15",
+    "<a>NEAR 30×17",
+    ".an-ind<a>Bridge 39×15",
+    "<a>XAUT 30×17",
+    ".an-ind<a>RWA 27×15",
+    "<a>UNI 23×17",
+    ".an-ind<a>Dexs 28×15",
+    "<a>SUI 23×17",
+    ".an-ind<a>Canonical Bridge 101×15",
+    "<a>BTW 23×17",
+    ".an-ind<a>Basis Trading 78×15",
+    "<a>RAIN 30×17",
+    ".an-ind<a>Prediction Market 104×15",
+    "<a>AAVE 30×17",
+    ".an-ind<a>Lending 47×15",
+    "<a>ENA 23×17",
+    "<a>ONDO 30×17",
+    "<a>JST 23×17",
+    ".an-ind<a>Liquid Staking 84×15",
+    "<a>VVV 23×17",
+    ".an-ind<a>Farm 30×15",
+    "<a>SKY 23×17",
+    ".an-ind<a>CDP 26×15",
+    "<a>MORPHO 45×17",
+    "<a>PUMP 30×17",
+    ".an-ind<a>Launchpad 66×15"
+   ],
+   "smallN": 41,
+   "tiny": [
+    ".an-car<i>▾ 10px",
+    "<h4>Tìm dự án 11px",
+    "<h4>Loại 11px",
+    "<h4>Moat 11px",
+    ".an-hint<p>Chưa phân tích (kh 11px",
+    "<h4>P/E 11px",
+    "<h4>Lợi suất thực (%/n 11px",
+    "<h4>Vốn hóa (M$) 11px",
+    "<th>Symbol 11px",
+    "<th>Tên 11px",
+    "<th>Loại 11px",
+    ".r<th>Giá ($) 11px",
+    ".r.on<th>Vốn hóa (M$) ▼ 11px",
+    "<i>▼ 11px",
+    ".r<th>Doanh thu 1 năm (M 11px",
+    ".r<th>TVL (M$) 11px",
+    ".r<th>P/E 11px",
+    ".r<th>Lợi suất thực (%) 11px",
+    "<th>Moat 11px"
+   ],
+   "tinyN": 20,
+   "docScrollW": 430
+  },
+  "hub-news": {
+   "vw": 430,
+   "vh": 932,
+   "scrollW": 430,
+   "scrollH": 932,
+   "bodyScrollW": 430,
+   "chrome": {
+    "header": 52,
+    "top": 0,
+    "mnav": 0,
+    "chips": 0,
+    "status": 0,
+    "hub": 55
+   },
+   "stage": {
+    "top": 180,
+    "h": 671,
+    "w": 430
+   },
+   "topScroll": [
+    608,
+    430
+   ],
+   "over": [],
+   "overN": 0,
+   "small": [
+    "<input> 381×39",
+    "<a>Thị trường → 89×18",
+    ".nw-ttl<a>I used air miles t 372×39",
+    "<a>MarketWatch 76×17",
+    ".nw-ttl<a>Remembering Warren 372×39",
+    ".nw-more<a>Xem thêm → 75×18",
+    "<a>Công nghệ → 93×18"
+   ],
+   "smallN": 11,
+   "tiny": [
+    ".nw-tier.nw-t-news<span>Tin tức 10px",
+    ".nw-meta<p>MarketWatch · 35 p 11.5px",
+    "<a>MarketWatch 11.5px",
+    ".nw-meta<p>MarketWatch · 45 p 11.5px",
+    ".nw-meta<p>MarketWatch · 1 gi 11.5px"
+   ],
+   "tinyN": 16,
+   "docScrollW": 430
+  },
+  "hub-training": {
+   "vw": 430,
+   "vh": 932,
+   "scrollW": 430,
+   "scrollH": 932,
+   "bodyScrollW": 430,
+   "chrome": {
+    "header": 52,
+    "top": 0,
+    "mnav": 0,
+    "chips": 0,
+    "status": 0,
+    "hub": 55
+   },
+   "stage": {
+    "top": 180,
+    "h": 671,
+    "w": 430
+   },
+   "topScroll": [
+    608,
+    430
+   ],
+   "over": [],
+   "overN": 0,
+   "small": [
+    ".trn-btn<button>▯ Lệnh 62×32",
+    ".trn-btn.trn-sq<button>? 9×32",
+    "#trn-sym.trn-sel<select>BTCETHSOLBNBXRPDOG 92×32",
+    "#trn-tf.trn-sel<select>1m3m5m15m30m1h4h6h 70×32",
+    "#trn-htf.trn-sel<select>HTF OffHTF 15mHTF  92×32",
+    "#trn-htf2.trn-sel<select>HTF2 OffHTF2 15mHT 92×32",
+    "#trn-mlayout.trn-sel.trn-show-m<select>2 cột3 hàng 79×32",
+    ".trn-btn<button>⛶ Y 39×32",
+    "#trn-bars.trn-sel<select>🕯️ Nến📊 Heikin📈 92×32",
+    ".trn-btn<button>Phiên 51×32",
+    ".trn-btn.trn-play<button>▶ Play 74×32",
+    ".trn-btn<button>Step 46×32",
+    "#trn-speed.trn-sel<select>1×2×3×5×20×100×500 64×32",
+    ".trn-btn.trn-live-btn<button>📡 Demo Live 99×32",
+    ".trn-btn.trn-sq<button>⚙ 12×32",
+    "#trn-date<input> 188×32",
+    ".trn-btn<button>Jump 49×32",
+    ".trn-btn<button>Random 67×32",
+    ".trn-btn<button>Stop 46×32",
+    "#tv-attr-logo<a> 35×19",
+    "<summary>Đặt lệnh 335×39",
+    "<button>Market 108×30",
+    "<button>Limit 108×30",
+    "<button>Stop 108×30",
+    "#trn-size<input> 247×32",
+    "#trn-sl<input> 247×32",
+    "#trn-tp<input> 247×32",
+    "<button>Vốn gốc 63×23",
+    "<button>Vốn hiện tại 81×23",
+    "<button>0.3% 53×28",
+    "<button>0.5% 53×28",
+    "<button>0.7% 53×28",
+    "<button>1% 53×28",
+    "<button>2% 53×28",
+    "<button>3% 53×28",
+    ".trn-buy<button>BUY (B) 165×36",
+    ".trn-sell<button>SELL (S) 165×36",
+    ".trn-flat<button>FLAT (F) 335×36",
+    "#trn-pend-h<summary>Lệnh chờ (0) 335×39",
+    "<summary>Chỉ báo 335×39"
+   ],
+   "smallN": 64,
+   "tiny": [
+    "<summary>Đặt lệnh 11px",
+    "<span>Tự tính khối lượng 11.5px",
+    "<button>Vốn gốc 11px",
+    "<button>Vốn hiện tại 11px",
+    "<button>0.3% 11.5px",
+    "<button>0.5% 11.5px",
+    "<button>0.7% 11.5px",
+    "<button>1% 11.5px",
+    "<button>2% 11.5px",
+    "<button>3% 11.5px",
+    "<p>Không có vị thế —  11.5px",
+    "#trn-pend-h<summary>Lệnh chờ (0) 11px",
+    "<summary>Chỉ báo 11px",
+    ".trn-hint<p>Độ dài (vd 9) 11px",
+    "<summary>Chỉ báo HTF 11px",
+    ".trn-hint<p>Vẽ trên pane HTF — 11px",
+    "<span>KL $ 11px",
+    ".trn-mchip<button>500 11.5px",
+    ".trn-mchip<button>1k 11.5px",
+    ".trn-mchip<button>5k 11.5px"
+   ],
+   "tinyN": 20,
+   "docScrollW": 430
+  },
+  "hub-quant": {
+   "vw": 430,
+   "vh": 932,
+   "scrollW": 430,
+   "scrollH": 932,
+   "bodyScrollW": 430,
+   "chrome": {
+    "header": 52,
+    "top": 0,
+    "mnav": 0,
+    "chips": 0,
+    "status": 0,
+    "hub": 55
+   },
+   "stage": {
+    "top": 180,
+    "h": 671,
+    "w": 430
+   },
+   "topScroll": [
+    608,
+    430
+   ],
+   "over": [],
+   "overN": 0,
+   "small": [
+    ".is-on<button>Backtester 91×26",
+    "<button>📖 Docs 74×26",
+    "<button>↗ Luyện tay (Train 156×26",
+    "#qnt-sym<input> 150×34",
+    "#qnt-of<select>Không dùng footpri 355×34",
+    "#qnt-tf<select>5m15m30m1h2h4h6h8h 67×34",
+    "#qnt-from<input> 172×34",
+    "#qnt-to<input> 172×34",
+    ".qnt-btn<button>⇥ Latest 78×34",
+    "#qnt-range.qnt-sel<select>Range…YTD1 năm2 nă 83×30",
+    "#qnt-cash<input> 84×34",
+    "#qnt-slip<input> 84×34",
+    "#qnt-fee<input> 84×34",
+    "#qnt-fmode<select>Lịch sử (nếu có)Mứ 211×34",
+    "#qnt-fund<input> 84×34",
+    "#qnt-risk<input> 84×34",
+    ".qnt-btn<button>Sweep 66×34",
+    ".qnt-btn<button>Matrix 64×34",
+    ".qnt-btn<button>Stats 57×34",
+    ".qnt-btn<button>Market Lab 94×34",
+    ".qnt-btn<button>History 68×34",
+    ".qnt-btn<button>Import .js 82×34",
+    ".qnt-btn<button>↺ Reset 72×34",
+    "#qnt-strat<select>✎ (bản nháp hiện t 250×34",
+    ".qnt-ib<button>💾 34×34",
+    ".qnt-ib<button>⧉ 34×34",
+    ".qnt-ib<button>🕘 34×34",
+    ".qnt-ib<button>🗑 34×34",
+    ".qnt-ib<button>⟲ 34×34",
+    ".qnt-ib<button>↶ 34×34",
+    ".qnt-ib<button>↷ 34×34",
+    ".qnt-btn<button>≡ Format 80×34",
+    ".qnt-btn<button></> Compile 99×34",
+    ".qnt-btn.qnt-run<button>▶ Run 84×34",
+    ".qnt-btn<button>📈 Apply to Chart 135×34",
+    ".qnt-btn<button>⚙ Debug 78×34",
+    "#qnt-stepbar<input> 13×13",
+    "#tv-attr-logo<a> 35×19",
+    "<input> 90×26"
+   ],
+   "smallN": 41,
+   "tiny": [
+    ".qnt-f<label>Symbol XAUUSD · Hy 11.5px",
+    ".qnt-f<label>Order flow Không d 11.5px",
+    ".qnt-f<label>TF 5m15m30m1h2h4h6 11.5px",
+    ".qnt-f<label>From 11.5px",
+    ".qnt-f<label>To 11.5px",
+    ".qnt-f<label>Initial $ 11.5px",
+    ".qnt-f<label>Slip(%) 11.5px",
+    ".qnt-f<label>Fee(%) 11.5px",
+    ".qnt-f<label>Swap/Funding Lịch  11.5px",
+    ".qnt-f<label>Funding(%/8h) 11.5px",
+    ".qnt-f<label>Risk(%) 11.5px",
+    ".qnt-f<label>Strategy ✎ (bản nh 11.5px",
+    "<th>Tham số 10.5px",
+    "<th>Giá trị 10.5px",
+    "<th>Mặc định 10.5px"
+   ],
+   "tinyN": 15,
+   "docScrollW": 430
+  },
+  "hub-bds": {
+   "vw": 430,
+   "vh": 932,
+   "scrollW": 430,
+   "scrollH": 932,
+   "bodyScrollW": 430,
+   "chrome": {
+    "header": 52,
+    "top": 0,
+    "mnav": 0,
+    "chips": 0,
+    "status": 0,
+    "hub": 55
+   },
+   "stage": {
+    "top": 180,
+    "h": 671,
+    "w": 430
+   },
+   "topScroll": [
+    608,
+    430
+   ],
+   "over": [],
+   "overN": 0,
+   "small": [],
+   "smallN": 0,
+   "tiny": [
+    "<text>LCu 9px",
+    "<text>LCa 9px",
+    "<text>TQ 9px",
+    "<text>CB 9px",
+    "<text>ĐB 9px",
+    "<text>SL 9px",
+    "<text>PT 9px",
+    "<text>TN 9px",
+    "<text>LS 9px",
+    "<text>HN 9px",
+    "<text>BN 9px",
+    "<text>QNi 9px",
+    "<text>NB 9px",
+    "<text>HY 9px",
+    "<text>HP 9px",
+    "<text>TH 9px",
+    "<text>NA 9px",
+    "<text>HT 9px",
+    "<text>QT 9px",
+    "<text>Huế 9px",
+    "<text>ĐN 9px",
+    "<text>QNg 9px",
+    "<text>GL 9px",
+    "<text>ĐL 9px",
+    "<text>LĐ 9px",
+    "<text>KH 9px",
+    "<text>TNi 9px",
+    "<text>HCM 9px",
+    "<text>ĐNa 9px",
+    "<text>Q.Đ. Hoàng Sa 9.5px"
+   ],
+   "tinyN": 34,
+   "docScrollW": 430
+  },
+  "hub-wiki": {
+   "vw": 430,
+   "vh": 932,
+   "scrollW": 430,
+   "scrollH": 932,
+   "bodyScrollW": 430,
+   "chrome": {
+    "header": 52,
+    "top": 0,
+    "mnav": 0,
+    "chips": 0,
+    "status": 0,
+    "hub": 55
+   },
+   "stage": {
+    "top": 180,
+    "h": 671,
+    "w": 430
+   },
+   "topScroll": [
+    608,
+    430
+   ],
+   "over": [
+    "#hw-left.hw-left<aside>BackComTrader Wiki [-343..-13]",
+    ".hw-brand<a>BackComTrader Wiki [-325..-32]",
+    "<img> [-325..-297]",
+    "<span>BackComTrader Wiki [-287..-118]",
+    ".hw-sbtn<button>Tìm kiếmCtrl K [-329..-28]",
+    "<svg> [-318..-300]",
+    "<circle> [-315..-305]",
+    "<path> [-306..-303]",
+    "<span>Tìm kiếm [-292..-231]",
+    ".hw-toggles<div>89 trang [-329..-28]",
+    ".hw-ibtn<button> [-329..-285]",
+    "<svg> [-316..-298]",
+    "<circle> [-310..-304]",
+    "<path> [-314..-300]",
+    ".hw-ibtn<button> [-279..-235]",
+    "<svg> [-266..-248]",
+    "<path> [-263..-251]",
+    ".hw-count<span>89 trang [-78..-28]",
+    ".hw-tree<nav>Nội dungĐiều hướng [-329..-28]",
+    ".hw-h3<h3>Nội dung [-329..-28]",
+    ".hw-fold<details>Điều hướng2Bắt đầu [-329..-28]",
+    "<summary>Điều hướng2 [-329..-28]",
+    "<svg> [-323..-309]",
+    "<path> [-320..-313]",
+    "<span>Điều hướng [-303..-228]"
+   ],
+   "overN": 256,
+   "small": [
+    ".hw-mtitle<a>BackComTrader Wiki 314×23",
+    ".hw-brand<a>BackComTrader Wiki 293×28",
+    "<a>Bắt đầu từ đây 277×37",
+    "<a>Cách dùng wiki 277×37",
+    "<a>CFD (hợp đồng chên 277×37",
+    "<a>Đòn bẩy 277×37",
+    "<a>Forex 277×37",
+    "<a>Giá Bid và Ask 277×37",
+    "<a>Hợp đồng vĩnh cửu  277×37",
+    "<a>Ký quỹ (margin) 277×37",
+    "<a>Lot 277×37",
+    "<a>Margin call và sto 277×37",
+    "<a>Phiên giao dịch 277×37",
+    "<a>Pip 277×37",
+    "<a>Spot và futures 277×37",
+    "<a>Stablecoin 277×37",
+    "<a>Chi phí thật mỗi l 277×37",
+    "<a>Hoa hồng (commissi 277×37",
+    "<a>Hoàn phí (rebate / 277×37",
+    "<a>Phí swap (phí qua  277×37",
+    "<a>Spread 277×37",
+    "<a>Tài khoản ECN / ra 277×37",
+    "<a>Cắt lỗ (stop loss) 277×37",
+    "<a>Chốt lời (take pro 277×37",
+    "<a>Gap giá 277×37",
+    "<a>Lệnh dừng (stop) 277×37",
+    "<a>Lệnh giới hạn (lim 277×37",
+    "<a>Lệnh thị trường 277×37",
+    "<a>Trailing stop 277×37",
+    "<a>Trượt giá (slippag 277×37",
+    "<a>Drawdown (sụt giảm 277×37",
+    "<a>Kỳ vọng (expectanc 277×37",
+    "<a>R-multiple 277×37",
+    "<a>Rủi ro cháy tài kh 277×37",
+    "<a>Tiêu chí Kelly 277×37",
+    "<a>Tính khối lượng lệ 277×37",
+    "<a>Tỷ lệ rủi ro/lợi n 277×37",
+    "<a>Cấu trúc thị trườn 277×37",
+    "<a>Đường xu hướng (tr 277×37",
+    "<a>Fibonacci thoái lu 277×37"
+   ],
+   "smallN": 78,
+   "tiny": [
+    ".hw-h3<h3>Nội dung 11px",
+    ".hw-eyebrow<p>Kiến thức 11px",
+    ".hw-sec<h2>Điều hướng 11px",
+    ".hw-sec<h2>Khái niệm theo chủ 11px",
+    "<em>87 11px"
+   ],
+   "tinyN": 5,
+   "docScrollW": 430
+  },
+  "hub-more": {
+   "vw": 430,
+   "vh": 932,
+   "scrollW": 430,
+   "scrollH": 932,
+   "bodyScrollW": 430,
+   "chrome": {
+    "header": 52,
+    "top": 44,
+    "mnav": 40,
+    "chips": 44,
+    "status": 26,
+    "hub": 55
+   },
+   "stage": {
+    "top": 180,
+    "h": 671,
+    "w": 430
+   },
+   "topScroll": [
+    608,
+    430
+   ],
+   "over": [],
+   "overN": 0,
+   "small": [],
+   "smallN": 0,
+   "tiny": [
+    ".hub-pop-h<div>Công cụ khác 10.5px"
+   ],
+   "tinyN": 1
+  },
+  "ov-settings": {
+   "vw": 430,
+   "vh": 932,
+   "scrollW": 430,
+   "scrollH": 932,
+   "bodyScrollW": 430,
+   "chrome": {
+    "header": 52,
+    "top": 44,
+    "mnav": 40,
+    "chips": 44,
+    "status": 26,
+    "hub": 55
+   },
+   "stage": {
+    "top": 180,
+    "h": 671,
+    "w": 430
+   },
+   "topScroll": [
+    608,
+    430
+   ],
+   "over": [],
+   "overN": 0,
+   "small": [
+    "#hub-theme-sw.hub-sw<button> 46×27"
+   ],
+   "smallN": 1,
+   "tiny": [
+    ".hub-sec<h3>Giao diện 11px",
+    ".hub-sec<h3>Khác 11px"
+   ],
+   "tinyN": 2
+  },
+  "ov-notify": {
+   "missing": ".hub-ov:not([hidden])"
+  }
+ },
+ "s20": {
+  "name": "Galaxy S20",
+  "viewport": {
+   "width": 360,
+   "height": 800
+  },
+  "errors": [],
+  "chart": {
+   "vw": 360,
+   "vh": 800,
+   "scrollW": 360,
+   "scrollH": 800,
+   "bodyScrollW": 360,
+   "chrome": {
+    "header": 52,
+    "top": 44,
+    "mnav": 40,
+    "chips": 44,
+    "status": 26,
+    "hub": 55
+   },
+   "stage": {
+    "top": 180,
+    "h": 539,
+    "w": 360
+   },
+   "topScroll": [
+    608,
+    360
+   ],
+   "over": [],
+   "overN": 0,
+   "small": [
+    ".bc-logo-link<a> 122×20",
+    ".bc-acct-btn<button>QMQA Mobile 36×36",
+    ".bc-burger-btn<summary> 36×36",
+    ".bc-sub-link.bc-dr-item<a>Trang Chủ 24×69",
+    ".bc-sub-link.bc-dr-item<summary>Backcom 24×47",
+    ".bc-sub-link.bc-dr-link<a>ForexTổng hợp sàn  24×137",
+    ".bc-sub-link.bc-dr-link<a>VIP ProgramƯu đãi  24×174",
+    ".bc-sub-link.bc-dr-link<a>Chương Trình Khuyế 24×247",
+    ".bc-sub-link.bc-dr-item<summary>Sản Phẩm 24×69",
+    ".bc-dr-chip<a>Exness 66×30",
+    ".bc-dr-chip<a>XM 42×30",
+    ".bc-dr-chip<a>Vantage 76×30",
+    ".bc-dr-chip<a>App 49×30",
+    ".bc-sub-link.bc-dr-link<a>Copy TradingSoonSa 24×174",
+    ".bc-sub-link.bc-dr-item<summary>Công Cụ 24×69",
+    ".bc-sub-link.bc-dr-link<a>Công Cụ Giao Dịch 24×96",
+    ".bc-sub-link.bc-dr-link<a>Kiểm Tra Tài Khoản 24×214",
+    ".bc-sub-link.bc-dr-link<a>Giờ Giao Dịch Fore 24×96",
+    ".bc-sub-link.bc-dr-link<a>Tính Khối Lượng Và 24×116",
+    ".bc-sub-link.bc-dr-item<a>Blog 24×47",
+    ".bc-sub-link.bc-dr-item<summary>Liên Hệ 24×69",
+    ".bc-sub-link.bc-dr-link<a>Liên HệKênh hỗ trợ 24×124",
+    ".bc-sub-link.bc-dr-link<a>Trở Thành Đối TácH 24×164",
+    ".bc-acct-link<a>BackComTrader App 26×44",
+    ".bc-acct-link<a>Biểu đồ 26×44",
+    ".bc-acct-link<a>Trang chủ 26×44",
+    ".bc-acct-link.bc-acct-out<button>Đăng xuất 26×44",
+    ".bc-icon-btn.bc-press<button> 36×36",
+    "#ch-sym.ch-sym<button>XAUUSD 111×34",
+    ".ch-pill<button>5m 32×28",
+    ".ch-pill<button>15m 40×28",
+    ".ch-pill.is-on<button>1h 30×28",
+    ".ch-pill<button>4h 30×28",
+    ".ch-pill<button>1D 30×28",
+    ".ch-pill<button>1W 33×28",
+    ".ch-btn.ch-tf-more<button> 35×32",
+    ".ch-btn<button>Bố cục 55×32",
+    "#ch-ind-btn.ch-btn<button>Chỉ báo 33×32",
+    ".ch-btn<button>Nến 52×32",
+    "#ch-alert-btn.ch-btn<button>Cảnh báo giá 33×32"
+   ],
+   "smallN": 74,
+   "tiny": [
+    ".bc-acct-ini<span>QM 11px",
+    ".bc-badge-new<em>Soon 10px",
+    ".ch-wlc.dn<span>-0.78% 11px",
+    ".ch-wlc.dn<span>-0.99% 11px",
+    ".ch-wlc.dn<span>-0.46% 11px",
+    ".ch-wlc.dn<span>-0.28% 11px",
+    ".ch-wlc.up<span>+0.99% 11px",
+    ".ch-wlc.up<span>+0.21% 11px",
+    ".ch-wlc.up<span>+0.05% 11px",
+    ".ch-wlc.up<span>+4.63% 11px",
+    ".ch-wlc.up<span>+0.59% 11px",
+    ".ch-wlc.up<span>+1.09% 11px",
+    ".ch-wlc.up<span>+0.23% 11px",
+    ".ch-wlc.dn<span>-0.05% 11px",
+    ".ch-wlc.dn<span>-0.39% 11px",
+    ".ch-lsrc<span>Hyperliquid 11px",
+    ".ch-lv<span>123.19 11.5px",
+    ".ch-lv<span>956.90 11.5px",
+    ".ch-countdown<div>9:17 11px",
+    "#ch-mtf-fab.ch-mtf-fab.is-live<button>MTF 11px",
+    "#ch-src.ch-src<span>Nguồn dữ liệu: Hyp 10.5px",
+    "<b>Hyperliquid · xyz: 10.5px",
+    "#ch-clock.ch-clock<button>18:50:43 UTC+7 11px",
+    "<small>UTC+7 10px",
+    ".hub-tl<span>Chart 10px",
+    ".hub-tl<span>Signal 10px",
+    ".hub-ln<span>Structure 10px",
+    ".hub-tl<span>Phân tích 10px",
+    ".hub-tl<span>News 10px",
+    ".hub-tl<span>Training 10px"
+   ],
+   "tinyN": 31
+  },
+  "dpr": {
+   "css": 292,
+   "px": 292,
+   "dpr": 3
+  },
+  "touchAction": {
+   "stage": "none",
+   "canvas": "auto",
+   "userSelect": "auto",
+   "viewport": "width=device-width, initial-scale=1"
+  },
+  "search": {
+   "box": [
+    0,
+    96,
+    360,
+    704
+   ],
+   "close": "32×28",
+   "scrollW": 360,
+   "probe": {
+    "vw": 360,
+    "vh": 800,
+    "scrollW": 360,
+    "scrollH": 800,
+    "bodyScrollW": 360,
+    "chrome": {
+     "header": 52,
+     "top": 44,
+     "mnav": 40,
+     "chips": 44,
+     "status": 26,
+     "hub": 55
+    },
+    "stage": {
+     "top": 180,
+     "h": 539,
+     "w": 360
+    },
+    "topScroll": [
+     608,
+     360
+    ],
+    "over": [],
+    "overN": 0,
+    "small": [
+     ".ch-icon.ch-icon-sm<button> 32×28",
+     ".ch-chip.is-on<button>Tất cả 65×28",
+     ".ch-chip<button>Crypto 68×28",
+     ".ch-chip<button>Forex 58×28",
+     ".ch-chip<button>Cổ phiếu 79×28",
+     ".ch-chip<button>Hàng hóa 83×28",
+     ".ch-chip<button>Chỉ số 62×28",
+     ".ch-chip<button>Vĩ mô 59×28",
+     ".ch-chip.is-on<button>Mọi nguồn 87×28",
+     ".ch-chip<button>HL 41×28",
+     ".ch-chip<button>Binance 74×28",
+     ".ch-chip<button>FX 41×28",
+     ".ch-chip<button>VN 42×28",
+     ".ch-chip<button>US 41×28",
+     ".ch-chip<button>CME 52×28",
+     "#ch-ratio.ch-chip.ch-chip-ratio<button>÷ Tỷ lệ 65×28",
+     ".ch-star.is-on<button> 26×26",
+     ".ch-star<button> 26×26"
+    ],
+    "smallN": 28,
+    "tiny": [
+     ".ch-src-tag<span>HL 10px",
+     ".ch-sname<span>Vàng / Đô la Mỹ ·  11.5px",
+     ".ch-sname<span>Bạc / Đô la Mỹ · S 11.5px",
+     ".ch-sname<span>Dầu thô WTI · WTI  11.5px",
+     ".ch-sname<span>Dầu Brent · Brent  11.5px",
+     ".ch-sname<span>Đồng · Copper 11.5px",
+     ".ch-sname<span>Khí tự nhiên · Nat 11.5px",
+     ".ch-sname<span>Euro / Đô la Mỹ ·  11.5px",
+     ".ch-sname<span>Bảng Anh / Đô la M 11.5px",
+     ".ch-sname<span>Đô la Mỹ / Yên Nhậ 11.5px",
+     ".ch-src-tag<span>FX 10px",
+     ".ch-sname<span>Đô la Úc / Đô la M 11.5px",
+     ".ch-sname<span>Đô la Mỹ / Đô la C 11.5px"
+    ],
+    "tinyN": 22
+   }
+  },
+  "indicators": {
+   "box": [
+    0,
+    421,
+    360,
+    379
+   ],
+   "close": "32×28",
+   "scrollW": 360,
+   "probe": {
+    "vw": 360,
+    "vh": 800,
+    "scrollW": 360,
+    "scrollH": 800,
+    "bodyScrollW": 360,
+    "chrome": {
+     "header": 52,
+     "top": 44,
+     "mnav": 40,
+     "chips": 44,
+     "status": 26,
+     "hub": 55
+    },
+    "stage": {
+     "top": 180,
+     "h": 539,
+     "w": 360
+    },
+    "topScroll": [
+     608,
+     360
+    ],
+    "over": [],
+    "overN": 0,
+    "small": [
+     ".ch-icon.ch-icon-sm<button> 32×28",
+     ".ch-tab.is-on<button>Chỉ báo 56×36",
+     ".ch-tab<button>Cấu trúc 60×36",
+     ".ch-tab<button>Trạng thái 67×36",
+     ".ch-tab<button>Chiến lược 68×36",
+     ".ch-tab<button>Đang bật 63×36",
+     ".ch-cc-entry<button></>Chỉ báo tự viết 338×38",
+     ".ch-icat-t<button>Xu hướng & MA (13) 338×34",
+     ".ch-icat-t<button>Dao động (15) 338×34",
+     ".ch-icat-t<button>Kênh & dải (5) 338×34",
+     ".ch-icat-t<button>Biến động (6) 338×34",
+     ".ch-icat-t<button>Khối lượng (8) 338×34"
+    ],
+    "smallN": 12,
+    "tiny": [
+     "<small>(13) 9.6px",
+     "<small>(15) 9.6px",
+     "<small>(5) 9.6px",
+     "<small>(6) 9.6px",
+     "<small>(8) 9.6px"
+    ],
+    "tinyN": 5
+   }
+  },
+  "settings": {
+   "box": [
+    0,
+    225,
+    360,
+    575
+   ],
+   "close": "32×28",
+   "scrollW": 360,
+   "probe": {
+    "vw": 360,
+    "vh": 800,
+    "scrollW": 360,
+    "scrollH": 800,
+    "bodyScrollW": 360,
+    "chrome": {
+     "header": 52,
+     "top": 44,
+     "mnav": 40,
+     "chips": 44,
+     "status": 26,
+     "hub": 55
+    },
+    "stage": {
+     "top": 180,
+     "h": 539,
+     "w": 360
+    },
+    "topScroll": [
+     608,
+     360
+    ],
+    "over": [],
+    "overN": 0,
+    "small": [
+     ".ch-icon.ch-icon-sm<button> 32×28",
+     ".ch-tab.is-on<button>🎨 Giao diện 79×36",
+     ".ch-tab<button>🕯️ Nến & màu 84×36",
+     ".ch-tab<button>📐 Thang & lưới 92×36",
+     ".ch-tab<button>⚙️ Khác 61×36",
+     ".ch-preset<button>Tối · Đơn sắc 157×38",
+     ".ch-preset<button>Sáng · Xanh/Đỏ 157×38",
+     ".ch-preset<button>Sáng · Đơn sắc 157×38",
+     ".ch-btn<button>Lưu giao diện hiện 187×32",
+     ".ch-btn<button>Đặt làm mặc định 131×32",
+     "<input> 44×30",
+     "#cs-bgsite<input> 16×16",
+     ".ch-btn<button>Đặt lại khung nhìn 132×32",
+     ".ch-btn<button>Áp cho mọi biểu đồ 141×32",
+     ".ch-btn<button>Hủy 43×32",
+     ".ch-btn.ch-btn-accent<button>Áp dụng 72×32"
+    ],
+    "smallN": 18,
+    "tiny": [],
+    "tinyN": 0
+   }
+  },
+  "alerts": {
+   "box": [
+    0,
+    130,
+    360,
+    670
+   ],
+   "close": "32×28",
+   "scrollW": 360,
+   "probe": {
+    "vw": 360,
+    "vh": 800,
+    "scrollW": 360,
+    "scrollH": 800,
+    "bodyScrollW": 360,
+    "chrome": {
+     "header": 52,
+     "top": 44,
+     "mnav": 40,
+     "chips": 44,
+     "status": 26,
+     "hub": 55
+    },
+    "stage": {
+     "top": 180,
+     "h": 539,
+     "w": 360
+    },
+    "topScroll": [
+     608,
+     360
+    ],
+    "over": [],
+    "overN": 0,
+    "small": [
+     ".ch-icon.ch-icon-sm<button> 32×28",
+     "#ch-al-sym<input> 130×36",
+     "#ch-al-cond<select>cắt quavượt lêngiả 130×36",
+     "#ch-al-price<input> 130×36",
+     "#ch-al-note<input> 130×36",
+     "#ch-al-rep<input> 16×16",
+     ".ch-btn.ch-btn-accent<button>Tạo cảnh báo 106×32",
+     ".ch-btn.ch-btn-ghost<button>Thử âm thanh & thô 322×32"
+    ],
+    "smallN": 8,
+    "tiny": [
+     "<span>Trình duyệt đang c 11px",
+     ".ch-mh<div>Cảnh báo đã tạo (0 10.5px"
+    ],
+    "tinyN": 2
+   }
+  },
+  "layout": {
+   "box": [
+    8,
+    94,
+    344,
+    480
+   ],
+   "close": null,
+   "scrollW": 360,
+   "probe": {
+    "vw": 360,
+    "vh": 800,
+    "scrollW": 360,
+    "scrollH": 800,
+    "bodyScrollW": 360,
+    "chrome": {
+     "header": 52,
+     "top": 44,
+     "mnav": 40,
+     "chips": 44,
+     "status": 26,
+     "hub": 55
+    },
+    "stage": {
+     "top": 180,
+     "h": 539,
+     "w": 360
+    },
+    "topScroll": [
+     608,
+     360
+    ],
+    "over": [],
+    "overN": 0,
+    "small": [
+     ".ch-tpl.is-on<button> 36×28",
+     ".ch-tpl<button> 36×28",
+     "<input> 15×15",
+     ".ch-chip.is-on<button>1 29×28"
+    ],
+    "smallN": 50,
+    "tiny": [
+     ".ch-tpl-n<span>1 11px",
+     ".ch-tpl-n<span>2 11px",
+     ".ch-tpl-n<span>3 11px",
+     ".ch-tpl-n<span>4 11px",
+     ".ch-tpl-n<span>5 11px",
+     ".ch-tpl-n<span>6 11px",
+     ".ch-tpl-n<span>7 11px",
+     ".ch-tpl-n<span>8 11px",
+     ".ch-tpl-n<span>9 11px",
+     ".ch-tpl-n<span>10 11px",
+     ".ch-tpl-n<span>12 11px",
+     ".ch-tpl-n<span>14 11px",
+     ".ch-tpl-n<span>16 11px",
+     ".ch-mh<div>Đồng bộ trong bố c 10.5px",
+     ".ch-mh<div>Số biểu đồ trên mo 10.5px"
+    ],
+    "tinyN": 15
+   }
+  },
+  "watchlist": {
+   "box": [
+    0,
+    176,
+    360,
+    624
+   ],
+   "close": "32×28",
+   "scrollW": 360,
+   "probe": {
+    "vw": 360,
+    "vh": 800,
+    "scrollW": 360,
+    "scrollH": 800,
+    "bodyScrollW": 360,
+    "chrome": {
+     "header": 52,
+     "top": 44,
+     "mnav": 40,
+     "chips": 44,
+     "status": 26,
+     "hub": 55
+    },
+    "stage": {
+     "top": 180,
+     "h": 539,
+     "w": 360
+    },
+    "topScroll": [
+     608,
+     360
+    ],
+    "over": [],
+    "overN": 0,
+    "small": [
+     "#ch-wl-pick.ch-wl-pick<select>Danh sách 1 228×30",
+     "#ch-wl-add.ch-icon.ch-icon-sm<button> 32×28",
+     "#ch-wl-manage.ch-icon.ch-icon-sm<button> 32×28",
+     "#ch-wl-close.ch-icon.ch-icon-sm<button> 32×28",
+     ".ch-wlx<button> 20×20"
+    ],
+    "smallN": 15,
+    "tiny": [
+     "<span>Mã giao dịch 10.5px",
+     "<span>Last 10.5px",
+     "<span>% 10.5px",
+     "<small>Vàng / Đô la Mỹ 11px",
+     ".ch-wlc.dn<span>-0.78% 11.5px",
+     "<small>Bạc / Đô la Mỹ 11px",
+     ".ch-wlc.dn<span>-0.99% 11.5px",
+     "<small>Euro / Đô la Mỹ 11px",
+     ".ch-wlc.dn<span>-0.46% 11.5px",
+     "<small>Bảng Anh / Đô la M 11px",
+     ".ch-wlc.dn<span>-0.28% 11.5px",
+     "<small>Đô la Mỹ / Yên Nhậ 11px",
+     ".ch-wlc.up<span>+0.99% 11.5px",
+     "<small>Chỉ số S&P 500 11px",
+     ".ch-wlc.up<span>+0.21% 11.5px",
+     "<small>Chỉ số Nasdaq-100 11px",
+     ".ch-wlc.up<span>+0.05% 11.5px",
+     "<small>Dầu thô WTI 11px",
+     ".ch-wlc.up<span>+4.63% 11.5px",
+     "<small>Bitcoin / Tether 11px",
+     ".ch-wlc.up<span>+0.58% 11.5px",
+     "<small>Ethereum / Tether 11px",
+     ".ch-wlc.up<span>+1.09% 11.5px",
+     "<small>Solana / Tether 11px",
+     ".ch-wlc.up<span>+0.25% 11.5px"
+    ],
+    "tinyN": 25
+   }
+  },
+  "draw": {
+   "box": [
+    0,
+    52,
+    360,
+    693
+   ],
+   "close": "32×28",
+   "scrollW": 360,
+   "probe": {
+    "vw": 360,
+    "vh": 800,
+    "scrollW": 360,
+    "scrollH": 800,
+    "bodyScrollW": 360,
+    "chrome": {
+     "header": 52,
+     "top": 44,
+     "mnav": 40,
+     "chips": 44,
+     "status": 26,
+     "hub": 55
+    },
+    "stage": {
+     "top": 180,
+     "h": 539,
+     "w": 360
+    },
+    "topScroll": [
+     608,
+     360
+    ],
+    "over": [],
+    "overN": 0,
+    "small": [
+     "#ch-sym.ch-sym<button>XAUUSD 111×34",
+     ".ch-pill<button>5m 32×28",
+     ".ch-pill<button>15m 40×28",
+     ".ch-pill.is-on<button>1h 30×28",
+     ".ch-pill<button>4h 30×28",
+     ".ch-pill<button>1D 30×28",
+     ".ch-pill<button>1W 33×28",
+     ".ch-btn.ch-tf-more<button> 35×32",
+     ".ch-btn<button>Bố cục 55×32",
+     "#ch-ind-btn.ch-btn<button>Chỉ báo 33×32",
+     ".ch-btn<button>Nến 52×32",
+     "#ch-alert-btn.ch-btn<button>Cảnh báo giá 33×32",
+     "#ch-theme.ch-icon<button> 32×34",
+     "#ch-settings-btn.ch-icon<button> 32×34",
+     ".ch-wchip.is-on<button>XAUUSD-0.78% 121×30",
+     ".ch-wchip<button>XAGUSD-0.99% 121×30",
+     ".ch-wchip<button>EURUSD-0.46% 118×30",
+     ".ch-wchip<button>GBPUSD-0.28% 120×30",
+     ".ch-wchip<button>USDJPY+0.99% 116×30",
+     ".ch-wchip<button>US500+0.21% 109×30",
+     ".ch-wchip<button>NAS100+0.05% 116×30",
+     ".ch-wchip<button>WTI+4.63% 92×30",
+     ".ch-wchip<button>BTC+0.58% 93×30",
+     ".ch-wchip<button>ETH+1.08% 92×30",
+     ".ch-wchip<button>SOL+0.25% 93×30",
+     ".ch-wchip<button>BNB-0.05% 94×30",
+     ".ch-wchip<button>XRP-0.39% 94×30",
+     ".ch-wchip.ch-wchip-add<button> 30×30",
+     ".ch-tool.is-on<button> 36×34",
+     ".ch-tool<button> 36×34",
+     ".ch-rg-more<button> 14×14",
+     "#tv-attr-logo<a> 35×19",
+     ".ch-lsym<button>XAUUSD 63×22",
+     ".p2-gear<button> 22×22",
+     ".leg-eye<button> 22×22",
+     ".leg-gear<button> 22×22",
+     ".leg-close<button> 22×22",
+     ".ch-tool.is-on<button> 32×30",
+     ".ch-tool<button> 32×30",
+     "#ch-mtf-fab.ch-mtf-fab.is-live<button>MTF 52×26"
+    ],
+    "smallN": 75,
+    "tiny": [
+     ".ch-wlc.dn<span>-0.78% 11px",
+     ".ch-wlc.dn<span>-0.99% 11px",
+     ".ch-wlc.dn<span>-0.46% 11px",
+     ".ch-wlc.dn<span>-0.28% 11px",
+     ".ch-wlc.up<span>+0.99% 11px",
+     ".ch-wlc.up<span>+0.21% 11px",
+     ".ch-wlc.up<span>+0.05% 11px",
+     ".ch-wlc.up<span>+4.63% 11px",
+     ".ch-wlc.up<span>+0.58% 11px",
+     ".ch-wlc.up<span>+1.08% 11px",
+     ".ch-wlc.up<span>+0.25% 11px",
+     ".ch-wlc.dn<span>-0.05% 11px",
+     ".ch-wlc.dn<span>-0.39% 11px",
+     ".ch-lsrc<span>Hyperliquid 11px",
+     ".ch-lv<span>123.19 11.5px",
+     ".ch-lv<span>956.90 11.5px",
+     ".ch-countdown<div>9:12 11px",
+     "#ch-mtf-fab.ch-mtf-fab.is-live<button>MTF 11px",
+     "#ch-src.ch-src<span>Nguồn dữ liệu: Hyp 10.5px",
+     "<b>Hyperliquid · xyz: 10.5px",
+     "#ch-clock.ch-clock<button>18:50:48 UTC+7 11px",
+     "<small>UTC+7 10px"
+    ],
+    "tinyN": 22
+   }
+  },
+  "hub-signal": {
+   "vw": 360,
+   "vh": 800,
+   "scrollW": 360,
+   "scrollH": 800,
+   "bodyScrollW": 360,
+   "chrome": {
+    "header": 52,
+    "top": 0,
+    "mnav": 0,
+    "chips": 0,
+    "status": 0,
+    "hub": 55
+   },
+   "stage": {
+    "top": 180,
+    "h": 539,
+    "w": 360
+   },
+   "topScroll": [
+    608,
+    360
+   ],
+   "over": [],
+   "overN": 0,
+   "small": [
+    ".sig-note<button>Lưu ý 30×30",
+    ".sig-out<button>Phân tích cơ bản 30×30",
+    ".sig-pri<button>Mở biểu đồ 30×30",
+    "#tv-attr-logo<a> 35×19",
+    ".sig-tab.is-on<button>▮ Lệnh đang mở 130×35",
+    ".sig-tab<button>▤ Lịch sử tín hiệu 131×35"
+   ],
+   "smallN": 6,
+   "tiny": [
+    ".sig-chip<div>Bitcoin 1H · Trạng 11px",
+    ".is-neutral<b>… 11px",
+    "<h3>Trạng thái đa khun 10.5px",
+    "<text>giảm mạnh 9px",
+    "<text>tăng mạnh 9px"
+   ],
+   "tinyN": 5,
+   "docScrollW": 360
+  },
+  "hub-structure": {
+   "vw": 360,
+   "vh": 800,
+   "scrollW": 360,
+   "scrollH": 800,
+   "bodyScrollW": 360,
+   "chrome": {
+    "header": 52,
+    "top": 0,
+    "mnav": 0,
+    "chips": 0,
+    "status": 0,
+    "hub": 55
+   },
+   "stage": {
+    "top": 180,
+    "h": 539,
+    "w": 360
+   },
+   "topScroll": [
+    608,
+    360
+   ],
+   "over": [],
+   "overN": 0,
+   "small": [
+    ".ms-ddb<button>BTC ▾ 58×36",
+    ".ms-ddb<button>15m ▾ 58×36",
+    ".ms-sq<button> 32×36",
+    ".ms-lay<button>Footprint 71×36",
+    ".ms-lay<button>CVD 43×36",
+    ".ms-lay.is-on<button>Big Tape 67×36",
+    ".ms-lay<button>OB Spot 65×36",
+    ".ms-lay<button>OB Perp 64×36",
+    ".ms-lay.ms-liqbtn<button>Liq ▾ 47×36",
+    "<input> 120×24",
+    "<input> 13×13",
+    ".ms-focus<button> 30×32"
+   ],
+   "smallN": 14,
+   "tiny": [
+    "<span>Tape ≥$5.0M 11.5px",
+    "<label>GEX lv 11px",
+    "<label>Vol 11px",
+    "<label>GEX History 11px",
+    "<i>Spot 9.5px",
+    "<i>Net GEX 9.5px",
+    "<i>0DTE 9.5px",
+    "<i>Call GEX 9.5px",
+    "<i>Put GEX 9.5px",
+    "<i>P/C 9.5px",
+    "<i>Flip 9.5px",
+    "<i>Max Pain 9.5px",
+    "<i>Pin 9.5px",
+    "<i>ATM IV 9.5px",
+    "<i>1σ 9.5px",
+    "<i>Vanna 9.5px",
+    "<i>Charm 9.5px",
+    "<span>95,000 10px",
+    "<span>94,000 10px",
+    "<span>93,000 10px",
+    "<span>92,000 10px",
+    "<span>91,000 10px",
+    "<span>90,000 10px",
+    "<span>89,000 10px",
+    "<span>88,000 10px",
+    "<span>87,000 10px",
+    "<span>86,000 10px",
+    "<span>85,000 10px",
+    "<span>84,000 10px",
+    "<span>83,000 10px"
+   ],
+   "tinyN": 44,
+   "docScrollW": 360
+  },
+  "hub-analysis": {
+   "vw": 360,
+   "vh": 800,
+   "scrollW": 360,
+   "scrollH": 800,
+   "bodyScrollW": 360,
+   "chrome": {
+    "header": 52,
+    "top": 0,
+    "mnav": 0,
+    "chips": 0,
+    "status": 0,
+    "hub": 55
+   },
+   "stage": {
+    "top": 180,
+    "h": 539,
+    "w": 360
+   },
+   "topScroll": [
+    608,
+    360
+   ],
+   "over": [],
+   "overN": 0,
+   "small": [
+    "<input> 336×36",
+    ".an-btn.an-btn-block<button>Xóa bộ lọc 310×34",
+    "<input> 310×34",
+    "<input> 152×34",
+    "<a>HYPE 30×17",
+    ".an-ind<a>Derivatives 66×15",
+    "<a>LINK 30×17",
+    ".an-ind<a>Services 50×15",
+    "<a>NEAR 30×17",
+    ".an-ind<a>Bridge 39×15",
+    "<a>XAUT 30×17",
+    ".an-ind<a>RWA 27×15",
+    "<a>UNI 23×17",
+    ".an-ind<a>Dexs 28×15",
+    "<a>SUI 23×17",
+    ".an-ind<a>Canonical Bridge 101×15",
+    "<a>BTW 23×17",
+    ".an-ind<a>Basis Trading 78×15",
+    "<a>RAIN 30×17",
+    ".an-ind<a>Prediction Market 104×15",
+    "<a>AAVE 30×17",
+    ".an-ind<a>Lending 47×15",
+    "<a>ENA 23×17",
+    "<a>ONDO 30×17",
+    "<a>JST 23×17",
+    ".an-ind<a>Liquid Staking 84×15"
+   ],
+   "smallN": 29,
+   "tiny": [
+    ".an-car<i>▾ 10px",
+    "<h4>Tìm dự án 11px",
+    "<h4>Loại 11px",
+    "<h4>Moat 11px",
+    ".an-hint<p>Chưa phân tích (kh 11px",
+    "<h4>P/E 11px",
+    "<th>Symbol 11px",
+    "<th>Tên 11px",
+    "<th>Loại 11px",
+    ".r<th>Giá ($) 11px",
+    ".r.on<th>Vốn hóa (M$) ▼ 11px",
+    "<i>▼ 11px",
+    ".r<th>Doanh thu 1 năm (M 11px",
+    ".r<th>TVL (M$) 11px",
+    ".r<th>P/E 11px",
+    ".r<th>Lợi suất thực (%) 11px",
+    "<th>Moat 11px"
+   ],
+   "tinyN": 18,
+   "docScrollW": 360
+  },
+  "hub-news": {
+   "vw": 360,
+   "vh": 800,
+   "scrollW": 360,
+   "scrollH": 800,
+   "bodyScrollW": 360,
+   "chrome": {
+    "header": 52,
+    "top": 0,
+    "mnav": 0,
+    "chips": 0,
+    "status": 0,
+    "hub": 55
+   },
+   "stage": {
+    "top": 180,
+    "h": 539,
+    "w": 360
+   },
+   "topScroll": [
+    608,
+    360
+   ],
+   "over": [],
+   "overN": 0,
+   "small": [
+    "<input> 311×39",
+    "<a>Thị trường → 89×18",
+    "<a>MarketWatch 76×17"
+   ],
+   "smallN": 7,
+   "tiny": [
+    ".nw-tier.nw-t-news<span>Tin tức 10px",
+    ".nw-meta<p>MarketWatch · 36 p 11.5px",
+    "<a>MarketWatch 11.5px",
+    ".nw-meta<p>MarketWatch · 46 p 11.5px",
+    ".nw-meta<p>MarketWatch · 1 gi 11.5px"
+   ],
+   "tinyN": 15,
+   "docScrollW": 360
+  },
+  "hub-training": {
+   "vw": 360,
+   "vh": 800,
+   "scrollW": 360,
+   "scrollH": 800,
+   "bodyScrollW": 360,
+   "chrome": {
+    "header": 52,
+    "top": 0,
+    "mnav": 0,
+    "chips": 0,
+    "status": 0,
+    "hub": 55
+   },
+   "stage": {
+    "top": 180,
+    "h": 539,
+    "w": 360
+   },
+   "topScroll": [
+    608,
+    360
+   ],
+   "over": [],
+   "overN": 0,
+   "small": [
+    ".trn-btn<button>▯ Lệnh 62×32",
+    ".trn-btn.trn-sq<button>? 9×32",
+    "#trn-sym.trn-sel<select>BTCETHSOLBNBXRPDOG 92×32",
+    "#trn-tf.trn-sel<select>1m3m5m15m30m1h4h6h 70×32",
+    "#trn-htf.trn-sel<select>HTF OffHTF 15mHTF  92×32",
+    "#trn-htf2.trn-sel<select>HTF2 OffHTF2 15mHT 92×32",
+    "#trn-mlayout.trn-sel.trn-show-m<select>2 cột3 hàng 79×32",
+    ".trn-btn<button>⛶ Y 39×32",
+    "#trn-bars.trn-sel<select>🕯️ Nến📊 Heikin📈 92×32",
+    ".trn-btn<button>Phiên 51×32",
+    ".trn-btn.trn-play<button>▶ Play 74×32",
+    ".trn-btn<button>Step 46×32",
+    "#trn-speed.trn-sel<select>1×2×3×5×20×100×500 64×32",
+    ".trn-btn.trn-live-btn<button>📡 Demo Live 99×32",
+    ".trn-btn.trn-sq<button>⚙ 12×32",
+    "#trn-date<input> 188×32",
+    ".trn-btn<button>Jump 49×32",
+    ".trn-btn<button>Random 67×32",
+    ".trn-btn<button>Stop 46×32",
+    "#tv-attr-logo<a> 35×19",
+    "<summary>Đặt lệnh 292×39",
+    "<button>Market 94×30",
+    "<button>Limit 94×30",
+    "<button>Stop 94×30",
+    "#trn-size<input> 204×32",
+    "#trn-sl<input> 204×32",
+    "#trn-tp<input> 204×32",
+    "<button>Vốn gốc 63×23",
+    "<button>Vốn hiện tại 81×23",
+    "<button>0.3% 45×28",
+    "<button>0.5% 45×28",
+    "<button>0.7% 45×28",
+    "<button>1% 45×28",
+    "<button>2% 45×28",
+    "<button>3% 45×28",
+    ".trn-buy<button>BUY (B) 143×36",
+    ".trn-sell<button>SELL (S) 143×36",
+    ".trn-flat<button>FLAT (F) 292×36",
+    "#trn-pend-h<summary>Lệnh chờ (0) 292×39",
+    "<summary>Chỉ báo 292×39"
+   ],
+   "smallN": 59,
+   "tiny": [
+    "<summary>Đặt lệnh 11px",
+    "<span>Tự tính khối lượng 11.5px",
+    "<button>Vốn gốc 11px",
+    "<button>Vốn hiện tại 11px",
+    "<button>0.3% 11.5px",
+    "<button>0.5% 11.5px",
+    "<button>0.7% 11.5px",
+    "<button>1% 11.5px",
+    "<button>2% 11.5px",
+    "<button>3% 11.5px",
+    "<p>Không có vị thế —  11.5px",
+    "#trn-pend-h<summary>Lệnh chờ (0) 11px",
+    "<summary>Chỉ báo 11px",
+    ".trn-hint<p>Độ dài (vd 9) 11px",
+    "<span>KL $ 11px",
+    ".trn-mchip<button>500 11.5px",
+    ".trn-mchip<button>1k 11.5px",
+    ".trn-mchip<button>5k 11.5px"
+   ],
+   "tinyN": 18,
+   "docScrollW": 360
+  },
+  "hub-quant": {
+   "vw": 360,
+   "vh": 800,
+   "scrollW": 360,
+   "scrollH": 800,
+   "bodyScrollW": 360,
+   "chrome": {
+    "header": 52,
+    "top": 0,
+    "mnav": 0,
+    "chips": 0,
+    "status": 0,
+    "hub": 55
+   },
+   "stage": {
+    "top": 180,
+    "h": 539,
+    "w": 360
+   },
+   "topScroll": [
+    608,
+    360
+   ],
+   "over": [],
+   "overN": 0,
+   "small": [
+    ".is-on<button>Backtester 91×26",
+    "<button>📖 Docs 74×26",
+    "<button>↗ Luyện tay (Train 156×26",
+    "#qnt-sym<input> 150×34",
+    "#qnt-of<select>Không dùng footpri 355×34",
+    "#qnt-tf<select>5m15m30m1h2h4h6h8h 67×34",
+    "#qnt-from<input> 172×34",
+    "#qnt-to<input> 172×34",
+    ".qnt-btn<button>⇥ Latest 78×34",
+    "#qnt-range.qnt-sel<select>Range…YTD1 năm2 nă 83×30",
+    "#qnt-cash<input> 84×34",
+    "#qnt-slip<input> 84×34",
+    "#qnt-fee<input> 84×34",
+    "#qnt-fmode<select>Lịch sử (nếu có)Mứ 211×34",
+    "#qnt-fund<input> 84×34",
+    "#qnt-risk<input> 84×34",
+    ".qnt-btn<button>Sweep 66×34",
+    ".qnt-btn<button>Matrix 64×34",
+    ".qnt-btn<button>Stats 57×34",
+    ".qnt-btn<button>Market Lab 94×34",
+    ".qnt-btn<button>History 68×34",
+    ".qnt-btn<button>Import .js 82×34",
+    ".qnt-btn<button>↺ Reset 72×34",
+    "#qnt-strat<select>✎ (bản nháp hiện t 250×34",
+    ".qnt-ib<button>💾 34×34",
+    ".qnt-ib<button>⧉ 34×34",
+    ".qnt-ib<button>🕘 34×34",
+    ".qnt-ib<button>🗑 34×34",
+    ".qnt-ib<button>⟲ 34×34",
+    ".qnt-ib<button>↶ 34×34",
+    ".qnt-ib<button>↷ 34×34",
+    ".qnt-btn<button>≡ Format 80×34",
+    ".qnt-btn<button></> Compile 99×34",
+    ".qnt-btn.qnt-run<button>▶ Run 84×34",
+    ".qnt-btn<button>📈 Apply to Chart 135×34",
+    ".qnt-btn<button>⚙ Debug 78×34",
+    "#qnt-stepbar<input> 13×13",
+    "#tv-attr-logo<a> 35×19",
+    "<input> 90×26"
+   ],
+   "smallN": 41,
+   "tiny": [
+    ".qnt-f<label>Symbol XAUUSD · Hy 11.5px",
+    ".qnt-f<label>Order flow Không d 11.5px",
+    ".qnt-f<label>TF 5m15m30m1h2h4h6 11.5px",
+    ".qnt-f<label>From 11.5px",
+    ".qnt-f<label>To 11.5px",
+    ".qnt-f<label>Initial $ 11.5px",
+    ".qnt-f<label>Slip(%) 11.5px",
+    ".qnt-f<label>Fee(%) 11.5px",
+    ".qnt-f<label>Swap/Funding Lịch  11.5px",
+    ".qnt-f<label>Funding(%/8h) 11.5px",
+    ".qnt-f<label>Risk(%) 11.5px",
+    ".qnt-f<label>Strategy ✎ (bản nh 11.5px",
+    "<th>Tham số 10.5px",
+    "<th>Giá trị 10.5px",
+    "<th>Mặc định 10.5px"
+   ],
+   "tinyN": 15,
+   "docScrollW": 360
+  },
+  "hub-bds": {
+   "vw": 360,
+   "vh": 800,
+   "scrollW": 360,
+   "scrollH": 800,
+   "bodyScrollW": 360,
+   "chrome": {
+    "header": 52,
+    "top": 0,
+    "mnav": 0,
+    "chips": 0,
+    "status": 0,
+    "hub": 55
+   },
+   "stage": {
+    "top": 180,
+    "h": 539,
+    "w": 360
+   },
+   "topScroll": [
+    608,
+    360
+   ],
+   "over": [],
+   "overN": 0,
+   "small": [],
+   "smallN": 0,
+   "tiny": [
+    "<text>LCu 9px",
+    "<text>LCa 9px",
+    "<text>TQ 9px",
+    "<text>CB 9px",
+    "<text>ĐB 9px",
+    "<text>SL 9px",
+    "<text>PT 9px",
+    "<text>TN 9px",
+    "<text>LS 9px",
+    "<text>HN 9px",
+    "<text>BN 9px",
+    "<text>QNi 9px",
+    "<text>NB 9px",
+    "<text>HY 9px",
+    "<text>HP 9px",
+    "<text>TH 9px",
+    "<text>NA 9px",
+    "<text>HT 9px",
+    "<text>QT 9px",
+    "<text>Huế 9px",
+    "<text>ĐN 9px",
+    "<text>QNg 9px",
+    "<text>GL 9px",
+    "<text>ĐL 9px",
+    "<text>LĐ 9px",
+    "<text>KH 9px",
+    "<text>Q.Đ. Hoàng Sa 9.5px",
+    "<text>(Việt Nam) 9.5px",
+    ".bd-foot<p>Giá rao bán (giá c 11px"
+   ],
+   "tinyN": 29,
+   "docScrollW": 360
+  },
+  "hub-wiki": {
+   "vw": 360,
+   "vh": 800,
+   "scrollW": 360,
+   "scrollH": 800,
+   "bodyScrollW": 360,
+   "chrome": {
+    "header": 52,
+    "top": 0,
+    "mnav": 0,
+    "chips": 0,
+    "status": 0,
+    "hub": 55
+   },
+   "stage": {
+    "top": 180,
+    "h": 539,
+    "w": 360
+   },
+   "topScroll": [
+    608,
+    360
+   ],
+   "over": [
+    "#hw-left.hw-left<aside>BackComTrader Wiki [-322..-12]",
+    ".hw-brand<a>BackComTrader Wiki [-304..-31]",
+    "<img> [-304..-276]",
+    "<span>BackComTrader Wiki [-266..-96]",
+    ".hw-sbtn<button>Tìm kiếmCtrl K [-308..-27]",
+    "<svg> [-297..-279]",
+    "<circle> [-294..-284]",
+    "<path> [-285..-282]",
+    "<span>Tìm kiếm [-271..-210]",
+    ".hw-toggles<div>89 trang [-308..-27]",
+    ".hw-ibtn<button> [-308..-264]",
+    "<svg> [-295..-277]",
+    "<circle> [-289..-283]",
+    "<path> [-293..-279]",
+    ".hw-ibtn<button> [-258..-214]",
+    "<svg> [-245..-227]",
+    "<path> [-242..-230]",
+    ".hw-count<span>89 trang [-78..-27]",
+    ".hw-tree<nav>Nội dungĐiều hướng [-308..-27]",
+    ".hw-h3<h3>Nội dung [-308..-27]",
+    ".hw-fold<details>Điều hướng2Bắt đầu [-308..-27]",
+    "<summary>Điều hướng2 [-308..-27]",
+    "<svg> [-302..-288]",
+    "<path> [-298..-291]",
+    "<span>Điều hướng [-282..-207]"
+   ],
+   "overN": 198,
+   "small": [
+    ".hw-mtitle<a>BackComTrader Wiki 244×23",
+    ".hw-brand<a>BackComTrader Wiki 273×28",
+    "<a>Bắt đầu từ đây 257×37",
+    "<a>Cách dùng wiki 257×37",
+    "<a>CFD (hợp đồng chên 257×37",
+    "<a>Đòn bẩy 257×37",
+    "<a>Forex 257×37",
+    "<a>Giá Bid và Ask 257×37",
+    "<a>Hợp đồng vĩnh cửu  257×37",
+    "<a>Ký quỹ (margin) 257×37",
+    "<a>Lot 257×37",
+    "<a>Margin call và sto 257×37",
+    "<a>Phiên giao dịch 257×37",
+    "<a>Pip 257×37",
+    "<a>Spot và futures 257×37",
+    "<a>Chi phí thật mỗi l 257×37",
+    "<a>Hoa hồng (commissi 257×37",
+    "<a>Hoàn phí (rebate / 257×37",
+    "<a>Phí swap (phí qua  257×37",
+    "<a>Spread 257×37",
+    "<a>Tài khoản ECN / ra 257×37",
+    "<a>Cắt lỗ (stop loss) 257×37",
+    "<a>Chốt lời (take pro 257×37",
+    "<a>Gap giá 257×37",
+    "<a>Lệnh dừng (stop) 257×37",
+    "<a>Lệnh giới hạn (lim 257×37",
+    "<a>Lệnh thị trường 257×37",
+    "<a>Trailing stop 257×37",
+    "<a>Trượt giá (slippag 257×37",
+    "<a>Drawdown (sụt giảm 257×37",
+    "<a>Kỳ vọng (expectanc 257×37",
+    "<a>R-multiple 257×37",
+    "<a>Rủi ro cháy tài kh 257×37",
+    "<a>Tiêu chí Kelly 257×37",
+    "<a>Tính khối lượng lệ 257×37",
+    "<a>Tỷ lệ rủi ro/lợi n 257×37",
+    "<a>Cấu trúc thị trườn 257×37",
+    "<a>Đường xu hướng (tr 257×37",
+    "<a>Fibonacci thoái lu 257×37",
+    "<a>Hỗ trợ và kháng cự 257×37"
+   ],
+   "smallN": 51,
+   "tiny": [
+    ".hw-h3<h3>Nội dung 11px",
+    ".hw-eyebrow<p>Kiến thức 11px",
+    ".hw-sec<h2>Điều hướng 11px",
+    ".hw-sec<h2>Khái niệm theo chủ 11px",
+    "<em>87 11px"
+   ],
+   "tinyN": 5,
+   "docScrollW": 360
+  },
+  "hub-more": {
+   "vw": 360,
+   "vh": 800,
+   "scrollW": 360,
+   "scrollH": 800,
+   "bodyScrollW": 360,
+   "chrome": {
+    "header": 52,
+    "top": 44,
+    "mnav": 40,
+    "chips": 44,
+    "status": 26,
+    "hub": 55
+   },
+   "stage": {
+    "top": 180,
+    "h": 539,
+    "w": 360
+   },
+   "topScroll": [
+    608,
+    360
+   ],
+   "over": [],
+   "overN": 0,
+   "small": [],
+   "smallN": 0,
+   "tiny": [
+    ".hub-pop-h<div>Công cụ khác 10.5px"
+   ],
+   "tinyN": 1
+  },
+  "ov-settings": {
+   "vw": 360,
+   "vh": 800,
+   "scrollW": 360,
+   "scrollH": 800,
+   "bodyScrollW": 360,
+   "chrome": {
+    "header": 52,
+    "top": 44,
+    "mnav": 40,
+    "chips": 44,
+    "status": 26,
+    "hub": 55
+   },
+   "stage": {
+    "top": 180,
+    "h": 539,
+    "w": 360
+   },
+   "topScroll": [
+    608,
+    360
+   ],
+   "over": [],
+   "overN": 0,
+   "small": [
+    "#hub-theme-sw.hub-sw<button> 46×27"
+   ],
+   "smallN": 1,
+   "tiny": [
+    ".hub-sec<h3>Giao diện 11px",
+    ".hub-sec<h3>Khác 11px"
+   ],
+   "tinyN": 2
+  },
+  "ov-notify": {
+   "missing": ".hub-ov:not([hidden])"
+  }
+ },
+ "land": {
+  "name": "Landscape phone",
+  "viewport": {
+   "width": 844,
+   "height": 390
+  },
+  "errors": [],
+  "chart": {
+   "vw": 844,
+   "vh": 390,
+   "scrollW": 844,
+   "scrollH": 952,
+   "bodyScrollW": 844,
+   "chrome": {
+    "header": 52,
+    "top": 46,
+    "mnav": 0,
+    "chips": 0,
+    "status": 26,
+    "hub": 50
+   },
+   "stage": {
+    "top": 98,
+    "h": 216,
+    "w": 543
+   },
+   "topScroll": [
+    956,
+    844
+   ],
+   "over": [
+    ".bc-glass-menu.bc-glass-menu--drawer<div>Trang ChủBackcomFo [800..850]"
+   ],
+   "overN": 1,
+   "small": [
+    ".bc-logo-link<a> 134×22",
+    ".bc-icon-btn.bc-press<button> 36×36",
+    ".bc-lang-sum<summary>Tiếng Việt 119×32",
+    ".bc-lang-opt<a>English 150×32",
+    ".bc-lang-opt.is-current<a>Tiếng Việt 150×32",
+    ".bc-acct-btn<button>QMQA Mobile 136×36",
+    ".bc-burger-btn<summary> 36×36",
+    ".bc-sub-link.bc-dr-item<a>Trang Chủ 24×69",
+    ".bc-sub-link.bc-dr-item<summary>Backcom 24×47",
+    ".bc-sub-link.bc-dr-link<a>ForexTổng hợp sàn  24×137",
+    ".bc-sub-link.bc-dr-link<a>VIP ProgramƯu đãi  24×174",
+    ".bc-sub-link.bc-dr-item<summary>Sản Phẩm 24×69",
+    ".bc-sub-link.bc-dr-item<summary>Công Cụ 24×69",
+    ".bc-sub-link.bc-dr-link<a>Công Cụ Giao Dịch 24×96",
+    ".bc-sub-link.bc-dr-item<a>Blog 24×47",
+    ".bc-sub-link.bc-dr-item<summary>Liên Hệ 24×69",
+    "#ch-sym.ch-sym<button>XAUUSD 124×34",
+    ".ch-pill<button>5m 36×28",
+    ".ch-pill<button>15m 44×28",
+    ".ch-pill.is-on<button>1h 32×28",
+    ".ch-pill<button>4h 32×28",
+    ".ch-pill<button>1D 34×28",
+    ".ch-pill<button>1W 37×28",
+    ".ch-btn.ch-tf-more<button> 39×32",
+    ".ch-btn<button>Bố cục 59×32",
+    "#ch-ind-btn.ch-btn<button>Chỉ báo 37×32",
+    ".ch-btn<button>Nến 56×32",
+    ".ch-btn.ch-hide-m<button>Vẽ 56×32",
+    "#ch-alert-btn.ch-btn<button>Cảnh báo giá 37×32",
+    ".ch-btn.ch-hide-m<button>Ảnh 37×32",
+    ".ch-rebate<a>Hoàn phí khi giao  36×32",
+    "#ch-undo.ch-icon.ch-hide-m<button> 34×34",
+    "#ch-theme.ch-icon<button> 34×34",
+    "#ch-settings-btn.ch-icon<button> 34×34",
+    "#ch-full.ch-icon.ch-hide-m<button> 34×34",
+    "#ch-wl-toggle.ch-icon.ch-hide-m<button> 34×34",
+    ".ch-tool.is-on<button> 36×34",
+    ".ch-tool<button> 36×34",
+    ".ch-rg-more<button> 12×12",
+    "#tv-attr-logo<a> 35×19"
+   ],
+   "smallN": 76,
+   "tiny": [
+    ".bc-acct-ini<span>QM 11px",
+    ".ch-lsrc<span>Hyperliquid 11px",
+    ".ch-lv<span>123.24 11.5px",
+    ".ch-lv<span>956.91 11.5px",
+    ".ch-countdown<div>8:35 11px",
+    "<span>Mã giao dịch 10.5px",
+    "<span>Last 10.5px",
+    "<span>% 10.5px",
+    "<small>Vàng / Đô la Mỹ 11px",
+    ".ch-wlc.dn<span>-0.78% 11.5px",
+    "<small>Bạc / Đô la Mỹ 11px",
+    ".ch-wlc.dn<span>-0.97% 11.5px",
+    "<small>Euro / Đô la Mỹ 11px",
+    ".ch-wlc.dn<span>-0.46% 11.5px",
+    "<small>Bảng Anh / Đô la M 11px",
+    ".ch-wlc.dn<span>-0.28% 11.5px",
+    ".ch-mtf-status<span>live 10.5px",
+    "#ch-mtf-toggle.ch-mtf-toggle<button>MTF 10.5px",
+    ".ch-mtf-detail<small>Các khung chưa thố 11.5px",
+    "#ch-src.ch-src<span>Nguồn dữ liệu: Hyp 11px",
+    "<b>Hyperliquid · xyz: 11px",
+    ".ch-disc.ch-hide-m<span>Dữ liệu chỉ mang t 11px",
+    ".ch-attr<a>Biểu đồ dùng Tradi 11px",
+    "#ch-clock.ch-clock<button>18:51:25 UTC+7 11px",
+    "<small>UTC+7 10px"
+   ],
+   "tinyN": 25
+  },
+  "dpr": {
+   "css": 474,
+   "px": 474,
+   "dpr": 3
+  },
+  "touchAction": {
+   "stage": "auto",
+   "canvas": "auto",
+   "userSelect": "auto",
+   "viewport": "width=device-width, initial-scale=1"
+  },
+  "search": {
+   "box": [
+    142,
+    35,
+    560,
+    312
+   ],
+   "close": "28×28",
+   "scrollW": 844,
+   "probe": {
+    "vw": 844,
+    "vh": 390,
+    "scrollW": 844,
+    "scrollH": 952,
+    "bodyScrollW": 844,
+    "chrome": {
+     "header": 52,
+     "top": 46,
+     "mnav": 0,
+     "chips": 0,
+     "status": 26,
+     "hub": 50
+    },
+    "stage": {
+     "top": 98,
+     "h": 216,
+     "w": 543
+    },
+    "topScroll": [
+     956,
+     844
+    ],
+    "over": [],
+    "overN": 0,
+    "small": [
+     ".ch-icon.ch-icon-sm<button> 28×28",
+     ".ch-chip.is-on<button>Tất cả 65×28",
+     ".ch-chip<button>Crypto 68×28",
+     ".ch-chip<button>Forex 58×28",
+     ".ch-chip<button>Cổ phiếu 79×28",
+     ".ch-chip<button>Hàng hóa 83×28",
+     ".ch-chip<button>Chỉ số 62×28",
+     ".ch-chip<button>Vĩ mô 59×28",
+     ".ch-chip.is-on<button>Mọi nguồn 87×28",
+     ".ch-chip<button>HL 41×28",
+     ".ch-chip<button>Binance 74×28",
+     ".ch-chip<button>FX 41×28",
+     ".ch-chip<button>VN 42×28",
+     ".ch-chip<button>US 41×28",
+     ".ch-chip<button>CME 52×28",
+     "#ch-ratio.ch-chip.ch-chip-ratio<button>÷ Tỷ lệ 65×28",
+     ".ch-star.is-on<button> 26×26",
+     ".ch-star<button> 26×26"
+    ],
+    "smallN": 21,
+    "tiny": [
+     ".ch-src-tag<span>HL 10px",
+     ".ch-cat<span>Hàng hóa 10px"
+    ],
+    "tinyN": 8
+   }
+  },
+  "indicators": {
+   "box": [
+    42,
+    35,
+    760,
+    312
+   ],
+   "close": "28×28",
+   "scrollW": 844,
+   "probe": {
+    "vw": 844,
+    "vh": 390,
+    "scrollW": 844,
+    "scrollH": 952,
+    "bodyScrollW": 844,
+    "chrome": {
+     "header": 52,
+     "top": 46,
+     "mnav": 0,
+     "chips": 0,
+     "status": 26,
+     "hub": 50
+    },
+    "stage": {
+     "top": 98,
+     "h": 216,
+     "w": 543
+    },
+    "topScroll": [
+     956,
+     844
+    ],
+    "over": [],
+    "overN": 0,
+    "small": [
+     ".ch-icon.ch-icon-sm<button> 28×28",
+     ".ch-tab.is-on<button>Chỉ báo 74×36",
+     ".ch-tab<button>Cấu trúc 80×36",
+     ".ch-tab<button>Trạng thái 90×36",
+     ".ch-tab<button>Chiến lược 91×36",
+     ".ch-tab<button>Đang bật 84×36",
+     ".ch-cc-entry<button></>Chỉ báo tự viết 738×38",
+     ".ch-icat-t<button>Xu hướng & MA (13) 738×34",
+     ".ch-icat-t<button>Dao động (15) 738×34",
+     ".ch-icat-t<button>Kênh & dải (5) 738×34",
+     ".ch-icat-t<button>Biến động (6) 738×34",
+     ".ch-icat-t<button>Khối lượng (8) 738×34"
+    ],
+    "smallN": 12,
+    "tiny": [
+     "<small>(13) 9.6px",
+     "<small>(15) 9.6px",
+     "<small>(5) 9.6px",
+     "<small>(6) 9.6px",
+     "<small>(8) 9.6px"
+    ],
+    "tinyN": 5
+   }
+  },
+  "settings": {
+   "box": [
+    142,
+    35,
+    560,
+    312
+   ],
+   "close": "28×28",
+   "scrollW": 844,
+   "probe": {
+    "vw": 844,
+    "vh": 390,
+    "scrollW": 844,
+    "scrollH": 952,
+    "bodyScrollW": 844,
+    "chrome": {
+     "header": 52,
+     "top": 46,
+     "mnav": 0,
+     "chips": 0,
+     "status": 26,
+     "hub": 50
+    },
+    "stage": {
+     "top": 98,
+     "h": 216,
+     "w": 543
+    },
+    "topScroll": [
+     956,
+     844
+    ],
+    "over": [],
+    "overN": 0,
+    "small": [
+     ".ch-icon.ch-icon-sm<button> 28×28",
+     ".ch-tab.is-on<button>🎨 Giao diện 106×36",
+     ".ch-tab<button>🕯️ Nến & màu 113×36",
+     ".ch-tab<button>📐 Thang & lưới 124×36",
+     ".ch-tab<button>⚙️ Khác 78×36",
+     ".ch-preset<button>Sáng · Xanh/Đỏ 169×38",
+     ".ch-preset<button>Sáng · Đơn sắc 169×38",
+     ".ch-btn<button>Lưu giao diện hiện 191×32",
+     ".ch-btn<button>Đặt làm mặc định 135×32",
+     "<input> 44×30",
+     "#cs-bgsite<input> 16×16"
+    ],
+    "smallN": 12,
+    "tiny": [],
+    "tinyN": 0
+   }
+  },
+  "alerts": {
+   "box": [
+    182,
+    35,
+    480,
+    312
+   ],
+   "close": "28×28",
+   "scrollW": 844,
+   "probe": {
+    "vw": 844,
+    "vh": 390,
+    "scrollW": 844,
+    "scrollH": 952,
+    "bodyScrollW": 844,
+    "chrome": {
+     "header": 52,
+     "top": 46,
+     "mnav": 0,
+     "chips": 0,
+     "status": 26,
+     "hub": 50
+    },
+    "stage": {
+     "top": 98,
+     "h": 216,
+     "w": 543
+    },
+    "topScroll": [
+     956,
+     844
+    ],
+    "over": [],
+    "overN": 0,
+    "small": [
+     ".ch-icon.ch-icon-sm<button> 28×28",
+     "#ch-al-sym<input> 150×36",
+     "#ch-al-cond<select>cắt quavượt lêngiả 150×36",
+     "#ch-al-price<input> 150×36",
+     "#ch-al-note<input> 150×36",
+     "#ch-al-rep<input> 16×16",
+     ".ch-btn.ch-btn-accent<button>Tạo cảnh báo 110×32"
+    ],
+    "smallN": 7,
+    "tiny": [
+     "<span>Trình duyệt đang c 11px"
+    ],
+    "tinyN": 1
+   }
+  },
+  "layout": {
+   "box": [
+    416,
+    95,
+    420,
+    281
+   ],
+   "close": null,
+   "scrollW": 844,
+   "probe": {
+    "vw": 844,
+    "vh": 390,
+    "scrollW": 844,
+    "scrollH": 952,
+    "bodyScrollW": 844,
+    "chrome": {
+     "header": 52,
+     "top": 46,
+     "mnav": 0,
+     "chips": 0,
+     "status": 26,
+     "hub": 50
+    },
+    "stage": {
+     "top": 98,
+     "h": 216,
+     "w": 543
+    },
+    "topScroll": [
+     956,
+     844
+    ],
+    "over": [],
+    "overN": 0,
+    "small": [
+     ".ch-tpl.is-on<button> 36×28",
+     ".ch-tpl<button> 36×28"
+    ],
+    "smallN": 38,
+    "tiny": [
+     ".ch-tpl-n<span>1 11px",
+     ".ch-tpl-n<span>2 11px",
+     ".ch-tpl-n<span>3 11px",
+     ".ch-tpl-n<span>4 11px",
+     ".ch-tpl-n<span>5 11px",
+     ".ch-tpl-n<span>6 11px",
+     ".ch-tpl-n<span>7 11px",
+     ".ch-tpl-n<span>8 11px",
+     ".ch-tpl-n<span>9 11px"
+    ],
+    "tinyN": 9
+   }
+  },
+  "watchlist": {
+   "box": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "close": "0×0",
+   "scrollW": 844,
+   "probe": {
+    "vw": 844,
+    "vh": 390,
+    "scrollW": 844,
+    "scrollH": 390,
+    "bodyScrollW": 844,
+    "chrome": {
+     "header": 52,
+     "top": 46,
+     "mnav": 0,
+     "chips": 0,
+     "status": 26,
+     "hub": 50
+    },
+    "stage": {
+     "top": 98,
+     "h": 216,
+     "w": 798
+    },
+    "topScroll": [
+     956,
+     844
+    ],
+    "over": [],
+    "overN": 0,
+    "small": [],
+    "smallN": 0,
+    "tiny": [],
+    "tinyN": 0
+   }
+  },
+  "draw": {
+   "box": [
+    0,
+    52,
+    844,
+    288
+   ],
+   "close": "0×0",
+   "scrollW": 844,
+   "probe": {
+    "vw": 844,
+    "vh": 390,
+    "scrollW": 844,
+    "scrollH": 390,
+    "bodyScrollW": 844,
+    "chrome": {
+     "header": 52,
+     "top": 46,
+     "mnav": 0,
+     "chips": 0,
+     "status": 26,
+     "hub": 50
+    },
+    "stage": {
+     "top": 98,
+     "h": 216,
+     "w": 798
+    },
+    "topScroll": [
+     956,
+     844
+    ],
+    "over": [],
+    "overN": 0,
+    "small": [
+     "#ch-sym.ch-sym<button>XAUUSD 124×34",
+     ".ch-pill<button>5m 36×28",
+     ".ch-pill<button>15m 44×28",
+     ".ch-pill.is-on<button>1h 32×28",
+     ".ch-pill<button>4h 32×28",
+     ".ch-pill<button>1D 34×28",
+     ".ch-pill<button>1W 37×28",
+     ".ch-btn.ch-tf-more<button> 39×32",
+     ".ch-btn<button>Bố cục 59×32",
+     "#ch-ind-btn.ch-btn<button>Chỉ báo 37×32",
+     ".ch-btn<button>Nến 56×32",
+     ".ch-btn.ch-hide-m<button>Vẽ 56×32",
+     "#ch-alert-btn.ch-btn<button>Cảnh báo giá 37×32",
+     ".ch-btn.ch-hide-m<button>Ảnh 37×32",
+     ".ch-rebate<a>Hoàn phí khi giao  36×32",
+     "#ch-undo.ch-icon.ch-hide-m<button> 34×34",
+     "#ch-theme.ch-icon<button> 34×34",
+     "#ch-settings-btn.ch-icon<button> 34×34",
+     "#ch-full.ch-icon.ch-hide-m<button> 34×34",
+     "#ch-wl-toggle.ch-icon.ch-hide-m<button> 34×34",
+     ".ch-tool.is-on<button> 36×34",
+     ".ch-tool<button> 36×34",
+     ".ch-rg-more<button> 12×12",
+     "#tv-attr-logo<a> 35×19",
+     ".ch-lsym<button>XAUUSD 63×22",
+     ".p2-gear<button> 22×22",
+     ".leg-eye<button> 22×22",
+     ".leg-gear<button> 22×22",
+     ".leg-close<button> 22×22",
+     ".ch-tool.is-on<button> 32×30",
+     ".ch-tool<button> 32×30",
+     ".ch-attr<a>Biểu đồ dùng Tradi 255×17",
+     "#ch-clock.ch-clock<button>18:51:30 UTC+7 86×17",
+     ".ch-mi<button>Đường xu hướng 258×34",
+     ".ch-mi<button>Tia 258×34",
+     ".ch-mi<button>Đường kéo dài 258×34",
+     ".ch-mi<button>Tia ngang 258×34",
+     ".ch-mi<button>Đường ngang 258×34",
+     ".ch-mi<button>Đường dọc 258×34",
+     ".ch-mi<button>Đường chữ thập 258×34"
+    ],
+    "smallN": 60,
+    "tiny": [
+     ".ch-lsrc<span>Hyperliquid 11px",
+     ".ch-lv<span>123.24 11.5px",
+     ".ch-lv<span>956.91 11.5px",
+     ".ch-countdown<div>8:30 11px",
+     "#ch-src.ch-src<span>Nguồn dữ liệu: Hyp 11px",
+     "<b>Hyperliquid · xyz: 11px",
+     ".ch-disc.ch-hide-m<span>Dữ liệu chỉ mang t 11px",
+     ".ch-attr<a>Biểu đồ dùng Tradi 11px",
+     "#ch-clock.ch-clock<button>18:51:30 UTC+7 11px",
+     "<small>UTC+7 10px",
+     ".ch-mh<div>Đường 10.5px"
+    ],
+    "tinyN": 11
+   }
+  },
+  "hub-signal": {
+   "vw": 844,
+   "vh": 390,
+   "scrollW": 844,
+   "scrollH": 390,
+   "bodyScrollW": 844,
+   "chrome": {
+    "header": 52,
+    "top": 0,
+    "mnav": 0,
+    "chips": 0,
+    "status": 0,
+    "hub": 50
+   },
+   "stage": {
+    "top": 98,
+    "h": 216,
+    "w": 798
+   },
+   "topScroll": [
+    956,
+    844
+   ],
+   "over": [],
+   "overN": 0,
+   "small": [
+    ".sig-back<button> 32×32",
+    ".sig-note<button>Lưu ý 75×34",
+    ".sig-out<button>Phân tích cơ bản 153×34",
+    ".sig-pri<button>Mở biểu đồ 117×34",
+    ".sig-wl-mgr<button> 34×32",
+    ".sig-wl-add<button>+ Thêm BTC 97×26",
+    ".sig-wl-plus<button>+ 30×26",
+    "#tv-attr-logo<a> 35×19",
+    ".sig-tab.is-on<button>▮ Lệnh đang mở (1) 149×35",
+    ".sig-tab<button>▤ Lịch sử tín hiệu 164×35"
+   ],
+   "smallN": 10,
+   "tiny": [
+    ".sig-chip<div>Bitcoin 1H · Trạng 11px",
+    ".is-sideways<b>ĐI NGANG 11px",
+    ".sig-cd<div>08:25 10px",
+    "<h3>Trạng thái đa khun 10.5px",
+    ".sig-chipx.is-sideways<span>1H ~ 11px",
+    ".sig-chipx.is-sideways<span>4H ~ 11px",
+    ".sig-chipx.is-downtrend<span>1D ↓ 11px",
+    "<th>Chiều 10.5px",
+    ".r<th>Vào lệnh 10.5px",
+    ".r<th>Giá 10.5px",
+    ".r<th>Dừng lỗ 10.5px",
+    ".r<th>Lãi/lỗ % 10.5px",
+    ".r<th>Lãi/lỗ R 10.5px",
+    "<th>Mở lúc 10.5px",
+    "<th>Nắm giữ 10.5px"
+   ],
+   "tinyN": 15,
+   "docScrollW": 844
+  },
+  "hub-structure": {
+   "vw": 844,
+   "vh": 390,
+   "scrollW": 844,
+   "scrollH": 390,
+   "bodyScrollW": 844,
+   "chrome": {
+    "header": 52,
+    "top": 0,
+    "mnav": 0,
+    "chips": 0,
+    "status": 0,
+    "hub": 50
+   },
+   "stage": {
+    "top": 98,
+    "h": 216,
+    "w": 798
+   },
+   "topScroll": [
+    956,
+    844
+   ],
+   "over": [],
+   "overN": 0,
+   "small": [
+    ".ms-ddb<button>BTC ▾ 58×36",
+    ".ms-ddb<button>15m ▾ 58×36",
+    ".ms-sq<button> 32×36",
+    ".ms-lay<button>Footprint 71×36",
+    ".ms-lay<button>CVD 43×36",
+    ".ms-lay.is-on<button>Big Tape 67×36",
+    ".ms-lay<button>OB Spot 65×36",
+    ".ms-lay<button>OB Perp 64×36",
+    ".ms-lay.ms-liqbtn<button>Liq ▾ 47×36",
+    "<input> 120×24",
+    "<input> 13×13",
+    ".ms-focus<button> 30×32"
+   ],
+   "smallN": 14,
+   "tiny": [
+    "<span>Tape ≥$5.0M 11.5px",
+    "<label>GEX lv 11px",
+    "<label>Vol 11px",
+    "<label>GEX History 11px",
+    "<i>Spot 9.5px",
+    "<i>Net GEX 9.5px",
+    "<i>0DTE 9.5px",
+    "<i>Call GEX 9.5px",
+    "<i>Put GEX 9.5px",
+    "<i>P/C 9.5px",
+    "<i>Flip 9.5px",
+    "<i>Max Pain 9.5px",
+    "<i>Pin 9.5px",
+    "<i>ATM IV 9.5px",
+    "<i>1σ 9.5px",
+    "<i>Vanna 9.5px",
+    "<i>Charm 9.5px",
+    "<span>96,000 10px",
+    "<span>95,000 10px",
+    "<span>94,000 10px",
+    "<span>93,000 10px",
+    "<span>92,000 10px",
+    "<span>91,000 10px",
+    "<span>90,000 10px",
+    "<span>89,000 10px",
+    "<span>88,000 10px",
+    "<span>87,000 10px",
+    "<span>86,000 10px",
+    "<span>85,000 10px",
+    "<span>84,000 10px"
+   ],
+   "tinyN": 39,
+   "docScrollW": 844
+  },
+  "hub-analysis": {
+   "vw": 844,
+   "vh": 390,
+   "scrollW": 844,
+   "scrollH": 390,
+   "bodyScrollW": 844,
+   "chrome": {
+    "header": 52,
+    "top": 0,
+    "mnav": 0,
+    "chips": 0,
+    "status": 0,
+    "hub": 50
+   },
+   "stage": {
+    "top": 98,
+    "h": 216,
+    "w": 798
+   },
+   "topScroll": [
+    956,
+    844
+   ],
+   "over": [],
+   "overN": 0,
+   "small": [
+    "<input> 309×36",
+    ".an-btn.an-btn-block<button>Xóa bộ lọc 256×34",
+    "<input> 256×34",
+    "<a>HYPE 30×17",
+    ".an-ind<a>Derivatives 66×15",
+    "<a>LINK 30×17",
+    ".an-ind<a>Services 50×15",
+    "<a>NEAR 30×17",
+    ".an-ind<a>Bridge 39×15"
+   ],
+   "smallN": 9,
+   "tiny": [
+    ".an-car<i>▾ 10px",
+    "<h4>Tìm dự án 11px",
+    "<h4>Loại 11px",
+    "<th>Symbol 11px",
+    "<th>Tên 11px",
+    "<th>Loại 11px",
+    ".r<th>Giá ($) 11px",
+    ".r.on<th>Vốn hóa (M$) ▼ 11px",
+    "<i>▼ 11px",
+    ".r<th>Doanh thu 1 năm (M 11px",
+    ".r<th>TVL (M$) 11px",
+    ".r<th>P/E 11px",
+    ".r<th>Lợi suất thực (%) 11px",
+    "<th>Moat 11px"
+   ],
+   "tinyN": 14,
+   "docScrollW": 844
+  },
+  "hub-news": {
+   "vw": 844,
+   "vh": 390,
+   "scrollW": 844,
+   "scrollH": 390,
+   "bodyScrollW": 844,
+   "chrome": {
+    "header": 52,
+    "top": 0,
+    "mnav": 0,
+    "chips": 0,
+    "status": 0,
+    "hub": 50
+   },
+   "stage": {
+    "top": 98,
+    "h": 216,
+    "w": 798
+   },
+   "topScroll": [
+    956,
+    844
+   ],
+   "over": [],
+   "overN": 0,
+   "small": [
+    "<input> 520×39",
+    "<a>Thị trường → 89×18",
+    ".nw-ttl<a>I used air miles t 710×20",
+    "<a>MarketWatch 76×17",
+    ".nw-ttl<a>Sticky inflation,  770×39"
+   ],
+   "smallN": 6,
+   "tiny": [
+    ".nw-tier.nw-t-news<span>Tin tức 10px",
+    ".nw-meta<p>MarketWatch · 36 p 11.5px",
+    "<a>MarketWatch 11.5px",
+    ".nw-meta<p>MarketWatch · 46 p 11.5px"
+   ],
+   "tinyN": 6,
+   "docScrollW": 844
+  },
+  "hub-training": {
+   "vw": 844,
+   "vh": 390,
+   "scrollW": 844,
+   "scrollH": 390,
+   "bodyScrollW": 844,
+   "chrome": {
+    "header": 52,
+    "top": 0,
+    "mnav": 0,
+    "chips": 0,
+    "status": 0,
+    "hub": 50
+   },
+   "stage": {
+    "top": 98,
+    "h": 216,
+    "w": 798
+   },
+   "topScroll": [
+    956,
+    844
+   ],
+   "over": [],
+   "overN": 0,
+   "small": [
+    ".trn-btn<button>▯ Lệnh 68×32",
+    ".trn-btn.trn-sq<button>? 32×32",
+    "#trn-sym.trn-sel<select>BTCETHSOLBNBXRPDOG 92×32",
+    "#trn-tf.trn-sel<select>1m3m5m15m30m1h4h6h 70×32",
+    "#trn-htf.trn-sel<select>HTF OffHTF 15mHTF  92×32",
+    "#trn-htf2.trn-sel<select>HTF2 OffHTF2 15mHT 92×32",
+    "#trn-layout.trn-sel.trn-hide-m<select>▤ 2 dòng▥ 2 cột▥ 3 100×32",
+    ".trn-btn<button>⛶ Y 44×32",
+    "#trn-bars.trn-sel<select>🕯️ Nến📊 Heikin📈 92×32",
+    ".trn-btn<button>Phiên 56×32",
+    ".trn-btn.trn-play<button>▶ Play 86×32",
+    ".trn-btn<button>Step 51×32",
+    "#trn-speed.trn-sel<select>1×2×3×5×20×100×500 64×32",
+    ".trn-btn.trn-live-btn<button>📡 Demo Live 107×32",
+    ".trn-btn.trn-sq<button>⚙ 32×32",
+    "#trn-date<input> 188×32",
+    ".trn-btn<button>Jump 54×32",
+    ".trn-btn<button>Random 73×32",
+    ".trn-btn<button>Stop 52×32",
+    "<button>↖ 32×32",
+    "<button>╱ 32×32",
+    "<button>↗ 32×32",
+    "<button>─ 32×32",
+    "<button>⟶ 32×32",
+    "<button>▭ 32×32",
+    "<button>Fib 32×32",
+    "<button>▲ 32×32",
+    "<button>▼ 32×32",
+    "#tv-attr-logo<a> 35×19",
+    "<summary>Đặt lệnh 296×39",
+    "<button>Market 95×30",
+    "<button>Limit 95×30",
+    "<button>Stop 95×30",
+    "#trn-size<input> 208×32",
+    "#trn-sl<input> 208×32",
+    "#trn-tp<input> 208×32",
+    "<button>Vốn gốc 63×23",
+    "<button>Vốn hiện tại 81×23",
+    "<button>0.3% 46×28",
+    "<button>0.5% 46×28"
+   ],
+   "smallN": 44,
+   "tiny": [
+    "<summary>Đặt lệnh 11px",
+    "<span>Tự tính khối lượng 11.5px",
+    "<button>Vốn gốc 11px",
+    "<button>Vốn hiện tại 11px",
+    "<button>0.3% 11.5px",
+    "<button>0.5% 11.5px",
+    "<button>0.7% 11.5px",
+    "<button>1% 11.5px",
+    "<button>2% 11.5px",
+    "<button>3% 11.5px"
+   ],
+   "tinyN": 10,
+   "docScrollW": 844
+  },
+  "hub-quant": {
+   "vw": 844,
+   "vh": 390,
+   "scrollW": 844,
+   "scrollH": 390,
+   "bodyScrollW": 844,
+   "chrome": {
+    "header": 52,
+    "top": 0,
+    "mnav": 0,
+    "chips": 0,
+    "status": 0,
+    "hub": 50
+   },
+   "stage": {
+    "top": 98,
+    "h": 216,
+    "w": 798
+   },
+   "topScroll": [
+    956,
+    844
+   ],
+   "over": [],
+   "overN": 0,
+   "small": [
+    ".is-on<button>Backtester 91×26",
+    "<button>📖 Docs 74×26",
+    "<button>↗ Luyện tay (Train 156×26",
+    "#qnt-sym<input> 150×30",
+    "#qnt-of<select>Không dùng footpri 286×30",
+    "#qnt-tf<select>5m15m30m1h2h4h6h8h 61×30",
+    "#qnt-from<input> 143×30",
+    "#qnt-to<input> 143×30",
+    ".qnt-btn<button>⇥ Latest 78×30",
+    "#qnt-range.qnt-sel<select>Range…YTD1 năm2 nă 83×30",
+    "#qnt-cash<input> 84×30",
+    "#qnt-slip<input> 84×30",
+    "#qnt-fee<input> 84×30",
+    "#qnt-fmode<select>Lịch sử (nếu có)Mứ 173×30",
+    "#qnt-fund<input> 84×30",
+    ".qnt-link<button>0,01% / vòng 77×18",
+    "#qnt-risk<input> 84×30",
+    ".qnt-btn<button>Sweep 66×30",
+    ".qnt-btn<button>Matrix 64×30",
+    ".qnt-btn<button>Stats 57×30",
+    ".qnt-btn<button>Market Lab 94×30",
+    ".qnt-btn<button>History 68×30",
+    ".qnt-btn<button>Import .js 82×30",
+    ".qnt-btn<button>↺ Reset 72×30",
+    "#qnt-strat<select>✎ (bản nháp hiện t 203×30",
+    ".qnt-ib<button>💾 30×30",
+    ".qnt-ib<button>⧉ 30×30",
+    ".qnt-ib<button>🕘 30×30",
+    ".qnt-ib<button>🗑 30×30",
+    ".qnt-ib<button>⟲ 30×30",
+    ".qnt-ib<button>↶ 30×30",
+    ".qnt-ib<button>↷ 30×30",
+    ".qnt-btn<button>≡ Format 80×30",
+    ".qnt-btn<button></> Compile 99×30",
+    ".qnt-btn.qnt-run<button>▶ Run 84×30",
+    ".qnt-btn<button>📈 Apply to Chart 135×30",
+    ".qnt-btn<button>⚙ Debug 78×30",
+    "#qnt-stepbar<input> 13×13"
+   ],
+   "smallN": 38,
+   "tiny": [
+    ".qnt-f<label>Symbol XAUUSD · Hy 11.5px",
+    ".qnt-f<label>Order flow Không d 11.5px",
+    ".qnt-f<label>TF 5m15m30m1h2h4h6 11.5px",
+    ".qnt-f<label>From 11.5px",
+    ".qnt-f<label>To 11.5px",
+    ".qnt-f<label>Initial $ 11.5px",
+    ".qnt-f<label>Slip(%) 11.5px",
+    ".qnt-f<label>Fee(%) 11.5px",
+    ".qnt-f<label>Swap/Funding Lịch  11.5px",
+    ".qnt-f<label>Funding(%/8h) 11.5px",
+    ".qnt-f<label>Risk(%) 11.5px",
+    ".qnt-f<label>Strategy ✎ (bản nh 11.5px"
+   ],
+   "tinyN": 12,
+   "docScrollW": 844
+  },
+  "hub-bds": {
+   "vw": 844,
+   "vh": 390,
+   "scrollW": 844,
+   "scrollH": 390,
+   "bodyScrollW": 844,
+   "chrome": {
+    "header": 52,
+    "top": 0,
+    "mnav": 0,
+    "chips": 0,
+    "status": 0,
+    "hub": 50
+   },
+   "stage": {
+    "top": 98,
+    "h": 216,
+    "w": 798
+   },
+   "topScroll": [
+    956,
+    844
+   ],
+   "over": [],
+   "overN": 0,
+   "small": [],
+   "smallN": 0,
+   "tiny": [
+    "<text>LCu 9px",
+    "<text>LCa 9px",
+    "<text>TQ 9px",
+    "<text>CB 9px",
+    "<text>ĐB 9px",
+    "<text>SL 9px",
+    "<text>PT 9px",
+    "<text>TN 9px",
+    "<text>LS 9px",
+    "<text>HN 9px",
+    "<text>BN 9px",
+    "<text>QNi 9px",
+    ".bd-foot<p>Giá rao bán (giá c 11px"
+   ],
+   "tinyN": 13,
+   "docScrollW": 844
+  },
+  "hub-wiki": {
+   "vw": 844,
+   "vh": 390,
+   "scrollW": 844,
+   "scrollH": 390,
+   "bodyScrollW": 844,
+   "chrome": {
+    "header": 52,
+    "top": 0,
+    "mnav": 0,
+    "chips": 0,
+    "status": 0,
+    "hub": 50
+   },
+   "stage": {
+    "top": 98,
+    "h": 216,
+    "w": 798
+   },
+   "topScroll": [
+    956,
+    844
+   ],
+   "over": [],
+   "overN": 0,
+   "small": [
+    ".hw-ibtn<button> 36×36",
+    "<summary>Điều hướng2 211×34",
+    "<a>Bắt đầu từ đây 187×28",
+    "<a>Cách dùng wiki 187×28",
+    "<summary>Thị trường & sản p 211×34"
+   ],
+   "smallN": 6,
+   "tiny": [
+    "<kbd>Ctrl K 11px",
+    ".hw-h3<h3>Nội dung 11px",
+    ".hw-eyebrow<p>Kiến thức 11px",
+    ".hw-sec<h2>Điều hướng 11px"
+   ],
+   "tinyN": 5,
+   "docScrollW": 844
+  },
+  "hub-more": {
+   "vw": 844,
+   "vh": 390,
+   "scrollW": 844,
+   "scrollH": 390,
+   "bodyScrollW": 844,
+   "chrome": {
+    "header": 52,
+    "top": 0,
+    "mnav": 0,
+    "chips": 0,
+    "status": 0,
+    "hub": 50
+   },
+   "stage": {
+    "top": 98,
+    "h": 216,
+    "w": 798
+   },
+   "topScroll": [
+    956,
+    844
+   ],
+   "over": [],
+   "overN": 0,
+   "small": [],
+   "smallN": 0,
+   "tiny": [
+    ".hub-pop-h<div>Công cụ khác 10.5px"
+   ],
+   "tinyN": 1
+  },
+  "ov-settings": {
+   "vw": 844,
+   "vh": 390,
+   "scrollW": 844,
+   "scrollH": 390,
+   "bodyScrollW": 844,
+   "chrome": {
+    "header": 52,
+    "top": 0,
+    "mnav": 0,
+    "chips": 0,
+    "status": 0,
+    "hub": 50
+   },
+   "stage": {
+    "top": 98,
+    "h": 216,
+    "w": 798
+   },
+   "topScroll": [
+    956,
+    844
+   ],
+   "over": [],
+   "overN": 0,
+   "small": [
+    "#hub-theme-sw.hub-sw<button> 46×27"
+   ],
+   "smallN": 1,
+   "tiny": [
+    ".hub-sec<h3>Giao diện 11px",
+    ".hub-sec<h3>Khác 11px"
+   ],
+   "tinyN": 2
+  },
+  "ov-notify": {
+   "missing": ".hub-ov:not([hidden])"
+  }
+ },
+ "tab": {
+  "name": "Tablet",
+  "viewport": {
+   "width": 768,
+   "height": 1024
+  },
+  "errors": [],
+  "chart": {
+   "vw": 768,
+   "vh": 1024,
+   "scrollW": 768,
+   "scrollH": 1024,
+   "bodyScrollW": 768,
+   "chrome": {
+    "header": 52,
+    "top": 44,
+    "mnav": 40,
+    "chips": 44,
+    "status": 26,
+    "hub": 55
+   },
+   "stage": {
+    "top": 180,
+    "h": 763,
+    "w": 768
+   },
+   "topScroll": [
+    768,
+    768
+   ],
+   "over": [
+    ".bc-glass-menu.bc-glass-menu--drawer<div>Trang ChủBackcomFo [724..774]"
+   ],
+   "overN": 1,
+   "small": [
+    ".bc-logo-link<a> 134×22",
+    ".bc-icon-btn.bc-press<button> 36×36",
+    ".bc-lang-sum<summary>Tiếng Việt 119×32",
+    ".bc-lang-opt<a>English 150×32",
+    ".bc-lang-opt.is-current<a>Tiếng Việt 150×32",
+    ".bc-acct-btn<button>QMQA Mobile 136×36",
+    ".bc-burger-btn<summary> 36×36",
+    ".bc-sub-link.bc-dr-item<a>Trang Chủ 24×69",
+    ".bc-sub-link.bc-dr-item<summary>Backcom 24×47",
+    ".bc-sub-link.bc-dr-link<a>ForexTổng hợp sàn  24×137",
+    ".bc-sub-link.bc-dr-link<a>VIP ProgramƯu đãi  24×174",
+    ".bc-sub-link.bc-dr-link<a>Chương Trình Khuyế 24×247",
+    ".bc-sub-link.bc-dr-item<summary>Sản Phẩm 24×69",
+    ".bc-dr-chip<a>Exness 66×30",
+    ".bc-dr-chip<a>XM 42×30",
+    ".bc-dr-chip<a>Vantage 76×30",
+    ".bc-dr-chip<a>App 49×30",
+    ".bc-sub-link.bc-dr-link<a>Copy TradingSoonSa 24×174",
+    ".bc-sub-link.bc-dr-link<a>Nam Anh EAMớiApp M 24×276",
+    ".bc-sub-link.bc-dr-item<summary>Công Cụ 24×69",
+    ".bc-sub-link.bc-dr-link<a>Công Cụ Giao Dịch 24×96",
+    ".bc-sub-link.bc-dr-link<a>Kiểm Tra Tài Khoản 24×214",
+    ".bc-sub-link.bc-dr-link<a>Giờ Giao Dịch Fore 24×96",
+    ".bc-sub-link.bc-dr-link<a>Tính Khối Lượng Và 24×116",
+    ".bc-sub-link.bc-dr-link<a>Lịch Kinh Tế 24×76",
+    ".bc-sub-link.bc-dr-link<a>Mô Hình Nến Nhật 24×96",
+    ".bc-sub-link.bc-dr-item<a>Blog 24×47",
+    ".bc-sub-link.bc-dr-item<summary>Liên Hệ 24×69",
+    ".bc-sub-link.bc-dr-link<a>Liên HệKênh hỗ trợ 24×124",
+    ".bc-sub-link.bc-dr-link<a>Trở Thành Đối TácH 24×164",
+    ".bc-acct-link<a>BackComTrader App 26×44",
+    ".bc-acct-link<a>Biểu đồ 26×44",
+    ".bc-acct-link<a>Trang chủ 26×44",
+    ".bc-acct-link.bc-acct-out<button>Đăng xuất 26×44",
+    "#ch-sym.ch-sym<button>XAUUSD 111×34",
+    ".ch-pill<button>5m 32×28",
+    ".ch-pill<button>15m 40×28",
+    ".ch-pill.is-on<button>1h 30×28",
+    ".ch-pill<button>4h 30×28",
+    ".ch-pill<button>1D 30×28"
+   ],
+   "smallN": 80,
+   "tiny": [
+    ".bc-acct-ini<span>QM 11px",
+    ".bc-badge-new<em>Soon 10px",
+    ".bc-badge-new<em>Mới 10px",
+    ".ch-wlc.dn<span>-0.78% 11px",
+    ".ch-wlc.dn<span>-0.96% 11px",
+    ".ch-wlc.dn<span>-0.46% 11px",
+    ".ch-wlc.dn<span>-0.28% 11px",
+    ".ch-wlc.up<span>+0.99% 11px",
+    ".ch-wlc.up<span>+0.21% 11px",
+    ".ch-wlc.up<span>+0.05% 11px",
+    ".ch-wlc.up<span>+4.70% 11px",
+    ".ch-wlc.up<span>+0.59% 11px",
+    ".ch-wlc.up<span>+1.15% 11px",
+    ".ch-wlc.up<span>+0.23% 11px",
+    ".ch-wlc.dn<span>-0.04% 11px",
+    ".ch-wlc.dn<span>-0.38% 11px",
+    ".ch-lsrc<span>Hyperliquid 11px",
+    ".ch-lv<span>123.24 11.5px",
+    ".ch-lv<span>956.91 11.5px",
+    ".ch-countdown<div>7:53 11px",
+    "#ch-mtf-fab.ch-mtf-fab.is-live<button>MTF 11px",
+    "#ch-src.ch-src<span>Nguồn dữ liệu: Hyp 10.5px",
+    "<b>Hyperliquid · xyz: 10.5px",
+    "#ch-clock.ch-clock<button>18:52:07 UTC+7 11px",
+    "<small>UTC+7 10px",
+    ".hub-tl<span>Chart 10px",
+    ".hub-tl<span>Signal 10px",
+    ".hub-ln<span>Structure 10px",
+    ".hub-tl<span>Phân tích 10px",
+    ".hub-tl<span>News 10px"
+   ],
+   "tinyN": 32
+  },
+  "dpr": {
+   "css": 700,
+   "px": 700,
+   "dpr": 2
+  },
+  "touchAction": {
+   "stage": "none",
+   "canvas": "auto",
+   "userSelect": "auto",
+   "viewport": "width=device-width, initial-scale=1"
+  },
+  "search": {
+   "box": [
+    0,
+    123,
+    768,
+    901
+   ],
+   "close": "32×28",
+   "scrollW": 768,
+   "probe": {
+    "vw": 768,
+    "vh": 1024,
+    "scrollW": 768,
+    "scrollH": 1024,
+    "bodyScrollW": 768,
+    "chrome": {
+     "header": 52,
+     "top": 44,
+     "mnav": 40,
+     "chips": 44,
+     "status": 26,
+     "hub": 55
+    },
+    "stage": {
+     "top": 180,
+     "h": 763,
+     "w": 768
+    },
+    "topScroll": [
+     768,
+     768
+    ],
+    "over": [],
+    "overN": 0,
+    "small": [
+     ".ch-icon.ch-icon-sm<button> 32×28",
+     ".ch-chip.is-on<button>Tất cả 65×28",
+     ".ch-chip<button>Crypto 68×28",
+     ".ch-chip<button>Forex 58×28",
+     ".ch-chip<button>Cổ phiếu 79×28",
+     ".ch-chip<button>Hàng hóa 83×28",
+     ".ch-chip<button>Chỉ số 62×28",
+     ".ch-chip<button>Vĩ mô 59×28",
+     ".ch-chip.is-on<button>Mọi nguồn 87×28",
+     ".ch-chip<button>HL 41×28",
+     ".ch-chip<button>Binance 74×28",
+     ".ch-chip<button>FX 41×28",
+     ".ch-chip<button>VN 42×28",
+     ".ch-chip<button>US 41×28",
+     ".ch-chip<button>CME 52×28",
+     "#ch-ratio.ch-chip.ch-chip-ratio<button>÷ Tỷ lệ 65×28",
+     ".ch-star.is-on<button> 26×26",
+     ".ch-star<button> 26×26"
+    ],
+    "smallN": 32,
+    "tiny": [
+     ".ch-src-tag<span>HL 10px",
+     ".ch-sname<span>Vàng / Đô la Mỹ ·  11.5px",
+     ".ch-sname<span>Bạc / Đô la Mỹ · S 11.5px",
+     ".ch-sname<span>Dầu thô WTI · WTI  11.5px",
+     ".ch-sname<span>Dầu Brent · Brent  11.5px",
+     ".ch-sname<span>Đồng · Copper 11.5px",
+     ".ch-sname<span>Khí tự nhiên · Nat 11.5px",
+     ".ch-sname<span>Euro / Đô la Mỹ ·  11.5px",
+     ".ch-sname<span>Bảng Anh / Đô la M 11.5px",
+     ".ch-sname<span>Đô la Mỹ / Yên Nhậ 11.5px",
+     ".ch-src-tag<span>FX 10px",
+     ".ch-sname<span>Đô la Úc / Đô la M 11.5px",
+     ".ch-sname<span>Đô la Mỹ / Đô la C 11.5px",
+     ".ch-sname<span>Đô la Mỹ / Franc T 11.5px",
+     ".ch-sname<span>Đô la New Zealand  11.5px",
+     ".ch-sname<span>Euro / Yên Nhật ·  11.5px",
+     ".ch-sname<span>Chỉ số S&P 500 · S 11.5px"
+    ],
+    "tinyN": 30
+   }
+  },
+  "indicators": {
+   "box": [
+    0,
+    645,
+    768,
+    379
+   ],
+   "close": "32×28",
+   "scrollW": 768,
+   "probe": {
+    "vw": 768,
+    "vh": 1024,
+    "scrollW": 768,
+    "scrollH": 1024,
+    "bodyScrollW": 768,
+    "chrome": {
+     "header": 52,
+     "top": 44,
+     "mnav": 40,
+     "chips": 44,
+     "status": 26,
+     "hub": 55
+    },
+    "stage": {
+     "top": 180,
+     "h": 763,
+     "w": 768
+    },
+    "topScroll": [
+     768,
+     768
+    ],
+    "over": [],
+    "overN": 0,
+    "small": [
+     ".ch-icon.ch-icon-sm<button> 32×28",
+     ".ch-tab.is-on<button>Chỉ báo 74×36",
+     ".ch-tab<button>Cấu trúc 80×36",
+     ".ch-tab<button>Trạng thái 90×36",
+     ".ch-tab<button>Chiến lược 91×36",
+     ".ch-tab<button>Đang bật 84×36",
+     ".ch-cc-entry<button></>Chỉ báo tự viết 746×38",
+     ".ch-icat-t<button>Xu hướng & MA (13) 746×34",
+     ".ch-icat-t<button>Dao động (15) 746×34",
+     ".ch-icat-t<button>Kênh & dải (5) 746×34",
+     ".ch-icat-t<button>Biến động (6) 746×34",
+     ".ch-icat-t<button>Khối lượng (8) 746×34"
+    ],
+    "smallN": 12,
+    "tiny": [
+     "<small>(13) 9.6px",
+     "<small>(15) 9.6px",
+     "<small>(5) 9.6px",
+     "<small>(6) 9.6px",
+     "<small>(8) 9.6px"
+    ],
+    "tinyN": 5
+   }
+  },
+  "settings": {
+   "box": [
+    104,
+    535,
+    560,
+    489
+   ],
+   "close": "32×28",
+   "scrollW": 768,
+   "probe": {
+    "vw": 768,
+    "vh": 1024,
+    "scrollW": 768,
+    "scrollH": 1024,
+    "bodyScrollW": 768,
+    "chrome": {
+     "header": 52,
+     "top": 44,
+     "mnav": 40,
+     "chips": 44,
+     "status": 26,
+     "hub": 55
+    },
+    "stage": {
+     "top": 180,
+     "h": 763,
+     "w": 768
+    },
+    "topScroll": [
+     768,
+     768
+    ],
+    "over": [],
+    "overN": 0,
+    "small": [
+     ".ch-icon.ch-icon-sm<button> 32×28",
+     ".ch-tab.is-on<button>🎨 Giao diện 106×36",
+     ".ch-tab<button>🕯️ Nến & màu 113×36",
+     ".ch-tab<button>📐 Thang & lưới 124×36",
+     ".ch-tab<button>⚙️ Khác 78×36",
+     ".ch-preset<button>Sáng · Xanh/Đỏ 169×38",
+     ".ch-preset<button>Sáng · Đơn sắc 169×38",
+     ".ch-btn<button>Lưu giao diện hiện 187×32",
+     ".ch-btn<button>Đặt làm mặc định 131×32",
+     "<input> 44×30",
+     "#cs-bgsite<input> 16×16",
+     ".ch-btn<button>Đặt lại khung nhìn 132×32",
+     ".ch-btn<button>Áp cho mọi biểu đồ 141×32",
+     ".ch-btn<button>Hủy 43×32",
+     ".ch-btn.ch-btn-accent<button>Áp dụng 72×32"
+    ],
+    "smallN": 17,
+    "tiny": [],
+    "tinyN": 0
+   }
+  },
+  "alerts": {
+   "box": [
+    0,
+    370,
+    768,
+    654
+   ],
+   "close": "32×28",
+   "scrollW": 768,
+   "probe": {
+    "vw": 768,
+    "vh": 1024,
+    "scrollW": 768,
+    "scrollH": 1024,
+    "bodyScrollW": 768,
+    "chrome": {
+     "header": 52,
+     "top": 44,
+     "mnav": 40,
+     "chips": 44,
+     "status": 26,
+     "hub": 55
+    },
+    "stage": {
+     "top": 180,
+     "h": 763,
+     "w": 768
+    },
+    "topScroll": [
+     768,
+     768
+    ],
+    "over": [],
+    "overN": 0,
+    "small": [
+     ".ch-icon.ch-icon-sm<button> 32×28",
+     "#ch-al-sym<input> 130×36",
+     "#ch-al-cond<select>cắt quavượt lêngiả 130×36",
+     "#ch-al-price<input> 130×36",
+     "#ch-al-note<input> 130×36",
+     "#ch-al-rep<input> 16×16",
+     ".ch-btn.ch-btn-accent<button>Tạo cảnh báo 106×32",
+     ".ch-btn.ch-btn-ghost<button>Thử âm thanh & thô 730×32"
+    ],
+    "smallN": 8,
+    "tiny": [
+     "<span>Trình duyệt đang c 11px",
+     ".ch-mh<div>Cảnh báo đã tạo (0 10.5px"
+    ],
+    "tinyN": 2
+   }
+  },
+  "layout": {
+   "box": [
+    340,
+    94,
+    420,
+    614
+   ],
+   "close": null,
+   "scrollW": 768,
+   "probe": {
+    "vw": 768,
+    "vh": 1024,
+    "scrollW": 768,
+    "scrollH": 1024,
+    "bodyScrollW": 768,
+    "chrome": {
+     "header": 52,
+     "top": 44,
+     "mnav": 40,
+     "chips": 44,
+     "status": 26,
+     "hub": 55
+    },
+    "stage": {
+     "top": 180,
+     "h": 763,
+     "w": 768
+    },
+    "topScroll": [
+     768,
+     768
+    ],
+    "over": [],
+    "overN": 0,
+    "small": [
+     ".ch-tpl.is-on<button> 36×28",
+     ".ch-tpl<button> 36×28",
+     "<input> 15×15",
+     ".ch-chip.is-on<button>1 29×28"
+    ],
+    "smallN": 50,
+    "tiny": [
+     ".ch-tpl-n<span>1 11px",
+     ".ch-tpl-n<span>2 11px",
+     ".ch-tpl-n<span>3 11px",
+     ".ch-tpl-n<span>4 11px",
+     ".ch-tpl-n<span>5 11px",
+     ".ch-tpl-n<span>6 11px",
+     ".ch-tpl-n<span>7 11px",
+     ".ch-tpl-n<span>8 11px",
+     ".ch-tpl-n<span>9 11px",
+     ".ch-tpl-n<span>10 11px",
+     ".ch-tpl-n<span>12 11px",
+     ".ch-tpl-n<span>14 11px",
+     ".ch-tpl-n<span>16 11px",
+     ".ch-mh<div>Đồng bộ trong bố c 10.5px",
+     ".ch-mh<div>Số biểu đồ trên mo 10.5px"
+    ],
+    "tinyN": 15
+   }
+  },
+  "watchlist": {
+   "box": [
+    0,
+    225,
+    768,
+    799
+   ],
+   "close": "32×28",
+   "scrollW": 768,
+   "probe": {
+    "vw": 768,
+    "vh": 1024,
+    "scrollW": 768,
+    "scrollH": 1024,
+    "bodyScrollW": 768,
+    "chrome": {
+     "header": 52,
+     "top": 44,
+     "mnav": 40,
+     "chips": 44,
+     "status": 26,
+     "hub": 55
+    },
+    "stage": {
+     "top": 180,
+     "h": 763,
+     "w": 768
+    },
+    "topScroll": [
+     768,
+     768
+    ],
+    "over": [],
+    "overN": 0,
+    "small": [
+     "#ch-wl-pick.ch-wl-pick<select>Danh sách 1 636×30",
+     "#ch-wl-add.ch-icon.ch-icon-sm<button> 32×28",
+     "#ch-wl-manage.ch-icon.ch-icon-sm<button> 32×28",
+     "#ch-wl-close.ch-icon.ch-icon-sm<button> 32×28",
+     ".ch-wlx<button> 20×20",
+     "#ch-mtf-toggle.ch-mtf-toggle<button>MTF 41×22"
+    ],
+    "smallN": 18,
+    "tiny": [
+     "<span>Mã giao dịch 10.5px",
+     "<span>Last 10.5px",
+     "<span>% 10.5px",
+     "<small>Vàng / Đô la Mỹ 11px",
+     ".ch-wlc.dn<span>-0.78% 11.5px",
+     "<small>Bạc / Đô la Mỹ 11px",
+     ".ch-wlc.dn<span>-0.96% 11.5px",
+     "<small>Euro / Đô la Mỹ 11px",
+     ".ch-wlc.dn<span>-0.46% 11.5px",
+     "<small>Bảng Anh / Đô la M 11px",
+     ".ch-wlc.dn<span>-0.28% 11.5px",
+     "<small>Đô la Mỹ / Yên Nhậ 11px",
+     ".ch-wlc.up<span>+0.99% 11.5px",
+     "<small>Chỉ số S&P 500 11px",
+     ".ch-wlc.up<span>+0.21% 11.5px",
+     "<small>Chỉ số Nasdaq-100 11px",
+     ".ch-wlc.up<span>+0.05% 11.5px",
+     "<small>Dầu thô WTI 11px",
+     ".ch-wlc.up<span>+4.70% 11.5px",
+     "<small>Bitcoin / Tether 11px",
+     ".ch-wlc.up<span>+0.59% 11.5px",
+     "<small>Ethereum / Tether 11px",
+     ".ch-wlc.up<span>+1.17% 11.5px",
+     "<small>Solana / Tether 11px",
+     ".ch-wlc.up<span>+0.25% 11.5px",
+     "<small>BNB / Tether 11px",
+     ".ch-wlc.dn<span>-0.04% 11.5px",
+     "<small>XRP / Tether 11px",
+     ".ch-wlc.dn<span>-0.35% 11.5px",
+     ".ch-mtf-status<span>live 10.5px"
+    ],
+    "tinyN": 31
+   }
+  },
+  "draw": {
+   "box": [
+    0,
+    52,
+    768,
+    917
+   ],
+   "close": "32×28",
+   "scrollW": 768,
+   "probe": {
+    "vw": 768,
+    "vh": 1024,
+    "scrollW": 768,
+    "scrollH": 1024,
+    "bodyScrollW": 768,
+    "chrome": {
+     "header": 52,
+     "top": 44,
+     "mnav": 40,
+     "chips": 44,
+     "status": 26,
+     "hub": 55
+    },
+    "stage": {
+     "top": 180,
+     "h": 763,
+     "w": 768
+    },
+    "topScroll": [
+     768,
+     768
+    ],
+    "over": [],
+    "overN": 0,
+    "small": [
+     "#ch-sym.ch-sym<button>XAUUSD 111×34",
+     ".ch-pill<button>5m 32×28",
+     ".ch-pill<button>15m 40×28",
+     ".ch-pill.is-on<button>1h 30×28",
+     ".ch-pill<button>4h 30×28",
+     ".ch-pill<button>1D 30×28",
+     ".ch-pill<button>1W 33×28",
+     ".ch-btn.ch-tf-more<button> 35×32",
+     ".ch-btn<button>Bố cục 55×32",
+     "#ch-ind-btn.ch-btn<button>Chỉ báo 33×32",
+     ".ch-btn<button>Nến 52×32",
+     "#ch-alert-btn.ch-btn<button>Cảnh báo giá 33×32",
+     "#ch-theme.ch-icon<button> 32×34",
+     "#ch-settings-btn.ch-icon<button> 32×34",
+     ".ch-wchip.is-on<button>XAUUSD-0.78% 121×30",
+     ".ch-wchip<button>XAGUSD-0.96% 121×30",
+     ".ch-wchip<button>EURUSD-0.46% 118×30",
+     ".ch-wchip<button>GBPUSD-0.28% 120×30",
+     ".ch-wchip<button>USDJPY+0.99% 116×30",
+     ".ch-wchip<button>US500+0.21% 109×30",
+     ".ch-wchip<button>NAS100+0.05% 116×30",
+     ".ch-wchip<button>WTI+4.70% 92×30",
+     ".ch-wchip<button>BTC+0.59% 93×30",
+     ".ch-wchip<button>ETH+1.17% 92×30",
+     ".ch-wchip<button>SOL+0.25% 93×30",
+     ".ch-wchip<button>BNB-0.04% 94×30",
+     ".ch-wchip<button>XRP-0.35% 94×30",
+     ".ch-wchip.ch-wchip-add<button> 30×30",
+     ".ch-tool.is-on<button> 36×34",
+     ".ch-tool<button> 36×34",
+     ".ch-rg-more<button> 14×14",
+     "#tv-attr-logo<a> 35×19",
+     ".ch-lsym<button>XAUUSD 63×22",
+     ".p2-gear<button> 22×22",
+     ".leg-eye<button> 22×22",
+     ".leg-gear<button> 22×22",
+     ".leg-close<button> 22×22",
+     ".ch-tool.is-on<button> 32×30",
+     ".ch-tool<button> 32×30",
+     "#ch-mtf-fab.ch-mtf-fab.is-live<button>MTF 52×26"
+    ],
+    "smallN": 75,
+    "tiny": [
+     ".ch-wlc.dn<span>-0.78% 11px",
+     ".ch-wlc.dn<span>-0.96% 11px",
+     ".ch-wlc.dn<span>-0.46% 11px",
+     ".ch-wlc.dn<span>-0.28% 11px",
+     ".ch-wlc.up<span>+0.99% 11px",
+     ".ch-wlc.up<span>+0.21% 11px",
+     ".ch-wlc.up<span>+0.05% 11px",
+     ".ch-wlc.up<span>+4.70% 11px",
+     ".ch-wlc.up<span>+0.59% 11px",
+     ".ch-wlc.up<span>+1.17% 11px",
+     ".ch-wlc.up<span>+0.25% 11px",
+     ".ch-wlc.dn<span>-0.04% 11px",
+     ".ch-wlc.dn<span>-0.35% 11px",
+     ".ch-lsrc<span>Hyperliquid 11px",
+     ".ch-lv<span>123.24 11.5px",
+     ".ch-lv<span>956.91 11.5px",
+     ".ch-countdown<div>7:47 11px",
+     "#ch-mtf-fab.ch-mtf-fab.is-live<button>MTF 11px",
+     "#ch-src.ch-src<span>Nguồn dữ liệu: Hyp 10.5px",
+     "<b>Hyperliquid · xyz: 10.5px",
+     "#ch-clock.ch-clock<button>18:52:13 UTC+7 11px",
+     "<small>UTC+7 10px"
+    ],
+    "tinyN": 22
+   }
+  },
+  "hub-signal": {
+   "vw": 768,
+   "vh": 1024,
+   "scrollW": 768,
+   "scrollH": 1024,
+   "bodyScrollW": 768,
+   "chrome": {
+    "header": 52,
+    "top": 0,
+    "mnav": 0,
+    "chips": 0,
+    "status": 0,
+    "hub": 55
+   },
+   "stage": {
+    "top": 180,
+    "h": 763,
+    "w": 768
+   },
+   "topScroll": [
+    768,
+    768
+   ],
+   "over": [],
+   "overN": 0,
+   "small": [
+    ".sig-note<button>Lưu ý 30×30",
+    ".sig-out<button>Phân tích cơ bản 30×30",
+    ".sig-pri<button>Mở biểu đồ 30×30",
+    "#tv-attr-logo<a> 35×19",
+    "<input> 672×16",
+    ".sig-tab.is-on<button>▮ Lệnh đang mở (1) 149×35",
+    ".sig-tab<button>▤ Lịch sử tín hiệu 164×35"
+   ],
+   "smallN": 7,
+   "tiny": [
+    ".sig-chip<div>Bitcoin 1H · Trạng 11px",
+    ".is-sideways<b>ĐI NGANG 11px",
+    ".sig-cd<div>07:42 10px",
+    "<h3>Trạng thái đa khun 10.5px",
+    ".sig-chipx.is-sideways<span>1H ~ 11px",
+    ".sig-chipx.is-sideways<span>4H ~ 11px",
+    ".sig-chipx.is-downtrend<span>1D ↓ 11px",
+    "<text>giảm mạnh 9px",
+    "<text>tăng mạnh 9px",
+    "<h3>Lệnh taker lớn — 10.5px",
+    ".sig-cnt<i>— 11px",
+    "<span>≥ $250K 11.5px",
+    "<th>Chiều 10.5px",
+    ".r<th>Vào lệnh 10.5px",
+    ".r<th>Giá 10.5px",
+    ".r<th>Dừng lỗ 10.5px",
+    ".r<th>Lãi/lỗ % 10.5px",
+    ".r<th>Lãi/lỗ R 10.5px",
+    "<th>Mở lúc 10.5px",
+    "<th>Nắm giữ 10.5px"
+   ],
+   "tinyN": 20,
+   "docScrollW": 768
+  },
+  "hub-structure": {
+   "vw": 768,
+   "vh": 1024,
+   "scrollW": 768,
+   "scrollH": 1024,
+   "bodyScrollW": 768,
+   "chrome": {
+    "header": 52,
+    "top": 0,
+    "mnav": 0,
+    "chips": 0,
+    "status": 0,
+    "hub": 55
+   },
+   "stage": {
+    "top": 180,
+    "h": 763,
+    "w": 768
+   },
+   "topScroll": [
+    768,
+    768
+   ],
+   "over": [],
+   "overN": 0,
+   "small": [
+    ".ms-ddb<button>BTC ▾ 58×36",
+    ".ms-ddb<button>15m ▾ 58×36",
+    ".ms-sq<button> 32×36",
+    ".ms-lay<button>Footprint 71×36",
+    ".ms-lay<button>CVD 43×36",
+    ".ms-lay.is-on<button>Big Tape 67×36",
+    ".ms-lay<button>OB Spot 65×36",
+    ".ms-lay<button>OB Perp 64×36",
+    ".ms-lay.ms-liqbtn<button>Liq ▾ 47×36",
+    "<input> 120×24",
+    "<input> 13×13",
+    "#tv-attr-logo<a> 35×19",
+    ".ms-focus<button> 30×32",
+    ".ms-fit<button>Fit 50×26"
+   ],
+   "smallN": 16,
+   "tiny": [
+    "<span>Tape ≥$5.0M 11.5px",
+    "<label>GEX lv 11px",
+    "<label>Vol 11px",
+    "<label>GEX History 11px",
+    "<i>Spot 9.5px",
+    "<i>Net GEX 9.5px",
+    "<i>0DTE 9.5px",
+    "<i>Call GEX 9.5px",
+    "<i>Put GEX 9.5px",
+    "<i>P/C 9.5px",
+    "<i>Flip 9.5px",
+    "<i>Max Pain 9.5px",
+    "<i>Pin 9.5px",
+    "<i>ATM IV 9.5px",
+    "<i>1σ 9.5px",
+    "<i>Vanna 9.5px",
+    "<i>Charm 9.5px",
+    ".ms-cd<div>7:39 9px",
+    "<span>96,000 10px",
+    "<span>95,000 10px",
+    "<span>94,000 10px",
+    "<span>93,000 10px",
+    "<span>92,000 10px",
+    "<span>91,000 10px",
+    "<span>90,000 10px",
+    "<span>89,000 10px",
+    "<span>88,000 10px",
+    "<span>87,000 10px",
+    "<span>86,000 10px",
+    "<span>85,000 10px"
+   ],
+   "tinyN": 49,
+   "docScrollW": 768
+  },
+  "hub-analysis": {
+   "vw": 768,
+   "vh": 1024,
+   "scrollW": 768,
+   "scrollH": 1024,
+   "bodyScrollW": 768,
+   "chrome": {
+    "header": 52,
+    "top": 0,
+    "mnav": 0,
+    "chips": 0,
+    "status": 0,
+    "hub": 55
+   },
+   "stage": {
+    "top": 180,
+    "h": 763,
+    "w": 768
+   },
+   "topScroll": [
+    768,
+    768
+   ],
+   "over": [],
+   "overN": 0,
+   "small": [
+    "<input> 233×36",
+    ".an-btn.an-btn-block<button>Xóa bộ lọc 256×34",
+    "<input> 256×34",
+    "<input> 125×34",
+    "<a>HYPE 30×17",
+    ".an-ind<a>Derivatives 66×15",
+    "<a>LINK 30×17",
+    ".an-ind<a>Services 50×15",
+    "<a>NEAR 30×17",
+    ".an-ind<a>Bridge 39×15",
+    "<a>XAUT 30×17",
+    ".an-ind<a>RWA 27×15",
+    "<a>UNI 23×17",
+    ".an-ind<a>Dexs 28×15",
+    "<a>SUI 23×17",
+    ".an-ind<a>Canonical Bridge 101×15",
+    "<a>BTW 23×17",
+    ".an-ind<a>Basis Trading 78×15",
+    "<a>RAIN 30×17",
+    ".an-ind<a>Prediction Market 104×15",
+    "<a>AAVE 30×17",
+    ".an-ind<a>Lending 47×15",
+    "<a>ENA 23×17",
+    "<a>ONDO 30×17",
+    "<a>JST 23×17",
+    ".an-ind<a>Liquid Staking 84×15",
+    "<a>VVV 23×17",
+    ".an-ind<a>Farm 30×15",
+    "<a>SKY 23×17",
+    ".an-ind<a>CDP 26×15",
+    "<a>MORPHO 45×17",
+    "<a>PUMP 30×17",
+    ".an-ind<a>Launchpad 66×15",
+    "<a>ARB 23×17",
+    ".an-ind<a>Foundation 67×15",
+    "<a>JUP 23×17",
+    "<a>RENDER 45×17",
+    ".an-ind<a>DePIN 36×15",
+    "<a>LIT 23×17",
+    "<a>CAKE 30×17"
+   ],
+   "smallN": 57,
+   "tiny": [
+    ".an-car<i>▾ 10px",
+    "<h4>Tìm dự án 11px",
+    "<h4>Loại 11px",
+    "<h4>Moat 11px",
+    ".an-hint<p>Chưa phân tích (kh 11px",
+    "<h4>P/E 11px",
+    "<h4>Lợi suất thực (%/n 11px",
+    "<h4>Vốn hóa (M$) 11px",
+    "<h4>Doanh thu 1 năm (M 11px",
+    "<h4>TVL (M$) ≥ 11px",
+    "<th>Symbol 11px",
+    "<th>Tên 11px",
+    "<th>Loại 11px",
+    ".r<th>Giá ($) 11px",
+    ".r.on<th>Vốn hóa (M$) ▼ 11px",
+    "<i>▼ 11px",
+    ".r<th>Doanh thu 1 năm (M 11px",
+    ".r<th>TVL (M$) 11px",
+    ".r<th>P/E 11px",
+    ".r<th>Lợi suất thực (%) 11px",
+    "<th>Moat 11px"
+   ],
+   "tinyN": 21,
+   "docScrollW": 768
+  },
+  "hub-news": {
+   "vw": 768,
+   "vh": 1024,
+   "scrollW": 768,
+   "scrollH": 1024,
+   "bodyScrollW": 768,
+   "chrome": {
+    "header": 52,
+    "top": 0,
+    "mnav": 0,
+    "chips": 0,
+    "status": 0,
+    "hub": 55
+   },
+   "stage": {
+    "top": 180,
+    "h": 763,
+    "w": 768
+   },
+   "topScroll": [
+    768,
+    768
+   ],
+   "over": [],
+   "overN": 0,
+   "small": [
+    "<input> 520×39",
+    "<a>Thị trường → 89×18",
+    ".nw-ttl<a>I used air miles t 694×39",
+    "<a>MarketWatch 76×17",
+    ".nw-ttl<a>Sticky inflation,  694×39",
+    ".nw-ttl<a>I have a $700,000  694×39",
+    ".nw-ttl<a>Remembering Warren 694×39",
+    ".nw-ttl<a>What luxury real e 686×20",
+    ".nw-more<a>Xem thêm → 75×18",
+    "<a>Công nghệ → 93×18",
+    ".nw-ttl<a>Why Warren Buffett 694×39",
+    ".nw-ttl<a>Is the AI trade br 694×39",
+    "<a>Xem toàn bộ tin (g 243×16"
+   ],
+   "smallN": 20,
+   "tiny": [
+    ".nw-tier.nw-t-news<span>Tin tức 10px",
+    ".nw-meta<p>MarketWatch · 37 p 11.5px",
+    "<a>MarketWatch 11.5px",
+    ".nw-meta<p>MarketWatch · 47 p 11.5px",
+    ".nw-meta<p>MarketWatch · 1 gi 11.5px",
+    ".nw-meta<p>MarketWatch · 7 ph 11.5px",
+    ".nw-meta<p>MarketWatch · 21 p 11.5px"
+   ],
+   "tinyN": 21,
+   "docScrollW": 768
+  },
+  "hub-training": {
+   "vw": 768,
+   "vh": 1024,
+   "scrollW": 768,
+   "scrollH": 1024,
+   "bodyScrollW": 768,
+   "chrome": {
+    "header": 52,
+    "top": 0,
+    "mnav": 0,
+    "chips": 0,
+    "status": 0,
+    "hub": 55
+   },
+   "stage": {
+    "top": 180,
+    "h": 763,
+    "w": 768
+   },
+   "topScroll": [
+    768,
+    768
+   ],
+   "over": [],
+   "overN": 0,
+   "small": [
+    ".trn-btn<button>▯ Lệnh 62×32",
+    ".trn-btn.trn-sq<button>? 32×32",
+    "#trn-sym.trn-sel<select>BTCETHSOLBNBXRPDOG 92×32",
+    "#trn-tf.trn-sel<select>1m3m5m15m30m1h4h6h 70×32",
+    "#trn-htf.trn-sel<select>HTF OffHTF 15mHTF  92×32",
+    "#trn-htf2.trn-sel<select>HTF2 OffHTF2 15mHT 92×32",
+    "#trn-mlayout.trn-sel.trn-show-m<select>2 cột3 hàng 82×32",
+    ".trn-btn<button>⛶ Y 39×32",
+    "#trn-bars.trn-sel<select>🕯️ Nến📊 Heikin📈 92×32",
+    ".trn-btn<button>Phiên 51×32",
+    ".trn-btn.trn-play<button>▶ Play 74×32",
+    ".trn-btn<button>Step 46×32",
+    "#trn-speed.trn-sel<select>1×2×3×5×20×100×500 64×32",
+    ".trn-btn.trn-live-btn<button>📡 Demo Live 99×32",
+    ".trn-btn.trn-sq<button>⚙ 32×32",
+    "#trn-date<input> 188×32",
+    ".trn-btn<button>Jump 49×32",
+    ".trn-btn<button>Random 67×32",
+    ".trn-btn<button>Stop 46×32",
+    "#tv-attr-logo<a> 35×19",
+    "<summary>Đặt lệnh 335×39",
+    "<button>Market 108×30",
+    "<button>Limit 108×30",
+    "<button>Stop 108×30",
+    "#trn-size<input> 247×32",
+    "#trn-sl<input> 247×32",
+    "#trn-tp<input> 247×32",
+    "<button>Vốn gốc 63×23",
+    "<button>Vốn hiện tại 81×23",
+    "<button>0.3% 53×28",
+    "<button>0.5% 53×28",
+    "<button>0.7% 53×28",
+    "<button>1% 53×28",
+    "<button>2% 53×28",
+    "<button>3% 53×28",
+    ".trn-buy<button>BUY (B) 165×36",
+    ".trn-sell<button>SELL (S) 165×36",
+    ".trn-flat<button>FLAT (F) 335×36",
+    "#trn-pend-h<summary>Lệnh chờ (0) 335×39",
+    "<summary>Chỉ báo 335×39"
+   ],
+   "smallN": 68,
+   "tiny": [
+    "<summary>Đặt lệnh 11px",
+    "<span>Tự tính khối lượng 11.5px",
+    "<button>Vốn gốc 11px",
+    "<button>Vốn hiện tại 11px",
+    "<button>0.3% 11.5px",
+    "<button>0.5% 11.5px",
+    "<button>0.7% 11.5px",
+    "<button>1% 11.5px",
+    "<button>2% 11.5px",
+    "<button>3% 11.5px",
+    "<p>Không có vị thế —  11.5px",
+    "#trn-pend-h<summary>Lệnh chờ (0) 11px",
+    "<summary>Chỉ báo 11px",
+    ".trn-hint<p>Độ dài (vd 9) 11px",
+    "<summary>Chỉ báo HTF 11px",
+    ".trn-hint<p>Vẽ trên pane HTF — 11px",
+    "<summary>Chỉ báo HTF2 11px",
+    "<span>KL $ 11px",
+    ".trn-mchip<button>500 11.5px",
+    ".trn-mchip<button>1k 11.5px",
+    ".trn-mchip<button>5k 11.5px"
+   ],
+   "tinyN": 21,
+   "docScrollW": 768
+  },
+  "hub-quant": {
+   "vw": 768,
+   "vh": 1024,
+   "scrollW": 768,
+   "scrollH": 1024,
+   "bodyScrollW": 768,
+   "chrome": {
+    "header": 52,
+    "top": 0,
+    "mnav": 0,
+    "chips": 0,
+    "status": 0,
+    "hub": 55
+   },
+   "stage": {
+    "top": 180,
+    "h": 763,
+    "w": 768
+   },
+   "topScroll": [
+    768,
+    768
+   ],
+   "over": [],
+   "overN": 0,
+   "small": [
+    ".is-on<button>Backtester 91×26",
+    "<button>📖 Docs 74×26",
+    "<button>↗ Luyện tay (Train 156×26",
+    "#qnt-sym<input> 150×34",
+    "#qnt-of<select>Không dùng footpri 355×34",
+    "#qnt-tf<select>5m15m30m1h2h4h6h8h 67×34",
+    "#qnt-from<input> 166×34",
+    "#qnt-to<input> 166×34",
+    ".qnt-btn<button>⇥ Latest 78×34",
+    "#qnt-range.qnt-sel<select>Range…YTD1 năm2 nă 83×30",
+    "#qnt-cash<input> 84×34",
+    "#qnt-slip<input> 84×34",
+    "#qnt-fee<input> 84×34",
+    "#qnt-fmode<select>Lịch sử (nếu có)Mứ 211×34",
+    "#qnt-fund<input> 84×34",
+    "#qnt-risk<input> 84×34",
+    ".qnt-btn<button>Sweep 66×34",
+    ".qnt-btn<button>Matrix 64×34",
+    ".qnt-btn<button>Stats 57×34",
+    ".qnt-btn<button>Market Lab 94×34",
+    ".qnt-btn<button>History 68×34",
+    ".qnt-btn<button>Import .js 82×34",
+    ".qnt-btn<button>↺ Reset 72×34",
+    "#qnt-strat<select>✎ (bản nháp hiện t 250×34",
+    ".qnt-ib<button>💾 34×34",
+    ".qnt-ib<button>⧉ 34×34",
+    ".qnt-ib<button>🕘 34×34",
+    ".qnt-ib<button>🗑 34×34",
+    ".qnt-ib<button>⟲ 34×34",
+    ".qnt-ib<button>↶ 34×34",
+    ".qnt-ib<button>↷ 34×34",
+    ".qnt-btn<button>≡ Format 80×34",
+    ".qnt-btn<button></> Compile 99×34",
+    ".qnt-btn.qnt-run<button>▶ Run 84×34",
+    ".qnt-btn<button>📈 Apply to Chart 135×34",
+    ".qnt-btn<button>⚙ Debug 78×34",
+    "#qnt-stepbar<input> 13×13",
+    "#tv-attr-logo<a> 35×19",
+    "<input> 90×26"
+   ],
+   "smallN": 41,
+   "tiny": [
+    ".qnt-f<label>Symbol XAUUSD · Hy 11.5px",
+    ".qnt-f<label>Order flow Không d 11.5px",
+    ".qnt-f<label>TF 5m15m30m1h2h4h6 11.5px",
+    ".qnt-f<label>From 11.5px",
+    ".qnt-f<label>To 11.5px",
+    ".qnt-f<label>Initial $ 11.5px",
+    ".qnt-f<label>Slip(%) 11.5px",
+    ".qnt-f<label>Fee(%) 11.5px",
+    ".qnt-f<label>Swap/Funding Lịch  11.5px",
+    ".qnt-f<label>Funding(%/8h) 11.5px",
+    ".qnt-f<label>Risk(%) 11.5px",
+    ".qnt-f<label>Strategy ✎ (bản nh 11.5px",
+    "<th>Tham số 10.5px",
+    "<th>Giá trị 10.5px",
+    "<th>Mặc định 10.5px"
+   ],
+   "tinyN": 15,
+   "docScrollW": 768
+  },
+  "hub-bds": {
+   "vw": 768,
+   "vh": 1024,
+   "scrollW": 768,
+   "scrollH": 1024,
+   "bodyScrollW": 768,
+   "chrome": {
+    "header": 52,
+    "top": 0,
+    "mnav": 0,
+    "chips": 0,
+    "status": 0,
+    "hub": 55
+   },
+   "stage": {
+    "top": 180,
+    "h": 763,
+    "w": 768
+   },
+   "topScroll": [
+    768,
+    768
+   ],
+   "over": [],
+   "overN": 0,
+   "small": [],
+   "smallN": 0,
+   "tiny": [
+    "<text>LCu 9px",
+    "<text>LCa 9px",
+    "<text>TQ 9px",
+    "<text>CB 9px",
+    "<text>ĐB 9px",
+    "<text>SL 9px",
+    "<text>PT 9px",
+    "<text>TN 9px",
+    "<text>LS 9px",
+    "<text>HN 9px",
+    "<text>BN 9px",
+    "<text>QNi 9px",
+    "<text>NB 9px",
+    "<text>HY 9px",
+    "<text>HP 9px",
+    "<text>TH 9px",
+    "<text>NA 9px",
+    "<text>HT 9px",
+    "<text>QT 9px",
+    "<text>Huế 9px",
+    "<text>ĐN 9px",
+    "<text>QNg 9px",
+    "<text>GL 9px",
+    "<text>ĐL 9px",
+    "<text>LĐ 9px",
+    "<text>KH 9px",
+    "<text>TNi 9px",
+    "<text>HCM 9px",
+    "<text>ĐNa 9px",
+    "<text>AG 9px"
+   ],
+   "tinyN": 39,
+   "docScrollW": 768
+  },
+  "hub-wiki": {
+   "vw": 768,
+   "vh": 1024,
+   "scrollW": 768,
+   "scrollH": 1024,
+   "bodyScrollW": 768,
+   "chrome": {
+    "header": 52,
+    "top": 0,
+    "mnav": 0,
+    "chips": 0,
+    "status": 0,
+    "hub": 55
+   },
+   "stage": {
+    "top": 180,
+    "h": 763,
+    "w": 768
+   },
+   "topScroll": [
+    768,
+    768
+   ],
+   "over": [
+    "#hw-left.hw-left<aside>BackComTrader Wiki [-343..-13]",
+    ".hw-brand<a>BackComTrader Wiki [-325..-32]",
+    "<img> [-325..-297]",
+    "<span>BackComTrader Wiki [-287..-118]",
+    ".hw-sbtn<button>Tìm kiếmCtrl K [-329..-28]",
+    "<svg> [-318..-300]",
+    "<circle> [-315..-305]",
+    "<path> [-306..-303]",
+    "<span>Tìm kiếm [-292..-231]",
+    ".hw-toggles<div>89 trang [-329..-28]",
+    ".hw-ibtn<button> [-329..-285]",
+    "<svg> [-316..-298]",
+    "<circle> [-310..-304]",
+    "<path> [-314..-300]",
+    ".hw-ibtn<button> [-279..-235]",
+    "<svg> [-266..-248]",
+    "<path> [-263..-251]",
+    ".hw-count<span>89 trang [-78..-28]",
+    ".hw-tree<nav>Nội dungĐiều hướng [-329..-28]",
+    ".hw-h3<h3>Nội dung [-329..-28]",
+    ".hw-fold<details>Điều hướng2Bắt đầu [-329..-28]",
+    "<summary>Điều hướng2 [-329..-28]",
+    "<svg> [-323..-309]",
+    "<path> [-320..-313]",
+    "<span>Điều hướng [-303..-228]"
+   ],
+   "overN": 272,
+   "small": [
+    ".hw-mtitle<a>BackComTrader Wiki 652×23",
+    ".hw-brand<a>BackComTrader Wiki 293×28",
+    "<a>Bắt đầu từ đây 277×37",
+    "<a>Cách dùng wiki 277×37",
+    "<a>CFD (hợp đồng chên 277×37",
+    "<a>Đòn bẩy 277×37",
+    "<a>Forex 277×37",
+    "<a>Giá Bid và Ask 277×37",
+    "<a>Hợp đồng vĩnh cửu  277×37",
+    "<a>Ký quỹ (margin) 277×37",
+    "<a>Lot 277×37",
+    "<a>Margin call và sto 277×37",
+    "<a>Phiên giao dịch 277×37",
+    "<a>Pip 277×37",
+    "<a>Spot và futures 277×37",
+    "<a>Stablecoin 277×37",
+    "<a>Chi phí thật mỗi l 277×37",
+    "<a>Hoa hồng (commissi 277×37",
+    "<a>Hoàn phí (rebate / 277×37",
+    "<a>Phí swap (phí qua  277×37",
+    "<a>Spread 277×37",
+    "<a>Tài khoản ECN / ra 277×37",
+    "<a>Cắt lỗ (stop loss) 277×37",
+    "<a>Chốt lời (take pro 277×37",
+    "<a>Gap giá 277×37",
+    "<a>Lệnh dừng (stop) 277×37",
+    "<a>Lệnh giới hạn (lim 277×37",
+    "<a>Lệnh thị trường 277×37",
+    "<a>Trailing stop 277×37",
+    "<a>Trượt giá (slippag 277×37",
+    "<a>Drawdown (sụt giảm 277×37",
+    "<a>Kỳ vọng (expectanc 277×37",
+    "<a>R-multiple 277×37",
+    "<a>Rủi ro cháy tài kh 277×37",
+    "<a>Tiêu chí Kelly 277×37",
+    "<a>Tính khối lượng lệ 277×37",
+    "<a>Tỷ lệ rủi ro/lợi n 277×37",
+    "<a>Cấu trúc thị trườn 277×37",
+    "<a>Đường xu hướng (tr 277×37",
+    "<a>Fibonacci thoái lu 277×37"
+   ],
+   "smallN": 86,
+   "tiny": [
+    ".hw-h3<h3>Nội dung 11px",
+    ".hw-eyebrow<p>Kiến thức 11px",
+    ".hw-sec<h2>Điều hướng 11px",
+    ".hw-sec<h2>Khái niệm theo chủ 11px",
+    "<em>87 11px"
+   ],
+   "tinyN": 5,
+   "docScrollW": 768
+  },
+  "hub-more": {
+   "vw": 768,
+   "vh": 1024,
+   "scrollW": 768,
+   "scrollH": 1024,
+   "bodyScrollW": 768,
+   "chrome": {
+    "header": 52,
+    "top": 44,
+    "mnav": 40,
+    "chips": 44,
+    "status": 26,
+    "hub": 55
+   },
+   "stage": {
+    "top": 180,
+    "h": 763,
+    "w": 768
+   },
+   "topScroll": [
+    768,
+    768
+   ],
+   "over": [],
+   "overN": 0,
+   "small": [],
+   "smallN": 0,
+   "tiny": [
+    ".hub-pop-h<div>Công cụ khác 10.5px"
+   ],
+   "tinyN": 1
+  },
+  "ov-settings": {
+   "vw": 768,
+   "vh": 1024,
+   "scrollW": 768,
+   "scrollH": 1024,
+   "bodyScrollW": 768,
+   "chrome": {
+    "header": 52,
+    "top": 44,
+    "mnav": 40,
+    "chips": 44,
+    "status": 26,
+    "hub": 55
+   },
+   "stage": {
+    "top": 180,
+    "h": 763,
+    "w": 768
+   },
+   "topScroll": [
+    768,
+    768
+   ],
+   "over": [],
+   "overN": 0,
+   "small": [
+    "#hub-theme-sw.hub-sw<button> 46×27"
+   ],
+   "smallN": 1,
+   "tiny": [
+    ".hub-sec<h3>Giao diện 11px",
+    ".hub-sec<h3>Khác 11px"
+   ],
+   "tinyN": 2
+  },
+  "ov-notify": {
+   "missing": ".hub-ov:not([hidden])"
+  }
+ },
+ "i14": {
+  "name": "iPhone 14",
+  "viewport": {
+   "width": 390,
+   "height": 844
+  },
+  "errors": [],
+  "chart": {
+   "vw": 390,
+   "vh": 844,
+   "scrollW": 390,
+   "scrollH": 844,
+   "bodyScrollW": 390,
+   "chrome": {
+    "header": 52,
+    "top": 44,
+    "mnav": 40,
+    "chips": 44,
+    "status": 26,
+    "hub": 55
+   },
+   "stage": {
+    "top": 180,
+    "h": 583,
+    "w": 390
+   },
+   "topScroll": [
+    608,
+    390
+   ],
+   "over": [],
+   "overN": 0,
+   "small": [
+    ".bc-logo-link<a> 122×20",
+    ".bc-lang-sum<summary>Tiếng Việt 53×32",
+    ".bc-lang-opt<a>English 150×32",
+    ".bc-lang-opt.is-current<a>Tiếng Việt 150×32",
+    ".bc-acct-btn<button>QMQA Mobile 36×36",
+    ".bc-burger-btn<summary> 36×36",
+    ".bc-sub-link.bc-dr-item<a>Trang Chủ 24×69",
+    ".bc-sub-link.bc-dr-item<summary>Backcom 24×47",
+    ".bc-sub-link.bc-dr-link<a>ForexTổng hợp sàn  24×137",
+    ".bc-sub-link.bc-dr-link<a>VIP ProgramƯu đãi  24×174",
+    ".bc-sub-link.bc-dr-link<a>Chương Trình Khuyế 24×247",
+    ".bc-sub-link.bc-dr-item<summary>Sản Phẩm 24×69",
+    ".bc-dr-chip<a>Exness 66×30",
+    ".bc-dr-chip<a>XM 42×30",
+    ".bc-dr-chip<a>Vantage 76×30",
+    ".bc-dr-chip<a>App 49×30",
+    ".bc-sub-link.bc-dr-link<a>Copy TradingSoonSa 24×174",
+    ".bc-sub-link.bc-dr-item<summary>Công Cụ 24×69",
+    ".bc-sub-link.bc-dr-link<a>Công Cụ Giao Dịch 24×96",
+    ".bc-sub-link.bc-dr-link<a>Kiểm Tra Tài Khoản 24×214",
+    ".bc-sub-link.bc-dr-link<a>Giờ Giao Dịch Fore 24×96",
+    ".bc-sub-link.bc-dr-link<a>Tính Khối Lượng Và 24×116",
+    ".bc-sub-link.bc-dr-item<a>Blog 24×47",
+    ".bc-sub-link.bc-dr-item<summary>Liên Hệ 24×69",
+    ".bc-sub-link.bc-dr-link<a>Liên HệKênh hỗ trợ 24×124",
+    ".bc-sub-link.bc-dr-link<a>Trở Thành Đối TácH 24×164",
+    ".bc-acct-link<a>BackComTrader App 26×44",
+    ".bc-acct-link<a>Biểu đồ 26×44",
+    ".bc-acct-link<a>Trang chủ 26×44",
+    ".bc-acct-link.bc-acct-out<button>Đăng xuất 26×44",
+    ".bc-icon-btn.bc-press<button> 36×36",
+    "#ch-sym.ch-sym<button>XAUUSD 111×34",
+    ".ch-pill<button>5m 32×28",
+    ".ch-pill<button>15m 40×28",
+    ".ch-pill.is-on<button>1h 30×28",
+    ".ch-pill<button>4h 30×28",
+    ".ch-pill<button>1D 30×28",
+    ".ch-pill<button>1W 33×28",
+    ".ch-btn.ch-tf-more<button> 35×32",
+    ".ch-btn<button>Bố cục 55×32"
+   ],
+   "smallN": 77,
+   "tiny": [
+    ".bc-acct-ini<span>QM 11px",
+    ".bc-badge-new<em>Soon 10px",
+    ".ch-wlc.dn<span>-0.77% 11px",
+    ".ch-wlc.dn<span>-0.95% 11px",
+    ".ch-wlc.dn<span>-0.46% 11px",
+    ".ch-wlc.dn<span>-0.28% 11px",
+    ".ch-wlc.up<span>+0.99% 11px",
+    ".ch-wlc.up<span>+0.20% 11px",
+    ".ch-wlc.up<span>+0.05% 11px",
+    ".ch-wlc.up<span>+4.66% 11px",
+    ".ch-wlc.up<span>+0.62% 11px",
+    ".ch-wlc.up<span>+1.18% 11px",
+    ".ch-wlc.up<span>+0.23% 11px",
+    ".ch-wlc.dn<span>-1.37% 11px",
+    ".ch-lsrc<span>Hyperliquid 11px",
+    ".ch-lv<span>123.26 11.5px",
+    ".ch-lv<span>956.91 11.5px",
+    ".ch-countdown<div>6:24 11px",
+    "#ch-mtf-fab.ch-mtf-fab.is-live<button>MTF 11px",
+    "#ch-src.ch-src<span>Nguồn dữ liệu: Hyp 10.5px",
+    "<b>Hyperliquid · xyz: 10.5px",
+    "#ch-clock.ch-clock<button>18:53:36 UTC+7 11px",
+    "<small>UTC+7 10px",
+    ".hub-tl<span>Chart 10px",
+    ".hub-tl<span>Signal 10px",
+    ".hub-ln<span>Structure 10px",
+    ".hub-tl<span>Phân tích 10px",
+    ".hub-tl<span>News 10px",
+    ".hub-tl<span>Training 10px",
+    ".hub-tl<span>Khác 10px"
+   ],
+   "tinyN": 31
+  },
+  "dpr": {
+   "css": 322,
+   "px": 322,
+   "dpr": 3
+  },
+  "touchAction": {
+   "stage": "none",
+   "canvas": "auto",
+   "userSelect": "auto",
+   "viewport": "width=device-width, initial-scale=1"
+  },
+  "search": {
+   "box": [
+    0,
+    101,
+    390,
+    743
+   ],
+   "close": "32×28",
+   "scrollW": 390,
+   "probe": {
+    "vw": 390,
+    "vh": 844,
+    "scrollW": 390,
+    "scrollH": 844,
+    "bodyScrollW": 390,
+    "chrome": {
+     "header": 52,
+     "top": 44,
+     "mnav": 40,
+     "chips": 44,
+     "status": 26,
+     "hub": 55
+    },
+    "stage": {
+     "top": 180,
+     "h": 583,
+     "w": 390
+    },
+    "topScroll": [
+     608,
+     390
+    ],
+    "over": [],
+    "overN": 0,
+    "small": [
+     ".ch-icon.ch-icon-sm<button> 32×28",
+     ".ch-chip.is-on<button>Tất cả 65×28",
+     ".ch-chip<button>Crypto 68×28",
+     ".ch-chip<button>Forex 58×28",
+     ".ch-chip<button>Cổ phiếu 79×28",
+     ".ch-chip<button>Hàng hóa 83×28",
+     ".ch-chip<button>Chỉ số 62×28",
+     ".ch-chip<button>Vĩ mô 59×28",
+     ".ch-chip.is-on<button>Mọi nguồn 87×28",
+     ".ch-chip<button>HL 41×28",
+     ".ch-chip<button>Binance 74×28",
+     ".ch-chip<button>FX 41×28",
+     ".ch-chip<button>VN 42×28",
+     ".ch-chip<button>US 41×28",
+     ".ch-chip<button>CME 52×28",
+     "#ch-ratio.ch-chip.ch-chip-ratio<button>÷ Tỷ lệ 65×28",
+     ".ch-star.is-on<button> 26×26",
+     ".ch-star<button> 26×26"
+    ],
+    "smallN": 29,
+    "tiny": [
+     ".ch-src-tag<span>HL 10px",
+     ".ch-sname<span>Vàng / Đô la Mỹ ·  11.5px",
+     ".ch-sname<span>Bạc / Đô la Mỹ · S 11.5px",
+     ".ch-sname<span>Dầu thô WTI · WTI  11.5px",
+     ".ch-sname<span>Dầu Brent · Brent  11.5px",
+     ".ch-sname<span>Đồng · Copper 11.5px",
+     ".ch-sname<span>Khí tự nhiên · Nat 11.5px",
+     ".ch-sname<span>Euro / Đô la Mỹ ·  11.5px",
+     ".ch-sname<span>Bảng Anh / Đô la M 11.5px",
+     ".ch-sname<span>Đô la Mỹ / Yên Nhậ 11.5px",
+     ".ch-src-tag<span>FX 10px",
+     ".ch-sname<span>Đô la Úc / Đô la M 11.5px",
+     ".ch-sname<span>Đô la Mỹ / Đô la C 11.5px"
+    ],
+    "tinyN": 23
+   }
+  },
+  "indicators": {
+   "box": [
+    0,
+    465,
+    390,
+    379
+   ],
+   "close": "32×28",
+   "scrollW": 390,
+   "probe": {
+    "vw": 390,
+    "vh": 844,
+    "scrollW": 390,
+    "scrollH": 844,
+    "bodyScrollW": 390,
+    "chrome": {
+     "header": 52,
+     "top": 44,
+     "mnav": 40,
+     "chips": 44,
+     "status": 26,
+     "hub": 55
+    },
+    "stage": {
+     "top": 180,
+     "h": 583,
+     "w": 390
+    },
+    "topScroll": [
+     608,
+     390
+    ],
+    "over": [],
+    "overN": 0,
+    "small": [
+     ".ch-icon.ch-icon-sm<button> 32×28",
+     ".ch-tab.is-on<button>Chỉ báo 61×36",
+     ".ch-tab<button>Cấu trúc 66×36",
+     ".ch-tab<button>Trạng thái 73×36",
+     ".ch-tab<button>Chiến lược 74×36",
+     ".ch-tab<button>Đang bật 69×36",
+     ".ch-cc-entry<button></>Chỉ báo tự viết 368×38",
+     ".ch-icat-t<button>Xu hướng & MA (13) 368×34",
+     ".ch-icat-t<button>Dao động (15) 368×34",
+     ".ch-icat-t<button>Kênh & dải (5) 368×34",
+     ".ch-icat-t<button>Biến động (6) 368×34",
+     ".ch-icat-t<button>Khối lượng (8) 368×34"
+    ],
+    "smallN": 12,
+    "tiny": [
+     "<small>(13) 9.6px",
+     "<small>(15) 9.6px",
+     "<small>(5) 9.6px",
+     "<small>(6) 9.6px",
+     "<small>(8) 9.6px"
+    ],
+    "tinyN": 5
+   }
+  },
+  "settings": {
+   "box": [
+    0,
+    309,
+    390,
+    535
+   ],
+   "close": "32×28",
+   "scrollW": 390,
+   "probe": {
+    "vw": 390,
+    "vh": 844,
+    "scrollW": 390,
+    "scrollH": 844,
+    "bodyScrollW": 390,
+    "chrome": {
+     "header": 52,
+     "top": 44,
+     "mnav": 40,
+     "chips": 44,
+     "status": 26,
+     "hub": 55
+    },
+    "stage": {
+     "top": 180,
+     "h": 583,
+     "w": 390
+    },
+    "topScroll": [
+     608,
+     390
+    ],
+    "over": [],
+    "overN": 0,
+    "small": [
+     ".ch-icon.ch-icon-sm<button> 32×28",
+     ".ch-tab.is-on<button>🎨 Giao diện 87×36",
+     ".ch-tab<button>🕯️ Nến & màu 93×36",
+     ".ch-tab<button>📐 Thang & lưới 101×36",
+     ".ch-tab<button>⚙️ Khác 66×36",
+     ".ch-preset<button>Tối · Đơn sắc 172×38",
+     ".ch-preset<button>Sáng · Xanh/Đỏ 172×38",
+     ".ch-preset<button>Sáng · Đơn sắc 172×38",
+     ".ch-btn<button>Lưu giao diện hiện 187×32",
+     ".ch-btn<button>Đặt làm mặc định 131×32",
+     "<input> 44×30",
+     "#cs-bgsite<input> 16×16",
+     ".ch-btn<button>Đặt lại khung nhìn 132×32",
+     ".ch-btn<button>Áp cho mọi biểu đồ 141×32",
+     ".ch-btn<button>Hủy 43×32",
+     ".ch-btn.ch-btn-accent<button>Áp dụng 72×32"
+    ],
+    "smallN": 18,
+    "tiny": [],
+    "tinyN": 0
+   }
+  },
+  "alerts": {
+   "box": [
+    0,
+    174,
+    390,
+    670
+   ],
+   "close": "32×28",
+   "scrollW": 390,
+   "probe": {
+    "vw": 390,
+    "vh": 844,
+    "scrollW": 390,
+    "scrollH": 844,
+    "bodyScrollW": 390,
+    "chrome": {
+     "header": 52,
+     "top": 44,
+     "mnav": 40,
+     "chips": 44,
+     "status": 26,
+     "hub": 55
+    },
+    "stage": {
+     "top": 180,
+     "h": 583,
+     "w": 390
+    },
+    "topScroll": [
+     608,
+     390
+    ],
+    "over": [],
+    "overN": 0,
+    "small": [
+     ".ch-icon.ch-icon-sm<button> 32×28",
+     "#ch-al-sym<input> 130×36",
+     "#ch-al-cond<select>cắt quavượt lêngiả 130×36",
+     "#ch-al-price<input> 130×36",
+     "#ch-al-note<input> 130×36",
+     "#ch-al-rep<input> 16×16",
+     ".ch-btn.ch-btn-accent<button>Tạo cảnh báo 106×32",
+     ".ch-btn.ch-btn-ghost<button>Thử âm thanh & thô 352×32"
+    ],
+    "smallN": 8,
+    "tiny": [
+     "<span>Trình duyệt đang c 11px",
+     ".ch-mh<div>Cảnh báo đã tạo (0 10.5px"
+    ],
+    "tinyN": 2
+   }
+  },
+  "layout": {
+   "box": [
+    8,
+    94,
+    374,
+    506
+   ],
+   "close": null,
+   "scrollW": 390,
+   "probe": {
+    "vw": 390,
+    "vh": 844,
+    "scrollW": 390,
+    "scrollH": 844,
+    "bodyScrollW": 390,
+    "chrome": {
+     "header": 52,
+     "top": 44,
+     "mnav": 40,
+     "chips": 44,
+     "status": 26,
+     "hub": 55
+    },
+    "stage": {
+     "top": 180,
+     "h": 583,
+     "w": 390
+    },
+    "topScroll": [
+     608,
+     390
+    ],
+    "over": [],
+    "overN": 0,
+    "small": [
+     ".ch-tpl.is-on<button> 36×28",
+     ".ch-tpl<button> 36×28",
+     "<input> 15×15",
+     ".ch-chip.is-on<button>1 29×28"
+    ],
+    "smallN": 50,
+    "tiny": [
+     ".ch-tpl-n<span>1 11px",
+     ".ch-tpl-n<span>2 11px",
+     ".ch-tpl-n<span>3 11px",
+     ".ch-tpl-n<span>4 11px",
+     ".ch-tpl-n<span>5 11px",
+     ".ch-tpl-n<span>6 11px",
+     ".ch-tpl-n<span>7 11px",
+     ".ch-tpl-n<span>8 11px",
+     ".ch-tpl-n<span>9 11px",
+     ".ch-tpl-n<span>10 11px",
+     ".ch-tpl-n<span>12 11px",
+     ".ch-tpl-n<span>14 11px",
+     ".ch-tpl-n<span>16 11px",
+     ".ch-mh<div>Đồng bộ trong bố c 10.5px",
+     ".ch-mh<div>Số biểu đồ trên mo 10.5px"
+    ],
+    "tinyN": 15
+   }
+  },
+  "watchlist": {
+   "box": [
+    0,
+    186,
+    390,
+    658
+   ],
+   "close": "32×28",
+   "scrollW": 390,
+   "probe": {
+    "vw": 390,
+    "vh": 844,
+    "scrollW": 390,
+    "scrollH": 844,
+    "bodyScrollW": 390,
+    "chrome": {
+     "header": 52,
+     "top": 44,
+     "mnav": 40,
+     "chips": 44,
+     "status": 26,
+     "hub": 55
+    },
+    "stage": {
+     "top": 180,
+     "h": 583,
+     "w": 390
+    },
+    "topScroll": [
+     608,
+     390
+    ],
+    "over": [],
+    "overN": 0,
+    "small": [
+     "#ch-wl-pick.ch-wl-pick<select>Danh sách 1 258×30",
+     "#ch-wl-add.ch-icon.ch-icon-sm<button> 32×28",
+     "#ch-wl-manage.ch-icon.ch-icon-sm<button> 32×28",
+     "#ch-wl-close.ch-icon.ch-icon-sm<button> 32×28",
+     ".ch-wlx<button> 20×20"
+    ],
+    "smallN": 16,
+    "tiny": [
+     "<span>Mã giao dịch 10.5px",
+     "<span>Last 10.5px",
+     "<span>% 10.5px",
+     "<small>Vàng / Đô la Mỹ 11px",
+     ".ch-wlc.dn<span>-0.77% 11.5px",
+     "<small>Bạc / Đô la Mỹ 11px",
+     ".ch-wlc.dn<span>-0.95% 11.5px",
+     "<small>Euro / Đô la Mỹ 11px",
+     ".ch-wlc.dn<span>-0.46% 11.5px",
+     "<small>Bảng Anh / Đô la M 11px",
+     ".ch-wlc.dn<span>-0.28% 11.5px",
+     "<small>Đô la Mỹ / Yên Nhậ 11px",
+     ".ch-wlc.up<span>+0.99% 11.5px",
+     "<small>Chỉ số S&P 500 11px",
+     ".ch-wlc.up<span>+0.20% 11.5px",
+     "<small>Chỉ số Nasdaq-100 11px",
+     ".ch-wlc.up<span>+0.05% 11.5px",
+     "<small>Dầu thô WTI 11px",
+     ".ch-wlc.up<span>+4.66% 11.5px",
+     "<small>Bitcoin / Tether 11px",
+     ".ch-wlc.up<span>+0.60% 11.5px",
+     "<small>Ethereum / Tether 11px",
+     ".ch-wlc.up<span>+1.16% 11.5px",
+     "<small>Solana / Tether 11px",
+     ".ch-wlc.up<span>+0.19% 11.5px",
+     ".ch-wlc.dn<span>-0.02% 11.5px"
+    ],
+    "tinyN": 26
+   }
+  },
+  "draw": {
+   "box": [
+    0,
+    52,
+    390,
+    737
+   ],
+   "close": "32×28",
+   "scrollW": 390,
+   "probe": {
+    "vw": 390,
+    "vh": 844,
+    "scrollW": 390,
+    "scrollH": 844,
+    "bodyScrollW": 390,
+    "chrome": {
+     "header": 52,
+     "top": 44,
+     "mnav": 40,
+     "chips": 44,
+     "status": 26,
+     "hub": 55
+    },
+    "stage": {
+     "top": 180,
+     "h": 583,
+     "w": 390
+    },
+    "topScroll": [
+     608,
+     390
+    ],
+    "over": [],
+    "overN": 0,
+    "small": [
+     "#ch-sym.ch-sym<button>XAUUSD 111×34",
+     ".ch-pill<button>5m 32×28",
+     ".ch-pill<button>15m 40×28",
+     ".ch-pill.is-on<button>1h 30×28",
+     ".ch-pill<button>4h 30×28",
+     ".ch-pill<button>1D 30×28",
+     ".ch-pill<button>1W 33×28",
+     ".ch-btn.ch-tf-more<button> 35×32",
+     ".ch-btn<button>Bố cục 55×32",
+     "#ch-ind-btn.ch-btn<button>Chỉ báo 33×32",
+     ".ch-btn<button>Nến 52×32",
+     "#ch-alert-btn.ch-btn<button>Cảnh báo giá 33×32",
+     "#ch-theme.ch-icon<button> 32×34",
+     "#ch-settings-btn.ch-icon<button> 32×34",
+     ".ch-wchip.is-on<button>XAUUSD-0.77% 121×30",
+     ".ch-wchip<button>XAGUSD-0.95% 121×30",
+     ".ch-wchip<button>EURUSD-0.46% 118×30",
+     ".ch-wchip<button>GBPUSD-0.28% 120×30",
+     ".ch-wchip<button>USDJPY+0.99% 116×30",
+     ".ch-wchip<button>US500+0.20% 109×30",
+     ".ch-wchip<button>NAS100+0.05% 116×30",
+     ".ch-wchip<button>WTI+4.66% 92×30",
+     ".ch-wchip<button>BTC+0.60% 93×30",
+     ".ch-wchip<button>ETH+1.16% 92×30",
+     ".ch-wchip<button>SOL+0.19% 93×30",
+     ".ch-wchip<button>BNB-0.02% 94×30",
+     ".ch-wchip<button>XRP-0.39% 94×30",
+     ".ch-wchip.ch-wchip-add<button> 30×30",
+     ".ch-tool.is-on<button> 36×34",
+     ".ch-tool<button> 36×34",
+     ".ch-rg-more<button> 14×14",
+     "#tv-attr-logo<a> 35×19",
+     ".ch-lsym<button>XAUUSD 63×22",
+     ".p2-gear<button> 22×22",
+     ".leg-eye<button> 22×22",
+     ".leg-gear<button> 22×22",
+     ".leg-close<button> 22×22",
+     ".ch-tool.is-on<button> 32×30",
+     ".ch-tool<button> 32×30",
+     "#ch-mtf-fab.ch-mtf-fab.is-live<button>MTF 52×26"
+    ],
+    "smallN": 75,
+    "tiny": [
+     ".ch-wlc.dn<span>-0.77% 11px",
+     ".ch-wlc.dn<span>-0.95% 11px",
+     ".ch-wlc.dn<span>-0.46% 11px",
+     ".ch-wlc.dn<span>-0.28% 11px",
+     ".ch-wlc.up<span>+0.99% 11px",
+     ".ch-wlc.up<span>+0.20% 11px",
+     ".ch-wlc.up<span>+0.05% 11px",
+     ".ch-wlc.up<span>+4.66% 11px",
+     ".ch-wlc.up<span>+0.60% 11px",
+     ".ch-wlc.up<span>+1.16% 11px",
+     ".ch-wlc.up<span>+0.19% 11px",
+     ".ch-wlc.dn<span>-0.02% 11px",
+     ".ch-wlc.dn<span>-0.39% 11px",
+     ".ch-lsrc<span>Hyperliquid 11px",
+     ".ch-lv<span>123.26 11.5px",
+     ".ch-lv<span>956.91 11.5px",
+     ".ch-countdown<div>6:19 11px",
+     "#ch-mtf-fab.ch-mtf-fab.is-live<button>MTF 11px",
+     "#ch-src.ch-src<span>Nguồn dữ liệu: Hyp 10.5px",
+     "<b>Hyperliquid · xyz: 10.5px",
+     "#ch-clock.ch-clock<button>18:53:41 UTC+7 11px",
+     "<small>UTC+7 10px"
+    ],
+    "tinyN": 22
+   }
+  },
+  "hub-signal": {
+   "vw": 390,
+   "vh": 844,
+   "scrollW": 390,
+   "scrollH": 844,
+   "bodyScrollW": 390,
+   "chrome": {
+    "header": 52,
+    "top": 0,
+    "mnav": 0,
+    "chips": 0,
+    "status": 0,
+    "hub": 55
+   },
+   "stage": {
+    "top": 180,
+    "h": 583,
+    "w": 390
+   },
+   "topScroll": [
+    608,
+    390
+   ],
+   "over": [],
+   "overN": 0,
+   "small": [
+    ".sig-note<button>Lưu ý 30×30",
+    ".sig-out<button>Phân tích cơ bản 30×30",
+    ".sig-pri<button>Mở biểu đồ 30×30",
+    "#tv-attr-logo<a> 35×19",
+    ".sig-tab.is-on<button>▮ Lệnh đang mở (1) 149×35",
+    ".sig-tab<button>▤ Lịch sử tín hiệu 164×35"
+   ],
+   "smallN": 6,
+   "tiny": [
+    ".sig-chip<div>Bitcoin 1H · Trạng 11px",
+    ".is-sideways<b>ĐI NGANG 11px",
+    ".sig-cd<div>06:14 10px",
+    "<h3>Trạng thái đa khun 10.5px",
+    ".sig-chipx.is-sideways<span>1H ~ 11px",
+    ".sig-chipx.is-sideways<span>4H ~ 11px",
+    ".sig-chipx.is-downtrend<span>1D ↓ 11px",
+    "<th>Chiều 10.5px",
+    ".r<th>Vào lệnh 10.5px",
+    ".r<th>Giá 10.5px",
+    ".r<th>Dừng lỗ 10.5px",
+    ".r<th>Lãi/lỗ % 10.5px",
+    ".r<th>Lãi/lỗ R 10.5px",
+    "<th>Mở lúc 10.5px",
+    "<th>Nắm giữ 10.5px"
+   ],
+   "tinyN": 15,
+   "docScrollW": 390
+  },
+  "hub-structure": {
+   "vw": 390,
+   "vh": 844,
+   "scrollW": 390,
+   "scrollH": 844,
+   "bodyScrollW": 390,
+   "chrome": {
+    "header": 52,
+    "top": 0,
+    "mnav": 0,
+    "chips": 0,
+    "status": 0,
+    "hub": 55
+   },
+   "stage": {
+    "top": 180,
+    "h": 583,
+    "w": 390
+   },
+   "topScroll": [
+    608,
+    390
+   ],
+   "over": [],
+   "overN": 0,
+   "small": [
+    ".ms-ddb<button>BTC ▾ 58×36",
+    ".ms-ddb<button>15m ▾ 58×36",
+    ".ms-sq<button> 32×36",
+    ".ms-lay<button>Footprint 71×36",
+    ".ms-lay<button>CVD 43×36",
+    ".ms-lay.is-on<button>Big Tape 67×36",
+    ".ms-lay<button>OB Spot 65×36",
+    ".ms-lay<button>OB Perp 64×36",
+    ".ms-lay.ms-liqbtn<button>Liq ▾ 47×36",
+    "<input> 120×24",
+    "<input> 13×13",
+    ".ms-focus<button> 30×32"
+   ],
+   "smallN": 14,
+   "tiny": [
+    "<span>Tape ≥$5.0M 11.5px",
+    "<label>GEX lv 11px",
+    "<label>Vol 11px",
+    "<label>GEX History 11px",
+    "<i>Spot 9.5px",
+    "<i>Net GEX 9.5px",
+    "<i>0DTE 9.5px",
+    "<i>Call GEX 9.5px",
+    "<i>Put GEX 9.5px",
+    "<i>P/C 9.5px",
+    "<i>Flip 9.5px",
+    "<i>Max Pain 9.5px",
+    "<i>Pin 9.5px",
+    "<i>ATM IV 9.5px",
+    "<i>1σ 9.5px",
+    "<i>Vanna 9.5px",
+    "<i>Charm 9.5px",
+    ".ms-cd<div>6:11 9px",
+    "<span>96,000 10px",
+    "<span>95,000 10px",
+    "<span>94,000 10px",
+    "<span>93,000 10px",
+    "<span>92,000 10px",
+    "<span>91,000 10px",
+    "<span>90,000 10px",
+    "<span>89,000 10px",
+    "<span>88,000 10px",
+    "<span>87,000 10px",
+    "<span>86,000 10px",
+    "<span>85,000 10px"
+   ],
+   "tinyN": 46,
+   "docScrollW": 390
+  },
+  "hub-analysis": {
+   "vw": 390,
+   "vh": 844,
+   "scrollW": 390,
+   "scrollH": 844,
+   "bodyScrollW": 390,
+   "chrome": {
+    "header": 52,
+    "top": 0,
+    "mnav": 0,
+    "chips": 0,
+    "status": 0,
+    "hub": 55
+   },
+   "stage": {
+    "top": 180,
+    "h": 583,
+    "w": 390
+   },
+   "topScroll": [
+    608,
+    390
+   ],
+   "over": [],
+   "overN": 0,
+   "small": [
+    "<input> 366×36",
+    ".an-btn.an-btn-block<button>Xóa bộ lọc 340×34",
+    "<input> 340×34",
+    "<input> 167×34"
+   ],
+   "smallN": 7,
+   "tiny": [
+    ".an-car<i>▾ 10px",
+    "<h4>Tìm dự án 11px",
+    "<h4>Loại 11px",
+    "<h4>Moat 11px",
+    ".an-hint<p>Chưa phân tích (kh 11px",
+    "<h4>P/E 11px",
+    "<h4>Lợi suất thực (%/n 11px",
+    "<th>Symbol 11px",
+    "<th>Tên 11px",
+    "<th>Loại 11px",
+    ".r<th>Giá ($) 11px",
+    ".r<th>Vốn hóa (M$) 11px",
+    ".r<th>Doanh thu 1 năm (M 11px",
+    ".r<th>TVL (M$) 11px",
+    ".r<th>P/E 11px",
+    ".r<th>Lợi suất thực (%) 11px",
+    "<th>Moat 11px",
+    "<p>Lưu ý: Dữ liệu tổn 11.5px",
+    "<b>Lưu ý: 11.5px"
+   ],
+   "tinyN": 20,
+   "docScrollW": 390
+  },
+  "hub-news": {
+   "vw": 390,
+   "vh": 844,
+   "scrollW": 390,
+   "scrollH": 844,
+   "bodyScrollW": 390,
+   "chrome": {
+    "header": 52,
+    "top": 0,
+    "mnav": 0,
+    "chips": 0,
+    "status": 0,
+    "hub": 55
+   },
+   "stage": {
+    "top": 180,
+    "h": 583,
+    "w": 390
+   },
+   "topScroll": [
+    608,
+    390
+   ],
+   "over": [],
+   "overN": 0,
+   "small": [
+    "<input> 341×39",
+    "<a>Thị trường → 89×18",
+    "<a>MarketWatch 76×17",
+    ".nw-more<a>Xem thêm → 75×18"
+   ],
+   "smallN": 8,
+   "tiny": [
+    ".nw-tier.nw-t-news<span>Tin tức 10px",
+    ".nw-meta<p>MarketWatch · 38 p 11.5px",
+    "<a>MarketWatch 11.5px",
+    ".nw-meta<p>MarketWatch · 48 p 11.5px",
+    ".nw-meta<p>MarketWatch · 1 gi 11.5px"
+   ],
+   "tinyN": 15,
+   "docScrollW": 390
+  },
+  "hub-training": {
+   "vw": 390,
+   "vh": 844,
+   "scrollW": 390,
+   "scrollH": 844,
+   "bodyScrollW": 390,
+   "chrome": {
+    "header": 52,
+    "top": 0,
+    "mnav": 0,
+    "chips": 0,
+    "status": 0,
+    "hub": 55
+   },
+   "stage": {
+    "top": 180,
+    "h": 583,
+    "w": 390
+   },
+   "topScroll": [
+    608,
+    390
+   ],
+   "over": [],
+   "overN": 0,
+   "small": [
+    ".trn-btn<button>▯ Lệnh 62×32",
+    ".trn-btn.trn-sq<button>? 9×32",
+    "#trn-sym.trn-sel<select>BTCETHSOLBNBXRPDOG 92×32",
+    "#trn-tf.trn-sel<select>1m3m5m15m30m1h4h6h 70×32",
+    "#trn-htf.trn-sel<select>HTF OffHTF 15mHTF  92×32",
+    "#trn-htf2.trn-sel<select>HTF2 OffHTF2 15mHT 92×32",
+    "#trn-mlayout.trn-sel.trn-show-m<select>2 cột3 hàng 79×32",
+    ".trn-btn<button>⛶ Y 39×32",
+    "#trn-bars.trn-sel<select>🕯️ Nến📊 Heikin📈 92×32",
+    ".trn-btn<button>Phiên 51×32",
+    ".trn-btn.trn-play<button>▶ Play 74×32",
+    ".trn-btn<button>Step 46×32",
+    "#trn-speed.trn-sel<select>1×2×3×5×20×100×500 64×32",
+    ".trn-btn.trn-live-btn<button>📡 Demo Live 99×32",
+    ".trn-btn.trn-sq<button>⚙ 12×32",
+    "#trn-date<input> 188×32",
+    ".trn-btn<button>Jump 49×32",
+    ".trn-btn<button>Random 67×32",
+    ".trn-btn<button>Stop 46×32",
+    "#tv-attr-logo<a> 35×19",
+    "<summary>Đặt lệnh 318×39",
+    "<button>Market 103×30",
+    "<button>Limit 103×30",
+    "<button>Stop 103×30",
+    "#trn-size<input> 230×32",
+    "#trn-sl<input> 230×32",
+    "#trn-tp<input> 230×32",
+    "<button>Vốn gốc 63×23",
+    "<button>Vốn hiện tại 81×23",
+    "<button>0.3% 50×28",
+    "<button>0.5% 50×28",
+    "<button>0.7% 50×28",
+    "<button>1% 50×28",
+    "<button>2% 50×28",
+    "<button>3% 50×28",
+    ".trn-buy<button>BUY (B) 156×36",
+    ".trn-sell<button>SELL (S) 156×36",
+    ".trn-flat<button>FLAT (F) 318×36",
+    "#trn-pend-h<summary>Lệnh chờ (0) 318×39",
+    "<summary>Chỉ báo 318×39"
+   ],
+   "smallN": 60,
+   "tiny": [
+    "<summary>Đặt lệnh 11px",
+    "<span>Tự tính khối lượng 11.5px",
+    "<button>Vốn gốc 11px",
+    "<button>Vốn hiện tại 11px",
+    "<button>0.3% 11.5px",
+    "<button>0.5% 11.5px",
+    "<button>0.7% 11.5px",
+    "<button>1% 11.5px",
+    "<button>2% 11.5px",
+    "<button>3% 11.5px",
+    "<p>Không có vị thế —  11.5px",
+    "#trn-pend-h<summary>Lệnh chờ (0) 11px",
+    "<summary>Chỉ báo 11px",
+    ".trn-hint<p>Độ dài (vd 9) 11px",
+    "<summary>Chỉ báo HTF 11px",
+    "<span>KL $ 11px",
+    ".trn-mchip<button>500 11.5px",
+    ".trn-mchip<button>1k 11.5px",
+    ".trn-mchip<button>5k 11.5px"
+   ],
+   "tinyN": 19,
+   "docScrollW": 390
+  },
+  "hub-quant": {
+   "vw": 390,
+   "vh": 844,
+   "scrollW": 390,
+   "scrollH": 844,
+   "bodyScrollW": 390,
+   "chrome": {
+    "header": 52,
+    "top": 0,
+    "mnav": 0,
+    "chips": 0,
+    "status": 0,
+    "hub": 55
+   },
+   "stage": {
+    "top": 180,
+    "h": 583,
+    "w": 390
+   },
+   "topScroll": [
+    608,
+    390
+   ],
+   "over": [],
+   "overN": 0,
+   "small": [
+    ".is-on<button>Backtester 91×26",
+    "<button>📖 Docs 74×26",
+    "<button>↗ Luyện tay (Train 156×26",
+    "#qnt-sym<input> 150×34",
+    "#qnt-of<select>Không dùng footpri 355×34",
+    "#qnt-tf<select>5m15m30m1h2h4h6h8h 67×34",
+    "#qnt-from<input> 172×34",
+    "#qnt-to<input> 172×34",
+    ".qnt-btn<button>⇥ Latest 78×34",
+    "#qnt-range.qnt-sel<select>Range…YTD1 năm2 nă 83×30",
+    "#qnt-cash<input> 84×34",
+    "#qnt-slip<input> 84×34",
+    "#qnt-fee<input> 84×34",
+    "#qnt-fmode<select>Lịch sử (nếu có)Mứ 211×34",
+    "#qnt-fund<input> 84×34",
+    "#qnt-risk<input> 84×34",
+    ".qnt-btn<button>Sweep 66×34",
+    ".qnt-btn<button>Matrix 64×34",
+    ".qnt-btn<button>Stats 57×34",
+    ".qnt-btn<button>Market Lab 94×34",
+    ".qnt-btn<button>History 68×34",
+    ".qnt-btn<button>Import .js 82×34",
+    ".qnt-btn<button>↺ Reset 72×34",
+    "#qnt-strat<select>✎ (bản nháp hiện t 250×34",
+    ".qnt-ib<button>💾 34×34",
+    ".qnt-ib<button>⧉ 34×34",
+    ".qnt-ib<button>🕘 34×34",
+    ".qnt-ib<button>🗑 34×34",
+    ".qnt-ib<button>⟲ 34×34",
+    ".qnt-ib<button>↶ 34×34",
+    ".qnt-ib<button>↷ 34×34",
+    ".qnt-btn<button>≡ Format 80×34",
+    ".qnt-btn<button></> Compile 99×34",
+    ".qnt-btn.qnt-run<button>▶ Run 84×34",
+    ".qnt-btn<button>📈 Apply to Chart 135×34",
+    ".qnt-btn<button>⚙ Debug 78×34",
+    "#qnt-stepbar<input> 13×13",
+    "#tv-attr-logo<a> 35×19",
+    "<input> 90×26"
+   ],
+   "smallN": 41,
+   "tiny": [
+    ".qnt-f<label>Symbol XAUUSD · Hy 11.5px",
+    ".qnt-f<label>Order flow Không d 11.5px",
+    ".qnt-f<label>TF 5m15m30m1h2h4h6 11.5px",
+    ".qnt-f<label>From 11.5px",
+    ".qnt-f<label>To 11.5px",
+    ".qnt-f<label>Initial $ 11.5px",
+    ".qnt-f<label>Slip(%) 11.5px",
+    ".qnt-f<label>Fee(%) 11.5px",
+    ".qnt-f<label>Swap/Funding Lịch  11.5px",
+    ".qnt-f<label>Funding(%/8h) 11.5px",
+    ".qnt-f<label>Risk(%) 11.5px",
+    ".qnt-f<label>Strategy ✎ (bản nh 11.5px",
+    "<th>Tham số 10.5px",
+    "<th>Giá trị 10.5px",
+    "<th>Mặc định 10.5px"
+   ],
+   "tinyN": 15,
+   "docScrollW": 390
+  },
+  "hub-bds": {
+   "vw": 390,
+   "vh": 844,
+   "scrollW": 390,
+   "scrollH": 844,
+   "bodyScrollW": 390,
+   "chrome": {
+    "header": 52,
+    "top": 0,
+    "mnav": 0,
+    "chips": 0,
+    "status": 0,
+    "hub": 55
+   },
+   "stage": {
+    "top": 180,
+    "h": 583,
+    "w": 390
+   },
+   "topScroll": [
+    608,
+    390
+   ],
+   "over": [],
+   "overN": 0,
+   "small": [],
+   "smallN": 0,
+   "tiny": [
+    "<text>LCu 9px",
+    "<text>LCa 9px",
+    "<text>TQ 9px",
+    "<text>CB 9px",
+    "<text>ĐB 9px",
+    "<text>SL 9px",
+    "<text>PT 9px",
+    "<text>TN 9px",
+    "<text>LS 9px",
+    "<text>HN 9px",
+    "<text>BN 9px",
+    "<text>QNi 9px",
+    "<text>NB 9px",
+    "<text>HY 9px",
+    "<text>HP 9px",
+    "<text>TH 9px",
+    "<text>NA 9px",
+    "<text>HT 9px",
+    "<text>QT 9px",
+    "<text>Huế 9px",
+    "<text>ĐN 9px",
+    "<text>QNg 9px",
+    "<text>GL 9px",
+    "<text>ĐL 9px",
+    "<text>LĐ 9px",
+    "<text>KH 9px",
+    "<text>Q.Đ. Hoàng Sa 9.5px",
+    "<text>(Việt Nam) 9.5px",
+    ".bd-foot<p>Giá rao bán (giá c 11px"
+   ],
+   "tinyN": 29,
+   "docScrollW": 390
+  },
+  "hub-wiki": {
+   "vw": 390,
+   "vh": 844,
+   "scrollW": 390,
+   "scrollH": 844,
+   "bodyScrollW": 390,
+   "chrome": {
+    "header": 52,
+    "top": 0,
+    "mnav": 0,
+    "chips": 0,
+    "status": 0,
+    "hub": 55
+   },
+   "stage": {
+    "top": 180,
+    "h": 583,
+    "w": 390
+   },
+   "topScroll": [
+    608,
+    390
+   ],
+   "over": [
+    "#hw-left.hw-left<aside>BackComTrader Wiki [-343..-13]",
+    ".hw-brand<a>BackComTrader Wiki [-325..-32]",
+    "<img> [-325..-297]",
+    "<span>BackComTrader Wiki [-287..-118]",
+    ".hw-sbtn<button>Tìm kiếmCtrl K [-329..-28]",
+    "<svg> [-318..-300]",
+    "<circle> [-315..-305]",
+    "<path> [-306..-303]",
+    "<span>Tìm kiếm [-292..-231]",
+    ".hw-toggles<div>89 trang [-329..-28]",
+    ".hw-ibtn<button> [-329..-285]",
+    "<svg> [-316..-298]",
+    "<circle> [-310..-304]",
+    "<path> [-314..-300]",
+    ".hw-ibtn<button> [-279..-235]",
+    "<svg> [-266..-248]",
+    "<path> [-263..-251]",
+    ".hw-count<span>89 trang [-78..-28]",
+    ".hw-tree<nav>Nội dungĐiều hướng [-329..-28]",
+    ".hw-h3<h3>Nội dung [-329..-28]",
+    ".hw-fold<details>Điều hướng2Bắt đầu [-329..-28]",
+    "<summary>Điều hướng2 [-329..-28]",
+    "<svg> [-323..-309]",
+    "<path> [-320..-313]",
+    "<span>Điều hướng [-303..-228]"
+   ],
+   "overN": 223,
+   "small": [
+    ".hw-mtitle<a>BackComTrader Wiki 274×23",
+    ".hw-brand<a>BackComTrader Wiki 293×28",
+    "<a>Bắt đầu từ đây 277×37",
+    "<a>Cách dùng wiki 277×37",
+    "<a>CFD (hợp đồng chên 277×37",
+    "<a>Đòn bẩy 277×37",
+    "<a>Forex 277×37",
+    "<a>Giá Bid và Ask 277×37",
+    "<a>Hợp đồng vĩnh cửu  277×37",
+    "<a>Ký quỹ (margin) 277×37",
+    "<a>Lot 277×37",
+    "<a>Margin call và sto 277×37",
+    "<a>Phiên giao dịch 277×37",
+    "<a>Pip 277×37",
+    "<a>Spot và futures 277×37",
+    "<a>Stablecoin 277×37",
+    "<a>Chi phí thật mỗi l 277×37",
+    "<a>Hoa hồng (commissi 277×37",
+    "<a>Hoàn phí (rebate / 277×37",
+    "<a>Phí swap (phí qua  277×37",
+    "<a>Spread 277×37",
+    "<a>Tài khoản ECN / ra 277×37",
+    "<a>Cắt lỗ (stop loss) 277×37",
+    "<a>Chốt lời (take pro 277×37",
+    "<a>Gap giá 277×37",
+    "<a>Lệnh dừng (stop) 277×37",
+    "<a>Lệnh giới hạn (lim 277×37",
+    "<a>Lệnh thị trường 277×37",
+    "<a>Trailing stop 277×37",
+    "<a>Trượt giá (slippag 277×37",
+    "<a>Drawdown (sụt giảm 277×37",
+    "<a>Kỳ vọng (expectanc 277×37",
+    "<a>R-multiple 277×37",
+    "<a>Rủi ro cháy tài kh 277×37",
+    "<a>Tiêu chí Kelly 277×37",
+    "<a>Tính khối lượng lệ 277×37",
+    "<a>Tỷ lệ rủi ro/lợi n 277×37",
+    "<a>Cấu trúc thị trườn 277×37",
+    "<a>Đường xu hướng (tr 277×37",
+    "<a>Fibonacci thoái lu 277×37"
+   ],
+   "smallN": 62,
+   "tiny": [
+    ".hw-h3<h3>Nội dung 11px",
+    ".hw-eyebrow<p>Kiến thức 11px",
+    ".hw-sec<h2>Điều hướng 11px",
+    ".hw-sec<h2>Khái niệm theo chủ 11px",
+    "<em>87 11px"
+   ],
+   "tinyN": 5,
+   "docScrollW": 390
+  },
+  "hub-more": {
+   "vw": 390,
+   "vh": 844,
+   "scrollW": 390,
+   "scrollH": 844,
+   "bodyScrollW": 390,
+   "chrome": {
+    "header": 52,
+    "top": 44,
+    "mnav": 40,
+    "chips": 44,
+    "status": 26,
+    "hub": 55
+   },
+   "stage": {
+    "top": 180,
+    "h": 583,
+    "w": 390
+   },
+   "topScroll": [
+    608,
+    390
+   ],
+   "over": [],
+   "overN": 0,
+   "small": [],
+   "smallN": 0,
+   "tiny": [
+    ".hub-pop-h<div>Công cụ khác 10.5px"
+   ],
+   "tinyN": 1
+  },
+  "ov-settings": {
+   "vw": 390,
+   "vh": 844,
+   "scrollW": 390,
+   "scrollH": 844,
+   "bodyScrollW": 390,
+   "chrome": {
+    "header": 52,
+    "top": 44,
+    "mnav": 40,
+    "chips": 44,
+    "status": 26,
+    "hub": 55
+   },
+   "stage": {
+    "top": 180,
+    "h": 583,
+    "w": 390
+   },
+   "topScroll": [
+    608,
+    390
+   ],
+   "over": [],
+   "overN": 0,
+   "small": [
+    "#hub-theme-sw.hub-sw<button> 46×27"
+   ],
+   "smallN": 1,
+   "tiny": [
+    ".hub-sec<h3>Giao diện 11px",
+    ".hub-sec<h3>Khác 11px"
+   ],
+   "tinyN": 2
+  },
+  "ov-notify": {
+   "missing": ".hub-ov:not([hidden])"
+  }
+ }
+}

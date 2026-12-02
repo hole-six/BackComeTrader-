@@ -55,6 +55,7 @@
     o.container.appendChild(tb);
 
     let list = [], tool = 'cursor', sel = null, hover = null, pending = null, measure = null, brushOn = false;
+    let touchK = 1, guide = null; // touch: bigger hit radius + handles, crosshair guide on the point being dragged
     let drag = null, magnet = false, hidden = false, locked = false, consumed = false, sig = '', ctrl = false;
     let undo = [], redo = [], W = 0, H = 0, dpr = 1, map = null, version = 0, cycleAt = null, lastTap = 0, alertDrag = null, alive = true;
     const bump = () => { version++; };
@@ -348,9 +349,9 @@
       const order = list.slice().reverse();
       for (const d of order) {
         const g = geo(d);
-        if (d === sel) for (const h of handles(d, g)) if (Math.hypot(h.x - x, h.y - y) <= 8) { hits.unshift({ d, handle: h.k }); break; }
-        if (g.prims.some((pr) => !pr.nohit && hitPrim(pr, x, y, 6))) hits.push({ d, handle: 'body' });
-        else if (d !== sel) for (const h of handles(d, g)) if (Math.hypot(h.x - x, h.y - y) <= 7) { hits.push({ d, handle: h.k }); break; }
+        if (d === sel) for (const h of handles(d, g)) if (Math.hypot(h.x - x, h.y - y) <= 8 * touchK) { hits.unshift({ d, handle: h.k }); break; }
+        if (g.prims.some((pr) => !pr.nohit && hitPrim(pr, x, y, 6 * touchK))) hits.push({ d, handle: 'body' });
+        else if (d !== sel) for (const h of handles(d, g)) if (Math.hypot(h.x - x, h.y - y) <= 7 * touchK) { hits.push({ d, handle: h.k }); break; }
       }
       return hits;
     }
@@ -361,7 +362,7 @@
     }
     function hitAlert(x, y) {
       if (!o.alerts || o.alertsHidden()) return null;
-      for (const al of o.alerts()) { const yy = py(al.price); if (Math.abs(yy - y) <= 6 && x >= 0 && x <= W) return al; }
+      for (const al of o.alerts()) { const yy = py(al.price); if (Math.abs(yy - y) <= 6 * touchK && x >= 0 && x <= W) return al; }
       return null;
     }
 
@@ -369,7 +370,7 @@
     function resize() {
       const ts = o.chart.timeScale(); const panes = o.chart.panes();
       const w = Math.max(0, Math.floor(ts.width())), h = Math.max(0, Math.floor(panes[0] ? panes[0].getHeight() : 0));
-      const r = window.devicePixelRatio || 1;
+      const r = Math.min(3, window.devicePixelRatio || 1); // crisp up to 3×; 3.5–4× phones gain nothing visible
       if (w !== W || h !== H || r !== dpr) { W = w; H = h; dpr = r; canvas.width = W * dpr; canvas.height = H * dpr; canvas.style.width = W + 'px'; canvas.style.height = H + 'px'; return true; }
       return false;
     }
@@ -395,6 +396,10 @@
       if (measure) items.push(measure);
       for (const d of items) drawOne(d, th, d === sel || d === pending, d === hover);
       drawAlerts(th);
+      if (guide) { // touch drag: dashed crosshair through the point under (not hidden by) the finger
+        ctx.strokeStyle = th.accent; ctx.lineWidth = 1; ctx.setLineDash([4, 4]); ctx.beginPath(); ctx.moveTo(0, guide.y); ctx.lineTo(W, guide.y); ctx.moveTo(guide.x, 0); ctx.lineTo(guide.x, H); ctx.stroke(); ctx.setLineDash([]);
+        ctx.beginPath(); ctx.arc(guide.x, guide.y, 10, 0, Math.PI * 2); ctx.stroke();
+      }
       ctx.restore();
       placeToolbar();
     }
@@ -441,7 +446,7 @@
       for (const pr of g.prims) drawPrim(pr, th);
       if ((isSel || (isHover && d.type !== 'text')) && d !== measure) {
         const c = col(d.style.color) || th.accent;
-        for (const h of handles(d, g)) { ctx.beginPath(); ctx.arc(h.x, h.y, 4.5, 0, Math.PI * 2); ctx.fillStyle = th.bg; ctx.fill(); ctx.lineWidth = 2; ctx.strokeStyle = c; ctx.stroke(); }
+        for (const h of handles(d, g)) { ctx.beginPath(); ctx.arc(h.x, h.y, touchK > 1 ? 7 : 4.5, 0, Math.PI * 2); ctx.fillStyle = th.bg; ctx.fill(); ctx.lineWidth = 2; ctx.strokeStyle = c; ctx.stroke(); }
         if (d.type === 'text' && isSel) { const r = labelBox(g.prims[0]); ctx.strokeStyle = c; ctx.lineWidth = 1; ctx.setLineDash([3, 3]); ctx.strokeRect(r.x, r.y, r.w, r.h); ctx.setLineDash([]); }
         if (d.locked && isSel) { ctx.font = `600 11px ${th.font}`; ctx.fillStyle = th.warn || c; ctx.fillText('🔒', g.P[0].x + 6, g.P[0].y - 6); }
       }
@@ -547,7 +552,7 @@
     }
 
     function onDown(e) {
-      consumed = false; ctrl = !!(e.ctrlKey || e.metaKey);
+      consumed = false; ctrl = !!(e.ctrlKey || e.metaKey); touchK = e.pointerType === 'touch' ? 2.2 : 1; guide = null;
       if (e.button !== undefined && e.button !== 0) return;
       if (!map) return;
       const p = local(e); if (!inPane(p)) return;
@@ -581,6 +586,7 @@
       if (h.d.locked) { drag = null; return; }
       snapshot();
       drag = { mode: h.handle, d: h.d, sx: p.x, sy: p.y, orig: clone(h.d), moved: false, id: e.pointerId };
+      if (touchK > 1 && h.handle !== 'body') { const hh = handles(h.d, geo(h.d)).find((q) => q.k === h.handle); if (hh) { drag.hx = hh.x; drag.hy = hh.y; } }
     }
     function onMove(e) {
       if (!map) return;
@@ -588,10 +594,11 @@
       const p = local(e);
       if (alertDrag) { alertDrag.y = p.y; alertDrag.moved = true; sig = ''; return; }
       if (drag && drag.mode === 'brush') { const pt = toPoint(p.x, p.y, false); const last = pending.pts[pending.pts.length - 1]; if (Math.hypot(ptX(last) - p.x, py(last.p) - p.y) > 2) { pending.pts.push(pt); bump(); } return; }
-      if (drag && drag.mode === 'create') { if (pending) { pending.pts[pending.pts.length - 1] = toPoint(p.x, p.y); bump(); } return; }
+      if (drag && drag.mode === 'create') { if (touchK > 1) guide = { x: p.x, y: p.y }; if (pending) { pending.pts[pending.pts.length - 1] = toPoint(p.x, p.y); bump(); } return; }
       if (drag) {
         drag.moved = true;
         const d = drag.d, or = drag.orig;
+        if (drag.hx != null && drag.mode !== 'body') { p.x = drag.hx + (p.x - drag.sx); p.y = drag.hy + (p.y - drag.sy); guide = { x: p.x, y: p.y }; }
         if (drag.mode === 'body') {
           const dl = Math.round(xl(p.x) - xl(drag.sx)), dpz = yp(p.y) - yp(drag.sy);
           d.pts = or.pts.map((q) => ({ t: lToT(tToL(q.t) + dl), p: q.p + dpz }));
@@ -617,6 +624,7 @@
       }
     }
     function onUp(e) {
+      if (guide) { guide = null; sig = ''; }
       if (alertDrag) { const a = alertDrag; alertDrag = null; if (a.moved && map) o.onAlertMove(a.id, yp(a.y)); sig = ''; return; }
       if (!drag) return;
       const p = local(e);

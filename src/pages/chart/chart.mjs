@@ -301,9 +301,11 @@ export default async function (ctx) {
       bodyClass: 'page-chart', chrome: 'app', alternates,
       head: '<link rel="preconnect" href="https://api.hyperliquid.xyz" crossorigin><link rel="preconnect" href="https://api.binance.com" crossorigin>',
     });
+    // phones: draw under the notch / home indicator (viewport-fit=cover) — the chart CSS pads with env(safe-area-inset-*)
+    const htmlFit = html.replace('content="width=device-width, initial-scale=1"', 'content="width=device-width, initial-scale=1, viewport-fit=cover"');
     return {
       url,
-      html: applySeo(html, {
+      html: applySeo(htmlFit, {
         lang, url, title: t.title, description: t.description, alternates, pageType: 'WebPage',
         breadcrumbs: [{ name: lang === 'vi' ? 'Công cụ' : 'Tools', url: `/${lang}/tools` }, { name: t.h1, url }],
         schema: [softwareApplication({ url, lang, name: t.h1, description: t.description, features: [

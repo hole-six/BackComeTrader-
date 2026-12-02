@@ -12,7 +12,9 @@
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const esc = (s) => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   const ic = (k) => `<svg class="ic" aria-hidden="true"><use href="#i-${k}"/></svg>`;
-  const isMobile = () => window.innerWidth <= 820;
+  // phones = narrow screens AND landscape phones (short + touch); keep in sync with the CSS phone media queries
+  const MQ_PHONE = window.matchMedia ? window.matchMedia('(max-width: 820px), (max-height: 520px) and (pointer: coarse)') : null;
+  const isMobile = () => (MQ_PHONE ? MQ_PHONE.matches : window.innerWidth <= 820);
   const clone = (x) => JSON.parse(JSON.stringify(x));
   const LS = {
     get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
@@ -295,7 +297,7 @@
     save(); renderGrid(); closeMenus();
   }
   let lastMobile = isMobile();
-  window.addEventListener('resize', () => { const m = isMobile(); if (m !== lastMobile) { lastMobile = m; renderGrid(); } panes.forEach((p) => p && p.layoutPaneLegends()); });
+  window.addEventListener('resize', () => { const m = isMobile(); if (m !== lastMobile) { lastMobile = m; renderGrid(); panes.forEach((p) => p && p.chart.applyOptions({ layout: { fontSize: m ? 12 : 11 } })); } panes.forEach((p) => p && p.layoutPaneLegends()); });
 
   // ---------- symbol / timeframe / type ----------
   const targets = (sync) => (sync ? visibleCells().map((k) => panes[k]).filter(Boolean) : [activePane()].filter(Boolean));
@@ -370,6 +372,13 @@
     const byN = {}; CORE.TEMPLATES.forEach((t) => { const n = CORE.tplCount(t); (byN[n] = byN[n] || []).push(t); });
     const sync = [['syncSym', T.syncSym], ['syncInt', T.syncInt], ['syncCross', T.syncCross], ['syncTime', T.syncTime], ['syncDraw', T.syncDraw]];
     const n = CORE.tplCount(S.tpl);
+    if (isMobile()) { // phones stack 1–4 panes vertically, so the desktop templates are noise here
+      const cur = Math.max(1, Math.min(n, S.mobileN || 1));
+      const stack = (k) => `<svg class="ch-tpl-ic" viewBox="0 0 28 20" aria-hidden="true">${Array.from({ length: k }, (_, j) => `<rect x="1.6" y="${(1.6 + j * (18 / k)).toFixed(1)}" width="24.8" height="${Math.max(1, 18 / k - 1.2).toFixed(1)}" rx="1"/>`).join('')}</svg>`;
+      $('#ch-menu-layout').innerHTML = `<div class="ch-mh">${esc(T.mobilePanes)}</div><div class="ch-mob-n ch-mob-pick">${[1, 2, 3, 4].map((k) => `<button type="button" class="ch-mob-opt${cur === k ? ' is-on' : ''}" data-mobn="${k}" aria-pressed="${cur === k}">${stack(k)}<span>${k}</span></button>`).join('')}</div>
+        <div class="ch-mh">${esc(T.sync)}</div>${sync.map(([k, l]) => `<label class="ch-mi ch-check"><input type="checkbox" data-sync="${k}"${S[k] ? ' checked' : ''}>${esc(l)}</label>`).join('')}`;
+      return;
+    }
     $('#ch-menu-layout').innerHTML = `<div class="ch-tpl-grid">${Object.entries(byN).map(([k, list]) => `<div class="ch-tpl-row"><span class="ch-tpl-n">${k}</span>${list.map((t) => `<button type="button" class="ch-tpl${t === S.tpl ? ' is-on' : ''}" data-tpl="${t}" title="${t}">${tplIcon(t)}</button>`).join('')}</div>`).join('')}</div>
       <div class="ch-mh">${esc(T.sync)}</div>${sync.map(([k, l]) => `<label class="ch-mi ch-check"><input type="checkbox" data-sync="${k}"${S[k] ? ' checked' : ''}>${esc(l)}</label>`).join('')}
       <div class="ch-mh">${esc(T.mobilePanes)}</div><div class="ch-mob-n">${Array.from({ length: Math.min(4, n) }, (_, k) => `<button type="button" class="ch-chip${(S.mobileN || 1) === k + 1 ? ' is-on' : ''}" data-mobn="${k + 1}">${k + 1}</button>`).join('')}</div>`;
@@ -395,7 +404,7 @@
     const tdel = t.closest('[data-tfdel]'); if (tdel) { const x = tdel.dataset.tfdel; S.customTfs = S.customTfs.filter((y) => y !== x); if (S.favTfs.length > 1) S.favTfs = S.favTfs.filter((y) => y !== x); save(); syncTopbar(); $('#ch-menu-tf').hidden = false; return; }
     const ty = t.closest('[data-type]'); if (ty) return setType(ty.dataset.type);
     const tp = t.closest('[data-tpl]'); if (tp) return setTemplate(tp.dataset.tpl);
-    const mn = t.closest('[data-mobn]'); if (mn) { S.mobileN = +mn.dataset.mobn; S.mobileSizes = []; save(); renderLayoutMenu(); if (isMobile()) renderGrid(); return; }
+    const mn = t.closest('[data-mobn]'); if (mn) { const want = +mn.dataset.mobn; if (CORE.tplCount(S.tpl) < want) { const tp2 = CORE.TEMPLATES.find((x) => CORE.tplCount(x) === want); if (tp2) { pushUndo(T.uLayout); S.tpl = tp2; S.maxed = -1; syncTopbar(); } } S.mobileN = want; S.mobileSizes = []; save(); renderLayoutMenu(); if (isMobile()) renderGrid(); return; }
     const dt = t.closest('[data-dtool]'); if (dt) { closeMenus(); return pickTool(dt.dataset.dtool); }
     const dd = t.closest('[data-dd]'); if (dd) return openMenu(dd.dataset.dd, dd);
     const sh = t.closest('[data-shot]'); if (sh) { closeMenus(); const [m, sc] = sh.dataset.shot.split(':'); return m === 'share' ? copyShare(activePane()) : snapshot(m, sc || 'pane'); }
@@ -967,7 +976,11 @@
     }
   }
   // pin modals to the visual viewport when the on-screen keyboard opens
-  if (window.visualViewport) window.visualViewport.addEventListener('resize', () => { const shrink = window.innerHeight - window.visualViewport.height; app.classList.toggle('kb-open', !dlg.hidden && shrink > 150); if (app.classList.contains('kb-open')) dlg.style.height = window.visualViewport.height + 'px'; else dlg.style.height = ''; });
+  if (window.visualViewport) {
+    const vv = window.visualViewport;
+    const pinDlg = () => { const shrink = window.innerHeight - vv.height; const on = !dlg.hidden && shrink > 120; app.classList.toggle('kb-open', on); dlg.style.height = on ? vv.height + 'px' : ''; dlg.style.top = on ? vv.offsetTop + 'px' : ''; if (on) { const a = document.activeElement; if (a && box.contains(a) && a.scrollIntoView) a.scrollIntoView({ block: 'nearest' }); } };
+    vv.addEventListener('resize', pinDlg); vv.addEventListener('scroll', pinDlg);
+  }
 
   // ---------- indicators menu ----------
   const CAT_TAB = { trend: 'ind', osc: 'ind', band: 'ind', vol: 'ind', volume: 'ind', structure: 'struct', regime: 'regime' };
@@ -1513,6 +1526,28 @@ LIMITS: 8 custom indicators per chart, 8 s per run, no fetch / DOM / storage ins
   let toastT = 0;
   function toast(msg, ms) { const t = $('#ch-toast'); t.textContent = msg; t.hidden = false; t.classList.remove('is-in'); void t.offsetWidth; t.classList.add('is-in'); clearTimeout(toastT); toastT = setTimeout(() => { t.hidden = true; }, ms || 2400); }
 
+  // ---------- horizontal strips: fade the side that has more (data-ovf = l | r | lr) ----------
+  const OVF_SEL = '.ch-top, .ch-mnav, .ch-wl-chips, .ch-chips, .ch-tabs';
+  function ovf(el) { const max = el.scrollWidth - el.clientWidth; const v = max > 2 ? (el.scrollLeft > 2 ? 'l' : '') + (el.scrollLeft < max - 2 ? 'r' : '') : ''; if (v) { if (el.dataset.ovf !== v) el.dataset.ovf = v; } else if (el.dataset.ovf) delete el.dataset.ovf; }
+  const ovfAll = () => $$(OVF_SEL).forEach(ovf);
+  document.addEventListener('scroll', (e) => { const t = e.target; if (t && t.matches && t.matches(OVF_SEL)) ovf(t); }, { capture: true, passive: true });
+  if (window.ResizeObserver) { const ro = new ResizeObserver(ovfAll); $$('.ch-top, .ch-mnav, .ch-wl-chips').forEach((el) => ro.observe(el)); }
+  new MutationObserver(() => requestAnimationFrame(ovfAll)).observe(box, { childList: true });
+  new MutationObserver(() => requestAnimationFrame(ovfAll)).observe($('#ch-wl-chips'), { childList: true });
+
+  // ---------- touch: double-tap on the chart resets the view (pan / zoom / price scale) ----------
+  let tap0 = null, tapDown = null;
+  gridEl.addEventListener('pointerdown', (e) => { tapDown = e.pointerType === 'touch' && e.isPrimary ? { x: e.clientX, y: e.clientY, t: e.timeStamp } : null; }, true);
+  gridEl.addEventListener('pointerup', (e) => {
+    const d = tapDown; tapDown = null;
+    if (!d || e.pointerType !== 'touch' || e.timeStamp - d.t > 260 || Math.hypot(e.clientX - d.x, e.clientY - d.y) > 12 || !e.target.closest('.ch-chart')) { tap0 = null; return; }
+    const p = activePane();
+    if (tap0 && e.timeStamp - tap0.t < 320 && Math.hypot(e.clientX - tap0.x, e.clientY - tap0.y) < 32 && p && p.drawings.tool === 'cursor' && !p.drawings.pending && !p.drawings.selected) {
+      tap0 = null; const ts = p.chart.timeScale(); ts.resetTimeScale(); p.chart.priceScale('right').applyOptions({ autoScale: true }); ts.scrollToRealTime(); return;
+    }
+    tap0 = { x: e.clientX, y: e.clientY, t: e.timeStamp };
+  }, true);
+
   // ---------- mobile ----------
   function openSheet() { app.classList.add('sheet-open'); scrim.hidden = false; }
   function closeSheet() { app.classList.remove('sheet-open'); if (dlg.hidden) scrim.hidden = true; }
@@ -1612,7 +1647,7 @@ LIMITS: 8 custom indicators per chart, 8 s per run, no fetch / DOM / storage ins
   });
 
   // ---------- boot ----------
-  renderRail(); renderFavBar(); renderGrid(); renderWatchlist(); syncAll(); refreshQuoteSubs(true); refreshMtf(); save(); syncClock();
+  renderRail(); renderFavBar(); renderGrid(); renderWatchlist(); syncAll(); requestAnimationFrame(ovfAll); refreshQuoteSubs(true); refreshMtf(); save(); syncClock();
   $('#ch-mtf-toggle').setAttribute('aria-pressed', S.mtf);
   panes.forEach((p) => p && p.drawings.setLocked(S.drawLocked));
   DATA.loadUniverse().then(() => { renderWatchlist(); if (pendingSym && DATA.resolve(pendingSym)) setSymbol(DATA.resolve(pendingSym).id); pendingSym = null; });

@@ -185,6 +185,7 @@
   .hw-grid, .hw[data-reader="1"] .hw-grid { grid-template-columns: minmax(0, 1fr); }
   .hw-left, .hw[data-reader="1"] .hw-left { visibility: visible; position: absolute; z-index: 25; top: 0; bottom: 0; left: 0; width: min(86vw, 330px); padding: 16px 14px calc(env(safe-area-inset-bottom) + 24px); border-right: 1px solid var(--color-edge-soft); box-shadow: 12px 0 40px -12px var(--color-shade-glow, #0009); transform: translateX(-104%); transition: transform .22s var(--ease-out); overflow-y: auto; }
   .hw.is-drawer .hw-left { transform: none; }
+  .hw:not(.is-drawer) .hw-left { visibility: hidden; transition: transform .22s var(--ease-out), visibility 0s .22s; } /* closed drawer: off-screen links leave the tab order */
   .hw-scrim { position: absolute; inset: 0; z-index: 24; background: var(--color-scrim, #000000b0); }
   .hw-fold li a { padding: 9px 8px; font-size: 14px; }
   .hw-fold summary { min-height: 44px; }
