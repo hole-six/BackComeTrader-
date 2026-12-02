@@ -5,18 +5,18 @@ Status: ✅ done & live · 🔄 in progress (who) · ⏳ waiting on owner
 
 ## Identity & contacts
 - ✅ Brand name **BackComTrader**; main domain **backcomtrader.vn** (www + trade.wavestore.id.vn → 301)
-- ✅ Owners **Nam Anh (co-founder & CEO)** + **Hà Vi (co-founder)**: about page, JSON-LD founder, legal operator (🔄 identity sweep, verify live)
+- ✅ Owners **Nam Anh (co-founder & CEO)** + **Hà Vi (co-founder)**: about page, JSON-LD founder, legal operator (live)
 - ✅ Email **backcomtrader.vn@gmail.com**, which replaces support@backcom.io everywhere
 - ✅ Zalo/phone **0826016666** (0826.016.666), which replaces 0358…
 - ✅ Telegram **t.me/backcomtradervn**
 - ✅ WhatsApp **wa.me/qr/7RCHRXO2AWDYB1**
 - ✅ Facebook **facebook.com/share/1Bhr6mVALj/**, YouTube **@backcomtradervn**, TikTok **@backcomtrader.vn**; no X or Instagram
-- 🔄 **NO backcom.io anywhere** (text, links, app.backcom.io, go.backcom.io, alternateName, Trustpilot/Myfxbook of backcom.io, old testimonials naming Backcom.io, old team/channel names, old brand kit, AI-hub Backcom.io entity) (identity sweep)
+- ✅ **NO backcom.io anywhere** (site live = 0; CI scrub-dist safety net; app/admin text still to clean in app-v2) (text, links, app.backcom.io, go.backcom.io, alternateName, Trustpilot/Myfxbook of backcom.io, old testimonials naming Backcom.io, old team/channel names, old brand kit, AI-hub Backcom.io entity) (identity sweep)
 - 🔄 LamboEA renamed "Nam Anh EA" by the sweep. The owner may want another name (ask only if they raise it)
 - ⏳ Logo: keep current concept A for now; 5 "Cashback Exchange"-style concepts in docs/brand/logo-v2/ for later choice
 
 ## Brokers & partner codes
-- 🔄 **Only Exness, XM, Vantage** everywhere: home, menus, footer, broker hub, compare, tools, promos, blog widgets, app, admin, AI hub (supported-brokers agent + app-v2 + layout-v3)
+- ✅ **Only Exness, XM, Vantage** on the public site (live: home, menus, footer, broker hub, compare, tools, promos, blog widgets, AI hub; 27 hidden routes 404) · 🔄 app + admin (app-v2)
 - ✅ Exness rebate link **one.toexness.com/a/bc1000**, code **bc1000**
 - ✅ IB recruitment **one.toexness.com/a/doitacsan**, code **doitacsan** (partner page)
 - ⏳ XM and Vantage links/codes: owner to send
@@ -45,3 +45,8 @@ Status: ✅ done & live · 🔄 in progress (who) · ⏳ waiting on owner
 - ✅ Login button → our /app (never app.backcom.io); JS/CSS no-cache so deploys show immediately
 - ✅ GitHub repo hole-six/BackComeTrader-; CI/CD auto-deploy working (VPS_SSH_KEY repaired in CI)
 - ✅ AI comparison hub + GEO/SEO layer (subdomain name still open)
+
+## Waiting on owner (raised 2026-12-02)
+- ⏳ XM and Vantage signup currently open xm.com / vantagemarkets.com WITHOUT referral (go.backcom.io removed). Owner must send the XM + Vantage partner links/codes, which go in PARTNER_GO in src/config/brand.mjs
+- ⏳ Stats that are backcom.io's history ("10K+ trader", "$8.2M+ đã hoàn", "98.6% hài lòng", "1,250+ đã tham gia"): keep, replace or remove?
+- ⏳ Community page: the "Lambo Club" channel card and the old channels' post feed: remove or replace with ours?
