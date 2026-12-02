@@ -28,7 +28,7 @@ function markSkip(html) {
   }).replace(/<label\b([^>]*\bfor="bk2g[12]"[^>]*)>/g, '<label$1 data-md-skip>');
 }
 // SPEC §4: affiliate / partner signup links carry rel="sponsored nofollow" (a few in-article source links lack "sponsored").
-const sponsor = (html) => html.replace(/<a\b[^>]*href="https:\/\/go\.backcom\.io\/[^"]*"[^>]*>/g, (a) =>
+const sponsor = (html) => html.replace(/<a\b[^>]*href="https:\/\/(?:go\.backcom\.io|one\.toexness\.com)\/[^"]*"[^>]*>/g, (a) =>
   /\brel="[^"]*\bsponsored\b/.test(a) ? a : /\brel="/.test(a) ? a.replace(/\brel="([^"]*)"/, (m, r) => `rel="${r} sponsored"`) : a.replace(/>$/, ' rel="nofollow noopener sponsored">'));
 // visible FAQ = every <details> Q&A rendered in <main> (only questions that are on the page go into faqPage)
 function visibleFaq(html) {

@@ -23,6 +23,15 @@ const TV = brandDeep(JSON.parse(fs.readFileSync(path.join(RD, 'test-vectors.json
 const tv = (id) => TV.find((v) => v.id === id);
 const LINKS = JSON.parse(fs.readFileSync(path.join(RD, 'data/partner-links.json'), 'utf8'));
 const DATA = JSON.parse(fs.readFileSync(path.join(ROOT, 'src/data/brokers.json'), 'utf8'));
+// Exness partner codes (docs/DECISIONS.md, owner 2026-12-02): the source captures carry backcom.io's Exness link and code
+// (go.backcom.io/exness..., one.toexness.com/a/backcomio, code "backcomio"); the site ships the owner's partner link
+// https://one.toexness.com/a/bc1000 and code bc1000. backcom.io's Exness ad campaign (exness-1111 -> campaign=44806)
+// belonged to the old partner account and is no longer applied. exnessOwn() maps the captured values to ours.
+const EXNESS_SIGNUP = 'https://one.toexness.com/a/bc1000';
+const exnessOwn = (o) => (typeof o === 'string' ? (/^https?:\/\/(?:go\.backcom\.io\/exness(?![\w-])|one\.toexness\.com\/a\/backcomio)/.test(o) ? EXNESS_SIGNUP : o === 'backcomio' ? 'bc1000' : o)
+  : Array.isArray(o) ? o.map(exnessOwn) : o && typeof o === 'object' ? Object.fromEntries(Object.entries(o).map(([k, v]) => [exnessOwn(k), exnessOwn(v)])) : o);
+for (const v of TV) Object.assign(v, exnessOwn(v));
+Object.assign(LINKS, exnessOwn(LINKS));
 // Ratings task (docs/DECISIONS.md "Ratings": no self-scored ratings): the source's "BackComTrader Score" sort and the
 // compare page's "Rating" column are gone. Hub default/tie-break ordering now uses the max rebate (forex) / total rebate
 // (crypto), and the compare column is the licence count. The captured vectors TV-020..026 are adapted here: score labels
@@ -671,7 +680,7 @@ const SECTIONS = {
       for (const u of DETAIL) {
         const k = u.slice(1).replace(/\//g, '_');
         await page.goto(BASE + u, { waitUntil: 'domcontentloaded' });
-        const info = await page.evaluate(() => ({ hrefs: [...document.querySelectorAll('main a[href*="go.backcom.io"]')].map((a) => [a.getAttribute('href'), a.getAttribute('rel') || '']), copies: [...document.querySelectorAll('main [data-copy]')].map((e) => e.dataset.copy) }));
+        const info = await page.evaluate(() => ({ hrefs: [...document.querySelectorAll('main a[href*="go.backcom.io"], main a[href*="one.toexness.com"]')].map((a) => [a.getAttribute('href'), a.getAttribute('rel') || '']), copies: [...document.querySelectorAll('main [data-copy]')].map((e) => e.dataset.copy) }));
         if (LINKS.detailCta[k] && !info.hrefs.some(([h]) => h === LINKS.detailCta[k])) bad.push(`${u}: missing ${LINKS.detailCta[k]}`);
         const relBad = info.hrefs.filter(([, r]) => !/sponsored/.test(r) || !/nofollow/.test(r));
         if (relBad.length) bad.push(`${u}: rel ${relBad[0][1]} on ${relBad[0][0]}`);

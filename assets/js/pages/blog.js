@@ -396,7 +396,7 @@
     var line = function (icon, text) { return '<p class="bcp-ck-msg"><span aria-hidden="true" class="bcp-ck-ic' + (icon === '✓' ? ' is-ok' : '') + '">' + icon + '</span><span>' + text + '</span></p>'; };
     function error(k, offline) { card('error', line('!', esc(T[k] || T.err || k)) + (offline ? supportHtml() : ''), { error: k }); }
     function warn(k, desc) { card('warn', line('!', esc(T[k] || k)) + (desc ? '<p class="bcp-ck-d">' + esc(T[desc] || '') + '</p>' : ''), { warn: k }); }
-    var cta = function (label, href) { return '<a class="bc-cta bcp-ck-cta" href="' + esc(href || 'https://go.backcom.io/' + broker) + '" target="_blank" rel="nofollow noopener"><span>' + esc(label) + '</span></a>'; };
+    var cta = function (label, href) { return '<a class="bc-cta bcp-ck-cta" href="' + esc(href || (broker === 'exness' ? 'https://one.toexness.com/a/bc1000' : 'https://go.backcom.io/' + broker)) + '" target="_blank" rel="nofollow noopener"><span>' + esc(label) + '</span></a>'; };
     out.addEventListener('click', function (e) { if (e.target.closest('[data-close]')) { seq++; out.innerHTML = ''; } });
     function busy(btn, on) {
       if (!btn) return;

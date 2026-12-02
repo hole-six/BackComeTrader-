@@ -31,8 +31,8 @@ export const BRAND = Object.freeze({
   email: 'backcomtrader.vn@gmail.com',
   partnerEmail: 'backcomtrader.vn@gmail.com', // partner requests go to support
   // Partner / referral codes and handles stay exactly as registered with the brokers and networks.
-  referralCode: 'backcomio',
-  partnerCodes: Object.freeze({ default: 'backcom', alt: 'backcomio' }),
+  referralCode: 'bc1000', // Exness (owner, docs/DECISIONS.md "Exness partner codes"); IB recruitment code: doitacsan
+  partnerCodes: Object.freeze({ default: 'backcom', alt: 'bc1000', exnessIb: 'doitacsan' }),
   telegram: 'TM_Backcom',
   whatsapp: 'backcomio',
   handles: Object.freeze({

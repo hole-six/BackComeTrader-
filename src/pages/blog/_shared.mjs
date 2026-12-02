@@ -117,7 +117,7 @@ export const SIDE_BROKERS = [
 ];
 // Top brokers carousel defaults (source chunk 12912) — used when a post has the block but no data
 export const TCX = [
-  { name: 'Exness', href: 'https://go.backcom.io/exness', logo: '/assets/img/blog/tcx-exness.webp', pct: '100' },
+  { name: 'Exness', href: 'https://one.toexness.com/a/bc1000', logo: '/assets/img/blog/tcx-exness.webp', pct: '100' }, // owner's partner link (docs/DECISIONS.md)
   { name: 'XM', href: 'https://go.backcom.io/xm', logo: '/assets/img/blog/tcx-xm.webp', pct: '90' },
   { name: 'HFM', href: 'https://go.backcom.io/hfm', logo: '/assets/img/blog/tcx-hfm.webp', pct: '100' },
   { name: 'Vantage', href: 'https://go.backcom.io/vantage', logo: '/assets/img/blog/vantage.webp', pct: '100' },

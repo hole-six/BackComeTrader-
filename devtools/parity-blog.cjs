@@ -18,6 +18,14 @@ const ROOT = path.join(__dirname, '..');
 const { brandText } = require('../src/config/brand.mjs');
 const brandDeep = (v) => (typeof v === 'string' ? brandText(v) : Array.isArray(v) ? v.map(brandDeep) : v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, brandDeep(x)])) : v);
 const V = brandDeep(JSON.parse(fs.readFileSync(path.join(ROOT, 'docs/research/rea/blog/test-vectors.json'), 'utf8'))).vectors;
+// Exness partner codes (docs/DECISIONS.md, owner 2026-12-02): the source captures carry backcom.io's Exness link and code
+// (go.backcom.io/exness..., one.toexness.com/a/backcomio, code "backcomio"); the site ships the owner's partner link
+// https://one.toexness.com/a/bc1000 and code bc1000. backcom.io's Exness ad campaign (exness-1111 -> campaign=44806)
+// belonged to the old partner account and is no longer applied. exnessOwn() maps the captured values to ours.
+const EXNESS_SIGNUP = 'https://one.toexness.com/a/bc1000';
+const exnessOwn = (o) => (typeof o === 'string' ? (/^https?:\/\/(?:go\.backcom\.io\/exness(?![\w-])|one\.toexness\.com\/a\/backcomio)/.test(o) ? EXNESS_SIGNUP : o === 'backcomio' ? 'bc1000' : o)
+  : Array.isArray(o) ? o.map(exnessOwn) : o && typeof o === 'object' ? Object.fromEntries(Object.entries(o).map(([k, v]) => [exnessOwn(k), exnessOwn(v)])) : o);
+for (const v of V) Object.assign(v, exnessOwn(v));
 const ONLY = (process.argv.find((a) => a.startsWith('--only=')) || '').slice(7);
 const VERBOSE = process.argv.includes('--verbose');
 const SEARCH_CUTOFF = '2026-10-02'; // the source search index stops here (LEDGER blog.search.algorithm)
@@ -381,7 +389,7 @@ check('blog.list.sidebar', async ({ ctx }) => {
     const app = lang === 'vi' ? 'https://app.backcom.io/vi/register' : 'https://app.backcom.io/register';
     if (s.cta !== app) fails.push(`${lang} app CTA ${s.cta}`);
     if (lang === 'vi' && !/Theo Dõi Hoàn Phí Mỗi Ngày/.test(s.txt)) fails.push('app card text');
-    if (!/^blog_archive_ad_[abcd]$/.test(s.ad || '') || !/utm_medium=blog_archive_ad&utm_campaign=broker-exness&utm_content=ad-[abcd]$/.test(s.adHref || '')) fails.push(`${lang} ad ${s.ad} ${s.adHref}`);
+    if (!/^blog_archive_ad_[abcd]$/.test(s.ad || '') || s.adHref !== EXNESS_SIGNUP) fails.push(`${lang} ad ${s.ad} ${s.adHref}`);
     if (!s.label) fails.push('ad label missing');
     if (s.pos !== 'sticky' || s.top !== '96px') fails.push(`${lang} sidebar position ${s.pos} top ${s.top}`);
   }
@@ -875,7 +883,7 @@ check('blog.post.sidebar', async ({ ctx }) => {
   if (!near(s.w, 260, 1) || s.app !== 'Mở BackComTrader App' || s.title !== 'Sàn Forex Uy Tín' || s.list.length !== 4) fails.push(JSON.stringify(s).slice(0, 300));
   for (const [n, r, href] of s.list) {
     const slug = n.toLowerCase();
-    if (!href.endsWith(`utm_source=web-vi&utm_medium=blog_post_brokers&utm_campaign=broker-${slug}`)) fails.push(`${n} href ${href}`);
+    if (slug === 'exness' ? href !== EXNESS_SIGNUP : !href.endsWith(`utm_source=web-vi&utm_medium=blog_post_brokers&utm_campaign=broker-${slug}`)) fails.push(`${n} href ${href}`);
     if (/\d\.\d\s*\/\s*5|★/.test(r) || !/hoa hồng IB|\/ lot/.test(r)) fails.push(`${n}: "${r}" (self-scored rating must be replaced by the rebate offer)`);
   }
   if (!s.ad || !/^blog_post_ad_[abcd]$/.test(s.ad.trackId) || s.sticky !== 'sticky') fails.push(`ad ${JSON.stringify(s.ad)} ${s.sticky}`);
@@ -1092,7 +1100,7 @@ check('blog.embed.tcx', async ({ ctx, browser }) => {
   const page = await ctx.newPage();
   await go(page, GDP);
   const t = await page.evaluate(() => { const a = document.querySelector('aside[data-bc-tcx="1"]'); return { cards: a.dataset.bcTcxCards, label: a.getAttribute('aria-label'), badge: a.querySelector('.bcp-tcx-badge').textContent.trim(), btns: [...a.querySelectorAll('.bcp-tcx-nav button')].map((b) => b.getAttribute('aria-label')), list: [...a.querySelectorAll('a[data-tcx-card]')].map((c) => [c.querySelector('.bcp-tcx-name').textContent, c.getAttribute('href'), c.target, c.rel, c.querySelector('.bcp-tcx-label').textContent, c.querySelector('.bcp-tcx-cta').textContent.trim()]), rating: /Điểm đánh giá/.test(a.textContent) }; });
-  const want = [['Exness', 'https://go.backcom.io/exness'], ['XM', 'https://go.backcom.io/xm'], ['HFM', 'https://go.backcom.io/hfm'], ['Vantage', 'https://go.backcom.io/vantage'], ['IC Markets', 'https://ic.com/?camp=95095'], ['VTMarkets', 'https://vtm.pro/la5-com/vi/0kpZyuRX'], ['ECMarkets', 'https://go.backcom.io/ecmarkets'], ['Ultima', 'https://ultgo.com/la-com/ENGLISH/BX0KiiF3']];
+  const want = [['Exness', EXNESS_SIGNUP], ['XM', 'https://go.backcom.io/xm'], ['HFM', 'https://go.backcom.io/hfm'], ['Vantage', 'https://go.backcom.io/vantage'], ['IC Markets', 'https://ic.com/?camp=95095'], ['VTMarkets', 'https://vtm.pro/la5-com/vi/0kpZyuRX'], ['ECMarkets', 'https://go.backcom.io/ecmarkets'], ['Ultima', 'https://ultgo.com/la-com/ENGLISH/BX0KiiF3']];
   if (t.cards !== '8' || t.label !== 'Top sàn Forex uy tín 2026' || t.badge !== '★ Đề xuất' || JSON.stringify(t.btns) !== '["Trước","Sau"]') fails.push(`head ${JSON.stringify(t).slice(0, 200)}`);
   t.list.forEach((c, i) => { if (c[0] !== want[i][0] || c[1] !== want[i][1] || c[2] !== '_blank' || c[3] !== 'sponsored nofollow noopener' || !c[4] || !/^Đăng ký \(mở tab mới\)$/.test(c[5])) fails.push(`card ${i} ${JSON.stringify(c)}`); });
   if (t.list[1] && t.list[1][4] !== '90% hoa hồng IB') fails.push(`XM label ${t.list[1][4]}`);
@@ -1139,11 +1147,11 @@ check('blog.embed.cta', async ({ browser }) => {
   const page = await ctx.newPage();
   await go(page, '/vi/so-sanh-san-exness-va-xm');
   const c = await page.evaluate(() => { const b = document.querySelector('[data-bc-blog="cta"]'); return { broker: b.dataset.broker, logo: b.querySelector('.bcp-cta-logo img').width, code: b.querySelector('.bcp-cta-code b').textContent, title: b.querySelector('.bcp-cta-code').title, timer: b.querySelector('[role=timer]').getAttribute('aria-label'), btn: [b.querySelector('a.bcp-cta-btn').rel, b.querySelector('a.bcp-cta-btn').target, b.querySelector('a.bcp-cta-btn .sr-only').textContent.trim()] }; });
-  if (c.broker !== 'Exness' || c.logo !== 72 || c.code !== 'backcomio' || c.title !== 'Sao chép mã & mở link đăng ký' || c.timer !== 'Thời gian còn lại của ưu đãi hôm nay' || c.btn[0] !== 'nofollow noopener sponsored' || c.btn[1] !== '_blank' || c.btn[2] !== '(mở tab mới)') fails.push(JSON.stringify(c));
+  if (c.broker !== 'Exness' || c.logo !== 72 || c.code !== 'bc1000' || c.title !== 'Sao chép mã & mở link đăng ký' || c.timer !== 'Thời gian còn lại của ưu đãi hôm nay' || c.btn[0] !== 'nofollow noopener sponsored' || c.btn[1] !== '_blank' || c.btn[2] !== '(mở tab mới)') fails.push(JSON.stringify(c));
   await page.click('[data-bc-blog="cta"] .bcp-cta-code');
   await page.waitForTimeout(150);
   const s = await page.evaluate(async () => ({ clip: await navigator.clipboard.readText(), open: window.__open, st: document.querySelector('[data-bc-blog="cta"] [role=status]').textContent, cls: document.querySelector('[data-bc-blog="cta"] .bcp-cta-code').classList.contains('is-copied') }));
-  if (s.clip !== 'backcomio' || !s.open.length || s.open[0][1] !== '_blank' || s.open[0][2] !== 'noopener' || s.st !== 'Đã sao chép' || !s.cls) fails.push(`copy ${JSON.stringify(s)}`);
+  if (s.clip !== 'bc1000' || !s.open.length || s.open[0][1] !== '_blank' || s.open[0][2] !== 'noopener' || s.st !== 'Đã sao chép' || !s.cls) fails.push(`copy ${JSON.stringify(s)}`);
   await page.waitForTimeout(1700);
   if (await page.$eval('[data-bc-blog="cta"] .bcp-cta-code', (b) => b.classList.contains('is-copied'))) fails.push('copied state stuck');
   await ctx.close();

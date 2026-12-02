@@ -377,7 +377,7 @@ ${rev ? `<div class="bcp-abox-rev"><img src="${esc(AVATARS[rev.slug] || rev.avat
   const app = (extra) => `<div class="bcp-app${extra}" data-md-skip><p class="bcp-kicker bcp-kicker--plain">${esc(t.app ? t.app.kicker : 'BackComTrader App')}</p><p class="bcp-app-t">${t2h(t.app.title)}</p><p class="bcp-app-d">${t2h(t.app.desc)}</p>
 <a href="${esc(t.app.href)}" target="_blank" rel="noopener" data-track="cta_click" data-track-id="blog_post_app" class="bc-cta bcp-app-btn">${t2h(t.app.cta)}${I.arrowR('bcp-ic16')}</a></div>`;
 
-  const sideBrokers = `<section class="bcp-sbro"><p class="bcp-sbro-t"><span aria-hidden="true"></span>${esc(s.brokersTitle)}</p><ul>${SIDE_BROKERS.map((b) => `<li><a href="https://go.backcom.io/${b.slug}?utm_source=web-${lang}&amp;utm_medium=blog_post_brokers&amp;utm_campaign=broker-${b.slug}" target="_blank" rel="nofollow noopener sponsored">
+  const sideBrokers = `<section class="bcp-sbro"><p class="bcp-sbro-t"><span aria-hidden="true"></span>${esc(s.brokersTitle)}</p><ul>${SIDE_BROKERS.map((b) => `<li><a href="${b.slug === 'exness' ? 'https://one.toexness.com/a/bc1000' : `https://go.backcom.io/${b.slug}?utm_source=web-${lang}&amp;utm_medium=blog_post_brokers&amp;utm_campaign=broker-${b.slug}`}" target="_blank" rel="nofollow noopener sponsored">
 <img src="${esc(b.logo)}" alt="${esc(b.name)}" width="36" height="36" loading="lazy"><span class="bcp-sbro-m"><span class="bcp-sbro-n">${esc(b.name)}</span><span class="bcp-sbro-r">${esc(offerLabel(b.slug, lang))}</span></span>${I.chevR('bcp-ic14 bcp-dim')}</a></li>`).join('')}</ul></section>`;
 
   const side = `<aside class="bcp-side" data-md-skip><div class="bcp-side-in">${app('')}${sideBrokers}<div class="bcp-side-sticky">${adSlot(t, lang, 'blog_post_ad')}</div></div></aside>`;
@@ -442,7 +442,8 @@ ${related}
 }
 export function adSlot(t, lang, trackId) {
   const ad = t.ad || {};
-  const href = (ad.href || `https://go.backcom.io/exness?utm_source=web-${lang}&utm_medium=blog_archive_ad&utm_campaign=broker-exness`).replace(/utm_medium=[^&]+/, `utm_medium=${trackId}`);
+  // Exness signup = the owner's partner link (docs/DECISIONS.md "Exness partner codes"); go.backcom.io links keep their utm_medium
+  const href = (ad.href || 'https://one.toexness.com/a/bc1000').replace(/utm_medium=[^&]+/, `utm_medium=${trackId}`);
   return `<div class="bcx-adslot"><div class="bcx-adlabel" data-adtip><p>${esc(ad.label || '')}</p>
 <button type="button" aria-label="${esc(ad.info || '')}" aria-expanded="false" class="bcx-adinfo">${I.info('bcp-ic16')}</button>
 <div role="tooltip" data-nosnippet class="bcx-adtip" hidden><p class="bcx-adtip-t">${I.warn2('bcp-ic15')}${esc(ad.tipTitle || '')}</p><p class="bcx-adtip-b">${esc(ad.tipBody || '')}</p></div></div>

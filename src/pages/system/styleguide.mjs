@@ -17,7 +17,7 @@ export default async function (ctx) {
     .map((c) => `<div class="sg-sw"><span style="background:var(--color-${c})"></span><code>--color-${c}</code></div>`).join('');
   const ramp = [50, 100, 200, 300, 400, 500, 600, 700, 800, 900].map((k) => `<div class="sg-sw"><span style="background:var(--gold-${k})"></span><code>--gold-${k}</code></div>`).join('')
     + ['cta', 'brand', 'text'].map((g) => `<div class="sg-sw" style="width:16rem"><span style="width:5rem;background:var(--bc-grad-${g})"></span><code>--bc-grad-${g}</code></div>`).join('');
-  const type = [['t-display', 'Display 84'], ['t-h1', 'Heading 1'], ['t-h2', 'Heading 2'], ['t-h3', 'Heading 3'], ['t-h4', 'Heading 4'], ['t-title', 'Title'], ['t-lead', 'Lead paragraph'], ['t-body', 'Body text — Hoàn phí giao dịch tự động'], ['t-small', 'Small text'], ['t-caption', 'Caption'], ['t-micro', 'Micro'], ['t-eyebrow', 'Eyebrow label'], ['t-mono', 'backcomio · XAUUSD'], ['t-num t-h3', '$7.96/lot · 1,234.50 · 8.2M+']]
+  const type = [['t-display', 'Display 84'], ['t-h1', 'Heading 1'], ['t-h2', 'Heading 2'], ['t-h3', 'Heading 3'], ['t-h4', 'Heading 4'], ['t-title', 'Title'], ['t-lead', 'Lead paragraph'], ['t-body', 'Body text — Hoàn phí giao dịch tự động'], ['t-small', 'Small text'], ['t-caption', 'Caption'], ['t-micro', 'Micro'], ['t-eyebrow', 'Eyebrow label'], ['t-mono', 'bc1000 · XAUUSD'], ['t-num t-h3', '$7.96/lot · 1,234.50 · 8.2M+']]
     .map(([c, x]) => `<p class="${c} t-ink">${x} <code class="t-micro t-dim">.${c}</code></p>`).join('');
   const body = `<main id="main" class="bc-container sg">
 <style>

@@ -18,6 +18,14 @@ const ONLY = arg('only', '');
 const JSON_OUT = arg('json', '');
 const ROOT = path.join(__dirname, '..');
 const TV = Object.fromEntries(require(path.join(ROOT, 'docs/research/rea/home-static/test-vectors.json')).vectors.map((v) => [v.id, v]));
+// Exness partner codes (docs/DECISIONS.md, owner 2026-12-02): the source captures carry backcom.io's Exness link and code
+// (go.backcom.io/exness..., one.toexness.com/a/backcomio, code "backcomio"); the site ships the owner's partner link
+// https://one.toexness.com/a/bc1000 and code bc1000. backcom.io's Exness ad campaign (exness-1111 -> campaign=44806)
+// belonged to the old partner account and is no longer applied. exnessOwn() maps the captured values to ours.
+const EXNESS_SIGNUP = 'https://one.toexness.com/a/bc1000';
+const exnessOwn = (o) => (typeof o === 'string' ? (/^https?:\/\/(?:go\.backcom\.io\/exness(?![\w-])|one\.toexness\.com\/a\/backcomio)/.test(o) ? EXNESS_SIGNUP : o === 'backcomio' ? 'bc1000' : o)
+  : Array.isArray(o) ? o.map(exnessOwn) : o && typeof o === 'object' ? Object.fromEntries(Object.entries(o).map(([k, v]) => [exnessOwn(k), exnessOwn(v)])) : o);
+for (const v of Object.values(TV)) Object.assign(v, exnessOwn(v));
 // BackComTrader re-skin (docs/DECISIONS.md 2026-12-01): theme-color and brand copy deliberately differ from the source
 // capture. RESKIN maps the source values in the ledger/test vectors to the re-skinned ones; everything else is unchanged.
 const RESKIN_THEME = { '#08090b': '#0B0B0C', '#eff1ea': '#F6F5F1' };
@@ -668,7 +676,7 @@ async function home() {
     const { ctx, page } = await ctxOpen();
     await go(page, '/vi'); let r = await calcRead(page);
     eq('HS-033 VI CTA attributes', r.track, ['broker_signup', 'Exness', '50', 'nofollow noopener', '_blank']);
-    rec('HS-033 VI CTA utm query kept', /utm_source=web-vi&utm_medium=home_calc&utm_campaign=broker-exness/.test(r.href), r.href);
+    rec('HS-033 VI CTA = owner Exness link (docs/DECISIONS.md "Exness partner codes")', r.href === EXNESS_SIGNUP, r.href);
     await go(page, '/en'); r = await calcRead(page);
     eq('HS-033 EN CTA attributes (vol:<round(L)>)', r.track, ['broker_signup', 'OKX', 'vol:1000000', 'nofollow noopener', '_blank']);
     rec('HS-033 EN CTA utm query kept', /utm_source=web-en&utm_medium=home_calc&utm_campaign=broker-okx/.test(r.href), r.href);

@@ -482,7 +482,7 @@
 
   /* ---------------- click tracking + ad-source attribution (TrackClicks port, module 13409) ---------------- */
   (function () {
-    var CAMP = { 'exness-1111': '44806' }, BASE = { exness: 'https://one.toexness.com/a/backcomio/' };
+    var CAMP = {} /* backcom.io's Exness ad campaign 44806 is not ours (docs/DECISIONS.md: Exness partner codes) */, BASE = { exness: 'https://one.toexness.com/a/bc1000/' };
     var GO_RE = /(^|\.)(go\.backcom\.io|ic\.com|ultgo\.com)$/i, EX_RE = /(^|\.)(toexness\.com|exnessonelink\.com)$/i, EX2_RE = /(^|\.)exness\.[a-z]+$/i;
     var KEY = 'bc_ad_src', P = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'utm_id', 'fbclid'];
     var U = P.filter(function (x) { return x !== 'fbclid'; }), ID_RE = /^[A-Za-z0-9_-]{1,40}$/;
@@ -514,7 +514,7 @@
         if (camp) {
           var u = url(h, location.href);
           if (u && u.hostname.toLowerCase() === 'go.backcom.io') { var tg = pick(BASE, u.pathname.replace(/^\/+|\/+$/g, '').toLowerCase()); u = tg ? url(tg) : null; }
-          if (u && isEx(u) && /^\/a\/backcomio\/?$/i.test(u.pathname)) {
+          if (u && isEx(u) && /^\/a\/bc1000\/?$/i.test(u.pathname)) {
             u.pathname = u.pathname.replace(/\/?$/, '/'); u.searchParams.set('campaign', camp);
             var sx = u.toString(); if (sx !== new URL(h, location.href).toString()) out = sx;
           }

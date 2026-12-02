@@ -788,7 +788,7 @@
     // core.js (T0) now ships the site-wide TrackClicks port (it exposes BC.trackInfer): defer to it, run only as a fallback
     if (window.__bcTrackClicks || (window.BC && window.BC.trackInfer)) return;
     window.__bcTrackClicks = true;
-    var CAMP = { 'exness-1111': '44806' }, BASE = { exness: 'https://one.toexness.com/a/backcomio/' };
+    var CAMP = {} /* backcom.io's Exness ad campaign 44806 is not ours (docs/DECISIONS.md: Exness partner codes) */, BASE = { exness: 'https://one.toexness.com/a/bc1000/' };
     var GO = /(^|\.)(go\.backcom\.io|ic\.com|ultgo\.com)$/i, EXH = /(^|\.)(toexness\.com|exnessonelink\.com)$/i, EXD = /(^|\.)exness\.[a-z]+$/i;
     var KEY = 'bc_ad_src', KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'utm_id', 'fbclid'];
     var UTM = KEYS.filter(function (k) { return k !== 'fbclid'; }), CODE = /^[A-Za-z0-9_-]{1,40}$/;
@@ -817,7 +817,7 @@
       if (!code || !CODE.test(code)) return null;
       var u = url(h, base); if (!u) return null;
       if (u.hostname.toLowerCase() === 'go.backcom.io') { var t = lookup(BASE, u.pathname.replace(/^\/+|\/+$/g, '').toLowerCase()); u = t ? url(t) : null; if (!u) return null; }
-      if (!isExness(u) || !/^\/a\/backcomio\/?$/i.test(u.pathname)) return null;
+      if (!isExness(u) || !/^\/a\/bc1000\/?$/i.test(u.pathname)) return null;
       u.pathname = u.pathname.replace(/\/?$/, '/'); u.searchParams.set('campaign', code);
       var out = u.toString(); return out === new URL(h, base).toString() ? null : out;
     }
