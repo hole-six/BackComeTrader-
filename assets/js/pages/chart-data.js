@@ -17,7 +17,10 @@
  *   hyperliquid  https://api.hyperliquid.xyz/info (POST), wss://api.hyperliquid.xyz/ws — HIP-3 "xyz" perps give gold,
  *                silver, oil, EURUSD, GBPUSD, USDJPY, S&P 500, Nasdaq-100, Nikkei 225 (perp prices track the oracle,
  *                they are a reference quote, not a broker feed)
- *   ecb          https://api.frankfurter.dev/v1 — ECB daily reference rates (daily closes only) for other FX majors
+ *                Main dex: every perp listed by {"type":"meta"} (ids HL:<COIN>, delisted ones kept for history)
+ *   market       our own relay /api/market/* (server/routes/market.mjs) — VN stocks/indices (VNDirect dchart, VPS
+ *                fallback), US stocks/ETFs, CME futures, forex and macro series (Yahoo Finance chart API, server-side).
+ *                Ids VN:<T>, US:<T>, FUT:<root>, FX:<pair>, M:<series>; bars are polled (no websocket).
  */
 (function () {
   'use strict';
@@ -53,7 +56,7 @@
   const C = (id, name, cat, provider, ref, extra) => Object.assign({ id, name, cat, provider, ref }, extra || {});
   const HL_NOTE = { vi: 'Giá hợp đồng vĩnh cửu Hyperliquid (xyz) — giá tham chiếu, có thể lệch nhẹ so với báo giá của sàn.',
     en: 'Hyperliquid (xyz) perpetual price — a reference quote that can differ slightly from your broker.' };
-  const ECB_NOTE = { vi: 'Tỷ giá tham chiếu ECB, chỉ có nến ngày (D/W/M).', en: 'ECB reference rate, daily bars only (D/W/M).' };
+  const FX_NOTE = { vi: 'Tỷ giá forex qua máy chủ BackComTrader (nguồn công khai, có thể trễ vài giây đến vài phút).', en: 'Forex rate through the BackComTrader relay (public source, may lag by seconds to minutes).' };
   const SYMBOLS = [
     C('XAUUSD', 'Gold / US Dollar', 'commodity', 'hyperliquid', 'xyz:GOLD', { dp: 2, vi: 'Vàng / Đô la Mỹ', note: HL_NOTE,
       fallback: { provider: 'binance', ref: 'PAXGUSDT', label: 'PAXG/USDT', note: { vi: 'Đang dùng PAXG/USDT (token vàng trên Binance) làm giá thay thế XAUUSD.', en: 'Using PAXG/USDT (gold token on Binance) as an XAUUSD proxy.' } } }),
@@ -65,11 +68,12 @@
     C('EURUSD', 'Euro / US Dollar', 'forex', 'hyperliquid', 'xyz:EUR', { dp: 5, vi: 'Euro / Đô la Mỹ', note: HL_NOTE }),
     C('GBPUSD', 'British Pound / US Dollar', 'forex', 'hyperliquid', 'xyz:GBP', { dp: 5, vi: 'Bảng Anh / Đô la Mỹ', note: HL_NOTE }),
     C('USDJPY', 'US Dollar / Japanese Yen', 'forex', 'hyperliquid', 'xyz:JPY', { dp: 3, vi: 'Đô la Mỹ / Yên Nhật', note: HL_NOTE }),
-    C('AUDUSD', 'Australian Dollar / US Dollar', 'forex', 'ecb', 'AUD/USD', { dp: 5, vi: 'Đô la Úc / Đô la Mỹ', note: ECB_NOTE, daily: true }),
-    C('USDCAD', 'US Dollar / Canadian Dollar', 'forex', 'ecb', 'USD/CAD', { dp: 5, vi: 'Đô la Mỹ / Đô la Canada', note: ECB_NOTE, daily: true }),
-    C('USDCHF', 'US Dollar / Swiss Franc', 'forex', 'ecb', 'USD/CHF', { dp: 5, vi: 'Đô la Mỹ / Franc Thụy Sĩ', note: ECB_NOTE, daily: true }),
-    C('NZDUSD', 'New Zealand Dollar / US Dollar', 'forex', 'ecb', 'NZD/USD', { dp: 5, vi: 'Đô la New Zealand / Đô la Mỹ', note: ECB_NOTE, daily: true }),
-    C('EURJPY', 'Euro / Japanese Yen', 'forex', 'ecb', 'EUR/JPY', { dp: 3, vi: 'Euro / Yên Nhật', note: ECB_NOTE, daily: true }),
+    // formerly ECB daily reference rates; now intraday through the relay (same ids, so saved layouts keep working)
+    C('AUDUSD', 'Australian Dollar / US Dollar', 'forex', 'market', 'FX:AUDUSD', { dp: 5, vi: 'Đô la Úc / Đô la Mỹ', note: FX_NOTE, session: 'fx', exch: 'FX' }),
+    C('USDCAD', 'US Dollar / Canadian Dollar', 'forex', 'market', 'FX:USDCAD', { dp: 5, vi: 'Đô la Mỹ / Đô la Canada', note: FX_NOTE, session: 'fx', exch: 'FX' }),
+    C('USDCHF', 'US Dollar / Swiss Franc', 'forex', 'market', 'FX:USDCHF', { dp: 5, vi: 'Đô la Mỹ / Franc Thụy Sĩ', note: FX_NOTE, session: 'fx', exch: 'FX' }),
+    C('NZDUSD', 'New Zealand Dollar / US Dollar', 'forex', 'market', 'FX:NZDUSD', { dp: 5, vi: 'Đô la New Zealand / Đô la Mỹ', note: FX_NOTE, session: 'fx', exch: 'FX' }),
+    C('EURJPY', 'Euro / Japanese Yen', 'forex', 'market', 'FX:EURJPY', { dp: 3, vi: 'Euro / Yên Nhật', note: FX_NOTE, session: 'fx', exch: 'FX' }),
     C('US500', 'S&P 500 Index', 'index', 'hyperliquid', 'xyz:SP500', { dp: 1, vi: 'Chỉ số S&P 500', note: HL_NOTE }),
     C('NAS100', 'Nasdaq-100 Index', 'index', 'hyperliquid', 'xyz:XYZ100', { dp: 1, vi: 'Chỉ số Nasdaq-100', note: HL_NOTE }),
     C('JP225', 'Nikkei 225 Index', 'index', 'hyperliquid', 'xyz:JP225', { dp: 0, vi: 'Chỉ số Nikkei 225', note: HL_NOTE }),
@@ -98,18 +102,51 @@
     C('META', 'Meta Platforms Inc.', 'stock', 'hyperliquid', 'xyz:META', { dp: 2, note: HL_NOTE }),
   ];
   const SYM_BY_ID = Object.fromEntries(SYMBOLS.map((s) => [s.id, s]));
-  const SRC_TAG = { binance: 'BN', hyperliquid: 'HL', ecb: 'ECB', ratio: 'R' };
-  SYMBOLS.forEach((s) => { s.src = SRC_TAG[s.provider]; s.kind = s.daily ? 'daily' : 'crypto'; });
+  // src = source chip (HL, BN, VN, US, CME, FX, MACRO); exch = the tag shown on search rows (HL, BN, HOSE, HNX, UPCOM, US…)
+  // kind gates timeframes (CORE.tfAllowed: 'daily' => D/W/M only); session picks the market-hours rule (CORE.marketLive)
+  const SRC_TAG = { binance: 'BN', hyperliquid: 'HL', ratio: 'R' };
+  const MKT_SRC = { VN: 'VN', US: 'US', FUT: 'CME', FX: 'FX', M: 'MACRO' };
+  const MKT_SESSION = { VN: 'vn', US: 'usstock', FUT: 'fx', FX: 'fx', M: 'fx' };
+  const srcOf = (s) => (s.provider === 'market' ? MKT_SRC[String(s.ref).split(':')[0]] || 'MACRO' : SRC_TAG[s.provider]);
+  SYMBOLS.forEach((s) => { s.src = srcOf(s); s.kind = s.daily ? 'daily' : s.provider === 'market' ? 'mkt' : 'crypto'; s.exch = s.exch || s.src; });
   // reverse map of provider refs (xyz:GOLD -> XAUUSD) for prefixed input such as "xyz:GOLD", "bn:BTCUSDT", "fx:EURUSD"
   const REF_TO_ID = {}; SYMBOLS.forEach((s) => { REF_TO_ID[String(s.ref).toUpperCase()] = s.id; });
+  // bare ticker -> ids of prefixed symbols with that display ticker (HPG -> VN:HPG), in load order
+  const BY_DISP = {};
+  const dispOf = (s) => (s ? s.disp || s.id : '');
   const RATIO = {};
   function ratioSym(a, b) {
     const A = resolve(a), B = resolve(b); if (!A || !B || A.id === B.id || A.provider === 'ratio' || B.provider === 'ratio') return null;
     const id = 'R:' + A.id + ',' + B.id;
-    if (!RATIO[id]) RATIO[id] = { id, name: A.id + ' / ' + B.id, short: A.id + '/' + B.id, cat: 'ratio', provider: 'ratio', ref: id, legs: [A.id, B.id], src: 'R', kind: A.daily || B.daily ? 'daily' : 'ratio', daily: !!(A.daily || B.daily) };
+    if (!RATIO[id]) RATIO[id] = { id, name: dispOf(A) + ' / ' + dispOf(B), short: dispOf(A) + '/' + dispOf(B), cat: 'ratio', provider: 'ratio', ref: id, legs: [A.id, B.id], src: 'R', exch: 'R', kind: A.daily || B.daily ? 'daily' : 'ratio', daily: !!(A.daily || B.daily) };
     return RATIO[id];
   }
-  function addDynamic(list) { for (const x of list) { if (SYM_BY_ID[x.id]) continue; const s = C(x.id, x.name, x.cat, x.provider, x.ref, { short: x.short, dyn: true }); s.src = SRC_TAG[s.provider]; s.kind = 'crypto'; SYMBOLS.push(s); SYM_BY_ID[s.id] = s; REF_TO_ID[String(s.ref).toUpperCase()] = s.id; } }
+  // x: {id, name, cat, provider, ref, short?, disp?, exch?, session?, daily?, vi?, delisted?}
+  function addDynamic(list) {
+    for (const x of list) {
+      // bare Hyperliquid coins ("BTC") are keyed HL:BTC so that "BTC" keeps resolving to BTCUSDT (Binance)
+      const refKey = x.provider === 'hyperliquid' && !String(x.ref).includes(':') ? 'HL:' + String(x.ref).toUpperCase() : String(x.ref).toUpperCase();
+      if (SYM_BY_ID[x.id] || REF_TO_ID[refKey]) continue;
+      const s = C(x.id, x.name, x.cat, x.provider, x.ref, { short: x.short, dyn: true });
+      if (x.disp) s.disp = x.disp;
+      if (x.vi) s.vi = x.vi;
+      if (x.session) s.session = x.session;
+      if (x.daily) { s.daily = true; s.note = DAILY_NOTE; }
+      s.src = srcOf(s); s.exch = x.exch || s.src;
+      s.kind = s.daily ? 'daily' : s.provider === 'market' ? 'mkt' : 'crypto';
+      if (s.provider === 'market' && !s.note) s.note = MKT_NOTE[s.src];
+      SYMBOLS.push(s); SYM_BY_ID[s.id] = s; REF_TO_ID[refKey] = s.id;
+      if (s.disp) (BY_DISP[s.disp.toUpperCase()] = BY_DISP[s.disp.toUpperCase()] || []).push(s.id);
+    }
+  }
+  const DAILY_NOTE = { vi: 'Nguồn này chỉ có nến ngày (D/W/M).', en: 'This source has daily bars only (D/W/M).' };
+  const MKT_NOTE = {
+    VN: { vi: 'Giá cổ phiếu Việt Nam qua máy chủ BackComTrader (VNDirect, dự phòng VPS); đơn vị nghìn đồng, cập nhật ~20 giây trong phiên.', en: 'Vietnam stock prices through the BackComTrader relay (VNDirect, VPS fallback); in thousand VND, refreshed ~20 s during the session.' },
+    US: { vi: 'Giá cổ phiếu Mỹ qua máy chủ BackComTrader (nguồn công khai), chỉ phiên chính, cập nhật ~20 giây.', en: 'US stock prices through the BackComTrader relay (public source), regular session only, refreshed ~20 s.' },
+    CME: { vi: 'Hợp đồng tương lai kỳ hạn gần (CME/CBOT/NYMEX/COMEX) qua máy chủ BackComTrader, có thể trễ ~10 phút.', en: 'Front-month futures (CME/CBOT/NYMEX/COMEX) through the BackComTrader relay, may be delayed ~10 min.' },
+    FX: FX_NOTE,
+    MACRO: { vi: 'Chuỗi vĩ mô / chỉ số qua máy chủ BackComTrader (nguồn công khai), có thể trễ.', en: 'Macro series / index through the BackComTrader relay (public source), may be delayed.' },
+  };
   const ALIASES = { GOLD: 'XAUUSD', XAU: 'XAUUSD', SILVER: 'XAGUSD', XAG: 'XAGUSD', SPX: 'US500', SP500: 'US500', NDX: 'NAS100',
     NASDAQ: 'NAS100', USOIL: 'WTI', UKOIL: 'BRENT', NIKKEI: 'JP225', VANG: 'XAUUSD', BAC: 'XAGUSD' };
   function resolve(id) {
@@ -118,22 +155,34 @@
     let raw = String(id).trim();
     const rm = raw.match(/^r:([^,]+),(.+)$/i); if (rm) return ratioSym(rm[1], rm[2]);
     if (raw.includes('/')) { const [a, b] = raw.split('/'); const direct = SYM_BY_ID[(a + b).toUpperCase()]; if (direct) return direct; const r = ratioSym(a, b); if (r) return r; }
+    const fm = raw.match(/^([A-Za-z0-9]{1,4})(1!|=F)$/); if (fm && SYM_BY_ID['FUT:' + fm[1].toUpperCase()]) return SYM_BY_ID['FUT:' + fm[1].toUpperCase()]; // ES1!, GC=F
     const pm = raw.match(/^([a-z]+):(.+)$/i);
-    if (pm) { const p = pm[1].toLowerCase(), rest = pm[2].toUpperCase(); if (p === 'xyz' && REF_TO_ID['XYZ:' + rest]) return SYM_BY_ID[REF_TO_ID['XYZ:' + rest]]; raw = rest; }
+    if (pm) {
+      const p = pm[1].toLowerCase(), rest = pm[2].toUpperCase();
+      const full = p.toUpperCase() + ':' + rest; // HL:BTC, VN:HPG, US:AAPL, FUT:ES, FX:EURUSD, M:DXY
+      if (SYM_BY_ID[full]) return SYM_BY_ID[full];
+      if (REF_TO_ID[full]) return SYM_BY_ID[REF_TO_ID[full]]; // fx:AUDUSD -> AUDUSD
+      if (p === 'xyz' && REF_TO_ID['XYZ:' + rest]) return SYM_BY_ID[REF_TO_ID['XYZ:' + rest]];
+      if (/^(vn|us|fut|fx|m|hl)$/.test(p)) return null; // relay / HL catalog not loaded yet: chart.js retries after loadUniverse
+      raw = rest;
+    }
     if (REF_TO_ID[raw.toUpperCase()]) return SYM_BY_ID[REF_TO_ID[raw.toUpperCase()]];
-    const u = raw.toUpperCase().replace(/[^A-Z0-9]/g, '');
+    const u = raw.toUpperCase().replace(/[^A-Z0-9.]/g, '');
     if (SYM_BY_ID[u]) return SYM_BY_ID[u];
     if (ALIASES[u]) return SYM_BY_ID[ALIASES[u]];
     if (SYM_BY_ID[u + 'USDT']) return SYM_BY_ID[u + 'USDT'];
+    if (BY_DISP[u]) return SYM_BY_ID[BY_DISP[u][0]];
     return null;
   }
   const fold = (s) => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/gi, 'd').toLowerCase();
-  function search(q, cat) {
+  // ranked search over the whole universe (BCChartCore.searchRank: exact ticker > prefix > contains > name), aliases included
+  function search(q, cat, src) {
+    const rows = SYMBOLS.map((s) => ({ sym: s.id, disp: s.disp || s.id, name: [s.name, s.vi].filter(Boolean).join(' '), cat: s.cat, src: s.src, exchange: s.exch,
+      alt: [s.short, s.ref].concat(Object.keys(ALIASES).filter((a) => ALIASES[a] === s.id)).filter(Boolean).join(' '), s }));
+    const core = window.BCChartCore;
+    if (core && core.searchRank) return core.searchRank(rows, q, cat || 'all', src || 'all').map((r) => r.s);
     const f = fold(q).trim();
-    return SYMBOLS.filter((s) => (!cat || cat === 'all' || s.cat === cat) &&
-      (!f || fold(s.id).includes(f) || fold(s.name).includes(f) || fold(s.vi).includes(f) || fold(s.short).includes(f) ||
-        Object.entries(ALIASES).some(([a, t]) => t === s.id && fold(a).startsWith(f))))
-      .sort((a, b) => (fold(b.id).startsWith(f) ? 1 : 0) - (fold(a.id).startsWith(f) ? 1 : 0));
+    return rows.filter((r) => (!cat || cat === 'all' || r.cat === cat) && (!f || fold(r.disp + ' ' + r.name + ' ' + r.alt).includes(f))).map((r) => r.s);
   }
 
   // ---------- helpers ----------
@@ -298,7 +347,7 @@
     },
   };
 
-  // ---------- provider: Hyperliquid (HIP-3 xyz dex) ----------
+  // ---------- provider: Hyperliquid (main dex perps "BTC", HIP-3 xyz dex "xyz:GOLD") ----------
   const HL = 'https://api.hyperliquid.xyz/info';
   const hlPost = (body) => getJSON(HL, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) });
   const hlHub = WsHub('wss://api.hyperliquid.xyz/ws', {
@@ -312,11 +361,13 @@
     ping: { method: 'ping' }, rate: 20,
   });
   const hlBar = (c) => ({ time: c.t / 1000, open: +c.o, high: +c.h, low: +c.l, close: +c.c, volume: +c.v });
-  const hlCtx = { at: 0, data: null, p: null };
+  const HL_CTX = {}; // dex -> { at, data, p }
+  const hlDex = (ref) => (/^xyz:/i.test(ref) ? 'xyz' : '');
   async function hlContexts(dex) {
+    const hlCtx = HL_CTX[dex] = HL_CTX[dex] || { at: 0, data: null, p: null };
     if (hlCtx.data && Date.now() - hlCtx.at < 60000) return hlCtx.data;
     if (hlCtx.p) return hlCtx.p;
-    hlCtx.p = hlPost({ type: 'metaAndAssetCtxs', dex }).then(([meta, ctxs]) => {
+    hlCtx.p = hlPost(dex ? { type: 'metaAndAssetCtxs', dex } : { type: 'metaAndAssetCtxs' }).then(([meta, ctxs]) => {
       const out = {};
       meta.universe.forEach((u, i) => { out[u.name] = ctxs[i]; });
       hlCtx.data = out; hlCtx.at = Date.now(); hlCtx.p = null;
@@ -338,69 +389,105 @@
       return hlHub.add('candle:' + ref + ':' + iv, { type: 'candle', coin: ref, interval: iv }, (c) => onBar(hlBar(c)));
     },
     async quotes(refs) {
-      const ctx = await hlContexts('xyz');
       const out = {};
-      for (const ref of refs) {
-        const c = ctx[ref]; if (!c) continue;
-        const last = +(c.midPx || c.markPx), prev = +c.prevDayPx;
-        out[ref] = { last, prev, chgPct: prev ? (last - prev) / prev * 100 : 0, vol: +c.dayNtlVlm };
-      }
-      return out;
-    },
-    streamQuotes(refs, onQuote) {
-      const set = new Set(refs);
-      return hlHub.add('mids:xyz', { type: 'allMids', dex: 'xyz' }, (mids) => {
-        const prevs = hlCtx.data || {};
-        for (const ref of set) {
-          if (mids[ref] == null) continue;
-          const last = +mids[ref], prev = prevs[ref] ? +prevs[ref].prevDayPx : 0;
-          onQuote(ref, { last, prev, chgPct: prev ? (last - prev) / prev * 100 : undefined });
+      await Promise.all([...new Set(refs.map(hlDex))].map(async (dex) => {
+        const ctx = await hlContexts(dex);
+        for (const ref of refs) {
+          if (hlDex(ref) !== dex) continue;
+          const c = ctx[ref]; if (!c) continue;
+          const last = +(c.midPx || c.markPx), prev = +c.prevDayPx;
+          out[ref] = { last, prev, chgPct: prev ? (last - prev) / prev * 100 : 0, vol: +c.dayNtlVlm };
         }
-      });
-    },
-  };
-
-  // ---------- provider: ECB reference rates via Frankfurter (daily closes) ----------
-  const FX = 'https://api.frankfurter.dev/v1';
-  const ecbCache = {};
-  async function ecbSeries(ref) {
-    if (ecbCache[ref]) return ecbCache[ref];
-    const [base, quote] = ref.split('/');
-    const from = new Date(Date.now() - 6 * 365 * 86400000).toISOString().slice(0, 10);
-    ecbCache[ref] = getJSON(`${FX}/${from}..?base=${base}&symbols=${quote}`).then((j) => {
-      const days = Object.keys(j.rates).sort();
-      const out = [];
-      let prev = null;
-      for (const d of days) {
-        const c = j.rates[d][quote];
-        const o = prev == null ? c : prev;
-        out.push({ time: Date.parse(d + 'T00:00:00Z') / 1000, open: o, high: Math.max(o, c), low: Math.min(o, c), close: c, volume: 0 });
-        prev = c;
-      }
-      return out;
-    }).catch((e) => { delete ecbCache[ref]; throw e; });
-    return ecbCache[ref];
-  }
-  const ecb = {
-    label: 'ECB',
-    intervals: { '1d': '1d', '3d': { base: '1d' }, '1w': { base: '1d' }, '1M': { base: '1d' } },
-    async history(ref, iv, { endSec }) {
-      if (endSec) return []; // the whole series is delivered by the first call
-      return ecbSeries(ref);
-    },
-    stream() { return () => {}; },
-    async quotes(refs) {
-      const out = {};
-      await Promise.all(refs.map(async (ref) => {
-        try {
-          const s = await ecbSeries(ref); const a = s[s.length - 1], b = s[s.length - 2] || a;
-          out[ref] = { last: a.close, chgPct: (a.close - b.close) / b.close * 100 };
-        } catch (e) { /* skip */ }
       }));
       return out;
     },
-    streamQuotes() { return () => {}; },
+    streamQuotes(refs, onQuote) {
+      const offs = [...new Set(refs.map(hlDex))].map((dex) => {
+        const set = new Set(refs.filter((r) => hlDex(r) === dex));
+        return hlHub.add('mids:' + dex, dex ? { type: 'allMids', dex } : { type: 'allMids' }, (mids) => {
+          const prevs = (HL_CTX[dex] && HL_CTX[dex].data) || {};
+          for (const ref of set) {
+            if (mids[ref] == null) continue;
+            const last = +mids[ref], prev = prevs[ref] ? +prevs[ref].prevDayPx : 0;
+            onQuote(ref, { last, prev, chgPct: prev ? (last - prev) / prev * 100 : undefined });
+          }
+        });
+      });
+      return () => offs.forEach((f) => f());
+    },
   };
+
+  // ---------- provider: BackComTrader market relay (/api/market/*) — VN, US, CME, FX, macro; polled ----------
+  // The relay serves 1m/5m/15m/30m/1h/1d; everything else is aggregated here. Bars are {t,o,h,l,c,v} on the wire.
+  const MKT_API = '/api/market';
+  async function mktGet(path, tries = 2) {
+    let err;
+    for (let i = 0; i < tries; i++) {
+      try {
+        const r = await limitedFetch(MKT_API + path, { credentials: 'same-origin', headers: { Accept: 'application/json' } });
+        let j = null; try { j = await r.json(); } catch (e) { /* not JSON */ }
+        if (r.ok && j && j.success) return j.data;
+        err = new Error((j && j.message) || 'HTTP ' + r.status); err.status = r.status;
+        if (r.status < 500 && r.status !== 429) break;
+      } catch (e) { err = e; }
+      if (i < tries - 1) await sleep(2000);
+    }
+    throw err;
+  }
+  const mktBar = (b) => ({ time: b.t, open: b.o, high: b.h, low: b.l, close: b.c, volume: b.v });
+  const mktSym = (ref) => SYM_BY_ID[REF_TO_ID[String(ref).toUpperCase()]] || null;
+  const mktLive = (ref) => { const s = mktSym(ref); const core = window.BCChartCore; return !s || !core || s.daily ? true : core.marketLive(s.session || 'fx', Date.now() / 1000); };
+  const market = {
+    label: 'BackComTrader',
+    intervals: { '1m': '1m', '3m': { base: '1m' }, '5m': '5m', '15m': '15m', '30m': '30m', '1h': '1h', '2h': { base: '1h' }, '4h': { base: '1h' },
+      '6h': { base: '1h' }, '8h': { base: '1h' }, '12h': { base: '1h' }, '1d': '1d', '3d': { base: '1d' }, '1w': { base: '1d' }, '1M': { base: '1d' } },
+    async history(ref, iv, { endSec, limit }) {
+      const q = '/bars?sym=' + encodeURIComponent(ref) + '&tf=' + iv + '&limit=' + Math.max(1, Math.min(5000, limit || 1000)) + (endSec ? '&to=' + Math.floor(endSec) : '');
+      const d = await mktGet(q);
+      return (d.bars || []).map(mktBar);
+    },
+    // live candle: poll the latest bars every 20 s intraday (60 s for D+) while the market is open and the tab visible
+    stream(ref, iv, onBar) {
+      let stop = false, timer = 0;
+      const every = iv === '1d' ? 60000 : 20000;
+      const tick = async () => {
+        if (stop) return;
+        if (!document.hidden && mktLive(ref)) {
+          try { const d = await mktGet('/bars?sym=' + encodeURIComponent(ref) + '&tf=' + iv + '&limit=3', 1); if (!stop) (d.bars || []).map(mktBar).forEach(onBar); } catch (e) { /* next tick */ }
+        }
+        if (!stop) timer = setTimeout(tick, every);
+      };
+      timer = setTimeout(tick, every);
+      return () => { stop = true; clearTimeout(timer); };
+    },
+    // daily-bar snapshot; answers younger than 20 s are reused (chart.js refreshes quotes every 9 s)
+    async quotes(refs) {
+      const out = {}, now = Date.now();
+      const need = refs.filter((r) => { const c = QCACHE.get(r); if (c && now - c.at < 20000) { out[r] = c.q; return false; } return true; });
+      for (let i = 0; i < need.length; i += 40) {
+        const d = await mktGet('/quotes?syms=' + need.slice(i, i + 40).map(encodeURIComponent).join(','), 1);
+        for (const [r, q] of Object.entries(d)) { out[r] = q; QCACHE.set(r, { at: Date.now(), q }); }
+      }
+      return out;
+    },
+    // one shared 30 s poller for every quote subscriber (watchlist, panes, header)
+    streamQuotes(refs, onQuote) {
+      const subs = refs.map((r) => { const set = QSUBS.get(r) || new Set(); QSUBS.set(r, set); set.add(onQuote); return [r, set]; });
+      if (!qTimer) qTimer = setTimeout(qTick, 30000);
+      return () => subs.forEach(([r, set]) => { set.delete(onQuote); if (!set.size) QSUBS.delete(r); });
+    },
+  };
+  const QCACHE = new Map(); // ref -> {at, q}
+  const QSUBS = new Map(); // ref -> Set(onQuote)
+  let qTimer = 0;
+  async function qTick() {
+    qTimer = 0;
+    const live = [...QSUBS.keys()].filter(mktLive);
+    if (!document.hidden && live.length) {
+      try { const q = await market.quotes(live); for (const r of live) if (q[r]) (QSUBS.get(r) || []).forEach((h) => { try { h(r, q[r]); } catch (e) { console.error(e); } }); } catch (e) { /* next tick */ }
+    }
+    if (QSUBS.size && !qTimer) qTimer = setTimeout(qTick, 30000);
+  }
 
   // ---------- provider: ratio of two symbols (R:A,B) — bars = legA / legB on matching times, no live merge ----------
   const ratio = {
@@ -427,7 +514,7 @@
     },
     streamQuotes() { return () => {}; },
   };
-  const PROVIDERS = { binance, hyperliquid, ecb, ratio };
+  const PROVIDERS = { binance, hyperliquid, market, ratio };
   function registerProvider(name, impl) { PROVIDERS[name] = impl; }
 
   // ---------- public API ----------
@@ -435,7 +522,8 @@
   const feedState = {}; // symId -> 'fallback'
   function feedOf(sym) {
     if (feedState[sym.id] === 'fallback' && sym.fallback) return Object.assign({ fallback: true }, sym.fallback);
-    return { provider: sym.provider, ref: sym.ref, label: PROVIDERS[sym.provider].label + ' · ' + sym.ref, note: sym.note };
+    // srcLabel: what the legend shows as the source (HOSE, US, COMEX, FX… for relay symbols; the provider name otherwise)
+    return { provider: sym.provider, ref: sym.ref, label: PROVIDERS[sym.provider].label + ' · ' + sym.ref, note: sym.note, srcLabel: sym.provider === 'market' ? sym.exch : PROVIDERS[sym.provider].label };
   }
   function supports(sym, tf) {
     if (sym.provider === 'ratio') return sym.legs.every((l) => supports(resolve(l), tf));
@@ -547,19 +635,55 @@
     return () => offs.forEach((f) => f());
   }
 
-  // ---------- symbol universe (all Binance USDT spot pairs), cached 7 days; never blocks first paint ----------
-  const UNIV_KEY = 'bc_chart_univ_v1';
+  // ---------- symbol universe, cached 7 days per part in localStorage; never blocks first paint ----------
+  //   bn   all Binance USDT spot pairs              (bc_chart_univ_v1)
+  //   hl   all Hyperliquid main-dex perps            (bc_chart_univ_hl_v1)  HL:<COIN>
+  //   mkt  the relay catalog: VN, US, CME, FX, macro (bc_chart_univ_mkt_v1) VN:HPG, US:AAPL, FUT:ES, FX:EURUSD, M:DXY
+  // Cached parts are added synchronously when this file loads, so saved layouts and watchlists resolve at once.
+  const WEEK = 7 * 86400000;
+  const PARTS = {
+    hl: {
+      key: 'bc_chart_univ_hl_v1',
+      fetch: () => hlPost({ type: 'meta' }).then((m) => m.universe.map((u) => (u.isDelisted ? [u.name, 1] : [u.name]))),
+      add: (rows) => addDynamic(rows.filter((r) => /^[A-Za-z0-9]{1,20}$/.test(r[0])).map(([c, del]) => ({ id: 'HL:' + c.toUpperCase(), disp: c, short: c, name: c + '-USD perp' + (del ? ' · delisted' : ''), cat: 'crypto', provider: 'hyperliquid', ref: c, exch: 'HL' }))),
+    },
+    bn: {
+      key: 'bc_chart_univ_v1', legacy: (c) => (c && c.v === 1 ? c.crypto : null),
+      fetch: () => getJSON(BN_REST.map((b) => b + '/ticker/price')).then((rows) => rows.filter((r) => /USDT$/.test(r.symbol) && !/(UP|DOWN|BULL|BEAR)USDT$/.test(r.symbol) && +r.price > 0)
+        .map((r) => ({ id: r.symbol, name: r.symbol.replace(/USDT$/, '') + ' / Tether', cat: 'crypto', provider: 'binance', ref: r.symbol, short: r.symbol.replace(/USDT$/, '') }))),
+      add: (rows) => addDynamic(rows),
+    },
+    mkt: {
+      key: 'bc_chart_univ_mkt_v1',
+      fetch: () => mktGet('/symbols').then((d) => d.rows),
+      add: (rows) => addDynamic(rows.map(([id, name, exch, cat, extra]) => {
+        const pfx = String(id).split(':')[0]; const disp = String(id).slice(pfx.length + 1);
+        return { id, disp, name, exch, cat, provider: 'market', ref: id, session: extra && extra !== 'd' ? extra : MKT_SESSION[pfx], daily: extra === 'd' };
+      })),
+    },
+  };
+  const ORDER = ['hl', 'bn', 'mkt'];
+  function readPart(name) {
+    const P = PARTS[name];
+    try {
+      const c = JSON.parse(localStorage.getItem(P.key) || 'null');
+      if (c && c.v === 2 && Array.isArray(c.rows)) return c;
+      const old = P.legacy && P.legacy(c); if (old) return { v: 2, ts: c.ts, rows: old };
+    } catch (e) { /* storage blocked */ }
+    return null;
+  }
+  const hydrated = {};
+  ORDER.forEach((n) => { const c = readPart(n); if (c) { try { PARTS[n].add(c.rows); hydrated[n] = c.ts; } catch (e) { /* bad cache */ } } });
   let univP = null;
   function loadUniverse() {
     if (univP) return univP;
-    try { const c = JSON.parse(localStorage.getItem(UNIV_KEY) || 'null'); if (c && c.v === 1 && Date.now() - c.ts < 7 * 86400000) { addDynamic(c.crypto || []); univP = Promise.resolve(SYMBOLS); return univP; } } catch (e) { /* storage blocked */ }
-    univP = getJSON(BN_REST.map((b) => b + '/ticker/price')).then((rows) => {
-      const crypto = rows.filter((r) => /USDT$/.test(r.symbol) && !/(UP|DOWN|BULL|BEAR)USDT$/.test(r.symbol) && +r.price > 0)
-        .map((r) => ({ id: r.symbol, name: r.symbol.replace(/USDT$/, '') + ' / Tether', cat: 'crypto', provider: 'binance', ref: r.symbol, short: r.symbol.replace(/USDT$/, '') }));
-      addDynamic(crypto);
-      try { localStorage.setItem(UNIV_KEY, JSON.stringify({ v: 1, ts: Date.now(), crypto })); } catch (e) { /* quota */ }
-      return SYMBOLS;
-    }).catch(() => SYMBOLS);
+    univP = Promise.all(ORDER.map((n) => {
+      if (hydrated[n] && Date.now() - hydrated[n] < WEEK) return null;
+      return PARTS[n].fetch().then((rows) => {
+        PARTS[n].add(rows);
+        try { localStorage.setItem(PARTS[n].key, JSON.stringify({ v: 2, ts: Date.now(), rows })); } catch (e) { /* quota */ }
+      }).catch(() => null);
+    })).then(() => SYMBOLS);
     return univP;
   }
   // pause every WebSocket while the page is hidden; resume re-subscribes

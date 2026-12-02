@@ -266,6 +266,31 @@
       (f === '' || String(o.sym).toLowerCase().includes(f) || String(o.name || '').toLowerCase().includes(f) || String(o.exchange || '').toLowerCase().includes(f) || String(o.alt || '').toLowerCase().includes(f)));
   }
 
+  // Ranked symbol search: category/source filter, then exact ticker > ticker prefix > ticker contains > id/alias contains >
+  // name contains > exchange equals. Accents are folded (hoa phat = Hòa Phát). Ties: source priority, shorter ticker, input order.
+  // Rows: {sym, disp?, name, alt?, exchange?, cat, src}.
+  const SRC_PRIO = { HL: 0, VN: 1, US: 2, BN: 3, CME: 4, FX: 5, MACRO: 6 };
+  const foldTxt = (s) => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/gi, 'd').toLowerCase();
+  function searchRank(universe, q, cat = 'all', src = 'all') {
+    const f = foldTxt(q).trim();
+    const hits = [];
+    (universe || []).forEach((o, i) => {
+      if ((cat !== 'all' && o.cat !== cat) || (src !== 'all' && o.src !== src)) return;
+      const d = foldTxt(o.disp || o.sym);
+      let r = 0;
+      if (f) {
+        if (d === f) r = 0; else if (d.startsWith(f)) r = 1; else if (d.includes(f)) r = 2;
+        else if (foldTxt(o.sym).includes(f) || foldTxt(o.alt).includes(f)) r = 3;
+        else if (foldTxt(o.name).includes(f)) r = 4;
+        else if (foldTxt(o.exchange) === f) r = 5;
+        else return;
+      }
+      hits.push({ o, r, i, p: SRC_PRIO[o.src] == null ? 9 : SRC_PRIO[o.src], l: d.length });
+    });
+    if (f) hits.sort((a, b) => a.r - b.r || a.p - b.p || a.l - b.l || a.i - b.i);
+    return hits.map((h) => h.o);
+  }
+
   // ---------- market hours ----------
   function marketLive(kind, nowSec) {
     const d = new Date(nowSec * 1000); const wd = d.getUTCDay(); const mins = d.getUTCHours() * 60 + d.getUTCMinutes();
@@ -427,7 +452,7 @@
     WEEK_ANCHOR, bucketStart, nextBucket, aggregate, gateMinSec, tfAllowed, resolveTf, favToggle, customTfAdd,
     TFVIS_LIMITS, tfVisible, tfVisClean, pricePrecision, hudDecimals, fmtHud, fmtVol, fmtDur, fmtCountdown, countdownRemaining,
     pctChange, measure, bgLum, FIB_LEVELS, FIB_EXT_LEVELS, FIB_FAN_LEVELS, FIB_TIME, HARMONIC, harmonicLegValid, GANN_FAN, GANN_BOX, FLAG_COLORS,
-    normalizeSymbol, classifySymbol, parseDeepLink, splitTokens, dedupeSyms, applyWatchlistShare, searchFilter, marketLive,
+    normalizeSymbol, classifySymbol, parseDeepLink, splitTokens, dedupeSyms, applyWatchlistShare, searchFilter, searchRank, marketLive,
     TEMPLATES, DEFAULT_CELL_SYMS, tplTree, tplCount, treeLeaves, atrLast, boxSize, renko, lineBreak, kagi, pnf, mtfTrend, dayPct,
   };
 });

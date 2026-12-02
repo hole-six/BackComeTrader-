@@ -233,8 +233,8 @@ export class Market {
   }
 }
 
-// Yahoo sends float32 noise (351.19000244140625): keep 8 significant digits
-const px = (x) => +(+x).toPrecision(8);
+// Yahoo sends float32 values (359.0499877929688): float32 carries ~7 significant digits, keep 7
+const px = (x) => +(+x).toPrecision(7);
 
 /** Sort by time and merge duplicate times (the live partial point repeats the forming bar). */
 function dedupe(bars) {

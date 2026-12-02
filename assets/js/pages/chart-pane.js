@@ -32,7 +32,7 @@
     const rgba = ctx.rgba;
     const PX = window.BCPine;
     // market-session family of the symbol: fx (forex / metals / energy / indices: Sun 17:00 → Fri 17:00 New York), usstock, daily, crypto
-    const sessionKind = () => (SYM.provider === 'ratio' ? 'ratio' : SYM.kind === 'daily' ? 'daily' : ['forex', 'commodity', 'index'].includes(SYM.cat) ? 'fx' : SYM.cat === 'stock' ? 'usstock' : 'crypto');
+    const sessionKind = () => (SYM.provider === 'ratio' ? 'ratio' : SYM.kind === 'daily' ? 'daily' : SYM.session ? SYM.session : ['forex', 'commodity', 'index'].includes(SYM.cat) ? 'fx' : SYM.cat === 'stock' ? 'usstock' : 'crypto'); // SYM.session: vn | usstock | fx | idx (relay symbols)
     const sessionLive = (now) => (PX ? PX.sessionLive(sessionKind(), now, CORE) : true);
 
     // ---------- chart ----------
@@ -221,7 +221,7 @@
       const s = cell().s;
       if (wm) { try { wm.detach(); } catch (e) { /* noop */ } wm = null; }
       if (!s.watermark) return;
-      try { wm = LWC.createTextWatermark(chart.panes()[0], { horzAlign: 'center', vertAlign: 'center', lines: [{ text: SYM.short || SYM.id, color: rgba(TH.ink, (s.wmOpacity || 13) / 100), fontSize: 72, fontStyle: 'bold' }, { text: CORE.tfLabel(tf()), color: rgba(TH.ink, (s.wmOpacity || 13) / 100), fontSize: 22 }] }); } catch (e) { /* older engine */ }
+      try { wm = LWC.createTextWatermark(chart.panes()[0], { horzAlign: 'center', vertAlign: 'center', lines: [{ text: SYM.disp || SYM.short || SYM.id, color: rgba(TH.ink, (s.wmOpacity || 13) / 100), fontSize: 72, fontStyle: 'bold' }, { text: CORE.tfLabel(tf()), color: rgba(TH.ink, (s.wmOpacity || 13) / 100), fontSize: 22 }] }); } catch (e) { /* older engine */ }
     }
 
     // ---------- indicators ----------
@@ -370,8 +370,8 @@
     }
     function renderLegend() {
       const f = feed(); const s = cell().s; const many = ctx.tplCount() > 1;
-      const srcLbl = SYM.provider === 'ratio' ? T.ratio : f.fallback ? f.label + ' — ' + T.proxy : DATA.providers[f.provider].label;
-      legendEl.innerHTML = `<div class="ch-lhead"><span class="ch-pdot"></span><button type="button" class="ch-lsym" data-la="sym">${esc(SYM.short && SYM.provider === 'ratio' ? SYM.short : SYM.id)}</button><span class="ch-ldot">·</span><span class="ch-ltf">${esc(CORE.tfLabel(tf()))}</span><span class="ch-ldot">·</span><span class="ch-lsrc${f.fallback ? ' is-proxy' : ''}" title="${esc((f.note || {})[LANG] || '')}">${esc(srcLbl)}</span>
+      const srcLbl = SYM.provider === 'ratio' ? T.ratio : f.fallback ? f.label + ' — ' + T.proxy : f.srcLabel || DATA.providers[f.provider].label;
+      legendEl.innerHTML = `<div class="ch-lhead"><span class="ch-pdot"></span><button type="button" class="ch-lsym" data-la="sym">${esc(SYM.provider === 'ratio' ? SYM.short : SYM.disp || SYM.id)}</button><span class="ch-ldot">·</span><span class="ch-ltf">${esc(CORE.tfLabel(tf()))}</span><span class="ch-ldot">·</span><span class="ch-lsrc${f.fallback ? ' is-proxy' : ''}" title="${esc((f.note || {})[LANG] || '')}">${esc(srcLbl)}</span>
         ${isNonTime() ? `<span class="ch-ltype">${esc(T['t_' + cell().type] || cell().type)}</span>` : ''}
         <span class="ch-lhead-act">${many ? `<button type="button" data-la="max" title="${esc(T.maximize)}">${ic(ctx.S.maxed === i ? 'compress' : 'expand')}</button>` : ''}<button type="button" class="p2-gear" data-la="gear" title="${esc(T.chartSettings)}">${ic('gear')}</button></span></div>
         <div class="ch-ohlc"></div>
@@ -462,7 +462,7 @@
       if (eff !== cell().tf) { cell().tf = eff; if (want !== eff) ctx.toast(T.tfFallback.replace('{tf}', CORE.tfLabel(want))); }
       DP = SYM.dp != null ? SYM.dp : 2;
       ctx.onSymbol(api);
-      setState('loading'); hasMore = SYM.provider !== 'ecb'; lastShown = null; daily = null; viewReady = false;
+      setState('loading'); hasMore = true; lastShown = null; daily = null; viewReady = false;
       if (layers) { layers.detach(); layers.load(); }
       drawings.load(ctx.loadDraw(SYM.id)); drawings.setHidden(!!cell().drawsHidden);
       try {
@@ -490,8 +490,7 @@
     function startLive() {
       stopLive();
       if (!bars.length || ctx.hidden()) return;
-      const f = feed();
-      if (f.provider === 'ecb' || SYM.provider === 'ratio') return;
+      if (SYM.provider === 'ratio') return;
       unLive = DATA.subscribeBars(SYM.id, tf(), onLive);
     }
     function stopLive() { if (unLive) { unLive(); unLive = null; } }
@@ -576,7 +575,7 @@
     function tick(nowSec) {
       const s = cell().s;
       const sig = chart.panes().map((q) => q.getHeight()).join(','); if (sig !== paneSig) { paneSig = sig; layoutPaneLegends(); }
-      if (s.countdown === false || !disp.length || !mainSeries || isNonTime() || feed().provider === 'ecb' || SYM.provider === 'ratio' || !sessionLive(nowSec)) { cdEl.hidden = true; return; }
+      if (s.countdown === false || !disp.length || !mainSeries || isNonTime() || SYM.daily || SYM.provider === 'ratio' || !sessionLive(nowSec)) { cdEl.hidden = true; return; }
       const last = disp[disp.length - 1];
       const left = PX && sessionKind() === 'fx' && tfSec() >= 86400 ? PX.fxCountdown(tfSec(), nowSec) : CORE.countdownRemaining(tf(), nowSec);
       const y = mainSeries.priceToCoordinate(last.close);
@@ -622,7 +621,7 @@
       if (sz.w && sz.h) x.drawImage(dc, 0, 0, dc.width, dc.height, 0, hh, sz.w * ratio, sz.h * ratio);
       x.font = `600 ${15 * ratio}px ${TH.font}`; x.textBaseline = 'middle'; x.fillStyle = TH.ink;
       const last = bars[bars.length - 1];
-      x.fillText(`${SYM.short && SYM.provider === 'ratio' ? SYM.short : SYM.id} · ${CORE.tfLabel(tf())} · ${SYM.provider === 'ratio' ? T.ratio : DATA.providers[feed().provider].label}${last ? '   ' + fmt(last.close) : ''}`, 14 * ratio, hh / 2);
+      x.fillText(`${SYM.provider === 'ratio' ? SYM.short : SYM.disp || SYM.id} · ${CORE.tfLabel(tf())} · ${SYM.provider === 'ratio' ? T.ratio : feed().srcLabel || DATA.providers[feed().provider].label}${last ? '   ' + fmt(last.close) : ''}`, 14 * ratio, hh / 2);
       x.textAlign = 'right'; x.fillStyle = TH.accent; x.font = `700 ${15 * ratio}px ${TH.font}`; x.fillText(ctx.brand, c.width - 14 * ratio, hh / 2);
       return c;
     }

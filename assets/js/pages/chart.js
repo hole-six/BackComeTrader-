@@ -81,9 +81,10 @@
   S = sanitize(S);
   // one-shot URL params: ?sym=&tf= (deep link), ?wl=&wlname= (share), ?chrome=0 (embed), ?hubtheme=light|dark
   const qs = new URLSearchParams(location.search);
+  let pendingSym = null;
   {
     const dl = CORE.parseDeepLink(location.search); const c = S.cells[S.active];
-    if (dl.sym && DATA.resolve(dl.sym)) { c.sym = DATA.resolve(dl.sym).id; }
+    if (dl.sym && DATA.resolve(dl.sym)) { c.sym = DATA.resolve(dl.sym).id; } else if (dl.sym) pendingSym = dl.sym; // resolved after loadUniverse
     if (dl.tf) { const t = CORE.normTf(dl.tf) || dl.tf; if (CORE.isTf(t)) { c.tf = t; c.wantTf = t; } }
     if (qs.get('wl')) { const r = CORE.applyWatchlistShare(location.search, S.watchlists, S.activeWl); S.watchlists = r.lists; S.activeWl = r.activeIndex; }
     const sh = window.BCPine ? window.BCPine.shareDecode(location.search) : {};
@@ -176,7 +177,7 @@
       return d.toLocaleString(LOC, Object.assign({ day: '2-digit', month: '2-digit', year: '2-digit', hour: '2-digit', minute: '2-digit', hour12: false }, o));
     } catch (e) { return d.toISOString().slice(0, 16).replace('T', ' '); }
   }
-  const symLabel = (s) => (s ? (s.provider === 'ratio' ? s.short : s.id) : '');
+  const symLabel = (s) => (s ? (s.provider === 'ratio' ? s.short : s.disp || s.id) : '');
   const fmtQuote = (id, v) => { const s = DATA.resolve(id); if (v == null || isNaN(v)) return '—'; const src = s && s.cat === 'forex' ? 'forex' : 'crypto'; return CORE.fmtHud(v, src, s && s.dp != null ? s.dp : undefined); };
 
   // ---------- panes & layout ----------
@@ -347,7 +348,7 @@
     const ty = TYPES.find((x) => x[0] === c.type) || TYPES[0];
     $('#ch-type-ic').innerHTML = ic(ty[1]); $('#ch-type-lbl').textContent = T['ts_' + c.type] || T['t_' + c.type];
     $('#ch-layout-ic').innerHTML = tplIcon(S.tpl);
-    $('#ch-live-dot').classList.toggle('is-live', !!p.bars.length && sym && sym.provider !== 'ecb' && sym.provider !== 'ratio' && p.sessionLive(Date.now() / 1000));
+    $('#ch-live-dot').classList.toggle('is-live', !!p.bars.length && sym && sym.provider !== 'ratio' && p.sessionLive(Date.now() / 1000));
     const n = ALERTS.filter((a) => a.active).length; const badge = $('#ch-alert-n'); badge.textContent = n || ''; badge.hidden = !n;
     $('#ch-undo').disabled = false;
   }
@@ -580,7 +581,7 @@
       const s = DATA.resolve(r.sym); if (!s) return `<li class="ch-wli is-bad" data-idx="${r.idx}"><span class="ch-wls"><b>${esc(r.sym)}</b><small>${esc(T.noSymbol)}</small></span><span></span><span></span><button type="button" class="ch-wlx" data-rm="${r.idx}" aria-label="${esc(T.remove)}">${ic('x')}</button></li>`;
       const flag = S.wlFlags[s.id];
       return `<li class="ch-wli${s.id === cur ? ' is-on' : ''}" data-sym="${esc(s.id)}" data-idx="${r.idx}" draggable="true"${flag ? ` style="--flag:${flag}"` : ''}>
-        <span class="ch-wls"><b>${esc(symLabel(s) === s.id && s.short && s.provider === 'binance' ? s.short : symLabel(s))}</b>${S.wlFullName ? `<small>${esc(LANG === 'vi' && s.vi ? s.vi : s.name)}</small>` : ''}</span>
+        <span class="ch-wls"><b>${esc(!s.disp && s.short && s.provider === 'binance' ? s.short : symLabel(s))}</b>${S.wlFullName ? `<small>${esc(LANG === 'vi' && s.vi ? s.vi : s.name)}</small>` : ''}</span>
         <span class="ch-wlp" data-q="last"></span><span class="ch-wlc" data-q="chg"></span>
         <button type="button" class="ch-wlx" data-rm="${r.idx}" aria-label="${esc(T.remove)}">${ic('x')}</button></li>`;
     }).join('') || `<li class="ch-sempty">${esc(T.wlEmpty)}</li>`;
@@ -595,7 +596,7 @@
   }
   function renderChips() {
     const cur = activePane() ? activePane().cell.sym : '';
-    $('#ch-wl-chips').innerHTML = wlSyms().map((x) => { const s = DATA.resolve(x); if (!s) return ''; return `<button type="button" class="ch-wchip${s.id === cur ? ' is-on' : ''}" data-sym="${esc(s.id)}"><b>${esc(s.short && s.provider === 'binance' ? s.short : symLabel(s))}</b><span class="ch-wlc" data-q="chg"></span></button>`; }).join('') + `<button type="button" class="ch-wchip ch-wchip-add" data-wladd aria-label="${esc(T.addSymbol)}">${ic('plus')}</button>`;
+    $('#ch-wl-chips').innerHTML = wlSyms().map((x) => { const s = DATA.resolve(x); if (!s) return ''; return `<button type="button" class="ch-wchip${s.id === cur ? ' is-on' : ''}" data-sym="${esc(s.id)}"><b>${esc(!s.disp && s.short && s.provider === 'binance' ? s.short : symLabel(s))}</b><span class="ch-wlc" data-q="chg"></span></button>`; }).join('') + `<button type="button" class="ch-wchip ch-wchip-add" data-wladd aria-label="${esc(T.addSymbol)}">${ic('plus')}</button>`;
     for (const id of Object.keys(quotes)) paintQuote(id);
   }
   function markWlActive() { const cur = activePane() ? activePane().cell.sym : ''; $$('#ch-wl li[data-sym], #ch-wl-chips [data-sym]').forEach((li) => li.classList.toggle('is-on', li.dataset.sym === cur)); }
@@ -736,8 +737,9 @@
   }
   function updateSource() {
     const p = activePane(); if (!p) return; const SYM = p.sym; const f = DATA.feedOf(SYM);
-    const stream = f.provider !== 'ecb' && SYM.provider !== 'ratio'; const live = stream && p.sessionLive(Date.now() / 1000);
-    $('#ch-src').innerHTML = `<span class="ch-live-dot${live ? ' is-live' : ''}"></span>${esc(T.source)}: <b>${esc(SYM.provider === 'ratio' ? T.ratio + ' · ' + SYM.legs.join(' / ') : f.fallback ? f.label : DATA.providers[f.provider].label + ' · ' + f.ref)}</b> · ${esc(live ? T.live : stream ? T.mktClosed : T.delayed)}${f.fallback ? ` · <em>${esc(T.proxy)}</em>` : ''}`;
+    const stream = SYM.provider !== 'ratio'; const live = stream && p.sessionLive(Date.now() / 1000);
+    const srcTxt = SYM.provider === 'ratio' ? T.ratio + ' · ' + SYM.legs.map((l) => symLabel(DATA.resolve(l)) || l).join(' / ') : f.fallback ? f.label : f.provider === 'market' ? f.srcLabel + ' · ' + symLabel(SYM) : DATA.providers[f.provider].label + ' · ' + f.ref;
+    $('#ch-src').innerHTML = `<span class="ch-live-dot${live ? ' is-live' : ''}"></span>${esc(T.source)}: <b>${esc(srcTxt)}</b> · ${esc(live ? T.live : stream ? T.mktClosed : T.delayed)}${f.fallback ? ` · <em>${esc(T.proxy)}</em>` : ''}`;
   }
   function syncAll() { syncTopbar(); renderInfo(); updateSource(); renderWatchlist(); syncRail(); }
 
@@ -897,10 +899,15 @@
   }
 
   // ---------- symbol search ----------
-  const SRC_CHIPS = [['all', T.allSrc], ['HL', 'Hyperliquid'], ['BN', 'Binance'], ['ECB', 'ECB']];
-  const CAT_CHIPS = ['all', 'crypto', 'forex', 'stock', 'commodity', 'index'];
+  // sources: HL (Hyperliquid perps), Binance, FX / VN / US / CME / Macro (BackComTrader relay, /api/market)
+  const SRC_CHIPS = [['all', T.allSrc], ['HL', 'HL'], ['BN', 'Binance'], ['FX', 'FX'], ['VN', 'VN'], ['US', 'US'], ['CME', 'CME'], ['MACRO', T.srcMacro || 'Macro']];
+  const CAT_CHIPS = ['all', 'crypto', 'forex', 'stock', 'commodity', 'index', 'macro'];
+  let univCache = { n: -1, rows: [] };
   function universe() {
-    return DATA.SYMBOLS.map((s) => ({ sym: s.id, name: (LANG === 'vi' && s.vi ? s.vi + ' · ' : '') + s.name, cat: s.cat, src: s.src, exchange: DATA.providers[s.provider] ? DATA.providers[s.provider].label : '', alt: [s.short, s.ref].filter(Boolean).join(' '), s }));
+    if (univCache.n === DATA.SYMBOLS.length) return univCache.rows;
+    const rows = DATA.SYMBOLS.map((s) => ({ sym: s.id, disp: s.disp || s.id, name: (LANG === 'vi' && s.vi ? s.vi + ' · ' : '') + s.name, cat: s.cat, src: s.src, exchange: s.exch || s.src, alt: [s.short, s.ref].filter(Boolean).join(' '), s }));
+    univCache = { n: DATA.SYMBOLS.length, rows };
+    return rows;
   }
   function openSearch(initial, addMode) {
     DATA.loadUniverse().then(() => { if (!dlg.hidden && $('#ch-sq')) render(); });
@@ -915,11 +922,10 @@
     const caretEnd = () => { try { const n = input.value.length; input.setSelectionRange(n, n); } catch (e) { /* noop */ } };
     if (window.innerWidth > 768 || initial) { input.focus(); caretEnd(); setTimeout(() => { if (document.activeElement !== input) { input.focus(); caretEnd(); } }, 30); }
     const cur = activePane() ? activePane().cell.sym : '';
-    const rowHtml = (o, k) => { const inWl = wlSyms().some((x) => (DATA.resolve(x) || {}).id === o.sym); return `<li class="ch-sitem${k === sel ? ' is-sel' : ''}${o.sym === cur ? ' is-cur' : ''}" data-i="${k}" role="option"><span class="ch-src-tag" data-tag="${esc(o.src)}">${esc(o.src)}</span><b>${esc(o.s.short && o.s.provider === 'binance' && o.s.dyn ? o.s.id : o.sym)}</b><span class="ch-sname">${esc(o.name)}</span><span class="ch-cat">${esc(T[o.cat] || o.cat)}</span><button type="button" class="ch-star${inWl ? ' is-on' : ''}" data-wl="${esc(o.sym)}" title="${esc(T.watchlist)}">${ic('star')}</button></li>`; };
+    const rowHtml = (o, k) => { const inWl = wlSyms().some((x) => (DATA.resolve(x) || {}).id === o.sym); return `<li class="ch-sitem${k === sel ? ' is-sel' : ''}${o.sym === cur ? ' is-cur' : ''}" data-i="${k}" role="option"><span class="ch-src-tag" data-tag="${esc(o.src)}">${esc(o.exchange)}</span><b>${esc(o.disp)}</b><span class="ch-sname">${esc(o.name)}</span><span class="ch-cat">${esc(T[o.cat] || o.cat)}</span><button type="button" class="ch-star${inWl ? ' is-on' : ''}" data-wl="${esc(o.sym)}" title="${esc(T.watchlist)}">${ic('star')}</button></li>`; };
     function render() {
       const q = input.value.trim();
-      items = CORE.searchFilter(universe(), q, cat, src);
-      const f = q.toLowerCase(); if (f) items.sort((a, b) => (b.sym.toLowerCase().startsWith(f) ? 1 : 0) - (a.sym.toLowerCase().startsWith(f) ? 1 : 0));
+      items = CORE.searchRank(universe(), q, cat, src); // exact ticker > ticker prefix > ticker contains > name contains
       sel = Math.min(sel, Math.max(0, items.length - 1)); shown = Math.min(60, items.length);
       listEl.innerHTML = items.slice(0, shown).map(rowHtml).join('') || `<li class="ch-sempty">${esc(T.notFound)}</li>`;
       listEl.scrollTop = 0;
@@ -1523,7 +1529,7 @@ LIMITS: 8 custom indicators per chart, 8 s per run, no fetch / DOM / storage ins
   }
   function syncClock() { clockEl.hidden = S.clockOn === false; }
   function tick() {
-    if (Math.floor(Date.now() / 1000) % 30 === 0) { const ap = activePane(); if (mtfState.codes) mtfPaint(ap); updateSource(); if (ap) $('#ch-live-dot').classList.toggle('is-live', !!ap.bars.length && ap.sym.provider !== 'ecb' && ap.sym.provider !== 'ratio' && ap.sessionLive(Date.now() / 1000)); }
+    if (Math.floor(Date.now() / 1000) % 30 === 0) { const ap = activePane(); if (mtfState.codes) mtfPaint(ap); updateSource(); if (ap) $('#ch-live-dot').classList.toggle('is-live', !!ap.bars.length && ap.sym.provider !== 'ratio' && ap.sessionLive(Date.now() / 1000)); }
     let t; try { t = new Date().toLocaleTimeString(LOC, Object.assign({ hour12: false }, tzOpt())); } catch (e) { t = new Date().toISOString().slice(11, 19); }
     clockEl.innerHTML = `${t} <small>${esc(tzName())}</small>`;
     const now = Date.now() / 1000; panes.forEach((p) => p && p.tick(now));
@@ -1609,7 +1615,7 @@ LIMITS: 8 custom indicators per chart, 8 s per run, no fetch / DOM / storage ins
   renderRail(); renderFavBar(); renderGrid(); renderWatchlist(); syncAll(); refreshQuoteSubs(true); refreshMtf(); save(); syncClock();
   $('#ch-mtf-toggle').setAttribute('aria-pressed', S.mtf);
   panes.forEach((p) => p && p.drawings.setLocked(S.drawLocked));
-  DATA.loadUniverse().then(() => renderWatchlist());
+  DATA.loadUniverse().then(() => { renderWatchlist(); if (pendingSym && DATA.resolve(pendingSym)) setSymbol(DATA.resolve(pendingSym).id); pendingSym = null; });
 
   // public facade (tests + console): the active pane
   window.BCChart = {

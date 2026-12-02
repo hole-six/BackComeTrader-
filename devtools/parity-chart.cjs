@@ -144,8 +144,8 @@ async function phaseBrowser() {
     await p.keyboard.press('Escape');
     await p.keyboard.type('4h'); await p.keyboard.press('Enter'); await waitPane();
     check('typed timeframe "4h" + Enter', (await S()).tf === '4h');
-    await p.evaluate(() => BCChart.setSymbol('AUDUSD')); await waitPane();
-    check('TF gate: daily-only ECB symbol falls back to 1D, intraday pills disabled (C-TF-5)', await p.evaluate(() => BCChart.layout.tf === '1d' && document.querySelector('#ch-tfs [data-tf="1h"]').disabled));
+    await p.evaluate(() => BCChartData.loadUniverse().then(() => BCChart.setSymbol('FUT:CC'))); await waitPane(); // relay symbol with daily bars only
+    check('TF gate: daily-only symbol (FUT:CC) falls back to 1D, intraday pills disabled (C-TF-5)', await p.evaluate(() => BCChart.layout.tf === '1d' && document.querySelector('#ch-tfs [data-tf="1h"]').disabled));
     await p.evaluate(() => BCChart.setSymbol('BTCUSDT')); await waitPane();
     check('wanted TF restored when switching back to a 24/7 symbol', (await S()).tf === '4h', await S());
   });
@@ -367,7 +367,7 @@ async function phaseBrowser() {
 
   await step('search', async () => {
     await p.mouse.click(700, 500); await p.keyboard.press('e'); await p.waitForSelector('#ch-sq'); await p.keyboard.type('th'); await sleep(250);
-    check('typing a letter opens search; "eth" lists ETHUSDT first (C-SYM-1/2)', await p.evaluate(() => document.querySelector('#ch-slist .ch-sitem b').textContent === 'ETHUSDT'));
+    check('typing a letter opens search; "eth" ranks the exact ticker first (HL ETH), ETHUSDT listed (C-SYM-1/2)', await p.evaluate(() => { const r = [...document.querySelectorAll('#ch-slist .ch-sitem')].map((li) => li.querySelector('b').textContent); return r[0] === 'ETH' && r.includes('ETHUSDT'); }));
     await p.fill('#ch-sq', 'zzqqxx'); await sleep(250);
     check('no match → "Không tìm thấy" (C-ERR-1)', await p.evaluate(() => document.querySelector('#ch-slist .ch-sempty').textContent === 'Không tìm thấy'));
     await p.fill('#ch-sq', ''); await p.click('#ch-ssrc [data-src="BN"]'); await sleep(250);

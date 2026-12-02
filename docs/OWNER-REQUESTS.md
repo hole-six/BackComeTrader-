@@ -44,6 +44,7 @@ brokers 73/73, promos 245/245, blog 53/53, chart 173/173, chart hub 77/77.
 ## Chart & library
 - ✅ Chart features parity with Turtle (logged-out + logged-in REA)
 - ✅ Chart hub bottom tab bar like Turtle, all 8 tabs + Khác LIVE (commit 9985ee1, 88/88 live checks). Server data jobs for Phân tích (VN/US stocks), News feed, BĐS and option-chain GEX are still to build (backend)
+- ✅ Chart symbol search finds as many symbols as the reference: every Hyperliquid perp (HL:, delisted kept), Binance USDT pairs, VN stocks + indices (HOSE/HNX/UPCOM with company names), US stocks/ETFs (~2 700), CME futures, forex and macro series through our relay /api/market; chips Tất cả · Crypto · Forex · Cổ phiếu · Hàng hóa · Chỉ số · Vĩ mô and Mọi nguồn · HL · Binance · FX · VN · US · CME · Vĩ mô; rows show the exchange tag; ranking exact > prefix > contains > name ("hp" → HPOS, HPG, HHP, PHP, HPE, HPQ, MCHP, DOC). Verified with devtools/verify-chart-market.cjs (14/14, local build + live /api)
 - ✅ Library reader + RSS
 
 ## Accounts, backend, ops
