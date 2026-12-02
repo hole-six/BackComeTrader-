@@ -49,6 +49,28 @@ function wire(key, lang, html, ctx) {
     const c = data(ctx, lang, 'partnerform');
     if (c) html = html.replace(/<form class="([^"]*)"/, `<form class="$1" action="/api/consult" method="post" data-partner-form='${esc(JSON.stringify(c.copy))}' data-channels='${esc(JSON.stringify(consultChannels(lang)))}' data-ok="pt-form-ok"`);
   }
+  return upgrade(key, lang, html);
+}
+
+// UPGRADE-GUIDE (2026-12-01): Muse 3D icons in feature/empty-state slots of 40px+ (docs/brand/muse/MAPPING.md).
+// CSS: assets/css/pages/static-upgrade.css (.su-ic, .su-hero, .su-empty).
+const museImg = (name, size, alt = '', eager = false) => `<img src="/assets/img/icons3d/${name}.webp" alt="${esc(alt)}" width="${size}" height="${size}"${eager ? ' fetchpriority="high"' : ' loading="lazy"'} decoding="async">`;
+const VIP_ICONS = ['bc-ic-rebate-256', 'bc-ic-coins-256', 'bc-ic-support-256', 'bc-ic-promo-256']; // max rebate, volume bonus, 1:1 support, VIP gifts
+const VIP_HERO_ALT = {
+  vi: 'Cá voi vàng 3D bên những đồng xu, biểu tượng chương trình ưu đãi Whale/VIP của BackComTrader',
+  en: 'Gold 3D whale over a spill of coins, the symbol of the BackComTrader Whale/VIP programme',
+};
+const COMING_SOON = { vi: 'Sắp ra mắt', en: 'Coming soon' }; // the source shows its unrendered [bc_coming_soon] shortcode here
+function upgrade(key, lang, html) {
+  if (key === 'vip') {
+    let i = 0;
+    html = html.replace(/<span class="st-txt-84"><svg[\s\S]*?<\/svg><\/span>/g, (m) => (i < VIP_ICONS.length ? `<span class="st-txt-84 su-ic">${museImg(VIP_ICONS[i++], 56)}</span>` : m))
+      .replace(/<img src="\/assets\/img\/home\/wp\/2025\/12\/bitcoin-king\.png" alt="[^"]*"([^>]*?)class="st-img-37"/, `<img src="/assets/img/icons3d/bc-hero-vip.webp" alt="${esc(VIP_HERO_ALT[lang])}"$1class="st-img-37 su-hero"`);
+  }
+  if (key === 'copy') {
+    html = html.replace(/<span aria-hidden="true" class="st-txt-86"><svg[\s\S]*?<\/svg><\/span><p class="st-text-45">\[bc_coming_soon[^\]]*\]<\/p>/,
+      `<span aria-hidden="true" class="st-txt-86 su-ic">${museImg('bc-ic-copy-trade-256', 96)}</span><p class="st-text-45 su-empty">${esc(COMING_SOON[lang])}</p>`);
+  }
   return html;
 }
 
@@ -81,7 +103,7 @@ export default async function (ctx) {
       const page = ctx.renderPage({
         lang, url, title: m.title, description: m.description,
         body: `<main id="main" class="st-main st-gen page-${key}">${html}</main>`,
-        css: ['/assets/css/pages/home.css'], js: ['/assets/js/pages/home.js'], bodyClass: `page-${key}`, chrome: 'full',
+        css: ['/assets/css/pages/home.css', '/assets/css/pages/static-upgrade.css'], js: ['/assets/js/pages/home.js'], bodyClass: `page-${key}`, chrome: 'full',
         alternates: PAGES[key],
       });
       const schema = schemaFor(ctx, key, lang, url, html);

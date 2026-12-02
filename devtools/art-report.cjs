@@ -32,7 +32,7 @@ for (const [dir, b] of Object.entries(before)) {
 console.log('  total'.padEnd(24), MB(tb).padStart(10), '->', MB(ta).padStart(10));
 
 // 100-image sample, spread over every kind that changed pixels (re-encodes are left out: they look the same)
-const want = { cover: 30, wordmark: 40, ad: 4, promo: 6, 'tool-card': 4, guide: 10, lamboea: 6 };
+const want = { cover: 30, wordmark: 37, ad: 4, promo: 6, 'tool-card': 4, guide: 10, lamboea: 6, 'app-shot': 2, avatar: 1 };
 const pick = [];
 for (const [k, n] of Object.entries(want)) {
   const list = Object.keys(all).filter((u) => all[u].kind === k && fs.existsSync(L.abs(u)));

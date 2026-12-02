@@ -1,0 +1,65 @@
+# systemd unit for the BackComTrader API (server/). Install:
+#   sudo cp deploy/backcomtrader-api.service /etc/systemd/system/
+#   sudo systemctl daemon-reload && sudo systemctl enable --now backcomtrader-api
+# Code lives in /var/www/backcomtrader/api (a copy of the repo's server/ folder incl. node_modules from `npm ci --omit=dev`).
+# Runtime: its own Node 24 in /opt/node24 (the system Node 18 belongs to other sites). bash deploy/deploy-api.sh installs both.
+# Secrets: /etc/backcomtrader/api.env (root:root, mode 600), read by systemd before dropping to User=deploy.
+# Data: /var/lib/backcomtrader (StateDirectory, owned by deploy) holds app.db and uploads/ (UPLOAD_DIR default).
+
+[Unit]
+Description=BackComTrader API (auth, rebates, wallets, admin) on 127.0.0.1:4700
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=deploy
+Group=deploy
+WorkingDirectory=/var/www/backcomtrader/api
+EnvironmentFile=/etc/backcomtrader/api.env
+Environment=NODE_ENV=production
+Environment=PATH=/opt/node24/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin
+# Never the system node: /usr/bin/node is Node 18 and lacks node:sqlite.
+ExecStart=/opt/node24/bin/node /var/www/backcomtrader/api/index.mjs
+Restart=always
+RestartSec=3
+TimeoutStopSec=15
+KillSignal=SIGTERM
+
+# Writable state
+StateDirectory=backcomtrader
+StateDirectoryMode=0750
+UMask=0077
+
+# Hardening
+NoNewPrivileges=true
+CapabilityBoundingSet=
+AmbientCapabilities=
+PrivateTmp=true
+PrivateDevices=true
+ProtectSystem=strict
+ProtectHome=read-only
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectKernelLogs=true
+ProtectControlGroups=true
+ProtectClock=true
+ProtectHostname=true
+ProtectProc=invisible
+ProcSubset=pid
+RestrictNamespaces=true
+RestrictRealtime=true
+RestrictSUIDSGID=true
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+LockPersonality=true
+SystemCallArchitectures=native
+SystemCallFilter=@system-service
+SystemCallErrorNumber=EPERM
+# V8's JIT needs writable+executable memory, so MemoryDenyWriteExecute must stay off for Node.
+MemoryDenyWriteExecute=false
+LimitNOFILE=65536
+MemoryMax=768M
+TasksMax=256
+
+[Install]
+WantedBy=multi-user.target

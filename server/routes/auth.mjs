@@ -1,0 +1,318 @@
+// /api/auth/*: Google OAuth (code + PKCE + nonce), email/password register / verify / login / forgot / reset, me, logout.
+import { HttpError, ok, fail, redirect, readJson, addCookie, serializeCookie, safeNext } from '../lib/http.mjs';
+import { hashPassword, verifyPassword, randomId, pkcePair, seal, unseal, safeEqual } from '../lib/crypto.mjs';
+import { buildAuthUrl, exchangeCode, verifyIdToken, GoogleError } from '../lib/google.mjs';
+import { URL_RE, EMAIL_RE } from '../lib/users.mjs';
+import { fmtTime, describeUa } from '../mail/templates.mjs';
+
+const VERIFY_TTL_MS = 48 * 3600 * 1000;
+const RESET_TTL_MS = 60 * 60 * 1000;
+const OAUTH_TTL_MS = 10 * 60 * 1000;
+const DEVICE_COOKIE_MAX_AGE = 400 * 24 * 3600;
+const MIN = 60 * 1000;
+
+// A real scrypt hash of a random password: verifying against it costs the same as a real user (no timing oracle).
+let DUMMY_HASH = null;
+const dummyHash = async () => (DUMMY_HASH ||= await hashPassword(randomId(16)));
+
+const str = (v) => (typeof v === 'string' ? v : '');
+const obj = (v) => (v && typeof v === 'object' && !Array.isArray(v) ? v : {});
+
+export function pickLocale(body, req) {
+  const l = str(body && body.locale).toLowerCase();
+  if (l === 'vi' || l === 'en') return l;
+  return /^en\b/i.test(String(req.headers['accept-language'] || '')) ? 'en' : 'vi';
+}
+
+export function passwordErrors(pw) {
+  const e = [];
+  if (!pw) return ['required'];
+  if (pw.length < 8) e.push('min');
+  if (pw.length > 128) e.push('max');
+  if (!/[A-Z]/.test(pw)) e.push('uppercase');
+  if (!/[a-z]/.test(pw)) e.push('lowercase');
+  if (!/[0-9]/.test(pw)) e.push('number');
+  return e;
+}
+
+export function registerAuthRoutes(route, app) {
+  const { config, users, sessions, mailer, limiter, log } = app;
+  const origin = config.appOrigin;
+  const links = {
+    verify: (t) => `${origin}/api/auth/verify?token=${encodeURIComponent(t)}`,
+    reset: (t) => `${origin}/app/auth/reset-password?token=${encodeURIComponent(t)}`,
+    dashboard: `${origin}/app/dashboard`,
+    forgot: `${origin}/app/forgot-password`,
+  };
+  const deviceCookie = config.secureCookies ? '__Host-bct_dev' : 'bct_dev';
+  const oauthCookie = config.secureCookies ? '__Host-bct_oauth' : 'bct_oauth';
+
+  const limited = (ctx, key, limit, windowMs) => {
+    const r = limiter.hit(key, limit, windowMs);
+    if (!r.allowed) throw new HttpError(429, 'too_many_requests', { headers: { 'Retry-After': String(r.retryAfter) }, data: { retry_after: r.retryAfter } });
+  };
+
+  const requireMail = () => {
+    if (!mailer.configured) throw new HttpError(503, 'mail_not_configured');
+  };
+
+  function sendVerification(user) {
+    const token = users.issueToken(user.id, 'verify', VERIFY_TTL_MS);
+    mailer.send('verify', { to: user.email, locale: user.locale, data: { name: user.name, url: links.verify(token), hours: 48 } });
+  }
+
+  function sendReset(user, reason) {
+    users.revokeTokens(user.id, 'reset');
+    const token = users.issueToken(user.id, 'reset', RESET_TTL_MS);
+    mailer.send('password-reset', { to: user.email, locale: user.locale, data: { name: user.name, url: links.reset(token), minutes: 60, reason } });
+  }
+
+  /** Start a session (rotating any previous one) and send the new-sign-in alert when the device or IP is new. */
+  function signIn(ctx, user, { persistent, method }) {
+    const old = sessions.resolve(ctx.req, null, ctx.cookies);
+    if (old) sessions.destroy(old.rawId);
+    sessions.create(ctx.res, user.id, { persistent, ip: ctx.ip, userAgent: ctx.ua });
+    let deviceId = /^[A-Za-z0-9_-]{20,64}$/.test(ctx.cookies[deviceCookie] || '') ? ctx.cookies[deviceCookie] : null;
+    if (!deviceId) {
+      deviceId = randomId(24);
+      addCookie(ctx.res, serializeCookie(deviceCookie, deviceId, { maxAge: DEVICE_COOKIE_MAX_AGE, secure: config.secureCookies, path: '/' }));
+    }
+    const seen = users.recordSignIn(user.id, { deviceId, ip: ctx.ip });
+    if (!seen.firstEver && (seen.newDevice || seen.newIp)) {
+      mailer.trySend('login-alert', {
+        to: user.email, locale: user.locale,
+        data: { name: user.name, time: fmtTime(app.now(), user.locale), ip: ctx.ip, device: describeUa(ctx.ua), method, resetUrl: links.forgot },
+      });
+    }
+  }
+
+  app.signIn = signIn;
+
+  // ------------------------------------------------------------------------------------------------ providers
+  route('GET', '/api/auth/providers', (ctx) => ok(ctx.res, {
+    google: config.google.configured,
+    password: true,
+    register: mailer.configured,
+  }));
+
+  // ------------------------------------------------------------------------------------------------ Google
+  function googleStart(ctx) {
+    if (!config.google.configured) return fail(ctx.res, 503, 'google_not_configured');
+    const q = ctx.url.searchParams;
+    const next = safeNext(q.get('next') || q.get('callbackUrl'), origin);
+    const locale = q.get('locale') === 'en' ? 'en' : q.get('locale') === 'vi' ? 'vi' : null;
+    const state = randomId(24);
+    const nonce = randomId(24);
+    const { verifier, challenge } = pkcePair();
+    const payload = { s: state, n: nonce, v: verifier, next, r: q.get('remember') === '0' ? 0 : 1, l: locale, exp: app.now() + OAUTH_TTL_MS };
+    addCookie(ctx.res, serializeCookie(oauthCookie, seal(app.keys.oauth, payload), {
+      maxAge: OAUTH_TTL_MS / 1000, secure: config.secureCookies, sameSite: 'Lax', path: '/',
+    }));
+    redirect(ctx.res, buildAuthUrl(config.google, { state, nonce, challenge, locale }));
+  }
+  route('GET', '/api/auth/google', googleStart);
+  route('GET', '/api/auth/google/start', googleStart); // app.backcom.io's path (?locale=&remember=&ref=)
+
+  route('GET', '/api/auth/google/callback', async (ctx) => {
+    if (!config.google.configured) return fail(ctx.res, 503, 'google_not_configured');
+    const q = ctx.url.searchParams;
+    const back = (code) => redirect(ctx.res, `/app/login?error=${encodeURIComponent(code)}`);
+    const raw = ctx.cookies[oauthCookie];
+    addCookie(ctx.res, serializeCookie(oauthCookie, '', { maxAge: 0, secure: config.secureCookies, path: '/' }));
+    if (q.get('error')) return back(q.get('error') === 'access_denied' ? 'google_access_denied' : 'google_failed');
+    const st = raw ? unseal(app.keys.oauth, raw) : null;
+    if (!st || st.exp < app.now() || !q.get('state') || !safeEqual(st.s, q.get('state')) || !q.get('code')) return back('google_state');
+
+    let claims;
+    try {
+      const tok = await exchangeCode(config.google, { code: q.get('code'), verifier: st.v, fetchImpl: app.fetchImpl });
+      claims = await verifyIdToken(tok.id_token, { jwks: app.jwks, clientId: config.google.clientId, nonce: st.n, now: app.now });
+    } catch (e) {
+      if (!(e instanceof GoogleError)) throw e;
+      log.warn?.(`[auth] google callback rejected: ${e.code} ${e.message}`);
+      return back(e.code === 'email_unverified' ? 'google_email_unverified' : 'google_failed');
+    }
+
+    const email = String(claims.email).toLowerCase();
+    let user = users.byGoogleSub(claims.sub);
+    let created = false;
+    if (!user) {
+      const existing = users.byEmail(email);
+      if (existing) {
+        // An unverified password account may have been registered by someone else with this address:
+        // Google has now proven ownership, so drop that unproven password and its sessions before linking.
+        if (!existing.email_verified_at && existing.password_hash) {
+          users.setPassword(existing.id, null);
+          sessions.destroyAllForUser(existing.id);
+        }
+        users.linkGoogle(existing.id, { sub: claims.sub, picture: claims.picture, name: claims.name });
+        user = users.byId(existing.id);
+      } else {
+        user = users.create({
+          email, name: claims.name || email.split('@')[0], firstName: claims.given_name || null, lastName: claims.family_name || null,
+          avatar: claims.picture || null, googleSub: claims.sub, locale: st.l || (String(claims.locale || '').startsWith('en') ? 'en' : 'vi'), verified: true,
+        });
+        created = true;
+      }
+    }
+    if (user.status !== 'active') return back('account_disabled');
+    if (user.two_factor_enabled && app.twoFactorTempToken) {
+      // Second factor: a short sealed cookie carries the pending sign-in; the login page posts the code to /api/2fa/verify.
+      addCookie(ctx.res, serializeCookie(app.twoFactorCookie, app.twoFactorTempToken(user, { persistent: st.r !== 0, method: 'google', next: safeNext(st.next, origin) }), {
+        maxAge: 300, secure: config.secureCookies, sameSite: 'Lax', path: '/',
+      }));
+      return redirect(ctx.res, '/app/login?two_factor=1');
+    }
+    signIn(ctx, user, { persistent: st.r !== 0, method: 'google' });
+    if (created) mailer.trySend('welcome', { to: user.email, locale: user.locale, data: { name: user.name, url: links.dashboard } });
+    redirect(ctx.res, safeNext(st.next, origin));
+  });
+
+  // ------------------------------------------------------------------------------------------------ register
+  route('POST', '/api/auth/register', async (ctx) => {
+    const b = await readJson(ctx.req);
+    if (!b || typeof b !== 'object' || Array.isArray(b)) return fail(ctx.res, 400, 'badBody');
+    const firstName = str(b.first_name).trim();
+    const lastName = str(b.last_name).trim();
+    const name = (str(b.name).trim() || [firstName, lastName].filter(Boolean).join(' ')).replace(/\s+/g, ' ');
+    const email = str(b.email).trim().toLowerCase();
+    const password = str(b.password);
+    const errors = {};
+    if (!name) errors.name = ['required'];
+    else if (name.length > 80 || URL_RE.test(name)) errors.name = ['invalid'];
+    if (!email) errors.email = ['required'];
+    else if (email.length > 191 || !EMAIL_RE.test(email)) errors.email = ['invalid'];
+    const pwErr = passwordErrors(password);
+    if (pwErr.length) errors.password = pwErr;
+    if (b.password_confirmation !== undefined && str(b.password_confirmation) !== password) errors.password_confirmation = ['mismatch'];
+    if (Object.keys(errors).length) return fail(ctx.res, 422, 'validation_failed', errors);
+
+    requireMail();
+    limited(ctx, `register:${ctx.ip}`, 10, 60 * MIN);
+    const locale = pickLocale(b, ctx.req);
+    const existing = users.byEmail(email);
+    if (!existing) {
+      const user = users.create({ email, name, firstName: firstName || null, lastName: lastName || null, passwordHash: await hashPassword(password), locale });
+      const referrer = users.byReferralCode(b.referral_code || b.ref);
+      if (referrer && referrer.id !== user.id) app.db.prepare('UPDATE users SET referred_by = ? WHERE id = ? AND referred_by IS NULL').run(referrer.id, user.id);
+      sendVerification(user);
+    } else if (limiter.hit(`register-mail:${existing.id}`, 3, 60 * MIN).allowed) {
+      // Same answer as a new sign-up (no account enumeration); the real owner gets a useful e-mail instead.
+      if (!existing.email_verified_at && existing.password_hash) sendVerification(existing);
+      else sendReset(existing, 'exists');
+    }
+    ok(ctx.res, { email }, 'verification_sent', 201);
+  });
+
+  // ------------------------------------------------------------------------------------------------ verify
+  route('GET', '/api/auth/verify', (ctx) => {
+    const wantsJson = /application\/json/.test(String(ctx.req.headers.accept || '')) && !/text\/html/.test(String(ctx.req.headers.accept || ''));
+    const r = users.consumeToken(ctx.url.searchParams.get('token'), 'verify');
+    let user = r.userId ? users.byId(r.userId) : null;
+    // Mail scanners often pre-open links: a used token for an already verified user still counts as success.
+    const success = user && (!r.error || (r.error === 'used' && user.email_verified_at));
+    if (!success) {
+      const code = r.error === 'expired' ? 'expired' : 'invalid';
+      return wantsJson ? fail(ctx.res, 400, 'invalid_token', { token: [code] }) : redirect(ctx.res, `/app/auth/verify-email?error=${code}`);
+    }
+    if (!user.email_verified_at) {
+      users.markVerified(user.id);
+      user = users.byId(user.id);
+      mailer.trySend('welcome', { to: user.email, locale: user.locale, data: { name: user.name, url: links.dashboard } });
+    }
+    if (wantsJson) return ok(ctx.res, { user: users.toPublic(user) }, 'email_verified');
+    const signedIn = sessions.resolve(ctx.req, ctx.res, ctx.cookies);
+    redirect(ctx.res, signedIn && signedIn.user_id === user.id ? '/app/dashboard?verified=1' : '/app/login?verified=1');
+  });
+
+  route('POST', '/api/auth/verify/resend', async (ctx) => {
+    const b = obj(await readJson(ctx.req));
+    const email = str(b.email).trim().toLowerCase();
+    requireMail();
+    if (email && limiter.hit(`resend:${ctx.ip}:${email}`, 3, 60 * MIN).allowed) {
+      const u = users.byEmail(email);
+      if (u && !u.email_verified_at && u.password_hash && u.status === 'active') sendVerification(u);
+    }
+    ok(ctx.res, null, 'verification_sent');
+  });
+
+  // ------------------------------------------------------------------------------------------------ login
+  route('POST', '/api/auth/login', async (ctx) => {
+    const b = obj(await readJson(ctx.req));
+    const email = str(b.email).trim().toLowerCase();
+    const password = str(b.password);
+    const errors = {};
+    if (!email) errors.email = ['required'];
+    if (!password) errors.password = ['required'];
+    if (Object.keys(errors).length) return fail(ctx.res, 422, 'validation_failed', errors);
+
+    const pairKey = `login:${ctx.ip}:${email}`;
+    limited(ctx, `login-ip:${ctx.ip}`, 50, 15 * MIN);
+    limited(ctx, pairKey, 10, 15 * MIN);
+
+    const user = users.byEmail(email);
+    const valid = await verifyPassword(password, user && user.password_hash ? user.password_hash : await dummyHash());
+    if (!user || !user.password_hash || !valid) return fail(ctx.res, 401, 'invalid_credentials', { email: ['invalid_credentials'] });
+    if (user.status !== 'active') return fail(ctx.res, 403, 'account_disabled');
+    if (!user.email_verified_at) return fail(ctx.res, 403, 'email_not_verified', null, { email: user.email });
+
+    limiter.reset(pairKey);
+    const persistent = b.remember !== false && b.remember !== 0 && b.remember !== '0';
+    if (user.two_factor_enabled && app.twoFactorTempToken) {
+      return ok(ctx.res, { two_factor_required: true, temp_token: app.twoFactorTempToken(user, { persistent, method: 'password' }) }, 'two_factor_required');
+    }
+    signIn(ctx, user, { persistent, method: 'password' });
+    ok(ctx.res, { user: users.toPublic(users.byId(user.id)) }, 'login_ok');
+  });
+
+  // ------------------------------------------------------------------------------------------------ forgot / reset
+  route('POST', '/api/auth/forgot', async (ctx) => {
+    const b = obj(await readJson(ctx.req));
+    const email = str(b.email).trim().toLowerCase();
+    requireMail();
+    // Always 200: never reveal whether an account exists. Silent per-IP+email throttle.
+    if (email && EMAIL_RE.test(email) && limiter.hit(`forgot:${ctx.ip}:${email}`, 3, 60 * MIN).allowed
+      && limiter.hit(`forgot-ip:${ctx.ip}`, 20, 60 * MIN).allowed) {
+      const u = users.byEmail(email);
+      if (u && u.status === 'active') sendReset(u);
+    }
+    ok(ctx.res, null, 'reset_sent');
+  });
+
+  route('POST', '/api/auth/reset', async (ctx) => {
+    const b = obj(await readJson(ctx.req));
+    const password = str(b.password);
+    limited(ctx, `reset:${ctx.ip}`, 20, 15 * MIN);
+    const errors = {};
+    const pwErr = passwordErrors(password);
+    if (pwErr.length) errors.password = pwErr;
+    if (b.password_confirmation !== undefined && str(b.password_confirmation) !== password) errors.password_confirmation = ['mismatch'];
+    if (!str(b.token)) errors.token = ['required'];
+    if (Object.keys(errors).length) return fail(ctx.res, 422, 'validation_failed', errors);
+
+    const r = users.consumeToken(b.token, 'reset');
+    if (r.error) return fail(ctx.res, 400, 'invalid_token', { token: [r.error === 'expired' ? 'expired' : 'invalid'] });
+    const user = users.byId(r.userId);
+    if (!user || user.status !== 'active') return fail(ctx.res, 400, 'invalid_token', { token: ['invalid'] });
+    users.setPassword(user.id, await hashPassword(password));
+    users.markVerified(user.id); // the reset link proved ownership of the address
+    users.revokeTokens(user.id, 'reset');
+    sessions.destroyAllForUser(user.id);
+    sessions.clearCookie(ctx.res);
+    ok(ctx.res, null, 'password_reset');
+  });
+
+  // ------------------------------------------------------------------------------------------------ me / logout
+  route('GET', '/api/auth/me', (ctx) => {
+    const user = ctx.user();
+    if (!user) return fail(ctx.res, 401, 'unauthenticated');
+    ok(ctx.res, { user: users.toPublic(user) });
+  });
+
+  route('POST', '/api/auth/logout', (ctx) => {
+    const s = ctx.session();
+    if (s) sessions.destroy(s.rawId);
+    sessions.clearCookie(ctx.res);
+    ok(ctx.res, null, 'logged_out');
+  });
+}

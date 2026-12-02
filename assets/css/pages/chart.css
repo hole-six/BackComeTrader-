@@ -656,3 +656,68 @@ body.page-chart > header, body.page-chart > .site-header { flex: none; }
 .ch-mtf-fab[data-k="downtrend"] { border-color: var(--color-down); }
 .ch-mtf-fab[data-k="sideways"] { border-color: var(--color-warn); }
 @media (max-width: 820px) { .ch-dlg-box.is-cc { width: 100%; } .ch-app.mtf-sheet .ch-mtf-gauge { max-width: 240px; } .ch-app.mtf-sheet .ch-mtf-label { font-size: 15px; } .ch-app.mtf-sheet .ch-mtf-detail { font-size: 13px; } }
+
+/* ===================== refine pass (docs/brand/UPGRADE-GUIDE.md, 2026-12-01): pro-terminal finish =====================
+   Appended overrides only: same layout, same behaviour. Numbers use the number face (Inter + tabular figures),
+   floating surfaces get the shared depth stack, gold stays on the one active thing per control. */
+.ch-app { --ch-hi: inset 0 1px 0 color-mix(in srgb, var(--color-ink) 6%, transparent); }
+:where(.ch-app) :focus-visible { outline-offset: 2px; }
+/* chrome: a 1px top highlight so the bars read as raised panels over the canvas */
+.ch-top, .ch-status, .ch-tools, .ch-side { box-shadow: var(--ch-hi); }
+.ch-btn, .ch-icon, .ch-pill, .ch-tool, .ch-sym, .ch-chip, .ch-mi, .ch-wli, .ch-tpl, .ch-iitem, .ch-sitem { transition: background-color .15s var(--ease-out), color .15s var(--ease-out), border-color .15s var(--ease-out), box-shadow .15s var(--ease-out); }
+.ch-btn:active, .ch-icon:active, .ch-pill:active, .ch-tool:active { transform: translateY(1px); }
+.ch-icon[aria-pressed="true"] { background: var(--color-accent-faint); }
+/* timeframe strip: one segmented well, the active frame is a raised gold-edged key */
+.ch-tfs { gap: 2px; padding: 3px; margin-left: 6px; border-left: 0; border-radius: calc(var(--radius-md) + 3px); background: var(--color-well); box-shadow: inset 0 0 0 1px var(--color-hairline); }
+.ch-pill { height: 28px; font-family: var(--font-num); font-feature-settings: var(--num-features); }
+.ch-pill.is-on { box-shadow: inset 0 0 0 1px var(--color-accent-edge), 0 1px 2px -1px var(--color-shade-glow); }
+.ch-tf-more { font-family: var(--font-num); font-feature-settings: var(--num-features); }
+.ch-tf-more.is-on { box-shadow: inset 0 0 0 1px var(--color-accent-edge); }
+/* menus: softer radius, depth stack, quick 120ms rise; group headers become eyebrows with a short gold bar */
+.ch-menu { border-radius: var(--radius-xl); box-shadow: var(--ch-hi), 0 18px 40px -12px var(--color-shade-glow), 0 2px 6px -2px var(--color-shade-glow); animation: ch-rise .12s var(--ease-out); }
+@keyframes ch-rise { from { opacity: 0; transform: translateY(-4px); } }
+.ch-mh { display: flex; align-items: center; gap: 7px; color: var(--color-ink-4); }
+.ch-mh::before { content: ""; width: 10px; height: 2px; border-radius: 2px; background: var(--color-accent); flex: none; }
+.ch-mi.is-on { box-shadow: inset 2px 0 0 var(--color-accent); }
+.ch-tpl.is-on { box-shadow: inset 0 0 0 1px var(--color-accent-edge); }
+/* dialogs: depth stack + a thin gold gradient hairline across the top edge */
+.ch-dlg-box { position: relative; border-color: var(--color-hairline); box-shadow: var(--ch-hi), 0 30px 60px -20px var(--color-shade-glow), 0 0 0 1px color-mix(in srgb, var(--color-shade) 25%, transparent); }
+.ch-dlg-box::before { content: ""; position: absolute; z-index: 1; left: 0; right: 0; top: 0; height: 1px; pointer-events: none; background: linear-gradient(90deg, transparent, var(--color-accent-edge) 30%, var(--color-accent) 50%, var(--color-accent-edge) 70%, transparent); opacity: .85; }
+.ch-dlg-head { padding-top: 16px; }
+.ch-dlg-head h2 { font-size: 17px; }
+.ch-tab { transition: color .15s var(--ease-out), border-color .15s var(--ease-out); }
+.ch-tab:hover { color: var(--color-ink); }
+/* symbol search: category tags go neutral so gold is left for the current symbol and favourites */
+.ch-sitem .ch-cat { background: var(--color-surface-3); color: var(--color-ink-4); }
+.ch-sitem.is-sel { box-shadow: inset 2px 0 0 var(--color-accent); }
+.ch-sempty { display: grid; justify-items: center; gap: 6px; padding: 18px 16px 22px; }
+.ch-sempty::before { content: ""; width: 84px; height: 84px; background: url("../../img/icons3d/bc-empty-state.webp") center / contain no-repeat; }
+/* legend + watchlist + info: every figure in the number face with tabular digits */
+.ch-ohlc, .ch-lv, .ch-lyr-v, .ch-wlp, .ch-wlc, .ch-info-px span, .ch-info-dl dd, .ch-mtf-v, .ch-clock, .ch-tpl-n { font-family: var(--font-num); font-feature-settings: var(--num-features); font-variant-numeric: tabular-nums; }
+.ch-ohlc { font-size: 12px; }
+.ch-lsym { font-size: 14.5px; }
+.ch-wl-cols { padding-top: 2px; font-weight: 600; letter-spacing: .07em; }
+.ch-wl-cols, .ch-wli { grid-template-columns: minmax(0, 1fr) 92px 66px 22px; }
+.ch-wlp { font-size: 12.5px; font-weight: 500; color: var(--color-ink-2); }
+.ch-wlc { justify-self: end; font-size: 11.5px; font-weight: 600; padding: 2px 6px; border-radius: 6px; }
+.ch-wlc.up { background: var(--color-up-soft); }
+.ch-wlc.dn { background: var(--color-down-soft); }
+.ch-wchip .ch-wlc { background: none; padding: 0; }
+.ch-wli { transition: background-color .15s var(--ease-out); }
+.ch-info-px span { font-size: 24px; letter-spacing: -.025em; }
+.ch-cat { border-radius: 6px; }
+.ch-rebate-card { box-shadow: var(--ch-hi); transition: border-color .16s var(--ease-out), transform .16s var(--ease-out); }
+.ch-rebate-card:hover { transform: translateY(-2px); }
+.ch-mtf-card { box-shadow: var(--ch-hi); }
+/* floating toolbars share the menu depth */
+.ch-dtb, .ch-favbar { border-radius: var(--radius-xl); box-shadow: var(--ch-hi), 0 12px 30px -12px var(--color-shade-glow); }
+/* short desktop screens: compact the MTF gauge so the watchlist and rebate card are not squeezed */
+@media (min-width: 821px) and (max-height: 960px) { .ch-mtf-gauge { max-width: 132px; } .ch-mtf { padding-top: 8px; padding-bottom: 8px; } .ch-info { padding-top: 10px; padding-bottom: 10px; } }
+@media (max-width: 820px) {
+  .ch-tfs { margin-left: 2px; padding: 2px; }
+  .ch-dlg-box::before { left: 24px; right: 24px; }
+  /* bottom nav: active tab gets a short gold bar on its top edge */
+  .ch-mnav > * { position: relative; }
+  .ch-app.tools-open .ch-mnav [data-m=draw]::before, .ch-app.sheet-open .ch-mnav [data-m=wl]::before { content: ""; position: absolute; top: 0; left: 50%; width: 22px; height: 2px; margin-left: -11px; border-radius: 0 0 2px 2px; background: var(--color-accent); }
+}
+@media (prefers-reduced-motion: reduce) { .ch-menu { animation: none; } .ch-rebate-card:hover { transform: none; } }

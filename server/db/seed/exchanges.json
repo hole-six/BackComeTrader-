@@ -1,0 +1,537 @@
+{
+ "generated": "2026-12-02",
+ "source": "src/data/brokers.json",
+ "exchanges": [
+  {
+   "slug": "exness",
+   "name": "Exness",
+   "broker_type": "forex",
+   "logo": "/assets/img/brokers/wp-content/uploads/2026/01/exness-300x300.jpeg",
+   "website": "https://www.exness.com",
+   "order_id": 1,
+   "rate_pct": 100,
+   "ref_code": "backcomio",
+   "auto_link": "https://go.backcom.io/exness?utm_source=web-en&utm_medium=hub_table&utm_campaign=broker-exness",
+   "tutorial_url": null,
+   "rules": {
+    "kind": "forex",
+    "ib_share_pct": 100,
+    "unit": "USD/lot",
+    "cadence": "daily"
+   },
+   "partner_codes": [
+    {
+     "code": "backcomio",
+     "link": "https://go.backcom.io/exness?utm_source=web-en&utm_medium=hub_table&utm_campaign=broker-exness",
+     "label": "web-en",
+     "is_default": true
+    }
+   ]
+  },
+  {
+   "slug": "xm",
+   "name": "XM",
+   "broker_type": "forex",
+   "logo": "/assets/img/brokers/wp-content/uploads/2025/12/xm-300x300.png",
+   "website": "https://www.xm.com",
+   "order_id": 2,
+   "rate_pct": 90,
+   "ref_code": "BCGLOBAL",
+   "auto_link": "https://go.backcom.io/xm?utm_source=web-en&utm_medium=hub_table&utm_campaign=broker-xm",
+   "tutorial_url": null,
+   "rules": {
+    "kind": "forex",
+    "ib_share_pct": 90,
+    "unit": "USD/lot",
+    "cadence": "daily"
+   },
+   "partner_codes": [
+    {
+     "code": "BCGLOBAL",
+     "link": "https://go.backcom.io/xm?utm_source=web-en&utm_medium=hub_table&utm_campaign=broker-xm",
+     "label": "web-en",
+     "is_default": true
+    }
+   ]
+  },
+  {
+   "slug": "vantage",
+   "name": "Vantage",
+   "broker_type": "forex",
+   "logo": "/assets/img/brokers/wp-content/uploads/2026/03/idQAXq_VIl_logos.webp",
+   "website": "https://www.vantagemarkets.com",
+   "order_id": 3,
+   "rate_pct": 100,
+   "ref_code": "supervip",
+   "auto_link": "https://go.backcom.io/vantage-cao?utm_source=web-en&utm_medium=hub_table&utm_campaign=broker-vantage",
+   "tutorial_url": null,
+   "rules": {
+    "kind": "forex",
+    "ib_share_pct": 100,
+    "unit": "USD/lot",
+    "cadence": "daily"
+   },
+   "partner_codes": [
+    {
+     "code": "supervip",
+     "link": "https://go.backcom.io/vantage-cao?utm_source=web-en&utm_medium=hub_table&utm_campaign=broker-vantage",
+     "label": "web-en",
+     "is_default": true
+    }
+   ]
+  },
+  {
+   "slug": "hfm",
+   "name": "HFM",
+   "broker_type": "forex",
+   "logo": "/assets/img/brokers/wp-content/uploads/2025/05/hfm-300x300.jpg",
+   "website": "https://www.hfm.com",
+   "order_id": 4,
+   "rate_pct": 100,
+   "ref_code": "p9o7f2ai25",
+   "auto_link": "https://go.backcom.io/hfmmarkup?utm_source=web-en&utm_medium=hub_table&utm_campaign=broker-hfm",
+   "tutorial_url": null,
+   "rules": {
+    "kind": "forex",
+    "ib_share_pct": 100,
+    "unit": "USD/lot",
+    "cadence": "daily"
+   },
+   "partner_codes": [
+    {
+     "code": "p9o7f2ai25",
+     "link": "https://go.backcom.io/hfmmarkup?utm_source=web-en&utm_medium=hub_table&utm_campaign=broker-hfm",
+     "label": "web-en",
+     "is_default": true
+    }
+   ]
+  },
+  {
+   "slug": "ecmarkets",
+   "name": "ECMarkets",
+   "broker_type": "forex",
+   "logo": "/assets/img/brokers/wp-content/uploads/2026/04/ec-markets-300x300.jpeg",
+   "website": "https://www.ecmarkets.sc",
+   "order_id": 5,
+   "rate_pct": 100,
+   "ref_code": "8M5BL",
+   "auto_link": "https://go.backcom.io/ecmarkets?utm_source=web-en&utm_medium=hub_table&utm_campaign=broker-ecmarkets",
+   "tutorial_url": null,
+   "rules": {
+    "kind": "forex",
+    "ib_share_pct": 100,
+    "unit": "USD/lot",
+    "cadence": "instant"
+   },
+   "partner_codes": [
+    {
+     "code": "8M5BL",
+     "link": "https://go.backcom.io/ecmarkets?utm_source=web-en&utm_medium=hub_table&utm_campaign=broker-ecmarkets",
+     "label": "web-en",
+     "is_default": true
+    }
+   ]
+  },
+  {
+   "slug": "icmarkets",
+   "name": "IC Markets",
+   "broker_type": "forex",
+   "logo": "/assets/img/brokers/wp-content/uploads/2026/08/ICMarkets-300x300.png",
+   "website": "https://www.icmarkets.com",
+   "order_id": 6,
+   "rate_pct": 100,
+   "ref_code": "95095",
+   "auto_link": "https://go.backcom.io/icmarkets?utm_source=web-en&utm_medium=hub_table&utm_campaign=broker-icmarkets",
+   "tutorial_url": null,
+   "rules": {
+    "kind": "forex",
+    "ib_share_pct": 100,
+    "per_lot_usd": 4,
+    "unit": "USD/lot",
+    "cadence": "monthly"
+   },
+   "partner_codes": [
+    {
+     "code": "95095",
+     "link": "https://go.backcom.io/icmarkets?utm_source=web-en&utm_medium=hub_table&utm_campaign=broker-icmarkets",
+     "label": "web-en",
+     "is_default": true
+    }
+   ]
+  },
+  {
+   "slug": "vtmarkets",
+   "name": "VTMarkets",
+   "broker_type": "forex",
+   "logo": "/assets/img/brokers/wp-content/uploads/2026/04/vtmarkets.png",
+   "website": "https://www.vtmarkets.com",
+   "order_id": 7,
+   "rate_pct": 100,
+   "ref_code": "0kpZyuRX",
+   "auto_link": "https://go.backcom.io/vtmarkets?utm_source=web-en&utm_medium=hub_table&utm_campaign=broker-vtmarkets",
+   "tutorial_url": null,
+   "rules": {
+    "kind": "forex",
+    "ib_share_pct": 100,
+    "unit": "USD/lot",
+    "cadence": "daily"
+   },
+   "partner_codes": [
+    {
+     "code": "0kpZyuRX",
+     "link": "https://go.backcom.io/vtmarkets?utm_source=web-en&utm_medium=hub_table&utm_campaign=broker-vtmarkets",
+     "label": "web-en",
+     "is_default": true
+    }
+   ]
+  },
+  {
+   "slug": "ultima",
+   "name": "Ultima",
+   "broker_type": "forex",
+   "logo": "/assets/img/brokers/wp-content/uploads/2025/12/ultima-300x300.jpeg",
+   "website": "https://www.ultimamarkets.com",
+   "order_id": 8,
+   "rate_pct": 100,
+   "ref_code": "BX0KiiF3",
+   "auto_link": "https://go.backcom.io/ultima2pips?utm_source=web-en&utm_medium=hub_table&utm_campaign=broker-ultima",
+   "tutorial_url": null,
+   "rules": {
+    "kind": "forex",
+    "ib_share_pct": 100,
+    "unit": "USD/lot",
+    "cadence": "daily"
+   },
+   "partner_codes": [
+    {
+     "code": "BX0KiiF3",
+     "link": "https://go.backcom.io/ultima2pips?utm_source=web-en&utm_medium=hub_table&utm_campaign=broker-ultima",
+     "label": "web-en",
+     "is_default": true
+    }
+   ]
+  },
+  {
+   "slug": "tickmill",
+   "name": "Tickmill",
+   "broker_type": "forex",
+   "logo": "/assets/img/brokers/media/2026/11/tickmill-logo.webp",
+   "website": "https://www.tickmill.com",
+   "order_id": 9,
+   "rate_pct": 100,
+   "ref_code": "IB91051307_MT",
+   "auto_link": "https://go.backcom.io/tickmill?utm_source=web-en&utm_medium=hub_table&utm_campaign=broker-tickmill",
+   "tutorial_url": null,
+   "rules": {
+    "kind": "forex",
+    "ib_share_pct": 100,
+    "unit": "USD/lot",
+    "cadence": "weekly"
+   },
+   "partner_codes": [
+    {
+     "code": "IB91051307_MT",
+     "link": "https://go.backcom.io/tickmill?utm_source=web-en&utm_medium=hub_table&utm_campaign=broker-tickmill",
+     "label": "web-en",
+     "is_default": true
+    }
+   ]
+  },
+  {
+   "slug": "tmgm",
+   "name": "TMGM",
+   "broker_type": "forex",
+   "logo": "/assets/img/brokers/media/2026/11/tmgm-logo.webp",
+   "website": "https://www.tmgm.com",
+   "order_id": 10,
+   "rate_pct": 100,
+   "ref_code": "IB1750391361F",
+   "auto_link": "https://go.backcom.io/tmgm-standard?utm_source=web-en&utm_medium=hub_table&utm_campaign=broker-tmgm",
+   "tutorial_url": null,
+   "rules": {
+    "kind": "forex",
+    "ib_share_pct": 100,
+    "unit": "USD/lot",
+    "cadence": "daily"
+   },
+   "partner_codes": [
+    {
+     "code": "IB1750391361F",
+     "link": "https://go.backcom.io/tmgm-standard?utm_source=web-en&utm_medium=hub_table&utm_campaign=broker-tmgm",
+     "label": "web-en",
+     "is_default": true
+    }
+   ]
+  },
+  {
+   "slug": "okx",
+   "name": "OKX",
+   "broker_type": "crypto",
+   "logo": "/assets/img/brokers/wp-content/uploads/2025/06/okx-logo-300x300.png",
+   "website": "https://www.okx.com",
+   "order_id": 11,
+   "rate_pct": 50,
+   "ref_code": "VIPBACKCOM",
+   "auto_link": "https://go.backcom.io/okx?utm_source=web-en&utm_medium=hub_table&utm_campaign=broker-okx",
+   "tutorial_url": "/en/okx#how-to",
+   "rules": {
+    "kind": "crypto",
+    "total_pct": 50,
+    "exchange_pct": 20,
+    "backcom_pct": 30,
+    "commission_pct": 30,
+    "cadence": "weekly",
+    "mode": "approve",
+    "up_to": false
+   },
+   "partner_codes": [
+    {
+     "code": "VIPBACKCOM",
+     "link": "https://go.backcom.io/okx?utm_source=web-en&utm_medium=hub_table&utm_campaign=broker-okx",
+     "label": "web-en",
+     "is_default": true
+    }
+   ]
+  },
+  {
+   "slug": "bybit",
+   "name": "Bybit",
+   "broker_type": "crypto",
+   "logo": "/assets/img/brokers/wp-content/uploads/2025/07/bybit-logo-white-1-300x300.png",
+   "website": "https://www.bybit.com",
+   "order_id": 12,
+   "rate_pct": 50,
+   "ref_code": "VIPBACKCOM",
+   "auto_link": "https://go.backcom.io/bybit?utm_source=web-en&utm_medium=hub_table&utm_campaign=broker-bybit",
+   "tutorial_url": "/en/bybit#how-to",
+   "rules": {
+    "kind": "crypto",
+    "total_pct": 50,
+    "exchange_pct": 0,
+    "backcom_pct": 50,
+    "commission_pct": 50,
+    "cadence": "weekly",
+    "mode": "approve",
+    "up_to": false
+   },
+   "partner_codes": [
+    {
+     "code": "VIPBACKCOM",
+     "link": "https://go.backcom.io/bybit?utm_source=web-en&utm_medium=hub_table&utm_campaign=broker-bybit",
+     "label": "web-en",
+     "is_default": true
+    }
+   ]
+  },
+  {
+   "slug": "bingx",
+   "name": "BingX",
+   "broker_type": "crypto",
+   "logo": "/assets/img/brokers/wp-content/uploads/2025/09/bingx-300x300.png",
+   "website": "https://bingx.com",
+   "order_id": 13,
+   "rate_pct": 50,
+   "ref_code": "DEQWVR0B",
+   "auto_link": "https://go.backcom.io/bingx?utm_source=web-en&utm_medium=hub_table&utm_campaign=broker-bingx",
+   "tutorial_url": "/en/bingx#how-to",
+   "rules": {
+    "kind": "crypto",
+    "total_pct": 50,
+    "exchange_pct": 50,
+    "backcom_pct": 0,
+    "commission_pct": 50,
+    "cadence": "daily",
+    "mode": "auto",
+    "up_to": false
+   },
+   "partner_codes": [
+    {
+     "code": "DEQWVR0B",
+     "link": "https://go.backcom.io/bingx?utm_source=web-en&utm_medium=hub_table&utm_campaign=broker-bingx",
+     "label": "web-en",
+     "is_default": true
+    }
+   ]
+  },
+  {
+   "slug": "binance",
+   "name": "Binance",
+   "broker_type": "crypto",
+   "logo": "/assets/img/brokers/wp-content/uploads/2025/06/binance-square-300x300.png",
+   "website": "https://www.binance.com",
+   "order_id": 14,
+   "rate_pct": 30,
+   "ref_code": "BCVIP",
+   "auto_link": "https://go.backcom.io/binance?utm_source=web-en&utm_medium=hub_table&utm_campaign=broker-binance",
+   "tutorial_url": "/en/binance#how-to",
+   "rules": {
+    "kind": "crypto",
+    "total_pct": 30,
+    "exchange_pct": 0,
+    "backcom_pct": 30,
+    "commission_pct": 30,
+    "cadence": "weekly",
+    "mode": "approve",
+    "up_to": true
+   },
+   "partner_codes": [
+    {
+     "code": "BCVIP",
+     "link": "https://go.backcom.io/binance?utm_source=web-en&utm_medium=hub_table&utm_campaign=broker-binance",
+     "label": "web-en",
+     "is_default": true
+    }
+   ]
+  },
+  {
+   "slug": "bitget",
+   "name": "Bitget",
+   "broker_type": "crypto",
+   "logo": "/assets/img/brokers/wp-content/uploads/2025/09/bitget-300x300.png",
+   "website": "https://www.bitget.com",
+   "order_id": 15,
+   "rate_pct": 50,
+   "ref_code": "backcom50",
+   "auto_link": "https://go.backcom.io/bitget?utm_source=web-en&utm_medium=hub_table&utm_campaign=broker-bitget",
+   "tutorial_url": "/en/bitget#how-to",
+   "rules": {
+    "kind": "crypto",
+    "total_pct": 50,
+    "exchange_pct": 20,
+    "backcom_pct": 30,
+    "commission_pct": 30,
+    "cadence": "weekly",
+    "mode": "approve",
+    "up_to": false
+   },
+   "partner_codes": [
+    {
+     "code": "backcom50",
+     "link": "https://go.backcom.io/bitget?utm_source=web-en&utm_medium=hub_table&utm_campaign=broker-bitget",
+     "label": "web-en",
+     "is_default": true
+    }
+   ]
+  },
+  {
+   "slug": "mexc",
+   "name": "MEXC",
+   "broker_type": "crypto",
+   "logo": "/assets/img/brokers/wp-content/uploads/2025/09/mexc-square-300x300.png",
+   "website": "https://www.mexc.com",
+   "order_id": 16,
+   "rate_pct": 50,
+   "ref_code": "mexc-backcomio",
+   "auto_link": "https://go.backcom.io/mexc?utm_source=web-en&utm_medium=hub_table&utm_campaign=broker-mexc",
+   "tutorial_url": "/en/mexc#how-to",
+   "rules": {
+    "kind": "crypto",
+    "total_pct": 50,
+    "exchange_pct": 20,
+    "backcom_pct": 30,
+    "commission_pct": 30,
+    "cadence": "weekly",
+    "mode": "approve",
+    "up_to": false
+   },
+   "partner_codes": [
+    {
+     "code": "mexc-backcomio",
+     "link": "https://go.backcom.io/mexc?utm_source=web-en&utm_medium=hub_table&utm_campaign=broker-mexc",
+     "label": "web-en",
+     "is_default": true
+    }
+   ]
+  },
+  {
+   "slug": "gate-io",
+   "name": "Gate.io",
+   "broker_type": "crypto",
+   "logo": "/assets/img/brokers/wp-content/uploads/2025/12/gateio-300x300.png",
+   "website": "https://www.gate.com",
+   "order_id": 17,
+   "rate_pct": 60,
+   "ref_code": "BCGLOBAL",
+   "auto_link": "https://go.backcom.io/gate?utm_source=web-en&utm_medium=hub_table&utm_campaign=broker-gate-io",
+   "tutorial_url": "/en/gate#how-to",
+   "rules": {
+    "kind": "crypto",
+    "total_pct": 60,
+    "exchange_pct": 20,
+    "backcom_pct": 40,
+    "commission_pct": 40,
+    "cadence": "weekly",
+    "mode": "approve",
+    "up_to": false
+   },
+   "partner_codes": [
+    {
+     "code": "BCGLOBAL",
+     "link": "https://go.backcom.io/gate?utm_source=web-en&utm_medium=hub_table&utm_campaign=broker-gate-io",
+     "label": "web-en",
+     "is_default": true
+    }
+   ]
+  },
+  {
+   "slug": "kucoin",
+   "name": "Kucoin",
+   "broker_type": "crypto",
+   "logo": "/assets/img/brokers/wp-content/uploads/2025/09/kucoin-square-300x300.png",
+   "website": "https://www.kucoin.com",
+   "order_id": 18,
+   "rate_pct": 60,
+   "ref_code": "VIPBACKCOM",
+   "auto_link": "https://go.backcom.io/kucoin?utm_source=web-en&utm_medium=hub_table&utm_campaign=broker-kucoin",
+   "tutorial_url": "/en/exchange/kucoin#how-to",
+   "rules": {
+    "kind": "crypto",
+    "total_pct": 60,
+    "exchange_pct": 60,
+    "backcom_pct": 0,
+    "commission_pct": 60,
+    "cadence": "daily",
+    "mode": "auto",
+    "up_to": false
+   },
+   "partner_codes": [
+    {
+     "code": "VIPBACKCOM",
+     "link": "https://go.backcom.io/kucoin?utm_source=web-en&utm_medium=hub_table&utm_campaign=broker-kucoin",
+     "label": "web-en",
+     "is_default": true
+    }
+   ]
+  },
+  {
+   "slug": "bitunix",
+   "name": "Bitunix",
+   "broker_type": "crypto",
+   "logo": "/assets/img/brokers/wp-content/uploads/2026/09/bitunix-icon.png",
+   "website": "https://www.bitunix.com",
+   "order_id": 19,
+   "rate_pct": 60,
+   "ref_code": "vipbackcom",
+   "auto_link": "https://go.backcom.io/bitunix?utm_source=web-en&utm_medium=hub_table&utm_campaign=broker-bitunix",
+   "tutorial_url": "/en/exchange/bitunix#how-to",
+   "rules": {
+    "kind": "crypto",
+    "total_pct": 60,
+    "exchange_pct": 60,
+    "backcom_pct": 0,
+    "commission_pct": 60,
+    "cadence": "instant",
+    "mode": "auto",
+    "up_to": false
+   },
+   "partner_codes": [
+    {
+     "code": "vipbackcom",
+     "link": "https://go.backcom.io/bitunix?utm_source=web-en&utm_medium=hub_table&utm_campaign=broker-bitunix",
+     "label": "web-en",
+     "is_default": true
+    }
+   ]
+  }
+ ]
+}

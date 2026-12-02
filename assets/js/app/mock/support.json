@@ -1,0 +1,37 @@
+{
+  "_note": "DEMO DATA for BackComTrader /app (builder 2: support). Fake tickets; nothing is sent to anyone.",
+  "GET /user/tickets": {
+    "success": true, "message": null,
+    "data": {
+      "unread": 1,
+      "tickets": [
+        { "id": 1042, "subject": "Bybit rebate for last week (demo)", "category": "rebate", "status": "pending", "unread": true, "last_reply_at": "2026-12-01T09:20:00Z", "created_at": "2026-11-30T14:05:00Z" },
+        { "id": 1031, "subject": "How do I add a Binance UID wallet? (demo)", "category": "withdraw", "status": "closed", "unread": false, "last_reply_at": "2026-11-21T03:10:00Z", "created_at": "2026-11-20T16:40:00Z" }
+      ]
+    }
+  },
+  "GET /user/tickets/1042": {
+    "success": true, "message": null,
+    "data": {
+      "id": 1042, "subject": "Bybit rebate for last week (demo)", "category": "rebate", "status": "pending", "created_at": "2026-11-30T14:05:00Z",
+      "contents": [
+        { "id": 1, "sender": "customer", "content": "Hi, my Bybit rebate for last week has not shown up yet. UID D-DEMO-0001.", "created_at": "2026-11-30T14:05:00Z" },
+        { "id": 2, "sender": "staff", "content": "Thanks for writing in. Bybit sends its commission report on Tuesdays; the rebate is credited after reconciliation. Could you confirm the account was opened with our referral code?", "created_at": "2026-12-01T09:20:00Z" }
+      ]
+    }
+  },
+  "GET /user/tickets/1031": {
+    "success": true, "message": null,
+    "data": {
+      "id": 1031, "subject": "How do I add a Binance UID wallet? (demo)", "category": "withdraw", "status": "closed", "created_at": "2026-11-20T16:40:00Z",
+      "contents": [
+        { "id": 1, "sender": "customer", "content": "Where do I add my Binance UID to withdraw?", "created_at": "2026-11-20T16:40:00Z" },
+        { "id": 2, "sender": "staff", "content": "Go to Settings → Withdrawal Wallets, pick the Binance UID network and enter the UID you connected.", "created_at": "2026-11-21T03:10:00Z" },
+        { "id": 3, "sender": "system", "content": "Ticket marked as resolved.", "created_at": "2026-11-21T03:12:00Z" }
+      ]
+    }
+  },
+  "POST /user/tickets": { "success": true, "message": "Ticket created", "data": { "id": 1050 } },
+  "POST /user/tickets/{id}/contents": { "success": true, "message": "Message sent", "data": {} },
+  "PUT /user/tickets/{id}": { "success": true, "message": "Ticket updated", "data": {} }
+}

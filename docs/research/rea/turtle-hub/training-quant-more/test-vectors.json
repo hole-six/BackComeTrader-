@@ -1,0 +1,911 @@
+{
+ "generated": "2026-12-02",
+ "area": "turtle-hub/training-quant-more",
+ "note": "Expected values come from our own re-implementation of the behaviour (scratch harness); \"observed\" are live readings from the reference; \"reference\" are outputs of the reference engine run in a scratch-only harness. check=true means our value matched.",
+ "pass": 37,
+ "fail": 0,
+ "vectors": [
+  {
+   "id": "TR-1",
+   "area": "training",
+   "fn": "market open + SL close (fee 0.04 %/side, slip 2 bps)",
+   "input": {
+    "side": "long",
+    "barClose": 65852.43,
+    "sizeUsd": 10000,
+    "sl": 65193.91
+   },
+   "expected": {
+    "entry": 65865.600486,
+    "qty": 0.15182431992137596,
+    "entryFee": 4,
+    "initialRisk": 101.97895123460732,
+    "exit": 65180.87121800001,
+    "pnl": -111.91697202218205,
+    "equityAfter": 9888.083027977818,
+    "tradesListRow": "BTC L 65866→65181 (SL) … -$111.92"
+   },
+   "observed": {
+    "entry": 65865.600486,
+    "qty": 0.15182431992137596,
+    "initialRisk": 101.97895123460732,
+    "eq": 9888.083027977818
+   },
+   "check": true,
+   "evidence": "driver-replay.json buy-market, speed-500-play, trades-list"
+  },
+  {
+   "id": "TR-2",
+   "area": "training",
+   "fn": "risk-% auto size",
+   "input": {
+    "base": 10000,
+    "riskPct": 1,
+    "entry": 65852.43,
+    "sl": 65193.91
+   },
+   "expected": {
+    "sizeUsd": 10000,
+    "riskUsd": 100,
+    "info": "Risk $100.00 · KL $10,000 · 0.1519 đv @ 65852.43"
+   },
+   "check": true,
+   "evidence": "driver-replay.json risk-1pct"
+  },
+  {
+   "id": "TR-3",
+   "area": "training",
+   "fn": "order ticket preview",
+   "input": {
+    "entry": 65852.43,
+    "size": 10000,
+    "sl": 65193.91,
+    "tp": 67169.48
+   },
+   "expected": {
+    "text": "Lỗ ≈ −$100.00 | Lời ≈ +$200.00 | R:R 1:2.00"
+   },
+   "observed": "Lỗ ≈ −$100.00 / Lời ≈ +$200.00 / R:R 1:2.00",
+   "check": true,
+   "evidence": "driver-replay.json tp-preview"
+  },
+  {
+   "id": "TR-4",
+   "area": "training",
+   "fn": "manual short, no SL → no R",
+   "input": {
+    "side": "short",
+    "open": 64375.08,
+    "close": 64310.03,
+    "sizeUsd": 2000
+   },
+   "expected": {
+    "entry": 64362.204984,
+    "exit": 64322.892005999995,
+    "pnl": -0.3778944739079133,
+    "rMultiple": null
+   },
+   "observed": {
+    "entry": 64362.204984,
+    "exit": 64322.892006,
+    "pnl": -0.3778944739079133
+   },
+   "check": true,
+   "evidence": "driver-replay.json sell-market-manual"
+  },
+  {
+   "id": "TR-5",
+   "area": "training",
+   "fn": "session stats (Stop modal)",
+   "input": {
+    "initialEquity": 10000,
+    "trades": [
+     {
+      "side": "long",
+      "pnl": -0.7615430863833769,
+      "fees": 1.6003355169722355,
+      "entryTime": 1749134100,
+      "exitTime": 1749135900,
+      "rMultiple": -0.037338002546165976
+     },
+     {
+      "side": "short",
+      "pnl": -7.374378616442693,
+      "fees": 1.602308827915411,
+      "entryTime": 1749135900,
+      "exitTime": 1749137700,
+      "rMultiple": -0.3614153239920691
+     },
+     {
+      "side": "long",
+      "pnl": -7.658419021837634,
+      "fees": 1.5975756626563276,
+      "entryTime": 1749137700,
+      "exitTime": 1749139500,
+      "rMultiple": -0.3754884474478199
+     },
+     {
+      "side": "short",
+      "pnl": 9.502760776611586,
+      "fees": 1.595560671420787,
+      "entryTime": 1749139500,
+      "exitTime": 1749141300,
+      "rMultiple": 0.46572647558661284
+     }
+    ]
+   },
+   "expected": {
+    "totalPnl": -6.291579948052119,
+    "winRate": 0.25,
+    "profitFactor": 0.6016560578418141,
+    "avgWin": 9.502760776611586,
+    "avgLoss": -5.264780241554568,
+    "expectancy": -1.5728949870130298,
+    "maxDD": 15.794340724663925,
+    "sharpe": -3.5851520158756185,
+    "totalFees": 6.395780678964761,
+    "avgHoldSec": 1800
+   },
+   "observed": {
+    "TOTAL P&L": "-$6.29",
+    "WIN RATE": "25.0%",
+    "PROFIT FACTOR": "0.60",
+    "AVG WIN": "$9.50",
+    "AVG LOSS": "-$5.26",
+    "EXPECTANCY": "-$1.57",
+    "MAX DRAWDOWN": "-$15.79",
+    "SHARPE (APPROX)": "-3.59",
+    "TOTAL FEES": "-$6.40",
+    "AVG HOLD": "30m"
+   },
+   "check": true,
+   "evidence": "driver-replay.json stop-stats; driver-replay-session.json"
+  },
+  {
+   "id": "TR-6a",
+   "area": "training",
+   "fn": "bar bucket start (crypto UTC; FX/metals/indices anchored to 17:00 New York)",
+   "input": {
+    "t": "2026-06-17T15:37:00Z",
+    "tfMinutes": 15,
+    "fxSession": false
+   },
+   "expected": "2026-06-17T15:30:00Z",
+   "check": true,
+   "got": "2026-06-17T15:30:00Z"
+  },
+  {
+   "id": "TR-6b",
+   "area": "training",
+   "fn": "bar bucket start (crypto UTC; FX/metals/indices anchored to 17:00 New York)",
+   "input": {
+    "t": "2026-06-17T15:37:00Z",
+    "tfMinutes": 10080,
+    "fxSession": false
+   },
+   "expected": "2026-06-15T00:00:00Z",
+   "check": true,
+   "got": "2026-06-15T00:00:00Z"
+  },
+  {
+   "id": "TR-6c",
+   "area": "training",
+   "fn": "bar bucket start (crypto UTC; FX/metals/indices anchored to 17:00 New York)",
+   "input": {
+    "t": "2026-06-17T15:37:00Z",
+    "tfMinutes": 43200,
+    "fxSession": false
+   },
+   "expected": "2026-06-01T00:00:00Z",
+   "check": true,
+   "got": "2026-06-01T00:00:00Z"
+  },
+  {
+   "id": "TR-6d",
+   "area": "training",
+   "fn": "bar bucket start (crypto UTC; FX/metals/indices anchored to 17:00 New York)",
+   "input": {
+    "t": "2026-06-17T15:37:00Z",
+    "tfMinutes": 1440,
+    "fxSession": true
+   },
+   "expected": "2026-06-16T21:00:00Z",
+   "check": true,
+   "got": "2026-06-16T21:00:00Z"
+  },
+  {
+   "id": "TR-6e",
+   "area": "training",
+   "fn": "bar bucket start (crypto UTC; FX/metals/indices anchored to 17:00 New York)",
+   "input": {
+    "t": "2026-01-14T23:10:00Z",
+    "tfMinutes": 1440,
+    "fxSession": true
+   },
+   "expected": "2026-01-14T22:00:00Z",
+   "check": true,
+   "got": "2026-01-14T22:00:00Z"
+  },
+  {
+   "id": "TR-6f",
+   "area": "training",
+   "fn": "bar bucket start (crypto UTC; FX/metals/indices anchored to 17:00 New York)",
+   "input": {
+    "t": "2026-06-17T23:10:00Z",
+    "tfMinutes": 240,
+    "fxSession": true
+   },
+   "expected": "2026-06-17T21:00:00Z",
+   "check": true,
+   "got": "2026-06-17T21:00:00Z"
+  },
+  {
+   "id": "TR-6g",
+   "area": "training",
+   "fn": "bar bucket start (crypto UTC; FX/metals/indices anchored to 17:00 New York)",
+   "input": {
+    "t": "2026-06-17T23:10:00Z",
+    "tfMinutes": 240,
+    "fxSession": false
+   },
+   "expected": "2026-06-17T20:00:00Z",
+   "check": true,
+   "got": "2026-06-17T20:00:00Z"
+  },
+  {
+   "id": "TR-7",
+   "area": "training",
+   "fn": "custom TF label + 1m-source rule",
+   "input": [
+    7,
+    120,
+    2880,
+    20160,
+    45
+   ],
+   "expected": {
+    "labels": [
+     "7m",
+     "2h",
+     "2d",
+     "2w",
+     "45m"
+    ],
+    "needs1m": [
+     true,
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "check": true
+  },
+  {
+   "id": "TR-8",
+   "area": "training",
+   "fn": "price precision",
+   "input": [
+    [
+     4123.5,
+     true
+    ],
+    [
+     157.2,
+     true
+    ],
+    [
+     1.16542,
+     true
+    ],
+    [
+     65000,
+     false
+    ],
+    [
+     2.5,
+     false
+    ],
+    [
+     0.05,
+     false
+    ],
+    [
+     0.000012,
+     false
+    ]
+   ],
+   "expected": [
+    2,
+    3,
+    5,
+    2,
+    3,
+    5,
+    8
+   ],
+   "check": true
+  },
+  {
+   "id": "TR-9",
+   "area": "training",
+   "fn": "hold duration / live candle countdown format",
+   "input": {
+    "durations": [
+     45,
+     1800,
+     5400,
+     97200
+    ],
+    "countdowns": [
+     9,
+     126,
+     7260,
+     190000
+    ]
+   },
+   "expected": {
+    "durations": [
+     "45s",
+     "30m",
+     "1h 30m",
+     "1d 3h"
+    ],
+    "countdowns": [
+     "0:09",
+     "2:06",
+     "2h 1m",
+     "2d 4h"
+    ]
+   },
+   "check": true
+  },
+  {
+   "id": "TR-10",
+   "area": "training",
+   "fn": "right-click order type by side of current price",
+   "input": [
+    {
+     "click": "below",
+     "side": "buy"
+    },
+    {
+     "click": "below",
+     "side": "sell"
+    },
+    {
+     "click": "above",
+     "side": "buy"
+    },
+    {
+     "click": "above",
+     "side": "sell"
+    }
+   ],
+   "expected": [
+    "limit",
+    "stop",
+    "stop",
+    "limit"
+   ],
+   "observed": "BUY STOP @ $65306.37 / SELL LIMIT @ $65306.37 (click above price)",
+   "evidence": "driver-replay.json ctx-menu-flat"
+  },
+  {
+   "id": "TR-11",
+   "area": "training",
+   "fn": "pending fill rule",
+   "input": [
+    {
+     "type": "limit",
+     "side": "long",
+     "price": 100,
+     "bar": {
+      "high": 105,
+      "low": 99
+     }
+    },
+    {
+     "type": "limit",
+     "side": "short",
+     "price": 100,
+     "bar": {
+      "high": 99.5,
+      "low": 95
+     }
+    },
+    {
+     "type": "stop",
+     "side": "long",
+     "price": 100,
+     "bar": {
+      "high": 100,
+      "low": 95
+     }
+    },
+    {
+     "type": "stop",
+     "side": "short",
+     "price": 100,
+     "bar": {
+      "high": 104,
+      "low": 100.01
+     }
+    }
+   ],
+   "expected": [
+    {
+     "fills": true,
+     "fillBase": 100
+    },
+    {
+     "fills": false
+    },
+    {
+     "fills": true,
+     "fillBase": 100
+    },
+    {
+     "fills": false
+    }
+   ],
+   "note": "fill base = order price, then entry slippage applied; SL/TP not checked on the entry bar"
+  },
+  {
+   "id": "TR-12",
+   "area": "training",
+   "fn": "SL priority on the same bar",
+   "input": {
+    "side": "long",
+    "sl": 99,
+    "tp": 101,
+    "bar": {
+     "low": 98,
+     "high": 102
+    }
+   },
+   "expected": {
+    "reason": "SL",
+    "fillBase": 99
+   }
+  },
+  {
+   "id": "TR-13",
+   "area": "training",
+   "fn": "random start window",
+   "input": {
+    "firstBar": 1502942400,
+    "lastBar": 1795910100
+   },
+   "expected": {
+    "minStart": 1532239170,
+    "maxStart": 1766613330
+   },
+   "observed": {
+    "randomCursorTime": 1749134100
+   },
+   "check": true,
+   "evidence": "driver-replay.json random"
+  },
+  {
+   "id": "TR-14",
+   "area": "training",
+   "fn": "play speed",
+   "input": {
+    "speed": 100
+   },
+   "expected": {
+    "msPerSourceBar": 10,
+    "maxStepsPerFrame": 50,
+    "sourceBarMinutes": 5
+   },
+   "observed": {
+    "cursorDelta2s": 250
+   },
+   "evidence": "driver-replay.json after-play (926127→926377 in ~2.5 s incl. click latency)"
+  },
+  {
+   "id": "Q-1",
+   "area": "quant",
+   "fn": "market order fills at NEXT bar open + slip; SL exit at SL − slip; fees on both sides",
+   "input": {
+    "bars": "5×1h",
+    "order": "bar0 buy_market(size 10, sl 98)",
+    "slippageBps": 5,
+    "feeBps": 2
+   },
+   "expected": {
+    "entry": 100.05,
+    "exit": 97.95100000000001,
+    "pnl": -20.989999999999895,
+    "fee": 0.396002,
+    "netPnl": -21.386001999999895,
+    "reason": "sl",
+    "r": -1.0239024390243865
+   },
+   "reference": {
+    "entry": 100.05,
+    "exit": 97.95100000000001,
+    "pnl": -20.989999999999895,
+    "fee": 0.396002,
+    "reason": "sl",
+    "r": -1.0239024390243865
+   },
+   "check": true
+  },
+  {
+   "id": "Q-2",
+   "area": "quant",
+   "fn": "stop gapped through at open → exit at that open (reason sl_gap)",
+   "input": {
+    "sl": 98,
+    "nextOpen": 95
+   },
+   "expected": {
+    "exit": 95,
+    "reason": "sl_gap"
+   },
+   "reference": {
+    "exit": 95,
+    "reason": "sl_gap"
+   },
+   "check": true
+  },
+  {
+   "id": "Q-3",
+   "area": "quant",
+   "fn": "limit buy fills at min(open, limit) with NO slippage",
+   "input": {
+    "limit": 98,
+    "nextBar": {
+     "open": 97,
+     "low": 96
+    }
+   },
+   "expected": {
+    "entry": 97
+   },
+   "reference": {
+    "entry": 97
+   },
+   "check": true
+  },
+  {
+   "id": "Q-4",
+   "area": "quant",
+   "fn": "limit expires after pendingTTL bars (default 5)",
+   "input": {
+    "limit": 98,
+    "touchesAtBar": 9,
+    "pendingTTL": 5
+   },
+   "expected": {
+    "filled": false
+   },
+   "reference": {
+    "filled": false
+   },
+   "check": true
+  },
+  {
+   "id": "Q-5",
+   "area": "quant",
+   "fn": "SL and TP inside one bar, fillModel open-distance: closer level to the open fills first",
+   "input": {
+    "sl": 98,
+    "tp": 102,
+    "bar": {
+     "open": 100.6,
+     "high": 103,
+     "low": 97
+    }
+   },
+   "expected": {
+    "reason": "tp"
+   },
+   "reference": {
+    "reason": "tp",
+    "ambiguousBars": 1
+   },
+   "check": true
+  },
+  {
+   "id": "Q-6",
+   "area": "quant",
+   "fn": "risk size = equity·risk/|entry−SL|, capped at maxLeverage(50)·equity/entry",
+   "input": [
+    {
+     "entry": 100,
+     "sl": 99,
+     "risk": 0.01,
+     "equity": 10000
+    },
+    {
+     "entry": 100,
+     "sl": 99.999,
+     "risk": 0.01,
+     "equity": 10000
+    }
+   ],
+   "expected": [
+    100,
+    5000
+   ],
+   "reference": [
+    100,
+    5000
+   ],
+   "check": true
+  },
+  {
+   "id": "Q-7",
+   "area": "quant",
+   "fn": "flat funding: every fundingInterval bars, cash += −side·size·close·rate (longs pay when rate>0)",
+   "input": {
+    "size": 10,
+    "close": 100,
+    "rate": 0.0001,
+    "interval": 8,
+    "bars": 10
+   },
+   "expected": {
+    "totalFunding": -0.1
+   },
+   "reference": {
+    "totalFunding": -0.1
+   },
+   "check": true
+  },
+  {
+   "id": "Q-8",
+   "area": "quant",
+   "fn": "per-bar metrics: Sharpe (sample sd, ×√barsPerYear), Sortino (downside RMS), max DD %, Calmar = CAGR/maxDD",
+   "input": {
+    "closes": [
+     100,
+     101,
+     99,
+     102,
+     98,
+     103,
+     104,
+     101,
+     105,
+     106
+    ],
+    "trades": "long bar1-open→bar5-open, short bar6-open→bar9-open",
+    "barsPerYear": 365,
+    "equity": [
+     9990,
+     10000,
+     9980,
+     10010,
+     10020,
+     10030,
+     10020,
+     10050,
+     10000,
+     10000
+    ]
+   },
+   "expected": {
+    "sharpe": 0.8657035950251589,
+    "sortino": 0.6915995118064607,
+    "maxDD": 0.004975124378109453,
+    "totalReturn": 0,
+    "calmar": 0
+   },
+   "reference": {
+    "sharpe": 0.8657035950251589,
+    "sortino": 0.6915995118064607,
+    "maxDD": 0.004975124378109453,
+    "totalReturn": 0,
+    "calmar": 0,
+    "trades": 2,
+    "profitFactor": 1,
+    "winRate": 0.5
+   },
+   "check": true
+  },
+  {
+   "id": "Q-9",
+   "area": "quant",
+   "fn": "UI % → engine units",
+   "input": {
+    "slippagePct": 0.05,
+    "feePct": 0.02,
+    "fundingPctPer8h": 0.01,
+    "tf": [
+     "5m",
+     "1h",
+     "4h",
+     "1d"
+    ]
+   },
+   "expected": {
+    "slippageBps": 5,
+    "feeBps": 2,
+    "fundingRate": 0.0001,
+    "fundingIntervalBars": [
+     96,
+     8,
+     2,
+     1
+    ],
+    "barsPerYear": [
+     105120,
+     8760,
+     2190,
+     365
+    ]
+   },
+   "observed": "History config {slippageBps:5, feeBps:2, fundingRate:0.0001}",
+   "evidence": "driver-quant.json history-after-run"
+  },
+  {
+   "id": "Q-10",
+   "area": "quant",
+   "fn": "Apply to Chart encoding (UTF-8 safe base64 in URL fragment)",
+   "input": {
+    "code": "Đ"
+   },
+   "expected": {
+    "fragment": "#strat=xJA%3D"
+   },
+   "note": "decode = URL-decode → base64 → UTF-8; never sent to a server"
+  },
+  {
+   "id": "Q-11",
+   "area": "quant",
+   "fn": "range presets relative to the To date",
+   "input": {
+    "to": "2024-12-31"
+   },
+   "expected": {
+    "ytd": [
+     "2024-01-01",
+     "2024-12-31"
+    ],
+    "1y": [
+     "2023-12-31",
+     "2024-12-31"
+    ],
+    "2y": [
+     "2022-12-31",
+     "2024-12-31"
+    ],
+    "3y": [
+     "2021-12-31",
+     "2024-12-31"
+    ],
+    "5y": [
+     "2019-12-31",
+     "2024-12-31"
+    ],
+    "max": [
+     "2017-01-01",
+     "2024-12-31"
+    ]
+   },
+   "evidence": "driver-quant.json preset-range (BTC data starts 2017)"
+  },
+  {
+   "id": "Q-12",
+   "area": "quant",
+   "fn": "\"0,01% / vòng\" preset",
+   "input": {},
+   "expected": {
+    "fee": "0.005",
+    "slippage": "0",
+    "funding": "0",
+    "fundingMode": "none"
+   },
+   "evidence": "driver-quant.json roundtrip-preset"
+  },
+  {
+   "id": "H-1",
+   "area": "notif",
+   "fn": "legacy liq/whale list → per-coin threshold map (default ≥$250K)",
+   "input": [
+    "BTC",
+    "ETH"
+   ],
+   "expected": {
+    "BTC": 250000,
+    "ETH": 250000
+   },
+   "check": true
+  },
+  {
+   "id": "H-2",
+   "area": "notif",
+   "fn": "push prefs payload: a type key only when that tab has ≥1 selection",
+   "input": {
+    "signal": [
+     "BTC"
+    ],
+    "liq": {},
+    "whale": {
+     "ETH": 1000000
+    },
+    "more": {
+     "calendar": true,
+     "calendarCcy": [],
+     "radar": false,
+     "gex": true
+    },
+    "mtf": true,
+    "repeat": 2
+   },
+   "expected": {
+    "mtf": true,
+    "repeat": 2,
+    "signal": [
+     "BTC"
+    ],
+    "whale": {
+     "ETH": 1000000
+    },
+    "calendar": null,
+    "gex": null
+   }
+  },
+  {
+   "id": "H-3",
+   "area": "notif",
+   "fn": "Khác menu item by permission state",
+   "input": [
+    "unsupported",
+    "denied",
+    "off",
+    "on"
+   ],
+   "expected": [
+    null,
+    "🔕 Thông báo bị chặn",
+    "🔔 Bật thông báo",
+    "🔔 Thông báo"
+   ],
+   "observed": "denied in headless Chromium → item \"Thông báo bị chặn\"; click → alert \"Thông báo đang bị chặn. Hãy bật lại quyền Notifications cho app.turtletrading.vn trong cài đặt trình duyệt.\"",
+   "evidence": "driver-hub.json perm, more-open, dialog"
+  },
+  {
+   "id": "H-4",
+   "area": "settings",
+   "fn": "theme switch",
+   "input": {
+    "from": "dark"
+   },
+   "expected": {
+    "html[data-theme]": "light",
+    "th_theme": "light",
+    "switchAria": "true"
+   },
+   "observed": {
+    "theme": "light",
+    "ls": "light",
+    "sw": "true"
+   },
+   "evidence": "driver-hub.json theme-toggle"
+  },
+  {
+   "id": "H-5",
+   "area": "settings",
+   "fn": "AI-icon switch (inverted storage)",
+   "input": {
+    "visible": true
+   },
+   "expected": {
+    "th_copilot_hidden": "1",
+    "switchAria": "false",
+    "button": "display:none"
+   },
+   "observed": {
+    "ls": "1",
+    "sw": "false",
+    "btn": "none"
+   },
+   "evidence": "driver-hub.json copilot-toggle"
+  }
+ ]
+}

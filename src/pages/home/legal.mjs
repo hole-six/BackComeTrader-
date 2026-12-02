@@ -14,7 +14,7 @@ export default async function (ctx) {
       const page = ctx.renderPage({
           lang, url, title: m.title, description: m.description,
           body: `<main id="main" class="st-main"><div class="bc-legal-page st-legal"><div aria-hidden="true" class="bc-page-band st-band"><div class="bc-hero-band"></div><div class="bc-hero-dots"></div></div>${html}</div></main>`,
-          css: ['/assets/css/pages/home.css'], js: ['/assets/js/pages/home.js'], bodyClass: 'page-legal', chrome: 'full',
+          css: ['/assets/css/pages/home.css', '/assets/css/pages/static-upgrade.css'], js: ['/assets/js/pages/home.js'], bodyClass: 'page-legal', chrome: 'full',
           alternates: PAGES[key],
         });
       out.push({ url, html: await seoPage(ctx, page, { key, lang, url, m, alternates: PAGES[key] }) });

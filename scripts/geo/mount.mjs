@@ -9,7 +9,7 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const SRC = join(ROOT, 'ai');
-const OUT = join(ROOT, 'dist', 'ai');
+const OUT = join(ROOT, process.env.BUILD_OUT || 'dist', 'ai');
 if (!existsSync(join(SRC, 'html', 'index.html'))) { console.error('mount: ai/html/index.html missing; run scripts/geo/generate.mjs first'); process.exit(1); }
 rmSync(OUT, { recursive: true, force: true });
 cpSync(SRC, OUT, { recursive: true });

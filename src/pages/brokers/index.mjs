@@ -342,6 +342,18 @@ function deRateCompare(data, url, p) {
     inner = inner.replace(/<td class="(x1neboy)"><span class="x8pmfa1" aria-hidden="true">[\s\S]*?<\/td>/, `<td class="$1">${cell}</td>`);
     return `<tr class="${cls}" data-name="${name}" data-type="${type}" data-lic="${l.length}" data-max="${maxv}">${inner}</tr>`;
   });
+  // upgrade pass (docs/brand/UPGRADE-GUIDE.md "Tables"): mark the factual best value per column, i.e. the highest max
+  // rebate and the most licences (all ties; nothing is marked when every row has the same value). Visual only (.bk-best).
+  const rowRe = /<tr class="[^"]*" data-name="[^"]*" data-type="[^"]*" data-lic="(\d+)" data-max="([^"]*)">[\s\S]*?<\/tr>/g;
+  const vals = [...body.matchAll(rowRe)].map((m) => ({ lic: Number(m[1]), max: Number(m[2]) || 0 }));
+  const top = (k) => { const v = vals.map((x) => x[k]); const b = Math.max(...v); return b > 0 && v.some((x) => x !== b) ? b : null; };
+  const bestLic = top('lic'), bestMax = top('max');
+  body = body.replace(rowRe, (all, lic, maxv) => {
+    let r = all;
+    if (bestMax !== null && Number(maxv) === bestMax) r = r.replace(/<b class="(xyrigb7)"/, '<b class="$1 bk-best"');
+    if (bestLic !== null && Number(lic) === bestLic) r = r.replace(/<span class="(x1mww7le)">/, '<span class="$1 bk-best">');
+    return r;
+  });
   for (const [a, b] of ct.copy) body = must(url, String(a).slice(0, 40), body, body.replace(a, b));
   // the two guide screenshots that only illustrate the rating column are dropped (the others are table views)
   body = must(url, 'rating screenshots', body, body.replace(/<img class="bct-guide-shot" src="@@IMG\/anh\/cong-cu\/(?:so-sanh-hoan-phi-cot-loai-va-danh-gia|forex-rebate-comparison-type-and-rating-columns)-1280\.webp"[^>]*>/, ''));
@@ -453,7 +465,7 @@ export default async function brokers(ctx) {
     const body = `<main id="main" tabindex="-1" class="t2-page t2-${p.kind} ${p.mainClass}" data-kind="${p.kind}" data-lang="${lang}">${markSkip(sponsor(localize(p.body)))}</main>\n${islands}`;
     const html = ctx.renderPage({
       lang, url, title: p.head.title, description: p.head.description, body, alternates,
-      css: ['/assets/css/pages/brokers.css'], js: ['/assets/js/pages/brokers.js'],
+      css: ['/assets/css/pages/brokers.css', '/assets/css/pages/brokers-upgrade.css'], js: ['/assets/js/pages/brokers.js'],
       bodyClass: `page-broker page-${p.kind}`, chrome: 'full',
     });
     const noindex = url === '/vi/exchange'; // BRK-02: 200 + noindex,follow on the source

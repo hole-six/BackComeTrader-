@@ -149,24 +149,26 @@ function glyphBox(ctx, d) {
 function extend(ctx, b, th) {
   const h = b.h, W = ctx.canvas.width, H = ctx.canvas.height;
   const by0 = Math.max(0, Math.floor(b.y - h * 0.5)), by1 = Math.min(H, Math.ceil(b.y + b.h + h * 0.5));
-  const rx0 = Math.max(0, Math.floor(b.x - h * 3.2)), rx1 = Math.min(W, Math.ceil(b.x + b.w + h * 2.6));
+  const rx0 = Math.max(0, Math.floor(b.x - h * 4.2)), rx1 = Math.min(W, Math.ceil(b.x + b.w + h * 3.2));
   const rw = rx1 - rx0, rh = by1 - by0; if (rw < 2 || rh < 2) return;
   const px = ctx.getImageData(rx0, by0, rw, rh).data;
   const t0 = Math.max(0, Math.floor(b.y - h * 0.3) - by0), t1 = Math.min(rh, Math.ceil(b.y + b.h + h * 0.3) - by0);
   const col = (x, tight) => { let t = -1, bt = -1; for (let y = tight ? t0 : 0; y < (tight ? t1 : rh); y++) { const i = (y * rw + x) * 4; if (0.299 * px[i] + 0.587 * px[i + 1] + 0.114 * px[i + 2] > th) { if (t < 0) t = y; bt = y; } } return t < 0 ? null : [t + by0, bt + by0]; };
   const walk = (dir, maxGap, maxExt, maxH, tight) => {
-    let x = dir < 0 ? b.x - 1 - rx0 : b.x + b.w - rx0, gap = 0, last = null, top = b.y, bot = b.y + b.h - 1;
-    for (let n = 0; x >= 0 && x < rw && n < maxExt; x += dir, n++) {
+    let x = dir < 0 ? b.x - 1 - rx0 : b.x + b.w - rx0, gap = 0, last = null, top = b.y, bot = b.y + b.h - 1, end = 'ext';
+    for (let n = 0; ; x += dir, n++) {
+      if (x < 0 || x >= rw) { end = (rx0 === 0 && x < 0) || (rx1 === W && x >= rw) ? 'edge' : gap >= h * 0.25 ? 'gap' : 'ext'; break; }
+      if (n >= maxExt) { end = gap >= h * 0.25 ? 'gap' : 'ext'; break; }
       const c = col(x, tight);
-      if (!c) { if (++gap > maxGap) break; continue; }
+      if (!c) { if (++gap > maxGap) { end = 'gap'; break; } continue; }
       const t2 = Math.min(top, c[0]), b2 = Math.max(bot, c[1]);
-      if (b2 - t2 + 1 > maxH) break; // taller than allowed: something else (title, artwork)
+      if (b2 - t2 + 1 > maxH) { end = 'tall'; break; } // taller than allowed: something else (title, artwork)
       gap = 0; last = x; top = t2; bot = b2;
     }
-    return last == null ? null : { x: last + rx0, top, bot };
+    return last == null ? null : { x: last + rx0, top, bot, end };
   };
-  const L = walk(-1, h * 1.5, h * 3.4, h * 2.2, true);
-  const R = walk(1, h * 0.42, h * 2.4, h * 1.12);
+  let L = walk(-1, h * 1.5, h * 3.4, h * 2.2, true); if (L && L.end !== 'gap' && L.end !== 'edge') L = null;
+  let R = walk(1, h * 0.42, h * 2.4, h * 1.12, true); if (R && R.end === 'ext') R = null;
   let x0 = b.x, x1 = b.x + b.w - 1, y0 = b.y, y1 = b.y + b.h - 1;
   if (L) { x0 = L.x; y0 = Math.min(y0, L.top); y1 = Math.max(y1, L.bot); b.lext = true; }
   if (R) { x1 = R.x; y0 = Math.min(y0, R.top); y1 = Math.max(y1, R.bot); }

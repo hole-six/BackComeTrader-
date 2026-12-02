@@ -1,0 +1,657 @@
+{
+ "generated": "2026-12-02T01:47:55.419Z",
+ "base": "http://localhost:4371",
+ "total": 108,
+ "passed": 108,
+ "failed": 0,
+ "results": [
+  {
+   "id": "APP-V1..6",
+   "name": "money CZ(x,2)",
+   "pass": true,
+   "detail": "[\"0.00\",\"1,234.50\",\"512.40\",\"-3.46\",\"0.00\",\"1,000,000.00\"]"
+  },
+  {
+   "id": "APP-V7",
+   "name": "money CZ(x,0)",
+   "pass": true,
+   "detail": "1,235"
+  },
+  {
+   "id": "APP-V8..13",
+   "name": "dashboard volume S(x)",
+   "pass": true,
+   "detail": "[\"$0.00\",\"$9,999.00\",\"$10.0K\",\"$2.5M\",\"$1.2B\",\"$56.8K\"]"
+  },
+  {
+   "id": "APP-V26..32",
+   "name": "relative time w(date,lang)",
+   "pass": true,
+   "detail": "[\"never\",\"chưa đồng bộ\",\"just now\",\"45m ago\",\"5 giờ trước\",\"3d ago\",\"3 ngày trước\"]"
+  },
+  {
+   "id": "APP-V43..48",
+   "name": "storage URL normaliser",
+   "pass": true,
+   "detail": "[\"/storage/exchanges/a.png\",\"/storage/x.png\",\"/images/a.png\",\"https://cdn.backcom.io/v/5.png\",\"/images/networks/trx.png\",null]"
+  },
+  {
+   "id": "APP-V49",
+   "name": "balance hidden mask",
+   "pass": true,
+   "detail": "8,888.88"
+  },
+  {
+   "id": "APP-V50..54",
+   "name": "tier badge",
+   "pass": true,
+   "detail": "[{\"text\":\"Silver\",\"style\":\"silver\"},{\"text\":\"Silver\",\"style\":\"silver\"},{\"text\":\"Silver\",\"style\":\"silver\"},{\"text\":\"PRO\",\"style\":\"gold\"},{\"text\":\"ELITE\",\"style\":\"gold\"}]"
+  },
+  {
+   "id": "APP-V61",
+   "name": "tier table",
+   "pass": true,
+   "detail": "[{\"name\":\"Platinum\",\"bonus\":10,\"volumeRequired\":10000000},{\"name\":\"Diamond\",\"bonus\":5,\"volumeRequired\":3000000},{\"name\":\"Gold\",\"bonus\":3,\"volumeRequired\":1000000},{\"name\":\"Silver\",\"bonus\":0,\"volumeRequired\":0}]"
+  },
+  {
+   "id": "APP-V62..67",
+   "name": "greeting key by hour",
+   "pass": true,
+   "detail": "[\"morning\",\"morning\",\"afternoon\",\"afternoon\",\"evening\",\"evening\"]"
+  },
+  {
+   "id": "APP-V68..70",
+   "name": "month buckets 3m/6m/1y",
+   "pass": true,
+   "detail": "[[\"Sep 2026\",\"Oct 2026\",\"Nov 2026\",\"Dec 2026\"],[\"Jun 2026\",\"Jul 2026\",\"Aug 2026\",\"Sep 2026\",\"Oct 2026\",\"Nov 2026\",\"Dec 2026\"],[\"Dec 2025\",\"Jan 2026\",\"Feb 2026\",\"Mar 2026\",\"Apr 2026\",\"May 2026\",\"Jun 2026\",\"Jul 2026\",\"Aug 2026\",\"Sep 2026\",\"Oct 2026\",\"Nov 2026\",\"Dec 2026\"]]"
+  },
+  {
+   "id": "APP-V71",
+   "name": "month buckets across a year boundary",
+   "pass": true,
+   "detail": "[\"Aug 2026\",\"Sep 2026\",\"Oct 2026\",\"Nov 2026\",\"Dec 2026\",\"Jan 2027\",\"Feb 2027\"]"
+  },
+  {
+   "id": "APP-V72",
+   "name": "x label 1y multi-year EN/VI",
+   "pass": true,
+   "detail": "[\"Mar/26\",\"T3/26\"]"
+  },
+  {
+   "id": "APP-V73",
+   "name": "aggregate rows/series/total (top-4 + __other)",
+   "pass": true,
+   "detail": "{\"rows\":[{\"key\":\"Sep 2026\",\"label\":\"Sep\",\"total\":0,\"OKX\":0,\"Bybit\":0,\"Bitget\":0,\"BingX\":0,\"__other\":0},{\"key\":\"Oct 2026\",\"label\":\"Oct\",\"total\":0,\"OKX\":0,\"Bybit\":0,\"Bitget\":0,\"BingX\":0,\"__other\":0},{\"key\":\"Nov 2026\",\"label\":\"Nov\",\"total\":63,\"OKX\":30,\"Bybit\":18,\"Bitget\":8,\"BingX\":4,\"__other\":3},{\"key\":\"Dec 2026\",\"label\":\"Dec\",\"total\":40,\"OKX\":20,\"Bybit\":10,\"Bitget\":5,\"BingX\":3,\"__other\":2}],\"series\":[{\"key\":\"OKX\",\"name\":\"OKX\",\"color\":\"#8DFF08\"},{\"key\":\"Bybit\",\"name\":\"Bybit\",\"color\":\"#08FFB5\"},{\"key\":\"Bitget\",\"name\":\"Bitget\",\"color\":\"#38BDF8\"},{\"key\":\"BingX\",\"name\":\"BingX\",\"color\":\"#A78BFA\"},{\"key\":\"__other\",\"name\":\"Other\",\"color\":\"#6B7280\"}],\"total\":103}"
+  },
+  {
+   "id": "APP-V74..79",
+   "name": "y-axis tick formatter",
+   "pass": true,
+   "detail": "[\"$0\",\"$40\",\"$999\",\"$1.0k\",\"$1.5k\",\"$12k\"]"
+  },
+  {
+   "id": "APP-V184..187",
+   "name": "forex account reference",
+   "pass": true,
+   "detail": "[\"123\",\"9\",\"x@y.z\",\"\"]"
+  },
+  {
+   "id": "APP-V188..191",
+   "name": "email rule FH + ASCII",
+   "pass": true,
+   "detail": "[{\"FH\":true,\"ascii\":true},{\"FH\":false,\"ascii\":true},{\"FH\":false,\"ascii\":false},{\"FH\":true,\"ascii\":true}]"
+  },
+  {
+   "id": "APP-V192..195",
+   "name": "email domain suggestions",
+   "pass": true,
+   "detail": "[[\"ab@gmail.com\",\"ab@yahoo.com\",\"ab@hotmail.com\",\"ab@outlook.com\",\"ab@protonmail.com\",\"ab@icloud.com\",\"ab@zoho.com\",\"ab@yandex.com\",\"ab@aol.com\",\"ab@mail.com\"],[\"ab@gmail.com\",\"ab@yahoo.com\",\"ab@hotmail.com\",\"ab@outlook.com\",\"ab@protonmail.com\",\"ab@icloud.com\",\"ab@zoho.com\",\"ab@yandex.com\",\"ab@aol.com\",\"ab@mail.com\"],[\"ab@hotmail.com\"],[]]"
+  },
+  {
+   "id": "APP-V196..199",
+   "name": "register password checklist",
+   "pass": true,
+   "detail": "[{\"min\":false,\"upper\":false,\"lower\":true,\"number\":false},{\"min\":true,\"upper\":false,\"lower\":true,\"number\":false},{\"min\":true,\"upper\":true,\"lower\":true,\"number\":true},{\"min\":true,\"upper\":true,\"lower\":false,\"number\":true}]"
+  },
+  {
+   "id": "APP-V200..210",
+   "name": "name rule GC",
+   "pass": true,
+   "detail": "[null,null,\"email\",\"link\",\"symbols\",\"digits\",\"no_letter\",\"reserved\",\"reserved\",\"too_long\",null]"
+  },
+  {
+   "id": "APP-V239..243",
+   "name": "notification badge",
+   "pass": true,
+   "detail": "[null,\"1\",\"9\",\"9+\",\"9+\"]"
+  },
+  {
+   "id": "APP-V244..249",
+   "name": "WS reconnect backoff",
+   "pass": true,
+   "detail": "[1000,2000,4000,16000,30000,30000]"
+  },
+  {
+   "id": "APP-V250..252",
+   "name": "WS message -> quote",
+   "pass": true,
+   "detail": "[{\"key\":\"BTC\",\"price\":61321.5,\"changePct\":2.83},null,null]"
+  },
+  {
+   "id": "APP-V253..256",
+   "name": "price format by digits",
+   "pass": true,
+   "detail": "[\"3,674.63\",\"61,322\",\"1.0930\",\"0.05938\"]"
+  },
+  {
+   "id": "APP-V257..259",
+   "name": "marquee duration",
+   "pass": true,
+   "detail": "[20,20,50]"
+  },
+  {
+   "id": "APP-V36..42",
+   "name": "status group fb(status)",
+   "pass": true,
+   "detail": "[\"verified\",\"verified\",\"verified\",\"pending\",\"rejected\",\"inactive\",\"inactive\"]"
+  },
+  {
+   "id": "APP-V55..60 / APP-82",
+   "name": "tier mapping Basic->Silver, Pro->Gold, Elite->Diamond+Platinum",
+   "pass": true,
+   "detail": "[true,true,true,true,false,true]"
+  },
+  {
+   "id": "APP-V211..213 / APP-128",
+   "name": "complete-profile birth rule",
+   "pass": true,
+   "detail": "[true,false,false]"
+  },
+  {
+   "id": "APP-61",
+   "name": "ticker instruments (22) key/label/symbol/source/digits/group in order",
+   "pass": true,
+   "detail": "22"
+  },
+  {
+   "id": "APP-127.phone",
+   "name": "phone rule: VN national/E.164, US, required",
+   "pass": true,
+   "detail": "[true,\"+84912345678\",false,true,\"required\"]"
+  },
+  {
+   "id": "APP-126.cb",
+   "name": "callbackUrl only accepts same-origin app paths",
+   "pass": true,
+   "detail": "[\"/app/rebates/crypto\",\"/app/dashboard\",\"/app/dashboard\",\"/app/dashboard\",\"/vi/app/referral?x=1\"]"
+  },
+  {
+   "id": "APP-9",
+   "name": "dashboard GETs on load (summary, stats, user-exchanges, campaigns, forex, profile, notifications, chart 6m, ticker)",
+   "pass": true,
+   "detail": "[]"
+  },
+  {
+   "id": "APP-9.title",
+   "name": "title \"Dashboard | BackComTrader\"",
+   "pass": true,
+   "detail": "Dashboard | BackComTrader"
+  },
+  {
+   "id": "APP-52",
+   "name": "shell geometry: sidebar 256 px, header top 12 / height 56 / left 256, content max 1400",
+   "pass": true,
+   "detail": "{\"aside\":[256,0],\"header\":[12,56,256],\"max\":\"1400px\"}"
+  },
+  {
+   "id": "APP-53",
+   "name": "sidebar items, order, groups, NEW badge; Dashboard active",
+   "pass": true,
+   "detail": "[\"Dashboard:/app/dashboard\",\"Rebates:null\",\"Exness Turbo:/app/exness-turbo\",\"Reward Hub:null\",\"Referral:/app/referral\",\"Academy:/app/academy\",\"Tools:/app/tools\",\"Support:/app/support\",\"Settings:/app/settings\"]"
+  },
+  {
+   "id": "APP-54",
+   "name": "resources: Blog (new tab, /en/blog), Documentation, Install App; App V2",
+   "pass": true,
+   "detail": "[[\"Blog\",\"/en/blog\",\"_blank\"],[\"Documentation\",\"/app/docs\",\"\"],[\"Install App\",\"/app/install\",\"\"]]"
+  },
+  {
+   "id": "APP-55",
+   "name": "top bar cluster order: ticker, language, theme, bell, account",
+   "pass": true,
+   "detail": "[\"ap-tick\",\"ap-demo\",\"ap-dd\",\"ap-theme\",\"ap-dd\",\"ap-dd\"]"
+  },
+  {
+   "id": "APP-58",
+   "name": "loading splash removed after the session loads",
+   "pass": true,
+   "detail": "{\"splash\":false,\"boot\":false}"
+  },
+  {
+   "id": "APP-60",
+   "name": "cookie consent root present on app pages",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "id": "APP-70",
+   "name": "welcome: greeting by hour, name, Silver tier, UID chip",
+   "pass": true,
+   "detail": "[\"Good morning\",\"Demo Trader\",\"Silver\",\"UID BCTDEMO01\"]"
+  },
+  {
+   "id": "APP-71",
+   "name": "quick actions (6) targets",
+   "pass": true,
+   "detail": "[\"/app/rebates/connect?type=crypto\",\"/app/rebates/connect?type=forex\",\"/app/rebates/withdraw\",\"/app/rebates/transactions\",\"/app/rewards/tasks\",\"/app/referral\"]"
+  },
+  {
+   "id": "APP-V260 / APP-72 / APP-73",
+   "name": "balance + KPI render for the mocked summary/stats",
+   "pass": true,
+   "detail": "{\"available\":\"$512.40\",\"withdrawn\":\"$300.00\",\"withdrawing\":\"$100.00\",\"rebatesToWallet\":\"$812.40\",\"earnedHint\":\"$37.50 cashback pending\",\"forexRebates\":\"$92.40\",\"cryptoVolume\":\"$2.5M\",\"volumeHint\":\"12.50 forex lots traded\",\"activeAccounts\":\"2\",\"accountsHint\":\"1 crypto · 1 forex\"}"
+  },
+  {
+   "id": "APP-V261 / APP-74 / APP-75",
+   "name": "chart 6m: total $585.00, 7 monthly buckets, legend top-4 + Other",
+   "pass": true,
+   "detail": "{\"total\":\"$585.00\",\"x\":[\"Jun\",\"Jul\",\"Aug\",\"Sep\",\"Oct\",\"Nov\",\"Dec\"],\"legend\":[\"OKX\",\"Bybit\",\"Bitget\",\"BingX\",\"Other\"]}"
+  },
+  {
+   "id": "APP-76",
+   "name": "chart drawing: y ticks $0..$160, stacked segments drawn",
+   "pass": true,
+   "detail": "{\"y\":[\"$0\",\"$40\",\"$80\",\"$120\",\"$160\"],\"bars\":30}"
+  },
+  {
+   "id": "APP-V262 / APP-77",
+   "name": "My Accounts: header + rows ordered by earned with status chips",
+   "pass": true,
+   "detail": "{\"h\":\"3 Crypto · 1 Forex\",\"rows\":[\"OKX $420.00\",\"Exness $92.40\",\"Bybit $0.00 Pending\",\"Bitget $0.00 Rejected\"]}"
+  },
+  {
+   "id": "APP-V263 / APP-78",
+   "name": "Recent Activity status labels and signed amounts (max 7)",
+   "pass": true,
+   "detail": "{\"lab\":{\"completed\":\"Completed\",\"pending\":\"Processing\",\"approved\":\"Approved\",\"rejected\":\"Failed\"},\"wd\":\"−$100.00\",\"cb\":\"+$42.10\",\"n\":7}"
+  },
+  {
+   "id": "APP-78.date",
+   "name": "activity date \"Yesterday, HH:MM\" / \"Mon DD, HH:MM\"",
+   "pass": true,
+   "detail": "[\"Yesterday, 08:46\",\"Nov 30, 08:46\"]"
+  },
+  {
+   "id": "APP-79",
+   "name": "For You: 2 banners with \"Go to banner N\" dots + campaigns list",
+   "pass": true,
+   "detail": "{\"slides\":2,\"camps\":[\"Refer Friends – Earn Up to $100 per Referral\",\"Launch of Reward Hub – Earn Points, Redeem Awesome Rewards\"]}"
+  },
+  {
+   "id": "APP-64",
+   "name": "notification badge shows the unread count (1)",
+   "pass": true,
+   "detail": "1"
+  },
+  {
+   "id": "APP-131.demo",
+   "name": "demo badge visible when the data is served by demo mode",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "id": "APP-V265 / APP-74",
+   "name": "range tabs fire ?period=6m (default), 3m, 1y, 6m",
+   "pass": true,
+   "detail": "[\"/api/user/dashboard/cashback-chart?period=6m\",\"/api/user/dashboard/cashback-chart?period=3m\",\"/api/user/dashboard/cashback-chart?period=1y\",\"/api/user/dashboard/cashback-chart?period=6m\"]"
+  },
+  {
+   "id": "APP-74.3m",
+   "name": "3m shows 4 buckets",
+   "pass": true,
+   "detail": "4"
+  },
+  {
+   "id": "APP-76.tip",
+   "name": "tooltip: month key, total, series values",
+   "pass": true,
+   "detail": "Dec 2026$40.00OKX$20.00Bybit$10.00Bitget$5.00BingX$3.00Other$2.00"
+  },
+  {
+   "id": "APP-72",
+   "name": "hide balance: localStorage \"1\", blur, digits -> 8, aria-pressed; show restores",
+   "pass": true,
+   "detail": "{\"h\":{\"ls\":\"1\",\"v\":\"888.88\",\"cls\":\"db-mask is-hidden\",\"pressed\":\"true\",\"label\":\"Show balance\",\"filter\":\"blur(10px)\"},\"s\":{\"ls\":\"0\",\"v\":\"512.40\"}}"
+  },
+  {
+   "id": "APP-70.copy",
+   "name": "UID chip copies the UID and toasts \"UID copied\"",
+   "pass": true,
+   "detail": "{\"clip\":\"BCTDEMO01\",\"toast\":\"UID copied\"}"
+  },
+  {
+   "id": "APP-79.modal",
+   "name": "campaign modal opens (title, Join) and Escape closes it",
+   "pass": true,
+   "detail": "{\"t\":\"Refer Friends – Earn Up to $100 per Referral\",\"cta\":\"Join\"}"
+  },
+  {
+   "id": "APP-65",
+   "name": "bell dropdown: items, \"1 unread\", Mark all as read (PATCH read-all), View all -> /app/notifications",
+   "pass": true,
+   "detail": "{\"n\":{\"items\":3,\"count\":\"1 unread\",\"all\":true,\"view\":\"/app/notifications\",\"unreadDot\":1},\"after\":{\"badge\":true,\"all\":true,\"patch\":true,\"refreshOnOpen\":true}}"
+  },
+  {
+   "id": "APP-55.menu",
+   "name": "account menu: Settings, Sign Out (-> /app/logout)",
+   "pass": true,
+   "detail": "[[\"Settings\",\"/app/settings\"],[\"Sign Out\",\"/app/logout\"]]"
+  },
+  {
+   "id": "APP-67.menu",
+   "name": "language menu: English (current) / Tiếng Việt",
+   "pass": true,
+   "detail": "[\"English*\",\"Tiếng Việt\"]"
+  },
+  {
+   "id": "APP-54.collapse",
+   "name": "collapse: sidebar 88 px, header follows, labels hidden, \"V2\", logo mark; expands back",
+   "pass": true,
+   "detail": "{\"c\":{\"w\":88,\"hl\":88,\"label\":\"none\",\"v2\":true,\"mark\":\"block\"},\"w2\":256}"
+  },
+  {
+   "id": "APP-53.group",
+   "name": "group toggle expands the Rebates sub-menu",
+   "pass": true,
+   "detail": "{\"open\":true,\"vis\":true}"
+  },
+  {
+   "id": "APP-68",
+   "name": "theme toggle: light persisted in localStorage \"theme\", label flips, survives reload; balance hero stays dark",
+   "pass": true,
+   "detail": "{\"th\":{\"attr\":\"light\",\"ls\":\"light\",\"label\":\"Switch to dark mode\",\"keepDark\":\"rgb(18, 17, 16)\"},\"th2\":\"light\"}"
+  },
+  {
+   "id": "APP-62",
+   "name": "ticker opens the Binance spot + futures streams with every instrument",
+   "pass": true,
+   "detail": "{\"spot\":\"wss://stream.binance.com:9443/stream?streams=btcusdt@ticker/eurusdt@ticker/ethusdt@ticker/solusdt@ticker/bnbusdt@ticker/xrpusdt@ticker/dogeusdt@ticker/tonusdt@ticker/adausdt@ticker/linkusdt@ticker/trxusdt@ticker/suiusdt@ticker/avaxusdt@ticker\",\"fut\":\"wss://fstream.binance.com/market/stream?streams=xauusdt@ticker/xagusdt@ticker/clusdt@ticker/bzusdt@ticker/spyusdt@ticker/qqqusdt@ticker/xptusdt@ticker/nvdausdt@ticker/tslausdt@ticker\"}"
+  },
+  {
+   "id": "APP-63",
+   "name": "ticker: marquee with duplicated aria-hidden copy, duration var, \"<label> · 24h change: ±x.xx%\" titles, region label",
+   "pass": true,
+   "detail": "{\"n\":22,\"hidden\":\"true\",\"dur\":\"63s\",\"title\":\"XAU/USD · 24h change: -0.53%\",\"pill\":\"Connecting…\",\"region\":\"Market prices\"}"
+  },
+  {
+   "id": "APP-9.errors",
+   "name": "no page errors on the dashboard",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "id": "APP-66 / APP-67",
+   "name": "language switch keeps route + query (/vi/app/dashboard?foo=1&demo=1), VI strings + \"T<n>\" month labels",
+   "pass": true,
+   "detail": "{\"path\":\"/vi/app/dashboard?foo=1&demo=1\",\"lang\":\"vi-VN\",\"h\":\"Hoàn Phí Theo Tháng\",\"nav\":\"Tổng Quan\",\"kpi\":\"Hoàn Phí Về Ví\",\"xl\":\"T6\",\"title\":\"Bảng Điều Khiển | BackComTrader\"}"
+  },
+  {
+   "id": "APP-136",
+   "name": "390 px: no horizontal scroll; quick actions 3 cols; KPIs 2 cols; chart 220 px",
+   "pass": true,
+   "detail": "{\"sw\":390,\"vw\":390,\"top\":\"block\",\"aside\":\"none\",\"bottom\":[[\"Rebates\",\"/app/rebates/crypto\",false],[\"Transactions\",\"/app/rebates/transactions\",false],[\"Dashboard\",\"/app/dashboard\",true],[\"Reward Hub\",\"/app/rewards/tasks\",false],[\"Settings\",\"/app/settings\",false]],\"qaCols\":3,\"kpiCols\":2,\"chartH\":220,\"bell\":\"/app/notifications\"}"
+  },
+  {
+   "id": "APP-56.bars",
+   "name": "mobile chrome: top bar, no sidebar, bottom tabs Rebates/Transactions/Dashboard/Reward Hub/Settings (Dashboard active), bell -> notifications",
+   "pass": true,
+   "detail": "[[\"Rebates\",\"/app/rebates/crypto\",false],[\"Transactions\",\"/app/rebates/transactions\",false],[\"Dashboard\",\"/app/dashboard\",true],[\"Reward Hub\",\"/app/rewards/tasks\",false],[\"Settings\",\"/app/settings\",false]]"
+  },
+  {
+   "id": "APP-56.drawer",
+   "name": "drawer: profile card -> settings, full nav + resources, EN/VI segmented, theme, Sign Out",
+   "pass": true,
+   "detail": "{\"open\":true,\"name\":\"Demo Trader\",\"prof\":\"/app/settings\",\"items\":12,\"lang\":[\"EN\",\"VI\"],\"out\":\"/app/logout\",\"theme\":true}"
+  },
+  {
+   "id": "APP-56.close",
+   "name": "drawer closes (Escape)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "id": "APP-136/app/login",
+   "name": "390 px no horizontal scroll on /app/login",
+   "pass": true,
+   "detail": "[390,390]"
+  },
+  {
+   "id": "APP-136/app/register",
+   "name": "390 px no horizontal scroll on /app/register",
+   "pass": true,
+   "detail": "[390,390]"
+  },
+  {
+   "id": "APP-136/app/forgot-password",
+   "name": "390 px no horizontal scroll on /app/forgot-password",
+   "pass": true,
+   "detail": "[390,390]"
+  },
+  {
+   "id": "APP-136/app/reset-password",
+   "name": "390 px no horizontal scroll on /app/reset-password",
+   "pass": true,
+   "detail": "[390,390]"
+  },
+  {
+   "id": "APP-126.intro",
+   "name": "mobile login intro step, then the form (with Back)",
+   "pass": true,
+   "detail": "{\"intro\":{\"intro\":\"flex\",\"panel\":\"none\"},\"after\":{\"intro\":\"none\",\"panel\":\"block\",\"back\":true}}"
+  },
+  {
+   "id": "APP-127.skipIntro",
+   "name": "register ?skipIntro=true skips the mobile intro",
+   "pass": true,
+   "detail": "block"
+  },
+  {
+   "id": "APP-V273 / APP-57",
+   "name": "signed-out /app/dashboard -> /app/login?callbackUrl=%2Fapp%2Fdashboard…",
+   "pass": true,
+   "detail": "http://localhost:4371/app/login?callbackUrl=%2Fapp%2Fdashboard%3Fdemo%3D1"
+  },
+  {
+   "id": "APP-51",
+   "name": "/app redirects to /app/login when signed out",
+   "pass": true,
+   "detail": "http://localhost:4371/app/login"
+  },
+  {
+   "id": "APP-57.gate",
+   "name": "signed-in user with email_verified_at = null is sent to /app/verify-email",
+   "pass": true,
+   "detail": "http://localhost:4371/app/verify-email"
+  },
+  {
+   "id": "APP-51.in",
+   "name": "/app redirects to /app/dashboard when signed in",
+   "pass": true,
+   "detail": "http://localhost:4371/app/dashboard"
+  },
+  {
+   "id": "APP-8 / APP-130",
+   "name": "/app/logout: POST /api/auth/logout, clears the session + user_info, -> /app/login",
+   "pass": true,
+   "detail": "{\"url\":\"http://localhost:4371/app/login\",\"s\":[null,null,false]}"
+  },
+  {
+   "id": "APP-1",
+   "name": "login screen: \"Sign In\", \"Welcome back! Please enter your details\", title",
+   "pass": true,
+   "detail": "{\"h1\":\"Sign In\",\"sub\":\"Welcome back! Please enter your details\",\"title\":\"Sign In | BackComTrader\",\"g\":\"/api/auth/google/start?locale=en&remember=0\"}"
+  },
+  {
+   "id": "APP-V272",
+   "name": "empty submit: \"Email is required\", \"Password is required\"",
+   "pass": true,
+   "detail": "[\"Email is required\",\"Password is required\"]"
+  },
+  {
+   "id": "APP-126.suggest",
+   "name": "email domain suggestions while typing (ab@ho -> ab@hotmail.com)",
+   "pass": true,
+   "detail": "[\"ab@hotmail.com\"]"
+  },
+  {
+   "id": "APP-126.invalid",
+   "name": "invalid email message",
+   "pass": true,
+   "detail": "Please enter a valid email address"
+  },
+  {
+   "id": "APP-V274 / APP-129",
+   "name": "Google start URL /api/auth/google/start?locale=en&remember=0|1",
+   "pass": true,
+   "detail": "/api/auth/google/start?locale=en&remember=0"
+  },
+  {
+   "id": "APP-V274.remember",
+   "name": "Remember me -> remember=1 and localStorage rememberMe",
+   "pass": true,
+   "detail": "[\"/api/auth/google/start?locale=en&remember=1\",\"true\"]"
+  },
+  {
+   "id": "APP-126.2fa",
+   "name": "2FA step: temp token kept, 6-digit rule, recovery sanitiser, verify -> dashboard",
+   "pass": true,
+   "detail": "{\"tf\":{\"vis\":true,\"tok\":\"demo-temp-token\"},\"e1\":\"Please enter the 6-digit code\",\"san\":\"abc12\",\"url\":\"http://localhost:4371/app/dashboard\"}"
+  },
+  {
+   "id": "APP-126.unverified",
+   "name": "email_not_verified -> message + \"Verify now\"",
+   "pass": true,
+   "detail": "{\"t\":\"Your email address is not verified\",\"act\":\"Verify now\"}"
+  },
+  {
+   "id": "APP-126.callback",
+   "name": "successful sign-in returns to callbackUrl (/app/referral)",
+   "pass": true,
+   "detail": "http://localhost:4371/app/referral"
+  },
+  {
+   "id": "APP-126.signedin",
+   "name": "signed-in visitor of /app/login is sent to /app/dashboard",
+   "pass": true,
+   "detail": "http://localhost:4371/app/dashboard"
+  },
+  {
+   "id": "APP-126.google_error",
+   "name": "?google_error=cancelled message",
+   "pass": true,
+   "detail": "Google sign-in was cancelled."
+  },
+  {
+   "id": "APP-7 / APP-129.demo",
+   "name": "Google button in demo mode goes through /app/auth/google and signs in the demo user",
+   "pass": true,
+   "detail": "http://localhost:4371/app/dashboard"
+  },
+  {
+   "id": "APP-2",
+   "name": "register: \"Sign Up\", Continue disabled until filled, referral prefill, +84 default, Google start carries ref",
+   "pass": true,
+   "detail": "{\"h\":\"Sign Up\",\"next\":true,\"ref\":\"FRIEND1\",\"cc\":\"+84\",\"g\":\"/api/auth/google/start?locale=en&remember=1&ref=FRIEND1\"}"
+  },
+  {
+   "id": "APP-127.step1",
+   "name": "step 1: name rule (reserved) + phone required",
+   "pass": true,
+   "detail": "{\"f\":\"Name cannot include Backcom, Admin, Support…\",\"l\":\"Name cannot include Backcom, Admin, Support…\",\"p\":\"Phone number is required\"}"
+  },
+  {
+   "id": "APP-127.step2",
+   "name": "step 2: live checklist, submit only when rules + match + terms",
+   "pass": true,
+   "detail": "{\"rules1\":[\"min:true\",\"upper:false\",\"lower:true\",\"number:false\"],\"dis\":true,\"ok\":true}"
+  },
+  {
+   "id": "APP-127.submit",
+   "name": "register posts /api/auth/register and lands on the app (demo)",
+   "pass": true,
+   "detail": "http://localhost:4371/app/dashboard"
+  },
+  {
+   "id": "APP-3 / APP-128",
+   "name": "forgot: \"Email is required\", POST /api/password/email, success state with resend countdown",
+   "pass": true,
+   "detail": "{\"e\":\"Email is required\",\"d\":{\"done\":true,\"resend\":true,\"post\":true}}"
+  },
+  {
+   "id": "APP-4 / APP-128",
+   "name": "reset: missing token message, required/min 8/match rules, success -> /app/login after ~2 s",
+   "pass": true,
+   "detail": "{\"noTok\":\"Invalid or missing reset token. Please request a new link.\",\"er\":[\"Password is required\",\"Please confirm your password\"],\"er2\":[\"Password must be at least 8 characters\",\"Passwords do not match\"],\"dt\":3091}"
+  },
+  {
+   "id": "APP-80",
+   "name": "Telegram link prompt (no telegram_id): 3 benefits, Link Now -> /app/settings/telegram, Maybe later snoozes 3 days",
+   "pass": true,
+   "detail": "{\"t\":{\"t\":\"Link Telegram Account\",\"items\":3,\"link\":\"/app/settings/telegram\"},\"sn\":1796435258798}"
+  },
+  {
+   "id": "APP-60.bar",
+   "name": "cookie consent bar shown on the app when no choice is stored",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "id": "APP-5",
+   "name": "verify email: shows the address, sends a code, digits only, 6-digit rule, success -> dashboard",
+   "pass": true,
+   "detail": "{\"v\":{\"email\":\"demo@example.com\",\"sent\":true,\"resend\":true},\"bad\":{\"val\":\"12\",\"err\":\"The code is invalid or has expired.\"},\"url\":\"http://localhost:4371/app/dashboard\"}"
+  },
+  {
+   "id": "APP-6",
+   "name": "complete profile: required names, reserved-name rule, country, birth (format + past), gender; PUT /api/user/profile -> dashboard",
+   "pass": true,
+   "detail": "{\"e1\":{\"firstName\":\"First name is required\",\"lastName\":\"Name cannot include Backcom, Admin, Support…\",\"country\":\"Please select your country\",\"birth\":\"Please enter a valid date\",\"gender\":\"Please select your gender\"},\"e2\":\"Please enter a valid date\",\"put\":true,\"url\":\"http://localhost:4371/app/dashboard\"}"
+  },
+  {
+   "id": "APP-132",
+   "name": "skeletons in the static HTML: balance, 4 KPI values, chart, accounts x4, activity x5, campaigns x2",
+   "pass": true,
+   "detail": "{\"balance\":1,\"kpi\":4,\"chart\":2,\"acc\":4,\"act\":5,\"camps\":2}"
+  },
+  {
+   "id": "APP-135",
+   "name": "src/api/app.md documents the first-needed read endpoints + auth flows",
+   "pass": true,
+   "detail": "[]"
+  },
+  {
+   "id": "APP-69",
+   "name": "dashboard loads summary+stats, crypto+forex accounts, campaigns (tag Backcom, newest first), profile",
+   "pass": true,
+   "detail": "{\"want\":[1,2],\"total\":2,\"shown\":2,\"calls\":true}"
+  },
+  {
+   "id": "APP-81",
+   "name": "email verification banner (profile.email_verified_at null): Resend -> POST /auth/email/resend {email}, 60 s cooldown key, \"Resend in Ns\", dismiss",
+   "pass": true,
+   "detail": "{\"b0\":{\"shown\":true,\"label\":\"Resend verification email\"},\"b1\":{\"label\":\"Resend in 60s\",\"dis\":true,\"until\":1796176128670},\"post\":{\"p\":\"/api/auth/email/resend\",\"body\":{\"email\":\"banner@example.com\"}},\"gone\":true}"
+  },
+  {
+   "id": "APP-134",
+   "name": "live API: real answers used (no demo badge), X-Locale header sent, Pro tier, $15.0K volume, empty states",
+   "pass": true,
+   "detail": "{\"v\":{\"name\":\"Live User\",\"tier\":\"PRO\",\"bal\":\"$10.00\",\"vol\":\"$15.0K\",\"demo\":false,\"empty\":true,\"accEmpty\":true,\"act\":\"Chưa có giao dịch nào\",\"camps\":\"Hiện chưa có chiến dịch nào\"},\"seen\":[{\"m\":\"GET\",\"p\":\"/api/user/profile\",\"loc\":\"vi\"},{\"m\":\"GET\",\"p\":\"/api/market/ticker\",\"loc\":\"vi\"},{\"m\":\"GET\",\"p\":\"/api/user/notifications\",\"loc\":\"vi\"},{\"m\":\"GET\",\"p\":\"/api/user/dashboard/cashback-chart?period=6m\",\"loc\":\"vi\"}]}"
+  },
+  {
+   "id": "APP-133",
+   "name": "browser storage keys are UI prefs only (no token)",
+   "pass": true,
+   "detail": "[\"__init\",\"bc_consent_v1\",\"dashboard_balance_hidden\",\"tg_link_prompt_snooze_until\",\"user_info\"]"
+  }
+ ]
+}

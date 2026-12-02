@@ -223,7 +223,7 @@ function headerHtml(lang, current, langHref) {
   ];
   return `<header class="lib-hdr">
   <div class="lib-hdr__top">
-    <a class="lib-brand" href="/${lang}/library">${ICON.logo}<span>${esc(h.name)}</span></a>
+    <a class="lib-brand" href="/${lang}/library"><img class="lib-brand__ic" src="/assets/img/icons3d/bc-ic-library-256.webp" width="44" height="44" alt="" decoding="async"><span>${esc(h.name)}</span></a>
     <a class="lib-langsw" href="${esc(langHref)}" hreflang="${other}" rel="alternate" lang="${other}" title="${esc(h.langTitle)}">${ICON.globe}${esc(h.langSw)}</a>
   </div>
   <nav class="lib-nav" aria-label="${esc(h.navLabel)}">${nav.map(([k, href, ic]) => `<a href="${href}"${k === current ? ' aria-current="page"' : ''}>${ic}<span>${esc(h.nav[k])}</span></a>`).join('')}</nav>
@@ -359,7 +359,7 @@ function contactPage(ctx, M) {
 <div class="lib-prose">
   <p>${esc(t.hub.contactLead)}</p>
   <ul class="lib-contact">
-    <li><strong>Telegram:</strong> <a href="https://t.me/TM_Backcom" rel="noopener" target="_blank">t.me/TM_Backcom</a></li>
+    <li><strong>Telegram:</strong> <a href="https://t.me/backcomtradervn" rel="noopener" target="_blank">t.me/backcomtradervn</a></li>
     <li><strong>Zalo:</strong> <a href="https://zalo.me/0358360365" rel="noopener" target="_blank">zalo.me/0358360365</a></li>
     <li><strong>WhatsApp:</strong> <a href="https://wa.me/backcomio" rel="noopener" target="_blank">wa.me/backcomio</a></li>
     <li><strong>Email:</strong> <a href="mailto:support@backcom.io">support@backcom.io</a></li>

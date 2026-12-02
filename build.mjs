@@ -7,7 +7,7 @@ import { join, dirname, relative } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const ROOT = dirname(fileURLToPath(import.meta.url));
-const DIST = join(ROOT, 'dist');
+const DIST = process.env.BUILD_OUT ? join(ROOT, process.env.BUILD_OUT) : join(ROOT, 'dist'); // BUILD_OUT=dist-release for an isolated release build
 const only = (process.argv.find((a) => a.startsWith('--only=')) || '').slice(7);
 
 function walk(dir) {

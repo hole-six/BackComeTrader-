@@ -1,0 +1,1044 @@
+# KEYS.md: khoá và thông tin đăng nhập chỉ chủ site lấy được / Owner keys guide
+
+Tiếng Việt ở trên, **English below** (phần "English").
+
+Tài liệu này liệt kê mọi khoá, mật khẩu ứng dụng và ID mà chỉ chủ site (owner) mới lấy được. Mỗi mục ghi rõ: mở khoá
+tính năng gì, lấy ở đâu (đường dẫn trong console + URL), nhập giá trị gì, tên biến môi trường, cách dán an toàn, chi phí
+và cách kiểm tra. Tên biến khớp với `server/lib/config.mjs` và `.env.example`.
+
+Nhãn trạng thái (giống `.env.example`):
+
+- **[v1]**: server đang đọc biến này ngay hôm nay.
+- **[PLANNED]**: tên đã được giữ chỗ cho tính năng chưa có trong backend v1. Server bỏ qua cho tới khi tính năng ra mắt.
+  Điền sớm cũng không sao.
+- **[BUILD]**: giá trị công khai dùng khi build site tĩnh (GitHub Actions repository *Variable*), API không đọc.
+
+Site production: `https://trade.wavestore.id.vn`, VPS `14.225.255.110`. API chạy bằng Node 24 riêng tại
+`/opt/node24/bin/node`. **Không bao giờ dùng lệnh `node` của hệ thống trên VPS** (đó là Node 18 của các site khác).
+
+---
+
+## Tóm tắt
+
+| # | Mục | Mở khoá gì | Biến | Bắt buộc? | Chi phí |
+|---|---|---|---|---|---|
+| 1 | Google OAuth client | Đăng nhập bằng Google ở /app | `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `GOOGLE_REDIRECT_URI` | Nên có ngay [v1] | Miễn phí |
+| 2 | Gmail App Password | Mọi e-mail: xác minh, quên mật khẩu, lead tư vấn, thông báo | `SMTP_USER`, `SMTP_APP_PASSWORD` | Nên có ngay [v1] | Miễn phí (~500 người nhận/ngày) |
+| 3 | Cloudflare Turnstile | Captcha cho kiểm tra tài khoản, đánh giá sàn, tạo nhóm sync chart | `TURNSTILE_SITE_KEY`, `TURNSTILE_SECRET_KEY` | Khi các tính năng đó chạy [PLANNED] | Miễn phí |
+| 4 | Telegram bot | Thông báo vào nhóm vận hành, đăng kênh t.me/backcomtradervn, liên kết Telegram cho user | `TELEGRAM_BOT_TOKEN`, `TELEGRAM_BOT_USERNAME`, `TELEGRAM_CHANNEL_ID`, `TELEGRAM_ADMIN_CHAT_ID`, `TELEGRAM_WEBHOOK_SECRET` | [PLANNED] | Miễn phí |
+| 5 | Cổng IB/partner các sàn forex | Đồng bộ/nhập hoa hồng để hoàn phí cho khách | `EXNESS_PARTNER_API_KEY`, `EXNESS_PARTNER_API_SECRET` (các sàn khác: nhập file) | [PLANNED] | Miễn phí |
+| 6 | Affiliate API các sàn crypto | Đồng bộ UID được mời + hoa hồng | `OKX_AFF_*`, `BYBIT_AFF_*`, `BINANCE_AFF_*`, `BITGET_AFF_*`, `BINGX_AFF_*`, `MEXC_AFF_*`, `GATE_AFF_*`, `KUCOIN_AFF_*` | [PLANNED] | Miễn phí |
+| 7 | Phương thức chi trả rút tiền | Chi trả rút tiền cho khách | `PAYOUT_MODE` (+ `PAYOUT_*` nếu tự động) | [PLANNED] | Phí mạng/sàn |
+| 8 | GA4 + Meta Pixel | Đo lường (tuỳ chọn) | `GA4_MEASUREMENT_ID`, `META_PIXEL_ID` | Tuỳ chọn [BUILD] | Miễn phí |
+| 9 | GitHub secret `VPS_SSH_KEY` | Tự động deploy khi push lên `main` | (GitHub secret) | Cho CI/CD | Miễn phí |
+
+Không cần đi lấy ở đâu (server tự tạo hoặc chủ site tự quyết): `SESSION_SECRET` (setup.mjs tự sinh), `ADMIN_EMAILS`,
+`ROOT_ADMIN_EMAILS`, `WALLET_REVIEWERS`, `VAPID_*` (sinh bằng công cụ web-push khi tính năng ra mắt), `PORT`,
+`APP_ORIGIN`, `DB_PATH`.
+
+---
+
+## 0. Quy tắc dán khoá an toàn (đọc trước)
+
+1. **Không bao giờ** dán khoá/mật khẩu vào chat (kể cả chat với AI), issue, commit, ảnh chụp màn hình hay file trong
+   repo. File cấu hình thật chỉ nằm ở `/etc/backcomtrader/api.env` trên VPS (root:root, mode 600). `server/.env` dùng cho
+   máy dev và đã bị git-ignore.
+2. **Cách chính: `setup.mjs`** (hỏi Google + Gmail, che ký tự khi gõ secret, tự sinh `SESSION_SECRET`, ghi file mode 600,
+   và **giữ nguyên** mọi biến khác đã có trong file):
+
+   ```bash
+   ssh root@14.225.255.110          # hoặc user có sudo
+   sudo /opt/node24/bin/node /var/www/backcomtrader/api/setup.mjs
+   sudo chown root:root /etc/backcomtrader/api.env && sudo chmod 600 /etc/backcomtrader/api.env
+   sudo systemctl restart backcomtrader-api
+   ```
+
+   Chạy lại bao nhiêu lần cũng được: nhấn Enter để giữ giá trị cũ. `--print-google` chỉ in các giá trị cần nhập vào
+   Google Console. `--rotate-secret` đổi `SESSION_SECRET` (mọi người bị đăng xuất).
+3. **Biến [PLANNED] (Turnstile, Telegram, API sàn...)**: setup.mjs chưa hỏi các biến này. Thêm bằng một trong hai cách:
+   - Mở file bằng trình soạn thảo trên server: `sudo nano /etc/backcomtrader/api.env`, thêm dòng `TEN_BIEN=giatri`,
+     lưu (Ctrl+O, Enter, Ctrl+X).
+   - Hoặc gõ ẩn để secret không lọt vào lịch sử shell (thay `TEN_BIEN`):
+
+     ```bash
+     read -rs -p 'TEN_BIEN: ' V; echo; echo "TEN_BIEN=$V" | sudo tee -a /etc/backcomtrader/api.env >/dev/null; unset V
+     sudo grep -c '^TEN_BIEN=' /etc/backcomtrader/api.env   # phải là 1; nếu 2 thì xoá dòng cũ bằng nano
+     ```
+
+   Nếu giá trị có dấu cách, `#` hoặc ký tự đặc biệt, đặt trong ngoặc kép: `TEN_BIEN="gia tri"`.
+   Sau đó `sudo systemctl restart backcomtrader-api`.
+4. **Không truyền secret làm đối số dòng lệnh** (ví dụ `curl -d secret=...` gõ thẳng) vì nó vào `~/.bash_history` và
+   danh sách tiến trình. Các lệnh kiểm tra bên dưới dùng `read -rs` để tránh việc đó.
+5. **Nếu lỡ lộ** một khoá: thu hồi ngay ở nơi cấp (Google: reset secret; Gmail: xoá App Password; BotFather: `/revoke`;
+   sàn: xoá API key), tạo khoá mới, dán lại bằng các bước trên.
+6. Kiểm tra chung sau mỗi lần đổi:
+
+   ```bash
+   systemctl status backcomtrader-api --no-pager
+   systemctl cat backcomtrader-api | grep ExecStart        # phải là /opt/node24/bin/node ..., không phải /usr/bin/node
+   curl -s http://127.0.0.1:4700/api/health                # google / mail: "configured"
+   journalctl -u backcomtrader-api -n 50 --no-pager
+   ```
+
+---
+
+## 1. Google OAuth client (đăng nhập bằng Google) [v1]
+
+**Mở khoá:** nút "Đăng nhập bằng Google" ở /app (`/api/auth/google` → Google → `/api/auth/google/callback`). Thiếu khoá
+thì route trả `503 google_not_configured`, đăng nhập e-mail/mật khẩu vẫn chạy.
+
+**Lấy ở đâu:** https://console.cloud.google.com/ (đăng nhập bằng tài khoản Google sẽ sở hữu ứng dụng).
+
+1. Thanh trên cùng → chọn project → **New project** → tên `BackComTrader` → Create → chọn project đó.
+2. Menu ☰ → **APIs & Services → OAuth consent screen** (giao diện mới: **Google Auth Platform → Get started**,
+   https://console.cloud.google.com/auth/overview):
+   - App name: `BackComTrader`; User support email: e-mail của bạn.
+   - Audience: **External**; Contact email: e-mail của bạn → đồng ý chính sách → **Create**.
+3. **Branding** (https://console.cloud.google.com/auth/branding):
+   - App home page: `https://trade.wavestore.id.vn/vi`
+   - Privacy policy: `https://trade.wavestore.id.vn/vi/privacy-policy`
+   - Terms of service: `https://trade.wavestore.id.vn/vi/term-of-service`
+   - Authorized domains: `wavestore.id.vn` → Save.
+   - Logo: không bắt buộc; tải logo lên sẽ kích hoạt xác minh thương hiệu của Google (mất vài ngày). Bỏ qua nếu muốn chạy
+     ngay.
+4. **Data access** (https://console.cloud.google.com/auth/scopes) → Add or remove scopes: `openid`,
+   `.../auth/userinfo.email`, `.../auth/userinfo.profile` → Update → Save. Đây là scope không nhạy cảm, không cần Google
+   duyệt.
+5. **Audience** (https://console.cloud.google.com/auth/audience): khi đang "Testing" chỉ test user đăng nhập được. Thêm
+   Gmail của bạn làm test user để thử, rồi bấm **Publish app** (In production) để mọi người dùng Google đăng nhập được.
+6. **Clients** (https://console.cloud.google.com/auth/clients) → **Create client** (giao diện cũ: APIs & Services →
+   Credentials → Create credentials → OAuth client ID):
+   - Application type: **Web application**; Name: `BackComTrader web`.
+   - **Authorized JavaScript origins:**
+     - `https://trade.wavestore.id.vn`
+     - `http://localhost:4700` (tuỳ chọn, cho máy dev)
+   - **Authorized redirect URIs** (phải khớp tuyệt đối: scheme, host, port, path, không có `/` cuối):
+     - `https://trade.wavestore.id.vn/api/auth/google/callback`
+     - `http://localhost:4700/api/auth/google/callback` (tuỳ chọn, dev)
+   - **Create**.
+7. Sao chép **Client ID** (đuôi `.apps.googleusercontent.com`) và **Client secret** (bắt đầu `GOCSPX-`). Console mới chỉ
+   hiện secret **một lần**: bấm Download JSON và cất ở nơi an toàn (trình quản lý mật khẩu), không để trong repo.
+
+**Biến:** `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` (SECRET), `GOOGLE_REDIRECT_URI`
+(= `https://trade.wavestore.id.vn/api/auth/google/callback`; setup.mjs tự đặt theo `APP_ORIGIN`).
+
+**Dán:** `sudo /opt/node24/bin/node /var/www/backcomtrader/api/setup.mjs` → nhập Client ID, rồi Client secret (ô che `*`).
+
+**Chi phí:** miễn phí, không cần thẻ.
+
+**Kiểm tra:**
+- `curl -s http://127.0.0.1:4700/api/health` → trường google = `configured`.
+- Mở `https://trade.wavestore.id.vn/api/auth/google?next=/app/dashboard` → hiện màn chọn tài khoản Google → quay về
+  /app đã đăng nhập.
+- Lỗi `redirect_uri_mismatch`: redirect URI trong client khác `GOOGLE_REDIRECT_URI` (thừa `/`, sai http/https).
+  Lỗi `access_denied`/"app chưa được xác minh": app còn ở Testing và tài khoản chưa là test user → Publish app.
+
+**Khi đổi tên miền:** thêm origin + `https://<tên-miền-mới>/api/auth/google/callback` vào cùng client, thêm authorized
+domain mới, chạy lại setup.mjs với `APP_ORIGIN` mới.
+
+### 1.6 (Sau này, tuỳ chọn) Google Drive cho video duyệt ví [PLANNED]
+
+Admin của app.backcom.io lưu video duyệt ví trên Google Drive. Nếu bật: trong cùng project, **APIs & Services → Library**
+→ bật **Google Drive API**; Data access thêm scope `.../auth/drive.file` (scope này không cần duyệt bảo mật nặng); tạo
+một client **Web application** thứ hai tên `BackComTrader drive` với redirect URI
+`https://trade.wavestore.id.vn/api/admin/integrations/gdrive/callback`. Biến: `GDRIVE_CLIENT_ID`, `GDRIVE_CLIENT_SECRET`.
+Để trống thì video lưu trên server. Đường dẫn callback chính xác sẽ được xác nhận khi tính năng ra mắt.
+
+---
+
+## 2. Gmail App Password (gửi e-mail) [v1]
+
+**Mở khoá:** e-mail xác minh, chào mừng, cảnh báo đăng nhập, đặt lại mật khẩu, lead tư vấn gửi về `ADMIN_EMAILS`,
+thông báo admin, hoàn phí đã cộng, trạng thái rút tiền. Thiếu khoá: đăng ký / quên mật khẩu / admin notify trả `503
+mail_not_configured`; đăng nhập vẫn chạy, lead vẫn được lưu.
+
+**Điều kiện:** tài khoản Google phải bật **Xác minh 2 bước** (2-Step Verification). Không bật thì không có App Password.
+
+1. Dùng một Gmail riêng để gửi (nên tạo mới, ví dụ `backcomtrader.noreply@gmail.com`). Đây là địa chỉ From.
+2. Bật 2FA: https://myaccount.google.com/signinoptions/two-step-verification (Bảo mật → Xác minh 2 bước → Bắt đầu; dùng
+   app Authenticator hoặc số điện thoại).
+3. Mở https://myaccount.google.com/apppasswords → App name: `BackComTrader server` → **Create**.
+4. Google hiện 16 chữ cái dạng `abcd efgh ijkl mnop`, **chỉ hiện một lần**. Dấu cách không quan trọng (server tự bỏ).
+   Đây không phải mật khẩu Gmail thường.
+5. Lưu ý:
+   - Đổi mật khẩu tài khoản Google sẽ thu hồi mọi App Password → tạo cái mới và dán lại.
+   - Nếu trang báo "The setting you are looking for is not available": tài khoản chưa bật 2FA, hoặc là tài khoản
+     Workspace mà admin chưa cho phép, hoặc đang bật Advanced Protection.
+   - Gmail thường giới hạn khoảng 500 người nhận/ngày: đủ cho mail giao dịch, không dùng để gửi hàng loạt.
+
+**Biến:** `SMTP_USER` (địa chỉ Gmail), `SMTP_APP_PASSWORD` (SECRET). Giữ mặc định `SMTP_HOST=smtp.gmail.com`,
+`SMTP_PORT=465`, `MAIL_FROM_NAME=BackComTrader`. Đặt luôn `ADMIN_EMAILS` (người nhận lead, có quyền admin).
+
+**Dán:** chạy setup.mjs → `SMTP_USER`, rồi `SMTP_APP_PASSWORD` (ô che `*`, kiểm tra đúng 16 chữ cái).
+
+**Chi phí:** miễn phí.
+
+**Kiểm tra:**
+
+```bash
+curl -s http://127.0.0.1:4700/api/health                                       # mail: "configured"
+sudo /opt/node24/bin/node /var/www/backcomtrader/api/mail/test.mjs ban@gmail.com   # thư test phải tới
+```
+
+Lỗi `535 Username and Password not accepted`: dán nhầm mật khẩu thường, hoặc App Password đã bị thu hồi. Lỗi timeout:
+nhà cung cấp VPS chặn cổng ra 465 → mở ticket nhờ mở cổng SMTP (hoặc thử `SMTP_PORT=587`).
+
+---
+
+## 3. Cloudflare Turnstile (captcha) [PLANNED]
+
+**Mở khoá:** captcha chống bot cho `POST /api/account-check` (công cụ kiểm tra tài khoản, action `account_check`),
+`POST /api/reviews` (form đánh giá sàn) và tạo nhóm sync của chart. Hiện công cụ kiểm tra tài khoản đang gắn cứng site
+key của backcom.io (`assets/js/pages/tools-account.js`), key đó chỉ chạy trên backcom.io, nên trên
+trade.wavestore.id.vn cần key riêng.
+
+**Không cần chuyển DNS sang Cloudflare để dùng Turnstile.** Chỉ cần một tài khoản Cloudflare miễn phí.
+
+1. Đăng ký/đăng nhập https://dash.cloudflare.com/sign-up.
+2. Menu trái → **Turnstile** (https://dash.cloudflare.com/?to=/:account/turnstile) → **Add widget**.
+3. Widget name: `BackComTrader`. **Hostname management** → Add hostnames: `trade.wavestore.id.vn` (thêm `localhost` nếu
+   muốn thử ở máy dev; sau này thêm tên miền mới).
+4. Widget mode: **Managed**. Pre-clearance: **No**. → **Create**.
+5. Sao chép **Site Key** (công khai, bắt đầu `0x4AAAA...`) và **Secret Key** (bí mật).
+
+**Biến:**
+- `TURNSTILE_SECRET_KEY` (SECRET) trong `/etc/backcomtrader/api.env`. Server gửi nó tới
+  `https://challenges.cloudflare.com/turnstile/v0/siteverify`.
+- `TURNSTILE_SITE_KEY` (PUBLIC): cũng ghi vào api.env, **và** đặt làm GitHub repository Variable cùng tên (Settings →
+  Secrets and variables → Actions → Variables) để front-end dùng khi build. Site key được phép công khai, có thể gửi cho
+  dev.
+- Máy dev: cặp key test luôn-qua của Cloudflare: site `1x00000000000000000000AA`, secret
+  `1x0000000000000000000000000000000AA`.
+
+**Dán:** `sudo nano /etc/backcomtrader/api.env` hoặc lệnh `read -rs` ở mục 0.
+
+**Chi phí:** miễn phí, không giới hạn lượt xác minh (gói Free tối đa 20 widget, 10 hostname mỗi widget).
+
+**Kiểm tra secret** (không để secret vào lịch sử shell):
+
+```bash
+read -rs -p 'Turnstile secret: ' S; echo
+curl -s https://challenges.cloudflare.com/turnstile/v0/siteverify --data-urlencode "secret=$S" -d response=test; echo; unset S
+```
+
+Kết quả `"error-codes":["invalid-input-response"]` = secret đúng (token test sai là bình thường).
+`"invalid-input-secret"` = secret sai. Trên site: mở công cụ kiểm tra tài khoản, widget hiện/tự qua, request
+`/api/account-check` không bị 403 captcha.
+
+### 3.1 (Tuỳ chọn) Chuyển DNS của wavestore.id.vn sang Cloudflare
+
+Không bắt buộc. Lợi ích: CDN cache file tĩnh, chống DDoS, ẩn IP VPS, SSL miễn phí ở biên. Rủi ro: **tên miền
+wavestore.id.vn còn phục vụ các site khác**, đổi nameserver ảnh hưởng tất cả; sai một bản ghi là site khác sập.
+
+1. Cloudflare → **Add a domain** → `wavestore.id.vn` → gói **Free** → Cloudflare quét bản ghi DNS.
+2. So sánh từng bản ghi với DNS hiện tại (A, CNAME, MX, TXT, nhất là MX/SPF/DKIM nếu có mail). Bản ghi `trade` phải là
+   `A 14.225.255.110`. Lúc đầu để mọi bản ghi **DNS only** (mây xám) để hành vi y như cũ.
+3. Vào trang quản lý tên miền ở nhà đăng ký `.id.vn` (đơn vị bạn đã mua), thay nameserver bằng 2 nameserver Cloudflare
+   đưa ra. Chờ trạng thái **Active** (vài phút tới 24 giờ).
+4. Khi đã ổn, mới bật **Proxied** (mây cam) cho `trade`, và đặt **SSL/TLS → Full (strict)** (VPS đã có chứng chỉ Let's
+   Encrypt; Let's Encrypt HTTP-01 vẫn gia hạn được qua proxy).
+5. Khi proxy bật, nginx thấy IP Cloudflare thay vì IP khách: phải cấu hình nginx `set_real_ip_from <các dải IP
+   Cloudflare>; real_ip_header CF-Connecting-IP;` để `X-Real-IP` gửi cho API là IP thật, nếu không giới hạn tốc độ và
+   log IP sẽ sai. Báo dev làm bước này trước khi bật mây cam.
+
+Kiểm tra: `dig +short trade.wavestore.id.vn` (mây xám ra 14.225.255.110; mây cam ra IP Cloudflare), site và các site
+khác vẫn mở bình thường.
+
+---
+
+## 4. Telegram bot [PLANNED]
+
+**Mở khoá:** bot gửi thông báo (user mới, kết nối sàn, yêu cầu rút tiền, lead tư vấn, cảnh báo hệ thống) vào nhóm vận
+hành; đăng bài lên kênh thương hiệu https://t.me/backcomtradervn; liên kết Telegram cho user (`telegram_id` trong
+profile, deep link `t.me/<bot>?start=...`, Telegram Login Widget).
+
+### 4.1 Tạo bot và lấy token
+
+1. Mở Telegram → chat với **@BotFather** (https://t.me/BotFather, có dấu tích xanh).
+2. Gửi `/newbot` → tên hiển thị: `BackComTrader` → username phải kết thúc bằng `bot`, ví dụ `BackComTraderBot` (hoặc
+   `backcomtradervn_bot` nếu đã bị lấy).
+3. BotFather trả token dạng `123456789:AAH...`. **Ai có token là điều khiển được bot.**
+4. Thiết lập thêm (trong BotFather):
+   - `/setdomain` → chọn bot → `trade.wavestore.id.vn` (cần cho Telegram Login Widget).
+   - `/setprivacy` → **Enable** (bot chỉ đọc lệnh trong nhóm, không đọc mọi tin nhắn).
+   - `/setjoingroups` → **Disable** sau khi đã thêm bot vào nhóm vận hành (người lạ không kéo bot vào nhóm khác được).
+   - `/setdescription`, `/setuserpic`: tuỳ chọn.
+5. Bot cũ `t.me/BackcomOfficialBot`: nếu bạn quản lý bot này và backcom.io **không còn** dùng nó thì có thể dùng token
+   của nó. Một bot chỉ có **một** webhook, nên nếu backcom.io vẫn dùng thì phải tạo bot mới như trên.
+
+### 4.2 Bot làm admin kênh t.me/backcomtradervn + lấy ID kênh
+
+1. Mở kênh @backcomtradervn → tên kênh → **Edit / Quản lý kênh → Administrators → Add Admin** → tìm username bot.
+2. Chỉ bật **Post messages** (Đăng tin). Tắt mọi quyền khác (sửa/xoá tin người khác, thêm admin, mời người dùng...).
+   → Save.
+3. Lấy ID số (dạng `-100...`), gõ token ẩn:
+
+   ```bash
+   read -rs -p 'Bot token: ' T; echo
+   curl -s "https://api.telegram.org/bot$T/getChat?chat_id=@backcomtradervn"; echo
+   ```
+
+   `"id":-100xxxxxxxxxx` là ID kênh. Có thể để `TELEGRAM_CHANNEL_ID=@backcomtradervn` (kênh công khai), nhưng ID số
+   vẫn đúng kể cả khi đổi username kênh, nên ưu tiên ID số.
+
+### 4.3 Nhóm vận hành riêng (admin chat)
+
+1. Tạo nhóm Telegram riêng (ví dụ "BCT Ops"), thêm bot vào, gửi một tin bất kỳ có nhắc bot, ví dụ `/start@BackComTraderBot`.
+   Nếu dùng Topics (chủ đề) thì bật Topics trong cài đặt nhóm, mỗi chủ đề có `message_thread_id` riêng; admin của app
+   gốc định tuyến theo chủ đề: new_users, connections, payouts, referral, tx_review, affiliate_import, consult, tickets.
+2. Lấy chat ID (chỉ chạy được khi **chưa** đặt webhook):
+
+   ```bash
+   curl -s "https://api.telegram.org/bot$T/getUpdates"; echo     # tìm "chat":{"id":-100...,"type":"supergroup"}
+   ```
+
+3. Cho bot làm admin nhóm nếu cần ghim tin/xoá tin rác; nếu chỉ gửi thông báo thì là thành viên là đủ.
+
+### 4.4 Webhook
+
+- URL: `https://trade.wavestore.id.vn/api/telegram/webhook`
+- Header bí mật: Telegram gửi `X-Telegram-Bot-Api-Secret-Token` = `TELEGRAM_WEBHOOK_SECRET` trong mỗi lần gọi. Sinh:
+  `/opt/node24/bin/node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"`.
+- Khi tính năng Telegram ra mắt, server sẽ tự đăng ký webhook. Nếu cần đăng ký tay (sau khi route đã chạy):
+
+  ```bash
+  read -rs -p 'Webhook secret: ' W; echo
+  curl -s "https://api.telegram.org/bot$T/setWebhook" -d url=https://trade.wavestore.id.vn/api/telegram/webhook \
+       -d secret_token="$W" -d drop_pending_updates=true; echo; unset W
+  curl -s "https://api.telegram.org/bot$T/getWebhookInfo"; echo; unset T
+  ```
+
+**Biến:** `TELEGRAM_BOT_TOKEN` (SECRET), `TELEGRAM_BOT_USERNAME` (không có @, công khai), `TELEGRAM_CHANNEL_ID`
+(`-100...` hoặc `@backcomtradervn`), `TELEGRAM_ADMIN_CHAT_ID` (`-100...`), `TELEGRAM_WEBHOOK_SECRET` (SECRET).
+
+**Dán:** mục 0, bước 3. **Chi phí:** miễn phí.
+
+**Kiểm tra:** `getMe` trả đúng username; gửi thử vào nhóm vận hành:
+`curl -s "https://api.telegram.org/bot$T/sendMessage" -d chat_id=<ADMIN_CHAT_ID> -d text=test` → tin tới nhóm.
+`getWebhookInfo` không có `last_error_message`. Lộ token → BotFather `/revoke` → dán token mới.
+
+---
+
+## 5. Cổng IB/partner của các sàn forex [PLANNED]
+
+**Mở khoá:** đối soát hoa hồng IB của từng tài khoản khách để cộng hoàn phí vào ví (nguồn `api_batch` hoặc
+`file_import`). Theo `src/data/brokers.json` có 10 sàn forex. Hiện **chỉ Exness công bố Partnership API**; các sàn còn
+lại xuất báo cáo từ cổng IB rồi nhập ở **/admin → Affiliate Import**.
+
+### 5.1 Bảng các sàn
+
+| Sàn | Cổng partner/IB (đăng nhập) | API | Báo cáo cần xuất |
+|---|---|---|---|
+| Exness | https://my.exness.com → Partnership (Personal Area của partner) | **Có**: Partnership API (tài liệu trong partner area / exness-api) | Partnership → Reports → Clients report (theo tài khoản, khoảng ngày) |
+| XM | Partner area của XM (www.xm.com → Partners → Login) | Không công khai | Reports → commission/trading theo tài khoản MT |
+| Vantage | IB portal của Vantage (www.vantagemarkets.com → Partners → IB Portal) | Không công khai | IB report → Commission / Rebate report |
+| HFM | myHF (www.hfm.com → Partners → Login) | Không công khai | Partner reports → Commissions by account |
+| EC Markets | Client/IB portal (www.ecmarkets.sc → Login) | Không công khai | IB commission report |
+| IC Markets | Secure Client Area → IB (www.icmarkets.com → Login) | Không công khai | IB → Reports → Commission / Client trading |
+| VT Markets | IB portal (www.vtmarkets.com → Partners) | Không công khai | IB → Rebate/Commission report |
+| Ultima Markets | IB portal (www.ultimamarkets.com → Partners) | Không công khai | IB → Commission report |
+| Tickmill | IB Room (www.tickmill.com → Partners → Login) | Không công khai | IB Room → Reports → Commission |
+| TMGM | IB portal (www.tmgm.com → Partners) | Không công khai | IB → Commission report |
+
+Đường dẫn trong cổng IB thay đổi theo thời gian; nếu khác, tìm mục "Reports"/"Báo cáo" có cột số tài khoản, khối lượng
+(lot) và hoa hồng. Nếu quản lý partner (account manager) của sàn nào cấp API, gửi tên sàn cho dev để thêm adapter; tên
+biến sẽ theo mẫu `<SAN>_PARTNER_API_KEY` / `_SECRET`.
+
+### 5.2 Exness Partnership API
+
+1. Đăng nhập partner area Exness → **Partnership → API** (hoặc nhờ partner manager bật API nếu chưa thấy).
+2. Tạo API key chỉ để **đọc báo cáo** (không cấp quyền gán rebate/đổi chiến dịch nếu có tuỳ chọn), giới hạn IP
+   `14.225.255.110` nếu có.
+3. Ghi key và secret (nếu Exness cấp dạng cặp). Tài liệu hiện có mô tả request ký bằng API key + chữ ký theo thời gian;
+   nếu Exness chỉ cấp một token, dán vào `EXNESS_PARTNER_API_KEY` và để trống `_SECRET`.
+
+**Biến:** `EXNESS_PARTNER_API_KEY`, `EXNESS_PARTNER_API_SECRET` (SECRET). **Chi phí:** miễn phí.
+**Kiểm tra:** sau khi adapter ra mắt, /admin hiện lần đồng bộ cuối và số tài khoản khớp với Clients report trên cổng.
+
+### 5.3 Định dạng file nhập (Affiliate Import)
+
+Giống trang Affiliate Import của admin app.backcom.io: chọn **sàn** và khoảng **Import Time From / To** trên form, tải
+lên **.xlsx, .xls hoặc .csv, tối đa 10 MB**, bấm Preview rồi Import (xác nhận bằng mã 6 số gửi e-mail, chỉ root admin).
+Một dòng = một tài khoản/UID trong kỳ đó. Kỳ trùng với kỳ đã nhập của cùng UID bị báo "Duplicate Period".
+
+| Cột (tiêu đề dòng 1) | Bắt buộc | Ý nghĩa |
+|---|---|---|
+| `uid` | có | Forex: số tài khoản MT4/MT5 (Exness có thể dùng client UID). Crypto: UID khách trên sàn. |
+| `trading_volume` | có | Forex: số lot. Crypto: khối lượng USD(T). |
+| `fee_profit` | có | Hoa hồng IB/affiliate bạn nhận cho dòng đó, USD. |
+| `acc_fee` | không | Tổng phí giao dịch khách trả (nếu báo cáo có). |
+| `cashback` | không | Số tiền hoàn cho khách nếu bạn muốn ghi đè công thức của hệ thống. |
+| `currency` | không | Mặc định `USD`. |
+
+Quy tắc: CSV UTF-8, dấu chấm thập phân, không dấu phân cách hàng nghìn, không dòng tổng cuối file. Xoá các cột khác
+(tên, e-mail...) nếu không cần. Ví dụ:
+
+```csv
+uid,trading_volume,fee_profit
+51234567,15.30,76.50
+51234568,2.10,10.50
+```
+
+---
+
+## 6. Chương trình affiliate/broker của các sàn crypto [PLANNED]
+
+**Mở khoá:** đồng bộ tự động danh sách UID khách đăng ký qua link của bạn và hoa hồng theo kỳ, để duyệt hoàn phí
+(admin: crypto payouts, đóng kỳ thứ Hai). Sàn nào không có API thì dùng file theo mục 5.3.
+
+**Quy tắc bắt buộc cho mọi khoá:**
+- Tạo trên **tài khoản affiliate chính** (tài khoản nhận hoa hồng).
+- Chỉ quyền **Đọc** (Read). **Không** bật Trade, Transfer, Withdraw, Margin, Earn...
+- **Giới hạn IP** về `14.225.255.110`.
+- Mỗi sàn một khoá riêng, chỉ server này dùng. Đặt nhãn `backcomtrader-readonly`.
+- Không có quyền Withdraw thì kể cả lộ khoá, kẻ xấu cũng không rút được tiền; vẫn phải xoá và tạo lại ngay.
+
+| Sàn | Chương trình | Tạo API key ở | Quyền | Endpoint (đã có tài liệu) | Biến |
+|---|---|---|---|---|---|
+| OKX | https://www.okx.com/affiliate | okx.com → ảnh đại diện → **API** → Create V5 API key | Read + IP + passphrase | `/api/v5/affiliate/invitee/detail` (chỉ tài khoản affiliate) | `OKX_AFF_API_KEY`, `OKX_AFF_API_SECRET`, `OKX_AFF_API_PASSPHRASE` |
+| Bybit | https://www.bybit.com/en/affiliates | https://www.bybit.com/app/user/api-management → Create New Key → System-generated | **Chỉ** quyền "Affiliate" (Bybit bắt buộc không kèm quyền khác) + IP | `GET /v5/user/aff-customer-info` | `BYBIT_AFF_API_KEY`, `BYBIT_AFF_API_SECRET` |
+| Binance | https://www.binance.com/en/activity/affiliate | https://www.binance.com/en/my/settings/api-management → Create API → System generated | Chỉ "Enable Reading" + IP | `/sapi/v1/apiReferral/*` chỉ cho đối tác **Binance Link** (https://www.binance.com/en/link). Affiliate thường: xuất file từ dashboard affiliate, để trống biến | `BINANCE_AFF_API_KEY`, `BINANCE_AFF_API_SECRET` |
+| Bitget | https://partner.bitget.com | https://www.bitget.com/account/newapi → Create API → System-generated | Read-only + IP + passphrase | `POST /api/v2/broker/customer-list` và các endpoint Affiliate (customer trade volume, commissions) | `BITGET_AFF_API_KEY`, `BITGET_AFF_API_SECRET`, `BITGET_AFF_API_PASSPHRASE` |
+| BingX | https://bingx.com/en/partner | https://bingx.com/en/account/api → Create API | Read only + IP | `/openApi/agent/*` (nhờ quản lý affiliate BingX bật quyền agent API) | `BINGX_AFF_API_KEY`, `BINGX_AFF_API_SECRET` |
+| MEXC | https://www.mexc.com/affiliate | https://www.mexc.com/user/openapi → Create | Chỉ quyền xem (SPOT_ACCOUNT_READ) + IP | `GET /api/v3/rebate/affiliate/commission` | `MEXC_AFF_API_KEY`, `MEXC_AFF_API_SECRET` |
+| Gate | https://www.gate.com/affiliate | https://www.gate.com/myaccount/api_key_manage → Create API Key | Read only + IP | `/rebate/partner/*`, `/rebate/user/sub_relation` | `GATE_AFF_API_KEY`, `GATE_AFF_API_SECRET` |
+| KuCoin | https://www.kucoin.com/affiliate | https://www.kucoin.com/account/api → Create API | Chỉ "General" + IP + passphrase | `GET /api/v2/affiliate/queryInvitees`, `/queryMyCommission` (KuCoin đang chuyển một số endpoint affiliate sang "abandoned"; dev kiểm tra lại khi viết adapter) | `KUCOIN_AFF_API_KEY`, `KUCOIN_AFF_API_SECRET`, `KUCOIN_AFF_API_PASSPHRASE` |
+| Bitunix | https://www.bitunix.com/affiliate | — | — | Chưa có API affiliate công khai (2026-12) → xuất file | (không có) |
+
+Giao diện các sàn đổi thường xuyên; nếu menu khác, tìm "API Management". Một số endpoint affiliate chỉ trả dữ liệu khi
+tài khoản đã được duyệt affiliate/agent; nếu trả lỗi quyền, hỏi quản lý affiliate của sàn.
+
+**Dán:** mục 0, bước 3 (ghi cả passphrase cho OKX, Bitget, KuCoin). **Chi phí:** miễn phí.
+
+**Kiểm tra:** trong trang API của sàn, khoá hiện đúng một quyền Read (Bybit: Affiliate), có IP `14.225.255.110`. Khi
+adapter ra mắt, /admin → Integrations hiện trạng thái kết nối và số UID khớp với dashboard affiliate của sàn.
+
+---
+
+## 7. Phương thức chi trả rút tiền [PLANNED]
+
+**Mở khoá:** chi tiền cho yêu cầu rút của khách (USDT qua TRC20/BEP20... hoặc chuyển nội bộ về UID sàn đã kết nối).
+
+**Tuyệt đối không** đặt private key, seed phrase hay file keystore của ví nóng lên server, vào `api.env`, vào repo hay
+gửi cho bất kỳ ai. Lý do: server web là nơi dễ bị tấn công nhất; chỉ một lỗ hổng (thư viện, cấu hình, mật khẩu SSH) là
+mất toàn bộ ví, giao dịch on-chain không đảo ngược được.
+
+### 7.1 Khuyến nghị: chi trả thủ công (`PAYOUT_MODE=manual`, mặc định)
+
+1. Khách tạo yêu cầu rút → admin xem ở /admin (kiểm tra audit, địa chỉ whitelist đã duyệt video, giới hạn).
+2. Root admin bấm duyệt (xác nhận mã e-mail).
+3. Chủ site tự gửi tiền từ ví/sàn của mình (ứng dụng sàn có 2FA, hoặc ví cứng).
+4. Quay lại /admin đánh dấu hoàn tất, nhập txid hoặc mã chuyển nội bộ → khách nhận e-mail trạng thái rút.
+
+Ưu: không khoá nào có quyền chuyển tiền nằm trên server. Nhược: tốn công mỗi lần chi. Phù hợp giai đoạn đầu.
+
+### 7.2 Tuỳ chọn sau này: sub-account sàn với rút tiền chỉ về whitelist (`PAYOUT_MODE=exchange`)
+
+1. Trên một sàn (OKX, Binance, Bybit hoặc Bitget), tạo **sub-account riêng** chỉ để chi trả; chỉ nạp vào đó số dư đủ
+   chi vài ngày.
+2. Bật **Withdrawal whitelist / Address book** (chỉ rút được tới địa chỉ đã lưu, thêm địa chỉ mới phải chờ và xác nhận
+   2FA).
+3. Tạo API key trên sub-account: chỉ quyền **Withdraw**, **không** Trade/Transfer, **giới hạn IP** `14.225.255.110`.
+   (Một số sàn chỉ cho rút qua API từ tài khoản chính hoặc yêu cầu thêm địa chỉ vào whitelist thủ công trên app; kiểm
+   tra khi bật.)
+4. Server kiểm tra hạn mức trước mỗi lần chi tự động: `PAYOUT_MAX_PER_REQUEST_USD` (mặc định 200),
+   `PAYOUT_MAX_PER_DAY_USD` (mặc định 1000). Vượt hạn mức → chờ duyệt tay.
+
+Rủi ro còn lại: khoá lộ + địa chỉ kẻ xấu đã vào whitelist (ví dụ địa chỉ của chính khách gian lận) → mất tối đa số dư
+sub-account; lỗi logic trùng lệnh chi; sàn khoá API/đổi quy định. Vì vậy: số dư nhỏ, hạn mức thấp, audit log, Telegram
+báo mỗi lần chi, kiểm tra đối soát hằng tuần.
+
+**Biến:** `PAYOUT_MODE` (`manual` | `exchange`), `PAYOUT_EXCHANGE`, `PAYOUT_API_KEY`, `PAYOUT_API_SECRET`,
+`PAYOUT_API_PASSPHRASE`, `PAYOUT_MAX_PER_REQUEST_USD`, `PAYOUT_MAX_PER_DAY_USD`.
+
+**Chi phí:** phí mạng/phí rút của sàn (chuyển nội bộ cùng sàn thường miễn phí).
+**Kiểm tra:** chạy một lệnh rút nhỏ (ví dụ 1 USDT) tới địa chỉ whitelist của chính bạn; thử một địa chỉ ngoài whitelist
+→ sàn phải từ chối.
+
+---
+
+## 8. GA4 và Meta Pixel (tuỳ chọn) [BUILD]
+
+**GA4** (Google Analytics 4):
+1. https://analytics.google.com/ → **Admin** (bánh răng) → **Create → Property** → tên `BackComTrader`, múi giờ Việt
+   Nam, tiền tệ USD → Business details → Create.
+2. **Data streams → Add stream → Web** → URL `https://trade.wavestore.id.vn`, tên `BackComTrader web` → Create.
+3. Sao chép **Measurement ID** `G-XXXXXXXXXX`.
+
+**Meta Pixel:**
+1. https://business.facebook.com/events_manager → **Connect data sources → Web** → đặt tên `BackComTrader` →
+   Create → (website `https://trade.wavestore.id.vn`) → chọn cài thủ công.
+2. Sao chép **Pixel ID** (dãy số 15–16 chữ số).
+
+**Biến:** `GA4_MEASUREMENT_ID`, `META_PIXEL_ID`. Đây là giá trị **công khai**: đặt ở GitHub → repo → Settings → Secrets
+and variables → Actions → tab **Variables** → New repository variable. Không cần đặt trên server.
+
+Lưu ý hiện trạng: GA4 chưa được gắn vào trang; Meta Pixel trong `assets/js/core.js` đang gắn cứng pixel của backcom.io
+(`1043666184690051`) và chỉ tải sau khi khách đồng ý cookie "marketing". Dev cần đổi để đọc `META_PIXEL_ID` /
+`GA4_MEASUREMENT_ID` khi build. Cả hai chỉ chạy sau khi khách đồng ý trên thanh cookie.
+
+**Chi phí:** miễn phí.
+**Kiểm tra:** GA4 → Reports → **Realtime** (mở site, đồng ý analytics); Meta: tiện ích Chrome **Meta Pixel Helper** hoặc
+Events Manager → **Test events** (đồng ý marketing trước).
+
+---
+
+## 9. GitHub Actions secret `VPS_SSH_KEY`
+
+**Mở khoá:** `.github/workflows/deploy.yml` tự build và deploy site lên VPS mỗi khi push lên `main`. Không có secret thì
+build vẫn chạy, bước deploy bị bỏ qua (thông báo "VPS_SSH_KEY secret is not set yet").
+
+1. Trên máy của bạn tạo khoá ed25519 **không passphrase** (CI không gõ được passphrase):
+
+   ```bash
+   ssh-keygen -t ed25519 -C "github-deploy-backcomtrader" -f ~/.ssh/backcomtrader_deploy -N ""
+   ```
+
+2. Đưa **khoá công khai** lên VPS cho user `deploy`:
+
+   ```bash
+   ssh root@14.225.255.110 'h=$(getent passwd deploy | cut -d: -f6); mkdir -p $h/.ssh && cat >> $h/.ssh/authorized_keys && chown -R deploy:deploy $h/.ssh && chmod 700 $h/.ssh && chmod 600 $h/.ssh/authorized_keys' < ~/.ssh/backcomtrader_deploy.pub
+   ```
+
+3. User `deploy` cần shell đăng nhập được (`/bin/bash`, không phải `/usr/sbin/nologin`) và sudo không mật khẩu chỉ cho
+   hai lệnh, trong `/etc/sudoers.d/deploy` (sửa bằng `visudo -f`):
+
+   ```
+   deploy ALL=(root) NOPASSWD: /usr/sbin/nginx -t, /usr/bin/systemctl reload nginx
+   ```
+
+4. GitHub → repo → **Settings → Secrets and variables → Actions → Secrets → New repository secret**:
+   Name `VPS_SSH_KEY`, Secret = **toàn bộ** nội dung file `~/.ssh/backcomtrader_deploy` (khoá riêng), gồm cả dòng
+   `-----BEGIN OPENSSH PRIVATE KEY-----` và `-----END OPENSSH PRIVATE KEY-----`.
+5. Tuỳ chọn, tab Variables: `VPS_HOST` (mặc định `14.225.255.110`), `SITE_URL` (mặc định
+   `https://trade.wavestore.id.vn`).
+6. Xoá bản khoá riêng trên máy nếu không cần nữa (hoặc cất vào trình quản lý mật khẩu).
+
+**Chi phí:** miễn phí (repo private có 2.000 phút Actions/tháng).
+**Kiểm tra:** Actions → **Build & Deploy → Run workflow**; bước "SSH setup" in `ssh-ok as deploy`, bước "Smoke test" ra
+200 cho mọi trang.
+
+**Xử lý sự cố:**
+
+| Thông báo | Nguyên nhân | Cách sửa |
+|---|---|---|
+| `VPS_SSH_KEY secret is not set yet — deploy skipped` | Chưa có secret, hoặc đặt nhầm thành Variable / environment khác | Tạo lại ở tab **Secrets**, tên đúng `VPS_SSH_KEY` |
+| `VPS_SSH_KEY is not a valid private key` | Dán file `.pub`, thiếu dòng BEGIN/END, hoặc khoá có passphrase | Dán lại toàn bộ file khoá riêng; tạo khoá mới với `-N ""` |
+| Vân tay khoá khác `SHA256:Hu7d7OJ3...ZWI` | Dùng khoá khác khoá đã cài trên VPS | Hoặc cài khoá công khai mới (bước 2), hoặc dán đúng khoá cũ |
+| `Permission denied (publickey)` | Khoá công khai chưa có trong `authorized_keys` của `deploy`; sai quyền thư mục (`.ssh` 700, file 600, chủ sở hữu `deploy`) | Làm lại bước 2; xem `sudo tail -f /var/log/auth.log` khi chạy lại |
+| `This account is currently not available` | Shell của `deploy` là nologin | `sudo usermod -s /bin/bash deploy` |
+| `Host key verification failed` | VPS đổi host key (cài lại OS) | Chạy `ssh-keyscan -t ed25519 14.225.255.110`, cập nhật `KNOWN_HOST` trong workflow (chỉ sau khi xác nhận đúng máy của bạn) |
+| `sudo: a password is required` | Thiếu dòng sudoers ở bước 3 | Thêm bằng `visudo -f /etc/sudoers.d/deploy` |
+| `Connection timed out` | Firewall/cổng SSH đổi, VPS tắt | Kiểm tra `ufw status`, cổng 22, nhà cung cấp VPS |
+| Smoke test lỗi rồi tự rollback | Release mới thiếu trang/nginx lỗi | Xem log bước Smoke test; site đã tự quay về bản trước |
+
+---
+---
+
+# English
+
+This document lists every key, app password and ID that only the site owner can obtain. For each item it states what it
+unlocks, where to get it (console path and URL), the exact values to enter, the environment variable, how to paste it
+safely, the cost and how to verify it. Variable names match `server/lib/config.mjs` and `.env.example`.
+
+Status tags (same as `.env.example`):
+
+- **[v1]**: read by the server today.
+- **[PLANNED]**: name reserved for a feature not in backend v1 yet. The server ignores it until the feature ships;
+  filling it early is harmless.
+- **[BUILD]**: public value used when building the static site (GitHub Actions repository *variable*); not read by the API.
+
+Production: `https://trade.wavestore.id.vn`, VPS `14.225.255.110`. The API runs on its own Node 24 at
+`/opt/node24/bin/node`. **Never use the system `node` on the VPS** (that is Node 18 for other sites).
+
+## Summary
+
+| # | Item | Unlocks | Variables | Needed? | Cost |
+|---|---|---|---|---|---|
+| 1 | Google OAuth client | "Sign in with Google" on /app | `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `GOOGLE_REDIRECT_URI` | Now [v1] | Free |
+| 2 | Gmail App Password | All e-mail: verify, reset, consult leads, notices | `SMTP_USER`, `SMTP_APP_PASSWORD` | Now [v1] | Free (~500 recipients/day) |
+| 3 | Cloudflare Turnstile | Captcha for account checker, broker reviews, chart sync groups | `TURNSTILE_SITE_KEY`, `TURNSTILE_SECRET_KEY` | When those ship [PLANNED] | Free |
+| 4 | Telegram bot | Ops notifications, posts to t.me/backcomtradervn, user Telegram linking | `TELEGRAM_BOT_TOKEN`, `TELEGRAM_BOT_USERNAME`, `TELEGRAM_CHANNEL_ID`, `TELEGRAM_ADMIN_CHAT_ID`, `TELEGRAM_WEBHOOK_SECRET` | [PLANNED] | Free |
+| 5 | Forex broker IB portals | Commission sync/import for rebates | `EXNESS_PARTNER_API_KEY`, `EXNESS_PARTNER_API_SECRET` (others: file import) | [PLANNED] | Free |
+| 6 | Crypto affiliate APIs | Invitee UIDs + commissions sync | `OKX_AFF_*`, `BYBIT_AFF_*`, `BINANCE_AFF_*`, `BITGET_AFF_*`, `BINGX_AFF_*`, `MEXC_AFF_*`, `GATE_AFF_*`, `KUCOIN_AFF_*` | [PLANNED] | Free |
+| 7 | Payout method | Paying out withdrawals | `PAYOUT_MODE` (+ `PAYOUT_*` if automatic) | [PLANNED] | Network/exchange fees |
+| 8 | GA4 + Meta Pixel | Analytics (optional) | `GA4_MEASUREMENT_ID`, `META_PIXEL_ID` | Optional [BUILD] | Free |
+| 9 | GitHub secret `VPS_SSH_KEY` | Auto-deploy on push to `main` | (GitHub secret) | For CI/CD | Free |
+
+Nothing to obtain (generated or owner's choice): `SESSION_SECRET` (setup.mjs generates it), `ADMIN_EMAILS`,
+`ROOT_ADMIN_EMAILS`, `WALLET_REVIEWERS`, `VAPID_*` (generated with the web-push tool when that feature ships), `PORT`,
+`APP_ORIGIN`, `DB_PATH`.
+
+## 0. Pasting keys safely (read first)
+
+1. **Never** paste a key or password into chat (including chat with an AI), issues, commits, screenshots or any file in
+   the repo. The real config lives only in `/etc/backcomtrader/api.env` on the VPS (root:root, mode 600). `server/.env`
+   is for dev machines and is git-ignored.
+2. **Main path: `setup.mjs`**. It asks for the Google and Gmail values, masks secrets while you type, generates
+   `SESSION_SECRET`, writes the file with mode 600 and **keeps** every other variable already in the file:
+
+   ```bash
+   ssh root@14.225.255.110          # or a sudo user
+   sudo /opt/node24/bin/node /var/www/backcomtrader/api/setup.mjs
+   sudo chown root:root /etc/backcomtrader/api.env && sudo chmod 600 /etc/backcomtrader/api.env
+   sudo systemctl restart backcomtrader-api
+   ```
+
+   Re-run it any time; press Enter to keep a value. `--print-google` only prints the Google Console values.
+   `--rotate-secret` replaces `SESSION_SECRET` (signs everyone out).
+3. **[PLANNED] variables (Turnstile, Telegram, exchange APIs...)**: setup.mjs does not ask for these yet. Add them with:
+   - an editor on the server: `sudo nano /etc/backcomtrader/api.env`, add `NAME=value`, save (Ctrl+O, Enter, Ctrl+X); or
+   - a hidden prompt, so the secret never reaches your shell history (replace `NAME`):
+
+     ```bash
+     read -rs -p 'NAME: ' V; echo; echo "NAME=$V" | sudo tee -a /etc/backcomtrader/api.env >/dev/null; unset V
+     sudo grep -c '^NAME=' /etc/backcomtrader/api.env   # must be 1; if 2, delete the old line with nano
+     ```
+
+   Quote values that contain spaces, `#` or special characters: `NAME="some value"`. Then
+   `sudo systemctl restart backcomtrader-api`.
+4. **Do not pass secrets as command-line arguments** (for example typing `curl -d secret=...`); they land in
+   `~/.bash_history` and the process list. The checks below use `read -rs` instead.
+5. **If a key leaks:** revoke it at the issuer (Google: reset secret; Gmail: delete the App Password; BotFather:
+   `/revoke`; exchanges: delete the API key), create a new one and paste it again as above.
+6. General check after any change:
+
+   ```bash
+   systemctl status backcomtrader-api --no-pager
+   systemctl cat backcomtrader-api | grep ExecStart        # must be /opt/node24/bin/node ..., not /usr/bin/node
+   curl -s http://127.0.0.1:4700/api/health                # google / mail: "configured"
+   journalctl -u backcomtrader-api -n 50 --no-pager
+   ```
+
+## 1. Google OAuth client (Google sign-in) [v1]
+
+**Unlocks:** "Sign in with Google" on /app (`/api/auth/google` → Google → `/api/auth/google/callback`). Without it the
+route answers `503 google_not_configured`; e-mail/password login still works.
+
+**Where:** https://console.cloud.google.com/ (signed in as the Google account that should own the app).
+
+1. Top bar → project picker → **New project** → `BackComTrader` → Create → select it.
+2. ☰ → **APIs & Services → OAuth consent screen** (new UI: **Google Auth Platform → Get started**,
+   https://console.cloud.google.com/auth/overview):
+   - App name `BackComTrader`; User support email: yours.
+   - Audience **External**; Contact email: yours → accept the policy → **Create**.
+3. **Branding** (https://console.cloud.google.com/auth/branding):
+   - App home page `https://trade.wavestore.id.vn/vi`
+   - Privacy policy `https://trade.wavestore.id.vn/vi/privacy-policy`
+   - Terms of service `https://trade.wavestore.id.vn/vi/term-of-service`
+   - Authorized domains: `wavestore.id.vn` → Save.
+   - A logo is optional and triggers Google's brand verification (days). Skip it to go live immediately.
+4. **Data access** (https://console.cloud.google.com/auth/scopes) → Add or remove scopes: `openid`,
+   `.../auth/userinfo.email`, `.../auth/userinfo.profile` → Update → Save. Non-sensitive: no Google review.
+5. **Audience** (https://console.cloud.google.com/auth/audience): in "Testing" only test users can sign in. Add your Gmail
+   as a test user to try it, then **Publish app** (In production) so every Google user can sign in.
+6. **Clients** (https://console.cloud.google.com/auth/clients) → **Create client** (old UI: APIs & Services → Credentials
+   → Create credentials → OAuth client ID):
+   - Application type **Web application**; Name `BackComTrader web`.
+   - **Authorized JavaScript origins:** `https://trade.wavestore.id.vn`; optionally `http://localhost:4700` (dev).
+   - **Authorized redirect URIs** (exact match: scheme, host, port, path, no trailing slash):
+     `https://trade.wavestore.id.vn/api/auth/google/callback`; optionally
+     `http://localhost:4700/api/auth/google/callback` (dev).
+   - **Create**.
+7. Copy the **Client ID** (ends `.apps.googleusercontent.com`) and **Client secret** (starts `GOCSPX-`). The new console
+   shows the secret **once**: download the JSON and keep it in a password manager, never in the repo.
+
+**Variables:** `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` (SECRET), `GOOGLE_REDIRECT_URI`
+(= `https://trade.wavestore.id.vn/api/auth/google/callback`; setup.mjs derives it from `APP_ORIGIN`).
+
+**Paste:** `sudo /opt/node24/bin/node /var/www/backcomtrader/api/setup.mjs` → Client ID, then the secret (masked).
+
+**Cost:** free, no card.
+
+**Verify:**
+- `curl -s http://127.0.0.1:4700/api/health` → google `configured`.
+- Open `https://trade.wavestore.id.vn/api/auth/google?next=/app/dashboard` → Google account chooser → back on /app,
+  signed in.
+- `redirect_uri_mismatch`: the client's redirect URI differs from `GOOGLE_REDIRECT_URI` (trailing slash, http vs https).
+  `access_denied` / "app not verified": app still in Testing and the account is not a test user → Publish app.
+
+**Domain change later:** add the new origin and `https://<new-domain>/api/auth/google/callback` to the same client, add
+the authorized domain, re-run setup.mjs with the new `APP_ORIGIN`.
+
+### 1.6 (Later, optional) Google Drive for wallet-review videos [PLANNED]
+
+app.backcom.io's admin stores wallet-review videos in Google Drive. To enable: same project, **APIs & Services →
+Library** → enable **Google Drive API**; Data access → add `.../auth/drive.file`; create a second **Web application**
+client `BackComTrader drive` with redirect URI `https://trade.wavestore.id.vn/api/admin/integrations/gdrive/callback`.
+Variables `GDRIVE_CLIENT_ID`, `GDRIVE_CLIENT_SECRET`. Empty → videos stay on the server. The exact callback path is
+confirmed when the feature ships.
+
+## 2. Gmail App Password (sending mail) [v1]
+
+**Unlocks:** verify, welcome, login alert, password reset, consult leads to `ADMIN_EMAILS`, admin notices, rebate
+credited, withdrawal status. Without it register / forgot / admin notify answer `503 mail_not_configured`; login still
+works and leads are still stored.
+
+**Prerequisite:** **2-Step Verification** on the Google account. App Passwords do not exist without it.
+
+1. Use a dedicated sending Gmail (a new one is recommended, e.g. `backcomtrader.noreply@gmail.com`). It is the From
+   address.
+2. Turn on 2FA: https://myaccount.google.com/signinoptions/two-step-verification (Security → 2-Step Verification → Get
+   started; Authenticator app or phone).
+3. Open https://myaccount.google.com/apppasswords → App name `BackComTrader server` → **Create**.
+4. Google shows 16 letters such as `abcd efgh ijkl mnop`, **once**. Spaces do not matter (the server strips them). This
+   is not your normal Gmail password.
+5. Notes:
+   - Changing the Google account password revokes every App Password → create a new one and paste it again.
+   - "The setting you are looking for is not available": 2FA is off, or a Workspace admin has not allowed it, or Advanced
+     Protection is on.
+   - A normal Gmail account sends to about 500 recipients/day: fine for transactional mail, not for bulk.
+
+**Variables:** `SMTP_USER` (the Gmail address), `SMTP_APP_PASSWORD` (SECRET). Keep the defaults
+`SMTP_HOST=smtp.gmail.com`, `SMTP_PORT=465`, `MAIL_FROM_NAME=BackComTrader`. Set `ADMIN_EMAILS` too (lead recipients,
+admin role).
+
+**Paste:** setup.mjs → `SMTP_USER`, then `SMTP_APP_PASSWORD` (masked, checked to be 16 letters).
+
+**Cost:** free.
+
+**Verify:**
+
+```bash
+curl -s http://127.0.0.1:4700/api/health                                         # mail: "configured"
+sudo /opt/node24/bin/node /var/www/backcomtrader/api/mail/test.mjs you@gmail.com     # a test mail arrives
+```
+
+`535 Username and Password not accepted`: the normal password was pasted, or the App Password was revoked. Timeout: the
+VPS host blocks outbound 465 → ask the provider to open SMTP (or try `SMTP_PORT=587`).
+
+## 3. Cloudflare Turnstile (captcha) [PLANNED]
+
+**Unlocks:** anti-bot captcha for `POST /api/account-check` (account checker, action `account_check`),
+`POST /api/reviews` (broker review form) and chart sync group creation. The account checker currently hard-codes
+backcom.io's site key (`assets/js/pages/tools-account.js`), which works only on backcom.io, so trade.wavestore.id.vn
+needs its own key.
+
+**Turnstile does not require moving DNS to Cloudflare.** A free Cloudflare account is enough.
+
+1. Sign up / sign in: https://dash.cloudflare.com/sign-up.
+2. Left menu → **Turnstile** (https://dash.cloudflare.com/?to=/:account/turnstile) → **Add widget**.
+3. Widget name `BackComTrader`. **Hostname management** → add `trade.wavestore.id.vn` (plus `localhost` for dev; add the
+   new domain later).
+4. Widget mode **Managed**; Pre-clearance **No** → **Create**.
+5. Copy the **Site Key** (public, starts `0x4AAAA...`) and the **Secret Key** (secret).
+
+**Variables:**
+- `TURNSTILE_SECRET_KEY` (SECRET) in `/etc/backcomtrader/api.env`. The server posts it to
+  `https://challenges.cloudflare.com/turnstile/v0/siteverify`.
+- `TURNSTILE_SITE_KEY` (PUBLIC): also in api.env, **and** as a GitHub repository Variable of the same name (Settings →
+  Secrets and variables → Actions → Variables) for the front-end build. The site key may be shared with developers.
+- Dev: Cloudflare's always-pass test pair: site `1x00000000000000000000AA`, secret `1x0000000000000000000000000000000AA`.
+
+**Paste:** `sudo nano /etc/backcomtrader/api.env` or the `read -rs` command in section 0.
+
+**Cost:** free, unlimited verifications (Free plan: up to 20 widgets, 10 hostnames each).
+
+**Verify the secret** (kept out of shell history):
+
+```bash
+read -rs -p 'Turnstile secret: ' S; echo
+curl -s https://challenges.cloudflare.com/turnstile/v0/siteverify --data-urlencode "secret=$S" -d response=test; echo; unset S
+```
+
+`"error-codes":["invalid-input-response"]` = the secret is valid (the dummy token is rejected, as expected).
+`"invalid-input-secret"` = wrong secret. On the site: open the account checker; the widget appears or passes silently,
+and `/api/account-check` is not rejected for captcha.
+
+### 3.1 (Optional) Moving wavestore.id.vn DNS to Cloudflare
+
+Not required. Benefits: CDN caching, DDoS protection, hidden VPS IP, free edge TLS. Risk: **wavestore.id.vn also serves
+other sites**; changing nameservers affects all of them, and one wrong record takes another site down.
+
+1. Cloudflare → **Add a domain** → `wavestore.id.vn` → **Free** plan → Cloudflare scans the DNS records.
+2. Compare every record with the current DNS (A, CNAME, MX, TXT; especially MX/SPF/DKIM if mail is used). `trade` must
+   be `A 14.225.255.110`. Start with every record **DNS only** (grey cloud) so behaviour is unchanged.
+3. At the `.id.vn` registrar where you bought the domain, replace the nameservers with the two Cloudflare nameservers.
+   Wait for **Active** (minutes to 24 h).
+4. Only then switch `trade` to **Proxied** (orange cloud) and set **SSL/TLS → Full (strict)** (the VPS already has a
+   Let's Encrypt certificate; HTTP-01 renewal still works through the proxy).
+5. With the proxy on, nginx sees Cloudflare IPs instead of visitors: nginx needs `set_real_ip_from <Cloudflare ranges>;
+   real_ip_header CF-Connecting-IP;` so the `X-Real-IP` sent to the API is the real visitor, otherwise rate limits and
+   IP logs break. Ask the developer to do this before turning the orange cloud on.
+
+Verify: `dig +short trade.wavestore.id.vn` (grey → 14.225.255.110; orange → Cloudflare IPs); this site and the other
+sites still load.
+
+## 4. Telegram bot [PLANNED]
+
+**Unlocks:** bot notifications (new users, exchange connections, withdrawal requests, consult leads, system alerts) in an
+ops group; posts to the brand channel https://t.me/backcomtradervn; user Telegram linking (`telegram_id` in the profile,
+`t.me/<bot>?start=...` deep links, Telegram Login Widget).
+
+### 4.1 Create the bot and get the token
+
+1. In Telegram open **@BotFather** (https://t.me/BotFather, blue check).
+2. `/newbot` → display name `BackComTrader` → username ending in `bot`, e.g. `BackComTraderBot` (or
+   `backcomtradervn_bot` if taken).
+3. BotFather replies with a token like `123456789:AAH...`. **Whoever has the token controls the bot.**
+4. In BotFather:
+   - `/setdomain` → the bot → `trade.wavestore.id.vn` (required for the Login Widget).
+   - `/setprivacy` → **Enable** (in groups the bot only sees commands).
+   - `/setjoingroups` → **Disable** once the bot is in the ops group (strangers cannot add it elsewhere).
+   - `/setdescription`, `/setuserpic`: optional.
+5. Old bot `t.me/BackcomOfficialBot`: if you control it and backcom.io **no longer** uses it, you may reuse its token. A
+   bot has only **one** webhook, so if backcom.io still uses it, create a new bot as above.
+
+### 4.2 Bot as admin of t.me/backcomtradervn + channel id
+
+1. Open @backcomtradervn → channel name → **Edit / Manage channel → Administrators → Add Admin** → search the bot.
+2. Enable **Post messages** only; everything else off. → Save.
+3. Get the numeric id (`-100...`), typing the token hidden:
+
+   ```bash
+   read -rs -p 'Bot token: ' T; echo
+   curl -s "https://api.telegram.org/bot$T/getChat?chat_id=@backcomtradervn"; echo
+   ```
+
+   `"id":-100xxxxxxxxxx` is the channel id. `TELEGRAM_CHANNEL_ID=@backcomtradervn` also works for a public channel, but
+   the numeric id survives a username change, so prefer it.
+
+### 4.3 Private ops group (admin chat)
+
+1. Create a private group (e.g. "BCT Ops"), add the bot, send a message that mentions it, e.g.
+   `/start@BackComTraderBot`. With Topics enabled, each topic has its own `message_thread_id`; the source admin routes by
+   topic: new_users, connections, payouts, referral, tx_review, affiliate_import, consult, tickets.
+2. Get the chat id (works only while **no** webhook is set):
+
+   ```bash
+   curl -s "https://api.telegram.org/bot$T/getUpdates"; echo     # look for "chat":{"id":-100...,"type":"supergroup"}
+   ```
+
+3. Make the bot a group admin only if it must pin or delete; plain member is enough for notifications.
+
+### 4.4 Webhook
+
+- URL: `https://trade.wavestore.id.vn/api/telegram/webhook`
+- Secret header: Telegram sends `X-Telegram-Bot-Api-Secret-Token` = `TELEGRAM_WEBHOOK_SECRET` on every call. Generate:
+  `/opt/node24/bin/node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"`.
+- When the Telegram feature ships the server registers the webhook itself. To register by hand (once the route runs):
+
+  ```bash
+  read -rs -p 'Webhook secret: ' W; echo
+  curl -s "https://api.telegram.org/bot$T/setWebhook" -d url=https://trade.wavestore.id.vn/api/telegram/webhook \
+       -d secret_token="$W" -d drop_pending_updates=true; echo; unset W
+  curl -s "https://api.telegram.org/bot$T/getWebhookInfo"; echo; unset T
+  ```
+
+**Variables:** `TELEGRAM_BOT_TOKEN` (SECRET), `TELEGRAM_BOT_USERNAME` (no @, public), `TELEGRAM_CHANNEL_ID`
+(`-100...` or `@backcomtradervn`), `TELEGRAM_ADMIN_CHAT_ID` (`-100...`), `TELEGRAM_WEBHOOK_SECRET` (SECRET).
+
+**Paste:** section 0, step 3. **Cost:** free.
+
+**Verify:** `getMe` returns the right username; test message:
+`curl -s "https://api.telegram.org/bot$T/sendMessage" -d chat_id=<ADMIN_CHAT_ID> -d text=test` → it arrives.
+`getWebhookInfo` shows no `last_error_message`. Leaked token → BotFather `/revoke` → paste the new token.
+
+## 5. Forex broker IB / partner portals [PLANNED]
+
+**Unlocks:** reconciling IB commission per client account to credit rebates (source `api_batch` or `file_import`).
+`src/data/brokers.json` has 10 forex brokers. Today **only Exness publishes a Partnership API**; the others are exported
+from the IB portal and imported in **/admin → Affiliate Import**.
+
+### 5.1 Brokers
+
+| Broker | Partner/IB portal (login) | API | Report to export |
+|---|---|---|---|
+| Exness | https://my.exness.com → Partnership (partner Personal Area) | **Yes**: Partnership API (docs in the partner area / exness-api) | Partnership → Reports → Clients report (per account, date range) |
+| XM | XM partner area (www.xm.com → Partners → Login) | Not public | Reports → commission/trading per MT account |
+| Vantage | Vantage IB portal (www.vantagemarkets.com → Partners → IB Portal) | Not public | IB report → Commission / Rebate report |
+| HFM | myHF (www.hfm.com → Partners → Login) | Not public | Partner reports → Commissions by account |
+| EC Markets | Client/IB portal (www.ecmarkets.sc → Login) | Not public | IB commission report |
+| IC Markets | Secure Client Area → IB (www.icmarkets.com → Login) | Not public | IB → Reports → Commission / Client trading |
+| VT Markets | IB portal (www.vtmarkets.com → Partners) | Not public | IB → Rebate/Commission report |
+| Ultima Markets | IB portal (www.ultimamarkets.com → Partners) | Not public | IB → Commission report |
+| Tickmill | IB Room (www.tickmill.com → Partners → Login) | Not public | IB Room → Reports → Commission |
+| TMGM | IB portal (www.tmgm.com → Partners) | Not public | IB → Commission report |
+
+Portal menus change; if they differ, look for "Reports" with account number, volume (lots) and commission columns. If a
+broker's partner manager grants API access, send the broker name to the developer for an adapter; the variables will
+follow `<BROKER>_PARTNER_API_KEY` / `_SECRET`.
+
+### 5.2 Exness Partnership API
+
+1. Exness partner area → **Partnership → API** (ask your partner manager to enable it if missing).
+2. Create a key for **reading reports** only (no rebate assignment / campaign changes if the option exists); restrict to IP
+   `14.225.255.110` if offered.
+3. Store the key and the secret (if Exness issues a pair). Current docs describe requests signed with an API key plus a
+   timestamped signature; if Exness issues a single token, put it in `EXNESS_PARTNER_API_KEY` and leave `_SECRET` empty.
+
+**Variables:** `EXNESS_PARTNER_API_KEY`, `EXNESS_PARTNER_API_SECRET` (SECRET). **Cost:** free.
+**Verify:** once the adapter ships, /admin shows the last sync and account counts matching the portal's Clients report.
+
+### 5.3 Import file format (Affiliate Import)
+
+Same as app.backcom.io's admin Affiliate Import: pick the **broker/exchange** and **Import Time From / To** in the form,
+upload **.xlsx, .xls or .csv, max 10 MB**, Preview, then Import (confirmed with a 6-digit e-mail code; root admins only).
+One row = one account/UID for that period. A period that overlaps one already imported for the same UID is reported as
+"Duplicate Period".
+
+| Column (row-1 header) | Required | Meaning |
+|---|---|---|
+| `uid` | yes | Forex: MT4/MT5 account number (Exness may use the client UID). Crypto: the client's exchange UID. |
+| `trading_volume` | yes | Forex: lots. Crypto: USD(T) volume. |
+| `fee_profit` | yes | The IB/affiliate commission you earned for that row, USD. |
+| `acc_fee` | no | Total trading fees the client paid (if the report has it). |
+| `cashback` | no | Client rebate amount, if you want to override the system formula. |
+| `currency` | no | Default `USD`. |
+
+Rules: UTF-8 CSV, dot decimal separator, no thousands separators, no totals row. Remove other columns (names, e-mails)
+if not needed. Example:
+
+```csv
+uid,trading_volume,fee_profit
+51234567,15.30,76.50
+51234568,2.10,10.50
+```
+
+## 6. Crypto exchange affiliate / broker programs [PLANNED]
+
+**Unlocks:** automatic sync of the UIDs that signed up through your links and their commissions per period, for rebate
+approval (admin crypto payouts, Monday close). Exchanges without an API use the section 5.3 file import.
+
+**Mandatory rules for every key:**
+- Create it on the **main affiliate account** (the one that earns the commission).
+- **Read** permission only. **No** Trade, Transfer, Withdraw, Margin, Earn...
+- **IP-restrict** to `14.225.255.110`.
+- One key per exchange, used only by this server. Label it `backcomtrader-readonly`.
+- Without Withdraw permission a leaked key cannot move funds; still delete and recreate it at once.
+
+| Exchange | Program | Create the key at | Permission | Documented endpoints | Variables |
+|---|---|---|---|---|---|
+| OKX | https://www.okx.com/affiliate | okx.com → avatar → **API** → Create V5 API key | Read + IP + passphrase | `/api/v5/affiliate/invitee/detail` (affiliate accounts only) | `OKX_AFF_API_KEY`, `OKX_AFF_API_SECRET`, `OKX_AFF_API_PASSPHRASE` |
+| Bybit | https://www.bybit.com/en/affiliates | https://www.bybit.com/app/user/api-management → Create New Key → System-generated | **Only** "Affiliate" (Bybit requires no other permission) + IP | `GET /v5/user/aff-customer-info` | `BYBIT_AFF_API_KEY`, `BYBIT_AFF_API_SECRET` |
+| Binance | https://www.binance.com/en/activity/affiliate | https://www.binance.com/en/my/settings/api-management → Create API → System generated | "Enable Reading" only + IP | `/sapi/v1/apiReferral/*` only for **Binance Link** partners (https://www.binance.com/en/link). Normal affiliates: export the affiliate dashboard and leave these empty | `BINANCE_AFF_API_KEY`, `BINANCE_AFF_API_SECRET` |
+| Bitget | https://partner.bitget.com | https://www.bitget.com/account/newapi → Create API → System-generated | Read-only + IP + passphrase | `POST /api/v2/broker/customer-list` and the Affiliate endpoints (customer trade volume, commissions) | `BITGET_AFF_API_KEY`, `BITGET_AFF_API_SECRET`, `BITGET_AFF_API_PASSPHRASE` |
+| BingX | https://bingx.com/en/partner | https://bingx.com/en/account/api → Create API | Read only + IP | `/openApi/agent/*` (ask the BingX affiliate manager to enable agent API access) | `BINGX_AFF_API_KEY`, `BINGX_AFF_API_SECRET` |
+| MEXC | https://www.mexc.com/affiliate | https://www.mexc.com/user/openapi → Create | View only (SPOT_ACCOUNT_READ) + IP | `GET /api/v3/rebate/affiliate/commission` | `MEXC_AFF_API_KEY`, `MEXC_AFF_API_SECRET` |
+| Gate | https://www.gate.com/affiliate | https://www.gate.com/myaccount/api_key_manage → Create API Key | Read only + IP | `/rebate/partner/*`, `/rebate/user/sub_relation` | `GATE_AFF_API_KEY`, `GATE_AFF_API_SECRET` |
+| KuCoin | https://www.kucoin.com/affiliate | https://www.kucoin.com/account/api → Create API | "General" only + IP + passphrase | `GET /api/v2/affiliate/queryInvitees`, `/queryMyCommission` (KuCoin lists some affiliate endpoints as abandoned; the developer re-checks when writing the adapter) | `KUCOIN_AFF_API_KEY`, `KUCOIN_AFF_API_SECRET`, `KUCOIN_AFF_API_PASSPHRASE` |
+| Bitunix | https://www.bitunix.com/affiliate | — | — | No public affiliate API (2026-12) → file export | (none) |
+
+Exchange UIs change often; if a menu differs, look for "API Management". Some affiliate endpoints return data only once
+the account is an approved affiliate/agent; on a permission error ask the exchange's affiliate manager.
+
+**Paste:** section 0, step 3 (include the passphrase for OKX, Bitget, KuCoin). **Cost:** free.
+
+**Verify:** on the exchange's API page the key shows exactly one Read permission (Bybit: Affiliate) and IP
+`14.225.255.110`. Once adapters ship, /admin → Integrations shows the connection state and UID counts matching the
+exchange's affiliate dashboard.
+
+## 7. Payout method for withdrawals [PLANNED]
+
+**Unlocks:** paying out client withdrawal requests (USDT over TRC20/BEP20... or internal transfer to a connected
+exchange UID).
+
+**Never** put a hot-wallet private key, seed phrase or keystore on the server, in `api.env`, in the repo, or send it to
+anyone. The web server is the most exposed machine; one vulnerability (a library, a config mistake, an SSH password)
+drains the whole wallet, and on-chain transfers cannot be reversed.
+
+### 7.1 Recommended: manual payouts (`PAYOUT_MODE=manual`, default)
+
+1. The client requests a withdrawal → an admin reviews it in /admin (audit, whitelist address with approved video,
+   limits).
+2. A root admin approves (e-mail code confirmation).
+3. The owner sends the funds from their own wallet/exchange (exchange app with 2FA, or a hardware wallet).
+4. Back in /admin, mark it completed with the txid or internal-transfer id → the client gets the withdrawal-status
+   e-mail.
+
+Pro: no key that can move money lives on the server. Con: manual work per payout. Right for the first phase.
+
+### 7.2 Optional later: exchange sub-account with withdraw-to-whitelist only (`PAYOUT_MODE=exchange`)
+
+1. On one exchange (OKX, Binance, Bybit or Bitget) create a **dedicated sub-account** for payouts; fund it with only a
+   few days of payouts.
+2. Turn on the **withdrawal whitelist / address book** (withdrawals only to saved addresses; new addresses need a delay
+   and 2FA).
+3. Create an API key on that sub-account: **Withdraw** only, **no** Trade/Transfer, **IP-restricted** to `14.225.255.110`.
+   (Some exchanges allow API withdrawals only from the main account or require whitelisting addresses manually in the
+   app; check when enabling.)
+4. The server checks caps before every automatic payout: `PAYOUT_MAX_PER_REQUEST_USD` (default 200),
+   `PAYOUT_MAX_PER_DAY_USD` (default 1000). Above the caps → manual approval.
+
+Residual risks: a leaked key plus an attacker address already on the whitelist (for example a fraudulent client's own
+address) loses up to the sub-account balance; a logic bug double-paying; the exchange freezing the API or changing rules.
+Hence: small balance, low caps, audit log, a Telegram message per payout, weekly reconciliation.
+
+**Variables:** `PAYOUT_MODE` (`manual` | `exchange`), `PAYOUT_EXCHANGE`, `PAYOUT_API_KEY`, `PAYOUT_API_SECRET`,
+`PAYOUT_API_PASSPHRASE`, `PAYOUT_MAX_PER_REQUEST_USD`, `PAYOUT_MAX_PER_DAY_USD`.
+
+**Cost:** network / exchange withdrawal fees (same-exchange internal transfers are usually free).
+**Verify:** send a small payout (e.g. 1 USDT) to your own whitelisted address; try an address outside the whitelist → the
+exchange must refuse it.
+
+## 8. GA4 and Meta Pixel (optional) [BUILD]
+
+**GA4:**
+1. https://analytics.google.com/ → **Admin** (gear) → **Create → Property** → `BackComTrader`, Vietnam time zone, USD →
+   Business details → Create.
+2. **Data streams → Add stream → Web** → URL `https://trade.wavestore.id.vn`, name `BackComTrader web` → Create.
+3. Copy the **Measurement ID** `G-XXXXXXXXXX`.
+
+**Meta Pixel:**
+1. https://business.facebook.com/events_manager → **Connect data sources → Web** → name `BackComTrader` → Create →
+   (website `https://trade.wavestore.id.vn`) → install manually.
+2. Copy the **Pixel ID** (15–16 digits).
+
+**Variables:** `GA4_MEASUREMENT_ID`, `META_PIXEL_ID`. These are **public**: GitHub → repo → Settings → Secrets and
+variables → Actions → **Variables** tab → New repository variable. Nothing goes on the server.
+
+Current state: GA4 is not wired into the pages; the Meta Pixel in `assets/js/core.js` hard-codes backcom.io's pixel
+(`1043666184690051`) and loads only after "marketing" cookie consent. The front-end must be changed to read
+`META_PIXEL_ID` / `GA4_MEASUREMENT_ID` at build time. Both run only after the visitor consents in the cookie bar.
+
+**Cost:** free.
+**Verify:** GA4 → Reports → **Realtime** (open the site, accept analytics); Meta: the **Meta Pixel Helper** Chrome
+extension or Events Manager → **Test events** (accept marketing first).
+
+## 9. GitHub Actions secret `VPS_SSH_KEY`
+
+**Unlocks:** `.github/workflows/deploy.yml` builds and deploys the site to the VPS on every push to `main`. Without the
+secret the build still runs and the deploy job is skipped ("VPS_SSH_KEY secret is not set yet").
+
+1. On your computer create an ed25519 key **without a passphrase** (CI cannot type one):
+
+   ```bash
+   ssh-keygen -t ed25519 -C "github-deploy-backcomtrader" -f ~/.ssh/backcomtrader_deploy -N ""
+   ```
+
+2. Install the **public key** for the `deploy` user on the VPS:
+
+   ```bash
+   ssh root@14.225.255.110 'h=$(getent passwd deploy | cut -d: -f6); mkdir -p $h/.ssh && cat >> $h/.ssh/authorized_keys && chown -R deploy:deploy $h/.ssh && chmod 700 $h/.ssh && chmod 600 $h/.ssh/authorized_keys' < ~/.ssh/backcomtrader_deploy.pub
+   ```
+
+3. `deploy` needs a login shell (`/bin/bash`, not `/usr/sbin/nologin`) and passwordless sudo for exactly two commands, in
+   `/etc/sudoers.d/deploy` (edit with `visudo -f`):
+
+   ```
+   deploy ALL=(root) NOPASSWD: /usr/sbin/nginx -t, /usr/bin/systemctl reload nginx
+   ```
+
+4. GitHub → repo → **Settings → Secrets and variables → Actions → Secrets → New repository secret**: Name `VPS_SSH_KEY`,
+   Secret = the **whole** content of `~/.ssh/backcomtrader_deploy` (the private key) including the
+   `-----BEGIN OPENSSH PRIVATE KEY-----` and `-----END OPENSSH PRIVATE KEY-----` lines.
+5. Optional, Variables tab: `VPS_HOST` (default `14.225.255.110`), `SITE_URL` (default `https://trade.wavestore.id.vn`).
+6. Delete the local private key if you no longer need it (or keep it in a password manager).
+
+**Cost:** free (private repos get 2,000 Actions minutes/month).
+**Verify:** Actions → **Build & Deploy → Run workflow**; "SSH setup" prints `ssh-ok as deploy`, "Smoke test" shows 200
+for every page.
+
+**Troubleshooting:**
+
+| Message | Cause | Fix |
+|---|---|---|
+| `VPS_SSH_KEY secret is not set yet — deploy skipped` | No secret, or it was created as a Variable / in another environment | Create it under **Secrets**, name exactly `VPS_SSH_KEY` |
+| `VPS_SSH_KEY is not a valid private key` | The `.pub` file was pasted, BEGIN/END lines missing, or the key has a passphrase | Paste the whole private key file; create a new key with `-N ""` |
+| Fingerprint differs from `SHA256:Hu7d7OJ3...ZWI` | A different key than the one installed on the VPS | Install the new public key (step 2) or paste the original key |
+| `Permission denied (publickey)` | Public key not in `deploy`'s `authorized_keys`; wrong permissions (`.ssh` 700, file 600, owner `deploy`) | Redo step 2; watch `sudo tail -f /var/log/auth.log` while re-running |
+| `This account is currently not available` | `deploy` has a nologin shell | `sudo usermod -s /bin/bash deploy` |
+| `Host key verification failed` | The VPS host key changed (OS reinstall) | Run `ssh-keyscan -t ed25519 14.225.255.110` and update `KNOWN_HOST` in the workflow (only after confirming it is your machine) |
+| `sudo: a password is required` | The sudoers line from step 3 is missing | Add it with `visudo -f /etc/sudoers.d/deploy` |
+| `Connection timed out` | Firewall/SSH port changed, VPS down | Check `ufw status`, port 22, the VPS provider |
+| Smoke test fails, then automatic rollback | The new release lacks a page or nginx failed | Read the Smoke test log; the site is already back on the previous release |

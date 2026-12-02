@@ -1,0 +1,129 @@
+/* Home v2: BackComTrader identity pass on top of home.css (docs/research/home-v2/NOTES.md).
+   Keeps every layout, component and behaviour of the home; only upgrades depth, detail and motion.
+   Tokens only (assets/css/tokens.css). Motion is off under prefers-reduced-motion. */
+
+/* ---------- hero copy ---------- */
+.hm-badge { border-color: color-mix(in srgb, var(--color-accent) 22%, var(--color-hairline)); box-shadow: inset 0 1px 0 color-mix(in srgb, var(--color-ink) 6%, transparent), 0 10px 30px -18px var(--color-accent-glow); }
+.hm-h1 .bc-grad-text { padding-bottom: .04em; }
+.hm-lead { text-wrap: pretty; }
+
+/* ---------- hero stats: three quiet cards with Muse icons ---------- */
+.hm-stats { gap: 10px; border-top: 0; padding-top: 0; max-width: 640px; }
+.hm-stats > div, .hm-stats > div:first-child, .hm-stats > div:last-child {
+  display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-areas: "ic dd" "ic dt"; align-items: start; align-content: start; column-gap: 10px; row-gap: 2px;
+  padding: 12px 14px; border-radius: var(--radius-2xl); border: 1px solid var(--color-hairline);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--color-ink) 4%, transparent), transparent 70%), color-mix(in srgb, var(--color-surface-1) 72%, transparent);
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--color-ink) 6%, transparent);
+  transition: border-color .22s, translate .22s var(--ease-out-expo);
+}
+.hm-stats > div + div { border-left: 1px solid var(--color-hairline); }
+.hm-stats > div:hover { border-color: var(--color-accent-edge); translate: 0 -2px; }
+.hm-stats dt { grid-area: dt; }
+.hm-stats > div > .hm-stat__ic { align-self: start; margin-top: 2px; }
+.hm-stats dd { grid-area: dd; font-family: var(--font-num, inherit); font-feature-settings: var(--num-features, normal); }
+.hm-stat__ic { grid-area: ic; display: grid; width: 36px; height: 36px; place-items: center; border-radius: 12px; background: radial-gradient(circle at 50% 40%, var(--color-accent-faint), transparent 70%); }
+.hm-stat__img { width: 34px; height: 34px; object-fit: contain; filter: drop-shadow(0 6px 10px color-mix(in srgb, var(--color-shade) 45%, transparent)); }
+@media (max-width: 639.98px) {
+  .hm-stats { gap: 8px; }
+  .hm-stats > div, .hm-stats > div:first-child, .hm-stats > div:last-child { grid-template-columns: minmax(0, 1fr); grid-template-areas: "ic" "dd" "dt"; justify-items: start; padding: 10px; row-gap: 4px; }
+  .hm-stat__ic, .hm-stat__img { width: 30px; height: 30px; }
+  .hm-stat__ic { border-radius: 9px; }
+  .hm-stats dt { font-size: 10.5px; letter-spacing: .02em; }
+}
+@media (max-width: 380px) { .hm-stats dd { font-size: var(--text-body); line-height: 1.3; } }
+
+/* ---------- hero calculator: the broker network, refined ---------- */
+.hm-hero__calc { position: relative; isolation: isolate; }
+
+.bcx {
+  border-color: color-mix(in srgb, var(--color-accent) 16%, var(--color-hairline));
+  background: radial-gradient(120% 60% at 50% -10%, var(--color-accent-faint), transparent 60%), var(--color-surface-1);
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--color-ink) 7%, transparent), 0 40px 80px -40px color-mix(in srgb, var(--color-shade) 80%, transparent), 0 0 0 1px color-mix(in srgb, var(--color-page) 60%, transparent);
+}
+.bcx::before { content: ""; position: absolute; z-index: 2; top: 0; left: 12%; right: 12%; height: 1px; pointer-events: none; background: linear-gradient(90deg, transparent, var(--color-accent), transparent); opacity: .7; }
+html[data-theme=light] .bcx { box-shadow: inset 0 1px 0 var(--color-white), 0 30px 60px -36px color-mix(in srgb, var(--color-shade) 35%, transparent); }
+.bcx-title { letter-spacing: -.005em; }
+.bcx-rate { border-color: var(--color-accent-edge); background: var(--color-accent-faint); color: var(--color-accent); }
+
+/* broker chips: lifted logo, gold glow on the selected node */
+.bcx-chip { transition: color .15s, border-color .15s, background-color .15s, box-shadow .22s, translate .22s var(--ease-out-expo); box-shadow: inset 0 1px 0 color-mix(in srgb, var(--color-ink) 5%, transparent); }
+.bcx-chip img { box-shadow: 0 0 0 1.5px var(--color-surface-1), 0 0 0 2.5px var(--color-hairline); transition: box-shadow .22s; }
+.bcx-chip:hover { translate: 0 -1px; }
+.bcx-chip[aria-pressed=true] {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--color-accent) 14%, transparent), color-mix(in srgb, var(--color-accent) 4%, transparent)), var(--color-page);
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--color-accent) 30%, transparent), 0 0 0 3px var(--color-accent-faint), 0 8px 22px -10px var(--color-accent-glow);
+}
+.bcx-chip[aria-pressed=true] img { box-shadow: 0 0 0 1.5px var(--color-page), 0 0 0 3px var(--color-accent), 0 0 14px 2px var(--color-accent-glow); }
+
+/* connector lines: a brighter gold flow pulse travelling into the BackComTrader node */
+.bcx-lines .is-on .bcx-l { stroke-width: 1.8px; }
+.bcx-lines .is-on .bcx-glow { opacity: .2; stroke-width: 9px; }
+.bcx-lines .is-on .bcx-run { stroke-width: 2.6px; stroke-dasharray: 6 16; filter: drop-shadow(0 0 4px var(--color-accent)) drop-shadow(0 0 10px var(--color-accent-glow)); }
+.bcx-lines .is-on .bcx-pin { filter: drop-shadow(0 0 4px var(--color-accent)); }
+
+/* the BackComTrader node: a soft gold halo that breathes (keeps the source's spinning conic edge) */
+.bcx-hub { box-shadow: 0 0 0 4px var(--color-accent-faint), 0 10px 34px -8px var(--color-accent-glow); }
+@media (prefers-reduced-motion: no-preference) { .bcx-hub { animation: 4s linear infinite bcx-spin, 3.2s ease-in-out infinite hv-halo; } }
+@keyframes hv-halo { 50% { box-shadow: 0 0 0 7px transparent, 0 12px 44px -6px var(--color-accent-glow); } }
+.bcx-pay::before, .bcx-pay::after { box-shadow: 0 0 8px var(--color-accent), 0 0 16px var(--color-accent-glow); }
+
+/* result well */
+.bcx-box { background: linear-gradient(180deg, color-mix(in srgb, var(--color-ink) 3%, transparent), transparent 40%), var(--color-page); box-shadow: inset 0 1px 0 color-mix(in srgb, var(--color-ink) 5%, transparent); }
+.bcx-month { text-shadow: 0 0 28px var(--color-accent-glow); font-family: var(--font-num, inherit); font-feature-settings: var(--num-features, normal); }
+.bcx-year { font-family: var(--font-num, inherit); font-feature-settings: var(--num-features, normal); }
+html[data-theme=light] .bcx-month { text-shadow: none; }
+.bcx-foot { background: linear-gradient(180deg, transparent, color-mix(in srgb, var(--color-accent) 4%, transparent)); }
+
+/* ---------- 3 steps: Muse icons ---------- */
+.hs-ic { width: 60px; height: 60px; border-radius: 18px; background: radial-gradient(circle at 50% 35%, var(--color-accent-faint), transparent 70%), var(--color-surface-2); }
+.hs-img { width: 52px; height: 52px; object-fit: contain; filter: drop-shadow(0 8px 12px color-mix(in srgb, var(--color-shade) 45%, transparent)); transition: translate .3s var(--ease-out-expo); }
+.hs-card:hover .hs-img { translate: 0 -3px; }
+.hs-card { box-shadow: inset 0 1px 0 color-mix(in srgb, var(--color-ink) 5%, transparent); background: linear-gradient(180deg, color-mix(in srgb, var(--color-ink) 2.5%, transparent), transparent 50%), var(--color-surface-1); }
+.hs-n { padding: 2px 8px; border-radius: var(--radius-pill); border: 1px solid var(--color-hairline); }
+.hs-card:hover .hs-n { border-color: var(--color-accent-edge); color: var(--color-accent); }
+.hs-card h3 { margin-top: 32px; }
+
+/* ---------- BackComTrader Hub ---------- */
+.hv-eyebrow { margin-bottom: 12px; display: inline-flex; align-items: center; gap: 8px; font-size: var(--text-micro); line-height: var(--text-micro--line-height); font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--color-accent); }
+.hv-eyebrow::before { content: ""; width: 18px; height: 1px; background: currentColor; }
+.hv-hub { margin-top: 40px; display: grid; gap: 14px; }
+@media (min-width: 640px) { .hv-hub { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1024px) { .hv-hub { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; } }
+.hv-card {
+  position: relative; isolation: isolate; display: flex; height: 100%; align-items: flex-start; gap: 16px; overflow: hidden;
+  border-radius: var(--radius-3xl); border: 1px solid var(--color-hairline); padding: 20px 20px 22px;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--color-ink) 3%, transparent), transparent 55%), var(--color-surface-1);
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--color-ink) 5%, transparent);
+  transition: border-color .22s, translate .22s var(--ease-out-expo), box-shadow .22s;
+}
+.hv-card::before { content: ""; position: absolute; z-index: -1; inset: 0; opacity: 0; transition: opacity .3s var(--ease-out-expo); background: radial-gradient(90% 70% at 0% 0%, var(--color-accent-faint), transparent 60%); }
+.hv-card:hover, .hv-card:focus-visible { border-color: var(--color-accent-edge); translate: 0 -3px; box-shadow: inset 0 1px 0 color-mix(in srgb, var(--color-ink) 6%, transparent), 0 18px 40px -24px var(--color-accent-glow); }
+.hv-card:hover::before, .hv-card:focus-visible::before { opacity: 1; }
+.hv-card__ic { display: grid; width: 64px; height: 64px; flex-shrink: 0; place-items: center; border-radius: 18px; background: radial-gradient(circle at 50% 35%, var(--color-accent-faint), transparent 70%), var(--color-surface-2); box-shadow: 0 0 0 1px var(--color-hairline); }
+.hv-card__img { width: 54px; height: 54px; object-fit: contain; filter: drop-shadow(0 8px 12px color-mix(in srgb, var(--color-shade) 45%, transparent)); transition: translate .3s var(--ease-out-expo), scale .3s var(--ease-out-expo); }
+.hv-card:hover .hv-card__img { translate: 0 -3px; scale: 1.04; }
+.hv-card__body { min-width: 0; flex: 1; padding-top: 4px; }
+.hv-card__t { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: var(--text-title); line-height: var(--text-title--line-height); letter-spacing: var(--text-title--letter-spacing); font-weight: 600; color: var(--color-ink); }
+.hv-card__d { margin-top: 6px; display: block; font-size: var(--text-small); line-height: var(--text-small--line-height); color: var(--color-ink-4); }
+.hv-new { border-radius: var(--radius-md); background: var(--color-accent-soft); padding: 1px 7px; font-size: var(--text-micro); line-height: var(--text-micro--line-height); font-weight: 600; font-style: normal; color: var(--color-accent); }
+.hv-card__go { display: grid; width: 32px; height: 32px; flex-shrink: 0; place-items: center; align-self: flex-start; border-radius: 999px; border: 1px solid var(--color-hairline); color: var(--color-ink-3); transition: color .22s, border-color .22s, background-color .22s, translate .26s var(--ease-out-expo); }
+.hv-card:hover .hv-card__go, .hv-card:focus-visible .hv-card__go { color: var(--color-cta-ink); border-color: transparent; background: var(--color-cta); translate: 2px 0; }
+@media (max-width: 639.98px) { .hv-card { padding: 16px; gap: 14px; } .hv-card__ic { width: 52px; height: 52px; border-radius: 14px; } .hv-card__img { width: 44px; height: 44px; } .hv-card__t { font-size: var(--text-body); } }
+
+/* ---------- small depth upgrades on existing sections ---------- */
+.xp-card, .cmp, .fq-item, .eco-card, .pt-card, .sb-stage { box-shadow: inset 0 1px 0 color-mix(in srgb, var(--color-ink) 4%, transparent); }
+.fq-item[open] { border-color: color-mix(in srgb, var(--color-accent) 22%, var(--color-hairline)); }
+
+@media (prefers-reduced-motion: reduce) {
+  .hm-stats > div, .bcx-chip, .hs-img, .hv-card, .hv-card__img, .hv-card__go { transition: none; }
+  .hm-stats > div:hover, .bcx-chip:hover, .hs-card:hover .hs-img, .hv-card:hover, .hv-card:hover .hv-card__img, .hv-card:hover .hv-card__go { translate: none; scale: none; }
+}
+
+/* ---------- consistency review (docs/research/upgrade/REVIEW.md) ----------
+   The home was the only page whose section eyebrows were gold text with a 1px line; every other area uses the guide's
+   eyebrow (ink-4 small caps, .08em, a 16 x 2px gold bar, deeper gold bar on light). Same for the two figure blocks that
+   still used the text face: they take the number face like the hero stats and the calculator. */
+.hv-eyebrow, .sb-eyebrow { color: var(--color-ink-4); letter-spacing: .08em; }
+.hv-eyebrow::before, .sb-eyebrow span { width: 16px; height: 2px; border-radius: 2px; background: var(--color-cta); }
+html[data-theme=light] .hv-eyebrow::before, html[data-theme=light] .sb-eyebrow span { background: var(--color-cta-edge); }
+.xp-card__val, .cmp-sum__v { font-family: var(--font-num); font-feature-settings: var(--num-features); }

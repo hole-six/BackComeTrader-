@@ -1,0 +1,49 @@
+/* BackComTrader /app — Support tickets. OWNER: app builder 2. Geometry from pages_dashboard_support/**. */
+.sp { max-width: 56rem; }
+.sp-narrow { max-width: 42rem; }
+.sp-empty { display: flex; flex-direction: column; align-items: center; justify-content: center; border-radius: 1rem; border: 1px dashed var(--ap-line); padding: 3.5rem 1.5rem; text-align: center; }
+.sp-empty-ic { display: flex; width: 3rem; height: 3rem; align-items: center; justify-content: center; border-radius: 9999px; background: rgb(var(--ap-p-rgb) / .1); color: var(--ap-pt); }
+.sp-empty-ic .ap-ic { width: 22px; height: 22px; }
+.sp-empty-t { margin-top: 1rem !important; font-size: 1rem; font-weight: 700; color: var(--ap-text); }
+.sp-empty-d { margin-top: .5rem !important; font-size: .875rem; color: var(--ap-g400); }
+.sp-list { overflow: hidden; }
+.sp-list > li + li { border-top: 1px solid var(--ap-line-5); }
+.sp-row { display: flex; align-items: center; gap: .75rem; padding: .875rem 1rem; transition: background .15s; }
+.sp-row:hover { background: var(--ap-w3); }
+.sp-row-m { flex: 1; }
+.sp-row-t { display: flex; align-items: center; gap: .5rem; }
+.sp-subj { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: .875rem; font-weight: 600; color: var(--ap-text); }
+.sp-dot { width: .5rem; height: .5rem; flex-shrink: 0; border-radius: 9999px; background: var(--ap-p); box-shadow: 0 0 8px rgb(var(--ap-p-rgb) / .7); }
+.sp-row-s { margin-top: .25rem; display: flex; flex-wrap: wrap; align-items: center; gap: .375rem; font-size: .75rem; color: var(--ap-g500); }
+.sp-cat { display: inline-flex; flex-shrink: 0; align-items: center; border-radius: .375rem; background: var(--ap-w5); padding: .125rem .375rem; font-size: 11px; font-weight: 500; color: var(--ap-g400); }
+.sp-new { flex-shrink: 0; border-radius: 9999px; background: rgb(var(--ap-p-rgb) / .12); padding: .125rem .5rem; font-size: 11px; font-weight: 600; color: var(--ap-pt); }
+.sp-st { display: inline-flex; flex-shrink: 0; align-items: center; border-radius: 9999px; border: 1px solid; padding: .125rem .5rem; font-size: 11px; font-weight: 600; }
+.sp-st.is-open { border-color: rgb(var(--ap-sky-rgb) / .3); background: rgb(var(--ap-sky-rgb) / .1); color: var(--ap-sky); }
+.sp-st.is-pending { border-color: rgb(var(--ap-amber-rgb) / .3); background: rgb(var(--ap-amber-rgb) / .1); color: var(--ap-amber); }
+.sp-st.is-closed { border-color: var(--ap-line); background: var(--ap-w5); color: var(--ap-g400); }
+@media (max-width: 639px) { .sp-new { display: none; } }
+.sp-create-h { margin-top: .5rem; }
+.sp-form { gap: 1.25rem; padding: 1.25rem; }
+.sp-cats { display: flex; flex-wrap: wrap; gap: .5rem; }
+.sp-msgbox { min-height: 9.5rem; }
+.sp-form-foot { display: flex; justify-content: flex-end; }
+.sp-dhead { margin-top: .5rem; display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: .75rem; }
+.sp-dtitle { font-size: 1.25rem !important; }
+.sp-dhead .sp-row-s { margin-top: .5rem; }
+.sp-thread { margin-top: 1.25rem; display: flex; flex-direction: column; gap: .75rem; }
+.sp-msg, .sp-sys { list-style: none; }
+.sp-msg { display: flex; }
+.sp-msg.is-me { justify-content: flex-end; }
+.sp-bubble { max-width: 85%; border-radius: 1rem; border: 1px solid var(--ap-line); background: var(--ap-w3); padding: .625rem .875rem; }
+.sp-msg.is-me .sp-bubble { border-color: rgb(var(--ap-p-rgb) / .25); background: rgb(var(--ap-p-rgb) / .08); }
+.sp-who { font-size: 11px; font-weight: 600; color: var(--ap-g300); }
+.sp-who span { font-weight: 400; color: var(--ap-g500); }
+.sp-txt { margin-top: .25rem !important; white-space: pre-wrap; word-break: break-word; font-size: .875rem; line-height: 1.55; color: var(--ap-g100); }
+.sp-sys { display: flex; justify-content: center; }
+.sp-sys p { max-width: 90%; border-radius: .5rem; border: 1px solid var(--ap-line); background: var(--ap-w3); padding: .5rem .75rem; text-align: center; font-size: .75rem; color: var(--ap-g400); }
+.sp-closed { margin-top: 1rem !important; border-radius: .75rem; background: var(--ap-w5); padding: .625rem .875rem; font-size: .8125rem; color: var(--ap-g400); }
+.sp-reply { margin-top: 1.25rem; border-radius: .75rem; border: 1px solid var(--ap-line); background: var(--ap-w3); padding: .75rem; transition: border-color .15s; }
+.sp-reply:focus-within { border-color: rgb(var(--ap-p-rgb) / .4); }
+.sp-reply textarea { display: block; width: 100%; resize: vertical; border: 0; outline: 0; background: transparent; font: inherit; font-size: .875rem; color: var(--ap-text); }
+.sp-reply textarea::placeholder { color: var(--ap-g500); }
+.sp-reply-f { margin-top: .5rem; display: flex; align-items: center; justify-content: space-between; gap: .5rem; }

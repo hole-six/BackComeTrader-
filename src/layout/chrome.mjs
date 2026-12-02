@@ -22,7 +22,7 @@ function staticData(lang, name) {
   return jsonCache.get(k);
 }
 // /{lang}/go/* chat redirects (static redirect pages; 302 on the future server). EN has no Zalo in the support FAB.
-export const GO_TARGETS = { telegram: 'https://t.me/TM_Backcom', zalo: 'https://zalo.me/0358360365', whatsapp: 'https://wa.me/backcomio' };
+export const GO_TARGETS = { telegram: 'https://t.me/backcomtradervn', zalo: 'https://zalo.me/0358360365', whatsapp: 'https://wa.me/backcomio' };
 // Thank-you page after a successful consult submission (signupThanksPath in the source).
 export const THANKS = { vi: '/vi/dang-ky-hoan-phi-giao-dich-thanh-cong', en: '/en/rebate-signup-success' };
 // Short risk-warning page linked from the risk bar (noindex on the source).
@@ -96,12 +96,22 @@ function langSwitcher(lang, alternates, url) {
 }
 
 // ---------- desktop mega menus ----------
+// Muse 3D gold icons for the mega-menu feature tiles (docs/brand/muse/MAPPING.md); items without a match keep their SVG glyph.
+const MUSE_NAV = [[/\/exchange$/, 'crypto'], [/\/broker$/, 'forex'], [/\/vip$/, 'vip'], [/\/bonus$/, 'promo'], [/\/copy-trading$/, 'copy-trade'], [/\/lamboea$/, 'ea-bot'],
+  [/kiem-tra-tai-khoan$/, 'account-check'], [/gio-giao-dich-forex$/, 'market-hours'], [/position-size-calculator$/, 'position-size'], [/economic-calendar$/, 'economic-calendar'],
+  [/candlestick-patterns$/, 'candlestick'], [/chi-so-so-hai-tham-lam$/, 'fear-greed'], [/so-sanh-hoan-phi-cac-san$/, 'compare'], [/\/tools\/chart$/, 'chart-tool'], [/\/library$/, 'library'],
+  [/\/contact-us$/, 'contact'], [/\/partner$/, 'partner']];
+const MUSE_NAV_MG = [[/^Check /, 'account-check'], [/App\b/, 'app']]; // 'mg' groups have no href: match on the title
+const navIcon = (i) => {
+  const m = i.href ? MUSE_NAV.find(([re]) => re.test(i.href.split('?')[0])) : MUSE_NAV_MG.find(([re]) => re.test(String(i.title || '')));
+  return m ? `<img src="/assets/img/icons3d/bc-ic-${m[1]}-256.webp" alt="" width="34" height="34" loading="lazy" decoding="async" class="bc-ni-3d">` : i.icon;
+};
 function megaItem(i, lang, url) {
   if (i.kind === 'mg') {
-    return `<li class="${i.span2 ? 'bc-span2' : ''}"><div class="bc-mg bc-lens"><span aria-hidden="true" class="bc-ni bc-lens">${i.icon}</span><div class="bc-mg-body"><p class="bc-mi-title">${t(i.title)}</p><p class="bc-mi-desc">${t(i.desc)}</p><ul class="bc-mg-chips">${i.chips.map((c) => `<li><a class="bc-mg-chip bc-lens" href="${esc(c.href)}"${relAttr(c)}>${t(c.label)}</a></li>`).join('')}</ul></div></div></li>`;
+    return `<li class="${i.span2 ? 'bc-span2' : ''}"><div class="bc-mg bc-lens"><span aria-hidden="true" class="bc-ni bc-lens">${navIcon(i)}</span><div class="bc-mg-body"><p class="bc-mi-title">${t(i.title)}</p><p class="bc-mi-desc">${t(i.desc)}</p><ul class="bc-mg-chips">${i.chips.map((c) => `<li><a class="bc-mg-chip bc-lens" href="${esc(c.href)}"${relAttr(c)}>${t(c.label)}</a></li>`).join('')}</ul></div></div></li>`;
   }
   const b = i.badge || (i.isNew ? STR[lang].newBadge : '');
-  return `<li${i.span2 ? ' class="bc-span2"' : ''}${i.sub ? ` data-sub="${i.sub}"` : ''}><a href="${esc(i.href)}" class="bc-mi"${relAttr(i)}${cur(i.href, url)}><span aria-hidden="true" class="bc-ni bc-lens">${i.icon}</span><span class="bc-mi-body"><span class="bc-mi-title">${t(i.title)}${badge(b)}</span>${i.desc ? `<span class="bc-mi-desc">${t(i.desc)}</span>` : ''}</span>${MI_ARROW}</a></li>`;
+  return `<li${i.span2 ? ' class="bc-span2"' : ''}${i.sub ? ` data-sub="${i.sub}"` : ''}><a href="${esc(i.href)}" class="bc-mi"${relAttr(i)}${cur(i.href, url)}><span aria-hidden="true" class="bc-ni bc-lens">${navIcon(i)}</span><span class="bc-mi-body"><span class="bc-mi-title">${t(i.title)}${badge(b)}</span>${i.desc ? `<span class="bc-mi-desc">${t(i.desc)}</span>` : ''}</span>${MI_ARROW}</a></li>`;
 }
 
 function megaSubs(subs) {

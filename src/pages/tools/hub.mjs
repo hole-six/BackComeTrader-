@@ -16,10 +16,19 @@ const MN = {
 };
 const TOP = { name: 'ECMarkets', amount: '$38', symbol: 'XAUUSD' }; // SSR prop on the source (top rebate), snapshot 2026-12-01
 
+// Muse 3D icons (docs/brand/muse/MAPPING.md) for feature-size slots: the image-less tool card and the 5 workflow steps
+const MUSE = [['economic-calendar', 'economic-calendar'], ['gio-giao-dich-forex', 'market-hours'], ['forex-market-hours', 'market-hours'],
+  ['position-size-calculator', 'position-size'], ['candlestick-patterns', 'candlestick'], ['so-sanh-hoan-phi', 'compare'],
+  ['kiem-tra-tai-khoan', 'account-check'], ['account-checker', 'account-check']];
+const muse = (href = '') => { const m = MUSE.find(([k]) => href.includes(k)); return m ? `/assets/img/icons3d/bc-ic-${m[1]}-256.webp` : ''; };
+
 function card(c) {
+  const ico3d = !c.img && muse(c.href);
   const media = c.img
     ? `<img src="${esc(c.img)}" alt="${esc(c.alt)}" width="768" height="432" loading="lazy" decoding="async" class="hub-card-img">`
-    : `<span aria-hidden="true" class="hub-card-ico"><span>${c.icon}</span></span>`;
+    : ico3d
+      ? `<span aria-hidden="true" class="hub-card-ico hub-card-ico--3d"><img src="${ico3d}" alt="" width="256" height="256" loading="lazy" decoding="async"></span>`
+      : `<span aria-hidden="true" class="hub-card-ico"><span>${c.icon}</span></span>`;
   return `<a href="${esc(c.href)}" class="hub-card"><span class="hub-card-media">${media}</span><span class="hub-card-body"><span class="hub-card-t">${esc(c.title)}</span><span class="hub-card-p">${esc(c.text)}</span><span class="hub-card-open">${esc(c.open)}${ICON.arrowEm}</span></span></a>`;
 }
 
@@ -49,7 +58,7 @@ ${crumbs(d.crumbs, d.crumbAria)}
 <section class="hub-sec"><h2 id="cong-cu">${esc(d.secs[0].h2)}</h2><p class="hub-sub">${esc(d.secs[0].p)}</p><div class="hub-groups">${groups.map((g) => `<div class="hub-group"><div><h3>${esc(g.h3)}</h3><p>${esc(g.p)}</p></div><div class="hub-cards${g.cards.length === 4 ? ' hub-cards--4' : ''}">${g.cards.map((c) => (c.app
       ? `<a href="${esc(c.href)}" target="_blank" rel="noopener" class="hub-app"><span class="tl-eyebrow">${esc(c.eyebrow)}</span><span class="hub-app-t">${esc(c.title)}</span><span class="hub-app-p">${esc(c.text)}</span><span class="tl-cta hub-app-cta">${esc(c.cta)}${ICON.arrowEm}</span></a>`
       : card(c))).join('')}</div></div>`).join('')}</div></section>
-<section class="hub-sec"><h2>${esc(d.secs[1].h2)}</h2><p class="hub-sub">${esc(d.secs[1].p)}</p><ol class="hub-steps">${d.steps.map((s) => `<li><span aria-hidden="true" class="hub-step-n">${esc(s.n)}</span><div><h3>${esc(s.h3)}</h3><p>${esc(s.p)}</p><a href="${esc(s.href)}">${esc(s.link)}${ICON.arrowEm}</a></div></li>`).join('')}</ol></section>
+<section class="hub-sec"><h2>${esc(d.secs[1].h2)}</h2><p class="hub-sub">${esc(d.secs[1].p)}</p><ol class="hub-steps">${d.steps.map((s) => `<li><span aria-hidden="true" class="hub-step-n">${esc(s.n)}</span>${muse(s.href) ? `<img class="hub-step-ico" src="${muse(s.href)}" alt="" width="256" height="256" loading="lazy" decoding="async">` : ''}<div><h3>${esc(s.h3)}</h3><p>${esc(s.p)}</p><a href="${esc(s.href)}">${esc(s.link)}${ICON.arrowEm}</a></div></li>`).join('')}</ol></section>
 <section class="hub-sec"><h2>${esc(d.secs[2].h2)}</h2><div class="hub-guides">${d.guides.map((g) => `<a href="${esc(g.href)}"><span class="hub-guide-cat"><span aria-hidden="true" style="background:${esc(g.color)}"></span>${esc(g.cat)}</span><span class="hub-guide-t">${esc(g.title)}</span><span class="hub-guide-w">${esc(g.with)}</span></a>`).join('')}</div></section>
 <section class="hub-sec hub-faq"><div><h2 id="cau-hoi-thuong-gap">${esc(d.faq.h2)}</h2><p class="hub-sub">${esc(d.faq.p)}</p></div><div class="hub-faq-list">${faqItems.map((it, i) => `<details${i === 0 ? ' open' : ''}><summary>${esc(it.q)}<span aria-hidden="true" class="hub-plus">+</span><span aria-hidden="true" class="hub-minus">−</span></summary><p>${esc(it.a)}</p></details>`).join('')}</div></section>
 </div></main>${jsonScript('mn-config', { lang, snapshot: `${ROUTES.econcal[lang]}/econcal.json` })}`;

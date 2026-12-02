@@ -1,0 +1,16 @@
+{
+  "_note": "DEMO fallback snapshot for GET /api/market/ticker, used only when neither the backend nor the public Binance feeds answer. Prices are illustrative, not live.",
+  "quotes": [
+    { "key": "XAU", "price": 2650.4, "changePct": 0.42 }, { "key": "BTC", "price": 97250, "changePct": 1.85 },
+    { "key": "EUR", "price": 1.093, "changePct": 0.08 }, { "key": "ETH", "price": 3410.25, "changePct": 2.31 },
+    { "key": "XAG", "price": 31.215, "changePct": 0.89 }, { "key": "WTI", "price": 69.12, "changePct": -0.35 },
+    { "key": "SOL", "price": 236.4, "changePct": 3.92 }, { "key": "BRENT", "price": 72.86, "changePct": -0.28 },
+    { "key": "BNB", "price": 652.3, "changePct": 1.12 }, { "key": "SPY", "price": 601.25, "changePct": 0.21 },
+    { "key": "XRP", "price": 1.4521, "changePct": 4.05 }, { "key": "QQQ", "price": 515.6, "changePct": 0.33 },
+    { "key": "DOGE", "price": 0.41235, "changePct": 2.65 }, { "key": "XPT", "price": 958.2, "changePct": -0.51 },
+    { "key": "TON", "price": 6.214, "changePct": 1.48 }, { "key": "NVDA", "price": 138.5, "changePct": 0.95 },
+    { "key": "ADA", "price": 1.0412, "changePct": 2.12 }, { "key": "TSLA", "price": 345.2, "changePct": -1.24 },
+    { "key": "LINK", "price": 19.84, "changePct": 3.1 }, { "key": "TRX", "price": 0.2021, "changePct": 0.74 },
+    { "key": "SUI", "price": 3.4512, "changePct": 5.2 }, { "key": "AVAX", "price": 44.18, "changePct": 2.86 }
+  ]
+}

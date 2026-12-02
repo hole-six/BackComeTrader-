@@ -1,0 +1,3999 @@
+{
+ "generated": "2026-12-01",
+ "area": "app (app.backcom.io signed-in area)",
+ "now": "2026-12-01T12:00:00Z (date-dependent vectors use this clock)",
+ "note": "observed:false = computed with exact ports in tools/ports.cjs of the minified client code (line refs to pretty/*); observed:true = read back from the live app (synthetic mocks in our own tab are labelled).",
+ "count": 274,
+ "vectors": [
+  {
+   "id": "APP-V1",
+   "area": "format",
+   "fn": "money CZ(x,2) = toLocaleString en-US 2dp",
+   "input": {
+    "x": 0
+   },
+   "expected": "0.00",
+   "ref": "pretty/2733 L225-229",
+   "observed": false
+  },
+  {
+   "id": "APP-V2",
+   "area": "format",
+   "fn": "money CZ(x,2) = toLocaleString en-US 2dp",
+   "input": {
+    "x": 1234.5
+   },
+   "expected": "1,234.50",
+   "ref": "pretty/2733 L225-229",
+   "observed": false
+  },
+  {
+   "id": "APP-V3",
+   "area": "format",
+   "fn": "money CZ(x,2) = toLocaleString en-US 2dp",
+   "input": {
+    "x": "512.4"
+   },
+   "expected": "512.40",
+   "ref": "pretty/2733 L225-229",
+   "observed": false
+  },
+  {
+   "id": "APP-V4",
+   "area": "format",
+   "fn": "money CZ(x,2) = toLocaleString en-US 2dp",
+   "input": {
+    "x": -3.456
+   },
+   "expected": "-3.46",
+   "ref": "pretty/2733 L225-229",
+   "observed": false
+  },
+  {
+   "id": "APP-V5",
+   "area": "format",
+   "fn": "money CZ(x,2) = toLocaleString en-US 2dp",
+   "input": {
+    "x": "abc"
+   },
+   "expected": "0.00",
+   "ref": "pretty/2733 L225-229",
+   "observed": false
+  },
+  {
+   "id": "APP-V6",
+   "area": "format",
+   "fn": "money CZ(x,2) = toLocaleString en-US 2dp",
+   "input": {
+    "x": 1000000
+   },
+   "expected": "1,000,000.00",
+   "ref": "pretty/2733 L225-229",
+   "observed": false
+  },
+  {
+   "id": "APP-V7",
+   "area": "format",
+   "fn": "money CZ(x,0)",
+   "input": {
+    "x": 1234.567,
+    "d": 0
+   },
+   "expected": "1,235",
+   "ref": "pretty/2733 L225",
+   "observed": false
+  },
+  {
+   "id": "APP-V8",
+   "area": "format",
+   "fn": "dashboard volume S(x)",
+   "input": {
+    "x": 0
+   },
+   "expected": "$0.00",
+   "ref": "pretty/5940-* l4 (S)",
+   "observed": false
+  },
+  {
+   "id": "APP-V9",
+   "area": "format",
+   "fn": "dashboard volume S(x)",
+   "input": {
+    "x": 9999
+   },
+   "expected": "$9,999.00",
+   "ref": "pretty/5940-* l4 (S)",
+   "observed": false
+  },
+  {
+   "id": "APP-V10",
+   "area": "format",
+   "fn": "dashboard volume S(x)",
+   "input": {
+    "x": 10000
+   },
+   "expected": "$10.0K",
+   "ref": "pretty/5940-* l4 (S)",
+   "observed": false
+  },
+  {
+   "id": "APP-V11",
+   "area": "format",
+   "fn": "dashboard volume S(x)",
+   "input": {
+    "x": 2450000
+   },
+   "expected": "$2.5M",
+   "ref": "pretty/5940-* l4 (S)",
+   "observed": false
+  },
+  {
+   "id": "APP-V12",
+   "area": "format",
+   "fn": "dashboard volume S(x)",
+   "input": {
+    "x": 1200000000
+   },
+   "expected": "$1.2B",
+   "ref": "pretty/5940-* l4 (S)",
+   "observed": false
+  },
+  {
+   "id": "APP-V13",
+   "area": "format",
+   "fn": "dashboard volume S(x)",
+   "input": {
+    "x": 56789
+   },
+   "expected": "$56.8K",
+   "ref": "pretty/5940-* l4 (S)",
+   "observed": false
+  },
+  {
+   "id": "APP-V14",
+   "area": "format",
+   "fn": "crypto card volume h(x)",
+   "input": {
+    "x": 999
+   },
+   "expected": "999",
+   "ref": "pretty/pages_dashboard_exchanges L42",
+   "observed": false
+  },
+  {
+   "id": "APP-V15",
+   "area": "format",
+   "fn": "crypto card volume h(x)",
+   "input": {
+    "x": 1500
+   },
+   "expected": "1.5K",
+   "ref": "pretty/pages_dashboard_exchanges L42",
+   "observed": false
+  },
+  {
+   "id": "APP-V16",
+   "area": "format",
+   "fn": "crypto card volume h(x)",
+   "input": {
+    "x": 2570000
+   },
+   "expected": "2.6M",
+   "ref": "pretty/pages_dashboard_exchanges L42",
+   "observed": false
+  },
+  {
+   "id": "APP-V17",
+   "area": "format",
+   "fn": "crypto card volume h(x)",
+   "input": {
+    "x": 3200000000
+   },
+   "expected": "3.2B",
+   "ref": "pretty/pages_dashboard_exchanges L42",
+   "observed": false
+  },
+  {
+   "id": "APP-V18",
+   "area": "format",
+   "fn": "points compact h(x)",
+   "input": {
+    "x": 0
+   },
+   "expected": "0",
+   "ref": "pretty/pages_dashboard_tasks L27",
+   "observed": false
+  },
+  {
+   "id": "APP-V19",
+   "area": "format",
+   "fn": "points compact h(x)",
+   "input": {
+    "x": 500
+   },
+   "expected": "500",
+   "ref": "pretty/pages_dashboard_tasks L27",
+   "observed": false
+  },
+  {
+   "id": "APP-V20",
+   "area": "format",
+   "fn": "points compact h(x)",
+   "input": {
+    "x": 1000
+   },
+   "expected": "1K",
+   "ref": "pretty/pages_dashboard_tasks L27",
+   "observed": false
+  },
+  {
+   "id": "APP-V21",
+   "area": "format",
+   "fn": "points compact h(x)",
+   "input": {
+    "x": 1500
+   },
+   "expected": "1.5K",
+   "ref": "pretty/pages_dashboard_tasks L27",
+   "observed": false
+  },
+  {
+   "id": "APP-V22",
+   "area": "format",
+   "fn": "points compact h(x)",
+   "input": {
+    "x": 10000
+   },
+   "expected": "10K",
+   "ref": "pretty/pages_dashboard_tasks L27",
+   "observed": false
+  },
+  {
+   "id": "APP-V23",
+   "area": "format",
+   "fn": "points compact h(x)",
+   "input": {
+    "x": 500000
+   },
+   "expected": "500K",
+   "ref": "pretty/pages_dashboard_tasks L27",
+   "observed": false
+  },
+  {
+   "id": "APP-V24",
+   "area": "format",
+   "fn": "points compact h(x)",
+   "input": {
+    "x": 1250000
+   },
+   "expected": "1.3M",
+   "ref": "pretty/pages_dashboard_tasks L27",
+   "observed": false
+  },
+  {
+   "id": "APP-V25",
+   "area": "format",
+   "fn": "points compact h(x)",
+   "input": {
+    "x": 10000000
+   },
+   "expected": "10M",
+   "ref": "pretty/pages_dashboard_tasks L27",
+   "observed": false
+  },
+  {
+   "id": "APP-V26",
+   "area": "format",
+   "fn": "relative time w(date,lang) (now 2026-12-01T12:00Z)",
+   "input": {
+    "date": null,
+    "lang": "en"
+   },
+   "expected": "never",
+   "ref": "pretty/2733 L223",
+   "observed": false
+  },
+  {
+   "id": "APP-V27",
+   "area": "format",
+   "fn": "relative time w(date,lang) (now 2026-12-01T12:00Z)",
+   "input": {
+    "date": null,
+    "lang": "vi"
+   },
+   "expected": "chưa đồng bộ",
+   "ref": "pretty/2733 L223",
+   "observed": false
+  },
+  {
+   "id": "APP-V28",
+   "area": "format",
+   "fn": "relative time w(date,lang) (now 2026-12-01T12:00Z)",
+   "input": {
+    "date": "2026-12-01T11:59:30Z",
+    "lang": "en"
+   },
+   "expected": "just now",
+   "ref": "pretty/2733 L223",
+   "observed": false
+  },
+  {
+   "id": "APP-V29",
+   "area": "format",
+   "fn": "relative time w(date,lang) (now 2026-12-01T12:00Z)",
+   "input": {
+    "date": "2026-12-01T11:15:00Z",
+    "lang": "en"
+   },
+   "expected": "45m ago",
+   "ref": "pretty/2733 L223",
+   "observed": false
+  },
+  {
+   "id": "APP-V30",
+   "area": "format",
+   "fn": "relative time w(date,lang) (now 2026-12-01T12:00Z)",
+   "input": {
+    "date": "2026-12-01T07:00:00Z",
+    "lang": "vi"
+   },
+   "expected": "5 giờ trước",
+   "ref": "pretty/2733 L223",
+   "observed": false
+  },
+  {
+   "id": "APP-V31",
+   "area": "format",
+   "fn": "relative time w(date,lang) (now 2026-12-01T12:00Z)",
+   "input": {
+    "date": "2026-11-28T12:00:00Z",
+    "lang": "en"
+   },
+   "expected": "3d ago",
+   "ref": "pretty/2733 L223",
+   "observed": false
+  },
+  {
+   "id": "APP-V32",
+   "area": "format",
+   "fn": "relative time w(date,lang) (now 2026-12-01T12:00Z)",
+   "input": {
+    "date": "2026-11-28T12:00:00Z",
+    "lang": "vi"
+   },
+   "expected": "3 ngày trước",
+   "ref": "pretty/2733 L223",
+   "observed": false
+  },
+  {
+   "id": "APP-V33",
+   "area": "format",
+   "fn": "support ticket relative time",
+   "input": {
+    "date": "2026-12-01T11:59:30Z",
+    "lang": "en"
+   },
+   "expected": "just now",
+   "ref": "pretty/pages_dashboard_support L65",
+   "observed": false
+  },
+  {
+   "id": "APP-V34",
+   "area": "format",
+   "fn": "support ticket relative time",
+   "input": {
+    "date": "2026-12-01T11:00:00Z",
+    "lang": "vi"
+   },
+   "expected": "1 giờ trước",
+   "ref": "pretty/pages_dashboard_support L65",
+   "observed": false
+  },
+  {
+   "id": "APP-V35",
+   "area": "format",
+   "fn": "support ticket relative time",
+   "input": {
+    "date": "2026-11-20T12:00:00Z",
+    "lang": "en"
+   },
+   "expected": "11d ago",
+   "ref": "pretty/pages_dashboard_support L65",
+   "observed": false
+  },
+  {
+   "id": "APP-V36",
+   "area": "status",
+   "fn": "status group fb(status)",
+   "input": {
+    "status": "approved"
+   },
+   "expected": "verified",
+   "ref": "pretty/2733 L20",
+   "observed": false
+  },
+  {
+   "id": "APP-V37",
+   "area": "status",
+   "fn": "status group fb(status)",
+   "input": {
+    "status": "Connected"
+   },
+   "expected": "verified",
+   "ref": "pretty/2733 L20",
+   "observed": false
+  },
+  {
+   "id": "APP-V38",
+   "area": "status",
+   "fn": "status group fb(status)",
+   "input": {
+    "status": "active"
+   },
+   "expected": "verified",
+   "ref": "pretty/2733 L20",
+   "observed": false
+  },
+  {
+   "id": "APP-V39",
+   "area": "status",
+   "fn": "status group fb(status)",
+   "input": {
+    "status": "pending"
+   },
+   "expected": "pending",
+   "ref": "pretty/2733 L20",
+   "observed": false
+  },
+  {
+   "id": "APP-V40",
+   "area": "status",
+   "fn": "status group fb(status)",
+   "input": {
+    "status": "rejected"
+   },
+   "expected": "rejected",
+   "ref": "pretty/2733 L20",
+   "observed": false
+  },
+  {
+   "id": "APP-V41",
+   "area": "status",
+   "fn": "status group fb(status)",
+   "input": {
+    "status": "disabled"
+   },
+   "expected": "inactive",
+   "ref": "pretty/2733 L20",
+   "observed": false
+  },
+  {
+   "id": "APP-V42",
+   "area": "status",
+   "fn": "status group fb(status)",
+   "input": {
+    "status": null
+   },
+   "expected": "inactive",
+   "ref": "pretty/2733 L20",
+   "observed": false
+  },
+  {
+   "id": "APP-V43",
+   "area": "format",
+   "fn": "storage URL normaliser v(url)",
+   "input": {
+    "url": "https://app.backcom.io/storage/exchanges/a.png"
+   },
+   "expected": "/storage/exchanges/a.png",
+   "ref": "pretty/5940-* L33",
+   "observed": false
+  },
+  {
+   "id": "APP-V44",
+   "area": "format",
+   "fn": "storage URL normaliser v(url)",
+   "input": {
+    "url": "https://app-v2.backcom.io/storage/x.png"
+   },
+   "expected": "/storage/x.png",
+   "ref": "pretty/5940-* L33",
+   "observed": false
+  },
+  {
+   "id": "APP-V45",
+   "area": "format",
+   "fn": "storage URL normaliser v(url)",
+   "input": {
+    "url": "/images/a.png"
+   },
+   "expected": "/images/a.png",
+   "ref": "pretty/5940-* L33",
+   "observed": false
+  },
+  {
+   "id": "APP-V46",
+   "area": "format",
+   "fn": "storage URL normaliser v(url)",
+   "input": {
+    "url": "https://cdn.backcom.io/v/5.png"
+   },
+   "expected": "https://cdn.backcom.io/v/5.png",
+   "ref": "pretty/5940-* L33",
+   "observed": false
+  },
+  {
+   "id": "APP-V47",
+   "area": "format",
+   "fn": "storage URL normaliser v(url)",
+   "input": {
+    "url": "images/networks/trx.png"
+   },
+   "expected": "/images/networks/trx.png",
+   "ref": "pretty/5940-* L33",
+   "observed": false
+  },
+  {
+   "id": "APP-V48",
+   "area": "format",
+   "fn": "storage URL normaliser v(url)",
+   "input": {
+    "url": null
+   },
+   "expected": null,
+   "ref": "pretty/5940-* L33",
+   "observed": false
+  },
+  {
+   "id": "APP-V49",
+   "area": "format",
+   "fn": "balance hidden mask (digits -> 8)",
+   "input": {
+    "value": "1,234.56"
+   },
+   "expected": "8,888.88",
+   "ref": "pretty/5940-* C()",
+   "observed": false
+  },
+  {
+   "id": "APP-V50",
+   "area": "tier",
+   "fn": "tier badge (user.tier)",
+   "input": {
+    "tier": null
+   },
+   "expected": {
+    "text": "Silver",
+    "style": "silver"
+   },
+   "ref": "pretty/pages_dashboard L757 (em)",
+   "observed": false
+  },
+  {
+   "id": "APP-V51",
+   "area": "tier",
+   "fn": "tier badge (user.tier)",
+   "input": {
+    "tier": ""
+   },
+   "expected": {
+    "text": "Silver",
+    "style": "silver"
+   },
+   "ref": "pretty/pages_dashboard L757 (em)",
+   "observed": false
+  },
+  {
+   "id": "APP-V52",
+   "area": "tier",
+   "fn": "tier badge (user.tier)",
+   "input": {
+    "tier": "Basic"
+   },
+   "expected": {
+    "text": "Silver",
+    "style": "silver"
+   },
+   "ref": "pretty/pages_dashboard L757 (em)",
+   "observed": false
+  },
+  {
+   "id": "APP-V53",
+   "area": "tier",
+   "fn": "tier badge (user.tier)",
+   "input": {
+    "tier": "Pro"
+   },
+   "expected": {
+    "text": "PRO",
+    "style": "gold"
+   },
+   "ref": "pretty/pages_dashboard L757 (em)",
+   "observed": false
+  },
+  {
+   "id": "APP-V54",
+   "area": "tier",
+   "fn": "tier badge (user.tier)",
+   "input": {
+    "tier": "Elite"
+   },
+   "expected": {
+    "text": "ELITE",
+    "style": "gold"
+   },
+   "ref": "pretty/pages_dashboard L757 (em)",
+   "observed": false
+  },
+  {
+   "id": "APP-V55",
+   "area": "tier",
+   "fn": "tier modal highlight ed(userTier, tierName)",
+   "input": {
+    "userTier": "Basic",
+    "tierName": "Silver"
+   },
+   "expected": true,
+   "ref": "pretty/1584.js L226-229",
+   "observed": false
+  },
+  {
+   "id": "APP-V56",
+   "area": "tier",
+   "fn": "tier modal highlight ed(userTier, tierName)",
+   "input": {
+    "userTier": "Pro",
+    "tierName": "Gold"
+   },
+   "expected": true,
+   "ref": "pretty/1584.js L226-229",
+   "observed": false
+  },
+  {
+   "id": "APP-V57",
+   "area": "tier",
+   "fn": "tier modal highlight ed(userTier, tierName)",
+   "input": {
+    "userTier": "Elite",
+    "tierName": "Platinum"
+   },
+   "expected": true,
+   "ref": "pretty/1584.js L226-229",
+   "observed": false
+  },
+  {
+   "id": "APP-V58",
+   "area": "tier",
+   "fn": "tier modal highlight ed(userTier, tierName)",
+   "input": {
+    "userTier": "Elite",
+    "tierName": "Diamond"
+   },
+   "expected": true,
+   "ref": "pretty/1584.js L226-229",
+   "observed": false
+  },
+  {
+   "id": "APP-V59",
+   "area": "tier",
+   "fn": "tier modal highlight ed(userTier, tierName)",
+   "input": {
+    "userTier": "Pro",
+    "tierName": "Silver"
+   },
+   "expected": false,
+   "ref": "pretty/1584.js L226-229",
+   "observed": false
+  },
+  {
+   "id": "APP-V60",
+   "area": "tier",
+   "fn": "tier modal highlight ed(userTier, tierName)",
+   "input": {
+    "userTier": "Gold",
+    "tierName": "Gold"
+   },
+   "expected": true,
+   "ref": "pretty/1584.js L226-229",
+   "observed": false
+  },
+  {
+   "id": "APP-V61",
+   "area": "tier",
+   "fn": "tier table $ (bonus %, volumeRequired USDT)",
+   "input": {},
+   "expected": [
+    {
+     "name": "Platinum",
+     "bonus": 10,
+     "volumeRequired": 10000000
+    },
+    {
+     "name": "Diamond",
+     "bonus": 5,
+     "volumeRequired": 3000000
+    },
+    {
+     "name": "Gold",
+     "bonus": 3,
+     "volumeRequired": 1000000
+    },
+    {
+     "name": "Silver",
+     "bonus": 0,
+     "volumeRequired": 0
+    }
+   ],
+   "ref": "pretty/1584.js L193-199",
+   "observed": false
+  },
+  {
+   "id": "APP-V62",
+   "area": "dashboard",
+   "fn": "greeting key by local hour",
+   "input": {
+    "hour": 0
+   },
+   "expected": "morning",
+   "ref": "pretty/pages_dashboard L787",
+   "observed": false
+  },
+  {
+   "id": "APP-V63",
+   "area": "dashboard",
+   "fn": "greeting key by local hour",
+   "input": {
+    "hour": 11
+   },
+   "expected": "morning",
+   "ref": "pretty/pages_dashboard L787",
+   "observed": false
+  },
+  {
+   "id": "APP-V64",
+   "area": "dashboard",
+   "fn": "greeting key by local hour",
+   "input": {
+    "hour": 12
+   },
+   "expected": "afternoon",
+   "ref": "pretty/pages_dashboard L787",
+   "observed": false
+  },
+  {
+   "id": "APP-V65",
+   "area": "dashboard",
+   "fn": "greeting key by local hour",
+   "input": {
+    "hour": 17
+   },
+   "expected": "afternoon",
+   "ref": "pretty/pages_dashboard L787",
+   "observed": false
+  },
+  {
+   "id": "APP-V66",
+   "area": "dashboard",
+   "fn": "greeting key by local hour",
+   "input": {
+    "hour": 18
+   },
+   "expected": "evening",
+   "ref": "pretty/pages_dashboard L787",
+   "observed": false
+  },
+  {
+   "id": "APP-V67",
+   "area": "dashboard",
+   "fn": "greeting key by local hour",
+   "input": {
+    "hour": 23
+   },
+   "expected": "evening",
+   "ref": "pretty/pages_dashboard L787",
+   "observed": false
+  },
+  {
+   "id": "APP-V68",
+   "area": "chart",
+   "fn": "month buckets (now 2026-12-01)",
+   "input": {
+    "period": "3m"
+   },
+   "expected": [
+    "Sep 2026",
+    "Oct 2026",
+    "Nov 2026",
+    "Dec 2026"
+   ],
+   "ref": "pretty/pages_dashboard L311",
+   "observed": false
+  },
+  {
+   "id": "APP-V69",
+   "area": "chart",
+   "fn": "month buckets (now 2026-12-01)",
+   "input": {
+    "period": "6m"
+   },
+   "expected": [
+    "Jun 2026",
+    "Jul 2026",
+    "Aug 2026",
+    "Sep 2026",
+    "Oct 2026",
+    "Nov 2026",
+    "Dec 2026"
+   ],
+   "ref": "pretty/pages_dashboard L311",
+   "observed": false
+  },
+  {
+   "id": "APP-V70",
+   "area": "chart",
+   "fn": "month buckets (now 2026-12-01)",
+   "input": {
+    "period": "1y"
+   },
+   "expected": [
+    "Dec 2025",
+    "Jan 2026",
+    "Feb 2026",
+    "Mar 2026",
+    "Apr 2026",
+    "May 2026",
+    "Jun 2026",
+    "Jul 2026",
+    "Aug 2026",
+    "Sep 2026",
+    "Oct 2026",
+    "Nov 2026",
+    "Dec 2026"
+   ],
+   "ref": "pretty/pages_dashboard L311",
+   "observed": false
+  },
+  {
+   "id": "APP-V71",
+   "area": "chart",
+   "fn": "month buckets across a year boundary (now 2027-02-15)",
+   "input": {
+    "period": "6m"
+   },
+   "expected": [
+    "Aug 2026",
+    "Sep 2026",
+    "Oct 2026",
+    "Nov 2026",
+    "Dec 2026",
+    "Jan 2027",
+    "Feb 2027"
+   ],
+   "ref": "pretty/pages_dashboard L311",
+   "observed": false
+  },
+  {
+   "id": "APP-V72",
+   "area": "chart",
+   "fn": "x label 1y multi-year EN/VI",
+   "input": {
+    "key": "Mar 2026",
+    "lang": [
+     "en",
+     "vi"
+    ],
+    "withYear": true
+   },
+   "expected": [
+    "Mar/26",
+    "T3/26"
+   ],
+   "ref": "pretty/pages_dashboard L313",
+   "observed": false
+  },
+  {
+   "id": "APP-V73",
+   "area": "chart",
+   "fn": "aggregate rows/series/total (top-4 + __other)",
+   "input": {
+    "data": [
+     {
+      "month": "Dec 2026",
+      "total": 40,
+      "exchanges": [
+       {
+        "name": "OKX",
+        "value": 20
+       },
+       {
+        "name": "Bybit",
+        "value": 10
+       },
+       {
+        "name": "Bitget",
+        "value": 5
+       },
+       {
+        "name": "BingX",
+        "value": 3
+       },
+       {
+        "name": "KuCoin",
+        "value": 2
+       }
+      ]
+     },
+     {
+      "month": "Nov 2026",
+      "total": 63,
+      "exchanges": [
+       {
+        "name": "OKX",
+        "value": 30
+       },
+       {
+        "name": "Bybit",
+        "value": 18
+       },
+       {
+        "name": "Bitget",
+        "value": 8
+       },
+       {
+        "name": "BingX",
+        "value": 4
+       },
+       {
+        "name": "KuCoin",
+        "value": 3
+       }
+      ]
+     }
+    ],
+    "period": "3m",
+    "lang": "en"
+   },
+   "expected": {
+    "rows": [
+     {
+      "key": "Sep 2026",
+      "label": "Sep",
+      "total": 0,
+      "OKX": 0,
+      "Bybit": 0,
+      "Bitget": 0,
+      "BingX": 0,
+      "__other": 0
+     },
+     {
+      "key": "Oct 2026",
+      "label": "Oct",
+      "total": 0,
+      "OKX": 0,
+      "Bybit": 0,
+      "Bitget": 0,
+      "BingX": 0,
+      "__other": 0
+     },
+     {
+      "key": "Nov 2026",
+      "label": "Nov",
+      "total": 63,
+      "OKX": 30,
+      "Bybit": 18,
+      "Bitget": 8,
+      "BingX": 4,
+      "__other": 3
+     },
+     {
+      "key": "Dec 2026",
+      "label": "Dec",
+      "total": 40,
+      "OKX": 20,
+      "Bybit": 10,
+      "Bitget": 5,
+      "BingX": 3,
+      "__other": 2
+     }
+    ],
+    "series": [
+     {
+      "key": "OKX",
+      "color": "#8DFF08"
+     },
+     {
+      "key": "Bybit",
+      "color": "#08FFB5"
+     },
+     {
+      "key": "Bitget",
+      "color": "#38BDF8"
+     },
+     {
+      "key": "BingX",
+      "color": "#A78BFA"
+     },
+     {
+      "key": "__other",
+      "color": "#6B7280"
+     }
+    ],
+    "total": 103
+   },
+   "ref": "pretty/pages_dashboard L306-330",
+   "observed": false
+  },
+  {
+   "id": "APP-V74",
+   "area": "chart",
+   "fn": "y-axis tick formatter",
+   "input": {
+    "v": 0
+   },
+   "expected": "$0",
+   "ref": "pretty/pages_dashboard L390",
+   "observed": false
+  },
+  {
+   "id": "APP-V75",
+   "area": "chart",
+   "fn": "y-axis tick formatter",
+   "input": {
+    "v": 40
+   },
+   "expected": "$40",
+   "ref": "pretty/pages_dashboard L390",
+   "observed": false
+  },
+  {
+   "id": "APP-V76",
+   "area": "chart",
+   "fn": "y-axis tick formatter",
+   "input": {
+    "v": 999
+   },
+   "expected": "$999",
+   "ref": "pretty/pages_dashboard L390",
+   "observed": false
+  },
+  {
+   "id": "APP-V77",
+   "area": "chart",
+   "fn": "y-axis tick formatter",
+   "input": {
+    "v": 1000
+   },
+   "expected": "$1.0k",
+   "ref": "pretty/pages_dashboard L390",
+   "observed": false
+  },
+  {
+   "id": "APP-V78",
+   "area": "chart",
+   "fn": "y-axis tick formatter",
+   "input": {
+    "v": 1500
+   },
+   "expected": "$1.5k",
+   "ref": "pretty/pages_dashboard L390",
+   "observed": false
+  },
+  {
+   "id": "APP-V79",
+   "area": "chart",
+   "fn": "y-axis tick formatter",
+   "input": {
+    "v": 12000
+   },
+   "expected": "$12k",
+   "ref": "pretty/pages_dashboard L390",
+   "observed": false
+  },
+  {
+   "id": "APP-V80",
+   "area": "withdraw",
+   "fn": "amount validation (zod superRefine order)",
+   "input": {
+    "amount": "",
+    "available": 100,
+    "chain": {
+     "minAmount": 10,
+     "fee": 2.5
+    }
+   },
+   "expected": "amount_required",
+   "ref": "pretty/pages_dashboard_withdraw L180-196",
+   "observed": false
+  },
+  {
+   "id": "APP-V81",
+   "area": "withdraw",
+   "fn": "amount validation (zod superRefine order)",
+   "input": {
+    "amount": "0",
+    "available": 100,
+    "chain": {
+     "minAmount": 10,
+     "fee": 2.5
+    }
+   },
+   "expected": "amount_required",
+   "ref": "pretty/pages_dashboard_withdraw L180-196",
+   "observed": false
+  },
+  {
+   "id": "APP-V82",
+   "area": "withdraw",
+   "fn": "amount validation (zod superRefine order)",
+   "input": {
+    "amount": "150",
+    "available": 100,
+    "chain": {
+     "minAmount": 10,
+     "fee": 2.5
+    }
+   },
+   "expected": "amount_max",
+   "ref": "pretty/pages_dashboard_withdraw L180-196",
+   "observed": false
+  },
+  {
+   "id": "APP-V83",
+   "area": "withdraw",
+   "fn": "amount validation (zod superRefine order)",
+   "input": {
+    "amount": "5",
+    "available": 100,
+    "chain": {
+     "minAmount": 10,
+     "fee": 2.5
+    }
+   },
+   "expected": "amount_min{min:10}",
+   "ref": "pretty/pages_dashboard_withdraw L180-196",
+   "observed": false
+  },
+  {
+   "id": "APP-V84",
+   "area": "withdraw",
+   "fn": "amount validation (zod superRefine order)",
+   "input": {
+    "amount": "10",
+    "available": 100,
+    "chain": {
+     "minAmount": 10,
+     "fee": 2.5
+    }
+   },
+   "expected": null,
+   "ref": "pretty/pages_dashboard_withdraw L180-196",
+   "observed": false
+  },
+  {
+   "id": "APP-V85",
+   "area": "withdraw",
+   "fn": "amount validation (zod superRefine order)",
+   "input": {
+    "amount": "10",
+    "available": 100,
+    "chain": {
+     "minAmount": 10,
+     "fee": 0
+    }
+   },
+   "expected": null,
+   "ref": "pretty/pages_dashboard_withdraw L180-196",
+   "observed": false
+  },
+  {
+   "id": "APP-V86",
+   "area": "withdraw",
+   "fn": "amount validation (zod superRefine order)",
+   "input": {
+    "amount": "3",
+    "available": 100,
+    "chain": {
+     "minAmount": 1,
+     "fee": 5
+    }
+   },
+   "expected": "amount_min{min:5}",
+   "ref": "pretty/pages_dashboard_withdraw L180-196",
+   "observed": false
+  },
+  {
+   "id": "APP-V87",
+   "area": "withdraw",
+   "fn": "amount validation (zod superRefine order)",
+   "input": {
+    "amount": "5",
+    "available": 100,
+    "chain": {
+     "minAmount": 1,
+     "fee": 5
+    }
+   },
+   "expected": "amount_min{min:5}",
+   "ref": "pretty/pages_dashboard_withdraw L180-196",
+   "observed": false
+  },
+  {
+   "id": "APP-V88",
+   "area": "withdraw",
+   "fn": "amount validation (zod superRefine order)",
+   "input": {
+    "amount": "6",
+    "available": 100,
+    "chain": {
+     "minAmount": 1,
+     "fee": 5
+    }
+   },
+   "expected": null,
+   "ref": "pretty/pages_dashboard_withdraw L180-196",
+   "observed": false
+  },
+  {
+   "id": "APP-V89",
+   "area": "withdraw",
+   "fn": "amount validation (zod superRefine order)",
+   "input": {
+    "amount": "5",
+    "available": 0,
+    "chain": {
+     "minAmount": 10,
+     "fee": 2.5
+    }
+   },
+   "expected": "amount_max",
+   "ref": "pretty/pages_dashboard_withdraw L180-196",
+   "observed": false
+  },
+  {
+   "id": "APP-V90",
+   "area": "withdraw",
+   "fn": "you receive = max(0, amount - fee)",
+   "input": {
+    "amount": 10,
+    "fee": 2.5
+   },
+   "expected": 7.5,
+   "ref": "pretty/pages_dashboard_withdraw L200",
+   "observed": false
+  },
+  {
+   "id": "APP-V91",
+   "area": "withdraw",
+   "fn": "you receive = max(0, amount - fee)",
+   "input": {
+    "amount": 2,
+    "fee": 2.5
+   },
+   "expected": 0,
+   "ref": "pretty/pages_dashboard_withdraw L200",
+   "observed": false
+  },
+  {
+   "id": "APP-V92",
+   "area": "withdraw",
+   "fn": "you receive = max(0, amount - fee)",
+   "input": {
+    "amount": 100,
+    "fee": 0
+   },
+   "expected": 100,
+   "ref": "pretty/pages_dashboard_withdraw L200",
+   "observed": false
+  },
+  {
+   "id": "APP-V93",
+   "area": "withdraw",
+   "fn": "quick chip value floor(100*x)/100",
+   "input": {
+    "available": 512.4,
+    "pct": 25
+   },
+   "expected": "128.1",
+   "ref": "pretty/pages_dashboard_withdraw L202, F=[25,50,75]+Max",
+   "observed": false
+  },
+  {
+   "id": "APP-V94",
+   "area": "withdraw",
+   "fn": "quick chip value floor(100*x)/100",
+   "input": {
+    "available": 512.4,
+    "pct": 50
+   },
+   "expected": "256.2",
+   "ref": "pretty/pages_dashboard_withdraw L202, F=[25,50,75]+Max",
+   "observed": false
+  },
+  {
+   "id": "APP-V95",
+   "area": "withdraw",
+   "fn": "quick chip value floor(100*x)/100",
+   "input": {
+    "available": 512.4,
+    "pct": 75
+   },
+   "expected": "384.3",
+   "ref": "pretty/pages_dashboard_withdraw L202, F=[25,50,75]+Max",
+   "observed": false
+  },
+  {
+   "id": "APP-V96",
+   "area": "withdraw",
+   "fn": "quick chip value floor(100*x)/100",
+   "input": {
+    "available": 33.333,
+    "pct": 100
+   },
+   "expected": "33.33",
+   "ref": "pretty/pages_dashboard_withdraw L202, F=[25,50,75]+Max",
+   "observed": false
+  },
+  {
+   "id": "APP-V97",
+   "area": "withdraw",
+   "fn": "quick chip value floor(100*x)/100",
+   "input": {
+    "available": 0,
+    "pct": 50
+   },
+   "expected": "",
+   "ref": "pretty/pages_dashboard_withdraw L202, F=[25,50,75]+Max",
+   "observed": false
+  },
+  {
+   "id": "APP-V98",
+   "area": "withdraw",
+   "fn": "address shorten >18 chars",
+   "input": {
+    "address": "TQ5abcdefghijklmnopqrstuvwx1234"
+   },
+   "expected": "TQ5abcde…wx1234",
+   "ref": "pretty/pages_dashboard_withdraw L141 (M)",
+   "observed": false
+  },
+  {
+   "id": "APP-V99",
+   "area": "withdraw",
+   "fn": "address shorten >18 chars",
+   "input": {
+    "address": "short-addr"
+   },
+   "expected": "short-addr",
+   "ref": "pretty/pages_dashboard_withdraw L141 (M)",
+   "observed": false
+  },
+  {
+   "id": "APP-V100",
+   "area": "withdraw",
+   "fn": "email OTP /^\\d{6}$/",
+   "input": {
+    "otp": "123456"
+   },
+   "expected": true,
+   "ref": "pretty/pages_dashboard_withdraw L410",
+   "observed": false
+  },
+  {
+   "id": "APP-V101",
+   "area": "withdraw",
+   "fn": "email OTP /^\\d{6}$/",
+   "input": {
+    "otp": "12345"
+   },
+   "expected": false,
+   "ref": "pretty/pages_dashboard_withdraw L410",
+   "observed": false
+  },
+  {
+   "id": "APP-V102",
+   "area": "withdraw",
+   "fn": "email OTP /^\\d{6}$/",
+   "input": {
+    "otp": "12a456"
+   },
+   "expected": false,
+   "ref": "pretty/pages_dashboard_withdraw L410",
+   "observed": false
+  },
+  {
+   "id": "APP-V103",
+   "area": "withdraw",
+   "fn": "2FA code (6 digits) or recovery (10 alnum)",
+   "input": {
+    "code": "123456",
+    "recovery": false
+   },
+   "expected": true,
+   "ref": "src/chunks/1840 module 56815 wG",
+   "observed": false
+  },
+  {
+   "id": "APP-V104",
+   "area": "withdraw",
+   "fn": "2FA code (6 digits) or recovery (10 alnum)",
+   "input": {
+    "code": "ABCDE12345",
+    "recovery": true
+   },
+   "expected": true,
+   "ref": "src/chunks/1840 module 56815 wG",
+   "observed": false
+  },
+  {
+   "id": "APP-V105",
+   "area": "withdraw",
+   "fn": "2FA code (6 digits) or recovery (10 alnum)",
+   "input": {
+    "code": "ABCDE1234",
+    "recovery": true
+   },
+   "expected": false,
+   "ref": "src/chunks/1840 module 56815 wG",
+   "observed": false
+  },
+  {
+   "id": "APP-V106",
+   "area": "withdraw",
+   "fn": "2FA code (6 digits) or recovery (10 alnum)",
+   "input": {
+    "code": "123456",
+    "recovery": true
+   },
+   "expected": false,
+   "ref": "src/chunks/1840 module 56815 wG",
+   "observed": false
+  },
+  {
+   "id": "APP-V107",
+   "area": "withdraw",
+   "fn": "recovery input sanitiser",
+   "input": {
+    "raw": "ab-cd ef12-3456-xyz"
+   },
+   "expected": "abcdef1234",
+   "ref": "src/chunks/1840 module 56815 n",
+   "observed": false
+  },
+  {
+   "id": "APP-V108",
+   "area": "withdraw",
+   "fn": "OTP countdown m:ss (expires 300 s after submit)",
+   "input": {
+    "seconds": 300
+   },
+   "expected": "5:00",
+   "ref": "pretty/pages_dashboard_withdraw L402",
+   "observed": false
+  },
+  {
+   "id": "APP-V109",
+   "area": "withdraw",
+   "fn": "OTP countdown m:ss (expires 300 s after submit)",
+   "input": {
+    "seconds": 61
+   },
+   "expected": "1:01",
+   "ref": "pretty/pages_dashboard_withdraw L402",
+   "observed": false
+  },
+  {
+   "id": "APP-V110",
+   "area": "withdraw",
+   "fn": "OTP countdown m:ss (expires 300 s after submit)",
+   "input": {
+    "seconds": 9
+   },
+   "expected": "0:09",
+   "ref": "pretty/pages_dashboard_withdraw L402",
+   "observed": false
+  },
+  {
+   "id": "APP-V111",
+   "area": "referral",
+   "fn": "per-friend milestones/reward/left (10 USDT per 1M, max 10M, min 1M)",
+   "input": {
+    "volume": 0
+   },
+   "expected": {
+    "milestones": 0,
+    "reward": 0,
+    "maxed": false,
+    "left": 1000000,
+    "partialPct": 0
+   },
+   "ref": "pretty/pages_dashboard_referral L151-160",
+   "observed": false
+  },
+  {
+   "id": "APP-V112",
+   "area": "referral",
+   "fn": "per-friend milestones/reward/left (10 USDT per 1M, max 10M, min 1M)",
+   "input": {
+    "volume": 999999
+   },
+   "expected": {
+    "milestones": 0,
+    "reward": 0,
+    "maxed": false,
+    "left": 1,
+    "partialPct": 99.9999
+   },
+   "ref": "pretty/pages_dashboard_referral L151-160",
+   "observed": false
+  },
+  {
+   "id": "APP-V113",
+   "area": "referral",
+   "fn": "per-friend milestones/reward/left (10 USDT per 1M, max 10M, min 1M)",
+   "input": {
+    "volume": 1000000
+   },
+   "expected": {
+    "milestones": 1,
+    "reward": 10,
+    "maxed": false,
+    "left": 1000000,
+    "partialPct": 0
+   },
+   "ref": "pretty/pages_dashboard_referral L151-160",
+   "observed": false
+  },
+  {
+   "id": "APP-V114",
+   "area": "referral",
+   "fn": "per-friend milestones/reward/left (10 USDT per 1M, max 10M, min 1M)",
+   "input": {
+    "volume": 2500000
+   },
+   "expected": {
+    "milestones": 2,
+    "reward": 20,
+    "maxed": false,
+    "left": 500000,
+    "partialPct": 50
+   },
+   "ref": "pretty/pages_dashboard_referral L151-160",
+   "observed": false
+  },
+  {
+   "id": "APP-V115",
+   "area": "referral",
+   "fn": "per-friend milestones/reward/left (10 USDT per 1M, max 10M, min 1M)",
+   "input": {
+    "volume": 9999999
+   },
+   "expected": {
+    "milestones": 9,
+    "reward": 90,
+    "maxed": false,
+    "left": 1,
+    "partialPct": 99.9999
+   },
+   "ref": "pretty/pages_dashboard_referral L151-160",
+   "observed": false
+  },
+  {
+   "id": "APP-V116",
+   "area": "referral",
+   "fn": "per-friend milestones/reward/left (10 USDT per 1M, max 10M, min 1M)",
+   "input": {
+    "volume": 10000000
+   },
+   "expected": {
+    "milestones": 10,
+    "reward": 100,
+    "maxed": true,
+    "left": 0,
+    "partialPct": 0
+   },
+   "ref": "pretty/pages_dashboard_referral L151-160",
+   "observed": false
+  },
+  {
+   "id": "APP-V117",
+   "area": "referral",
+   "fn": "per-friend milestones/reward/left (10 USDT per 1M, max 10M, min 1M)",
+   "input": {
+    "volume": 25000000
+   },
+   "expected": {
+    "milestones": 10,
+    "reward": 100,
+    "maxed": true,
+    "left": 0,
+    "partialPct": 0
+   },
+   "ref": "pretty/pages_dashboard_referral L151-160",
+   "observed": false
+  },
+  {
+   "id": "APP-V118",
+   "area": "checkin",
+   "fn": "check-in state (max 7, now 2026-12-01T12:00Z)",
+   "input": {
+    "status": {
+     "streak": 0,
+     "last_checkin": null
+    }
+   },
+   "expected": {
+    "doneToday": false,
+    "current": 1,
+    "done": 0
+   },
+   "ref": "pretty/pages_dashboard_tasks L178-186",
+   "observed": false
+  },
+  {
+   "id": "APP-V119",
+   "area": "checkin",
+   "fn": "check-in state (max 7, now 2026-12-01T12:00Z)",
+   "input": {
+    "status": {
+     "streak": 3,
+     "last_checkin": "2026-11-30"
+    }
+   },
+   "expected": {
+    "doneToday": false,
+    "current": 4,
+    "done": 3
+   },
+   "ref": "pretty/pages_dashboard_tasks L178-186",
+   "observed": false
+  },
+  {
+   "id": "APP-V120",
+   "area": "checkin",
+   "fn": "check-in state (max 7, now 2026-12-01T12:00Z)",
+   "input": {
+    "status": {
+     "streak": 7,
+     "last_checkin": "2026-11-30"
+    }
+   },
+   "expected": {
+    "doneToday": false,
+    "current": 1,
+    "done": 0
+   },
+   "ref": "pretty/pages_dashboard_tasks L178-186",
+   "observed": false
+  },
+  {
+   "id": "APP-V121",
+   "area": "checkin",
+   "fn": "check-in state (max 7, now 2026-12-01T12:00Z)",
+   "input": {
+    "status": {
+     "streak": 4,
+     "last_checkin": "2026-12-01"
+    }
+   },
+   "expected": {
+    "doneToday": true,
+    "current": 4,
+    "done": 4
+   },
+   "ref": "pretty/pages_dashboard_tasks L178-186",
+   "observed": false
+  },
+  {
+   "id": "APP-V122",
+   "area": "checkin",
+   "fn": "check-in state (max 7, now 2026-12-01T12:00Z)",
+   "input": {
+    "status": {
+     "streak": 5,
+     "last_checkin": "2026-11-28"
+    }
+   },
+   "expected": {
+    "doneToday": false,
+    "current": 1,
+    "done": 0
+   },
+   "ref": "pretty/pages_dashboard_tasks L178-186",
+   "observed": false
+  },
+  {
+   "id": "APP-V123",
+   "area": "checkin",
+   "fn": "points for day d (config map)",
+   "input": {
+    "day": 1,
+    "config": {
+     "1": 1000,
+     "2": 2000,
+     "3": 3000,
+     "4": 4000,
+     "5": 5000,
+     "6": 6000,
+     "7": 10000
+    }
+   },
+   "expected": 1000,
+   "ref": "pretty/pages_dashboard_tasks L176",
+   "observed": false
+  },
+  {
+   "id": "APP-V124",
+   "area": "checkin",
+   "fn": "points for day d (config map)",
+   "input": {
+    "day": 6,
+    "config": {
+     "1": 1000,
+     "2": 2000,
+     "3": 3000,
+     "4": 4000,
+     "5": 5000,
+     "6": 6000,
+     "7": 10000
+    }
+   },
+   "expected": 6000,
+   "ref": "pretty/pages_dashboard_tasks L176",
+   "observed": false
+  },
+  {
+   "id": "APP-V125",
+   "area": "checkin",
+   "fn": "points for day d (config map)",
+   "input": {
+    "day": 7,
+    "config": {
+     "1": 1000,
+     "2": 2000,
+     "3": 3000,
+     "4": 4000,
+     "5": 5000,
+     "6": 6000,
+     "7": 10000
+    }
+   },
+   "expected": 10000,
+   "ref": "pretty/pages_dashboard_tasks L176",
+   "observed": false
+  },
+  {
+   "id": "APP-V126",
+   "area": "checkin",
+   "fn": "points for day (array config)",
+   "input": {
+    "day": 2,
+    "config": [
+     100,
+     200
+    ]
+   },
+   "expected": 200,
+   "ref": "pretty/pages_dashboard_tasks L176",
+   "observed": false
+  },
+  {
+   "id": "APP-V127",
+   "area": "checkin",
+   "fn": "countdown to next 00:00 UTC",
+   "input": {
+    "now": "2026-12-01T12:00:00Z"
+   },
+   "expected": "12:00:00",
+   "ref": "pretty/pages_dashboard_tasks L169",
+   "observed": false
+  },
+  {
+   "id": "APP-V128",
+   "area": "tasks",
+   "fn": "task kind from event.type",
+   "input": {
+    "type": "okx_1m_volume"
+   },
+   "expected": {
+    "kind": "volume",
+    "exchange": "okx",
+    "level": 1
+   },
+   "ref": "pretty/pages_dashboard_tasks L257, L527",
+   "observed": false
+  },
+  {
+   "id": "APP-V129",
+   "area": "tasks",
+   "fn": "task kind from event.type",
+   "input": {
+    "type": "bybit_2.5m_volume"
+   },
+   "expected": {
+    "kind": "volume",
+    "exchange": "bybit",
+    "level": 2.5
+   },
+   "ref": "pretty/pages_dashboard_tasks L257, L527",
+   "observed": false
+  },
+  {
+   "id": "APP-V130",
+   "area": "tasks",
+   "fn": "task kind from event.type",
+   "input": {
+    "type": "social"
+   },
+   "expected": {
+    "kind": "social"
+   },
+   "ref": "pretty/pages_dashboard_tasks L257, L527",
+   "observed": false
+  },
+  {
+   "id": "APP-V131",
+   "area": "tasks",
+   "fn": "task kind from event.type",
+   "input": {
+    "type": "join_telegram_group"
+   },
+   "expected": {
+    "kind": "special"
+   },
+   "ref": "pretty/pages_dashboard_tasks L257, L527",
+   "observed": false
+  },
+  {
+   "id": "APP-V132",
+   "area": "tasks",
+   "fn": "unclaimable reason -> i18n key",
+   "input": {
+    "reason": "Telegram not linked"
+   },
+   "expected": "v2.r_tg_link",
+   "ref": "pretty/pages_dashboard_tasks L257-270",
+   "observed": false
+  },
+  {
+   "id": "APP-V133",
+   "area": "tasks",
+   "fn": "unclaimable reason -> i18n key",
+   "input": {
+    "reason": "Please join our Telegram group"
+   },
+   "expected": "v2.r_tg_join",
+   "ref": "pretty/pages_dashboard_tasks L257-270",
+   "observed": false
+  },
+  {
+   "id": "APP-V134",
+   "area": "tasks",
+   "fn": "unclaimable reason -> i18n key",
+   "input": {
+    "reason": "No approved exchange found"
+   },
+   "expected": "v2.r_first",
+   "ref": "pretty/pages_dashboard_tasks L257-270",
+   "observed": false
+  },
+  {
+   "id": "APP-V135",
+   "area": "tasks",
+   "fn": "unclaimable reason -> i18n key",
+   "input": {
+    "reason": "Need 2 approved exchanges with volume, have 1"
+   },
+   "expected": "v2.r_need_ex{need:2,have:1}",
+   "ref": "pretty/pages_dashboard_tasks L257-270",
+   "observed": false
+  },
+  {
+   "id": "APP-V136",
+   "area": "tasks",
+   "fn": "unclaimable reason -> i18n key",
+   "input": {
+    "reason": ""
+   },
+   "expected": null,
+   "ref": "pretty/pages_dashboard_tasks L257-270",
+   "observed": false
+  },
+  {
+   "id": "APP-V137",
+   "area": "rewards",
+   "fn": "reward item state v(item, points)",
+   "input": {
+    "item": {
+     "remaining_stock": 0,
+     "point": 1,
+     "limit_per_user": 0
+    },
+    "points": 100
+   },
+   "expected": "out",
+   "ref": "pretty/pages_dashboard_rewards L307",
+   "observed": false
+  },
+  {
+   "id": "APP-V138",
+   "area": "rewards",
+   "fn": "reward item state v(item, points)",
+   "input": {
+    "item": {
+     "remaining_stock": 5,
+     "point": 1,
+     "limit_per_user": 1,
+     "user_remaining_limit": 0
+    },
+    "points": 100
+   },
+   "expected": "limit",
+   "ref": "pretty/pages_dashboard_rewards L307",
+   "observed": false
+  },
+  {
+   "id": "APP-V139",
+   "area": "rewards",
+   "fn": "reward item state v(item, points)",
+   "input": {
+    "item": {
+     "remaining_stock": 5,
+     "point": 500000,
+     "limit_per_user": 0
+    },
+    "points": 100
+   },
+   "expected": "short",
+   "ref": "pretty/pages_dashboard_rewards L307",
+   "observed": false
+  },
+  {
+   "id": "APP-V140",
+   "area": "rewards",
+   "fn": "reward item state v(item, points)",
+   "input": {
+    "item": {
+     "remaining_stock": 5,
+     "point": 500000,
+     "limit_per_user": 0
+    },
+    "points": 600000
+   },
+   "expected": "ok",
+   "ref": "pretty/pages_dashboard_rewards L307",
+   "observed": false
+  },
+  {
+   "id": "APP-V141",
+   "area": "rewards",
+   "fn": "progress bar % = min(100,max(2,p/c*100))",
+   "input": {
+    "points": 0,
+    "cost": 500000
+   },
+   "expected": 2,
+   "ref": "pretty/pages_dashboard_rewards L318",
+   "observed": false
+  },
+  {
+   "id": "APP-V142",
+   "area": "rewards",
+   "fn": "progress bar % = min(100,max(2,p/c*100))",
+   "input": {
+    "points": 250000,
+    "cost": 500000
+   },
+   "expected": 50,
+   "ref": "pretty/pages_dashboard_rewards L318",
+   "observed": false
+  },
+  {
+   "id": "APP-V143",
+   "area": "rewards",
+   "fn": "progress bar % = min(100,max(2,p/c*100))",
+   "input": {
+    "points": 900000,
+    "cost": 500000
+   },
+   "expected": 100,
+   "ref": "pretty/pages_dashboard_rewards L318",
+   "observed": false
+  },
+  {
+   "id": "APP-V144",
+   "area": "rewards",
+   "fn": "reward display name",
+   "input": {
+    "item": {
+     "type": "cash",
+     "cash_amount": 5,
+     "name": "X",
+     "en_name": "Y"
+    },
+    "lang": "en"
+   },
+   "expected": "Voucher 5 USDT",
+   "ref": "pretty/pages_dashboard_tasks L29",
+   "observed": false
+  },
+  {
+   "id": "APP-V145",
+   "area": "rewards",
+   "fn": "reward display name (gift, vi/en)",
+   "input": {
+    "item": {
+     "type": "swag",
+     "name": "Áo Thun Backcom",
+     "en_name": "Backcom Tshirt"
+    }
+   },
+   "expected": [
+    "Áo Thun Backcom",
+    "Backcom Tshirt"
+   ],
+   "ref": "pretty/pages_dashboard_tasks L29",
+   "observed": false
+  },
+  {
+   "id": "APP-V146",
+   "area": "rewards",
+   "fn": "redeem recipientInfo rule",
+   "input": {
+    "isCash": true,
+    "recipientInfo": ""
+   },
+   "expected": true,
+   "ref": "pretty/pages_dashboard_rewards L369-375",
+   "observed": false
+  },
+  {
+   "id": "APP-V147",
+   "area": "rewards",
+   "fn": "redeem recipientInfo rule",
+   "input": {
+    "isCash": false,
+    "recipientInfo": "short"
+   },
+   "expected": false,
+   "ref": "pretty/pages_dashboard_rewards L369-375",
+   "observed": false
+  },
+  {
+   "id": "APP-V148",
+   "area": "rewards",
+   "fn": "redeem recipientInfo rule",
+   "input": {
+    "isCash": false,
+    "recipientInfo": "12 Some Street, HCMC"
+   },
+   "expected": true,
+   "ref": "pretty/pages_dashboard_rewards L369-375",
+   "observed": false
+  },
+  {
+   "id": "APP-V149",
+   "area": "transactions",
+   "fn": "transaction normaliser Um(raw)",
+   "input": {
+    "raw": {
+     "id": 1,
+     "type": "Cashback",
+     "amount": "-12.3",
+     "status": "completed",
+     "note": "Rebate 2026-11-01 ~ 2026-11-07"
+    }
+   },
+   "expected": {
+    "code": "1",
+    "kind": "cashback",
+    "amount": 12.3,
+    "outgoing": false,
+    "status": "completed",
+    "period": {
+     "from": "2026-11-01",
+     "to": "2026-11-07"
+    },
+    "network": null,
+    "address": null,
+    "reason": null
+   },
+   "ref": "pretty/3330.js L22-34",
+   "observed": false
+  },
+  {
+   "id": "APP-V150",
+   "area": "transactions",
+   "fn": "transaction normaliser Um(raw)",
+   "input": {
+    "raw": {
+     "id": 2,
+     "transaction_id": "W-2",
+     "type": "withdraw",
+     "amount": "100",
+     "status": "processing",
+     "detail": "{\"network\":\"tron\",\"address\":\"TADDR\"}"
+    }
+   },
+   "expected": {
+    "code": "W-2",
+    "kind": "withdraw",
+    "amount": 100,
+    "outgoing": true,
+    "status": "pending",
+    "period": null,
+    "network": "tron",
+    "address": "TADDR",
+    "reason": null
+   },
+   "ref": "pretty/3330.js L22-34",
+   "observed": false
+  },
+  {
+   "id": "APP-V151",
+   "area": "transactions",
+   "fn": "transaction normaliser Um(raw)",
+   "input": {
+    "raw": {
+     "id": 3,
+     "type": "referral",
+     "amount": "10",
+     "status": "approved"
+    }
+   },
+   "expected": {
+    "code": "3",
+    "kind": "referral_reward",
+    "amount": 10,
+    "outgoing": false,
+    "status": "approved",
+    "period": null,
+    "network": null,
+    "address": null,
+    "reason": null
+   },
+   "ref": "pretty/3330.js L22-34",
+   "observed": false
+  },
+  {
+   "id": "APP-V152",
+   "area": "transactions",
+   "fn": "transaction normaliser Um(raw)",
+   "input": {
+    "raw": {
+     "id": 4,
+     "type": "mystery",
+     "amount": "x",
+     "status": "rejected",
+     "detail": "{\"reason\":\"Duplicate\"}"
+    }
+   },
+   "expected": {
+    "code": "4",
+    "kind": "other",
+    "amount": 0,
+    "outgoing": false,
+    "status": "rejected",
+    "period": null,
+    "network": null,
+    "address": null,
+    "reason": "Duplicate"
+   },
+   "ref": "pretty/3330.js L22-34",
+   "observed": false
+  },
+  {
+   "id": "APP-V153",
+   "area": "transactions",
+   "fn": "kind group JC(kind)",
+   "input": {
+    "kind": "cashback"
+   },
+   "expected": "cashback",
+   "ref": "pretty/3330.js L35",
+   "observed": false
+  },
+  {
+   "id": "APP-V154",
+   "area": "transactions",
+   "fn": "kind group JC(kind)",
+   "input": {
+    "kind": "withdraw"
+   },
+   "expected": "withdraw",
+   "ref": "pretty/3330.js L35",
+   "observed": false
+  },
+  {
+   "id": "APP-V155",
+   "area": "transactions",
+   "fn": "kind group JC(kind)",
+   "input": {
+    "kind": "referral_reward"
+   },
+   "expected": "reward",
+   "ref": "pretty/3330.js L35",
+   "observed": false
+  },
+  {
+   "id": "APP-V156",
+   "area": "transactions",
+   "fn": "kind group JC(kind)",
+   "input": {
+    "kind": "bonus"
+   },
+   "expected": "reward",
+   "ref": "pretty/3330.js L35",
+   "observed": false
+  },
+  {
+   "id": "APP-V157",
+   "area": "transactions",
+   "fn": "kind group JC(kind)",
+   "input": {
+    "kind": "other"
+   },
+   "expected": "reward",
+   "ref": "pretty/3330.js L35",
+   "observed": false
+  },
+  {
+   "id": "APP-V158",
+   "area": "transactions",
+   "fn": "network label w(network)",
+   "input": {
+    "network": "tron"
+   },
+   "expected": "TRC20",
+   "ref": "pretty/3330.js L36-42",
+   "observed": false
+  },
+  {
+   "id": "APP-V159",
+   "area": "transactions",
+   "fn": "network label w(network)",
+   "input": {
+    "network": "BSC"
+   },
+   "expected": "BEP20",
+   "ref": "pretty/3330.js L36-42",
+   "observed": false
+  },
+  {
+   "id": "APP-V160",
+   "area": "transactions",
+   "fn": "network label w(network)",
+   "input": {
+    "network": "eth"
+   },
+   "expected": "ERC20",
+   "ref": "pretty/3330.js L36-42",
+   "observed": false
+  },
+  {
+   "id": "APP-V161",
+   "area": "transactions",
+   "fn": "network label w(network)",
+   "input": {
+    "network": "internal_transfer_okx"
+   },
+   "expected": "OKX UID",
+   "ref": "pretty/3330.js L36-42",
+   "observed": false
+  },
+  {
+   "id": "APP-V162",
+   "area": "transactions",
+   "fn": "network label w(network)",
+   "input": {
+    "network": "gateio_internal_transfer"
+   },
+   "expected": "GATEIO UID",
+   "ref": "pretty/3330.js L36-42",
+   "observed": false
+  },
+  {
+   "id": "APP-V163",
+   "area": "transactions",
+   "fn": "network label w(network)",
+   "input": {
+    "network": "polygon"
+   },
+   "expected": "polygon",
+   "ref": "pretty/3330.js L36-42",
+   "observed": false
+  },
+  {
+   "id": "APP-V164",
+   "area": "transactions",
+   "fn": "network label w(network)",
+   "input": {
+    "network": null
+   },
+   "expected": null,
+   "ref": "pretty/3330.js L36-42",
+   "observed": false
+  },
+  {
+   "id": "APP-V165",
+   "area": "transactions",
+   "fn": "period label v2.period{from,to}",
+   "input": {
+    "from": "2026-11-01",
+    "to": "2026-11-07",
+    "lang": "en"
+   },
+   "expected": {
+    "from": "11/01",
+    "to": "11/07/2026"
+   },
+   "ref": "pretty/3330.js L75-79",
+   "observed": false
+  },
+  {
+   "id": "APP-V166",
+   "area": "transactions",
+   "fn": "period label v2.period{from,to}",
+   "input": {
+    "from": "2026-11-01",
+    "to": "2026-11-07",
+    "lang": "vi"
+   },
+   "expected": {
+    "from": "01/11",
+    "to": "07/11/2026"
+   },
+   "ref": "pretty/3330.js L75-79",
+   "observed": false
+  },
+  {
+   "id": "APP-V167",
+   "area": "transactions",
+   "fn": "period label v2.period{from,to}",
+   "input": {
+    "from": "2025-12-29",
+    "to": "2026-01-04",
+    "lang": "en"
+   },
+   "expected": {
+    "from": "12/29/2025",
+    "to": "01/04/2026"
+   },
+   "ref": "pretty/3330.js L75-79",
+   "observed": false
+  },
+  {
+   "id": "APP-V168",
+   "area": "transactions",
+   "fn": "CSV header",
+   "input": {},
+   "expected": "date,transaction_id,type,status,amount_usd,source,uid,period_from,period_to,network,address,txid",
+   "ref": "src/chunks/3330 function L",
+   "observed": false
+  },
+  {
+   "id": "APP-V169",
+   "area": "transactions",
+   "fn": "CSV row (signed amount, quoted cells, \"\" escaping)",
+   "input": {
+    "tx": {
+     "createdAt": "2026-11-29T12:00:00.000Z",
+     "code": "W-2",
+     "kind": "withdraw",
+     "status": "pending",
+     "amount": 100,
+     "outgoing": true,
+     "source": null,
+     "uid": null,
+     "period": null,
+     "network": "tron",
+     "address": "T\"X",
+     "txid": null
+    }
+   },
+   "expected": "\"2026-11-29T12:00:00.000Z\",\"W-2\",\"withdraw\",\"pending\",\"-100.00\",\"\",\"\",\"\",\"\",\"tron\",\"T\"\"X\",\"\"",
+   "ref": "src/chunks/3330 function L",
+   "observed": false
+  },
+  {
+   "id": "APP-V170",
+   "area": "transactions",
+   "fn": "day group net (rejected excluded, withdraw negative)",
+   "input": {
+    "items": [
+     {
+      "amount": 42.1,
+      "outgoing": false,
+      "status": "completed"
+     },
+     {
+      "amount": 100,
+      "outgoing": true,
+      "status": "pending"
+     },
+     {
+      "amount": 18.75,
+      "outgoing": false,
+      "status": "rejected"
+     }
+    ]
+   },
+   "expected": -57.9,
+   "ref": "pretty/pages_dashboard_transactions L92-96",
+   "observed": false
+  },
+  {
+   "id": "APP-V171",
+   "area": "transactions",
+   "fn": "range filter start (local time, now 2026-12-01T12:00Z)",
+   "input": {
+    "range": "all"
+   },
+   "expected": "1970-01-01T00:00:00.000Z",
+   "ref": "pretty/pages_dashboard_transactions L88",
+   "observed": false
+  },
+  {
+   "id": "APP-V172",
+   "area": "transactions",
+   "fn": "range filter start (local time, now 2026-12-01T12:00Z)",
+   "input": {
+    "range": "last7"
+   },
+   "expected": "2026-11-24T12:00:00.000Z",
+   "ref": "pretty/pages_dashboard_transactions L88",
+   "observed": false
+  },
+  {
+   "id": "APP-V173",
+   "area": "transactions",
+   "fn": "range filter start (local time, now 2026-12-01T12:00Z)",
+   "input": {
+    "range": "last30"
+   },
+   "expected": "2026-11-01T12:00:00.000Z",
+   "ref": "pretty/pages_dashboard_transactions L88",
+   "observed": false
+  },
+  {
+   "id": "APP-V174",
+   "area": "transactions",
+   "fn": "range filter start (local time, now 2026-12-01T12:00Z)",
+   "input": {
+    "range": "last90"
+   },
+   "expected": "2026-09-02T12:00:00.000Z",
+   "ref": "pretty/pages_dashboard_transactions L88",
+   "observed": false
+  },
+  {
+   "id": "APP-V175",
+   "area": "transactions",
+   "fn": "range filter start (local time, now 2026-12-01T12:00Z)",
+   "input": {
+    "range": "year"
+   },
+   "expected": "2025-12-01T12:00:00.000Z",
+   "ref": "pretty/pages_dashboard_transactions L88",
+   "observed": false
+  },
+  {
+   "id": "APP-V176",
+   "area": "rebates",
+   "fn": "crypto row money (auto-paid pending rebate added to exchange side)",
+   "input": {
+    "row": {
+     "total_exchange_cashback_amount": "300.00",
+     "total_backcom_cashback_amount": "120.00",
+     "exchange": {
+      "auto_rate": 40,
+      "manual_rate": 10
+     },
+     "pending": {
+      "auto_paid": true,
+      "rebate": 5
+     }
+    }
+   },
+   "expected": {
+    "exchangeCashback": 305,
+    "backcomCashback": 120,
+    "earned": 425,
+    "rate": 50
+   },
+   "ref": "pretty/pages_dashboard_exchanges L213-216",
+   "observed": false
+  },
+  {
+   "id": "APP-V177",
+   "area": "rebates",
+   "fn": "crypto pending sort key F()",
+   "input": {
+    "pending": null
+   },
+   "expected": -1,
+   "ref": "pretty/pages_dashboard_exchanges L228",
+   "observed": false
+  },
+  {
+   "id": "APP-V178",
+   "area": "rebates",
+   "fn": "crypto pending sort key F()",
+   "input": {
+    "pending": {
+     "autoPaid": true,
+     "rebate": 3
+    }
+   },
+   "expected": -1,
+   "ref": "pretty/pages_dashboard_exchanges L228",
+   "observed": false
+  },
+  {
+   "id": "APP-V179",
+   "area": "rebates",
+   "fn": "crypto pending sort key F()",
+   "input": {
+    "pending": {
+     "autoPaid": false,
+     "rebate": 4.2,
+     "volume": 1
+    }
+   },
+   "expected": 4.2,
+   "ref": "pretty/pages_dashboard_exchanges L228",
+   "observed": false
+  },
+  {
+   "id": "APP-V180",
+   "area": "rebates",
+   "fn": "crypto pending sort key F()",
+   "input": {
+    "pending": {
+     "autoPaid": false,
+     "rebate": null,
+     "volume": 2500000
+    }
+   },
+   "expected": 2.5,
+   "ref": "pretty/pages_dashboard_exchanges L228",
+   "observed": false
+  },
+  {
+   "id": "APP-V181",
+   "area": "rebates",
+   "fn": "forex displayed earned",
+   "input": {
+    "row": {
+     "rebate_earned": 92.4
+    }
+   },
+   "expected": 92.4,
+   "ref": "pretty/pages_dashboard_forex-exchanges L256",
+   "observed": false
+  },
+  {
+   "id": "APP-V182",
+   "area": "rebates",
+   "fn": "forex displayed earned",
+   "input": {
+    "row": {
+     "rebate_earned": 92.4,
+     "pending": {
+      "included": true,
+      "amount": 12.4
+     }
+    }
+   },
+   "expected": 80,
+   "ref": "pretty/pages_dashboard_forex-exchanges L256",
+   "observed": false
+  },
+  {
+   "id": "APP-V183",
+   "area": "rebates",
+   "fn": "forex displayed earned",
+   "input": {
+    "row": {
+     "rebate_earned": 5,
+     "pending": {
+      "included": true,
+      "amount": 9
+     }
+    }
+   },
+   "expected": 0,
+   "ref": "pretty/pages_dashboard_forex-exchanges L256",
+   "observed": false
+  },
+  {
+   "id": "APP-V184",
+   "area": "rebates",
+   "fn": "forex account reference (dashboard My Accounts)",
+   "input": {
+    "connection_data": {
+     "mt5_account": "123"
+    }
+   },
+   "expected": "123",
+   "ref": "pretty/pages_dashboard L733",
+   "observed": false
+  },
+  {
+   "id": "APP-V185",
+   "area": "rebates",
+   "fn": "forex account reference (dashboard My Accounts)",
+   "input": {
+    "connection_data": {
+     "client_uid": "9",
+     "mt5_account": "123"
+    }
+   },
+   "expected": "9",
+   "ref": "pretty/pages_dashboard L733",
+   "observed": false
+  },
+  {
+   "id": "APP-V186",
+   "area": "rebates",
+   "fn": "forex account reference (dashboard My Accounts)",
+   "input": {
+    "connection_data": {
+     "email": "x@y.z"
+    }
+   },
+   "expected": "x@y.z",
+   "ref": "pretty/pages_dashboard L733",
+   "observed": false
+  },
+  {
+   "id": "APP-V187",
+   "area": "rebates",
+   "fn": "forex account reference (dashboard My Accounts)",
+   "input": {
+    "connection_data": {}
+   },
+   "expected": "",
+   "ref": "pretty/pages_dashboard L733",
+   "observed": false
+  },
+  {
+   "id": "APP-V188",
+   "area": "auth",
+   "fn": "email rule login FH + register ASCII",
+   "input": {
+    "email": "a@b.co"
+   },
+   "expected": {
+    "FH": true,
+    "ascii": true
+   },
+   "ref": "src/chunks module 31386 FH; pretty/pages_register L251",
+   "observed": false
+  },
+  {
+   "id": "APP-V189",
+   "area": "auth",
+   "fn": "email rule login FH + register ASCII",
+   "input": {
+    "email": "a@b"
+   },
+   "expected": {
+    "FH": false,
+    "ascii": true
+   },
+   "ref": "src/chunks module 31386 FH; pretty/pages_register L251",
+   "observed": false
+  },
+  {
+   "id": "APP-V190",
+   "area": "auth",
+   "fn": "email rule login FH + register ASCII",
+   "input": {
+    "email": "tễst@example.com"
+   },
+   "expected": {
+    "FH": false,
+    "ascii": false
+   },
+   "ref": "src/chunks module 31386 FH; pretty/pages_register L251",
+   "observed": false
+  },
+  {
+   "id": "APP-V191",
+   "area": "auth",
+   "fn": "email rule login FH + register ASCII",
+   "input": {
+    "email": "first.last+tag@mail.example.org"
+   },
+   "expected": {
+    "FH": true,
+    "ascii": true
+   },
+   "ref": "src/chunks module 31386 FH; pretty/pages_register L251",
+   "observed": false
+  },
+  {
+   "id": "APP-V192",
+   "area": "auth",
+   "fn": "email domain suggestions",
+   "input": {
+    "typed": "ab"
+   },
+   "expected": [
+    "ab@gmail.com",
+    "ab@yahoo.com",
+    "ab@hotmail.com",
+    "ab@outlook.com",
+    "ab@protonmail.com",
+    "ab@icloud.com",
+    "ab@zoho.com",
+    "ab@yandex.com",
+    "ab@aol.com",
+    "ab@mail.com"
+   ],
+   "ref": "src/chunks module 31386 b0",
+   "observed": false
+  },
+  {
+   "id": "APP-V193",
+   "area": "auth",
+   "fn": "email domain suggestions",
+   "input": {
+    "typed": "ab@"
+   },
+   "expected": [
+    "ab@gmail.com",
+    "ab@yahoo.com",
+    "ab@hotmail.com",
+    "ab@outlook.com",
+    "ab@protonmail.com",
+    "ab@icloud.com",
+    "ab@zoho.com",
+    "ab@yandex.com",
+    "ab@aol.com",
+    "ab@mail.com"
+   ],
+   "ref": "src/chunks module 31386 b0",
+   "observed": false
+  },
+  {
+   "id": "APP-V194",
+   "area": "auth",
+   "fn": "email domain suggestions",
+   "input": {
+    "typed": "ab@ho"
+   },
+   "expected": [
+    "ab@hotmail.com"
+   ],
+   "ref": "src/chunks module 31386 b0",
+   "observed": false
+  },
+  {
+   "id": "APP-V195",
+   "area": "auth",
+   "fn": "email domain suggestions",
+   "input": {
+    "typed": "ab@gmail.com"
+   },
+   "expected": [],
+   "ref": "src/chunks module 31386 b0",
+   "observed": false
+  },
+  {
+   "id": "APP-V196",
+   "area": "auth",
+   "fn": "register password checklist",
+   "input": {
+    "password": "abc"
+   },
+   "expected": {
+    "min": false,
+    "upper": false,
+    "lower": true,
+    "number": false
+   },
+   "ref": "pretty/pages_register L251-260",
+   "observed": false
+  },
+  {
+   "id": "APP-V197",
+   "area": "auth",
+   "fn": "register password checklist",
+   "input": {
+    "password": "abcdefgh"
+   },
+   "expected": {
+    "min": true,
+    "upper": false,
+    "lower": true,
+    "number": false
+   },
+   "ref": "pretty/pages_register L251-260",
+   "observed": false
+  },
+  {
+   "id": "APP-V198",
+   "area": "auth",
+   "fn": "register password checklist",
+   "input": {
+    "password": "Abcdefg1"
+   },
+   "expected": {
+    "min": true,
+    "upper": true,
+    "lower": true,
+    "number": true
+   },
+   "ref": "pretty/pages_register L251-260",
+   "observed": false
+  },
+  {
+   "id": "APP-V199",
+   "area": "auth",
+   "fn": "register password checklist",
+   "input": {
+    "password": "ABCDEFG1"
+   },
+   "expected": {
+    "min": true,
+    "upper": true,
+    "lower": false,
+    "number": true
+   },
+   "ref": "pretty/pages_register L251-260",
+   "observed": false
+  },
+  {
+   "id": "APP-V200",
+   "area": "auth",
+   "fn": "name rule GC (first/last name)",
+   "input": {
+    "name": "Hoa"
+   },
+   "expected": null,
+   "ref": "src/chunks/pages/register module GC",
+   "observed": false
+  },
+  {
+   "id": "APP-V201",
+   "area": "auth",
+   "fn": "name rule GC (first/last name)",
+   "input": {
+    "name": "  Jane   Doe "
+   },
+   "expected": null,
+   "ref": "src/chunks/pages/register module GC",
+   "observed": false
+  },
+  {
+   "id": "APP-V202",
+   "area": "auth",
+   "fn": "name rule GC (first/last name)",
+   "input": {
+    "name": "jane@x.com"
+   },
+   "expected": "email",
+   "ref": "src/chunks/pages/register module GC",
+   "observed": false
+  },
+  {
+   "id": "APP-V203",
+   "area": "auth",
+   "fn": "name rule GC (first/last name)",
+   "input": {
+    "name": "www.site.com"
+   },
+   "expected": "link",
+   "ref": "src/chunks/pages/register module GC",
+   "observed": false
+  },
+  {
+   "id": "APP-V204",
+   "area": "auth",
+   "fn": "name rule GC (first/last name)",
+   "input": {
+    "name": "Ann<b>"
+   },
+   "expected": "symbols",
+   "ref": "src/chunks/pages/register module GC",
+   "observed": false
+  },
+  {
+   "id": "APP-V205",
+   "area": "auth",
+   "fn": "name rule GC (first/last name)",
+   "input": {
+    "name": "Ann 12345"
+   },
+   "expected": "digits",
+   "ref": "src/chunks/pages/register module GC",
+   "observed": false
+  },
+  {
+   "id": "APP-V206",
+   "area": "auth",
+   "fn": "name rule GC (first/last name)",
+   "input": {
+    "name": "12"
+   },
+   "expected": "no_letter",
+   "ref": "src/chunks/pages/register module GC",
+   "observed": false
+  },
+  {
+   "id": "APP-V207",
+   "area": "auth",
+   "fn": "name rule GC (first/last name)",
+   "input": {
+    "name": "Backcom Support"
+   },
+   "expected": "reserved",
+   "ref": "src/chunks/pages/register module GC",
+   "observed": false
+  },
+  {
+   "id": "APP-V208",
+   "area": "auth",
+   "fn": "name rule GC (first/last name)",
+   "input": {
+    "name": "Hỗ trợ khách hàng"
+   },
+   "expected": "reserved",
+   "ref": "src/chunks/pages/register module GC",
+   "observed": false
+  },
+  {
+   "id": "APP-V209",
+   "area": "auth",
+   "fn": "name rule GC (first/last name)",
+   "input": {
+    "name": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+   },
+   "expected": "too_long",
+   "ref": "src/chunks/pages/register module GC",
+   "observed": false
+  },
+  {
+   "id": "APP-V210",
+   "area": "auth",
+   "fn": "name rule GC (first/last name)",
+   "input": {
+    "name": "Nguyễn Văn A"
+   },
+   "expected": null,
+   "ref": "src/chunks/pages/register module GC",
+   "observed": false
+  },
+  {
+   "id": "APP-V211",
+   "area": "auth",
+   "fn": "complete-profile birth rule",
+   "input": {
+    "birth": "1990-05-20"
+   },
+   "expected": true,
+   "ref": "pretty/pages_auth_complete-profile L349",
+   "observed": false,
+   "note": "expected true"
+  },
+  {
+   "id": "APP-V212",
+   "area": "auth",
+   "fn": "complete-profile birth rule",
+   "input": {
+    "birth": "2030-01-01"
+   },
+   "expected": false,
+   "ref": "pretty/pages_auth_complete-profile L349",
+   "observed": false,
+   "note": "expected false"
+  },
+  {
+   "id": "APP-V213",
+   "area": "auth",
+   "fn": "complete-profile birth rule",
+   "input": {
+    "birth": "20-05-1990"
+   },
+   "expected": false,
+   "ref": "pretty/pages_auth_complete-profile L349",
+   "observed": false,
+   "note": "expected false"
+  },
+  {
+   "id": "APP-V214",
+   "area": "connect",
+   "fn": "IB uid/account rule /^\\d{4,12}$/",
+   "input": {
+    "value": "1234"
+   },
+   "expected": true,
+   "ref": "pretty/pages_dashboard_exchanges_connect L1022-1027",
+   "observed": false
+  },
+  {
+   "id": "APP-V215",
+   "area": "connect",
+   "fn": "IB uid/account rule /^\\d{4,12}$/",
+   "input": {
+    "value": "123"
+   },
+   "expected": false,
+   "ref": "pretty/pages_dashboard_exchanges_connect L1022-1027",
+   "observed": false
+  },
+  {
+   "id": "APP-V216",
+   "area": "connect",
+   "fn": "IB uid/account rule /^\\d{4,12}$/",
+   "input": {
+    "value": "123456789012"
+   },
+   "expected": true,
+   "ref": "pretty/pages_dashboard_exchanges_connect L1022-1027",
+   "observed": false
+  },
+  {
+   "id": "APP-V217",
+   "area": "connect",
+   "fn": "IB uid/account rule /^\\d{4,12}$/",
+   "input": {
+    "value": "1234567890123"
+   },
+   "expected": false,
+   "ref": "pretty/pages_dashboard_exchanges_connect L1022-1027",
+   "observed": false
+  },
+  {
+   "id": "APP-V218",
+   "area": "connect",
+   "fn": "IB uid/account rule /^\\d{4,12}$/",
+   "input": {
+    "value": "12ab"
+   },
+   "expected": false,
+   "ref": "pretty/pages_dashboard_exchanges_connect L1022-1027",
+   "observed": false
+  },
+  {
+   "id": "APP-V219",
+   "area": "connect",
+   "fn": "Binance UID rule /^\\d+$/",
+   "input": {
+    "value": "123456789"
+   },
+   "expected": true,
+   "ref": "pretty/pages_dashboard_exchanges_connect L432",
+   "observed": false
+  },
+  {
+   "id": "APP-V220",
+   "area": "connect",
+   "fn": "Binance UID rule /^\\d+$/",
+   "input": {
+    "value": "abc"
+   },
+   "expected": false,
+   "ref": "pretty/pages_dashboard_exchanges_connect L432",
+   "observed": false
+  },
+  {
+   "id": "APP-V221",
+   "area": "connect",
+   "fn": "Binance UID rule /^\\d+$/",
+   "input": {
+    "value": "12 34"
+   },
+   "expected": false,
+   "ref": "pretty/pages_dashboard_exchanges_connect L432",
+   "observed": false
+  },
+  {
+   "id": "APP-V222",
+   "area": "connect",
+   "fn": "forex email rule",
+   "input": {
+    "email": "a@b.co"
+   },
+   "expected": true,
+   "ref": "pretty/pages_dashboard_exchanges_connect L491",
+   "observed": false
+  },
+  {
+   "id": "APP-V223",
+   "area": "connect",
+   "fn": "forex email rule",
+   "input": {
+    "email": "a b@c.de"
+   },
+   "expected": false,
+   "ref": "pretty/pages_dashboard_exchanges_connect L491",
+   "observed": false
+  },
+  {
+   "id": "APP-V224",
+   "area": "connect",
+   "fn": "forex email rule",
+   "input": {
+    "email": "x@y.c"
+   },
+   "expected": false,
+   "ref": "pretty/pages_dashboard_exchanges_connect L491",
+   "observed": false
+  },
+  {
+   "id": "APP-V225",
+   "area": "connect",
+   "fn": "forex email rule",
+   "input": {
+    "email": "x<@y.com"
+   },
+   "expected": false,
+   "ref": "pretty/pages_dashboard_exchanges_connect L491",
+   "observed": false
+  },
+  {
+   "id": "APP-V226",
+   "area": "support",
+   "fn": "create ticket enabled when subject>=3 && content>=5",
+   "input": {
+    "subject": "Hi",
+    "content": "Hello"
+   },
+   "expected": false,
+   "ref": "pretty/pages_dashboard_support_create L15",
+   "observed": false
+  },
+  {
+   "id": "APP-V227",
+   "area": "support",
+   "fn": "create ticket enabled when subject>=3 && content>=5",
+   "input": {
+    "subject": "Hey",
+    "content": "Hello"
+   },
+   "expected": true,
+   "ref": "pretty/pages_dashboard_support_create L15",
+   "observed": false
+  },
+  {
+   "id": "APP-V228",
+   "area": "support",
+   "fn": "create ticket enabled when subject>=3 && content>=5",
+   "input": {
+    "subject": "Hey",
+    "content": "Hell"
+   },
+   "expected": false,
+   "ref": "pretty/pages_dashboard_support_create L15",
+   "observed": false
+  },
+  {
+   "id": "APP-V229",
+   "area": "academy",
+   "fn": "quiz pass",
+   "input": {
+    "score": 80,
+    "pass_score": 80
+   },
+   "expected": true,
+   "ref": "pretty/pages_dashboard_academy_[slug]_quiz_[id] L86-102",
+   "observed": false,
+   "note": "server decides passed; >= inferred"
+  },
+  {
+   "id": "APP-V230",
+   "area": "academy",
+   "fn": "quiz pass",
+   "input": {
+    "score": 79,
+    "pass_score": 80
+   },
+   "expected": false,
+   "ref": "pretty/pages_dashboard_academy_[slug]_quiz_[id] L86-102",
+   "observed": false,
+   "note": "server decides passed; >= inferred"
+  },
+  {
+   "id": "APP-V231",
+   "area": "turbo",
+   "fn": "days left = max(0, ceil((end-now)/1d))",
+   "input": {
+    "end": "2026-12-31T16:59:59.000Z"
+   },
+   "expected": 31,
+   "ref": "pretty/pages_dashboard_exness-turbo L87",
+   "observed": false
+  },
+  {
+   "id": "APP-V232",
+   "area": "turbo",
+   "fn": "trade timestamp in ICT (+7h)",
+   "input": {
+    "ts": "2026-12-01T17:30:05Z",
+    "lang": "en"
+   },
+   "expected": "12/02 00:30:05",
+   "ref": "pretty/pages_dashboard_exness-turbo L183",
+   "observed": false
+  },
+  {
+   "id": "APP-V233",
+   "area": "turbo",
+   "fn": "trade timestamp in ICT (+7h)",
+   "input": {
+    "ts": "2026-12-01T17:30:05Z",
+    "lang": "vi"
+   },
+   "expected": "02/12 00:30:05",
+   "ref": "pretty/pages_dashboard_exness-turbo L183",
+   "observed": false
+  },
+  {
+   "id": "APP-V234",
+   "area": "turbo",
+   "fn": "holding-time tier % (program.tiers, server-side; inferred)",
+   "input": {
+    "seconds": 30,
+    "tiers": [
+     {
+      "maxSeconds": 60,
+      "pct": 5
+     },
+     {
+      "maxSeconds": 120,
+      "pct": 4
+     },
+     {
+      "maxSeconds": 180,
+      "pct": 3
+     },
+     {
+      "maxSeconds": 240,
+      "pct": 2
+     },
+     {
+      "maxSeconds": 300,
+      "pct": 1
+     }
+    ]
+   },
+   "expected": 5,
+   "ref": "GET /api/user/exness-turbo program.tiers + page copy",
+   "observed": false,
+   "note": "inferred: reward per trade = rebate x pct"
+  },
+  {
+   "id": "APP-V235",
+   "area": "turbo",
+   "fn": "holding-time tier % (program.tiers, server-side; inferred)",
+   "input": {
+    "seconds": 60,
+    "tiers": [
+     {
+      "maxSeconds": 60,
+      "pct": 5
+     },
+     {
+      "maxSeconds": 120,
+      "pct": 4
+     },
+     {
+      "maxSeconds": 180,
+      "pct": 3
+     },
+     {
+      "maxSeconds": 240,
+      "pct": 2
+     },
+     {
+      "maxSeconds": 300,
+      "pct": 1
+     }
+    ]
+   },
+   "expected": 5,
+   "ref": "GET /api/user/exness-turbo program.tiers + page copy",
+   "observed": false,
+   "note": "inferred: reward per trade = rebate x pct"
+  },
+  {
+   "id": "APP-V236",
+   "area": "turbo",
+   "fn": "holding-time tier % (program.tiers, server-side; inferred)",
+   "input": {
+    "seconds": 61,
+    "tiers": [
+     {
+      "maxSeconds": 60,
+      "pct": 5
+     },
+     {
+      "maxSeconds": 120,
+      "pct": 4
+     },
+     {
+      "maxSeconds": 180,
+      "pct": 3
+     },
+     {
+      "maxSeconds": 240,
+      "pct": 2
+     },
+     {
+      "maxSeconds": 300,
+      "pct": 1
+     }
+    ]
+   },
+   "expected": 4,
+   "ref": "GET /api/user/exness-turbo program.tiers + page copy",
+   "observed": false,
+   "note": "inferred: reward per trade = rebate x pct"
+  },
+  {
+   "id": "APP-V237",
+   "area": "turbo",
+   "fn": "holding-time tier % (program.tiers, server-side; inferred)",
+   "input": {
+    "seconds": 300,
+    "tiers": [
+     {
+      "maxSeconds": 60,
+      "pct": 5
+     },
+     {
+      "maxSeconds": 120,
+      "pct": 4
+     },
+     {
+      "maxSeconds": 180,
+      "pct": 3
+     },
+     {
+      "maxSeconds": 240,
+      "pct": 2
+     },
+     {
+      "maxSeconds": 300,
+      "pct": 1
+     }
+    ]
+   },
+   "expected": 1,
+   "ref": "GET /api/user/exness-turbo program.tiers + page copy",
+   "observed": false,
+   "note": "inferred: reward per trade = rebate x pct"
+  },
+  {
+   "id": "APP-V238",
+   "area": "turbo",
+   "fn": "holding-time tier % (program.tiers, server-side; inferred)",
+   "input": {
+    "seconds": 301,
+    "tiers": [
+     {
+      "maxSeconds": 60,
+      "pct": 5
+     },
+     {
+      "maxSeconds": 120,
+      "pct": 4
+     },
+     {
+      "maxSeconds": 180,
+      "pct": 3
+     },
+     {
+      "maxSeconds": 240,
+      "pct": 2
+     },
+     {
+      "maxSeconds": 300,
+      "pct": 1
+     }
+    ]
+   },
+   "expected": 0,
+   "ref": "GET /api/user/exness-turbo program.tiers + page copy",
+   "observed": false,
+   "note": "inferred: reward per trade = rebate x pct"
+  },
+  {
+   "id": "APP-V239",
+   "area": "header",
+   "fn": "notification badge",
+   "input": {
+    "unread": 0
+   },
+   "expected": null,
+   "ref": "pretty/1584.js header bell",
+   "observed": false
+  },
+  {
+   "id": "APP-V240",
+   "area": "header",
+   "fn": "notification badge",
+   "input": {
+    "unread": 1
+   },
+   "expected": "1",
+   "ref": "pretty/1584.js header bell",
+   "observed": false
+  },
+  {
+   "id": "APP-V241",
+   "area": "header",
+   "fn": "notification badge",
+   "input": {
+    "unread": 9
+   },
+   "expected": "9",
+   "ref": "pretty/1584.js header bell",
+   "observed": false
+  },
+  {
+   "id": "APP-V242",
+   "area": "header",
+   "fn": "notification badge",
+   "input": {
+    "unread": 10
+   },
+   "expected": "9+",
+   "ref": "pretty/1584.js header bell",
+   "observed": false
+  },
+  {
+   "id": "APP-V243",
+   "area": "header",
+   "fn": "notification badge",
+   "input": {
+    "unread": 42
+   },
+   "expected": "9+",
+   "ref": "pretty/1584.js header bell",
+   "observed": false
+  },
+  {
+   "id": "APP-V244",
+   "area": "ticker",
+   "fn": "WS reconnect backoff ms (attempt n)",
+   "input": {
+    "n": 1
+   },
+   "expected": 1000,
+   "ref": "pretty/1584.js L140",
+   "observed": false
+  },
+  {
+   "id": "APP-V245",
+   "area": "ticker",
+   "fn": "WS reconnect backoff ms (attempt n)",
+   "input": {
+    "n": 2
+   },
+   "expected": 2000,
+   "ref": "pretty/1584.js L140",
+   "observed": false
+  },
+  {
+   "id": "APP-V246",
+   "area": "ticker",
+   "fn": "WS reconnect backoff ms (attempt n)",
+   "input": {
+    "n": 3
+   },
+   "expected": 4000,
+   "ref": "pretty/1584.js L140",
+   "observed": false
+  },
+  {
+   "id": "APP-V247",
+   "area": "ticker",
+   "fn": "WS reconnect backoff ms (attempt n)",
+   "input": {
+    "n": 5
+   },
+   "expected": 16000,
+   "ref": "pretty/1584.js L140",
+   "observed": false
+  },
+  {
+   "id": "APP-V248",
+   "area": "ticker",
+   "fn": "WS reconnect backoff ms (attempt n)",
+   "input": {
+    "n": 6
+   },
+   "expected": 30000,
+   "ref": "pretty/1584.js L140",
+   "observed": false
+  },
+  {
+   "id": "APP-V249",
+   "area": "ticker",
+   "fn": "WS reconnect backoff ms (attempt n)",
+   "input": {
+    "n": 9
+   },
+   "expected": 30000,
+   "ref": "pretty/1584.js L140",
+   "observed": false
+  },
+  {
+   "id": "APP-V250",
+   "area": "ticker",
+   "fn": "WS message -> quote",
+   "input": {
+    "msg": {
+     "data": {
+      "s": "BTCUSDT",
+      "c": "61321.5",
+      "P": "2.83"
+     }
+    }
+   },
+   "expected": {
+    "key": "BTC",
+    "price": 61321.5,
+    "changePct": 2.83
+   },
+   "ref": "pretty/1584.js L132-136",
+   "observed": false
+  },
+  {
+   "id": "APP-V251",
+   "area": "ticker",
+   "fn": "WS message -> quote",
+   "input": {
+    "msg": {
+     "data": {
+      "s": "DOGEUSDT",
+      "c": "0.1",
+      "P": "1"
+     }
+    }
+   },
+   "expected": null,
+   "ref": "pretty/1584.js L132-136",
+   "observed": false
+  },
+  {
+   "id": "APP-V252",
+   "area": "ticker",
+   "fn": "WS message -> quote",
+   "input": {
+    "msg": {
+     "data": {
+      "s": "XAUUSDT",
+      "c": "0",
+      "P": "1"
+     }
+    }
+   },
+   "expected": null,
+   "ref": "pretty/1584.js L132-136",
+   "observed": false
+  },
+  {
+   "id": "APP-V253",
+   "area": "ticker",
+   "fn": "price format by instrument digits",
+   "input": {
+    "price": 3674.632,
+    "digits": 2
+   },
+   "expected": "3,674.63",
+   "ref": "pretty/1584.js L58",
+   "observed": false
+  },
+  {
+   "id": "APP-V254",
+   "area": "ticker",
+   "fn": "price format by instrument digits",
+   "input": {
+    "price": 61321.5,
+    "digits": 0
+   },
+   "expected": "61,322",
+   "ref": "pretty/1584.js L58",
+   "observed": false
+  },
+  {
+   "id": "APP-V255",
+   "area": "ticker",
+   "fn": "price format by instrument digits",
+   "input": {
+    "price": 1.09301,
+    "digits": 4
+   },
+   "expected": "1.0930",
+   "ref": "pretty/1584.js L58",
+   "observed": false
+  },
+  {
+   "id": "APP-V256",
+   "area": "ticker",
+   "fn": "price format by instrument digits",
+   "input": {
+    "price": 0.059381,
+    "digits": 5
+   },
+   "expected": "0.05938",
+   "ref": "pretty/1584.js L58",
+   "observed": false
+  },
+  {
+   "id": "APP-V257",
+   "area": "ticker",
+   "fn": "marquee duration s = max(20, round(scrollWidth/60))",
+   "input": {
+    "scrollWidth": 600
+   },
+   "expected": 20,
+   "ref": "pretty/1584.js L170",
+   "observed": false
+  },
+  {
+   "id": "APP-V258",
+   "area": "ticker",
+   "fn": "marquee duration s = max(20, round(scrollWidth/60))",
+   "input": {
+    "scrollWidth": 1200
+   },
+   "expected": 20,
+   "ref": "pretty/1584.js L170",
+   "observed": false
+  },
+  {
+   "id": "APP-V259",
+   "area": "ticker",
+   "fn": "marquee duration s = max(20, round(scrollWidth/60))",
+   "input": {
+    "scrollWidth": 3000
+   },
+   "expected": 50,
+   "ref": "pretty/1584.js L170",
+   "observed": false
+  },
+  {
+   "id": "APP-V260",
+   "area": "dashboard",
+   "fn": "KPI + balance render for mocked summary/stats",
+   "input": {
+    "summary": {
+     "balance": {
+      "current": "512.40",
+      "total_earned": 812.4
+     },
+     "withdraw": {
+      "completed": 300,
+      "pending": 100
+     }
+    },
+    "stats": {
+     "total_volume": 2450000,
+     "pending_cashback": 37.5
+    },
+    "forex": [
+     {
+      "rebate_earned": 92.4,
+      "trading_lots": 12.5
+     }
+    ]
+   },
+   "expected": {
+    "available": "$512.40",
+    "withdrawn": "$300.00",
+    "withdrawing": "$100.00",
+    "rebatesToWallet": "$812.40",
+    "earnedHint": "$37.50 cashback pending",
+    "forexRebates": "$92.40",
+    "cryptoVolume": "$2.5M",
+    "volumeHint": "12.50 forex lots traded",
+    "activeAccounts": "2",
+    "accountsHint": "1 crypto · 1 forex"
+   },
+   "ref": "pretty/pages_dashboard L700-830",
+   "observed": true,
+   "evidence": "screens/state-dashboard--mock-populated-desktop.webp; ev/states.json mock_dashboard"
+  },
+  {
+   "id": "APP-V261",
+   "area": "chart",
+   "fn": "chart total for mocked 6 months (Dec..Jul totals 40,63,86,109,132,155)",
+   "input": {
+    "period": "6m"
+   },
+   "expected": {
+    "total": "$585.00",
+    "buckets": 7,
+    "firstLabel": "Jun",
+    "lastLabel": "Dec",
+    "legend": [
+     "OKX",
+     "Bybit",
+     "Bitget",
+     "BingX",
+     "Other"
+    ]
+   },
+   "ref": "pretty/pages_dashboard L306-330",
+   "observed": true,
+   "evidence": "screens/state-dashboard--mock-populated-desktop.webp"
+  },
+  {
+   "id": "APP-V262",
+   "area": "dashboard",
+   "fn": "My Accounts ordering (earned desc, top 5) and chips",
+   "input": {},
+   "expected": {
+    "header": "3 Crypto · 1 Forex",
+    "rows": [
+     "OKX $420.00",
+     "Exness $92.40",
+     "Bybit $0.00 Pending",
+     "Bitget $0.00 Rejected"
+    ]
+   },
+   "ref": "pretty/5940-* $()",
+   "observed": true,
+   "evidence": "screens/state-dashboard--mock-populated-desktop.webp"
+  },
+  {
+   "id": "APP-V263",
+   "area": "dashboard",
+   "fn": "Recent Activity status labels",
+   "input": {},
+   "expected": {
+    "completed": "Completed",
+    "pending": "Processing",
+    "approved": "Approved",
+    "rejected": "Failed",
+    "withdrawSign": "-$100.00",
+    "cashbackSign": "+$42.10"
+   },
+   "ref": "pretty/5940-* F()",
+   "observed": true,
+   "evidence": "screens/state-dashboard--mock-populated-desktop.webp"
+  },
+  {
+   "id": "APP-V264",
+   "area": "rebates",
+   "fn": "crypto header with pending volume",
+   "input": {},
+   "expected": {
+    "totalRebates": "$420.00",
+    "exchangeSide": "$300.00",
+    "backcomSide": "$120.00",
+    "volume": "$2.6M",
+    "pendingLine": "1 accounts · $120.0K awaiting settlement"
+   },
+   "ref": "pretty/pages_dashboard_exchanges L280-300",
+   "observed": true,
+   "evidence": "ev/states.json mock_exchanges"
+  },
+  {
+   "id": "APP-V265",
+   "area": "chart",
+   "fn": "range tabs query",
+   "input": {
+    "tabs": [
+     "3M",
+     "1Y",
+     "6M"
+    ]
+   },
+   "expected": [
+    "/api/user/dashboard/cashback-chart?period=6m (default)",
+    "?period=3m",
+    "?period=1y",
+    "?period=6m"
+   ],
+   "ref": "pretty/pages_dashboard L304",
+   "observed": true,
+   "evidence": "ev/states2.json chartQueries"
+  },
+  {
+   "id": "APP-V266",
+   "area": "withdraw",
+   "fn": "live networks (GET /api/user/networks)",
+   "input": {},
+   "expected": {
+    "tron": "TRON (TRC20) fee 2.5 min 10",
+    "bsc": "BSC (BEP20) fee 1 min 10",
+    "aptos": "Aptos Chain fee 0.5 min 10",
+    "solana": "Solana Chain fee 0.5 min 10",
+    "uid": "Bybit/Binance/OKX/MEXC/BingX/Bitget/Gate.io/KuCoin UID fee 0 min 10"
+   },
+   "ref": "pretty/pages_dashboard_withdraw L544",
+   "observed": true,
+   "evidence": "har/main.har GET /api/user/networks"
+  },
+  {
+   "id": "APP-V267",
+   "area": "withdraw",
+   "fn": "below-minimum banner",
+   "input": {
+    "available": 0
+   },
+   "expected": "Your balance is below the $10 minimum withdrawal.",
+   "ref": "pretty/pages_dashboard_withdraw L556 (K=min minAmount)",
+   "observed": true,
+   "evidence": "ev/pages/dashboard_withdraw.json"
+  },
+  {
+   "id": "APP-V268",
+   "area": "checkin",
+   "fn": "live check-in config",
+   "input": {},
+   "expected": {
+    "max_streak": 7,
+    "points_per_day": {
+     "1": 1000,
+     "2": 2000,
+     "3": 3000,
+     "4": 4000,
+     "5": 5000,
+     "6": 6000,
+     "7": 10000
+    },
+    "labels": [
+     "1K",
+     "2K",
+     "3K",
+     "4K",
+     "5K",
+     "6K",
+     "10K"
+    ]
+   },
+   "ref": "pretty/pages_dashboard_tasks L159-200",
+   "observed": true,
+   "evidence": "ev/pages/dashboard_tasks.json"
+  },
+  {
+   "id": "APP-V269",
+   "area": "rewards",
+   "fn": "live inventory (points cost, cash, stock at capture time)",
+   "input": {},
+   "expected": [
+    [
+     "voucher-5-usdt",
+     500000,
+     5
+    ],
+    [
+     "voucher-10-usdt",
+     1000000,
+     10
+    ],
+    [
+     "ao-thun-backcom",
+     1000000,
+     null
+    ],
+    [
+     "voucher-20-usdt",
+     2000000,
+     20
+    ],
+    [
+     "voucher-30-usdt",
+     3000000,
+     30
+    ],
+    [
+     "voucher-50-usdt",
+     5000000,
+     50
+    ],
+    [
+     "binh-giu-nhiet",
+     5000000,
+     null
+    ],
+    [
+     "voucher-100-usdt",
+     10000000,
+     100
+    ]
+   ],
+   "ref": "pretty/pages_dashboard_rewards",
+   "observed": true,
+   "evidence": "har/main.har GET /api/user/redemption/inventory"
+  },
+  {
+   "id": "APP-V270",
+   "area": "turbo",
+   "fn": "live program config",
+   "input": {},
+   "expected": {
+    "start": "2026-10-31T17:00:00Z",
+    "end": "2027-04-28T23:59:59Z",
+    "tiers": [
+     {
+      "maxSeconds": 60,
+      "pct": 5
+     },
+     {
+      "maxSeconds": 120,
+      "pct": 4
+     },
+     {
+      "maxSeconds": 180,
+      "pct": 3
+     },
+     {
+      "maxSeconds": 240,
+      "pct": 2
+     },
+     {
+      "maxSeconds": 300,
+      "pct": 1
+     }
+    ],
+    "min_payout": 1,
+    "pay_by_day": 10
+   },
+   "ref": "pretty/pages_dashboard_exness-turbo",
+   "observed": true,
+   "evidence": "har/main.har GET /api/user/exness-turbo"
+  },
+  {
+   "id": "APP-V271",
+   "area": "referral",
+   "fn": "live referral config",
+   "input": {},
+   "expected": {
+    "referral_reward_per_million": 10,
+    "referral_max_volume_millions": 10,
+    "min_volume": 1000000
+   },
+   "ref": "pretty/pages_dashboard_referral L151",
+   "observed": true,
+   "evidence": "ev/api-shapes.json GET /api/user/referral/reward-summary"
+  },
+  {
+   "id": "APP-V272",
+   "area": "auth",
+   "fn": "login empty submit errors",
+   "input": {},
+   "expected": [
+    "Email is required",
+    "Password is required"
+   ],
+   "ref": "pretty/pages_login L151",
+   "observed": true,
+   "evidence": "ev/pages/auth-login.json"
+  },
+  {
+   "id": "APP-V273",
+   "area": "auth",
+   "fn": "unauthenticated redirect",
+   "input": {
+    "path": "/dashboard"
+   },
+   "expected": "/login?callbackUrl=%2Fdashboard",
+   "ref": "middleware (307 on /_next/data)",
+   "observed": true,
+   "evidence": "ev/crawl-auth.json"
+  },
+  {
+   "id": "APP-V274",
+   "area": "auth",
+   "fn": "Google OAuth start",
+   "input": {
+    "url": "/api/auth/google/start?locale=en&remember=1"
+   },
+   "expected": {
+    "status": 302,
+    "location": "accounts.google.com (not completed)"
+   },
+   "ref": "src/chunks module 64756",
+   "observed": true,
+   "evidence": "ev/google-oauth-start.json"
+  }
+ ]
+}

@@ -21,8 +21,8 @@
   var isObj = function (o) { return typeof o === 'object' && o !== null && !Array.isArray(o); };
   var htmlLang = (d.documentElement.getAttribute('lang') || 'vi').slice(0, 2);
   var SUPPORT = htmlLang === 'en'
-    ? [['https://t.me/TM_Backcom', 'Telegram'], ['https://wa.me/backcomio', 'WhatsApp'], ['mailto:support@backcom.io', 'Email']]
-    : [['https://zalo.me/0358360365', 'Zalo 0358.360.365'], ['https://t.me/TM_Backcom', 'Telegram'], ['https://wa.me/backcomio', 'WhatsApp']];
+    ? [['https://t.me/backcomtradervn', 'Telegram'], ['https://wa.me/backcomio', 'WhatsApp'], ['mailto:support@backcom.io', 'Email']]
+    : [['https://zalo.me/0358360365', 'Zalo 0358.360.365'], ['https://t.me/backcomtradervn', 'Telegram'], ['https://wa.me/backcomio', 'WhatsApp']];
   var OFFLINE = htmlLang === 'en' ? 'The data server cannot be reached right now. Message our support team for a manual check:' : 'Chưa kết nối được máy chủ dữ liệu. Bạn có thể nhắn đội hỗ trợ để được kiểm tra thủ công:';
   function supportHtml() { return '<p class="bcp-ck-off">' + esc(OFFLINE) + '</p><p class="bcp-ck-sup">' + SUPPORT.map(function (s) { return '<a href="' + esc(s[0]) + '" target="_blank" rel="noopener">' + esc(s[1]) + '</a>'; }).join('') + '</p>'; }
 
@@ -125,6 +125,13 @@
         var t = e.target; if (!t.open || t.tagName !== 'DETAILS') return;
         $$('details', box).forEach(function (o) { if (o !== t && o.open) o.open = false; });
       }, true);
+    });
+
+    /* ---- scrollable tables (mobile): hide the right-edge fade once the end is reached (CSS .bct-tw.is-end) */
+    $$('[data-bc-blog-body] .bct-tw').forEach(function (wrap) {
+      var t = $('table', wrap); if (!t) return;
+      var upd = function () { var s = getComputedStyle(t).overflowX === 'auto' ? t : wrap; wrap.classList.toggle('is-end', s.scrollLeft + s.clientWidth >= s.scrollWidth - 2); };
+      t.addEventListener('scroll', upd, { passive: true }); wrap.addEventListener('scroll', upd, { passive: true }); w.addEventListener('resize', upd, { passive: true }); upd();
     });
 
     /* ---- BlogSharePill copy link / BlogShareButton (navigator.share, else copy) */

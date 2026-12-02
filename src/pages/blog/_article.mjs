@@ -213,11 +213,40 @@ function renderChecker(attrs, inner, s, lang) {
   return `<div data-bc-blog="checker" data-broker="${esc(broker)}" class="bcp-ck" data-md-skip data-lang="${lang}" data-i18n="${esc(JSON.stringify(i18n))}">${anchors}${box}</div>`;
 }
 
+// Upgrade pass (docs/brand/UPGRADE-GUIDE.md "Tables"): a column whose every filled body cell is a figure ($5, 0,8 pip,
+// 1:1000, 40%) gets class bct-num on all its cells (header included), so CSS right-aligns it in the tabular number face.
+// The first column (row labels) and tables with row/col spans are left as they are. Text and values are untouched.
+const NUM_CELL = /^(?:~|≈|<|>|≤|≥|±|từ\s|from\s|up to\s|tới\s)?\s*[+\-−]?\s*[$€£]?\s*[+\-−]?\d[\d.,]*(?:\s?(?:%|USD|USDT|pips?|lots?|x|đ|₫|k|K|M|B|ms|s))?(?:\s?\/\s?(?:lot|lots|tháng|năm|ngày|month|year|day))?\*{0,2}$|^1:\d[\d.,]*$/i;
+const NUM_EMPTY = /^(?:|-|—|–|n\/a)$/i;
+const cellText = (h) => dec(h.replace(/<[^>]+>/g, '').replace(/&nbsp;/g, ' ')).replace(/\s+/g, ' ').trim();
+function markNumCols(inner) {
+  if (/\b(?:rowspan|colspan)=/.test(inner)) return inner;
+  const rows = [...inner.matchAll(/<tr\b[^>]*>([\s\S]*?)<\/tr>/g)].map((m) => [...m[1].matchAll(/<(td|th)\b([^>]*)>([\s\S]*?)<\/\1>/g)].map((c) => ({ tag: c[1], txt: cellText(c[3]) })));
+  const body = rows.filter((r) => r.length && r.every((c) => c.tag === 'td'));
+  if (body.length < 2) return inner;
+  const cols = new Set();
+  const n = Math.max(...rows.map((r) => r.length));
+  for (let i = 1; i < n; i++) {
+    const vals = body.map((r) => (r[i] ? r[i].txt : '')).filter((t) => !NUM_EMPTY.test(t));
+    if (vals.length >= 2 && vals.every((t) => NUM_CELL.test(t))) cols.add(i);
+  }
+  if (!cols.size) return inner;
+  return inner.replace(/<tr\b[^>]*>[\s\S]*?<\/tr>/g, (tr) => {
+    let i = -1;
+    return tr.replace(/<(td|th)\b([^>]*)>/g, (m, tag, attrs) => {
+      i++;
+      if (!cols.has(i)) return m;
+      return /\bclass="/.test(attrs) ? `<${tag}${attrs.replace(/\bclass="/, 'class="bct-num ')}>` : `<${tag} class="bct-num"${attrs}>`;
+    });
+  });
+}
+
 export function transformBody(html, s, lang) {
   let out = String(html || '');
   // tables: source wraps them in .bct-tw (scroll + card)
   out = out.replace(/<div data-block="table"([^>]*)>/g, '<div class="bct-tw" data-block="table"$1>');
   out = out.replace(/(<div class="bct-tw"[^>]*>)\s*<table(?![^>]*class=)/g, '$1<table class="bct-t2"');
+  out = out.replace(/<table class="bct-t2"([^>]*)>([\s\S]*?)<\/table>/g, (all, a, inner) => `<table class="bct-t2"${a}>${markNumCols(inner)}</table>`);
   // FAQ accordion: .bcbf > details.bcbf-i[name=bcbf] (first open) > summary > h3 ; .bcbf-a
   out = out.replace(/<div data-block="faq"([^>]*)>([\s\S]*?)<\/div>\s*(?=<h[1-6]|<aside|<p|<div|<figure|<ul|<ol|<blockquote|$)/g, (all, a, inner) => {
     let i = 0;

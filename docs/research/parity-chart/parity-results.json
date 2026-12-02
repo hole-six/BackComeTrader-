@@ -1,8 +1,91 @@
 {
- "date": "2026-12-01T11:10:52.377Z",
- "pass": 28,
+ "date": "2026-12-01T12:32:33.857Z",
+ "pass": 173,
  "fail": 0,
  "results": [
+  {
+   "name": "vectors (node): 118 chart vectors pass, 8 reader-hub vectors skipped",
+   "pass": true,
+   "info": []
+  },
+  {
+   "name": "AUTH vectors (node): 52 pass, 0 fail, 81 out of client scope",
+   "pass": true,
+   "info": []
+  },
+  {
+   "name": "transform: renko bricks are box-sized, strictly increasing times",
+   "pass": true,
+   "info": 14
+  },
+  {
+   "name": "transform: point & figure columns alternate X/O with ≥3-box reversals",
+   "pass": true,
+   "info": "1:4 -1:3 1:6 -1:4 1:6"
+  },
+  {
+   "name": "transform: kagi turning points with yang/yin state",
+   "pass": true,
+   "info": 7
+  },
+  {
+   "name": "transform: 3-line break lines only on new highs/lows of the last 3 lines",
+   "pass": true,
+   "info": 65
+  },
+  {
+   "name": "layout: 44 templates in ledger order",
+   "pass": true
+  },
+  {
+   "name": "layout: every template tree has exactly N leaves",
+   "pass": true,
+   "info": []
+  },
+  {
+   "name": "drawing catalogue: all 39 ledger tools (C-DRAW-1) defined",
+   "pass": true,
+   "info": []
+  },
+  {
+   "name": "drawing vertex counts (C-DRAW-2)",
+   "pass": true,
+   "info": []
+  },
+  {
+   "name": "indicator catalogue: 27 core (C-IND-2)",
+   "pass": true,
+   "info": []
+  },
+  {
+   "name": "indicator catalogue: 24 extended + 12 regime overlays",
+   "pass": true,
+   "info": []
+  },
+  {
+   "name": "indicators: all compute on the fixture with arrays aligned to bars",
+   "pass": true,
+   "info": []
+  },
+  {
+   "name": "ZigZag: pivots alternate high/low",
+   "pass": true,
+   "info": "HLHLHLHLHLHL"
+  },
+  {
+   "name": "SMC: produces BOS/CHoCH segments",
+   "pass": true,
+   "info": 1
+  },
+  {
+   "name": "volume profile: POC inside value area, rows sum to total volume",
+   "pass": true,
+   "info": [
+    101.76596666666667,
+    112.008125,
+    125.40171666666667
+   ]
+  },
   {
    "name": "boot: deep link ?sym=XAUUSD&tf=1m applied (C-URL-1)",
    "pass": true,
@@ -42,6 +125,731 @@
    "pass": true
   },
   {
+   "name": "chart type candles renders (1501 bars, Candlestick)",
+   "pass": true,
+   "info": {
+    "type": "candles",
+    "n": 1501,
+    "series": "Candlestick",
+    "d0": {
+     "time": 1796038200,
+     "open": 3663.1,
+     "high": 3663.1,
+     "low": 3662,
+     "close": 3662,
+     "volume": 0.6723
+    },
+    "strictly": true
+   }
+  },
+  {
+   "name": "chart type ha renders (1501 bars, Candlestick)",
+   "pass": true,
+   "info": {
+    "type": "ha",
+    "n": 1501,
+    "series": "Candlestick",
+    "d0": {
+     "time": 1796038200,
+     "open": 3662.55,
+     "high": 3663.1,
+     "low": 3662,
+     "close": 3662.55,
+     "volume": 0.6723
+    },
+    "strictly": true
+   }
+  },
+  {
+   "name": "chart type hollow renders (1501 bars, Candlestick)",
+   "pass": true,
+   "info": {
+    "type": "hollow",
+    "n": 1501,
+    "series": "Candlestick",
+    "d0": {
+     "time": 1796038200,
+     "open": 3663.1,
+     "high": 3663.1,
+     "low": 3662,
+     "close": 3662,
+     "volume": 0.6723
+    },
+    "strictly": true
+   }
+  },
+  {
+   "name": "chart type bars renders (1501 bars, Bar)",
+   "pass": true,
+   "info": {
+    "type": "bars",
+    "n": 1501,
+    "series": "Bar",
+    "d0": {
+     "time": 1796038200,
+     "open": 3663.1,
+     "high": 3663.1,
+     "low": 3662,
+     "close": 3662,
+     "volume": 0.6723
+    },
+    "strictly": true
+   }
+  },
+  {
+   "name": "chart type line renders (1501 bars, Line)",
+   "pass": true,
+   "info": {
+    "type": "line",
+    "n": 1501,
+    "series": "Line",
+    "d0": {
+     "time": 1796038200,
+     "open": 3663.1,
+     "high": 3663.1,
+     "low": 3662,
+     "close": 3662,
+     "volume": 0.6723
+    },
+    "strictly": true
+   }
+  },
+  {
+   "name": "chart type area renders (1501 bars, Area)",
+   "pass": true,
+   "info": {
+    "type": "area",
+    "n": 1501,
+    "series": "Area",
+    "d0": {
+     "time": 1796038200,
+     "open": 3663.1,
+     "high": 3663.1,
+     "low": 3662,
+     "close": 3662,
+     "volume": 0.6723
+    },
+    "strictly": true
+   }
+  },
+  {
+   "name": "chart type baseline renders (1501 bars, Baseline)",
+   "pass": true,
+   "info": {
+    "type": "baseline",
+    "n": 1501,
+    "series": "Baseline",
+    "d0": {
+     "time": 1796038200,
+     "open": 3663.1,
+     "high": 3663.1,
+     "low": 3662,
+     "close": 3662,
+     "volume": 0.6723
+    },
+    "strictly": true
+   }
+  },
+  {
+   "name": "chart type renko renders (684 bricks/columns, Candlestick)",
+   "pass": true,
+   "info": {
+    "type": "renko",
+    "n": 684,
+    "series": "Candlestick",
+    "d0": {
+     "time": 1796038260,
+     "open": 3661.5796328682054,
+     "high": 3662.712196936522,
+     "low": 3661.5796328682054,
+     "close": 3662.712196936522,
+     "volume": 7.8532,
+     "src": 1796038260
+    },
+    "strictly": true
+   }
+  },
+  {
+   "name": "chart type pnf renders (123 bricks/columns, Candlestick)",
+   "pass": true,
+   "info": {
+    "type": "pnf",
+    "n": 123,
+    "series": "Candlestick",
+    "d0": {
+     "time": 1796038200,
+     "open": 3661.5796328682054,
+     "close": 3664.977325073156,
+     "high": 3664.977325073156,
+     "low": 3661.5796328682054,
+     "dir": 1,
+     "box": 1.1325640683167972,
+     "boxes": 3,
+     "volume": 0,
+     "src": 1796038200
+    },
+    "strictly": true
+   }
+  },
+  {
+   "name": "chart type kagi renders (474 bricks/columns, Line)",
+   "pass": true,
+   "info": {
+    "type": "kagi",
+    "n": 474,
+    "series": "Line",
+    "d0": {
+     "time": 1795978140,
+     "open": 3670.6,
+     "high": 3670.6,
+     "low": 3670.6,
+     "close": 3670.6,
+     "value": 3670.6,
+     "yang": true,
+     "volume": 0
+    },
+    "strictly": true
+   }
+  },
+  {
+   "name": "chart type linebreak renders (695 bricks/columns, Candlestick)",
+   "pass": true,
+   "info": {
+    "type": "linebreak",
+    "n": 695,
+    "series": "Candlestick",
+    "d0": {
+     "time": 1795978140,
+     "open": 3670.5,
+     "high": 3670.6,
+     "low": 3670.5,
+     "close": 3670.6,
+     "volume": 5.7429,
+     "src": 1795978140
+    },
+    "strictly": true
+   }
+  },
+  {
+   "name": "Heikin Ashi uses the ledger formula (C-CHART-3)",
+   "pass": true
+  },
+  {
+   "name": "Renko box size modes (ATR / % / fixed)",
+   "pass": true
+  },
+  {
+   "name": "bar-close countdown (m:ss) on time charts while the session is open, hidden on non-time charts (C-CHART-6)",
+   "pass": true,
+   "info": {
+    "cdR": true,
+    "cdC": {
+     "hidden": false,
+     "text": "0:29"
+    },
+    "fxOpenNow": true
+   }
+  },
+  {
+   "name": "TF pill click → 15m",
+   "pass": true
+  },
+  {
+   "name": "→ key: next favourite TF (15m → 1h) (C-KEY-1)",
+   "pass": true,
+   "info": {
+    "sym": "XAUUSD",
+    "tf": "1h",
+    "type": "candles",
+    "bars": 1001,
+    "draws": 0
+   }
+  },
+  {
+   "name": "← key: previous favourite TF",
+   "pass": true
+  },
+  {
+   "name": "▾ menu grouped Minutes/Hours/Days/Weeks/Months with ★ pins",
+   "pass": true
+  },
+  {
+   "name": "custom TF \"7h\" added, pinned and aggregated from 1h bars on 7h buckets (C-TF-3/C-TF-7)",
+   "pass": true,
+   "info": {
+    "tf": "7h",
+    "aligned": true,
+    "fav": true,
+    "custom": true
+   }
+  },
+  {
+   "name": "typed timeframe \"4h\" + Enter",
+   "pass": true
+  },
+  {
+   "name": "TF gate: daily-only ECB symbol falls back to 1D, intraday pills disabled (C-TF-5)",
+   "pass": true
+  },
+  {
+   "name": "wanted TF restored when switching back to a 24/7 symbol",
+   "pass": true,
+   "info": {
+    "sym": "BTCUSDT",
+    "tf": "4h",
+    "type": "candles",
+    "bars": 1000,
+    "draws": 0
+   }
+  },
+  {
+   "name": "indicator search \"rsi\" finds RSI and the Hurst regime entry (C-IND-1)",
+   "pass": true
+  },
+  {
+   "name": "RSI added in its own pane with legend RSI(14,9,45) and 70/50/30 levels",
+   "pass": true
+  },
+  {
+   "name": "all 65 indicators render together (27 panes)",
+   "pass": true,
+   "info": {
+    "n": 67,
+    "panes": 27,
+    "errs": [],
+    "bad": []
+   }
+  },
+  {
+   "name": "SMC draws BOS/CHoCH on live data",
+   "pass": true,
+   "info": 26
+  },
+  {
+   "name": "indicator settings: Inputs applied, Visibility hides it on hour TFs, last-used params become defaults (C-IND-5/6)",
+   "pass": true,
+   "info": {
+    "len": 21,
+    "tfVis": {
+     "HOURS": {
+      "on": false,
+      "min": 1,
+      "max": 24
+     }
+    },
+    "vis": false,
+    "def": 21
+   }
+  },
+  {
+   "name": "Shift+I hides indicators",
+   "pass": true
+  },
+  {
+   "name": "drawing tools: 41 tools created through the UI with the right vertex counts (C-DRAW-1/2)",
+   "pass": true,
+   "info": []
+  },
+  {
+   "name": "brush: freehand stroke while dragging",
+   "pass": true
+  },
+  {
+   "name": "measure: Shift+drag shows Δprice/%/bars/duration and is not persisted (C-DRAW-7)",
+   "pass": true
+  },
+  {
+   "name": "select: click on a drawing selects it and shows the style toolbar (C-DRAW-3)",
+   "pass": true
+  },
+  {
+   "name": "drag: moving a drawing changes its price",
+   "pass": true,
+   "info": [
+    3560.6734718595667,
+    3587.1671274101627
+   ]
+  },
+  {
+   "name": "Ctrl+C / Ctrl+V copies and pastes the drawing",
+   "pass": true
+  },
+  {
+   "name": "Delete removes the selected drawing",
+   "pass": true
+  },
+  {
+   "name": "Ctrl+Z undoes the delete (C-UNDO-1)",
+   "pass": true
+  },
+  {
+   "name": "Ctrl+Y redoes it",
+   "pass": true
+  },
+  {
+   "name": "double-click opens the edit modal: width, text, lock applied",
+   "pass": true,
+   "info": {
+    "w": 4,
+    "text": "Kháng cự",
+    "locked": true
+   }
+  },
+  {
+   "name": "locked drawing cannot be deleted (toast)",
+   "pass": true
+  },
+  {
+   "name": "pitchfork variants Andrews / Schiff / Modified Schiff / Inside switchable in edit",
+   "pass": true
+  },
+  {
+   "name": "right-click opens the drawing context menu",
+   "pass": true
+  },
+  {
+   "name": "drawings persist per symbol and reload on switch (C-DRAW-6)",
+   "pass": true
+  },
+  {
+   "name": "magnet snaps to the bar O/H/L/C (C-DRAW-2)",
+   "pass": true
+  },
+  {
+   "name": "Shift+D hides drawings",
+   "pass": true
+  },
+  {
+   "name": "floating favourite tools bar with the 8 default tools (C-DRAW-9)",
+   "pass": true
+  },
+  {
+   "name": "favourites bar arms its tool",
+   "pass": true
+  },
+  {
+   "name": "rail flyout arms a grouped tool and remembers it as the group glyph",
+   "pass": true
+  },
+  {
+   "name": "alert created from the dialog and persisted (bc_chart_alerts_v1)",
+   "pass": true,
+   "info": [
+    {
+     "sym": "XAUUSD",
+     "price": 3672.57,
+     "active": true
+    }
+   ]
+  },
+  {
+   "name": "alert fires on a price cross: browser Notification + sound + toast, one-shot alert disarms",
+   "pass": true,
+   "info": {
+    "notes": 1,
+    "beeps": 3,
+    "toast": "🔔 XAUUSD cắt qua 3,672.57 (3,674.41) — test",
+    "active": false
+   }
+  },
+  {
+   "name": "alert tool: one click creates an alert at that price, drawn as a line",
+   "pass": true
+  },
+  {
+   "name": "dragging the alert line moves the alert price",
+   "pass": true,
+   "info": [
+    3600.307971400007,
+    3578.2299251078434
+   ]
+  },
+  {
+   "name": "alerts survive a reload; repeat alerts stay armed after firing",
+   "pass": true
+  },
+  {
+   "name": "Shift+A hides alert lines",
+   "pass": true
+  },
+  {
+   "name": "layout menu lists all 44 templates grouped by pane count + 5 sync toggles (C-LAY-2/3)",
+   "pass": true
+  },
+  {
+   "name": "4-2x2 → 4 independent charts",
+   "pass": true
+  },
+  {
+   "name": "clicking a pane makes it active; symbol box follows it",
+   "pass": true
+  },
+  {
+   "name": "sync symbol: every pane switches",
+   "pass": true
+  },
+  {
+   "name": "sync interval: every pane switches TF",
+   "pass": true
+  },
+  {
+   "name": "sync crosshair: hovering pane 1 moves the crosshair in the others",
+   "pass": true
+  },
+  {
+   "name": "sync time: visible range follows the active pane",
+   "pass": true
+  },
+  {
+   "name": "per-pane maximize shows a single chart, again restores the grid",
+   "pass": true
+  },
+  {
+   "name": "dragging a divider resizes panes and persists sizes",
+   "pass": true
+  },
+  {
+   "name": "16-4x4 → 16 charts load",
+   "pass": true
+  },
+  {
+   "name": "template 3-1L2R → 3 cells",
+   "pass": true
+  },
+  {
+   "name": "template 5-2T3B → 5 cells",
+   "pass": true
+  },
+  {
+   "name": "template 7-3T4B → 7 cells",
+   "pass": true
+  },
+  {
+   "name": "back to 1 pane frees the other charts",
+   "pass": true
+  },
+  {
+   "name": "multiple named watchlists: create, rename (Enter), bulk paste import with quote/bracket stripping (C-WL-1)",
+   "pass": true,
+   "info": {
+    "lists": [
+     "Danh sách 1",
+     "Vàng & FX"
+    ],
+    "act": 1,
+    "syms": [
+     "XAUUSD",
+     "EURUSD",
+     "BTCUSDT",
+     "ETHUSDT"
+    ]
+   }
+  },
+  {
+   "name": "list picker switches lists",
+   "pass": true
+  },
+  {
+   "name": "colour flag via right-click menu; flag filter bar appears (C-WL-3)",
+   "pass": true
+  },
+  {
+   "name": "flag filter shows only flagged symbols",
+   "pass": true
+  },
+  {
+   "name": "sections: add a § group, collapsing it hides its rows (C-WL-2)",
+   "pass": true
+  },
+  {
+   "name": "↓ key moves to the next watchlist symbol (C-WL-5)",
+   "pass": true
+  },
+  {
+   "name": "↑ key moves back",
+   "pass": true
+  },
+  {
+   "name": "Space → next symbol",
+   "pass": true
+  },
+  {
+   "name": "watchlist rows show live price and coloured % change (C-WL-4)",
+   "pass": true
+  },
+  {
+   "name": "watchlist panel width dragged via --right-w handle, clamped, compact mode < 180 px (C-LAY-1)",
+   "pass": true,
+   "info": {
+    "w": 140,
+    "css": "140px",
+    "compact": true
+   }
+  },
+  {
+   "name": "?wl=…&wlname=… creates/activates a named list and is removed from the URL (C-URL-3)",
+   "pass": true
+  },
+  {
+   "name": "typing a letter opens search; \"eth\" lists ETHUSDT first (C-SYM-1/2)",
+   "pass": true
+  },
+  {
+   "name": "no match → \"Không tìm thấy\" (C-ERR-1)",
+   "pass": true
+  },
+  {
+   "name": "source chip filters by feed (all rows tagged BN)",
+   "pass": true
+  },
+  {
+   "name": "results render in batches of 60 (lazy on scroll)",
+   "pass": true
+  },
+  {
+   "name": "÷ ratio: XAUUSD ÷ XAGUSD → R:XAUUSD,XAGUSD with ratio bars (C-SYM-3)",
+   "pass": true
+  },
+  {
+   "name": "prefixed symbol xyz:GOLD resolves to XAUUSD (C-SYM-4)",
+   "pass": true
+  },
+  {
+   "name": "settings preview live (log scale applied before Apply)",
+   "pass": true
+  },
+  {
+   "name": "Cancel reverts the live preview",
+   "pass": true
+  },
+  {
+   "name": "settings Apply: preset theme, percent scale, watermark, time zone (C-SET-1 / C-CHART-7)",
+   "pass": true,
+   "info": {
+    "scale": "pct",
+    "bg": "#ffffff",
+    "wm": true,
+    "tz": "Asia/Ho_Chi_Minh",
+    "clock": "19:31:50 Ho Chi Minh"
+   }
+  },
+  {
+   "name": "Ctrl+Z undoes the settings change (config undo, C-UNDO-1)",
+   "pass": true
+  },
+  {
+   "name": "Ctrl+Y redoes it",
+   "pass": true
+  },
+  {
+   "name": "Alt+I inverts the price scale",
+   "pass": true
+  },
+  {
+   "name": "clock opens the 15-zone time-zone picker",
+   "pass": true
+  },
+  {
+   "name": "MTF panel classifies 1H / 4H / 1D from our own bars (C-MTF-1)",
+   "pass": true
+  },
+  {
+   "name": "lazy history: panning to the left edge prepends older bars (C-DATA-2)",
+   "pass": true,
+   "info": [
+    1000,
+    2000
+   ]
+  },
+  {
+   "name": "image export downloads a PNG of the active pane named <SYMBOL>-<tf>.png (C-EXP-1, OBS-V4)",
+   "pass": true,
+   "info": "BTCUSDT-1h.png"
+  },
+  {
+   "name": "snapshot menu: whole layout / selected chart × download / copy + open + share link (AUTH-3)",
+   "pass": true
+  },
+  {
+   "name": "snapshot header strip height = max(44, 5% of the image) (OBS-V3)",
+   "pass": true,
+   "info": {
+    "h": 820,
+    "bare": 776,
+    "want": 44
+   }
+  },
+  {
+   "name": "whole-grid snapshot composites every pane at its on-screen position: multichart-2panes.png",
+   "pass": true,
+   "info": [
+    "multichart-2panes.png",
+    {
+     "w": 1099,
+     "gw": 1099
+    }
+   ]
+  },
+  {
+   "name": "Copy image puts a PNG on the clipboard (ClipboardItem built synchronously with a Promise — Safari-safe)",
+   "pass": true,
+   "info": [
+    "image/png"
+   ]
+  },
+  {
+   "name": "copy path builds the ClipboardItem with a Promise inside the click (no await before it)",
+   "pass": true
+  },
+  {
+   "name": "MTF card: one of the 7 confluence states (own wording), coloured card, 5-zone gauge, needle 36·(zone−2)°, active arc (AUTH-127/128)",
+   "pass": true,
+   "info": {
+    "label": "Trái chiều",
+    "want": "Trái chiều",
+    "cls": "ch-mtf-card is-sideways",
+    "k": "sideways",
+    "rot": "rotate(0 100 100)",
+    "wantRot": "rotate(0 100 100)",
+    "arc": 2,
+    "z": 2,
+    "status": "live",
+    "live": true,
+    "dot": true,
+    "T": {
+     "live": "live",
+     "closed": "đóng cửa"
+    },
+    "sessionLive": true,
+    "arcs": 5,
+    "chips": "1H,4H,1D"
+   }
+  },
+  {
+   "name": "MTF header: live/closed status and pulsing dot follow the market session (AUTH-129)",
+   "pass": true,
+   "info": {
+    "label": "Trái chiều",
+    "want": "Trái chiều",
+    "cls": "ch-mtf-card is-sideways",
+    "k": "sideways",
+    "rot": "rotate(0 100 100)",
+    "wantRot": "rotate(0 100 100)",
+    "arc": 2,
+    "z": 2,
+    "status": "live",
+    "live": true,
+    "dot": true,
+    "T": {
+     "live": "live",
+     "closed": "đóng cửa"
+    },
+    "sessionLive": true,
+    "arcs": 5,
+    "chips": "1H,4H,1D"
+   }
+  },
+  {
    "name": "Indicator tab → \"Custom indicator / Pine\" opens the editor: Code / From Pine / Guide, 5 templates, slot note (AUTH-66/67/68)",
    "pass": true,
    "info": {
@@ -72,7 +880,7 @@
    "name": "Ctrl+Enter runs; a pasted AI answer is fence-stripped; the layer is added with its own pane and a summary (AUTH-70/80/83)",
    "pass": true,
    "info": {
-    "st": "✓ Vẽ 3 đường: RSI [khung 1] = 71.905 · 70 [khung 1] = 70 · 30 [khung 1] = 30 — đã thêm vào BTCUSDT 1h.",
+    "st": "✓ Vẽ 3 đường: RSI [khung 1] = 69.136 · 70 [khung 1] = 70 · 30 [khung 1] = 30 — đã thêm vào BTCUSDT 1h.",
     "code": "// RSI with 70 / 30 levels in its own pane\nfunction onInit(ctx) { ctx.params.len = 14; }\nfunction onBar(bar, ctx) {\n  ctx.plot(\"RSI\", ctx.ta.rsi(ctx.params.len), \"purple\", 1, 0, 2);\n  ctx.plot(\"70\", 70, \"gray\", 1, 2);\n  ctx.plot(\"30\", 30, \"gray\", 1, 2);\n}\n",
     "n": 1,
     "panes": 2,
@@ -84,7 +892,7 @@
    "pass": true,
    "info": {
     "name": "RSI test",
-    "v": "RSI 71.905"
+    "v": "RSI 69.136"
    }
   },
   {
@@ -103,7 +911,7 @@
    "pass": true,
    "info": {
     "msg": "Code chạy quá 8 giây nên đã bị dừng — gần như chắc chắn có vòng lặp không có điểm dừng, hoặc tính quá nặng trên mỗi nến.",
-    "ms": 8032,
+    "ms": 8034.399999976158,
     "after": 3
    }
   },
@@ -159,16 +967,16 @@
      "signalLimit": 5,
      "params": null
     },
-    "n": 16,
+    "n": 38,
     "pos": {
      "openTime": 1796101200,
      "entry": 60451.33,
      "side": 1
     },
-    "v": "🟢 LONG +1.60%",
+    "v": "🟢 LONG +1.27%",
     "own": true,
-    "want": "🟢 LONG +1.60%",
-    "sl": 429,
+    "want": "🟢 LONG +1.27%",
+    "sl": 838,
     "decl": [
      "EMA 20",
      "EMA 50"
@@ -179,7 +987,7 @@
    "name": "signal view \"last N\" trims trades and stop lines to the last 5 entries (AUTH-54)",
    "pass": true,
    "info": {
-    "all": 16,
+    "all": 38,
     "last": 5
    }
   },
@@ -204,6 +1012,256 @@
   },
   {
    "name": "the strategy slot persists in the cell state (AUTH-59)",
+   "pass": true
+  },
+  {
+   "name": "right-click on the empty chart opens the pane menu: alert @ price, scale, crosshair, toggles, clear, image, share, theme sync, settings (AUTH-4)",
+   "pass": true,
+   "info": [
+    "al-add",
+    "al-manage",
+    "al-lock",
+    "autoscale",
+    "scale",
+    "cross",
+    "vol",
+    "legend",
+    "hideInd",
+    "hideDraw",
+    "hideAlerts",
+    "clearDraw",
+    "clearAll",
+    "copyImg",
+    "dlImg",
+    "share",
+    "themeSync",
+    "settings"
+   ]
+  },
+  {
+   "name": "\"Add alert @ price ▲/▼\" creates an alert at the clicked price (AUTH-12/13)",
+   "pass": true,
+   "info": {
+    "label": "🔔 Thêm cảnh báo @ 81,719.99 ▲",
+    "al": {
+     "id": "6dwxv4bq",
+     "sym": "BTCUSDT",
+     "price": 81719.99,
+     "cond": "cross",
+     "note": "",
+     "repeat": false,
+     "active": true,
+     "created": 1796128329089,
+     "fired": 0
+    },
+    "want": "81,719.99"
+   }
+  },
+  {
+   "name": "right-click on an alert line offers \"Delete alert @ price\"",
+   "pass": true
+  },
+  {
+   "name": "…which deletes it",
+   "pass": true
+  },
+  {
+   "name": "Scale: Normal → Log → Percent cycles; Crosshair: Normal → Magnet cycles (AUTH-4)",
+   "pass": true,
+   "info": [
+    "log:normal:1",
+    "pct:normal:2",
+    "pct:magnet:2"
+   ]
+  },
+  {
+   "name": "\"Remove all indicators / overlays / strategy (n)\" counts them and clears everything but volume",
+   "pass": true,
+   "info": "🗑 Xóa hết chỉ báo / lớp phủ / chiến lược (2)"
+  },
+  {
+   "name": "RSI \"Show divergences\": pivots on the oscillator vs price, drawn on the RSI pane with Bull / Bear / H.Bull / H.Bear marks (AUTH-120)",
+   "pass": true,
+   "info": {
+    "has": true,
+    "same": true,
+    "attached": true,
+    "pane": 1,
+    "n": 56,
+    "kinds": [
+     "Bull",
+     "Bear",
+     "H.Bear",
+     "H.Bull"
+    ]
+   }
+  },
+  {
+   "name": "divergence on MACD / Stoch / OBV / MFI; \"Regular\" type suppresses hidden ones",
+   "pass": true,
+   "info": [
+    "MACD:true",
+    "STOCH:true",
+    "OBV:true",
+    "MFI:true"
+   ]
+  },
+  {
+   "name": "macro band: high-impact events from our economic-calendar snapshot, filtered to the pair's currencies, placed by time (AUTH-124)",
+   "pass": true,
+   "info": {
+    "ev": 119,
+    "high": 119,
+    "groups": 22,
+    "ccys": [
+     "USD",
+     "EUR"
+    ]
+   }
+  },
+  {
+   "name": "setting off (default) removes the band",
+   "pass": true
+  },
+  {
+   "name": "CVD from real trades (Binance taker-buy split + live aggTrades) in its own pane, candles aligned to bars and chained (AUTH-93)",
+   "pass": true,
+   "info": {
+    "n": 1000,
+    "aligned": true,
+    "chained": true,
+    "live": true,
+    "pane": 2,
+    "legend": true
+   }
+  },
+  {
+   "name": "CVD is only offered where real trades exist (not on gold / FX)",
+   "pass": true
+  },
+  {
+   "name": "share link carries sym, tf, chart type, indicators (changed params only) and drawings",
+   "pass": true,
+   "info": "http://localhost:4396/vi/tools/chart?sym=BTCUSDT&tf=4h&cs=ha&inds=W1siUlNJIix7Imxlbmd0aCI6MjF9XSxbIkVNQSJdXQ&draws=W3sidCI6InRsaW5lIiwicCI6W1sxNzk1NTY0ODAwLDU5NDIxLjg1XSxbMTc5NjA2ODgwMCw1OTYxMi43Nl1dLCJzIjp7ImNvbG9yIjoiLS1jb2xvci1hY2NlbnQiLCJ3aWR0aCI6Mn19XQ"
+  },
+  {
+   "name": "opening the link restores the chart once and cleans the URL (#57 / DELTA #13)",
+   "pass": true,
+   "info": {
+    "sym": "BTCUSDT",
+    "tf": "4h",
+    "type": "ha",
+    "inds": "VOL,RSI21,EMA",
+    "draws": "tline",
+    "q": ""
+   }
+  },
+  {
+   "name": "per-pane zoom / scroll memory per symbol · TF · type (bars from the right edge + span) (DELTA #13)",
+   "pass": true,
+   "info": {
+    "v": {
+     "k": "ETHUSDT|1h|candles",
+     "span": 45,
+     "off": 60
+    },
+    "r": {
+     "span": 45,
+     "off": 60
+    }
+   }
+  },
+  {
+   "name": "settings: volume up/down colours drive the volume bars; clock toggle hides the clock (#32)",
+   "pass": true,
+   "info": {
+    "volUp": "#123abc",
+    "col": "#123abc",
+    "clock": true,
+    "saved": false
+   }
+  },
+  {
+   "name": "\"Set as default\" applies to new panes (the default theme is read when a never-shown pane opens) (#32)",
+   "pass": true,
+   "info": {
+    "def": "#ffffff",
+    "c1": "#ffffff",
+    "seen": 1,
+    "c0": ""
+   }
+  },
+  {
+   "name": "context menu \"Sync theme to every chart\" copies the theme to all panes (AUTH-4)",
+   "pass": true
+  },
+  {
+   "name": "forex sessions: closed Fri 17:00 → Sun 17:00 New York (DST-aware), daily bar countdown to 17:00 NY",
+   "pass": true,
+   "info": {
+    "winterFriClose": true,
+    "sat": true,
+    "sunOpen": true,
+    "summerFriClose": true,
+    "dailyCd": true,
+    "nextChange": "2026-12-04T22:00:00.000Z"
+   }
+  },
+  {
+   "name": "XAUUSD is gated to forex hours: live dot / countdown only while the session is open; weekend bars shaded (DELTA #2)",
+   "pass": true,
+   "info": {
+    "kind": "fx",
+    "open": true,
+    "cd": true,
+    "live": true,
+    "closedBars": 289,
+    "shade": true
+   }
+  },
+  {
+   "name": "performance: 5000 bars + 9 indicators — rebuild 267 ms, frame median 16.7 ms, p95 16.8 ms",
+   "pass": true,
+   "info": {
+    "n": 5000,
+    "t": 267.2000000476837,
+    "med": 16.700000000000728,
+    "p95": 16.80000000000291
+   }
+  },
+  {
+   "name": "page hidden → every WebSocket closed and polls stopped; visible → resumed (C-DATA-5)",
+   "pass": true
+  },
+  {
+   "name": "EN page: English UI strings",
+   "pass": true
+  },
+  {
+   "name": "mobile 390: no horizontal scroll, chip watchlist, rail hidden, MTF pill, bottom nav (C-LAY-4)",
+   "pass": true,
+   "info": {
+    "sw": 390,
+    "chips": "flex",
+    "rail": "none",
+    "fab": "grid",
+    "nav": "grid"
+   }
+  },
+  {
+   "name": "mobile: tool strip + tap-tap draws a trend line",
+   "pass": true
+  },
+  {
+   "name": "mobile: MTF pill opens the multi-timeframe sheet",
+   "pass": true
+  },
+  {
+   "name": "mobile: chip strip switches symbol",
+   "pass": true
+  },
+  {
+   "name": "mobile: stacked panes (mobileN) for multi-chart layouts",
    "pass": true
   },
   {

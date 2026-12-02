@@ -1,8 +1,10 @@
 // /{lang}/bonus listing + /{lang}/bonus/<slug> detail pages. Data: src/data/promos/bonus.json (extracted from backcom.io SSR).
-import { loadData, esc, attr, icon, heroBand, crumbs, extAttrs, pageCss, pageJs, finish, seoCrumbs, period, brokerSeller } from './_shared.mjs';
+import { loadData, esc, attr, icon, ic3d, heroBand, crumbs, extAttrs, pageCss, pageJs, finish, seoCrumbs, period, brokerSeller } from './_shared.mjs';
 import { itemList, faqPage, promotion } from '../../lib/seo.mjs';
 
 const data = loadData('bonus.json');
+// Muse 3D icons for the three 'Bonus And Rebates' cells: broker pays the bonus / rebate via BackComTrader / both add up
+const CELL_IC = ['bc-ic-promo', 'bc-ic-rebate', 'bc-ic-coins'];
 const meta = loadData('meta.json');
 
 const spotCard = (s, eager) => `<article class="bn-spot" data-spot>
@@ -53,7 +55,7 @@ ${heroBand()}
   </section>
   <section class="bn-block" aria-labelledby="bnp-combo">
     <div class="pr-sec__head"><h2 id="bnp-combo" class="pr-h2">${esc(combo.h2)}</h2><a class="pr-link" href="${attr(combo.more.href)}">${esc(combo.more.text)} ${icon.arrow()}</a></div>
-    <ol class="bn-cells">${combo.cells.map((c) => `<li class="bn-cell"><span class="bn-num">${esc(c.n)}</span><h3>${esc(c.h)}</h3><p>${esc(c.p)}</p></li>`).join('')}</ol>
+    <ol class="bn-cells">${combo.cells.map((c, i) => `<li class="bn-cell"><div class="bn-cell__head"><span class="bn-num">${esc(c.n)}</span>${ic3d(CELL_IC[i] || 'bc-ic-promo', 56, 'bn-cell__ic')}</div><h3>${esc(c.h)}</h3><p>${esc(c.p)}</p></li>`).join('')}</ol>
   </section>
   <section class="bn-block" aria-labelledby="bnp-ended">
     <h2 id="bnp-ended" class="pr-h2">${esc(ended.h2)}</h2>

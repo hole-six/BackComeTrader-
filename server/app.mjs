@@ -1,0 +1,276 @@
+// App factory: wires config, SQLite, sessions, mailer, rate limiter and routes into one node:http request handler.
+import { createServer } from 'node:http';
+import { readFile, stat } from 'node:fs/promises';
+import { join, normalize, extname, sep } from 'node:path';
+import { randomBytes } from 'node:crypto';
+import { openDb } from './lib/db.mjs';
+import { deriveKey, sha256, unsign } from './lib/crypto.mjs';
+import { HttpError, parseCookies, securityHeaders, sendJson, fail, checkOrigin, clientIp } from './lib/http.mjs';
+import { Sessions } from './lib/sessions.mjs';
+import { RateLimiter } from './lib/ratelimit.mjs';
+import { Users } from './lib/users.mjs';
+import { Jwks } from './lib/google.mjs';
+import { Mailer } from './mail/sender.mjs';
+import { registerAuthRoutes } from './routes/auth.mjs';
+import { registerConsultRoutes } from './routes/consult.mjs';
+import { registerAdminRoutes } from './routes/admin.mjs';
+import { registerUserRoutes } from './routes/user.mjs';
+import { registerPublicRoutes } from './routes/public.mjs';
+import { registerTwoFactorRoutes } from './routes/twofa.mjs';
+import { registerAdminCoreRoutes } from './routes/admin-core.mjs';
+import { registerAdminFinanceRoutes } from './routes/admin-finance.mjs';
+import { registerAdminContentRoutes } from './routes/admin-content.mjs';
+import { Roles } from './lib/roles.mjs';
+import { Settings } from './lib/settings.mjs';
+import { Ledger } from './lib/ledger.mjs';
+import { Audit } from './lib/audit.mjs';
+import { Codes } from './lib/codes.mjs';
+import { Storage } from './lib/storage.mjs';
+import { Notifier } from './lib/notify.mjs';
+import { Telegram, Turnstile } from './lib/telegram.mjs';
+import { seedExchanges } from './lib/seed.mjs';
+import { Money } from './services/money.mjs';
+import { Affiliate } from './services/affiliate.mjs';
+import { Rewards } from './services/rewards.mjs';
+import { createIntegrations } from './integrations/index.mjs';
+import { Jobs } from './jobs.mjs';
+
+export const VERSION = '2.0.0';
+
+const MIME = {
+  '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8',
+  '.mjs': 'text/javascript; charset=utf-8', '.json': 'application/json; charset=utf-8', '.svg': 'image/svg+xml',
+  '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.webp': 'image/webp', '.gif': 'image/gif',
+  '.ico': 'image/x-icon', '.woff2': 'font/woff2', '.woff': 'font/woff', '.txt': 'text/plain; charset=utf-8',
+  '.md': 'text/markdown; charset=utf-8', '.xml': 'application/xml', '.webmanifest': 'application/manifest+json',
+};
+
+/**
+ * @param {object} o
+ * @param {object} o.config            from lib/config.mjs (buildConfig/loadConfig)
+ * @param {object} [o.mailTransport]   inject a fake nodemailer-like transport (tests)
+ * @param {Function} [o.now]           clock (tests)
+ * @param {Function} [o.fetchImpl]     fetch used for Google token/JWKS calls (tests)
+ */
+export function createApp({ config, mailTransport = null, now = Date.now, fetchImpl = globalThis.fetch, log = console, mailRetryDelays } = {}) {
+  let secret = config.sessionSecret;
+  if (!secret || secret.length < 32) {
+    log.warn?.('[config] SESSION_SECRET is missing or shorter than 32 chars: using a random one for this run (sessions end on restart). Run `node server/setup.mjs`.');
+    secret = randomBytes(48).toString('base64url');
+  }
+  const db = openDb(config.dbPath);
+  const keys = {
+    session: deriveKey(secret, 'session'),
+    oauth: deriveKey(secret, 'oauth'),
+    token: deriveKey(secret, 'token'),
+    codes: deriveKey(secret, 'codes'),
+    totp: deriveKey(secret, 'totp'),
+    viewAs: deriveKey(secret, 'view-as'),
+  };
+  const limiter = new RateLimiter({ now });
+  const sessions = new Sessions({ db, key: keys.session, secure: config.secureCookies, now });
+  const roles = new Roles({ adminEmails: config.adminEmails, rootEmail: config.rootAdminEmail, walletReviewers: config.walletReviewers || [] });
+  const users = new Users({ db, tokenKey: keys.token, adminEmails: config.adminEmails, roles, now });
+  const mailer = new Mailer({ db, config, transport: mailTransport, now, log, ...(mailRetryDelays ? { retryDelays: mailRetryDelays } : {}) });
+  const jwks = new Jwks({ url: config.google.jwksUrl, fetchImpl, now });
+  const startedAt = now();
+
+  const telegram = new Telegram({ token: config.telegram?.botToken, chatId: config.telegram?.adminChatId, fetchImpl });
+  const app = {
+    config, db, keys, limiter, sessions, users, mailer, jwks, now, fetchImpl, log, roles, telegram,
+    settings: new Settings({ db, now }),
+    ledger: new Ledger({ db, now }),
+    audit: new Audit({ db, now }),
+    codes: new Codes({ db, key: keys.codes, now }),
+    storage: new Storage({ db, dir: config.uploadDir, now }),
+    turnstile: new Turnstile({ secret: config.turnstile?.secret, siteKey: config.turnstile?.siteKey, fetchImpl }),
+    integrations: createIntegrations({ env: config.env || {}, fetchImpl, now }),
+  };
+  app.csrfExempt = new Set();
+  app.notifier = new Notifier({ db, mailer, telegram, now, log });
+  app.money = new Money(app);
+  app.affiliate = new Affiliate(app);
+  app.rewards = new Rewards(app);
+  seedExchanges(db, { now });
+
+  const routes = new Map(); // exact path -> {METHOD: handler}
+  const patterns = []; // [{path, re, keys, methods}] for paths with :params (and a trailing *rest)
+  const route = (method, path, handler) => {
+    if (!path.includes(':') && !path.includes('*')) {
+      if (!routes.has(path)) routes.set(path, {});
+      routes.get(path)[method] = handler;
+      return;
+    }
+    let p = patterns.find((x) => x.path === path);
+    if (!p) {
+      const keys = [];
+      const re = new RegExp('^' + path.split('/').map((seg) => {
+        if (seg.startsWith(':')) { keys.push(seg.slice(1)); return '([^/]+)'; }
+        if (seg.startsWith('*')) { keys.push(seg.slice(1)); return '(.+)'; }
+        return seg.replace(/[.+?^${}()|[\]\\]/g, '\\$&');
+      }).join('/') + '$');
+      p = { path, re, keys, methods: {} };
+      patterns.push(p);
+    }
+    p.methods[method] = handler;
+  };
+  const match = (path) => {
+    const exact = routes.get(path);
+    if (exact) return { methods: exact, params: {} };
+    for (const p of patterns) {
+      const m = p.re.exec(path);
+      if (m) {
+        const params = {};
+        p.keys.forEach((k, i) => { try { params[k] = decodeURIComponent(m[i + 1]); } catch { params[k] = m[i + 1]; } });
+        return { methods: p.methods, params };
+      }
+    }
+    return null;
+  };
+
+  route('GET', '/api/health', (ctx) => sendJson(ctx.res, 200, {
+    success: true,
+    message: null,
+    data: {
+      status: 'ok',
+      version: VERSION,
+      uptime_s: Math.round((now() - startedAt) / 1000),
+      google: config.google.configured ? 'configured' : 'not_configured',
+      mail: mailer.configured ? 'configured' : 'not_configured',
+    },
+  }));
+  registerAuthRoutes(route, app);
+  registerConsultRoutes(route, app);
+  registerAdminRoutes(route, app);
+  registerPublicRoutes(route, app);
+  registerUserRoutes(route, app);
+  registerTwoFactorRoutes(route, app);
+  registerAdminCoreRoutes(route, app);
+  registerAdminFinanceRoutes(route, app);
+  registerAdminContentRoutes(route, app);
+  app.jobs = new Jobs(app);
+
+  async function serveStatic(req, res, pathname) {
+    const root = normalize(config.staticDir);
+    let rel;
+    try { rel = decodeURIComponent(pathname); } catch { rel = '/'; }
+    const base = normalize(join(root, rel));
+    if (base !== root && !base.startsWith(root.endsWith(sep) ? root : root + sep)) return sendJson(res, 400, { success: false, message: 'bad_path', data: null });
+    for (const f of [base, join(base, 'index.html'), base + '.html']) {
+      try {
+        if ((await stat(f)).isFile()) {
+          const body = await readFile(f);
+          res.writeHead(200, { 'Content-Type': MIME[extname(f).toLowerCase()] || 'application/octet-stream', 'Content-Length': body.length });
+          return res.end(req.method === 'HEAD' ? undefined : body);
+        }
+      } catch { /* try next */ }
+    }
+    try {
+      const body = await readFile(join(root, '404.html'));
+      res.writeHead(404, { 'Content-Type': 'text/html; charset=utf-8' });
+      return res.end(body);
+    } catch {
+      res.writeHead(404, { 'Content-Type': 'text/plain' });
+      return res.end('Not found');
+    }
+  }
+
+  async function handler(req, res) {
+    let url;
+    try { url = new URL(req.url, config.appOrigin); } catch { return sendJson(res, 400, { success: false, message: 'bad_url', data: null }); }
+    const path = url.pathname.length > 1 ? url.pathname.replace(/\/+$/, '') : url.pathname;
+
+    if (!path.startsWith('/api/') && path !== '/api') {
+      if (config.staticDir && (req.method === 'GET' || req.method === 'HEAD')) return serveStatic(req, res, url.pathname);
+      return sendJson(res, 404, { success: false, message: 'not_found', data: null });
+    }
+
+    securityHeaders(res, config.secureCookies);
+    const ip = clientIp(req, config.trustProxy);
+    const g = limiter.hit('api:' + ip, config.rateLimitPerMin || 600, 60_000);
+    if (!g.allowed) return fail(res, 429, 'too_many_requests', null, { retry_after: g.retryAfter }, { 'Retry-After': String(g.retryAfter) });
+    const found = match(path);
+    if (!found) return fail(res, 404, 'not_found');
+    const { methods, params } = found;
+    let method = req.method === 'HEAD' ? 'GET' : req.method;
+    // Laravel-style method spoofing used by the source admin for multipart updates: POST /x/{id}?_method=PUT
+    const spoof = String(url.searchParams.get('_method') || '').toUpperCase();
+    if (method === 'POST' && ['PUT', 'PATCH', 'DELETE'].includes(spoof)) method = spoof;
+    const h = methods[method];
+    if (!h) {
+      res.setHeader('Allow', Object.keys(methods).join(', '));
+      return fail(res, 405, 'method_not_allowed');
+    }
+    // CSRF: every state-changing request must come from our own origin. No CORS headers are ever sent.
+    // Machine endpoints that carry their own bearer token (app.csrfExempt) skip the Origin check.
+    if (method !== 'GET' && !app.csrfExempt.has(path) && !checkOrigin(req, config.appOrigin)) return fail(res, 403, 'bad_origin');
+
+    const cookies = parseCookies(req.headers.cookie);
+    let session; // resolved lazily, once
+    // View-as (admin impersonation): a signed, 30-minute, read-only cookie; /api/user/* then answers as the target user,
+    // and only for the admin's own session.
+    let viewAs = null;
+    const vaRaw = cookies[config.secureCookies ? '__Host-bct_viewas' : 'bct_viewas'];
+    if (vaRaw) {
+      const tok = unsign(keys.viewAs, vaRaw);
+      const row = tok ? db.prepare('SELECT * FROM view_as_tokens WHERE token_hash = ?').get(sha256(tok)) : null;
+      if (row && !row.ended_at && row.expires_at > now()) viewAs = { ...row, raw: tok };
+    }
+    const ctx = {
+      req, res, url, cookies, params, viewAs, path,
+      ip,
+      ua: String(req.headers['user-agent'] || ''),
+      session() {
+        if (session === undefined) session = sessions.resolve(req, res, cookies);
+        return session;
+      },
+      user() {
+        const s = ctx.session();
+        if (!s) return null;
+        if (viewAs && path.startsWith('/api/user/') && s.user_id === viewAs.admin_id) {
+          const t = users.byId(viewAs.user_id);
+          return t && t.status === 'active' ? t : null;
+        }
+        const u = users.byId(s.user_id);
+        return u && u.status === 'active' ? u : null;
+      },
+    };
+    if (viewAs && method !== 'GET' && path.startsWith('/api/user/')) return fail(res, 403, 'view_as_read_only');
+    try {
+      await h(ctx);
+    } catch (e) {
+      if (res.headersSent) { res.destroy(); return; }
+      if (e instanceof HttpError) {
+        return fail(res, e.status, e.message, e.extra.errors || null, e.extra.data ?? null, e.extra.headers || {});
+      }
+      if (e && e.code === 'ERR_SQLITE_ERROR' && /UNIQUE constraint failed/.test(e.message)) return fail(res, 409, 'conflict');
+      log.error?.('[api] unhandled error on', req.method, path, e);
+      fail(res, 500, 'server_error');
+    }
+  }
+
+  const server = createServer({ requestTimeout: 30_000, headersTimeout: 15_000 }, (req, res) => {
+    handler(req, res).catch((e) => {
+      log.error?.('[api] fatal handler error', e);
+      if (!res.headersSent) fail(res, 500, 'server_error');
+    });
+  });
+  server.keepAliveTimeout = 5_000;
+
+  const sweeper = setInterval(() => {
+    try { sessions.sweep(); users.sweep(); } catch (e) { log.error?.('[sweep]', e.message); }
+  }, 3600_000);
+  sweeper.unref();
+
+  async function close() {
+    clearInterval(sweeper);
+    app.jobs?.stop();
+    limiter.close();
+    await mailer.stop();
+    await new Promise((r) => server.close(() => r()));
+    server.closeAllConnections?.();
+    db.close();
+  }
+
+  return { ...app, server, handler, route, close };
+}

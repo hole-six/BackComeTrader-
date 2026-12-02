@@ -1,0 +1,20 @@
+{
+  "_note": "DEMO DATA for BackComTrader /app (builder 2: referral). Fake friends, fake volumes.",
+  "GET /user/referral/reward-summary": {
+    "success": true, "message": "Reward summary retrieved successfully",
+    "data": {
+      "total_referred_users": 4, "total_volume": 16450000, "total_reward": 130, "claimed_reward": 100, "pending_reward": 30,
+      "referral_config": { "referral_reward_per_million": 10, "referral_max_volume_millions": 10, "min_volume": 1000000 }
+    }
+  },
+  "GET /user/referral/referred-users": {
+    "success": true, "message": "Referred users retrieved successfully",
+    "data": [
+      { "id": 1, "name": "Demo Friend A", "uid": "D1000234", "total_volume": 12000000, "date_joined": "2026-09-14T08:00:00Z" },
+      { "id": 2, "name": "Demo Friend B", "uid": "D1000871", "total_volume": 2500000, "date_joined": "2026-10-03T08:00:00Z" },
+      { "id": 3, "name": "Demo Friend C", "uid": "D1001402", "total_volume": 1950000, "date_joined": "2026-11-02T08:00:00Z" },
+      { "id": 4, "name": "Demo Friend D", "uid": "D1002005", "total_volume": 0, "date_joined": "2026-11-28T08:00:00Z" }
+    ]
+  },
+  "POST /user/referral/claim-reward": { "success": true, "message": "Reward claimed", "data": { "amount": 30 } }
+}

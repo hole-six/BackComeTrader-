@@ -1,0 +1,58 @@
+// User notifications: an in-app row (the bell, GET /api/user/notifications), an optional e-mail through the outbox,
+// and optional Telegram pings to the admin chat. All channels are best-effort; the in-app row is the record.
+const TITLES = {
+  transaction_approved: { vi: 'Giao dịch đã được duyệt', en: 'Transaction approved' },
+  transaction_rejected: { vi: 'Giao dịch bị từ chối', en: 'Transaction rejected' },
+  withdraw_pending: { vi: 'Đã nhận yêu cầu rút tiền', en: 'Withdrawal request received' },
+  transaction_completed: { vi: 'Rút tiền hoàn tất', en: 'Withdrawal completed' },
+  cashback: { vi: 'Đã cộng hoàn phí', en: 'Rebate credited' },
+  deposit: { vi: 'Ví được cộng tiền', en: 'Wallet credited' },
+  deduct: { vi: 'Ví bị trừ tiền', en: 'Wallet debited' },
+  exchange_approved: { vi: 'Kết nối sàn đã được duyệt', en: 'Exchange link approved' },
+  exchange_rejected: { vi: 'Kết nối sàn bị từ chối', en: 'Exchange link rejected' },
+  forex_approved: { vi: 'Tài khoản forex đã được duyệt', en: 'Forex account approved' },
+  forex_rejected: { vi: 'Tài khoản forex bị từ chối', en: 'Forex account rejected' },
+  ticket_reply: { vi: 'Hỗ trợ đã trả lời', en: 'Support replied' },
+  wallet_verified: { vi: 'Ví đã được xác minh', en: 'Wallet verified' },
+  wallet_rejected: { vi: 'Ví chưa được xác minh', en: 'Wallet not verified' },
+  reward: { vi: 'Cập nhật đổi thưởng', en: 'Reward update' },
+  referral_reward: { vi: 'Thưởng giới thiệu', en: 'Referral reward' },
+  announcement: { vi: 'Thông báo', en: 'Announcement' },
+};
+
+export class Notifier {
+  constructor({ db, mailer, telegram = null, now = Date.now, log = console }) {
+    this.db = db;
+    this.mailer = mailer;
+    this.telegram = telegram;
+    this.now = now;
+    this.log = log;
+    this.q = {
+      ins: db.prepare('INSERT INTO notifications (user_id, type, title, message, link, exchange_id, created_at) VALUES (?,?,?,?,?,?,?)'),
+    };
+  }
+
+  title(type, locale) {
+    const t = TITLES[type];
+    return t ? t[locale === 'en' ? 'en' : 'vi'] : type;
+  }
+
+  /** In-app notification. */
+  inApp(user, type, message, { link = null, exchangeId = null, title = null } = {}) {
+    this.q.ins.run(user.id, type, title || this.title(type, user.locale), String(message).slice(0, 1000), link, exchangeId, this.now());
+  }
+
+  /** In-app + e-mail (only when the user keeps e-mail notifications on, or `force` for security/money mails). */
+  user(user, type, message, { link, exchangeId, mail, force = false } = {}) {
+    this.inApp(user, type, message, { link, exchangeId });
+    if (mail && (force || user.email_notifications)) {
+      this.mailer.trySend(mail.template, { to: user.email, locale: user.locale, data: { name: user.name, ...mail.data } });
+    }
+  }
+
+  /** Telegram ping to the admin chat (TELEGRAM_BOT_TOKEN + TELEGRAM_ADMIN_CHAT_ID). Fire and forget. */
+  admin(text) {
+    if (!this.telegram?.configured) return;
+    this.telegram.send(text).catch((e) => this.log.warn?.('[telegram]', e.message));
+  }
+}

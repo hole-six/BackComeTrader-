@@ -1,0 +1,2418 @@
+{
+ "generated": "2026-12-01",
+ "base": "same-origin /api (axios baseURL \"/api\", JSON, validateStatus always true, Authorization: Bearer <token cookie>, X-Locale: vi|en from <html lang>)",
+ "redaction": "response shapes are structural; personal values are placeholders",
+ "counts": {
+  "endpoints": 113,
+  "observed": 35,
+  "writes": 63
+ },
+ "endpoints": [
+  {
+   "method": "GET",
+   "path": "/api/user/me",
+   "usedBy": "auth hook (_app)",
+   "request": null,
+   "observed": false,
+   "response": "current user; fallback localStorage user_info",
+   "notes": "current user; fallback localStorage user_info"
+  },
+  {
+   "method": "GET",
+   "path": "/api/user/profile",
+   "usedBy": "dashboard, withdraw, settings/profile, layout",
+   "request": null,
+   "observed": true,
+   "query": [],
+   "status": [
+    200
+   ],
+   "response": {
+    "success": "boolean(true)",
+    "message": "null",
+    "data": {
+     "id": "number(682)",
+     "uid": "string<uid:redacted>",
+     "name": "string<name:redacted>",
+     "email": "string<email:redacted>",
+     "role": "string(\"user\")",
+     "status": "string(\"active\")",
+     "country": "string(\"VN\")",
+     "first_name": "string<first_name:redacted>",
+     "last_name": "string<last_name:redacted>",
+     "avatar": "null",
+     "referral_code": "string<referral_code:redacted>",
+     "referred_by": "null",
+     "phone": "null",
+     "zalo": "null",
+     "facebook": "null",
+     "address": "null",
+     "gender": "null",
+     "birth": "null",
+     "email_notifications": "boolean(true)",
+     "telegram_id": "null",
+     "telegram_username": "null",
+     "email_verified_at": "string(\"2026-12-01 05:40:25\")",
+     "two_factor_enabled": "boolean(false)",
+     "created_at": "string(\"2026-12-01 05:40:24\")",
+     "updated_at": "string(\"2026-12-01 11:34:22\")",
+     "tier": "null",
+     "referral_reward_per_million": "null",
+     "referral_max_volume_millions": "null"
+    }
+   },
+   "notes": "profile incl. email_verified_at, two_factor_enabled, tier, telegram_id, referral_code"
+  },
+  {
+   "method": "PUT",
+   "path": "/api/user/profile",
+   "usedBy": "settings/profile",
+   "request": "{ first_name, last_name, country }",
+   "observed": false,
+   "response": "write (not exercised: read-only session)",
+   "notes": "write (not exercised: read-only session)"
+  },
+  {
+   "method": "POST",
+   "path": "/api/user/avatar",
+   "usedBy": "settings/profile",
+   "request": "multipart avatar (image/jpeg|png|webp) or { avatar_key } from library",
+   "observed": false,
+   "response": "write (not exercised: read-only session)",
+   "notes": "write (not exercised: read-only session)"
+  },
+  {
+   "method": "DELETE",
+   "path": "/api/user/avatar",
+   "usedBy": "settings/profile",
+   "request": null,
+   "observed": false,
+   "response": "write (not exercised: read-only session)",
+   "notes": "write (not exercised: read-only session)"
+  },
+  {
+   "method": "GET",
+   "path": "/api/countries",
+   "usedBy": "settings/profile, register, complete-profile",
+   "request": null,
+   "observed": true,
+   "query": [],
+   "status": [
+    200
+   ],
+   "response": {
+    "success": "boolean(true)",
+    "message": "null",
+    "data": [
+     {
+      "code": "string(\"BB\"|\"BY\"|\"BE\"|\"BZ\"|\"BJ\"|\"BM\"|\"BT\")",
+      "name": "string(\"Barbados\"|\"Belarus\"|\"Belgium\"|\"Belize\"|\"Benin\"|\"Bermuda\"|\"Bhutan\")"
+     },
+     "len=229"
+    ]
+   },
+   "notes": "country list"
+  },
+  {
+   "method": "GET",
+   "path": "/api/user/dashboard/stats",
+   "usedBy": "dashboard",
+   "request": null,
+   "observed": true,
+   "query": [],
+   "status": [
+    200,
+    500
+   ],
+   "response": {
+    "success": "boolean(…)",
+    "message": "null | null | string(\"Server Error\") | null | null | null",
+    "data": {
+     "total_volume": {
+      "value": "number(…)",
+      "change": "number(0)"
+     },
+     "total_cashback": {
+      "value": "number(…)",
+      "change": "number(0)"
+     },
+     "pending_cashback": {
+      "value": "number(…)",
+      "change": "number(0)"
+     },
+     "connected_exchanges": {
+      "value": "number(…)",
+      "total": "number(415)"
+     }
+    }
+   },
+   "notes": "total_volume, total_cashback, pending_cashback {value,change}, connected_exchanges {value,total}"
+  },
+  {
+   "method": "GET",
+   "path": "/api/user/dashboard/cashback-chart",
+   "usedBy": "dashboard chart",
+   "request": "?period=3m|6m|1y [&exchange_id]",
+   "observed": true,
+   "query": [
+    "period"
+   ],
+   "status": [
+    200,
+    500
+   ],
+   "response": {
+    "success": "boolean(…)",
+    "message": "null | null | string(\"Server Error\") | null | null | null",
+    "data": [
+     {
+      "month": "string(\"Dec 2026\"|\"Nov 2026\"|\"Oct 2026\"|\"Sep 2026\"|\"Aug 2026\"|\"Jul 2026\")",
+      "total": "number(…)",
+      "exchanges": [
+       {
+        "name": "string(\"OKX\"|\"Bybit\"|\"Bitget\"|\"BingX\"|\"KuCoin\")",
+        "value": "number(…)"
+       },
+       "len=5"
+      ]
+     },
+     "len=6"
+    ]
+   },
+   "notes": "data[] {month:\"Mon YYYY\", total, exchanges[{name,value}]}"
+  },
+  {
+   "method": "GET",
+   "path": "/api/user/dashboard/volume-chart",
+   "usedBy": "service only (no caller found in user pages)",
+   "request": "?period&exchange_id",
+   "observed": false,
+   "response": "static only",
+   "notes": "static only"
+  },
+  {
+   "method": "GET",
+   "path": "/api/campaigns",
+   "usedBy": "dashboard For You, campaigns page",
+   "request": "?exchange_id",
+   "observed": true,
+   "query": [],
+   "status": [
+    200
+   ],
+   "response": {
+    "success": "boolean(true)",
+    "message": "null",
+    "data": {
+     "campaigns": [
+      {
+       "id": "number(…)",
+       "exchange_id": "number(10)",
+       "exchange_name": "string(\"Backcom\")",
+       "exchange": {
+        "id": "number(10)",
+        "order_id": "null",
+        "name": "string(\"Backcom\")",
+        "ref_code": "null",
+        "slug": "string(\"backcom\")",
+        "broker_type": "string(\"crypto\")",
+        "allow_connect": "number(1)",
+        "logo": "string(\"https://app.backcom.io/storage/exchanges/68cc10e18d53c.png\")",
+        "tutorialUrl": "string(\"/blog/how-to-connect-backcom\")",
+        "uuidGuideUrl": "null",
+        "description": "string(\"Backcom\")",
+        "auto_rate": "number(0)",
+        "manual_rate": "number(0)",
+        "spot_maker_fee": "number(0)",
+        "spot_taker_fee": "number(0)",
+        "future_maker_fee": "number(0)",
+        "future_taker_fee": "number(0)",
+        "volume_24h": "number(0)",
+        "active_trader": "number(0)",
+        "detail": "null",
+        "rating": "number(5)",
+        "auto_link": "string(\"https://app.backcom.io/admin/exchanges/add\")",
+        "connection_fields": "null",
+        "created_at": "string(\"2025-09-18 14:02:09\")",
+        "updated_at": "string(\"2025-09-18 14:02:09\")"
+       },
+       "title": "string(\"Refer Friends – Earn Up to $100 per Referral\"|\"Launch of Reward Hub – Earn Points, Redeem Awesome Rewards\")",
+       "title_vi": "string(\"Giới Thiệu Bạn Bè - Nhận Lên Tới $100/Lượt Giới Thiệu\"|\"Ra Mắt Reward Hub – Tích Lũy Point Đổi Quà Cực Chất\")",
+       "thumbnail": "string(\"/storage/campaigns/696ee53d15d70.png\"|\"/storage/campaigns/696ee42be737e.png\")",
+       "thumbnail_vi": "string(\"/storage/campaigns/696ee556058a2.png\"|\"/storage/campaigns/691cbc5b897b2.png\")",
+       "link_to_post": "string(\"https://app.backcom.io/dashboard/referral\"|\"https://app.backcom.io/dashboard/tasks\")",
+       "description": "string(\"Invite your friends to join Backcom.io and earn rewards o...\"|\"Backcom.io officially launches the Reward Hub – where you...\")",
+       "description_vi": "string(\"Giới thiệu bạn bè tham gia hoàn phí - nhận thưởng lên tới...\"|\"Backcom.io chính thức cho ra mắt Reward Hub - nơi anh em ...\")",
+       "content": "string(\"<h3>👥 Giới Thiệu Bạn Bè – Nhận Tới <strong>$100 Mỗi Ngườ...\") | null",
+       "content_vi": "string(\"<h3>👥 Giới Thiệu Bạn Bè – Nhận Tới <strong>$100 Mỗi Ngườ...\") | null",
+       "tag": "string(\"Backcom\")",
+       "start_date": "string(\"2026-01-01 00:00:00\")",
+       "end_date": "string(\"2026-12-31 00:00:00\")",
+       "created_at": "string(\"2025-07-30 03:04:34\")"
+      },
+      "len=2"
+     ],
+     "pagination": {
+      "total": "number(2)",
+      "count": "number(2)",
+      "per_page": "number(15)",
+      "current_page": "number(1)",
+      "total_pages": "number(1)",
+      "links": {
+       "next": "null",
+       "prev": "null"
+      }
+     }
+    }
+   },
+   "notes": "data.campaigns[] (filtered tag==\"Backcom\" on dashboard)"
+  },
+  {
+   "method": "GET",
+   "path": "/api/user/transactions/summary",
+   "usedBy": "dashboard, transactions, withdraw",
+   "request": "?page&per_page(200 | 5)&type=withdraw",
+   "observed": true,
+   "query": [
+    "page",
+    "per_page",
+    "type"
+   ],
+   "status": [
+    200,
+    500
+   ],
+   "response": {
+    "success": "boolean(…)",
+    "message": "string(\"Success.\"|\"Server Error\")",
+    "data": {
+     "transactions": {
+      "data": [
+       {
+        "id": "number(…)",
+        "transaction_id": "string(\"TX-SAMPLE-1\"|\"TX-SAMPLE-2\"|\"TX-SAMPLE-3\"|\"TX-SAMPLE-4\")",
+        "type": "string(\"cashback\"|\"withdraw\"|\"referral_reward\")",
+        "amount": "string(\"42.10\"|\"100.00\"|\"10.00\"|\"18.75\")",
+        "status": "string(\"completed\"|\"pending\"|\"approved\"|\"rejected\")",
+        "created_at": "string(\"2026-11-30T12:07:08.079Z\"|\"2026-11-29T12:07:08.079Z\"|\"2026-11-28T12:07:08.079Z\"|\"2026-11-26T12:07:08.079Z\")",
+        "exchange": {
+         "name": "string(\"OKX\"|\"Bybit\")",
+         "logo": "null"
+        },
+        "note": "string(\"2026-11-01 ~ 2026-11-07\")",
+        "detail": "string(\"{\\\"|\":\\\"|\",\\\"|\"}\")"
+       },
+       "len=4"
+      ],
+      "pagination": {
+       "total": "number(…)",
+       "count": "number(…)",
+       "per_page": "number(…)",
+       "current_page": "number(1)",
+       "total_pages": "number(1)",
+       "links": {
+        "next": "null",
+        "prev": "null"
+       }
+      }
+     },
+     "summary": {
+      "by_type": [
+       "<empty>"
+      ],
+      "withdraw": {
+       "completed": "number(…)",
+       "pending": "number(…)"
+      },
+      "balance": {
+       "current": "string(\"0.00\"|\"512.40\")",
+       "total_earned": "number(…)"
+      },
+      "total_volume": "number(…)"
+     }
+    }
+   },
+   "notes": "data.summary {balance{current,total_earned}, withdraw{completed,pending}, by_type, total_volume} + data.transactions {data[], pagination}"
+  },
+  {
+   "method": "GET",
+   "path": "/api/user/transactions",
+   "usedBy": "service",
+   "request": "params",
+   "observed": false,
+   "response": "list (older service)",
+   "notes": "list (older service)"
+  },
+  {
+   "method": "POST",
+   "path": "/api/user/transactions",
+   "usedBy": "withdraw",
+   "request": "{ type:\"withdraw\", amount, detail: JSON.stringify({name,network,address}), whitelist_address_id }",
+   "observed": false,
+   "response": "write (not exercised: read-only session); triggers email OTP (5 min)",
+   "notes": "write (not exercised: read-only session); triggers email OTP (5 min)"
+  },
+  {
+   "method": "POST",
+   "path": "/api/user/withdraw/verify-otp",
+   "usedBy": "withdraw OTP modal",
+   "request": "{ otp, email, two_factor_code? }",
+   "observed": false,
+   "response": "write (not exercised: read-only session); errors.otp / errors.two_factor_code",
+   "notes": "write (not exercised: read-only session); errors.otp / errors.two_factor_code"
+  },
+  {
+   "method": "POST",
+   "path": "/api/user/withdraw/resend-otp",
+   "usedBy": "withdraw OTP modal",
+   "request": "{ type:\"withdraw\", email, two_factor_code? }",
+   "observed": false,
+   "response": "write (not exercised: read-only session)",
+   "notes": "write (not exercised: read-only session)"
+  },
+  {
+   "method": "GET",
+   "path": "/api/transactions/{id}",
+   "usedBy": "transaction detail (on-chain proof)",
+   "request": null,
+   "observed": false,
+   "response": "static only",
+   "notes": "static only"
+  },
+  {
+   "method": "GET",
+   "path": "/api/user/networks",
+   "usedBy": "withdraw, settings/wallets",
+   "request": null,
+   "observed": true,
+   "query": [],
+   "status": [
+    200
+   ],
+   "response": {
+    "success": "boolean(true)",
+    "message": "string(\"Success.\")",
+    "data": {
+     "tron": {
+      "name": "string(\"TRON (TRC20)\")",
+      "chain": "string(\"TRX\")",
+      "min_amount": "number(10)",
+      "fee": "number(2.5)",
+      "image": "string(\"images/networks/trx.png\")",
+      "status": "string(\"active\")",
+      "image_url": "string(\"https://app.backcom.io/images/networks/trx.png\")"
+     },
+     "bsc": {
+      "name": "string(\"BSC (BEP20)\")",
+      "chain": "string(\"BSC\")",
+      "min_amount": "number(10)",
+      "fee": "number(1)",
+      "image": "string(\"images/networks/bsc.png\")",
+      "status": "string(\"active\")",
+      "image_url": "string(\"https://app.backcom.io/images/networks/bsc.png\")"
+     },
+     "bybit_internal_transfer": {
+      "name": "string(\"Bybit UID\")",
+      "chain": "string(\"Internal Transfer\")",
+      "min_amount": "number(10)",
+      "fee": "number(0)",
+      "image": "string(\"images/networks/bybit.png\")",
+      "status": "string(\"active\")",
+      "image_url": "string(\"https://app.backcom.io/images/networks/bybit.png\")"
+     },
+     "binance_internal_transfer": {
+      "name": "string(\"Binance UID\")",
+      "chain": "string(\"Internal Transfer\")",
+      "min_amount": "number(10)",
+      "fee": "number(0)",
+      "image": "string(\"images/networks/binance.png\")",
+      "status": "string(\"active\")",
+      "image_url": "string(\"https://app.backcom.io/images/networks/binance.png\")"
+     },
+     "okx_internal_transfer": {
+      "name": "string(\"OKX UID\")",
+      "chain": "string(\"Internal Transfer\")",
+      "min_amount": "number(10)",
+      "fee": "number(0)",
+      "image": "string(\"images/networks/okx.png\")",
+      "status": "string(\"active\")",
+      "image_url": "string(\"https://app.backcom.io/images/networks/okx.png\")"
+     },
+     "mexc_internal_transfer": {
+      "name": "string(\"MEXC UID\")",
+      "chain": "string(\"Internal Transfer\")",
+      "min_amount": "number(10)",
+      "fee": "number(0)",
+      "image": "string(\"images/networks/mexc.png\")",
+      "status": "string(\"active\")",
+      "image_url": "string(\"https://app.backcom.io/images/networks/mexc.png\")"
+     },
+     "bingx_internal_transfer": {
+      "name": "string(\"BingX UID\")",
+      "chain": "string(\"Internal Transfer\")",
+      "min_amount": "number(10)",
+      "fee": "number(0)",
+      "image": "string(\"images/networks/bingx.png\")",
+      "status": "string(\"active\")",
+      "image_url": "string(\"https://app.backcom.io/images/networks/bingx.png\")"
+     },
+     "bitget_internal_transfer": {
+      "name": "string(\"Bitget UID\")",
+      "chain": "string(\"Internal Transfer\")",
+      "min_amount": "number(10)",
+      "fee": "number(0)",
+      "image": "string(\"images/networks/bitget.png\")",
+      "status": "string(\"active\")",
+      "image_url": "string(\"https://app.backcom.io/images/networks/bitget.png\")"
+     },
+     "gateio_internal_transfer": {
+      "name": "string(\"Gate.io UID\")",
+      "chain": "string(\"Internal Transfer\")",
+      "min_amount": "number(10)",
+      "fee": "number(0)",
+      "image": "string(\"storage/exchanges/6963d56f1064a.png\")",
+      "status": "string(\"active\")",
+      "image_url": "string(\"https://app.backcom.io/storage/exchanges/6963d56f1064a.png\")"
+     },
+     "kucoin_internal_transfer": {
+      "name": "string(\"KuCoin UID\")",
+      "chain": "string(\"Internal Transfer\")",
+      "min_amount": "number(10)",
+      "fee": "number(0)",
+      "image": "string(\"images/networks/kucoin.png\")",
+      "status": "string(\"active\")",
+      "image_url": "string(\"https://app.backcom.io/images/networks/kucoin.png\")"
+     },
+     "aptos": {
+      "name": "string(\"Aptos Chain\")",
+      "chain": "string(\"Aptos\")",
+      "min_amount": "number(10)",
+      "fee": "number(0.5)",
+      "image": "string(\"images/networks/aptos.png\")",
+      "status": "string(\"active\")",
+      "image_url": "string(\"https://app.backcom.io/images/networks/aptos.png\")"
+     },
+     "solana": {
+      "name": "string(\"Solana Chain\")",
+      "chain": "string(\"Solana\")",
+      "min_amount": "number(10)",
+      "fee": "number(0.5)",
+      "image": "string(\"images/networks/sol.png\")",
+      "status": "string(\"active\")",
+      "image_url": "string(\"https://app.backcom.io/images/networks/sol.png\")"
+     }
+    }
+   },
+   "notes": "object map key -> {name, chain, min_amount, fee, image, status, image_url}; *_internal_transfer = exchange UID"
+  },
+  {
+   "method": "GET",
+   "path": "/api/user/chains",
+   "usedBy": "settings/wallets",
+   "request": null,
+   "observed": false,
+   "response": "static only",
+   "notes": "static only"
+  },
+  {
+   "method": "GET",
+   "path": "/api/user/whitelist-addresses",
+   "usedBy": "withdraw, settings/wallets",
+   "request": null,
+   "observed": true,
+   "query": [],
+   "status": [
+    200
+   ],
+   "response": {
+    "success": "boolean(true)",
+    "message": "null",
+    "data": [
+     "<empty>"
+    ]
+   },
+   "notes": "data[] {id,address,network,label,is_active}"
+  },
+  {
+   "method": "POST",
+   "path": "/api/user/whitelist-addresses",
+   "usedBy": "settings/wallets",
+   "request": "{ chain, address, label }",
+   "observed": false,
+   "response": "write (not exercised: read-only session)",
+   "notes": "write (not exercised: read-only session)"
+  },
+  {
+   "method": "POST",
+   "path": "/api/user/whitelist-addresses/batch",
+   "usedBy": "settings/wallets",
+   "request": "{ addresses[] }",
+   "observed": false,
+   "response": "write (not exercised: read-only session)",
+   "notes": "write (not exercised: read-only session)"
+  },
+  {
+   "method": "POST",
+   "path": "/api/user/whitelist-addresses/verify-otp",
+   "usedBy": "settings/wallets",
+   "request": "{ otp }",
+   "observed": false,
+   "response": "write (not exercised: read-only session)",
+   "notes": "write (not exercised: read-only session)"
+  },
+  {
+   "method": "PUT",
+   "path": "/api/user/whitelist-addresses/{id}",
+   "usedBy": "settings/wallets",
+   "request": "{ label }",
+   "observed": false,
+   "response": "write (not exercised: read-only session)",
+   "notes": "write (not exercised: read-only session)"
+  },
+  {
+   "method": "DELETE",
+   "path": "/api/user/whitelist-addresses/{id}",
+   "usedBy": "settings/wallets",
+   "request": null,
+   "observed": false,
+   "response": "write (not exercised: read-only session)",
+   "notes": "write (not exercised: read-only session)"
+  },
+  {
+   "method": "DELETE",
+   "path": "/api/user/whitelist-addresses/batch",
+   "usedBy": "settings/wallets",
+   "request": "{ ids[] }",
+   "observed": false,
+   "response": "write (not exercised: read-only session)",
+   "notes": "write (not exercised: read-only session)"
+  },
+  {
+   "method": "GET",
+   "path": "/api/user/wallet-reviews",
+   "usedBy": "settings/wallets",
+   "request": null,
+   "observed": true,
+   "query": [],
+   "status": [
+    200
+   ],
+   "response": {
+    "success": "boolean(true)",
+    "message": "null",
+    "data": [
+     "<empty>"
+    ],
+    "limits": {
+     "max_mb": "number(60)",
+     "max_seconds": "number(120)"
+    }
+   },
+   "notes": "data[] + limits {max_mb, max_seconds}"
+  },
+  {
+   "method": "POST",
+   "path": "/api/user/wallet-reviews",
+   "usedBy": "settings/wallets",
+   "request": "{ whitelist_address_id }",
+   "observed": false,
+   "response": "write (not exercised: read-only session)",
+   "notes": "write (not exercised: read-only session)"
+  },
+  {
+   "method": "POST",
+   "path": "/api/user/wallet-reviews/{id}/code",
+   "usedBy": "settings/wallets",
+   "request": null,
+   "observed": false,
+   "response": "write (not exercised: read-only session); returns verification phrase",
+   "notes": "write (not exercised: read-only session); returns verification phrase"
+  },
+  {
+   "method": "POST",
+   "path": "/api/user/wallet-reviews/{id}/video",
+   "usedBy": "settings/wallets",
+   "request": "multipart video (mp4|quicktime <= max_mb)",
+   "observed": false,
+   "response": "write (not exercised: read-only session)",
+   "notes": "write (not exercised: read-only session)"
+  },
+  {
+   "method": "GET",
+   "path": "/api/user/wallet",
+   "usedBy": "tasks, rewards",
+   "request": null,
+   "observed": true,
+   "query": [],
+   "status": [
+    200
+   ],
+   "response": {
+    "success": "boolean(true)",
+    "message": "string(\"Success.\")",
+    "data": {
+     "id": "string(\"422\")",
+     "user_id": "string(\"682\")",
+     "balance": "string(\"0.00\")",
+     "cashback_amount_30d": "string(\"0.00\")",
+     "reward_points": "number(0)",
+     "status": "string(\"active\")",
+     "created_at": "string(\"2026-12-01 11:31:05\")",
+     "updated_at": "string(\"2026-12-01 11:31:05\")"
+    }
+   },
+   "notes": "balance, cashback_amount_30d, reward_points"
+  },
+  {
+   "method": "GET",
+   "path": "/api/user/user-exchanges",
+   "usedBy": "dashboard, crypto rebates",
+   "request": null,
+   "observed": true,
+   "query": [],
+   "status": [
+    200,
+    500
+   ],
+   "response": {
+    "success": "boolean(…)",
+    "message": "null | null | string(\"Server Error\") | null | null | null | null | null",
+    "data": {
+     "data": [
+      {
+       "id": "number(…)",
+       "uid": "string<uid:redacted>",
+       "status": "string(\"approved\"|\"pending\"|\"rejected\")",
+       "total_exchange_cashback_amount": "string(\"300.00\"|\"0\")",
+       "total_backcom_cashback_amount": "string(\"120.00\"|\"0\")",
+       "trading_volume": "number(…)",
+       "exchange": {
+        "name": "string(\"OKX\"|\"Bybit\"|\"Bitget\")",
+        "logo": "null",
+        "auto_rate": "number(…)",
+        "manual_rate": "number(10)"
+       },
+       "pending": {
+        "volume": "number(120000)",
+        "rebate": "null",
+        "since": "string(\"2026-11-25\")",
+        "auto_paid": "boolean(false)"
+       },
+       "reject_reason": "string(\"Sample reason\")"
+      },
+      "len=3"
+     ],
+     "total_volume": "number(…)"
+    }
+   },
+   "notes": "data.data[] {id, uid, status, total_exchange_cashback_amount, total_backcom_cashback_amount, trading_volume, exchange{name,logo,auto_rate,manual_rate}, rate_split, pending{volume,rebate,since,auto_paid}} + data.total_volume"
+  },
+  {
+   "method": "GET",
+   "path": "/api/user/user-exchanges/{id}",
+   "usedBy": "crypto rebate detail",
+   "request": null,
+   "observed": false,
+   "response": "404 -> \"Connection not found.\"",
+   "notes": "404 -> \"Connection not found.\""
+  },
+  {
+   "method": "GET",
+   "path": "/api/user/user-exchanges/{id}/history",
+   "usedBy": "crypto rebate detail (id must be digits)",
+   "request": null,
+   "observed": true,
+   "query": [],
+   "status": [
+    404
+   ],
+   "response": {
+    "success": "boolean(false)",
+    "message": "string(\"Resource not found.\")",
+    "data": "null"
+   },
+   "notes": "daily history; 404 {success:false,message:\"Resource not found.\"} -> \"Connection not found.\""
+  },
+  {
+   "method": "GET",
+   "path": "/api/geo/country",
+   "usedBy": "phone/country default (first of: /api/geo/country, ipapi.co, ipinfo.io, ipwho.is; fallback \"US\")",
+   "request": null,
+   "observed": true,
+   "query": [],
+   "status": [
+    200
+   ],
+   "response": {
+    "success": "boolean(true)",
+    "message": "null",
+    "data": {
+     "country": "string(\"VN\")"
+    }
+   },
+   "notes": "data.country ISO-2"
+  },
+  {
+   "method": "GET",
+   "path": "/api/user/user-exchanges/volume-stats",
+   "usedBy": "crypto rebate detail",
+   "request": null,
+   "observed": false,
+   "response": "static only",
+   "notes": "static only"
+  },
+  {
+   "method": "POST",
+   "path": "/api/user/user-exchanges",
+   "usedBy": "connect (crypto)",
+   "request": "{ exchange_id, uid }",
+   "observed": false,
+   "response": "write (not exercised: read-only session)",
+   "notes": "write (not exercised: read-only session)"
+  },
+  {
+   "method": "POST",
+   "path": "/api/user/user-exchanges/{id}/...",
+   "usedBy": "crypto rebates reconnect",
+   "request": "{ uid }",
+   "observed": false,
+   "response": "write (not exercised: read-only session)",
+   "notes": "write (not exercised: read-only session)"
+  },
+  {
+   "method": "GET",
+   "path": "/api/user/user-forex-exchanges",
+   "usedBy": "dashboard, forex rebates",
+   "request": null,
+   "observed": true,
+   "query": [],
+   "status": [
+    200,
+    500
+   ],
+   "response": {
+    "success": "boolean(…)",
+    "message": "null | null | string(\"Server Error\") | null | null | null | null | null",
+    "data": [
+     {
+      "id": "number(7)",
+      "status": "string(\"approved\")",
+      "rebate_earned": "number(92.4)",
+      "trading_lots": "number(12.5)",
+      "connection_data": {
+       "mt5_account": "string<mt5_account:redacted>"
+      },
+      "exchange": {
+       "name": "string(\"Exness\")",
+       "logo": "null"
+      }
+     },
+     "len=1"
+    ]
+   },
+   "notes": "data[] {id, status, rebate_earned, trading_lots, connection_data{client_uid|mt5_account|mt4_account|account|email}, exchange, pending{included,amount}}"
+  },
+  {
+   "method": "GET",
+   "path": "/api/user/user-forex-exchanges/{id}",
+   "usedBy": "forex detail",
+   "request": null,
+   "observed": true,
+   "query": [],
+   "status": [
+    404
+   ],
+   "response": {
+    "success": "boolean(false)",
+    "message": "string(\"Resource not found.\")",
+    "data": "null"
+   },
+   "notes": "404 -> \"Connection not found.\""
+  },
+  {
+   "method": "GET",
+   "path": "/api/user/user-forex-exchanges/available-exchanges",
+   "usedBy": "connect (forex)",
+   "request": null,
+   "observed": false,
+   "response": "static only",
+   "notes": "static only"
+  },
+  {
+   "method": "GET",
+   "path": "/api/user/user-forex-exchanges/vantage-check",
+   "usedBy": "connect (forex, Vantage)",
+   "request": "?email",
+   "observed": false,
+   "response": "data.state found|not_found|left_ib|unavailable; polled every 10 s up to 360 s",
+   "notes": "data.state found|not_found|left_ib|unavailable; polled every 10 s up to 360 s"
+  },
+  {
+   "method": "POST",
+   "path": "/api/user/user-forex-exchanges",
+   "usedBy": "connect (forex)",
+   "request": "{ exchange_id, connection_data:{ [field]: uid, account_id, email } }",
+   "observed": false,
+   "response": "write (not exercised: read-only session); error codes ib_* / fx_* (fx_vantage_syncing starts polling)",
+   "notes": "write (not exercised: read-only session); error codes ib_* / fx_* (fx_vantage_syncing starts polling)"
+  },
+  {
+   "method": "POST",
+   "path": "/api/user/user-forex-exchanges/{id}/...",
+   "usedBy": "forex email verification",
+   "request": "{ code }",
+   "observed": false,
+   "response": "write (not exercised: read-only session)",
+   "notes": "write (not exercised: read-only session)"
+  },
+  {
+   "method": "PUT",
+   "path": "/api/user/user-forex-exchanges/{id}",
+   "usedBy": "forex detail",
+   "request": "{ connection_data }",
+   "observed": false,
+   "response": "write (not exercised: read-only session)",
+   "notes": "write (not exercised: read-only session)"
+  },
+  {
+   "method": "DELETE",
+   "path": "/api/user/user-forex-exchanges/{id}",
+   "usedBy": "forex detail",
+   "request": null,
+   "observed": false,
+   "response": "write (not exercised: read-only session)",
+   "notes": "write (not exercised: read-only session)"
+  },
+  {
+   "method": "GET",
+   "path": "/api/exchanges",
+   "usedBy": "connect, tasks (logo map)",
+   "request": "?paginate=false",
+   "observed": true,
+   "query": [
+    "paginate"
+   ],
+   "status": [
+    200
+   ],
+   "response": {
+    "success": "boolean(true)",
+    "message": "null",
+    "data": [
+     {
+      "id": "number(…)",
+      "order_id": "string(…varied)",
+      "name": "string(\"XM\")",
+      "ref_code": "string<ref_code:redacted>",
+      "slug": "string(\"xm\")",
+      "broker_type": "string(\"crypto\"|\"forex\")",
+      "allow_connect": "number(…)",
+      "logo": "string(\"https://app.backcom.io/storage/exchanges/69bffbdebe4b4.png\")",
+      "tutorialUrl": "string(\"https://www.youtube.com/watch?v=m54aacypP4Q\")",
+      "uuidGuideUrl": "null",
+      "description": "string(\"XM\")",
+      "auto_rate": "number(…)",
+      "manual_rate": "number(…)",
+      "spot_maker_fee": "number(…)",
+      "spot_taker_fee": "number(…)",
+      "future_maker_fee": "number(…)",
+      "future_taker_fee": "number(…)",
+      "volume_24h": "number(…)",
+      "active_trader": "number(…)",
+      "detail": "string(\"<p><strong>Introduction:</strong> Binance is one of the w...\"|\"<h2>Introduction</h2><p>Choosing the right cryptocurrency...\"|\"HFM\"|\"<p>Kucoin</p>\"|\"Ultima\\t\") | null | null | null",
+      "rating": "number(…)",
+      "auto_link": "string(\"https://affs.click/5fhln\")",
+      "connection_fields": "null",
+      "created_at": "string(…varied)",
+      "updated_at": "string(\"2026-10-02 15:57:26\"|\"2026-10-04 09:24:21\"|\"2026-01-06 05:05:00\"|\"2026-11-21 08:12:32\"|\"2026-09-29 07:33:20\"|\"2026-10-28 04:25:13\"|\"2026-01-06 05:06:47\")"
+     },
+     "len=19"
+    ]
+   },
+   "notes": "data[] {id, order_id, name, ref_code, slug, broker_type crypto|forex, allow_connect, logo, tutorialUrl, auto_rate, manual_rate, spot/future maker/taker fees, volume_24h, active_trader, detail(html), connection_fields}"
+  },
+  {
+   "method": "GET",
+   "path": "/api/exchanges/available",
+   "usedBy": "service",
+   "request": null,
+   "observed": false,
+   "response": "static only",
+   "notes": "static only"
+  },
+  {
+   "method": "GET",
+   "path": "/api/exchanges/count",
+   "usedBy": "service",
+   "request": null,
+   "observed": false,
+   "response": "static only",
+   "notes": "static only"
+  },
+  {
+   "method": "GET",
+   "path": "/api/exchanges/{id}",
+   "usedBy": "service",
+   "request": null,
+   "observed": false,
+   "response": "static only",
+   "notes": "static only"
+  },
+  {
+   "method": "POST",
+   "path": "/api/exchanges/validate-api",
+   "usedBy": "service",
+   "request": "{ api_key, secret }",
+   "observed": false,
+   "response": "write (not exercised: read-only session)",
+   "notes": "write (not exercised: read-only session)"
+  },
+  {
+   "method": "GET",
+   "path": "/api/public/exchange-guides",
+   "usedBy": "connect",
+   "request": "?lang=en|vi",
+   "observed": true,
+   "query": [
+    "lang",
+    "slug"
+   ],
+   "status": [
+    200
+   ],
+   "response": {
+    "success": "boolean(true)",
+    "message": "null",
+    "data": [
+     {
+      "slug": "string(\"ecmarkets\"|\"icmarkets\"|\"mexc\"|\"gate-io\"|\"vtmarkets\"|\"kucoin\"|\"ultima\"|\"bitunix\")",
+      "name": "string(\"ECMarkets\"|\"IC Markets\"|\"MEXC\"|\"Gate.io\"|\"VTMarkets\"|\"Kucoin\"|\"Ultima\"|\"Bitunix\")",
+      "kind": "string(\"forex\"|\"crypto\")",
+      "logo": "string(\"https://backcom.io/wp-content/uploads/2026/04/ec-markets....\"|\"https://backcom.io/wp-content/uploads/2026/08/ICMarkets.png\"|\"https://backcom.io/wp-content/uploads/2025/09/mexc-square...\"|\"https://backcom.io/wp-content/uploads/2025/12/gateio.png\"|\"https://backcom.io/wp-content/uploads/2026/04/vtmarkets.png\"|\"https://backcom.io/wp-content/uploads/2025/09/kucoin-squa...\"|\"https://backcom.io/wp-content/uploads/2025/12/ultima.jpeg\"|\"https://backcom.io/wp-content/uploads/2026/09/bitunix-ico...\")",
+      "ref_code": "string<ref_code:redacted>",
+      "register_url": "string(\"https://go.backcom.io/ecmarkets\"|\"https://ic.com/?camp=<PII>\"|\"https://go.backcom.io/mexc\"|\"https://go.backcom.io/gate\"|\"https://vtm.pro/la5-com/vi/<PII>\"|\"https://ultgo.com/la-com/ENGLISH/<PII>\"|\"https://go.backcom.io/bitunix\")",
+      "cashback_rate": "string(\"100%\"|\"50%\"|\"up to 30%\"|\"$4 / lot\"|\"60%\")",
+      "max_rebate": "string(\"100% IB commission\"|\"\"|\"$18 / lot\"|\"$38 / lot\"|\"$4 / lot\"|\"$12.8 / lot\"|\"$22.4 / lot\"|\"100% hoa hồng IB\")",
+      "weekly_rebate": "string(\"\"|\"30% vào Thứ Hai\"|\"50% vào Thứ Hai\"|\"up to 30%\"|\"30%\"|\"40%\"|\"Bonus\")",
+      "bonus_label": "string(\"\"|\"Volume Bonus\"|\"Không\"|\"Welcome Bonus\")",
+      "is_hot": "boolean(…)",
+      "rating": "number(…)",
+      "founded": "string(\"2017\"|\"2016\"|\"2021\")",
+      "founder": "string(\"Petr Valov\"|\"Star Xu\"|\"Ben Zhou\"|\"\"|\"Changpeng Zhao (CZ)\"|\"Gracy Chen (CEO)\"|\"Lin Han\"|\"Michael Gan\")",
+      "headquarters": "string(\"Cyprus\"|\"Seychelles\"|\"Dubai, UAE\"|\"Singapore\"|\"Sydney, Australia\"|\"Cayman Islands\"|\"London, United Kingdom\"|\"\")",
+      "platforms": "string(\"\"|\"Web, iOS, Android, API\")",
+      "description": "string(…varied)",
+      "summary": "string(\"\"|\"A derivatives-first exchange where the rebate is credited...\")",
+      "guide_new_html": "string(\"\")",
+      "guide_existing_html": "string(\"\")",
+      "payout": [
+       {
+        "key": "string(\"payout_type\"|\"payout_frequency\"|\"payout_processing\"|\"payout_method\"|\"payout_min\"|\"payout_currency\")",
+        "label": "string(\"Payout type\"|\"Payout frequency\"|\"Processing time\"|\"Paid to\"|\"Minimum payout\"|\"Currency\")",
+        "value": "string(…varied)"
+       },
+       "len=6"
+      ],
+      "videos": [
+       {
+        "title": "string(\"How To Register A New Ultima Account To Receive Rebates\"|\"How To Switch Your Ultima IB To Backcom.io For Rebates\")",
+        "url": "string(\"https://www.youtube.com/watch?v=dPt8TTLh76s\"|\"https://www.youtube.com/watch?v=arLENB8rMUM\")"
+       },
+       "len=4"
+      ],
+      "tips_do": [
+       "string(…varied)",
+       "len=5"
+      ],
+      "tips_dont": [
+       "string(\"Do not sign up on the exchange first and try to add the c...\"|\"Do not assume a new sub-account inherits the rebate; each...\"|\"Do not trade more just to earn rebates. A rebate lowers y...\")",
+       "len=4"
+      ],
+      "pros": [
+       "string(…varied)",
+       "len=4"
+      ],
+      "cons": [
+       "string(\"The breadth of products makes the interface busy\"|\"Some regions face access restrictions\"|\"No direct crypto trading\"|\"Better suited to traders with some experience\"|\"Liquidity on smaller pairs varies\"|\"Not accessible from every country\"|\"Launched in 2021 — a shorter track record than the larges...\"|\"Bitunix does not publish its headquarters or licensing de...\")",
+       "len=2"
+      ],
+      "faqs": [
+       {
+        "q": "string(\"How much is the IC Markets rebate through Backcom.io?\"|\"When do I receive my rebates?\"|\"What is the Backcom.io partner code for IC Markets?\"|\"Does the rebate widen my spreads?\"|\"Which IC Markets account earns the highest rebate?\"|\"I already have an IC Markets account — can I get rebates?\"|\"Is there a minimum trading volume?\"|\"Are crypto and index trades rebated?\")",
+        "a": "string(\"Up to $4/lot for gold (XAUUSD), silver and forex majors o...\"|\"Backcom pays rebates every Monday, automatically into you...\"|\"The partner code is <PII>. You need to register your IC M...\"|\"No. Spreads and trading conditions are identical to regis...\"|\"In absolute terms the Standard account earns the most ($4...\"|\"Yes, but the account must be transferred to the Backcom.i...\"|\"No. Every closed order is rebated, even at 0.01 lot.\"|\"Yes. BTCUSD and ETHUSD earn $1/contract, BCHUSD/LTCUSD/BN...\")"
+       },
+       "len=12"
+      ],
+      "rebate_rates": [
+       {
+        "instrument": "string(\"Forex (Majors)\"|\"Gold (XAUUSD) & Forex\"|\"Forex (Major)\"|\"Vàng (XAUUSD) & Forex\")",
+        "account_type": "string(\"Standard\"|\"Raw Spread\"|\"Raw Pro\"|\"Raw Pro +\"|\"Raw Spread / Standard\"|\"No Markup link — normal spread\"|\"Markup 1 link — spread +1 pip\"|\"Markup 2 link — spread +2 pips\")",
+        "rebate_amount": "string(\"20%\"|\"40%\"|\"60%\"|\"Up to $12\"|\"$6.4 / lot\"|\"$14.4 / lot\"|\"$22.4 / lot\"|\"Bonus\")",
+        "payment_frequency": "string(\"Daily — credited by the exchange\"|\"Weekly — paid via Backcom.io\"|\"—\"|\"Daily\"|\"Automatic — credited by the exchange\"|\"Welcome bonus via Backcom.io\")",
+        "product": "string(\"\")"
+       },
+       "len=4"
+      ],
+      "rebate_notes": "string(\"Exness rebates are credited automatically each day, strai...\"|\"\"|\"Rebates follow the VIP scheme — Backcom returns 90% of th...\"|\"Note: the Backcom rate may change according to the actual...\"|\"HFM rebates are calculated per symbol and account type (s...\"|\"The figures in the table apply to accounts opened in USD....\")",
+      "regulators": [
+       {
+        "authority": "string(\"CySEC\"|\"FCA\"|\"FSA\"|\"ASIC\"|\"DFSA\"|\"FSC\"|\"VFSC\"|\"FSCA\")",
+        "country": "string(\"UK\"|\"Cyprus\"|\"South Africa\"|\"United Kingdom\"|\"Australia\"|\"Seychelles\")",
+        "license_id": "string(\"801701\"|\"183/12\"|\"46632\"|\"571881\"|\"\"|\"335692\"|\"362/18\"|\"SD018\")"
+       },
+       "len=3"
+      ],
+      "page_url": "string(\"https://backcom.io/en/broker/ecmarkets\"|\"https://backcom.io/en/broker/icmarkets\"|\"https://backcom.io/en/exchange/mexc\"|\"https://backcom.io/en/exchange/gate-io\"|\"https://backcom.io/en/broker/vtmarkets\"|\"https://backcom.io/en/exchange/kucoin\"|\"https://backcom.io/en/broker/ultima\"|\"https://backcom.io/en/exchange/bitunix\")"
+     },
+     "len=17"
+    ]
+   },
+   "notes": "guide html, videos[], ref_code, register_url, guide_existing_html"
+  },
+  {
+   "method": "GET",
+   "path": "/api/market/ticker",
+   "usedBy": "header ticker (fetch, not axios)",
+   "request": null,
+   "observed": true,
+   "query": [],
+   "status": [
+    200
+   ],
+   "response": {
+    "success": "boolean(true)",
+    "message": "string(\"Success\")",
+    "data": {
+     "quotes": [
+      {
+       "key": "string(\"LINK\"|\"TRX\"|\"SUI\"|\"AVAX\")",
+       "price": "number(…)",
+       "changePct": "number(…)"
+      },
+      "len=22"
+     ],
+     "updatedAt": "string(\"2026-12-01T12:09:50.642Z\")",
+     "stale": "boolean(false)"
+    }
+   },
+   "notes": "data {quotes[{key,price,changePct}] x22, updatedAt, stale}; every 30 s when no WebSocket is open"
+  },
+  {
+   "method": "GET",
+   "path": "/api/user/notifications",
+   "usedBy": "header bell, notifications page",
+   "request": null,
+   "observed": true,
+   "query": [],
+   "status": [
+    200
+   ],
+   "response": {
+    "success": "boolean(true)",
+    "message": "string(\"Notifications retrieved successfully\"|\"ok\")",
+    "data": [
+     {
+      "id": "number(…)",
+      "type": "string(\"transaction_approved\"|\"ticket_reply\")",
+      "title": "string(\"Sample: rebate approved\"|\"Sample: support replied\")",
+      "message": "string(\"Sample notification body\")",
+      "read": "boolean(…)",
+      "created_at": "string(\"2026-12-01T11:07:08.079Z\"|\"2026-11-30T12:07:08.079Z\")"
+     },
+     "len=2"
+    ]
+   },
+   "notes": "data[] {id,type,title,message,read,created_at,exchange,exchange_logo}; polled every 60 s + on focus"
+  },
+  {
+   "method": "PATCH",
+   "path": "/api/user/notifications/{id}/read",
+   "usedBy": "bell item click",
+   "request": null,
+   "observed": false,
+   "response": "write (not exercised: read-only session)",
+   "notes": "write (not exercised: read-only session)"
+  },
+  {
+   "method": "PATCH",
+   "path": "/api/user/notifications/read-all",
+   "usedBy": "Mark all as read",
+   "request": null,
+   "observed": false,
+   "response": "write (not exercised: read-only session)",
+   "notes": "write (not exercised: read-only session)"
+  },
+  {
+   "method": "GET",
+   "path": "/api/user/exness-turbo",
+   "usedBy": "exness turbo",
+   "request": "?period=YYYY-MM&page",
+   "observed": true,
+   "query": [
+    "page"
+   ],
+   "status": [
+    200
+   ],
+   "response": {
+    "success": "boolean(true)",
+    "message": "null",
+    "data": {
+     "program": {
+      "start": "string(\"2026-10-31T17:00:00Z\")",
+      "end": "string(\"2027-04-28T23:59:59Z\")",
+      "tiers": [
+       {
+        "maxSeconds": "number(…)",
+        "pct": "number(…)"
+       },
+       "len=5"
+      ],
+      "min_payout": "number(1)",
+      "pay_by_day": "number(10)",
+      "state": "string(\"live\")"
+     },
+     "connected": "boolean(false)",
+     "pending_connection": "boolean(false)",
+     "accounts": [
+      "<empty>"
+     ],
+     "synced_at": "null",
+     "carry": "number(0)",
+     "paid_total": "number(0)",
+     "periods": [
+      {
+       "period": "string(\"2026-12\"|\"2026-11\")",
+       "state": "string(\"running\"|\"reconciling\")",
+       "trades": "number(0)",
+       "lots": "number(0)",
+       "rebate": "number(0)",
+       "bonus": "number(0)",
+       "payout": "null",
+       "pay_by": "string(\"2027-01-10\"|\"2026-12-10\")"
+      },
+      "len=2"
+     ],
+     "detail": {
+      "period": "string(\"2026-12\")",
+      "state": "string(\"running\")",
+      "start": "string(\"2026-11-30T17:00:00.000Z\")",
+      "end": "string(\"2026-12-31T16:59:59.000Z\")",
+      "pay_by": "string(\"2027-01-10\")",
+      "summary": {
+       "trades": "number(0)",
+       "lots": "number(0)",
+       "rebate": "number(0)",
+       "bonus": "number(0)"
+      },
+      "payout": "null",
+      "by_tier": [
+       {
+        "pct": "number(…)",
+        "max_seconds": "number(…)",
+        "trades": "number(0)",
+        "lots": "number(0)",
+        "rebate": "number(0)",
+        "bonus": "number(0)"
+       },
+       "len=5"
+      ],
+      "by_day": [
+       "<empty>"
+      ],
+      "trades": [
+       "<empty>"
+      ],
+      "page": "number(1)",
+      "page_size": "number(50)"
+     }
+    }
+   },
+   "notes": "data {program{start,end,tiers[{maxSeconds,pct}],min_payout,pay_by_day,state}, connected, pending_connection, accounts[], synced_at, carry, paid_total, periods[], detail{period,state,start,end,pay_by,summary,payout,by_tier[],by_day[]}, trades}"
+  },
+  {
+   "method": "GET",
+   "path": "/api/user/checkin/config",
+   "usedBy": "tasks",
+   "request": null,
+   "observed": true,
+   "query": [],
+   "status": [
+    200
+   ],
+   "response": {
+    "success": "boolean(true)",
+    "message": "string(\"Success.\")",
+    "data": {
+     "max_streak": "number(7)",
+     "points_per_day": {
+      "1": "number(1000)",
+      "2": "number(2000)",
+      "3": "number(3000)",
+      "4": "number(4000)",
+      "5": "number(5000)",
+      "6": "number(6000)",
+      "7": "number(10000)"
+     }
+    }
+   },
+   "notes": "{max_streak, points_per_day}"
+  },
+  {
+   "method": "GET",
+   "path": "/api/user/checkin/status",
+   "usedBy": "tasks",
+   "request": null,
+   "observed": true,
+   "query": [],
+   "status": [
+    200
+   ],
+   "response": {
+    "success": "boolean(true)",
+    "message": "string(\"Success.\")",
+    "data": {
+     "streak": "number(0)",
+     "last_checkin": "null",
+     "next_reset": "string(\"2026-12-01 00:00:00\")"
+    }
+   },
+   "notes": "{streak, last_checkin, next_reset}"
+  },
+  {
+   "method": "POST",
+   "path": "/api/user/checkin",
+   "usedBy": "tasks",
+   "request": null,
+   "observed": false,
+   "response": "write (not exercised: read-only session); returns {streak, today}",
+   "notes": "write (not exercised: read-only session); returns {streak, today}"
+  },
+  {
+   "method": "GET",
+   "path": "/api/user/events",
+   "usedBy": "tasks",
+   "request": "?group_by=claim_status",
+   "observed": true,
+   "query": [
+    "group_by"
+   ],
+   "status": [
+    200
+   ],
+   "response": {
+    "success": "boolean(true)",
+    "message": "string(\"Success.\")",
+    "data": {
+     "claimable": [
+      {
+       "event": {
+        "id": "string(\"10\"|\"12\"|\"14\"|\"33\"|\"34\")",
+        "slug": "string(\"join-backcom-io-channel\"|\"join-backcom-io-trading-channel\"|\"like-fanpage-backcom-vietname\"|\"follow-backcom-io-channel\"|\"follow-jack-lambo-trading-channel\")",
+        "title": "string(\"Join Backcom.io 🇻🇳 Channel\"|\"Join Backcom.io Trading Channel\"|\"Like Fanpage Backcom Vietnam\"|\"Follow Backcom.io 🇻🇳 Channel\"|\"Follow Jack Lambo Trading Channel\")",
+        "en_title": "string(\"Join Backcom.io 🇻🇳 Channel\"|\"Join Backcom.io Trading Channel\"|\"Like Fanpage Backcom Vietnam\"|\"Follow Backcom.io 🇻🇳 Channel\"|\"Follow Jack Lambo Trading Channel\")",
+        "description": "string(\"Tham gia kênh Telegram của Backcom.io 🇻🇳 nhận ngay 20K ...\"|\"Tham gia kênh Telegram của Backcom.io Trading Club nhận n...\"|\"Like Fanpage của Backcom Vietnam nhận ngay 10K points\") | null | n",
+        "en_description": "string(\"Join Backcom.io 🇻🇳 Telegram channel to receive 20K poin...\"|\"Join Backcom.io Trading Club Telegram channel to receive ...\"|\"Like the Backcom Vietnam Fanpage to receive 10K points in...\") | n",
+        "details": "null",
+        "en_details": "null",
+        "start_date": "string(\"2025-09-30 20:00:00\"|\"2024-12-31 10:00:00\"|\"2024-12-31 17:00:00\")",
+        "end_date": "string(\"2029-12-31 08:00:00\"|\"2030-12-30 22:00:00\"|\"2030-12-31 05:00:00\")",
+        "is_check": "boolean(false)",
+        "type": "string(\"social\")",
+        "social_link": "string(\"https://t.me/backcom_vietnam\"|\"https://t.me/BackcomTradingClub\"|\"https://www.facebook.com/backcomcrypto.vn\"|\"https://www.tiktok.com/@backcom.io\"|\"https://www.tiktok.com/@jacklambotrading\")",
+        "reward_point": "number(…)",
+        "thumbnail": "string(\"https://cdn.backcom.io/telegram.png\"|\"https://cdn.backcom.io/facebook.png\"|\"https://cdn.backcom.io/tiktok.png\")",
+        "status": "string(\"active\")",
+        "condition": [
+         "<empty>"
+        ],
+        "created_at": "string(\"2025-10-15 02:33:44\"|\"2025-10-21 07:32:18\")",
+        "updated_at": "string(\"2025-10-15 07:03:26\"|\"2025-10-15 07:03:16\"|\"2025-10-15 06:59:26\"|\"2026-01-08 09:21:34\"|\"2025-10-21 07:44:43\")"
+       },
+       "status": "string(\"claimable\")",
+       "reason": "null"
+      },
+      "len=5"
+     ],
+     "unclaimable": [
+      {
+       "event": {
+        "id": "string(\"36\")",
+        "slug": "string(\"join-backcom-io-trading-club-group\")",
+        "title": "string(\"Join Backcom.io Trading Club - Group\")",
+        "en_title": "string(\"Join Backcom.io Trading Club - Group\")",
+        "description": "null",
+        "en_description": "null",
+        "details": "null",
+        "en_details": "null",
+        "start_date": "string(\"2024-12-30 20:00:00\")",
+        "end_date": "string(\"2030-12-30 08:00:00\")",
+        "is_check": "boolean(true)",
+        "type": "string(\"join_telegram_group\")",
+        "social_link": "string(\"https://t.me/BackcomTradingChat\")",
+        "reward_point": "number(50000)",
+        "thumbnail": "string(\"https://cdn.backcom.io/telegram.png\")",
+        "status": "string(\"active\")",
+        "condition": [
+         "<empty>"
+        ],
+        "created_at": "string(\"2025-10-21 07:32:18\")",
+        "updated_at": "string(\"2025-10-21 08:16:11\")"
+       },
+       "status": "string(\"unclaimable\")",
+       "reason": "string(\"Telegram not linked\")"
+      },
+      "len=1"
+     ],
+     "claimed": [
+      "<empty>"
+     ]
+    }
+   },
+   "notes": "{claimable[], unclaimable[], claimed[]} items {event{id,slug,type,title,en_title,description,en_description,reward_point,social_link}, status, reason}"
+  },
+  {
+   "method": "POST",
+   "path": "/api/user/events/{id}/claim",
+   "usedBy": "tasks (claim)",
+   "request": null,
+   "observed": false,
+   "response": "write (not exercised: read-only session); 429 / \"too many\" -> rate_limited; \"already claimed\"",
+   "notes": "write (not exercised: read-only session); 429 / \"too many\" -> rate_limited; \"already claimed\""
+  },
+  {
+   "method": "GET",
+   "path": "/api/config/event-types",
+   "usedBy": "service",
+   "request": null,
+   "observed": false,
+   "response": "static only",
+   "notes": "static only"
+  },
+  {
+   "method": "GET",
+   "path": "/api/user/redemption/inventory",
+   "usedBy": "tasks, rewards",
+   "request": null,
+   "observed": true,
+   "query": [],
+   "status": [
+    200
+   ],
+   "response": {
+    "success": "boolean(true)",
+    "message": "string(\"Success.\")",
+    "data": [
+     {
+      "id": "string(\"1\"|\"2\"|\"7\"|\"3\"|\"4\"|\"5\"|\"8\"|\"6\")",
+      "slug": "string(\"voucher-5-usdt\"|\"voucher-10-usdt\"|\"ao-thun-backcom\"|\"voucher-20-usdt\"|\"voucher-30-usdt\"|\"voucher-50-usdt\"|\"binh-giu-nhiet\"|\"voucher-100-usdt\")",
+      "type": "string(\"cash\"|\"swag\")",
+      "name": "string(\"Voucher 5 USDT\"|\"Voucher 10 USDT\"|\"Áo Thun Backcom\"|\"Voucher 20 USDT\"|\"Voucher 30 USDT\"|\"Voucher 50 USDT\"|\"Bình Giữ Nhiệt\"|\"Voucher 100 USDT\")",
+      "en_name": "string(\"Voucher 50 USDT\"|\"Voucher 10 USDT\"|\"Backcom Tshirt\"|\"Voucher 20 USDT\"|\"Voucher 30 USDT\"|\"Thermos\"|\"Voucher 100 USDT\")",
+      "description": "null",
+      "en_description": "null",
+      "limit_per_user": "number(…)",
+      "point": "number(…)",
+      "cash_amount": "number(…)",
+      "unit": "string(\"pcs\")",
+      "stock": "number(…)",
+      "redeemed_count": "number(…)",
+      "remaining_stock": "number(…)",
+      "user_redeemed_count": "number(0)",
+      "user_remaining_limit": "null | number(10) | null | null | null | number(1) | null",
+      "thumbnail": "string(\"https://cdn.backcom.io/vouchers/5.png\"|\"https://cdn.backcom.io/vouchers/10.png\"|\"https://cdn.backcom.io/items/tshirt.png\"|\"https://cdn.backcom.io/vouchers/20.png\"|\"https://cdn.backcom.io/vouchers/30.png\"|\"https://cdn.backcom.io/vouchers/50.png\"|\"https://cdn.backcom.io/items/thermos.png\"|\"https://cdn.backcom.io/vouchers/100.png\")",
+      "status": "string(\"active\")",
+      "available_country": [
+       "<empty>"
+      ],
+      "created_at": "string(\"2025-10-16 22:24:46\"|\"2025-10-19 20:34:46\"|\"2025-10-20 02:06:50\")",
+      "updated_at": "string(\"2026-09-07 20:34:38\"|\"2026-07-20 00:40:51\"|\"2026-01-20 03:45:13\"|\"2026-09-07 20:33:47\"|\"2026-01-09 08:10:03\"|\"2026-09-07 20:33:41\"|\"2025-10-20 02:06:50\"|\"2025-10-17 01:40:06\")"
+     },
+     "len=8"
+    ]
+   },
+   "notes": "data[] {id,slug,type cash|swag,name,en_name,limit_per_user,point,cash_amount,stock,remaining_stock,user_remaining_limit,thumbnail}"
+  },
+  {
+   "method": "POST",
+   "path": "/api/user/redemption/redeem",
+   "usedBy": "rewards",
+   "request": "{ item_id, recipient_info? }",
+   "observed": false,
+   "response": "write (not exercised: read-only session)",
+   "notes": "write (not exercised: read-only session)"
+  },
+  {
+   "method": "GET",
+   "path": "/api/user/referral/referred-users",
+   "usedBy": "referral",
+   "request": null,
+   "observed": true,
+   "query": [],
+   "status": [
+    200
+   ],
+   "response": {
+    "success": "boolean(true)",
+    "message": "string(\"Referred users retrieved successfully\")",
+    "data": [
+     "<empty>"
+    ]
+   },
+   "notes": "data[] {name, uid, total_volume, date_joined,...}"
+  },
+  {
+   "method": "GET",
+   "path": "/api/user/referral/reward-summary",
+   "usedBy": "referral",
+   "request": null,
+   "observed": true,
+   "query": [],
+   "status": [
+    200
+   ],
+   "response": {
+    "success": "boolean(true)",
+    "message": "string(\"Reward summary retrieved successfully\")",
+    "data": {
+     "total_referred_users": "number(0)",
+     "total_volume": "number(0)",
+     "total_reward": "number(0)",
+     "claimed_reward": "number(0)",
+     "pending_reward": "number(0)",
+     "referral_config": {
+      "referral_reward_per_million": "number(10)",
+      "referral_max_volume_millions": "number(10)",
+      "min_volume": "number(1000000)"
+     }
+    }
+   },
+   "notes": "{total_referred_users,total_volume,total_reward,claimed_reward,pending_reward,referral_config{referral_reward_per_million,referral_max_volume_millions,min_volume}}"
+  },
+  {
+   "method": "POST",
+   "path": "/api/user/referral/claim-reward",
+   "usedBy": "referral",
+   "request": null,
+   "observed": false,
+   "response": "write (not exercised: read-only session); data.total_claimed",
+   "notes": "write (not exercised: read-only session); data.total_claimed"
+  },
+  {
+   "method": "GET",
+   "path": "/api/user/academy/courses",
+   "usedBy": "academy",
+   "request": "?lang&per_page",
+   "observed": true,
+   "query": [
+    "lang",
+    "per_page"
+   ],
+   "status": [
+    200
+   ],
+   "response": {
+    "success": "boolean(true)",
+    "message": "string(\"Success\")",
+    "data": {
+     "courses": [
+      {
+       "id": "number(…)",
+       "slug": "string(\"forex-basics\"|\"chart-reading-basics\")",
+       "title": "string(\"Forex Basics For Beginners\"|\"Reading Charts: The Basics\")",
+       "title_vi": "string(\"Forex Cơ Bản Cho Người Mới\"|\"Đọc Biểu Đồ Cơ Bản\")",
+       "excerpt": "string(\"Fourteen short lessons that teach the market, the maths o...\"|\"Thirteen lessons that teach what a chart can honestly tel...\")",
+       "excerpt_vi": "string(\"Mười bốn bài ngắn dạy thị trường, số học của một lệnh, đặ...\"|\"Mười ba bài dạy điều chart nói được một cách trung thực: ...\")",
+       "thumbnail": "string(\"/storage/academy/forex-basics/course-cover-forex-basics.jpg\"|\"/storage/academy/chart-reading-basics/course-cover-readin...\")",
+       "cover": "string(\"/storage/academy/forex-basics/course-cover-forex-basics.jpg\"|\"/storage/academy/chart-reading-basics/course-cover-readin...\")",
+       "level": "string(\"beginner\")",
+       "duration_minutes": "number(149)",
+       "lessons_count": "number(…)",
+       "status": "string(\"published\")",
+       "order": "number(…)",
+       "category": {
+        "id": "number(2)",
+        "slug": "string(\"trading\")",
+        "name": "string(\"Trading\")",
+        "name_vi": "string(\"Giao dịch\")",
+        "description": "string(\"Forex and crypto trading, from first order to advanced ri...\")",
+        "description_vi": "string(\"Giao dịch forex và crypto, từ lệnh đầu tiên tới quản trị ...\")",
+        "icon": "null",
+        "order": "number(2)",
+        "t": {
+         "name": "string(\"Trading\"|\"Giao dịch\")",
+         "description": "string(\"Forex and crypto trading, from first order to advanced ri...\"|\"Giao dịch forex và crypto, từ lệnh đầu tiên tới quản trị ...\")"
+        }
+       },
+       "published_at": "string(\"2026-10-14T10:05:02.000000Z\"|\"2026-10-14T09:53:43.000000Z\")",
+       "updated_at": "string(\"2026-10-14T10:05:02.000000Z\"|\"2026-10-14T09:53:43.000000Z\")",
+       "t": {
+        "title": "string(\"Forex Basics For Beginners\"|\"Reading Charts: The Basics\"|\"Forex Cơ Bản Cho Người Mới\"|\"Đọc Biểu Đồ Cơ Bản\")",
+        "excerpt": "string(\"Fourteen short lessons that teach the market, the maths o...\"|\"Thirteen lessons that teach what a chart can honestly tel...\"|\"Mười bốn bài ngắn dạy thị trường, số học của một lệnh, đặ...\"|\"Mười ba bài dạy điều chart nói được một cách trung thực: ...\")"
+       },
+       "my": {
+        "enrolled": "boolean(false)",
+        "completed": "boolean(false)",
+        "percent": "number(0)",
+        "completed_lessons": "number(0)",
+        "total_lessons": "number(…)"
+       }
+      },
+      "len=2"
+     ],
+     "pagination": {
+      "total": "number(2)",
+      "count": "number(2)",
+      "per_page": "number(50)",
+      "current_page": "number(1)",
+      "total_pages": "number(1)",
+      "links": {
+       "next": "null",
+       "prev": "null"
+      }
+     }
+    }
+   },
+   "notes": "data.courses[] {slug,title,title_vi,excerpt(_vi),thumbnail,cover,level,duration_minutes,lessons_count,category,progress?}"
+  },
+  {
+   "method": "GET",
+   "path": "/api/user/academy/courses/{slug}",
+   "usedBy": "academy course",
+   "request": "?lang",
+   "observed": true,
+   "query": [
+    "lang"
+   ],
+   "status": [
+    200
+   ],
+   "response": {
+    "success": "boolean(true)",
+    "message": "string(\"Success\")",
+    "data": {
+     "id": "number(1)",
+     "slug": "string(\"forex-basics\")",
+     "title": "string(\"Forex Basics For Beginners\")",
+     "title_vi": "string(\"Forex Cơ Bản Cho Người Mới\")",
+     "excerpt": "string(\"Fourteen short lessons that teach the market, the maths o...\")",
+     "excerpt_vi": "string(\"Mười bốn bài ngắn dạy thị trường, số học của một lệnh, đặ...\")",
+     "thumbnail": "string(\"/storage/academy/forex-basics/course-cover-forex-basics.jpg\")",
+     "cover": "string(\"/storage/academy/forex-basics/course-cover-forex-basics.jpg\")",
+     "level": "string(\"beginner\")",
+     "duration_minutes": "number(149)",
+     "lessons_count": "number(14)",
+     "status": "string(\"published\")",
+     "order": "number(1)",
+     "category": {
+      "id": "number(2)",
+      "slug": "string(\"trading\")",
+      "name": "string(\"Trading\")",
+      "name_vi": "string(\"Giao dịch\")",
+      "description": "string(\"Forex and crypto trading, from first order to advanced ri...\")",
+      "description_vi": "string(\"Giao dịch forex và crypto, từ lệnh đầu tiên tới quản trị ...\")",
+      "icon": "null",
+      "order": "number(2)",
+      "t": {
+       "name": "string(\"Trading\")",
+       "description": "string(\"Forex and crypto trading, from first order to advanced ri...\")"
+      }
+     },
+     "published_at": "string(\"2026-10-14T10:05:02.000000Z\")",
+     "updated_at": "string(\"2026-10-14T10:05:02.000000Z\")",
+     "t": {
+      "title": "string(\"Forex Basics For Beginners\")",
+      "excerpt": "string(\"Fourteen short lessons that teach the market, the maths o...\")",
+      "content": "string(\"\\n<p>This is the first series of the Academy and it is del...\")",
+      "seo_title": "string(\"Forex Basics For Beginners: 14 Lessons | Backcom Academy\")",
+      "seo_description": "string(\"A beginner forex course that teaches pips, lots, leverage...\")",
+      "faq": [
+       {
+        "q": "string(\"Do I need money to take this course?\"|\"Why is there no technical analysis?\"|\"Is forex trading legal where I live?\"|\"Which lessons are free to read?\"|\"Does a rebate make trading profitable?\")",
+        "a": "string(\"No. Every action in the course is done on a free demo acc...\"|\"The measured causes of retail losses are position size an...\"|\"It depends on your country. Most international brokers ho...\"|\"Lessons 1–6, 8, 9, 11, 13 and 14 are public. Lessons 7, 1...\"|\"No. A rebate is a partial refund of costs you already pay...\")"
+       },
+       "len=5"
+      ]
+     },
+     "content": "string(\"\\n<p>This is the first series of the Academy and it is del...\")",
+     "content_vi": "string(\"\\n<p>Đây là series đầu tiên của Học Viện và cố ý không phả...\")",
+     "seo_title": "string(\"Forex Basics For Beginners: 14 Lessons | Backcom Academy\")",
+     "seo_title_vi": "string(\"Forex Cơ Bản Cho Người Mới: 14 Bài Học | Backcom Academy\")",
+     "seo_description": "string(\"A beginner forex course that teaches pips, lots, leverage...\")",
+     "seo_description_vi": "string(\"Khóa forex cơ bản dạy pip, lot, đòn bẩy, chi phí giao dịc...\")",
+     "faq": [
+      {
+       "q": "string(\"Do I need money to take this course?\"|\"Why is there no technical analysis?\"|\"Is forex trading legal where I live?\"|\"Which lessons are free to read?\"|\"Does a rebate make trading profitable?\")",
+       "q_vi": "string(\"Học khóa này có cần tiền không?\"|\"Vì sao không có phân tích kỹ thuật?\"|\"Giao dịch forex ở Việt Nam có hợp pháp không?\"|\"Bài nào đọc miễn phí?\"|\"Rebate có làm giao dịch có lãi không?\")",
+       "a": "string(\"No. Every action in the course is done on a free demo acc...\"|\"The measured causes of retail losses are position size an...\"|\"It depends on your country. Most international brokers ho...\"|\"Lessons 1–6, 8, 9, 11, 13 and 14 are public. Lessons 7, 1...\"|\"No. A rebate is a partial refund of costs you already pay...\")",
+       "a_vi": "string(\"Không. Mọi thao tác trong khóa làm trên tài khoản demo mi...\"|\"Các nguyên nhân thua có số đo là khối lượng và hành vi, k...\"|\"Ngân hàng Nhà nước chưa cấp phép sàn forex nào (phát ngôn...\"|\"Bài 1–6, 8, 9, 11, 13 và 14 công khai. Bài 7, 10, 12 và t...\"|\"Không. Rebate là hoàn một phần chi phí bạn đã trả. Nó hạ ...\")"
+      },
+      "len=5"
+     ],
+     "author": "null",
+     "public_lessons_count": "number(11)",
+     "has_quiz": "boolean(true)",
+     "lessons": [
+      {
+       "id": "number(…)",
+       "slug": "string(\"beginner-psychology\"|\"spotting-fake-brokers-and-scams\"|\"account-types-and-funding-rules\"|\"demo-cent-live-path-50-trade-gate\"|\"what-a-rebate-is-and-is-not\")",
+       "title": "string(\"Beginner Psychology: Loss Aversion, Holding Losers, FOMO ...\"|\"Spotting Fake Brokers And Investment Scams\"|\"Account Types And Funding Rules: Cent, Standard, Raw And KYC\"|\"Demo, Cent, Live: The Path And The 50-Trade Gate\"|\"What A Rebate Is, What It Is Not, And How To Check You Ar...\")",
+       "title_vi": "string(\"Tâm Lý Giao Dịch: Sợ Lỗ, Gồng Lỗ, FOMO, Trả Thù Và Nhóm Kín\"|\"Sàn Forex Lừa Đảo: 7 Dấu Hiệu Nhận Biết Sàn Ảo\"|\"Tài Khoản Cent, Standard, Raw: Chọn Loại Nào Và Nạp Rút Đ...\"|\"Tài Khoản Demo Là Gì Và Lộ Trình Demo → Cent → Live\"|\"Rebate Forex Là Gì (Hoàn Phí Giao Dịch), Không Phải Là Gì...\")",
+       "excerpt": "string(\"Risk as arithmetic, not advice: one formula for lot size ...\"|\"Three biases explain most beginner behaviour. The fix is ...\"|\"The difference between an offshore-licensed broker and a ...\"|\"The three account families every broker offers, a four-br...\"|\"What a demo account is, the two things it cannot teach, t...\"|\"Where rebate money comes from, why it is paid on losing t...\")",
+       "excerpt_vi": "string(\"Rủi ro trình bày như số học, không phải lời khuyên: một c...\"|\"Ba thiên lệch giải thích phần lớn hành vi người mới. Cách...\"|\"Khác biệt giữa sàn quốc tế có giấy phép nước ngoài và \\\"|\"Ba họ tài khoản mọi sàn đều có, bảng bốn sàn tháng 9/2026...\"|\"Tài khoản demo là gì, hai thứ demo không dạy được, các cổ...\"|\"Tiền rebate đến từ đâu, vì sao lệnh lỗ vẫn được hoàn, reb...\")",
+       "access": "string(\"public\"|\"member\")",
+       "duration_minutes": "number(…)",
+       "order": "number(…)",
+       "video": "null",
+       "updated_at": "string(\"2026-10-14T10:05:02.000000Z\")",
+       "t": {
+        "title": "string(\"Beginner Psychology: Loss Aversion, Holding Losers, FOMO ...\"|\"Spotting Fake Brokers And Investment Scams\"|\"Account Types And Funding Rules: Cent, Standard, Raw And KYC\"|\"Demo, Cent, Live: The Path And The 50-Trade Gate\"|\"What A Rebate Is, What It Is Not, And How To Check You Ar...\")",
+        "excerpt": "string(\"Risk as arithmetic, not advice: one formula for lot size ...\"|\"Three biases explain most beginner behaviour. The fix is ...\"|\"The difference between an offshore-licensed broker and a ...\"|\"The three account families every broker offers, a four-br...\"|\"What a demo account is, the two things it cannot teach, t...\"|\"Where rebate money comes from, why it is paid on losing t...\")"
+       },
+       "completed": "boolean(false)"
+      },
+      "len=14"
+     ],
+     "quizzes": [
+      {
+       "id": "number(…)",
+       "lesson_id": "number(…)",
+       "title": "string(\"Lesson 10 Check\"|\"Lesson 11 Check\"|\"Lesson 12 Check\"|\"Lesson 13 Check\"|\"Lesson 14 Check\")",
+       "title_vi": "string(\"Kiểm Tra Bài 10\"|\"Kiểm Tra Bài 11\"|\"Kiểm Tra Bài 12\"|\"Kiểm Tra Bài 13\"|\"Kiểm Tra Bài 14\")",
+       "questions_count": "number(…)",
+       "reflection_count": "number(1)",
+       "pass_score": "number(60)",
+       "order": "number(…)",
+       "my": {
+        "attempts": "number(0)",
+        "best_score": "null",
+        "passed": "boolean(false)",
+        "last": "null"
+       },
+       "t": {
+        "title": "string(\"Lesson 10 Check\"|\"Lesson 11 Check\"|\"Lesson 12 Check\"|\"Lesson 13 Check\"|\"Lesson 14 Check\")"
+       }
+      },
+      "len=14"
+     ],
+     "my": {
+      "enrolled": "boolean(false)",
+      "enrolled_at": "null",
+      "completed_at": "null",
+      "total_lessons": "number(14)",
+      "completed_lessons": "number(0)",
+      "percent": "number(0)",
+      "completed_lesson_ids": [
+       "<empty>"
+      ],
+      "total_quizzes": "number(14)",
+      "passed_quizzes": "number(0)",
+      "passed_quiz_ids": [
+       "<empty>"
+      ],
+      "next_lesson_slug": "string(\"what-is-forex\")",
+      "all_done": "boolean(false)"
+     }
+    }
+   },
+   "notes": "course + lessons + quizzes"
+  },
+  {
+   "method": "POST",
+   "path": "/api/user/academy/courses/{slug}/enroll",
+   "usedBy": "academy course",
+   "request": null,
+   "observed": false,
+   "response": "write (not exercised: read-only session)",
+   "notes": "write (not exercised: read-only session)"
+  },
+  {
+   "method": "GET",
+   "path": "/api/user/academy/courses/{slug}/lessons/{lesson}",
+   "usedBy": "academy lesson",
+   "request": "?lang",
+   "observed": true,
+   "query": [
+    "lang"
+   ],
+   "status": [
+    200
+   ],
+   "response": {
+    "success": "boolean(true)",
+    "message": "string(\"Success\")",
+    "data": {
+     "id": "number(1)",
+     "slug": "string(\"forex-basics\")",
+     "title": "string(\"Forex Basics For Beginners\")",
+     "title_vi": "string(\"Forex Cơ Bản Cho Người Mới\")",
+     "excerpt": "string(\"Fourteen short lessons that teach the market, the maths o...\")",
+     "excerpt_vi": "string(\"Mười bốn bài ngắn dạy thị trường, số học của một lệnh, đặ...\")",
+     "thumbnail": "string(\"/storage/academy/forex-basics/course-cover-forex-basics.jpg\")",
+     "cover": "string(\"/storage/academy/forex-basics/course-cover-forex-basics.jpg\")",
+     "level": "string(\"beginner\")",
+     "duration_minutes": "number(149)",
+     "lessons_count": "number(14)",
+     "status": "string(\"published\")",
+     "order": "number(1)",
+     "category": {
+      "id": "number(2)",
+      "slug": "string(\"trading\")",
+      "name": "string(\"Trading\")",
+      "name_vi": "string(\"Giao dịch\")",
+      "description": "string(\"Forex and crypto trading, from first order to advanced ri...\")",
+      "description_vi": "string(\"Giao dịch forex và crypto, từ lệnh đầu tiên tới quản trị ...\")",
+      "icon": "null",
+      "order": "number(2)",
+      "t": {
+       "name": "string(\"Trading\")",
+       "description": "string(\"Forex and crypto trading, from first order to advanced ri...\")"
+      }
+     },
+     "published_at": "string(\"2026-10-14T10:05:02.000000Z\")",
+     "updated_at": "string(\"2026-10-14T10:05:02.000000Z\")",
+     "t": {
+      "title": "string(\"Forex Basics For Beginners\")",
+      "excerpt": "string(\"Fourteen short lessons that teach the market, the maths o...\")",
+      "content": "string(\"\\n<p>This is the first series of the Academy and it is del...\")",
+      "seo_title": "string(\"Forex Basics For Beginners: 14 Lessons | Backcom Academy\")",
+      "seo_description": "string(\"A beginner forex course that teaches pips, lots, leverage...\")",
+      "faq": [
+       {
+        "q": "string(\"Do I need money to take this course?\"|\"Why is there no technical analysis?\"|\"Is forex trading legal where I live?\"|\"Which lessons are free to read?\"|\"Does a rebate make trading profitable?\")",
+        "a": "string(\"No. Every action in the course is done on a free demo acc...\"|\"The measured causes of retail losses are position size an...\"|\"It depends on your country. Most international brokers ho...\"|\"Lessons 1–6, 8, 9, 11, 13 and 14 are public. Lessons 7, 1...\"|\"No. A rebate is a partial refund of costs you already pay...\")"
+       },
+       "len=5"
+      ]
+     },
+     "content": "string(\"\\n<p>This is the first series of the Academy and it is del...\")",
+     "content_vi": "string(\"\\n<p>Đây là series đầu tiên của Học Viện và cố ý không phả...\")",
+     "seo_title": "string(\"Forex Basics For Beginners: 14 Lessons | Backcom Academy\")",
+     "seo_title_vi": "string(\"Forex Cơ Bản Cho Người Mới: 14 Bài Học | Backcom Academy\")",
+     "seo_description": "string(\"A beginner forex course that teaches pips, lots, leverage...\")",
+     "seo_description_vi": "string(\"Khóa forex cơ bản dạy pip, lot, đòn bẩy, chi phí giao dịc...\")",
+     "faq": [
+      {
+       "q": "string(\"Do I need money to take this course?\"|\"Why is there no technical analysis?\"|\"Is forex trading legal where I live?\"|\"Which lessons are free to read?\"|\"Does a rebate make trading profitable?\")",
+       "q_vi": "string(\"Học khóa này có cần tiền không?\"|\"Vì sao không có phân tích kỹ thuật?\"|\"Giao dịch forex ở Việt Nam có hợp pháp không?\"|\"Bài nào đọc miễn phí?\"|\"Rebate có làm giao dịch có lãi không?\")",
+       "a": "string(\"No. Every action in the course is done on a free demo acc...\"|\"The measured causes of retail losses are position size an...\"|\"It depends on your country. Most international brokers ho...\"|\"Lessons 1–6, 8, 9, 11, 13 and 14 are public. Lessons 7, 1...\"|\"No. A rebate is a partial refund of costs you already pay...\")",
+       "a_vi": "string(\"Không. Mọi thao tác trong khóa làm trên tài khoản demo mi...\"|\"Các nguyên nhân thua có số đo là khối lượng và hành vi, k...\"|\"Ngân hàng Nhà nước chưa cấp phép sàn forex nào (phát ngôn...\"|\"Bài 1–6, 8, 9, 11, 13 và 14 công khai. Bài 7, 10, 12 và t...\"|\"Không. Rebate là hoàn một phần chi phí bạn đã trả. Nó hạ ...\")"
+      },
+      "len=5"
+     ],
+     "author": "null",
+     "public_lessons_count": "number(11)",
+     "has_quiz": "boolean(true)",
+     "lessons": [
+      {
+       "id": "number(…)",
+       "slug": "string(\"beginner-psychology\"|\"spotting-fake-brokers-and-scams\"|\"account-types-and-funding-rules\"|\"demo-cent-live-path-50-trade-gate\"|\"what-a-rebate-is-and-is-not\")",
+       "title": "string(\"Beginner Psychology: Loss Aversion, Holding Losers, FOMO ...\"|\"Spotting Fake Brokers And Investment Scams\"|\"Account Types And Funding Rules: Cent, Standard, Raw And KYC\"|\"Demo, Cent, Live: The Path And The 50-Trade Gate\"|\"What A Rebate Is, What It Is Not, And How To Check You Ar...\")",
+       "title_vi": "string(\"Tâm Lý Giao Dịch: Sợ Lỗ, Gồng Lỗ, FOMO, Trả Thù Và Nhóm Kín\"|\"Sàn Forex Lừa Đảo: 7 Dấu Hiệu Nhận Biết Sàn Ảo\"|\"Tài Khoản Cent, Standard, Raw: Chọn Loại Nào Và Nạp Rút Đ...\"|\"Tài Khoản Demo Là Gì Và Lộ Trình Demo → Cent → Live\"|\"Rebate Forex Là Gì (Hoàn Phí Giao Dịch), Không Phải Là Gì...\")",
+       "excerpt": "string(\"Risk as arithmetic, not advice: one formula for lot size ...\"|\"Three biases explain most beginner behaviour. The fix is ...\"|\"The difference between an offshore-licensed broker and a ...\"|\"The three account families every broker offers, a four-br...\"|\"What a demo account is, the two things it cannot teach, t...\"|\"Where rebate money comes from, why it is paid on losing t...\")",
+       "excerpt_vi": "string(\"Rủi ro trình bày như số học, không phải lời khuyên: một c...\"|\"Ba thiên lệch giải thích phần lớn hành vi người mới. Cách...\"|\"Khác biệt giữa sàn quốc tế có giấy phép nước ngoài và \\\"|\"Ba họ tài khoản mọi sàn đều có, bảng bốn sàn tháng 9/2026...\"|\"Tài khoản demo là gì, hai thứ demo không dạy được, các cổ...\"|\"Tiền rebate đến từ đâu, vì sao lệnh lỗ vẫn được hoàn, reb...\")",
+       "access": "string(\"public\"|\"member\")",
+       "duration_minutes": "number(…)",
+       "order": "number(…)",
+       "video": "null",
+       "updated_at": "string(\"2026-10-14T10:05:02.000000Z\")",
+       "t": {
+        "title": "string(\"Beginner Psychology: Loss Aversion, Holding Losers, FOMO ...\"|\"Spotting Fake Brokers And Investment Scams\"|\"Account Types And Funding Rules: Cent, Standard, Raw And KYC\"|\"Demo, Cent, Live: The Path And The 50-Trade Gate\"|\"What A Rebate Is, What It Is Not, And How To Check You Ar...\")",
+        "excerpt": "string(\"Risk as arithmetic, not advice: one formula for lot size ...\"|\"Three biases explain most beginner behaviour. The fix is ...\"|\"The difference between an offshore-licensed broker and a ...\"|\"The three account families every broker offers, a four-br...\"|\"What a demo account is, the two things it cannot teach, t...\"|\"Where rebate money comes from, why it is paid on losing t...\")"
+       },
+       "completed": "boolean(false)"
+      },
+      "len=14"
+     ],
+     "quizzes": [
+      {
+       "id": "number(…)",
+       "lesson_id": "number(…)",
+       "title": "string(\"Lesson 10 Check\"|\"Lesson 11 Check\"|\"Lesson 12 Check\"|\"Lesson 13 Check\"|\"Lesson 14 Check\")",
+       "title_vi": "string(\"Kiểm Tra Bài 10\"|\"Kiểm Tra Bài 11\"|\"Kiểm Tra Bài 12\"|\"Kiểm Tra Bài 13\"|\"Kiểm Tra Bài 14\")",
+       "questions_count": "number(…)",
+       "reflection_count": "number(1)",
+       "pass_score": "number(60)",
+       "order": "number(…)",
+       "my": {
+        "attempts": "number(0)",
+        "best_score": "null",
+        "passed": "boolean(false)",
+        "last": "null"
+       },
+       "t": {
+        "title": "string(\"Lesson 10 Check\"|\"Lesson 11 Check\"|\"Lesson 12 Check\"|\"Lesson 13 Check\"|\"Lesson 14 Check\")"
+       }
+      },
+      "len=14"
+     ],
+     "my": {
+      "enrolled": "boolean(false)",
+      "enrolled_at": "null",
+      "completed_at": "null",
+      "total_lessons": "number(14)",
+      "completed_lessons": "number(0)",
+      "percent": "number(0)",
+      "completed_lesson_ids": [
+       "<empty>"
+      ],
+      "total_quizzes": "number(14)",
+      "passed_quizzes": "number(0)",
+      "passed_quiz_ids": [
+       "<empty>"
+      ],
+      "next_lesson_slug": "string(\"what-is-forex\")",
+      "all_done": "boolean(false)"
+     }
+    }
+   },
+   "notes": "lesson html"
+  },
+  {
+   "method": "POST",
+   "path": "/api/user/academy/lessons/{id}/complete",
+   "usedBy": "academy lesson",
+   "request": null,
+   "observed": false,
+   "response": "write (not exercised: read-only session)",
+   "notes": "write (not exercised: read-only session)"
+  },
+  {
+   "method": "DELETE",
+   "path": "/api/user/academy/lessons/{id}/complete",
+   "usedBy": "academy lesson",
+   "request": null,
+   "observed": false,
+   "response": "write (not exercised: read-only session)",
+   "notes": "write (not exercised: read-only session)"
+  },
+  {
+   "method": "GET",
+   "path": "/api/user/academy/quizzes/{id}",
+   "usedBy": "academy quiz",
+   "request": "?lang",
+   "observed": true,
+   "query": [
+    "lang"
+   ],
+   "status": [
+    200
+   ],
+   "response": {
+    "success": "boolean(true)",
+    "message": "string(\"Success\")",
+    "data": {
+     "id": "number(1)",
+     "lesson_id": "number(1)",
+     "title": "string(\"Lesson 1 Check\")",
+     "title_vi": "string(\"Kiểm Tra Bài 1\")",
+     "questions_count": "number(2)",
+     "reflection_count": "number(1)",
+     "pass_score": "number(60)",
+     "order": "number(1)",
+     "my": {
+      "attempts": "number(0)",
+      "best_score": "null",
+      "passed": "boolean(false)",
+      "last": "null"
+     },
+     "t": {
+      "title": "string(\"Lesson 1 Check\")"
+     },
+     "questions": [
+      {
+       "index": "number(…)",
+       "type": "string(\"choice\"|\"reflection\")",
+       "q": "string(\"Which statement about forex is always true?\"|\"Which sentence about an offshore broker’s licence is accu...\"|\"Seven in ten retail accounts lose. How much money are you...\")",
+       "q_vi": "string(\"Câu nào luôn đúng về forex?\"|\"Câu nào đúng về một sàn như Exness?\"|\"Bảy trên mười tài khoản lẻ thua. Bạn định nạp bao nhiêu t...\")",
+       "options": [
+        {
+         "index": "number(…)",
+         "text": "string(\"Currencies are traded in pairs\"|\"Trades happen on one central exchange\"|\"Retail traders own the currency they buy\"|\"The market is open 24/7 including weekends\"|\"A foreign licence means the broker is regulated in every ...\"|\"The broker is licensed by a foreign regulator; whether th...\"|\"It needs no licence at all\"|\"A licence guarantees you cannot lose money\")",
+         "text_vi": "string(\"Tiền tệ giao dịch theo cặp\"|\"Giao dịch diễn ra trên một sàn tập trung\"|\"Trader lẻ sở hữu đồng tiền mình mua\"|\"Thị trường mở 24/7 kể cả cuối tuần\"|\"Được Ngân hàng Nhà nước Việt Nam cấp phép\"|\"Được cấp phép bởi cơ quan nước ngoài, không phải NHNN\"|\"Không cần giấy phép nào\"|\"Là công ty Việt Nam\")",
+         "t": {
+          "text": "string(\"Currencies are traded in pairs\"|\"Trades happen on one central exchange\"|\"Retail traders own the currency they buy\"|\"The market is open 24/7 including weekends\"|\"A foreign licence means the broker is regulated in every ...\"|\"The broker is licensed by a foreign regulator; whether th...\"|\"It needs no licence at all\"|\"A licence guarantees you cannot lose money\")"
+         }
+        },
+        "len=4"
+       ],
+       "t": {
+        "q": "string(\"Which statement about forex is always true?\"|\"Which sentence about an offshore broker’s licence is accu...\"|\"Seven in ten retail accounts lose. How much money are you...\")"
+       }
+      },
+      "len=3"
+     ],
+     "course": {
+      "id": "number(1)",
+      "slug": "string(\"forex-basics\")",
+      "title": "string(\"Forex Basics For Beginners\")",
+      "title_vi": "string(\"Forex Cơ Bản Cho Người Mới\")",
+      "t": {
+       "title": "string(\"Forex Basics For Beginners\")"
+      }
+     },
+     "lesson": {
+      "id": "number(1)",
+      "slug": "string(\"what-is-forex\")",
+      "title": "string(\"What Forex Is, Who Trades It, And What The Odds Really Are\")",
+      "title_vi": "string(\"Forex Là Gì? Ai Giao Dịch, Tỷ Lệ Thua Thật Và Pháp Lý Ở V...\")",
+      "t": {
+       "title": "string(\"What Forex Is, Who Trades It, And What The Odds Really Are\")"
+      }
+     }
+    }
+   },
+   "notes": "quiz {questions, pass_score, my{attempts,best_score,completed_at}}"
+  },
+  {
+   "method": "POST",
+   "path": "/api/user/academy/quizzes/{id}/submit",
+   "usedBy": "academy quiz",
+   "request": "{ answers }",
+   "observed": false,
+   "response": "write (not exercised: read-only session); returns score, correct, total, passed",
+   "notes": "write (not exercised: read-only session); returns score, correct, total, passed"
+  },
+  {
+   "method": "GET",
+   "path": "/api/user/academy/progress",
+   "usedBy": "academy",
+   "request": "?lang",
+   "observed": false,
+   "response": "static only",
+   "notes": "static only"
+  },
+  {
+   "method": "GET",
+   "path": "/api/user/tickets",
+   "usedBy": "support",
+   "request": null,
+   "observed": true,
+   "query": [],
+   "status": [
+    200
+   ],
+   "response": {
+    "success": "boolean(true)",
+    "message": "null",
+    "data": {
+     "tickets": [
+      "<empty>"
+     ],
+     "unread": "number(0)"
+    }
+   },
+   "notes": "data {tickets[], unread}"
+  },
+  {
+   "method": "GET",
+   "path": "/api/user/tickets/{id}",
+   "usedBy": "support detail",
+   "request": null,
+   "observed": true,
+   "query": [],
+   "status": [
+    404
+   ],
+   "response": {
+    "success": "boolean(false)",
+    "message": "string(\"Ticket not found.\")",
+    "data": "null"
+   },
+   "notes": "non-200 -> \"Ticket not found.\""
+  },
+  {
+   "method": "POST",
+   "path": "/api/user/tickets",
+   "usedBy": "support create",
+   "request": "{ subject, category, content }",
+   "observed": false,
+   "response": "write (not exercised: read-only session)",
+   "notes": "write (not exercised: read-only session)"
+  },
+  {
+   "method": "POST",
+   "path": "/api/user/tickets/{id}/contents",
+   "usedBy": "support detail reply",
+   "request": "{ content }",
+   "observed": false,
+   "response": "write (not exercised: read-only session)",
+   "notes": "write (not exercised: read-only session)"
+  },
+  {
+   "method": "PUT",
+   "path": "/api/user/tickets/{id}",
+   "usedBy": "support detail (close)",
+   "request": "{ status }",
+   "observed": false,
+   "response": "write (not exercised: read-only session)",
+   "notes": "write (not exercised: read-only session)"
+  },
+  {
+   "method": "GET",
+   "path": "/api/user/email-preferences",
+   "usedBy": "settings/emails",
+   "request": null,
+   "observed": true,
+   "query": [],
+   "status": [
+    200
+   ],
+   "response": {
+    "success": "boolean(true)",
+    "message": "null",
+    "data": {
+     "email_notifications": "boolean(true)",
+     "categories": [
+      {
+       "key": "string(\"weekly_report\"|\"promotions\")",
+       "enabled": "boolean(true)"
+      },
+      "len=2"
+     ]
+    }
+   },
+   "notes": "{email_notifications, categories[{key weekly_report|promotions, enabled}]}"
+  },
+  {
+   "method": "PUT",
+   "path": "/api/user/email-preferences",
+   "usedBy": "settings/emails",
+   "request": "{ email_notifications, categories[] }",
+   "observed": false,
+   "response": "write (not exercised: read-only session)",
+   "notes": "write (not exercised: read-only session)"
+  },
+  {
+   "method": "GET",
+   "path": "/api/2fa/status",
+   "usedBy": "settings/security",
+   "request": null,
+   "observed": true,
+   "query": [],
+   "status": [
+    200
+   ],
+   "response": {
+    "success": "boolean(true)",
+    "message": "null",
+    "data": {
+     "two_factor_enabled": "boolean(false)",
+     "two_factor_secret": "boolean(false)"
+    }
+   },
+   "notes": "{two_factor_enabled, two_factor_secret}"
+  },
+  {
+   "method": "POST",
+   "path": "/api/2fa/setup",
+   "usedBy": "settings/security",
+   "request": "{ password | email_code }",
+   "observed": false,
+   "response": "write (not exercised: read-only session)",
+   "notes": "write (not exercised: read-only session)"
+  },
+  {
+   "method": "POST",
+   "path": "/api/2fa/enable",
+   "usedBy": "settings/security",
+   "request": "{ code }",
+   "observed": false,
+   "response": "write (not exercised: read-only session)",
+   "notes": "write (not exercised: read-only session)"
+  },
+  {
+   "method": "POST",
+   "path": "/api/2fa/verify",
+   "usedBy": "login 2FA step",
+   "request": "{ temp_token, code | recovery_code }",
+   "observed": false,
+   "response": "write (not exercised: read-only session)",
+   "notes": "write (not exercised: read-only session)"
+  },
+  {
+   "method": "POST",
+   "path": "/api/2fa/disable",
+   "usedBy": "settings/security",
+   "request": "{ code | recovery_code }",
+   "observed": false,
+   "response": "write (not exercised: read-only session)",
+   "notes": "write (not exercised: read-only session)"
+  },
+  {
+   "method": "POST",
+   "path": "/api/2fa/email-code",
+   "usedBy": "settings/security",
+   "request": null,
+   "observed": false,
+   "response": "write (not exercised: read-only session); 60 s resend countdown",
+   "notes": "write (not exercised: read-only session); 60 s resend countdown"
+  },
+  {
+   "method": "POST",
+   "path": "/api/2fa/recovery-codes",
+   "usedBy": "settings/security",
+   "request": null,
+   "observed": false,
+   "response": "write (not exercised: read-only session)",
+   "notes": "write (not exercised: read-only session)"
+  },
+  {
+   "method": "POST",
+   "path": "/api/2fa/recovery-codes/get",
+   "usedBy": "settings/security",
+   "request": null,
+   "observed": false,
+   "response": "write (not exercised: read-only session)",
+   "notes": "write (not exercised: read-only session)"
+  },
+  {
+   "method": "PUT",
+   "path": "/api/user/password",
+   "usedBy": "settings/security",
+   "request": "{ password|email_code, new_password, new_password_confirmation }",
+   "observed": false,
+   "response": "write (not exercised: read-only session)",
+   "notes": "write (not exercised: read-only session)"
+  },
+  {
+   "method": "PUT",
+   "path": "/api/auth/change-password",
+   "usedBy": "service",
+   "request": null,
+   "observed": false,
+   "response": "write (not exercised: read-only session)",
+   "notes": "write (not exercised: read-only session)"
+  },
+  {
+   "method": "POST",
+   "path": "/api/auth/login",
+   "usedBy": "login",
+   "request": "{ email, password, remember }",
+   "observed": false,
+   "response": "write (not exercised: read-only session); data.two_factor_required / access_token / user",
+   "notes": "write (not exercised: read-only session); data.two_factor_required / access_token / user"
+  },
+  {
+   "method": "POST",
+   "path": "/api/auth/register",
+   "usedBy": "register",
+   "request": "{ first_name, last_name, email, phone(E.164), telegram_username, password, password_confirmation, referral_code, telegram_* }",
+   "observed": false,
+   "response": "write (not exercised: read-only session)",
+   "notes": "write (not exercised: read-only session)"
+  },
+  {
+   "method": "POST",
+   "path": "/api/auth/logout",
+   "usedBy": "/auth/logout page",
+   "request": null,
+   "observed": false,
+   "response": "write (not exercised: read-only session); NEVER visited",
+   "notes": "write (not exercised: read-only session); NEVER visited"
+  },
+  {
+   "method": "POST",
+   "path": "/api/auth/email/send-code",
+   "usedBy": "verify email",
+   "request": "{ email }",
+   "observed": false,
+   "response": "write (not exercised: read-only session)",
+   "notes": "write (not exercised: read-only session)"
+  },
+  {
+   "method": "POST",
+   "path": "/api/auth/email/verify-code",
+   "usedBy": "verify email",
+   "request": "{ email, code }",
+   "observed": false,
+   "response": "write (not exercised: read-only session)",
+   "notes": "write (not exercised: read-only session)"
+  },
+  {
+   "method": "POST",
+   "path": "/api/auth/email/resend",
+   "usedBy": "dashboard verify banner",
+   "request": "{ email }",
+   "observed": false,
+   "response": "write (not exercised: read-only session); 60 s cooldown (localStorage email_verification_countdown_<email>)",
+   "notes": "write (not exercised: read-only session); 60 s cooldown (localStorage email_verification_countdown_<email>)"
+  },
+  {
+   "method": "GET",
+   "path": "/api/auth/verify-email/{token}",
+   "usedBy": "auth/verify-email",
+   "request": null,
+   "observed": false,
+   "response": "static only",
+   "notes": "static only"
+  },
+  {
+   "method": "POST",
+   "path": "/api/password/email",
+   "usedBy": "forgot-password",
+   "request": "{ email }",
+   "observed": false,
+   "response": "write (not exercised: read-only session)",
+   "notes": "write (not exercised: read-only session)"
+  },
+  {
+   "method": "POST",
+   "path": "/api/password/reset",
+   "usedBy": "auth/reset-password",
+   "request": "{ token, email, password, password_confirmation }",
+   "observed": false,
+   "response": "write (not exercised: read-only session)",
+   "notes": "write (not exercised: read-only session)"
+  },
+  {
+   "method": "GET",
+   "path": "/api/auth/google/start",
+   "usedBy": "login/register Google button (full-page navigation)",
+   "request": "?locale=en|vi&remember=1|0[&ref=code]",
+   "observed": true,
+   "query": [
+    "locale",
+    "remember"
+   ],
+   "status": [
+    302
+   ],
+   "response": null,
+   "notes": "302 -> accounts.google.com (observed, not completed)"
+  },
+  {
+   "method": "POST",
+   "path": "/api/auth/google/exchange",
+   "usedBy": "/auth/google callback page",
+   "request": "{ code? }",
+   "observed": false,
+   "response": "write (not exercised: read-only session); returns access_token+user or two_factor_required+temp_token (blocked when our tab opened /auth/google)",
+   "notes": "write (not exercised: read-only session); returns access_token+user or two_factor_required+temp_token (blocked when our tab opened /auth/google)"
+  },
+  {
+   "method": "POST",
+   "path": "/api/auth/telegram-login",
+   "usedBy": "telegram mini app",
+   "request": "{ init_data }",
+   "observed": false,
+   "response": "write (not exercised: read-only session)",
+   "notes": "write (not exercised: read-only session)"
+  },
+  {
+   "method": "POST",
+   "path": "/api/auth/complete-telegram-registration",
+   "usedBy": "register (telegram)",
+   "request": "{...}",
+   "observed": false,
+   "response": "write (not exercised: read-only session)",
+   "notes": "write (not exercised: read-only session)"
+  },
+  {
+   "method": "POST",
+   "path": "/api/auth/link-telegram",
+   "usedBy": "settings/telegram",
+   "request": "{...}",
+   "observed": false,
+   "response": "write (not exercised: read-only session)",
+   "notes": "write (not exercised: read-only session)"
+  },
+  {
+   "method": "POST",
+   "path": "/api/auth/link-telegram-with-token",
+   "usedBy": "settings/telegram",
+   "request": "{ token }",
+   "observed": false,
+   "response": "write (not exercised: read-only session)",
+   "notes": "write (not exercised: read-only session)"
+  },
+  {
+   "method": "POST",
+   "path": "/api/auth/link-telegram-id",
+   "usedBy": "settings/telegram",
+   "request": "{ telegram_id }",
+   "observed": false,
+   "response": "write (not exercised: read-only session)",
+   "notes": "write (not exercised: read-only session)"
+  },
+  {
+   "method": "POST",
+   "path": "/api/auth/create-telegram-link-token",
+   "usedBy": "settings/telegram",
+   "request": null,
+   "observed": false,
+   "response": "write (not exercised: read-only session); deep link t.me/BackcomOfficialBot?start=<token>",
+   "notes": "write (not exercised: read-only session); deep link t.me/BackcomOfficialBot?start=<token>"
+  },
+  {
+   "method": "POST",
+   "path": "/api/auth/unlink-telegram",
+   "usedBy": "settings/telegram",
+   "request": "{...}",
+   "observed": false,
+   "response": "write (not exercised: read-only session)",
+   "notes": "write (not exercised: read-only session)"
+  },
+  {
+   "method": "POST",
+   "path": "/api/user/payout-requests",
+   "usedBy": "service (legacy payout modal)",
+   "request": "{...}",
+   "observed": false,
+   "response": "write (not exercised: read-only session)",
+   "notes": "write (not exercised: read-only session)"
+  },
+  {
+   "method": "POST",
+   "path": "/api/view-as/end",
+   "usedBy": "/view-as (admin impersonation)",
+   "request": null,
+   "observed": false,
+   "response": "write (not exercised: read-only session); admin only",
+   "notes": "write (not exercised: read-only session); admin only"
+  }
+ ],
+ "realtime": [
+  {
+   "kind": "websocket",
+   "url": "wss://stream.binance.com:9443/stream?streams=<sym>@ticker/...",
+   "streams": "btcusdt,eurusdt,ethusdt,solusdt,bnbusdt,xrpusdt,dogeusdt,tonusdt,adausdt,linkusdt,trxusdt,suiusdt,avaxusdt",
+   "message": "{stream, data:{e:\"24hrTicker\", s, c (last), P (24h %), ...}}",
+   "used": "data.s, data.c, data.P only",
+   "observed": true
+  },
+  {
+   "kind": "websocket",
+   "url": "wss://fstream.binance.com/market/stream?streams=<sym>@ticker/...",
+   "streams": "xauusdt,xagusdt,clusdt,bzusdt,spyusdt,qqqusdt,xptusdt,nvdausdt,tslausdt",
+   "message": "same as spot",
+   "observed": true
+  }
+ ],
+ "thirdParty": [
+  {
+   "url": "https://ipwho.is/ | https://ipinfo.io/json | https://ipapi.co/json/",
+   "use": "country guess for phone/country inputs (register/profile)"
+  },
+  {
+   "url": "https://www.google.com/recaptcha/api.js?render=<key>",
+   "use": "reCAPTCHA v3 on auth forms"
+  },
+  {
+   "url": "https://telegram.org/js/telegram-web-app.js?59",
+   "use": "Telegram Mini App login"
+  },
+  {
+   "url": "https://www.googletagmanager.com/gtag/js?id=G-8NLTVFVY00",
+   "use": "GA4 (consent-gated)"
+  },
+  {
+   "url": "explorers: tronscan.org/#/transaction/, bscscan.com/tx/, etherscan.io/tx/, solscan.io/tx/, polygonscan.com/tx/, arbiscan.io/tx/, explorer.aptoslabs.com/txn/, tonviewer.com/transaction/",
+   "use": "withdrawal proof links"
+  }
+ ],
+ "observedNotInTable": [
+  "GET /api/user/academy/courses/forex-basics",
+  "GET /api/user/academy/courses/forex-basics/lessons/what-is-forex"
+ ]
+}

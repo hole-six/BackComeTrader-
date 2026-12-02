@@ -1,0 +1,244 @@
+/* BackComTrader admin: shell runtime, auth guard and client router. OWNER: admin-ui.
+ * Guard (ADM-1): GET /api/auth/me -> role "admin" = full panel; "editor" = only /admin/site/* (others redirect to
+ * /admin/site/exchanges, sidebar shows only Website); any other role -> the user app dashboard; 401 -> app login.
+ * A full-screen spinner covers the shell until the check passes. DEMO mode (no backend) signs in a demo admin
+ * (?role=editor previews the editor gate, ?role=user the redirect).
+ * Router: same-language /admin links are handled with pushState; each screen lives in screens/<mod>.js and exports a
+ * function named after its screen key: export async function users(ctx) {...}. ctx = {el, params, query, route, user,
+ * nav(path), setTitle, onCleanup(fn), refreshCounts()}. */
+import { $, $$, D, W, esc, L, lang, adminHref, adminPath, appHref, ls, ss, initial, userName } from './core.js';
+import { api, isDemo, listOf } from './api.js';
+import { matchRoute, navActive, activeChild, navLinks, navLabel, isSitePath, EDITOR_HOME, NAV, ROUTES } from './routes.js';
+import { icon, popover, closePopovers, toast, errorBox, openDialog } from './ui.js';
+
+const H = D.documentElement;
+const state = { user: null, cleanup: [], seq: 0, counts: {} };
+W.__adState = state;
+
+// ------------------------------------------------------------------------------------------------ theme
+function paintTheme() {
+  const light = H.getAttribute('data-theme') === 'light';
+  $$('[data-th-dark]').forEach((e) => { e.hidden = light; });
+  $$('[data-th-light]').forEach((e) => { e.hidden = !light; });
+  const m = $('meta[name="theme-color"]'); if (m) m.setAttribute('content', light ? '#F5F4EF' : '#0B0B0C');
+}
+function setTheme(t) { H.setAttribute('data-theme', t); ls.set('theme', t); ls.set('bc-theme', t); paintTheme(); W.dispatchEvent(new CustomEvent('ad:theme', { detail: t })); }
+const toggleTheme = () => setTheme(H.getAttribute('data-theme') === 'light' ? 'dark' : 'light');
+
+// ------------------------------------------------------------------------------------------------ sidebar
+const NAV_KEY = 'admin-nav-open-v1';
+function navOpenMap() { return ls.json(NAV_KEY, {}); }
+function paintNav(path) {
+  const all = NAV.flatMap((g) => g.items);
+  let act = null;
+  for (const it of all) for (const h of it.children ? it.children.map((c) => c.href) : [it.href]) if (h && navActive(path, h) && (!act || h.length > act.length)) act = h;
+  $$('.ad-nav a[data-href]').forEach((a) => { const on = a.dataset.href === act; a.classList.toggle('is-active', on); if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+  $$('.ad-nav-p').forEach((p) => { const has = !!p.querySelector('a.is-active'); p.classList.toggle('has-active', has); if (has) { p.classList.add('is-open'); $('[data-nav-p]', p).setAttribute('aria-expanded', 'true'); } });
+  const open = navOpenMap();
+  $$('.ad-nav-g').forEach((g) => {
+    const id = g.dataset.group; const forced = !!g.querySelector('a.is-active');
+    const closed = !forced && open[id] === false;
+    g.classList.toggle('is-closed', closed); $('[data-nav-g]', g).setAttribute('aria-expanded', String(!closed));
+  });
+}
+function wireNav() {
+  D.addEventListener('click', (e) => {
+    const gh = e.target.closest('[data-nav-g]');
+    if (gh) { const g = gh.closest('.ad-nav-g'); const closed = !g.classList.contains('is-closed'); g.classList.toggle('is-closed', closed); gh.setAttribute('aria-expanded', String(!closed)); const m = navOpenMap(); m[g.dataset.group] = !closed; ls.setJson(NAV_KEY, m); return; }
+    const p = e.target.closest('[data-nav-p]');
+    if (p) { const li = p.closest('.ad-nav-p'); const o = !li.classList.contains('is-open'); li.classList.toggle('is-open', o); p.setAttribute('aria-expanded', String(o)); return; }
+    if (e.target.closest('[data-drawer-open]')) { openDrawer(true); return; }
+    if (e.target.closest('[data-drawer-close]')) { openDrawer(false); return; }
+    if (e.target.closest('[data-theme-toggle]')) { toggleTheme(); return; }
+    if (e.target.closest('[data-cmd]')) { openCmd(); return; }
+    const n = e.target.closest('[data-notif]'); if (n) { e.stopPropagation(); if (n.getAttribute('aria-expanded') === 'true') closePopovers(); else openNotif(n); return; }
+    const u = e.target.closest('[data-user]'); if (u) { e.stopPropagation(); if (u.getAttribute('aria-expanded') === 'true') closePopovers(); else openUserMenu(u); return; }
+  });
+  D.addEventListener('keydown', (e) => {
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); openCmd(); }
+    else if (e.key === 'Escape' && H.classList.contains('ad-drawer-open')) openDrawer(false);
+  });
+}
+function openDrawer(on) {
+  const scrim = $('.ad-scrim');
+  if (on) { scrim.hidden = false; requestAnimationFrame(() => H.classList.add('ad-drawer-open')); const f = $('.ad-side a, .ad-side button'); if (f) setTimeout(() => f.focus(), 50); }
+  else { H.classList.remove('ad-drawer-open'); setTimeout(() => { if (!H.classList.contains('ad-drawer-open')) scrim.hidden = true; }, 300); }
+}
+
+// ------------------------------------------------------------------------------------------------ header menus
+function openUserMenu(btn) {
+  const u = state.user || {};
+  const p = popover(btn, `<div class="ad-pop-h"><div class="ad-row nw"><span class="ad-av md">${esc(initial(u))}</span><div style="min-width:0"><p class="ad-b ad-trunc">${esc(userName(u))}</p><p class="ad-xs ad-muted ad-trunc">${esc(u.email || '')}</p></div></div><div class="ad-row" style="margin-top:.5rem"><span class="ad-badge t-gold nodot">${esc(u.role === 'editor' ? L('Biên tập viên', 'Editor') : 'Admin')}</span>${u.is_root || u.root_admin ? `<span class="ad-badge t-info nodot">Root admin</span>` : ''}${isDemo() ? `<span class="ad-badge t-warn nodot">Demo</span>` : ''}</div></div>
+    <a class="ad-mi" href="${appHref('/dashboard')}">${icon('userCircle')}${L('Mở App khách', 'Open user app')}</a>
+    <button type="button" class="ad-mi" data-m-theme>${icon(H.dataset.theme === 'light' ? 'moon' : 'sun')}${H.dataset.theme === 'light' ? L('Giao diện tối', 'Dark mode') : L('Giao diện sáng', 'Light mode')}</button>
+    <a class="ad-mi" href="${esc(altLangHref())}">${icon('translate')}${lang === 'vi' ? 'English' : 'Tiếng Việt'}</a>
+    <div style="height:1px;background:var(--ad-line);margin:.375rem 0"></div>
+    <button type="button" class="ad-mi is-danger" data-m-logout>${icon('logout')}Sign out</button>`, { cls: '' });
+  p.style.width = '15rem';
+  p.addEventListener('click', async (e) => {
+    if (e.target.closest('[data-m-theme]')) { toggleTheme(); closePopovers(); }
+    if (e.target.closest('[data-m-logout]')) { await api.post('/api/auth/logout', {}); ss.del('ad_demo_role'); location.href = appHref('/login'); }
+  });
+}
+async function openNotif(btn) {
+  const p = popover(btn, `<div class="ad-notif-h"><b>${L('Thông báo', 'Notifications')}</b><span class="ad-xs ad-muted">${L('Việc đang chờ', 'Pending work')}</span></div><div class="ad-notif-l"><div style="padding:1rem">${'<span class="ad-sk-line w80"></span>'}</div></div><div class="ad-notif-f"><a class="ad-link" href="${adminHref('/admin')}" data-nav>${L('Mở Trung Tâm Điều Hành', 'Open Control Center')}</a></div>`, { cls: 'ad-notif' });
+  const r = await api.get('/api/admin/notifications');
+  const items = (r.ok && r.data && (r.data.items || r.data)) || [];
+  const list = $('.ad-notif-l', p); if (!list) return;
+  list.innerHTML = Array.isArray(items) && items.length ? items.map((n) => `<a class="ad-notif-i" href="${esc(adminHref(n.href || '/admin'))}" data-nav><span class="ad-notif-ic ${esc(n.tone || '')}">${icon(n.icon || 'bell', 's4')}</span><div style="min-width:0"><p class="ad-b ad-sm">${esc(n.title)}</p><p class="ad-xs ad-muted">${esc(n.text || '')}</p></div></a>`).join('') : `<div class="ad-state" style="padding:2rem">${icon('checkCircle')}<p>${L('Không có việc nào đang chờ.', 'Nothing is waiting.')}</p></div>`;
+}
+async function refreshCounts() {
+  const r = await api.get('/api/admin/notifications');
+  const items = (r.ok && r.data && (r.data.items || r.data)) || [];
+  const dot = $('[data-notif-dot]'); if (dot) dot.hidden = !(Array.isArray(items) && items.length);
+  const counts = (r.ok && r.data && r.data.counts) || {};
+  state.counts = counts;
+  $$('[data-count]').forEach((el) => { const n = counts[el.dataset.count]; el.hidden = !n; el.textContent = n > 99 ? '99+' : n || ''; });
+}
+
+// ------------------------------------------------------------------------------------------------ command palette
+function openCmd() {
+  if ($('.ad-cmd[open]')) return;
+  const links = navLinks().filter((l) => state.user && (state.user.role !== 'editor' || isSitePath(l.href)));
+  const d = openDialog({ title: '', size: 'ad-cmd', body: '' });
+  d.el.classList.add('ad-cmd');
+  d.el.innerHTML = `<div class="ad-cmd-in">${icon('search')}<input type="text" placeholder="${L('Tìm trang, khách (email / tên)…', 'Search pages, customers (email / name)…')}" aria-label="${L('Tìm kiếm', 'Search')}" autocomplete="off"><kbd class="ad-kbd">Esc</kbd></div><div class="ad-cmd-l" role="listbox"></div>`;
+  const inp = $('input', d.el); const list = $('.ad-cmd-l', d.el);
+  let items = []; let on = 0; let seq = 0;
+  const paint = (users = []) => {
+    const q = inp.value.trim().toLowerCase();
+    const norm = (s) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd');
+    const pages = links.filter((l) => !q || norm(navLabel(l.name, lang) + ' ' + (l.parent ? navLabel(l.parent, lang) : '') + ' ' + navLabel(l.group, lang) + ' ' + l.href).includes(norm(q))).slice(0, 12);
+    const acts = [{ name: H.dataset.theme === 'light' ? L('Chuyển giao diện tối', 'Switch to dark mode') : L('Chuyển giao diện sáng', 'Switch to light mode'), icon: 'sun', run: toggleTheme }, { name: lang === 'vi' ? 'Switch to English' : 'Chuyển sang Tiếng Việt', icon: 'translate', run: () => { location.href = altLangHref(); } }].filter((a) => !q || norm(a.name).includes(norm(q)));
+    items = [...pages.map((l) => ({ kind: 'page', ...l })), ...users.map((u) => ({ kind: 'user', u })), ...acts.map((a) => ({ kind: 'act', ...a }))];
+    on = Math.min(on, Math.max(0, items.length - 1));
+    let html = ''; let i = 0;
+    if (pages.length) html += `<p class="ad-cmd-g">${L('Trang', 'Pages')}</p>` + pages.map((l) => `<button type="button" class="ad-cmd-i" data-i="${i++}">${icon(l.icon || 'doc')}<span>${esc(l.parent ? navLabel(l.parent, lang) + ' › ' : '')}${esc(navLabel(l.name, lang))}</span><small>${esc(navLabel(l.group, lang))}</small></button>`).join('');
+    if (users.length) html += `<p class="ad-cmd-g">${L('Khách hàng', 'Customers')}</p>` + users.map((u) => `<button type="button" class="ad-cmd-i" data-i="${i++}">${icon('user')}<span>${esc(userName(u))}</span><small>${esc(u.email || '')}</small></button>`).join('');
+    if (acts.length) html += `<p class="ad-cmd-g">${L('Thao tác', 'Actions')}</p>` + acts.map((a) => `<button type="button" class="ad-cmd-i" data-i="${i++}">${icon(a.icon)}<span>${esc(a.name)}</span></button>`).join('');
+    list.innerHTML = html || `<div class="ad-state" style="padding:2rem">${icon('search')}<p>${L('Không tìm thấy', 'No results')}</p></div>`;
+    $$('.ad-cmd-i', list).forEach((b) => b.classList.toggle('is-on', +b.dataset.i === on));
+  };
+  const go = (it) => { if (!it) return; d.close(); if (it.kind === 'page') nav(it.href); else if (it.kind === 'user') nav('/admin/users?q=' + encodeURIComponent(it.u.email || it.u.name || '')); else it.run(); };
+  const searchUsers = async () => {
+    const q = inp.value.trim(); const my = ++seq;
+    if (q.length < 2 || state.user.role === 'editor') { paint(); return; }
+    paint();
+    const r = await api.get('/api/admin/users/select', { search: q, limit: 6 });
+    if (my !== seq) return;
+    paint(r.ok ? listOf(r).rows.slice(0, 6) : []);
+  };
+  let t; inp.addEventListener('input', () => { on = 0; clearTimeout(t); t = setTimeout(searchUsers, 200); paint(); });
+  inp.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowDown') { e.preventDefault(); on = Math.min(items.length - 1, on + 1); paint.call(null, items.filter((x) => x.kind === 'user').map((x) => x.u)); }
+    else if (e.key === 'ArrowUp') { e.preventDefault(); on = Math.max(0, on - 1); paint.call(null, items.filter((x) => x.kind === 'user').map((x) => x.u)); }
+    else if (e.key === 'Enter') { e.preventDefault(); go(items[on]); }
+    else if (e.key === 'Escape') d.close();
+  });
+  list.addEventListener('click', (e) => { const b = e.target.closest('[data-i]'); if (b) go(items[+b.dataset.i]); });
+  paint(); setTimeout(() => inp.focus(), 20);
+}
+
+// ------------------------------------------------------------------------------------------------ router
+function altLangHref() { const p = location.pathname.replace(/^\/en(?=\/admin)/, ''); return (lang === 'vi' ? '/en' : '') + p + location.search; }
+export function nav(path, { replace = false } = {}) {
+  const url = new URL(adminHref(path.replace(/^\/en(?=\/admin)/, '')), location.origin);
+  if (replace) history.replaceState({}, '', url.pathname + url.search); else history.pushState({}, '', url.pathname + url.search);
+  render();
+}
+W.__adNav = nav;
+function onLinkClick(e) {
+  if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+  const a = e.target.closest('a[href]'); if (!a || a.target === '_blank' || a.hasAttribute('download')) return;
+  const u = new URL(a.getAttribute('href'), location.href);
+  if (u.origin !== location.origin) return;
+  const isAdmin = lang === 'en' ? /^\/en\/admin(\/|$)/.test(u.pathname) : /^\/admin(\/|$)/.test(u.pathname);
+  if (!isAdmin) return;
+  if (u.pathname === location.pathname && u.search === location.search && u.hash) return;
+  e.preventDefault();
+  if (H.classList.contains('ad-drawer-open')) openDrawer(false);
+  closePopovers();
+  history.pushState({}, '', u.pathname + u.search);
+  render();
+}
+function runCleanup() { const c = state.cleanup; state.cleanup = []; c.forEach((f) => { try { f(); } catch (e) {} }); }
+
+async function render() {
+  const my = ++state.seq;
+  runCleanup();
+  const path = adminPath();
+  const query = new URLSearchParams(location.search);
+  const m = matchRoute(path, query) || matchRoute('/admin/404');
+  const { route, params } = m;
+  const u = state.user;
+  if (u && u.role === 'editor' && !isSitePath(path)) { nav(EDITOR_HOME, { replace: true }); return; }
+  paintNav(path.replace(/\/_$/, ''));
+  const crumb = $('[data-crumb]'); if (crumb) crumb.textContent = navLabel(route.title, lang);
+  const langA = $('[data-lang]'); if (langA) langA.setAttribute('href', altLangHref());
+  const el = $('#ad-page');
+  el.dataset.screen = route.screen;
+  el.style.animation = 'none'; void el.offsetWidth; el.style.animation = '';
+  el.innerHTML = `<div class="ad-stack" aria-busy="true"><span class="ad-sk-line h8 w40"></span><span class="ad-sk-line w60"></span><span class="ad-sk-line h8" style="height:7rem"></span><span class="ad-sk-line h8" style="height:14rem"></span></div>`;
+  W.scrollTo(0, 0);
+  D.title = `${navLabel(route.title, lang)} - BackComTrader Admin`;
+  let mod;
+  try { mod = await import(`./screens/${route.mod}.js`); } catch (e) { el.innerHTML = errorBox(L('Không tải được màn hình này.', 'Could not load this screen.') + ' ' + (e && e.message || '')); console.error(e); return; }
+  if (my !== state.seq) return;
+  const fn = mod[route.screen];
+  const ctx = {
+    el, params, query, route, user: u, lang, path,
+    nav, onCleanup: (f) => state.cleanup.push(f), refreshCounts,
+    alive: () => my === state.seq,
+    setTitle: (t) => { D.title = `${t} - BackComTrader Admin`; if (crumb) crumb.textContent = t; },
+  };
+  try {
+    if (!fn) throw new Error('screen ' + route.screen + ' missing');
+    await fn(ctx);
+    W.__adRendered = { screen: route.screen, path, at: Date.now() };
+    W.dispatchEvent(new CustomEvent('ad:rendered', { detail: { screen: route.screen, path } }));
+  } catch (e) {
+    console.error(e);
+    if (my === state.seq) el.innerHTML = `<div class="ad-card">${errorBox(L('Màn hình gặp lỗi: ', 'This screen failed: ') + (e && e.message || e), false)}</div>`;
+  }
+}
+
+// ------------------------------------------------------------------------------------------------ boot + auth guard
+async function guard() {
+  const msg = $('[data-gate-msg]');
+  const r = await api.get('/api/auth/me');
+  if (r.status === 401 || (r.ok && !(r.data && (r.data.user || r.data.id)))) {
+    if (msg) msg.textContent = L('Cần đăng nhập — đang chuyển…', 'Sign-in required — redirecting…');
+    location.replace(appHref('/login') + '?callbackUrl=' + encodeURIComponent(location.pathname + location.search));
+    return null;
+  }
+  if (!r.ok) {
+    if (msg) msg.innerHTML = `${esc(L('Không kiểm tra được quyền admin.', 'Could not check admin access.'))} <button type="button" class="ad-link" onclick="location.reload()">${esc(L('Thử lại', 'Retry'))}</button>`;
+    return null;
+  }
+  const user = r.data.user || r.data;
+  if (user.role !== 'admin' && user.role !== 'editor') {
+    if (msg) msg.textContent = L('Tài khoản không có quyền admin — đang chuyển về App…', 'This account has no admin access — redirecting to the app…');
+    location.replace(appHref('/dashboard'));
+    return null;
+  }
+  return user;
+}
+async function boot() {
+  paintTheme(); wireNav();
+  D.addEventListener('click', onLinkClick);
+  W.addEventListener('popstate', render);
+  W.addEventListener('ad:demo', () => { $$('[data-demo]').forEach((b) => { b.hidden = false; }); });
+  if (isDemo()) $$('[data-demo]').forEach((b) => { b.hidden = false; });
+  const user = await guard();
+  if (!user) return;
+  state.user = user;
+  H.classList.toggle('ad-editor', user.role === 'editor');
+  const n = $('[data-u-name]'); if (n) n.textContent = userName(user);
+  const i = $('[data-u-initial]'); if (i) i.textContent = initial(user);
+  if (user.role === 'editor') { const lg = $('[data-logo]'); if (lg) lg.setAttribute('href', adminHref(EDITOR_HOME)); }
+  H.classList.remove('ad-checking');
+  W.__adUser = user;
+  await render();
+  if (user.role === 'admin') { refreshCounts(); const t = setInterval(refreshCounts, 60000); W.addEventListener('pagehide', () => clearInterval(t)); }
+}
+boot();

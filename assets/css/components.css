@@ -725,3 +725,65 @@ body.chrome-app { --bc-header-h: 52px; }
 .bc-cta-bg, .bc-btn--cta, .bc-login, .bc-dc-ok, .bc-ck-btn.is-cta, .bc-sub-notice-cta { background-color: var(--color-cta); background-image: var(--bc-grad-cta); }
 .bc-cta-bg:hover, .bc-btn--cta:hover, .bc-login:hover, .bc-dc-ok:hover, .bc-ck-btn.is-cta:hover, .bc-sub-notice-cta:hover { filter: brightness(1.05); }
 .bc-btn--cta:disabled, .bc-btn--cta[aria-disabled=true] { filter: none; background-image: none; background-color: var(--color-cta-disabled); color: var(--color-cta-disabled-ink); }
+
+/* ============ 15b. header polish: BackComTrader identity (docs/research/home-v2/NOTES.md) ============
+   Same markup and behaviour as sections 15-18; adds a gold hairline, an active pill, a hover underline, Muse icon tiles in
+   the mega menu, a compact language pill, a pressed gold CTA, a scroll-driven "scrolled" state and a matching drawer. */
+@property --bc-hd-a { syntax: "<percentage>"; inherits: false; initial-value: 70%; }
+@property --bc-hd-b { syntax: "<length>"; inherits: false; initial-value: 24px; }
+.bc-glass-bar::before { background: linear-gradient(180deg, #ffffff13, #ffffff05), color-mix(in srgb, var(--color-page) var(--bc-hd-a), transparent); -webkit-backdrop-filter: blur(var(--bc-hd-b)) saturate(180%); backdrop-filter: blur(var(--bc-hd-b)) saturate(180%); }
+.bc-glass-bar::after { content: ""; position: absolute; z-index: -1; left: 10%; right: 10%; bottom: 0; height: 1px; pointer-events: none; background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--color-accent) 75%, transparent) 50%, transparent); box-shadow: 0 0 14px 1px var(--color-accent-glow); opacity: .6; }
+html[data-theme=light] .bc-glass-bar::after { opacity: .45; box-shadow: none; }
+@media (min-width: 80rem) { .bc-logo-link .bc-logo-svg { height: 29px; } }
+.bc-logo-link { transition: opacity .18s; }
+.bc-logo-link:hover { opacity: .9; }
+/* nav: quieter type, underline that grows from the centre on hover, gold pill on the current page */
+.bc-bar-item { position: relative; letter-spacing: .003em; }
+.bc-bar-item::after { content: ""; position: absolute; left: .75rem; right: .75rem; bottom: .4375rem; height: 1.5px; border-radius: 2px; background: var(--bc-grad-brand); transform: scaleX(0); transform-origin: 50% 50%; transition: transform .32s var(--ease-out-expo); pointer-events: none; }
+.bc-bar-item:hover::after, .bc-bar-item:focus-visible::after { transform: scaleX(1); }
+details[open] > .bc-bar-item::after, .bc-bar-item[aria-current=page]::after { transform: scaleX(0); }
+.bc-bar-item:hover, html[data-theme=light] .bc-bar-item:hover { background: none; box-shadow: none; }
+details[open] > .bc-bar-item, details[open] > .bc-bar-item:hover { background: #ffffff0e; box-shadow: inset 0 1px #ffffff17, inset 0 0 0 1px #ffffff0d; }
+html[data-theme=light] details[open] > .bc-bar-item, html[data-theme=light] details[open] > .bc-bar-item:hover { background: #ffffffb3; box-shadow: inset 0 1px #fff, inset 0 0 0 1px #12111012; }
+.bc-bar-item[aria-current=page], .bc-bar-item[aria-current=page]:hover { color: var(--color-ink); background: linear-gradient(180deg, color-mix(in srgb, var(--color-accent) 15%, transparent), color-mix(in srgb, var(--color-accent) 5%, transparent)); box-shadow: inset 0 0 0 1px var(--color-accent-edge), inset 0 1px 0 color-mix(in srgb, var(--color-accent) 25%, transparent); }
+@media (prefers-reduced-motion: reduce) { .bc-bar-item::after { transition: none; } }
+/* compact language pill */
+.bc-lang-sum { height: 2.125rem; border-radius: var(--radius-pill); padding-inline: .5rem .5625rem; gap: .3125rem; background: color-mix(in srgb, var(--color-ink) 3%, transparent); }
+.bc-lang-sum .bc-flag { width: 1.0625rem; height: .75rem; border-radius: 3px; }
+.bc-lang[open] > .bc-lang-sum { border-color: var(--color-accent-edge); color: var(--color-ink); }
+.bc-lang-menu { margin-top: .5rem; border-radius: var(--radius-xl); }
+/* login: gold gradient, inner highlight, soft glow, pressed state */
+.bc-login { border-radius: var(--radius-pill); padding-inline: .875rem; box-shadow: inset 0 1px 0 color-mix(in srgb, var(--color-white) 55%, transparent), inset 0 -1px 0 color-mix(in srgb, var(--color-shade) 18%, transparent), var(--shadow-cta); transition: filter .15s, box-shadow .18s, transform .12s; }
+.bc-login:hover { box-shadow: inset 0 1px 0 color-mix(in srgb, var(--color-white) 60%, transparent), inset 0 -1px 0 color-mix(in srgb, var(--color-shade) 18%, transparent), 0 10px 28px -10px var(--color-accent-glow), var(--shadow-cta); }
+.bc-login:active { transform: translateY(1px); filter: brightness(.95); box-shadow: inset 0 2px 5px color-mix(in srgb, var(--color-shade) 28%, transparent); }
+@media (min-width: 340px) { .bc-login { padding-inline: 1rem; } }
+@media (prefers-reduced-motion: reduce) { .bc-login:active { transform: none; } }
+/* mega menu: gold hairline on top, Muse 3D icon tiles for the feature items */
+.bc-mega::before { content: ""; position: absolute; top: -1px; left: 14%; right: 14%; height: 1px; pointer-events: none; background: linear-gradient(90deg, transparent, var(--color-accent), transparent); opacity: .55; }
+.bc-ni:has(.bc-ni-3d) { width: 2.75rem; height: 2.75rem; background: radial-gradient(circle at 50% 38%, var(--color-accent-faint), transparent 72%), linear-gradient(#ffffff0c, #ffffff03); }
+html[data-theme=light] .bc-ni:has(.bc-ni-3d) { background: radial-gradient(circle at 50% 38%, var(--color-accent-faint), transparent 72%), linear-gradient(#ffffffd9, #ffffff8c); }
+.bc-ni-3d { width: 34px; height: 34px; object-fit: contain; filter: drop-shadow(0 4px 6px color-mix(in srgb, var(--color-shade) 40%, transparent)); transition: translate .3s var(--ease-out-expo), scale .3s var(--ease-out-expo); }
+.bc-mi:hover .bc-ni-3d, .bc-mi:focus-visible .bc-ni-3d, .bc-mg:hover .bc-ni-3d { translate: 0 -2px; scale: 1.06; }
+@media (prefers-reduced-motion: reduce) { .bc-ni-3d { transition: none; } .bc-mi:hover .bc-ni-3d, .bc-mg:hover .bc-ni-3d { translate: none; scale: none; } }
+.bc-sub-head { color: var(--color-accent); letter-spacing: .16em; }
+/* scrolled state (scroll-driven, no JS): the bar settles 4px lower and 8px slimmer, with a denser, blurrier glass */
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .bc-header-veil .bc-glass-bar { animation: bc-hd-shrink linear both; animation-timeline: scroll(root); animation-range: 0 160px; }
+    .bc-header-veil .bc-glass-bar::before { animation: bc-hd-glass linear both; animation-timeline: scroll(root); animation-range: 0 160px; }
+    .bc-header-veil .bc-glass-bar::after { animation: bc-hd-line linear both; animation-timeline: scroll(root); animation-range: 0 160px; }
+  }
+}
+@keyframes bc-hd-shrink { to { height: 3.5rem; margin-top: .25rem; } }
+@keyframes bc-hd-glass { to { --bc-hd-a: 86%; --bc-hd-b: 36px; } }
+@keyframes bc-hd-line { to { opacity: .9; } }
+/* mobile drawer: matching rows, gold current-page marker, hairline under the open group */
+.bc-drawer::before { content: ""; position: absolute; top: 0; left: 12%; right: 12%; height: 1px; pointer-events: none; background: linear-gradient(90deg, transparent, var(--color-accent), transparent); opacity: .5; }
+.bc-dr-list { gap: .125rem; }
+.bc-dr-list > li + li { border-top: 1px solid color-mix(in srgb, var(--color-hairline) 70%, transparent); }
+.bc-dr-item { border-radius: var(--radius-xl); padding: .75rem .75rem; }
+.bc-dr-item[aria-current=page] { color: var(--color-ink); background: linear-gradient(90deg, color-mix(in srgb, var(--color-accent) 14%, transparent), transparent 80%); box-shadow: inset 2px 0 0 var(--color-accent); }
+details[open] > .bc-dr-item { color: var(--color-accent); }
+.bc-dr-sub { border-left-color: var(--color-accent-edge); margin-bottom: .5rem; }
+.bc-dr-link:hover .bc-dr-link-t { color: var(--color-accent); }
+.bc-dr-chip { border-radius: var(--radius-pill); }

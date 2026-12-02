@@ -839,3 +839,129 @@ html[data-theme=light] .ec-range-row input { color-scheme: light; }
 .hub-faq-list details[open] .hub-plus { display: none; }
 .hub-faq-list details[open] .hub-minus { display: inline; }
 .hub-faq-list p { margin: .75rem 0 0; font-size: var(--text-small); line-height: 1.625; color: var(--color-ink-3); }
+
+/* =====================================================================================================================
+   Upgrade layer 2026-12-01 (refine, do not redesign: docs/brand/UPGRADE-GUIDE.md). Layout, content and behaviour stay;
+   this block only adds the shared BackComTrader design language on top of the ported rules above.
+   ===================================================================================================================== */
+:root {
+  --tl-card-hl: inset 0 1px 0 color-mix(in srgb, var(--color-ink) 6%, transparent);
+  --tl-card: var(--tl-card-hl), 0 1px 2px color-mix(in srgb, var(--color-shade) 45%, transparent), 0 10px 28px -16px color-mix(in srgb, var(--color-shade) 80%, transparent);
+  --tl-edge-gold: color-mix(in srgb, var(--color-accent) 35%, var(--color-hairline));
+  --tl-zebra: color-mix(in srgb, var(--color-ink) 3%, transparent);
+  --tl-row-hover: color-mix(in srgb, var(--color-ink) 5.5%, transparent);
+  --tl-gold-line: linear-gradient(90deg, transparent, color-mix(in srgb, var(--color-cta) 70%, transparent) 30%, var(--color-cta) 50%, color-mix(in srgb, var(--color-cta) 70%, transparent) 70%, transparent);
+}
+html[data-theme=light] {
+  --tl-card-hl: inset 0 1px 0 #ffffffb3;
+  --tl-card: var(--tl-card-hl), 0 1px 2px color-mix(in srgb, var(--color-shade) 10%, transparent), 0 10px 28px -16px color-mix(in srgb, var(--color-shade) 26%, transparent);
+  --tl-edge-gold: color-mix(in srgb, var(--color-accent-edge) 55%, var(--color-hairline));
+}
+
+/* surfaces: depth stack on every card */
+.hub-group, .mn, .hub-steps li, .hub-guides a, .hub-faq-list, .hub-app, .tl-faq-list, .tl-toc-inline, .tl-more, .tl-toc-side, .tl-appcard,
+.lot-form, .fg-card, .bcs-timeline, .bcs-card, .bcs-scroll, .ec-d, .cs-front, .ac-form, .ac-res, .ac-howto li, .ac-app,
+.bct-article .bct-guide ol.bct-guide-steps > li { box-shadow: var(--tl-card); }
+.tl-faq-list { background: var(--color-surface-1); }
+
+/* interactive cards: faint gold edge + 2px lift on hover (transform only) */
+.hub-guides a, .hub-app, .mn-box { transition: border-color 160ms var(--ease-out), transform 160ms var(--ease-out), box-shadow 160ms var(--ease-out); }
+.hub-guides a:hover, .hub-app:hover { border-color: var(--tl-edge-gold); transform: translateY(-2px); }
+.hub-app:hover { border-color: var(--color-accent-edge); }
+.mn-box:hover { border-color: var(--tl-edge-gold); }
+@media (min-width: 64rem) {
+  .hub-card { box-shadow: var(--tl-card); transition: border-color 160ms var(--ease-out), transform 160ms var(--ease-out); }
+  .hub-card:hover { border-color: var(--tl-edge-gold); transform: translateY(-2px); }
+  .hub-card-img { transition: transform 300ms var(--ease-out); }
+  .hub-card:hover .hub-card-img { transform: scale(1.03); }
+}
+.cs-front { transition: border-color 160ms var(--ease-out), background-color 160ms var(--ease-out), transform 160ms var(--ease-out); }
+.cs-card:hover .cs-front { border-color: var(--tl-edge-gold); }
+@media (prefers-reduced-motion: reduce) {
+  .hub-guides a:hover, .hub-app:hover, .hub-card:hover, .hub-card:hover .hub-card-img { transform: none; }
+}
+
+/* gold accents: a thin gold hairline on top of the one focal block of each hero, a soft glow behind it */
+.mn, .lot-out, .fg-card--gauge, .bcs-timeline, .ac-form { position: relative; }
+.mn::before, .lot-out::before, .fg-card--gauge::before, .bcs-timeline::before, .ac-form::before {
+  content: ""; pointer-events: none; position: absolute; top: -1px; left: 12%; right: 12%; height: 1px; background: var(--tl-gold-line); }
+.mn { box-shadow: var(--tl-card), 0 30px 80px -48px var(--color-accent-glow); }
+html[data-theme=light] .mn::before, html[data-theme=light] .lot-out::before, html[data-theme=light] .fg-card--gauge::before,
+html[data-theme=light] .bcs-timeline::before, html[data-theme=light] .ac-form::before { background: linear-gradient(90deg, transparent, var(--color-cta-edge) 50%, transparent); }
+
+/* eyebrow labels: small caps in ink-4 with a short gold bar before them */
+.tl-eyebrow { display: inline-flex; align-items: center; gap: .5rem; color: var(--color-ink-4); letter-spacing: .08em; }
+.tl-eyebrow::before { content: ""; width: 1rem; height: 2px; flex: none; border-radius: 2px; background: var(--color-cta); }
+html[data-theme=light] .tl-eyebrow::before { background: var(--color-cta-edge); }
+.hub-app .tl-eyebrow, .tl-appcard .tl-eyebrow { align-self: flex-start; }
+
+/* numbers: the brand number face (Inter, tabular figures) for every key figure, KPI and table value */
+.lot-big, .lot-units, .lot-dl dd, .lot-in input, .mn-big, .mn-clock span, .mn-s-h, .mn-ev-t, .fg-num, .fg-cmp b, .fg-yaxis, .fg-legend em, .fg-hist-s,
+.bcs-card-time b, .bcs-card-cd b, .bcs-num, .bcs-now-chip, .bcs-ruler, .hub-step-n, .ec-v, .ec-day b, .ec-week, .ac-remaining, .bct-toc > li::before {
+  font-family: var(--font-num); font-feature-settings: var(--num-features); font-variant-numeric: tabular-nums; }
+.lot-big { letter-spacing: -.035em; font-weight: 700; }
+.fg-num { letter-spacing: -.04em; font-weight: 700; }
+.mn-big { letter-spacing: -.02em; font-weight: 650; }
+
+/* rhythm: one vertical rhythm between sections (48 / 64 / 96 px) */
+.hub-sec, .bct-below { margin-top: 3rem; }
+@media (min-width: 40rem) { .hub-sec, .bct-below { margin-top: 4rem; } }
+@media (min-width: 64rem) { .hub-sec, .bct-below { margin-top: 6rem; } }
+
+/* hub: Muse 3D icons in the image-less tool card and in the 5 workflow steps */
+.hub-card-ico--3d { background: radial-gradient(60% 80% at 50% 60%, var(--color-accent-wash), transparent 70%), var(--color-accent-faint); }
+.hub-card-ico--3d img { display: block; width: 3.25rem; height: 3.25rem; object-fit: contain; filter: drop-shadow(0 6px 14px color-mix(in srgb, var(--color-shade) 50%, transparent)); }
+@media (min-width: 64rem) { .hub-card-ico--3d img { width: 7.5rem; height: 7.5rem; transition: transform 300ms var(--ease-out); } .hub-card:hover .hub-card-ico--3d img { transform: translateY(-3px) scale(1.04); } }
+@media (prefers-reduced-motion: reduce) { .hub-card:hover .hub-card-ico--3d img { transform: none; } }
+.hub-steps li { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; grid-template-areas: "n body ico"; align-items: start; column-gap: .75rem; }
+.hub-step-n { grid-area: n; }
+.hub-steps li > div { grid-area: body; align-self: stretch; }
+.hub-step-ico { grid-area: ico; display: block; width: 2.75rem; height: 2.75rem; object-fit: contain; }
+@media (min-width: 64rem) {
+  .hub-steps li { grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto 1fr; grid-template-areas: "n ico" "body body"; row-gap: .5rem; }
+  .hub-step-ico { width: 3rem; height: 3rem; margin: -.375rem -.25rem 0 0; }
+}
+
+/* tables: zebra rows, row hover, glass-tinted header */
+.bcs .bcs-tbl tbody tr:nth-child(even) td { background: var(--tl-zebra); }
+.bcs .bcs-tbl tbody tr:hover td { background: var(--tl-row-hover); }
+.bcs .bcs-tbl tbody tr:first-child td { background: var(--color-accent-faint); }
+.bct-article th { background: var(--color-surface-2); font-size: var(--text-caption); }
+.bct-article tbody tr:nth-child(even) td { background: var(--tl-zebra); }
+.bct-article tbody tr:hover td { background: var(--tl-row-hover); }
+.ec-r { transition: background-color 120ms var(--ease-out); }
+.ec-r:hover { background: var(--tl-zebra); }
+
+/* horizontal scrollers: a fade edge on the right that disappears once the end is reached */
+@property --tl-fade { syntax: "<length>"; inherits: false; initial-value: 0px; }
+@keyframes tl-fade-edge { 0%, 92% { --tl-fade: 32px; } 100% { --tl-fade: 0px; } }
+@supports (animation-timeline: scroll()) {
+  .bcs-scroll, .bct-tw, .cs-chartbox { animation: tl-fade-edge linear both; animation-timeline: scroll(self inline);
+    -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - var(--tl-fade)), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - var(--tl-fade)), transparent); }
+}
+
+/* interactive states: brand hover colour instead of the source's mint-turned-green, 44px touch targets on phones */
+.lot-chip, .ec-cur, .ec-day, .ec-arrow { transition: border-color 150ms var(--ease-out), background-color 150ms var(--ease-out), color 150ms var(--ease-out); }
+.lot-chip:hover, .ec-arrow:hover:not(:disabled), .ec-day:hover, .ec-seg-b:hover, .ec-cur:hover { color: var(--color-nav); }
+.lot-chip[aria-pressed=true]:hover { color: var(--color-accent); }
+.ec-viewing b { color: var(--color-nav); }
+.ec-v.a.up { color: var(--color-up); }
+.lot-chip:active, .ec-cur:active, .ec-day:active, .cs-g:active, .ec-seg-b:active { transform: scale(.98); }
+@media (prefers-reduced-motion: reduce) { .lot-chip:active, .ec-cur:active, .ec-day:active, .cs-g:active, .ec-seg-b:active { transform: none; } }
+.tl-faq-plus { display: inline-block; transition: transform 160ms var(--ease-out); }
+.tl-faq-item[open] .tl-faq-plus { transform: rotate(45deg); }
+.tl-faq-item summary:hover { color: var(--color-accent); }
+.hub-faq-list summary:hover { color: var(--color-accent); }
+@media (max-width: 39.98rem) {
+  .lot-seg button, .ec-seg-b, .cs-g { height: 2.75rem; }
+  .ec-cur { height: 2.75rem; min-width: 2.75rem; }
+  .cs-close { width: 2.75rem; height: 2.75rem; }
+}
+
+/* friendly empty states with the Muse empty-state illustration */
+.cs-empty::before, .ec-nomatch::before, .ec-empty::before, .fg-empty::before {
+  content: ""; display: block; width: 5.5rem; height: 4.5rem; margin: 0 auto .5rem; background: url(/assets/img/icons3d/bc-empty-state.webp) center / contain no-repeat; }
+
+/* consistency review (docs/research/upgrade/REVIEW.md): article table column headers use the site-wide table header
+   (12px caps, 600, ink-dim), as on the broker, promo, blog and legal tables. Row headers in the body are unchanged. */
+.bct-article thead th { font-size: var(--text-micro); line-height: 1.45; letter-spacing: var(--tracking-wider); text-transform: uppercase; color: var(--color-ink-dim); }

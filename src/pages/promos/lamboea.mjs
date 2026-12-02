@@ -1,10 +1,19 @@
 // /{lang}/lamboea (LamboEA landing) + /{lang}/lamboea/<bot> (5 bot pages). Copy: src/data/promos/lamboea.json (extracted from backcom.io).
 // Interactive: feature tabs (LamboFeatures) + 5-step Agent stepper (LamboAgent) — vanilla ports in promos.js.
-import { loadData, esc, attr, icon, heroBand, crumbs, pageCss, pageJs, finish, seoCrumbs } from './_shared.mjs';
+import { loadData, esc, attr, icon, ic3d, heroBand, crumbs, pageCss, pageJs, finish, seoCrumbs } from './_shared.mjs';
 import { itemList, faqPage, softwareApplication } from '../../lib/seo.mjs';
 
 const data = loadData('lamboea.json');
 const meta = loadData('meta.json');
+
+// Muse 3D icons (docs/brand/muse/MAPPING.md) for the 40 px+ feature slots, by item order in lamboea.json
+const I3 = {
+  tabs: { terminal: 'bc-ic-platform', tracker: 'bc-ic-transparency', accounts: 'bc-ic-account-check' },
+  brakes: ['bc-ic-risk', 'bc-ic-fear-greed', 'bc-ic-economic-calendar', 'bc-ic-market-hours', 'bc-ic-lots'], pause: 'bc-ic-security',
+  needs: ['bc-ic-platform', 'bc-ic-chart-tool', 'bc-ic-account-check'], modes: ['bc-ic-academy', 'bc-ic-security'],
+  support: ['bc-ic-support', 'bc-ic-community'],
+};
+const box3d = (name, cls = '') => `<span class="lb-ibox lb-ibox--3d${cls}" aria-hidden="true">${ic3d(name, 48)}</span>`;
 
 // icon set from the source component (module 33598)
 const P = {
@@ -61,7 +70,7 @@ ${heroBand()}
   <h2 id="lb-features" class="tb-h2 pr-t-h2">${esc(t.features.h2)}</h2>
   <p class="lb-sub">${esc(t.features.sub)}</p>
   <div class="lb-feat" data-lb-tabs>
-    <div class="lb-feat__tabs" role="tablist" aria-label="${attr(t.featureLabel)}">${t.featureTabs.map((f, i) => `<button id="lb-tab-${f.id}" type="button" role="tab" class="lb-ftab${i === 0 ? ' is-on' : ''}" aria-selected="${i === 0}" aria-controls="lb-panel-${f.id}" tabindex="${i === 0 ? 0 : -1}" data-tab="${f.id}"><span class="lb-ftab__ic" aria-hidden="true">${ic(P[f.id], '')}</span><span class="lb-ftab__t">${esc(f.label)}</span></button>`).join('')}</div>
+    <div class="lb-feat__tabs" role="tablist" aria-label="${attr(t.featureLabel)}">${t.featureTabs.map((f, i) => `<button id="lb-tab-${f.id}" type="button" role="tab" class="lb-ftab${i === 0 ? ' is-on' : ''}" aria-selected="${i === 0}" aria-controls="lb-panel-${f.id}" tabindex="${i === 0 ? 0 : -1}" data-tab="${f.id}"><span class="lb-ftab__ic lb-ftab__ic--3d" aria-hidden="true">${ic3d(I3.tabs[f.id] || 'bc-ic-platform', 48)}</span><span class="lb-ftab__t">${esc(f.label)}</span></button>`).join('')}</div>
     ${t.featureTabs.map((f, i) => `<div id="lb-panel-${f.id}" role="tabpanel" aria-labelledby="lb-tab-${f.id}" class="lb-fpanel"${i ? ' hidden' : ''}><div class="lb-fpanel__grid"><div style="min-width:0"><h3 class="pr-t-h4">${esc(f.title)}</h3><p class="lb-fpanel__p">${esc(f.body)}</p>${checkList(f.points, 'lb-checks--panel')}</div><figure style="min-width:0"><div class="lb-shot">${shotImg(t.featureShots[f.id], t.featureAlts[f.id], '(min-width: 1280px) 700px, (min-width: 1024px) 56vw, calc(100vw - 72px)', false)}</div><figcaption class="lb-cap">${esc(t.featureNote)}</figcaption></figure></div></div>`).join('')}
   </div>
 </section>
@@ -72,8 +81,8 @@ ${heroBand()}
   <p class="lb-sub">${esc(t.guard.sub)}</p>
   <div class="lb-guard">
     <div style="min-width:0">
-      <ol class="lb-brakes">${t.guard.brakes.map((b) => `<li><span class="lb-ibox">${ic(b.icon)}</span><div style="min-width:0"><h3>${esc(b.h)}</h3><p>${esc(b.p)}</p></div></li>`).join('')}</ol>
-      <div class="lb-pause"><span class="lb-ibox lb-ibox--warn">${ic(t.guard.pause.icon)}</span><div style="min-width:0"><h3>${esc(t.guard.pause.h)}</h3><p>${esc(t.guard.pause.p)}</p></div></div>
+      <ol class="lb-brakes">${t.guard.brakes.map((b, i) => `<li>${box3d(I3.brakes[i] || 'bc-ic-security')}<div style="min-width:0"><h3>${esc(b.h)}</h3><p>${esc(b.p)}</p></div></li>`).join('')}</ol>
+      <div class="lb-pause">${box3d(I3.pause)}<div style="min-width:0"><h3>${esc(t.guard.pause.h)}</h3><p>${esc(t.guard.pause.p)}</p></div></div>
     </div>
     <div class="lb-guard__shot">
       <figure><div class="lb-frame">${shotImg(guardShot(lang), t.guard.alt, '(min-width: 1280px) 620px, (min-width: 1024px) 48vw, calc(100vw - 48px)', false)}</div><figcaption class="lb-cap">${esc(t.guard.cap)}</figcaption></figure>
@@ -107,10 +116,10 @@ ${heroBand()}
   <h2 id="lb-req" class="tb-h2 pr-t-h2">${esc(t.req.h2)}</h2>
   <div class="lb-req">
     <h3 class="pr-t-title">${esc(t.req.needH)}</h3>
-    <ul class="lb-req__list">${t.req.needs.map((n) => `<li><span class="lb-ibox lb-ibox--muted">${ic(n.icon)}</span><div style="min-width:0"><p class="lb-req__h">${esc(n.h)}</p><p class="lb-req__p">${esc(n.p)}</p></div></li>`).join('')}</ul>
+    <ul class="lb-req__list">${t.req.needs.map((n, i) => `<li>${box3d(I3.needs[i] || 'bc-ic-platform')}<div style="min-width:0"><p class="lb-req__h">${esc(n.h)}</p><p class="lb-req__p">${esc(n.p)}</p></div></li>`).join('')}</ul>
     <div class="lb-req__no"><h3>${ic(t.req.noIcon, 'lb-req__noic')}${esc(t.req.noH)}</h3><p>${esc(t.req.no)}</p></div>
   </div>
-  <div class="lb-modes">${t.req.modes.map((m) => `<div class="lb-mode${m.live ? ' is-live' : ''}"><span class="lb-ibox ${m.live ? '' : 'lb-ibox--nav'}">${ic(m.icon)}</span><div style="min-width:0"><h3 class="pr-t-title">${esc(m.h)}</h3><p>${esc(m.p)}</p></div></div>`).join('')}</div>
+  <div class="lb-modes">${t.req.modes.map((m, i) => `<div class="lb-mode${m.live ? ' is-live' : ''}">${box3d(I3.modes[i] || 'bc-ic-security')}<div style="min-width:0"><h3 class="pr-t-title">${esc(m.h)}</h3><p>${esc(m.p)}</p></div></div>`).join('')}</div>
 </section>
 
 <section class="tb-sec tb-faq-sec" aria-labelledby="lb-faq">
@@ -123,7 +132,7 @@ ${heroBand()}
   ${eyebrow(t.support.eyebrow)}
   <h2 id="lb-support" class="tb-h2 pr-t-h2">${esc(t.support.h2)}</h2>
   <p class="lb-sub">${esc(t.support.sub)}</p>
-  <ul class="lb-support">${t.support.links.map((l) => `<li><a href="${attr(l.href)}" target="_blank" rel="nofollow noopener" data-track="cta_click"><span class="lb-ibox${l.hi ? '' : ' lb-ibox--muted'}">${ic(l.icon)}</span><span class="lb-support__txt"><span class="lb-support__t">${esc(l.t)}</span><span class="lb-support__s">${esc(l.s)}</span></span>${ic(l.arrow || P.external, 'lb-support__go')}</a></li>`).join('')}</ul>
+  <ul class="lb-support">${t.support.links.map((l, i) => `<li><a href="${attr(l.href)}" target="_blank" rel="nofollow noopener" data-track="cta_click">${box3d(I3.support[i] || 'bc-ic-support')}<span class="lb-support__txt"><span class="lb-support__t">${esc(l.t)}</span><span class="lb-support__s">${esc(l.s)}</span></span>${ic(l.arrow || P.external, 'lb-support__go')}</a></li>`).join('')}</ul>
 </section>
 
 <section class="tb-sec" aria-labelledby="lb-band">

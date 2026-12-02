@@ -1,0 +1,144 @@
+// Background jobs (started by index.mjs, not by tests). One timer ticks every minute; each job decides if it is due.
+//   crypto_weekly   Monday 09:00 Asia/Ho_Chi_Minh: for every exchange with a partner-API adapter that exposes
+//                   commissions, fetch last week's commission, store it (source=api) and build the pending batch.
+//   uid_autocheck   every 30 min: ask the partner API whether pending UID links are under our affiliate code and store
+//                   the answer on the link (admins still decide; the answer is shown in the queue).
+//   cleanup         hourly: expire unconfirmed withdraw drafts and stale wallet reviews.
+// Runs are logged in job_runs; jobs can be disabled from /api/admin/system/jobs (setting system.jobs).
+import { iso } from './lib/api.mjs';
+
+const VN = 7 * 3_600_000;
+
+export function lastWeekVn(nowMs) {
+  const d = new Date(nowMs + VN);
+  const dow = (d.getUTCDay() + 6) % 7; // 0 = Monday
+  const monday = Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate() - dow);
+  const from = new Date(monday - 7 * 86_400_000).toISOString().slice(0, 10);
+  const to = new Date(monday - 86_400_000).toISOString().slice(0, 10);
+  return { from, to };
+}
+
+export class Jobs {
+  constructor(app) {
+    this.app = app;
+    this.timer = null;
+    this.running = new Set();
+    this.defs = {
+      crypto_weekly: { desc: 'Monday 09:00 (VN): sync partner-API commission for last week and build crypto payout batches', due: (t, last) => {
+        const d = new Date(t + VN);
+        const [h, m] = String(app.settings.get('crypto.payout').monday_time || '09:00').split(':').map(Number);
+        return d.getUTCDay() === 1 && (d.getUTCHours() > h || (d.getUTCHours() === h && d.getUTCMinutes() >= m)) && (!last || t - last > 20 * 3_600_000);
+      }, run: () => this.cryptoWeekly() },
+      uid_autocheck: { desc: 'Every 30 min: check pending UID links against partner APIs', due: (t, last) => !last || t - last >= 30 * 60_000, run: () => this.uidAutocheck() },
+      cleanup: { desc: 'Hourly: expire old withdraw drafts and abandoned wallet reviews', due: (t, last) => !last || t - last >= 3_600_000, run: () => this.cleanup() },
+    };
+  }
+
+  start() {
+    if (this.timer) return;
+    this.timer = setInterval(() => this.tick().catch((e) => this.app.log.error?.('[jobs]', e.message)), 60_000);
+    this.timer.unref?.();
+  }
+
+  stop() { clearInterval(this.timer); this.timer = null; }
+
+  enabled(key) {
+    const s = this.app.settings.get('system.jobs') || {};
+    return s[key] !== false;
+  }
+
+  lastRun(key) {
+    return this.app.db.prepare('SELECT * FROM job_runs WHERE job = ? ORDER BY id DESC LIMIT 1').get(key) || null;
+  }
+
+  async tick() {
+    const t = this.app.now();
+    for (const [key, d] of Object.entries(this.defs)) {
+      if (!this.enabled(key) || this.running.has(key)) continue;
+      if (d.due(t, this.lastRun(key)?.started_at)) await this.run(key);
+    }
+  }
+
+  async run(key) {
+    const d = this.defs[key];
+    if (!d) return null;
+    if (this.running.has(key)) return { running: true };
+    this.running.add(key);
+    const db = this.app.db;
+    const id = Number(db.prepare('INSERT INTO job_runs (job, started_at) VALUES (?, ?)').run(key, this.app.now()).lastInsertRowid);
+    try {
+      const info = await d.run();
+      db.prepare('UPDATE job_runs SET finished_at = ?, ok = 1, info = ? WHERE id = ?').run(this.app.now(), JSON.stringify(info ?? null).slice(0, 4000), id);
+      return { ok: true, info };
+    } catch (e) {
+      db.prepare('UPDATE job_runs SET finished_at = ?, ok = 0, error = ? WHERE id = ?').run(this.app.now(), String(e.message).slice(0, 1000), id);
+      this.app.log.error?.(`[jobs] ${key} failed:`, e.message);
+      return { ok: false, error: e.message };
+    } finally {
+      this.running.delete(key);
+    }
+  }
+
+  list() {
+    const db = this.app.db;
+    const since = this.app.now() - 86_400_000;
+    return Object.entries(this.defs).map(([key, d]) => {
+      const last = this.lastRun(key);
+      return {
+        key, job: key, desc: d.desc, enabled: this.enabled(key),
+        last_run: last ? { at: iso(last.started_at), ok: last.ok === 1, error: last.error } : null,
+        runs_24h: db.prepare('SELECT COUNT(*) AS n FROM job_runs WHERE job = ? AND started_at > ?').get(key, since).n,
+        errors_24h: db.prepare('SELECT COUNT(*) AS n FROM job_runs WHERE job = ? AND started_at > ? AND ok = 0').get(key, since).n,
+        queued: this.running.has(key),
+      };
+    });
+  }
+
+  async cryptoWeekly() {
+    const { from, to } = lastWeekVn(this.app.now());
+    const out = [];
+    const exchanges = this.app.db.prepare(`SELECT * FROM exchanges WHERE broker_type = 'crypto' AND status = 'active'`).all();
+    for (const ex of exchanges) {
+      const a = this.app.integrations.forExchange(ex.slug);
+      if (!a || !a.fetchCommissions) continue;
+      try {
+        const { rows, skipped } = await a.fetchCommissions({ from, to });
+        const stored = this.app.affiliate.storeApiRows(ex, rows, { from, to });
+        const batch = this.app.affiliate.buildBatch(ex.id, { from, to });
+        out.push({ exchange: ex.slug, ...stored, skipped: skipped?.length || 0, batch_id: batch.id });
+        this.app.notifier.admin(`Crypto batch ${ex.name} ${from}~${to}: ${batch.users} users, ${batch.backcom_cents / 100} USDT pending approval`);
+      } catch (e) {
+        out.push({ exchange: ex.slug, error: e.message });
+      }
+    }
+    return { from, to, exchanges: out };
+  }
+
+  async uidAutocheck() {
+    const db = this.app.db;
+    const rows = db.prepare(`SELECT ue.id, ue.uid, e.slug FROM user_exchanges ue JOIN exchanges e ON e.id = ue.exchange_id
+      WHERE ue.status = 'pending' AND (ue.auto_check IS NULL) ORDER BY ue.id LIMIT 50`).all();
+    let checked = 0;
+    for (const r of rows) {
+      const a = this.app.integrations.forExchange(r.slug);
+      if (!a || !a.checkUid) continue;
+      try {
+        const res = await a.checkUid(r.uid);
+        const { raw, ...summary } = res;
+        db.prepare('UPDATE user_exchanges SET auto_check = ?, updated_at = ? WHERE id = ?').run(JSON.stringify({ ...summary, checked_at: iso(this.app.now()) }), this.app.now(), r.id);
+        checked++;
+      } catch (e) {
+        db.prepare('UPDATE user_exchanges SET auto_check = ? WHERE id = ?').run(JSON.stringify({ error: e.message, checked_at: iso(this.app.now()) }), r.id);
+      }
+    }
+    return { checked };
+  }
+
+  cleanup() {
+    const db = this.app.db;
+    const t = this.app.now();
+    const drafts = db.prepare('DELETE FROM withdraw_drafts WHERE expires_at < ? AND transaction_id IS NULL').run(t - 86_400_000).changes;
+    const reviews = db.prepare(`UPDATE wallet_reviews SET status = 'expired', updated_at = ? WHERE status = 'awaiting_video' AND created_at < ?`).run(t, t - 7 * 86_400_000).changes;
+    return { drafts, reviews };
+  }
+}

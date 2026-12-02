@@ -1,0 +1,56 @@
+{
+ "_note": "DEMO DATA ONLY. Program config as observed in the live app; accounts and trades are generated client-side from a fixed seed. Shape: GET /api/user/exness-turbo.",
+ "program": {
+  "start": "2026-10-31T17:00:00Z",
+  "end": "2027-04-28T23:59:59Z",
+  "tiers": [
+   {
+    "maxSeconds": 60,
+    "pct": 5
+   },
+   {
+    "maxSeconds": 120,
+    "pct": 4
+   },
+   {
+    "maxSeconds": 180,
+    "pct": 3
+   },
+   {
+    "maxSeconds": 240,
+    "pct": 2
+   },
+   {
+    "maxSeconds": 300,
+    "pct": 1
+   }
+  ],
+  "min_payout": 1,
+  "pay_by_day": 10,
+  "state": "live"
+ },
+ "accounts": [
+  {
+   "account": "DEMO-55501",
+   "type": "Standard"
+  },
+  {
+   "account": "DEMO-55502",
+   "type": "Pro"
+  },
+  {
+   "account": "DEMO-55503",
+   "type": "Social Trading",
+   "excluded": true
+  }
+ ],
+ "symbols": [
+  "XAUUSDm",
+  "EURUSDm",
+  "BTCUSDm",
+  "GBPUSDm",
+  "USDJPYm",
+  "XAUUSD",
+  "US30m"
+ ]
+}

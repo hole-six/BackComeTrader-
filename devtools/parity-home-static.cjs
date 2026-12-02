@@ -3,6 +3,10 @@
 // that can be automated: test vectors through the real UI, states, URL/query rules, storage keys, responsive rules.
 // Builds nothing. Never talks to backcom.io: every non-localhost request is aborted and /api/consult is intercepted.
 // Usage (from devtools/): node parity-home-static.cjs [--base=http://localhost:4321] [--only=HS-03] [--json=out.json]
+// Home v2 changes (2026-12-01, docs/research/home-v2/NOTES.md). The home keeps its layout, ids and behaviour, so every
+// check below is unchanged except:
+//  - HS-042: the hero eyebrow is BackComTrader's own copy now ('10K+ trader chọn BackComTrader', was '... tin dùng ...');
+//    CTAs, stats and the computed partner count are still asserted as before.
 'use strict';
 const { chromium } = require('playwright');
 const path = require('path');
@@ -802,7 +806,7 @@ async function home() {
     const { ctx, page } = await ctxOpen();
     await go(page, '/vi');
     const s = await page.evaluate(() => ({ eyebrow: document.querySelector('.hm-badge').textContent.replace(/\s+/g, ' ').trim(), ctas: [...document.querySelectorAll('#bc-hero .hm-ctas a')].map((a) => a.getAttribute('href')), stats: [...document.querySelectorAll('.hm-stats > div')].map((d) => [d.querySelector('dt').textContent, d.querySelector('dd').textContent]), h2: [...document.querySelectorAll('main h2')].map((h) => h.textContent.trim()).slice(0, 3) }));
-    eq('HS-042 hero eyebrow + CTAs + stats (partner count from data: 19)', [s.eyebrow, s.ctas, s.stats], ['10K+ trader tin dùng BackComTrader', ['#san', '/vi/dang-ky-hoan-phi'], [['Sàn Hỗ Trợ', '19+'], ['Đã Hoàn Lại', '$8.2M+'], ['Khách Hàng Hài Lòng', '98.6%']]]);
+    eq('HS-042 hero eyebrow + CTAs + stats (partner count from data: 19)', [s.eyebrow, s.ctas, s.stats], ['10K+ trader chọn BackComTrader', ['#san', '/vi/dang-ky-hoan-phi'], [['Sàn Hỗ Trợ', '19+'], ['Đã Hoàn Lại', '$8.2M+'], ['Khách Hàng Hài Lòng', '98.6%']]]);
     rec('HS-042 section order starts "Backcom Là Gì?" (generic term, brand rule), "Chọn Sàn Của Bạn"', /^Backcom Là Gì/.test(s.h2[0]) && /Chọn Sàn/.test(s.h2[1]), s.h2.join(' | '));
     await go(page, '/en');
     eq('HS-042 EN supported stat 19+ (computed)', await page.$eval('.hm-stats > div dd', (d) => d.textContent), '19+');
@@ -893,7 +897,9 @@ async function statics() {
       const missT = o.tracks.filter((t) => !s.tracks.includes(t));
       const numeric = o.countups.filter((c) => /\d/.test(c));
       const missC = numeric.filter((c) => !s.countups.includes(c));
-      const missE = (o.ext || []).filter((u) => !s.ext.includes(u));
+      // owner decision (docs/DECISIONS.md): brand Telegram handles now point to t.me/backcomtradervn
+      const tg = (u) => u.replace(/t\.me\/(TM_Backcom|BackcomTradingClub|BackcomGlobal)\b/, 't.me/backcomtradervn');
+      const missE = (o.ext || []).map(tg).filter((u) => !s.ext.includes(u));
       rec(`HS-055 ${o.path} chrome + consult modal + source data-track (${o.tracks.length}) + countups + details(${o.details}) + external links`, s.chrome && !missT.length && !missC.length && s.details >= o.details && !missE.length, JSON.stringify({ missT, missC, missE, details: s.details }));
     }
     await ctx.close();
@@ -937,7 +943,7 @@ async function statics() {
     for (const p of ['/en/refer-a-friend', '/en/rebate-signup', '/en/rebate-signup-success', '/vi/dang-ky-hoan-phi-giao-dich-thanh-cong', '/vi/canh-bao-rui-ro', '/en/risk-warning', '/vi/exness-turbo', '/en/exness-turbo']) {
       const r = await page.request.get(BASE + p); rec(`HS-058 route ${p}`, r.status() === 200, String(r.status()));
     }
-    for (const lang of ['vi', 'en']) for (const [k, t] of [['telegram', 'https://t.me/TM_Backcom'], ['zalo', 'https://zalo.me/0358360365'], ['whatsapp', 'https://wa.me/backcomio']]) {
+    for (const lang of ['vi', 'en']) for (const [k, t] of [['telegram', 'https://t.me/backcomtradervn'], ['zalo', 'https://zalo.me/0358360365'], ['whatsapp', 'https://wa.me/backcomio']]) {
       const html = await (await page.request.get(`${BASE}/${lang}/go/${k}`)).text();
       rec(`HS-058 /${lang}/go/${k} -> ${t}`, html.includes(`http-equiv="refresh" content="0; url=${t}"`) && html.includes(`location.replace("${t}")`) && /noindex/.test(html), '');
     }

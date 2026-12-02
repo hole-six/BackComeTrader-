@@ -175,7 +175,7 @@
         var payload = { exchange: f.dataset.exchange, authorName: String(fd.get('author') || '').trim(), body: String(fd.get('comment') || '').trim(), categoryRatings: { management: r('management'), spread: r('spread'), platform: r('platform'), withdrawal: r('withdrawal') }, fillMs: Date.now() - started, website: String(fd.get('website') || '') };
         var links = (payload.body.match(/https?:\/\//g) || []).length;
         // no review backend on this host (static build): keep the verbatim fail message and offer the support chat instead
-        var offline = function () { if (!note || f.querySelector('[data-rv-fallback]')) return; var p = doc.createElement('p'); p.setAttribute('data-rv-fallback', ''); p.className = note.className.split(/\s+/).filter(function (c) { return c !== 'bk2-rvnote' && c !== X('text-accent') && c !== X('text-down'); }).join(' '); p.style.marginTop = '6px'; p.innerHTML = esc(MSG.chat) + ' <a href="https://t.me/TM_Backcom" target="_blank" rel="noopener" style="color:var(--color-accent);text-decoration:underline">Telegram</a> · <a href="https://zalo.me/0358360365" target="_blank" rel="noopener" style="color:var(--color-accent);text-decoration:underline">Zalo</a>'; note.insertAdjacentElement('afterend', p); };
+        var offline = function () { if (!note || f.querySelector('[data-rv-fallback]')) return; var p = doc.createElement('p'); p.setAttribute('data-rv-fallback', ''); p.className = note.className.split(/\s+/).filter(function (c) { return c !== 'bk2-rvnote' && c !== X('text-accent') && c !== X('text-down'); }).join(' '); p.style.marginTop = '6px'; p.innerHTML = esc(MSG.chat) + ' <a href="https://t.me/backcomtradervn" target="_blank" rel="noopener" style="color:var(--color-accent);text-decoration:underline">Telegram</a> · <a href="https://zalo.me/0358360365" target="_blank" rel="noopener" style="color:var(--color-accent);text-decoration:underline">Zalo</a>'; note.insertAdjacentElement('afterend', p); };
         var show = function (msg, ok) { if (note) { note.textContent = msg; note.classList.toggle(X('text-accent'), ok); note.classList.toggle(X('text-down'), !ok); note.style.color = ok ? 'var(--color-accent)' : 'var(--color-down)'; } };
         if (payload.authorName.length < 1 || payload.authorName.length > 40 || payload.body.length < 10 || payload.body.length > 4000 || links > 1) return show(MSG.invalid, false);
         if (payload.fillMs < 3000) return show(MSG.fast, false);
@@ -488,10 +488,28 @@
   function factBadge(text, title) { return text ? '<span class="bkh-fact ' + X('shrink-0') + '" title="' + esc(title) + '">' + esc(text) + '</span>' : ''; }
   function chips(label, keys, names, on, attr) { return '<div role="group" aria-label="' + esc(label) + '" class="' + X('bkh-chips flex min-w-0 items-center gap-1.5 overflow-x-auto') + '"><span class="' + X('shrink-0 pr-0.5 text-caption text-ink-4') + '">' + esc(label) + '</span>' + keys.map(function (k) { return '<button type="button" aria-pressed="' + on(k) + '" class="' + X('bk4-chip-btn shrink-0 whitespace-nowrap') + '" ' + attr + '="' + k + '">' + esc(names[k]) + '</button>'; }).join('') + '</div>'; }
   function searchBox(label, ph, val) { return '<label class="' + X('relative block w-full sm:w-52') + '"><span class="' + X('sr-only') + '">' + esc(label) + '</span><span class="' + X('pointer-events-none absolute top-1/2 left-3 -translate-y-1/2 text-ink-4') + '">' + IC.search + '</span><input type="search" class="bkh-q" placeholder="' + esc(ph) + '" value="' + esc(val) + '" autocomplete="off" data-q></label>'; }
-  function emptyBox(text, reset) { return '<div class="' + X('rounded-2xl border border-dashed border-edge bg-surface-1 p-8 text-center') + '"><p class="' + X('text-small text-ink-3') + '">' + esc(text) + '</p><button type="button" class="' + X('mt-3 rounded-xl border border-edge px-4 py-2 text-small font-semibold text-ink hover:border-accent-edge') + '" data-reset>' + esc(reset) + '</button></div>'; }
+  function emptyBox(text, reset) { return '<div class="' + X('bkh-empty rounded-2xl border border-dashed border-edge bg-surface-1 p-8 text-center') + '"><p class="' + X('text-small text-ink-3') + '">' + esc(text) + '</p><button type="button" class="' + X('mt-3 rounded-xl border border-edge px-4 py-2 text-small font-semibold text-ink hover:border-accent-edge') + '" data-reset>' + esc(reset) + '</button></div>'; }
   function cmpCard(title, href, rows) { return '<div class="' + X('flex flex-col gap-2 rounded-2xl border border-hairline bg-surface-1 p-5 text-small') + '"><a href="' + esc(href) + '" class="' + X('text-title font-semibold text-ink hover:text-accent') + '">' + esc(title) + '</a><dl class="' + X('mt-1 space-y-2') + '">' + rows.map(function (r) { return '<div class="' + X('flex items-baseline justify-between gap-3 border-t border-hairline pt-2 first:border-t-0 first:pt-0') + '"><dt class="' + X('text-ink-4') + '">' + esc(r[0]) + '</dt><dd class="' + X('text-right font-medium text-ink-2 tabular-nums') + '">' + r[1] + '</dd></div>'; }).join('') + '</dl></div>'; }
   function cmpBar(names, t) { if (hub.sel.length === 0) return ''; return '<div class="' + X('bkh-cmpbar flex items-center gap-3 px-4 py-3') + '" role="region" aria-label="' + esc(t.picked) + '"><p class="' + X('min-w-0 flex-1 truncate text-small text-ink-3') + '">' + esc(t.picked) + ': <b class="' + X('font-semibold text-ink') + '">' + esc(names) + '</b></p><button type="button" class="' + X('bk2-cta shrink-0 rounded-xl bg-cta px-4 py-2.5 text-small font-semibold text-cta-ink') + '" data-cmp-open>' + esc(hub.open ? t.hide : fmt(t.compare, { n: hub.sel.length })) + '</button><button type="button" class="' + X('shrink-0 rounded-xl border border-edge px-3 py-2.5 text-small text-ink-3 hover:text-ink') + '" data-cmp-clear>' + esc(t.clear) + '</button></div>'; }
+  // upgrade pass (docs/brand/UPGRADE-GUIDE.md "Tables"): factual best value of a column among the listed rows (all ties
+  // are marked; null when fewer than two rows have a value or all values are equal). dir 1 = highest, -1 = lowest.
+  // Used on the ink-coloured columns (highest max rebate, lowest deposit, most traders); the gold rebate column is
+  // already the gold key figure of every row, so it is not marked again.
+  function bestOf(list, f, dir) {
+    var v = list.map(f).filter(function (x) { return typeof x === 'number' && isFinite(x); });
+    if (v.length < 2) return null;
+    var b = dir < 0 ? Math.min.apply(null, v) : Math.max.apply(null, v);
+    return v.every(function (x) { return x === b; }) ? null : b;
+  }
+  function bestCls(v, b) { return b !== null && v === b ? ' bk-best' : ''; }
+  // the sticky hub table header sits under the sticky filter bar: expose the bar height as --bkh-bar-h
+  function barHeight(wrap) {
+    var set = function () { var bb = $('.bkh-bar', wrap); if (bb) wrap.style.setProperty('--bkh-bar-h', bb.offsetHeight + 'px'); };
+    set();
+    if (!wrap.hasAttribute('data-bar-h')) { wrap.setAttribute('data-bar-h', ''); window.addEventListener('resize', set, { passive: true }); }
+  }
   function bindCommon(wrap, rerender) {
+    barHeight(wrap);
     $$('[data-sel]', wrap).forEach(function (b) { b.addEventListener('click', function () { hubToggle(b.dataset.sel); }); });
     $$('.bkh-code', wrap).forEach(function (b) {
       b.addEventListener('click', function () {
@@ -527,6 +545,8 @@
     var G = function (e) { return hub.normal ? e.goldN : e.gold; }, M = function (e) { return hub.normal ? e.maxN : e.max; };
     var gAmt = function (e) { var g = G(e); return g && g !== 'unknown' ? g.amount : -1; };
     var mAmt = function (e) { var m = M(e); return m && m !== 'unknown' ? m.amount : -1; };
+    var exactAmt = function (F) { return function (e) { var g = F(e); return g && g !== 'unknown' && !g.est ? g.amount : null; }; };
+    var best = { max: null, dep: null };
     // no score: ties fall back to the highest rebate on any symbol, then the gold rebate, then the name
     var maxFirst = function (a, b) { return mAmt(b) - mAmt(a) || gAmt(b) - gAmt(a) || byName(a, b); };
     var CMP = { partner: function (a, b) { return Number(b.partner) - Number(a.partner) || maxFirst(a, b); }, max: maxFirst, gold: function (a, b) { return gAmt(b) - gAmt(a) || mAmt(b) - mAmt(a) || byName(a, b); }, dep: function (a, b) { return (a.dep == null ? Infinity : a.dep) - (b.dep == null ? Infinity : b.dep) || mAmt(b) - mAmt(a) || byName(a, b); }, az: byName };
@@ -535,17 +555,18 @@
       return '<li class="bkh-row bkh-fx' + (on ? ' is-sel' : '') + '"><div data-a="sel">' + checkBtn(on, full, full ? t.full : fmt(t.sel, { name: e.name }), e.slug) + '</div>' +
         '<div data-a="name" class="' + X('flex items-center gap-3') + '">' + logo(e.logo, e.name) + '<div class="' + X('min-w-0') + '"><div class="' + X('flex min-w-0 items-center gap-2') + '"><a href="' + o + '" class="' + X('truncate text-body font-semibold text-ink hover:text-accent') + '">' + esc(e.name) + '</a>' + factBadge(e.type, (t.typeLabel || t.cols.type) + ': ' + e.type) + '</div>' + (r && r.code ? '<div class="' + X('mt-1 flex') + '">' + codeBtn(r.code, t.code, t.copy, t.copied) + '</div>' : '') + '</div></div>' +
         '<div data-a="gold"><span class="bkh-lbl">' + esc(t.cols.gold) + '</span>' + (n === 'unknown' ? '<p class="' + X('text-title font-semibold text-ink-3') + '">' + esc(t.unknown) + '</p><p class="' + X('truncate text-caption text-ink-4') + '" title="' + esc(t.unknownTier) + '">' + esc(t.unknownTier) + '</p>' : n ? '<p class="' + X('flex items-baseline gap-1 tabular-nums') + '"><span class="' + X('text-h4 leading-tight font-semibold text-accent') + '">' + (n.est ? '≈' : '') + dollars(n.amount) + '</span><span class="' + X('text-small text-ink-3') + '">' + esc(t.perLot) + '</span></p><p class="' + X('line-clamp-2 text-caption leading-snug text-ink-3') + '" title="' + esc(n.tier) + '">' + esc(n.tier) + '</p>' : '<p class="' + X('text-body text-ink-4') + '">' + esc(t.none) + '</p>') + '</div>' +
-        '<div data-a="max"><span class="bkh-lbl">' + esc(t.cols.max) + '</span>' + (i && i !== 'unknown' ? '<p class="' + X('text-small font-semibold text-ink-2 tabular-nums') + '">' + (i.est ? '≈' : '') + dollars(i.amount) + '</p><p class="' + X('line-clamp-2 text-caption leading-snug text-ink-4') + '" title="' + esc(i.label) + '">' + esc(i.label) + '</p>' : '<p class="' + X('text-small text-ink-4') + '">' + esc(i === 'unknown' ? t.unknown : t.none) + '</p>') + '</div>' +
+        '<div data-a="max"><span class="bkh-lbl">' + esc(t.cols.max) + '</span>' + (i && i !== 'unknown' ? '<p class="' + X('text-small font-semibold text-ink-2 tabular-nums') + (i.est ? '' : bestCls(i.amount, best.max)) + '">' + (i.est ? '≈' : '') + dollars(i.amount) + '</p><p class="' + X('line-clamp-2 text-caption leading-snug text-ink-4') + '" title="' + esc(i.label) + '">' + esc(i.label) + '</p>' : '<p class="' + X('text-small text-ink-4') + '">' + esc(i === 'unknown' ? t.unknown : t.none) + '</p>') + '</div>' +
         '<div data-a="ib"><span class="bkh-lbl">' + esc(t.cols.ib) + '</span><p class="' + X('text-small font-semibold text-ink tabular-nums') + '">' + esc(e.ib == null ? t.none : e.ib) + '</p></div>' +
         '<div data-a="pay"><span class="bkh-lbl">' + esc(t.cols.pay) + '</span><p class="' + X('text-small text-ink-2') + '">' + esc(e.pay == null ? t.none : e.pay) + '</p>' + (e.payT ? '<p class="' + X('line-clamp-2 text-caption leading-snug text-ink-4') + '">' + esc(e.payT) + '</p>' : '') + '</div>' +
         '<div data-a="lic"><span class="bkh-lbl">' + esc(t.cols.lic) + '</span><p class="' + X('line-clamp-2 text-caption leading-snug ' + (e.lic.length ? 'text-ink-3' : 'text-ink-4')) + '"' + (e.lic.length ? ' title="' + esc(e.lic.join(' · ')) + '"' : '') + '>' + (e.lic.length ? e.lic.map(function (l, k) { return (k > 0 ? ' · ' : '') + '<span' + (STRONG.indexOf(l) >= 0 ? ' class="' + X('font-semibold text-ink') + '"' : '') + '>' + esc(l) + '</span>'; }).join('') : esc(t.noLic)) + '</p></div>' +
-        '<div data-a="dep"><span class="bkh-lbl">' + esc(t.cols.dep) + '</span><p class="' + X('text-small text-ink-2 tabular-nums') + '">' + (e.dep == null ? esc(t.none) : '$' + e.dep.toLocaleString('en-US')) + '</p></div>' +
+        '<div data-a="dep"><span class="bkh-lbl">' + esc(t.cols.dep) + '</span><p class="' + X('text-small text-ink-2 tabular-nums') + (e.dep == null ? '' : bestCls(e.dep, best.dep)) + '">' + (e.dep == null ? esc(t.none) : '$' + e.dep.toLocaleString('en-US')) + '</p></div>' +
         '<div data-a="act" class="' + X('flex flex-col gap-2') + '">' + (r ? '<a href="' + esc(r.ext ? r.url : o + r.url) + '"' + (r.ext ? REL : '') + ' class="' + X('bk2-cta flex min-h-10 items-center justify-center rounded-xl bg-cta px-3 text-small font-semibold text-cta-ink') + '">' + esc(t.cta) + '</a>' : '') +
         '<span class="' + X('flex items-center justify-between gap-2 text-caption whitespace-nowrap') + '"><a href="' + o + '" class="' + X('font-semibold text-accent hover:underline') + '">' + esc(t.detail) + '</a><a href="' + o + '#' + B + '" class="' + X('text-ink-3 hover:text-ink') + '">' + esc(t.existing) + '</a></span></div></li>';
     }
     function render() {
       var q = st.q.trim().toLowerCase();
       var list = rows.filter(function (e) { return (!q || e.name.toLowerCase().indexOf(q) >= 0 || e.slug.indexOf(q) >= 0) && (st.filters.indexOf('daily') < 0 || e.daily) && (st.filters.indexOf('dep') < 0 || (e.dep != null && e.dep <= 10)) && (st.filters.indexOf('top') < 0 || e.top); }).sort(CMP[st.sort]);
+      best = { max: bestOf(list, exactAmt(M), 1), dep: bestOf(list, function (e) { return e.dep; }, -1) };
       var groups = st.sort === 'partner' && list.some(function (e) { return e.partner; }) ? [{ key: 'pin', label: t.sorts.partner, rows: list.filter(function (e) { return e.partner; }) }, { key: 'rest', label: t.others, rows: list.filter(function (e) { return !e.partner; }) }].filter(function (g) { return g.rows.length; }) : [{ key: 'all', label: null, rows: list }];
       var picked = rows.filter(function (e) { return hub.sel.indexOf(e.slug) >= 0; });
       var focusQ = doc.activeElement && doc.activeElement.matches && doc.activeElement.matches('[data-q]') && wrap.contains(doc.activeElement);
@@ -617,6 +638,7 @@
     var fastest = function (e) { return Math.min(e.ex ? C[e.ex.cadence] : 9, e.bc ? C[e.bc.cadence] : 9); };
     var byName = function (a, b) { return a.name.localeCompare(b.name, 'en'); };
     var jn = function (e) { return e.joined || 0; };
+    var best = { joined: null };
     var CMP = { total: function (a, b) { return b.total - a.total || jn(b) - jn(a) || byName(a, b); }, fast: function (a, b) { return fastest(a) - fastest(b) || b.total - a.total || byName(a, b); }, joined: function (a, b) { return jn(b) - jn(a) || b.total - a.total || byName(a, b); }, az: byName };
     var cadTxt = function (p) { return p.cadence === 'weekly' && p.day ? fmt(every, { day: days[p.day] || '' }) : cad[p.cadence].toLowerCase(); };
     function row(e) {
@@ -625,7 +647,7 @@
         '<div data-a="name" class="' + X('flex items-center gap-3') + '">' + logo(e.logo, e.name) + '<div class="' + X('min-w-0') + '"><div class="' + X('flex min-w-0 items-center gap-2') + '"><a href="' + r + '" class="' + X('truncate text-body font-semibold text-ink hover:text-accent') + '">' + esc(e.name) + '</a>' + factBadge(e.since ? fmt(t.since, { y: e.since }) : '', e.since ? fmt(t.since, { y: e.since }) : '') + '</div><p class="' + X('text-caption leading-snug text-ink-4') + '">' + esc(e.hq || '') + '</p></div></div>' +
         '<div data-a="total"><span class="bkh-lbl">' + esc(t.cols.total) + '</span><p class="' + X('flex items-baseline gap-1 tabular-nums') + '">' + (o ? '<span class="' + X('text-caption text-ink-3') + '">' + esc(o) + '</span>' : '') + '<span class="' + X('text-h4 leading-tight font-semibold text-accent') + '">' + e.total + '%</span></p><p class="' + X('text-caption text-ink-4') + '">' + esc(t.ofFees) + '</p></div>' +
         '<div data-a="split"><span class="bkh-lbl">' + esc(t.cols.split) + '</span><span class="' + X('bkh-split mt-1') + '" aria-hidden="true">' + (e.ex ? '<span class="is-ex" style="flex-grow:' + e.ex.pct + '"></span>' : '') + (e.bc ? '<span class="is-bc" style="flex-grow:' + e.bc.pct + '"></span>' : '') + '</span><ul class="' + X('mt-2 flex flex-wrap gap-x-4 gap-y-1 text-caption text-ink-2') + '">' + (e.ex ? '<li class="' + X('inline-flex items-center gap-1.5') + '"><span class="bkh-dot is-ex" aria-hidden="true"></span>' + esc(fmt(t.exTxt, { p: e.ex.pct, name: e.name, cad: cadTxt(e.ex) })) + '</li>' : '') + (e.bc ? '<li class="' + X('inline-flex items-center gap-1.5') + '"><span class="bkh-dot is-bc" aria-hidden="true"></span>' + esc(fmt(t.bcTxt, { p: e.bc.pct, cad: cadTxt(e.bc) })) + '</li>' : '') + '</ul></div>' +
-        '<div data-a="joined"><span class="bkh-lbl">' + esc(t.cols.joined) + '</span><p class="' + X('text-small text-ink-2 tabular-nums') + '">' + (e.joined == null ? esc(t.none) : e.joined.toLocaleString('en-US') + '+') + '</p></div>' +
+        '<div data-a="joined"><span class="bkh-lbl">' + esc(t.cols.joined) + '</span><p class="' + X('text-small text-ink-2 tabular-nums') + (e.joined == null ? '' : bestCls(e.joined, best.joined)) + '">' + (e.joined == null ? esc(t.none) : e.joined.toLocaleString('en-US') + '+') + '</p></div>' +
         '<div data-a="code"><span class="bkh-lbl">' + esc(t.cols.code) + '</span>' + (e.go && e.go.code ? '<div class="' + X('flex') + '">' + codeBtn(e.go.code, null, t.copy, t.copied) + '</div>' : '<p class="' + X('text-caption text-ink-4') + '">' + esc(t.none) + '</p>') + '</div>' +
         '<div data-a="act" class="' + X('flex flex-col gap-2') + '">' + (e.go ? '<a href="' + esc(e.go.url) + '"' + REL + ' class="' + X('bk2-cta flex min-h-10 items-center justify-center rounded-xl bg-cta px-3 text-small font-semibold text-cta-ink') + '">' + esc(fmt(t.cta, { pre: o, p: e.total })) + '</a>' : '') +
         '<span class="' + X('flex items-center justify-between gap-2 text-caption whitespace-nowrap') + '"><a href="' + r + '" class="' + X('font-semibold text-accent hover:underline') + '">' + esc(t.detail) + '</a><a href="' + esc(e.guide) + '" class="' + X('text-ink-3 hover:text-ink') + '">' + esc(t.guide) + '</a></span></div></li>';
@@ -633,6 +655,7 @@
     function render() {
       var q = st.q.trim().toLowerCase(), f = st.filters;
       var list = rows.filter(function (e) { return (!q || e.name.toLowerCase().indexOf(q) >= 0 || e.slug.indexOf(q) >= 0) && (f.indexOf('auto') < 0 || !!e.ex) && (f.indexOf('two') < 0 || (!!e.ex && !!e.bc)) && (f.indexOf('bc') < 0 || !!e.bc); }).sort(CMP[st.sort]);
+      best = { joined: bestOf(list, function (e) { return e.joined; }, 1) };
       var picked = rows.filter(function (e) { return hub.sel.indexOf(e.slug) >= 0; });
       var focusQ = doc.activeElement && doc.activeElement.matches && doc.activeElement.matches('[data-q]') && wrap.contains(doc.activeElement);
       wrap.innerHTML = '<div class="' + X('bkh-bar rounded-2xl border border-hairline p-3') + '"><div class="' + X('flex flex-wrap items-center gap-x-4 gap-y-3') + '">' + searchBox(t.q, t.qPh, st.q) + chips(t.sortBy, ['total', 'fast', 'joined', 'az'], t.sorts, function (k) { return st.sort === k; }, 'data-sort') + chips(t.filterBy, ['auto', 'two', 'bc'], t.filters, function (k) { return f.indexOf(k) >= 0; }, 'data-filter') +
@@ -848,8 +871,22 @@
     if (typeof window.requestIdleCallback === 'function') window.requestIdleCallback(capture, { timeout: 3e3 }); else setTimeout(capture, 1);
   }
 
+  /* upgrade pass (docs/brand/UPGRADE-GUIDE.md "Mobile"): tables that scroll sideways fade their cut-off right edge
+     (data-fade-r, styled in brokers-upgrade.css) until the reader reaches the end. Visual only. */
+  function scrollFades() {
+    $$('.bk2-tablewrap, .bct-tool table, .bk2-prose table', main).forEach(function (t) {
+      var el = t.tagName === 'TABLE' && !/auto|scroll/.test(getComputedStyle(t).overflowX) ? t.parentElement : t;
+      if (!el || el.hasAttribute('data-fade')) return;
+      el.setAttribute('data-fade', '');
+      var upd = function () { var max = el.scrollWidth - el.clientWidth; el.toggleAttribute('data-fade-r', max > 2 && el.scrollLeft < max - 2); };
+      el.addEventListener('scroll', upd, { passive: true });
+      window.addEventListener('resize', upd, { passive: true });
+      upd();
+    });
+  }
+
   function run(f) { try { f(); } catch (e) { if (window.console) console.error('[brokers]', f.name, e); } }
-  [trackClicks, brokerPage, rebateCalc, ratings, countUps, fxHub, fxCalc, cxHub, cxCalc, pickCompare, sortTable, tocSpy].forEach(run);
+  [trackClicks, brokerPage, rebateCalc, ratings, countUps, fxHub, fxCalc, cxHub, cxCalc, pickCompare, sortTable, tocSpy, scrollFades].forEach(run);
 })();
 /* Utility sets composed at runtime (scanned by devtools/T2-css.cjs together with every X('...') literal):
 T2_EXTRA_CLASSES = ['bk2-sym-pic block rounded-full bg-cover bg-center absolute top-0 left-0 size-[15px]', 'bk2-sym-pic block rounded-full bg-cover bg-center bk2-sym-q absolute right-0 bottom-0 size-[15px]', 'bk2-sym-pic block rounded-full bg-cover bg-center size-[22px]', 'size-2.5 shrink-0 rounded-[3px] bg-accent', 'size-2.5 shrink-0 rounded-[3px] bg-ink-4', 'line-clamp-2 text-caption leading-snug text-ink-3', 'line-clamp-2 text-caption leading-snug text-ink-4', 'flex-none', 'flex-none opacity-40', 'text-accent', 'text-down']

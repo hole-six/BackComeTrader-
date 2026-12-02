@@ -36,9 +36,9 @@ export const BRAND = Object.freeze({
   telegram: 'TM_Backcom',
   whatsapp: 'backcomio',
   handles: Object.freeze({
-    telegramSupport: 'https://t.me/TM_Backcom',
-    telegramGlobal: 'https://t.me/BackcomGlobal',
-    telegramClub: 'https://t.me/BackcomTradingClub',
+    telegramSupport: 'https://t.me/backcomtradervn',
+    telegramGlobal: 'https://t.me/backcomtradervn',
+    telegramClub: 'https://t.me/backcomtradervn',
     telegramBot: 'https://t.me/BackcomOfficialBot',
     x: '@backcom_io',
   }),

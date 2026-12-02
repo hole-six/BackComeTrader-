@@ -1,0 +1,134 @@
+// Config loader: dotenv-style file + process.env (process.env wins, so systemd's EnvironmentFile and shell exports
+// override the file). File lookup: $CONFIG_FILE, else /etc/backcomtrader/api.env, else server/.env.
+import { readFileSync, existsSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import { dirname, join, isAbsolute } from 'node:path';
+
+export const SERVER_DIR = dirname(dirname(fileURLToPath(import.meta.url)));
+export const SYSTEM_ENV_FILE = '/etc/backcomtrader/api.env';
+export const LOCAL_ENV_FILE = join(SERVER_DIR, '.env');
+
+/** Parse a dotenv / systemd EnvironmentFile body into a plain object. */
+export function parseEnv(text) {
+  const out = {};
+  for (const raw of String(text).split(/\r?\n/)) {
+    let line = raw.trim();
+    if (!line || line.startsWith('#') || line.startsWith(';')) continue;
+    if (line.startsWith('export ')) line = line.slice(7).trim();
+    const eq = line.indexOf('=');
+    if (eq < 1) continue;
+    const key = line.slice(0, eq).trim();
+    if (!/^[A-Za-z_][A-Za-z0-9_]*$/.test(key)) continue;
+    let val = line.slice(eq + 1).trim();
+    if (val.startsWith('"')) {
+      const m = /^"((?:[^"\\]|\\.)*)"/.exec(val);
+      val = m ? m[1].replace(/\\(.)/g, (_, c) => (c === 'n' ? '\n' : c)) : val.slice(1);
+    } else if (val.startsWith("'")) {
+      const end = val.indexOf("'", 1);
+      val = end > 0 ? val.slice(1, end) : val.slice(1);
+    } else {
+      const hash = val.search(/\s#/);
+      if (hash >= 0) val = val.slice(0, hash).trim();
+    }
+    out[key] = val;
+  }
+  return out;
+}
+
+/** Serialise one value so that both this parser and systemd read it back unchanged. */
+export function quoteEnv(v) {
+  const s = String(v ?? '');
+  if (/^[A-Za-z0-9_@.,:/+=\-]*$/.test(s)) return s;
+  return '"' + s.replace(/\\/g, '\\\\').replace(/"/g, '\\"').replace(/\n/g, '\\n') + '"';
+}
+
+export function findEnvFile(env = process.env) {
+  if (env.CONFIG_FILE) return env.CONFIG_FILE;
+  if (existsSync(SYSTEM_ENV_FILE)) return SYSTEM_ENV_FILE;
+  return LOCAL_ENV_FILE;
+}
+
+/** Read the env file (silently skipping a missing or unreadable one) and merge process.env over it. */
+export function loadEnv(env = process.env) {
+  const file = findEnvFile(env);
+  let fromFile = {};
+  let fileStatus = 'missing';
+  try {
+    fromFile = parseEnv(readFileSync(file, 'utf8'));
+    fileStatus = 'loaded';
+  } catch (e) {
+    fileStatus = e.code === 'EACCES' ? 'unreadable' : 'missing';
+  }
+  return { vars: { ...fromFile, ...env }, file, fileStatus };
+}
+
+const list = (s) => String(s || '').split(/[,\s;]+/).map((x) => x.trim().toLowerCase()).filter(Boolean);
+
+// Relative DB_PATH values resolve against the project root (so server/data/app.db works from any cwd).
+function resolveDbPath(p) {
+  if (!p) return join(SERVER_DIR, 'data', 'app.db');
+  if (p === ':memory:' || isAbsolute(p) || p.startsWith('/')) return p;
+  return join(dirname(SERVER_DIR), p);
+}
+
+/** Build the typed config object from raw variables. Never throws for missing optional features. */
+export function buildConfig(vars = {}) {
+  const appOrigin = String(vars.APP_ORIGIN || 'http://localhost:4700').replace(/\/+$/, '');
+  let origin;
+  try { origin = new URL(appOrigin).origin; } catch { origin = 'http://localhost:4700'; }
+  const secure = origin.startsWith('https://');
+  const smtpPort = Number(vars.SMTP_PORT || 465);
+  const cfg = {
+    port: Number(vars.PORT || 4700),
+    host: vars.HOST || '127.0.0.1',
+    appOrigin: origin,
+    secureCookies: secure,
+    sessionSecret: vars.SESSION_SECRET || '',
+    google: {
+      clientId: vars.GOOGLE_CLIENT_ID || '',
+      clientSecret: vars.GOOGLE_CLIENT_SECRET || '',
+      redirectUri: vars.GOOGLE_REDIRECT_URI || origin + '/api/auth/google/callback',
+      authUrl: vars.GOOGLE_AUTH_URL || 'https://accounts.google.com/o/oauth2/v2/auth',
+      tokenUrl: vars.GOOGLE_TOKEN_URL || 'https://oauth2.googleapis.com/token',
+      jwksUrl: vars.GOOGLE_JWKS_URL || 'https://www.googleapis.com/oauth2/v3/certs',
+    },
+    smtp: {
+      host: vars.SMTP_HOST || 'smtp.gmail.com',
+      port: smtpPort,
+      secure: vars.SMTP_SECURE ? vars.SMTP_SECURE === 'true' : smtpPort === 465,
+      user: vars.SMTP_USER || '',
+      // Google shows app passwords as "abcd efgh ijkl mnop"; the spaces are not part of the secret.
+      pass: String(vars.SMTP_APP_PASSWORD || '').replace(/\s+/g, ''),
+      fromName: vars.MAIL_FROM_NAME || 'BackComTrader',
+    },
+    dbPath: resolveDbPath(vars.DB_PATH),
+    adminEmails: list(vars.ADMIN_EMAILS),
+    staticDir: vars.STATIC_DIR || '',
+    trustProxy: vars.TRUST_PROXY ? vars.TRUST_PROXY !== 'false' : true,
+    // ---- rebate platform (all optional)
+    rootAdminEmail: String(vars.ROOT_ADMIN_EMAIL || '').trim().toLowerCase(),
+    walletReviewers: list(vars.WALLET_REVIEWERS),
+    adminRequire2fa: vars.ADMIN_REQUIRE_2FA === 'true',
+    uploadDir: vars.UPLOAD_DIR || '',
+    telegram: { botToken: vars.TELEGRAM_BOT_TOKEN || '', adminChatId: vars.TELEGRAM_ADMIN_CHAT_ID || '' },
+    turnstile: { siteKey: vars.TURNSTILE_SITE_KEY || '', secret: vars.TURNSTILE_SECRET_KEY || '' },
+    fbLeadsToken: vars.FB_LEADS_INGEST_TOKEN || '',
+    jobs: vars.JOBS ? vars.JOBS !== 'false' : true,
+    rateLimitPerMin: Number(vars.API_RATE_LIMIT_PER_MIN || 600),
+    // raw variables, read by server/integrations/* for optional partner-API keys
+    env: vars,
+  };
+  cfg.rootAdminEmail ||= cfg.adminEmails[0] || '';
+  if (!cfg.uploadDir) cfg.uploadDir = cfg.dbPath === ':memory:' ? '' : join(dirname(cfg.dbPath), 'uploads');
+  cfg.google.configured = Boolean(cfg.google.clientId && cfg.google.clientSecret && cfg.google.redirectUri);
+  cfg.smtp.configured = Boolean(cfg.smtp.host && cfg.smtp.user && cfg.smtp.pass);
+  return cfg;
+}
+
+export function loadConfig(env = process.env) {
+  const { vars, file, fileStatus } = loadEnv(env);
+  const cfg = buildConfig(vars);
+  cfg.envFile = file;
+  cfg.envFileStatus = fileStatus;
+  return cfg;
+}

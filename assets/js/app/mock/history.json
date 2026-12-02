@@ -1,0 +1,361 @@
+{
+ "_note": "DEMO DATA ONLY. Made-up wallet ledger (rebates, rewards, one completed and one rejected withdrawal). Shape: GET /api/user/transactions/summary. summary is computed from the rows.",
+ "summary": {
+  "by_type": [],
+  "withdraw": {
+   "completed": 300,
+   "pending": 0
+  },
+  "balance": {
+   "current": "512.40",
+   "total_earned": 812.4
+  },
+  "total_volume": 2450000
+ },
+ "transactions": [
+  {
+   "id": 501,
+   "transaction_id": "TX-DEMO-1",
+   "type": "cashback",
+   "amount": "42.10",
+   "status": "completed",
+   "created_at": "@-1d",
+   "updated_at": "@-0d",
+   "exchange": {
+    "name": "OKX",
+    "logo": "/assets/img/brand/brokers/okx.webp"
+   },
+   "user_exchange": {
+    "uuid": "DEMO-OKX-01"
+   },
+   "note": "Rebate @-9d:date ~ @-3d:date",
+   "detail": null
+  },
+  {
+   "id": 502,
+   "transaction_id": "TX-DEMO-2",
+   "type": "withdraw",
+   "amount": "100.00",
+   "status": "rejected",
+   "created_at": "@-2d",
+   "updated_at": "@-1d",
+   "exchange": null,
+   "user_exchange": null,
+   "note": null,
+   "detail": "{\"name\":\"Demo TRC20 wallet\",\"network\":\"tron\",\"address\":\"TDEMOxxxxxxxxxxxxxxxxxxxxxxxxxx01\",\"reason\":\"Demo: rejected to show the reason box. No funds moved.\"}"
+  },
+  {
+   "id": 503,
+   "transaction_id": "TX-DEMO-3",
+   "type": "referral_reward",
+   "amount": "10.00",
+   "status": "approved",
+   "created_at": "@-3d",
+   "updated_at": "@-2d",
+   "exchange": null,
+   "user_exchange": null,
+   "note": null,
+   "detail": null
+  },
+  {
+   "id": 504,
+   "transaction_id": "TX-DEMO-4",
+   "type": "cashback",
+   "amount": "18.75",
+   "status": "rejected",
+   "created_at": "@-5d",
+   "updated_at": "@-4d",
+   "exchange": {
+    "name": "Bybit",
+    "logo": "/assets/img/brand/brokers/bybit.webp"
+   },
+   "user_exchange": {
+    "uuid": "DEMO-BYB-02"
+   },
+   "note": "Rebate @-12d:date ~ @-6d:date",
+   "detail": "{\"reason\":\"Demo: UID was not under the partner link for this period.\"}"
+  },
+  {
+   "id": 505,
+   "transaction_id": "TX-DEMO-5",
+   "type": "cashback",
+   "amount": "63.40",
+   "status": "completed",
+   "created_at": "@-8d",
+   "updated_at": "@-7d",
+   "exchange": {
+    "name": "OKX",
+    "logo": "/assets/img/brand/brokers/okx.webp"
+   },
+   "user_exchange": {
+    "uuid": "DEMO-OKX-01"
+   },
+   "note": "Rebate @-16d:date ~ @-10d:date",
+   "detail": null
+  },
+  {
+   "id": 506,
+   "transaction_id": "TX-DEMO-6",
+   "type": "withdraw",
+   "amount": "300.00",
+   "status": "completed",
+   "created_at": "@-12d",
+   "updated_at": "@-11d",
+   "exchange": null,
+   "user_exchange": null,
+   "note": null,
+   "detail": "{\"name\":\"Demo BEP20 wallet\",\"network\":\"bsc\",\"address\":\"0xDEMO000000000000000000000000000000000002\"}",
+   "onchain_transaction_id": "0xdemo00000000000000000000000000000000000000000000000000000000beef"
+  },
+  {
+   "id": 507,
+   "transaction_id": "TX-DEMO-7",
+   "type": "cashback",
+   "amount": "51.20",
+   "status": "completed",
+   "created_at": "@-15d",
+   "updated_at": "@-14d",
+   "exchange": {
+    "name": "OKX",
+    "logo": "/assets/img/brand/brokers/okx.webp"
+   },
+   "user_exchange": {
+    "uuid": "DEMO-OKX-01"
+   },
+   "note": "Rebate @-23d:date ~ @-17d:date",
+   "detail": null
+  },
+  {
+   "id": 508,
+   "transaction_id": "TX-DEMO-8",
+   "type": "cashback",
+   "amount": "29.90",
+   "status": "completed",
+   "created_at": "@-22d",
+   "updated_at": "@-21d",
+   "exchange": {
+    "name": "Bitget",
+    "logo": "/assets/img/brand/brokers/bitget.webp"
+   },
+   "user_exchange": {
+    "uuid": "DEMO-BTG-03"
+   },
+   "note": "Rebate @-30d:date ~ @-24d:date",
+   "detail": null
+  },
+  {
+   "id": 509,
+   "transaction_id": "TX-DEMO-9",
+   "type": "weekly_bonus",
+   "amount": "12.00",
+   "status": "completed",
+   "created_at": "@-24d",
+   "updated_at": "@-23d",
+   "exchange": null,
+   "user_exchange": null,
+   "note": null,
+   "detail": null
+  },
+  {
+   "id": 510,
+   "transaction_id": "TX-DEMO-10",
+   "type": "cashback",
+   "amount": "74.30",
+   "status": "completed",
+   "created_at": "@-29d",
+   "updated_at": "@-28d",
+   "exchange": {
+    "name": "OKX",
+    "logo": "/assets/img/brand/brokers/okx.webp"
+   },
+   "user_exchange": {
+    "uuid": "DEMO-OKX-01"
+   },
+   "note": "Rebate @-37d:date ~ @-31d:date",
+   "detail": null
+  },
+  {
+   "id": 511,
+   "transaction_id": "TX-DEMO-11",
+   "type": "cashback",
+   "amount": "38.60",
+   "status": "completed",
+   "created_at": "@-33d",
+   "updated_at": "@-32d",
+   "exchange": {
+    "name": "Bitget",
+    "logo": "/assets/img/brand/brokers/bitget.webp"
+   },
+   "user_exchange": {
+    "uuid": "DEMO-BTG-03"
+   },
+   "note": "Rebate @-44d:date ~ @-38d:date",
+   "detail": null
+  },
+  {
+   "id": 512,
+   "transaction_id": "TX-DEMO-12",
+   "type": "bonus",
+   "amount": "5.00",
+   "status": "completed",
+   "created_at": "@-36d",
+   "updated_at": "@-35d",
+   "exchange": null,
+   "user_exchange": null,
+   "note": "Welcome bonus (demo)",
+   "detail": null
+  },
+  {
+   "id": 513,
+   "transaction_id": "TX-DEMO-13",
+   "type": "cashback",
+   "amount": "88.15",
+   "status": "completed",
+   "created_at": "@-43d",
+   "updated_at": "@-42d",
+   "exchange": {
+    "name": "OKX",
+    "logo": "/assets/img/brand/brokers/okx.webp"
+   },
+   "user_exchange": {
+    "uuid": "DEMO-OKX-01"
+   },
+   "note": "Rebate @-51d:date ~ @-45d:date",
+   "detail": null
+  },
+  {
+   "id": 514,
+   "transaction_id": "TX-DEMO-14",
+   "type": "referral_reward",
+   "amount": "20.00",
+   "status": "approved",
+   "created_at": "@-47d",
+   "updated_at": "@-46d",
+   "exchange": null,
+   "user_exchange": null,
+   "note": null,
+   "detail": null
+  },
+  {
+   "id": 515,
+   "transaction_id": "TX-DEMO-15",
+   "type": "cashback",
+   "amount": "66.45",
+   "status": "completed",
+   "created_at": "@-50d",
+   "updated_at": "@-49d",
+   "exchange": {
+    "name": "OKX",
+    "logo": "/assets/img/brand/brokers/okx.webp"
+   },
+   "user_exchange": {
+    "uuid": "DEMO-OKX-01"
+   },
+   "note": "Rebate @-58d:date ~ @-52d:date",
+   "detail": null
+  },
+  {
+   "id": 516,
+   "transaction_id": "TX-DEMO-16",
+   "type": "cashback",
+   "amount": "41.05",
+   "status": "completed",
+   "created_at": "@-57d",
+   "updated_at": "@-56d",
+   "exchange": {
+    "name": "Bitget",
+    "logo": "/assets/img/brand/brokers/bitget.webp"
+   },
+   "user_exchange": {
+    "uuid": "DEMO-BTG-03"
+   },
+   "note": "Rebate @-65d:date ~ @-59d:date",
+   "detail": null
+  },
+  {
+   "id": 517,
+   "transaction_id": "TX-DEMO-17",
+   "type": "cashback",
+   "amount": "92.20",
+   "status": "completed",
+   "created_at": "@-64d",
+   "updated_at": "@-63d",
+   "exchange": {
+    "name": "OKX",
+    "logo": "/assets/img/brand/brokers/okx.webp"
+   },
+   "user_exchange": {
+    "uuid": "DEMO-OKX-01"
+   },
+   "note": "Rebate @-72d:date ~ @-66d:date",
+   "detail": null
+  },
+  {
+   "id": 518,
+   "transaction_id": "TX-DEMO-18",
+   "type": "weekly_bonus",
+   "amount": "15.00",
+   "status": "completed",
+   "created_at": "@-68d",
+   "updated_at": "@-67d",
+   "exchange": null,
+   "user_exchange": null,
+   "note": null,
+   "detail": null
+  },
+  {
+   "id": 519,
+   "transaction_id": "TX-DEMO-19",
+   "type": "cashback",
+   "amount": "57.45",
+   "status": "completed",
+   "created_at": "@-71d",
+   "updated_at": "@-70d",
+   "exchange": {
+    "name": "OKX",
+    "logo": "/assets/img/brand/brokers/okx.webp"
+   },
+   "user_exchange": {
+    "uuid": "DEMO-OKX-01"
+   },
+   "note": "Rebate @-79d:date ~ @-73d:date",
+   "detail": null
+  },
+  {
+   "id": 520,
+   "transaction_id": "TX-DEMO-20",
+   "type": "cashback",
+   "amount": "33.60",
+   "status": "completed",
+   "created_at": "@-85d",
+   "updated_at": "@-84d",
+   "exchange": {
+    "name": "Bitget",
+    "logo": "/assets/img/brand/brokers/bitget.webp"
+   },
+   "user_exchange": {
+    "uuid": "DEMO-BTG-03"
+   },
+   "note": "Rebate @-93d:date ~ @-87d:date",
+   "detail": null
+  },
+  {
+   "id": 521,
+   "transaction_id": "TX-DEMO-21",
+   "type": "cashback",
+   "amount": "72.00",
+   "status": "completed",
+   "created_at": "@-78d",
+   "updated_at": "@-77d",
+   "exchange": {
+    "name": "OKX",
+    "logo": "/assets/img/brand/brokers/okx.webp"
+   },
+   "user_exchange": {
+    "uuid": "DEMO-OKX-01"
+   },
+   "note": "Rebate @-86d:date ~ @-80d:date",
+   "detail": null
+  }
+ ]
+}

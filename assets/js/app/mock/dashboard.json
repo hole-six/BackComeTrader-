@@ -1,0 +1,423 @@
+{
+ "_note": "DEMO DATA ONLY. Made-up numbers matching the REA mock states (test vectors APP-V260..V263). Shapes: GET /api/user/transactions/summary, /dashboard/stats, /dashboard/cashback-chart, /user-exchanges, /user-forex-exchanges, /campaigns.",
+ "summary": {
+  "by_type": [],
+  "withdraw": {
+   "completed": 300,
+   "pending": 100
+  },
+  "balance": {
+   "current": "512.40",
+   "total_earned": 812.4
+  },
+  "total_volume": 2450000
+ },
+ "stats": {
+  "total_volume": {
+   "value": 2450000,
+   "change": 0
+  },
+  "total_cashback": {
+   "value": 812.4,
+   "change": 0
+  },
+  "pending_cashback": {
+   "value": 37.5,
+   "change": 0
+  },
+  "connected_exchanges": {
+   "value": 3,
+   "total": 19
+  }
+ },
+ "transactions": [
+  {
+   "id": 501,
+   "transaction_id": "TX-DEMO-1",
+   "type": "cashback",
+   "amount": "42.10",
+   "status": "completed",
+   "created_at": "@-1d",
+   "exchange": {
+    "name": "OKX",
+    "logo": "/assets/img/home/brokers/sq/okx.webp"
+   },
+   "note": "Weekly rebate (demo)",
+   "detail": null
+  },
+  {
+   "id": 502,
+   "transaction_id": "TX-DEMO-2",
+   "type": "withdraw",
+   "amount": "100.00",
+   "status": "pending",
+   "created_at": "@-2d",
+   "exchange": null,
+   "note": "USDT TRC20 (demo)",
+   "detail": null
+  },
+  {
+   "id": 503,
+   "transaction_id": "TX-DEMO-3",
+   "type": "referral_reward",
+   "amount": "10.00",
+   "status": "approved",
+   "created_at": "@-3d",
+   "exchange": null,
+   "note": "Referral milestone (demo)",
+   "detail": null
+  },
+  {
+   "id": 504,
+   "transaction_id": "TX-DEMO-4",
+   "type": "cashback",
+   "amount": "18.75",
+   "status": "rejected",
+   "created_at": "@-5d",
+   "exchange": {
+    "name": "Bybit",
+    "logo": "/assets/img/home/brokers/sq/bybit.webp"
+   },
+   "note": "Weekly rebate (demo)",
+   "detail": null
+  },
+  {
+   "id": 505,
+   "transaction_id": "TX-DEMO-5",
+   "type": "cashback",
+   "amount": "63.40",
+   "status": "completed",
+   "created_at": "@-8d",
+   "exchange": {
+    "name": "OKX",
+    "logo": "/assets/img/home/brokers/sq/okx.webp"
+   },
+   "note": "Weekly rebate (demo)",
+   "detail": null
+  },
+  {
+   "id": 506,
+   "transaction_id": "TX-DEMO-6",
+   "type": "withdraw",
+   "amount": "300.00",
+   "status": "completed",
+   "created_at": "@-12d",
+   "exchange": null,
+   "note": "USDT BEP20 (demo)",
+   "detail": null
+  },
+  {
+   "id": 507,
+   "transaction_id": "TX-DEMO-7",
+   "type": "cashback",
+   "amount": "51.20",
+   "status": "completed",
+   "created_at": "@-15d",
+   "exchange": {
+    "name": "OKX",
+    "logo": "/assets/img/home/brokers/sq/okx.webp"
+   },
+   "note": "Weekly rebate (demo)",
+   "detail": null
+  },
+  {
+   "id": 508,
+   "transaction_id": "TX-DEMO-8",
+   "type": "cashback",
+   "amount": "29.90",
+   "status": "completed",
+   "created_at": "@-22d",
+   "exchange": {
+    "name": "Bitget",
+    "logo": "/assets/img/home/brokers/sq/bitget.webp"
+   },
+   "note": "Weekly rebate (demo)",
+   "detail": null
+  }
+ ],
+ "exchanges_total_volume": 2450000,
+ "exchanges": [
+  {
+   "id": 11,
+   "uid": "DEMO-OKX-01",
+   "status": "approved",
+   "total_exchange_cashback_amount": "300.00",
+   "total_backcom_cashback_amount": "120.00",
+   "trading_volume": 2100000,
+   "exchange": {
+    "id": 3,
+    "name": "OKX",
+    "logo": "/assets/img/home/brokers/sq/okx.webp",
+    "auto_rate": 40,
+    "manual_rate": 10
+   },
+   "pending": {
+    "volume": 120000,
+    "rebate": null,
+    "since": "@-6d:date",
+    "auto_paid": false
+   },
+   "reject_reason": null
+  },
+  {
+   "id": 12,
+   "uid": "DEMO-BYB-02",
+   "status": "pending",
+   "total_exchange_cashback_amount": "0",
+   "total_backcom_cashback_amount": "0",
+   "trading_volume": 350000,
+   "exchange": {
+    "id": 4,
+    "name": "Bybit",
+    "logo": "/assets/img/home/brokers/sq/bybit.webp",
+    "auto_rate": 30,
+    "manual_rate": 10
+   },
+   "pending": {
+    "volume": 0,
+    "rebate": null,
+    "since": null,
+    "auto_paid": false
+   },
+   "reject_reason": null
+  },
+  {
+   "id": 13,
+   "uid": "DEMO-BTG-03",
+   "status": "rejected",
+   "total_exchange_cashback_amount": "0",
+   "total_backcom_cashback_amount": "0",
+   "trading_volume": 0,
+   "exchange": {
+    "id": 5,
+    "name": "Bitget",
+    "logo": "/assets/img/home/brokers/sq/bitget.webp",
+    "auto_rate": 30,
+    "manual_rate": 10
+   },
+   "pending": {
+    "volume": 0,
+    "rebate": null,
+    "since": null,
+    "auto_paid": false
+   },
+   "reject_reason": "Demo reason: UID not under the partner link"
+  }
+ ],
+ "forex": [
+  {
+   "id": 7,
+   "status": "approved",
+   "rebate_earned": 92.4,
+   "trading_lots": 12.5,
+   "connection_data": {
+    "mt5_account": "DEMO-55501"
+   },
+   "exchange": {
+    "id": 21,
+    "name": "Exness",
+    "logo": "/assets/img/home/brokers/sq/exness.webp"
+   },
+   "pending": {
+    "included": false,
+    "amount": 0
+   }
+  }
+ ],
+ "chart": [
+  {
+   "month": "@m-0",
+   "total": 40,
+   "exchanges": [
+    {
+     "name": "OKX",
+     "value": 20
+    },
+    {
+     "name": "Bybit",
+     "value": 10
+    },
+    {
+     "name": "Bitget",
+     "value": 5
+    },
+    {
+     "name": "BingX",
+     "value": 3
+    },
+    {
+     "name": "KuCoin",
+     "value": 2
+    }
+   ]
+  },
+  {
+   "month": "@m-1",
+   "total": 63,
+   "exchanges": [
+    {
+     "name": "OKX",
+     "value": 30
+    },
+    {
+     "name": "Bybit",
+     "value": 18
+    },
+    {
+     "name": "Bitget",
+     "value": 8
+    },
+    {
+     "name": "BingX",
+     "value": 4
+    },
+    {
+     "name": "KuCoin",
+     "value": 3
+    }
+   ]
+  },
+  {
+   "month": "@m-2",
+   "total": 86,
+   "exchanges": [
+    {
+     "name": "OKX",
+     "value": 41
+    },
+    {
+     "name": "Bybit",
+     "value": 24
+    },
+    {
+     "name": "Bitget",
+     "value": 11
+    },
+    {
+     "name": "BingX",
+     "value": 6
+    },
+    {
+     "name": "KuCoin",
+     "value": 4
+    }
+   ]
+  },
+  {
+   "month": "@m-3",
+   "total": 109,
+   "exchanges": [
+    {
+     "name": "OKX",
+     "value": 52
+    },
+    {
+     "name": "Bybit",
+     "value": 31
+    },
+    {
+     "name": "Bitget",
+     "value": 14
+    },
+    {
+     "name": "BingX",
+     "value": 7
+    },
+    {
+     "name": "KuCoin",
+     "value": 5
+    }
+   ]
+  },
+  {
+   "month": "@m-4",
+   "total": 132,
+   "exchanges": [
+    {
+     "name": "OKX",
+     "value": 63
+    },
+    {
+     "name": "Bybit",
+     "value": 37
+    },
+    {
+     "name": "Bitget",
+     "value": 17
+    },
+    {
+     "name": "BingX",
+     "value": 9
+    },
+    {
+     "name": "KuCoin",
+     "value": 6
+    }
+   ]
+  },
+  {
+   "month": "@m-5",
+   "total": 155,
+   "exchanges": [
+    {
+     "name": "OKX",
+     "value": 74
+    },
+    {
+     "name": "Bybit",
+     "value": 44
+    },
+    {
+     "name": "Bitget",
+     "value": 20
+    },
+    {
+     "name": "BingX",
+     "value": 10
+    },
+    {
+     "name": "KuCoin",
+     "value": 7
+    }
+   ]
+  }
+ ],
+ "campaigns": [
+  {
+   "id": 1,
+   "tag": "Backcom",
+   "exchange_id": 10,
+   "exchange_name": "Backcom",
+   "title": "Refer Friends – Earn Up to $100 per Referral",
+   "title_vi": "Giới Thiệu Bạn Bè - Nhận Lên Tới $100/Lượt Giới Thiệu",
+   "thumbnail": "/assets/img/icons3d/bc-eco-club.webp",
+   "thumbnail_vi": "/assets/img/icons3d/bc-eco-club.webp",
+   "link_to_post": "/app/referral",
+   "description": "Invite your friends to trade with rebates and earn rewards on their volume.",
+   "description_vi": "Giới thiệu bạn bè giao dịch có hoàn phí và nhận thưởng theo khối lượng của họ.",
+   "content": "<p>Invite friends with your referral link. For every 1M USDT of a friend's trading volume you receive 10 USDT, up to 10M volume per friend (demo copy).</p>",
+   "content_vi": "<p>Mời bạn bè bằng link giới thiệu. Cứ mỗi 1M USDT khối lượng của bạn bè, bạn nhận 10 USDT, tối đa 10M khối lượng mỗi người (nội dung demo).</p>",
+   "start_date": "2026-01-01",
+   "end_date": "2026-12-31",
+   "created_at": "@-40d"
+  },
+  {
+   "id": 2,
+   "tag": "Backcom",
+   "exchange_id": 10,
+   "exchange_name": "Backcom",
+   "title": "Launch of Reward Hub – Earn Points, Redeem Awesome Rewards",
+   "title_vi": "Ra Mắt Reward Hub – Tích Lũy Point Đổi Quà Cực Chất",
+   "thumbnail": "/assets/img/icons3d/bc-eco-rebates.webp",
+   "thumbnail_vi": "/assets/img/icons3d/bc-eco-rebates.webp",
+   "link_to_post": "/app/rewards/tasks",
+   "description": "Check in daily and complete tasks to earn points, then redeem them in the Reward Hub.",
+   "description_vi": "Điểm danh mỗi ngày và hoàn thành nhiệm vụ để tích điểm, rồi đổi quà trong Reward Hub.",
+   "content": "<p>Check in every day (7-day streak) and complete volume tasks to collect points. Redeem points for USDT vouchers or gifts (demo copy).</p>",
+   "content_vi": "<p>Điểm danh mỗi ngày (chuỗi 7 ngày) và hoàn thành nhiệm vụ khối lượng để tích điểm. Đổi điểm lấy voucher USDT hoặc quà (nội dung demo).</p>",
+   "start_date": "2026-01-01",
+   "end_date": "2026-12-31",
+   "created_at": "@-50d"
+  }
+ ]
+}

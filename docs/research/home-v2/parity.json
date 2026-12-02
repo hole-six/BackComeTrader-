@@ -1,0 +1,1472 @@
+[
+ {
+  "id": "HS-001/TV-THEME[0] null",
+  "pass": true,
+  "detail": "{\"dataTheme\":\"dark\",\"metaThemeColor\":\"#0B0B0C\"}"
+ },
+ {
+  "id": "HS-001/TV-THEME[1] light",
+  "pass": true,
+  "detail": "{\"dataTheme\":\"light\",\"metaThemeColor\":\"#F6F5F1\"}"
+ },
+ {
+  "id": "HS-001/TV-THEME[2] dark",
+  "pass": true,
+  "detail": "{\"dataTheme\":\"dark\",\"metaThemeColor\":\"#0B0B0C\"}"
+ },
+ {
+  "id": "HS-001/TV-THEME[3] garbage",
+  "pass": true,
+  "detail": "{\"dataTheme\":\"dark\",\"metaThemeColor\":\"#0B0B0C\"}"
+ },
+ {
+  "id": "HS-001 inline theme script in <head> before stylesheets",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "id": "HS-002 two toggles (header + drawer), VI label",
+  "pass": true,
+  "detail": "{\"type\":\"button\",\"aria\":\"Đổi chế độ sáng/tối\",\"title\":\"Đổi chế độ sáng/tối\",\"sun\":true,\"moon\":true}"
+ },
+ {
+  "id": "HS-002 toggle dark->light stores + meta",
+  "pass": true,
+  "detail": "{\"t\":\"light\",\"s\":\"light\",\"m\":\"#F6F5F1\"}"
+ },
+ {
+  "id": "HS-002 persists across reload",
+  "pass": true,
+  "detail": "\"light\""
+ },
+ {
+  "id": "HS-002 EN label",
+  "pass": true,
+  "detail": "\"Switch light/dark theme\""
+ },
+ {
+  "id": "HS-003/TV-DISC-TTL[0]",
+  "pass": true,
+  "detail": "{\"shown\":true}"
+ },
+ {
+  "id": "HS-003/TV-DISC-TTL[1]",
+  "pass": true,
+  "detail": "{\"shown\":false}"
+ },
+ {
+  "id": "HS-003/TV-DISC-TTL[2]",
+  "pass": true,
+  "detail": "{\"shown\":true}"
+ },
+ {
+  "id": "HS-003 copy + z-index + focus",
+  "pass": true,
+  "detail": "{\"z\":\"100002\",\"focus\":true,\"title\":\"Miễn Trừ Trách Nhiệm\",\"ok\":\"ĐỒNG Ý\",\"link\":\"/vi/risk-disclaimer\",\"linkT\":\"Đọc Thông báo Rủi ro đầy đủ\"}"
+ },
+ {
+  "id": "HS-003 Tab trapped inside dialog",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "id": "HS-003 Escape accepts: stored now, pointer-events none, hidden after 220ms",
+  "pass": true,
+  "detail": "{\"hidden\":false,\"pe\":\"none\",\"ls\":1796127399566}"
+ },
+ {
+  "id": "HS-003 OK button accepts",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "id": "HS-003 EN title",
+  "pass": true,
+  "detail": "\"Disclaimer\""
+ },
+ {
+  "id": "HS-004/TV-CONSENT-VALID[0]",
+  "pass": true,
+  "detail": "{\"barShown\":false}"
+ },
+ {
+  "id": "HS-004/TV-CONSENT-VALID[1]",
+  "pass": true,
+  "detail": "{\"barShown\":true}"
+ },
+ {
+  "id": "HS-004/TV-CONSENT-VALID[2]",
+  "pass": true,
+  "detail": "{\"barShown\":true}"
+ },
+ {
+  "id": "HS-004/TV-CONSENT-VALID[3]",
+  "pass": true,
+  "detail": "{\"barShown\":true}"
+ },
+ {
+  "id": "HS-004/TV-CONSENT-VALID[4]",
+  "pass": true,
+  "detail": "{\"barShown\":true}"
+ },
+ {
+  "id": "HS-004 flow[0] bar waits for disclaimer",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "id": "HS-004 flow[0] bar shown after #bcdc hidden",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "id": "HS-004 flow[1] Customize: defaults + overflow hidden + dialog + focus",
+  "pass": true,
+  "detail": "{\"an\":true,\"mk\":false,\"ov\":\"hidden\",\"role\":\"dialog\",\"modal\":\"true\",\"focusIn\":true}"
+ },
+ {
+  "id": "HS-004 flow[2] toggle marketing",
+  "pass": true,
+  "detail": "true"
+ },
+ {
+  "id": "HS-004 flow[3] Escape closes, nothing saved",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "id": "HS-004 flow[4] draft discarded",
+  "pass": true,
+  "detail": "[true,false]"
+ },
+ {
+  "id": "HS-004 flow[5] Save stores rev2 + hides bar + bc:consent + gtag update",
+  "pass": true,
+  "detail": "{\"rev\":2,\"an\":true,\"mk\":false,\"ts\":true,\"bar\":false,\"ev\":{\"analytics\":true,\"marketing\":false},\"gtag\":true}"
+ },
+ {
+  "id": "HS-004 flow[6] #cai-dat-cookie opens panel",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "id": "HS-004 flow[7] Reject all stores false/false and deletes _ga* cookies",
+  "pass": true,
+  "detail": "keep=1"
+ },
+ {
+  "id": "HS-004 flow[8] footer [data-cookie-settings] opens with stored false/false",
+  "pass": true,
+  "detail": "[false,false]"
+ },
+ {
+  "id": "HS-004 flow[9] Accept all stores true/true",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "id": "HS-004 flow[10] ?cookie-preview shows bar with \"Xem trước\", choices not saved",
+  "pass": true,
+  "detail": "Xem trước"
+ },
+ {
+  "id": "HS-004 scrim mousedown closes panel",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "id": "HS-005 consent defaults first (global granted/wait 500, 32 EU regions denied)",
+  "pass": true,
+  "detail": "[[\"consent\",\"default\",\"granted\",0,500],[\"consent\",\"default\",\"denied\",32,null]]"
+ },
+ {
+  "id": "HS-005 no Meta Pixel without marketing consent",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "id": "HS-005 Meta Pixel init 1043666184690051 + PageView with stored marketing consent",
+  "pass": true,
+  "detail": "[[\"init\",\"1043666184690051\"],[\"track\",\"PageView\"]]"
+ },
+ {
+  "id": "HS-005 stored consent re-applied as gtag update",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "id": "HS-005 pixel loads on later bc:consent marketing=true",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "id": "HS-006 GA4-lite tracker (optional) — not shipped in the static clone (product decision; never blocks page logic)",
+  "pass": true,
+  "detail": "N/A optional"
+ },
+ {
+  "id": "HS-007/TV-RISKBAR[0] shown; html padding = offsetHeight + bottom; --bc-rb-h",
+  "pass": true,
+  "detail": "pad 78px (source 78px at 1440x900)"
+ },
+ {
+  "id": "HS-007 link + text + close label (VI)",
+  "pass": true,
+  "detail": "[\"/vi/canh-bao-rui-ro\",\"Cảnh báo Rủi ro: Có rủi ro vốn. Các sản phẩm có đòn bẩy có thể không phù hợp với tất cả mọi người. Hãy đọc kỹ Thông báo Rủi ro của chúng tôi.\",\"Đóng cảnh báo\"]"
+ },
+ {
+  "id": "HS-007 support FAB offset by --bc-rb-h",
+  "pass": true,
+  "detail": "102px"
+ },
+ {
+  "id": "HS-007 close: stores \"1\", --bc-rb-h 0px, padding cleared, hidden after 320ms",
+  "pass": true,
+  "detail": "{\"ls\":\"1\",\"v\":\"0px\",\"pad\":\"\",\"hidden\":false}"
+ },
+ {
+  "id": "HS-007/TV-RISKBAR[1] stored \"1\" -> hidden, no padding",
+  "pass": true,
+  "detail": "{\"shown\":false,\"htmlPaddingBottom\":\"\"}"
+ },
+ {
+  "id": "HS-007 EN link /en/risk-warning",
+  "pass": true,
+  "detail": "\"/en/risk-warning\""
+ },
+ {
+  "id": "HS-008/TV-TURBO[0]",
+  "pass": true,
+  "detail": "{\"htmlLdtbOff\":false}"
+ },
+ {
+  "id": "HS-008/TV-TURBO[1]",
+  "pass": true,
+  "detail": "{\"htmlLdtbOff\":true}"
+ },
+ {
+  "id": "HS-008/TV-TURBO[2]",
+  "pass": true,
+  "detail": "{\"htmlLdtbOff\":true}"
+ },
+ {
+  "id": "HS-008 data-start/end + link + visible",
+  "pass": true,
+  "detail": "{\"s\":\"2026-10-01T00:00:00+07:00\",\"e\":\"2027-04-28T23:59:59Z\",\"href\":\"/vi/exness-turbo\",\"vis\":true}"
+ },
+ {
+  "id": "HS-008 close: ldtb-off + until = now + 7 days",
+  "pass": true,
+  "detail": "{\"off\":true,\"d\":604799973}"
+ },
+ {
+  "id": "HS-008 EN link",
+  "pass": true,
+  "detail": "\"/en/exness-turbo\""
+ },
+ {
+  "id": "HS-009 bar items",
+  "pass": true,
+  "detail": "[\"Backcom\",\"Sản Phẩm\",\"Công Cụ\",\"Liên Hệ\"]"
+ },
+ {
+  "id": "HS-009 hover opens (fine pointer)",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "id": "HS-009 mouseout closes after 180ms",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "id": "HS-009 opening one closes the others",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "id": "HS-009 pointerdown outside closes",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "id": "HS-009 Escape closes all + focuses summary",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "id": "HS-009 mega [data-sub] focusin sets data-active",
+  "pass": true,
+  "detail": "{\"want\":\"crypto\",\"got\":\"crypto\"}"
+ },
+ {
+  "id": "HS-010/TV-LOCALE-MAP /vi",
+  "pass": true,
+  "detail": "{\"en\":\"/en\",\"cur\":\"page\",\"sum\":\"Ngôn ngữ: Tiếng Việt\"}"
+ },
+ {
+  "id": "HS-010/TV-LOCALE-MAP /vi/about-us",
+  "pass": true,
+  "detail": "{\"en\":\"/en/about-us\",\"cur\":\"page\",\"sum\":\"Ngôn ngữ: Tiếng Việt\"}"
+ },
+ {
+  "id": "HS-010/TV-LOCALE-MAP /vi/chuong-trinh-gioi-thieu",
+  "pass": true,
+  "detail": "{\"en\":\"/en/refer-a-friend\",\"cur\":\"page\",\"sum\":\"Ngôn ngữ: Tiếng Việt\"}"
+ },
+ {
+  "id": "HS-010/TV-LOCALE-MAP /vi/dang-ky-hoan-phi",
+  "pass": true,
+  "detail": "{\"en\":\"/en/rebate-signup\",\"cur\":\"page\",\"sum\":\"Ngôn ngữ: Tiếng Việt\"}"
+ },
+ {
+  "id": "HS-010/TV-LOCALE-MAP /vi/dang-ky-hoan-phi-giao-dich-thanh-cong",
+  "pass": true,
+  "detail": "{\"en\":\"/en/rebate-signup-success\",\"cur\":\"page\",\"sum\":\"Ngôn ngữ: Tiếng Việt\"}"
+ },
+ {
+  "id": "HS-010/TV-LOCALE-MAP /vi/chinh-sach-cookie",
+  "pass": true,
+  "detail": "{\"en\":\"/en/cookie-policy\",\"cur\":\"page\",\"sum\":\"Ngôn ngữ: Tiếng Việt\"}"
+ },
+ {
+  "id": "HS-010/TV-LOCALE-MAP /vi/cong-dong",
+  "pass": true,
+  "detail": "{\"en\":\"/en/community\",\"cur\":\"page\",\"sum\":\"Ngôn ngữ: Tiếng Việt\"}"
+ },
+ {
+  "id": "HS-010/TV-LOCALE-MAP /vi/forex",
+  "pass": true,
+  "detail": "{\"en\":null,\"cur\":\"page\",\"sum\":\"Ngôn ngữ: Tiếng Việt\"}"
+ },
+ {
+  "id": "HS-010/TV-LOCALE-MAP /vi/vip",
+  "pass": true,
+  "detail": "{\"en\":\"/en/vip\",\"cur\":\"page\",\"sum\":\"Ngôn ngữ: Tiếng Việt\"}"
+ },
+ {
+  "id": "HS-010 EN summary label",
+  "pass": true,
+  "detail": "\"Language: English\""
+ },
+ {
+  "id": "HS-010 order en, vi (ko + expansion locales omitted: VI/EN rebuild)",
+  "pass": true,
+  "detail": "[\"en\",\"vi\"]"
+ },
+ {
+  "id": "HS-010 static slug table canh-bao-rui-ro <-> risk-warning",
+  "pass": true,
+  "detail": "\"/en/risk-warning\""
+ },
+ {
+  "id": "HS-011 <1024: drawer replaces bar",
+  "pass": true,
+  "detail": "{\"drawer\":true,\"bar\":true}"
+ },
+ {
+  "id": "HS-011 drawer items",
+  "pass": true,
+  "detail": "[\"Trang Chủ\",\"Backcom\",\"Sản Phẩm\",\"Công Cụ\",\"Blog\",\"Liên Hệ\"]"
+ },
+ {
+  "id": "HS-011 accordion: one group open",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "id": "HS-011 Escape closes the drawer",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "id": "HS-012 VI links",
+  "pass": true,
+  "detail": "[[\"/vi/go/telegram\",\"_blank\"],[\"/vi/go/zalo\",\"_blank\"],[\"/vi/go/whatsapp\",\"_blank\"]]"
+ },
+ {
+  "id": "HS-012 toggle hidden >= 640",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "id": "HS-012 EN links",
+  "pass": true,
+  "detail": "[\"/en/go/telegram\",\"mailto:support%40backcom.io\",\"/en/go/whatsapp\"]"
+ },
+ {
+  "id": "HS-012 toggle shown < 640 with aria",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "id": "HS-012 click opens (data-open, aria-expanded, close label)",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "id": "HS-012 Escape closes + refocuses toggle",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "id": "HS-012 outside pointerdown closes",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "id": "HS-013/TV-BTT[0] scrollY 500",
+  "pass": true,
+  "detail": "{\"ariaHidden\":\"true\",\"tabIndex\":-1}"
+ },
+ {
+  "id": "HS-013/TV-BTT[1] scrollY 501",
+  "pass": true,
+  "detail": "{\"ariaHidden\":\"false\",\"tabIndex\":0}"
+ },
+ {
+  "id": "HS-013 click scrolls to top (reduced motion: auto)",
+  "pass": true,
+  "detail": "0"
+ },
+ {
+  "id": "HS-013 label",
+  "pass": true,
+  "detail": "\"Lên đầu trang\""
+ },
+ {
+  "id": "HS-014/TV-SIGNUP-RE regex",
+  "pass": true,
+  "detail": "{\"/vi/dang-ky-hoan-phi\":true,\"/en/rebate-signup/\":true,\"/en/dang-ky-hoan-phi\":true,\"/vi/rebate-signup\":true,\"/fr/rebate-signup\":true,\"/ko/dang-ky-hoan-phi\":true,\"/vi/dang-ky-hoan-phi-giao-dich-thanh-cong\":false,\"/fr/dang-ky-hoan-phi\":false,\"/vi/contact-us\":false}"
+ },
+ {
+  "id": "HS-014/TV-SIGNUP-RE via clicks (modal opens)",
+  "pass": true,
+  "detail": "{\"/vi/dang-ky-hoan-phi\":true,\"/en/rebate-signup/\":true,\"/en/dang-ky-hoan-phi\":true,\"/vi/rebate-signup\":true,\"/fr/rebate-signup\":true,\"/ko/dang-ky-hoan-phi\":true,\"/vi/dang-ky-hoan-phi-giao-dich-thanh-cong\":false,\"/fr/dang-ky-hoan-phi\":false,\"/vi/contact-us\":false}"
+ },
+ {
+  "id": "HS-014 hover prefetches the lazy consult stylesheet",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "id": "HS-014 click intercepted: no navigation, modal open, overflow hidden, dialog focused",
+  "pass": true,
+  "detail": "{\"url\":\"/vi\",\"z\":\"100001\",\"ov\":\"hidden\",\"focus\":true}"
+ },
+ {
+  "id": "HS-014 modal content",
+  "pass": true,
+  "detail": "[\"Đăng Ký Tư Vấn Hoàn Phí\",\"Đội Ngũ BackComTrader\",\"Tư vấn 1-1 miễn phí\",true,[\"bcf-p-name\",\"bcf-p-email\",\"bcf-p-phone\",\"bcf-p-telegram\",\"bcf-p-exchange\"],[[\"/vi/go/zalo\",\"consult_zalo\"],[\"/vi/go/telegram\",\"consult_telegram\"],[\"/vi/go/whatsapp\",\"consult_whatsapp\"]],\"10K+ Trader Đã Tham Gia · $8.2M+ "
+ },
+ {
+  "id": "HS-014 Tab trapped in modal",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "id": "HS-014 Escape closes + focus returns to opener",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "id": "HS-014 close button closes",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "id": "HS-014 backdrop click closes",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "id": "HS-014 modifier click not intercepted",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "id": "HS-014 not intercepted on the signup page itself",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "id": "HS-014 modal template present on static pages",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "id": "HS-014 EN modal channels (Telegram, WhatsApp via /en/go/*, Email)",
+  "pass": true,
+  "detail": "[[\"/en/go/telegram\",\"consult_telegram\",true],[\"/en/go/whatsapp\",\"consult_whatsapp\",true],[\"mailto:support@backcom.io\",\"consult_email\",true]]"
+ },
+ {
+  "id": "HS-015 vi form structure",
+  "pass": true,
+  "detail": "{\"nv\":true,\"order\":[\"name\",\"email\",\"phone\",\"telegram\",\"exchange\",\"website\"],\"hp\":true,\"other\":\"Sàn Khác\",\"groups\":[\"Sàn Forex\",\"Sàn Crypto\"]}"
+ },
+ {
+  "id": "HS-015/TV-CF-01 vi",
+  "pass": true,
+  "detail": "{\"err\":[\"email\",\"name\",\"phone\"],\"focus\":\"name\",\"sent\":0}"
+ },
+ {
+  "id": "HS-015/TV-CF-02 vi",
+  "pass": true,
+  "detail": "{\"err\":[\"email\",\"name\",\"phone\",\"telegram\"],\"focus\":\"name\",\"sent\":0}"
+ },
+ {
+  "id": "HS-015/TV-CF-03 vi",
+  "pass": true,
+  "detail": "{\"err\":[\"name\",\"phone\"],\"focus\":\"name\",\"sent\":0}"
+ },
+ {
+  "id": "HS-015/TV-CF-04 vi",
+  "pass": true,
+  "detail": "{\"err\":[\"name\",\"phone\"],\"focus\":\"name\",\"sent\":0}"
+ },
+ {
+  "id": "HS-015/TV-CF-05 vi",
+  "pass": true,
+  "detail": "{\"err\":[],\"focus\":null,\"sent\":1}"
+ },
+ {
+  "id": "HS-015/TV-CF-06 vi",
+  "pass": true,
+  "detail": "{\"err\":[\"email\"],\"focus\":\"email\",\"sent\":0}"
+ },
+ {
+  "id": "HS-015/TV-CF-07 vi",
+  "pass": true,
+  "detail": "{\"err\":[],\"focus\":null,\"sent\":1}"
+ },
+ {
+  "id": "HS-015/TV-CF-08 vi",
+  "pass": true,
+  "detail": "{\"err\":[\"phone\"],\"focus\":\"phone\",\"sent\":0}"
+ },
+ {
+  "id": "HS-015 vi typing clears only that field",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "id": "HS-015 en form structure",
+  "pass": true,
+  "detail": "{\"nv\":true,\"order\":[\"name\",\"email\",\"phone\",\"telegram\",\"exchange\",\"website\"],\"hp\":true,\"other\":\"Other Exchange\",\"groups\":[\"Forex Brokers\",\"Crypto Exchanges\"]}"
+ },
+ {
+  "id": "HS-015/TV-CF-01 en",
+  "pass": true,
+  "detail": "{\"err\":[\"email\",\"name\",\"phone\"],\"focus\":\"name\",\"sent\":0}"
+ },
+ {
+  "id": "HS-015/TV-CF-02 en",
+  "pass": true,
+  "detail": "{\"err\":[\"email\",\"name\",\"phone\",\"telegram\"],\"focus\":\"name\",\"sent\":0}"
+ },
+ {
+  "id": "HS-015/TV-CF-03 en",
+  "pass": true,
+  "detail": "{\"err\":[\"name\",\"phone\"],\"focus\":\"name\",\"sent\":0}"
+ },
+ {
+  "id": "HS-015/TV-CF-04 en",
+  "pass": true,
+  "detail": "{\"err\":[\"name\",\"phone\"],\"focus\":\"name\",\"sent\":0}"
+ },
+ {
+  "id": "HS-015/TV-CF-05 en",
+  "pass": true,
+  "detail": "{\"err\":[],\"focus\":null,\"sent\":1}"
+ },
+ {
+  "id": "HS-015/TV-CF-06 en",
+  "pass": true,
+  "detail": "{\"err\":[\"email\"],\"focus\":\"email\",\"sent\":0}"
+ },
+ {
+  "id": "HS-015/TV-CF-07 en",
+  "pass": true,
+  "detail": "{\"err\":[],\"focus\":null,\"sent\":1}"
+ },
+ {
+  "id": "HS-015/TV-CF-08 en",
+  "pass": true,
+  "detail": "{\"err\":[\"phone\"],\"focus\":\"phone\",\"sent\":0}"
+ },
+ {
+  "id": "HS-015 en typing clears only that field",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "id": "HS-015/TV-CF-02 popup (bcf-p-*)",
+  "pass": true,
+  "detail": "{\"errors\":{\"name\":true,\"email\":true,\"phone\":true,\"telegram\":true},\"msgs\":{\"name\":\"Tên dài 1–80 ký tự, không chứa đường link.\",\"email\":\"Email chưa đúng định dạng.\",\"phone\":\"Số điện thoại cần 6–15 chữ số.\",\"telegram\":\"Telegram chưa đúng (tối đa 64 ký tự, không chứa đường link).\"},\"focus\":\"name\"}"
+ },
+ {
+  "id": "HS-016 sending state",
+  "pass": true,
+  "detail": "{\"dis\":true,\"label\":\"Đang Gửi…\",\"busy\":\"true\"}"
+ },
+ {
+  "id": "HS-016/TV-CF-PAYLOAD body (trimmed, telegram not stripped) + fillMs integer",
+  "pass": true,
+  "detail": "{\"name\":\"Ann\",\"email\":\"a@b.cd\",\"phone\":\"0123456\",\"telegram\":\"@ann\",\"exchange\":\"XM\",\"website\":\"\",\"locale\":\"vi\",\"source\":\"page\",\"page\":\"/vi/dang-ky-hoan-phi\"}"
+ },
+ {
+  "id": "HS-016 POST same-origin /api/consult JSON, single request while sending",
+  "pass": true,
+  "detail": "1"
+ },
+ {
+  "id": "HS-016/TV-CF-RESPONSE 201",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "id": "HS-016/TV-CF-RESPONSE 200",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "id": "HS-016/TV-CF-RESPONSE 429",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "id": "HS-016/TV-CF-RESPONSE 422",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "id": "HS-016/TV-CF-RESPONSE 422-unmapped",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "id": "HS-016/TV-CF-RESPONSE 400",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "id": "HS-016/TV-CF-RESPONSE 500",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "id": "HS-016/TV-CF-RESPONSE network-error",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "id": "HS-016/TV-CF-RESPONSE 404-static-host (offline fallback)",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "id": "HS-016/TV-THANKS-PATH en",
+  "pass": true,
+  "detail": "\"/en/rebate-signup-success\""
+ },
+ {
+  "id": "HS-016 popup posts source \"popup\" and goes to the VI thanks page",
+  "pass": true,
+  "detail": "\"popup\""
+ },
+ {
+  "id": "HS-017 /api/consult server contract + CORS — not automatable on a static build; documented in src/api/home-static.md",
+  "pass": true,
+  "detail": "manual/doc"
+ },
+ {
+  "id": "HS-018 /vi/dang-ky-hoan-phi-giao-dich-thanh-cong",
+  "pass": true,
+  "detail": "{\"robots\":\"noindex, follow\",\"h1\":\"Cảm Ơn Bạn!\",\"bot\":true,\"home\":true}"
+ },
+ {
+  "id": "HS-018 /en/rebate-signup-success",
+  "pass": true,
+  "detail": "{\"robots\":\"noindex, follow\",\"h1\":\"Thank You!\",\"bot\":true,\"home\":true}"
+ },
+ {
+  "id": "HS-019/TV-PARTNER-NATIVE attributes",
+  "pass": true,
+  "detail": "{\"req\":true,\"max\":[80,191,32,64],\"pattern\":\"[+0-9 .\\\\(\\\\)\\\\-]{6,32}\",\"hp\":true}"
+ },
+ {
+  "id": "HS-019 empty submit blocked by native validation (no request)",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "id": "HS-019 phone \"abc\" invalid",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "id": "HS-019 sending state",
+  "pass": true,
+  "detail": "[true,\"true\",\"Đang Gửi…\"]"
+ },
+ {
+  "id": "HS-019/TV-PARTNER-PAYLOAD exchange + source + >=2100ms after mount",
+  "pass": true,
+  "detail": "{\"name\":\"Ann\",\"email\":\"a@b.cd\",\"phone\":\"0123 456 789\",\"telegram\":\"\",\"exchange\":\"Đối tác · IB / Sub-IB\",\"locale\":\"vi\",\"page\":\"/vi/partner\",\"source\":\"page\",\"fillMs\":2113,\"website\":\"\"}"
+ },
+ {
+  "id": "HS-019 ok -> success panel (role=status) focused",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "id": "HS-019 422 -> Vui lòng kiểm tra lại",
+  "pass": true,
+  "detail": "{\"t\":\"Vui lòng kiểm tra lại họ tên, email và số điện thoại.\",\"hidden\":false,\"off\":0}"
+ },
+ {
+  "id": "HS-019 400 -> Vui lòng kiểm tra lại",
+  "pass": true,
+  "detail": "{\"t\":\"Vui lòng kiểm tra lại họ tên, email và số điện thoại.\",\"hidden\":false,\"off\":0}"
+ },
+ {
+  "id": "HS-019 429 -> Bạn vừa gửi nhiều lần",
+  "pass": true,
+  "detail": "{\"t\":\"Bạn vừa gửi nhiều lần. Thử lại sau ít phút hoặc nhắn Telegram @TM_Backcom.\",\"hidden\":false,\"off\":0}"
+ },
+ {
+  "id": "HS-019 500 -> Chưa gửi được",
+  "pass": true,
+  "detail": "{\"t\":\"Chưa gửi được. Vui lòng thử lại hoặc nhắn Telegram @TM_Backcom.\",\"hidden\":false,\"off\":0}"
+ },
+ {
+  "id": "HS-019 404 -> Chưa gửi được + offline chat fallback",
+  "pass": true,
+  "detail": "{\"t\":\"Chưa gửi được. Vui lòng thử lại hoặc nhắn Telegram @TM_Backcom. Zalo · Telegram · WhatsApp\",\"hidden\":false,\"off\":3}"
+ },
+ {
+  "id": "HS-020/TV-TRACK-INFER",
+  "pass": true,
+  "detail": "{\"https://go.backcom.io/xm?utm_source=web-vi\":{\"name\":\"broker_signup\",\"params\":{\"broker\":\"xm\",\"link_url\":\"https://go.backcom.io/xm?utm_source=web-vi\"}},\"https://one.toexness.com/a/backcomio/\":{\"name\":\"broker_signup\",\"params\":{\"broker\":\"exness\",\"link_url\":\"https://one.toexness.com/a/backcomio/\"}},\"ht"
+ },
+ {
+  "id": "HS-020/TV-UTM attribution + rewrites",
+  "pass": true,
+  "detail": "{\"stored\":{\"utm_source\":\"fb\",\"utm_campaign\":\"exness-1111\",\"luc\":\"number\"},\"ex\":\"https://one.toexness.com/a/backcomio/?campaign=44806\",\"app\":\"https://app.backcom.io/vi/register?utm_source=fb&utm_campaign=exness-1111\"}"
+ },
+ {
+  "id": "HS-020 data-track click pushes dataLayer event with params + section + page",
+  "pass": true,
+  "detail": "{\"event\":\"broker_signup\",\"broker\":\"Exness\",\"lots\":\"50\",\"section\":\"Hoàn Phí Forex Mỗi Lot Đều Quay Về Ví Bạn\",\"page\":\"/vi\"}"
+ },
+ {
+  "id": "HS-021 visible-at-load get rv-in rv-done; html.bc-rv; below not yet",
+  "pass": true,
+  "detail": "{\"armed\":true,\"inView\":0,\"inDone\":0,\"below\":91,\"belowIn\":0}"
+ },
+ {
+  "id": "HS-021 later entries staggered 70ms*min(i,6)",
+  "pass": true,
+  "detail": "[\"0ms\",\"70ms\",\"140ms\",\"210ms\"]"
+ },
+ {
+  "id": "HS-021 [data-loop] gets data-off out of view",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "id": "HS-021 skipped under reduced motion",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "id": "HS-022 pointermove sets --fx-x/--fx-y",
+  "pass": true,
+  "detail": "[\"20px\",\"30px\"]"
+ },
+ {
+  "id": "HS-023 sr-only always holds the final value",
+  "pass": true,
+  "detail": "[{\"v\":\"+$398\",\"sr\":\"+$398\"},{\"v\":\"+$398\",\"sr\":\"+$398\"},{\"v\":\"19+\",\"sr\":\"19+\"}]"
+ },
+ {
+  "id": "HS-023 animates (easeOutCubic 1400ms) then lands on the final value",
+  "pass": true,
+  "detail": "0+ -> 19+"
+ },
+ {
+  "id": "HS-023/TV-COUNTUP atHalfTime (formula as implemented in core.js)",
+  "pass": true,
+  "detail": "[\"9+\",\"+$348\",\"$175K+\",\"86.3%\",\"17+\",\"1,094+\"]"
+ },
+ {
+  "id": "HS-024/TV-COPY vi",
+  "pass": true,
+  "detail": "{\"a\":{\"track\":\"copy_code\",\"code\":\"backcomio\",\"aria\":\"Mã Giới Thiệu: backcomio\",\"t\":\"Sao Chép\"},\"during\":\"Đã Sao Chép\",\"after\":\"Sao Chép\",\"clip\":\"backcomio\"}"
+ },
+ {
+  "id": "HS-024/TV-COPY en",
+  "pass": true,
+  "detail": "{\"a\":{\"track\":\"copy_code\",\"code\":\"VIPBACKCOM\",\"aria\":\"Referral Code: VIPBACKCOM\",\"t\":\"Copy\"},\"during\":\"Copied\",\"after\":\"Copy\",\"clip\":\"VIPBACKCOM\"}"
+ },
+ {
+  "id": "HS-025 VI footer column ids",
+  "pass": true,
+  "detail": "ftnav-ft-col-forex,ftnav-ft-col-products,ftnav-ft-col-about,ftnav-ft-col-legal"
+ },
+ {
+  "id": "HS-025 footer cookie button [data-cookie-settings]",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "id": "HS-025 EN adds ftnav-ft-col-crypto",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "id": "HS-030/TV-CALC-DEFAULTS vi",
+  "pass": true,
+  "detail": "{\"chips\":[\"Exness\",\"XM\",\"Vantage\",\"HFM\",\"ECMarkets\",\"IC Markets\",\"VTMarkets\",\"Ultima\",\"Tickmill\",\"TMGM\"],\"pressed\":0,\"min\":1,\"max\":500,\"step\":1,\"value\":50,\"logos\":true}"
+ },
+ {
+  "id": "HS-030/TV-CALC-DEFAULTS en",
+  "pass": true,
+  "detail": "{\"chips\":[\"OKX\",\"Bybit\",\"BingX\",\"Binance\",\"Bitget\",\"MEXC\",\"Gate.io\",\"Kucoin\",\"Bitunix\"],\"pressed\":0,\"min\":0,\"max\":100,\"step\":1,\"value\":61,\"logos\":true}"
+ },
+ {
+  "id": "HS-031/TV-CALC-VI-01",
+  "pass": true,
+  "detail": "$398 $4.776 Nhận ~$398/tháng với Exness"
+ },
+ {
+  "id": "HS-031/TV-CALC-VI-02",
+  "pass": true,
+  "detail": "$8 $96 Nhận ~$8/tháng với Exness"
+ },
+ {
+  "id": "HS-031/TV-CALC-VI-03",
+  "pass": true,
+  "detail": "$16 $191 Nhận ~$16/tháng với Exness"
+ },
+ {
+  "id": "HS-031/TV-CALC-VI-04",
+  "pass": true,
+  "detail": "$3.980 $47.760 Nhận ~$3.980/tháng với Exness"
+ },
+ {
+  "id": "HS-031/TV-CALC-VI-05",
+  "pass": true,
+  "detail": "$3.582 $42.984 Nhận ~$3.582/tháng với Exness"
+ },
+ {
+  "id": "HS-031/TV-CALC-VI-06",
+  "pass": true,
+  "detail": "$8.100 $97.200 Nhận ~$8.100/tháng với XM"
+ },
+ {
+  "id": "HS-031/TV-CALC-VI-07",
+  "pass": true,
+  "detail": "$1.800 $21.600 Nhận ~$1.800/tháng với IC Markets"
+ },
+ {
+  "id": "HS-031/TV-CALC-VI-08",
+  "pass": true,
+  "detail": "$1.574 $18.893 Nhận ~$1.574/tháng với VTMarkets"
+ },
+ {
+  "id": "HS-031/TV-CALC-VI-09",
+  "pass": true,
+  "detail": "$829 $9.946 Nhận ~$829/tháng với Ultima"
+ },
+ {
+  "id": "HS-031/TV-CALC-EN-10",
+  "pass": true,
+  "detail": "EN home calculator is crypto mode (HS-032); forex-EN vector exercised through the same forex code path on VI"
+ },
+ {
+  "id": "HS-031 native range keys (End 500, PageDown 450, Home 1, ArrowRight 2) update the result",
+  "pass": true,
+  "detail": "{\"end\":500,\"pd\":450,\"home\":1,\"ar\":2,\"m\":\"$16\"}"
+ },
+ {
+  "id": "HS-032/TV-CALC-EN-01",
+  "pass": true,
+  "detail": "$1M $250 Get ~$250/month with OKX"
+ },
+ {
+  "id": "HS-032/TV-CALC-EN-02",
+  "pass": true,
+  "detail": "$10K $3 Get ~$3/month with OKX"
+ },
+ {
+  "id": "HS-032/TV-CALC-EN-03",
+  "pass": true,
+  "detail": "$11K $3 Get ~$3/month with OKX"
+ },
+ {
+  "id": "HS-032/TV-CALC-EN-04",
+  "pass": true,
+  "detail": "$480K $120 Get ~$120/month with OKX"
+ },
+ {
+  "id": "HS-032/TV-CALC-EN-05",
+  "pass": true,
+  "detail": "$20M $5,000 Get ~$5,000/month with OKX"
+ },
+ {
+  "id": "HS-032/TV-CALC-EN-06",
+  "pass": true,
+  "detail": "$20M $3,000 Get ~$3,000/month with Binance"
+ },
+ {
+  "id": "HS-032/TV-CALC-EN-07",
+  "pass": true,
+  "detail": "$20M $6,000 Get ~$6,000/month with Gate.io"
+ },
+ {
+  "id": "HS-032/TV-CALC-EN-08",
+  "pass": true,
+  "detail": "$10K $3 Get ~$3/month with Gate.io"
+ },
+ {
+  "id": "HS-032/TV-CALC-EN-09",
+  "pass": true,
+  "detail": "$3M $900 Get ~$900/month with Bitunix"
+ },
+ {
+  "id": "HS-032/TV-CALC-VOLUME-TABLE",
+  "pass": true,
+  "detail": "{\"0\":\"$10K\",\"1\":\"$11K\",\"10\":\"$21K\",\"25\":\"$67K\",\"50\":\"$450K\",\"51\":\"$480K\",\"61\":\"$1M\",\"75\":\"$3M\",\"90\":\"$9.4M\",\"99\":\"$19M\",\"100\":\"$20M\"}"
+ },
+ {
+  "id": "HS-033 VI CTA attributes",
+  "pass": true,
+  "detail": "[\"broker_signup\",\"Exness\",\"50\",\"nofollow noopener\",\"_blank\"]"
+ },
+ {
+  "id": "HS-033 VI CTA utm query kept",
+  "pass": true,
+  "detail": "https://go.backcom.io/exness?utm_source=web-vi&utm_medium=home_calc&utm_campaign=broker-exness"
+ },
+ {
+  "id": "HS-033 EN CTA attributes (vol:<round(L)>)",
+  "pass": true,
+  "detail": "[\"broker_signup\",\"OKX\",\"vol:1000000\",\"nofollow noopener\",\"_blank\"]"
+ },
+ {
+  "id": "HS-033 EN CTA utm query kept",
+  "pass": true,
+  "detail": "https://go.backcom.io/okx?utm_source=web-en&utm_medium=home_calc&utm_campaign=broker-okx"
+ },
+ {
+  "id": "HS-034 spin: skew + blur during 700ms, sr-only aria-live final value, reset at end",
+  "pass": true,
+  "detail": "{\"mid\":{\"t\":\"skewX(-8.06deg)\",\"f\":\"url(\\\"#bcsp1\\\")\",\"sr\":\"$3.184\",\"live\":\"polite\"},\"end\":{\"t\":\"\",\"txt\":\"$3.184\"}}"
+ },
+ {
+  "id": "HS-034 reduced motion: final text immediately",
+  "pass": true,
+  "detail": "\"$3.184\""
+ },
+ {
+  "id": "HS-035 one wire per chip, selected drawn last with glow",
+  "pass": true,
+  "detail": "{\"svg\":true,\"groups\":10,\"chips\":10,\"on\":1,\"last\":\"is-on\",\"pay\":\"0.77s\"}"
+ },
+ {
+  "id": "HS-035 payout pulse at $398 = 0.77s",
+  "pass": true,
+  "detail": "\"0.77s\""
+ },
+ {
+  "id": "HS-035 payout pulse at $3,582 = 0.50s",
+  "pass": true,
+  "detail": "\"0.50s\""
+ },
+ {
+  "id": "HS-035 selected run duration 0.22*len/K (K=230 at W>=.6)",
+  "pass": true,
+  "detail": "0.25"
+ },
+ {
+  "id": "HS-035 data-paused when scrolled out",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "id": "HS-036/TV-CMP-VI-0",
+  "pass": true,
+  "detail": "{\"caption\":\"Trader cá nhân · 10 lot/tháng\",\"backcomMonth\":\"$80/tháng\",\"backcomYear\":\"≈ $955 mỗi năm\",\"kolMonth\":\"$0\",\"kolMiss\":\"Bỏ lỡ ≈ $80 mỗi tháng\",\"estimate\":\"Ước tính · Exness $7.96/lot\",\"ariaChecked\":[\"true\",\"false\",\"false\"]}"
+ },
+ {
+  "id": "HS-036/TV-CMP-VI-1",
+  "pass": true,
+  "detail": "{\"caption\":\"Trader tích cực · 50 lot/tháng\",\"backcomMonth\":\"$398/tháng\",\"backcomYear\":\"≈ $4.776 mỗi năm\",\"kolMonth\":\"$0\",\"kolMiss\":\"Bỏ lỡ ≈ $398 mỗi tháng\",\"estimate\":\"Ước tính · Exness $7.96/lot\",\"ariaChecked\":[\"false\",\"true\",\"false\"]}"
+ },
+ {
+  "id": "HS-036/TV-CMP-VI-2",
+  "pass": true,
+  "detail": "{\"caption\":\"Trader chuyên nghiệp · 200 lot/tháng\",\"backcomMonth\":\"$1.592/tháng\",\"backcomYear\":\"≈ $19.104 mỗi năm\",\"kolMonth\":\"$0\",\"kolMiss\":\"Bỏ lỡ ≈ $1.592 mỗi tháng\",\"estimate\":\"Ước tính · Exness $7.96/lot\",\"ariaChecked\":[\"false\",\"false\",\"true\"]}"
+ },
+ {
+  "id": "HS-036/TV-CMP-EN-0",
+  "pass": true,
+  "detail": "{\"caption\":\"Casual trader · 10 lot/mo\",\"backcomMonth\":\"$80/mo\",\"backcomYear\":\"≈ $955 per year\",\"kolMonth\":\"$0\",\"kolMiss\":\"Missing out on ≈ $80 a month\",\"estimate\":\"Estimate · Exness $7.96/lot\",\"ariaChecked\":[\"true\",\"false\",\"false\"]}"
+ },
+ {
+  "id": "HS-036/TV-CMP-EN-1",
+  "pass": true,
+  "detail": "{\"caption\":\"Active trader · 50 lot/mo\",\"backcomMonth\":\"$398/mo\",\"backcomYear\":\"≈ $4,776 per year\",\"kolMonth\":\"$0\",\"kolMiss\":\"Missing out on ≈ $398 a month\",\"estimate\":\"Estimate · Exness $7.96/lot\",\"ariaChecked\":[\"false\",\"true\",\"false\"]}"
+ },
+ {
+  "id": "HS-036/TV-CMP-EN-2",
+  "pass": true,
+  "detail": "{\"caption\":\"Pro trader · 200 lot/mo\",\"backcomMonth\":\"$1,592/mo\",\"backcomYear\":\"≈ $19,104 per year\",\"kolMonth\":\"$0\",\"kolMiss\":\"Missing out on ≈ $1,592 a month\",\"estimate\":\"Estimate · Exness $7.96/lot\",\"ariaChecked\":[\"false\",\"false\",\"true\"]}"
+ },
+ {
+  "id": "HS-036/TV-CMP-KEYS ArrowRight wraps 2 -> 0, focus moves, roving tabindex",
+  "pass": true,
+  "detail": "{\"i\":0,\"focus\":\"0\",\"tabs\":[0,-1,-1]}"
+ },
+ {
+  "id": "HS-036 4 criteria rows + CTA row",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "id": "HS-037 VI tabs forex(10) default, crypto",
+  "pass": true,
+  "detail": "{\"tabs\":[[\"forex\",\"true\",\"10\"],[\"crypto\",\"false\",null]],\"forexHidden\":false}"
+ },
+ {
+  "id": "HS-037 VI crypto notice",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "id": "HS-037 \"Tất Cả Sàn\" -> /vi/broker",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "id": "HS-037 EN crypto first + default (9), forex (10)",
+  "pass": true,
+  "detail": "[[\"crypto\",\"true\",\"9\"],[\"forex\",\"false\",\"10\"]]"
+ },
+ {
+  "id": "HS-038 vertical tablist: ArrowDown/Right next, one card visible",
+  "pass": true,
+  "detail": "{\"sel\":2,\"focus\":\"2\",\"visible\":1,\"orient\":\"vertical\"}"
+ },
+ {
+  "id": "HS-038 End / wrap / Home",
+  "pass": true,
+  "detail": "[\"9\",\"0\",\"0\"]"
+ },
+ {
+  "id": "HS-038 hidden cards keep a guide link (SEO)",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "id": "HS-038 card: logo 56, name, priority badge, joined count; no self-scored ★ rating (DECISIONS)",
+  "pass": true,
+  "detail": "{\"logo\":\"56\",\"name\":\"Exness\",\"prio\":true,\"rating\":false,\"joined\":\"1,250+ Đã Tham Gia\"}"
+ },
+ {
+  "id": "HS-038 guide tabs fresh/have switch panels",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "id": "HS-038 video dialog showModal + youtube-nocookie iframe mounted on open",
+  "pass": true,
+  "detail": "{\"open\":true,\"src\":\"https://www.youtube-nocookie.com/embed/YRZq7vX2gkc?autoplay=1&rel=0\"}"
+ },
+ {
+  "id": "HS-038 video iframe removed on close",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "id": "HS-038 ECMarkets link-type dialog (columns, best badge, note)",
+  "pass": true,
+  "detail": "{\"rows\":3,\"best\":true,\"note\":\"Mức hoàn tính trên vàng (XAUUSD).\",\"head\":[\"Loại Link\",\"Spread\",\"Mã\",\"Hoàn Phí\"]}"
+ },
+ {
+  "id": "HS-039 14 details numbered 01-14, first open, 6 visible, label",
+  "pass": true,
+  "detail": "{\"n\":14,\"firstOpen\":true,\"nums\":\"01,02,03,04,05,06,07,08,09,10,11,12,13,14\",\"vis\":6,\"label\":\"Xem thêm 8 câu hỏi\"}"
+ },
+ {
+  "id": "HS-039 show more: 14 visible, label hides itself (pure CSS)",
+  "pass": true,
+  "detail": "{\"vis\":14,\"lbl\":\"none\"}"
+ },
+ {
+  "id": "HS-039 independent: opening #2 keeps #1 open",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "id": "HS-040/TV-STICKY[0] hero visible -> hidden",
+  "pass": true,
+  "detail": "{\"on\":false,\"aria\":\"true\",\"tab\":-1}"
+ },
+ {
+  "id": "HS-040/TV-STICKY[1] past hero, #san not visible -> shown",
+  "pass": true,
+  "detail": "{\"on\":true,\"aria\":\"false\",\"tab\":0}"
+ },
+ {
+  "id": "HS-040/TV-STICKY[2] #san visible -> hidden",
+  "pass": true,
+  "detail": "{\"on\":false,\"aria\":\"true\",\"tab\":-1}"
+ },
+ {
+  "id": "HS-040 link + tracking + label",
+  "pass": true,
+  "detail": "[\"#san\",\"Chọn Sàn & Nhận Hoàn Phí\"]"
+ },
+ {
+  "id": "HS-040/TV-STICKY[3] 1440: not rendered (lg:hidden)",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "id": "HS-041 >=1024: clones (aria-hidden, inert), --tw-shift, --tw-dur, data-run",
+  "pass": true,
+  "detail": "{\"run\":true,\"clones\":3,\"inert\":true,\"shift\":\"-647px\",\"dur\":\"24.884615384615383s\"}"
+ },
+ {
+  "id": "HS-041 <1024: clones removed",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "id": "HS-042 hero eyebrow + CTAs + stats (partner count from data: 19)",
+  "pass": true,
+  "detail": "[\"10K+ trader chọn BackComTrader\",[\"#san\",\"/vi/dang-ky-hoan-phi\"],[[\"Sàn Hỗ Trợ\",\"19+\"],[\"Đã Hoàn Lại\",\"$8.2M+\"],[\"Khách Hàng Hài Lòng\",\"98.6%\"]]]"
+ },
+ {
+  "id": "HS-042 section order starts \"Backcom Là Gì?\" (generic term, brand rule), \"Chọn Sàn Của Bạn\"",
+  "pass": true,
+  "detail": "Backcom Là Gì? | Chọn Sàn Của Bạn | Có Và Không Có Hoàn Phí"
+ },
+ {
+  "id": "HS-042 EN supported stat 19+ (computed)",
+  "pass": true,
+  "detail": "\"19+\""
+ },
+ {
+  "id": "HS-050 registration popup opens",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "id": "HS-050 Escape closes + focus restored to opener",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "id": "HS-050 three popups",
+  "pass": true,
+  "detail": "3"
+ },
+ {
+  "id": "HS-051/TV-CAROUSEL 1440px: 3 per view, gap 30, offset 80",
+  "pass": true,
+  "detail": "slide 333.3 expected 333.3 (track 1140)"
+ },
+ {
+  "id": "HS-051/TV-CAROUSEL 900px: 2 per view, gap 30, offset 80",
+  "pass": true,
+  "detail": "slide 379.0 expected 379.0 (track 868)"
+ },
+ {
+  "id": "HS-051/TV-CAROUSEL 370px: 1 per view, gap 20, offset 50",
+  "pass": true,
+  "detail": "slide 288.0 expected 288.0 (track 338)"
+ },
+ {
+  "id": "HS-051 pagination bullets jump + track active bullet",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "id": "HS-051 autoplay every 5000ms (setting)",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "id": "HS-052 print button calls window.print /vi/privacy-policy",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "id": "HS-052 print button calls window.print /vi/chinh-sach-cookie",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "id": "HS-052 print button calls window.print /vi/risk-disclaimer",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "id": "HS-052 print button calls window.print /vi/term-of-service",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "id": "HS-052 print button calls window.print /en/privacy-policy",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "id": "HS-052 privacy TOC anchors #pp-1..#pp-19 + mobile <details>",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "id": "HS-053 CopyButton idle \"Sao Chép\" -> \"Đã Chép\" (+sr status) -> idle after 2000ms",
+  "pass": true,
+  "detail": "{\"idle\":\"Sao Chép\",\"done\":{\"t\":\"Đã Chép\",\"sr\":\"Đã Chép\",\"cls\":true},\"back\":\"Sao Chép\",\"clip\":\"#FFC72C\"}"
+ },
+ {
+  "id": "HS-053 downloads keep data-track=cta_click data-track-id=brand_*",
+  "pass": true,
+  "detail": "29 links"
+ },
+ {
+  "id": "HS-054 no TikTok embed request before click",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "id": "HS-054 load button tracking id",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "id": "HS-054 click loads all creator embeds + embed.js",
+  "pass": true,
+  "detail": "{\"script\":true,\"bq\":[\"backcom.io\",\"traderphongtro\",\"cgdudinh\"]}"
+ },
+ {
+  "id": "HS-055 /vi/about-us chrome + consult modal + source data-track (9) + countups + details(0) + external links",
+  "pass": false,
+  "detail": "{\"missT\":[],\"missC\":[],\"missE\":[\"https://t.me/BackcomTradingClub\"],\"details\":0}"
+ },
+ {
+  "id": "HS-055 /vi/contact-us chrome + consult modal + source data-track (6) + countups + details(4) + external links",
+  "pass": false,
+  "detail": "{\"missT\":[],\"missC\":[],\"missE\":[\"https://t.me/BackcomTradingClub\"],\"details\":4}"
+ },
+ {
+  "id": "HS-055 /vi/vip chrome + consult modal + source data-track (0) + countups + details(0) + external links",
+  "pass": false,
+  "detail": "{\"missT\":[],\"missC\":[],\"missE\":[\"https://t.me/TM_Backcom\"],\"details\":0}"
+ },
+ {
+  "id": "HS-055 /vi/partner chrome + consult modal + source data-track (2) + countups + details(4) + external links",
+  "pass": true,
+  "detail": "{\"missT\":[],\"missC\":[],\"missE\":[],\"details\":4}"
+ },
+ {
+  "id": "HS-055 /vi/chuong-trinh-gioi-thieu chrome + consult modal + source data-track (0) + countups + details(0) + external links",
+  "pass": true,
+  "detail": "{\"missT\":[],\"missC\":[],\"missE\":[],\"details\":0}"
+ },
+ {
+  "id": "HS-055 /vi/dang-ky-hoan-phi chrome + consult modal + source data-track (0) + countups + details(0) + external links",
+  "pass": true,
+  "detail": "{\"missT\":[],\"missC\":[],\"missE\":[],\"details\":0}"
+ },
+ {
+  "id": "HS-055 /vi/dang-ky-hoan-phi-giao-dich-thanh-cong chrome + consult modal + source data-track (0) + countups + details(0) + external links",
+  "pass": false,
+  "detail": "{\"missT\":[],\"missC\":[],\"missE\":[\"https://t.me/TM_Backcom\",\"https://t.me/BackcomTradingClub\"],\"details\":0}"
+ },
+ {
+  "id": "HS-055 /vi/copy-trading chrome + consult modal + source data-track (0) + countups + details(0) + external links",
+  "pass": true,
+  "detail": "{\"missT\":[],\"missC\":[],\"missE\":[],\"details\":0}"
+ },
+ {
+  "id": "HS-055 /vi/cong-dong chrome + consult modal + source data-track (24) + countups + details(0) + external links",
+  "pass": false,
+  "detail": "{\"missT\":[],\"missC\":[],\"missE\":[\"https://t.me/BackcomTradingClub\",\"https://t.me/BackcomTradingClub/3629\",\"https://t.me/BackcomTradingClub/3626\",\"https://t.me/BackcomTradingClub/3616\"],\"details\":0}"
+ },
+ {
+  "id": "HS-055 /vi/brand-assets chrome + consult modal + source data-track (31) + countups + details(0) + external links",
+  "pass": true,
+  "detail": "{\"missT\":[],\"missC\":[],\"missE\":[],\"details\":0}"
+ },
+ {
+  "id": "HS-055 /vi/media-kit chrome + consult modal + source data-track (0) + countups + details(0) + external links",
+  "pass": true,
+  "detail": "{\"missT\":[],\"missC\":[],\"missE\":[],\"details\":0}"
+ },
+ {
+  "id": "HS-055 /vi/privacy-policy chrome + consult modal + source data-track (0) + countups + details(1) + external links",
+  "pass": true,
+  "detail": "{\"missT\":[],\"missC\":[],\"missE\":[],\"details\":1}"
+ },
+ {
+  "id": "HS-055 /vi/chinh-sach-cookie chrome + consult modal + source data-track (0) + countups + details(1) + external links",
+  "pass": true,
+  "detail": "{\"missT\":[],\"missC\":[],\"missE\":[],\"details\":1}"
+ },
+ {
+  "id": "HS-055 /vi/risk-disclaimer chrome + consult modal + source data-track (0) + countups + details(1) + external links",
+  "pass": true,
+  "detail": "{\"missT\":[],\"missC\":[],\"missE\":[],\"details\":1}"
+ },
+ {
+  "id": "HS-055 /vi/term-of-service chrome + consult modal + source data-track (0) + countups + details(1) + external links",
+  "pass": true,
+  "detail": "{\"missT\":[],\"missC\":[],\"missE\":[],\"details\":1}"
+ },
+ {
+  "id": "HS-056 /vi lang/canonical/hreflang/x-default",
+  "pass": true,
+  "detail": "{\"vi\":\"/vi\",\"en\":\"/en\",\"x-default\":\"/en\"}"
+ },
+ {
+  "id": "HS-056 /en lang/canonical/hreflang/x-default",
+  "pass": true,
+  "detail": "{\"vi\":\"/vi\",\"en\":\"/en\",\"x-default\":\"/en\"}"
+ },
+ {
+  "id": "HS-056 /vi/about-us lang/canonical/hreflang/x-default",
+  "pass": true,
+  "detail": "{\"vi\":\"/vi/about-us\",\"en\":\"/en/about-us\",\"x-default\":\"/en/about-us\"}"
+ },
+ {
+  "id": "HS-056 /vi/forex lang/canonical/hreflang/x-default",
+  "pass": true,
+  "detail": "{\"vi\":\"/vi/forex\",\"x-default\":\"/vi/forex\"}"
+ },
+ {
+  "id": "HS-056 /vi/chinh-sach-cookie lang/canonical/hreflang/x-default",
+  "pass": true,
+  "detail": "{\"vi\":\"/vi/chinh-sach-cookie\",\"en\":\"/en/cookie-policy\",\"x-default\":\"/en/cookie-policy\"}"
+ },
+ {
+  "id": "HS-057 xl: mega width <= min(720, 100vw-48), lang name shown, compare 3 cols",
+  "pass": true,
+  "detail": "{\"megaW\":720,\"name\":\"block\",\"cols\":3}"
+ },
+ {
+  "id": "HS-057 lg..xl: language name hidden",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "id": "HS-057 sm..lg: language name shown; compare 2 cols < md",
+  "pass": true,
+  "detail": "{\"name\":\"block\",\"cols\":2}"
+ },
+ {
+  "id": "HS-057 no horizontal scroll at 375/390/768 on home, risk warning, signup",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "id": "HS-057 consult modal is a bottom sheet on mobile",
+  "pass": true,
+  "detail": "{\"w\":390,\"b\":844,\"vh\":844}"
+ },
+ {
+  "id": "HS-058 route /en/refer-a-friend",
+  "pass": true,
+  "detail": "200"
+ },
+ {
+  "id": "HS-058 route /en/rebate-signup",
+  "pass": true,
+  "detail": "200"
+ },
+ {
+  "id": "HS-058 route /en/rebate-signup-success",
+  "pass": true,
+  "detail": "200"
+ },
+ {
+  "id": "HS-058 route /vi/dang-ky-hoan-phi-giao-dich-thanh-cong",
+  "pass": true,
+  "detail": "200"
+ },
+ {
+  "id": "HS-058 route /vi/canh-bao-rui-ro",
+  "pass": true,
+  "detail": "200"
+ },
+ {
+  "id": "HS-058 route /en/risk-warning",
+  "pass": true,
+  "detail": "200"
+ },
+ {
+  "id": "HS-058 route /vi/exness-turbo",
+  "pass": true,
+  "detail": "200"
+ },
+ {
+  "id": "HS-058 route /en/exness-turbo",
+  "pass": true,
+  "detail": "200"
+ },
+ {
+  "id": "HS-058 /vi/go/telegram -> https://t.me/TM_Backcom",
+  "pass": false,
+  "detail": ""
+ },
+ {
+  "id": "HS-058 /vi/go/zalo -> https://zalo.me/0358360365",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "id": "HS-058 /vi/go/whatsapp -> https://wa.me/backcomio",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "id": "HS-058 /en/go/telegram -> https://t.me/TM_Backcom",
+  "pass": false,
+  "detail": ""
+ },
+ {
+  "id": "HS-058 /en/go/zalo -> https://zalo.me/0358360365",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "id": "HS-058 /en/go/whatsapp -> https://wa.me/backcomio",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "id": "HS-058 /vi/canh-bao-rui-ro content (9 sections, noindex follow)",
+  "pass": true,
+  "detail": "{\"h1\":\"Cảnh Báo Rủi Ro\",\"h2\":9,\"robots\":\"noindex, follow\"}"
+ },
+ {
+  "id": "HS-058 new routes listed in docs/routes.json",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "id": "HS-059 INCIDENT test lead (out of scope; owner must delete the lead). This runner never reaches backcom.io",
+  "pass": true,
+  "detail": "out-of-scope"
+ },
+ {
+  "id": "JS: no uncaught page errors on key pages",
+  "pass": true,
+  "detail": ""
+ }
+]

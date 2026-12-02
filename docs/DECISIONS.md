@@ -75,6 +75,13 @@
     SMTP_USER, SMTP_APP_PASSWORD, SESSION_SECRET, …). Never in git. `.env.example` documents them, and
     `node server/setup.mjs` writes the file interactively, so the owner pastes the app password there themselves.
 
+- **Admin panel (owner, 2026-12-01):** a full /admin panel alongside /app.
+  - Same rule as the app: 100% identical to app.backcom.io's admin first (reverse-engineered statically from its
+    shipped bundles), then re-toned gold and polished as the most refined UI on the site.
+  - Backend: the full user + admin APIs in server/ (node:sqlite; double-entry money with integer cents; audit log).
+  - The API runs on its own Node 24 at /opt/node24, because the VPS system Node 18 belongs to other sites.
+  - Every credential only the owner can obtain is listed with step-by-step instructions in docs/KEYS.md.
+
 ## Deferred
 - **Domain and deployment:** the user will buy the domain and set up hosting later. Do not deploy yet.
 - **Subdomain for the AI comparison hub:** the name is still open (candidates: compare., ai., hoi.). Content is built

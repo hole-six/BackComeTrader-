@@ -41,7 +41,7 @@ export const ENTITY = {
   sameAs: [
     'https://www.facebook.com/backcom.io',
     'https://x.com/backcom_io',
-    'https://t.me/BackcomGlobal',
+    'https://t.me/backcomtradervn',
     'https://www.youtube.com/@backcomglobal',
     'https://www.tiktok.com/@backcom.io',
   ],

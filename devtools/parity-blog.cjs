@@ -13,9 +13,11 @@ const { pathToFileURL } = require('url');
 const BASE = process.env.BASE || 'http://localhost:4325';
 const ROOT = path.join(__dirname, '..');
 // BackComTrader re-skin (docs/DECISIONS.md 2026-12-01): visible brand mentions in the captured vectors are compared after
-// the same rename the site applies (src/config/brand.mjs LEGACY_RE). Logic, numbers and URLs are unchanged.
-const BRAND_RE = /(?<![\w@./:#-])(?:Backcom\.io|BackCom\.io|BACKCOM\.IO|Back[cC]om)(?![\w@/-]|\.\w)/g;
-const V = JSON.parse(fs.readFileSync(path.join(ROOT, 'docs/research/rea/blog/test-vectors.json'), 'utf8').replace(BRAND_RE, 'BackComTrader')).vectors;
+// the same brand rule the site applies (src/config/brand.mjs brandText: "Backcom.io" and product names -> BackComTrader,
+// the generic rebate word "Backcom" stays). Logic, numbers and URLs are unchanged.
+const { brandText } = require('../src/config/brand.mjs');
+const brandDeep = (v) => (typeof v === 'string' ? brandText(v) : Array.isArray(v) ? v.map(brandDeep) : v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, brandDeep(x)])) : v);
+const V = brandDeep(JSON.parse(fs.readFileSync(path.join(ROOT, 'docs/research/rea/blog/test-vectors.json'), 'utf8'))).vectors;
 const ONLY = (process.argv.find((a) => a.startsWith('--only=')) || '').slice(7);
 const VERBOSE = process.argv.includes('--verbose');
 const SEARCH_CUTOFF = '2026-10-02'; // the source search index stops here (LEDGER blog.search.algorithm)

@@ -54,7 +54,7 @@ export default async function (ctx) {
   </section>
   ${Object.entries(d.popups || {}).map(([id, p]) => popup(id, p)).join('')}
 </main>`;
-  const page = ctx.renderPage({ lang: 'vi', url, title: m.title, description: m.description, body, css: ['/assets/css/pages/home.css'], js: ['/assets/js/pages/home.js'], bodyClass: 'page-forex', chrome: 'full', alternates: { vi: url } });
+  const page = ctx.renderPage({ lang: 'vi', url, title: m.title, description: m.description, body, css: ['/assets/css/pages/home.css', '/assets/css/pages/static-upgrade.css'], js: ['/assets/js/pages/home.js'], bodyClass: 'page-forex', chrome: 'full', alternates: { vi: url } });
   // itemList of the brokers shown in the carousel (their guide links), per INTEGRATION.md T1 table
   const items = d.cards.map((c) => { const g = c.links.filter((l) => l.text !== 'HOT')[1]; return { name: c.name, url: g && g.href && g.href !== '#' ? href(g.href) : url }; });
   return [{ url, html: await seoPage(ctx, page, { key: 'forex', lang: 'vi', url, m, alternates: { vi: url }, schema: [itemList(items, { url, name: d.title })] }) }];

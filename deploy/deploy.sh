@@ -11,11 +11,12 @@ ROOT=/var/www/backcomtrader
 REL=$(date +%Y%m%d-%H%M%S)
 cd "$(dirname "$0")/.."
 
-[ -f dist/index.html ] || [ -d dist/vi ] || { echo "dist/ missing — run node build.mjs first"; exit 1; }
+DIST="${BUILD_OUT:-dist}"
+[ -d "$DIST/vi" ] || { echo "$DIST/ missing — run node build.mjs first"; exit 1; }
 
 echo "→ uploading dist/ as release $REL"
 $SSH "mkdir -p $ROOT/releases/$REL"
-tar -C dist -czf - . | $SSH "tar -xzf - -C $ROOT/releases/$REL"
+tar -C "$DIST" -czf - . | $SSH "tar -xzf - -C $ROOT/releases/$REL"
 # root redirect: / → /vi
 $SSH "[ -f $ROOT/releases/$REL/index.html ] || printf '%s' '<!doctype html><meta charset=utf-8><meta http-equiv=refresh content=\"0;url=/vi\"><link rel=canonical href=\"/vi\"><a href=\"/vi\">BackComTrader</a>' > $ROOT/releases/$REL/index.html"
 
@@ -26,6 +27,6 @@ if [ "${1:-}" = "--nginx" ]; then
 fi
 
 echo "→ switching release + reloading nginx"
-$SSH "ln -sfn $ROOT/releases/$REL $ROOT/current && chown -R www-data:www-data $ROOT/releases/$REL && nginx -t && systemctl reload nginx"
+$SSH "ln -sfn $ROOT/releases/$REL $ROOT/current && chown -R deploy:www-data $ROOT/releases/$REL && chmod -R u+rwX,g+rX,o+rX $ROOT/releases/$REL && nginx -t && systemctl reload nginx"
 $SSH "cd $ROOT/releases && ls -1t | tail -n +4 | xargs -r rm -rf"
 echo "✓ deployed $REL → https://trade.wavestore.id.vn"

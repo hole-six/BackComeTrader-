@@ -2,7 +2,7 @@
 // Leaderboard: src/data/promos/turbo-leaderboard.json — snapshot of the hourly server-rendered board (no public API; re-snapshot with
 // `node devtools/T3-extract-turbo.cjs --live`). Interactive widgets (gauge, calculator, countdown, join tabs, video) live in promos.js and
 // re-implement the source React components TurboBoostGauge / TurboCalculator / TurboCountdown / TurboJoin (chunk 0a8czr9l5p4b8.js).
-import { loadData, esc, attr, icon, youtubeIcon, heroBand, crumbs, pageCss, pageJs, finish, seoCrumbs, brokerSeller, BRAND } from './_shared.mjs';
+import { loadData, esc, attr, icon, ic3d, youtubeIcon, heroBand, crumbs, pageCss, pageJs, finish, seoCrumbs, brokerSeller, BRAND } from './_shared.mjs';
 import { promotion, rebateOffer, faqPage } from '../../lib/seo.mjs';
 
 const data = loadData('turbo.json');
@@ -35,18 +35,19 @@ const eyebrow = (e) => `<p class="tb-eyebrow"><span class="tb-eyebrow__n">${esc(
 const lockup = () => `<span class="tb-lockup"><img src="/assets/img/promos/turbo/exness.svg" alt="Exness" width="84" height="14"><span class="tb-lockup__x" aria-hidden="true">×</span><img src="/assets/img/promos/turbo/logo-backcom.png" alt="${BRAND.name}" width="86" height="14"></span>`;
 const copyField = (label, value, copyWord) => `<span class="pr-cf-row" data-md-skip><span class="pr-cf-lbl">${esc(label)}</span><span class="pr-cf-val">${esc(value)}</span><button type="button" class="pr-cf-copy" data-copy="${attr(value)}" aria-label="${attr(copyWord + ': ' + label)}" title="${attr(copyWord)}"><span class="pr-cf-ic">${icon.copy()}</span><span class="pr-cf-ok">${icon.tick()}</span></button></span>`;
 const checkIc = `<svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="tb-who__ic"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg>`;
-const fitIcon = (inner) => `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${inner}</svg>`;
-const TAB_IC = { fresh: 'M15 19a6 6 0 0 0-12 0M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7ZM19 8v6M16 11h6', have: 'M4 8h13l-3.5-3.5M20 16H7l3.5 3.5' };
+// Muse 3D icons (docs/brand/muse/MAPPING.md) by card order: fits = scalper / EA bot / news / day trader; none = swing / social+PM
+const FIT_3D = { fit: ['bc-ic-instant', 'bc-ic-ea-bot', 'bc-ic-economic-calendar', 'bc-ic-candlestick'], none: ['bc-ic-forex', 'bc-ic-copy-trade'] };
+const TAB_3D = { fresh: 'bc-ic-step-register', have: 'bc-ic-spread' };
 
-function fitCard(c, none) {
+function fitCard(c, none, i = 0) {
   const bar = c.bar ? `<div class="tb-fit__bar"><div class="tb-fit__segs">${c.bar.segs.map((o, i) => `<span class="${i < 5 ? 'is-on' : 'is-off'}" style="opacity:${o}"></span>`).join('')}</div><span class="tb-fit__cut" style="left:83.33%"></span><span class="tb-fit__range${c.bar.down ? ' is-down' : ''}" style="left:${c.bar.left}%;width:${c.bar.width}%"></span></div>` : '';
-  return `<li class="tb-fit${none ? ' tb-fit--none' : ''}"><div class="tb-fit__head"><span class="tb-fit__ic">${fitIcon(c.icon)}</span><h3>${esc(c.h)}</h3></div><p class="tb-fit__p">${esc(c.p)}</p><p class="tb-fit__range-t is-${c.rangeCls}">${esc(c.range)}</p>${bar}${c.hold ? `<p class="tb-fit__hold">${esc(c.hold)}</p>` : ''}</li>`;
+  return `<li class="tb-fit${none ? ' tb-fit--none' : ''}"><div class="tb-fit__head"><span class="tb-fit__ic tb-fit__ic--3d">${ic3d(FIT_3D[none ? 'none' : 'fit'][i] || 'bc-ic-instant', 48)}</span><h3>${esc(c.h)}</h3></div><p class="tb-fit__p">${esc(c.p)}</p><p class="tb-fit__range-t is-${c.rangeCls}">${esc(c.range)}</p>${bar}${c.hold ? `<p class="tb-fit__hold">${esc(c.hold)}</p>` : ''}</li>`;
 }
 
-function boardRow(r, medals) {
+function boardRow(r, medals, best = {}) {
   const top = r.rank <= 3;
   const rank = top ? `<span class="tb-medal">${medals[r.rank - 1].replace('<svg ', '<svg width="36" height="36" ')}</span><span class="sr-only" data-md-keep>${r.rank}</span>` : `<span class="tb-rank">${r.rank}</span>`;
-  return `<tr${r.rank === 1 ? ' class="is-first"' : ''}><td>${rank}</td><td class="tb-acct">${esc(r.acct)}</td><td class="tb-r">${esc(r.orders)}</td><td class="tb-r tb-lotc"><span>${esc(r.lot)}</span></td><td class="tb-bonus${top ? ' is-top' : ''}">${esc(r.bonus)}</td></tr>`;
+  return `<tr${r.rank === 1 ? ' class="is-first"' : ''}><td>${rank}</td><td class="tb-acct">${esc(r.acct)}</td><td class="tb-r${+r.orders === best.orders ? ' is-best' : ''}">${esc(r.orders)}</td><td class="tb-r tb-lotc${+r.lot === best.lot ? ' is-best' : ''}"><span>${esc(r.lot)}</span></td><td class="tb-bonus${top ? ' is-top' : ''}">${esc(r.bonus)}</td></tr>`;
 }
 const colgroup = '<colgroup><col class="tb-c1"><col><col class="tb-c3"><col class="tb-c4"><col class="tb-c5"></colgroup>';
 
@@ -70,6 +71,7 @@ function render(lang) {
   const ex = g.example.replace('{secs}', String(GEARS[0])).replace('{rate}', usd(rate)).replace('{bonus}', usd((rate * TIERS[0].pct) / 100));
   const rows = board.rows;
   const top = rows.slice(0, 10), rest = rows.slice(10);
+  const best = { orders: Math.max(...rows.map((r) => +r.orders)), lot: Math.max(...rows.map((r) => +r.lot)) };
   const accts = [{ id: 'std', label: 'Standard', k: 'accent' }, { id: 'pro', label: 'Pro', k: 'nav' }, { id: 'raw', label: 'Raw & Zero', k: 'info' }];
   const bd = t.board;
 
@@ -119,8 +121,8 @@ ${heroBand()}
   <div class="tb-board">
     <div class="tb-board__head"><p class="tb-board__period"><span class="tb-dot"></span>${esc(bd.period)}</p><p class="tb-board__meta"><strong>${esc(String(rows.length))}</strong> ${esc(bd.countLabel)} <span aria-hidden="true">·</span> ${esc(bd.updated)}</p></div>
     <div class="tb-board__connect" data-md-skip><p>${esc(bd.connect.text)}</p><a href="${attr(bd.connect.cta.href)}" data-track="cta_click" data-track-id="turbo_board_app">${esc(bd.connect.cta.text)} ${icon.arrow()}</a></div>
-    <table class="tb-table">${colgroup}<thead><tr><th class="tb-c">${esc(bd.cols[0])}</th><th>${esc(bd.cols[1])}</th><th class="tb-r">${esc(bd.cols[2])}</th><th class="tb-r tb-lotc"><span>${esc(bd.cols[3])}</span></th><th class="tb-r tb-last">${esc(bd.cols[4])}</th></tr></thead><tbody>${top.map((r) => boardRow(r, t.medals)).join('')}</tbody></table>
-    ${rest.length ? `<details class="tb-board__more"><summary>${esc(bd.more.replace(/\d+$/, String(rows.length)))} ${icon.chevD({ size: 14 })}</summary><div class="tb-board__rest"><table class="tb-table">${colgroup}<thead class="sr-only"><tr><th>${esc(bd.cols[0])}</th><th>${esc(bd.cols[1])}</th><th>${esc(bd.cols[2])}</th><th>${esc(bd.cols[3])}</th><th>${esc(bd.cols[4])}</th></tr></thead><tbody>${rest.map((r) => boardRow(r, t.medals)).join('')}</tbody></table></div></details>` : ''}
+    <table class="tb-table">${colgroup}<thead><tr><th class="tb-c">${esc(bd.cols[0])}</th><th>${esc(bd.cols[1])}</th><th class="tb-r">${esc(bd.cols[2])}</th><th class="tb-r tb-lotc"><span>${esc(bd.cols[3])}</span></th><th class="tb-r tb-last">${esc(bd.cols[4])}</th></tr></thead><tbody>${top.map((r) => boardRow(r, t.medals, best)).join('')}</tbody></table>
+    ${rest.length ? `<details class="tb-board__more"><summary>${esc(bd.more.replace(/\d+$/, String(rows.length)))} ${icon.chevD({ size: 14 })}</summary><div class="tb-board__rest"><table class="tb-table">${colgroup}<thead class="sr-only"><tr><th>${esc(bd.cols[0])}</th><th>${esc(bd.cols[1])}</th><th>${esc(bd.cols[2])}</th><th>${esc(bd.cols[3])}</th><th>${esc(bd.cols[4])}</th></tr></thead><tbody>${rest.map((r) => boardRow(r, t.medals, best)).join('')}</tbody></table></div></details>` : ''}
     <p class="tb-board__note">${esc(bd.note)}</p>
   </div>
 </section>
@@ -129,9 +131,9 @@ ${heroBand()}
   ${eyebrow(t.fit.eyebrow)}
   <h2 id="tb-fit" class="tb-h2 pr-t-h2">${esc(t.fit.h2)}</h2>
   <p class="tb-sub">${esc(t.fit.sub)}</p>
-  <ul class="tb-fits">${t.fit.cards.map((c) => fitCard(c, false)).join('')}</ul>
+  <ul class="tb-fits">${t.fit.cards.map((c, i) => fitCard(c, false, i)).join('')}</ul>
   <h3 class="tb-fits__none-h">${esc(t.fit.noneH)}</h3>
-  <ul class="tb-fits tb-fits--none">${t.fit.none.map((c) => fitCard(c, true)).join('')}</ul>
+  <ul class="tb-fits tb-fits--none">${t.fit.none.map((c, i) => fitCard(c, true, i)).join('')}</ul>
   <p class="tb-fine">${esc(t.fit.note)}</p>
 </section>
 
@@ -174,7 +176,7 @@ ${heroBand()}
   <h2 id="tb-join" class="tb-h2 pr-t-h2">${esc(t.join.h2)}</h2>
   <p class="tb-sub">${esc(t.join.sub)}</p>
   <div class="tb-join" data-turbo-join data-anchor-fresh="${attr(j.anchors.fresh)}" data-anchor-have="${attr(j.anchors.have)}">
-    <div class="tb-tabs" role="tablist" aria-label="${attr(j.tabsLabel)}">${['fresh', 'have'].map((k, i) => `<button id="tb-tab-${k}" type="button" role="tab" class="tb-tab${i === 0 ? ' is-on' : ''}" aria-selected="${i === 0}" aria-controls="tb-panel-${k}" tabindex="${i === 0 ? 0 : -1}" data-tab="${k}"><span class="tb-tab__ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="${TAB_IC[k]}"/></svg></span><span class="tb-tab__txt"><span class="tb-tab__t">${esc(j.tabs[i].title)}</span><span class="tb-tab__s">${esc(j.tabs[i].sub)}</span></span></button>`).join('')}</div>
+    <div class="tb-tabs" role="tablist" aria-label="${attr(j.tabsLabel)}">${['fresh', 'have'].map((k, i) => `<button id="tb-tab-${k}" type="button" role="tab" class="tb-tab${i === 0 ? ' is-on' : ''}" aria-selected="${i === 0}" aria-controls="tb-panel-${k}" tabindex="${i === 0 ? 0 : -1}" data-tab="${k}"><span class="tb-tab__ic tb-tab__ic--3d" aria-hidden="true">${ic3d(TAB_3D[k], 48)}</span><span class="tb-tab__txt"><span class="tb-tab__t">${esc(j.tabs[i].title)}</span><span class="tb-tab__s">${esc(j.tabs[i].sub)}</span></span></button>`).join('')}</div>
     <div id="tb-panel-fresh" role="tabpanel" aria-labelledby="tb-tab-fresh" class="tb-panel">
       <div class="tb-card">${joinSteps(jd.fresh, jd, j, 'turbo_fresh')}${jd.note ? `<div class="tb-gap">${noteBox(jd.note)}</div>` : ''}${jd.videos && jd.videos.fresh ? `<div class="tb-gap">${videoBtn(jd.videos.fresh, j)}</div>` : ''}</div>
     </div>

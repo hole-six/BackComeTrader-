@@ -1,0 +1,560 @@
+{
+ "base": "http://localhost:4372",
+ "at": "2026-12-02T01:58:12.781Z",
+ "pass": 92,
+ "total": 92,
+ "results": [
+  {
+   "id": "APP-V1..7",
+   "name": "money CZ(x,d)",
+   "pass": true,
+   "detail": "[\"0.00\",\"1,234.50\",\"512.40\",\"-3.46\",\"0.00\",\"1,000,000.00\",\"1,235\"]"
+  },
+  {
+   "id": "APP-V14..17",
+   "name": "crypto card volume h(x)",
+   "pass": true,
+   "detail": "[\"999\",\"1.5K\",\"2.6M\",\"3.2B\"]"
+  },
+  {
+   "id": "APP-V36..42",
+   "name": "status group fb(status)",
+   "pass": true,
+   "detail": "[\"verified\",\"verified\",\"verified\",\"pending\",\"rejected\",\"inactive\",\"inactive\"]"
+  },
+  {
+   "id": "APP-V80..89",
+   "name": "withdraw amount validation order",
+   "pass": true,
+   "detail": "[\"amount_required\",\"amount_required\",\"amount_max\",\"amount_min{min:10}\",null,null,\"amount_min{min:5}\",\"amount_min{min:5}\",null,\"amount_max\"]"
+  },
+  {
+   "id": "APP-V90..92",
+   "name": "you receive = max(0, amount - fee)",
+   "pass": true,
+   "detail": "[7.5,0,100]"
+  },
+  {
+   "id": "APP-V93..97",
+   "name": "quick chip floor(100*x)/100",
+   "pass": true,
+   "detail": "[\"128.1\",\"256.2\",\"384.3\",\"33.33\",\"\"]"
+  },
+  {
+   "id": "APP-V98..99",
+   "name": "address shorten >18 chars",
+   "pass": true,
+   "detail": "[\"TQ5abcde…wx1234\",\"short-addr\"]"
+  },
+  {
+   "id": "APP-V100..102",
+   "name": "email OTP 6 digits",
+   "pass": true,
+   "detail": "[true,false,false]"
+  },
+  {
+   "id": "APP-V103..106",
+   "name": "2FA code or recovery code",
+   "pass": true,
+   "detail": "[true,true,false,false]"
+  },
+  {
+   "id": "APP-V107",
+   "name": "recovery input sanitiser",
+   "pass": true,
+   "detail": "abcdef1234"
+  },
+  {
+   "id": "APP-V108..110",
+   "name": "OTP countdown m:ss",
+   "pass": true,
+   "detail": "[\"5:00\",\"1:01\",\"0:09\"]"
+  },
+  {
+   "id": "APP-V149..152",
+   "name": "transaction normaliser Um(raw)",
+   "pass": true,
+   "detail": "[{\"code\":\"1\",\"kind\":\"cashback\",\"amount\":12.3,\"outgoing\":false,\"status\":\"completed\",\"period\":{\"from\":\"2026-11-01\",\"to\":\"2026-11-07\"},\"network\":null,\"address\":null,\"reason\":null},{\"code\":\"W-2\",\"kind\":\"withdraw\",\"amount\":100,\"outgoing\":true,\"status\":\"pending\",\"period\":null,\"network\":\"tron\",\"address\":\"TADDR\",\"reason\":null},{\"code\":\"3\",\"kind\":\"referral_reward\",\"amount\":10,\"outgoing\":false,\"status\":\"approved\",\"period\":null,\"network\":null,\"address\":null,\"reason\":null},{\"code\":\"4\",\"kind\":\"other\",\"amount\":0,\"outgoing\":false,\"status\":\"rejected\",\"period\":null,\"network\":null,\"address\":null,\"reason\":\"Duplicate\"}]"
+  },
+  {
+   "id": "APP-V153..157",
+   "name": "kind group JC(kind)",
+   "pass": true,
+   "detail": "[\"cashback\",\"withdraw\",\"reward\",\"reward\",\"reward\"]"
+  },
+  {
+   "id": "APP-V158..164",
+   "name": "network label w(network)",
+   "pass": true,
+   "detail": "[\"TRC20\",\"BEP20\",\"ERC20\",\"OKX UID\",\"GATEIO UID\",\"polygon\",null]"
+  },
+  {
+   "id": "APP-V165..167",
+   "name": "period label from/to EN/VI",
+   "pass": true,
+   "detail": "[{\"from\":\"11/01\",\"to\":\"11/07/2026\"},{\"from\":\"01/11\",\"to\":\"07/11/2026\"},{\"from\":\"12/29/2025\",\"to\":\"01/04/2026\"}]"
+  },
+  {
+   "id": "APP-V168",
+   "name": "CSV header",
+   "pass": true,
+   "detail": "date,transaction_id,type,status,amount_usd,source,uid,period_from,period_to,network,address,txid"
+  },
+  {
+   "id": "APP-V169",
+   "name": "CSV row (signed amount, quoted, \"\" escaping)",
+   "pass": true,
+   "detail": "\"2026-11-29T12:00:00.000Z\",\"W-2\",\"withdraw\",\"pending\",\"-100.00\",\"\",\"\",\"\",\"\",\"tron\",\"T\"\"X\",\"\""
+  },
+  {
+   "id": "APP-99.name",
+   "name": "CSV filename <brand>-transactions-YYYY-MM-DD.csv (BackComTrader brand)",
+   "pass": true,
+   "detail": "backcomtrader-transactions-2026-12-01.csv"
+  },
+  {
+   "id": "APP-V170",
+   "name": "day group net (rejected excluded, withdraw negative)",
+   "pass": true,
+   "detail": "-57.9"
+  },
+  {
+   "id": "APP-V171..175",
+   "name": "range filter start",
+   "pass": true,
+   "detail": "[\"1970-01-01T00:00:00.000Z\",\"2026-11-24T12:00:00.000Z\",\"2026-11-01T12:00:00.000Z\",\"2026-09-02T12:00:00.000Z\",\"2025-12-01T12:00:00.000Z\"]"
+  },
+  {
+   "id": "APP-V176",
+   "name": "crypto row money (auto-paid pending to exchange side)",
+   "pass": true,
+   "detail": "{\"exchangeCashback\":305,\"backcomCashback\":120,\"earned\":425,\"rate\":50}"
+  },
+  {
+   "id": "APP-V177..180",
+   "name": "crypto pending sort key",
+   "pass": true,
+   "detail": "[-1,-1,4.2,2.5]"
+  },
+  {
+   "id": "APP-V181..183",
+   "name": "forex displayed earned",
+   "pass": true,
+   "detail": "[92.4,80,0]"
+  },
+  {
+   "id": "APP-V214..218",
+   "name": "IB uid/account /^\\d{4,12}$/",
+   "pass": true,
+   "detail": "[true,false,true,false,false]"
+  },
+  {
+   "id": "APP-V219..221",
+   "name": "Binance UID /^\\d+$/",
+   "pass": true,
+   "detail": "[true,false,false]"
+  },
+  {
+   "id": "APP-V222..225",
+   "name": "forex email rule",
+   "pass": true,
+   "detail": "[true,false,false,false]"
+  },
+  {
+   "id": "APP-V231",
+   "name": "turbo days left",
+   "pass": true,
+   "detail": "31"
+  },
+  {
+   "id": "APP-V232..233",
+   "name": "turbo trade timestamp ICT EN/VI",
+   "pass": true,
+   "detail": "[\"12/02 00:30:05\",\"02/12 00:30:05\"]"
+  },
+  {
+   "id": "APP-V234..238",
+   "name": "turbo holding-time tier %",
+   "pass": true,
+   "detail": "[5,5,4,1,0]"
+  },
+  {
+   "id": "APP-V266",
+   "name": "networks (mock = live GET /api/user/networks: names, fees, minimums, order)",
+   "pass": true,
+   "detail": "{\"exp266\":{\"tron\":\"TRON (TRC20) fee 2.5 min 10\",\"bsc\":\"BSC (BEP20) fee 1 min 10\",\"aptos\":\"Aptos Chain fee 0.5 min 10\",\"solana\":\"Solana Chain fee 0.5 min 10\",\"uid\":\"Bybit/Binance/OKX/MEXC/BingX/Bitget/Gate.io/KuCoin UID fee 0 min 10\"},\"uidNames\":[\"Bybit\",\"Binance\",\"OKX\",\"MEXC\",\"BingX\",\"Bitget\",\"Gate.io\",\"KuCoin\"]}"
+  },
+  {
+   "id": "APP-V270",
+   "name": "Exness Turbo program config (mock = live)",
+   "pass": true,
+   "detail": "{\"start\":\"2026-10-31T17:00:00Z\",\"end\":\"2027-04-28T23:59:59Z\",\"tiers\":[{\"maxSeconds\":60,\"pct\":5},{\"maxSeconds\":120,\"pct\":4},{\"maxSeconds\":180,\"pct\":3},{\"maxSeconds\":240,\"pct\":2},{\"maxSeconds\":300,\"pct\":1}],\"min_payout\":1,\"pay_by_day\":10,\"state\":\"live\"}"
+  },
+  {
+   "id": "APP-V.errors",
+   "name": "no page errors on vector page",
+   "pass": true,
+   "detail": "[]"
+  },
+  {
+   "id": "APP-10",
+   "name": "Crypto Rebates: title, H1, GET /api/user/user-exchanges",
+   "pass": true,
+   "detail": "{\"title\":\"Crypto Rebates\",\"h1\":\"Crypto Rebates\",\"log\":[\"GET /api/user/profile\",\"GET /api/market/ticker\",\"GET /api/user/notifications\",\"GET /api/user/user-exchanges\"]}"
+  },
+  {
+   "id": "APP-86.head",
+   "name": "header \"Crypto Rebates · 3\" + subtitle + Connect Exchanges CTA",
+   "pass": true,
+   "detail": "{\"title\":\"Crypto Rebates\",\"h1\":\"Crypto Rebates\",\"count\":\"3\",\"sub\":\"Link your exchange UIDs and track your rebates\",\"kpis\":[{\"val\":\"$420.00\",\"sub\":\"Exchange + Backcom bonus\"},{\"val\":\"$300.00\",\"sub\":\"Commission returned by exchanges\"},{\"val\":\"$120.00\",\"sub\":\"Extra paid by BackComTrader\"},{\"val\":\"$2.6M\",\"sub\":\"1 accounts · $120.0K awaiting settlement\"}],\"tabs\":[\"All Exchanges3\",\"Active1\",\"Pending1\",\"Rejected1\"],\"chips\":[\"All Exchanges3\",\"OKX · 1$420.00\",\"Bybit · 1$0.00\",\"Bitget · 1$0.00\"],\"rows\":[\"OKXActiveUIDDEMO-OKX-0150%40% + 10%Rebate rate: 50%Share of the trading fees you pay that comes back to you.OKX returns40%Backcom adds+10%You get back50%Example: you pay $100 in trading fees on OKX → you get $50 back ($40 from OKX + $10 from Backcom).Applies to trades placed with this UID.$2.2Msettled $2.1M$420.00$300.00 +$120.00$120.0K volumesince 11/25neverDetails →\",\"BybitPendingUIDDEMO-BYB-0240%30% + 10%Rebate rate: 40%Share of the trading fees you pay that comes back to you.Bybit returns30%Backcom adds+10%You get back40%Example: you pay $100 in trading fees on Bybit → you get $40 back ($30 from Bybit + $10 from Backcom).Applies to trades placed with this UID.$350.0K$0.00$0.00 +$0.00-never-\",\"BitgetRejectedUIDDEMO-BTG-0340%30% + 10%Rebate rate: 40%Share of the trading fees you pay that comes back to you.Bitget returns30%Backcom adds+10%You get back40%Example: you pay $100 in trading fees on Bitget → you get $40 back ($30 from Bitget + $10 from Backcom).Applies to trades placed with this UID.$0$0.00$0.00 +$0.00-neverReconnect\"],\"cta\":\"Connect Exchanges\"}"
+  },
+  {
+   "id": "APP-V264",
+   "name": "crypto header totals + pending line ($420.00 / $300.00 / $120.00 / $2.6M, \"1 accounts · $120.0K awaiting settlement\")",
+   "pass": true,
+   "detail": "[{\"val\":\"$420.00\",\"sub\":\"Exchange + Backcom bonus\"},{\"val\":\"$300.00\",\"sub\":\"Commission returned by exchanges\"},{\"val\":\"$120.00\",\"sub\":\"Extra paid by BackComTrader\"},{\"val\":\"$2.6M\",\"sub\":\"1 accounts · $120.0K awaiting settlement\"}]"
+  },
+  {
+   "id": "APP-84.chips",
+   "name": "per-exchange chips sorted by earned desc (\"OKX · 1\" first)",
+   "pass": true,
+   "detail": "[\"All Exchanges3\",\"OKX · 1$420.00\",\"Bybit · 1$0.00\",\"Bitget · 1$0.00\"]"
+  },
+  {
+   "id": "APP-86.tabs",
+   "name": "status tabs with counts All/Active/Pending/Rejected",
+   "pass": true,
+   "detail": "[\"All Exchanges3\",\"Active1\",\"Pending1\",\"Rejected1\"]"
+  },
+  {
+   "id": "APP-85.rows",
+   "name": "rows: status pills, rate badge, auto+manual split, pending settlement, Reconnect on rejected",
+   "pass": true,
+   "detail": "[\"OKXActiveUIDDEMO-OKX-0150%40% + 10%Rebate rate: 50%Share of the trading fees you pay that comes back to you.OKX returns40%Backcom adds+10%You get back50%Example: you pay $100 in trading fees on OKX → you get $50 back ($40 from OKX + $10 from Backcom).Applies to trades placed with this UID.$2.2Msettled $2.1M$420.00$300.00 +$120.00$120.0K volumesince 11/25neverDetails →\",\"BybitPendingUIDDEMO-BYB-0240%30% + 10%Rebate rate: 40%Share of the trading fees you pay that comes back to you.Bybit returns30%Backcom adds+10%You get back40%Example: you pay $100 in trading fees on Bybit → you get $40 back ($30 from Bybit + $10 from Backcom).Applies to trades placed with this UID.$350.0K$0.00$0.00 +$0.00-never-\",\"BitgetRejectedUIDDEMO-BTG-0340%30% + 10%Rebate rate: 40%Share of the trading fees you pay that comes back to you.Bitget returns30%Backcom adds+10%You get back40%Example: you pay $100 in trading fees on Bitget → you get $40 back ($30 from Bitget + $10 from Backcom).Applies to trades placed with this UID.$0$0.00$0.00 +$0.00-neverReconnect\"]"
+  },
+  {
+   "id": "APP-86.filter",
+   "name": "tab Pending -> 1 row; search matches UID and exchange name (case-insensitive)",
+   "pass": true,
+   "detail": "{\"pend\":[\"BybitPendingUIDDEMO-BYB-0240%30% + 10%Rebate rate: 40%Share of the trading fees you pay that comes back to you.Bybit returns30%Backcom adds+10%You get back40%Example: you pay $100 in trading fees on Bybit → you get $40 back ($30 from Bybit + $10 from Backcom).Applies to trades placed with this UID.$350.0K$0.00$0.00 +$0.00-never-\"],\"srch\":[\"BitgetRejectedUIDDEMO-BTG-0340%30% + 10%Rebate rate: 40%Share of the trading fees you pay that comes back to you.Bitget returns30%Backcom adds+10%You get back40%Example: you pay $100 in trading fees on Bitget → you get $40 back ($30 from Bitget + $10 from Backcom).Applies to trades placed with this UID.$0$0.00$0.00 +$0.00-neverReconnect\"],\"srch2\":1}"
+  },
+  {
+   "id": "APP-86.sort",
+   "name": "sortable columns incl. name (aria-sort toggles)",
+   "pass": true,
+   "detail": "[]"
+  },
+  {
+   "id": "APP-85.reconnect",
+   "name": "Rejected -> Reconnect opens UID modal",
+   "pass": true,
+   "detail": "true"
+  },
+  {
+   "id": "APP-10.errors",
+   "name": "no page errors",
+   "pass": true,
+   "detail": "[]"
+  },
+  {
+   "id": "APP-87",
+   "name": "detail: H1 \"OKX · Rebate Details\", GET /api/user/user-exchanges/11/history, daily history",
+   "pass": true,
+   "detail": "{\"h1\":\"OKX · Rebate Details\",\"log\":[\"GET /api/user/profile\",\"GET /api/market/ticker\",\"GET /api/user/notifications\",\"GET /api/user/user-exchanges/11/history\"]}"
+  },
+  {
+   "id": "APP-11",
+   "name": "missing connection -> \"… · Rebate Details\" + \"Connection not found.\"",
+   "pass": true,
+   "detail": "… · Rebate Details"
+  },
+  {
+   "id": "APP-13",
+   "name": "Forex Rebates: title, H1, subtitle, Connect Brokers, GET /api/user/user-forex-exchanges",
+   "pass": true,
+   "detail": "{\"title\":\"Forex Rebates\",\"h1\":\"Forex Rebates\",\"sub\":\"Connect your MT4/MT5 accounts and track your forex rebates\",\"cta\":\"Connect Brokers\",\"tabs\":[\"All Brokers1\",\"Active1\",\"Pending0\",\"Rejected0\"],\"text\":\"Forex Rebates\\n1\\n\\nConnect your MT4/MT5 accounts and track your forex rebates\\n\\nConnect Brokers\\n\\nTotal Rebates\\n\\n$92.40\\n\\nPaid directly by your brokers\\n\\nTrading Volume\\n\\n$0.00\\n\\nLots Traded\\n\\n12.50\\n\\nAcross all connected accounts\\n\\nActive Accounts\\n\\n1\\n\\n0 pending review\\n\\nAll Brokers\\n1\\nActive\\n1\\nPending\\n0\\nRejected\\n0\\nBROKER\\nACCOUNT\\nSTATUS\\nLOTS\\nVOLUME\\nREBATES\\nPENDING PAYOUT\\nLAST SYNC\\nACTIONS\\n\\nExness\\n\\nConnected 10/21/2026\\n\\nMt5 Account\\nDEMO-55501\\nActive\\n\\n12.50\\n\\n—\\n\\n$92.40\\n\\n-\\n\\n2h ago\\n\\nView rebates\\n-\"}"
+  },
+  {
+   "id": "APP-88",
+   "name": "status tabs + lots + account label",
+   "pass": true,
+   "detail": "[\"All Brokers1\",\"Active1\",\"Pending0\",\"Rejected0\"]"
+  },
+  {
+   "id": "APP-89",
+   "name": "forex email verification: 6-digit code, auto-submit at 6 -> POST verify-email, resend",
+   "pass": true,
+   "detail": "{\"otp\":{\"n\":1,\"ml\":[6],\"text\":\"Vantage\\n\\nVerify the broker account email\\n\\nEnter the 6-digit code we sent to the broker account email: demo.trader@example.com\\n\\nResend in 60s\\nVerify\"},\"verified\":{\"modal\":false,\"posts\":[\"/api/user/user-forex-exchanges/901/verify-email\"]}}"
+  },
+  {
+   "id": "APP-88.connect",
+   "name": "?connect -> /app/rebates/connect?type=forex",
+   "pass": true,
+   "detail": "http://localhost:4372/app/rebates/connect?type=forex"
+  },
+  {
+   "id": "APP-14/90",
+   "name": "missing forex account -> \"… · Rebates\" + \"Connection not found.\"",
+   "pass": true,
+   "detail": "… · Rebates"
+  },
+  {
+   "id": "APP-90",
+   "name": "forex detail loads GET /api/user/user-forex-exchanges/7 (+ rebates)",
+   "pass": true,
+   "detail": "{\"h1\":\"Exness · Rebates\",\"log\":[\"/api/user/profile\",\"/api/market/ticker\",\"/api/user/notifications\",\"/api/user/user-forex-exchanges/7\",\"/api/user/user-forex-exchanges/7/rebates\"]}"
+  },
+  {
+   "id": "APP-12",
+   "name": "Connect: title, H1, GETs exchanges + guides + linked accounts",
+   "pass": true,
+   "detail": "{\"title\":\"Connect a Crypto Exchange - BackComTrader\",\"log\":[\"GET /api/user/profile\",\"GET /api/market/ticker\",\"GET /api/user/notifications\",\"GET /api/exchanges?paginate=false\",\"GET /api/user/user-exchanges\",\"GET /api/user/user-forex-exchanges\",\"GET /api/user/profile\",\"GET /api/public/exchange-guides?lang=en\"]}"
+  },
+  {
+   "id": "APP-91",
+   "name": "picker tabs Crypto 11 / Forex 8; crypto order as observed",
+   "pass": true,
+   "detail": "{\"kinds\":[\"Crypto11\",\"Forex8\"],\"list\":[\"OKX\",\"Bybit\",\"Binance\",\"BingX\",\"MEXC\",\"Kucoin\",\"Bitget\",\"Bitunix\",\"Blofin\",\"LBank\",\"Gate.io\"]}"
+  },
+  {
+   "id": "APP-91.order",
+   "name": "order OKX, Bybit, Binance, BingX, MEXC, Kucoin, Bitget, Bitunix, Blofin, LBank, Gate.io",
+   "pass": true,
+   "detail": "[\"OKX\",\"Bybit\",\"Binance\",\"BingX\",\"MEXC\",\"Kucoin\",\"Bitget\",\"Bitunix\",\"Blofin\",\"LBank\",\"Gate.io\"]"
+  },
+  {
+   "id": "APP-92",
+   "name": "guide panel: register link, referral code, UID guide, fee table",
+   "pass": true,
+   "detail": "Connect a Crypto Exchange\n\nRegister through BackComTrader, enter your UID, and get part of every trading fee back.\n\nHow it works\nCrypto\n11\nForex\n8\nOKX\nConnected\n50%\nBybit\nPending review\n50%\nBinance\nRebate up to\n20%\nBingX\nRebate up to\n50%\nMEXC\nRebate up to\n50%\nKucoin\nRebate up to\n60%\nBitget\nRebate up"
+  },
+  {
+   "id": "APP-93.uid",
+   "name": "UID required; Binance /^\\d+$/; placeholder \"Enter your Binance UID\"",
+   "pass": true,
+   "detail": "{\"req\":\"Please enter UID\",\"bad\":\"Invalid UID format\",\"ph\":\"Enter your Binance UID\"}"
+  },
+  {
+   "id": "APP-93.submit",
+   "name": "valid UID -> POST /api/user/user-exchanges (demo) -> success panel",
+   "pass": true,
+   "detail": "{\"posts\":[\"/api/user/user-exchanges\"],\"doneP\":\"Binance UID submitted\\n\\nWe are checking your UID with Binance. Most checks finish within minutes — you will get an email when it is approved.\\n\\nView my accounts\\nConnect another exchange\"}"
+  },
+  {
+   "id": "APP-91.forex",
+   "name": "forex tab lists the 8 brokers (connectable first)",
+   "pass": true,
+   "detail": "[\"Exness\",\"XM\",\"Vantage\",\"HFM\",\"IC Markets\",\"ECMarkets\",\"Ultima\",\"VTMarkets\"]"
+  },
+  {
+   "id": "APP-93.ib",
+   "name": "IB flow (HFM): digits only, max 12, submit disabled until 4+ digits and an email, bad email message, POST on valid; validateIb field/message order",
+   "pass": true,
+   "detail": "{\"strip\":\"12\",\"ml\":12,\"dis3\":true,\"dis5\":false,\"emailErr\":\"That email doesn’t look right (e.g. name@gmail.com).\",\"disBlank\":true,\"post\":[\"/api/user/user-exchanges\",\"/api/user/user-forex-exchanges\"],\"msgs\":[{\"field\":\"uid\",\"message\":\"A Wallet ID has 4–12 digits.\"},{\"field\":\"account\",\"message\":\"An account number has 4–12 digits.\"},{\"field\":\"email\",\"message\":\"Enter your broker account email.\"},{\"field\":\"email\",\"message\":\"That email doesn’t look right (e.g. name@gmail.com).\"},null]}"
+  },
+  {
+   "id": "APP-94",
+   "name": "Vantage email check polling: every 10 s up to 360 s, found/not_found/left_ib/unavailable",
+   "pass": true,
+   "detail": "static"
+  },
+  {
+   "id": "APP-12.errors",
+   "name": "no page errors",
+   "pass": true,
+   "detail": "[]"
+  },
+  {
+   "id": "APP-15",
+   "name": "Transactions: title, H1, GET /api/user/transactions/summary",
+   "pass": true,
+   "detail": "{\"title\":\"Transaction History\",\"log\":[\"GET /api/user/profile\",\"GET /api/market/ticker\",\"GET /api/user/notifications\",\"GET /api/user/transactions/summary?page=1&per_page=200\"]}"
+  },
+  {
+   "id": "APP-95",
+   "name": "loads all pages with per_page=200",
+   "pass": true,
+   "detail": "[\"GET /api/user/transactions/summary?page=1&per_page=200\"]"
+  },
+  {
+   "id": "APP-100",
+   "name": "header count + subtitle + Export CSV + Withdraw",
+   "pass": true,
+   "detail": "{\"title\":\"Transaction History\",\"h1\":\"Transaction History\",\"count\":\"21\",\"sub\":\"Every rebate, reward and withdrawal on your BackComTrader wallet\",\"tabs\":[\"All21\",\"Rebates14\",\"Withdrawals2\",\"Rewards5\"],\"days\":[\"Yesterday\",\"Sun, Nov 29\",\"Sat, Nov 28\",\"Thu, Nov 26\",\"Mon, Nov 23\",\"Thu, Nov 19\",\"Mon, Nov 16\",\"Mon, Nov 09\",\"Sat, Nov 07\",\"Mon, Nov 02\",\"Thu, Oct 29\",\"Mon, Oct 26\",\"Mon, Oct 19\",\"Thu, Oct 15\",\"Mon, Oct 12\",\"Mon, Oct 05\",\"Mon, Sep 28\",\"Thu, Sep 24\",\"Mon, Sep 21\",\"Mon, Sep 14\",\"Mon, Sep 07\"],\"nets\":[\"Net+$42.10\",\"Net+$0.00\",\"Net+$10.00\",\"Net+$0.00\",\"Net+$63.40\",\"Net−$300.00\",\"Net+$51.20\",\"Net+$29.90\",\"Net+$12.00\",\"Net+$74.30\",\"Net+$38.60\",\"Net+$5.00\",\"Net+$88.15\",\"Net+$20.00\",\"Net+$66.45\",\"Net+$41.05\",\"Net+$92.20\",\"Net+$15.00\",\"Net+$57.45\",\"Net+$72.00\",\"Net+$33.60\"],\"rows\":21,\"exp\":true,\"wd\":\"Export CSV||Withdraw\",\"selects\":3}"
+  },
+  {
+   "id": "APP-97.tabs",
+   "name": "kind tabs with counts (All, Rebates, Withdrawals, Rewards), status/source/range selects",
+   "pass": true,
+   "detail": "[\"All21\",\"Rebates14\",\"Withdrawals2\",\"Rewards5\"]"
+  },
+  {
+   "id": "APP-97.days",
+   "name": "day groups Today/Yesterday/weekday + day net",
+   "pass": true,
+   "detail": "{\"days\":[\"Yesterday\",\"Sun, Nov 29\",\"Sat, Nov 28\",\"Thu, Nov 26\",\"Mon, Nov 23\"],\"nets\":[\"Net+$42.10\",\"Net+$0.00\",\"Net+$10.00\",\"Net+$0.00\",\"Net+$63.40\"]}"
+  },
+  {
+   "id": "APP-97.filter",
+   "name": "Withdrawals tab shows only \"−$\" rows; search over amount; no results -> Clear filters resets",
+   "pass": true,
+   "detail": "{\"wd\":2,\"s1\":1,\"reset\":true,\"s2\":21}"
+  },
+  {
+   "id": "APP-98",
+   "name": "row opens detail modal (amount, status, fields)",
+   "pass": true,
+   "detail": "Transaction Details\n\nOKX\n\n+$42.10\n\nCompleted\nTransaction ID\nTX-DEMO-1\nType\nRebate\nStatus\nCompleted\nSource\nOKX\nUID\nDEMO-OKX-01\nRebate period\n11/22/2026 → 11/28/2"
+  },
+  {
+   "id": "APP-99",
+   "name": "Export CSV: BOM + header + 21 quoted rows, filename backcomtrader-transactions-2026-12-01.csv",
+   "pass": true,
+   "detail": "{\"fname\":\"backcomtrader-transactions-2026-12-01.csv\",\"head\":\"﻿date,transaction_id,type,status,amount_usd,source,uid,period_from,period_to,network,address,txid\\n\\\"2026-11-30T12:00:01.0\"}"
+  },
+  {
+   "id": "APP-15.errors",
+   "name": "no page errors",
+   "pass": true,
+   "detail": "[]"
+  },
+  {
+   "id": "APP-100.error",
+   "name": "live 500 -> error toast / message, no demo fallback",
+   "pass": true,
+   "detail": "Skip to content\nDashboard\nRebates\nCrypto Rebates\nForex Rebates\nTransactions\nWithdraw\nExness Turbo\nNEW\nReward Hub\nReferral\nAcademy\nTools\nSupport\nSettings\nRESOURCES\nBlog\nDocumentation\nInstall App\nApp V2"
+  },
+  {
+   "id": "APP-16",
+   "name": "Withdraw: title, H1, GET summary(type=withdraw, per_page=5) + networks + whitelist",
+   "pass": true,
+   "detail": "{\"title\":\"Withdraw\",\"log\":[\"GET /api/user/profile\",\"GET /api/market/ticker\",\"GET /api/user/notifications\",\"GET /api/user/transactions/summary?type=withdraw&per_page=5\",\"GET /api/user/networks\",\"GET /api/user/whitelist-addresses\",\"GET /api/user/profile\"]}"
+  },
+  {
+   "id": "APP-102.groups",
+   "name": "network groups BLOCKCHAIN + EXCHANGE UID TRANSFER; \"Fee $x · Min $y\" / \"No fee · Min $y\"",
+   "pass": true,
+   "detail": "[\"TRON (TRC20)Fee $2.5 · Min $101\",\"BSC (BEP20)Fee $1 · Min $101\",\"Aptos ChainFee $0.5 · Min $10\",\"Solana ChainFee $0.5 · Min $10\",\"Bybit UIDNo fee · Min $10\"]"
+  },
+  {
+   "id": "APP-102.chips",
+   "name": "chips 25% / MAX -> floor(100·x)/100 of $512.40",
+   "pass": true,
+   "detail": "{\"c25\":\"128.1\",\"cmax\":\"512.4\"}"
+  },
+  {
+   "id": "APP-103",
+   "name": "amount < network min -> \"Minimum … $10\"; > available -> max error; 20 ok",
+   "pass": true,
+   "detail": "{\"e5\":\"Minimum withdrawal for this network is $10\",\"eMax\":\"Amount exceeds your available balance\",\"eOk\":null}"
+  },
+  {
+   "id": "APP-102.summary",
+   "name": "TRON auto-selects its only wallet; you receive = 20 − 2.5 = $17.50",
+   "pass": true,
+   "detail": "SUMMARY\nAmount\n$20.00\nNetwork fee\n−$2.50\nNetwork\nTRON (TRC20)\nTo\nTDEMOxxx…xxxx01\n\nYou receive\n\n$17.50\n\nFees can change slightly at processing time.\n\nSend confirmation code\n\nWe email you a 6-digit code"
+  },
+  {
+   "id": "APP-104.modal",
+   "name": "submit -> POST /api/user/transactions -> OTP modal with confirm line and 5:00 countdown",
+   "pass": true,
+   "detail": "{\"cd\":\"Resend in 4:59\",\"t\":\"Verify Withdrawal\\n\\nWe've sent a verification code to demo@example.com\\n\\nWe've sent a verification code to\\n\\ndemo@example.com\\n\\nWithdraw $20.00 to Demo TRC20 wallet\"}"
+  },
+  {
+   "id": "APP-104.verify",
+   "name": "OTP auto-submits at 6 digits -> POST verify-otp (demo) -> pending withdrawal blocks the form",
+   "pass": true,
+   "detail": "{\"pre\":0,\"n\":1,\"modal\":false}"
+  },
+  {
+   "id": "APP-16.errors",
+   "name": "no page errors",
+   "pass": true,
+   "detail": "[]"
+  },
+  {
+   "id": "APP-V267",
+   "name": "available $0 -> \"Your balance is below the $10 minimum withdrawal.\" + chips disabled",
+   "pass": true,
+   "detail": "{\"chipsDis\":true}"
+  },
+  {
+   "id": "APP-17",
+   "name": "Exness Turbo: title, H1, GET /api/user/exness-turbo",
+   "pass": true,
+   "detail": "{\"title\":\"Exness Turbo\",\"h1\":\"Exness Turbo\",\"log\":[\"GET /api/user/profile\",\"GET /api/market/ticker\",\"GET /api/user/notifications\",\"GET /api/user/exness-turbo?page=1\"]}"
+  },
+  {
+   "id": "APP-106.hero",
+   "name": "running period hero: estimated reward, days left 31 (period ends 31 Dec ICT), pay-by 10 Jan",
+   "pass": true,
+   "detail": "Estimated reward, December 2026Running$0.134 trades ≤ 5 min · 0.79 lots · $3.70 rebate31 days until the period closes. Paid to your BackComTrader Wallet before Jan 10, 2027."
+  },
+  {
+   "id": "APP-106.tiers",
+   "name": "by-tier rows ≤1:00 +5% … ≤5:00 +1%, widths max(share, trades?2:0)%",
+   "pass": true,
+   "detail": "[\"≤ 1:00 +5%$0.000 trades\",\"≤ 2:00 +4%$0.072 trades\",\"≤ 3:00 +3%$0.051 trades\",\"≤ 4:00 +2%$0.011 trades\",\"≤ 5:00 +1%$0.000 trades\"]"
+  },
+  {
+   "id": "APP-106.ts",
+   "name": "trade times \"MM/dd HH:mm:ss\" in ICT",
+   "pass": true,
+   "detail": "[\"12/01 17:18:05\",\"12/01 10:24:06\",\"12/01 04:15:23\"]"
+  },
+  {
+   "id": "APP-106.period",
+   "name": "period switch -> ?period=2026-11 (shallow), GET period=2026-11&page=1, reconciling hero",
+   "pass": true,
+   "detail": "{\"u\":\"?demo=1&period=2026-11\",\"hero\":\"Estimated reward, November 2026Reconciling$6.48107 trades ≤ 5 min · 32.85 lots · $235.95 rebateThe period has ended and BackComTrader is reconciling it with the Exness report. Paid before Dec 10, 2026.\",\"log\":[\"/api/user/exness-turbo?page=1\",\"/api/user/exness-turbo?period=2026-11&page=1\"]}"
+  },
+  {
+   "id": "APP-105",
+   "name": "not connected: \"Connect Your Exness Account To Earn Exness Turbo\" + Connect Exness + How It Works (6 rules, $1.00 / 10th)",
+   "pass": true,
+   "detail": "exness\n\nAN EVENT WITH EXNESS\n\nExness Turbo\n\nExness trades held for 5 minutes or less earn up to 5% extra on their own rebate with BackComTrader.\n\nView Program Details\n\nConnect Your Exness Account To E"
+  },
+  {
+   "id": "APP-i18n",
+   "name": "VI pages: VI titles (Hoàn Phí Crypto, Lịch Sử Giao Dịch, Rút Tiền, Kết Nối Sàn Crypto…), lang=vi, no errors",
+   "pass": true,
+   "detail": "{\"/vi/app/rebates/crypto\":{\"title\":\"Hoàn Phí Crypto\",\"h1\":\"Hoàn Phí Crypto\",\"lang\":\"vi-VN\",\"errs\":[],\"ok\":true},\"/vi/app/rebates/transactions\":{\"title\":\"Lịch Sử Giao Dịch\",\"h1\":\"Lịch Sử Giao Dịch\",\"lang\":\"vi-VN\",\"errs\":[],\"ok\":true},\"/vi/app/rebates/withdraw\":{\"title\":\"Rút Tiền\",\"h1\":\"Rút Tiền\",\"lang\":\"vi-VN\",\"errs\":[],\"ok\":true},\"/vi/app/rebates/connect?type=crypto\":{\"title\":\"Kết Nối Sàn Crypto - BackComTrader\",\"h1\":\"Kết Nối Sàn Crypto\",\"lang\":\"vi-VN\",\"errs\":[],\"ok\":true},\"/vi/app/exness-turbo\":{\"title\":\"Exness Turbo\",\"h1\":\"Exness Turbo\",\"lang\":\"vi-VN\",\"errs\":[],\"ok\":true},\"/vi/app/rebates/forex\":{\"title\":\"Backcom Forex\",\"h1\":\"Backcom Forex\",\"lang\":\"vi-VN\",\"errs\":[],\"ok\":true}}"
+  },
+  {
+   "id": "APP-106.vi",
+   "name": "VI trade time \"dd/MM HH:mm:ss\" (02/12 order)",
+   "pass": true,
+   "detail": "[\"01/12 17:18:05\",\"01/12 10:24:06\"]"
+  },
+  {
+   "id": "APP-136.dark",
+   "name": "390 px (dark): no horizontal scroll / overflowing elements on 9 money pages",
+   "pass": true,
+   "detail": "[]"
+  },
+  {
+   "id": "APP-theme.dark",
+   "name": "dark theme applied (ink colour light)",
+   "pass": true,
+   "detail": "[\"rgb(247, 246, 242)\",\"rgb(247, 246, 242)\"]"
+  },
+  {
+   "id": "APP-136.light",
+   "name": "390 px (light): no horizontal scroll / overflowing elements on 9 money pages",
+   "pass": true,
+   "detail": "[]"
+  },
+  {
+   "id": "APP-theme.light",
+   "name": "light theme applied (ink colour dark)",
+   "pass": true,
+   "detail": "[\"rgb(18, 17, 16)\",\"rgb(18, 17, 16)\"]"
+  },
+  {
+   "id": "APP-live",
+   "name": "live API answer rendered (LiveEx $15.00, $1.5M) with no demo calls",
+   "pass": true,
+   "detail": "{\"demo\":0,\"t\":\"Crypto Rebates\\n1\\n\\nLink your exchange UIDs and track your rebates\\n\\nConnect Exchanges\\n\\nTotal Rebates\\n\\n$15.00\\n\\nExchange + Backcom bonus\\n\\nFrom Exchanges\\n\\n$10.00\\n\\nCommission returned by exchanges\\n\\nBackcom \"}"
+  }
+ ]
+}

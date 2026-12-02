@@ -1,0 +1,167 @@
+/* BackComTrader additions: Leads inbox, Email broadcast, Integrations & Keys (+ key guide from docs/KEYS.md), Audit log,
+ * 404. API contracts in docs/research/admin-ui/API-CONTRACT.md. OWNER: admin-ui. */
+import { $, $$, esc, L, fmt, adminHref, rel, dateTime, date, flag, userName, lang } from '../core.js';
+import { api, listOf, errText, isDemo } from '../api.js';
+import { icon, pageHeader, card, kpi, badge, tag, toast, toastErr, confirm, formDialog, openDialog, DataTable, tabsHtml, fieldsHtml, readFields, wireFields, showErrors, empty, errorBox, loading, copyBtn } from '../ui.js';
+
+// ================================================================================================ /admin/leads
+const LS = { new: [L('Mới', 'New'), 'warn'], contacted: [L('Đã Liên Hệ', 'Contacted'), 'info'], done: [L('Xong', 'Done'), 'success'], spam: ['Spam', 'danger'], no_answer: [L('Không trả lời', 'No answer'), 'muted'] };
+const SRCK = { consult: [L('Đăng ký tư vấn', 'Consult form'), 'chat'], fb: [L('Nhóm Facebook', 'Facebook group'), 'userGroup'] };
+export async function leads(ctx) {
+  const { el } = ctx;
+  el.innerHTML = `${pageHeader({ title: L('Hộp Thư Lead', 'Leads Inbox'), desc: L('Mọi khách tiềm năng ở một chỗ: form Đăng Ký Tư Vấn trên website và khách xin vào nhóm Facebook. Bấm một dòng để xử lý nhanh.', 'Every prospect in one place: the website consult form and people asking to join our Facebook groups. Click a row to handle it quickly.'), actions: `<a class="ad-btn-2 is-sm" href="${adminHref('/admin/consult')}" data-nav>${icon('chat')}${L('Đăng Ký Tư Vấn', 'Consult')}</a><a class="ad-btn-2 is-sm" href="${adminHref('/admin/fb-leads')}" data-nav>${icon('userGroup')}Facebook</a>` })}<div class="ad-stack"><div class="ad-grid ad-g4 keep2" data-k></div><div data-t></div></div>`;
+  const table = new DataTable($('[data-t]', el), {
+    id: 'leads', exportName: 'leads', perPage: 20, search: { placeholder: L('Tìm tên, email, số điện thoại, nội dung…', 'Search name, e-mail, phone, message…') },
+    tabs: { key: 'status', items: [['new', L('Mới', 'New')], ['contacted', L('Đã Liên Hệ', 'Contacted')], ['done', L('Xong', 'Done')], ['spam', 'Spam'], ['', L('Tất cả', 'All')]], value: 'new' },
+    filters: [{ key: 'source', label: L('Nguồn', 'Source'), options: [['', L('Mọi nguồn', 'All sources')], ['consult', SRCK.consult[0]], ['fb', SRCK.fb[0]]] }],
+    empty: (t) => empty(t.state.tab === 'new' ? L('Hộp thư sạch — không còn lead mới.', 'Inbox zero — no new leads.') : L('Không có lead nào.', 'No leads.'), 'inbox'),
+    fetch: async (s) => { const r = await api.get('/api/admin/leads', { page: s.page, per_page: s.perPage, status: s.tab, source: s.filters.source, search: s.q }); if (!r.ok) return { error: errText(r, L) }; const l = listOf(r, 'leads'); return { rows: l.rows, total: l.total, lastPage: l.lastPage }; },
+    columns: [
+      { key: 'name', label: L('Khách', 'Lead'), nohide: true, render: (x) => `<div class="ad-row nw"><span class="ad-notif-ic">${icon(SRCK[x.source_kind][1], 's4')}</span><div><b style="color:var(--ad-text)">${esc(x.name)}</b><br><span class="ad-xs ad-muted">${esc(SRCK[x.source_kind][0])}</span></div></div>` },
+      { key: 'contact', label: L('Liên hệ', 'Contact'), csv: (x) => [x.phone, x.email].filter(Boolean).join(' '), render: (x) => `<span class="ad-row nw ad-sm"><a class="ad-link" href="tel:${esc(x.phone)}">${esc(x.phone)}</a>${copyBtn(x.phone)}</span>${x.email ? `<span class="ad-xs ad-muted">${esc(x.email)}</span>` : ''}` },
+      { key: 'message', label: L('Nội dung', 'Message'), render: (x) => `<span class="ad-sm ad-trunc" style="max-width:22rem">${esc(x.message || '')}</span>${x.page ? `<span class="ad-xs ad-dim ad-trunc" style="max-width:22rem">${esc(x.page)}</span>` : ''}` },
+      { key: 'status', label: L('Trạng thái', 'Status'), render: (x) => badge(x.status, LS[x.status][0], LS[x.status][1]) },
+      { key: 'created_at', label: L('Thời gian', 'Time'), render: (x) => `<span class="ad-xs ad-nowrap" title="${dateTime(x.created_at)}">${rel(x.created_at)}</span>` },
+      { key: 'actions', label: '', cls: 'c-act', nohide: true, render: (x) => `<div class="ad-acts">${x.status !== 'contacted' ? `<button type="button" class="ad-act" data-act="contacted" title="${L('Đã Liên Hệ', 'Contacted')}">${icon('phone')}</button>` : ''}${x.status !== 'done' ? `<button type="button" class="ad-act ok" data-act="done" title="${L('Xong', 'Done')}">${icon('check')}</button>` : ''}${x.status !== 'spam' ? `<button type="button" class="ad-act err" data-act="spam" title="Spam">${icon('xCircle')}</button>` : ''}</div>` },
+    ],
+    rowClick: (x) => open(x),
+    onAction: { contacted: (x) => setSt(x, 'contacted'), done: (x) => setSt(x, 'done'), spam: (x) => setSt(x, 'spam') },
+  });
+  const base = (x) => (x.source_kind === 'fb' ? '/api/admin/fb-leads/' : '/api/admin/consult/') + x.id;
+  const setSt = async (x, s) => { const r = await api.patch(base(x), { status: s }); if (!r.ok) return toastErr(r); toast(L('Đã cập nhật', 'Updated')); table.reload(); kpis(); ctx.refreshCounts(); };
+  const open = (x) => {
+    const d = openDialog({ title: x.name, desc: `${esc(SRCK[x.source_kind][0])} · ${dateTime(x.created_at)}`, ic: SRCK[x.source_kind][1], body: `<div class="ad-stack g4"><dl class="ad-kv"><dt>${L('Điện thoại', 'Phone')}</dt><dd><a class="ad-link" href="tel:${esc(x.phone)}">${esc(x.phone)}</a> · <a class="ad-link" href="https://zalo.me/${esc(String(x.phone).replace(/^0/, '84'))}" target="_blank" rel="noopener">Zalo</a></dd>${x.email ? `<dt>Email</dt><dd><a class="ad-link" href="mailto:${esc(x.email)}">${esc(x.email)}</a></dd>` : ''}${x.telegram ? `<dt>Telegram</dt><dd>${esc(x.telegram)}</dd>` : ''}<dt>${L('Nội dung', 'Message')}</dt><dd>${esc(x.message || '—')}</dd><dt>${L('Trang / nhóm', 'Page / group')}</dt><dd>${esc(x.page || '—')}</dd><dt>${L('Tài khoản App', 'App account')}</dt><dd>${x.user_id ? `#${x.user_id}` : L('Chưa có', 'None')}</dd><dt>${L('Trạng thái', 'Status')}</dt><dd>${badge(x.status, LS[x.status][0], LS[x.status][1])}</dd></dl><div class="ad-field"><label class="ad-label">${L('Ghi chú nội bộ', 'Internal note')}</label><textarea class="ad-textarea" rows="3" data-note>${esc(x.note || '')}</textarea></div></div>`,
+      footer: `${x.email ? `<button type="button" class="ad-btn-2" data-mail>${icon('mail')}${L('Gửi email', 'Send e-mail')}</button>` : ''}<span style="flex:1"></span><button type="button" class="ad-btn-2" data-s="contacted">${L('Đã Liên Hệ', 'Contacted')}</button><button type="button" class="ad-btn-ok" data-s="done">${L('Xong', 'Done')}</button><button type="button" class="ad-btn" data-save-note>${L('Lưu ghi chú', 'Save note')}</button>` });
+    d.el.addEventListener('click', async (e) => {
+      const s = e.target.closest('[data-s]'); if (s) { await setSt(x, s.dataset.s); d.close(); }
+      if (e.target.closest('[data-save-note]')) { const r = await api.patch(base(x), { note: $('[data-note]', d.el).value }); if (!r.ok) return toastErr(r); toast(L('Đã lưu ghi chú', 'Note saved')); d.close(); table.reload(); }
+      if (e.target.closest('[data-mail]')) { d.close(); ctx.nav('/admin/broadcast?to=' + encodeURIComponent(x.email)); }
+    });
+  };
+  const kpis = async () => {
+    const [n, c, dn] = await Promise.all([api.get('/api/admin/leads', { status: 'new', per_page: 1 }), api.get('/api/admin/leads', { status: 'contacted', per_page: 1 }), api.get('/api/admin/leads', { status: 'done', per_page: 1 })]);
+    if (!ctx.alive()) return; const t = (r) => (r.ok ? listOf(r).total : 0);
+    const tot = t(n) + t(c) + t(dn);
+    $('[data-k]', el).innerHTML = kpi({ label: L('Lead mới', 'New leads'), value: t(n), ic: 'inbox', tn: t(n) ? 'warn' : '' }) + kpi({ label: L('Đang chăm sóc', 'In progress'), value: t(c), ic: 'phone', tn: 'info' }) + kpi({ label: L('Đã chốt', 'Closed'), value: t(dn), ic: 'checkCircle', tn: 'ok' }) + kpi({ label: L('Tỷ lệ chốt', 'Close rate'), value: tot ? Math.round((t(dn) / tot) * 100) + '%' : '—', ic: 'chart' });
+  };
+  kpis();
+}
+
+// ================================================================================================ /admin/broadcast
+const TPL = [['generic', L('Thông báo chung', 'General notice')], ['rebate-credited', L('Hoàn phí đã về ví', 'Rebate credited')], ['withdrawal-status', L('Trạng thái lệnh rút', 'Withdrawal status')]];
+export async function broadcast(ctx) {
+  const { el, query } = ctx;
+  const st = { to: query.get('to') ? 'one' : 'all', template: 'generic' };
+  const F = () => [
+    { name: 'to_mode', label: L('Gửi tới', 'Send to'), type: 'radio', options: [['all', L('Tất cả khách (đã xác minh, đang nhận email)', 'All customers (verified, subscribed)')], ['one', L('Một khách', 'One customer')]], span: 2, value: st.to },
+    ...(st.to === 'one' ? [{ name: 'to', label: L('Email hoặc ID khách', 'Customer e-mail or ID'), required: true, span: 2, value: query.get('to') || '' }] : []),
+    { name: 'template', label: L('Mẫu', 'Template'), type: 'select', options: TPL, value: st.template },
+    { name: 'locale', label: L('Ngôn ngữ', 'Language'), type: 'select', options: [['', L('Theo từng khách', 'Each customer\'s own')], ['vi', 'Tiếng Việt'], ['en', 'English']] },
+    ...(st.template === 'generic' ? [
+      { name: 'subject', label: L('Tiêu đề', 'Subject'), required: true, maxLen: 200, span: 2 },
+      { name: 'title', label: L('Dòng tiêu đề trong mail (tuỳ chọn)', 'Heading inside the e-mail (optional)'), maxLen: 200, span: 2 },
+      { name: 'body', label: L('Nội dung', 'Body'), type: 'textarea', required: true, maxLen: 10000, rows: 8, span: 2, hint: L('Cách đoạn bằng một dòng trống.', 'Separate paragraphs with a blank line.') },
+      { name: 'ctaLabel', label: L('Nút bấm', 'Button label'), maxLen: 60 }, { name: 'ctaUrl', label: L('Link nút', 'Button link'), type: 'url' },
+    ] : st.template === 'rebate-credited' ? [
+      { name: 'amount', label: L('Số tiền', 'Amount'), type: 'number', required: true, min: 0 }, { name: 'currency', label: L('Đơn vị', 'Currency'), value: 'USDT' }, { name: 'broker', label: L('Sàn', 'Exchange') }, { name: 'period', label: L('Kỳ', 'Period') },
+    ] : [
+      { name: 'amount', label: L('Số tiền', 'Amount'), type: 'number', required: true, min: 0 }, { name: 'status', label: L('Trạng thái', 'Status'), type: 'select', options: ['pending', 'approved', 'processing', 'completed', 'rejected', 'cancelled'].map((x) => [x, x]) }, { name: 'network', label: L('Mạng', 'Network'), value: 'TRC20' }, { name: 'txid', label: 'TxID' }, { name: 'reason', label: L('Lý do (khi từ chối)', 'Reason (when rejected)'), span: 2 },
+    ]),
+  ];
+  el.innerHTML = `${pageHeader({ title: L('Gửi Email Hàng Loạt', 'Email Broadcast'), desc: L('Gửi thông báo qua Gmail SMTP tới một khách hoặc mọi khách đang nhận email (tối đa 2.000 mỗi lượt; Gmail giới hạn khoảng 500–2.000 mail/ngày). Mỗi lượt gửi được ghi nhật ký.', 'Send a notice through Gmail SMTP to one customer or every subscribed customer (max 2,000 per send; Gmail allows roughly 500–2,000 mails a day). Every send is audit-logged.') })}
+  <div class="ad-grid ad-g-2-1" style="align-items:start"><div class="ad-stack g4"><section class="ad-fsec"><h3>${L('Soạn thông báo', 'Compose')}</h3><form class="ad-fgrid" novalidate data-f></form><div class="ad-factions" style="padding:0 1.25rem 1.25rem"><button type="button" class="ad-btn-2" data-test>${icon('user')}${L('Gửi thử cho tôi', 'Send me a test')}</button><button type="button" class="ad-btn" data-send>${icon('send')}${L('Gửi', 'Send')}</button></div></section><div data-hist></div></div>
+  <aside class="ad-stack g4" style="position:sticky;top:5rem">${card({ title: L('Xem trước', 'Preview'), body: '<div data-prev></div>' })}<div class="ad-note">${icon('info')}<p class="ad-xs">${L('Email dùng khung vàng BackComTrader (VI/EN), có link huỷ nhận. Khách tắt nhận email sẽ không nhận thông báo chung.', 'E-mails use the gold BackComTrader frame (VI/EN) with an unsubscribe link. Customers who turned e-mail off do not receive general notices.')}</p></div></aside></div>`;
+  const form = $('[data-f]', el);
+  const render = (keep = {}) => { form.innerHTML = fieldsHtml(F(), keep); form.__wired = false; wireFields(form); preview(); };
+  const vals = () => { const o = {}; $$('[name]', form).forEach((i) => { if (i.type === 'radio') { if (i.checked) o[i.name] = i.value; } else o[i.name] = i.value; }); return o; };
+  const preview = () => { const v = vals(); const body = st.template === 'generic' ? esc(v.body || L('Nội dung thông báo…', 'Your message…')) : st.template === 'rebate-credited' ? L(`Hoàn phí ${esc(v.amount || '0')} ${esc(v.currency || 'USDT')} từ ${esc(v.broker || 'sàn')} đã được cộng vào ví.`, `A ${esc(v.amount || '0')} ${esc(v.currency || 'USDT')} rebate from ${esc(v.broker || 'the exchange')} was credited to your wallet.`) : L(`Lệnh rút ${esc(v.amount || '0')} USDT: ${esc(v.status || '')}.`, `Withdrawal of ${esc(v.amount || '0')} USDT: ${esc(v.status || '')}.`); $('[data-prev]', el).innerHTML = `<div class="ad-mail-prev" style="padding:1rem"><div class="mh">BackComTrader</div><div class="mb"><p style="font-size:.75rem;color:#777;margin:0 0 .5rem">${esc(v.subject || (TPL.find((t) => t[0] === st.template) || [])[1])}</p>${v.title ? `<h3 style="margin:0 0 .5rem">${esc(v.title)}</h3>` : ''}${L('Xin chào {{tên}},', 'Hi {{name}},')}\n\n${body}${v.ctaLabel ? `<br><span class="mc">${esc(v.ctaLabel)}</span>` : ''}</div></div>`; };
+  form.addEventListener('input', preview);
+  form.addEventListener('change', (e) => { if (e.target.name === 'to_mode') { st.to = e.target.value; render(vals()); } if (e.target.name === 'template') { st.template = e.target.value; render(vals()); } });
+  const body = (v, to) => { const b = { to, template: st.template, locale: v.locale || undefined }; if (st.template === 'generic') Object.assign(b, { subject: v.subject, body: v.body, title: v.title || undefined, ctaLabel: v.ctaLabel || undefined, ctaUrl: v.ctaUrl || undefined }); else b.data = Object.fromEntries(Object.entries(v).filter(([k]) => !['to', 'to_mode', 'template', 'locale'].includes(k) && v[k] !== '' && v[k] !== null)); return b; };
+  const send = async (test) => {
+    const { values, ok } = readFields(form, F()); if (!ok) return;
+    const to = test ? (ctx.user && ctx.user.email) : st.to === 'all' ? 'all' : /^\d+$/.test(values.to) ? +values.to : values.to;
+    if (!test) { const okk = await confirm({ title: to === 'all' ? L('Gửi tới tất cả khách?', 'Send to every customer?') : L(`Gửi tới ${esc(to)}?`, `Send to ${esc(to)}?`), desc: to === 'all' ? L('Mail đi ngay, không thu hồi được. Kiểm tra lại bản xem trước.', 'Mails go out immediately and cannot be recalled. Check the preview.') : '', confirmLabel: L('Gửi', 'Send'), ic: 'send' }); if (!okk) return; }
+    const b = $(test ? '[data-test]' : '[data-send]', el); b.disabled = true;
+    const r = await api.post('/api/admin/notify', body(values, to)); b.disabled = false;
+    if (!r.ok) { if (r.status === 503) return toast(L('Chưa cấu hình gửi mail (SMTP). Xem Tích Hợp & Khoá.', 'Mail (SMTP) is not configured. See Integrations & Keys.'), 'err', 6000); if (r.errors) showErrors(form, Object.fromEntries(Object.entries(r.errors).map(([k, v]) => [k === 'to' && st.to === 'one' ? 'to' : k, (Array.isArray(v) ? v[0] : v) === 'too_many_recipients' ? L('Quá 2.000 người nhận — cần dịch vụ gửi hàng loạt', 'Over 2,000 recipients — a bulk provider is needed') : v]))); return toastErr(r); }
+    toast(test ? L('Đã gửi mail thử', 'Test e-mail sent') : L(`Đã xếp hàng ${r.data && r.data.queued} email`, `${r.data && r.data.queued} e-mails queued`)); hist();
+  };
+  el.addEventListener('click', (e) => { if (e.target.closest('[data-send]')) send(false); if (e.target.closest('[data-test]')) send(true); });
+  const hist = async () => { const r = await api.get('/api/admin/broadcasts'); const box = $('[data-hist]', el); if (!box) return; const rows = r.ok ? listOf(r, 'broadcasts').rows : []; box.innerHTML = card({ title: L('Lượt gửi gần đây', 'Recent sends'), sub: r.ok ? '' : L('Backend chưa có lịch sử gửi (GET /api/admin/broadcasts) — xem Nhật Ký Admin.', 'The backend has no send history yet (GET /api/admin/broadcasts) — see the Audit Log.'), body: rows.length ? `<ul class="ad-list">${rows.map((x) => `<li><span class="ad-notif-ic">${icon('send', 's4')}</span><div style="flex:1;min-width:0"><p class="ad-sm ad-trunc" style="color:var(--ad-text)">${esc(x.subject)}</p><p class="ad-xs ad-muted">${x.to === 'all' ? L('Tất cả khách', 'All customers') : esc(x.to)} · ${esc(x.by || '')}</p></div><span class="ad-num ad-sm">${fmt.num(x.queued)}</span><span class="ad-xs ad-dim ad-nowrap">${rel(x.created_at)}</span></li>`).join('')}</ul>` : empty(L('Chưa gửi lượt nào.', 'Nothing sent yet.'), 'send') }); };
+  render(); hist();
+}
+
+// ================================================================================================ /admin/integrations (+ /keys)
+const IC = { google_oauth: 'globe', smtp: 'mail', session: 'lock', admins: 'shieldCheck', telegram: 'send', gdrive: 'video', ga4: 'chart', binance: 'coins', okx: 'coins', exness: 'bolt', wallet_reviewers: 'eye' };
+async function loadIntegrations() {
+  const r = await api.get('/api/admin/integrations');
+  if (r.ok) return listOf(r, 'integrations').rows;
+  const h = await api.get('/api/health');
+  if (!h.ok) return null;
+  const d = h.data || {};
+  return [
+    { key: 'google_oauth', name: 'Google Sign-In (OAuth 2.0)', desc: L('Đăng nhập bằng Gmail cho App và admin.', 'Gmail sign-in for the app and admin.'), configured: d.google === 'configured', env: [{ name: 'GOOGLE_CLIENT_ID', set: d.google === 'configured' }, { name: 'GOOGLE_CLIENT_SECRET', set: d.google === 'configured' }], doc: ['google'] },
+    { key: 'smtp', name: 'Gmail SMTP (App Password)', desc: L('Email xác minh, đặt lại mật khẩu, thông báo.', 'Verification, password reset and notification e-mails.'), configured: d.mail === 'configured', env: [{ name: 'SMTP_USER', set: d.mail === 'configured' }, { name: 'SMTP_APP_PASSWORD', set: d.mail === 'configured' }], doc: ['smtp', 'gmail'] },
+  ];
+}
+export async function integrations(ctx) {
+  const { el } = ctx;
+  el.innerHTML = `${pageHeader({ title: L('Tích Hợp & Khoá', 'Integrations & Keys'), desc: L('Trạng thái từng tích hợp và khoá trong /etc/backcomtrader/api.env. Khoá bí mật không bao giờ hiện ở đây — chỉ biết đã có hay còn thiếu. Bấm "Cách lấy" để xem hướng dẫn từng bước.', 'The status of each integration and key in /etc/backcomtrader/api.env. Secrets are never shown here — only whether they are set. Click "How to get it" for step-by-step instructions.'), actions: `<a class="ad-btn-2 is-sm" href="${adminHref('/admin/integrations/keys')}" data-nav>${icon('doc')}${L('Hướng Dẫn Lấy Khoá', 'Key setup guide')}</a><button type="button" class="ad-btn-2 is-sm" data-refresh>${icon('refresh')}${L('Kiểm tra lại', 'Re-check')}</button>` })}<div data-b>${loading(6)}</div>`;
+  const draw = async () => {
+    const rows = await loadIntegrations(); if (!ctx.alive()) return;
+    const b = $('[data-b]', el);
+    if (!rows) { b.innerHTML = `<div class="ad-card">${errorBox(L('Không đọc được trạng thái tích hợp.', 'Could not read the integration status.'))}</div>`; return; }
+    const ok = rows.filter((x) => x.configured).length;
+    b.innerHTML = `<div class="ad-stack"><div class="ad-grid ad-g3">${kpi({ label: L('Đã cấu hình', 'Configured'), value: `${ok}<small>/ ${rows.length}</small>`, ic: 'checkCircle', tn: 'ok' })}${kpi({ label: L('Còn thiếu', 'Missing'), value: rows.length - ok, ic: 'alert', tn: rows.length - ok ? 'warn' : '' })}${kpi({ label: L('Biến môi trường thiếu', 'Missing env vars'), value: rows.reduce((a, x) => a + (x.env || []).filter((e) => !e.set).length, 0), ic: 'key', tn: 'err' })}</div>
+    <div class="ad-grid ad-g3">${rows.map((x) => `<article class="ad-card ad-integ ad-spot ${x.configured ? 'ok' : 'miss'}"><div class="ad-integ-h"><span class="ad-integ-ic">${icon(IC[x.key] || 'key')}</span><div style="min-width:0;flex:1"><h3 class="ad-b ad-trunc" style="color:var(--ad-text)">${esc(x.name)}</h3>${x.configured ? badge('configured', L('Đã cấu hình', 'Configured')) : badge('missing', L('Còn thiếu', 'Missing'))}</div></div><p class="ad-sm ad-muted">${esc(x.desc || '')}</p><div>${(x.env || []).map((e) => `<div class="ad-env ${e.set ? 'ok' : 'miss'}">${icon(e.set ? 'checkCircle' : 'xCircle')}<span>${esc(e.name)}</span></div>`).join('')}</div>${x.used_by && x.used_by.length ? `<p class="ad-xs ad-dim">${L('Dùng cho', 'Used by')}: ${x.used_by.map(esc).join(', ')}</p>` : ''}<a class="ad-btn-2 is-sm" style="align-self:flex-start;margin-top:auto" href="${adminHref('/admin/integrations/keys?k=' + encodeURIComponent(x.key))}" data-nav>${icon('doc')}${x.configured ? L('Xem hướng dẫn', 'View guide') : L('Cách lấy', 'How to get it')}</a></article>`).join('')}</div>
+    <div class="ad-note gold">${icon('lock')}<p class="ad-sm">${L('Đổi khoá: SSH vào VPS, sửa /etc/backcomtrader/api.env (hoặc chạy node server/setup.mjs) rồi systemctl restart backcomtrader-api. API chạy bằng Node 24 riêng tại /opt/node24/bin/node.', 'To change a key: SSH to the VPS, edit /etc/backcomtrader/api.env (or run node server/setup.mjs), then systemctl restart backcomtrader-api. The API runs on its own Node 24 at /opt/node24/bin/node.')}</p></div></div>`;
+  };
+  el.addEventListener('click', (e) => { if (e.target.closest('[data-refresh]')) draw(); });
+  draw();
+}
+export async function keysDoc(ctx) {
+  const { el, query } = ctx; const k = query.get('k');
+  const tpl = document.getElementById('ad-keys-doc');
+  const rows = (await loadIntegrations()) || [];
+  let html = tpl ? tpl.innerHTML : '';
+  if (!html) html = `<h1>${L('Hướng dẫn lấy khoá', 'Key setup guide')}</h1><p>${L('docs/KEYS.md chưa có trong bản build này. Dưới đây là danh sách khoá backend cần; mỗi khoá đặt trong /etc/backcomtrader/api.env.', 'docs/KEYS.md is not in this build yet. Below is the list of keys the backend needs; each goes in /etc/backcomtrader/api.env.')}</p>` + rows.map((x) => `<h2 id="${esc(x.key)}">${esc(x.name)}</h2><p>${esc(x.desc || '')}</p><ul>${(x.env || []).map((e) => `<li><code>${esc(e.name)}</code> — ${e.set ? L('đã có', 'set') : L('còn thiếu', 'missing')}</li>`).join('')}</ul>`).join('');
+  el.innerHTML = `${pageHeader({ title: L('Hướng Dẫn Lấy Khoá', 'Key Setup Guide'), desc: L('Nguồn: docs/KEYS.md. Từng bước lấy mọi khoá chỉ chủ sở hữu mới lấy được.', 'Source: docs/KEYS.md. Step by step for every credential only the owner can obtain.'), crumb: { href: adminHref('/admin/integrations'), label: L('Tích Hợp & Khoá', 'Integrations & Keys') } })}<div class="ad-grid" style="grid-template-columns:minmax(0,1fr) 16rem;align-items:start" data-g><article class="ad-card pad ad-doc" data-doc>${html}</article><nav class="ad-card pad" style="position:sticky;top:5rem" aria-label="${L('Mục lục', 'Contents')}"><p class="ad-nav-gh">${L('Mục lục', 'Contents')}</p><div data-toc class="ad-stack g2"></div></nav></div>`;
+  if (matchMedia('(max-width: 1023px)').matches) { $('[data-g]', el).style.gridTemplateColumns = 'minmax(0,1fr)'; $('nav', $('[data-g]', el)).style.position = 'static'; }
+  const hs = $$('[data-doc] h2, [data-doc] h3', el);
+  hs.forEach((h, i) => { if (!h.id) h.id = 'k-' + i; });
+  $('[data-toc]', el).innerHTML = hs.filter((h) => h.tagName === 'H2').map((h) => `<a class="ad-link ad-sm" href="#${esc(h.id)}">${esc(h.textContent)}</a>`).join('') || `<span class="ad-xs ad-muted">—</span>`;
+  $$('[data-doc] a[href^="#"], [data-toc] a', el).forEach((a) => a.addEventListener('click', (e) => { const t = document.getElementById(a.getAttribute('href').slice(1)); if (t) { e.preventDefault(); t.scrollIntoView({ behavior: 'smooth', block: 'start' }); } }));
+  if (k) {
+    const it = rows.find((x) => x.key === k); const kw = [k, ...((it && it.doc) || []), ...((it && it.env) || []).map((e) => e.name)].map((s) => String(s).toLowerCase());
+    const hit = hs.find((h) => kw.some((w) => h.id.toLowerCase().includes(w.replace(/_/g, '-')) || h.textContent.toLowerCase().includes(w.replace(/_/g, ' ')) || h.textContent.toLowerCase().includes(w)));
+    if (hit) { setTimeout(() => hit.scrollIntoView({ behavior: 'smooth', block: 'start' }), 120); hit.style.boxShadow = 'inset 3px 0 0 var(--ad-p)'; hit.style.paddingLeft = '.75rem'; }
+  }
+}
+
+// ================================================================================================ /admin/audit-log
+export async function auditLog(ctx) {
+  const { el } = ctx; const adv = { date_from: '', date_to: '' };
+  el.innerHTML = `${pageHeader({ title: L('Nhật Ký Admin', 'Audit Log'), desc: L('Mọi thao tác của admin: duyệt / từ chối tiền, sửa cài đặt, khoá nick, xem như khách, gửi email… Không sửa hay xoá được.', 'Every admin action: approving / rejecting money, settings changes, bans, view-as, e-mail sends… Entries cannot be edited or deleted.') })}<div data-t></div>`;
+  const ACT = [['', L('Mọi thao tác', 'All actions')], ['transaction', L('Giao dịch / rút tiền', 'Transactions / withdrawals')], ['wallet', L('Ví', 'Wallets')], ['user_exchange', L('Kết nối sàn', 'Exchange links')], ['crypto_payout', L('Hoàn phí crypto', 'Crypto rebates')], ['user', L('Khách hàng', 'Customers')], ['settings', L('Cài đặt', 'Settings')], ['broadcast', 'Email'], ['system', L('Hệ thống', 'System')], ['auth', L('Đăng nhập', 'Sign-in')]];
+  let actors = [];
+  const table = new DataTable($('[data-t]', el), {
+    id: 'audit', exportName: 'audit-log', perPage: 25, search: { placeholder: L('Tìm nội dung, đối tượng, người làm…', 'Search summary, target, actor…') },
+    filters: [{ key: 'action', label: L('Thao tác', 'Action'), options: ACT }],
+    toolbarLeft: `<input type="date" class="ad-input is-sm" style="width:auto" data-df aria-label="${L('Từ ngày', 'From')}"><input type="date" class="ad-input is-sm" style="width:auto" data-dt aria-label="${L('Đến ngày', 'To')}">`,
+    fetch: async (s) => { const r = await api.get('/api/admin/audit-log', { page: s.page, per_page: s.perPage, action: s.filters.action, search: s.q, ...adv }); if (!r.ok) return { error: errText(r, L) }; const l = listOf(r, 'logs'); actors = l.raw.actors || actors; return { rows: l.rows, total: l.total, lastPage: l.lastPage }; },
+    columns: [
+      { key: 'created_at', label: L('Thời gian', 'Time'), render: (x) => `<span class="ad-xs ad-nowrap">${dateTime(x.created_at)}</span>` },
+      { key: 'actor', label: L('Người làm', 'Actor'), render: (x) => `<span class="ad-sm">${esc(x.actor)}</span><br><span class="ad-xs ad-dim ad-mono">${esc(x.ip || '')}</span>` },
+      { key: 'action', label: L('Thao tác', 'Action'), render: (x) => `<span class="ad-tag ad-mono">${esc(x.action)}</span>` },
+      { key: 'summary', label: L('Nội dung', 'Summary'), render: (x) => `<span class="ad-sm" style="color:var(--ad-text)">${esc(x.summary)}</span>` },
+      { key: 'target', label: L('Đối tượng', 'Target'), render: (x) => `<span class="ad-mono ad-xs">${esc(x.target || '—')}</span>` },
+    ],
+    rowClick: (x) => openDialog({ title: x.summary, desc: `${esc(x.action)} · ${dateTime(x.created_at)}`, size: 'sm', body: `<dl class="ad-kv"><dt>${L('Người làm', 'Actor')}</dt><dd>${esc(x.actor)}</dd><dt>IP</dt><dd class="ad-mono">${esc(x.ip || '—')}</dd><dt>${L('Đối tượng', 'Target')}</dt><dd class="ad-mono">${esc(x.target || '—')}</dd></dl><pre class="ad-pre" style="margin-top:1rem">${esc(JSON.stringify(x.meta || {}, null, 2))}</pre>`, footer: `<button type="button" class="ad-btn-2" data-close>${L('Đóng', 'Close')}</button>` }),
+  });
+  el.addEventListener('change', (e) => { if (e.target.matches('[data-df]')) { adv.date_from = e.target.value; table.reload(); } if (e.target.matches('[data-dt]')) { adv.date_to = e.target.value; table.reload(); } });
+}
+
+export async function notFound(ctx) {
+  ctx.el.innerHTML = `${pageHeader({ title: 'Not Found' })}<div class="ad-card">${empty(L('Trang admin này không tồn tại.', 'This admin page does not exist.'), 'search', `<a class="ad-btn is-sm" href="${adminHref('/admin')}" data-nav>${icon('home')}${L('Về Trung Tâm Điều Hành', 'Back to the Control Center')}</a>`)}</div>`;
+}

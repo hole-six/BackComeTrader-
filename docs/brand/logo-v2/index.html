@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BackComTrader logo concepts v2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#08080c; --ink:#f4f2ea; --mute:#8c8a83; }
+  * { box-sizing:border-box; margin:0; }
+  body { background:#000; color:var(--ink); font-family:"Be Vietnam Pro", system-ui, sans-serif; padding:32px; }
+  h1 { font-size:22px; margin-bottom:6px; } p.sub { color:var(--mute); font-size:13px; margin-bottom:24px; }
+  .grid { display:grid; gap:20px; }
+  .card { border-radius:16px; overflow:hidden; border:1px solid #1d1d24; }
+  .banner { height:300px; display:flex; align-items:center; justify-content:center; gap:22px; }
+  .meta { display:flex; align-items:center; justify-content:space-between; gap:16px; padding:12px 18px; background:#0e0e13; font-size:13px; }
+  .meta b { font-size:15px; } .meta span { color:var(--mute); }
+  .icons { display:flex; gap:10px; align-items:center; }
+  .icons div { width:52px; height:52px; border-radius:14px; display:grid; place-items:center; }
+  .word { font-weight:900; font-size:56px; letter-spacing:-.02em; line-height:1; white-space:nowrap; }
+  .light { background:#f6f5f1 !important; }
+</style>
+</head>
+<body>
+<h1>BackComTrader: 5 hướng logo theo phong cách "mark hình học + chữ đậm"</h1>
+<p class="sub">Lấy cảm hứng từ bố cục mẫu Cashback Exchange (biểu tượng 2 màu + chữ đậm trên nền tối) nhưng không dùng hình vuông xoay/kim cương để không bị nhầm với Binance. Mỗi hướng có banner tối, banner sáng và icon app.</p>
+<div class="grid" id="g"></div>
+
+<script>
+// ---- marks (viewBox 0 0 100 100) ----
+const M = {
+  // 1. Chevron Flow: up chevron = you trade, down chevron = fee flows back
+  chevron: (a, b) => `<svg viewBox="0 0 100 100"><path d="M16 40 L50 10 L84 40" fill="none" stroke="${a}" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/><path d="M28 70 L50 90 L72 70" fill="none" stroke="${b}" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/><rect x="40" y="46" width="20" height="10" rx="5" fill="${a}"/></svg>`,
+  // 2. Return Loop B: lowercase b whose bowl is an arrow back to the stem
+  loop: (a, b) => `<svg viewBox="0 0 100 100"><path d="M30 10 V84" stroke="${a}" stroke-width="15" stroke-linecap="round"/><path d="M30 60 A24 24 0 1 1 52 84 H40" fill="none" stroke="${a}" stroke-width="15" stroke-linecap="round"/><path d="M48 72 L36 84 L48 96" fill="none" stroke="${b}" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+  // 3. Candle B: B built from two candlesticks (gold + up-green)
+  candle: (a, b) => `<svg viewBox="0 0 100 100"><rect x="18" y="8" width="8" height="84" rx="4" fill="${a}"/><rect x="34" y="14" width="34" height="32" rx="10" fill="${a}"/><rect x="34" y="52" width="42" height="34" rx="11" fill="${b}"/><path d="M51 6 V14 M51 46 V52 M55 86 V95" stroke="${a}" stroke-width="5" stroke-linecap="round"/></svg>`,
+  // 4. Coin Notch: coin with a cut-out return arrow
+  coin: (a, b) => `<svg viewBox="0 0 100 100"><circle cx="58" cy="44" r="30" fill="none" stroke="${b}" stroke-width="10"/><circle cx="42" cy="58" r="32" fill="${a}"/><path d="M42 42 A16 16 0 1 0 58 58" fill="none" stroke="#0b0b0f" stroke-width="8" stroke-linecap="round"/><path d="M34 36 L44 42 L36 50" fill="none" stroke="#0b0b0f" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+  // 5. Twin Bars: two rising rounded bars + a return swoosh underneath
+  bars: (a, b) => `<svg viewBox="0 0 100 100"><rect x="24" y="36" width="20" height="44" rx="10" fill="${b}"/><rect x="56" y="14" width="20" height="66" rx="10" fill="${a}"/><path d="M14 88 Q50 100 86 84" fill="none" stroke="${a}" stroke-width="7" stroke-linecap="round"/><path d="M14 88 l10 -8 M14 88 l12 4" stroke="${a}" stroke-width="7" stroke-linecap="round"/></svg>`,
+};
+const C = [
+  { id:'A', name:'Chevron Flow', mark:'chevron', a:'#FFC72C', b:'#FF7A45', bg:'#0b0a1a', w1:'#FFC72C', w2:'#F4F2EA',
+    idea:'Gần mẫu nhất: 2 chevron (lên = giao dịch, xuống = phí quay về), vàng + cam san hô trên nền navy tím đậm.' },
+  { id:'B', name:'Return Loop', mark:'loop', a:'#FFC72C', b:'#2DD4BF', bg:'#08121a', w1:'#FFC72C', w2:'#F4F2EA',
+    idea:'Chữ "b" có bụng là mũi tên quay về thân chữ; vàng + xanh ngọc, nền xanh đen.' },
+  { id:'C', name:'Candle B', mark:'candle', a:'#FFC72C', b:'#33D17A', bg:'#0a0d0b', w1:'#F4F2EA', w2:'#FFC72C',
+    idea:'Chữ B ghép từ 2 cây nến (vàng + xanh tăng giá): rõ chất trading.' },
+  { id:'D', name:'Twin Coins', mark:'coin', a:'#FFC72C', b:'#FF4D8D', bg:'#120a14', w1:'#FFC72C', w2:'#FF4D8D',
+    idea:'Hai đồng xu chồng nhau (vàng + viền hồng), mặt xu có mũi tên vòng hoàn tiền; tông 2 màu giống mẫu.' },
+  { id:'E', name:'Twin Bars', mark:'bars', a:'#FFC72C', b:'#7C5CFF', bg:'#0b0a18', w1:'#F4F2EA', w2:'#FFC72C',
+    idea:'2 cột tăng trưởng + đường cong hoàn phí; vàng + tím điện, hiện đại kiểu fintech.' },
+];
+const g = document.getElementById('g');
+for (const c of C) {
+  const mark = M[c.mark](c.a, c.b);
+  const word = (light) => `<div class="word"><span style="color:${light && c.w1==='#F4F2EA' ? '#141416' : (light && c.w1==='#FFC72C' ? '#B07D00' : c.w1)}">BackCom</span><span style="color:${light ? (c.w2==='#F4F2EA' ? '#141416' : (c.w2==='#FFC72C' ? '#B07D00' : c.w2)) : c.w2}">Trader</span></div>`;
+  g.insertAdjacentHTML('beforeend', `<div class="card" data-id="${c.id}">
+    <div class="banner" style="background:${c.bg}"><div style="width:110px;height:110px">${mark}</div>${word(false)}</div>
+    <div class="banner light" style="height:170px"><div style="width:76px;height:76px">${M[c.mark](c.a==='#FFC72C'?'#E0A800':c.a, c.b)}</div><div style="transform:scale(.7);transform-origin:left center">${word(true)}</div></div>
+    <div class="meta"><div><b>${c.id} · ${c.name}</b><br><span>${c.idea}</span></div>
+      <div class="icons"><div style="background:${c.bg}"><div style="width:34px;height:34px">${mark}</div></div><div style="background:${c.a}"><div style="width:34px;height:34px">${M[c.mark]('#141416', '#141416')}</div></div><div style="background:#fff;border:1px solid #ddd"><div style="width:34px;height:34px">${M[c.mark]('#E0A800', c.b)}</div></div></div></div>
+  </div>`);
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,1971 @@
+{
+ "generated": "2026-12-01",
+ "source": "app.backcom.io admin panel, reconstructed statically from public /_next/static chunks (docs/research/rea/admin/src) plus shared app chunks (docs/research/rea/app/src). No admin page or API was called.",
+ "base": "Same-origin /api (axios baseURL \"/api\"); paths below include the /api prefix. Envelope {success, message, data}; errors {success:false, message, errors?}. Auth = Bearer token cookie in the source; BackComTrader uses its session cookie (src/api/auth.md).",
+ "roles": {
+  "admin": "user.role === \"admin\" — full panel",
+  "root admin": "the single owner account; server-side check, UI shows \"Chỉ root admin…\" on 403",
+  "editor": "user.role === \"editor\" — only /admin/site/* (drafts, no publishing, no money/link/code fields)",
+  "wallet reviewer": "emails in env WALLET_REVIEWERS"
+ },
+ "pagination": "{current_page, last_page | total_pages, total, per_page}; list payloads put rows under a resource key (users, transactions, user_exchanges, events, reward_inventories) or data",
+ "moneyOps": "Every wallet-moving action by an admin needs a 6-digit code mailed to the root admin, bound to the amount/row count, valid 10 min (wallet adjust, crypto batch approve, exness turbo pay, affiliate import).",
+ "count": 139,
+ "endpoints": [
+  {
+   "method": "GET",
+   "path": "/api/admin/dashboard/home",
+   "screen": "/admin",
+   "role": "admin",
+   "response": {
+    "data": {
+     "pending": "{withdrawals:{count,total,oldest_at,href}, crypto_batches:{count,total,exchanges[],href}, crypto_connections:{count,oldest_at,href}, forex_connections:{count,oldest_at,href}, failed_jobs_24h}",
+     "today": "{cashback, paid_out:{value,prev,requests}, new_users:{value,prev,logged_in}, new_connections}",
+     "flow_30d": "[{date, in, out}]",
+     "by_exchange": "[{exchange, logo, cashback, users}]",
+     "recent": "[{kind:new_user|transaction|connection, ...}]",
+     "lifetime": "{customers, active_connections, total_volume, total_cashback, backcom_paid, exchange_rebated} (cache 5 min)",
+     "monthly": "[{month, volume, cashback}]"
+    }
+   },
+   "evidence": [
+    "src/chunks/pages/admin-af6ca83c810e08ba.js:1:31460",
+    "pretty/pages_admin-af6ca83c810e08ba.js:792"
+   ],
+   "notes": "Loaded together with /admin/transactions/overview?range=30d via Promise.allSettled; KPI cards compare with yesterday."
+  },
+  {
+   "method": "GET",
+   "path": "/api/admin/dashboard/forex",
+   "screen": "/admin",
+   "role": "admin",
+   "response": {
+    "data": {
+     "totals": {
+      "rebate": "number",
+      "rebate_delta": "number",
+      "lots": "number",
+      "lots_delta": "number",
+      "connections": "int",
+      "pending": "int",
+      "linked_share": "0..1"
+     },
+     "series": "[{date, by broker rebate}]",
+     "brokers": "[{name,logo,rebate,lots,trades,per_lot,linked_lots,peak_accounts,last_sync,synced}]",
+     "top": "[{email,name,lots,rebate}]"
+    }
+   },
+   "evidence": [
+    "src/chunks/pages/admin-af6ca83c810e08ba.js:1:21441"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/admin/analytics/ga",
+   "screen": "/admin",
+   "role": "admin",
+   "request": {
+    "query": {
+     "part": "realtime|week"
+    }
+   },
+   "response": {
+    "data": "realtime: {active_users, per_minute[30], countries[]} | week: {users, sessions, new_users, sources[], countries[]} | {error, property_id} when GA4 is not configured"
+   },
+   "evidence": [
+    "src/chunks/pages/admin-af6ca83c810e08ba.js:1:13997"
+   ],
+   "notes": "Server needs GA4_PROPERTY_ID + GA_SERVICE_ACCOUNT_FILE; UI shows a 3-step setup card when missing. Realtime refreshes every 30 s."
+  },
+  {
+   "method": "GET",
+   "path": "/api/admin/system",
+   "screen": "/admin, /admin/system",
+   "role": "admin",
+   "request": {
+    "query": {
+     "light": "1? (dashboard widget)"
+    }
+   },
+   "response": {
+    "data": "{server:{cpu,ram,disk,load,uptime,node,build}, db:{ok,ms}, redis:{ok|null}, queue:{waiting,running,stuck,failed_24h,last_error}, crypto_exchanges:[{exchange,api_ok,checked_at,daily_numbers,payout_mode:approve|auto|import,last_batch,status}], forex:[{broker,configured,ok,last_sync}], sessions:[{provider:binance,state,logged_in_at,last_used_at,expires_at,last_error}]}"
+   },
+   "evidence": [
+    "src/chunks/pages/admin/system-10ee50043ad3417f.js:1:45421",
+    "src/chunks/pages/admin-af6ca83c810e08ba.js:1:9661"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/admin/system/live",
+   "screen": "/admin/system",
+   "role": "admin",
+   "response": {
+    "data": "{cpu, ram, net:{rx,tx}, db_ms, queue}"
+   },
+   "notes": "Polled every 3 s (timeout 8 s); after N consecutive failures the UI shows \"Mất kết nối\" and plays an alarm.",
+   "evidence": [
+    "src/chunks/pages/admin/system-10ee50043ad3417f.js:1:14207"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/admin/system/history",
+   "screen": "/admin/system",
+   "role": "admin",
+   "request": {
+    "query": {
+     "range": "5m|1h|24h|7d"
+    }
+   },
+   "evidence": [
+    "src/chunks/pages/admin/system-10ee50043ad3417f.js:1:13406"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/admin/system/jobs",
+   "screen": "/admin/system",
+   "role": "admin",
+   "request": {
+    "query": {
+     "part": "logs?",
+     "job": "string?",
+     "level": "error|warn?",
+     "q": "string?",
+     "limit": "300"
+    }
+   },
+   "response": {
+    "data": "jobs: [{key,job,desc,enabled,next_run_at,last_run:{at,ok,error},runs_24h,errors_24h,queued}] | logs: [{at,job,level,msg}]"
+   },
+   "evidence": [
+    "src/chunks/pages/admin/system-10ee50043ad3417f.js:1:23938",
+    "src/chunks/pages/admin/system-10ee50043ad3417f.js:1:24121"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/admin/system/jobs",
+   "screen": "/admin/system",
+   "role": "admin",
+   "request": {
+    "body": {
+     "key": "string",
+     "action": "run|enable|disable"
+    }
+   },
+   "confirm": [
+    "\"Chạy {job} ngay bây giờ?\"",
+    "\"Tắt lịch {job}?\\n{desc}\\n\\nTới giờ worker sẽ bỏ qua job này cho tới khi bật lại.\""
+   ],
+   "evidence": [
+    "src/chunks/pages/admin/system-10ee50043ad3417f.js:1:23430"
+   ]
+  },
+  {
+   "method": "GET|POST|DELETE",
+   "path": "/api/admin/system/web-sessions/binance[/...]",
+   "screen": "/admin/system",
+   "role": "admin",
+   "notes": "Binance web session for referral numbers: QR login states starting|waiting|scanned|confirming|verify|success|expired|error|cancelled; manual cookie/token/csrf/user-agent import (stored encrypted); check; delete (confirm).",
+   "evidence": [
+    "pretty/pages_admin_system-10ee50043ad3417f.js:649"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/admin/users",
+   "screen": "/admin/users",
+   "role": "admin",
+   "request": {
+    "query": {
+     "page": "int",
+     "per_page": "20",
+     "sort_by": "created_at|last_login_at|email",
+     "sort_direction": "asc|desc",
+     "status": "active|inactive|suspended|pending|deleted?",
+     "tier": "basic|vip?",
+     "segment": "new7|unverified|no_exchange|has_cashback|has_balance|dormant?",
+     "email": "string? (search by email)",
+     "name": "string? (search by name)"
+    }
+   },
+   "response": {
+    "data": {
+     "users": "[User row: id,name,first_name,email,avatar,role,status,country,tier,email_verified_at,two_factor_enabled,telegram_username,zalo,facebook,address,exchanges_count,approved_exchanges_count,forex_connections,trading_volume,total_backcom_cashback_amount,total_exchange_cashback_amount,wallet_balance,last_login_at,created_at,ban:{reason,at}|null]",
+     "pagination": "Pagination"
+    }
+   },
+   "evidence": [
+    "digest-app/9208-172485639e9fbc1d.js.txt (module 99208 @1:292)",
+    "pretty/pages_admin_users-387f13fe2ff54e9f.js:1755-1800"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/admin/users/select",
+   "screen": "user picker (searchUsersForSelect in _app service)",
+   "role": "admin",
+   "request": {
+    "query": {
+     "q": "string?",
+     "limit": "20"
+    }
+   },
+   "response": {
+    "data": "[{id,name,email,...}]"
+   },
+   "evidence": [
+    "../app/pretty/pages__app-c6588b38bce51d0f.js:5459-5466"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/admin/dashboard",
+   "screen": "legacy dashboard service (not called by the current /admin page)",
+   "role": "admin",
+   "evidence": [
+    "digest-app/9208 module 99208 @1:4784"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/admin/users/overview",
+   "screen": "/admin/users",
+   "role": "admin",
+   "response": {
+    "data": "{total, vip, new:{d7,d30}, signups:[{date,count}](30d), active:{d7, dormant30}, wallets:{total, holders, max}, verified, twofa, telegram, funnel:[{key,label,count}], countries:[{code,count}], top:[{id,email,name,backcom_cashback}]}"
+   },
+   "evidence": [
+    "src/chunks/pages/admin/users-387f13fe2ff54e9f.js:1:83813"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/admin/users/{id}",
+   "screen": "/admin/users (detail modal)",
+   "role": "admin",
+   "evidence": [
+    "digest-app/9208 module 99208 @1:1001"
+   ]
+  },
+  {
+   "method": "PUT",
+   "path": "/api/admin/users/{id}",
+   "screen": "/admin/users",
+   "role": "admin (role change: root admin only)",
+   "request": {
+    "body": "{first_name≤100,last_name≤100,gender:male|female|other,birth,country≤10,phone≤20,email_notifications:bool,tier:basic|vip1|vip2|vip3,status:active|inactive|suspended,role:user|admin|editor,zalo≤20(phone),facebook≤500(facebook URL),address≤500}"
+   },
+   "notes": "Editor toggle sends {role:\"editor\"|\"user\"} after window.confirm.",
+   "confirm": [
+    "\"Cấp quyền biên tập viên website cho {email}? Người này vào được mục Website trong admin (soạn nội dung, không xuất bản, không sửa tiền/link/mã).\"",
+    "\"Gỡ quyền biên tập viên của {email}?\""
+   ],
+   "evidence": [
+    "src/chunks/pages/admin/users-387f13fe2ff54e9f.js:1:85241",
+    "digest/pages_admin_users-387f13fe2ff54e9f.js.txt (validation strings)"
+   ]
+  },
+  {
+   "method": "DELETE",
+   "path": "/api/admin/users/{id}",
+   "screen": "service only",
+   "role": "admin",
+   "evidence": [
+    "digest-app/9208 module 99208 @1:1731"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/admin/users/{id}/attribution",
+   "screen": "/admin/users (Signup Source)",
+   "role": "admin",
+   "response": {
+    "data": "{method:email|google|telegram, first:{source,medium,campaign,landing,at}, last:{...}} | null"
+   },
+   "evidence": [
+    "src/chunks/pages/admin/users-387f13fe2ff54e9f.js:1:30343"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/admin/users/{id}/email",
+   "screen": "/admin/users (Đổi Email)",
+   "role": "root admin",
+   "request": {
+    "body": {
+     "email": "valid, != current",
+     "reason": "string ≥3 (presets: Khách Mất Email Cũ | Khách Gõ Nhầm Email | Khách Yêu Cầu Đổi)"
+    }
+   },
+   "notes": "Signs the user out everywhere; next login needs a 6-digit code sent to the new email.",
+   "evidence": [
+    "src/chunks/pages/admin/users-387f13fe2ff54e9f.js:1:32413"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/admin/users/{id}/ban",
+   "screen": "/admin/users (ban dialog)",
+   "role": "admin",
+   "response": {
+    "data": "{banned, reason, note, at, by, history:[{action:ban|unban, reason, note, at, by}]}"
+   },
+   "evidence": [
+    "src/chunks/pages/admin/users-387f13fe2ff54e9f.js:1:75041"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/admin/users/{id}/ban",
+   "screen": "/admin/users",
+   "role": "admin",
+   "request": {
+    "body": {
+     "action": "ban|unban",
+     "reason": "string ≥3 on ban (presets: Giả Mạo Backcom.io | Lừa Đảo Khách | Spam / Quảng Cáo | Gian Lận Hoàn Phí | Nick Ảo / Nick Trùng)",
+     "note": "string? (optional)"
+    }
+   },
+   "notes": "Ban = immediate logout, blocks password/Google/Telegram login; wallet and connections kept.",
+   "evidence": [
+    "src/chunks/pages/admin/users-387f13fe2ff54e9f.js:1:75912"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/admin/users/{id}/view-as",
+   "screen": "/admin/users",
+   "role": "root admin",
+   "response": {
+    "data": {
+     "token": "string (30-minute read-only impersonation)"
+    }
+   },
+   "notes": "Opens about:blank then navigates to the user dashboard via /view-as; user side ends with POST /api/view-as/end.",
+   "evidence": [
+    "src/chunks/pages/admin/users-387f13fe2ff54e9f.js:1:81152"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/admin/users/{id}/cashback-withdrawal-history",
+   "screen": "service",
+   "role": "admin",
+   "request": {
+    "query": {
+     "per_page": "int"
+    }
+   },
+   "evidence": [
+    "digest-app/9208 module 99208 @1:17588"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/admin/wallets",
+   "screen": "service",
+   "role": "admin",
+   "request": {
+    "query": {
+     "page": "int",
+     "per_page": "15"
+    }
+   },
+   "evidence": [
+    "digest-app/5404 module 80613 @1:22846"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/admin/wallets/{id}",
+   "role": "admin",
+   "evidence": [
+    "digest-app/5404 @1:23392"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/admin/wallets/user/{userId}",
+   "screen": "/admin/user-exchanges",
+   "role": "admin",
+   "response": {
+    "data": "Wallet {id,user_id,balance,currency:USDT,...}"
+   },
+   "evidence": [
+    "digest-app/5404 @1:25412"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/admin/wallets",
+   "screen": "/admin/user-exchanges (Tạo ví)",
+   "role": "admin",
+   "request": {
+    "body": {
+     "user_id": "int"
+    }
+   },
+   "response": "201|200 {data: Wallet}",
+   "evidence": [
+    "digest-app/5404 @1:25983"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/admin/wallets/users",
+   "screen": "/admin/user-exchanges",
+   "role": "admin",
+   "request": {
+    "body": {
+     "user_ids": "int[]"
+    }
+   },
+   "response": {
+    "data": "Wallet[]"
+   },
+   "evidence": [
+    "digest-app/5404 @1:26596"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/admin/wallets/{id}/adjust-code",
+   "screen": "/admin/user-exchanges (Cộng / trừ ví)",
+   "role": "root admin",
+   "request": {
+    "body": {
+     "direction": "credit|deduct",
+     "amount": "string (abs value)",
+     "user_exchange_id": "int",
+     "note": "string"
+    }
+   },
+   "response": {
+    "data": {
+     "sent_to": "masked root-admin email"
+    }
+   },
+   "evidence": [
+    "pretty/pages_admin_user-exchanges-5b70fc8ceb209208.js:356-358"
+   ]
+  },
+  {
+   "method": "PUT",
+   "path": "/api/admin/wallets/{id}",
+   "screen": "/admin/user-exchanges",
+   "role": "root admin",
+   "request": {
+    "body": {
+     "amount": "string (abs)",
+     "user_exchange_id": "int",
+     "note": "string ≤500 (required)",
+     "request_id": "string (idempotency key)",
+     "email_code": "6 digits",
+     "type": "cashback (credit) | withdraw (deduct)"
+    }
+   },
+   "response": "200 {data: Wallet} | 409 already applied (same request_id) | 4xx bad/expired code",
+   "notes": "Code valid 10 min; 409 → toast \"This adjustment was already submitted and applied once…\" and the wallet is reloaded.",
+   "evidence": [
+    "pretty/pages_admin_user-exchanges-5b70fc8ceb209208.js:345-350"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/admin/transactions",
+   "screen": "/admin/transactions, /admin/requests",
+   "role": "admin",
+   "request": {
+    "query": {
+     "page": "int",
+     "per_page": "int (15 default; requests page 15)",
+     "type": "cashback|withdraw|deposit|referral_reward?",
+     "status": "pending|approved|completed|rejected?",
+     "username": "string?",
+     "address": "string?",
+     "date_from": "YYYY-MM-DD?",
+     "date_to": "YYYY-MM-DD?",
+     "exchange_id": "int?",
+     "network": "string? (requests page)",
+     "sort_by": "created_at|amount|…",
+     "sort_order": "asc|desc"
+    }
+   },
+   "response": {
+    "data": {
+     "transactions": "[Transaction {id,type,amount,status,note,onchain_transaction_id,user:{id,name,username,email},exchange:{id,name,logo}|null,user_exchange_uuid,whitelist_address:{network,address}|null,detail,created_at,updated_at}]",
+     "pagination": "Pagination"
+    }
+   },
+   "evidence": [
+    "digest-app/9208 @1:5507",
+    "pretty/pages_admin_transactions-cb483a675cdbdf5c.js:637",
+    "pretty/pages_admin_requests-a6bab3f41fb5e7c0.js:771"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/admin/transactions/overview",
+   "screen": "/admin, /admin/transactions",
+   "role": "admin",
+   "request": {
+    "query": {
+     "range": "7d|30d|90d|12m|all"
+    }
+   },
+   "response": {
+    "data": "{totals by type (cashback, withdraw, referral_reward, deposit), status counts, by_exchange:[{id,name,logo,amount}], top_users:[{username,amount}], daily:[{date,in,out}]}"
+   },
+   "notes": "Selected range persisted in localStorage key bc.adminTxRange.",
+   "evidence": [
+    "src/chunks/pages/admin/transactions-cb483a675cdbdf5c.js:1:27963"
+   ]
+  },
+  {
+   "method": "PATCH",
+   "path": "/api/admin/transactions/{id}/status",
+   "screen": "/admin/requests, /admin/requests/[id], /admin/transactions",
+   "role": "admin (audit-gated: large/high-risk withdrawals only from the audit page when settings withdraw.audit is on)",
+   "request": {
+    "body": {
+     "status": "approved|rejected (UI sends only these two; completed is set server-side/on-chain)",
+     "onchain_transaction_id": "string 1..255 (required to approve a withdrawal from the requests dialog)",
+     "note": "string ≤1000 (reject reason shown to the user)"
+    }
+   },
+   "notes": "Reject of a withdrawal refunds the wallet. Bulk approve/reject in /admin/transactions loops this call per id and skips non-pending rows.",
+   "confirm": [
+    "Approve this transaction? — The user will be notified that the transaction was approved.",
+    "Reject this transaction? — Rejected withdrawals are refunded to the user's wallet. This cannot be undone."
+   ],
+   "evidence": [
+    "digest-app/9208 @1:6169",
+    "pretty/pages_admin_requests-a6bab3f41fb5e7c0.js:890",
+    "pretty/4105-7b9c7682f621be47.js:8-9"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/admin/transactions/export-monthly-report",
+   "screen": "/admin/transactions (Xuất báo cáo)",
+   "role": "admin",
+   "request": {
+    "query": {
+     "start_date": "YYYY-MM-01",
+     "end_date": "YYYY-MM-last"
+    }
+   },
+   "response": "blob (.xlsx: cashback, withdrawal and bonus data)",
+   "evidence": [
+    "digest-app/9208 @1:18271"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/admin/payout-audit/overview",
+   "screen": "/admin/requests",
+   "role": "admin",
+   "response": {
+    "data": "{pending:{count,total,oldest_at,by_network:[{network,count,total}],risk_levels:{high,medium,low}}, status:{pending|approved|completed|rejected:{count,total}}, paid:{d7,d30,daily:[{date,total,count}]}, rejected_30d, risk:{[txId]:{score,level,top[]}}}"
+   },
+   "evidence": [
+    "src/chunks/pages/admin/requests-a6bab3f41fb5e7c0.js:1:35891"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/admin/payout-audit/risk",
+   "screen": "/admin/requests",
+   "role": "admin",
+   "request": {
+    "body": {
+     "ids": "int[] (visible rows without a score)"
+    }
+   },
+   "response": {
+    "data": {
+     "risk": "{[id]:{score:0..100, level:high|medium|low, top:string[]}}"
+    }
+   },
+   "evidence": [
+    "src/chunks/pages/admin/requests-a6bab3f41fb5e7c0.js:1:36439"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/admin/payout-audit/{id}",
+   "screen": "/admin/requests (side panel), /admin/requests/[id]",
+   "role": "admin",
+   "request": {
+    "query": {
+     "mark": "1? (full audit page; records that the audit was opened)"
+    }
+   },
+   "response": {
+    "data": "{request:{id,amount,status,network,address,created_at,wallet_added_at,onchain_transaction_id,note}, user:{id,name,email,age_days,country,created_at,email_verified,two_factor,last_login_at,last_login_ip,referred_by:{id,email},status}, risk:{score,level,flags:[{severity:high|medium|low,code,title,detail}]}, ledger:{by_type[],cash_redeem_total,withdraw_held_total,expected_balance,wallet_balance,wallet_count,diff,tolerance,matched}, cashback:{total,count,by_exchange:[{exchange,count,fee,cashback,volume}],rows:[{date,source,exchange,uid,period,fee,amount}]}, withdrawals:{count,total_paid,median_prior,rows[]}, monthly:[{month,in,out}], connections[], addresses[], linked:{address_shared_users[],address_withdraw_users[],same_ip_users[],shared_exchange_uids[]}, generated_at}"
+   },
+   "notes": "Risk score: each High flag +30, Medium +12, Low +4, capped at 100. Read-only; approve/reject still use PATCH transactions status.",
+   "evidence": [
+    "src/chunks/pages/admin/requests/[id]-3085bc4866423888.js:1:8125",
+    "pretty/pages_admin_requests_[id]-3085bc4866423888.js"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/admin/proof-of-reserve",
+   "screen": "/admin/requests (Proof of Reserve card)",
+   "role": "admin",
+   "response": {
+    "data": "{updated_at, reserve_total, customer_wallets_total, coverage, exchanges:[{exchange,exchange_logo,balance,share}]}"
+   },
+   "evidence": [
+    "digest-app/9208 @1:16838"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/admin/networks",
+   "role": "admin",
+   "evidence": [
+    "digest-app/9208 @1:6847"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/admin/brokers",
+   "screen": "/admin/exchanges (filter), exchanges add",
+   "role": "admin",
+   "evidence": [
+    "digest-app/9208 @1:7468"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/admin/wallet-reviews",
+   "screen": "/admin/wallet-reviews",
+   "role": "wallet reviewer (email in .env WALLET_REVIEWERS)",
+   "request": {
+    "query": {
+     "status": "pending|awaiting_video|approved|rejected|expired"
+    }
+   },
+   "response": {
+    "data": "{gdrive:{connected,email,configured}, items:[{id,status,user:{id,email,name},network,address,code,video:{seconds,size_mb}|null,approved_uids:[{exchange,uid}],shared_with_accounts:int,decided_at,reason}]}"
+   },
+   "evidence": [
+    "src/chunks/pages/admin/wallet-reviews-c8d0efec934deb09.js:1:12750"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/admin/wallet-reviews/{id}/video",
+   "screen": "/admin/wallet-reviews",
+   "role": "wallet reviewer",
+   "response": "blob (video, streamed from Google Drive; access is logged), timeout 600 s",
+   "evidence": [
+    "src/chunks/pages/admin/wallet-reviews-c8d0efec934deb09.js:1:7289"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/admin/wallet-reviews/{id}/decide",
+   "screen": "/admin/wallet-reviews",
+   "role": "wallet reviewer",
+   "request": {
+    "body": {
+     "approve": "bool",
+     "reason": "string (required when approve=false; shown to the customer)"
+    }
+   },
+   "notes": "Approve button enabled only after the video was played and all 4 checklist boxes are ticked.",
+   "evidence": [
+    "src/chunks/pages/admin/wallet-reviews-c8d0efec934deb09.js:1:7626"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/admin/integrations/gdrive/connect",
+   "screen": "/admin/wallet-reviews",
+   "role": "admin",
+   "response": {
+    "data": {
+     "url": "Google OAuth URL"
+    }
+   },
+   "notes": "Return query ?gdrive=ok|denied|expired|invalid|error → toast.",
+   "evidence": [
+    "src/chunks/pages/admin/wallet-reviews-c8d0efec934deb09.js:1:13233"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/admin/crypto-payouts",
+   "screen": "/admin/crypto-payouts",
+   "role": "admin",
+   "response": {
+    "data": "[Batch {id,period,exchange,status:pending|approved|rejected,users,volume,commission,backcom_amount,built_at,processed_at}]"
+   },
+   "evidence": [
+    "src/chunks/pages/admin/crypto-payouts-354dee2c6cb803df.js:1:8816"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/admin/crypto-payouts/{id}",
+   "screen": "/admin/crypto-payouts",
+   "role": "admin",
+   "response": {
+    "data": "Batch + {split:{exchange_pct,backcom_pct,commission_to_fee_divisor}, rows:[{user,uid,volume,commission,fee,exchange_rebate,backcom_credit,status:credited|duplicate_period|skipped|error|held|recorded}]}"
+   },
+   "evidence": [
+    "src/chunks/pages/admin/crypto-payouts-354dee2c6cb803df.js:1:9233"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/admin/crypto-payouts",
+   "screen": "/admin/crypto-payouts (Tổng kết tuần trước)",
+   "role": "admin",
+   "request": {
+    "body": {
+     "exchange": "string (e.g. MEXC)"
+    }
+   },
+   "evidence": [
+    "src/chunks/pages/admin/crypto-payouts-354dee2c6cb803df.js:1:12158"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/admin/crypto-payouts/{id}/approve-code",
+   "screen": "/admin/crypto-payouts",
+   "role": "root admin",
+   "response": {
+    "data": {
+     "sent_to": "email"
+    }
+   },
+   "evidence": [
+    "src/chunks/pages/admin/crypto-payouts-354dee2c6cb803df.js:1:10550"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/admin/crypto-payouts/{id}",
+   "screen": "/admin/crypto-payouts",
+   "role": "root admin for approve",
+   "request": {
+    "body": {
+     "action": "approve|reject|rebuild",
+     "email_code": "6 digits (approve only)"
+    }
+   },
+   "confirm": [
+    "Duyệt và cộng tiền? — Cộng tổng {amount} vào ví {n} khách ({exchange}). Không hoàn tác được.",
+    "Từ chối đợt này? — Đợt sẽ bị khoá, không cộng tiền."
+   ],
+   "evidence": [
+    "src/chunks/pages/admin/crypto-payouts-354dee2c6cb803df.js:1:10857",
+    "src/chunks/pages/admin/crypto-payouts-354dee2c6cb803df.js:1:15169"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/admin/exness-turbo",
+   "screen": "/admin/exness-turbo",
+   "role": "admin",
+   "response": {
+    "data": "[Period {period:YYYY-MM, status:calculating|ended|locked|paid, users, orders, lots, rebate, pay_customers, exness_estimate, due_at}]"
+   },
+   "evidence": [
+    "src/chunks/pages/admin/exness-turbo-c4b9e51505a4dd2e.js:1:8597"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/admin/exness-turbo/{period}",
+   "screen": "/admin/exness-turbo",
+   "role": "admin",
+   "request": {
+    "query": {
+     "user": "int? (order drill-down, latest 1,000 orders)"
+    }
+   },
+   "response": {
+    "data": "Period + rows:[{payout_id,user,orders,period_reward,carry,pay,status:provisional|awaiting|held|carried|paid,flags:[big|ultra_short],hold_reason}] | orders:[{closed_at,account,symbol,hold_seconds,tier,reward}]"
+   },
+   "evidence": [
+    "src/chunks/pages/admin/exness-turbo-c4b9e51505a4dd2e.js:1:9142"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/admin/exness-turbo",
+   "screen": "/admin/exness-turbo",
+   "role": "admin",
+   "request": {
+    "body": {
+     "action": "rescan"
+    }
+   },
+   "notes": "Button \"Quét Lại Từ 01/11\".",
+   "evidence": [
+    "src/chunks/pages/admin/exness-turbo-c4b9e51505a4dd2e.js:1:11832"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/admin/exness-turbo/{period}/pay-code",
+   "role": "root admin",
+   "evidence": [
+    "src/chunks/pages/admin/exness-turbo-c4b9e51505a4dd2e.js:1:10030"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/admin/exness-turbo/{period}",
+   "screen": "/admin/exness-turbo",
+   "role": "admin; pay = root admin",
+   "request": {
+    "body": {
+     "action": "lock|reopen|pay|hold|release",
+     "email_code": "pay only",
+     "payout_id": "hold/release",
+     "reason": "hold (hidden from customer)"
+    }
+   },
+   "evidence": [
+    "src/chunks/pages/admin/exness-turbo-c4b9e51505a4dd2e.js:1:20092",
+    "src/chunks/pages/admin/exness-turbo-c4b9e51505a4dd2e.js:1:21471"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/admin/affiliate-data",
+   "screen": "/admin/affiliate-data",
+   "role": "admin",
+   "request": {
+    "query": {
+     "exchange_id": "int (required to show data)",
+     "sort_by": "total_refs|total_volume",
+     "sort_order": "asc|desc",
+     "per_page": "int",
+     "page": "int",
+     "search": "string?"
+    }
+   },
+   "response": {
+    "data": "[{inviter:{id,name,email,referral_code}, total_refs, total_volume, total_cashback, total_acc_fee}] + pagination"
+   },
+   "evidence": [
+    "digest-app/9208 @1:19632"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/admin/affiliate-data/{inviterId}",
+   "screen": "/admin/affiliate-data (detail modal)",
+   "role": "admin",
+   "request": {
+    "query": {
+     "exchange_id": "int?"
+    }
+   },
+   "response": {
+    "data": "{inviter, summary:{total_refs,total_volume,total_cashback,total_acc_fee}, user_exchanges:[{exchange,uid,trading_volume,acc_fee,affiliate_data_count}]}"
+   },
+   "evidence": [
+    "digest-app/9208 @1:20301"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/admin/affiliate-data/sync/{exchangeId}",
+   "screen": "/admin/affiliate-data",
+   "role": "admin",
+   "evidence": [
+    "digest-app/9208 @1:20962"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/admin/affiliate/preview-excel",
+   "screen": "/admin/affiliate-import",
+   "role": "admin",
+   "request": {
+    "body": "multipart: file (.xlsx/.xls/.csv ≤10MB), exchange_id, import_time_from, import_time_to"
+   },
+   "response": {
+    "data": "{rows:[{row,uid,fee_profit,trading_volume,status,user,fee_change,wallet_amount,cashback,duplicate:{current_total,new_total,found_in}}], totals:{rows,valid,will_update,issues,volume,cashback}}"
+   },
+   "evidence": [
+    "digest-app/9208 @1:14517"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/admin/affiliate/import-code",
+   "screen": "/admin/affiliate-import",
+   "role": "root admin",
+   "notes": "Code bound to total amount + row count.",
+   "evidence": [
+    "digest-app/9208 @1:15222"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/admin/affiliate/import-excel",
+   "screen": "/admin/affiliate-import",
+   "role": "root admin",
+   "request": {
+    "body": "multipart: same as preview + email_code"
+   },
+   "response": {
+    "data": "{imported, duplicate_period, skipped, failed, wallet_credited, users_credited, rows:[...], failed_rows:[{row,uid,user,wallet_added,reason,existing_range,found_on_exchange}]}"
+   },
+   "notes": "Failed rows are rolled back; re-importing the same file skips imported rows as duplicate period.",
+   "evidence": [
+    "digest-app/9208 @1:16180"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/admin/exchanges",
+   "screen": "/admin/exchanges",
+   "role": "admin",
+   "request": {
+    "query": {
+     "paginate": "false?",
+     "broker_id": "?",
+     "status": "active|inactive?",
+     "broker_type": "crypto|forex?",
+     "sort_by": "created_at|name",
+     "sort_direction": "asc|desc",
+     "created_from": "?",
+     "created_to": "?",
+     "per_page": "int",
+     "search": "string?"
+    }
+   },
+   "evidence": [
+    "digest-app/2039 module 32039 @1:8864"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/admin/exchanges/filter",
+   "screen": "/admin/user-exchanges, user-forex-exchanges (filter dropdown)",
+   "role": "admin",
+   "evidence": [
+    "digest-app/2039 @1:13364"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/admin/exchanges/{id}",
+   "screen": "/admin/exchanges/edit/[id]",
+   "role": "admin",
+   "evidence": [
+    "digest-app/2039 @1:10317"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/admin/exchanges",
+   "screen": "/admin/exchanges/add",
+   "role": "admin",
+   "request": {
+    "body": "multipart/JSON Exchange form: name*, status:active|inactive, broker_type:crypto|forex, allow_connect:bool, broker_id, description≤5000, auto_rate, auto_profit, manual_rate, manual_profit (≥0), spot_maker_fee, spot_taker_fee, future_maker_fee, future_taker_fee (0..100), rating (0..5), volume_24h, active_trader:int, detail≤5000, auto_link, manual_link, ref_code≤255, tutorial_url, uuid_guide_url, api_key, api_secret, api_passphrase, api_config (JSON), api_url, connection_fields:[{name,label,type,required}], logo"
+   },
+   "evidence": [
+    "digest-app/2039 @1:5988",
+    "pretty/4270-4f87c16b4879c14a.js:40-49"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/admin/exchanges/{id}?_method=PUT",
+   "screen": "/admin/exchanges/edit/[id]",
+   "role": "admin",
+   "notes": "Laravel method spoofing (multipart).",
+   "evidence": [
+    "digest-app/2039 @1:11000"
+   ]
+  },
+  {
+   "method": "PUT",
+   "path": "/api/admin/exchanges/{id}",
+   "role": "admin",
+   "evidence": [
+    "digest-app/2039 @1:6684"
+   ]
+  },
+  {
+   "method": "PATCH",
+   "path": "/api/admin/exchanges/{id}/status",
+   "screen": "/admin/exchanges (status pill)",
+   "role": "admin",
+   "request": {
+    "body": {
+     "status": "active|inactive"
+    }
+   },
+   "evidence": [
+    "digest-app/2039 @1:5460"
+   ]
+  },
+  {
+   "method": "DELETE",
+   "path": "/api/admin/exchanges/{id}",
+   "screen": "/admin/exchanges",
+   "role": "admin",
+   "confirm": [
+    "Delete Exchange — Are you sure you want to delete {name}? This action cannot be undone."
+   ],
+   "evidence": [
+    "digest-app/2039 @1:4970"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/admin/user-exchanges",
+   "screen": "/admin/user-exchanges",
+   "role": "admin",
+   "request": {
+    "query": {
+     "status": "pending|approved|rejected|inactive?",
+     "user_id": "?",
+     "exchange_id": "?",
+     "created_from": "?",
+     "created_to": "?",
+     "per_page": "int",
+     "sort_by": "created_at",
+     "sort_direction": "desc",
+     "page": "int",
+     "search": "email/name/UID/exchange/wallet"
+    }
+   },
+   "response": {
+    "data": {
+     "user_exchanges": "[{id,user_id,user:{id,name,email},exchange:{id,name,logo},uid,connection_type:manual|auto,spot_rate,futures_rate,status,reject_reason,created_at,last_cashback_at}]",
+     "pagination": "Pagination"
+    }
+   },
+   "evidence": [
+    "pretty ../app/pretty/2039-2eccb1693399a5f7.js:263"
+   ]
+  },
+  {
+   "method": "PATCH",
+   "path": "/api/admin/user-exchanges/{id}/status",
+   "screen": "/admin/user-exchanges",
+   "role": "admin",
+   "request": {
+    "body": {
+     "status": "approved|rejected",
+     "reject_reason": "string 1..1000 (reject only; visible to user)"
+    }
+   },
+   "evidence": [
+    "../app/pretty/2039-2eccb1693399a5f7.js:292-296",
+    "pretty/81-1da157c5b681ab18.js:8-9"
+   ]
+  },
+  {
+   "method": "PUT",
+   "path": "/api/admin/user-exchanges/{id}",
+   "screen": "/admin/user-exchanges (% hoàn Binance)",
+   "role": "admin",
+   "request": {
+    "body": {
+     "spot_rate": "number|null (empty = default)",
+     "futures_rate": "number|null"
+    }
+   },
+   "evidence": [
+    "src/chunks/pages/admin/user-exchanges-5b70fc8ceb209208.js:1:6724"
+   ]
+  },
+  {
+   "method": "DELETE",
+   "path": "/api/admin/user-exchanges/{id}",
+   "screen": "/admin/user-exchanges",
+   "role": "admin",
+   "confirm": [
+    "Delete User Exchange — Are you sure you want to delete the exchange connection for {user}? This action cannot be undone."
+   ],
+   "evidence": [
+    "digest-app/2039 @1:14550"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/admin/user-forex-exchanges",
+   "screen": "/admin/user-forex-exchanges",
+   "role": "admin",
+   "request": {
+    "query": {
+     "status": "?",
+     "exchange_id": "?",
+     "user_id": "?",
+     "created_from": "?",
+     "created_to": "?",
+     "sort_by": "created_at",
+     "sort_direction": "desc",
+     "page": "int",
+     "per_page": "int",
+     "search": "email/name/MT account/UID/exchange"
+    }
+   },
+   "evidence": [
+    "pretty/pages_admin_user-forex-exchanges-663cba251d7fa195.js:193-202"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/admin/user-forex-exchanges/{id}",
+   "role": "admin",
+   "response": {
+    "data": "{id,user,exchange,uid,account_number,connection_data:{rebate,volume,lots},status,reject_reason,created_at,last_sync_at}"
+   },
+   "evidence": [
+    "digest-app/9505 @1:5478"
+   ]
+  },
+  {
+   "method": "PATCH",
+   "path": "/api/admin/user-forex-exchanges/{id}/status",
+   "role": "admin",
+   "request": {
+    "body": {
+     "status": "approved|rejected",
+     "reject_reason": "string (reject)"
+    }
+   },
+   "evidence": [
+    "digest-app/9505 @1:6048"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/admin/user-forex-exchanges/{id}/sync",
+   "role": "admin",
+   "evidence": [
+    "digest-app/9505 @1:6777"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/admin/user-forex-exchanges/sync-bulk",
+   "role": "admin",
+   "evidence": [
+    "digest-app/9505 @1:7278"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/admin/user-forex-exchanges/{id}/sync-history",
+   "role": "admin",
+   "response": {
+    "data": "[{synced_at,volume,lots,rebate,period}]"
+   },
+   "evidence": [
+    "digest-app/9505 @1:7920"
+   ]
+  },
+  {
+   "method": "DELETE",
+   "path": "/api/admin/user-forex-exchanges/{id}",
+   "role": "admin",
+   "evidence": [
+    "digest-app/9505 @1:8461"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/admin/referrals/users-with-referrals",
+   "screen": "/admin/referrals",
+   "role": "admin",
+   "request": {
+    "query": {
+     "search": "email/name/UID",
+     "sort_by": "created_at|email",
+     "sort_direction": "asc|desc",
+     "page": "int",
+     "per_page": "15"
+    }
+   },
+   "response": {
+    "data": "{current_page,data:[{id,uid,name,email,referrals_count}],total,per_page,last_page}"
+   },
+   "evidence": [
+    "../app/pretty/5404-d1f92fb4a22ea60a.js:323"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/admin/referrals/user/{userId}/details",
+   "screen": "/admin/referrals/[userId]",
+   "role": "admin",
+   "response": {
+    "data": "{summary:{total_referred_users,total_volume,total_reward,claimed_reward,pending_reward}, config:{reward_per_million,max_volume_millions}, referred_users:[{id,uid,name,email,joined_at,volume,reward}]}"
+   },
+   "evidence": [
+    "../app/pretty/5404-d1f92fb4a22ea60a.js:342"
+   ]
+  },
+  {
+   "method": "PUT",
+   "path": "/api/admin/referrals/user/{userId}/config",
+   "screen": "/admin/referrals/[userId]",
+   "role": "admin",
+   "request": {
+    "body": {
+     "reward_per_million": "USDT per 1M volume",
+     "max_volume_millions": "number"
+    }
+   },
+   "evidence": [
+    "../app/pretty/5404-d1f92fb4a22ea60a.js:363"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/admin/events",
+   "screen": "/admin/events",
+   "role": "admin",
+   "request": {
+    "query": {
+     "page": "int",
+     "per_page": "int",
+     "search": "string?",
+     "status": "active|inactive?",
+     "type": "string?",
+     "start_date_from": "date?"
+    }
+   },
+   "response": {
+    "data": {
+     "events": "Event[]",
+     "pagination": "Pagination"
+    }
+   },
+   "evidence": [
+    "../app/pretty/5404-d1f92fb4a22ea60a.js:14",
+    "pretty/pages_admin_events-0c714cc31246942e.js:425"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/admin/events/{idOrSlug}",
+   "screen": "/admin/events/[id], edit",
+   "role": "admin",
+   "evidence": [
+    "../app/pretty/5404-d1f92fb4a22ea60a.js:22"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/admin/events",
+   "screen": "/admin/events/create",
+   "role": "admin",
+   "request": {
+    "body": "Event {title*≤255, slug (^[a-z0-9_-]+$, auto from title), en_title, type* (from /config/event-types: checkin|social|referral|custom), reward_point:int≥0, status:active|inactive, thumbnail≤500, description, en_description, start_date, end_date (≥start), social_link (http(s) URL), is_check:bool, details, en_details, config:object (JSON editor or key/value builder with dot notation), condition:any}"
+   },
+   "evidence": [
+    "pretty/4703-a2292d9d93e7820f.js (module 24134)"
+   ]
+  },
+  {
+   "method": "PUT",
+   "path": "/api/admin/events/{idOrSlug}",
+   "screen": "/admin/events/edit/[id]",
+   "role": "admin",
+   "evidence": [
+    "../app/pretty/5404-d1f92fb4a22ea60a.js:41-54"
+   ]
+  },
+  {
+   "method": "DELETE",
+   "path": "/api/admin/events/{idOrSlug}",
+   "screen": "/admin/events",
+   "role": "admin",
+   "confirm": [
+    "Delete event? — “{title}” will be permanently deleted."
+   ],
+   "evidence": [
+    "../app/pretty/5404-d1f92fb4a22ea60a.js:66"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/admin/events/bulk-update-status",
+   "screen": "/admin/events",
+   "role": "admin",
+   "request": {
+    "body": {
+     "event_ids": "int[]",
+     "status": "active|inactive"
+    }
+   },
+   "confirm": [
+    "Activate|Deactivate {n} event(s)?"
+   ],
+   "evidence": [
+    "../app/pretty/5404-d1f92fb4a22ea60a.js:66"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/admin/events/statistics",
+   "screen": "/admin/events/statistics",
+   "role": "admin",
+   "response": {
+    "data": "{total_events, active_events, inactive_events, total_rewards_distributed, events_by_type:[{type,count}]}"
+   },
+   "evidence": [
+    "../app/pretty/5404-d1f92fb4a22ea60a.js:68"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/config/event-types",
+   "screen": "event form",
+   "role": "any authenticated",
+   "response": {
+    "data": "{checkin:\"Check-in\", social:\"Social Media\", referral:\"Referral\", custom:\"Custom Event\"} (fallback map in admin create page)"
+   },
+   "evidence": [
+    "src/chunks/pages/admin/events/create-fb725af8e6da2d21.js (module 5224)"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/admin/reward-inventory",
+   "screen": "/admin/inventory",
+   "role": "admin",
+   "request": {
+    "query": {
+     "type": "swag|cash?",
+     "status": "active|inactive?",
+     "search": "?",
+     "min_points": "?",
+     "max_points": "?",
+     "in_stock": "true|false?",
+     "per_page": "int",
+     "page": "int"
+    }
+   },
+   "response": {
+    "data": {
+     "reward_inventories": "RewardItem[]",
+     "pagination": "Pagination"
+    }
+   },
+   "evidence": [
+    "../app/pretty/5404-d1f92fb4a22ea60a.js:181"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/admin/reward-inventory/{idOrSlug}",
+   "screen": "/admin/inventory/[id], edit",
+   "role": "admin",
+   "evidence": [
+    "../app/pretty/5404-d1f92fb4a22ea60a.js:190"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/admin/reward-inventory",
+   "screen": "/admin/inventory/create",
+   "role": "admin",
+   "request": {
+    "body": "RewardItem {type:swag|cash, status:active|inactive, name*≤255, en_name, slug (^[a-z0-9-]+$), point:int≥1, unit:pcs|set|cash, stock:int≥0, cash_amount:number|null (required >0 when type=cash), limit_per_user:int≥0 (0 = no limit), thumbnail (URL ≤500), description, en_description}"
+   },
+   "evidence": [
+    "pretty/8413-940475b26634c220.js (module 38907)"
+   ]
+  },
+  {
+   "method": "PUT",
+   "path": "/api/admin/reward-inventory/{idOrSlug}",
+   "role": "admin",
+   "evidence": [
+    "../app/pretty/5404-d1f92fb4a22ea60a.js:215"
+   ]
+  },
+  {
+   "method": "DELETE",
+   "path": "/api/admin/reward-inventory/{idOrSlug}",
+   "role": "admin",
+   "confirm": [
+    "Delete inventory item?"
+   ],
+   "evidence": [
+    "../app/pretty/5404-d1f92fb4a22ea60a.js:240"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/admin/reward-inventory/bulk-update-status",
+   "role": "admin",
+   "request": {
+    "body": {
+     "item_ids": "int[]",
+     "status": "active|inactive"
+    }
+   },
+   "evidence": [
+    "../app/pretty/5404-d1f92fb4a22ea60a.js:240"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/admin/reward-inventory/bulk-update-stock",
+   "role": "admin",
+   "request": {
+    "body": "{item_ids?, stock?} (inferred; no caller in admin chunks)"
+   },
+   "evidence": [
+    "../app/pretty/5404-d1f92fb4a22ea60a.js:240"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/admin/reward-inventory/statistics",
+   "screen": "/admin/inventory/statistics",
+   "role": "admin",
+   "response": {
+    "data": "{total_items, active_items, inactive_items, out_of_stock_items, total_stock_value, items_by_type:[{type,count}]}"
+   },
+   "evidence": [
+    "../app/pretty/5404-d1f92fb4a22ea60a.js:242"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/admin/reward-histories",
+   "screen": "/admin/reward-histories",
+   "role": "admin",
+   "request": {
+    "query": {
+     "type": "swag|cash?",
+     "status": "Pending|Delivery|Complete?",
+     "user_id": "int?",
+     "search": "note contains?",
+     "page": "int",
+     "per_page": "int"
+    }
+   },
+   "response": {
+    "data": "[{id,user_id,user,type,points,quantity,status,note,created_at}] + pagination"
+   },
+   "evidence": [
+    "../app/pretty/5404-d1f92fb4a22ea60a.js:387",
+    "pretty/pages_admin_reward-histories-5ce6ebeeaba52cf8.js:523-571"
+   ]
+  },
+  {
+   "method": "PATCH",
+   "path": "/api/admin/reward-histories/{id}",
+   "screen": "/admin/reward-histories (inline edit)",
+   "role": "admin",
+   "request": {
+    "body": {
+     "status": "Pending|Delivery|Complete",
+     "note": "string|null"
+    }
+   },
+   "evidence": [
+    "../app/pretty/5404-d1f92fb4a22ea60a.js:389"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/admin/campaigns",
+   "screen": "/admin/campaigns",
+   "role": "admin",
+   "request": {
+    "query": {
+     "page": "int",
+     "per_page": "int",
+     "search": "?",
+     "exchange_id": "?",
+     "tag": "On going|Ended|Coming soon|Exclusive?",
+     "start_date_from": "?",
+     "start_date_to": "?",
+     "end_date_from": "?",
+     "end_date_to": "?"
+    }
+   },
+   "evidence": [
+    "digest-app/9208 @1:2169"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/admin/campaigns/{id}",
+   "role": "admin",
+   "evidence": [
+    "digest-app/9208 @1:2777"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/admin/campaigns",
+   "screen": "/admin/campaigns (modal)",
+   "role": "admin",
+   "request": {
+    "body": "multipart Campaign {exchange_id*, title*(EN)≤255, title_vi≤255, link_to_post*≤500, description≤5000, description_vi≤5000, content≤50000, content_vi≤50000, tag* (On going|Ended|Coming soon|Exclusive), start_date, end_date (≥start), thumbnail (image ≤2MB, one per locale: EN/VI)}"
+   },
+   "evidence": [
+    "digest-app/9208 @1:3264",
+    "pretty/pages_admin_campaigns-685bb283a8b8f537.js:935-936"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/admin/campaigns/{id}?_method=PUT",
+   "role": "admin",
+   "evidence": [
+    "digest-app/9208 @1:3892"
+   ]
+  },
+  {
+   "method": "DELETE",
+   "path": "/api/admin/campaigns/{id}",
+   "role": "admin",
+   "confirm": [
+    "Delete campaign? — “{title}” will be permanently deleted."
+   ],
+   "evidence": [
+    "digest-app/9208 @1:4385"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/admin/posts",
+   "screen": "/admin/blog",
+   "role": "admin",
+   "notes": "Called as \"admin/posts\" (no leading slash) in the source service.",
+   "evidence": [
+    "digest-app/9208 @1:8139"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/admin/posts/{id}",
+   "role": "admin",
+   "evidence": [
+    "digest-app/9208 @1:8733"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/admin/posts",
+   "screen": "/admin/blog/create",
+   "role": "admin",
+   "request": {
+    "body": "Post {title*≤255, slug* ^[a-z0-9-]+$, excerpt≤500, content* (HTML, non-empty), category_id*, is_published:bool, author_name≤255, thumbnail}"
+   },
+   "evidence": [
+    "digest-app/9208 @1:9287",
+    "pretty/3299-d7681c7061f183eb.js:33-34"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/admin/posts/{id}?_method=PUT",
+   "role": "admin",
+   "evidence": [
+    "digest-app/9208 @1:9866"
+   ]
+  },
+  {
+   "method": "DELETE",
+   "path": "/api/admin/posts/{id}",
+   "role": "admin",
+   "confirm": [
+    "Delete this post?"
+   ],
+   "evidence": [
+    "digest-app/9208 @1:10453"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/admin/categories",
+   "screen": "/admin/categories",
+   "role": "admin",
+   "request": {
+    "query": {
+     "paginate": "false?",
+     "search": "?"
+    }
+   },
+   "evidence": [
+    "digest-app/9208 @1:11102"
+   ]
+  },
+  {
+   "method": "GET|POST|DELETE",
+   "path": "/api/admin/categories[/{id}] (+ POST ?_method=PUT)",
+   "screen": "/admin/categories/create|edit",
+   "role": "admin",
+   "request": {
+    "body": "Category {name*≤255, slug ^[a-z0-9-]+$, description, is_active:bool, order:int}"
+   },
+   "evidence": [
+    "digest-app/9208 @1:12012-13795",
+    "pretty/5838-a2154f4e7375c49b.js:12-13"
+   ]
+  },
+  {
+   "method": "GET|POST|PUT|DELETE",
+   "path": "/api/admin/academy/categories[/{id}]",
+   "screen": "/admin/academy/categories",
+   "role": "admin",
+   "request": {
+    "body": "{name*≤255, name_vi, slug, description, description_vi, order:int≥0, is_active:bool}"
+   },
+   "evidence": [
+    "pretty/1355-edd1398a7abc8616.js:287",
+    "pretty/pages_admin_academy_categories-871ca10f1a8fd358.js:385-388"
+   ]
+  },
+  {
+   "method": "GET|POST|PUT|DELETE",
+   "path": "/api/admin/academy/courses[/{id}]",
+   "screen": "/admin/academy, create, edit/[id]",
+   "role": "admin",
+   "request": {
+    "body": "Course {title*≤255, title_vi, slug, category_id, level:beginner|intermediate|advanced, status:draft|published|coming_soon, order:int, duration_minutes:int, excerpt≤1000, excerpt_vi, content, content_vi, seo_title, seo_title_vi, seo_description≤500, seo_description_vi, faq:[{q*,a*,q_vi,a_vi}]≤50}"
+   },
+   "notes": "Published courses sync to backcom.io/academy.",
+   "evidence": [
+    "pretty/1355-edd1398a7abc8616.js:287",
+    "pretty/2939-64d0d5008b6ae2bf.js:12-19"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/admin/academy/courses/reorder",
+   "role": "admin",
+   "evidence": [
+    "pretty/1355-edd1398a7abc8616.js"
+   ]
+  },
+  {
+   "method": "POST|DELETE",
+   "path": "/api/admin/academy/courses/{id}/thumbnail",
+   "role": "admin",
+   "request": {
+    "body": "multipart/form-data image"
+   },
+   "evidence": [
+    "pretty/1355-edd1398a7abc8616.js"
+   ]
+  },
+  {
+   "method": "GET|POST",
+   "path": "/api/admin/academy/courses/{id}/lessons ; PUT|DELETE /api/admin/academy/lessons/{id} ; POST /api/admin/academy/lessons/reorder",
+   "screen": "/admin/academy/edit/[id]",
+   "role": "admin",
+   "evidence": [
+    "pretty/1355-edd1398a7abc8616.js"
+   ]
+  },
+  {
+   "method": "GET|POST",
+   "path": "/api/admin/academy/courses/{id}/quizzes ; PUT|DELETE /api/admin/academy/quizzes/{id}",
+   "screen": "/admin/academy/edit/[id]",
+   "role": "admin",
+   "evidence": [
+    "pretty/1355-edd1398a7abc8616.js"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/admin/tickets",
+   "screen": "/admin/tickets",
+   "role": "admin",
+   "request": {
+    "query": {
+     "status": "open|pending|closed|\"\"",
+     "category": "general|account|withdraw|rebate|wallet_verification|\"\"",
+     "q": "subject, email, #id"
+    }
+   },
+   "evidence": [
+    "src/chunks/pages/admin/tickets-52ebe2d6d61e65ab.js:1:7786"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/admin/tickets/{id}",
+   "screen": "/admin/tickets/[id]",
+   "role": "admin",
+   "response": {
+    "data": "{id,subject,category,status,user,contents:[{author:you|staff|customer|system,content,created_at}],wallet_review:{id,status:awaiting_video|pending|approved|rejected|expired,network,address,deleted}|null}"
+   },
+   "evidence": [
+    "src/chunks/pages/admin/tickets/[id]-04adfc669a48c0f2.js:1:7851"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/admin/tickets/{id}/contents",
+   "role": "admin",
+   "request": {
+    "body": {
+     "content": "string",
+     "close": "bool"
+    }
+   },
+   "notes": "Emails the customer.",
+   "evidence": [
+    "src/chunks/pages/admin/tickets/[id]-04adfc669a48c0f2.js:1:8080"
+   ]
+  },
+  {
+   "method": "PUT",
+   "path": "/api/admin/tickets/{id}",
+   "role": "admin",
+   "request": {
+    "body": {
+     "status": "open|pending|closed"
+    }
+   },
+   "evidence": [
+    "src/chunks/pages/admin/tickets/[id]-04adfc669a48c0f2.js:1:8401"
+   ]
+  },
+  {
+   "method": "GET|PATCH",
+   "path": "/api/admin/consult[/{id}]",
+   "screen": "/admin/consult",
+   "role": "admin",
+   "request": {
+    "query": {
+     "status": "new|contacted|done|spam|\"\"",
+     "q": "name/email/phone/telegram",
+     "page": "int"
+    },
+    "body": "PATCH {status?, note?}"
+   },
+   "response": {
+    "data": "{items:[{id,name,phone,email,telegram,zalo,exchange,source,country,ip_hash10,app_user_id|null,status,note,handled_by,created_at}], counts, pagination}"
+   },
+   "notes": "Feeds from the backcom.io \"Đăng Ký Tư Vấn\" popup (our POST /api/consult); each lead is also posted to Telegram.",
+   "evidence": [
+    "pretty/pages_admin_consult-31430e8b43ec0d02.js:387"
+   ]
+  },
+  {
+   "method": "GET|PATCH",
+   "path": "/api/admin/fb-leads[/{id}]",
+   "screen": "/admin/fb-leads",
+   "role": "admin",
+   "request": {
+    "query": {
+     "status": "?",
+     "group": "?",
+     "q": "name/phone/answer"
+    },
+    "body": "PATCH {status?, note?}"
+   },
+   "notes": "Leads posted by a Chrome extension from Facebook group join requests.",
+   "evidence": [
+    "pretty/pages_admin_fb-leads-a647f632edf28039.js:308"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/admin/settings",
+   "screen": "/admin/settings",
+   "role": "admin",
+   "response": {
+    "data": "[{key, value, default, updated_at, updated_by}] for keys withdraw.networks, withdraw.limits, withdraw.review, withdraw.audit, crypto.payout, rewards.checkin, rewards.referral, rewards.telegram, telegram.routing, telegram.content, system.alerts, general"
+   },
+   "evidence": [
+    "src/chunks/pages/admin/settings-c9067375919ba80b.js:1:22779"
+   ]
+  },
+  {
+   "method": "PUT",
+   "path": "/api/admin/settings",
+   "role": "admin",
+   "request": {
+    "body": {
+     "key": "setting key",
+     "value": "object"
+    }
+   },
+   "notes": "Effective within 30 s, written to the admin audit log.",
+   "evidence": [
+    "src/chunks/pages/admin/settings-c9067375919ba80b.js:1:20667"
+   ]
+  },
+  {
+   "method": "DELETE",
+   "path": "/api/admin/settings",
+   "role": "admin",
+   "request": {
+    "body": {
+     "key": "setting key"
+    }
+   },
+   "confirm": [
+    "Đưa \"{label}\" về mặc định?"
+   ],
+   "evidence": [
+    "src/chunks/pages/admin/settings-c9067375919ba80b.js:1:21026"
+   ]
+  },
+  {
+   "method": "GET|POST|DELETE",
+   "path": "/api/admin/marketing/suppressions",
+   "screen": "/admin/marketing/audience",
+   "role": "admin",
+   "request": {
+    "body": "POST {emails[], reason: ib_partner|test|invalid|other}; DELETE {email}"
+   },
+   "evidence": [
+    "src/chunks/pages/admin/marketing/audience-67c885153155c598.js:1:9946"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/admin/marketing/contacts (+ /export blob)",
+   "screen": "/admin/marketing/audience",
+   "role": "admin",
+   "evidence": [
+    "src/chunks/pages/admin/marketing/audience-67c885153155c598.js:1:69758"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/admin/marketing/external-contacts (+ /export blob); GET /api/admin/marketing/sources; POST /api/admin/marketing/sources/{source}/sync",
+   "screen": "/admin/marketing/audience (CRM tab: Exness/HFM/XM/Vantage)",
+   "role": "admin",
+   "evidence": [
+    "src/chunks/pages/admin/marketing/audience-67c885153155c598.js:1:41265"
+   ]
+  },
+  {
+   "method": "GET|POST|PUT|DELETE",
+   "path": "/api/admin/marketing/segments[/{id}] ; POST /segments/count {rules} ; POST /segments/{id}/members {user_ids} ; GET /api/admin/marketing/fields",
+   "screen": "/admin/marketing/segments",
+   "role": "admin",
+   "evidence": [
+    "src/chunks/pages/admin/marketing/segments-61cd1d63d96e81fe.js:1:39878"
+   ]
+  },
+  {
+   "method": "GET|POST",
+   "path": "/api/admin/marketing/preview",
+   "screen": "/admin/marketing/preview, automations",
+   "role": "admin",
+   "request": {
+    "query": {
+     "lifecycle_counts": "1?",
+     "suggest": "1?",
+     "kind": "weekly_report|welcome_1|welcome_2|welcome_3|economic_calendar|first_rebate|pending_balance|stuck_connection|inactive|milestone",
+     "locale": "vi|en",
+     "user_id": "?"
+    },
+    "body": "POST {kind,locale,user_id} = send test"
+   },
+   "evidence": [
+    "src/chunks/pages/admin/marketing/preview-f3584f32ffed1432.js:1:3718"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/admin/marketing/performance[/campaign]",
+   "screen": "/admin/marketing/performance[/[kind]/[period]]",
+   "role": "admin",
+   "evidence": [
+    "pretty/6838-b462821ea34a4660.js:183-229"
+   ]
+  },
+  {
+   "method": "GET|POST|PUT|DELETE",
+   "path": "/api/admin/marketing/documents[/...] (+ /image, /render, /test)",
+   "screen": "/admin/marketing/email, templates, email/editor",
+   "role": "admin",
+   "evidence": [
+    "pretty/3281-fc73ee8b30b6f897.js:154",
+    "pretty/pages_admin_marketing_email_editor-52b2e3ba0326acd9.js:18"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/admin/short-links[/{slug}]",
+   "screen": "/admin/short-links[/[slug]]",
+   "role": "admin",
+   "request": {
+    "query": {
+     "days": "1|7|14|30|90"
+    }
+   },
+   "evidence": [
+    "pretty/648-3696b0faf929c49c.js:294-301"
+   ]
+  },
+  {
+   "method": "POST|PUT|DELETE",
+   "path": "/api/admin/short-links[/{slug}]",
+   "screen": "/admin/short-links (Tạo Link / Sửa)",
+   "role": "admin",
+   "evidence": [
+    "pretty/648-3696b0faf929c49c.js:301"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/admin/bio[/{slug}]",
+   "screen": "/admin/bio[/[slug]]",
+   "role": "admin",
+   "request": {
+    "query": {
+     "days": "1|7|14|30|90"
+    }
+   },
+   "evidence": [
+    "pretty/pages_admin_bio-0cb7eedd38cb5028.js:35"
+   ]
+  },
+  {
+   "method": "GET|POST|PUT",
+   "path": "/api/admin/site/exchanges[/{id}] ; GET|PUT /api/admin/site/rates/{id} ; GET|POST|PUT|DELETE /api/admin/site/instruments[/{code}] ; GET|POST|PUT|DELETE /api/admin/site/videos[/{id}]",
+   "screen": "/admin/site/exchanges[/[id]], /admin/site/videos",
+   "role": "admin; editor (draft text only)",
+   "evidence": [
+    "pretty/4266-01e172ac9a17cf8e.js:163"
+   ]
+  },
+  {
+   "method": "GET|POST|PUT|DELETE",
+   "path": "/api/admin/site/{bonuses|account-types|reviews|media}[/{id}] ; GET account-types/options ; POST reviews/bulk ; PATCH reviews/{id}",
+   "screen": "/admin/site/bonuses, account-types, reviews, media",
+   "role": "admin; editor (drafts)",
+   "evidence": [
+    "pretty/8315-42e17aedf71e199d.js:198"
+   ]
+  },
+  {
+   "method": "GET|POST|PUT|DELETE",
+   "path": "/api/admin/site/posts[/{id}] ; POST /api/admin/site/posts/bulk-publish ; GET|POST|PUT|DELETE /api/admin/site/categories[/{id}]",
+   "screen": "/admin/site/posts, posts/new, posts/[id], categories",
+   "role": "admin; editor (drafts, canManage=false)",
+   "evidence": [
+    "pretty/1735-cce841bf3e5b80fb.js:357"
+   ]
+  }
+ ]
+}

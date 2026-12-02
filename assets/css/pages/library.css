@@ -279,3 +279,41 @@ body.page-library { background: var(--color-page); color: var(--color-ink); font
 .lib-allposts { margin-top: 22px !important; }
 .lib-allposts a { display: inline-flex; align-items: center; gap: 4px; font: 600 var(--text-small)/1.4 var(--font-sans); color: var(--color-accent); }
 .lib-allposts a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+/* ===================== refine pass (docs/brand/UPGRADE-GUIDE.md, 2026-12-01) =====================
+   Appended overrides only: same layout and content. Shared depth stack on cards, Muse icon in the hub brand slot,
+   number face for dates/stats, gold fill (not deep-gold) for the current page in both themes. */
+.lib { --lib-hi: inset 0 1px 0 color-mix(in srgb, var(--color-ink) 6%, transparent); --lib-amb: 0 1px 2px -1px var(--color-shade-glow), 0 10px 24px -14px var(--color-shade-glow); --lib-gold-edge: color-mix(in srgb, var(--color-accent) 35%, var(--color-hairline)); }
+/* hub brand: the Muse 3D library icon replaces the glyph tile */
+.lib-brand__ic { width: 44px; height: 44px; flex: none; object-fit: contain; filter: drop-shadow(0 4px 10px color-mix(in srgb, var(--color-accent) 22%, transparent)); }
+@media (max-width: 400px) { .lib-brand__ic { width: 38px; height: 38px; } }
+/* depth stack on boxed surfaces */
+.lib-w, .lib-card, .lib-about, .lib-contact, .lib-cont { box-shadow: var(--lib-hi), var(--lib-amb); }
+.lib-w__h .ic { width: 1em; height: 1em; }
+/* thumbnails: hairline + highlight, faint gold edge and 2px lift on hover */
+.lib-feat__thumb, .lib-c__thumb { box-shadow: var(--lib-hi), var(--lib-amb); transition: border-color .16s var(--ease-out), transform .16s var(--ease-out), box-shadow .16s var(--ease-out); }
+.lib-feat__thumb:hover, .lib-c:hover .lib-c__thumb { border-color: var(--lib-gold-edge); transform: translateY(-2px); }
+.lib-cont { transition: border-color .16s var(--ease-out), background .16s var(--ease-out), transform .16s var(--ease-out); }
+.lib-cont:hover { border-color: var(--lib-gold-edge); transform: translateY(-2px); }
+/* figures: dates, counts, stats and TOC numbers in the number face with tabular digits */
+.lib-date, .lib-toc__n, .lib-toc__m, .lib-sec-head__n, .lib-prog > em, .lib-labels a span, .lib-arch summary span, .lib-arch__m span, .lib-bk__stats dd { font-family: var(--font-num); font-feature-settings: var(--num-features); font-variant-numeric: tabular-nums; }
+.lib-date { letter-spacing: 0; }
+/* pager: gold fill in both themes (light-theme accent is a text colour), tabular digits, hover lift */
+.lib-pager a, .lib-pager span { font-family: var(--font-num); font-feature-settings: var(--num-features); }
+.lib-pager a { box-shadow: var(--lib-hi); transition: border-color .16s var(--ease-out), color .16s var(--ease-out), transform .16s var(--ease-out); }
+.lib-pager a:hover { transform: translateY(-2px); }
+.lib-pager .is-cur { background: var(--color-cta); border-color: var(--color-cta-edge, var(--color-cta)); color: var(--color-cta-ink); box-shadow: var(--shadow-cta); }
+html[data-theme=dark] .lib-pager .is-cur { border-color: var(--color-cta); }
+/* book hero: gold gradient hairline on the top edge, softer ambient depth */
+.lib-bk { position: relative; overflow: hidden; box-shadow: var(--lib-hi), 0 2px 4px -2px var(--color-shade-glow), 0 22px 44px -26px var(--color-shade-glow); }
+.lib-bk::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 1px; pointer-events: none; background: linear-gradient(90deg, transparent, var(--color-accent-edge) 25%, var(--color-cta) 50%, var(--color-accent-edge) 75%, transparent); }
+.lib-bk__stats div { box-shadow: var(--lib-hi); }
+.lib-bk__stats dt { font-weight: 600; }
+.lib-bk__stats dd { font-size: 17px; letter-spacing: -.01em; }
+/* catalogue tiles: soft gold edge on the hovered cover */
+.lib-book__link:hover .lib-cover { box-shadow: 0 1px 0 color-mix(in srgb, var(--color-ink) 10%, transparent) inset, 0 0 0 1px var(--lib-gold-edge), 0 18px 34px -16px var(--color-shade-glow); }
+.lib-toc a { transition: background-color .15s var(--ease-out); }
+@media (prefers-reduced-motion: reduce) { .lib-feat__thumb:hover, .lib-c:hover .lib-c__thumb, .lib-cont:hover, .lib-pager a:hover { transform: none; } }
+/* consistency review (docs/research/upgrade/REVIEW.md): light theme uses a white inner highlight, as every other area does
+   (an ink line reads as a stray dark border on white cards) */
+html[data-theme=light] .lib { --lib-hi: inset 0 1px 0 rgb(255 255 255 / .8); }

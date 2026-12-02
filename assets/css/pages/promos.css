@@ -1152,3 +1152,117 @@ p.tb-calc__k { display: block; }
 .ev-card__go { display: inline-flex; width: 2.25rem; height: 2.25rem; align-items: center; justify-content: center; border-radius: 999px; border: 1px solid var(--color-edge-soft); color: var(--color-nav); transition: border-color .15s; }
 .ev-card__go svg { width: 1rem; height: 1rem; }
 .ev-card:hover .ev-card__go { border-color: var(--color-accent-edge); }
+
+/* ================================================================
+   UPGRADE 2026-12 (refine, do not redesign: docs/brand/UPGRADE-GUIDE.md)
+   Same layout, order, content and behaviour; only the shared BackComTrader design language on top:
+   depth stack on cards, gold edge + 2px lift on clickable cards, gold top glint on focal blocks,
+   Muse 3D icons in feature slots, eyebrow gold bar, table zebra/hover/best value, 96/64/48 rhythm, focus ring.
+   ================================================================ */
+.pr {
+  --pr-hi: inset 0 1px 0 color-mix(in srgb, var(--color-ink) 6%, transparent);
+  --pr-amb: 0 1px 2px color-mix(in srgb, var(--color-shade) 28%, transparent), 0 18px 40px -26px var(--color-shade-glow);
+  --pr-depth: var(--pr-hi), var(--pr-amb);
+  --pr-edge-hover: color-mix(in srgb, var(--color-accent) 35%, var(--color-hairline));
+  --pr-glint: linear-gradient(90deg, transparent, color-mix(in srgb, var(--color-accent) 70%, transparent) 50%, transparent);
+}
+/* light: an ink-tinted top line reads as a stray border on white; use a white highlight instead */
+html[data-theme=light] .pr { --pr-hi: inset 0 1px 0 color-mix(in srgb, var(--color-white) 80%, transparent);
+  --pr-amb: 0 1px 2px color-mix(in srgb, var(--color-shade) 12%, transparent), 0 14px 32px -22px var(--color-shade-glow); }
+
+/* depth stack: static surfaces */
+.pr :is(.bn-cells, .bn-facts, .bn-box, .pr-faq, .bn-side, .tb-kpis, .tb-ladder, .tb-board, .tb-fit, .tb-how > *, .tb-calc__in, .tb-calc__out,
+  .tb-card, .tb-tab, .tb-band, .tb-final, .lb-fpanel, .lb-brakes, .lb-pause, .lb-agent, .lb-req, .lb-mode, .lb-ftab, .lbb-card, .lbb-facts > *, .lb-riskbox) {
+  box-shadow: var(--pr-depth);
+}
+.pr .tb-fit--none { box-shadow: var(--pr-hi); }
+/* depth stack + hover gold edge and 2px lift: whole-card links */
+.pr :is(.bn-spot, .bn-mini, .lb-bot, .lb-support a, .lbb-others__list a, .ev-card) {
+  box-shadow: var(--pr-depth);
+  transition: transform .16s var(--ease-out), border-color .16s var(--ease-out), box-shadow .16s var(--ease-out);
+}
+@media (hover: hover) {
+  .pr :is(.bn-mini, .lb-bot, .lb-support a, .lbb-others__list a, .ev-card):hover { border-color: var(--pr-edge-hover); transform: translateY(-2px); }
+  .pr .bn-spot:hover { border-color: color-mix(in srgb, var(--color-accent) 60%, var(--color-accent-edge)); transform: translateY(-2px); }
+  .pr .lb-bot.is-hi:hover { border-color: color-mix(in srgb, var(--color-accent) 60%, var(--color-accent-edge)); }
+}
+@media (prefers-reduced-motion: reduce) { .pr :is(.bn-spot, .bn-mini, .lb-bot, .lb-support a, .lbb-others__list a, .ev-card):hover { transform: none; } }
+
+/* gold top glint: one per focal block */
+.pr :is(.bn-spot, .bn-side, .tb-ladder, .tb-band, .tb-calc__out) { position: relative; }
+.pr :is(.bn-spot, .bn-side, .tb-ladder, .tb-band, .tb-calc__out)::after { content: ""; position: absolute; top: 0; left: 14%; right: 14%; height: 1px; background: var(--pr-glint); pointer-events: none; }
+.pr .bn-side { position: sticky; }
+
+/* focus ring on every control */
+.pr :is(a, button, summary, input, [tabindex]):focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+
+/* section eyebrow: small caps in ink-4 behind a short gold bar (the number keeps the accent) */
+.pr .tb-eyebrow { color: var(--color-ink-4); letter-spacing: var(--tracking-widest); }
+.pr .tb-eyebrow__rule { width: 1.25rem; height: 2px; border-radius: 2px; background: linear-gradient(90deg, var(--color-accent), color-mix(in srgb, var(--color-accent) 40%, transparent)); }
+
+/* rhythm: 48 mobile / 64 tablet / 96 desktop between sections */
+.pr .tb-sec, .pr .tb-duo, .pr .bn-block, .pr .bn-other { margin-top: 3rem; }
+@media (min-width: 40rem) { .pr .tb-sec, .pr .tb-duo, .pr .bn-block, .pr .bn-other { margin-top: 4rem; } }
+@media (min-width: 64rem) { .pr .tb-sec, .pr .tb-duo, .pr .bn-block, .pr .bn-other { margin-top: 6rem; } }
+
+/* Muse 3D icons */
+.pr .pr-3d { display: block; width: 100%; height: 100%; object-fit: contain; }
+.bn-cell__head { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; }
+.pr .bn-cell__ic { width: 3.5rem; height: 3.5rem; margin: -.375rem -.25rem -.5rem 0; filter: drop-shadow(0 10px 18px color-mix(in srgb, var(--color-black) 35%, transparent)); }
+html[data-theme=light] .pr .bn-cell__ic { filter: drop-shadow(0 8px 14px color-mix(in srgb, var(--color-shade) 22%, transparent)); }
+/* (0,3,0) so it also beats the .is-on / --none tinted icon boxes */
+.pr .tb-fit .tb-fit__ic--3d, .pr .tb-tab .tb-tab__ic--3d, .pr .lb-ftab .lb-ftab__ic--3d, .pr .lb-ibox.lb-ibox--3d { background: none; box-shadow: none; border-radius: 0; }
+.pr .tb-fit__ic--3d { width: 3rem; height: 3rem; margin: -.25rem 0; }
+.pr .tb-fit--none .tb-fit__ic--3d img { filter: grayscale(1); opacity: .55; }
+.pr .tb-tab__ic--3d { width: 3rem; height: 3rem; }
+.pr .lb-ftab__ic--3d { width: 2.5rem; height: 2.5rem; }
+@media (min-width: 40rem) { .pr .lb-ftab__ic--3d { width: 2.75rem; height: 2.75rem; } }
+.pr .lb-ibox--3d { width: 2.75rem; height: 2.75rem; margin-top: -.125rem; }
+/* tabs: the active tab's icon is in full colour, the others recede */
+.tb-tab:not(.is-on) .tb-tab__ic--3d img, .lb-ftab:not(.is-on) .lb-ftab__ic--3d img { filter: grayscale(.7); opacity: .6; transition: filter .16s, opacity .16s; }
+.tb-tab:hover .tb-tab__ic--3d img, .lb-ftab:hover .lb-ftab__ic--3d img { filter: none; opacity: 1; }
+
+/* Turbo estimate card: the off-brand violet becomes a warm graphite card with one gold glow behind the key number */
+.pr .tb-calc__out { border-color: var(--color-accent-edge);
+  background: linear-gradient(155deg, color-mix(in srgb, var(--color-accent) 12%, transparent) 0%, color-mix(in srgb, var(--color-accent) 4%, transparent) 48%, transparent 100%), var(--color-surface-1); }
+.pr .tb-calc__orb { background: radial-gradient(closest-side, color-mix(in srgb, var(--color-accent) 22%, transparent), transparent); }
+html[data-theme=light] .pr .tb-calc__out { background: linear-gradient(155deg, var(--color-accent-faint) 0%, var(--color-surface-1) 60%); }
+html[data-theme=light] .pr .tb-calc__orb { background: radial-gradient(closest-side, var(--color-accent-wash), transparent); }
+
+/* tables: glass sticky header, zebra 3% ink, row hover, factual best value per column */
+.pr .tb-board { overflow: clip; }
+.pr .tb-table thead { background: none; }
+.pr .tb-table thead:not(.sr-only) th { position: sticky; top: var(--pr-top); z-index: 1; background: color-mix(in srgb, var(--color-well) 84%, transparent); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); box-shadow: inset 0 -1px 0 var(--color-hairline); }
+@media (prefers-reduced-transparency: reduce) { .pr .tb-table thead th { background: var(--color-well); -webkit-backdrop-filter: none; backdrop-filter: none; } }
+.pr .tb-table tbody tr { transition: background-color .15s; }
+.pr .tb-table tbody tr:nth-child(even):not(.is-first) { background: color-mix(in srgb, var(--color-ink) 3%, transparent); }
+.pr .tb-table tbody tr:hover:not(.is-first) { background: color-mix(in srgb, var(--color-ink) 6%, transparent); }
+.pr .tb-table td.is-best { color: var(--color-ink); font-weight: 700; }
+.pr .pr-prose tbody tr:nth-child(even) { background: color-mix(in srgb, var(--color-ink) 3%, transparent); }
+.pr .pr-prose tbody tr:hover { background: color-mix(in srgb, var(--color-ink) 6%, transparent); }
+
+/* touch targets of 44px+ (visual size unchanged where the control sits in a dense row) */
+.pr .pr-cf-copy { position: relative; }
+.pr .pr-cf-copy::after { content: ""; position: absolute; inset: -6px; }
+.pr :is(.tb-rev, .tb-vbtn, .lb-bot__more) { min-height: 2.75rem; }
+
+/* OKX hero art is a square render on black: frame it as an intentional media card */
+.pr .okx__media img { border-radius: var(--radius-3xl); border: 1px solid var(--color-hairline); box-shadow: var(--pr-amb), 0 30px 80px -40px var(--color-accent-glow); }
+
+/* event cards: media eases in on hover (under 300ms) */
+.pr .ev-card__media img { transition: transform .28s var(--ease-out); }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) { .pr .ev-card:hover .ev-card__media img { transform: scale(1.03); } }
+/* OKX: the hero glow ended in a hard horizontal edge above the footer; fade it out instead */
+.pr .okx__band { -webkit-mask-image: linear-gradient(var(--color-black) 55%, transparent); mask-image: linear-gradient(var(--color-black) 55%, transparent); }
+/* ended mini cards: grid items default to min-width:auto, so the nowrap meta line pushed cards past the viewport at 390px */
+.pr .bn-ended > li { min-width: 0; }
+
+/* ---- consistency review (docs/research/upgrade/REVIEW.md): the few promo values that differed from the site-wide set */
+/* eyebrow bar: 16 x 2px solid gold (deeper gold fill on light) and .08em tracking, the same eyebrow as every other area */
+.pr .tb-eyebrow { letter-spacing: .08em; }
+.pr .tb-eyebrow__rule { width: 16px; background: var(--color-cta); }
+html[data-theme=light] .pr .tb-eyebrow__rule { background: var(--color-cta-edge); }
+/* light theme: the top glint uses the CTA-edge gold, as on the broker, tool, blog and static pages */
+html[data-theme=light] .pr { --pr-glint: linear-gradient(90deg, transparent, var(--color-cta-edge) 50%, transparent); }
+/* key figures in the brand number face (Inter, tabular), as the home, tool, VIP and broker KPIs */
+.pr :is(.pr-num, .tb-gauge__pct, .tb-kpis__v) { font-family: var(--font-num); font-feature-settings: var(--num-features); }

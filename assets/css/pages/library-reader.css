@@ -311,3 +311,24 @@ a.rd-endnav__a:hover { border-color: var(--color-accent-edge); background: var(-
 .rd-related a { color: inherit; text-decoration: none; }
 .rd-related h2, .rd-related h3, .rd-related p { margin: 0; }
 .rd-related .lib-allposts a { color: var(--color-accent); }
+
+/* ===================== refine pass (docs/brand/UPGRADE-GUIDE.md, 2026-12-01) =====================
+   Appended overrides only. Gold-to-hairline rule under the chapter head, depth + lift on the end-of-chapter cards,
+   tables with zebra rows and row hover, number face for the reading stats, 44px icon buttons on phones. */
+.rd { --rd-hi: inset 0 1px 0 color-mix(in srgb, var(--color-ink) 6%, transparent); --rd-gold-edge: color-mix(in srgb, var(--color-accent) 35%, var(--color-hairline)); }
+.rd-head { border-bottom: 0; background: linear-gradient(90deg, var(--color-accent-edge), var(--color-hairline) 38%, var(--color-hairline)) left bottom / 100% 1px no-repeat; }
+.rd-meta, .rd-pct, .rd-left, .rd-toc__n, .rd-set__k output, .rd-tab span { font-family: var(--font-num); font-feature-settings: var(--num-features); font-variant-numeric: tabular-nums; }
+.rd-vi details { box-shadow: var(--rd-hi), 0 12px 28px -18px var(--color-shade-glow); }
+.rd-endnav__a { box-shadow: var(--rd-hi), 0 1px 2px -1px var(--color-shade-glow), 0 10px 24px -14px var(--color-shade-glow); transition: border-color .16s var(--ease-out), background .16s var(--ease-out), transform .16s var(--ease-out); }
+a.rd-endnav__a:hover { border-color: var(--rd-gold-edge); transform: translateY(-2px); }
+.rd-text table { border-radius: var(--radius-lg); font-variant-numeric: tabular-nums; }
+.rd-text th { background: var(--color-surface-3); font-family: var(--font-sans); font-weight: 600; color: var(--color-ink); }
+.rd-text tbody tr:nth-child(even) td { background: color-mix(in srgb, var(--color-ink) 3%, transparent); }
+.rd-text tbody tr:hover td { background: color-mix(in srgb, var(--color-accent) 7%, transparent); }
+.rd-pane__empty { display: grid; justify-items: center; gap: 10px; text-align: center; }
+.rd-pane__empty::before { content: ""; width: 64px; height: 64px; background: url("../../img/icons3d/bc-ic-library-256.webp") center / contain no-repeat; }
+.rd-pop, .rd-drawer { box-shadow: var(--rd-hi), var(--bc-elev-2), 0 24px 60px -20px var(--color-shade-glow); }
+@media (max-width: 639px) { .rd-ib { width: 44px; height: 44px; } }
+@media (prefers-reduced-motion: reduce) { a.rd-endnav__a:hover { transform: none; } }
+/* consistency review (docs/research/upgrade/REVIEW.md): light theme uses a white inner highlight, as every other area does */
+html[data-theme=light] .rd { --rd-hi: inset 0 1px 0 rgb(255 255 255 / .8); }

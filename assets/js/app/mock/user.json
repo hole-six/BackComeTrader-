@@ -1,0 +1,38 @@
+{
+  "_note": "DEMO DATA ONLY. Clearly fake profile for BackComTrader demo mode (no real account data). Shape: GET /api/user/profile (docs/research/rea/app/endpoints.json).",
+  "profile": {
+    "id": 10001,
+    "uid": "BCTDEMO01",
+    "name": "Demo Trader",
+    "email": "demo@example.com",
+    "role": "user",
+    "status": "active",
+    "country": "VN",
+    "first_name": "Demo",
+    "last_name": "Trader",
+    "avatar": null,
+    "referral_code": "DEMO2026",
+    "referred_by": null,
+    "phone": null,
+    "zalo": null,
+    "facebook": null,
+    "address": null,
+    "gender": null,
+    "birth": null,
+    "email_notifications": true,
+    "telegram_id": null,
+    "telegram_username": null,
+    "email_verified_at": "@-30d",
+    "two_factor_enabled": false,
+    "created_at": "@-30d",
+    "updated_at": "@-1d",
+    "tier": null,
+    "referral_reward_per_million": null,
+    "referral_max_volume_millions": null
+  },
+  "notifications": [
+    { "id": 9001, "type": "transaction_approved", "title": "Demo: rebate approved", "message": "Your OKX rebate of $42.10 was credited to your wallet (demo).", "read": false, "created_at": "@-1h", "exchange": null, "exchange_logo": null, "link": "/rebates/transactions" },
+    { "id": 9002, "type": "ticket_reply", "title": "Demo: support replied", "message": "Support answered your ticket (demo).", "read": true, "created_at": "@-1d", "exchange": null, "exchange_logo": null, "link": "/support" },
+    { "id": 9003, "type": "wallet_verified", "title": "Demo: wallet verified", "message": "Your TRC20 withdrawal wallet is verified (demo).", "read": true, "created_at": "@-3d", "exchange": null, "exchange_logo": null, "link": "/settings/wallets" }
+  ]
+}

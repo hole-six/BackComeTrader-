@@ -550,11 +550,11 @@ async function lambo() {
   rec('PROMO-22', 'up-wrap', one(a, 4), `ArrowUp wraps -> step ${a.sel + 1}`);
   const tr = await p.evaluate(() => getComputedStyle(document.querySelector('[data-lb-agent] [data-shot]')).transitionDuration);
   rec('PROMO-22', 'fade', tr.split(',')[0].trim() === '0.2s', `image opacity transition ${tr}`);
-  // PROMO-23 content
+  // PROMO-23 content (club link = brand Telegram t.me/backcomtradervn per docs/DECISIONS.md, owner rule 2026-12-01)
   const c = await p.evaluate(() => ({ dl: [...document.querySelectorAll('main a')].filter((x) => x.href === 'https://download.backcom.io/lamboea/LamboEA-Setup.exe').length, meta: document.querySelector('.lb-meta').textContent.trim(), bots: [...document.querySelectorAll('.lb-bot')].map((b) => ({ n: b.querySelector('h3').textContent.trim(), v: b.querySelector('.lb-bot__name p').textContent.trim(), s: (b.querySelector('.lb-pill') || {}).textContent, href: b.querySelector('.lb-bot__more').getAttribute('href') })), tg: [...document.querySelectorAll('.lb-support a')].map((x) => x.href) }));
   const expBots = [['Lambo V10', 'v1.1.0', 'Đang Mở'], ['Keltner Break', 'v1.7.0', 'Chỉ Demo'], ['Lambo Copy', 'v1.0.0', 'Chỉ Demo'], ['Lambo Mirror', 'v1.2.0', 'Chỉ Demo'], ['HA Scalp', 'v1.1.0', 'Sắp Lên Kệ']];
   const botsOk = expBots.every(([n, v, s]) => c.bots.some((b) => b.n === n && b.v.includes(v) && (b.s || '').trim() === s && /^\/vi\/lamboea\/[a-z0-9-]+$/.test(b.href)));
-  rec('PROMO-23', 'content', c.dl >= 2 && /1\.0\.0/.test(c.meta) && /114 MB/.test(c.meta) && botsOk && c.tg.includes('https://t.me/jacklambo') && c.tg.includes('https://t.me/BackcomTradingClub'), `download links ${c.dl}, meta "${c.meta}", 5 bot cards ${botsOk}`);
+  rec('PROMO-23', 'content', c.dl >= 2 && /1\.0\.0/.test(c.meta) && /114 MB/.test(c.meta) && botsOk && c.tg.includes('https://t.me/jacklambo') && c.tg.includes('https://t.me/backcomtradervn'), `download links ${c.dl}, meta "${c.meta}", 5 bot cards ${botsOk}`);
   await close(p);
   // PROMO-24 EA pages
   const risks = { 'lambo-v10': 4, 'keltner-break': 6, 'lambo-copy': 4, 'lambo-mirror': 5 };

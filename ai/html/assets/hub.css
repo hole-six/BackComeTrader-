@@ -27,3 +27,8 @@ sup a{text-decoration:none;font-size:11px;padding:0 1px}
 .notes ol{font-size:13px;word-break:break-all}
 footer.site{border-top:1px solid var(--line);padding:16px 0 32px;color:var(--dim);font-size:13px}
 ul.cols{columns:2 240px;padding-left:18px}
+.tw{border-radius:16px}
+thead th{font-size:12px;letter-spacing:.05em;text-transform:uppercase}
+tbody tr:nth-child(even)>*{background:color-mix(in srgb,var(--ink) 3%,transparent)}
+tbody tr:hover>*{background:color-mix(in srgb,var(--ink) 6%,transparent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}

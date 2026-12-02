@@ -1,6 +1,6 @@
 {
- "date": "2026-12-01T11:07:53.297Z",
- "port": "4355",
+ "date": "2026-12-01T12:30:17.679Z",
+ "port": "4396",
  "passed": 111,
  "total": 111,
  "results": [
@@ -242,7 +242,7 @@
    "id": "R-HUB-8",
    "name": "contact page: static text + Telegram/Zalo/WhatsApp/Email links, no form",
    "ok": true,
-   "detail": "{\"forms\":0,\"inputs\":0,\"links\":[\"https://t.me/TM_Backcom\",\"https://zalo.me/0358360365\",\"https://wa.me/backcomio\",\"mailto:support@backcom.io\"],\"cur\":\"Liên hệ\"}"
+   "detail": "{\"forms\":0,\"inputs\":0,\"links\":[\"https://t.me/backcomtradervn\",\"https://zalo.me/0358360365\",\"https://wa.me/backcomio\",\"mailto:support@backcom.io\"],\"cur\":\"Liên hệ\"}"
   },
   {
    "id": "R-HUB-9",
@@ -362,7 +362,7 @@
    "id": "R-RESP-2",
    "name": "mobile UA: standalone (not framed, no redirect), scrolls natively",
    "ok": true,
-   "detail": "http://127.0.0.1:4355/vi/library y=1500"
+   "detail": "http://127.0.0.1:4396/vi/library y=1500"
   },
   {
    "id": "R-PTR-1",
@@ -446,13 +446,13 @@
    "id": "READER",
    "name": "progress % + time left update while scrolling; position saved",
    "ok": true,
-   "detail": "{\"pr\":{\"pct\":\"41%\",\"left\":\"còn 43 phút · 2 giờ 3 phút cả sách\"},\"pos\":{\"ch\":\"2\",\"url\":\"/vi/library/money-mania-madness-of-crowds/2\",\"chTitle\":\"The Mississippi Scheme\",\"chLabel\":\"Chương 2/4\",\"pi\":45,\"p\":0.4087,\"t\":1796123253967}}"
+   "detail": "{\"pr\":{\"pct\":\"41%\",\"left\":\"còn 43 phút · 2 giờ 3 phút cả sách\"},\"pos\":{\"ch\":\"2\",\"url\":\"/vi/library/money-mania-madness-of-crowds/2\",\"chTitle\":\"The Mississippi Scheme\",\"chLabel\":\"Chương 2/4\",\"pi\":45,\"p\":0.4087,\"t\":1796128165744}}"
   },
   {
    "id": "READER",
    "name": "reopening the chapter resumes where the reader left off (toast + scroll)",
    "ok": true,
-   "detail": "{\"y\":19812,\"toast\":\"Tiếp tục từ vị trí bạn đọc dởVề đầu\"}"
+   "detail": "{\"y\":20915,\"toast\":\"Tiếp tục từ vị trí bạn đọc dởVề đầu\"}"
   },
   {
    "id": "READER",
@@ -464,19 +464,19 @@
    "id": "READER",
    "name": "bookmark (B) saved",
    "ok": true,
-   "detail": "[{\"id\":\"mx4lew3jzccr\",\"ch\":\"2\",\"url\":\"/vi/library/money-mania-madness-of-crowds/2\",\"chTitle\":\"The Mississippi Scheme\",\"pi\":43,\"text\":\"During this time, Law, the new Plutus, had become all at once the most important personage of the state. The ante-chambers of the regent were forsaken by the courtier"
+   "detail": "[{\"id\":\"mx4oc7307kvi\",\"ch\":\"2\",\"url\":\"/vi/library/money-mania-madness-of-crowds/2\",\"chTitle\":\"The Mississippi Scheme\",\"pi\":43,\"text\":\"During this time, Law, the new Plutus, had become all at once the most important personage of the state. The ante-chambers of the regent were forsaken by the courtier"
   },
   {
    "id": "READER",
    "name": "highlight on selection (colour) saved and painted",
    "ok": true,
-   "detail": "e personal character and caree {\"id\":\"mx4lewv6bh8h\",\"gid\":\"mx4lewv4qtm1\",\"ch\":\"2\",\"url\":\"/vi/library/money-mania-madness-of-crowds/2\",\"chTitle\":\"The Mississippi Scheme\",\"pi\":7,\"s\":2,\"e\":32,\"text\":\"e personal character and caree\",\"color\":\"green\",\"note\":\"\",\"t\":1796123259616}"
+   "detail": "ny other anecdotes are related {\"id\":\"mx4oc7vr75l9\",\"gid\":\"mx4oc7vrav3r\",\"ch\":\"2\",\"url\":\"/vi/library/money-mania-madness-of-crowds/2\",\"chTitle\":\"The Mississippi Scheme\",\"pi\":44,\"s\":2,\"e\":32,\"text\":\"ny other anecdotes are related\",\"color\":\"green\",\"note\":\"\",\"t\":1796128172775}"
   },
   {
    "id": "READER",
    "name": "note on selection saved",
    "ok": true,
-   "detail": "[{\"id\":\"mx4lewv6bh8h\",\"gid\":\"mx4lewv4qtm1\",\"ch\":\"2\",\"url\":\"/vi/library/money-mania-madness-of-crowds/2\",\"chTitle\":\"The Mississippi Scheme\",\"pi\":7,\"s\":2,\"e\":32,\"text\":\"e personal character and caree\",\"color\":\"green\",\"note\":\"\",\"t\":1796123259616},{\"id\":\"mx4lexri5034\",\"gid\":\"mx4lexrigiar\",\"ch\":\"2\",\"url\""
+   "detail": "[{\"id\":\"mx4oc7vr75l9\",\"gid\":\"mx4oc7vrav3r\",\"ch\":\"2\",\"url\":\"/vi/library/money-mania-madness-of-crowds/2\",\"chTitle\":\"The Mississippi Scheme\",\"pi\":44,\"s\":2,\"e\":32,\"text\":\"ny other anecdotes are related\",\"color\":\"green\",\"note\":\"\",\"t\":1796128172775},{\"id\":\"mx4oc8vgills\",\"gid\":\"mx4oc8vgzhbr\",\"ch\":\"2\",\"url"
   },
   {
    "id": "READER",

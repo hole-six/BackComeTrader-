@@ -1,0 +1,1273 @@
+{
+ "generated": "2026-12-01",
+ "source": "https://app.backcom.io/_next/static/bAZPcMhXuAZbZW02_4UH9/_buildManifest.js (non-admin pages) + live crawl",
+ "locales": "en (default, no prefix) | vi (/vi prefix)",
+ "count": 52,
+ "routes": [
+  {
+   "route": "/login",
+   "localRoute": "/app/login",
+   "nav": "public",
+   "purpose": "Email + password sign-in, remember me, 2FA step, Google sign-in, link to register/forgot password",
+   "auth": "public (signed-in users are sent to /dashboard)",
+   "sampleUrl": "/login",
+   "titleEn": "Sign In",
+   "titleVi": null,
+   "h1": null,
+   "httpStatus": 200,
+   "finalUrl": "https://app.backcom.io/login",
+   "apiCalls": [],
+   "screenshots": [
+    "auth-login--email-suggest-desktop.webp",
+    "auth-login--empty-submit-desktop.webp",
+    "auth-login-390.webp",
+    "auth-login-desktop.webp"
+   ],
+   "evidence": "ev/pages/auth-login.json"
+  },
+  {
+   "route": "/register",
+   "localRoute": "/app/register",
+   "nav": "public",
+   "purpose": "Sign-up: intro step on mobile, name/email/phone/telegram/password/referral/terms, Google sign-up",
+   "auth": "public",
+   "sampleUrl": "/register",
+   "titleEn": "Sign Up",
+   "titleVi": null,
+   "h1": null,
+   "httpStatus": 200,
+   "finalUrl": "https://app.backcom.io/register",
+   "apiCalls": [],
+   "screenshots": [
+    "auth-register--invalid-desktop.webp",
+    "auth-register-390.webp",
+    "auth-register-desktop.webp"
+   ],
+   "evidence": "ev/pages/auth-register.json"
+  },
+  {
+   "route": "/forgot-password",
+   "localRoute": "/app/forgot-password",
+   "nav": "public",
+   "purpose": "Request a password-reset email",
+   "auth": "public",
+   "sampleUrl": "/forgot-password",
+   "titleEn": "Forgot Password",
+   "titleVi": null,
+   "h1": null,
+   "httpStatus": 200,
+   "finalUrl": "https://app.backcom.io/forgot-password",
+   "apiCalls": [],
+   "screenshots": [
+    "auth-forgot-password--empty-submit-desktop.webp",
+    "auth-forgot-password-390.webp",
+    "auth-forgot-password-desktop.webp"
+   ],
+   "evidence": "ev/pages/auth-forgot-password.json"
+  },
+  {
+   "route": "/auth/reset-password",
+   "localRoute": "/app/reset-password",
+   "nav": "public",
+   "purpose": "Set a new password from the emailed token, then redirect to /login after 2 s",
+   "auth": "public (token in query)",
+   "sampleUrl": "/auth/reset-password",
+   "titleEn": "Reset Password",
+   "titleVi": null,
+   "h1": null,
+   "httpStatus": 200,
+   "finalUrl": "https://app.backcom.io/auth/reset-password",
+   "apiCalls": [],
+   "screenshots": [
+    "auth-auth_reset-password--empty-submit-desktop.webp",
+    "auth-auth_reset-password-390.webp",
+    "auth-auth_reset-password-desktop.webp"
+   ],
+   "evidence": "ev/pages/auth-auth_reset-password.json"
+  },
+  {
+   "route": "/auth/verify-email",
+   "localRoute": "/app/verify-email",
+   "nav": "auth",
+   "purpose": "Verify email with code/link; layout forces users with email_verified_at = null here",
+   "auth": "signed-in (unauth -> /login)",
+   "sampleUrl": "/auth/verify-email",
+   "titleEn": "Sign In",
+   "titleVi": null,
+   "h1": null,
+   "httpStatus": 200,
+   "finalUrl": "https://app.backcom.io/login",
+   "apiCalls": [],
+   "screenshots": [
+    "auth-auth_verify-email-390.webp",
+    "auth-auth_verify-email-desktop.webp"
+   ],
+   "evidence": "ev/pages/auth-auth_verify-email.json"
+  },
+  {
+   "route": "/auth/complete-profile",
+   "localRoute": "/app/complete-profile",
+   "nav": "auth",
+   "purpose": "Telegram-registered users complete name, country, birth date, gender",
+   "auth": "signed-in (unauth -> /login?callbackUrl=...)",
+   "sampleUrl": "/auth/complete-profile",
+   "titleEn": "Sign In",
+   "titleVi": null,
+   "h1": null,
+   "httpStatus": 200,
+   "finalUrl": "https://app.backcom.io/login?callbackUrl=%2Fauth%2Fcomplete-profile",
+   "apiCalls": [],
+   "screenshots": [
+    "auth-auth_complete-profile-390.webp",
+    "auth-auth_complete-profile-desktop.webp"
+   ],
+   "evidence": "ev/pages/auth-auth_complete-profile.json"
+  },
+  {
+   "route": "/auth/google",
+   "localRoute": "/app/auth/google",
+   "nav": "public",
+   "purpose": "Google OAuth callback: exchanges the code, stores token, or hands a 2FA temp token to /login",
+   "auth": "public",
+   "sampleUrl": "/auth/google",
+   "titleEn": "Signing In With Google",
+   "titleVi": null,
+   "h1": null,
+   "httpStatus": 200,
+   "finalUrl": "https://app.backcom.io/auth/google",
+   "apiCalls": [],
+   "screenshots": [
+    "auth-auth_google-390.webp",
+    "auth-auth_google-desktop.webp"
+   ],
+   "evidence": "ev/pages/auth-auth_google.json"
+  },
+  {
+   "route": "/auth/logout",
+   "localRoute": "/app/logout",
+   "nav": "account menu \"Sign out\"",
+   "purpose": "Calls POST /auth/logout, clears token + user_info, redirects (NOT visited in this research)",
+   "auth": "signed-in",
+   "sampleUrl": null,
+   "titleEn": null,
+   "titleVi": null,
+   "h1": null,
+   "httpStatus": null,
+   "finalUrl": null,
+   "apiCalls": [],
+   "screenshots": [],
+   "evidence": null
+  },
+  {
+   "route": "/dashboard",
+   "localRoute": "/app/dashboard",
+   "nav": "sidebar Dashboard",
+   "purpose": "Greeting + tier + UID, 6 quick actions, balance card, 4 KPIs, monthly rebate chart (3M/6M/1Y), My Accounts, Recent Activity, For You (banner carousel + campaigns)",
+   "auth": "signed-in",
+   "sampleUrl": "/dashboard",
+   "titleEn": "Dashboard | Backcom",
+   "titleVi": "Bảng Điều Khiển | Backcom",
+   "h1": "H1: <PII>",
+   "httpStatus": 200,
+   "finalUrl": "https://app.backcom.io/dashboard",
+   "apiCalls": [
+    "GET /api/user/transactions/summary",
+    "GET /api/user/dashboard/stats",
+    "GET /api/user/user-exchanges",
+    "GET /api/campaigns",
+    "GET /api/user/user-forex-exchanges",
+    "GET /api/user/profile",
+    "GET /api/user/notifications",
+    "GET /api/user/dashboard/cashback-chart",
+    "GET /api/market/ticker"
+   ],
+   "screenshots": [
+    "dashboard--dialog-desktop.webp",
+    "dashboard-390.webp",
+    "dashboard-desktop.webp",
+    "vi-dashboard--dialog-desktop.webp",
+    "vi-dashboard-desktop.webp"
+   ],
+   "evidence": "ev/pages/dashboard.json"
+  },
+  {
+   "route": "/dashboard/exchanges",
+   "localRoute": "/app/rebates/crypto",
+   "nav": "Rebates > Crypto Rebates",
+   "purpose": "Linked exchange UIDs with rebate split, pending settlement, status tabs, filters, sort",
+   "auth": "signed-in",
+   "sampleUrl": "/dashboard/exchanges",
+   "titleEn": "Crypto Rebates | Backcom",
+   "titleVi": "Hoàn Phí Crypto | Backcom",
+   "h1": "H1: Crypto Rebates",
+   "httpStatus": 200,
+   "finalUrl": "https://app.backcom.io/dashboard/exchanges",
+   "apiCalls": [
+    "GET /api/user/profile",
+    "GET /api/user/notifications",
+    "GET /api/user/user-exchanges",
+    "GET /api/market/ticker"
+   ],
+   "screenshots": [
+    "dashboard_exchanges-390.webp",
+    "dashboard_exchanges-desktop.webp",
+    "vi-dashboard_exchanges-desktop.webp"
+   ],
+   "evidence": "ev/pages/dashboard_exchanges.json"
+  },
+  {
+   "route": "/dashboard/exchanges/[id]",
+   "localRoute": "/app/rebates/crypto/[id]",
+   "nav": "card in Crypto Rebates",
+   "purpose": "One linked exchange: rebate details + daily history; \"Connection not found.\" when missing",
+   "auth": "signed-in",
+   "sampleUrl": "/dashboard/exchanges/1",
+   "titleEn": "Crypto — Rebate Details | Backcom",
+   "titleVi": null,
+   "h1": "H1: … · Rebate Details",
+   "httpStatus": 200,
+   "finalUrl": "https://app.backcom.io/dashboard/exchanges/1",
+   "apiCalls": [
+    "GET /api/user/profile",
+    "GET /api/user/notifications",
+    "GET /api/user/user-exchanges/1/history",
+    "GET /api/market/ticker"
+   ],
+   "screenshots": [
+    "dashboard_exchanges_1-390.webp",
+    "dashboard_exchanges_1-desktop.webp"
+   ],
+   "evidence": "ev/pages/dashboard_exchanges_1.json"
+  },
+  {
+   "route": "/dashboard/exchanges/connect",
+   "localRoute": "/app/rebates/connect",
+   "nav": "Connect Exchanges / Connect Brokers (?type=crypto|forex)",
+   "purpose": "Pick an exchange or broker, read its guide/video/ref code, submit UID or MT account (+email for IB brokers)",
+   "auth": "signed-in",
+   "sampleUrl": "/dashboard/exchanges/connect?type=crypto",
+   "titleEn": "Connect a Crypto Exchange - Backcom.io",
+   "titleVi": "Kết Nối Sàn Crypto - Backcom.io",
+   "h1": "H1: Connect a Crypto Exchange",
+   "httpStatus": 200,
+   "finalUrl": "https://app.backcom.io/dashboard/exchanges/connect?type=crypto",
+   "apiCalls": [
+    "GET /api/user/profile",
+    "GET /api/user/notifications",
+    "GET /api/user/user-forex-exchanges",
+    "GET /api/exchanges",
+    "GET /api/user/user-exchanges",
+    "GET /api/market/ticker",
+    "GET /api/public/exchange-guides"
+   ],
+   "screenshots": [
+    "dashboard_exchanges_connect_type_crypto-390.webp",
+    "dashboard_exchanges_connect_type_crypto-desktop.webp",
+    "vi-dashboard_exchanges_connect_type_crypto-desktop.webp"
+   ],
+   "evidence": "ev/pages/dashboard_exchanges_connect_type_crypto.json"
+  },
+  {
+   "route": "/dashboard/forex-exchanges",
+   "localRoute": "/app/rebates/forex",
+   "nav": "Rebates > Forex Rebates",
+   "purpose": "Linked MT4/MT5 broker accounts with rebate and lots, email verification for some brokers",
+   "auth": "signed-in",
+   "sampleUrl": "/dashboard/forex-exchanges",
+   "titleEn": "Forex Rebates | Backcom",
+   "titleVi": "Backcom Forex | Backcom",
+   "h1": "H1: Forex Rebates",
+   "httpStatus": 200,
+   "finalUrl": "https://app.backcom.io/dashboard/forex-exchanges",
+   "apiCalls": [
+    "GET /api/user/profile",
+    "GET /api/user/notifications",
+    "GET /api/user/user-forex-exchanges",
+    "GET /api/market/ticker"
+   ],
+   "screenshots": [
+    "dashboard_forex-exchanges-390.webp",
+    "dashboard_forex-exchanges-desktop.webp",
+    "vi-dashboard_forex-exchanges-desktop.webp"
+   ],
+   "evidence": "ev/pages/dashboard_forex-exchanges.json"
+  },
+  {
+   "route": "/dashboard/forex-exchanges/[id]",
+   "localRoute": "/app/rebates/forex/[id]",
+   "nav": "row in Forex Rebates",
+   "purpose": "One broker account: rebates; \"Connection not found.\" when missing",
+   "auth": "signed-in",
+   "sampleUrl": "/dashboard/forex-exchanges/1",
+   "titleEn": "Forex — Rebates | Backcom",
+   "titleVi": null,
+   "h1": "H1: … · Rebates",
+   "httpStatus": 200,
+   "finalUrl": "https://app.backcom.io/dashboard/forex-exchanges/1",
+   "apiCalls": [
+    "GET /api/user/profile",
+    "GET /api/user/notifications",
+    "GET /api/user/user-forex-exchanges/1",
+    "GET /api/market/ticker"
+   ],
+   "screenshots": [
+    "dashboard_forex-exchanges_1-390.webp",
+    "dashboard_forex-exchanges_1-desktop.webp"
+   ],
+   "evidence": "ev/pages/dashboard_forex-exchanges_1.json"
+  },
+  {
+   "route": "/dashboard/transactions",
+   "localRoute": "/app/rebates/transactions",
+   "nav": "Rebates > Transactions; balance History",
+   "purpose": "All wallet transactions grouped by day, kind tabs, status/source/range filters, search, CSV export, detail modal",
+   "auth": "signed-in",
+   "sampleUrl": "/dashboard/transactions",
+   "titleEn": "Transaction History | Backcom",
+   "titleVi": "Lịch Sử Giao Dịch | Backcom",
+   "h1": "H1: Transaction History",
+   "httpStatus": 200,
+   "finalUrl": "https://app.backcom.io/dashboard/transactions",
+   "apiCalls": [
+    "GET /api/user/transactions/summary",
+    "GET /api/user/profile",
+    "GET /api/user/notifications",
+    "GET /api/market/ticker"
+   ],
+   "screenshots": [
+    "dashboard_transactions-390.webp",
+    "dashboard_transactions-desktop.webp",
+    "vi-dashboard_transactions-desktop.webp"
+   ],
+   "evidence": "ev/pages/dashboard_transactions.json"
+  },
+  {
+   "route": "/dashboard/withdraw",
+   "localRoute": "/app/rebates/withdraw",
+   "nav": "Rebates > Withdraw; balance Withdraw",
+   "purpose": "3-step withdrawal (amount, network, whitelisted wallet/UID) + email OTP (+2FA) modal, recent withdrawals",
+   "auth": "signed-in",
+   "sampleUrl": "/dashboard/withdraw",
+   "titleEn": "Withdraw | Backcom",
+   "titleVi": "Rút Tiền | Backcom",
+   "h1": "H1: Withdraw",
+   "httpStatus": 200,
+   "finalUrl": "https://app.backcom.io/dashboard/withdraw",
+   "apiCalls": [
+    "GET /api/user/transactions/summary",
+    "GET /api/user/networks",
+    "GET /api/user/whitelist-addresses",
+    "GET /api/user/profile",
+    "GET /api/user/notifications",
+    "GET /api/market/ticker"
+   ],
+   "screenshots": [
+    "dashboard_withdraw-390.webp",
+    "dashboard_withdraw-desktop.webp",
+    "vi-dashboard_withdraw-desktop.webp"
+   ],
+   "evidence": "ev/pages/dashboard_withdraw.json"
+  },
+  {
+   "route": "/dashboard/exness-turbo",
+   "localRoute": "/app/exness-turbo",
+   "nav": "sidebar Exness Turbo (NEW)",
+   "purpose": "Exness short-hold bonus program: connect prompt, monthly period hero, by-tier and by-day breakdown, trades, rules",
+   "auth": "signed-in",
+   "sampleUrl": "/dashboard/exness-turbo",
+   "titleEn": "Exness Turbo | Backcom.io",
+   "titleVi": "Exness Turbo | Backcom.io",
+   "h1": "H1: Exness Turbo",
+   "httpStatus": 200,
+   "finalUrl": "https://app.backcom.io/dashboard/exness-turbo",
+   "apiCalls": [
+    "GET /api/user/profile",
+    "GET /api/user/notifications",
+    "GET /api/user/exness-turbo",
+    "GET /api/market/ticker"
+   ],
+   "screenshots": [
+    "dashboard_exness-turbo-390.webp",
+    "dashboard_exness-turbo-desktop.webp",
+    "vi-dashboard_exness-turbo-desktop.webp"
+   ],
+   "evidence": "ev/pages/dashboard_exness-turbo.json"
+  },
+  {
+   "route": "/dashboard/tasks",
+   "localRoute": "/app/rewards/tasks",
+   "nav": "Reward Hub > Tasks",
+   "purpose": "Points balance, next reward progress, 7-day check-in streak, volume tasks per exchange",
+   "auth": "signed-in",
+   "sampleUrl": "/dashboard/tasks",
+   "titleEn": "Rewards Hub | Backcom",
+   "titleVi": "Trung Tâm Thưởng | Backcom",
+   "h1": "H1: Rewards Hub",
+   "httpStatus": 200,
+   "finalUrl": "https://app.backcom.io/dashboard/tasks",
+   "apiCalls": [
+    "GET /api/user/checkin/config",
+    "GET /api/user/wallet",
+    "GET /api/user/checkin/status",
+    "GET /api/user/profile",
+    "GET /api/user/notifications",
+    "GET /api/user/redemption/inventory",
+    "GET /api/exchanges",
+    "GET /api/user/events",
+    "GET /api/market/ticker"
+   ],
+   "screenshots": [
+    "dashboard_tasks-390.webp",
+    "dashboard_tasks-desktop.webp",
+    "vi-dashboard_tasks-desktop.webp"
+   ],
+   "evidence": "ev/pages/dashboard_tasks.json"
+  },
+  {
+   "route": "/dashboard/rewards",
+   "localRoute": "/app/rewards/shop",
+   "nav": "Reward Hub > Rewards",
+   "purpose": "Redeem points for USDT vouchers or gifts; points history",
+   "auth": "signed-in",
+   "sampleUrl": "/dashboard/rewards",
+   "titleEn": "Redeem Rewards | Backcom",
+   "titleVi": "Đổi Thưởng | Backcom",
+   "h1": "H1: Redeem Rewards",
+   "httpStatus": 200,
+   "finalUrl": "https://app.backcom.io/dashboard/rewards",
+   "apiCalls": [
+    "GET /api/user/wallet",
+    "GET /api/user/profile",
+    "GET /api/user/redemption/inventory",
+    "GET /api/user/notifications",
+    "GET /api/market/ticker"
+   ],
+   "screenshots": [
+    "dashboard_rewards-390.webp",
+    "dashboard_rewards-desktop.webp",
+    "vi-dashboard_rewards-desktop.webp"
+   ],
+   "evidence": "ev/pages/dashboard_rewards.json"
+  },
+  {
+   "route": "/dashboard/campaigns",
+   "localRoute": "/app/events",
+   "nav": "not in sidebar (dashboard campaign links)",
+   "purpose": "Campaign/event list filtered by exchange with detail modal",
+   "auth": "signed-in",
+   "sampleUrl": "/dashboard/campaigns",
+   "titleEn": "Events | Backcom",
+   "titleVi": "Tổng Hợp Sự Kiện | Backcom",
+   "h1": "H1: Events",
+   "httpStatus": 200,
+   "finalUrl": "https://app.backcom.io/dashboard/campaigns",
+   "apiCalls": [
+    "GET /api/campaigns",
+    "GET /api/user/profile",
+    "GET /api/user/notifications",
+    "GET /api/market/ticker"
+   ],
+   "screenshots": [
+    "dashboard_campaigns-390.webp",
+    "dashboard_campaigns-desktop.webp",
+    "vi-dashboard_campaigns-desktop.webp"
+   ],
+   "evidence": "ev/pages/dashboard_campaigns.json"
+  },
+  {
+   "route": "/dashboard/referral",
+   "localRoute": "/app/referral",
+   "nav": "sidebar Referral; quick action Refer Friends",
+   "purpose": "Referral code/link, claimable USDT, friends list with 1M-volume milestones, how it works",
+   "auth": "signed-in",
+   "sampleUrl": "/dashboard/referral",
+   "titleEn": "Referral Program | Backcom",
+   "titleVi": "Giới Thiệu Bạn Bè | Backcom",
+   "h1": "H1: Referral Program",
+   "httpStatus": 200,
+   "finalUrl": "https://app.backcom.io/dashboard/referral",
+   "apiCalls": [
+    "GET /api/user/referral/reward-summary",
+    "GET /api/user/referral/referred-users",
+    "GET /api/user/profile",
+    "GET /api/user/notifications",
+    "GET /api/market/ticker"
+   ],
+   "screenshots": [
+    "dashboard_referral-390.webp",
+    "dashboard_referral-desktop.webp",
+    "vi-dashboard_referral-desktop.webp"
+   ],
+   "evidence": "ev/pages/dashboard_referral.json"
+  },
+  {
+   "route": "/dashboard/academy",
+   "localRoute": "/app/academy",
+   "nav": "sidebar Academy",
+   "purpose": "Course catalogue with level filter and My courses",
+   "auth": "signed-in",
+   "sampleUrl": "/dashboard/academy",
+   "titleEn": "Academy | Backcom",
+   "titleVi": "Học Viện | Backcom",
+   "h1": "H1: Academy",
+   "httpStatus": 200,
+   "finalUrl": "https://app.backcom.io/dashboard/academy",
+   "apiCalls": [
+    "GET /api/user/profile",
+    "GET /api/user/notifications",
+    "GET /api/user/academy/courses",
+    "GET /api/market/ticker"
+   ],
+   "screenshots": [
+    "dashboard_academy-390.webp",
+    "dashboard_academy-desktop.webp",
+    "vi-dashboard_academy-desktop.webp"
+   ],
+   "evidence": "ev/pages/dashboard_academy.json"
+  },
+  {
+   "route": "/dashboard/academy/[slug]",
+   "localRoute": "/app/academy/[slug]",
+   "nav": "course card",
+   "purpose": "Course outline, enroll, progress",
+   "auth": "signed-in",
+   "sampleUrl": "/dashboard/academy/forex-basics",
+   "titleEn": "Forex Basics For Beginners | Backcom",
+   "titleVi": null,
+   "h1": "H1: Forex Basics For Beginners",
+   "httpStatus": 200,
+   "finalUrl": "https://app.backcom.io/dashboard/academy/forex-basics",
+   "apiCalls": [
+    "GET /api/user/profile",
+    "GET /api/user/notifications",
+    "GET /api/user/academy/courses/forex-basics",
+    "GET /api/market/ticker"
+   ],
+   "screenshots": [
+    "dashboard_academy_forex-basics-390.webp",
+    "dashboard_academy_forex-basics-desktop.webp"
+   ],
+   "evidence": "ev/pages/dashboard_academy_forex-basics.json"
+  },
+  {
+   "route": "/dashboard/academy/[slug]/[lesson]",
+   "localRoute": "/app/academy/[slug]/[lesson]",
+   "nav": "lesson list",
+   "purpose": "Lesson reader with mark complete",
+   "auth": "signed-in",
+   "sampleUrl": "/dashboard/academy/forex-basics/what-is-forex",
+   "titleEn": "What Forex Is, Who Trades It, And What The Odds Really Are | Backcom",
+   "titleVi": null,
+   "h1": "H1: What Forex Is, Who Trades It, And What The Odds Really Are",
+   "httpStatus": 200,
+   "finalUrl": "https://app.backcom.io/dashboard/academy/forex-basics/what-is-forex",
+   "apiCalls": [
+    "GET /api/user/notifications",
+    "GET /api/user/profile",
+    "GET /api/user/academy/courses/forex-basics/lessons/what-is-forex",
+    "GET /api/market/ticker"
+   ],
+   "screenshots": [
+    "dashboard_academy_forex-basics_what-is-forex-390.webp",
+    "dashboard_academy_forex-basics_what-is-forex-desktop.webp"
+   ],
+   "evidence": "ev/pages/dashboard_academy_forex-basics_what-is-forex.json"
+  },
+  {
+   "route": "/dashboard/academy/[slug]/quiz/[id]",
+   "localRoute": "/app/academy/[slug]/quiz/[id]",
+   "nav": "lesson end",
+   "purpose": "Lesson quiz: answer, submit, score vs pass score, attempts",
+   "auth": "signed-in",
+   "sampleUrl": "/dashboard/academy/forex-basics/quiz/1",
+   "titleEn": "Lesson 1 Check | Backcom",
+   "titleVi": null,
+   "h1": "H1: Lesson 1 Check",
+   "httpStatus": 200,
+   "finalUrl": "https://app.backcom.io/dashboard/academy/forex-basics/quiz/1",
+   "apiCalls": [
+    "GET /api/user/academy/quizzes/1",
+    "GET /api/user/notifications",
+    "GET /api/user/profile",
+    "GET /api/market/ticker"
+   ],
+   "screenshots": [
+    "dashboard_academy_forex-basics_quiz_1-390.webp",
+    "dashboard_academy_forex-basics_quiz_1-desktop.webp"
+   ],
+   "evidence": "ev/pages/dashboard_academy_forex-basics_quiz_1.json"
+  },
+  {
+   "route": "/dashboard/tools",
+   "localRoute": "/app/tools",
+   "nav": "sidebar Tools",
+   "purpose": "Index of 5 trading tools (rebate comparison is routed but not listed)",
+   "auth": "signed-in",
+   "sampleUrl": "/dashboard/tools",
+   "titleEn": "Trading Tools | Backcom",
+   "titleVi": "Công Cụ Giao Dịch | Backcom",
+   "h1": "H1: Trading Tools",
+   "httpStatus": 200,
+   "finalUrl": "https://app.backcom.io/dashboard/tools",
+   "apiCalls": [
+    "GET /api/user/profile",
+    "GET /api/user/notifications",
+    "GET /api/market/ticker"
+   ],
+   "screenshots": [
+    "dashboard_tools-390.webp",
+    "dashboard_tools-desktop.webp",
+    "vi-dashboard_tools-desktop.webp"
+   ],
+   "evidence": "ev/pages/dashboard_tools.json"
+  },
+  {
+   "route": "/dashboard/tools/position-size-calculator",
+   "localRoute": "/app/tools/position-size-calculator",
+   "nav": "Tools",
+   "purpose": "Lot size for a given risk (same logic as public tool, see ../tools/LEDGER.md)",
+   "auth": "signed-in",
+   "sampleUrl": "/dashboard/tools/position-size-calculator",
+   "titleEn": "Position Size Calculator | Backcom",
+   "titleVi": "Tính Khối Lượng Vào Lệnh | Backcom",
+   "h1": "H1: Position Size Calculator",
+   "httpStatus": 200,
+   "finalUrl": "https://app.backcom.io/dashboard/tools/position-size-calculator",
+   "apiCalls": [
+    "GET /api/user/profile",
+    "GET /api/user/notifications",
+    "GET /api/market/ticker"
+   ],
+   "screenshots": [
+    "dashboard_tools_position-size-calculator-390.webp",
+    "dashboard_tools_position-size-calculator-desktop.webp",
+    "vi-dashboard_tools_position-size-calculator-desktop.webp"
+   ],
+   "evidence": "ev/pages/dashboard_tools_position-size-calculator.json"
+  },
+  {
+   "route": "/dashboard/tools/rebate-comparison",
+   "localRoute": "/app/tools/rebate-comparison",
+   "nav": "direct link only",
+   "purpose": "Forex broker rebate comparison table (SSG props rows, dataDate)",
+   "auth": "signed-in",
+   "sampleUrl": "/dashboard/tools/rebate-comparison",
+   "titleEn": "Forex Broker Rebate Comparison | Backcom",
+   "titleVi": "So Sánh Hoàn Phí Các Sàn Forex | Backcom",
+   "h1": "H1: Forex Broker Rebate Comparison",
+   "httpStatus": 200,
+   "finalUrl": "https://app.backcom.io/dashboard/tools/rebate-comparison",
+   "apiCalls": [
+    "GET /api/user/profile",
+    "GET /api/user/notifications",
+    "GET /api/market/ticker"
+   ],
+   "screenshots": [
+    "dashboard_tools_rebate-comparison-390.webp",
+    "dashboard_tools_rebate-comparison-desktop.webp",
+    "vi-dashboard_tools_rebate-comparison-desktop.webp"
+   ],
+   "evidence": "ev/pages/dashboard_tools_rebate-comparison.json"
+  },
+  {
+   "route": "/dashboard/tools/economic-calendar",
+   "localRoute": "/app/tools/economic-calendar",
+   "nav": "Tools",
+   "purpose": "Economic calendar (SSG props initial, bounds, updatedAtLabel)",
+   "auth": "signed-in",
+   "sampleUrl": "/dashboard/tools/economic-calendar",
+   "titleEn": "Economic Calendar | Backcom",
+   "titleVi": "Lịch Kinh Tế | Backcom",
+   "h1": "H1: Economic Calendar",
+   "httpStatus": 200,
+   "finalUrl": "https://app.backcom.io/dashboard/tools/economic-calendar",
+   "apiCalls": [
+    "GET /api/user/notifications",
+    "GET /api/user/profile",
+    "GET /api/market/ticker"
+   ],
+   "screenshots": [
+    "dashboard_tools_economic-calendar-390.webp",
+    "dashboard_tools_economic-calendar-desktop.webp",
+    "vi-dashboard_tools_economic-calendar-desktop.webp"
+   ],
+   "evidence": "ev/pages/dashboard_tools_economic-calendar.json"
+  },
+  {
+   "route": "/dashboard/tools/fear-greed-index",
+   "localRoute": "/app/tools/fear-greed-index",
+   "nav": "Tools",
+   "purpose": "Crypto Fear & Greed (SSG props series, staleSince)",
+   "auth": "signed-in",
+   "sampleUrl": "/dashboard/tools/fear-greed-index",
+   "titleEn": "Crypto Fear & Greed Index | Backcom",
+   "titleVi": "Chỉ Số Sợ Hãi & Tham Lam Crypto | Backcom",
+   "h1": "H1: Crypto Fear & Greed Index",
+   "httpStatus": 200,
+   "finalUrl": "https://app.backcom.io/dashboard/tools/fear-greed-index",
+   "apiCalls": [
+    "GET /api/user/profile",
+    "GET /api/user/notifications",
+    "GET /api/market/ticker"
+   ],
+   "screenshots": [
+    "dashboard_tools_fear-greed-index-390.webp",
+    "dashboard_tools_fear-greed-index-desktop.webp",
+    "vi-dashboard_tools_fear-greed-index-desktop.webp"
+   ],
+   "evidence": "ev/pages/dashboard_tools_fear-greed-index.json"
+  },
+  {
+   "route": "/dashboard/tools/forex-market-hours",
+   "localRoute": "/app/tools/forex-market-hours",
+   "nav": "Tools",
+   "purpose": "Forex session clock",
+   "auth": "signed-in",
+   "sampleUrl": "/dashboard/tools/forex-market-hours",
+   "titleEn": "Forex Market Hours | Backcom",
+   "titleVi": "Giờ Giao Dịch 4 Phiên Forex | Backcom",
+   "h1": "H1: Forex Market Hours",
+   "httpStatus": 200,
+   "finalUrl": "https://app.backcom.io/dashboard/tools/forex-market-hours",
+   "apiCalls": [
+    "GET /api/user/profile",
+    "GET /api/user/notifications",
+    "GET /api/market/ticker"
+   ],
+   "screenshots": [
+    "dashboard_tools_forex-market-hours-390.webp",
+    "dashboard_tools_forex-market-hours-desktop.webp",
+    "vi-dashboard_tools_forex-market-hours-desktop.webp"
+   ],
+   "evidence": "ev/pages/dashboard_tools_forex-market-hours.json"
+  },
+  {
+   "route": "/dashboard/tools/candlestick-patterns",
+   "localRoute": "/app/tools/candlestick-patterns",
+   "nav": "Tools",
+   "purpose": "44 candlestick + 9 chart pattern flashcards (SSG props cards)",
+   "auth": "signed-in",
+   "sampleUrl": "/dashboard/tools/candlestick-patterns",
+   "titleEn": "Candlestick Patterns | Backcom",
+   "titleVi": "Mô Hình Nến Nhật | Backcom",
+   "h1": "H1: Candlestick Patterns",
+   "httpStatus": 200,
+   "finalUrl": "https://app.backcom.io/dashboard/tools/candlestick-patterns",
+   "apiCalls": [
+    "GET /api/user/profile",
+    "GET /api/user/notifications",
+    "GET /api/market/ticker"
+   ],
+   "screenshots": [
+    "dashboard_tools_candlestick-patterns-390.webp",
+    "dashboard_tools_candlestick-patterns-desktop.webp",
+    "vi-dashboard_tools_candlestick-patterns-desktop.webp"
+   ],
+   "evidence": "ev/pages/dashboard_tools_candlestick-patterns.json"
+  },
+  {
+   "route": "/dashboard/support",
+   "localRoute": "/app/support",
+   "nav": "sidebar Support",
+   "purpose": "Ticket list with unread count; New ticket",
+   "auth": "signed-in",
+   "sampleUrl": "/dashboard/support",
+   "titleEn": "Support | Backcom",
+   "titleVi": "Hỗ Trợ | Backcom",
+   "h1": "H1: Support",
+   "httpStatus": 200,
+   "finalUrl": "https://app.backcom.io/dashboard/support",
+   "apiCalls": [
+    "GET /api/user/profile",
+    "GET /api/user/notifications",
+    "GET /api/user/tickets",
+    "GET /api/market/ticker"
+   ],
+   "screenshots": [
+    "dashboard_support-390.webp",
+    "dashboard_support-desktop.webp",
+    "vi-dashboard_support-desktop.webp"
+   ],
+   "evidence": "ev/pages/dashboard_support.json"
+  },
+  {
+   "route": "/dashboard/support/create",
+   "localRoute": "/app/support/new",
+   "nav": "Support > New ticket",
+   "purpose": "Subject, category, message form",
+   "auth": "signed-in",
+   "sampleUrl": "/dashboard/support/create",
+   "titleEn": "New ticket | Backcom",
+   "titleVi": "Tạo ticket | Backcom",
+   "h1": "H1: New ticket",
+   "httpStatus": 200,
+   "finalUrl": "https://app.backcom.io/dashboard/support/create",
+   "apiCalls": [
+    "GET /api/user/profile",
+    "GET /api/user/notifications",
+    "GET /api/market/ticker"
+   ],
+   "screenshots": [
+    "dashboard_support_create-390.webp",
+    "dashboard_support_create-desktop.webp",
+    "vi-dashboard_support_create-desktop.webp"
+   ],
+   "evidence": "ev/pages/dashboard_support_create.json"
+  },
+  {
+   "route": "/dashboard/support/[id]",
+   "localRoute": "/app/support/[id]",
+   "nav": "ticket row",
+   "purpose": "Ticket thread with replies (polled), reply box, close; \"Ticket not found.\" for missing ids",
+   "auth": "signed-in",
+   "sampleUrl": "/dashboard/support/1",
+   "titleEn": "Support | Backcom",
+   "titleVi": null,
+   "h1": null,
+   "httpStatus": 200,
+   "finalUrl": "https://app.backcom.io/dashboard/support/1",
+   "apiCalls": [
+    "GET /api/user/profile",
+    "GET /api/user/tickets/1",
+    "GET /api/user/notifications",
+    "GET /api/market/ticker"
+   ],
+   "screenshots": [
+    "dashboard_support_1-390.webp",
+    "dashboard_support_1-desktop.webp"
+   ],
+   "evidence": "ev/pages/dashboard_support_1.json"
+  },
+  {
+   "route": "/dashboard/settings",
+   "localRoute": "/app/settings",
+   "nav": "sidebar Settings",
+   "purpose": "Settings shell; default tab = Profile",
+   "auth": "signed-in",
+   "sampleUrl": "/dashboard/settings",
+   "titleEn": "Profile · Settings | Backcom",
+   "titleVi": "Hồ Sơ · Cài Đặt | Backcom",
+   "h1": "H1: Profile",
+   "httpStatus": 200,
+   "finalUrl": "https://app.backcom.io/dashboard/settings/profile",
+   "apiCalls": [
+    "GET /api/user/profile",
+    "GET /api/user/notifications",
+    "GET /api/market/ticker",
+    "GET /api/countries"
+   ],
+   "screenshots": [
+    "dashboard_settings-390.webp",
+    "dashboard_settings-desktop.webp",
+    "vi-dashboard_settings-desktop.webp"
+   ],
+   "evidence": "ev/pages/dashboard_settings.json"
+  },
+  {
+   "route": "/dashboard/settings/profile",
+   "localRoute": "/app/settings/profile",
+   "nav": "Settings > Profile",
+   "purpose": "Referral code card, avatar (library/upload/remove), first/last name, email (read-only), country",
+   "auth": "signed-in",
+   "sampleUrl": "/dashboard/settings/profile",
+   "titleEn": "Profile · Settings | Backcom",
+   "titleVi": "Hồ Sơ · Cài Đặt | Backcom",
+   "h1": "H1: Profile",
+   "httpStatus": 200,
+   "finalUrl": "https://app.backcom.io/dashboard/settings/profile",
+   "apiCalls": [
+    "GET /api/user/profile",
+    "GET /api/countries",
+    "GET /api/user/notifications",
+    "GET /api/market/ticker"
+   ],
+   "screenshots": [
+    "dashboard_settings_profile-390.webp",
+    "dashboard_settings_profile-desktop.webp",
+    "vi-dashboard_settings_profile-desktop.webp"
+   ],
+   "evidence": "ev/pages/dashboard_settings_profile.json"
+  },
+  {
+   "route": "/dashboard/settings/security",
+   "localRoute": "/app/settings/security",
+   "nav": "Settings > Security",
+   "purpose": "Change password (identity by password or email code), email verification status, 2FA setup/disable",
+   "auth": "signed-in",
+   "sampleUrl": "/dashboard/settings/security",
+   "titleEn": "Security · Settings | Backcom",
+   "titleVi": "Bảo Mật · Cài Đặt | Backcom",
+   "h1": "H1: Security",
+   "httpStatus": 200,
+   "finalUrl": "https://app.backcom.io/dashboard/settings/security",
+   "apiCalls": [
+    "GET /api/user/profile",
+    "GET /api/2fa/status",
+    "GET /api/user/notifications",
+    "GET /api/market/ticker"
+   ],
+   "screenshots": [
+    "dashboard_settings_security-390.webp",
+    "dashboard_settings_security-desktop.webp",
+    "vi-dashboard_settings_security-desktop.webp"
+   ],
+   "evidence": "ev/pages/dashboard_settings_security.json"
+  },
+  {
+   "route": "/dashboard/settings/wallets",
+   "localRoute": "/app/settings/wallets",
+   "nav": "Settings > Withdrawal Wallets",
+   "purpose": "Whitelisted addresses and exchange UIDs; add (OTP); on-chain wallet video verification",
+   "auth": "signed-in",
+   "sampleUrl": "/dashboard/settings/wallets",
+   "titleEn": "Withdrawal Wallets · Settings | Backcom",
+   "titleVi": "Ví Rút Tiền · Cài Đặt | Backcom",
+   "h1": "H1: Withdrawal Wallets",
+   "httpStatus": 200,
+   "finalUrl": "https://app.backcom.io/dashboard/settings/wallets",
+   "apiCalls": [
+    "GET /api/user/whitelist-addresses",
+    "GET /api/user/profile",
+    "GET /api/user/notifications",
+    "GET /api/user/networks",
+    "GET /api/user/wallet-reviews",
+    "GET /api/market/ticker"
+   ],
+   "screenshots": [
+    "dashboard_settings_wallets-390.webp",
+    "dashboard_settings_wallets-desktop.webp",
+    "vi-dashboard_settings_wallets-desktop.webp"
+   ],
+   "evidence": "ev/pages/dashboard_settings_wallets.json"
+  },
+  {
+   "route": "/dashboard/settings/emails",
+   "localRoute": "/app/settings/emails",
+   "nav": "Settings > Email",
+   "purpose": "Master switch + per-category email toggles (weekly report, promotions)",
+   "auth": "signed-in",
+   "sampleUrl": "/dashboard/settings/emails",
+   "titleEn": "Email Preferences · Settings | Backcom",
+   "titleVi": "Email Của Tôi · Cài Đặt | Backcom",
+   "h1": "H1: Email Preferences",
+   "httpStatus": 200,
+   "finalUrl": "https://app.backcom.io/dashboard/settings/emails",
+   "apiCalls": [
+    "GET /api/user/email-preferences",
+    "GET /api/user/profile",
+    "GET /api/user/notifications",
+    "GET /api/market/ticker"
+   ],
+   "screenshots": [
+    "dashboard_settings_emails-390.webp",
+    "dashboard_settings_emails-desktop.webp",
+    "vi-dashboard_settings_emails-desktop.webp"
+   ],
+   "evidence": "ev/pages/dashboard_settings_emails.json"
+  },
+  {
+   "route": "/dashboard/settings/telegram",
+   "localRoute": "/app/settings/telegram",
+   "nav": "Settings > Telegram; Telegram link prompt \"Link Now\"",
+   "purpose": "Link/unlink Telegram via bot deep link or Mini App",
+   "auth": "signed-in",
+   "sampleUrl": "/dashboard/settings/telegram",
+   "titleEn": "Telegram · Settings | Backcom",
+   "titleVi": "Telegram · Cài Đặt | Backcom",
+   "h1": "H1: Telegram",
+   "httpStatus": 200,
+   "finalUrl": "https://app.backcom.io/dashboard/settings/telegram",
+   "apiCalls": [
+    "GET /api/user/profile",
+    "GET /api/user/notifications",
+    "GET /api/market/ticker"
+   ],
+   "screenshots": [
+    "dashboard_settings_telegram-390.webp",
+    "dashboard_settings_telegram-desktop.webp",
+    "vi-dashboard_settings_telegram-desktop.webp"
+   ],
+   "evidence": "ev/pages/dashboard_settings_telegram.json"
+  },
+  {
+   "route": "/dashboard/notifications",
+   "localRoute": "/app/notifications",
+   "nav": "header bell \"View all\"",
+   "purpose": "Full notification list with Mark all as read",
+   "auth": "signed-in",
+   "sampleUrl": "/dashboard/notifications",
+   "titleEn": "Notifications | Backcom",
+   "titleVi": "Thông Báo | Backcom",
+   "h1": "H1: Notifications",
+   "httpStatus": 200,
+   "finalUrl": "https://app.backcom.io/dashboard/notifications",
+   "apiCalls": [
+    "GET /api/user/notifications",
+    "GET /api/user/profile",
+    "GET /api/market/ticker"
+   ],
+   "screenshots": [
+    "dashboard_notifications-390.webp",
+    "dashboard_notifications-desktop.webp",
+    "vi-dashboard_notifications-desktop.webp"
+   ],
+   "evidence": "ev/pages/dashboard_notifications.json"
+  },
+  {
+   "route": "/dashboard/docs",
+   "localRoute": "/app/docs",
+   "nav": "sidebar Documentation",
+   "purpose": "Help-centre topic index (live figures)",
+   "auth": "signed-in",
+   "sampleUrl": "/dashboard/docs",
+   "titleEn": "Documentation | Backcom",
+   "titleVi": "Tài Liệu | Backcom",
+   "h1": "H1: Documentation",
+   "httpStatus": 200,
+   "finalUrl": "https://app.backcom.io/dashboard/docs",
+   "apiCalls": [
+    "GET /api/user/profile",
+    "GET /api/exchanges",
+    "GET /api/user/notifications",
+    "GET /api/user/referral/reward-summary",
+    "GET /api/market/ticker"
+   ],
+   "screenshots": [
+    "dashboard_docs-390.webp",
+    "dashboard_docs-desktop.webp",
+    "vi-dashboard_docs-desktop.webp"
+   ],
+   "evidence": "ev/pages/dashboard_docs.json"
+  },
+  {
+   "route": "/dashboard/docs/[id]",
+   "localRoute": "/app/docs/[topic]",
+   "nav": "docs index",
+   "purpose": "Topic articles: start, rebates, connect, forex, balance, withdraw, wallets, security, telegram, referral, rewards, faq, support",
+   "auth": "signed-in",
+   "sampleUrl": "/dashboard/docs/start",
+   "titleEn": "Quick Start | Documentation | Backcom",
+   "titleVi": null,
+   "h1": "H1: Quick Start",
+   "httpStatus": 200,
+   "finalUrl": "https://app.backcom.io/dashboard/docs/start",
+   "apiCalls": [
+    "GET /api/user/notifications",
+    "GET /api/user/profile",
+    "GET /api/user/referral/reward-summary",
+    "GET /api/user/networks",
+    "GET /api/market/ticker"
+   ],
+   "screenshots": [
+    "dashboard_docs_start-390.webp",
+    "dashboard_docs_start-desktop.webp"
+   ],
+   "evidence": "ev/pages/dashboard_docs_start.json"
+  },
+  {
+   "route": "/dashboard/docs/exchanges",
+   "localRoute": "/app/docs/exchanges",
+   "nav": "docs index",
+   "purpose": "Per-exchange guide index",
+   "auth": "signed-in",
+   "sampleUrl": "/dashboard/docs/exchanges",
+   "titleEn": "Exchange Guides | Documentation | Backcom",
+   "titleVi": "Hướng Dẫn Theo Sàn | Tài Liệu | Backcom",
+   "h1": "H1: Exchange Guides",
+   "httpStatus": 200,
+   "finalUrl": "https://app.backcom.io/dashboard/docs/exchanges",
+   "apiCalls": [
+    "GET /api/user/profile",
+    "GET /api/user/referral/reward-summary",
+    "GET /api/exchanges",
+    "GET /api/user/notifications",
+    "GET /api/market/ticker"
+   ],
+   "screenshots": [
+    "dashboard_docs_exchanges-390.webp",
+    "dashboard_docs_exchanges-desktop.webp",
+    "vi-dashboard_docs_exchanges-desktop.webp"
+   ],
+   "evidence": "ev/pages/dashboard_docs_exchanges.json"
+  },
+  {
+   "route": "/dashboard/docs/exchanges/[slug]",
+   "localRoute": "/app/docs/exchanges/[slug]",
+   "nav": "docs exchanges",
+   "purpose": "How to get rebates on one exchange (okx, exness, hfm, vantage, vtmarkets, ecmarkets, ultima, ...)",
+   "auth": "signed-in",
+   "sampleUrl": "/dashboard/docs/exchanges/okx",
+   "titleEn": "How to Get OKX Rebates | Backcom",
+   "titleVi": null,
+   "h1": "H1: How to Get OKX Rebates",
+   "httpStatus": 200,
+   "finalUrl": "https://app.backcom.io/dashboard/docs/exchanges/okx",
+   "apiCalls": [
+    "GET /api/exchanges",
+    "GET /api/user/profile",
+    "GET /api/public/exchange-guides",
+    "GET /api/user/notifications",
+    "GET /api/market/ticker"
+   ],
+   "screenshots": [
+    "dashboard_docs_exchanges_okx-390.webp",
+    "dashboard_docs_exchanges_okx-desktop.webp"
+   ],
+   "evidence": "ev/pages/dashboard_docs_exchanges_okx.json"
+  },
+  {
+   "route": "/dashboard/install-app",
+   "localRoute": "/app/install",
+   "nav": "sidebar Install App",
+   "purpose": "PWA install guide: this device detection, Chrome/Edge install button, iPhone 4-step and Android guides",
+   "auth": "signed-in",
+   "sampleUrl": "/dashboard/install-app",
+   "titleEn": "Install Backcom.io On Your Phone - Backcom.io",
+   "titleVi": "Cài Backcom.io Lên Điện Thoại - Backcom.io",
+   "h1": "H1: Install Backcom.io On Your Phone",
+   "httpStatus": 200,
+   "finalUrl": "https://app.backcom.io/dashboard/install-app",
+   "apiCalls": [
+    "GET /api/user/profile",
+    "GET /api/user/notifications",
+    "GET /api/market/ticker"
+   ],
+   "screenshots": [
+    "dashboard_install-app-390.webp",
+    "dashboard_install-app-desktop.webp",
+    "vi-dashboard_install-app-desktop.webp"
+   ],
+   "evidence": "ev/pages/dashboard_install-app.json"
+  },
+  {
+   "route": "/dashboard/404",
+   "localRoute": "/app/404",
+   "nav": "in-app 404",
+   "purpose": "Dashboard-styled \"Page Not Found\" with Back to Dashboard / Contact Support",
+   "auth": "signed-in",
+   "sampleUrl": "/dashboard/404",
+   "titleEn": "Page Not Found | Backcom",
+   "titleVi": null,
+   "h1": "H1: Page Not Found",
+   "httpStatus": 200,
+   "finalUrl": "https://app.backcom.io/dashboard/404",
+   "apiCalls": [
+    "GET /api/user/profile",
+    "GET /api/user/notifications",
+    "GET /api/market/ticker"
+   ],
+   "screenshots": [
+    "dashboard_404-390.webp",
+    "dashboard_404-desktop.webp"
+   ],
+   "evidence": "ev/pages/dashboard_404.json"
+  },
+  {
+   "route": "/404",
+   "localRoute": "/app/[...missing]",
+   "nav": "unknown path",
+   "purpose": "Global 404 \"This Page Fell Off The Chart\" with requested path and shortcuts",
+   "auth": "any",
+   "sampleUrl": "/dashboard/this-route-does-not-exist",
+   "titleEn": "404 — Backcom",
+   "titleVi": "404 — Backcom",
+   "h1": "H1: This Page Fell Off The Chart",
+   "httpStatus": 404,
+   "finalUrl": "https://app.backcom.io/dashboard/this-route-does-not-exist",
+   "apiCalls": [
+    "GET /api/user/profile"
+   ],
+   "screenshots": [
+    "dashboard_this-route-does-not-exist-390.webp",
+    "dashboard_this-route-does-not-exist-desktop.webp",
+    "vi-dashboard_this-route-does-not-exist-desktop.webp"
+   ],
+   "evidence": "ev/pages/dashboard_this-route-does-not-exist.json"
+  },
+  {
+   "route": "/premium",
+   "localRoute": "/app/premium",
+   "nav": "not in nav (direct link)",
+   "purpose": "B-Snipers premium group landing (VI copy)",
+   "auth": "signed-in (unauth -> /login?callbackUrl=%2Fpremium)",
+   "sampleUrl": "/premium",
+   "titleEn": "B-Snipers Premium | Backcom",
+   "titleVi": "B-Snipers Premium | Backcom",
+   "h1": "H1: B-SNIPERS",
+   "httpStatus": 200,
+   "finalUrl": "https://app.backcom.io/premium",
+   "apiCalls": [
+    "GET /api/user/profile",
+    "GET /api/user/notifications",
+    "GET /api/market/ticker"
+   ],
+   "screenshots": [
+    "premium-390.webp",
+    "premium-desktop.webp",
+    "vi-premium-desktop.webp"
+   ],
+   "evidence": "ev/pages/premium.json"
+  },
+  {
+   "route": "/",
+   "localRoute": "/app",
+   "nav": "root",
+   "purpose": "Redirects to /dashboard or /login",
+   "auth": "any",
+   "sampleUrl": null,
+   "titleEn": null,
+   "titleVi": null,
+   "h1": null,
+   "httpStatus": null,
+   "finalUrl": null,
+   "apiCalls": [],
+   "screenshots": [],
+   "evidence": null
+  },
+  {
+   "route": "/view-as",
+   "localRoute": null,
+   "nav": "admin only",
+   "purpose": "Admin impersonation end page (out of scope)",
+   "auth": "admin",
+   "sampleUrl": null,
+   "titleEn": null,
+   "titleVi": null,
+   "h1": null,
+   "httpStatus": null,
+   "finalUrl": null,
+   "apiCalls": [],
+   "screenshots": [],
+   "evidence": null
+  }
+ ],
+ "stateScreenshots": [
+  "state-account-menu-desktop.webp",
+  "state-balance-hidden-desktop.webp",
+  "state-campaign-modal-desktop.webp",
+  "state-connect-binance-uid-invalid-desktop.webp",
+  "state-dashboard--mock-populated-390.webp",
+  "state-dashboard--mock-populated-desktop.webp",
+  "state-dashboard-chart-1Y-desktop.webp",
+  "state-dashboard-chart-3M-desktop.webp",
+  "state-dashboard-error-desktop.webp",
+  "state-dashboard-light-390.webp",
+  "state-dashboard-light-desktop.webp",
+  "state-dashboard-loading-390.webp",
+  "state-dashboard-loading-desktop.webp",
+  "state-exchanges--mock-populated-390.webp",
+  "state-exchanges--mock-populated-desktop.webp",
+  "state-forex-exchanges--mock-populated-390.webp",
+  "state-forex-exchanges--mock-populated-desktop.webp",
+  "state-language-menu-desktop.webp",
+  "state-mobile-drawer-390.webp",
+  "state-notifications-dropdown--mock-desktop.webp",
+  "state-notifications-dropdown-desktop.webp",
+  "state-sidebar-collapsed-desktop.webp",
+  "state-support-create-disabled-desktop.webp",
+  "state-transactions--mock-populated-390.webp",
+  "state-transactions--mock-populated-desktop.webp",
+  "state-transactions-error-desktop.webp",
+  "state-withdraw-amount-invalid-desktop.webp"
+ ]
+}

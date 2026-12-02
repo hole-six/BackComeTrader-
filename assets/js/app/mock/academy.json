@@ -1,0 +1,3272 @@
+{
+ "_note": "DEMO DATA for BackComTrader /app (builder 2: academy). Course text from the owner's Backcom Academy (owned content); covers re-drawn with BackComTrader Muse art; progress is demo-only.",
+ "GET /user/academy/courses": {
+  "success": true,
+  "message": "Success",
+  "data": {
+   "courses": [
+    {
+     "id": 1,
+     "slug": "forex-basics",
+     "title": "Forex Basics For Beginners",
+     "title_vi": "Forex Cơ Bản Cho Người Mới",
+     "excerpt": "Fourteen short lessons that teach the market, the maths of a trade, your first trade on MT5, and the risk rules before any chart: pairs, pips, lots, leverage, orders, costs, why most accounts lose, position sizing, psychology, scams, account choice, the demo-to-live path and rebates.",
+     "excerpt_vi": "Mười bốn bài ngắn dạy thị trường, số học của một lệnh, lệnh đầu tiên trên MT5 và các quy tắc rủi ro trước mọi biểu đồ: cặp tiền, pip, lot, đòn bẩy, loại lệnh, chi phí, vì sao đa số tài khoản thua, khối lượng lệnh, tâm lý, lừa đảo, chọn tài khoản, lộ trình demo lên live và rebate.",
+     "cover": "/assets/img/icons3d/bc-eco-academy-dark.webp",
+     "level": "beginner",
+     "duration_minutes": 149,
+     "lessons_count": 14,
+     "category": {
+      "slug": "trading",
+      "name": "Trading",
+      "name_vi": "Giao dịch"
+     },
+     "progress": null
+    },
+    {
+     "id": 2,
+     "slug": "chart-reading-basics",
+     "title": "Reading Charts: The Basics",
+     "title_vi": "Đọc Biểu Đồ Cơ Bản",
+     "excerpt": "Thirteen lessons that teach what a chart can honestly tell you: candles, timeframes, trend, zones, breakouts and the news window, moving averages and ATR, one complete strategy with two worked trades, and the 50-trade gate to test it. Two tools, no indicator stacking.",
+     "excerpt_vi": "Mười ba bài dạy điều biểu đồ nói được một cách trung thực: nến, khung thời gian, xu hướng, vùng giá, phá vỡ và khung giờ tin, đường trung bình và ATR, một chiến lược hoàn chỉnh với hai lệnh mẫu và cổng 50 lệnh để kiểm tra. Hai công cụ, không chồng chỉ báo.",
+     "cover": "/assets/img/icons3d/bc-hero-chart-dark.webp",
+     "level": "beginner",
+     "duration_minutes": 149,
+     "lessons_count": 13,
+     "category": {
+      "slug": "trading",
+      "name": "Trading",
+      "name_vi": "Giao dịch"
+     },
+     "progress": null
+    }
+   ]
+  }
+ },
+ "GET /user/academy/courses/forex-basics": {
+  "success": true,
+  "message": "Success",
+  "data": {
+   "id": 1,
+   "slug": "forex-basics",
+   "title": "Forex Basics For Beginners",
+   "title_vi": "Forex Cơ Bản Cho Người Mới",
+   "excerpt": "Fourteen short lessons that teach the market, the maths of a trade, your first trade on MT5, and the risk rules before any chart: pairs, pips, lots, leverage, orders, costs, why most accounts lose, position sizing, psychology, scams, account choice, the demo-to-live path and rebates.",
+   "excerpt_vi": "Mười bốn bài ngắn dạy thị trường, số học của một lệnh, lệnh đầu tiên trên MT5 và các quy tắc rủi ro trước mọi biểu đồ: cặp tiền, pip, lot, đòn bẩy, loại lệnh, chi phí, vì sao đa số tài khoản thua, khối lượng lệnh, tâm lý, lừa đảo, chọn tài khoản, lộ trình demo lên live và rebate.",
+   "cover": "/assets/img/icons3d/bc-eco-academy-dark.webp",
+   "level": "beginner",
+   "duration_minutes": 149,
+   "lessons_count": 14,
+   "category": {
+    "slug": "trading",
+    "name": "Trading",
+    "name_vi": "Giao dịch"
+   },
+   "content": "<p>This is the first series of the Academy and it is deliberately not a chart course. Regulators report that about seven in ten retail forex accounts lose money, and the three causes with numbers attached (over-leverage, holding losers, over-trading) are all about size and behaviour. So this series teaches how a trade is measured and priced, then the risk rules and the psychology, then how to choose an account and read the rebate mechanism honestly. Chart reading comes in series 2, once these habits exist.</p>\n<h2>What you will be able to do</h2><ul><li>Read a quote, a spread and the Trade tab of MetaTrader without guessing.</li><li>Place, modify and close a trade on MT5, desktop and mobile, with the stop set before you click.</li><li>Compute pip value, margin, margin level and the round-trip cost of any trade.</li><li>Size a position from the stop distance with one formula, and compute expectancy from a journal.</li><li>Recognise the fake-platform script and the seven red flags.</li><li>Move from demo to cent to live on a 50-trade gate, not a feeling.</li><li>Explain what a rebate is, what it is not, and check that your account is attached.</li></ul>\n<h2>How to study</h2><p>Each lesson is 8–15 minutes and ends with one action on a demo account, three quick questions and one reflection prompt. Quantitative lessons walk through two or three worked examples before asking you to do one; templates (position-size sheet, checklist, cost comparison) are attached to the lessons that use them. Public lessons are readable by anyone; member lessons and the checks need a free account on the app. Do the actions: the course is built around a demo account and a journal, not around reading.</p>",
+   "content_vi": "<p>This is the first series of the Academy and it is deliberately not a chart course. Regulators report that about seven in ten retail forex accounts lose money, and the three causes with numbers attached (over-leverage, holding losers, over-trading) are all about size and behaviour. So this series teaches how a trade is measured and priced, then the risk rules and the psychology, then how to choose an account and read the rebate mechanism honestly. Chart reading comes in series 2, once these habits exist.</p>\n<h2>What you will be able to do</h2><ul><li>Read a quote, a spread and the Trade tab of MetaTrader without guessing.</li><li>Place, modify and close a trade on MT5, desktop and mobile, with the stop set before you click.</li><li>Compute pip value, margin, margin level and the round-trip cost of any trade.</li><li>Size a position from the stop distance with one formula, and compute expectancy from a journal.</li><li>Recognise the fake-platform script and the seven red flags.</li><li>Move from demo to cent to live on a 50-trade gate, not a feeling.</li><li>Explain what a rebate is, what it is not, and check that your account is attached.</li></ul>\n<h2>How to study</h2><p>Each lesson is 8–15 minutes and ends with one action on a demo account, three quick questions and one reflection prompt. Quantitative lessons walk through two or three worked examples before asking you to do one; templates (position-size sheet, checklist, cost comparison) are attached to the lessons that use them. Public lessons are readable by anyone; member lessons and the checks need a free account on the app. Do the actions: the course is built around a demo account and a journal, not around reading.</p>",
+   "faq": [
+    {
+     "q": "Do I need money to take this course?",
+     "q_vi": "Học khóa này có cần tiền không?",
+     "a": "No. Every action in the course is done on a free demo account.",
+     "a_vi": "Không. Mọi thao tác trong khóa làm trên tài khoản demo miễn phí."
+    },
+    {
+     "q": "Why is there no technical analysis?",
+     "q_vi": "Vì sao không có phân tích kỹ thuật?",
+     "a": "The measured causes of retail losses are position size and behaviour, not chart reading. Charts come in series 2.",
+     "a_vi": "Các nguyên nhân thua có số đo là khối lượng và hành vi, không phải đọc biểu đồ. Biểu đồ học ở series 2."
+    },
+    {
+     "q": "Is forex trading legal where I live?",
+     "q_vi": "Giao dịch forex ở nơi tôi sống có hợp pháp không?",
+     "a": "It depends on your country. Check your local rules before you fund an account.",
+     "a_vi": "Tùy quốc gia. Hãy kiểm tra quy định nơi bạn sống trước khi nạp tiền."
+    },
+    {
+     "q": "Which lessons are free to read?",
+     "q_vi": "Bài nào đọc miễn phí?",
+     "a": "Lessons 1–6, 8, 9, 11, 13 and 14 are public. Lessons 7, 10, 12 and the checks need a free account.",
+     "a_vi": "Bài 1–6, 8, 9, 11, 13 và 14 công khai. Bài 7, 10, 12 và các bài kiểm tra cần tài khoản miễn phí."
+    },
+    {
+     "q": "Does a rebate make trading profitable?",
+     "q_vi": "Rebate có làm giao dịch có lãi không?",
+     "a": "No. A rebate is a partial refund of costs you already pay. It lowers your cost; it does not create an edge.",
+     "a_vi": "Không. Rebate là hoàn một phần chi phí bạn đã trả. Nó hạ chi phí, không tạo ra lợi thế."
+    }
+   ],
+   "public_lessons_count": 11,
+   "has_quiz": true,
+   "lessons": [
+    {
+     "id": 1,
+     "slug": "what-is-forex",
+     "title": "What Forex Is, Who Trades It, And What The Odds Really Are",
+     "title_vi": "Forex Là Gì? Ai Giao Dịch, Tỷ Lệ Thua Thật Và Pháp Lý",
+     "access": "public",
+     "duration_minutes": 10,
+     "order": 1
+    },
+    {
+     "id": 2,
+     "slug": "currency-pairs-bid-ask-spread",
+     "title": "Currency Pairs, Bid And Ask, Buy And Sell, Spread",
+     "title_vi": "Cặp Tiền, Bid Ask Và Spread Là Gì Trong Forex",
+     "access": "public",
+     "duration_minutes": 10,
+     "order": 2
+    },
+    {
+     "id": 3,
+     "slug": "pips-points-lots",
+     "title": "Pips, Points, Lots And The Value Of One Pip",
+     "title_vi": "Pip, Point, Lot Và Giá Trị Một Pip",
+     "access": "public",
+     "duration_minutes": 14,
+     "order": 3
+    },
+    {
+     "id": 4,
+     "slug": "leverage-margin-stop-out",
+     "title": "Leverage, Margin, Margin Level, Margin Call And Stop Out",
+     "title_vi": "Đòn Bẩy, Ký Quỹ, Margin Call Và Stop Out",
+     "access": "public",
+     "duration_minutes": 15,
+     "order": 4
+    },
+    {
+     "id": 5,
+     "slug": "order-types-sl-tp-sessions",
+     "title": "Order Types, Stop Loss, Take Profit And Trading Sessions",
+     "title_vi": "Các Loại Lệnh, Cắt Lỗ, Chốt Lời Và Phiên Giao Dịch",
+     "access": "public",
+     "duration_minutes": 10,
+     "order": 5
+    },
+    {
+     "id": 6,
+     "slug": "first-trade-on-mt5",
+     "title": "Your First Trade On MT5: Desktop And Mobile, Step By Step",
+     "title_vi": "Lệnh Đầu Tiên Trên MT5: Máy Tính Và Điện Thoại",
+     "access": "public",
+     "duration_minutes": 12,
+     "order": 6
+    },
+    {
+     "id": 7,
+     "slug": "real-cost-of-a-trade",
+     "title": "The Real Cost Of A Trade: Spread, Commission, Swap",
+     "title_vi": "Chi Phí Thật Của Một Lệnh: Spread, Hoa Hồng, Swap",
+     "access": "members",
+     "duration_minutes": 10,
+     "order": 7
+    },
+    {
+     "id": 8,
+     "slug": "why-traders-lose",
+     "title": "Why Seven In Ten Traders Lose: Three Measured Causes",
+     "title_vi": "Vì Sao Bảy Trên Mười Trader Thua: Ba Nguyên Nhân Có Số Đo",
+     "access": "public",
+     "duration_minutes": 8,
+     "order": 8
+    },
+    {
+     "id": 9,
+     "slug": "risk-rules-first-90-days",
+     "title": "Risk Rules For The First 90 Days: 1%, Lot Size, R:R And Expectancy",
+     "title_vi": "Quy Tắc Rủi Ro 90 Ngày Đầu: 1%, Khối Lượng, R:R Và Kỳ Vọng",
+     "access": "public",
+     "duration_minutes": 15,
+     "order": 9
+    },
+    {
+     "id": 10,
+     "slug": "beginner-psychology",
+     "title": "Beginner Psychology: Loss Aversion, Holding Losers, FOMO And Revenge Trades",
+     "title_vi": "Tâm Lý Giao Dịch: Sợ Lỗ, Gồng Lỗ, FOMO, Trả Thù",
+     "access": "members",
+     "duration_minutes": 8,
+     "order": 10
+    },
+    {
+     "id": 11,
+     "slug": "spotting-fake-brokers-and-scams",
+     "title": "Spotting Fake Brokers And Investment Scams",
+     "title_vi": "Sàn Forex Lừa Đảo: 7 Dấu Hiệu Nhận Biết Sàn Ảo",
+     "access": "public",
+     "duration_minutes": 9,
+     "order": 11
+    },
+    {
+     "id": 12,
+     "slug": "account-types-and-funding-rules",
+     "title": "Account Types And Funding Rules: Cent, Standard, Raw And KYC",
+     "title_vi": "Tài Khoản Cent, Standard, Raw: Chọn Loại Nào Và Nạp Rút",
+     "access": "members",
+     "duration_minutes": 10,
+     "order": 12
+    },
+    {
+     "id": 13,
+     "slug": "demo-cent-live-path-50-trade-gate",
+     "title": "Demo, Cent, Live: The Path And The 50-Trade Gate",
+     "title_vi": "Tài Khoản Demo Và Lộ Trình Demo → Cent → Live",
+     "access": "public",
+     "duration_minutes": 10,
+     "order": 13
+    },
+    {
+     "id": 14,
+     "slug": "what-a-rebate-is-and-is-not",
+     "title": "What A Rebate Is, What It Is Not, And How To Check You Are Getting One",
+     "title_vi": "Rebate Forex Là Gì, Không Phải Là Gì Và Cách Kiểm Tra",
+     "access": "public",
+     "duration_minutes": 8,
+     "order": 14
+    }
+   ],
+   "quizzes": [
+    {
+     "id": 1,
+     "lesson_id": 1,
+     "title": "Lesson 1 Check",
+     "title_vi": "Kiểm Tra Bài 1",
+     "questions_count": 2,
+     "reflection_count": 1,
+     "pass_score": 60,
+     "order": 1,
+     "my": {
+      "attempts": 0,
+      "best_score": null,
+      "passed": false,
+      "last": null
+     }
+    },
+    {
+     "id": 2,
+     "lesson_id": 2,
+     "title": "Lesson 2 Check",
+     "title_vi": "Kiểm Tra Bài 2",
+     "questions_count": 3,
+     "reflection_count": 1,
+     "pass_score": 60,
+     "order": 2,
+     "my": {
+      "attempts": 0,
+      "best_score": null,
+      "passed": false,
+      "last": null
+     }
+    },
+    {
+     "id": 3,
+     "lesson_id": 3,
+     "title": "Lesson 3 Check",
+     "title_vi": "Kiểm Tra Bài 3",
+     "questions_count": 3,
+     "reflection_count": 1,
+     "pass_score": 60,
+     "order": 3,
+     "my": {
+      "attempts": 0,
+      "best_score": null,
+      "passed": false,
+      "last": null
+     }
+    },
+    {
+     "id": 4,
+     "lesson_id": 4,
+     "title": "Lesson 4 Check",
+     "title_vi": "Kiểm Tra Bài 4",
+     "questions_count": 3,
+     "reflection_count": 1,
+     "pass_score": 60,
+     "order": 4,
+     "my": {
+      "attempts": 0,
+      "best_score": null,
+      "passed": false,
+      "last": null
+     }
+    },
+    {
+     "id": 5,
+     "lesson_id": 5,
+     "title": "Lesson 5 Check",
+     "title_vi": "Kiểm Tra Bài 5",
+     "questions_count": 3,
+     "reflection_count": 1,
+     "pass_score": 60,
+     "order": 5,
+     "my": {
+      "attempts": 0,
+      "best_score": null,
+      "passed": false,
+      "last": null
+     }
+    },
+    {
+     "id": 6,
+     "lesson_id": 6,
+     "title": "Lesson 6 Check",
+     "title_vi": "Kiểm Tra Bài 6",
+     "questions_count": 3,
+     "reflection_count": 1,
+     "pass_score": 60,
+     "order": 6,
+     "my": {
+      "attempts": 0,
+      "best_score": null,
+      "passed": false,
+      "last": null
+     }
+    },
+    {
+     "id": 7,
+     "lesson_id": 7,
+     "title": "Lesson 7 Check",
+     "title_vi": "Kiểm Tra Bài 7",
+     "questions_count": 3,
+     "reflection_count": 1,
+     "pass_score": 60,
+     "order": 7,
+     "my": {
+      "attempts": 0,
+      "best_score": null,
+      "passed": false,
+      "last": null
+     }
+    },
+    {
+     "id": 8,
+     "lesson_id": 8,
+     "title": "Lesson 8 Check",
+     "title_vi": "Kiểm Tra Bài 8",
+     "questions_count": 3,
+     "reflection_count": 1,
+     "pass_score": 60,
+     "order": 8,
+     "my": {
+      "attempts": 0,
+      "best_score": null,
+      "passed": false,
+      "last": null
+     }
+    },
+    {
+     "id": 9,
+     "lesson_id": 9,
+     "title": "Lesson 9 Check",
+     "title_vi": "Kiểm Tra Bài 9",
+     "questions_count": 3,
+     "reflection_count": 1,
+     "pass_score": 60,
+     "order": 9,
+     "my": {
+      "attempts": 0,
+      "best_score": null,
+      "passed": false,
+      "last": null
+     }
+    },
+    {
+     "id": 10,
+     "lesson_id": 10,
+     "title": "Lesson 10 Check",
+     "title_vi": "Kiểm Tra Bài 10",
+     "questions_count": 3,
+     "reflection_count": 1,
+     "pass_score": 60,
+     "order": 10,
+     "my": {
+      "attempts": 0,
+      "best_score": null,
+      "passed": false,
+      "last": null
+     }
+    },
+    {
+     "id": 11,
+     "lesson_id": 11,
+     "title": "Lesson 11 Check",
+     "title_vi": "Kiểm Tra Bài 11",
+     "questions_count": 3,
+     "reflection_count": 1,
+     "pass_score": 60,
+     "order": 11,
+     "my": {
+      "attempts": 0,
+      "best_score": null,
+      "passed": false,
+      "last": null
+     }
+    },
+    {
+     "id": 12,
+     "lesson_id": 12,
+     "title": "Lesson 12 Check",
+     "title_vi": "Kiểm Tra Bài 12",
+     "questions_count": 3,
+     "reflection_count": 1,
+     "pass_score": 60,
+     "order": 12,
+     "my": {
+      "attempts": 0,
+      "best_score": null,
+      "passed": false,
+      "last": null
+     }
+    },
+    {
+     "id": 13,
+     "lesson_id": 13,
+     "title": "Lesson 13 Check",
+     "title_vi": "Kiểm Tra Bài 13",
+     "questions_count": 3,
+     "reflection_count": 1,
+     "pass_score": 60,
+     "order": 13,
+     "my": {
+      "attempts": 0,
+      "best_score": null,
+      "passed": false,
+      "last": null
+     }
+    },
+    {
+     "id": 14,
+     "lesson_id": 14,
+     "title": "Lesson 14 Check",
+     "title_vi": "Kiểm Tra Bài 14",
+     "questions_count": 3,
+     "reflection_count": 1,
+     "pass_score": 60,
+     "order": 14,
+     "my": {
+      "attempts": 0,
+      "best_score": null,
+      "passed": false,
+      "last": null
+     }
+    }
+   ],
+   "my": {
+    "enrolled": false,
+    "enrolled_at": null,
+    "completed_at": null,
+    "total_lessons": 14,
+    "completed_lessons": 0,
+    "percent": 0,
+    "completed_lesson_ids": [],
+    "total_quizzes": 14,
+    "passed_quizzes": 0,
+    "passed_quiz_ids": [],
+    "next_lesson_slug": "what-is-forex",
+    "all_done": false
+   }
+  }
+ },
+ "GET /user/academy/courses/chart-reading-basics": {
+  "success": true,
+  "message": "Success",
+  "data": {
+   "id": 2,
+   "slug": "chart-reading-basics",
+   "title": "Reading Charts: The Basics",
+   "title_vi": "Đọc Biểu Đồ Cơ Bản",
+   "excerpt": "Thirteen lessons that teach what a chart can honestly tell you: candles, timeframes, trend, zones, breakouts and the news window, moving averages and ATR, one complete strategy with two worked trades, and the 50-trade gate to test it. Two tools, no indicator stacking.",
+   "excerpt_vi": "Mười ba bài dạy điều biểu đồ nói được một cách trung thực: nến, khung thời gian, xu hướng, vùng giá, phá vỡ và khung giờ tin, đường trung bình và ATR, một chiến lược hoàn chỉnh với hai lệnh mẫu và cổng 50 lệnh để kiểm tra. Hai công cụ, không chồng chỉ báo.",
+   "cover": "/assets/img/icons3d/bc-hero-chart-dark.webp",
+   "level": "beginner",
+   "duration_minutes": 149,
+   "lessons_count": 13,
+   "category": {
+    "slug": "trading",
+    "name": "Trading",
+    "name_vi": "Giao dịch"
+   },
+   "content": "<p>Series 2 of the Academy. Demo build: the curriculum loads from the backend.</p>",
+   "content_vi": "<p>Series 2 của Học Viện. Bản demo: giáo trình tải từ máy chủ.</p>",
+   "faq": [],
+   "public_lessons_count": 0,
+   "has_quiz": false,
+   "lessons": [],
+   "quizzes": [],
+   "my": {
+    "enrolled": false,
+    "enrolled_at": null,
+    "completed_at": null,
+    "total_lessons": 13,
+    "completed_lessons": 0,
+    "percent": 0,
+    "completed_lesson_ids": [],
+    "total_quizzes": 0,
+    "passed_quizzes": 0,
+    "passed_quiz_ids": [],
+    "next_lesson_slug": null,
+    "all_done": false
+   }
+  }
+ },
+ "GET /user/academy/courses/forex-basics/lessons/what-is-forex": {
+  "success": true,
+  "message": "Success",
+  "data": {
+   "id": 1,
+   "slug": "what-is-forex",
+   "title": "What Forex Is, Who Trades It, And What The Odds Really Are",
+   "title_vi": "Forex Là Gì? Ai Giao Dịch, Tỷ Lệ Thua Thật Và Pháp Lý",
+   "access": "public",
+   "duration_minutes": 10,
+   "order": 1,
+   "excerpt": "Currencies trade in pairs on a decentralised market. Before your first trade, know who you are trading against and how many retail accounts lose.",
+   "excerpt_vi": "Tiền tệ luôn giao dịch theo cặp trên một thị trường phi tập trung. Trước lệnh đầu tiên, hãy biết bạn giao dịch với ai và bao nhiêu tài khoản lẻ thua.",
+   "content": "<h2>A market with no building</h2><figure class=\"academy-fig\"><img src=\"/assets/img/icons3d/bc-ic-forex.webp\" alt=\"\" width=\"160\" height=\"160\" loading=\"lazy\"><figcaption>Every forex trade is one currency exchanged for another, between banks, funds and retail traders, around the clock from Monday to Friday.</figcaption></figure>\n<p>The foreign exchange market is where one currency is exchanged for another. There is no exchange floor and no single price feed: banks, funds, companies and brokers quote prices to each other around the clock from Monday morning in Sydney to Friday evening in New York. Daily turnover is measured in trillions of dollars, which makes it the largest financial market in the world.</p>\n<p>The one rule that never changes: <strong>currencies are always traded in pairs</strong>. You never \"buy euros\" in isolation. You buy euros <em>with</em> dollars (EUR/USD), or yen with dollars (USD/JPY). Every trade is a bet that one currency will strengthen against another. Because you trade the pair rather than one currency, you can bet in either direction: buy (\"go long\") if you expect the first currency to rise, or sell first (\"go short\") if you expect it to fall. Selling something you never bought sounds odd; lesson 2 shows why it is normal here.</p>\n<h2>Who is on the other side of your trade</h2>\n<ul><li><strong>Banks and market makers</strong> quote the prices everyone else sees.</li><li><strong>Funds and corporations</strong> hedge or speculate in sizes that move the market.</li><li><strong>Retail traders</strong> like you access the market through a broker, usually as a CFD (contract for difference): you trade the price movement, you never own the currency.</li></ul>\n<p>Your broker is licensed by a regulator somewhere in the world (Seychelles FSA, CySEC, FSCA and so on). Whether that licence means anything <em>in your country</em> depends on local law. In many countries retail forex through offshore brokers sits in a grey zone: the broker is not licensed locally and local law may not protect you. Check the rules where you live before you fund an account; this course teaches how the market works, not whether you should trade.</p>\n<h2>The number every beginner should see first</h2>\n<p>Regulators force brokers to publish how many retail accounts lose money. Across 49 EU and UK brokers in 2026 the average was <strong>71% of accounts losing</strong>. Australia's regulator ASIC reported <strong>68.4%</strong> of retail CFD clients lost money in FY2023-24 (ASIC REP 828, January 2026). The figure has been stable for years and it does not depend on the broker much.</p>\n<p>Two details from the same ASIC report matter for you:</p><ul><li>Clients who traded more often lost more often (64% at 0–5 positions a month, 76% at 50+ positions).</li><li>Clients who arrived through an introducing broker with education lost least (about 50%), clients who arrived through paid ads lost most (74%). Read that as a table, not as a promise.</li></ul>\n<p>This series is built around those numbers. Risk rules come in lesson 9, before any chart pattern, because the three measured causes of loss (over-leverage, holding losers, over-trading) have nothing to do with charts.</p>\n<h2>Do this now</h2><p>Open a demo account on any MetaTrader 4 or 5 platform. Find EUR/USD in the Market Watch window. Do not place a trade yet. Next lesson explains what the two prices next to it mean.</p>",
+   "content_vi": "<h2>A market with no building</h2><figure class=\"academy-fig\"><img src=\"/assets/img/icons3d/bc-ic-forex.webp\" alt=\"\" width=\"160\" height=\"160\" loading=\"lazy\"><figcaption>Every forex trade is one currency exchanged for another, between banks, funds and retail traders, around the clock from Monday to Friday.</figcaption></figure>\n<p>The foreign exchange market is where one currency is exchanged for another. There is no exchange floor and no single price feed: banks, funds, companies and brokers quote prices to each other around the clock from Monday morning in Sydney to Friday evening in New York. Daily turnover is measured in trillions of dollars, which makes it the largest financial market in the world.</p>\n<p>The one rule that never changes: <strong>currencies are always traded in pairs</strong>. You never \"buy euros\" in isolation. You buy euros <em>with</em> dollars (EUR/USD), or yen with dollars (USD/JPY). Every trade is a bet that one currency will strengthen against another. Because you trade the pair rather than one currency, you can bet in either direction: buy (\"go long\") if you expect the first currency to rise, or sell first (\"go short\") if you expect it to fall. Selling something you never bought sounds odd; lesson 2 shows why it is normal here.</p>\n<h2>Who is on the other side of your trade</h2>\n<ul><li><strong>Banks and market makers</strong> quote the prices everyone else sees.</li><li><strong>Funds and corporations</strong> hedge or speculate in sizes that move the market.</li><li><strong>Retail traders</strong> like you access the market through a broker, usually as a CFD (contract for difference): you trade the price movement, you never own the currency.</li></ul>\n<p>Your broker is licensed by a regulator somewhere in the world (Seychelles FSA, CySEC, FSCA and so on). Whether that licence means anything <em>in your country</em> depends on local law. In many countries retail forex through offshore brokers sits in a grey zone: the broker is not licensed locally and local law may not protect you. Check the rules where you live before you fund an account; this course teaches how the market works, not whether you should trade.</p>\n<h2>The number every beginner should see first</h2>\n<p>Regulators force brokers to publish how many retail accounts lose money. Across 49 EU and UK brokers in 2026 the average was <strong>71% of accounts losing</strong>. Australia's regulator ASIC reported <strong>68.4%</strong> of retail CFD clients lost money in FY2023-24 (ASIC REP 828, January 2026). The figure has been stable for years and it does not depend on the broker much.</p>\n<p>Two details from the same ASIC report matter for you:</p><ul><li>Clients who traded more often lost more often (64% at 0–5 positions a month, 76% at 50+ positions).</li><li>Clients who arrived through an introducing broker with education lost least (about 50%), clients who arrived through paid ads lost most (74%). Read that as a table, not as a promise.</li></ul>\n<p>This series is built around those numbers. Risk rules come in lesson 9, before any chart pattern, because the three measured causes of loss (over-leverage, holding losers, over-trading) have nothing to do with charts.</p>\n<h2>Do this now</h2><p>Open a demo account on any MetaTrader 4 or 5 platform. Find EUR/USD in the Market Watch window. Do not place a trade yet. Next lesson explains what the two prices next to it mean.</p>",
+   "video": null,
+   "attachments": [],
+   "position": 1,
+   "total": 14,
+   "course": {
+    "id": 1,
+    "slug": "forex-basics",
+    "title": "Forex Basics For Beginners",
+    "title_vi": "Forex Cơ Bản Cho Người Mới"
+   },
+   "prev": null,
+   "next": {
+    "slug": "currency-pairs-bid-ask-spread",
+    "title": "Currency Pairs, Bid And Ask, Buy And Sell, Spread",
+    "title_vi": "Cặp Tiền, Bid Ask Và Spread Là Gì Trong Forex",
+    "access": "public"
+   },
+   "completed": false,
+   "quiz": {
+    "id": 1,
+    "lesson_id": 1,
+    "title": "Lesson 1 Check",
+    "title_vi": "Kiểm Tra Bài 1",
+    "questions_count": 2,
+    "reflection_count": 1,
+    "pass_score": 60,
+    "order": 1,
+    "my": {
+     "attempts": 0,
+     "best_score": null,
+     "passed": false,
+     "last": null
+    }
+   },
+   "my": {
+    "enrolled": false,
+    "enrolled_at": null,
+    "completed_at": null,
+    "total_lessons": 14,
+    "completed_lessons": 0,
+    "percent": 0,
+    "completed_lesson_ids": [],
+    "total_quizzes": 14,
+    "passed_quizzes": 0,
+    "passed_quiz_ids": [],
+    "next_lesson_slug": "what-is-forex",
+    "all_done": false
+   }
+  }
+ },
+ "GET /user/academy/courses/forex-basics/lessons/currency-pairs-bid-ask-spread": {
+  "success": true,
+  "message": "Success",
+  "data": {
+   "id": 2,
+   "slug": "currency-pairs-bid-ask-spread",
+   "title": "Currency Pairs, Bid And Ask, Buy And Sell, Spread",
+   "title_vi": "Cặp Tiền, Bid Ask Và Spread Là Gì Trong Forex",
+   "access": "public",
+   "duration_minutes": 10,
+   "order": 2,
+   "excerpt": "",
+   "excerpt_vi": "",
+   "content": "<div class=\"ac-demo-note\"><p><strong>Demo mode.</strong> The full text of this lesson loads from the BackComTrader backend once it is connected. This demo build only ships lesson 1 in full.</p></div><h2>Currency Pairs, Bid And Ask, Buy And Sell, Spread</h2><p>Lesson outline, worked examples and the action for your demo account appear here.</p>",
+   "content_vi": "<div class=\"ac-demo-note\"><p><strong>Chế độ demo.</strong> Nội dung đầy đủ của bài này tải từ máy chủ BackComTrader khi kết nối. Bản demo chỉ có đầy đủ bài 1.</p></div><h2>Cặp Tiền, Bid Ask Và Spread Là Gì Trong Forex</h2><p>Dàn ý bài, ví dụ mẫu và bài tập trên tài khoản demo hiển thị ở đây.</p>",
+   "video": null,
+   "attachments": [],
+   "position": 2,
+   "total": 14,
+   "course": {
+    "id": 1,
+    "slug": "forex-basics",
+    "title": "Forex Basics For Beginners",
+    "title_vi": "Forex Cơ Bản Cho Người Mới"
+   },
+   "prev": {
+    "slug": "what-is-forex",
+    "title": "What Forex Is, Who Trades It, And What The Odds Really Are",
+    "title_vi": "Forex Là Gì? Ai Giao Dịch, Tỷ Lệ Thua Thật Và Pháp Lý",
+    "access": "public"
+   },
+   "next": {
+    "slug": "pips-points-lots",
+    "title": "Pips, Points, Lots And The Value Of One Pip",
+    "title_vi": "Pip, Point, Lot Và Giá Trị Một Pip",
+    "access": "public"
+   },
+   "completed": false,
+   "quiz": {
+    "id": 2,
+    "lesson_id": 2,
+    "title": "Lesson 2 Check",
+    "title_vi": "Kiểm Tra Bài 2",
+    "questions_count": 3,
+    "reflection_count": 1,
+    "pass_score": 60,
+    "order": 2,
+    "my": {
+     "attempts": 0,
+     "best_score": null,
+     "passed": false,
+     "last": null
+    }
+   },
+   "my": {
+    "enrolled": false,
+    "enrolled_at": null,
+    "completed_at": null,
+    "total_lessons": 14,
+    "completed_lessons": 0,
+    "percent": 0,
+    "completed_lesson_ids": [],
+    "total_quizzes": 14,
+    "passed_quizzes": 0,
+    "passed_quiz_ids": [],
+    "next_lesson_slug": "what-is-forex",
+    "all_done": false
+   }
+  }
+ },
+ "GET /user/academy/courses/forex-basics/lessons/pips-points-lots": {
+  "success": true,
+  "message": "Success",
+  "data": {
+   "id": 3,
+   "slug": "pips-points-lots",
+   "title": "Pips, Points, Lots And The Value Of One Pip",
+   "title_vi": "Pip, Point, Lot Và Giá Trị Một Pip",
+   "access": "public",
+   "duration_minutes": 14,
+   "order": 3,
+   "excerpt": "",
+   "excerpt_vi": "",
+   "content": "<div class=\"ac-demo-note\"><p><strong>Demo mode.</strong> The full text of this lesson loads from the BackComTrader backend once it is connected. This demo build only ships lesson 1 in full.</p></div><h2>Pips, Points, Lots And The Value Of One Pip</h2><p>Lesson outline, worked examples and the action for your demo account appear here.</p>",
+   "content_vi": "<div class=\"ac-demo-note\"><p><strong>Chế độ demo.</strong> Nội dung đầy đủ của bài này tải từ máy chủ BackComTrader khi kết nối. Bản demo chỉ có đầy đủ bài 1.</p></div><h2>Pip, Point, Lot Và Giá Trị Một Pip</h2><p>Dàn ý bài, ví dụ mẫu và bài tập trên tài khoản demo hiển thị ở đây.</p>",
+   "video": null,
+   "attachments": [],
+   "position": 3,
+   "total": 14,
+   "course": {
+    "id": 1,
+    "slug": "forex-basics",
+    "title": "Forex Basics For Beginners",
+    "title_vi": "Forex Cơ Bản Cho Người Mới"
+   },
+   "prev": {
+    "slug": "currency-pairs-bid-ask-spread",
+    "title": "Currency Pairs, Bid And Ask, Buy And Sell, Spread",
+    "title_vi": "Cặp Tiền, Bid Ask Và Spread Là Gì Trong Forex",
+    "access": "public"
+   },
+   "next": {
+    "slug": "leverage-margin-stop-out",
+    "title": "Leverage, Margin, Margin Level, Margin Call And Stop Out",
+    "title_vi": "Đòn Bẩy, Ký Quỹ, Margin Call Và Stop Out",
+    "access": "public"
+   },
+   "completed": false,
+   "quiz": {
+    "id": 3,
+    "lesson_id": 3,
+    "title": "Lesson 3 Check",
+    "title_vi": "Kiểm Tra Bài 3",
+    "questions_count": 3,
+    "reflection_count": 1,
+    "pass_score": 60,
+    "order": 3,
+    "my": {
+     "attempts": 0,
+     "best_score": null,
+     "passed": false,
+     "last": null
+    }
+   },
+   "my": {
+    "enrolled": false,
+    "enrolled_at": null,
+    "completed_at": null,
+    "total_lessons": 14,
+    "completed_lessons": 0,
+    "percent": 0,
+    "completed_lesson_ids": [],
+    "total_quizzes": 14,
+    "passed_quizzes": 0,
+    "passed_quiz_ids": [],
+    "next_lesson_slug": "what-is-forex",
+    "all_done": false
+   }
+  }
+ },
+ "GET /user/academy/courses/forex-basics/lessons/leverage-margin-stop-out": {
+  "success": true,
+  "message": "Success",
+  "data": {
+   "id": 4,
+   "slug": "leverage-margin-stop-out",
+   "title": "Leverage, Margin, Margin Level, Margin Call And Stop Out",
+   "title_vi": "Đòn Bẩy, Ký Quỹ, Margin Call Và Stop Out",
+   "access": "public",
+   "duration_minutes": 15,
+   "order": 4,
+   "excerpt": "",
+   "excerpt_vi": "",
+   "content": "<div class=\"ac-demo-note\"><p><strong>Demo mode.</strong> The full text of this lesson loads from the BackComTrader backend once it is connected. This demo build only ships lesson 1 in full.</p></div><h2>Leverage, Margin, Margin Level, Margin Call And Stop Out</h2><p>Lesson outline, worked examples and the action for your demo account appear here.</p>",
+   "content_vi": "<div class=\"ac-demo-note\"><p><strong>Chế độ demo.</strong> Nội dung đầy đủ của bài này tải từ máy chủ BackComTrader khi kết nối. Bản demo chỉ có đầy đủ bài 1.</p></div><h2>Đòn Bẩy, Ký Quỹ, Margin Call Và Stop Out</h2><p>Dàn ý bài, ví dụ mẫu và bài tập trên tài khoản demo hiển thị ở đây.</p>",
+   "video": null,
+   "attachments": [],
+   "position": 4,
+   "total": 14,
+   "course": {
+    "id": 1,
+    "slug": "forex-basics",
+    "title": "Forex Basics For Beginners",
+    "title_vi": "Forex Cơ Bản Cho Người Mới"
+   },
+   "prev": {
+    "slug": "pips-points-lots",
+    "title": "Pips, Points, Lots And The Value Of One Pip",
+    "title_vi": "Pip, Point, Lot Và Giá Trị Một Pip",
+    "access": "public"
+   },
+   "next": {
+    "slug": "order-types-sl-tp-sessions",
+    "title": "Order Types, Stop Loss, Take Profit And Trading Sessions",
+    "title_vi": "Các Loại Lệnh, Cắt Lỗ, Chốt Lời Và Phiên Giao Dịch",
+    "access": "public"
+   },
+   "completed": false,
+   "quiz": {
+    "id": 4,
+    "lesson_id": 4,
+    "title": "Lesson 4 Check",
+    "title_vi": "Kiểm Tra Bài 4",
+    "questions_count": 3,
+    "reflection_count": 1,
+    "pass_score": 60,
+    "order": 4,
+    "my": {
+     "attempts": 0,
+     "best_score": null,
+     "passed": false,
+     "last": null
+    }
+   },
+   "my": {
+    "enrolled": false,
+    "enrolled_at": null,
+    "completed_at": null,
+    "total_lessons": 14,
+    "completed_lessons": 0,
+    "percent": 0,
+    "completed_lesson_ids": [],
+    "total_quizzes": 14,
+    "passed_quizzes": 0,
+    "passed_quiz_ids": [],
+    "next_lesson_slug": "what-is-forex",
+    "all_done": false
+   }
+  }
+ },
+ "GET /user/academy/courses/forex-basics/lessons/order-types-sl-tp-sessions": {
+  "success": true,
+  "message": "Success",
+  "data": {
+   "id": 5,
+   "slug": "order-types-sl-tp-sessions",
+   "title": "Order Types, Stop Loss, Take Profit And Trading Sessions",
+   "title_vi": "Các Loại Lệnh, Cắt Lỗ, Chốt Lời Và Phiên Giao Dịch",
+   "access": "public",
+   "duration_minutes": 10,
+   "order": 5,
+   "excerpt": "",
+   "excerpt_vi": "",
+   "content": "<div class=\"ac-demo-note\"><p><strong>Demo mode.</strong> The full text of this lesson loads from the BackComTrader backend once it is connected. This demo build only ships lesson 1 in full.</p></div><h2>Order Types, Stop Loss, Take Profit And Trading Sessions</h2><p>Lesson outline, worked examples and the action for your demo account appear here.</p>",
+   "content_vi": "<div class=\"ac-demo-note\"><p><strong>Chế độ demo.</strong> Nội dung đầy đủ của bài này tải từ máy chủ BackComTrader khi kết nối. Bản demo chỉ có đầy đủ bài 1.</p></div><h2>Các Loại Lệnh, Cắt Lỗ, Chốt Lời Và Phiên Giao Dịch</h2><p>Dàn ý bài, ví dụ mẫu và bài tập trên tài khoản demo hiển thị ở đây.</p>",
+   "video": null,
+   "attachments": [],
+   "position": 5,
+   "total": 14,
+   "course": {
+    "id": 1,
+    "slug": "forex-basics",
+    "title": "Forex Basics For Beginners",
+    "title_vi": "Forex Cơ Bản Cho Người Mới"
+   },
+   "prev": {
+    "slug": "leverage-margin-stop-out",
+    "title": "Leverage, Margin, Margin Level, Margin Call And Stop Out",
+    "title_vi": "Đòn Bẩy, Ký Quỹ, Margin Call Và Stop Out",
+    "access": "public"
+   },
+   "next": {
+    "slug": "first-trade-on-mt5",
+    "title": "Your First Trade On MT5: Desktop And Mobile, Step By Step",
+    "title_vi": "Lệnh Đầu Tiên Trên MT5: Máy Tính Và Điện Thoại",
+    "access": "public"
+   },
+   "completed": false,
+   "quiz": {
+    "id": 5,
+    "lesson_id": 5,
+    "title": "Lesson 5 Check",
+    "title_vi": "Kiểm Tra Bài 5",
+    "questions_count": 3,
+    "reflection_count": 1,
+    "pass_score": 60,
+    "order": 5,
+    "my": {
+     "attempts": 0,
+     "best_score": null,
+     "passed": false,
+     "last": null
+    }
+   },
+   "my": {
+    "enrolled": false,
+    "enrolled_at": null,
+    "completed_at": null,
+    "total_lessons": 14,
+    "completed_lessons": 0,
+    "percent": 0,
+    "completed_lesson_ids": [],
+    "total_quizzes": 14,
+    "passed_quizzes": 0,
+    "passed_quiz_ids": [],
+    "next_lesson_slug": "what-is-forex",
+    "all_done": false
+   }
+  }
+ },
+ "GET /user/academy/courses/forex-basics/lessons/first-trade-on-mt5": {
+  "success": true,
+  "message": "Success",
+  "data": {
+   "id": 6,
+   "slug": "first-trade-on-mt5",
+   "title": "Your First Trade On MT5: Desktop And Mobile, Step By Step",
+   "title_vi": "Lệnh Đầu Tiên Trên MT5: Máy Tính Và Điện Thoại",
+   "access": "public",
+   "duration_minutes": 12,
+   "order": 6,
+   "excerpt": "",
+   "excerpt_vi": "",
+   "content": "<div class=\"ac-demo-note\"><p><strong>Demo mode.</strong> The full text of this lesson loads from the BackComTrader backend once it is connected. This demo build only ships lesson 1 in full.</p></div><h2>Your First Trade On MT5: Desktop And Mobile, Step By Step</h2><p>Lesson outline, worked examples and the action for your demo account appear here.</p>",
+   "content_vi": "<div class=\"ac-demo-note\"><p><strong>Chế độ demo.</strong> Nội dung đầy đủ của bài này tải từ máy chủ BackComTrader khi kết nối. Bản demo chỉ có đầy đủ bài 1.</p></div><h2>Lệnh Đầu Tiên Trên MT5: Máy Tính Và Điện Thoại</h2><p>Dàn ý bài, ví dụ mẫu và bài tập trên tài khoản demo hiển thị ở đây.</p>",
+   "video": null,
+   "attachments": [],
+   "position": 6,
+   "total": 14,
+   "course": {
+    "id": 1,
+    "slug": "forex-basics",
+    "title": "Forex Basics For Beginners",
+    "title_vi": "Forex Cơ Bản Cho Người Mới"
+   },
+   "prev": {
+    "slug": "order-types-sl-tp-sessions",
+    "title": "Order Types, Stop Loss, Take Profit And Trading Sessions",
+    "title_vi": "Các Loại Lệnh, Cắt Lỗ, Chốt Lời Và Phiên Giao Dịch",
+    "access": "public"
+   },
+   "next": {
+    "slug": "real-cost-of-a-trade",
+    "title": "The Real Cost Of A Trade: Spread, Commission, Swap",
+    "title_vi": "Chi Phí Thật Của Một Lệnh: Spread, Hoa Hồng, Swap",
+    "access": "members"
+   },
+   "completed": false,
+   "quiz": {
+    "id": 6,
+    "lesson_id": 6,
+    "title": "Lesson 6 Check",
+    "title_vi": "Kiểm Tra Bài 6",
+    "questions_count": 3,
+    "reflection_count": 1,
+    "pass_score": 60,
+    "order": 6,
+    "my": {
+     "attempts": 0,
+     "best_score": null,
+     "passed": false,
+     "last": null
+    }
+   },
+   "my": {
+    "enrolled": false,
+    "enrolled_at": null,
+    "completed_at": null,
+    "total_lessons": 14,
+    "completed_lessons": 0,
+    "percent": 0,
+    "completed_lesson_ids": [],
+    "total_quizzes": 14,
+    "passed_quizzes": 0,
+    "passed_quiz_ids": [],
+    "next_lesson_slug": "what-is-forex",
+    "all_done": false
+   }
+  }
+ },
+ "GET /user/academy/courses/forex-basics/lessons/real-cost-of-a-trade": {
+  "success": true,
+  "message": "Success",
+  "data": {
+   "id": 7,
+   "slug": "real-cost-of-a-trade",
+   "title": "The Real Cost Of A Trade: Spread, Commission, Swap",
+   "title_vi": "Chi Phí Thật Của Một Lệnh: Spread, Hoa Hồng, Swap",
+   "access": "members",
+   "duration_minutes": 10,
+   "order": 7,
+   "excerpt": "",
+   "excerpt_vi": "",
+   "content": "<div class=\"ac-demo-note\"><p><strong>Demo mode.</strong> The full text of this lesson loads from the BackComTrader backend once it is connected. This demo build only ships lesson 1 in full.</p></div><h2>The Real Cost Of A Trade: Spread, Commission, Swap</h2><p>Lesson outline, worked examples and the action for your demo account appear here.</p>",
+   "content_vi": "<div class=\"ac-demo-note\"><p><strong>Chế độ demo.</strong> Nội dung đầy đủ của bài này tải từ máy chủ BackComTrader khi kết nối. Bản demo chỉ có đầy đủ bài 1.</p></div><h2>Chi Phí Thật Của Một Lệnh: Spread, Hoa Hồng, Swap</h2><p>Dàn ý bài, ví dụ mẫu và bài tập trên tài khoản demo hiển thị ở đây.</p>",
+   "video": null,
+   "attachments": [],
+   "position": 7,
+   "total": 14,
+   "course": {
+    "id": 1,
+    "slug": "forex-basics",
+    "title": "Forex Basics For Beginners",
+    "title_vi": "Forex Cơ Bản Cho Người Mới"
+   },
+   "prev": {
+    "slug": "first-trade-on-mt5",
+    "title": "Your First Trade On MT5: Desktop And Mobile, Step By Step",
+    "title_vi": "Lệnh Đầu Tiên Trên MT5: Máy Tính Và Điện Thoại",
+    "access": "public"
+   },
+   "next": {
+    "slug": "why-traders-lose",
+    "title": "Why Seven In Ten Traders Lose: Three Measured Causes",
+    "title_vi": "Vì Sao Bảy Trên Mười Trader Thua: Ba Nguyên Nhân Có Số Đo",
+    "access": "public"
+   },
+   "completed": false,
+   "quiz": {
+    "id": 7,
+    "lesson_id": 7,
+    "title": "Lesson 7 Check",
+    "title_vi": "Kiểm Tra Bài 7",
+    "questions_count": 3,
+    "reflection_count": 1,
+    "pass_score": 60,
+    "order": 7,
+    "my": {
+     "attempts": 0,
+     "best_score": null,
+     "passed": false,
+     "last": null
+    }
+   },
+   "my": {
+    "enrolled": false,
+    "enrolled_at": null,
+    "completed_at": null,
+    "total_lessons": 14,
+    "completed_lessons": 0,
+    "percent": 0,
+    "completed_lesson_ids": [],
+    "total_quizzes": 14,
+    "passed_quizzes": 0,
+    "passed_quiz_ids": [],
+    "next_lesson_slug": "what-is-forex",
+    "all_done": false
+   }
+  }
+ },
+ "GET /user/academy/courses/forex-basics/lessons/why-traders-lose": {
+  "success": true,
+  "message": "Success",
+  "data": {
+   "id": 8,
+   "slug": "why-traders-lose",
+   "title": "Why Seven In Ten Traders Lose: Three Measured Causes",
+   "title_vi": "Vì Sao Bảy Trên Mười Trader Thua: Ba Nguyên Nhân Có Số Đo",
+   "access": "public",
+   "duration_minutes": 8,
+   "order": 8,
+   "excerpt": "",
+   "excerpt_vi": "",
+   "content": "<div class=\"ac-demo-note\"><p><strong>Demo mode.</strong> The full text of this lesson loads from the BackComTrader backend once it is connected. This demo build only ships lesson 1 in full.</p></div><h2>Why Seven In Ten Traders Lose: Three Measured Causes</h2><p>Lesson outline, worked examples and the action for your demo account appear here.</p>",
+   "content_vi": "<div class=\"ac-demo-note\"><p><strong>Chế độ demo.</strong> Nội dung đầy đủ của bài này tải từ máy chủ BackComTrader khi kết nối. Bản demo chỉ có đầy đủ bài 1.</p></div><h2>Vì Sao Bảy Trên Mười Trader Thua: Ba Nguyên Nhân Có Số Đo</h2><p>Dàn ý bài, ví dụ mẫu và bài tập trên tài khoản demo hiển thị ở đây.</p>",
+   "video": null,
+   "attachments": [],
+   "position": 8,
+   "total": 14,
+   "course": {
+    "id": 1,
+    "slug": "forex-basics",
+    "title": "Forex Basics For Beginners",
+    "title_vi": "Forex Cơ Bản Cho Người Mới"
+   },
+   "prev": {
+    "slug": "real-cost-of-a-trade",
+    "title": "The Real Cost Of A Trade: Spread, Commission, Swap",
+    "title_vi": "Chi Phí Thật Của Một Lệnh: Spread, Hoa Hồng, Swap",
+    "access": "members"
+   },
+   "next": {
+    "slug": "risk-rules-first-90-days",
+    "title": "Risk Rules For The First 90 Days: 1%, Lot Size, R:R And Expectancy",
+    "title_vi": "Quy Tắc Rủi Ro 90 Ngày Đầu: 1%, Khối Lượng, R:R Và Kỳ Vọng",
+    "access": "public"
+   },
+   "completed": false,
+   "quiz": {
+    "id": 8,
+    "lesson_id": 8,
+    "title": "Lesson 8 Check",
+    "title_vi": "Kiểm Tra Bài 8",
+    "questions_count": 3,
+    "reflection_count": 1,
+    "pass_score": 60,
+    "order": 8,
+    "my": {
+     "attempts": 0,
+     "best_score": null,
+     "passed": false,
+     "last": null
+    }
+   },
+   "my": {
+    "enrolled": false,
+    "enrolled_at": null,
+    "completed_at": null,
+    "total_lessons": 14,
+    "completed_lessons": 0,
+    "percent": 0,
+    "completed_lesson_ids": [],
+    "total_quizzes": 14,
+    "passed_quizzes": 0,
+    "passed_quiz_ids": [],
+    "next_lesson_slug": "what-is-forex",
+    "all_done": false
+   }
+  }
+ },
+ "GET /user/academy/courses/forex-basics/lessons/risk-rules-first-90-days": {
+  "success": true,
+  "message": "Success",
+  "data": {
+   "id": 9,
+   "slug": "risk-rules-first-90-days",
+   "title": "Risk Rules For The First 90 Days: 1%, Lot Size, R:R And Expectancy",
+   "title_vi": "Quy Tắc Rủi Ro 90 Ngày Đầu: 1%, Khối Lượng, R:R Và Kỳ Vọng",
+   "access": "public",
+   "duration_minutes": 15,
+   "order": 9,
+   "excerpt": "",
+   "excerpt_vi": "",
+   "content": "<div class=\"ac-demo-note\"><p><strong>Demo mode.</strong> The full text of this lesson loads from the BackComTrader backend once it is connected. This demo build only ships lesson 1 in full.</p></div><h2>Risk Rules For The First 90 Days: 1%, Lot Size, R:R And Expectancy</h2><p>Lesson outline, worked examples and the action for your demo account appear here.</p>",
+   "content_vi": "<div class=\"ac-demo-note\"><p><strong>Chế độ demo.</strong> Nội dung đầy đủ của bài này tải từ máy chủ BackComTrader khi kết nối. Bản demo chỉ có đầy đủ bài 1.</p></div><h2>Quy Tắc Rủi Ro 90 Ngày Đầu: 1%, Khối Lượng, R:R Và Kỳ Vọng</h2><p>Dàn ý bài, ví dụ mẫu và bài tập trên tài khoản demo hiển thị ở đây.</p>",
+   "video": null,
+   "attachments": [],
+   "position": 9,
+   "total": 14,
+   "course": {
+    "id": 1,
+    "slug": "forex-basics",
+    "title": "Forex Basics For Beginners",
+    "title_vi": "Forex Cơ Bản Cho Người Mới"
+   },
+   "prev": {
+    "slug": "why-traders-lose",
+    "title": "Why Seven In Ten Traders Lose: Three Measured Causes",
+    "title_vi": "Vì Sao Bảy Trên Mười Trader Thua: Ba Nguyên Nhân Có Số Đo",
+    "access": "public"
+   },
+   "next": {
+    "slug": "beginner-psychology",
+    "title": "Beginner Psychology: Loss Aversion, Holding Losers, FOMO And Revenge Trades",
+    "title_vi": "Tâm Lý Giao Dịch: Sợ Lỗ, Gồng Lỗ, FOMO, Trả Thù",
+    "access": "members"
+   },
+   "completed": false,
+   "quiz": {
+    "id": 9,
+    "lesson_id": 9,
+    "title": "Lesson 9 Check",
+    "title_vi": "Kiểm Tra Bài 9",
+    "questions_count": 3,
+    "reflection_count": 1,
+    "pass_score": 60,
+    "order": 9,
+    "my": {
+     "attempts": 0,
+     "best_score": null,
+     "passed": false,
+     "last": null
+    }
+   },
+   "my": {
+    "enrolled": false,
+    "enrolled_at": null,
+    "completed_at": null,
+    "total_lessons": 14,
+    "completed_lessons": 0,
+    "percent": 0,
+    "completed_lesson_ids": [],
+    "total_quizzes": 14,
+    "passed_quizzes": 0,
+    "passed_quiz_ids": [],
+    "next_lesson_slug": "what-is-forex",
+    "all_done": false
+   }
+  }
+ },
+ "GET /user/academy/courses/forex-basics/lessons/beginner-psychology": {
+  "success": true,
+  "message": "Success",
+  "data": {
+   "id": 10,
+   "slug": "beginner-psychology",
+   "title": "Beginner Psychology: Loss Aversion, Holding Losers, FOMO And Revenge Trades",
+   "title_vi": "Tâm Lý Giao Dịch: Sợ Lỗ, Gồng Lỗ, FOMO, Trả Thù",
+   "access": "members",
+   "duration_minutes": 8,
+   "order": 10,
+   "excerpt": "",
+   "excerpt_vi": "",
+   "content": "<div class=\"ac-demo-note\"><p><strong>Demo mode.</strong> The full text of this lesson loads from the BackComTrader backend once it is connected. This demo build only ships lesson 1 in full.</p></div><h2>Beginner Psychology: Loss Aversion, Holding Losers, FOMO And Revenge Trades</h2><p>Lesson outline, worked examples and the action for your demo account appear here.</p>",
+   "content_vi": "<div class=\"ac-demo-note\"><p><strong>Chế độ demo.</strong> Nội dung đầy đủ của bài này tải từ máy chủ BackComTrader khi kết nối. Bản demo chỉ có đầy đủ bài 1.</p></div><h2>Tâm Lý Giao Dịch: Sợ Lỗ, Gồng Lỗ, FOMO, Trả Thù</h2><p>Dàn ý bài, ví dụ mẫu và bài tập trên tài khoản demo hiển thị ở đây.</p>",
+   "video": null,
+   "attachments": [],
+   "position": 10,
+   "total": 14,
+   "course": {
+    "id": 1,
+    "slug": "forex-basics",
+    "title": "Forex Basics For Beginners",
+    "title_vi": "Forex Cơ Bản Cho Người Mới"
+   },
+   "prev": {
+    "slug": "risk-rules-first-90-days",
+    "title": "Risk Rules For The First 90 Days: 1%, Lot Size, R:R And Expectancy",
+    "title_vi": "Quy Tắc Rủi Ro 90 Ngày Đầu: 1%, Khối Lượng, R:R Và Kỳ Vọng",
+    "access": "public"
+   },
+   "next": {
+    "slug": "spotting-fake-brokers-and-scams",
+    "title": "Spotting Fake Brokers And Investment Scams",
+    "title_vi": "Sàn Forex Lừa Đảo: 7 Dấu Hiệu Nhận Biết Sàn Ảo",
+    "access": "public"
+   },
+   "completed": false,
+   "quiz": {
+    "id": 10,
+    "lesson_id": 10,
+    "title": "Lesson 10 Check",
+    "title_vi": "Kiểm Tra Bài 10",
+    "questions_count": 3,
+    "reflection_count": 1,
+    "pass_score": 60,
+    "order": 10,
+    "my": {
+     "attempts": 0,
+     "best_score": null,
+     "passed": false,
+     "last": null
+    }
+   },
+   "my": {
+    "enrolled": false,
+    "enrolled_at": null,
+    "completed_at": null,
+    "total_lessons": 14,
+    "completed_lessons": 0,
+    "percent": 0,
+    "completed_lesson_ids": [],
+    "total_quizzes": 14,
+    "passed_quizzes": 0,
+    "passed_quiz_ids": [],
+    "next_lesson_slug": "what-is-forex",
+    "all_done": false
+   }
+  }
+ },
+ "GET /user/academy/courses/forex-basics/lessons/spotting-fake-brokers-and-scams": {
+  "success": true,
+  "message": "Success",
+  "data": {
+   "id": 11,
+   "slug": "spotting-fake-brokers-and-scams",
+   "title": "Spotting Fake Brokers And Investment Scams",
+   "title_vi": "Sàn Forex Lừa Đảo: 7 Dấu Hiệu Nhận Biết Sàn Ảo",
+   "access": "public",
+   "duration_minutes": 9,
+   "order": 11,
+   "excerpt": "",
+   "excerpt_vi": "",
+   "content": "<div class=\"ac-demo-note\"><p><strong>Demo mode.</strong> The full text of this lesson loads from the BackComTrader backend once it is connected. This demo build only ships lesson 1 in full.</p></div><h2>Spotting Fake Brokers And Investment Scams</h2><p>Lesson outline, worked examples and the action for your demo account appear here.</p>",
+   "content_vi": "<div class=\"ac-demo-note\"><p><strong>Chế độ demo.</strong> Nội dung đầy đủ của bài này tải từ máy chủ BackComTrader khi kết nối. Bản demo chỉ có đầy đủ bài 1.</p></div><h2>Sàn Forex Lừa Đảo: 7 Dấu Hiệu Nhận Biết Sàn Ảo</h2><p>Dàn ý bài, ví dụ mẫu và bài tập trên tài khoản demo hiển thị ở đây.</p>",
+   "video": null,
+   "attachments": [],
+   "position": 11,
+   "total": 14,
+   "course": {
+    "id": 1,
+    "slug": "forex-basics",
+    "title": "Forex Basics For Beginners",
+    "title_vi": "Forex Cơ Bản Cho Người Mới"
+   },
+   "prev": {
+    "slug": "beginner-psychology",
+    "title": "Beginner Psychology: Loss Aversion, Holding Losers, FOMO And Revenge Trades",
+    "title_vi": "Tâm Lý Giao Dịch: Sợ Lỗ, Gồng Lỗ, FOMO, Trả Thù",
+    "access": "members"
+   },
+   "next": {
+    "slug": "account-types-and-funding-rules",
+    "title": "Account Types And Funding Rules: Cent, Standard, Raw And KYC",
+    "title_vi": "Tài Khoản Cent, Standard, Raw: Chọn Loại Nào Và Nạp Rút",
+    "access": "members"
+   },
+   "completed": false,
+   "quiz": {
+    "id": 11,
+    "lesson_id": 11,
+    "title": "Lesson 11 Check",
+    "title_vi": "Kiểm Tra Bài 11",
+    "questions_count": 3,
+    "reflection_count": 1,
+    "pass_score": 60,
+    "order": 11,
+    "my": {
+     "attempts": 0,
+     "best_score": null,
+     "passed": false,
+     "last": null
+    }
+   },
+   "my": {
+    "enrolled": false,
+    "enrolled_at": null,
+    "completed_at": null,
+    "total_lessons": 14,
+    "completed_lessons": 0,
+    "percent": 0,
+    "completed_lesson_ids": [],
+    "total_quizzes": 14,
+    "passed_quizzes": 0,
+    "passed_quiz_ids": [],
+    "next_lesson_slug": "what-is-forex",
+    "all_done": false
+   }
+  }
+ },
+ "GET /user/academy/courses/forex-basics/lessons/account-types-and-funding-rules": {
+  "success": true,
+  "message": "Success",
+  "data": {
+   "id": 12,
+   "slug": "account-types-and-funding-rules",
+   "title": "Account Types And Funding Rules: Cent, Standard, Raw And KYC",
+   "title_vi": "Tài Khoản Cent, Standard, Raw: Chọn Loại Nào Và Nạp Rút",
+   "access": "members",
+   "duration_minutes": 10,
+   "order": 12,
+   "excerpt": "",
+   "excerpt_vi": "",
+   "content": "<div class=\"ac-demo-note\"><p><strong>Demo mode.</strong> The full text of this lesson loads from the BackComTrader backend once it is connected. This demo build only ships lesson 1 in full.</p></div><h2>Account Types And Funding Rules: Cent, Standard, Raw And KYC</h2><p>Lesson outline, worked examples and the action for your demo account appear here.</p>",
+   "content_vi": "<div class=\"ac-demo-note\"><p><strong>Chế độ demo.</strong> Nội dung đầy đủ của bài này tải từ máy chủ BackComTrader khi kết nối. Bản demo chỉ có đầy đủ bài 1.</p></div><h2>Tài Khoản Cent, Standard, Raw: Chọn Loại Nào Và Nạp Rút</h2><p>Dàn ý bài, ví dụ mẫu và bài tập trên tài khoản demo hiển thị ở đây.</p>",
+   "video": null,
+   "attachments": [],
+   "position": 12,
+   "total": 14,
+   "course": {
+    "id": 1,
+    "slug": "forex-basics",
+    "title": "Forex Basics For Beginners",
+    "title_vi": "Forex Cơ Bản Cho Người Mới"
+   },
+   "prev": {
+    "slug": "spotting-fake-brokers-and-scams",
+    "title": "Spotting Fake Brokers And Investment Scams",
+    "title_vi": "Sàn Forex Lừa Đảo: 7 Dấu Hiệu Nhận Biết Sàn Ảo",
+    "access": "public"
+   },
+   "next": {
+    "slug": "demo-cent-live-path-50-trade-gate",
+    "title": "Demo, Cent, Live: The Path And The 50-Trade Gate",
+    "title_vi": "Tài Khoản Demo Và Lộ Trình Demo → Cent → Live",
+    "access": "public"
+   },
+   "completed": false,
+   "quiz": {
+    "id": 12,
+    "lesson_id": 12,
+    "title": "Lesson 12 Check",
+    "title_vi": "Kiểm Tra Bài 12",
+    "questions_count": 3,
+    "reflection_count": 1,
+    "pass_score": 60,
+    "order": 12,
+    "my": {
+     "attempts": 0,
+     "best_score": null,
+     "passed": false,
+     "last": null
+    }
+   },
+   "my": {
+    "enrolled": false,
+    "enrolled_at": null,
+    "completed_at": null,
+    "total_lessons": 14,
+    "completed_lessons": 0,
+    "percent": 0,
+    "completed_lesson_ids": [],
+    "total_quizzes": 14,
+    "passed_quizzes": 0,
+    "passed_quiz_ids": [],
+    "next_lesson_slug": "what-is-forex",
+    "all_done": false
+   }
+  }
+ },
+ "GET /user/academy/courses/forex-basics/lessons/demo-cent-live-path-50-trade-gate": {
+  "success": true,
+  "message": "Success",
+  "data": {
+   "id": 13,
+   "slug": "demo-cent-live-path-50-trade-gate",
+   "title": "Demo, Cent, Live: The Path And The 50-Trade Gate",
+   "title_vi": "Tài Khoản Demo Và Lộ Trình Demo → Cent → Live",
+   "access": "public",
+   "duration_minutes": 10,
+   "order": 13,
+   "excerpt": "",
+   "excerpt_vi": "",
+   "content": "<div class=\"ac-demo-note\"><p><strong>Demo mode.</strong> The full text of this lesson loads from the BackComTrader backend once it is connected. This demo build only ships lesson 1 in full.</p></div><h2>Demo, Cent, Live: The Path And The 50-Trade Gate</h2><p>Lesson outline, worked examples and the action for your demo account appear here.</p>",
+   "content_vi": "<div class=\"ac-demo-note\"><p><strong>Chế độ demo.</strong> Nội dung đầy đủ của bài này tải từ máy chủ BackComTrader khi kết nối. Bản demo chỉ có đầy đủ bài 1.</p></div><h2>Tài Khoản Demo Và Lộ Trình Demo → Cent → Live</h2><p>Dàn ý bài, ví dụ mẫu và bài tập trên tài khoản demo hiển thị ở đây.</p>",
+   "video": null,
+   "attachments": [],
+   "position": 13,
+   "total": 14,
+   "course": {
+    "id": 1,
+    "slug": "forex-basics",
+    "title": "Forex Basics For Beginners",
+    "title_vi": "Forex Cơ Bản Cho Người Mới"
+   },
+   "prev": {
+    "slug": "account-types-and-funding-rules",
+    "title": "Account Types And Funding Rules: Cent, Standard, Raw And KYC",
+    "title_vi": "Tài Khoản Cent, Standard, Raw: Chọn Loại Nào Và Nạp Rút",
+    "access": "members"
+   },
+   "next": {
+    "slug": "what-a-rebate-is-and-is-not",
+    "title": "What A Rebate Is, What It Is Not, And How To Check You Are Getting One",
+    "title_vi": "Rebate Forex Là Gì, Không Phải Là Gì Và Cách Kiểm Tra",
+    "access": "public"
+   },
+   "completed": false,
+   "quiz": {
+    "id": 13,
+    "lesson_id": 13,
+    "title": "Lesson 13 Check",
+    "title_vi": "Kiểm Tra Bài 13",
+    "questions_count": 3,
+    "reflection_count": 1,
+    "pass_score": 60,
+    "order": 13,
+    "my": {
+     "attempts": 0,
+     "best_score": null,
+     "passed": false,
+     "last": null
+    }
+   },
+   "my": {
+    "enrolled": false,
+    "enrolled_at": null,
+    "completed_at": null,
+    "total_lessons": 14,
+    "completed_lessons": 0,
+    "percent": 0,
+    "completed_lesson_ids": [],
+    "total_quizzes": 14,
+    "passed_quizzes": 0,
+    "passed_quiz_ids": [],
+    "next_lesson_slug": "what-is-forex",
+    "all_done": false
+   }
+  }
+ },
+ "GET /user/academy/courses/forex-basics/lessons/what-a-rebate-is-and-is-not": {
+  "success": true,
+  "message": "Success",
+  "data": {
+   "id": 14,
+   "slug": "what-a-rebate-is-and-is-not",
+   "title": "What A Rebate Is, What It Is Not, And How To Check You Are Getting One",
+   "title_vi": "Rebate Forex Là Gì, Không Phải Là Gì Và Cách Kiểm Tra",
+   "access": "public",
+   "duration_minutes": 8,
+   "order": 14,
+   "excerpt": "",
+   "excerpt_vi": "",
+   "content": "<div class=\"ac-demo-note\"><p><strong>Demo mode.</strong> The full text of this lesson loads from the BackComTrader backend once it is connected. This demo build only ships lesson 1 in full.</p></div><h2>What A Rebate Is, What It Is Not, And How To Check You Are Getting One</h2><p>Lesson outline, worked examples and the action for your demo account appear here.</p>",
+   "content_vi": "<div class=\"ac-demo-note\"><p><strong>Chế độ demo.</strong> Nội dung đầy đủ của bài này tải từ máy chủ BackComTrader khi kết nối. Bản demo chỉ có đầy đủ bài 1.</p></div><h2>Rebate Forex Là Gì, Không Phải Là Gì Và Cách Kiểm Tra</h2><p>Dàn ý bài, ví dụ mẫu và bài tập trên tài khoản demo hiển thị ở đây.</p>",
+   "video": null,
+   "attachments": [],
+   "position": 14,
+   "total": 14,
+   "course": {
+    "id": 1,
+    "slug": "forex-basics",
+    "title": "Forex Basics For Beginners",
+    "title_vi": "Forex Cơ Bản Cho Người Mới"
+   },
+   "prev": {
+    "slug": "demo-cent-live-path-50-trade-gate",
+    "title": "Demo, Cent, Live: The Path And The 50-Trade Gate",
+    "title_vi": "Tài Khoản Demo Và Lộ Trình Demo → Cent → Live",
+    "access": "public"
+   },
+   "next": null,
+   "completed": false,
+   "quiz": {
+    "id": 14,
+    "lesson_id": 14,
+    "title": "Lesson 14 Check",
+    "title_vi": "Kiểm Tra Bài 14",
+    "questions_count": 3,
+    "reflection_count": 1,
+    "pass_score": 60,
+    "order": 14,
+    "my": {
+     "attempts": 0,
+     "best_score": null,
+     "passed": false,
+     "last": null
+    }
+   },
+   "my": {
+    "enrolled": false,
+    "enrolled_at": null,
+    "completed_at": null,
+    "total_lessons": 14,
+    "completed_lessons": 0,
+    "percent": 0,
+    "completed_lesson_ids": [],
+    "total_quizzes": 14,
+    "passed_quizzes": 0,
+    "passed_quiz_ids": [],
+    "next_lesson_slug": "what-is-forex",
+    "all_done": false
+   }
+  }
+ },
+ "GET /user/academy/quizzes/1": {
+  "success": true,
+  "message": "Success",
+  "data": {
+   "id": 1,
+   "lesson_id": 1,
+   "title": "Lesson 1 Check",
+   "title_vi": "Kiểm Tra Bài 1",
+   "questions_count": 2,
+   "reflection_count": 1,
+   "pass_score": 60,
+   "order": 1,
+   "my": {
+    "attempts": 0,
+    "best_score": null,
+    "passed": false,
+    "last": null
+   },
+   "questions": [
+    {
+     "index": 0,
+     "type": "choice",
+     "q": "Which statement about forex is always true?",
+     "q_vi": "Câu nào luôn đúng về forex?",
+     "options": [
+      {
+       "index": 0,
+       "text": "Currencies are traded in pairs",
+       "text_vi": "Tiền tệ giao dịch theo cặp"
+      },
+      {
+       "index": 1,
+       "text": "Trades happen on one central exchange",
+       "text_vi": "Giao dịch diễn ra trên một sàn tập trung"
+      },
+      {
+       "index": 2,
+       "text": "Retail traders own the currency they buy",
+       "text_vi": "Trader lẻ sở hữu đồng tiền mình mua"
+      },
+      {
+       "index": 3,
+       "text": "The market is open 24/7 including weekends",
+       "text_vi": "Thị trường mở 24/7 kể cả cuối tuần"
+      }
+     ],
+     "demo_answer": 0
+    },
+    {
+     "index": 1,
+     "type": "choice",
+     "q": "Which sentence about an offshore broker’s licence is accurate?",
+     "q_vi": "Câu nào đúng về giấy phép của một sàn nước ngoài?",
+     "options": [
+      {
+       "index": 0,
+       "text": "A foreign licence means the broker is regulated in every country",
+       "text_vi": "Giấy phép nước ngoài nghĩa là sàn được quản lý ở mọi quốc gia"
+      },
+      {
+       "index": 1,
+       "text": "The broker is licensed by a foreign regulator; whether that protects you depends on your own country’s law",
+       "text_vi": "Sàn được cơ quan nước ngoài cấp phép; có bảo vệ bạn hay không tùy luật nước bạn"
+      },
+      {
+       "index": 2,
+       "text": "It needs no licence at all",
+       "text_vi": "Không cần giấy phép nào"
+      },
+      {
+       "index": 3,
+       "text": "A licence guarantees you cannot lose money",
+       "text_vi": "Giấy phép đảm bảo bạn không thể thua lỗ"
+      }
+     ],
+     "demo_answer": 1
+    },
+    {
+     "index": 2,
+     "type": "reflection",
+     "q": "Seven in ten retail accounts lose. How much money are you planning to put into your first account, and would losing all of it change anything in your daily life? Write the number down before you continue.",
+     "q_vi": "Bảy trên mười tài khoản lẻ thua. Bạn định nạp bao nhiêu tiền vào tài khoản đầu tiên, và mất hết số đó có thay đổi gì trong cuộc sống hằng ngày của bạn không? Hãy ghi con số ra trước khi học tiếp.",
+     "options": []
+    }
+   ],
+   "course": {
+    "id": 1,
+    "slug": "forex-basics",
+    "title": "Forex Basics For Beginners",
+    "title_vi": "Forex Cơ Bản Cho Người Mới"
+   },
+   "lesson": {
+    "id": 1,
+    "slug": "what-is-forex",
+    "title": "What Forex Is, Who Trades It, And What The Odds Really Are",
+    "title_vi": "Forex Là Gì? Ai Giao Dịch, Tỷ Lệ Thua Thật Và Pháp Lý"
+   }
+  }
+ },
+ "GET /user/academy/quizzes/2": {
+  "success": true,
+  "message": "Success",
+  "data": {
+   "id": 2,
+   "lesson_id": 2,
+   "title": "Lesson 2 Check",
+   "title_vi": "Kiểm Tra Bài 2",
+   "questions_count": 3,
+   "reflection_count": 1,
+   "pass_score": 60,
+   "order": 2,
+   "my": {
+    "attempts": 0,
+    "best_score": null,
+    "passed": false,
+    "last": null
+   },
+   "questions": [
+    {
+     "index": 0,
+     "type": "choice",
+     "q": "Demo question 1 for lesson 2",
+     "q_vi": "Câu hỏi demo 1 của bài 2",
+     "options": [
+      {
+       "index": 0,
+       "text": "Demo option A",
+       "text_vi": "Lựa chọn demo A"
+      },
+      {
+       "index": 1,
+       "text": "Demo option B",
+       "text_vi": "Lựa chọn demo B"
+      },
+      {
+       "index": 2,
+       "text": "Demo option C",
+       "text_vi": "Lựa chọn demo C"
+      },
+      {
+       "index": 3,
+       "text": "Demo option D",
+       "text_vi": "Lựa chọn demo D"
+      }
+     ],
+     "demo_answer": 0
+    },
+    {
+     "index": 1,
+     "type": "choice",
+     "q": "Demo question 2 for lesson 2",
+     "q_vi": "Câu hỏi demo 2 của bài 2",
+     "options": [
+      {
+       "index": 0,
+       "text": "Demo option A",
+       "text_vi": "Lựa chọn demo A"
+      },
+      {
+       "index": 1,
+       "text": "Demo option B",
+       "text_vi": "Lựa chọn demo B"
+      },
+      {
+       "index": 2,
+       "text": "Demo option C",
+       "text_vi": "Lựa chọn demo C"
+      },
+      {
+       "index": 3,
+       "text": "Demo option D",
+       "text_vi": "Lựa chọn demo D"
+      }
+     ],
+     "demo_answer": 0
+    },
+    {
+     "index": 2,
+     "type": "choice",
+     "q": "Demo question 3 for lesson 2",
+     "q_vi": "Câu hỏi demo 3 của bài 2",
+     "options": [
+      {
+       "index": 0,
+       "text": "Demo option A",
+       "text_vi": "Lựa chọn demo A"
+      },
+      {
+       "index": 1,
+       "text": "Demo option B",
+       "text_vi": "Lựa chọn demo B"
+      },
+      {
+       "index": 2,
+       "text": "Demo option C",
+       "text_vi": "Lựa chọn demo C"
+      },
+      {
+       "index": 3,
+       "text": "Demo option D",
+       "text_vi": "Lựa chọn demo D"
+      }
+     ],
+     "demo_answer": 0
+    },
+    {
+     "index": 3,
+     "type": "reflection",
+     "q": "Write one sentence about what you will do differently on your demo account.",
+     "q_vi": "Viết một câu về điều bạn sẽ làm khác đi trên tài khoản demo.",
+     "options": []
+    }
+   ],
+   "course": {
+    "id": 1,
+    "slug": "forex-basics",
+    "title": "Forex Basics For Beginners",
+    "title_vi": "Forex Cơ Bản Cho Người Mới"
+   },
+   "lesson": {
+    "id": 2,
+    "slug": "currency-pairs-bid-ask-spread",
+    "title": "Currency Pairs, Bid And Ask, Buy And Sell, Spread",
+    "title_vi": "Cặp Tiền, Bid Ask Và Spread Là Gì Trong Forex"
+   }
+  }
+ },
+ "GET /user/academy/quizzes/3": {
+  "success": true,
+  "message": "Success",
+  "data": {
+   "id": 3,
+   "lesson_id": 3,
+   "title": "Lesson 3 Check",
+   "title_vi": "Kiểm Tra Bài 3",
+   "questions_count": 3,
+   "reflection_count": 1,
+   "pass_score": 60,
+   "order": 3,
+   "my": {
+    "attempts": 0,
+    "best_score": null,
+    "passed": false,
+    "last": null
+   },
+   "questions": [
+    {
+     "index": 0,
+     "type": "choice",
+     "q": "Demo question 1 for lesson 3",
+     "q_vi": "Câu hỏi demo 1 của bài 3",
+     "options": [
+      {
+       "index": 0,
+       "text": "Demo option A",
+       "text_vi": "Lựa chọn demo A"
+      },
+      {
+       "index": 1,
+       "text": "Demo option B",
+       "text_vi": "Lựa chọn demo B"
+      },
+      {
+       "index": 2,
+       "text": "Demo option C",
+       "text_vi": "Lựa chọn demo C"
+      },
+      {
+       "index": 3,
+       "text": "Demo option D",
+       "text_vi": "Lựa chọn demo D"
+      }
+     ],
+     "demo_answer": 0
+    },
+    {
+     "index": 1,
+     "type": "choice",
+     "q": "Demo question 2 for lesson 3",
+     "q_vi": "Câu hỏi demo 2 của bài 3",
+     "options": [
+      {
+       "index": 0,
+       "text": "Demo option A",
+       "text_vi": "Lựa chọn demo A"
+      },
+      {
+       "index": 1,
+       "text": "Demo option B",
+       "text_vi": "Lựa chọn demo B"
+      },
+      {
+       "index": 2,
+       "text": "Demo option C",
+       "text_vi": "Lựa chọn demo C"
+      },
+      {
+       "index": 3,
+       "text": "Demo option D",
+       "text_vi": "Lựa chọn demo D"
+      }
+     ],
+     "demo_answer": 0
+    },
+    {
+     "index": 2,
+     "type": "choice",
+     "q": "Demo question 3 for lesson 3",
+     "q_vi": "Câu hỏi demo 3 của bài 3",
+     "options": [
+      {
+       "index": 0,
+       "text": "Demo option A",
+       "text_vi": "Lựa chọn demo A"
+      },
+      {
+       "index": 1,
+       "text": "Demo option B",
+       "text_vi": "Lựa chọn demo B"
+      },
+      {
+       "index": 2,
+       "text": "Demo option C",
+       "text_vi": "Lựa chọn demo C"
+      },
+      {
+       "index": 3,
+       "text": "Demo option D",
+       "text_vi": "Lựa chọn demo D"
+      }
+     ],
+     "demo_answer": 0
+    },
+    {
+     "index": 3,
+     "type": "reflection",
+     "q": "Write one sentence about what you will do differently on your demo account.",
+     "q_vi": "Viết một câu về điều bạn sẽ làm khác đi trên tài khoản demo.",
+     "options": []
+    }
+   ],
+   "course": {
+    "id": 1,
+    "slug": "forex-basics",
+    "title": "Forex Basics For Beginners",
+    "title_vi": "Forex Cơ Bản Cho Người Mới"
+   },
+   "lesson": {
+    "id": 3,
+    "slug": "pips-points-lots",
+    "title": "Pips, Points, Lots And The Value Of One Pip",
+    "title_vi": "Pip, Point, Lot Và Giá Trị Một Pip"
+   }
+  }
+ },
+ "GET /user/academy/quizzes/4": {
+  "success": true,
+  "message": "Success",
+  "data": {
+   "id": 4,
+   "lesson_id": 4,
+   "title": "Lesson 4 Check",
+   "title_vi": "Kiểm Tra Bài 4",
+   "questions_count": 3,
+   "reflection_count": 1,
+   "pass_score": 60,
+   "order": 4,
+   "my": {
+    "attempts": 0,
+    "best_score": null,
+    "passed": false,
+    "last": null
+   },
+   "questions": [
+    {
+     "index": 0,
+     "type": "choice",
+     "q": "Demo question 1 for lesson 4",
+     "q_vi": "Câu hỏi demo 1 của bài 4",
+     "options": [
+      {
+       "index": 0,
+       "text": "Demo option A",
+       "text_vi": "Lựa chọn demo A"
+      },
+      {
+       "index": 1,
+       "text": "Demo option B",
+       "text_vi": "Lựa chọn demo B"
+      },
+      {
+       "index": 2,
+       "text": "Demo option C",
+       "text_vi": "Lựa chọn demo C"
+      },
+      {
+       "index": 3,
+       "text": "Demo option D",
+       "text_vi": "Lựa chọn demo D"
+      }
+     ],
+     "demo_answer": 0
+    },
+    {
+     "index": 1,
+     "type": "choice",
+     "q": "Demo question 2 for lesson 4",
+     "q_vi": "Câu hỏi demo 2 của bài 4",
+     "options": [
+      {
+       "index": 0,
+       "text": "Demo option A",
+       "text_vi": "Lựa chọn demo A"
+      },
+      {
+       "index": 1,
+       "text": "Demo option B",
+       "text_vi": "Lựa chọn demo B"
+      },
+      {
+       "index": 2,
+       "text": "Demo option C",
+       "text_vi": "Lựa chọn demo C"
+      },
+      {
+       "index": 3,
+       "text": "Demo option D",
+       "text_vi": "Lựa chọn demo D"
+      }
+     ],
+     "demo_answer": 0
+    },
+    {
+     "index": 2,
+     "type": "choice",
+     "q": "Demo question 3 for lesson 4",
+     "q_vi": "Câu hỏi demo 3 của bài 4",
+     "options": [
+      {
+       "index": 0,
+       "text": "Demo option A",
+       "text_vi": "Lựa chọn demo A"
+      },
+      {
+       "index": 1,
+       "text": "Demo option B",
+       "text_vi": "Lựa chọn demo B"
+      },
+      {
+       "index": 2,
+       "text": "Demo option C",
+       "text_vi": "Lựa chọn demo C"
+      },
+      {
+       "index": 3,
+       "text": "Demo option D",
+       "text_vi": "Lựa chọn demo D"
+      }
+     ],
+     "demo_answer": 0
+    },
+    {
+     "index": 3,
+     "type": "reflection",
+     "q": "Write one sentence about what you will do differently on your demo account.",
+     "q_vi": "Viết một câu về điều bạn sẽ làm khác đi trên tài khoản demo.",
+     "options": []
+    }
+   ],
+   "course": {
+    "id": 1,
+    "slug": "forex-basics",
+    "title": "Forex Basics For Beginners",
+    "title_vi": "Forex Cơ Bản Cho Người Mới"
+   },
+   "lesson": {
+    "id": 4,
+    "slug": "leverage-margin-stop-out",
+    "title": "Leverage, Margin, Margin Level, Margin Call And Stop Out",
+    "title_vi": "Đòn Bẩy, Ký Quỹ, Margin Call Và Stop Out"
+   }
+  }
+ },
+ "GET /user/academy/quizzes/5": {
+  "success": true,
+  "message": "Success",
+  "data": {
+   "id": 5,
+   "lesson_id": 5,
+   "title": "Lesson 5 Check",
+   "title_vi": "Kiểm Tra Bài 5",
+   "questions_count": 3,
+   "reflection_count": 1,
+   "pass_score": 60,
+   "order": 5,
+   "my": {
+    "attempts": 0,
+    "best_score": null,
+    "passed": false,
+    "last": null
+   },
+   "questions": [
+    {
+     "index": 0,
+     "type": "choice",
+     "q": "Demo question 1 for lesson 5",
+     "q_vi": "Câu hỏi demo 1 của bài 5",
+     "options": [
+      {
+       "index": 0,
+       "text": "Demo option A",
+       "text_vi": "Lựa chọn demo A"
+      },
+      {
+       "index": 1,
+       "text": "Demo option B",
+       "text_vi": "Lựa chọn demo B"
+      },
+      {
+       "index": 2,
+       "text": "Demo option C",
+       "text_vi": "Lựa chọn demo C"
+      },
+      {
+       "index": 3,
+       "text": "Demo option D",
+       "text_vi": "Lựa chọn demo D"
+      }
+     ],
+     "demo_answer": 0
+    },
+    {
+     "index": 1,
+     "type": "choice",
+     "q": "Demo question 2 for lesson 5",
+     "q_vi": "Câu hỏi demo 2 của bài 5",
+     "options": [
+      {
+       "index": 0,
+       "text": "Demo option A",
+       "text_vi": "Lựa chọn demo A"
+      },
+      {
+       "index": 1,
+       "text": "Demo option B",
+       "text_vi": "Lựa chọn demo B"
+      },
+      {
+       "index": 2,
+       "text": "Demo option C",
+       "text_vi": "Lựa chọn demo C"
+      },
+      {
+       "index": 3,
+       "text": "Demo option D",
+       "text_vi": "Lựa chọn demo D"
+      }
+     ],
+     "demo_answer": 0
+    },
+    {
+     "index": 2,
+     "type": "choice",
+     "q": "Demo question 3 for lesson 5",
+     "q_vi": "Câu hỏi demo 3 của bài 5",
+     "options": [
+      {
+       "index": 0,
+       "text": "Demo option A",
+       "text_vi": "Lựa chọn demo A"
+      },
+      {
+       "index": 1,
+       "text": "Demo option B",
+       "text_vi": "Lựa chọn demo B"
+      },
+      {
+       "index": 2,
+       "text": "Demo option C",
+       "text_vi": "Lựa chọn demo C"
+      },
+      {
+       "index": 3,
+       "text": "Demo option D",
+       "text_vi": "Lựa chọn demo D"
+      }
+     ],
+     "demo_answer": 0
+    },
+    {
+     "index": 3,
+     "type": "reflection",
+     "q": "Write one sentence about what you will do differently on your demo account.",
+     "q_vi": "Viết một câu về điều bạn sẽ làm khác đi trên tài khoản demo.",
+     "options": []
+    }
+   ],
+   "course": {
+    "id": 1,
+    "slug": "forex-basics",
+    "title": "Forex Basics For Beginners",
+    "title_vi": "Forex Cơ Bản Cho Người Mới"
+   },
+   "lesson": {
+    "id": 5,
+    "slug": "order-types-sl-tp-sessions",
+    "title": "Order Types, Stop Loss, Take Profit And Trading Sessions",
+    "title_vi": "Các Loại Lệnh, Cắt Lỗ, Chốt Lời Và Phiên Giao Dịch"
+   }
+  }
+ },
+ "GET /user/academy/quizzes/6": {
+  "success": true,
+  "message": "Success",
+  "data": {
+   "id": 6,
+   "lesson_id": 6,
+   "title": "Lesson 6 Check",
+   "title_vi": "Kiểm Tra Bài 6",
+   "questions_count": 3,
+   "reflection_count": 1,
+   "pass_score": 60,
+   "order": 6,
+   "my": {
+    "attempts": 0,
+    "best_score": null,
+    "passed": false,
+    "last": null
+   },
+   "questions": [
+    {
+     "index": 0,
+     "type": "choice",
+     "q": "Demo question 1 for lesson 6",
+     "q_vi": "Câu hỏi demo 1 của bài 6",
+     "options": [
+      {
+       "index": 0,
+       "text": "Demo option A",
+       "text_vi": "Lựa chọn demo A"
+      },
+      {
+       "index": 1,
+       "text": "Demo option B",
+       "text_vi": "Lựa chọn demo B"
+      },
+      {
+       "index": 2,
+       "text": "Demo option C",
+       "text_vi": "Lựa chọn demo C"
+      },
+      {
+       "index": 3,
+       "text": "Demo option D",
+       "text_vi": "Lựa chọn demo D"
+      }
+     ],
+     "demo_answer": 0
+    },
+    {
+     "index": 1,
+     "type": "choice",
+     "q": "Demo question 2 for lesson 6",
+     "q_vi": "Câu hỏi demo 2 của bài 6",
+     "options": [
+      {
+       "index": 0,
+       "text": "Demo option A",
+       "text_vi": "Lựa chọn demo A"
+      },
+      {
+       "index": 1,
+       "text": "Demo option B",
+       "text_vi": "Lựa chọn demo B"
+      },
+      {
+       "index": 2,
+       "text": "Demo option C",
+       "text_vi": "Lựa chọn demo C"
+      },
+      {
+       "index": 3,
+       "text": "Demo option D",
+       "text_vi": "Lựa chọn demo D"
+      }
+     ],
+     "demo_answer": 0
+    },
+    {
+     "index": 2,
+     "type": "choice",
+     "q": "Demo question 3 for lesson 6",
+     "q_vi": "Câu hỏi demo 3 của bài 6",
+     "options": [
+      {
+       "index": 0,
+       "text": "Demo option A",
+       "text_vi": "Lựa chọn demo A"
+      },
+      {
+       "index": 1,
+       "text": "Demo option B",
+       "text_vi": "Lựa chọn demo B"
+      },
+      {
+       "index": 2,
+       "text": "Demo option C",
+       "text_vi": "Lựa chọn demo C"
+      },
+      {
+       "index": 3,
+       "text": "Demo option D",
+       "text_vi": "Lựa chọn demo D"
+      }
+     ],
+     "demo_answer": 0
+    },
+    {
+     "index": 3,
+     "type": "reflection",
+     "q": "Write one sentence about what you will do differently on your demo account.",
+     "q_vi": "Viết một câu về điều bạn sẽ làm khác đi trên tài khoản demo.",
+     "options": []
+    }
+   ],
+   "course": {
+    "id": 1,
+    "slug": "forex-basics",
+    "title": "Forex Basics For Beginners",
+    "title_vi": "Forex Cơ Bản Cho Người Mới"
+   },
+   "lesson": {
+    "id": 6,
+    "slug": "first-trade-on-mt5",
+    "title": "Your First Trade On MT5: Desktop And Mobile, Step By Step",
+    "title_vi": "Lệnh Đầu Tiên Trên MT5: Máy Tính Và Điện Thoại"
+   }
+  }
+ },
+ "GET /user/academy/quizzes/7": {
+  "success": true,
+  "message": "Success",
+  "data": {
+   "id": 7,
+   "lesson_id": 7,
+   "title": "Lesson 7 Check",
+   "title_vi": "Kiểm Tra Bài 7",
+   "questions_count": 3,
+   "reflection_count": 1,
+   "pass_score": 60,
+   "order": 7,
+   "my": {
+    "attempts": 0,
+    "best_score": null,
+    "passed": false,
+    "last": null
+   },
+   "questions": [
+    {
+     "index": 0,
+     "type": "choice",
+     "q": "Demo question 1 for lesson 7",
+     "q_vi": "Câu hỏi demo 1 của bài 7",
+     "options": [
+      {
+       "index": 0,
+       "text": "Demo option A",
+       "text_vi": "Lựa chọn demo A"
+      },
+      {
+       "index": 1,
+       "text": "Demo option B",
+       "text_vi": "Lựa chọn demo B"
+      },
+      {
+       "index": 2,
+       "text": "Demo option C",
+       "text_vi": "Lựa chọn demo C"
+      },
+      {
+       "index": 3,
+       "text": "Demo option D",
+       "text_vi": "Lựa chọn demo D"
+      }
+     ],
+     "demo_answer": 0
+    },
+    {
+     "index": 1,
+     "type": "choice",
+     "q": "Demo question 2 for lesson 7",
+     "q_vi": "Câu hỏi demo 2 của bài 7",
+     "options": [
+      {
+       "index": 0,
+       "text": "Demo option A",
+       "text_vi": "Lựa chọn demo A"
+      },
+      {
+       "index": 1,
+       "text": "Demo option B",
+       "text_vi": "Lựa chọn demo B"
+      },
+      {
+       "index": 2,
+       "text": "Demo option C",
+       "text_vi": "Lựa chọn demo C"
+      },
+      {
+       "index": 3,
+       "text": "Demo option D",
+       "text_vi": "Lựa chọn demo D"
+      }
+     ],
+     "demo_answer": 0
+    },
+    {
+     "index": 2,
+     "type": "choice",
+     "q": "Demo question 3 for lesson 7",
+     "q_vi": "Câu hỏi demo 3 của bài 7",
+     "options": [
+      {
+       "index": 0,
+       "text": "Demo option A",
+       "text_vi": "Lựa chọn demo A"
+      },
+      {
+       "index": 1,
+       "text": "Demo option B",
+       "text_vi": "Lựa chọn demo B"
+      },
+      {
+       "index": 2,
+       "text": "Demo option C",
+       "text_vi": "Lựa chọn demo C"
+      },
+      {
+       "index": 3,
+       "text": "Demo option D",
+       "text_vi": "Lựa chọn demo D"
+      }
+     ],
+     "demo_answer": 0
+    },
+    {
+     "index": 3,
+     "type": "reflection",
+     "q": "Write one sentence about what you will do differently on your demo account.",
+     "q_vi": "Viết một câu về điều bạn sẽ làm khác đi trên tài khoản demo.",
+     "options": []
+    }
+   ],
+   "course": {
+    "id": 1,
+    "slug": "forex-basics",
+    "title": "Forex Basics For Beginners",
+    "title_vi": "Forex Cơ Bản Cho Người Mới"
+   },
+   "lesson": {
+    "id": 7,
+    "slug": "real-cost-of-a-trade",
+    "title": "The Real Cost Of A Trade: Spread, Commission, Swap",
+    "title_vi": "Chi Phí Thật Của Một Lệnh: Spread, Hoa Hồng, Swap"
+   }
+  }
+ },
+ "GET /user/academy/quizzes/8": {
+  "success": true,
+  "message": "Success",
+  "data": {
+   "id": 8,
+   "lesson_id": 8,
+   "title": "Lesson 8 Check",
+   "title_vi": "Kiểm Tra Bài 8",
+   "questions_count": 3,
+   "reflection_count": 1,
+   "pass_score": 60,
+   "order": 8,
+   "my": {
+    "attempts": 0,
+    "best_score": null,
+    "passed": false,
+    "last": null
+   },
+   "questions": [
+    {
+     "index": 0,
+     "type": "choice",
+     "q": "Demo question 1 for lesson 8",
+     "q_vi": "Câu hỏi demo 1 của bài 8",
+     "options": [
+      {
+       "index": 0,
+       "text": "Demo option A",
+       "text_vi": "Lựa chọn demo A"
+      },
+      {
+       "index": 1,
+       "text": "Demo option B",
+       "text_vi": "Lựa chọn demo B"
+      },
+      {
+       "index": 2,
+       "text": "Demo option C",
+       "text_vi": "Lựa chọn demo C"
+      },
+      {
+       "index": 3,
+       "text": "Demo option D",
+       "text_vi": "Lựa chọn demo D"
+      }
+     ],
+     "demo_answer": 0
+    },
+    {
+     "index": 1,
+     "type": "choice",
+     "q": "Demo question 2 for lesson 8",
+     "q_vi": "Câu hỏi demo 2 của bài 8",
+     "options": [
+      {
+       "index": 0,
+       "text": "Demo option A",
+       "text_vi": "Lựa chọn demo A"
+      },
+      {
+       "index": 1,
+       "text": "Demo option B",
+       "text_vi": "Lựa chọn demo B"
+      },
+      {
+       "index": 2,
+       "text": "Demo option C",
+       "text_vi": "Lựa chọn demo C"
+      },
+      {
+       "index": 3,
+       "text": "Demo option D",
+       "text_vi": "Lựa chọn demo D"
+      }
+     ],
+     "demo_answer": 0
+    },
+    {
+     "index": 2,
+     "type": "choice",
+     "q": "Demo question 3 for lesson 8",
+     "q_vi": "Câu hỏi demo 3 của bài 8",
+     "options": [
+      {
+       "index": 0,
+       "text": "Demo option A",
+       "text_vi": "Lựa chọn demo A"
+      },
+      {
+       "index": 1,
+       "text": "Demo option B",
+       "text_vi": "Lựa chọn demo B"
+      },
+      {
+       "index": 2,
+       "text": "Demo option C",
+       "text_vi": "Lựa chọn demo C"
+      },
+      {
+       "index": 3,
+       "text": "Demo option D",
+       "text_vi": "Lựa chọn demo D"
+      }
+     ],
+     "demo_answer": 0
+    },
+    {
+     "index": 3,
+     "type": "reflection",
+     "q": "Write one sentence about what you will do differently on your demo account.",
+     "q_vi": "Viết một câu về điều bạn sẽ làm khác đi trên tài khoản demo.",
+     "options": []
+    }
+   ],
+   "course": {
+    "id": 1,
+    "slug": "forex-basics",
+    "title": "Forex Basics For Beginners",
+    "title_vi": "Forex Cơ Bản Cho Người Mới"
+   },
+   "lesson": {
+    "id": 8,
+    "slug": "why-traders-lose",
+    "title": "Why Seven In Ten Traders Lose: Three Measured Causes",
+    "title_vi": "Vì Sao Bảy Trên Mười Trader Thua: Ba Nguyên Nhân Có Số Đo"
+   }
+  }
+ },
+ "GET /user/academy/quizzes/9": {
+  "success": true,
+  "message": "Success",
+  "data": {
+   "id": 9,
+   "lesson_id": 9,
+   "title": "Lesson 9 Check",
+   "title_vi": "Kiểm Tra Bài 9",
+   "questions_count": 3,
+   "reflection_count": 1,
+   "pass_score": 60,
+   "order": 9,
+   "my": {
+    "attempts": 0,
+    "best_score": null,
+    "passed": false,
+    "last": null
+   },
+   "questions": [
+    {
+     "index": 0,
+     "type": "choice",
+     "q": "Demo question 1 for lesson 9",
+     "q_vi": "Câu hỏi demo 1 của bài 9",
+     "options": [
+      {
+       "index": 0,
+       "text": "Demo option A",
+       "text_vi": "Lựa chọn demo A"
+      },
+      {
+       "index": 1,
+       "text": "Demo option B",
+       "text_vi": "Lựa chọn demo B"
+      },
+      {
+       "index": 2,
+       "text": "Demo option C",
+       "text_vi": "Lựa chọn demo C"
+      },
+      {
+       "index": 3,
+       "text": "Demo option D",
+       "text_vi": "Lựa chọn demo D"
+      }
+     ],
+     "demo_answer": 0
+    },
+    {
+     "index": 1,
+     "type": "choice",
+     "q": "Demo question 2 for lesson 9",
+     "q_vi": "Câu hỏi demo 2 của bài 9",
+     "options": [
+      {
+       "index": 0,
+       "text": "Demo option A",
+       "text_vi": "Lựa chọn demo A"
+      },
+      {
+       "index": 1,
+       "text": "Demo option B",
+       "text_vi": "Lựa chọn demo B"
+      },
+      {
+       "index": 2,
+       "text": "Demo option C",
+       "text_vi": "Lựa chọn demo C"
+      },
+      {
+       "index": 3,
+       "text": "Demo option D",
+       "text_vi": "Lựa chọn demo D"
+      }
+     ],
+     "demo_answer": 0
+    },
+    {
+     "index": 2,
+     "type": "choice",
+     "q": "Demo question 3 for lesson 9",
+     "q_vi": "Câu hỏi demo 3 của bài 9",
+     "options": [
+      {
+       "index": 0,
+       "text": "Demo option A",
+       "text_vi": "Lựa chọn demo A"
+      },
+      {
+       "index": 1,
+       "text": "Demo option B",
+       "text_vi": "Lựa chọn demo B"
+      },
+      {
+       "index": 2,
+       "text": "Demo option C",
+       "text_vi": "Lựa chọn demo C"
+      },
+      {
+       "index": 3,
+       "text": "Demo option D",
+       "text_vi": "Lựa chọn demo D"
+      }
+     ],
+     "demo_answer": 0
+    },
+    {
+     "index": 3,
+     "type": "reflection",
+     "q": "Write one sentence about what you will do differently on your demo account.",
+     "q_vi": "Viết một câu về điều bạn sẽ làm khác đi trên tài khoản demo.",
+     "options": []
+    }
+   ],
+   "course": {
+    "id": 1,
+    "slug": "forex-basics",
+    "title": "Forex Basics For Beginners",
+    "title_vi": "Forex Cơ Bản Cho Người Mới"
+   },
+   "lesson": {
+    "id": 9,
+    "slug": "risk-rules-first-90-days",
+    "title": "Risk Rules For The First 90 Days: 1%, Lot Size, R:R And Expectancy",
+    "title_vi": "Quy Tắc Rủi Ro 90 Ngày Đầu: 1%, Khối Lượng, R:R Và Kỳ Vọng"
+   }
+  }
+ },
+ "GET /user/academy/quizzes/10": {
+  "success": true,
+  "message": "Success",
+  "data": {
+   "id": 10,
+   "lesson_id": 10,
+   "title": "Lesson 10 Check",
+   "title_vi": "Kiểm Tra Bài 10",
+   "questions_count": 3,
+   "reflection_count": 1,
+   "pass_score": 60,
+   "order": 10,
+   "my": {
+    "attempts": 0,
+    "best_score": null,
+    "passed": false,
+    "last": null
+   },
+   "questions": [
+    {
+     "index": 0,
+     "type": "choice",
+     "q": "Demo question 1 for lesson 10",
+     "q_vi": "Câu hỏi demo 1 của bài 10",
+     "options": [
+      {
+       "index": 0,
+       "text": "Demo option A",
+       "text_vi": "Lựa chọn demo A"
+      },
+      {
+       "index": 1,
+       "text": "Demo option B",
+       "text_vi": "Lựa chọn demo B"
+      },
+      {
+       "index": 2,
+       "text": "Demo option C",
+       "text_vi": "Lựa chọn demo C"
+      },
+      {
+       "index": 3,
+       "text": "Demo option D",
+       "text_vi": "Lựa chọn demo D"
+      }
+     ],
+     "demo_answer": 0
+    },
+    {
+     "index": 1,
+     "type": "choice",
+     "q": "Demo question 2 for lesson 10",
+     "q_vi": "Câu hỏi demo 2 của bài 10",
+     "options": [
+      {
+       "index": 0,
+       "text": "Demo option A",
+       "text_vi": "Lựa chọn demo A"
+      },
+      {
+       "index": 1,
+       "text": "Demo option B",
+       "text_vi": "Lựa chọn demo B"
+      },
+      {
+       "index": 2,
+       "text": "Demo option C",
+       "text_vi": "Lựa chọn demo C"
+      },
+      {
+       "index": 3,
+       "text": "Demo option D",
+       "text_vi": "Lựa chọn demo D"
+      }
+     ],
+     "demo_answer": 0
+    },
+    {
+     "index": 2,
+     "type": "choice",
+     "q": "Demo question 3 for lesson 10",
+     "q_vi": "Câu hỏi demo 3 của bài 10",
+     "options": [
+      {
+       "index": 0,
+       "text": "Demo option A",
+       "text_vi": "Lựa chọn demo A"
+      },
+      {
+       "index": 1,
+       "text": "Demo option B",
+       "text_vi": "Lựa chọn demo B"
+      },
+      {
+       "index": 2,
+       "text": "Demo option C",
+       "text_vi": "Lựa chọn demo C"
+      },
+      {
+       "index": 3,
+       "text": "Demo option D",
+       "text_vi": "Lựa chọn demo D"
+      }
+     ],
+     "demo_answer": 0
+    },
+    {
+     "index": 3,
+     "type": "reflection",
+     "q": "Write one sentence about what you will do differently on your demo account.",
+     "q_vi": "Viết một câu về điều bạn sẽ làm khác đi trên tài khoản demo.",
+     "options": []
+    }
+   ],
+   "course": {
+    "id": 1,
+    "slug": "forex-basics",
+    "title": "Forex Basics For Beginners",
+    "title_vi": "Forex Cơ Bản Cho Người Mới"
+   },
+   "lesson": {
+    "id": 10,
+    "slug": "beginner-psychology",
+    "title": "Beginner Psychology: Loss Aversion, Holding Losers, FOMO And Revenge Trades",
+    "title_vi": "Tâm Lý Giao Dịch: Sợ Lỗ, Gồng Lỗ, FOMO, Trả Thù"
+   }
+  }
+ },
+ "GET /user/academy/quizzes/11": {
+  "success": true,
+  "message": "Success",
+  "data": {
+   "id": 11,
+   "lesson_id": 11,
+   "title": "Lesson 11 Check",
+   "title_vi": "Kiểm Tra Bài 11",
+   "questions_count": 3,
+   "reflection_count": 1,
+   "pass_score": 60,
+   "order": 11,
+   "my": {
+    "attempts": 0,
+    "best_score": null,
+    "passed": false,
+    "last": null
+   },
+   "questions": [
+    {
+     "index": 0,
+     "type": "choice",
+     "q": "Demo question 1 for lesson 11",
+     "q_vi": "Câu hỏi demo 1 của bài 11",
+     "options": [
+      {
+       "index": 0,
+       "text": "Demo option A",
+       "text_vi": "Lựa chọn demo A"
+      },
+      {
+       "index": 1,
+       "text": "Demo option B",
+       "text_vi": "Lựa chọn demo B"
+      },
+      {
+       "index": 2,
+       "text": "Demo option C",
+       "text_vi": "Lựa chọn demo C"
+      },
+      {
+       "index": 3,
+       "text": "Demo option D",
+       "text_vi": "Lựa chọn demo D"
+      }
+     ],
+     "demo_answer": 0
+    },
+    {
+     "index": 1,
+     "type": "choice",
+     "q": "Demo question 2 for lesson 11",
+     "q_vi": "Câu hỏi demo 2 của bài 11",
+     "options": [
+      {
+       "index": 0,
+       "text": "Demo option A",
+       "text_vi": "Lựa chọn demo A"
+      },
+      {
+       "index": 1,
+       "text": "Demo option B",
+       "text_vi": "Lựa chọn demo B"
+      },
+      {
+       "index": 2,
+       "text": "Demo option C",
+       "text_vi": "Lựa chọn demo C"
+      },
+      {
+       "index": 3,
+       "text": "Demo option D",
+       "text_vi": "Lựa chọn demo D"
+      }
+     ],
+     "demo_answer": 0
+    },
+    {
+     "index": 2,
+     "type": "choice",
+     "q": "Demo question 3 for lesson 11",
+     "q_vi": "Câu hỏi demo 3 của bài 11",
+     "options": [
+      {
+       "index": 0,
+       "text": "Demo option A",
+       "text_vi": "Lựa chọn demo A"
+      },
+      {
+       "index": 1,
+       "text": "Demo option B",
+       "text_vi": "Lựa chọn demo B"
+      },
+      {
+       "index": 2,
+       "text": "Demo option C",
+       "text_vi": "Lựa chọn demo C"
+      },
+      {
+       "index": 3,
+       "text": "Demo option D",
+       "text_vi": "Lựa chọn demo D"
+      }
+     ],
+     "demo_answer": 0
+    },
+    {
+     "index": 3,
+     "type": "reflection",
+     "q": "Write one sentence about what you will do differently on your demo account.",
+     "q_vi": "Viết một câu về điều bạn sẽ làm khác đi trên tài khoản demo.",
+     "options": []
+    }
+   ],
+   "course": {
+    "id": 1,
+    "slug": "forex-basics",
+    "title": "Forex Basics For Beginners",
+    "title_vi": "Forex Cơ Bản Cho Người Mới"
+   },
+   "lesson": {
+    "id": 11,
+    "slug": "spotting-fake-brokers-and-scams",
+    "title": "Spotting Fake Brokers And Investment Scams",
+    "title_vi": "Sàn Forex Lừa Đảo: 7 Dấu Hiệu Nhận Biết Sàn Ảo"
+   }
+  }
+ },
+ "GET /user/academy/quizzes/12": {
+  "success": true,
+  "message": "Success",
+  "data": {
+   "id": 12,
+   "lesson_id": 12,
+   "title": "Lesson 12 Check",
+   "title_vi": "Kiểm Tra Bài 12",
+   "questions_count": 3,
+   "reflection_count": 1,
+   "pass_score": 60,
+   "order": 12,
+   "my": {
+    "attempts": 0,
+    "best_score": null,
+    "passed": false,
+    "last": null
+   },
+   "questions": [
+    {
+     "index": 0,
+     "type": "choice",
+     "q": "Demo question 1 for lesson 12",
+     "q_vi": "Câu hỏi demo 1 của bài 12",
+     "options": [
+      {
+       "index": 0,
+       "text": "Demo option A",
+       "text_vi": "Lựa chọn demo A"
+      },
+      {
+       "index": 1,
+       "text": "Demo option B",
+       "text_vi": "Lựa chọn demo B"
+      },
+      {
+       "index": 2,
+       "text": "Demo option C",
+       "text_vi": "Lựa chọn demo C"
+      },
+      {
+       "index": 3,
+       "text": "Demo option D",
+       "text_vi": "Lựa chọn demo D"
+      }
+     ],
+     "demo_answer": 0
+    },
+    {
+     "index": 1,
+     "type": "choice",
+     "q": "Demo question 2 for lesson 12",
+     "q_vi": "Câu hỏi demo 2 của bài 12",
+     "options": [
+      {
+       "index": 0,
+       "text": "Demo option A",
+       "text_vi": "Lựa chọn demo A"
+      },
+      {
+       "index": 1,
+       "text": "Demo option B",
+       "text_vi": "Lựa chọn demo B"
+      },
+      {
+       "index": 2,
+       "text": "Demo option C",
+       "text_vi": "Lựa chọn demo C"
+      },
+      {
+       "index": 3,
+       "text": "Demo option D",
+       "text_vi": "Lựa chọn demo D"
+      }
+     ],
+     "demo_answer": 0
+    },
+    {
+     "index": 2,
+     "type": "choice",
+     "q": "Demo question 3 for lesson 12",
+     "q_vi": "Câu hỏi demo 3 của bài 12",
+     "options": [
+      {
+       "index": 0,
+       "text": "Demo option A",
+       "text_vi": "Lựa chọn demo A"
+      },
+      {
+       "index": 1,
+       "text": "Demo option B",
+       "text_vi": "Lựa chọn demo B"
+      },
+      {
+       "index": 2,
+       "text": "Demo option C",
+       "text_vi": "Lựa chọn demo C"
+      },
+      {
+       "index": 3,
+       "text": "Demo option D",
+       "text_vi": "Lựa chọn demo D"
+      }
+     ],
+     "demo_answer": 0
+    },
+    {
+     "index": 3,
+     "type": "reflection",
+     "q": "Write one sentence about what you will do differently on your demo account.",
+     "q_vi": "Viết một câu về điều bạn sẽ làm khác đi trên tài khoản demo.",
+     "options": []
+    }
+   ],
+   "course": {
+    "id": 1,
+    "slug": "forex-basics",
+    "title": "Forex Basics For Beginners",
+    "title_vi": "Forex Cơ Bản Cho Người Mới"
+   },
+   "lesson": {
+    "id": 12,
+    "slug": "account-types-and-funding-rules",
+    "title": "Account Types And Funding Rules: Cent, Standard, Raw And KYC",
+    "title_vi": "Tài Khoản Cent, Standard, Raw: Chọn Loại Nào Và Nạp Rút"
+   }
+  }
+ },
+ "GET /user/academy/quizzes/13": {
+  "success": true,
+  "message": "Success",
+  "data": {
+   "id": 13,
+   "lesson_id": 13,
+   "title": "Lesson 13 Check",
+   "title_vi": "Kiểm Tra Bài 13",
+   "questions_count": 3,
+   "reflection_count": 1,
+   "pass_score": 60,
+   "order": 13,
+   "my": {
+    "attempts": 0,
+    "best_score": null,
+    "passed": false,
+    "last": null
+   },
+   "questions": [
+    {
+     "index": 0,
+     "type": "choice",
+     "q": "Demo question 1 for lesson 13",
+     "q_vi": "Câu hỏi demo 1 của bài 13",
+     "options": [
+      {
+       "index": 0,
+       "text": "Demo option A",
+       "text_vi": "Lựa chọn demo A"
+      },
+      {
+       "index": 1,
+       "text": "Demo option B",
+       "text_vi": "Lựa chọn demo B"
+      },
+      {
+       "index": 2,
+       "text": "Demo option C",
+       "text_vi": "Lựa chọn demo C"
+      },
+      {
+       "index": 3,
+       "text": "Demo option D",
+       "text_vi": "Lựa chọn demo D"
+      }
+     ],
+     "demo_answer": 0
+    },
+    {
+     "index": 1,
+     "type": "choice",
+     "q": "Demo question 2 for lesson 13",
+     "q_vi": "Câu hỏi demo 2 của bài 13",
+     "options": [
+      {
+       "index": 0,
+       "text": "Demo option A",
+       "text_vi": "Lựa chọn demo A"
+      },
+      {
+       "index": 1,
+       "text": "Demo option B",
+       "text_vi": "Lựa chọn demo B"
+      },
+      {
+       "index": 2,
+       "text": "Demo option C",
+       "text_vi": "Lựa chọn demo C"
+      },
+      {
+       "index": 3,
+       "text": "Demo option D",
+       "text_vi": "Lựa chọn demo D"
+      }
+     ],
+     "demo_answer": 0
+    },
+    {
+     "index": 2,
+     "type": "choice",
+     "q": "Demo question 3 for lesson 13",
+     "q_vi": "Câu hỏi demo 3 của bài 13",
+     "options": [
+      {
+       "index": 0,
+       "text": "Demo option A",
+       "text_vi": "Lựa chọn demo A"
+      },
+      {
+       "index": 1,
+       "text": "Demo option B",
+       "text_vi": "Lựa chọn demo B"
+      },
+      {
+       "index": 2,
+       "text": "Demo option C",
+       "text_vi": "Lựa chọn demo C"
+      },
+      {
+       "index": 3,
+       "text": "Demo option D",
+       "text_vi": "Lựa chọn demo D"
+      }
+     ],
+     "demo_answer": 0
+    },
+    {
+     "index": 3,
+     "type": "reflection",
+     "q": "Write one sentence about what you will do differently on your demo account.",
+     "q_vi": "Viết một câu về điều bạn sẽ làm khác đi trên tài khoản demo.",
+     "options": []
+    }
+   ],
+   "course": {
+    "id": 1,
+    "slug": "forex-basics",
+    "title": "Forex Basics For Beginners",
+    "title_vi": "Forex Cơ Bản Cho Người Mới"
+   },
+   "lesson": {
+    "id": 13,
+    "slug": "demo-cent-live-path-50-trade-gate",
+    "title": "Demo, Cent, Live: The Path And The 50-Trade Gate",
+    "title_vi": "Tài Khoản Demo Và Lộ Trình Demo → Cent → Live"
+   }
+  }
+ },
+ "GET /user/academy/quizzes/14": {
+  "success": true,
+  "message": "Success",
+  "data": {
+   "id": 14,
+   "lesson_id": 14,
+   "title": "Lesson 14 Check",
+   "title_vi": "Kiểm Tra Bài 14",
+   "questions_count": 3,
+   "reflection_count": 1,
+   "pass_score": 60,
+   "order": 14,
+   "my": {
+    "attempts": 0,
+    "best_score": null,
+    "passed": false,
+    "last": null
+   },
+   "questions": [
+    {
+     "index": 0,
+     "type": "choice",
+     "q": "Demo question 1 for lesson 14",
+     "q_vi": "Câu hỏi demo 1 của bài 14",
+     "options": [
+      {
+       "index": 0,
+       "text": "Demo option A",
+       "text_vi": "Lựa chọn demo A"
+      },
+      {
+       "index": 1,
+       "text": "Demo option B",
+       "text_vi": "Lựa chọn demo B"
+      },
+      {
+       "index": 2,
+       "text": "Demo option C",
+       "text_vi": "Lựa chọn demo C"
+      },
+      {
+       "index": 3,
+       "text": "Demo option D",
+       "text_vi": "Lựa chọn demo D"
+      }
+     ],
+     "demo_answer": 0
+    },
+    {
+     "index": 1,
+     "type": "choice",
+     "q": "Demo question 2 for lesson 14",
+     "q_vi": "Câu hỏi demo 2 của bài 14",
+     "options": [
+      {
+       "index": 0,
+       "text": "Demo option A",
+       "text_vi": "Lựa chọn demo A"
+      },
+      {
+       "index": 1,
+       "text": "Demo option B",
+       "text_vi": "Lựa chọn demo B"
+      },
+      {
+       "index": 2,
+       "text": "Demo option C",
+       "text_vi": "Lựa chọn demo C"
+      },
+      {
+       "index": 3,
+       "text": "Demo option D",
+       "text_vi": "Lựa chọn demo D"
+      }
+     ],
+     "demo_answer": 0
+    },
+    {
+     "index": 2,
+     "type": "choice",
+     "q": "Demo question 3 for lesson 14",
+     "q_vi": "Câu hỏi demo 3 của bài 14",
+     "options": [
+      {
+       "index": 0,
+       "text": "Demo option A",
+       "text_vi": "Lựa chọn demo A"
+      },
+      {
+       "index": 1,
+       "text": "Demo option B",
+       "text_vi": "Lựa chọn demo B"
+      },
+      {
+       "index": 2,
+       "text": "Demo option C",
+       "text_vi": "Lựa chọn demo C"
+      },
+      {
+       "index": 3,
+       "text": "Demo option D",
+       "text_vi": "Lựa chọn demo D"
+      }
+     ],
+     "demo_answer": 0
+    },
+    {
+     "index": 3,
+     "type": "reflection",
+     "q": "Write one sentence about what you will do differently on your demo account.",
+     "q_vi": "Viết một câu về điều bạn sẽ làm khác đi trên tài khoản demo.",
+     "options": []
+    }
+   ],
+   "course": {
+    "id": 1,
+    "slug": "forex-basics",
+    "title": "Forex Basics For Beginners",
+    "title_vi": "Forex Cơ Bản Cho Người Mới"
+   },
+   "lesson": {
+    "id": 14,
+    "slug": "what-a-rebate-is-and-is-not",
+    "title": "What A Rebate Is, What It Is Not, And How To Check You Are Getting One",
+    "title_vi": "Rebate Forex Là Gì, Không Phải Là Gì Và Cách Kiểm Tra"
+   }
+  }
+ },
+ "POST /user/academy/courses/{slug}/enroll": {
+  "success": true,
+  "message": "Enrolled",
+  "data": {}
+ },
+ "POST /user/academy/lessons/{id}/complete": {
+  "success": true,
+  "message": "Lesson completed",
+  "data": {}
+ },
+ "DELETE /user/academy/lessons/{id}/complete": {
+  "success": true,
+  "message": "OK",
+  "data": {}
+ },
+ "POST /user/academy/quizzes/{id}/submit": {
+  "success": true,
+  "message": "OK",
+  "data": {
+   "score": 0,
+   "correct": 0,
+   "total": 0,
+   "passed": false
+  }
+ }
+}

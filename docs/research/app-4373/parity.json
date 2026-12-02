@@ -1,0 +1,50 @@
+{
+  "base": "http://localhost:4373",
+  "at": "2026-12-02T02:25:08.372Z",
+  "passed": 7,
+  "total": 7,
+  "results": [
+    {
+      "id": "APP-V.load",
+      "name": "logic modules import in one page without errors",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "id": "APP-111",
+      "name": "points history totals exclude reward_deduction (earned 1000, spent 500000)",
+      "pass": true,
+      "detail": "{\"rows\":[{\"type\":\"checkin\",\"points_earned\":1000,\"points_spent\":0},{\"type\":\"redeem\",\"points_earned\":0,\"points_spent\":500000}],\"earned\":1000,\"spent\":500000}"
+    },
+    {
+      "id": "APP-19",
+      "name": "Rewards screen: 8 items (6 USDT vouchers + 2 gifts), How it works 3 steps, no errors",
+      "pass": true,
+      "detail": "{\"n\":8,\"errs\":[]}"
+    },
+    {
+      "id": "APP-110.state",
+      "name": "item states from points 650K: vouchers section then gifts: 5 USDT ok, other vouchers short, gifts out; low-stock badges \"7 left\" / \"9 left\"",
+      "pass": true,
+      "detail": "{\"st\":[\"ok\",\"short\",\"short\",\"short\",\"short\",\"short\",\"out\",\"out\"],\"low\":[\"7 left\",\"9 left\"],\"pcts\":[\"65%\",\"32.5%\",\"21.6667%\"]}"
+    },
+    {
+      "id": "APP-110.filters",
+      "name": "filters USDT vouchers 6 / Gifts 2 / I can afford 1",
+      "pass": true,
+      "detail": "{\"fv\":6,\"fg\":2,\"fa\":1}"
+    },
+    {
+      "id": "APP-110.redeem",
+      "name": "cash voucher redeem needs no recipient; confirm deducts 500K (650K -> 150K)",
+      "pass": true,
+      "detail": "{\"hasAddr\":0,\"pts\":\"Your points 150KEarn points Next: Voucher 5 USDT150K / 500K350K points to go\"}"
+    },
+    {
+      "id": "APP-111",
+      "name": "Points history tab: earned/spent totals and rows; ?tab=history kept in the URL",
+      "pass": true,
+      "detail": "{\"sum\":\"Points historyEarned 1.15M · spent 1MAllEarnedRedeemed\",\"rows\":9,\"url\":\"http://localhost:4373/app/rewards/shop?demo=1&tab=history\"}"
+    }
+  ]
+}

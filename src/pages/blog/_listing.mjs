@@ -26,7 +26,17 @@ export function spans(n) {
   return out.map((x, i) => `bcx-x${x}${i === 0 && n % 2 === 1 ? ' bcx-sm2' : ''}`);
 }
 
-const catChip = (c) => (c ? `<span class="bcx-card-cat"><span aria-hidden="true" class="bcx-dot" style="background:${esc(c.dot || c.color)}"></span>${t2h(c.label)}</span>` : '');
+// Upgrade pass (docs/brand/UPGRADE-GUIDE.md "Feature icons", docs/brand/muse/MAPPING.md): topic and market categories show
+// the Muse 3D icon in their 40px+ icon slots (topic tiles, category hero). Broker categories keep their own logo/icon.
+const MUSE_CAT = {
+  'kien-thuc': 'academy', knowledge: 'academy', 'phan-tich-ky-thuat': 'candlestick', 'technical-analysis': 'candlestick',
+  'phan-tich-co-ban': 'economic-calendar', 'fundamental-analysis': 'economic-calendar', 'chien-luoc': 'chart-tool', strategies: 'chart-tool',
+  'quan-ly-von': 'security', 'risk-psychology': 'security', 'bot-cong-cu': 'ea-bot', 'bots-tools': 'ea-bot', 'danh-gia-san': 'brokers', reviews: 'brokers',
+  'huong-dan': 'blog', guides: 'blog', 'hoan-phi': 'rebate', rebates: 'rebate', 'trade-quy': 'trophy', 'prop-trading': 'trophy', forex: 'forex', crypto: 'crypto',
+};
+const catIcon = (c, svg, px) => (MUSE_CAT[c.slug] ? `<img src="/assets/img/icons3d/bc-ic-${MUSE_CAT[c.slug]}-256.webp" alt="" width="${px}" height="${px}" loading="lazy" decoding="async" class="bcb-muse">` : svg || '');
+
+const catChip = (c) => (c ?`<span class="bcx-card-cat"><span aria-hidden="true" class="bcx-dot" style="background:${esc(c.dot || c.color)}"></span>${t2h(c.label)}</span>` : '');
 
 export function gridCard(blog, p, cls = '', noCat = false) {
   const s = S[blog.lang];
@@ -130,7 +140,7 @@ function topicsSection(blog) {
   const { t, tax, lang } = blog;
   const topic = tax.order.map((s) => tax.cats[s]).filter((c) => c && c.group === 'topic');
   return `<section class="bcb-topics"><h2 class="bcb-h2">${t2h(t.topicsTitle)}</h2><div class="bcb-topics-grid">${topic.map((c) => `<a href="/${lang}/blog/${c.slug}" class="bcb-topic" style="--fc1:${esc(c.color)}">
-<span aria-hidden="true" class="bcb-topic-ic">${c.icon || ''}</span>
+<span aria-hidden="true" class="bcb-topic-ic">${catIcon(c, c.icon, 48)}</span>
 <span class="bcb-topic-hd"><h3>${t2h(c.label)}</h3><span>${esc((t.countTpl || '{n}').replace('{n}', blog.catPosts(c.slug).length))}</span></span>
 <span class="bcb-topic-d">${t2h(c.cardDesc || '')}</span>
 <span class="bcb-topic-go">${t2h(t.viewCat)}${I.arrowR('bcp-ic14')}</span></a>`).join('')}</div></section>`;
@@ -200,7 +210,7 @@ export function renderCategory(blog, cat, page = 1) {
   const rows = rest.slice(0, 3);
   const grid = rest.slice(3);
   const head = `<header class="bcb-head bcb-head--card"><span class="bcb-crumb"><a href="/${lang}/blog">${t2h(t.crumbBlog)}</a><span aria-hidden="true">›</span><span class="bcb-crumb-cur">${t2h(cat.h1 || cat.label)}</span></span>
-<div class="bcb-head-grid"><div><div class="bcb-titlerow"><span aria-hidden="true" class="bcb-cat-ic" style="--fc1:${esc(cat.heroColor || cat.color)}">${cat.heroIcon || cat.icon || ''}</span><h1 class="bcb-h1">${t2h(cat.h1 || cat.label)}</h1></div>
+<div class="bcb-head-grid"><div><div class="bcb-titlerow"><span aria-hidden="true" class="bcb-cat-ic" style="--fc1:${esc(cat.heroColor || cat.color)}">${catIcon(cat, cat.heroIcon || cat.icon, 64)}</span><h1 class="bcb-h1">${t2h(cat.h1 || cat.label)}</h1></div>
 <div class="bcb-sub">${cat.heroHtml || ''}</div>
 <div class="bcb-stats"><span data-stat-count>${esc((t.postsTpl || '{n}').replace('{n}', list.length))}</span><span>${esc((t.updatedTpl || '{d}').replace('{d}', fmtDot(maxDate(list))))}</span></div></div>
 ${searchForm(blog)}</div></header>`;

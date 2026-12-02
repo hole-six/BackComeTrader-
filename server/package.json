@@ -1,0 +1,21 @@
+{
+  "name": "backcomtrader-api",
+  "version": "2.0.0",
+  "private": true,
+  "description": "BackComTrader API: auth (Google OAuth + email/password + optional TOTP), mail, consult, rebate platform (exchanges, UID links, affiliate import, double-entry wallets, withdrawals, rewards, referral) and the admin API.",
+  "type": "module",
+  "main": "index.mjs",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "start": "node index.mjs",
+    "setup": "node setup.mjs",
+    "test": "node --test test/*.test.mjs",
+    "mail:test": "node mail/test.mjs",
+    "seed:build": "node db/seed/build.mjs"
+  },
+  "dependencies": {
+    "nodemailer": "10.5.0"
+  }
+}

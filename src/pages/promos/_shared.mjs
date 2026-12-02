@@ -36,6 +36,9 @@ export const youtubeIcon = (size = 18) => `<svg viewBox="0 0 24 24" width="${siz
 // Decorative top band used by every promo page (bc-page-band + bc-hero-band + bc-hero-dots on source)
 export const heroBand = () => `<div class="pr-band" aria-hidden="true"><div class="pr-band__glow"></div><div class="pr-band__dots"></div></div>`;
 
+// Muse 3D icon (docs/brand/muse/MAPPING.md) for feature-size slots (40 px and up). Decorative: the slot's heading carries the meaning.
+export const ic3d = (name, size = 48, cls = '') => `<img class="pr-3d${cls ? ' ' + cls : ''}" src="/assets/img/icons3d/${name}-256.webp" width="${size}" height="${size}" alt="" loading="lazy" decoding="async">`;
+
 // Breadcrumb. items: [{text, href?}]  style: 'chev' (bonus pages) | 'slash' (turbo/lamboea)
 export function crumbs(items, style = 'chev', label = 'breadcrumb') {
   const sep = style === 'chev' ? icon.chevR() : '<span class="pr-crumbs__slash" aria-hidden="true">/</span>';

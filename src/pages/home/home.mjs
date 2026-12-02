@@ -3,6 +3,7 @@ import { readdirSync, readFileSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { esc, img, localizeHtml, data, meta, PAGES, ico, wh, partnerCounts, brokersFromData, BRAND, brandHtml, brandText, brandMark, brandDeep } from './_shared.mjs';
 import { applySeo, financialService, faqPage } from '../../lib/seo.mjs';
+import { HERO_V2, statIcon, stepIcon, hubSection } from './home-v2.mjs'; // home v2 identity pass (docs/research/home-v2/NOTES.md)
 
 const fmtInt = (n, lang) => '$' + Math.round(n).toLocaleString(lang === 'vi' ? 'vi-VN' : 'en-US', { maximumFractionDigits: 0 });
 
@@ -276,7 +277,7 @@ function body(ctx, d, lang) {
         <h1 class="hm-h1">${h.h1html || `<span class="bc-grad-text">${esc(h.h1a)}</span> <span class="hm-h1__b">${esc(h.h1b)}</span>`}</h1>
         <p class="hm-lead">${esc(h.sub)}</p>
         <div class="hm-ctas" data-md-skip>${h.ctas.map((a, i) => cta(a, i)).join('')}</div>
-        <dl class="hm-stats">${h.stats.map((s) => `<div><dt>${esc(s.label)}</dt><dd>${esc(s.value)}</dd></div>`).join('')}</dl>
+        <dl class="hm-stats">${h.stats.map((s, i) => `<div>${statIcon(i)}<dt>${esc(s.label)}</dt><dd>${esc(s.value)}</dd></div>`).join('')}</dl>
       </div>
       <div id="bc-calc" class="hm-hero__calc">${calcCard(d, lang)}</div>
     </div>
@@ -327,9 +328,11 @@ function body(ctx, d, lang) {
 
   <section class="hm-wrap hm-sec">
     <h2 data-rv class="hm-h2">${esc(st.h2)}</h2>
-    <ol class="hs">${st.items.map((it, i) => `<li data-rv style="--i:${i}" class="hs-card bc-spot"><div class="hs-top"><span class="hs-ic">${it.svg}</span><span class="hs-n">${esc(it.n)}</span></div><h3>${esc(it.title)}</h3><p>${localizeHtml(it.desc)}</p></li>`).join('')}</ol>
+    <ol class="hs">${st.items.map((it, i) => `<li data-rv style="--i:${i}" class="hs-card bc-spot"><div class="hs-top"><span class="hs-ic">${stepIcon(i, it.svg)}</span><span class="hs-n">${esc(it.n)}</span></div><h3>${esc(it.title)}</h3><p>${localizeHtml(it.desc)}</p></li>`).join('')}</ol>
     ${st.foot ? `<p data-rv="fade" class="hs-foot"><span class="hs-foot__ic">${ico.check({ size: 11 })}</span><span>${esc(st.foot[0])} <span class="hs-foot__dash">—</span> <span class="hs-foot__b">${esc(st.foot[1])}</span></span></p>` : ''}
   </section>
+
+  ${hubSection(lang)}
 
   <section class="hm-wrap hm-app-s">
     <div class="hm-head"><div class="hm-head__txt"><h2 data-rv class="hm-h2">${esc(app.h2)}</h2><p data-rv class="hm-sub">${esc(app.sub)}</p></div></div>
@@ -432,6 +435,7 @@ export default async function (ctx) {
   const { total } = partnerCounts(ctx);
   for (const lang of ['vi', 'en']) {
     const d = data(ctx, lang, 'home');
+    if (d?.hero && HERO_V2[lang]) Object.assign(d.hero, HERO_V2[lang]); // BackComTrader hero copy (home v2)
     if (!d) continue;
     // partner count from data (docs/DECISIONS.md): the "supported exchanges" stat is the total; the "why" stat follows its title
     if (d.hero?.stats?.[0]) d.hero.stats[0].value = `${total}+`;
@@ -441,7 +445,7 @@ export default async function (ctx) {
     const html = ctx.renderPage({
       lang, url, title: m.title, description: m.description,
       body: `<main id="main" class="hm-main">${body(ctx, d, lang)}</main>`,
-      css: ['/assets/css/pages/home.css'], js: ['/assets/js/pages/home.js'], bodyClass: 'page-home', chrome: 'full',
+      css: ['/assets/css/pages/home.css', '/assets/css/pages/home-v2.css'], js: ['/assets/js/pages/home.js'], bodyClass: 'page-home', chrome: 'full',
       alternates: PAGES.home,
     });
     out.push({

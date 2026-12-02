@@ -64,3 +64,24 @@ docs/research/rea/app/**
 !docs/research/rea/app/endpoints.json
 !docs/research/rea/app/routes.json
 !docs/research/rea/app/i18n-*.json
+dist-release/
+
+# admin + turtle-hub evidence: keep only specs
+docs/research/rea/admin/**
+!docs/research/rea/admin/
+!docs/research/rea/admin/*.md
+!docs/research/rea/admin/*.json
+docs/research/rea/turtle-hub/**
+!docs/research/rea/turtle-hub/
+!docs/research/rea/turtle-hub/*/
+!docs/research/rea/turtle-hub/*/*.md
+!docs/research/rea/turtle-hub/*/test-vectors.json
+!docs/research/rea/turtle-hub/*/endpoints.json
+docs/research/upgrade/**/before/
+docs/research/upgrade/**/after/
+docs/research/home-v2/*.png
+dist-release/
+server/data/
+server/.env
+*.db
+*.sqlite
