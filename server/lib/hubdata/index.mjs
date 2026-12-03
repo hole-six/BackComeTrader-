@@ -10,7 +10,7 @@
 //   vn_tick        15 s, Mon–Fri 09:00–15:05 ICT only        analysis/vn-tick.json
 //   vn_ohlc        daily after 15:30 ICT                     analysis/vn-ohlc/<SYM>.json
 //   vn_fund        every 6 h, ≤400 due symbols, ≤1 req/s private cache vn-fund/<SYM>.json + analysis/vn/<SYM>.json
-//   vn_stocks      daily after 16:00 ICT (+ after vn_fund)  analysis/vn-stocks.json
+//   vn_stocks      every 2 h (no per-symbol calls)           analysis/vn-stocks.json
 //   vn_news        every 30 min (round-robin, ≤1 req/s)      analysis/vn-news/<SYM>.json
 //   vn_events      hourly                                    news/vn-events.json
 //   replay_sync    every 6 h                                <HUB_REPLAY_DIR>/<KEY>/<yyyy-mm>.json (private, served by /api/hub/replay/bars)
@@ -37,7 +37,7 @@ export function hubJobs() {
     { key: 'vn_tick', due: (t, lastOk, lastStart) => vnHours(t) && (!lastStart || t - lastStart >= 15_000), run: lazy('./vn-prices.mjs', 'buildTick'), timeoutMs: 30_000, retryMs: 15_000 },
     { key: 'vn_ohlc', due: dailyAfterIct(15, 30), run: lazy('./vn-prices.mjs', 'buildOhlc'), timeoutMs: 60 * M, retryMs: H },
     { key: 'vn_fund', due: every(6 * H), heavy: true, run: lazy('./vn-fundamentals.mjs', 'buildFundamentals'), timeoutMs: 40 * M, retryMs: 2 * H },
-    { key: 'vn_stocks', due: (t, lastOk, lastStart) => dailyAfterIct(16, 0)(t, lastOk) || (dailyAfterIct(1, 45)(t, lastOk) && t - lastStart > 30 * M), run: lazy('./vn-fundamentals.mjs', 'build'), timeoutMs: 10 * M, retryMs: 30 * M },
+    { key: 'vn_stocks', due: every(2 * H), run: lazy('./vn-fundamentals.mjs', 'build'), timeoutMs: 10 * M, retryMs: 30 * M },
     { key: 'vn_news', due: every(30 * M), run: lazy('./vn-fundamentals.mjs', 'buildNews'), timeoutMs: 10 * M, retryMs: 30 * M },
     { key: 'vn_events', due: every(H), run: lazy('./vn-fundamentals.mjs', 'buildEvents'), timeoutMs: 5 * M, retryMs: 30 * M },
     { key: 'replay_sync', due: every(6 * H), run: (ctx) => ctx.replay.syncAll(), timeoutMs: 20 * M, retryMs: H },

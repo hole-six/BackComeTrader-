@@ -3,6 +3,7 @@
  *    all rendered from the same response contract (declared/manual lines, fills, trades, pos, code drawings);
  *  - CVD sub-pane from real trades (Binance taker-buy split per bar + live aggTrades for the forming bar);
  *  - macro-events band (high-impact events from our economic-calendar snapshot) on the price pane;
+ *  - valuation sub-panes (index P/E and CAPE, chart-valuation.js) toggled per pane via cell.ov.pe / cell.ov.cape;
  *  - divergence drawing on oscillator panes.
  * Created by chart-pane.js: window.BCLayers.create(host). Needs BCPine, BCIndicators, BCChartCore, BCChartData.
  */
@@ -147,11 +148,11 @@
         L.status = 'err'; L.err = X.codeErrText(e, ctx.LANG); draw(L); h.legend();
       });
     }
-    function runAll() { const b = h.bars(); lastBarT = b.length ? b[b.length - 1].time : null; layers.forEach(runLayer); cvdLoad(); }
+    function runAll() { const b = h.bars(); lastBarT = b.length ? b[b.length - 1].time : null; layers.forEach(runLayer); cvdLoad(); if (val) val.refresh(); }
     function onTick() {
       const b = h.bars(); if (!b.length) return;
       const t = b[b.length - 1].time;
-      if (t !== lastBarT) { lastBarT = t; layers.forEach(runLayer); return; }
+      if (t !== lastBarT) { lastBarT = t; layers.forEach(runLayer); if (val) val.realign(); return; }
       // same bar: refresh only the open-position badge text (no re-run, no legend rebuild)
       const S0 = layers.find((l) => !l.isCode && l.resp && l.resp.pos && l.status === 'ok');
       if (S0) { const el = h.cellEl.querySelector('.ch-lyr[data-lid="s"] .ch-lyr-v'); if (el) el.textContent = valueText(S0); }
@@ -326,14 +327,15 @@
       if (cell().s.legend === false) return '';
       const rows = layers.map((L) => `<div class="ch-lrow ch-lyr${L.def.hidden || L.status === 'tf' ? ' is-off' : ''}${L.status === 'err' ? ' is-err' : ''}" data-lid="${L.lid}"><span class="ch-lyr-dot" style="background:${esc(dotOf(L))}"></span><span class="ch-lname">${esc(labelOf(L))}</span>${L.isCode || L.def.custom ? '' : `<span class="ch-lyr-own">${esc(T.stOurs)}</span>`}<span class="ch-lyr-v">${esc(valueText(L))}</span>
         <span class="ch-lact">${L.isCode ? `<button type="button" data-ly="edit" title="${esc(T.ccEdit)}">${ic('pen')}</button>` : ''}<button type="button" data-ly="eye" title="${esc(L.def.hidden ? T.show : T.hide)}">${ic('eye')}</button><button type="button" data-ly="set" title="${esc(T.settings)}">${ic('gear')}</button><button type="button" data-ly="rm" title="${esc(T.remove)}">${ic('x')}</button></span></div>`).join('');
-      return rows;
+      return rows + (val ? val.legendHtml() : '');
     }
     function paneLegendHtml() {
-      if (!cvd.series || cell().s.legend === false) return '';
+      const vh = (val ? val.paneLegendHtml() : '');
+      if (!cvd.series || cell().s.legend === false) return vh;
       const idx = chart.panes().findIndex((p) => p.getSeries && p.getSeries().includes(cvd.series));
-      if (idx < 1) return '';
+      if (idx < 1) return vh;
       const last = cvd.candles.length ? cvd.candles[cvd.candles.length - 1].close : null;
-      return `<div class="ch-plg" data-pane="${idx}"><div class="ch-lrow" data-ov="cvd"><span class="ch-lname">CVD</span><span class="ch-lv">${last == null ? '—' : (last >= 0 ? '+' : '') + last.toFixed(2) + ' $M'}</span><small class="ch-lyr-own">${esc(T.cvdSrc)}</small><span class="ch-lact"><button type="button" data-ov-rm="cvd" title="${esc(T.remove)}">${ic('x')}</button></span></div></div>`;
+      return `<div class="ch-plg" data-pane="${idx}"><div class="ch-lrow" data-ov="cvd"><span class="ch-lname">CVD</span><span class="ch-lv">${last == null ? '—' : (last >= 0 ? '+' : '') + last.toFixed(2) + ' $M'}</span><small class="ch-lyr-own">${esc(T.cvdSrc)}</small><span class="ch-lact"><button type="button" data-ov-rm="cvd" title="${esc(T.remove)}">${ic('x')}</button></span></div></div>` + vh;
     }
 
     // ---- public layer ops ----
@@ -375,12 +377,13 @@
       if (how === 'run') runLayer(L); else draw(L);
       h.legend();
     }
-    function clearAll() { layers.slice().forEach((L) => detachLayer(L)); layers.length = 0; persist(); setOv('cvd', false); h.legend(); h.relayout(); }
+    function clearAll() { layers.slice().forEach((L) => detachLayer(L)); layers.length = 0; persist(); setOv('cvd', false); if (val) { setOv('pe', false); setOv('cape', false); } h.legend(); h.relayout(); }
 
     // ================= CVD from real trades =================
     const cvd = { series: null, candles: [], key: '', un: null, seq: 0, lastTradeId: 0, ref: null };
     function cvdAvail() { const s = h.sym(); return !!(DATA.flowRef && DATA.flowRef(s)) && !!DATA.TF_BY_ID[h.tf()] && isTimeChart(); }
-    function setOv(k, on) { const c = cell(); c.ov = Object.assign({}, c.ov || {}); if (on) c.ov[k] = true; else delete c.ov[k]; if (!Object.keys(c.ov).length) delete c.ov; ctx.save(); if (k === 'cvd') { if (on) cvdLoad(); else cvdDetach(true); } h.legend(); }
+    // opts.defer: only persist the flag (the caller reloads the pane, e.g. P/E forcing D1)
+    function setOv(k, on, opts) { const c = cell(); c.ov = Object.assign({}, c.ov || {}); if (on) c.ov[k] = true; else delete c.ov[k]; if (!Object.keys(c.ov).length) delete c.ov; ctx.save(); if (opts && opts.defer) return; if (k === 'cvd') { if (on) cvdLoad(); else cvdDetach(true); } else if (val && (k === 'pe' || k === 'cape')) val.refresh(); h.legend(); }
     function cvdDetach(full) {
       if (cvd.series) { try { chart.removeSeries(cvd.series); } catch (e) { /* noop */ } cvd.series = null; }
       if (full) { if (cvd.un) { cvd.un(); cvd.un = null; } cvd.candles = []; cvd.key = ''; cvd.seq++; }
@@ -432,6 +435,9 @@
       last.close += (t.m ? -1 : 1) * t.p * t.q / 1e6; last.high = Math.max(last.high, last.close); last.low = Math.min(last.low, last.close);
       if (cvd.series && !cvd.raf) cvd.raf = requestAnimationFrame(() => { cvd.raf = 0; if (!cvd.series) return; const c = cvd.candles[cvd.candles.length - 1]; const times = h.disp(); if (!times.length || c.time > times[times.length - 1].time) return; try { cvd.series.update({ time: c.time, open: c.open, high: c.high, low: c.low, close: c.close }); } catch (e) { /* out of order */ } });
     }
+
+    // ================= valuation sub-panes (index P/E, CAPE) =================
+    const val = window.BCValuation ? window.BCValuation.create(h) : null;
 
     // ================= macro-events band =================
     const macro = { events: null, prim: null, groupsKey: '', groups: [], tip: null };
@@ -494,15 +500,16 @@
     }
 
     // ================= lifecycle hooks used by chart-pane =================
-    function detach() { layers.forEach(detachLayer); cvdDetach(false); macroDetach(); }
-    function attach() { layers.forEach((L) => { if (L.resp) draw(L); }); cvdAttach(); macroAttach(); }
+    function detach() { layers.forEach(detachLayer); cvdDetach(false); macroDetach(); if (val) val.detach(); }
+    function attach() { layers.forEach((L) => { if (L.resp) draw(L); }); cvdAttach(); if (val) val.attach(); macroAttach(); }
 
     return {
-      get list() { return layers; }, get cvd() { return cvd; }, get macro() { return macro; },
+      get list() { return layers; }, get cvd() { return cvd; }, get macro() { return macro; }, get val() { return val; },
       load, runAll, onTick, detach, attach, legendHtml, paneLegendHtml, setStrategy, setStrategyCode, clearStrategy, addCode, updateCode, removeLayer, toggleLayer, applySettings, clearAll,
-      setOv, cvdAvail, macroTip, divAttach, count: () => layers.length + (cell().ov && cell().ov.cvd ? 1 : 0), codeCount: () => layers.filter((l) => l.isCode).length,
+      setOv, cvdAvail, macroTip, divAttach, count: () => layers.length + (cell().ov && cell().ov.cvd ? 1 : 0) + (val ? val.count() : 0),
+      onHistory: () => { if (val) val.realign(); }, paneSF: (pane, base0) => (val && val.paneSF(pane, base0)) || null, onPaneResize: () => { if (val) val.onPaneResize(); }, codeCount: () => layers.filter((l) => l.isCode).length,
       layer: (lid) => layers.find((l) => l.lid === lid), labelOf, valueText,
-      destroy() { destroyed = true; detach(); if (cvd.un) cvd.un(); if (macro.tip) macro.tip.remove(); },
+      destroy() { destroyed = true; detach(); if (cvd.un) cvd.un(); if (macro.tip) macro.tip.remove(); if (val) val.destroy(); },
     };
   }
 

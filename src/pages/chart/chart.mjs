@@ -297,7 +297,7 @@ export default async function (ctx) {
       lang, url, title: t.title, description: t.description,
       body: body(lang), css: ['/assets/css/pages/chart.css', '/assets/css/pages/chart-hub.css'],
       js: ['/assets/vendor/lightweight-charts/lightweight-charts.standalone.production.js', '/assets/js/pages/chart-hub.js', '/assets/js/pages/chart-core.js', '/assets/js/pages/chart-data.js',
-        '/assets/js/pages/chart-indicators.js', '/assets/js/pages/chart-pine.js', '/assets/js/pages/chart-drawings.js', '/assets/js/pages/chart-layers.js', '/assets/js/pages/chart-pane.js', '/assets/js/pages/chart.js'],
+        '/assets/js/pages/chart-indicators.js', '/assets/js/pages/chart-pine.js', '/assets/js/pages/chart-drawings.js', '/assets/js/pages/chart-valuation.js', '/assets/js/pages/chart-layers.js', '/assets/js/pages/chart-pane.js', '/assets/js/pages/chart.js'],
       bodyClass: 'page-chart', chrome: 'app', alternates,
       head: '<link rel="preconnect" href="https://api.hyperliquid.xyz" crossorigin><link rel="preconnect" href="https://api.binance.com" crossorigin>',
     });

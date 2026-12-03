@@ -1007,14 +1007,66 @@
   function indActiveCount(p) { return p.cell.inds.filter((x) => x.id !== 'VOL').length + (p.layers ? p.layers.list.length : 0) + (p.cell.ov ? Object.keys(p.cell.ov).length : 0); }
   function indTabs(p) {
     const t = [['ind', T.tabInd]];
+    if (typeof VAL !== 'undefined' && VAL) t.push(['val', T.tabVal]);
     if (p.layers && p.layers.cvdAvail()) t.push(['struct', T.tabStruct]);
     t.push(['strat', T.tabStrat]);
     const n = indActiveCount(p); if (n) t.push(['active', T.tabActive, n]);
     return t;
   }
+  let indTab = 'ind'; // last tab of the indicator menu (page session only)
+  // ---- Định giá (valuation) tab: index P/E + CAPE sub-panes and the quick switch to indices that have a P/E series ----
+  const VAL = window.BCValuation || null;
+  function valTabHtml(p) {
+    const v = p.layers && p.layers.val; if (!VAL || !v) return `<li class="ch-inote">${ic('info')}<span>${esc(T.valNA)}</span></li>`;
+    if (!VAL.summary.cur) VAL.summary().then(() => { if (!dlg.hidden && box.classList.contains('is-val') && $('#ch-ilist') && openIndicators.render) openIndicators.render(); });
+    const M = v.menuInfo(); const rows = [];
+    if (window.BCChartPane.NON_TIME[p.cell.type]) return `<li class="ch-inote">${ic('info')}<span>${esc(T.stNonTime)}</span></li>`;
+    if (M.loading) return `<li class="ch-inote"><span class="ch-spin"></span><span>${esc(T.loading)}</span></li>`;
+    const symName = M.cur ? M.name(M.cur) : '';
+    if (M.cur && M.has(M.cur)) {
+      for (const m of ['pe', 'cape']) {
+        const k = M.keys[m]; if (!k || !M.has(k)) continue;
+        const it = M.item(k) || {}; const st = it.stats || {}; const on = M.on(m); const cat = VAL.CATALOG.find((c) => c.id === m);
+        const meta = [st.last != null ? (+st.last).toFixed(2) : '', st.pct10 != null ? T.valPct + ' ' + Math.round(+st.pct10) + '%' : '', it.freq === 'monthly' ? T.valMonthly : ''].filter(Boolean).join(' · ');
+        rows.push(`<li class="ch-iitem ch-val-opt${on ? ' is-on' : ''}"><label><input type="checkbox" data-val="${m}"${on ? ' checked' : ''}><b style="color:${VAL.COLORS[m]}">${m === 'cape' ? 'CAPE' : 'P/E'}</b><span class="ch-iname">${esc(cat.desc[LANG] || cat.desc.vi)}<small>${esc(symName)}${meta ? ' · ' + esc(meta) : ''}</small></span></label></li>`);
+      }
+      if (!M.dayTf) rows.push(`<li class="ch-inote">${ic('info')}<span>${esc(T.valForceD1Hint)}</span></li>`);
+    } else if (M.cur) rows.push(`<li class="ch-inote">${ic('info')}<span>${esc(M.sum && M.sum.ok ? T.valNoFeed.replace('{name}', symName) : T.valPreparing)}</span></li>`);
+    else if (!(M.sum && M.sum.ok)) rows.push(`<li class="ch-inote">${ic('info')}<span>${esc(T.valPreparing)}</span></li>`);
+    if (M.quick.length) {
+      rows.push(`<li class="ch-val-cap">${esc(M.cur && M.has(M.cur) ? T.valOther : T.valPick)}</li>`);
+      rows.push(`<li class="ch-val-quick">${M.quick.map((q) => `<button type="button" class="ch-btn ch-btn-ghost" data-valsw="${esc(q.sym)}">${esc(q.name)}</button>`).join('')}</li>`);
+    }
+    const srcs = [...new Set(Object.values((M.sum && M.sum.items) || {}).map((it) => it.source).filter(Boolean))];
+    if (M.sum && M.sum.ok) rows.push(`<li class="ch-inote">${ic('info')}<span>${esc(T.valNote)}${srcs.length ? ' ' + esc(T.valSrc) + ' ' + esc(srcs.join(', ')) + '.' : ''}</span></li>`);
+    return rows.join('');
+  }
+  // enable P/E or CAPE on a pane; on a minute/hour TF the pane switches to D1 first (the series only draws on D1/W/M)
+  function valEnable(p, m, on) {
+    if (!on) { p.layers.setOv(m, false); return; }
+    if (p.tfSec() < 86400) {
+      if (!p.allowed('1d')) { toast(T.tfDisabled.replace('{tf}', CORE.tfLabel('1d'))); return; }
+      p.layers.setOv(m, true, { defer: true }); p.cell.tf = '1d'; p.cell.wantTf = '1d'; save(); p.load(); syncTopbar(); toast(T.valForcedD1); return;
+    }
+    p.layers.setOv(m, true);
+  }
+  // quick switch: change the symbol (all panes with symbol sync), wait for bars (250 ms × 60), then turn P/E on
+  function valSwitch(id) {
+    closeDialog();
+    DATA.loadUniverse().then(() => {
+      const s = DATA.resolve(id); if (!s) { toast(T.noSymbol); return; }
+      if (!setSymbol(s.id)) return;
+      syncTopbar();
+      let n = 0; const tm = setInterval(() => {
+        const q = activePane(); n++;
+        if (q && q.loadedSym === s.id && q.bars.length) { clearInterval(tm); if (!(q.cell.ov && q.cell.ov.pe)) valEnable(q, 'pe', true); save(); renderWatchlist(); markWlActive(); }
+        else if (n >= 60) clearInterval(tm);
+      }, 250);
+    });
+  }
   function openIndicators(tab0) {
     const p = activePane(); if (!p) return;
-    let tab = tab0 || 'ind'; const open = LS.get(KEY_INDCATS, {});
+    let tab = tab0 || indTab; const open = LS.get(KEY_INDCATS, {});
     openDialog('is-ind', `${head(T.indicators)}
       <div class="ch-tabs" role="tablist" id="ch-itabs"></div>
       <div class="ch-search-in ch-ind-search">${ic('search')}<input id="ch-iq" type="search" autocomplete="off" placeholder="${esc(T.searchInd)}" autofocus></div>
@@ -1025,6 +1077,8 @@
       $('#ch-itabs').innerHTML = tabs.map(([k, l, n]) => `<button type="button" class="ch-tab${k === tab ? ' is-on' : ''}" data-itab="${k}">${esc(l)}${n ? ` <span class="ch-tab-n">${n}</span>` : ''}</button>`).join('');
       const sIn = $('.ch-ind-search', box); if (sIn) sIn.hidden = tab !== 'ind';
       const f = tab === 'ind' ? q.value.trim() : '';
+      box.classList.toggle('is-val', tab === 'val');
+      if (tab === 'val') { $('#ch-ilist').innerHTML = valTabHtml(p); return; }
       if (tab === 'strat') {
         const curS = p.cell.strat && p.cell.strat.builtin;
         $('#ch-ilist').innerHTML = (window.BCChartPane.NON_TIME[p.cell.type] ? `<li class="ch-sempty">${esc(T.stNonTime)}</li>` : window.BCPine.BUILTINS.map((b) => `<li class="ch-iitem${curS === b.id ? ' is-act' : ''}" data-strat="${b.id}"><b>${esc(T['st_' + b.id])}</b><span class="ch-iname">${esc(T['stD_' + b.id])}</span>${ic(curS === b.id ? 'x' : 'plus')}</li>`).join('')
@@ -1033,7 +1087,8 @@
       }
       if (tab === 'active') {
         const lyRows = p.layers ? p.layers.list.map((L) => `<li class="ch-iitem is-act" data-lid="${L.lid}"><span class="ch-lyr-dot" style="background:${L.isCode ? '#22d3ee' : '#a78bfa'}"></span><span class="ch-iname">${esc(p.layers.labelOf(L))}</span>${L.isCode ? `<button type="button" class="ch-icon ch-icon-sm" data-lya="edit" title="${esc(T.ccEdit)}">${ic('pen')}</button>` : ''}<button type="button" class="ch-icon ch-icon-sm" data-lya="set" title="${esc(T.settings)}">${ic('gear')}</button><button type="button" class="ch-icon ch-icon-sm" data-lya="rm" title="${esc(T.remove)}">${ic('trash')}</button></li>`).join('') : '';
-        const cvdRow = p.cell.ov && p.cell.ov.cvd ? `<li class="ch-iitem is-act" data-ovt="cvd"><span class="ch-iname">CVD · ${esc(T.cvdSrc)}</span>${ic('x')}</li>` : '';
+        const cvdRow = (p.cell.ov && p.cell.ov.cvd ? `<li class="ch-iitem is-act" data-ovt="cvd"><span class="ch-iname">CVD · ${esc(T.cvdSrc)}</span>${ic('x')}</li>` : '') +
+          (VAL ? ['pe', 'cape'].filter((m) => p.cell.ov && p.cell.ov[m]).map((m) => `<li class="ch-iitem is-act" data-ovt="${m}"><span class="ch-lyr-dot" style="background:${VAL.COLORS[m]}"></span><span class="ch-iname">${m === 'cape' ? 'CAPE' : 'P/E'} · ${esc(T.tabVal)}</span>${ic('x')}</li>`).join('') : '');
         const anyInd = p.cell.inds.some((x) => x.id !== 'VOL');
         $('#ch-ilist').innerHTML = (anyInd ? `<li><button type="button" class="ch-btn ch-btn-ghost" data-hideall>${ic(p.cell.indsHidden ? 'eye' : 'ind-off')}${esc(p.cell.indsHidden ? T.showAllInds : T.hideAllInds)}</button></li>` : '') + ((p.cell.inds.map((inst) => `<li class="ch-iitem is-act" data-uid="${inst.uid}"><span class="ch-iname">${esc(p.indTitle(inst))}</span>
           <button type="button" class="ch-icon ch-icon-sm" data-ia="eye" title="${esc(T.hide)}">${ic('eye')}</button><button type="button" class="ch-icon ch-icon-sm" data-ia="set" title="${esc(T.settings)}">${ic('gear')}</button><button type="button" class="ch-icon ch-icon-sm" data-ia="rm" title="${esc(T.remove)}">${ic('trash')}</button></li>`).join('') + lyRows + cvdRow) || `<li class="ch-sempty">${esc(T.noActivePane || T.noActive)}</li>`);
@@ -1050,10 +1105,12 @@
           (isOpen ? list.map((d) => `<li class="ch-iitem" data-add="${d.id}"><b>${esc(d.short)}</b><span class="ch-iname">${esc(d.name[LANG])}</span>${ic('plus')}</li>`).join('') : '');
       }).join('') || (tab === 'ind' ? `<li class="ch-sempty">${esc(T.indNotFound || T.notFound)}</li>` : '');
     }
-    render();
+    render(); openIndicators.render = render;
     q.addEventListener('input', render);
     box.onclick = (e) => {
-      const tb = e.target.closest('[data-itab]'); if (tb) { tab = tb.dataset.itab; render(); return; }
+      const tb = e.target.closest('[data-itab]'); if (tb) { tab = tb.dataset.itab; indTab = tab; render(); return; }
+      const vo = e.target.closest('[data-val]'); if (vo) { pushUndo(T.uAddInd); valEnable(p, vo.dataset.val, vo.checked); if (!dlg.hidden) render(); return; }
+      const vs = e.target.closest('[data-valsw]'); if (vs) { valSwitch(vs.dataset.valsw); return; }
       const ct = e.target.closest('[data-icat]'); if (ct) { open[ct.dataset.icat] = open[ct.dataset.icat] ? 0 : 1; if (!open[ct.dataset.icat]) delete open[ct.dataset.icat]; LS.set(KEY_INDCATS, open); render(); return; }
       if (e.target.closest('[data-hideall]')) { p.cell.indsHidden = !p.cell.indsHidden; save(); p.rebuildIndicators(); syncRail(); render(); return; }
       if (e.target.closest('[data-cc-new]')) { closeDialog(); openCodeEditor(p, null); return; }
@@ -1061,7 +1118,7 @@
       const sb = e.target.closest('[data-strat]');
       if (sb) { pushUndo(T.uAddInd); if (p.cell.strat && p.cell.strat.builtin === sb.dataset.strat) { p.layers.clearStrategy(); render(); return; } if (p.layers.setStrategy(sb.dataset.strat)) { toast(`${T['st_' + sb.dataset.strat]} ✓`); closeDialog(); } return; }
       const ovt = e.target.closest('[data-ovt]');
-      if (ovt) { const on = !(p.cell.ov && p.cell.ov.cvd); if (on && !p.layers.cvdAvail()) { toast(T.cvdNA); return; } p.layers.setOv('cvd', on); render(); return; }
+      if (ovt) { const k = ovt.dataset.ovt; const on = !(p.cell.ov && p.cell.ov[k]); if (k === 'cvd' && on && !p.layers.cvdAvail()) { toast(T.cvdNA); return; } p.layers.setOv(k, on); render(); return; }
       const lya = e.target.closest('[data-lya]');
       if (lya) { const lid = lya.closest('[data-lid]').dataset.lid; if (lya.dataset.lya === 'rm') { pushUndo(T.uRemoveInd); p.layers.removeLayer(lid); render(); } else if (lya.dataset.lya === 'edit') { closeDialog(); openCodeEditor(p, lid); } else openLayerSettings(p, lid); return; }
       const add = e.target.closest('[data-add]');

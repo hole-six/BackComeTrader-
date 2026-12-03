@@ -17,6 +17,12 @@ export const EXTRA = {
   vi: {
     // indicator menu
     tabStrat: 'Chiến lược', ccEntry: 'Chỉ báo tự viết / Pine', ccEntryTip: 'Tự viết chỉ báo bằng JavaScript, hoặc chuyển từ Pine Script với AI bạn chọn',
+    // Định giá (valuation) tab: index P/E + CAPE sub-panes
+    tabVal: 'Định giá', valPct: 'phân vị 10N', valMonthly: 'số liệu tháng', valOther: 'Chỉ số khác', valPick: 'Mở một chỉ số có dữ liệu P/E',
+    valNoFeed: 'Chưa có chuỗi P/E đủ tin cậy cho {name} nên chưa thể bật ở đây. Chọn một chỉ số bên dưới.', valPreparing: 'Dữ liệu P/E chỉ số đang được máy chủ chuẩn bị — mục này sẽ tự mở khi có dữ liệu.',
+    valNA: 'P/E chỉ số không khả dụng trên khung này.', valForceD1Hint: 'P/E chỉ vẽ trên khung ngày trở lên — bật lên sẽ chuyển khung này sang D1.', valForcedD1: 'Đã chuyển sang D1 để hiện P/E',
+    valTfOnly: 'chỉ hiện từ khung D1', valFailPe: 'Chưa tải được dữ liệu P/E', valFailCape: 'Chưa tải được dữ liệu CAPE',
+    valNote: 'Đường đứt: trung bình 10 năm (TB10N); hai đường chấm: ±1 độ lệch chuẩn. Phân vị so mức hiện tại với các tháng trong 10 năm qua.', valSrc: 'Nguồn:',
     cvdName: 'CVD — delta khối lượng tích lũy từ giao dịch thật (Binance)', cvdNA: 'chỉ có cho crypto niêm yết trên Binance, kiểu nến theo thời gian', cvdSrc: 'giao dịch thật · Binance',
     st_macross: 'Giao cắt EMA', st_rsirev: 'RSI đảo chiều', st_breakout: 'Phá vỡ kênh Donchian',
     stD_macross: 'Mua khi EMA nhanh cắt lên EMA chậm, bán khi cắt xuống; dừng lỗ theo ATR, chốt lời theo tỷ lệ R.',
@@ -81,6 +87,11 @@ export const EXTRA = {
   },
   en: {
     tabStrat: 'Strategy', ccEntry: 'Custom indicator / Pine', ccEntryTip: 'Write your own indicator in JavaScript, or convert a Pine Script with the AI of your choice',
+    tabVal: 'Valuation', valPct: '10Y pct', valMonthly: 'monthly data', valOther: 'Other indices', valPick: 'Open an index that has P/E data',
+    valNoFeed: 'There is no reliable P/E series for {name} yet, so it cannot be turned on here. Pick an index below.', valPreparing: 'Index P/E data is being prepared by our server — this section opens by itself once it is there.',
+    valNA: 'Index P/E is not available on this pane.', valForceD1Hint: 'P/E draws on daily and higher timeframes only — turning it on switches this pane to D1.', valForcedD1: 'Switched to D1 to show P/E',
+    valTfOnly: 'daily and higher only', valFailPe: 'Could not load the P/E data', valFailCape: 'Could not load the CAPE data',
+    valNote: 'Dashed line: 10-year average; dotted lines: ±1 standard deviation. The percentile ranks today against the months of the last 10 years.', valSrc: 'Source:',
     cvdName: 'CVD — cumulative volume delta from real trades (Binance)', cvdNA: 'crypto listed on Binance, time-based chart types only', cvdSrc: 'real trades · Binance',
     st_macross: 'EMA cross', st_rsirev: 'RSI reversal', st_breakout: 'Donchian breakout',
     stD_macross: 'Long when the fast EMA crosses above the slow EMA, short on the cross below; ATR stop, R-multiple target.',

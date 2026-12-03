@@ -23,7 +23,7 @@
     let TH = ctx.theme(cell().s);
     let SYM = DATA.resolve(cell().sym) || DATA.resolve('XAUUSD'), DP = 2;
     let bars = [], disp = [], calcB = [], mainSeries = null, markersApi = null, wm = null, hasMore = true, loadingMore = false, token = 0, unLive = null, lastShown = null, daily = null, crossY = null;
-    let mainKind = '', lastIndAt = 0, indTimer = 0, destroyed = false, viewReady = false, viewT = 0;
+    let mainKind = '', lastIndAt = 0, indTimer = 0, destroyed = false, viewReady = false, viewT = 0, loadedId = '';
     const ind = new Map();
     const fmt = (p) => (p == null || isNaN(p) ? '—' : Number(p).toFixed(DP));
     const tf = () => cell().tf;
@@ -334,7 +334,8 @@
       let panes = chart.panes();
       for (let k = panes.length - 1; k > 0; k--) { try { if (panes[k].getSeries && !panes[k].getSeries().length) chart.removePane(k); } catch (e) { /* noop */ } }
       panes = chart.panes();
-      panes.forEach((p, k) => { try { p.setStretchFactor(k === 0 ? (panes.length > 2 ? 2.4 : 3) : 1); } catch (e) { /* noop */ } });
+      const base0 = panes.length > 2 ? 2.4 : 3; // overlay sub-panes may carry a persisted height (layers.paneSF)
+      panes.forEach((p, k) => { try { p.setStretchFactor(k === 0 ? base0 : (layers && layers.paneSF && layers.paneSF(p, base0)) || 1); } catch (e) { /* noop */ } });
       requestAnimationFrame(layoutPaneLegends);
     }
     function pointsFor(rt, p) {
@@ -511,7 +512,7 @@
       if (eff !== cell().tf) { cell().tf = eff; if (want !== eff) ctx.toast(T.tfFallback.replace('{tf}', CORE.tfLabel(want))); }
       DP = SYM.dp != null ? SYM.dp : 2;
       ctx.onSymbol(api);
-      setState('loading'); hasMore = true; lastShown = null; daily = null; viewReady = false;
+      setState('loading'); hasMore = true; lastShown = null; daily = null; viewReady = false; loadedId = '';
       if (layers) { layers.detach(); layers.load(); }
       drawings.load(ctx.loadDraw(SYM.id)); drawings.setHidden(!!cell().drawsHidden);
       try {
@@ -520,6 +521,7 @@
         if (my !== token || destroyed) return;
         bars = data;
         if (!bars.length) throw new Error('empty');
+        loadedId = SYM.id;
         DP = precision();
         chart.applyOptions(options());
         buildMain(); rebuildIndicators();
@@ -580,10 +582,19 @@
         transform(); mainSeries.setData(mainData());
         for (const rt of ind.values()) if (rt.vis) { rt.out = safeCalc(rt.def, calcB, rt.inst.params); setSeriesData(rt); }
         applyMarkers(); overlay.update();
+        if (layers && layers.onHistory) layers.onHistory();
         const added = disp.length - before;
         if (r) ts.setVisibleLogicalRange({ from: r.from + added, to: r.to + added });
         drawings.redraw();
       } catch (e) { hasMore = false; } finally { loadingMore = false; }
+    }
+    // one older page on request (valuation backfill): waits ≤ 30 s for an in-flight page; false when history is exhausted
+    async function loadOlder() {
+      const my = token;
+      for (let w = 0; loadingMore && w < 120; w++) await new Promise((r) => setTimeout(r, 250));
+      if (my !== token || destroyed || loadingMore || !hasMore || !bars.length) return false;
+      await loadMore();
+      return my === token && hasMore;
     }
 
     // ---------- drawings ----------
@@ -604,7 +615,7 @@
 
     // ---------- overlay layers (strategy slot, custom code, CVD, macro band, divergence) ----------
     const layers = window.BCLayers ? window.BCLayers.create({
-      chart, LWC, ctx, T, chartEl, cellEl: el, cell, disp: () => disp, bars: () => bars, tfSec, tf, isNonTime, series: () => mainSeries, sym: () => SYM, theme: () => TH,
+      chart, LWC, ctx, T, chartEl, cellEl: el, cell, disp: () => disp, bars: () => bars, tfSec, tf, isNonTime, series: () => mainSeries, sym: () => SYM, theme: () => TH, loadOlder: () => loadOlder(),
       legend: () => { if (!destroyed) renderLegend(); }, relayout: () => { if (!destroyed) relayout(); }, rebuild: () => { if (!destroyed && bars.length) rebuildIndicators(); },
     }) : null;
 
@@ -623,7 +634,7 @@
     let paneSig = '';
     function tick(nowSec) {
       const s = cell().s;
-      const sig = chart.panes().map((q) => q.getHeight()).join(','); if (sig !== paneSig) { paneSig = sig; layoutPaneLegends(); }
+      const sig = chart.panes().map((q) => q.getHeight()).join(','); if (sig !== paneSig) { paneSig = sig; layoutPaneLegends(); if (layers && layers.onPaneResize) layers.onPaneResize(); }
       if (s.countdown === false || !disp.length || !mainSeries || isNonTime() || SYM.daily || SYM.provider === 'ratio' || !sessionLive(nowSec)) { cdEl.hidden = true; return; }
       const last = disp[disp.length - 1];
       const left = PX && sessionKind() === 'fx' && tfSec() >= 86400 ? PX.fxCountdown(tfSec(), nowSec) : CORE.countdownRemaining(tf(), nowSec);
@@ -681,7 +692,7 @@
 
     const api = {
       i, el, chart, drawings, chartEl,
-      get bars() { return bars; }, get disp() { return disp; }, get calcBars() { return calcB; }, get series() { return mainSeries; }, get sym() { return SYM; }, get cell() { return cell(); }, get dp() { return DP; }, get ind() { return ind; },
+      get bars() { return bars; }, get disp() { return disp; }, get calcBars() { return calcB; }, get series() { return mainSeries; }, get sym() { return SYM; }, get cell() { return cell(); }, get dp() { return DP; }, get ind() { return ind; }, get loadedSym() { return loadedId; },
       fmt, load, buildMain: () => { if (!bars.length) return; const before = disp.length; buildMain(); rebuildIndicators(); if (disp.length !== before) { const n = disp.length; chart.timeScale().setVisibleLogicalRange({ from: Math.max(0, n - (ctx.isMobile() ? 70 : 160)), to: n + 8 }); } if (layers) layers.runAll(); },
       layers, snapshotBare, sessionKind, sessionLive, saveView, restoreView, relayout, rebuildIndicators, addIndicator, removeIndicator, toggleIndicator, indTitle, applyTheme, applySettings, renderLegend, layoutPaneLegends,
       tick, setCrosshair, clearCrosshair, getRange, setRange, startLive, stopLive, snapshotCanvas, destroy, allowed, tfSec, overlay,
