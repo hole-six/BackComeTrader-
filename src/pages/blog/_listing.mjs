@@ -185,7 +185,7 @@ function boot(blog, cfg) {
 }
 
 // ---------------------------------------------------------------- index
-export function renderIndex(blog, page = 1) {
+export function renderIndex(blog, page = 1, editorialNavigation = '') {
   const { t, lang, tax } = blog;
   const all = blog.all;
   const total = Math.max(1, Math.ceil(all.length / PER.index));
@@ -212,6 +212,7 @@ export function renderIndex(blog, page = 1) {
   }
   const href = (n) => (n === 1 ? `/${lang}/blog` : `/${lang}/blog?pg=${n}`);
   const body = `<main id="main" tabindex="-1" class="bcb-mainwrap bcb-v3">${head}<div class="bcb-wrap bcb-wrap--index" data-blog-list="index">
+${editorialNavigation}
 ${chips(blog, {})}
 <div data-feat>${feat ? `${kicker(1, K[lang].feat)}${feat}` : ''}</div>
 <div class="bcb-layout">${mainList(blog, title, (t.pageTpl || '').replace('{n}', page).replace('{t}', total), list, pager(page, total, href))}${sidebar(blog, 'blog_archive_ad')}</div>

@@ -6,6 +6,7 @@
 import { loadBlog } from './_data.mjs';
 import { renderArticle } from './_article.mjs';
 import { renderIndex, renderCategory, renderAuthor, clientIndex, clientCats, authorSlices, PER } from './_listing.mjs';
+import { editorialNav, renderEditorial } from './_editorial.mjs';
 import { S, dec } from './_shared.mjs';
 import { applySeo, article, faqPage, itemList, profilePage } from '../../lib/seo.mjs';
 
@@ -63,12 +64,22 @@ export default async function blogPages(ctx) {
     if (!blog.posts.size) continue;
 
     // ---- blog index (?pg=N / ?q= are rendered client-side from posts.json + search.json)
-    const idx = renderIndex(blog, 1);
+    const idx = renderIndex(blog, 1, editorialNav(lang));
     const m0 = meta['/blog'] || {};
     const idxTitle = m0.title || blogName;
     out.push({ url: idx.url, html: page(lang, { url: idx.url, title: idxTitle, description: m0.description || blog.t.sub, body: idx.body, alternates: { [lang]: `/${lang}/blog`, [otherLang]: `/${otherLang}/blog` }, bodyClass: 'page-blog page-blog-index' }, { pageType: 'CollectionPage', searchUrl, breadcrumbs: [{ name: blogName, url: idx.url }], schema: listNodes(idx.url, idx.posts, idxTitle) }) });
     // /blog/page/N -> /blog?pg=N (301 on the source)
     for (let i = 1; i <= idx.total; i++) out.push({ url: `/${lang}/blog/page/${i}`, html: redirectStub(lang, `/${lang}/blog/page/${i}`, i === 1 ? `/${lang}/blog` : `/${lang}/blog?pg=${i}`) });
+
+    for (const entry of renderEditorial(blog, loadBlog(ctx.root, 'vi'))) {
+      const { url, title, description, body, alternates, breadcrumbs } = entry;
+      const seoTitle = `${title} | BackComTrader`;
+      const schema = entry.topics
+        ? [itemList(entry.topics, { url, name: title })]
+        : listNodes(url, entry.posts, title);
+      out.push({ url, html: page(lang, { url, title: seoTitle, description, body, alternates, bodyClass: 'page-blog page-blog-editorial' },
+        { pageType: 'CollectionPage', breadcrumbs, schema }) });
+    }
 
     // ---- categories (+ /page/N)
     for (const slug of tax.order) {

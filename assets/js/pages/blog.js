@@ -654,6 +654,34 @@
   });
 
   /* ============================================================ archive: search / ?pg= / ?thi-truong= */
+  var editorialTopic = d.querySelector('[data-editor-topic]');
+  if (editorialTopic) {
+    var editorSearch = editorialTopic.querySelector('[data-editor-search]');
+    var editorSort = editorialTopic.querySelector('[data-editor-sort]');
+    var editorResults = editorialTopic.querySelector('[data-editor-results]');
+    var editorEmpty = editorialTopic.querySelector('[data-editor-empty]');
+    var guides = Array.from(editorResults.querySelectorAll('[data-editor-item]')).map(function (el) {
+      return { el: el, text: fold(el.dataset.editorText), date: el.dataset.editorDate };
+    });
+    var filterGuides = function () {
+      var terms = fold(editorSearch.value).trim().split(/\s+/);
+      var ordered = editorSort.value === 'recent'
+        ? guides.slice().sort(function (a, b) { return b.date.localeCompare(a.date); })
+        : guides;
+      var any = false;
+      ordered.forEach(function (guide) {
+        guide.el.hidden = !terms.every(function (term) { return guide.text.includes(term); });
+        if (!guide.el.hidden) any = true;
+        editorResults.appendChild(guide.el);
+      });
+      editorEmpty.hidden = any;
+    };
+    editorialTopic.querySelector('[data-editor-controls]').hidden = false;
+    editorSearch.addEventListener('input', filterGuides);
+    editorSort.addEventListener('change', filterGuides);
+    filterGuides();
+  }
+
   var bootEl = d.getElementById('bcb-boot');
   if (!bootEl) return;
   var B; try { B = JSON.parse(bootEl.textContent); } catch (e) { return; }
@@ -693,7 +721,7 @@
 
   var grid = $('[data-grid]'), pagerBox = $('[data-pager]'), feat = $('[data-feat]'), title = $('[data-list-title]'), plabel = $('[data-page-label]');
   if (grid) grid.classList.add('is-loading');
-  var fold = function (s) { return String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D').toLowerCase(); };
+  function fold(s) { return String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D').toLowerCase(); }
   var fmt = function (s) { var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(s || ''); return m ? m[3] + '.' + m[2] + '.' + m[1] : ''; };
   var CLOCK = '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" class="bcp-ic14"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>';
   var ARROW = '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="bcp-ic16"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>';
