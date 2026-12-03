@@ -1491,6 +1491,8 @@
         });
       }
       jobs.push(getJson(DATA + 'macro.json').then(function (j) { (j.series || []).filter(function (s) { return !s.for || s.for.indexOf(m.slug) >= 0; }).forEach(function (s) { tiles.push([s[L] || s.name, s.value, '', (s.date || '') + ' · ' + (s.source || 'FRED')]); }); }).catch(function () {}));
+      // paint as each source answers (a slow third-party API must not hold back our own figures), and once more at the end
+      jobs.forEach(function (j) { j.then(function () { if (tiles.length) paint(); }); });
       Promise.all(jobs).then(paint);
     }
 
