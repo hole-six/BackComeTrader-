@@ -116,7 +116,7 @@
     const ONE_SHOT = ['chart2', 'wl', 'wlname', 'wlt', 'favtf', 'inds', 'cs', 'draws', 'dd', 'sym', 'tf'];
     if (ONE_SHOT.some((k) => qs.has(k))) { ONE_SHOT.forEach((k) => qs.delete(k)); const q = qs.toString(); history.replaceState(null, '', location.pathname + (q ? '?' + q : '') + location.hash); }
   }
-  let pendingCode = null;
+  let pendingCode = null; const pendingStrat = /^#strat=/.test(location.hash); // #strat= (Quant) goes into the strategy slot
   try { pendingCode = window.BCPine ? window.BCPine.codeFromHash(location.hash) : null; } catch (e) { console.error('[chart] code from link', e); }
   if (/^#(strat|code)=/.test(location.hash)) history.replaceState(null, '', location.pathname + location.search);
   let saveT = 0;
@@ -214,7 +214,7 @@
     toast: (m) => toast(m), promptText: (title, init) => promptDialog(title, init), save: () => save(), pushUndo: (l) => pushUndo(l),
     onActivate: (p) => activate(p), toggleMax: (k) => { S.maxed = S.maxed === k ? -1 : k; save(); renderGrid(); },
     onSymbol: (p) => { if (p === activePane()) { syncTopbar(); renderInfo(); updateSource(); } markWlActive(); },
-    onLoaded: (p) => { if (p === activePane()) { syncTopbar(); renderInfo(); updateSource(); refreshMtf(); if (pendingCode && p.layers) { const c = pendingCode; pendingCode = null; if (p.layers.addCode(c, T.ccImported)) toast(T.ccImportedToast); } } refreshQuoteSubs(); },
+    onLoaded: (p) => { if (p === activePane()) { syncTopbar(); renderInfo(); updateSource(); refreshMtf(); if (pendingCode && p.layers) { const c = pendingCode; pendingCode = null; if (pendingStrat) { if (p.layers.setStrategyCode(c, QUANT_LABEL)) toast(T.stQuantApplied); } else if (p.layers.addCode(c, T.ccImported)) toast(T.ccImportedToast); } } refreshQuoteSubs(); },
     onCrosshair: (src, param) => {
       if (!S.syncCross || syncing || src !== hoverPane) return;
       syncing = true;
@@ -1015,7 +1015,8 @@
       const f = q.value.trim();
       if (tab === 'strat') {
         const curS = p.cell.strat && p.cell.strat.builtin;
-        $('#ch-ilist').innerHTML = (window.BCChartPane.NON_TIME[p.cell.type] ? `<li class="ch-sempty">${esc(T.stNonTime)}</li>` : window.BCPine.BUILTINS.map((b) => `<li class="ch-iitem${curS === b.id ? ' is-act' : ''}" data-strat="${b.id}"><b>${esc(T['st_' + b.id])}</b><span class="ch-iname">${esc(T['stD_' + b.id])}</span>${ic(curS === b.id ? 'x' : 'plus')}</li>`).join('')) + `<li class="ch-inote">${ic('info')}<span>${esc(T.stNote)}</span></li>`;
+        $('#ch-ilist').innerHTML = (window.BCChartPane.NON_TIME[p.cell.type] ? `<li class="ch-sempty">${esc(T.stNonTime)}</li>` : window.BCPine.BUILTINS.map((b) => `<li class="ch-iitem${curS === b.id ? ' is-act' : ''}" data-strat="${b.id}"><b>${esc(T['st_' + b.id])}</b><span class="ch-iname">${esc(T['stD_' + b.id])}</span>${ic(curS === b.id ? 'x' : 'plus')}</li>`).join('')
+          + (LY && LY.codeStore.lastQuant() ? `<li class="ch-iitem${p.cell.strat && p.cell.strat.custom ? ' is-act' : ''}" data-stquant title="${esc(T.stQuantTip)}"><b>${esc(T.stQuantBtn)}</b><span class="ch-iname">${esc(T.stQuantTip)}</span>${ic('plus')}</li>` : '')) + `<li class="ch-inote">${ic('info')}<span>${esc(T.stNote)}</span></li>`;
         return;
       }
       if (tab === 'active') {
@@ -1043,6 +1044,7 @@
       const ct = e.target.closest('[data-icat]'); if (ct) { open[ct.dataset.icat] = open[ct.dataset.icat] ? 0 : 1; if (!open[ct.dataset.icat]) delete open[ct.dataset.icat]; LS.set(KEY_INDCATS, open); render(); return; }
       if (e.target.closest('[data-hideall]')) { p.cell.indsHidden = !p.cell.indsHidden; save(); p.rebuildIndicators(); syncRail(); render(); return; }
       if (e.target.closest('[data-cc-new]')) { closeDialog(); openCodeEditor(p, null); return; }
+      if (e.target.closest('[data-stquant]')) { const code = LY && LY.codeStore.get(LY.codeStore.lastQuant()); if (!code) { toast(T.stQuantGone); return; } pushUndo(T.uAddInd); if (p.layers.setStrategyCode(code, QUANT_LABEL)) { toast(T.stQuantApplied); closeDialog(); } return; }
       const sb = e.target.closest('[data-strat]');
       if (sb) { pushUndo(T.uAddInd); if (p.cell.strat && p.cell.strat.builtin === sb.dataset.strat) { p.layers.clearStrategy(); render(); return; } if (p.layers.setStrategy(sb.dataset.strat)) { toast(`${T['st_' + sb.dataset.strat]} ✓`); closeDialog(); } return; }
       const ovt = e.target.closest('[data-ovt]');
@@ -1213,6 +1215,7 @@
 
   // ---------- custom-code editor (sandboxed JS with Pine-like helpers; runs in a worker) ----------
   const PX = window.BCPine, LY = window.BCLayers;
+  const QUANT_LABEL = 'STRATEGY (Quant)';
   if (LY) LY.runner.setText({ load: T.ccErrLoadSlow, fail: T.ccErrLoad, worker: T.ccErrWorker, timeout: T.ccErrTimeout });
   const CODE_TEMPLATES = [
     { id: 'ema-atr', name: T.tpl1, code: `// EMA + ATR band on the price pane
@@ -1376,14 +1379,15 @@ LIMITS: 8 custom indicators per chart, 8 s per run, no fetch / DOM / storage ins
   function openLayerSettings(p, lid) {
     const L = p.layers && p.layers.layer(lid); if (!L) return; activate(p);
     const def = L.def; const isCode = L.isCode;
-    const builtin = !isCode && PX.BUILTIN_BY_ID[def.builtin];
-    const prm = isCode ? Object.entries((L.resp && L.resp.params) || {}).map(([k, v]) => ({ k, d: v })) : builtin.params;
-    const cur = isCode ? def.pov || {} : def.params || {};
-    const inputs = (prm.length ? prm.map((x) => `<div class="ch-field"><label for="ly-${esc(x.k)}">${esc(isCode ? x.k : T['stp_' + x.k] || x.k)}</label><input type="number" id="ly-${esc(x.k)}" data-lyp="${esc(x.k)}" step="${x.step || 'any'}"${x.min != null ? ` min="${x.min}" max="${x.max}"` : ''} value="${cur[x.k] != null ? cur[x.k] : x.d}"></div>`).join('') : `<p class="ch-confirm">${esc(T.noInputs)}</p>`)
-      + (isCode ? `<button type="button" class="ch-btn ch-btn-ghost" data-lyedit>${ic('pen')}${esc(T.ccOpenEditor)}</button>` : `<p class="ch-info-note">${ic('info')}<span>${esc(T.stOursLong)}</span></p>
+    const custom = !isCode && !!def.custom; // a Quant strategy in the slot: params from its source, edited as pov overrides
+    const builtin = !isCode && !custom && PX.BUILTIN_BY_ID[def.builtin];
+    const prm = isCode || custom ? Object.entries((L.resp && L.resp.params) || {}).map(([k, v]) => ({ k, d: v })) : builtin.params;
+    const cur = isCode || custom ? def.pov || {} : def.params || {};
+    const inputs = (prm.length ? prm.map((x) => `<div class="ch-field"><label for="ly-${esc(x.k)}">${esc(isCode || custom ? x.k : T['stp_' + x.k] || x.k)}</label><input type="number" id="ly-${esc(x.k)}" data-lyp="${esc(x.k)}" step="${x.step || 'any'}"${x.min != null ? ` min="${x.min}" max="${x.max}"` : ''} value="${cur[x.k] != null ? cur[x.k] : x.d}"></div>`).join('') : `<p class="ch-confirm">${esc(T.noInputs)}</p>`)
+      + (isCode ? `<button type="button" class="ch-btn ch-btn-ghost" data-lyedit>${ic('pen')}${esc(T.ccOpenEditor)}</button>` : `<p class="ch-info-note">${ic('info')}<span>${esc(custom ? T.stQuantNote : T.stOursLong)}</span></p>
         <div class="ch-field"><label for="ly-sm">${esc(T.stSignals)}</label><select id="ly-sm">${[['last', T.stSigLast], ['active', T.stSigActive], ['all', T.stSigAll]].map(([v, l]) => `<option value="${v}"${(def.signalMode || 'last') === v ? ' selected' : ''}>${esc(l)}</option>`).join('')}</select></div>
         <div class="ch-field"><label for="ly-sl">${esc(T.stSigN)}</label><input type="number" id="ly-sl" min="1" max="100" value="${def.signalLimit || 5}"></div>
-        <div class="ch-field ch-field-check"><input type="checkbox" id="ly-all"><label for="ly-all">${esc(T.stApplyAll)}</label></div>`);
+        ${custom ? '' : `<div class="ch-field ch-field-check"><input type="checkbox" id="ly-all"><label for="ly-all">${esc(T.stApplyAll)}</label></div>`}`);
     const style = def.style || {}; const rows = (L.names || []).map(([kind, name, color]) => {
       const ov = (style[kind] || {})[name] || {}; const id = kind + ':' + name;
       return `<div class="ch-field ch-field-plot" data-lyrow="${esc(id)}"><label class="ch-field-check"><input type="checkbox" data-lyon${ov.off ? '' : ' checked'}>${esc(name)}</label><input type="color" data-lyc value="${toHex(ov.c || color || '#2962ff')}" aria-label="colour"><select data-lyw aria-label="width">${[1, 2, 3, 4, 5].map((w) => `<option value="${w}"${(ov.w || 0) === w ? ' selected' : ''}>${w}px</option>`).join('')}<option value="0"${ov.w ? '' : ' selected'}>${esc(T.reset)}</option></select>${kind === 'm' ? `<label class="ch-field-check"><input type="checkbox" data-lydash${ov.dash ? ' checked' : ''}>${esc(T.dashed)}</label>` : ''}</div>`;
@@ -1393,8 +1397,8 @@ LIMITS: 8 custom indicators per chart, 8 s per run, no fetch / DOM / storage ins
     const vis = def.tfVis || {};
     const visHtml = `<p class="ch-cc-help">${esc(T.lyVisHint)}</p>` + Object.entries(CORE.TFVIS_LIMITS).map(([g, [mn, mx]]) => { const c = vis[g] || { on: true, min: mn, max: mx }; return `<div class="ch-field ch-field-vis"><label class="ch-field-check"><input type="checkbox" data-von="${g}"${c.on ? ' checked' : ''}>${esc(T['g' + g])}</label><input type="number" data-vmin="${g}" min="${mn}" max="${mx}" value="${c.min}" aria-label="min"><span>–</span><input type="number" data-vmax="${g}" min="${mn}" max="${mx}" value="${c.max}" aria-label="max"></div>`; }).join('');
     openDialog('is-set', `${head((isCode ? T.ccTitleShort : T.stTitle) + ' — ' + p.layers.labelOf(L))}
-      <div class="ch-tabs" role="tablist"><button type="button" class="ch-tab${isCode ? ' is-on' : ''}" data-tab="in">${esc(T.inputs)}</button><button type="button" class="ch-tab${isCode ? '' : ' is-on'}" data-tab="st">${esc(T.style)}</button><button type="button" class="ch-tab" data-tab="vi">${esc(T.visibility)}</button></div>
-      <form id="ch-lyf" class="ch-dlg-form"><div class="ch-tabp" data-p="in"${isCode ? '' : ' hidden'}>${inputs}</div><div class="ch-tabp" data-p="st"${isCode ? ' hidden' : ''}>${rows || ''}${other}</div><div class="ch-tabp" data-p="vi" hidden>${visHtml}</div>
+      <div class="ch-tabs" role="tablist"><button type="button" class="ch-tab${isCode || custom ? ' is-on' : ''}" data-tab="in">${esc(T.inputs)}</button><button type="button" class="ch-tab${isCode || custom ? '' : ' is-on'}" data-tab="st">${esc(T.style)}</button><button type="button" class="ch-tab" data-tab="vi">${esc(T.visibility)}</button></div>
+      <form id="ch-lyf" class="ch-dlg-form"><div class="ch-tabp" data-p="in"${isCode || custom ? '' : ' hidden'}>${inputs}</div><div class="ch-tabp" data-p="st"${isCode || custom ? ' hidden' : ''}>${rows || ''}${other}</div><div class="ch-tabp" data-p="vi" hidden>${visHtml}</div>
       <div class="ch-dlg-foot"><span class="ch-grow"></span><button type="button" class="ch-btn" data-close>${esc(T.cancel)}</button><button type="submit" class="ch-btn ch-btn-accent">${esc(T.apply)}</button></div></form>`);
     const ed = $('[data-lyedit]', box); if (ed) ed.addEventListener('click', () => { closeDialog(); openCodeEditor(p, lid); });
     $('#ch-lyf').addEventListener('submit', (e) => {
@@ -1413,7 +1417,7 @@ LIMITS: 8 custom indicators per chart, 8 s per run, no fetch / DOM / storage ins
       const tfVis = CORE.tfVisClean(tv);
       const patch = { style: Object.keys(ns).length ? ns : null, tfVis };
       const paramsChanged = JSON.stringify(np) !== JSON.stringify(cur || {});
-      if (isCode) patch.pov = Object.keys(np).length ? np : null; else { patch.params = Object.keys(np).length ? np : null; patch.signalMode = $('#ly-sm', box).value; patch.signalLimit = Math.max(1, Math.min(100, +$('#ly-sl', box).value || 5)); }
+      if (isCode) patch.pov = Object.keys(np).length ? np : null; else if (custom) { patch.pov = Object.keys(np).length ? np : null; patch.signalMode = $('#ly-sm', box).value; patch.signalLimit = Math.max(1, Math.min(100, +$('#ly-sl', box).value || 5)); } else { patch.params = Object.keys(np).length ? np : null; patch.signalMode = $('#ly-sm', box).value; patch.signalLimit = Math.max(1, Math.min(100, +$('#ly-sl', box).value || 5)); }
       const how = paramsChanged || JSON.stringify(tfVis) !== JSON.stringify(def.tfVis || null) ? 'run' : 'draw';
       p.layers.applySettings(lid, patch, how);
       const all = $('#ly-all', box);
@@ -1678,6 +1682,7 @@ LIMITS: 8 custom indicators per chart, 8 s per run, no fetch / DOM / storage ins
     load: () => activePane().load(), setSymbol, setTf, setType, setTemplate, addIndicator: (id, params) => activePane().addIndicator(id, params), pickTool,
     alerts: { list: () => ALERTS, add: addAlert, check: checkAlerts, save: saveAlerts, redraw: () => panes.forEach((p) => p && p.drawings.redraw()) }, undo: undoAny, redo: redoAny, renderGrid, openSearch, openIndicators, openSettings: () => openSettings(activePane()), openAlerts, openWlManager,
     get layers() { return activePane().layers; }, openCodeEditor: (lid) => openCodeEditor(activePane(), lid), openLayerSettings: (lid) => openLayerSettings(activePane(), lid), openPaneCtx: (info) => openPaneCtx(activePane(), info),
+    applyStrategy: (code) => { const p = activePane(); if (p && p.layers && p.layers.setStrategyCode(code, QUANT_LABEL)) { toast(T.stQuantApplied); return true; } return false; },
     snapshot, shotCanvas, shareUrl: () => shareUrl(activePane()).url, copyShare: () => copyShare(activePane()), syncThemeAll: () => syncThemeAll(activePane()), get mtf() { return mtfState; }, refreshMtf, runner: LY ? LY.runner : null, codeTemplates: CODE_TEMPLATES,
   };
 })();

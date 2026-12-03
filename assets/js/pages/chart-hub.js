@@ -33,6 +33,7 @@
  *   ctx.store         localStorage scoped to "bc_hub_<id>_": get(k, fallback) / set(k, v) / del(k)  (JSON, never throws)
  *   ctx.sym()         current chart symbol (e.g. 'XAUUSD');  ctx.onSym(cb) -> unsubscribe
  *   ctx.openChart(sym, tf)   switch to the Chart tab and load that symbol / timeframe
+ *   ctx.applyStrategy(code)  switch to the Chart tab and put a Quant strategy in the active pane's strategy slot
  *   ctx.go(tabId, params)    open another hub tab with query params
  *   ctx.isMobile()    true at <= 768 px
  *   ctx.active()      true while this module's tab is the visible one
@@ -421,6 +422,11 @@
       openChart: function (sym, tf) {
         activate('chart');
         try { if (sym) w.BCChart.setSymbol(sym); if (tf) w.BCChart.setTf(tf); } catch (e) { console.error(e); }
+      },
+      // Quant "Apply to Chart": switch to the Chart tab and put the strategy in the active pane's strategy slot
+      applyStrategy: function (code) {
+        activate('chart');
+        try { return !!(w.BCChart && w.BCChart.applyStrategy && w.BCChart.applyStrategy(code)); } catch (e) { console.error(e); return false; }
       },
       go: function (tab, params) {
         tab = norm(tab);

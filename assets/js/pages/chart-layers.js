@@ -9,7 +9,7 @@
 (function () {
   'use strict';
   const X = window.BCPine, IND = window.BCIndicators;
-  const LSK = { code: 'bc_chart_code_v1', recent: 'bc_chart_code_recent_v1', draft: 'bc_chart_codedraft_v1' };
+  const LSK = { code: 'bc_chart_code_v1', recent: 'bc_chart_code_recent_v1', draft: 'bc_chart_codedraft_v1', quant: 'bc_chart_quant_last_v1' };
   const LS = {
     get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
     set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* quota / private mode */ } },
@@ -25,6 +25,8 @@
     recent() { const s = this.all(); return (LS.get(LSK.recent, []) || []).filter((h) => s.src[h]); },
     addRecent(h) { LS.set(LSK.recent, X.codeRecentAdd(LS.get(LSK.recent, []) || [], h, 12)); },
     draft() { return LS.get(LSK.draft, null); }, saveDraft(d) { LS.set(LSK.draft, d); },
+    // the last strategy applied from Quant (hash of its source in this store), for "📥 Từ Quant (gần nhất)"
+    lastQuant() { return LS.get(LSK.quant, null); }, setQuant(h) { LS.set(LSK.quant, h); },
   };
 
   // ---------- shared sandbox worker: FIFO, one job at a time, 25 s load / 8 s run limits ----------
@@ -117,6 +119,8 @@
       layers.length = 0; codeN = 0;
       const c = cell();
       if (c.strat && c.strat.builtin && X.BUILTIN_BY_ID[c.strat.builtin]) layers.push(rt('s', c.strat, false));
+      else if (c.strat && c.strat.custom && c.strat.ch && codeStore.get(c.strat.ch)) layers.push(rt('s', c.strat, false)); // Quant strategy in the slot
+      else if (c.strat && c.strat.custom) { delete c.strat; ctx.save(); } // its source is not on this device: drop, not a dead row
       for (const d of c.codes || []) { if (!d || !d.ch || !codeStore.get(d.ch)) continue; layers.push(rt('c' + (++codeN), d, true)); }
       if (c.codes && layers.filter((l) => l.isCode).length !== c.codes.length) persist();
     }
@@ -130,11 +134,11 @@
       if (!tfOk(L.def)) { L.status = 'tf'; L.resp = null; draw(L); h.legend(); return; }
       const bars = h.bars(); if (bars.length < 3) return;
       L.status = 'loading'; h.legend();
-      if (!L.isCode) {
+      if (!L.isCode && !L.def.custom) {
         try { L.resp = X.builtinStrategy(L.def.builtin, bars, L.def.params || {}, IND); L.status = 'ok'; L.err = ''; } catch (e) { L.status = 'err'; L.err = e.message; }
         draw(L); h.legend(); return;
       }
-      const code = codeStore.get(L.def.ch); if (!code) { L.status = 'err'; L.err = T.ccMissing; h.legend(); return; }
+      const code = codeStore.get(L.def.ch); if (!code) { L.status = 'err'; L.err = L.def.custom ? (T.stQuantMissing || T.ccMissing) : T.ccMissing; h.legend(); return; }
       runner.run(code, bars, L.def.pov || null, ctx.LANG).then((resp) => {
         if (destroyed || my !== L.seq || !layers.includes(L)) return;
         L.resp = resp; L.status = 'ok'; L.err = ''; draw(L); h.legend();
@@ -313,14 +317,14 @@
       if (L.status === 'tf') return T.lyHiddenTf;
       if (L.status === 'err') return (T.lyErr || 'error: ') + L.err;
       if (!L.resp) return '';
-      if (!L.isCode) { const b = h.bars(); return X.stratText(L.resp.pos, b.length ? b[b.length - 1].close : 0); }
+      if (!L.isCode && !(L.def.custom && !L.resp.pos && !(L.resp.trades || []).length)) { const b = h.bars(); return X.stratText(L.resp.pos, b.length ? b[b.length - 1].close : 0); }
       return X.codeLegendValue(X.codeRunSummary(L.resp), false);
     }
-    function labelOf(L) { return (L.def.label || (L.isCode ? T.ccDefaultName : T['st_' + L.def.builtin])) + ((L.isCode ? L.def.pov && Object.keys(L.def.pov).length : L.def.params && Object.keys(L.def.params).length) ? ' ✎' : ''); }
+    function labelOf(L) { return (L.def.label || (L.isCode ? T.ccDefaultName : T['st_' + L.def.builtin])) + ((L.isCode || L.def.custom ? L.def.pov && Object.keys(L.def.pov).length : L.def.params && Object.keys(L.def.params).length) ? ' ✎' : ''); }
     function dotOf(L) { if (!L.isCode) return STRAT_DOT; const r = L.resp; const first = r && (r.order || [])[0]; return (first && r.manualConfig[first] && r.manualConfig[first].color) || CODE_DOT; }
     function legendHtml() {
       if (cell().s.legend === false) return '';
-      const rows = layers.map((L) => `<div class="ch-lrow ch-lyr${L.def.hidden || L.status === 'tf' ? ' is-off' : ''}${L.status === 'err' ? ' is-err' : ''}" data-lid="${L.lid}"><span class="ch-lyr-dot" style="background:${esc(dotOf(L))}"></span><span class="ch-lname">${esc(labelOf(L))}</span>${L.isCode ? '' : `<span class="ch-lyr-own">${esc(T.stOurs)}</span>`}<span class="ch-lyr-v">${esc(valueText(L))}</span>
+      const rows = layers.map((L) => `<div class="ch-lrow ch-lyr${L.def.hidden || L.status === 'tf' ? ' is-off' : ''}${L.status === 'err' ? ' is-err' : ''}" data-lid="${L.lid}"><span class="ch-lyr-dot" style="background:${esc(dotOf(L))}"></span><span class="ch-lname">${esc(labelOf(L))}</span>${L.isCode || L.def.custom ? '' : `<span class="ch-lyr-own">${esc(T.stOurs)}</span>`}<span class="ch-lyr-v">${esc(valueText(L))}</span>
         <span class="ch-lact">${L.isCode ? `<button type="button" data-ly="edit" title="${esc(T.ccEdit)}">${ic('pen')}</button>` : ''}<button type="button" data-ly="eye" title="${esc(L.def.hidden ? T.show : T.hide)}">${ic('eye')}</button><button type="button" data-ly="set" title="${esc(T.settings)}">${ic('gear')}</button><button type="button" data-ly="rm" title="${esc(T.remove)}">${ic('x')}</button></span></div>`).join('');
       return rows;
     }
@@ -338,6 +342,14 @@
       clearStrategy(true);
       const prev = cell().strat;
       const def = { builtin: id, label: label || '', hidden: false, style: null, tfVis: null, signalMode: 'last', signalLimit: 5, params: prev && prev.builtin === id ? prev.params || null : null };
+      const L = rt('s', def, false); layers.unshift(L); persist(); runLayer(L); h.legend(); return true;
+    }
+    // a Quant (or any code) strategy in the slot: {custom:true, ch, label, pov, signalMode:'last', signalLimit:5}
+    function setStrategyCode(code, label) {
+      if (!isTimeChart()) { ctx.toast(T.stNonTime); return false; }
+      clearStrategy(true);
+      const ch = codeStore.put(code); codeStore.setQuant(ch);
+      const def = { custom: true, ch, label: String(label || 'STRATEGY (Quant)').slice(0, 40), pov: null, hidden: false, style: null, tfVis: null, signalMode: 'last', signalLimit: 5 };
       const L = rt('s', def, false); layers.unshift(L); persist(); runLayer(L); h.legend(); return true;
     }
     function clearStrategy(quiet) { const L = layers.find((x) => x.lid === 's'); if (!L) return; detachLayer(L); layers.splice(layers.indexOf(L), 1); if (!quiet) { persist(); h.legend(); h.relayout(); } }
@@ -487,7 +499,7 @@
 
     return {
       get list() { return layers; }, get cvd() { return cvd; }, get macro() { return macro; },
-      load, runAll, onTick, detach, attach, legendHtml, paneLegendHtml, setStrategy, clearStrategy, addCode, updateCode, removeLayer, toggleLayer, applySettings, clearAll,
+      load, runAll, onTick, detach, attach, legendHtml, paneLegendHtml, setStrategy, setStrategyCode, clearStrategy, addCode, updateCode, removeLayer, toggleLayer, applySettings, clearAll,
       setOv, cvdAvail, macroTip, divAttach, count: () => layers.length + (cell().ov && cell().ov.cvd ? 1 : 0), codeCount: () => layers.filter((l) => l.isCode).length,
       layer: (lid) => layers.find((l) => l.lid === lid), labelOf, valueText,
       destroy() { destroyed = true; detach(); if (cvd.un) cvd.un(); if (macro.tip) macro.tip.remove(); },
