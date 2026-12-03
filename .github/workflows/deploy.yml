@@ -164,6 +164,12 @@ jobs:
             code=$(curl -s -o /dev/null -w '%{http_code}' "$SITE_URL$p")
             echo "$p -> $code"; [ "$code" = "200" ] || FAIL=1
           done
+          if [ "$SITE_URL" = "https://backcomtrader.vn" ]; then
+            for p in / /index.html /vi/ /vi/index.html; do
+              redirect=$(curl -fsS --max-time 15 -o /dev/null -w '%{http_code} %{redirect_url}' "$SITE_URL$p?seo_probe=1") || FAIL=1
+              [ "$redirect" = "301 $SITE_URL/vi?seo_probe=1" ] || { echo "$p -> $redirect"; FAIL=1; }
+            done
+          fi
           GEO_URL=https://compare.backcomtrader.vn
           geo_sitemap=$(curl -fsS --max-time 15 "$GEO_URL/sitemap.xml") || FAIL=1
           grep -Fq "<loc>$GEO_URL/html/index.html</loc>" <<< "$geo_sitemap" || FAIL=1
