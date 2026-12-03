@@ -72,6 +72,31 @@
     if (btn) btn.addEventListener('click', function () { q.focus(); run(); });
   }
 
+  var catalogSearch = d.querySelector('[data-catalog-search]');
+  if (catalogSearch) {
+    var catalogInput = catalogSearch.querySelector('input');
+    var catalogItems = Array.from(d.querySelectorAll('[data-catalog-item]')).map(function (el) {
+      return { el: el, text: fold(el.getAttribute('data-catalog-item')) };
+    });
+    var catalogSections = d.querySelectorAll('[data-catalog-group], [data-catalog-section]');
+    var catalogEmpty = d.querySelector('[data-catalog-empty]');
+    var filterCatalog = function () {
+      var terms = fold(catalogInput.value).split(' ');
+      var visible = 0;
+      catalogItems.forEach(function (item) {
+        item.el.hidden = !terms.every(function (term) { return item.text.includes(term); });
+        if (!item.el.hidden) visible++;
+      });
+      catalogSections.forEach(function (section) {
+        section.hidden = !section.querySelector('[data-catalog-item]:not([hidden])');
+      });
+      catalogEmpty.hidden = visible > 0;
+    };
+    catalogSearch.hidden = false;
+    catalogInput.addEventListener('input', filterCatalog);
+    filterCatalog();
+  }
+
   /* ---- pull to refresh (touch devices only, from the very top, ignored inside scrollable panes and dialogs) ---- */
   var PTR = 72;
   window.bcLibPtr = { threshold: PTR, armed: false };

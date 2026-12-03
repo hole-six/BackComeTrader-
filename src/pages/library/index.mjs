@@ -194,11 +194,12 @@ function pagerHtml(lang, page, total) {
     return `<a href="${hubUrl(lang, p.n)}">${p.n}</a>`;
   }).join('')}</nav>`;
 }
-function sidebarHtml(M, externalBooks) {
+function sidebarHtml(M, catalog) {
   const { lang, t } = M;
   const h = t.hub;
   const idx = M.items.map((it) => [it.title, it.url]);
-  idx.push(...externalBooks.map(({ title, url }) => [title, url]));
+  idx.push(...(catalog.files || []).map((file) => [file.title, `/library-files/${file.slug}.pdf`]));
+  idx.push(...(catalog.externalBooks || []).map(({ title, url }) => [title, url]));
   return `<aside class="lib-side" aria-label="${esc(h.wFeatured)} · ${esc(h.wTopics)} · ${esc(h.wArchive)}">
   <div class="lib-w lib-w--search" role="search">
     <div class="lib-sbox"><input id="lib-q" type="search" placeholder="${esc(h.searchPh)}" aria-label="${esc(h.searchPh)}" autocomplete="off" data-none="${esc(h.noHits)}" data-fold="${esc(h.foldNote)}"><button type="button" data-lib-sbtn aria-label="${esc(h.searchBtn)}">${ICON.search}</button></div>
@@ -332,37 +333,83 @@ function booksPage(ctx, M, catalog) {
   const cats = catalog.categories || {};
   const wpm = catalog.wpm.en;
   const url = `/${lang}/library/books`;
+  const vi = lang === 'vi';
+  const files = catalog.files || [];
   const externalBooks = catalog.externalBooks || [];
-  const externalTitle = lang === 'vi' ? 'Nguồn đọc thêm' : 'Further reading';
-  const externalJump = lang === 'vi' ? `Xem ${externalBooks.length} sách trên AnyFlip` : `Browse ${externalBooks.length} books on AnyFlip`;
-  const openOnAnyFlip = lang === 'vi' ? 'Các bản đọc mở trên AnyFlip.' : 'These editions open in the AnyFlip reader.';
+  const groups = [
+    ['technical', vi ? 'Phân tích kỹ thuật' : 'Technical analysis'],
+    ['trading', vi ? 'Phương pháp & tâm lý giao dịch' : 'Trading methods & psychology'],
+    ['economy', vi ? 'Kinh tế & tiền tệ' : 'Economics & currencies']
+  ];
+  const chaptersTitle = vi ? 'Sách đọc theo chương' : 'Chapter-by-chapter books';
+  const filesTitle = vi ? 'Sách và tài liệu PDF' : 'Books and PDF guides';
+  const externalTitle = vi ? 'Sách đọc trên AnyFlip' : 'Books on AnyFlip';
+  const searchLabel = vi ? 'Tìm theo tên sách hoặc tác giả' : 'Find a book by title or author';
+  const openPdf = vi ? 'Đọc PDF' : 'Read PDF';
+  const downloadPdf = vi ? 'Tải PDF' : 'Download PDF';
+  const downloadDocx = vi ? 'Tải Word' : 'Download Word';
+  const fileCard = (b) => {
+    const base = `/library-files/${b.slug}`;
+    return `<article class="lib-file-card" data-catalog-item="${esc([b.title, b.author, b.search?.[lang]].filter(Boolean).join(' '))}">
+      <a class="lib-file-card__cover" href="${base}.pdf" tabindex="-1" aria-hidden="true"><img src="${base}.webp" alt="" width="320" height="424" loading="lazy" decoding="async"></a>
+      <div class="lib-file-card__body">
+        <h4 lang="${esc(b.language)}"><a href="${base}.pdf">${esc(b.title)}</a></h4>
+        ${b.author ? `<p>${esc(b.author)}</p>` : ''}
+        <p class="lib-file-card__meta">${fmtNum(b.pages, lang)} ${vi ? 'trang' : 'pages'} · ${esc(b.language === 'en' ? (vi ? 'Tiếng Anh' : 'English') : (vi ? 'Tiếng Việt' : 'Vietnamese'))}</p>
+        <div class="lib-file-card__actions">
+          <a href="${base}.pdf" aria-label="${esc(`${openPdf} · ${b.title}`)}">${ICON.bookOpen}${esc(openPdf)}</a>
+          <a href="${base}.pdf" download aria-label="${esc(`${downloadPdf} · ${b.title}`)}">${esc(downloadPdf)}</a>
+          ${b.docx ? `<a href="${base}.docx" download aria-label="${esc(`${downloadDocx} · ${b.title}`)}">${esc(downloadDocx)}</a>` : ''}
+        </div>
+      </div>
+    </article>`;
+  };
   const sourceBooks = `<ul class="lib-source-books">
-${externalBooks.map(({ title, pages, url: href, edition }) => `<li><a href="${esc(href)}">
+${externalBooks.map(({ title, pages, url: href, edition }) => `<li data-catalog-item="${esc(title)}"><a href="${esc(href)}">
     <span class="lib-source-books__title">${esc(title)}</span>
     <small>${[edition, `${fmtNum(pages, lang)} ${lang === 'vi' ? 'trang' : 'pages'}`].filter(Boolean).map(esc).join(' · ')}</small>
   </a></li>`).join('\n')}
 </ul>`;
-  const card = (b) => `<article class="lib-book" data-doc="book:${esc(b.slug)}" data-chs="${b.chapters.length}">
+  const card = (b) => `<article class="lib-book" data-doc="book:${esc(b.slug)}" data-chs="${b.chapters.length}" data-catalog-item="${esc(`${b.title} ${b.author}`)}">
   <a class="lib-book__link" href="${bookUrl(lang, b)}" tabindex="-1" aria-hidden="true">${cover(b, lang)}</a>
   <div class="lib-book__body">
     <p class="lib-meta"><span class="lib-dot lib-dot--${esc(cats[b.category]?.color || 'accent')}"></span><span>${esc(cats[b.category]?.[lang] || b.category)}</span></p>
-    <h2 class="lib-book__title"><a href="${bookUrl(lang, b)}">${esc(b.title)}</a></h2>
+    <h3 class="lib-book__title"><a href="${bookUrl(lang, b)}">${esc(b.title)}</a></h3>
     <p class="lib-book__by">${esc(b.author)} · ${b.year}</p>
     <p class="lib-book__stats">${b.chapters.length} ${esc(t.chapters)} · ${fmtDuration(Math.round(b.words / wpm), lang)}</p>
     <div class="lib-prog" data-prog hidden><span></span><em></em></div>
   </div>
 </article>`;
-  const main = `<h1 class="lib-pagetitle">${esc(t.hub.booksH1)}</h1>
-<p class="lib-lead">${esc(t.hub.booksLead)}</p>
-${externalBooks.length ? `<p class="lib-lead"><a class="lib-link" href="#lib-external-reading">${esc(externalJump)} ${ICON.chevR}</a></p>` : ''}
+  const main = `<header class="lib-catalog-head">
+  <h1>${esc(t.hub.booksH1)}</h1>
+  <label class="lib-catalog-search" hidden data-catalog-search>${ICON.search}<span class="sr-only">${esc(searchLabel)}</span>
+    <input type="search" placeholder="${esc(searchLabel)}" autocomplete="off">
+  </label>
+  <nav class="lib-catalog-nav" aria-label="${esc(vi ? 'Danh mục sách' : 'Book collections')}">
+    ${[[files.length, 'lib-pdf-books', filesTitle, ICON.article], [M.books.length, 'lib-chapter-books', chaptersTitle, ICON.book], [externalBooks.length, 'lib-external-reading', externalTitle, ICON.globe]]
+      .filter(([count]) => count).map(([count, anchor, title, icon]) => `<a href="#${anchor}">${icon}<span>${esc(title)}</span><small>${count}</small></a>`).join('')}
+  </nav>
+</header>
 <section class="lib-continue" data-continue hidden aria-labelledby="lib-cont-t">
   <div class="lib-sec-head"><h2 id="lib-cont-t">${ICON.clock} ${esc(t.continueReading)}</h2><button type="button" class="lib-link" data-clear-recent>${esc(t.clear)}</button></div>
   <div class="lib-continue__list" data-continue-list></div>
 </section>
-<div class="lib-books">${M.books.map(card).join('\n')}</div>
-${externalBooks.length ? `<section class="lib-about" aria-labelledby="lib-external-reading">
-  <h2 id="lib-external-reading">${esc(externalTitle)}</h2>
-  <p>${esc(openOnAnyFlip)}</p>
+<p class="lib-catalog-empty" data-catalog-empty role="status" hidden>${esc(vi ? 'Không tìm thấy sách phù hợp.' : 'No matching books found.')}</p>
+${files.length ? `<section class="lib-catalog-section" data-catalog-section aria-labelledby="lib-pdf-books">
+  <div class="lib-sec-head"><h2 id="lib-pdf-books">${ICON.article} ${esc(filesTitle)}</h2></div>
+  ${groups.map(([key, label]) => {
+    const entries = files.filter((b) => b.category === key);
+    return entries.length ? `<section class="lib-catalog-group" data-catalog-group>
+      <h3>${esc(label)}</h3><div class="lib-file-grid">${entries.map(fileCard).join('\n')}</div>
+    </section>` : '';
+  }).join('')}
+</section>` : ''}
+<section class="lib-catalog-section" data-catalog-section aria-labelledby="lib-chapter-books">
+  <div class="lib-sec-head"><h2 id="lib-chapter-books">${ICON.book} ${esc(chaptersTitle)}</h2></div>
+  <div class="lib-books">${M.books.map(card).join('\n')}</div>
+</section>
+${externalBooks.length ? `<section class="lib-catalog-section" data-catalog-section aria-labelledby="lib-external-reading">
+  <div class="lib-sec-head"><h2 id="lib-external-reading">${ICON.globe} ${esc(externalTitle)}</h2></div>
   ${sourceBooks}
 </section>` : ''}
 <section class="lib-about"><h2>${ICON.info} ${esc(t.aboutTitle)}</h2><p>${t.aboutBody}</p>
@@ -370,7 +417,10 @@ ${externalBooks.length ? `<section class="lib-about" aria-labelledby="lib-extern
   return hubPage(ctx, M, { kind: 'books', url, current: 'books', main, alternates: { vi: '/vi/library/books', en: '/en/library/books' },
     title: `${t.hub.booksTitle} · ${t.hub.name}`, description: t.hub.booksLead,
     breadcrumbs: [{ name: t.library, url: hubUrl(lang) }, { name: t.hub.booksH1, url }],
-    schema: [itemList(M.books.map((b) => ({ name: b.title, url: bookUrl(lang, b), image: b.cover ? b.cover.src : undefined })), { url, name: t.hub.booksH1 })] });
+    schema: [itemList([
+      ...files.map((b) => ({ name: b.title, url: `/library-files/${b.slug}.pdf`, image: `/library-files/${b.slug}.webp` })),
+      ...M.books.map((b) => ({ name: b.title, url: bookUrl(lang, b), image: b.cover?.src }))
+    ], { url, name: t.hub.booksH1 })] });
 }
 function contactPage(ctx, M) {
   const { lang, t } = M;
@@ -704,7 +754,7 @@ export default async function library(ctx) {
   const models = {};
   for (const lang of ctx.langs) {
     const M = buildModel(lang, books, loadPosts(root, lang), catalog);
-    M.sidebar = sidebarHtml(M, catalog.externalBooks || []);
+    M.sidebar = sidebarHtml(M, catalog);
     models[lang] = M;
   }
 

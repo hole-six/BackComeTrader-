@@ -192,6 +192,39 @@ body.page-library { background: var(--color-page); color: var(--color-ink); font
 .lib-cover--xl .lib-cover__t { font-size: 22px; } .lib-cover--xl .lib-cover__a { font-size: 14px; }
 
 /* ---------- catalogue grid ---------- */
+.page-library-books .lib-container { grid-template-columns: minmax(0, 1fr); }
+.page-library-books .lib-container > .lib-side { display: none; }
+.page-library-books [data-catalog-item][hidden], .page-library-books .lib-catalog-search[hidden] { display: none; }
+.lib-catalog-head { display: grid; gap: 20px; margin-bottom: 38px; padding: clamp(22px, 4vw, 42px); border: 1px solid var(--color-accent-edge); border-radius: var(--radius-2xl); background: radial-gradient(ellipse at 100% 0%, var(--color-accent-soft), transparent 65%), var(--color-surface-1); }
+.lib-catalog-head h1 { max-width: 22ch; font-size: clamp(28px, 5vw, 50px); line-height: 1.08; letter-spacing: -.04em; text-wrap: balance; }
+.lib-catalog-search { display: flex; max-width: 38rem; min-height: 48px; align-items: center; gap: 12px; padding: 0 14px; border: 1px solid var(--color-edge-soft); border-radius: var(--radius-xl); background: var(--color-page); color: var(--color-accent); }
+.lib-catalog-search:focus-within { border-color: var(--color-accent); }
+.lib-catalog-search input { flex: 1; width: 100%; min-width: 0; padding-block: 10px; border: 0; background: transparent; color: var(--color-ink); font: inherit; font-size: var(--text-small); outline: none; }
+.lib-catalog-search input::placeholder { color: var(--color-ink-4); }
+.lib-catalog-nav { display: flex; flex-wrap: wrap; gap: 8px; }
+.lib-catalog-nav a { display: flex; min-height: 42px; align-items: center; gap: 8px; padding: 8px 11px; border: 1px solid var(--color-hairline); border-radius: var(--radius-md); background: var(--color-surface-1); color: var(--color-ink-2); font-size: var(--text-small); font-weight: 600; }
+.lib-catalog-nav a:hover { border-color: var(--color-accent); }
+.lib-catalog-nav .ic { color: var(--color-accent); }
+.lib-catalog-nav small { min-width: 24px; padding: 2px 4px; border-radius: var(--radius-sm); background: var(--color-accent-soft); text-align: center; }
+.lib-catalog-section + .lib-catalog-section { margin-top: 42px; }
+.lib-catalog-section h2[id] { scroll-margin-top: 100px; }
+.lib-catalog-section .lib-sec-head { padding-bottom: 10px; border-bottom: 1px solid var(--color-hairline); }
+.lib-catalog-group + .lib-catalog-group { margin-top: 25px; }
+.lib-catalog-group h3 { margin-bottom: 10px; color: var(--color-ink-3); font-size: var(--text-small); font-weight: 700; }
+.lib-file-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 310px), 1fr)); gap: 12px; }
+.lib-file-card { display: grid; grid-template-columns: clamp(60px, 8vw, 90px) minmax(0, 1fr); align-items: start; gap: 12px; padding: 13px; border: 1px solid var(--color-hairline); border-radius: var(--radius-xl); background: var(--color-surface-1); }
+.lib-file-card:hover { border-color: var(--color-accent-edge); }
+.lib-file-card__cover { display: grid; aspect-ratio: 320 / 424; place-items: center; overflow: hidden; border-radius: var(--radius-md); background: var(--color-surface-2); }
+.lib-file-card__cover img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.lib-file-card h4 { color: var(--color-ink); font-size: var(--text-small); line-height: 1.4; overflow-wrap: anywhere; }
+.lib-file-card h4 a:hover { color: var(--color-accent); }
+.lib-file-card p { margin-top: 4px; color: var(--color-ink-3); font-size: var(--text-caption); }
+.lib-file-card p.lib-file-card__meta { color: var(--color-ink-4); }
+.lib-file-card__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; margin-top: 7px; }
+.lib-file-card__actions a { display: inline-flex; align-items: center; gap: 5px; min-height: 38px; color: var(--color-accent); font-size: var(--text-caption); font-weight: 700; }
+.lib-file-card__actions a:first-child { padding: 0 8px; border-radius: var(--radius-sm); background: var(--color-accent-soft); }
+.lib-file-card__actions a:hover { text-decoration: underline; }
+.lib-catalog-empty { margin-bottom: 24px !important; color: var(--color-ink-3); }
 .lib-books { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px 16px; }
 @media (min-width: 640px) { .lib-books { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 30px 20px; } }
 .lib-book { display: flex; flex-direction: column; gap: 12px; min-width: 0; }

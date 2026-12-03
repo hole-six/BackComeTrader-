@@ -13,6 +13,18 @@
     "the-stock-exchange-from-within",
     "fifty-years-in-wall-street"
   ],
+  "files": [
+    {"slug": "nen-nhat-nison", "title": "Biểu đồ kỹ thuật hình nến Nhật Bản", "author": "Steve Nison", "category": "technical", "language": "vi", "pages": 121, "search": {"vi": "đồ thị nến Nhật", "en": "Japanese candlestick charting"}},
+    {"slug": "ly-thuyet-song-elliott", "title": "Lý thuyết sóng Elliott", "category": "technical", "language": "vi", "pages": 37, "search": {"vi": "Elliot", "en": "Elliott wave theory"}},
+    {"slug": "ly-thuyet-dow", "title": "Lý thuyết Dow – Nền tảng của phân tích kỹ thuật", "category": "technical", "language": "vi", "pages": 19, "search": {"en": "Dow theory technical analysis"}},
+    {"slug": "ema-sma-ma", "title": "Đường trung bình động MA, SMA và EMA", "category": "technical", "language": "vi", "pages": 12, "search": {"en": "moving averages"}},
+    {"slug": "forex-bi-mat-giao-dich-thanh-cong", "title": "Forex – Bí mật giao dịch thành công", "category": "trading", "language": "vi", "pages": 318, "search": {"en": "Forex trading"}},
+    {"slug": "trend-following-covel", "title": "Trend Following", "author": "Michael W. Covel", "category": "trading", "language": "vi", "pages": 811, "search": {"vi": "giao dịch theo xu hướng"}},
+    {"slug": "lam-chu-xac-suat", "title": "Cuốn 3 – Làm chủ xác suất", "category": "trading", "language": "vi", "pages": 35, "docx": true, "search": {"vi": "làm chủ xác xuất", "en": "trading probability"}},
+    {"slug": "kinh-nghiem-giao-dich", "title": "Những kinh nghiệm quý giá trong giao dịch", "category": "trading", "language": "vi", "pages": 3, "docx": true, "search": {"en": "trading lessons Ichimoku"}},
+    {"slug": "cac-chi-so-kinh-te", "title": "Các chỉ số kinh tế", "category": "economy", "language": "vi", "pages": 7, "search": {"en": "economic indicators"}},
+    {"slug": "chien-tranh-tien-te", "title": "Chiến tranh tiền tệ", "author": "Song Hongbing", "category": "economy", "language": "vi", "pages": 290, "search": {"en": "Currency Wars"}}
+  ],
   "externalBooks": [
     {"title": "Point-and-Figure Charting ( English )", "pages": 261, "url": "https://online.anyflip.com/pozct/gwpe/index.html", "edition": "English version"},
     {"title": "Nhà Đầu Tư 1970", "pages": 248, "url": "https://online.anyflip.com/pozct/pcsk/index.html"},
