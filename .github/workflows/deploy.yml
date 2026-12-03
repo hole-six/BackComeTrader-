@@ -186,6 +186,30 @@ jobs:
           case "$chart" in "302 "*"/vi/app/login?callbackUrl=%2Fvi%2Ftools%2Fchart%3Fsym%3DXAUUSD") ;; *) FAIL=1 ;; esac
           [ -z "$FAIL" ] || { echo "Smoke test failed — rolling back"; exit 1; }
 
+      - name: IndexNow (Bing, Coc Coc, Yandex)
+        # tells IndexNow engines which sitemap pages changed in this release (key file: public/<key>.txt). Never fails the deploy.
+        if: success() && steps.chk.outputs.ok == 'true'
+        continue-on-error: true
+        run: |
+          KEY=31c37a4664778fbaee9be5b6cc56f50f
+          SSH="ssh -i ~/.ssh/deploy_key -o BatchMode=yes -o IdentitiesOnly=yes $VPS_USER@$VPS_HOST"
+          PREV=$($SSH "ls -1t $ROOT/releases | grep -v '^$REL$' | head -1")
+          $SSH "bash -s -- $ROOT/releases $REL $PREV" > changed.txt <<'EOS'
+          cd "$1" || exit 0
+          cat "$2"/sitemap-vi.xml "$2"/sitemap-en.xml 2>/dev/null | grep -oE '<loc>[^<]+' | sed -E 's#<loc>https?://[^/]+##' | sort -u |
+          while read -r p; do
+            f=${p#/}; c="$f/index.html"; [ -f "$2/$c" ] || c="$f"; [ -f "$2/$c" ] || continue
+            [ -n "$3" ] && cmp -s "$2/$c" "$3/$c" && continue
+            echo "$p"
+          done | head -9000
+          EOS
+          n=$(grep -c . changed.txt || true)
+          echo "IndexNow: $n changed page(s) since ${PREV:-none}"
+          [ "$n" -gt 0 ] || exit 0
+          host=$(echo "$SITE_URL" | sed -E 's#https?://##; s#/.*##')
+          sed "s#^#$SITE_URL#" changed.txt | jq -R . | jq -s --arg h "$host" --arg k "$KEY" --arg loc "$SITE_URL/$KEY.txt" '{host:$h,key:$k,keyLocation:$loc,urlList:.}' > indexnow.json
+          curl -sS -o /dev/null -w "IndexNow HTTP %{http_code}\n" -H 'Content-Type: application/json; charset=utf-8' --data @indexnow.json https://api.indexnow.org/indexnow
+
       - name: Roll back on failure
         if: failure() && steps.chk.outputs.ok == 'true'
         run: |
