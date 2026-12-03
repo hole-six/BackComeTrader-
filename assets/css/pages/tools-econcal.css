@@ -47,6 +47,11 @@ html[data-theme=light] .ecx-range input { color-scheme: light; }
 .ecx-chip:hover { border-color: var(--color-accent-edge); color: var(--color-ink); }
 .ecx-chip[aria-pressed=true] { border-color: var(--color-accent-edge); background: var(--color-accent-soft); color: var(--color-accent); }
 
+/* colour legend */
+.ecx-legend { margin: 0 0 6px; font-size: 12px; color: var(--color-chart-label); }
+.ecx-legend .up { color: var(--color-up); font-weight: 700; }
+.ecx-legend .dn { color: var(--color-down); font-weight: 700; }
+
 /* status */
 .ecx-status { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 8px; margin: 0 0 10px; font-size: 12px; color: var(--color-chart-label); }
 .ecx-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--color-up); box-shadow: 0 0 0 0 var(--color-up-soft); animation: ecx-pulse 2s infinite; }

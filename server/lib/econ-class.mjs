@@ -109,16 +109,18 @@ export function category(title) {
 export const isSpeech = (title) => SPEECH.test(String(title || ''));
 export const isHoliday = (title) => HOLIDAY.test(String(title || ''));
 
-// ---------------------------------------------------------------- direction (which way is "better")
-// -1: a lower actual than forecast is better (fewer jobless, lower inflation, smaller deficit); 1: higher is better;
-// 0: no direction (speeches, auctions, inventories, positioning, rate decisions…)
-const DIR_NONE = /speaks|speech|meeting|minutes|statement|press conference|election|holiday|auction|inventor|storage|stock\b|cftc|bulletin|testif|summit|report\b|outlook|interest rate|rate decision|policy rate|cash rate|bank rate|funds rate|refinancing|deposit facility|overnight rate|loan prime|repo rate|reserve ratio|beige book|balance sheet|reserve balances|projections|forex intervention|reserves/i;
+// ---------------------------------------------------------------- direction (currency-impact convention)
+// "better" = good for that country's currency, as traders read the release:
+//  1: a higher actual than forecast is good for the currency (growth, jobs, wages, balances, AND inflation, prices and
+//     policy rates: hotter inflation or a bigger hike means tighter policy);
+// -1: a higher actual is bad for the currency (more jobless, job cuts, wider deficits, more debt);
+//  0: no direction (speeches, auctions, inventories, positioning, reserves…)
+const DIR_NONE = /speaks|speech|meeting|minutes|statement|press conference|election|holiday|auction|inventor|storage|stock\b|cftc|bulletin|testif|summit|report\b|outlook|votes|beige book|balance sheet|reserve balances|projections|forex intervention|reserves/i;
 const DIR_DOWN = [
   /unemployment|jobless|claims|claimant|job cuts|layoffs|redundanc/i,                           // labour slack
-  /\b(?:cpi|hicp|rpi|ppi|pce price|inflation|deflator|gdp price|gdp chain price|implicit price|import prices?|shop prices?|prices paid)\b|\bism .*prices\b/i, // inflation
-  /\bdeficit\b|unit labou?r costs|debt-to-gdp/i,
+  /\bdeficit\b|debt-to-gdp/i,                                                                   // wider deficit, more debt
 ];
-const DIR_UP_FIRST = /commodity prices|house price|hpi|gdt price|globaldairytrade|dairy|milk|terms of trade|wage|earnings|budget (?:balance|surplus)|trade balance|current account/i;
+const DIR_UP_FIRST = /budget (?:balance|surplus)|trade balance|current account/i;
 export function direction(title) {
   const s = String(title || '');
   if (DIR_NONE.test(s)) return 0;

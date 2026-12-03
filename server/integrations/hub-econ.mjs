@@ -107,9 +107,9 @@ export function unitOf(...vals) {
 // events that never get an actual figure (speeches, statements…): never "hot"
 const NO_FLAG = /speaks|speech|meeting|minutes|statement|press conference|election|holiday|auction|inventor|storage|cftc|bulletin|testif|summit|report\b|outlook/i;
 /**
- * better|worse|same vs forecast (else vs previous); null when not meaningful. The direction table (server/lib/econ-class.mjs
- * direction()) says which way is better: lower for jobless measures, inflation and deficits, higher for the rest, none for
- * speeches, auctions, inventories, rate decisions…
+ * better|worse|same vs forecast (else vs previous); null when not meaningful. "better" = good for the currency: the
+ * direction table (server/lib/econ-class.mjs direction()) says higher is better for growth, jobs, inflation, prices and
+ * policy rates, lower for jobless measures, deficits and debt, none for speeches, auctions, inventories, reserves…
  */
 export function betterFlag(title, actual, forecast, previous) {
   const a = num(actual), dir = direction(title); if (a == null || !dir) return null;

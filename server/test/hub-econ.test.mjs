@@ -121,8 +121,8 @@ describe('merge: schedule + actuals', () => {
   test('actuals land on the schedule events (currency, time, title, forecast/previous)', () => {
     const { ev } = loaded();
     const ezCpi = find(ev, 'EUR', 'CPI Flash Estimate y/y');
-    // inflation below the forecast counts as better (direction table: lower is better for inflation)
-    assert.deepEqual([ezCpi.actual, ezCpi.forecast, ezCpi.previous, ezCpi.impact, ezCpi.src, ezCpi.better], ['3.7%', '3.8%', '4.0%', 'med', 'ff+nasdaq', 'better']);
+    // inflation below the forecast is bad for the currency (currency-impact convention)
+    assert.deepEqual([ezCpi.actual, ezCpi.forecast, ezCpi.previous, ezCpi.impact, ezCpi.src, ezCpi.better], ['3.7%', '3.8%', '4.0%', 'med', 'ff+nasdaq', 'worse']);
     assert.deepEqual([ezCpi.category, ezCpi.info, ezCpi.freq, ezCpi.org], ['inflation', 'cpi', 'm', 'Eurostat']);
     const core = find(ev, 'EUR', 'Core CPI Flash Estimate y/y');
     assert.equal(core.actual, '2.4%');                                // the y/y row (consensus 2.6%), not the m/m one
@@ -312,15 +312,21 @@ describe('classification tables (server/lib/econ-class.mjs)', () => {
     assert.equal(category('Foreign Exchange Flows'), 'balance');
   });
 
-  test('direction table: lower is better for jobless, inflation and deficits; none for speeches, auctions, rate decisions', () => {
-    for (const t of ['Unemployment Rate', 'Unemployment Claims', 'Initial Jobless Claims', 'Claimant Count Change', 'Challenger Job Cuts', 'CPI m/m', 'Core CPI y/y', 'German Prelim CPI m/m', 'PPI m/m', 'Core PCE Price Index m/m', 'HICP', 'Import Prices m/m', 'GDP Price Index q/q', 'ISM Manufacturing Prices', 'Federal Fiscal Deficit', 'Unit Labor Costs q/q', 'Prelim UoM Inflation Expectations', 'Spanish Unemployment Change']) assert.equal(direction(t), -1, t);
-    for (const t of ['Non-Farm Employment Change', 'GDP q/q', 'Retail Sales m/m', 'ISM Manufacturing PMI', 'Trade Balance', 'Federal Budget Balance', 'Average Hourly Earnings m/m', 'Wage Price Index q/q', 'Commodity Prices y/y', 'GDT Price Index', 'Halifax HPI m/m', 'CB Consumer Confidence', 'Building Permits', 'Current Account']) assert.equal(direction(t), 1, t);
-    for (const t of ['Fed Chair Powell Speaks', '10-y Bond Auction', 'Crude Oil Inventories', 'Federal Funds Rate', 'Cash Rate', 'FOMC Statement', 'CFTC EUR speculative net positions', 'Official Reserves Assets', 'Natural Gas Storage']) assert.equal(direction(t), 0, t);
-    // betterFlag follows it
-    assert.equal(betterFlag('CPI m/m', '0.2%', '0.3%', '0.4%'), 'better');
-    assert.equal(betterFlag('CPI m/m', '0.4%', '0.3%', '0.4%'), 'worse');
+  test('direction table (good for the currency): higher is better for growth, jobs, inflation and rates; lower for jobless, deficits, debt', () => {
+    for (const t of ['Unemployment Rate', 'Unemployment Claims', 'Initial Jobless Claims', 'Continuing Jobless Claims', 'Claimant Count Change', 'Challenger Job Cuts', 'Federal Fiscal Deficit', 'Gross Debt-to-GDP ratio', 'Spanish Unemployment Change']) assert.equal(direction(t), -1, t);
+    for (const t of ['Non-Farm Employment Change', 'GDP q/q', 'Retail Sales m/m', 'ISM Manufacturing PMI', 'Trade Balance', 'Federal Budget Balance', 'Average Hourly Earnings m/m', 'Wage Price Index q/q', 'Commodity Prices y/y', 'GDT Price Index', 'Halifax HPI m/m', 'CB Consumer Confidence', 'Building Permits', 'Current Account',
+      'CPI m/m', 'Core CPI y/y', 'German Prelim CPI m/m', 'PPI m/m', 'Core PCE Price Index m/m', 'HICP', 'Import Prices m/m', 'GDP Price Index q/q', 'ISM Manufacturing Prices', 'Unit Labor Costs q/q', 'Prelim UoM Inflation Expectations',
+      'Federal Funds Rate', 'Cash Rate', 'Official Bank Rate', 'Main Refinancing Rate', 'BOJ Policy Rate', 'Interest Rate Decision']) assert.equal(direction(t), 1, t);
+    for (const t of ['Fed Chair Powell Speaks', '10-y Bond Auction', 'Crude Oil Inventories', 'FOMC Statement', 'MPC Official Bank Rate Votes', 'CFTC EUR speculative net positions', 'Official Reserves Assets', 'Natural Gas Storage', "Fed's Balance Sheet"]) assert.equal(direction(t), 0, t);
+    // betterFlag follows it: hotter inflation / a bigger hike = good for the currency (green); more jobless / wider deficit = red
+    assert.equal(betterFlag('CPI m/m', '0.4%', '0.3%', '0.4%'), 'better');
+    assert.equal(betterFlag('CPI m/m', '0.2%', '0.3%', '0.4%'), 'worse');
+    assert.equal(betterFlag('PPI m/m', '0.5%', '0.2%', '0.1%'), 'better');
+    assert.equal(betterFlag('Unemployment Rate', '4.3%', '4.1%', '4.1%'), 'worse');
+    assert.equal(betterFlag('Unemployment Claims', '180K', '192K', '189K'), 'better');
     assert.equal(betterFlag('Federal Fiscal Deficit', '9,543.70B', '', '7,144.13B'), 'worse');
-    assert.equal(betterFlag('Federal Funds Rate', '4.00%', '4.25%', '4.25%'), null);
+    assert.equal(betterFlag('Federal Funds Rate', '4.50%', '4.25%', '4.25%'), 'better');
+    assert.equal(betterFlag('Federal Funds Rate', '4.00%', '4.25%', '4.25%'), 'worse');
     assert.equal(betterFlag('Non-Farm Employment Change', '250K', '180K', '150K'), 'better');
   });
 

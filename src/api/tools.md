@@ -53,7 +53,7 @@ events when a source lists releases for it (Nasdaq: the majors plus e.g. India, 
 | `actual`, `forecast`, `previous` | display strings as published, `""` when unknown |
 | `revised` | a later, different "previous" from the schedule feed |
 | `unit` | `%`, `K`, `M`, `B`, `T` or `""` |
-| `better` | `better` | `worse` | `same` vs forecast (else vs previous), by the direction table `direction()` in `server/lib/econ-class.mjs`: lower is better for jobless measures, inflation (CPI, HICP, PPI, PCE, deflators, import prices, ISM prices, inflation expectations) and deficits; higher for the rest (commodity/house/dairy prices, wages, balances included); `null` for speeches, auctions, inventories, rate decisions, reserves… |
+| `better` | `better` | `worse` | `same` vs forecast (else vs previous), by the direction table `direction()` in `server/lib/econ-class.mjs`, currency-impact convention ("better" = good for that currency): higher is better for growth, jobs, wages, balances, inflation (CPI, HICP, PPI, PCE, deflators, import/ISM prices, inflation expectations) and policy rates; lower is better for jobless measures, deficits and debt; `null` for speeches, auctions, inventories, reserves… The page shows "Xanh: tốt cho đồng tiền · Đỏ: xấu cho đồng tiền" above the list. |
 | `released` | when our job first saw the actual (drives "just released") |
 | `category` | `employment` `activity` `inflation` `credit` `cb` (central banks) `confidence` `balance` `bonds` `other`, from the title (`category()`, ordered keyword table, tested) |
 | `speech` | `true` for speeches / testimonies ("Phát biểu" toggle) |

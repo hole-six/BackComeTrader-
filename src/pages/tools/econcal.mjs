@@ -67,7 +67,7 @@ export const STR = {
     col: { time: 'Giờ', country: 'Quốc gia', imp: 'Mức độ', event: 'Sự kiện', actual: 'Thực tế', forecast: 'Dự báo', previous: 'Trước đó' },
     next: 'Tin quan trọng kế tiếp', in: 'còn', now: 'đang công bố', released: 'Vừa công bố', published: 'Đã công bố', waiting: 'Chờ số liệu', liveNow: 'Đang cập nhật nhanh',
     live: 'Trực tiếp', updated: 'Cập nhật', offline: 'Đang hiển thị bản lưu (không tải được dữ liệu trực tiếp)', allDay: 'Cả ngày', tentative: 'Chưa rõ giờ',
-    better: 'Tốt hơn dự báo', worse: 'Kém hơn dự báo', same: 'Bằng dự báo', revised: 'Điều chỉnh thành', today: 'Hôm nay',
+    better: 'Tốt cho đồng tiền (so với dự báo)', worse: 'Xấu cho đồng tiền (so với dự báo)', same: 'Bằng dự báo', legend: ['Xanh: tốt cho đồng tiền', 'Đỏ: xấu cho đồng tiền'], revised: 'Điều chỉnh thành', today: 'Hôm nay',
     holiday: 'Ngày lễ', holidayMkt: 'Thị trường {c} nghỉ',
     noMatch: 'Không có sự kiện nào khớp bộ lọc.', empty: 'Chưa có dữ liệu cho khoảng ngày này.', loading: 'Đang tải lịch…', events: 'sự kiện',
     dow: ['Chủ nhật', 'Thứ 2', 'Thứ 3', 'Thứ 4', 'Thứ 5', 'Thứ 6', 'Thứ 7'],
@@ -96,7 +96,7 @@ export const STR = {
     col: { time: 'Time', country: 'Country', imp: 'Impact', event: 'Event', actual: 'Actual', forecast: 'Forecast', previous: 'Previous' },
     next: 'Next high-impact release', in: 'in', now: 'releasing now', released: 'Just released', published: 'Released', waiting: 'Awaiting data', liveNow: 'Fast updates on',
     live: 'Live', updated: 'Updated', offline: 'Showing the saved copy (live data unavailable)', allDay: 'All day', tentative: 'Tentative',
-    better: 'Better than forecast', worse: 'Worse than forecast', same: 'In line with forecast', revised: 'Revised to', today: 'Today',
+    better: 'Good for the currency (vs forecast)', worse: 'Bad for the currency (vs forecast)', same: 'In line with forecast', legend: ['Green: good for the currency', 'Red: bad for the currency'], revised: 'Revised to', today: 'Today',
     holiday: 'Holiday', holidayMkt: '{c} market closed',
     noMatch: 'No event matches the filters.', empty: 'No data for this date range yet.', loading: 'Loading the calendar…', events: 'events',
     dow: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
@@ -199,6 +199,7 @@ export function econWidget(lang, S, fb) {
 <div class="ecx-quick"><div class="ecx-fg"><span class="ecx-lbl">${esc(S.impShort)}</span><div class="ecx-chips">${imps}</div></div>
 <div class="ecx-fg"><span class="ecx-lbl">${esc(S.ccy)}</span><div class="ecx-chips ecx-ccys"><button type="button" class="ecx-chip ecx-all" data-ccy="*">${esc(S.all)}</button>${ccys}</div></div></div>
 </div>
+<p class="ecx-legend"><span class="up">${esc(S.legend[0])}</span> · <span class="dn">${esc(S.legend[1])}</span></p>
 <p class="ecx-status" data-x="status"><span class="ecx-dot" aria-hidden="true"></span><span data-x="stxt">${esc(S.updated)} ${at ? esc(at.hm + ' ' + dmy(at.key)) : ''}</span><span class="ecx-tzn" data-x="tzn">GMT+7</span></p>
 <div class="ecx-head" aria-hidden="true"><span>${esc(C.time)}</span><span>${esc(C.country)}</span><span>${esc(C.imp)}</span><span>${esc(C.event)}</span><span class="v">${esc(C.actual)}</span><span class="v">${esc(C.forecast)}</span><span class="v">${esc(C.previous)}</span></div>
 <div class="ecx-list" data-x="list" aria-live="polite">${listHtml(fb.events, S, lang)}</div>
